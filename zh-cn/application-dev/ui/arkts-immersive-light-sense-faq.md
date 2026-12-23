@@ -183,7 +183,7 @@ Column() {
 
 **问题现象**
 
-- 通过[openCustomDialog](../reference/apis-arkui/arkts-apis-uicontext-promptaction.md#opencustomdialog12)、[openCustomDialogWithController](../reference/apis-arkui/arkts-apis-uicontext-promptaction.md#opencustomdialogwithcontroller18)创建的自定义弹出框，传入systemMaterial属性后没有生效沉浸式系统材质效果。
+- 通过[openCustomDialog()](../reference/apis-arkui/arkts-apis-uicontext-promptaction.md#opencustomdialog12)、[openCustomDialogWithController()](../reference/apis-arkui/arkts-apis-uicontext-promptaction.md#opencustomdialogwithcontroller18)创建的自定义弹出框，传入systemMaterial属性后没有生效沉浸式系统材质效果。
 - CustomDialog设置[customStyle](../reference/apis-arkui/arkui-ts/ts-methods-custom-dialog-box.md#customdialogcontrolleroptions对象说明)为true时弹出框没有生效沉浸式系统材质效果。
 
 **可能原因**
@@ -194,11 +194,11 @@ Column() {
 
 不支持在自定义弹出框背板中适配沉浸式系统材质。
 
-若开发者有诉求，建议使用其他类似接口，如[openCustomDialog](../reference/apis-arkui/arkts-apis-uicontext-promptaction.md#opencustomdialog12-1)。
+若开发者有诉求，建议使用其他类似接口，如[openCustomDialog()](../reference/apis-arkui/arkts-apis-uicontext-promptaction.md#opencustomdialog12-1)。
 
 **代码示例**
 
-以下代码展示了使用[openCustomDialog](../reference/apis-arkui/arkts-apis-uicontext-promptaction.md#opencustomdialog12-1)接口创建自定义弹出框，并生效沉浸式系统材质效果。
+以下代码展示了使用[openCustomDialog()](../reference/apis-arkui/arkts-apis-uicontext-promptaction.md#opencustomdialog12-1)接口创建自定义弹出框，并生效沉浸式系统材质效果。
 
 <!-- @[open_custom_dialog_with_system_material_set_material](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/opencustomdialog/openCustomDialogWithSystemMaterial.ets) -->
 
@@ -217,22 +217,7 @@ Button('Click Me')
   })
 ```
 
-## 设置沉浸式系统材质后组件边框呈现出周围背景的颜色
-
-**问题现象**
-
-为组件设置沉浸式系统材质后，组件的边框区域呈现出周围背景图片或背景色的颜色，而非预期的边框效果。
-
-**可能原因**
-
-这是沉浸式系统材质的正常光学表现。沉浸光感视效具有折射特性，能够将组件周围的内容透过材质层折射到组件的边框区域。这种折射效果是材质通透感和层次感的重要组成部分，尤其在ULTRA_THIN和THIN等薄材质样式下表现更为明显。
-
-**解决措施**
-
-- 使用较厚的材质样式（如REGULAR、THICK或ULTRA_THICK），降低材质透明度以减少折射效果。
-- 为材质层添加[materialColor](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)赋色，通过叠加一层半透明颜色降低折射的可见程度。
-
-## materialColor传入不透明颜色后材质效果消失
+### materialColor传入不透明颜色后材质效果消失
 
 **问题现象**
 
@@ -240,15 +225,11 @@ Button('Click Me')
 
 **可能原因**
 
-[materialColor](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)参数的作用是为材质滤镜[materialFilter](../reference/apis-arkui/arkui-ts/ts-universal-attributes-filter-effect.md#materialfilter23)再混合一层纯色效果。该颜色需要带有一定的透明度值，如果传入纯不透明颜色（如`Color.Red`或`'#FFFF0000'`），会遮挡材质滤镜效果。
+[materialColor](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)参数在高算力和中算力设备上，作用是为材质滤镜[materialFilter](../reference/apis-arkui/arkui-ts/ts-universal-attributes-filter-effect.md#materialfilter23)再混合一层纯色效果，该颜色需要带有一定的透明度值，如果传入纯不透明颜色（如`Color.Red`或`'#FFFF0000'`），会遮挡材质滤镜效果；在低算力设备上，该参数作为背景色[backgroundColor](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#backgroundcolor)属性值生效，不存在遮挡材质滤镜的问题。
 
 **解决措施**
 
 为[materialColor](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)传入带有透明度的颜色值。
-
-> **说明：**
->
-> [materialColor](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)参数对所有档位的算力设备均生效。在高算力和中算力设备上，该参数为材质滤镜再混合一层纯色效果；在低算力设备上，该参数作为背景色[backgroundColor](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#backgroundcolor)属性值。
 
 **代码示例**
 
@@ -264,6 +245,63 @@ new uiMaterial.ImmersiveMaterial({
   style: uiMaterial.ImmersiveStyle.THIN,
   materialColor: '#80FF0000', // 带有50%透明度的红色
 })
+```
+
+## 设置沉浸式系统材质后组件边框呈现出周围背景的颜色
+
+**问题现象**
+
+为组件设置沉浸式系统材质后，组件的边框区域呈现出周围背景图片或背景色的颜色，而非预期的边框效果。
+
+**可能原因**
+
+这是沉浸式系统材质的正常光学表现。沉浸光感视效具有折射特性，能够将组件周围的内容透过材质层折射到组件的边框区域。这种折射效果是材质通透感和层次感的重要组成部分，尤其在ULTRA_THIN和THIN等薄材质样式下表现更为明显。
+
+**解决措施**
+
+- 使用较厚的材质样式（如REGULAR、THICK或ULTRA_THICK），降低材质透明度以减少折射效果。
+- 为材质层添加[materialColor](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)赋色，通过叠加一层半透明颜色降低折射的可见程度。
+
+**代码示例**
+
+```ts
+// 折射明显场景：薄材质透明度高，边框呈现出周围背景的颜色
+Column() {
+  Text('ULTRA_THIN')
+}
+.width(328)
+.height(56)
+.borderRadius(28)
+.backgroundColor(Color.Transparent)
+.systemMaterial(new uiMaterial.ImmersiveMaterial({
+  style: uiMaterial.ImmersiveStyle.ULTRA_THIN,
+}))
+
+// 推荐写法一：使用较厚的材质样式，降低材质透明度以减少折射效果
+Column() {
+  Text('THICK')
+}
+.width(328)
+.height(56)
+.borderRadius(28)
+.backgroundColor(Color.Transparent)
+.systemMaterial(new uiMaterial.ImmersiveMaterial({
+  style: uiMaterial.ImmersiveStyle.THICK,
+}))
+
+// 推荐写法二：通过materialColor叠加一层半透明颜色，降低折射的可见程度
+// 注意颜色需带有透明度，纯不透明颜色会遮挡材质效果
+Column() {
+  Text('materialColor')
+}
+.width(328)
+.height(56)
+.borderRadius(28)
+.backgroundColor(Color.Transparent)
+.systemMaterial(new uiMaterial.ImmersiveMaterial({
+  style: uiMaterial.ImmersiveStyle.ULTRA_THIN,
+  materialColor: '#80FFFFFF', // 带有50%透明度的白色
+}))
 ```
 
 ## 低算力设备上沉浸光感效果与高算力设备差异较大
@@ -293,13 +331,83 @@ new uiMaterial.ImmersiveMaterial({
 - 设备算力档位需为高算力或中算力，低算力设备上自动反色不产生视觉效果差异。
 - 材质样式需要为THIN或ULTRA_THIN，在REGULAR、THICK、ULTRA_THICK样式下不生效。
 - 系统沉浸光感的强弱配置影响反色触发阈值，沉浸式系统材质越薄、系统沉浸光感设置越强，越容易触发自动反色。
-- 自动反色仅对通过资源接口设置的颜色值生效，包括[Text](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md)组件的[fontColor](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md#fontcolor)、[Button](../reference/apis-arkui/arkui-ts/ts-basic-components-button.md)组件的[fontColor](../reference/apis-arkui/arkui-ts/ts-basic-components-button.md#fontcolor)、[SymbolGlyph](../reference/apis-arkui/arkui-ts/ts-basic-components-symbolGlyph.md)组件的[fontColor](../reference/apis-arkui/arkui-ts/ts-basic-components-symbolGlyph.md#fontcolor)、[Image](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md)组件的[fillColor](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md#fillcolor)、TextInput、TextArea、Chip、ChipGroup、SegmentButton、Swiper等组件的颜色属性，完整生效属性清单请参见[colorInvert](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)参数说明。使用代码中硬编码的颜色值（如`Color.White`、`'#FFFFFFFF'`）不会触发自动反色。
+- 自动反色仅对通过资源接口设置的特殊系统资源颜色值（`sys.color.xxx`）生效，支持的属性包括[Text](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md)组件的[fontColor](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md#fontcolor)、[Button](../reference/apis-arkui/arkui-ts/ts-basic-components-button.md)组件的[fontColor](../reference/apis-arkui/arkui-ts/ts-basic-components-button.md#fontcolor)、[SymbolGlyph](../reference/apis-arkui/arkui-ts/ts-basic-components-symbolGlyph.md)组件的[fontColor](../reference/apis-arkui/arkui-ts/ts-basic-components-symbolGlyph.md#fontcolor)、[Image](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md)组件的[fillColor](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md#fillcolor)、TextInput、TextArea、Chip、ChipGroup、SegmentButton、Swiper等组件的颜色属性，完整生效属性清单请参见[colorInvert](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)参数说明。使用代码中硬编码的颜色值（如`Color.White`、`'#FFFFFFFF'`）不会触发自动反色。
 
 **解决措施**
 
 1. 确认材质样式为THIN或ULTRA_THIN。
-2. 确认文字颜色通过资源接口（如`$r('app.color.xxx')`）设置，而非硬编码颜色值。
+2. 确认文字颜色使用的是[colorInvert](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)参数说明中的特殊系统资源（如`$r('sys.color.font_primary')`），而非硬编码颜色值或应用自定义资源（如`$r('app.color.xxx')`）。
 3. 将系统沉浸光感配置调高后再观察效果。
+
+**代码示例**
+
+```ts
+// 错误写法：REGULAR样式下自动反色不生效，且硬编码颜色值不会触发自动反色
+Column() {
+  Text('自动反色')
+    .fontColor(Color.White) // 硬编码颜色，不参与自动反色
+}
+.width(328)
+.height(56)
+.borderRadius(28)
+.backgroundColor(Color.Transparent)
+.systemMaterial(new uiMaterial.ImmersiveMaterial({
+  style: uiMaterial.ImmersiveStyle.REGULAR, // 自动反色仅在THIN或ULTRA_THIN样式下生效
+  colorInvert: true,
+}))
+
+// 推荐写法：材质样式为THIN，文字颜色通过资源接口设置
+Column() {
+  Text('自动反色')
+    // 文字颜色需使用支持自动反色的系统颜色资源，自定义资源和硬编码颜色均不生效
+    .fontColor($r('sys.color.font_primary'))
+}
+.width(328)
+.height(56)
+.borderRadius(28)
+.backgroundColor(Color.Transparent)
+.systemMaterial(new uiMaterial.ImmersiveMaterial({
+  style: uiMaterial.ImmersiveStyle.THIN,
+  colorInvert: true,
+}))
+```
+
+## 设置colorMode后组件内容深浅色不随材质变化
+
+**问题现象**
+
+为沉浸式系统材质的[colorMode](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)设置非[ThemeColorMode](../reference/apis-arkui/arkui-ts/ts-universal-attributes-foreground-blur-style.md#themecolormode枚举说明).SYSTEM的值后，材质的深浅色被固定为指定模式，但组件内容的深浅色不随材质变化。例如材质固定为深色模式时，组件文字颜色仍跟随浅色主题显示为深色，深色文字叠加深色材质，内容难以辨认。
+
+**可能原因**
+
+colorMode仅控制材质自身的深浅色，不影响子组件内容。设置后组件及其子组件的文字等颜色仍跟随[WithTheme](../reference/apis-arkui/arkui-ts/ts-container-with-theme.md)和系统深浅色主题。当组件内容跟随的主题深浅色与材质固定的深浅色不同时，内容颜色会与材质颜色接近（如深色文字叠加深色材质），导致内容难以辨认。此外，colorMode设置为非ThemeColorMode.SYSTEM的值时，[colorInvert](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)不生效，无法通过自动反色适配文字颜色。
+
+**解决措施**
+
+开发者根据材质的深浅色，主动设置组件内容的颜色（如[fontColor()](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md#fontcolor)），确保内容与材质有足够的对比度。
+
+**代码示例**
+
+```ts
+// 材质固定为深色模式时，主动设置文字颜色为浅色，确保内容清晰可见
+Column() {
+  Text('沉浸光感')
+    .fontSize(16)
+    .fontColor(Color.White)
+}
+.width(328)
+.height(56)
+.justifyContent(FlexAlign.Center)
+.borderRadius(28)
+.backgroundColor(Color.Transparent)
+.systemMaterial(new uiMaterial.ImmersiveMaterial({
+  style: uiMaterial.ImmersiveStyle.THIN,
+  // 材质固定为深色模式，优先于WithTheme和系统深浅色主题
+  colorMode: ThemeColorMode.DARK,
+}))
+```
+
+![colorMode-faq](figures/colorMode-faq.png)
 
 ## 同时设置shadow属性和沉浸式系统材质后阴影效果不符合预期
 
@@ -372,6 +480,35 @@ Column() {
 - 在ENABLE模式下，沉浸式系统材质样式的优先级高于组件本身设置的背景色、模糊、阴影和边框样式，且更多组件会默认开启沉浸式系统材质。
 - 如需在保留现有属性的同时使用沉浸式系统材质，通过[systemMaterial](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#systemmaterial)属性主动设置。
 
+## 将systemMaterial属性设置为undefined后沉浸光感效果未关闭
+
+**问题现象**
+
+将组件的[systemMaterial](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#systemmaterial)属性设置为undefined，期望关闭组件的沉浸光感效果，但组件仍呈现沉浸光感效果。
+
+**可能原因**
+
+将[systemMaterial](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#systemmaterial)属性设置为undefined，表示恢复为组件默认的沉浸光感效果，并非关闭沉浸光感。对于默认开启沉浸光感的组件（如[DEFAULT](../reference/apis-arkui/arkts-apis-uimaterial.md#materialstate)模式下的[Dialog](arkts-base-dialog-overview.md)、[Toast](arkts-create-toast.md)），设置为undefined后组件恢复默认效果，沉浸光感效果仍然存在。
+
+**解决措施**
+
+关闭组件的沉浸光感效果时，应将[systemMaterial](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#systemmaterial)属性设置为[uiMaterial.Material.empty](../reference/apis-arkui/arkts-apis-uimaterial.md#empty)，而不是undefined。
+
+**代码示例**
+
+```ts
+// 错误写法：undefined表示恢复为组件默认的沉浸光感效果，无法关闭沉浸光感
+Column() {
+  Text('沉浸光感')
+}
+.systemMaterial(undefined)
+
+// 推荐写法：使用uiMaterial.Material.empty关闭沉浸光感效果
+Column() {
+  Text('沉浸光感')
+}
+.systemMaterial(uiMaterial.Material.empty)
+```
 
 ## 材质渲染区域与组件可视区域不一致
 

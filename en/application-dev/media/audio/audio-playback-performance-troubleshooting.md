@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Troubleshoot audio playback stuttering, noise, and distortion, including parameter mismatches, abnormal audio sources, and high system load."
+keywords: [playback stuttering, playback noise, playback distortion, playback errors, abnormal audio source file]
+doctype: faq
+status: active
+---
 # Troubleshooting Audio Playback Stuttering and Noise Issues
  <!--Kit: Audio Kit-->
  <!--Subsystem: Multimedia-->
@@ -5,7 +12,7 @@
  <!--Designer: @magekkkk-->
  <!--Tester: @Filger-->
  <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=c36c28945696e4e51a7cd220b9ca90518d2530d1 translatedAt=2026-09-18T02:29:57.583Z pushedAt=2026-09-18T10:46:49.081Z -->
+<!-- md-trans-meta sourceCommit=1420c0f22062747b55dcf8f41f45f880c97c9846 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 When implementing audio playback functionality, you may encounter issues such as stuttering, noise, and audio distortion. This topic describes common causes of playback stuttering and noise, along with troubleshooting methods, and provides reference code examples and a troubleshooting process. 
 
@@ -77,7 +84,7 @@ Follow the sequence below to troubleshoot step by step. At each step, first conf
 
    - Callback interval: Audio playback uses streaming transmission. Do not execute time-consuming processing logic in the callback function. It is recommended that a single callback takes no more than 15 ms. In low-latency mode, an even shorter interval is required. A callback that takes too long to return may leave the system with no data to play. It is recommended that you add timestamp recording in complex function logic to observe the actual time consumption of the function in real playback scenarios.
    - Returning zero data: Do not fill `audioData` in the callback function with zero data and return `AUDIO_DATA_CALLBACK_RESULT_VALID` when data is not generated in time. The system treats this as valid audio data and plays it normally, causing perceived stuttering and audio distortion.
-   - Not filling data completely: When data is not generated in time and the callback cannot be filled with the required length of data, it is recommended that you return `AUDIO_DATA_CALLBACK_RESULT_INVALID`. The system does not process this audio data and then requests data from the app again. When playback ends and the final audio data is insufficient to fully fill `audioData`, you need to fill the remaining area with silence data. When the audio bit width format is `SAMPLE_FORMAT_U8`, `0x80` is the silence data; for other sample formats, 0 is the silence data. For the bit width formats supported by the system, see [AudioSampleFormat](../../reference/apis-audio-kit/arkts-apis-audio-e.md#audiosampleformat8).
+   - Not filling data completely: When data is not generated in time and the callback cannot be filled with the required length of data, it is recommended that you return `AUDIO_DATA_CALLBACK_RESULT_INVALID`. The system does not process this audio data and then requests data from the app again. When playback ends and the final audio data is insufficient to fully fill `audioData`, you need to fill the remaining area with silence data. When the audio sample format is `AUDIOSTREAM_SAMPLE_U8`, `0x80` is the silence data; for other sample formats, 0 is the silence data. For the sample formats supported by the system, see [OH_AudioStream_SampleFormat](../../reference/apis-audio-kit/capi-native-audiostream-base-h.md#oh_audiostream_sampleformat).
 
 3. Confirm the current overall system load.
 

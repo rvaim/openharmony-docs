@@ -6,7 +6,7 @@
 <!--Designer: @liyueric-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=5c6e03ec7cfff0172ce10c87fa36d9c242ac74fb translatedAt=2026-10-31T06:41:24.028Z pushedAt=2026-10-31T07:39:08.000Z nl=1 -->
+<!-- md-trans-meta sourceCommit=04388b6c63e49b4392ef29d91e717e0e5174828b translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 - [About This Kit](performance-analysis-kit-overview.md)
 - Fault Detection<!--fault-analysis-->
@@ -19,11 +19,11 @@
   - [Task Timeout Detection](apptask-timeout-guidelines.md)
   - [Application Killed Detection](appkilled-guidelines.md)
   - General Logs<!--general-log-->
-    - [Page Switch Logs](pageswitch-log.md)<!--RP2--><!--RP2End-->
+    - [Page Switch Logs](pageswitch-log.md)
     - external_log Files<!--external_log-->
       - [Introduction to external_log](external-log.md)
       - [Cleaning Up external_log Files (ArkTS)](external-log-arkts.md)
-      - [Cleaning Up external_log Files (C/C++)](external-log-ndk.md)
+      - [Cleaning Up external_log Files (C/C++)](external-log-ndk.md)<!--RP2--><!--RP2End-->
 - Log Printing<!--hilog-dev-->
   - [Using HiLog (ArkTS)](hilog-guidelines-arkts.md)
   - [Using HiLog (C/C++)](hilog-guidelines-ndk.md)

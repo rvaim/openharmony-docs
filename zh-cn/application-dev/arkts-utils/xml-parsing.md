@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / 方舟编程语言"]
+kits: ["ArkTS Kit / 方舟编程语言"]
 description: "介绍使用XmlPullParser解析XML的方法：包括解析XML标签和标签值、解析XML属性和属性值、解析XML事件类型和元素信息，并提供调用所有解析选项的完整场景示例，适用于从XML中提取业务数据。"
 keywords: [XML解析, XmlPullParser, 标签解析, 属性解析, 事件类型, 元素信息, 解析选项]
 doctype: guide
@@ -170,9 +170,9 @@ XML模块提供XmlPullParser类用于解析XML文本，输入为包含XML数据�
    console.info(str); // 打印所有属性及其值
    ```
  
-   输出结果如下所示：
+   输出结果如下所示（note节点的属性及属性值）：
    ```txt
-   importance high logged true // note节点的属性及属性值
+   importance high logged true
    ```
 
 

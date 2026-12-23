@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍C/C++下图片区域解码与下采样解码功能，通过cropRegion指定局部解码、desiredSize控制输出尺寸，降低Native层大图处理的内存占用和解码耗时。"
+keywords: [区域解码, 下采样解码, cropRegion, desiredSize, 大图预览, 局部解码, SetCropRegion, 内存优化]
+doctype: guide
+status: active
+---
+
 # 图片区域解码与下采样(C/C++)
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -41,7 +49,7 @@
        OH_DecodingOptions *ops = nullptr;
        OH_DecodingOptions_Create(&ops);
        
-       // 设置裁剪区域参数，使用SetCropRegion实现区域解码。
+       // 设置裁剪区域参数，使用OH_DecodingOptions_SetCropRegion实现区域解码。
        Image_Region region = {
            .x = 0,
            .y = 0,
@@ -84,7 +92,7 @@
 
 ### 开发步骤
 
-1. 参考[图片开发指导(C/C++)](image-source-c.md)创建OH_ImageSourceNative实例。
+1. 参考[使用Image_NativeModule完成图片解码](image-source-c.md)创建OH_ImageSourceNative实例。
 
 2. 设置`desiredSize`参数执行下采样解码。
 
@@ -138,7 +146,7 @@
 
 ### 开发步骤
 
-1. 参考[图片开发指导(C/C++)](image-source-c.md)创建OH_ImageSourceNative实例。
+1. 参考[使用Image_NativeModule完成图片解码](image-source-c.md)创建OH_ImageSourceNative实例。
 
 2. 同时设置`cropRegion`、`desiredSize`和`cropAndScaleStrategy`参数。
 
@@ -186,5 +194,5 @@
 
 ## 注意事项
 
-- 同时设置`cropRegion`和`desiredSize`时，建议设置`cropAndScaleStrategy`为`IMAGE_CROP_AND_SCALE_STRATEGY_CROP_FIRST`，以保证解码效果一致。
+- 同时设置`cropRegion`和`desiredSize`时，需要设置`cropAndScaleStrategy`参数，参数值推荐设置为`IMAGE_CROP_AND_SCALE_STRATEGY_CROP_FIRST`，以保证解码效果一致。
 - 对于原始像素内存超过2GB的图片，建议使用下采样解码避免内存溢出。

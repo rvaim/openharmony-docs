@@ -2,9 +2,10 @@
 <!--Kit: Sensor Service Kit-->
 <!--Subsystem: Sensors-->
 <!--Owner: @dilligencer-->
-<!--Designer: @LiuChao-->
+<!--Designer: @butterls-->
 <!--Tester: @zhaofangyuan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
+<!-- md-trans-meta sourceCommit=8c75259d212592fcf009846edc623807b82243fd translatedAt=2026-12-15T02:02:26.643Z pushedAt=2026-12-17T12:32:17.713Z nl=1 -->
 
 ## Overview
 
@@ -211,7 +212,7 @@ Obtains the sensor name. After the sensor name is obtained, the **sensorName** p
 | Name| Description|
 | -- | -- |
 | [Sensor_Info](capi-sensor-sensor-info.md)* sensor | Pointer to the sensor information.|
-| char *sensorName | Pointer to the sensor data.|
+| char *sensorName | Pointer to the sensor name.|
 | uint32_t *length | Pointer to the length, in bytes. Before the call, set this parameter to the buffer size. After the call, the actual name length is returned.|
 
 **Returns**
@@ -764,3 +765,5 @@ Obtains the callback function used to report sensor data.
 | Type| Description|
 | -- | -- |
 | int32_t | Operation result. If the operation is successful, <b>SENSOR_SUCCESS</b> is returned, indicating that the callback function has been successfully obtained. Otherwise, the error code defined in [Sensor_Result](capi-oh-sensor-type-h.md#sensor_result) is returned.|
+
+

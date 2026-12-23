@@ -1,3 +1,11 @@
+---
+kits: ["Ability Kit / 程序框架服务"]
+description: "介绍应用进程隔离机制的开发方法，涵盖静态指定进程、动态指定进程和模块独立进程三种方式的配置与使用场景，提升应用稳定性与安全性。"
+keywords: [进程隔离, 独立进程, 静态指定进程, 动态指定进程, 模块独立进程, UIAbility, module.json5]
+doctype: guide
+status: active
+---
+
 # 独立进程开发指导
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
@@ -150,7 +158,7 @@
 
 ### 开发步骤
 
-当需要将同一HAP的UIAbility运行在独立进程时，需HAP模块的[module.json5配置文件](../quick-start/module-configuration-file.md)中的[配置文件标签](../quick-start/module-configuration-file.md#配置文件标签)下添加isolationMode字段，将其配置为"isolationOnly"或"isolationFirst"。
+当需要将同一HAP的UIAbility运行在独立进程时，需在HAP模块的[module.json5配置文件](../quick-start/module-configuration-file.md)中，将`module`标签下的[isolationMode](../quick-start/module-configuration-file.md#配置文件标签)字段配置为`"isolationOnly"`或`"isolationFirst"`。
 
 以下示例以entry模块配置isolationOnly模式为例：
 

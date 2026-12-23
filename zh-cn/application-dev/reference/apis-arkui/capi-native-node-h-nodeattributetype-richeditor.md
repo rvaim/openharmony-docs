@@ -904,7 +904,7 @@ NODE_TEXT_EDITOR_UNDERLINE_COLOR = 22039
 ```
 
 开启下划线时，支持配置下划线颜色，支持属性设置、属性重置和属性获取。<br>
-需先设置NODE_TEXT_EDITOR_SHOW_UNDERLINE属性为1以开启下划线后，本属性设置才生效。<br>
+需先设置[NODE_TEXT_EDITOR_SHOW_UNDERLINE](#node_text_editor_show_underline)属性为1以开启下划线后，本属性设置才生效。<br>
 作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br>
 
 **起始版本：** 26.1.0
@@ -914,19 +914,19 @@ NODE_TEXT_EDITOR_UNDERLINE_COLOR = 22039
 
 | 参数项 | 描述 |
 | -- | -- |
-| .value[0].u32 | typing下划线颜色，表示键入时的下划线颜色，0xARGB类型。 |
-| .value[1].u32 | normal下划线颜色，表示非特殊状态时下划线颜色，0xARGB类型。 |
-| .value[2].u32 | error下划线颜色，表示错误时下划线颜色，0xARGB类型。 |
-| .value[3].u32 | disable下划线颜色，表示禁用时下划线颜色，0xARGB类型。 |
+| .value[0].u32 | 表示键入时的下划线颜色，0xARGB类型。 |
+| .value[1].u32 | 表示非特殊状态时下划线颜色，0xARGB类型。 |
+| .value[2].u32 | 表示错误时下划线颜色，0xARGB类型。 |
+| .value[3].u32 | 表示禁用时下划线颜色，0xARGB类型。 |
 
 **返回：**
 
 | 类型 | 说明 |
 | -- | -- |
-| .value[0].u32 | typing下划线颜色，表示键入时的下划线颜色，0xARGB类型。 |
-| .value[1].u32 | normal下划线颜色，表示非特殊状态时下划线颜色，0xARGB类型。 |
-| .value[2].u32 | error下划线颜色，表示错误时下划线颜色，0xARGB类型。 |
-| .value[3].u32 | disable下划线颜色，表示禁用时下划线颜色，0xARGB类型。 |
+| .value[0].u32 | 表示键入时的下划线颜色，0xARGB类型。 |
+| .value[1].u32 | 表示非特殊状态时下划线颜色，0xARGB类型。 |
+| .value[2].u32 | 表示错误时下划线颜色，0xARGB类型。 |
+| .value[3].u32 | 表示禁用时下划线颜色，0xARGB类型。 |
 
 ## NODE_TEXT_EDITOR_CARET_STYLE
 
@@ -1159,3 +1159,27 @@ NODE_TEXT_EDITOR_INPUT_FILTER = 22048
 | 类型 | 说明 |
 | -- | -- |
 | .string | 当前设置的输入过滤正则表达式字符串。 |
+
+## NODE_TEXT_EDITOR_SHOW_KEYBOARD_ON_FOCUS
+
+```c
+NODE_TEXT_EDITOR_SHOW_KEYBOARD_ON_FOCUS = 22049
+```
+
+设置TextEditor组件获取焦点时是否弹出软键盘，支持属性设置、属性重置和属性获取接口。<br>
+作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br>
+
+**起始版本：** 26.1.0
+
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| .value[0].i32 | 是否弹出软键盘。默认值1。<br>0表示获取焦点时不弹出软键盘，1表示获取焦点时弹出软键盘。 |
+
+**返回：**
+
+| 类型 | 说明 |
+| -- | -- |
+| .value[0].i32 | 是否弹出软键盘。1表示弹出软键盘，0表示不弹出软键盘。 |

@@ -1,11 +1,20 @@
+---
+kits: ["ArkTS Kit"]
+description: "Describes how to use Node-API extensions to create strong references to ArkTS objects and manage them through APIs such as napi_create_strong_reference, with faster creation than napi_ref."
+keywords: [Node-API, strong references, napi_create_strong_reference, napi_ref, reference management, object references, reference efficiency]
+doctype: guide
+status: active
+---
+
 # Creating a Strong Reference to an ArkTS Object Using Node-API Extension APIs
 
-<!--Kit: NDK-->
+<!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @xliu-huanwei; @shilei123; @huanghello-->
+<!--Owner: @shilei123; @liudachuan3-->
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
-<!--Adviser: @fang-jinxu-->
+<!--Adviser: @k1ngqaquuu-->
+<!-- md-trans-meta sourceCommit=3c06847f05c6154f9d2766df2050031a219b3d6e translatedAt=2026-12-10T08:18:41.014Z nl=1 -->
 
 OpenHarmony provides the **napi_strong_ref** APIs to create strong references, which is more efficient than the **napi_ref** APIs.
 

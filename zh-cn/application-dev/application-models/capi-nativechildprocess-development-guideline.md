@@ -1,3 +1,11 @@
+---
+kits: ["Ability Kit / 程序框架服务"]
+description: "面向Native层多进程编程，介绍通过C API创建Native子进程、获取启动参数、终止子进程及监听异常退出等能力的开发方法。"
+keywords: [Native子进程, C API, OH_Ability_CreateNativeChildProcessWithConfigs, OH_Ability_StartNativeChildProcessWithConfigs, IPC通信, 子进程退出监听, 进程隔离]
+doctype: guide
+status: active
+---
+
 # 子进程开发指导（C/C++）
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
@@ -260,7 +268,7 @@
     extern "C" {
     /**
      * 子进程的入口函数，实现子进程的业务逻辑
-     * 函数名称可以自定义，在主进程调用OH_Ability_StartNativeChildProcessWithConfigs方法时指定，此示例中为Main
+     * 函数名称可以自定义，在主进程调用childProcessManager.startNativeChildProcess时通过entryPoint参数指定，此示例中为Main
      * 函数返回后子进程退出
      */
     void Main(NativeChildProcess_Args args)
@@ -473,7 +481,7 @@
     {
         Ability_NativeChildProcess_ErrCode ret = OH_Ability_KillChildProcess(pid);
         if (ret != NCP_NO_ERROR) {
-            // 子进程未成功杀死的异常处理
+            // 终止子进程失败，进行异常处理
         }
         // ...
     }
@@ -501,9 +509,9 @@
 
 2. 注册和解注册Native子进程异常退出回调。
 
-    调用[OH_Ability_RegisterNativeChildProcessExitCallback](../reference/apis-ability-kit/capi-native-child-process-h.md#oh_ability_registernativechildprocessexitcallback)注册Native子进程，如果返回值为NCP_NO_ERROR表示注册成功。
+    调用[OH_Ability_RegisterNativeChildProcessExitCallback](../reference/apis-ability-kit/capi-native-child-process-h.md#oh_ability_registernativechildprocessexitcallback)注册Native子进程退出回调，如果返回值为NCP_NO_ERROR表示注册成功。
 
-    调用[OH_Ability_UnregisterNativeChildProcessExitCallback](../reference/apis-ability-kit/capi-native-child-process-h.md#oh_ability_unregisternativechildprocessexitcallback)解注册Native子进程，如果返回值为NCP_NO_ERROR表示解注册成功。
+    调用[OH_Ability_UnregisterNativeChildProcessExitCallback](../reference/apis-ability-kit/capi-native-child-process-h.md#oh_ability_unregisternativechildprocessexitcallback)解注册Native子进程退出回调，如果返回值为NCP_NO_ERROR表示解注册成功。
 
     <!-- @[register_native_child_process_exit](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/NativeChildProcessExit/entry/src/main/cpp/MainProcessFile.cpp) -->
     

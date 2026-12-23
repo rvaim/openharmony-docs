@@ -3,8 +3,8 @@
 <!--Subsystem: DistributedSched-->
 <!--Owner: @hobbycao-->
 <!--Designer: @gsxiaowen-->
-<!--Tester: @hanjiawei-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Tester: @zhaodengqi-->
+<!--Adviser: @hu-zhiqiang1-->
 
 
 ## 简介
@@ -53,6 +53,8 @@
 
 - 双端设备登录同账号的场景下，支持相同或不同bundleName的应用间协同；非同账号场景下，系统侧会校验应用AppID，仅支持相同AppID的应用间协同。
 
+- 从Phone等设备向Car设备发起协同连接时，默认连接Car设备中控屏所在用户空间的应用，不支持指定副驾屏、后排屏等其它用户空间的应用作为协同连接目标。
+
 - 字节流、图片以及传输流的能力仅支持系统应用。
 
 - 业务协同完毕后需及时结束协同状态。为了系统的安全和资源合理利用考虑，未申请长时任务的应用，在锁屏或退至后台5秒以上，会被结束掉协同生命周期。
@@ -73,7 +75,7 @@
 ### 搭建环境
 
 1. 在PC上安装[DevEco Studio](https://developer.huawei.com/consumer/cn/download/deveco-studio)，要求版本在4.1及以上。
-2. 将public-SDK更新到API 18或以上，更新SDK的具体操作可参见[更新指南](../tools/openharmony-sdk-upgrade-assistant.md)。
+2. 将public-SDK更新到API 18或以上。
 3. 用USB线缆将两台调试设备（设备A和设备B）连接到PC。
 4. 打开设备A和设备B的Wi-Fi和蓝牙。如果登录同一个华为账号，则设备间会进行自组网；非同账号环境下，需先通过[设备发现](devicemanager-guidelines.md#设备发现开发指导)和[设备绑定](devicemanager-guidelines.md#设备绑定开发指导)建立可信关系以完成组网。
 
@@ -110,7 +112,7 @@ hidumper -s 4700 -a "buscenter -l remote_device_info"
 | on(type:&nbsp;'connect'&nbsp;\| &nbsp;'disconnect'&nbsp;\| &nbsp;'receiveMessage'&nbsp;\| &nbsp;'receiveData',&nbsp;sessionId:&nbsp;number,&nbsp;callback:&nbsp;Callback&lt;EventCallbackInfo&gt;):&nbsp;void | 监听connect/disconnect/receiveMessage/receiveData事件。 |
 | off(type:&nbsp;'connect'&nbsp;\| &nbsp;'disconnect'&nbsp;\| &nbsp;'receiveMessage'&nbsp;\| &nbsp;'receiveData',&nbsp;sessionId:&nbsp;number,&nbsp;callback?:&nbsp;Callback&lt;EventCallbackInfo&gt;):&nbsp;void | 取消connect/disconnect/receiveMessage/receiveData事件的监听。 |
 | sendMessage(sessionId:&nbsp;number,&nbsp;msg:&nbsp;string):&nbsp;Promise&lt;void&gt;; | 发送文本信息。 |
-|<!--DelRow--> sendData(sessionId:&nbsp;number,&nbsp;data:&nbsp;ArrayBuffer):&nbsp;Promise&lt;void&gt;; | 发送字节流（仅支持系统应用调用）。 |
+|<!--DelRow--> sendData(sessionId:&nbsp;number,&nbsp;data:&nbsp;ArrayBuffer):&nbsp;Promise&lt;void&gt;; | 发送字节流。 |
 |<!--DelRow--> sendImage(sessionId:&nbsp;number,&nbsp;image:&nbsp;image.PixelMap):&nbsp;Promise&lt;void&gt;; | 发送图片（仅支持系统应用调用）。 |
 |<!--DelRow--> createStream(sessionId:&nbsp;number,&nbsp;param:&nbsp;StreamParam):&nbsp;Promise&lt;number&gt;; | 创建传输流（仅支持系统应用调用）。 |
 |<!--DelRow--> destroyStream(sessionId:&nbsp;number):&nbsp;void; | 关闭传输流（仅支持系统应用调用）。 |
@@ -148,7 +150,6 @@ import {abilityConnectionManager, distributedDeviceManager } from '@kit.Distribu
 let dmClass: distributedDeviceManager.DeviceManager;
 
 function initDmClass(): void {
-  // 其中createDeviceManager接口为系统API
   try {
     dmClass = distributedDeviceManager.createDeviceManager('com.example.remotephotodemo');
   } catch (err) {
@@ -205,7 +206,7 @@ function getRemoteDeviceId(): string | undefined {
     let context = this.getUIContext().getHostContext();
     try {
       this.sessionId = abilityConnectionManager.createAbilityConnectionSession('collabTest', context, peerInfo, connectOption);
-      hilog.info(0x0000, 'testTag', 'createSession sessionId is', this.sessionId);
+      hilog.info(0x0000, 'testTag', 'createSession sessionId is %{public}s', `${this.sessionId}`);
       abilityConnectionManager.connect(this.sessionId).then((connectResult) => {
         if (!connectResult.isConnected) {
           hilog.error(0x0000, 'testTag', 'connect failed');
@@ -215,7 +216,7 @@ function getRemoteDeviceId(): string | undefined {
         hilog.error(0x0000, 'testTag', 'connect failed');
       })
     } catch (error) {
-      hilog.error(0x0000, 'testTag', error);
+      hilog.error(0x0000, 'testTag', 'createSession failed: %{public}s', JSON.stringify(error));
     }
   }
 ```
@@ -260,7 +261,7 @@ createSessionFromWant(collabParam: Record<string, Object>): number {
   try {
     sessionId = abilityConnectionManager.createAbilityConnectionSession('collabTest', this.context, peerInfo, options);
   } catch (error) {
-    console.error(error);
+    console.error(TAG + 'createSession failed: ' + JSON.stringify(error));
   }
   return sessionId;
 }
@@ -310,13 +311,13 @@ registerSessionEvent(sessionId: number) {
   abilityConnectionManager.sendMessage(this.sessionId, "message send success").then(() => {
     hilog.info(0x0000, 'testTag', "sendMessage success");
   }).catch(() => {
-    hilog.error(0x0000, 'testTag', "connect failed");
+    hilog.error(0x0000, 'testTag', "sendMessage failed");
   })
   ```
 
 **2.发送字节流数据**
 
-应用连接成功后，开发者可在设备A或者设备B上调用sendData()方法给对端应用发送字节数据（仅支持系统应用调用）。
+应用连接成功后，开发者可在设备A或者设备B上调用sendData()方法给对端应用发送字节数据。
 
   ```ts
   import { abilityConnectionManager } from '@kit.DistributedServiceKit';
@@ -364,7 +365,7 @@ registerSessionEvent(sessionId: number) {
           abilityConnectionManager.sendImage(this.sessionId, pixelMap)
         });
       } else {
-        hilog.info(0x0000, 'testTag', 'imageSourceApi is undefined');
+        hilog.error(0x0000, 'testTag', 'imageSourceApi is undefined');
       }
     })
   } catch (error) {
@@ -388,7 +389,7 @@ registerSessionEvent(sessionId: number) {
       format: 1
     }
     let surfaceId = abilityConnectionManager.getSurfaceId(streamId, surfaceParam);
-    hilog.info(0x0000, 'testTag', 'surfaceId is'+surfaceId);
+    hilog.info(0x0000, 'testTag', 'surfaceId is ' + surfaceId);
     AppStorage.setOrCreate<string>('surfaceId', surfaceId);
     abilityConnectionManager.startStream(streamId);
   })
@@ -404,7 +405,7 @@ registerSessionEvent(sessionId: number) {
 
   hilog.info(0x0000, 'testTag', 'disconnectRemoteAbility begin');
   if (this.sessionId == -1) {
-    hilog.info(0x0000, 'testTag', 'Invalid session ID.');
+    hilog.error(0x0000, 'testTag', 'Invalid session ID.');
   return;
   }
   abilityConnectionManager.disconnect(this.sessionId);
@@ -423,7 +424,7 @@ registerSessionEvent(sessionId: number) {
 3. 点击设备A应用的“sendData”按钮，此时设备B上的应用会触发on()方法的回调，接收该字节流。
 4. 点击设备A应用的“sendImage”按钮，此时设备B上的应用会触发on()方法的回调，接收该图片。
 5. 点击设备A应用的“启动传输流”按钮，此时设备B上的应用会触发on()方法的回调，接收传输流内容。
-6. 点击设备A或设备B应用的“disconnect”按钮，此时双端会断开连接，触发connect()接口的回调，将断连信息上报给双端应用。
+6. 点击设备A或设备B应用的“disconnect”按钮，此时双端会断开连接，触发disconnect()接口的回调，将断连信息上报给双端应用。
 
 ## 常见问题
 

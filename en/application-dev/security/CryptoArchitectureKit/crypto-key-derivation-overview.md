@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=fd500ca82713c7732ea8f0441b20e4da66f10c9e translatedAt=2026-10-30T03:47:28.867Z pushedAt=2026-10-30T07:25:34.552Z nl=1 -->
+<!-- md-trans-meta sourceCommit=17e3e070005d0e82715fa22f71354a4f59082daf translatedAt=2026-12-10T02:53:36.250Z pushedAt=2026-12-10T06:50:23.118Z nl=1 -->
 
 A key derivation function (KDF) is a cryptographic algorithm that derives one or more secret keys from a secret value by using a pseudorandom function (PRF). It can be used to stretch keys into longer keys or to obtain keys in the required format.
 
@@ -66,11 +66,11 @@ You can use the following formula to calculate the memory:<br>Memory (in bytes) 
 
 | KDF Algorithm| String Parameter| API Version|
 | -------- | -------- | -------- |
-| SCRYPT | SCRYPT | 16+ |
+| SCRYPT | SCRYPT | 18+ |
 
 ## X963KDF
 
-X963KDF is a key derivation function (KDF) based on HMAC. It is usually used with elliptic curves to generate keys.
+The X963KDF algorithm is the key derivation function defined in ANSI X9.63. It is typically used in combination with elliptic curves to generate keys.
 
 | KDF Algorithm| HMAC Algorithm| String Parameter| API Version|
 | -------- | -------- | -------- | -------- |

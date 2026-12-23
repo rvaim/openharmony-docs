@@ -1,3 +1,11 @@
+---
+kits: ["ArkGraphics 2D / 方舟2D图形服务"]
+description: "介绍使用OH_Drawing_TypographyHandler构建段落并设置文本对齐、颜色、字号与字重，排版后绘制到画布并完成内存释放的完整流程。"
+keywords: [简单文本, 文本样式, 段落样式, 文本对齐, 文本绘制, 排版, 释放内存, Canvas]
+doctype: guide
+status: active
+---
+
 # 简单文本绘制与显示（C/C++）
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->
@@ -78,7 +86,7 @@
    OH_Drawing_TypographyPaint(typography, cCanvas_, 0, 100);
    ```
 
-6. 释放内存
+6. 释放内存。
 
    <!-- @[drawing_simple_text_c_destroy](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/NDKDrawingSimpleText/entry/src/main/cpp/samples/sample_bitmap.cpp) -->
    

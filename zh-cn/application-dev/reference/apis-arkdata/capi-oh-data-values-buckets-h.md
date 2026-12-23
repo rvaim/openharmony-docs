@@ -58,6 +58,10 @@ OH_Data_VBuckets *OH_VBuckets_Create(void)
 | -------------------------------------------- | ------------------------------------------------------------ |
 | [OH_Data_VBuckets](capi-rdb-oh-data-vbuckets.md) * | 执行成功时返回指向[OH_Data_VBuckets](capi-rdb-oh-data-vbuckets.md)实例的指针。否则返回nullptr。<br>使用完成后，必须通过[OH_VBuckets_Destroy](capi-oh-data-values-buckets-h.md#oh_vbuckets_destroy)接口释放内存。 |
 
+**参考：**
+
+[OH_VBuckets_Destroy](capi-oh-data-values-buckets-h.md#oh_vbuckets_destroy)
+
 ### OH_VBuckets_Destroy()
 
 ```c
@@ -67,6 +71,8 @@ int OH_VBuckets_Destroy(OH_Data_VBuckets *buckets)
 **描述**
 
 销毁OH_Data_VBuckets对象。
+
+本接口仅销毁OH_Data_VBuckets对象本身，不会销毁已通过[OH_VBuckets_PutRow()](#oh_vbuckets_putrow)或[OH_VBuckets_PutRows()](#oh_vbuckets_putrows)添加的各行，各行须由调用者自行销毁。
 
 **起始版本：** 18
 
@@ -93,6 +99,10 @@ int OH_VBuckets_PutRow(OH_Data_VBuckets *buckets, const OH_VBucket *row)
 
 添加OH_VBucket类型数据。
 
+本接口仅将row的指针添加到OH_Data_VBuckets对象中，不拷贝row中的数据，也不接管row的所有权。row的生命周期由调用者管理：row须在所有使用该OH_Data_VBuckets对象的接口（例如[OH_Rdb_BatchInsert()](capi-relational-store-h.md#oh_rdb_batchinsert)）执行完成前保持有效，之后才可通过row的[destroy()](capi-rdb-oh-vbucket.md#destroy)方法销毁。
+
+若row提前被销毁，OH_Data_VBuckets将持有悬垂指针，后续接口对其解引用属于未定义行为（use-after-free），可能崩溃或产生不可预期结果。
+
 **起始版本：** 18
 
 
@@ -101,7 +111,7 @@ int OH_VBuckets_PutRow(OH_Data_VBuckets *buckets, const OH_VBucket *row)
 | 参数项                                                | 描述                                                         |
 | ----------------------------------------------------- | ------------------------------------------------------------ |
 | [OH_Data_VBuckets](capi-rdb-oh-data-vbuckets.md) *buckets | 表示指向[OH_Data_VBuckets](capi-rdb-oh-data-vbuckets.md)实例的指针。 |
-| const [OH_VBucket](capi-rdb-oh-vbucket.md) *row           | 表示指向[OH_VBucket](capi-rdb-oh-vbucket.md)实例的指针。         |
+| const [OH_VBucket](capi-rdb-oh-vbucket.md) *row           | 表示指向[OH_VBucket](capi-rdb-oh-vbucket.md)实例的指针，所有权归调用者。 |
 
 **返回：**
 
@@ -118,6 +128,8 @@ int OH_VBuckets_PutRows(OH_Data_VBuckets *buckets, const OH_Data_VBuckets *rows)
 **描述**
 
 添加OH_Data_VBuckets类型数据。
+
+与[OH_VBuckets_PutRow()](#oh_vbuckets_putrow)相同，本接口仅添加rows中各行的指针，不拷贝数据，也不接管所有权。各行须在相关操作（例如[OH_Rdb_BatchInsert()](capi-relational-store-h.md#oh_rdb_batchinsert)）执行完成前保持有效，并由调用者销毁。
 
 **起始版本：** 18
 

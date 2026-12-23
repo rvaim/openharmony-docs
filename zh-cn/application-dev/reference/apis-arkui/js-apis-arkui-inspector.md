@@ -359,7 +359,7 @@ offDrawChildren(callback?: Callback\<number[]\>): void
 
 | 参数名   | 类型   | 必填 | 说明                                                         |
 | -------- | ------ | ---- | ------------------------------------------------------------ |
-| callback | [Callback](./arkui-ts/ts-types.md#callback12)\<number[]\>   | 否   | 需要取消注册的回调，如果参数缺省则取消注册该句柄下所有的回调。callback需要和[onDrawChildren](#ondrawchildren24)方法中的callback为相同对象时才能取消回调成功。 |
+| callback | [Callback](./arkui-ts/ts-types.md#callback12)\<number[]\>   | 否   | 需要取消注册的回调，如果参数缺省则取消注册该句柄下所有的回调。callback需要和[onDrawChildren()](#ondrawchildren24)方法中的callback为相同对象时才能取消回调成功。 |
 
 **示例：**
 

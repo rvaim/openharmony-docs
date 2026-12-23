@@ -1,4 +1,4 @@
-# 绑定半模态页面（bindSheet）
+# 绑定半模态页面 (bindSheet)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @hehongyang3-->
@@ -28,6 +28,18 @@
 | onAppear    | () => void  | 半模态页面显示（动画结束后）回调函数。  |
 | onWillDisappear | () => void | 半模态页面回退（动画开始前）回调函数。 |
 | onDisappear |() => void  | 半模态页面回退（动画结束后）回调函数。     |
+
+## 不同窗口尺寸下支持的半模态形态
+
+不同窗口宽度与高度组合下，半模态支持的形态如下表所示。
+
+| 宽高比\\窗口宽度 | <320vp | [320vp, 600vp) | [600vp, 840vp) | [840vp, 1440vp) | >=1440vp |
+|-------|---------|-----|-----|-----|-----|
+| >(9:7.2)   | 支持样式：底部样式、全屏样式。<br>默认样式：底部样式。     | 支持样式：底部样式、全屏样式。<br>默认样式：底部样式。 | 支持样式：PC/2in1设备、Tablet设备支持全部样式，其他只支持底部样式。<br>默认样式：PC/2in1设备、Tablet设备默认为居中样式，其他默认为底部样式。<br>**说明：**<br> 当`$r('sys.string.ohos_id_sheet_bottom')`资源为“center”时，只支持设置底部样式。| 支持样式：支持全部样式。<br>默认样式：当`$r('sys.string.ohos_id_sheet_bottom')`资源值为“center”时，默认为居中样式，当`$r('sys.string.ohos_id_sheet_bottom')`资源为“popup”时，默认为气泡样式。 | 支持样式：支持全部样式。<br>默认样式：气泡样式。 |
+| [9:7.2, 9:10.8]  |  支持样式：底部样式、全屏样式。<br>默认样式：底部样式。    | 支持样式：底部样式、全屏样式。<br>默认样式：底部样式。 | 支持样式：支持全部样式。<br>默认样式：居中样式。 | 支持样式：支持全部样式。<br>默认样式：气泡样式。 | 支持样式：支持全部样式。<br>默认样式：气泡样式。 |
+| <(9:10.8)  |  支持样式：底部样式、全屏样式。<br>默认样式：底部样式。    | 支持样式：底部样式、全屏样式。<br>默认样式：底部样式。 | 支持样式：支持全部样式。<br>默认样式：居中样式。 | 支持样式：支持全部样式。<br>默认样式：气泡样式。 | 支持样式：支持全部样式。<br>默认样式：气泡样式。 |
+
+半模态通过设置[preferType](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sheet-transition.md#sheetoptions)指定弹窗样式，例如设置BOTTOM为底部弹窗，具体示例及效果请参考[示例1](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sheet-transition.md#示例1不同高度的半模态弹窗)；设置CENTER为居中弹窗；设置POPUP为气泡弹窗；设置SIDE为侧边弹窗，具体示例及效果请参考[示例8](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sheet-transition.md#示例8半模态side侧边样式)；设置CONTENT_COVER为全屏弹窗，具体示例及效果请参考[示例9](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sheet-transition.md#示例9半模态contentcover全屏样式)；设置CENTER_LARGE为居中的大尺寸弹窗，具体示例及效果请参考[SheetType](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sheet-transition.md#sheettype11枚举说明)的示例。
 
 ## 使用嵌套滚动交互
 
@@ -124,21 +136,21 @@ struct SheetDemo {
 
 ![sheetTwo](figures/sheetTwo.PNG)
 
-## 二次确认能力
+## 设置是否关闭半模态弹窗
 
 推荐使用onWillDismiss，此接口支持在回调中处理二次确认，或自定义关闭行为。
 
 > **说明：** 
 >
 > 声明onWillDismiss后，半模态页面的所有关闭操作，包括侧滑、点击关闭按钮、点击蒙层和下拉关闭，都需通过调用dismiss方法来实现。若未实现此逻辑，半模态页面将无法响应上述关闭操作。
-<!-- @[onWillDismiss_Dismiss](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/BindSheet/entry/src/main/ets/pages/bindSheet/template11/OnWillDismiss_Dismiss.ets) -->  
+<!-- @[onWillDismiss_Dismiss](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/BindSheet/entry/src/main/ets/pages/bindSheet/template11/OnWillDismiss_Dismiss.ets) -->
 
 ``` TypeScript
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
-const TAG = '[Sample_SupportingAgingFriendly]';
+const TAG = '[Sample_OnWillDismiss]';
 const DOMAIN = 0xF811;
-const BUNDLE = 'SupportingAgingFriendly_';
+const BUNDLE = 'OnWillDismiss_';
 
 @Entry
 @Component
@@ -215,9 +227,9 @@ struct OnWillDismiss_Dismiss {
 下述示例显示半模态页面只在下滑的时候关闭。
 
 ```ts
-onWillDismiss: ((DismissSheetAction: DismissSheetAction) => {
-  if (DismissSheetAction.reason === DismissReason.SLIDE_DOWN) {
-    DismissSheetAction.dismiss();// 注册dismiss行为
+onWillDismiss: ((dismissSheetAction: DismissSheetAction) => {
+  if (dismissSheetAction.reason === DismissReason.SLIDE_DOWN) {
+    dismissSheetAction.dismiss();// 调用dismiss关闭半模态
   }
 }),
 ```
@@ -229,23 +241,23 @@ onWillDismiss: ((DismissSheetAction: DismissSheetAction) => {
 具体代码如下，在半模态下滑的时候无需回弹。
 
 ```ts
-onWillDismiss: ((DismissSheetAction: DismissSheetAction) => {
-  if (DismissSheetAction.reason === DismissReason.SLIDE_DOWN) {
-    DismissSheetAction.dismiss();// 注册dismiss行为
+onWillDismiss: ((dismissSheetAction: DismissSheetAction) => {
+  if (dismissSheetAction.reason === DismissReason.SLIDE_DOWN) {
+    dismissSheetAction.dismiss();// 调用dismiss关闭半模态
   }
 }),
 
-onWillSpringBackWhenDismiss: ((SpringBackAction: SpringBackAction) => {
+onWillSpringBackWhenDismiss: ((springBackAction: SpringBackAction) => {
 // 没有注册springBack，下拉半模态页面无回弹行为
 }),
 ```
 
-## 半模态支持避让中轴
+## 设置半模态避让中轴
 
-半模态从API version 14开始支持中轴避让，当前在2in1设备默认开启（仅窗口处于瀑布模式时产生避让）中轴避让能力，且在2in1设备默认避让区域为上半屏。开发者可以通过[SheetOptions](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sheet-transition.md#sheetoptions)的enableHoverMode主动设置是否避让中轴，及[SheetOptions](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sheet-transition.md#sheetoptions)的hoverModeArea设置避让中轴后显示区域。
+半模态从API version 14开始支持中轴避让，当前在PC/2in1设备默认开启（仅窗口处于瀑布模式时产生避让）中轴避让能力，且在PC/2in1设备默认避让区域为上半屏。开发者可以通过[SheetOptions](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sheet-transition.md#sheetoptions)的enableHoverMode主动设置是否避让中轴，及[SheetOptions](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sheet-transition.md#sheetoptions)的hoverModeArea设置避让中轴后显示区域。
 
 - 半模态中轴避让不支持控件子窗能力，[SheetOptions](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sheet-transition.md#sheetoptions)中的showInSubWindow为true的场景。
-- 2in1设备上需同时满足窗口处于瀑布模式才会产生避让。
+- PC/2in1设备上需同时满足窗口处于瀑布模式才会产生避让。
 
 完整示例代码如下：
 <!-- @[SheetTransitionExample](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/BindSheet/entry/src/main/ets/pages/bindSheet/template12/SheetTransitionExample.ets) -->

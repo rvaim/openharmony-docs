@@ -8,13 +8,22 @@
 
 ## 概述
 
-拍照是相机的重要功能之一，拍照模块基于相机复杂的逻辑，为了保证用户拍出的照片质量，在中间步骤可以设置分辨率、闪光灯、焦距、照片质量及旋转角度等信息。 
+从API版本21开始，支持拍照功能。拍照是相机的重要功能之一，拍照模块基于相机复杂的逻辑，为了保证用户拍出的照片质量，在中间步骤可以设置分辨率、闪光灯、焦距、照片质量及旋转角度等信息。 
 
 目前相机开发有两种相机拍照方案，分别是相机[分段式拍照](./camera-deferred-capture.md)和相机单段式拍照（**本文将以单段式拍照为基础进行说明**）。 
 
 - 分段式拍照是指相机拍照既可以输出低质量图用作缩略图，提升用户感知拍照速度，也可以使用高质量图保证最后的成图质量达到系统相机的水平。满足了图像处理算法的需求的同时，又不会阻塞前台的拍照速度，构筑相机性能竞争力，提升用户体验。 
 - 单段式拍照是指在拍照过程中通过多帧融合以及多个底层算法处理之后返回一张高质量图片，所以Shot2See（用户点击拍照控件到在缩略图显示区域显示缩略图的过程）完成时延较长。此外，单段式拍照支持通过[高性能拍照](#高性能拍照)功能调整[画质优先策略](#画质优先策略)，以加快出图速度或提升图片质量。 
- 
+
+在开发相机应用时，需要先[申请相关权限](camera-preparation.md)。
+
+在使用拍照功能前建议开发者查看[相机开发指导(ArkTS)](camera-device-management.md)的具体章节，了解[设备输入](camera-device-input.md)、[会话管理](camera-session-management.md)等单个流程。
+
+## 开发流程
+
+在获取到相机支持的输出流能力后，开始创建拍照流，开发流程如下。
+
+![Photographing Development Process](figures/photographing-development-process.png)
 
 ## 开发步骤
 
@@ -49,15 +58,35 @@
 
 3. 通过[getSupportedOutputCapability](../../reference/apis-camera-kit/arkts-apis-camera-CameraManager.md#getsupportedoutputcapability11)接口获取镜头支持的[CameraOutputCapability](../../reference/apis-camera-kit/arkts-apis-camera-i.md#cameraoutputcapability)列表。
 
-   ```ts
-   function getSupportedOutputCapability(cameraManager: camera.CameraManager, cameraDevice: camera.CameraDevice): camera.CameraOutputCapability | undefined
-   {
+   <!-- @[camera_getSupportedOutputCapability](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+
+   ``` TypeScript
+   async getSupportedOutputCapabilityFn(cameraDevice: camera.CameraDevice, cameraManager: camera.CameraManager,
+     sceneMode: camera.SceneMode): Promise<camera.CameraOutputCapability | undefined> {
+     let cameraOutputCapability: camera.CameraOutputCapability;
      try {
-       // 接口传入要使能的模式。
-       return cameraManager.getSupportedOutputCapability(cameraDevice, camera.SceneMode.NORMAL_PHOTO);
+       // 获取相机设备支持的输出流能力。
+       cameraOutputCapability = cameraManager.getSupportedOutputCapability(cameraDevice, sceneMode);
+       if (!cameraOutputCapability) {
+         console.error(`cameraManager.getSupportedOutputCapability error`);
+         return undefined;
+       }
+       console.info(`outputCapability: ${JSON.stringify(cameraOutputCapability)}`);
+       // 以NORMAL_PHOTO模式为例，需要添加预览流、拍照流。
+       // previewProfiles属性为获取当前设备支持的预览输出流。
+       let previewProfilesArray: camera.Profile[] = cameraOutputCapability.previewProfiles;
+       if (!previewProfilesArray) {
+         console.error(`createOutput previewProfilesArray == null || undefined`);
+       }
+       // photoProfiles属性为获取当前设备支持的拍照输出流。
+       let photoProfilesArray: camera.Profile[] = cameraOutputCapability.photoProfiles;
+       if (!photoProfilesArray) {
+         console.error(`createOutput photoProfilesArray == null || undefined`);
+       }
+       return cameraOutputCapability;
      } catch (error) {
        let err = error as BusinessError;
-       console.error(`failed to getSupportedOutputCapability, err code: ${err.code}`);
+       console.error(`getSupportedOutputCapability failed, err code: ${err.code}`);
        return undefined;
      }
    }
@@ -74,7 +103,7 @@
      cameraOutputCapability: camera.CameraOutputCapability): camera.PhotoOutput | undefined {
      let photoProfilesArray: camera.Profile[] = cameraOutputCapability.photoProfiles;
      if (!photoProfilesArray || photoProfilesArray.length === 0) {
-       console.error('photoProfilesArray is null or []');
+       console.error(`photoProfilesArray is null or []`);
      }
      let photoOutput: camera.PhotoOutput | undefined = undefined;
      try {
@@ -102,16 +131,16 @@
    setPhotoOutputCb(photoOutput: camera.PhotoOutput, context: Context) {
      // 设置回调之后，调用photoOutput的capture方法，就会将拍照的buffer回传到回调中。
      photoOutput.on('photoAvailable', (errCode: BusinessError, photo: camera.Photo): void => {
-       console.info('getPhoto start');
+       console.info(`getPhoto start`);
        if (errCode || photo === undefined) {
          console.error(`getPhoto failed, err: ${errCode}`);
          return;
        }
-         // 如需要在图库中看到所保存的图片、视频资源，请使用用户无感的安全控件创建媒体资源。
-         this.mediaLibSavePhotoSingle(context, photo.main)
+       // 如需要在图库中看到所保存的图片、视频资源，请使用用户无感的安全控件创建媒体资源。
+       this.mediaLibSavePhotoSingle(context, photo.main)
      });
    }
-   
+
    mediaLibSavePhotoSingle(context: Context, imageObj: image.Image) {
      imageObj.getComponent(image.ComponentType.JPEG, async (errCode: BusinessError, component: image.Component) => {
        if (errCode || component === undefined) {
@@ -234,19 +263,11 @@
    
    ``` TypeScript
    capture(captureLocation?: camera.Location): void {
-     let captureLocationDefault: camera.Location = {
-       latitude: 0,
-       longitude: 0,
-       altitude: 0
-     };
-     if (captureLocation != undefined) {
-       captureLocationDefault = captureLocation;
-     }
      let settings: camera.PhotoCaptureSetting = {
        quality: camera.QualityLevel.QUALITY_LEVEL_HIGH,  // 设置图片质量高。
        // 设置图片旋转角度的camera.ImageRotation.ROTATION_0是通过说明中获取拍照角度的getPhotoRotation方法获取的值进行设置。
        rotation: camera.ImageRotation.ROTATION_0,
-       location: captureLocation,  // 设置图片地理位置。
+       location: captureLocation,  // 设置图片地理位置，未传入时不设置。
        mirror: false  // 设置镜像使能开关(默认关)。
      };
      try {
@@ -256,10 +277,10 @@
        }
        this.photoOutput.capture(settings, (err: BusinessError) => {
          if (err) {
-           console.error(`Failed to capture the photo. error: ${err}`);
+           console.error(`Failed to capture the photo. error: ${err.code}`);
            return;
          }
-         console.info('Callback invoked to indicate the photo capture request success.');
+         console.info(`Callback invoked to indicate the photo capture request success.`);
        });
      } catch (error) {
        console.error(`capture call failed. error: ${error}`);
@@ -293,168 +314,98 @@
 
 ### 开发步骤
 
+使用高性能拍照。
+
+   <!-- @[camera_enableHighPerfCapture](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+   
+   ``` TypeScript
+   async modeSwitchToHigh(photoSession: camera.PhotoSession, photoOutput: camera.PhotoOutput): Promise<void> {
+     try {
+       if (photoSession) {
+         let quality: camera.PhotoQualityPrioritization = camera.PhotoQualityPrioritization.HIGH_QUALITY;
+         let isSupported = false;
+         isSupported = photoOutput.isPhotoQualityPrioritizationSupported(quality);
+         if (isSupported) {
+           photoOutput.setPhotoQualityPrioritization(quality);
+         } else {
+           console.error(`session is not supported`);
+         }
+       } else {
+         console.error(`session is null`);
+       }
+     } catch {
+       console.error(`catch error`);
+     }
+   }
+   ```
+
 高性能拍照相关接口需要在[会话管理(ArkTS)](camera-session-management.md)流程的使能步骤中进行调用。  
 
 具体调用时机如下：  
 
 - 在[会话管理(ArkTS)](camera-session-management.md)流程的使能步骤中的[commitConfig](../../reference/apis-camera-kit/arkts-apis-camera-Session.md#commitconfig11)结束之后进行调用。 
 
-  ```ts
-  async function startSession(photoSession: camera.PhotoSession, cameraInput: camera.CameraInput, previewOutput: camera.PreviewOutput, photoOutput: camera.PhotoOutput): Promise<void> {
+  <!-- @[camera_useHighPerfCapture](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+  
+  ``` TypeScript
+  async startSessionWithHighPerf(photoSession: camera.PhotoSession, cameraInput: camera.CameraInput,
+    previewOutput: camera.PreviewOutput, photoOutput: camera.PhotoOutput): Promise<void> {
     try {
       photoSession.addInput(cameraInput);
-    } catch (error) {
-      let err = error as BusinessError;
-      console.error(`Failed to addInput. error: ${err.code}`);
-    }
-    let canAddPreviewOutput : boolean = false;
-    try {
+      let canAddPreviewOutput: boolean = false;
       canAddPreviewOutput = photoSession.canAddOutput(previewOutput);
-    } catch (error) {
-      let err = error as BusinessError;
-      console.error(`Failed to add previewOutput. error: ${err.code}`);
-    } 
-    if (!canAddPreviewOutput) {
-      console.error(`Failed to add preview output.`);
-      return;
-    }
-    try {
-      photoSession.addOutput(previewOutput);
-    } catch (error) {
-      let err = error as BusinessError;
-      console.error(`Failed to add previewOutput. error: ${err.code}`);
-    }
-    let canAddPhotoOutput : boolean = false
-    try {
-      canAddPhotoOutput = photoSession.canAddOutput(photoOutput);
-    } catch (error) {
-      let err = error as BusinessError;
-      console.error(`Failed to add photoOutput error: ${err.code}`);
-    }
-    if (!canAddPhotoOutput) {
-      console.error(`Failed to add photo output.`);
-      return;
-    }
-    try {
-      photoSession.addOutput(photoOutput);
-    } catch (error) {
-      let err = error as BusinessError;
-      console.error(`Failed to add photoOutput. error: ${err.code}`);
-    }
-    try {
-      await photoSession.commitConfig();
-    } catch (error) {
-      let err = error as BusinessError;
-      console.error(`Failed to commitConfig. error: ${err.code}`);
-      return;
-    }
-   
-    try {
-      await photoSession.start();
-    } catch (error) {
-      let err = error as BusinessError;
-      console.error(`Failed to start. error: ${err.code}`);
-    }
-    modeSwitchToHigh(photoSession, photoOutput);
-  }
-
-  async function modeSwitchToHigh(photoSession: camera.PhotoSession, photoOutput: camera.PhotoOutput): Promise<void> {
-    try {
-      if (photoSession) {
-        let quality: camera.PhotoQualityPrioritization = camera.PhotoQualityPrioritization.HIGH_QUALITY;
-        let isSupported = false;
-        isSupported = photoOutput.isPhotoQualityPrioritizationSupported(quality);
-        if (isSupported) {
-          photoOutput.setPhotoQualityPrioritization(quality);
-        } else {
-          console.error(`session is not supported`);
-        }
-      } else {
-        console.error(`session is null`);
+      if (!canAddPreviewOutput) {
+        console.error(`Failed to add preview output.`);
+        return;
       }
-    } catch {
-      console.error(`catch error`);
+      photoSession.addOutput(previewOutput);
+      let canAddPhotoOutput: boolean = false;
+      canAddPhotoOutput = photoSession.canAddOutput(photoOutput);
+      if (!canAddPhotoOutput) {
+        console.error(`Failed to add photo output.`);
+        return;
+      }
+      photoSession.addOutput(photoOutput);
+      await photoSession.commitConfig();
+      await photoSession.start();
+      await this.modeSwitchToHigh(photoSession, photoOutput);
+    } catch (error) {
+      let err = error as BusinessError;
+      console.error(`session flow error: ${err.code}`);
     }
   }
   ```
 
 - 在[会话管理(ArkTS)](camera-session-management.md)流程的使能步骤中的[commitConfig](../../reference/apis-camera-kit/arkts-apis-camera-Session.md#commitconfig11)之前调用。 
 
-  ```ts
-  async function startSession(photoSession: camera.PhotoSession, cameraInput: camera.CameraInput, previewOutput: camera.PreviewOutput, photoOutput: camera.PhotoOutput): Promise<void> {
+  <!-- @[camera_useHighPerfCapture_option](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+  
+  ``` TypeScript
+  async startSessionWithHighPerfOption(photoSession: camera.PhotoSession, cameraInput: camera.CameraInput,
+    previewOutput: camera.PreviewOutput, photoOutput: camera.PhotoOutput): Promise<void> {
     try {
       photoSession.addInput(cameraInput);
-    } catch (error) {
-      let err = error as BusinessError;
-      console.error(`Failed to addInput. error: ${err.code}`);
-    }
-    let canAddPreviewOutput : boolean = false;
-    try {
+      let canAddPreviewOutput: boolean = false;
       canAddPreviewOutput = photoSession.canAddOutput(previewOutput);
-    } catch (error) {
-      let err = error as BusinessError;
-      console.error(`Failed to add previewOutput. error: ${err.code}`);
-    } 
-    if (!canAddPreviewOutput) {
-      console.error(`Failed to add preview output.`);
-      return;
-    }
-    try {
+      if (!canAddPreviewOutput) {
+        console.error(`Failed to add preview output.`);
+        return;
+      }
       photoSession.addOutput(previewOutput);
-    } catch (error) {
-      let err = error as BusinessError;
-      console.error(`Failed to add previewOutput. error: ${err.code}`);
-    }
-    let canAddPhotoOutput : boolean = false
-    try {
+      let canAddPhotoOutput: boolean = false;
       canAddPhotoOutput = photoSession.canAddOutput(photoOutput);
-    } catch (error) {
-      let err = error as BusinessError;
-      console.error(`Failed to add photoOutput error: ${err.code}`);
-    }
-    if (!canAddPhotoOutput) {
-      console.error(`Failed to add photo output.`);
-      return;
-    }
-    try {
+      if (!canAddPhotoOutput) {
+        console.error(`Failed to add photo output.`);
+        return;
+      }
       photoSession.addOutput(photoOutput);
-    } catch (error) {
-      let err = error as BusinessError;
-      console.error(`Failed to add photoOutput. error: ${err.code}`);
-    }
-    modeSwitchToHigh(photoSession, photoOutput);
-    try {
+      // 在commitConfig之前设置高性能拍照。
+      await this.modeSwitchToHigh(photoSession, photoOutput);
       await photoSession.commitConfig();
-    } catch (error) {
-      let err = error as BusinessError;
-      console.error(`Failed to commitConfig. error: ${err.code}`);
-      return;
-    }
-   
-    try {
       await photoSession.start();
     } catch (error) {
       let err = error as BusinessError;
-      console.error(`Failed to start. error: ${err.code}`);
-    }
-  }
-
-  async function modeSwitchToHigh(photoSession: camera.PhotoSession, photoOutput: camera.PhotoOutput): Promise<void> {
-    try {
-      if (photoSession) {
-        let quality: camera.PhotoQualityPrioritization = camera.PhotoQualityPrioritization.HIGH_QUALITY;
-        let isSupported = false;
-        isSupported = photoOutput.isPhotoQualityPrioritizationSupported(quality);
-        if (isSupported) {
-          photoOutput.setPhotoQualityPrioritization(quality);
-        } else {
-          console.error(`session is not supported`);
-        }
-      } else {
-        console.error(`session is null`);
-      }
-    } catch {
-      console.error(`catch error`);
+      console.error(`session flow error: ${err.code}`);
     }
   }
   ```
@@ -463,12 +414,12 @@
 
 在相机应用开发过程中，可以随时监听拍照输出流状态，包括拍照流开始、拍照帧的开始与结束、拍照输出流的错误。
 
-- 通过注册固定的captureStart回调函数获取监听拍照开始结果，photoOutput创建成功时即可监听，相机设备已经准备开始这次拍照时触发，该事件返回此次拍照的captureId。
+- 通过注册固定的captureStartWithInfo回调函数获取监听拍照开始结果，photoOutput创建成功时即可监听，相机设备已经准备开始这次拍照时触发，该事件返回结果为拍照开始的相关信息[CaptureStartInfo](../../reference/apis-camera-kit/arkts-apis-camera-i.md#capturestartinfo11)。
 
   <!-- @[capture_start_with_info](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
   
   ``` TypeScript
-  // 监听拍照开始
+  // 监听拍照开始。
   photoOutput.on('captureStartWithInfo', (err: BusinessError, captureStartInfo: camera.CaptureStartInfo): void => {
     Logger.info(TAG, `photoOutputCallBack captureStartWithInfo success: ${JSON.stringify(captureStartInfo)}`);
   });
@@ -480,7 +431,7 @@
   <!-- @[capture_end](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
   
   ``` TypeScript
-  // 监听拍照结束
+  // 监听拍照结束。
   photoOutput.on('captureEnd', (err: BusinessError, captureEndInfo: camera.CaptureEndInfo): void => {
     Logger.info(TAG, `photoOutputCallBack captureEnd captureId:
       ${captureEndInfo.captureId}, frameCount: ${captureEndInfo.frameCount}`);
@@ -505,8 +456,8 @@
   <!-- @[photoOutput_error](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
   
   ``` TypeScript
-  // 监听拍照异常
-  photoOutput.on('error', (data: BusinessError): void => {
-    Logger.info(TAG, `photoOutput data: ${JSON.stringify(data)}`);
+  // 监听拍照异常。
+  photoOutput.on('error', (err: BusinessError): void => {
+    console.error(`photoOutput error, err code: ${err.code}`);
   });
   ```

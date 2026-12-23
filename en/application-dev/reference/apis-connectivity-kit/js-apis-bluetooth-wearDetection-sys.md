@@ -6,7 +6,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=4f824c67b9f4e04b01e793c0dcb9c04799653b39 translatedAt=2026-09-15T02:55:02.386Z pushedAt=2026-09-16T09:47:52.985Z -->
+<!-- md-trans-meta sourceCommit=d8ade8a1bf6997e046fa12b246312a0a6ac17ea5 translatedAt=2026-12-15T01:54:30.457Z pushedAt=2026-12-18T02:17:30.007Z nl=1 -->
 
 The **bluetooth.wearDetection** module provides APIs for checking whether a Bluetooth audio device (such as a Bluetooth earphone) supports wear detection and whether wear detection is enabled, and enabling or disabling wear detection for a device.
 
@@ -40,7 +40,7 @@ Enables wear detection for a device. This API uses an asynchronous callback to r
 
 | Name   | Type    | Mandatory  | Description     |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 | callback | AsyncCallback&lt;void&gt; | Yes   | Callback used to return the result. If the operation is successful, **err** is **undefined**. Otherwise, **err** is an error object.|
 
 **Error codes**
@@ -61,7 +61,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 ```js
 try {
-    wearDetection.enableWearDetection('XX:XX:XX:XX:XX:XX', (err) => {
+    wearDetection.enableWearDetection('11:22:33:44:55:66', (err) => {
         if (err) {
             console.error("enableWearDetection error");
         }
@@ -87,7 +87,7 @@ Enables wear detection for a device. This API uses a promise to return the resul
 
 | Name   | Type    | Mandatory  | Description     |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -113,7 +113,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 ```js
 try {
-    wearDetection.enableWearDetection('XX:XX:XX:XX:XX:XX').then(() => {
+    wearDetection.enableWearDetection('11:22:33:44:55:66').then(() => {
         console.info("enableWearDetection");
     });
 } catch (err) {
@@ -137,7 +137,7 @@ Disables wear detection for a device. This API uses an asynchronous callback to 
 
 | Name   | Type    | Mandatory  | Description     |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 | callback | AsyncCallback&lt;void&gt; | Yes   | Callback used to return the result. If the operation is successful, **err** is **undefined**. Otherwise, **err** is an error object.|
 
 **Error codes**
@@ -158,7 +158,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 ```js
 try {
-    wearDetection.disableWearDetection('XX:XX:XX:XX:XX:XX', (err) => {
+    wearDetection.disableWearDetection('11:22:33:44:55:66', (err) => {
         if (err) {
             console.error("disableWearDetection error");
         }
@@ -184,7 +184,7 @@ Disables wear detection for a device. This API uses a promise to return the resu
 
 | Name   | Type    | Mandatory  | Description     |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -210,7 +210,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 ```js
 try {
-    wearDetection.disableWearDetection('XX:XX:XX:XX:XX:XX').then(() => {
+    wearDetection.disableWearDetection('11:22:33:44:55:66').then(() => {
         console.info("disableWearDetection");
     });
 } catch (err) {
@@ -234,7 +234,7 @@ Checks whether the device supports wearing detection. This API uses an asynchron
 
 | Name   | Type    | Mandatory  | Description     |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 | callback | AsyncCallback&lt;boolean&gt; | Yes | Callback used to return the result. If the API is successfully called, **err** is **undefined**. If **data** is **true**, it indicates that the wearing detection capability is supported. If **data** is **false**, the wearing detection capability is not supported. If the API call fails, **err** is an error object. |
 
 **Error codes**
@@ -255,7 +255,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 ```js
 try {
-    wearDetection.isWearDetectionSupported('XX:XX:XX:XX:XX:XX', (err, supported) => {
+    wearDetection.isWearDetectionSupported('11:22:33:44:55:66', (err, supported) => {
         console.info('device support wear detection ' + supported);
     });
 } catch (err) {
@@ -279,7 +279,7 @@ Checks whether the device supports wearing detection. This API uses a promise to
 
 | Name   | Type    | Mandatory  | Description     |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -305,7 +305,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 ```js
 try {
-    wearDetection.isWearDetectionSupported('XX:XX:XX:XX:XX:XX').then((supported) => {
+    wearDetection.isWearDetectionSupported('11:22:33:44:55:66').then((supported) => {
         console.info('device support wear detection ' + supported);
     });
 } catch (err) {
@@ -329,7 +329,7 @@ Checks whether wearing detection is enabled for a device. This API uses an async
 
 | Name   | Type    | Mandatory  | Description     |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 | callback | AsyncCallback&lt;boolean&gt; | Yes | If the API is successfully called, **err** is **undefined**. If **data** is **true**, it indicates that the wearing detection capability is enabled. If **data** is **false**, the wearing detection capability is disabled. If the API call fails, **err** is an error object. |
 
 **Error codes**
@@ -350,7 +350,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 ```js
 try {
-    wearDetection.isWearDetectionEnabled('XX:XX:XX:XX:XX:XX', (err, enabled) => {
+    wearDetection.isWearDetectionEnabled('11:22:33:44:55:66', (err, enabled) => {
         console.info('device enable wear detection ' + enabled);
     });
 } catch (err) {
@@ -374,7 +374,7 @@ Checks whether wearing detection is enabled for a device. This API uses a promis
 
 | Name   | Type    | Mandatory  | Description     |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -400,7 +400,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 ```js
 try {
-    wearDetection.isWearDetectionEnabled('XX:XX:XX:XX:XX:XX').then((enabled) => {
+    wearDetection.isWearDetectionEnabled('11:22:33:44:55:66').then((enabled) => {
         console.info('device enable wear detection ' + enabled);
     });
 } catch (err) {

@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / 方舟编程语言"]
+kits: ["ArkTS Kit / 方舟编程语言"]
 description: "介绍如何使用JSVM-API解析JSON字符串并将JavaScript对象字符串化，实现Native侧JSON数据的解析与生成。"
 keywords: [OH_JSVM_JsonParse, OH_JSVM_JsonStringify, JSON解析, 字符串化, JSON对象, JSON字符串, 数据交换格式]
 doctype: guide
@@ -9,8 +9,8 @@ status: active
 # 使用JSVM-API接口进行JSON操作
 <!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @yuanxiaogou-->
-<!--Designer: @knightaoko-->
+<!--Owner: @lijin1039-->
+<!--Designer: @lijin1039-->
 <!--Tester: @test_lzz-->
 <!--Adviser: @k1ngqaquuu-->
 
@@ -33,7 +33,7 @@ status: active
 
 JSVM-API接口开发流程参考[使用JSVM-API实现JS与C/C++语言交互开发流程](use-jsvm-process.md)，本文仅展示接口对应的C++相关代码。
 
-### OH_JSVM_JsonParse & OH_JSVM_JsonStringify
+### OH_JSVM_JsonParse() & OH_JSVM_JsonStringify()
 
 解析JSON对象，并输出有效的解析结果。
 
@@ -52,7 +52,7 @@ static JSVM_Value JsonParseNumber(JSVM_Env env, JSVM_CallbackInfo info)
     JSVM_Value jsonObject = nullptr;
     // 调用OH_JSVM_JsonParse函数解析JSON数字，并将结果存储在JSON对象中
     JSVM_CALL(OH_JSVM_JsonParse(env, jsonString, &jsonObject));
-    double number = 0.0f;
+    double number = 0.0;
     JSVM_CALL(OH_JSVM_GetValueDouble(env, jsonObject, &number));
     OH_LOG_INFO(LOG_APP, "Test JSVM jsonParseNumber: %{public}f", number);
     return nullptr;

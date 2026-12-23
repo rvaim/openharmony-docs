@@ -1,3 +1,10 @@
+---
+kits: ["Ability Kit / Program Framework Service"]
+description: "Describes in detail the meaning and examples of each label field in the agent_config.json configuration file of AgentExtensionAbility, covering configuration items such as AgentCard capability description, skill list, and input and output mode."
+keywords: [AgentExtensionAbility, agent_config.json, AgentCard, AgentSkill, intelligent agent card, configuration file]
+doctype: guide
+status: active
+---
 # AgentExtensionAbility Configuration File Description
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
@@ -5,9 +12,9 @@
 <!--Designer: @ccllee1-->
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=a7527b1bdb02bfea835e9bc50c20bb3d2f59d798 translatedAt=2026-11-02T13:37:24.854Z pushedAt=2026-11-03T06:53:00.482Z nl=1 -->
+<!-- md-trans-meta sourceCommit=f9a403213982e9c5188d9fc26d294970d5e42d7e translatedAt=2026-12-09T07:32:59.318Z pushedAt=2026-12-09T08:11:10.792Z nl=1 -->
 
-[AgentCard](../reference/apis-ability-kit/js-apis-inner-application-AgentCard.md) serves as the "business card" of an Agent and is mainly used to describe the Agent's capabilities. The detailed configuration of an AgentCard is carried by the agent_config.json configuration file.
+[AgentCard](../reference/apis-ability-kit/js-apis-inner-application-AgentCard.md) serves as the "business card" of an Agent and is mainly used to describe the Agent's capabilities. This capability is supported since API version 24. The detailed configuration information of an AgentCard is carried by the agent_config.json configuration file.
 
 This configuration file is manually created by developers and is usually located in the `resources/base/profile/` directory of a Module. AgentExtensionAbility can reference this resource file in the metadata configuration item to bind the corresponding AgentCard. An agent_config.json file can be referenced by only one AgentExtensionAbility.
 

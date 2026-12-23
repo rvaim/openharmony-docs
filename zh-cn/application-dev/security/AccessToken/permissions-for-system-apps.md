@@ -443,6 +443,20 @@
 
 **起始版本**：8
 
+## ohos.permission.CONNECT_MECHANIC_HARDWARE
+
+允许系统服务或系统应用发起与具身机械的连接。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | Tablet
+
+**起始版本**：20
+
 ## ohos.permission.FORCE_FACTORY_RESET
 
 允许系统应用强制恢复设备至出厂设置，中途无法打断。
@@ -457,11 +471,39 @@
 
 **起始版本**：23
 
+## ohos.permission.vehicle.CAR_CONTROL
+
+允许应用通过车机查询、设置、订阅对手件状态信息。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Car
+
+**起始版本**：26.0.1
+
 ## ohos.permission.vehicle.HVAC_INFO
 
 允许应用订阅、获取空调对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Car
+
+**起始版本**：26.0.1
+
+## ohos.permission.vehicle.FAULT_MANAGER_PLATFORM
+
+允许应用访问车机故障管理的接口。
 
 **权限级别**：system_basic
 
@@ -477,7 +519,7 @@
 
 允许应用设置空调对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -493,7 +535,7 @@
 
 允许应用订阅、获取冰箱对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -509,7 +551,7 @@
 
 允许应用设置冰箱对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -525,7 +567,7 @@
 
 允许应用订阅、获取座椅对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -541,7 +583,7 @@
 
 允许应用设置座椅对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -557,7 +599,7 @@
 
 允许应用订阅、获取车门对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -573,7 +615,7 @@
 
 允许应用设置车门对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -589,7 +631,7 @@
 
 允许应用订阅、获取车锁对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -605,7 +647,7 @@
 
 允许应用设置车锁对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -621,7 +663,7 @@
 
 允许应用订阅、获取车窗对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -637,7 +679,7 @@
 
 允许应用设置车窗对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -653,7 +695,7 @@
 
 允许应用订阅、获取天窗对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -669,7 +711,7 @@
 
 允许应用设置天窗对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -685,7 +727,7 @@
 
 允许应用设置方向盘对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -701,7 +743,7 @@
 
 允许应用订阅、获取补能口盖对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -717,7 +759,7 @@
 
 允许应用设置补能口盖对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -733,7 +775,7 @@
 
 允许应用订阅、获取车外灯光对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -749,7 +791,7 @@
 
 允许应用设置车外灯光对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -765,7 +807,7 @@
 
 允许应用订阅、获取车内摄像头对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -781,7 +823,7 @@
 
 允许应用设置车内摄像头对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -797,7 +839,7 @@
 
 允许应用订阅、获取车外摄像头对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -813,7 +855,7 @@
 
 允许应用设置车外摄像头对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -829,7 +871,7 @@
 
 允许应用订阅、获取车内扬声器对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -845,7 +887,7 @@
 
 允许应用设置车内扬声器对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -861,7 +903,7 @@
 
 允许应用订阅、获取车外扬声器对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -877,7 +919,7 @@
 
 允许应用设置车外扬声器对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -893,7 +935,7 @@
 
 允许应用订阅、获取雨刮器对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -909,7 +951,7 @@
 
 允许应用设置雨刮器对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -925,7 +967,7 @@
 
 允许应用订阅、获取后视镜对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -941,7 +983,7 @@
 
 允许应用设置后视镜对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -957,7 +999,7 @@
 
 允许应用订阅、获取喇叭对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -973,7 +1015,7 @@
 
 允许应用设置喇叭对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -989,7 +1031,7 @@
 
 允许应用订阅、获取冷暖箱对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1005,7 +1047,7 @@
 
 允许应用设置冷暖箱对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1021,7 +1063,7 @@
 
 允许应用订阅、获取密码箱对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1037,7 +1079,7 @@
 
 允许应用设置密码箱对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1053,7 +1095,7 @@
 
 允许应用订阅、获取立标对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1069,7 +1111,7 @@
 
 允许应用设置立标对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1085,7 +1127,7 @@
 
 允许应用订阅、获取进气格栅对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1101,7 +1143,7 @@
 
 允许应用设置进气格栅对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1117,7 +1159,7 @@
 
 允许应用订阅、获取无线充电对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1133,7 +1175,7 @@
 
 允许应用设置无线充电对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1149,7 +1191,7 @@
 
 允许应用订阅、获取投影幕布对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1165,7 +1207,7 @@
 
 允许应用设置投影幕布对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1181,7 +1223,7 @@
 
 允许应用设置行车信息模块对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1197,7 +1239,7 @@
 
 允许应用订阅、获取车身传感器对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1213,7 +1255,7 @@
 
 允许应用设置车身传感器对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1229,7 +1271,7 @@
 
 允许应用订阅、获取车身稳定系统对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1245,7 +1287,7 @@
 
 允许应用设置车身稳定系统对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1261,7 +1303,7 @@
 
 允许应用订阅、获取充放电控制系统对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1277,7 +1319,7 @@
 
 允许应用设置充放电控制系统对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1293,7 +1335,7 @@
 
 允许应用订阅、获取电子驻车系统对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1309,7 +1351,7 @@
 
 允许应用设置电子驻车系统对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1325,7 +1367,7 @@
 
 允许应用订阅、获取动力电池系统对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1341,7 +1383,7 @@
 
 允许应用设置动力电池系统对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1357,7 +1399,7 @@
 
 允许应用订阅、获取轮胎系统对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1373,7 +1415,7 @@
 
 允许应用设置轮胎系统对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1389,7 +1431,7 @@
 
 允许应用订阅、获取拖车系统对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1405,7 +1447,7 @@
 
 允许应用设置拖车系统对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1421,7 +1463,7 @@
 
 允许应用订阅、获取悬架系统对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1437,7 +1479,7 @@
 
 允许应用设置悬架系统对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1453,7 +1495,7 @@
 
 允许应用设置加速踏板对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1469,7 +1511,7 @@
 
 允许应用设置制动踏板对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1485,7 +1527,7 @@
 
 允许应用订阅、获取车辆模式对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1501,7 +1543,7 @@
 
 允许应用设置车辆模式对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1517,7 +1559,7 @@
 
 允许应用订阅、获取驾驶模式对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1533,7 +1575,7 @@
 
 允许应用设置驾驶模式对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1549,7 +1591,7 @@
 
 允许应用订阅、获取内饰加热模块对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1565,7 +1607,7 @@
 
 允许应用设置内饰加热模块对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1581,7 +1623,7 @@
 
 允许应用订阅、获取特殊机动模式对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1597,7 +1639,7 @@
 
 允许应用设置特殊机动模式对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1613,7 +1655,7 @@
 
 允许应用订阅、获取物理按键与拨杆对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1629,7 +1671,7 @@
 
 允许应用设置物理按键与拨杆对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1645,7 +1687,7 @@
 
 允许应用订阅、获取饮水机对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1661,7 +1703,7 @@
 
 允许应用设置饮水机对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1677,7 +1719,7 @@
 
 允许应用订阅、获取隐私帘对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1693,7 +1735,7 @@
 
 允许应用设置隐私帘对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1709,7 +1751,7 @@
 
 允许应用订阅、获取整车电源管理对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1725,7 +1767,7 @@
 
 允许应用设置整车电源管理对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1741,7 +1783,7 @@
 
 允许应用订阅、获取智能钥匙对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1757,7 +1799,7 @@
 
 允许应用设置智能钥匙对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1773,7 +1815,7 @@
 
 允许应用订阅、获取ETC对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1789,7 +1831,7 @@
 
 允许应用设置ETC对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1805,7 +1847,7 @@
 
 允许应用订阅、获取HUD对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1821,7 +1863,7 @@
 
 允许应用设置HUD对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1837,7 +1879,7 @@
 
 允许应用订阅、获取导航对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1853,7 +1895,7 @@
 
 允许应用设置导航对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1869,7 +1911,7 @@
 
 允许应用订阅、获取制氧机对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1885,7 +1927,7 @@
 
 允许应用设置制氧机对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1901,7 +1943,7 @@
 
 允许应用订阅、获取电动安全带对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1917,7 +1959,7 @@
 
 允许应用设置电动安全带对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1933,7 +1975,7 @@
 
 允许应用订阅、获取前后备箱对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1949,7 +1991,7 @@
 
 允许应用设置前后备箱对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1965,7 +2007,7 @@
 
 允许应用订阅、获取增程器对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1981,7 +2023,7 @@
 
 允许应用设置增程器对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -1997,7 +2039,7 @@
 
 允许应用订阅、获取差速锁对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -2013,7 +2055,7 @@
 
 允许应用设置差速锁对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -2029,7 +2071,7 @@
 
 允许应用订阅、获取扶手屏对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -2045,7 +2087,7 @@
 
 允许应用设置扶手屏对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -2061,7 +2103,7 @@
 
 允许应用订阅、获取扶手箱对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -2077,7 +2119,7 @@
 
 允许应用设置扶手箱对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -2093,7 +2135,7 @@
 
 允许应用订阅、获取电动尾翼对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -2109,7 +2151,7 @@
 
 允许应用设置电动尾翼对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -2125,7 +2167,7 @@
 
 允许应用订阅、获取电动踏板对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -2141,7 +2183,7 @@
 
 允许应用设置电动踏板对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -2157,7 +2199,7 @@
 
 允许应用订阅、获取电驱系统对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -2173,7 +2215,7 @@
 
 允许应用设置电驱系统对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -2189,7 +2231,7 @@
 
 允许应用订阅、获取空间隔断对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -2205,7 +2247,7 @@
 
 允许应用设置空间隔断对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -2221,7 +2263,7 @@
 
 允许应用订阅、获取USB对手件状态信息。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -2237,7 +2279,7 @@
 
 允许应用设置USB对手件状态。
 
-申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md#ohospermissionvehiclecar_control)。
+申请此权限前，需要先申请[ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar_control)。
 
 **权限级别**：system_basic
 
@@ -2420,6 +2462,20 @@
 **支持设备**：Phone | PC/2in1 | Tablet
 
 **起始版本**：14
+
+## ohos.permission.ENABLE_PROFILER
+
+允许应用导出目标进程的堆内存分配和释放信息。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | TV | Wearable | PC/2in1 | Tablet | Car | SmartHomeHost
+
+**起始版本**：12
 
 ## ohos.permission.PUBLISH_SYSTEM_COMMON_EVENT
 
@@ -3949,6 +4005,20 @@
 **是否支持证书授权**：true
 
 **起始版本**：11
+
+## ohos.permission.ACCESS_INSTANTSHARE_RECOMMEND_DATA
+
+允许应用连接提供智能推荐分享数据的ServiceExtensionAbility，获取智能推荐的分享数据。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：PC/2in1 | Phone | TV | Tablet
+
+**起始版本**：26.1.0
 
 ## ohos.permission.ACCESS_MCP_AUTHORIZATION
 
@@ -5818,6 +5888,20 @@
 
 **起始版本**：12
 
+## ohos.permission.CAMERA_CONTROL
+
+允许系统应用和系统SA持久化禁用相机。
+
+**权限级别**：system_core
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：General
+
+**起始版本**：12
+
 ## ohos.permission.CALLED_UIEXTENSION_ON_LOCK_SCREEN
 
 允许UIExtensionAbility显示在锁屏之上。
@@ -6582,7 +6666,7 @@
 
 **权限级别**：system_basic
 
-**授权方式**：system_grant
+**授权方式**：系统授权（system_grant）
 
 **是否支持证书授权**：true
 
@@ -6631,6 +6715,50 @@
 **是否支持证书授权**：true
 
 **支持设备**：General
+
+**起始版本**：26.0.0
+
+## ohos.permission.vehicle.ACCESS_HUD_SERVICE
+
+允许系统应用接入抬头显示管理服务(HUD)。
+
+获取此权限后，应用可以打开/关闭HUD、调整HUD的高度和亮度，以及获取HUD的标定参数。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Car
+
+**起始版本**：26.0.0
+
+## ohos.permission.vehicle.DISTRACTION_STRATEGY
+
+允许系统应用接入驾驶安全防分心能力。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Car
+
+**起始版本**：26.0.0
+
+## ohos.permission.vehicle.VEHICLE_CONTROL_STRATEGY
+
+允许系统应用接入驾驶安全车控安全能力。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Car
 
 **起始版本**：26.0.0
 
@@ -6972,20 +7100,6 @@
 
 **起始版本**：20
 
-## ohos.permission.MOUNT_HDCDEBUG_PATH
-
-允许应用挂载hdc调试路径。
-
-**权限级别**：system_basic
-
-**授权方式**：系统授权（system_grant）
-
-**是否支持证书授权**：true
-
-**支持设备**：PC/2in1
-
-**起始版本**：20
-
 ## ohos.permission.ACCESS_CAMERA_SCENARIOS_CARD
 
 允许应用访问遥控拍照场景卡片服务。
@@ -7095,6 +7209,34 @@
 **是否支持证书授权**：true
 
 **支持设备**：General
+
+**起始版本**：20
+
+## ohos.permission.CLOUD_ROM_UPDATE
+
+允许系统应用调用升级接口下载、更新和卸载云ROM特性。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：PC/2in1 | Phone | Tablet
+
+**起始版本**：20
+
+## ohos.permission.ACCESS_PICKER_SHIELD_ANIMATE
+
+允许picker读取和修改“安全星盾微动效”的数据库。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：PC/2in1 | Phone | Tablet
 
 **起始版本**：20
 
@@ -7360,6 +7502,34 @@
 
 **起始版本**：20
 
+## ohos.permission.PARENT_CONTROL_UI
+
+允许系统应用调用健康使用设备的ExtensionAbility。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | TV | Wearable | PC/2in1 | Tablet
+
+**起始版本**：20
+
+## ohos.permission.PARENT_CONTROL_SERVICE
+
+允许系统应用调用健康使用设备SA。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | TV | Wearable | PC/2in1 | Tablet
+
+**起始版本**：20
+
 ## ohos.permission.PUBLISH_FORM_CROSS_BUNDLE_CONTROL
 
 允许添加其他应用的WiseCard卡片。
@@ -7458,6 +7628,20 @@
 
 **起始版本**：23
 
+## ohos.permission.ANTIFRAUD_VOICE_DETECT
+
+允许系统应用进行语音通话检测。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | PC/2in1 | Tablet
+
+**起始版本**：23
+
 ## ohos.permission.ACQUIRE_LOCAL_ACCOUNT_AUTHORIZATION
 
 允许应用获取本地账号授权。
@@ -7501,34 +7685,6 @@
 **支持设备**：General
 
 **起始版本**：24
-
-## ohos.permission.READ_APP_PROTECTION_RECORD
-
-允许系统应用读取应用保护记录。
-
-**权限级别**：system_basic
-
-**授权方式**：系统授权（system_grant）
-
-**是否支持证书授权**：true
-
-**支持设备**：General
-
-**起始版本**：26.0.0
-
-## ohos.permission.WRITE_APP_PROTECTION_RECORD
-
-允许系统应用修改应用保护记录。
-
-**权限级别**：system_basic
-
-**授权方式**：系统授权（system_grant）
-
-**是否支持证书授权**：true
-
-**支持设备**：General
-
-**起始版本**：26.0.0
 
 ## ohos.permission.READ_SPAM_SHIELD_SETTING
 
@@ -7589,17 +7745,17 @@
 **起始版本**：24
 
  ## ohos.permission.ENABLE_AGENT_PERMISSION_MGR
- 
+
  允许系统应用开启智能体相关的权限管理特性。
- 
+
  **权限级别**：system_basic
- 
+
  **授权方式**：系统授权（system_grant）
- 
+
  **是否支持证书授权**：true
- 
+
  **支持设备**：Phone | PC/2in1 | Tablet
- 
+
  **起始版本**：26.0.0
 
 ## ohos.permission.MODIFY_AGENT_CARD
@@ -7872,20 +8028,6 @@
 
 **起始版本**：24
 
-## ohos.permission.DCAS_OTA_PERMISSION
-
-允许应用和服务接入端侧模型部署态管理。
-
-**权限级别**：system_basic
-
-**授权方式**：系统授权（system_grant）
-
-**是否支持证书授权**：true
-
-**支持设备**：General
-
-**起始版本**：24
-
 ## ohos.permission.ACCESS_SUPPORT_FEEDBACK
 
 允许系统应用拉起问题反馈页面。
@@ -8097,7 +8239,7 @@
 **起始版本**：26.0.0
 
 ## ohos.permission.MANAGE_SKILL_PRIVILEGE
-     
+
 允许系统应用使用skill的能力。
 
 获取该权限后，应用可以：
@@ -8182,7 +8324,7 @@
 
 **是否支持证书授权**：true
 
-**支持设备**：Phone | PC/2in1 | Tablet
+**支持设备**：Phone | PC/2in1 | Tablet | Car
 
 **起始版本**：26.0.0
 
@@ -8196,7 +8338,7 @@
 
 **是否支持证书授权**：true
 
-**支持设备**：Phone | PC/2in1 | Tablet
+**支持设备**：Phone | PC/2in1 | Tablet | Car
 
 **起始版本**：26.0.0
 
@@ -8609,7 +8751,21 @@
 **支持设备**：Car
 
 **起始版本**：26.0.0
+ 
+## ohos.permission.CROSS_OS_INTERCONNECT
+ 
+允许应用调用跨OS互通相关API。
+ 
+**权限级别**：system_basic
+ 
+**授权方式**：系统授权（system_grant）
+ 
+**支持设备**：Phone | Tablet
+ 
+**起始版本**：26.0.0
 
+**变更信息**：从API版本26.0.1 开始，增加支持在平板上申请。
+ 
 ## ohos.permission.TV_ACCESSORY_MANAGE
 
 允许系统应用查询与设置智慧屏配件信息。
@@ -8694,6 +8850,20 @@
 
 **起始版本**：26.0.0
 
+## ohos.permission.UPDATE_TIPS_STATUS
+
+允许系统应用上报特性使用状态到智能提醒。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | PC/2in1 | Tablet
+
+**起始版本**：26.0.0
+
 ## ohos.permission.CONTROL_IMAGEVIDEO_ANALYSIS
 
 允许应用触发资产的智慧分析。
@@ -8708,7 +8878,7 @@
 
 **起始版本**：26.0.1
 
-## ohos.permission.vehicle.CREATE_SIGN_CONTENT_TRUST
+## ohos.permission.CREATE_SIGN_CONTENT_TRUST
 
 允许应用创建内容证真签名。
 
@@ -8722,7 +8892,7 @@
 
 **起始版本**：26.0.0
 
-## ohos.permission.vehicle.APPEND_SIGN_CONTENT_TRUST
+## ohos.permission.APPEND_SIGN_CONTENT_TRUST
 
 允许应用追加内容证真签名。
 
@@ -8891,19 +9061,19 @@
 **起始版本**：26.0.1
 
 ## ohos.permission.MOUNT_BUNDLE_INFO
- 
+
 允许应用将指定文件目录挂载到SceneBoard应用沙箱目录。
- 
+
 **权限级别**：system_basic
- 
+
 **授权方式**：系统授权（system_grant）
- 
+
 **是否支持证书授权**：true
- 
+
 **支持设备**：Phone | TV | Wearable | PC/2in1 | Tablet | Car | LiteWearable
- 
+
 **起始版本**：26.0.1
- 
+
 ## ohos.permission.ACCESS_ASSOCIATE_ASSISTANT
 
 允许应用接入互联互通助手服务。
@@ -8976,13 +9146,13 @@
 
 **是否支持证书授权**：true
 
-**支持设备**：Phone | PC/2in1 | Tablet | TV | Car
+**支持设备**：Phone | PC/2in1 | Tablet | TV | Car | Wearable
 
 **起始版本**：26.0.0
 
 ## ohos.permission.FILE_MANAGER_SERVICE_DATA_ACCESS
 
-允许应用获取和管理文件管理文件。
+允许应用获取和管理文件管理应用的文件。
 
 获取该权限后，应用可以添加文件事件记录、搜索文件、管理最近文件、以及获取音乐文件、重复文件、聚合文件。
 
@@ -9066,6 +9236,62 @@
 
 **起始版本**：26.0.0
 
+## ohos.permission.cli.POWER_MANAGER
+
+允许应用通过CLI命令设置休眠或者唤醒设备。
+
+**权限级别**：system_core
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | PC/2in1 | Tablet
+
+**起始版本**：26.0.0
+
+## ohos.permission.cli.POWER_OPTIMIZATION
+
+允许系统应用通过CLI命令设置电源模式。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：PC/2in1 | Phone | Tablet
+
+**起始版本**：26.0.0
+
+## ohos.permission.cli.BATTERY_INFO
+
+允许系统应用通过CLI命令获取电池容量。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：PC/2in1 | Phone | Tablet
+
+**起始版本**：26.0.0
+
+## ohos.permission.cli.BRIGHTNESS_MANAGER
+
+允许系统应用通过CLI命令设置屏幕亮度。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：PC/2in1 | Phone | Tablet
+
+**起始版本**：26.0.0
+
 ## ohos.permission.MULTI_SCREEN_MANAGER
 
 允许系统应用管理多屏亮灭状态。
@@ -9120,7 +9346,7 @@
 
 **支持设备**：Car
 
-**起始版本**：26.1.0
+**起始版本**：26.0.1
 
 ## ohos.permission.AUTH_MODEL_DOWNLOAD
 
@@ -9206,7 +9432,21 @@
 
 **支持设备**：PC/2-in-1 | Car | Phone | Tablet | TV | Wearable
 
-**起始版本**：26.0.1
+**起始版本**：26.1.0
+
+## ohos.permission.ACCESS_CLOUD_DISK_INFO
+
+允许系统文件管理类应用通过网盘管理服务获取应用注册的同步根目录。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：General
+
+**起始版本**：21
 
 ## ohos.permission.vehicle.FACTORYRESET_WRITE_CONFIG
 
@@ -9368,7 +9608,7 @@
 
 ## ohos.permission.INSTALL_DEVELOPER_ID_BUNDLE
 
-允许应用安装自由分发的应用。
+允许应用安装本地安装的应用。
 
 **权限级别**：system_core
 
@@ -9381,17 +9621,17 @@
 **起始版本**：26.0.1
 
 ## ohos.permission.SKIP_ENTERPRISE_RESIGN_VERIFY
- 
+
 允许应用跳过企业重签名证书校验。
- 
+
 **权限级别**：system_basic
- 
+
 **授权方式**：系统授权（system_grant）
- 
+
 **是否支持证书授权**：true
- 
+
 **支持设备**：Phone | PC/2in1 | Tablet
- 
+
 **起始版本**：26.0.1
 
 ## ohos.permission.REGISTER_AGENT_HOOK
@@ -9521,17 +9761,17 @@
 **起始版本**：26.0.1
 
 ## ohos.permission.AUDIO_USER_MICROPHONE_INDICATOR
- 
+
 允许应用指定音频的实际使用主体，按照指定的主体点亮隐私指示器。
- 
+
 **权限级别**：system_core
- 
+
 **授权方式**：系统授权（system_grant）
- 
+
 **是否支持证书授权**：true
- 
+
 **支持设备**：Phone | PC/2in1 | Tablet | TV | Wearable | Car
- 
+
 **起始版本**：26.1.0
 
 ## ohos.permission.ALLOW_INSTALL_DEBUG_HAP
@@ -9601,7 +9841,7 @@
 **是否支持证书授权**：true
 
 **支持设备**：Car
- 
+
 **起始版本**：26.0.1
 
 ## ohos.permission.vehicle.GET_TSP_ACCOUNT_INFO
@@ -9653,7 +9893,7 @@
 **权限级别**：system_basic
 
 **授权方式**：系统授权（system_grant）
- 
+
 **是否支持证书授权**：true
 
 **支持设备**：Car
@@ -9661,31 +9901,31 @@
 **起始版本**：26.0.1
 
 ## ohos.permission.vehicle.GET_DRIVING_HABIT
- 
+
 允许应用获取当前登录账号下驾驶员的驾驶习惯。
- 
+
 **权限级别**：system_basic
- 
+
 **授权方式**：系统授权（system_grant）
- 
+
 **是否支持证书授权**：true
- 
+
 **支持设备**：Car
- 
+
 **起始版本**：26.0.1
- 
+
 ## ohos.permission.vehicle.MANAGE_DRIVING_HABIT
- 
+
 允许应用管理当前登录账号下驾驶员的驾驶习惯。
- 
+
 **权限级别**：system_basic
- 
+
 **授权方式**：系统授权（system_grant）
- 
+
 **是否支持证书授权**：true
- 
+
 **支持设备**：Car
- 
+
 **起始版本**：26.0.1
 
 ## ohos.permission.vehicle.PUBLISH_ACMSCORE_EVENT
@@ -9714,6 +9954,34 @@
 
 **支持设备**：Car
 
+**起始版本**：26.0.1
+
+## ohos.permission.vehicle.CLUSTER_INFO_GET
+ 
+允许应用获取车机上的仪表信息。
+ 
+**权限级别**：system_basic
+ 
+**授权方式**：系统授权（system_grant）
+ 
+**是否支持证书授权**：true
+ 
+**支持设备**：Car
+ 
+**起始版本**：26.0.1
+ 
+## ohos.permission.vehicle.CLUSTER_INFO_SET
+ 
+允许应用向车机仪表发送信息。
+ 
+**权限级别**：system_basic
+ 
+**授权方式**：系统授权（system_grant）
+ 
+**是否支持证书授权**：true
+ 
+**支持设备**：Car
+ 
 **起始版本**：26.0.1
 
 ## ohos.permission.vehicle.VEHICLE_POWER
@@ -9874,6 +10142,34 @@
 
 **起始版本**：26.0.1
 
+## ohos.permission.vehicle.HIMA_COOPERATE
+
+允许应用调用端云协同API，查询、下载资源和配置文件。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Car
+
+**起始版本**：26.0.1
+
+## ohos.permission.vehicle.HIMA_DEVICE_AUTH
+
+允许应用调用正品认证API，进行设备正品认证。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Car
+
+**起始版本**：26.0.1
+
 ## ohos.permission.PROMPT_INJECT_DETECTION
 
 允许应用检测提示词（prompt）间接注入攻击。
@@ -9901,3 +10197,303 @@
 **支持设备**：Phone | TV | Wearable | PC/2in1 | Tablet | Car
 
 **起始版本**：26.0.1
+
+## ohos.permission.vehicle.MMA_OCCUPANT
+ 
+允许车载应用获取车内乘员状态，包括乘员占位情况、乘员类型等。
+ 
+**权限级别**：system_basic
+ 
+**授权方式**：系统授权（system_grant）
+ 
+**是否支持证书授权**：true
+ 
+**支持设备**：Car
+ 
+**起始版本**：26.0.1
+ 
+## ohos.permission.vehicle.MMA_CARSTATUS
+ 
+允许车载应用获取车辆零部件的即时状态。
+ 
+**权限级别**：system_basic
+ 
+**授权方式**：系统授权（system_grant）
+ 
+**是否支持证书授权**：true
+ 
+**支持设备**：Car
+ 
+**起始版本**：26.0.1
+
+## ohos.permission.MANAGE_CURSOR_STYLE
+
+允许应用管理鼠标光标样式。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | PC/2in1 | Tablet | TV
+
+**起始版本**：26.1.0
+
+## ohos.permission.SUBSCRIBE_ECG_MEASURE_ABILITY
+
+允许应用使用心电测量订阅能力。
+ 
+**权限级别**：system_basic
+ 
+**授权方式**：系统授权（system_grant）
+ 
+**是否支持证书授权**：true
+ 
+**支持设备**：Phone
+ 
+**起始版本**：26.1.0
+
+## ohos.permission.PROMOTE_BACKGROUND_PROCESS_PRIORITY
+
+允许系统应用提升后台进程优先级。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | PC/2in1 | Tablet | TV | Wearable | Car
+
+**起始版本**：26.1.0
+
+## ohos.permission.SUPPORT_HIGH_PRIORITY_STARTUP
+
+允许系统应用以高优先级启动。
+
+当其他应用（拉起方）持有权限[ohos.permission.PROMOTE_BACKGROUND_PROCESS_PRIORITY](#ohospermissionpromote_background_process_priority)时，可高优先级启动本应用（被拉起方）。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | PC/2in1 | Tablet | TV | Wearable | Car
+
+**起始版本**：26.1.0
+
+## ohos.permission.MANAGE_DAEMON_SERVICE
+ 
+允许系统应用管理daemon服务。
+
+获取该权限后，系统应用可查询daemon服务信息、设置使能状态。
+ 
+**权限级别**：system_basic
+ 
+**授权方式**：系统授权（system_grant）
+ 
+**是否支持证书授权**：true
+ 
+**支持设备**：PC/2in1 | Tablet
+ 
+**起始版本**：26.1.0
+ 
+## ohos.permission.ALLOW_PROFESSION_UPGRADE
+ 
+允许应用升级到专业版。
+ 
+**权限级别**：system_basic
+ 
+**授权方式**：系统授权（system_grant）
+ 
+**是否支持证书授权**：true
+ 
+**支持设备**：PC/2in1 | Tablet
+ 
+**起始版本**：26.1.0
+
+## ohos.permission.ACCESS_SECURE_AIGATEWAY
+
+允许应用接入AI网关。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：PC/2in1 | Tablet
+
+**起始版本**：26.1.0
+
+## ohos.permission.SCAN_SIDELOAD_ABILITY
+ 
+允许应用对自由分发的应用发起病毒查杀。
+ 
+**权限级别**：system_basic
+ 
+**授权方式**：系统授权（system_grant）
+ 
+**是否支持证书授权**：true
+ 
+**支持设备**：PC/2in1
+ 
+**起始版本**：26.1.0
+ 
+## ohos.permission.RESOURCE_SCHEDULE_PERF_HINT
+ 
+允许系统应用上报性能敏感场景信息。
+ 
+**权限级别**：system_basic
+ 
+**授权方式**：系统授权（system_grant）
+ 
+**是否支持证书授权**：true
+ 
+**支持设备**：PC/2-in-1 | Car | Phone | Tablet | TV | Wearable
+ 
+**起始版本**：26.1.0
+
+## ohos.permission.vehicle.FCM_P2P_ADMISSION
+
+允许系统应用控制WI-FI P2P组客户端的接入。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Car
+
+**起始版本**：26.1.0
+
+## ohos.permission.MOUNT_SANDBOX_SETTINGS
+ 
+允许应用将指定文件目录挂载到Settings应用沙箱目录。
+ 
+**权限级别**：system_basic
+ 
+**授权方式**：系统授权（system_grant）
+ 
+**是否支持证书授权**：true
+ 
+**支持设备**：Phone | PC/2in1 | Tablet
+ 
+**起始版本**：26.1.0
+
+## ohos.permission.ACCESS_DATA_PROXY_SERVICE
+
+允许应用访问并管控数据更新代理服务组件。
+
+获取该权限后，授权应用可以通过数据更新代理服务应用获取对应数据。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | PC/2in1 | Tablet
+
+**起始版本**：26.1.0
+
+## ohos.permission.DLP_ACTIVE_SECURITY
+
+允许系统应用使用AI主动保护敏感信息。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | PC/2in1 | Tablet
+
+**起始版本**：26.1.0
+
+## ohos.permission.vehicle.GET_SYSTEM_VERSION_INFO
+
+允许应用获取系统版本信息。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Car
+
+**起始版本**：26.1.0
+
+## ohos.permission.vehicle.CONTROL_OTA_HMI
+
+允许应用推送OTA升级状态及进度以更新HMI界面。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Car
+
+**起始版本**：26.1.0
+
+## ohos.permission.vehicle.CONTROL_APP_DEVICE_INSTALL
+
+允许应用控制应用层设备的升级安装。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Car
+
+**起始版本**：26.1.0
+
+## ohos.permission.DELETE_MODEL_FILE
+
+允许系统应用删除模型管理服务的模型文件。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | PC/2in1 | Tablet
+
+**起始版本**：26.1.0
+
+## ohos.permission.ACCESS_MODEL_FILE
+
+允许系统应用使用模型管理服务的模型文件。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | PC/2in1 | Tablet
+
+**起始版本**：26.1.0
+
+## ohos.permission.ACCESS_ADMIN_PROVISIONING
+
+允许系统应用拉起设备管理服务协议。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：PC/2in1 | Tablet
+
+**起始版本**：26.1.0

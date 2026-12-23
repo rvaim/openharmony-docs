@@ -5,9 +5,19 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=48674047037b8e3598073f97b57308f4e7cc6c44 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=c3fde5b07667b3ecfe102da83a6713c46ebf4933 translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 Recording is cyclic frame capture and one of the most important features of a camera app. For recording smoothness, refer to step 7 in the development procedure of [Photo Capture (C/C++)](native-camera-shooting.md#how-to-develop) to set the resolution, flash, focal length, photo quality, rotation angle, and other parameters.
+
+Before developing a camera application, [request the required permissions](camera-preparation.md).
+
+This topic covers only the video recording workflow and APIs. For individual procedures, see [Device Input Management (C/C++)](native-camera-device-input.md) and [Camera Session Management (C/C++)](native-camera-session-management.md).
+
+## Development Process
+
+After obtaining the camera's supported output stream capabilities, create a video output stream as shown below.
+
+![Recording Development Process](figures/recording-ndk-development-process.png)
 
 ## How to Develop
 
@@ -40,6 +50,7 @@ For detailed API descriptions, refer to [OH_Camera](../../reference/apis-camera-
    #include "ohcamera/video_output.h"
    #include "napi/native_api.h"
    #include "ohcamera/camera_manager.h"
+   #include "ohcamera/camera_device.h"
    #include <window_manager/oh_display_info.h>
    #include <window_manager/oh_display_manager.h>
    
@@ -122,7 +133,7 @@ For detailed API descriptions, refer to [OH_Camera](../../reference/apis-camera-
        if (ret == CAMERA_OK) {
            OH_LOG_INFO(LOG_APP, "OH_VideoOutput_Start success.");
        } else {
-           OH_LOG_ERROR(LOG_APP, "OH_VideoOutput_Start failed. %d ", ret);
+           OH_LOG_ERROR(LOG_APP, "OH_VideoOutput_Start failed. %{public}d.", ret);
        }
        return ret;
    }
@@ -206,3 +217,6 @@ During camera application development, you can listen for the status of the vide
       return ret_;
   }
   ```
+
+<!--RP1-->
+<!--RP1End-->

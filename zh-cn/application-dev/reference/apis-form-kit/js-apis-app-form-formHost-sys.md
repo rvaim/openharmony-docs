@@ -2044,6 +2044,8 @@ notifyFormsPrivacyProtected(formIds: Array\<string\>, isProtected: boolean): Pro
 | 16500060 | Service connection error. |
 | 16501000 | An internal functional error occurred. |
 
+**示例：**
+
 ```ts
 import { formHost } from '@kit.FormKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -2856,7 +2858,7 @@ updateFormLockedState(formId: string, isLocked: boolean): Promise&lt;void&gt;
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
 | 201      | Permissions denied.                                          |
-| 202      | caller is not a system app.                 |
+| 202      | Permission verification failed. A non-system application calls a system API. |
 | 16500050 | IPC connection error.                            |
 | 16500060 | Service connection error. |
 | 16501000 | An internal functional error occurred.                       |
@@ -3308,7 +3310,7 @@ off(type: 'getLiveFormStatus', callback?: formInfo.GetLiveFormStatusCallback): v
 | 参数名 | 类型    | 必填 | 说明                                                   |
 | ------ | ------ | ---- |------------------------------------------------------|
 | type | string | 是   | 事件回调类型，支持的事件为'getLiveFormStatus'，表示卡片位置尺寸查询。|
-| callback |[formInfo.GetLiveFormStatusCallback](js-apis-app-form-formInfo-sys.md#getliveformstatuscallback20) | 是 | 回调函数，对应已订阅卡片位置尺寸查询请求。缺省时，表示注销所有实时卡片的运行状态查询事件回调。|
+| callback |[formInfo.GetLiveFormStatusCallback](js-apis-app-form-formInfo-sys.md#getliveformstatuscallback20) | 否 | 回调函数，对应已订阅卡片位置尺寸查询请求。缺省时，表示注销所有实时卡片的运行状态查询事件回调。|
 
 **错误码：**
 
@@ -4005,7 +4007,7 @@ try {
 
 onGetVisibleFormRect(callback: formInfo.GetFormRectInfoCallback): void
 
-订阅请求可见卡片位置和尺寸事件。使用callback异步回调。
+订阅请求可见卡片位置和尺寸事件。
 
 **起始版本：** 26.0.1
 
@@ -4065,7 +4067,7 @@ try {
 
 offGetVisibleFormRect(callback?: formInfo.GetFormRectInfoCallback): void
 
-取消订阅请求可见卡片位置和尺寸事件。使用callback异步回调。
+取消订阅请求可见卡片位置和尺寸事件。
 
 **起始版本：** 26.0.1
 
@@ -4103,6 +4105,70 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
   formHost.offGetVisibleFormRect();
   console.info(`formHost offGetVisibleFormRect success`);
+} catch (error) {
+  console.error(`catch error, code: ${(error as BusinessError).code}, message: ${(error as BusinessError).message}`);
+}
+```
+
+## formHost.updateFormsColorInfo
+
+updateFormsColorInfo(formIds: Array&lt;string&gt;, colorInfo?: Array&lt;formInfo.FormColorInfo&gt;): Promise&lt;number&gt;
+
+批量更新指定卡片的颜色信息。使用Promise异步回调。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**需要权限：** ohos.permission.REQUIRE_FORM
+
+**系统能力：** SystemCapability.Ability.Form
+
+**系统接口：** 此接口为系统接口。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| formIds | Array&lt;string&gt; | 是 | 待更新的卡片标识列表。单次调用最多支持80个卡片标识。 |
+| colorInfo | Array&lt;[formInfo.FormColorInfo](js-apis-app-form-formInfo-sys.md#formcolorinfo)&gt; | 否 | 卡片赋色的颜色信息。不填或数组长度为0时，表示取消卡片赋色。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| ---- | ---- |
+| Promise&lt;number&gt; | Promise对象，返回赋色成功的卡片数量。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[卡片错误码](errorcode-form.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 16500050 | IPC connection error. |
+| 16500060 | Service connection error. |
+
+**示例：**
+
+```ts
+import { formHost, formInfo } from '@kit.FormKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let formIds: Array<string> = ['12400633174999288'];
+let colorInfo: Array<formInfo.FormColorInfo> = [
+  { color: '#FFFFFFFF', position: 0 },
+  { color: '#FFFF6B6B', position: 0.5 },
+  { color: '#FF000000', position: 1 }
+];
+
+try {
+  formHost.updateFormsColorInfo(formIds, colorInfo).then((successCount: number) => {
+    console.info(`updateFormsColorInfo success, count: ${successCount}`);
+  }).catch((error: BusinessError) => {
+    console.error(`promise error, code: ${error.code}, message: ${error.message}`);
+  });
 } catch (error) {
   console.error(`catch error, code: ${(error as BusinessError).code}, message: ${(error as BusinessError).message}`);
 }

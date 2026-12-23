@@ -1,3 +1,11 @@
+---
+kits: ["Audio Kit / 音频服务"]
+description: "详细说明OHAudioSuite提供的均衡器、降噪、音源分离、混音、变声、变速变调等音频效果节点的参数规格、预置效果与设置方法，适用于离线编辑和实时预览管线中的效果节点配置。"
+keywords: [OHAudioSuite, 音频效果, 均衡器, 降噪, 音源分离, 混音, 变声, 变速变调, 预置效果]
+doctype: guide
+status: active
+---
+
 # 音频效果(C/C++)
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -31,7 +39,7 @@
 
 ### 均衡器频段
 
-均衡器效果节点支持10个频段的增益调节，每个频段可以独立设置增益值。增益值范围为[-10, 10]，单位为分贝（dB）。开发者可以使用预设效果或自定义各频段增益。
+均衡器效果节点支持10个频段的增益调节，每个频段可以独立设置增益值。增益值范围为[-10, 10]，单位为分贝（dB）。开发者可以使用预置效果或自定义各频段增益。
 
 10个频段对应的频率如下表所示：
 
@@ -82,7 +90,7 @@ OH_AudioSuiteEngine_SetEqualizerFrequencyBandGains(*node, gains);
 
 ### 配置说明
 
-降噪效果节点无需额外配置参数，创建节点并接入管线后即生效。开发者可通过[OH_AudioSuiteEngine_BypassEffectNode](../../reference/apis-audio-kit/capi-native-audio-suite-engine-h.md#oh_audiosuiteengine_bypasseffectnode)控制是否旁路（透传）该效果。
+降噪效果节点无需额外配置参数，创建节点并接入管线后即生效。开发者可通过[OH_AudioSuiteEngine_BypassEffectNode()](../../reference/apis-audio-kit/capi-native-audio-suite-engine-h.md#oh_audiosuiteengine_bypasseffectnode)控制是否旁路（透传）该效果。
 
 ### 降噪效果节点设置方法
 
@@ -130,7 +138,7 @@ OH_AudioSuiteEngine_SetSoundFieldType(*node, static_cast<OH_SoundFieldType>(para
 ### 配置说明
 
 - 音源分离效果节点只能连接输出节点，不能连接其他效果节点。
-- 由于是多输出节点，需通过[OH_AudioSuiteEngine_MultiRenderFrame](../../reference/apis-audio-kit/capi-native-audio-suite-engine-h.md#oh_audiosuiteengine_multirenderframe)获取处理后的数据。`audioDataArray`大小要和输出数量一一对应，人声1路、伴奏1路。
+- 由于是多输出节点，需通过[OH_AudioSuiteEngine_MultiRenderFrame()](../../reference/apis-audio-kit/capi-native-audio-suite-engine-h.md#oh_audiosuiteengine_multirenderframe)获取处理后的数据。`audioDataArray`大小要和输出数量一一对应，人声1路、伴奏1路。
 
 ### 音源分离效果节点设置方法
 
@@ -149,7 +157,7 @@ OH_AudioSuiteEngine_SetSoundFieldType(*node, static_cast<OH_SoundFieldType>(para
 | VOICE_BEAUTIFIER_TYPE_CLEAR = 1 | 清澈效果 | 使声音更加清晰明亮，适合需要突出细节的场景。 |
 | VOICE_BEAUTIFIER_TYPE_THEATRE = 2 | 剧场效果 | 营造剧场般的空间感和回响效果，适合戏剧、演出等场景。 |
 | VOICE_BEAUTIFIER_TYPE_CD = 3 | CD效果 | 提供专业CD音质的听感，适合高品质音乐播放场景。 |
-| VOICE_BEAUTIFIER_TYPE_RECORDING_STUDIO = 4 | 录音棚效果 | 录音棚效果，营造专业录音棚的声音质感，适合录音制作场景。 |
+| VOICE_BEAUTIFIER_TYPE_RECORDING_STUDIO = 4 | 录音棚效果 | 营造专业录音棚的声音质感，适合录音制作场景。 |
 
 ### 美化效果节点设置方法
 
@@ -211,7 +219,7 @@ OH_AudioSuiteEngine_SetEnvironmentType(*node, static_cast<OH_EnvironmentType>(pa
 
 **固定摆位模式**
 
-通过[OH_AudioSuiteEngine_SetSpaceRenderPositionParams](../../reference/apis-audio-kit/capi-native-audio-suite-engine-h.md#oh_audiosuiteengine_setspacerenderpositionparams)进行设置，参数结构体[OH_AudioSuite_SpaceRenderPositionParams](../../reference/apis-audio-kit/capi-ohaudiosuite-oh-audiosuite-spacerenderpositionparams.md)的成员定义如下：
+通过[OH_AudioSuiteEngine_SetSpaceRenderPositionParams()](../../reference/apis-audio-kit/capi-native-audio-suite-engine-h.md#oh_audiosuiteengine_setspacerenderpositionparams)进行设置，参数结构体[OH_AudioSuite_SpaceRenderPositionParams](../../reference/apis-audio-kit/capi-ohaudiosuite-oh-audiosuite-spacerenderpositionparams.md)的成员定义如下：
 
 | 成员 | 类型 | 取值范围 | 单位 | 说明 |
 |------|------|---------|------|------|
@@ -221,7 +229,7 @@ OH_AudioSuiteEngine_SetEnvironmentType(*node, static_cast<OH_EnvironmentType>(pa
 
 **旋转模式**
 
-通过[OH_AudioSuiteEngine_SetSpaceRenderRotationParams](../../reference/apis-audio-kit/capi-native-audio-suite-engine-h.md#oh_audiosuiteengine_setspacerenderrotationparams)进行设置，参数结构体[OH_AudioSuite_SpaceRenderRotationParams](../../reference/apis-audio-kit/capi-ohaudiosuite-oh-audiosuite-spacerenderrotationparams.md)的成员定义如下：
+通过[OH_AudioSuiteEngine_SetSpaceRenderRotationParams()](../../reference/apis-audio-kit/capi-native-audio-suite-engine-h.md#oh_audiosuiteengine_setspacerenderrotationparams)进行设置，参数结构体[OH_AudioSuite_SpaceRenderRotationParams](../../reference/apis-audio-kit/capi-ohaudiosuite-oh-audiosuite-spacerenderrotationparams.md)的成员定义如下：
 
 | 成员 | 类型 | 取值范围 | 单位 | 说明 |
 |------|------|---------|------|------|
@@ -233,7 +241,7 @@ OH_AudioSuiteEngine_SetEnvironmentType(*node, static_cast<OH_EnvironmentType>(pa
 
 **扩展模式**
 
-通过[OH_AudioSuiteEngine_SetSpaceRenderExtensionParams](../../reference/apis-audio-kit/capi-native-audio-suite-engine-h.md#oh_audiosuiteengine_setspacerenderextensionparams)进行设置，参数结构体[OH_AudioSuite_SpaceRenderExtensionParams](../../reference/apis-audio-kit/capi-ohaudiosuite-oh-audiosuite-spacerenderextensionparams.md)的成员定义如下：
+通过[OH_AudioSuiteEngine_SetSpaceRenderExtensionParams()](../../reference/apis-audio-kit/capi-native-audio-suite-engine-h.md#oh_audiosuiteengine_setspacerenderextensionparams)进行设置，参数结构体[OH_AudioSuite_SpaceRenderExtensionParams](../../reference/apis-audio-kit/capi-ohaudiosuite-oh-audiosuite-spacerenderextensionparams.md)的成员定义如下：
 
 | 成员 | 类型 | 取值范围 | 单位 | 说明 |
 |------|------|---------|------|------|
@@ -369,7 +377,7 @@ OH_AudioSuiteEngine_SetGeneralVoiceChangeType(
 
 ### 配置说明
 
-通过[OH_AudioSuiteEngine_SetTempoAndPitch](../../reference/apis-audio-kit/capi-native-audio-suite-engine-h.md#oh_audiosuiteengine_settempoandpitch)设置，参数说明如下：
+通过[OH_AudioSuiteEngine_SetTempoAndPitch()](../../reference/apis-audio-kit/capi-native-audio-suite-engine-h.md#oh_audiosuiteengine_settempoandpitch)设置，参数说明如下：
 
 | 参数 | 类型 | 取值范围 | 说明 |
 |------|------|---------|------|
@@ -413,5 +421,5 @@ HOA（High-Order Ambisonics）转双耳空间音频节点[EFFECT_NODE_TYPE_HOA_S
 ### 配置说明
 
 - 该节点的前置节点必须连接音频格式为HOA的输入节点。
-- 如果节点未正确连接，在调用[OH_AudioSuiteEngine_StartPipeline](../../reference/apis-audio-kit/capi-native-audio-suite-engine-h.md#oh_audiosuiteengine_startpipeline)接口时将会报错。
+- 如果节点未正确连接，在调用[OH_AudioSuiteEngine_StartPipeline()](../../reference/apis-audio-kit/capi-native-audio-suite-engine-h.md#oh_audiosuiteengine_startpipeline)接口时将会报错。
 - 该节点无需额外配置参数，创建并正确连接后即会生效。

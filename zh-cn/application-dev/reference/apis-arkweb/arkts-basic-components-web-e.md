@@ -228,7 +228,7 @@ ProtectedResourceType 枚举定义了 Web 组件需要访问的受保护资源�
 
 | 名称                          | 值 | 说明            |    可申请的权限          |
 | --------------------------- | --------------- | ------------- |  ---------------------|
-| MidiSysex                   | TYPE_MIDI_SYSEX | MIDI SYSEX资源。<br>目前仅支持权限事件上报，MIDI设备的使用还未支持。 | 暂不支持申请使用MIDI(Musical Instrument Digital Interface)设备相关权限。|
+| MidiSysex                   | TYPE_MIDI_SYSEX | MIDI SYSEX资源。<br>目前仅支持权限事件上报，MIDI设备的使用还未支持。 | 暂不支持申请使用MIDI（Musical Instrument Digital Interface）设备相关权限。|
 | VIDEO_CAPTURE<sup>10+</sup> | TYPE_VIDEO_CAPTURE | 视频捕获资源，例如相机。  | 相机权限：ohos.permission.CAMERA。|
 | AUDIO_CAPTURE<sup>10+</sup> | TYPE_AUDIO_CAPTURE | 音频捕获资源，例如麦克风。 | 麦克风权限：ohos.permission.MICROPHONE。|
 | SENSOR<sup>12+</sup>        | TYPE_SENSOR | 传感器资源，例如加速度传感器。 | 加速度传感器权限：ohos.permission.ACCELEROMETER、 <br>陀螺仪传感器权限：ohos.permission.GYROSCOPE。 |
@@ -408,8 +408,6 @@ ProtectedResourceType 枚举定义了 Web 组件需要访问的受保护资源�
 应用中 Web 音频类型，用于控制 Web 音频的音频流类型和行为，帮助开发者根据应用场景优化音频体验，如支持网页游戏声音与系统音乐同时播放。
 
 **系统能力：** SystemCapability.Web.Webview.Core
-
-**参数：**
 
 | 名称            | 值 | 说明                |
 | -------------- | -- | ------------------  |
@@ -677,4 +675,19 @@ WebView中输入法沉浸模式，用于控制软键盘的显示风格，帮助�
 
 | 名称 | 值 | 说明 |
 | ------- | -- | ---------- |
-| MENU_COPY_LINK | 11 | 复制指向高亮文本链接菜单项。 |
+| MENU_COPY_LINK | 11 | 复制指向高亮文本的链接菜单项。 |
+
+## WebHandednessFollowMode
+
+定义网页弹框的握持指向性适配模式。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+| 名称 | 值 | 说明 |
+| ------- | -- | ---------- |
+| NONE | 0 | 不适配。弹框保持未设置该属性时的布局。 |
+| FOLLOW_ANCHOR | 1 | 弹框跟随触发它的组件（最近交互的组件）的位置。 |

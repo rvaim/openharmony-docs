@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / 方舟编程语言"]
+kits: ["ArkTS Kit / 方舟编程语言"]
 description: "系统介绍Sendable对象的概念与实现原理：涵盖Sendable协议、ISendable、Sendable类、函数、接口、支持的数据类型及Sendable装饰器用法，实现并发实例间引用传递的高性能对象共享。"
 keywords: [Sendable对象, ISendable, Sendable类, Sendable接口, Sendable函数, Sendable装饰器, 支持的数据类型, 引用传递, 实现原理]
 doctype: guide
@@ -56,7 +56,7 @@ Sendable class需同时满足以下两个规则：
 
 > **说明：**
 >
-> - 针对API version 12的工程，开发者使用\@Sendable装饰器校验Sendable function时，需在工程中配置"compatibleSdkVersionStage": "beta3"，否则其Sendable特性将不生效。参考[build-profile.json5配置文件说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-hvigor-build-profile-V5)。
+> - 针对API version 12的工程，开发者使用\@Sendable装饰器校验Sendable function时，需在工程中配置"compatibleSdkVersionStage": "beta3"，否则其Sendable特性将不生效。参考[工程级build-profile.json5文件](https://developer.huawei.com/consumer/cn/doc/doccenter-deveco-studio/ide-hmos-hvigor-build-profile-app)。
 >
 > - 针对API version大于12的工程，可直接使用\@Sendable装饰器校验Sendable function，无需再进行其他配置。
 

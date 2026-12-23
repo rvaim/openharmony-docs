@@ -1,3 +1,11 @@
+---
+kits: ["ArkWeb Kit / 方舟Web"]
+description: "介绍Web组件网页缩放的管理方法，包括启停网页手势、键盘鼠标缩放，监听页面缩放比例变化，以及控制网页缩放到固定或目标比例。"
+keywords: [网页缩放, zoomAccess, forceEnableZoom, zoomControlAccess, onScaleChange, initialScale, zoom, zoomIn, zoomOut]
+doctype: guide
+status: active
+---
+
 # 使用Web组件管理网页缩放
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
@@ -47,7 +55,7 @@ struct WebComponent {
 
 ### 启用/禁用手势强制缩放
 
-通过属性[forceEnableZoom](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#forceenablezoom21)控制网页强制缩放功能，当设置为`true`时，手势缩放行为不受`minimum-scale`和`maximum-scale`以及`user-scalable=no`的限制。
+从API版本21开始，通过属性[forceEnableZoom](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#forceenablezoom21)控制网页强制缩放功能，当设置为`true`时，手势缩放行为不受`minimum-scale`和`maximum-scale`以及`user-scalable=no`的限制。
 
 ### 启用/禁用网页键盘鼠标缩放
 

@@ -43,6 +43,7 @@ import { screenshot } from '@kit.ArkUI';
 | ------ | ------ | ---- | ---- | ------------------------------------------------------------ |
 | displayId | number |  否   | 是 | 表示截取图像的显示设备[Display](js-apis-display.md#display)的ID号，默认为0，该参数应为大于或等于0的整数，非整数会报参数错误，错误码为[401](../errorcode-universal.md#401-函数参数数量或参数类型不匹配)。<br>**原子化服务API：** 从API version 14开始，该接口支持在原子化服务中使用。 |
 | blackWindowIds<sup>21+</sup> | Array\<number>        | 否  | 是 | 表示截取图像时不显示的窗口ID列表，默认为空。窗口ID应为大于0的整数，目前仅[闪控球窗口](js-apis-floatingBall.md)生效，窗口ID为非闪控球窗口、非整数、小于等于0、或者不存在的窗口ID时报参数错误，错误码为[401](../errorcode-universal.md#401-函数参数数量或参数类型不匹配)。推荐使用[getFloatingBallWindowInfo()](js-apis-floatingBall.md#getfloatingballwindowinfo)方法获取闪控球窗口ID属性。<br>**原子化服务API：** 从API version 21开始，该接口支持在原子化服务中使用。 |
+| pixelFormat                  | [image.PixelMapFormat](../apis-image-kit/arkts-apis-image-e.md#pixelmapformat7) | 否   | 是   | 表示截取图像的像素格式，默认为image.PixelMapFormat.RGBA_8888。仅支持[RGBA_8888](../apis-image-kit/arkts-apis-image-e.md#pixelmapformat7)和[BGRA_8888](../apis-image-kit/arkts-apis-image-e.md#pixelmapformat7)格式，传入其他像素格式会报参数错误，错误码为[401](../errorcode-universal.md#401-函数参数数量或参数类型不匹配)。<br>**起始版本：** 26.1.0<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 
 ## PickInfo
 
@@ -61,7 +62,7 @@ import { screenshot } from '@kit.ArkUI';
 
 pick(): Promise&lt;PickInfo&gt;
 
-获取屏幕截图，当前仅支持获取displayId为0的屏幕截图（如果需要对扩展屏截图，可以通过[capture](#screenshotcapture14)接口实现），使用Promise异步回调。
+获取屏幕截图，当前仅支持获取displayId为0的屏幕截图（如果需要对扩展屏截图，可以通过[capture()](#screenshotcapture14)接口实现），使用Promise异步回调。
 
 返回的PickInfo中的PixelMap对象需要手动释放，使用完毕后必须调用[release()](../apis-image-kit/arkts-apis-image-PixelMap.md#release7)方法释放内存，否则可能导致内存泄漏。
 
@@ -71,9 +72,9 @@ pick(): Promise&lt;PickInfo&gt;
 
 **设备行为差异：** 该接口在PC/2in1设备中可正常调用，在其他设备中返回801错误码。
 
-**接口对比：** [pick](#screenshotpick)接口支持区域截屏，仅支持主屏幕（displayId为0），无需权限；[capture](#screenshotcapture14)接口支持全屏截屏，支持主屏幕和扩展屏（通过displayId参数指定），需要权限。
+**接口对比：** [pick()](#screenshotpick)接口支持区域截屏，仅支持主屏幕（displayId为0），无需权限；[capture()](#screenshotcapture14)接口支持全屏截屏，支持主屏幕和扩展屏（通过displayId参数指定），需要权限。
 
-**选取建议：** 需要区域截屏时使用[pick](#screenshotpick)接口；需要全屏截屏或扩展屏截屏时使用[capture](#screenshotcapture14)接口。
+**选取建议：** 需要区域截屏时使用[pick()](#screenshotpick)接口；需要全屏截屏或扩展屏截屏时使用[capture()](#screenshotcapture14)接口。
 
 **返回值：**
 
@@ -116,7 +117,7 @@ capture(options?: CaptureOption): Promise&lt;image.PixelMap&gt;
 
 获取屏幕全屏截图，使用Promise异步回调。
 
-此接口可以通过设置不同的displayId截取不同屏幕的截图，且只能截取全屏；[pick](#screenshotpick)接口可实现区域截屏。
+此接口可以通过设置不同的displayId截取不同屏幕的截图，且只能截取全屏；[pick()](#screenshotpick)接口可实现区域截屏。
 
 返回的PixelMap对象需要手动释放，使用完毕后必须调用[release()](../apis-image-kit/arkts-apis-image-PixelMap.md#release7)方法释放内存，否则可能导致内存泄漏。
 

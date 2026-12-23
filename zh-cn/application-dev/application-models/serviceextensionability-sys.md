@@ -1,3 +1,11 @@
+---
+kits: ["Ability Kit / 程序框架服务"]
+description: "面向系统应用介绍ServiceExtensionAbility后台服务组件的开发，涵盖生命周期、IDL接口定义、启动连接、客户端鉴权等完整流程。"
+keywords: [ServiceExtensionAbility, 后台服务, 系统应用, 启动服务, 连接服务, IDL接口, RPC通信, 客户端鉴权]
+doctype: guide
+status: active
+---
+
 # ServiceExtensionAbility（仅对系统应用开放）
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
@@ -136,10 +144,10 @@ export default class ServiceExtImpl extends IdlServiceExtStub {
     ```txt
     ├── ets
     │ ├── IdlServiceExt
-    │ │   ├── i_idl_service_ext.ets      # 生成文件
-    │ │   ├── idl_service_ext_proxy.ets  # 生成文件
-    │ │   ├── idl_service_ext_stub.ets   # 生成文件
-    │ │   ├── idl_service_ext_impl.ets   # 开发者自定义文件，对idl接口的具体实现
+    │ │   ├── i_idl_service_ext.ts      # 生成文件
+    │ │   ├── idl_service_ext_proxy.ts  # 生成文件
+    │ │   ├── idl_service_ext_stub.ts   # 生成文件
+    │ │   ├── idl_service_ext_impl.ts   # 开发者自定义文件，对idl接口的具体实现
     │ ├── ServiceExtAbility
     │ │   ├── ServiceExtAbility.ets
     └
@@ -401,7 +409,7 @@ ServiceExtensionAbility服务组件在onConnect()中返回[IRemoteObject](../ref
       hilog.info(DOMAIN_NUMBER, TAG, 'onDisconnect callback');
     },
     onFailed(code: number): void {
-      hilog.error(DOMAIN_NUMBER, TAG, 'onFailed callback', JSON.stringify(code));
+      hilog.error(DOMAIN_NUMBER, TAG, 'onFailed callback, code: %{public}s', JSON.stringify(code));
     }
   };
   @Entry
@@ -517,7 +525,7 @@ ServiceExtensionAbility服务组件在onConnect()中返回[IRemoteObject](../ref
       hilog.info(DOMAIN_NUMBER, TAG, 'onDisconnect callback');
     },
     onFailed(code: number): void {
-      hilog.error(DOMAIN_NUMBER, TAG, 'onFailed callback', JSON.stringify(code));
+      hilog.error(DOMAIN_NUMBER, TAG, 'onFailed callback, code: %{public}s', JSON.stringify(code));
     }
   };
   ```

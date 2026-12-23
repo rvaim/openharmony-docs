@@ -1,3 +1,11 @@
+---
+kits: ["Connectivity Kit / 短距通信服务"]
+description: "介绍设备以STA模式接入WLAN的开发方法，包括监听Wi-Fi开关状态、添加候选网络配置并连接指定网络、查询连接信息与信号强度的步骤与示例代码。"
+keywords: [STA, 候选网络, addCandidateConfig, connectToCandidateConfig, wifiStateChange, wifiConnectionChange, getSignalLevel, GET_WIFI_INFO权限, 信号强度]
+doctype: guide
+status: active
+---
+
 # STA模式开发指南
 
 <!--Kit: Connectivity Kit-->
@@ -41,7 +49,7 @@ Wi-Fi STA模式（Station Mode，站点模式）是无线设备作为客户端�
 1. 导入需要的Wi-Fi模块。
 2. 需要SystemCapability.Communication.WiFi.STA系统能力。
 3. 需要申请权限ohos.permission.GET_WIFI_INFO。
-4. 开启设备Wi-Fi。
+4. 开启设备Wi-Fi，开启之前您可以调用[wifiManager.isWlanSupported](../../reference/apis-connectivity-kit/js-apis-wifiManager.md#wifimanageriswlansupported)查询设备是否支持Wi-Fi。
 5. 示例代码：
 
    ```ts
@@ -90,7 +98,7 @@ Wi-Fi STA模式（Station Mode，站点模式）是无线设备作为客户端�
 
 ### 建立Wi-Fi连接
 1. 导入需要的Wi-Fi模块。
-2. 开启设备的Wi-Fi。
+2. 开启设备Wi-Fi，开启之前您可以调用[wifiManager.isWlanSupported](../../reference/apis-connectivity-kit/js-apis-wifiManager.md#wifimanageriswlansupported)查询设备是否支持Wi-Fi。
 3. 需要SystemCapability.Communication.WiFi.STA系统能力。
 4. 需要申请权限ohos.permission.GET_WIFI_INFO，ohos.permission.SET_WIFI_INFO。
 5. 示例代码：

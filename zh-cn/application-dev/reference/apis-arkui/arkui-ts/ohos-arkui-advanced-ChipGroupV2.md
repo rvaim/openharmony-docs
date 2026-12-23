@@ -60,7 +60,7 @@ ChipGroupV2({ <br>
 | --------------- | ----------------------------------------------- | ---- | ---------- | ------------------------------------------------------------ |
 | items           | [ChipGroupV2Items](#chipgroupv2items) | 是   | @Require<br>@Param | 每个ChipV2的特定属性，参考[ChipGroupV2ItemConfig](#chipgroupv2itemconfig)类型。<br>值为undefined或空数组时，ChipGroupV2不渲染内部的[ChipV2](ohos-arkui-advanced-ChipV2.md)。 |
 | $items           | [Callback](ts-types.md#callback12)<[ChipGroupV2Items](#chipgroupv2items)> | 否   | @Event | ChipV2项的双向绑定回调方法，当需要监听或修改ChipV2项列表时传入此回调。<br>默认值：undefined，不触发回调。 |
-| itemStyle       | [ChipGroupV2ItemStyle](#chipgroupv2itemstyle)                 | 否   | @Param | ChipV2的style属性，如颜色、大小等，参考[ChipGroupV2ItemStyle](#chipgroupv2itemstyle)类型。<br>默认值：<br>{ size: ChipV2Size.NORMAL, backgroundColor: $r('sys.color.ohos_id_color_button_normal'), fontColor: $r('sys.color.ohos_id_color_text_primary'), selectedFontColor: $r('sys.color.ohos_id_color_text_primary_contrary'), selectedBackgroundColor: $r('sys.color.ohos_id_color_emphasize') }<br>值为undefined时，按默认值处理。<br>图标填充色（[fillColor](./ohos-arkui-advanced-ChipV2.md#chipv2imageiconconfig)和[activatedFillColor](./ohos-arkui-advanced-ChipV2.md#chipv2imageiconconfig)）的设置与对应的字体颜色保持一致：未选中状态下fillColor与[fontColor](#chipgroupv2itemstyleconfig)保持一致，选中状态下activatedFillColor与[selectedFontColor](#chipgroupv2itemstyleconfig)保持一致。如果需要设置不同的颜色，可以在传入items时使用[prefixSymbolIcon](#chipgroupv2itemconfig)和[suffixSymbolIcon](#chipgroupv2itemconfig)。 |
+| itemStyle       | [ChipGroupV2ItemStyle](#chipgroupv2itemstyle)                 | 否   | @Param | ChipV2的style属性，如颜色、大小等，参考[ChipGroupV2ItemStyle](#chipgroupv2itemstyle)类型。<br>默认值：<br>{ size: ChipV2Size.NORMAL, backgroundColor: $r('sys.color.ohos_id_color_button_normal'), fontColor: $r('sys.color.ohos_id_color_text_primary'), selectedFontColor: $r('sys.color.ohos_id_color_text_primary_contrary'), selectedBackgroundColor: $r('sys.color.ohos_id_color_emphasize') }<br>值为undefined时，按默认值处理。<br>图标填充色（[fillColor](./ohos-arkui-advanced-ChipV2.md#chipv2imageiconconfig)和[activatedFillColor](./ohos-arkui-advanced-ChipV2.md#chipv2imageiconconfig)）的设置与对应的文字颜色保持一致：未选中状态下fillColor与[fontColor](#chipgroupv2itemstyleconfig)保持一致，选中状态下activatedFillColor与[selectedFontColor](#chipgroupv2itemstyleconfig)保持一致。如果需要设置不同的颜色，可以在传入items时使用[prefixSymbolIcon](#chipgroupv2itemconfig)和[suffixSymbolIcon](#chipgroupv2itemconfig)。 |
 | selectedIndexes | Array&lt;number&gt;            | 否   | @Param | 被选中ChipV2的索引。<br>取值范围：索引值必须为大于等于0且小于items数组长度的整数。传入不在取值范围内的索引时，该索引不生效。<br>默认值：[0]<br>值为undefined时，按默认值处理。<br>当multiple等于false时，如果没有传入selectedIndexes，默认是第一个ChipV2被选中，如果传入的selectedIndexes有多个元素时，默认第一个索引的ChipV2被选中。<br>当multiple等于true时，如果没有传入selectedIndexes，默认第一个ChipV2被选中；如果传入的selectedIndexes有多个元素时，所有对应索引的ChipV2均被选中。  |
 | $selectedIndexes | [Callback](ts-types.md#callback12)&lt;Array&lt;number&gt;&gt;                             |否   | @Event | 被选中ChipV2索引的双向绑定回调方法，当需要监听或修改选中的ChipV2索引时传入此回调。<br>默认值：undefined，不触发回调。  |
 | multiple        | boolean                                         | 否   | @Param | 是否选中多个ChipV2。<br>true：支持多个ChipV2选中；false：仅支持单个ChipV2选中。<br>默认值：false<br>值为undefined时，按默认值处理。 |
@@ -116,10 +116,10 @@ ChipGroupV2Item定义了ChipGroupV2组件中的单个操作块项。
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| prefixIcon | [ChipV2PrefixImageIcon](ohos-arkui-advanced-ChipV2.md#chipv2prefiximageicon) | 否 | 是 | 前缀图标属性，用于在ChipV2文本前显示Image图标。当需要在ChipV2左侧显示图标标识时设置此属性。<br>默认值：没有前缀Image图标。<br>值为undefined时，按默认值处理。<br>**装饰器类型：** @Trace |
+| prefixIcon | [ChipV2PrefixImageIcon](ohos-arkui-advanced-ChipV2.md#chipv2prefiximageicon) | 否 | 是 | 前缀Image图标属性，用于在ChipV2文本前显示Image图标。当需要在ChipV2左侧显示图标标识时设置此属性。<br>默认值：没有前缀Image图标。<br>值为undefined时，按默认值处理。<br>**装饰器类型：** @Trace |
 | prefixSymbolIcon | [ChipV2PrefixSymbolIcon](ohos-arkui-advanced-ChipV2.md#chipv2prefixsymbolicon) | 否 | 是 | 前缀Symbol图标属性，用于在ChipV2文本前显示Symbol图标。当需要在ChipV2左侧显示Symbol图标标识时设置此属性。<br>默认值：没有前缀Symbol图标。<br>值为undefined时，按默认值处理。<br>**装饰器类型：** @Trace |
 | label | [ChipV2Label](ohos-arkui-advanced-ChipV2.md#chipv2label) | 否 | 否 | ChipV2文本属性。<br>**装饰器类型：** @Trace |
-| suffixIcon | [ChipV2SuffixImageIcon](ohos-arkui-advanced-ChipV2.md#chipv2suffiximageicon) | 否 | 是 | 后缀图标属性，用于在ChipV2文本后显示Image图标。设置该属性时，allowClose属性将不生效。<br>默认值：不显示后缀Image图标。<br>值为undefined时，按默认值处理。<br>**装饰器类型：** @Trace |
+| suffixIcon | [ChipV2SuffixImageIcon](ohos-arkui-advanced-ChipV2.md#chipv2suffiximageicon) | 否 | 是 | 后缀Image图标属性，用于在ChipV2文本后显示Image图标。设置该属性时，allowClose属性将不生效。<br>默认值：不显示后缀Image图标。<br>值为undefined时，按默认值处理。<br>**装饰器类型：** @Trace |
 | suffixSymbolIcon | [ChipV2SuffixSymbolIcon](ohos-arkui-advanced-ChipV2.md#chipv2suffixsymbolicon) | 否 | 是 | 后缀Symbol图标属性，用于在ChipV2文本后显示Symbol图标。设置该属性时，allowClose属性将不生效。<br>默认值：不显示后缀Symbol图标。<br>值为undefined时，按默认值处理。<br>**装饰器类型：** @Trace |
 | allowClose | boolean | 否 | 是 | 关闭图标是否显示。取值原则：true表示关闭图标显示，false表示关闭图标不显示。当传入suffixIcon或suffixSymbolIcon参数时，allowClose不生效；未传入suffixIcon和suffixSymbolIcon参数时，allowClose决定是否显示关闭图标。<br>默认值：false<br>值为undefined时，按默认值处理。<br>**装饰器类型：** @Trace |
 | closeIcon | [ChipV2CloseConfig](ohos-arkui-advanced-ChipV2.md#chipv2closeconfig) | 否 | 是 | 关闭图标的配置，包括无障碍属性配置。当需要自定义关闭图标的大小或无障碍属性时设置此属性。<br>默认值：<br>- fontSize默认值：size为ChipV2Size.SMALL时，默认值为`$r('sys.float.chip_small_font_size')`；其他情况默认值为`$r('sys.float.chip_normal_font_size')`。<br>- 无障碍默认值：无无障碍描述。<br>值为undefined时，按默认值处理。<br>**装饰器类型：** @Trace |
@@ -154,7 +154,7 @@ ChipGroupV2Item的构造函数。
 
 ## ChipGroupV2ItemConfig
 
-ChipGroupV2ItemConfig定义每个ChipV2的非通用属性配置。
+ChipGroupV2ItemConfig定义每个ChipV2的特定属性配置。
 
 **起始版本：** 26.0.0
 
@@ -251,8 +251,8 @@ ChipGroupV2ItemStyle定义了ChipV2的共通属性类。
 | fontColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否 | 是 | ChipV2文字颜色。<br>默认值：$r('sys.color.ohos_id_color_text_primary')<br>值为undefined时，按默认值处理。<br>**装饰器类型：** @Trace |
 | selectedFontColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否 | 是 | ChipV2选中时的文字颜色。设置后，当ChipV2被选中时，label文本会显示此颜色，替代未选中状态下的fontColor。<br>默认值：$r('sys.color.ohos_id_color_text_primary_contrary')<br>值为undefined时，按默认值处理。<br>**装饰器类型：** @Trace |
 | selectedBackgroundColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否 | 是 | ChipV2选中时的背景颜色。设置后，当ChipV2被选中时，背景会填充此颜色，替代未选中状态下的backgroundColor。<br>默认值：$r('sys.color.ohos_id_color_emphasize')<br>值为undefined时，按默认值处理。<br>**装饰器类型：** @Trace |
-| backgroundSystemMaterial | uiMaterial.[Material](../arkts-apis-uimaterial.md#material) | 否 | 是 | 设置组件系统材质样式。需要将组件放置在Navigation或NavDestination的标题栏，或横向Tabs的底部TabBar中，沉浸光感效果才会生效。不同材质具有不同的效果，能够影响组件的背景色[backgroundColor](ts-universal-attributes-background.md#backgroundcolor)、边框颜色[borderColor](ts-universal-attributes-border.md#bordercolor)、边框宽度[borderWidth](ts-universal-attributes-border.md#borderwidth)、阴影[shadow](ts-universal-attributes-image-effect.md#shadow)效果、材质层滤镜效果[materialFilter](ts-universal-attributes-filter-effect.md#materialfilter23)。<br>默认值：undefined，不应用材质样式。<br>**装饰器类型：** @Trace |
-| selectedBackgroundSystemMaterial | uiMaterial.[Material](../arkts-apis-uimaterial.md#material) | 否 | 是 | 设置组件选中状态下的系统材质样式。需要将组件放置在Navigation或NavDestination的标题栏，或横向Tabs的底部TabBar中，沉浸光感效果才会生效。设置后，当ChipV2被选中时，应用此材质样式，替代未选中状态下的backgroundSystemMaterial。不同材质具有不同的效果，能够影响组件的背景色[backgroundColor](ts-universal-attributes-background.md#backgroundcolor)、边框颜色[borderColor](ts-universal-attributes-border.md#bordercolor)、边框宽度[borderWidth](ts-universal-attributes-border.md#borderwidth)、阴影[shadow](ts-universal-attributes-image-effect.md#shadow)效果、材质层滤镜效果[materialFilter](ts-universal-attributes-filter-effect.md#materialfilter23)。<br>默认值：undefined，不应用材质样式。<br>**装饰器类型：** @Trace |
+| backgroundSystemMaterial | uiMaterial.[Material](../arkts-apis-uimaterial.md#material) | 否 | 是 | 设置组件系统材质样式。需要将组件放置在Navigation或NavDestination的标题栏，或横向Tabs的底部TabBar中，沉浸光感效果才会生效。不同材质具有不同的效果，能够影响组件的背景色[backgroundColor()](ts-universal-attributes-background.md#backgroundcolor)、边框颜色[borderColor()](ts-universal-attributes-border.md#bordercolor)、边框宽度[borderWidth()](ts-universal-attributes-border.md#borderwidth)、阴影[shadow()](ts-universal-attributes-image-effect.md#shadow)效果、材质层滤镜效果[materialFilter()](ts-universal-attributes-filter-effect.md#materialfilter23)。<br>默认值：undefined，不应用材质样式。<br>**装饰器类型：** @Trace |
+| selectedBackgroundSystemMaterial | uiMaterial.[Material](../arkts-apis-uimaterial.md#material) | 否 | 是 | 设置组件选中状态下的系统材质样式。需要将组件放置在Navigation或NavDestination的标题栏，或横向Tabs的底部TabBar中，沉浸光感效果才会生效。设置后，当ChipV2被选中时，应用此材质样式，替代未选中状态下的backgroundSystemMaterial。不同材质具有不同的效果，能够影响组件的背景色[backgroundColor()](ts-universal-attributes-background.md#backgroundcolor)、边框颜色[borderColor()](ts-universal-attributes-border.md#bordercolor)、边框宽度[borderWidth()](ts-universal-attributes-border.md#borderwidth)、阴影[shadow()](ts-universal-attributes-image-effect.md#shadow)效果、材质层滤镜效果[materialFilter()](ts-universal-attributes-filter-effect.md#materialfilter23)。<br>默认值：undefined，不应用材质样式。<br>**装饰器类型：** @Trace |
 
 ### constructor
 
@@ -297,8 +297,8 @@ ChipGroupV2ItemStyleConfig定义了ChipV2的共通属性配置。
 | fontColor               | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)                   | 否   | 是   | ChipV2文字颜色。<br>默认值：$r('sys.color.ohos_id_color_text_primary')<br>值为undefined时，按默认值处理。 |
 | selectedFontColor       | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)                   | 否   | 是   | ChipV2选中时的文字颜色。设置后，当ChipV2被选中时，label文本会显示此颜色，替代未选中状态下的fontColor。<br>默认值：$r('sys.color.ohos_id_color_text_primary_contrary')<br>值为undefined时，按默认值处理。 |
 | selectedBackgroundColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)                   | 否   | 是   | ChipV2选中时的背景颜色。设置后，当ChipV2被选中时，背景会填充此颜色，替代未选中状态下的backgroundColor。<br>默认值：$r('sys.color.ohos_id_color_emphasize')<br>值为undefined时，按默认值处理。 |
-| backgroundSystemMaterial | uiMaterial.[Material](../arkts-apis-uimaterial.md#material) | 否 | 是 | 设置组件系统材质样式。需要将组件放置在Navigation或NavDestination的标题栏，或横向Tabs的底部TabBar中，沉浸光感效果才会生效。不同材质具有不同的效果，能够影响组件的背景色[backgroundColor](ts-universal-attributes-background.md#backgroundcolor)、边框颜色[borderColor](ts-universal-attributes-border.md#bordercolor)、边框宽度[borderWidth](ts-universal-attributes-border.md#borderwidth)、阴影[shadow](ts-universal-attributes-image-effect.md#shadow)效果、材质层滤镜效果[materialFilter](ts-universal-attributes-filter-effect.md#materialfilter23)。<br>默认值：undefined，不应用材质样式。 |
-| selectedBackgroundSystemMaterial | uiMaterial.[Material](../arkts-apis-uimaterial.md#material) | 否 | 是 | 设置组件选中状态下的系统材质样式。需要将组件放置在Navigation或NavDestination的标题栏，或横向Tabs的底部TabBar中，沉浸光感效果才会生效。设置后，当ChipV2被选中时，应用此材质样式，替代未选中状态下的backgroundSystemMaterial。不同材质具有不同的效果，能够影响组件的背景色[backgroundColor](ts-universal-attributes-background.md#backgroundcolor)、边框颜色[borderColor](ts-universal-attributes-border.md#bordercolor)、边框宽度[borderWidth](ts-universal-attributes-border.md#borderwidth)、阴影[shadow](ts-universal-attributes-image-effect.md#shadow)效果、材质层滤镜效果[materialFilter](ts-universal-attributes-filter-effect.md#materialfilter23)。<br>默认值：undefined，不应用材质样式。 |
+| backgroundSystemMaterial | uiMaterial.[Material](../arkts-apis-uimaterial.md#material) | 否 | 是 | 设置组件系统材质样式。需要将组件放置在Navigation或NavDestination的标题栏，或横向Tabs的底部TabBar中，沉浸光感效果才会生效。不同材质具有不同的效果，能够影响组件的背景色[backgroundColor()](ts-universal-attributes-background.md#backgroundcolor)、边框颜色[borderColor()](ts-universal-attributes-border.md#bordercolor)、边框宽度[borderWidth()](ts-universal-attributes-border.md#borderwidth)、阴影[shadow()](ts-universal-attributes-image-effect.md#shadow)效果、材质层滤镜效果[materialFilter()](ts-universal-attributes-filter-effect.md#materialfilter23)。<br>默认值：undefined，不应用材质样式。 |
+| selectedBackgroundSystemMaterial | uiMaterial.[Material](../arkts-apis-uimaterial.md#material) | 否 | 是 | 设置组件选中状态下的系统材质样式。需要将组件放置在Navigation或NavDestination的标题栏，或横向Tabs的底部TabBar中，沉浸光感效果才会生效。设置后，当ChipV2被选中时，应用此材质样式，替代未选中状态下的backgroundSystemMaterial。不同材质具有不同的效果，能够影响组件的背景色[backgroundColor()](ts-universal-attributes-background.md#backgroundcolor)、边框颜色[borderColor()](ts-universal-attributes-border.md#bordercolor)、边框宽度[borderWidth()](ts-universal-attributes-border.md#borderwidth)、阴影[shadow()](ts-universal-attributes-image-effect.md#shadow)效果、材质层滤镜效果[materialFilter()](ts-universal-attributes-filter-effect.md#materialfilter23)。<br>默认值：undefined，不应用材质样式。 |
 
 ## ChipGroupV2Space
 
@@ -475,8 +475,8 @@ ChipGroupV2IconGroupSuffix用于在ChipGroupV2组件最右侧显示自定义内�
 
 | 名称                        | 类型                    | 必填 | 装饰器类型 | 说明                                                              |
 | --------------------------- | ---------------------- | ---- | ---------------------------------------------- | ---------------------------------------------- |
-| items                       | Array<[ChipGroupV2IconItemConfig](#chipgroupv2iconitemconfig) \| [SymbolGlyphModifier](ts-universal-attributes-attribute-symbolglyphmodifier.md#symbolglyphmodifier) \| [ChipGroupV2SymbolItemConfig](#chipgroupv2symbolitemconfig)> | 是   | @Require<br>@Param | 尾部区域显示的自定义项数组，支持ChipGroupV2IconItemConfig（Image图标）、SymbolGlyphModifier（Symbol图标）或ChipGroupV2SymbolItemConfig（Symbol图标配置）类型。<br>传参SymbolGlyphModifier时，不支持使用symbolEffect修改动效类型和[effectStrategy](./ts-basic-components-symbolGlyph.md#effectstrategy)设置动效。|
-| iconBackgroundSystemMaterial | uiMaterial.[Material](../arkts-apis-uimaterial.md#material) | 否 | @Param | 设置组件系统材质样式。需要将组件放置在Navigation或NavDestination的标题栏，或横向Tabs的底部TabBar中，沉浸光感效果才会生效。不同材质具有不同的效果，能够影响组件的背景色[backgroundColor](ts-universal-attributes-background.md#backgroundcolor)、边框颜色[borderColor](ts-universal-attributes-border.md#bordercolor)、边框宽度[borderWidth](ts-universal-attributes-border.md#borderwidth)、阴影[shadow](ts-universal-attributes-image-effect.md#shadow)效果、材质层滤镜效果[materialFilter](ts-universal-attributes-filter-effect.md#materialfilter23)。<br>默认值：undefined，不应用材质样式。 |
+| items                       | Array<[ChipGroupV2IconItemConfig](#chipgroupv2iconitemconfig) \| [SymbolGlyphModifier](ts-universal-attributes-attribute-symbolglyphmodifier.md#symbolglyphmodifier) \| [ChipGroupV2SymbolItemConfig](#chipgroupv2symbolitemconfig)> | 是   | @Require<br>@Param | 尾部区域显示的自定义项数组，支持ChipGroupV2IconItemConfig（Image图标）、SymbolGlyphModifier（Symbol图标）或ChipGroupV2SymbolItemConfig（Symbol图标配置）类型。<br>传参SymbolGlyphModifier时，不支持使用symbolEffect修改动效类型和[effectStrategy()](./ts-basic-components-symbolGlyph.md#effectstrategy)设置动效。|
+| iconBackgroundSystemMaterial | uiMaterial.[Material](../arkts-apis-uimaterial.md#material) | 否 | @Param | 设置组件系统材质样式。需要将组件放置在Navigation或NavDestination的标题栏，或横向Tabs的底部TabBar中，沉浸光感效果才会生效。不同材质具有不同的效果，能够影响组件的背景色[backgroundColor()](ts-universal-attributes-background.md#backgroundcolor)、边框颜色[borderColor()](ts-universal-attributes-border.md#bordercolor)、边框宽度[borderWidth()](ts-universal-attributes-border.md#borderwidth)、阴影[shadow()](ts-universal-attributes-image-effect.md#shadow)效果、材质层滤镜效果[materialFilter()](ts-universal-attributes-filter-effect.md#materialfilter23)。<br>默认值：undefined，不应用材质样式。 |
 
 ### build
 
@@ -532,7 +532,7 @@ ChipGroupV2SymbolItemConfig定义了尾部Symbol图标的配置类型。
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| symbol | [SymbolGlyphModifier](ts-universal-attributes-attribute-symbolglyphmodifier.md#symbolglyphmodifier) | 否 | 否 | 尾部图标的SymbolGlyphModifier配置对象，设置后会在ChipGroupV2尾部区域显示指定的Symbol图标，支持配置显示样式、渲染模式、颜色等属性。<br>**说明：** 传参SymbolGlyphModifier时，不支持使用symbolEffect修改动效类型和[effectStrategy](./ts-basic-components-symbolGlyph.md#effectstrategy)设置动效。|
+| symbol | [SymbolGlyphModifier](ts-universal-attributes-attribute-symbolglyphmodifier.md#symbolglyphmodifier) | 否 | 否 | 尾部图标的SymbolGlyphModifier配置对象，设置后会在ChipGroupV2尾部区域显示指定的Symbol图标，支持配置显示样式、渲染模式、颜色等属性。<br>**说明：** 传参SymbolGlyphModifier时，不支持使用symbolEffect修改动效类型和[effectStrategy()](./ts-basic-components-symbolGlyph.md#effectstrategy)设置动效。|
 | action | [VoidCallback](ts-types.md#voidcallback12) | 否 | 否 | 尾部图标响应事件。|
 | accessibilityText | [ResourceStr](ts-types.md#resourcestr) | 否 | 是 | 尾部图标的无障碍文本属性。用于为用户进一步说明尾部图标，开发人员可为尾部图标的该属性设置相对较详细的解释文本，帮助用户理解将要执行的操作。例如，帮助用户理解将要执行的操作可能导致什么后果，尤其是当这些后果无法从尾部图标本身属性与无障碍文本中了解到时。若尾部图标既拥有文本属性又拥有无障碍说明属性，则尾部图标被选中时，先播报尾部图标的文本属性，再播报无障碍说明属性的内容。<br>默认值：空字符串。<br>值为undefined时，按默认值处理。|
 | accessibilityDescription | [ResourceStr](ts-types.md#resourcestr) | 否 | 是 | 尾部图标的无障碍描述。此描述用于向用户详细解释尾部图标，开发人员应为尾部图标的这一属性提供较为详尽的文本说明，以协助用户理解即将执行的操作及其可能产生的后果，特别是当这些后果无法仅从尾部图标的属性和无障碍文本中直接获知时。如果尾部图标同时具备文本属性和无障碍说明属性，当尾部图标被选中时，系统将首先播报尾部图标的文本属性，随后播报无障碍说明属性的内容。<br>默认值：空字符串。<br>值为undefined时，按默认值处理。|
@@ -544,7 +544,7 @@ ChipGroupV2SymbolItemConfig定义了尾部Symbol图标的配置类型。
 
 该示例通过不设置suffix参数，实现了[ChipGroupV2](#chipgroupv2-1)没有最右侧自定义组件时的效果。
 
-从API版本26.2.0开始，[ChipGroupV2](#chipgroupv2-1)新增onItemsChange属性。
+从API版本26.1.0开始，[ChipGroupV2](#chipgroupv2-1)新增onItemsChange属性。
 
 ```ts
 import { ChipV2Size, ChipGroupV2, ChipGroupV2Items, ChipGroupV2ItemStyle, ChipGroupV2Space, ChipGroupV2Padding, ColorMetrics } from '@kit.ArkUI';
@@ -624,7 +624,7 @@ struct Index {
 
 从API版本26.0.0开始，ChipGroupV2新增suffix属性。
 
-从API版本26.2.0开始，[ChipGroupV2](#chipgroupv2-1)新增onItemsChange属性。
+从API版本26.1.0开始，[ChipGroupV2](#chipgroupv2-1)新增onItemsChange属性。
 
 ```ts
 import { ChipV2Size, ChipGroupV2, ChipGroupV2Items, ChipGroupV2IconGroupSuffix, ChipGroupV2ItemStyle, ChipGroupV2Space, ChipGroupV2Padding, ColorMetrics, LengthMetrics } from '@kit.ArkUI';
@@ -727,7 +727,7 @@ struct Index {
 
 从API版本26.0.0开始，新增ChipGroupV2IconGroupSuffix和ChipGroupV2。
 
-从API版本26.2.0开始，[ChipGroupV2](#chipgroupv2-1)新增onItemsChange属性。
+从API版本26.1.0开始，[ChipGroupV2](#chipgroupv2-1)新增onItemsChange属性。
 
 ```ts
 import { ChipV2Size, ChipGroupV2, ChipGroupV2Items, ChipGroupV2IconGroupSuffix, SymbolGlyphModifier, ChipGroupV2ItemStyle, ChipGroupV2Space, ChipGroupV2Padding, ColorMetrics } from '@kit.ArkUI';
@@ -830,7 +830,7 @@ struct Index {
 
 ### 示例4（监听ChipGroupV2内对象类型属性的内部属性变化）
 
-[ChipGroupV2Items](#chipgroupv2items)、[ChipGroupV2Item](#chipgroupv2item)、[ChipGroupV2ItemStyle](#chipgroupv2itemstyle)等类使用了@ObservedV2装饰器，ChipGroupV2组件通过@Param接收各属性参数。对于@Trace装饰的基本类型属性（如ChipGroupV2Space的itemSpace等），@Param已能观测到属性变化并触发UI刷新，无需额外处理。但对于这些类中对象类型属性（如ChipGroupV2Item中prefixIcon的size）的内部属性，这些对象类型本身未被@ObservedV2装饰，其内部属性变化无法被@Param感知，导致修改内部属性时UI不会自动刷新。使用[makeObserved](../js-apis-stateManagement.md#makeobserved)接口对对象类型属性进行包裹，可以为该对象的内部属性补充深度观察能力。makeObserved接口的详细说明请参考[makeObserved接口：将非观察数据变为可观察数据](../../../ui/state-management/arkts-new-makeObserved.md)。
+[ChipGroupV2Items](#chipgroupv2items)、[ChipGroupV2Item](#chipgroupv2item)、[ChipGroupV2ItemStyle](#chipgroupv2itemstyle)等类使用了@ObservedV2装饰器，ChipGroupV2组件通过@Param接收各属性参数。对于@Trace装饰的基本类型属性（如ChipGroupV2Space的itemSpace等），@Param已能观测到属性变化并触发UI刷新，无需额外处理。但对于这些类中对象类型属性（如ChipGroupV2Item中prefixIcon的size）的内部属性，这些对象类型本身未被@ObservedV2装饰，其内部属性变化无法被@Param感知，导致修改内部属性时UI不会自动刷新。使用[makeObserved()](../js-apis-stateManagement.md#makeobserved)接口对对象类型属性进行包裹，可以为该对象的内部属性补充深度观察能力。makeObserved接口的详细说明请参考[makeObserved接口：将非观察数据变为可观察数据](../../../ui/state-management/arkts-new-makeObserved.md)。
 
 以下示例对比了两种场景：点击“修改itemSpace间距”按钮修改chipGroupSpace的itemSpace属性（@Trace装饰的基本类型属性，已支持观测），UI自动刷新；点击“修改图标大小”按钮修改ChipGroupV2Item中prefixIcon的size内部属性（对象类型属性的内部属性，需通过UIUtils.makeObserved包裹size才能观测），UI同样自动刷新。
 

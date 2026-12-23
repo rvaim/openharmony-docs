@@ -50,9 +50,9 @@
 
 - V2装饰器不能和[@Observed](./arkts-observed-and-objectlink.md)一起使用，否则编译报错。
 
-- V1-&gt;V2传递状态变量只支持简单类型，不允许传复杂类型的状态变量。比如传递\@Observed装饰的class、装饰器修饰的built-in类型（Array、Map、Set、Date），编译报错。
+- V1-&gt;V2传递状态变量只支持简单类型（string，number和boolean），不允许传对象类型和内置类型（Array、Map、Set、Date）的状态变量。比如传递\@Observed装饰的class、装饰器修饰的built-in类型（Array、Map、Set、Date），编译报错。
 
-- V2-&gt;V1可以传简单类型状态变量和普通class。如果传递\@ObservedV2装饰的class、装饰器修饰的built-in类型（Array、Map、Set、Date），编译报错。
+- V2-&gt;V1可以传简单类型（string，number和boolean）状态变量和普通class。如果传递\@ObservedV2装饰的class、装饰器修饰的built-in类型（Array、Map、Set、Date），编译报错。
 
 - V1中\@ObjectLink只接受\@Observed装饰的class初始化。
 
@@ -703,7 +703,7 @@ V2的状态变量传递给V1的自定义组件，存在以下限制：
 
 - V1使用装饰器接收数据时，仅可通过\@State、\@Prop、\@Provide接收。
 
-- V1使用装饰器接收数据时，不支持内置类型的数据，否则编译报错。
+- V1使用装饰器接收数据时，不支持内置类型（Array、Map、Set、Date）的数据，否则编译报错。
 
 
 ### 传递简单类型状态变量
@@ -853,9 +853,9 @@ struct IndexNine {
 
 ### 传递普通内置类型
 
-V2->V1传递内置类型，V2定义内置类型的装饰器和V1接收内置类型的装饰器是互斥的。
+V2->V1传递内置类型（Array、Map、Set、Date），V2定义内置类型的装饰器和V1接收内置类型的装饰器是互斥的。
 
-- V1使用装饰器接收数据时，内置类型不支持在V2中用装饰器修饰。
+- V1使用装饰器接收数据时，内置类型（Array、Map、Set、Date）不支持在V2中用装饰器修饰。
 - V1可以不使用装饰器接收数据，接收过来的变量在V1定义组件内也会是普通变量，在V2中可以用装饰器修饰。
 
 在以下示例代码中，V2向V1自定义组件传递set变量，V1组件使用\@Provide接收。因此，在V2组件IndexEight中定义set变量时，为避免编译错误，set变量不能用\@Local修饰。

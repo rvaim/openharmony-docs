@@ -33,7 +33,7 @@
 | HUKS_AUTH_STORAGE_LEVEL_ECE | 2    | 表示密钥仅在解锁状态时可访问。 |
 > **说明：**
 >
->  业务在使用存储等级为ECE的密钥时，建议通过感知[锁屏事件](../../reference/apis-basic-services-kit/common_event/commonEventManager-definitions.md#common_event_screen_locked)来清理使用该密钥创建的会话资源，以保证安全性。
+>  业务在使用存储等级为ECE的密钥时，建议通过感知锁屏事件[COMMON_EVENT_SCREEN_LOCKED](../../reference/apis-basic-services-kit/common_event/commonEventManager-definitions.md#common_event_screen_locked)来清理使用该密钥创建的会话资源，以保证安全性。
 
 ## 支持的算法
 
@@ -84,4 +84,4 @@
 | 3DES | 128、192 | 12+ |
 | RSA | 1024-2048（含），必须是8的倍数 | 12+ |
 | HMAC | 8-1024（含），必须是8的倍数 | 12+ |
-| CMAC | 128 算法仅支持3DES | 12+ |
+| CMAC | 128（算法仅支持3DES） | 12+ |

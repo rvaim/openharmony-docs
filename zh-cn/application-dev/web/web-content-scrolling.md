@@ -1,3 +1,11 @@
+---
+kits: ["ArkWeb Kit / 方舟Web"]
+description: "汇总Web页面内容滚动的控制方式，涵盖触屏、鼠标滚轮等设备操作，ArkTS侧与JS侧滚动接口，以及点击状态栏返回页面顶部。"
+keywords: [Web页面滚动, scrollTo, scrollBy, pageUp, pageDown, window.scrollTo, backToTop, 状态栏回顶, 鼠标滚轮滚动]
+doctype: guide
+status: active
+---
+
 # Web页面显示内容滚动
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
@@ -58,7 +66,7 @@
 
 ## 点击状态栏回顶
 
-当Web页面处于非顶部状态或向下抛滑时，此时若需返回Web页面顶部，可以使用[backToTop](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#backtotop22)方法，开启后通过点击状态栏，打断抛滑并将Web页面滚动到页面顶部。
+从API版本22开始，当Web页面处于非顶部状态或向下抛滑时，此时若需返回Web页面顶部，可以使用[backToTop](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#backtotop22)方法，开启后通过点击状态栏，打断抛滑并将Web页面滚动到页面顶部。
 
 + 示例代码：
   ```ts

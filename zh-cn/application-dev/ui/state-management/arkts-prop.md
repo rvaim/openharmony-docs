@@ -55,7 +55,7 @@
 
 \@Prop装饰的数据可以观察到以下变化。
 
-- 当装饰支持类型，可以观察到赋值的变化。简单类型完整示例请参考[父组件\@State到子组件\@Prop简单数据类型同步](#父组件state到子组件prop简单数据类型同步)。
+- 当装饰支持类型，可以观察到赋值的变化。简单类型（string，number和boolean）完整示例请参考[父组件\@State到子组件\@Prop简单数据类型同步](#父组件state到子组件prop简单数据类型同步)。
 
   ```ts
   // 简单类型
@@ -68,7 +68,7 @@
   this.title = new Model('Hi', new Info('ArkUI'));
   ```
 
-- 当装饰的类型是Object或者class复杂类型时，可以观察到自身的赋值和第一层的属性的变化，属性即Object.keys(observedObject)返回的所有属性。复杂类型完整示例请参考[从父组件中的\@State类对象属性到\@Prop复杂类型的同步](#从父组件中的state类对象属性到prop复杂类型的同步)。
+- 当装饰的类型是Object或者class等对象类型时，可以观察到自身的赋值和第一层的属性的变化，属性即Object.keys(observedObject)返回的所有属性。对象类型完整示例请参考[从父组件中的\@State类对象属性到\@Prop对象类型的同步](#从父组件中的state类对象属性到prop对象类型的同步)。
 
   <!-- @[prop_seventeen_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/Prop/entry/src/main/ets/pages/PageSeventeen.ets) -->
   
@@ -193,7 +193,33 @@ struct Father {
 
 ## 限制条件
 
-- \@Prop装饰变量时会进行深拷贝，在拷贝的过程中除了基本类型、Map、Set、Date、Array外，都会丢失类型。例如，对于通过NAPI提供的复杂类型（如[PixelMap](../../reference/apis-image-kit/arkts-apis-image-PixelMap.md)），由于其部分实现在Native侧，因此无法在ArkTS侧通过深拷贝获得完整的数据；同样，RegExp类型在拷贝过程中会丢失原类型，导致被\@Prop装饰后无法调用正则相关函数。
+- \@Prop装饰变量时会进行深拷贝，在拷贝的过程中除了基本类型、Map、Set、Date、Array外，都会丢失类型。例如，对于通过NAPI提供的复杂类型（如[PixelMap](../../reference/apis-image-kit/arkts-apis-image-PixelMap.md)和[HashSet](../../reference/apis-arkts/js-apis-hashset.md)），由于其部分实现在Native侧，因此无法在ArkTS侧通过深拷贝获得完整的数据，调用复杂类型的函数时会抛出运行时异常`The xxx method cannot be bound`；同样，RegExp类型在拷贝过程中会丢失原类型，导致被\@Prop装饰后无法调用正则相关函数。
+
+  ```ts
+  import { HashSet } from '@kit.ArkTS';
+
+  @Entry
+  @Component
+  struct Parent {
+    @State hashSet: HashSet<string> = new HashSet<string>();
+    build() {
+      Column() {
+        Child({
+          hashSet: this.hashSet
+        })
+      }
+    }
+  }
+
+  @Component
+  struct Child {
+    @Prop hashSet: HashSet<string> = new HashSet<string>(); // @Prop不支持系统类型，无法获取底层数据
+    build() {
+      // 调用has函数会抛出运行时异常'The has method cannot be bound'
+      Text(`Calling HashSet.has: ${this.hashSet.has('Hello world')}`)
+    }
+  }
+  ```
 
 - \@Prop不支持装饰Function类型的变量，API version 23之前，应用在运行时会出现错误。
 
@@ -386,7 +412,7 @@ struct Index {
 
 - this.arr的更改触发ForEach更新，this.arr更新的前后都有数值为3的数组项：[3, 4, 5] 和[1, 2, 3]。根据diff算法，数组项“3”将被保留，删除“1”和“2”的数组项，添加为“4”和“5”的数组项。这就意味着，数组项“3”的组件不会重新生成，而是将其移动到第一位。所以“3”对应的组件不会更新，此时“3”对应的组件数值为“7”，ForEach最终的渲染结果是“7”，“4”，“5”。
 
-### 从父组件中的\@State类对象属性到\@Prop复杂类型的同步
+### 从父组件中的\@State类对象属性到\@Prop对象类型的同步
 
 如果图书馆有一本图书和两位用户，每位用户都可以将图书标记为已读，此标记行为不会影响其他用户。从代码角度讲，对\@Prop图书对象的本地更改不会同步给图书馆组件中的\@State图书对象。
 

@@ -14,7 +14,7 @@
 >
 > 本模块接口仅可在Stage模型下使用。
 >
-> 本模块接口仅对[MDM应用](../../mdm/mdm-kit-term.md#mdm应用)开放，需通过[enableAdmin](js-apis-enterprise-adminManager-sys.md#adminmanagerenableadmin-2)接口将设备管理应用激活后调用。
+> 本模块接口仅对[MDM应用](../../mdm/mdm-kit-term.md#mdm应用)开放，需通过[enableAdmin()](js-apis-enterprise-adminManager-sys.md#adminmanagerenableadmin-2)接口将设备管理应用激活后调用。
 > 
 > 当前页面仅包含本模块的系统接口，其他公开接口参见[@ohos.enterprise.deviceSettings](js-apis-enterprise-deviceSettings.md)。
 
@@ -32,7 +32,7 @@ setScreenOffTime(admin: Want, time: number): void
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [setValue](./js-apis-enterprise-deviceSettings.md#devicesettingssetvalue)
+**替代接口：** [setValue()](./js-apis-enterprise-deviceSettings.md#devicesettingssetvalue)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_SCREENOFF_TIME
 
@@ -89,7 +89,7 @@ getScreenOffTime(admin: Want, callback: AsyncCallback&lt;number&gt;): void
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getValue](./js-apis-enterprise-deviceSettings.md#devicesettingsgetvalue)
+**替代接口：** [getValue()](./js-apis-enterprise-deviceSettings.md#devicesettingsgetvalue)
 
 **需要权限：** ohos.permission.ENTERPRISE_GET_SETTINGS
 
@@ -147,7 +147,7 @@ getScreenOffTime(admin: Want): Promise&lt;number&gt;
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getValue](./js-apis-enterprise-deviceSettings.md#devicesettingsgetvalue)
+**替代接口：** [getValue()](./js-apis-enterprise-deviceSettings.md#devicesettingsgetvalue)
 
 **需要权限：** ohos.permission.ENTERPRISE_GET_SETTINGS
 
@@ -209,7 +209,7 @@ installUserCertificate(admin: Want, certificate: CertBlob, callback: AsyncCallba
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [installUserCertificate](./js-apis-enterprise-securityManager.md#securitymanagerinstallusercertificate)
+**替代接口：** [installUserCertificate()](./js-apis-enterprise-securityManager.md#securitymanagerinstallusercertificate)
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_CERTIFICATE
 
@@ -281,7 +281,7 @@ installUserCertificate(admin: Want, certificate: CertBlob): Promise&lt;string&gt
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [installUserCertificate](./js-apis-enterprise-securityManager.md#securitymanagerinstallusercertificate)
+**替代接口：** [installUserCertificate()](./js-apis-enterprise-securityManager.md#securitymanagerinstallusercertificate)
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_CERTIFICATE
 
@@ -357,7 +357,7 @@ uninstallUserCertificate(admin: Want, certUri: string, callback: AsyncCallback&l
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [uninstallUserCertificate](./js-apis-enterprise-securityManager.md#securitymanageruninstallusercertificate)
+**替代接口：** [uninstallUserCertificate()](./js-apis-enterprise-securityManager.md#securitymanageruninstallusercertificate)
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_CERTIFICATE
 
@@ -372,7 +372,7 @@ uninstallUserCertificate(admin: Want, certUri: string, callback: AsyncCallback&l
 | 参数名      | 类型                                       | 必填   | 说明                       |
 | -------- | ---------------------------------------- | ---- | ------------------------------- |
 | admin    | [Want](../apis-ability-kit/js-apis-app-ability-want.md)     | 是    | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。            |
-| certUri    | string    | 是    | 证书uri，由安装用户证书接口[installUserCertificate](#devicesettingsinstallusercertificatedeprecated)设置返回。 |
+| certUri    | string    | 是    | 证书uri，由安装用户证书接口[installUserCertificate()](#devicesettingsinstallusercertificatedeprecated)设置返回。 |
 | callback | AsyncCallback&lt;void&gt;            | 是    | 回调函数，当接口调用成功，err为null，否则为错误对象。      |
 
 **错误码**：
@@ -418,7 +418,7 @@ uninstallUserCertificate(admin: Want, certUri: string): Promise&lt;void&gt;
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [uninstallUserCertificate](./js-apis-enterprise-securityManager.md#securitymanageruninstallusercertificate)
+**替代接口：** [uninstallUserCertificate()](./js-apis-enterprise-securityManager.md#securitymanageruninstallusercertificate)
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_CERTIFICATE
 
@@ -433,7 +433,7 @@ uninstallUserCertificate(admin: Want, certUri: string): Promise&lt;void&gt;
 | 参数名   | 类型                                  | 必填   | 说明      |
 | ----- | ----------------------------------- | ---- | ------- |
 | admin | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是    | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。 |
-| certUri    | string     | 是    | 证书uri，由安装用户证书接口[installUserCertificate](#devicesettingsinstallusercertificatedeprecated-1)设置返回。 |
+| certUri    | string     | 是    | 证书uri，由安装用户证书接口[installUserCertificate()](#devicesettingsinstallusercertificatedeprecated-1)设置返回。 |
 
 **返回值：**
 
@@ -483,7 +483,7 @@ setPowerPolicy(admin: Want, powerScene: PowerScene, powerPolicy: PowerPolicy): v
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [setValue](./js-apis-enterprise-deviceSettings.md#devicesettingssetvalue)
+**替代接口：** [setValue()](./js-apis-enterprise-deviceSettings.md#devicesettingssetvalue)
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_SETTINGS
 
@@ -544,7 +544,7 @@ getPowerPolicy(admin: Want, powerScene: PowerScene): PowerPolicy
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getValue](./js-apis-enterprise-deviceSettings.md#devicesettingsgetvalue)
+**替代接口：** [getValue()](./js-apis-enterprise-deviceSettings.md#devicesettingsgetvalue)
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_SETTINGS
 

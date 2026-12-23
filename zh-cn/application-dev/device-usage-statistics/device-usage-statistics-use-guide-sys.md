@@ -1,4 +1,4 @@
-# 设备使用信息统计开发指导(ArkTS) (仅对系统应用开放)
+# 设备使用信息统计开发指导 (ArkTS) (仅对系统应用开放)
 <!--Kit: Background Tasks Kit-->
 <!--Subsystem: ResourceSchedule-->
 <!--Owner: @xufu7-->
@@ -34,8 +34,8 @@ import { usageStatistics } from '@kit.BackgroundTasksKit';
 |function queryAppGroupSync(bundleName: string): number; |  查询当前调用者应用或者指定应用的使用优先级群组。同步接口。|
 | function isIdleState(bundleName: string, callback: AsyncCallback&lt;boolean&gt;): void | 判断指定Bundle Name的应用当前是否是空闲状态。 |
 |function isIdleStateSync(bundleName: string): boolean; | 判断指定Bundle Name的应用当前是否是空闲状态，同步接口。 |
-| function queryModuleUsageRecords(callback: AsyncCallback&lt;HapModuleInfo&gt;): void | 查询FA使用记录，返回不超过1000条FA使用记录。 |
-| function queryModuleUsageRecords(maxNum: number, callback: AsyncCallback&lt;HapModuleInfo&gt;): void | 根据maxNum，查询FA使用记录，返回不超过maxNum条FA使用记录。 maxNum不超过1000。|
+| function queryModuleUsageRecords(callback: AsyncCallback&lt;Array&lt;HapModuleInfo&gt;&gt;): void | 查询FA使用记录，返回不超过1000条FA使用记录。 |
+| function queryModuleUsageRecords(maxNum: number, callback: AsyncCallback&lt;Array&lt;HapModuleInfo&gt;&gt;): void | 根据maxNum，查询FA使用记录，返回不超过maxNum条FA使用记录。 maxNum不超过1000。|
 | function queryNotificationEventStats(begin: number, end: number, callback: AsyncCallback&lt;Array&lt;DeviceEventStats&gt;&gt;): void | 通过指定起始和结束时间查询所有应用的通知次数。 |
 | function queryDeviceEventStats(begin: number, end: number, callback: AsyncCallback&lt;Array&lt;DeviceEventStats&gt;&gt;): void | 通过指定起始和结束时间查询系统事件（休眠、唤醒、解锁、锁屏）统计信息。 |
 | function setAppGroup(bundleName : string, newGroup: GroupType, callback: AsyncCallback&lt;void&gt;): void | 给应用名是bundleName的应用分组设置成newGroup，返回设置结果是否成功，以callback形式返回。 |
@@ -93,7 +93,7 @@ import { usageStatistics } from '@kit.BackgroundTasksKit';
     // 异步方法promise方式
     usageStatistics.queryBundleStatsInfos(0, 20000000000000).then((res: usageStatistics.BundleStatsMap) => {
         console.info('BUNDLE_ACTIVE queryBundleStatsInfos promise success.');
-        console.info('BUNDLE_ACTIVE queryBundleStatsInfos callback result ' + JSON.stringify(res));
+        console.info('BUNDLE_ACTIVE queryBundleStatsInfos promise result ' + JSON.stringify(res));
     }).catch( (err : BusinessError) => {
         console.error('BUNDLE_ACTIVE queryBundleStatsInfos promise failed. code is: ' + err.code + ',message is: ' + err.message);
     });
@@ -337,16 +337,16 @@ import { usageStatistics } from '@kit.BackgroundTasksKit';
     import { usageStatistics } from '@kit.BackgroundTasksKit';
 
     // 有bundleName异步promise方式
-    let bundleName = "com.ohos.camera";
-    usageStatistics.queryAppGroup(bundleName).then((res: number) => {
+    let bundleNamePromise = "com.ohos.camera";
+    usageStatistics.queryAppGroup(bundleNamePromise).then((res: number) => {
         console.info('BUNDLE_ACTIVE queryAppGroup promise succeeded. result: ' + JSON.stringify(res));
     }).catch( (err: BusinessError) => {
         console.error('BUNDLE_ACTIVE queryAppGroup promise failed. code is: ' + err.code + ',message is: ' + err.message);
     });
 
     // 有bundleName异步方法callback方式
-    let bundleName = "com.ohos.camera";
-    usageStatistics.queryAppGroup(bundleName, (err: BusinessError, res: number) => {
+    let bundleNameCallback = "com.ohos.camera";
+    usageStatistics.queryAppGroup(bundleNameCallback, (err: BusinessError, res: number) => {
         if (err) {
             console.error('BUNDLE_ACTIVE queryAppGroup callback failed. code is: ' + err.code + ',message is: ' + err.message);
         } else {
@@ -362,19 +362,19 @@ import { usageStatistics } from '@kit.BackgroundTasksKit';
     import { usageStatistics } from '@kit.BackgroundTasksKit';
 
     // 异步方法promise
-    let bundleName = "com.example.deviceUsageStatistics";
-    let newGroup = usageStatistics.GroupType.DAILY_GROUP;
+    let bundleNamePromise = "com.example.deviceUsageStatistics";
+    let newGroupPromise = usageStatistics.GroupType.DAILY_GROUP;
 
-    usageStatistics.setAppGroup(bundleName, newGroup).then(() => {
+    usageStatistics.setAppGroup(bundleNamePromise, newGroupPromise).then(() => {
         console.info('BUNDLE_ACTIVE setAppGroup promise succeeded.');
     }).catch((err: BusinessError) => {
         console.error('BUNDLE_ACTIVE setAppGroup promise failed. code is: ' + err.code + ',message is: ' + err.message);
     });
 
     // 异步方法callback
-    let bundleName = "com.example.deviceUsageStatistics";
-    let newGroup = usageStatistics.GroupType.DAILY_GROUP;
-    usageStatistics.setAppGroup(bundleName, newGroup, (err: BusinessError) => {
+    let bundleNameCallback = "com.example.deviceUsageStatistics";
+    let newGroupCallback = usageStatistics.GroupType.DAILY_GROUP;
+    usageStatistics.setAppGroup(bundleNameCallback, newGroupCallback, (err: BusinessError) => {
         if (err) {
             console.error('BUNDLE_ACTIVE setAppGroup callback failed. code is: ' + err.code + ',message is: ' + err.message);
         } else {
@@ -390,22 +390,7 @@ import { usageStatistics } from '@kit.BackgroundTasksKit';
     import { usageStatistics } from '@kit.BackgroundTasksKit';
 
     // 异步方法promise形式
-    function  onBundleGroupChanged (res: usageStatistics.AppGroupCallbackInfo) {
-        console.info('BUNDLE_ACTIVE registerAppGroupCallBack RegisterGroupCallBack callback success.');
-        console.info('BUNDLE_ACTIVE registerAppGroupCallBack result appOldGroup is : ' + res.appOldGroup);
-        console.info('BUNDLE_ACTIVE registerAppGroupCallBack result appNewGroup is : ' + res.appNewGroup);
-        console.info('BUNDLE_ACTIVE registerAppGroupCallBack result changeReason is : ' + res.changeReason);
-        console.info('BUNDLE_ACTIVE registerAppGroupCallBack result userId is : ' + res.userId);
-        console.info('BUNDLE_ACTIVE registerAppGroupCallBack result bundleName is : ' + res.bundleName);
-    };
-    usageStatistics.registerAppGroupCallBack(onBundleGroupChanged).then(() => {
-        console.info('BUNDLE_ACTIVE registerAppGroupCallBack promise succeeded.');
-    }).catch( (err: BusinessError) => {
-        console.error('BUNDLE_ACTIVE registerAppGroupCallBack promise failed. code is: ' + err.code + ',message is: ' + err.message);
-    });
-
-    // 异步方法callback形式
-    function onBundleGroupChanged (res: usageStatistics.AppGroupCallbackInfo) {
+    function  onBundleGroupChangedByPromise (res: usageStatistics.AppGroupCallbackInfo) {
         console.info('BUNDLE_ACTIVE onBundleGroupChanged RegisterGroupCallBack callback success.');
         console.info('BUNDLE_ACTIVE registerAppGroupCallBack result appOldGroup is : ' + res.appOldGroup);
         console.info('BUNDLE_ACTIVE registerAppGroupCallBack result appNewGroup is : ' + res.appNewGroup);
@@ -413,7 +398,22 @@ import { usageStatistics } from '@kit.BackgroundTasksKit';
         console.info('BUNDLE_ACTIVE registerAppGroupCallBack result userId is : ' + res.userId);
         console.info('BUNDLE_ACTIVE registerAppGroupCallBack result bundleName is : ' + res.bundleName);
     };
-    usageStatistics.registerAppGroupCallBack(onBundleGroupChanged, (err: BusinessError) => {
+    usageStatistics.registerAppGroupCallBack(onBundleGroupChangedByPromise).then(() => {
+        console.info('BUNDLE_ACTIVE registerAppGroupCallBack promise succeeded.');
+    }).catch( (err: BusinessError) => {
+        console.error('BUNDLE_ACTIVE registerAppGroupCallBack promise failed. code is: ' + err.code + ',message is: ' + err.message);
+    });
+
+    // 异步方法callback形式
+    function onBundleGroupChangedByCallback (res: usageStatistics.AppGroupCallbackInfo) {
+        console.info('BUNDLE_ACTIVE onBundleGroupChanged RegisterGroupCallBack callback success.');
+        console.info('BUNDLE_ACTIVE registerAppGroupCallBack result appOldGroup is : ' + res.appOldGroup);
+        console.info('BUNDLE_ACTIVE registerAppGroupCallBack result appNewGroup is : ' + res.appNewGroup);
+        console.info('BUNDLE_ACTIVE registerAppGroupCallBack result changeReason is : ' + res.changeReason);
+        console.info('BUNDLE_ACTIVE registerAppGroupCallBack result userId is : ' + res.userId);
+        console.info('BUNDLE_ACTIVE registerAppGroupCallBack result bundleName is : ' + res.bundleName);
+    };
+    usageStatistics.registerAppGroupCallBack(onBundleGroupChangedByCallback, (err: BusinessError) => {
         if (err) {
             console.error('BUNDLE_ACTIVE registerAppGroupCallBack callback failed. code is: ' + err.code + ',message is: ' + err.message);
         } else {

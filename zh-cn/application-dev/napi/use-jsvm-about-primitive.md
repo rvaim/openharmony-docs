@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / 方舟编程语言"]
+kits: ["ArkTS Kit / 方舟编程语言"]
 description: "介绍如何使用JSVM-API将JavaScript值强制转换为布尔、数值、对象或字符串，以及获取Boolean、null、undefined和全局对象等特殊值。"
 keywords: [OH_JSVM_CoerceToBool, OH_JSVM_CoerceToNumber, OH_JSVM_CoerceToObject, OH_JSVM_CoerceToString, OH_JSVM_GetBoolean, OH_JSVM_GetNull, OH_JSVM_GetUndefined, OH_JSVM_GetGlobal, 强制转换]
 doctype: guide
@@ -9,8 +9,8 @@ status: active
 # 使用JSVM-API接口进行primitive类型相关开发
 <!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @yuanxiaogou-->
-<!--Designer: @knightaoko-->
+<!--Owner: @lijin1039-->
+<!--Designer: @lijin1039-->
 <!--Tester: @test_lzz-->
 <!--Adviser: @k1ngqaquuu-->
 
@@ -42,7 +42,7 @@ status: active
 
 JSVM-API接口开发流程参考[使用JSVM-API实现JS与C/C++语言交互开发流程](use-jsvm-process.md)。本文仅展示接口对应的C++相关代码。
 
-### OH_JSVM_CoerceToBool
+### OH_JSVM_CoerceToBool()
 
 用于将一个给定的JavaScript值强制转为JavaScript boolean值。
 
@@ -91,7 +91,7 @@ const char *SRC_CALL_NATIVE = R"JS(coerceToBool("123"))JS";
 JSVM OH_JSVM_CoerceToBool success:1
 ```
 
-### OH_JSVM_CoerceToNumber
+### OH_JSVM_CoerceToNumber()
 
 用于将给定的JavaScript value强转为JavaScript number。
 
@@ -140,7 +140,7 @@ const char *SRC_CALL_NATIVE = R"JS(coerceToNumber(true))JS";
 JSVM OH_JSVM_CoerceToNumber success:1
 ```
 
-### OH_JSVM_CoerceToObject
+### OH_JSVM_CoerceToObject()
 
 用于将给定的JavaScript value强转为JavaScript Object类型。
 
@@ -188,7 +188,7 @@ const char *SRC_CALL_NATIVE = R"JS(coerceToObject(123))JS";
 JSVM OH_JSVM_CoerceToObject success
 ```
 
-### OH_JSVM_CoerceToString
+### OH_JSVM_CoerceToString()
 
 用于将给定的JavaScript value强转为JavaScript string类型。
 
@@ -236,7 +236,7 @@ const char *SRC_CALL_NATIVE = R"JS(coerceToString(22222))JS";
 JSVM OH_JSVM_CoerceToString success
 ```
 
-### OH_JSVM_GetBoolean
+### OH_JSVM_GetBoolean()
 
 获取给定布尔值的JavaScript单例对象。
 
@@ -299,7 +299,7 @@ JSVM resultType equal
 JSVM OH_JSVM_GetBoolean success:1
 ```
 
-### OH_JSVM_GetValueBool
+### OH_JSVM_GetValueBool()
 
 使用这个函数将JavaScript中的布尔值转为等价的C布尔值。
 
@@ -354,7 +354,7 @@ JSVM OH_JSVM_GetValueBool success:1
 JSVM OH_JSVM_GetValueBool success:0
 ```
 
-### OH_JSVM_GetGlobal
+### OH_JSVM_GetGlobal()
 
 用于获取全局JavaScript对象。该函数的主要作用是获取表示JavaScript全局对象的JSVM_Value，使JSVM模块能够与JavaScript运行时的全局对象进行交互。
 
@@ -402,7 +402,7 @@ const char *SRC_CALL_NATIVE = R"JS(getGlobal())JS";
 JSVM OH_JSVM_GetGlobal success
 ```
 
-### OH_JSVM_GetNull
+### OH_JSVM_GetNull()
 
 用于获取 JavaScript null 对象。
 
@@ -446,7 +446,7 @@ const char *SRC_CALL_NATIVE = R"JS(getNull())JS";
 JSVM OH_JSVM_GetNull success
 ```
 
-### OH_JSVM_GetUndefined
+### OH_JSVM_GetUndefined()
 
 用于获取 JavaScript undefined 对象。
 

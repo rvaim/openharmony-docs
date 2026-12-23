@@ -5,13 +5,13 @@
 <!--Designer: @piggyguy; @wangyang2022-->
 <!--Tester: @fredyuan912-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=dbee05cab0d63a0ac6bd8603f262166672b34724 translatedAt=2026-08-29T09:58:12.721Z pushedAt=2026-08-31T01:20:45.674Z -->
+<!-- md-trans-meta sourceCommit=aa07c5a3a296d66c30d0773dd89759c8ecc29ff1 translatedAt=2026-12-16T09:04:22.635Z pushedAt=2026-12-18T11:16:41.201Z nl=1 -->
 
 ## Overview
 
 Defines the common types for the native module.
 
-**File to include**: <arkui/native_type.h>
+**File to include**: \<arkui/native_type.h\>
 
 **Library**: libace_ndk.z.so
 
@@ -29,22 +29,10 @@ Defines the common types for the native module.
 
 | Name| typedef Keyword| Description|
 | -- | -- | -- |
-| [ArkUI_Node](capi-arkui-nativemodule-arkui-node-descriptor.md) | - | Defines an ArkUI native component object, which is used by the **ArkUI_NodeHandle** pointer to identify and pass component instances in native APIs.|
-| [ArkUI_ContextCallback](capi-arkui-nativemodule-arkui-contextcallback.md) | ArkUI_ContextCallback | Defines an event callback type, which is used to define the callback function and its user-defined data. When an API of this type is called to trigger a callback, the callback is invoked and **userData** is passed as a parameter.|
-| [ArkUI_NumberValue](capi-arkui-nativemodule-arkui-numbervalue.md) | ArkUI_NumberValue | Defines a numeric type used by ArkUI on the native side, including floating-point, signed integer, and unsigned integer types.|
 | [ArkUI_ColorStop](capi-arkui-nativemodule-arkui-colorstop.md) | ArkUI_ColorStop | Defines a color stop, which is used to configure the gradient effect of a component. Multiple gradient styles can be defined by combining the color array and position array.|
-| [ArkUI_Rect](capi-arkui-nativemodule-arkui-rect.md) | ArkUI_Rect | Defines a mask area.|
-| [ArkUI_IntSize](capi-arkui-nativemodule-arkui-intsize.md) | ArkUI_IntSize | Describes the width and height of a component.|
-| [ArkUI_IntOffset](capi-arkui-nativemodule-arkui-intoffset.md) | ArkUI_IntOffset | Defines an offset, which describes the position of the current component relative to its parent component.|
 | [ArkUI_NativeDialog](capi-arkui-nativemodule-arkui-nativedialog.md) | - | Defines a custom dialog box controller object for ArkUI on the native side.|
-| [ArkUI_LayoutConstraint](capi-arkui-nativemodule-arkui-layoutconstraint.md) | ArkUI_LayoutConstraint | Defines the layout constraint, which is used to limit the size range during component layout. You can set the minimum and maximum size constraints. The constraint values are non-negative floating-point numbers. During component layout, the system limits the final size range of the component based on the constraint values to ensure that the layout result meets the constraints. This struct is applicable to scenarios where the size range of child components needs to be controlled during custom layout container design. For example, in a waterfall layout, the height of image cards can be limited; in a grid layout, the size of cells can be limited. It is also applicable to scenarios where the upper and lower limits of the component size need to be restricted. For example, the maximum width of an image display component can be limited to prevent stretching, and the minimum size can be limited in a responsive layout to ensure readability. This prevents the component size from exceeding the expected range, enabling more precise layout control, improving the predictability and stability of the layout, and enhancing the controllability of the interface.|
-| [ArkUI_DrawContext](capi-arkui-nativemodule-arkui-drawcontext.md) | ArkUI_DrawContext | Defines component drawing context, which is used to provide drawing context information during the drawing of a custom component. You can obtain the canvas pointer used for drawing and the size of the drawing area.|
-| [ArkUI_Node*](capi-arkui-nativemodule-arkui-node8h.md) | ArkUI_NodeHandle | Defines the pointer to an ArkUI native component object, which is used to identify and pass component instances in ArkUI native APIs, for example, creating, mounting, removing, or destroying component nodes.|
 | [ArkUI_NativeDialog*](capi-arkui-nativemodule-arkui-nativedialog8h.md) | ArkUI_NativeDialogHandle | Defines the handle to the custom dialog box controller of ArkUI on the native side.|
 | [ArkUI_GestureCollectInterceptInfo](capi-arkui-nativemodule-arkui-gesturecollectinterceptinfo.md) | ArkUI_GestureCollectInterceptInfo | Defines gesture collection interception information.|
-| [ArkUI_Context](capi-arkui-nativemodule-arkui-context.md) | ArkUI_Context | Defines a context object of the ArkUI native UI, which is used to represent the UI context of the page where the component is located. The pointer type is [ArkUI_ContextHandle](capi-arkui-nativemodule-arkui-context8h.md). You can obtain the context using [OH_ArkUI_GetContextByNode](capi-native-node-h.md#oh_arkui_getcontextbynode) and use it as the context input parameter for APIs such as dragging, animation, and UI task scheduling.|
-| [ArkUI_Context*](capi-arkui-nativemodule-arkui-context8h.md) | ArkUI_ContextHandle | Defines the pointer to the context object of ArkUI on the native side, which is used to represent the UI context of the page where the component is located. You can obtain the pointer through [OH_ArkUI_GetContextByNode](capi-native-node-h.md#oh_arkui_getcontextbynode) or [OH_ArkUI_GetContextFromNapiValue](capi-native-node-napi-h.md#oh_arkui_getcontextfromnapivalue) and use it as the context input parameter for APIs such as UI task scheduling, animation, and focus control.|
-| [ArkUI_NodeContent*](capi-arkui-nativemodule-arkui-nodecontent8h.md) | ArkUI_NodeContentHandle | Defines the pointer to the node content on the native side, which is used to reference and pass the **NodeContent** instance in native APIs.|
 | [ArkUI_CustomProperty](capi-arkui-nativemodule-arkui-customproperty.md) | ArkUI_CustomProperty | Defines custom property information, which is used to represent the custom property of a component. You can use related APIs to add, remove, and obtain custom properties for ArkUI components, and obtain the string values of custom properties.|
 | [ArkUI_HostWindowInfo](capi-arkui-nativemodule-arkui-hostwindowinfo.md) | ArkUI_HostWindowInfo | Defines host window information.|
 | [ArkUI_ActiveChildrenInfo](capi-arkui-nativemodule-arkui-activechildreninfo.md) | ArkUI_ActiveChildrenInfo | Defines active child node information, which is used to store information about the FrameNode child nodes whose internal active state is **true**. You can query the number of child nodes and obtain child nodes by subscript. The instance of this struct is generated by calling **OH_ArkUI_NodeUtils_GetActiveChildrenInfo**. After using the instance, you must call **OH_ArkUI_ActiveChildrenInfo_Destroy** to destroy it.|
@@ -57,6 +45,7 @@ Defines the common types for the native module.
 | [ArkUI_SelectedDragPreviewStyle](capi-arkui-nativemodule-arkui-textselecteddragpreviewstyle.md) | ArkUI_SelectedDragPreviewStyle | Defines the text drag preview style in the selected state. It is applicable to scenarios where the preview effect in selected state needs to be displayed during text dragging, improving user interaction experience.|
 | [OH_ArkUI_LinearGradientOptions](capi-arkui-nativemodule-oh-arkui-lineargradientoptions.md) | OH_ArkUI_LinearGradientOptions | Defines linear gradient options, which are used to describe the linear color gradient configuration of UI components. You can set the gradient direction, angle, and color to implement flexible linear gradient effects, improving the visual presentation capability of the UI. This is applicable to scenarios where a linear gradient style needs to be applied to components.|
 | [OH_ArkUI_RadialGradientOptions](capi-arkui-nativemodule-oh-arkui-radialgradientoptions.md) | OH_ArkUI_RadialGradientOptions | Defines radial gradient options, which are applicable to scenarios where a radial gradient effect needs to be implemented in UI components. This helps you enrich the visual hierarchy of the UI.|
+| [OH_ArkUI_PickedColorInfo](capi-arkui-nativemodule-oh-arkui-pickedcolorinfo.md) | - | Defines the color picking result. |
 
 ### Enums
 
@@ -84,6 +73,7 @@ Defines the common types for the native module.
 | [OH_ArkUI_CrossLanguageOperatingStatus](#oh_arkui_crosslanguageoperatingstatus) | OH_ArkUI_CrossLanguageOperatingStatus | Enumerates the node tree operation states of cross-language configuration options.|
 | [OH_ArkUI_ArcDirection](#oh_arkui_arcdirection) | OH_ArkUI_ArcDirection | Enumerates arc directions.|
 | [OH_ArkUI_NodeMountPolicy](#oh_arkui_nodemountpolicy) | OH_ArkUI_NodeMountPolicy | Enumerates the child node mounting policy types.|
+| [OH_ArkUI_ColorSpace](#oh_arkui_colorspace) | OH_ArkUI_ColorSpace | Enumerates the color spaces. |
 | [ArkUI_CrownSensitivity](#arkui_crownsensitivity) | ArkUI_CrownSensitivity | Enumerates crown sensitivity levels. |
 
 ### Functions
@@ -261,6 +251,10 @@ Defines the common types for the native module.
 | [ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_GetTextBackgroundColor(OH_ArkUI_TextEditorTextStyle* style, uint32_t* color)](#oh_arkui_texteditortextstyle_gettextbackgroundcolor) | - | Obtains the text background color of the text style.|
 | [ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_SetTextBackgroundRadius(OH_ArkUI_TextEditorTextStyle* style, float topLeft, float topRight, float bottomLeft, float bottomRight)](#oh_arkui_texteditortextstyle_settextbackgroundradius) | - | Sets the radius of the rounded corner of the text background of the text style.|
 | [ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_GetTextBackgroundRadius(OH_ArkUI_TextEditorTextStyle* style, float* topLeft, float* topRight, float* bottomLeft, float* bottomRight)](#oh_arkui_texteditortextstyle_gettextbackgroundradius) | - | Obtains the radius of the rounded corner of the text background of the text style.|
+| [ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_SetTextBackgroundBorderWidth(OH_ArkUI_TextEditorTextStyle* style, float borderWidth)](#oh_arkui_texteditortextstyle_settextbackgroundborderwidth) | - | Sets the border width of the text background of the text style. |
+| [ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_GetTextBackgroundBorderWidth(OH_ArkUI_TextEditorTextStyle* style, float* borderWidth)](#oh_arkui_texteditortextstyle_gettextbackgroundborderwidth) | - | Obtains the border width of the text background of the text style. |
+| [ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_SetTextBackgroundBorderColor(OH_ArkUI_TextEditorTextStyle* style, uint32_t borderColor)](#oh_arkui_texteditortextstyle_settextbackgroundbordercolor) | - | Sets the border color of the text background of the text style. |
+| [ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_GetTextBackgroundBorderColor(OH_ArkUI_TextEditorTextStyle* style, uint32_t* borderColor)](#oh_arkui_texteditortextstyle_gettextbackgroundbordercolor) | - | Obtains the border color of the text background of the text style. |
 | [ArkUI_ErrorCode OH_ArkUI_TextEditorStyledStringController_SetTypingStyle(OH_ArkUI_TextEditorStyledStringController* controller, OH_ArkUI_TextEditorTextStyle* style)](#oh_arkui_texteditorstyledstringcontroller_settypingstyle) | - | Sets the typing style using the styled string controller.|
 | [ArkUI_ErrorCode OH_ArkUI_TextEditorStyledStringController_GetTypingStyle(OH_ArkUI_TextEditorStyledStringController* controller, OH_ArkUI_TextEditorTextStyle* style)](#oh_arkui_texteditorstyledstringcontroller_gettypingstyle) | - | Obtains the typing style using the styled string controller.|
 | [ArkUI_ErrorCode OH_ArkUI_TextEditorSelectionMenuOptions_SetSpanType(OH_ArkUI_TextEditorSelectionMenuOptions* options, OH_ArkUI_TextEditorSpanType textEditorSpanType)](#oh_arkui_texteditorselectionmenuoptions_setspantype) | - | Sets the span type of the text selection menu in the text editor.|
@@ -310,6 +304,15 @@ Defines the common types for the native module.
 | [void OH_ArkUI_SelectedDragPreviewStyle_Dispose(ArkUI_SelectedDragPreviewStyle* config)](#oh_arkui_selecteddragpreviewstyle_dispose) | - | Destroys the preview style shown when dragging selected text. |
 | [void OH_ArkUI_SelectedDragPreviewStyle_SetColor(ArkUI_SelectedDragPreviewStyle* config, uint32_t color)](#oh_arkui_selecteddragpreviewstyle_setcolor) | - | Sets the background color of the preview style shown when dragging selected text. |
 | [uint32_t OH_ArkUI_SelectedDragPreviewStyle_GetColor(ArkUI_SelectedDragPreviewStyle* config)](#oh_arkui_selecteddragpreviewstyle_getcolor) | - | Obtains the background color of the preview style shown when dragging selected text. |
+| [uint32_t OH_ArkUI_PickedColorInfo_GetAlpha(const OH_ArkUI_PickedColorInfo* info)](#oh_arkui_pickedcolorinfo_getalpha) | - | Obtains the alpha in the color picking result. |
+| [uint32_t OH_ArkUI_PickedColorInfo_GetRed(const OH_ArkUI_PickedColorInfo* info)](#oh_arkui_pickedcolorinfo_getred) | - | Obtains the red in the color picking result. |
+| [uint32_t OH_ArkUI_PickedColorInfo_GetGreen(const OH_ArkUI_PickedColorInfo* info)](#oh_arkui_pickedcolorinfo_getgreen) | - | Obtains the green in the color picking result. |
+| [uint32_t OH_ArkUI_PickedColorInfo_GetBlue(const OH_ArkUI_PickedColorInfo* info)](#oh_arkui_pickedcolorinfo_getblue) | - | Obtains the blue in the color picking result. |
+| [OH_ArkUI_ColorSpace OH_ArkUI_PickedColorInfo_GetColorSpace(const OH_ArkUI_PickedColorInfo* info)](#oh_arkui_pickedcolorinfo_getcolorspace) | - | Obtains the color space in the color picking result. |
+| [uint64_t OH_ArkUI_PickedColorInfo_GetTimestamp(const OH_ArkUI_PickedColorInfo* info)](#oh_arkui_pickedcolorinfo_gettimestamp) | - | Obtains the timestamp in the color picking result. |
+| [float OH_ArkUI_PickedColorInfo_GetBrightness(const OH_ArkUI_PickedColorInfo* info)](#oh_arkui_pickedcolorinfo_getbrightness) | - | Obtains the brightness in the color picking result. |
+| [ArkUI_ErrorCode OH_ArkUI_ColorPickerController_PickForResult(int32_t x, int32_t y, bool showValue, OH_ArkUI_PickForResultCallback callback)](#oh_arkui_colorpickercontroller_pickforresult) | - | Performs global color picking. SDR and HDR formats are supported. After this API is called, a color picking ring appears at the specified initial position on the screen and follows the movement of the user's finger or stylus. When the user lifts the finger or stylus, the color value at the last pointed position is returned through the callback. |
+| [typedef void (\*OH_ArkUI_PickForResultCallback)(int32_t errCode, const OH_ArkUI_PickedColorInfo\* result)](#oh_arkui_pickforresultcallback) | OH_ArkUI_PickForResultCallback | Defines the color picking result callback. This callback is invoked in the main thread. It is called exactly once on success and returns the color picking result; it is called once on failure and result is a null pointer. |
 
 ## Enum Description
 
@@ -366,11 +369,11 @@ Enumerates the accessibility action types.
 
 | Value| Description|
 | -- | -- |
-| ARKUI_ACCESSIBILITY_ACTION_CLICK = 1 << 0 | Tapping|
-| ARKUI_ACCESSIBILITY_ACTION_LONG_CLICK = 1 << 1 | Long press|
-| ARKUI_ACCESSIBILITY_ACTION_CUT = 1 << 2 | Cut.|
-| ARKUI_ACCESSIBILITY_ACTION_COPY = 1 << 3 | Copy.|
-| ARKUI_ACCESSIBILITY_ACTION_PASTE = 1 << 4 | Paste.|
+| ARKUI_ACCESSIBILITY_ACTION_CLICK = 1 \<\< 0 | Clicking. |
+| ARKUI_ACCESSIBILITY_ACTION_LONG_CLICK = 1 \<\< 1 | Long press. |
+| ARKUI_ACCESSIBILITY_ACTION_CUT = 1 \<\< 2 | Cut. |
+| ARKUI_ACCESSIBILITY_ACTION_COPY = 1 \<\< 3 | Copy. |
+| ARKUI_ACCESSIBILITY_ACTION_PASTE = 1 \<\< 4 | Paste. |
 
 ### ArkUI_BorderStyle
 
@@ -521,8 +524,8 @@ Enumerates the types of expanded safe areas.
 | Value| Description|
 | -- | -- |
 | ARKUI_SAFE_AREA_TYPE_SYSTEM = 1 | Default non-safe area of the system, including the status bar and navigation bar. This is the default value.|
-| ARKUI_SAFE_AREA_TYPE_CUTOUT = 1 << 1 | Non-safe area of the device, for example, the notch area.|
-| ARKUI_SAFE_AREA_TYPE_KEYBOARD = 1 << 2 | Soft keyboard area.|
+| ARKUI_SAFE_AREA_TYPE_CUTOUT = 1 \<\< 1 | Non-safe area of the device, for example, the notch area. |
+| ARKUI_SAFE_AREA_TYPE_KEYBOARD = 1 \<\< 2 | Soft keyboard area. |
 
 ### ArkUI_KeyboardAvoidMode
 
@@ -633,10 +636,10 @@ Enumerates rectangle edge directions.
 | Value| Description|
 | -- | -- |
 | ARKUI_EDGE_DIRECTION_ALL = 0 | All four edges.|
-| ARKUI_EDGE_DIRECTION_LEFT = 1 << 0 | Left edge.|
-| ARKUI_EDGE_DIRECTION_RIGHT = 1 << 1 | Right edge.|
-| ARKUI_EDGE_DIRECTION_TOP = 1 << 2 | Top edge.|
-| ARKUI_EDGE_DIRECTION_BOTTOM = 1 << 3 | Bottom edge.|
+| ARKUI_EDGE_DIRECTION_LEFT = 1 \<\< 0 | Left edge. |
+| ARKUI_EDGE_DIRECTION_RIGHT = 1 \<\< 1 | Right edge. |
+| ARKUI_EDGE_DIRECTION_TOP = 1 \<\< 2 | Top edge. |
+| ARKUI_EDGE_DIRECTION_BOTTOM = 1 \<\< 3 | Bottom edge. |
 
 ### ArkUI_CornerDirection
 
@@ -654,10 +657,10 @@ Enumerates corner directions.
 | Value| Description|
 | -- | -- |
 | ARKUI_CORNER_DIRECTION_ALL = 0 | All four corners.|
-| ARKUI_CORNER_DIRECTION_TOP_LEFT = 1 << 0 | Upper left corner.|
-| ARKUI_CORNER_DIRECTION_TOP_RIGHT = 1 << 1 | Upper right corner.|
-| ARKUI_CORNER_DIRECTION_BOTTOM_LEFT = 1 << 2 | Lower left corner.|
-| ARKUI_CORNER_DIRECTION_BOTTOM_RIGHT = 1 << 3 | Lower right corner.|
+| ARKUI_CORNER_DIRECTION_TOP_LEFT = 1 \<\< 0 | Upper left corner. |
+| ARKUI_CORNER_DIRECTION_TOP_RIGHT = 1 \<\< 1 | Upper right corner. |
+| ARKUI_CORNER_DIRECTION_BOTTOM_LEFT = 1 \<\< 2 | Lower left corner. |
+| ARKUI_CORNER_DIRECTION_BOTTOM_RIGHT = 1 \<\< 3 | Lower right corner. |
 
 ### ArkUI_MenuPolicy
 
@@ -745,6 +748,49 @@ Enumerates arc directions.
 | OH_ARKUI_ARCDIRECTION_THREE_CLOCK_DIRECTION = 0 | 3 o'clock direction.|
 | OH_ARKUI_ARCDIRECTION_SIX_CLOCK_DIRECTION = 1 | 6 o'clock direction.|
 | OH_ARKUI_ARCDIRECTION_NINE_CLOCK_DIRECTION = 2 | 9 o'clock direction.|
+
+### OH_ArkUI_ColorSpace
+
+```c
+enum OH_ArkUI_ColorSpace
+```
+
+**Description**
+
+Enumerates the color spaces.
+
+**Since**: 26.1.0
+
+| Enum Item | Description |
+| -- | -- |
+| OH_ARKUI_COLOR_SPACE_UNKNOWN = 0 | Unknown color space. |
+| OH_ARKUI_COLOR_SPACE_ADOBE_RGB = 1 | Color space based on Adobe RGB. |
+| OH_ARKUI_COLOR_SPACE_DCI_P3 = 2 | DCI-P3 digital cinema color space. |
+| OH_ARKUI_COLOR_SPACE_DISPLAY_P3 = 3 | Display P3 color space. |
+| OH_ARKUI_COLOR_SPACE_SRGB = 4 | Standard red/green/blue (sRGB) color space. |
+| OH_ARKUI_COLOR_SPACE_CUSTOM = 5 | Custom color space. |
+| OH_ARKUI_COLOR_SPACE_BT709 = 6 | Color space based on ITU-R BT.709. |
+| OH_ARKUI_COLOR_SPACE_BT601_EBU = 7 | Color space based on ITU-R BT.601. |
+| OH_ARKUI_COLOR_SPACE_BT601_SMPTE_C = 8 | Color space based on ITU-R BT.601. |
+| OH_ARKUI_COLOR_SPACE_BT2020_HLG = 9 | Color space based on ITU-R BT.2020. |
+| OH_ARKUI_COLOR_SPACE_BT2020_PQ = 10 | Color space based on ITU-R BT.2020. |
+| OH_ARKUI_COLOR_SPACE_P3_HLG = 11 | Color space with P3_D65 color primaries, HLG transfer characteristics, and Full color range. |
+| OH_ARKUI_COLOR_SPACE_P3_PQ = 12 | Color space with P3_D65 color primaries, PQ transfer characteristics, and Full color range. |
+| OH_ARKUI_COLOR_SPACE_ADOBE_RGB_LIMIT = 13 | Color space with ADOBE_RGB color primaries, ADOBE_RGB transfer characteristics, and LIMIT color range. |
+| OH_ARKUI_COLOR_SPACE_DISPLAY_P3_LIMIT = 14 | Color space with P3_D65 color primaries, SRGB transfer characteristics, and LIMIT color range. |
+| OH_ARKUI_COLOR_SPACE_SRGB_LIMIT = 15 | Color space with SRGB color primaries, SRGB transfer characteristics, and LIMIT color range. |
+| OH_ARKUI_COLOR_SPACE_BT709_LIMIT = 16 | Color space with BT.709 color primaries, BT.709 transfer characteristics, and LIMIT color range. |
+| OH_ARKUI_COLOR_SPACE_BT601_EBU_LIMIT = 17 | Color space with BT.601_P color primaries, BT.709 transfer characteristics, and LIMIT color range. |
+| OH_ARKUI_COLOR_SPACE_BT601_SMPTE_C_LIMIT = 18 | Color space with BT.601_N color primaries, BT.709 transfer characteristics, and LIMIT color range. |
+| OH_ARKUI_COLOR_SPACE_BT2020_HLG_LIMIT = 19 | Color space with BT.2020 color primaries, HLG transfer characteristics, and LIMIT color range. |
+| OH_ARKUI_COLOR_SPACE_BT2020_PQ_LIMIT = 20 | Color space with BT.2020 color primaries, PQ transfer characteristics, and LIMIT color range. |
+| OH_ARKUI_COLOR_SPACE_P3_HLG_LIMIT = 21 | Color space with P3_D65 color primaries, HLG transfer characteristics, and LIMIT color range. |
+| OH_ARKUI_COLOR_SPACE_P3_PQ_LIMIT = 22 | Color space with P3_D65 color primaries, PQ transfer characteristics, and LIMIT color range. |
+| OH_ARKUI_COLOR_SPACE_LINEAR_P3 = 23 | Color space with P3_D65 color primaries and LINEAR transfer characteristics. |
+| OH_ARKUI_COLOR_SPACE_LINEAR_SRGB = 24 | Color space with SRGB color primaries and LINEAR transfer characteristics. |
+| OH_ARKUI_COLOR_SPACE_LINEAR_BT2020 = 25 | Color space with BT.2020 color primaries and LINEAR transfer characteristics. |
+| OH_ARKUI_COLOR_SPACE_BT2020_LOG_FULL = 27 | Color space with BT2020 color primaries, PRIV_LOG transfer characteristics, and Full color range. |
+| OH_ARKUI_COLOR_SPACE_BT2020_LOG_LIMIT = 28 | Color space with BT2020 color primaries, PRIV_LOG transfer characteristics, and LIMIT color range. |
 
 ## Function Description
 
@@ -840,7 +886,7 @@ Obtains the maximum width using a layout constraint.
 
 | Type| Description|
 | -- | -- |
-| int32_t | Maximum width, in pixels.|
+| int32_t | Maximum width, in px.|
 
 ### OH_ArkUI_LayoutConstraint_GetMinWidth()
 
@@ -2169,7 +2215,7 @@ Sets the menu pop-up policy for selection options.
 | Name| Description|
 | -- | -- |
 | [ArkUI_SelectionOptions](capi-arkui-nativemodule-arkui-selectionoptions.md)* options | Pointer to the selection option.|
-| [ArkUI_MenuPolicy ](#arkui_menupolicy) menuPolicy | Menu display policy.|
+| [ArkUI_MenuPolicy ](#arkui_menupolicy) menuPolicy | Menu pop-up policy.|
 
 ### OH_ArkUI_SelectionOptions_GetMenuPolicy()
 
@@ -2194,7 +2240,7 @@ Obtains the menu pop-up policy for selection options.
 
 | Type| Description|
 | -- | -- |
-| [ArkUI_MenuPolicy ](#arkui_menupolicy) | Menu display policy.|
+| [ArkUI_MenuPolicy ](#arkui_menupolicy) | Menu pop-up policy.|
 
 ### OH_ArkUI_TextMenuItem_SetContent()
 
@@ -4964,6 +5010,106 @@ Obtains the radius of the rounded corner of the text background of the text styl
 | -- | -- |
 | [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br>         Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>         Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if a parameter error occurs.|
 
+### OH_ArkUI_TextEditorTextStyle_SetTextBackgroundBorderWidth()
+
+```c
+ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_SetTextBackgroundBorderWidth(OH_ArkUI_TextEditorTextStyle* style, float borderWidth)
+```
+
+**Description**
+
+Sets the border width of the text background of the text style.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [OH_ArkUI_TextEditorTextStyle](capi-arkui-nativemodule-oh-arkui-texteditortextstyle.md)* style | [Input parameter] Pointer to the text style of the **TextEditor** component. |
+| float borderWidth | [Input parameter] Border width of the text background. Unit: vp. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br>         Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>         Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if a parameter error occurs. |
+
+### OH_ArkUI_TextEditorTextStyle_GetTextBackgroundBorderWidth()
+
+```c
+ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_GetTextBackgroundBorderWidth(OH_ArkUI_TextEditorTextStyle* style, float* borderWidth)
+```
+
+**Description**
+
+Obtains the border width of the text background of the text style.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [OH_ArkUI_TextEditorTextStyle](capi-arkui-nativemodule-oh-arkui-texteditortextstyle.md)* style | [Input parameter] Pointer to the text style of the **TextEditor** component. |
+| float* borderWidth | [Output parameter] Pointer to the border width of the text background. Unit: vp. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br>         Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>         Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if a parameter error occurs. |
+
+### OH_ArkUI_TextEditorTextStyle_SetTextBackgroundBorderColor()
+
+```c
+ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_SetTextBackgroundBorderColor(OH_ArkUI_TextEditorTextStyle* style, uint32_t borderColor)
+```
+
+**Description**
+
+Sets the border color of the text background of the text style.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [OH_ArkUI_TextEditorTextStyle](capi-arkui-nativemodule-oh-arkui-texteditortextstyle.md)* style | [Input parameter] Pointer to the text style of the **TextEditor** component. |
+| uint32_t borderColor | [Input parameter] Border color of the text background, in 0xARGB format. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br>         Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>         Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if a parameter error occurs. |
+
+### OH_ArkUI_TextEditorTextStyle_GetTextBackgroundBorderColor()
+
+```c
+ArkUI_ErrorCode OH_ArkUI_TextEditorTextStyle_GetTextBackgroundBorderColor(OH_ArkUI_TextEditorTextStyle* style, uint32_t* borderColor)
+```
+
+**Description**
+
+Obtains the border color of the text background of the text style.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [OH_ArkUI_TextEditorTextStyle](capi-arkui-nativemodule-oh-arkui-texteditortextstyle.md)* style | [Input parameter] Pointer to the text style of the **TextEditor** component. |
+| uint32_t* borderColor | [Output parameter] Pointer to the border color of the text background, in 0xARGB format. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br>         Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>         Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if a parameter error occurs. |
+
 ### OH_ArkUI_TextEditorStyledStringController_SetTypingStyle()
 
 ```c
@@ -6128,3 +6274,217 @@ Obtains the color stop in radial gradient effect options.
 | Type| Description|
 | -- | -- |
 | [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br> Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br> Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if a parameter error occurs.|
+
+### OH_ArkUI_PickedColorInfo_GetAlpha()
+
+```c
+uint32_t OH_ArkUI_PickedColorInfo_GetAlpha(const OH_ArkUI_PickedColorInfo* info)
+```
+
+**Description**
+
+Obtains the alpha in the color picking result.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| const [OH_ArkUI_PickedColorInfo](capi-arkui-nativemodule-oh-arkui-pickedcolorinfo.md)* info | [Input parameter] Pointer to the color picking result. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| uint32_t | Alpha, which is an integer ranging from 0 to 255. |
+
+### OH_ArkUI_PickedColorInfo_GetRed()
+
+```c
+uint32_t OH_ArkUI_PickedColorInfo_GetRed(const OH_ArkUI_PickedColorInfo* info)
+```
+
+**Description**
+
+Obtains the pixel value of the red channel in the color picking result.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| const [OH_ArkUI_PickedColorInfo](capi-arkui-nativemodule-oh-arkui-pickedcolorinfo.md)* info | [Input parameter] Pointer to the color picking result. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| uint32_t | Pixel value of the red channel, which is an integer ranging from 0 to 255. |
+
+### OH_ArkUI_PickedColorInfo_GetGreen()
+
+```c
+uint32_t OH_ArkUI_PickedColorInfo_GetGreen(const OH_ArkUI_PickedColorInfo* info)
+```
+
+**Description**
+
+Obtains the pixel value of the green channel in the color picking result.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| const [OH_ArkUI_PickedColorInfo](capi-arkui-nativemodule-oh-arkui-pickedcolorinfo.md)* info | [Input parameter] Pointer to the color picking result. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| uint32_t | Pixel value of the green channel, which is an integer ranging from 0 to 255. |
+
+### OH_ArkUI_PickedColorInfo_GetBlue()
+
+```c
+uint32_t OH_ArkUI_PickedColorInfo_GetBlue(const OH_ArkUI_PickedColorInfo* info)
+```
+
+**Description**
+
+Obtains the pixel value of the blue channel in the color picking result.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| const [OH_ArkUI_PickedColorInfo](capi-arkui-nativemodule-oh-arkui-pickedcolorinfo.md)* info | [Input parameter] Pointer to the color picking result. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| uint32_t | Pixel value of the blue channel, which is an integer ranging from 0 to 255. |
+
+### OH_ArkUI_PickedColorInfo_GetColorSpace()
+
+```c
+OH_ArkUI_ColorSpace OH_ArkUI_PickedColorInfo_GetColorSpace(const OH_ArkUI_PickedColorInfo* info)
+```
+
+**Description**
+
+Obtains the color space in the color picking result.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| const [OH_ArkUI_PickedColorInfo](capi-arkui-nativemodule-oh-arkui-pickedcolorinfo.md)* info | [Input parameter] Pointer to the color picking result. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [OH_ArkUI_ColorSpace](#oh_arkui_colorspace) | Color space. |
+
+### OH_ArkUI_PickedColorInfo_GetTimestamp()
+
+```c
+uint64_t OH_ArkUI_PickedColorInfo_GetTimestamp(const OH_ArkUI_PickedColorInfo* info)
+```
+
+**Description**
+
+Obtains the timestamp in the color picking result.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| const [OH_ArkUI_PickedColorInfo](capi-arkui-nativemodule-oh-arkui-pickedcolorinfo.md)* info | [Input parameter] Pointer to the color picking result. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| uint64_t | Timestamp, which is the time elapsed since system startup.<br>Unit: ms. |
+
+### OH_ArkUI_PickedColorInfo_GetBrightness()
+
+```c
+float OH_ArkUI_PickedColorInfo_GetBrightness(const OH_ArkUI_PickedColorInfo* info)
+```
+
+**Description**
+
+Obtains the brightness in the color picking result. The value is **0** when the picked pixel is SDR content, and the brightness is returned when the picked pixel is HDR content.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| const [OH_ArkUI_PickedColorInfo](capi-arkui-nativemodule-oh-arkui-pickedcolorinfo.md)* info | [Input parameter] Pointer to the color picking result. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| float | Color brightness, in nit. |
+
+### OH_ArkUI_PickForResultCallback
+
+```c
+typedef void (*OH_ArkUI_PickForResultCallback)(int32_t errCode, const OH_ArkUI_PickedColorInfo* result)
+```
+
+**Description**
+
+Defines the color picking result callback. This callback is invoked in the main thread. It is called exactly once on success and returns the color picking result; it is called once on failure and result is a null pointer.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| int32_t errCode | [Input parameter] Error code. The value is the same as that of the [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) enumeration. [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) indicates success; other values indicate failure. |
+| const [OH_ArkUI_PickedColorInfo](capi-arkui-nativemodule-oh-arkui-pickedcolorinfo.md)* result | [Input parameter] Pointer to the color picking result. It is valid only during callback execution and cannot be retained after the callback returns. When **errCode** is not [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode), this parameter is a null pointer. Use the getter function of [OH_ArkUI_PickedColorInfo](capi-arkui-nativemodule-oh-arkui-pickedcolorinfo.md) to obtain the color component. |
+
+### OH_ArkUI_ColorPickerController_PickForResult()
+
+```c
+ArkUI_ErrorCode OH_ArkUI_ColorPickerController_PickForResult(int32_t x, int32_t y, bool showValue, OH_ArkUI_PickForResultCallback callback)
+```
+
+**Description**
+
+Performs global color picking. SDR and HDR formats are supported. After this API is called, a color picking ring appears at the specified initial position on the screen and follows the movement of the user's finger or stylus. When the user lifts the finger or stylus, the color value at the last pointed position is returned through the callback.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| int32_t x | [Input parameter] X-coordinate of the initial position of the color picker. Value range: [0, Actual screen width]. Unit: px. Default value: 1/2 of the screen width. |
+| int32_t y | [Input parameter] Y-coordinate of the initial position of the color picker. Value range: [0, Actual screen height]. Unit: px. Default value: 1/2 of the screen height. |
+| bool showValue | [Input parameter] Whether to display RGB values in real time. The value **true** indicates to display, and **false** indicates the opposite. |
+| [OH_ArkUI_PickForResultCallback](#oh_arkui_pickforresultcallback) callback | [Input parameter] Callback for receiving the color picking result. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br> Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br> Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if a parameter error occurs. |

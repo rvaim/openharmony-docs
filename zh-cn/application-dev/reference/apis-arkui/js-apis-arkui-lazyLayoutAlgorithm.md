@@ -69,7 +69,7 @@ import { LazyLayoutAlgorithm, LazyCustomLayoutAlgorithm, LazyLayoutHelper, LazyL
 
 getViewStart(): number
 
-获取可视区域的起始位置，可与[getViewEnd](#getviewend)配合确定自定义测量的可视范围。
+获取可视区域的起始位置，可与[getViewEnd](#getviewend)配合确定自定义测量的可视区域。
 
 **起始版本：** 26.0.0
 
@@ -89,7 +89,7 @@ getViewStart(): number
 
 getViewEnd(): number
 
-获取可视区域的结束位置，可与[getViewStart](#getviewstart)配合确定自定义测量的可视范围。
+获取可视区域的结束位置，可与[getViewStart](#getviewstart)配合确定自定义测量的可视区域。
 
 **起始版本：** 26.0.0
 
@@ -146,7 +146,7 @@ setAdjustedOffset(offset: number): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ---- | ---- | ---- | ---- |
-| offset | number | 是 | 设置的调整偏移量，往内容末尾端调整为正，往内容起始端调整为负。单位：px。 |
+| offset | number | 是 | 设置的调整偏移量，往内容末尾端调整为正，往内容起始端调整为负。单位：px。<br>该值应为整数。 |
 
 ### setChildrenInactive
 

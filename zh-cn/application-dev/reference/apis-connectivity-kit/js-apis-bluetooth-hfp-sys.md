@@ -7,7 +7,7 @@
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
 
-hfp模块提供了访问蓝牙呼叫接口的方法，支持蓝牙免提通话（[HFP](../../connectivity/bluetooth/terminology.md#hfp)）的连接和断开等操作，适用于需要在设备间建立蓝牙通话音频连接的场景。
+hfp模块提供了访问蓝牙呼叫接口的方法，支持蓝牙免提通话（[HFP](../../connectivity/bluetooth/terminology.md#hands-free-profile-hfp免提协议)）的连接和断开等操作，适用于需要在设备间建立蓝牙通话音频连接的场景。
 
 > **说明：**
 >
@@ -24,10 +24,10 @@ import { hfp } from '@kit.ConnectivityKit';
 
 ## HandsFreeAudioGatewayProfile
 
-该实例表示蓝牙通话音频中的[HFP AG](../../connectivity/bluetooth/terminology.md#hfp-ag)角色‌。
+该实例表示蓝牙通话音频中的[HFP AG](../../connectivity/bluetooth/terminology.md#hands-free-audio-gateway-hfp-ag音频网关)角色‌。
 - 该类继承于[BaseProfile](js-apis-bluetooth-hfp.md#baseprofile)，因此可以使用其父类中的方法。
 - 使用该类的接口前，需通过[createHfpAgProfile](js-apis-bluetooth-hfp.md#hfpcreatehfpagprofile)接口构造该类的实例。
-- 和该实例角色相对应的是[HF](../../connectivity/bluetooth/terminology.md#hf)角色。
+- 和该实例角色相对应的是[HF](../../connectivity/bluetooth/terminology.md#hands-free-unit-hf免提设备)角色。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
@@ -50,7 +50,7 @@ connect(deviceId: string): void
 
 | 参数名    | 类型     | 必填   | 说明      |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | 是    | 远端设备的MAC地址，例如："XX:XX:XX:XX:XX:XX"。 |
+| deviceId | string | 是    | 远端设备的MAC地址，例如："11:22:33:44:55:66"。 |
 
 **错误码**：
 
@@ -73,7 +73,7 @@ connect(deviceId: string): void
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let hfpAg = hfp.createHfpAgProfile();
-    hfpAg.connect('XX:XX:XX:XX:XX:XX');
+    hfpAg.connect('11:22:33:44:55:66');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }
@@ -98,7 +98,7 @@ disconnect(deviceId: string): void
 
 | 参数名    | 类型     | 必填   | 说明      |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | 是    | 远端设备的MAC地址，例如："XX:XX:XX:XX:XX:XX"。 |
+| deviceId | string | 是    | 远端设备的MAC地址，例如："11:22:33:44:55:66"。 |
 
 **错误码**：
 
@@ -121,7 +121,7 @@ disconnect(deviceId: string): void
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let hfpAg = hfp.createHfpAgProfile();
-    hfpAg.disconnect('XX:XX:XX:XX:XX:XX');
+    hfpAg.disconnect('11:22:33:44:55:66');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }
@@ -130,10 +130,10 @@ try {
 
 ## HandsFreeHfProfile
 
-该实例表示蓝牙通话音频中的[HF](../../connectivity/bluetooth/terminology.md#hf)角色‌。
+该实例表示蓝牙通话音频中的[HF](../../connectivity/bluetooth/terminology.md#hands-free-unit-hf免提设备)角色‌。
 - 该类继承于[BaseProfile](js-apis-bluetooth-hfp.md#baseprofile)，因此可以使用其父类中的方法。
 - 使用该类的接口前，需通过[createHfpHfProfile](js-apis-bluetooth-hfp.md#hfpcreatehfphfprofile)接口构造该类的实例。
-- 和该实例角色相对应的是[HFP AG](../../connectivity/bluetooth/terminology.md#hfp-ag)角色。
+- 和该实例角色相对应的是[HFP AG](../../connectivity/bluetooth/terminology.md#hands-free-audio-gateway-hfp-ag音频网关)角色。
 
 **起始版本**： 26.0.0
 
@@ -164,7 +164,7 @@ connect(deviceId: string): void
 
 | 参数名    | 类型     | 必填   | 说明      |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | 是    | 远端设备的MAC地址，例如："XX:XX:XX:XX:XX:XX"。 |
+| deviceId | string | 是    | 远端设备的MAC地址，例如："11:22:33:44:55:66"。 |
 
 **错误码**：
 
@@ -185,7 +185,7 @@ connect(deviceId: string): void
 ```js
 try {
     let hf = hfp.createHfpHfProfile();
-    hf.connect('XX:XX:XX:XX:XX:XX');
+    hf.connect('11:22:33:44:55:66');
 } catch (err) {
     console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
@@ -214,7 +214,7 @@ disconnect(deviceId: string): void
 
 | 参数名    | 类型     | 必填   | 说明      |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | 是    | 远端设备的MAC地址，例如："XX:XX:XX:XX:XX:XX"。 |
+| deviceId | string | 是    | 远端设备的MAC地址，例如："11:22:33:44:55:66"。 |
 
 **错误码**：
 
@@ -235,7 +235,7 @@ disconnect(deviceId: string): void
 ```js
 try {
     let hf = hfp.createHfpHfProfile();
-    hf.disconnect('XX:XX:XX:XX:XX:XX');
+    hf.disconnect('11:22:33:44:55:66');
 } catch (err) {
     console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }

@@ -15,6 +15,8 @@ SecurityUIExtensionComponent用于支持在本页面内嵌入其他应用提供�
 > - 本模块接口为系统接口。
 >
 > - 本模块接口仅可在Stage模型下使用。
+>
+> - SecurityUIExtensionComponent不支持在UIExtensionAbility中嵌套拉起使用。
 
 **起始版本：** 26.0.0
 
@@ -63,6 +65,8 @@ SecurityUIExtensionComponent(want: Want, options?: SecurityUIExtensionOptions)
 
 **起始版本：** 26.0.0
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **系统接口：** 此接口为系统接口。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
@@ -71,6 +75,7 @@ SecurityUIExtensionComponent(want: Want, options?: SecurityUIExtensionOptions)
 | -------- | -------- | -------- |
 | FOLLOW_HOST_DPI | 0 | 表示分辨率跟随宿主。 |
 | FOLLOW_UI_EXTENSION_ABILITY_DPI | 1 | 表示分辨率跟随UIExtensionAbility。 |
+| FOLLOW_HOST_DPI_ALL | 2 | 表示UIExtensionAbility的UI和子窗分辨率均跟随宿主。<br/>**起始版本：** 26.1.0 |
 
 ## 属性
 
@@ -471,14 +476,14 @@ const syncRegisterCallback = (proxy: UIExtensionProxy) => {
   import { UIExtensionContentSession } from '@kit.AbilityKit';
   import { hilog } from '@kit.PerformanceAnalysisKit';
   
-  let storage = LocalStorage.getShared();
   AppStorage.setOrCreate('message', 'UIExtensionAbility');
   
-  @Entry(storage)
+  @Entry
   @Component
   struct SecurityExtension {
     @StorageLink('message') storageLink: string = '';
-    private session: UIExtensionContentSession | undefined = storage.get<UIExtensionContentSession>('session');
+    storage = this.getUIContext().getSharedLocalStorage();
+    private session: UIExtensionContentSession | undefined = this.storage?.get<UIExtensionContentSession>('session');
   
     build() {
       Scroll() {
@@ -512,7 +517,7 @@ const syncRegisterCallback = (proxy: UIExtensionProxy) => {
               if (this.session != undefined) {
                 this.session.terminateSelf();
               }
-              storage.clear();
+              this.storage?.clear();
             })
   
           Button('terminate with result')
@@ -531,9 +536,9 @@ const syncRegisterCallback = (proxy: UIExtensionProxy) => {
                   }
                 });
               }
-              storage.clear();
+              this.storage?.clear();
             })
-
+  
           Button('setReceiveDataCallback')
             .fontSize(12)
             .width('80%')

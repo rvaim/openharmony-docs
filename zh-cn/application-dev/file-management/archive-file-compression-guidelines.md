@@ -12,7 +12,7 @@
 从API版本26.0.0开始支持文件归档类压缩解压缩，适用于将多个文件和目录打包为一个归档文件，或者从归档文件中提取文件到指定目录的场景。主要应用场景包括：
 
 - 将多个文件或目录打包压缩为一个归档文件，便于存储和传输。
-- 解压缩归档文件，将压缩包中的文件提取到指定目录。
+- 解压缩归档文件，将归档文件中的文件提取到指定目录。
 
 ## 约束限制
 
@@ -27,7 +27,7 @@
 
 | 接口名称 | 描述 |
 | -------- | ---- |
-| OH_Archive_Writer_OpenFile(const char *outFile, OH_Archive_OpenMode openMode, OH_Archive_Format fmt) | 打开归档文件并创建写入器。 |
+| OH_Archive_Writer_OpenFile(const char *outfile, OH_Archive_OpenMode openMode, OH_Archive_Format fmt) | 打开归档文件并创建写入器。 |
 | OH_Archive_Writer_Add(OH_Archive_Writer_Ctx arc, const char **infiles, uint64_t fileNum) | 向归档文件中添加文件或目录。 |
 | OH_Archive_Writer_Close(OH_Archive_Writer_Ctx arc) | 关闭归档写入器。 |
 
@@ -35,7 +35,7 @@
 
 | 接口名称 | 描述 |
 | -------- | ---- |
-| OH_Archive_Reader_OpenFile(const char *inFile) | 打开归档文件并创建读取器。 |
+| OH_Archive_Reader_OpenFile(const char *infile) | 打开归档文件并创建读取器。 |
 | OH_Archive_Reader_ExtractAllFile(OH_Archive_Reader_Ctx arc, const char *outDir) | 解压缩归档文件中的所有文件到指定目录。 |
 | OH_Archive_Reader_Close(OH_Archive_Reader_Ctx arc) | 关闭归档读取器。 |
 
@@ -45,13 +45,17 @@
 
 CMakeLists.txt中添加以下lib。
 
-```txt
-target_link_libraries(sample PUBLIC liboharchive.so)
+<!--@[archive_cmake_link_libraries](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/NDKCompressSample/entry/src/main/cpp/CMakeLists.txt)-->
+
+``` Text
+target_link_libraries(entry PUBLIC liboharchive.so)
 ```
 
 **添加头文件**
 
-```c++
+<!--@[archive_include](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/NDKCompressSample/entry/src/main/cpp/napi_init.cpp)-->
+
+``` C++
 #include <filemanagement/archive/oh_archive.h>
 ```
 
@@ -59,11 +63,11 @@ target_link_libraries(sample PUBLIC liboharchive.so)
 
 ### 归档文件压缩
 
-1. 调用OH_Archive_Writer_OpenFile创建归档写入器。需指定输出文件路径、打开模式（如OH_ARCHIVE_OPEN_MODE_CREATE）和归档格式（如OH_ARCHIVE_FMT_ZIP）。
-2. （可选）调用OH_Archive_Writer_SetCompressMethod设置压缩算法和压缩级别。默认使用DEFLATE压缩算法，压缩级别为6，开发者可根据需要调整。
-3. （可选）调用OH_Archive_Writer_SetProgressHandlerWithData设置进度回调，用于获取压缩进度信息。
-4. 调用OH_Archive_Writer_Add向归档中添加文件或目录，支持同时添加多个文件或目录。
-5. 调用OH_Archive_Writer_Close完成归档写入并释放资源。压缩完成后必须调用此接口释放资源。
+1. 调用OH_Archive_Writer_OpenFile()创建归档写入器。需指定输出文件路径、打开模式（如OH_ARCHIVE_OPEN_MODE_CREATE）和归档格式（如OH_ARCHIVE_FMT_ZIP）。
+2. （可选）调用OH_Archive_Writer_SetCompressMethod()设置压缩算法和压缩级别。默认使用DEFLATE压缩算法，压缩级别为6，开发者可根据需要调整。
+3. （可选）调用OH_Archive_Writer_SetProgressHandlerWithData()设置进度回调，用于获取压缩进度信息。
+4. 调用OH_Archive_Writer_Add()向归档中添加文件或目录，支持同时添加多个文件或目录。
+5. 调用OH_Archive_Writer_Close()完成归档写入并释放资源。压缩完成后必须调用此接口释放资源。
 
 <!--@[zip_file_compress_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/NDKCompressSample/entry/src/main/cpp/napi_init.cpp)-->
 
@@ -97,7 +101,7 @@ static napi_value ZipFileCompress(napi_env env, napi_callback_info info)
     // 打开归档文件并创建写入器，指定ZIP格式
     OH_Archive_Writer_Ctx arc = OH_Archive_Writer_OpenFile(zipPathBuf, OH_ARCHIVE_OPEN_MODE_CREATE, OH_ARCHIVE_FMT_ZIP);
     // 设置压缩算法为DEFLATE，压缩级别为6
-    ret = OH_Archive_Writer_SetCompressMethod(arc, OH_ARCHIVE_COMPRESS_DEFLATE, int32_t(6)); // 压缩等级为6
+    ret = OH_Archive_Writer_SetCompressMethod(arc, OH_ARCHIVE_COMPRESS_DEFLATE, int32_t(6)); // 压缩级别为6
 
     // 设置进度回调，用于获取压缩进度信息
     OH_Archive_ProgressHandlerWithData progressHandlerFunc = ProgressHandler;
@@ -114,10 +118,10 @@ static napi_value ZipFileCompress(napi_env env, napi_callback_info info)
 
 ### 归档文件解压缩
 
-1. 调用OH_Archive_Reader_OpenFile打开归档文件并创建读取器。需指定ZIP文件路径。
-2. （可选）调用OH_Archive_Reader_SetProgressHandlerWithData设置解压缩进度回调。
-3. 调用OH_Archive_Reader_ExtractAllFile将归档文件解压缩到指定目录。解压缩后的文件将保持原有的目录结构。
-4. 调用OH_Archive_Reader_Close关闭归档读取器。解压缩完成后必须调用此接口释放资源。
+1. 调用OH_Archive_Reader_OpenFile()打开归档文件并创建读取器。需指定ZIP文件路径。
+2. （可选）调用OH_Archive_Reader_SetProgressHandlerWithData()设置解压缩进度回调。
+3. 调用OH_Archive_Reader_ExtractAllFile()将归档文件解压缩到指定目录。解压缩后的文件将保持原有的目录结构。
+4. 调用OH_Archive_Reader_Close()关闭归档读取器。解压缩完成后必须调用此接口释放资源。
 
 <!--@[zip_file_decompress_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/NDKCompressSample/entry/src/main/cpp/napi_init.cpp)-->
 
@@ -137,7 +141,7 @@ static napi_value ZipFileDecompress(napi_env env, napi_callback_info info)
     char outDirBuf[PATH_BUFFER_SIZE];
     napi_get_value_string_utf8(env, argv[0], inPathBuf, sizeof(inPathBuf), &inPathSize);
     napi_get_value_string_utf8(env, argv[1], zipPathBuf, sizeof(zipPathBuf), &zipPathSize);
-    napi_get_value_string_utf8(env, argv[2], outDirBuf, sizeof(outDirBuf), &outDirSize); // 第2个参数
+    napi_get_value_string_utf8(env, argv[2], outDirBuf, sizeof(outDirBuf), &outDirSize); // 第3个参数，对应argv下标2（下标从0开始计）
 
     // 先压缩文件生成归档文件，用于后续解压缩
     int ret = ArchiveCompressFile(inPathBuf, zipPathBuf);

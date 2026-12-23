@@ -1,3 +1,10 @@
+---
+kits: ["Ability Kit / 程序框架服务"]
+description: "介绍HSP（Harmony Shared Package）动态共享包的概念、使用场景、约束限制以及创建开发方法，支持导出ArkUI组件、接口与资源供应用内HAP/HSP共享。"
+keywords: [HSP, Harmony Shared Package, 动态共享包, 应用内HSP, ArkUI组件导出, 按需加载, bundleName, 循环依赖, 依赖传递]
+doctype: guide
+status: active
+---
 # HSP
 <!--Kit: Ability Kit-->
 <!--Subsystem: BundleManager-->
@@ -19,7 +26,7 @@ HSP（Harmony Shared Package）是动态共享包，包含代码、C++库、资�
 ## 使用场景
 - 多个HAP/HSP共用的代码和资源放在同一个HSP中，可以提高代码、资源的可重用性和可维护性，同时编译打包时也只保留一份HSP代码和资源，能够控制应用包的大小。
 
-- HSP在运行时[按需加载](https://developer.huawei.com/consumer/cn/doc/best-practices/bpta-modular-design#section28312051291)，有助于提升应用性能。
+- HSP在运行时[按需加载](https://developer.huawei.com/consumer/cn/doc/doccenter-architecture/bpta-modular-design#按需加载模块)，有助于提升应用性能。
 
 - 同一个组织内部的多个应用之间，可以使用集成态HSP实现代码和资源的共享。
 

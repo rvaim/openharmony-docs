@@ -19,7 +19,7 @@ NativeWindow是**本地平台化窗口**，表示图形队列的生产者端，�
 针对NativeWindow，常见的开发场景如下：
 
 * 通过`NativeWindow`提供的Native API接口申请图形`Buffer`，并将生成的图形内容写入图形`Buffer`，最终提交`Buffer`到图形队列。
-* 在适配EGL层的`eglswapbuffer`接口时，进行申请和提交`Buffer`。
+* 在适配EGL层的`eglSwapBuffers`接口时，进行申请和提交`Buffer`。
 
 ## 接口说明
 
@@ -225,10 +225,3 @@ libnative_window.so
         return;
     }
     ```
-
-
-## 相关实例
-
-针对NativeWindow的开发，有以下相关实例可供参考：
-
-- [NativeWindow（API12）](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkGraphics2D/NdkNativeWindow)

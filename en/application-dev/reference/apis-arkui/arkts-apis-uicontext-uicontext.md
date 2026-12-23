@@ -5,7 +5,7 @@
 <!--Designer: @wangyang2022-->
 <!--Tester: @sally__-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=5a7da946d26bf00d2011e61a5e57cc9a02f4859a translatedAt=2026-11-02T12:54:30.011Z pushedAt=2026-11-03T08:28:13.631Z nl=1 -->
+<!-- md-trans-meta sourceCommit=9b015470f3dc6f14654d99f2319ba1815de0e3b2 translatedAt=2026-12-21T09:32:22.519Z pushedAt=2026-12-22T01:44:40.074Z nl=1 -->
 
 The UIContext instance provides contextual capabilities associated with the current UI instance. It supports obtaining UI-related controllers, managing dialogs and animations, querying node and window information, and converting pixel units. This is suitable for scenarios where you need to manage pages, components, and interactions within a specified UI instance.
 
@@ -13,18 +13,33 @@ The UIContext instance provides contextual capabilities associated with the curr
 >
 > - The initial APIs of this module are supported since API version 10. Newly added APIs will be marked with a superscript to indicate their earliest API version.
 >
-> - The APIs of this module can be used only in the stage model.
->
 > - You can preview how this component looks on a real device, but not in DevEco Studio Previewer.
 >
-> - The following APIs must be called through a corresponding UIContext instance. There are three ways to obtain a **UIContext** instance: (1) using the [getUIContext()](arkts-apis-window-Window.md#getuicontext10) method from ohos.window; (2) using the built-in method [getUIContext()](arkui-ts/ts-custom-component-api.md#getuicontext) of a custom component; (3) using static methods of the UIContext class such as [getCallingScopeUIContext](#getcallingscopeuicontext22). In this document, the **UIContext** instance is represented by **uiContext**.
+> - The following APIs must be called through a corresponding UIContext instance. There are three ways to obtain a **UIContext** instance: (1) using the [getUIContext()](arkts-apis-window-Window.md#getuicontext10) method from ohos.window; (2) using the built-in method [getUIContext()](arkui-ts/ts-custom-component-api.md#getuicontext) of a custom component; (3) using static methods of the UIContext class such as [getCallingScopeUIContext()](#getcallingscopeuicontext22). In this document, the **UIContext** instance is represented by **uiContext**.
 
 **Example**
 
-The following example illustrates the three ways to obtain a UIContext instance.
+The following example shows three ways to obtain a UIContext instance. There is no difference among the UIContext instances obtained through the three ways. The three ways are distributed in two files, and therefore are carried by two independent example scripts: example script 1 must be completely copied to the UIAbility file **EntryAbility.ets**, and example script 2 must be completely copied to the page file **index.ets**. Do not copy the two scripts to the same file.
+
+**Example Script 1 (EntryAbility.ets):**
 
 ```ts
-// The three approaches return identical UIContext instances.
+// EntryAbility.ets
+import { UIAbility } from '@kit.AbilityKit';
+import { window } from '@kit.ArkUI';
+
+export default class EntryAbility extends UIAbility {
+  onWindowStageCreate(windowStage: window.WindowStage): void {
+    // Method 1: Obtain the UIContext instance through getUIContext() in ohos.window.
+    windowStage.getMainWindowSync().getUIContext();
+    // Run other logic.
+  }
+}
+```
+
+**Example Script 2 (index.ets):**
+
+```ts
 // index.ets
 import { UIContext } from '@kit.ArkUI';
 
@@ -35,25 +50,13 @@ struct Index {
     Column() {
       Button('Button')
           .onClick(() => {
-            // Obtain using the built-in component method
+            // Method 2: Obtain the UIContext instance through the built-in method getUIContext() of the custom component.
             this.getUIContext();
-            // Obtain using a static method of the UIContext class
+            // Method 3: Obtain the UIContext instance through a static method of the UIContext class (such as getCallingScopeUIContext).
             let uiContext = UIContext.getCallingScopeUIContext();
             // Additional logic
           })
     }
-  }
-}
-
-// EntryAbility.ets
-import { UIAbility } from '@kit.AbilityKit';
-import { window } from '@kit.ArkUI';
-
-export default class EntryAbility extends UIAbility {
-  onWindowStageCreate(windowStage: window.WindowStage): void {
-    // Obtain using ohos.window
-    windowStage.getMainWindowSync().getUIContext();
-    // Additional logic
   }
 }
 ```
@@ -71,6 +74,8 @@ Construct a **UIContext** object.
 **Atomic service API**: This API can be used in atomic services since API version 22.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Example**
 
@@ -156,6 +161,8 @@ Obtains the UIContext of this [calling scope](../../ui/arkts-global-interface.md
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Return value**
 
 |Type|Description|
@@ -202,6 +209,8 @@ Obtains the UIContext of the UI instance that most recently switched to the focu
 **Atomic service API**: This API can be used in atomic services since API version 22.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Return value**
 
@@ -250,6 +259,8 @@ Obtains the UIContext of the UI instance that most recently switched to the fore
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Return value**
 
 |Type|Description|
@@ -296,6 +307,8 @@ Obtains all currently valid UIContext instances.
 **Atomic service API**: This API can be used in atomic services since API version 22.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Return value**
 
@@ -356,6 +369,8 @@ Obtains a UIContext instance along with its resolution strategy using a predefin
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Return value**
 
 |Type|Description|
@@ -393,6 +408,8 @@ Checks whether the UI instance corresponding to this **UIContext** object is val
 **Atomic service API**: This API can be used in atomic services since API version 20.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Return value**
 
@@ -470,6 +487,8 @@ Obtains a **Font** object.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Return value**
 
 | Type           | Description         |
@@ -489,6 +508,8 @@ Obtains the **ComponentUtils** object.
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Return value**
 
@@ -510,6 +531,8 @@ Obtains the **UIInspector** object.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Return value**
 
 | Type                         | Description                |
@@ -529,6 +552,8 @@ Obtains the **UIObserver** object.
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Return value**
 
@@ -588,7 +613,7 @@ struct Index {
 
 getPlaceholderRegister(): PlaceholderRegister
 
-Obtains the [PlaceholderRegister](./arkts-apis-placeholderregister.md#placeholderregister) object, through which you can register, unregister, and query scrolling placeholder templates for use by the [scrollPlaceholder](./arkui-ts/ts-container-list.md#scrollplaceholder) attribute of [List](./arkui-ts/ts-container-list.md). Each UI instance holds an independent registry.
+Obtains a [PlaceholderRegister](./arkts-apis-placeholderregister.md#placeholderregister) object, through which you can register, unregister, and query scrolling placeholder templates for use by the [scrollPlaceholder](./arkui-ts/ts-container-list.md#scrollplaceholder) attribute of [List](./arkui-ts/ts-container-list.md), [WaterFlow](./arkui-ts/ts-container-waterflow.md), and [Grid](./arkui-ts/ts-container-grid.md). Each UI instance holds an independent registry.
 
 **Since:** 26.1.0
 
@@ -617,6 +642,8 @@ Obtains the unique ID of a UI instance object. In multi-instance scenarios, you 
 **Atomic service API**: This API can be used in atomic services since API version 22.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Return value**
 
@@ -651,6 +678,8 @@ Obtains a **MediaQuery** object.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Return value**
 
 | Type                       | Description               |
@@ -670,6 +699,8 @@ Obtains a **Router** object.
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Return value**
 
@@ -691,6 +722,8 @@ Obtains a **PromptAction** object.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Return value**
 
 | Type                           | Description                 |
@@ -711,7 +744,11 @@ Obtains the DialogPresenter object, which can be used to manage the display, upd
 
 **Atomic service API**: This API can be used in atomic services since API version 26.0.1.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Return value**
 
@@ -733,6 +770,8 @@ Obtains the **OverlayManager** object.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Return value**
 
 | Type                          | Description                |
@@ -752,6 +791,8 @@ Sets the parameters for [OverlayManager](arkts-apis-uicontext-overlaymanager.md)
 **Atomic service API**: This API can be used in atomic services since API version 15.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Parameters**
 
@@ -779,6 +820,8 @@ Obtains the current parameters of [OverlayManagerOptions](arkts-apis-uicontext-i
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Return value**
 
 | Type                          | Description                |
@@ -798,6 +841,8 @@ Specifies a clear animation host instance context via the UIContext object and t
 **Atomic service API**: This API can be used in atomic services since API version 23.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Parameters**
 
@@ -870,7 +915,7 @@ struct AnimateToImmediatelyExample {
 
 ## animateTo
 
-animateTo(value: AnimateParam, event: () => void): void
+animateTo(value: AnimateParam, event: () =\> void): void
 
 Adds transition animations for state changes in closure code.
 
@@ -878,22 +923,24 @@ Adds transition animations for state changes in closure code.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 > **NOTE**
 > - Avoid using **animateTo** in **aboutToAppear** or **aboutToDisappear**.
-> - When **animateTo** is called in [aboutToAppear](../apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttoappear), the component's build method is not executed yet, and internal components are not created. This means the animation has no initial values to work with and will not function as expected.
-> - During execution of [aboutToDisappear](../apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttodisappear), the component is being destroyed, so animations should not be used.
-> - When a component appears or disappears, animation effects can be added through [component transition](../apis-arkui/arkui-ts/ts-transition-animation-component.md).
-> - For properties that component transitions do not support, refer to [Example 2: Enabling Component Disappearance After Animation Completion](./arkui-ts/ts-explicit-animation.md#example-2-enabling-component-disappearance-after-animation-completion), which uses **animateTo** to achieve the effect of the component disappearing after the animation finishes.
-> - In certain scenarios, using animateTo with [state management V2](../../ui/state-management/arkts-state-management-overview.md#state-management-v2) may produce unexpected results. For details, see [Using animateTo Failed in State Management V2](../../ui/state-management/arkts-new-local.md#using-animateto-failed-in-state-management-v2).
-> - When a UIAbility switches from the foreground to the background, any limited iteration animations that are currently running will end immediately, thereby triggering the [onFinish](arkui-ts/ts-explicit-animation.md#animateparam) callback.
-> - If transition animations are turned off in Developer options, animations end on the current frame, and the **onFinish** callback is executed immediately. Avoid placing timing-dependent functional logic inside this callback.
+> - When **animateTo** is called in [aboutToAppear()](../apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttoappear), the component's build method is not executed yet, and internal components are not created. This means the animation has no initial values to work with and will not function as expected.
+> - During execution of [aboutToDisappear()](../apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttodisappear), the component is being destroyed, so animations should not be used.
+> - When a component appears or disappears, animation effects can be added through [in-component transition](../apis-arkui/arkui-ts/ts-transition-animation-component.md).
+> - For properties that in-component transitions do not support, refer to [Example 2: Enabling Component Disappearance After Animation Completion](./arkui-ts/ts-explicit-animation.md#example-2-enabling-component-disappearance-after-animation-completion), which uses **animateTo** to achieve the effect of the component disappearing after the animation finishes.
+> - In certain scenarios, using **animateTo** with [state management V2](../../ui/state-management/arkts-state-management-overview.md#state-management-v2) may produce unexpected effects. For details, see [Using animateTo Failed in State Management V2](../../ui/state-management/arkts-new-local.md#using-animateto-failed-in-state-management-v2).
+> - When a UIAbility switches from the foreground to the background, any limited iteration animations that are currently running will end immediately, thereby triggering the [onFinish()](arkui-ts/ts-explicit-animation.md#animateparam) callback.
+> - If transition animations are turned off in developer options, animations end on the current frame, and the **onFinish** callback is executed immediately. Avoid placing timing-dependent functional logic inside this callback.
 
 **Parameters**
 
 | Name  | Type                                      | Mandatory  | Description                                   |
 | ----- | ---------------------------------------- | ---- | ------------------------------------- |
 | value | [AnimateParam](arkui-ts/ts-explicit-animation.md#animateparam)| Yes   | Animation settings.                          |
-| event | () => void                               | Yes   | Closure function that displays the animation. The system automatically inserts the transition animation if the state changes in the closure function.|
+| event | () =\> void                               | Yes    | Closure function that displays the animation. The system automatically inserts the transition animation if the state changes in the closure function. |
 
 **Example**
 
@@ -1052,7 +1099,7 @@ Obtains the context of the ability where the current component is located.
 
 | Type| Description                            |
 | ------ | ------------------------------- |
-| [Context](arkts-apis-uicontext-t.md#context12)&nbsp;\|&nbsp;undefined | Context of the ability where the current component is located. The specific type of the context depends on the context object associated with the current ability. For example, when this API is called on a page within a UIAbility window, the return type is [UIAbilityContext](../apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#uiabilitycontext-1). When this API is called on a page within an ExtensionAbility window, the return type is [ExtensionContext](../apis-ability-kit/js-apis-inner-application-extensionContext.md). If the ability context does not exist, **undefined** is returned. |
+| [Context](arkts-apis-uicontext-t.md#context)&nbsp;\|&nbsp;undefined | Context of the ability where the current component is located. The specific type of the context depends on the context object associated with the current ability. For example, when this API is called on a page within a UIAbility window, the return type is [UIAbilityContext](../apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#uiabilitycontext-1). When this API is called on a page within an ExtensionAbility window, the return type is [ExtensionContext](../apis-ability-kit/js-apis-inner-application-extensionContext.md). If the ability context does not exist, **undefined** is returned. |
 
 **Example**
 
@@ -1091,6 +1138,8 @@ Obtains a FrameNode on the component tree based on the component ID.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Parameters**
 
 | Name  | Type                                      | Mandatory  | Description                                   |
@@ -1120,6 +1169,8 @@ Obtains the FrameNode attached to the current window based on its component ID.
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Parameters**
 
@@ -1181,6 +1232,8 @@ Obtains the entity node of the component tree based on **uniqueId** of the compo
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Parameters**
 
 | Name  | Type                                      | Mandatory  | Description                                   |
@@ -1228,6 +1281,8 @@ Obtains the router or navigation destination page information corresponding to t
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Parameters**
 
@@ -1300,6 +1355,8 @@ Obtains the navigation information corresponding to the node that matches the sp
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Parameters**
 
 | Name  | Type                                      | Mandatory  | Description                                   |
@@ -1322,13 +1379,15 @@ showAlertDialog(options: AlertDialogParamWithConfirm | AlertDialogParamWithButto
 
 Shows an alert dialog box.
 
->  **NOTE**
+> **NOTE**
 >
->  The **showAlertDialog** with [showInSubWindow](arkui-ts/ts-methods-alert-dialog-box.md#alertdialogparam) set to **true** cannot be used in the input method window. For details, see the [createPanel](../apis-ime-kit/js-apis-inputmethodengine.md#createpanel10-1) description.
+> The **showAlertDialog** with [showInSubWindow](arkui-ts/ts-methods-alert-dialog-box.md#alertdialogparam) set to **true** cannot be used in the input method window. For details, see the [createPanel()](../apis-ime-kit/js-apis-inputmethodengine.md#createpanel10-1) description.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Parameters**
 
@@ -1384,6 +1443,8 @@ Shows an action sheet in the given settings.
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Parameters** 
 
@@ -1454,11 +1515,13 @@ Shows a date picker dialog box in the given settings.
 
 >  **NOTE**
 >
->  showDatePickerDialog does not support subwindows (showInSubwindow is set to true) in the input method type window. For details, see the restrictions of the input method framework [createPanel](../apis-ime-kit/js-apis-inputmethodengine.md#createpanel10-1).
+>  **showDatePickerDialog** does not support subwindows (**showInSubwindow** is set to **true**) in the input method window. For details, see the restrictions of the input method framework [createPanel](../apis-ime-kit/js-apis-inputmethodengine.md#createpanel10-1).
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Device behavior differences**: On wearables, calling this API results in a runtime exception indicating that the API is undefined. On other devices, the API works correctly.
 
@@ -1530,11 +1593,13 @@ Shows a time picker dialog box in the given settings.
 
 >  **NOTE**
 >
->  showTimePickerDialog with showInSubwindow set to true cannot be used in the input method type window. For details, see the restrictions of the input method framework [createPanel](../apis-ime-kit/js-apis-inputmethodengine.md#createpanel10-1).
+>  showTimePickerDialog with showInSubwindow set to true cannot be used in the input method window. For details, see the restrictions of the input method framework [createPanel](../apis-ime-kit/js-apis-inputmethodengine.md#createpanel10-1).
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Device behavior differences**: On wearables, calling this API results in a runtime exception indicating that the API is undefined. On other devices, the API works correctly.
 
@@ -1597,11 +1662,13 @@ Shows a text picker dialog box in the given settings.
 
 >  **NOTE**
 >
->  showTextPickerDialog with showInSubwindow set to true cannot be used in the input method type window. For details, see the restrictions of the input method framework [createPanel](../apis-ime-kit/js-apis-inputmethodengine.md#createpanel10-1).
+>  showTextPickerDialog with showInSubwindow set to true cannot be used in the input method window. For details, see the restrictions of the input method framework [createPanel](../apis-ime-kit/js-apis-inputmethodengine.md#createpanel10-1).
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Device behavior differences**: On wearables, calling this API results in a runtime exception indicating that the API is undefined. On other devices, the API works correctly.
 
@@ -1675,11 +1742,13 @@ Shows a text picker dialog box in the given settings. Compared to API version 11
 
 >  **NOTE**
 >
->  showTextPickerDialog with showInSubwindow set to true cannot be used in the input method type window. For details, see the restrictions of the input method framework [createPanel](../apis-ime-kit/js-apis-inputmethodengine.md#createpanel10-1).
+>  showTextPickerDialog with showInSubwindow set to true cannot be used in the input method window. For details, see the restrictions of the input method framework [createPanel](../apis-ime-kit/js-apis-inputmethodengine.md#createpanel10-1).
 
 **Atomic service API**: This API can be used in atomic services since API version 20.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Device behavior differences**: On wearables, calling this API results in a runtime exception indicating that the API is undefined. On other devices, the API works correctly.
 
@@ -1698,6 +1767,8 @@ Creates an animation result object.
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Parameters**
 
@@ -1765,6 +1836,8 @@ Creates an **AnimatorResult** object for animations. Compared to the previous [c
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Parameters**
 
 | Name    | Type                                      | Mandatory  | Description     |
@@ -1813,7 +1886,7 @@ export default class EntryAbility extends UIAbility {
 
 ## runScopedTask
 
-runScopedTask(callback: () => void): void
+runScopedTask(callback: () =\> void): void
 
 Executes the provided callback function within the scope of the UI instance corresponding to the current UIContext. This is suitable for scenarios where the [UI context is ambiguous](../../ui/arkts-global-interface.md#ambiguous-ui-context) but you need to bind service behaviors to a specified UI instance.
 
@@ -1821,11 +1894,13 @@ Executes the provided callback function within the scope of the UI instance corr
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Parameters**
 
 | Name     | Type        | Mandatory  | Description  |
 | -------- | ---------- | ---- | ---- |
-| callback | () => void | Yes   | Callback function to be executed within the scope of the UI instance corresponding to the current UIContext.|
+| callback | () =\> void | Yes    | Callback function to be executed within the scope of the UI instance corresponding to the current UIContext. |
 
 **Example**
 
@@ -1853,17 +1928,19 @@ struct Index {
 
 setKeyboardAvoidMode(value: KeyboardAvoidMode): void
 
-Sets the avoidance mode for the virtual keyboard.
+Sets the avoid mode for the virtual keyboard.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Parameters**
 
 | Name     | Type        | Mandatory  | Description  |
 | -------- | ---------- | ---- | ---- |
-| value | [KeyboardAvoidMode](arkts-apis-uicontext-e.md#keyboardavoidmode11)| Yes   | Keyboard avoidance mode.<br>Default value: KeyboardAvoidMode.OFFSET|
+| value | [KeyboardAvoidMode](arkts-apis-uicontext-e.md#keyboardavoidmode11)| Yes    | Avoid mode of the page when the virtual keyboard is raised.<br>Default value: **KeyboardAvoidMode.OFFSET**, which means the default avoid mode is to move the page up when the keyboard is raised.<br>If an invalid value is passed to **setKeyboardAvoidMode**, this attribute setting does not take effect. |
 
 >  **NOTE**
 >
@@ -1871,7 +1948,7 @@ Sets the avoidance mode for the virtual keyboard.
 >
 >  With **KeyboardAvoidMode.NONE**, keyboard avoidance is disabled, and the page will be covered by the displayed keyboard.
 >
->  **setKeyboardAvoidMode** only affects page layouts. It does not apply to popup components, including the following: **Dialog**, **Popup**, **Menu**, **BindSheet**, **BindContentCover**, **Toast**, **OverlayManager**. For details about the avoidance mode of popup components, see [CustomDialogControllerOptions](./arkui-ts/ts-methods-custom-dialog-box.md#customdialogcontrolleroptions).
+>  **setKeyboardAvoidMode** only affects page layouts. It does not apply to popup components, including the following: **Dialog**, **Popup**, **Menu**, **BindSheet**, **BindContentCover**, **Toast**, **OverlayManager**. For details about the avoid mode of popup components, see [CustomDialogControllerOptions](./arkui-ts/ts-methods-custom-dialog-box.md#customdialogcontrolleroptions).
 
 **Example**
 
@@ -1897,7 +1974,7 @@ export default class EntryAbility extends UIAbility{
 
 getKeyboardAvoidMode(): KeyboardAvoidMode
 
-Obtains the avoidance mode for the virtual keyboard.
+Obtains the avoid mode for the virtual keyboard.
 
 > **NOTE**
 >
@@ -1906,6 +1983,8 @@ Obtains the avoidance mode for the virtual keyboard.
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Return value**
 
@@ -1936,7 +2015,7 @@ export default class EntryAbility extends UIAbility{
 
 ## getAtomicServiceBar<sup>11+</sup>
 
-getAtomicServiceBar(): Nullable\<AtomicServiceBar>
+getAtomicServiceBar(): Nullable\<AtomicServiceBar\>
 
 Obtains an **AtomicServiceBar** object, which can be used to set the properties of the atomic service menu bar.
 
@@ -1944,11 +2023,13 @@ Obtains an **AtomicServiceBar** object, which can be used to set the properties 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Return value**
 
 | Type                                             | Description                                                        |
 | ------------------------------------------------- | ------------------------------------------------------------ |
-| Nullable<[AtomicServiceBar](arkts-apis-uicontext-atomicservicebar.md)> | **AtomicServiceBar** type if the service is an atomic service, or **undefined** type otherwise.|
+| Nullable\<[AtomicServiceBar](arkts-apis-uicontext-atomicservicebar.md)\> | **AtomicServiceBar** type if the service is an atomic service, or **undefined** type otherwise. |
 
 **Example**
 
@@ -1983,6 +2064,8 @@ Obtains the **DragController** object, which can be used to create and initiate 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Return value**
 
 |Type|Description|
@@ -1997,11 +2080,13 @@ See the example for [DragController](./arkts-apis-uicontext-dragcontroller.md).
 
 keyframeAnimateTo(param: KeyframeAnimateParam, keyframes: Array&lt;KeyframeState&gt;): void
 
-Generates a key frame animation. For details about how to use this API, see [keyframeAnimateTo](arkui-ts/ts-keyframeAnimateTo.md).
+Generates a keyframe animation. For details about how to use this API, see [keyframeAnimateTo()](arkui-ts/ts-keyframeAnimateTo.md).
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Parameters**
 
@@ -2080,6 +2165,8 @@ Obtains a [FocusController](arkts-apis-uicontext-focuscontroller.md) object, whi
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Return value**
 
 |Type|Description|
@@ -2100,12 +2187,14 @@ Obtains the component tree and component attributes. This API has a long process
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Parameters**
 
 <!--Table: 10%; 20%; 10%; 60%-->
 | Name | Type           | Mandatory| Description                                                        |
 | ------- | --------------- | ---- | ------------------------------------------------------------ |
-| filters | Array\<string\> | No  | List of component attributes used for filtering. Currently, only the following filter fields are supported:<br>**"id"**: unique ID of the component.<br>**"src"**: source of the resource.<br>**"content"**: information or data contained in the element, component, or object.<br>**"editable"**: whether the component is editable.<br>**"scrollable"**: whether the component is scrollable.<br>**"selectable"**: whether the component is selectable.<br>**"focusable"**: whether the component is focusable.<br>**"focused"**: whether the component is currently focused.<br>If **filters** includes one or more fields, unspecified fields will be filtered out from the results. If **filters** is not provided or is an empty array, none of the aforementioned fields will be filtered out.<br>The following filter field is supported since API version 20:<br>**"isLayoutInspector"**: whether the component tree contains [custom components](../../ui/state-management/arkts-create-custom-components.md). If **filters** is omitted or does not contain **"isLayoutInspector"**, the returned component tree will not include custom component details.<br>Other filter fields are used only in testing scenarios.|
+| filters | Array\<string\> | No | List of component attributes used for filtering. Currently, only the following filter fields are supported:<br>**"id"**: unique ID of the component.<br>**"src"**: source of the resource.<br>**"content"**: information or data contained in the element, component, or object.<br>**"editable"**: whether the component is editable.<br>**"scrollable"**: whether the component is scrollable.<br>**"selectable"**: whether the component is selectable.<br>**"focusable"**: whether the component is focusable.<br>**"focused"**: whether the component is currently focused.<br>If **filters** includes one or more fields, unspecified fields will be filtered out from the results. If **filters** is not provided or is an empty array, none of the aforementioned fields will be filtered out.<br>The following filter field is supported since API version 20:<br>**"isLayoutInspector"**: whether the component tree contains [custom components](../../ui/state-management/arkts-create-custom-components.md). If **filters** is omitted or does not contain **"isLayoutInspector"**, the returned component tree will not include custom component details.<br/>Since API version 26.1.0, the following filter field is supported:<br/>**"isWebEnable"**: whether the returned component tree contains the component tree of the web page loaded by the **Web** component. If the user does not pass the **filters** parameter or the **filters** array does not contain **isWebEnable**, the returned component tree will lack the component tree information of the web page loaded by the **Web** component.<br/>Other filter fields are used only in testing scenarios. |
 
 **Return value** 
 
@@ -2201,13 +2290,15 @@ Obtains the attributes of the specified component and its child components. This
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Parameters**
 
 | Name | Type           | Mandatory| Description                                                        |
 | ------- | --------------- | ---- | ------------------------------------------------------------ |
 | id      | string          | Yes  | [ID](arkui-ts/ts-universal-attributes-component-id.md) of the target component.|
 | depth   | number          | Yes  | Number of layers of child components. If the value is **0**, the attributes of the specified component and all its child components are obtained. If the value is **1**, only the attributes of the specified component are obtained. If the value is **2**, the attributes of the specified component and its level-1 child components are obtained. The rest can be deduced by analogy.|
-| filters | Array\<string\> | No  | List of component attributes used for filtering. Currently, only the following filter fields are supported:<br>**"id"**: unique ID of the component.<br>**"src"**: source of the resource.<br>**"content"**: information or data contained in the element, component, or object.<br>**"editable"**: whether the component is editable.<br>**"scrollable"**: whether the component is scrollable.<br>**"selectable"**: whether the component is selectable.<br>**"focusable"**: whether the component is focusable.<br>**"focused"**: whether the component is currently focused.<br>If **filters** includes one or more fields, unspecified fields will be filtered out from the results. If **filters** is not provided or is an empty array, none of the aforementioned fields will be filtered out.<br>Other filter fields are used only in testing scenarios.|
+| filters | Array\<string\> | No | List of component attributes used for filtering. Currently, only the following filter fields are supported:<br>**"id"**: unique ID of the component.<br>**"src"**: source of the resource.<br>**"content"**: information or data contained in the element, component, or object.<br>**"editable"**: whether the component is editable.<br>**"scrollable"**: whether the component is scrollable.<br>**"selectable"**: whether the component is selectable.<br>**"focusable"**: whether the component is focusable.<br>**"focused"**: whether the component is currently focused.<br>If **filters** includes one or more fields, unspecified fields will be filtered out from the results. If **filters** is not provided or is an empty array, none of the aforementioned fields will be filtered out.<br/>Since API version 26.1.0, the following filter field is supported:<br/>**"isWebEnable"**: whether the returned component tree contains the component tree of the web page loaded by the **Web** component. If the user does not pass the **filters** parameter or the **filters** array does not include **isWebEnable**, the returned component tree will lack the component tree information of the web page loaded by the **Web** component.<br/>Other filter fields are used only in testing scenarios. |
 
 **Return value** 
 
@@ -2281,6 +2372,8 @@ Obtains a [CursorController](arkts-apis-uicontext-cursorcontroller.md) object, w
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Return value**
 
 |Type|Description|
@@ -2300,6 +2393,8 @@ Obtains a [ContextMenuController](arkts-apis-uicontext-contextmenucontroller.md)
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Return value**
 
@@ -2341,6 +2436,8 @@ Obtains a **MeasureUtils** object for text calculation.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Return value** 
 
 | Type  | Description                                        |
@@ -2362,6 +2459,8 @@ For typical use cases (for example, long screenshots) and best practices of comp
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Return value**
 
@@ -2392,6 +2491,8 @@ Pixel density: effective pixel density of the current window, which is the virtu
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Parameters**
 
@@ -2451,6 +2552,8 @@ Pixel density: effective pixel density of the current window, which is the virtu
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Parameters**
 
 | Name| Type  | Mandatory| Description                                  |
@@ -2508,6 +2611,8 @@ Font scale factor: system font scaling coefficient ([Configuration.fontScale](ar
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Parameters**
 
@@ -2567,6 +2672,8 @@ Font scale factor: system font scaling coefficient ([Configuration.fontScale](ar
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Parameters**
 
 | Name| Type  | Mandatory| Description                                  |
@@ -2620,6 +2727,8 @@ Conversion formula: px value = lpx value × (actual screen width/logical width),
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Parameters**
 
@@ -2675,6 +2784,8 @@ Conversion formula: lpx value = px value/(actual screen width/logical width), wh
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Parameters**
 
 | Name| Type  | Mandatory| Description                                   |
@@ -2722,6 +2833,8 @@ Obtains the name of the window where this instance is located.
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Return value** 
 
@@ -2777,6 +2890,8 @@ Obtains the ID of the window to which the current application instance belongs.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Return value** 
 
 | Type  | Description                                        |
@@ -2821,6 +2936,8 @@ Obtains the width breakpoint value of the window where this instance is located.
 **Atomic service API**: This API can be used in atomic services since API version 13.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Return value** 
 
@@ -2870,6 +2987,8 @@ Obtains the height breakpoint value of the window where this instance is located
 **Atomic service API**: This API can be used in atomic services since API version 13.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Return value** 
 
@@ -2965,6 +3084,8 @@ Registers a callback that is executed when the next frame is rendered.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Parameters**
 
 | Name| Type  | Mandatory| Description                                   |
@@ -3012,6 +3133,8 @@ Registers a callback to be executed on the next frame after a delay.
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Parameters**
 
@@ -3061,6 +3184,8 @@ Requests the dynamic sync scene of a component for customizing related frame rat
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Parameters**
 
@@ -3126,7 +3251,7 @@ struct Frame {
 
 ## openBindSheet<sup>12+</sup>
 
-openBindSheet\<T extends Object>(bindSheetContent: ComponentContent\<T>, sheetOptions?: SheetOptions, targetId?: number): Promise&lt;void&gt;
+openBindSheet\<T extends Object\>(bindSheetContent: ComponentContent\<T\>, sheetOptions?: SheetOptions, targetId?: number): Promise&lt;void&gt;
 
 Creates a sheet whose content is as defined in **bindSheetContent** and displays the sheet. This API uses a promise to return the result.
 
@@ -3143,11 +3268,13 @@ Creates a sheet whose content is as defined in **bindSheetContent** and displays
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Parameters**
 
 | Name    | Type                                      | Mandatory  | Description     |
 | ------- | ---------------------------------------- | ---- | ------- |
-| bindSheetContent | [ComponentContent\<T>](js-apis-arkui-ComponentContent.md) | Yes| Content to display on the sheet.|
+| bindSheetContent | [ComponentContent\<T\>](js-apis-arkui-ComponentContent.md) | Yes | Content to display on the sheet. |
 | sheetOptions | [SheetOptions](arkui-ts/ts-universal-attributes-sheet-transition.md#sheetoptions) | No   |   Style of the sheet.<br>**NOTE**<br>1. **SheetOptions.uiContext** cannot be set. Its value is fixed to the **UIContext** object of the current instance.<br>2. If **targetId** is not passed in, **SheetOptions.preferType** cannot be set to **POPUP**; if **POPUP** is set, it will be replaced with **CENTER**.<br>3. If **targetId** is not passed in, **SheetOptions.mode** cannot be set to **EMBEDDED**; the default mode is **OVERLAY**.<br>4. For the default values of other attributes, see [SheetOptions](arkui-ts/ts-universal-attributes-sheet-transition.md#sheetoptions).|
 | targetId | number | No   |   ID of the component to be bound. If this parameter is not set, no component is bound. If the ID does not exist, the error code 120004 is returned. Returns error code 401 if **undefined** is passed in.|
 
@@ -3261,7 +3388,7 @@ struct UIContextBindSheet {
 
 ## updateBindSheet<sup>12+</sup>
 
-updateBindSheet\<T extends Object>(bindSheetContent: ComponentContent\<T>, sheetOptions: SheetOptions, partialUpdate?: boolean ): Promise&lt;void&gt;
+updateBindSheet\<T extends Object\>(bindSheetContent: ComponentContent\<T\>, sheetOptions: SheetOptions, partialUpdate?: boolean ): Promise&lt;void&gt;
 
 Updates the style of the sheet corresponding to the provided **bindSheetContent**. This API uses a promise to return the result.
 
@@ -3274,12 +3401,14 @@ Updates the style of the sheet corresponding to the provided **bindSheetContent*
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Parameters**
 
 | Name    | Type                                      | Mandatory  | Description     |
 | ------- | ---------------------------------------- | ---- | ------- |
-| bindSheetContent | [ComponentContent\<T>](js-apis-arkui-ComponentContent.md) | Yes| Content to display on the sheet.|
-| sheetOptions | [SheetOptions](arkui-ts/ts-universal-attributes-sheet-transition.md#sheetoptions) | Yes   |   Style of the sheet.<br>**NOTE**<br>**SheetOptions.UIContext** and **SheetOptions.mode** cannot be updated.|
+| bindSheetContent | [ComponentContent\<T\>](js-apis-arkui-ComponentContent.md) | Yes | Content to display on the sheet. |
+| sheetOptions | [SheetOptions](arkui-ts/ts-universal-attributes-sheet-transition.md#sheetoptions) | Yes   |   Style of the sheet.<br>**NOTE**<br>**SheetOptions.UIContext**, **SheetOptions.mode**, and callback functions cannot be updated.|
 | partialUpdate | boolean | No   |   Whether to update the sheet in incremental mode.<br>Default value: **false**<br>**NOTE**<br>1. **true**: incremental update, where the specified properties in **SheetOptions** are updated, and other properties stay at their current value.<br>2. **false**: full update, where all properties except those specified in **SheetOptions** are restored to default values.|
 
 **Return value**
@@ -3389,7 +3518,7 @@ struct UIContextBindSheet {
 
 ## closeBindSheet<sup>12+</sup>
 
-closeBindSheet\<T extends Object>(bindSheetContent: ComponentContent\<T>): Promise&lt;void&gt;
+closeBindSheet\<T extends Object\>(bindSheetContent: ComponentContent\<T\>): Promise&lt;void&gt;
 
 Closes the sheet corresponding to **bindSheetContent**. This API uses a promise to return the result.
 
@@ -3402,11 +3531,13 @@ Closes the sheet corresponding to **bindSheetContent**. This API uses a promise 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Parameters**
 
 | Name    | Type                                      | Mandatory  | Description     |
 | ------- | ---------------------------------------- | ---- | ------- |
-| bindSheetContent | [ComponentContent\<T>](js-apis-arkui-ComponentContent.md) | Yes| Content to display on the sheet.|
+| bindSheetContent | [ComponentContent\<T\>](js-apis-arkui-ComponentContent.md) | Yes | Content to display on the sheet. |
 
 **Return value**
 
@@ -3523,6 +3654,8 @@ Checks whether this UI context follows the system font scale settings.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Return value**
 
 | Type     | Description           |
@@ -3555,6 +3688,8 @@ Obtains the maximum font scale of this UI context.
 **Atomic service API**: This API can be used in atomic services since API version 13.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Return value**
 
@@ -3592,6 +3727,8 @@ Binds a **Tabs** component with a scrollable container, which can be a [List](./
 **Atomic service API**: This API can be used in atomic services since API version 13.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Parameters**
 
@@ -3709,6 +3846,8 @@ Unbinds a **Tabs** component from a scrollable container.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Parameters**
 
 | Name    | Type                                      | Mandatory  | Description     |
@@ -3729,6 +3868,8 @@ Binds a **Tabs** component with a nested scrollable container, which can be a [L
 **Atomic service API**: This API can be used in atomic services since API version 13.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Parameters**
 
@@ -3751,6 +3892,8 @@ Unbinds a **Tabs** component from a nested scrollable container.
 **Atomic service API**: This API can be used in atomic services since API version 13.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Parameters**
 
@@ -3778,7 +3921,7 @@ Sets whether to enable the horizontal swipe-to-go-back gesture within the applic
 
 | Name    | Type   | Mandatory  | Description     |
 | --- | --- | --- | --- |
-| enabled | Optional\<boolean> | Yes| Whether to enable the horizontal swipe-to-go-back gesture.<br>Default value: **true**.<br>**true**: The horizontal swipe-to-go-back gesture is enabled.<br>**false**: The horizontal swipe-to-go-back gesture is disabled.|
+| enabled | Optional\<boolean\> | Yes | Whether to enable the horizontal swipe-to-go-back gesture.<br>Default value: **true**.<br>**true**: enable the horizontal swipe-to-go-back gesture.<br>**false**: disable the horizontal swipe-to-go-back gesture.|
 
 **Example**
 
@@ -3811,6 +3954,8 @@ Obtains a [TextMenuController](arkts-apis-uicontext-textmenucontroller.md) objec
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Return value**
 
 |Type|Description|
@@ -3834,6 +3979,8 @@ Creates a UI instance that does not depend on a window and returns its UI contex
 **Atomic service API**: This API can be used in atomic services since API version 17.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Parameters**
 
@@ -3885,6 +4032,8 @@ Destroys the UI instance created using [createUIContextWithoutWindow](#createuic
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Example**
 
 ```ts
@@ -3913,6 +4062,8 @@ Dispatches a key event to the specified component. To ensure predictable behavio
 **Atomic service API**: This API can be used in atomic services since API version 15.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Parameters** 
 
@@ -3972,17 +4123,19 @@ struct Index {
 
 setPixelRoundMode(mode: PixelRoundMode): void
 
-Sets the pixel rounding mode for this page.
+Sets the pixel rounding mode for this page, which affects the pixel rounding timing of the entire page. When component-level pixel rounding cannot resolve the pixel rounding issue, you can try the **PIXEL_ROUND_AFTER_MEASURE** mode.
 
 **Atomic service API**: This API can be used in atomic services since API version 18.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Parameters**
 
 | Name     | Type        | Mandatory  | Description  |
 | -------- | ---------- | ---- | ---- |
-| mode | [PixelRoundMode](./arkui-ts/ts-appendix-enums.md#pixelroundmode18)| Yes   | Pixel rounding mode.<br>Default value: **PixelRoundMode.PIXEL_ROUND_ON_LAYOUT_FINISH**.|
+| mode | [PixelRoundMode](./arkui-ts/ts-appendix-enums.md#pixelroundmode18)| Yes    | Pixel rounding mode.<br />Default value: **PixelRoundMode.PIXEL_ROUND_ON_LAYOUT_FINISH**.<br />The value options are as follows:<br>- **PIXEL_ROUND_ON_LAYOUT_FINISH**: performs pixel rounding after layout is complete, which is suitable for most scenarios.<br>- **PIXEL_ROUND_AFTER_MEASURE**: performs pixel rounding after the component measurement is complete. It is suitable for scenarios where component-level pixel rounding cannot resolve the pixel rounding issue, but the final size may be 1 px larger than that in the **PIXEL_ROUND_ON_LAYOUT_FINISH** mode.<br>If an invalid value is set, the **PixelRoundMode.PIXEL_ROUND_ON_LAYOUT_FINISH** mode is used. |
 
 **Example**
 
@@ -4011,6 +4164,8 @@ Obtains the pixel rounding mode for this page.
 **Atomic service API**: This API can be used in atomic services since API version 18.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Return value**
 
@@ -4049,6 +4204,8 @@ Sets the maximum number of cached HSP resource management objects.
 **Atomic service API**: This API can be used in atomic services since API version 21.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Parameters**
 
@@ -4097,13 +4254,15 @@ setImageCacheCount(value: number): void
 
 Sets the maximum number of decoded images that can be cached in the memory to speed up the loading of images from the same sources. The default value is **0**, meaning no caching. The cache follows a least-recently-used (LRU) policy: when a new image is loaded and the cache limit is exceeded, the least recently used cached image is removed. It is recommended that you set an appropriate cache count based on the application's memory requirements to avoid excessive memory consumption.
 
-**setImageCacheCount** takes effect only when used in [onPageShow](../apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#onpageshow) or [aboutToAppear](../apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttoappear) on the page decorated by @Entry.
+**setImageCacheCount** takes effect only when used in [onPageShow](../apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#onpageshow) or [aboutToAppear()](../apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttoappear) on the page decorated by **@Entry**.
 
 The **setImageCacheCount**, **setImageRawDataCacheSize**, and **setImageFileCacheSize** APIs are not flexible and will not be further evolved. For complex scenarios, it is recommended that you use [ImageKnife](https://gitcode.com/CPF-ApplicationTPC/ImageKnife).
 
 **Atomic service API**: This API can be used in atomic services since API version 23.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Parameters**
 
@@ -4143,11 +4302,13 @@ setImageRawDataCacheSize(value: number): void
 
 Sets the maximum size (in bytes) of the image data cached in the memory before decoding to speed up the loading of images from the same sources. The default value is **0**, meaning no caching. The cache follows a least-recently-used (LRU) policy: when a new image is loaded and the cache limit is exceeded, the least recently used cached image is removed. It is recommended that you set an appropriate cache count based on the application's memory requirements to avoid excessive memory consumption.
 
-**setImageRawDataCacheSize** takes effect only when used in [onPageShow](../apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#onpageshow) or [aboutToAppear](../apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttoappear) on the page decorated by @Entry.
+**setImageRawDataCacheSize** takes effect only when used in [onPageShow](../apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#onpageshow) or [aboutToAppear()](../apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttoappear) on the page decorated by **@Entry**.
 
 **Atomic service API**: This API can be used in atomic services since API version 23.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
 
 **Parameters**
 
@@ -4191,6 +4352,8 @@ Obtains a [Magnifier](arkts-apis-uicontext-magnifier.md) object, which can be us
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
+**Model restriction**: This API can be used only in the stage model.
+
 **Return value**
 
 |Type|Description|
@@ -4207,9 +4370,9 @@ setCustomKeyboardContinueFeature(feature: CustomKeyboardContinueFeature): void
 
 Sets whether the custom keyboard remains persistent during input field switches.
 
-When enabled, the customer keyboard will remain displayed without being dismissed and re-launched during input field switches.
+When enabled, the custom keyboard will remain displayed without being dismissed and re-launched during input field switches.
 
-When disabled, the customer keyboard will dismiss and re-launch during input field switches.
+When disabled, the custom keyboard will dismiss and re-launch during input field switches.
 
 **Atomic service API**: This API can be used in atomic services since API version 23.
 
@@ -4571,6 +4734,51 @@ struct Index {
 }
 ```
 
+## enableTouchPadEvent
+
+static enableTouchPadEvent(enabled: boolean): void
+
+Sets whether to report raw touchpad events at the application level. If this API is not called, raw touchpad events are not reported by default. After this feature is enabled, the application can receive raw touchpad events through [onTouchPadEvent](./arkui-ts/ts-universal-events-touchpad.md#ontouchpadevent).
+
+> **NOTE**
+>
+> Disabling raw touchpad event reporting (**enabled** set to **false**) takes effect immediately. The normal sequence of touchpad events is **begin** -> **move** -> **end/cancel** (for the definition of event phases, see [TouchPadEventPhase](./arkui-ts/ts-appendix-enums.md#touchpadeventphase)). If reporting is disabled before the sequence ends (for example, **begin** and **move** events have been reported but the **end/cancel** event has not), the system will not send the **end/cancel** event later, and the closure of the event sequence is not guaranteed.
+
+**Since**: 26.1.0
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Parameters**
+
+| Name    | Type                | Mandatory | Description                                    |
+| ------- | ------------------- | --------- | ---------------------------------------------- |
+| enabled | boolean             | Yes       | Whether to enable reporting of raw touchpad events at the application level. **true**: enable; **false**: disable. |
+
+**Example**
+
+```ts
+import { UIContext } from '@kit.ArkUI';
+
+@Entry
+@Component
+struct Index {
+  build() {
+    Column() {
+      Button('Enable TouchPad Event')
+        .onClick(() => {
+          UIContext.enableTouchPadEvent(true);
+        })
+    }
+    .width('100%')
+    .height('100%')
+  }
+}
+```
+
 ## addLocalInputEventMonitor
 
 addLocalInputEventMonitor(eventMask: number, listener: InputEventListener): InputEventMonitor
@@ -4669,7 +4877,7 @@ Removes the local input event listener.
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | ---- | ---- |
-| monitor | [InputEventMonitor](arkui-ts/ts-inputeventmonitor.md#inputeventmonitor) | Yes| Listener identifier object, which is returned by [addLocalInputEventMonitor](#addlocalinputeventmonitor).|
+| monitor | [InputEventMonitor](arkui-ts/ts-inputeventmonitor.md#inputeventmonitor) | Yes | Listener identifier object, which is returned by [addLocalInputEventMonitor()](#addlocalinputeventmonitor). |
 
 **Example**
 
@@ -4797,7 +5005,9 @@ export default class EntryAbility extends UIAbility {
     });
   }
 }
+```
 
+```ts
 // Index.ets
 @Entry
 @Component
@@ -4919,4 +5129,122 @@ struct Index {
 }
 ```
 
-<!--no_check-->
+## registerApplicationShortcut
+
+static registerApplicationShortcut(value: string | FunctionKey, keys: Array\<ModifierKey\>, callback: Callback\<ApplicationShortcutCallbackInfo\>): number
+
+Registers an application-level shortcut key. The shortcut key takes effect globally within the application, and each registration returns a unique positive integer registration identifier within the application.
+
+Multiple registrations of the same shortcut key are all retained. When the key is pressed, all callbacks that have not been unregistered are triggered. The registration identifier is not reused during the application runtime.
+
+> **NOTE**
+>
+> This API is not supported in the [widget](../../form/formkit-overview.md) rendering container<!--Del--> or [DynamicComponent](./arkui-ts/ts-container-dynamic-component-sys.md)<!--DelEnd-->.
+
+**Since**: 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Parameters**
+
+| Name   | Type                                  | Mandatory   | Description                                     |
+| ----- | ------------------------------------- | ---- | ---------------------------------------- |
+| value | string \| [FunctionKey](./arkui-ts/ts-appendix-enums.md#functionkey10) | Yes | Single character of the hotkey (a character that can be entered through the keyboard) or [FunctionKey](./arkui-ts/ts-appendix-enums.md#functionkey10). |
+| keys  | Array\<[ModifierKey](./arkui-ts/ts-appendix-enums.md#modifierkey10)> | Yes | Hotkey combination. The value of **keys** can be empty only when **value** is [FunctionKey](./arkui-ts/ts-appendix-enums.md#functionkey10). |
+| callback  | Callback\<[ApplicationShortcutCallbackInfo](./arkts-apis-uicontext-i.md#applicationshortcutcallbackinfo)\> | Yes    | Callback invoked when the shortcut key is triggered. The callback parameter contains the [UIContext](arkts-apis-uicontext-uicontext.md) corresponding to the UI instance that triggered the shortcut key. |
+
+**Return value**
+
+| Type | Description |
+| -------- | -------- |
+| number | Unique registration identifier (a positive integer) bound to this shortcut key. The value **0** indicates that the registration failed. |
+
+**Example**
+
+```ts
+import { UIContext } from '@kit.ArkUI';
+import { ApplicationShortcutCallbackInfo } from '@ohos.arkui.UIContext';
+
+@Entry
+@Component
+struct MultiBindingExample {
+  private firstId: number = 0;
+  private secondId: number = 0;
+  @State message: string = 'ready';
+
+  aboutToAppear() {
+    // Register Ctrl+S for the first time.
+    this.firstId = UIContext.registerApplicationShortcut('S', [ModifierKey.CTRL],
+      (info: ApplicationShortcutCallbackInfo) => {
+        console.info('first Ctrl+S triggered');
+      });
+
+    // Register Ctrl+S for the second time. Both registrations are retained, and both callbacks are triggered when the key is pressed.
+    this.secondId = UIContext.registerApplicationShortcut('S', [ModifierKey.CTRL],
+      (info: ApplicationShortcutCallbackInfo) => {
+        console.info('second Ctrl+S triggered');
+      });
+  }
+
+  build() {
+    Column({ space: 10 }) {
+      Text(this.message)
+        .fontSize(20)
+      Button('Unregister Second Registration')
+        .onClick(() => {
+          if (this.secondId > 0) {
+            UIContext.unregisterApplicationShortcut(this.secondId);
+            this.secondId = 0;
+            this.message = 'second ApplicationShortcutCallback unregistered';
+          }
+        })
+      Button('Unregister First Registration')
+        .onClick(() => {
+          if (this.firstId > 0) {
+            UIContext.unregisterApplicationShortcut(this.firstId);
+            this.firstId = 0;
+            this.message = 'first ApplicationShortcutCallback unregistered';
+          }
+        })
+    }
+    .margin(20)
+  }
+
+  aboutToDisappear() {
+    if (this.firstId > 0) {
+      UIContext.unregisterApplicationShortcut(this.firstId);
+    }
+    if (this.secondId > 0) {
+      UIContext.unregisterApplicationShortcut(this.secondId);
+    }
+  }
+}
+```
+
+## unregisterApplicationShortcut
+
+static unregisterApplicationShortcut(registrationId: number): void
+
+Unregisters the application-level shortcut key binding corresponding to the specified registration identifier. Only the binding corresponding to this identifier is removed, and other bindings are not affected. If the identifier does not exist or has already been unregistered, no operation is performed.
+
+**Since**: 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ----- | ------------------------------------- | ---- | ---------------------------------------- |
+| registrationId | number | Yes | Registration identifier returned when the shortcut key is registered. |
+
+**Example**
+
+For the complete example, see [registerApplicationShortcut](#registerapplicationshortcut).

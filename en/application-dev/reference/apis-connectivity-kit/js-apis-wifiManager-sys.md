@@ -6,7 +6,7 @@
 <!--Designer: @qq_43802146-->
 <!--Tester: @furryfurry123-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=8788cc48214c139da8601c2cd957fee98d8eb5be translatedAt=2026-08-27T04:08:42.648Z pushedAt=2026-08-27T12:15:22.816Z -->
+<!-- md-trans-meta sourceCommit=187772f34ae297f494256eb091fde34f76e4260d translatedAt=2026-12-15T02:40:15.283Z pushedAt=2026-12-18T02:41:06.901Z nl=2 -->
 
 This module provides basic Wi-Fi functions, peer-to-peer (P2P) functions, and Wi-Fi message notification services. It allows applications to communicate with devices over Wi-Fi.
 
@@ -161,9 +161,11 @@ Represents the Wi-Fi configuration information.
 | ipType | [IpType](#iptype) | No| Yes| IP address type.<br> **System API**: This is a system API.|
 | staticIp | [IpConfig](#ipconfig) | No| Yes| Static IP address information.<br> **System API**: This is a system API.|
 | proxyConfig<sup>10+</sup> | [WifiProxyConfig](#wifiproxyconfig10) | No| Yes| Proxy configuration.<br> **System API**: This is a system API.|
-| configStatus<sup>12+</sup> | number | No| Yes| Status indicating whether the current network can be selected.<br>  **1**: network selection allowed<br>**2**: network selection forbidden<br> **3**: network selection permanently forbidden<br>4: unknown<br> **System API**: This is a system API.|
+| configStatus<sup>12+</sup> | number | No | Yes | Whether the current network is allowed to participate in network selection. <br />  **0**: It is allowed to participate in network selection; **1**: It is prohibited from participating in network selection; <br /> **2**: It is permanently prohibited from participating in network selection; 3: Unknown. <br /> **System API**: This is a system API. |
 | **isAutoConnectAllowed**<sup>17+</sup> | boolean | No | Yes | Whether automatic connection is allowed. The value **true** indicates that automatic connection is allowed, and the value **false** indicates the opposite.<br /> **System API:** This interface is a system API.|
 | **isSecureWifi**<sup>20+</sup> | boolean | No | Yes | Whether the Wi-Fi connection is secure. The value **true** indicates that the Wi-Fi connection is secure, and the value **false** indicates the opposite.<br /> **System API:** This interface is a system API.|
+| family<sup>20+</sup> | number | No | Yes | Static IP family. The value **0** indicates IPv4, and **1** indicates IPv6. <br /> **System API**: This is a system API. |
+| staticIpv6<sup>20+</sup> | Ipv6Config | No | Yes | Static IPv6 configuration.<br /> **System API**: This is a system API. |
 
 ## IpType
 
@@ -340,7 +342,7 @@ Provides information about a Wi-Fi connection.
 | **snr** | **number** | No | No | Signal-to-noise ratio (SNR), in dB. <br /> **System API**: This interface is a system API. |
 | suppState | [SuppState](#suppstate) | No| No| Supplicant state.<br> **System API**: This is a system API.|
 | isHiLinkProNetwork<sup>20+</sup> | boolean | No| Yes| Whether the network is a HiLinkPro network. The value **true** indicates that the network is a HiLinkPro network, and the value **false** indicates the opposite.<br> **System API**: This is a system API.|
-| wifiTxRxValid | boolean | No| Yes| **Since**: 26.0.0 Whether the Wi-Fi transmitting (Tx) and receiving (Rx) functions are working properly.<br> **System API**: This is a system API.|
+| wifiTxRxValid | boolean | No | Yes | **Since:** 26.0.0. Whether the transmitting (Tx) and receiving (Rx) functions of Wi-Fi are both working normally. The value true indicates normal, and false indicates abnormal.<br /> **System API:** This API is a system API.  |
 
 ## SuppState
 
@@ -953,9 +955,9 @@ try {
 
 factoryReset(): void
 
-**System API**: This is a system API.
-
 Resets Wi-Fi configurations and disables Wi-Fi.
+
+**System API**: This is a system API.
 
 **Required permissions**: ohos.permission.SET_WIFI_INFO and ohos.permission.SET_WIFI_CONFIG (for system applications only)
 
@@ -1687,10 +1689,10 @@ let recvStreamChangeFunc = (result:number) => {
     console.info("Receive stream change event: " + result);
 }
 
-// Register an event.
+// Subscribe to an event.
 wifiManager.on("streamChange", recvStreamChangeFunc);
 
-// Unregister an event.
+// Unsubscribe from the event.
 wifiManager.off("streamChange", recvStreamChangeFunc);
 
 ```
@@ -1765,10 +1767,10 @@ let recvDeviceConfigChangeFunc = (result:number) => {
     console.info("Receive device config change event: " + result);
 }
 
-// Register an event.
+// Subscribe to an event.
 wifiManager.on("deviceConfigChange", recvDeviceConfigChangeFunc);
 
-// Unregister an event.
+// Unsubscribe from the event.
 wifiManager.off("deviceConfigChange", recvDeviceConfigChangeFunc);
 
 ```
@@ -1843,10 +1845,10 @@ let recvHotspotStaJoinFunc = (result:wifiManager.StationInfo) => {
     console.info("Receive hotspot sta join event: " + result);
 }
 
-// Register an event.
+// Register the event.
 wifiManager.on("hotspotStaJoin", recvHotspotStaJoinFunc);
 
-// Unregister an event.
+// Unregister the event.
 wifiManager.off("hotspotStaJoin", recvHotspotStaJoinFunc);
 
 ```
@@ -1921,10 +1923,10 @@ let recvHotspotStaLeaveFunc = (result:wifiManager.StationInfo) => {
     console.info("Receive hotspot sta leave event: " + result);
 }
 
-// Register an event.
+// Register the event.
 wifiManager.on("hotspotStaLeave", recvHotspotStaLeaveFunc);
 
-// Unregister an event.
+// Unregister the event.
 wifiManager.off("hotspotStaLeave", recvHotspotStaLeaveFunc);
 
 ```
@@ -1979,23 +1981,6 @@ try {
   console.error("failed:" + JSON.stringify(error));
 }
 ```
-## WifiCapability
-
-Describes the capabilities supported by the Wi-Fi module.
-
-**Since**: 26.0.0
-
-**System API**: This is a system API.
-
-**System capability**: SystemCapability.Communication.WiFi.Core
-
-**Model restriction**: This API can be used only in the stage model.
-
-
-| Name| Value| Description|
-| -------- | -------- | -------- |
-| WIFI_AUTO_ENABLE | 0 | Wi-Fi enabled automatically.|
-
 
 ## wifiManager.setWifiCapability
 
@@ -2007,7 +1992,7 @@ Sets the Wi-Fi capability.
 
 **System API**: This is a system API.
 
-**Required permissions**: ohos.permission.SET_WIFI_INFO and ohos.permission.MANAGE_WIFI_CONNECTION (available only to system applications)
+**Required permissions**: ohos.permission.SET_WIFI_CONFIG
 
 **System capability**: SystemCapability.Communication.WiFi.Core
 
@@ -2017,7 +2002,7 @@ Sets the Wi-Fi capability.
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
-| capability | [WifiCapability](#wificapability) | Yes| Wi-Fi capability.|
+| capability | [WifiCapability](js-apis-wifiManager.md#wificapability) | Yes | Wi-Fi capability enumeration. |
 | **enable** | **boolean** | Yes | Whether to enable the Wi-Fi capability. The value **true** means to enable, and the value **false** means the opposite. |
 
 **Error codes**
@@ -2050,7 +2035,7 @@ Obtains the Wi-Fi capabilities.
 
 **System API**: This is a system API.
 
-**Required permissions**: ohos.permission.SET_WIFI_INFO and ohos.permission.MANAGE_WIFI_CONNECTION (available only to system applications)
+**Required permissions**: ohos.permission.GET_WIFI_INFO
 
 **System capability**: SystemCapability.Communication.WiFi.Core
 
@@ -2060,7 +2045,7 @@ Obtains the Wi-Fi capabilities.
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
-| capability | [WifiCapability](#wificapability)| Yes| Wi-Fi capability.|
+| capability | [WifiCapability](js-apis-wifiManager.md#wificapability) | Yes | Wi-Fi capability enumeration. |
 
 **Return value**
 

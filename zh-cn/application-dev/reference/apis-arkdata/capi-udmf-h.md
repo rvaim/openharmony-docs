@@ -2,7 +2,7 @@
 <!--Kit: ArkData-->
 <!--Subsystem: DistributedDataManager-->
 <!--Owner: @jcwen-->
-<!--Designer: @junathuawei1; @zph000-->
+<!--Designer: @xuexuexuehc-->
 <!--Tester: @lj_liujing; @yippo; @logic42-->
 <!--Adviser: @ge-yafang-->
 
@@ -136,6 +136,7 @@
 | [void OH_UdmfDataLoadParams_Destroy(OH_UdmfDataLoadParams* pThis)](#oh_udmfdataloadparams_destroy) | - | 销毁数据加载参数[OH_UdmfDataLoadParams](capi-udmf-oh-udmfdataloadparams.md)指针指向的实例对象。 |
 | [void OH_UdmfDataLoadParams_SetLoadHandler(OH_UdmfDataLoadParams* params, const OH_Udmf_DataLoadHandler dataLoadHandler)](#oh_udmfdataloadparams_setloadhandler) | - | 设置数据加载参数[OH_UdmfDataLoadParams](capi-udmf-oh-udmfdataloadparams.md)中的数据加载处理函数。 |
 | [void OH_UdmfDataLoadParams_SetDataLoadInfo(OH_UdmfDataLoadParams* params, OH_UdmfDataLoadInfo* dataLoadInfo)](#oh_udmfdataloadparams_setdataloadinfo) | - | 设置数据加载参数[OH_UdmfDataLoadParams](capi-udmf-oh-udmfdataloadparams.md)中的数据加载信息。 |
+| [void OH_UdmfGetDataParams_SetAcceptableInfo(OH_UdmfGetDataParams* params, OH_UdmfDataLoadInfo* acceptableInfo)](#oh_udmfgetdataparams_setacceptableinfo) | - | 设置异步请求参数[OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md)中可接收的数据描述信息。 |
 | [OH_UdmfDataLoadInfo* OH_UdmfDataLoadInfo_Create()](#oh_udmfdataloadinfo_create) | - | 创建指向数据加载信息[OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md)实例的指针。<br>当不再需要使用指针时，请使用[OH_UdmfDataLoadInfo_Destroy](#oh_udmfdataloadinfo_destroy)销毁实例对象，否则会导致内存泄漏。 |
 | [void OH_UdmfDataLoadInfo_Destroy(OH_UdmfDataLoadInfo* dataLoadInfo)](#oh_udmfdataloadinfo_destroy) | - | 销毁数据加载信息[OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md)指针指向的实例对象。 |
 | [char** OH_UdmfDataLoadInfo_GetTypes(OH_UdmfDataLoadInfo* dataLoadInfo, unsigned int* count)](#oh_udmfdataloadinfo_gettypes) | - | 从数据加载信息[OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md)中获取数据类型列表。 |
@@ -256,13 +257,18 @@ void OH_UdmfGetDataParams_SetAcceptableInfo(OH_UdmfGetDataParams* params, OH_Udm
 
 **起始版本：** 20
 
-
 **参数：**
 
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md)* params | 表示指向[OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md)实例的指针。 |
 | [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md)* acceptableInfo | 表示指向[OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md)实例的指针。 |
+
+**参考：**
+
+[OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md)
+
+[OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md)
 
 ### OH_UdmfDataLoadParams_Create()
 
@@ -2026,8 +2032,8 @@ int OH_Udmf_SetUnifiedData(Udmf_Intention intention, OH_UdmfData* unifiedData, c
 | -- | -- |
 | [Udmf_Intention](#udmf_intention) intention | 表示数据通路类型[Udmf_Intention](capi-udmf-h.md#udmf_intention)。 |
 | [OH_UdmfData](capi-udmf-oh-udmfdata.md)* unifiedData | 表示统一数据对象[OH_UdmfData](capi-udmf-oh-udmfdata.md)数据。 |
-| char* key | 表示成功将数据设置到数据库后对应数据的唯一标识符。 |
-| unsigned int keyLen | 表示唯一标识符参数的空间大小，内存大小不小于512字节。 |
+| char* key | 表示成功将数据设置到数据库后对应数据的唯一标识符，内存大小不小于[UDMF_KEY_BUFFER_LEN](#宏定义)。 |
+| unsigned int keyLen | 表示唯一标识符参数的空间大小。 |
 
 **返回：**
 
@@ -2348,8 +2354,8 @@ int OH_UdmfProperty_SetAuthPermission(OH_UdmfProperty* pThis, uint32_t authPolic
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md)* pThis | 表示指向[OH_UdmfProperty](capi-udmf-oh-udmfproperty.md)实例的指针。<br>说明：此授权策略仅在拖拽场景下生效，其他场景不生效。 |
-| uint32_t authPolicy | 表示拖拽场景下的URI授权策略，默认值READ+WRITE+PERSIST，只对单次数据生效，优先级较低。具体策略见[Udmf_AuthPermission](capi-uds-h.md#udmf_authpermission)。 |
+| [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md)* pThis | 表示指向[OH_UdmfProperty](capi-udmf-oh-udmfproperty.md)实例的指针。 |
+| uint32_t authPolicy | 表示拖拽场景下的URI授权策略（此授权策略仅在拖拽场景下生效，其他场景不生效），默认值READ+WRITE+PERSIST，只对单次数据生效，优先级较低。具体策略见[Udmf_AuthPermission](capi-uds-h.md#udmf_authpermission)。 |
 
 **返回：**
 
@@ -2369,11 +2375,19 @@ OH_UDMF_Summary *OH_UDMF_CreateSummary(void)
 
 **起始版本：** 26.0.1
 
+**资源释放：** [OH_UDMF_DestroySummary](#oh_udmf_destroysummary)
+
 **返回：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) | 如果操作成功，返回一个指向[OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md)实例的指针，调用者拥有该实例的所有权。 |
+| [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) \* | 如果操作成功，返回一个指向[OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md)实例的指针，否则返回nullptr。调用者拥有该实例的所有权。 |
+
+**参考：**
+
+[OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md)
+
+[OH_UDMF_DestroySummary](capi-udmf-h.md#oh_udmf_destroysummary)
 
 ### OH_UDMF_DestroySummary()
 
@@ -2393,6 +2407,12 @@ void OH_UDMF_DestroySummary(OH_UDMF_Summary *summary)
 | -- | -- |
 | [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) *summary | [入参]表示指向[OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md)实例的指针。 |
 
+**参考：**
+
+[OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md)
+
+[OH_UDMF_CreateSummary](capi-udmf-h.md#oh_udmf_createsummary)
+
 ### OH_UDMF_GetSummaryOverviewTypes()
 
 ```c
@@ -2411,13 +2431,21 @@ int OH_UDMF_GetSummaryOverviewTypes(const OH_UDMF_Summary *summary, const char *
 | -- | -- |
 | const [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md) *summary | [入参]表示指向数据摘要[OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md)实例的指针。该指针不能为NULL。 |
 | const char *const **types | [出参]表示数据类型的输出数组。每个元素都是非空的、以'\0'结尾的UTF-8字符串。 |
-| int64_t *count | [出参]表示输出数组中的数据类型的数量。summary为空时，count为0。 |
+| int64_t *count | [出参]表示输出数组中的数据类型的数量。当summary中的overview为空时，count为0。 |
 
 **返回：**
 
 | 类型 | 说明 |
 | -- | -- |
 | int | 返回执行的状态代码。<br>若返回UDMF_E_OK，表示执行成功。<br>若返回UDMF_E_INVALID_PARAM，表示传入了无效参数。具体请参阅错误码定义[Udmf_ErrCode](capi-udmf-err-code-h.md#udmf_errcode)。 |
+
+**参考：**
+
+[OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md)
+
+[OH_UDMF_GetSummaryOverviewSize](capi-udmf-h.md#oh_udmf_getsummaryoverviewsize)
+
+[Udmf_ErrCode](capi-udmf-err-code-h.md#udmf_errcode)
 
 ### OH_UDMF_GetSummaryOverviewSize()
 
@@ -2444,6 +2472,14 @@ int OH_UDMF_GetSummaryOverviewSize(const OH_UDMF_Summary *summary, const char *t
 | 类型 | 说明 |
 | -- | -- |
 | int | 返回执行的状态代码。<br>若返回UDMF_E_OK，表示执行成功。<br>若返回UDMF_E_INVALID_PARAM，表示传入了无效参数。<br>若返回UDMF_ERR，表示内部数据错误。可能的原因是服务故障或者内存不足等。具体请参阅错误码定义[Udmf_ErrCode](capi-udmf-err-code-h.md#udmf_errcode)。 |
+
+**参考：**
+
+[OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md)
+
+[OH_UDMF_GetSummaryOverviewTypes](capi-udmf-h.md#oh_udmf_getsummaryoverviewtypes)
+
+[Udmf_ErrCode](capi-udmf-err-code-h.md#udmf_errcode)
 
 ### OH_UDMF_GetSummaryFilenameExtensions()
 

@@ -5,7 +5,7 @@
 <!--Designer: @htt1997-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=03549490c8da5aa8e7aea81503480383b2dce6d7 translatedAt=2026-09-04T03:16:03.953Z pushedAt=2026-09-09T09:11:03.703Z -->
+<!-- md-trans-meta sourceCommit=2de5eccf9b13feccad49fe242e824465d76a2e12 translatedAt=2026-12-15T12:48:16.792Z pushedAt=2026-12-16T07:52:36.504Z nl=1 -->
 
 > **NOTE**
 >
@@ -19,11 +19,17 @@
 
 **Error Message**
 
-Inner error.
+- For devices running versions earlier than <!--RP1-->OpenHarmony 7.1<!--RP1End-->, the error message is:
+
+  Inner error.
+
+- For devices running <!--RP1-->OpenHarmony 7.1<!--RP1End--> and later versions, the error message is:
+
+  Inner error. Possible causes: 1. The number of bind args is incorrect; 2. Invalid args: table is empty or row is empty; 3. No transaction in session for rollback; 4. Failed to rename backup file; 5. Other inner errors.
 
 **Error description**
 
-This error code is reported if an internal error is thrown.
+Internal error. For devices running <!--RP1-->OpenHarmony 7.1<!--RP1End--> and later versions, the error message carries the specific error cause for easy location of the root cause.
 
 **Possible Causes**
 
@@ -35,6 +41,7 @@ This error code is reported if an internal error is thrown.
 6. The root key fails to be generated. HUKS fails to generate the root key, so the key for the encrypted database cannot be further generated. Therefore, calling APIs such as [getRdbStore](arkts-apis-data-relationalStore-f.md#relationalstoregetrdbstore) to open an encrypted database fails.
 7. No data is found during remote query. If the data to be queried does not exist in the peer database, calling the [remoteQuery](arkts-apis-data-relationalStore-RdbStore.md#remotequery) API to perform a remote query and then calling APIs such as [goToFirstRow](arkts-apis-data-relationalStore-ResultSet.md#gotofirstrow) to retrieve data after obtaining the result set will fail.
 8. The data management service fails to start. When the data management service fails to start, a distributed table cannot be set. Therefore, calling APIs such as [setDistributedTables](arkts-apis-data-relationalStore-RdbStore.md#setdistributedtables) to set a distributed table fails.
+9. The number of SQL bind parameters does not match the number of placeholders. Calling APIs such as [execute](arkts-apis-data-relationalStore-RdbStore.md#execute12), [executeSync](arkts-apis-data-relationalStore-RdbStore.md#executesync12), [executeSql](arkts-apis-data-relationalStore-RdbStore.md#executesql), or [querySql](arkts-apis-data-relationalStore-RdbStore.md#querysql) to execute SQL will fail.
 
 **Solution**
 
@@ -61,7 +68,11 @@ This error code is reported if an internal error is thrown.
    - No: Ensure that the data to be queried exists before performing the remote query.
 8. Confirm whether the key log `Get distributed data manager failed` can be found near the time point when the issue occurred.
    - Yes: The data management service failed to start. The business needs to retry setting the distributed table.
-   - No: Provide the hilog system log and contact technical support personnel for locating the issue.
+   - No: Proceed to the next step.
+9. Troubleshoot the service code to check whether the number of placeholders in the SQL statement is consistent with the number of bind parameters passed in.
+   - Yes: Proceed to next step.
+   - No: Adjust the number of placeholders to match the number of bind parameters, then execute the SQL.
+10. Provide the HiLog system log and contact technical support for troubleshooting.
 
 ## 14800001 Invalid Parameter
 
@@ -183,7 +194,7 @@ The column index is out of range.
 
 **Possible Causes**
 
-1. When [getColumnIndex](arkts-apis-data-relationalStore-ResultSet.md#getcolumnindex) is called with a column name that does not exist in the table, and its return value is then used as the input parameter of data retrieval APIs such as [getLong](arkts-apis-data-relationalStore-ResultSet.md#getlong) or [getString](arkts-apis-data-relationalStore-ResultSet.md#getstring), the interface execution fails.
+1. When [getColumnIndex](arkts-apis-data-relationalStore-ResultSet.md#getcolumnindex) is called with a column name that does not exist in the table, and its return value is then used as the input parameter of data retrieval APIs such as [getLong](arkts-apis-data-relationalStore-ResultSet.md#getlong) or [getString](arkts-apis-data-relationalStore-ResultSet.md#getstring), the API execution fails.
 2. When the column index parameter passed in exceeds the valid range [0, number of table fields - 1], calling APIs such as [getColumnType](arkts-apis-data-relationalStore-ResultSet.md#getcolumntype18), [getColumnTypeSync](arkts-apis-data-relationalStore-ResultSet.md#getcolumntypesync18), [getLong](arkts-apis-data-relationalStore-ResultSet.md#getlong), and [getString](arkts-apis-data-relationalStore-ResultSet.md#getstring) to retrieve data fails.
 
 **Solution**
@@ -217,11 +228,17 @@ Open the RDB store or obtain the result set.
 
 **Error Message**
 
-The database does not respond.
+- For devices running versions earlier than <!--RP1-->OpenHarmony 7.1<!--RP1End-->, the error message is:
+
+  The database does not respond.
+
+- For devices running<!--RP1-->OpenHarmony 7.1<!--RP1End--> and later versions, the error message is:
+
+  The database does not respond. database busy, dbName: {dbName}.
 
 **Description**
 
-This error code is reported if the RDB store does not respond.
+The database does not respond. For devices running<!--RP1-->OpenHarmony 7.1<!--RP1End--> and later versions, the error message carries the name of the faulty database (excluding the absolute path) for easy location of the unresponsive database.
 
 **Possible Causes**
 
@@ -576,20 +593,46 @@ Divide the query operation into multiple small queries, which process part of th
 
 **Error Message**
 
-SQLite: Abort due to constraint violation.
+- For devices running versions earlier than <!--RP1-->OpenHarmony 7.1<!--RP1End-->, the error message is:
+
+  SQLite: Abort due to constraint violation.
+
+- For devices running<!--RP1-->OpenHarmony 7.1<!--RP1End--> and later versions, the error message is:
+
+  SQLite: Abort due to constraint violation. UNIQUE constraint failed: {tableName}.{columnName} database: {dbName} table: {tableName}.
 
 **Description**
 
-This error code is reported if the database operation violates the constraint rule and is aborted.
+SQLite: Abort due to constraint violation. For devices running<!--RP1-->OpenHarmony 7.1<!--RP1End--> and later versions, the error message carries the constraint conflict details (table name and column name) and the database name for easy location of the specific position where the conflict occurs.
 
 **Possible Causes**
 
-1. The data write operation violates the constraints on the database integrity.
-2. See SQLITE_CONSTRAINT.
+When data is written or updated by calling APIs such as [insert](arkts-apis-data-relationalStore-RdbStore.md#insert), [update](arkts-apis-data-relationalStore-RdbStore.md#update), [batchInsert](arkts-apis-data-relationalStore-RdbStore.md#batchinsert), or [executeSql](arkts-apis-data-relationalStore-RdbStore.md#executesql), the data violates the integrity constraint of the database. Common scenarios include:
+
+1. **NOT NULL** constraint conflict: a NULL value is inserted into or updated to a column declared as NOT NULL.
+2. **UNIQUE** constraint conflict: a value that duplicates existing data is inserted into or updated to a column declared as UNIQUE.
+3. **PRIMARY KEY** constraint conflict: a value that duplicates existing data is inserted into a primary key column. For an auto-increment primary key column using `INTEGER PRIMARY KEY AUTOINCREMENT`, this conflict is also triggered if an existing value is explicitly specified for insertion.
+4. **CHECK** constraint conflict: the inserted or updated value does not satisfy the CHECK condition defined on the column. For example, if `CHECK(age > 0)` is defined on a column, this error is reported when a negative `age` is inserted.
+5. **FOREIGN KEY** constraint conflict: the inserted or updated data references a foreign key value that does not exist in the parent table, or a foreign key reference exists in the child table when data in the parent table is deleted or updated.
+6.  See the related error scenarios of **SQLITE_CONSTRAINT**.
 
 **Solution**
 
-Check whether the data to be inserted or updated violates the constraints.
+1. Confirm whether there is a log print containing `constraint failed` around the time of the problem. This log usually indicates the specific constraint type and the involved table name and column name.
+   - Yes: go to the corresponding step based on the constraint type indicated in the log.
+   - No: go to step 2.
+2. Troubleshoot the NOT NULL constraint conflict: check the data passed to [insert](arkts-apis-data-relationalStore-RdbStore.md#insert) or [update](arkts-apis-data-relationalStore-RdbStore.md#update) in the business code, and confirm whether the column declared as NOT NULL is omitted or assigned NULL.
+   - Yes: ensure that the NOT NULL column has a valid non-NULL value, then execute the write.
+   - No: Proceed to the next step.
+3. Troubleshoot unique constraint and primary key constraint conflicts: check whether the value of the UNIQUE column or primary key column in the data to be written duplicates the existing data in the table. For an auto-increment primary key column of `INTEGER PRIMARY KEY AUTOINCREMENT`, confirm whether an existing value is explicitly specified.
+   - Yes: use a different value, or delete the conflicting existing data first and then write. For an auto-increment primary key column, it is recommended not to explicitly specify the primary key value during insertion, and let the database assign it automatically.
+   - No: Proceed to the next step.
+4. Troubleshoot check constraint conflicts: check whether the value to be written satisfies the CHECK condition expression in the table definition.
+   - Yes: adjust the value to one that satisfies the CHECK condition.
+   - No: Proceed to the next step.
+5. Troubleshoot foreign key constraint conflicts: confirm that the inserted foreign key value exists in the parent table; when deleting or updating data in the parent table, confirm whether any child table data still references the row.
+   - Yes: first insert the corresponding data into the parent table, or first handle the referencing data in the child table (delete or update the child table reference), and then operate on the parent table.
+   - No: check whether a constraint conflict exists in the trigger in the SQL statement, and adjust the trigger logic or data.
 
 ## 14800033 SQLite: Data Types Mismatch
 
@@ -618,7 +661,7 @@ SQLite: Library used incorrectly.
 
 **Description**
 
-This error code is reported if the SQLite interface is used incorrectly.
+This error code is reported if the SQLite API is used incorrectly.
 
 **Possible Causes**
 
@@ -651,6 +694,62 @@ The data type of the specified column does not match the type of the data obtain
 **Solution**
 
 Ensure the data type of the specified column matches the type required by the corresponding API.
+
+<!--Del-->
+## 14800042 Database Does Not Exist
+
+**Error Message**
+
+The database does not exist. Possible causes: 1. The database is deleted; 2. The database is not created.
+
+**Description**
+
+The database does not exist. Possible causes: 1. The database has been deleted; 2. The database is not created.
+
+**Possible Causes**
+
+1. The database has been deleted, and the [retainDeviceData()](js-apis-data-relationalStore-sys.md#retaindevicedata24) API fails when called.
+2. The database is not created, and the [retainDeviceData()](js-apis-data-relationalStore-sys.md#retaindevicedata24) API fails when called.
+
+**Solution**
+
+1. Check whether the database has been deleted.
+   - Yes: Recreate the database, and then perform the related operation.
+   - No: Proceed to the next step.
+2. Check whether the database has been created.
+   - Yes: Provide the HiLog system log and contact technical support personnel for locating the issue.
+   - No: Create the database first, and then perform the related operation.
+<!--DelEnd-->
+
+<!--Del-->
+## 14800043 The Database Does Not Support This Scenario
+
+**Error Message**
+
+The database does not support this scenario. Possible causes: 1. The database type is not supported; 2. The table type is not supported; 3. This is a read-only database.
+
+**Description**
+
+The database does not support this scenario. Possible causes: 1. The database type is not supported; 2. The table type is not supported; 3. This is a read-only database.
+
+**Possible Causes**
+
+1. The database type is not supported. Calling APIs such as [retainDeviceData()](js-apis-data-relationalStore-sys.md#retaindevicedata24), [updateDistributedInfo()](js-apis-data-relationalStore-sys.md#updatedistributedinfo24), or [cleanDeviceDirtyData()](js-apis-data-relationalStore-sys.md#cleandevicedirtydata) will fail.
+2. The table type is not supported (for example, no distributed table is set up). Calling the preceding APIs will fail.
+3. The database is a read-only database. Calling the preceding APIs will fail.
+
+**Solution**
+
+1. Confirm whether the database type supports the current operation.
+   - Yes: Proceed to next step.
+   - No: Replace it with a database type that supports the current operation.
+2. Confirm whether the table type supports the current operation, for example, whether it has been set as a distributed table through [setDistributedTables()](arkts-apis-data-relationalStore-RdbStore.md#setdistributedtables).
+   - Yes: Proceed to next step.
+   - No: Set the table type as required by the API, and then perform the related operation.
+3. Confirm whether the database is opened in read-only mode.
+   - Yes: Open the database in read/write mode or replace the database, then perform the related operation.
+   - No: Provide the hilog system log and contact technical support personnel for locating the issue.
+<!--DelEnd-->
 
 ## 14800047 WAL File Size Exceeds the Default Limit
 

@@ -4,7 +4,7 @@
 <!--Owner: @hobbycao-->
 <!--Designer: @gsxiaowen-->
 <!--Tester: @zhaodengqi-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=0b84378c28775bf03ed39066af758f795e10d166 translatedAt=2026-09-03T11:55:33.625Z pushedAt=2026-09-05T10:47:30.723Z -->
 
 Indicates the interface object of the parameters required for initiating a mission migration by bundle name. For details about mission migration, see [continueMission API](js-apis-distributedMissionManager-sys.md#distributedmissionmanagercontinuemission).

@@ -4,8 +4,8 @@
 <!--Owner: @zgene94-->
 <!--Designer: @w00373942-->
 <!--Tester: @dong-dongzhen-->
-<!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=f78ab21ce47ccf91f4a9260cbc609297b8e86f9f translatedAt=2026-11-03T07:13:41.907Z pushedAt=2026-11-03T07:13:41.907Z -->
+<!--Adviser: @hu-zhiqiang1-->
+<!-- md-trans-meta sourceCommit=a6d408810bff36c93c0f8322dfb125060e0b8f99 translatedAt=2026-11-30T10:46:51.814Z nl=2 -->
 
 ## Overview
 
@@ -51,21 +51,29 @@ Before you get started, make necessary preparations by following instructions in
 
 | Name| Description|
 | -------- | -------- |
-| OH_Usb_Init(void) | Initializes the UsbDdk.|
-| OH_Usb_Release(void) | Releases the UsbDdk.|
-| OH_Usb_GetDeviceDescriptor(uint64_t deviceId, struct UsbDeviceDescriptor *desc) | Obtains the device descriptor of a USB device.|
-| OH_Usb_GetConfigDescriptor(uint64_t deviceId, uint8_t configIndex, struct UsbDdkConfigDescriptor **const config) | Obtains a USB configuration descriptor. To avoid memory leakage, use **OH_Usb_FreeConfigDescriptor()** to release a descriptor after use.|
-| OH_Usb_FreeConfigDescriptor(const struct UsbDdkConfigDescriptor *const config) | Releases a configuration descriptor. To avoid memory leakage, release a descriptor in time after use.|
-| OH_Usb_ClaimInterface(uint64_t deviceId, uint8_t interfaceIndex, uint64_t *interfaceHandle) | Declares a USB interface.|
-| OH_Usb_SelectInterfaceSetting(uint64_t interfaceHandle, uint8_t settingIndex) | Activates the alternate setting of a USB interface.|
-| OH_Usb_GetCurrentInterfaceSetting(uint64_t interfaceHandle, uint8_t \*settingIndex) | Obtains the alternate setting of a USB interface.|
-| OH_Usb_SendControlReadRequest(uint64_t interfaceHandle, const struct UsbControlRequestSetup \*setup, uint32_t timeout, uint8_t \*data, uint32_t \*dataLen) | Sends a control read transfer request. This API returns the result synchronously.|
-| OH_Usb_SendControlWriteRequest(uint64_t interfaceHandle, const struct UsbControlRequestSetup \*setup, uint32_t timeout, const uint8_t \*data, uint32_t dataLen) | Sends a control write transfer request. This API returns the result synchronously.|
-| OH_Usb_ReleaseInterface(uint64_t interfaceHandle) | Releases a USB interface.|
-| OH_Usb_SendPipeRequest(const struct UsbRequestPipe *pipe, UsbDeviceMemMap *devMmap) | Sends a pipe request. This API returns the result synchronously. It applies to interrupt transfer and bulk transfer.|
-| OH_Usb_CreateDeviceMemMap(uint64_t deviceId, size_t size, UsbDeviceMemMap **devMmap) | Creates a buffer. To avoid resource leakage, use **OH_Usb_DestroyDeviceMemMap()** to destroy a buffer after use.|
-| OH_Usb_DestroyDeviceMemMap(UsbDeviceMemMap *devMmap) | Destroys a buffer. To avoid resource leakage, destroy a buffer in time after use.|
-| OH_Usb_GetDevices(struct Usb_DeviceArray *devices) | Obtains the USB device ID list. Ensure that the input pointer is valid and the number of devices does not exceed 128. To prevent resource leakage, release the member memory after usage. Besides, make sure that the obtained USB device ID has been filtered by **vid** in the driver configuration information.|
+| int32_t OH_Usb_Init(void) | Initializes the UsbDdk.|
+| void OH_Usb_Release(void) | Releases the UsbDdk.|
+| int32_t OH_Usb_ReleaseResource(void) | Releases the USB DDK. This method is used to correctly release resources when the USB DDK is no longer used. It can only be called after **OH_Usb_Init()** is called to complete initialization. This method returns an integer value, which can be used to determine the execution result.|
+| int32_t OH_Usb_GetDeviceDescriptor(uint64_t deviceId, struct UsbDeviceDescriptor *desc) | Obtains the device descriptor of a USB device.|
+| int32_t OH_Usb_GetConfigDescriptor(uint64_t deviceId, uint8_t configIndex, struct UsbDdkConfigDescriptor **const config) | Obtains a USB configuration descriptor. To avoid memory leakage, use **OH_Usb_FreeConfigDescriptor()** to release a descriptor after use.|
+| void OH_Usb_FreeConfigDescriptor(struct UsbDdkConfigDescriptor *const config) | Releases a configuration descriptor. To avoid memory leakage, release a descriptor in time after use.|
+| int32_t OH_Usb_ClaimInterface(uint64_t deviceId, uint8_t interfaceIndex, uint64_t *interfaceHandle) | Declares a USB interface.|
+| int32_t OH_Usb_SelectInterfaceSetting(uint64_t interfaceHandle, uint8_t settingIndex) | Activates the alternate setting of a USB interface.|
+| int32_t OH_Usb_GetCurrentInterfaceSetting(uint64_t interfaceHandle, uint8_t \*settingIndex) | Obtains the alternate setting of a USB interface.|
+| int32_t OH_Usb_SendControlReadRequest(uint64_t interfaceHandle, const struct UsbControlRequestSetup \*setup, uint32_t timeout, uint8_t \*data, uint32_t \*dataLen) | Sends a control read transfer request. This API returns the result synchronously.|
+| int32_t OH_Usb_SendControlWriteRequest(uint64_t interfaceHandle, const struct UsbControlRequestSetup \*setup, uint32_t timeout, const uint8_t \*data, uint32_t dataLen) | Sends a control write transfer request. This API returns the result synchronously.|
+| int32_t OH_Usb_ReleaseInterface(uint64_t interfaceHandle) | Releases a USB interface.|
+| int32_t OH_Usb_SendPipeRequest(const struct UsbRequestPipe *pipe, UsbDeviceMemMap *devMmap) | Sends a pipe request. This API returns the result synchronously. It applies to interrupt transfer and bulk transfer.|
+| int32_t OH_Usb_SendPipeRequestWithAshmem(const struct UsbRequestPipe *pipe, DDK_Ashmem *ashmem) | Sends a pipe request based on the shared memory. This API returns the result synchronously. It applies to interrupt transfer and bulk transfer.|
+| int32_t OH_Usb_CreateDeviceMemMap(uint64_t deviceId, size_t size, UsbDeviceMemMap **devMmap) | Creates a buffer. To avoid resource leakage, use **OH_Usb_DestroyDeviceMemMap()** to destroy a buffer after use.|
+| void OH_Usb_DestroyDeviceMemMap(UsbDeviceMemMap *devMmap) | Destroys a buffer. To avoid resource leakage, destroy a buffer in time after use.|
+| int32_t OH_Usb_GetDevices(struct Usb_DeviceArray *devices) | Obtains the USB device ID list. Ensure that the input pointer is valid and the number of devices does not exceed 128. To prevent resource leakage, release the member memory after usage. Besides, make sure that the obtained USB device ID has been filtered by **vid** in the driver configuration information.|
+| int32_t OH_Usb_ControlTransfer(uint64_t deviceID, const struct UsbControlRequestSetup *setupPacket, uint8_t *data, uint32_t timeout) | Performs USB control transfer. This API returns the result synchronously.|
+| int32_t OH_Usb_GetNonRootHubs(struct Usb_NonRootHubArray *nonRootHub) | Queries and returns the non-root hub list. Ensure that the input pointer is valid. It is recommended that the number of non-root hub IDs do not exceed 128 to prevent excessive memory usage. After using the struct, release the memory of its members; otherwise, resource leaks may occur.|
+| UsbDdkErrCode OH_Usb_CreateDeviceMemBuffer(uint64_t deviceId, uint32_t size, uint8_t \*\*buffer) | Creates a device memory buffer. To prevent resource leaks, call **OH_Usb_DestroyDeviceMemBuffer()** to destroy the buffer after use. |
+| UsbDdkErrCode OH_Usb_DestroyDeviceMemBuffer(uint8_t \*\*buffer) | Destroys a device memory buffer. To prevent resource leaks, destroy the buffer promptly after use. |
+| UsbDdkErrCode OH_Usb_WritePipe(const struct UsbRequestPipe \*pipe, uint8_t \*buffer, uint32_t bufferSize, uint32_t offset, uint32_t writeLength, uint32_t \*transferredLength) | Sends a pipe write request. This synchronous API supports interrupt transfer and bulk transfer. |
+| UsbDdkErrCode OH_Usb_ReadPipe(const struct UsbRequestPipe \*pipe, uint8_t \*buffer, uint32_t bufferSize, uint32_t offset, uint32_t readLength, uint32_t \*transferredLength) | Sends a pipe read request. This synchronous API supports interrupt transfer and bulk transfer. |
 
 For details about the APIs, see [UsbDdk](../../reference/apis-driverdevelopment-kit/capi-usbddk.md).
 
@@ -215,7 +223,73 @@ libusb_ndk.z.so
     ret = OH_Usb_SendPipeRequest(&pipe, devMmap);
     ```
 
-6. Release resources.
+6. (Optional) Create a device memory buffer and send pipe requests using offsets.
+
+    In addition to using **OH_Usb_SendPipeRequest** for pipe transfer, you can create a device memory buffer using **OH_Usb_CreateDeviceMemBuffer**, then transfer data through the pipe using **OH_Usb_WritePipe** and **OH_Usb_ReadPipe**. The **offset** parameter specifies the starting position of data in the buffer for read and write operations. This approach is suitable for scenarios requiring efficient bulk data transfer, such as graphics tablets.
+
+    Call **OH_Usb_CreateDeviceMemBuffer** in **usb_ddk_api.h** to create a device memory buffer. This API allocates a buffer based on the device ID and the specified size. Use this buffer for subsequent data transfers with **OH_Usb_WritePipe** and **OH_Usb_ReadPipe**, specifying the starting position of data in the buffer through **offset**.
+
+    <!-- @[driver_usb_step8](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DriverDevelopmentKit/UsbDriverDemo/entry/src/main/cpp/hello.cpp) -->  
+    
+    ``` C++
+    // Call OH_Usb_CreateDeviceMemBuffer to create a device memory buffer.
+    UsbDdkErrCode ret = OH_Usb_CreateDeviceMemBuffer(g_devHandle, bufferSize, &g_devMemBuffer);
+    ```
+
+7. (Optional) Write data to the OUT endpoint of the USB device.
+
+    Call **OH_Usb_WritePipe** in **usb_ddk_api.h** to write data to the specified endpoint of the device. This synchronous API supports interrupt transfer and bulk transfer. Use **UsbRequestPipe** to specify the interface handle, endpoint address, and timeout. The **buffer** parameter is the buffer created using **OH_Usb_CreateDeviceMemBuffer**, **offset** specifies the starting position of data in the buffer, and **writeLength** specifies the length of data to write.
+
+    <!-- @[driver_usb_step9](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DriverDevelopmentKit/UsbDriverDemo/entry/src/main/cpp/hello.cpp) -->  
+    
+    ``` C++
+    // Call OH_Usb_WritePipe to write data to the OUT endpoint.
+    struct UsbRequestPipe pipe;
+    pipe.interfaceHandle = g_interfaceHandle;
+    pipe.endpoint = g_dataEpOut;
+    pipe.timeout = PIPE_TIMEOUT_MS;
+    uint32_t transferredLength = 0;
+    errCode = OH_Usb_WritePipe(&pipe, writeBuffer, bufferSize, 0, sizeof(writeData), &transferredLength);
+    ```
+
+8. (Optional) Read data from the USB device.
+
+    Call **OH_Usb_ReadPipe** in **usb_ddk_api.h** to read data from the specified endpoint of the device. This synchronous API supports interrupt transfer and bulk transfer. As with **OH_Usb_WritePipe**, use **UsbRequestPipe** to specify the pipe parameters. The **buffer** parameter is the device memory buffer, **offset** specifies the starting position for writing data into the buffer, and **readLength** specifies the expected length of data to read. After the read operation, obtain the actual length of transferred data from the **transferredLength** output parameter.
+
+    <!-- @[driver_usb_step10](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DriverDevelopmentKit/UsbDriverDemo/entry/src/main/cpp/hello.cpp) -->  
+    
+    ``` C++
+    struct UsbRequestPipe pipe;
+    pipe.interfaceHandle = g_interfaceHandle;
+    pipe.endpoint = g_dataEp;
+    pipe.timeout = 4; // Interrupt transfer timeout interval, which must be the same as the bInterval value of the handwriting tablet.
+    // Call OH_Usb_ReadPipe to read data from the graphics tablet.
+    uint32_t transferredLength = 0;
+    ret = OH_Usb_ReadPipe(&pipe, g_devMemBuffer, bufferSize, 0, bufferSize, &transferredLength);
+    ```
+
+9. Destroy the device memory buffer.
+
+    After using the device memory buffer, call **OH_Usb_DestroyDeviceMemBuffer** in **usb_ddk_api.h** to destroy it promptly and prevent resource leaks.
+
+    <!-- @[driver_usb_step11](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DriverDevelopmentKit/UsbDriverDemo/entry/src/main/cpp/hello.cpp) -->  
+    
+    ``` C++
+    // Destroy the device memory buffer.
+    UsbDdkErrCode ret = OH_Usb_DestroyDeviceMemBuffer(&g_devMemBuffer);
+    if (ret != USB_DDK_SUCCESS) {
+        OH_LOG_ERROR(LOG_APP, "OH_Usb_DestroyDeviceMemBuffer failed, ret=%{public}d", ret);
+    }
+    // Release the USB interface.
+    int32_t releaseRet = OH_Usb_ReleaseInterface(g_interfaceHandle);
+    if (releaseRet != 0) {
+        OH_LOG_ERROR(LOG_APP, "ReleaseInterface failed %{public}d", releaseRet);
+    }
+    // Release the UsbDdk.
+    OH_Usb_Release();
+    ```
+
+10. Release resources.
 
     After all requests are processed and before the application exits, call **OH_Usb_DestroyDeviceMemMap** of **usb_ddk_api.h** to destroy the buffer, call **OH_Usb_ReleaseInterface** to release the USB interface, and call **OH_Usb_Release** to release the UsbDdk.
 
@@ -233,7 +307,7 @@ libusb_ndk.z.so
     OH_Usb_Release();
     ```
 
-7. (Optional) Obtain the USB device list.
+11. (Optional) Obtain the USB device list.
 
     After the driver is started, call **OH_Usb_GetDevices** to obtain the device ID that matches the VID in the driver configuration for subsequent application development. (VID is the ID of the device vendor and is configured in the driver application to indicate the applicable devices. The queried device IDs need to be filtered by VID.)
 

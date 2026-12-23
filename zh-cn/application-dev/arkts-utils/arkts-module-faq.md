@@ -1,8 +1,16 @@
+---
+kits: ["ArkTS Kit / 方舟编程语言"]
+description: "汇总ArkTS模块化加载的常见问题解答：涵盖循环依赖导致的Object is not initialized报错、入口模块cannot find module报错、动态import路径错误的cannot find record报错等问题的原因分析与解决方法。"
+keywords: [模块化FAQ, 循环依赖, Object is not initialized, cannot find module, Entry Point, cannot find record, 动态import, 模块加载链路, normalized]
+doctype: faq
+status: active
+---
+
 # 模块化常见问题
 <!--Kit: ArkTS-->
 <!--Subsystem: ArkCompiler-->
-<!--Owner: @yao_dashuai-->
-<!--Designer: @yao_dashuai-->
+<!--Owner: @shilei123-->
+<!--Designer: @shilei123; @li-jiangfeng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
 
@@ -104,7 +112,7 @@ ModuleImportStack:
 
 1. 使用clean删除DevEco Studio缓存，重新构建。
 
-2. 确认crash文件中的versionCode与hap包中module.json的versionCode是否一致。
+2. 确认crash文件中的versionCode与HAP包中module.json的versionCode是否一致。
 
    若不一致，则为应用版本号降级导致更新失败，应用需要更新版本号。
 
@@ -134,7 +142,7 @@ ModuleImportStack:
 
 1. 该文件使用了动态import加载模块，但未在build-profile.json5的"buildOption"中进行[相关配置](./arkts-dynamic-import.md#动态import变量表达式)。
 
-2. 文件路径配置错误，导致无法在hap包中找到对应文件。
+2. 文件路径配置错误，导致无法在HAP包中找到对应文件。
 
 **解决措施**
 

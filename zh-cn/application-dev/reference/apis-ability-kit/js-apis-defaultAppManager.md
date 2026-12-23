@@ -35,6 +35,9 @@ import { defaultAppManager } from '@kit.AbilityKit';
 | EXCEL    | "Excel Viewer" | 默认EXCEL文档查看器。                    |
 | PPT      | "PPT Viewer" | 默认PPT文档查看器。                      |
 | EMAIL<sup>12+</sup>    | "Email" | 默认邮件。                      |
+| TEXT   | "Text Viewer" | 默认文本查看器。<br>**起始版本：** 26.1.0 <br>**模型约束**：此接口仅可在Stage模型下使用。                 |
+| ARCHIVE    | "Archive Viewer" | 默认压缩文件查看器。<br>**起始版本：** 26.1.0 <br>**模型约束**：此接口仅可在Stage模型下使用。                       |
+
 
 ## defaultAppManager.isDefaultApplication
 
@@ -62,7 +65,7 @@ isDefaultApplication(type: string): Promise\<boolean>
 
 | 错误码ID | 错误信息                                                    |
 | -------- | ---------------------------------------------------------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 801 | Capability not supported. |
 
 **示例：**
@@ -100,7 +103,7 @@ isDefaultApplication(type: string, callback: AsyncCallback\<boolean>): void
 
 | 错误码ID | 错误信息                                                    |
 | -------- | ---------------------------------------------------------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 801 | Capability not supported. |
 
 **示例：**
@@ -144,7 +147,7 @@ isDefaultApplicationSync(type: string): boolean
 
 | 错误码ID | 错误信息                                                    |
 | -------- | ---------------------------------------------------------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 801 | Capability not supported. |
 
 **示例：**

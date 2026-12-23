@@ -1,3 +1,11 @@
+---
+kits: ["ArkWeb Kit"]
+description: "Introduces the ArkWeb same-layer rendering architecture. It describes how to build same-layer components through embed/object tags and NodeController, handle lifecycle and input events, and apply them to scenarios such as maps and input boxes."
+keywords: [same-layer rendering, embed tag, object tag, enableNativeEmbedMode, registerNativeEmbedRule, onNativeEmbedLifecycleChange, NodeController, BuilderNode, arkwebnativestyle]
+doctype: guide
+status: active
+---
+
 # Using Same-Layer Rendering
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
@@ -5,7 +13,7 @@
 <!--Designer: @dzichou-->
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=37a41c7e4764d3e7f831e1f47fc28c3acf56e6c1 translatedAt=2026-11-03T03:12:23.924Z pushedAt=2026-11-03T03:25:09.570Z nl=1 -->
+<!-- md-trans-meta sourceCommit=0e25b28c87c9b8c7dcccc058748b237b4087e9a0 translatedAt=2026-11-27T08:30:26.964Z pushedAt=2026-11-27T09:22:19.730Z nl=1 -->
 
 In the system, applications can use the **Web** component to load web pages. If the capability or performance of non-system UI components is inferior to that of system components, you can use the ArkUI component to render these components (same-layer components).
 
@@ -605,6 +613,7 @@ Code on the application side:
           Stack() {
             ForEach(this.componentIdArr, (componentId: string) => {
               NodeContainer(this.nodeControllerMap.get(componentId))
+                // The same-layer component container should match the width, height, and position of the same-layer tag.
                 .position(this.positionMap.get(componentId))
                 .width(this.widthMap.get(componentId))
                 .height(this.heightMap.get(componentId))
@@ -1396,7 +1405,7 @@ struct Page{
 
 ## Aligning the Same-layer Rendered Texture Map
 
-The private attribute** arkwebnativestyle** for ArkWeb same-layer rendering scenarios only takes effect on the **</embed>** and **</object>** tags after same-layer rendering is enabled. Since API version 23, two configurations are added: **object-fit: stretch** (the default value, where the texture is stretched and aligned according to the **bounds** size of the same-layer tag) and **object-fit: none** (where the texture is not stretched and aligned with the top-left corner). These configurations are used to control the texture alignment mode of a single same-layer tag for flexible display effects. They can solve the texture stretching issue that occurs in scenarios where the width and height of the same-layer tag change dynamically.
+The private attribute** arkwebnativestyle** for ArkWeb same-layer rendering scenarios only takes effect on the **&lt;embed&gt;** and **&lt;object&gt;** tags after same-layer rendering is enabled. Since API version 23, two configurations are added: **object-fit: stretch** (the default value, where the texture is stretched and aligned according to the **bounds** size of the same-layer tag) and **object-fit: none** (where the texture is not stretched and aligned with the top-left corner). These configurations are used to control the texture alignment mode of a single same-layer tag for flexible display effects. They can solve the texture stretching issue that occurs in scenarios where the width and height of the same-layer tag change dynamically.
 
 The values of the attribute are listed in the following table.
 
@@ -1623,22 +1632,36 @@ The values of the attribute are listed in the following table.
 - The width and height of the custom component do not match those of the same-layer rendered tag.
 
   The width and height of the custom same-layer rendered component must be the same as those of the same-layer tag. The following is an example:
-  ```ts
-    @Component
-    struct TextInputComponent {
-      @Prop params: Params
-      @State bkColor: Color = Color.White
-
-      build() {
-        Column() {
-          TextInput({text: '', placeholder: 'please input your word...'})
-            .fontColor(Color.Black)
-        }
-        // The width and height of the outermost custom container component must be the same as those of the same-layer tag.
-        .width(this.params.width)
-        .height(this.params.height)
+  <!-- @[text_input_component](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/UseSameLayerRender/entry/src/main/ets/pages/RenderTxtBoxSameLayer_two.ets) -->
+  
+  ``` TypeScript
+  @Component
+  struct TextInputComponent {
+    @Prop params: Params;
+    @State bkColor: Color = Color.White;
+  
+    build() {
+      Column() {
+        TextInput({text: '', placeholder: 'please input your word...'})
+          .placeholderColor(Color.Gray)
+          .id(this.params?.elementId)
+          .placeholderFont({size: 13, weight: 400})
+          .caretColor(Color.Gray)
+          .fontSize(14)
+          .fontColor(Color.Black)
       }
+      // The width and height of the outermost container component in a custom component should be the width and height of the same-layer tag.
+      .width(this.params.width)
+      .height(this.params.height)
     }
+  }
+  
+  // @Builder contains the specific component content of the dynamic component.
+  @Builder
+  function textInputBuilder(params:Params) {
+    TextInputComponent({params: params})
+      .backgroundColor(Color.White)
+  }
   ```
 
 ### How do I pass events captured by a same-layer rendering component through to the web frontend?
@@ -1649,8 +1672,11 @@ For gesture events of the same-layer rendered tag, you can set the gesture event
 - The same-layer rendering [enableNativeEmbedMode](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#enablenativeembedmode11) is not enabled.
 
   Explicitly enable same-layer rendering.
-  ```ts
-  Web({ src: $rawfile("text.html"), controller: this.controller })
+  <!-- @[enable_native_embedmode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/UseSameLayerRender/entry/src/main/ets/pages/RenderTxtBoxSameLayer_two.ets) -->
+  
+  ``` TypeScript
+  Web({src: $rawfile('test2.html'), controller: this.browserTabController})
+  // ...
     // Enable same-layer rendering.
     .enableNativeEmbedMode(true)
   ```
@@ -1661,7 +1687,9 @@ For gesture events of the same-layer rendered tag, you can set the gesture event
 
 ### What should I do if the cursor and text box of the ArkUI component (such as TextInput) that involves UI interaction are misplaced?
 You need to use a **Stack** to wrap the same-layer component container and **BuilderNode**. Then you need to bind **NodeContainer** to the position of the same-layer tag. The following is an example:
-```ts
+<!-- @[same_layer_and_same_tag_bundle](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/UseSameLayerRender/entry/src/main/ets/pages/RenderTxtBoxSameLayer_two.ets) -->
+
+``` TypeScript
 ForEach(this.componentIdArr, (componentId: string) => {
   NodeContainer(this.nodeControllerMap.get(componentId))
     // The same-layer component container should be bound to the width, height, and position of the same-layer tag.

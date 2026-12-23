@@ -8,7 +8,7 @@
 
 ## 概述
 
-OH_UsbManager是OpenHarmony提供的USB设备管理C接口模块，支持开发者在C/C++层完成USB Host侧的设备枚举、权限管理、设备连接和底层通信等操作。该接口与ArkTS层的@ohos.usbManager接口功能对应，适用于需要使用C/C++进行原生USB设备管理的开发场景。
+OH_UsbManager是OpenHarmony提供的USB设备管理C接口模块，从API版本26开始支持，支持开发者在C/C++层完成USB Host侧的设备枚举、权限管理、设备连接和底层通信等操作。该接口与ArkTS层的@ohos.usbManager接口功能对应，适用于需要使用C/C++进行原生USB设备管理的开发场景。
 
 **系统能力**：SystemCapability.USB.USBManager
 
@@ -16,9 +16,9 @@ OH_UsbManager是OpenHarmony提供的USB设备管理C接口模块，支持开发�
 
 OH_UsbManager C API主要提供以下能力：
 
-- **设备枚举**：获取当前连接到主设备的所有USB设备列表，包括设备名称、厂商信息、产品ID、配置描述符等详细信息。
+- **设备枚举**：获取当前连接到主机的所有USB设备列表，包括设备名称、厂商信息、产品ID、配置描述符等详细信息。
 - **权限管理**：检查和请求应用对USB设备的访问权限，确保设备操作的安全性。
-- **设备连接**：建立与USB设备的通信管道（UsbPipe），获取用于底层通信的文件描述符。
+- **设备连接**：建立与USB设备的设备管道（UsbPipe），获取用于底层通信的文件描述符。
 - **资源管理**：提供设备数组和设备管道的释放接口，防止内存泄漏和资源泄漏。
 
 ### 基本概念
@@ -57,7 +57,7 @@ USB服务系统包含USB API、USB Service、USB HAL三层架构。
 - **USB Service层**：实现HAL层数据的接收、解析、分发以及对设备的管理。
 - **USB HAL层**：提供用户态可直接调用的驱动能力接口。
 
-在Host模式下，当前设备作为主设备负责数据传输及端口管理，连接的USB设备为被管理的从设备。应用程序通过OH_UsbManager C接口枚举设备、获取权限、建立UsbPipe通信通道，并通过文件描述符进行底层I/O操作。
+在Host模式下，当前设备作为主机负责数据传输及端口管理，连接的USB设备为被管理的从设备。应用程序通过OH_UsbManager C接口枚举设备、获取权限、建立UsbPipe通信通道，并通过文件描述符进行底层I/O操作。
 
 ## 开发前准备
 
@@ -118,7 +118,7 @@ HDC（HarmonyOS Device Connector）是为开发人员提供的用于调试的命
 | void OH_UsbManager_FreeUsbDeviceList(OH_UsbManager_UsbDevice \*devices, uint32_t deviceCount) | 释放由OH_UsbManager_GetUsbDeviceList返回的设备数组。调用后指针失效，传入null或count为0时为安全空操作。 |
 | OH_UsbManager_ErrorCode OH_UsbManager_HasPermission(const char \*deviceName, bool \*result) | 检查应用是否有权限访问指定设备。设备名称格式为`<总线号>-<设备地址>`。 |
 | OH_UsbManager_ErrorCode OH_UsbManager_RequestPermission(const char \*deviceName, OH_UsbManager_PermissionCallback callback, void \*userContext) | 异步请求访问指定USB设备的权限。可能触发系统弹窗请求用户授权，函数立即返回，结果通过回调返回。 |
-| OH_UsbManager_ErrorCode OH_UsbManager_ConnectDevice(const OH_UsbManager_UsbDevice \*device, OH_UsbManager_UsbPipe \*pipe) | 连接USB设备并打开通信管道。仅需device中的busNum和devAddress字段，其他字段被忽略。返回的管道必须通过OH_UsbManager_ClosePipe关闭。 |
+| OH_UsbManager_ErrorCode OH_UsbManager_ConnectDevice(const OH_UsbManager_UsbDevice \*device, OH_UsbManager_UsbPipe \*pipe) | 连接USB设备并打开设备管道。仅需device中的busNum和devAddress字段，其他字段被忽略。返回的管道必须通过OH_UsbManager_ClosePipe关闭。 |
 | OH_UsbManager_ErrorCode OH_UsbManager_GetFileDescriptor(const OH_UsbManager_UsbPipe \*pipe, int32_t \*fd) | 获取已打开USB设备管道的文件描述符。该fd可用于基于ioctl的底层USB传输。 |
 | OH_UsbManager_ErrorCode OH_UsbManager_ClosePipe(const OH_UsbManager_UsbPipe \*pipe) | 关闭USB设备管道并释放底层资源。管道必须由OH_UsbManager_ConnectDevice获取。 |
 
@@ -244,7 +244,7 @@ if (code != OH_USBMANAGER_SUCCESS) {
 
 ### 连接
 
-权限获取后，调用`OH_UsbManager_ConnectDevice`连接目标USB设备，打开通信管道。连接时仅需`OH_UsbManager_UsbDevice`结构体中的`busNum`和`devAddress`字段，其他字段将被忽略。返回的`OH_UsbManager_UsbPipe`包含设备的总线号和设备地址，用于后续所有设备操作。
+权限获取后，调用`OH_UsbManager_ConnectDevice`连接目标USB设备，打开设备管道。连接时仅需`OH_UsbManager_UsbDevice`结构体中的`busNum`和`devAddress`字段，其他字段将被忽略。返回的`OH_UsbManager_UsbPipe`包含设备的总线号和设备地址，用于后续所有设备操作。
 
 连接成功后，可调用`OH_UsbManager_GetFileDescriptor`获取设备管道的文件描述符（fd），该fd可用于基于ioctl的底层USB传输操作。
 

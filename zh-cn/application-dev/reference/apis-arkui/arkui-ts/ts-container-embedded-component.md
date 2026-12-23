@@ -12,13 +12,13 @@ EmbeddedComponent用于支持在当前页面嵌入本应用内或满足跨应用
 
 > **说明：**
 >
->- 该组件从API version 12开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
+> - 该组件从API version 12开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 >
->- 本模块接口仅可在Stage模型下使用。
+> - 本模块接口仅可在Stage模型下使用。
 >
->- API版本26.0.0之前，EmbeddedComponent组件获焦时，其拉起的EmbeddedUIExtensionAbility进程内焦点直接下发到第一个可获焦子节点。从API版本26.0.0开始，
-> 如果外部走焦到EmbeddedUIExtensionAbility，焦点正常下发到第一个可获焦子节点。
-> 如果由于层级页面切换导致焦点转移到EmbeddedUIExtensionAbility，则采用与UIAbility一致的规则。EmbeddedUIExtensionAbility和UIAbility在拉起一个层级页面且该页面未设置[defaultFocus](ts-universal-attributes-focus.md#defaultfocus9)、未[主动请求焦点](../../../ui/arkts-common-events-focus-event.md#主动获焦失焦)时，焦点均停留在根容器，不下发到子节点。
+> - API版本26.0.0之前，EmbeddedComponent组件获焦时，其拉起的EmbeddedUIExtensionAbility进程内焦点直接下发到第一个可获焦子节点。从API版本26.0.0开始，如果外部走焦到EmbeddedUIExtensionAbility，焦点正常下发到第一个可获焦子节点。如果由于层级页面切换导致焦点转移到EmbeddedUIExtensionAbility，则采用与UIAbility一致的规则。EmbeddedUIExtensionAbility和UIAbility在拉起一个层级页面且该页面未设置[defaultFocus](ts-universal-attributes-focus.md#defaultfocus9)、未[主动请求焦点](../../../ui/arkts-common-events-focus-event.md#主动获焦失焦)时，焦点均停留在根容器，不下发到子节点。
+>
+> - EmbeddedComponent不支持在EmbeddedUIExtensionAbility中嵌套拉起使用。
 
 ## 使用约束
 
@@ -190,14 +190,13 @@ DPI跟随策略，用于设置DPI，使其能够跟随宿主或EmbeddedUIExtensi
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
-
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 | 名称                            | 值 | 说明                               |
 | ------------------------------- | -- | ---------------------------------- |
-| FOLLOW_HOST_DPI                 | 0  | 表示DPI跟随宿主。                  |
-| FOLLOW_UI_EXTENSION_ABILITY_DPI | 1  | 表示DPI跟随EmbeddedUIExtensionAbility。 |
+| FOLLOW_HOST_DPI                 | 0  | 表示DPI跟随宿主。<br/>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。 |
+| FOLLOW_UI_EXTENSION_ABILITY_DPI | 1  | 表示DPI跟随EmbeddedUIExtensionAbility。<br/>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。 |
+| FOLLOW_HOST_DPI_ALL | 2 | 表示EmbeddedUIExtensionAbility的UI和子窗DPI均跟随宿主。<br/>**起始版本：** 26.1.0<br/>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 
 ## EmbeddedWindowModeFollowStrategy
 

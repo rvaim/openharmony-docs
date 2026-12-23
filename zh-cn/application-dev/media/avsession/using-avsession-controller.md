@@ -1,3 +1,11 @@
+---
+kits: ["AVSession Kit / 音视频播控服务"]
+description: "从API版本23开始介绍应用作为媒体会话控制方接入AVSession的开发流程，涵盖获取媒体会话描述符、创建控制器、监听媒体信息变化及下发播控命令等步骤。"
+keywords: [媒体会话控制方, AVSessionController, 媒体会话描述符, 播放控制, 元数据获取, 播放状态监听, MANAGE_MEDIA_RESOURCES_FOR_PUBLIC]
+doctype: guide
+status: active
+---
+
 # 媒体会话控制方
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
@@ -35,7 +43,7 @@
 
 1. 应用申请受限开放权限[ohos.permission.MANAGE_MEDIA_RESOURCES_FOR_PUBLIC](../../security/AccessToken/restricted-permissions.md#ohospermissionmanage_media_resources_for_public)。当前仅少量符合特殊场景的应用可在通过审批后，使用受限权限，其申请方式请参考：[申请使用受限权限](../../security/AccessToken/declare-permissions-in-acl.md)。
 
-2. 监听媒体会话的创建、销毁以及当前最新播放的媒体会话变更，并创建媒体会话对应的AVSessionController，从而对系统中的音视频应用进行统一的播放控制。
+2. 监听媒体会话的创建、销毁以及置顶会话变更，并创建媒体会话对应的AVSessionController，从而对系统中的音视频应用进行统一的播放控制。
 
    <!-- @[getAVSessionDescriptorsInfo](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVSession/LocalAVSession/AVSessionController/entry/src/main/ets/feature/MediaController.ets) --> 
    
@@ -249,7 +257,7 @@
 
 7. 媒体会话退出时，媒体会话控制方应及时取消监听，并释放资源。
 
-   <!-- @[listenAVSessionDestroy](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVSession/LocalAVSession/AVSessionController/entry/src/main/ets/feature/MediaController.ets) --> 
+   <!-- @[listenAVSessionDestroy](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVSession/LocalAVSession/AVSessionController/entry/src/main/ets/feature/MediaController.ets) -->   
    
    ``` TypeScript
    async listenAVSessionDestroy(): Promise<void> {
@@ -270,8 +278,16 @@
    
    stopControl() {
      Log.info(TAG, 'stopControl');
+     this.currentController?.off('sessionDestroy');
      avSession.offSessionCreate();
      avSession.offTopSessionChange();
+     avSession.offSessionDestroy();
      Log.info(TAG, 'stopControl done');
    }
    ```
+
+## 相关主题推荐
+
+- [本地媒体会话概述](local-avsession-overview.md)
+- [媒体会话提供方(ArkTS)](using-avsession-developer.md)
+- [AVSession Kit指南配套示例代码](avsession-kit-samples.md)

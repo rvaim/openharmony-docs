@@ -1,3 +1,11 @@
+---
+kits: ["Ability Kit / 程序框架服务"]
+description: "指导开发者通过ArkTS API创建子进程以隔离耗时任务，对比三种子进程创建方式的接口选型与能力差异，并提供完整开发示例。"
+keywords: [ArkTS子进程, childProcessManager, startChildProcess, startArkChildProcess, startNativeChildProcess, ChildProcess, 进程隔离, 多任务处理]
+doctype: guide
+status: active
+---
+
 # 子进程开发指导（ArkTS）
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
@@ -270,7 +278,7 @@
     extern "C" {
     /**
      * 子进程的入口函数，实现子进程的业务逻辑
-     * 函数名称可以自定义，在主进程调用OH_Ability_StartNativeChildProcess方法时指定，此示例中为Main
+     * 函数名称可以自定义，在主进程调用childProcessManager.startNativeChildProcess时通过entryPoint参数指定，此示例中为Main
      * 函数返回后子进程退出
      */
     void Main(NativeChildProcess_Args args)

@@ -54,6 +54,7 @@ Text(content?: string \| Resource, value?: TextOptions)
 | halfLeading<sup>12+</sup> | 设置文本是否垂直居中。与[textVerticalAlign](#textverticalalign20)同时配置时，halfLeading不生效。 |
 | textAlign | 设置文本段落在水平方向的对齐方式。当[textOverflow](#textoverflow)设置为TextOverflow.MARQUEE且文本可滚动时，textAlign属性不生效。 |
 | textContentAlign<sup>21+</sup> | 设置文本内容区在组件内的垂直对齐方式。 |
+| textDirection<sup>23+</sup> | 指定文本排版方向。 |
 | textVerticalAlign<sup>20+</sup> | 设置文本段落在垂直方向的对齐方式。 |
 
 **字体样式**
@@ -83,11 +84,13 @@ Text(content?: string \| Resource, value?: TextOptions)
 
 | 属性 | 说明 |
 |------|------|
+| compressLeadingPunctuation<sup>23+</sup> | 设置是否开启行首标点符号压缩。 |
 | ellipsisMode<sup>11+</sup> | 设置省略位置。 |
 | lineBreakStrategy<sup>12+</sup> | 设置折行规则。 |
 | marqueeOptions<sup>18+</sup> | 设置文本跑马灯模式的配置项。 |
 | textOverflow | 设置文本超长时的显示方式。 |
 | wordBreak<sup>11+</sup> | 设置断行规则。 |
+| orphanCharOptimization | 设置文本排版时是否开启孤字优化。<br/>**起始版本：** 26.0.0 |
 | punctuationOverflow | 设置是否启用行尾标点符号悬挂。<br/>**起始版本：** 26.0.0 |
 
 **行与段落**
@@ -95,6 +98,8 @@ Text(content?: string \| Resource, value?: TextOptions)
 | 属性 | 说明 |
 |------|------|
 | enableAutoSpacing<sup>20+</sup> | 设置是否开启中文与西文的自动间距。 |
+| fallbackLineSpacing<sup>23+</sup> | 针对多行文字叠加，支持行高基于文字实际高度自适应。 |
+| includeFontPadding<sup>23+</sup> | 设置是否在首行和尾行增加间距以避免文字截断。 |
 | lineHeight | 设置文本的行高。 |
 | lineHeightMultiple<sup>22+</sup> | 设置文本的行高倍数。 |
 | lineSpacing<sup>12+</sup> | 设置文本的行间距。 |
@@ -125,6 +130,7 @@ Text(content?: string \| Resource, value?: TextOptions)
 | copyOption<sup>9+</sup> | 设置组件是否支持文本可复制粘贴。 |
 | draggable<sup>9+</sup> | 设置选中文本拖拽效果。 |
 | selectedBackgroundColor<sup>14+</sup> | 设置文本选中高亮颜色。 |
+| selectedDragPreviewStyle<sup>23+</sup> | 设置文本拖拽时的背板样式。 |
 | selection<sup>11+</sup> | 设置选中区域。 |
 | textSelectable<sup>12+</sup> | 设置是否支持文本可选择、可获焦。 |
 
@@ -375,7 +381,7 @@ editMenuOptions(editMenu: EditMenuOptions)
 
 | 参数名 | 类型                                          | 必填 | 说明                                          |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------- |
-| editMenu  | [EditMenuOptions](ts-text-common.md#editmenuoptions) | 是   | 扩展菜单选项，用于自定义文本选择菜单的扩展项。可设置扩展项的文本内容、图标、回调方法等配置，允许开发者添加自定义菜单项。 |
+| editMenu  | [EditMenuOptions](ts-text-common.md#editmenuoptions12) | 是   | 扩展菜单选项，用于自定义文本选择菜单的扩展项。可设置扩展项的文本内容、图标、回调方法等配置，允许开发者添加自定义菜单项。 |
 
 ### ellipsisMode<sup>11+</sup>
 
@@ -386,6 +392,8 @@ ellipsisMode(value: EllipsisMode)
 ellipsisMode属性需要与overflow设置为TextOverflow.Ellipsis以及maxLines属性一起使用，单独设置ellipsisMode属性不生效。
 
 EllipsisMode.START和EllipsisMode.CENTER仅在单行文本超长时生效。
+
+**卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -491,7 +499,7 @@ enableSelectedDataDetector(enable: boolean \| undefined)
 
 设置是否对选中文本进行实体识别。该接口需要设备底层具有文本识别能力，否则设置不会生效。未通过该接口设置时，默认对选中文本进行实体识别。
 
-启用后可识别选区中的邮件、电话、网址、日期、地址等，并在文本选择菜单中展示对应的AI菜单项。默认启用AI菜单功能。
+启用后可识别选区中的邮箱、电话号码、网址、日期、地址等，并在文本选择菜单中展示对应的AI菜单项。默认启用AI菜单功能。
 
 AI菜单功能启用时，在组件中选中文本后，文本选择菜单能够展示对应的AI菜单项，包括[TextMenuItemId](ts-text-common.md#textmenuitemid12)中的url（打开链接）、email（新建邮件）、phoneNumber（呼叫）、address（导航前往）、dateTime（新建日程）。
 
@@ -620,7 +628,7 @@ fontFeature(value: string)
 >
 > 当多个Text组件在[Row](ts-container-row.md)容器内布局且没有设置具体的布局分配信息时，Text会以Row的最大尺寸进行布局。如果需要子组件主轴累加的尺寸不超过Row容器主轴的尺寸，可以设置[layoutWeight](ts-universal-attributes-size.md#layoutweight)或者是以[Flex](ts-universal-attributes-flex-layout.md)布局来约束子组件的主轴尺寸。
 >
-> 系统默认字体支持的liga连字：Th fb ff fb ffb ffh ffi ffk ffl fh fi fk fl rf rt rv rx ry。该连字特性常导致Span、属性字符串的效果不符合预期，关闭liga连字特性可以规避此问题。
+> 系统默认字体支持的liga连字：Th fb ff ffb ffh ffi ffk ffl fh fi fk fl rf rt rv rx ry。该连字特性常导致Span、属性字符串的效果不符合预期，关闭liga连字特性可以规避此问题。
 >
 > 文字特性效果与使用的字体文件密切相关。例如，标点挤压功能（对应"ss08"特性）需要字体文件中字符支持"ss08"特性，否则无法压缩，在当前系统默认字体中右侧标点符号及感叹号、顿号、问号均不生效。
 
@@ -782,25 +790,7 @@ heightAdaptivePolicy(value: TextHeightAdaptivePolicy)
 
 规则如下：
 
-```mermaid
-graph TD
-  A[文本自适应布局] --> B{模式选择}
-  B -->|MAX_LINES_FIRST| C[优先用maxLines调整高度]
-  C --> D{布局是否超过约束?}
-  D -->|是| E[在minFontSize~maxFontSize范围内缩小字体以显示更多文本]
-  D -->|否| F[保持当前布局]
-  B -->|MIN_FONT_SIZE_FIRST| G[优先用minFontSize调整高度]
-  G --> H{能否一行显示?}
-  H -->|是| I[在minFontSize~maxFontSize范围内增大字体至最大]
-  H -->|否| J[按minFontSize显示]
-  B -->|LAYOUT_CONSTRAINT_FIRST| K[优先用布局约束调整高度]
-  K --> L{布局是否超过约束?}
-  L -->|是| M[缩小字体以满足约束]
-  M --> N{缩小到minFontSize后仍超约束?}
-  N -->|是| O[删除超过布局约束的行]
-  N -->|否| F
-  L -->|否| F
-```
+![](figures/heightAdaptivePolicy-flowchart.png)
 
 - MAX_LINES_FIRST模式：优先使用[maxLines](#maxlines)属性来调整文本高度。如果使用maxLines属性的布局大小超过了布局约束，则尝试在[minFontSize](#minfontsize)和[maxFontSize](#maxfontsize)的范围内缩小字体以显示更多文本。
 
@@ -1201,7 +1191,7 @@ includeFontPadding(include: Optional\<boolean>)
 
 设置是否在首行和尾行增加间距以避免文字截断。不通过该接口设置，默认不增加间距。
 
-从API版本26.1.0开始，该接口与[fallbackLineSpacing](#fallbacklinespacing23)支持通过module.json5中配置[metadata](../../../../application-dev/quick-start/module-structure.md#metadata对象内部结构)字段统一开启，两个能力同时生效，不支持单独开启。配置后，[Text](ts-basic-components-text.md)、[TextArea](ts-basic-components-textarea.md)、[TextInput](ts-basic-components-textinput.md)、[RichEditor](ts-basic-components-richeditor.md)、[Search](ts-basic-components-search.md)等文本类组件在未显式设置对应属性时默认按true处理；组件显式设置的值优先于metadata开关；未配置metadata的应用行为不变。配置如下：
+从API版本26.1.0开始，该接口与[fallbackLineSpacing](#fallbacklinespacing23)支持通过module.json5中配置[metadata](../../../../application-dev/quick-start/module-structure.md#metadata对象内部结构)字段统一开启，两个能力同时生效，不支持单独开启。当应用完成配置且系统语言为小语种时，[Text](ts-basic-components-text.md)、[TextArea](ts-basic-components-textarea.md)、[TextInput](ts-basic-components-textinput.md)、[RichEditor](ts-basic-components-richeditor.md)、[Search](ts-basic-components-search.md)等文本类组件在未显式设置对应属性时默认按true处理；组件显式设置的值优先于metadata开关；未配置metadata的应用行为不变。配置如下：
 ```json
 "metadata": [
   {
@@ -1229,7 +1219,7 @@ fallbackLineSpacing(enabled: Optional\<boolean>)
 
 针对多行文字叠加，支持行高基于文字实际高度自适应。此接口仅当行高小于文字实际高度时生效。不通过该接口设置，默认行高不基于文字实际高度自适应。
 
-从API版本26.1.0开始，该接口与[includeFontPadding](#includefontpadding23)支持通过module.json5中配置[metadata](../../../../application-dev/quick-start/module-structure.md#metadata对象内部结构)字段统一开启，两个能力同时生效，不支持单独开启。配置后，[Text](ts-basic-components-text.md)、[TextArea](ts-basic-components-textarea.md)、[TextInput](ts-basic-components-textinput.md)、[RichEditor](ts-basic-components-richeditor.md)、[Search](ts-basic-components-search.md)等文本类组件在未显式设置对应属性时默认按true处理；组件显式设置的值优先于metadata开关；未配置metadata的应用行为不变。配置如下：
+从API版本26.1.0开始，该接口与[includeFontPadding](#includefontpadding23)支持通过module.json5中配置[metadata](../../../../application-dev/quick-start/module-structure.md#metadata对象内部结构)字段统一开启，两个能力同时生效，不支持单独开启。当应用完成配置且系统语言为小语种时，[Text](ts-basic-components-text.md)、[TextArea](ts-basic-components-textarea.md)、[TextInput](ts-basic-components-textinput.md)、[RichEditor](ts-basic-components-richeditor.md)、[Search](ts-basic-components-search.md)等文本类组件在未显式设置对应属性时默认按true处理；组件显式设置的值优先于metadata开关；未配置metadata的应用行为不变。配置如下：
 ```json
 "metadata": [
   {
@@ -1418,6 +1408,8 @@ shaderStyle(shader: ShaderStyle)
 
 可以显示为径向渐变[RadialGradientStyle](ts-text-common.md#radialgradientstyle20)或线性渐变[LinearGradientStyle](ts-text-common.md#lineargradientstyle20)或纯色[ColorShaderStyle](ts-text-common.md#colorshaderstyle20)的效果，shaderStyle的优先级高于[fontColor](#fontcolor)和AI识别，纯色建议使用[fontColor](#fontcolor)。
 
+**卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
+
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -1493,7 +1485,7 @@ strokeWidth(width: Optional\<LengthMetrics>)
 
 | 参数名 | 类型                                                         | 必填 | 说明             |
 | ------ | ------------------------------------------------------------ | ---- | ---------------- |
-| width  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)> | 是   | 文本描边的宽度。默认值为0，无描边效果。如果LengthMetrics的unit值是PERCENT，当前设置不生效，按默认值处理。<br>若设置值小于0，显示实心字；若大于0，显示空心字。 |
+| width  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)> | 是   | 文本描边的宽度。如果LengthMetrics的unit值是PERCENT，当前设置不生效，按默认值处理。<br>若设置值小于0，显示实心字；若大于0，显示空心字。 |
 
 ### textAlign
 
@@ -1748,6 +1740,8 @@ wordBreak(value: WordBreak)
 
 WordBreak.BREAK_ALL与{overflow:&nbsp;TextOverflow.Ellipsis}、maxLines组合使用，可实现英文单词按字母截断，超出部分以省略号显示。
 
+**卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
+
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -1873,7 +1867,7 @@ onWillCopy(callback: Callback\<string, boolean>)
 
 | 参数名 | 类型   | 必填 | 说明             |
 | ------ | ------ | ---- | ---------------- |
-| callback  | Callback\<string, boolean> | 是   | string为将要被复制的文本内容；boolean表示当前文本是否允许被复制，true：允许文本被复制；false：不允许文本被复制。 |
+| callback  | Callback\<string, boolean> | 是   | 复制操作前的回调。回调参数类型为string时，表示将要被复制的文本内容。回调返回值为boolean时，表示当前文本是否允许被复制，返回true：允许文本被复制；返回false：不允许文本被复制。 |
 
 ### onTextSelectionChange<sup>11+</sup>
 
@@ -2931,7 +2925,7 @@ struct TextExample10 {
 
 ### 示例11（实现键盘框选文本）
 
-从API version 12开始，该示例通过[textSelectable](#textselectable12)属性实现了设置TextSelectMode.SELECTABLE_FOCUSABLE时能够触发键盘框选文本功能。
+从API version 12开始，该示例通过[textSelectable()](#textselectable12)属性实现了设置TextSelectableMode.SELECTABLE_FOCUSABLE时能够触发键盘框选文本功能。
 
 ```ts
 // xxx.ets
@@ -3957,33 +3951,47 @@ struct TailIndentsExample {
 
 ![tailIndents](figures/tailIndents.png)
 
-### 示例33（设置文本选择的AI菜单）
+### 示例33（设置文本描边）
 
-该示例通过[enableSelectedDataDetector](#enableselecteddatadetector22)，配置文本选择AI菜单功能。
+该示例通过[strokeWidth](#strokewidth)、[strokeColor](#strokecolor)和[strokeJoinStyle](#strokejoinstyle)属性为Text设置文本描边样式，分别展示描边宽度、描边颜色和描边拐角样式的效果，并演示了将描边宽度设为负值时显示实心字的效果。
 
-从API version 22开始，新增enableSelectedDataDetector。
+从API版本26.1.0开始，新增[strokeColor](#strokecolor)、[strokeWidth](#strokewidth)和[strokeJoinStyle](#strokejoinstyle)属性。
 
 ```ts
+// xxx.ets
+import { LengthMetrics } from '@kit.ArkUI';
+
 @Entry
 @Component
-struct DataDetectorDemo {
-  exampleText: string = '示例网址：www.example.com';
-
+struct TextStrokeExample {
   build() {
     Column() {
-      Row(){
-        Text(this.exampleText)
-          .copyOption(CopyOptions.LocalDevice)
-          .enableSelectedDataDetector(true)
-          .border({ width: 1, color: Color.Black })
-          .padding(10)
-          .margin(10)
-      }
-    }.width('100%')
+      Text('Text without stroke')
+        .height(60)
+        .fontSize(30)
+      Text('Text with stroke')
+        .height(60)
+        .fontSize(30)
+        .strokeWidth(LengthMetrics.px(-3.0))
+        .strokeColor('rgb(39,135,217)')
+      Text('Text with stroke')
+        .height(60)
+        .fontSize(30)
+        .strokeWidth(LengthMetrics.px(3.0))
+        .strokeColor('rgb(39,135,217)')
+      Text('Text with ROUND_JOIN stroke')
+        .height(60)
+        .fontSize(30)
+        .strokeWidth(LengthMetrics.px(3.0))
+        .strokeJoinStyle(StrokeJoinStyle.ROUND_JOIN)
+        .strokeColor('rgb(39,135,217)')
+    }
+    .width('100%')
   }
 }
 ```
-<!--RP5--><!--RP5End-->
+
+![textStroke](figures/textStroke.png)
 
 ### 示例34（长按含表情符号文本绘制渐变高亮背景）
 
@@ -4058,11 +4066,14 @@ struct Utf16GlyphHighlightPage {
     if (!posAffinity) { this.resultInfo = 'getCharacterPositionAtCoordinate 返回 undefined'; return; }
     const index = posAffinity.position;
     const affinity = posAffinity.affinity;
-    let charStart: number, charEnd: number;
+    let charStart: number;
+    let charEnd: number;
     if (affinity === text.Affinity.UPSTREAM) {
-      charStart = Math.max(0, index - 1); charEnd = index;
+      charStart = Math.max(0, index - 1);
+      charEnd = index;
     } else {
-      charStart = index; charEnd = index + 1;
+      charStart = index;
+      charEnd = index + 1;
     }
     // 根据字符范围查询对应的字形范围与实际字符范围（UTF-16编码）
     const glyphRanges = layoutManager.getGlyphRangeForCharacterRange(
@@ -4090,8 +4101,10 @@ struct Utf16GlyphHighlightPage {
     ctx.clearRect(0, 0, 5000, 5000);
     for (const box of textBoxes) {
       const r = box.rect;
-      const l = uiContext.px2vp(r.left), t = uiContext.px2vp(r.top);
-      const w = uiContext.px2vp(r.right) - l, h = uiContext.px2vp(r.bottom) - t;
+      const l = uiContext.px2vp(r.left);
+      const t = uiContext.px2vp(r.top);
+      const w = uiContext.px2vp(r.right) - l;
+      const h = uiContext.px2vp(r.bottom) - t;
       if (w <= 0 || h <= 0) continue;
       const g = ctx.createLinearGradient(l, t, l + w, t + h);
       g.addColorStop(0, 'rgba(187, 153, 255, 0.66)');
@@ -4108,45 +4121,3 @@ struct Utf16GlyphHighlightPage {
 该效果图会因设备尺寸差异有显示区别，仅供参考。
 
 ![textUtf16GlyphHighlight](figures/textUtf16GlyphHighlight.gif)
-
-### 示例35（设置文本描边）
-
-该示例通过[strokeWidth](#strokewidth)、[strokeColor](#strokecolor)和[strokeJoinStyle](#strokejoinstyle)属性为Text设置文本描边样式，分别展示描边宽度、描边颜色和描边拐角样式的效果，并演示了将描边宽度设为负值时显示实心字的效果。
-
-从API版本26.1.0开始，新增[strokeColor](#strokecolor)、[strokeWidth](#strokewidth)和[strokeJoinStyle](#strokejoinstyle)属性。
-
-```ts
-// xxx.ets
-import { LengthMetrics } from '@kit.ArkUI';
-
-@Entry
-@Component
-struct TextStrokeExample {
-  build() {
-    Column() {
-      Text('Text without stroke')
-        .height(60)
-        .fontSize(30)
-      Text('Text with stroke')
-        .height(60)
-        .fontSize(30)
-        .strokeWidth(LengthMetrics.px(-3.0))
-        .strokeColor('rgb(39,135,217)')
-      Text('Text with stroke')
-        .height(60)
-        .fontSize(30)
-        .strokeWidth(LengthMetrics.px(3.0))
-        .strokeColor('rgb(39,135,217)')
-      Text('Text with ROUND_JOIN stroke')
-        .height(60)
-        .fontSize(30)
-        .strokeWidth(LengthMetrics.px(3.0))
-        .strokeJoinStyle(StrokeJoinStyle.ROUND_JOIN)
-        .strokeColor('rgb(39,135,217)')
-    }
-    .width('100%')
-  }
-}
-```
-
-![textStroke](figures/textStroke.png)

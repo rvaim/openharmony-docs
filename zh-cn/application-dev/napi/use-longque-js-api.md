@@ -1,8 +1,16 @@
+---
+kits: ["ArkTS Kit / 方舟编程语言"]
+description: "Longque-JS-API使用注意事项。"
+keywords: [Longque-JS-API, JSVM]
+doctype: guide
+status: active
+---
+
 # Longque-JS-API使用指导
 <!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @yuanxiaogou; @string_sz-->
-<!--Designer: @knightaoko-->
+<!--Owner: @lijin1039-->
+<!--Designer: @lijin1039-->
 <!--Tester: @test_lzz-->
 <!--Adviser: @k1ngqaquuu-->
 
@@ -206,7 +214,7 @@ static const char *STR_TASK = R"JS(
     return obj;
   }
 
-  // 使用Longque JSVM API之后的代码
+  // 使用Longque JS API之后的代码
   function opt(underlying) {
     var delegate = __Longque__.createDelegate(
       underlying,
@@ -247,7 +255,7 @@ static const char *STR_TASK = R"JS(
     const n = 10000;
     // 测试原js代码的运行时间
     doTest('base', base, underlying, n);
-    // 测试使用Longque JSVM API之后的运行时间
+    // 测试使用Longque JS API之后的运行时间
     doTest('opt', opt, underlying, n);
   }
 

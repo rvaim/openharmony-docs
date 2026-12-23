@@ -1,3 +1,11 @@
+---
+kits: ["ArkWeb Kit / 方舟Web"]
+description: "介绍ArkWeb的多进程架构，说明应用进程、渲染进程、GPU进程等各进程的职责划分，以及渲染进程模式设置、进程关闭与退出及无响应事件监听。"
+keywords: [ArkWeb, 多进程模型, 渲染进程, setRenderProcessMode, getRenderProcessMode, terminateRenderProcess, onRenderExited, onRenderProcessNotResponding, sharedRenderProcessToken]
+doctype: guide
+status: active
+---
+
 # ArkWeb进程
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
@@ -14,7 +22,7 @@ ArkWeb是多进程模型，分为应用进程、Web渲染进程、Web GPU进程�
 
 **图1** ArkWeb进程模型图
 
-![web-component-process](figures/arkweb_component_process.png)
+![web-component-process](figures/arkweb-component-process.png)
 
 - 应用进程中Web相关线程（应用唯一）
 
@@ -40,7 +48,7 @@ ArkWeb是多进程模型，分为应用进程、Web渲染进程、Web GPU进程�
 
   - 提供接口供应用选择多Web实例间是否共享渲染进程，满足不同场景对安全性、稳定性、内存占用的诉求。
 
-  - 默认策略：移动设备上共享渲染进程以节省内存，2in1设备上独立渲染进程提升安全与稳定性。
+  - 默认策略：手机上共享渲染进程以节省内存，平板和2in1设备上独立渲染进程提升安全与稳定性。
 
 - Web GPU进程（应用唯一）
 
@@ -48,7 +56,7 @@ ArkWeb是多进程模型，分为应用进程、Web渲染进程、Web GPU进程�
 
 1. 可通过[setRenderProcessMode](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#setrenderprocessmode12)设置渲染子进程的模式，从而控制渲染过程的单进程或多进程状态。
 
-   移动设备默认为单进程渲染，而2in1设备则默认采用多进程渲染。通过调用[getRenderProcessMode](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#getrenderprocessmode12)可查询当前的渲染子进程模式，其中枚举值0表示单进程模式，枚举值1对应多进程模式。若setRenderProcessMode接口传入的值不在[RenderProcessMode](../reference/apis-arkweb/arkts-apis-webview-e.md#renderprocessmode12)枚举值范围内，系统将自动采用多进程渲染模式作为默认设置。
+   手机默认为单进程渲染，而平板和2in1设备则通常采用多进程渲染。通过调用[getRenderProcessMode](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#getrenderprocessmode12)可查询当前的渲染子进程模式，其中枚举值0表示单进程模式，枚举值1对应多进程模式。若setRenderProcessMode接口传入的值不在[RenderProcessMode](../reference/apis-arkweb/arkts-apis-webview-e.md#renderprocessmode12)枚举值范围内，系统将自动采用多进程渲染模式作为默认设置。
 
     <!-- @[setRenderProcessMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ProcessWeb/entry/src/main/ets/pages/SetRenderProcessMode.ets) -->
     
@@ -73,7 +81,7 @@ ArkWeb是多进程模型，分为应用进程、Web渲染进程、Web GPU进程�
               try {
                 webview.WebviewController.setRenderProcessMode(webview.RenderProcessMode.MULTIPLE);
               } catch (error) {
-                console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as     BusinessError).message}`);
+                console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
               }
             })
           Web({ src: 'www.example.com', controller: this.controller })

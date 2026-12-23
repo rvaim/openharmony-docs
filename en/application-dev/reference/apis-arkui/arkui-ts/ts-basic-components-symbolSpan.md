@@ -5,7 +5,7 @@
 <!--Designer: @xiangyuan6-->
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=8aa8522c1582655206875d9c89c21656113a2dda translatedAt=2026-09-03T12:16:55.577Z pushedAt=2026-09-16T06:23:26.137Z -->
+<!-- md-trans-meta sourceCommit=3d97dd8073b1f6a3b92e8063e67f69e9f2d6cfbb translatedAt=2026-12-09T11:12:54.378Z pushedAt=2026-12-10T06:44:58.738Z nl=1 -->
 
 As a child of the **Text** component, the **SymbolSpan** component displays a preset icon symbol in a span. It supports setting attributes such as the color, size, font weight, rendering strategy, and effect strategy, and is suitable for scenarios where icon symbols need to be embedded in text, such as status indication and feature identification. **SymbolSpan** supports only system preset symbol resources and can inherit the attribute settings of the parent component **Text**.
 
@@ -33,7 +33,7 @@ SymbolSpan(value: Resource)
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
@@ -63,7 +63,7 @@ Sets the font color of the **SymbolSpan** component. If this API is not used, th
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                               | Mandatory| Description                                                        |
 | ------ | --------------------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -85,7 +85,7 @@ Sets the font size of the **SymbolSpan** component. For the string type, numeric
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                         |
 | ------ | ------------------------------------------------------------ | ---- | --------------------------------------------- |
@@ -109,7 +109,7 @@ The **sys.symbol.ohos_lungs** icon does not support font weight setting.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                              |
 | ------ | ------------------------------------------------------------ | ---- | -------------------------------------------------- |
@@ -158,7 +158,7 @@ Sets the rendering strategy of the **SymbolSpan** component. If this API is not 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -188,7 +188,7 @@ For the effects of different strategies, see [Example 1: Setting Rendering and A
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                      |
 | ------ | ------------------------------------------------------------ | ---- | ---------------------------------------------------------- |
@@ -204,7 +204,7 @@ Creates an attribute modifier.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                               | Mandatory| Description                                                        |
 | ------ | --------------------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -376,9 +376,7 @@ struct Index {
               .fontSize(96)
           }
         }
-        Column() {
-          Text('            ')
-        }
+        Blank().width(60)
         Column() {
           Text('font weight: 660')
           Text() {
@@ -389,9 +387,7 @@ struct Index {
           }
         }
       }
-      Row() {
-        Text('    ')
-      }
+      Blank().height(20)
       Row() {
         Text('After set system text weight: Bold')
       }
@@ -405,9 +401,7 @@ struct Index {
               .fontSize(96)
           }
         }
-        Column() {
-          Text('    ')
-        }
+        Blank().width(20)
         Column() {
           Text('device category: false')
           Text() {

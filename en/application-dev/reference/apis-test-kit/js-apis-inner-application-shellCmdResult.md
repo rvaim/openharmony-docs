@@ -6,7 +6,7 @@
 <!--Designer: @li-weifeng2024-->
 <!--Tester: @lixueqing513-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=f49b12145b93fb1a0a3564baf1cfde447ea3a867 translatedAt=2026-08-07T09:45:28.511Z pushedAt=2026-08-10T02:13:40.217Z -->
+<!-- md-trans-meta sourceCommit=e32f147b5c016fb857819dc595e6adf3ed512c42 translatedAt=2026-12-15T01:34:00.962Z pushedAt=2026-12-18T01:33:02.802Z nl=1 -->
 
 **ShellCmdResult** is a data object used to encapsulate the execution result of a shell command in the test framework. It contains two key attributes: **stdResult** (standard output content) and **exitCode** (exit code). This object provides a structured way for test scripts to access the command execution result.
 
@@ -16,7 +16,7 @@ This module is applicable to test scenarios where the execution result of a shel
 > 
 > The initial APIs of this module are supported since API version 8. Newly added APIs will be marked with a superscript to indicate their earliest API version.
 > 
-> The APIs of this module can be used only in <!--RP1-->[JsUnit](../../application-test/unittest-guidelines.md)<!--RP1End-->.
+> The APIs of this module can be used only in <!--RP1-->[unit test framework](https://developer.huawei.com/consumer/en/doc/doccenter-capabilities/unittest-guidelines)<!--RP1End-->.
 
 ## Modules to Import
 
@@ -29,7 +29,6 @@ import { abilityDelegatorRegistry } from '@kit.TestKit';
 Call [executeShellCommand](js-apis-inner-application-abilityDelegator.md#executeshellcommand) in **abilityDelegator** to obtain a **ShellCmdResult** instance. After the call is successful, a **ShellCmdResult** object is returned, containing the standard result (**stdResult**) and exit code (**exitCode**) of the shell command.
 
 **Example**
-
 ```ts
 import { abilityDelegatorRegistry } from '@kit.TestKit';
 import { BusinessError } from '@kit.BasicServicesKit';

@@ -6,7 +6,7 @@ doctype: guide
 status: active
 ---
 
-# AVScreenCapture录屏自定义场景
+# AVScreenCapture录屏自定义场景(C/C++)
 
 <!--Kit: Media Kit-->
 <!--Subsystem: Multimedia-->
@@ -23,7 +23,7 @@ AVScreenCapture支持应用完成场景化的自定义配置，具体配置可�
 
 从API version 20开始支持蜂窝通话设置。
 
-使用[OH_AVScreenCapture_StrategyForKeepCaptureDuringCall](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforkeepcaptureduringcall)设置蜂窝通话时是否保持录屏。
+使用[OH_AVScreenCapture_StrategyForKeepCaptureDuringCall()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforkeepcaptureduringcall)设置蜂窝通话时是否保持录屏。
 
 <!-- @[screenCapture_buffer_strategy_keepCaptureDuringCall](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -38,7 +38,7 @@ OH_AVScreenCapture_ReleaseCaptureStrategy(strategy);
 
 从API version 20开始支持设置B帧编码。
 
-使用[OH_AVScreenCapture_StrategyForBFramesEncoding](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforbframesencoding)设置是否使用B帧编码，用于减小录制文件的大小。
+使用[OH_AVScreenCapture_StrategyForBFramesEncoding()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforbframesencoding)设置是否使用B帧编码，用于减小录制文件的大小。
 
 <!-- @[screenCapture_buffer_strategy_BFramesEncoding](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -55,7 +55,7 @@ OH_AVScreenCapture_ReleaseCaptureStrategy(strategy);
 
 从API version 23开始，支持在Phone/Tablet设备上设置屏幕捕获Picker。
 
-使用[OH_AVScreenCapture_StrategyForPickerPopUp](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforpickerpopup)设置是否弹出屏幕捕获Picker。
+使用[OH_AVScreenCapture_StrategyForPickerPopUp()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforpickerpopup)设置是否弹出屏幕捕获Picker。
 
 <!-- @[screenCapture_buffer_strategy_pickerPopUp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -78,13 +78,56 @@ OH_AVScreenCapture_ReleaseCaptureStrategy(strategy);
 >
 > 从API版本26.0.1开始，当录屏模式设置为[OH_CaptureMode](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_capturemode).OH_CAPTURE_VIRTUAL_EXTENDED_SCREEN时，无论OH_AVScreenCapture_StrategyForPickerPopUp设置为任何值，都不会弹出Picker。
 
+### 设置HDR格式输出
+
+从API版本26.1.0开始，支持使用[OH_AVScreenCapture_StrategyForHDRCapture()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforhdrcapture)设置录屏是否以HDR格式输出图像。
+
+<!-- @[screenCapture_buffer_strategy_HDRCapture](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
+
+``` C++
+// enable值设为true，表示图像以HDR格式输出。enable值设为false，表示图像以SDR格式输出。默认为SDR格式输出。可根据实际需求选择合适取值。
+bool enable = true;
+OH_AVScreenCapture_CaptureStrategy* strategy = OH_AVScreenCapture_CreateCaptureStrategy();
+OH_AVScreenCapture_StrategyForHDRCapture(strategy, enable);
+OH_AVScreenCapture_SetCaptureStrategy(capture, strategy);
+OH_AVScreenCapture_ReleaseCaptureStrategy(strategy);
+```
+
+> **说明：**
+>
+> - 录屏存文件模式（[OH_DataType](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_datatype)取值为OH_CAPTURE_FILE）下开启HDR输出时，需设置[OH_VideoEncInfo](../../reference/apis-media-kit/capi-avscreencapture-oh-videoencinfo.md)的videoCodec为H265编码格式，否则会导致文件存储失败。
+>
+> - 开启HDR输出后，获取到的视频像素格式为RGBA1010102，可使用[OH_AVCapability_GetVideoSupportedPixelFormats](../../reference/apis-avcodec-kit/capi-native-avcapability-h.md#oh_avcapability_getvideosupportedpixelformats)查询设备是否支持该格式。
+
+在录屏取码流模式（[OH_DataType](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_datatype)配置为OH_ORIGINAL_STREAM）下开启HDR输出时，还需在视频编码器的format中配置HDR相关参数，包括视频色域（BT2020）、传递函数（HLG）、矩阵系数（BT2020_NCL）和编码档次（Main_10）。其中，Buffer模式与Surface模式的配置存在差异：Buffer模式下编码器输入像素格式需设置为RGBA1010102；Surface模式下像素格式由Surface决定，无需额外设置。
+
+<!-- @[screenCapture_buffer_strategy_HDRCaptureEncodeFormat](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
+
+``` C++
+// HDR输出时，编码参数需配置为BT2020色域、HLG传递函数、Main_10编码档次。
+// 视频色域，设置为BT2020。
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_COLOR_PRIMARIES, OH_ColorPrimary::COLOR_PRIMARY_BT2020);
+// 视频传递函数，设置为HLG。
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_TRANSFER_CHARACTERISTICS,
+    OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_HLG);
+// 视频矩阵系数，设置为BT2020_NCL。
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_MATRIX_COEFFICIENTS,
+    OH_MatrixCoefficient::MATRIX_COEFFICIENT_BT2020_NCL);
+// 编码档次，设置为Main_10。
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_PROFILE, OH_HEVCProfile::HEVC_PROFILE_MAIN_10);
+// Buffer模式下，编码器输入像素格式需设置为RGBA1010102，由编码器内部转换为10bit；Surface模式下，像素格式由Surface决定，无需设置。
+if (!isSurface) {
+    OH_AVFormat_SetIntValue(format, OH_MD_KEY_PIXEL_FORMAT, AV_PIXEL_FORMAT_RGBA1010102);
+}
+```
+
 ## 设置旋转适配
 
 从API version 20开始支持设置旋转适配。
 
-使用[OH_AVScreenCapture_StrategyForCanvasFollowRotation](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforcanvasfollowrotation)，可设置录屏时是否自动跟随屏幕旋转。
+使用[OH_AVScreenCapture_StrategyForCanvasFollowRotation()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforcanvasfollowrotation)，可设置录屏时是否自动跟随屏幕旋转。
 
-调用此接口完成设置后，无需再调用[OH_AVScreenCapture_ResizeCanvas](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_resizecanvas)手动修改分辨率。
+调用此接口完成设置后，无需再调用[OH_AVScreenCapture_ResizeCanvas()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_resizecanvas)手动修改分辨率。
 
 <!-- @[screenCapture_buffer_strategy_canvasFollowRotation](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -98,7 +141,7 @@ OH_AVScreenCapture_ReleaseCaptureStrategy(strategy);
 
 ## 设置麦克风开关
 
-使用[OH_AVScreenCapture_SetMicrophoneEnabled](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_setmicrophoneenabled)，可设置在录屏过程中是否开启麦克风，默认麦克风开关为开启状态。
+使用[OH_AVScreenCapture_SetMicrophoneEnabled()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_setmicrophoneenabled)，可设置在录屏过程中是否开启麦克风，默认麦克风开关为开启状态。
 
 > **说明：**
 > 使用麦克风录制，需要：
@@ -115,7 +158,7 @@ OH_AVScreenCapture_SetMicrophoneEnabled(g_avCapture, isMic);
 
 ## 隐私设置
 
-从API version 20开始，支持使用[OH_AVScreenCapture_StrategyForPrivacyMaskMode](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforprivacymaskmode)设置录屏隐私窗口屏蔽模式。
+从API version 20开始，支持使用[OH_AVScreenCapture_StrategyForPrivacyMaskMode()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforprivacymaskmode)设置录屏隐私窗口屏蔽模式。
 
 <!-- @[screenCapture_buffer_strategy_privacyMaskMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -128,7 +171,7 @@ OH_AVScreenCapture_SetCaptureStrategy(capture, strategy);
 OH_AVScreenCapture_ReleaseCaptureStrategy(strategy);
 ```
 
-在API version 12时，支持使用[OH_AVScreenCapture_SkipPrivacyMode](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_skipprivacymode)设置录屏时的豁免隐私窗口。目前设置豁免隐私窗口需要传入所有隐私子窗口和主窗口ID，传空数组取消豁免隐私窗口。
+在API version 12时，支持使用[OH_AVScreenCapture_SkipPrivacyMode()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_skipprivacymode)设置录屏时的豁免隐私窗口。目前设置豁免隐私窗口需要传入所有隐私子窗口和主窗口ID，传空数组取消豁免隐私窗口。
 
 <!-- @[screenCapture_buffer_skipPrivacyMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -140,9 +183,20 @@ OH_AVScreenCapture_SkipPrivacyMode(capture, windowIdsSkipPrivacy.empty() ? nullp
 
 ## 设置捕获区域
 
-从API version 20开始支持设置捕获区域。
+从API version 20开始支持设置捕获区域。允许自主选择录屏需要捕获的区域位置，并通过屏幕捕获ID和指定的捕获区域确定矩形录制区域。适用于在线教育、游戏直播等选择性录制场景，例如教师录制某个矩形区域使学生更加专注于教学内容，或玩家仅录制游戏界面本身。
 
-可以根据需要设置区域坐标和大小，使用[OH_AVScreenCapture_SetCaptureArea](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_setcapturearea)设置想要捕获的区域，如下方创建了一个从（0，0）为起点的宽100px，高100px的矩形区域。此接口在录屏开始前后都可以设置。
+功能涉及的基础概念如下：
+
+- **屏幕捕获ID（displayId）**：需要执行矩形区域录制的屏幕ID。
+- **捕获区域（area）**：依据需要设置的区域坐标和尺寸，类型为OH_Rect，包括成员变量x、y、width、height。x、y分别为矩形区域起点的横、纵坐标位置；width、height分别为矩形区域的宽度和高度。所有参数均为非负整数。
+
+可以根据需要设置区域坐标和大小，使用[OH_AVScreenCapture_SetCaptureArea()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_setcapturearea)设置想要捕获的区域，如下方创建了一个从（0, 0）为起点的宽100px，高100px的矩形区域。此接口在录屏开始前后都可以设置，并且支持录制过程中更新录制区域。
+
+示例中的变量说明如下：
+
+- capture：指向[OH_AVScreenCapture](../../reference/apis-media-kit/capi-avscreencapture-oh-avscreencapture.md)实例的指针。
+- regionDisplayId：需要捕获区域所在的屏幕ID。
+- region：需要捕获区域的坐标和宽高，单位：像素（px）。
 
 <!-- @[screenCapture_buffer_setCaptureArea](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) --> 
 
@@ -158,11 +212,18 @@ delete region;
 region = nullptr;
 ```
 
+> **注意**
+>
+> - 承载密码输入、支付确认等敏感内容的系统特殊图层不支持录制。
+> - 不支持跨屏录制：捕获区域不能横跨两个物理屏幕，设置时请确保矩形完全落在同一屏幕内。
+> - 如果区域位置设置失败，系统将按照上一次的区域进行捕获。建议在设置区域时进行错误检查和处理，以确保捕获区域的准确性。
+> - 该接口设置的坐标和宽高不能为负数。
+
 ## 设置捕获光标
 
 从API version 15开始支持设置捕获光标。
 
-使用[OH_AVScreenCapture_ShowCursor](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_showcursor)设置光标显示开关，开始录屏前后均可调用。
+使用[OH_AVScreenCapture_ShowCursor()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_showcursor)设置光标显示开关，开始录屏前后均可调用。
 
 <!-- @[screenCapture_buffer_showCursor](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -174,7 +235,7 @@ OH_AVScreenCapture_ShowCursor(g_avCapture, false);
 
 从API version 14开始支持设置最大帧率。
 
-使用[OH_AVScreenCapture_SetMaxVideoFrameRate](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_setmaxvideoframerate)设置录屏时的最大帧率，需在录屏启动后被调用。
+使用[OH_AVScreenCapture_SetMaxVideoFrameRate()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_setmaxvideoframerate)设置录屏时的最大帧率，需在录屏启动后被调用。
 
 <!-- @[screenCapture_buffer_setMaxVideoFrameRate](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -184,7 +245,7 @@ OH_AVScreenCapture_SetMaxVideoFrameRate(g_avCapture, CAPTURE_VIDEO_FRAME_RATE);
 
 ## 设置屏幕分辨率
 
-使用[OH_AVScreenCapture_ResizeCanvas](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_resizecanvas)调整录屏分辨率，需在启动后调用。分辨率有范围限制，视频的宽度和高度最大值不能超过[OH_AVCapability_GetVideoWidthRange](../../reference/apis-avcodec-kit/capi-native-avcapability-h.md#oh_avcapability_getvideowidthrange)和[OH_AVCapability_GetVideoHeightRange](../../reference/apis-avcodec-kit/capi-native-avcapability-h.md#oh_avcapability_getvideoheightrange)接口中定义的范围。
+使用[OH_AVScreenCapture_ResizeCanvas()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_resizecanvas)调整录屏分辨率，需在启动后调用。分辨率有范围限制，视频的宽度和高度最大值不能超过[OH_AVCapability_GetVideoWidthRange()](../../reference/apis-avcodec-kit/capi-native-avcapability-h.md#oh_avcapability_getvideowidthrange)和[OH_AVCapability_GetVideoHeightRange()](../../reference/apis-avcodec-kit/capi-native-avcapability-h.md#oh_avcapability_getvideoheightrange)接口中定义的范围。
 
 <!-- @[screenCapture_buffer_resizeCanvas](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -192,13 +253,16 @@ OH_AVScreenCapture_SetMaxVideoFrameRate(g_avCapture, CAPTURE_VIDEO_FRAME_RATE);
 OH_AVScreenCapture_ResizeCanvas(g_avCapture, CANVAS_RESIZE_WIDTH, CANVAS_RESIZE_HEIGHT);
 ```
 
-## 设置内容过滤
+## 设置录屏内容过滤声音和窗口
 
 选择录屏时要过滤的声音和窗口。
 
-使用[OH_AVScreenCapture_ContentFilter_AddAudioContent](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_contentfilter_addaudiocontent)设置可过滤的声音，包含系统音和应用自身声音。
+使用[OH_AVScreenCapture_ContentFilter_AddAudioContent()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_contentfilter_addaudiocontent)设置可过滤的声音，包含系统音和应用自身声音。
 
-使用[OH_AVScreenCapture_ContentFilter_AddWindowContent](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_contentfilter_addwindowcontent)设置可过滤的窗口，通过窗口ID来指定。
+使用[OH_AVScreenCapture_ContentFilter_AddWindowContent()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_contentfilter_addwindowcontent)设置可过滤的窗口，通过窗口ID来指定。
+
+- **过滤本应用窗口**：通过[getWindowProperties()](../../reference/apis-arkui/arkts-apis-window-Window.md#getwindowproperties9)拿到窗口ID；在组件内也可用`this.getUIContext().getWindowId()`获取当前窗口ID。
+- **过滤其他应用窗口**：通过[getVisibleWindowInfo()](../../reference/apis-arkui/arkts-apis-window-f.md#windowgetvisiblewindowinfo18)可以获取其他前台窗口ID。
 
 <!-- @[screenCapture_buffer_excludeContent](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->  
 

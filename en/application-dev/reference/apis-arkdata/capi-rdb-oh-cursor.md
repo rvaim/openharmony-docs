@@ -5,10 +5,10 @@
 <!--Designer: @htt1997-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=1a10f2e882133e3dde32de5f81cde43a3d4de71a translatedAt=2026-09-04T03:00:50.879Z pushedAt=2026-09-09T09:11:03.669Z -->
+<!-- md-trans-meta sourceCommit=11e8b44c3c723edcb84a6d3f9752e72c01755a10 translatedAt=2026-12-15T12:37:37.464Z pushedAt=2026-12-16T07:52:36.449Z nl=1 -->
 
 ```c
-typedef struct {...} OH_Cursor
+typedef struct OH_Cursor {...} OH_Cursor
 ```
 
 ## Overview
@@ -77,6 +77,10 @@ Pointer to the function used to obtain the number of columns in the result set.
 | ---- | ------------------------------------------ |
 | int  | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.|
 
+**See also**
+
+[OH_Cursor](capi-rdb-oh-cursor.md)
+
 ### getColumnType()
 
 ```c
@@ -93,7 +97,7 @@ Pointer to the function used to obtain the column type based on the specified co
 
 | Name                                                      | Description                                                        |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| OH_Cursor *cursor                                            | Pointer to the **OH_Cursor** instance.                                 |
+| OH_Cursor *cursor                                            | Pointer to an **OH_Cursor** instance.                                  |
 | int32_t columnIndex                                          | Index of the column, which starts from **0**.                   |
 | [OH_ColumnType](capi-oh-data-value-h.md#oh_columntype) *columnType | Pointer to [OH_ColumnType](capi-oh-data-value-h.md#oh_columntype) of columns in the result set obtained.|
 
@@ -102,6 +106,12 @@ Pointer to the function used to obtain the column type based on the specified co
 | Type| Description                                      |
 | ---- | ------------------------------------------ |
 | int  | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.|
+
+**See also**
+
+[OH_Cursor](capi-rdb-oh-cursor.md)
+
+[OH_ColumnType](capi-oh-data-value-h.md#oh_columntype)
 
 ### getColumnIndex()
 
@@ -120,7 +130,7 @@ Pointer to the function used to obtain the column index based on the specified c
 
 | Name           | Description                                                |
 | ----------------- | ---------------------------------------------------- |
-| OH_Cursor *cursor | Pointer to the **OH_Cursor** instance.                         |
+| OH_Cursor *cursor | Pointer to an **OH_Cursor** instance.                          |
 | const char *name  | Column name.                          |
 | int *columnIndex  | Pointer to the column index obtained.|
 
@@ -129,6 +139,10 @@ Pointer to the function used to obtain the column index based on the specified c
 | Type| Description                                      |
 | ---- | ------------------------------------------ |
 | int  | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.|
+
+**See also**
+
+[OH_Cursor](capi-rdb-oh-cursor.md)
 
 ### getColumnName()
 
@@ -147,7 +161,7 @@ Pointer to the function used to obtain the column name based on the specified co
 
 | Name             | Description                                                        |
 | ------------------- | ------------------------------------------------------------ |
-| OH_Cursor *cursor   | Pointer to the **OH_Cursor** instance.                                 |
+| OH_Cursor *cursor   | Pointer to an **OH_Cursor** instance.                                  |
 | int32_t columnIndex | Index of the column, which starts from **0**.                   |
 | char *name          | Pointer to the column name obtained.        |
 | int length          | Total length of the column name obtained, including the terminator.|
@@ -157,6 +171,10 @@ Pointer to the function used to obtain the column name based on the specified co
 | Type| Description                                      |
 | ---- | ------------------------------------------ |
 | int  | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.|
+
+**See also**
+
+[OH_Cursor](capi-rdb-oh-cursor.md)
 
 ### getRowCount()
 
@@ -184,6 +202,10 @@ Pointer to the function used to obtain the number of rows in the result set.
 | ---- | ------------------------------------------ |
 | int  | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.|
 
+**See also**
+
+[OH_Cursor](capi-rdb-oh-cursor.md)
+
 ### goToNextRow()
 
 ```c
@@ -201,13 +223,17 @@ Pointer to the function used to go to the next row of the result set.
 
 | Name           | Description                       |
 | ----------------- | --------------------------- |
-| OH_Cursor *cursor | Pointer to the **OH_Cursor** instance.|
+| OH_Cursor *cursor | Pointer to an **OH_Cursor** instance. |
 
 **Returns**
 
 | Type| Description                                      |
 | ---- | ------------------------------------------ |
 | int  | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.|
+
+**See also**
+
+[OH_Cursor](capi-rdb-oh-cursor.md)
 
 ### getSize()
 
@@ -235,6 +261,10 @@ Pointer to the function used to obtain information about the memory required whe
 | Type| Description                                      |
 | ---- | ------------------------------------------ |
 | int  | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.|
+
+**See also**
+
+[OH_Cursor](capi-rdb-oh-cursor.md)
 
 ### getText()
 
@@ -264,6 +294,10 @@ Pointer to the function used to obtain the value of the string type based on the
 | ---- | ------------------------------------------ |
 | int  | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.|
 
+**See also**
+
+[OH_Cursor](capi-rdb-oh-cursor.md)
+
 ### getInt64()
 
 ```c
@@ -281,7 +315,7 @@ Pointer to the function used to obtain the value of the int64_t type based on th
 
 | Name             | Description                                                        |
 | ------------------- | ------------------------------------------------------------ |
-| OH_Cursor *cursor   | Pointer to the **OH_Cursor** instance.                                 |
+| OH_Cursor *cursor   | Pointer to an **OH_Cursor** instance.                                  |
 | int32_t columnIndex | Index of the column, which starts from **0**.                   |
 | int64_t *value      | Pointer to the value obtained.|
 
@@ -290,6 +324,10 @@ Pointer to the function used to obtain the value of the int64_t type based on th
 | Type| Description                                      |
 | ---- | ------------------------------------------ |
 | int  | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.|
+
+**See also**
+
+[OH_Cursor](capi-rdb-oh-cursor.md)
 
 ### getReal()
 
@@ -308,7 +346,7 @@ Pointer to the function used to obtain the value of the double type based on the
 
 | Name             | Description                                                        |
 | ------------------- | ------------------------------------------------------------ |
-| OH_Cursor *cursor   | Pointer to the **OH_Cursor** instance.                                 |
+| OH_Cursor *cursor   | Pointer to an **OH_Cursor** instance.                                  |
 | int32_t columnIndex | Index of the column, which starts from **0**.                   |
 | double *value       | Pointer to the value obtained.|
 
@@ -317,6 +355,10 @@ Pointer to the function used to obtain the value of the double type based on the
 | Type| Description                                      |
 | ---- | ------------------------------------------ |
 | int  | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.|
+
+**See also**
+
+[OH_Cursor](capi-rdb-oh-cursor.md)
 
 ### getBlob()
 
@@ -335,7 +377,7 @@ Pointer to the function used to obtain the values in the form of a byte array ba
 
 | Name              | Description                                                        |
 | -------------------- | ------------------------------------------------------------ |
-| OH_Cursor *cursor    | Pointer to the **OH_Cursor** instance.                                 |
+| OH_Cursor *cursor    | Pointer to an **OH_Cursor** instance.                                  |
 | int32_t columnIndex  | Index of the column, which starts from **0**.                   |
 | unsigned char *value | Pointer to the values in the form of a byte array obtained.|
 | int length           | Length of **value**, obtained by using **getSize**.|
@@ -345,6 +387,10 @@ Pointer to the function used to obtain the values in the form of a byte array ba
 | Type| Description                                      |
 | ---- | ------------------------------------------ |
 | int  | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.|
+
+**See also**
+
+[OH_Cursor](capi-rdb-oh-cursor.md)
 
 ### isNull()
 
@@ -363,7 +409,7 @@ Pointer to the function used to check whether the value in the specified column 
 
 | Name             | Description                                                        |
 | ------------------- | ------------------------------------------------------------ |
-| OH_Cursor *cursor   | Pointer to the **OH_Cursor** instance.                                 |
+| OH_Cursor *cursor   | Pointer to an **OH_Cursor** instance.                                  |
 | int32_t columnIndex | Index of the column, which starts from **0**.                   |
 | bool *isNull        | Pointer to the value returned. The value **true** means the value is null; the value **false** means the opposite.|
 
@@ -372,6 +418,10 @@ Pointer to the function used to check whether the value in the specified column 
 | Type| Description                                      |
 | ---- | ------------------------------------------ |
 | int  | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.|
+
+**See also**
+
+[OH_Cursor](capi-rdb-oh-cursor.md)
 
 ### destroy()
 
@@ -390,13 +440,17 @@ Pointer to the function used to destroy a result set.
 
 | Name           | Description                       |
 | ----------------- | --------------------------- |
-| OH_Cursor *cursor | Pointer to the **OH_Cursor** instance.|
+| OH_Cursor *cursor | Pointer to an **OH_Cursor** instance. |
 
 **Returns**
 
 | Type| Description                                      |
 | ---- | ------------------------------------------ |
 | int  | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.|
+
+**See also**
+
+[OH_Cursor](capi-rdb-oh-cursor.md)
 
 ### getAsset()
 
@@ -415,7 +469,7 @@ Pointer to the function used to obtain the value of the asset type based on the 
 
 | Name             | Description                                                        |
 | ------------------- | ------------------------------------------------------------ |
-| OH_Cursor *cursor   | Pointer to the **OH_Cursor** instance.                                 |
+| OH_Cursor *cursor   | Pointer to an **OH_Cursor** instance.                                  |
 | int32_t columnIndex | Index of the column, which starts from **0**.                   |
 | Data_Asset *value   | Pointer to the value obtained.|
 
@@ -424,6 +478,10 @@ Pointer to the function used to obtain the value of the asset type based on the 
 | Type| Description                                      |
 | ---- | ------------------------------------------ |
 | int  | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.|
+
+**See also**
+
+[OH_Cursor](capi-rdb-oh-cursor.md)
 
 ### getAssets()
 
@@ -442,7 +500,7 @@ Pointer to the function used to obtain the values in the form of an asset array 
 
 | Name             | Description                                                        |
 | ------------------- | ------------------------------------------------------------ |
-| OH_Cursor *cursor   | Pointer to the **OH_Cursor** instance.                                 |
+| OH_Cursor *cursor   | Pointer to an **OH_Cursor** instance.                                  |
 | int32_t columnIndex | Index of the column, which starts from **0**.                   |
 | Data_Asset **value  | Double pointer to the value obtained.|
 | uint32_t *length    | Pointer to the length of the buffer, which is a variable of the uint32_t type passed in. After the API is executed, the variable is updated to the length of the returned asset array.|
@@ -453,3 +511,7 @@ Pointer to the function used to obtain the values in the form of an asset array 
 | Type| Description                                      |
 | ---- | ------------------------------------------ |
 | int  | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.|
+
+**See also**
+
+[OH_Cursor](capi-rdb-oh-cursor.md)

@@ -1,7 +1,7 @@
 ---
 kits: ["AVCodec Kit / 音视频编解码服务"]
 description: "梳理视频编解码中width/height、picWidth/picHeight、stride/sliceHeight及Crop裁剪等尺寸参数的含义与关系，说明解码输出有效区域的计算方法，帮助开发者正确读写图像数据。"
-keywords: [视频宽高, 跨距, stride, sliceHeight, 裁剪, Crop, picWidth, 内存对齐, 解码输出]
+keywords: [宽高, 跨距, stride, sliceHeight, 裁剪, Crop, picWidth, 内存对齐, 解码输出]
 doctype: faq
 status: active
 ---
@@ -117,7 +117,7 @@ sliceHeight = height + padding_height        （垂直方向）
 |------|------|------|
 | width | `OH_MD_KEY_WIDTH` | 开发者配置的图像有效宽度。 |
 | height | `OH_MD_KEY_HEIGHT` | 开发者配置的图像有效高度。 |
-| stride | `OH_MD_KEY_VIDEO_STRIDE` | Buffer中每行的实际像素数（含右侧padding）。 |
+| stride | `OH_MD_KEY_VIDEO_STRIDE` | Buffer中每行的实际字节数（含右侧padding）。 |
 | sliceHeight | `OH_MD_KEY_VIDEO_SLICE_HEIGHT` | Y分量区域的实际行数（含底部padding）。 |
 
 **解码器侧内存布局**
@@ -133,7 +133,7 @@ sliceHeight = height + padding_height        （垂直方向）
 |------|------|------|
 | picWidth | `OH_MD_KEY_VIDEO_PIC_WIDTH` | 解码后图像的实际有效宽度。 |
 | picHeight | `OH_MD_KEY_VIDEO_PIC_HEIGHT` | 解码后图像的实际有效高度。 |
-| stride | `OH_MD_KEY_VIDEO_STRIDE` | Buffer中每行的实际像素数（含右侧padding）。 |
+| stride | `OH_MD_KEY_VIDEO_STRIDE` | Buffer中每行的实际字节数（含右侧padding）。 |
 | sliceHeight | `OH_MD_KEY_VIDEO_SLICE_HEIGHT` | Y分量区域的实际行数（含底部padding）。 |
 
 ### Crop（裁剪矩形）
@@ -225,13 +225,13 @@ picHeight = cropBottom - cropTop + 1
 
 ### 场景一：向编码器输入Buffer写入数据
 
-在编码器Buffer模式下，编码器通过`OnNeedInputBuffer`回调提供可用的输入Buffer。开发者需要将原始图像数据拷贝到`OH_AVBuffer`中。当Buffer内存跨距大于配置宽高时，必须按行拷贝有效数据并跳过Padding区域，否则会导致画面错位。
+在编码器Buffer模式下，编码器通过`OnNeedInputBuffer`回调提供可用的输入Buffer。开发者需要将原始图像数据拷贝到`OH_AVBuffer`中。当Buffer内存跨距大于配置宽高时，必须按行拷贝有效数据并跳过padding区域，否则会导致画面错位。
 
 参考代码：异步模式视频编码开发指导-[Buffer模式](video-encoding.md#buffer模式)步骤3、异步模式视频编码开发指导-[Buffer模式](video-encoding.md#buffer模式)步骤8。
 
 ### 场景二：从解码器输出Buffer读取数据
 
-在解码器Buffer模式下，读取数据时需根据有效图像尺寸和跨距按行读取，并结合裁剪信息跳过Padding及无效边缘。
+在解码器Buffer模式下，读取数据时需根据有效图像尺寸和跨距按行读取，并结合裁剪信息跳过padding及无效边缘。
 
 参考代码：异步模式视频解码开发指导-[Buffer模式](video-decoding.md#buffer模式)步骤3、异步模式视频解码开发指导-[Buffer模式](video-decoding.md#buffer模式)步骤11。
 
@@ -322,7 +322,7 @@ Configure 配置参数：
 
 因此建议每次在`OnStreamChanged`或首次`GetInputDescription`/`GetOutputDescription`时重新查询，不要缓存跨距值。
 
-### Q6：`OH_AVCapability_IsVideoSizeSupported`等能力查询接口中的宽高参数是指什么
+### Q6：`OH_AVCapability_IsVideoSizeSupported()`等能力查询接口中的宽高参数是指什么
 
 **回答**：这些接口中的宽高参数通常指的是码流参数集（如SPS）中定义的**编码帧宽高**，与`avcodec`接口中使用的各种宽高Key（如`OH_MD_KEY_WIDTH`、`OH_MD_KEY_VIDEO_PIC_WIDTH`等）均无直接对标关系。解码时，解码器会根据读入的码流参数集中的**编码帧宽高**判断是否支持解码该分辨率。若此前查询的宽高与实际码流中的参数不一致，可能会出现实际是否能解码与查询的结果不一致的情况。
 

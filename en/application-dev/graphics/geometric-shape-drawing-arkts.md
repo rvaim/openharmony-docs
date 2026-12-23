@@ -1,3 +1,11 @@
+---
+kits: ["ArkGraphics 2D"]
+description: "Describes how to draw points, arcs, circles, rectangles, and rounded rectangles, and combine paths and regions to draw complex shapes."
+keywords: [point, arc, circle, path, region, rectangle, rounded rectangle, Canvas]
+doctype: guide
+status: active
+---
+
 # Drawing Geometric Shapes (ArkTS)
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphic-->
@@ -5,7 +13,7 @@
 <!--Designer: @wanyanglan-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=b97bbcb0e110a51170b961b11d1f4dbe26e0e8c1 translatedAt=2026-10-19T01:25:48.451Z pushedAt=2026-10-19T07:39:36.190Z -->
+<!-- md-trans-meta sourceCommit=fc7d2f026ff86f1509c5a5c41099f1cf892e6818 translatedAt=2026-12-03T02:18:13.579Z nl=2 -->
 
 ## Overview
 
@@ -263,7 +271,7 @@ The effect is as follows:
 
 You can use a pen or brush to draw a rectangle on the canvas. Use **drawRect()** to draw a rectangle. The API needs to pass four floating points, which indicate the coordinates of the left, top, right, and bottom positions of the rectangle. The four coordinates form a rectangle.
 
-The following is an example of drawing a five-pointed star using a brush:
+The following is an example of drawing a rectangle using a brush:
 
 <!-- @[arkts_graphics_draw_rect](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/ArkTSGraphicsDraw/entry/src/main/ets/drawing/pages/ShapeDrawing.ets) -->
 

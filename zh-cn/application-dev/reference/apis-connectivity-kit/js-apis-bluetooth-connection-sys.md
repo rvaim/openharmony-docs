@@ -34,24 +34,26 @@ pairCredibleDevice(deviceId: string, transport: BluetoothTransport, callback: As
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**模型约束**：此接口仅可在Stage模型下使用。
+
 **参数：**
 
 | 参数名      | 类型     | 必填   | 说明                                  |
 | -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string | 是    | 表示配对的远端设备地址，例如："XX:XX:XX:XX:XX:XX"。 |
+| deviceId | string | 是    | 表示配对的远端设备地址，例如："11:22:33:44:55:66"。 |
 | transport | [BluetoothTransport](js-apis-bluetooth-connection.md#bluetoothtransport) | 是    | 表示在配对远端设备时使用的传输方式。<br>-若明确使用传统蓝牙（BR/EDR）或者低功耗蓝牙（BLE）方式，则传入TRANSPORT_BR_EDR或TRANSPORT_LE。<br>-若不确定使用哪种传输方式，则传入TRANSPORT_DUAL<sup>20+</sup>或TRANSPORT_UNKNOWN<sup>20+</sup>，蓝牙子系统会决策传输方式。 |
 | callback | AsyncCallback&lt;void&gt; | 是    | 回调函数。当发起配对成功，err为undefined，否则为错误对象。   |
 
 **错误码**：
 
-以下错误码的详细介绍请参见[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API.                 |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
@@ -61,16 +63,16 @@ pairCredibleDevice(deviceId: string, transport: BluetoothTransport, callback: As
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
-    connection.pairCredibleDevice('68:13:24:79:4C:8C', connection.BluetoothTransport
+    connection.pairCredibleDevice('11:22:33:44:55:66', connection.BluetoothTransport
         .TRANSPORT_BR_EDR, (err: BusinessError) => {
         if (err) {
-            console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
-            return;
+            console.error(`Failed to pair credible device. Code: ${err.code}, message: ${err.message}`);
+        } else {
+            console.info('Succeeded in pairing credible device.');
         }
-        console.info('pairCredibleDevice, err: ' + JSON.stringify(err));
     });
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`Failed to pair credible device. Code: ${err.code}, message: ${err.message}`);
 }
 ```
 
@@ -87,11 +89,13 @@ pairCredibleDevice(deviceId: string, transport: BluetoothTransport): Promise&lt;
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**模型约束**：此接口仅可在Stage模型下使用。
+
 **参数：**
 
 | 参数名      | 类型     | 必填   | 说明                                  |
 | -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string | 是    | 表示配对的远端设备地址，例如："XX:XX:XX:XX:XX:XX"。 |
+| deviceId | string | 是    | 表示配对的远端设备地址，例如："11:22:33:44:55:66"。 |
 | transport | [BluetoothTransport](js-apis-bluetooth-connection.md#bluetoothtransport) | 是    | 表示在配对远端设备时使用的传输方式。<br>-若明确使用传统蓝牙（BR/EDR）或者低功耗蓝牙（BLE）方式，则传入TRANSPORT_BR_EDR或TRANSPORT_LE。<br>-若不确定使用哪种传输方式，则传入TRANSPORT_DUAL<sup>20+</sup>或TRANSPORT_UNKNOWN<sup>20+</sup>，蓝牙子系统会决策传输方式。 |
 
 **返回值：**
@@ -102,14 +106,14 @@ pairCredibleDevice(deviceId: string, transport: BluetoothTransport): Promise&lt;
 
 **错误码**：
 
-以下错误码的详细介绍请参见[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API.                 |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
@@ -119,210 +123,11 @@ pairCredibleDevice(deviceId: string, transport: BluetoothTransport): Promise&lt;
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
-    connection.pairCredibleDevice('68:13:24:79:4C:8C', 0).then(() => {
+    connection.pairCredibleDevice('11:22:33:44:55:66', 0).then(() => {
         console.info('PairCredibleDevice');
     }, (err: BusinessError) => {
         console.error('PairCredibleDevice:errCode' + err.code + ', errMessage: ' + err.message);
     });
-} catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
-}
-```
-
-
-## connection.cancelPairedDevice
-
-cancelPairedDevice(deviceId: string, callback: AsyncCallback&lt;void&gt;): void
-
-删除配对的远程设备。使用Callback异步回调。
-
-**系统接口**：此接口为系统接口。
-
-**需要权限**：ohos.permission.ACCESS_BLUETOOTH
-
-**系统能力**：SystemCapability.Communication.Bluetooth.Core
-
-**参数：**
-
-| 参数名      | 类型     | 必填   | 说明                                    |
-| -------- | ------ | ---- | ------------------------------------- |
-| deviceId | string | 是    | 表示要删除的远程设备的地址，例如："XX:XX:XX:XX:XX:XX"。 |
-| callback | AsyncCallback&lt;void&gt; | 是    | 回调函数。当删除远程配对设备成功，err为undefined，否则为错误对象。   |
-
-**错误码**：
-
-以下错误码的详细介绍请参见[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
-
-| 错误码ID | 错误信息 |
-| -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
-|2900001 | Service stopped.                         |
-|2900003 | Bluetooth disabled.                 |
-|2900099 | Operation failed.                        |
-
-**示例：**
-
-```js
-import { BusinessError } from '@kit.BasicServicesKit';
-// callback
-try {
-    connection.cancelPairedDevice('11:22:33:44:55:66', (err: BusinessError) => {
-        console.info('cancelPairedDevice, device name err:' + JSON.stringify(err));
-    });
-} catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
-}
-```
-
-
-## connection.cancelPairedDevice
-
-cancelPairedDevice(deviceId: string): Promise&lt;void&gt;
-
-删除配对的远程设备。使用Promise异步回调。
-
-**系统接口**：此接口为系统接口。
-
-**需要权限**：ohos.permission.ACCESS_BLUETOOTH
-
-**系统能力**：SystemCapability.Communication.Bluetooth.Core
-
-**参数：**
-
-| 参数名      | 类型     | 必填   | 说明                                    |
-| -------- | ------ | ---- | ------------------------------------- |
-| deviceId | string | 是    | 表示要删除的远程设备的地址，例如："XX:XX:XX:XX:XX:XX"。 |
-
-**返回值：**
-
-| 类型                  | 说明            |
-| ------------------- | ------------- |
-| Promise&lt;void&gt; | Promise对象，无返回结果。 |
-
-**错误码**：
-
-以下错误码的详细介绍请参见[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
-
-| 错误码ID | 错误信息 |
-| -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
-|2900001 | Service stopped.                         |
-|2900003 | Bluetooth disabled.                 |
-|2900099 | Operation failed.                        |
-
-**示例：**
-
-```js
-import { BusinessError } from '@kit.BasicServicesKit';
-// promise
-try {
-    connection.cancelPairedDevice('11:22:33:44:55:66').then(() => {
-        console.info('cancelPairedDevice');
-    }, (error: BusinessError) => {
-        console.error('cancelPairedDevice: errCode:' + error.code + ',errMessage' + error.message);
-    })
-
-} catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
-}
-```
-
-
-## connection.cancelPairingDevice
-
-cancelPairingDevice(deviceId: string, callback: AsyncCallback&lt;void&gt;): void
-
-删除正在配对中的远程设备。与cancelPairedDevice（用于删除已配对的设备）不同，本接口用于取消正在进行中的配对流程。使用Callback异步回调。
-
-**系统接口**：此接口为系统接口。
-
-**需要权限**：ohos.permission.ACCESS_BLUETOOTH
-
-**系统能力**：SystemCapability.Communication.Bluetooth.Core
-
-**参数：**
-
-| 参数名      | 类型     | 必填   | 说明                                    |
-| -------- | ------ | ---- | ------------------------------------- |
-| deviceId | string | 是    | 表示要删除的远程设备的地址，例如："XX:XX:XX:XX:XX:XX"。 |
-| callback | AsyncCallback&lt;void&gt; | 是    | 回调函数。当删除远程配对设备成功，err为undefined，否则为错误对象。   |
-
-**错误码**：
-
-以下错误码的详细介绍请参见[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
-
-| 错误码ID | 错误信息 |
-| -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
-|2900001 | Service stopped.                         |
-|2900003 | Bluetooth disabled.                 |
-|2900099 | Operation failed.                        |
-
-**示例：**
-
-```js
-import { BusinessError } from '@kit.BasicServicesKit';
-try {
-    connection.cancelPairingDevice('XX:XX:XX:XX:XX:XX');
-} catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
-}
-```
-
-
-## connection.cancelPairingDevice
-
-cancelPairingDevice(deviceId: string): Promise&lt;void&gt;
-
-删除正在配对中的远程设备。与cancelPairedDevice（用于删除已配对的设备）不同，本接口用于取消正在进行中的配对流程。使用Promise异步回调。
-
-**系统接口**：此接口为系统接口。
-
-**需要权限**：ohos.permission.ACCESS_BLUETOOTH
-
-**系统能力**：SystemCapability.Communication.Bluetooth.Core
-
-**参数：**
-
-| 参数名      | 类型     | 必填   | 说明                                    |
-| -------- | ------ | ---- | ------------------------------------- |
-| deviceId | string | 是    | 表示要删除的远程设备的地址，例如："XX:XX:XX:XX:XX:XX"。 |
-
-**返回值：**
-
-| 类型                  | 说明            |
-| ------------------- | ------------- |
-| Promise&lt;void&gt; | Promise对象，无返回结果。 |
-
-**错误码**：
-
-以下错误码的详细介绍请参见[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
-
-| 错误码ID | 错误信息 |
-| -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
-|2900001 | Service stopped.                         |
-|2900003 | Bluetooth disabled.                 |
-|2900099 | Operation failed.                        |
-
-**示例：**
-
-```js
-import { BusinessError } from '@kit.BasicServicesKit';
-try {
-    connection.cancelPairingDevice('XX:XX:XX:XX:XX:XX');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }
@@ -341,6 +146,8 @@ getLocalProfileUuids(callback: AsyncCallback&lt;Array&lt;ProfileUuids&gt;&gt;): 
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**模型约束**：此接口仅可在Stage模型下使用。
+
 **参数：**
 
 | 参数名      | 类型     | 必填   | 说明                                  |
@@ -349,14 +156,14 @@ getLocalProfileUuids(callback: AsyncCallback&lt;Array&lt;ProfileUuids&gt;&gt;): 
 
 **错误码**：
 
-以下错误码的详细介绍请参见[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.             |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API.                 |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.             |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
@@ -367,10 +174,14 @@ getLocalProfileUuids(callback: AsyncCallback&lt;Array&lt;ProfileUuids&gt;&gt;): 
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
     connection.getLocalProfileUuids((err: BusinessError, data: Array<connection.ProfileUuids>) => {
-        console.info('getLocalProfileUuids, err: ' + JSON.stringify(err) + ', data: ' + JSON.stringify(data));
+        if (err) {
+            console.error(`Failed to get local profile UUIDs. Code: ${err.code}, message: ${err.message}`);
+        } else {
+            console.info(`Succeeded in getting local profile UUIDs, data is ${JSON.stringify(data)}.`);
+        }
     });
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`Failed to get local profile UUIDs. Code: ${err.code}, message: ${err.message}`);
 }
 ```
 
@@ -387,6 +198,8 @@ getLocalProfileUuids(): Promise&lt;Array&lt;ProfileUuids&gt;&gt;
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**模型约束**：此接口仅可在Stage模型下使用。
+
 **返回值：**
 
 | 类型                  | 说明            |
@@ -395,14 +208,14 @@ getLocalProfileUuids(): Promise&lt;Array&lt;ProfileUuids&gt;&gt;
 
 **错误码**：
 
-以下错误码的详细介绍请参见[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.           |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API.                 |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.           |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
@@ -441,19 +254,19 @@ disconnectAllowedProfiles(deviceId: string, callback: AsyncCallback&lt;void&gt;)
 
 | 参数名      | 类型     | 必填   | 说明                                  |
 | -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string | 是    | 表示断开的远端设备地址，例如："XX:XX:XX:XX:XX:XX"。 |
+| deviceId | string | 是    | 表示断开的远端设备地址，例如："11:22:33:44:55:66"。 |
 | callback | AsyncCallback&lt;void&gt; | 是    | 回调函数。当发起断开成功，err为undefined，否则为错误对象。   |
 
 **错误码**：
 
-以下错误码的详细介绍请参见[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201     | Permission denied.                       |
-|202     | Non-system applications are not allowed to use system APIs.                       |
-|401     | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                       |
-|801     | Capability not supported.                |
+|201     | Permission verification failed. The application does not have the permission required to call the API.                       |
+|202     | Permission verification failed. A non-system application calls a system API.                       |
+|401     | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                       |
+|801     | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.                |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
@@ -463,71 +276,15 @@ disconnectAllowedProfiles(deviceId: string, callback: AsyncCallback&lt;void&gt;)
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
-    connection.disconnectAllowedProfiles('68:13:24:79:4C:8C', (err: BusinessError) => {
+    connection.disconnectAllowedProfiles('11:22:33:44:55:66', (err: BusinessError) => {
         if (err) {
-            console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
-            return;
+            console.error(`Failed to disconnect allowed profiles. Code: ${err.code}, message: ${err.message}`);
+        } else {
+            console.info('Succeeded in disconnecting allowed profiles.');
         }
-        console.info('disconnectAllowedProfiles, err: ' + JSON.stringify(err));
     });
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
-}
-```
-
-
-## connection.disconnectAllowedProfiles<sup>11+</sup>
-
-disconnectAllowedProfiles(deviceId: string): Promise&lt;void&gt;
-
-断开远端设备所有连接的profiles。使用Promise异步回调。
-
-**系统接口**：此接口为系统接口。
-
-**需要权限**：ohos.permission.ACCESS_BLUETOOTH 和 ohos.permission.MANAGE_BLUETOOTH
-
-**系统能力**：SystemCapability.Communication.Bluetooth.Core
-
-**模型约束**：此接口仅可在Stage模型下使用。
-
-**参数：**
-
-| 参数名      | 类型     | 必填   | 说明                                  |
-| -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string | 是    | 表示断开的远端设备地址，例如："XX:XX:XX:XX:XX:XX"。 |
-
-**返回值：**
-
-| 类型                                              | 说明                |
-| ------------------------------------------------- | ------------------- |
-| Promise&lt;void&gt; | 以Promise形式返回断开profiles的结果，返回true为成功，false为失败。 |
-
-**错误码**：
-
-以下错误码的详细介绍请参见[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
-
-| 错误码ID | 错误信息 |
-| -------- | ---------------------------- |
-|201     | Permission denied.                       |
-|202     | Non-system applications are not allowed to use system APIs.                       |
-|401     | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                       |
-|801     | Capability not supported.                |
-|2900001 | Service stopped.                         |
-|2900003 | Bluetooth disabled.                 |
-|2900099 | Operation failed.                        |
-
-**示例：**
-
-```js
-import { BusinessError } from '@kit.BasicServicesKit';
-try {
-    connection.disconnectAllowedProfiles('68:13:24:79:4C:8C').then(() => {
-        console.info('disconnectAllowedProfiles');
-    }, (err: BusinessError) => {
-        console.error('disconnectAllowedProfiles:errCode' + err.code + ', errMessage: ' + err.message);
-    });
-} catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`Failed to disconnect allowed profiles. Code: ${err.code}, message: ${err.message}`);
 }
 ```
 
@@ -536,7 +293,7 @@ try {
 
 getRemoteProductId(deviceId: string): string
 
-获取对端蓝牙设备的Product ID。
+获取对端蓝牙设备的Product ID。从API version 16开始不再校验ohos.permission.ACCESS_BLUETOOTH 和 ohos.permission.MANAGE_BLUETOOTH权限。
 
 **需要权限**：
 - API版本11-15：ohos.permission.ACCESS_BLUETOOTH 和 ohos.permission.MANAGE_BLUETOOTH
@@ -545,11 +302,13 @@ getRemoteProductId(deviceId: string): string
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**模型约束**：此接口仅可在Stage模型下使用。
+
 **参数：**
 
 | 参数名      | 类型     | 必填   | 说明                                |
 | -------- | ------ | ---- | --------------------------------- |
-| deviceId | string | 是    | 表示远程设备的地址，例如："XX:XX:XX:XX:XX:XX"。 |
+| deviceId | string | 是    | 表示远程设备的地址，例如："11:22:33:44:55:66"。 |
 
 **返回值：**
 
@@ -559,13 +318,14 @@ getRemoteProductId(deviceId: string): string
 
 **错误码**：
 
-以下错误码的详细介绍请参见[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|202 | Non-system applications are not allowed to use system APIs. |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API.<br>适用版本：11-15 |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
@@ -574,7 +334,7 @@ getRemoteProductId(deviceId: string): string
 
 ```js
 try {
-  let remoteDeviceProductId = connection.getRemoteProductId('XX:XX:XX:XX:XX:XX');
+  let remoteDeviceProductId = connection.getRemoteProductId('11:22:33:44:55:66');
 } catch (err) {
   console.error('errCode: ' + err.code + ', errMessage: ' + err.message);
 }
@@ -592,27 +352,29 @@ setRemoteDeviceType(deviceId: string, type: DeviceType): Promise&lt;void&gt;
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**模型约束**：此接口仅可在Stage模型下使用。
+
 **参数：**
 
 | 参数名    | 类型      | 必填   | 说明                               |
 | ------ | ------- | ---- | -------------------------------- |
-| deviceId | string  | 是    | 表示远端设备MAC地址，例如："XX:XX:XX:XX:XX:XX"。 |
+| deviceId | string  | 是    | 表示远端设备MAC地址，例如："11:22:33:44:55:66"。 |
 | type   | [DeviceType](#devicetype12)  | 是    | 表示设备类型。        |
 
 **返回值：**
 
 | 类型                  | 说明            |
 | ------------------- | ------------- |
-| Promise&lt;void&gt; | 以Promise形式返回设置蓝牙远端设备类型的结果，设置失败时返回错误码信息。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码**：
 
-以下错误码的详细介绍请参见[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
+|201 | Permission verification failed. The application does not have the permission required to call the API.                 |
+|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 
@@ -644,26 +406,29 @@ getRemoteDeviceType(deviceId: string): Promise&lt;DeviceType&gt;
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
-**参数：**
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**参数**：
 
 | 参数名    | 类型      | 必填   | 说明                               |
 | ------ | ------- | ---- | -------------------------------- |
-| deviceId | string  | 是    | 表示远端设备MAC地址，例如："XX:XX:XX:XX:XX:XX"。 |
+| deviceId | string  | 是    | 表示远端设备MAC地址，例如："11:22:33:44:55:66"。 |
 
-**返回值：**
+**返回值**：
 
 | 类型                  | 说明         |
 | ------------------- | ------------- |
-| Promise&lt;[DeviceType](#devicetype12)&gt; | 以Promise形式返回获取蓝牙远端设备类型的结果，返回值为设备类型。 |
+| Promise&lt;[DeviceType](#devicetype12)&gt; | Promise对象，返回设备类型。 |
 
 **错误码**：
 
-以下错误码的详细介绍请参见[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|202 | Non-system applications are not allowed to use system APIs. |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
+|201 | Permission verification failed. The application does not have the permission required to call the API. <br>适用版本：12-17  |
+|202 | Permission verification failed. A non-system application calls a system API. <br>适用版本：18+ |
+|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 
@@ -694,6 +459,8 @@ controlDeviceAction(controlDeviceActionParams: ControlDeviceActionParams): Promi
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**模型约束**：此接口仅可在Stage模型下使用。
+
 **参数：**
 
 | 参数名    | 类型      | 必填   | 说明                               |
@@ -712,10 +479,10 @@ controlDeviceAction(controlDeviceActionParams: ControlDeviceActionParams): Promi
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API.                 |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
@@ -726,7 +493,7 @@ controlDeviceAction(controlDeviceActionParams: ControlDeviceActionParams): Promi
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let controlDeviceActionParams: connection.ControlDeviceActionParams = {
-        deviceId: '40:DC:A5:E5:75:C3',
+        deviceId: '11:22:33:44:55:66',
         type: connection.ControlType.PLAY,
         typeValue: connection.ControlTypeValue.ENABLE,
         controlObject: connection.ControlObject.LEFT_EAR
@@ -754,6 +521,8 @@ updateCloudBluetoothDevice(trustedPairedDevices: TrustedPairedDevices): Promise&
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**模型约束**：此接口仅可在Stage模型下使用。
+
 **参数：**
 
 | 参数名    | 类型      | 必填   | 说明                               |
@@ -764,7 +533,7 @@ updateCloudBluetoothDevice(trustedPairedDevices: TrustedPairedDevices): Promise&
 
 | 类型                  | 说明         |
 | ------------------- | ------------- |
-| Promise&lt;void&gt; | 以Promise形式返回设置云设备的结果。设置失败时返回错误码信息。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码**：
 
@@ -772,10 +541,10 @@ updateCloudBluetoothDevice(trustedPairedDevices: TrustedPairedDevices): Promise&
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API.                 |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
@@ -828,7 +597,7 @@ try {
 
 pairDeviceOutOfBand(transport: BluetoothTransport, p192Data: OobData | null, p256Data: OobData | null): Promise&lt;void&gt;
 
-通过带外（Out of Band, [OOB](../../connectivity/bluetooth/terminology.md#oob)）通信机制发起与对端蓝牙设备的配对流程。本接口所需的OobData可通过[generateLocalOobData](#connectiongeneratelocaloobdata23)生成本机OOB数据并经带外通道传输至本端后使用。使用Promise异步回调。
+通过带外（Out of Band, [OOB](../../connectivity/bluetooth/terminology.md#out-of-band-oob带外通信)）通信机制发起与对端蓝牙设备的配对流程。本接口所需的OobData可通过[generateLocalOobData](#connectiongeneratelocaloobdata23)生成本机OOB数据并经带外通道传输至本端后使用。使用Promise异步回调。
 
 - 蓝牙配对状态通过[on('bondStateChange')](js-apis-bluetooth-connection.md#connectiononbondstatechange)的回调结果获取。
 
@@ -860,9 +629,9 @@ pairDeviceOutOfBand(transport: BluetoothTransport, p192Data: OobData | null, p25
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API.                 |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
 
@@ -898,11 +667,94 @@ try {
 ```
 
 
+## connection.startPairOutOfBand
+
+startPairOutOfBand(deviceId: string, transport: BluetoothTransport, p192Data?: OobData, p256Data?: OobData): Promise&lt;void&gt;
+
+使用带外机制开始与特定的远程蓝牙设备配对。使用Promise异步回调。
+
+- 配对状态通过[on('bondStateChange')](js-apis-bluetooth-connection.md#connectiononbondstatechange)事件获取。
+- 如果没有使用p192Data和p256Data，函数调用将失败；如果同时使用p192Data和p256Data，则以p256Data生效。
+
+**起始版本**：26.0.0
+
+**系统接口**：此接口为系统接口。
+
+**需要权限**：ohos.permission.ACCESS_BLUETOOTH
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**参数**：
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| deviceId | string | 是 | 表示远端设备的地址，例如："11:22:33:AA:BB:FF"。 |
+| transport | [BluetoothTransport](js-apis-bluetooth-connection.md#bluetoothtransport) | 是 | 表示在配对远端设备时使用的传输方式。 |
+| p192Data | [OobData](#oobdata23) | 否 | 表示带外数据（P-192）。p192Data与p256Data至少传入一个；若同时传入，以p256Data为准。 |
+| p256Data | [OobData](#oobdata23) | 否 | 表示带外数据（P-256）。p192Data与p256Data至少传入一个；若同时传入，以p256Data为准。 |
+
+**返回值**：
+
+| 类型 | 说明 |
+| ---- | ---- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
+|2900003 | Bluetooth disabled. |
+|2900099 | Operation failed. |
+
+**示例**：
+
+```js
+import { common } from '@kit.ConnectivityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+try {
+    // 示例使用低功耗蓝牙（BLE）传输；若使用传统蓝牙（BR/EDR），transport需传TRANSPORT_BR_EDR
+    let transport: connection.BluetoothTransport = connection.BluetoothTransport.TRANSPORT_LE;
+    // addressType必须为REAL；rawAddressType为RANDOM表示随机地址（仅BLE支持，BR/EDR需为PUBLIC）；address需与接口入参deviceId一致
+    let addressInfo: common.BluetoothAddress = {
+        "address": "11:22:33:44:55:66",
+        "addressType": common.BluetoothAddressType.REAL,
+        "rawAddressType": common.BluetoothRawAddressType.RANDOM
+    };
+    // confirmationHash与randomizerHash长度均为16字节；示例数据仅作演示，实际使用时需替换为对端设备通过带外通道提供的OOB数据
+    let confirmHash: Uint8Array = new Uint8Array([0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F, 0x10]);
+    let randomHash: Uint8Array = new Uint8Array([0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0xAA, 0xBB, 0xCC, 0xDD, 0xEE, 0xFF, 0x11]);
+    // 构造对端设备的OOB数据
+    let oobData: connection.OobData = {
+        "deviceId": addressInfo,
+        "confirmationHash": confirmHash,
+        "randomizerHash": randomHash,
+        "deviceName": "testName",
+        "deviceRole": connection.DeviceRole.DEVICE_ROLE_PERIPHERAL_ONLY
+    };
+    // 使用P-256 OOB数据发起配对，p192Data不使用传null占位；配对结果通过on('bondStateChange')事件获取
+    connection.startPairOutOfBand('11:22:33:44:55:66', transport, null, oobData).then(() => {
+        console.info('Succeeded in starting pairing out of band.');
+    }).catch((err: BusinessError) => {
+        console.error(`Failed to start pairing out of band. Code: ${err.code}, message: ${err.message}`);
+    });
+} catch (err) {
+    console.error(`Failed to start pairing out of band. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+
 ## connection.generateLocalOobData<sup>23+</sup>
 
 generateLocalOobData(transport: BluetoothTransport): Promise&lt;OobData&gt;
 
-获取本机的带外（Out of Band, [OOB](../../connectivity/bluetooth/terminology.md#oob)）通信数据。生成的OOB数据经带外通道传输至对端设备后，对端设备可通过[pairDeviceOutOfBand](#connectionpairdeviceoutofband23)使用该数据发起配对流程。使用Promise异步回调。
+获取本机的带外（Out of Band, [OOB](../../connectivity/bluetooth/terminology.md#out-of-band-oob带外通信)）通信数据。生成的OOB数据经带外通道传输至对端设备后，对端设备可通过[pairDeviceOutOfBand](#connectionpairdeviceoutofband23)使用该数据发起配对流程。使用Promise异步回调。
 
 **系统接口**：此接口为系统接口。
 
@@ -930,9 +782,9 @@ generateLocalOobData(transport: BluetoothTransport): Promise&lt;OobData&gt;
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API.                 |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
 
@@ -970,17 +822,17 @@ setCarKeyDfxData(deviceId: string, action: CarKeyActionType): void
 
 | 参数名      | 类型     | 必填   | 说明                                  |
 | -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string  | 是    | 表示远端设备MAC地址，例如："XX:XX:XX:XX:XX:XX"。 |
+| deviceId | string  | 是    | 表示远端设备MAC地址，例如："11:22:33:44:55:66"。 |
 | action | [CarKeyActionType](#carkeyactiontype)  | 是    | 表示车钥匙执行的操作，例如开卡、删卡。 |
-
+           
 **错误码**：
 
 以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|202 | Non-system applications are not allowed to use system APIs. |
-|801 | Capability not supported.          |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
 
@@ -1021,8 +873,8 @@ getCarKeyDfxData(): string
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|202 | Non-system applications are not allowed to use system APIs. |
-|801 | Capability not supported.          |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
 
@@ -1045,27 +897,27 @@ getBleMacByBrMac(brMac: string): string
 
 当双模设备的BR地址与BLE地址不同时，该设备会在已配对列表中呈现为BR和BLE两个条目，本接口用于识别这两个条目是否属于同一设备。参数brMac是某个已配对远程设备的实际BR地址，返回值则是同一远程设备的实际BLE地址。
 
-**起始版本**： 26.1.0
+**起始版本**：26.0.1
 
-**模型约束**： 此接口仅可在Stage模型下使用。
+**系统接口**：此接口为系统接口。
 
-**系统接口**： 此接口为系统接口。
+**需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
-**需要权限**： ohos.permission.ACCESS_BLUETOOTH
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
 
-**系统能力**： SystemCapability.Communication.Bluetooth.Core
+**模型约束**：此接口仅可在Stage模型下使用。
 
 **参数**：
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
-| brMac | string | 是 | 表示已配对的对端设备的实际BR地址，例如"11:22:33:AA:BB:FF"。 |
+| brMac | string | 是 | 表示已配对的对端设备的实际BR地址，例如"11:22:33:44:55:66"。 |
 
 **返回值**：
 
 | 类型 | 说明 |
 | ---- | ---- |
-| string | 表示对端设备的实际BLE地址，例如"11:22:33:AA:BB:FF"。 |
+| string | 表示对端设备的实际BLE地址，例如"11:22:33:44:55:66"。 |
 
 **错误码**：
 
@@ -1073,9 +925,9 @@ getBleMacByBrMac(brMac: string): string
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-|201 | Permission denied. |
-|202 | Non-system applications are not allowed to use system APIs. |
-|801 | Capability not supported. |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900003 | Bluetooth disabled. |
 |2900016 | Device unpaired. |
 |2900017 | No BLE address is associated with the input BR address. |
@@ -1087,7 +939,7 @@ getBleMacByBrMac(brMac: string): string
 import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
-    let bleMac: string = connection.getBleMacByBrMac('11:22:33:AA:BB:FF'); // 入参为已配对的对端设备的实际BR地址
+    let bleMac: string = connection.getBleMacByBrMac('11:22:33:44:55:66'); // 入参为已配对的对端设备的实际BR地址
     console.info(`Succeeded in getting bleMac, bleMac is ${bleMac}`);
 } catch (error) {
     const err: BusinessError = error as BusinessError;
@@ -1098,9 +950,11 @@ try {
 
 ## PinRequiredParam
 
-描述配对请求参数。
+描述配对请求的参数结构。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**模型约束**：此接口仅可在Stage模型下使用。
 
 | 名称       | 类型   | 只读   | 可选   | 说明          |
 | -------- | ------ | ---- | ---- | ----------- |
@@ -1110,13 +964,15 @@ try {
 
 控制命令的配置参数。
 
-**系统接口：** 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**模型约束**：此接口仅可在Stage模型下使用。
+
 | 名称       | 类型   | 只读   | 可选   | 说明          |
 | -------- | ------ | ---- | ---- | ----------- |
-| deviceId | string | 否    | 否 | 表示要控制的设备地址，例如："XX:XX:XX:XX:XX:XX"。 |
+| deviceId | string | 否    | 否 | 表示要控制的设备地址，例如："11:22:33:44:55:66"。 |
 | type | [ControlType](#controltype15) | 否    | 否    | 表示控制类型。 |
 | typeValue | [ControlTypeValue](#controltypevalue15) | 否 | 否 | 表示控制动作。 |
 | controlObject | [ControlObject](#controlobject15) | 否 | 否 | 表示控制对象。|
@@ -1125,9 +981,11 @@ try {
 
 枚举，蓝牙配对类型。
 
-**系统接口：** 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**模型约束**：此接口仅可在Stage模型下使用。
 
 | 名称                               | 值    | 说明              |
 | -------------------------------- | ------ | --------------- |
@@ -1146,9 +1004,11 @@ try {
 
 枚举，蓝牙远程设备的自定义类型。
 
-**系统接口：** 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**模型约束**：此接口仅可在Stage模型下使用。
 
 | 名称                               | 值    | 说明              |
 | -------------------------------- | ------ | --------------- |
@@ -1164,9 +1024,11 @@ try {
 
 ## BatteryInfo<sup>12+</sup>
 
-描述电量信息的内容。
+描述设备的电量信息。<br>只有支持特定电量信息AT（Attention）命令（包括：+XEVENT和IPHONEACCEV）的设备才支持上报有效的电量信息。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**模型约束**：此接口仅可在Stage模型下使用。
 
 | 名称       | 类型   | 只读   | 可选   | 说明          |
 | -------- | ------ | ---- | ---- | ----------- |
@@ -1180,6 +1042,8 @@ try {
 **系统接口**：此接口为系统接口。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**模型约束**：此接口仅可在Stage模型下使用。
 
 | 名称                               | 值    | 说明              |
 | -------------------------------- | ------ | --------------- |
@@ -1198,6 +1062,8 @@ try {
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**模型约束**：此接口仅可在Stage模型下使用。
+
 | 名称    | 值   | 说明       |
 | ------- | ---- | ---------- |
 | DISABLE | 0    | 表示禁用。 |
@@ -1212,6 +1078,8 @@ try {
 **系统接口**：此接口为系统接口。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**模型约束**：此接口仅可在Stage模型下使用。
 
 | 名称           | 值   | 说明                 |
 | -------------- | ---- | -------------------- |
@@ -1228,6 +1096,8 @@ try {
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**模型约束**：此接口仅可在Stage模型下使用。
+
 | 名称       | 类型   | 只读   | 可选   | 说明          |
 | -------- | ------ | ---- | ---- | ----------- |
 | trustedPairedDevices  | Array&lt;[TrustedPairedDevice](#trustedpaireddevice15)&gt; | 否    | 否    | 表示云设备列表。   |
@@ -1240,11 +1110,13 @@ try {
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**模型约束**：此接口仅可在Stage模型下使用。
+
 | 名称       | 类型   | 只读   | 可选   | 说明          |
 | -------- | ------ | ---- | ---- | ----------- |
 | sn  | string | 否    | 否    | 表示设备的序列号。   |
 | deviceType  | string | 否    | 否    | 表示设备类型。   |
-| modelId  | string | 否    | 否    | 表示左侧耳机的充电状态。   |
+| modelId  | string | 否    | 否    | 表示设备识别码。   |
 | manufactory  | string | 否    | 否    | 表示制造商信息。   |
 | productId  | string | 否    | 否    | 表示设备产品信息。   |
 | hiLinkVersion  | string | 否    | 否    | 表示hilink版本信息。   |

@@ -43,16 +43,16 @@
 
 ### 核心函数类型
 
-- **[addPermissionUsedRecord](#privacymanageraddpermissionusedrecord)：** 添加权限使用记录。
-- **[getPermissionUsedRecord](#privacymanagergetpermissionusedrecord)：** 查询权限使用记录。
-- **[setPermissionUsedRecordToggleStatus](#privacymanagersetpermissionusedrecordtogglestatus18)：** 设置权限使用记录开关状态。
-- **[getPermissionUsedRecordToggleStatus](#privacymanagergetpermissionusedrecordtogglestatus18)：** 查询权限使用记录开关状态。
-- **[startUsingPermission](#privacymanagerstartusingpermission)：** 标记开始使用敏感权限。
-- **[stopUsingPermission](#privacymanagerstopusingpermission)：** 标记停止使用敏感权限。
-- **[checkPermissionInUse](#privacymanagercheckpermissioninuse)：** 检查指定权限当前是否正在被使用。
-- **[on](#privacymanageron)：** 订阅权限使用状态变化事件。
-- **[off](#privacymanageroff)：** 取消订阅权限使用状态变化事件。
-- **[getPermissionUsedTypeInfos](#privacymanagergetpermissionusedtypeinfos12)：** 查询敏感权限访问类型信息。
+- **[addPermissionUsedRecord()](#privacymanageraddpermissionusedrecord)：** 添加权限使用记录。
+- **[getPermissionUsedRecord()](#privacymanagergetpermissionusedrecord)：** 查询权限使用记录。
+- **[setPermissionUsedRecordToggleStatus()](#privacymanagersetpermissionusedrecordtogglestatus18)：** 设置权限使用记录开关状态。
+- **[getPermissionUsedRecordToggleStatus()](#privacymanagergetpermissionusedrecordtogglestatus18)：** 查询权限使用记录开关状态。
+- **[startUsingPermission()](#privacymanagerstartusingpermission)：** 标记开始使用敏感权限。
+- **[stopUsingPermission()](#privacymanagerstopusingpermission)：** 标记停止使用敏感权限。
+- **[checkPermissionInUse()](#privacymanagercheckpermissioninuse)：** 检查指定权限当前是否正在被使用。
+- **[on()](#privacymanageron)：** 订阅权限使用状态变化事件。
+- **[off()](#privacymanageroff)：** 取消订阅权限使用状态变化事件。
+- **[getPermissionUsedTypeInfos()](#privacymanagergetpermissionusedtypeinfos12)：** 查询敏感权限访问类型信息。
 
 ### 核心类
 
@@ -65,8 +65,8 @@
 场景1：维护权限使用记录。
 
 场景说明：
-- 系统应用访问敏感权限时，需要在使用开始时调用[startUsingPermission](#privacymanagerstartusingpermission)，在使用结束时调用[stopUsingPermission](#privacymanagerstopusingpermission)，以便系统感知对应的权限使用状态变化；
-- 系统应用访问敏感权限后，可以调用[addPermissionUsedRecord](#privacymanageraddpermissionusedrecord)，以便系统记录对应的敏感权限访问事件。
+- 系统应用访问敏感权限时，需要在使用开始时调用[startUsingPermission()](#privacymanagerstartusingpermission)，在使用结束时调用[stopUsingPermission()](#privacymanagerstopusingpermission)，以便系统感知对应的权限使用状态变化；
+- 系统应用访问敏感权限后，可以调用[addPermissionUsedRecord()](#privacymanageraddpermissionusedrecord)，以便系统记录对应的敏感权限访问事件。
 
 典型使用流程如下：
 
@@ -95,7 +95,7 @@ await privacyManager.stopUsingPermission(tokenID, permissionName, pid);
 
 场景2：查询权限使用记录。
 
-场景说明：系统应用需要查询敏感权限历史使用情况时，可构造[PermissionUsedRequest](#permissionusedrequest)指定查询范围，再调用[getPermissionUsedRecord](#privacymanagergetpermissionusedrecord)获取访问次数、时间戳、时长等历史记录。若需要查询敏感权限的访问方式分类（普通授权、Picker或安全控件），可调用[getPermissionUsedTypeInfos](#privacymanagergetpermissionusedtypeinfos12)。
+场景说明：系统应用需要查询敏感权限历史使用情况时，可构造[PermissionUsedRequest](#permissionusedrequest)指定查询范围，再调用[getPermissionUsedRecord()](#privacymanagergetpermissionusedrecord)获取访问次数、时间戳、时长等历史记录。若需要查询敏感权限的访问方式分类（普通授权、Picker或安全控件），可调用[getPermissionUsedTypeInfos()](#privacymanagergetpermissionusedtypeinfos12)。
 
 典型使用流程如下：
 
@@ -121,7 +121,7 @@ await privacyManager.getPermissionUsedTypeInfos(tokenID, permissionName);
 
 场景3：监听和检查权限使用状态。
 
-场景说明：系统应用需要感知敏感权限当前是否处于使用中，或在权限使用状态变化时联动业务流程，例如在权限管理界面实时展示权限使用状态、在权限使用时触发安全审计、在检测到异常权限使用时发出告警，可组合使用[checkPermissionInUse](#privacymanagercheckpermissioninuse)、[on](#privacymanageron)和[off](#privacymanageroff)。
+场景说明：系统应用需要感知敏感权限当前是否处于使用中，或在权限使用状态变化时联动业务流程，例如在权限管理界面实时展示权限使用状态、在权限使用时触发安全审计、在检测到异常权限使用时发出告警，可组合使用[checkPermissionInUse()](#privacymanagercheckpermissioninuse)、[on()](#privacymanageron)和[off()](#privacymanageroff)。
 
 典型使用流程如下：
 
@@ -159,7 +159,7 @@ addPermissionUsedRecord(tokenID: number, permissionName: Permissions, successCou
 
 权限使用记录包括：调用方的应用身份标识、使用的应用权限名称，以及调用方访问本应用成功和失败的次数。
 
-权限使用记录受[setPermissionUsedRecordToggleStatus](#privacymanagersetpermissionusedrecordtogglestatus18)设置的开关状态控制。开关关闭时，调用此接口不会产生权限使用记录。
+权限使用记录受[setPermissionUsedRecordToggleStatus()](#privacymanagersetpermissionusedrecordtogglestatus18)设置的开关状态控制。开关关闭时，调用此接口不会产生权限使用记录。
 
 **系统接口：** 此接口为系统接口。
 
@@ -191,7 +191,7 @@ addPermissionUsedRecord(tokenID: number, permissionName: Permissions, successCou
 | -------- | -------- |
 | 201 | Permission denied. Interface caller does not have permission "ohos.permission.PERMISSION_USED_STATS". |
 | 202 | Not system app. Interface caller is not a system app. |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
+| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
 | 12100001 | Invalid parameter. The tokenID is 0, the permissionName exceeds 256 characters, the count value is invalid, usedType in [AddPermissionUsedRecordOptions](#addpermissionusedrecordoptions12) is invalid, or the enhancedIdentity in [AddPermissionUsedRecordOptions](#addpermissionusedrecordoptions12) exceeds 48 characters. |
 | 12100002 | The specified tokenID does not exist or refer to an application process. |
 | 12100003 | The specified permission does not exist or is not a user_grant permission. |
@@ -232,7 +232,7 @@ addPermissionUsedRecord(tokenID: number, permissionName: Permissions, successCou
 
 权限使用记录包括：调用方的应用身份标识、使用的应用权限名称，以及调用方访问本应用成功和失败的次数。
 
-权限使用记录受[setPermissionUsedRecordToggleStatus](#privacymanagersetpermissionusedrecordtogglestatus18)设置的开关状态控制。开关关闭时，调用此接口不会产生权限使用记录。
+权限使用记录受[setPermissionUsedRecordToggleStatus()](#privacymanagersetpermissionusedrecordtogglestatus18)设置的开关状态控制。开关关闭时，调用此接口不会产生权限使用记录。
 
 **系统接口：** 此接口为系统接口。
 
@@ -258,7 +258,7 @@ addPermissionUsedRecord(tokenID: number, permissionName: Permissions, successCou
 | -------- | -------- |
 | 201 | Permission denied. Interface caller does not have permission "ohos.permission.PERMISSION_USED_STATS". |
 | 202 | Not system app. Interface caller is not a system app. |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
+| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
 | 12100001 | Invalid parameter. The tokenID is 0, the permissionName exceeds 256 characters, or the count value is invalid. |
 | 12100002 | The specified tokenID does not exist or refer to an application process. |
 | 12100003 | The specified permission does not exist or is not a user_grant permission. |
@@ -315,7 +315,7 @@ getPermissionUsedRecord(request: PermissionUsedRequest): Promise&lt;PermissionUs
 | -------- | -------- |
 | 201 | Permission denied. Interface caller does not have permission "ohos.permission.PERMISSION_USED_STATS". |
 | 202 | Not system app. Interface caller is not a system app. |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
+| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
 | 12100001 | Invalid parameter. The value of flag, begin, or end in request is invalid. |
 | 12100007 | Service exception. |
 
@@ -371,7 +371,7 @@ getPermissionUsedRecord(request: PermissionUsedRequest, callback: AsyncCallback&
 | -------- | -------- |
 | 201 | Permission denied. Interface caller does not have permission "ohos.permission.PERMISSION_USED_STATS". |
 | 202 | Not system app. Interface caller is not a system app. |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
+| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
 | 12100001 | Invalid parameter. The value of flag, begin, or end in request is invalid. |
 | 12100007 | Service exception. |
 
@@ -408,7 +408,7 @@ setPermissionUsedRecordToggleStatus(status: boolean): Promise&lt;void&gt;
 
 设置是否记录当前用户的权限使用情况。系统应用调用此接口，可以设置当前用户的权限使用记录开关状态。使用Promise异步回调。
 
-status为true时，[addPermissionUsedRecord](#privacymanageraddpermissionusedrecord)接口可以正常添加使用记录；status为false时，[addPermissionUsedRecord](#privacymanageraddpermissionusedrecord)接口不产生权限使用记录，并且删除当前用户的历史记录。
+status为true时，[addPermissionUsedRecord()](#privacymanageraddpermissionusedrecord)接口可以正常添加使用记录；status为false时，[addPermissionUsedRecord()](#privacymanageraddpermissionusedrecord)接口不产生权限使用记录，并且删除当前用户的历史记录。
 
 **系统接口：** 此接口为系统接口。
 
@@ -436,8 +436,8 @@ status为true时，[addPermissionUsedRecord](#privacymanageraddpermissionusedrec
 | -------- | -------- |
 | 201 | Permission denied. Interface caller does not have permission "ohos.permission.PERMISSION_RECORD_TOGGLE". |
 | 202 | Not system app. Interface caller is not a system app. |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
-| 12100006 | Operation not allowed. The toggle status of the specified permission has already been set by [setPermissionUsedRecordToggleStatus](#privacymanagersetpermissionusedrecordtogglestatus).<br>适用版本：26.0.1+ |
+| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
+| 12100006 | Operation not allowed. The toggle status of the specified permission has already been set by [setPermissionUsedRecordToggleStatus()](#privacymanagersetpermissionusedrecordtogglestatus).<br>适用版本：26.0.1+ |
 | 12100007 | Service exception. |
 | 12100009 | Common inner error. Possible causes: 1. Database error. 2. Failed to query all applications under the user. |
 
@@ -459,7 +459,7 @@ privacyManager.setPermissionUsedRecordToggleStatus(true).then(() => {
 
 setPermissionUsedRecordToggleStatus(status: boolean, subProfileId: number): Promise&lt;void&gt;
 
-设置是否记录指定子身份资料的权限使用情况。适用于系统应用需要为某一子身份资料独立控制权限使用记录的场景。调用成功后，系统按`status`更新该子身份资料的开关状态；设置为`false`时，[addPermissionUsedRecord](#privacymanageraddpermissionusedrecord)不会为该子身份资料产生权限使用记录，并会删除其历史权限使用记录。使用Promise异步回调。
+设置是否记录指定子身份资料的权限使用情况。适用于系统应用需要为某一子身份资料独立控制权限使用记录的场景。调用成功后，系统按`status`更新该子身份资料的开关状态；设置为`false`时，[addPermissionUsedRecord()](#privacymanageraddpermissionusedrecord)不会为该子身份资料产生权限使用记录，并会删除其历史权限使用记录。使用Promise异步回调。
 
 **起始版本：** 26.0.1
 
@@ -475,7 +475,7 @@ setPermissionUsedRecordToggleStatus(status: boolean, subProfileId: number): Prom
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| status | boolean | 是 | 指定子身份资料的权限使用记录开关状态。`true`表示开启，调用[addPermissionUsedRecord](#privacymanageraddpermissionusedrecord)时可正常添加使用记录；`false`表示关闭，并删除该子身份资料的历史权限使用记录。 |
+| status | boolean | 是 | 指定子身份资料的权限使用记录开关状态。`true`表示开启，调用[addPermissionUsedRecord()](#privacymanageraddpermissionusedrecord)时可正常添加使用记录；`false`表示关闭，并删除该子身份资料的历史权限使用记录。 |
 | subProfileId | number | 是 | 待设置的子身份资料标识符。可通过[OsAccountSubProfile](../apis-basic-services-kit/js-apis-osAccount-sys.md#osaccountsubprofile)对象的`id`字段获取。取值必须为大于0的整数，且必须属于当前用户；传入不存在的标识符时返回错误码12100001。 |
 
 **返回值：**
@@ -494,7 +494,7 @@ setPermissionUsedRecordToggleStatus(status: boolean, subProfileId: number): Prom
 | 202 | Not system app. Interface caller is not a system app. |
 | 801 | Capability not supported. |
 | 12100001 | Invalid parameter. The specified subProfileId does not exist for the current user. |
-| 12100006 | Operation not allowed. The toggle status of the specified permission has already been set by [setPermissionUsedRecordToggleStatus](#privacymanagersetpermissionusedrecordtogglestatus18). |
+| 12100006 | Operation not allowed. The toggle status of the specified permission has already been set by [setPermissionUsedRecordToggleStatus()](#privacymanagersetpermissionusedrecordtogglestatus18). |
 | 12100007 | Service exception. |
 | 12100009 | Common inner error. Possible causes: 1. Database error. 2. Failed to query applications under the user. |
 
@@ -538,7 +538,7 @@ getPermissionUsedRecordToggleStatus(): Promise&lt;boolean&gt;
 | -------- | -------- |
 | 201 | Permission denied. Interface caller does not have permission "ohos.permission.PERMISSION_USED_STATS". |
 | 202 | Not system app. Interface caller is not a system app. |
-| 12100004 | This API must be used together with [setPermissionUsedRecordToggleStatus](#privacymanagersetpermissionusedrecordtogglestatus18).<br>适用版本：26.0.1+ |
+| 12100004 | This API must be used together with [setPermissionUsedRecordToggleStatus()](#privacymanagersetpermissionusedrecordtogglestatus18).<br>适用版本：26.0.1+ |
 | 12100007 | Service exception. |
 
 **示例：**
@@ -586,7 +586,7 @@ getPermissionUsedRecordToggleStatus(subProfileId: number): Promise&lt;boolean&gt
 
 | 类型 | 说明 |
 | --- | --- |
-| Promise&lt;boolean&gt; | Promise对象，返回指定子身份资料的权限使用记录开关状态。返回`true`表示开关开启，允许[addPermissionUsedRecord](#privacymanageraddpermissionusedrecord)添加权限使用记录；返回`false`表示开关关闭。 |
+| Promise&lt;boolean&gt; | Promise对象，返回指定子身份资料的权限使用记录开关状态。返回`true`表示开关开启，允许[addPermissionUsedRecord()](#privacymanageraddpermissionusedrecord)添加权限使用记录；返回`false`表示开关关闭。 |
 
 **错误码：**
 
@@ -618,9 +618,9 @@ privacyManager.getPermissionUsedRecordToggleStatus(subProfileId).then((status: b
 
 startUsingPermission(tokenID: number, permissionName: Permissions): Promise&lt;void&gt;
 
-系统应用调用此接口，能够向系统上报应用在前后台的权限使用状态。隐私服务将此状态通知所有该权限使用状态变更事件的订阅者（订阅方法参考[on](#privacymanageron)）。使用Promise异步回调。
+系统应用调用此接口，能够向系统上报应用在前后台的权限使用状态。隐私服务将此状态通知所有该权限使用状态变更事件的订阅者（订阅方法参考[on()](#privacymanageron)）。使用Promise异步回调。
 
-开始使用权限后，需要在权限使用结束时调用[stopUsingPermission](#privacymanagerstopusingpermission)停止使用权限。
+开始使用权限后，需要在权限使用结束时调用[stopUsingPermission()](#privacymanagerstopusingpermission)停止使用权限。
 
 **系统接口：** 此接口为系统接口。
 
@@ -649,7 +649,7 @@ startUsingPermission(tokenID: number, permissionName: Permissions): Promise&lt;v
 | -------- | -------- |
 | 201 | Permission denied. Interface caller does not have permission "ohos.permission.PERMISSION_USED_STATS". |
 | 202 | Not system app. Interface caller is not a system app. |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
+| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
 | 12100001 | Invalid parameter. The tokenID is 0, the permissionName exceeds 256 characters, or the type of the specified tokenID is not of the application type. |
 | 12100002 | (Deprecated in 12) The specified tokenID does not exist or refer to an application process. |
 | 12100003 | The specified permission does not exist or is not a user_grant permission. |
@@ -676,9 +676,9 @@ privacyManager.startUsingPermission(tokenID, 'ohos.permission.READ_AUDIO').then(
 
 startUsingPermission(tokenID: number, permissionName: Permissions, pid?: number, usedType?: PermissionUsedType): Promise&lt;void&gt;
 
-系统应用调用此接口，能够向系统上报应用在前后台的权限使用状态。隐私服务将此状态通知所有该权限使用状态变更事件的订阅者（订阅方法参考[on](#privacymanageron)）。使用Promise异步回调。
+系统应用调用此接口，能够向系统上报应用在前后台的权限使用状态。隐私服务将此状态通知所有该权限使用状态变更事件的订阅者（订阅方法参考[on()](#privacymanageron)）。使用Promise异步回调。
 
-开始使用权限后，需要在权限使用结束时调用[stopUsingPermission](#privacymanagerstopusingpermission18)停止使用权限。
+开始使用权限后，需要在权限使用结束时调用[stopUsingPermission()](#privacymanagerstopusingpermission18)停止使用权限。
 
 **系统接口：** 此接口为系统接口。
 
@@ -692,7 +692,7 @@ startUsingPermission(tokenID: number, permissionName: Permissions, pid?: number,
 | -------------- | ------ | ---- | ------------------------------------ |
 | tokenID        | number | 是   | 目标应用的身份标识。可通过应用[BundleInfo](js-apis-bundleManager-bundleInfo.md)中的[ApplicationInfo](js-apis-bundleManager-applicationInfo.md#applicationinfo-1)的accessTokenId字段获取。该参数必须为大于0的整数，传入0时返回错误码12100001。|
 | permissionName | [Permissions](../../security/AccessToken/app-permissions.md) | 是   | 需要使用的权限名称。权限名长度不能超过256个字符，传入无效值时返回错误码12100001。|
-| pid            | number | 否   | 调用方的进程pid，用于根据进程生命周期管理权限使用状态。当需要精确控制特定进程的权限使用状态（例如进程退出时自动停止权限使用）时传入此参数。需要与[stopUsingPermission](#privacymanagerstopusingpermission18)传入的pid相同。<br>默认值：-1，表示不根据进程生命周期响应。|
+| pid            | number | 否   | 调用方的进程pid，用于根据进程生命周期管理权限使用状态。当需要精确控制特定进程的权限使用状态（例如进程退出时自动停止权限使用）时传入此参数。需要与[stopUsingPermission()](#privacymanagerstopusingpermission18)传入的pid相同。<br>默认值：-1，表示不根据进程生命周期响应。|
 | usedType       | [PermissionUsedType](#permissionusedtype12) | 否 | 敏感权限访问方式。<br>默认值：NORMAL_TYPE。 |
 
 **返回值：**
@@ -709,7 +709,7 @@ startUsingPermission(tokenID: number, permissionName: Permissions, pid?: number,
 | -------- | -------- |
 | 201 | Permission denied. Interface caller does not have permission "ohos.permission.PERMISSION_USED_STATS". |
 | 202 | Not system app. Interface caller is not a system app. |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
+| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
 | 12100001 | Invalid parameter. The tokenID is 0, the permissionName exceeds 256 characters, the type of the specified tokenID is not of the application type, or usedType is invalid. |
 | 12100003 | The specified permission does not exist or is not a user_grant permission. |
 | 12100004 | The API is used repeatedly with the same input. It means the application specified by the tokenID has been using the specified permission. |
@@ -757,11 +757,11 @@ privacyManager.startUsingPermission(tokenID, 'ohos.permission.READ_AUDIO', pid, 
 
 startUsingPermission(tokenID: number, permissionName: Permissions, pid?: number, usedType?: PermissionUsedType, options?: PermissionUsingOptions): Promise&lt;void&gt;
 
-系统应用调用此接口，能够向系统上报应用在前后台的权限使用状态。隐私服务将此状态通知所有该权限使用状态变更事件的订阅者（订阅方法参考[on](#privacymanageron)）。使用Promise异步回调。
+系统应用调用此接口，能够向系统上报应用在前后台的权限使用状态。隐私服务将此状态通知所有该权限使用状态变更事件的订阅者（订阅方法参考[on()](#privacymanageron)）。使用Promise异步回调。
 
-开始使用权限后，需要在权限使用结束时调用[stopUsingPermission](#privacymanagerstopusingpermission-1)停止使用权限。
+开始使用权限后，需要在权限使用结束时调用[stopUsingPermission()](#privacymanagerstopusingpermission-1)停止使用权限。
 
-当传入pid时，pid需要与[stopUsingPermission](#privacymanagerstopusingpermission-1)传入的pid相同，不满足配套关系返回错误码12100004。
+当传入pid时，pid需要与[stopUsingPermission()](#privacymanagerstopusingpermission-1)传入的pid相同，不满足配套关系返回错误码12100004。
 
 **起始版本：** 26.0.0
 
@@ -850,9 +850,9 @@ privacyManager.startUsingPermission(tokenID, 'ohos.permission.READ_AUDIO', pid, 
 
 startUsingPermission(tokenID: number, permissionName: Permissions, callback: AsyncCallback&lt;void&gt;): void
 
-系统应用调用此接口，能够向系统上报应用在前后台的权限使用状态。隐私服务将此状态通知所有该权限使用状态变更事件的订阅者（订阅方法参考[on](#privacymanageron)）。使用callback异步回调。
+系统应用调用此接口，能够向系统上报应用在前后台的权限使用状态。隐私服务将此状态通知所有该权限使用状态变更事件的订阅者（订阅方法参考[on()](#privacymanageron)）。使用callback异步回调。
 
-开始使用权限后，需要在权限使用结束时调用[stopUsingPermission](#privacymanagerstopusingpermission-2)停止使用权限。
+开始使用权限后，需要在权限使用结束时调用[stopUsingPermission()](#privacymanagerstopusingpermission-2)停止使用权限。
 
 **系统接口：** 此接口为系统接口。
 
@@ -876,7 +876,7 @@ startUsingPermission(tokenID: number, permissionName: Permissions, callback: Asy
 | -------- | -------- |
 | 201 | Permission denied. Interface caller does not have permission "ohos.permission.PERMISSION_USED_STATS". |
 | 202 | Not system app. Interface caller is not a system app. |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
+| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
 | 12100001 | Invalid parameter. The tokenID is 0, the permissionName exceeds 256 characters, or the type of the specified tokenID is not of the application type. |
 | 12100002 | (Deprecated in 12) The specified tokenID does not exist or refer to an application process. |
 | 12100003 | The specified permission does not exist or is not a user_grant permission. |
@@ -907,7 +907,7 @@ stopUsingPermission(tokenID: number, permissionName: Permissions): Promise&lt;vo
 
 系统应用调用此接口，标记不再使用指定权限。调用成功后，隐私服务将此状态变化通知所有该权限使用状态变更事件的订阅者。适用于应用完成敏感操作后或退出前台时，通知系统权限使用结束。使用Promise异步回调。
 
-该接口需与[startUsingPermission](#privacymanagerstartusingpermission)配套使用。
+该接口需与[startUsingPermission()](#privacymanagerstartusingpermission)配套使用。
 
 **系统接口：** 此接口为系统接口。
 
@@ -936,10 +936,10 @@ stopUsingPermission(tokenID: number, permissionName: Permissions): Promise&lt;vo
 | -------- | -------- |
 | 201 | Permission denied. Interface caller does not have permission "ohos.permission.PERMISSION_USED_STATS". |
 | 202 | Not system app. Interface caller is not a system app. |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
+| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
 | 12100001 | Invalid parameter. The tokenID is 0, the permissionName exceeds 256 characters, or the type of the specified tokenID is not of the application type. |
 | 12100003 | The specified permission does not exist or is not a user_grant permission. |
-| 12100004 | The API is not used in pair with 'startUsingPermission'. |
+| 12100004 | The API is not used in pair with 'startUsingPermission()'. |
 | 12100007 | Service exception. |
 | 12100008 | Out of memory. |
 
@@ -964,7 +964,7 @@ stopUsingPermission(tokenID: number, permissionName: Permissions, pid?: number):
 
 系统应用调用此接口，标记不再使用指定权限。调用成功后，隐私服务将此状态变化通知所有该权限使用状态变更事件的订阅者。适用于应用完成敏感操作后或退出前台时，通知系统权限使用结束。使用Promise异步回调。
 
-pid需要与[startUsingPermission](#privacymanagerstartusingpermission18)传入的pid相同。
+pid需要与[startUsingPermission()](#privacymanagerstartusingpermission18)传入的pid相同。
 
 **系统接口：** 此接口为系统接口。
 
@@ -978,7 +978,7 @@ pid需要与[startUsingPermission](#privacymanagerstartusingpermission18)传入�
 | -------------- | ------ | ---- | ------------------------------------ |
 | tokenID        | number | 是   | 目标应用的身份标识。可通过应用[BundleInfo](js-apis-bundleManager-bundleInfo.md)中的[ApplicationInfo](js-apis-bundleManager-applicationInfo.md#applicationinfo-1)的accessTokenId字段获取。该参数必须为大于0的整数，传入0时返回错误码12100001。|
 | permissionName | [Permissions](../../security/AccessToken/app-permissions.md) | 是   | 需要停止使用的权限名称。权限名长度不能超过256个字符，传入无效值时返回错误码12100001。|
-| pid            | number | 否   | 与[startUsingPermission](#privacymanagerstartusingpermission18)传入的pid相同。不满足配套关系可能导致API调用失败（错误码12100004）。<br>默认值：-1，表示不根据进程生命周期响应。|
+| pid            | number | 否   | 与[startUsingPermission()](#privacymanagerstartusingpermission18)传入的pid相同。不满足配套关系可能导致API调用失败（错误码12100004）。<br>默认值：-1，表示不根据进程生命周期响应。|
 
 **返回值：**
 
@@ -994,10 +994,10 @@ pid需要与[startUsingPermission](#privacymanagerstartusingpermission18)传入�
 | -------- | -------- |
 | 201 | Permission denied. Interface caller does not have permission "ohos.permission.PERMISSION_USED_STATS". |
 | 202 | Not system app. Interface caller is not a system app. |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
+| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
 | 12100001 | Invalid parameter. The tokenID is 0, the permissionName exceeds 256 characters, or the type of the specified tokenID is not of the application type. |
 | 12100003 | The specified permission does not exist or is not a user_grant permission. |
-| 12100004 | The API is not used in pair with 'startUsingPermission'. |
+| 12100004 | The API is not used in pair with 'startUsingPermission()'. |
 | 12100007 | Service exception. |
 | 12100008 | Out of memory. |
 
@@ -1032,7 +1032,7 @@ stopUsingPermission(tokenID: number, permissionName: Permissions, pid?: number, 
 
 系统应用调用此接口，标记不再使用指定权限。调用成功后，隐私服务将此状态变化通知所有该权限使用状态变更事件的订阅者。适用于应用完成敏感操作后或退出前台时，通知系统权限使用结束。使用Promise异步回调。
 
-pid需要与[startUsingPermission](#privacymanagerstartusingpermission-1)传入的pid相同。
+pid需要与[startUsingPermission()](#privacymanagerstartusingpermission-1)传入的pid相同。
 
 **起始版本：** 26.0.0
 
@@ -1050,7 +1050,7 @@ pid需要与[startUsingPermission](#privacymanagerstartusingpermission-1)传入�
 | -------------- | ------ | ---- | ------------------------------------ |
 | tokenID        | number | 是   | 目标应用的身份标识。可通过应用[BundleInfo](js-apis-bundleManager-bundleInfo.md)中的[ApplicationInfo](js-apis-bundleManager-applicationInfo.md#applicationinfo-1)的accessTokenId字段获取。该参数必须为大于0的整数，传入0时返回错误码12100001。|
 | permissionName | [Permissions](../../security/AccessToken/app-permissions.md) | 是   | 需要停止使用的权限名称。权限名长度不能超过256个字符，传入无效值时返回错误码12100001。|
-| pid            | number | 否   | 调用方的进程pid，需与[startUsingPermission](#privacymanagerstartusingpermission-1)传入的pid相同。不满足配套关系可能导致API调用失败（错误码12100004）。<br>默认值：-1，表示不根据进程生命周期响应。 |
+| pid            | number | 否   | 调用方的进程pid，需与[startUsingPermission()](#privacymanagerstartusingpermission-1)传入的pid相同。不满足配套关系可能导致API调用失败（错误码12100004）。<br>默认值：-1，表示不根据进程生命周期响应。 |
 | options        | [PermissionUsingOptions](#permissionusingoptions)| 否 | 权限使用可选参数，用于指定扩展身份。当需要标识调用方的扩展身份信息时传入此参数。<br>默认值：enhancedIdentity为空字符串。 |
 
 **返回值：**
@@ -1069,7 +1069,7 @@ pid需要与[startUsingPermission](#privacymanagerstartusingpermission-1)传入�
 | 202 | Not system app. Interface caller is not a system app. |
 | 12100001 | Invalid parameter. The tokenID is 0, the permissionName exceeds 256 characters, the type of the specified tokenID is not of the application type, or the enhancedIdentity in PermissionUsingOptions exceeds 48 characters. |
 | 12100003 | The specified permission does not exist or is not a user_grant permission. |
-| 12100004 | The API is not used in pair with 'startUsingPermission'. |
+| 12100004 | The API is not used in pair with 'startUsingPermission()'. |
 | 12100007 | Service exception. |
 | 12100008 | Out of memory. |
 
@@ -1111,7 +1111,7 @@ stopUsingPermission(tokenID: number, permissionName: Permissions, callback: Asyn
 
 系统应用调用此接口，标记不再使用指定权限。调用成功后，隐私服务将此状态变化通知所有该权限使用状态变更事件的订阅者。适用于应用完成敏感操作后或退出前台时，通知系统权限使用结束。使用callback异步回调。
 
-该接口需与[startUsingPermission](#privacymanagerstartusingpermission-2)配套使用。
+该接口需与[startUsingPermission()](#privacymanagerstartusingpermission-2)配套使用。
 
 **系统接口：** 此接口为系统接口。
 
@@ -1135,10 +1135,10 @@ stopUsingPermission(tokenID: number, permissionName: Permissions, callback: Asyn
 | -------- | -------- |
 | 201 | Permission denied. Interface caller does not have permission "ohos.permission.PERMISSION_USED_STATS". |
 | 202 | Not system app. Interface caller is not a system app. |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
+| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
 | 12100001 | Invalid parameter. The tokenID is 0, the permissionName exceeds 256 characters, or the type of the specified tokenID is not of the application type. |
 | 12100003 | The specified permission does not exist or is not a user_grant permission. |
-| 12100004 | The API is not used in pair with 'startUsingPermission'. |
+| 12100004 | The API is not used in pair with 'startUsingPermission()'. |
 | 12100007 | Service exception. |
 | 12100008 | Out of memory. |
 
@@ -1163,7 +1163,7 @@ privacyManager.stopUsingPermission(tokenID, 'ohos.permission.READ_AUDIO', (err: 
 
 checkPermissionInUse(permissionName: Permissions): boolean
 
-查询指定敏感权限是否正在被使用，可用于权限管理界面展示权限实时使用状态场景。判断依据为当前是否存在通过[startUsingPermission](#privacymanagerstartusingpermission)标记开始使用且尚未通过[stopUsingPermission](#privacymanagerstopusingpermission)标记停止使用的活跃调用。
+查询指定敏感权限是否正在被使用，可用于权限管理界面展示权限实时使用状态场景。判断依据为当前是否存在通过[startUsingPermission()](#privacymanagerstartusingpermission)标记开始使用且尚未通过[stopUsingPermission()](#privacymanagerstopusingpermission)标记停止使用的活跃调用。
 
 **起始版本：** 26.0.0
 
@@ -1219,13 +1219,13 @@ try {
 
 on(type: 'activeStateChange', permissionList: Array&lt;Permissions&gt;, callback: Callback&lt;ActiveChangeResponse&gt;): void
 
-订阅指定权限列表的权限使用状态变更事件。权限使用状态变更由[startUsingPermission](#privacymanagerstartusingpermission)和[stopUsingPermission](#privacymanagerstopusingpermission)调用触发。订阅成功后，当权限使用状态变更时，回调函数会被触发，返回[ActiveChangeResponse](#activechangeresponse)对象，包含权限使用状态变化的详情。使用callback异步回调。
+订阅指定权限列表的权限使用状态变更事件。权限使用状态变更由[startUsingPermission()](#privacymanagerstartusingpermission)和[stopUsingPermission()](#privacymanagerstopusingpermission)调用触发。订阅成功后，当权限使用状态变更时，回调函数会被触发，返回[ActiveChangeResponse](#activechangeresponse)对象，包含权限使用状态变化的详情。使用callback异步回调。
 
 允许相同permissionList订阅多个回调函数。
 
 不允许使用有交集的两个permissionList分别订阅同一个回调函数。即如果两个permissionList包含相同的权限名，则不能使用同一个回调函数进行订阅。
 
-该接口通常与[off](#privacymanageroff)配套使用，当不再需要监听时应调用off取消订阅。
+该接口通常与[off()](#privacymanageroff)配套使用，当不再需要监听时应调用off()取消订阅。
 
 **系统接口：** 此接口为系统接口。
 
@@ -1249,7 +1249,7 @@ on(type: 'activeStateChange', permissionList: Array&lt;Permissions&gt;, callback
 | -------- | -------- |
 | 201 | Permission denied. Interface caller does not have permission "ohos.permission.PERMISSION_USED_STATS". |
 | 202 | Not system app. Interface caller is not a system app. |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
+| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
 | 12100001 | Invalid parameter. The permissionList exceeds the size limit, or the permissionNames in the list are all invalid. |
 | 12100004 | The API is used repeatedly with the same input. |
 | 12100005 | The registration time has exceeded the limit. |
@@ -1282,7 +1282,7 @@ off(type: 'activeStateChange', permissionList: Array&lt;Permissions&gt;, callbac
 
 取消订阅时，若不传入回调函数，则批量删除permissionList下的所有回调函数。
 
-该接口通常与[on](#privacymanageron)配套使用，用于取消通过on创建的监听关系。
+该接口通常与[on()](#privacymanageron)配套使用，用于取消通过on()创建的监听关系。
 
 **系统接口：** 此接口为系统接口。
 
@@ -1295,8 +1295,8 @@ off(type: 'activeStateChange', permissionList: Array&lt;Permissions&gt;, callbac
 | 参数名             | 类型                   | 必填 | 说明                                                          |
 | ------------------ | --------------------- | ---- | ------------------------------------------------------------ |
 | type               | string                | 是   | 取消订阅事件类型，固定为'activeStateChange'，权限使用状态变更事件。   |
-| permissionList | Array&lt;[Permissions](../../security/AccessToken/app-permissions.md)&gt;   | 是   | 取消订阅的权限名列表，为空时表示取消订阅所有的权限状态变化，必须与[on](#privacymanageron)的输入一致。|
-| callback | Callback&lt;[ActiveChangeResponse](#activechangeresponse)&gt; | 否 | 回调函数，返回取消订阅指定tokenId与指定权限名状态变更事件的对象。需与[on](#privacymanageron)传入的callback一致；不传入此参数时，将批量删除permissionList下的所有回调函数。|
+| permissionList | Array&lt;[Permissions](../../security/AccessToken/app-permissions.md)&gt;   | 是   | 取消订阅的权限名列表，为空时表示取消订阅所有的权限状态变化，必须与[on()](#privacymanageron)的输入一致。|
+| callback | Callback&lt;[ActiveChangeResponse](#activechangeresponse)&gt; | 否 | 回调函数，返回取消订阅指定tokenId与指定权限名状态变更事件的对象。需与[on()](#privacymanageron)传入的callback一致；不传入此参数时，将批量删除permissionList下的所有回调函数。|
 
 **错误码：**
 
@@ -1306,9 +1306,9 @@ off(type: 'activeStateChange', permissionList: Array&lt;Permissions&gt;, callbac
 | -------- | -------- |
 | 201 | Permission denied. Interface caller does not have permission "ohos.permission.PERMISSION_USED_STATS". |
 | 202 | Not system app. Interface caller is not a system app. |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
+| 401 | [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
 | 12100001 | Invalid parameter. The permissionList is not in the listening list. |
-| 12100004 | The API is not used in pair with "on". |
+| 12100004 | The API is not used in pair with 'on()'. |
 | 12100007 | Service exception. |
 | 12100008 | Out of memory. |
 
@@ -1482,6 +1482,8 @@ privacyManager.getPermissionUsedTypeInfos(tokenId, permissionName).then((data: A
 | accessRecords  | Array&lt;[UsedRecordDetail](#usedrecorddetail)&gt;         | 否    | 否    | 访问记录集合，仅当flag为FLAG_PERMISSION_USAGE_DETAIL时生效。<br>默认值：查询最近10条成功访问记录。                                 |
 | rejectRecords  | Array&lt;[UsedRecordDetail](#usedrecorddetail)&gt;         | 否    | 否    | 拒绝记录集合，仅当flag为FLAG_PERMISSION_USAGE_DETAIL时生效。<br>默认值：查询最近10条失败或拒绝记录。                                 |
 | enhancedIdentity| string | 否 | 是 | 扩展身份，长度不超过48个字符。<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
+| targetTokenId | number | 否 | 是 | 被自动化控制的目标应用的身份标识。仅在查询自动化控制记录的情况时有效。查询非自动化控制记录时，该值为0。<br>取值限定为整数。<br>默认值：0<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
+| targetBundleName | string | 否 | 是 | 被自动化控制的目标应用的包名。仅在查询自动化控制记录的情况时有效。查询非自动化控制记录时，该值为空字符串。<br>默认值：空<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 
 ## UsedRecordDetail
 
@@ -1502,7 +1504,7 @@ privacyManager.getPermissionUsedTypeInfos(tokenId, permissionName).then((data: A
 
 ## PermissionActiveStatus
 
-表示权限使用状态变化类型的枚举。用于描述权限使用状态的变更类型，在订阅权限使用状态变更事件（通过[on('activeStateChange')](#privacymanageron)）的回调中返回，帮助系统应用感知权限从未使用到前台使用、后台使用的状态切换。
+表示权限使用状态变化类型的枚举。用于描述权限使用状态的变更类型，在订阅权限使用状态变更事件（通过[on()](#privacymanageron)）的回调中返回，帮助系统应用感知权限从未使用到前台使用、后台使用的状态切换。
 
 **系统接口：** 此接口为系统接口。
 
@@ -1571,7 +1573,7 @@ privacyManager.getPermissionUsedTypeInfos(tokenId, permissionName).then((data: A
 | 名称           | 类型                    | 只读 | 可选 | 说明                   |
 | -------------- | ---------------------- | ---- | ---- | --------------------- |
 | usedType | [PermissionUsedType](#permissionusedtype12) | 否 | 是    | 敏感权限使用类型。<br>默认值：NORMAL_TYPE。 |
-| enhancedIdentity | string | 否 | 是 | 扩展身份，用于标识调用方的附加身份信息。当需要区分同一应用下不同调用来源的权限使用记录时传入此字段。长度不超过48个字符，调用[addPermissionUsedRecord](#privacymanageraddpermissionusedrecord)时传入超长值会返回错误码12100001。<br>默认值：空字符串。<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
+| enhancedIdentity | string | 否 | 是 | 扩展身份，用于标识调用方的附加身份信息。当需要区分同一应用下不同调用来源的权限使用记录时传入此字段。长度不超过48个字符，调用[addPermissionUsedRecord()](#privacymanageraddpermissionusedrecord)时传入超长值会返回错误码12100001。<br>默认值：空字符串。<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 
 ## PermissionUsingOptions
 
@@ -1587,4 +1589,4 @@ privacyManager.getPermissionUsedTypeInfos(tokenId, permissionName).then((data: A
 
 | 名称           | 类型                    | 只读 | 可选 | 说明                   |
 | -------------- | ---------------------- | ---- | ---- | --------------------- |
-| enhancedIdentity | string | 否 | 是 | 扩展身份，用于标识调用方的附加身份信息。当需要区分同一应用下不同调用来源的权限使用记录时传入此字段。长度不超过48个字符，调用[startUsingPermission](#privacymanagerstartusingpermission)或[stopUsingPermission](#privacymanagerstopusingpermission)时传入超长值会返回错误码12100001。<br>默认值：空字符串。|
+| enhancedIdentity | string | 否 | 是 | 扩展身份，用于标识调用方的附加身份信息。当需要区分同一应用下不同调用来源的权限使用记录时传入此字段。长度不超过48个字符，调用[startUsingPermission()](#privacymanagerstartusingpermission)或[stopUsingPermission()](#privacymanagerstopusingpermission)时传入超长值会返回错误码12100001。<br>默认值：空字符串。|

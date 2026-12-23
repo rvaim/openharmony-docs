@@ -506,7 +506,7 @@ removeNotificationSlot(slotType: notification.SlotType, callback: AsyncCallback\
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| slotType | [notification.SlotType](../apis-notification-kit/js-apis-notification.md#slottype) | 是 | 通知渠道类型。 |
+| slotType | [notification.SlotType](../apis-notification-kit/js-apis-notificationManager.md#slottype) | 是 | 通知渠道类型。 |
 | callback | AsyncCallback\<void> | 是 | 回调函数，当删除成功，err为undefined；否则为错误对象。 |
 
 **错误码：**
@@ -547,7 +547,7 @@ removeNotificationSlot(slotType: notification.SlotType): Promise\<void>
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| slotType | [notification.SlotType](../apis-notification-kit/js-apis-notification.md#slottype) | 是 | 通知渠道类型。 |
+| slotType | [notification.SlotType](../apis-notification-kit/js-apis-notificationManager.md#slottype) | 是 | 通知渠道类型。 |
 
 **返回值：**
 
@@ -875,6 +875,8 @@ reminderAgentManager.cancelReminderOnDisplay(reminderId).then(() => {
 subscribeReminderState(callback: Callback\<Array\<ReminderState>>): Promise\<void>
 
 订阅代理提醒状态。使用Promise异步回调。
+
+从API版本26.1.0开始，如果应用被挂起或应用退出，系统会保存一份用户对代理提醒通知的处理结果。应用启动时，可通过本接口获取这些历史代理提醒处理结果；此外，当卡片进程刷新触发[onUpdateForm](../apis-form-kit/js-apis-app-form-formExtensionAbility.md#formextensionabilityonupdateform)回调，且该回调的wantParams参数中携带`has_reminder_agent_refresh_data`字段时，也可通过本接口获取历史处理结果。历史处理结果只会下发一次，应用需要做好应用内不同进程间的数据同步。
 
 **需要权限：** ohos.permission.PUBLISH_AGENT_REMINDER
 

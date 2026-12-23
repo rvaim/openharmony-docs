@@ -1,3 +1,11 @@
+---
+kits: ["Ability Kit / 程序框架服务"]
+description: "从全局视角阐述OpenHarmony以组件为中心的进程模型，介绍主进程、ExtensionAbility进程、Render进程及子进程等类型与独立进程配置方式。"
+keywords: [进程模型, 主进程, ExtensionAbility进程, Render进程, 子进程, 独立进程配置, isolationMode, UIAbility]
+doctype: guide
+status: active
+---
+
 # 进程模型概述
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
@@ -47,7 +55,7 @@ OpenHarmony的进程模型则以组件为中心，大多数情况下应用并不
 
 应用启动时创建的第一个独立进程即**主进程**，核心组件默认运行其中。在PC/2in1和Tablet设备上，还可通过如下方式将指定组件配置到主进程之外的其他**独立进程**（拥有独立资源与生命周期，进程间相互隔离，需通过IPC通信）运行，以实现业务隔离或故障隔离：
 
-- **模块独立进程**：对于多HAP的应用，每个HAP的业务相对独立，如果开发者希望不同HAP的UIAbility运行在不同的进程，可以在[module.json5配置文件](../quick-start/module-configuration-file.md#配置文件标签)中将isolationMode字段配置为isolationOnly（只在独立进程中运行，在非PC/2in1设备上应用无法安装）或者isolationFirst（优先在独立进程中运行，PC/2in1设备上在独立进程运行，其他设备上在非独立进程中运行），那么该HAP下的所有UIAbility将运行在统一的独立的进程中。如图2中UIAbilityC运行在“Main Process2”， 而不是“Main Process1”。配置方式详见[模块独立进程](./isolation-process-development-guideline.md#模块独立进程)。
+- **模块独立进程**：对于多HAP的应用，每个HAP的业务相对独立。如果开发者希望不同HAP的UIAbility运行在不同的进程，可以在[module.json5配置文件](../quick-start/module-configuration-file.md#配置文件标签)中将isolationMode字段配置为isolationOnly（只在独立进程中运行，在PC/2in1和Tablet以外的设备上应用无法安装）或者isolationFirst（优先在独立进程中运行，在PC/2in1和Tablet设备上运行于独立进程，在其他设备上运行于非独立进程），那么该HAP下的所有UIAbility将运行在同一个进程中；在PC/2in1和Tablet设备上，该进程为独立进程。如图2中UIAbilityC运行在“Main Process2”，而不是“Main Process1”。配置方式详见[模块独立进程](./isolation-process-development-guideline.md#模块独立进程)。
 
 - **动态指定进程**：当同一HAP中的UIAbility实例需要根据运行时状态（如每个进程最多支持5个实例）动态分配到不同进程时，开发者可以在module.json5配置文件中将该UIAbility的isolationProcess字段配置为true，如图2中的UIAbilityD。系统在启动UIAbilityD实例时，回调[主控进程](ability-terminology.md#masterprocess主控进程)的[onNewProcessRequest](../reference/apis-ability-kit/js-apis-app-ability-abilityStage.md#onnewprocessrequest11)，开发者在该回调中返回自定义的一个进程标识字符串，如果该字符串与之前某次onNewProcessRequest回调返回的字符串相同，则复用该标识所在的进程，否则创建新的进程。如图2中的 “Main Process3”和“Main Process4”则是UIAbilityD运行的多个进程。配置方式详见[动态指定进程](./isolation-process-development-guideline.md#动态指定进程)。
 

@@ -385,7 +385,7 @@ i32a[0] = 0;
 let producer = new worker.ThreadWorker("entry/ets/workers/worker_producer.ts");
 producer.postMessage(sab);
 
-function consumection(e: MessageEvents) {
+function consumer(e: MessageEvents) {
   let sab: SharedArrayBuffer = e.data;
   let i32a = new Int32Array(sab);
   console.info("Customer: received sab");
@@ -510,7 +510,7 @@ Currently, the use of **synchronized** is not supported. In the future, the Asyn
 
 If the following code is executed in the main thread, will the main thread be blocked?
 
-`const response = await reqeust.buildCall().execute<string>();`  
+`const response = await request.buildCall().execute<string>();`  
 
 **Answer**
 
@@ -567,7 +567,7 @@ export class Calc {
   }
   public instanceAdd(a: number, b: number): number {
     let c = a + b;
-    console.log("DynamicImport I'm harLibrary in instanseAdd, %d + %d = %d", a, b, c);
+    console.log("DynamicImport I'm harLibrary in instanceAdd, %d + %d = %d", a, b, c);
     return c;
   }
 }
@@ -599,7 +599,7 @@ AST is an intermediate data structure during compilation. The data is unstable a
 
 The ArkTS worker thread creates an ArkTS engine instance, which occupies extra memory.
 
-In addition, ArkTS provides TaskPool concurrent APIs, which are similar to the thread pool of GCD. Tasks can be executed without thread lifecycle management. Tasks are scheduled to a limited number of worker threads for execution. Multiple tasks share these worker threads (ArkTS engine instances). The system scales in or out the number of worker threads based on the load to maximize the hard performance.
+In addition, ArkTS provides TaskPool concurrent APIs, which are similar to the thread pool of GCD. Tasks can be executed without thread lifecycle management. Tasks are scheduled to a limited number of worker threads for execution. Multiple tasks share these worker threads (ArkTS engine instances). The system scales in or out the number of worker threads based on the load to maximize the hardware performance.
 
 To address the problem that a large number of threads are required, you are advised to:
 
@@ -631,11 +631,7 @@ The four APIs are independent and can be called in any sequence.
 
 ## How do I use a sendable class in HAR?
 
-Use the TS HAR.
-
-**References**
-
-[Building TS Files](../quick-start/har-package.md#building-ts-files)
+For details, see [Rules for Using Sendable in HARs](../arkts-utils/sendable-constraints.md#rules-for-using-sendable-in-hars).
 
 ## When a UI component in the TS HAR is used, an error message is displayed during the build, indicating that the UI component does not meet UI component syntax. What should I do?
 

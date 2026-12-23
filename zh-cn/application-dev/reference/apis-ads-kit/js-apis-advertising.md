@@ -86,14 +86,14 @@ getAdRequestBody(adParams: AdRequestParams[], adOptions: AdOptions): Promise&lt;
 
 | 参数名 | 类型 | 必填 | 说明 | 
 | -------- | -------- | -------- | -------- |
-| adParams | [AdRequestParams](js-apis-advertising.md#adrequestparams)[] | 是 | 广告请求参数。<br/>**说明：** 该接口体的adId参数可以为空。 | 
+| adParams | [AdRequestParams](js-apis-advertising.md#adrequestparams)[] | 是 | 广告请求参数。<br/>**说明：** 该接口的adId参数可以为空。 | 
 | adOptions | [AdOptions](js-apis-advertising.md#adoptions) | 是 | 广告配置参数。 | 
 
 **返回值：**
 
 | 类型 | 说明 | 
 | -------- | -------- |
-| Promise&lt;string&gt; | Promise对象，返回字符类型的广告数据。 | 
+| Promise&lt;string&gt; | Promise对象，返回字符串类型的广告数据。 | 
 
 **错误码：**
 
@@ -153,7 +153,7 @@ parseAdResponse(adResponse: string, listener: MultiSlotsAdLoadListener, context:
 
 **示例：**
 
-其中context的获取方式参见[各类context的获取方式](../../application-models/application-context-stage.md#context的获取方式)。
+其中context的获取方式参见[各类Context的获取方式](../../application-models/application-context-stage.md#context的获取方式)。
 
 ```typescript
 import { common } from '@kit.AbilityKit';
@@ -372,7 +372,7 @@ constructor(context: common.Context)
 
 **示例：**
 
-其中context的获取方式参见[各类context的获取方式](../../application-models/application-context-stage.md#context的获取方式)。
+其中context的获取方式参见[各类Context的获取方式](../../application-models/application-context-stage.md#context的获取方式)。
 
 ```typescript
 import { common } from '@kit.AbilityKit';
@@ -416,7 +416,7 @@ loadAd(adParam: AdRequestParams, adOptions: AdOptions, listener: AdLoadListener)
 
 **示例：**
 
-其中context的获取方式参见[各类context的获取方式](../../application-models/application-context-stage.md#context的获取方式)。
+其中context的获取方式参见[各类Context的获取方式](../../application-models/application-context-stage.md#context的获取方式)。
 
 ```typescript
 import { common } from '@kit.AbilityKit';
@@ -477,7 +477,7 @@ loadAdWithMultiSlots(adParams: AdRequestParams[], adOptions: AdOptions, listener
 
 **示例：**
 
-其中context的获取方式参见[各类context的获取方式](../../application-models/application-context-stage.md#context的获取方式)。
+其中context的获取方式参见[各类Context的获取方式](../../application-models/application-context-stage.md#context的获取方式)。
 
 ```typescript
 import { common } from '@kit.AbilityKit';
@@ -681,9 +681,9 @@ onStatusChanged(status: string, ad: Advertisement, data: string)
 
 | 参数名 | 类型 | 必填 | 说明 | 
 | -------- | -------- | -------- | -------- |
-| status | string | 是 | 广告展示状态。<br/>- onAdLoad：广告加载成功。<br/>- onAdFail：广告加载失败。<br/>- onAdOpen：打开广告。<br/>- onAdClick：点击广告。<br/>- onAdClose：关闭广告。<br/>- onMediaProgress：广告播放进度。<br/>- onMediaStart：广告开始播放。<br/>- onMediaPause：广告暂停播放。<br/>- onMediaStop：广告停止播放。<br/>- onMediaComplete：广告播放完成。<br/>- onMediaCountDown：广告倒计时。<br/>- onMediaError：广告播放失败。<br/>- onLandscape：竖屏状态下点击全屏按钮。<br/>- onPortrait：全屏状态下点击返回按钮。<br/>- onBackClicked：点击返回按钮。 | 
+| status | string | 是 | 广告展示状态。<br/>- onAdLoad：广告加载成功。<br/>- onAdFail：广告加载失败。<br/>- onAdOpen：打开广告。<br/>- onAdClick：点击广告。<br/>- onAdClose：关闭广告。<br/>- onMediaProgress：广告播放进度。<br/>- onMediaStart：广告开始播放。<br/>- onMediaPause：广告暂停播放。<br/>- onMediaStop：广告停止播放。<br/>- onMediaComplete：广告播放完成。<br/>- onMediaCountdown：广告倒计时。<br/>- onMediaError：广告播放失败。<br/>- onLandscape：竖屏状态下点击全屏按钮。<br/>- onPortrait：全屏状态下点击返回按钮。<br/>- onBackClicked：点击返回按钮。 |
 | ad | [Advertisement](js-apis-advertisement.md#advertisement) | 是 | 发生状态变化的广告内容。 | 
-| data | string | 是 | 扩展信息。<br/>当status参数为onAdClose时，data值为关闭原因，关闭原因描述如下：<br/>- adShowEnded：广告展示结束。<br/>- adCloseBtnClicked：点击关闭按钮。<br/>- adSkipBtnClicked：点击跳过。<br/>- adFeedbackClosed：负反馈关闭。<br/>- adBackgroundClosed：开屏切后台关闭。| 
+| data | string | 是 | 扩展信息。<br/>当status参数为onAdClose时，data值为关闭原因，关闭原因描述如下：<br/>- adShowEnded：广告展示结束。<br/>- adCloseBtnClicked：点击关闭按钮。<br/>- adSkipBtnClicked：点击跳过。<br/>- adFeedbackClosed：负反馈关闭。<br/>- adBackgroundClosed：开屏切后台关闭。|
 
 **示例：**
 
@@ -728,8 +728,8 @@ const adInteractionListener: advertising.AdInteractionListener = {
       case 'onMediaComplete':
         hilog.info(0x0000, 'testTag', 'Status is onMediaComplete');
         break;
-      case 'onMediaCountDown':
-        hilog.info(0x0000, 'testTag', 'Status is onMediaCountDown');
+      case 'onMediaCountdown':
+        hilog.info(0x0000, 'testTag', 'Status is onMediaCountdown');
         break;
       case 'onMediaError':
         hilog.info(0x0000, 'testTag', 'Status is onMediaError');
@@ -802,8 +802,8 @@ const adInteractionListener: advertising.AdInteractionListener = {
 
 | 名称 | 类型 | 只读 | 可选 | 说明 | 
 | -------- | -------- | -------- | -------- | -------- |
-| customData | string | 否 | 是 | 媒体自定义数据。用于服务端通知媒体服务器某位用户因为与激励视频广告互动而应予以奖励，从而规避欺骗的行为（不填则不会通知）。 | 
-| userId | string | 否 | 是 | 媒体自定义用户id。用于服务端通知媒体服务器某位用户因为与激励视频广告互动而应予以奖励，从而规避欺骗的行为（不填则不会通知）。 | 
+| customData | string | 否 | 是 | 媒体自定义数据。用于服务端通知媒体服务器某位用户因为与激励广告互动而应予以奖励，从而规避欺骗的行为（不填则不会通知）。 | 
+| userId | string | 否 | 是 | 媒体自定义用户id。用于服务端通知媒体服务器某位用户因为与激励广告互动而应予以奖励，从而规避欺骗的行为（不填则不会通知）。 | 
 | useMobileDataReminder | boolean | 否 | 是 | 使用移动数据播放视频或下载应用时是否弹框通知用户。<br/>- true：弹框通知。<br/>- false：不弹框通知。<br/>- 该参数依赖流量弹窗功能，当前不支持完整功能的使用，暂不确定默认值。 | 
 | mute | boolean | 否 | 是 | 广告视频播放是否静音。<br/>- true：静音播放。<br/>- false：非静音播放。<br/>不填以业务逻辑为准。 | 
 | audioFocusType | number | 否 | 是 | 视频播放过程中获得音频焦点的场景类型。<br/>- 0：视频播放静音、非静音时都获取焦点。<br/>- 1：视频静音播放时不获取焦点。<br/>- 2：视频播放静音、非静音时都不获取焦点。<br/>- 该接口依赖的相关功能当前不支持使用，暂不确定默认值。 | 

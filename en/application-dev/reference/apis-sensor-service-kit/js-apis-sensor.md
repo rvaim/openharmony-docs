@@ -4,7 +4,7 @@
 <!--Owner: @dilligencer-->
 <!--Designer: @LiuChao-->
 <!--Tester: @zhaofangyuan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 The **@ohos.sensor** module is a sensor service module provided by HarmonyOS in Sensor Service Kit. This module provides unified APIs to access sensor data, including data subscription, query, and algorithm calculation for various physical sensors on the device.
 
@@ -6321,7 +6321,7 @@ try {
   }
 } catch(error) {
     let e: BusinessError = error as BusinessError;
-    console.error(`Failed to get singleSensor . Code: ${e.code}, message: ${e.message}`);
+    console.error(`Failed to get list of sensors. Code: ${e.code}, message: ${e.message}`);
 }
 ```
 
@@ -6348,7 +6348,7 @@ For details about the error codes, see [Sensor Error Codes](errorcode-sensor.md)
 | -------- | ------------------------------------------------------------ |
 | 401      | Parameter error.Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed. |
 | 14500101 | Service exception.Possible causes:1. Sensor hdf service exception;2. Sensor service ipc exception;3.Sensor data channel exception. |
-| 14500102 | The sensor is not supported by the device. [since 12]                  |
+| 14500102 | The sensor is not supported by the device. <br>Applicable versions: 12+                  |
 
 **Example**
 
@@ -6407,7 +6407,7 @@ For details about the error codes, see [Sensor Error Codes](errorcode-sensor.md)
 | -------- | ------------------------------------------------------------ |
 | 401      | Parameter error.Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed. |
 | 14500101 | Service exception.Possible causes:1. Sensor hdf service exception;2. Sensor service ipc exception;3.Sensor data channel exception. |
-| 14500102 | The sensor is not supported by the device. [since 12]                   |
+| 14500102 | The sensor is not supported by the device. <br>Applicable versions: 12+                   |
 
 **Example**
 

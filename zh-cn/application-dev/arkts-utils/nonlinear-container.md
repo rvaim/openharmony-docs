@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / 方舟编程语言"]
+kits: ["ArkTS Kit / 方舟编程语言"]
 description: "介绍HashMap、HashSet、TreeMap、TreeSet、LightWeightMap、LightWeightSet、PlainArray等非线性容器的特征对比与使用方法，涵盖哈希、树与轻量结构的差异，帮助开发者选择合适的键值型容器。"
 keywords: [非线性容器, HashMap, HashSet, TreeMap, TreeSet, LightWeightMap, LightWeightSet, PlainArray, 键值型容器]
 doctype: guide
@@ -148,7 +148,7 @@ LightWeightMap支持增、删、改、查操作，常用API如下：
 | 增加元素 | set(key: K, value: V) | 增加一个键值对。 |
 | 访问元素 | get(key: K) | 获取key对应的value值。 |
 | 访问元素 | getIndexOfKey(key: K) | 获取map中指定key的index。 |
-| 访问元素 | getIndexOfValue(value: V) | 获取map中指定value出现的第一个的index。 |
+| 访问元素 | getIndexOfValue(value: V) | 获取map中指定value元素第一次出现的index。 |
 | 访问元素 | keys() | 返回一个迭代器对象，包含map中的所有key值。 |
 | 访问元素 | values() | 返回一个迭代器对象，包含map中的所有value值。 |
 | 访问元素 | entries() | 返回一个迭代器对象，包含map中的所有键值对。 |
@@ -205,7 +205,7 @@ PlainArray支持增、删、改、查操作。常用API如下：
 | 增加元素 | add(key: number,value: T) | 增加一个键值对。 |
 | 访问元素 | get(key: number) | 获取key对应的value值。 |
 | 访问元素 | getIndexOfKey(key: number) | 获取PlainArray中指定key的index。 |
-| 访问元素 | getIndexOfValue(value: T) | 获取PlainArray中指定value出现的第一个的index。 |
+| 访问元素 | getIndexOfValue(value: T) | 获取PlainArray中指定value元素第一次出现的index。 |
 | 访问元素 | getKeyAt(index: number) | 获取指定index对应的key值。 |
 | 访问元素 | getValueAt(index: number) | 获取指定index对应的value值。 |
 | 访问元素 | forEach(callbackFn: (value: T, index?: number, PlainArray?: PlainArray\<T>) => void, thisArg?: Object) | 遍历访问整个PlainArray的元素。 |

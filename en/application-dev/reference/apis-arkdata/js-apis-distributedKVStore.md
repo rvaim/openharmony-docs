@@ -5,7 +5,7 @@
 <!--Designer: @ding_dong_dong-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=1b798c55b9b21ec7c3d1bebc2b3bb18182ba4577 translatedAt=2026-10-19T10:25:42.856Z pushedAt=2026-10-19T11:36:36.149Z nl=1 -->
+<!-- md-trans-meta sourceCommit=79064a529dcbb24018b1647725be4e779b07f641 translatedAt=2026-12-15T13:01:14.725Z pushedAt=2026-12-16T07:52:36.535Z nl=1 -->
 
 The **distributedKVStore** module implements collaboration between databases for different devices that form a Super Device. You can use the APIs provided by this module to save application data to a distributed key-value (KV) store and perform operations, such as adding, deleting, modifying, and querying data, and synchronizing data across devices.
 
@@ -170,6 +170,7 @@ Provides KV store configuration.
 | securityLevel   | [SecurityLevel](#securitylevel) | No   | No  | Security level of the KV store.<br>**System capability**: SystemCapability.DistributedDataManager.KVStore.Core|
 | schema          | [Schema](#schema)               | No   | Yes  | Schema that defines the values stored in the KV store. The default value is **undefined**, which means no schema is used.<br>**System capability**: SystemCapability.DistributedDataManager.KVStore.DistributedKVStore|
 | rootDir<sup>24+</sup> | string                         | No   | Yes | Database file storage path. If it is not set, the default path (context.databaseDir) is used. It cannot be an empty string. When creating or deleting a database, the directory must have the access permission and exist. This parameter is not verified when the database is closed.<br>**System capability**: SystemCapability.DistributedDataManager.KVStore.DistributedKVStore|
+| walStartCheckpointSize | number                            | No    | Yes  | Checkpoint threshold of the WAL file size. When the WAL file size reaches this value, the WAL file content is merged into the main database file. Unit: KB. Value range: [16, 524288]. Default value: 204800. <br>**Note:** A larger value reduces the frequency of triggering write-back, but increases the WAL file size and peak memory usage.<br>**Since:** 26.1.0 <br>**Model restriction:** This interface can be used only in the stage model. <br>**System capability:** SystemCapability.DistributedDataManager.KVStore.Core |
 
 ## BackupConfig<sup>24+</sup>
 
@@ -5371,9 +5372,9 @@ export default class EntryAbility extends UIAbility {
       let deviceIds: string[] = [];
       if (devManager != null) {
         let devices = devManager.getAvailableDeviceListSync();
-        for (let i = 0; i < devices.length; i++) {
-          deviceIds[i] = devices[i].networkId as string;
-        }
+        devices.forEach((device, i) => {
+          deviceIds[i] = device.networkId as string;
+        });
       }
       try {
         if (kvStore != null) {
@@ -5457,9 +5458,9 @@ export default class EntryAbility extends UIAbility {
       let deviceIds: string[] = [];
       if (devManager != null) {
         let devices = devManager.getAvailableDeviceListSync();
-        for (let i = 0; i < devices.length; i++) {
-          deviceIds[i] = devices[i].networkId as string;
-        }
+        devices.forEach((device, i) => {
+          deviceIds[i] = device.networkId as string;
+        });
       }
       try {
         if (kvStore != null) {

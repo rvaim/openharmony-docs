@@ -5,7 +5,7 @@
 <!--Designer: @zhusiyuan2-->
 <!--Tester: @maxiaorong-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=21d7fb018b953ab448f4d22cd451a6c19737d6c2 translatedAt=2026-11-02T00:56:44.713Z pushedAt=2026-11-02T03:15:43.507Z nl=1 -->
+<!-- md-trans-meta sourceCommit=94908b00c3a4241e25a5187a6625efd3ff8417bf translatedAt=2026-12-17T03:49:10.938Z pushedAt=2026-12-18T01:32:03.098Z nl=1 -->
 
 This module provides the capabilities of managing the system pasteboard to support the copy and paste functions. You can use the APIs of this module to operate pasteboard content of the plain text, HTML, URI, Want, pixel map, and other types.
 
@@ -17,6 +17,8 @@ This module provides the capabilities of managing the system pasteboard to suppo
 
 This module provides APIs for system pasteboard management.
 
+Since API version 26.1.0, this module supports copy and paste of streaming files. On the copy side, the metadata of the file is declared using [VirtualFileInfo](#virtualfileinfo), and a callback (**onRead**) for on-demand data reading is registered, so that the copy can be completed without requiring a complete file to be generated. On the paste side, after the pasteboard data is obtained using [getData](#getdata9), [getDataSync](#getdatasync11), or [getDataWithProgress](#getdatawithprogress15), the virtual file URI is obtained from **PasteData** using [getPrimaryUri](#getprimaryuri7) or from **PasteDataRecord** using [getData](#getdata14) (with **type** set to [MIMETYPE_TEXT_URI](#constants)). Then, on-demand data reading is performed using [@ohos.file.fs](../apis-core-file-kit/js-apis-file-fs.md). When **getDataWithProgress** is used, the content of the virtual file can be directly copied to the local device by setting the destination path. During the entire process, the file content is obtained from the copy side by the pasteboard on demand, avoiding loading large files into memory at once.
+
 ## Modules to Import
 
 ```ts
@@ -27,7 +29,7 @@ import { pasteboard } from '@kit.BasicServicesKit';
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
-**System capability**: SystemCapability.MiscServices.Pasteboard
+**System capability:** SystemCapability.MiscServices.Pasteboard
 
 | Name| Type| Value| Description          |
 | ---- | ---- |-----|-------------|
@@ -38,11 +40,312 @@ import { pasteboard } from '@kit.BasicServicesKit';
 | MIMETYPE_TEXT_URI<sup>7+</sup> | string | 'text/uri'   | MIME type of the URI content.|
 | MIMETYPE_PIXELMAP<sup>9+</sup> | string | 'pixelMap'   | MIME type of the pixel map.|
 
+## VirtualItemType
+
+Enumerates the virtual file node types.
+
+**Since:** 26.1.0
+
+**Atomic service API**: Starting from API version 26.1.0, this API supports use in atomic services.
+
+**System capability**: SystemCapability.MiscServices.Pasteboard
+
+**Model restriction**: This API can be used only in the stage model.
+
+| Name | Value | Description |
+| -------- | -------- | -------- |
+| FILE | 0 | File type. |
+| DIR | 1 | Folder type. |
+
+## VirtualBaseItem
+
+Base class for the metadata of virtual file nodes. Both [VirtualFileItem](#virtualfileitem) and [VirtualDirItem](#virtualdiritem) inherit from this type. This type cannot be passed directly as the itemInfo of [VirtualFileInfo](#virtualfileinfo).
+
+**Since:** 26.1.0
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.MiscServices.Pasteboard
+
+**Model restriction**: This API can be used only in the stage model.
+
+### Properties
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.MiscServices.Pasteboard
+
+| Name | Type | Read-Only | Optional | Description |
+| -------- | -------- | -------- | -------- | -------- |
+| name | string | No | No | Name of the file or folder. |
+| type | [VirtualItemType](#virtualitemtype) | Yes | No | Node type. The type of [VirtualFileItem](#virtualfileitem) is fixed to **FILE**, and the type of [VirtualDirItem](#virtualdiritem) is fixed to **DIR**. |
+| modifyTime | Date | No | No | Last modification time. |
+
+## VirtualFileItem
+
+Virtual file metadata, which inherits from [VirtualBaseItem](#virtualbaseitem), with **type** fixed to **FILE**. When copying, you only need to declare the file metadata (such as file name and size) without generating the complete file content. The file content is provided on demand through the onRead callback of [VirtualFileInfo](#virtualfileinfo) when the pasting side reads it.
+
+**Since:** 26.1.0
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.MiscServices.Pasteboard
+
+**Model restriction**: This API can be used only in the stage model.
+
+### Properties
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.MiscServices.Pasteboard
+
+| Name | Type | Read-Only | Optional | Description |
+| -------- | -------- | -------- | -------- | -------- |
+| id | string | No | No | Unique identifier of the file, used to locate the virtual file to be processed in the [onStat](#virtualfileonstat), [onRead](#virtualfileonread), and [onCancel](#virtualfileoncancel) callbacks. |
+| name | string | No | No | Inherited from [VirtualBaseItem](#virtualbaseitem). File name. |
+| type | [VirtualItemType](#virtualitemtype) | Yes | No | Inherited from [VirtualBaseItem](#virtualbaseitem). Node type, which is fixed to **FILE**. |
+| modifyTime | Date | No | No | Inherited from [VirtualBaseItem](#virtualbaseitem). Last modification time. |
+| size | number | No | Yes | File size, in bytes. If not specified, the file size information must be returned by [onStat](#virtualfileonstat) at runtime. |
+
+## VirtualDirItem
+
+Virtual folder metadata, which inherits from [VirtualBaseItem](#virtualbaseitem), with **type** fixed to **DIR**. Folders are only used to organize the hierarchical structure of the virtual file tree. When the paste side accesses files in the folder according to the directory hierarchy, the [onRead](#virtualfileonread) callback of the corresponding file is still triggered to obtain data.
+
+**Since:** 26.1.0
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.MiscServices.Pasteboard
+
+**Model restriction**: This API can be used only in the stage model.
+
+### Properties
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.MiscServices.Pasteboard
+
+| Name | Type | Read-Only | Optional | Description |
+| -------- | -------- | -------- | -------- | -------- |
+| name | string | No | No | Inherited from [VirtualBaseItem](#virtualbaseitem). Folder name. |
+| type | [VirtualItemType](#virtualitemtype) | Yes | No | Inherited from [VirtualBaseItem](#virtualbaseitem). Node type, fixed to **DIR**. |
+| modifyTime | Date | No | No | Inherited from [VirtualBaseItem](#virtualbaseitem). Last modification time. |
+| subItems | Array&lt;[VirtualFileItem](#virtualfileitem) \| [VirtualDirItem](#virtualdiritem)&gt; | No | Yes | Child nodes of the folder. Optional parameter. |
+
+## VirtualFileOnStat
+
+type VirtualFileOnStat = (id: string) =&gt; Promise&lt;[VirtualFileItem](#virtualfileitem)&gt;
+
+Callback type used to obtain the metadata of a specified virtual file.
+
+**Since:** 26.1.0
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.MiscServices.Pasteboard
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | -------- | -------- | -------- |
+| id | string | Yes | Unique identifier of the virtual file to be queried. |
+
+**Return value**
+
+| Type | Description |
+| -------- | -------- |
+| Promise&lt;[VirtualFileItem](#virtualfileitem)&gt; | Promise used to return the metadata object of the virtual file. |
+
+## VirtualFileOnRead
+
+type VirtualFileOnRead = (id: string, offset: number, length: number) =&gt; Promise&lt;Uint8Array&gt;
+
+Callback used to read the content of a specified virtual file on demand.
+
+**Since:** 26.1.0
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.MiscServices.Pasteboard
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | -------- | -------- | -------- |
+| id | string | Yes | Unique identifier of the virtual file to read. |
+| offset | number | Yes | Start position of the read, in bytes. |
+| length | number | Yes | Length of the data to read, in bytes. |
+
+**Return value**
+
+| Type | Description |
+| -------- | -------- |
+| Promise&lt;Uint8Array&gt; | Promise used to return the virtual file data starting from offset with a length of length. |
+
+## VirtualFileOnCancel
+
+type VirtualFileOnCancel = (idList: Array&lt;string&gt;) =&gt; Promise&lt;void&gt;
+
+Callback used to cancel the operation on a specified virtual file.
+
+**Since:** 26.1.0
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.MiscServices.Pasteboard
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | -------- | -------- | -------- |
+| idList | Array&lt;string&gt; | Yes | List of unique identifiers of the virtual files whose operations are to be canceled. |
+
+**Return value**
+
+| Type | Description |
+| -------- | -------- |
+| Promise&lt;void&gt; | Promise that returns no value. |
+
+## VirtualFileInfo
+
+Represents virtual file information, used for copy of streaming files.
+
+The copy-side application writes **VirtualFileInfo** to the pasteboard in URI type (**mimeType** is [MIMETYPE_TEXT_URI](#pasteboardcreatedata9)) through [createData](#pasteboardcreaterecord9), [createRecord](#addrecord9), [addRecord](#addentry14), or [addEntry](#constants). During this process, you only need to declare the file metadata and register callbacks, without generating the complete file content. The operation of writing to the pasteboard completes instantly, which is suitable for scenarios where you do not need to wait for the file to be downloaded or generated when copying large files.
+
+After obtaining the pasteboard data through [getData](#getdata9) or [getDataSync](#getdatasync11), the paste-side application can obtain the virtual file URI from the **uri** attribute of the virtual file entry by calling [getPrimaryUri](#getprimaryuri7) of the returned **PasteData** or [getData](#getdata14) of the entry (with **type** being [MIMETYPE_TEXT_URI](#constants)). It can then use standard file APIs (such as **open**, **read**, and **stat** of [@ohos.file.fs](../apis-core-file-kit/js-apis-file-fs.md)) to read the virtual file. During reading, the **onRead** callback on the copying side is triggered to return data on demand, and the paste side does not need to make any code adaptations for the virtual file.
+
+The virtual file URI is generated by the system when the data is written to the pasteboard through copy APIs such as **setData**. A **PasteData** object created using [createData](#pasteboardcreatedata9) and similar methods does not contain the virtual file URI. The valid virtual file URI can only be obtained from the **PasteData** read using paste APIs such as [getData](#getdata9) and [getDataSync](#getdatasync11).
+
+**Since:** 26.1.0
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.MiscServices.Pasteboard
+
+**Model restriction**: This API can be used only in the stage model.
+
+### Properties
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.MiscServices.Pasteboard
+
+| Name | Type | Read-Only | Optional | Description |
+| -------- | -------- | -------- | -------- | -------- |
+| itemInfo | [VirtualFileItem](#virtualfileitem) \| [VirtualDirItem](#virtualdiritem) | No | No | Metadata of the virtual file or virtual folder. |
+| onStat | [VirtualFileOnStat](#virtualfileonstat) | No | Yes | Callback used to obtain the metadata of the specified virtual file. This parameter is optional. If it is not specified, when itemInfo is [VirtualFileItem](#virtualfileitem), the file size must be specified through **size** during copying. |
+| onRead | [VirtualFileOnRead](#virtualfileonread) | No | No | Callback used to read the content of the specified virtual file on demand. |
+| onCancel | [VirtualFileOnCancel](#virtualfileoncancel) | No | No | Callback used to cancel the operation on the specified virtual file. |
+
+**Example 1:** The copy side copies a single virtual file.
+
+```ts
+import { pasteboard } from '@kit.BasicServicesKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+// Source file content to be copied (in this example, data in memory; in practice, it can be data generated on demand from a network stream, database, or other sources)
+let sourceData = new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8]);
+
+// Construct the virtual file metadata (type is a read-only field whose default value is FILE, so no assignment is required)
+let fileItem: pasteboard.VirtualFileItem = {
+  id: 'file_001',
+  name: 'demo.bin',
+  size: sourceData.length,
+  modifyTime: new Date()
+};
+
+let virtualFile: pasteboard.VirtualFileInfo = {
+  itemInfo: fileItem,
+  // On-demand read callback: invoked by the pasteboard when the paste side reads the file content
+  onRead: (id: string, offset: number, length: number) => {
+    return Promise.resolve(sourceData.slice(offset, offset + length));
+  },
+  // Cancellation callback (mandatory)
+  onCancel: (idList: Array<string>) => {
+    console.info('virtual file cancelled: ' + idList.join(','));
+    return Promise.resolve();
+  }
+};
+
+async function copyVirtualFile(): Promise<void> {
+  try {
+    let data: pasteboard.PasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_URI, virtualFile);
+    let systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
+    await systemPasteboard.setData(data);
+    console.info('setData success');
+  } catch (err) {
+    let e: BusinessError = err as BusinessError;
+    console.error(`Failed to set PasteData. Code: ${e.code}, message: ${e.message}`);
+  }
+}
+```
+
+**Example 2:** The copy side copies a virtual folder (including subfiles and subfolders).
+
+```ts
+import { BusinessError, pasteboard } from '@kit.BasicServicesKit';
+
+let fileData = new Uint8Array(1024);
+
+// Construct each node of the virtual folder tree (type is a read-only field, so no assignment is required: the default value of VirtualFileItem is FILE, and the default value of VirtualDirItem is DIR)
+let textFile: pasteboard.VirtualFileItem = {
+  id: 'file_001',
+  name: 'a.txt',
+  size: fileData.length,
+  modifyTime: new Date()
+};
+let imageFile: pasteboard.VirtualFileItem = {
+  id: 'file_002',
+  name: 'b.jpg',
+  size: 2048,
+  modifyTime: new Date()
+};
+let imageDir: pasteboard.VirtualDirItem = {
+  name: 'images',
+  modifyTime: new Date(),
+  subItems: [imageFile]
+};
+// The root node is a virtual folder, and the folder tree is described by nested subItems
+let rootDir: pasteboard.VirtualDirItem = {
+  name: 'docs',
+  modifyTime: new Date(),
+  subItems: [textFile, imageDir]
+};
+
+let virtualDir: pasteboard.VirtualFileInfo = {
+  itemInfo: rootDir,
+  onRead: (id: string, offset: number, length: number) => {
+    return Promise.resolve(fileData.slice(offset, offset + length));
+  },
+  onCancel: (idList: Array<string>) => {
+    return Promise.resolve();
+  }
+};
+
+async function copyVirtualDir(): Promise<void> {
+  try {
+    let data: pasteboard.PasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_URI, virtualDir);
+    let systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
+    await systemPasteboard.setData(data);
+    console.info('setData success');
+  } catch (err) {
+    let e: BusinessError = err as BusinessError;
+    console.error(`Failed to set PasteData. Code: ${e.code}, message: ${e.message}`);
+  }
+}
+```
+
 ## ValueType<sup>9+</sup>
 
-type ValueType = string | image.PixelMap | Want | ArrayBuffer
+type ValueType = string | image.PixelMap | Want | ArrayBuffer | VirtualFileInfo
 
-Enumerates the value types.
+Represents the allowed data field types. After writing [VirtualFileInfo](#virtualfileinfo) to the pasteboard, calling synchronous APIs (such as **fs.readSync**) on the UI thread will fail immediately to avoid thread self-locking. You are advised to use the corresponding asynchronous APIs instead.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -50,16 +353,17 @@ Enumerates the value types.
 
 | Type| Description|
 | -------- | -------- |
-| string | The value is of the string type.|
-| image.PixelMap | The value is of the [image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md) type.|
-| Want | The value is of the [Want](../apis-ability-kit/js-apis-app-ability-want.md) type.|
-| ArrayBuffer | The value is of the **ArrayBuffer** type.|
+| string | String type.|
+| image.PixelMap | [image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md) type.|
+| Want | [Want](../apis-ability-kit/js-apis-app-ability-want.md) type.|
+| ArrayBuffer | **ArrayBuffer** type.|
+| [VirtualFileInfo](#virtualfileinfo)<sup>26.1.0+</sup> | Represents the type of [VirtualFileInfo](#virtualfileinfo). Since API version 26.1.0, a value of this type can be passed in [createData](#pasteboardcreatedata9), [createRecord](#pasteboardcreaterecord9), [addRecord](#addrecord9), and [addEntry](#addentry14) (the MIME type must be [MIMETYPE_TEXT_URI](#constants)) to implement stream file copy. |
 
 ## pasteboard.createData<sup>9+</sup>
 
 createData(mimeType: string, value: ValueType): PasteData
 
-Creates a **PasteData** object of the specified type and creates a **PasteData** instance based on the input MIME type and data content. After this API is called, the system verifies the MIME type, encapsulates the data content, and returns a **PasteData** object that can be used in subsequent pasteboard operations. The value of **mimeType** can contain a maximum of 1024 bytes, and the value type must match the MIME type. Use this method when you need to save data of a single type (such as plain text, HTML, or images) to the pasteboard. Use the defined constant types (for example, **MIMETYPE_TEXT_PLAIN**) for **mimeType**. If you need to pass data in a custom format, you can use a custom MIME type.
+Constructs a pasteboard content object of a specified type, creating a **PasteData** instance based on the provided MIME type and data content. After this method is called, the system validates the MIME type, encapsulates the data content, and returns a **PasteData** object that can be used for subsequent pasteboard operations. The length of the mimeType parameter cannot exceed 1024 bytes, and the value type must match the mimeType. Use this method when you need to put a single type of data (such as plain text, HTML, or an image) into the pasteboard. For **mimeType**, preferentially use the defined constant types (such as **MIMETYPE_TEXT_PLAIN**). If you need to pass data in a custom format, you can use a custom MIME type. Since API version 26.1.0, passing a value of the [VirtualFileInfo](#virtualfileinfo) type is supported (the MIME type must be [MIMETYPE_TEXT_URI](#constants)) to implement streaming file copy.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -69,7 +373,7 @@ Creates a **PasteData** object of the specified type and creates a **PasteData**
 
 | Name| Type| Mandatory| Description                                                                                                    |
 | -------- | -------- | -------- |--------------------------------------------------------------------------------------------------------|
-| mimeType | string | Yes| MIME type of custom data. The value can be a predefined MIME type listed in [Constants](#constants), including HTML, Want, plain text, URI, and pixel map, or a custom MIME type. The value of **mimeType** cannot exceed 1024 bytes.|
+| mimeType | string | Yes | MIME type corresponding to the pasteboard data. It can be a type defined in [Constants](#constants), including the HTML type, Want type, plain text type, URI type, and PixelMap type, or a custom MIME type. Developers can customize the value of this parameter. The length of mimeType cannot exceed 1024 bytes. |
 | value | [ValueType](#valuetype9) | Yes| Content of custom data. You are advised to select a proper data type based on the actual scenario. Using a large data object will affect the app's copy and paste performance and memory usage. For the **ArrayBuffer** type, you are advised to set a proper data size. For the **PixelMap** type, you are advised to release objects that are no longer used in a timely manner.|
 
 **Return value**
@@ -104,11 +408,35 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
   let pasteData: pasteboard.PasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, dataText);
   ```
 
+**Example 3:** Since API version 26.1.0, **VirtualFileInfo** can be passed in to implement streaming file copy.
+
+  ```ts
+  // Source data generated on demand (in practice, it can be a network stream, database, or other sources)
+  let sourceData = new Uint8Array([1, 2, 3, 4, 5]);
+  let fileItem: pasteboard.VirtualFileItem = {
+    id: 'file_001',
+    name: 'demo.bin',
+    size: sourceData.length,
+    modifyTime: new Date()
+  };
+  let virtualFile: pasteboard.VirtualFileInfo = {
+    itemInfo: fileItem,
+    onRead: (id: string, offset: number, length: number) => {
+      return Promise.resolve(sourceData.slice(offset, offset + length));
+    },
+    onCancel: (idList: Array<string>) => {
+      return Promise.resolve();
+    }
+  };
+  // Build a PasteData object of the stream file type
+  let pasteData: pasteboard.PasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_URI, virtualFile);
+  ```
+
 ## pasteboard.createData<sup>14+</sup>
 
 createData(data: Record&lt;string, ValueType&gt;): PasteData
 
-Creates a **PasteData** object that contains multiple types of data. Multiple MIME data records can be created at a time. After this API is called, the system parses multiple key-value pairs in the record and creates multiple **PasteDataRecord** records. The first MIME type is used as the default type. Data of non-default types is read using [getData](#getdata14). When an application needs to copy multiple types of data (such as text, URI, and HTML) to the pasteboard at the same time, this API can be used to create a **PasteData** object that contains data of multiple MIME types.
+Constructs a pasteboard content object containing multiple types of data, supporting the creation of multiple data entries with different MIME types at one time. After this method is called, the system parses the multiple key-value pairs in **Record** and creates multiple **PasteDataRecord** entries, with the first MIME type serving as the default type. Data of non-default types must be read through the [getData](#getdata14) API. When an application needs to copy multiple different types of data (such as text, URI, and HTML) to the pasteboard simultaneously, it can use this API to construct a pasteboard content object containing multiple MIME types of data at one time.
 
 **System capability**: SystemCapability.MiscServices.Pasteboard
 
@@ -116,7 +444,7 @@ Creates a **PasteData** object that contains multiple types of data. Multiple MI
 
 | Name| Type| Mandatory| Description |
 | -------- |------------------------------------------------| -------- |-----------|
-| data | [Record](../../quick-start/arkts-language-guide-collection-types.md#recordkv-type) &lt;string, [ValueType](#valuetype9)&gt;| Yes| The key of **Record** can be the MIME type corresponding to the pasteboard data, including HTML, Want, plain text, URI, and pixel map defined in [Constants](#constants). Alternatively, the key could be a custom MIME type, whose parameter, the length of **mimeType**, cannot exceed 1024 bytes.<br>The value of **Record** is the data corresponding to the MIME type specified in the key.<br>The first MIME type specified by the key-value in **Record** is used as the default MIME type of the first **PasteDataRecord** in the **PasteData** object. Data of non-default types can be read only by using the [getData](#getdata14) API.|
+| data | [Record](../../quick-start/arkts-language-guide-collection-types.md#recordkv-type)&lt;string, [ValueType](#valuetype9)&gt; | Yes | The key of **Record** is the MIME type corresponding to the pasteboard data. It can be a type defined in [Constants](#constants), including the HTML type, Want type, plain text type, URI type, and PixelMap type. It can also be a custom MIME type. This parameter value can be customized, and the mimeType length cannot exceed 1024 bytes.<br/>The value of **Record** is the data corresponding to the MIME type specified by the key.<br/>The MIME type specified by the first key-value pair in Record is used as the default MIME type of the first **PasteDataRecord** in the **PasteData** object. Data of non-default types can only be read by [getData](#getdata14) when pasting. |
 
 **Return value**
 
@@ -161,8 +489,9 @@ createRecord(mimeType: string, value: ValueType): PasteDataRecord
 
 Creates a data record of the specified type and encapsulates the data record into a **PasteDataRecord** object. After this API is called, the system encapsulates data of the specified MIME type and returns records that can be added to the **PasteData** object. The value of **mimeType** contains a maximum of 1024 bytes. The value type must match the MIME type. For example, if the MIME type is **MIMETYPE_TEXT_PLAIN**, the value must be of the string type. The parameter cannot be empty.
 
-- The created record takes effect only after being added to the [PasteData](#pastedata) object using [addRecord](#addrecord7).
+- The created record takes effect only after being added to the [PasteData](#pastedata) object using [PasteData](#addrecord7).
 - The typical process is as follows: Use [createData](#pasteboardcreatedata9) to create a **PasteData** object, use **createRecord** to create a record, and then use **addRecord** to add the record.
+- Since API version 26.1.0, creating a data entry of URI type (with MIME type [MIMETYPE_TEXT_URI](#constants)) whose value is [VirtualFileInfo](#virtualfileinfo) is supported to implement streaming file copy.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -172,7 +501,7 @@ Creates a data record of the specified type and encapsulates the data record int
 
 | Name| Type| Mandatory| Description               |
 | -------- | -------- | -------- |-------------------|
-| mimeType | string | Yes| MIME type of custom data. The value can be a predefined MIME type listed in [Constants](#constants), including HTML, Want, plain text, URI, and pixel map, or a custom MIME type. The value of **mimeType** cannot exceed 1024 bytes. |
+| mimeType | string | Yes | MIME type corresponding to the pasteboard data. It can be a type defined in [Constants](#constants), including the HTML type, Want type, plain text type, URI type, and PixelMap type. It can also be a custom MIME type. Developers can customize the value of this parameter. The mimeType length cannot exceed 1024 bytes. |
 | value | [ValueType](#valuetype9) | Yes| Data content of the specified type. You are advised to select a proper data type based on the actual scenario. Using a large data object will affect the pasteboard performance and memory usage. For the **ArrayBuffer** type, you are advised to set a proper data size. For the **PixelMap** type, you are advised to release objects that are no longer used in a timely manner.|
 
 **Return value**
@@ -203,7 +532,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
   ```ts
   // Create a PasteData object of the plain text type.
   let pasteData: pasteboard.PasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, 'hello');
-  // Create an URI data record.
+  // Create a URI data record.
   let record: pasteboard.PasteDataRecord = pasteboard.createRecord(pasteboard.MIMETYPE_TEXT_URI, 'file://com.example.myapplication1/data/storage/el2/base/files/file.txt');
   // Replace the first record in the pasteboard.
   pasteData.replaceRecord(0, record);
@@ -213,7 +542,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 getSystemPasteboard(): SystemPasteboard
 
-Obtains a **SystemPasteboard** object and returns a singleton instance of the pasteboard service. After this API is called, the **SystemPasteboard** object can be used to access the read, write, and listening functions of the pasteboard. The same instance is returned each time this API is called. Before calling this API, ensure that the pasteboard service is running properly. Before performing any read or write operation on the pasteboard, you need to call this API to obtain the **SystemPasteboard** object.
+Obtains the system pasteboard object and returns the singleton instance of the pasteboard service. After this method is called, the returned system pasteboard object can be used to access pasteboard functions such as reading, writing, and listening. Each call returns the same instance, and the pasteboard system service must be running normally before the call. Before performing any pasteboard read or write operations, you need to call this method first to obtain the system pasteboard object.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -244,7 +573,7 @@ Enumerates the pasteable ranges of pasteboard data.
 | ---------------------------------- | --- | ------------------------------------------------------------------------------------- |
 | INAPP                              | 0   | Only intra-application pasting is allowed.                                                             |
 | LOCALDEVICE                        | 1   | Paste is allowed in any application.<!--RP1--><!--RP1End-->  |
-| CROSSDEVICE<sup>(deprecated)</sup> | 2   | Paste is allowed in any application.<br>This API is deprecated since API version 12 without any alternative API or method. <!--RP2--><!--RP2End-->|
+| CROSSDEVICE<sup>(deprecated)</sup> | 2   | Pasting is allowed in any application.<br/>Deprecated since API version 12, with no replacement API or method<!--RP2--><!--RP2End-->. |
 
 ## pasteboard.createHtmlData<sup>(deprecated)</sup>
 
@@ -390,7 +719,7 @@ Creates a **PasteDataRecord** object of the HTML text type.
 
 | Type| Description|
 | -------- | -------- |
-| [PasteDataRecord](#pastedatarecord7) | **PasteDataRecord** object of the HTML text type.|
+| [PasteDataRecord](#pastedatarecord7) | Newly created HTML content record.|
 
 **Example**
 
@@ -512,7 +841,7 @@ Defines the properties of all data records on the pasteboard, including the time
 
 ## FileConflictOptions<sup>15+</sup>
 
-Enumerates the options used to resolve file copy conflicts.
+Defines options for file copy conflicts.
 
 **Atomic service API**: This API can be used in atomic services since API version 15.
 
@@ -634,15 +963,15 @@ Obtains parameters when an application uses the file copy capability provided by
 
 | Name               | Type                                         | Read-Only| Optional| Description                                                        |
 | ------------------- | -------------------------------------------- | ---- | ---- | ------------------------------------------------------------ |
-| destUri             | string                                        | No| Yes| URI of the destination directory for the file copied. If file processing is not supported, this parameter is not required. If the application involves complex file processing policies or needs to distinguish file multipathing storage, you are advised not to set this parameter but let the application copy files by itself. This parameter is left empty by default.|
+| destUri             | string                                        | No | Yes | URI corresponding to the destination path of the copied file. If file processing is not supported, this parameter does not need to be set. If the application involves a complex file processing policy or needs to distinguish multi-path storage of files, do set this parameter and let the application complete the file copy process on its own. The default value is empty. |
 | fileConflictOptions | [FileConflictOptions](#fileconflictoptions15) | No| Yes| Options used to resolve file copy conflicts. Set this parameter to **OVERWRITE** when the latest file content must be used in the destination URI. Set this parameter to **SKIP** when the original file in the destination URI needs to be retained to prevent accidental overwriting. The default value is **OVERWRITE**.|
 | progressIndicator   | [ProgressIndicator](#progressindicator15)     | No| No| Progress indicator options. You can use the default progress indicator as required. If this parameter is set to **DEFAULT**, the default system progress indicator is used. If this parameter is set to **NONE**, the app progress indicator is used. Only in the second case, the **progressListener** and **progressSignal** parameters are valid.|
 | progressListener    | [ProgressListener](#progresslistener15)       | No| Yes| Listener for progress data changes, which is used to obtain the pasting progress. This parameter is valid only when **progressIndicator** is set to **NONE**. When **progressIndicator** is set to **DEFAULT**, this parameter is invalid. By default, this parameter is left empty (the progress is not listened to).|
-| progressSignal      | [ProgressSignal](#progresssignal15)           | No| Yes| Function for canceling the paste task. This parameter is valid only when [ProgressIndicator](#progressindicator15) is set to **NONE**. This parameter is left empty by default.|
+| progressSignal      | [ProgressSignal](#progresssignal15)           | No | Yes | Function for canceling the progress. The task can be canceled during the paste process. This parameter takes effect only when the progress indicator option [ProgressIndicator](#progressindicator15) is set to **NONE**. The default value is null. |
 
 ## PasteDataRecord<sup>7+</sup>
 
-Provides **PasteDataRecord** APIs. A **PasteDataRecord** is an abstract definition of the content on the pasteboard. The pasteboard content consists of one or more plain text, HTML, URI, or Want records. The default data type of a **PasteDataRecord** cannot be changed after the record is created. You must specify the correct default data type when creating a **PasteDataRecord**. To update the attributes of a **PasteDataRecord**, use [addEntry](#addentry14).
+Represents the abstract definition of a content record in the pasteboard, which is called an entry. The pasteboard content consists of one or more entries, such as a piece of text content, a piece of HTML, a URI, or a Want. Modifying the value of the default data type of a **PasteDataRecord** after it is created is not supported; the correct value of the default data type should be specified when creating the PasteDataRecord. To refresh the property values of a PasteDataRecord, use [addEntry](#addentry14).
 
 ### Attributes
 
@@ -652,13 +981,13 @@ Provides **PasteDataRecord** APIs. A **PasteDataRecord** is an abstract definiti
 
 | Name| Type| Read-Only| Optional| Description|
 | -------- | -------- | -------- | -------- | -------- |
-| htmlText| string | No| No| HTML text. The value must comply with the standard HTML format. Modifications to this attribute are invalid. To update the attribute value, use [addEntry](#addentry14).|
-| want | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | No| No| Want content. Modifications to this attribute are invalid. To update the attribute value, use [addEntry](#addentry14).|
-| mimeType | string | No| No| Default data type. Modifications to this attribute are invalid.|
-| plainText | string | No| No| Plain text. Modifications to this attribute are invalid. To update the attribute value, use [addEntry](#addentry14).|
-| uri | string | No| No| URI text. The value must comply with the standard URI format. Modifications to this attribute are invalid. To update the attribute value, use [addEntry](#addentry14).|
-| pixelMap<sup>9+</sup> | [image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md) | No| No| Pixel map. Modifications to this attribute are invalid. To update the attribute value, use [addEntry](#addentry14).|
-| data<sup>9+</sup> | Record<string, ArrayBuffer> | No| No| Content of custom data. Modifications to this attribute are invalid.|
+| htmlText| string | No | No | HTML content, which must comply with the standard HTML format. Modification to this property does not take effect. To refresh the property value, use [addEntry](#addentry14). |
+| want | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | No | No | Want content. Modification to this property does not take effect. To refresh the property value, use [addEntry](#addentry14). |
+| mimeType | string | No | No | Default data type. Modification to this property does not take effect. |
+| plainText | string | No | No | Plain text content. Modification to this property does not take effect. To refresh the property value, use [addEntry](#addentry14).|
+| uri | string | No | No | URI content, which must comply with the standard URI format. Modification to this property does not take effect. To refresh the property value, use [addEntry](#addentry14). |
+| pixelMap<sup>9+</sup> | [image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md) | No | No | PixelMap content. Modification to this property does not take effect. To refresh the property value, use [addEntry](#addentry14). |
+| data<sup>9+</sup> | Record<string, ArrayBuffer> | No | No | Custom activation content. Modification to this property does not take effect. |
 
 ### toPlainText<sup>9+</sup>
 
@@ -688,7 +1017,7 @@ console.info(`Succeeded in converting to text. Text: ${text}`);
 
 addEntry(type: string, value: ValueType): void
 
-Adds data of an extra type to **PasteDataRecord**. The MIME type added using this method is not the default type of **Record**. You can only use the [getData](#getdata14) API to read the corresponding data.
+Adds a piece of data of an additional style to a **PasteDataRecord**. The MIME types added in this way are not the default type of **Record**. During this process, the corresponding data can only be read using the [getData](#getdata14) API. Since API version 26.1.0, adding data of URI type (with MIME type [MIMETYPE_TEXT_URI](#constants)) whose value is [VirtualFileInfo](#virtualfileinfo) is supported.
 
 **System capability**: SystemCapability.MiscServices.Pasteboard
 
@@ -696,7 +1025,7 @@ Adds data of an extra type to **PasteDataRecord**. The MIME type added using thi
 
 | Name  | Type| Mandatory| Description               |
 |-------| -------- | -------- |-------------------|
-| type  | string | Yes| MIME type of custom data. The value can be a predefined MIME type listed in [Constants](#constants), including HTML, Want, plain text, URI, and pixel map, or a custom MIME type. The value of **mimeType** cannot exceed 1024 bytes.|
+| Type | string | Yes | MIME type corresponding to the pasteboard data. It can be a type defined in [Constants](#constants), including the HTML type, Want type, plain text type, URI type, and PixelMap type. It can also be a custom MIME type. You can customize this parameter value. The **mimeType** length cannot exceed 1024 bytes. |
 | value | [ValueType](#valuetype9) | Yes| Content of custom data.         |
 
 **Error codes**
@@ -712,7 +1041,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 ```ts
 // Build an HTML string.
 let html = "<!DOCTYPE html>\n" + "<html>\n" + "<head>\n" + "<meta charset=\"utf-8\">\n" + "<title>HTML-PASTEBOARD_HTML</title>\n" + "</head>\n" + "<body>\n" + "    <h1>HEAD</h1>\n" + "    <p></p>\n" + "</body>\n" + "</html>";
-// Create an URI data record.
+// Create a URI data record.
 let record: pasteboard.PasteDataRecord = pasteboard.createRecord(pasteboard.MIMETYPE_TEXT_URI, 'dataability:///com.example.myapplication1/user.txt');
 // Add plain text data.
 record.addEntry(pasteboard.MIMETYPE_TEXT_PLAIN, 'hello');
@@ -724,7 +1053,7 @@ record.addEntry(pasteboard.MIMETYPE_TEXT_HTML, html);
 
 getValidTypes(types: Array&lt;string&gt;): Array&lt;string&gt;
 
-Obtains the intersection of the input MIME type and the MIME type of the pasteboard data. Before pasting, check whether the pasteboard data formats include the formats supported by the app. For example, if the app supports only plain text and HTML, you can call this API to check whether the pasteboard data formats include these formats and determine whether to perform the paste operation based on the returned result.
+Based on the provided MIME type, returns the intersection of the provided MIME type and the MIME types of the data in the pasteboard. Before pasting, check whether the pasteboard data contains formats supported by the application. For example, if an application supports only plain text and HTML formats, it can call this API to check whether the pasteboard data contains these formats and decide whether to perform the paste operation based on the returned result.
 
 **System capability**: SystemCapability.MiscServices.Pasteboard
 
@@ -989,7 +1318,7 @@ systemPasteboard.getData().then((pasteData: pasteboard.PasteData) => {
 
 getPrimaryUri(): string
 
-Obtains the URI of the primary record.
+Obtains the URI content of the first entry. Since API version 26.1.0, if the pasteboard content is data for streaming file copy, this API returns the virtual file URI. The paste side can use the APIs of [@ohos.file.fs](../apis-core-file-kit/js-apis-file-fs.md) (such as **open**, **read**, and **listFile**) to read the file content or directory structure on demand based on the URI.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -1056,7 +1385,7 @@ image.createPixelMap(buffer, opt).then((pixelMap: image.PixelMap) => {
 
 addRecord(record: PasteDataRecord): void
 
-Adds a data record to this pasteboard, and adds its type to **mimeTypes** in [PasteDataProperty](#pastedataproperty7). The parameters cannot be empty. Otherwise, the operation fails.
+Adds an entry to the current pasteboard content, and also adds the entry type to the **mimeTypes** of [PasteDataProperty](#pastedataproperty7). None of the input parameters can be null; otherwise, the entry fails to be obtained.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -1085,7 +1414,7 @@ pasteData.addRecord(htmlRecord);
 
 addRecord(mimeType: string, value: ValueType): void
 
-Adds a data record to this pasteboard, and adds its type to **mimeTypes** in [PasteDataProperty](#pastedataproperty7). The parameters cannot be empty. Otherwise, the operation fails. Use this method to add additional data records to an existing **PasteData** object when the pasteboard needs to contain multiple types of data, for example, plain text and HTML.
+Adds a data content entry to the current pasteboard content, and also adds the data type to the **mimeTypes** of [PasteDataProperty](#pastedataproperty7). None of the input parameters can be null; otherwise, the entry fails to be obtained. When the pasteboard content needs to contain multiple types of data (such as plain text and HTML at the same time), use this method to add additional data entries to an existing **PasteData** object. Since API version 26.1.0, adding a data content entry of URI type (with MIME type [MIMETYPE_TEXT_URI](#constants)) whose value is [VirtualFileInfo](#virtualfileinfo) is supported.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -1105,7 +1434,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ID| Error Message|
 | -------- | -------- |
 | 401      | Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types; 3. Parameter verification failed. |
-| 12900002 | The number of records exceeds the upper limit. <br>**Applicable versions**: 9|
+| 12900002 | The number of records exceeds the upper limit. <br>**Applicable version:** 9 |
 
 **Example**
 
@@ -1322,7 +1651,7 @@ let count: number = pasteData.getRecordCount();
 
 getTag(): string
 
-Obtains the custom tag from the pasteboard. If no custom tag is set, null is returned.
+Obtains the user-defined tag content in the pasteboard content. If no user-defined tag content has been set, an empty string is returned.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -1332,7 +1661,7 @@ Obtains the custom tag from the pasteboard. If no custom tag is set, null is ret
 
 | Type| Description|
 | -------- | -------- |
-| string | Custom tag. If no custom tag is set, null is returned.|
+| string | Custom label content. If no custom label content is set, an empty string is returned. |
 
 **Example**
 
@@ -1355,7 +1684,7 @@ Checks whether the pasteboard contains data of the specified MIME type.
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
-| mimeType | string | Yes| Type of the data to query. The value can be a predefined type listed in [Constants](#constants), including HTML, Want, plain text, URI, and pixel map, or a custom MIME type. The length of the data type string cannot exceed 1024 bytes.|
+| mimeType | string | Yes | Data type to query. It can be a type defined in [Constants](#constants), including the HTML type, Want type, plain text type, URI type, and PixelMap type. It can also be a custom MIME type. The length of the data type string cannot exceed 1024 bytes. |
 
 **Return value**
 
@@ -1401,7 +1730,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ID| Error Message|
 | -------- | -------- |
 | 12900001 | The index is out of range. |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed. |
+| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 
 **Example**
 
@@ -1434,7 +1763,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ID| Error Message|
 | -------- | -------- |
 | 12900001 | The index is out of range. |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed. |
+| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 
 **Example**
 
@@ -1448,7 +1777,7 @@ pasteData.replaceRecord(0, record);
 
 pasteStart(): void
 
-Notifies the pasteboard service to retain the cross-device channel before reading data from the pasteboard. Notifies the pasteboard service to retain the cross-device link before accessing cross-device data in the pasteboard. The cross-device link is used to connect to the peer device and transfer files from the peer device to the local device. If this API is not called, the cross-device link will be automatically disconnected 30 seconds later. It is applicable to the cross-device pasting scenario. This API is used when you need to ensure that the cross-device channel for pasteboard data transfer remains connected for subsequent reading of the pasteboard data from the peer device.
+Before reading the pasteboard data, notifies the pasteboard service to retain the cross-device channel. Before accessing cross-device file data in the pasteboard content, notify the pasteboard service to retain the cross-device link. The cross-device link is used to connect to a remote device and provides the capability to transfer remote-device files to the local device. If this method is not called, the cross-device link is automatically disconnected after 30 seconds. This is applicable to cross-device paste scenarios, when you need to keep the cross-device pasteboard data channel connected for subsequent reading of pasteboard data from the remote device.
 
 - This API must be used with [pasteComplete](#pastecomplete12) in pairs.
 - Calling sequence: Call **pasteStart()** to notify the system to reserve the channel. After data processing is complete, call **pasteComplete()** to notify the system that the processing is complete.
@@ -1477,9 +1806,9 @@ systemPasteboard.getData((err: BusinessError, pasteData: pasteboard.PasteData) =
 
 pasteComplete(): void
 
-Notifies the pasteboard service that the paste is complete, and resources such as the cross-device channel can be released. This API should be called after **pasteStart()** is called and data processing is complete to prevent resource waste. If this API is not called, the cross-device channel may be occupied for a long time, affecting subsequent cross-device paste operations.
+Notifies the pasteboard service that data usage is complete and resources such as the cross-device channel can be released. It should be called after **pasteStart** and after data processing is completed to avoid wasting resources. Failure to call this method may cause the cross-device channel to be occupied for a long time, affecting subsequent cross-device paste operations.
 
-For details about how to use **pasteComplete()** and other APIs, see the following:
+For the sequence of using **pasteComplete** together with other APIs, see:
 1. Obtain the pasteboard data by calling **getData()**.
 2. Reserve the cross-device channel by calling **pasteStart()**.
 3. Use the pasteboard data.
@@ -1664,7 +1993,7 @@ Checks whether the pasteboard contains data of the specified type.
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
-| mimeType | string | Yes| Type of the data to query. The value can be a predefined type listed in [Constants](#constants), including HTML, Want, plain text, URI, and pixel map, or a custom MIME type. The length cannot exceed 1024 bytes.|
+| mimeType | string | Yes | Data type to query. It can be a type defined in [Constants](#constants), including the HTML type, Want type, plain text type, URI type, and PixelMap type, or a custom MIME type. The length cannot exceed 1024 bytes. |
 
 **Return value**
 
@@ -1770,7 +2099,7 @@ const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteb
 
 on(type: 'update', callback: () =&gt;void): void
 
-Subscribes to the content change event of the system pasteboard. After this method is called, the system registers a listener in the pasteboard service. The callback is triggered when content is written, cleared, or modified in the pasteboard. Multiple listeners can be registered. You need to call **off('update')** to unsubscribe from the content change event at a proper time to release resources. This API is called when an app needs to respond to pasteboard content changes in real time, for example, to automatically detect data in a specific format or to implement intelligent paste suggestions.
+Subscribes to the system pasteboard content change event, and triggers the callback of the user program when the content in the system pasteboard changes. After this method is called, the system registers a listener in the pasteboard service, and the callback is triggered when the pasteboard content is written, cleared, or modified. Multiple listeners can be registered, and **off** should be called at an appropriate time to cancel the listening and release resources. Use this method when an application needs to respond to pasteboard content changes in real time, such as automatically detecting data in a specific format in the pasteboard and implementing intelligent paste suggestions.
 
 - Call [off('update')](#offupdate7) to unsubscribe from the content change event of the system pasteboard when it is no longer needed.
 - If the event is not unsubscribed from, the callback function will continuously listen for pasteboard changes, which may cause memory leaks or the callback being triggered from multiple times.
@@ -1850,7 +2179,7 @@ systemPasteboard.off('update', listener);
 
 clearData(callback: AsyncCallback&lt;void&gt;): void
 
-Clears the system pasteboard. This API uses an asynchronous callback to return the result. After this API is called, the system deletes all data from the pasteboard and triggers the registered listener callback **'update'**. After the pasteboard is cleared, it will contain no data, and **false** will be returned for **hasData**. This API can be used to clear the pasteboard asynchronously without blocking the main thread, such as the interaction process that requires the UI response. Unlike the synchronous API [clearDataSync](#cleardatasync11), this API does not block the UI thread and is more suitable for UI interactions.
+Clears the system pasteboard content. This API uses an asynchronous callback to return the result. After this method is called, the system deletes all data in the pasteboard and triggers the registered **'update'** callback. After the clearing succeeds, there is no data in the pasteboard, and the **hasData** method returns false. This is applicable to scenarios that require asynchronously clearing the pasteboard without blocking the main thread, such as interaction flows that prioritize UI responsiveness. Unlike the synchronous API [clearDataSync](#cleardatasync11), this API does not block the UI thread and is more suitable for use in UI interactions.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -1918,7 +2247,7 @@ systemPasteboard.clearData().then((data: void) => {
 
 setData(data: PasteData, callback: AsyncCallback&lt;void&gt;): void
 
-Writes a **PasteData** object to the pasteboard. This API uses an asynchronous callback to return the result. After this API is called, the system writes the data of the **PasteData** object to the pasteboard. After the data is written successfully, other apps can read the data from the pasteboard. The written data will replace the existing data in the pasteboard. This API can be used to write data to the pasteboard asynchronously, such as when the UI response is required or the main thread should not be blocked. Unlike [setDataSync](#setdatasync11), **setData** does not block the UI thread.
+Writes data to the system pasteboard. This API uses an asynchronous callback to return the result. After this method is called, the system writes the **PasteData** object to the system pasteboard. After the write succeeds, other applications can read the pasteboard data. The written data replaces the existing content in the pasteboard. This is applicable to scenarios that require asynchronously writing pasteboard content, such as prioritizing UI responsiveness and avoiding blocking the main thread. Compared with [setDataSync](#setdatasync11), **setData** does not block the UI thread.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -1962,7 +2291,7 @@ systemPasteboard.setData(pasteData, (err, data) => {
 
 setData(data: PasteData): Promise&lt;void&gt;
 
-Writes a **PasteData** object to the pasteboard. This API uses a promise to return the result. This API can be used to write data to the pasteboard asynchronously without blocking the main thread, such as the interaction process that requires the UI response. Unlike the synchronous API [setDataSync](#setdatasync11), this API does not block the UI thread and is more suitable for UI interactions.
+Writes data to the system pasteboard. This API uses a promise to return the result. This is applicable to scenarios that require asynchronously writing to the pasteboard without blocking the main thread, such as interaction flows that prioritize UI responsiveness. Unlike the synchronous API [setDataSync](#setdatasync11), this API does not block the UI thread and is more suitable for calling in UI interactions.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -2011,11 +2340,11 @@ systemPasteboard.setData(pasteData).then((data: void) => {
 
 getData(callback: AsyncCallback&lt;PasteData&gt;): void
 
-Obtains a **PasteData** object from the pasteboard. This API uses an asynchronous callback to return the result. This API uses an asynchronous callback to return the result. After this API is called, the system reads the current content from the pasteboard service and returns a **PasteData** object using a callback. After the data is read successfully, the app can obtain the specific data content (such as text, HTML, and URI) using the **PasteData** object. This API can be used to read data from the pasteboard asynchronously, such as when the UI response is required or the main thread should not be blocked. Compared with [getDataSync](#getdatasync11), **getData** does not block the UI thread and is suitable for processing a large amount of data or remote data.
+Reads the system pasteboard content. This API uses an asynchronous callback to return the result. The pasteboard data is encapsulated into a **PasteData** object and returned. After this method is called, the system reads the current content from the pasteboard service and returns the **PasteData** object through the callback. After the read succeeds, the application can use methods of the **PasteData** object to obtain the specific data content (such as text, HTML, and URI). This is applicable to scenarios that require asynchronously reading pasteboard content, such as prioritizing UI responsiveness and avoiding blocking the main thread. Compared with [getDataSync](#getdatasync11), **getData** does not block the UI thread and is suitable for handling a large amount of data or remote data.
 
-To use the custom control to access the pasteboard content, you must [request the permission to access the pasteboard](../../basic-services/pasteboard/get-pastedata-permission-guidelines.md). Those using [PasteButton](../../security/AccessToken/pastebutton.md) can access the pasteboard content without permission requests.
+When an application uses a custom control to access pasteboard content, it needs to [request the pasteboard access permission](../../basic-services/pasteboard/get-pastedata-permission-guidelines.md). When an application uses the [paste control](../../security/AccessToken/pastebutton.md) to access pasteboard content, no permission is required.
 
-**Required permissions**: ohos.permission.READ_PASTEBOARD
+**Required permissions:** ohos.permission.READ_PASTEBOARD
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -2044,7 +2373,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 // Obtain the SystemPasteboard object.
 const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
-// Read the system clipboard content.
+// Read the system pasteboard content.
 systemPasteboard.getData((err: BusinessError, pasteData: pasteboard.PasteData) => {
     if (err) {
         console.error(`Failed to get PasteData. errorCode: ${err.code}, errorMessage: ${err.message}.`);
@@ -2059,11 +2388,11 @@ systemPasteboard.getData((err: BusinessError, pasteData: pasteboard.PasteData) =
 
 getData(): Promise&lt;PasteData&gt;
 
-Obtains data from the system pasteboard and encapsulates the data into a **PasteData** object. This API uses a promise to return the result. This API can be used to read data from the pasteboard asynchronously, such as when the UI response is required or the main thread should not be blocked. This API can be used when an app needs to read data from the pasteboard using [UnifiedData](../apis-arkdata/js-apis-data-unifiedDataChannel.md#unifieddata).
+Obtains data from the system pasteboard and encapsulates the data into a **PasteData** object. This API uses a promise to return the result. This API can be used to read data from the pasteboard asynchronously, such as when the UI response is required or the main thread should not be blocked.
 
-To use the custom control to access the pasteboard content, you must [request the permission to access the pasteboard](../../basic-services/pasteboard/get-pastedata-permission-guidelines.md). Those using [PasteButton](../../security/AccessToken/pastebutton.md) can access the pasteboard content without permission requests.
+When an application uses a custom control to access pasteboard content, it needs to [request the pasteboard access permission](../../basic-services/pasteboard/get-pastedata-permission-guidelines.md). When an application uses the [paste control](../../security/AccessToken/pastebutton.md) to access pasteboard content, no permission is required.
 
-**Required permissions**: ohos.permission.READ_PASTEBOARD
+**Required permissions:** ohos.permission.READ_PASTEBOARD
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -2091,7 +2420,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 // Obtain the SystemPasteboard object.
 const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
-// Read the system clipboard content.
+// Read the system pasteboard content.
 systemPasteboard.getData().then((pasteData: pasteboard.PasteData) => {
     // Obtain the plain text content from the pasteboard.
     let text: string = pasteData.getPrimaryText();
@@ -2130,7 +2459,7 @@ console.info(`Succeeded in checking the remote data. Result: ${result}`);
 
 hasData(callback:  AsyncCallback&lt;boolean&gt;): void
 
-Checks whether the system pasteboard contains data. This API uses an asynchronous callback to return the result. This API can be used to check whether the pasteboard contains data asynchronously without blocking the main thread, such as the interaction process that requires the UI response. Unlike the synchronous API [hasDataSync](#hasdatasync11), this API does not block the UI thread and is more suitable for UI interactions.
+Determines whether the system pasteboard has content. This API uses an asynchronous callback to return the result. This is applicable to scenarios that require asynchronously determining whether the pasteboard has content without blocking the main thread, such as interaction flows that prioritize UI responsiveness. Unlike the synchronous API [hasDataSync](#hasdatasync11), this API does not block the UI thread and is more suitable for calling in UI interactions.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -2294,7 +2623,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 // Obtain the SystemPasteboard object.
 const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
-// Read the system clipboard content.
+// Read the system pasteboard content.
 systemPasteboard.getPasteData((err: BusinessError, pasteData: pasteboard.PasteData) => {
     if (err) {
         console.error(`Failed to get PasteData. errorCode: ${err.code}, errorMessage: ${err.message}.`);
@@ -2329,7 +2658,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 // Obtain the SystemPasteboard object.
 const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
-// Read the system clipboard content.
+// Read the system pasteboard content.
 systemPasteboard.getPasteData().then((pasteData: pasteboard.PasteData) => {
     // Obtain the plain text content from the pasteboard.
     let text: string = pasteData.getPrimaryText();
@@ -2523,7 +2852,7 @@ try {
 
 getDataSource(): string
 
-Obtains the name of the app that provides the pasteboard data. This method is applicable to scenarios such as security audit, data tracking, and notifying users of the data source.
+Obtains the name of the source application of the pasteboard data. This is applicable to scenarios such as security auditing, data tracking, or prompting the user about the data source.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -2602,7 +2931,7 @@ try {
 
 clearDataSync(): void
 
-Clears data in the system pasteboard. This API returns the result synchronously. This API is used to clear the pasteboard data synchronously in a key service process or confirm the clearing result immediately.
+Clears the system pasteboard content. This is a synchronous API. This is applicable to scenarios that require synchronously clearing pasteboard data in critical business flows, or that require immediate confirmation of the clearing result.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -2632,11 +2961,11 @@ try {
 
 getDataSync(): PasteData
 
-Reads data in the system pasteboard. This API returns the result synchronously. This API is used to obtain pasteboard data synchronously in key service processes or process pasteboard data immediately. Do not call this API on the UI thread to prevent blocking the UI. Use the asynchronous API [getData](#getdata9) to process a large amount of data or remote data.
+Reads the system pasteboard content. This is a synchronous API. This is applicable to scenarios where an application needs to synchronously obtain pasteboard data in critical business flows, or needs to process pasteboard content immediately. Avoid calling this API on the UI thread to prevent blocking the interface. When handling a large amount of data or remote data, you are advised to use the asynchronous API [getData](#getdata9).
 
-To use the custom control to access the pasteboard content, you must [request the permission to access the pasteboard](../../basic-services/pasteboard/get-pastedata-permission-guidelines.md). Those using [PasteButton](../../security/AccessToken/pastebutton.md) can access the pasteboard content without permission requests.
+When an application uses a custom control to access pasteboard content, it needs to [request the pasteboard access permission](../../basic-services/pasteboard/get-pastedata-permission-guidelines.md). When an application uses the [paste control](../../security/AccessToken/pastebutton.md) to access pasteboard content, no permission is required.
 
-**Required permissions**: ohos.permission.READ_PASTEBOARD
+**Required permissions:** ohos.permission.READ_PASTEBOARD
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -2673,7 +3002,7 @@ try {
 
 setDataSync(data: PasteData): void
 
-Writes data to the system pasteboard. This API returns the result synchronously. This API can be used to write data to the pasteboard synchronously in key service processes or confirm the write result immediately.
+Writes data to the system pasteboard. This is a synchronous API. This is applicable to scenarios where an application needs to synchronously complete pasteboard data writing in critical business flows, or needs to immediately confirm the writing result.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -2747,11 +3076,11 @@ try {
 
 getUnifiedData(): Promise&lt;unifiedDataChannel.UnifiedData&gt;
 
-Obtains a **PasteData** object from the pasteboard. This API uses a promise to return the result. This API is used for cross-app data exchange using [UnifiedData](../apis-arkdata/js-apis-data-unifiedDataChannel.md#unifieddata). This API can be used to share data with other apps that support **UnifiedData** or process complex data of multiple types. Compared with [getData](#getdata9), **getUnifiedData** provides more standard data formats.
+Reads the system pasteboard content. This API uses a promise to return the result. This is applicable to scenarios that require using the standardized data structure [UnifiedData](../apis-arkdata/js-apis-data-unifiedDataChannel.md#unifieddata) for cross-application data exchange. Use this API when an application needs to share data with other applications that support **UnifiedData**, or needs to process complex multi-type data. Compared with [getData](#getdata9), **getUnifiedData** provides a more standardized data format.
 
-To use the custom control to access the pasteboard content, you must [request the permission to access the pasteboard](../../basic-services/pasteboard/get-pastedata-permission-guidelines.md). Those using [PasteButton](../../security/AccessToken/pastebutton.md) can access the pasteboard content without permission requests.
+When an application uses a custom control to access pasteboard content, it needs to [request the pasteboard access permission](../../basic-services/pasteboard/get-pastedata-permission-guidelines.md). When an application uses the [paste control](../../security/AccessToken/pastebutton.md) to access pasteboard content, no permission is required.
 
-**Required permissions**: ohos.permission.READ_PASTEBOARD
+**Required permissions:** ohos.permission.READ_PASTEBOARD
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -2796,11 +3125,11 @@ systemPasteboard.getUnifiedData().then((data) => {
 
 getUnifiedDataSync(): unifiedDataChannel.UnifiedData
 
-Reads data in the system pasteboard. This API returns the result synchronously. This API is used for cross-app data exchange using **UnifiedData**. This API can be used to immediately obtain data from the pasteboard in key service processes and share the data with other apps that support **UnifiedData**. The delay in obtaining data from the pasteboard is affected by the data volume and network environment. Therefore, calling this API may take a long time. You are advised to call this API in non-UI threads.
+Reads the system pasteboard content. This is a synchronous API. This is applicable to scenarios that require synchronously using the standardized data structure **UnifiedData** for cross-application data exchange. Use this API when an application needs to immediately obtain pasteboard data in critical service flows and needs to share data with other applications that support **UnifiedData**. Because the latency of obtaining pasteboard data is affected by the data size and network environment, calling this API may take a long time, so you are advised to call it on a non-UI thread.
 
-To use the custom control to access the pasteboard content, you must [request the permission to access the pasteboard](../../basic-services/pasteboard/get-pastedata-permission-guidelines.md). Those using [PasteButton](../../security/AccessToken/pastebutton.md) can access the pasteboard content without permission requests.
+When an application uses a custom control to access pasteboard content, it needs to [request the pasteboard access permission](../../basic-services/pasteboard/get-pastedata-permission-guidelines.md). When an application uses the [paste control](../../security/AccessToken/pastebutton.md) to access pasteboard content, no permission is required.
 
-**Required permissions**: ohos.permission.READ_PASTEBOARD
+**Required permissions:** ohos.permission.READ_PASTEBOARD
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -2839,7 +3168,7 @@ try {
 
 setUnifiedData(data: unifiedDataChannel.UnifiedData): Promise&lt;void&gt;
 
-Writes a **PasteData** object to the pasteboard. This API uses a promise to return the result. This API can be used to write data to the pasteboard asynchronously without blocking the main thread, such as the interaction process that requires the UI response. Unlike the synchronous API [setUnifiedDataSync](#setunifieddatasync12), this API does not block the UI thread and is more suitable for UI interactions.
+Writes data to the system pasteboard. This API uses a promise to return the result. This is applicable to scenarios that require asynchronously writing to the pasteboard without blocking the main thread, such as interaction flows that prioritize UI responsiveness. Unlike the synchronous API [setUnifiedDataSync](#setunifieddatasync12), this API does not block the UI thread and is more suitable for calling in UI interactions.
 
 **System capability**: SystemCapability.MiscServices.Pasteboard
 
@@ -2898,7 +3227,7 @@ systemPasteboard.setUnifiedData(data).then((data: void) => {
 
 setUnifiedDataSync(data: unifiedDataChannel.UnifiedData): void
 
-Writes data to the system pasteboard. This API returns the result synchronously. This API is used for cross-app data exchange using **UnifiedData**. This API can be used to immediately write data to the pasteboard in key service processes and share the data with other apps that support [UnifiedData](../apis-arkdata/js-apis-data-unifiedDataChannel.md#unifieddata).
+Writes data to the system pasteboard. This is a synchronous API. This is applicable to scenarios that require synchronously using the standardized data structure **UnifiedData** for cross-application data exchange. Use this API when an application needs to immediately write pasteboard data in critical business flows and needs to share data with other applications that support [UnifiedData](../apis-arkdata/js-apis-data-unifiedDataChannel.md#unifieddata).
 
 **System capability**: SystemCapability.MiscServices.Pasteboard
 
@@ -2953,11 +3282,10 @@ try {
 
 setAppShareOptions(shareOptions: ShareOption): void
 
-Sets pasteable range of pasteboard data for applications. This API can be used to globally restrict the pasteable scope of pasteboard data generated by the app. For example, a financial app needs to protect sensitive user information.
+Sets the pasting scope of the pasteboard data generated by this application. This is applicable to scenarios where an application needs to globally restrict the pasting scope of the pasteboard data it generates, such as financial applications that need to protect user sensitive information.
 
 - This API is used together with **removeAppShareOptions()**.
 - To delete the configured sharing scope, call **removeAppShareOptions()**.
-- The sharing scope must be deleted from the same place where it was set, ensuring consistency between the setting and deletion of the sharing scope.
 
 **Required permissions**: ohos.permission.MANAGE_PASTEBOARD_APP_SHARE_OPTION
 
@@ -2967,7 +3295,7 @@ Sets pasteable range of pasteboard data for applications. This API can be used t
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
-| shareOptions | [ShareOption](#shareoption9) | Yes| Pasteable range. Only **pasteboard.ShareOption.INAPP** is allowed. If other values are passed, error code 401 is returned.|
+| shareOptions | [ShareOption](#shareoption9) | Yes | Paste range. The parameter can only be set to one of the enum values defined in **pasteboard.ShareOption**. If any other value is passed, error code 401 is returned. |
 
 **Error codes**
 
@@ -2995,7 +3323,7 @@ try {
 
 removeAppShareOptions(): void
 
-Deletes the global pasteable range of the application. This API can be used to delete the previously set pasteable scope and restore the default pasteable scope for pasteboard data.
+Deletes the application-wide pasting scope. This is applicable to scenarios where an application needs to cancel a previously set pasting scope restriction and restore the default pasting scope of the pasteboard data.
 
 - This API must be used together with **setAppShareOptions()**.
 - The sharing scope set by **setAppShareOptions()** is deleted.
@@ -3042,7 +3370,7 @@ Describes the modes supported by the pasteboard.
 
 detectPatterns(patterns: Array&lt;Pattern&gt;): Promise&lt;Array&lt;Pattern&gt;&gt;
 
-Detects [patterns](#pattern13) on the local pasteboard. This API uses a promise to return the result. The local pasteboard data refers to the pasteboard data on the current device, excluding the pasteboard data transferred across devices. This API can be used to check whether the pasteboard contains specific types of data (such as URLs, email addresses, and phone numbers) before pasting, so that the app can perform corresponding processing or provide intelligent prompts.
+Detects the [Pattern](#pattern13) that exist in the **local** pasteboard. This API uses a promise to return the result. The local pasteboard refers to the pasteboard data on the current device, excluding remote pasteboard data transmitted across devices. This is applicable to scenarios where an application needs to detect, before pasting data, whether the pasteboard content contains data of specific types (such as URLs, emails, phone numbers, etc.), so as to perform corresponding processing or provide smart prompts.
 
 **System capability**: SystemCapability.MiscServices.Pasteboard
 
@@ -3064,7 +3392,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. 3. Parameter verification failed. |
+| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 
 **Example**
 
@@ -3122,11 +3450,11 @@ systemPasteboard.getMimeTypes().then((data: Array<string>) => {
 
 getDataWithProgress(params: GetDataParams): Promise&lt;PasteData&gt;
 
-Obtains the pasteboard data and progress. This API uses a promise to return the result. Folders cannot be copied. For the copy operation of large files, you are advised to register a listener to track the copy progress and prevent long waiting time on the UI thread. You are also advised to set a proper destination path to ensure sufficient storage space. This method is applicable to the large file pasting scenario. In this scenario, you can use this callback to display the copy progress or monitor the copy process to cancel the operation when necessary.
+Obtains the pasteboard content and progress. This API uses a promise to return the result. Copying folders is not supported. For large file copy operations, you are advised to set a progress listener to track the copy progress and avoid waiting for a long time on the UI thread. You are also advised to set a reasonable destination path to ensure sufficient storage space. This is applicable to large file paste scenarios. In such scenarios, you can use this callback to display the copy progress, or listen to the copy process so as to cancel the operation when necessary.
 
-To use the custom control to access the pasteboard content, you must [request the permission to access the pasteboard](../../basic-services/pasteboard/get-pastedata-permission-guidelines.md). Those using [PasteButton](../../security/AccessToken/pastebutton.md) can access the pasteboard content without permission requests.
+When an application uses a custom control to access pasteboard content, it needs to [request the pasteboard access permission](../../basic-services/pasteboard/get-pastedata-permission-guidelines.md). When an application uses the [paste control](../../security/AccessToken/pastebutton.md) to access pasteboard content, no permission is required.
 
-**Required permissions**: ohos.permission.READ_PASTEBOARD
+**Required permissions:** ohos.permission.READ_PASTEBOARD
 
 **Atomic service API**: This API can be used in atomic services since API version 15.
 
@@ -3208,7 +3536,7 @@ Obtains the number of pasteboard content changes.
 
 Returns the number of pasteboard content changes if this API is called successfully; returns **0** otherwise.
 
-Even though the pasteboard data expires, or the data becomes empty because of the called [clearDataSync](#cleardatasync11) API, the number of data changes remains.
+When the pasteboard data expires, or the data becomes empty because [clearDataSync](#cleardatasync11) is called, the number of data changes remains unchanged.
 
 When the system is restarted, or the pasteboard service is restarted due to an exception, the number of pasteboard data changes counts from 0. If the same data is copied repeatedly, multiple changes will be recorded.
 
@@ -3239,7 +3567,7 @@ try {
 
 type UpdateCallback = () => void
 
-Callback to be invoked when the pasteboard content changes.
+Represents the callback for pasteboard content changes.
 
 **System capability**: SystemCapability.MiscServices.Pasteboard
 

@@ -10,8 +10,8 @@ status: active
 
 <!--Kit: ArkTS-->
 <!--Subsystem: ArkCompiler-->
-<!--Owner: @oatuwwutao-->
-<!--Designer: @oatuwwutao; @cy917474985-->
+<!--Owner: @jokerxd-liu-->
+<!--Designer: @huyunhui1-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
 
@@ -97,6 +97,8 @@ function getNumBetter(num: number): number {
   return total;
 }
 ```
+
+<!--RP1--><!--RP1End-->
 
 ## 函数
 
@@ -221,6 +223,8 @@ let arrInt: number[] = [1, 2, 3];
 let arrDouble: number[] = [0.1, 0.2, 0.3];
 let arrString: string[] = ['hello', 'world'];
 ```
+
+<!--RP2--><!--RP2End-->
 
 ## 异常
 

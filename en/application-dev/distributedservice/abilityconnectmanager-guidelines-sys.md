@@ -4,9 +4,9 @@
 <!--Subsystem: DistributedSched-->
 <!--Owner: @hobbycao-->
 <!--Designer: @gsxiaowen-->
-<!--Tester: @hanjiawei-->
-<!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=405ff88200c2ec4181f73862bbec8846cb359b2c translatedAt=2026-11-03T07:13:41.907Z pushedAt=2026-11-03T07:13:41.907Z -->
+<!--Tester: @zhaodengqi-->
+<!--Adviser: @hu-zhiqiang1-->
+<!-- md-trans-meta sourceCommit=2e311d414c4202d72ccb3e7c4e2eb75e06e3877a translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 ## Introduction
 
@@ -52,6 +52,8 @@ Cross-device connection management is built on a distributed component managemen
 
 - When devices are logged in with the same account, collaboration is supported between applications with the same or different bundle names. When devices are logged in with different accounts, the system verifies the application AppID, and collaboration is supported only between applications with the same AppID.
 
+- When you initiate a collaborative connection to a Car device from a phone or another device, it connects to the app in the user space of the car's center display by default. You cannot target an app in another user space, such as one associated with a passenger or rear-seat display.
+
 - The byte stream, image, and transport stream capabilities are supported only for system applications.
 
 - After the service collaboration is complete, the collaboration status must be ended in a timely manner. To ensure system security and proper resource utilization, if an application has not requested a continuous task, the collaboration lifecycle will be ended when the screen is locked or the application is switched to the background for more than 5 seconds.
@@ -71,7 +73,7 @@ You have logged in to devices A and B with the same HUAWEI ID and the two device
 
 1. Install [DevEco Studio](https://developer.huawei.com/consumer/en/download/deveco-studio) 4.1 or later on the PC.
 
-2. Update the public-SDK to API 18 or later. For details about how to update the SDK, see [OpenHarmony SDK Upgrade Assistant]( ../tools/openharmony_sdk_upgrade_assistant.md).
+2. Update the public-SDK to API 18 or later. For details about how to update the SDK, see [OpenHarmony SDK Upgrade Assistant](../tools/openharmony-sdk-upgrade-assistant.md).
 
 3. Connect device A and device B to the PC using USB cables.
 
@@ -127,7 +129,7 @@ import {abilityConnectionManager, distributedDeviceManager } from '@kit.Distribu
 
 **Discovering Devices**
 
-The application on device A needs to discover device B and use its [networkId](../reference/apis-distributedservice-kit/js-apis-distributedDeviceManager.md#devicebasicinfo) as the input parameter of the collaboration API. You can call APIs of the distributed device management module to discover and select the peer device. For details, see [Distributed Device Management Development](devicemanager-guidelines.md).
+The application on device A needs to discover device B and use its [networkId](../reference/apis-distributedservice-kit/js-apis-distributedDeviceManager.md#devicebasicinfo) as the input parameter of the collaboration API. You can call APIs of the distributed device management module to discover and select the peer device. For details, see [Querying Device Information](devicemanager-guidelines.md#querying-device-information).
 
 **Initiating a Session Between Applications**
 
@@ -357,7 +359,7 @@ After the applications are successfully connected, you can call **sendImage()** 
           abilityConnectionManager.sendImage(this.sessionId, pixelMap)
         });
       } else {
-        hilog.info(0x0000, 'testTag', 'imageSourceApi is undefined');
+        hilog.error(0x0000, 'testTag', 'imageSourceApi is undefined');
       }
     })
   } catch (error) {
@@ -397,7 +399,7 @@ After the service collaboration is complete, the collaboration status must be en
 
   hilog.info(0x0000, 'testTag', 'disconnectRemoteAbility begin');
   if (this.sessionId == -1) {
-    hilog.info(0x0000, 'testTag', 'Invalid session ID.');
+    hilog.error(0x0000, 'testTag', 'Invalid session ID.');
   return;
   }
   abilityConnectionManager.disconnect(this.sessionId);
@@ -420,7 +422,7 @@ After application development is complete, you can install the application on de
 
 5. Tap the **createStream** button of the application on device A. The application on device B triggers the callback of the **on()** API to receive the transport streams.
 
-6. Tap the **Disconnect** button of the application on device A or device B. The connection between the two devices is disconnected. The callback of the **connect()** API is triggered to report a disconnection event to the applications on both devices.
+6. Tap the **Disconnect** button of the application on device A or device B. The connection between the two devices is disconnected. The **disconnect()** call triggers a callback that reports a disconnection event to the applications on both devices.
 
 ## FAQs
 

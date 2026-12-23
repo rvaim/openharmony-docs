@@ -1,8 +1,8 @@
 # jsvm_types.h
 <!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @yuanxiaogou-->
-<!--Designer: @knightaoko-->
+<!--Owner: @lijin1039-->
+<!--Designer: @lijin1039-->
 <!--Tester: @test_lzz-->
 <!--Adviser: @k1ngqaquuu-->
 
@@ -48,14 +48,15 @@
 | [JSVM_DefineClassOptions](capi-jsvm-jsvm-defineclassoptions.md)                                   | JSVM_DefineClassOptions                 | 定义Class的选项。                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | [JSVM_VM__*](capi-jsvm-jsvm-vm--8h.md)                                                            | JSVM_VM                                 | 表示JavaScript虚拟机实例。                                                                                                                                                                                                                                                                                                                                                                                                          |
 | [JSVM_VMScope__*](capi-jsvm-jsvm-vmscope--8h.md)                                                  | JSVM_VMScope                            | 表示JavaScript虚拟机作用域。                                                                                                                                                                                                                                                                                                                                                                                                         |
-| [JSVM_EnvScope__*](capi-jsvm-jsvm-envscope--8h.md)                                                | JSVM_EnvScope                           | 表示用于控制附加到当前虚拟机实例的环境。只有当线程通过OH_JSVM_OpenEnvScope进入该环境的JSVM_EnvScope后，该环境才对线程的虚拟机实例可用。                                                                                                                                                                                                                                                                                                                                        |
+| [JSVM_EnvScope__*](capi-jsvm-jsvm-envscope--8h.md)                                                | JSVM_EnvScope                           | 表示用于控制附加到当前虚拟机实例的环境。只有当线程通过OH_JSVM_OpenEnvScope()进入该环境的JSVM_EnvScope后，该环境才对线程的虚拟机实例可用。                                                                                                                                                                                                                                                                                                                                        |
 | [JSVM_Script__*](capi-jsvm-jsvm-script--8h.md)                                                    | JSVM_Script                             | 表示一段JavaScript代码。                                                                                                                                                                                                                                                                                                                                                                                                           |
 | [JSVM_Env__*](capi-jsvm-jsvm-env--8h.md)                                                          | JSVM_Env                                | 表示虚拟机特定状态的上下文环境，需要在调用native函数时作为参数传递，并且传递给后续任何的JSVM-API嵌套调用。                                                                                                                                                                                                                                                                                                                                                                |
 | [JSVM_CpuProfiler__*](capi-jsvm-jsvm-cpuprofiler--8h.md)                                          | JSVM_CpuProfiler                        | 表示一个JavaScript CPU时间性能分析器。                                                                                                                                                                                                                                                                                                                                                                                                  |
 | [JSVM_Value__*](capi-jsvm-jsvm-value--8h.md)                                                      | JSVM_Value                              | 表示JavaScript值。                                                                                                                                                                                                                                                                                                                                                                                                              |
 | [JSVM_Data__*](capi-jsvm-jsvm-data--8h.md)                                                        | JSVM_Data                               | 表示一个 JavaScript Data。                                                                                                                                                                                                                                                                                                                                                                                                       |
+| [JSVM_BackingStore__*](capi-jsvm-jsvm-backingstore--8h.md)                                        | JSVM_BackingStore                       | 表示一个与虚拟机无关的共享内存（BackingStore）句柄，持有对SharedArrayBuffer底层内存的一个独立引用，可跨线程、跨虚拟机传递（必须先定义JSVM_EXPERIMENTAL宏才能使用此类型）。                                                                                                                                                                                                                                                                       |
 | [JSVM_Ref__*](capi-jsvm-jsvm-ref--8h.md)                                                          | JSVM_Ref                                | 表示JavaScript值的引用。                                                                                                                                                                                                                                                                                                                                                                                                           |
-| [JSVM_HandleScope__*](capi-jsvm-jsvm-handlescope--8h.md)                                          | JSVM_HandleScope                        | 表示JavaScript值的作用域，用于控制和修改在特定范围内创建的对象的生命周期。通常，JSVM-API值是在JSVM_HandleScope的上下文中创建的。当从JavaScript调用native方法时，将存在默认JSVM_HandleScope。如果用户没有显式创建新的JSVM_HandleScope，将在默认JSVM_HandleScope中创建JSVM-API值。对于native方法执行之外的任何代码调用（例如，在libuv回调调用期间），模块需要在调用任何可能导致创建JavaScript值的函数之前创建一个作用域。JSVM_HandleScope是使用OH_JSVM_OpenHandleScope创建的，并使用OH_JSVM_CloseHandleScope销毁的。关闭作用域代表向GC指示在JSVM_HandleScope作用域的生命周期内创建的所有JSVM_Value将不再从当前堆的栈帧中引用。 |
+| [JSVM_HandleScope__*](capi-jsvm-jsvm-handlescope--8h.md)                                          | JSVM_HandleScope                        | 表示JavaScript值的作用域，用于控制和修改在特定范围内创建的对象的生命周期。通常，JSVM-API值是在JSVM_HandleScope的上下文中创建的。当从JavaScript调用native方法时，将存在默认JSVM_HandleScope。如果用户没有显式创建新的JSVM_HandleScope，将在默认JSVM_HandleScope中创建JSVM-API值。对于native方法执行之外的任何代码调用（例如，在libuv回调调用期间），模块需要在调用任何可能导致创建JavaScript值的函数之前创建一个作用域。JSVM_HandleScope是使用OH_JSVM_OpenHandleScope()创建的，并使用OH_JSVM_CloseHandleScope()销毁的。关闭作用域代表向GC指示在JSVM_HandleScope作用域的生命周期内创建的所有JSVM_Value将不再从当前堆的栈帧中引用。 |
 | [JSVM_EscapableHandleScope__*](capi-jsvm-jsvm-escapablehandlescope--8h.md)                        | JSVM_EscapableHandleScope               | 表示一种特殊类型的handle scope，用于将在特定handle scope内创建的值返回到父作用域。                                                                                                                                                                                                                                                                                                                                                                       |
 | [JSVM_CallbackInfo__*](capi-jsvm-jsvm-callbackinfo--8h.md)                                        | JSVM_CallbackInfo                       | 表示传递给回调函数的不透明数据类型。可用于获取调用该函数的上下文的附加信息。                                                                                                                                                                                                                                                                                                                                                                                      |
 | [JSVM_Deferred__*](capi-jsvm-jsvm-deferred--8h.md)                                                | JSVM_Deferred                           | 表示Promise延迟对象。                                                                                                                                                                                                                                                                                                                                                                                                              |
@@ -91,13 +92,14 @@
 | [JSVM_MessageErrorLevel](#jsvm_messageerrorlevel) | JSVM_MessageErrorLevel | message的报错级别。 |
 | [JSVM_DefineClassOptionsId](#jsvm_defineclassoptionsid) | JSVM_DefineClassOptionsId | 定义Class的选项ID。 |
 | [JSVM_DebugOption](#jsvm_debugoption) | JSVM_DebugOption | 调试选项。 |
+| [JSVM_RawHeapSnapshotFormat](#jsvm_rawheapsnapshotformat) | JSVM_RawHeapSnapshotFormat | 原始堆快照输出格式，JSVM默认输出rawheap v4格式。 |
 
 ### 函数
 
 | 名称                                                                                                                                                                 | typedef关键字 | 描述 |
 |--------------------------------------------------------------------------------------------------------------------------------------------------------------------| -- | -- |
 | [typedef void (JSVM_CDECL* JSVM_Finalize)(JSVM_Env env,void* finalizeData,void* finalizeHint)](#jsvm_finalize)                                                     | JSVM_CDECL* JSVM_Finalize | 函数指针类型，当native类型对象或数据与JS对象被关联时，传入该指针。该函数将会在关联的JS对象被GC回收时被调用，用以执行native的清理动作。 |
-| [typedef void (JSVM_CDECL* JSVM_FinalizeArrayBuffer)(JSVM_Env env,void* finalizeData,void* finalizeHint,bool copied)](#jsvm_finalizearraybuffer)                   | JSVM_CDECL* JSVM_FinalizeArrayBuffer | 函数指针类型，在调用[OH_JSVM_CreateArrayBufferFromExternalMemory](capi-jsvm-h.md#oh_jsvm_createarraybufferfromexternalmemory)接口时，可传入该类型的函数调用。回调函数将会在接口创建的ArrayBuffer对象被GC回收时被调用，用以执行native的清理动作（必须先定义JSVM_EXPERIMENTAL宏才能使用此接口）。 |
+| [typedef void (JSVM_CDECL* JSVM_FinalizeArrayBuffer)(JSVM_Env env,void* finalizeData,void* finalizeHint,bool copied)](#jsvm_finalizearraybuffer)                   | JSVM_CDECL* JSVM_FinalizeArrayBuffer | 函数指针类型，在调用[OH_JSVM_CreateArrayBufferFromExternalMemory()](capi-jsvm-h.md#oh_jsvm_createarraybufferfromexternalmemory)接口时，可传入该类型的函数调用。回调函数将会在接口创建的ArrayBuffer对象被GC回收时被调用，用以执行native的清理动作（必须先定义JSVM_EXPERIMENTAL宏才能使用此接口）。 |
 | [typedef bool (JSVM_CDECL* JSVM_OutputStream)(const char* data,int size,void* streamData)](#jsvm_outputstream)                                                     | JSVM_CDECL* JSVM_OutputStream | 输出流回调的函数指针类型。参数data是指输出的数据指针。参数size是指输出的数据大小。空数据指针指示流的结尾。参数streamData是指与回调一起传递给API函数的指针，该API函数向输出流生成数据。 |
 | [typedef void (JSVM_CDECL* JSVM_HandlerForGC)(JSVM_VM vm, JSVM_GCType gcType, JSVM_GCCallbackFlags flags, void* data)](#jsvm_handlerforgc)                         | JSVM_CDECL* JSVM_HandlerForGC | GC回调的函数指针类型。 |
 | [typedef void (JSVM_CDECL* JSVM_HandlerForHeapThreshold)(JSVM_VM vm, uint64_t threshold, void* data)](#jsvm_handlerforheapthreshold)                         | JSVM_CDECL* JSVM_HandlerForHeapThreshold | 堆内存阈值回调的函数指针类型。 |
@@ -132,7 +134,7 @@ enum JSVM_PropertyAttributes
 | JSVM_ENUMERABLE = 1 << 1                                                              | 该属性是可枚举的。                                           |
 | JSVM_CONFIGURABLE = 1 << 2                                                            | 该属性是可配置的。                                           |
 | JSVM_NO_RECEIVER_CHECK = 1 << 3                                                       | 用于标记本地方法的接收器无需进行检查。如果未设置 JSVM_NO_RECEIVER_CHECK，则该方法仅接受定义类的实例作为接收器，否则会向 JSVM 抛出异常“类型错误：非法调用”。                                           |
-| JSVM_STATIC = 1 << 10                                                                 | 该属性将被定义为类的静态属性，而不是默认的实例属性。这仅由OH_JSVM_DefineClass使用。 |
+| JSVM_STATIC = 1 << 10                                                                 | 该属性将被定义为类的静态属性，而不是默认的实例属性。这仅由OH_JSVM_DefineClass()使用。 |
 | JSVM_DEFAULT_METHOD = JSVM_WRITABLE \| JSVM_CONFIGURABLE                              | 就像JS类中的方法一样，该属性是可配置和可写的，但不可枚举。                      |
 | JSVM_METHOD_NO_RECEIVER_CHECK = JSVM_DEFAULT_METHOD \| JSVM_NO_RECEIVER_CHECK         | 无需检查接收者的类方法。                      |
 | JSVM_DEFAULT_JSPROPERTY = JSVM_WRITABLE \| JSVM_ENUMERABLE \| JSVM_CONFIGURABLE       | 就像JavaScript中通过赋值设置的属性一样，属性是可写、可枚举和可配置的。 |
@@ -418,8 +420,8 @@ enum JSVM_CacheType
 
 | 枚举项 | 描述 |
 | -- | -- |
-| JSVM_CACHE_TYPE_JS | JS 缓存，由接口 OH_JSVM_CreateCodeCache 生成。 |
-| JSVM_CACHE_TYPE_WASM | WebAssembly 缓存，由接口 OH_JSVM_CreateWasmCache 生成。 |
+| JSVM_CACHE_TYPE_JS | JS 缓存，由接口 OH_JSVM_CreateCodeCache() 生成。 |
+| JSVM_CACHE_TYPE_WASM | WebAssembly 缓存，由接口 OH_JSVM_CreateWasmCache() 生成。 |
 
 ### JSVM_MicrotaskPolicy
 
@@ -435,7 +437,7 @@ JSVM 微任务执行策略。
 
 | 枚举项 | 描述 |
 | -- | -- |
-| JSVM_MICROTASK_EXPLICIT = 0 | 调用 OH_JSVM_PerformMicrotaskCheckpoint 方法后微任务执行。 |
+| JSVM_MICROTASK_EXPLICIT = 0 | 调用 OH_JSVM_PerformMicrotaskCheckpoint() 方法后微任务执行。 |
 | JSVM_MICROTASK_AUTO | JS 调用栈为 0 时自动执行微任务。默认模式。 |
 
 ### JSVM_TraceCategory
@@ -595,6 +597,23 @@ enum JSVM_DebugOption
 | -- | -- |
 | JSVM_SCOPE_CHECK | scope校验功能。 |
 
+### JSVM_RawHeapSnapshotFormat
+
+```c
+enum JSVM_RawHeapSnapshotFormat
+```
+
+**描述**
+
+原始堆快照输出格式。JSVM默认输出rawheap v4格式。
+
+**起始版本：** 26.0.1
+
+| 枚举项 | 描述 |
+| -- | -- |
+| JSVM_RAW_HEAP_V3 = 3 | 历史rawheap v3格式，适用于依赖rawheap v3格式的解析端。 |
+| JSVM_RAW_HEAP_V4 = 4 | 优化后的rawheap v4格式，默认使用该格式，需配合支持rawheap v4格式的解析端使用。 |
+
 
 ## 函数说明
 
@@ -624,9 +643,9 @@ typedef void(JSVM_CDECL* JSVM_FinalizeArrayBuffer)(JSVM_Env env,void* finalizeDa
 >
 > 此接口是实验性接口，需定义`JSVM_EXPERIMENTAL`宏后方可使用。
 
-函数指针类型，在调用[OH_JSVM_CreateArrayBufferFromExternalMemory](capi-jsvm-h.md#oh_jsvm_createarraybufferfromexternalmemory)接口时，可传入该类型的函数调用。回调函数将会在关联的ArrayBuffer对象被回收时被调用，用以执行native的清理动作。使用`JSVM_FinalizeArrayBuffer`请遵循以下规则：
+函数指针类型，在调用[OH_JSVM_CreateArrayBufferFromExternalMemory()](capi-jsvm-h.md#oh_jsvm_createarraybufferfromexternalmemory)接口时，可传入该类型的函数调用。回调函数将会在关联的ArrayBuffer对象被回收时被调用，用以执行native的清理动作。使用`JSVM_FinalizeArrayBuffer()`请遵循以下规则：
 
-- 由于`JSVM_FinalizeArrayBuffer`回调函数的调用时机具有不确定性（可能是GC期间，也可能是虚拟机销毁期间等），回调时JSVM环境可能已经销毁，因此`JSVM_FinalizeArrayBuffer`的`env`参数始终是NULL。
+- 由于`JSVM_FinalizeArrayBuffer()`回调函数的调用时机具有不确定性（可能是GC期间，也可能是虚拟机销毁期间等），回调时JSVM环境可能已经销毁，因此`JSVM_FinalizeArrayBuffer()`的`env`参数始终是NULL。
 
 - 回调函数仅做资源释放，不要执行复杂逻辑。回调函数中不能调用其他JSVM API。
 
@@ -666,6 +685,15 @@ GC回调的函数指针类型。
 
 **起始版本：** 18
 
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| [JSVM_VM](capi-jsvm-jsvm-vm--8h.md) vm | [入参]调用JSVM-API的VM实例。 |
+| [JSVM_GCType](#jsvm_gctype) gcType | [入参]GC类型。 |
+| [JSVM_GCCallbackFlags](#jsvm_gccallbackflags) flags | [入参]GC回调标志。 |
+| void* data | [入参]原生指针数据。 |
+
 ### JSVM_HandlerForHeapThreshold()
 
 ```c
@@ -677,6 +705,14 @@ typedef void(JSVM_CDECL* JSVM_HandlerForHeapThreshold)(JSVM_VM vm, uint64_t thre
 堆内存阈值回调的函数指针类型。
 
 **起始版本：** 26.0.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| [JSVM_VM](capi-jsvm-jsvm-vm--8h.md) vm | [入参]堆使用量达到阈值的VM实例。 |
+| uint64_t threshold | [入参]堆使用量阈值（以字节为单位）。 |
+| void* data | [入参]原生指针数据。 |
 
 ### JSVM_HandlerForOOMError()
 
@@ -690,6 +726,14 @@ OOM-Error回调的函数指针类型。
 
 **起始版本：** 18
 
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| const char* location | [入参]OOM错误的位置信息。 |
+| const char* detail | [入参]OOM错误的详细信息。 |
+| bool isHeapOOM | [入参]判断OOM类型是否为堆内存OOM。 |
+
 ### JSVM_HandlerForFatalError()
 
 ```c
@@ -702,6 +746,13 @@ Fatal-Error回调的函数指针类型。
 
 **起始版本：** 18
 
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| const char* location | [入参]Fatal错误的位置信息。 |
+| const char* message | [入参]Fatal错误的信息。 |
+
 ### JSVM_HandlerForPromiseReject()
 
 ```c
@@ -713,5 +764,13 @@ typedef void (JSVM_CDECL* JSVM_HandlerForPromiseReject)(JSVM_Env env, JSVM_Promi
 Promise-Reject回调的函数指针类型。
 
 **起始版本：** 18
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| [JSVM_Env](capi-jsvm-jsvm-env--8h.md) env | [入参]调用该函数的环境。 |
+| [JSVM_PromiseRejectEvent](#jsvm_promiserejectevent) rejectEvent | [入参]promise-reject事件。 |
+| [JSVM_Value](capi-jsvm-jsvm-value--8h.md) rejectInfo | [入参]包含`promise`和`value`两个属性的JS对象。<br>`promise`表示被拒绝的Promise对象的引用。<br>`value`表示与该Promise关联的拒绝原因。 |
 
 

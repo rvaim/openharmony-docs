@@ -2,7 +2,7 @@
 <!--Kit: ArkData-->
 <!--Subsystem: DistributedDataManager-->
 <!--Owner: @jcwen-->
-<!--Designer: @junathuawei1; @zph000-->
+<!--Designer: @xuexuexuehc-->
 <!--Tester: @lj_liujing; @yippo; @logic42-->
 <!--Adviser: @ge-yafang-->
 
@@ -80,19 +80,17 @@ registerTypeDescriptors(typeDescriptors: Array\<TypeDescriptor>): Promise\<void>
 import { uniformTypeDescriptor } from '@kit.ArkData';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-try {
-  const typeDescriptor = new uniformTypeDescriptor.TypeDescriptor();
-  typeDescriptor.typeId = 'com.example.myHap.image';
-  typeDescriptor.belongingToTypes = ['general.image'];
-  typeDescriptor.filenameExtensions = ['.myImage'];
-  typeDescriptor.mimeTypes = ['application/myImage'];
-  typeDescriptor.description = 'myHap defined image type';
-  await uniformTypeDescriptor.registerTypeDescriptors([typeDescriptor]);
+const typeDescriptor = new uniformTypeDescriptor.TypeDescriptor();
+typeDescriptor.typeId = 'com.example.myHap.image';
+typeDescriptor.belongingToTypes = ['general.image'];
+typeDescriptor.filenameExtensions = ['.myImage'];
+typeDescriptor.mimeTypes = ['application/myImage'];
+typeDescriptor.description = 'myHap defined image type';
+uniformTypeDescriptor.registerTypeDescriptors([typeDescriptor]).then(() => {
   console.info('Type descriptors registered successfully.');
-} catch (e) {
-  let error: BusinessError = e as BusinessError;
-  console.error(`registerTypeDescriptors throws an exception. code is ${error.code}, message is ${error.message} `);
-}
+}).catch((e: BusinessError) => {
+  console.error(`registerTypeDescriptors throws an exception. code is ${e.code}, message is ${e.message} `);
+});
 ```
 
 ## uniformTypeDescriptor.unregisterTypeDescriptors<sup>22+</sup>
@@ -140,12 +138,10 @@ unregisterTypeDescriptors(typeIds: Array\<string>): Promise\<void>
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-try {
-  const typeIds = ['com.example.myHap.image'];
-  await uniformTypeDescriptor.unregisterTypeDescriptors(typeIds);
+const typeIds = ['com.example.myHap.image'];
+uniformTypeDescriptor.unregisterTypeDescriptors(typeIds).then(() => {
   console.info('Type descriptors unregistered successfully.');
-} catch (e) {
-  const error: BusinessError = e as BusinessError;
-  console.error(`unregisterTypeDescriptors throws an exception. code is ${error.code}, message is ${error.message}`);
-}
+}).catch((e: BusinessError) => {
+  console.error(`unregisterTypeDescriptors throws an exception. code is ${e.code}, message is ${e.message}`);
+});
 ```

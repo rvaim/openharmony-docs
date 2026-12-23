@@ -886,7 +886,7 @@ onRenderExited(callback: Callback\<OnRenderExitedEvent\>)
 
 多个Web组件可能共享单个渲染进程，每个受影响的Web组件都会触发该回调。
 
-应用处理该回调时，可以调用绑定的webviewController相关接口来恢复页面。例如[refresh](./arkts-apis-webview-WebviewController.md#refresh)、[loadUrl](./arkts-apis-webview-WebviewController.md#loadurl)等。
+应用处理该回调时，可以调用绑定的WebviewController相关接口来恢复页面。例如[refresh](./arkts-apis-webview-WebviewController.md#refresh)、[loadUrl](./arkts-apis-webview-WebviewController.md#loadurl)等。
 
 组件生命周期回调详情可参考[Web组件的生命周期](../../web/web-event-sequence.md)。
 
@@ -1235,9 +1235,14 @@ onZoomChange(callback: OnZoomChangeCallback)
 
 > **说明：**
 >
-> - 通过[setZoomFactor](./arkts-apis-webview-WebviewController.md#setzoomfactor)设置，或[zoomControlAccess](./arkts-basic-components-web-attributes.md#zoomcontrolaccess22)为`true`时通过Ctrl组合键或鼠标滚轮/触摸板缩放，均会触发该回调。
+> - 通过[setZoomFactor](./arkts-apis-webview-WebviewController.md#setzoomfactor)设置，或[zoomControlAccess](./arkts-basic-components-web-attributes.md#zoomcontrolaccess22)为`true`时通过Ctrl+'-/+'或Ctrl+鼠标滚轮/触摸板缩放，均会触发该回调。
+>
 > - 在同一浏览数据上下文中，其他同Host Web组件改变页面缩放倍率后，如果当前Web组件的实际倍率随之变化，也会触发该回调。
+>
+> - 回调中的`oldZoomFactor`和`newZoomFactor`由内部浮点换算得到，可能与对应的预期倍率存在小于`0.001`的数值差异，不影响页面缩放效果。
+>
 > - 页面缩放会缩放文字、图片并重新布局页面；CSS `zoom`不会触发该回调，捏合缩放导致的页面显示比例变化由[onScaleChange](#onscalechange9)通知。
+>
 > - 当前Web组件导航至其他Host时，若实际倍率发生变化则触发回调；实际倍率不变时不会重复触发。
 
 **起始版本：** 26.1.0
@@ -1664,14 +1669,13 @@ onClientAuthenticationRequest(callback: Callback\<OnClientAuthenticationEvent\>)
 | ------ | ------ | ---- | --------------------- |
 | callback  | Callback\<[OnClientAuthenticationEvent](./arkts-basic-components-web-i.md#onclientauthenticationevent12)\> | 是 | 当需要用户提供的SSL客户端证书时触发的回调。  |
 
-  **示例：**
+**示例：**
 
 安装私有凭证以实现双向认证。
 
 ```ts
 // xxx.ets
 import { webview } from '@kit.ArkWeb';
-import { common } from '@kit.AbilityKit';
 import { certificateManager } from '@kit.DeviceCertificateKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
@@ -1680,7 +1684,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 struct Index {
   controller: webview.WebviewController = new webview.WebviewController();
   uiContext : UIContext = this.getUIContext();
-  context : Context | undefined = this.uiContext.getHostContext() as common.UIAbilityContext;
+  context : Context | undefined = this.uiContext.getHostContext();
   uri: string = ''
 
   aboutToAppear(): void {
@@ -1796,14 +1800,14 @@ struct Index {
         try {
           const data = await bundleManager.getBundleInfoForSelf(bundleFlags)
             .catch((err: BusinessError) => {
-              console.error('getBundleInfoForSelf failed. Cause: %{public}s', err.message);
+              console.error(`getBundleInfoForSelf failed. Cause: ${err.message}`);
               return null;
             });
           this.appUid = data?.appInfo?.uid?.toString() ?? '';
-          console.info('getBundleInfoForSelf successfully. Data: %{public}s', JSON.stringify(data));
+          console.info(`getBundleInfoForSelf successfully. Data: ${JSON.stringify(data)}`);
         } catch (err) {
           let message = (err as BusinessError).message;
-          console.error('getBundleInfoForSelf failed: %{public}s', message);
+          console.error(`getBundleInfoForSelf failed: ${message}`);
         }
 
         // 注：需要在MainAbility.ts文件的onCreate函数里添加GlobalContext.getContext().setObject("AbilityContext", this.context)
@@ -1957,12 +1961,11 @@ onVerifyPin(callback: OnVerifyPinCallback)
 | ------ | ------ | ---- | --------------------- |
 | callback  | [OnVerifyPinCallback](./arkts-basic-components-web-t.md#onverifypincallback22) | 是 | 当需要用户进行PIN码认证时触发的回调。  |
 
-  **示例：**
+**示例：**
 
 ```ts
 // xxx.ets
 import { webview } from '@kit.ArkWeb';
-import { common } from '@kit.AbilityKit';
 import { certificateManagerDialog } from '@kit.DeviceCertificateKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
@@ -1971,7 +1974,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 struct Index {
   controller: webview.WebviewController = new webview.WebviewController();
   uiContext : UIContext = this.getUIContext();
-  context : Context | undefined = this.uiContext.getHostContext() as common.UIAbilityContext;
+  context : Context | undefined = this.uiContext.getHostContext();
 
   aboutToAppear(): void {
     webview.WebviewController.setRenderProcessMode(webview.RenderProcessMode.MULTIPLE)
@@ -2053,7 +2056,9 @@ struct Index {
 
 onPermissionRequest(callback: Callback\<OnPermissionRequestEvent\>)
 
-通知收到获取权限请求，需配置"ohos.permission.CAMERA"、"ohos.permission.MICROPHONE"权限。用于自定义权限申请弹窗样式、实现细粒度的权限控制、在特定条件下拒绝或授予权限请求，提供更好的权限管理体验。
+通知收到获取权限请求。用于自定义权限申请弹窗样式、实现细粒度的权限控制、在特定条件下拒绝或授予权限请求，提供更好的权限管理体验。
+
+**需要权限：** ohos.permission.CAMERA 和 ohos.permission.MICROPHONE
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -2313,11 +2318,11 @@ onContextMenuShow(callback: Callback\<OnContextMenuShowEvent, boolean\>)
               console.info(TAG + "x coord = " + event.param.x());
               console.info(TAG + "link url = " + event.param.getLinkUrl());
               this.linkUrl = event.param.getLinkUrl();
+              this.showMenu = true;
+              this.offsetX = 0;
+              this.offsetY = Math.max(this.uiContext.px2vp(event?.param.y() ?? 0), 0);
+              console.info(TAG, `x: ${this.offsetX}, y: ${this.offsetY}`);
             }
-            console.info(TAG, `x: ${this.offsetX}, y: ${this.offsetY}`);
-            this.showMenu = true;
-            this.offsetX = 0;
-            this.offsetY = Math.max(this.uiContext!.px2vp(event?.param.y() ?? 0) - 0, 0);
             return true;
           })
           .bindPopup(this.showMenu,
@@ -2422,11 +2427,14 @@ onContextMenuUpdate(callback: OnContextMenuUpdateCallback)
   @Component
   struct WebComponent {
     controller: webview.WebviewController = new webview.WebviewController();
+    controller_2: webview.WebviewController = new webview.WebviewController();
     private result: WebContextMenuResult | undefined = undefined;
     private param: WebContextMenuParam | undefined = undefined;
     @State offsetX: number = 0;
     @State offsetY: number = 0;
     @State showMenu: boolean = false;
+    @State showNewMenu: boolean = false;
+    @State url: string = 'https://www.baidu.com';
  
     @Builder
     // 构建自定义菜单及触发功能接口
@@ -2460,9 +2468,55 @@ onContextMenuUpdate(callback: OnContextMenuUpdateCallback)
       .width(150)
       .height(450)
     }
+
+    @Builder
+    // 构建自定义菜单及触发功能接口
+    MenuNewBuilder() {
+    // 以垂直列表形式显示的菜单。
+        Menu() {
+          // 展示菜单Menu中具体的item菜单项。
+          MenuItem({
+            content: 'TBD',
+          })
+          .width(100)
+          .height(50)
+          .onClick(() => {
+            this.showNewMenu = false;
+          })
+
+          MenuItem({
+            content: 'copyLink',
+          })
+          .width(100)
+          .height(50)
+          .onClick(() => {
+            this.result?.copyLinkToTextMenu();
+            console.info("new isOverTextFragment=" + this.param?.isOverTextFragment());
+            console.info("new getTextFragmentGeneratedLink=" + this.param?.getTextFragmentGeneratedLink());
+            this.showNewMenu = false;
+          })
  
+          MenuItem({
+            content: 'removeLink',
+          })
+          .width(100)
+          .height(50)
+          .onClick(() => {
+              this.result?.removeFragments();
+              console.info("new shouldOfferLinkToText=" + this.param?.shouldOfferLinkToText());
+              this.showNewMenu = false;
+            })
+      }
+      .width(150)
+      .height(450)
+    }
+
     build() {
       Column() {
+        TextArea().onChange((val:string)=>{
+          this.url = val;
+          console.info("onChange url = " + this.url);
+        }).height("5%")
         Web({ src: 'https://www.baidu.com', controller: this.controller })
         // 触发自定义弹窗
           .onContextMenuShow((event) => {
@@ -2472,7 +2526,7 @@ onContextMenuUpdate(callback: OnContextMenuUpdateCallback)
             }
             this.showMenu = true;
             this.offsetX = 0;
-            this.offsetY = Math.max(px2vp(event?.param.y() ?? 0) - 0, 0);
+            this.offsetY = Math.max(this.getUIContext().px2vp(event?.param.y() ??0),0);
             return true;
           })
           .onContextMenuUpdate((menuItemId, options) => {
@@ -2482,7 +2536,7 @@ onContextMenuUpdate(callback: OnContextMenuUpdateCallback)
           })
           .bindPopup(this.showMenu,
             {
-              builder: this.MenuBuilder(),
+              builder: this.MenuBuilder,
               enableArrow: false,
               placement: Placement.LeftTop,
               mask: false,
@@ -2494,6 +2548,49 @@ onContextMenuUpdate(callback: OnContextMenuUpdateCallback)
               }
             })
           .height("70%")
+
+        Button("在下面的web loadUrl")
+          .onClick(() => {
+              try {
+                // 点击按钮时，通过loadUrl，跳转到url
+                console.info("loadUrl url = " + this.url);
+                this.controller_2.loadUrl(this.url);
+              } catch (error) {
+                console.error(`ErrorCode: ${error}`);
+              }
+            }).height("5%")
+        Web({ src: this.url, controller: this.controller_2 })
+        // 触发自定义弹窗
+          .onContextMenuShow((event) => {
+            if (event) {
+              this.result = event.result
+              this.param = event.param;
+            }
+
+            this.showNewMenu = true;
+            this.offsetX = 0;
+            this.offsetY = Math.max(this.getUIContext().px2vp(event?.param.y() ??0),0);
+            return true;
+          })
+          .bindPopup(this.showNewMenu,
+            {
+              builder: this.MenuNewBuilder,
+              enableArrow: false,
+              placement: Placement.LeftTop,
+              mask: false,
+              onStateChange: (e) => {
+                if (!e.isVisible) {
+                  this.showNewMenu = false;
+                  this.result!.closeContextMenu();
+                }
+              }
+            })
+          .onContextMenuUpdate((menuItemId, options) => {
+            if (menuItemId === WebContextMenuItemId.MENU_COPY_LINK) {
+              console.info("new onContextMenuUpdate enable = " + options?.enable);
+            }
+          })
+          .height("40%")
       }
     }
   }
@@ -2825,7 +2922,7 @@ onWindowNew(callback: Callback\<OnWindowNewEvent\>)
       Column() {
         Web({ src: $rawfile("window.html"), controller: this.controller })
           .javaScriptAccess(true)
-          // 需要使能multiWindowAccess
+          // 需要使能multiWindowAccess。
           .multiWindowAccess(true)
           .allowWindowOpenMethod(true)
           .onWindowNew((event) => {
@@ -3016,7 +3113,7 @@ Web页面触发window.open(url, name)时，会根据name查找是否存在已绑
             }
           })
           .onActivateContent(() => {
-            // 该Web需要展示到前面，建议应用在这里进行tab或window切换的动作展示此web
+            // 该Web需要展示到前面，建议应用在这里进行tab或window切换的动作展示此web。
             console.info("NewWebViewComp onActivateContent")
           })
       }.height("50%")
@@ -3034,7 +3131,7 @@ Web页面触发window.open(url, name)时，会根据name查找是否存在已绑
         Web({ src: $rawfile("window.html"), controller: this.controller })
           .javaScriptAccess(true)
           .allowWindowOpenMethod(true)
-          // 需要使能multiWindowAccess
+          // 需要使能multiWindowAccess。
           .multiWindowAccess(true)
           .onWindowNew((event) => {
             if (this.dialogController) {
@@ -5083,7 +5180,7 @@ struct WebComponent {
 }
 ```
 
-> **示例说明：**
+> **说明：**
 >
 > 示例中使用的`iframe_error.html`文件与[setErrorPageEnabled](./arkts-apis-webview-WebviewController.md#seterrorpageenabled)示例中相同，需放置在应用资源的`resources/rawfile/`目录下。
 
@@ -5293,11 +5390,11 @@ Web组件检测到白屏时触发此回调。
 
 onMonitoredBlankScreen(callback: OnMonitorBlankScreenCallback)
 
-Web组件检测到白屏时会触发回调。
+Web组件监测到白屏并完成根因归因时会触发回调。
 
 > **说明：**
 >
-> - 需配合[enableBlankScreenMonitor](./arkts-basic-components-web-attributes.md#enableblankscreenmonitor)使用。未开启白屏检测时，不会触发本回调。
+> - 需配合[enableBlankScreenMonitor](./arkts-basic-components-web-attributes.md#enableblankscreenmonitor)使用。未开启白屏监控时，不会触发本回调。
 
 **起始版本：** 26.0.1
 
@@ -5309,7 +5406,7 @@ Web组件检测到白屏时会触发回调。
 
 | 参数名        | 类型    | 必填   | 说明          |
 | ---------- | ------- | ---- | ------------- |
-| callback | [OnMonitorBlankScreenCallback](./arkts-basic-components-web-t.md#onmonitorblankscreencallback) | 是 | 检测到白屏时触发。事件对象包含页面URL、白屏根因、归因详情等诊断信息。 |
+| callback | [OnMonitorBlankScreenCallback](./arkts-basic-components-web-t.md#onmonitorblankscreencallback) | 是 | 监测到白屏时触发。事件对象包含页面URL、白屏根因、归因详情等诊断信息。 |
 
 **示例：**
 
@@ -5344,7 +5441,7 @@ onRenderExited(callback: (event?: { detail: object }) => boolean)
 
 多个Web组件可能共享单个渲染进程，每个受影响的Web组件都会触发该回调。
 
-应用处理该回调时，可以调用绑定的WebViewController接口来恢复页面。例如[refresh](./arkts-apis-webview-WebviewController.md#refresh)、[loadUrl](./arkts-apis-webview-WebviewController.md#loadurl)等。
+应用处理该回调时，可以调用绑定的WebviewController接口来恢复页面。例如[refresh](./arkts-apis-webview-WebviewController.md#refresh)、[loadUrl](./arkts-apis-webview-WebviewController.md#loadurl)等。
 
 详情可参考[Web组件的生命周期](../../web/web-event-sequence.md)。
 
@@ -5366,7 +5463,7 @@ onCameraCaptureStateChange(callback: OnCameraCaptureStateChangeCallback)
 
 通知应用当前网页的摄像头状态，摄像头有三个状态：无状态、捕获中、暂停中。使用callback异步回调。
 
-可以通过startCamera，stopCamera，closeCamera这三个接口来切换摄像头的状态。这三个接口分别对应开启，暂停，停止摄像头功能。示例使用场景详见[startCamera](arkts-apis-webview-WebviewController.md#startcamera12)。
+可以通过startCamera，stopCamera，closeCamera这三个接口来切换摄像头的状态。这三个接口分别对应开启、暂停、停止摄像头功能。示例使用场景详见[startCamera](arkts-apis-webview-WebviewController.md#startcamera12)。
 
 > **说明：**
 >
@@ -5546,6 +5643,10 @@ onMicrophoneCaptureStateChange(callback: OnMicrophoneCaptureStateChangeCallback)
     aboutToAppear(): void {
       let context: Context | undefined = this.uiContext.getHostContext() as common.UIAbilityContext;
       atManager.requestPermissionsFromUser(context, ['ohos.permission.MICROPHONE'], (err: BusinessError, data: PermissionRequestResult) => {
+        if (err) {
+          console.error(`requestPermissionsFromUser failed, Code: ${err.code}, Message: ${err.message}`);
+          return;
+        }
         console.info('data:' + JSON.stringify(data));
         console.info('data permissions:' + data.permissions);
         console.info('data authResults:' + data.authResults);

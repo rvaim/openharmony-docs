@@ -3,8 +3,8 @@
 <!--Subsystem: DistributedSched-->
 <!--Owner: @hobbycao-->
 <!--Designer: @gsxiaowen-->
-<!--Tester: @hanjiawei-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Tester: @zhaodengqi-->
+<!--Adviser: @hu-zhiqiang1-->
 
 
 ## 简介
@@ -47,6 +47,8 @@
 - 仅限于API version 18及以上版本设备。
 
 - 双端设备登录同账号的场景下，支持相同或不同bundleName的应用间协同；非同账号场景下，系统侧会校验应用AppID，仅支持相同AppID的应用间协同。
+
+- 从Phone等设备向Car设备发起协同连接时，默认连接Car设备中控屏所在用户空间的应用，不支持指定副驾屏、后排屏等其它用户空间的应用作为协同连接目标。
 <!--Del-->
 - 字节流、图片以及传输流的能力仅支持系统应用。
 <!--DelEnd-->
@@ -68,7 +70,7 @@
 ### 搭建环境
 
 1. 在PC上安装[DevEco Studio](https://developer.huawei.com/consumer/cn/download/deveco-studio)，要求版本在4.1及以上。
-2. 将public-SDK更新到API 18或以上<!--Del-->，更新SDK的具体操作可参见[更新指南](../tools/openharmony-sdk-upgrade-assistant.md)<!--DelEnd-->。
+2. 将public-SDK更新到API 18或以上。
 3. 用USB线缆将任意一台调试设备（设备A或者设备B）连接到PC。
 4. 打开设备A和设备B的Wi-Fi和蓝牙。如果登录同一个华为账号，则设备间会进行自组网；非同账号环境下，需先通过[设备发现](devicemanager-guidelines.md#设备发现开发指导)和[设备绑定](devicemanager-guidelines.md#设备绑定开发指导)建立可信关系以完成组网。
 
@@ -140,7 +142,6 @@ import {abilityConnectionManager, distributedDeviceManager } from '@kit.Distribu
 let dmClass: distributedDeviceManager.DeviceManager;
 
 function initDmClass(): void {
-  // 其中createDeviceManager接口为系统API
   try {
     dmClass = distributedDeviceManager.createDeviceManager('com.example.remotephotodemo');
   } catch (err) {
@@ -174,42 +175,42 @@ function getRemoteDeviceId(): string | undefined {
 <!-- @[source_2](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedCollab/entry/src/main/ets/pages/Index.ets) -->
 
 ``` TypeScript
-  createSession(): void {
-    // 定义peer信息
-    const peerInfo: abilityConnectionManager.PeerInfo = {
-      deviceId: getRemoteDeviceId()!,
-      bundleName: 'com.example.myapplication',
-      moduleName: 'entry',
-      abilityName: 'EntryAbility',
-    };
-    const myRecord: Record<string, string> = {
-      'newKey1': 'value1',
-    };
+createSession(): void {
+  // 定义peer信息
+  const peerInfo: abilityConnectionManager.PeerInfo = {
+    deviceId: getRemoteDeviceId()!,
+    bundleName: 'com.example.myapplication',
+    moduleName: 'entry',
+    abilityName: 'EntryAbility',
+  };
+  const myRecord: Record<string, string> = {
+    'newKey1': 'value1',
+  };
 
-    // 定义连接选项
-    const connectOption: abilityConnectionManager.ConnectOptions = {
-      needSendData: true,
-      startOptions: abilityConnectionManager.StartOptionParams.START_IN_FOREGROUND,
-      parameters: myRecord
-    };
-    console.info(TAG + JSON.stringify(peerInfo))
-    console.info(TAG + JSON.stringify(connectOption))
-    let context = this.getUIContext().getHostContext();
-    try {
-      this.sessionId = abilityConnectionManager.createAbilityConnectionSession('collabTest', context, peerInfo, connectOption);
-      hilog.info(0x0000, 'testTag', 'createSession sessionId is', this.sessionId);
-      abilityConnectionManager.connect(this.sessionId).then((connectResult) => {
-        if (!connectResult.isConnected) {
-          hilog.info(0x0000, 'testTag', 'connect failed');
-          return;
-        }
-      }).catch(() => {
+  // 定义连接选项
+  const connectOption: abilityConnectionManager.ConnectOptions = {
+    needSendData: true,
+    startOptions: abilityConnectionManager.StartOptionParams.START_IN_FOREGROUND,
+    parameters: myRecord
+  };
+  console.info(TAG + JSON.stringify(peerInfo))
+  console.info(TAG + JSON.stringify(connectOption))
+  let context = this.getUIContext().getHostContext();
+  try {
+    this.sessionId = abilityConnectionManager.createAbilityConnectionSession('collabTest', context, peerInfo, connectOption);
+    hilog.info(0x0000, 'testTag', 'createSession sessionId is %{public}s', `${this.sessionId}`);
+    abilityConnectionManager.connect(this.sessionId).then((connectResult) => {
+      if (!connectResult.isConnected) {
         hilog.error(0x0000, 'testTag', 'connect failed');
-      })
-    } catch (error) {
-      hilog.error(0x0000, 'testTag', error);
-    }
+        return;
+      }
+    }).catch(() => {
+      hilog.error(0x0000, 'testTag', 'connect failed');
+    })
+  } catch (error) {
+    hilog.error(0x0000, 'testTag', 'createSession failed: %{public}s', JSON.stringify(error));
   }
+}
 ```
 
 
@@ -252,7 +253,7 @@ createSessionFromWant(collabParam: Record<string, Object>): number {
   try {
     sessionId = abilityConnectionManager.createAbilityConnectionSession('collabTest', this.context, peerInfo, options);
   } catch (error) {
-    console.error(error);
+    console.error(TAG + 'createSession failed: ' + JSON.stringify(error));
   }
   return sessionId;
 }
@@ -301,37 +302,26 @@ registerSessionEvent(sessionId: number) {
 
 <!-- @[sendmessage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedCollab/entry/src/main/ets/pages/Index.ets) -->
 
-  ```ts
-  import { abilityConnectionManager } from '@kit.DistributedServiceKit';
-  import { hilog } from '@kit.PerformanceAnalysisKit';
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  abilityConnectionManager.sendMessage(this.sessionId, 'message send success').then(() => {
-    hilog.info(0x0000, 'testTag', 'sendMessage success');
-  }).catch((error: BusinessError) => {
-    hilog.error(0x0000, 'testTag', 'sendMessage failed');
-  });
-  ```
+``` TypeScript
+abilityConnectionManager.sendMessage(this.sessionId, 'message send success').then(() => {
+  hilog.info(0x0000, 'testTag', 'sendMessage success');
+}).catch((error: BusinessError) => {
+  hilog.error(0x0000, 'testTag', 'sendMessage failed');
+});
+```
 **2.发送字节流数据**
 
 应用连接成功后，开发者可在设备A或者设备B上调用sendData()方法给对端应用发送字节数据。
 
 <!-- @[senddata](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedCollab/entry/src/main/ets/pages/Index.ets) -->
 
-  ```ts
-  import { abilityConnectionManager } from '@kit.DistributedServiceKit';
-  import { hilog } from '@kit.PerformanceAnalysisKit';
-  import { util } from '@kit.ArkTS';
-  
-  let textEncoder = util.TextEncoder.create("utf-8");
-  const arrayBuffer  = textEncoder.encodeInto("data send success");
-
-  abilityConnectionManager.sendData(this.sessionId, arrayBuffer.buffer).then(() => {
-    hilog.info(0x0000, 'testTag', 'sendData success');
-  }).catch(() => {
-    hilog.error(0x0000, 'testTag', 'sendData failed');
-  });
-  ```
+``` TypeScript
+abilityConnectionManager.sendData(this.sessionId, arrayBuffer.buffer).then(() => {
+  hilog.info(0x0000, 'testTag', 'sendData success');
+}).catch(() => {
+  hilog.error(0x0000, 'testTag', 'sendData failed');
+});
+```
 
 **结束协同**
 
@@ -339,20 +329,19 @@ registerSessionEvent(sessionId: number) {
 
 <!-- @[disconnect](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedCollab/entry/src/main/ets/pages/Index.ets) -->
 
-  ```ts
-  import { abilityConnectionManager } from '@kit.DistributedServiceKit';
-  import { hilog } from '@kit.PerformanceAnalysisKit';
-
+``` TypeScript
+disconnectRemoteAbility(): void {
   hilog.info(0x0000, 'testTag', 'disconnectRemoteAbility begin');
   if (this.sessionId == -1) {
-    hilog.info(0x0000, 'testTag', 'Invalid session ID.');
-  return;
+    hilog.error(0x0000, 'testTag', 'Invalid session ID.');
+    return;
   }
   abilityConnectionManager.disconnect(this.sessionId);
 
   hilog.info(0x0000, 'testTag', 'destroyAbilityConnectionSession called');
   abilityConnectionManager.destroyAbilityConnectionSession(this.sessionId);
-  ```
+}
+```
 
 
 ### 调测验证
@@ -362,7 +351,7 @@ registerSessionEvent(sessionId: number) {
 1. 点击设备A应用的“连接”按钮，此时设备B上的应用被拉起。
 2. 点击设备A应用的“sendMessage”按钮，此时设备B上的应用会触发on()方法的回调，接收该字符串。
 3. 点击设备A应用的“sendData”按钮，此时设备B上的应用会触发on()方法的回调，接收该字节流。
-4. 点击设备A或设备B应用的“disconnect”按钮，此时双端会断开连接，触发connect()接口的回调，将断连信息上报给双端应用。
+4. 点击设备A或设备B应用的“disconnect”按钮，此时双端会断开连接，触发disconnect()接口的回调，将断连信息上报给双端应用。
 
 ## 常见问题
 

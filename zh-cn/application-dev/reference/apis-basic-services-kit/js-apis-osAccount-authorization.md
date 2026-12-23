@@ -7,7 +7,16 @@
 <!--Tester: @pan9f-->
 <!--Adviser: @zengyawen-->
 
-本模块提供操作系统本地账号授权管理能力。您可以使用该命名空间中的API请求对指定的[Privilege](#privilege)进行授权，这些特权是基于授权策略和用户同意来进行授予的。
+本模块提供操作系统本地账号的授权管理能力。本命名空间下的接口用于请求对指定[特权](#privilege)的授权，特权的授予需同时满足系统授权策略要求与用户同意。
+
+> **说明：**
+>
+> 授权请求的结果通过两类通道返回：
+> - 抛出的BusinessError表示请求未被受理，即请求本身未能进入授权流程。例如：201表示调用方缺少API权限ohos.permission.REQUEST_LOCAL_ACCOUNT_AUTHORIZATION；12300302表示当前场景需要用户交互但被禁止（如应用不在前台或传入的UIAbilityContext无效）。
+> - 返回结果中的[AuthorizationResultCode](#authorizationresultcode)表示请求已被受理，并给出最终结果：
+>   - [AUTHORIZATION_CANCELED](#authorizationresultcode)：用户取消了授权请求。
+>   - [AUTHORIZATION_DENIED](#authorizationresultcode)：不满足授权策略。
+>   - [AUTHORIZATION_NOT_SUPPORTED](#authorizationresultcode)：该特权未在当前系统版本中部署。
 
 **起始版本：** 26.0.1
 
@@ -86,7 +95,7 @@ requestAuthorization(privilege: Privilege, context: UIAbilityContext): Promise&l
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 201      | Permission denied.                                           |
+| 201      | Permission verification failed. The application does not have the permission required to call the API.|
 | 12300001 | The system service works abnormally.                         |
 | 12300302 | User interaction is required but not allowed.<br>Possible causes: 1. The specified UI context is invalid; 2. The application is not in the foreground.<br>Suggested solutions: Ensure the application is in the foreground and pass a valid UIAbilityContext.                |
 | 12300304 | Authorization service is busy. <br>Possible cause: Another authorization is being processed.                               |
@@ -111,6 +120,75 @@ try {
 } catch (e) {
   const err = e as BusinessError;
   console.error(`requestAuthorization exception: code is ${err.code}, message is ${err.message}`);
+}
+```
+
+### requestBatchAuthorization
+
+requestBatchAuthorization(privileges: Array&lt;Privilege&gt;, context: UIAbilityContext): Promise&lt;Map&lt;Privilege, AuthorizationResult&gt;&gt;
+
+请求将指定的批量特权授予当前进程。使用Promise异步回调。
+
+当应用处于前台且不存在有效授权时，将以模应用弹窗方式显示授权弹窗。若已存在有效授权，则会直接复用。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Account.OsAccount
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**需要权限：** ohos.permission.REQUEST_LOCAL_ACCOUNT_AUTHORIZATION
+
+**参数：**
+
+| 参数名     | 类型                                                                                      | 必填 | 说明                        |
+| ---------- | ----------------------------------------------------------------------------------------- | ---- | --------------------------- |
+| privileges | Array&lt;[Privilege](#privilege)&gt;                                                      | 是   | 目标特权列表，必须为非空数组，且列表长度最大不超过5个。 |
+| context    | [UIAbilityContext](../apis-ability-kit/js-apis-inner-application-uiAbilityContext.md)    | 是   | 承载授权弹窗的UIAbility上下文。 |
+
+**返回值：**
+
+| 类型                                                                                                            | 说明                                                              |
+| --------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Promise&lt;Map&lt;[Privilege](#privilege), [AuthorizationResult](#authorizationresult)&gt;&gt;                  | Promise对象，返回授权结果，每个输入特权对应一个[AuthorizationResult](#authorizationresult)。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[账号管理错误码](errorcode-account.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 12300001 | The system service works abnormally.                         |
+| 12300002 | The privileges array is empty or exceeds the batch limit.   |
+| 12300302 | User interaction is required but not allowed.<br>Possible causes: 1. The specified UI context is invalid; 2. The application is not in the foreground.<br>Suggested solutions: Ensure the application is in the foreground and pass a valid UIAbilityContext.                |
+| 12300304 | Authorization service is busy. <br>Possible cause: Another authorization is being processed.                               |
+
+**示例：**
+
+```ts
+import { authorization, BusinessError } from '@kit.BasicServicesKit';
+import { common } from '@kit.AbilityKit';
+
+// 获取UIAbilityContext
+let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
+
+try {
+  authorization.getAuthorizationManager().requestBatchAuthorization(
+    [
+      authorization.Privilege.PRIVILEGE_OPERATE_RAW_NET_PACKETS,
+      authorization.Privilege.PRIVILEGE_MONITOR_RAW_USB_PACKETS
+    ], context
+  ).then((result: Map<authorization.Privilege, authorization.AuthorizationResult>) => {
+    result.forEach((value: authorization.AuthorizationResult, key: authorization.Privilege) => {
+      console.info(`requestBatchAuthorization: privilege=${key}, resultCode=${value.resultCode}`);
+    });
+  }).catch((err: BusinessError) => {
+    console.error(`requestBatchAuthorization failed, code is ${err.code}, message is ${err.message}`);
+  });
+} catch (e) {
+  const err = e as BusinessError;
+  console.error(`requestBatchAuthorization exception: code is ${err.code}, message is ${err.message}`);
 }
 ```
 
@@ -181,6 +259,7 @@ try {
 | -------------------------------- | --------------------------------------------- | -------------------- |
 | PRIVILEGE_OPERATE_RAW_NET_PACKETS | 'ohos.privilege.operate_raw_net_packets' | 操作原始网络包的特权。 |
 | PRIVILEGE_MONITOR_RAW_USB_PACKETS | 'ohos.privilege.monitor_raw_usb_packets' | 监听USB数据包的特权。 |
+| PRIVILEGE_MONITOR_RAW_BLUETOOTH_PACKETS | 'ohos.privilege.monitor_raw_bluetooth_packets' | 监控原始蓝牙报文的特权。授权后，允许应用直接监听本机蓝牙数据包的收发，包括读取蓝牙端点数据、监控蓝牙总线流量。该能力可用于蓝牙抓包、协议分析和性能测试。<br>**说明：** 该特权允许应用读取本机全部蓝牙设备的通信数据，请谨慎授权。<br> **起始版本：** 26.1.0 |
 
 ## AuthorizationResultCode
 

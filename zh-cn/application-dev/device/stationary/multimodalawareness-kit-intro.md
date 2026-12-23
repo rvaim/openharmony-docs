@@ -2,9 +2,9 @@
 <!--Kit: Multimodal Awareness Kit-->
 <!--Subsystem: MultimodalAwareness-->
 <!--Owner: @dilligencer-->
-<!--Designer: @saga2025-->
+<!--Designer: @osmanthusblossom-->
 <!--Tester: @judan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 多模态融合感知是利用设备上的多种传感器数据，如加速度计和陀螺仪等，来识别活动、状态和姿态等信息，例如，判断设备是否处于静止状态。
 
@@ -18,8 +18,4 @@
 
 <!--RP2--><!--RP2End-->
 
-<!--RP1-->
-### 模拟器支持情况
- 
-本Kit不支持模拟器。
-<!--RP1End-->
+<!--RP1--><!--RP1End-->

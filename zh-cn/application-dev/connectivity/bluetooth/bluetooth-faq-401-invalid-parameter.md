@@ -1,3 +1,11 @@
+---
+kits: ["Connectivity Kit / 短距通信服务"]
+description: "解释把可选属性显式设为undefined会报错误码401的原因，并给出省略该属性的写法。"
+keywords: [错误码401, Invalid parameter, 可选参数, 显式undefined, startScan调用失败, manufactureId, 参数校验]
+doctype: faq
+status: active
+---
+
 # 可选属性显式设置为undefined报401无效参数
 
 <!--Kit: Connectivity Kit-->
@@ -29,7 +37,6 @@ bleScanner.startScan等接口的底层由C/C++实现。在应用侧调用这些�
 以bleScanner.startScan接口为例，示例代码如下：
 
 ```ts
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 import { ble } from '@kit.ConnectivityKit';
 
 let manufactureId: number | undefined = undefined; // 模拟实际业务中可能为空的值
@@ -72,6 +79,6 @@ try {
     bleScanner.startScan([scanFilter], scanOptions);
     console.info('startScan success');
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```

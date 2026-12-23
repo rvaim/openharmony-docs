@@ -70,7 +70,7 @@ import { common } from '@kit.AbilityKit';
 struct Index {
   private context: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
   private VpnConnection: vpn.VpnConnection = vpn.createVpnConnection(this.context);
-  functiontest(): void {
+  functionTest(): void {
     console.info("vpn createVpnConnection: " + JSON.stringify(this.VpnConnection));
   }
   build() {  }
@@ -79,7 +79,7 @@ struct Index {
 
 ## VpnConnection
 
-VPN连接对象。在调用VpnConnection的方法前，需要先通过[vpn.createVpnConnection](#vpncreatevpnconnection)创建VPN连接对象。
+VPN连接对象。在调用VpnConnection的方法前，需要先通过[vpn.createVpnConnection()](#vpncreatevpnconnection)创建VPN连接对象。
 
 ### setUp
 
@@ -252,7 +252,7 @@ protect(socketFd: number, callback: AsyncCallback\<void\>): void
 
 | 参数名   | 类型                  | 必填 | 说明                                                                                      |
 | -------- | --------------------- | ---- | ----------------------------------------------------------------------------------------- |
-| socketFd | number                | 是   | 指定保护的 socketfd，该文件描述符通过[getSocketFd](js-apis-socket.md#getsocketfd10)获取。 |
+| socketFd | number                | 是   | 指定保护的 socketfd，该文件描述符通过[getSocketFd()](js-apis-socket.md#getsocketfd10)获取。 |
 | callback | AsyncCallback\<void\> | 是   | 回调函数。成功时，error 为 undefined，失败返回错误码错误信息。                            |
 
 **错误码：**
@@ -328,7 +328,7 @@ protect(socketFd: number): Promise\<void\>
 
 | 参数名   | 类型   | 必填 | 说明                                                                                        |
 | -------- | ------ | ---- | ------------------------------------------------------------------------------------------- |
-| socketFd | number | 是   | 指定保护的 socketfd，该文件描述符通过[getSocketFd](js-apis-socket.md#getsocketfd10-1)获取。 |
+| socketFd | number | 是   | 指定保护的 socketfd，该文件描述符通过[getSocketFd()](js-apis-socket.md#getsocketfd10-1)获取。 |
 
 **返回值：**
 

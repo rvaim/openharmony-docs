@@ -1,3 +1,11 @@
+---
+kits: ["AVSession Kit / 音视频播控服务"]
+description: "介绍音视频应用实现后台长时间播放的开发步骤，涵盖启动播放器、接入AVSession、申请长时任务、监听前后台状态及设置后台播放模式等关键流程。"
+keywords: [后台播放, 长时任务, 后台播放模式, setBackgroundPlayMode, 后台播放管控]
+doctype: guide
+status: active
+---
+
 # 后台播放
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
@@ -83,7 +91,7 @@ AVSession的接入开发请参考指南[应用接入AVSession场景介绍](avses
 
 ## 设置后台播放模式
 
-应用在退至后台前，可以通过[setBackgroundPlayMode](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#setbackgroundplaymode24)设置后台播放模式，告知系统当应用退至后台时是否具有播放行为。针对音视频类型应用设置后台播放模式，系统会根据应用设置的值来决定应用退后台时是否展示系统实况窗。
+从API版本24开始，应用在退至后台前，可以通过[setBackgroundPlayMode](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#setbackgroundplaymode24)设置后台播放模式，告知系统当应用退至后台时是否具有播放行为。针对音视频类型应用设置后台播放模式，系统会根据应用设置的值来决定应用退后台时是否展示系统实况窗。从API版本26.0.1开始支持Car设备设置后台播放模式。
 
 ### 播放模式说明
 
@@ -154,3 +162,9 @@ AVSession的接入开发请参考指南[应用接入AVSession场景介绍](avses
  ```
  
  <!--RP1--><!--RP1End-->
+
+## 相关主题推荐
+
+- [应用接入AVSession场景介绍](avsession-access-scene.md)
+- [AVSession Kit简介](avsession-overview.md)
+- [AVSession Kit指南配套示例代码](avsession-kit-samples.md)

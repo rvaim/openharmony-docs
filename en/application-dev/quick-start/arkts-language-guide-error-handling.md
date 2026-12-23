@@ -1,7 +1,7 @@
 ---
 kits: ["ArkTS Kit"]
-description: "ArkTS error handling, including try-catch-finally exception handling, throwing errors with throw, handling errors in asynchronous code, recovery strategies, and assertion functions."
-keywords: ["ArkTS", "error handling", "try-catch-finally", "throw", "Error objects", "asynchronous error handling", "error recovery", "assertion functions"]
+description: "Explains ArkTS error handling, including try-catch-finally, throwing errors with throw, asynchronous error handling, and error recovery strategies."
+keywords: ["ArkTS", "error handling", "try-catch-finally", "throw", "Error object", "asynchronous error handling", "error recovery"]
 doctype: guide
 status: active
 ---
@@ -9,21 +9,23 @@ status: active
 # Error Handling
 <!--Kit: ArkTS-->
 <!--Subsystem: ArkCompiler-->
-<!--Owner: @oatuwwutao-->
-<!--Designer: @oatuwwutao-->
+<!--Owner: @jokerxd-liu-->
+<!--Designer: @jokerxd-liu-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=17ae88719a2d37a0c07e3b6e33ddb120ebd3dbc5 translatedAt=2026-10-30T06:21:33.935Z pushedAt=2026-10-30T06:21:33.935Z nl=1 -->
+<!-- md-trans-meta sourceCommit=412b9149166589ff072271da882924ddd9b54b63 translatedAt=2026-12-10T08:36:38.550Z nl=1 -->
 
-Error handling is an important part of program development. A sound error handling mechanism improves the robustness and maintainability of a program. ArkTS is based on TypeScript and inherits the error handling mechanism of JavaScript, on top of which it provides more comprehensive type support.
+Error handling is an important part of programming. A sound error handling mechanism improves program robustness and maintainability.
 
 ## Basic Concepts of Error Handling
 
-ArkTS catches runtime exceptions through try-catch-finally and actively throws `Error` objects through throw, ensuring that programs can still handle exceptions gracefully.
+ArkTS uses `try-catch-finally` to catch runtime errors and `throw` to explicitly throw `Error` objects, allowing programs to handle exceptional conditions gracefully.
 
 ### Definition and Classification of Errors
 
-An error is an abnormal situation that occurs during program execution. Errors are classified into syntax errors, runtime errors, and logic errors, each requiring a different handling approach.
+Errors are exceptional conditions that occur during development and execution. They include compile-time, runtime, and logic errors, which require different handling approaches.
+
+Compile-time and runtime errors require different handling. Compile-time errors (such as type mismatches or references to undeclared variables) are detected during compilation and never reach runtime, so `try-catch` cannot catch them. Correct the code instead of relying on runtime error handling. Runtime errors emerge during execution and can be caught and handled with `try-catch`. In the following example, the first two sections demonstrate compile-time diagnostics; only the third demonstrates a runtime error.
 
 <!-- @[ts_basic_error_types](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/ErrorHandling.ts) -->
 
@@ -53,7 +55,7 @@ try {
 
 ### Core Goals of Error Handling
 
-The goal of error handling is to catch exceptions, provide recovery mechanisms, and convey error information, thereby ensuring program robustness and availability. The basic principles are: catch only the exceptions that can be handled (do not catch all exceptions), record error information for traceability, provide a reasonable recovery mechanism or fallback plan, and do not ignore exceptions in the catch block.
+Error handling aims to catch errors, provide recovery mechanisms, and propagate error information to ensure program robustness and availability. Follow these principles: catch only errors you can handle (do not catch all errors), log error information for tracing, provide appropriate recovery or fallback mechanisms, and do not ignore errors in `catch` blocks.
 
 <!-- @[divide_with_error_handling](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/ErrorHandling.ets) -->
 
@@ -76,51 +78,13 @@ try {
 }
 ```
 
-### Common Approaches to Error Handling in TypeScript
-
-Common approaches to error handling in TypeScript include try-catch, returning error information, and asynchronous error handling.
-
-<!-- @[error_handling_patterns](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/ErrorHandlingPatterns.ets) -->
-
-``` TypeScript
-// Approach 1: Catch exceptions with try-catch
-function tryCatchExample(): void {
-  try {
-    // Code that may throw an error
-    let data: Object = JSON.parse('invalid json');
-  } catch (error) {
-    console.error(`Parsing failed: ${(error as Error).message}`);
-  }
-}
-
-// Option 2: Return error information (functional style).
-function parseJSON(jsonStr: string): [Object | null, Error | null] {
-  try {
-    let data: Object = JSON.parse(jsonStr) as Object;
-    return [data, null];
-  } catch (error) {
-    return [null, error as Error];
-  }
-}
-
-// Option 3: Asynchronous error handling.
-async function asyncErrorHandling(): Promise<void> {
-  try {
-    let response = await http.createHttp().request('EXAMPLE_API_URL');
-    let data = response.result;
-  } catch (error) {
-    console.error(`Request failed: ${(error as Error).message}`);
-  }
-}
-```
-
 ## Creating and Using Error Objects
 
-Create an error object through `new Error(message)`. The object can carry properties such as `name`, `message`, and `stack`. In the `catch` block, use `instanceof` to distinguish error types and read the details.
+Create an error object using `new Error(message)`. It can carry properties such as `name`, `message`, and `stack`. In a `catch` block, use `instanceof` to distinguish error types and read details.
 
 ### Using the Native Error Class
 
-JavaScript provides the native `Error` class as the base class of all error objects. It is the fundamental type for error handling and provides a standard error information structure.
+ArkTS provides the native `Error` class as the base class of all error objects. It is the fundamental error handling type and provides a standard error information structure.
 
 <!-- @[error_object_properties](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/ErrorHandling.ets) -->
 
@@ -150,20 +114,19 @@ try {
 
 ### Native Error Types
 
-JavaScript provides multiple native error types, each corresponding to a specific error scenario, which facilitates precise identification and handling of errors.
+ArkTS provides multiple native error types, each corresponding to a specific error scenario for precise identification and handling.
 
 <!-- @[built_in_error_types](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/ErrorHandling.ets) -->
 
 ``` TypeScript
 // TypeError: Type error
 function typeErrorExample(): void {
-  let num: number = 10;
-  throw new TypeError('Expected a string, but got a number');
+  throw new TypeError('Expected a string but received a number');
 }
 
 // RangeError: Range error
 function rangeErrorExample(): void {
-  throw new RangeError('Array index out of range');
+  throw new RangeError('Array index out of bounds');
 }
 
 // ReferenceError: reference error
@@ -173,7 +136,7 @@ function referenceErrorExample(): void {
 
 // SyntaxError: syntax error
 function syntaxErrorExample(): void {
-  throw new SyntaxError('JSON string format is incorrect');
+  throw new SyntaxError('Invalid JSON string');
 }
 
 // URIError: URI error
@@ -241,13 +204,9 @@ try {
 }
 ```
 
-### Concepts and Mechanisms of Error Propagation
-
-Error propagation refers to the process in which an error object, after being created and thrown at the current location, is passed upward along the call stack until it is caught by the nearest try-catch block; if it is never caught, the program terminates.
-
 ### Encapsulating Error Information
 
-A custom error class inherits from Error and extends it with fields such as code, details, context, and timestamp, encapsulating the error code, context, stack, and other information together. It also provides methods such as toErrorInfo to output a structured error object, facilitating unified handling and logging at the upper layer.
+Custom error classes extend `Error` with fields such as `code`, `details`, `context`, and `timestamp` to encapsulate error codes, context, and stack information. Methods such as `toErrorInfo` output structured error objects for unified handling and logging by higher layers.
 
 <!-- @[detailed_error_class](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/ErrorHandling.ets) -->
 
@@ -321,23 +280,104 @@ try {
 }
 ```
 
-## try-catch-finally Exception Catching
+## Throwing Errors (throw Statement)
 
-The try block wraps code that may throw an exception, the catch block catches and handles the exception, and the finally block executes regardless of whether an exception occurs, and is commonly used for resource cleanup.
+The `throw` statement throws an `Error` object, interrupts the current function, and transfers control to the nearest `catch` block on the call stack.
+
+### Throwing Native Error Instances
+
+Use `throw` to throw an `Error` object or an instance of its subclasses. For restrictions on the values that ArkTS can throw, see [Restrictions on Throwing Non-Error Values](#restrictions-on-throwing-non-error-values).
+
+<!-- @[email_validation](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/ErrorHandling.ets) -->
+
+``` TypeScript
+function validateEmail(email: string): void {
+  let emailRegex: RegExp = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  
+  if (!email) {
+    throw new Error('Email address cannot be empty');
+  }
+  
+  if (!emailRegex.test(email)) {
+    throw new Error(`Invalid email address: ${email}`);
+  }
+}
+
+try {
+  validateEmail('invalid-email');
+} catch (error) {
+  console.error(`Validation failed: ${(error as Error).message}`);
+}
+```
+
+### Throwing Custom Error Instances
+
+Extend `Error` to create a custom error class (such as `AppError`) with business-specific fields such as `code` and `field`, so that `catch` blocks can distinguish errors by business semantics.
+
+<!-- @[custom_error_with_code](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/ErrorHandling.ets) -->
+
+``` TypeScript
+class AppError extends Error {
+  public code: number;
+  
+  constructor(code: number, message: string) {
+    super(message);
+    this.name = 'AppError';
+    this.code = code;
+  }
+}
+
+function withdrawMoney(balance: number, amount: number): number {
+  if (amount <= 0) {
+    throw new AppError(1001, 'Withdrawal amount must be greater than zero');
+  }
+  
+  if (amount > balance) {
+    throw new AppError(1002, 'Insufficient balance');
+  }
+  
+  return balance - amount;
+}
+
+try {
+  let newBalance: number = withdrawMoney(100, 200);
+  console.info(`Withdrawal successful, balance: ${newBalance}`);
+} catch (error) {
+  if (error instanceof AppError) {
+    console.error(`Error code: ${error.code}, error message: ${error.message}`);
+    // Execute different logic based on the error code.
+    if (error.code === 1002) {
+      console.info('Suggestion: Deposit money or apply for a loan first.');
+    }
+  }
+}
+```
+
+### Restrictions on Throwing Non-Error Values
+
+In ArkTS, `throw` can throw only instances of `Error` and its subtypes. Throwing any other type causes a compilation error. This restriction ensures that callers can consistently read error messages and stacks.
+
+### Concepts and Mechanisms of Error Propagation
+
+Error propagation means that an error object, once created and thrown, travels up the call stack until caught by the nearest `try-catch`. If it remains uncaught, the program terminates.
+
+## Catching Errors with try-catch-finally
+
+ArkTS uses `try-catch-finally` to catch and handle runtime errors.
 
 ### Basic Syntax Structure
 
-The try-catch-finally statement consists of three blocks: the `try` block wraps the code that may throw an exception, the `catch` block catches and handles the exception, and the `finally` block executes regardless of whether an exception occurs (commonly used for resource cleanup). At least one of `catch` and `finally` must be present.
+`try-catch-finally` consists of three blocks: `try` contains code that may throw errors, `catch` catches and handles errors, and `finally` runs regardless of whether an error occurs (typically for resource cleanup). At least one of `catch` and `finally` must be present.
 
 <!-- @[try_catch_finally_syntax](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/ErrorHandling.ets) -->
 
 ``` TypeScript
 try {
-  // Code that may throw an exception.
+  // Code that may throw errors.
 } catch (error) {
-  // Exception handling code.
+  // Error handling code.
 } finally {
-  // Code that executes regardless of whether an exception occurs (optional).
+  // Code that runs whether or not an error occurs (optional).
 }
 ```
 <!-- @[try_catch_finally_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/ErrorHandling.ets) -->
@@ -345,7 +385,7 @@ try {
 ``` TypeScript
 function divideNumbers(a: number, b: number): number {
   if (b === 0) {
-    throw new Error('Divisor cannot be zero.');
+    throw new Error('The divisor cannot be zero');
   }
   return a / b;
 }
@@ -373,7 +413,7 @@ calculateExample();
 
 ### Catching Specific Error Types
 
-Use `instanceof` in the `catch` block to determine the error type, and perform different handling logic such as retry and logging for `NetworkError`, `DatabaseError`, and other error types respectively.
+Use `instanceof` in a `catch` block to determine the error type and apply handling such as retries or logging for `NetworkError`, `DatabaseError`, and other types.
 
 <!-- @[error_type_discrimination](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/ErrorHandling.ets) -->
 
@@ -437,7 +477,7 @@ handleFetchData('other');    // Unknown error: Unknown error
 
 ### Execution Characteristics of the finally Block
 
-The finally block always executes regardless of whether the try block throws an exception or whether the catch block catches it. It is commonly used for cleanup tasks such as releasing resources and closing connections. Even if a return statement is used in the try block, the finally block still runs before the function returns.
+The `finally` block runs whether or not `try` throws an error or `catch` catches it. It is typically used for cleanup such as releasing resources and closing connections. Even if `try` contains a `return`, `finally` runs before the function returns.
 
 <!-- @[resource_cleanup_finally](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/ErrorHandling.ets) -->
 
@@ -467,9 +507,9 @@ function useResource(): void {
     resource = new DemoResource('Database connection');
     resource.use();
   } catch (error) {
-    console.error('Error caught:', (error as Error).message);
+    console.error(`Caught error: ${(error as Error).message}`);
   } finally {
-    // Ensure the resource is cleaned up
+    // Ensure resource cleanup.
     if (resource) {
       resource.cleanup();
     }
@@ -480,11 +520,11 @@ useResource();
 // Output:
 // Database connection resource created
 // Database connection resource in use
-// Error caught: an error occurred while using the resource
+// Caught error: Error while using resource
 // Database connection resource cleaned up
 ```
 
-In addition to resource cleanup, the finally block has another noteworthy feature: even if a return statement is used in the try block, the finally block still executes before the function returns.
+Besides resource cleanup, the `finally` block has another noteworthy property: even when `try` uses `return`, `finally` still runs before the function returns.
 
 <!-- @[finally_with_return](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/ErrorHandling.ets) -->
 
@@ -498,7 +538,7 @@ function testFinally(): string {
     return 'return from catch';
   } finally {
     console.info('finally block');
-    // Do not use return in the finally block, as it overrides the return value of try/catch.
+    // Do not use return in finally; it overrides the return value from try/catch.
   }
 }
 
@@ -512,7 +552,7 @@ console.info(`Return value: ${result}`);
 
 ### When to Use Nested try-catch
 
-Nested try-catch is an error handling approach that uses try-catch inside a try-catch block to handle errors at different levels in a layered manner.
+Nested `try-catch` blocks place a `try-catch` inside another `try-catch` to handle errors at different layers.
 
 <!-- @[ts_nested_try_catch](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/ErrorHandling.ts) -->
 
@@ -527,10 +567,10 @@ function nestedErrorHandling(): void {
     } catch (innerError) {
       console.info(`Inner catch: ${(innerError as Error).message}`);
       // Decide whether to throw the error to the upper layer.
-      throw innerError; // Pass the error to the outer layer.
+      throw innerError as Error; // Propagate the error to the outer block.
     }
 
-    console.info(`Outer try continues`);
+    console.info(`Outer try continues`); // Not executed: rethrowing in the inner catch transfers control directly to the outer catch.
   } catch (outerError) {
     console.info(`Outer catch: ${(outerError as Error).message}`);
   }
@@ -540,315 +580,23 @@ nestedErrorHandling();
 // Output:
 // Outer try
 // Inner try
-// Inner catch: inner error
-// Outer try continues
-```
-
-## Throwing Errors (throw Statement)
-
-The throw statement throws an Error object, interrupts the execution of the current function, and transfers control to the nearest try-catch block in the call stack.
-
-### Throwing Native Error Instances
-
-Use the `throw` keyword to throw an `Error` object or an instance of its child class, which interrupts the execution of the current function and transfers control to the nearest `catch` block in the call stack. ArkTS should throw objects of the `Error` hierarchy, and avoid throwing non-Error values such as strings or numbers.
-
-<!-- @[email_validation](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/ErrorHandling.ets) -->
-
-``` TypeScript
-function validateEmail(email: string): void {
-  let emailRegex: RegExp = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  
-  if (!email) {
-    throw new Error('Email address cannot be empty');
-  }
-  
-  if (!emailRegex.test(email)) {
-    throw new Error(`Invalid email address: ${email}`);
-  }
-}
-
-try {
-  validateEmail('invalid-email');
-} catch (error) {
-  console.error(`Validation failed: ${(error as Error).message}`);
-}
-```
-
-### Throwing Custom Error Instances
-
-Create a custom error class (such as AppError) by inheriting from Error, and extend business fields such as code and field so that the catch block can distinguish errors by business semantics.
-
-<!-- @[custom_error_with_code](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/ErrorHandling.ets) -->
-
-``` TypeScript
-class AppError extends Error {
-  public code: number;
-  
-  constructor(code: number, message: string) {
-    super(message);
-    this.name = 'AppError';
-    this.code = code;
-  }
-}
-
-function withdrawMoney(balance: number, amount: number): number {
-  if (amount <= 0) {
-    throw new AppError(1001, 'Withdrawal amount must be greater than zero');
-  }
-  
-  if (amount > balance) {
-    throw new AppError(1002, 'Insufficient balance');
-  }
-  
-  return balance - amount;
-}
-
-try {
-  let newBalance: number = withdrawMoney(100, 200);
-  console.info(`Withdrawal successful, balance: ${newBalance}`);
-} catch (error) {
-  if (error instanceof AppError) {
-    console.error(`Error code: ${error.code}, error message: ${error.message}`);
-    // Execute different logic based on the error code.
-    if (error.code === 1002) {
-      console.info('Suggestion: Deposit money or apply for a loan first.');
-    }
-  }
-}
-```
-
-### Restrictions on Throwing Non-Error Values
-
-TypeScript allows throwing values of any type, but in ArkTS you should throw objects of the `Error` hierarchy to prevent callers from being unable to reliably read error information and the stack.
-
-**TypeScript comparison**
-
-<!-- @[ts_throw_non_error](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/ErrorHandling.ts) -->
-
-``` TypeScript
-// TypeScript allows throwing any type, while ArkTS can only throw Error
-throw 'Something went wrong';
-```
-
-**TypeScript comparison**
-
-<!-- @[ts_throw_best_practices](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/ErrorHandling.ts) -->
-
-``` TypeScript
-// TypeScript comparison; do not write this in ArkTS:
-function badExample1(): void {
-  throw 'This is a string error';
-}
-
-function badExample2(): void {
-  throw 404;
-}
-
-function badExample3(): void {
-  throw { code: 1001, message: 'Custom error object' };
-}
-
-// Correct approach: always throw an Error instance
-function goodExample(): void {
-  throw new Error('This is a standard error');
-}
-
-try {
-  goodExample();
-} catch (error) {
-  if (error instanceof Error) {
-    console.error(`Error object: ${error.message}`);
-  } else {
-    console.error('Unknown type error');
-  }
-}
-```
-
-### Declaring and Hinting Errors Thrown in Functions
-
-Use the JSDoc `@throws` tag to annotate the error types that a function may throw.
-
-<!-- @[function_throws_documentation](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/ErrorHandling.ets) -->
-
-``` TypeScript
-/**
- * Division operation.
- * @param a Dividend.
- * @param b Divisor.
- * @returns Quotient.
- * @throws {Error} Throws an error when the divisor is zero.
- */
-function documentationDivide(a: number, b: number): number {
-  if (b === 0) {
-    throw new Error('The divisor cannot be zero.');
-  }
-  return a / b;
-}
-
-/**
- * Parse a JSON string.
- * @param jsonStr JSON string.
- * @returns Parsed object.
- * @throws {SyntaxError} Throws an error when the JSON format is invalid.
- */
-function documentationParseJSON(jsonStr: string): Object {
-  try {
-    return JSON.parse(jsonStr) as Object;
-  } catch (error) {
-    throw new SyntaxError('Incorrect JSON string format');
-  }
-}
-```
-
-## Error Declaration and Handling Conventions for Functions
-
-Function error declaration conventions specify how exceptions are handled and clarify the error propagation path, enabling callers to understand the errors a function may produce and write handling logic accordingly. Common conventions include: using JSDoc `@throws` to annotate the error types that may be thrown, returning a `Result<T>` object (containing `data` and `error` fields) instead of throwing exceptions, and using error codes to distinguish different error scenarios.
-
-### Returning Error Information in Function Return Values
-
-Use an explicit result object to return data and errors instead of exception handling. This provides a structured way to return error information and data.
-
-<!-- @[result_type_pattern](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/ErrorHandling.ets) -->
-
-``` TypeScript
-interface Result<T> {
-  data: T | null;
-  error: Error | null;
-}
-
-// Return data and errors from a function
-function parseJSONSafe(jsonStr: string): Result<Object> {
-  try {
-    let data: Object = JSON.parse(jsonStr) as Object;
-    return {
-      data: data,
-      error: null
-    };
-  } catch (error) {
-    return {
-      data: null,
-      error: error as Error
-    };
-  }
-}
-
-let parseResult: Result<Object> = parseJSONSafe('{"name": "Alice"}');
-
-if (parseResult.error !== null) {
-    console.error('Parsing failed:', parseResult.error.message);
-} else {
-    console.info(`Parsing succeeded: ${parseResult.data}`);
-}
-
-// Another example.
-function patternDivideNumbers(a: number, b: number): Result<number> {
-  if (b === 0) {
-    return {
-      data: null,
-      error: new Error('The divisor cannot be zero.')
-    };
-  }
-  return {
-    data: a / b,
-    error: null
-  };
-}
-
-let divideResult: Result<number> = patternDivideNumbers(10, 2);
-if (divideResult.error !== null) {
-    console.error('Calculation failed:', divideResult.error.message);
-} else {
-    console.info(`Calculation result: ${divideResult.data}`);
-}
-```
-
-### Combining Optional Chaining and Nullish Coalescing to Handle Potential Errors
-
-Use optional chaining `?.` to safely access deep properties that may be `null` or `undefined`, avoiding runtime errors. Use nullish coalescing `??` to provide a default value when the chain result is nullish. Combining the two allows you to gracefully handle missing data without writing try-catch.
-
-<!-- @[optional_chaining_nullish_coalescing](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/ErrorHandling.ets) -->
-
-``` TypeScript
-interface ErrorHandlingUserProfile {
-  avatar?: string;
-  bio?: string;
-}
-
-interface ErrorHandlingUser {
-  id: number;
-  name: string;
-  email?: string;
-  profile?: ErrorHandlingUserProfile;
-}
-
-function getUserEmail(user: ErrorHandlingUser | null): string {
-  // Use optional chaining and nullish coalescing.
-  return user?.email ?? 'No email set';
-}
-
-function getAvatar(user: ErrorHandlingUser | null): string {
-  return user?.profile?.avatar ?? 'default-avatar.png';
-}
-
-// Example
-let errorUser1: ErrorHandlingUser = { id: 1, name: 'Alice' };
-let errorUser2: ErrorHandlingUser = { id: 2, name: 'Bob', email: 'bob@example.com' };
-let errorUser3: ErrorHandlingUser = {
-  id: 3,
-  name: 'Charlie',
-  profile: { avatar: 'charlie.png', bio: 'Developer' }
-};
-
-console.info(`${getUserEmail(errorUser1)}`); // 'No email set'
-console.info(`${getUserEmail(errorUser2)}`); // 'bob@example.com'
-console.info(`${getAvatar(errorUser1)}`);    // 'default-avatar.png'
-console.info(`${getAvatar(errorUser3)}`);    // 'charlie.png'
-```
-
-### Error Handling in Async Functions
-
-Error handling in async functions can be implemented using async/await combined with try-catch or Promise.catch().
-
-<!-- @[async_await_error_handling](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/ErrorHandling.ets) -->
-
-``` TypeScript
-async function fetchUserData(userId: number): Promise<string> {
-  try {
-    if (userId <= 0) {
-      throw new Error(`Invalid user ID: ${userId}`);
-    }
-    return `Data of user ${userId}`;
-  } catch (error) {
-    console.error(`Failed to obtain user data: ${(error as Error).message}`);
-    throw new Error((error as Error).message);
-  }
-}
-
-async function aehMain(): Promise<void> {
-  try {
-    let user: string = await fetchUserData(1);
-    console.info(`User information: ${user}`);
-  } catch (error) {
-    console.error(`Main process error: ${(error as Error).message}`);
-  }
-}
-
-aehMain();
+// Inner catch: Inner error
+// Outer catch: Inner error
 ```
 
 ## Error Handling in Asynchronous Code
 
-In an async function, wrap the await expression in try-catch to catch a Promise rejection.
+In an `async` function, wrap `await` expressions in `try-catch` to catch `Promise` rejections.
 
 ### Catching Async Errors with async/await and try-catch
 
-Combining async/await with try-catch is the standard way to handle asynchronous errors, providing a clear flow for asynchronous error handling.
+Combining `async`/`await` with `try-catch` is the standard way to handle asynchronous errors and provides a clear handling flow.
 
 <!-- @[promise_try_catch](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/ErrorHandling.ets) -->
 
 ``` TypeScript
 async function asyncOperation(): Promise<string> {
-  // Simulate an asynchronous operation
+  // Simulate an asynchronous operation.
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       let success = Math.random() > 0.5;
@@ -861,13 +609,13 @@ async function asyncOperation(): Promise<string> {
   });
 }
 
-// Use try-catch to catch asynchronous errors.
+// Catch asynchronous errors with try-catch.
 async function handleAsyncOperation(): Promise<void> {
   try {
     let result = await asyncOperation();
     console.info(`Result: ${result}`);
-    } catch (error) {
-    console.error('Caught asynchronous error:', (error as Error).message);
+  } catch (error) {
+    console.error(`Caught async error: ${(error as Error).message}`);
   }
 }
 
@@ -876,7 +624,7 @@ handleAsyncOperation();
 
 ### Chained Error Catching with Promise.catch()
 
-The `Promise.catch()` method is a way to catch Promise errors in a chain, providing an error handling mechanism for Promise chains.
+The `.catch()` method catches errors in a `Promise` chain, providing error handling for chained operations.
 
 <!-- @[promise_catch_finally_chain](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/ErrorHandling.ets) -->
 
@@ -908,12 +656,12 @@ promiseCatchExample();
 
 ### Error Handling for Multiple Asynchronous Operations
 
-In `Promise.all`, if any task fails, the whole operation enters `catch`. You can handle each task independently with its own `catch`.
+If any task in `Promise.all` fails, the entire operation enters `catch`. To handle each task's errors independently, chain `.catch` onto each child promise before passing it to `Promise.all` (for example, `Promise.all([task1.catch(handleError), task2.catch(handleError)])`).
 
 <!-- @[promise_all_error_handling](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/PromiseAllErrorHandling.ets) -->
 
 ``` TypeScript
-import http from '@ohos.net.http';
+import { http } from '@kit.NetworkKit';
 
 async function parallelErrorHandling(): Promise<void> {
   try {
@@ -957,6 +705,8 @@ allSettledExample();
 // The 3rd succeeded: Success 2
 ```
 
+The preceding `parallelErrorHandling` example imports `@kit.NetworkKit`. To run it, request network permission and replace `EXAMPLE_API_URL` with an actual available service URL.
+
 Unlike parallel execution, in serial asynchronous operations each step depends on the result of the previous step, so error handling needs to record the completed steps for troubleshooting and recovery.
 
 <!-- @[serial_async_error_handling](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/ErrorHandling.ets) -->
@@ -992,27 +742,176 @@ async function serialErrorHandling(): Promise<void> {
 serialErrorHandling();
 ```
 
-### Listening for Global Asynchronous Errors
+### Listening for Unhandled Promise Rejections in the Current Thread
 
-Capture unhandled promise rejections through the `unhandledRejection` event.
+Use the `unhandledRejection` event of [errorManager](../reference/apis-ability-kit/js-apis-app-ability-errorManager.md) to listen for unhandled `Promise` rejections in the current thread (supported since API version 12). This listener applies only to the current thread and cannot catch errors in other runtime instances such as `Worker` or `TaskPool`. Save the callback in an `observer` variable and call `off` to unregister it when no longer needed (for example, when the page is destroyed), avoiding duplicate registration or difficulty removing the exact listener.
 
-<!-- @[unhandled_rejection_handler](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/UnhandledRejectionHandler.ets) -->
+<!-- @[unhandled_rejection_handler](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/UnhandledRejectionHandler.ts) -->
 
 ``` TypeScript
-import errorManager from '@ohos.app.ability.errorManager';
+import { errorManager } from '@kit.AbilityKit';
 
-// Listen for unhandled promise rejections.
-errorManager.on('unhandledRejection', (reason: Error, promise: Promise<Object>) => {
+// Save the callback as observer so it can be unregistered precisely later.
+let observer: errorManager.UnhandledRejectionObserver = (reason: Error, promise: Promise<void>) => {
   console.error(`Unhandled promise rejection: ${reason.message}`);
-});
+};
 
-// Example: Trigger global error handling.
+// Register the listener. It applies only to the current thread.
+errorManager.on('unhandledRejection', observer);
+
+// Example: trigger an unhandled Promise rejection.
 async function triggerUnhandledRejection(): Promise<void> {
   // This error is not handled by try-catch or .catch().
-  await Promise.reject(new Error('Uncaught Promise error'));
+  await Promise.reject(new Error('Uncaught promise error'));
 }
 
-triggerUnhandledRejection(); // A runtime error occurs, triggering the global error listener.
+triggerUnhandledRejection(); // This unhandled rejection triggers the listener registered above.
+
+// Unregister the listener at an appropriate time (for example, when the page is destroyed):
+errorManager.off('unhandledRejection', observer);
+```
+
+To listen for unhandled `Promise` rejections throughout the process (including instances such as `Worker` and `TaskPool`), use the `globalUnhandledRejectionDetected` event of `errorManager` (supported since API version 18). This event can be registered in any thread in the process to catch unhandled `Promise` rejections in the current process.
+
+## Documenting Errors with @throws
+
+Use `@throws` in comments to document potential errors from methods or functions. This informs callers but does not require them to use `try-catch`.
+
+<!-- @[function_throws_documentation](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/ErrorHandling.ets) -->
+
+``` TypeScript
+/**
+ * Division operation.
+ * @param a Dividend.
+ * @param b Divisor.
+ * @returns Quotient.
+ * @throws {Error} Throws an error when the divisor is zero.
+ */
+function documentationDivide(a: number, b: number): number {
+  if (b === 0) {
+    throw new Error('The divisor cannot be zero');
+  }
+  return a / b;
+}
+
+/**
+ * Parse a JSON string.
+ * @param jsonStr JSON string.
+ * @returns Parsed object.
+ * @throws {SyntaxError} Throws an error when the JSON format is invalid.
+ */
+function documentationParseJSON(jsonStr: string): Object {
+  try {
+    return JSON.parse(jsonStr) as Object;
+  } catch (error) {
+    throw new SyntaxError('Incorrect JSON string format');
+  }
+}
+```
+
+`documentationParseJSON` rethrows a newly created `SyntaxError` in `catch`, losing the original error's `stack`. To preserve the original error information, include it in the new error's `message`, for example, ``throw new SyntaxError(`Invalid JSON string format: ${error.message}`)``. Also, `@throws` is a documentation convention that informs callers about potential errors. The ArkTS compiler does not enforce checks based on this tag.
+
+## Including Error Information in Function Return Values
+
+Return data and errors through an explicit result object rather than throwing, providing structured error information and data. `Result<T>` requires `data` and `error` to be mutually exclusive: on success, `data` contains the result and `error` is `null`; on failure, `data` is `null` and `error` contains the error object. Exactly one is non-`null`.
+
+<!-- @[result_type_pattern](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/ErrorHandling.ets) -->
+
+``` TypeScript
+interface Result<T> {
+  data: T | null;
+  error: Error | null;
+}
+
+// Return data and errors from a function.
+function parseJSONSafe(jsonStr: string): Result<Object> {
+  try {
+    let data: Object = JSON.parse(jsonStr) as Object;
+    return {
+      data: data,
+      error: null
+    };
+  } catch (error) {
+    return {
+      data: null,
+      error: error as Error
+    };
+  }
+}
+
+let parseResult: Result<Object> = parseJSONSafe('{"name": "Alice"}');
+
+if (parseResult.error !== null) {
+  console.error(`Parsing failed: ${parseResult.error.message}`);
+} else {
+  console.info(`Parsing succeeded: ${parseResult.data}`);
+}
+
+// Another example
+function patternDivideNumbers(a: number, b: number): Result<number> {
+  if (b === 0) {
+    return {
+      data: null,
+      error: new Error('The divisor cannot be zero.')
+    };
+  }
+  return {
+    data: a / b,
+    error: null
+  };
+}
+
+let divideResult: Result<number> = patternDivideNumbers(10, 2);
+if (divideResult.error !== null) {
+  console.error(`Calculation failed: ${divideResult.error.message}`);
+} else {
+  console.info(`Calculation result: ${divideResult.data}`);
+}
+```
+
+For expected business errors (such as validation failures or missing resources), return an explicit result object such as `Result` so that callers can check and handle each branch. For unexpected exceptions (such as program defects or external system failures), use `throw` and `try-catch` to propagate and catch them along the call stack.
+
+## Combining Optional Chaining and Nullish Coalescing to Handle Potential Errors
+
+Use the [optional chaining operator](arkts-language-guide-basic-operators.md#optional-chaining-operator) (`?.`) to safely access deeply nested properties that may be `null` or `undefined`, avoiding runtime errors. Use the [nullish coalescing operator](arkts-language-guide-basic-operators.md#nullish-coalescing-operator) (`??`) to provide a default when the chain yields a nullish result. Together, they handle missing data without `try-catch`.
+
+<!-- @[optional_chaining_nullish_coalescing](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/ErrorHandling.ets) -->
+
+``` TypeScript
+interface ErrorHandlingUserProfile {
+  avatar?: string;
+  bio?: string;
+}
+
+interface ErrorHandlingUser {
+  id: number;
+  name: string;
+  email?: string;
+  profile?: ErrorHandlingUserProfile;
+}
+
+function getUserEmail(user: ErrorHandlingUser | null): string {
+  // Use optional chaining and nullish coalescing.
+  return user?.email ?? 'No email set';
+}
+
+function getAvatar(user: ErrorHandlingUser | null): string {
+  return user?.profile?.avatar ?? 'default-avatar.png';
+}
+
+// Example
+let errorUser1: ErrorHandlingUser = { id: 1, name: 'Alice' };
+let errorUser2: ErrorHandlingUser = { id: 2, name: 'Bob', email: 'bob@example.com' };
+let errorUser3: ErrorHandlingUser = {
+  id: 3,
+  name: 'Charlie',
+  profile: { avatar: 'charlie.png', bio: 'Developer' }
+};
+
+console.info(`${getUserEmail(errorUser1)}`); // 'No email set'
+console.info(`${getUserEmail(errorUser2)}`); // 'bob@example.com'
+console.info(`${getAvatar(errorUser1)}`);    // 'default-avatar.png'
+console.info(`${getAvatar(errorUser3)}`);    // 'charlie.png'
 ```
 
 ## Error Recovery and Fallback Strategies
@@ -1021,7 +920,7 @@ After catching an error, return a default value or execute fallback logic to ens
 
 ### Returning Default Values After Catching Errors
 
-Return a default value in the catch block to ensure that the function always returns a valid result.
+Return a default value in the `catch` block to ensure that the function always returns a valid value.
 
 <!-- @[fallback_default_values](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/ErrorHandling.ets) -->
 
@@ -1041,10 +940,10 @@ function safeParseJSON(jsonStr: string, defaultValue: FallbackData | null = null
 }
 
 let fbData1: FallbackData | null = safeParseJSON('{"name": "Alice"}', { name: 'Unknown' });
-console.info(`${JSON.stringify(fbData1)}`);  // {"name":"Alice"}
+console.info(`${JSON.stringify(fbData1)}`);  // '{"name":"Alice"}'
 
 let fbData2: FallbackData | null = safeParseJSON('invalid json', { name: 'Unknown' });
-console.info(`${JSON.stringify(fbData2)}`);  // {"name":"Unknown"}
+console.info(`${JSON.stringify(fbData2)}`);  // '{"name":"Unknown"}'
 
 function safeArrayAccess<T>(arr: T[], index: number, defaultValue: T): T {
   try {
@@ -1064,7 +963,7 @@ console.info(`${safeArrayAccess(fbNumbers, 5, 0)}`); // 0 (index out of range)
 
 ### Implementing the Error Retry Mechanism
 
-Encapsulate retry logic for asynchronous operations that may fail intermittently: execute the operation in a loop, and on failure wait for a fixed interval or use exponential backoff before retrying. If the maximum number of attempts is reached and the operation still fails, throw the accumulated error to improve the robustness of the call.
+For asynchronous operations that may fail intermittently, retry the operation in a loop. After a failure, wait for a fixed interval or use exponential backoff. If the operation still fails after the maximum number of attempts, throw the last error.
 
 <!-- @[retry_with_backoff](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/ErrorHandling.ets) -->
 
@@ -1106,7 +1005,7 @@ async function retryExampleAsyncOperation<T>(
   throw new Error(`Retry failed after ${options.maxRetries} attempts: ${lastError ? lastError.message : 'unknown error'}`);
 }
 
-// Usage example
+// Usage example.
 let retryAttemptCount: number = 0;
 
 async function retryExampleUnstableOperation(): Promise<string> {
@@ -1134,7 +1033,7 @@ testRetry();
 
 ### Degradation Handling
 
-When an exception occurs, execute degradation logic to ensure that the basic functions of the system continue to run normally.
+When an error occurs, execute fallback logic to keep the system's basic functions running.
 
 <!-- @[service_fallback_pattern](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/ErrorHandling.ets) -->
 
@@ -1145,7 +1044,7 @@ interface FallbackDataService {
 
 class PrimaryDataService implements FallbackDataService {
   async getData(): Promise<string> {
-        // Simulate a possible failure of the primary service.
+    // Simulate a possible primary service failure.
     throw new Error('Primary service unavailable');
   }
 }
@@ -1167,7 +1066,7 @@ class ResilientDataFetcher {
   
   async fetchData(): Promise<string> {
     try {
-      // Try to use the primary service.
+      // Try the primary service.
       return await this.primaryService.getData();
     } catch (error) {
       console.info(`Primary service failed, switching to fallback service: ${(error as Error).message}`);
@@ -1177,7 +1076,7 @@ class ResilientDataFetcher {
         return await this.fallbackService.getData();
       } catch (fallbackError) {
         console.error(`Fallback service also failed: ${(fallbackError as Error).message}`);
-        // Return the default data.
+        // Return default data.
         return 'Default data';
       }
     }
@@ -1221,21 +1120,35 @@ class ApiClient {
     let url: string = `${this.baseUrl}${endpoint}`;
     let lastError: Error | null = null;
 
-    for (let attempt: number = 0; attempt <= this.maxRetries; attempt++) {
+    for (let attempt = 0; attempt <= this.maxRetries; attempt++) {
       try {
-        let result: string = await this.mockRequest(url);
+        let result: string = await this.requestWithTimeout(url);
         return result;
       } catch (error) {
         lastError = error as Error;
 
         if (attempt < this.maxRetries) {
-          console.info(`Request failed, retry ${attempt + 1}...`);
+          console.info(`Request failed. Retry ${attempt + 1}...`);
           await this.delay(1000 * (attempt + 1));
         }
       }
     }
 
     throw new Error(`Request failed: ${lastError?.message}`);
+  }
+
+  // If the request does not complete within timeout milliseconds, throw a timeout error. Treat the timeout as a failed request and retry.
+  private requestWithTimeout(url: string): Promise<string> {
+    return new Promise<string>((resolve: (value: string) => void, reject: (reason: Error) => void): void => {
+      let timerId: number = setTimeout(() => reject(new Error(`Request timed out (${this.timeout} ms)`)), this.timeout);
+      this.mockRequest(url).then((result: string): void => {
+        clearTimeout(timerId);
+        resolve(result);
+      }, (error: Error): void => {
+        clearTimeout(timerId);
+        reject(error);
+      });
+    });
   }
 
   private delay(ms: number): Promise<void> {
@@ -1264,135 +1177,10 @@ async function retryFetchUserInfo(): Promise<void> {
     let user: string = await client.get('/users/1');
     console.info(`User information: ${user}`);
   } catch (error) {
-    console.error(`Failed to obtain user information: ${(error as Error).message}`);
+    console.error(`Failed to get user information: ${(error as Error).message}`);
     console.info('Using default user information');
   }
 }
 
 retryFetchUserInfo();
-```
-
-## Type of the catch Variable
-
-In `strict` mode, the variable in a `catch` clause is of type `unknown`, so you must perform a type check before accessing error properties.
-
-<!-- @[catch_unknown_type](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/ErrorHandling.ets) -->
-
-``` TypeScript
-function cuProcessData(data: string): void {
-  try {
-    let parsed: number = Number.parseInt(data, 10);
-    if (Number.isNaN(parsed)) {
-      throw new Error(`Invalid number: ${data}`);
-    }
-    console.info(`Parsed: ${parsed}`);
-  } catch (error) {
-    // The error type cannot directly access .message
-    if (error instanceof Error) {
-      console.info(`Error: ${error.message}`);
-    } else {
-      console.info(`Unknown error: ${error}`);
-    }
-  }
-}
-
-cuProcessData('abc');  // Error: Invalid number: abc
-```
-
-When catching errors of a specific type, use `instanceof` to distinguish between different error types.
-
-<!-- @[catch_specific_error](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/ErrorHandling.ets) -->
-
-``` TypeScript
-class CsValidationError extends Error {
-  public field: string;
-
-  constructor(field: string, message: string) {
-    super(message);
-    this.field = field;
-  }
-}
-
-class CsNetworkError extends Error {
-  public statusCode: number;
-
-  constructor(statusCode: number, message: string) {
-    super(message);
-    this.statusCode = statusCode;
-  }
-}
-
-function csHandleRequest(url: string): void {
-  try {
-    if (url.length === 0) {
-      throw new CsValidationError('url', 'URL cannot be empty');
-    }
-    throw new CsNetworkError(500, 'Server error');
-  } catch (error) {
-    if (error instanceof CsValidationError) {
-      console.info(`Validation error [${error.field}]: ${error.message}`);
-    } else if (error instanceof CsNetworkError) {
-      console.info(`Network error [${error.statusCode}]: ${error.message}`);
-    } else if (error instanceof Error) {
-      console.info(`Unknown error: ${error.message}`);
-    } else {
-      console.info(`Unknown exception: ${error}`);
-    }
-  }
-}
-
-csHandleRequest('');  // Validation error [url]: URL cannot be empty
-csHandleRequest('EXAMPLE_API_URL');  // Network error [500]: Server error
-```
-
-## Assertion Functions
-
-An assertion function checks a condition at runtime and throws an exception when the condition is not met. In TypeScript, calling it narrows the type. In ArkTS, use an `if` check instead.
-
-**TypeScript comparison**
-
-<!-- @[ts_assertion_functions](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/ErrorHandling.ts) -->
-
-``` TypeScript
-// TypeScript comparison syntax; in ArkTS, use an if check instead
-function assert(value: unknown): asserts value {
-  if (value === undefined || value === null) {
-    throw new Error('Value must be defined');
-  }
-}
-
-function assertString(val: unknown): asserts val is string {
-  if (typeof val !== 'string') {
-    throw new Error('Expected string');
-  }
-}
-```
-
-In ArkTS, use an `if` check and a type guard function instead.
-
-<!-- @[assertion_function_alternative](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/ErrorHandling.ets) -->
-
-``` TypeScript
-function afAssertDefined(value: string | null): string {
-  if (value === null) {
-    throw new Error('Value must be defined');
-  }
-  return value;
-}
-
-function afIsString(val: Object): boolean {
-  return typeof val === 'string';
-}
-
-function afProcess(value: string | number): void {
-  if (typeof value === 'string') {
-    let v: string = afAssertDefined(value);
-    console.info(`${v.toUpperCase()}`);
-  } else {
-    console.info(`${value.toString()}`);
-  }
-}
-
-afProcess('hello');  // HELLO
-afProcess(42);       // 42
 ```

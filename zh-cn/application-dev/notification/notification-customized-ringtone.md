@@ -6,7 +6,7 @@
 <!--Tester: @wanghong1997-->
 <!--Adviser: @fang-jinxu-->
 
-从API版本12开始，应用发布通知时，可以使用自定义的通知铃声，该铃声的音频资源需要预置在应用中。从API版本24开始，系统增强了该字段的能力，应用可以使用非预置的音频资源作为通知铃声，比如从网络下载或者用户生成的音频资源。
+从API version 12开始，应用发布通知时，可以使用自定义的通知铃声，该铃声的音频资源需要预置在应用中。从API version 24开始，系统增强了该字段的能力，应用可以使用非预置的音频资源作为通知铃声，比如从网络下载或者用户生成的音频资源。
 
 ## 接口说明
 
@@ -84,8 +84,11 @@
         fs.mkdirSync(sandboxDir, true);
       }
       const file = fs.openSync(sandboxFilePath, fs.OpenMode.CREATE | fs.OpenMode.WRITE_ONLY);
-      fs.writeSync(file.fd, rawFileData.buffer);
-      fs.closeSync(file);
+      try {
+        fs.writeSync(file.fd, rawFileData.buffer);
+      } finally {
+        fs.closeSync(file);
+      }
       hilog.info(DOMAIN_NUMBER, TAG, 'copy file to sandbox success.');
     } catch (error) {
       hilog.error(DOMAIN_NUMBER, TAG, `copy file to sandbox error: ${JSON.stringify(error)}`);

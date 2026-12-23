@@ -56,11 +56,7 @@ on(type: 'netStatsChange', callback: Callback\<NetStatsChangeInfo\>): void
 ```js
 import { statistics } from '@kit.NetworkKit';
 
-class IFace {
-  iface: string = ""
-  uid?: number = 0
-}
-statistics.on('netStatsChange', (data: IFace) => {
+statistics.on('netStatsChange', (data: statistics.NetStatsChangeInfo) => {
   console.info('on netStatsChange' + JSON.stringify(data));
 });
 ```
@@ -101,11 +97,7 @@ off(type: 'netStatsChange', callback?: Callback\<NetStatsChangeInfo>): void
 ```js
 import { statistics } from '@kit.NetworkKit';
 
-class IFace {
-  iface: string = ""
-  uid?: number = 0
-}
-let callback: (data: IFace) => void = (data: IFace) => {
+let callback: (data: statistics.NetStatsChangeInfo) => void = (data: statistics.NetStatsChangeInfo) => {
     console.info("on netStatsChange, iFace:" + data.iface + " uid: " + data.uid);
 }
 statistics.on('netStatsChange', callback);
@@ -153,31 +145,22 @@ getTrafficStatsByIface(ifaceInfo: IfaceInfo, callback: AsyncCallback\<NetStatsIn
 import { BusinessError } from '@kit.BasicServicesKit';
 import { statistics } from '@kit.NetworkKit';
 
-let iFaceInfo: statistics.IfaceInfo | null = null;
-if (iFaceInfo) {
-  statistics.getTrafficStatsByIface(iFaceInfo as statistics.IfaceInfo, (error: BusinessError, statsInfo: statistics.NetStatsInfo) => {
-    if (error) {
-      console.error(JSON.stringify(error));
-      return;
-    };
-    console.info(
-      "getTrafficStatsByIface bytes of received = " +
-      JSON.stringify(statsInfo.rxBytes)
-    );
-    console.info(
-      "getTrafficStatsByIface bytes of sent = " +
-      JSON.stringify(statsInfo.txBytes)
-    );
-    console.info(
-      "getTrafficStatsByIface packets of received = " +
-      JSON.stringify(statsInfo.rxPackets)
-    );
-    console.info(
-      "getTrafficStatsByIface packets of sent = " +
-      JSON.stringify(statsInfo.txPackets)
-    );
-  });
-}
+let iFaceInfo: statistics.IfaceInfo = {
+  iface: 'wlan0',
+  startTime: Math.floor(Date.now() / 1000) - 86400,
+  endTime: Math.floor(Date.now() / 1000),
+};
+
+statistics.getTrafficStatsByIface(iFaceInfo, (error: BusinessError, statsInfo: statistics.NetStatsInfo) => {
+  if (error) {
+    console.error(JSON.stringify(error));
+    return;
+  }
+  console.info("getTrafficStatsByIface bytes of received = " + JSON.stringify(statsInfo.rxBytes));
+  console.info("getTrafficStatsByIface bytes of sent = " + JSON.stringify(statsInfo.txBytes));
+  console.info("getTrafficStatsByIface packets of received = " + JSON.stringify(statsInfo.rxPackets));
+  console.info("getTrafficStatsByIface packets of sent = " + JSON.stringify(statsInfo.txPackets));
+});
 ```
 
 ## statistics.getTrafficStatsByIface
@@ -221,29 +204,23 @@ getTrafficStatsByIface(ifaceInfo: IfaceInfo): Promise\<NetStatsInfo>
 **示例：**
 
 ```js
+import { BusinessError } from '@kit.BasicServicesKit';
 import { statistics } from '@kit.NetworkKit';
 
-let iFaceInfo: statistics.IfaceInfo | null = null;
-if (iFaceInfo) {
-  statistics.getTrafficStatsByIface(iFaceInfo as statistics.IfaceInfo).then((statsInfo: statistics.NetStatsInfo) => {
-    console.info(
-      "getTrafficStatsByIface bytes of received = " +
-      JSON.stringify(statsInfo.rxBytes)
-    );
-    console.info(
-      "getTrafficStatsByIface bytes of sent = " +
-      JSON.stringify(statsInfo.txBytes)
-    );
-    console.info(
-      "getTrafficStatsByIface packets of received = " +
-      JSON.stringify(statsInfo.rxPackets)
-    );
-    console.info(
-      "getTrafficStatsByIface packets of sent = " +
-      JSON.stringify(statsInfo.txPackets)
-    );
-  });
-}
+let iFaceInfo: statistics.IfaceInfo = {
+  iface: 'wlan0',
+  startTime: Math.floor(Date.now() / 1000) - 86400,
+  endTime: Math.floor(Date.now() / 1000),
+};
+
+statistics.getTrafficStatsByIface(iFaceInfo).then((statsInfo: statistics.NetStatsInfo) => {
+  console.info("getTrafficStatsByIface bytes of received = " + JSON.stringify(statsInfo.rxBytes));
+  console.info("getTrafficStatsByIface bytes of sent = " + JSON.stringify(statsInfo.txBytes));
+  console.info("getTrafficStatsByIface packets of received = " + JSON.stringify(statsInfo.rxPackets));
+  console.info("getTrafficStatsByIface packets of sent = " + JSON.stringify(statsInfo.txPackets));
+}).catch((error: BusinessError) => {
+  console.error(JSON.stringify(error));
+});
 ```
 
 ## statistics.getTrafficStatsByUid
@@ -288,9 +265,9 @@ import { statistics } from '@kit.NetworkKit';
 let uidInfo: statistics.UidInfo = {
   uid: 20010037,
   ifaceInfo: {
-    iface: '',
-    startTime: 1,
-    endTime: 3,
+    iface: 'wlan0',
+    startTime: Math.floor(Date.now() / 1000) - 86400,
+    endTime: Math.floor(Date.now() / 1000),
   }
 }
 
@@ -300,7 +277,7 @@ statistics.getTrafficStatsByUid(
     if (error) {
       console.error(JSON.stringify(error));
       return;
-    };
+    }
     console.info(
       "getTrafficStatsByUid bytes of received = " +
       JSON.stringify(statsInfo.rxBytes)
@@ -362,14 +339,15 @@ getTrafficStatsByUid(uidInfo: UidInfo): Promise\<NetStatsInfo>
 **示例：**
 
 ```js
+import { BusinessError } from '@kit.BasicServicesKit';
 import { statistics } from '@kit.NetworkKit';
 
 let uidInfo: statistics.UidInfo = {
   uid: 20010037,
   ifaceInfo: {
-    iface: '',
-    startTime: 1,
-    endTime: 3,
+    iface: 'wlan0',
+    startTime: Math.floor(Date.now() / 1000) - 86400,
+    endTime: Math.floor(Date.now() / 1000),
   }
 }
 
@@ -378,7 +356,9 @@ statistics.getTrafficStatsByUid(uidInfo).then((statsInfo: statistics.NetStatsInf
   console.info("getTrafficStatsByUid bytes of sent = " + JSON.stringify(statsInfo.txBytes));
   console.info("getTrafficStatsByUid packets of received = " + JSON.stringify(statsInfo.rxPackets));
   console.info("getTrafficStatsByUid packets of sent = " + JSON.stringify(statsInfo.txPackets));
-})
+}).catch((error: BusinessError) => {
+  console.error(JSON.stringify(error));
+});
 ```
 
 ## statistics.getTrafficStatsByNetwork<sup>12+</sup>
@@ -422,11 +402,12 @@ getTrafficStatsByNetwork(networkInfo: NetworkInfo): Promise\<UidNetStatsInfo>
 **示例：**
 
 ```js
+import { BusinessError } from '@kit.BasicServicesKit';
 import { connection, statistics } from '@kit.NetworkKit';
 
 let networkInfo: statistics.NetworkInfo = {
   type: connection.NetBearType.BEARER_CELLULAR,
-  startTime: Math.floor(Date.now() / 1000) - 86400 * 7, 
+  startTime: Math.floor(Date.now() / 1000) - 86400 * 7,
   endTime: Math.floor(Date.now() / 1000) + 5,
   simId: 1,
 }
@@ -436,7 +417,9 @@ statistics.getTrafficStatsByNetwork(networkInfo).then((statsInfo: statistics.Uid
   rank.forEach((value: object, key: string) => {
     console.info("getTrafficStatsByNetwork key=" + key + ", value=" + JSON.stringify(value));
   })
-})
+}).catch((error: BusinessError) => {
+  console.error(JSON.stringify(error));
+});
 ```
 
 ## statistics.getTrafficStatsByUidNetwork<sup>12+</sup>
@@ -481,12 +464,13 @@ getTrafficStatsByUidNetwork(uid: number, networkInfo: NetworkInfo): Promise\<Net
 **示例：**
 
 ```js
+import { BusinessError } from '@kit.BasicServicesKit';
 import { connection, statistics } from '@kit.NetworkKit';
 
 let uid: number = 20020147;
 let networkInfo: statistics.NetworkInfo = {
   type: connection.NetBearType.BEARER_CELLULAR,
-  startTime: Math.floor(Date.now() / 1000) - 86400 * 7, 
+  startTime: Math.floor(Date.now() / 1000) - 86400 * 7,
   endTime: Math.floor(Date.now() / 1000) + 5,
   simId: 1,
 }
@@ -495,7 +479,125 @@ statistics.getTrafficStatsByUidNetwork(uid, networkInfo).then((statsInfoSequence
   for (let i = 0; i < statsInfoSequence.length; i++) {
     console.info("getTrafficStatsByUidNetwork item:" + JSON.stringify(statsInfoSequence[i]));
   }
-})
+}).catch((error: BusinessError) => {
+  console.error(JSON.stringify(error));
+});
+```
+
+## statistics.updateStatsData
+
+updateStatsData(): Promise\<void\>
+
+更新网络流量统计数据，可用于定时触发、关机事件触发、账户状态变更触发，持久化网络流量统计数据到缓存和数据库，使用Promise异步回调。
+
+**起始版本：** 26.0.0
+
+**系统接口**：此接口为系统接口。
+
+**需要权限**：ohos.permission.CONNECTIVITY_INTERNAL
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Communication.NetManager.Core
+
+**返回值：**
+
+| 类型                | 说明             |
+|-------------------|--------------|
+| Promise\<void> | Promise对象，无返回结果。|
+
+**错误码：**
+
+以下错误码的详细介绍请参见[流量管理错误码](errorcode-net-statistics.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码 ID | 错误信息                                      |
+| --------- | -------------------------------------------- |
+| 201       | Permission verification failed. The application does not have the permission required to call the API.  |
+| 202       | Non-system applications use system APIs.     |
+| 2100002   | Failed to connect to the service.            |
+| 2100003   | System internal error.                       |
+
+**示例：**
+
+```js
+import { statistics } from '@kit.NetworkKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+statistics.updateStatsData().then(() => {
+  console.info(`updateStatsData success`);
+}).catch((error: BusinessError) => {
+  console.error(`updateStatsData error. Code:${error.code}, message:${error.message}`);
+});
+```
+ 
+## statistics.updateIfacesStats
+
+updateIfacesStats(iface: string, start: number, end: number, stats: NetStatsInfo): Promise\<void\>
+
+删除指定时间区间内已保存的网卡流量统计记录，并写入一条新的流量统计记录，使用Promise异步回调。
+
+> **说明：**
+>
+> 本接口为覆盖式写入：删除[start, end]区间内所有网卡的流量统计记录后，插入一条新记录；新记录不携带网卡名与日期信息，流量数据取自stats参数；iface参数当前不参与数据写入。
+
+**起始版本：** 26.0.0
+
+**系统接口**：此接口为系统接口。
+
+**需要权限**：ohos.permission.GET_NETWORK_STATS
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Communication.NetManager.Core
+
+**参数：**
+
+| 参数名         | 类型                  | 必填 | 说明                         |
+|-------------|-------------------------|----|---------------------------|
+| iface       | string                  | 是  | 指定的网卡名。                               |
+| start       | number                  | 是  | 起始时间戳(单位：秒)，不能大于end，否则返回错误码2100001。           |
+| end         | number                  | 是  | 结束时间戳(单位：秒)。            |
+| stats | [NetStatsInfo](js-apis-net-statistics.md#netstatsinfo22) | 是  | 需要写入的流量信息，参见[NetStatsInfo](js-apis-net-statistics.md#netstatsinfo22)。 |
+
+**返回值：**
+
+| 类型            | 说明         |
+|--------------------|----------|
+| Promise\<void> | Promise对象，无返回结果。|
+
+**错误码：**
+
+以下错误码的详细介绍请参见[流量管理错误码](errorcode-net-statistics.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码 ID | 错误信息                                      |
+| --------- | -------------------------------------------- |
+| 201       | Permission verification failed. The application does not have the permission required to call the API.   |
+| 202       | Non-system applications use system APIs.     |
+| 2100001   | Invalid parameter value.                     |
+| 2100002   | Failed to connect to the service.            |
+| 2103016   | Write data into database failed.             |
+
+**示例：**
+
+```js
+import { statistics } from '@kit.NetworkKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let iface = "eth0";
+let start = 1770100000;
+let end = 1778100000;
+let stats: statistics.NetStatsInfo = {
+  rxBytes: 2200,
+  txBytes: 1100,
+  rxPackets: 22,
+  txPackets: 11
+};
+
+statistics.updateIfacesStats(iface, start, end, stats).then(() => {
+  console.info(`updateIfacesStats success`);
+}).catch((error: BusinessError) => {
+  console.error(`Failed to updateIfacesStats. Code:${error.code}, message:${error.message}`);
+});
 ```
 
 ## statistics.setCalibrationTraffic
@@ -505,8 +607,6 @@ setCalibrationTraffic(simId: number, remainTraffic: number, totalTraffic?: numbe
 设置流量校准数据。在做流量校准时，可通过本接口设置相关流量数据，接口会将simId对应的剩余流量（remainTraffic）与套餐总流量（totalTraffic）写入系统流量统计数据库并用于后续流量统计与校准计算，校准结果对后续查询接口返回的数据生效。使用Promise异步回调。
 
 **起始版本：** 26.0.0
-
-**模型约束**：此接口仅可在Stage模型下使用。
 
 **系统接口**：此接口为系统接口。
 
@@ -549,7 +649,7 @@ setCalibrationTraffic(simId: number, remainTraffic: number, totalTraffic?: numbe
 import { BusinessError } from '@kit.BasicServicesKit';
 import { statistics } from '@kit.NetworkKit';
 
-let simId:number = 1;
+let simId: number = 1;
 let remainData:number = 600*1024*1024;   // 当前剩余流量为600MB。
 let totalData:number = 1024*1024*1024;   // 套餐总流量为1GB。
 statistics.setCalibrationTraffic(simId, remainData, totalData).then(() => {

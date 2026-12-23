@@ -1,3 +1,10 @@
+---
+kits: ["Ability Kit / 程序框架服务"]
+description: "介绍通过Call调用实现UIAbility跨设备协同开发的方法，包括Callee端创建、Caller通信接口获取、序列化数据收发与通信接口释放等完整步骤。"
+keywords: [Call调用, 多端协同, 跨设备, Caller, Callee, startAbilityByCall, 分布式迁移]
+doctype: guide
+status: active
+---
 # 通过Call调用实现多端协同
 
 <!--Kit: Ability Kit-->
@@ -54,7 +61,7 @@ Call功能主要接口如下表所示。具体的API详见[Caller](../reference/
 | 接口名 | 描述 |
 | -------- | -------- |
 | startAbilityByCall(want:&nbsp;Want):&nbsp;Promise&lt;Caller&gt; | 启动指定UIAbility并获取其Caller通信接口，默认为后台启动，通过配置want可实现前台启动，详见[startAbilityByCall()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#startabilitybycall)接口说明。AbilityContext与ServiceExtensionContext均支持该接口。 |
-| on(method:&nbsp;string,&nbsp;callback:&nbsp;CalleeCallBack):&nbsp;void | 通用组件Callee注册method对应的callback方法。 |
+| on(method:&nbsp;string,&nbsp;callback:&nbsp;CalleeCallback):&nbsp;void | 通用组件Callee注册method对应的callback方法。 |
 | off(method:&nbsp;string):&nbsp;void | 通用组件Callee解注册method的callback方法。 |
 | call(method:&nbsp;string,&nbsp;data:&nbsp;rpc.Parcelable):&nbsp;Promise&lt;void&gt; | 向通用组件Callee发送约定序列化数据。 |
 | callWithResult(method:&nbsp;string,&nbsp;data:&nbsp;rpc.Parcelable):&nbsp;Promise&lt;rpc.MessageSequence&gt; | 向通用组件Callee发送约定序列化数据，并将Callee返回的约定序列化数据带回。 |
@@ -111,7 +118,7 @@ Call功能主要接口如下表所示。具体的API详见[Caller](../reference/
     }
     ```
 
-5. 实现[Callee.on](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#on)监听及[Callee.off](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#off)解除监听。
+5. 实现[Callee.on()](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#on)监听及[Callee.off()](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#off)解除监听。
 
    被调用端[Callee](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#callee)的监听函数注册时机，取决于应用开发者。注册监听之前的数据不会被处理，取消监听之后的数据不会被处理。如下示例在[UIAbility](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md)的[onCreate()](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#oncreate)注册'MSG_SEND_METHOD'监听，在[onDestroy()](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#ondestroy)取消监听，收到序列化数据后作相应处理并返回，应用开发者根据实际需要做相应处理。具体示例代码如下：
 

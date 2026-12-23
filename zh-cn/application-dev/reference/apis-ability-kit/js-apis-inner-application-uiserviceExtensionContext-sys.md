@@ -76,7 +76,7 @@ startAbility(want: Want, options?: StartOptions): Promise&lt;void&gt;
 | 错误码ID | 错误信息 |
 | ------- | -------- |
 | 201 | The application does not have permission to call the interface. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16000001 | The specified ability does not exist. |
 | 16000002 | Incorrect ability type. |
 | 16000004 | Cannot start an invisible component. |
@@ -147,6 +147,15 @@ terminateSelf(): Promise&lt;void&gt;
 | -------- | -------- |
 | Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
+**错误码：**
+
+以下错误码详细介绍请参考[通用错误码](../errorcode-universal.md)和[元能力子系统错误码](errorcode-ability.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | -------- |
+| 16000011 | The context does not exist. |
+| 16000050 | Internal error. Possible causes: 1. Connect to system service failed; 2.Send restart message to system service failed; 3.System service failed to communicate with dependency module. |
+
 **示例：**
 
 ```ts
@@ -202,7 +211,8 @@ startAbilityByType(type: string, wantParam: Record&lt;string, Object&gt;, abilit
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 16000011 | The context does not exist. |
 | 16000050  | Internal error.                                                                                         |
 
 **示例：**
@@ -304,7 +314,7 @@ connectServiceExtensionAbility(want: Want, options: ConnectOptions): number
 | 错误码ID | 错误信息  |
 | -------- | --- |
 | 201     | The application does not have permission to call the interface.   |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401      | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16000001  | The specified ability does not exist.         |
 | 16000002   | Incorrect ability type.         |
 | 16000004   | Cannot start an invisible component.         |
@@ -386,7 +396,7 @@ struct Page_UIServiceExtensionAbility {
 
 disconnectServiceExtensionAbility(connectionId: number): Promise&lt;void&gt;
 
-断开与[ServiceExtensionAbility](js-apis-app-ability-serviceExtensionAbility-sys.md#serviceextensionability)的连接，与[connectServiceExtensionAbility](#uiserviceextensioncontextconnectserviceextensionability)功能相反。使用Promise异步回调。使用场景：不再需要与ServiceExtensionAbility交互时断开连接，例如业务完成后释放资源。
+断开与[ServiceExtensionAbility](js-apis-app-ability-serviceExtensionAbility-sys.md#serviceextensionability)的连接，与[connectServiceExtensionAbility()](#uiserviceextensioncontextconnectserviceextensionability)功能相反。使用Promise异步回调。使用场景：不再需要与ServiceExtensionAbility交互时断开连接，例如业务完成后释放资源。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
@@ -396,7 +406,7 @@ disconnectServiceExtensionAbility(connectionId: number): Promise&lt;void&gt;
 
 | 参数名                | 类型                     | 必填 | 说明              |
 | -------------------- | ------------------------ | ---- | ----------------- |
-| connectionId         | number                   | 是 | 从[connectServiceExtensionAbility](#uiserviceextensioncontextconnectserviceextensionability)接口返回的连接Id，必须为有效的连接ID。 |
+| connectionId         | number                   | 是 | 从[connectServiceExtensionAbility()](#uiserviceextensioncontextconnectserviceextensionability)接口返回的连接Id，必须为有效的连接ID。 |
 
 
 **返回值：**
@@ -411,7 +421,7 @@ disconnectServiceExtensionAbility(connectionId: number): Promise&lt;void&gt;
 
 | 错误码ID | 错误信息 |
 | -------- | --------------------- |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16000011  | The context does not exist.      |
 | 16000050 | Internal error.      |
 

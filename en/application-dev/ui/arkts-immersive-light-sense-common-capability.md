@@ -1,11 +1,11 @@
 # Immersive System Material Visual Effects
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @H-xinwei-->
+<!--Owner: @sun-xinyan-->
 <!--Designer: @zhanghaibo0-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=c1e3d900aa15d11707edd8e176650820d7bf9b3d translatedAt=2026-10-28T11:38:18.733Z pushedAt=2026-10-29T07:41:15.452Z nl=1 -->
+<!-- md-trans-meta sourceCommit=88b8494e0f7ba14695eced810785ed30a3a76d32 translatedAt=2026-12-10T06:39:31.073Z pushedAt=2026-12-10T11:21:19.443Z nl=1 -->
 
 This topic describes how to customize the visual effects of the immersive system material for different scenarios, including setting color inversion, applying colors, setting color inversion, and setting shadow effects for the immersive system material.
 

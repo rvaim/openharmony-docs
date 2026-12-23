@@ -5,15 +5,13 @@
 <!--Designer: @xiangyuan6-->
 <!--Tester: @mateng_Holtens-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=37a41c7e4764d3e7f831e1f47fc28c3acf56e6c1 translatedAt=2026-10-30T11:33:53.986Z pushedAt=2026-10-31T06:01:23.498Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3d97dd8073b1f6a3b92e8063e67f69e9f2d6cfbb translatedAt=2026-12-07T12:12:11.386Z pushedAt=2026-12-10T01:59:54.175Z nl=1 -->
 
 **RichEditor** is a component that supports interactive text editing and mixture of text and imagery.
 
 >  **NOTE**
 >
-> - This component is supported since API version 10. Updates will be marked with a superscript to indicate their earliest API version.
->
-> - The APIs of this module can be used only in the stage model.
+> - This component is supported since API version 10. Newly added APIs will be marked with a superscript to indicate their earliest API version.
 >
 > - This component supports [WithTheme](./ts-container-with-theme.md) since API version 26.0.0.
 
@@ -31,13 +29,15 @@ RichEditor(value: RichEditorOptions)
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
-| Name  | Type                                   | Mandatory  | Description       |
+| Name | Type | Mandatory | Description |
 | ----- | --------------------------------------- | ---- | ----------- |
-| value | [RichEditorOptions](#richeditoroptions) | Yes   | Options for initializing the component.|
+| value | [RichEditorOptions](#richeditoroptions) | Yes | Options for initializing the component. |
 
 ### RichEditor<sup>12+</sup>
 
@@ -45,13 +45,15 @@ RichEditor(options: RichEditorStyledStringOptions)
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
-| Name  | Type                                   | Mandatory  | Description       |
+| Name   | Type                                    | Mandatory   | Description        |
 | ----- | --------------------------------------- | ---- | ----------- |
-| options | [RichEditorStyledStringOptions](#richeditorstyledstringoptions12) | Yes   | Options for initializing the component.|
+| options | [RichEditorStyledStringOptions](#richeditorstyledstringoptions12) | Yes    | Options for initializing the component. |
 
 ## Attributes
 
@@ -67,13 +69,13 @@ In addition to the [universal attributes](ts-component-general-attributes.md), t
 
 customKeyboard(value: CustomBuilder | ComponentContent | undefined, options?: KeyboardOptions | undefined)
 
-Sets a custom keyboard.
+Sets the custom keyboard.
 
 When a custom keyboard is set, activating the text box opens the specified custom component, instead of the system input method.
 
 The custom keyboard's height can be set through the **height** attribute of the custom component's root node, and its width is fixed at the default keyboard width of the system.
 
-The custom keyboard cannot obtain the focus, but it blocks gesture events.
+The custom keyboard cannot obtain focus, but it blocks gesture events.
 
 By default, the custom keyboard is closed when the input component loses the focus.
 
@@ -85,14 +87,16 @@ The custom keyboard supports the continue function. You can call the [setCustomK
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name               | Type                                       | Mandatory| Description                            |
+| Name                | Type                                        | Mandatory | Description                             |
 | --------------------- | ------------------------------------------- | ---- | -------------------------------- |
-| value                 | [CustomBuilder](ts-types.md#custombuilder8) \| [ComponentContent](../js-apis-arkui-ComponentContent.md#componentcontent-1)<sup>23+</sup> \| undefined<sup>23+</sup> | Yes  | Custom keyboard.<br>When **undefined** is passed, the system keyboard is used by default.|
-| options<sup>12+</sup> | [KeyboardOptions](#keyboardoptions12) \| undefined<sup>23+</sup>      | No  | Whether to support keyboard avoidance.<br>When **undefined** is passed or the parameter is omitted, keyboard avoidance is not supported by default.|
+| value                 | [CustomBuilder](ts-types.md#custombuilder8) \| [ComponentContent](../js-apis-arkui-ComponentContent.md#componentcontent-1)<sup>23+</sup> \| undefined<sup>23+</sup> | Yes   | Custom keyboard.                     <br/>When **undefined** is passed, the system keyboard is used by default.|
+| options<sup>12+</sup> | [KeyboardOptions](#keyboardoptions12) \| undefined<sup>23+</sup>      | No   | Whether to support keyboard avoidance.<br>When **undefined** is passed or the parameter is omitted, keyboard avoidance is not supported by default.|
 
 ### bindSelectionMenu
 
@@ -102,16 +106,18 @@ Sets the custom context menu on text selection. You can customize the menu style
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name      | Type                                                        | Mandatory| Description                                                     |
+| Name       | Type                                                         | Mandatory | Description                                                      |
 | ------------ | ------------------------------------------------------------ | ---- | --------------------------------------------------------- |
-| spanType | [RichEditorSpanType](#richeditorspantype) | Yes| Menu type.<br>Default value: **RichEditorSpanType.TEXT**|
-| content      | [CustomBuilder](ts-types.md#custombuilder8)                  | Yes  | Menu content.                                             |
-| responseType | &nbsp;[ResponseType](ts-appendix-enums.md#responsetype8)&nbsp; \| &nbsp;[RichEditorResponseType](#richeditorresponsetype11) | Yes| Response type of the menu.<br> Default value:<br>**ResponseType.LongPress**|
-| options | [SelectionMenuOptions](#selectionmenuoptions) | No| Menu options.<br>This parameter is passed when you need to customize the menu pop-up/closure callback and specify the menu type. If this parameter is not passed, the default menu options are used.|
+| spanType | [RichEditorSpanType](#richeditorspantype) | Yes | Menu type.<br>Default value: **RichEditorSpanType.TEXT**|
+| content      | [CustomBuilder](ts-types.md#custombuilder8)                  | Yes   | Menu content.                                              |
+| responseType | &nbsp;[ResponseType](ts-appendix-enums.md#responsetype8)&nbsp; \| &nbsp;[RichEditorResponseType](#richeditorresponsetype11) | Yes | Response type of the menu.<br> Default value:<br>**ResponseType.LongPress** |
+| options | [SelectionMenuOptions](#selectionmenuoptions) | No | Menu options.<br>This parameter is passed when you need to customize the menu pop-up/closure callback and specify the menu type. If this parameter is not passed, the default menu options are used.|
 
 ### copyOptions
 
@@ -131,13 +137,15 @@ When **copyOptions** is set to **CopyOptions.None**, the copy, cut, translation,
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name| Type                                            | Mandatory| Description                                                        |
+| Name | Type                                             | Mandatory | Description                                                         |
 | ------ | ------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| value  | [CopyOptions](ts-appendix-enums.md#copyoptions9) | Yes  | Whether the text content can be copied and pasted.<br>Default value: **CopyOptions.LocalDevice**|
+| value  | [CopyOptions](ts-appendix-enums.md#copyoptions9) | Yes   | Whether the text content can be copied and pasted.<br>Default value: **CopyOptions.LocalDevice** |
 
 ### enableDataDetector<sup>11+</sup>
 
@@ -167,13 +175,15 @@ When **copyOptions** is set to **CopyOptions.None**, the menu displayed after an
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name| Type   | Mandatory| Description                             |
+| Name | Type | Mandatory | Description |
 | ------ | ------- | ---- | --------------------------------- |
-| enable  | boolean | Yes  | Whether to enable text recognition.<br>The value **true** indicates to enable text special entity recognition, and **false** indicates the opposite.<br>Default value: **false**.|
+| enable | boolean | Yes | Whether to enable text recognition.<br>The value **true** indicates to enable text special entity recognition, and **false** indicates the opposite.<br>Default value: **false**. |
 
 ### dataDetectorConfig<sup>11+</sup>
 
@@ -191,13 +201,15 @@ When entities A and B overlap, the following rules are followed:
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name| Type                                                       | Mandatory| Description                                                        |
+| Name | Type                                                        | Mandatory | Description                                                         |
 | ------ | ----------------------------------------------------------- | ---- | ------------------------------------------------------------ |
-| config | [TextDataDetectorConfig](ts-text-common.md#textdatadetectorconfig11) | Yes  | Text recognition configuration.|
+| config | [TextDataDetectorConfig](ts-text-common.md#textdatadetectorconfig11) | Yes   | Text recognition configuration.|
 
 ### enableSelectedDataDetector<sup>22+</sup>
 
@@ -215,13 +227,15 @@ This API depends on the text recognition capability of the device; otherwise, th
 
 **Atomic service API**: This API can be used in atomic services since API version 22.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name| Type   | Mandatory| Description                             |
+| Name | Type    | Mandatory | Description                              |
 | ------ | ------- | ---- | --------------------------------- |
-| enable | boolean \| undefined | Yes| Whether to enable the AI menu feature for text selection. The value **true** indicates to enable, and **false** indicates the opposite.<br>Default value: **true**<br>When this parameter is set to **undefined** or **null**, the value default is used.|
+| enable | boolean \| undefined | Yes | Whether to enable the AI menu for text selection. The value **true** means to enable it, and **false** means the opposite.<br>Default value: **true**.<br>If this parameter is set to **undefined** or **null**, the default value is used. |
 
 ### enablePreviewText<sup>12+</sup>
 
@@ -237,13 +251,15 @@ After this feature is enabled, the component displays the pinyin and stroke char
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name| Type   | Mandatory| Description                             |
+| Name | Type | Mandatory | Description |
 | ------ | ------- | ---- | --------------------------------- |
-| enable  | boolean | Yes  | Whether to enable the preview text feature.<br>Value **true** indicates to enable, **false** indicates the opposite.<br>Default value: **true**|
+| enable  | boolean | Yes  | Whether to enable the preview text feature.<br>Value **true** indicates to enable, **false** indicates the opposite.<br>Default value: **true** |
 
 This API is disabled by default in C API scenarios. To enable preview text in such scenarios, set [metadata](../../../../application-dev/quick-start/module-structure.md#internal-structure-of-the-metadata-attribute) in the **module.json5** file of the project as follows:
 ```json
@@ -259,7 +275,7 @@ This API is disabled by default in C API scenarios. To enable preview text in su
 
 placeholder(value: ResourceStr, style?: PlaceholderStyle)
 
-Text displayed when there is no input.<br>After set, the hint text is displayed when the component has no content. The hint text automatically disappears when the user starts to enter content.
+Sets the text displayed when there is no input.<br>After set, the hint text is displayed when the component has no content. The hint text automatically disappears when the user starts to enter content.
 
 >**NOTE**
 >
@@ -267,14 +283,16 @@ Text displayed when there is no input.<br>After set, the hint text is displayed 
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name| Type                                   | Mandatory| Description                                                   |
-| ------ | --------------------------------------- | ---- | ------------------------------------------------------- |
-| value  | [ResourceStr](ts-types.md#resourcestr)  | Yes  | Placeholder text.                                   |
-| style  | [PlaceholderStyle](#placeholderstyle12) | No  | Style of the placeholder text.<br>This parameter is passed when you need to customize the color and font size of the placeholder. By default, the placeholder follows the theme style.|
+| Name | Type                                    | Mandatory | Description                                                    |
+| ---- | --------------------------------------- | --------- | ------------------------------------------------------------- |
+| value  | [ResourceStr](ts-types.md#resourcestr)  | Yes   | Placeholder text.                                    |
+| style  | [PlaceholderStyle](#placeholderstyle12) | No   | Style of the placeholder text.<br>This parameter is passed when you need to customize the color and font size of the placeholder. By default, the placeholder follows the theme style. |
 
 ### caretColor<sup>12+</sup>
 
@@ -284,29 +302,33 @@ Sets the color of the caret and selection handle in the text box.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name| Type                                      | Mandatory| Description                                  |
+| Name | Type                                       | Mandatory | Description                                   |
 | ------ | ------------------------------------------ | ---- | -------------------------------------- |
-| value  | [ResourceColor](ts-types.md#resourcecolor) | Yes  | Color of the caret and selection handle in the text box.<br>Default value: **'#007DFF'**|
+| value  | [ResourceColor](ts-types.md#resourcecolor) | Yes  | Color of the caret and selection handle in the text box.<br>Default value: **'#007DFF'** |
 
 ### selectedBackgroundColor<sup>12+</sup>
 
 selectedBackgroundColor(value: ResourceColor)
 
-Sets the highlight color for the selected text. If the color is not set with transparency or is set to fully opaque, 20% opacity is used by default.
+Sets the highlight color for the selected text. If the color is not set with opacity or is set to fully opaque, 20% opacity is used by default.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name| Type                                      | Mandatory| Description                                      |
+| Name | Type                                       | Mandatory | Description                                       |
 | ------ | ------------------------------------------ | ---- | ------------------------------------------ |
-| value  | [ResourceColor](ts-types.md#resourcecolor) | Yes  | Highlight color for the selected text.<br>By default, a 20% opacity is applied.|
+| value  | [ResourceColor](ts-types.md#resourcecolor) | Yes   | Highlight color for the selected text.<br>By default, a 20% opacity is applied. |
 
 ### editMenuOptions<sup>12+</sup>
 
@@ -324,13 +346,15 @@ When [disableMenuItems](../arkts-apis-uicontext-textmenucontroller.md#disablemen
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name| Type                                         | Mandatory| Description                                         |
+| Name | Type                                          | Mandatory | Description                                          |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------- |
-| editMenu  | [EditMenuOptions](ts-text-common.md#editmenuoptions) | Yes  | Extended options of the custom menu.|
+| editMenu  | [EditMenuOptions](ts-text-common.md#editmenuoptions12) | Yes   | Extended options of the menu. |
 
 ### enterKeyType<sup>12+</sup>
 
@@ -342,13 +366,15 @@ After the setting, the icon and triggering behavior of the Enter key on the soft
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name| Type  | Mandatory| Description                               |
+| Name | Type | Mandatory | Description |
 | ------ | ------ | ---- | ----------------------------------- |
-| value | [EnterKeyType](ts-basic-components-textinput.md#enterkeytype) | Yes| Type of the Enter key.<br>Default value: **EnterKeyType.NEW_LINE**<br>For details about the use scenarios of each enumerated value, see the description of **EnterKeyType**.|
+| value | [EnterKeyType](ts-basic-components-textinput.md#enterkeytype) | Yes | Type of the Enter key.<br>Default value: **EnterKeyType.NEW_LINE**<br>For details about the use scenarios of each enumerated value, see the description of **EnterKeyType**.|
 
 ### enableKeyboardOnFocus<sup>12+</sup>
 
@@ -362,13 +388,15 @@ Sets whether to enable the input method when the **RichEditor** component obtain
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name| Type| Mandatory| Description|
+| Name | Type | Mandatory | Description |
 | ------ | ------- | ---- | ----------------------------------------------------------- |
-| isEnabled  | boolean | Yes  | Whether to pop up the soft keyboard when the **TextInput** component obtains focus in a way other than clicking.<br>**true**: yes; **false**: no<br>Default value: **true**|
+| isEnabled  | boolean | Yes  | Whether to pop up the soft keyboard when the **TextInput** component obtains focus in a way other than clicking.<br>**true**: yes; **false**: no<br>Default value: **true** |
 
 ### barState<sup>13+</sup>
 
@@ -376,19 +404,21 @@ barState(state: BarState)
 
 Sets the scrollbar display mode of **RichEditor**.
 
->**NOTE**
+> **NOTE**
 >
 > This API can be called within [attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier) since API version 18.
 
 **Atomic service API**: This API can be used in atomic services since API version 13.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name| Type| Mandatory| Description|
+| Name | Type | Mandatory | Description |
 | ------ | ----------------------------------------- | ---- | ------------------------------------------------------ |
-| state | [BarState](ts-appendix-enums.md#barstate) | Yes  | Scrollbar display mode of **RichEditor**.<br>Default value: **BarState.Auto**|
+| state | [BarState](ts-appendix-enums.md#barstate) | Yes | Scrollbar display mode of **RichEditor**.<br>Default value: **BarState.Auto** |
 
 ### maxLength<sup>18+</sup>
 
@@ -398,13 +428,15 @@ Sets the maximum length of the component content.
 
 **Atomic service API**: This API can be used in atomic services since API version 18.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name| Type  | Mandatory| Description                                                        |
+| Name | Type   | Mandatory | Description                                                         |
 | ------ | ------ | ---- | ------------------------------------------------------------ |
-| maxLength  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<number> | Yes  | Maximum length of the content. When the total length of the content (including text, images, symbols, and builders) reaches this value, no more content can be added.<br>Default value: **Infinity**, indicating that there is no upper limit on the number of characters that can be entered<br>**NOTE**<br>The value range is [0, +∞). If this parameter is not set, set to **undefined**, or set to a negative number, the default value **Infinity** is used. If this attribute is set to **0**, no content can be entered. If this attribute is set to a decimal number, the integer part is used.|
+| maxLength  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<number> | Yes   | Maximum length of the content. When the total length of the content (including text, images, symbols, and builders) reaches this value, no more content can be added.<br>Default value: **Infinity**, indicating that there is no upper limit on the number of characters that can be entered<br>**NOTE**<br>The value range is [0, +∞). If this parameter is not set, set to **undefined**, or set to a negative number, the default value **Infinity** is used. If this attribute is set to **0**, no content can be entered. If this attribute is set to a decimal number, the integer part is used. |
 
 ### maxLines<sup>18+</sup>
 
@@ -414,13 +446,15 @@ Sets the maximum number of lines that the component can display.
 
 **Atomic service API**: This API can be used in atomic services since API version 18.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name| Type                                     | Mandatory| Description                                                        |
+| Name | Type                                      | Mandatory | Description                                                         |
 | ------ | ----------------------------------------- | ---- | ------------------------------------------------------------ |
-| maxLines  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<number> | Yes  | Maximum number of lines that the rich text can display. When **maxLines** is set, content that exceeds the specified number of lines can be scrolled to display. If both the component height and **maxLines** are set, the component height takes precedence.<br>Value range: (0, UINT32_MAX]<br>Default value: **UINT32_MAX**, indicating that there is no upper limit on the number of characters that can be entered<br>If this parameter is set to 0, a negative number, **undefined**, or **null**, the default value is used.|
+| maxLines  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<number> | Yes   | Maximum number of lines that the rich text can display. When **maxLines** is set, content that exceeds the specified number of lines can be scrolled to display. If both the component height and **maxLines** are set, the component height takes precedence.<br>Value range: (0, UINT32_MAX]<br>Default value: **UINT32_MAX**, indicating that there is no upper limit on the number of characters that can be entered<br>If this parameter is set to 0, a negative number, **undefined**, or **null**, the default value is used. |
 
 ### enableHapticFeedback<sup>13+</sup>
 
@@ -434,13 +468,15 @@ Sets whether to enable haptic feedback.
 
 **Atomic service API**: This API can be used in atomic services since API version 13.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
-| Name| Type                                         | Mandatory | Description                                                                                 |
+| Name | Type | Mandatory | Description |
 | ------ | --------------------------------------------- |-----|-------------------------------------------------------------------------------------|
-| isEnabled | boolean | Yes| Whether to enable haptic feedback.<br>Default value: **true** **true** to enable; **false** otherwise.<br>**NOTE**<br>Haptic feedback takes effect only when the app has the **ohos.permission.VIBRATE** permission, the user has enabled haptic feedback, and the system hardware supports it.<br>Different device categories support different vibration hardware. The haptic feedback feature is unavailable on device categories that do not have vibration hardware.|
+| isEnabled | boolean | Yes | Whether to enable haptic feedback.<br>Default value: **true** **true** to enable; **false** otherwise.<br>**NOTE**<br>Haptic feedback takes effect only when the application has the **ohos.permission.VIBRATE** permission, the user has enabled haptic feedback, and the system hardware supports it.<br>Different device categories support different vibration hardware. The haptic feedback feature is unavailable on device categories that do not have vibration hardware. |
 
 ### keyboardAppearance<sup>15+</sup>
 
@@ -452,13 +488,15 @@ This API is applicable to scenarios where the keyboard visual style needs to be 
 
 **Atomic service API**: This API can be used in atomic services since API version 15.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name| Type| Mandatory| Description|
+| Name | Type | Mandatory | Description |
 | ------ | ----------------------------------------- | ---- | ------------------------------------------------------ |
-| appearance | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[KeyboardAppearance](ts-text-common.md#keyboardappearance15)\> | Yes| Keyboard appearance.<br>Default value: **KeyboardAppearance.NONE_IMMERSIVE**<br>For details about the use scenarios of each enumerated value, see the description of **KeyboardAppearance**.<br>When this parameter is set to **undefined** or **null**, the value default is used.|
+| appearance | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[KeyboardAppearance](ts-text-common.md#keyboardappearance15)\> | Yes | Keyboard appearance.<br>Default value: **KeyboardAppearance.NONE_IMMERSIVE**<br>For details about the use scenarios of each enumerated value, see the description of **KeyboardAppearance**.<br>When this parameter is set to **undefined** or **null**, the value default is used. |
 
 ### stopBackPress<sup>18+</sup>
 
@@ -468,13 +506,15 @@ Sets whether to prevent the back key event from being propagated. This API is ap
 
 **Atomic service API**: This API can be used in atomic services since API version 18.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
-| Name| Type                                         | Mandatory | Description                                                                                 |
+| Name | Type                                          | Mandatory  | Description                                                                                  |
 | ------ | --------------------------------------------- |-----|-------------------------------------------------------------------------------------|
-| isStopped  | [Optional](ts-universal-attributes-custom-property.md#optionalt)&lt;boolean&gt; | Yes  | Whether to prevent the back key event from being propagated.<br>**true**: Propagation is prevented. **false**: Propagation is allowed.<br>Default value: **true** Invalid values are treated as the default value.|
+| isStopped  | [Optional](ts-universal-attributes-custom-property.md#optionalt)&lt;boolean&gt; | Yes   | Whether to prevent the back key event from being propagated.<br>**true**: Propagation is prevented. **false**: Propagation is allowed.<br>Default value: **true** Invalid values are treated as the default value.|
 
 ### undoStyle<sup>20+</sup>
 
@@ -486,13 +526,15 @@ When the [RichEditorStyledStringOptions](#richeditorstyledstringoptions12) is us
 
 **Atomic service API**: This API can be used in atomic services since API version 20.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
-| Name| Type                                         | Mandatory | Description                                                                                 |
+| Name | Type                                          | Mandatory | Description                                                                                  |
 | ------ | --------------------------------------------- |-----|-------------------------------------------------------------------------------------|
-| style  | [Optional](ts-universal-attributes-custom-property.md#optionalt)&lt;[UndoStyle](#undostyle20-1)&gt; | Yes  | Whether to retain the original style upon undo operations.<br>Default value: **UndoStyle.CLEAR_STYLE**<br>When this parameter is set to **undefined** or **null**, the value default is used.|
+| style  | [Optional](ts-universal-attributes-custom-property.md#optionalt)&lt;[UndoStyle](#undostyle20-1)&gt; | Yes   | Whether to retain the original style upon undo operations.<br>Default value: **UndoStyle.CLEAR_STYLE**<br>When this parameter is set to **undefined** or **null**, the value default is used. |
 
 ### enableAutoSpacing<sup>20+</sup>
 
@@ -502,13 +544,15 @@ Sets whether to enable automatic spacing between Chinese and Western characters.
 
 **Atomic service API**: This API can be used in atomic services since API version 20.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
-| Name| Type   | Mandatory| Description                              |
+| Name | Type    | Mandatory | Description                               |
 | ------ | ------- | ---- | ---------------------------------- |
-| enable | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | Yes  | Whether to enable automatic spacing between Chinese and Western characters.<br>The value **true** indicates to enable, and **false** indicates the opposite.<br>Default value: **false**|
+| enable | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | Yes   | Whether to enable automatic spacing between Chinese and Western characters.<br>The value **true** indicates to enable, and **false** indicates the opposite.<br>Default value: **false** |
 
 ### scrollBarColor<sup>21+</sup>
 
@@ -518,13 +562,15 @@ Sets the color of the scrollbar.
 
 **Atomic service API**: This API can be used in atomic services since API version 21.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name| Type                                                        | Mandatory| Description                                    |
+| Name | Type                                                         | Mandatory | Description                                     |
 | ------ | ------------------------------------------------------------ | ---- | ---------------------------------------- |
-| color  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)> | Yes  | Color of the scrollbar.<br>Default value: **'#66182431'**, displayed as gray.<br>Note: Invalid values are treated as the default value.|
+| color  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)> | Yes   | Color of the scrollbar.<br>Default value: **'#66182431'**, displayed as gray.<br>**Note**: Invalid values are treated as the default value. |
 
 ### includeFontPadding<sup>23+</sup>
 
@@ -532,7 +578,7 @@ includeFontPadding(include: Optional\<boolean>)
 
 Sets whether to add spacing to the first and last lines to avoid text truncation. This API is applicable to scenarios where text is clipped or compactly arranged due to a small line height of a custom font. If this attribute is not set, no spacing is added by default.
 
-Since API version 26.1.0, this API and [fallbackLineSpacing](#fallbacklinespacing23) can be enabled together by setting the [metadata](../../../../application-dev/quick-start/module-structure.md#internal-structure-of-the-metadata-attribute) field in **module.json5**. The two APIs take effect simultaneously and cannot be enabled separately. After the configuration, text components such as [Text](ts-basic-components-text.md), [TextArea](ts-basic-components-textarea.md), [TextInput](ts-basic-components-textinput.md), [RichEditor](ts-basic-components-richeditor.md), and [Search](ts-basic-components-search.md) are processed as **true** by default when the corresponding attribute is not explicitly set. The value explicitly set on a component takes precedence over the **metadata** switch. The behavior of applications that do not configure **metadata** remains unchanged. The configuration is as follows:
+Since API version 26.1.0, this API and [fallbackLineSpacing](#fallbacklinespacing23) can be enabled together by setting the [metadata](../../../../application-dev/quick-start/module-structure.md#internal-structure-of-the-metadata-attribute) field in **module.json5**. The two APIs take effect simultaneously and cannot be enabled separately. After configuration, text components such as [Text](ts-basic-components-text.md), [TextArea](ts-basic-components-textarea.md), [TextInput](ts-basic-components-textinput.md), [RichEditor](ts-basic-components-richeditor.md), and [Search](ts-basic-components-search.md) are processed as the value being set to **true** by default when the corresponding attribute is not explicitly set. The value explicitly set on a component takes precedence over the metadata switch. Applications that do not configure metadata retain their original behavior. The configuration is as follows:
 ```json
 "metadata": [
   {
@@ -544,13 +590,15 @@ Since API version 26.1.0, this API and [fallbackLineSpacing](#fallbacklinespacin
 
 **Atomic service API**: This API can be used in atomic services since API version 23.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
-| Name | Type                                                        | Mandatory| Description                                                        |
+| Name | Type | Mandatory | Description |
 | ------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| include | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | Yes| Whether to add spacing to the first and last lines to avoid text truncation.<br>**true**: add spacing to the first and last lines. **false**: do not add spacing to the first and last lines.<br>Default value: **false**<br>When this parameter is set to **undefined** or **null**, the value default is used.|
+| include | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | Yes | Whether to add spacing to the first and last lines to avoid text truncation.<br>**true**: add spacing to the first and last lines. **false**: do not add spacing to the first and last lines.<br>Default value: **false**<br>When this parameter is set to **undefined** or **null**, the value default is used. |
 
 ### fallbackLineSpacing<sup>23+</sup>
 
@@ -562,7 +610,7 @@ This API is applicable to scenarios where text of different font sizes needs to 
 
 This API depends on the **lineHeight** property of [RichEditorTextStyle](#richeditortextstyle). When the value of **lineHeight** is less than the actual height of the text rendered under the current font size, the **fallbackLineSpacing** attribute takes effect.
 
-Since API version 26.1.0, this API and [includeFontPadding](#includefontpadding23) can be enabled together by setting the [metadata](../../../../application-dev/quick-start/module-structure.md#internal-structure-of-the-metadata-attribute) field in **module.json5**. The two APIs take effect simultaneously and cannot be enabled separately. After the configuration, text components such as [Text](ts-basic-components-text.md), [TextArea](ts-basic-components-textarea.md), [TextInput](ts-basic-components-textinput.md), [RichEditor](ts-basic-components-richeditor.md), and [Search](ts-basic-components-search.md) are processed as **true** by default when the corresponding attribute is not explicitly set. The value explicitly set on a component takes precedence over the **metadata** switch. The behavior of applications that do not configure **metadata** remains unchanged. The configuration is as follows:
+Since API version 26.1.0, this API and [includeFontPadding](#includefontpadding23) can be enabled together by setting the [metadata](../../../../application-dev/quick-start/module-structure.md#internal-structure-of-the-metadata-attribute) field in **module.json5**. The two APIs take effect simultaneously and cannot be enabled separately. After configuration, text components such as [Text](ts-basic-components-text.md), [TextArea](ts-basic-components-textarea.md), [TextInput](ts-basic-components-textinput.md), [RichEditor](ts-basic-components-richeditor.md), and [Search](ts-basic-components-search.md) are processed as the value being set to **true** by default when the corresponding attribute is not explicitly set. The value explicitly set on a component takes precedence over the metadata switch. Applications that do not configure metadata retain their original behavior. The configuration is as follows:
 ```json
 "metadata": [
   {
@@ -574,13 +622,15 @@ Since API version 26.1.0, this API and [includeFontPadding](#includefontpadding2
 
 **Atomic service API**: This API can be used in atomic services since API version 23.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
-| Name | Type                                                        | Mandatory| Description                                                        |
+| Name | Type | Mandatory | Description |
 | ------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| enabled | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | Yes | Whether the line height adapts to the actual text height.<br>**true**: Line height adapts to the actual text height. **false**: Line height does not adapt to the actual text height.<br>Default value: **false**<br>When this parameter is set to **undefined** or **null**, the value default is used.|
+| enabled | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | Yes | Whether the line height adapts to the actual text height.<br>**true**: Line height adapts to the actual text height. **false**: Line height does not adapt to the actual text height.<br>Default value: **false**<br>When this parameter is set to **undefined** or **null**, the value default is used. |
 
 ### compressLeadingPunctuation<sup>23+</sup>
 
@@ -594,17 +644,19 @@ This API applies to scenarios where the leading punctuation needs to be aligned 
 >
 >  Leading punctuation is not compressed by default.
 >
-> For the range of punctuation marks that support leading compression, see [ParagraphStyle](../../apis-arkgraphics2d/js-apis-graphics-text.md#paragraphstyle).
+>  For the range of punctuation marks that support leading compression, see [ParagraphStyle](../../apis-arkgraphics2d/js-apis-graphics-text.md#paragraphstyle).
 
 **Atomic service API**: This API can be used in atomic services since API version 23.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
-| Name| Type   | Mandatory| Description                              |
+| Name | Type    | Mandatory | Description                               |
 | ------ | ------- | ---- | ---------------------------------- |
-| enabled | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | Yes| Whether to enable leading punctuation compression.<br>**true**: enable punctuation compression. **false**: disable punctuation compression.<br>Default value: **false**<br>When this parameter is set to **undefined** or **null**, the value default is used.|
+| enabled | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | Yes | Whether to enable leading punctuation compression.<br>**true**: enable punctuation compression. **false**: disable punctuation compression.<br>Default value: **false**<br>When this parameter is set to **undefined** or **null**, the value default is used. |
 
 ### selectedDragPreviewStyle<sup>23+</sup>
 
@@ -614,13 +666,15 @@ Sets the drag preview style. This API is applicable to scenarios where the appea
 
 **Atomic service API**: This API can be used in atomic services since API version 23.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
-| Name | Type                                                        | Mandatory| Description                                                        |
+| Name  | Type                                                         | Mandatory | Description                                                         |
 | ------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| value | [SelectedDragPreviewStyle](ts-text-common.md#selecteddragpreviewstyle23) \| undefined| Yes  | Drag preview style. If it is set to **undefined**, the style will be reset.|
+| value | [SelectedDragPreviewStyle](ts-text-common.md#selecteddragpreviewstyle23) \| undefined | Yes   | Drag preview style. If it is set to **undefined**, the style will be reset. |
 
 ### singleLine<sup>23+</sup>
 
@@ -635,13 +689,15 @@ Sets whether to enable single-line mode. The single-line mode is disabled by def
 
 **Atomic service API**: This API can be used in atomic services since API version 23.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
-| Name | Type              | Mandatory| Description                                                        |
+| Name  | Type               | Mandatory | Description                                                         |
 | ----- | -------------------- | --- | ------------------------------------------------------------ |
-| isEnable | boolean \| undefined | Yes| Whether to enable single-line mode.<br>**true**: enable the single-line mode. **false**: disable the single-line mode.<br>When the parameter is set to **undefined** or **null**, the value is handled as **false** and single-line mode is disabled.|
+| isEnable | boolean \| undefined | Yes | Whether to enable single-line mode.<br>**true**: enable the single-line mode. **false**: disable the single-line mode.<br>When the parameter is set to **undefined** or **null**, the value is handled as **false** and single-line mode is disabled. |
 
 ### orphanCharOptimization
 
@@ -661,9 +717,9 @@ Orphan character optimization improves the text layout by handling the orphan ch
 
 **Parameters**
 
-| Name| Type   | Mandatory| Description                              |
+| Name | Type    | Mandatory | Description                               |
 | ------ | ------- | ---- | ---------------------------------- |
-| enabled | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | Yes  | Whether to enable orphan character optimization for the last line of a paragraph.<br>The value **true** indicates to enable, and **false** indicates the opposite.<br>Default value: **false** If this parameter is set to **undefined** or **null**, orphan character optimization is disabled.|
+| enabled | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | Yes   | Whether to enable orphan character optimization for the last line of a paragraph.<br>The value **true** indicates to enable, and **false** indicates the opposite.<br>Default value: **false** If this parameter is set to **undefined** or **null**, orphan character optimization is disabled. |
 
 ### horizontalScrolling
 
@@ -681,15 +737,15 @@ Sets whether to enable horizontal scrolling for text when its width exceeds the 
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| Name | Type | Mandatory | Description |
 | ------ | ----- | ---- | ---- |
-| enabled | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | Yes| Whether to enable horizontal scrolling.<br>**true**: Horizontal scrolling is enabled. **false**: Horizontal scrolling is disabled and the text automatically wraps.<br>Default value: **false** If this parameter is set to **undefined** or **null**, horizontal scrolling is disabled.|
+| enabled | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | Yes | Whether to enable horizontal scrolling.<br>**true**: enable horizontal scrolling. **false**: disable horizontal scrolling (the text automatically wraps).<br>Default value: **false**. If this parameter is set to **undefined** or **null**, horizontal scrolling is disabled.|
 
 ### punctuationOverflow
 
 punctuationOverflow(enabled: Optional\<boolean>)
 
-Sets whether to enable trailing punctuation hanging.
+Sets whether to enable hanging punctuation at line ends.
 
 When enabled, a single punctuation mark at the end of a line is allowed to extend beyond the text width without wrapping to the next line. This is useful in scenarios where you want to avoid wrapping punctuation marks to the beginning of the next line to improve the overall text appearance. Hanging punctuation is disabled by default if this API is not specified.
 
@@ -703,13 +759,13 @@ When enabled, a single punctuation mark at the end of a line is allowed to exten
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| Name | Type | Mandatory | Description |
 | ------ | ----- | ---- | ---- |
-| enabled | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | Yes| Whether to enable punctuation hanging at line ends.<br>**true**: Hanging punctuation is enabled. **false**: Hanging punctuation is disabled.<br>Default value: **false** When the value is **undefined** or **null**, hanging punctuation is disabled.|
+| enabled | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | Yes | Whether to enable punctuation hanging at line ends.<br>**true**: enable hanging punctuation. **false**: disable hanging punctuation.<br>Default value: **false**. When the value is **undefined** or **null**, hanging punctuation is disabled.|
 
 ## Events
 
-In addition to the [universal events](ts-component-general-events.md), [OnDidChangeCallback](ts-text-common.md#ondidchangecallback12), [StyledStringChangedListener](ts-text-common.md#styledstringchangedlistener12), [StyledStringChangeValue](ts-text-common.md#styledstringchangevalue12), and the following events are supported.
+In addition to the [universal events](ts-component-general-events.md), [OnDidChangeCallback](ts-text-common.md#ondidchangecallback12), [StyledStringChangedListener](ts-text-common.md#styledstringchangedlistener12), [StyledStringChangeValue](ts-text-common.md#styledstringchangevalue12), the following events are supported.
 
 ### onReady
 
@@ -719,13 +775,15 @@ Triggered after the **RichEditor** component is initialized. After the initializ
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name  | Type                                   | Mandatory  | Description       |
+| Name   | Type                                    | Mandatory   | Description        |
 | ----- | --------------------------------------- | ---- | ----------- |
-| callback |Callback\<void\> | Yes   | Callback invoked when the initialization of the **RichEditor** component is complete.|
+| callback |Callback\<void\> | Yes    | Callback invoked when the initialization of the **RichEditor** component is complete. |
 
 ### onSelect
 
@@ -741,13 +799,15 @@ If the selection area needs to be detected in real time or the **RichEditor** co
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name| Type                                       | Mandatory| Description                |
+| Name | Type                                        | Mandatory | Description                 |
 | ------ | ------------------------------------------- | ---- | -------------------- |
-| callback | Callback\<[RichEditorSelection](#richeditorselection)\> | Yes  | [RichEditorSelection](#richeditorselection) indicates information about all the selected spans.<br>Callback invoked when content is selected.|
+| callback | Callback\<[RichEditorSelection](#richeditorselection)\> | Yes   | [RichEditorSelection](#richeditorselection) indicates information about all the selected spans.<br>Callback invoked when content is selected. |
 
 ### aboutToIMEInput
 
@@ -761,13 +821,15 @@ This callback is not supported when the **RichEditor** component built with [Ric
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name| Type                                       | Mandatory| Description                |
+| Name | Type                                        | Mandatory | Description                 |
 | ------ | ------------------------------------------- | ---- | -------------------- |
-| callback | Callback\<[RichEditorInsertValue](#richeditorinsertvalue), boolean\> | Yes  | [RichEditorInsertValue](#richeditorinsertvalue) indicates whether content will be entered in the input method.<br>The value **true** indicates that the component will add content, and **false** indicates that the component will not add content.<br>Callback invoked when content is about to be entered in the input method.|
+| callback | Callback\<[RichEditorInsertValue](#richeditorinsertvalue), boolean\> | Yes   | [RichEditorInsertValue](#richeditorinsertvalue) indicates whether content will be entered in the input method.<br>The value **true** indicates that the component will add content, and **false** indicates that the component will not add content.<br>Callback invoked when content is about to be entered in the input method. |
 
 ### onDidIMEInput<sup>12+</sup>
 
@@ -783,13 +845,15 @@ This callback is not supported when the **RichEditor** component built with [Ric
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name| Type                                       | Mandatory| Description                |
+| Name | Type                                        | Mandatory | Description                 |
 | ------ | ------------------------------------------- | ---- | -------------------- |
-| callback | Callback\<[TextRange](ts-text-common.md#textrange12)\> | Yes| **TextRange** indicates the text range for the current input.<br>Callback invoked when IME input is completed.|
+| callback | Callback\<[TextRange](ts-text-common.md#textrange12)\> | Yes | **TextRange** indicates the text range for the current input.<br>Callback invoked when IME input is completed.|
 
 
 ### onIMEInputComplete
@@ -804,13 +868,15 @@ This callback is not supported when the **RichEditor** component built with [Ric
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name| Type                                       | Mandatory| Description                |
+| Name | Type | Mandatory | Description |
 | ------ | ------------------------------------------- | ---- | -------------------- |
-| callback | Callback\<[RichEditorTextSpanResult](#richeditortextspanresult)\> | Yes| [RichEditorTextSpanResult](#richeditortextspanresult) indicates the text span information after text input is complete.<br>Callback invoked after IME input is completed.|
+| callback | Callback\<[RichEditorTextSpanResult](#richeditortextspanresult)\> | Yes | [RichEditorTextSpanResult](#richeditortextspanresult) indicates the text span information after text input is complete.<br>Callback invoked after IME input is completed. |
 
 ### aboutToDelete
 
@@ -824,13 +890,15 @@ This callback is not supported when the **RichEditor** component built with [Ric
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name| Type                                       | Mandatory| Description                |
+| Name | Type                                        | Mandatory | Description                 |
 | ------ | ------------------------------------------- | ---- | -------------------- |
-| callback | Callback\<[RichEditorDeleteValue](#richeditordeletevalue), boolean\> | Yes| [RichEditorDeleteValue](#richeditordeletevalue) indicates the text or image span where the content to be deleted is located.<br>The value **true** indicates that the component performs the deletion operation, and **false** indicates that the component does not perform the deletion operation.<br>Callback invoked when content is about to be deleted in the input method. It is executed when a candidate word is touched in preview text.|
+| callback | Callback\<[RichEditorDeleteValue](#richeditordeletevalue), boolean\> | Yes | [RichEditorDeleteValue](#richeditordeletevalue) indicates the text or image span where the content to be deleted is located.<br>The value **true** indicates that the component performs the deletion operation, and **false** indicates that the component does not perform the deletion operation.<br>Callback invoked when content is about to be deleted in the input method. It is executed when a candidate word is touched in preview text.|
 
 ### onDeleteComplete
 
@@ -842,31 +910,35 @@ This callback is not supported when the **RichEditor** component built with [Ric
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name  | Type                                   | Mandatory  | Description       |
+| Name   | Type                                    | Mandatory   | Description        |
 | ----- | --------------------------------------- | ---- | ----------- |
-| callback |Callback\<void\> | Yes   | Triggered when deletion in the input method is completed.|
+| callback |Callback\<void\> | Yes    | Triggered when deletion in the input method is completed. |
 
 ### onPaste<sup>11+</sup>
 
 onPaste(callback: [PasteEventCallback](#pasteeventcallback12) )
 
-Represents the callback invoked when a paste operation is about to complete.
+Triggered when a paste operation is about to complete.
 
 You can use this API to override the default system behavior so that both images and text can be pasted.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name| Type   | Mandatory| Description                         |
+| Name | Type    | Mandatory | Description                          |
 | ------ | ------- | ---- | ----------------------------- |
-| callback | [PasteEventCallback](#pasteeventcallback12) | Yes  | Callback used to subscribe to the pasted content.|
+| callback | [PasteEventCallback](#pasteeventcallback12) | Yes   | Callback used to subscribe to the pasted content. |
 
 ### onSelectionChange<sup>12+</sup>
 
@@ -876,13 +948,15 @@ Triggered when the selection area or caret position changes in the editing state
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name  | Type                                   | Mandatory  | Description       |
+| Name   | Type                                    | Mandatory   | Description        |
 | ----- | --------------------------------------- | ---- | ----------- |
-| callback |Callback\<[RichEditorRange](#richeditorrange)\> | Yes   | [RichEditorRange](#richeditorrange) indicates the start and end positions of the content selection area.<br>Callback invoked when the content selection area changes or the caret position changes in the editing state.|
+| callback |Callback\<[RichEditorRange](#richeditorrange)\> | Yes    | [RichEditorRange](#richeditorrange) indicates the start and end positions of the content selection area.<br>Callback invoked when the content selection area changes or the caret position changes in the editing state.|
 
 ### onEditingChange<sup>12+</sup>
 
@@ -892,13 +966,15 @@ Triggered when the content editing state in the component changes.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name  | Type                                   | Mandatory  | Description       |
+| Name   | Type                                    | Mandatory   | Description        |
 | ----- | --------------------------------------- | ---- | ----------- |
-| callback | Callback\<boolean\> | Yes   | Callback invoked when the editing state changes.<br>Callback invoked when the editing state of all content in the component changes. The value **true** indicates the editing state, and **false** indicates the non-editing state.|
+| callback | Callback\<boolean\> | Yes    | Callback invoked when the editing state changes.<br>The value **true** indicates the editing state, and **false** indicates the non-editing state. |
 
 ### onSubmit<sup>12+</sup>
 
@@ -908,19 +984,21 @@ Triggered when the Enter key on the soft keyboard is pressed.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name| Type   | Mandatory| Description                         |
+| Name | Type    | Mandatory | Description                          |
 | ------ | ------- | ---- | ----------------------------- |
-| callback | [SubmitCallback](#submitcallback12) | Yes  | Callback invoked when the Enter key on the soft keyboard is pressed. This callback is used to receive the Enter key type and submission event information.|
+| callback | [SubmitCallback](#submitcallback12) | Yes   | Callback invoked when the Enter key on the soft keyboard is pressed. This callback is used to receive the Enter key type and submission event information. |
 
 ### onWillChange<sup>12+</sup>
 
 onWillChange(callback: Callback\<[RichEditorChangeValue](#richeditorchangevalue12) , boolean\>)
 
-Invoked when an addition or deletion operation is about to be performed on the component. This callback works in conjunction with [onDidChange](#ondidchange12) to form a will/did sequence. The **onWillChange** callback is triggered before an addition or deletion operation, and the **onDidChange** callback is triggered after an addition or deletion operation. If **onWillChange** returns **false**, the component does not perform the addition or deletion operation, and **onDidChange** will not be triggered. The two callbacks can be used together.
+Triggered when an addition or deletion operation is about to be performed on the component. This callback works in conjunction with [onDidChange](#ondidchange12) to form a will/did sequence. The **onWillChange** callback is triggered before an addition or deletion operation, and the **onDidChange** callback is triggered after an addition or deletion operation. If **onWillChange** returns **false**, the component does not perform the addition or deletion operation, and **onDidChange** will not be triggered. The two callbacks can be used together.
 
 This callback is not supported when the **RichEditor** component built with [RichEditorStyledStringOptions](#richeditorstyledstringoptions12) is used.
 
@@ -930,13 +1008,15 @@ This callback is not supported when the **RichEditor** component built with [Ric
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name| Type| Mandatory| Description|
+| Name | Type | Mandatory | Description |
 | -- | -- | -- | -- |
-| callback | Callback\<[RichEditorChangeValue](#richeditorchangevalue12) , boolean\> | Yes   | [RichEditorChangeValue](#richeditorchangevalue12) indicates the image and text change information. The **boolean** value indicates whether the image and text can be modified. **true**: The image and text can be modified. **false**: The image and text cannot be modified.|
+| callback | Callback\<[RichEditorChangeValue](#richeditorchangevalue12) , boolean\> | Yes    | [RichEditorChangeValue](#richeditorchangevalue12) indicates the image and text change information. The **boolean** value indicates whether the image and text can be modified. **true**: The image and text can be modified. **false**: The image and text cannot be modified. |
 
 ### onDidChange<sup>12+</sup>
 
@@ -952,13 +1032,15 @@ This callback is not supported when the **RichEditor** component built with [Ric
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name| Type| Mandatory| Description|
+| Name | Type | Mandatory | Description |
 | -- | -- | -- | -- |
-| callback | [OnDidChangeCallback](ts-text-common.md#ondidchangecallback12) | Yes| Callback triggered after the text or image changes, used to obtain the content range before and after the change.|
+| callback | [OnDidChangeCallback](ts-text-common.md#ondidchangecallback12) | Yes | Callback triggered after the text or image changes, used to obtain the content range before and after the change. |
 
 ### onCut<sup>12+</sup>
 
@@ -970,13 +1052,15 @@ The **RichEditor** component built with [RichEditorStyledStringOptions](#richedi
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name  | Type                                   | Mandatory  | Description       |
+| Name   | Type                                    | Mandatory   | Description        |
 | ----- | --------------------------------------- | ---- | ----------- |
-| callback |Callback\<[CutEvent](#cutevent12)\> | Yes   | Defines a custom cut event.|
+| callback |Callback\<[CutEvent](#cutevent12)\> | Yes    | User cut event. |
 
 ### onCopy<sup>12+</sup>
 
@@ -988,13 +1072,15 @@ The **RichEditor** component built with [RichEditorStyledStringOptions](#richedi
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name  | Type                                   | Mandatory  | Description       |
+| Name   | Type                                    | Mandatory   | Description        |
 | ----- | --------------------------------------- | ---- | ----------- |
-| callback |Callback\<[CopyEvent](#copyevent12)\> | Yes   | User copy event.|
+| callback |Callback\<[CopyEvent](#copyevent12)\> | Yes    | User copy event. |
 
 ### onWillAttachIME<sup>22+</sup>
 
@@ -1011,25 +1097,29 @@ Since API version 26.0.0, you can use the [setKeyboardAppearanceConfig](../js-ap
 
 **Atomic service API**: This API can be used in atomic services since API version 22.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
-| Name| Type                                                        | Mandatory| Description              |
+| Name | Type                                                         | Mandatory | Description               |
 | ------ | ------------------------------------------------------------ | ---- | ------------------ |
-| callback  | Callback\<[IMEClient](ts-text-common.md#imeclient20)\> \| undefined| Yes  | Callback invoked before the component is bound to the IME.<br>If the value is **undefined**, the bound callback event is cleared.|
+| callback  | Callback\<[IMEClient](ts-text-common.md#imeclient20)\> \| undefined | Yes   | Callback invoked before the component is bound to the IME.<br>If the value is **undefined**, the bound callback event is cleared. |
 
 ## RichEditorInsertValue
 
 Defines information about the text to be inserted.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name          | Type     | Read-Only| Optional  | Description        |
+| Name           | Type      | Read-Only | Optional   | Description         |
 | ------------ | ------ | ---- | ----|------ |
-| insertOffset | number | No| No   | Offset of the text to be inserted.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| insertValue  | string | No| No   | Content of the text to be inserted.<br>**Atomic service API**: This API can be used in atomic services since API version 11. |
-| previewText<sup>12+</sup> | string | No| Yes   | Content of the preview text to be inserted.<br>The default value is an empty string.<br> **Atomic service API**: This API can be used in atomic services since API version 12.|
+| insertOffset | number | No| No    | Offset of the text to be inserted.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
+| insertValue  | string | No| No    | Content of the text to be inserted.<br>**Atomic service API**: This API can be used in atomic services since API version 11.  |
+| previewText<sup>12+</sup> | string | No| Yes    | Content of the preview text to be inserted.<br>The default value is an empty string.<br> **Atomic service API**: This API can be used in atomic services since API version 12.|
 
 
 ## RichEditorDeleteValue
@@ -1038,14 +1128,16 @@ Defines information about the deletion operation and the content to be deleted.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name                   | Type                                       | Read-Only| Optional  | Description                 |
+| Name                    | Type                                        | Read-Only | Optional   | Description                  |
 | --------------------- | ---------------------------------------- | ---- | -----|-------------- |
-| offset                | number                                   | No| No   | Offset of the content to be deleted.         |
-| direction             | [RichEditorDeleteDirection](#richeditordeletedirection) | No| No   | Direction of the delete operation.           |
-| length                | number                                   | No| No   | Length of the content to be deleted. The deletion range is [offset, offset + length). The content corresponding to the end position is not included.            |
-| richEditorDeleteSpans | Array<[RichEditorTextSpanResult](#richeditortextspanresult) \| [RichEditorImageSpanResult](#richeditorimagespanresult)> | No| No   | Information about the text or image spans to be deleted.|
+| offset                | number                                   | No | No    | Offset of the content to be deleted.          |
+| direction             | [RichEditorDeleteDirection](#richeditordeletedirection) | No | No    | Direction of the delete operation.            |
+| length                | number                                   | No | No    | Length of the content to be deleted. The deletion range is [offset, offset + length). The content corresponding to the end position is not included.             |
+| richEditorDeleteSpans | Array<[RichEditorTextSpanResult](#richeditortextspanresult) \| [RichEditorImageSpanResult](#richeditorimagespanresult)> | No | No    | Information about the deleted text or image spans. |
 
 
 ## RichEditorDeleteDirection
@@ -1054,32 +1146,36 @@ Defines the deletion direction.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name    | Value    | Description      |
+| Name     | Value     | Description       |
 | -------- | ---- | ---------- |
-| BACKWARD | 0    | Backward deletion.|
-| FORWARD  | 1    | Forward deletion.|
+| BACKWARD | 0    | Backward deletion. |
+| FORWARD  | 1    | Forward deletion. |
 
 
 ## RichEditorTextSpanResult
 
 Defines text span information.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 <!--Table: 20%; 25%; 8%; 8%; 49%-->
-| Name                           | Type                                         | Read-Only| Optional  | Description                    |
+| Name                            | Type                                          | Read-Only | Optional   | Description                     |
 | ----------------------------- | ---------------------------------------- | ---- | ------------|---------- |
-| spanPosition                  | [RichEditorSpanPosition](#richeditorspanposition) | No| No   | Span position.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| value                         | string                                    | No| No   | Content of the text span or symbol ID.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| textStyle                     | [RichEditorTextStyleResult](#richeditortextstyleresult)  | No| No  | Text span style.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| offsetInSpan                  | [number, number]                          | No| No   | Start and end positions of the valid content in the text span. The value range is [Start position, End position), and the content corresponding to the end position is not included.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| valueResource<sup>11+</sup>   | [Resource](ts-types.md#resource)          | No| Yes   | Resource content of **SymbolSpan**.<br>The default value is **undefined**.<br>**Atomic service API**: This API can be used in atomic services since API version 12.       |
-| symbolSpanStyle<sup>11+</sup> | [RichEditorSymbolSpanStyle](#richeditorsymbolspanstyle11)  | No| Yes   | Style of the **SymbolSpan** component.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| paragraphStyle<sup>12+</sup>  | [RichEditorParagraphStyle](#richeditorparagraphstyle11)   | No| Yes  | Paragraph style.<br>If this parameter is not specified, the default paragraph style is used.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| previewText<sup>12+</sup>      | string                                    | No| Yes   | Content of the preview text.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| urlStyle<sup>19+</sup> | [RichEditorUrlStyle](#richeditorurlstyle19) | No| Yes| URL information.<br>The default value is **undefined**.<br>This parameter is passed when you need to set the hyperlink style for the text.<br>**Atomic service API**: This API can be used in atomic services since API version 19.|
+| spanPosition                  | [RichEditorSpanPosition](#richeditorspanposition) | No | No    | Span position.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
+| value                         | string                                    | No | No    | Content of the text span or symbol ID.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
+| textStyle                     | [RichEditorTextStyleResult](#richeditortextstyleresult)  | No | No   | Text span style.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
+| offsetInSpan                  | [number, number]                          | No | No    | Start and end positions of the valid content in the text span. The value range is [Start position, End position), and the content corresponding to the end position is not included.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
+| valueResource<sup>11+</sup>   | [Resource](ts-types.md#resource)          | No | Yes    | Resource content of **SymbolSpan**.<br>The default value is **undefined**.<br>**Atomic service API**: This API can be used in atomic services since API version 12.        |
+| symbolSpanStyle<sup>11+</sup> | [RichEditorSymbolSpanStyle](#richeditorsymbolspanstyle11)  | No | Yes    | Style of the **SymbolSpan** component.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
+| paragraphStyle<sup>12+</sup>  | [RichEditorParagraphStyle](#richeditorparagraphstyle11)   | No | Yes   | Paragraph style.<br>If this parameter is not specified, the default paragraph style is used.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
+| previewText<sup>12+</sup>      | string                                    | No | Yes    | Content of the preview text.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
+| urlStyle<sup>19+</sup> | [RichEditorUrlStyle](#richeditorurlstyle19) | No | Yes | URL information.<br>The default value is **undefined**.<br>This parameter is passed when you need to set the hyperlink style for the text.<br>**Atomic service API**: This API can be used in atomic services since API version 19.|
 
 
 ## RichEditorSpanPosition
@@ -1088,39 +1184,45 @@ Defines span position information.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name       | Type          | Read-Only| Optional  | Description                         |
+| Name      | Type           | Read-Only | Optional | Description                          |
 | --------- | ---------------- |----| ---- | --------------------------- |
-| spanIndex | number           | No| No   | Span index.                   |
-| spanRange | [number, number] | No| No   | Start and end positions of the span content in **RichEditor**. The value range is [Start position, End position), and the span content corresponding to the end position is not included.|
+| spanIndex | number           | No  | No  | Span index.                    |
+| spanRange | [number, number] | No  | No  | Start and end positions of the span content in **RichEditor**. The value range is [Start position, End position), and the span content corresponding to the end position is not included. |
 
 ## RichEditorSpanType
 
 Enumerates span types.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name   | Value    | Description        |
+| Name    | Value     | Description         |
 | ----- | ---- | ------------ |
-| TEXT  | 0 | Text span.<br>**Atomic service API**: This API can be used in atomic services since API version 11. |
-| IMAGE | 1 | Image span.<br>**Atomic service API**: This API can be used in atomic services since API version 11.  |
-| MIXED | 2 | Mixed text and image span.<br>**Atomic service API**: This API can be used in atomic services since API version 11. |
-| BUILDER<sup>12+</sup> | 3 | Custom layout span.<br>**Atomic service API**: This API can be used in atomic services since API version 12. |
+| TEXT  | 0 | Text span.<br>**Atomic service API**: This API can be used in atomic services since API version 11.  |
+| IMAGE | 1 | Image span.<br>**Atomic service API**: This API can be used in atomic services since API version 11.   |
+| MIXED | 2 | Mixed text and image span.<br>**Atomic service API**: This API can be used in atomic services since API version 11.  |
+| BUILDER<sup>12+</sup> | 3 | Custom layout span.<br>**Atomic service API**: This API can be used in atomic services since API version 12.  |
 | DEFAULT<sup>15+</sup> | 4 | When a menu of this type is registered while the **TEXT**, **IMAGE**, **MIXED**, or **BUILDER** types are not registered, this menu will be triggered and displayed for those unregistered types.<br>**Atomic service API**: This API can be used in atomic services since API version 15.|
 
 ## RichEditorResponseType<sup>11+</sup>
 
 Enumerates the response types of the menu.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name   | Value    | Description        |
+| Name    | Value     | Description         |
 | ----- | ---- | ------------ |
-| RIGHT_CLICK  | 0 | The menu is displayed when the component is right-clicked.<br>**Atomic service API**: This API can be used in atomic services since API version 12.  |
-| LONG_PRESS | 1 | The menu is displayed when the component is long-pressed.<br>**Atomic service API**: This API can be used in atomic services since API version 12.  |
-| SELECT | 2 | The menu is displayed when the component is selected.<br>**Atomic service API**: This API can be used in atomic services since API version 12. |
-| DEFAULT<sup>15+</sup> | 3 | When a menu of this type is registered while **RIGHT_CLICK**, **LONG_PRESS**, and **SELECT** menus are not registered, the menu will be displayed for those unregistered types.<br>**Atomic service API**: This API can be used in atomic services since API version 15. |
+| RIGHT_CLICK  | 0 | The menu is displayed when the component is right-clicked.<br>**Atomic service API**: This API can be used in atomic services since API version 12.   |
+| LONG_PRESS | 1 | The menu is displayed when the component is long-pressed.<br>**Atomic service API**: This API can be used in atomic services since API version 12.   |
+| SELECT | 2 | The menu is displayed when the component is selected.<br>**Atomic service API**: This API can be used in atomic services since API version 12.  |
+| DEFAULT<sup>15+</sup> | 3 | When a menu of this type is registered while **RIGHT_CLICK**, **LONG_PRESS**, and **SELECT** menus are not registered, the menu will be displayed for those unregistered types.<br>**Atomic service API**: This API can be used in atomic services since API version 15.  |
 
 ## UndoStyle<sup>20+</sup>
 
@@ -1128,44 +1230,48 @@ Enumerates the options for whether to retain the original style upon undo operat
 
 **Atomic service API**: This API can be used in atomic services since API version 20.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name   | Value    | Description        |
+| Name    | Value     | Description         |
 | ----- | ---- | ------------ |
-| CLEAR_STYLE  | 0 | The original style is not retained upon undo operations.  |
-| KEEP_STYLE | 1 | The original style is retained upon undo operations.  |
+| CLEAR_STYLE  | 0 | The original style is not retained upon undo operations.   |
+| KEEP_STYLE | 1 | The original style is retained upon undo operations.   |
 
 ## RichEditorTextStyleResult
 
 Provides the text span style information returned by the backend.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name        | Type                                       | Read-Only| Optional  | Description          |
+| Name | Type | Read-Only | Optional | Description |
 | ---------- | ---------------------------------------- | ---- | -------|----- |
-| fontColor  | [ResourceColor](ts-types.md#resourcecolor) | No| No   | Font color.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| fontSize   | number                                   | No| No   | Font size. The default unit is fp.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| fontStyle  | [FontStyle](ts-appendix-enums.md#fontstyle) | No| No   | Font style.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| fontWeight | number                                   | No| No   | Font weight.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| fontFamily | string                                   | No| No   | Font family.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| decoration | [DecorationStyleResult](ts-text-common.md#decorationstyleresult12) | No| No   | Text decoration.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| textShadow<sup>12+</sup> | &nbsp;Array&lt;[ShadowOptions](ts-universal-attributes-image-effect.md#shadowoptions)> | No| Yes   | Text shadow.<br>**NOTE**<br>Only the shadow blur radius, shadow color, and shadow offset can be queried.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| lineHeight<sup>12+</sup> | number       | No| Yes   | Line height. The default unit is fp.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| letterSpacing<sup>12+</sup>| number       | No| Yes   | Letter spacing. The default unit is fp.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| fontFeature<sup>12+</sup> | string | No| Yes| Font feature.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| halfLeading<sup>18+</sup> | boolean  | No| Yes| Whether half leading is enabled.<br>**true**: Half leading is enabled. **false**: Half leading is not enabled.<br>Default value: **false**<br>**Atomic service API**: This API can be used in atomic services since API version 18.|
-| textBackgroundStyle<sup>18+</sup> | [TextBackgroundStyle](ts-basic-components-span.md#textbackgroundstyle11) | No| Yes   | Text background style.<br>**Atomic service API**: This API can be used in atomic services since API version 18.|
-| strokeWidth<sup>23+</sup> | number                                   | No  | Yes  | Text stroke width.<br>The unit is [vp](ts-pixel-units.md#basic-pixel-units).<br>**Atomic service API**: This API can be used in atomic services since API version 23.|
-| strokeColor<sup>23+</sup> | [ResourceColor](ts-types.md#resourcecolor)  | No  | Yes  | Text stroke color.<br>**Atomic service API**: This API can be used in atomic services since API version 23.|
-| strokeJoinStyle | [StrokeJoinStyle](ts-text-common.md#strokejoinstyle) | No| Yes| Text stroke join style.<br>Default value: **StrokeJoinStyle.MITER_JOIN**<br>**Since**: 26.0.0<br>**Model restriction**: This API can be used only in the stage model.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.|
+| fontColor  | [ResourceColor](ts-types.md#resourcecolor) | No | No | Font color.<br>**Atomic service API**: This API can be used in atomic services since API version 11. |
+| fontSize   | number                                   | No | No | Font size. The default unit is fp.<br>**Atomic service API**: This API can be used in atomic services since API version 11. |
+| fontStyle  | [FontStyle](ts-appendix-enums.md#fontstyle) | No | No | Font style.<br>**Atomic service API**: This API can be used in atomic services since API version 11. |
+| fontWeight | number                                   | No | No | Font weight.<br>**Atomic service API**: This API can be used in atomic services since API version 11. |
+| fontFamily | string                                   | No | No | Font family.<br>**Atomic service API**: This API can be used in atomic services since API version 11. |
+| decoration | [DecorationStyleResult](ts-text-common.md#decorationstyleresult12) | No | No | Text decoration.<br>**Atomic service API**: This API can be used in atomic services since API version 11. |
+| textShadow<sup>12+</sup> | &nbsp;Array&lt;[ShadowOptions](ts-universal-attributes-image-effect.md#shadowoptions)> | No | Yes | Text shadow.<br>**NOTE**<br>Only the shadow blur radius, shadow color, and shadow offset can be queried.<br>**Atomic service API**: This API can be used in atomic services since API version 12. |
+| lineHeight<sup>12+</sup> | number       | No | Yes | Line height. The default unit is fp.<br>**Atomic service API**: This API can be used in atomic services since API version 12. |
+| letterSpacing<sup>12+</sup>| number       | No | Yes | Letter spacing. The default unit is fp.<br>**Atomic service API**: This API can be used in atomic services since API version 12. |
+| fontFeature<sup>12+</sup> | string | No | Yes | Font feature.<br>**Atomic service API**: This API can be used in atomic services since API version 12. |
+| halfLeading<sup>18+</sup> | boolean  | No | Yes | Whether to enable half leading.<br>**true**: enable half leading. **false**: disable half leading.<br>Default value: **false**<br>**Atomic service API**: This API can be used in atomic services since API version 18. |
+| textBackgroundStyle<sup>18+</sup> | [TextBackgroundStyle](ts-basic-components-span.md#textbackgroundstyle11) | No | Yes | Text background style.<br>**Atomic service API**: This API can be used in atomic services since API version 18. |
+| strokeWidth<sup>23+</sup> | number                                   | No | Yes | Text stroke width.<br>The unit is [vp](ts-pixel-units.md#basic-pixel-units).<br>**Atomic service API**: This API can be used in atomic services since API version 23. |
+| strokeColor<sup>23+</sup> | [ResourceColor](ts-types.md#resourcecolor)  | No | Yes | Text stroke color.<br>**Atomic service API**: This API can be used in atomic services since API version 23. |
+| strokeJoinStyle | [StrokeJoinStyle](ts-text-common.md#strokejoinstyle) | No | Yes | Text stroke join style.<br>Default value: **StrokeJoinStyle.MITER_JOIN**<br>**Since**: 26.0.0<br>**Model restriction**: This API can be used only in the stage model.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0. |
 
-While **fontWeight** in **RichEditorTextStyle** sets the font weight,
+The **fontWeight** parameter in **RichEditorTextStyle** is used to set the font weight.
 
-**fontWeight** in **RichEditorTextStyleResult** returns the set font weight after conversion to digits.
+However, **fontWeight** in **RichEditorTextStyleResult** returns the set font weight after conversion to digits.
 
 The table below lists the conversion mappings.
 
-| fontWeight in RichEditorTextStyle| fontWeight in RichEditorTextStyleResult|
+| fontWeight in RichEditorTextStyle | fontWeight in RichEditorTextStyleResult |
 | ---- | ----------------------------------- |
 | 100   | 0 |
 | 200   | 1 |
@@ -1191,46 +1297,51 @@ Provides the symbol span style information returned by the backend.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 <!--Table: 20%; 25%; 8%; 8%; 49%-->
-| Name| Type | Read-Only| Optional| Description                              |
+| Name | Type  | Read-Only | Optional | Description                               |
 | ------ | -------- | ---- | ------------------------------|-------- |
-| fontColor | Array\<[ResourceColor](ts-types.md#resourcecolor)\> | No| No| Color of the symbol span.<br> Default value: depending on the rendering policy|
-| fontSize | number \| string \| [Resource](ts-types.md#resource) | No| No| Size of the symbol span. The default unit is fp.<br>The default value follows the theme.|
-| fontWeight | number \| [FontWeight](ts-appendix-enums.md#fontweight) \| string  | No| No| Weight of the symbol span.<br>For the number type, the value ranges from 100 to 900, at an interval of 100. A larger value indicates a heavier font weight. The default value is **400**.<br>For the string type, only strings of the number type are supported, for example, **"400"**, **"bold"**, **"bolder"**, **"lighter"**, **"regular"**, and **"medium"**, which correspond to the enumerated values in **FontWeight**.<br>Default value: **FontWeight.Normal**|
-| renderingStrategy | [SymbolRenderingStrategy](ts-basic-components-symbolGlyph.md#symbolrenderingstrategy11)	| No| No| Rendering strategy of the symbol span.<br>Default value: **SymbolRenderingStrategy.SINGLE**|
-| effectStrategy | [SymbolEffectStrategy](ts-basic-components-symbolGlyph.md#symboleffectstrategy11) | No| No| Effect strategy of the symbol span.<br>Default value: **SymbolEffectStrategy.NONE**|
+| fontColor | Array\<[ResourceColor](ts-types.md#resourcecolor)\> | No | No | Color of the symbol span.<br> Default value: depending on the rendering strategy |
+| fontSize | number \| string \| [Resource](ts-types.md#resource) | No | No | Size of the symbol span. The default unit is fp.<br/>The default value follows the theme.|
+| fontWeight | number \| [FontWeight](ts-appendix-enums.md#fontweight) \| string  | No | No | Weight of the symbol span.<br/>For the number type, the value ranges from 100 to 900, at an interval of 100. The default value is **400**. A larger value indicates a heavier font weight.<br/>For the string type, only strings that represent a number, for example, **"400"**, and the following enumerated values of **FontWeight** are supported: **"bold"**, **"bolder"**, **"lighter"**, **"regular"**, and **"medium"**.<br/>Default value: **FontWeight.Normal**|
+| renderingStrategy | [SymbolRenderingStrategy](ts-basic-components-symbolGlyph.md#symbolrenderingstrategy11) | No | No | Rendering strategy of the symbol span.<br>Default value: **SymbolRenderingStrategy.SINGLE**|
+| effectStrategy | [SymbolEffectStrategy](ts-basic-components-symbolGlyph.md#symboleffectstrategy11) | No | No | Effect strategy of the symbol span.<br>Default value: **SymbolEffectStrategy.NONE**|
 
 ## RichEditorImageSpanResult
 
 Provides the image information returned by the backend.
 
-**Atomic service API**: This API can be used in atomic services since API version 11.
+**Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name              | Type                                                                  | Read-Only| Optional | Description              |
+| Name               | Type                                                                   | Read-Only | Optional  | Description               |
 |------------------|-------------------------------------------------------------------|-----|-------|-----------|
-| spanPosition     | [RichEditorSpanPosition](#richeditorspanposition)                 | No| No  | Span position.|
-| valuePixelMap    | [PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md)                    | No| Yes  | Image content.|
-| valueResourceStr | [ResourceStr](ts-types.md#resourcestr)                            | No| Yes  | Image resource ID.|
-| imageStyle       | [RichEditorImageSpanStyleResult](#richeditorimagespanstyleresult) | No| No| Image style.|
-| offsetInSpan     | [number, number] | No| No| Start and end positions of the image in the span. The value range is [Start position, End position), and the content corresponding to the end position is not included.|
+| spanPosition     | [RichEditorSpanPosition](#richeditorspanposition)                 | No | No   | Span position.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
+| valuePixelMap    | [PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md)                    | No | Yes   | Image content.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
+| valueResourceStr | [ResourceStr](ts-types.md#resourcestr)                            | No | Yes   | Image resource ID.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
+| imageStyle       | [RichEditorImageSpanStyleResult](#richeditorimagespanstyleresult) | No | No | Image style.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
+| offsetInSpan     | [number, number] | No | No | Start and end positions of the image in the span. The value range is [Start position, End position), and the content corresponding to the end position is not included.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
+| imageTag     | string | No | Yes | Image text tag.<br>**Since:** 26.1.0<br>**Model restriction:** This API can be used only in the stage model.<br>**Atomic service API**: This API can be used in atomic services since API version 26.1.0.|
 
 ## RichEditorImageSpanStyleResult
 
 Provides the image span style information returned by the backend.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 <!--Table: 20%; 21%; 8%; 8%; 43%-->
-| Name           | Type                                         | Read-Only| Optional  | Description       |
+| Name            | Type                                          | Read-Only | Optional   | Description        |
 | ------------- | ---------------------------------------- | ---- | -----|---- |
-| size          | [number, number]                         | No| No   | Width and height of the image, in px. Default value depends on the **objectFit** setting. If the value of **objectFit** is **Cover**, the image height is the component height minus the top and bottom paddings, and the image width is the component width minus the left and right paddings.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| verticalAlign | [ImageSpanAlignment](ts-appendix-enums.md#imagespanalignment10) | No| No   | Vertical alignment mode of the image.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| objectFit     | [ImageFit](ts-appendix-enums.md#imagefit) | No| No   | Scale mode of the image.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| layoutStyle<sup>12+</sup> | [RichEditorLayoutStyle](#richeditorlayoutstyle11)     | No| Yes  | Image layout style.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
+| size          | [number, number]                         | No | No    | Width and height of the image, in px. Default value depends on the **objectFit** setting. If the value of **objectFit** is **Cover**, the image height is the component height minus the top and bottom paddings, and the image width is the component width minus the left and right paddings.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
+| verticalAlign | [ImageSpanAlignment](ts-appendix-enums.md#imagespanalignment10) | No | No    | Vertical alignment mode of the image.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
+| objectFit     | [ImageFit](ts-appendix-enums.md#imagefit) | No | No    | Scale mode of the image.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
+| layoutStyle<sup>12+</sup> | [RichEditorLayoutStyle](#richeditorlayoutstyle11)     | No | Yes   | Image layout style.<br>**Atomic service API**: This API can be used in atomic services since API version 12. |
 | resizable | [ResizableOptions](ts-basic-components-image.md#resizableoptions11)     | No | Yes   | Image resizing options.<br>**Since:** 26.0.1<br>**Atomic service API:** This API can be used in atomic services since API version 26.0.1. |
 
 ## RichEditorLayoutStyle<sup>11+</sup>
@@ -1239,12 +1350,14 @@ Defines image layout information.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name|Type| Read-Only| Optional| Description|
+| Name | Type | Read-Only | Optional | Description |
 | -------------  | -----------------------            | ---- | ----------|-------------------------------------------------- |
-| margin | [Dimension](ts-types.md#dimension10) \| [Margin](ts-types.md#margin) | No| Yes| Margins in different directions of the component.<br>Default value: **0** for all the four directions.<br>When the parameter is of the **Dimension** type, the four margins take effect.|
-| borderRadius | [Dimension](ts-types.md#dimension10) \| [BorderRadiuses](ts-types.md#borderradiuses9) | No| Yes| Radius of the rounded corners of the component.<br>Default value: **0**<br>If of the **Dimension** type, this parameter cannot be set in percentage.|
+| margin | [Dimension](ts-types.md#dimension10) \| [Margin](ts-types.md#margin) | No | Yes | Margins in different directions of the component.<br>Default value: **0** for all the four directions.<br>When the parameter is of the **Dimension** type, the four margins take effect. |
+| borderRadius | [Dimension](ts-types.md#dimension10) \| [BorderRadiuses](ts-types.md#borderradiuses9) | No | Yes | Radius of the rounded corners of the component.<br>Default value: **0**<br>If of the **Dimension** type, this parameter cannot be set in percentage. |
 
 ## RichEditorOptions
 
@@ -1252,11 +1365,13 @@ Defines the options for initializing the **RichEditor** component.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name        | Type                                       | Read-Only| Optional | Description     |
+| Name         | Type                                        | Read-Only | Optional  | Description      |
 | ---------- | ---------------------------------------- | ---- | ----|--- |
-| controller | [RichEditorController](#richeditorcontroller) | No| No   | Controller for the **RichEditor** component.|
+| controller | [RichEditorController](#richeditorcontroller) | No | No    | Controller for the **RichEditor** component. |
 
 ## RichEditorStyledStringOptions<sup>12+</sup>
 
@@ -1264,11 +1379,13 @@ Defines the options for initializing the **RichEditor** component.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name        | Type                                      | Read-Only| Optional  | Description     |
+| Name         | Type                                       | Read-Only | Optional   | Description      |
 | ---------- | ---------------------------------------- | ---- | ----|--- |
-| controller | [RichEditorStyledStringController](#richeditorstyledstringcontroller12) | No| No   | Controller for the **RichEditor** component.|
+| controller | [RichEditorStyledStringController](#richeditorstyledstringcontroller12) | No | No    | Controller for the **RichEditor** component. |
 
 ## RichEditorChangeValue<sup>12+</sup>
 
@@ -1276,18 +1393,22 @@ Defines image and text change information.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name                   | Type                                       | Read-Only| Optional  | Description                 |
+| Name                    | Type                                        | Read-Only | Optional   | Description                  |
 | --------------------- | ---------------------------------------- | ---- | -------|------------ |
-| rangeBefore | [TextRange](ts-text-common.md#textrange12) | No| No   | Start and end indexes of the content to be replaced.|
-| replacedSpans | Array<[RichEditorTextSpanResult](#richeditortextspanresult)> | No| No   | Information about the text span after the change.|
-| replacedImageSpans | Array<[RichEditorImageSpanResult](#richeditorimagespanresult)> | No| No   | Information about the image span after the change.|
-| replacedSymbolSpans | Array<[RichEditorTextSpanResult](#richeditortextspanresult)> | No| No   | Information about the symbol span after the change.|
+| rangeBefore | [TextRange](ts-text-common.md#textrange12) | No | No    | Start and end indexes of the content to be replaced. |
+| replacedSpans | Array<[RichEditorTextSpanResult](#richeditortextspanresult)> | No | No    | Information about the text span after the change. |
+| replacedImageSpans | Array<[RichEditorImageSpanResult](#richeditorimagespanresult)> | No | No    | Information about the image span after the change. |
+| replacedSymbolSpans | Array<[RichEditorTextSpanResult](#richeditortextspanresult)> | No | No    | Information about the symbol span after the change. |
 
 ## RichEditorBaseController<sup>12+</sup>
 
 Represents the base class of the **RichEditor** component controller.
+
+**Model restriction**: This API can be used only in the stage model.
 
 ### getCaretOffset<sup>10+</sup>
 
@@ -1299,13 +1420,15 @@ If the caret position cannot be obtained (for example, when the controller is no
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Return value**
 
-| Type    | Description       |
+| Type | Description |
 | ------ | --------- |
-| number | Position of the caret.|
+| number | Position of the caret. |
 
 ### setCaretOffset<sup>10+</sup>
 
@@ -1317,19 +1440,21 @@ If the controller is not bound to any component or the component bound to the co
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
-| Name   | Type  | Mandatory  | Description               |
+| Name | Type | Mandatory | Description |
 | ------ | ------ | ---- | -------------------- |
-| offset | number | Yes   | Offset of the caret. If it exceeds the range of all content, the setting will fail.|
+| offset | number | Yes | Offset of the caret. If it exceeds the range of all content, the setting will fail. |
 
 **Return value**
 
-| Type     | Description       |
+| Type | Description |
 | ------- | --------- |
-| boolean | Whether the caret offset is set successfully.<br>**true** if the caret offset is set successfully; **false** otherwise.|
+| boolean | Whether the caret offset is set successfully.<br>**true** if the caret offset is set successfully; **false** otherwise. |
 
 ### closeSelectionMenu<sup>10+</sup>
 
@@ -1338,6 +1463,8 @@ closeSelectionMenu(): void
 Closes the custom or default context menu on selection.<br>This API is invalid when the controller is not bound to any component or the component bound to the controller is released.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
@@ -1349,13 +1476,15 @@ Obtains the preset text style of a user.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Return value**
 
-| Type                                      | Description     |
+| Type                                       | Description      |
 | ---------------------------------------- | ------- |
-| [RichEditorTextStyle](#richeditortextstyle) | User-preset typing style object, including the font color, size, and weight. This object can be used to query the typing style configuration of the current component.<br>If no component is bound to the controller or the component bound to the controller is released, **undefined** is returned.|
+| [RichEditorTextStyle](#richeditortextstyle) | User-preset typing style object, including the font color, size, and weight. This object can be used to query the typing style configuration of the current component.<br>If no component is bound to the controller or the component bound to the controller is released, **undefined** is returned. |
 
 ### setTypingStyle<sup>11+</sup>
 
@@ -1367,13 +1496,15 @@ This API is invalid when the controller is not bound to any component or the com
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
-| Name  | Type                                    | Mandatory  | Description |
+| Name | Type | Mandatory | Description |
 | ----- | ---------------------------------------- | ---- | ----- |
-| value | [RichEditorTextStyle](#richeditortextstyle) | Yes   | Preset typing style, including the font color, size, and weight. This style is used as the default style for subsequent text input.|
+| value | [RichEditorTextStyle](#richeditortextstyle) | Yes | Preset typing style, including the font color, size, and weight. This style is used as the default style for subsequent text input. |
 
 ### setTypingParagraphStyle<sup>20+</sup>
 
@@ -1383,13 +1514,15 @@ Sets the preset paragraph style for text input. The style takes effect only when
 
 **Atomic service API**: This API can be used in atomic services since API version 20.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
-| Name  | Type                                    | Mandatory  | Description |
+| Name | Type | Mandatory | Description |
 | ----- | ---------------------------------------- | ---- | ----- |
-| style | [RichEditorParagraphStyle](#richeditorparagraphstyle11) | Yes   | Preset paragraph style.|
+| style | [RichEditorParagraphStyle](#richeditorparagraphstyle11) | Yes | Preset paragraph style. |
 
 ### setSelection<sup>11+</sup>
 
@@ -1411,15 +1544,17 @@ Since API version 12, on PCs/2-in-1 devices (the device type can be obtained usi
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
-| Name           | Type  | Mandatory  | Description   |
+| Name            | Type   | Mandatory   | Description    |
 | -------------- | ------ | ---- | ------- |
-| selectionStart | number | Yes   | Start position of the selection.|
-| selectionEnd   | number | Yes   | End position of the selection. The selection range is [selectionStart, selectionEnd), and the content corresponding to the end position is not included.|
-| options<sup>12+</sup>   | [SelectionOptions](ts-universal-attributes-text-style.md#selectionoptions12) | No   | Selection options, which are used to control the menu pop-up policy when an option is selected.<br>This parameter is passed when the menu pop-up behavior (for example, forcibly displaying or hiding the menu) needs to be customized.<br>If this parameter is omitted, **MenuPolicy.DEFAULT** is used by default, following the default menu pop-up policy of the system.<br>For details about the use scenarios of each value of **MenuPolicy**, see the description of the **SelectionOptions** object.|
+| selectionStart | number | Yes    | Start position of the selection. |
+| selectionEnd   | number | Yes    | End position of the selection. The selection range is [selectionStart, selectionEnd), and the content corresponding to the end position is not included. |
+| options<sup>12+</sup>   | [SelectionOptions](ts-universal-attributes-text-style.md#selectionoptions12) | No    | Selection options, which are used to control the menu pop-up policy when an option is selected.<br>This parameter is passed when the menu pop-up behavior (for example, forcibly displaying or hiding the menu) needs to be customized.<br>If this parameter is omitted, **MenuPolicy.DEFAULT** is used by default, following the default menu pop-up policy of the system.<br>For details about the use scenarios of each value of **MenuPolicy**, see the description of the **SelectionOptions** object. |
 
 ### isEditing<sup>12+</sup>
 
@@ -1429,13 +1564,15 @@ Obtains the editing state of this **RichEditor** component. If no component is b
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Return value**
 
-| Type   | Description                         |
+| Type    | Description                          |
 | ------- | ----------------------------- |
-| boolean | Callback invoked when the editing state of all content in the component changes. The value **true** indicates the editing state, and **false** indicates the non-editing state.|
+| boolean | Whether the component is in the editing state. The value **true** indicates the editing state, and **false** indicates the non-editing state. |
 
 ### stopEditing<sup>12+</sup>
 
@@ -1447,6 +1584,8 @@ This API is invalid when the controller is not bound to any component or the com
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 ### getLayoutManager<sup>12+</sup>
@@ -1457,13 +1596,15 @@ Obtains the **LayoutManager** object.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Return value**
 
-| Type                                      | Description     |
+| Type                                       | Description      |
 | ---------------------------------------- | ------- |
-| [LayoutManager](ts-text-common.md#layoutmanager12) | Layout manager object, which can be used to obtain information such as the layout position of the component content.<br>If no component is bound to the controller or the component bound to the controller is released, **undefined** is returned.|
+| [LayoutManager](ts-text-common.md#layoutmanager12) | Layout manager object, which can be used to obtain information such as the layout position of the component content.<br>If no component is bound to the controller or the component bound to the controller is released, **undefined** is returned. |
 
 ### getPreviewText<sup>12+</sup>
 
@@ -1473,13 +1614,15 @@ Obtains the preview text.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Return value**
 
-| Type                                      | Description     |
+| Type                                       | Description      |
 | ---------------------------------------- | ------- |
-| [PreviewText](ts-text-common.md#previewtext12) | Information about the preview text, including the candidate text content and start position pre-displayed by the input method.<br>If no component is bound to the controller or the component bound to the controller is released, **undefined** is returned.|
+| [PreviewText](ts-text-common.md#previewtext12) | Information about the preview text, including the candidate text content and start position pre-displayed by the input method.<br>If no component is bound to the controller or the component bound to the controller is released, **undefined** is returned. |
 
 ### getCaretRect<sup>18+</sup>
 
@@ -1489,13 +1632,15 @@ Obtains the relative position of the caret in the **RichEditor** component. If t
 
 **Atomic service API**: This API can be used in atomic services since API version 18.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Return value**
 
-| Type    | Description       |
+| Type     | Description        |
 | ------ | --------- |
-| [RectResult](ts-universal-attributes-on-child-touch-test.md#rectresult) \| undefined | Relative position of the caret in the **RichEditor** component.|
+| [RectResult](ts-universal-attributes-on-child-touch-test.md#rectresult) \| undefined | Relative position of the caret in the **RichEditor** component. |
 
 ### deleteBackward<sup>23+</sup>
 
@@ -1507,6 +1652,8 @@ This API is not supported in preview text scenarios.
 
 **Atomic service API**: This API can be used in atomic services since API version 23.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 ### setStyledPlaceholder<sup>24+</sup>
@@ -1517,13 +1664,15 @@ Sets the placeholder text of the styled string when there is no input.
 
 **Atomic service API**: This API can be used in atomic services since API version 24.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
-| Name | Type  | Mandatory  | Description |
+| Name  | Type   | Mandatory   | Description  |
 | ------- | ------ | ---- | ----- |
-| styledString | [StyledString](ts-universal-styled-string.md#styledstring) | Yes| Sets the placeholder text of the styled string. It takes higher priority than the placeholder text set by the [placeholder](#placeholder12) attribute.<br>The placeholder text does not support gesture events bound to the [GestureStyle](./ts-universal-styled-string.md#gesturestyle) of the styled string, or hyperlink navigation provided by [UrlStyle](./ts-universal-styled-string.md#urlstyle14).|
+| styledString | [StyledString](ts-universal-styled-string.md#styledstring) | Yes | Placeholder text of the styled string. It takes higher priority than the placeholder text set by the [placeholder](#placeholder12) attribute.<br>The placeholder text does not support gesture events bound to [GestureStyle](./ts-universal-styled-string.md#gesturestyle) of the styled string, or hyperlink navigation provided by [UrlStyle](./ts-universal-styled-string.md#urlstyle14).|
 
 ### scrollToVisible
 
@@ -1535,19 +1684,19 @@ Scrolls the content within the specified range to the visible region.
 
 **Atomic service API**: This API can be used in atomic services since API version 26.0.0.
 
-**Model restriction**: This API can be used only in the stage model.
-
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
-| Name | Type  | Mandatory  | Description |
+| Name  | Type   | Mandatory   | Description  |
 | ------- | ------ | ---- | ----- |
-| range | [TextRange](ts-text-common.md#textrange12) | No   | Content range to be scrolled to the visible region, including the start and end positions of the content.<br>The start position must be less than or equal to the end position. Otherwise, the API call is invalid. If the start position is less than 0, it is treated as the value **0**. If the end position is greater than the length of the entire text, it is treated as the length of the entire text.<br>If no range is specified, the entire content is used by default. If the start position is not specified, the default start position is 0. If the end position is not specified, the default end position is the length of the entire text. |
+| range | [TextRange](ts-text-common.md#textrange12) | No    | Content range to be scrolled to the visible region, including the start and end positions of the content.<br>The start position must be less than or equal to the end position. Otherwise, the API call is invalid. If the start position is less than 0, it is treated as the value **0**. If the end position is greater than the length of the entire text, it is treated as the length of the entire text.<br>If no range is specified, the entire content is used by default. If the start position is not specified, the default start position is 0. If the end position is not specified, the default end position is the length of the entire text. |
 
 ## RichEditorController
 
 Implements the **RichEditor** component controller. Inherits from [RichEditorBaseController](#richeditorbasecontroller12).
+
+**Model restriction**: This API can be used only in the stage model.
 
 
 > **NOTE**
@@ -1564,24 +1713,26 @@ controller: RichEditorController = new RichEditorController();
 
 addTextSpan(content: ResourceStr, options?: RichEditorTextSpanOptions): number
 
-Adds text span. If the caret in the component is blinking, the caret position is updated to be after the inserted text span. This API is invalid when the controller is not bound to any component or the component bound to the controller is released.
+Adds a text span. If the caret in the component is blinking, the caret position is updated to be after the inserted text span. This API is invalid when the controller is not bound to any component or the component bound to the controller is released.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
-| Name    | Type                                    | Mandatory  | Description |
+| Name     | Type                                     | Mandatory   | Description  |
 | ------- | ---------------------------------------- | ---- | ----- |
-| content   | [ResourceStr](ts-types.md#resourcestr)   | Yes   | Text content.<br>The Resource type is supported since API version 20.|
-| options | [RichEditorTextSpanOptions](#richeditortextspanoptions) | No| Text options.<br>This parameter is passed when you need to set information such as the offset position, text style, and paragraph style. If this parameter is not passed, the text will be inserted to the end of the content using the default style.|
+| content   | [ResourceStr](ts-types.md#resourcestr)   | Yes    | Text content.<br>The Resource type is supported since API version 20.|
+| options | [RichEditorTextSpanOptions](#richeditortextspanoptions) | No | Text options.<br>This parameter is passed when you need to set information such as the offset position, text style, and paragraph style. If this parameter is not passed, the text will be inserted to the end of the content using the default style.|
 
 **Return value**
 
-| Type    | Description                  |
+| Type     | Description                   |
 | ------ | -------------------- |
-| number | Index of the added **TextSpan** among all spans.|
+| number | Index of the added **TextSpan** among all spans. |
 
 ### addImageSpan
 
@@ -1593,20 +1744,22 @@ This API is a synchronous API. Adding network images directly under poor network
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
-| Name    | Type                                    | Mandatory  | Description |
+| Name     | Type                                     | Mandatory   | Description  |
 | ------- | ---------------------------------------- | ---- | ----- |
-| value   | [PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md) \| [ResourceStr](ts-types.md#resourcestr) | Yes   | Image content.|
-| options | [RichEditorImageSpanOptions](#richeditorimagespanoptions) | No| Image options.<br>This parameter is passed when you need to set the image style, offset position, or paragraph style. If this parameter is not passed, the image will be inserted to the end of the content in the default style.|
+| value   | [PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md) \| [ResourceStr](ts-types.md#resourcestr) | Yes    | Image content. |
+| options | [RichEditorImageSpanOptions](#richeditorimagespanoptions) | No | Image options.<br>This parameter is passed when you need to set the image style, offset position, or paragraph style. If this parameter is not passed, the image will be inserted to the end of the content in the default style.|
 
 **Return value**
 
-| Type    | Description                  |
+| Type     | Description                   |
 | ------ | -------------------- |
-| number | Index of the added **ImageSpan** among all spans.|
+| number | Index of the added **ImageSpan** among all spans. |
 
 ### addBuilderSpan<sup>11+</sup>
 
@@ -1632,18 +1785,20 @@ Only the following universal attributes are supported: [size](ts-universal-attri
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
-| Name    | Type                                    | Mandatory  | Description      |
+| Name     | Type                                     | Mandatory   | Description       |
 | ------- | ---------------------------------------- | ---- | ---------- |
-| value   | [CustomBuilder](ts-types.md#custombuilder8) | Yes   | Custom layout content, which is used to create a **BuilderSpan** placeholder component in **RichEditor**.    |
-| options | [RichEditorBuilderSpanOptions](#richeditorbuilderspanoptions11) | No   | Builder options. This parameter is passed when you need to set the offset position or accessibility attribute of the builder. If this parameter is omitted, the builder is added to the end of all content.|
+| value   | [CustomBuilder](ts-types.md#custombuilder8) | Yes    | Custom layout content, which is used to create a **BuilderSpan** placeholder component in **RichEditor**.     |
+| options | [RichEditorBuilderSpanOptions](#richeditorbuilderspanoptions11) | No    | Builder options. This parameter is passed when you need to set the offset position or accessibility attribute of the builder. If this parameter is omitted, the builder is added to the end of all content. |
 
 **Return value**
 
-| Type    | Description                    |
+| Type     | Description                     |
 | ------ | ---------------------- |
 | number | Index of the added **BuilderSpan** among all spans. |
 
@@ -1651,13 +1806,13 @@ Only the following universal attributes are supported: [size](ts-universal-attri
 
 addRichEditorBuilderSpan(value: RichEditorBuilderSpan, info?: BuilderSpanInfo): number
 
-Adds a custom layout (**BuilderSpan**) to **RichEditor**, providing identity recognition and lifecycle awareness capabilities.
+Adds a custom layout (**BuilderSpan**) to **RichEditor**, providing identity recognition and lifecycle awareness.
 
 > **NOTE**
 >
 > - The [onAttach](#richeditorbuilderspan) and [onDetach](#richeditorbuilderspan) callbacks in the **BuilderSpan** object receive a [BuilderSpanInfo](#builderspaninfo) object, which contains **id** and **offset**.
-> - This API is not supported when the **RichEditor** component is constructed using [RichEditorStyledStringOptions](#richeditorstyledstringoptions12).
-> - Undo/redo does not restore the **BuilderSpan** object. When restored through undo, the removed **BuilderSpan** is downgraded to a space text span.
+> - This API is not supported when the **RichEditor** component is constructed with [RichEditorStyledStringOptions](#richeditorstyledstringoptions12).
+> - Undo/redo does not restore the **BuilderSpan** object. When restored through undo, the removed builder span is downgraded to a space text span.
 
 **Since:** 26.1.0
 
@@ -1672,7 +1827,7 @@ Adds a custom layout (**BuilderSpan**) to **RichEditor**, providing identity rec
 | Name     | Type                                     | Mandatory   | Description       |
 | ------- | ---------------------------------------- | ---- | ---------- |
 | value   | [RichEditorBuilderSpan](#richeditorbuilderspan) | Yes    | **BuilderSpan** object, which contains the builder, lifecycle callbacks, and accessibility configuration.     |
-| info | [BuilderSpanInfo](#builderspaninfo) | No    | Identity and position information of **BuilderSpan**. **info.id** identifies the **BuilderSpan** object, and **info.offset** specifies the insertion position. Default value: **undefined**, in which case **BuilderSpan** is appended to the end and its **id** is **undefined**. |
+| info | [BuilderSpanInfo](#builderspaninfo) | No    | Identity and position information of **BuilderSpan**. **info.id** identifies the builder span, and **info.offset** specifies the insertion position. Default value: **undefined**, in which case the builder span is appended to the end and its ID is undefined. |
 
 **Return value**
 
@@ -1690,20 +1845,22 @@ Currently, gestures, copying, and dragging are not supported for **SymbolSpan**.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
-| Name    | Type                                    | Mandatory  | Description |
+| Name     | Type                                     | Mandatory   | Description  |
 | ------- | ---------------------------------------- | ---- | ----- |
-| value   | [Resource](ts-types.md#resource)         | Yes   | **SymbolSpan** icon resource reference, which is used to specify a preset or custom symbol icon.|
-| options | [RichEditorSymbolSpanOptions](#richeditorsymbolspanoptions11) | No| Symbol options.<br>This parameter is passed when you need to set the offset position or style of **SymbolSpan**. If this parameter is not passed, **SymbolSpan** will be inserted to the end of the content using the default style.|
+| value   | [Resource](ts-types.md#resource)         | Yes    | **SymbolSpan** icon resource reference, which is used to specify a preset or custom symbol icon. |
+| options | [RichEditorSymbolSpanOptions](#richeditorsymbolspanoptions11) | No | Symbol options.<br>This parameter is passed when you need to set the offset position or style of **SymbolSpan**. If this parameter is not passed, **SymbolSpan** will be inserted to the end of the content using the default style.|
 
 **Return value**
 
-| Type    | Description                   |
+| Type     | Description                    |
 | ------ | --------------------- |
-| number | Index of the added **SymbolSpan** among all spans.|
+| number | Index of the added **SymbolSpan** among all spans. |
 
 ### updateSpanStyle
 
@@ -1715,13 +1872,15 @@ Calling this API will not close the custom context menu on selection by default.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
-| Name| Type| Mandatory| Description                              |
+| Name | Type | Mandatory | Description |
 | ------ | -------- | ---- | -------------------------------------- |
-| value | [RichEditorUpdateTextSpanStyleOptions](#richeditorupdatetextspanstyleoptions) \| [RichEditorUpdateImageSpanStyleOptions](#richeditorupdateimagespanstyleoptions) \| [RichEditorUpdateSymbolSpanStyleOptions](#richeditorupdatesymbolspanstyleoptions11) | Yes| Style options of the text, image, or symbol span.|
+| value | [RichEditorUpdateTextSpanStyleOptions](#richeditorupdatetextspanstyleoptions) \| [RichEditorUpdateImageSpanStyleOptions](#richeditorupdateimagespanstyleoptions) \| [RichEditorUpdateSymbolSpanStyleOptions](#richeditorupdatesymbolspanstyleoptions11) | Yes | Style options of the text, image, or symbol span. |
 
 >  **NOTE**
 >
@@ -1735,13 +1894,15 @@ Updates the paragraph style.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
-| Name   | Type                                      | Mandatory  | Description        |
+| Name    | Type                                       | Mandatory   | Description         |
 | ----- | ---------------------------------------- | ---- | ---------- |
-| value | [RichEditorParagraphStyleOptions](#richeditorparagraphstyleoptions11) | Yes   | Paragraph style options.|
+| value | [RichEditorParagraphStyleOptions](#richeditorparagraphstyleoptions11) | Yes    | Paragraph style options. |
 
 ### getSpans
 
@@ -1751,19 +1912,21 @@ Obtains span information.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
-| Name  | Type                               | Mandatory  | Description       |
+| Name   | Type                                | Mandatory   | Description        |
 | ----- | ----------------------------------- | ---- | ----------- |
-| value | [RichEditorRange](#richeditorrange) | No| Range of the span to be obtained.<br>If this parameter is omitted, information about all spans is obtained.|
+| value | [RichEditorRange](#richeditorrange) | No | Range of the span to be obtained.<br>If this parameter is omitted, information about all spans is obtained. |
 
 **Return value**
 
-| Type                                      | Description          |
+| Type                                       | Description           |
 | ---------------------------------------- | ------------ |
-| Array<[RichEditorImageSpanResult](#richeditorimagespanresult) \| [RichEditorTextSpanResult](#richeditortextspanresult)> | Details about the text and image spans in a specified range, including the position, content, and style of each span. This parameter can be used to query and operate the text and image content in the component.<br>If no component is bound to the controller or the component bound to the controller is released, **undefined** is returned.|
+| Array<[RichEditorImageSpanResult](#richeditorimagespanresult) \| [RichEditorTextSpanResult](#richeditortextspanresult)> | Details about the text and image spans in a specified range, including the position, content, and style of each span. This parameter can be used to query and operate the text and image content in the component.<br>If no component is bound to the controller or the component bound to the controller is released, **undefined** is returned. |
 
 ### getRichEditorBuilderSpans
 
@@ -1773,13 +1936,13 @@ Obtains the identity and position information of **BuilderSpan** within the spec
 
 > **NOTE**
 >
-> - This API is not supported when the **RichEditor** component is constructed using [RichEditorStyledStringOptions](#richeditorstyledstringoptions12).
+> - This API is not supported when the **RichEditor** component is constructed with [RichEditorStyledStringOptions](#richeditorstyledstringoptions12).
 > - For **BuilderSpan** created through [addBuilderSpan](#addbuilderspan11), the value of **id** in the returned [BuilderSpanInfo](#builderspaninfo) is **undefined** (anonymous).
-> - The **offset** field in the returned [BuilderSpanInfo](#builderspaninfo) indicates the current actual offset and is dynamically updated as the text content changes.
+> - The **offset** field in the returned [BuilderSpanInfo](#builderspaninfo) reflects the current actual offset and is dynamically updated as the text content changes.
 
 **Since:** 26.1.0
 
-**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+**Atomic service API:** This API can be used in atomic services since API version 26.1.0.
 
 **Model restriction**: This API can be used only in the stage model.
 
@@ -1788,14 +1951,14 @@ Obtains the identity and position information of **BuilderSpan** within the spec
 **Parameters**
 
 | Name  | Type                                | Mandatory | Description        |
-| ----- | ----------------------------------- | ---- | ----------- |
-| value | [RichEditorRange](#richeditorrange) | No  | Range of the target **BuilderSpan** object.<br>If omitted, information about all **BuilderSpan** objects is returned. |
+| ----- | ----------------------------------- | --------- | ------------------ |
+| value | [RichEditorRange](#richeditorrange) | No        | Range of the target builder span.<br>If omitted, information about all builder spans is returned. |
 
 **Return value**
 
 | Type                                       | Description           |
 | ---------------------------------------- | ------------ |
-| Array\<[BuilderSpanInfo](#builderspaninfo)\> | Array of the identity and position information of **BuilderSpan**.<br>If the controller is not bound to a component, **undefined** is returned, indicating that no **BuilderSpan** information is available.<br>If the bound component is released, an empty array is returned. |
+| Array\<[BuilderSpanInfo](#builderspaninfo)\> | Array of the identity and position information of the builder span.<br>If the controller is not bound to a component, **undefined** is returned, indicating that no builder span information is available.<br>If the bound component is released, an empty array is returned. |
 
 ### deleteSpans
 
@@ -1805,13 +1968,15 @@ Deletes the text and image spans in a specified range. This API is invalid when 
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
-| Name  | Type                               | Mandatory  | Description               |
+| Name | Type | Mandatory | Description |
 | ----- | ----------------------------------- | ---- | ------------------- |
-| value | [RichEditorRange](#richeditorrange) | No   | Range of the target spans. If this parameter is omitted, all text and image spans are deleted.|
+| value | [RichEditorRange](#richeditorrange) | No | Range of the target spans. If this parameter is omitted, all text and image spans are deleted. |
 
 ### getParagraphs<sup>11+</sup>
 
@@ -1821,19 +1986,21 @@ Obtains the paragraph information within a specified range.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
-| Name  | Type                               | Mandatory  | Description      |
+| Name | Type | Mandatory | Description |
 | ----- | ----------------------------------- | ---- | ---------- |
-| value | [RichEditorRange](#richeditorrange) | No| Range of the paragraphs.<br>If this parameter is omitted, information about all paragraphs is obtained.|
+| value | [RichEditorRange](#richeditorrange) | No | Range of the paragraphs.<br>If this parameter is omitted, information about all paragraphs is obtained. |
 
 **Return value**
 
-| Type                                      | Description      |
+| Type | Description |
 | ---------------------------------------- | -------- |
-| Array\<[RichEditorParagraphResult](#richeditorparagraphresult11)> | Information about the selected paragraphs, including the style and start and end positions of each paragraph. This information can be used to query paragraph layout attributes or update paragraph styles.<br>If no component is bound to the controller or the component bound to the controller is released, **undefined** is returned.|
+| Array\<[RichEditorParagraphResult](#richeditorparagraphresult11)> | Information about the selected paragraphs, including the style and start and end positions of each paragraph. This information can be used to query paragraph layout attributes or update paragraph styles.<br>If no component is bound to the controller or the component bound to the controller is released, **undefined** is returned. |
 
 ### getSelection<sup>11+</sup>
 
@@ -1843,13 +2010,15 @@ Obtains the range and span information of the selection. If no text is selected,
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Return value**
 
-| Type                                      | Description     |
+| Type                                       | Description      |
 | ---------------------------------------- | ------- |
-| [RichEditorSelection](#richeditorselection) | Start and end positions of the selected area, and details about the selected text and images.<br>If no component is bound to the controller or the component bound to the controller is released, **undefined** is returned.|
+| [RichEditorSelection](#richeditorselection) | Start and end positions of the selected area, and details about the selected text and images.<br>If no component is bound to the controller or the component bound to the controller is released, **undefined** is returned. |
 
 ### fromStyledString<sup>12+</sup>
 
@@ -1859,25 +2028,27 @@ Converts a styled string to a span.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
-| Name  | Type                               | Mandatory  | Description      |
+| Name   | Type                                | Mandatory   | Description       |
 | ----- | ----------------------------------- | ---- | ---------- |
-| value | [StyledString](ts-universal-styled-string.md#styledstring) | Yes   | Styled string before conversion.|
+| value | [StyledString](ts-universal-styled-string.md#styledstring) | Yes    | Styled string before conversion. |
 
 **Return value**
 
-| Type                                      | Description     |
+| Type                                       | Description      |
 | ---------------------------------------- | ------- |
-| Array<[RichEditorSpan](#richeditorspan12)>  | Text and image span information obtained after the styled string is parsed. You can use this information to query the content, style, and position of each span in the styled string.<br>If no component is bound to the controller or the component bound to the controller is released, **undefined** is returned.|
+| Array<[RichEditorSpan](#richeditorspan12)>  | Text and image span information obtained after the styled string is parsed. You can use this information to query the content, style, and position of each span in the styled string.<br>If no component is bound to the controller or the component bound to the controller is released, **undefined** is returned. |
 
 **Error codes**
 
 For details about the error codes, see [Universal Error Codes](../../errorcode-universal.md).
 
-| ID| Error Message                       |
+| ID | Error Message                        |
 | -------- | ------------------------------ |
 | 401      | The parameter check failed.  |
 
@@ -1889,25 +2060,27 @@ Converts the component content within the given range to a styled string. **Symb
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
-| Name  | Type                               | Mandatory  | Description      |
+| Name | Type | Mandatory | Description |
 | ----- | ----------------------------------- | ---- | ---------- |
-| value | [RichEditorRange](#richeditorrange) | Yes  | Source range.|
+| value | [RichEditorRange](#richeditorrange) | Yes | Source range. |
 
 **Return value**
 
-| Type                                      | Description      |
+| Type | Description |
 | ---------------------------------------- | -------- |
-| [StyledString](ts-universal-styled-string.md#styledstring) | Styled string converted from the content in the specified range of the component. It can be used to transfer rich text format content across components or edit styles.<br>If no component is bound to the controller or the component bound to the controller is released, **undefined** is returned.|
+| [StyledString](ts-universal-styled-string.md#styledstring) | Styled string converted from the content in the specified range of the component. It can be used to transfer rich text format content across components or edit styles.<br>If no component is bound to the controller or the component bound to the controller is released, **undefined** is returned. |
 
 **Error codes**
 
 For details about the error codes, see [Universal Error Codes](../../errorcode-universal.md).
 
-| ID| Error Message                       |
+| ID | Error Message                        |
 | -------- | ------------------------------ |
 | 401      | The parameter check failed.  |
 
@@ -1915,6 +2088,8 @@ For details about the error codes, see [Universal Error Codes](../../errorcode-u
 ## RichEditorStyledStringController<sup>12+</sup>
 
 Represents the controller of the **RichEditor** component built with the styled string. Inherits from [RichEditorBaseController](#richeditorbasecontroller12).
+
+**Model restriction**: This API can be used only in the stage model.
 
 ### Objects to Import
 
@@ -1930,13 +2105,15 @@ Obtains the current selection range of the **RichEditor** component.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Return value**
 
-| Type                                      | Description     |
+| Type                                       | Description      |
 | ---------------------------------------- | ------- |
-| [RichEditorRange](#richeditorrange) | Selection range.<br>If no component is bound to the controller or the component bound to the controller is released, **undefined** is returned.|
+| [RichEditorRange](#richeditorrange) | Selection range.<br>If no component is bound to the controller or the component bound to the controller is released, **undefined** is returned. |
 
 ### setStyledString<sup>12+</sup>
 
@@ -1951,13 +2128,15 @@ Sets the styled string displayed in the **RichEditor** component.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
-| Name  | Type  | Mandatory  | Description               |
+| Name   | Type   | Mandatory   | Description                |
 | ----- | ------ | ---- | ------------------- |
-| styledString | [StyledString](ts-universal-styled-string.md#styledstring) | Yes   | Styled string.<br>**NOTE**<br>The child class [MutableStyledString](ts-universal-styled-string.md#mutablestyledstring) of **StyledString** can also serve as the argument.|
+| styledString | [StyledString](ts-universal-styled-string.md#styledstring) | Yes    | Styled string.<br>**NOTE**<br>The child class [MutableStyledString](ts-universal-styled-string.md#mutablestyledstring) of **StyledString** can also serve as the argument. |
 
 ### getStyledString<sup>12+</sup>
 
@@ -1967,13 +2146,15 @@ Obtains the styled string displayed in the **RichEditor** component.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Return value**
 
-| Type   | Description                         |
+| Type    | Description                          |
 | ------- | ----------------------------- |
-| [MutableStyledString](ts-universal-styled-string.md#mutablestyledstring) | Styled string displayed in the rich text component.<br>If no component is bound to the controller or the component bound to the controller is released, **undefined** is returned.|
+| [MutableStyledString](ts-universal-styled-string.md#mutablestyledstring) | Styled string displayed in the rich text component.<br>If no component is bound to the controller or the component bound to the controller is released, **undefined** is returned. |
 
 ### onContentChanged<sup>12+</sup>
 
@@ -1983,13 +2164,15 @@ Registers a callback for the text content change. This callback is triggered onl
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters**
 
-| Name  | Type  | Mandatory  | Description               |
+| Name | Type | Mandatory | Description |
 | ----- | ------ | ---- | ------------------- |
-| listener | [StyledStringChangedListener](ts-text-common.md#styledstringchangedlistener12) | Yes   | Callback listener for text content changes.|
+| listener | [StyledStringChangedListener](ts-text-common.md#styledstringchangedlistener12) | Yes | Callback listener for text content changes. |
 
 ## RichEditorSelection
 
@@ -1997,25 +2180,29 @@ Defines information about the selected content.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name       | Type                                       | Read-Only| Optional  | Description     |
+| Name        | Type                                        | Read-Only | Optional   | Description      |
 | --------- | ---------------------------------------- | ---- | ---|---- |
-| selection | [number, number]                        | No| No   | Selection range. The value range is [Start position, End position), and the content corresponding to the end position is not included.  |
-| spans     | Array<[RichEditorTextSpanResult](#richeditortextspanresult) \| [RichEditorImageSpanResult](#richeditorimagespanresult)> | No| No   | Span information.|
+| selection | [number, number]                        | No | No    | Selection range. The value range is [Start position, End position), and the content corresponding to the end position is not included.   |
+| spans     | Array<[RichEditorTextSpanResult](#richeditortextspanresult) \| [RichEditorImageSpanResult](#richeditorimagespanresult)> | No | No    | Span information. |
 
 ## RichEditorRange
 
-Defines the range of the **RichEditor**.
+Defines the range of the **RichEditor** component.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name | Type     | Read-Only| Optional| Description                                                        |
+| Name  | Type   | Read-Only | Optional | Description                                                         |
 | ----- | ------ | ---- | ---------|--------------------------------------------------- |
-| start | number | No| Yes  | Start position of the text. If this parameter is omitted or set to a negative value, the start position is 0. |
-| end   | number | No| Yes  | End position of the text. It is used with **start** to indicate the range of the selection [start, end), and the content corresponding to the end position is not included. If this parameter is omitted or exceeds the text range, the value is infinite.|
+| start | number | No  | Yes  | Start position of the text. If this parameter is omitted or set to a negative value, the start position is 0.  |
+| end   | number | No  | Yes  | End position of the text. It is used with **start** to indicate the range of the selection [start, end), and the content corresponding to the end position is not included. If this parameter is omitted or exceeds the text range, the value is infinite. |
 
 
 ## RichEditorSpanStyleOptions
@@ -2026,6 +2213,8 @@ Inherits [RichEditorRange](#richeditorrange).
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 ## RichEditorUpdateTextSpanStyleOptions
@@ -2034,12 +2223,14 @@ Defines the text span style options.
 
 Inherits [RichEditorSpanStyleOptions](#richeditorspanstyleoptions).
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name     | Type                                        | Read-Only| Optional| Description      |
+| Name      | Type                                         | Read-Only | Optional| Description       |
 | --------- | ------------------------------------------- | ---- | -----|----- |
-| textStyle | [RichEditorTextStyle](#richeditortextstyle) | No| No  | Text style.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| urlStyle<sup>19+</sup>  | [RichEditorUrlStyle](#richeditorurlstyle19)   | No| Yes  | URL information.<br>Default value: **undefined**<br>**Atomic service API**: This API can be used in atomic services since API version 19.|
+| textStyle | [RichEditorTextStyle](#richeditortextstyle) | No | No   | Text style.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
+| urlStyle<sup>19+</sup>  | [RichEditorUrlStyle](#richeditorurlstyle19)   | No | Yes   | URL information.<br>Default value: **undefined**<br>**Atomic service API**: This API can be used in atomic services since API version 19.|
 
 ## RichEditorUpdateImageSpanStyleOptions
 
@@ -2049,11 +2240,13 @@ Inherits [RichEditorSpanStyleOptions](#richeditorspanstyleoptions).
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name        | Type                                       | Read-Only| Optional  | Description                             |
+| Name         | Type                                        | Read-Only | Optional   | Description                              |
 | ---------- | ---------------------------------------- | ---- | ----------|--------------------- |
-| imageStyle | [RichEditorImageSpanStyle](#richeditorimagespanstyle) | No| No   | Image style.                          |
+| imageStyle | [RichEditorImageSpanStyle](#richeditorimagespanstyle) | No| No    | Image style.                           |
 
 ## RichEditorUpdateSymbolSpanStyleOptions<sup>11+</sup>
 
@@ -2063,11 +2256,13 @@ Inherits [RichEditorSpanStyleOptions](#richeditorspanstyleoptions).
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name       | Type                                                      | Read-Only| Optional| Description      |
+| Name        | Type                                                       | Read-Only | Optional | Description       |
 | ----------- | --------------------------------------------------------- | ---- | ----|------ |
-| symbolStyle | [RichEditorSymbolSpanStyle](#richeditorsymbolspanstyle11) | No| No  | Style information of **SymbolSpan**.|
+| symbolStyle | [RichEditorSymbolSpanStyle](#richeditorsymbolspanstyle11) | No | No   | Style information of **SymbolSpan**. |
 
 ## RichEditorParagraphStyleOptions<sup>11+</sup>
 
@@ -2077,11 +2272,13 @@ Inherits [RichEditorRange](#richeditorrange).
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name   | Type                                      | Read-Only| Optional  | Description                                |
+| Name    | Type                                       | Read-Only | Optional   | Description                                 |
 | ----- | ---------------------------------------- | ---- | ------------|---------------------- |
-| style | [RichEditorParagraphStyle](#richeditorparagraphstyle11) | No| No   | Paragraph style.                             |
+| style | [RichEditorParagraphStyle](#richeditorparagraphstyle11) | No | No    | Paragraph style.                              |
 
 >  **NOTE**
 >
@@ -2092,30 +2289,34 @@ Inherits [RichEditorRange](#richeditorrange).
 
 Defines the paragraph style.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 <!--Table: 20%; 20%; 8%; 8%; 44%-->
-| Name           | Type                                      | Read-Only| Optional  | Description                |
+| Name            | Type                                       | Read-Only | Optional   | Description                 |
 | ------------- | ---------------------------------------- | ---- | --------|---------- |
-| textAlign     | [TextAlign](ts-appendix-enums.md#textalign) | No   | Yes| Horizontal alignment of the text paragraph. <br>Default value: **TextAlign.START**<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| leadingMargin | [Dimension](ts-types.md#dimension10) \| [LeadingMarginPlaceholder](#leadingmarginplaceholder11) | No   | Yes| Indent of the paragraph. It has no effect if the paragraph starts with an image or builder span. If the parameter is of the **Dimension** type, the value cannot be set in percentage. The default unit is vp. Default value: **{"size":["0.00px","0.00px"]}**<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| wordBreak<sup>12+</sup> |  [WordBreak](ts-appendix-enums.md#wordbreak11) | No   | Yes| Sets the word break rule.<br>Default value: **WordBreak.BREAK_WORD**<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| lineBreakStrategy<sup>12+</sup> | [LineBreakStrategy](ts-appendix-enums.md#linebreakstrategy12) | No| Yes| Sets the line break rule.<br>Default value: **LineBreakStrategy.GREEDY**<br>This parameter takes effect when **wordBreak** is not set to **breakAll**. Hyphens are not supported.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| paragraphSpacing<sup>19+</sup> | number | No   | Yes| Spacing between paragraphs.<br>Unit: fp<br>The value range is [0, +∞). If a negative value is passed, the default value is used.<br>Default value: **0**.<br>**Atomic service API**: This API can be used in atomic services since API version 19.|
-| textVerticalAlign<sup>20+</sup> | [TextVerticalAlign](ts-text-common.md#textverticalalign20) |  No | Yes| Vertical alignment mode of text paragraphs.<br>Default value: **TextVerticalAlign.BASELINE**<br>**Atomic service API**: This API can be used in atomic services since API version 20.|
-| textDirection<sup>23+</sup> | [TextDirection](ts-text-common.md#textdirection22) |  No | Yes| Text direction.<br>Default value: **TextDirection.DEFAULT**<br>**Atomic service API**: This API can be used in atomic services since API version 23.|
-| shaderStyle  | [ShaderStyle](ts-text-common.md#shaderstyle20) |  No |  Yes | Text shader effect.<br>Default value: **undefined**, indicating that no shader effect is set.<br>When this API and **strokeWidth** in [RichEditorTextStyle](#richeditortextstyle) are both set, this API does not take effect. **shaderStyle** takes precedence over **fontColor** in [RichEditorTextStyle](#richeditortextstyle).<br>**Since**: 26.0.0<br>**Model restriction**: This API can be used only in the stage model.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.|
+| textAlign     | [TextAlign](ts-appendix-enums.md#textalign) | No    | Yes | Horizontal alignment of the text paragraph. <br>Default value: **TextAlign.START**<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
+| leadingMargin | [Dimension](ts-types.md#dimension10) \| [LeadingMarginPlaceholder](#leadingmarginplaceholder11) | No    | Yes | Indent of the paragraph. It has no effect if the paragraph starts with an image or builder span. If the parameter is of the **Dimension** type, the value cannot be set in percentage. The default unit is vp. Default value: **{"size":["0.00px","0.00px"]}**<br>**Atomic service API:** This API can be used in atomic services since API version 12.|
+| wordBreak<sup>12+</sup> |  [WordBreak](ts-appendix-enums.md#wordbreak11) | No    | Yes | Word break rule.<br>Default value: **WordBreak.BREAK_WORD**<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
+| lineBreakStrategy<sup>12+</sup> | [LineBreakStrategy](ts-appendix-enums.md#linebreakstrategy12) | No | Yes | Line break rule.<br>Default value: **LineBreakStrategy.GREEDY**<br>This parameter takes effect when **wordBreak** is not set to **breakAll**. Hyphens are not supported.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
+| paragraphSpacing<sup>19+</sup> | number | No    | Yes | Spacing between paragraphs.<br>Unit: fp<br>The value range is [0, +∞). If a negative value is passed, the default value is used.<br>Default value: **0**.<br>**Atomic service API**: This API can be used in atomic services since API version 19.|
+| textVerticalAlign<sup>20+</sup> | [TextVerticalAlign](ts-text-common.md#textverticalalign20) |  No  | Yes | Vertical alignment mode of text paragraphs.<br>Default value: **TextVerticalAlign.BASELINE**<br>**Atomic service API**: This API can be used in atomic services since API version 20.|
+| textDirection<sup>23+</sup> | [TextDirection](ts-text-common.md#textdirection22) |  No  | Yes | Text direction.<br>Default value: **TextDirection.DEFAULT**<br>**Atomic service API**: This API can be used in atomic services since API version 23.|
+| shaderStyle  | [ShaderStyle](ts-text-common.md#shaderstyle20) |  No  |  Yes  | Text shader effect.<br>Default value: **undefined**, indicating that no shader effect is set.<br>When this API and **strokeWidth** in [RichEditorTextStyle](#richeditortextstyle) are both set, this API does not take effect. **shaderStyle** takes precedence over **fontColor** in [RichEditorTextStyle](#richeditortextstyle).<br>**Since**: 26.0.0<br>**Model restriction**: This API can be used only in the stage model.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.|
 
 ## LeadingMarginPlaceholder<sup>11+</sup>
 
 Describes the leading margin placeholder, which dictates the distance between the left edges of the paragraph and the component.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name      | Type                                     | Read-Only| Optional  | Description            |
+| Name       | Type                                      | Read-Only | Optional   | Description             |
 | -------- | ---------------------------------------- | ---- | ---------|----- |
-| pixelMap | [PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md)  | No| No   | Image content.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| size     | \[[Dimension](ts-types.md#dimension10), [Dimension](ts-types.md#dimension10)\]  | No| No   | Image size. The default unit is vp. Percentage values are not supported.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
+| pixelMap | [PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md)  | No | No    | Image content.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
+| size     | \[[Dimension](ts-types.md#dimension10), [Dimension](ts-types.md#dimension10)\]  | No | No    | Image size. The default unit is vp. Percentage values are not supported.<br>**Atomic service API**: This API can be used in atomic services since API version 12. |
 
 ## RichEditorParagraphResult<sup>11+</sup>
 
@@ -2123,52 +2324,58 @@ Describes the returned paragraph information.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name   | Type                                       | Read-Only| Optional  | Description     |
+| Name    | Type                                        | Read-Only | Optional   | Description      |
 | ----- | ---------------------------------------- | ---- | ---|---- |
-| style | [RichEditorParagraphStyle](#richeditorparagraphstyle11) |No| No   | Paragraph style.  |
-| range | \[number, number\]                      |No| No   | Start and end positions of a paragraph. The value range is [Start position, End position), and the content corresponding to the end position is not included.|
+| style | [RichEditorParagraphStyle](#richeditorparagraphstyle11) |No| No    | Paragraph style.   |
+| range | \[number, number\]                      |No | No    | Start and end positions of a paragraph. The value range is [Start position, End position), and the content corresponding to the end position is not included. |
 
 ## RichEditorTextSpanOptions
 
 Defines the options for adding a text span.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 <!--Table: 20%; 20%; 8%; 8%; 44%-->
-| Name                          | Type                                        | Read-Only| Optional | Description                        |
+| Name                           | Type                                         | Read-Only | Optional  | Description                         |
 | ---------------------------- | ---------------------------------------- | ---- | ------|-------------------- |
-| offset                       | number                                   | No| Yes   | Position of the text span to be added. If this parameter is omitted, the span is added to the end of all content.<br>If the value specified is less than 0, the span is placed at the beginning of all content. If the value is greater than the length of all content, the span is placed at the end of all content.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| style                        | [RichEditorTextStyle](#richeditortextstyle) | No| Yes   | Style of the text span. Set this parameter when you need to customize the text style, such as the color, font size, and weight. If this parameter is omitted, the default text style is used.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| paragraphStyle<sup>11+</sup> | [RichEditorParagraphStyle](#richeditorparagraphstyle11) | No| Yes   | Paragraph style. Set this parameter when you need to set paragraph-level typesetting attributes such as the alignment mode, indentation, and line break rules for the text. If this parameter is not passed, the default paragraph style (left-aligned, no indentation, and line breaks by word) is used.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| gesture<sup>11+</sup>        | [RichEditorGesture](#richeditorgesture11) | No | Yes   | Gesture event that triggers a callback. This parameter is passed when you need to customize the tap or long-pressing interaction behavior of a text span. If this parameter is omitted, only the default behavior is used.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| urlStyle<sup>19+</sup>  | [RichEditorUrlStyle](#richeditorurlstyle19)  | No | Yes  | URL information.<br>Default value: **undefined**<br>**Atomic service API**: This API can be used in atomic services since API version 19.|
+| offset                       | number                                   | No | Yes    | Position of the text span to be added. If this parameter is omitted, the span is added to the end of all content.<br>If the value specified is less than 0, the span is placed at the beginning of all content. If the value is greater than the length of all content, the span is placed at the end of all content.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
+| style                        | [RichEditorTextStyle](#richeditortextstyle) | No | Yes    | Style of the text span. Set this parameter when you need to customize the text style, such as the color, font size, and weight. If this parameter is omitted, the default text style is used.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
+| paragraphStyle<sup>11+</sup> | [RichEditorParagraphStyle](#richeditorparagraphstyle11) | No | Yes    | Paragraph style. Set this parameter when you need to set paragraph-level typesetting attributes such as the alignment mode, indentation, and line break rules for the text. If this parameter is not passed, the default paragraph style (left-aligned, no indentation, and line breaks by word) is used.<br>**Atomic service API**: This API can be used in atomic services since API version 12. |
+| gesture<sup>11+</sup>        | [RichEditorGesture](#richeditorgesture11) | No  | Yes    | Gesture event that triggers a callback. This parameter is passed when you need to customize the tap or long-pressing interaction behavior of a text span. If this parameter is omitted, only the default behavior is used.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
+| urlStyle<sup>19+</sup>  | [RichEditorUrlStyle](#richeditorurlstyle19)  | No  | Yes   | URL information.<br>Default value: **undefined**<br>**Atomic service API**: This API can be used in atomic services since API version 19.|
 
 ## RichEditorTextStyle
 
 Defines text style information.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 <!--Table: 20%; 20%; 8%; 8%; 44%-->
-| Name                      | Type                                     |  Read-Only | Optional  | Description                          |
+| Name                       | Type                                      |  Read-Only  | Optional   | Description                           |
 | ------------------------ | ---------------------------------------- | ---- | ---------|------------------------------- |
-| fontColor                | [ResourceColor](ts-types.md#resourcecolor) | No| Yes   | Font color.<br> Default value: **$r('sys.color.font_primary')** If both **fontColor** and [shaderStyle](#richeditorparagraphstyle11) are set, **shaderStyle** takes precedence over **fontColor**.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| fontSize                |  [Length](ts-types.md#length) \| number  | No| Yes   | Font size. If **Length** is of the number type, the unit fp is used. Value range for the number type: (0, +∞) If the value is 0 or negative, the default value is used. The default font size is 16 fp. The value cannot be a percentage.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| fontStyle                | [FontStyle](ts-appendix-enums.md#fontstyle) | No| Yes   | Font style.<br>Default value: **FontStyle.Normal**<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| fontWeight               | number \| [FontWeight](ts-appendix-enums.md#fontweight) \| string | No| Yes   | Font weight.<br>For the number type, the value ranges from 100 to 900, at an interval of 100. A larger value indicates a heavier font weight. The default value is **400**. If the value is out of the range, the default value **400** takes effect.<br>For the string type, only strings that represent a number, for example, **"400"**, and the following enumerated values of **FontWeight** are supported: **"bold"**, **"bolder"**, **"lighter"**, **"regular"**, and **"medium"**.<br>Default value: **FontWeight.Normal**<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| fontFamily               | [ResourceStr](ts-types.md#resourcestr) | No| Yes   | Font family. Currently, the **'HarmonyOS Sans'** font and [registered custom fonts](../js-apis-font.md) are supported. Default font: **'HarmonyOS Sans'**<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| decoration               | [DecorationStyleInterface](ts-universal-styled-string.md#decorationstyleinterface) | No| Yes   | Style, color, and thickness of text decoration.<br>Default value of **type**: **TextDecorationType.None**<br>Default value of **color**: same as the font color<br>Default value of **style**: **TextDecorationStyle.SOLID**<br>Default value of **thicknessScale**: **1.0**<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| textShadow<sup>11+</sup> | [ShadowOptions](ts-universal-attributes-image-effect.md#shadowoptions)&nbsp;\|&nbsp;Array&lt;[ShadowOptions](ts-universal-attributes-image-effect.md#shadowoptions)> | No| Yes   | Sets the text shadow.<br>Default value: **undefined**, indicating that no text shadow is set.<br>It supports input parameters in an array to implement multiple text shadows.<br>**NOTE**<br>Only the shadow blur radius, color, and offset can be set. The coloring strategy is not supported.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| lineHeight<sup>12+</sup>    | number \| string \| [Resource](ts-types.md#resource) | No| Yes   | Text line height.<br>Default value: adaptive to the font size when this parameter is not set.<br>Value range of the number type: (0, +∞). If the value is less than or equal to 0, the line height is not limited and the font size is adaptive. When the value is of the number type, the unit is fp and percentage strings are not supported. When the value of **lineHeight** is less than the actual height of the text rendered under the current font size, the [fallbackLineSpacing](#fallbacklinespacing23) attribute takes effect.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| letterSpacing<sup>12+</sup> | number \| string             | No| Yes   | Letter spacing. The default unit is fp. Default value: **0** If the value is negative, the text will be compressed.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| fontFeature<sup>12+</sup> | string | No| Yes| Sets the font feature, for example, monospaced digits. If this parameter is not specified, proportional digits are used by default. Invalid characters are disregarded, and the default is preserved.<br>Format: normal \| \<feature-tag-value\><br>Format of **\<feature-tag-value\>**: \<string\> \[ \<integer\> \| on \| off ]<br>There can be multiple **\<feature-tag-value\>** values, which are separated by commas (,).<br>For example, the input format for monospaced clock fonts is "ss01" on.<br>For details about the supported font features, see the [fontFeature](ts-basic-components-text.md#fontfeature12) list.<br>Font features are advanced typographic features, such as ligatures and monospace, for OpenType fonts. They are typically used in custom fonts and require the support of the font itself.<br>For more information about the font feature, see [font-feature-settings property](https://www.w3.org/TR/css-fonts-3/#font-feature-settings-prop) and [OpenType Features](https://sparanoid.com/lab/opentype-features/).<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| halfLeading<sup>18+</sup> | boolean |No| Yes   | Whether half leading is enabled.<br>**true**: Half leading is enabled. **false**: Half leading is not enabled.<br>Default value: **false**<br>**Atomic service API**: This API can be used in atomic services since API version 18.|
-| textBackgroundStyle<sup>18+</sup> | [TextBackgroundStyle](ts-basic-components-span.md#textbackgroundstyle11) | No| Yes   | Text background style.<br>Default value:<br>{<br>  color: Color.Transparent,<br>  radius: 0<br>} <br>**Atomic service API**: This API can be used in atomic services since API version 18.|
-| strokeWidth<sup>23+</sup> | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) \| number    | No  | Yes| Text stroke width. If the unit of LengthMetrics is [PERCENT](../js-apis-arkui-graphics.md#lengthunit12), the current setting does not take effect and is treated as **0**.<br>A negative value results in solid text. A positive value results in outlined text. A value of **0** applies no stroke effect.<br>Default value: **0**<br>Unit: follows LengthMetrics for the LengthMetrics type; vp for the number type.<br>Value range: (-∞, +∞)<br>If both this parameter and [shaderStyle](#richeditorparagraphstyle11) are set, **shaderStyle** does not take effect.<br>**Atomic service API**: This API can be used in atomic services since API version 23.<br>**Model restriction**: This API can be used only in the stage model.|
-| strokeColor<sup>23+</sup> | [ResourceColor](ts-types.md#resourcecolor)                       | No  | Yes| Text stroke color.<br>Default value: follows the font color.<br>When the value is invalid, it follows the font color.<br>**Atomic service API**: This API can be used in atomic services since API version 23.|
-| strokeJoinStyle | [StrokeJoinStyle](ts-text-common.md#strokejoinstyle) | No| Yes| Text stroke join style.<br>Default value: **StrokeJoinStyle.MITER_JOIN**<br>**Since**: 26.0.0<br>**Model restriction**: This API can be used only in the stage model.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.|
+| fontColor                | [ResourceColor](ts-types.md#resourcecolor) | No | Yes    | Font color.<br> Default value: **$r('sys.color.font_primary')**. If both **fontColor** and [shaderStyle](#richeditorparagraphstyle11) are set, **shaderStyle** takes precedence over **fontColor**.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
+| fontSize                |  [Length](ts-types.md#length) \| number  | No | Yes    | Font size. If **Length** is of the number type, the unit fp is used. Value range for the number type: (0, +∞). If the value is 0 or negative, the default value is used. The default font size is 16 fp. The value cannot be a percentage.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
+| fontStyle                | [FontStyle](ts-appendix-enums.md#fontstyle) | No | Yes    | Font style.<br>Default value: **FontStyle.Normal**<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
+| fontWeight               | number \| [FontWeight](ts-appendix-enums.md#fontweight) \| string | No | Yes    | Font weight.<br>For the number type, the value ranges from 100 to 900, at an interval of 100. The default value is **400**. A larger value indicates a heavier font weight. If the value is out of range, the default value **400** takes effect.<br>For the string type, only strings that represent a number, for example, **"400"**, and the following enumerated values of **FontWeight** are supported: **"bold"**, **"bolder"**, **"lighter"**, **"regular"**, and **"medium"**.<br>Default value: **FontWeight.Normal**<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
+| fontFamily               | [ResourceStr](ts-types.md#resourcestr) | No | Yes    | Font family. Currently, the **'HarmonyOS Sans'** font and [registered custom fonts](../js-apis-font.md) are supported. Default font: **'HarmonyOS Sans'**<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
+| decoration               | [DecorationStyleInterface](ts-universal-styled-string.md#decorationstyleinterface) | No | Yes    | Style, color, and thickness of text decoration.<br>Default value of **type**: **TextDecorationType.None**<br>Default value of **color**: same as the font color<br>Default value of **style**: **TextDecorationStyle.SOLID**<br>Default value of **thicknessScale**: **1.0**<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
+| textShadow<sup>11+</sup> | [ShadowOptions](ts-universal-attributes-image-effect.md#shadowoptions)&nbsp;\|&nbsp;Array&lt;[ShadowOptions](ts-universal-attributes-image-effect.md#shadowoptions) | No | Yes    | Text shadow effect.<br>Default value: **undefined**, indicating that no text shadow is set.<br>It supports input parameters in an array to implement multiple text shadows.<br>**NOTE**<br>Only the shadow blur radius, color, and offset can be set. The coloring strategy is not supported. <br>**Atomic service API**: This API can be used in atomic services since API version 12.|
+| lineHeight<sup>12+</sup>    | number \| string \| [Resource](ts-types.md#resource) | No | Yes    | Text line height.<br>Default value: adaptive to the font size when this parameter is not set.<br>Value range of the number type: (0, +∞). If the value is less than or equal to 0, the line height is not limited and the font size is adaptive. When the value is of the number type, the unit is fp and percentage strings are not supported. When the value of **lineHeight** is less than the actual height of the text rendered under the current font size, the [fallbackLineSpacing](#fallbacklinespacing23) attribute takes effect. <br>**Atomic service API**: This API can be used in atomic services since API version 12.|
+| letterSpacing<sup>12+</sup> | number \| string             | No | Yes    | Letter spacing. The default unit is fp. Default value: **0**. If the value is negative, the text will be compressed. <br>**Atomic service API**: This API can be used in atomic services since API version 12.|
+| fontFeature<sup>12+</sup> | string | No | Yes | Font feature, for example, monospaced digits. If this parameter is not specified, proportional digits are used by default. Invalid characters are disregarded, and the default is preserved.<br/>Format: normal \| \<feature-tag-value\><br/>Format of \<feature-tag-value\>: \<string\> \[ \<integer\> \| on \| off ]<br/>There can be multiple **<\feature-tag-value\>** values, which are separated by commas (,).<br/>For example, the input format for monospaced clock fonts is "ss01" on.<br/>For details about the supported font features, see the [fontFeature](ts-basic-components-text.md#fontfeature12) list.<br/>Font features are advanced typographic features, such as ligatures and monospace, for OpenType fonts. They are typically used in custom fonts and require the support of the font itself.<br/>For more information about the font feature, see [font-feature-settings property](https://www.w3.org/TR/css-fonts-3/#font-feature-settings-prop) and [OpenType Features](https://sparanoid.com/lab/opentype-features/).<br/>**Atomic service API**: This API can be used in atomic services since API version 12.|
+| halfLeading<sup>18+</sup> | boolean |No | Yes    | Whether to enable half leading.<br>**true**: enable half leading. **false**: disable half leading.<br>Default value: **false**<br>**Atomic service API**: This API can be used in atomic services since API version 18.|
+| textBackgroundStyle<sup>18+</sup> | [TextBackgroundStyle](ts-basic-components-span.md#textbackgroundstyle11) | No | Yes    | Text background style.<br />Default value:<br />{<br />  color: Color.Transparent,<br />  radius: 0,<br />  borderWidth: 0,<br />  borderColor: follows the font color<br />} <br/>Since API version 26.1.0, the **borderWidth** and **borderColor** properties are added.<br/>**Atomic service API**: This API can be used in atomic services since API version 18.|
+| strokeWidth<sup>23+</sup> | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) \| number    | No   | Yes | Text stroke width. If the unit of **LengthMetrics** is [PERCENT](../js-apis-arkui-graphics.md#lengthunit12), the current setting does not take effect and is treated as **0**.<br>A negative value results in solid text. A positive value results in outlined text. A value of **0** applies no stroke effect.<br>Default value: **0**<br>Unit: follows **LengthMetrics** for the **LengthMetrics** type; vp for the number type.<br>Value range: (-∞, +∞)<br>If both this parameter and [shaderStyle](#richeditorparagraphstyle11) are set, **shaderStyle** does not take effect.<br>**Atomic service API**: This API can be used in atomic services since API version 23.<br>**Model restriction**: This API can be used only in the stage model. |
+| strokeColor<sup>23+</sup> | [ResourceColor](ts-types.md#resourcecolor)                       | No   | Yes | Text stroke color.<br>Default value: follows the font color.<br>When the value is invalid, it follows the font color.<br>**Atomic service API**: This API can be used in atomic services since API version 23. |
+| strokeJoinStyle | [StrokeJoinStyle](ts-text-common.md#strokejoinstyle) | No | Yes | Text stroke join style.<br>Default value: **StrokeJoinStyle.MITER_JOIN**<br>**Since**: 26.0.0<br>**Model restriction**: This API can be used only in the stage model.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0. |
 
 ## PlaceholderStyle<sup>12+</sup>
 
@@ -2176,41 +2383,48 @@ Sets the style of the placeholder text.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name                          | Type                                      | Read-Only| Optional  | Description                        |
+| Name                           | Type                                       | Read-Only | Optional   | Description                         |
 | ---------------------------- | ---------------------------------------- | ---- | ----------|---------------- |
-| font                         | [Font](ts-types.md#font)                    | No| Yes   | Placeholder text style.<br>The default value follows the theme.|
-| fontColor                    | [ResourceColor](ts-types.md#resourcecolor)  | No| Yes   | Placeholder text color.<br>The default value follows the theme.|
+| font                         | [Font](ts-types.md#font)                    | No | Yes    | Placeholder text style.<br>The default value follows the theme.|
+| fontColor                    | [ResourceColor](ts-types.md#resourcecolor)  | No | Yes    | Placeholder text color.<br>The default value follows the theme.|
 
 ## RichEditorImageSpanOptions
 
 Sets the offset and style of an image span.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 <!--Table: 20%; 20%; 8%; 8%; 44%-->
-| Name                   | Type                                       | Read-Only| Optional  | Description                        |
+| Name                    | Type                                        | Read-Only | Optional   | Description                         |
 | --------------------- | ---------------------------------------- | ---- | --------|------------------ |
-| offset                | number                                   | No| Yes   | Position of the image span to be added. If this parameter is omitted, the span is added to the end of all content.<br>If the value specified is less than 0, the span is placed at the beginning of all content. If the value is greater than the length of all content, the span is placed at the end of all content.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| imageStyle            | [RichEditorImageSpanStyle](#richeditorimagespanstyle) | No| Yes   | Image style. This parameter is passed when you need to customize the image size, vertical alignment mode, and scaling type. If this parameter is omitted, the default image style is used.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| gesture<sup>11+</sup> | [RichEditorGesture](#richeditorgesture11) | No| Yes   | Gesture event that triggers a callback. If this parameter is omitted, only the default system behavior is supported.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| onHover<sup>14+</sup> | [OnHoverCallback](#onhovercallback14) | No| Yes   | Callback triggered on mouse hover. If this parameter is omitted, the mouse hover callback is not executed.<br>**Atomic service API**: This API can be used in atomic services since API version 14.|
+| offset                | number                                   | No | Yes    | Position of the image span to be added. If this parameter is omitted, the span is added to the end of all content.<br>If the value specified is less than 0, the span is placed at the beginning of all content. If the value is greater than the length of all content, the span is placed at the end of all content.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
+| imageStyle            | [RichEditorImageSpanStyle](#richeditorimagespanstyle) | No | Yes    | Image style. This parameter is passed when you need to customize the image size, vertical alignment mode, and scaling type. If this parameter is omitted, the default image style is used.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
+| gesture<sup>11+</sup> | [RichEditorGesture](#richeditorgesture11) | No | Yes    | Gesture event that triggers a callback. If this parameter is omitted, only the default system behavior is supported.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
+| onHover<sup>14+</sup> | [OnHoverCallback](#onhovercallback14) | No | Yes    | Callback triggered on mouse hover. If this parameter is omitted, the mouse hover callback is not executed.<br>**Atomic service API**: This API can be used in atomic services since API version 14.|
+| imageTag | string | No | Yes    | Image text tag. If omitted, no image text tag is set.<br>**Since**: 26.1.0<br>**Model restriction**: This API can be used only in the stage model.<br>**Atomic service API**: This API can be used in atomic services since API version 26.1.0. |
 
 ## RichEditorImageSpanStyle
 
-Image style.
+Defines the image style.
+
+**Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 <!--Table: 19%; 21%; 8%; 8%; 44%-->
-| Name                       | Type                                     | Read-Only| Optional  | Description                                      |
+| Name                        | Type                                      | Read-Only | Optional   | Description                                       |
 | ------------------------- | ---------------------------------------- | ---- | -------|-------------------------------- |
-| size                      | [[Dimension](ts-types.md#dimension10), [Dimension](ts-types.md#dimension10)] | No| Yes   | Image width and height. The default unit is vp. Default value: subject to the value of **objectFit**. If the value of **objectFit** is **Cover**, the image height is the component height minus the top and bottom paddings, and the image width is the component width minus the left and right paddings. Values using percentage notation are not supported.<br>**Atomic service API**: This API can be used in atomic services since API version 11.                              |
-| verticalAlign             | [ImageSpanAlignment](ts-appendix-enums.md#imagespanalignment10)| No| Yes   | Vertical alignment mode of the image.<br>Default value: **ImageSpanAlignment.BOTTOM**<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| objectFit                 | [ImageFit](ts-appendix-enums.md#imagefit) | No| Yes   | Scale mode of the image.<br> Default value: **ImageFit.Cover**<br>**Atomic service API**: This API can be used in atomic services since API version 11.      |
-| layoutStyle<sup>11+</sup> | [RichEditorLayoutStyle](#richeditorlayoutstyle11) | No| Yes   | Image layout style. Default value: **{"borderRadius":"","margin":""}**<br><br>**Atomic service API**: This API can be used in atomic services since API version 12.                         |
-| resizable | [ResizableOptions](ts-basic-components-image.md#resizableoptions11) | No | Yes    | Image resizing options.<br>**Since:** 26.0.1<br>**Atomic service API:** This API can be used in atomic services since API version 26.0.1. |
+| size                      | [[Dimension](ts-types.md#dimension10), [Dimension](ts-types.md#dimension10)] | No| Yes    | Image width and height. The default unit is vp. Default value: subject to the value of **objectFit**. If the value of **objectFit** is **Cover**, the image height is the component height minus the top and bottom paddings, and the image width is the component width minus the left and right paddings. Values using percentage notation are not supported.<br>**Atomic service API**: This API can be used in atomic services since API version 11.                               |
+| verticalAlign             | [ImageSpanAlignment](ts-appendix-enums.md#imagespanalignment10)| No| Yes    | Vertical alignment mode of the image.<br>Default value: **ImageSpanAlignment.BOTTOM**<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
+| objectFit                 | [ImageFit](ts-appendix-enums.md#imagefit) | No| Yes    | Scale mode of the image.<br> Default value: **ImageFit.Cover**<br>**Atomic service API**: This API can be used in atomic services since API version 11.       |
+| layoutStyle<sup>11+</sup> | [RichEditorLayoutStyle](#richeditorlayoutstyle11) | No| Yes    | Image layout style. Default value: **{"borderRadius":"","margin":""}**<br><br>**Atomic service API**: This API can be used in atomic services since API version 12.                          |
+| resizable | [ResizableOptions](ts-basic-components-image.md#resizableoptions11) | No | Yes    | Image resizing options.<br>**Since**: 26.0.1<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.1. |
 
 ## RichEditorSymbolSpanOptions<sup>11+</sup>
 
@@ -2218,12 +2432,14 @@ Sets the offset and style of the **SymbolSpan** component.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name    | Type                                      | Read-Only| Optional  | Description                        |
+| Name     | Type                                       | Read-Only | Optional   | Description                         |
 | ------ | ---------------------------------------- | ---- | ----------------|---------- |
-| offset | number                                   | No| Yes   | Position where **SymbolSpan** is added. If this parameter is omitted, the span is added to the end of all content.<br>If the value is less than 0, the span is added to the beginning of all content. If the value is greater than the length of all content, the span is added to the end of all content.|
-| style  | [RichEditorSymbolSpanStyle](#richeditorsymbolspanstyle11)  | No| Yes   | Style information of **SymbolSpan**. This parameter is passed when you need to customize the color, size, weight, and rendering policy of **SymbolSpan**. If this parameter is not specified, the default style information of the system is used.    |
+| offset | number                                   | No | Yes    | Position where **SymbolSpan** is added. If this parameter is omitted, the span is added to the end of all content.<br>If the value is less than 0, the span is added to the beginning of all content. If the value is greater than the length of all content, the span is added to the end of all content. |
+| style  | [RichEditorSymbolSpanStyle](#richeditorsymbolspanstyle11)  | No | Yes    | Style information of **SymbolSpan**. This parameter is passed when you need to customize the color, size, weight, and rendering policy of **SymbolSpan**. If this parameter is not specified, the default style information of the system is used.     |
 
 ## RichEditorSymbolSpanStyle<sup>11+</sup>
 
@@ -2231,27 +2447,31 @@ Sets the symbol span style.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 <!--Table: 19%; 21%; 8%; 8%; 44%-->
-| Name| Type | Read-Only| Optional| Description                              |
+| Name | Type | Read-Only | Optional | Description |
 | ------ | -------- | ---- | --------------------|------------------ |
-| fontColor | Array\<[ResourceColor](ts-types.md#resourcecolor)\> | No| Yes| Color of the symbol span.<br> Default value: depending on the rendering policy|
-| fontSize | number \| string \| [Resource](ts-types.md#resource) | No| Yes| Size of the symbol span. The default unit is fp.<br>Value range of the number type: (0, +∞). If this parameter is set to 0, the default font size is used.<br>The default value follows the theme.|
-| fontWeight | number \| [FontWeight](ts-appendix-enums.md#fontweight) \| string | No| Yes| Font weight of the symbol span.<br>For the number type, the value ranges from 100 to 900, at an interval of 100. A larger value indicates a heavier font weight. The default value is **400**.<br>For the string type, only strings of the number type are supported, for example, **"400"**, **"bold"**, **"bolder"**, **"lighter"**, **"regular"**, and **"medium"**, which correspond to the enumerated values in **FontWeight**.<br>Default value: **FontWeight.Normal**|
-| renderingStrategy | [SymbolRenderingStrategy](ts-basic-components-symbolGlyph.md#symbolrenderingstrategy11)	| No| Yes| Rendering strategy of the symbol span.<br>Default value: **SymbolRenderingStrategy.SINGLE**|
-| effectStrategy | [SymbolEffectStrategy](ts-basic-components-symbolGlyph.md#symboleffectstrategy11) | No| Yes| Effect strategy of the symbol span.<br>Default value: **SymbolEffectStrategy.NONE**|
+| fontColor | Array\<[ResourceColor](ts-types.md#resourcecolor)\> | No | Yes | Color of the symbol span.<br> Default value: depending on the rendering strategy |
+| fontSize | number \| string \| [Resource](ts-types.md#resource) | No | Yes | Size of the symbol span. The default unit is fp.<br>Value range of the number type: (0, +∞). If this parameter is set to 0, the default font size is used.<br>The default value follows the theme. |
+| fontWeight | number \| [FontWeight](ts-appendix-enums.md#fontweight) \| string | No | Yes | Font weight of the symbol span.<br/>For the number type, the value ranges from 100 to 900, at an interval of 100. A larger value indicates a heavier font weight. The default value is **400**.<br/>For the string type, only strings that represent a number, for example, **"400"**, and the following enumerated values of **FontWeight** are supported: **"bold"**, **"bolder"**, **"lighter"**, **"regular"**, and **"medium"**.<br/>Default value: **FontWeight.Normal** |
+| renderingStrategy | [SymbolRenderingStrategy](ts-basic-components-symbolGlyph.md#symbolrenderingstrategy11) | No | Yes | Rendering strategy of the symbol span.<br>Default value: **SymbolRenderingStrategy.SINGLE** |
+| effectStrategy | [SymbolEffectStrategy](ts-basic-components-symbolGlyph.md#symboleffectstrategy11) | No | Yes | Effect strategy of the symbol span.<br>Default value: **SymbolEffectStrategy.NONE** |
 
 ## RichEditorBuilderSpanOptions<sup>11+</sup>
 
 Sets the offset position and style of the builder insertion.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name    | Type     | Read-Only| Optional  | Description                                   |
+| Name     | Type      | Read-Only | Optional   | Description                                    |
 | ------ | ------ | ---- | ----------|--------------------------- |
-| offset | number | No| Yes   | Position of the builder span to be added. Value range: [0, Total length of all content]. If this parameter is omitted or set to a value less than 0 or greater than the total length of all content, the span is added to the end of all content.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| accessibilitySpanOptions<sup>23+</sup> | [AccessibilitySpanOptions](ts-text-common.md#accessibilityspanoptions23) | No| Yes   | Accessibility settings. By default, the default value of [AccessibilitySpanOptions](ts-text-common.md#accessibilityspanoptions23) is used.<br>**Atomic service API**: This API can be used in atomic services since API version 23.<br>**Model restriction**: This API can be used only in the stage model.|
+| offset | number | No | Yes    | Position of the builder span to be added. Value range: [0, Total length of all content]. If this parameter is omitted or set to a value less than 0 or greater than the total length of all content, the span is added to the end of all content.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
+| accessibilitySpanOptions<sup>23+</sup> | [AccessibilitySpanOptions](ts-text-common.md#accessibilityspanoptions23) | No | Yes    | Accessibility settings. By default, the default value of [AccessibilitySpanOptions](ts-text-common.md#accessibilityspanoptions23) is used.<br>**Atomic service API**: This API can be used in atomic services since API version 23.<br>**Model restriction**: This API can be used only in the stage model.|
 
 ## BuilderSpanInfo
 
@@ -2259,9 +2479,9 @@ Defines the identity and position information of **BuilderSpan** in **RichEditor
 
 > **NOTE**
 >
-> This API is not supported when the **RichEditor** component is constructed using [RichEditorStyledStringOptions](#richeditorstyledstringoptions12).
+> This API is not supported when the **RichEditor** component is constructed with [RichEditorStyledStringOptions](#richeditorstyledstringoptions12).
 
-**Since:** 26.1.0
+**Since**: 26.1.0
 
 **Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
@@ -2271,18 +2491,18 @@ Defines the identity and position information of **BuilderSpan** in **RichEditor
 
 | Name     | Type      | Read-Only | Optional   | Description                                    |
 | ------ | ------ | ---- | ----------|--------------------------- |
-| id | string | No | Yes    | User-defined identity, which is used to identify **BuilderSpan**. The framework does not enforce uniqueness; you are responsible for ensuring uniqueness. If not passed in, the value is **undefined**, indicating that **BuilderSpan** is anonymous.|
-| offset | number | No | Yes    | When passed in as a parameter of [addRichEditorBuilderSpan](#addricheditorbuilderspan), this parameter indicates the insertion position of **BuilderSpan**. If omitted, or if the value is less than 0 or greater than the total content length, **BuilderSpan** is added to the end of all content. When obtained through [getRichEditorBuilderSpans](#getricheditorbuilderspans) or a callback, this parameter indicates the current offset position of **BuilderSpan** in the text content. This value is maintained by the framework and dynamically updated as the text content changes.|
+| id | string | No | Yes    | Custom identity you define for the builder span. The framework does not enforce uniqueness; you are responsible for ensuring uniqueness. If not passed in, the value is **undefined**, indicating that the builder span is anonymous.|
+| offset | number | No | Yes    | When passed in as a parameter of [addRichEditorBuilderSpan](#addricheditorbuilderspan), it indicates the insertion position of the builder span. If omitted, or if the value is less than 0 or greater than the total content length, the builder span is added to the end of all content. When obtained through [getRichEditorBuilderSpans](#getricheditorbuilderspans) or a callback, it indicates the current offset position of the builder span in the text content. This value is maintained by the framework and dynamically updated as the text content changes.|
 
 ## RichEditorBuilderSpan
 
-Defines the **BuilderSpan** object of **RichEditor**, providing identity and lifecycle awareness capabilities.
+Defines the **BuilderSpan** object of **RichEditor**, providing identity recognition and lifecycle awareness.
 
 > **NOTE**
 >
-> This API is not supported when the **RichEditor** component is constructed using [RichEditorStyledStringOptions](#richeditorstyledstringoptions12).
+> This API is not supported when the **RichEditor** component is constructed with [RichEditorStyledStringOptions](#richeditorstyledstringoptions12).
 
-**Since:** 26.1.0
+**Since**: 26.1.0
 
 **Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
@@ -2293,9 +2513,9 @@ Defines the **BuilderSpan** object of **RichEditor**, providing identity and lif
 | Name     | Type      | Read-Only | Optional   | Description                                    |
 | ------ | ------ | ---- | ----------|--------------------------- |
 | builder | [CustomBuilder](ts-types.md#custombuilder8) | No | No    | Custom component builder.|
-| onAttach | Callback\<[BuilderSpanInfo](#builderspaninfo)\> | No | Yes    | Callback invoked when **BuilderSpan** is attached to **RichEditor**. The callback receives a [BuilderSpanInfo](#builderspaninfo) object, which contains **id** and **offset**.|
-| onDetach | Callback\<[BuilderSpanInfo](#builderspaninfo)\> | No | Yes    | Callback invoked when **BuilderSpan** is removed from **RichEditor**. This includes such scenarios as deletion through the [deleteSpans](#deletespans) API, deletion through the input method keyboard, cut operations, and ordinary downgrade undo. The callback receives a [BuilderSpanInfo](#builderspaninfo) object, which contains **id** and **offset**.<br>**Note:** In the drag undo scenario (where the [undoStyle](#undostyle20) parameter is set to **UndoStyle.KEEP_STYLE**), the **onDetach** callback is not triggered because **BuilderSpan** is being restored rather than deleted.|
-| accessibilitySpanOptions | [AccessibilitySpanOptions](ts-text-common.md#accessibilityspanoptions23) | No | Yes    | Accessibility reading attributes. When not set, the default value of [AccessibilitySpanOptions](ts-text-common.md#accessibilityspanoptions23) is used.|
+| onAttach | Callback\<[BuilderSpanInfo](#builderspaninfo)\> | No | Yes    | Callback invoked when the **BuilderSpan** object is attached to **RichEditor**. The callback receives a [BuilderSpanInfo](#builderspaninfo) object, which contains **id** and **offset**.|
+| onDetach | Callback\<[BuilderSpanInfo](#builderspaninfo)\> | No | Yes    | Callback invoked when the **BuilderSpan** object is detached from **RichEditor**. This includes detachment scenarios such as deletion through the [deleteSpans](#deletespans) API, deletion through the input method keyboard, cut operations, and ordinary undo downgrade. The callback receives a [BuilderSpanInfo](#builderspaninfo) object, which contains **id** and **offset**.<br>**Note:** In the drag undo scenario (where the [undoStyle](#undostyle20) parameter is set to **UndoStyle.KEEP_STYLE**), the **onDetach** callback is not triggered because the **BuilderSpan** object is being restored rather than deleted.|
+| accessibilitySpanOptions | [AccessibilitySpanOptions](ts-text-common.md#accessibilityspanoptions23) | No | Yes    | Accessibility reading options. When not specified, the default value of [AccessibilitySpanOptions](ts-text-common.md#accessibilityspanoptions23) is used.|
 
 ## RichEditorSpan<sup>12+</sup>
 
@@ -2305,28 +2525,32 @@ Provides the span information of the **RichEditor** component.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Type  | Description      |
+| Type   | Description       |
 | ------ | ---------- |
-| [RichEditorImageSpanResult](#richeditorimagespanresult) | Returned image information.|
-| [RichEditorTextSpanResult](#richeditortextspanresult) | Describes the returned text information.|
+| [RichEditorImageSpanResult](#richeditorimagespanresult) | Image information returned by the backend. |
+| [RichEditorTextSpanResult](#richeditortextspanresult) | Text information returned by the backend. |
 
 ## SelectionMenuOptions
 
 Sets menu options.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 <!--Table: 20%; 20%; 8%; 8%; 44%-->
-| Name         | Type         | Read-Only| Optional  | Description           |
+| Name          | Type          | Read-Only | Optional   | Description            |
 | ----------- | ---------- | ---- | -------|------ |
-| onAppear    | [MenuOnAppearCallback](#menuonappearcallback12) | No| Yes   | Callback invoked when the custom context menu on selection appears. If you need to execute custom logic (such as recording user operations or dynamically adjusting menu content) when the menu appears, pass this parameter. If this parameter is not passed, no additional callback will be triggered.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| onDisappear | Callback\<void\>  | No| Yes   | Callback invoked when the custom context menu on selection disappears. If you need to execute custom logic (such as restoring the UI state or clearing temporary data) when the menu disappears, pass this parameter. If this parameter is not passed, no additional callback will be triggered.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| menuType<sup>13+</sup> | [MenuType](ts-text-common.md#menutype13) | No| Yes| Type of the custom context menu on selection.<br>**Atomic service API**: This API can be used in atomic services since API version 13.<br>Default value: **MenuType.SELECTION_MENU**|
-| onMenuShow<sup>15+</sup> | [MenuCallback](#menucallback15) | No| Yes|  Callback invoked when the custom context menu on selection is shown. If you need to execute custom logic when the menu is shown, pass this parameter. If this parameter is not passed, no callback will be triggered.<br>**Atomic service API**: This API can be used in atomic services since API version 15.|
-| onMenuHide<sup>15+</sup> | [MenuCallback](#menucallback15) | No| Yes|  Callback invoked when the custom context menu on selection is hidden. If you need to execute custom logic when the menu is hidden, pass this parameter. If this parameter is not passed, no callback will be triggered.<br>**Atomic service API**: This API can be used in atomic services since API version 15.|
-| previewMenuOptions<sup>18+</sup> | [PreviewMenuOptions](#previewmenuoptions18) | No| Yes|  Options of the preview menu. This parameter is valid only in **RichEditor**.<br>Since API version 26.0.0, this parameter also takes effect in the **Text** component.<br>If this parameter is not passed, the preview menu uses the default configuration.<br>**Atomic service API**: This API can be used in atomic services since API version 18.|
+| onAppear    | [MenuOnAppearCallback](#menuonappearcallback12) | No | Yes    | Callback invoked when the custom context menu on selection appears. If you need to execute custom logic (such as recording user operations or dynamically adjusting menu content) when the menu appears, pass this parameter. If this parameter is not passed, no additional callback will be triggered.<br>**Atomic service API**: This API can be used in atomic services since API version 11. |
+| onDisappear | Callback\<void\>  | No | Yes    | Callback invoked when the custom context menu on selection disappears. If you need to execute custom logic (such as restoring the UI state or clearing temporary data) when the menu disappears, pass this parameter. If this parameter is not passed, no additional callback will be triggered.<br>**Atomic service API**: This API can be used in atomic services since API version 11. |
+| menuType<sup>13+</sup> | [MenuType](ts-text-common.md#menutype13) | No | Yes | Type of the custom context menu on selection.<br>**Atomic service API**: This API can be used in atomic services since API version 13.<br>Default value: **MenuType.SELECTION_MENU** |
+| onMenuShow<sup>15+</sup> | [MenuCallback](#menucallback15) | No | Yes |  Callback invoked when the custom context menu on selection is shown. If you need to execute custom logic when the menu is shown, pass this parameter. If this parameter is not passed, no callback will be triggered.<br>**Atomic service API**: This API can be used in atomic services since API version 15. |
+| onMenuHide<sup>15+</sup> | [MenuCallback](#menucallback15) | No | Yes |  Callback invoked when the custom context menu on selection is hidden. If you need to execute custom logic when the menu is hidden, pass this parameter. If this parameter is not passed, no callback will be triggered.<br>**Atomic service API**: This API can be used in atomic services since API version 15. |
+| previewMenuOptions<sup>18+</sup> | [PreviewMenuOptions](#previewmenuoptions18) | No | Yes |  Options of the preview menu. This parameter is valid only in **RichEditor**.<br>Since API version 26.0.0, this parameter also takes effect in the **Text** component.<br>If this parameter is not passed, the preview menu uses the default configuration.<br>**Atomic service API**: This API can be used in atomic services since API version 18. |
 
 ## PreviewMenuOptions<sup>18+</sup>
 
@@ -2334,12 +2558,14 @@ Defines the options of the preview menu.
 
 **Atomic service API**: This API can be used in atomic services since API version 18.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 <!--Table: 20%; 21%; 8%; 8%; 43%-->
-| Name         | Type         | Read-Only| Optional  | Description           |
+| Name          | Type          | Read-Only | Optional   | Description            |
 | ----------- | ---------- | ---- | ----|--------- |
-| hapticFeedbackMode | [HapticFeedbackMode](ts-universal-attributes-menu.md#hapticfeedbackmode18)| No| Yes| Vibration effect when the menu is displayed. This parameter takes effect when **ImageSpan** or **BuilderSpan** is bound to the preview menu.<br>Default value: **HapticFeedbackMode.DISABLED** (no vibration when the menu is displayed)<br>**Note**: The setting takes effect only when the application has the **ohos.permission.VIBRATE** permission, the user has enabled haptic feedback, and the system hardware supports haptic feedback.|
+| hapticFeedbackMode | [HapticFeedbackMode](ts-universal-attributes-menu.md#hapticfeedbackmode18)| No | Yes | Vibration effect when the menu is displayed. This parameter takes effect when **ImageSpan** or **BuilderSpan** is bound to the preview menu.<br>Default value: **HapticFeedbackMode.DISABLED** (no vibration when the menu is displayed)<br>**Note**: The setting takes effect only when the application has the **ohos.permission.VIBRATE** permission, the user has enabled haptic feedback, and the system hardware supports haptic feedback.|
 
 ## PasteEvent<sup>11+</sup>
 
@@ -2347,11 +2573,13 @@ Defines a user paste event.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name           |Type  | Read-Only| Optional  | Description                           |
+| Name            |Type   | Read-Only | Optional   | Description                            |
 | -------------- | ----------- | ---- | -----|------------------------ |
-| preventDefault | Callback\<void\>  | No | Yes | Prevents the default paste event.<br>If omitted, the default paste behavior is executed.|
+| preventDefault | Callback\<void\>  | No  | Yes  | Callback used to prevent the default paste event.<br>If omitted, the default paste behavior is executed. |
 
 ## CutEvent<sup>12+</sup>
 
@@ -2359,23 +2587,27 @@ Defines a custom cut event.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name            | Type         | Read-Only| Optional  | Description                           |
+| Name             | Type          | Read-Only | Optional   | Description                            |
 | -------------- | ----------- | ---- | -------|---------------------- |
-| preventDefault | Callback\<void\>  | No| Yes| Prevents the default cut event.<br>If omitted, the default cut behavior is executed.|
+| preventDefault | Callback\<void\>  | No | Yes | Callback used to prevent the default cut event.<br>If omitted, the default cut behavior is executed.|
 
 ## CopyEvent<sup>12+</sup>
 
-User copy event.
+Defines a custom copy event.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name            | Type          | Read-Only| Optional  | Description                           |
+| Name             | Type           | Read-Only | Optional   | Description                            |
 | -------------- | ----------- | ---- | ---------|-------------------- |
-| preventDefault | Callback\<void\>  | No| Yes|  Callback used to block the default copy event.<br>If omitted, the default copy behavior is executed.|
+| preventDefault | Callback\<void\>  | No | Yes |  Callback used to prevent the default copy event.<br>If omitted, the default copy behavior is executed. |
 
 ## RichEditorGesture<sup>11+</sup>
 
@@ -2383,24 +2615,28 @@ Defines a user gesture event.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name         | Type           | Read-Only| Optional  | Description           |
+| Name          | Type            | Read-Only | Optional   | Description            |
 | ----------- | ---------- | ---- | ------|------- |
-| onClick    | Callback\<[ClickEvent](ts-universal-events-click.md#clickevent)\> | No| Yes   | Triggered when a click event occurs.<br>It is executed on completion of a single click.<br>For a double-click scenario, the first click triggers this callback.|
-| onLongPress | Callback\<[GestureEvent](ts-gesture-common.md#gestureevent)\>  | No| Yes   | Triggered when a long press event occurs.<br>It is executed on completion of a long press.|
+| onClick    | Callback\<[ClickEvent](ts-universal-events-click.md#clickevent)\> | No | Yes    | Triggered when a click event occurs.<br>It is executed on completion of a single click.<br>For a double-click scenario, the first click triggers this callback.|
+| onLongPress | Callback\<[GestureEvent](ts-gesture-common.md#gestureevent)\>  | No | Yes    | Triggered when a long press event occurs.<br>It is executed on completion of a long press. |
 
 ## KeyboardOptions<sup>12+</sup>
 
-Whether to support keyboard avoidance.
+Sets whether to support keyboard avoidance.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name           | Type                | Read-Only| Optional  | Description                              |
+| Name            | Type                 | Read-Only | Optional   | Description                               |
 | --------------- | ---------------  |---- | -------|-----------------------------  |
-| supportAvoidance | boolean | No| Yes| Whether to support keyboard avoidance. **true** to support, **false** otherwise. Default value: **false**.|
+| supportAvoidance | boolean | No | Yes | Whether to support keyboard avoidance. **true** to support, **false** otherwise. Default value: **false**. |
 
 ## SubmitCallback<sup>12+</sup>
 
@@ -2410,14 +2646,16 @@ Represents the callback invoked when the Enter key on the soft keyboard is press
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name  | Type                                                        | Mandatory| Description                                                    |
-| -------- | ------------------------------------------------------------ | ---- | -------------------------------------------------------- |
-| enterKey | [EnterKeyType](ts-basic-components-textinput.md#enterkeytype)             | Yes  | Type of the Enter key. For details, see **EnterKeyType**.|
-| event    | [SubmitEvent](ts-basic-components-textinput.md#submitevent11) | Yes  | Submit event, which provides a method to keep the component in editing state. When **EnterKeyType** is set to **NEW_LINE**, the editing state is retained by default.        |
+| Name     | Type                                                         | Mandatory | Description                                                     |
+| -------- | ------------------------------------------------------------ | --------- | -------------------------------------------------------- |
+| enterKey | [EnterKeyType](ts-basic-components-textinput.md#enterkeytype)             | Yes   | Type of the Enter key. For details, see **EnterKeyType**. |
+| event    | [SubmitEvent](ts-basic-components-textinput.md#submitevent11) | Yes   | Submit event, which provides a method to keep the component in editing state. When **EnterKeyType** is set to **NEW_LINE**, the editing state is retained by default.         |
 
 ## MenuOnAppearCallback<sup>12+</sup>
 
@@ -2427,14 +2665,16 @@ Represents the callback invoked when the custom context menu on selection appear
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name | Type                                            | Mandatory| Description                                                    |
+| Name  | Type                                             | Mandatory | Description                                                     |
 | -------- | ------------------------------------------------ | ---- | -------------------------------------------------------- |
-| start | number | Yes  | Start position of the selected content.|
-| end    | number         | Yes  | End position of the selected content. The selection range is [start, end), and the content corresponding to the end position is not included.        |
+| start | number | Yes   | Start position of the selected content. |
+| end    | number         | Yes   | End position of the selected content. The selection range is [start, end), and the content corresponding to the end position is not included.         |
 
 ## MenuCallback<sup>15+</sup>
 
@@ -2444,14 +2684,16 @@ Represents the callback invoked when the custom context menu on selection is sho
 
 **Atomic service API**: This API can be used in atomic services since API version 15.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name | Type                                            | Mandatory| Description                                                    |
+| Name | Type | Mandatory | Description |
 | -------- | ------------------------------------------------ | ---- | -------------------------------------------------------- |
-| start | number | Yes  | Start position of the selected content.|
-| end    | number         | Yes  | End position of the selected content. The selection range is [start, end), and the content corresponding to the end position is not included.        |
+| start | number | Yes | Start position of the selected content. |
+| end | number | Yes | End position of the selected content. The selection range is [start, end), and the content corresponding to the end position is not included. |
 
 ## PasteEventCallback<sup>12+</sup>
 
@@ -2461,13 +2703,15 @@ Represents the callback invoked when a paste operation is about to complete.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name    | Type                                            | Mandatory| Description                                                    |
+| Name     | Type                                             | Mandatory | Description                                                     |
 | -------- | ------------------------------------------------ | ---- | -------------------------------------------------------- |
-| event  | [PasteEvent](#pasteevent11) | No  | User paste event. If this parameter is omitted, the paste event information is not received.|
+| event  | [PasteEvent](#pasteevent11) | No   | User paste event. If this parameter is omitted, the paste event information is not received. |
 
 ## OnHoverCallback<sup>14+</sup>
 
@@ -2477,14 +2721,16 @@ Defines the callback triggered on hover.
 
 **Atomic service API**: This API can be used in atomic services since API version 14.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 **Parameters** 
 
-| Name    | Type                                            | Mandatory| Description                                                    |
+| Name     | Type                                             | Mandatory | Description                                                     |
 | -------- | ------------------------------------------------ | ---- | -------------------------------------------------------- |
-| status  | boolean                            | Yes  | Whether the mouse is hovering over the component. The value **true** indicates that the mouse is hovering over the component, and **false** indicates that the mouse has left the component.|
-| event   | [HoverEvent](ts-universal-events-hover.md#hoverevent10) | Yes  | Mouse hover event object, including detailed information about the hover event (such as the mouse position).|
+| status  | boolean                            | Yes   | Whether the mouse is hovering over the component. The value **true** indicates that the mouse is hovering over the component, and **false** indicates that the mouse has left the component.|
+| event   | [HoverEvent](ts-universal-events-hover.md#hoverevent10) | Yes   | Mouse hover event object, including detailed information about the hover event (such as the mouse position). |
 
 ## RichEditorTextSpan
 
@@ -2492,44 +2738,52 @@ Defines text span information.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name                           | Type                                       | Read-Only| Optional  | Description                    |
+| Name                            | Type                                        | Read-Only | Optional   | Description                     |
 | ----------------------------- | ---------------------------------------- | ---- | ---------|------------- |
-| spanPosition                  | [RichEditorSpanPosition](#richeditorspanposition) | No| No   | Span position.|
-| value                         | string                                  | No| No   | Text span content.|
-| textStyle                     | [RichEditorTextStyle](#richeditortextstyle) | No| Yes   | Text span style.|
+| spanPosition                  | [RichEditorSpanPosition](#richeditorspanposition) | No| No    | Span position.|
+| value                         | string                                  | No | No    | Text span content.|
+| textStyle                     | [RichEditorTextStyle](#richeditortextstyle) | No| Yes    | Text span style.|
 
 ## RichEditorImageSpan
 
-Image span information.
+Defines image span information.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name              | Type                                                                  | Read-Only| Optional | Description              |
+| Name               | Type                                                                   | Read-Only | Optional  | Description               |
 |------------------|-------------------------------------------------------------------|-----|----------|--------|
-| spanPosition     | [RichEditorSpanPosition](#richeditorspanposition)                 | No| No  | Span position.|
-| value            | [PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md) \| [ResourceStr](ts-types.md#resourcestr)  | No| No  | Image content.|
-| imageStyle       | [RichEditorImageSpanStyle](#richeditorimagespanstyle) | No| Yes| Image style.|
+| spanPosition     | [RichEditorSpanPosition](#richeditorspanposition)                 | No | No   | Span position.|
+| value            | [PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md) \| [ResourceStr](ts-types.md#resourcestr)  | No | No   | Image content.|
+| imageStyle       | [RichEditorImageSpanStyle](#richeditorimagespanstyle) | No | Yes | Image style.|
 
 ## RichEditorUrlStyle<sup>19+</sup>
 
-URL information.
+Defines URL information.
 
 **Atomic service API**: This API can be used in atomic services since API version 19.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name   | Type                                         | Read-Only| Optional| Description   |
+| Name    | Type                                          | Read-Only | Optional| Description    |
 |---------|---------------------------------------------|------|----|-----|
-| url     | [ResourceStr](ts-types.md#resourcestr)      | No| Yes  | URL.<br>Default value: **undefined**|
+| url     | [ResourceStr](ts-types.md#resourcestr)      | No | Yes   | URL.<br>Default value: **undefined**|
 
 ## Example
 
 ### Example 1: Updating the Text Style
-This example demonstrates how to update the text style using the [updateSpanStyle](#updatespanstyle) API. After modifying the style, you can use [getSpans](#getspans) to obtain the updated style information of the text.
+This example demonstrates how to update the text style using the [updateSpanStyle](#updatespanstyle) API. After modifying the style, you can use [getSpans](#getspans) to obtain the updated style information of the text. You can also set the text border using the **borderWidth** and **borderColor** attributes.
+
+Since API version 26.1.0, the **borderWidth** and **borderColor** attributes are added to [TextBackgroundStyle](ts-basic-components-span.md#textbackgroundstyle11).
 
 ```ts
 // xxx.ets
@@ -2558,10 +2812,13 @@ struct Index {
       .borderWidth(1)
       .borderColor(Color.Red)
       .width("100%")
-      .height("20%")
+      .height("12%")
 
       Row() {
-        Button("Update Style: Bold").onClick(() => {
+        Button("Update Style: Bold")
+          .fontSize(12)
+          .margin({ left: 5 })
+          .onClick(() => {
           // Update the style of the selected text and make the font bold.
           this.controller.updateSpanStyle({
             start: this.start,
@@ -2572,7 +2829,10 @@ struct Index {
             }
           })
         })
-        Button("Obtain Selection").onClick(() => {
+        Button("Obtain Selection")
+          .fontSize(12)
+          .margin({ left: 5 })
+          .onClick(() => {
           this.content = "";
           // Obtain the span information within the selected range.
           this.controller.getSpans({
@@ -2593,8 +2853,11 @@ struct Index {
             }
           })
         })
-        Button("Delete Selection").onClick(() => {
-          // Delete the text and image content in the selected range.
+        Button("Delete Selection")
+          .fontSize(12)
+          .margin({ left: 5 })
+          .onClick(() => {
+          // Delete the text and image content within the selected range.
           this.controller.deleteSpans({
             start: this.start,
             end: this.end
@@ -2604,10 +2867,10 @@ struct Index {
           this.message = "[" + this.start + ", " + this.end + "]";
         })
       }
-      .borderWidth(1)
-      .borderColor(Color.Red)
       .width("100%")
       .height("10%")
+      .margin({ top: 10, bottom: 40 })
+      .justifyContent(FlexAlign.Center)
 
       Column() {
         RichEditor(this.options)
@@ -2641,6 +2904,15 @@ struct Index {
                 {
                   fontColor: Color.Black,
                   fontSize: 30
+                }
+              })
+            this.controller.addTextSpan("Text Border",
+              {
+                style:
+                {
+                  fontColor: Color.Black,
+                  fontSize: 30,
+                  textBackgroundStyle: { color: '#33007DFF', radius: 5, borderWidth: 2, borderColor: Color.Blue }
                 }
               })
           })
@@ -2695,13 +2967,10 @@ struct Index {
           .borderWidth(1)
           .borderColor(Color.Green)
           .width("100%")
-          .height("30%")
+          .height("15%")
       }
-      .borderWidth(1)
-      .borderColor(Color.Red)
-      .width("100%")
-      .height("70%")
     }
+    .margin(10)
   }
 }
 ```
@@ -2899,9 +3168,10 @@ struct SelectionMenu {
     let sysBoard = pasteboard.getSystemPasteboard();
     let pasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, '');
     if (richEditorSelection.spans && richEditorSelection.spans.length > 0) {
-      let count = richEditorSelection.spans.length;
-      for (let i = count - 1; i >= 0; i--) {
-        let item = richEditorSelection.spans[i]
+      const spans = richEditorSelection.spans;
+      spans.map((_: RichEditorImageSpanResult | RichEditorTextSpanResult, i: number) => i).reverse()
+        .forEach((i: number) => {
+        let item = spans[i]
         if ((item as RichEditorTextSpanResult)?.textStyle) {
           let span = item as RichEditorTextSpanResult;
           let style = span.textStyle;
@@ -2920,7 +3190,7 @@ struct SelectionMenu {
           pasteData.addRecord(data);
           pasteData.setProperty(prop);
         }
-      }
+      })
     }
     sysBoard.clearData()
     sysBoard.setData(pasteData).then(() => {
@@ -2946,7 +3216,7 @@ struct SelectionMenu {
         return;
       }
       let count = data.getRecordCount();
-      for (let i = 0; i < count; i++) {
+      new Array(count).fill(0).map((_: number, i: number) => i).forEach((i: number) => {
         const element = data.getRecord(i);
         let textStyleConfig: RichEditorTextStyle = {
           fontSize: 16,
@@ -2992,7 +3262,7 @@ struct SelectionMenu {
           );
           moveOffset += element.plainText.length;
         }
-      }
+      })
       if (this.controller) {
         this.controller.setCaretOffset(start + moveOffset);
         this.controller.closeSelectionMenu();
@@ -3015,7 +3285,7 @@ struct SelectionMenu {
     }.width(256)
   }
 
-  //Icon panel: The five icons correspond to bold switch (0), italic switch (1), underline switch (2), font size slider (3), and color switch (4).
+  // Icon panel: The five icons correspond to bold switch (0), italic switch (1), underline switch (2), font size slider (3), and color switch (4).
   @Builder iconPanel() {
     Column() {
       Row({ space: 2 }) {
@@ -4080,6 +4350,7 @@ struct Index {
 This example shows how to add custom layout spans using the [addBuilderSpan](#addbuilderspan11) API.
 
 ``` ts
+// xxx.ets
 @Builder
 function placeholderBuilder2() {
   Row({ space: 2 }) {
@@ -4089,7 +4360,6 @@ function placeholderBuilder2() {
   }.width('20%').height(50).padding(10).backgroundColor(Color.Red)
 }
 
-// xxx.ets
 @Entry
 @Component
 struct Index {
@@ -4122,7 +4392,7 @@ struct Index {
     Column() {
       Column({ space: 5 }) {
         Text('direction:Row').fontSize(9).fontColor(0xCCCCCC).width('90%')
-        Flex({ direction: FlexDirection.Row }) { // The child components are arranged in the same direction as the main axis runs along the rows.
+        Flex({ direction: FlexDirection.Row }) { // Child components are arranged in row direction along the main axis of the container.
           Text('1').width('20%').height(50).backgroundColor(0xF5DEB3)
           Text('1').width('20%').height(50).backgroundColor(0xD2B48C)
           Text('1').width('20%').height(50).backgroundColor(0xF5DEB3)
@@ -4134,7 +4404,7 @@ struct Index {
         .backgroundColor(0xAFEEEE)
 
         Text('direction:RowReverse').fontSize(9).fontColor(0xCCCCCC).width('90%')
-        Flex({ direction: FlexDirection.RowReverse }) { // The child components are arranged opposite to the Row direction.
+        Flex({ direction: FlexDirection.RowReverse }) { // Child components are arranged in reverse row direction along the main axis of the container.
           Text('1').width('20%').height(50).backgroundColor(0xF5DEB3)
           Text('1').width('20%').height(50).backgroundColor(0xD2B48C)
           Text('1').width('20%').height(50).backgroundColor(0xF5DEB3)
@@ -4146,7 +4416,7 @@ struct Index {
         .backgroundColor(0xAFEEEE)
 
         Text('direction:Column').fontSize(9).fontColor(0xCCCCCC).width('90%')
-        Flex({ direction: FlexDirection.Column }) { // The child components are arranged in the same direction as the main axis runs down the columns.
+        Flex({ direction: FlexDirection.Column }) { // Child components are arranged in column direction along the main axis of the container.
           Text('1').width('20%').height(40).backgroundColor(0xF5DEB3)
           Text('1').width('20%').height(40).backgroundColor(0xD2B48C)
           Text('1').width('20%').height(40).backgroundColor(0xF5DEB3)
@@ -4158,7 +4428,7 @@ struct Index {
         .backgroundColor(0xAFEEEE)
 
         Text('direction:ColumnReverse').fontSize(9).fontColor(0xCCCCCC).width('90%')
-        Flex({ direction: FlexDirection.ColumnReverse }) { // The child components are arranged opposite to the Column direction.
+        Flex({ direction: FlexDirection.ColumnReverse }) { // Child components are arranged in reverse column direction along the main axis of the container.
           Text('1').width('20%').height(40).backgroundColor(0xF5DEB3)
           Text('1').width('20%').height(40).backgroundColor(0xD2B48C)
           Text('1').width('20%').height(40).backgroundColor(0xF5DEB3)
@@ -4461,19 +4731,20 @@ struct Index {
     let allSpans = this.controller.getSpans();
     let result: number[] = [];
     let chipBuilderIndex = 0;
-    for (let spanIndex = 0; spanIndex < allSpans.length; spanIndex++) {
-      if (!this.isBuilderSpanResult(allSpans[spanIndex])) {
-        continue;
+    allSpans.some((span: RichEditorImageSpanResult | RichEditorTextSpanResult) => {
+      if (!this.isBuilderSpanResult(span)) {
+        return false;
       }
       if (this.builderArray.length <= chipBuilderIndex) {
-        break;
+        return true;
       }
       if (this.builderArray[chipBuilderIndex].id === builderId) {
-        result = allSpans[spanIndex].spanPosition.spanRange;
-        break;
+        result = span.spanPosition.spanRange;
+        return true;
       }
       chipBuilderIndex++;
-    }
+      return false;
+    });
     return result;
   }
 
@@ -4484,7 +4755,7 @@ struct Index {
   private isBuilderSpanResult(item: RichEditorImageSpanResult | RichEditorTextSpanResult): boolean {
     return typeof (item as RichEditorImageSpanResult)['imageStyle'] != 'undefined'
       && ((item as RichEditorImageSpanResult).valueResourceStr == " "
-      || (item as RichEditorImageSpanResult).valueResourceStr == "");
+        || (item as RichEditorImageSpanResult).valueResourceStr == "");
   }
 
   build() {
@@ -4505,38 +4776,41 @@ struct Index {
       // Record their relative sequence and information when adding builders.
       // Spans with valueResourceStr equal to " " or "" returned by the getSpans API are BuilderSpans. These builders are returned in sequence.
       // Restore the builder information during queries based on the preceding two points.
-      Button("addImageTextBuilder")
-        .onClick(() => {
-          let insertOffset = this.controller.getCaretOffset();
-          // Replace 'app.media.startIcon' with the image resource file you use.
-          let builder = new BuilderObject('Custom PopUP ' + this.builderId, 'imageTextBuilder', 'app.media.startIcon');
-          this.customBuilder = () => {
-            this.imageTextBuilder(builder);
-          }
-          let addIndex = this.addBuilderByIndex(insertOffset);
-          console.info(TAG, "add imageTextBuilder index = " + addIndex);
-          this.builderArray.splice(addIndex, 0, builder);
-          this.controller.addBuilderSpan(this.customBuilder, { offset: insertOffset });
-          this.builderId++;
-          console.info(TAG, "add imageTextBuilder success");
-        })
-      Button("addChipBuilder")
-        .onClick(() => {
-          let insertOffset = this.controller.getCaretOffset();
-          let builder = new BuilderObject('Hello World ' + this.builderId, 'chipBuilder', '',
-            'chipBuilder' + this.builderId);
-          this.customBuilder = () => {
-            this.chipBuilder(builder);
-          }
-          let addIndex = this.addBuilderByIndex(insertOffset);
-          console.info(TAG, "add addChipBuilder index = " + addIndex);
-          this.builderArray.splice(addIndex, 0, builder);
-          this.controller.addBuilderSpan(this.customBuilder, { offset: insertOffset });
-          this.builderId++;
-          console.info(TAG, "add chipBuilder success");
-        })
+      Row({ space:5 }){
+        Button("addImageTextBuilder")
+          .onClick(() => {
+            let insertOffset = this.controller.getCaretOffset();
+            // Replace 'app.media.startIcon' with the image resource file you use.
+            let builder = new BuilderObject('Custom PopUP ' + this.builderId, 'imageTextBuilder', 'app.media.startIcon');
+            this.customBuilder = () => {
+              this.imageTextBuilder(builder);
+            }
+            let addIndex = this.addBuilderByIndex(insertOffset);
+            console.info(TAG, "add imageTextBuilder index = " + addIndex);
+            this.builderArray.splice(addIndex, 0, builder);
+            this.controller.addBuilderSpan(this.customBuilder, { offset: insertOffset });
+            this.builderId++;
+            console.info(TAG, "add imageTextBuilder success");
+          })
+        Button("addChipBuilder")
+          .onClick(() => {
+            let insertOffset = this.controller.getCaretOffset();
+            let builder = new BuilderObject('Hello World ' + this.builderId, 'chipBuilder', '',
+              'chipBuilder' + this.builderId);
+            this.customBuilder = () => {
+              this.chipBuilder(builder);
+            }
+            let addIndex = this.addBuilderByIndex(insertOffset);
+            console.info(TAG, "add addChipBuilder index = " + addIndex);
+            this.builderArray.splice(addIndex, 0, builder);
+            this.controller.addBuilderSpan(this.customBuilder, { offset: insertOffset });
+            this.builderId++;
+            console.info(TAG, "add chipBuilder success");
+          })
+      }
+      .margin({ top: 5 })
 
-      Row() {
+      Row({ space:5 }) {
         Button("getSpans").onClick(() => {
           console.info(TAG, "getSpans = " + JSON.stringify(this.controller.getSpans()));
           this.content = "";
@@ -4569,9 +4843,9 @@ struct Index {
             } else {
               let imageResult = (item as RichEditorImageSpanResult);
               console.info(TAG, "image span " + imageResult.valueResourceStr + ", index: " +
-              imageResult.spanPosition.spanIndex + ", range: " +
-              imageResult.offsetInSpan[0] + ", " + imageResult.offsetInSpan[1] + ", size: " +
-              imageResult.imageStyle.size[0] + ", " + imageResult.imageStyle.size[1]);
+                imageResult.spanPosition.spanIndex + ", range: " +
+                imageResult.offsetInSpan[0] + ", " + imageResult.offsetInSpan[1] + ", size: " +
+                imageResult.imageStyle.size[0] + ", " + imageResult.imageStyle.size[1]);
             }
           })
         })
@@ -4584,28 +4858,25 @@ struct Index {
             }
             let allSpans = this.controller.getSpans();
             let needRemoveIndex = 0;
-            for (let i = 0; i < allSpans.length; i++) {
-              if (!this.isBuilderSpanResult(allSpans[i])) {
-                continue;
+            allSpans.forEach((span: RichEditorImageSpanResult | RichEditorTextSpanResult) => {
+              if (!this.isBuilderSpanResult(span)) {
+                return;
               }
-              let builderIndex = (allSpans[i] as RichEditorImageSpanResult).spanPosition.spanRange[0];
+              let builderIndex = (span as RichEditorImageSpanResult).spanPosition.spanRange[0];
               if (builderIndex < this.start || builderIndex >= this.end) {
                 needRemoveIndex++;
-                continue;
+                return;
               }
               this.indicesToRemove.push(needRemoveIndex);
               needRemoveIndex++;
-            }
+            })
             console.info(TAG, "deleteSpans indicesToRemove = " + this.indicesToRemove.toString());
             this.deleteBuilderByIndices();
             console.info(TAG, "deleteSpans builderArray = " + this.builderArray.length);
             this.controller.deleteSpans({ start: this.start, end: this.end });
           })
       }
-      .borderWidth(1)
-      .borderColor(Color.Red)
-      .width("100%")
-      .height("5%")
+      .margin({ top: 5 })
 
       Column() {
         RichEditor(this.option)
@@ -4643,13 +4914,9 @@ struct Index {
   }
 
   private isBuilderAboutToDelete(value: RichEditorDeleteValue): boolean {
-    let flag = false;
-    for (let i = 0; i < value.richEditorDeleteSpans.length; i++) {
-      if (this.isBuilderSpanResult(value.richEditorDeleteSpans[i])) {
-        flag = true;
-        break;
-      }
-    }
+    let flag = value.richEditorDeleteSpans.some((span: RichEditorImageSpanResult | RichEditorTextSpanResult) => {
+      return this.isBuilderSpanResult(span);
+    });
     return flag;
   }
 
@@ -4658,36 +4925,36 @@ struct Index {
       return
     }
     let allSpans = this.controller.getSpans();
-    for (let i = 0; i < value.richEditorDeleteSpans.length; i++) {
+    value.richEditorDeleteSpans.forEach((item: RichEditorImageSpanResult | RichEditorTextSpanResult) => {
       let needRemoveIndex = 0;
-      let item = value.richEditorDeleteSpans[i];
       if (!this.isBuilderSpanResult(item)) {
-        continue;
+        return;
       }
       let aboutToDeleteBuilderIndex = (item as RichEditorImageSpanResult).spanPosition.spanIndex
-      for (let j = 0; j < allSpans.length; j++) {
-        if (!this.isBuilderSpanResult(allSpans[j])) {
-          continue;
+      allSpans.some((span: RichEditorImageSpanResult | RichEditorTextSpanResult) => {
+        if (!this.isBuilderSpanResult(span)) {
+          return false;
         }
-        let builderIndex = (allSpans[j] as RichEditorImageSpanResult).spanPosition.spanIndex
+        let builderIndex = (span as RichEditorImageSpanResult).spanPosition.spanIndex
         if (builderIndex == aboutToDeleteBuilderIndex) {
           this.indicesToRemove.push(needRemoveIndex);
-          break;
+          return true;
         }
         needRemoveIndex++;
-      }
-    }
+        return false;
+      })
+    })
   }
 
   private deleteBuilderByIndices(): void {
     let indicesSet: Set<number> = new Set(this.indicesToRemove);
     let newLength = 0;
-    for (let i = 0; i < this.builderArray.length; i++) {
+    this.builderArray.forEach((item: BuilderObject, i: number) => {
       if (!indicesSet.has(i)) {
-        this.builderArray[newLength] = this.builderArray[i];
+        this.builderArray[newLength] = item;
         newLength++;
       }
-    }
+    })
     this.builderArray.length = newLength;
     this.indicesToRemove.length = 0;
   }
@@ -4698,17 +4965,17 @@ struct Index {
     }
     let allSpans = this.controller.getSpans();
     let addIndex = 0;
-    for (let i = 0; i < allSpans.length; i++) {
-      if (!this.isBuilderSpanResult(allSpans[i])) {
-        continue;
+    allSpans.some((span: RichEditorImageSpanResult | RichEditorTextSpanResult) => {
+      if (!this.isBuilderSpanResult(span)) {
+        return false;
       }
-      let builderIndex = (allSpans[i] as RichEditorImageSpanResult).spanPosition.spanRange[0];
+      let builderIndex = (span as RichEditorImageSpanResult).spanPosition.spanRange[0];
       if (builderIndex < insertOffset) {
         addIndex++;
-        continue;
+        return false;
       }
-      break;
-    }
+      return true;
+    });
     return addIndex;
   }
 }
@@ -4736,28 +5003,28 @@ struct TextExample7 {
       Column() {
         RichEditor(this.options)
           .onReady(() => {
-            this.controller.addTextSpan('Phone number:' + this.phoneNumber + '\n',
+            this.controller.addTextSpan('Phone number: ' + this.phoneNumber + '\n',
               {
                 style:
                 {
                   fontSize: 30
                 }
               });
-            this.controller.addTextSpan('URL:' + this.url + '\n',
+            this.controller.addTextSpan('URL: ' + this.url + '\n',
               {
                 style:
                 {
                   fontSize: 30
                 }
               });
-            this.controller.addTextSpan('Email:' + this.email + '\n',
+            this.controller.addTextSpan('Email: ' + this.email + '\n',
               {
                 style:
                 {
                   fontSize: 30
                 }
               });
-            this.controller.addTextSpan('Address:' + this.address,
+            this.controller.addTextSpan('Address: ' + this.address,
               {
                 style:
                 {
@@ -4792,14 +5059,14 @@ struct RichEditorDemo {
   build() {
     Column() {
       Row() {
-        Button("Change to Red").onClick(() => {
+        Button("Change to red").onClick(() => {
           this.color = Color.Red;
         })
       }.margin({ top: 50 })
 
       RichEditor({ controller: this.controller })
         .onReady(() => {
-          this.controller.addTextSpan('Set the caret and selected background colors through the caretColor and selectedBackgroundColor attributes.');
+          this.controller.addTextSpan('Set the caret and selected background colors through the caretColor and selectedBackgroundColor attributes');
         })
         .width("100%")
         .border({ width: 1, radius: 5 })
@@ -5336,7 +5603,7 @@ struct LineBreakStrategyExample {
         })
         Divider()
         Row() {
-          Button("Get LineBreakStrategy Value").onClick(() => {
+          Button("Obtain linebreak attribute value").onClick(() => {
             this.spanParagraphs = this.controller.getParagraphs({ start: -1, end: -1 });
             console.info("RichEditor getParagraphs:" + JSON.stringify(this.spanParagraphs));
             this.spanParagraphs.forEach(item => {
@@ -5475,7 +5742,7 @@ struct Index {
               // Obtain the styled string displayed in the component.
               this.richEditorStyledString = this.controller.getStyledString();
               this.richEditorStyledString.appendStyledString(imageStyledString);
-              // Apply the styled string after the image is inserted to the component.
+              // Apply the styled string after the image is inserted to the component
               this.controller.setStyledString(this.richEditorStyledString);
               this.controller.setCaretOffset(this.richEditorStyledString.length);
           })
@@ -5720,7 +5987,7 @@ struct RichEditorExample {
 ![RichEditorEditMenuOptions](figures/richEditorEditMenuOptions.gif)
 
 ### Example 24: Setting Common Component Attributes
-This example shows how to set common attributes for the component. This includes the following:<br>- Set the scrollbar display mode using [barState](#barstate13) (available since API version 18).<br> - Configure whether the soft keyboard is automatically displayed when the component gains focus via non‑click triggers, using [enableKeyboardOnFocus](#enablekeyboardonfocus12).<br> - Enable or disable haptic feedback for the component using [enableHapticFeedback](#enablehapticfeedback13).<br> - Obtain preview text information using [getPreviewText](#getpreviewtext12).<br> - Specify whether to prevent the back button press from being propagated to other components or apps, using [stopBackPress](#stopbackpress18).<br>
+This example shows how to set common attributes for the component. This includes the following: 1. Set the scrollbar display mode using [barState](#barstate13) (available since API version 18). 2. Configure whether the soft keyboard is automatically displayed when the component gains focus via non‑click triggers, using [enableKeyboardOnFocus](#enablekeyboardonfocus12). 3. Enable or disable haptic feedback for the component using [enableHapticFeedback](#enablehapticfeedback13). 4. Obtain preview text information using [getPreviewText](#getpreviewtext12). 5. Specify whether to prevent the back button press from being propagated to other components or applications, using [stopBackPress](#stopbackpress18).<br>
 This example shows how to set the scrollbar color of the **RichEditor** component using the [scrollBarColor](#scrollbarcolor21) attribute, available since API version 21.
 
 ```ts
@@ -5746,7 +6013,7 @@ struct RichEditorExample {
     Column({space: 3}) {
       RichEditor(this.options)
         .onReady(() => {
-          this.controller.addTextSpan('This text is for demonstration purposes. This text is for demonstration purposes. This text is for demonstration purposes. ', {
+          this.controller.addTextSpan('This text is for demonstration purposes. This text is for demonstration purposes. This text is for demonstration purposes.', {
             style: {
               fontColor: Color.Black,
               fontSize: 20
@@ -5801,7 +6068,7 @@ struct RichEditorExample {
         .height(30)
         .fontSize(13)
         .onClick(() => {
-          this.secondaryController.addTextSpan("\nObtain the preview text: " + JSON.stringify(this.controller.getPreviewText()));
+          this.secondaryController.addTextSpan("\nObtain preview text: " + JSON.stringify(this.controller.getPreviewText()));
         })
     }
   }
@@ -5898,7 +6165,7 @@ struct RichEditorExample {
 
   build() {
     Column() {
-      Text("Current maxLength value: 7")
+      Text("Current maxLength value: 7 ")
         .margin(10)
         .fontSize(25)
       Row() {
@@ -5961,7 +6228,7 @@ struct RichEditorExample {
 ![StyledString](figures/maxLengthmaxLines.gif)
 
 ### Example 27: Setting the URL Style for Text
-This example demonstrates how to implement text hyperlink using [UrlStyle](#richeditorurlstyle19), which is supported by the **addTextSpan** and **updateSpanStyle** APIs. When users tap the formatted text, the app navigates to the specified URL. This feature is available since API version 19.
+This example demonstrates how to implement text hyperlink using [UrlStyle](#richeditorurlstyle19), which is supported by the **addTextSpan** and **updateSpanStyle** APIs. When users tap the formatted text, the application navigates to the specified URL. This feature is available since API version 19.
 
 ```ts
 // xxx.ets
@@ -6249,7 +6516,7 @@ struct Index {
       RichEditor({ controller: this.controller })
         .onReady(() => {
           // Add preset text.
-          this.controller.addTextSpan('Preset text. ', {
+          this.controller.addTextSpan('Preset text.', {
             style: {
               fontSize: 25,
               decoration: {
@@ -6376,7 +6643,7 @@ struct AutoSpacing {
     Column() {
       Column() {
         Row({ space: 2 }) {
-          Button("Insert Chinese & Western Text").onClick(() ==> {
+          Button("Insert Chinese & Western Text").onClick(() => {
             this.controller.addTextSpan("Add a text span",
               {
                 style:
@@ -6466,35 +6733,109 @@ struct AutoSpacing {
 ```
 ![AutoSpacing](figures/richEditorAutoSpacing.gif)
 
-### Example 32: Setting an AI Menu for Text Selection
-This example demonstrates how to configure the AI menu for text selection using the [enableSelectedDataDetector](#enableselecteddatadetector22) API, available since API version 22.
+### Example 32: Obtaining the Image Text Tag
+
+This example shows how to insert an emoji image with the [imageTag](#richeditorimagespanoptions) image text tag through [addImageSpan](#addimagespan), and use [getSelection](#getselection11) to obtain the selected image span and read its image text tag.
+
+Since API version 26.1.0, the **imageTag** attribute is added to [RichEditorImageSpanOptions](#richeditorimagespanoptions) and [RichEditorImageSpanResult](#richeditorimagespanresult).
 
 ```ts
+// xxx.ets
 @Entry
 @Component
-struct SelectedDataDetectorDemo {
+struct RichEditorImageTagDemo {
   controller: RichEditorController = new RichEditorController();
+  options: RichEditorOptions = { controller: this.controller };
   textSpanOptions: RichEditorTextSpanOptions = { style: { fontSize: 20 } };
-  exampleText: string ='Example website: www.example.com';
+  exampleText: string = 'RichEditor component';
+  @State tagResult: string = 'Select an image and tap the button to obtain the text tag';
 
   build() {
     Column() {
-      Row() {
-        RichEditor({ controller: this.controller })
-          .onReady(() => {
-            this.controller.addTextSpan(this.exampleText, this.textSpanOptions);
+      Text(this.tagResult)
+        .fontSize(18)
+        .fontWeight(FontWeight.Bold)
+        .margin({ bottom: 10 })
+
+      RichEditor(this.options)
+        .onReady(() => {
+          this.controller.addTextSpan(this.exampleText, this.textSpanOptions);
+        })
+        .width('80%')
+        .height('15%')
+        .margin(10)
+        .borderWidth(1)
+        .borderColor(Color.Blue)
+
+      Row({ space: 8 }) {
+        Button('Smiling face')
+          .onClick(() => {
+            // $r('app.media.startIcon') is a unified placeholder resource. Replace it with the emoji image resource you use.
+            this.controller.addImageSpan($r('app.media.startIcon'), {
+              imageTag: '[Smile]',
+              imageStyle: {
+                size: ['30vp', '30vp'],
+                layoutStyle: { margin: 5 }
+              }
+            });
           })
-          .copyOptions(CopyOptions.LocalDevice)
-          .enableSelectedDataDetector(true)
-          .border({ width: 1, color: Color.Black })
-          .height(300)
-          .margin(10)
+        Button('Crying face')
+          .onClick(() => {
+            this.controller.addImageSpan($r('app.media.startIcon'), {
+              imageTag: '[Cry]',
+              imageStyle: {
+                size: ['30vp', '30vp'],
+                layoutStyle: { margin: 5 }
+              }
+            });
+          })
+        Button('Facepalm')
+          .onClick(() => {
+            this.controller.addImageSpan($r('app.media.startIcon'), {
+              imageTag: '[Facepalm]',
+              imageStyle: {
+                size: ['30vp', '30vp'],
+                layoutStyle: { margin: 5 }
+              }
+            });
+          })
       }
+      .margin(10)
+
+      Row({ space: 8 }) {
+        Button('Select Image')
+          .onClick(() => {
+            this.controller.setSelection(12, 15, { menuPolicy: MenuPolicy.HIDE });
+          })
+        Button('Obtain Text Tag of Selected Image')
+          .onClick(() => {
+            let selection = this.controller.getSelection();
+            if (selection === undefined || selection.spans.length === 0) {
+              this.tagResult = 'Nothing selected';
+              return;
+            }
+            let tags: string = '';
+            selection.spans.forEach(item => {
+              if (typeof (item as RichEditorImageSpanResult)['imageStyle'] !== 'undefined') {
+                let imageSpan = item as RichEditorImageSpanResult;
+                if (imageSpan.imageTag !== undefined) {
+                  tags += imageSpan.imageTag;
+                }
+              }
+            });
+            this.tagResult = tags === '' ? 'The selected content contains no image tag' : tags;
+          })
+      }
+      .margin(10)
     }
+    .justifyContent(FlexAlign.Center)
+    .width('100%')
+    .height('70%')
   }
 }
 ```
-<!--RP2--><!--RP2End-->
+
+![RichEditorImageTagDemo](figures/richeditor-imagetag.gif)
 
 ### Example 33: Listening for the Input Method Binding Event
 This example demonstrates how to use the [onWillAttachIME](#onwillattachime22) event to listen for the input method binding event, available since API version 22.
@@ -6590,7 +6931,7 @@ struct RichEditorExample {
         .width("100%")
         .onReady(() => {
           // Set the initial text for testing.
-          this.controller.addTextSpan ('Click DELETE to test the deletion function', {
+          this.controller.addTextSpan('Click DELETE to test the deletion function', {
             style: {
               fontColor: Color.Black,
               fontSize: 16
@@ -6692,7 +7033,7 @@ struct RichEditorExample {
 
 ### Example 36: Setting Leading Punctuation Compression and Trailing Punctuation Hanging
 
-This example shows how to use [compressLeadingPunctuation](#compressleadingpunctuation23) to set the leading punctuation compression, and use [punctuationOverflow](#punctuationoverflow) to set the trailing punctuation hanging.
+This example shows how to use [compressLeadingPunctuation](#compressleadingpunctuation23) to set the punctuation compression at the beginning of a line, and use [punctuationOverflow](#punctuationoverflow) to set the punctuation hanging at the end of a line.
 
 After the text is automatically wrapped, the punctuation hanging takes effect only when the remaining content (including punctuation) can be placed in the previous line.
 
@@ -6708,7 +7049,7 @@ struct PunctuationDemo {
   textSpanOptions: RichEditorTextSpanOptions = { style: { fontSize: '20fp' } };
   @State compressLeadingPunctuation: boolean = false;
   @State punctuationOverflow: boolean = false;
-  @State text: string = '「0123456789！\n『0123456789：\n（0123456789；\n《0123456789）\n〈0123456789】\n【0123456789、\n〖0123456789。\n〔0123456789﹑\n［0123456789〞\n｛0123456789';
+  @State text: string = '"0123456789!\n"0123456789:\n(0123456789;\n<0123456789)\n<0123456789]\n[0123456789,\n[0123456789.\n[0123456789,\n[0123456789"\n{0123456789';
 
   build() {
     Column() {
@@ -6907,7 +7248,7 @@ The **orphanCharOptimization** API is supported since API version 26.0.0.
 struct RichEditorDemo {
   controller1: RichEditorController = new RichEditorController();
   controller2: RichEditorController = new RichEditorController();
-  @State text: string = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa文本';
+  @State text: string = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaatext';
   textSpanOptions: RichEditorTextSpanOptions = { style: { fontSize: 20 } };
 
   build() {
@@ -7195,9 +7536,9 @@ struct RichEditorResizablePage {
 
 ![richEditorResizable](figures/richeditor-resizable.png)
 
-### Example 45: Adding the BuilderSpan with an Identity
+### Example 45: Adding a Builder Span with an Identity
 
-This example demonstrates how to add the **BuilderSpan** with an identity through [addRichEditorBuilderSpan](#addricheditorbuilderspan), obtain the **BuilderSpan** information through [getRichEditorBuilderSpans](#getricheditorbuilderspans), and print the returned result in the log.
+This example demonstrates how to add a builder span with an identity through [addRichEditorBuilderSpan](#addricheditorbuilderspan), obtain the builder span information through [getRichEditorBuilderSpans](#getricheditorbuilderspans), and record the returned result in the log.
 
 Since API version 26.1.0, the **addRichEditorBuilderSpan** and **getRichEditorBuilderSpans** APIs are added.
 
@@ -7294,10 +7635,10 @@ struct RichEditorBuilderSpanPage {
           let spans = this.controller.getRichEditorBuilderSpans();
           if (spans) {
             this.addLog('getRichEditorBuilderSpans() count: ' + spans.length);
-            for (let i = 0; i < spans.length; i++) {
-              this.addLog('  span[' + i + ']: id=' + (spans[i].id ?? 'undefined') + ', offset=' +
-                (spans[i].offset ?? 'undefined'), true);
-            }
+            spans.forEach((span: BuilderSpanInfo, i: number) => {
+              this.addLog('  span[' + i + ']: id=' + (span.id ?? 'undefined') + ', offset=' +
+                (span.offset ?? 'undefined'), true);
+            })
           } else {
             this.addLog('getRichEditorBuilderSpans() => undefined');
           }

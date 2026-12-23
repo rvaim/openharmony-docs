@@ -6,16 +6,16 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=65945a7a0f4fc96eaefe48f50def3bda3f01bc0a translatedAt=2026-10-30T04:03:19.167Z pushedAt=2026-10-30T07:32:11.759Z nl=1 -->
+<!-- md-trans-meta sourceCommit=1b26fc278277d9a0db68f0365d97dc975cda55e1 translatedAt=2026-12-10T03:08:55.426Z pushedAt=2026-12-10T03:38:04.749Z nl=1 -->
 
-HarmonyOS supports the conversion between the DER and R|S formats.
+Starting from API version 20, SM2 signature data format conversion is supported, that is, mutual conversion between the DER format and the (r, s) format. SM2 signature data is usually represented in the (r, s) form, where both r and s are large integers; the DER format is signature data encoded using ASN.1 DER.
 
-You can specify SM2 signature data and convert it to DER-format signature data. Conversely, you can also extract the specific SM2 signature data from DER-format signature data.
+You can convert SM2 signature data in the (r, s) format to signature data in the DER format, and conversely, parse the (r, s) format signature data from DER-format signature data.
 
 **Specifying Signature Parameters and Converting to DER Format**
 1. Create an [EccSignatureSpec](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#eccsignaturespec20) object to specify SM2 signature parameters.
 
-2. Call [genEccSignature](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#geneccsignature20) and pass in the EccSignatureSpec object to convert it to SM2 signature data in DER format.
+2. Call [genEccSignature()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#geneccsignature20) and pass in the EccSignatureSpec object to convert it to SM2 signature data in DER format.
 
 <!-- @[sm2_sign_data_rs_to_der](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/SignatureVerification/SigningSignatureVerificationArkTs/entry/src/main/ets/pages/sm2_data_format_convertion/sm2_sign_data_rs_to_der.ets) -->
 
@@ -36,14 +36,15 @@ function testSm2SignDataRsToDer() {
   } catch (err) {
     let e: BusinessError = err as BusinessError;
     console.error(`ecc failed: errCode: ${e.code}, message: ${e.message}`);
+    // ...
   }
 }
 ```
 
-**Converting DER Ciphertext to the R and S Parameters**
+**Converting DER-Format Signature Data to the R and S Parameters**
 1. Specify the SM2 signature parameters in DER format.
 
-2. Call [genEccSignatureSpec](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#geneccsignaturespec20) and pass in the DER-format data to convert it to SM2 signature data in (r, s) format.
+2. Call [genEccSignatureSpec()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#geneccsignaturespec20) and pass in the DER-format data to convert it to SM2 signature data in (r, s) format.
 
 <!-- @[sm2_sign_data_der_to_rs](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/SignatureVerification/SigningSignatureVerificationArkTs/entry/src/main/ets/pages/sm2_data_format_convertion/sm2_sign_data_der_to_rs.ets) -->
 
@@ -62,6 +63,7 @@ function testSm2SignDataDerToRs() {
   } catch (err) {
     let e: BusinessError = err as BusinessError;
     console.error(`ecc failed: errCode: ${e.code}, message: ${e.message}`);
+    // ...
   }
 }
 ```

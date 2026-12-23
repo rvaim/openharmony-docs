@@ -1,10 +1,19 @@
+---
+kits: ["ArkTS Kit / Ark Programming Language"]
+description: "Introduces the binary data processing capabilities of the Buffer and FastBuffer modules: abstracting memory regions into readable and writable byte sequence objects, supporting the creation of custom-sized memory blocks, and applicable to scenarios such as large data transfer, image and audio processing, and binary data parsing."
+keywords: [Buffer, FastBuffer, binary data processing, byte sequence, large data transfer, image and audio processing, memory block operations]
+doctype: guide
+status: active
+---
+
 # Buffer and FastBuffer
 <!--Kit: ArkTS-->
 <!--Subsystem: CommonLibrary-->
-<!--Owner: @xliu-huanwei; @shilei123; @huanghello-->
-<!--Designer: @yuanyao14-->
+<!--Owner: @wang_zhaoyong-->
+<!--Designer: @Malzahar-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
-<!--Adviser: @ge-yafang-->
+<!--Adviser: @k1ngqaquuu-->
+<!-- md-trans-meta sourceCommit=955b34c7649c9325c4766e534488bf8ac5d5cd4b translatedAt=2026-12-09T08:43:15.473Z pushedAt=2026-12-10T11:41:04.731Z nl=1 -->
 
 ## When to Use
 
@@ -42,7 +51,7 @@ The core functionalities of the FastBuffer module are as follows:
 
 1. **Memory allocation**: You can initialize a FastBuffer based on the uint32 size specified. The memory capacity is fixed after the FastBuffer is created.
 
-2. **Data read/write and copying**: You can access bytes within a buffer by index, read and write data byte-by-byte, and copy parts of a buffer to another buffer or array.
+2. **Read, write, and copy data**: You can access bytes in a FastBuffer by index, read and write data in byte blocks, and copy part of a FastBuffer to another FastBuffer or array.
 
 3. **Conversion operations**: You can convert between FastBuffer and basic types (such as Uint8Array and string) to meet different data processing requirements.
 

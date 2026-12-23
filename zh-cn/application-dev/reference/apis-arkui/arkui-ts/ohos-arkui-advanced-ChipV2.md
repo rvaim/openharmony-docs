@@ -6,7 +6,7 @@
 <!--Tester: @weixin_45530366-->
 <!--Adviser: @Brilliantry_Rui-->
 
-ChipV2是提供丰富样式和交互能力的操作块组件，支持前缀图标、后缀图标、激活状态、关闭按钮等特性，支持Symbol和Image两种图标类型，并提供完善的无障碍访问能力。该组件适用于搜索历史记录、邮件发送列表、标签选择、过滤器、联系人展示等场景。
+ChipV2是提供丰富样式和交互能力的操作块组件，支持前缀图标、后缀图标、激活状态、关闭图标等特性，支持Symbol和Image两种图标类型，并提供完善的无障碍访问能力。该组件适用于搜索历史记录、邮件发送列表、标签选择、过滤器、联系人展示等场景。
 
 该组件基于[状态管理（V2）](../../../ui/state-management/arkts-state-management-overview.md#状态管理v2)实现，相较于[状态管理（V1）](../../../ui/state-management/arkts-state-management-overview.md#状态管理v1)，状态管理（V2）增强了对数据对象的深度观察与管理能力，不再局限于组件层级。借助状态管理（V2），开发者可以更灵活地控制组件的数据和状态，实现更高效的用户界面刷新。
 
@@ -95,10 +95,10 @@ ChipV2Options定义ChipV2的样式及具体样式参数。
 | 名称            | 类型                                                         | 只读 | 可选 | 说明                                                         |
 | --------------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | label            | [ChipV2Label](#chipv2label) | 否   | 否  | ChipV2文本属性。<br>**装饰器类型：** @Trace |
-| prefixIcon      | [ChipV2Icon](#chipv2icon)                      | 否  | 是  | ChipV2前缀图标。<br>默认值：不显示前缀图标。<br>值为undefined时，按默认值处理。<br>图标为Symbol类型时，fontColor默认值为：normalFontColor：`[$r('sys.color.chip_usually_icon_color')]`、activatedFontColor：`[$r('sys.color.chip_active_icon_color')]`。fontSize默认值为16。<br>图标为Image类型时，fillColor默认值为：`$r('sys.color.chip_usually_icon_color')`，activatedFillColor默认值为：`$r('sys.color.chip_active_icon_color')`，fillColor和activatedFillColor对颜色的解析与Image组件保持一致。仅在图片格式为SVG时，fillColor与activatedFillColor属性才生效；非SVG图片不应用默认值。<br>**装饰器类型：** @Trace |
-| suffixIcon      | [ChipV2Icon](#chipv2icon)                      | 否  | 是  | ChipV2后缀图标。<br>默认值：不显示后缀图标。<br>值为undefined时，按默认值处理。<br>说明：当suffixIcon有传入参数时，allowClose属性不生效。<br>图标为Symbol类型时，fontColor默认值为：normalFontColor：`[$r('sys.color.chip_usually_icon_color')]`、activatedFontColor：`[$r('sys.color.chip_active_icon_color')]`。fontSize默认值为16。<br>图标为Image类型时，fillColor默认值为：`$r('sys.color.chip_usually_icon_color')`，activatedFillColor默认值为：`$r('sys.color.chip_active_icon_color')`。fillColor和activatedFillColor对颜色的解析与Image组件保持一致，仅在图片格式为SVG时，fillColor与activatedFillColor属性才生效。<br>**装饰器类型：** @Trace |
+| prefixIcon      | [ChipV2Icon](#chipv2icon)                      | 否  | 是  | ChipV2前缀图标。<br>默认值：不显示前缀图标。<br>值为undefined时，按默认值处理。<br>图标为Symbol类型时，非激活态下图标颜色默认值为`[$r('sys.color.chip_usually_icon_color')]`，激活态下图标颜色默认值为`[$r('sys.color.chip_active_icon_color')]`。fontSize默认值为16。<br>图标为Image类型时，fillColor默认值为：`$r('sys.color.chip_usually_icon_color')`，activatedFillColor默认值为：`$r('sys.color.chip_active_icon_color')`，fillColor和activatedFillColor对颜色的解析与Image组件保持一致。仅在图片格式为SVG时，fillColor与activatedFillColor属性才生效；非SVG图片不应用默认值。<br>**装饰器类型：** @Trace |
+| suffixIcon      | [ChipV2Icon](#chipv2icon)                      | 否  | 是  | ChipV2后缀图标。<br>默认值：不显示后缀图标。<br>值为undefined时，按默认值处理。<br>说明：当suffixIcon有传入参数时，allowClose属性不生效。<br>图标为Symbol类型时，非激活态下图标颜色默认值为`[$r('sys.color.chip_usually_icon_color')]`，激活态下图标颜色默认值为`[$r('sys.color.chip_active_icon_color')]`。fontSize默认值为16。<br>图标为Image类型时，fillColor默认值为：`$r('sys.color.chip_usually_icon_color')`，activatedFillColor默认值为：`$r('sys.color.chip_active_icon_color')`。fillColor和activatedFillColor对颜色的解析与Image组件保持一致，仅在图片格式为SVG时，fillColor与activatedFillColor属性才生效。<br>**装饰器类型：** @Trace |
 | allowClose      | boolean                                                      | 否  | 是  | 关闭图标是否显示。<br>当`suffixIcon`有传入参数时，`allowClose`不生效；`suffixIcon`没有传入参数时，`allowClose`决定是否显示关闭图标。<br>默认值：true<br>true：关闭图标显示；false：关闭图标不显示。<br>值为undefined时，按默认值处理。<br>**装饰器类型：** @Trace |
-| closeIcon | [ChipV2CloseIcon](#chipv2closeicon) | 否 | 是 | 关闭图标的配置，包括无障碍属性配置。当需要自定义关闭图标的大小或无障碍属性时设置此属性。<br>默认值：<br>- 尺寸默认值：size为ChipV2Size.SMALL时，默认值为`$r('sys.float.chip_small_font_size')`；其他情况默认值为`$r('sys.float.chip_normal_font_size')`。<br>- 无障碍默认值：无无障碍描述。<br>fontSize不支持百分比设置，异常值按默认值处理。<br>值为undefined时，按默认值处理。<br>**装饰器类型：** @Trace |
+| closeIcon | [ChipV2CloseIcon](#chipv2closeicon) | 否 | 是 | 关闭图标的配置，包括无障碍属性配置。当需要自定义关闭图标的大小或无障碍属性时设置此属性。<br>默认值：<br>- 尺寸默认值：size为ChipV2Size.SMALL时，默认值为`$r('sys.float.chip_small_font_size')`；其他情况默认值为`$r('sys.float.chip_normal_font_size')`。<br>- 无障碍默认值：无无障碍描述。<br>fontSize不支持百分比设置，传入百分比时按默认值处理。<br>值为undefined时，按默认值处理。<br>**装饰器类型：** @Trace |
 | enabled         | boolean                                                      | 否  | 是  | ChipV2是否可用。<br>默认值：true<br>true：ChipV2可用；false：ChipV2不可用。<br>值为undefined时，按默认值处理。<br>**装饰器类型：** @Trace |
 | activated    | boolean                                        | 否  | 是  | ChipV2是否为激活态。<br>默认值：false<br>true：ChipV2为激活态；false：ChipV2为非激活态。<br>值为undefined时，按默认值处理。<br>**装饰器类型：** @Trace |
 | backgroundColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)                   | 否  | 是  | ChipV2背景颜色。<br>默认值：$r('sys.color.chip_background_color')<br>值为undefined时，按默认值处理。<br>值为非法值时，背景颜色透明。<br>**装饰器类型：** @Trace |
@@ -113,8 +113,8 @@ ChipV2Options定义ChipV2的样式及具体样式参数。
 | minFontScale | number \| [Resource](ts-types.md#resource) | 否 | 是 | ChipV2组件文本与图标的最小字体缩放倍数。<br>取值范围：[0, 1]<br>设置的值小于0时，按值为0处理。设置的值大于1时，按值为1处理。异常值默认不生效。<br>默认值：1。<br>值为undefined时，按默认值处理。<br>**装饰器类型：** @Trace |
 | padding | [LocalizedPadding](ts-types.md#localizedpadding12) | 否 | 是 | ChipV2组件的内边距。<br>默认值：<br>- size为ChipV2Size.SMALL并且activated为true时，默认值：`{  start: LengthMetrics.resource('sys.float.chip_activated_small_text_padding'),   end: LengthMetrics.resource('sys.float.chip_activated_small_text_padding'),  top: LengthMetrics.vp(4),  bottom: LengthMetrics.vp(4)}`。 <br>- size为ChipV2Size.SMALL并且activated为false时，默认值：`{  start: LengthMetrics.resource('sys.float.chip_small_text_padding'),  end: LengthMetrics.resource('sys.float.chip_small_text_padding'),  top: LengthMetrics.vp(4),  bottom: LengthMetrics.vp(4)}`。 <br>- size不为ChipV2Size.SMALL并且activated为true时，默认值：`{  start: LengthMetrics.resource('sys.float.chip_activated_normal_text_padding'),  end: LengthMetrics.resource('sys.float.chip_activated_normal_text_padding'),  top: LengthMetrics.vp(4),  bottom: LengthMetrics.vp(4)}`。 <br>- size不为ChipV2Size.SMALL并且activated为false时，默认值：`{  start: LengthMetrics.resource('sys.float.chip_normal_text_padding'),  end: LengthMetrics.resource('sys.float.chip_normal_text_padding'),  top: LengthMetrics.vp(4),  bottom: LengthMetrics.vp(4)}`。<br>值为undefined时，按默认值处理。<br>**装饰器类型：** @Trace |
 | fontSize | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 是 | 统一设置ChipV2组件的文本与图标的字体大小，不支持百分比。传入百分比时按默认值处理。<br>该fontSize的优先级低于prefixIcon、label、suffixIcon和closeIcon中的fontSize属性。<br>默认值：<br>- size为ChipV2Size.SMALL时，文本默认值：`$r('sys.float.chip_small_font_size')`；图标默认值：`$r('sys.float.chip_small_icon_size')`。<br>- 其他情况下，文本默认值：`$r('sys.float.chip_normal_font_size')`；图标默认值：`$r('sys.float.chip_normal_icon_size')`<br>单位：fp<br>值为undefined时，按默认值处理。<br>**装饰器类型：** @Trace |
-| backgroundSystemMaterial | uiMaterial.[Material](../arkts-apis-uimaterial.md#material) | 否 | 是 | 设置组件系统材质样式。需要将组件放置在Navigation或NavDestination的标题栏，或横向Tabs的底部TabBar中，沉浸光感效果才会生效。不同材质具有不同的效果，能够影响组件的背景色[backgroundColor](ts-universal-attributes-background.md#backgroundcolor)、边框颜色[borderColor](ts-universal-attributes-border.md#bordercolor)、边框宽度[borderWidth](ts-universal-attributes-border.md#borderwidth)、阴影[shadow](ts-universal-attributes-image-effect.md#shadow)效果、材质层滤镜效果[materialFilter](ts-universal-attributes-filter-effect.md#materialfilter23)。<br>默认值：undefined，不应用材质样式。<br>**装饰器类型：** @Trace |
-| activatedBackgroundSystemMaterial | uiMaterial.[Material](../arkts-apis-uimaterial.md#material) | 否 | 是 | 设置组件激活状态下的系统材质样式。需要将组件放置在Navigation或NavDestination的标题栏，或横向Tabs的底部TabBar中，沉浸光感效果才会生效。不同材质具有不同的效果，能够影响组件的背景色[backgroundColor](ts-universal-attributes-background.md#backgroundcolor)、边框颜色[borderColor](ts-universal-attributes-border.md#bordercolor)、边框宽度[borderWidth](ts-universal-attributes-border.md#borderwidth)、阴影[shadow](ts-universal-attributes-image-effect.md#shadow)效果、材质层滤镜效果[materialFilter](ts-universal-attributes-filter-effect.md#materialfilter23)。<br>默认值：undefined，不应用材质样式。<br>**装饰器类型：** @Trace |
+| backgroundSystemMaterial | uiMaterial.[Material](../arkts-apis-uimaterial.md#material) | 否 | 是 | 设置组件系统材质样式。需要将组件放置在Navigation或NavDestination的标题栏，或横向Tabs的底部TabBar中，沉浸光感效果才会生效。不同材质具有不同的效果，能够影响组件的背景色[backgroundColor()](ts-universal-attributes-background.md#backgroundcolor)、边框颜色[borderColor()](ts-universal-attributes-border.md#bordercolor)、边框宽度[borderWidth()](ts-universal-attributes-border.md#borderwidth)、阴影[shadow()](ts-universal-attributes-image-effect.md#shadow)效果、材质层滤镜效果[materialFilter()](ts-universal-attributes-filter-effect.md#materialfilter23)。<br>默认值：undefined，不应用材质样式。<br>**装饰器类型：** @Trace |
+| activatedBackgroundSystemMaterial | uiMaterial.[Material](../arkts-apis-uimaterial.md#material) | 否 | 是 | 设置组件激活状态下的系统材质样式。需要将组件放置在Navigation或NavDestination的标题栏，或横向Tabs的底部TabBar中，沉浸光感效果才会生效。不同材质具有不同的效果，能够影响组件的背景色[backgroundColor()](ts-universal-attributes-background.md#backgroundcolor)、边框颜色[borderColor()](ts-universal-attributes-border.md#bordercolor)、边框宽度[borderWidth()](ts-universal-attributes-border.md#borderwidth)、阴影[shadow()](ts-universal-attributes-image-effect.md#shadow)效果、材质层滤镜效果[materialFilter()](ts-universal-attributes-filter-effect.md#materialfilter23)。<br>默认值：undefined，不应用材质样式。<br>**装饰器类型：** @Trace |
 | onClose         | [VoidCallback](ts-types.md#voidcallback12)  | 否  | 是  | 默认关闭图标点击事件回调函数。<br>当`allowClose`为true且`suffixIcon`没有传入参数时，点击关闭图标执行此回调函数。<br>默认值：不执行该回调函数。 <br>值为undefined时，按默认值处理。 |
 | onClicked     | [Callback](ts-types.md#callback12)\<void> | 否  | 是  | ChipV2点击事件回调函数。<br>当`enabled`为true时，点击ChipV2触发点击事件；当`enabled`为false时，不触发点击事件。<br>默认值：不执行该回调函数。 <br>值为undefined时，按默认值处理。 |
 
@@ -175,8 +175,8 @@ IChipV2OptionsConfig定义ChipV2选项的配置接口。
 | minFontScale | number \| [Resource](ts-types.md#resource) | 否 | 是 | ChipV2组件文本与图标的最小字体缩放倍数。<br>取值范围：[0, 1]<br>设置的值小于0时，按值为0处理。设置的值大于1时，按值为1处理。异常值默认不生效。<br>默认值：1。<br>值为undefined时，按默认值处理。 |
 | padding | [LocalizedPadding](ts-types.md#localizedpadding12) | 否 | 是 | ChipV2的内边距。<br>默认值：<br>- size为ChipV2Size.SMALL并且activated为true时，默认值：`{  start: LengthMetrics.resource('sys.float.chip_activated_small_text_padding'),   end: LengthMetrics.resource('sys.float.chip_activated_small_text_padding'),  top: LengthMetrics.vp(4),  bottom: LengthMetrics.vp(4)}`。 <br>- size为ChipV2Size.SMALL并且activated为false时，默认值：`{  start: LengthMetrics.resource('sys.float.chip_small_text_padding'),  end: LengthMetrics.resource('sys.float.chip_small_text_padding'),  top: LengthMetrics.vp(4),  bottom: LengthMetrics.vp(4)}`。 <br>- size不为ChipV2Size.SMALL并且activated为true时，默认值：`{  start: LengthMetrics.resource('sys.float.chip_activated_normal_text_padding'),  end: LengthMetrics.resource('sys.float.chip_activated_normal_text_padding'),  top: LengthMetrics.vp(4),  bottom: LengthMetrics.vp(4)}`。 <br>- size不为ChipV2Size.SMALL并且activated为false时，默认值：`{  start: LengthMetrics.resource('sys.float.chip_normal_text_padding'),  end: LengthMetrics.resource('sys.float.chip_normal_text_padding'),  top: LengthMetrics.vp(4),  bottom: LengthMetrics.vp(4)}`。<br>值为undefined时，按默认值处理。 |
 | fontSize | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 是 | 统一设置ChipV2组件的文本与图标的字体大小，不支持百分比。传入百分比时按默认值处理。<br>该fontSize的优先级低于prefixIcon、label、suffixIcon和closeIcon中的fontSize属性。<br>默认值：<br>- size为ChipV2Size.SMALL时，文本默认值：`$r('sys.float.chip_small_font_size')`；图标默认值：`$r('sys.float.chip_small_icon_size')`。<br>- 其他情况下，文本默认值：`$r('sys.float.chip_normal_font_size')`；图标默认值：`$r('sys.float.chip_normal_icon_size')`<br>单位：fp<br>值为undefined时，按默认值处理。 |
-| backgroundSystemMaterial | uiMaterial.[Material](../arkts-apis-uimaterial.md#material) | 否 | 是 | 设置组件系统材质样式。需要将组件放置在Navigation或NavDestination的标题栏，或横向Tabs的底部TabBar中，沉浸光感效果才会生效。不同材质具有不同的效果，能够影响组件的背景色[backgroundColor](ts-universal-attributes-background.md#backgroundcolor)、边框颜色[borderColor](ts-universal-attributes-border.md#bordercolor)、边框宽度[borderWidth](ts-universal-attributes-border.md#borderwidth)、阴影[shadow](ts-universal-attributes-image-effect.md#shadow)效果、材质层滤镜效果[materialFilter](ts-universal-attributes-filter-effect.md#materialfilter23)。<br>默认值：undefined，不应用材质样式。 |
-| activatedBackgroundSystemMaterial | uiMaterial.[Material](../arkts-apis-uimaterial.md#material) | 否 | 是 | 设置组件激活状态下的系统材质样式。需要将组件放置在Navigation或NavDestination的标题栏，或横向Tabs的底部TabBar中，沉浸光感效果才会生效。不同材质具有不同的效果，能够影响组件的背景色[backgroundColor](ts-universal-attributes-background.md#backgroundcolor)、边框颜色[borderColor](ts-universal-attributes-border.md#bordercolor)、边框宽度[borderWidth](ts-universal-attributes-border.md#borderwidth)、阴影[shadow](ts-universal-attributes-image-effect.md#shadow)效果、材质层滤镜效果[materialFilter](ts-universal-attributes-filter-effect.md#materialfilter23)。<br>默认值：undefined，不应用材质样式。 |
+| backgroundSystemMaterial | uiMaterial.[Material](../arkts-apis-uimaterial.md#material) | 否 | 是 | 设置组件系统材质样式。需要将组件放置在Navigation或NavDestination的标题栏，或横向Tabs的底部TabBar中，沉浸光感效果才会生效。不同材质具有不同的效果，能够影响组件的背景色[backgroundColor()](ts-universal-attributes-background.md#backgroundcolor)、边框颜色[borderColor()](ts-universal-attributes-border.md#bordercolor)、边框宽度[borderWidth()](ts-universal-attributes-border.md#borderwidth)、阴影[shadow()](ts-universal-attributes-image-effect.md#shadow)效果、材质层滤镜效果[materialFilter()](ts-universal-attributes-filter-effect.md#materialfilter23)。<br>默认值：undefined，不应用材质样式。 |
+| activatedBackgroundSystemMaterial | uiMaterial.[Material](../arkts-apis-uimaterial.md#material) | 否 | 是 | 设置组件激活状态下的系统材质样式。需要将组件放置在Navigation或NavDestination的标题栏，或横向Tabs的底部TabBar中，沉浸光感效果才会生效。不同材质具有不同的效果，能够影响组件的背景色[backgroundColor()](ts-universal-attributes-background.md#backgroundcolor)、边框颜色[borderColor()](ts-universal-attributes-border.md#bordercolor)、边框宽度[borderWidth()](ts-universal-attributes-border.md#borderwidth)、阴影[shadow()](ts-universal-attributes-image-effect.md#shadow)效果、材质层滤镜效果[materialFilter()](ts-universal-attributes-filter-effect.md#materialfilter23)。<br>默认值：undefined，不应用材质样式。 |
 | onClose | [VoidCallback](ts-types.md#voidcallback12) | 否 | 是 | 默认关闭图标点击事件回调函数。<br>当allowClose为true且suffixIcon没有传入参数时，点击关闭图标执行此回调函数。<br>默认值：不执行该回调函数。 <br>值为undefined时，按默认值处理。 |
 | onClicked | [Callback](ts-types.md#callback12)\<void> | 否 | 是 | ChipV2点击事件回调函数。<br>当enabled为true时，点击ChipV2触发点击事件；当enabled为false时，不触发点击事件。<br>默认值：不执行该回调函数。 <br>值为undefined时，按默认值处理。 |
 
@@ -368,8 +368,8 @@ ChipV2SymbolIcon定义Symbol图标类。
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| normal | [SymbolGlyphModifier](ts-universal-attributes-attribute-symbolglyphmodifier.md#symbolglyphmodifier) | 否 | 是 | 非激活时图标设定。<br>默认值：undefined，不显示前缀图标或后缀图标。值为undefined时，按默认值处理。<br>不支持使用[SymbolEffect](ts-basic-components-symbolGlyph.md#symboleffect12对象说明)修改动效类型及[effectStrategy](ts-basic-components-symbolGlyph.md#effectstrategy)设置动效。<br>**装饰器类型：** @Trace |
-| activated | [SymbolGlyphModifier](ts-universal-attributes-attribute-symbolglyphmodifier.md#symbolglyphmodifier) | 否 | 是 | 激活时图标设定。<br>默认值：undefined，不显示前缀图标或后缀图标。值为undefined时，按默认值处理。<br>不支持使用[SymbolEffect](ts-basic-components-symbolGlyph.md#symboleffect12对象说明)修改动效类型及[effectStrategy](ts-basic-components-symbolGlyph.md#effectstrategy)设置动效。<br>**装饰器类型：** @Trace |
+| normal | [SymbolGlyphModifier](ts-universal-attributes-attribute-symbolglyphmodifier.md#symbolglyphmodifier) | 否 | 是 | 非激活时图标设定。<br>默认值：undefined，不显示前缀图标或后缀图标。值为undefined时，按默认值处理。<br>不支持使用[SymbolEffect](ts-basic-components-symbolGlyph.md#symboleffect12对象说明)修改动效类型及[effectStrategy()](ts-basic-components-symbolGlyph.md#effectstrategy)设置动效。<br>**装饰器类型：** @Trace |
+| activated | [SymbolGlyphModifier](ts-universal-attributes-attribute-symbolglyphmodifier.md#symbolglyphmodifier) | 否 | 是 | 激活时图标设定。<br>默认值：undefined，不显示前缀图标或后缀图标。值为undefined时，按默认值处理。<br>不支持使用[SymbolEffect](ts-basic-components-symbolGlyph.md#symboleffect12对象说明)修改动效类型及[effectStrategy()](ts-basic-components-symbolGlyph.md#effectstrategy)设置动效。<br>**装饰器类型：** @Trace |
 
 ### constructor
 
@@ -409,8 +409,8 @@ ChipV2SymbolIconConfig定义Symbol图标的属性配置。
 
 | 名称   | 类型       | 只读 | 可选 | 说明               |
 | ------ | ---------- | ---- | ------------------ | ------------------ |
-| normal | [SymbolGlyphModifier](ts-universal-attributes-attribute-symbolglyphmodifier.md#symbolglyphmodifier) | 否  | 是  | 非激活时图标设定。<br>默认值：不显示前缀图标或后缀图标。<br>值为undefined时，按默认值处理。<br>不支持使用[SymbolEffect](ts-basic-components-symbolGlyph.md#symboleffect12对象说明)修改动效类型及[effectStrategy](ts-basic-components-symbolGlyph.md#effectstrategy)设置动效。 |
-| activated | [SymbolGlyphModifier](ts-universal-attributes-attribute-symbolglyphmodifier.md#symbolglyphmodifier) | 否  | 是  | 激活时图标设定。<br>默认值：不显示前缀图标或后缀图标。<br>值为undefined时，按默认值处理。<br>不支持使用[SymbolEffect](ts-basic-components-symbolGlyph.md#symboleffect12对象说明)修改动效类型及[effectStrategy](ts-basic-components-symbolGlyph.md#effectstrategy)设置动效。 |
+| normal | [SymbolGlyphModifier](ts-universal-attributes-attribute-symbolglyphmodifier.md#symbolglyphmodifier) | 否  | 是  | 非激活时图标设定。<br>默认值：不显示前缀图标或后缀图标。<br>值为undefined时，按默认值处理。<br>不支持使用[SymbolEffect](ts-basic-components-symbolGlyph.md#symboleffect12对象说明)修改动效类型及[effectStrategy()](ts-basic-components-symbolGlyph.md#effectstrategy)设置动效。 |
+| activated | [SymbolGlyphModifier](ts-universal-attributes-attribute-symbolglyphmodifier.md#symbolglyphmodifier) | 否  | 是  | 激活时图标设定。<br>默认值：不显示前缀图标或后缀图标。<br>值为undefined时，按默认值处理。<br>不支持使用[SymbolEffect](ts-basic-components-symbolGlyph.md#symboleffect12对象说明)修改动效类型及[effectStrategy()](ts-basic-components-symbolGlyph.md#effectstrategy)设置动效。 |
 
 ## ChipV2PrefixSymbolIcon
 
@@ -581,7 +581,7 @@ ChipV2ImageIcon定义图标图片的基类。
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
 | src | [ResourceStr](ts-types.md#resourcestr) | 否 | 否 | 图标图片或图片地址引用。<br>**装饰器类型：** @Trace |
-| size | [SizeT](../js-apis-arkui-graphics.md#sizett12)\<[LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)> | 否 | 是 | 图标大小，不支持百分比。异常值按默认值处理。<br>默认值：<br>- 当ChipV2Options.size为ChipV2Size.SMALL时，默认值为：{width: $r('sys.float.chip_small_icon_size'), height: $r('sys.float.chip_small_icon_size')}。<br>- 当ChipV2Options.size为ChipV2Size.NORMAL时，默认值为：{width: $r('sys.float.chip_normal_icon_size'), height: $r('sys.float.chip_normal_icon_size')}。<br>单位：vp<br>值为undefined时，按默认值处理。<br>**装饰器类型：** @Trace |
+| size | [SizeT](../js-apis-arkui-graphics.md#sizett12)\<[LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)> | 否 | 是 | 图标大小，不支持百分比。传入百分比时按默认值处理。<br>默认值：<br>- 当ChipV2Options.size为ChipV2Size.SMALL时，默认值为：{width: $r('sys.float.chip_small_icon_size'), height: $r('sys.float.chip_small_icon_size')}。<br>- 当ChipV2Options.size为ChipV2Size.NORMAL时，默认值为：{width: $r('sys.float.chip_normal_icon_size'), height: $r('sys.float.chip_normal_icon_size')}。<br>单位：vp<br>值为undefined时，按默认值处理。<br>**装饰器类型：** @Trace |
 | fillColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否 | 是 | 图标填充颜色。<br>默认值：$r('sys.color.chip_usually_icon_color')，非SVG图片不应用默认值。<br>值为undefined时，按默认值处理。<br>仅在图片格式为SVG时，fillColor属性才生效。<br>**装饰器类型：** @Trace |
 | activatedFillColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否 | 是 | ChipV2激活时图标填充颜色。<br>默认值：$r('sys.color.chip_active_icon_color')，非SVG图片不应用默认值。<br>值为undefined时，按默认值处理。<br>仅在图片格式为SVG时，activatedFillColor属性才生效。<br>**装饰器类型：** @Trace |
 | modifier | [ImageModifier](ts-universal-attributes-attribute-modifier.md#自定义modifier) | 否 | 是 | 图标修饰器，用于设置图标的通用属性。当需要通过modifier动态修改图标属性（如opacity、objectFit等）时传入此参数。不传入或传入undefined时，不应用修饰器，图标使用默认属性设置。<br>默认值：undefined，不应用修饰器。<br>**装饰器类型：** @Trace |
@@ -606,7 +606,7 @@ ChipV2ImageIcon的构造函数。
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
-| config | [ChipV2ImageIconConfig](#chipv2imageiconconfig) | 是 | 图标共通属性配置，用于设置Image类型图标的基本显示属性，包含src、size、fillColor、activatedFillColor等配置项。 |
+| config | [ChipV2ImageIconConfig](#chipv2imageiconconfig) | 是 | 图标通用属性配置，用于设置Image类型图标的基本显示属性，包含src、size、fillColor、activatedFillColor等配置项。 |
 
 ## ChipV2ImageIconConfig
 
@@ -919,7 +919,7 @@ ChipV2AccessibilityConfig定义无障碍属性配置。
 
 ## ChipV2Size
 
-ChipV2Size是ChipV2可指定的尺寸类型，如普通型ChipV2。
+ChipV2Size是ChipV2可指定的尺寸类型，如普通尺寸ChipV2。
 
 **起始版本：** 26.0.0
 
@@ -953,8 +953,8 @@ ChipV2AccessibilitySelectedType是ChipV2可指定的选中态类型，用于控�
 | 名称 | 值 | 说明 |
 | ---- | -- | ---- |
 | CLICKED | 0 | 单击型。组件不向无障碍辅助服务报告任何选中状态，仅作为可单击组件使用。适用于执行某个操作但不保持状态的场景，如普通按钮。 |
-| CHECKED | 1 | 复选型。组件通过[accessibilityChecked](ts-universal-attributes-accessibility.md#accessibilitychecked13)属性向无障碍辅助服务报告选中状态。适用于多选场景，如标签筛选、属性选择等。|
-| SELECTED | 2 | 单选型。组件通过[accessibilitySelected](ts-universal-attributes-accessibility.md#accessibilityselected13)属性向无障碍辅助服务报告选中状态。适用于表示当前选中项的场景，如导航栏标签、单选列表项等。|
+| CHECKED | 1 | 复选型。组件通过[accessibilityChecked()](ts-universal-attributes-accessibility.md#accessibilitychecked13)属性向无障碍辅助服务报告选中状态。适用于多选场景，如标签筛选、属性选择等。|
+| SELECTED | 2 | 单选型。组件通过[accessibilitySelected()](ts-universal-attributes-accessibility.md#accessibilityselected13)属性向无障碍辅助服务报告选中状态。适用于表示当前选中项的场景，如导航栏标签、单选列表项等。|
 
 ## 示例
 
@@ -1142,7 +1142,7 @@ struct Index {
 
 ### 示例4（监听ChipV2Options内对象类型属性的内部属性变化）
 
-[ChipV2Options](#chipv2options)使用了@ObservedV2装饰器，[ChipV2](#chipv2-1)组件通过@Param接收ChipV2Options对象。对于@Trace装饰的基本类型属性，@Param已能观测到属性变化并触发UI刷新。但对于对象类型属性（如padding、label的labelMargin等）的内部属性（如padding的start、end），这些对象类型本身未被@ObservedV2装饰。因此其内部属性变化无法被@Param感知，修改内部属性时UI不会自动刷新。使用[makeObserved](../js-apis-stateManagement.md#makeobserved)对对象类型属性（如padding）进行包裹，可为其内部属性补充深度观察能力。这样修改内部属性（如start、end）时，框架能监听到变化并触发UI刷新。makeObserved接口的详细说明请参考[makeObserved接口：将非观察数据变为可观察数据](../../../ui/state-management/arkts-new-makeObserved.md)。
+[ChipV2Options](#chipv2options)使用了@ObservedV2装饰器，[ChipV2](#chipv2-1)组件通过@Param接收ChipV2Options对象。对于@Trace装饰的基本类型属性，@Param已能观测到属性变化并触发UI刷新。但对于对象类型属性（如padding、label的labelMargin等）的内部属性（如padding的start、end），这些对象类型本身未被@ObservedV2装饰。因此其内部属性变化无法被@Param感知，修改内部属性时UI不会自动刷新。使用[makeObserved()](../js-apis-stateManagement.md#makeobserved)对对象类型属性（如padding）进行包裹，可为其内部属性补充深度观察能力。这样修改内部属性（如start、end）时，框架能监听到变化并触发UI刷新。makeObserved接口的详细说明请参考[makeObserved接口：将非观察数据变为可观察数据](../../../ui/state-management/arkts-new-makeObserved.md)。
 
 以下示例使用makeObserved包裹padding，并通过Button修改padding的start和end属性，验证对象类型属性内部属性变化能够触发ChipV2的UI刷新。
 
@@ -1208,7 +1208,6 @@ struct Index {
     borderRadius: LengthMetrics.resource($r('sys.float.ohos_id_corner_radius_button')),
     enabled: true,
   });
-  @Local currentPadding: number = 20;
 
   @Builder
   NavigationTitle() {

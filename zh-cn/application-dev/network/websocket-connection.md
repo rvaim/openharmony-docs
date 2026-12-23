@@ -154,20 +154,18 @@ WebSocket是一种网络通信协议，它允许客户端和服务器之间建�
    });
    
    localServer.on('messageReceive', (message: webSocket.WebSocketMessage) => {
-     try {
-       hilog.info(0x0000, 'testTag', `on message received, client: ${message.clientConnection}, data: ${message.data}`);
-       // 当收到客户端的"bye"消息时（此消息字段仅为示意，具体字段需要与客户端协商），主动断开连接。
-       if (message.data === 'bye') {
-         localServer.close(message.clientConnection).then((success: boolean) => {
-           if (success) {
-             hilog.info(0x0000, 'testTag', 'close client successfully');
-           } else {
-             hilog.error(0x0000, 'testTag', 'close client failed');
-           }
-         });
-       }
-     } catch (error) {
-       hilog.error(0x0000, 'testTag', `on messageReceive failed. Code: ${error.code}, message: ${error.message}`);
+     hilog.info(0x0000, 'testTag', `on message received, client: ${message.clientConnection}, data: ${message.data}`);
+     // 当收到客户端的"bye"消息时（此消息字段仅为示意，具体字段需要与客户端协商），主动断开连接。
+     if (message.data === 'bye') {
+       localServer.close(message.clientConnection).then((success: boolean) => {
+         if (success) {
+           hilog.info(0x0000, 'testTag', 'close client successfully');
+         } else {
+           hilog.error(0x0000, 'testTag', 'close client failed');
+         }
+       }).catch((error: BusinessError) => {
+         hilog.error(0x0000, 'testTag', `on messageReceive failed. Code: ${error.code}, message: ${error.message}`);
+       });
      }
    });
    
@@ -237,6 +235,8 @@ WebSocket是一种网络通信协议，它允许客户端和服务器之间建�
        hilog.error(0x0000, 'testTag', 'server stop service failed');
        // ...
      }
+   }).catch((err: BusinessError) => {
+     hilog.error(0x0000, 'testTag', 'errCode: ' + err.code + 'errMessage: ' + err.message);
    });
    ```
 

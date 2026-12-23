@@ -8,27 +8,34 @@
 
 安全区域是指页面的显示区域，默认情况下开发者开发的界面都布局在安全区域内，不与系统设置的避让区（如状态栏、导航栏）重叠。提供属性方法允许开发者设置组件绘制内容突破安全区域限制：
 - 通过[expandSafeArea](#expandsafearea)属性支持组件在不改变布局情况下扩展其绘制区域至安全区外。
-- 通过设置[setKeyboardAvoidMode](#setkeyboardavoidmode11)来配置虚拟键盘弹出时页面的避让模式。
+- 通过设置[setKeyboardAvoidMode()](#setkeyboardavoidmode11)来配置虚拟键盘弹出时页面的避让模式。
 - 通过[ignoreLayoutSafeArea](#ignorelayoutsafearea20)属性扩展组件布局时的安全区域，组件布局位置及大小可能改变。
 
-页面中有标题栏等文字不希望和避让区重叠时，建议对组件设置expandSafeArea属性实现沉浸式效果，也可直接通过窗口接口[setWindowLayoutFullScreen](../arkts-apis-window-Window.md#setwindowlayoutfullscreen9)实现全屏沉浸式效果。
+页面中有标题栏等文字不希望和避让区重叠时，建议对组件设置expandSafeArea属性实现沉浸式效果，也可直接通过窗口接口[setWindowLayoutFullScreen()](../arkts-apis-window-Window.md#setwindowlayoutfullscreen9)实现全屏沉浸式效果。
+
+从API version 12开始，可在module.json5中添加以下配置项，摄像头挖孔区域会视为避让区，实现页面默认避让挖孔：
+
+```json5
+{
+  "module": {
+    // 其他配置项省略
+    "metadata": [
+      {
+        "name": "avoid_cutout",
+        "value": "true"
+      }
+    ]
+  }
+}
+```
 
 > **说明：**
 >
-> - 从API version 10开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。<br>
+> - 从API version 10开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 >
 > - 本模块接口仅可在Stage模型下使用。
 >
-> - 摄像头挖孔区域不属于避让区，页面默认不避让挖孔。<br>
->
-> - 从API version 12开始，可在module.json5中添加以下配置项，摄像头挖孔区域会视为避让区，实现页面默认避让挖孔：<br>
-  "metadata": [<br>
-    &nbsp;&nbsp;{<br>
-    &nbsp;&nbsp;&nbsp;&nbsp;"name": "avoid_cutout",<br>
-    &nbsp;&nbsp;&nbsp;&nbsp;"value": "true",<br>
-    &nbsp;&nbsp;}<br>
-  ],<br>
-  
+> - 摄像头挖孔区域不属于避让区，页面默认不避让挖孔。
 
 ## expandSafeArea
 
@@ -162,7 +169,7 @@ ignoreLayoutSafeArea(types?: Array&lt;LayoutSafeAreaType&gt;, edges?: Array&lt;L
 
 | 参数名 | 类型                                               | 必填 | 说明                                                         |
 | ------ | -------------------------------------------------- | ---- | ------------------------------------------------------------ |
-| types  | Array<[LayoutSafeAreaType](#layoutsafeareatype12)> | 否   | 扩展布局安全区域的类型。<br>默认值：[LayoutSafeAreaType.SYSTEM]，扩展至系统安全区域，例如：状态栏、导航栏、挖孔区和组件级安全区（[safeAreaPadding](./ts-universal-attributes-size.md#safeareapadding14)）。<br>非法值：按默认值处理。 |
+| types  | Array<[LayoutSafeAreaType](#layoutsafeareatype12)> | 否   | 扩展布局安全区域的类型。<br>默认值：[LayoutSafeAreaType.SYSTEM]，扩展至系统安全区域，例如：状态栏、导航栏、挖孔区和组件级安全区（[safeAreaPadding()](./ts-universal-attributes-size.md#safeareapadding14)）。<br>非法值：按默认值处理。 |
 | edges  | Array<[LayoutSafeAreaEdge](#layoutsafeareaedge12)> | 否   | 扩展布局安全区域的边缘，并且支持镜像能力。<br>默认值：[LayoutSafeAreaEdge.ALL]，扩展组件所有边缘。<br>非法值：按默认值处理。|
 
 **返回值：**
@@ -191,7 +198,7 @@ ignoreLayoutSafeArea(types?: Array&lt;LayoutSafeAreaType&gt;, edges?: Array&lt;L
 
 | 名称    | 值   | 说明                               |
 | ------- | ---- | ---------------------------------- |
-| SYSTEM   | 0 | 设置后，组件的布局范围可扩展至组件级安全区（[safeAreaPadding](./ts-universal-attributes-size.md#safeareapadding14)）和页面级安全区（状态栏、导航栏、挖孔区）。 |
+| SYSTEM   | 0 | 设置后，组件的布局范围可扩展至组件级安全区（[safeAreaPadding()](./ts-universal-attributes-size.md#safeareapadding14)）和页面级安全区（状态栏、导航栏、挖孔区）。 |
 
 ## LayoutSafeAreaEdge<sup>12+</sup>
 
@@ -432,19 +439,19 @@ struct KeyboardAvoidExample3 {
         Button('OFFSET')
           .onClick(() => {
             this.getUIContext().setKeyboardAvoidMode(KeyboardAvoidMode.OFFSET);
-            hilog.info(0x0000, 'keyboardAvoidMode: %{public}s', JSON.stringify(this.getUIContext().getKeyboardAvoidMode()));
+            hilog.info(0x0000, 'testTag', 'keyboardAvoidMode: %{public}s', JSON.stringify(this.getUIContext().getKeyboardAvoidMode()));
           })
           .layoutWeight(1)
         Button('RESIZE')
           .onClick(() => {
             this.getUIContext().setKeyboardAvoidMode(KeyboardAvoidMode.RESIZE);
-            hilog.info(0x0000, 'keyboardAvoidMode: %{public}s', JSON.stringify(this.getUIContext().getKeyboardAvoidMode()));
+            hilog.info(0x0000, 'testTag', 'keyboardAvoidMode: %{public}s', JSON.stringify(this.getUIContext().getKeyboardAvoidMode()));
           })
           .layoutWeight(1)
         Button('NONE')
           .onClick(() => {
             this.getUIContext().setKeyboardAvoidMode(KeyboardAvoidMode.NONE);
-            hilog.info(0x0000, 'keyboardAvoidMode: %{public}s', JSON.stringify(this.getUIContext().getKeyboardAvoidMode()));
+            hilog.info(0x0000, 'testTag', 'keyboardAvoidMode: %{public}s', JSON.stringify(this.getUIContext().getKeyboardAvoidMode()));
           })
           .layoutWeight(1)
       }

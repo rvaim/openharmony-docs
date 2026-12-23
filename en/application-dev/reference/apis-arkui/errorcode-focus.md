@@ -1,11 +1,11 @@
 # Focus Error Codes
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @yihao-lin-->
+<!--Owner: @zhou-chaobo-->
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=7011f4d66e76387ef9966b7144aff937ff0dfc5c translatedAt=2026-08-29T09:20:48.475Z pushedAt=2026-08-31T03:00:57.711Z -->
+<!-- md-trans-meta sourceCommit=01107e8157c5159c89ee889aa692d6492cc91dc7 translatedAt=2026-12-21T09:41:29.131Z pushedAt=2026-12-22T06:44:41.353Z nl=1 -->
 
 > **NOTE**
 >

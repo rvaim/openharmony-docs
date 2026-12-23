@@ -4,7 +4,7 @@
 <!--Owner: @zgene94-->
 <!--Designer: @w00373942-->
 <!--Tester: @dong-dongzhen-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 ## 场景介绍
 
@@ -53,13 +53,17 @@
      // 接收应用传递过来的消息处理，以及将处理的结果返回给客户端。
      onRemoteMessageRequest(code: number, data: rpc.MessageSequence, reply: rpc.MessageSequence,
        option: rpc.MessageOption) {
-       if (code === REQUEST_CODE) {
-         // 接收应用传递过来的数据。
-         // 应用使用多次调用data.writeString()写入多个数据时，驱动可以通过多次调用data.readString()方法接收对应的数据。
-         let optFir: string = data.readString();
-         // 驱动将数据的处理结果返回给应用。
-         // 示例中为接收了"Hello"，并将"Hello World"返回给应用。
-         reply.writeString(optFir + ` World`);
+       try {
+         if (code === REQUEST_CODE) {
+           // 接收应用传递过来的数据。
+           // 应用使用多次调用data.writeString()写入多个数据时，驱动可以通过多次调用data.readString()方法接收对应的数据。
+           let optFir: string = data.readString();
+           // 驱动将数据的处理结果返回给应用。
+           // 示例中为接收了"Hello"，并将"Hello World"返回给应用。
+           reply.writeString(optFir + ` World`);
+         }
+       } catch (err) {
+          console.info('testTag', `onRemoteMessageRequest error code is: ${err.code} with info: ${err.message}`);
        }
        return true;
      }
@@ -113,6 +117,9 @@
        "requestPermissions": [
          {
            "name": "ohos.permission.ACCESS_EXTENSIONAL_DEVICE_DRIVER" // 此处为扩展外设相关权限，必须配置。
+         },
+         {
+          "name": "ohos.permission.ACCESS_DDK_DRIVERS"
          }
        ],
        "deliveryWithInstall": true,
@@ -211,7 +218,7 @@
 
   1. 在module.json5配置文件的requestPermissions标签中[声明权限](../../security/AccessToken/declare-permissions.md)。
   2. HarmonyAppProvision配置文件中，修改acls字段，跨级别申请权限，可参考[申请受限权限](../../security/AccessToken/declare-permissions-in-acl.md)。
-  3. 在HarmonyAppProvision配置文件（即SDK目录下的“Sdk/openharmony/_{Version} _/toolchains /lib/UnsgnedReleasedProfileTemplate.json”文件）中，配置当前客户需要连接的驱动服务端的bundleName，如果存在多个服务端，多个服务端的bundleName以逗号分隔。
+  3. 在HarmonyAppProvision配置文件（即SDK目录下的“Sdk/openharmony/toolchains/lib/UnsgnedReleasedProfileTemplate.json”文件）中，配置当前客户需要连接的驱动服务端的bundleName，如果存在多个服务端，多个服务端的bundleName以逗号分隔。
 
       具体配置方法如下：
 

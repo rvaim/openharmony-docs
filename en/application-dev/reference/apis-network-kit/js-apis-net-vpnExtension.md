@@ -6,7 +6,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=108aa11c2ceb50c68f8417aa3c60f1dcb55dabdd translatedAt=2026-09-23T02:34:29.464Z pushedAt=2026-09-24T06:00:14.217Z -->
+<!-- md-trans-meta sourceCommit=de599808a12ea18852d3d2e9f556cceaa19a4878 translatedAt=2026-12-15T12:17:16.941Z pushedAt=2026-12-16T07:52:36.407Z nl=1 -->
 
 This module implements virtual private network (VPN) management, such as starting and stopping a third-party VPN. Third-party VPNs refer to VPN services provided by third parties. They usually support more security and privacy functions and more comprehensive customization options. Currently, the VPN capabilities provided to third-party applications are primarily used for creating virtual NICs and configuring VPN routing information. The connection tunnel process and internal connection protocols need to be implemented by the applications themselves.
 
@@ -27,7 +27,7 @@ import { vpnExtension } from '@kit.NetworkKit';
 ## LinkAddress
 type LinkAddress = connection.LinkAddress
 
-Defines the network link address information.
+Defines the network link information.
 
 **System capability**: SystemCapability.Communication.NetManager.Core
 
@@ -134,6 +134,228 @@ struct Index {
 }
 ```
 
+## vpnExtension.startVpnExtensionAbility
+
+startVpnExtensionAbility(want: Want, systemProxyKeepalive?: boolean): Promise\<void>
+
+Starts the VPN extension capability and optionally enables system proxy keep-alive. This API uses a promise to return the result.
+
+**Since:** 26.1.0
+
+**System capability**: SystemCapability.Ability.AbilityRuntime.Core
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ---- | ---- | ---- |
+| want | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes | Specifies the VPN extension capability to be started. |
+| systemProxyKeepalive | boolean | No | Whether to enable system proxy keep-alive. The value **true** indicates that keep-alive is enabled, and **false** indicates that it is not. The default value is **false**.<br>- If systemProxyKeepalive is not configured or is configured as **false**, the behavior is consistent with that of [vpnExtension.startVpnExtensionAbility](#vpnextensionstartvpnextensionability).<br>- If systemProxyKeepalive is configured as **true** (keep-alive enabled), when the main process of the application exits, the extension can continue running if the VPN extension still has established VPN connections. After the main process exits, if the VPN extension no longer has any VPN connection, the system stops the extension. If the main process is still running, the extension will not be stopped when the number of VPN connections of the VPN extension drops to zero. |
+
+**Return value**
+
+| Type | Description |
+| ---- | ---- |
+| Promise\<void> | Promise that returns no value. |
+
+**Error codes**
+
+For details about the following error codes, see [VPN Error Codes](errorcode-net-vpn.md) and [Ability Error Codes](../apis-ability-kit/errorcode-ability.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 2200002 | Operation failed. Cannot connect to service. |
+| 2200003 | System internal error. |
+| 16000001 | The specified ability does not exist. |
+| 16000002 | Incorrect ability type. |
+| 16000006 | Cross-user operations are not allowed. |
+| 16000008 | The crowdtesting application expires. |
+| 16000011 | The context does not exist. |
+| 16000050 | Internal error. |
+| 16200001 | The caller has been released. |
+
+**Example**
+
+```ts
+// pages/Index.ets
+import { Want } from '@kit.AbilityKit';
+import { vpnExtension } from '@kit.NetworkKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let want: Want = {
+  deviceId: '',
+  bundleName: 'com.example.myvpndemo',
+  abilityName: 'MyVpnExtAbility'
+};
+
+@Entry
+@Component
+struct Index {
+  @State message: string = 'Hello World';
+
+  build() {
+    Row() {
+      Column() {
+        Text(this.message)
+          .fontSize(40)
+          .fontWeight(FontWeight.Bold)
+          .onClick(() => {
+            console.info('Button clicked.');
+          })
+        Button('Start Extension')
+          .onClick(() => {
+            vpnExtension.startVpnExtensionAbility(want, true)
+              .then(() => {
+                console.info('Succeeded in starting the VPN extension.');
+              })
+              .catch((err: BusinessError) => {
+                console.error(`Failed to start the VPN extension. Code: ${err.code}, message: ${err.message}`);
+              });
+          }).width('70%').fontSize(30).margin(16)
+      }.width('100%')
+    }.height('100%')
+  }
+}
+```
+
+## vpnExtension.connectToVpnExtension
+
+connectToVpnExtension(want: Want): Promise\<[VpnConnection](#vpnconnection)>
+
+After the main process of the application restarts, this API takes over again the still-running VPN extension capability in the application. This API uses a promise to return the result asynchronously.
+
+> **NOTE**
+>
+> When the extension was started previously, the systemProxyKeepalive parameter of the [vpnExtension.startVpnExtensionAbility()](#vpnextensionstartvpnextensionability-1) API must be set to true before this API can be called to take over the extension again.
+> <br/>After the takeover succeeds, the returned [VpnConnection](#vpnconnection) instance can be used to manage the existing VPN connection, for example, by calling [destroy](#destroy) to destroy the connection. The takeover itself will not create a VPN connection.
+
+**Since:** 26.1.0
+
+**System capability**: SystemCapability.Communication.NetManager.Vpn
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ---- | ---- | ---- |
+| want | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes | Specifies the VPN extension capability to take over again. |
+
+**Return value**
+
+| Type | Description |
+| ---- | ---- |
+| Promise\<[VpnConnection](#vpnconnection)> | Promise object used to return the VpnConnection instance for managing the existing VPN connection. |
+
+**Error code**
+
+For details about the error codes, see [VPN Error Codes](errorcode-net-vpn.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 2200002 | Operation failed. Cannot connect to service. |
+
+**Example**
+
+The following example contains two parts: the VPN extension and the main process page. The VPN extension establishes a VPN connection in [onCreate](../apis-network-kit/js-apis-VpnExtensionAbility.md#vpnextensionabilityoncreate). The main process page first starts the VPN extension in keep-alive mode. After the main process of the application exits and restarts, the connectToVpnExtension API is called to take over the still-running VPN extension and destroy the existing VPN connection.
+
+VPN extension example:
+
+```ts
+// VPNExtensionAbility.ets
+import { vpnExtension, VpnExtensionAbility } from '@kit.NetworkKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+export default class MyVpnExtAbility extends VpnExtensionAbility {
+  onCreate() {
+    let vpnConnection: vpnExtension.VpnConnection = vpnExtension.createVpnConnection(this.context);
+    let config: vpnExtension.VpnConfig = {
+      addresses: [{
+        address: {
+          address: '10.x.x.x',
+          family: 1
+        },
+        prefixLength: 24
+      }],
+      mtu: 1400,
+      dnsAddresses: ['10.x.x.x'],
+      trustedApplications: [],
+      blockedApplications: ['com.example.myvpndemo']
+    };
+    vpnConnection.create(config)
+      .then((fd: number) => {
+        console.info(`Succeeded in creating the VPN connection, fd: ${fd}.`);
+      })
+      .catch((err: BusinessError) => {
+        console.error(`Failed to create the VPN connection. Code: ${err.code}, message: ${err.message}`);
+      });
+  }
+}
+```
+
+Example of the main process page:
+
+```ts
+// pages/Index.ets
+import { Want } from '@kit.AbilityKit';
+import { vpnExtension } from '@kit.NetworkKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let want: Want = {
+  deviceId: '',
+  bundleName: 'com.example.myvpndemo',
+  abilityName: 'MyVpnExtAbility'
+};
+
+@Entry
+@Component
+struct Index {
+  @State message: string = 'Hello World';
+
+  build() {
+    Row() {
+      Column() {
+        Text(this.message)
+          .fontSize(40)
+          .fontWeight(FontWeight.Bold)
+          .onClick(() => {
+            console.info('Button clicked.');
+          })
+        Button('Start Extension').onClick(() => {
+          // Start the VPN extension in keep-alive mode. A VPN connection is established in the onCreate of the VPN extension.
+          vpnExtension.startVpnExtensionAbility(want, true)
+            .then(() => {
+              console.info('Succeeded in starting the VPN extension.');
+            })
+            .catch((err: BusinessError) => {
+              console.error(`Failed to start the VPN extension. Code: ${err.code}, message: ${err.message}`);
+            });
+        }).width('70%').fontSize(30).margin(16)
+        Button('Connect Extension')
+          .onClick(() => {
+            // After the main process of the application exits and restarts, take over the still-running VPN extension and destroy the existing VPN connection.
+            vpnExtension.connectToVpnExtension(want)
+              .then((connection: vpnExtension.VpnConnection) => {
+                console.info('Succeeded in connecting to the VPN extension.');
+                connection.destroy()
+                  .then(() => {
+                    console.info('Succeeded in destroying the VPN connection.');
+                  })
+                  .catch((err: BusinessError) => {
+                    console.error(`Failed to destroy the VPN connection. Code: ${err.code}, message: ${err.message}`);
+                  });
+              })
+              .catch((err: BusinessError) => {
+                console.error(`Failed to connect to the VPN extension. Code: ${err.code}, message: ${err.message}`);
+              });
+          }).width('70%').fontSize(30).margin(16)
+      }.width('100%')
+    }.height('100%')
+  }
+}
+```
+
 ## vpnExtension.stopVpnExtensionAbility
 
 stopVpnExtensionAbility(want: Want): Promise\<void>
@@ -148,7 +370,7 @@ Stops the VPN extension ability. This API uses a promise to return the result.
 
 | Name| Type                               | Mandatory| Description            |
 | ------ | ----------------------------------- | ---- | ---------------- |
-| want   | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes  | Want information.|
+| want   | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes   | Information that indicates the Stop. |
 
 **Return value**
 
@@ -247,7 +469,7 @@ let vpnObserver: vpnExtension.VpnObserver = vpnExtension.createVpnObserver();
 
 ## VpnObserver
 
-Defines a VPN observer object. It is used to listen for VPN-related events. Before calling **VpnObserver** APIs, you need to create a VPN connection object by calling [vpnExtension.createVpnObserver](#vpnextensioncreatevpnobserver).
+Defines a VPN observer object. It is used to listen for VPN-related events. Before calling **VpnObserver** APIs, you need to create a VPN observer object by calling [vpnExtension.createVpnObserver](#vpnextensioncreatevpnobserver).
 
 ### onAuthorizationResult
 
@@ -380,7 +602,7 @@ export default class MyVpnExtAbility extends VpnExtensionAbility {
 
 ## VpnConnection
 
-Defines a VPN connection object. Before calling **VpnConnection** APIs, you need to create a VPN connection object by calling **vpnExt.createVpnConnection**.
+Defines a VPN connection object. Before calling **VpnConnection** APIs, you need to create a VPN connection object by calling **vpnExtension.createVpnConnection**.
 
 ### create
 
@@ -390,7 +612,8 @@ Creates a VPN based on the specified configuration. This API uses a promise to r
 
 > **NOTE**
 >
-> You are advised to call [destroy()](#destroy) or [destroy(vpnId: string)](#destroy20) to destroy the VPN and clear resources when the VPN is not needed.
+> 1. It is recommended to call [destroy](#destroy) or [destroy(vpnId: string)](#destroy20) to destroy the started VPN network and perform resource cleanup when the VPN network is not needed.<br>
+> 2. When error code 2200003 is returned by calling this interface, check whether the ohos.permission.INTERNET permission has been requested.
 
 **System capability**: SystemCapability.Communication.NetManager.Vpn
 
@@ -498,6 +721,84 @@ export default class MyVpnExtAbility extends VpnExtensionAbility {
 }
 ```
 
+### updateVpnConfig
+
+updateVpnConfig(config: VpnConfig): Promise\<number\>
+
+Updates the configuration of the connected VPN network online. This API uses a promise to return the result.
+
+> **NOTE**
+>
+> - This API only supports updating a VPN that is connected and created by the current calling process. After the VPN is disconnected or destroyed, it cannot continue to be updated. After the process that created the VPN restarts, call [create](#create) again to create the VPN.
+> - The parameters that can be updated online include addresses, routes, dnsAddresses, searchDomains, mtu, isIPv4Accepted, isIPv6Accepted, trustedApplications, and blockedApplications. The other parameters do not support online update. The addresses parameter must contain at least one valid address, and each call fully replaces the current VPN addresses. The incoming parameters replace the original values, the parameters that are not passed in retain their original values, and passing an empty array for an array parameter indicates clearing the corresponding configuration.
+> - When using the system multi-VPN capability, specify the vpnId parameter, which must be consistent with the vpnId used when creating the target VPN, to locate the VPN to be updated. In the single-VPN scenario, the vpnId parameter does not need to be passed in.
+> - If the API call fails, in some scenarios only part of the VPN configuration may be updated, which may cause VPN function exceptions. In this case, disconnect and reconnect the VPN.
+
+**Since:** 26.1.0
+
+**System capability**: SystemCapability.Communication.NetManager.Vpn
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type                    | Mandatory | Description                         |
+| ------ | ----------------------- | ---- | ---------------------------- |
+| config | [VpnConfig](#vpnconfig) | Yes   | VPN configuration to be updated online. |
+
+**Return value**
+
+| Type              | Description                                      |
+| ----------------- | ----------------------------------------- |
+| Promise\<number\> | Promise object. The value 0 indicates that the configuration update is successful. On failure, the corresponding error code is returned.    |
+
+**Error codes**
+
+For details about the error codes, see [VPN Error Codes](errorcode-net-vpn.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message                                                                                 |
+| --------- | ---------------------------------------------------------------------------------------- |
+| 2200001   | Invalid parameter value.                                                                 |
+| 2200002   | Operation failed. Cannot connect to service.                                             |
+| 2200003   | System internal error.                                                                   |
+
+**Example**
+
+```ts
+import { vpnExtension, VpnExtensionAbility } from '@kit.NetworkKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+export default class MyVpnExtAbility extends VpnExtensionAbility {
+  private vpnConnection: vpnExtension.VpnConnection =
+    vpnExtension.createVpnConnection(this.context);
+
+  async updateConfig(): Promise<void> {
+    let config: vpnExtension.VpnConfig = {
+      addresses: [{
+        address: {
+          address: '10.x.x.x',
+          family: 1
+        },
+        prefixLength: 24
+      }],
+      dnsAddresses: ['10.x.x.x'],
+      searchDomains: ['example.com'],
+      mtu: 1280,
+      isIPv4Accepted: true,
+      isIPv6Accepted: false
+    };
+
+    try {
+      let result: number = await this.vpnConnection.updateVpnConfig(config);
+      console.info(`updateVpnConfig success, result: ${result}`);
+    } catch (err) {
+      let error = err as BusinessError;
+      console.error(`updateVpnConfig failed, code: ${error.code}, message: ${error.message}`);
+    }
+  }
+}
+```
+
 ### protect
 
 protect(socketFd: number): Promise\<void\>
@@ -562,6 +863,97 @@ export default class MyVpnExtAbility extends VpnExtensionAbility {
 }
 ```
 
+### protectSync
+
+protectSync(socketFd: number): void
+
+Protects sockets against a VPN connection. The data sent through sockets is directly transmitted over the physical network and therefore the traffic does not traverse through the VPN. This API uses a synchronous method to return the result.
+
+> **NOTE**
+> 
+> - This interface is a synchronous call. It performs service verification and other processes on the current thread. It is not recommended to call it serially for a large number of socketFd values in the UI main thread loop. For batch scenarios, use the asynchronous [protect](#protect) interface or process them in batches.
+> - This API only takes effect on the incoming socketFD and must be called after the socket connection is established. New connections derived from this socket must call this API again.
+> - When the interface throws error code 2203004, it indicates that the fwmark (firewall mark) setting fails, and the traffic of this socket is still forwarded according to the VPN rules. Retry after confirming that the socket is valid, or use the asynchronous protect interface instead.
+
+**Since:** 26.1.0
+
+**System capability**: SystemCapability.Communication.NetManager.Vpn
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type   | Mandatory | Description                                                                                        |
+| -------- | ------ | ---- | ------------------------------------------------------------------------------------------- |
+| socketFd | number | Yes   | Socket file descriptor of the specified protected socket. It can be obtained through [getSocketFd](js-apis-socket.md#getsocketfd10-1). The value must be an integer. |
+
+**Error codes**
+
+For details about the error codes, see [VPN Error Codes](errorcode-net-vpn.md).
+
+| ID | Error Message                                     |
+| --------- | -------------------------------------------- |
+| 2200001   | Invalid parameter value.                     |
+| 2200002   | Operation failed. Cannot connect to service. |
+| 2200003   | System internal error.                       |
+| 2203004   | Invalid socket file descriptor.              |
+
+**Example**
+
+```ts
+import { socket, vpnExtension } from '@kit.NetworkKit';
+import { common } from '@kit.AbilityKit';
+import { BusinessError, SuppressWarnings, SuppressWarningsType } from '@kit.BasicServicesKit';
+
+@SuppressWarnings({ rules: [SuppressWarningsType.PERMISSION] })
+@Entry
+@Component
+struct Index {
+  private context = this.getUIContext().getHostContext() as common.VpnExtensionContext;
+  private vpnConnection: vpnExtension.VpnConnection = vpnExtension.createVpnConnection(this.context);
+
+  async ProtectSync(): void {
+    let tcp: socket.TCPSocket = socket.constructTCPSocketInstance();
+    let ipAddress: socket.NetAddress = {
+      address: "0.0.0.0"
+    };
+    await tcp.bind(ipAddress).catch((error: BusinessError) => {
+      console.error(JSON.stringify(error));
+    });
+    let netAddress: socket.NetAddress = {
+      address: "192.168.1.11",
+      port: 8888
+    };
+    let addressConnect: socket.TCPConnectOptions = {
+      address: netAddress,
+      timeout: 6000
+    };
+    await tcp.connect(addressConnect).catch((error: BusinessError) => {
+      console.error(JSON.stringify(error));
+    });
+    tcp.getSocketFd().then((tunnelFd: number) => {
+      try {
+        this.vpnConnection.protectSync(tunnelFd); // Synchronously protect the socket. An exception is thrown directly on failure.
+        console.info("protectSync success.");
+      } catch (err) {
+        let error: BusinessError = err as BusinessError;
+        console.error(`protectSync failed, code: ${error.code}, message: ${error.message}`);
+      }
+    });
+  }
+
+  build() {
+    Row() {
+      Column() {
+        Button('protectSync').onClick(() => {
+          this.ProtectSync();
+        }).width('70%').fontSize(30).margin(16)
+      }.width('100%')
+    }.height('100%')
+  }
+}
+```
+
 ### destroy
 
 destroy(): Promise\<void\>
@@ -610,9 +1002,9 @@ export default class MyVpnExtAbility extends VpnExtensionAbility {
 ### destroy<sup>20+</sup>
 
 destroy(vpnId: string): Promise\<void\>
-
+  
 Destroys a VPN based on the specified VPN ID. This API uses a promise to return the result.
-
+  
 **System capability**: SystemCapability.Communication.NetManager.Vpn
 
 **Parameters**
@@ -769,6 +1161,7 @@ Defines the VPN configuration.
 | isBlocking          | boolean                                                        | No  | Yes | Whether the blocking mode is used. The value true indicates the blocking mode, and false indicates the non-blocking mode. The default value is false.       |
 | trustedApplications | Array\<string\>                                                | No | Yes| List of trusted applications, which are represented by bundle names of the string type. After such a list is configured, only the applications in the list can be proxied by the VPN according to the specified **routes**. Before API version 23, a maximum of 64 trusted application bundle names can be configured. Since API version 23, a maximum of 256 trusted application bundle names can be configured.<br>**Note**: Configure either **trustedApplications** or **blockedApplications** as they are mutually exclusive.                        |
 | blockedApplications | Array\<string\>                                                 | No | Yes| List of blocked applications, which are represented by bundle names of the string type. After such a list is configured, only applications that are not in the list can be proxied by the VPN according to the specified **routes**. Before API version 23, a maximum of 64 blocked application bundle names can be configured. Since API version 23, a maximum of 256 blocked application bundle names can be configured.<br>**Note**: Configure either **trustedApplications** or **blockedApplications** as they are mutually exclusive.                        |
+| isLocalNetworkRouted | boolean                                      | No  | Yes | Whether to route LAN traffic to the VPN. true indicates that LAN traffic is allowed to be forwarded through the VPN, and false indicates that LAN traffic bypasses the VPN and is sent directly through the physical network card. The default value is false.<br>**Note:** When set to true, the VPN application needs to configure routes in routes that cover the LAN network segments (for example, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, and fc00::/7). Otherwise, LAN traffic will still be sent through the physical network.<br>**Since:** 26.1.0 <br/>**Model restriction:** This interface can only be used in the Stage model. |
 
 **Example**
 

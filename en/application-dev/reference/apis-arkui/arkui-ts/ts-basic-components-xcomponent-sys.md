@@ -5,7 +5,7 @@
 <!--Designer: @dutie123-->
 <!--Tester: @liuli0427-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=33898b66eb6c0bf66810bb0d90faa36b55a4ad07 translatedAt=2026-09-03T13:08:05.153Z pushedAt=2026-09-17T03:50:59.860Z -->
+<!-- md-trans-meta sourceCommit=c5057a399a446e78b2329c6c395a00b7189f8097 translatedAt=2026-12-09T11:27:49.199Z pushedAt=2026-12-14T08:11:43.163Z nl=1 -->
 
 **XComponent** provides a surface for graphics rendering and media data input into your view. This component embeds the surface into the view, allowing you to customize the position and size of the surface. It is suitable for scenarios such as video playback, camera preview, and game rendering that require displaying self-rendered content within an application, making it convenient for you to flexibly control the display area and layering of the content.
 
@@ -76,3 +76,102 @@ To use this API effectively and avoid display issues, follow these guidelines:
   > This attribute is effective only when **type** is set to **SURFACE**.
   >
   > It is not supported for **XComponent** components created using the [ArkUI NDK API](../../../ui/ndk-build-ui-overview.md).
+
+**Example**
+
+The following example shows how to enable an independent layer on an **XComponent** component with a semi-transparent background to avoid rendering exceptions when the semi-transparent area is blended with the content below.
+
+``` TypeScript
+@Entry
+@Component
+struct Index {
+
+  build() {
+    RelativeContainer() {
+      Column({ space: 10 }) {
+        Text('Transparent Layer XComponent')
+          .fontSize('24fp')
+          .fontWeight(500)
+        XComponent({ type: XComponentType.SURFACE })
+          .id('XComponentTransparentLayer')
+          .backgroundColor('#80000000') // Semi-transparent background.
+          .enableTransparentLayer(true) // Enable the independent layer to avoid rendering exceptions when the semi-transparent area is blended with the content below.
+      }
+      .margin({
+        top: 12,
+        left: 12,
+        right: 12
+      })
+      .height('25%')
+      .width('90%')
+    }
+    .height('100%')
+    .width('100%')
+  }
+}
+```
+
+### setExtraFlag
+
+setExtraFlag(flag: number)
+
+Sets the extra flag of the **XComponent** component. For the supported capabilities, see [XComponentExtraFlag](#xcomponentextraflag).
+
+> **NOTE**
+>
+> - This API is effective only when **type** is set to **SURFACE**.
+>
+> - It is not supported for the **XComponent** component created using the [ArkUI NDK API](../../../ui/ndk-build-ui-overview.md).
+
+**Since:** 26.1.0
+
+**System API**: This is a system API.
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | ------- | ---- | ---------------------- |
+| flag | number | Yes | Extra flag of the **XComponent** component. For details about the values, see [XComponentExtraFlag](#xcomponentextraflag). |
+
+**Example**
+
+The following example shows how to set the **ENABLE_SOLID_COLOR** flag through the **setExtraFlag** API to enable the solid color layer for the **XComponent** component.
+
+``` TypeScript
+@Entry
+@Component
+struct Index {
+  build() {
+    Column({ space: 20 }) {
+      XComponent({ type: XComponentType.SURFACE })
+        .backgroundColor(Color.Black)
+        .setExtraFlag(XComponentExtraFlag.ENABLE_SOLID_COLOR)
+        .width('90%')
+        .height('40%')
+    }
+    .width('100%')
+    .height('100%')
+    .justifyContent(FlexAlign.Center)
+  }
+}
+```
+
+## XComponentExtraFlag
+
+Enumerates the extra flags of the **XComponent** component.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**System API**: This is a system API.
+
+| Name           | Value  | Description                         |
+| -------------- | --- | ---------------------------- |
+| ENABLE_SOLID_COLOR | 0x01 | Solid color layer flag. When this flag is enabled, the system creates a solid color layer for the **XComponent** component. The size of the solid color layer is the same as that of the **XComponent** component, and its color is determined by the **backgroundColor** attribute, which is black by default. |

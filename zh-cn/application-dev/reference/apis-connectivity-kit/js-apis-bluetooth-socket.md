@@ -9,10 +9,10 @@
 
 本模块提供一种蓝牙套接字功能，可实现设备间连接和数据传输。当两个设备间进行蓝牙套接字通信交互时，依据设备功能的不同，可区分客户端与服务端。
 
-支持的套接字链路类型包括[RFCOMM](../../connectivity/bluetooth/terminology.md#rfcomm)和[L2CAP](../../connectivity/bluetooth/terminology.md#l2cap)。
+支持的套接字链路类型包括[RFCOMM](../../connectivity/bluetooth/terminology.md#radio-frequency-communication-rfcomm射频通信协议)和[L2CAP](../../connectivity/bluetooth/terminology.md#logical-link-control-and-adaptation-protocol-l2cap逻辑链路控制和适配协议)。
 
-- RFCOMM链路类型也称为串口通信协议（Serial Port Profile, [SPP](../../connectivity/bluetooth/terminology.md#spp)），适用于传统蓝牙（[BR](../../connectivity/bluetooth/terminology.md#br)/[EDR](../../connectivity/bluetooth/terminology.md#edr)）。
-- L2CAP链路类型适用于传统蓝牙（BR/EDR）和低功耗蓝牙（[BLE](../../connectivity/bluetooth/terminology.md#ble)）。
+- RFCOMM链路类型也称为串口通信协议（Serial Port Profile, [SPP](../../connectivity/bluetooth/terminology.md#serial-port-profile-spp串口通信协议)），适用于传统蓝牙（[BR](../../connectivity/bluetooth/terminology.md#basic-rate-br蓝牙基础速率)/[EDR](../../connectivity/bluetooth/terminology.md#enhanced-data-rate-edr蓝牙增强数据速率)）。
+- L2CAP链路类型适用于传统蓝牙（BR/EDR）和低功耗蓝牙（[BLE](../../connectivity/bluetooth/terminology.md#bluetooth-low-energy-ble低功耗蓝牙)）。
 
 通过[socket.sppConnect](#socketsppconnect)创建客户端套接字并向服务端发起连接。
 
@@ -93,7 +93,7 @@ try {
 ## socket.getL2capPsm<sup>20+</sup>
 getL2capPsm(serverSocket: number): number
 
-获取服务端L2CAP链路类型套接字的协议/服务多路复用器值（Protocol/Service Multiplexer, [PSM](../../connectivity/bluetooth/terminology.md#psm)），该值用于标识特定的服务数据传输通道。
+获取服务端L2CAP链路类型套接字的协议/服务多路复用器值（Protocol/Service Multiplexer, [PSM](../../connectivity/bluetooth/terminology.md#protocolservice-multiplexer-psm协议服务多路复用器)），该值用于标识特定的服务数据传输通道。
 
 >**说明：**
 >
@@ -200,7 +200,7 @@ sppConnect(deviceId: string, options: SppOptions, callback: AsyncCallback&lt;num
 
 | 参数名      | 类型                          | 必填   | 说明                             |
 | -------- | --------------------------- | ---- | ------------------------------ |
-| deviceId | string                      | 是    | 对端设备地址，例如："XX:XX:XX:XX:XX:XX"。|
+| deviceId | string                      | 是    | 对端设备地址，例如："11:22:33:44:55:66"。|
 | options   | [SppOptions](#sppoptions)     | 是    | 客户端套接字连接配置参数。                  |
 | callback | AsyncCallback&lt;number&gt; | 是    | 回调函数。当客户端发起连接成功，err为undefined，data为当前客户端套接字的ID，有效值为非负值；否则为错误对象。        |
 
@@ -236,7 +236,7 @@ let clientSocket = (code: BusinessError, number: number) => {
 // 以RFCOMM链路类型套接字为例
 let sppOption:socket.SppOptions = {uuid: '00001810-0000-1000-8000-00805F9B34FB', secure: false, type: socket.SppType.SPP_RFCOMM};
 try {
-    socket.sppConnect('XX:XX:XX:XX:XX:XX', sppOption, clientSocket);
+    socket.sppConnect('11:22:33:44:55:66', sppOption, clientSocket);
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }

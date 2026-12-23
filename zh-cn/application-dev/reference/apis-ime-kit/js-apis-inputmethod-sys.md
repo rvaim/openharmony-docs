@@ -38,7 +38,7 @@ switchInputMethod(bundleName: string, subtypeId?: string): Promise&lt;void&gt;
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
 |bundleName |  string| 是 | 目标输入法包名。 |
-|subtypeId |  string| 否 | 输入法子类型。 |
+|subtypeId |  string| 否 | 输入法子类型的ID。如果不设置该参数，则切换到使用默认子类型的目标输入法。 |
 
 **返回值：**
 
@@ -97,7 +97,7 @@ switchInputMethodWithSubtype();
 
 ## InputMethodSetting<sup>9+</sup>
 
-下列API均需使用[getSetting](./js-apis-inputmethod.md#inputmethodgetsetting9)获取到InputMethodSetting实例后，通过实例调用。
+下列API均需使用[getSetting()](./js-apis-inputmethod.md#inputmethodgetsetting9)获取到InputMethodSetting实例后，通过实例调用。
 
 ### on('imeShow')<sup>10+</sup>
 
@@ -343,7 +343,7 @@ enableInputMethod(bundleName: string, extensionName: string, enabledState: Enabl
   | -------- | -------- | -------- | -------- |
   | bundleName |  string | 是 | 输入法包名。 |
   | extensionName |  string | 是 | 输入法扩展名。 |
-  | enabledState |  [EnabledState](js-apis-inputmethod.md#enabledstate15) | 是 | 输入法启用状态。设置为BASIC_MODE表示启用基础模式，设置为FULL_EXPERIENCE_MODE表示启用完整体验模式。 |
+  | enabledState |  [EnabledState](js-apis-inputmethod.md#enabledstate15) | 是 | 输入法启用状态。设置为BASIC_MODE表示启用基础访问模式，设置为FULL_EXPERIENCE_MODE表示启用完整访问模式。 |
 
 **返回值：**
 
@@ -510,7 +510,7 @@ enableInputMethod(bundleName: string, extensionName: string, enabledState: Enabl
 | -------- | -------- | -------- | -------- |
 | bundleName | string | 是 | 输入法的包名。 |
 | extensionName | string | 是 | 输入法的扩展名。 |
-| enabledState | [EnabledState](js-apis-inputmethod.md#enabledstate15) | 是 | 要修改的启用状态。 |
+| enabledState | [EnabledState](js-apis-inputmethod.md#enabledstate15) | 是 | 要修改的启用状态。设置为BASIC_MODE表示启用基础访问模式，设置为FULL_EXPERIENCE_MODE表示启用完整访问模式。 |
 | userId | number | 否 | 用户ID。取值范围为有效用户的ID。如果不提供：<br>- 如果调用者不是用户0的应用，该值默认为调用者的用户ID。<br>- 如果调用者是用户0的应用，该值默认为主屏幕的前台用户ID。 |
 
 **返回值：**
@@ -794,7 +794,7 @@ inputMethod.getSetting().offImeChangeWithUserId();
 
 ## InputMethodController
 
-下列API示例中都需使用[getController](./js-apis-inputmethod.md#inputmethodgetcontroller9)获取到InputMethodController实例，再通过实例调用对应方法。
+下列API示例中都需使用[getController()](./js-apis-inputmethod.md#inputmethodgetcontroller9)获取到InputMethodController实例，再通过实例调用对应方法。
 
 ### showSoftKeyboard<sup>23+</sup>
 

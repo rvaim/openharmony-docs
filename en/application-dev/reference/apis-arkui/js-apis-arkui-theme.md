@@ -5,6 +5,7 @@
 <!--Designer: @fangzhiyuan1-->
 <!--Tester: @gouyuanyuan-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=3f351fc8648ac97a9ff826e6f679d8cc1612f837 translatedAt=2026-12-04T11:12:10.079Z pushedAt=2026-12-11T02:21:29.828Z nl=1 -->
 
 You can define a custom theme to apply to components in your application.
 
@@ -107,7 +108,7 @@ Defines a custom theme object.
 | Name                          | Type                                                | Read-Only | Optional | Description        |
 |-------------------------------|-----------------------------------------------------|-----|-----|------------|
 | colors | [CustomColors](#customcolors) | No  | Yes  | Custom light theme color resources.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| darkColors<sup>20+</sup> | [CustomDarkColors](#customdarkcolors20) | No  | Yes  | Custom dark theme color resources.<br>Note: If **darkColors** is not set, the **colors** configuration in light color mode is used and does not change with the system's dark/light color mode. If the corresponding color is set using the resources in the **dark** directory, the resources in the **dark** directory are preferentially used.<br>**Atomic service API**: This API can be used in atomic services since API version 20.|
+| darkColors<sup>20+</sup> | [CustomDarkColors](#customdarkcolors20) | No   | Yes   | Custom dark theme color resources.<br/>**Note:** If **darkColors** is not configured, the **colors** configuration for light mode is used, and the colors will not change with the system light/dark mode switch. If the corresponding colors are defined using resources from the **dark** directory, the resources in the **dark** directory take precedence.<br/>**Atomic service API:** This API can be used in atomic services since API version 20. |
 
 ## CustomColors
 
@@ -149,7 +150,7 @@ Implements a **ThemeControl** object to apply the custom theme to the components
 
 setDefaultTheme(theme: CustomTheme): void
 
-Sets a custom theme as the default, application-level theme, applying it to all components within the application. When using this API within a page, ensure that the API is called before the page's **build** API executes. When using this API within a UIAbility, ensure that the API is called in the callback after windowStage.[loadContent](./arkts-apis-window-WindowStage.md#loadcontent9) during the **onWindowStageCreate** lifecycle phase. For a complete implementation example, see [Setting Custom Theme Colors for Application Components](../../ui/theme_skinning.md#setting-custom-theme-colors-for-application-components).
+Sets a custom theme as the default, application-level theme, applying it to all components within the application. When using this API within a page, ensure that the API is called before the page's build API executes. When using this API within a UIAbility, ensure that the API is called in the callback after windowStage.[loadContent](./arkts-apis-window-WindowStage.md#loadcontent9) during the **onWindowStageCreate** lifecycle phase. For a complete implementation example, see [Setting Custom Theme Colors for Application Components](../../ui/theme-skinning.md#setting-custom-theme-colors-for-application-components).
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -159,7 +160,7 @@ Sets a custom theme as the default, application-level theme, applying it to all 
 
 | Name      | Type                          | Mandatory| Description            |
 |--------------|------------------------------|------|----------------|
-| theme | [CustomTheme](#customtheme)  | Yes   | Defines a custom theme object.|
+| theme | [CustomTheme](#customtheme)  | Yes    | Custom theme object. |
 
 ## Examples
 
@@ -171,8 +172,8 @@ This example demonstrates how to use [ThemeControl](#themecontrol).[setDefaultTh
 import { CustomTheme, CustomColors, ThemeControl } from '@kit.ArkUI';
 // Custom theme color
 class BlueColors implements CustomColors {
-  fontPrimary = '#FF707070'; // Level-1 text font color.
-  backgroundPrimary = '#FF2787D9'; // Level-1 background color.
+  fontPrimary = '#FF707070'; // Primary text font color.
+  backgroundPrimary = '#FF2787D9'; // Primary background color.
   brand = '#FFEEAAFF'; // Brand color.
 }
 

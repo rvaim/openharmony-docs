@@ -6,7 +6,7 @@
 <!--Designer: @yangcan18-->
 <!--Tester: @leiyuqian-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=608175d8fd85ddfce5e6f9d9b165b9d12862adb2 translatedAt=2026-08-01T00:31:44.136Z pushedAt=2026-08-03T03:26:16.985Z -->
+<!-- md-trans-meta sourceCommit=37a41c7e4764d3e7f831e1f47fc28c3acf56e6c1 translatedAt=2026-11-04T01:23:18.741Z pushedAt=2026-11-04T01:45:23.317Z nl=1 -->
 
 ArkUI provides four scrollable components: [Scroll](../reference/apis-arkui/arkui-ts/ts-container-scroll.md), [List](../reference/apis-arkui/arkui-ts/ts-container-list.md), [Grid](../reference/apis-arkui/arkui-ts/ts-container-grid.md), and [WaterFlow](../reference/apis-arkui/arkui-ts/ts-container-waterflow.md). Among them, **Scroll** does not support lazy loading. Although **List**, **Grid**, and **WaterFlow** support lazy loading with [LazyForEach](./rendering-control/arkts-rendering-control-lazyforeach.md), each supports only a specific layout mode. In actual service scenarios, a scrolling page often needs to mix multiple layout modes. For example, an e-commerce homepage may simultaneously contain multi-column grid category entries, waterfall product cards, and linear list recommendations; a social app feed may simultaneously contain text lists, nine-grid images, and video cards. In such cases, a single scrollable component cannot flexibly adapt and has certain limitations.
 
@@ -187,7 +187,7 @@ LazyVWaterFlowLayout() {
 
 **columnsTemplate** also supports automatic calculation of column count using the `repeat` keyword, with the format `'repeat(auto-fit/auto-fill/auto-stretch, track-size)'`, where `repeat`, `auto-fit`, `auto-fill`, and `auto-stretch` are keywords, and `track-size` is the column width, which supports units such as px, vp, and %. The default unit is vp, and unitless valid numbers are also supported. `track-size` must contain at least one valid column width.
 
-Unlike the **LazyVGridLayout** component, the **columnsTemplate** attribute of the **LazyVWaterFlowLayout** component also supports being set to an enumerated value of the [ItemFillPolicy](../reference/apis-arkui/arkui-ts/ts-types.md#itemfillpolicy22) type, in which case the column count is automatically determined based on the [grid container breakpoint](./arkts-layout-development-grid-layout.md#breakpoints) type corresponding to the component width. For example, when set to **ItemFillPolicy.BREAKPOINT_DEFAULT**, **LazyVWaterFlowLayout** displays 2 columns when the component width falls within the sm or smaller breakpoint range, 3 columns within the md breakpoint range, and 5 columns within the lg or larger breakpoint range, with each column being 1fr.
+The **columnsTemplate** attribute of the **LazyVWaterFlowLayout** component also supports being set to an enumeration value of the [ItemFillPolicy](../reference/apis-arkui/arkui-ts/ts-types.md#itemfillpolicy22) type. In this case, the column count is automatically determined based on the [grid container breakpoint](./arkts-layout-development-grid-layout.md#breakpoints) type corresponding to the content area width. For example, when it is set to ItemFillPolicy.BREAKPOINT_DEFAULT, **LazyVWaterFlowLayout** displays 2 columns when the content area width falls within the sm or smaller breakpoint range, 3 columns within the md breakpoint range, and 5 columns within the lg or larger breakpoint range, with each column being 1fr. Starting from API version 26.1.0, the [columnsTemplate](../reference/apis-arkui/arkui-ts/ts-container-lazyvgridlayout.md#columnstemplate-1) attribute of the **LazyVGridLayout** component also supports being set to the ItemFillPolicy type, and the mapping between breakpoints and column counts is consistent with that of **LazyVWaterFlowLayout**. The content area width used for breakpoint determination: content area width = component width − left and right padding ([padding](../reference/apis-arkui/arkui-ts/ts-universal-attributes-size.md#padding)) − the width of the left and right borders ([border](../reference/apis-arkui/arkui-ts/ts-universal-attributes-border.md#border)) that occupy the layout.
 
 | Mode | Example | Description |
 |------|------|------|
@@ -657,7 +657,7 @@ export struct LazyColumnLayoutNestedLazyLayout {
         Scroll() {
           LazyColumnLayout() {
             // Replace $r('app.string.lazyColumnLayout_nested_lazyLayout_following') with the actual resource file
-            // In this example, the value of this resource file is "Recommended Following"mended Following"
+            // In this example, the value of this resource file is "Recommended Following".
             Text($r('app.string.lazyColumnLayout_nested_lazyLayout_following'))
               .fontSize(14)
               .fontColor(Color.Gray)
@@ -669,7 +669,7 @@ export struct LazyColumnLayoutNestedLazyLayout {
                 Row() {
                   Text() {
                     // Replace $r('app.string.lazyColumnLayout_nested_lazyLayout_item') with the actual resource file
-                    // In this example, the value of this resource file is "List item" item"
+                    // In this example, the value of this resource file is "List item".
                     Span($r('app.string.lazyColumnLayout_nested_lazyLayout_item'))
                     Span(item.toString())
                   }
@@ -691,7 +691,7 @@ export struct LazyColumnLayoutNestedLazyLayout {
             .space(LengthMetrics.vp(10))
 
             // Replace $r('app.string.lazyColumnLayout_nested_lazyLayout_popular') with the actual resource file
-            // In this example, the value of this resource file is "Popular Categories"ar categories"
+            // In this example, the value of this resource file is "Popular Categories".
             Text($r('app.string.lazyColumnLayout_nested_lazyLayout_popular'))
               .fontSize(14)
               .fontColor(Color.Gray)
@@ -706,7 +706,7 @@ export struct LazyColumnLayoutNestedLazyLayout {
                     .fontColor([Color.Orange])
                   Text() {
                     // Replace $r('app.string.lazyColumnLayout_nested_lazyLayout_category') with the actual resource file
-                    // In this example, the value of this resource file is "Category"egory"
+                    // In this example, the value of this resource file is "Category".
                     Span($r('app.string.lazyColumnLayout_nested_lazyLayout_category'))
                     Span(item.toString())
                   }
@@ -728,7 +728,7 @@ export struct LazyColumnLayoutNestedLazyLayout {
             .columnsGap(LengthMetrics.vp(10))
 
             // Replace $r('app.string.lazyColumnLayout_nested_lazyLayout_recommend') with the actual resource file
-            // In this example, the value of this resource file is "Recommended for you"mended for you"
+            // In this example, the value of this resource file is "Recommended for you".
             Text($r('app.string.lazyColumnLayout_nested_lazyLayout_recommend'))
               .fontSize(14)
               .fontColor(Color.Gray)
@@ -738,8 +738,8 @@ export struct LazyColumnLayoutNestedLazyLayout {
             LazyVWaterFlowLayout() {
               LazyForEach(this.flowData, (item: number) => {
                 Text() {
-                  // Replace $r('app.string.lazyColumnLayout_nested_lazyLayout_recommendation') with the actual resource file
-                  // In this example, the value of this resource file is "Recommended content"mended content"
+                  // Replace $r('app.string.lazyColumnLayout_nested_lazyLayout_recommendation') with the actual resource file.
+                  // In this example, the value of this resource file is "Recommended content".
                   Span($r('app.string.lazyColumnLayout_nested_lazyLayout_recommendation'))
                   Span(item.toString())
                 }
@@ -778,7 +778,7 @@ export struct LazyColumnLayoutNestedLazyLayout {
     }
     .backgroundColor('#f1f2f3')
     // Replace $r('app.string.lazyColumnLayout_nested_lazyLayout_title') with the actual resource file
-    // In this example, the value of this resource file is "LazyColumnLayout nested lazy layout container"zy layout container"
+    // In this example, the value of this resource file is "LazyColumnLayout nested lazy layout container".
     .title($r('app.string.lazyColumnLayout_nested_lazyLayout_title'))
   }
 }
@@ -848,10 +848,10 @@ You can add a footer component to a lazy layout container using the [footer](../
 <!-- @[lazy_layout_footer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ScrollableComponent/entry/src/main/ets/pages/lazyLayout/LazyLayoutGroup.ets) -->
 
 ``` TypeScript
-// Outer footer: displays "No more content"e content"
+// Outer footer: displays "No more content"
 @Builder
 GroupFooterBuilder() {
-  // Replace $r('app.string.lazyLayout_no_more_content') with the actual resource file. In this example, the value of this resource file is "—— No more content ——"ontent ——"
+  // Replace $r('app.string.lazyLayout_no_more_content') with the actual resource file. In this example, the value of this resource file is "—— No more content ——".
   Text($r('app.string.lazyLayout_no_more_content'))
     .fontSize(14)
     .fontColor(Color.Gray)
@@ -867,7 +867,7 @@ build() {
           // ...
         }
         // ...
-        .footer(this.GroupFooterBuilder()) // Outer footer: displays "No more content"e content"
+        .footer(this.GroupFooterBuilder()) // Outer footer: displays "No more content".
       }
       .scrollable(ScrollDirection.Vertical)
       .width('100%')
@@ -881,9 +881,7 @@ build() {
 Through the [sticky](../reference/apis-arkui/arkui-ts/ts-container-lazyvgridlayout.md#sticky) attribute, you can make the [header](../reference/apis-arkui/arkui-ts/ts-container-lazyvgridlayout.md#header) or [footer](../reference/apis-arkui/arkui-ts/ts-container-lazyvgridlayout.md#footer) stick to the top or bottom of the visible area during the scrolling process, helping users identify the current content area while scrolling. The sticky attribute supports the following modes.
 
 - StickyStyle.Header: Only the header sticks to the top of the visible area, commonly used for group title sticking.
-
 - StickyStyle.Footer: Only the footer sticks to the bottom of the visible area, commonly used for summary information or action entry points sticking to the bottom.
-
 - StickyStyle.BOTH: Supports both the header sticking to the top and the footer sticking to the bottom simultaneously.
 
 **Figure 5** Example diagram of the three StickyStyle effects
@@ -1039,7 +1037,7 @@ export struct LazyLayoutGroup {
     .alignItems(VerticalAlign.Center)
   }
 
-  // Outer footer: displays "No more content"e content".
+  // Outer footer: displays "No more content".
   @Builder
   GroupFooterBuilder() {
     // Replace $r('app.string.lazyLayout_no_more_content') with the actual resource file. In this example, the value of this resource file is "—— No more content ——"

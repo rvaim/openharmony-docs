@@ -6,13 +6,13 @@
 <!--Designer: @zhanghaibo0-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=39ca26def5c22dc659f3dc0b76ef62a29421e77a translatedAt=2026-08-21T12:12:21.688Z pushedAt=2026-08-25T02:06:57.753Z -->
+<!-- md-trans-meta sourceCommit=ff8a796f6e3c9d9cc71e2c7cfb1c7898721d0c96 translatedAt=2026-12-16T08:50:35.484Z pushedAt=2026-12-18T02:27:30.881Z nl=1 -->
 
 ## Overview
 
 Provides immersive material types and API declarations for ArkUI on the native side, to implement immersive UI effects such as the blurred background in semi-transparent mode and light sensing interaction feedback.
 
-**File to include**: `<arkui/native_material.h>`
+**File to include**: <arkui/native_material.h>
 
 **Library**: libace_ndk.z.so
 
@@ -48,14 +48,16 @@ Provides immersive material types and API declarations for ArkUI on the native s
 | [ArkUI_MaterialLevel OH_ArkUI_NativeModule_GetGlobalMaterialLevel()](#oh_arkui_nativemodule_getglobalmateriallevel) | - | Obtains the global material level, which is related to the device computing power. This configuration item is defined by the device and cannot be modified.|
 | [ArkUI_ImmersiveMaterialHandle OH_ArkUI_NativeModule_ImmersiveMaterial_Create(ArkUI_ImmersiveStyle style)](#oh_arkui_nativemodule_immersivematerial_create) | - | Creates an immersive material object with a specified style. The material level of the created object follows the global material level, which can be obtained through [OH_ArkUI_NativeModule_GetGlobalMaterialLevel](#oh_arkui_nativemodule_getglobalmateriallevel). It is recommended to call [OH_ArkUI_NativeModule_GetSystemMaterialSupported](#oh_arkui_nativemodule_getsystemmaterialsupported) first to check whether the device supports system materials. If the device does not support system materials, setting the material through the [NODE_SYSTEM_MATERIAL](./capi-native-node-h-nodeattributetype-animator.md#node_system_material) attribute will have no effect. |
 | [void OH_ArkUI_NativeModule_ImmersiveMaterial_Destroy(ArkUI_ImmersiveMaterialHandle material)](#oh_arkui_nativemodule_immersivematerial_destroy) | - | Destroys the immersive material object.|
-| [ArkUI_ErrorCode OH_ArkUI_NativeModule_ImmersiveMaterial_SetStyle(ArkUI_ImmersiveMaterialHandle material, ArkUI_ImmersiveStyle style)](#oh_arkui_nativemodule_immersivematerial_setstyle) | - | Sets a style for an immersive material object. This attribute is valid only for display effects of devices with high- and mid-level computing power. It does not take effect for devices with low-level computing power, but no error is reported. On devices with low-level computing power, the material affects attributes such as the background color and border, which are not controlled by the style parameters. |
+| [ArkUI_ErrorCode OH_ArkUI_NativeModule_ImmersiveMaterial_SetStyle(ArkUI_ImmersiveMaterialHandle material, ArkUI_ImmersiveStyle style)](#oh_arkui_nativemodule_immersivematerial_setstyle) | - | Sets a style for an immersive material object. This attribute is valid only for display effects (filter and shadow) of devices with high- and mid-level computing power. It does not take effect for devices with low-level computing power, but no error is reported. On devices with low-level computing power, the material affects attributes such as the background color and border, which are not controlled by the style parameters. |
 | [ArkUI_ErrorCode OH_ArkUI_NativeModule_ImmersiveMaterial_GetStyle(ArkUI_ImmersiveMaterialHandle material, ArkUI_ImmersiveStyle* style)](#oh_arkui_nativemodule_immersivematerial_getstyle) | - | Obtains the style of an immersive material object.|
 | [ArkUI_ErrorCode OH_ArkUI_NativeModule_ImmersiveMaterial_SetMaterialColor(ArkUI_ImmersiveMaterialHandle material, uint32_t color)](#oh_arkui_nativemodule_immersivematerial_setmaterialcolor) | - | Sets a material color for an immersive material object. This attribute is valid for the filter and shadow display effects on devices with all computing power levels. If not set, the default value **0** is used, indicating the transparent color. |
 | [ArkUI_ErrorCode OH_ArkUI_NativeModule_ImmersiveMaterial_GetMaterialColor(ArkUI_ImmersiveMaterialHandle material, uint32_t* color)](#oh_arkui_nativemodule_immersivematerial_getmaterialcolor) | - | Obtains the material color of an immersive material object.|
+| [ArkUI_ErrorCode OH_ArkUI_NativeModule_ImmersiveMaterial_SetColorMode(ArkUI_ImmersiveMaterialHandle material, ArkUI_ColorMode colorMode)](#oh_arkui_nativemodule_immersivematerial_setcolormode) | - | Sets the material color mode of an immersive material object. When set to a value other than **ARKUI_COLOR_MODE_SYSTEM**, the light and dark colors of the material no longer change with the theme, and the priority is higher than that of [WithTheme](arkui-ts/ts-container-with-theme.md), [colorInvert](arkts-apis-uimaterial.md#immersiveoptions), and the system light and dark theme. This setting only affects the material effect and does not affect child components or other attributes. If not set, the default value is [ARKUI_COLOR_MODE_SYSTEM](capi-native-type-h.md#arkui_colormode). |
+| [ArkUI_ErrorCode OH_ArkUI_NativeModule_ImmersiveMaterial_GetColorMode(ArkUI_ImmersiveMaterialHandle material, ArkUI_ColorMode* colorMode)](#oh_arkui_nativemodule_immersivematerial_getcolormode) | - | Obtains the material color mode of an immersive material object. |
 | [ArkUI_ErrorCode OH_ArkUI_NativeModule_ImmersiveMaterial_SetApplyShadow(ArkUI_ImmersiveMaterialHandle material, bool applyShadow)](#oh_arkui_nativemodule_immersivematerial_setapplyshadow) | - | Sets whether to apply a shadow to an immersive material object. This parameter takes effect for materials of all levels. If the value is **true**, the shadow effect in the material takes effect, which takes precedence over the common shadow attribute. It is applicable to the scenario where the shadow of the material is used. When the value is **false**, the common shadow attribute takes effect, and the material has no shadow effect. It is applicable to the scenario where the custom shadow effect needs to be used to replace the material shadow. If this parameter is not set, the default value **true** is used.|
 | [ArkUI_ErrorCode OH_ArkUI_NativeModule_ImmersiveMaterial_GetApplyShadow(ArkUI_ImmersiveMaterialHandle material, bool* applyShadow)](#oh_arkui_nativemodule_immersivematerial_getapplyshadow) | - | Obtains whether a shadow is applied to an immersive material object. If this attribute has never been explicitly set, the default value **true** is returned.|
 | [ArkUI_ErrorCode OH_ArkUI_NativeModule_ImmersiveMaterial_SetInteractive(ArkUI_ImmersiveMaterialHandle material, bool interactive)](#oh_arkui_nativemodule_immersivematerial_setinteractive) | - | Sets whether an immersive material object can be interactively deformed. This parameter takes effect for materials of all levels. If this parameter is set to **true**, the material can be interactively deformed. If this parameter is set to **false**, the material cannot be interactively deformed. If this parameter is not set, the component behavior is followed.|
-| [ArkUI_ErrorCode OH_ArkUI_NativeModule_ImmersiveMaterial_GetInteractive(ArkUI_ImmersiveMaterialHandle material, bool* interactive)](#oh_arkui_nativemodule_immersivematerial_getinteractive) | - | Obtains whether an immersive material object can be interactively deformed. If this attribute has never been set, call **OH_ArkUI_NativeModule_ImmersiveMaterial_SetInteractive** first to set this attribute before obtaining it. Otherwise, the API returns [ARKUI_ERROR_CODE_PARAM_ERROR](./capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode). |
+| [ArkUI_ErrorCode OH_ArkUI_NativeModule_ImmersiveMaterial_GetInteractive(ArkUI_ImmersiveMaterialHandle material, bool* interactive)](#oh_arkui_nativemodule_immersivematerial_getinteractive) | - | Obtains whether an immersive material object can be interactively deformed. You are advised to call [OH_ArkUI_NativeModule_ImmersiveMaterial_SetInteractive](#oh_arkui_nativemodule_immersivematerial_setinteractive) to set this attribute before calling this API. If this attribute has never been set, [ARKUI_ERROR_CODE_PARAM_ERROR](./capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) will be returned. |
 | [ArkUI_LightEffectOptionsHandle OH_ArkUI_NativeModule_LightEffectOptions_Create()](#oh_arkui_nativemodule_lighteffectoptions_create) | - | Creates a light sensing interaction effect configuration object, which is used to configure the effect of highlighted feedback upon touch for an immersive material. The default color is white (0xffffffff).|
 | [void OH_ArkUI_NativeModule_LightEffectOptions_Destroy(ArkUI_LightEffectOptionsHandle options)](#oh_arkui_nativemodule_lighteffectoptions_destroy) | - | Destroys the light sensing interaction effect configuration object.|
 | [ArkUI_ErrorCode OH_ArkUI_NativeModule_LightEffectOptions_SetColor(ArkUI_LightEffectOptionsHandle options, uint32_t color)](#oh_arkui_nativemodule_lighteffectoptions_setcolor) | - | Sets a color for the light sensing interaction effect. If this parameter is not set, the default color is white (0xffffffff).|
@@ -280,7 +282,57 @@ Obtains the material color of an immersive material object.
 
 | Type| Description|
 | -- | -- |
-| [ArkUI_ErrorCode](./capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Returns [ARKUI_ERROR_CODE_NO_ERROR](./capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](./capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if a parameter error occurs (**material** or **color** is **NULL**). Ensure that both **material** and **color** are valid pointers. |
+| [ArkUI_ErrorCode](./capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Returns [ARKUI_ERROR_CODE_NO_ERROR](./capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](./capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if a parameter error occurs (**material** or **color** is **NULL**). Ensure that both **material** and **color** are valid pointers.<br>Returns [ARKUI_ERROR_CODE_PARAM_ERROR](./capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if this attribute has never been set. |
+
+### OH_ArkUI_NativeModule_ImmersiveMaterial_SetColorMode()
+
+```c
+ArkUI_ErrorCode OH_ArkUI_NativeModule_ImmersiveMaterial_SetColorMode(ArkUI_ImmersiveMaterialHandle material, ArkUI_ColorMode colorMode)
+```
+
+**Description**
+
+Sets the material color mode of an immersive material object. When set to a value other than **ARKUI_COLOR_MODE_SYSTEM**, the light and dark colors of the material no longer change with the theme, and the priority is higher than that of [WithTheme](arkui-ts/ts-container-with-theme.md), [colorInvert](arkts-apis-uimaterial.md#immersiveoptions), and the system light and dark theme. This setting only affects the material effect and does not affect child components or other attributes. If not set, the default value is [ARKUI_COLOR_MODE_SYSTEM](capi-native-type-h.md#arkui_colormode).
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [ArkUI_ImmersiveMaterialHandle](./capi-arkui-nativemodule-arkui-immersivematerialhandle.md) material | Pointer to the immersive material object.<br>If **material** is **NULL**, the API returns the error code [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode). |
+| [ArkUI_ColorMode](capi-native-type-h.md#arkui_colormode) colorMode | Material color mode.<br>If a value outside the valid range is passed in, the error code [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) is returned. |
+
+**Returns**
+
+| Type | Description |
+| -- | -- |
+| [ArkUI_ErrorCode](./capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Returns [ARKUI_ERROR_CODE_NO_ERROR](./capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](./capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if a parameter error occurs (**material** is **NULL** or **colorMode** is outside the valid range). Ensure that **material** is a valid pointer and **colorMode** is a valid enumerated value. |
+
+### OH_ArkUI_NativeModule_ImmersiveMaterial_GetColorMode()
+
+```c
+ArkUI_ErrorCode OH_ArkUI_NativeModule_ImmersiveMaterial_GetColorMode(ArkUI_ImmersiveMaterialHandle material, ArkUI_ColorMode* colorMode)
+```
+
+**Description**
+
+Obtains the material color mode of an immersive material object.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [ArkUI_ImmersiveMaterialHandle](./capi-arkui-nativemodule-arkui-immersivematerialhandle.md) material | Pointer to the immersive material object. |
+| [ArkUI_ColorMode](capi-native-type-h.md#arkui_colormode)* colorMode | Pointer to the variable used to receive the color mode of the material. |
+
+**Returns**
+
+| Type | Description |
+| -- | -- |
+| [ArkUI_ErrorCode](./capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Returns [ARKUI_ERROR_CODE_NO_ERROR](./capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](./capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if a parameter error occurs (**material** or **colorMode** is **NULL**). Ensure that both **material** and **colorMode** are valid pointers. |
 
 ### OH_ArkUI_NativeModule_ImmersiveMaterial_SetApplyShadow()
 

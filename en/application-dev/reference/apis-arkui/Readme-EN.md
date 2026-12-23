@@ -5,7 +5,7 @@
 <!--Designer: @tsj_20201-->
 <!--Tester: @fredyuan912-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=7de03cfbcae05b8742b86957c66bf822463293e7 translatedAt=2026-09-17T08:21:43.462Z pushedAt=2026-09-17T08:30:09.484Z -->
+<!-- md-trans-meta sourceCommit=f5de8934c2038be1a4aa7ad4d6c831a306fa46fd translatedAt=2026-12-15T08:33:16.791Z pushedAt=2026-12-17T07:01:20.161Z nl=1 -->
 
 - ArkTS API<!--arkui-arkts-->
   - UI<!--ui-->
@@ -18,6 +18,7 @@
     - [@ohos.arkui.inspector (Layout Callback)](js-apis-arkui-inspector.md)
     - [@ohos.arkui.node (Custom Node)](js-apis-arkui-node.md)
     - [@ohos.arkui.observer (Observer)](js-apis-arkui-observer.md)
+    - [@ohos.arkui.placeholderRegister (Scrolling Placeholder Registration)](arkts-apis-placeholderregister.md)
     - [@ohos.arkui.Prefetcher (Prefetching)](js-apis-arkui-Prefetcher.md)
     - [@ohos.arkui.shape (Shape)](js-apis-arkui-shape.md)
     - [@ohos.arkui.theme (Theme)](js-apis-arkui-theme.md)
@@ -166,6 +167,7 @@
       - [Key Event](arkui-ts/ts-universal-events-key.md)
       - [Crown Event](arkui-ts/ts-universal-events-crown.md)
       - [Focus Axis Event](arkui-ts/ts-universal-events-focus-axis.md)
+      - [Touchpad Raw Event](arkui-ts/ts-universal-events-touchpad.md)
     - Interaction Response Events<!--interaction-events-->
       - [Click Event](arkui-ts/ts-universal-events-click.md)
       - [Drag Event](arkui-ts/ts-universal-events-drag-drop.md)
@@ -174,7 +176,7 @@
       <!--DelEnd-->
       - [Focus Event](arkui-ts/ts-universal-focus-event.md)
       - [Hover Event](arkui-ts/ts-universal-events-hover.md)
-      - [Component Keyboard Shortcut Event](arkui-ts/ts-universal-events-keyboardshortcut.md)
+      - [Keyboard Shortcut Event](arkui-ts/ts-universal-events-keyboardshortcut.md)
       - [Keyboard Determination Event](arkui-ts/ts-universal-events-onneedsoftkeyboard.md)
     - Interactive Event Dispatch Control<!--event-dispatch-control-->
       - [Custom Event Interception](arkui-ts/ts-universal-attributes-on-touch-intercept.md)
@@ -204,6 +206,9 @@
       - [Layout Constraints](arkui-ts/ts-universal-attributes-layout-constraints.md)
       - [Flex Layout](arkui-ts/ts-universal-attributes-flex-layout.md)
       - [Safe Area](arkui-ts/ts-universal-attributes-expand-safe-area.md)
+      <!--Del-->
+      - [Safe Area (System API)](arkui-ts/ts-universal-attributes-expand-safe-area-sys.md)
+      <!--DelEnd-->
       - [Component-Level Pixel Rounding](arkui-ts/ts-universal-attributes-pixelRoundForComponent.md)
       - [Page-Level Pixel Rounding](arkui-ts/ts-universal-attributes-pixelRoundForPage.md)
       - [Border Styling](arkui-ts/ts-universal-attributes-border.md)
@@ -237,6 +242,7 @@
       - [Hover Effect](arkui-ts/ts-universal-attributes-hover-effect.md)
       - [Click Sound Effect](arkui-ts/ts-universal-attributes-click-sound.md)
       - [Smart Gesture Response](arkui-ts/ts-universal-attributes-smart-gesture-shortcut.md)
+      - [Agent Input Control](arkui-ts/ts-universal-attributes-agent-control-mode.md)
       - Touch Interaction Control<!--touch-interactions-->
         - [Touch Target](arkui-ts/ts-universal-attributes-touch-target.md)
         - [Hit Test Control](arkui-ts/ts-universal-attributes-hit-test-behavior.md)
@@ -336,13 +342,25 @@
   - Navigation and Switching<!--navigation-and-switching-->
     - [Indicator](arkui-ts/ts-swiper-components-indicator.md)
     - [Navigation](arkui-ts/ts-basic-components-navigation.md)
+    <!--Del-->
+    - [Navigation (System API)](arkui-ts/ts-basic-components-navigation-sys.md)
+    <!--DelEnd-->
     - [NavDestination](arkui-ts/ts-basic-components-navdestination.md)
+    <!--Del-->
+    - [NavDestination (System API)](arkui-ts/ts-basic-components-navdestination-sys.md)
+    <!--DelEnd-->
     - [MultiNavigation](arkui-ts/ohos-arkui-advanced-MultiNavigation.md)
     - [Tabs](arkui-ts/ts-container-tabs.md)
     - [TabContent](arkui-ts/ts-container-tabcontent.md)
     - [ToolBarItem](arkui-ts/ts-basic-components-toolbaritem.md)
+    <!--Del-->
+    - [Tabs (System API)](arkui-ts/ts-container-tabs-sys.md)
+    <!--DelEnd-->
   - Buttons and Selections<!--buttons-and-selections-->
     - [Button](arkui-ts/ts-basic-components-button.md)
+    <!--Del-->
+    - [Button (System API)](arkui-ts/ts-basic-components-button-sys.md)
+    <!--DelEnd-->
     - [Toggle](arkui-ts/ts-basic-components-toggle.md)
     - [Checkbox](arkui-ts/ts-basic-components-checkbox.md)
     - [CheckboxGroup](arkui-ts/ts-basic-components-checkboxgroup.md)
@@ -380,8 +398,10 @@
     - [Text Component Common APIs](arkui-ts/ts-text-common.md)
     <!--Del-->
     - [Text Component Common APIs (System API)](arkui-ts/ts-text-common-sys.md)
+    - [Text (System API)](arkui-ts/ts-basic-components-text-sys.md)
     - [TextInput (System API)](arkui-ts/ts-basic-components-textinput-sys.md)
     - [TextArea (System API)](arkui-ts/ts-basic-components-textarea-sys.md)
+    - [SymbolGlyph (System API)](arkui-ts/ts-basic-components-symbolGlyph-sys.md)
     - [Styled String (System API)](arkui-ts/ts-universal-styled-string-sys.md)
     - [RichEditor (System API)](arkui-ts/ts-basic-components-richeditor-sys.md)
     <!--DelEnd-->
@@ -549,7 +569,7 @@
       - [@ReusableV2: Component Reuse V2](arkui-ts/ts-custom-component-decorator-reusablev2.md)
       - [@Styles: Component Reuse Styles](arkui-ts/ts-custom-component-decorator-styles.md)
       - [wrapBuilder: Wrapping a Global @Builder](arkui-ts/ts-universal-wrapBuilder.md)
-      - [mutableBuilder](arkui-ts/ts-universal-mutableBuilder.md)
+      - [mutableBuilder: Dynamic Update of Global @Builder](arkui-ts/ts-universal-mutableBuilder.md)
   - Component Preview<!--component-preview-->
     - [Component Preview](arkui-ts/ts-universal-component-previewer.md)
   - System Preset UI Component Library<!--system-preset-ui-component-library-->
@@ -557,6 +577,12 @@
     - [ChipV2](arkui-ts/ohos-arkui-advanced-ChipV2.md)
     - [ChipGroup](arkui-ts/ohos-arkui-advanced-ChipGroup.md)
     - [ChipGroupV2](arkui-ts/ohos-arkui-advanced-ChipGroupV2.md)
+    <!--Del-->
+    - [Chip (System API)](arkui-ts/ohos-arkui-advanced-Chip-sys.md)
+    - [ChipV2 (System API)](arkui-ts/ohos-arkui-advanced-ChipV2-sys.md)
+    - [ChipGroup (System API)](arkui-ts/ohos-arkui-advanced-ChipGroup-sys.md)
+    - [ChipGroupV2 (System API)](arkui-ts/ohos-arkui-advanced-ChipGroupV2-sys.md)
+    <!--DelEnd-->
     - [ComposeListItem](arkui-ts/ohos-arkui-advanced-ComposeListItem.md)
     - [ComposeListItemV2](arkui-ts/ohos-arkui-advanced-ComposeListItemV2.md)
     - [ComposeTitleBar](arkui-ts/ohos-arkui-advanced-ComposeTitleBar.md)
@@ -579,6 +605,10 @@
     - [ProgressButtonV2](arkui-ts/ohos-arkui-advanced-ProgressButtonV2.md)
     - [SegmentButton](arkui-ts/ohos-arkui-advanced-SegmentButton.md)
     - [SegmentButtonV2](arkui-ts/ohos-arkui-advanced-SegmentButtonV2.md)
+    <!--Del-->
+    - [SegmentButton (System API)](arkui-ts/ohos-arkui-advanced-SegmentButton-sys.md)
+    - [SegmentButtonV2 (System API)](arkui-ts/ohos-arkui-advanced-SegmentButtonV2-sys.md)
+    <!--DelEnd-->
     - [SelectTitleBar](arkui-ts/ohos-arkui-advanced-SelectTitleBar.md)
     - [SelectionMenu](arkui-ts/ohos-arkui-advanced-SelectionMenu.md)
     - [SplitLayout](arkui-ts/ohos-arkui-advanced-SplitLayout.md)
@@ -588,12 +618,16 @@
     - [SwipeRefresherV2](arkui-ts/ohos-arkui-advanced-SwipeRefresherV2.md)
     - [TabTitleBar](arkui-ts/ohos-arkui-advanced-TabTitleBar.md)
     - [ToolBar](arkui-ts/ohos-arkui-advanced-ToolBar.md)
+    - [ToolBarContainer](arkui-ts/ohos-arkui-advanced-ToolBarContainer.md)
     - [ToolBarV2](arkui-ts/ohos-arkui-advanced-ToolBarV2.md)
     - [TreeView](arkui-ts/ohos-arkui-advanced-TreeView.md)
     - [TreeViewV2](arkui-ts/ohos-arkui-advanced-TreeViewV2.md)
     - [advanced.Counter](arkui-ts/ohos-arkui-advanced-Counter.md)
     - [CounterV2](arkui-ts/ohos-arkui-advanced-CounterV2.md)
     - [DatePickerComponent](arkui-ts/ohos-arkui-advanced-DatePickerComponent.md)
+    <!--Del-->
+    - [ToolBarV2 (System API)](arkui-ts/ohos-arkui-advanced-ToolBarV2-sys.md)
+    <!--DelEnd-->
   - State Management and Rendering Control<!--state-management-and-rendering-control-->
     - [State Management with Application-Level Variables](arkui-ts/ts-state-management.md)
     - [Built-in Environment Variables](arkui-ts/ts-state-management-environment-variables.md)
@@ -642,6 +676,7 @@
     - [Pixel Units](arkui-ts/ts-pixel-units.md)
     - [Enums](arkui-ts/ts-appendix-enums.md)
     - [Common Event Callbacks](arkui-ts/ts-uicommonevent.md)
+    - [Global Color Picking](arkui-ts/ts-colorpickercontroller.md)
     <!--Del-->
     - [Enums (System API)](arkui-ts/ts-appendix-enums-sys.md)
     <!--DelEnd-->
@@ -684,6 +719,7 @@
     - [ArkUI_RenderNodeUtils](capi-arkui-rendernodeutils.md)
   - Header Files<!--arkui-headerfile-->
     - [common_attributes.h](capi-common-attributes-h.md)
+    - [common_type.h](capi-common-type-h.md)
     - [drag_and_drop.h](capi-drag-and-drop-h.md)
     - [drawable_descriptor.h](capi-drawable-descriptor-h.md)
     - [image.h](capi-image-h.md)
@@ -745,6 +781,9 @@
     - [text_area.h](capi-text-area-h.md)
     - [swiper.h](capi-swiper-h.md)
     - [water_flow.h](capi-water-flow-h.md)
+    - [ui_event_injection.h](capi-ui-event-injection-h.md)
+    - [ui_info_collection.h](capi-ui-info-collection-h.md)
+    - [ui_json_wrapper.h](capi-ui-json-wrapper-h.md)
     - [ui_input_event.h](capi-ui-input-event-h.md)
     - [oh_window.h](capi-oh-window-h.md)
     - [oh_window_comm.h](capi-oh-window-comm-h.md)
@@ -759,6 +798,10 @@
     - [ArkUI_NodeEvent](capi-arkui-nativemodule-arkui-nodeevent.md)
     - [ArkUI_Context](capi-arkui-nativemodule-arkui-context.md)
     - [ArkUI_Context\*](capi-arkui-nativemodule-arkui-context8h.md)
+    - [OH_ArkUI_NativeModule_ImageCollection](capi-arkui-nativemodule-oh-arkui-nativemodule-imagecollection.md)
+    - [OH_ArkUI_NativeModule_UIAgentTreeRequest](capi-arkui-nativemodule-oh-arkui-nativemodule-uiagenttreerequest.md)
+    - [OH_ArkUI_NativeModule_UIContentChangeEvent](capi-arkui-nativemodule-oh-arkui-nativemodule-uicontentchangeevent.md)
+    - [OH_ArkUI_NativeModule_UIJsonWrapper](capi-arkui-nativemodule-oh-arkui-nativemodule-uijsonwrapper.md)
     - [ArkUI_DragEvent](capi-arkui-nativemodule-arkui-dragevent.md)
     - [ArkUI_DragPreviewOption](capi-arkui-nativemodule-arkui-dragpreviewoption.md)
     - [ArkUI_DragAction](capi-arkui-nativemodule-arkui-dragaction.md)
@@ -780,6 +823,10 @@
     - [ArkUI_AnimatorEvent](capi-arkui-nativemodule-arkui-animatorevent.md)
     - [ArkUI_AnimatorOnFrameEvent](capi-arkui-nativemodule-arkui-animatoronframeevent.md)
     - [ArkUI_TransitionEffect](capi-arkui-nativemodule-arkui-transitioneffect.md)
+    - [OH_ArkUI_PropertyAnimation*](capi-arkui-nativemodule-arkui-propertyanimation8h.md)
+    - [OH_ArkUI_KeyframeAnimation*](capi-arkui-nativemodule-arkui-keyframeanimation8h.md)
+    - [OH_ArkUI_PathAnimation*](capi-arkui-nativemodule-arkui-pathanimation8h.md)
+    - [OH_ArkUI_AnimationGroup*](capi-arkui-nativemodule-arkui-animationgroup8h.md)
     - [ArkUI_NativeDialogAPI_1](capi-arkui-nativemodule-arkui-nativedialogapi-1.md)
     - [ArkUI_NativeDialogAPI_2](capi-arkui-nativemodule-arkui-nativedialogapi-2.md)
     - [ArkUI_NativeDialogAPI_3](capi-arkui-nativemodule-arkui-nativedialogapi-3.md)
@@ -822,7 +869,7 @@
     - [OH_NativeXComponent_ExtraMouseEventInfo](capi-oh-nativexcomponent-native-xcomponent-oh-nativexcomponent-extramouseeventinfo.md)
     - [OH_ArkUI_SurfaceHolder](capi-oh-nativexcomponent-native-xcomponent-oh-arkui-surfaceholder.md)
     - [OH_ArkUI_SurfaceCallback](capi-oh-nativexcomponent-native-xcomponent-oh-arkui-surfacecallback.md)
-    - [OHNativeWindow](capi-oh-nativexcomponent-native-xcomponent-nativewindow.md)
+    - [NativeWindow](capi-oh-nativexcomponent-native-xcomponent-nativewindow.md)
     - [ArkUI_XComponentSurfaceConfig](capi-oh-nativexcomponent-native-xcomponent-arkui-xcomponentsurfaceconfig.md)
     - [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)
     - [ArkUI_NodeComponentEvent](capi-arkui-nativemodule-arkui-nodecomponentevent.md)
@@ -854,7 +901,6 @@
     - [ArkUI_NativeDialog](capi-arkui-nativemodule-arkui-nativedialog.md)
     - [ArkUI_LayoutConstraint](capi-arkui-nativemodule-arkui-layoutconstraint.md)
     - [ArkUI_DrawContext](capi-arkui-nativemodule-arkui-drawcontext.md)
-    - [ArkUI_Node](capi-arkui-nativemodule-arkui-node-descriptor.md)
     - [ArkUI_Node*](capi-arkui-nativemodule-arkui-node8h.md)
     - [ArkUI_NativeDialog*](capi-arkui-nativemodule-arkui-nativedialog8h.md)
     - [ArkUI_WaterFlowSectionOption](capi-arkui-nativemodule-arkui-waterflowsectionoption.md)
@@ -922,6 +968,8 @@
     - [WindowManager_WindowSnapshotConfig](capi-windowmanager-windowmanager-windowsnapshotconfig.md)
     - [OH_WindowManager_FrameMetrics](capi-windowmanager-oh-windowmanager-framemetrics.md)
     - [OH_WindowManager_DensityInfo](capi-windowmanager-oh-windowmanager-densityinfo.md)
+    - [OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md)
+    - [OH_WindowManager_WindowInfoArray](capi-windowmanager-oh-windowmanager-windowinfoarray.md)
     - [NativeDisplayManager_Rect](capi-nativedisplaymanager-rect.md)
     - [NativeDisplayManager_WaterfallDisplayAreaRects](capi-nativedisplaymanager-waterfalldisplayarearects.md)
     - [NativeDisplayManager_CutoutInfo](capi-nativedisplaymanager-cutoutinfo.md)
@@ -930,11 +978,11 @@
     - [NativeDisplayManager_DisplayInfo](capi-nativedisplaymanager-displayinfo.md)
     - [NativeDisplayManager_DisplaysInfo](capi-nativedisplaymanager-displaysinfo.md)
     - [ArkUI_CircleShape](capi-arkui-nativemodule-arkui-circleshapeoption.md)
-    - [ArkUI_ColorAnimatableProperty](capi-arkui-nativemodule-arkui-coloranimatablepropertyhandle.md)
-    - [ArkUI_ColorProperty](capi-arkui-nativemodule-arkui-colorpropertyhandle.md)
+    - [ArkUI_ColorAnimatableProperty*](capi-arkui-nativemodule-arkui-coloranimatablepropertyhandle.md)
+    - [ArkUI_ColorProperty*](capi-arkui-nativemodule-arkui-colorpropertyhandle.md)
     - [ArkUI_CommandPath](capi-arkui-nativemodule-arkui-commandpathoption.md)
-    - [ArkUI_FloatAnimatableProperty](capi-arkui-nativemodule-arkui-floatanimatablepropertyhandle.md)
-    - [ArkUI_FloatProperty](capi-arkui-nativemodule-arkui-floatpropertyhandle.md)
+    - [ArkUI_FloatAnimatableProperty*](capi-arkui-nativemodule-arkui-floatanimatablepropertyhandle.md)
+    - [ArkUI_FloatProperty*](capi-arkui-nativemodule-arkui-floatpropertyhandle.md)
     - [ArkUI_ImmersiveMaterial](./capi-arkui-nativemodule-arkui-immersivematerial.md)
     - [ArkUI_ImmersiveMaterial*](./capi-arkui-nativemodule-arkui-immersivematerialhandle.md)
     - [ArkUI_LightEffectOptions](./capi-arkui-nativemodule-arkui-lighteffectoptions.md)
@@ -944,14 +992,14 @@
     - [ArkUI_NodeBorderStyle](capi-arkui-nativemodule-arkui-nodeborderstyleoption.md)
     - [ArkUI_NodeBorderWidth](capi-arkui-nativemodule-arkui-nodeborderwidthoption.md)
     - [ArkUI_RectShape](capi-arkui-nativemodule-arkui-rectshapeoption.md)
-    - [ArkUI_RenderContentModifier](capi-arkui-nativemodule-arkui-rendercontentmodifierhandle.md)
+    - [ArkUI_RenderContentModifier*](capi-arkui-nativemodule-arkui-rendercontentmodifierhandle.md)
     - [ArkUI_RenderNodeClipOption](capi-arkui-nativemodule-arkui-rendernodeclipoption.md)
-    - [ArkUI_RenderNode](capi-arkui-nativemodule-arkui-rendernodehandle.md)
+    - [ArkUI_RenderNode*](capi-arkui-nativemodule-arkui-rendernodehandle.md)
     - [ArkUI_RenderNodeMaskOption](capi-arkui-nativemodule-arkui-rendernodemaskoption.md)
     - [ArkUI_RenderBlurStyleOption](capi-arkui-nativemodule-arkui-rendernodeblurstyleoption.md)
     - [ArkUI_RoundRectShape](capi-arkui-nativemodule-arkui-roundrectshapeoption.md)
-    - [ArkUI_Vector2AnimatableProperty](capi-arkui-nativemodule-arkui-vector2animatablepropertyhandle.md)
-    - [ArkUI_Vector2Property](capi-arkui-nativemodule-arkui-vector2propertyhandle.md)
+    - [ArkUI_Vector2AnimatableProperty*](capi-arkui-nativemodule-arkui-vector2animatablepropertyhandle.md)
+    - [ArkUI_Vector2Property*](capi-arkui-nativemodule-arkui-vector2propertyhandle.md)
     - [ArkUI_ContentTransitionEffect](capi-arkui-nativemodule-arkui-contenttransitioneffect.md)
     - [ArkUI_CoastingAxisEvent](capi-arkui-nativemodule-arkui-coastingaxisevent.md)
     - [ArkUI_GridItemRect](capi-arkui-nativemodule-arkui-griditemrect.md)
@@ -960,7 +1008,7 @@
     - [ArkUI_TouchTestInfo](capi-arkui-nativemodule-arkui-touchtestinfo.md)
     - [ArkUI_TouchTestInfoItem](capi-arkui-nativemodule-arkui-touchtestinfoitem.md)
     - [ArkUI_TouchTestInfoItem\*](capi-arkui-nativemodule-arkui-touchtestinfoitemhandle.md)
-    - [ArkUI_TouchTestInfoItemHandle](capi-arkui-nativemodule-arkui-touchtestinfoitemhandlearray.md)
+    - [ArkUI_TouchTestInfoItemHandle*](capi-arkui-nativemodule-arkui-touchtestinfoitemhandlearray.md)
     - [ArkUI_TextMenuItem](capi-arkui-nativemodule-arkui-textmenuitem.md)
     - [ArkUI_TextMenuItemArray](capi-arkui-nativemodule-arkui-textmenuitemarray.md)
     - [ArkUI_TextEditMenuOptions](capi-arkui-nativemodule-arkui-texteditmenuoptions.md)
@@ -969,6 +1017,7 @@
     - [ArkUI_PickerIndicatorBackground](capi-arkui-nativemodule-arkui-pickerindicatorbackground.md)
     - [ArkUI_PickerIndicatorDivider](capi-arkui-nativemodule-arkui-pickerindicatordivider.md)
     - [ArkUI_PickerIndicatorStyle](capi-arkui-nativemodule-arkui-pickerindicatorstyle.md)
+    - [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)
     - [OH_ArkUI_DecorationStyleOptions](capi-arkui-nativemodule-oh-arkui-decorationstyleoptions.md)
     - [OH_ArkUI_TextDataDetectorConfig](capi-arkui-nativemodule-oh-arkui-textdatadetectorconfig.md)
     - [OH_ArkUI_TextEditorSelectionMenuOptions](capi-arkui-nativemodule-oh-arkui-texteditorselectionmenuoptions.md)
@@ -976,6 +1025,7 @@
     - [OH_ArkUI_TextEditorStyledStringController](capi-arkui-nativemodule-oh-arkui-texteditorstyledstringcontroller.md)
     - [OH_ArkUI_TextEditorParagraphStyle](capi-arkui-nativemodule-oh-arkui-texteditorparagraphstyle.md)
     - [OH_ArkUI_ShadowOptions](capi-arkui-nativemodule-oh-arkui-shadowoptions.md)
+    - [OH_ArkUI_LinearGradientBlurOptions](capi-arkui-nativemodule-oh-arkui-lineargradientbluroptions.md)
     - [OH_ArkUI_TextEditorTextStyle](capi-arkui-nativemodule-oh-arkui-texteditortextstyle.md)
     - [OH_ArkUI_TextController](capi-arkui-nativemodule-oh-arkui-textcontroller.md)
     - [ArkUI_NativeGestureAPI_3](capi-arkui-nativemodule-arkui-nativegestureapi-3.md)
@@ -983,6 +1033,9 @@
     - [OH_ArkUI_LinearGradientOptions](capi-arkui-nativemodule-oh-arkui-lineargradientoptions.md)
     - [OH_ArkUI_RadialGradientOptions](capi-arkui-nativemodule-oh-arkui-radialgradientoptions.md)
     - [OH_ArkUI_NativeModule_LineSpacingOptions](capi-arkui-nativemodule-oh-arkui-nativemodule-linespacingoptions.md)
+    - [OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)
+    - [OH_ArkUI_ApplicationShortcutCallbackInfo](capi-arkui-nativemodule-oh-arkui-applicationshortcutcallbackinfo.md)
+    - [OH_ArkUI_PickedColorInfo](capi-arkui-nativemodule-oh-arkui-pickedcolorinfo.md)
 - Error Codes<!--arkui-arkts-errcode-->
   - UI<!--arkui-ui-arkts-errcode-->
     - [API Call Error Codes](errorcode-internal.md)
@@ -1014,10 +1067,9 @@
     - [DrawableDescriptor Error Codes](errorcode-drawable-descriptor.md)
     - [Environment Variable Error Codes](errorcode-env.md)
     - [Color Inversion Error Codes](errorcode-force-dark.md)
+    - [Animation and Visual Effect Error Codes](errorcode-animation.md)
   - Graphics<!--arkui-graphics-images-arkts-errcode-->
     - [Display Error Codes](errorcode-display.md)
     - [Window Error Codes](errorcode-window.md)
   - UI Compilation<!--arkui-compile-arkts-errcode-->
     - [Compilation Error Codes](errorcode-arkui-compile.md)
-
-<!--no_check-->

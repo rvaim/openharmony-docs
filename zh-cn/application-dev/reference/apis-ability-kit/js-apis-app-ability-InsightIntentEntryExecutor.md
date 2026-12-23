@@ -35,8 +35,8 @@ import { InsightIntentEntryExecutor } from '@kit.AbilityKit';
 | -------- | -------- | -------- | -------- | -------- |
 | executeMode | [insightIntent.ExecuteMode](./js-apis-app-ability-insightIntent.md#executemode) | 否 | 否 | 表示意图执行模式。即拉起绑定的Ability组件时支持的执行模式。 |
 | context | [InsightIntentContext](./js-apis-app-ability-insightIntentContext.md) | 否 | 否 | 表示意图执行上下文。 |
-| windowStage | [window.WindowStage](../apis-arkui/arkts-apis-window-WindowStage.md) | 否 | 是 | 表示windowStage实例对象，和[onWindowStageCreate](./js-apis-app-ability-uiAbility.md#onwindowstagecreate)接口的windowStage实例是同一个，可用于加载意图执行的页面。仅当executeMode字段取值为UI_ABILITY_FOREGROUND（即意图执行需要将UIAbility显示在前台时），该属性生效。 |
-| uiExtensionSession | [UIExtensionContentSession](./js-apis-app-ability-uiExtensionContentSession.md) | 否 | 是 | 表示UIExtensionContentSession实例对象，和[onSessionCreate](./js-apis-app-ability-uiExtensionAbility.md#onsessioncreate)接口的UIExtensionContentSession实例是同一个，可用于加载意图执行的页面。仅当executeMode字段取值为UI_EXTENSION_ABILITY（即意图执行需要拉起UIExtensionAbility时），该属性生效。 |
+| windowStage | [window.WindowStage](../apis-arkui/arkts-apis-window-WindowStage.md) | 否 | 是 | 表示windowStage实例对象，和[onWindowStageCreate()](./js-apis-app-ability-uiAbility.md#onwindowstagecreate)接口的windowStage实例是同一个，可用于加载意图执行的页面。仅当executeMode字段取值为UI_ABILITY_FOREGROUND（即意图执行需要将UIAbility显示在前台时），该属性生效。 |
+| uiExtensionSession | [UIExtensionContentSession](./js-apis-app-ability-uiExtensionContentSession.md) | 否 | 是 | 表示UIExtensionContentSession实例对象，和[onSessionCreate()](./js-apis-app-ability-uiExtensionAbility.md#onsessioncreate)接口的UIExtensionContentSession实例是同一个，可用于加载意图执行的页面。仅当executeMode字段取值为UI_EXTENSION_ABILITY（即意图执行需要拉起UIExtensionAbility时），该属性生效。 |
 
 ### onExecute
 
@@ -48,10 +48,10 @@ onExecute(): Promise\<insightIntent.IntentResult\<T>>
 
 | 意图执行模式 | 接口调用时机和顺序 |
 | ----------- | -----------------|
-| [UI_ABILITY_FOREGROUND](./js-apis-app-ability-insightIntent.md#executemode)<br/>UIAbility前台模式 | - 若UIAbility（用户界面应用组件）冷启动，意图执行时UIAbility生命周期触发顺序：[onCreate](./js-apis-app-ability-uiAbility.md#oncreate)、[onWindowStageCreate](./js-apis-app-ability-uiAbility.md#onwindowstagecreate)、onExecute、[onForeground](./js-apis-app-ability-uiAbility.md#onforeground)。<br/>- 若UIAbility热启动，且启动时UIAbility处于后台，意图执行时UIAbility生命周期触发顺序：[onNewWant](./js-apis-app-ability-uiAbility.md#onnewwant)、onExecute、[onForeground](./js-apis-app-ability-uiAbility.md#onforeground)。<br/>- 若UIAbility热启动，且启动时UIAbility处于前台，意图执行时UIAbility生命周期触发顺序：onExecute。 |
-| [UI_ABILITY_BACKGROUND](./js-apis-app-ability-insightIntent.md#executemode)<br/>UIAbility后台模式 | - 若UIAbility冷启动，意图执行时UIAbility生命周期触发顺序：[onCreate](./js-apis-app-ability-uiAbility.md#oncreate)、onExecute、[onBackground](./js-apis-app-ability-uiAbility.md#onbackground)。<br/>- 若UIAbility热启动，意图执行时UIAbility生命周期触发顺序：onExecute。 |
-| [UI_EXTENSION_ABILITY](./js-apis-app-ability-insightIntent.md#executemode)<br />UIExtension模式 | 意图执行时UIExtensionAbility生命周期触发顺序：[onCreate](./js-apis-app-ability-uiExtensionAbility.md#oncreate)、[onSessionCreate](./js-apis-app-ability-uiExtensionAbility.md#onsessioncreate)、onExecute、[onForeground](./js-apis-app-ability-uiExtensionAbility.md#onforeground)。 |
-|<!--DelRow-->[SERVICE_EXTENSION_ABILITY](./js-apis-app-ability-insightIntent-sys.md#executemode)<br />ServiceExtension模式 | 意图执行时ServiceExtensionAbility生命周期触发顺序：[onCreate](./js-apis-app-ability-serviceExtensionAbility-sys.md#oncreate)、[onRequest](./js-apis-app-ability-serviceExtensionAbility-sys.md#onrequest)、onExecute。 |
+| [UI_ABILITY_FOREGROUND](./js-apis-app-ability-insightIntent.md#executemode)<br/>UIAbility前台模式 | - 若UIAbility（用户界面应用组件）冷启动，意图执行时UIAbility生命周期触发顺序：[onCreate()](./js-apis-app-ability-uiAbility.md#oncreate)、[onWindowStageCreate()](./js-apis-app-ability-uiAbility.md#onwindowstagecreate)、onExecute()、[onForeground()](./js-apis-app-ability-uiAbility.md#onforeground)。<br/>- 若UIAbility热启动，且启动时UIAbility处于后台，意图执行时UIAbility生命周期触发顺序：[onNewWant()](./js-apis-app-ability-uiAbility.md#onnewwant)、onExecute()、[onForeground()](./js-apis-app-ability-uiAbility.md#onforeground)。<br/>- 若UIAbility热启动，且启动时UIAbility处于前台，意图执行时UIAbility生命周期触发顺序：onExecute()。 |
+| [UI_ABILITY_BACKGROUND](./js-apis-app-ability-insightIntent.md#executemode)<br/>UIAbility后台模式 | - 若UIAbility冷启动，意图执行时UIAbility生命周期触发顺序：[onCreate()](./js-apis-app-ability-uiAbility.md#oncreate)、onExecute()、[onBackground()](./js-apis-app-ability-uiAbility.md#onbackground)。<br/>- 若UIAbility热启动，意图执行时UIAbility生命周期触发顺序：onExecute()。 |
+| [UI_EXTENSION_ABILITY](./js-apis-app-ability-insightIntent.md#executemode)<br />UIExtension模式 | 意图执行时UIExtensionAbility生命周期触发顺序：[onCreate()](./js-apis-app-ability-uiExtensionAbility.md#oncreate)、[onSessionCreate()](./js-apis-app-ability-uiExtensionAbility.md#onsessioncreate)、onExecute()、[onForeground()](./js-apis-app-ability-uiExtensionAbility.md#onforeground)。 |
+|<!--DelRow-->[SERVICE_EXTENSION_ABILITY](./js-apis-app-ability-insightIntent-sys.md#executemode)<br />ServiceExtension模式 | 意图执行时ServiceExtensionAbility生命周期触发顺序：[onCreate()](./js-apis-app-ability-serviceExtensionAbility-sys.md#oncreate)、[onRequest()](./js-apis-app-ability-serviceExtensionAbility-sys.md#onrequest)、onExecute()。 |
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.AbilityCore
 
@@ -123,3 +123,32 @@ export default class PlayMusicDemo extends InsightIntentEntryExecutor<string> {
   }
 }
 ```
+
+### onExecute
+
+onExecute(executionContext: InsightIntentExecutionContext): Promise\<insightIntent.IntentResult\<T>>
+
+当AI入口触发意图执行时，系统拉起绑定的Ability组件并触发本回调，同时传入按次隔离的执行上下文。子类应重写本重载以接收取消通知（包括调用方取消、用户取消、超时或系统取消），并建议方法内部通过该上下文注册取消监听器（利用闭包捕获本次执行的业务上下文）。
+
+**触发与注入条件**：仅当意图在[EntryIntentDecoratorInfo](./js-apis-app-ability-InsightIntentDecorator.md#entryintentdecoratorinfo)中声明了可取消能力（**cancellable**为true）时，系统才会在实现方进程重建并注入executionContext，同时该意图纳入取消链路。无论取消源自调用方（通过insightIntentDriver.execute()并经ExecuteParam.cancellationSignal传入CancellationSignal）还是系统侧（如超时或资源约束），上下文中的cancellationSignal都会同步反映取消状态并触发监听器。
+
+若子类未重写本重载，默认实现会自动回退到无上下文版本的[onExecute()](#onexecute)，存量代码可正常兼容运行（仅不感知取消状态）。若意图未声明可取消能力，系统不会注入执行上下文，而是直接调用无参的[onExecute()](#onexecute)入口。
+
+**起始版本**：26.1.0
+
+**系统能力**：SystemCapability.Ability.AbilityRuntime.AbilityCore
+
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | -------- | -------- | -------- |
+| executionContext | [InsightIntentExecutionContext](./js-apis-app-ability-insightIntentExecutor.md#insightintentexecutioncontext) | 是 | 系统在实现方进程重建的按次执行上下文，仅当意图声明了可取消能力时注入。通过[setOnCancelListener()](./js-apis-app-ability-insightIntentExecutor.md#setoncancellistener)注册取消监听器，接收取消通知（调用方/用户/超时/系统）；在同步循环中轮询[isCancelled()](./js-apis-app-ability-insightIntentExecutor.md#iscancelled)。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -------- | -------- |
+| Promise\<[insightIntent.IntentResult\<T>](./js-apis-app-ability-insightIntent.md#intentresultt20)> | Promise对象。返回[insightIntent.IntentResult\<T>](./js-apis-app-ability-insightIntent.md#intentresultt20)对象，表示意图执行结果。 |
+

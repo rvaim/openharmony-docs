@@ -6,7 +6,7 @@
 <!--Designer: @wenxiaolin-->
 <!--Tester: @zs_111-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=37e87e28b1f57566fffb557016c871f107cbe03a translatedAt=2026-09-08T07:26:48.679Z pushedAt=2026-09-08T11:25:00.920Z -->
+<!-- md-trans-meta sourceCommit=7f1ac8ba04f5aabf3d932ef3556f30fee5cbbf55 translatedAt=2026-12-15T02:27:29.050Z pushedAt=2026-12-18T02:34:54.615Z nl=1 -->
 
 The **secureElement** module provides APIs for managing secure elements (SEs). SEs include the Embedded SE (eSE) and SIM on a device. The SE service mentioned in this topic is an **SEService** instance. For details, see [createService](#omapicreateservice12).
 
@@ -223,7 +223,7 @@ function secureElementDemo() {
                 return;
             }
             hilog.info(0x0000, 'testTag', 'seservice state connected');
-        }).catch((error : BusinessError) => {
+        }).catch((error: BusinessError) => {
             hilog.error(0x0000, 'testTag', 'createService error %{public}s', JSON.stringify(error));
         });
         omapi.on('stateChanged', seStateOnCb);
@@ -412,7 +412,7 @@ let seService : omapi.SEService;
 
 try {
     let version = seService.getVersion();
-    hilog.error(0x0000, 'testTag', 'version %{public}s', JSON.stringify(version));
+    hilog.info(0x0000, 'testTag', 'version %{public}s', JSON.stringify(version));
 } catch (error) {
     hilog.error(0x0000, 'testTag', 'getVersion error %{public}s', JSON.stringify(error));
 }
@@ -437,7 +437,7 @@ Obtains the name of this reader. The name is **SIM** for a SIM reader, **SIM2** 
 
 **Error codes**
 
-For details about error codes, see [NFC Error Codes](errorcode-nfc.md).
+For details about the error codes, see [SecureElement Error Codes](errorcode-se.md).
 
 | ID| Error Message                                 |
 | -------- | ----------------------------------------- |

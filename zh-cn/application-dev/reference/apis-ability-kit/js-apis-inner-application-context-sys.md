@@ -31,9 +31,9 @@ createBundleContext(bundleName: string): Context
 
 > **说明：**
 >
-> Stage模型多module的情况下可能发生资源id冲突的情况，建议使用[application.createModuleContext](./js-apis-app-ability-application-sys.md#applicationcreatemodulecontext)替代。
+> Stage模型多module的情况下可能发生资源id冲突的情况，建议使用[application.createModuleContext()](./js-apis-app-ability-application-sys.md#applicationcreatemodulecontext)替代。
 >
-> 从API version 9 开始支持，从API version 12 开始废弃，建议使用[application.createBundleContext](./js-apis-app-ability-application-sys.md#applicationcreatebundlecontext)替代。
+> 从API version 9 开始支持，从API version 12 开始废弃，建议使用[application.createBundleContext()](./js-apis-app-ability-application-sys.md#applicationcreatebundlecontext)替代。
 
 **系统接口**：此接口为系统接口。
 
@@ -61,7 +61,7 @@ createBundleContext(bundleName: string): Context
 | ------- | -------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 
 **示例：**
 
@@ -90,7 +90,7 @@ createModuleContext(bundleName: string, moduleName: string): Context
 
 > **说明：**
 >
-> 从API version 9 开始支持，从API version 12 开始废弃，建议使用[application.createModuleContext](./js-apis-app-ability-application-sys.md#applicationcreatemodulecontext)替代。
+> 从API version 9 开始支持，从API version 12 开始废弃，建议使用[application.createModuleContext()](./js-apis-app-ability-application-sys.md#applicationcreatemodulecontext)替代。
 
 **系统接口**：此接口为系统接口。
 
@@ -115,7 +115,7 @@ createModuleContext(bundleName: string, moduleName: string): Context
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 
 **示例：**
 
@@ -169,7 +169,7 @@ createModuleResourceManager(bundleName: string, moduleName: string): resmgr.Reso
 | ------- | -------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 
 **示例：**
 
@@ -213,7 +213,7 @@ createSystemHspModuleResourceManager(bundleName: string, moduleName: string): re
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 | 16400001 | The input bundleName is not a system HSP. |
 
 **示例：**

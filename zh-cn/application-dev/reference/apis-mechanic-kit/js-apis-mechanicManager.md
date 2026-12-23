@@ -4,7 +4,7 @@
 <!--Owner: @qxqxqxqxqx-->
 <!--Designer: @peter__1024-->
 <!--Tester: @Aullar-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 本模块提供与机械体设备交互的能力，包括设备连接状态监听、跟踪控制和跟踪状态监听功能。
 
@@ -429,6 +429,9 @@ console.info(`isSupported: ${isSupported}`);
 | 名称         | 值  | 说明              |
 | ----------- | ---- | --------------- |
 | GIMBAL_DEVICE | 0 | 便携式云台设备。 |
+| DESKTOP_GIMBAL_DEVICE | 1 | 桌面云台。 |
+| WHEELED_BASE_DEVICE | 2 | 轮式底座。 |
+| POCKET_GIMBAL_CAMERA_DEVICE | 3 | 口袋云台相机。 |
 
 ## AttachState
 

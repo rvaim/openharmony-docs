@@ -28,7 +28,7 @@ LazyDynamicLayout适用于以下典型场景。
 
 ## 约束与限制
 
-1. LazyDynamicLayout需要配合可滚动父组件使用，仅限于[List](../reference/apis-arkui/arkui-ts/ts-container-list.md)、[Scroll](../reference/apis-arkui/arkui-ts/ts-container-scroll.md)、[WaterFlow](../reference/apis-arkui/arkui-ts/ts-container-waterflow.md)、[FlowItem](../reference/apis-arkui/arkui-ts/ts-container-flowitem.md)或[LazyColumnLayout](../reference/apis-arkui/arkui-ts/ts-container-lazycolumnlayout.md)，并支持使用自定义组件或[NodeContainer](../reference/apis-arkui/arkui-ts/ts-basic-components-nodecontainer.md)组件封装后应用在上述组件中。
+1. LazyDynamicLayout需要配合父可滚动组件使用，仅限于[List](../reference/apis-arkui/arkui-ts/ts-container-list.md)、[Scroll](../reference/apis-arkui/arkui-ts/ts-container-scroll.md)或[WaterFlow](../reference/apis-arkui/arkui-ts/ts-container-waterflow.md)，并支持使用[FlowItem](../reference/apis-arkui/arkui-ts/ts-container-flowitem.md)、[LazyColumnLayout](../reference/apis-arkui/arkui-ts/ts-container-lazycolumnlayout.md)、自定义组件或[NodeContainer](../reference/apis-arkui/arkui-ts/ts-basic-components-nodecontainer.md)组件封装后应用在上述父可滚动组件中。
 
 2. LazyDynamicLayout在不同父组件下的懒加载支持条件如下。
 
@@ -95,7 +95,9 @@ export class LazyColumnLayoutAlgorithm extends LazyCustomLayoutAlgorithm {
   private anchorChildRelativePos: number = 0;        // 锚点位置（正向距内容顶部，反向距内容底部）
 ```
 
-定义内边距变量用于存储容器的内边距信息。通过[getUserConfigPadding](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuserconfigpadding12)方法获取用户设置的padding属性值，该方法返回的[LengthMetrics](../reference/apis-arkui/js-apis-arkui-graphics.md#lengthmetrics12)类型需要转换为像素值。
+定义内边距变量用于存储容器的内边距信息。通过[getUserConfigPadding](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuserconfigpadding12)方法获取用户设置的padding属性值，该方法返回Edges\<LengthMetrics>类型（[LengthMetrics](../reference/apis-arkui/js-apis-arkui-graphics.md#lengthmetrics12)），各内边距为LengthMetrics类型，需要转换为像素值。
+
+<!-- @[lazy_custom_layout_algorithm_update_padding_convert](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ScrollableComponent/entry/src/main/ets/pages/lazyCustomLayout/LazyColumnLayoutAlgorithm.ets) -->
 
 ``` TypeScript
 private updatePadding(self: FrameNode, constraint: LayoutConstraint): void {
@@ -269,8 +271,8 @@ onMeasure(self: FrameNode, constraint: LayoutConstraint, helper?: LazyLayoutHelp
 
         测量完成后，锚点子组件的位置可能已经发生变化。需要计算新位置：
 
-        - 正向滚动时，新位置是锚点元素的start值，即锚点子组件距离总高度顶部的位置。
-        - 反向滚动时，新位置是锚点元素距离总高度底部的距离。
+        - 正向滚动时，新位置是锚点子组件的start值，即锚点子组件距离总高度顶部的位置。
+        - 反向滚动时，新位置是锚点子组件距离总高度底部的距离。
 
     - 调整滚动位置。
 
@@ -493,9 +495,9 @@ onMeasure(self: FrameNode, constraint: LayoutConstraint, helper?: LazyLayoutHelp
     | [getViewStart](../reference/apis-arkui/js-apis-arkui-lazyLayoutAlgorithm.md#getviewstart) | 获取可视区域的起始位置（相对于LazyDynamicLayout内容区域顶部）。 |
     | [getViewEnd](../reference/apis-arkui/js-apis-arkui-lazyLayoutAlgorithm.md#getviewend) | 获取可视区域的结束位置。 |
     | [getLazyLayoutDirection](../reference/apis-arkui/js-apis-arkui-lazyLayoutAlgorithm.md#getlazylayoutdirection) | 获取当前布局方向。FORWARD表示正向布局（从上到下），BACKWARD表示反向布局（从下到上）。 |
-    | [setAdjustedOffset](../reference/apis-arkui/js-apis-arkui-lazyLayoutAlgorithm.md#setadjustedoffset) | 设置偏移调整量。用于布局参数变化后调整滚动位置，使锚点子组件在可视区域内的相对位置保持不变；正向布局时锚点为可视区域第一个子组件，反向布局时为可视区域最后一个子组件。 |
+    | [setAdjustedOffset](../reference/apis-arkui/js-apis-arkui-lazyLayoutAlgorithm.md#setadjustedoffset) | 设置偏移调整量。用于布局参数变化后调整滚动位置，使锚点子组件在可视区域内的相对位置保持不变；正向滚动时锚点为可视区域第一个子组件，反向滚动时为可视区域最后一个子组件。 |
     | [setChildrenInactive](../reference/apis-arkui/js-apis-arkui-lazyLayoutAlgorithm.md#setchildreninactive) | 将指定索引的子组件设置为非激活态。非激活态的子组件会被回收，释放内存。 |
-    | [getUserConfigPadding](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuserconfigpadding12) | 获取用户设置的padding属性值。返回LengthMetrics类型，需要转换为像素值。 |
+    | [getUserConfigPadding](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuserconfigpadding12) | 获取用户设置的padding属性值。返回Edges\<LengthMetrics>类型，各内边距为LengthMetrics类型，需要转换为像素值 |
     | [setMeasuredSize](../reference/apis-arkui/js-apis-arkui-frameNode.md#setmeasuredsize12) | 设置组件的测量大小。 |
 
 ### 实现onLayout方法
@@ -629,7 +631,7 @@ LazyDynamicLayout(this.lazyAlgorithm) {
 <!--RP1-->
 完整示例请参考[自定义懒加载单列布局示例](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ScrollableComponent/entry/src/main/ets/pages/lazyCustomLayout/CustomLazyColumnLayoutSample.ets)。
 <!--RP1End-->
-上述示例中，点击底部按钮可以切换行间距。由于布局算法中实现了[setAdjustedOffset](../reference/apis-arkui/js-apis-arkui-lazyLayoutAlgorithm.md#setadjustedoffset)调整逻辑，切换间距后锚点子组件（正向布局时为可视区域第一个子组件，反向布局时为可视区域最后一个子组件）的位置保持不变，避免了滚动跳动。
+上述示例中，点击底部按钮可以切换行间距。由于布局算法中实现了[setAdjustedOffset](../reference/apis-arkui/js-apis-arkui-lazyLayoutAlgorithm.md#setadjustedoffset)调整逻辑，切换间距后锚点子组件（正向滚动时为可视区域第一个子组件，反向滚动时为可视区域最后一个子组件）的位置保持不变，避免了滚动跳动。
 
 ![LazyDynamicLayout1.gif](figures/customLazyColumnLayout.gif)
 

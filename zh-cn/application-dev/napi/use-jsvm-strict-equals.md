@@ -1,6 +1,6 @@
 ---
-kits: ["ArkTS / 方舟编程语言"]
-description: "介绍使用OH_JSVM_StrictEquals判断两个JavaScript值是否严格相等的方法，语义等同JS的===操作符，不做类型转换。"
+kits: ["ArkTS Kit / 方舟编程语言"]
+description: "介绍使用OH_JSVM_StrictEquals()判断两个JavaScript值是否严格相等的方法，语义等同JS的===操作符，不做类型转换。"
 keywords: [OH_JSVM_StrictEquals, 严格相等, 值比较, 相等性判断, JSVM_Value, 类型相同]
 doctype: guide
 status: active
@@ -9,8 +9,8 @@ status: active
 # 使用JSVM-API判断给定的两个JS value是否严格相等
 <!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @yuanxiaogou-->
-<!--Designer: @knightaoko-->
+<!--Owner: @lijin1039-->
+<!--Designer: @lijin1039-->
 <!--Tester: @test_lzz-->
 <!--Adviser: @k1ngqaquuu-->
 
@@ -32,7 +32,7 @@ JSVM-API 中的函数用于判断两个 JavaScript 值是否严格相等，类�
 
 JSVM-API接口开发流程参考[使用JSVM-API实现JS与C/C++语言交互开发流程](use-jsvm-process.md)，本文仅对接口对应C++相关代码进行展示。
 
-### OH_JSVM_StrictEquals
+### OH_JSVM_StrictEquals()
 
 判断给定的两个JS value是否严格相等。
 

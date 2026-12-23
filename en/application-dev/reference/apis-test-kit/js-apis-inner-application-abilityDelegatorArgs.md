@@ -6,7 +6,7 @@
 <!--Designer: @li-weifeng2024-->
 <!--Tester: @lixueqing513-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=3710d9e6218f1ff30d75ca1e496a60e0f8529dc7 translatedAt=2026-11-03T01:19:03.990Z pushedAt=2026-11-03T03:28:36.397Z nl=1 -->
+<!-- md-trans-meta sourceCommit=e32f147b5c016fb857819dc595e6adf3ed512c42 translatedAt=2026-12-15T01:33:20.682Z pushedAt=2026-12-18T01:32:52.091Z nl=1 -->
 
 **AbilityDelegatorArgs** encapsulates and provides test case parameters, which are obtained by calling [getArguments](js-apis-app-ability-abilityDelegatorRegistry.md#abilitydelegatorregistrygetarguments) in **AbilityDelegatorRegistry**. The parameters include key test parameters such as **bundleName**, **parameters**, and **testCaseNames**. This module provides a standard way to access parameters for test scripts.
  
@@ -16,7 +16,7 @@ This module is applicable to scenarios where test parameters need to be obtained
 > 
 > The initial APIs of this module are supported since API version 8. Newly added APIs will be marked with a superscript to indicate their earliest API version. 
 > 
-> The APIs of this module can be used only in <!--RP1-->[JsUnit](../../application-test/unittest-guidelines.md)<!--RP1End-->.
+> The APIs of this module can be used only in the <!--RP1-->[unit test framework](https://developer.huawei.com/consumer/en/doc/doccenter-capabilities/unittest-guidelines)<!--RP1End-->.
 
 ## Modules to Import
 

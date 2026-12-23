@@ -6,7 +6,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=cc0fc565309f1feee1e8ea853938538a7ace0021 translatedAt=2026-09-15T02:17:54.376Z pushedAt=2026-09-15T06:41:52.327Z -->
+<!-- md-trans-meta sourceCommit=8b681e99164dad8c628cf747150cb98724f64f25 translatedAt=2026-12-15T01:25:48.724Z pushedAt=2026-12-18T02:02:18.244Z nl=1 -->
 
 The **access** module provides APIs for enabling and disabling Bluetooth and obtaining the Bluetooth status.
 
@@ -27,9 +27,7 @@ enableBluetooth(): void
 Enables Bluetooth.
 
 - When this API is called, a dialog box is displayed, asking you whether to enable Bluetooth. If your application needs to detect the user's action in operating the Bluetooth switch dialog, you are advised to use [access.enableBluetoothAsync](#accessenablebluetoothasync20).
-
 - You can obtain the Bluetooth switch status through the [access.on('stateChange')](#accessonstatechange) callback.
-
 - You are advised to call this API only when the Bluetooth switch status is [STATE_OFF](#bluetoothstate). (You can call [access.getState](#accessgetstate) to check the Bluetooth switch status.)
 
 **Required permissions**: ohos.permission.ACCESS_BLUETOOTH
@@ -66,11 +64,8 @@ try {
 enableBluetoothAsync(): Promise&lt;void&gt;
 
 Enables Bluetooth. This API uses a promise to return the result.
-
 - When this API is called, a dialog box is displayed, asking you whether to enable Bluetooth. Allows the application to detect the user's action in operating the Bluetooth switch dialog.
-
 - You can obtain the Bluetooth switch status through the [access.on('stateChange')](#accessonstatechange) callback.
-
 - You are advised to call this API only when the Bluetooth switch status is [STATE_OFF](#bluetoothstate). (You can call [access.getState](#accessgetstate) to check the Bluetooth switch status.)
 
 **Required permissions**: ohos.permission.ACCESS_BLUETOOTH
@@ -94,8 +89,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | 201      | Permission denied.         |
 | 801      | Capability not supported.  |
 | 2900001  | Service stopped.           |
-| 2900013  | The user does not respond. |
-| 2900014  | User refuse the action.    |
+| 2900013  | The user did not respond. |
+| 2900014  | The user refused the action.    |
 | 2900099  | Operation failed.          |
 
 **Example**
@@ -119,11 +114,8 @@ try {
 disableBluetooth(): void
 
 Disables Bluetooth.
-
 - When this API is called, a dialog box is displayed, asking you whether to disable Bluetooth. If your application needs to detect the user's action in operating the Bluetooth switch dialog, you are advised to use [access.disableBluetoothAsync](#accessdisablebluetoothasync20).
-
 - You can obtain the Bluetooth switch status through the [access.on('stateChange')](#accessonstatechange) callback.
-
 - You are advised to call this API only when the Bluetooth switch status is [STATE_ON](#bluetoothstate). (You can call [access.getState](#accessgetstate) to check the Bluetooth switch status.)
 
 **Required permissions**: ohos.permission.ACCESS_BLUETOOTH
@@ -160,11 +152,8 @@ try {
 disableBluetoothAsync(): Promise&lt;void&gt;
 
 Disables Bluetooth. This API uses a promise to return the result.
-
 - When this API is called, a dialog box is displayed, asking you whether to disable Bluetooth. Allows the application to detect the user's action in operating the Bluetooth switch dialog.
-
 - You can obtain the Bluetooth switch status through the [access.on('stateChange')](#accessonstatechange) callback.
-
 - You are advised to call this API only when the Bluetooth switch status is [STATE_ON](#bluetoothstate). (You can call [access.getState](#accessgetstate) to check the Bluetooth switch status.)
 
 **Required permissions**: ohos.permission.ACCESS_BLUETOOTH
@@ -188,8 +177,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | 201      | Permission denied.         |
 | 801      | Capability not supported.  |
 | 2900001  | Service stopped.           |
-| 2900013  | The user does not respond. |
-| 2900014  | User refuse the action.    |
+| 2900013  | The user did not respond. |
+| 2900014  | The user refused the action.    |
 | 2900099  | Operation failed.          |
 
 **Example**
@@ -215,7 +204,6 @@ getState(): BluetoothState
 Obtains the Bluetooth state.
 
 **Required permissions**:
-
 - API versions 10 to 12: ohos.permission.ACCESS_BLUETOOTH
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
@@ -257,7 +245,6 @@ on(type: 'stateChange', callback: Callback&lt;BluetoothState&gt;): void
 Enables listening for Bluetooth status change events of the local device. This API uses an asynchronous callback to return the result. Since API version 18, the **ohos.permission.ACCESS_BLUETOOTH** permission is no longer verified.
 
 **Required permissions**:
-
 - API versions 10 to 17: ohos.permission.ACCESS_BLUETOOTH
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
@@ -275,8 +262,9 @@ Enables listening for Bluetooth status change events of the local device. This A
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Bluetooth Error Codes](errorcode-bluetoothManager.md).
 
-|ID  | Error Message          |
+|ID   | Error Message           |
 | -------- | ------------------ |
+|201 | Permission denied.<br>Applicable versions: 10-17 |
 |401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
 |801 | Capability not supported.          |
 |2900099   | Operation failed.  |
@@ -303,7 +291,6 @@ off(type: 'stateChange', callback?: Callback&lt;BluetoothState&gt;): void
 Disables listening for Bluetooth status change events of the local device. Since API version 18, the **ohos.permission.ACCESS_BLUETOOTH** permission is no longer verified.
 
 **Required permissions**:
-
 - API versions 10 to 17: ohos.permission.ACCESS_BLUETOOTH
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
@@ -321,8 +308,9 @@ Disables listening for Bluetooth status change events of the local device. Since
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Bluetooth Error Codes](errorcode-bluetoothManager.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | ---------------------------- |
+|201 | Permission denied.<br>Applicable versions: 10-17 |
 |401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
 |801 | Capability not supported.          |
 |2900099 | Operation failed.                        |
@@ -348,13 +336,9 @@ try {
 addPersistentDeviceId(deviceId: string): Promise&lt;void&gt;
 
 Stores the virtual MAC address of a Bluetooth device persistently. This API uses a promise to return the result.
-
 - The device address (virtual MAC address) obtained through Bluetooth APIs, such as the scan API, is different from the actual device MAC address. The Bluetooth subsystem stores the mapping between the virtual MAC address and the actual device MAC address. If the application wants to perform operations on the Bluetooth device for a long time, you are advised to use this API to store the virtual MAC address of the device persistently. The address mapping will not change.
-
 - The virtual MAC address to be stored persistently must be valid. You can use [access.isValidRandomDeviceId](#accessisvalidrandomdeviceid16) to check whether its validity.
-
 - When using this API, ensure that the real address of the peer Bluetooth device corresponding to the virtual MAC address remains unchanged. If the real address of the peer device changes, the persistently stored address will become invalid and unusable. If the app is uninstalled and reinstalled, the persistent storage will become invalid and the app needs to be added again.
-
 - You can call [access.deletePersistentDeviceId](#accessdeletepersistentdeviceid16) to delete the persistently stored virtual MAC address.
 
 **Required permissions**: ohos.permission.ACCESS_BLUETOOTH and ohos.permission.PERSISTENT_BLUETOOTH_PEERS_MAC
@@ -367,7 +351,7 @@ Stores the virtual MAC address of a Bluetooth device persistently. This API uses
 
 | Name     | Type                                      | Mandatory  | Description                                      |
 | -------- | ---------------------------------------- | ---- | ---------------------------------------- |
-| deviceId     | string                                   | Yes   | Virtual MAC address of the peer device, for example, XX:XX:XX:XX:XX:XX.<br>This address is typically obtained from Bluetooth scan results, which can be retrieved, for example, by calling [startScan](js-apis-bluetooth-ble.md#startscan15) or [connection.startBluetoothDiscovery](js-apis-bluetooth-connection.md#connectionstartbluetoothdiscovery). |
+| deviceId     | string                                   | Yes    | Virtual MAC address of the peer device, for example, **11:22:33:44:55:66**.<br>This address is typically obtained from Bluetooth scan results, which can be retrieved, for example, by calling [startScan](js-apis-bluetooth-ble.md#startscan15) or [connection.startBluetoothDiscovery](js-apis-bluetooth-connection.md#connectionstartbluetoothdiscovery).  |
 
 **Return value**
 
@@ -406,7 +390,6 @@ try {
 deletePersistentDeviceId(deviceId: string): Promise&lt;void&gt;
 
 Deletes the persistently stored virtual MAC address of a Bluetooth device. This API uses a promise to return the result.
-
 - The virtual MAC address is persistently stored through [access.addPersistentDeviceId](#accessaddpersistentdeviceid16).
 
 **Required permissions**: ohos.permission.ACCESS_BLUETOOTH and ohos.permission.PERSISTENT_BLUETOOTH_PEERS_MAC
@@ -419,7 +402,7 @@ Deletes the persistently stored virtual MAC address of a Bluetooth device. This 
 
 | Name     | Type                                      | Mandatory  | Description                                      |
 | -------- | ---------------------------------------- | ---- | ---------------------------------------- |
-| deviceId     | string                                   | Yes   | Virtual MAC address of the peer device, for example, XX:XX:XX:XX:XX:XX.<br>This address is typically obtained from Bluetooth scan results, which can be retrieved, for example, by calling [startScan](js-apis-bluetooth-ble.md#startscan15) or [connection.startBluetoothDiscovery](js-apis-bluetooth-connection.md#connectionstartbluetoothdiscovery).          |
+| deviceId     | string                                   | Yes    | Virtual MAC address of the peer device, for example, **11:22:33:44:55:66**.<br>This address is typically obtained from Bluetooth scan results, which can be retrieved, for example, by calling [startScan](js-apis-bluetooth-ble.md#startscan15) or [connection.startBluetoothDiscovery](js-apis-bluetooth-connection.md#connectionstartbluetoothdiscovery).           |
 
 **Return value**
 
@@ -498,7 +481,6 @@ try {
 isValidRandomDeviceId(deviceId: string): boolean;
 
 Checks whether the virtual MAC address of the peer device is valid.
-
 - Valid virtual MAC addresses are typically obtained from Bluetooth scan results, which can be retrieved, for example, by calling [startScan](js-apis-bluetooth-ble.md#startscan15) or [connection.startBluetoothDiscovery](js-apis-bluetooth-connection.md#connectionstartbluetoothdiscovery).
 
 **Required permissions**: ohos.permission.ACCESS_BLUETOOTH
@@ -511,7 +493,7 @@ Checks whether the virtual MAC address of the peer device is valid.
 
 | Name     | Type                                      | Mandatory  | Description                                      |
 | -------- | ---------------------------------------- | ---- | ---------------------------------------- |
-| deviceId     | string                                   | Yes   | Virtual MAC address of the peer device, for example, XX:XX:XX:XX:XX:XX.          |
+| deviceId     | string                                   | Yes    | Virtual MAC address of the peer device, for example, **11:22:33:44:55:66**.           |
 
 **Return value**
 
@@ -554,12 +536,9 @@ Converts the UUID of a specified format to a 128-bit UUID.
 The common UUID formats include 16-bit, 32-bit, and 128-bit UUIDs. The 128-bit UUID defined by the Bluetooth protocol is 00000000-0000-1000-8000-00805f9b34fb. If a 16-bit or 32-bit UUID is entered, the UUID is converted based on the Bluetooth UUID. If a 128-bit UUID is entered, the UUID is output without conversion.
 
 - If a 16-bit UUID is entered, for example, 1801, "00001801-0000-1000-8000-00805f9b34fb" is output.
-
 - If a 32-bit UUID is entered, for example, 12341801, "12341801-0000-1000-8000-00805f9b34fb" is output.
-
 - If a 128-bit UUID is entered, for example, "11112222-3333-4444-5555-666677778888", the UUID is output directly.
-
-- If the entered UUID does not meet the preceding format or contains characters that are not in the hexadecimal range, the [401](../errorcode-universal.md#401-parameter-check-failed) error code is returned.
+- If the entered UUID does not meet the preceding format or contains characters that are not in the hexadecimal range, the [401](../errorcode-universal.md#401-function-parameter-quantity-or-type-mismatch) error code is returned.
 
 **System capability**: SystemCapability.Communication.Bluetooth.Core
 

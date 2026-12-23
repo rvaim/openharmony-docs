@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / 方舟编程语言"]
+kits: ["ArkTS Kit / 方舟编程语言"]
 description: "介绍使用Node-API扩展接口加速属性访问，通过调用点缓存机制为每个调用点创建napi_callsite_info句柄，在重复访问相同属性时显著提升性能，适用于热点循环中批量属性读写场景。"
 keywords: [Node-API, 属性访问加速, napi_callsite_info, 调用点缓存, 属性读写, 性能优化, 快速路径]
 doctype: guide
@@ -10,8 +10,8 @@ status: active
 
 <!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @shilei123; @starunvs-->
-<!--Designer: @shilei123; @starunvs-->
+<!--Owner: @shilei123; @liudachuan3-->
+<!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
 
@@ -53,7 +53,7 @@ status: active
      napi_delete_callsite_info(env, get_info);
      napi_delete_callsite_info(env, set_info);
      ```
-- **缓存未命中**：如果缓存有效但没有命中，由于额外的检查和回退开销，性能相比普通属性访问接口降低10-100%。
+- **缓存未命中**：如果缓存有效但没有命中，由于额外的检查和回退开销，性能相比普通属性访问接口降低10%~100%。
 
 **适用场景：**
 

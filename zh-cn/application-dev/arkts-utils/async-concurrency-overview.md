@@ -1,5 +1,5 @@
 ---
-kits: ["ArkTS / 方舟编程语言"]
+kits: ["ArkTS Kit / 方舟编程语言"]
 description: "介绍ArkTS异步并发能力：Promise通过链式调用管理异步结果，async/await以同步写法简化异步逻辑，适用于单次I/O任务等场景，避免耗时操作阻塞代码执行、提升应用响应速度。"
 keywords: [异步并发, Promise, async/await, 单次I/O任务, 异步编程, 链式调用, 异步函数]
 doctype: guide
@@ -31,7 +31,7 @@ Promise是一种用于处理异步操作的对象，可将异步操作转换为�
 
 Promise状态不可逆（pending转换成fulfilled/rejected后不可再变）
 
-Promise提供了then、catch、finally方法来注册回调函数，以处理异步操作的成功或失败结果。当Promise状态改变时，回调函数会被加入微任务队列等待执行，依赖事件循环机制在宏任务执行完成后优先执行微任务，从而保证回调函数的异步调度。
+Promise提供了then()、catch()、finally()方法来注册回调函数，以处理异步操作的成功或失败结果。当Promise状态改变时，回调函数会被加入微任务队列等待执行。事件循环每执行完一个宏任务，都会先清空微任务队列，再开始执行下一个宏任务。因此微任务总是紧跟其所属宏任务执行，从而保证回调函数被及时、有序地异步调度。
 
 最基本的用法是通过构造函数实例化一个Promise对象，传入一个带有两个参数的函数，称为executor函数。executor函数接收两个参数：resolve和reject，分别表示异步操作成功和失败时的回调函数。
 

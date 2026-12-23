@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍C/C++图片解码的内存分配类型（SHARE_MEMORY和DMA_ALLOC）及像素格式选择策略，通过DMA零拷贝减少纹理上传开销，优化Native层大图显示性能。"
+keywords: [内存分配类型, DMA_ALLOC, SHARE_MEMORY, 内存优化, 零拷贝, stride, 像素格式, CreatePixelmapUsingAllocator]
+doctype: guide
+status: active
+---
+
 # 图片解码内存优化(C/C++)
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -73,9 +81,9 @@ stride（步幅）描述了图片在内存中每一行像素数据的存储宽�
 - stride值需为硬件平台要求字节数的整数倍。
 - 当stride值大于图片宽度时，系统会自动补齐填充数据（padding）。
 
-  stride的值可以通过[OH_PixelmapNative_GetImageInfo](../../reference/apis-image-kit/capi-pixelmap-native-h.md#oh_pixelmapnative_getimageinfo) 接口获取。
+  stride的值可以通过[OH_PixelmapNative_GetImageInfo](../../reference/apis-image-kit/capi-pixelmap-native-h.md#oh_pixelmapnative_getimageinfo)接口获取。
 
-1. 调用[OH_PixelmapNative_GetImageInfo](../../reference/apis-image-kit/capi-pixelmap-native-h.md#oh_pixelmapnative_getimageinfo)方法，获取 `OH_Pixelmap_ImageInfo` 对象。
+1. 调用[OH_PixelmapNative_GetImageInfo](../../reference/apis-image-kit/capi-pixelmap-native-h.md#oh_pixelmapnative_getimageinfo)方法，获取`OH_Pixelmap_ImageInfo`对象。
 2. 调用[OH_PixelmapImageInfo_GetRowStride](../../reference/apis-image-kit/capi-pixelmap-native-h.md#oh_pixelmapimageinfo_getrowstride)方法，获取stride的值。
 
 C API 获取和操作stride示例代码如下。在使用下面的示例代码之前，开发者需要打开native工程的src/main/cpp/CMakeLists.txt，在target_link_libraries依赖中添加libimage_source.so以及日志依赖libhilog_ndk.z.so。

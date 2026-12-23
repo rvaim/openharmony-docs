@@ -6,7 +6,7 @@
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
 
-定义了Ability首帧绘制完成事件监听对象，可以作为[on](js-apis-app-ability-appManager-sys.md#appmanageronabilityfirstframestate12)的入参，用于监听Ability首帧绘制完成事件。
+定义了Ability首帧绘制完成事件监听对象，可以作为[on()](js-apis-app-ability-appManager-sys.md#appmanageronabilityfirstframestate12)的入参，用于监听Ability首帧绘制完成事件。
 
 > **说明：**
 >

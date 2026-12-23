@@ -35,7 +35,7 @@
    ```
 2. 获取指定网卡流量数据。
 
-   分别调用[getIfaceRxBytes](../reference/apis-network-kit/js-apis-net-statistics.md#statisticsgetifacerxbytes-1)和[getIfaceTxBytes](../reference/apis-network-kit/js-apis-net-statistics.md#statisticsgetifacetxbytes-1)接口传入网卡名获取指定网卡从最近一次开机至今的下行和上行流量数据。
+   分别调用[getIfaceRxBytes()](../reference/apis-network-kit/js-apis-net-statistics.md#statisticsgetifacerxbytes-1)和[getIfaceTxBytes()](../reference/apis-network-kit/js-apis-net-statistics.md#statisticsgetifacetxbytes-1)接口传入网卡名获取指定网卡从最近一次开机至今的下行和上行流量数据。
 
    <!-- @[flow_management_getIfaceRxBytes_and_getIfaceTxBytes](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/NetWork_Kit/NetWorkKit_NetManager/FlowManagement_case/entry/src/main/ets/pages/Index.ets) -->
    
@@ -63,7 +63,7 @@
    ```
 3. 获取蜂窝流量数据。
 
-    分别调用[getCellularRxBytes](../reference/apis-network-kit/js-apis-net-statistics.md#statisticsgetcellularrxbytes-1)和[getCellularTxBytes](../reference/apis-network-kit/js-apis-net-statistics.md#statisticsgetcellulartxbytes-1)接口获取从最近一次开机至今的蜂窝下行和上行流量数据。
+    分别调用[getCellularRxBytes()](../reference/apis-network-kit/js-apis-net-statistics.md#statisticsgetcellularrxbytes-1)和[getCellularTxBytes()](../reference/apis-network-kit/js-apis-net-statistics.md#statisticsgetcellulartxbytes-1)接口获取从最近一次开机至今的蜂窝下行和上行流量数据。
 
    <!-- @[flow_management_getCellularRxBytes_and_getCellularTxBytes](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/NetWork_Kit/NetWorkKit_NetManager/FlowManagement_case/entry/src/main/ets/pages/Index.ets) -->
    
@@ -73,17 +73,23 @@
      hilog.info(0x0000, 'testTag', JSON.stringify(stats));
      // ...
    })
+   .catch((err: BusinessError) => {
+     this.logMessage = `Failed to get cellular downstream traffic: ${JSON.stringify(err)}`;
+   });
    // ...
    // 获取蜂窝实时上行流量数据。
    statistics.getCellularTxBytes().then((stats: number) => {
      hilog.info(0x0000, 'testTag', JSON.stringify(stats));
      // ...
    })
+   .catch((err: BusinessError) => {
+     this.logMessage = `Failed to get cellular upstream traffic: ${JSON.stringify(err)}`;
+   });
    // ...
    ```
 4. 获取所有网卡流量数据。
 
-    分别调用[getAllRxBytes](../reference/apis-network-kit/js-apis-net-statistics.md#statisticsgetallrxbytes-1)和[getAllTxBytes](../reference/apis-network-kit/js-apis-net-statistics.md#statisticsgetalltxbytes-1)接口获取所有网卡从最近一次开机到现在的下行和上行流量数据。
+    分别调用[getAllRxBytes()](../reference/apis-network-kit/js-apis-net-statistics.md#statisticsgetallrxbytes-1)和[getAllTxBytes()](../reference/apis-network-kit/js-apis-net-statistics.md#statisticsgetalltxbytes-1)接口获取所有网卡从最近一次开机到现在的下行和上行流量数据。
 
    <!-- @[flow_management_getAllRxBytes_and_getAllTxBytes](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/NetWork_Kit/NetWorkKit_NetManager/FlowManagement_case/entry/src/main/ets/pages/Index.ets) -->
    
@@ -103,7 +109,7 @@
    ```
 5. 获取指定应用流量数据。
 
-    分别调用[getUidRxBytes](../reference/apis-network-kit/js-apis-net-statistics.md#statisticsgetuidrxbytes-1)和[getUidTxBytes](../reference/apis-network-kit/js-apis-net-statistics.md#statisticsgetuidtxbytes-1)接口，传入UID获取指定应用从最近一次开机至今的下行和上行流量数据。<br>
+    分别调用[getUidRxBytes()](../reference/apis-network-kit/js-apis-net-statistics.md#statisticsgetuidrxbytes-1)和[getUidTxBytes()](../reference/apis-network-kit/js-apis-net-statistics.md#statisticsgetuidtxbytes-1)接口，传入UID获取指定应用从最近一次开机至今的下行和上行流量数据。<br>
     此处仅以应用UID为20010038为例，实际调用时需修改为真实UID。
    ```ts
     let UID = 20010038;
@@ -128,7 +134,7 @@
    ```
 6. 获取指定Socket流量数据。
 
-    分别调用[getSockfdRxBytes](../reference/apis-network-kit/js-apis-net-statistics.md#statisticsgetsockfdrxbytes11-1)和[getSockfdTxBytes](../reference/apis-network-kit/js-apis-net-statistics.md#statisticsgetsockfdtxbytes11-1)接口，传入Socket FD获取指定Socket的下行和上行流量数据。
+    分别调用[getSockfdRxBytes()](../reference/apis-network-kit/js-apis-net-statistics.md#statisticsgetsockfdrxbytes11-1)和[getSockfdTxBytes()](../reference/apis-network-kit/js-apis-net-statistics.md#statisticsgetsockfdtxbytes11-1)接口，传入Socket FD获取指定Socket的下行和上行流量数据。
 
    <!-- @[flow_management_getSockfdRxBytes_and_getSockfdTxBytes](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/NetWork_Kit/NetWorkKit_NetManager/FlowManagement_case/entry/src/main/ets/pages/Index.ets) -->
    

@@ -30,13 +30,17 @@
 
 CMakeLists.txt中添加以下lib。
 
-```txt
-target_link_libraries(sample PUBLIC liboharchive.so)
+<!--@[archive_cmake_link_libraries](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/NDKCompressSample/entry/src/main/cpp/CMakeLists.txt)-->
+
+``` Text
+target_link_libraries(entry PUBLIC liboharchive.so)
 ```
 
 **添加头文件**
 
-```c++
+<!--@[archive_include](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/NDKCompressSample/entry/src/main/cpp/napi_init.cpp)-->
+
+``` C++
 #include <filemanagement/archive/oh_archive.h>
 ```
 
@@ -44,8 +48,8 @@ target_link_libraries(sample PUBLIC liboharchive.so)
 
 ### 缓冲区压缩
 
-1. 调用OH_Archive_BufferWriteCompressBound计算输出缓冲区大小。压缩前先调用此接口获取输出缓冲区所需大小，确保输出缓冲区足够容纳压缩后的数据。
-2. 调用OH_Archive_BufferWrite对缓冲区数据进行压缩。调用时需指定输入数据、输出缓冲区、数据长度、压缩算法和压缩级别。压缩后的实际数据大小通过dstSize参数返回。
+1. 调用OH_Archive_BufferWriteCompressBound()计算输出缓冲区大小。压缩前先调用此接口获取输出缓冲区所需大小，确保输出缓冲区足够容纳压缩后的数据。
+2. 调用OH_Archive_BufferWrite()对缓冲区数据进行压缩。调用时需指定输入数据、输出缓冲区、数据长度、压缩算法和压缩级别。压缩后的实际数据大小通过dstSize参数返回。
 
 <!--@[buffer_compress_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/NDKCompressSample/entry/src/main/cpp/napi_init.cpp)-->
 
@@ -76,6 +80,7 @@ static napi_value BufferCompress(napi_env env, napi_callback_info info)
     // 计算压缩后数据所需的最大输出缓冲区大小
     uint64_t bound = OH_Archive_BufferWriteCompressBound(OH_ARCHIVE_COMPRESS_DEFLATE, sourceLen);
     if (bound > MALLOC_THRESHOLD) {
+        free(source);
         return nullptr;
     }
     dest = (uint8_t *)malloc(bound);
@@ -99,7 +104,7 @@ static napi_value BufferCompress(napi_env env, napi_callback_info info)
 
 ### 缓冲区解压缩
 
-准备输出缓冲区并调用OH_Archive_BufferRead解压缩数据。解压缩时需指定压缩数据缓冲区、输出缓冲区、数据长度和压缩算法，解压缩后的实际数据大小通过dstSize参数返回。建议压缩和解压缩使用相同的压缩算法参数。
+准备输出缓冲区并调用OH_Archive_BufferRead()解压缩数据。解压缩时需指定压缩数据缓冲区、输出缓冲区、数据长度和压缩算法，解压缩后的实际数据大小通过dstSize参数返回。建议压缩和解压缩使用相同的压缩算法参数。
 
 <!--@[buffer_decompress_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/NDKCompressSample/entry/src/main/cpp/napi_init.cpp)-->
 
@@ -126,13 +131,16 @@ static napi_value BufferDecompress(napi_env env, napi_callback_info info)
     uint64_t compressedSize = bound;
     uint8_t *compressedBuffer = (uint8_t *)malloc(compressedSize);
     if (compressedBuffer == nullptr) {
+        free(srcBuffer);
         return nullptr;
     }
     ret = OH_Archive_BufferWrite(compressedBuffer, &compressedSize, srcBuffer, dataSize, OH_ARCHIVE_COMPRESS_DEFLATE,
-                                 int32_t(6)); // 压缩等级为6
+                                 int32_t(6)); // 压缩级别为6
     // 分配解压缩输出缓冲区并执行解压缩
     uint8_t *decompressedBuffer = (uint8_t *)malloc(dataSize);
     if (decompressedBuffer == nullptr) {
+        free(srcBuffer);
+        free(compressedBuffer);
         return nullptr;
     }
     uint64_t decompressedSize = dataSize;

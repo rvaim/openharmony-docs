@@ -1,8 +1,8 @@
 # JSVM_EnvScope__*
 <!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @yuanxiaogou-->
-<!--Designer: @knightaoko-->
+<!--Owner: @lijin1039-->
+<!--Designer: @lijin1039-->
 <!--Tester: @test_lzz-->
 <!--Adviser: @k1ngqaquuu-->
 
@@ -12,7 +12,7 @@ typedef struct JSVM_EnvScope__* JSVM_EnvScope
 
 ## 概述
 
-表示用于控制附加到当前虚拟机实例的环境。只有当线程通过OH_JSVM_OpenEnvScope进入该环境的JSVM_EnvScope后，该环境才对线程的虚拟机实例可用。
+表示用于控制附加到当前虚拟机实例的环境。只有当线程通过OH_JSVM_OpenEnvScope()进入该环境的JSVM_EnvScope后，该环境才对线程的虚拟机实例可用。
 
 **使用场景：** 在多线程环境下需要访问和操作JavaScript环境时，用于管理和切换环境作用域。
 

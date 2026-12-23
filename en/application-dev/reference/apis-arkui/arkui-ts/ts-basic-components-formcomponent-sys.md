@@ -5,7 +5,7 @@
 <!--Designer: @cx983299475-->
 <!--Tester: @mahailong123456-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=92cb4d2f8dca1d59bddc5aa0581a2b5f1a4d54e4 translatedAt=2026-09-03T03:56:41.282Z pushedAt=2026-09-07T10:20:46.140Z -->
+<!-- md-trans-meta sourceCommit=77d10753cb609dd08a9f7c8592e405d0e1da9343 translatedAt=2026-12-07T11:50:48.182Z pushedAt=2026-12-08T03:27:38.526Z nl=1 -->
 
 The **FormComponent** is used to display widgets.
 
@@ -13,7 +13,9 @@ The **FormComponent** is used to display widgets.
 >
 > - This component is supported since API version 7. Newly added APIs will be marked with a superscript to indicate their earliest API version.
 >
-> - This component is intended for the widget host. For details about the widget provider, see [JS Service Widget UI Component](../js-service-widget-ui/js-service-widget-file.md).
+> - This component is intended for the widget host. For details about the widget provider, see [File Organization](../js-service-widget-ui/js-service-widget-file.md).
+>
+> - Since API version 26.1.0, different processes of the same application can mount widgets using the same widget ID, and multiple hosts share the same widget instance.
 >
 > - To use this component, you must have the system signature.
 >
@@ -31,9 +33,11 @@ Not supported
 
 ## APIs
 
-## FormComponent (value: FormInfo)
+### FormComponent
 
-Creates a **FormComponent** instance to display the provided widget.
+FormComponent(value: FormInfo)
+
+Creates a widget component and loads the widget content and layout for display.
 
 **System API**: This is a system API.
 
@@ -44,6 +48,10 @@ Creates a **FormComponent** instance to display the provided widget.
 | Name    | Type                        | Mandatory | Description                                                                |
 | --------- | ------------------------------- | ---- | ----------------------------------------------------------------------- |
 | value        | [FormInfo](#forminfo12)                 | Yes   | Widget information.   |
+
+> **NOTE**
+>
+> - This component can be used to create a widget instance, which is identified by **formId**. For a widget instance that is no longer used, call [formHost.deleteForm](../../apis-form-kit/js-apis-app-form-formHost-sys.md#formhostdeleteform) to delete it proactively. Otherwise, it will remain in memory.
 
 ## FormInfo<sup>12+</sup>
 
@@ -59,15 +67,15 @@ Provides the widget information.
 
 | Name    | Type                        | Read-Only | Optional | Description                                                                |
 | --------- | ------------------------------- | ---- |---- |-------|
-| id        | number \| string                    | No   | No   | Widget ID (set to **0** for a new widget).<br/>**Note:**<br>Different widget hosts cannot use the same ID.<br/>If a widget host uses the same ID for two widgets, the one added later is displayed.<br>The ID is greater than or equal to 0 and less than 2^32.                                        |
+| id        | number \| string                    | No   | No   | Widget ID (set to **0** for a new widget).<br/>**NOTE**<br>Different hosts cannot use the same ID. Since API version 26.1.0, different processes of the same application can use the same ID, and multiple hosts share the same widget instance.<br/>When the same host uses the same ID, the widget added later is displayed.<br>The ID ranges from 0 to 2^32 (exclusive).                                        |
 | name      | string                          |  No   | No   | Widget name.                                                              |
-| bundle    | string                          |  No   | No   | Bundle name of the widget.                                                          |
-| ability   | string                          |  No   | No   | Ability name of the widget.                                                   |
+| bundle    | string                          |  No   | No   | Bundle name of the target widget.                                                          |
+| ability   | string                          |  No   | No   | Ability name of the target widget.                                                   |
 | module    | string                          |  No   | No   | Module name of the widget.                                                          |
-| dimension | [FormDimension](#formdimension) |  No   | Yes   | Dimensions of the widget. The 2 x 2, 4 x 4, 4 x 2, and more options are available.<br/>Default value: **Dimension_2_2**. |
+| dimension | [FormDimension](#formdimension) |  No   | Yes   | Dimensions of the widget. The 2 x 2, 4 x 4, 2 x 4, and more options are available.<br/>Default value: **Dimension_2_2**. |
 | temporary | boolean                         |  No   | Yes   | Whether the widget is a temporary widget. The value **true** indicates a temporary widget, and **false** indicates a normal widget.<br/>Default value: **false**. |
-| renderingMode | [FormRenderingMode](#formrenderingmode11) |  No   | Yes   | Widget rendering mode. Default value: **FULL_COLOR**. The options are as follows:<br>- **FULL_COLOR**: full color mode, where the widget framework does not change the widget effect, which means that the widget is displayed in the effect as you set it.<br>- **SINGLE_COLOR**: single color mode, where the widget framework sets the widget background to transparent. In this mode, you need to set the widget style based on the best practices.<br>**Note:**<br>If the system does not support unified rendering, the widget framework does not set the widget background to transparent in single color mode. |
-| want | [import('../api/@ohos.app.ability.Want').default](../../../reference/apis-ability-kit/js-apis-app-ability-want.md#want) |  No   | Yes   | Carrier for the widget information. |
+| renderingMode | [FormRenderingMode](#formrenderingmode11) |  No   | Yes   | Widget rendering mode. Default value: **FULL_COLOR**. The options are as follows:<br>- **FULL_COLOR**: full color mode, where the widget framework does not change the widget effect, which means that the widget is displayed in the effect as you set it.<br>- **SINGLE_COLOR**: single color mode, where the widget framework sets the widget background to transparent. In this mode, you need to set the widget style based on the best practices.<br>**NOTE**<br>If the system does not support unified rendering, the widget framework does not set the widget background to transparent in single color mode. |
+| want | [Want](../../../reference/apis-ability-kit/js-apis-app-ability-want.md#want) |  No   | Yes   | Carrier for the widget information. |
 | shape  | [FormShape](#formshape12)      | No    | Yes    | Widget shape. |
 | exemptAppLock<sup>20+</sup> |boolean        |  No   | Yes   | Whether the widget is exempt from application lock. **true**: The widget is exempt from application lock management. No application lock overlay is displayed when an application lock is applied to the host application. **false**: The widget is managed by application lock. The application lock overlay is displayed when an application lock is applied to the host application.<br/>Default value: **false**. |
 
@@ -79,10 +87,10 @@ Represents the parameters for obtaining a widget ID (**formId**) when querying o
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name    | Type                        | Read-Only | Optional | Description              |
+| Name    | Type                        | Read Only | Optional | Description              |
 | --------- | ------------------------------- | ---- | ---- | ----------------- |
-| id        | number                 |   No   |  No   | Widget ID of the number type.<br/>**Note:**<br/>If the obtained ID is **-1**, the ID is greater than or equal to 2^53. In this case, you need to use **idString** to obtain the ID.                                        |
-| idString      | string            |   No   |   No   | Widget ID of the string type.                             |
+| id        | number                 |   No   |  No   | Widget ID of the number type.<br/>**NOTE**<br/>If the obtained ID is **-1**, the ID is greater than or equal to 2^53. In this case, you need to use **idString** to obtain the ID.                                        |
+| idString      | string            |   No   |  No   | Widget ID of the string type.                             |
 | isLocked<sup>22+</sup>      | boolean             |   No   |   No   | Whether the widget is locked. The value **true** indicates that the widget is locked, and **false** indicates that the widget is not locked.|
 
 ## FormSize<sup>18+</sup>
@@ -93,10 +101,10 @@ Provides the widget size information.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name    | Type                        | Read-Only | Optional | Description    |
+| Name    | Type                        | Read Only | Optional | Description    |
 | --------- | ------------------------------- | ---- | ---- |---------|
-| width        | number                 | No   | No   | Width of the widget, in vp.<br/>**Note:**<br>The value range is greater than 0 and less than 2^53. If the value is out of range, the widget is not displayed. |
-| height      | number            | No   | No   | Height of the widget, in vp.<br/>**Note:**<br>The value range is greater than 0 and less than 2^53. If the value is out of range, the widget is not displayed. |
+| width        | number                 | No   | No   | Width of the widget, in vp.<br/>**NOTE**<br>The value range is greater than 0 and less than 2^53. If the value is out of range, the widget is not displayed. |
+| height      | number            | No   | No   | Height of the widget, in vp.<br/>**NOTE**<br>The value range is greater than 0 and less than 2^53. If the value is out of range, the widget is not displayed. |
 
 ## ErrorInformation<sup>18+</sup>
 
@@ -106,7 +114,7 @@ Provides the widget error information.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name    | Type                        | Read-Only | Optional | Description                     |
+| Name    | Type                        | Read Only | Optional | Description                     |
 | --------- | ------------------------------- | ---- | ---- | ------------------------------ |
 | errcode        | number                 | No  | No   | [Error code](../../apis-form-kit/errorcode-form.md).                                        |
 | msg      | string            | No       | No   | Error message.                             |
@@ -126,10 +134,10 @@ Enumerates the widget sizes.
 | Dimension_2_4              | 2 | 2 x 4 widget. |
 | Dimension_4_4              | 3 | 4 x 4 widget. |
 | Dimension_2_1<sup>(deprecated)</sup> | 4 | 2 x 1 widget. <br>**Note:** This field is supported since API version 9 and deprecated since API version 20.|
-| Dimension_1_1<sup>11+</sup> | 6 | 1 x 1 widget. |
-| Dimension_6_4<sup>12+</sup> | 7 | 6 x 4 widget. |
-| Dimension_2_3<sup>18+</sup> | 8 | 2 x 3 widget. Available for wearable devices. |
-| Dimension_3_3<sup>18+</sup> | 9 | 3 x 3 widget. Available for wearable devices. |
+| DIMENSION_1_1<sup>11+</sup> | 6 | 1 x 1 widget. |
+| DIMENSION_6_4<sup>12+</sup> | 7 | 6 x 4 widget. |
+| DIMENSION_2_3<sup>18+</sup> | 8 | 2 x 3 widget. Available for wearable devices. |
+| DIMENSION_3_3<sup>18+</sup> | 9 | 3 x 3 widget. Available for wearable devices. |
 
 ## FormRenderingMode<sup>11+</sup>
 
@@ -172,6 +180,23 @@ Enumerates the widget shapes.
 | -------------------------- | -------- | -------- |
 | RECT                  | 1 | Rectangular widget.|
 | CIRCLE                  | 2 | Circular widget.|
+
+## FormColorInfo
+
+Describes the color information for widget coloring.
+
+**Since**: 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**System API**: This is a system API.
+
+| Name | Type | Read Only | Optional | Description |
+| ---- | ---- | ---- | ---- | ---- |
+| color | string | No | No | Color used for widget coloring, in the format of *'#RRGGBB'* or *'#AARRGGBB'*, for example, **'#FF0000'**. |
+| position | number | No | No | Position of the color in the gradient, with the value range of [0, 1]. |
 
 ## Attributes
 
@@ -291,11 +316,15 @@ Triggered when the widget is obtained.
 | ------ | ----------------------------------- | ---- | ---------- |
 | callback | Callback<[FormCallbackInfo](#formcallbackinfo12)> | Yes   | Callback used to obtain the **FormCallbackInfo** object. |
 
-### onError<sup>18+</sup>
+### onError
 
 onError(callback: Callback\<ErrorInformation\>)
 
-Triggered when a widget loading error occurs.
+Triggered when a widget loading error occurs. 
+
+> **NOTE** 
+> 
+> Since API version 18, the parameter type is changed from `(info: { errcode: number; msg: string }) => void` to `Callback\<ErrorInformation\>`.
 
 **System API**: This is a system API.
 
@@ -307,11 +336,16 @@ Triggered when a widget loading error occurs.
 | ------ | ------------------------------------------------------------ | ---- | ----------------------------------------------- |
 | callback   | Callback<[ErrorInformation](#errorinformation18)> | Yes   | **errcode**:&nbsp;Error code.<br/>**msg**:&nbsp;Error message. |
 
-### onRouter<sup>18+</sup>
+### onRouter
 
 onRouter(callback: Callback\<object\>)
 
+
 Triggered when the widget is tapped.
+
+> **NOTE** 
+> 
+> Since API version 18, the parameter type is changed from `(info: any) => void` to `Callback\<object\>`.
 
 **System API**: This is a system API.
 
@@ -321,7 +355,7 @@ Triggered when the widget is tapped.
 
 | Name  | Type | Mandatory | Description                                                         |
 |------| - | ---- | ------------------------------------------------------------ |
-| callback | Callback\<object\>  | Yes   | Callback used to obtain the [routerEvent](../js-service-widget-ui/js-service-widget-syntax-hml.md#event-binding) object. |
+| callback | Callback\<object\>  | Yes   | Callback used to obtain the [event binding](../js-service-widget-ui/js-service-widget-syntax-hml.md#event-binding) object. |
 
 ### onUninstall
 
@@ -371,30 +405,51 @@ Triggered when the widget is updated.
 |----------| ----------------------------------- | ---- | ---------- |
 | callback | Callback<[FormCallbackInfo](#formcallbackinfo12)> | Yes   | Callback used to obtain the **FormCallbackInfo** object. |
 
+### tintColor
+
+tintColor(colorInfo: Array&lt;FormColorInfo&gt;)
+
+Sets the color information for widget coloring. Widget coloring is configured when the widget is created.
+
+**Since**: 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**System API**: This is a system API.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ---- | ---- | ---- |
+| colorInfo | Array&lt;[FormColorInfo](#formcolorinfo)&gt; | Yes | Color information for widget coloring. An array of length 0 indicates that widget coloring is canceled. |
+
 ## Example
 
-Widget example
+### Example 1: Creating a Widget and Registering Event Callbacks
 
-This example creates a 2 x 2 widget and registers event callbacks.
+This example demonstrates how to create a 2 x 2 widget, register event callbacks, and obtain the widget ID in the **onAcquired** callback.
+
 ```ts
 // card.ets
 @Entry
 @Component
 struct CardExample {
-  @State formId:string = '0';
+  @State formId: string = '0';
   build() {
     Column() {
       Text('this is a card')
         .fontSize(50)
         .fontWeight(FontWeight.Bold)
       FormComponent({
-        id:this.formId,
-        name:"Form1",
-        bundle:"com.example.cardexample",
-        ability:"FormAbility",
-        module:"entry",
-        dimension:FormDimension.Dimension_2_2,
-        temporary:false
+        id: this.formId,
+        name: "Form1",
+        bundle: "com.example.cardexample",
+        ability: "FormAbility",
+        module: "entry",
+        dimension: FormDimension.Dimension_2_2,
+        temporary: false
       })
         .allowUpdate(true)
         .size({width:360,height:360})
@@ -422,6 +477,50 @@ struct CardExample {
         })
         .onUpdate((form: FormCallbackInfo)=>{
           console.info(`form update done : ${form?.id}`);
+        })
+    }
+    .width('100%')
+    .height('100%')
+  }
+}
+```
+
+![Form](figures/form.png)
+
+### Example 2: Mounting a Widget Using the Same Widget ID in Different Processes of the Same Application
+
+This example demonstrates the following scenario: Since API version 26.1.0, different processes of the same application can use the same widget ID to mount a widget, and multiple hosts share the same widget instance. In this example, **formId** indicates the widget ID already obtained by another process of the same application.
+
+```ts
+// card.ets
+@Entry
+@Component
+struct CardExample2 {
+  // Existing widget ID (sample value). In actual development, it is obtained and passed by another process of the same application.
+  @State formId: string = '1747282432568508160';
+  build() {
+    Column() {
+      FormComponent({
+        id: this.formId,
+        name: "Form1",
+        bundle: "com.example.cardexample",
+        ability: "FormAbility",
+        module: "entry",
+        dimension: FormDimension.Dimension_2_2,
+        temporary: false
+      })
+        .allowUpdate(true)
+        .size({width:360,height:360})
+        .onAcquired((form: FormCallbackInfo)=>{
+          console.info(`form info : ${form?.id}`);
+          if (form.id == -1) {
+            this.formId = form.idString;
+          } else {
+            this.formId = form.id.toString();
+          }
+        })
+        .onError((error)=>{
+          console.error(`fail to add form, error code: ${error?.errcode}, error message: ${error?.msg}`);
         })
     }
     .width('100%')

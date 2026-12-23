@@ -1,3 +1,11 @@
+---
+kits: ["ArkWeb Kit"]
+description: "Describes the integration of the Web component with the system soft keyboard, including W3C standard attribute adaptation for input boxes, automatic soft keyboard pop-up, avoidance mode setting, and intercepting the system soft keyboard to implement custom keyboard input."
+keywords: [soft keyboard, inputmode, enterkeyhint, WebKeyboardAvoidMode, onInterceptKeyboardAttach, soft keyboard avoidance, custom soft keyboard]
+doctype: guide
+status: active
+---
+
 # Docking to the Soft Keyboard
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
@@ -5,7 +13,7 @@
 <!--Designer: @spruceovo-->
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=cf13e99b686693e9833f1cb8acbb2f357196bb95 translatedAt=2026-11-03T03:05:59.621Z pushedAt=2026-11-03T03:21:19.897Z nl=1 -->
+<!-- md-trans-meta sourceCommit=0e25b28c87c9b8c7dcccc058748b237b4087e9a0 translatedAt=2026-11-27T08:14:28.592Z pushedAt=2026-11-27T08:26:44.054Z nl=1 -->
 
 By docking the **Web** component to the soft keyboard, you can manage the display and interaction of the soft keyboard in your application, and can also customize its features to suit your specific needs. The main scenarios are as follows:
 
@@ -101,6 +109,8 @@ To improve user experience, you can call the [showTextInput()](../reference/apis
 // Index.ets
 import { webview } from '@kit.ArkWeb';
 import { inputMethod } from '@kit.IMEKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
 
 @Entry
 @Component
@@ -114,6 +124,8 @@ struct WebComponent {
             setTimeout(() => {
               inputMethod.getController().showTextInput();
             }, 10);
+          }).catch((error: BusinessError) => {
+            hilog.error(0x0000, 'testTag', 'Failed to run JavaScript. Cause: %{public}s', JSON.stringify(error));
           });
         });
     }
@@ -310,8 +322,8 @@ struct WebComponent {
     ])
 
     /**
-      * Custom keyboard component Builder
-      */
+     * custom keyboard component Builder
+     */
     @Builder
     customKeyboardBuilder() {
     // Implement the custom keyboard component here, and connect to WebKeyboardController to implement input, deletion, closing, and other operations.

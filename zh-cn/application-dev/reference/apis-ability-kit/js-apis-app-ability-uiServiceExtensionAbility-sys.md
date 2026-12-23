@@ -72,7 +72,7 @@ class UIServiceExt extends UIServiceExtensionAbility {
 
 onRequest(want: Want, startId: number): void
 
-请求拉起[UIServiceExtension](js-apis-app-ability-uiServiceExtensionAbility-sys.md)服务处理。如果是[startAbility](js-apis-inner-application-uiAbilityContext.md#startability)或者[startUIServiceExtensionAbility](js-apis-inner-application-uiAbilityContext.md#startuiserviceextensionability14)拉起的服务，会在[onCreate](#oncreate)之后回调。每次拉起服务都会回调，startId会递增。
+请求拉起[UIServiceExtension](js-apis-app-ability-uiServiceExtensionAbility-sys.md)服务处理。如果是[startAbility()](js-apis-inner-application-uiAbilityContext.md#startability)或者[startUIServiceExtensionAbility()](js-apis-inner-application-uiAbilityContext.md#startuiserviceextensionability14)拉起的服务，会在[onCreate()](#oncreate)之后回调。每次拉起服务都会回调，startId会递增。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
@@ -192,7 +192,7 @@ class UIServiceExt extends UIServiceExtensionAbility {
 
 onWindowDidCreate(window: window.Window): void
 
-[UIServiceExtension](js-apis-app-ability-uiServiceExtensionAbility-sys.md)创建后回调。[UIServiceExtension](js-apis-app-ability-uiServiceExtensionAbility-sys.md)服务创建窗口成功后，通过[onWindowDidCreate](#onwindowdidcreate)回调把创建的窗口对象传递给前台应用。
+[UIServiceExtension](js-apis-app-ability-uiServiceExtensionAbility-sys.md)创建后回调。[UIServiceExtension](js-apis-app-ability-uiServiceExtensionAbility-sys.md)服务创建窗口成功后，通过[onWindowDidCreate()](#onwindowdidcreate)回调把创建的窗口对象传递给前台应用。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 

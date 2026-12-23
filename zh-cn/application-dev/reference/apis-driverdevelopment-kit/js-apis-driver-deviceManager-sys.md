@@ -4,7 +4,7 @@
 <!--Owner: @zgene94-->
 <!--Designer: @w00373942-->
 <!--Tester: @dong-dongzhen-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 本模块主要提供管理外部设备的相关功能，包括查询扩展外设详细信息和查询扩展外设驱动详细信息。
 
@@ -51,7 +51,6 @@ queryDeviceInfo(deviceId?: number): Array&lt;Readonly&lt;DeviceInfo&gt;&gt;
 |----------|-----------------------------------------------------------------------|
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 202      | Permission denied. A non-system application cannot call a system API. |
-| 401      | Parameter error. Possible causes: 1.Incorrect parameter types.        |
 | 26300001 | ExternalDeviceManager service exception.                              |
 
 **示例：**
@@ -103,7 +102,6 @@ queryDriverInfo(driverUid?: string): Array&lt;Readonly&lt;DriverInfo&gt;&gt;
 |----------|-----------------------------------------------------------------------|
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 202      | Permission denied. A non-system application cannot call a system API. |
-| 401      | Parameter error. Possible causes: 1.Incorrect parameter types.        |
 | 26300001 | ExternalDeviceManager service exception.                              |
 
 **示例：**

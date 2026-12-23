@@ -2,7 +2,7 @@
 
 <!--Kit: Basic Services Kit-->
 <!--Subsystem: Applications-->
-<!--Owner: @YingCong-->
+<!--Owner: @wuminnan-->
 <!--Designer: @Kun_Wu-->
 <!--Tester: @dyx118186878-->
 <!--Adviser: @fang-jinxu-->
@@ -251,7 +251,7 @@ setValue(context: Context, name: string, value: string): Promise\<boolean>
 
 **系统能力**：SystemCapability.Applications.Settings.Core
 
-**需要权限**： ohos.permission.MANAGE_SETTINGS，该权限仅系统应用可用。
+**需要权限**：ohos.permission.MANAGE_SETTINGS，该权限仅系统应用可用。
 
 **参数**：
 
@@ -287,14 +287,14 @@ settings.setValue(context, settings.display.SCREEN_BRIGHTNESS_STATUS, '100').the
 setValue(context: Context, name: string, value: string, domainName: string): Promise\<boolean>
 
 将数据项名称及数据项的值保存到数据库中。使用Promise异步回调。
+- 写入DEVICE_SHARED、USER_PROPERTY域需要权限ohos.permission.MANAGE_SETTINGS，该权限仅系统应用可用。
+- 写入USER_SECURITY域需要权限ohos.permission.MANAGE_SECURE_SETTINGS，该权限仅系统应用可用。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
 **系统能力**：SystemCapability.Applications.Settings.Core
 
-**需要权限**：  
-- 写入DEVICE_SHARED、USER_PROPERTY域需要权限ohos.permission.MANAGE_SETTINGS，该权限仅系统应用可用。 
-- 写入USER_SECURITY域需要权限ohos.permission.MANAGE_SECURE_SETTINGS，该权限仅系统应用可用。
+**需要权限**：ohos.permission.MANAGE_SETTINGS 或 ohos.permission.MANAGE_SECURE_SETTINGS。
 
 **参数**：
 
@@ -441,7 +441,6 @@ getValue(context: Context, name: string, domainName: string): Promise\<string>
 import { settings } from '@kit.BasicServicesKit';
 import { common } from '@kit.AbilityKit';
 
-// 更新数据项亮度的值(该数据项在数据库中已存在，故getValue方法将更新该数据项的值)。
 // 请在组件内获取context，确保this.getUIContext().getHostContext()返回结果为UIAbilityContext。
 const context: Context = this.getUIContext().getHostContext() as common.UIAbilityContext;
 settings.getValue(context, settings.display.SCREEN_BRIGHTNESS_STATUS, settings.domainName.DEVICE_SHARED).then((value) => {
@@ -480,7 +479,6 @@ getValueSync(context: Context, name: string, defValue: string): string
 import { settings } from '@kit.BasicServicesKit';
 import { common } from '@kit.AbilityKit';
 
-// 获取数据项亮度的值(该数据项在数据库中已存在)。
 // 请在组件内获取context，确保this.getUIContext().getHostContext()返回结果为UIAbilityContext。
 const context: Context = this.getUIContext().getHostContext() as common.UIAbilityContext;
 let value = settings.getValueSync(context, settings.display.SCREEN_BRIGHTNESS_STATUS, '10');
@@ -522,7 +520,6 @@ getValueSync(context: Context, name: string, defValue: string, domainName: strin
 import { settings } from '@kit.BasicServicesKit';
 import { common } from '@kit.AbilityKit';
 
-// 更新数据项亮度的值(该数据项在数据库中已存在)。
 // 请在组件内获取context，确保this.getUIContext().getHostContext()返回结果为UIAbilityContext。
 const context: Context = this.getUIContext().getHostContext() as common.UIAbilityContext;
 let value = settings.getValueSync(context, settings.display.SCREEN_BRIGHTNESS_STATUS, '100',  settings.domainName.DEVICE_SHARED);
@@ -541,7 +538,7 @@ setValueSync(context: Context, name: string, value: string): boolean
 
 **系统能力**：SystemCapability.Applications.Settings.Core
 
-**需要权限**： ohos.permission.MANAGE_SETTINGS，该权限仅系统应用可用。
+**需要权限**：ohos.permission.MANAGE_SETTINGS，该权限仅系统应用可用。
 
 **参数**：
 
@@ -577,15 +574,15 @@ setValueSync(context: Context, name: string, value: string, domainName: string):
 设置数据项的值。此方法相较setValue为同步方法。
 
 - 如果数据库中已经存在该数据项，则setValueSync方法将更新该数据项的值。
-- 如果数据库中尚未存在该数据项，则setValueSync方法将向数据库中插入该数据项。
+- 如果数据库中尚未存在该数据项，则setValueSync方法将向数据库中插入该数据项。 
+- 写入DEVICE_SHARED、USER_PROPERTY域需要权限ohos.permission.MANAGE_SETTINGS，该权限仅系统应用可用。
+- 写入USER_SECURITY域需要权限ohos.permission.MANAGE_SECURE_SETTINGS，该权限仅系统应用可用。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
 **系统能力**：SystemCapability.Applications.Settings.Core
 
-**需要权限**：  
-- 写入DEVICE_SHARED、USER_PROPERTY域需要权限ohos.permission.MANAGE_SETTINGS，该权限仅系统应用可用。  
-- 写入USER_SECURITY域需要权限ohos.permission.MANAGE_SECURE_SETTINGS，该权限仅系统应用可用。
+**需要权限**：ohos.permission.MANAGE_SETTINGS 或 ohos.permission.MANAGE_SECURE_SETTINGS。
 
 **参数**：
 
@@ -628,6 +625,7 @@ let ret = settings.setValueSync(context, settings.display.SCREEN_BRIGHTNESS_STAT
 registerKeyObserver(context: Context, name: string, domainName: string, observer:AsyncCallback\<void>): boolean
 
 用于在指定上下文中注册一个观察者，以便在指定域名中观察指定的数据项。当该数据项的值发生变化时，将调用注册的回调函数。成功注册返回true，否则返回false。
+- 监听USER_SECURITY域需要权限ohos.permission.MANAGE_SECURE_SETTINGS，该权限仅系统应用可用。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
@@ -668,6 +666,7 @@ settings.registerKeyObserver(context, settings.display.SCREEN_BRIGHTNESS_STATUS,
 unregisterKeyObserver(context: Context, name: string, domainName: string): boolean
 
 同步方法，注销指定域名下对指定数据项名称的观察者。
+- 监听USER_SECURITY域需要权限ohos.permission.MANAGE_SECURE_SETTINGS，该权限仅系统应用可用。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
@@ -1175,11 +1174,11 @@ openInputMethodDetail(context: Context, bundleName: string, inputMethodId: strin
 
 **参数**：
 
-| 参数名   | 类型                   | 必填 | 说明                                                                                                                                         |
-| -------- | ---------------------- | ---- |--------------------------------------------------------------------------------------------------------------------------------------------|
-| context  | Context                | 是   | 应用上下文（仅支持UIAbilityContext和UIExtensionContext）。<br />Stage模型的应用Context定义见[Context](../apis-ability-kit/js-apis-inner-application-context.md)。 |
-| bundleName      | string          | 是   | 拉起输入法的对应包名 |
-| inputMethodId   | string          | 是   | 输入法扩展在应用内唯一标识[id](../apis-ime-kit/js-apis-inputmethod.md#inputmethodproperty8)。 |
+| 参数名   | 类型                   | 必填 | 说明                                                                                                                                                                       |
+| -------- | ---------------------- | ---- |--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| context  | Context                | 是   | 应用上下文（仅支持UIAbilityContext，UIExtensionContext和InputMethodExtensionContext）。<br />Stage模型的应用Context定义见[Context](../apis-ability-kit/js-apis-inner-application-context.md)。 |
+| bundleName      | string          | 是   | 拉起输入法的对应包名                                                                                                                                                               |
+| inputMethodId   | string          | 是   | 输入法扩展在应用内唯一标识[id](../apis-ime-kit/js-apis-inputmethod.md#inputmethodproperty8)。                                                                                          |
 
 **错误码**：
 

@@ -12,7 +12,6 @@
 
 **起始版本：** 26.0.0
 
-
 ## 导入模块
 
 ```typescript
@@ -27,6 +26,8 @@ import { nearlinkConstant } from '@kit.ConnectivityKit';
 **起始版本：** 26.0.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Communication.NearLink.Base
 
@@ -45,6 +46,8 @@ import { nearlinkConstant } from '@kit.ConnectivityKit';
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
 **系统能力：** SystemCapability.Communication.NearLink.Base
 
 | 名称 | 值 | 说明 |
@@ -62,6 +65,8 @@ import { nearlinkConstant } from '@kit.ConnectivityKit';
 **起始版本：** 26.0.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Communication.NearLink.Base
 
@@ -89,7 +94,7 @@ import { nearlinkConstant } from '@kit.ConnectivityKit';
 | DEVICE_ECHO_WALL | 0x000602 | 回音设备。 |
 | DEVICE_AUDIO_CAPTURE | 0x000700 | 录音器。 |
 | DEVICE_KARAOKE_MICROPHONE | 0x000701 | 卡拉OK麦克风。 |
-| DEVICE_LAPEL_MICROPHONE | 0x000702 | 佩戴式话筒。 |
+| DEVICE_LAPEL_MICROPHONE | 0x000702 | 领夹式话筒。 |
 | DEVICE_WEARABLE_AUDIO | 0x000800 | 穿戴音频设备。 |
 | DEVICE_IN_EAR_EARPHONE | 0x000801 | 入耳式耳机。 |
 | DEVICE_HEADSET | 0x000802 | 头戴式耳麦。 |
@@ -98,7 +103,7 @@ import { nearlinkConstant } from '@kit.ConnectivityKit';
 | DEVICE_PERSONAL_CARE | 0x000900 | 个人护理。 |
 | DEVICE_INTELLIGENT_TOOTHBRUSH | 0x000901 | 智能牙刷。 |
 | DEVICE_SMART_CUP | 0x000902 | 智能杯。 |
-| DEVICE_INTELLIGENT_SHAVER | 0x000903 | 智能剃刀。 |
+| DEVICE_INTELLIGENT_SHAVER | 0x000903 | 智能剃须刀。 |
 | DEVICE_HVAC | 0x000A00 | 通用暖通空调。 |
 | DEVICE_AIR_PURIFIER | 0x000A01 | 空气净化器。 |
 | DEVICE_HUMIDIFIER | 0x000A02 | 加湿器。 |
@@ -131,6 +136,8 @@ import { nearlinkConstant } from '@kit.ConnectivityKit';
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
 **系统能力：** SystemCapability.Communication.NearLink.Base
 
 | 名称 | 值 | 说明 |
@@ -138,3 +145,20 @@ import { nearlinkConstant } from '@kit.ConnectivityKit';
 | DISCONNECTED | 0 | 表示已断连。 |
 | CONNECTED | 1 | 表示已连接。 |
 | ENCRYPTED | 2 | 表示已连接且链路已加密。 |
+
+## FrameType
+
+表示星闪无线帧类型，为枚举值。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.Communication.NearLink.Base
+
+| 名称 | 值 | 说明 |
+| -------- | -------- | -------- |
+| FRAME_TYPE_1 | 1 | 表示基础帧。 |
+| FRAME_TYPE_4 | 4 | 表示扩展覆盖帧。 |

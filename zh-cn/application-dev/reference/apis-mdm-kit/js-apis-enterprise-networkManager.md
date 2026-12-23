@@ -6,7 +6,7 @@
 <!--Tester: @lpw_work-->
 <!--Adviser: @zhang_yixin13-->
 
-本模块提供设备网络管理能力，包括查询设备IP地址、MAC地址信息、管理网络接口状态、配置网络全局代理、管理防火墙规则和域名过滤规则、控制移动数据网络、管理APN配置、配置以太网网络等。适用于企业IT管理员对设备网络进行集中管理和安全管控，帮助企业实现网络访问策略统一管理、防止网络攻击和数据泄露、降低网络管理成本。
+本模块提供设备网络管理能力，包括查询设备IP地址、MAC地址信息、管理网络接口状态、配置网络全局代理、管理防火墙规则和域名过滤规则、控制移动数据网络、管理APN配置、配置以太网网络、查询共享路径信息、清空指定网络的DNS缓存等。适用于企业IT管理员对设备网络进行集中管理和安全管控，帮助企业实现网络访问策略统一管理、防止网络攻击和数据泄露、降低网络管理成本。
 
 > **说明：**
 >
@@ -198,7 +198,7 @@ isNetworkInterfaceDisabledSync(admin: Want, networkInterface: string): boolean
 
 查询指定网络接口是否被禁用。适用于企业网络管理场景，例如检查网络接口状态、审计网络接口使用情况、验证网络策略执行效果，帮助企业确认网络接口管理策略是否生效，便于策略调整和问题排查。
 
-本接口通过传入Want查询对应企业设备管理应用设置的策略，如需查询实际生效的策略，请使用[networkManager.isNetworkInterfaceDisabledSync](#networkmanagerisnetworkinterfacedisabledsync-1)接口。
+本接口通过传入Want查询对应企业设备管理应用设置的策略，如需查询实际生效的策略，请使用[networkManager.isNetworkInterfaceDisabledSync()](#networkmanagerisnetworkinterfacedisabledsync-1)接口。
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_NETWORK
 
@@ -296,7 +296,6 @@ isNetworkInterfaceDisabledSync(admin: Want | null, networkInterface: string): bo
 import { networkManager } from '@kit.MDMKit';
 
 try {
-  // 参数需根据实际情况进行替换
   // 参数需根据实际情况进行替换
   let result: boolean = networkManager.isNetworkInterfaceDisabledSync(null, 'eth0');
   console.info(`Succeeded in querying network interface is disabled or not, result : ${result}`);
@@ -448,7 +447,7 @@ setGlobalProxyForAccount(admin: Want, httpProxy: connection.HttpProxy, accountId
 | --------- | ------------------------------------------------------------ | ---- | -------------------------- |
 | admin     | [Want](../apis-ability-kit/js-apis-app-ability-want.md)      | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。             |
 | httpProxy | [connection.HttpProxy](../apis-network-kit/js-apis-net-connection.md#httpproxy10) | 是   | 网络代理配置信息。 |
-| accountId | number                                                  | 是   | 用户ID，取值范围：大于等于0。<br> accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。|
+| accountId | number                                                  | 是   | 用户ID，取值范围：大于等于0。<br> accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId()](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。|
 
 **错误码**：
 
@@ -555,7 +554,7 @@ getGlobalProxyForAccount(admin: Want | null, accountId: number): connection.Http
 
 > **说明：**
 >
-> 本接口用于获取通过setGlobalProxyForAccount设置的、指定用户的代理配置。如果需要获取应用于所有用户的全局代理配置，建议使用[getGlobalProxySync](#networkmanagergetglobalproxysync)接口。
+> 本接口用于获取通过setGlobalProxyForAccount设置的、指定用户的代理配置。如果需要获取应用于所有用户的全局代理配置，建议使用[getGlobalProxySync()](#networkmanagergetglobalproxysync)接口。
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_NETWORK
 
@@ -570,7 +569,7 @@ getGlobalProxyForAccount(admin: Want | null, accountId: number): connection.Http
 | 参数名 | 类型                                                    | 必填 | 说明           |
 | ------ | ------------------------------------------------------- | ---- | -------------- |
 | admin  | [Want](../apis-ability-kit/js-apis-app-ability-want.md) \| null | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。API version 20之前，调用本接口获取指定用户下的网络代理。当设备存在多个MDM应用时，传入admin查询对应admin设置的策略。从API version 20开始，admin新增支持传入null，传入null时查询整机实际生效的策略。 |
-| accountId | number                                                  | 是   | 用户ID，取值范围：大于等于0。<br> accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。|
+| accountId | number                                                  | 是   | 用户ID，取值范围：大于等于0。<br> accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId()](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。|
 
 **返回值：**
 
@@ -625,7 +624,7 @@ API version 21及之前版本，仅支持IPv4。从API version 22开始，支持
 >
 > - 添加了[Action](#action)为ALLOW规则后，将会默认添加DENY规则，不在ALLOW规则之内的网络数据包将会被丢弃或拦截。
 > - 设备重启，将会清空防火墙过滤规则。
-> - 规则匹配顺序：先匹配域名过滤规则（由[addDomainFilterRule](#networkmanageradddomainfilterrule)添加），再匹配本接口添加的IP防火墙规则；在域名规则或IP规则中，均按[Action](#action)为ALLOW、DENY、REJECT的顺序进行匹配。
+> - 规则匹配顺序：先匹配域名过滤规则（由[addDomainFilterRule()](#networkmanageradddomainfilterrule)添加），再匹配本接口添加的IP防火墙规则；在域名规则或IP规则中，均按[Action](#action)为ALLOW、DENY、REJECT的顺序进行匹配。
 > - 若规则配置了appUid，仅允许或禁止该应用的防火墙访问权限。若未配置appUid，则对所有应用生效。
 > - 若设备同时支持IPv4和IPv6，需要分别添加对应的IPv4和IPv6防火墙过滤规则。
 > - 在多个MDM应用场景下，遵循[配置](../../mdm/mdm-kit-multi-mdm.md#规则3配置)规则。
@@ -697,7 +696,7 @@ API version 21及之前版本，仅支持IPv4。从API version 22开始，支持
 
 从API version 23开始，支持[LogType](#logtype23)。
 
-移除规则后如果不存在[Action](#action)为ALLOW规则后，会将[addFirewallRule](#networkmanageraddfirewallrule)添加的默认DENY规则清空。
+移除规则后如果不存在[Action](#action)为ALLOW规则后，会将[addFirewallRule()](#networkmanageraddfirewallrule)添加的默认DENY规则清空。
 
 > **说明：**
 >
@@ -844,7 +843,7 @@ API version 21及之前版本，仅支持IPv4。从API version 22开始，支持
 > - 添加[Action](#action)为ALLOW规则后会自动添加默认DENY规则，不在ALLOW规则之内的域名解析数据包将被丢弃或拦截。
 > - 添加的规则在设备重启后会被清空。
 > - 为避免DNS缓存导致拦截规则失效，建议系统启动后立即配置域名过滤规则。若已因DNS缓存导致拦截失效，重启系统可清除缓存，恢复拦截功能。
-> - 规则匹配顺序：先匹配本接口添加的域名过滤规则，再匹配IP防火墙规则（由[addFirewallRule](#networkmanageraddfirewallrule)添加）；在域名规则或IP规则中，均按[Action](#action)为ALLOW、DENY、REJECT的顺序进行匹配。
+> - 规则匹配顺序：先匹配本接口添加的域名过滤规则，再匹配IP防火墙规则（由[addFirewallRule()](#networkmanageraddfirewallrule)添加）；在域名规则或IP规则中，均按[Action](#action)为ALLOW、DENY、REJECT的顺序进行匹配。
 > - 若规则配置了appUid，仅允许或禁止该应用的域名访问权限。若未配置appUid，则对所有应用生效。
 > - 若设备同时支持IPv4和IPv6，需要分别添加对应的IPv4和IPv6域名过滤规则。
 > - 在多个MDM应用场景下，遵循[配置](../../mdm/mdm-kit-multi-mdm.md#规则3配置)规则。
@@ -911,7 +910,7 @@ API version 21及之前版本，仅支持IPv4。从API version 22开始，支持
 
 从API version 23开始，支持[LogType](#logtype23)。
 
-移除规则后如果不存在[Action](#action)为ALLOW规则后，会将[addDomainFilterRule](#networkmanageradddomainfilterrule)添加的默认DENY规则清空。
+移除规则后如果不存在[Action](#action)为ALLOW规则后，会将[addDomainFilterRule()](#networkmanageradddomainfilterrule)添加的默认DENY规则清空。
 
 > **说明：**
 >
@@ -1046,7 +1045,7 @@ turnOnMobileData(admin: Want, isForce: boolean): void
 
 > **说明：**
 >
-> 在多个MDM应用场景下，任意MDM应用通过[setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated)接口禁用了移动数据网络，则无法通过本接口直接开启移动数据网络。
+> 在多个MDM应用场景下，任意MDM应用通过[setDisallowedPolicy()](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated)接口禁用了移动数据网络，则无法通过本接口直接开启移动数据网络。
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_NETWORK
 
@@ -1059,7 +1058,7 @@ turnOnMobileData(admin: Want, isForce: boolean): void
 | 参数名 | 类型                                                    | 必填 | 说明           |
 | ------ | ------------------------------------------------------- | ---- | -------------- |
 | admin  | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。 |
-| isForce  | boolean | 是   | 是否强制打开移动数据网络。true表示强制开启，强制开启后不支持用户在设备上手动关闭，必须采用[turnOffMobileData](#networkmanagerturnoffmobiledata20)接口关闭。false表示非强制开启，此时用户可以在设备上手动操作关闭移动数据网络。适用于企业网络安全管控场景，例如防止通过移动数据网络进行数据泄露、控制网络连接方式、降低通信成本、确保设备仅使用企业网络，帮助企业控制设备网络访问方式，防止通过移动数据网络的安全风险和数据外泄。 |
+| isForce  | boolean | 是   | 是否强制打开移动数据网络。true表示强制开启，强制开启后不支持用户在设备上手动关闭，必须采用[turnOffMobileData()](#networkmanagerturnoffmobiledata20)接口关闭。false表示非强制开启，此时用户可以在设备上手动操作关闭移动数据网络。适用于企业网络安全管控场景，例如防止通过移动数据网络进行数据泄露、控制网络连接方式、降低通信成本、确保设备仅使用企业网络，帮助企业控制设备网络访问方式，防止通过移动数据网络的安全风险和数据外泄。 |
 
 **错误码**：
 
@@ -1098,7 +1097,7 @@ turnOffMobileData(admin: Want): void
 
 > **说明：**
 >
-> 在多个MDM应用场景下，任意MDM应用通过[setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated)接口禁用了移动数据网络，则无法通过本接口直接关闭移动数据网络。
+> 在多个MDM应用场景下，任意MDM应用通过[setDisallowedPolicy()](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated)接口禁用了移动数据网络，则无法通过本接口直接关闭移动数据网络。
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_NETWORK
 
@@ -1221,7 +1220,7 @@ deleteApn(admin: Want, apnId: string): void
 | 参数名 | 类型                                                    | 必填 | 说明           |
 | ------ | ------------------------------------------------------- | ---- | -------------- |
 | admin  | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。 |
-| apnId  | string | 是   | 需要删除的APN ID。设置后系统将移除该APN配置，对应的接入点将不再可用。可以通过[networkManager.queryApn](#networkmanagerqueryapn20)获取设备APN信息。 |
+| apnId  | string | 是   | 需要删除的APN ID。设置后系统将移除该APN配置，对应的接入点将不再可用。可以通过[networkManager.queryApn()](#networkmanagerqueryapn20)获取设备APN信息。 |
 
 **错误码**：
 
@@ -1275,7 +1274,7 @@ updateApn(admin: Want, apnInfo: Record\<string, string>, apnId: string): void
 | ------ | ------------------------------------------------------- | ---- | -------------- |
 | admin  | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。 |
 | apnInfo  | Record\<string, string> | 是   | 需要更新的APN参数信息。设置后系统将使用更新后的参数修改对应APN配置，影响网络连接方式和数据传输路径。<br/>- apnName：APN配置的名称标识符，可选。<br/>- mcc：3位数字的移动国家代码，可选。<br/>- mnc：2-3位数字的移动网络代码，可选。<br/>- APN：接入点名称，可选。<br/>- type：APN的服务类型，可选。<br/>- user：APN身份验证的用户名，可选。<br/>- password：APN身份验证的密码，可选。<br/>- proxy：普通数据连接的代理服务器地址，可选。<br/>- mmsproxy：彩信服务的专用代理地址，可选。<br/>- authType：APN的认证协议类型，可选。 |
-| apnId  | string | 是   | 需要更新的APN ID。可以通过[networkManager.queryApn](#networkmanagerqueryapn20)获取设备APN信息。 |
+| apnId  | string | 是   | 需要更新的APN ID。可以通过[networkManager.queryApn()](#networkmanagerqueryapn20)获取设备APN信息。 |
 
 **错误码**：
 
@@ -1335,7 +1334,7 @@ setPreferredApn(admin: Want, apnId: string): void
 | 参数名 | 类型                                                    | 必填 | 说明           |
 | ------ | ------------------------------------------------------- | ---- | -------------- |
 | admin  | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。 |
-| apnId  | string | 是   | 需要设置成优选的APN ID。可以通过[networkManager.queryApn](#networkmanagerqueryapn20)获取设备APN信息。 |
+| apnId  | string | 是   | 需要设置成优选的APN ID。可以通过[networkManager.queryApn()](#networkmanagerqueryapn20)获取设备APN信息。 |
 
 **错误码**：
 
@@ -1445,7 +1444,7 @@ queryApn(admin: Want, apnId: string): Record\<string, string>
 | 参数名 | 类型                                                    | 必填 | 说明           |
 | ------ | ------------------------------------------------------- | ---- | -------------- |
 | admin  | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。 |
-| apnId  | string | 是   | 指定的APN ID。设置后将查询该APN ID对应的详细参数配置信息。可以通过[networkManager.queryApn](#networkmanagerqueryapn20)获取设备信息。 |
+| apnId  | string | 是   | 指定的APN ID。设置后将查询该APN ID对应的详细参数配置信息。可以通过[networkManager.queryApn()](#networkmanagerqueryapn20)获取设备信息。 |
 
 **返回值：**
 
@@ -1547,6 +1546,219 @@ try {
 }
 ```
 
+## networkManager.clearDnsCache
+
+clearDnsCache(netId: number): void
+
+清空当前用户指定网络Id的DNS缓存。适用于企业域名管控策略调整后需要新策略立即生效的场景，例如变更[域名过滤规则](#networkmanageradddomainfilterrule)名单。缓存清空后，访问网络时需要再次进行域名解析，可能出现轻微延迟现象。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_NETWORK
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型   | 必填 | 说明                                                         |
+| ------ | ------ | ---- | ------------------------------------------------------------ |
+| netId  | number | 是   | 待清空DNS缓存的网络的NetHandle.netId，取值范围：大于等于0。<br>NetHandle可以通过[getDefaultNetSync()](../apis-network-kit/js-apis-net-connection.md#connectiongetdefaultnetsync9)或[getAllNetsSync()](../apis-network-kit/js-apis-net-connection.md#connectiongetallnetssync10)接口获取。|
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200012  | Parameter verification failed. |
+| 9200016  | Service timeout. |
+| 9201065  | DNS cache does not exist. |
+
+**示例：**
+
+```ts
+import { networkManager } from '@kit.MDMKit';
+import { connection } from '@kit.NetworkKit';
+
+// 需确保设备处于网络连接状态，且已申请ohos.permission.GET_NETWORK_INFO权限
+let netHandle: connection.NetHandle = connection.getDefaultNetSync();
+
+try {
+  networkManager.clearDnsCache(netHandle.netId);
+  console.info('Succeeded in clearing DNS cache.');
+} catch (err) {
+  console.error(`Failed to clear DNS cache. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## networkManager.getSharedList
+
+getSharedList(): Array\<[PathSharedData](#pathshareddata)>
+
+获取设备上所有的共享路径列表。适用于企业管理场景，例如审计设备上的共享文件夹、排查共享路径安全风险、帮助企业掌握设备共享资源状态，防止敏感数据通过共享路径泄露。如果设备上不存在共享路径，返回空数组。如果存在多用户，仅返回当前调用者所在用户的共享路径。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_NETWORK
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**返回值：**
+
+| 类型 | 说明 |
+| ---- | ---- |
+| Array\<[PathSharedData](#pathshareddata)> | 返回共享路径信息数组。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200016  | Service timeout. |
+
+**示例：**
+
+```ts
+import { networkManager } from '@kit.MDMKit';
+
+try {
+  let sharedList: Array<networkManager.PathSharedData> = networkManager.getSharedList();
+  console.info(`Succeeded in getting shared list, result : ${JSON.stringify(sharedList)}`);
+} catch (err) {
+  console.error(`Failed to get shared list. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## networkManager.setNetworkInterfaceState
+
+setNetworkInterfaceState(interfaceName: string, interfaceState: common.NetworkInterfaceState): Promise&lt;void&gt;
+
+设置指定网络接口的状态。适用于企业网络管理场景，例如启用或禁用特定网络接口、实现网络访问控制、优化网络资源分配，帮助企业集中管理网络连接，确保网络访问符合企业安全策略。设置后立即生效，可通过[getNetworkInterfaceState()](#networkmanagergetnetworkinterfacestate)查询网络接口最新状态。使用Promise异步回调。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_NETWORK
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型   | 必填 | 说明                                       |
+| ------ | ------ | ---- | ------------------------------------------ |
+| interfaceName | string | 是   | 网络接口名称，例如“eth0”或“wlan0”。使用ipconfig/ifconfig获取网卡信息。 |
+| interfaceState | [common.NetworkInterfaceState](./js-apis-enterprise-common.md#networkinterfacestate) | 是   | 要设置的网络接口状态。 |
+
+**返回值：**
+
+| 类型                | 说明                 |
+| ------------------- | -------------------- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200012  | Parameter verification failed. |
+| 9200016  | Service timeout. |
+| 9201080  | The network interface does not exist. |
+
+**示例：**
+
+```ts
+import { networkManager, common } from '@kit.MDMKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+// 场景：禁用设备上暂不使用的有线网络接口eth0，阻断该接口上的网络通信
+
+// 1. 将eth0网络接口状态设置为DOWN，断开有线网络连接
+networkManager.setNetworkInterfaceState('eth0', common.NetworkInterfaceState.DOWN).then(() => {
+  console.info('Succeeded in setting network interface eth0 down');
+  // 2. 查询eth0网络接口最新状态，验证设置是否生效
+  networkManager.getNetworkInterfaceState('eth0').then((state: common.NetworkInterfaceState) => {
+    console.info(`Network interface eth0 state: ${state}`);
+  }).catch((err: BusinessError) => {
+    console.error(`Failed to get network interface state. Code: ${err.code}, message is ${err.message}`);
+  });
+}).catch((err: BusinessError) => {
+  console.error(`Failed to set network interface eth0 down. Code: ${err.code}, message is ${err.message}`);
+});
+```
+
+## networkManager.getNetworkInterfaceState
+
+getNetworkInterfaceState(interfaceName: string): Promise&lt;common.NetworkInterfaceState&gt;
+
+获取指定网络接口的状态。适用于企业网络管理场景，例如查询当前网络接口状态、审计网络连接状态、排查网络问题，帮助企业掌握设备网络连接情况，便于对网络资源进行集中管理。设置网络接口状态请使用[setNetworkInterfaceState()](#networkmanagersetnetworkinterfacestate)。使用Promise异步回调。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_NETWORK
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型   | 必填 | 说明                                       |
+| ------ | ------ | ---- | ------------------------------------------ |
+| interfaceName | string | 是   | 网络接口名称，例如“eth0”或“wlan0”。使用ipconfig/ifconfig获取网卡信息。 |
+
+**返回值：**
+
+| 类型                                                         | 说明                                                         |
+| ------------------------------------------------------------ | ------------------------------------------------------------ |
+| Promise&lt;[common.NetworkInterfaceState](./js-apis-enterprise-common.md#networkinterfacestate)&gt; | Promise对象，返回指定网络接口的状态。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200012  | Parameter verification failed. |
+| 9200016  | Service timeout. |
+| 9201080  | The network interface does not exist. |
+
+**示例：**
+
+```ts
+import { networkManager, common } from '@kit.MDMKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+// 场景：查询设备有线网络接口eth0的当前状态，排查设备有线网络不通的问题
+networkManager.getNetworkInterfaceState('eth0').then((state: common.NetworkInterfaceState) => {
+  if (state === common.NetworkInterfaceState.UP) {
+    console.info('Network interface eth0 is up');
+  } else {
+    console.info('Network interface eth0 is down');
+  }
+}).catch((err: BusinessError) => {
+  console.error(`Failed to get network interface state. Code: ${err.code}, message: ${err.message}`);
+});
+```
+
 ## FirewallRule
 
 防火墙过滤规则。
@@ -1561,11 +1773,11 @@ API version 21及之前版本，仅支持IPv4。从API version 22开始，支持
 
 | 名称      | 类型                    | 只读 | 可选 | 说明                                                         |
 | --------- | ----------------------- | ---- | ---- |------------------------------------------------------------ |
-| srcAddr   | string                  | 否   | 是 |IP源地址。支持IP段，例如：192.168.0.0/22或者192.168.1.100-192.168.1.200 |
-| destAddr  | string                  | 否   | 是 |IP目标地址。支持IP段，例如：192.168.0.0/22或者192.168.1.100-192.168.1.200 |
+| srcAddr   | string                  | 否   | 是 |IP源地址。支持IP段，例如：192.168.0.0/22或者192.168.1.100-192.168.1.200。支持所有的IP地址，IPv4设置为0.0.0.0/0，IPv6设置为::/0。 |
+| destAddr  | string                  | 否   | 是 |IP目标地址。支持IP段，例如：192.168.0.0/22或者192.168.1.100-192.168.1.200。支持所有的IP地址，IPv4设置为0.0.0.0/0，IPv6设置为::/0。 |
 | srcPort   | string                  | 否   | 是 |源端口。                                                     |
 | destPort  | string                  | 否   | 是 |目标端口。                                                   |
-| appUid    | string                  | 否   | 是 |应用uid，可以通过接口[bundleManager.getInstalledBundleList](./js-apis-enterprise-bundleManager.md#bundlemanagergetinstalledbundlelist20)获取bundleInfo.appInfo.uid。                                                    |
+| appUid    | string                  | 否   | 是 |应用uid，可以通过接口[bundleManager.getInstalledBundleList()](./js-apis-enterprise-bundleManager.md#bundlemanagergetinstalledbundlelist20)获取bundleInfo.appInfo.uid。                                                    |
 | direction | [Direction](#direction) | 否   | 是 |规则链。<br/>添加防火墙过滤规则时必填；<br/>移除防火墙时非必填，当值为空时，表示清空所有的[Direction](#direction)链，且srcAddr，destAddr，srcPort，destPort，appUid也必须传入空值。 |
 | action    | [Action](#action)       | 否   | 是 |接收或者丢弃数据包。<br/>添加防火墙过滤规则时必填；<br/>移除防火墙时非必填，当值为空时，表示清空所有的匹配[Action](#action)规则的链，且srcAddr，destAddr，srcPort，destPort，appUid也必须传入空值。 |
 | protocol  | [Protocol](#protocol)   | 否   | 是 |网络协议。当值为ALL或者ICMP时，设置srcPort与destPort无效。 |
@@ -1587,7 +1799,7 @@ API version 21及之前版本，仅支持IPv4。从API version 22开始，支持
 | 名称       | 类型              | 只读 | 可选 | 说明                                                         |
 | ---------- | ----------------- | ---- | ---- | ------------------------------------------------------------ |
 | domainName | string            | 否   | 是 |域名。添加域名过滤规则时必填。支持域名分段匹配，例如，domainName传入`example.com`，那么`example.com`、`www.example.com`、`www.test.example.com`会被匹配，`linkexample.com`不会被匹配。                               |
-| appUid     | string            | 否   | 是 |应用uid，可以通过接口[bundleManager.getInstalledBundleList](./js-apis-enterprise-bundleManager.md#bundlemanagergetinstalledbundlelist20)获取bundleInfo.appInfo.uid。                                                 |
+| appUid     | string            | 否   | 是 |应用uid，可以通过接口[bundleManager.getInstalledBundleList()](./js-apis-enterprise-bundleManager.md#bundlemanagergetinstalledbundlelist20)获取bundleInfo.appInfo.uid。                                                 |
 | action     | [Action](#action) | 否   | 是 |接收或者丢弃数据包。<br/>添加域名过滤规则时必填；<br/>移除域名过滤规则时非必填，当值为空时，表示清空所有的匹配[Action](#action)规则的链，且domainName，appUid也必须传入空值。 |
 | direction<sup>15+</sup> | [Direction](#direction) | 否 | 是 |规则链。<br/>添加域名过滤规则时非必填；当值为空，以及设为输出链或输入链时，实际效果为输出链。设为转发链时，appUid需设置为空，否则会报401错误码。<br/>移除域名过滤规则时非必填，当值为空时，表示清空所有的[Direction](#direction)链，且domainName，appUid也必须传入空值。|
 | family<sup>22+</sup>    | number| 否   | 是 |IP协议版本。支持取值为1或2，取值为1表示IPv4，取值为2表示IPv6。|
@@ -1676,4 +1888,19 @@ API version 21及之前版本，仅支持IPv4。从API version 22开始，支持
 | ---- | ---- | -------------- |
 | STATIC  | 0    | 以太网连接静态配置网络信息，设置为该模式时，需要同步设置IP地址、子网掩码、默认网关、DNS服务器。 |
 | DHCP  | 1    | 以太网连接动态配置网络信息，设置为该模式时，由网络中的DHCP服务器自动分配IP地址等信息。  |
+
+## PathSharedData
+
+共享路径数据。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ---- | ---- | ---- | ---- | ---- |
+| shareName | string | 否 | 否 | 共享路径名称。 |
+| shareUri | string | 否 | 否 | 共享路径的URI。路径格式如：file://docs/storage/User/currentUser/目录。 |
 

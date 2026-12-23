@@ -35,7 +35,7 @@
 
 | 名称             | 类型      | 只读 | 可选  | 说明                                       |
 | -------------- | ------- | ---- | ---- | ---------------------------------------- |
-| resumeInterval | number  | 否 | 是 | 被其他应用暂停的Web音视频能够自动续播的有效期，单位：秒。取值范围：[-2147483648, 2147483647]。值为0时，不自动续播；大于0时，将在该时间内尝试续播；小于0时，将在无限时间内尝试续播。由于近似值原因，该有效期可能存在一秒内的误差。 <br>**说明：** <br>HLS视频被打断后，回到前台将自动续播，不受该时间控制。<br/>默认值：0。|
+| resumeInterval | number  | 否 | 是 | 被其他应用暂停的Web音视频能够自动续播的有效期，单位：秒。取值范围：[-2147483648, 2147483647]。值为0时，不自动续播；大于0时，将在该时间内尝试续播；小于0时，将在无限时间内尝试续播。由于近似值原因，该有效期可能存在一秒内的误差。 <br>**说明：** <br>HLS视频被打断后，回到前台将自动续播，不受该时间控制。<br>默认值：0。|
 | audioExclusive | boolean | 否 | 是 | 应用内多个Web实例的音频是否独占。<br>true表示应用内多个Web实例的音频独占，false表示不独占。<br>默认值：true。                       |
 | audioSessionType<sup>20+</sup> | [AudioSessionType](./arkts-basic-components-web-e.md#audiosessiontype20) | 否 | 是 | 应用中Web音频类型。默认值对应系统音频流类型[StreamUsage](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage)中的STREAM_USAGE_MUSIC。用于改变组件音频类型与系统音频类型映射关系，影响ArkWeb音频焦点策略。|
 
@@ -48,7 +48,7 @@
 | 名称         | 类型           | 只读 | 可选   | 说明           |
 | ----------- | -------------- | --- | ------|--------------- |
 | script      | string         | 否  |  否    | 需要注入、执行的JavaScript脚本。 |
-| scriptRules | Array\<string> | 否  |  否    | 一组允许来源的匹配规则。<br>1.如果需要允许所有来源的网址，使用通配符“\*”。<br>2.如果需要精确匹配，则描述网站地址，如"https:\//www\.example.com"。<br>3.如果模糊匹配网址，可以使用“ * ”通配符替代，如"https://*.example.com"。不允许使用"x. * .y.com"、" * foobar.com"等。<br>4.如果来源是ip地址，则使用规则2。<br>5.对于http/https以外的协议（自定义协议），不支持使用精确匹配和模糊匹配，且必须以`://`结尾，例如"resource://"。<br>6.一组scriptRule中，如果其中一条不满足以上规则，则整组scriptRule都不生效。 |
+| scriptRules | Array\<string> | 否  |  否    | 一组允许来源的匹配规则。<br>1.如果需要允许所有来源的网址，使用通配符“\*”。<br>2.如果需要精确匹配，则描述网站地址，如"https:\//www\.example.com"。<br>3.如果模糊匹配网址，可以使用“ * ”通配符替代，如"https://*.example.com"。不允许使用"x. * .y.com"、" * foobar.com"等。<br>4.如果来源是IP地址，则使用规则2。<br>5.对于http/https以外的协议（自定义协议），不支持使用精确匹配和模糊匹配，且必须以`://`结尾，例如"resource://"。<br>6.一组scriptRules中，如果其中一条不满足以上规则，则整组scriptRules都不生效。 |
 | urlRegexRules<sup>23+</sup>  | Array\<[UrlRegexRule](./arkts-basic-components-web-i.md#urlregexrule23)\> | 否  |  是    | 一组允许来源的正则匹配规则。 当scriptRules设置为[]时，才使用urlRegexRules进行匹配。<br> **模型约束：** 此接口仅可在Stage模型下使用。 |
 
 ## UrlRegexRule<sup>23+</sup>
@@ -85,8 +85,8 @@
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 |------|------|------|------|------|
-|  enable  | boolean | 否 | 否 | 是否开启应用接管网页媒体播放功能。<br/> true表示开启应用接管网页媒体播放功能，false表示关闭该功能。<br/> 默认值：false。 |
-|  shouldOverlay | boolean | 否 | 否 | 开启应用接管网页媒体播放功能后，应用接管网页视频的播放器画面是否覆盖网页内容。<br/> true表示改变视频图层的层级，覆盖网页内容。false表示保持原层级，嵌入在网页中。<br>默认值：false。 |
+|  enable  | boolean | 否 | 否 | 是否开启应用接管网页媒体播放功能。<br> true表示开启应用接管网页媒体播放功能，false表示关闭该功能。<br> 默认值：false。 |
+|  shouldOverlay | boolean | 否 | 否 | 开启应用接管网页媒体播放功能后，应用接管网页视频的播放器画面是否覆盖网页内容。<br> true表示改变视频图层的层级，覆盖网页内容。false表示保持原层级，嵌入在网页中。<br>默认值：false。 |
 
 ## ExpandedMenuItemOptions<sup>(deprecated)</sup>
 
@@ -106,7 +106,7 @@
 
 ## AdsBlockedDetails<sup>12+</sup>
 
-发生广告拦截时，广告资源信息。
+发生广告过滤时，广告资源信息。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -143,15 +143,15 @@
 
 ## EmbedOptions<sup>16+</sup>
 
-Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固定大小和CSS显示属性。适用于需要优化同层元素渲染效果的场景，提升渲染的兼容性和灵活性。
+Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固定大小和CSS显示等属性。适用于需要优化同层元素渲染效果的场景，提升渲染的兼容性和灵活性。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
 | 名称             | 类型      | 只读 | 可选 | 说明                                       |
 | -------------- | ------- | ---- |  ---- |---------------------------------------- |
 | supportDefaultIntrinsicSize | boolean | 否    | 是 | 设置同层渲染元素是否支持固定大小 300 * 150。<br>当H5侧CSS设置了大小时，同层渲染元素大小为CSS大小，否则为固定大小。<br>为true时，固定大小为 300 * 150。<br>为false时，若H5侧CSS未设置大小，则同层渲染元素不渲染。<br>默认值：false<br>单位：px |
-| supportCssDisplayChange<sup>20+</sup> | boolean | 否    | 是 | 设置同层渲染可见性接口是否支持显示属性。 <br>同层渲染可见性接口默认支持同层标签相对于视口的可见状态。 <br>设置为true时，支持显示CSS属性，包括visibility、display和宽高。 <br>设置为false时，不支持显示CSS属性，仅支持同层标签相对于视口的可见性。 |
-| supportTransformRotateAndSkew | boolean | 否    | 是 | 设置同层渲染是否支持CSS transform中的rotate和skew属性。<br>CSS的rotate属性用于将元素围绕定点旋转，skew属性用于倾斜元素。<br>设置为true时，支持CSS transform中的rotate和skew属性。<br>设置为false时，不支持CSS transform中的rotate和skew属性。<br>默认值：false。<br>**起始版本：** 26.1.0 <br>**模型约束：** 此接口仅可在Stage模型下使用。|
+| supportCssDisplayChange<sup>20+</sup> | boolean | 否    | 是 | 设置同层渲染可见性接口是否支持显示属性。<br>同层渲染可见性接口默认支持同层标签相对于视口的可见状态。<br>设置为true时，支持显示CSS属性，包括visibility、display和宽高。<br>设置为false时，不支持显示CSS属性，仅支持同层标签相对于视口的可见性。<br>默认值：false。 |
+| supportTransformRotateAndSkew | boolean | 否    | 是 | 设置同层渲染组件是否支持CSS transform中的rotate和skew属性（rotate用于围绕定点旋转元素，skew用于倾斜元素）。<br>该属性仅在enableNativeEmbedMode开关打开时生效，不支持动态修改。<br>设置为true时，同层渲染组件可以正确处理CSS变换旋转/倾斜。<br>设置为false或未设置时，保留原始行为。<br>默认值：false。<br>**起始版本：** 26.1.0 <br>**模型约束：** 此接口仅可在Stage模型下使用。|
 
 ## OnAlertEvent<sup>12+</sup>
 
@@ -401,14 +401,14 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 
 ## OnSslErrorEventReceiveEvent<sup>12+</sup>
 
-定义网页收到SSL错误时触发的回调信息，包括错误码和证书链。适用于需要处理SSL错误的场景，提升安全异常的监控和处理能力。
+定义网页收到SSL错误时触发的回调信息，包括错误原因和证书链。适用于需要处理SSL错误的场景，提升安全异常的监控和处理能力。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
 | 名称             | 类型      | 只读 | 可选   | 说明                                       |
 | -------------- | ---- | ---- | ------------|---------------------------- |
 | handler | [SslErrorHandler](./arkts-basic-components-web-SslErrorHandler.md) | 否 | 否 | 通知Web组件用户操作行为。 |
-| error   | [SslError](./arkts-basic-components-web-e.md#sslerror9)           | 否 | 否 | 错误码。           |
+| error   | [SslError](./arkts-basic-components-web-e.md#sslerror9)           | 否 | 否 | 错误原因。           |
 | certChainData<sup>15+</sup>   | Array<Uint8Array\>           | 否 | 是 | 证书链数据。           |
 
 ## SslErrorEvent<sup>12+</sup>
@@ -420,12 +420,12 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 | 名称     | 类型                                 | 只读 | 可选   | 说明           |
 | ------- | ------------------------------------ | ---- | ------|------------- |
 | handler | [SslErrorHandler](./arkts-basic-components-web-SslErrorHandler.md) | 否 | 否    | 通知Web组件用户操作行为。 |
-| error   | [SslError](./arkts-basic-components-web-e.md#sslerror9)            | 否 | 否   | 错误码。           |
+| error   | [SslError](./arkts-basic-components-web-e.md#sslerror9)            | 否 | 否   | 错误原因。           |
 | url   | string                                 | 否 | 否    | url地址。           |
 | originalUrl   | string                         | 否 | 否    | 请求的原始url地址。           |
 | referrer   | string                            | 否 | 否    | referrer url地址。           |
 | isFatalError   | boolean                       | 否 | 否    | 是否是致命错误。致命错误会导致页面无法正常加载和渲染（如证书验证失败、协议错误），非致命错误只影响部分资源的加载（如图片加载失败）。<br>true表示致命错误，false表示非致命错误。           |
-| isMainFrame   | boolean                        | 否 | 否    | 是否是主资源。<br>true表示主资源，false表示非主资源。           |
+| isMainFrame   | boolean                        | 否 | 否    | 是否是主frame。<br>true表示主frame，false表示非主frame。           |
 | certChainData<sup>20+</sup>   | Array<Uint8Array\>         | 否 | 是 | 证书链数据。           |
 
 ## OnClientAuthenticationEvent<sup>12+</sup>
@@ -681,13 +681,13 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 
 ## LoadCommittedDetails<sup>11+</sup>
 
-提供已提交跳转的网页详细信息，包括是否主文档、导航类型等。适用于需要监控页面导航行为的场景，提升导航状态管理的准确性和用户体验。
+提供已提交跳转的网页详细信息，包括是否主frame、导航类型等。适用于需要监控页面导航行为的场景，提升导航状态管理的准确性和用户体验。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
 | 名称             | 类型                                  | 只读 | 可选   | 说明                    |
 | -----------     | ------------------------------------ | ---- | -------|-------------- |
-| isMainFrame     | boolean                              | 否 | 否   | 是否是主文档。<br>true表示主文档，false表示非主文档。 |
+| isMainFrame     | boolean                              | 否 | 否   | 是否是主frame。<br>true表示主frame，false表示非主frame。 |
 | isSameDocument  | boolean                              | 否 | 否    | 是否在不更改文档的情况下进行的网页跳转。<br>true表示在不更改文档的情况下进行的网页跳转，false表示在更改文档的情况下进行的网页跳转。<br>同文档跳转示例：1.参考片段跳转；2.pushState或replaceState触发的跳转；3.同一页面历史跳转。  |
 | didReplaceEntry | boolean                              | 否 | 否    | 是否提交的新节点替换了已有的节点。<br>true表示提交的新节点替换了已有的节点，false表示提交的新节点未替换已有的节点。<br>另外在一些子文档跳转的场景，虽然没有实际替换已有节点，但是有一些属性发生了变更。  |
 | navigationType  | [WebNavigationType](./arkts-basic-components-web-e.md#webnavigationtype11)  | 否 | 否   | 网页跳转的类型。       |
@@ -1022,4 +1022,4 @@ Web组件返回的请求/响应头对象。适用于需要读取或修改HTTP头
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| enable | boolean | 否 | 是 | 表示上下文菜单项是否启用。 |
+| enable | boolean | 否 | 是 | 表示上下文菜单项是否可用。默认值：false。 |

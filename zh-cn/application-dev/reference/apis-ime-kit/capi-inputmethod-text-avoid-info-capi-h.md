@@ -10,7 +10,7 @@
 
 提供输入框避让信息对象的创建、销毁与读写方法，用于在软键盘弹起时动态调整输入框的位置，避免遮挡输入内容。
 
-InputMethod_TextAvoidInfo描述了编辑框在屏幕上的位置和高度信息，输入法框架根据这些信息计算避让区域，使编辑框在键盘弹起时能够自动上移或调整布局，确保用户可见并可操作输入区域。该结构体作为InputMethod_TextConfig的子属性，通过OH_TextConfig_GetTextAvoidInfo从TextConfig中获取，用于向输入法框架传递编辑框的避让参数。
+InputMethod_TextAvoidInfo描述了编辑框在屏幕上的位置和高度信息，输入法框架根据这些信息计算避让区域，使编辑框在键盘弹起时能够自动上移或调整布局，确保用户可见并可操作输入区域。该结构体作为InputMethod_TextConfig的子属性，通过[OH_TextConfig_GetTextAvoidInfo()](capi-inputmethod-text-config-capi-h.md#oh_textconfig_gettextavoidinfo)从TextConfig中获取，用于向输入法框架传递编辑框的避让参数。
 
 **引用文件：** <inputmethod/inputmethod_text_avoid_info_capi.h>
 
@@ -55,7 +55,7 @@ InputMethod_TextAvoidInfo *OH_TextAvoidInfo_Create(double positionY, double heig
 
 使用场景：当编辑框需要向输入法框架传递避让参数时，首先调用此函数创建TextAvoidInfo实例，设置编辑框的Y坐标和高度，然后通过InputMethod_TextConfig将该信息传递给输入法框架。输入法框架根据避让信息计算键盘弹起后的编辑框调整区域。
 
-使用后效果：成功调用后返回一个新创建的InputMethod_TextAvoidInfo实例指针，该实例包含指定的positionY和height值。调用方需负责该实例的生命周期管理，在使用完毕后必须调用OH_TextAvoidInfo_Destroy销毁实例以释放内存。
+使用后效果：成功调用后返回一个新创建的InputMethod_TextAvoidInfo实例指针，该实例包含指定的positionY和height值。调用方需负责该实例的生命周期管理，在使用完毕后必须调用[OH_TextAvoidInfo_Destroy()](#oh_textavoidinfo_destroy)销毁实例以释放内存。
 
 **起始版本：** 12
 
@@ -70,7 +70,7 @@ InputMethod_TextAvoidInfo *OH_TextAvoidInfo_Create(double positionY, double heig
 
 | 类型 | 说明 |
 | -- | -- |
-| [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md) * | 如果创建成功，返回一个指向新创建的[InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md)实例的指针。调用方必须负责该实例的生命周期管理，使用完毕后调用[OH_TextAvoidInfo_Destroy](#oh_textavoidinfo_destroy)销毁实例以释放内存。<br> 如果创建失败，返回NULL。可能的失败原因：内存分配不足（应用地址空间满）。对NULL指针的后续操作（如Set/Get函数）将返回IME_ERR_NULL_POINTER。 |
+| [InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md) * | 如果创建成功，返回一个指向新创建的[InputMethod_TextAvoidInfo](capi-inputmethod-inputmethod-textavoidinfo.md)实例的指针。调用方必须负责该实例的生命周期管理，使用完毕后调用[OH_TextAvoidInfo_Destroy()](#oh_textavoidinfo_destroy)销毁实例以释放内存。<br> 如果创建失败，返回NULL。可能的失败原因：内存分配不足（应用地址空间满）。对NULL指针的后续操作（如Set/Get函数）将返回IME_ERR_NULL_POINTER。 |
 
 ### OH_TextAvoidInfo_Destroy()
 
@@ -84,9 +84,9 @@ void OH_TextAvoidInfo_Destroy(InputMethod_TextAvoidInfo *info)
 
 使用场景：当TextAvoidInfo实例不再使用时，调用此函数销毁实例。必须在Create函数成功返回后、且实例不再被任何其他对象引用时调用。
 
-生命周期管理：OH_TextAvoidInfo_Create和OH_TextAvoidInfo_Destroy必须配对使用，每个Create创建的实例必须有对应的Destroy调用，否则会导致内存泄漏。调用Destroy后，原指针变为无效指针，不应再被使用。
+生命周期管理：[OH_TextAvoidInfo_Create()](#oh_textavoidinfo_create)和[OH_TextAvoidInfo_Destroy()](#oh_textavoidinfo_destroy)必须配对使用，每个Create创建的实例必须有对应的Destroy调用，否则会导致内存泄漏。调用Destroy后，原指针变为无效指针，不应再被使用。
 
-前置条件：info参数应为OH_TextAvoidInfo_Create成功返回的非NULL指针。
+前置条件：info参数应为[OH_TextAvoidInfo_Create()](#oh_textavoidinfo_create)成功返回的非NULL指针。
 
 使用后效果：info指向的内存被释放，info指针变为无效指针。对已销毁指针的任何后续访问均为未定义行为。
 
@@ -110,7 +110,7 @@ InputMethod_ErrorCode OH_TextAvoidInfo_SetPositionY(InputMethod_TextAvoidInfo *i
 
 使用场景：当编辑框位置发生变化时（如窗口移动、布局调整），需要更新避让信息中的Y坐标值，使输入法框架能够根据最新位置重新计算避让区域。
 
-前置条件：info参数必须为OH_TextAvoidInfo_Create成功返回的非NULL指针。
+前置条件：info参数必须为[OH_TextAvoidInfo_Create()](#oh_textavoidinfo_create)成功返回的非NULL指针。
 
 **起始版本：** 12
 
@@ -126,7 +126,7 @@ InputMethod_ErrorCode OH_TextAvoidInfo_SetPositionY(InputMethod_TextAvoidInfo *i
 
 | 类型 | 说明 |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | 返回一个特定的错误码。<br>     [IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 表示成功。<br>     [IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 非预期的空指针，info参数为NULL。请检查info参数是否为NULL，确保在调用本函数前已通过OH_TextAvoidInfo_Create成功创建实例。<br> 具体错误码可以参考 [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode)。 |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | 返回一个特定的错误码。<br>     [IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 表示成功。<br>     [IME_ERR_PARAMCHECK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 对象句柄未注册或已失效。<br>     [IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 非预期的空指针，info参数为NULL。<br> 具体错误码可以参考 [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode)。 |
 
 ### OH_TextAvoidInfo_SetHeight()
 
@@ -140,7 +140,7 @@ InputMethod_ErrorCode OH_TextAvoidInfo_SetHeight(InputMethod_TextAvoidInfo *info
 
 使用场景：当编辑框高度发生变化时（如布局调整、窗口缩放），需要更新避让信息中的高度值，使输入法框架能够根据最新高度重新计算避让区域。避让区域计算依赖于positionY和height的组合，确保编辑框在键盘弹起时不被遮挡。
 
-前置条件：info参数必须为OH_TextAvoidInfo_Create成功返回的非NULL指针。
+前置条件：info参数必须为[OH_TextAvoidInfo_Create()](#oh_textavoidinfo_create)成功返回的非NULL指针。
 
 **起始版本：** 12
 
@@ -155,7 +155,7 @@ InputMethod_ErrorCode OH_TextAvoidInfo_SetHeight(InputMethod_TextAvoidInfo *info
 
 | 类型 | 说明 |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | 返回一个特定的错误码。<br>     [IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 表示成功。<br>     [IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 非预期的空指针，info参数为NULL。请检查info参数是否为NULL，确保在调用本函数前已通过OH_TextAvoidInfo_Create成功创建实例。<br> 具体错误码可以参考 [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode)。 |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | 返回一个特定的错误码。<br>     [IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 表示成功。<br>     [IME_ERR_PARAMCHECK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 对象句柄未注册或已失效。<br>     [IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 非预期的空指针，info参数为NULL。<br> 具体错误码可以参考 [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode)。 |
 
 ### OH_TextAvoidInfo_GetPositionY()
 
@@ -169,7 +169,7 @@ InputMethod_ErrorCode OH_TextAvoidInfo_GetPositionY(InputMethod_TextAvoidInfo *i
 
 使用场景：输入法应用在处理避让逻辑时，需要获取编辑框的Y坐标值，以确定编辑框在屏幕上的垂直位置，从而判断是否需要调整编辑框位置或布局。
 
-前置条件：info参数必须为OH_TextAvoidInfo_Create成功返回的非NULL指针；positionY输出参数必须为非NULL的double类型指针，且由调用方分配内存。
+前置条件：info参数必须为[OH_TextAvoidInfo_Create()](#oh_textavoidinfo_create)成功返回的非NULL指针；positionY输出参数必须为非NULL的double类型指针，且由调用方分配内存。
 
 **起始版本：** 12
 
@@ -184,7 +184,7 @@ InputMethod_ErrorCode OH_TextAvoidInfo_GetPositionY(InputMethod_TextAvoidInfo *i
 
 | 类型 | 说明 |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | 返回一个特定的错误码。<br>     [IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 表示成功，positionY指针指向的内存已被写入Y坐标值。<br>     [IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 非预期的空指针，info或positionY参数为NULL。请检查info和positionY参数是否为NULL，确保在调用本函数前已通过OH_TextAvoidInfo_Create成功创建实例，并为positionY参数分配有效的double类型变量内存。<br> 具体错误码可以参考 [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode)。 |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | 返回一个特定的错误码。<br>     [IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 表示成功，positionY指针指向的内存已被写入Y坐标值。<br>     [IME_ERR_PARAMCHECK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 对象句柄未注册或已失效。<br>     [IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 非预期的空指针，info或positionY参数为NULL。positionY须指向有效的double类型变量。<br> 具体错误码可以参考 [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode)。 |
 
 ### OH_TextAvoidInfo_GetHeight()
 
@@ -198,7 +198,7 @@ InputMethod_ErrorCode OH_TextAvoidInfo_GetHeight(InputMethod_TextAvoidInfo *info
 
 使用场景：输入法应用在处理避让逻辑时，需要获取编辑框的高度值，结合Y坐标值确定编辑框在屏幕上的完整垂直范围（positionY到positionY+height），从而判断编辑框是否会被键盘遮挡。
 
-前置条件：info参数必须为OH_TextAvoidInfo_Create成功返回的非NULL指针；height输出参数必须为非NULL的double类型指针，且由调用方分配内存。
+前置条件：info参数必须为[OH_TextAvoidInfo_Create()](#oh_textavoidinfo_create)成功返回的非NULL指针；height输出参数必须为非NULL的double类型指针，且由调用方分配内存。
 
 **起始版本：** 12
 
@@ -213,4 +213,4 @@ InputMethod_ErrorCode OH_TextAvoidInfo_GetHeight(InputMethod_TextAvoidInfo *info
 
 | 类型 | 说明 |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | 返回一个特定的错误码。<br>     [IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 表示成功，height指针指向的内存已被写入高度值。<br>     [IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 非预期的空指针，info或height参数为NULL。<br> 具体错误码可以参考 [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode)。 |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | 返回一个特定的错误码。<br>     [IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 表示成功，height指针指向的内存已被写入高度值。<br>     [IME_ERR_PARAMCHECK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 对象句柄未注册或已失效。<br>     [IME_ERR_NULL_POINTER](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 非预期的空指针，info或height参数为NULL。<br> 具体错误码可以参考 [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode)。 |

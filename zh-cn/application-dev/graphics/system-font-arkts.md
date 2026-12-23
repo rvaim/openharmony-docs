@@ -1,3 +1,11 @@
+---
+kits: ["ArkGraphics 2D / 方舟2D图形服务"]
+description: "介绍如何通过getUIFontConfig获取系统字体配置信息，以及根据字体家族名在文本样式中切换使用HarmonyOS Sans系列系统字体。"
+keywords: [系统字体, 字体配置信息, 字体家族名, 系统字体切换, 默认字体, 禁用系统字体]
+doctype: guide
+status: active
+---
+
 # 系统字体的信息获取和使用（ArkTS）
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->
@@ -19,7 +27,7 @@
 
 | 接口名 | 描述 | 
 | -------- | -------- |
-| getUIFontConfig() : UIFontConfig | 获取系统字体配置。 | 
+| getUIFontConfig(): UIFontConfig | 获取系统字体配置。 | 
 
 ## 获取系统字体信息
 

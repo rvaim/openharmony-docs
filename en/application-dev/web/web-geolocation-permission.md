@@ -1,3 +1,11 @@
+---
+kits: ["ArkWeb Kit"]
+description: "Describes web page location permission management for the Web component, including declaring location permissions, responding to authorization popups, and adding, querying, and deleting web page permissions of specified sources."
+keywords: [location permission, GeolocationPermissions, onGeolocationShow, allowGeolocation, deleteGeolocation, getAccessibleGeolocation, geolocationAccess, ohos.permission.LOCATION, location information]
+doctype: guide
+status: active
+---
+
 # Managing Location Permissions
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
@@ -5,7 +13,7 @@
 <!--Designer: @handyohos-->
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=ec7c4d6039480424fb9a02d246bce504dfd4da6b translatedAt=2026-11-03T03:07:28.437Z pushedAt=2026-11-03T03:22:22.253Z nl=1 -->
+<!-- md-trans-meta sourceCommit=0e25b28c87c9b8c7dcccc058748b237b4087e9a0 translatedAt=2026-11-27T08:18:05.650Z pushedAt=2026-11-27T08:42:13.023Z nl=1 -->
 
 Since API version 9, the **Web** component supports the [GeolocationPermissions](../reference/apis-arkweb/arkts-apis-webview-GeolocationPermissions.md) class and [onGeolocationShow](../reference/apis-arkweb/arkts-basic-components-web-events.md#ongeolocationshow) method for managing web page location permissions. For details, see <!--RP1-->[Privacy Protection](../../device-dev/security/security-privacy-protection.md)<!--RP1End-->.
 
@@ -33,8 +41,6 @@ In the following example, when a user clicks the **Get Location** button on the 
 
 
 - Frontend page code:
-
-<!-- @[getLocation_html](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/SetBasicAttrsEvts/SetBasicAttrsEvtsOne/entry/src/main/resources/rawfile/getLocation.html) -->
 
 ``` HTML
 <!DOCTYPE html>

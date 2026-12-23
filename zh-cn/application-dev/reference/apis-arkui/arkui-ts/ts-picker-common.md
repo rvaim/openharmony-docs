@@ -10,13 +10,13 @@
 
 >  **说明：**
 >
->  从API version 10开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
+>  从API版本10开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 
 ## PickerTextStyle对象说明
 
 选择器组件的文本样式，用于配置选择器中显示文本的外观属性。
 
-**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -28,12 +28,11 @@
 | color | [ResourceColor](ts-types.md#resourcecolor) | 否   | 是   | 文本颜色，用于自定义选择器中文字的颜色。当需要使用特定颜色时传入，不传入时使用系统默认文本颜色。             |
 | font  | [Font](ts-types.md#font)                   | 否   | 是   | 文本样式，包括字体大小、字体粗细、字体族等属性。当需要自定义选择器中文字的字体样式时传入，不传入时使用系统默认文本样式。 |
 
-
 ## PickerDialogButtonStyle<sup>12+</sup>对象说明
 
 选择器弹窗的按钮样式，用于配置日期选择器、时间选择器等弹窗中确认和取消按钮的显示样式、角色和行为。
 
-**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -42,12 +41,12 @@
 
 | 名称              | 类型                                                                           | 只读  | 可选  | 说明                                                                                                                                                                                                             |
 | --------------- | ---------------------------------------------------------------------------- | --- | --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| type            | [ButtonType](ts-basic-components-button.md#buttontype枚举说明)                   | 否   | 是   | 按钮显示样式，用于设置按钮的显示类型。当需要自定义按钮显示样式时传入，不传入时使用默认按钮显示样式。                                                                                                                                                             |
-| style           | [ButtonStyleMode](ts-basic-components-button.md#buttonstylemode11枚举说明)       | 否   | 是   | 按钮的样式和重要程度，用于设置按钮的视觉样式和交互重要级别。当需要自定义按钮样式时传入，不传入时使用默认按钮样式。                                                                                                                                                      |
-| role            | [ButtonRole](ts-basic-components-button.md#buttonrole12枚举说明)                 | 否   | 是   | 按钮角色，用于定义按钮在对话框中的语义角色。可选值包括Normal（正常按钮）、Error（警示按钮），详见[ButtonRole](ts-basic-components-button.md#buttonrole12枚举说明)枚举说明。默认值：ButtonRole.NORMAL。                                                                  |
+| type            | [ButtonType](ts-basic-components-button.md#buttontype枚举说明)                   | 否   | 是   | 按钮显示样式，用于设置按钮的显示类型。当需要自定义按钮显示样式时传入，不传入时使用默认按钮显示样式。默认值：API版本18及之后为ButtonType.ROUNDED_RECTANGLE，API版本18之前为ButtonType.Capsule。                                                                                                                                                             |
+| style           | [ButtonStyleMode](ts-basic-components-button.md#buttonstylemode11枚举说明)       | 否   | 是   | 按钮的样式和重要程度，用于设置按钮的视觉样式和交互重要级别。当需要自定义按钮样式时传入，不传入时使用默认按钮样式。默认值：ButtonStyleMode.EMPHASIZED。                                                                                                                                                      |
+| role            | [ButtonRole](ts-basic-components-button.md#buttonrole12枚举说明)                 | 否   | 是   | 按钮角色，用于定义按钮在弹窗中的语义角色。可选值包括Normal（正常按钮）、Error（警示按钮），详见[ButtonRole](ts-basic-components-button.md#buttonrole12枚举说明)枚举说明。默认值：ButtonRole.NORMAL。                                                                  |
 | fontSize        | [Length](ts-types.md#length)                                                 | 否   | 是   | 文本显示字号，用于自定义按钮文字的大小。单位：fp。                                                                                                                                                                                     |
 | fontColor       | [ResourceColor](ts-types.md#resourcecolor)                                   | 否   | 是   | 文本显示颜色，用于自定义按钮文字的颜色。                                                                                                                                                                                           |
-| fontWeight      | [FontWeight](ts-appendix-enums.md#fontweight)&nbsp;\|&nbsp;number&nbsp;\|&nbsp;string | 否   | 是   | 文本的字体粗细。number类型取值[100, 900]，取值间隔为100，取值越大，字体越粗。string类型仅支持number类型取值的字符串形式，例如"200"，以及"bold"、"bolder"、"lighter"、"regular"、"medium"，分别对应FontWeight中相应的枚举值。默认值：FontWeight.Normal。                                |
+| fontWeight      | [FontWeight](ts-appendix-enums.md#fontweight)&nbsp;\|&nbsp;number&nbsp;\|&nbsp;string | 否   | 是   | 文本的字体粗细。number类型取值[100, 900]，取值间隔为100，取值越大，字体越粗。string类型仅支持number类型取值的字符串形式，例如"200"，以及"normal"、"bold"、"bolder"、"lighter"、"regular"、"medium"，分别对应FontWeight中相应的枚举值。默认值：FontWeight.Normal。                                |
 | fontStyle       | [FontStyle](ts-appendix-enums.md#fontstyle)                                  | 否   | 是   | 文本的字体样式，用于指定文本是否使用斜体显示。可选值包括Normal（正常样式）、Italic（斜体样式），详见[FontStyle](ts-appendix-enums.md#fontstyle)枚举说明。默认值：FontStyle.Normal。                                                                                  |
 | fontFamily      | [Resource](ts-types.md#resource)&nbsp;\|&nbsp;string                                    | 否   | 是   | 字体列表，用于设置按钮文字使用的字体。支持传入单个字体名称字符串，或使用逗号分隔的多个字体名称（优先级从左到右，例如'Arial,HarmonyOS Sans'）。默认字体为'HarmonyOS Sans'，支持[注册自定义字体](../js-apis-font.md)。不传入时使用默认字体。                                                            |
 | backgroundColor | [ResourceColor](ts-types.md#resourcecolor)                                   | 否   | 是   | 按钮背景色。                                                                                                                                                                                                         |
@@ -59,7 +58,7 @@
 
 日期区间，用于描述起止日期区间。
 
-**原子化服务API：** 从API version 19开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API版本19开始，该接口支持在原子化服务中使用。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -71,4 +70,23 @@
 | start | Date | 否   | 是   | 设置日期区间的开始日期，应不晚于结束日期。不传入、日期格式错误、日期超出系统支持范围或start晚于end时，该日期区间无效。 |
 | end   | Date | 否   | 是   | 设置日期区间的结束日期。不传入、日期格式错误、日期超出系统支持范围或end早于start时，该日期区间无效。          |
 
+## PickerComponentTextStyle
 
+DatePickerComponent与UIPickerComponent共用的文本样式，用于配置选择器选项的文本样式。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ---- | ---- | ---- | ---- | ---- |
+| color | [ResourceColor](ts-types.md#resourcecolor) | 否 | 是 | 文本颜色。默认值：$r('sys.color.font_primary')。 |
+| font | [Font](ts-types.md#font) | 否 | 是 | 文本样式。仅支持size与weight。默认值：weight为FontWeight.Normal。size因使用组件而异，详见[DatePickerComponent](ohos-arkui-advanced-DatePickerComponent.md)与[UIPickerComponent](ts-container-ui-picker-component.md)。 |
+| minFontSize | number \| [ResourceStr](ts-types.md#resourcestr) | 否 | 是 | 文本最小字号，与maxFontSize配合使用以启用字号缩放。当minFontSize与maxFontSize同时设置时，font中的size不生效。number类型取值范围：大于0。默认值：不设置，不启用字号缩放。详见Text组件的[minFontSize](ts-basic-components-text.md#minfontsize)。 |
+| maxFontSize | number \| [ResourceStr](ts-types.md#resourcestr) | 否 | 是 | 文本最大字号。number类型取值范围：大于0且大于等于minFontSize。默认值：不设置，不启用字号缩放。详见Text组件的[maxFontSize](ts-basic-components-text.md#maxfontsize)。 |
+| overflow | [TextOverflow](ts-appendix-enums.md#textoverflow) | 否 | 是 | 文本溢出处理。默认值：TextOverflow.Clip。设置overflow后每个选项仅显示一行，详见Text组件的[textOverflow](ts-basic-components-text.md#textoverflow)。 |

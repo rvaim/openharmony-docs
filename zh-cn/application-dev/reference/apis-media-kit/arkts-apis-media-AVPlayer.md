@@ -160,9 +160,9 @@ on(type: 'error', callback: ErrorCallback): void
 
 | 错误码ID | 错误信息              |
 | -------- | --------------------- |
-| 201      | Permission denied. |
-| 401      | The parameter check failed. |
-| 801      | Capability not supported. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 801      | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 5400101  | No memory. |
 | 5400102  | Operation not allowed. |
 | 5400103  | I/O error.  <br>适用版本：9-13    |
@@ -252,7 +252,7 @@ setMediaSource(src:MediaSource, strategy?: PlaybackStrategy): Promise\<void>
 
 | 错误码ID | 错误信息                                  |
 | -------- | ----------------------------------------- |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.      |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.      |
 | 5400102  | Operation not allowed. Return by promise. |
 
 **示例：**
@@ -603,6 +603,59 @@ async function test() {
 }
 ```
 
+## checkSupportPlaybackCommand
+
+checkSupportPlaybackCommand(command: PlaybackCommand): Promise\<boolean>
+
+查询当前播放源下是否可以执行指定的播控命令。该函数必须在[prepare()](#prepare9)执行成功后才能被调用。使用Promise异步回调。
+
+使用场景：播放前查询当前片源是否支持seek或调整播放速率等播控操作，以便应用决定是否展示或启用对应的播控入口。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.Media.AVPlayer
+
+**参数：**
+
+| 参数名   | 类型     | 必填 | 说明                 |
+| -------- | -------- | ---- | -------------------- |
+| command | [PlaybackCommand](arkts-apis-media-e.md#playbackcommand) | 是   | 需要查询的播控指令的枚举值。取值约束请参阅[PlaybackCommand](arkts-apis-media-e.md#playbackcommand)。 |
+
+**返回值：**
+
+| 类型           | 说明                                       |
+| -------------- | ------------------------------------------ |
+| Promise\<boolean> | Promise对象。返回true表示可以执行该命令；返回false表示不可以执行该命令。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[Media错误码](errorcode-media.md)。
+
+| 错误码ID | 错误信息                                  |
+| -------- | ----------------------------------------- |
+| 5400102  | Operation not allowed. If this function is invoked before Prepare(), it is returned. |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+import { media } from '@kit.MediaKit';
+
+async function test() {
+  let player = await media.createAVPlayer();
+  // 此处仅为示意，实际开发中需要在stateChange事件成功触发至prepared状态后才能调用。
+  player.checkSupportPlaybackCommand(media.PlaybackCommand.PLAYBACK_COMMAND_SEEK).then((isSupported: boolean) => {
+    console.info(`Succeeded in checking support playback command: ${isSupported}`);
+  }).catch((err: BusinessError) => {
+    console.error(`Failed to checkSupportPlaybackCommand. Code: ${err.code}, message: ${err.message}`);
+  });
+}
+```
+
 ## advanceToNextMediaSource
 
 advanceToNextMediaSource(): Promise\<void>
@@ -782,7 +835,7 @@ setPlaybackStrategy(strategy: PlaybackStrategy): Promise\<void>
 
 | 错误码ID | 错误信息                                  |
 | -------- | ----------------------------------------- |
-| 401      | Parameter error. Possible causes: 1. Incorrect parameter types. 2. Parameter verification failed. |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 5400102  | Operation not allowed. Return by promise. |
 
 **示例：**
@@ -838,7 +891,7 @@ setPlaybackRange(startTimeMs: number, endTimeMs: number, mode?: SeekMode) : Prom
 
 | 错误码ID | 错误信息                                   |
 | -------- | ------------------------------------------ |
-| 401  | The parameter check failed. Return by promise. |
+| 401  | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 5400102  | Operation not allowed. Return by promise. |
 
 **示例：**
@@ -975,7 +1028,7 @@ setMediaMuted(mediaType: MediaType,  muted: boolean ): Promise\<void>
 
 | 错误码ID | 错误信息 |
 | -------- | ----------------------------------------- |
-| 401 | The parameter check failed. Return by promise. |
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 5400102 | Operation not allowed. Return by promise. |
 
 **示例：**
@@ -1698,7 +1751,7 @@ selectTrack(index: number, mode?: SwitchMode): Promise\<void>
 
 | 错误码ID | 错误信息                                  |
 | -------- | ----------------------------------------- |
-| 401      | The parameter check failed. Return by promise.       |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.      |
 | 5400102  | Operation not allowed. Return by promise. |
 
 **示例：**
@@ -1759,7 +1812,7 @@ deselectTrack与selectTrack的差异：因为selectTrack选择指定轨道播放
 
 | 错误码ID | 错误信息                                  |
 | -------- | ----------------------------------------- |
-| 401      | The parameter check failed. Return by promise.       |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.       |
 | 5400102  | Operation not allowed. Return by promise. |
 
 **示例：**
@@ -1812,7 +1865,7 @@ setDecryptionConfig(mediaKeySession: drm.MediaKeySession, secureVideoPath: boole
 
 | 错误码ID | 错误信息                                  |
 | -------- | ----------------------------------------- |
-| 401  | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed. |
+| 401  | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 
 **示例：**
 
@@ -3119,7 +3172,7 @@ on(type: 'audioOutputDeviceChangeWithInfo', callback: Callback\<audio.AudioStrea
 
 | 错误码ID | 错误信息                                   |
 | -------- | ------------------------------------------ |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.       |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.       |
 
 **示例：**
 
@@ -3158,7 +3211,7 @@ off(type: 'audioOutputDeviceChangeWithInfo', callback?: Callback\<audio.AudioStr
 
 | 错误码ID | 错误信息                                   |
 | -------- | ------------------------------------------ |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.      |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.      |
 
 **示例：**
 
@@ -3200,7 +3253,7 @@ addSubtitleFromFd(fd: number, offset?: number, length?: number): Promise\<void>
 
 | 错误码ID | 错误信息                                   |
 | -------- | ------------------------------------------ |
-| 401      | The parameter check failed. Return by promise. |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 5400102  | Operation not allowed. Return by promise. |
 
 **示例：**
@@ -3244,7 +3297,7 @@ addSubtitleFromUrl(url: string): Promise\<void>
 
 | 错误码ID | 错误信息                                   |
 | -------- | ------------------------------------------ |
-| 401      | The parameter check failed. Return by promise. |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 5400102  | Operation not allowed. Return by promise. |
 
 **示例：**
@@ -3651,7 +3704,7 @@ setVideoWindowSize(width: number, height: number) : Promise\<void>
 
 | 错误码ID | 错误信息                                   |
 | -------- | ------------------------------------------ |
-| 401      | Parameter error. Return by promise. |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 5400102  | Operation not allowed. Return by promise. |
 | 5410003  | Super-resolution not supported. Return by promise. |
 | 5410004  | Missing enable super-resolution feature in [PlaybackStrategy](arkts-apis-media-i.md#playbackstrategy12). Return by promise. |

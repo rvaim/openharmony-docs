@@ -10,7 +10,7 @@
 
 > **说明：**
 >
-> - 本模块首批接口从API版本7开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
+> - 本模块首批接口从API版本8开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 >
 > - 以下方法在隐藏页面中调用会产生缓存，应避免在隐藏页面中频繁刷新Canvas。
 
@@ -310,7 +310,7 @@ measureText(text: string): TextMetrics
 
 | 类型          | 说明                                       |
 | ----------- | ---------------------------------------- |
-| [TextMetrics](#textmetrics) | 文本的尺寸信息。<br>传入异常值undefined或null时按"undefined"或"null"计算。 |
+| [TextMetrics](#textmetrics8) | 文本的尺寸信息。<br>传入异常值undefined或null时按"undefined"或"null"计算。 |
 
  **示例：**
 
@@ -914,7 +914,7 @@ arc(x: number, y: number, radius: number, startAngle: number, endAngle: number, 
 | radius           | number  | 是   | 弧线的圆半径。<br>API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br>默认单位：vp |
 | startAngle       | number  | 是   | 弧线的起始弧度。<br>API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br>默认单位：弧度 |
 | endAngle         | number  | 是   | 弧线的终止弧度。<br>API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br>默认单位：弧度 |
-| counterclockwise | boolean | 否   | 是否逆时针绘制圆弧。<br/>true：逆时针绘制圆弧；false：顺时针绘制圆弧。<br>默认值：false，设置null或undefined按默认值处理。 |
+| counterclockwise | boolean | 否   | 是否逆时针绘制弧线。<br/>true：逆时针绘制弧线；false：顺时针绘制弧线。<br>默认值：false，设置null或undefined按默认值处理。 |
 
  **示例：**
 
@@ -1280,6 +1280,8 @@ fill(fillRule?: CanvasFillRule): void
 | -------- | -------------- | ---- | ---------------------------------------- |
 | fillRule | [CanvasFillRule](#canvasfillrule) | 否 | 指定要填充对象的规则。<br/>可选参数为："nonzero"，"evenodd"。<br>异常值undefined或null按默认值处理。<br>默认值："nonzero" |
 
+**示例：** 
+
   ```ts
   // xxx.ets
   @Entry
@@ -1554,7 +1556,7 @@ saveLayer(): void
   // xxx.ets
   @Entry
   @Component
-  struct saveLayer {
+  struct SaveLayer {
     private settings: RenderingContextSettings = new RenderingContextSettings(true);
     private context: CanvasRenderingContext2D = new CanvasRenderingContext2D(this.settings);
     private offCanvas: OffscreenCanvas = new OffscreenCanvas(600, 600);
@@ -1594,7 +1596,7 @@ saveLayer(): void
 
 restoreLayer(): void
 
-恢复图像变换和裁剪状态至saveLayer前的状态，并将图层绘制在canvas上。restoreLayer示例同saveLayer。
+恢复图像变换和剪切状态至saveLayer前的状态，并将图层绘制在Canvas上。restoreLayer示例同saveLayer。
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
@@ -1706,7 +1708,7 @@ rotate(angle: number): void
 
 scale(x: number, y: number): void
 
-设置canvas画布的缩放变换属性，后续的绘制操作将按照缩放比例进行缩放。
+设置Canvas画布的缩放变换属性，后续的绘制操作将按照缩放比例进行缩放。
 
 **卡片能力：** 从API版本9开始，该接口支持在ArkTS卡片中使用。
 
@@ -1969,7 +1971,7 @@ setTransform(transform?: Matrix2D): void
 
 getTransform(): Matrix2D
 
-获取当前被应用到上下文的转换矩阵。
+获取当前被应用到上下文的变换矩阵。
 
 **卡片能力：** 从API版本9开始，该接口支持在ArkTS卡片中使用。
 
@@ -1981,7 +1983,7 @@ getTransform(): Matrix2D
 
 | 类型                                       | 说明    |
 | ---------------------------------------- | ----- |
-| [Matrix2D](ts-components-canvas-matrix2d.md) | 当前被应用到上下文的转换矩阵。 |
+| [Matrix2D](ts-components-canvas-matrix2d.md) | 当前被应用到上下文的变换矩阵。 |
 
 **示例：**
 
@@ -2213,7 +2215,7 @@ drawImage(image: ImageBitmap | PixelMap, dx: number, dy: number, dw: number, dh:
 
 drawImage(image: ImageBitmap | PixelMap, sx: number, sy: number, sw: number, sh: number, dx: number, dy: number, dw: number, dh: number): void
 
-将图像裁剪后拉伸或压缩绘制。
+将图像裁切后拉伸或压缩绘制。
 
 **卡片能力：** 从API版本9开始，该接口支持在ArkTS卡片中使用，卡片中不支持PixelMap对象。
 
@@ -2277,7 +2279,7 @@ drawImage(image: ImageBitmap | PixelMap, sx: number, sy: number, sw: number, sh:
 
 createImageData(sw: number, sh: number): ImageData
 
-根据当前ImageData对象重新创建一个宽、高相同的ImageData对象，请参考[ImageData](ts-components-canvas-imagedata.md)，该接口存在内存拷贝行为，高耗时，应避免频繁使用。createImageData示例同putImageData。
+根据指定的宽和高创建新的ImageData对象，请参考[ImageData](ts-components-canvas-imagedata.md)，该接口存在内存拷贝行为，高耗时，应避免频繁使用。createImageData示例同putImageData。
 
 **卡片能力：** 从API版本9开始，该接口支持在ArkTS卡片中使用。
 
@@ -2326,7 +2328,7 @@ createImageData(imageData: ImageData): ImageData
 
 getPixelMap(sx: number, sy: number, sw: number, sh: number): PixelMap
 
-以当前canvas指定区域内的像素创建[PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md)对象，该接口存在内存拷贝行为，高耗时，应避免频繁使用。
+以当前Canvas指定区域内的像素创建[PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md)对象，该接口存在内存拷贝行为，高耗时，应避免频繁使用。
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
@@ -2411,7 +2413,7 @@ setPixelMap(value?: PixelMap): void
 
 getImageData(sx: number, sy: number, sw: number, sh: number): ImageData
 
-以当前canvas指定区域内的像素创建[ImageData](ts-components-canvas-imagedata.md)对象，该接口存在内存拷贝行为，高耗时，应避免频繁使用。
+以当前Canvas指定区域内的像素创建[ImageData](ts-components-canvas-imagedata.md)对象，该接口存在内存拷贝行为，高耗时，应避免频繁使用。
 
 **卡片能力：** 从API版本9开始，该接口支持在ArkTS卡片中使用。
 
@@ -2492,8 +2494,8 @@ putImageData(imageData: ImageData, dx: number | string, dy: number | string): vo
 | 参数名          | 类型 | 必填 | 说明 |
 | ----------- | ---------------------------------------- | ---- | ----------------------------- |
 | imageData   | [ImageData](ts-components-canvas-imagedata.md) | 是 | 包含像素值的ImageData对象。<br>异常值undefined或null按无效值处理，不进行绘制。 |
-| dx          | number&nbsp;\|&nbsp;string<sup>10+</sup> | 是 | 填充区域在x轴方向的偏移量。<br>异常值undefined、null、NaN和Infinity按0处理。<br>默认单位：vp |
-| dy          | number&nbsp;\|&nbsp;string<sup>10+</sup> | 是   | 填充区域在y轴方向的偏移量。<br>异常值undefined、null、NaN和Infinity按0处理。<br>默认单位：vp |
+| dx          | number&nbsp;\|&nbsp;string<sup>10+</sup> | 是 | 填充区域在x轴方向的偏移量。<br>异常值undefined、null、NaN和Infinity按0处理。<br>number类型默认单位为vp；string类型支持'px'、'vp'单位（如'10px'、'10vp'），未指定单位时默认单位为px。 |
+| dy          | number&nbsp;\|&nbsp;string<sup>10+</sup> | 是   | 填充区域在y轴方向的偏移量。<br>异常值undefined、null、NaN和Infinity按0处理。<br>number类型默认单位为vp；string类型支持'px'、'vp'单位（如'10px'、'10vp'），未指定单位时默认单位为px。 |
 
  **示例：**
 
@@ -2539,7 +2541,7 @@ putImageData(imageData: ImageData, dx: number | string, dy: number | string): vo
 
 putImageData(imageData: ImageData, dx: number | string, dy: number | string, dirtyX: number | string, dirtyY: number | string, dirtyWidth: number | string, dirtyHeight: number | string): void
 
-使用[ImageData](ts-components-canvas-imagedata.md)数据裁剪后填充至新的矩形区域。
+使用[ImageData](ts-components-canvas-imagedata.md)数据裁切后填充至新的矩形区域。
 
 **卡片能力：** 从API版本9开始，该接口支持在ArkTS卡片中使用。
 
@@ -2552,12 +2554,12 @@ putImageData(imageData: ImageData, dx: number | string, dy: number | string, dir
 | 参数名          | 类型 | 必填 | 说明 |
 | ----------- | ---------------------------------------- | ---- | ----------------------------- |
 | imageData   | [ImageData](ts-components-canvas-imagedata.md) | 是 | 包含像素值的ImageData对象。<br>异常值undefined或null按无效值处理，不进行绘制。 |
-| dx          | number&nbsp;\|&nbsp;string<sup>10+</sup> | 是 | 填充区域在x轴方向的偏移量。<br>异常值undefined、null、NaN和Infinity按0处理。<br>默认单位：vp |
-| dy          | number&nbsp;\|&nbsp;string<sup>10+</sup> | 是   | 填充区域在y轴方向的偏移量。<br>异常值undefined、null、NaN和Infinity按0处理。<br>默认单位：vp |
-| dirtyX      | number&nbsp;\|&nbsp;string<sup>10+</sup> | 是  | 源图像数据矩形裁切范围左上角距离源图像左上角的x轴偏移量。<br>异常值undefined、null、NaN和Infinity按0处理。<br>默认单位：vp |
-| dirtyY      | number&nbsp;\|&nbsp;string<sup>10+</sup> | 是  | 源图像数据矩形裁切范围左上角距离源图像左上角的y轴偏移量。<br>异常值undefined、null、NaN和Infinity按0处理。<br>默认单位：vp |
-| dirtyWidth  | number&nbsp;\|&nbsp;string<sup>10+</sup> | 是 | 源图像数据矩形裁切范围的宽度。<br>异常值undefined、null、NaN和Infinity按0处理。<br>默认单位：vp |
-| dirtyHeight | number&nbsp;\|&nbsp;string<sup>10+</sup> | 是 | 源图像数据矩形裁切范围的高度。<br>异常值undefined、null、NaN和Infinity按0处理。<br>默认单位：vp |
+| dx          | number&nbsp;\|&nbsp;string<sup>10+</sup> | 是 | 填充区域在x轴方向的偏移量。<br>异常值undefined、null、NaN和Infinity按0处理。<br>number类型默认单位为vp；string类型支持'px'、'vp'单位（如'10px'、'10vp'），未指定单位时默认单位为px。 |
+| dy          | number&nbsp;\|&nbsp;string<sup>10+</sup> | 是   | 填充区域在y轴方向的偏移量。<br>异常值undefined、null、NaN和Infinity按0处理。<br>number类型默认单位为vp；string类型支持'px'、'vp'单位（如'10px'、'10vp'），未指定单位时默认单位为px。 |
+| dirtyX      | number&nbsp;\|&nbsp;string<sup>10+</sup> | 是  | 源图像数据矩形裁切范围左上角距离源图像左上角的x轴偏移量。<br>异常值undefined、null、NaN和Infinity按0处理。<br>number类型默认单位为vp；string类型支持'px'、'vp'单位（如'10px'、'10vp'），未指定单位时默认单位为px。 |
+| dirtyY      | number&nbsp;\|&nbsp;string<sup>10+</sup> | 是  | 源图像数据矩形裁切范围左上角距离源图像左上角的y轴偏移量。<br>异常值undefined、null、NaN和Infinity按0处理。<br>number类型默认单位为vp；string类型支持'px'、'vp'单位（如'10px'、'10vp'），未指定单位时默认单位为px。 |
+| dirtyWidth  | number&nbsp;\|&nbsp;string<sup>10+</sup> | 是 | 源图像数据矩形裁切范围的宽度。<br>异常值undefined、null、NaN和Infinity按0处理。<br>number类型默认单位为vp；string类型支持'px'、'vp'单位（如'10px'、'10vp'），未指定单位时默认单位为px。 |
+| dirtyHeight | number&nbsp;\|&nbsp;string<sup>10+</sup> | 是 | 源图像数据矩形裁切范围的高度。<br>异常值undefined、null、NaN和Infinity按0处理。<br>number类型默认单位为vp；string类型支持'px'、'vp'单位（如'10px'、'10vp'），未指定单位时默认单位为px。 |
 
  **示例：**
 
@@ -3119,7 +3121,7 @@ struct Index {
 
 ![image-canvas-fill-rule-example](figures/image-canvas-fill-rule-example.png)
 
-## TextMetrics
+## TextMetrics<sup>8+</sup>
 
 **卡片能力：** 从API版本9开始，该接口支持在ArkTS卡片中使用。
 
@@ -3130,16 +3132,16 @@ struct Index {
 <!--Table: 25%; 10%; 10%; 10%; 45%-->
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---------- | -------------- | ------ | ---------------- | ------------------------ |
-| width                    | number | 是 | 否 | 只读属性，文本方块的宽度。 |
-| height                   | number | 是 | 否 | 只读属性，文本方块的高度。 |
-| actualBoundingBoxAscent  | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到渲染文本的矩形边界顶部的距离。 |
-| actualBoundingBoxDescent | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到渲染文本的矩形边界底部的距离。 |
-| actualBoundingBoxLeft    | number | 是 | 否 | 只读属性，平行于基线，从[textAlign](./ts-components-canvas-common-property.md#canvastextalign)属性确定的对齐点到文本矩形边界左侧的距离。 |
-| actualBoundingBoxRight   | number | 是 | 否 | 只读属性，平行于基线，从[textAlign](./ts-components-canvas-common-property.md#canvastextalign)属性确定的对齐点到文本矩形边界右侧的距离。 |
-| alphabeticBaseline       | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到线框的 alphabetic 基线的距离。 |
-| emHeightAscent           | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到线框中 em 方块顶部的距离。 |
-| emHeightDescent          | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到线框中 em 方块底部的距离。 |
-| fontBoundingBoxAscent    | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到渲染文本的所有字体的矩形最高边界顶部的距离。 |
-| fontBoundingBoxDescent   | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到渲染文本的所有字体的矩形边界最底部的距离。 |
-| hangingBaseline          | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到线框的 hanging 基线的距离。 |
-| ideographicBaseline      | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到线框的 ideographic 基线的距离。 |
+| width                    | number | 是 | 否 | 只读属性，文本方块的宽度，单位为vp。 |
+| height                   | number | 是 | 否 | 只读属性，文本方块的高度，单位为vp。 |
+| actualBoundingBoxAscent  | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到渲染文本的矩形边界顶部的距离，单位为vp。 |
+| actualBoundingBoxDescent | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到渲染文本的矩形边界底部的距离，单位为vp。 |
+| actualBoundingBoxLeft    | number | 是 | 否 | 只读属性，平行于基线，从[textAlign](./ts-components-canvas-common-property.md#canvastextalign)属性确定的对齐点到文本矩形边界左侧的距离，单位为vp。 |
+| actualBoundingBoxRight   | number | 是 | 否 | 只读属性，平行于基线，从[textAlign](./ts-components-canvas-common-property.md#canvastextalign)属性确定的对齐点到文本矩形边界右侧的距离，单位为vp。 |
+| alphabeticBaseline       | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到线框的 alphabetic 基线的距离，单位为vp。 |
+| emHeightAscent           | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到线框中 em 方块顶部的距离，单位为vp。 |
+| emHeightDescent          | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到线框中 em 方块底部的距离，单位为vp。 |
+| fontBoundingBoxAscent    | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到渲染文本的所有字体的矩形最高边界顶部的距离，单位为vp。 |
+| fontBoundingBoxDescent   | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到渲染文本的所有字体的矩形边界最底部的距离，单位为vp。 |
+| hangingBaseline          | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到线框的 hanging 基线的距离，单位为vp。 |
+| ideographicBaseline      | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到线框的 ideographic 基线的距离，单位为vp。 |

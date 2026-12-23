@@ -23,7 +23,7 @@ import { cloudSync } from '@kit.CoreFileKit';
 
 图库端云同步类型，为枚举类型。
 
-**起始版本**：26.0.1
+**起始版本**：26.1.0
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
@@ -83,7 +83,7 @@ on(evt: 'progress', callback: (pg: SyncProgress) => void): void
 | 201 | Permission verification failed. |
 | 202 | The caller is not a system application. |
 | 401 | The input parameter is invalid. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
-| 13600001  | IPC error. Possible causes: 1. IPC failed or timed out. 2. Failed to load the service. |
+| 13600001  | IPC error. |
 
 **示例：**
 
@@ -123,7 +123,7 @@ off(evt: 'progress', callback: (pg: SyncProgress) => void): void
 | 201 | Permission verification failed. |
 | 202 | The caller is not a system application. |
 | 401 | The input parameter is invalid. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
-| 13600001  | IPC error. Possible causes: 1. IPC failed or timed out. 2. Failed to load the service. |
+| 13600001  | IPC error. |
 
 **示例：**
 
@@ -166,7 +166,7 @@ off(evt: 'progress'): void
 | 201 | Permission verification failed. |
 | 202 | The caller is not a system application. |
 | 401 | The input parameter is invalid. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
-| 13600001  | IPC error. Possible causes: 1. IPC failed or timed out. 2. Failed to load the service. |
+| 13600001  | IPC error. |
 
 **示例：**
 
@@ -286,7 +286,7 @@ startWithType(type: SyncType): Promise&lt;void&gt;
 >
 > Promise的then回调执行仅表示同步启动请求已受理，不表示整轮同步已完成。同步进度可通过[on('progress')](#onprogress)监听。
 
-**起始版本**：26.0.1
+**起始版本**：26.1.0
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
@@ -344,7 +344,7 @@ startWithType(callback: Callback&lt;void&gt;, type: SyncType): void
 >
 > 启动请求提交失败时，接口会立即抛出BusinessError，此时不会调用callback。请求提交成功后，callback会被异步调用，但这不表示整轮同步已完成。同步进度可通过[on('progress')](#onprogress)监听。
 
-**起始版本**：26.0.1
+**起始版本**：26.1.0
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
@@ -532,7 +532,7 @@ on(evt: 'progress', callback: (pg: DownloadProgress) => void): void
 | 201 | Permission verification failed. |
 | 202 | The caller is not a system application. |
 | 401 | The input parameter is invalid. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
-| 13600001  | IPC error. Possible causes: 1. IPC failed or timed out. 2. Failed to load the service. |
+| 13600001  | IPC error. |
 
 **示例：**
 
@@ -572,7 +572,7 @@ off(evt: 'progress', callback: (pg: DownloadProgress) => void): void
 | 201 | Permission verification failed. |
 | 202 | The caller is not a system application. |
 | 401 | The input parameter is invalid. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
-| 13600001  | IPC error. Possible causes: 1. IPC failed or timed out. 2. Failed to load the service. |
+| 13600001  | IPC error. |
 
 **示例：**
 
@@ -615,7 +615,7 @@ off(evt: 'progress'): void
 | 201 | Permission verification failed. |
 | 202 | The caller is not a system application. |
 | 401 | The input parameter is invalid. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
-| 13600001  | IPC error. Possible causes: 1. IPC failed or timed out. 2. Failed to load the service. |
+| 13600001  | IPC error. |
 
 **示例：**
 
@@ -901,7 +901,7 @@ registerUploadProgress(callback: Callback&lt;UploadProgress&gt;): void
 | 201 | Permission verification failed. |
 | 202 | The caller is not a system application. |
 | 13900010 | Try again. |
-| 13900020 | Invalid argument. Possible causes: 1. Mandatory parameters are left unspecified. 2.The number of instances registered at the same time exceeds the upper limit.|
+| 13900020 | Invalid argument. Possible causes: 1. Mandatory parameter are left unspecified. 2.The number of instances registered at the same time exceeds the upper limit.|
 
 **示例：**
 
@@ -1195,7 +1195,7 @@ cleanCache(uri: string): void
 | 201 | Permission verification failed, usually the result returned by VerifyAccessToken. |
 | 202 | Permission verification failed, application which is not a system application uses system API. |
 | 401 | The input parameter is invalid. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
-| 13600001  | IPC error. Possible causes: 1. IPC failed or timed out. 2. Failed to load the service. |
+| 13600001  | IPC error. |
 | 13900002  | No such file or directory. |
 | 14000002  | Invalid uri. |
 
@@ -1319,7 +1319,7 @@ getFileSyncState(uri: Array&lt;string&gt;): Promise&lt;Array&lt;FileSyncState&gt
 | 201 | Permission verification failed, usually the result returned by VerifyAccessToken. |
 | 202 | Permission verification failed, application which is not a system application uses system API. |
 | 401 | The input parameter is invalid. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
-| 13600001  | IPC error. Possible causes: 1. IPC failed or timed out. 2. Failed to load the service. |
+| 13600001  | IPC error. |
 | 13900002  | No such file or directory. |
 | 14000002  | Invalid uri. |
 
@@ -1367,7 +1367,7 @@ getFileSyncState(uri: Array&lt;string&gt;, callback: AsyncCallback&lt;Array&lt;F
 | 201 | Permission verification failed, usually the result returned by VerifyAccessToken. |
 | 202 | Permission verification failed, application which is not a system application uses system API. |
 | 401 | The input parameter is invalid. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
-| 13600001  | IPC error. Possible causes: 1. IPC failed or timed out. 2. Failed to load the service. |
+| 13600001  | IPC error. |
 | 13900002  | No such file or directory. |
 | 14000002  | Invalid uri. |
 
@@ -1486,7 +1486,7 @@ optimizeStorage(): Promise&lt;void&gt;
 | ---------------------------- | ---------- |
 | 201 | Permission verification failed, usually the result returned by VerifyAccessToken. |
 | 202 | Permission verification failed, application which is not a system application uses system API. |
-| 13600001  | IPC error. Possible causes: 1. IPC failed or timed out. 2. Failed to load the service. |
+| 13600001  | IPC error. |
 | 13900042  | Unknown error. |
 
 **示例：**
@@ -1536,8 +1536,8 @@ startOptimizeSpace的使用和stopOptimizeSpace方法调用一一对应，重复
 | ---------------------------- | ---------- |
 | 201 | Permission verification failed, usually the result returned by VerifyAccessToken. |
 | 202 | Permission verification failed, application which is not a system application uses system API. |
-| 401 | The input parameter is invalid. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
-| 13600001  | IPC error. Possible causes: 1. IPC failed or timed out. 2. Failed to load the service. |
+| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 13600001  | IPC error. |
 | 22400005  | Inner error. |
 | 22400006  | The same task is already in progress. |
 
@@ -1583,7 +1583,7 @@ stopOptimizeSpace(): void
 | ---------------------------- | ---------- |
 | 201 | Permission verification failed, usually the result returned by VerifyAccessToken. |
 | 202 | Permission verification failed, application which is not a system application uses system API. |
-| 13600001  | IPC error. Possible causes: 1. IPC failed or timed out. 2. Failed to load the service. |
+| 13600001  | IPC error. |
 | 22400005  | Inner error. |
 
 **示例：**
@@ -1699,3 +1699,17 @@ cloudSync.stopOptimizeSpace();   // 停止空间优化
 | ----- |  ---- |  ---- |
 | RESPONSE_TIME_OUT |  9 | 云服务超时。<br>**起始版本**：26.0.0 |
 | UNKNOWN_ERROR |  10 | 未知错误。<br>**起始版本**：26.0.0 |
+
+## State<sup>11+</sup>
+
+云文件下载状态，为枚举类型。
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.FileManagement.DistributedFileService.CloudSync.Core
+
+**系统接口**：此接口为系统接口。
+
+| 名称 |  值 |  说明 |
+| ----- |  ---- |  ---- |
+| MISSING |  4 | 云文件下载任务缺失。<br>**起始版本**：26.0.0 |

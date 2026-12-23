@@ -5,8 +5,9 @@
 <!--Designer: @dutie123-->
 <!--Tester: @fredyuan0912-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=613c8b39bbd0a2b044aa0adddf8479a41abb2abe translatedAt=2026-11-12T03:51:54.471Z pushedAt=2026-11-13T07:08:28.903Z nl=1 -->
 
-This topic outlines frequent misuse patterns of ArkUI APIs that may lead to application crashes. It is intended to help you recognize and avoid common pitfalls during development.
+This document summarizes common ArkUI API misuse scenarios that may cause application crashes, and provides guidance to help you understand the related issues and avoid similar mistakes during development.
 
 ## Premature Release of the OH_NativeXComponent Callback Object
 
@@ -27,7 +28,7 @@ The final call frame of **libace_compatible.z.so** typically belongs to one of t
 
 **Possible Causes**
 
-The application registers a callback object of type [OH_NativeXComponent_Callback](../reference/apis-arkui/capi-oh-nativexcomponent-native-xcomponent-oh-nativexcomponent-callback.md) using [OH_NativeXComponent_RegisterCallback](../reference/apis-arkui/capi-native-interface-xcomponent-h.md#oh_nativexcomponent_registercallback). Internally, this callback is stored as a raw pointer within the **XComponentPattern**. The callbacks is controlled by the application. If the application destroys the **OH_NativeXComponent_Callback** object prematurely, the pointer becomes invalid, leading to a use-after-free error.
+The application registers a callback object of type [OH_NativeXComponent_Callback](../reference/apis-arkui/capi-oh-nativexcomponent-native-xcomponent-oh-nativexcomponent-callback.md) using [OH_NativeXComponent_RegisterCallback](../reference/apis-arkui/capi-native-interface-xcomponent-h.md#oh_nativexcomponent_registercallback). Internally, this callback is stored as a raw pointer within the **XComponentPattern**. The callback is controlled by the application. If the application destroys the **OH_NativeXComponent_Callback** object prematurely, the pointer becomes invalid, leading to a use-after-free error.
 
 ![OH_NativeXComponent_Callback](figures/OH_NativeXComponent_Callback.png)
 

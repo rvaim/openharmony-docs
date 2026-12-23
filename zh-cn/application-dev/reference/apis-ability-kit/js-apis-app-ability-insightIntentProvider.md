@@ -24,8 +24,8 @@ import { insightIntentProvider } from '@kit.AbilityKit';
 
 sendExecuteResult(instanceId: number, result: insightIntent.ExecuteResult): Promise&lt;void&gt;
 
-如果意图提供方需要在业务处理的特定流程中主动发送意图执行结果，可以先通过[setReturnModeForUIAbilityForeground](./js-apis-app-ability-insightIntentContext.md#insightintentcontextsetreturnmodeforuiabilityforeground23)或[setReturnModeForUIExtensionAbility](./js-apis-app-ability-insightIntentContext.md#insightintentcontextsetreturnmodeforuiextensionability23)将意图执行结果返回形式[ReturnMode](./js-apis-app-ability-insightIntent.md#returnmode23)设置为FUNCTION，然后调用该接口发送意图执行结果，适用于[配置类意图](../../application-models/insight-intent-config-development.md)。使用Promise异步回调。<br/>
-意图执行结果返回形式[ReturnMode](./js-apis-app-ability-insightIntent.md#returnmode23)设置为FUNCTION后，应用将无需再通过[onExecuteInUIAbilityForegroundMode接口](./js-apis-app-ability-insightIntentExecutor.md#onexecuteinuiabilityforegroundmode)或[onExecuteInUIExtensionAbility](./js-apis-app-ability-insightIntentExecutor.md#onexecuteinuiextensionability)的返回值返回意图执行结果。
+如果意图提供方需要在业务处理的特定流程中主动发送意图执行结果，可以先通过[setReturnModeForUIAbilityForeground()](./js-apis-app-ability-insightIntentContext.md#insightintentcontextsetreturnmodeforuiabilityforeground23)或[setReturnModeForUIExtensionAbility()](./js-apis-app-ability-insightIntentContext.md#insightintentcontextsetreturnmodeforuiextensionability23)将意图执行结果返回形式[ReturnMode](./js-apis-app-ability-insightIntent.md#returnmode23)设置为FUNCTION，然后调用该接口发送意图执行结果，适用于[配置类意图](../../application-models/insight-intent-config-development.md)。使用Promise异步回调。<br/>
+意图执行结果返回形式[ReturnMode](./js-apis-app-ability-insightIntent.md#returnmode23)设置为FUNCTION后，应用将无需再通过[onExecuteInUIAbilityForegroundMode()接口](./js-apis-app-ability-insightIntentExecutor.md#onexecuteinuiabilityforegroundmode)或[onExecuteInUIExtensionAbility()](./js-apis-app-ability-insightIntentExecutor.md#onexecuteinuiextensionability)的返回值返回意图执行结果。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
@@ -149,8 +149,8 @@ struct Index {
 
 sendIntentResult(instanceId: number, result: insightIntent.IntentResult&lt;T&gt;): Promise&lt;void&gt;
 
-如果意图提供方需要在业务处理的特定流程中主动发送意图执行结果，可以先通过[setReturnModeForUIAbilityForeground](./js-apis-app-ability-insightIntentContext.md#insightintentcontextsetreturnmodeforuiabilityforeground23)或[setReturnModeForUIExtensionAbility](./js-apis-app-ability-insightIntentContext.md#insightintentcontextsetreturnmodeforuiextensionability23)将意图执行结果返回形式[ReturnMode](./js-apis-app-ability-insightIntent.md#returnmode23)设置为FUNCTION，然后调用该接口发送意图执行结果。适用于[@InsightIntentEntry](./js-apis-app-ability-InsightIntentDecorator.md#insightintententry)修饰的[装饰器类意图](../../application-models/insight-intent-decorator-development.md)。使用Promise异步回调。<br/>
-意图执行结果返回形式[ReturnMode](./js-apis-app-ability-insightIntent.md#returnmode23)设置为FUNCTION后，应用将无需再通过[onExecute接口](./js-apis-app-ability-InsightIntentEntryExecutor.md#onexecute)的返回值返回意图执行结果。
+如果意图提供方需要在业务处理的特定流程中主动发送意图执行结果，可以先通过[setReturnModeForUIAbilityForeground()](./js-apis-app-ability-insightIntentContext.md#insightintentcontextsetreturnmodeforuiabilityforeground23)或[setReturnModeForUIExtensionAbility()](./js-apis-app-ability-insightIntentContext.md#insightintentcontextsetreturnmodeforuiextensionability23)将意图执行结果返回形式[ReturnMode](./js-apis-app-ability-insightIntent.md#returnmode23)设置为FUNCTION，然后调用该接口发送意图执行结果。适用于[@InsightIntentEntry](./js-apis-app-ability-InsightIntentDecorator.md#insightintententry)修饰的[装饰器类意图](../../application-models/insight-intent-decorator-development.md)。使用Promise异步回调。<br/>
+意图执行结果返回形式[ReturnMode](./js-apis-app-ability-insightIntent.md#returnmode23)设置为FUNCTION后，应用将无需再通过[onExecute()接口](./js-apis-app-ability-InsightIntentEntryExecutor.md#onexecute)的返回值返回意图执行结果。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
@@ -381,7 +381,7 @@ onWillInsightIntentExecute(callback: InsightIntentExecutionCallBack): void
   }
   ```
 
-  在`onWillInsightIntentExecute`回调中，将调用方信息写入`CallerInfoStorage`：
+  在`onWillInsightIntentExecute()`回调中，将调用方信息写入`CallerInfoStorage`：
 
   ```ts
   import { AbilityConstant, UIAbility, Want, insightIntent, insightIntentProvider } from '@kit.AbilityKit';
@@ -402,7 +402,7 @@ onWillInsightIntentExecute(callback: InsightIntentExecutionCallBack): void
   }
   ```
 
-`onWillInsightIntentExecuteCallBack`在意图执行前触发，可将调用方信息写入全局单例，供意图执行逻辑通过权限管理接口`checkAccessTokenSync`校验调用方权限。对于使用装饰器开发的Function类意图，可在意图定义接口中通过`permissions`字段声明执行该意图所需的权限，实际权限校验由意图提供方在意图执行逻辑中完成，示例如下。
+`onWillInsightIntentExecuteCallBack`在意图执行前触发，可将调用方信息写入全局单例，供意图执行逻辑通过权限管理接口`checkAccessTokenSync()`校验调用方权限。对于使用装饰器开发的Function类意图，可在意图定义接口中通过`permissions`字段声明执行该意图所需的权限，实际权限校验由意图提供方在意图执行逻辑中完成，示例如下。
 
   ```ts
   import { abilityAccessCtrl, InsightIntentFunction, InsightIntentFunctionMethod } from '@kit.AbilityKit';
@@ -419,7 +419,7 @@ onWillInsightIntentExecute(callback: InsightIntentExecutionCallBack): void
       icon: $r('app.media.app_icon'), // $r表示本地图标，需要在资源目录中定义
       llmDescription: 'Get weather of a location',
       // 声明执行该意图所需的权限，实际校验由意图提供方在意图执行逻辑中完成
-      permissions: ['ohos.permission.GET_WEATHER'],
+      permissions: ['ohos.permission.READ_WEATHER_DATA'],
       parameters: {
         'type': 'object',
         'title': 'Weather Schema',
@@ -446,7 +446,7 @@ onWillInsightIntentExecute(callback: InsightIntentExecutionCallBack): void
       let atManager: abilityAccessCtrl.AtManager = abilityAccessCtrl.createAtManager();
       const tokenID: number = Number(callerInfo.callerTokenId);
       const grantStatus: abilityAccessCtrl.GrantStatus =
-        atManager.checkAccessTokenSync(tokenID, 'ohos.permission.GET_WEATHER');
+        atManager.checkAccessTokenSync(tokenID, 'ohos.permission.READ_WEATHER_DATA');
       if (grantStatus !== abilityAccessCtrl.GrantStatus.PERMISSION_GRANTED) {
         console.error('caller is not allowed to execute this intent');
         throw new Error('caller is not allowed to execute this intent');

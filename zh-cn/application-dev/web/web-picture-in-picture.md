@@ -1,3 +1,11 @@
+---
+kits: ["ArkWeb Kit / 方舟Web"]
+description: "介绍Web组件对W3C标准画中画能力的支持，涵盖进入与退出画中画、监听画中画事件，使用户浏览其他页面时仍可持续观看视频。"
+keywords: [画中画, Picture-in-Picture, requestPictureInPicture, exitPictureInPicture, pictureInPictureEnabled]
+doctype: guide
+status: active
+---
+
 # Web组件支持画中画
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
@@ -88,14 +96,14 @@ videoElement.addEventListener('leavepictureinpicture', function (event) {
 
 ## 画中画窗口交互
 
-* 画中画整体窗口控制：<br/>
-  支持双击画中画窗口控制放大或缩小窗口尺寸。<br/>
-  支持拖拽画中画窗口到屏幕任意位置。<br/>  
-  支持单击画中画窗口控制画中画控制层UI控件的显示与隐藏。<br/>  
+* 画中画整体窗口控制：<br>
+  支持双击画中画窗口控制放大或缩小窗口尺寸。<br>
+  支持拖拽画中画窗口到屏幕任意位置。<br>  
+  支持单击画中画窗口控制画中画控制层UI控件的显示与隐藏。<br>  
 
-* 画中画控制层UI控件：<br/>  
-  画中画窗口控制层包含“关闭”（关闭画中画窗口）、“恢复”（从画中画窗口恢复到原应用界面）。<br/>  
-  播放控制包含暂停，播放，前进/后退（默认显示前进/后退UI控件，若原视频不支持前进后退，单击无响应）。<br/>
+* 画中画控制层UI控件：<br>  
+  画中画窗口控制层包含“关闭”（关闭画中画窗口）、“恢复”（从画中画窗口恢复到原应用界面）。<br>  
+  播放控制包含暂停，播放，前进/后退（默认显示前进/后退UI控件，若原视频不支持前进后退，单击无响应）。<br>
   
   ![web-picture-in-picture](figures/web-picture-in-picture-ui.png)
 

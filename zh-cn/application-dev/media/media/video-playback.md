@@ -45,12 +45,14 @@ status: active
 
 1. 调用createAVPlayer()创建AVPlayer实例，初始化进入idle状态。
 
-    ```ts
-    import { media } from '@kit.MediaKit';
-
-    // 创建avPlayer实例对象。
-    let avPlayer = await media.createAVPlayer();
-    ```
+   <!-- @[createAVPlayer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVPlayer/AVPlayerArkTSVideo/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
+   import { media } from '@kit.MediaKit';
+   // ...
+       // 创建avPlayer实例对象。
+       this.avPlayer = await media.createAVPlayer();
+   ```
 
 2. 设置业务需要的监听事件，搭配全流程场景使用。支持的监听事件包括：
    | 事件类型 | 说明 |
@@ -89,7 +91,7 @@ status: active
      console.info(`${this.tag}: setAVPlayerCallback AVPlayer volumeChange, vol is ${vol}`);
    });
    this.avPlayer.on('bufferingUpdate', (infoType: media.BufferingInfoType, value: number) => {
-     console.info(`${this.tag}: setAVPlayerCallback AVPlayer bufferingUpdate, vol is ${infoType}, value is ${value}`);
+     console.info(`${this.tag}: setAVPlayerCallback AVPlayer bufferingUpdate, infoType is ${infoType}, value is ${value}`);
    });
    this.avPlayer.on('audioInterrupt', (info: audio.InterruptEvent) => {
      console.info(`${this.tag}: setAVPlayerCallback AVPlayer audioInterrupt, info is ${info}`);
@@ -113,7 +115,7 @@ status: active
        case 'idle': // 成功调用reset接口后触发该状态机上报。
          console.info(`${this.tag}: setAVPlayerCallback AVPlayer state idle called.`);
          break;
-       case 'initialized': // avplayer 设置播放源后触发该状态上报。
+       case 'initialized': // avplayer设置播放源后触发该状态上报。
          console.info(`${this.tag}: setAVPlayerCallback AVPlayer state initialized called.`);
          if (this.surfaceId) {
            this.avPlayer.surfaceId = this.surfaceId; // 设置显示画面，当播放的资源为纯音频时无需设置。
@@ -124,7 +126,7 @@ status: active
        case 'prepared': // prepare调用成功后上报该状态机。
          console.info(`${this.tag}: setAVPlayerCallback AVPlayer state prepared called.`);
          this.avPlayer.on('bufferingUpdate', (infoType: media.BufferingInfoType, value: number) => {
-           console.info(`${this.tag}: bufferingUpdate called, infoType value: ${infoType}, value:${value}}`);
+           console.info(`${this.tag}: bufferingUpdate called, infoType value: ${infoType}, value:${value}`);
          })
          this.durationTime = this.avPlayer.duration;
          this.currentTime = this.avPlayer.currentTime;
@@ -226,7 +228,6 @@ status: active
    <!-- @[changeUrl](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVPlayer/AVPlayerArkTSVideo/entry/src/main/ets/pages/Index.ets) -->    
    
    ``` TypeScript
-   // 更换url。
    let url = '';
    if (this.avPlayer == null) {
        return;
@@ -336,7 +337,6 @@ status: active
    <!-- @[changeUrl](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVPlayer/AVPlayerArkTSVideo/entry/src/main/ets/pages/Index.ets) -->
    
    ``` TypeScript
-   // 更换url。
    let url = '';
    if (this.avPlayer == null) {
        return;

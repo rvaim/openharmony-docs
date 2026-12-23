@@ -1,10 +1,11 @@
-# ArkUI_Context\*
+# ArkUI_Context*
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @wangyang2022-->
 <!--Designer: @wangyang2022-->
 <!--Tester: @sally__-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=87223b0549de24deb19a4e19737d7898a66470fc translatedAt=2026-12-15T01:35:01.462Z pushedAt=2026-12-16T02:33:59.984Z nl=1 -->
 
 ```c
 typedef struct ArkUI_Context* ArkUI_ContextHandle
@@ -18,4 +19,4 @@ Defines the pointer to the context object of ArkUI on the native side, which is 
 
 **Related module**: [ArkUI_NativeModule](capi-arkui-nativemodule.md)
 
-**Header file**: [native_type.h](capi-native-type-h.md)
+**Header file**: [common_type.h](capi-common-type-h.md)

@@ -1,3 +1,10 @@
+---
+kits: ["Ability Kit / 程序框架服务"]
+description: "列举隐式Want中常用的action和entities及其含义，并说明相关能力因泛化使用不再推荐，建议改用指定类型方式拉起应用。"
+keywords: [action, entities, 隐式Want, ACTION_HOME, ACTION_VIEW_DATA, ENTITY_BROWSABLE, 应用拉起]
+doctype: guide
+status: not_recommended
+---
 # 常见action与entities（不推荐使用）
 
 <!--Kit: Ability Kit-->
@@ -22,14 +29,14 @@
 
 - ACTION_VIEW_DATA：查看数据，当使用网址uri时，则表示显示该网址对应的内容。具体操作流程请见[通过startAbility拉起文件处理类应用](./file-processing-apps-startup.md)。
 
-- ACTION_VIEW_MULTIPLE_DATA：发送多个数据记录的操作。
+- ACTION_SEND_MULTIPLE_DATA：发送多个数据记录的操作。
 
 **entities**：表示目标应用组件的类别信息（如浏览器、视频播放器），在隐式[Want](../reference/apis-ability-kit/js-apis-app-ability-want.md)中是对action的补充。在隐式Want中，开发者可定义该字段，来过滤匹配应用的类别，例如必须是浏览器。在Want内声明entities字段表示希望被调用方应用属于声明的类别。在被调用方应用配置文件的[skills字段](../quick-start/module-configuration-file.md#skills标签)内声明entities表示该应用支持的类别。常见的entities如下，具体的entity取值及说明请见[entity常数说明](../reference/apis-ability-kit/js-apis-ability-wantConstant.md#entity)。
 
 **常见entities**
 
 
-- ENTITY_DEFAULT：默认类别无实际意义。
+- ENTITY_DEFAULT：默认类别，未指定entities时使用该类别。
 
 - ENTITY_HOME：主屏幕有图标点击入口类别。
 

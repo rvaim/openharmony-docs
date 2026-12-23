@@ -5,7 +5,7 @@
 <!--Designer: @dutie123-->
 <!--Tester: @fredyuan0912-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=86516607de4ae31b89a087b4feaa5c2b41c67026 translatedAt=2026-08-29T09:28:44.193Z pushedAt=2026-08-31T07:53:41.564Z -->
+<!-- md-trans-meta sourceCommit=4d1944b1adcb407890e8ee9d9fedec7ecbd1c813 translatedAt=2026-12-21T09:43:12.417Z pushedAt=2026-12-22T07:06:06.895Z nl=1 -->
 
 > **NOTE**
 >
@@ -15,7 +15,7 @@
 
 **Error Message**
 
-Failed to call the method because the **XComponent** is invalid.
+XComponent is in invalid state.
 
 **Description**
 
@@ -29,3 +29,21 @@ When an **XComponent**-related method is called, the **XComponent** has not fini
 
 1. Ensure that the **XComponent** has been loaded and initialized before calling related methods.
 2. Check whether the surface held by the **XComponent** has been destroyed or released. If it is invalid, create an **XComponent** instance again before calling.
+
+## 103502 XComponent Does Not Support the Operation
+
+**Error Message**
+
+The requested operation is not supported by the current XComponent.
+
+**Description**
+
+This error code is reported when the current system does not support the requested operation and the method call fails.
+
+**Possible Causes**
+
+Whether this capability is supported is determined by the system-side configuration, and only some devices support the requested operation. The same application may have different support states on different devices.
+
+**Solution**
+
+The requested operation is a non-mandatory operation and is not supported by the current system.

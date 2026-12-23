@@ -4,7 +4,7 @@
 <!--Owner: @dilligencer-->
 <!--Designer: @saga2025-->
 <!--Tester: @judan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=2216975af6485dc85c0ac70af19ecc4dbc873a78 translatedAt=2026-09-14T02:01:35.783Z pushedAt=2026-09-14T10:03:33.577Z -->
 
 This module provides motion awareness capabilities such as user gesture recognition and device posture monitoring, used to perceive device status, identify user behavior, and optimize interaction experience.
@@ -162,7 +162,7 @@ For details about the following error codes, see [Motion Awareness Error Codes](
 | ID | Error Message |
 | -------- | ------------------------------------------------------------ |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 801 | Capability not supported. Failed to call the API due to limited device capabilities. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 31500001 | Service exception. Possible causes: 1. A system error, such as null pointer, container-related exception; 2. N-API invocation exception, invalid N-API status. |
 
 **Example**:
@@ -206,7 +206,7 @@ For details about the following error codes, see [Motion Awareness Error Codes](
 | ID | Error Message                                                     |
 | -------- | ------------------------------------------------------------ |
 | 202      | Permission verification failed. A non-system application calls a system API.                                      |
-| 801      | Capability not supported. Failed to call the API due to limited device capabilities.                                    |
+| 801      | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.                                    |
 | 31500001 | Service exception. Possible causes: 1. A system error, such as null pointer, container-related exception; 2. N-API invocation exception, invalid N-API status.                                           |
 
 **Example**
@@ -252,7 +252,7 @@ For details about the following error codes, see [Motion Awareness Error Codes](
 | ID  | Error Message                                                     |
 | --- | ------------------------------------------------------------ |
 | 202 | Permission verification failed. A non-system application calls a system API.                                      |
-| 801 | Capability not supported. Failed to call the API due to limited device capabilities.                                    |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.                                    |
 | 31500001 | Service exception. Possible causes: 1. A system error, such as null pointer, container-related exception; 2. N-API invocation exception, invalid N-API status.                                           |
 
 **Example**
@@ -302,7 +302,7 @@ For details about the following error codes, see [Motion Awareness Error Codes](
 | ID | Error Message                                                     |
 | -------- | ------------------------------------------------------------ |
 | 202      | Permission verification failed. A non-system application calls a system API. |
-| 801      | Capability not supported. Failed to call the API due to limited device capabilities. |
+| 801      | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 31500001 | Service exception. Possible causes: 1. A system error, such as null pointer, container-related exception; 2. N-API invocation exception, invalid N-API status. |
 | 31500002 | Subscription failed. Possible causes: 1. Callback registration failure; 2. Failed to bind native object to js wrapper; 3. N-API invocation exception, invalid N-API status; 4. IPC request exception. |
 
@@ -359,7 +359,7 @@ For details about the following error codes, see [Motion Awareness Error Codes](
 | ID | Error Message                                                     |
 | -------- | ------------------------------------------------------------ |
 | 202      | Permission verification failed. A non-system application calls a system API. |
-| 801      | Capability not supported. Failed to call the API due to limited device capabilities. |
+| 801      | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 31500001 | Service exception. Possible causes: 1. A system error, such as null pointer, container-related exception; 2. N-API invocation exception, invalid N-API status. |
 | 31500002 | Subscription failed. Possible causes: 1. Callback registration failure; 2. Failed to bind native object to js wrapper; 3. N-API invocation exception, invalid N-API status; 4. IPC request exception. |
 

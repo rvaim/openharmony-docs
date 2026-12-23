@@ -4,7 +4,7 @@
 <!--Owner: @zgene94-->
 <!--Designer: @w00373942-->
 <!--Tester: @dong-dongzhen-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=3f084ee0cb47efd9eea21a11d5f925de727d9509 translatedAt=2026-10-14T05:05:47.257Z pushedAt=2026-10-22T06:41:42.509Z nl=2 -->
 
 The **deviceManager** module provides the functions of managing peripheral devices, including querying information about peripherals and their drivers.
@@ -52,7 +52,6 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 |----------|-----------------------------------------------------------------------|
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 202      | Permission denied. A non-system application cannot call a system API. |
-| 401      | Parameter error. Possible causes: 1.Incorrect parameter types.        |
 | 26300001 | ExternalDeviceManager service exception.                              |
 
 **Example**
@@ -104,7 +103,6 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 |----------|-----------------------------------------------------------------------|
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 202      | Permission denied. A non-system application cannot call a system API. |
-| 401      | Parameter error. Possible causes: 1.Incorrect parameter types.        |
 | 26300001 | ExternalDeviceManager service exception.                              |
 
 **Example**

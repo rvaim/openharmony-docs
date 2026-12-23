@@ -4,7 +4,7 @@
 <!--Owner: @dilligencer-->
 <!--Designer: @zou_ye-->
 <!--Tester: @judan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 The **stationary** module provides APIs to report the device status, including absolute still and relative still.
 

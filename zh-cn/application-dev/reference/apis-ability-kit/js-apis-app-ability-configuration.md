@@ -37,10 +37,11 @@ import { Configuration } from '@kit.AbilityKit';
 | mcc<sup>12+</sup> | string | 否  | 是 | 表示移动设备国家代码。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
 | mnc<sup>12+</sup> | string | 否  | 是 | 表示移动设备网络代码。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
 | locale<sup>20+</sup> | [Intl.Locale](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale) | 否  | 是 | 表示区域设置。<br>应用会根据当前的区域设置自动调整其行为，以符合用户的本地化需求。该属性可以通过设置系统语言、设置系统地区和设置应用偏好语言等方式设置。<br>**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。 |
+| hasBrandColorChanged | boolean | 否 | 是 | 表示品牌色是否发生过变化。true表示品牌色曾经发生过变化，false表示品牌色未发生变化，默认值为false。<br>该属性为一次性标记，系统完成本次环境变量更新分发后即清除，开发者不应缓存该值。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**起始版本：** 26.1.0<br>**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 
 > **说明：**
 > 
-> - Configuration对象中每个属性的“只读”列值为“否”，表示开发者可以在代码中对这些属性进行赋值操作，但这仅是修改Configuration对象实例的属性值，并不会改变应用的运行环境或系统设置。若需设置应用的语言、深浅色模式、字体大小等环境变量，应使用对应的API接口（如[setLanguage](js-apis-inner-application-applicationContext.md#applicationcontextsetlanguage11)、[setColorMode](js-apis-inner-application-applicationContext.md#applicationcontextsetcolormode11)、[setFontSizeScale](js-apis-inner-application-applicationContext.md#applicationcontextsetfontsizescale13)等）。
+> - Configuration对象中每个属性的“只读”列值为“否”，表示开发者可以在代码中对这些属性进行赋值操作，但这仅是修改Configuration对象实例的属性值，并不会改变应用的运行环境或系统设置。若需设置应用的语言、深浅色模式、字体大小等环境变量，应使用对应的API接口（如[setLanguage()](js-apis-inner-application-applicationContext.md#applicationcontextsetlanguage11)、[setColorMode()](js-apis-inner-application-applicationContext.md#applicationcontextsetcolormode11)、[setFontSizeScale()](js-apis-inner-application-applicationContext.md#applicationcontextsetfontsizescale13)等）。
 
 **示例：**
 
@@ -65,6 +66,7 @@ export default class EntryAbility extends UIAbility {
         let mcc = config.mcc;
         let mnc = config.mnc;
         let locale = config.locale;
+        let hasBrandColorChanged = config.hasBrandColorChanged;
       },
       onMemoryLevel(level) {
         console.info(`onMemoryLevel level: ${level}`);

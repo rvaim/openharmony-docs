@@ -1,12 +1,11 @@
 # ArkUI_NodeContent*
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @piggyguy; @wangyang2022-->
 <!--Designer: @piggyguy; @wangyang2022-->
 <!--Tester: @fredyuan912-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=59204720cc0641a0b14c9da0feaed96daf7d95cb translatedAt=2026-08-19T08:26:34.173Z pushedAt=2026-08-20T04:00:17.910Z -->
+<!-- md-trans-meta sourceCommit=87223b0549de24deb19a4e19737d7898a66470fc translatedAt=2026-12-15T01:38:46.996Z pushedAt=2026-12-16T02:50:33.111Z nl=1 -->
 
 ```c
 typedef struct ArkUI_NodeContent* ArkUI_NodeContentHandle
@@ -20,4 +19,4 @@ Defines the pointer to an **ArkUI_NodeContent** object on the native side, which
 
 **Related module**: [ArkUI_NativeModule](capi-arkui-nativemodule.md)
 
-**Header file**: [native_type.h](capi-native-type-h.md)
+**Header file**: [common_type.h](capi-common-type-h.md)

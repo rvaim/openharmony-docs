@@ -12,7 +12,7 @@
 >
 >  该组件从API version 7开始支持。后续版本如有新增内容，则采用上角标单独标记该内容的起始版本。
 >
->  如果出现分割线粗细不一或者消失的问题，请参考[组件级像素取整常见问题](./ts-universal-attributes-pixelRoundForComponent.md#常见问题)。
+>  如果出现分割线粗细不一或者消失的问题，请参考[组件级像素取整](./ts-universal-attributes-pixelRoundForComponent.md)中的常见问题。
 
 ## 子组件
 
@@ -78,7 +78,7 @@ strokeWidth(value: number | string)
 
 > **说明：**
 > - 分割线的宽度不支持百分比设置。
-> - 使用水平分割线时，strokeWidth控制高度，优先级低于通用属性[height](ts-universal-attributes-size.md#height)；使用垂直分割线时，strokeWidth控制宽度，优先级低于通用属性[width](ts-universal-attributes-size.md#width)。
+> - 使用水平分割线时，strokeWidth控制高度，优先级低于通用属性[height()](ts-universal-attributes-size.md#height)；使用垂直分割线时，strokeWidth控制宽度，优先级低于通用属性[width()](ts-universal-attributes-size.md#width)。
 > - 超过通用属性设置大小时，按照通用属性进行裁切。
 > - 如果设备硬件存在1像素取整后分割线不显示问题，建议使用2像素。
 
@@ -92,7 +92,7 @@ strokeWidth(value: number | string)
 
 | 参数名 | 类型                       | 必填 | 说明                                                         |
 | ------ | -------------------------- | ---- | ------------------------------------------------------------ |
-| value  | number&nbsp;\|&nbsp;string | 是   | 分割线宽度。<br/>默认值：1px  <br />非法值：按默认值处理。 <br/>单位：vp |
+| value  | number&nbsp;\|&nbsp;string | 是   | 分割线宽度。<br/>默认值：1px  <br />非法值：按默认值处理。 <br/>默认单位：vp<br/>string类型可以显式指定[像素单位](ts-pixel-units.md)（如'10px'、'10vp'），不指定单位时默认单位vp（如'10'等同于10vp），不支持百分比。 |
 
 ### lineCap
 

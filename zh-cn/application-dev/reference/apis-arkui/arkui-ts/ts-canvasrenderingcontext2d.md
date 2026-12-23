@@ -16,11 +16,11 @@ CanvasRenderingContext2D是Canvas组件的2D绘图上下文对象，用于在Can
 >
 > * 本文绘制接口在调用时会存入被关联的Canvas组件的指令队列中。仅当当前帧进入渲染阶段且关联的Canvas组件处于可见状态时，这些指令才会从队列中被提取并执行。因此，在Canvas组件不可见的情况下，应尽量避免频繁调用绘制接口，以防止指令在队列中堆积，从而避免内存占用过大的问题，具体示例请参考[控制在画布组件不可见时不进行绘制](../../../ui/arkts-drawing-customization-on-canvas.md#控制在画布组件不可见时不进行绘制)。
 >
-> * [beginPath](./ts-components-canvas-common-method.md#beginpath)、[moveTo](./ts-components-canvas-common-method.md#moveto)、[lineTo](./ts-components-canvas-common-method.md#lineto)、[closePath](./ts-components-canvas-common-method.md#closepath)、[bezierCurveTo](./ts-components-canvas-common-method.md#beziercurveto)、[quadraticCurveTo](./ts-components-canvas-common-method.md#quadraticcurveto)、[arc](./ts-components-canvas-common-method.md#arc)、[arcTo](./ts-components-canvas-common-method.md#arcto)、[ellipse](./ts-components-canvas-common-method.md#ellipse)、[rect](./ts-components-canvas-common-method.md#rect)和[roundRect](./ts-components-canvas-common-method.md#roundrect20)接口只能对CanvasRenderingContext2D中的路径生效，无法对[OffscreenCanvasRenderingContext2D](./ts-offscreencanvasrenderingcontext2d.md)和[Path2D](./ts-components-canvas-path2d.md)对象中设置的路径生效。
+> * [beginPath()](./ts-components-canvas-common-method.md#beginpath)、[moveTo()](./ts-components-canvas-common-method.md#moveto)、[lineTo()](./ts-components-canvas-common-method.md#lineto)、[closePath()](./ts-components-canvas-common-method.md#closepath)、[bezierCurveTo()](./ts-components-canvas-common-method.md#beziercurveto)、[quadraticCurveTo()](./ts-components-canvas-common-method.md#quadraticcurveto)、[arc()](./ts-components-canvas-common-method.md#arc)、[arcTo()](./ts-components-canvas-common-method.md#arcto)、[ellipse()](./ts-components-canvas-common-method.md#ellipse)、[rect()](./ts-components-canvas-common-method.md#rect)和[roundRect()](./ts-components-canvas-common-method.md#roundrect20)接口只能对CanvasRenderingContext2D中的路径生效，无法对[OffscreenCanvasRenderingContext2D](./ts-offscreencanvasrenderingcontext2d.md)和[Path2D](./ts-components-canvas-path2d.md)对象中设置的路径生效。
 >
 > * Canvas组件的宽或高超过8000px时使用CPU渲染，会导致性能明显下降，此时推荐使用[自定义渲染节点 (RenderNode)](../../../ui/arkts-user-defined-arktsNode-renderNode.md)。
 >
-> * 图形变换接口([rotate](./ts-components-canvas-common-method.md#rotate)、[scale](./ts-components-canvas-common-method.md#scale)、[transform](./ts-components-canvas-common-method.md#transform)、[setTransform](./ts-components-canvas-common-method.md#settransform)、[translate](./ts-components-canvas-common-method.md#translate))与[getPixelMap](./ts-components-canvas-common-method.md#getpixelmap)/[getImageData](./ts-components-canvas-common-method.md#getimagedata)/[toDataURL](#todataurl)接口在不同帧执行时，后者创建出来的内容没有图形变换效果。
+> * 图形变换接口([rotate()](./ts-components-canvas-common-method.md#rotate)、[scale()](./ts-components-canvas-common-method.md#scale)、[transform()](./ts-components-canvas-common-method.md#transform)、[setTransform()](./ts-components-canvas-common-method.md#settransform)、[translate()](./ts-components-canvas-common-method.md#translate))与[getPixelMap()](./ts-components-canvas-common-method.md#getpixelmap)/[getImageData()](./ts-components-canvas-common-method.md#getimagedata)/[toDataURL()](#todataurl)接口在不同帧执行时，后者创建出来的内容没有图形变换效果。
 >
 > * 支持使用[画布绘制通用方法](./ts-components-canvas-common-method.md)和设置[画布绘制通用属性](./ts-components-canvas-common-property.md)。
 
@@ -642,6 +642,22 @@ constructor(antialias?: boolean)
 | 名称     | 类型   | 只读 | 可选 | 说明 |
 | ------ | -------- | --------- | ---------- | ------------------------------ |
 | antialias | boolean | 否 | 是 | 表明canvas是否开启抗锯齿。<br>异常值undefined或null按默认值处理。<br>true：表示开启抗锯齿，false：表示不开启抗锯齿功能。<br>默认值：false<br>**说明：**<br>绘制文本默认开启抗锯齿效果，RenderingContextSettings的antialias无法影响绘制文本的抗锯齿效果，如需修改文本抗锯齿效果，请使用[antialias<sup>24+</sup>](./ts-components-canvas-common-property.md#antialias24)接口。 |
+
+## FrameNode<sup>13+</sup>
+
+type FrameNode = import('../api/arkui/FrameNode').FrameNode
+
+为Canvas导入的FrameNode类型对象。
+
+**原子化服务API：** 从API version 13开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+| 类型   | 说明 |
+| ------ | ------------------------------ |
+| import('../api/arkui/FrameNode').[FrameNode](../../apis-arkui/js-apis-arkui-frameNode.md) | FrameNode类型对象。|
 
 ## 示例
 

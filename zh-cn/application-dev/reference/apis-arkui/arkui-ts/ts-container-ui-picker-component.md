@@ -12,7 +12,7 @@ UIPickerComponent容器是用于实现用户选择操作的组件。它支持从
 >
 > - 本模块首批接口从API version 22开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 >
-> - UIPickerComponent容器默认选项行高为40vp，默认显示7个选项。可通过[itemHeight](#itemheight)和[displayedItemCount](#displayeditemcount)属性进行配置。由于显示效果为立体滚轮样式，因此除选中项外的其他选项会进行不同角度的旋转，实际的可视高度会小于选项行高。
+> - UIPickerComponent容器默认选项高度为40vp，默认显示7个选项。可通过[itemHeight](#itemheight)和[displayedItemCount](#displayeditemcount)属性进行配置。由于显示效果为立体滚轮样式，因此除选中项外的其他选项会进行不同角度的旋转，实际的可视高度会小于选项高度。
 >
 > - UIPickerComponent容器的[height](./ts-universal-attributes-size.md#height)建议设置为200vp。当设置的高度大于等于该建议值时，可完整显示默认的7个选项；若通过[displayedItemCount](#displayeditemcount)或[itemHeight](#itemheight)配置了更多可见项或更大选项高度，建议相应增大组件高度。设置高度小于建议值时，显示范围会从上下边缘向中间裁剪，可显示的选项数量也会相应减少，始终保持选中项垂直居中。
 >
@@ -42,7 +42,7 @@ UIPickerComponent容器是用于实现用户选择操作的组件。它支持从
 >
 > - 子组件为Row容器时，Row容器的[height](./ts-universal-attributes-size.md#height)属性不生效，实际高度由[itemHeight](#itemheight)属性决定（默认40vp）。Row容器内的子组件[height](./ts-universal-attributes-size.md#height)属性能正常生效，最终显示效果由Row容器决定。
 >
-> - 图文组合类型选项需要使用Row容器包含图片和文本组件。使用图文组合类型选项时，建议将图片的[height](./ts-universal-attributes-size.md#height)设置为40vp及以下，避免图片较大时被裁剪。
+> - 图文组合类型选项需要使用Row容器包含图片或符号图标与文本组件。使用图文组合类型选项时，建议将图片或符号图标的[height](./ts-universal-attributes-size.md#height)设置为40vp及以下，避免图片或符号图标较大时被裁剪。
 >
 > - UIPickerComponent容器内所有文本组件（包括Row容器内的文本组件）的fontSize属性默认为20fp。用户设置将覆盖默认值，设置异常值时以文本组件[fontSize](./ts-basic-components-text.md#fontsize)处理的结果为准。建议统一设置或不设置fontSize以保证良好的显示效果。
 
@@ -185,6 +185,26 @@ displayedItemCount(count: Optional\<number>)
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
 | count | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<number> | 是 | 可见选项数量。<br>取值范围：[2, 9]内的整数。<br>设置小数时，使用向下取整后的整数。<br>设置偶数时，自动转为大于该值的奇数（例如2变为3、8变为9）。<br>设置不在取值范围内时，使用默认值7行。<br>当count的值为undefined时，使用默认值7行。 |
+
+### selectedTextStyle
+
+selectedTextStyle(style: Optional\<PickerComponentTextStyle>)
+
+设置选中项的文本样式。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**参数：** 
+
+| 参数名 | 类型                                                         | 必填 | 说明                                                         |
+| ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
+| style  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[PickerComponentTextStyle](ts-picker-common.md#pickercomponenttextstyle)> | 是   | 选中项的文本样式。<br>默认值：<br>{<br>color: $r('sys.color.font_primary'),<br>font: {<br>size: '20fp',<br>weight: FontWeight.Normal<br>},<br>overflow: TextOverflow.Clip<br>}<br>当style的值为undefined时，使用默认值。 |
 
 ## 事件
 
@@ -1624,3 +1644,137 @@ struct UIPickerComponentDisplayedCountExample {
 ```
 
 ![containerPicker](./figures/ContainerPickerDemo10.jpg)
+
+### 示例11（设置选中项文本样式）
+
+该示例通过[selectedTextStyle](#selectedtextstyle)设置UIPickerComponent容器选中项的文本样式，通过[Text](./ts-basic-components-text.md)组件的属性设置非选中项的文本样式。具体包括：单独设置选中项样式、单独设置全部项样式、同时设置两种样式。
+
+从API版本26.1.0开始，新增[selectedTextStyle](#selectedtextstyle)属性。
+
+```ts
+// xxx.ets
+@Entry
+@Component
+struct UIPickerComponentTextStyleExample {
+  private dataArray: string[] = [];
+  @State selectedIndex: number = 0;
+  // 控制文本样式设置模式：0为默认，1为仅设置选中项样式，2为仅设置全部项样式，3为同时设置选中项和全部项样式。
+  @State mode: number = 0;
+
+  aboutToAppear(): void {
+    for (let i = 1; i <= 12; i++) {
+      this.dataArray.push('第' + i + '项')
+    }
+  }
+
+  build() {
+    Column() {
+      if (this.mode === 1) {
+        UIPickerComponent({
+          selectedIndex: this.selectedIndex
+        }) {
+          ForEach(this.dataArray, (item: string) => {
+            Text(item)
+          })
+        }
+        .onChange((selectedIndex: number) => {
+          this.selectedIndex = selectedIndex
+        })
+        .width('70%')
+        .selectedTextStyle({
+          color: '#ff1d95f1',
+          font: {
+            size: '24fp',
+            weight: FontWeight.Bold
+          },
+          overflow: TextOverflow.Clip
+        })
+      } else if (this.mode === 2) {
+        UIPickerComponent({
+          selectedIndex: this.selectedIndex
+        }) {
+          ForEach(this.dataArray, (item: string) => {
+            Text(item)
+              .fontColor(Color.Orange)
+              .font({size: '20fp', weight: FontWeight.Medium})
+          })
+        }
+        .onChange((selectedIndex: number) => {
+          this.selectedIndex = selectedIndex
+        })
+        .width('70%')
+      } else if (this.mode === 3) {
+        UIPickerComponent({
+          selectedIndex: this.selectedIndex
+        }) {
+          ForEach(this.dataArray, (item: string) => {
+            Text(item)
+              .fontColor(Color.Orange)
+              .font({size: '20fp', weight: FontWeight.Medium})
+          })
+        }
+        .onChange((selectedIndex: number) => {
+          this.selectedIndex = selectedIndex
+        })
+        .width('70%')
+        .selectedTextStyle({
+          color: '#ff1d95f1',
+          font: {
+            size: '24fp',
+            weight: FontWeight.Bold
+          },
+          overflow: TextOverflow.Clip
+        })
+      } else {
+        UIPickerComponent({
+          selectedIndex: this.selectedIndex
+        }) {
+          ForEach(this.dataArray, (item: string) => {
+            Text(item)
+          })
+        }
+        .onChange((selectedIndex: number) => {
+          this.selectedIndex = selectedIndex
+        })
+        .width('70%')
+      }
+
+      Row() {
+        Button('仅设置选中项样式')
+          .width(160)
+          .onClick(() => {
+            this.mode = 1;
+          })
+          .margin(5)
+        Button('仅设置全部项样式')
+          .width(160)
+          .onClick(() => {
+            this.mode = 2;
+          })
+          .margin(5)
+      }
+      .padding(10)
+
+      Row() {
+        Button('同时设置')
+          .width(120)
+          .onClick(() => {
+            this.mode = 3;
+          })
+          .margin(5)
+        Button('恢复默认')
+          .width(120)
+          .onClick(() => {
+            this.mode = 0;
+          })
+          .margin(5)
+      }
+      .padding(10)
+    }
+    .width('100%')
+    .padding(16)
+  }
+}
+```
+
+![textStyle](./figures/ui-picker-component-text-style.jpg)

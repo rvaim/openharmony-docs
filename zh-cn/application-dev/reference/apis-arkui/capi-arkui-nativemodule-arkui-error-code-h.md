@@ -10,7 +10,7 @@
 
 定义ArkUI Native API的错误码枚举值，用于表示接口调用结果或失败原因。
 
-**引用文件：** <arkui/error_code.h>
+**引用文件：** \<arkui/error_code.h\>
 
 **库：** libace_ndk.z.so
 
@@ -50,6 +50,7 @@ enum ArkUI_ErrorCode
 | ARKUI_ERROR_CODE_INTERNAL_ERROR = 100001 | 出现内部错误，例如运行环境异常导致接口调用失败，或接口内部执行失败。<br>**起始版本：** 15 |
 | ARKUI_ERROR_CODE_PARAM_ERROR = 100023 |  参数错误。错误码的详细介绍请参见[100023 参数错误](errorcode-node.md#100023-参数错误)。<br>**起始版本：** 21 |
 | ARKUI_ERROR_CODE_XCOMPONENT_STATE_INVALID = 103501 |  当前XComponent状态异常，方法调用失败。错误码的详细介绍请参见[XComponent组件错误码](errorcode-xcomponent.md)。<br>**起始版本：** 18 |
+| ARKUI_ERROR_CODE_XCOMPONENT_NOT_SUPPORTED = 103502 |  当前XComponent不支持所请求的操作。错误码的详细介绍请参见[XComponent组件错误码](errorcode-xcomponent.md)。<br>**起始版本：** 26.1.0 |
 | ARKUI_ERROR_CODE_ATTRIBUTE_OR_EVENT_NOT_SUPPORTED = 106102 | 组件不支持特定的属性或者事件。错误码的详细介绍请参见[交互事件错误码](errorcode-event.md)。<br>**起始版本：** 12 |
 | ARKUI_ERROR_CODE_ARKTS_NODE_NOT_SUPPORTED = 106103 | 不支持对ArkTS创建的节点执行对应的操作。错误码的详细介绍请参见[106103 对应的操作不支持ArkTS创建的节点](errorcode-node.md#106103-对应的操作不支持arkts创建的节点)。<br>**起始版本：** 12 |
 | ARKUI_ERROR_CODE_ADAPTER_NOT_BOUND = 106104 | 懒加载适配器未绑定到组件上。错误码的详细介绍请参见[106104 NodeAdapter未绑定](errorcode-nodeadapter.md#106104-nodeadapter未绑定)。<br>**起始版本：** 12 |
@@ -93,7 +94,7 @@ enum ArkUI_ErrorCode
 | ARKUI_ERROR_CODE_COLLECTION_ITEM_NOT_FOUND = 106415 | 集合项未找到。<br>**起始版本：** 26.1.0 |
 | ARKUI_ERROR_CODE_COLLECTION_ITEM_ALREADY_TAKEN = 106416 | 集合项已被取出使用。<br>**起始版本：** 26.1.0 |
 | ARKUI_ERROR_CODE_FOCUS_NON_FOCUSABLE = 150001 |  当前节点无法获得焦点。错误码的详细介绍请参见[150001 节点无法获得焦点](errorcode-focus.md#150001-节点无法获得焦点)。<br>**起始版本：** 15 |
-| ARKUI_ERROR_CODE_FOCUS_NON_FOCUSABLE_ANCESTOR = 150002 |  当前节点对应的祖先节点中存在无法获焦节点。错误码的详细介绍请参见[150002 祖先节点无法获得焦点](errorcode-focus.md#150002-祖先节点无法获得焦点)。<br>**起始版本：** 15 |
+| ARKUI_ERROR_CODE_FOCUS_NON_FOCUSABLE_ANCESTOR = 150002 |  当前节点对应的祖先节点中存在无法获得焦点的节点。错误码的详细介绍请参见[150002 祖先节点无法获得焦点](errorcode-focus.md#150002-祖先节点无法获得焦点)。<br>**起始版本：** 15 |
 | ARKUI_ERROR_CODE_FOCUS_NON_EXISTENT = 150003 |  当前节点不存在。错误码的详细介绍请参见[150003 节点不存在](errorcode-focus.md#150003-节点不存在)。<br>**起始版本：** 15 |
 | ARKUI_ERROR_CODE_COMPONENT_SNAPSHOT_TIMEOUT = 160002 |  截图超时。错误码的详细介绍请参见[截图错误码](errorcode-snapshot.md)。<br>**起始版本：** 15 |
 | ARKUI_ERROR_CODE_COMPONENT_SNAPSHOT_MODE_NOT_SUPPORTED = 160003 | 截图选项中设置的色彩空间或动态范围模式不受支持。错误码的详细介绍请参见[截图错误码](errorcode-snapshot.md)。<br>**起始版本：** 23 |

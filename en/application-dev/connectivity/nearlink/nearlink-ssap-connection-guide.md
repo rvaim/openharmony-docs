@@ -1,3 +1,11 @@
+---
+kits: ["Connectivity Kit"]
+description: "Describes how an SSAP server adds services and responds to read and write requests, and how an SSAP client connects, reads and writes properties, and subscribes to notifications."
+keywords: ["SSAP", "SparkLink Service Access Protocol", "SSAP server", "SSAP client", "addService", "getServices", "readProperty", "notifyPropertyChanged", "property change notifications"]
+doctype: guide
+status: active
+---
+
 # Managing SSAP Connections and Services
 <!--Kit: Connectivity Kit-->
 <!--Subsystem: Communication-->
@@ -5,7 +13,7 @@
 <!--Designer: @lilong32; @CCCZKing-->
 <!--Tester: @zhangjiaji111-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=334711649411ef71eccb3a29729079fa474e252c translatedAt=2026-09-29T11:01:28.613Z pushedAt=2026-09-30T09:52:16.502Z -->
+<!-- md-trans-meta sourceCommit=35bab8b49988ba9994c314e97602f717c02d6283 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 Service management and interaction between NearLink devices are implemented based on the SparkLink Service Access Protocol (SSAP). This protocol defines the structure, discovery, and access process of services, as well as the signaling used in the process, enabling NearLink devices to interconnect at the service layer. An application can participate as a server or a client:
 
@@ -239,7 +247,7 @@ The following table lists the APIs for SSAP client connection. For the complete 
     }
     ```
 
-4. Subscribe to connection state change events.
+4. Subscribe to connection state change events. When you no longer need the events, call [offConnectionStateChange()](../../reference/apis-connectivity-kit/js-apis-nearlink-ssap.md#offconnectionstatechange) to unsubscribe.
 
     <!-- @[ssap_client_on_conn_state](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ConnectivityKit/NearLink/entry/src/main/ets/nearlink/pages/SsapClientPage.ets) -->
     
@@ -255,7 +263,7 @@ The following table lists the APIs for SSAP client connection. For the complete 
     }
     ```
 
-5. Subscribe to property change events. When you no longer need to subscribe to events, call [offConnectionStateChange()](../../reference/apis-connectivity-kit/js-apis-nearlink-ssap.md#offconnectionstatechange) and [offPropertyChange()](../../reference/apis-connectivity-kit/js-apis-nearlink-ssap.md#offpropertychange) to unsubscribe.
+5. Subscribe to property change events. When you no longer need the events, call [offPropertyChange()](../../reference/apis-connectivity-kit/js-apis-nearlink-ssap.md#offpropertychange) to unsubscribe.
 
     <!-- @[ssap_client_on_property_change](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ConnectivityKit/NearLink/entry/src/main/ets/nearlink/pages/SsapClientPage.ets) -->
     

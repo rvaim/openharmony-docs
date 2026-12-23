@@ -59,6 +59,7 @@ enum EffectErrorCode
 | EFFECT_SUCCESS = 0 | 操作成功完成。 |
 | EFFECT_BAD_PARAMETER = 401 | 参数错误，请检查参数类型和范围。 |
 | EFFECT_UNSUPPORTED_OPERATION = 7600201 | 当前操作不被支持，请检查API使用方式。 |
+| EFFECT_NO_GPU_ENVIRONMENT = 7600501 | 无可用的GPU环境。可能原因包括GPU设备未初始化或不支持该操作。请确认设备是否支持GPU渲染，或是否已执行过释放。<br>**起始版本：** 26.1.0 |
 | EFFECT_UNKNOWN_ERROR = 7600901 | 发生了未被明确识别的错误，可能原因包括系统资源异常、API调用方式不当等。建议先检查API调用参数和系统资源状态。 |
 
 ### EffectTileMode

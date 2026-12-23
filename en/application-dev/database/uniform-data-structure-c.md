@@ -3,14 +3,14 @@
 <!--Kit: ArkData-->
 <!--Subsystem: DistributedDataManager-->
 <!--Owner: @jcwen-->
-<!--Designer: @junathuawei1; @zph000-->
+<!--Designer: @xuexuexuehc-->
 <!--Tester: @lj_liujing; @yippo; @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=bed4448494720f3be3d1109ceb94048202c4d1d7 translatedAt=2026-08-20T06:23:30.694Z pushedAt=2026-08-20T12:09:31.554Z -->
+<!-- md-trans-meta sourceCommit=e39557bb02fa9843290dc8c5b66ebc00a627d259 translatedAt=2026-12-11T06:24:03.526Z nl=2 -->
 
 ## When to Use
 
-Uniform data structs are provided for some common UTD data types defined in [utd.h](../reference/apis-arkdata/capi-utd-h.md). For example, the system-defined home screen icon type (whose standardized data type identifier is `OH_UdsAppItem`) clearly defines the related description information.
+Uniform data structs are provided for some common UTD data types defined in [utd.h](../reference/apis-arkdata/capi-utd-h.md). For example, the system-defined home screen icon type (whose standardized data type identifier is `openharmony.app-item`) clearly defines the related description information.
 
 In some scenarios, applications can directly use the standardized UTD data structs that we define, such as for cross-application drag-and-drop. The source application writes drag data to the [drag event](../ui/ndk-drag-event.md) by using the standardized data structs. The destination application reads the drag data from the drag event and parses it by using the same standardized data structs. This enables data exchange between applications to follow a common standard, significantly reducing the development effort required for cross-application data exchange.
 
@@ -76,7 +76,7 @@ libudmf.so, libhilog_ndk.z.so
 <!-- @[use_plaintext_datastructure](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/Udmf/UniformDataStructure_C/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
-// 1. Create a pointer to an PlainText object.
+// 1. Create a pointer to a PlainText object.
 OH_UdmfRecord *plainTextRecord = OH_UdmfRecord_Create();
 if (plainTextRecord == nullptr) {
     return Udmf_ErrCode::UDMF_ERR;

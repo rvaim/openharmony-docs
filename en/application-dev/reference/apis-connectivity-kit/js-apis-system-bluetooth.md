@@ -6,7 +6,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=0696df2d657eb478e7d8df47ead106f4348f33ac translatedAt=2026-09-15T03:04:11.278Z pushedAt=2026-09-16T10:31:17.312Z -->
+<!-- md-trans-meta sourceCommit=a99b33c8ad0648a3849b2a4b8092cfac712c2100 translatedAt=2026-12-15T02:29:48.930Z pushedAt=2026-12-18T02:35:08.590Z nl=1 -->
 
 > **NOTE**
 >
@@ -126,7 +126,7 @@ Subscribes to the newly detected BLE device. If this API is called multiple time
       console.info('call bluetooth.subscribeBLEFound success, data: ${data}.');
     },
     fail(data, code) {
-      console.info('call bluetooth.startBLEScan failed, code:' + code + ', data:' + data);
+      console.info('call bluetooth.subscribeBLEFound failed, code:' + code + ', data:' + data);
     }
   });
   ```

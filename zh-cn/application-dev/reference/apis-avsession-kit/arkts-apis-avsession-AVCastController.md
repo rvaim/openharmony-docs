@@ -158,9 +158,9 @@ getRecommendedResolutionLevel(decoderType: DecoderType): Promise\<ResolutionLeve
 **示例：**
 
 ```ts
-let decoderType = avSession.DecoderType.OH_AVCODEC_MIMETYPE_VIDEO_AVC;
+let decoderType: avSession.DecoderType = avSession.DecoderType.OH_AVCODEC_MIMETYPE_VIDEO_AVC;
 avCastController.getRecommendedResolutionLevel(decoderType).then((resolutionLevel: avSession.ResolutionLevel) => {
-  console.info('Succeeded in getting recommended resolution level.');
+  console.info(`Succeeded in getting recommended resolution level, resolutionLevel: ${resolutionLevel}`);
 }).catch((err: BusinessError) => {
   console.error(`Failed to get recommended resolution level, code: ${err.code}, message: ${err.message}`);
 });
@@ -606,6 +606,75 @@ avCastController.start(playItem).then(() => {
 });
 ```
 
+## update
+
+update(item: AVQueueItem): Promise\<void>
+
+更新当前播放项的媒体信息。用于更新投播接收端播放器或媒体中心的标题、媒体图片等媒体信息。使用Promise异步回调。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.AVSession.AVCast
+
+> **说明：**
+>
+> 调用本接口时，[AVMediaDescription](arkts-apis-avsession-i.md#avmediadescription10)中各字段的更新生效情况如下：
+>
+> - **可更新字段**：title（标题）、mediaImage（媒体图片）、albumCoverUri（专辑封面URI）、albumTitle（专辑标题）、artist（艺术家）、lyricContent（歌词内容）、lyricUri（歌词URI）、launchClientData（自定义数据）。
+> 
+> - **不可更新字段**：mediaUri（媒体URI）、fdSrc（本地文件句柄）、dataSrc（数据源描述）、pcmSrc（PCM数据源）、startPosition（起始播放位置）、description（播放列表媒体描述的文本）、extras（播放列表媒体额外字段）、mediaType（播放列表媒体类型）、mediaSize（播放列表媒体的大小）、drmScheme（播放列表媒体支持的DRM方案，由uuid表示）、duration（播放列表媒体播放时长）、creditsPosition（播放列表媒体的片尾播放位置）、appName（播放列表提供的应用的名字）、displayTags（媒体资源的金标类型，取值参考[DisplayTag](arkts-apis-avsession-e.md#displaytag11)）、subtitle（播放列表媒体子标题）。如需刷新上述字段，请使用[prepare](#prepare10)和[start](#start10)接口。
+> 
+> - assetId（播放列表媒体ID）是媒体信息的唯一标识，由应用自定义。调用本接口时传入的assetId应与调用[prepare](#prepare10)和[start](#start10)接口时传入的assetId保持一致。
+>
+> 完整字段说明请参见[AVMediaDescription](arkts-apis-avsession-i.md#avmediadescription10)。
+
+**参数：**
+
+| 参数名 | 类型                                  | 必填 | 说明                           |
+| ------- | ------------------------------------- | ---- | ------------------------------ |
+| item | [AVQueueItem](arkts-apis-avsession-i.md#avqueueitem10) | 是   | 媒体项信息。 |
+
+**返回值：**
+
+| 类型           | 说明                          |
+| -------------- | ----------------------------- |
+| Promise\<void> | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[媒体会话管理错误码](errorcode-avsession.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------------------------------------- |
+| 6600101  | Session service exception. |
+| 6600109  | The remote connection is not established. |
+
+**示例：**
+
+```ts
+// 设置需要更新的媒体项信息。
+let updateItem: avSession.AVQueueItem = {
+  itemId: 0,
+  description: {
+    assetId: '12345',
+    title: 'ExampleTitle',
+    artist: 'mysong',
+    mediaType: 'AUDIO',
+    albumTitle: 'song1_title',
+    albumCoverUri: "http://resource1_album_address",
+    lyricUri: "http://resource1_lyric_address",
+  }
+};
+// 更新当前播放项的媒体信息。
+avCastController.update(updateItem).then(() => {
+  console.info('Succeeded in updating.');
+}).catch((err: BusinessError) => {
+  console.error(`Failed to update: ${err.message}`);
+});
+```
+
 ## getCurrentItem<sup>10+</sup>
 
 getCurrentItem(callback: AsyncCallback\<AVQueueItem>): void
@@ -964,7 +1033,7 @@ on(type: 'mediaItemChange', callback: Callback\<AVQueueItem>): void
 
 ```ts
 avCastController.on('mediaItemChange', (item: avSession.AVQueueItem) => {
-  console.info(`on mediaItemChange state : ${item.itemId}`);
+  console.info(`on mediaItemChange, itemId : ${item.itemId}`);
 });
 ```
 
@@ -1163,7 +1232,7 @@ on(type: 'requestPlay', callback: Callback\<AVQueueItem>): void
 
 ```ts
 avCastController.on('requestPlay', (item: avSession.AVQueueItem) => {
-  console.info(`on requestPlay state : ${item.itemId}`);
+  console.info(`on requestPlay, itemId : ${item.itemId}`);
 });
 ```
 
@@ -1497,8 +1566,8 @@ on(type: 'error', callback: ErrorCallback): void
 import { BusinessError } from '@kit.BasicServicesKit';
 
 avCastController.on('error', (error: BusinessError) => {
-  console.error(`error happened, error code: ${error.code}, error message : ${error.message}.`)
-})
+  console.error(`error happened, error code: ${error.code}, error message : ${error.message}.`);
+});
 ```
 
 ## off('error')<sup>10+</sup>
@@ -1655,8 +1724,8 @@ on(type: 'castControlGenericError', callback: ErrorCallback): void
 import { BusinessError } from '@kit.BasicServicesKit';
 
 avCastController.on('castControlGenericError', (error: BusinessError) => {
-  console.error(`castControlGenericError happened, error code: ${error.code}, error message : ${error.message}.`)
-})
+  console.error(`castControlGenericError happened, error code: ${error.code}, error message : ${error.message}.`);
+});
 ```
 
 ## off('castControlGenericError')<sup>13+</sup>
@@ -1740,8 +1809,8 @@ on(type: 'castControlIoError', callback: ErrorCallback): void
 import { BusinessError } from '@kit.BasicServicesKit';
 
 avCastController.on('castControlIoError', (error: BusinessError) => {
-  console.error(`castControlIoError happened, error code: ${error.code}, error message : ${error.message}.`)
-})
+  console.error(`castControlIoError happened, error code: ${error.code}, error message : ${error.message}.`);
+});
 ```
 
 ## off('castControlIoError')<sup>13+</sup>
@@ -1813,8 +1882,8 @@ on(type: 'castControlParsingError', callback: ErrorCallback): void
 import { BusinessError } from '@kit.BasicServicesKit';
 
 avCastController.on('castControlParsingError', (error: BusinessError) => {
-  console.error(`castControlParsingError happened, error code: ${error.code}, error message : ${error.message}.`)
-})
+  console.error(`castControlParsingError happened, error code: ${error.code}, error message : ${error.message}.`);
+});
 ```
 
 ## off('castControlParsingError')<sup>13+</sup>
@@ -1887,8 +1956,8 @@ on(type: 'castControlDecodingError', callback: ErrorCallback): void
 import { BusinessError } from '@kit.BasicServicesKit';
 
 avCastController.on('castControlDecodingError', (error: BusinessError) => {
-  console.error(`castControlDecodingError happened, error code: ${error.code}, error message : ${error.message}.`)
-})
+  console.error(`castControlDecodingError happened, error code: ${error.code}, error message : ${error.message}.`);
+});
 ```
 
 ## off('castControlDecodingError')<sup>13+</sup>
@@ -1958,8 +2027,8 @@ on(type: 'castControlAudioRendererError', callback: ErrorCallback): void
 import { BusinessError } from '@kit.BasicServicesKit';
 
 avCastController.on('castControlAudioRendererError', (error: BusinessError) => {
-  console.error(`castControlAudioRendererError happened, error code: ${error.code}, error message : ${error.message}.`)
-})
+  console.error(`castControlAudioRendererError happened, error code: ${error.code}, error message : ${error.message}.`);
+});
 ```
 
 ## off('castControlAudioRendererError')<sup>13+</sup>
@@ -2036,8 +2105,8 @@ on(type: 'castControlDrmError', callback: ErrorCallback): void
 import { BusinessError } from '@kit.BasicServicesKit';
 
 avCastController.on('castControlDrmError', (error: BusinessError) => {
-  console.error(`castControlDrmError happened, error code: ${error.code}, error message : ${error.message}.`)
-})
+  console.error(`castControlDrmError happened, error code: ${error.code}, error message : ${error.message}.`);
+});
 ```
 
 ## off('castControlDrmError')<sup>13+</sup>

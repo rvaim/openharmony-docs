@@ -1,3 +1,10 @@
+---
+kits: ["Ability Kit / 程序框架服务"]
+description: "介绍UIAbility备份恢复功能的运行机制与开发步骤，帮助应用在非正常退出后下次启动时恢复页面栈和业务数据，保证用户体验连贯性。"
+keywords: [UIAbility, 备份恢复, setRestoreEnabled, onSaveState, 页面栈恢复, 数据恢复, 状态恢复]
+doctype: guide
+status: active
+---
 # UIAbility备份恢复
 
 <!--Kit: Ability Kit-->
@@ -14,6 +21,8 @@
 > **说明：**
 >
 > 应用正常关闭时，不会触发[UIAbility](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md)备份流程。应用正常启动（例如通过startAbility接口启动或点击图标启动）时，不触发[UIAbility](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md)恢复流程。
+
+Navigation/router等多页面应用的页面栈恢复配置与深栈补推，详见[UIAbility备份恢复适配指导](app-restore-adaptation.md)。
 
 ## 运行机制
 - [UIAbility](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md)数据备份：当应用后台运行时，如果因系统资源管控、进程被kill、异常崩溃等非正常原因退出时，系统自动调用[onSaveState()](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#onsavestate)进行备份。
@@ -33,13 +42,13 @@
 
 ## 接口说明
 
-[UIAbility](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md)备份恢复接口由[UIAbilityContext (UIAbility上下文)](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md)模块提供，开发者可以通过在[UIAbility](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md)中通过this.context直接调用，详见[开发步骤](#开发步骤)。
+[UIAbility](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md)备份恢复接口由[UIAbilityContext (UIAbility上下文)](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md)模块提供，开发者可在[UIAbility](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md)中通过this.context直接调用该接口，详见[开发步骤](#开发步骤)。
 
 | 接口名称                                                       | 说明                                                 |
 | ------------------------------------------------------------ | ---------------------------------------------------- |
 | setRestoreEnabled(enabled: boolean): void | 设置[UIAbility](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md)是否启用备份恢复。|
 
-[setRestoreEnabled()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#setrestoreenabled14)接口需要在应用初始化阶段调用（[onForeground()](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#onforeground)前），比如[UIAbility](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md)的[onCreate()](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#oncreate)调用。
+[setRestoreEnabled()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#setrestoreenabled14)接口需要在应用初始化阶段调用（[onForeground()](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#onforeground)前）。例如，在[UIAbility](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md)的[onCreate()](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#oncreate)中调用。
 
 
 ## 开发步骤

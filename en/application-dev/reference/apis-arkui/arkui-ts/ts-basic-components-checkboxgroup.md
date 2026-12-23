@@ -7,7 +7,7 @@
 <!--Adviser: @Brilliantry_Rui-->
 <!-- md-trans-meta sourceCommit=ecf5d58a25055daa53a34747272770e0f3c1f57a translatedAt=2026-09-03T03:47:09.138Z pushedAt=2026-09-07T03:48:27.366Z -->
 
-The **CheckboxGroup** component is used control the select-all or deselect-all state of check boxes. It is suitable for scenarios where the selection states of multiple **Checkbox** components need to be managed in batches, such as batch selection of list items and select-all in forms, simplifying user operations and improving the interaction experience.
+The **CheckboxGroup** component is used to control the select-all or deselect-all state of check boxes. It is suitable for scenarios where the selection states of multiple **Checkbox** components need to be managed in batches, such as batch selection of list items and select-all in forms, simplifying user operations and improving the interaction experience.
 
 >  **NOTE**
 >
@@ -647,7 +647,7 @@ struct Index {
 }
 ```
 
-![checkboxGroup](figures/checkboxGroup3.gif)
+
 
 ### Example 4: Implementing the Select-All Functionality
 

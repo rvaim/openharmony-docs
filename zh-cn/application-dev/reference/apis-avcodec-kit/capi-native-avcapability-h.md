@@ -45,8 +45,8 @@
 | [OH_AVCapability *OH_AVCodec_GetCapabilityByCategory(const char *mime, bool isEncoder, OH_AVCodecCategory category)](#oh_avcodec_getcapabilitybycategory) | 获取指定类别中的编解码器能力。通过指定类别，匹配的编解码器仅限于硬件编解码器或软件编解码器。 |
 | [OH_AVCapability **OH_AVCodec_GetCapabilityList(OH_AVCodecType codecType, uint32_t *count)](#oh_avcodec_getcapabilitylist) | 获取指定编解码器类型的能力列表。此功能会根据提供的编解码器类型检索出系统支持的所有匹配的编解码器能力。 |
 | [bool OH_AVCapability_IsHardware(OH_AVCapability *capability)](#oh_avcapability_ishardware) | 检查能力实例是否描述了硬件编解码器。 |
-| [bool OH_AVCapability_IsSecure(OH_AVCapability *capability)](#oh_avcapability_issecure) | 检查能力实例是否描述了一个DRM解码器。 |
-| [const char *OH_AVCapability_GetName(OH_AVCapability *capability)](#oh_avcapability_getname) | 获取对应的编解码器名称。 |
+| [bool OH_AVCapability_IsSecure(OH_AVCapability *capability)](#oh_avcapability_issecure) | 检查能力实例是否描述了一个DRM（Digital Rights Management）解码器。 |
+| [const char *OH_AVCapability_GetName(OH_AVCapability *capability)](#oh_avcapability_getname) | 获取编解码器名称。 |
 | [const char *OH_AVCapability_GetMimeType(OH_AVCapability *capability)](#oh_avcapability_getmimetype) | 获取编解码器的MIME类型。 |
 | [bool OH_AVCapability_CheckMimeType(OH_AVCapability *capability, const char *mimeType)](#oh_avcapability_checkmimetype) | 检查编解码器的MIME类型是否与指定的MIME类型匹配。 |
 | [int32_t OH_AVCapability_GetMaxSupportedInstances(OH_AVCapability *capability)](#oh_avcapability_getmaxsupportedinstances) | 获取编解码器支持的最大实例数。 |
@@ -138,6 +138,9 @@ enum OH_AVCapabilityFeature
 | VIDEO_DECODER_OUTPUT_IN_DECODING_ORDER = 8 | 解码器支持按解码顺序输出帧特性，只用于视频解码场景。<br>**起始版本：** 26.0.0 |
 | VIDEO_ENCODER_PREPROC_DOWNSAMPLING = 9 | 编码器支持视频编码前处理降采样特性，该能力仅适用于视频编码器。<br>仅当编码器通过[OH_VideoEncoder_CreatePrimaryWithPreproc](capi-native-avcodec-videoencoder-h.md#oh_videoencoder_createprimarywithpreproc)或[OH_VideoEncoder_CreateSecondaryFromPrimary](capi-native-avcodec-videoencoder-h.md#oh_videoencoder_createsecondaryfromprimary)接口创建时，方可启用该能力。<br>**起始版本：** 26.0.0 |
 | VIDEO_ENCODER_PREPROC_CROP = 10 | 编码器支持视频编码前处理裁剪特性，该特性仅适用于视频编码器。<br>仅当编码器通过[OH_VideoEncoder_CreatePrimaryWithPreproc](capi-native-avcodec-videoencoder-h.md#oh_videoencoder_createprimarywithpreproc)或[OH_VideoEncoder_CreateSecondaryFromPrimary](capi-native-avcodec-videoencoder-h.md#oh_videoencoder_createsecondaryfromprimary)接口创建时，方可启用该能力。<br>**起始版本：** 26.0.0 |
+| VIDEO_ENCODER_OPEN_GOP = 11 | 编解码器支持Open GOP（Open Group of Pictures，开放图像组）编码的特性。仅用于视频编码器。<br>**起始版本：** 26.1.0 |
+| VIDEO_DECODER_ONLY_I_FRAME = 12 | 解码器支持只解码I帧，仅用于视频解码器。<br>**起始版本：** 26.1.0 |
+| VIDEO_ENCODER_ROI = 13 | 用于查询视频编码器是否支持ROI编码的特性。<br>**起始版本：** 26.1.0 |
 
 
 ## 函数说明
@@ -260,7 +263,7 @@ bool OH_AVCapability_IsSecure(OH_AVCapability *capability)
 
 **描述**
 
-检查能力实例是否描述了一个DRM解码器。
+检查能力实例是否描述了一个DRM（Digital Rights Management）解码器。
 
 **起始版本：** 24
 
@@ -284,7 +287,7 @@ const char *OH_AVCapability_GetName(OH_AVCapability *capability)
 
 **描述**
 
-获取对应的编解码器名称。
+获取编解码器名称。
 
 **系统能力：** SystemCapability.Multimedia.Media.CodecBase
 

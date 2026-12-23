@@ -2,10 +2,10 @@
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @baosiyuan-->
-<!--Designer: @shiyu-hu-->
+<!--Designer: @aulight02-->
 <!--Tester: @abec123-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=892ccc1267568dece54921013fb48099ac0ac493 translatedAt=2026-09-03T04:11:23.185Z pushedAt=2026-09-09T09:11:32.595Z -->
+<!-- md-trans-meta sourceCommit=d7f8fee9f1aac0af1ed906d24edc82c9f6278f26 translatedAt=2026-12-07T11:54:36.661Z pushedAt=2026-12-08T06:27:34.944Z nl=1 -->
 
 The **MediaCachedImage** component, with APIs that inherit from [Image](ts-basic-components-image.md) and the added capability of loading texture resources (for system applications only), is typically used to display images in applications.
 
@@ -28,7 +28,7 @@ Obtains an image from the specified source for subsequent rendering and display.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                    | Mandatory| Description                                                    |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -52,10 +52,10 @@ Describes texture stitching.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name   | Type| Mandatory| Description                                     |
-| ------- | --- | --- | ------------------------------------------ |
-| sources | Array&lt;string&gt; | Yes| URI array, indicating the textures to be stitched.|
-| column  | number | Yes| Column size, indicating the number of textures to be stitched in each row.<br>The value must be a positive integer; otherwise, the image cannot be loaded.  |
+| Name    | Type | Read-Only | Optional | Description                                      |
+| ------- | --- | --- | --- | ------------------------------------------ |
+| sources | Array&lt;string&gt; | No | No | URI array, indicating the textures to be stitched. |
+| column  | number | No | No | Column size, indicating the number of textures to be stitched in each row.<br>The value must be a positive integer; otherwise, the image cannot be loaded. |
 
 ## Example
 

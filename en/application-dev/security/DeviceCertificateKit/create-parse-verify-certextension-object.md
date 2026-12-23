@@ -6,21 +6,22 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-11T07:59:52.987Z pushedAt=2026-12-11T09:05:22.388Z nl=1 -->
 
-This topic walks you through on how to create a certificate extension (**CertExtension**) object, obtain the certificate extension information based on an object identifier (OID), and check whether the certificate is a CA certificate.
+This example demonstrates how to create, parse, and verify a certificate extension object by obtaining a specified Object Identifier (OID) field from a certificate and determining whether it is a CA (Certificate Authority) certificate.
 
 ## How to Develop
 
-1. Import the [cert](../../reference/apis-device-certificate-kit/js-apis-cert.md) module.
+1. Import the [certificate module](../../reference/apis-device-certificate-kit/js-apis-cert.md).
    ```ts
    import { cert } from '@kit.DeviceCertificateKit';
    ```
 
-2. Parse the certificate extension data and use [cert.createCertExtension](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatecertextension10) to create a **CertExtension** instance.
+2. Parse the certificate extension data and use [cert.createCertExtension()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatecertextension10) to create a **CertExtension** instance.
 
-3. Use [CertExtension.getEntry](../../reference/apis-device-certificate-kit/js-apis-cert.md#getentry10) to obtain the certificate extension information for the specified OID. For example, obtain the OID list for certificate extension and obtain specific data based on an OID.
+3. Use [CertExtension.getEntry()](../../reference/apis-device-certificate-kit/js-apis-cert.md#getentry10) to obtain the certificate extension information for the specified OID. For example, obtain the OID list of certificate extension and obtain specific data based on an OID.
 
-4. Use [CertExtension.checkCA](../../reference/apis-device-certificate-kit/js-apis-cert.md#checkca10) to check whether the certificate is a CA certificate.
+4. Use [CertExtension.checkCA()](../../reference/apis-device-certificate-kit/js-apis-cert.md#checkca10) to check whether the certificate is a CA certificate.
 
 <!-- @[create_parse_validate_certificate_extension_info_objects](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DeviceCertificateKit/CertificateAlgorithmLibrary/entry/src/main/ets/pages/CreateParseVerifyCertextensionObject.ets) -->
 
@@ -44,7 +45,7 @@ let extData = new Uint8Array([
 ]);
 
 // Certificate extension example.
-function certExtensionSample(): void {
+async function certExtensionSample() {
   let textEncoder = new util.TextEncoder();
   let encodingBlob: cert.EncodingBlob = {
     data: extData,
@@ -52,31 +53,25 @@ function certExtensionSample(): void {
     encodingFormat: cert.EncodingFormat.FORMAT_DER
   };
 
-  // Create a CertExtension object.
-  cert.createCertExtension(encodingBlob, (err, certExtension) => {
-    if (err != null) {
-      // The CertExtension object fails to be created.
-      console.error(`createCertExtension failed, errCode:${err.code}, errMsg:${err.message}`);
-      return;
-    }
+  try {
+    // Create a certificate extension instance.
+    let certExtension = await cert.createCertExtension(encodingBlob);
     // The CertExtension object is created.
     console.info('createCertExtension result: success.');
-
-    try {
-      // Obtain the certificate extension information based on an OID.
-      let oidData = '2.5.29.14';
-      let oid: cert.DataBlob = {
-        data: textEncoder.encodeInto(oidData),
-      }
-      let entry = certExtension.getEntry(cert.ExtensionEntryType.EXTENSION_ENTRY_TYPE_ENTRY, oid);
-
-      // Check whether the certificate is a CA certificate.
-      let pathLen = certExtension.checkCA();
-      console.info('checkCA result: success.');
-    } catch (err) {
-      let e: BusinessError = err as BusinessError;
-      console.error(`operation failed, errCode:${e.code}, errMsg:${e.message}`);
+    // Obtain the certificate extension information according to the OID.
+    let oidData = '2.5.29.14';
+    let oid: cert.DataBlob = {
+      data: textEncoder.encodeInto(oidData),
     }
-  });
+    let entry = certExtension.getEntry(cert.ExtensionEntryType.EXTENSION_ENTRY_TYPE_ENTRY, oid);
+
+    // Check whether the certificate is a CA certificate.
+    let pathLen = certExtension.checkCA();
+    console.info('checkCA result: success.');
+  } catch (err) {
+    let e: BusinessError = err as BusinessError;
+    console.error(`operation failed, errCode:${e.code}, errMsg:${e.message}`);
+    // ...
+  }
 }
 ```

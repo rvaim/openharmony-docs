@@ -1,10 +1,10 @@
 # 设备转动控制开发指南（仅对系统应用开放）
 <!--Kit: Mechanic Kit-->
 <!--Subsystem: Mechanic-->
-<!--Owner: @hobbycao-->
-<!--Designer: @saga2025-->
-<!--Tester: @zhaodengqi-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Owner: @qxqxqxqxqx-->
+<!--Designer: @peter__1024-->
+<!--Tester: @Aullar-->
+<!--Adviser: @hu-zhiqiang1-->
 
 从API version 20开始，支持使用机械体设备控制器，提供更丰富的拍摄体验，如控制设备转动（仅限系统应用）。
 
@@ -12,9 +12,9 @@
 
 ## 接口介绍
 
-机械体设备管理公开API接口使用指导请参见[MechanicManager API参考](../reference/apis-mechanic-kit/js-apis-mechanicManager.md)。
+机械体设备管理公开API接口使用指导请参见[@ohos.distributedHardware.mechanicManager (机械体控制模块)](../reference/apis-mechanic-kit/js-apis-mechanicManager.md)。
 
-机械体设备管理系统API接口使用指导请参见[MechanicManager API参考](../reference/apis-mechanic-kit/js-apis-mechanicManager-sys.md)。
+机械体设备管理系统API接口使用指导请参见[@ohos.distributedHardware.mechanicManager (机械体控制模块)(系统接口)](../reference/apis-mechanic-kit/js-apis-mechanicManager-sys.md)。
 
 | 接口名                                                               | 描述                       |
 | -------------------------------------------------------------------- | -------------------------- |
@@ -198,7 +198,7 @@
     devices.forEach(device => {
         savedMechanicIds.push(device.mechId);
     });
-    //在执行转动控制之前，需要先关闭跟踪拍摄功能。
+    // 在执行转动控制之前，需要先关闭跟踪拍摄功能。
     mechanicManager.setCameraTrackingEnabled(false);
 
     try {
@@ -352,10 +352,10 @@
 
 **功能验证步骤**
 
-1. **设备列表查询**：调用 `getAttachedMechDevices` 接口查询当前已连接的机械体设备列表，并验证机械体设备是否正确识别。
-2. **设备转动控制**：调用 `setCameraTrackingEnabled` 关闭跟踪功能，并通过 `getCameraTrackingEnabled` 验证状态；调用 `rotate` 或 `rotateBySpeed` 控制机械体设备转动。
+1. **设备列表查询**：调用 `getAttachedMechDevices()` 接口查询当前已连接的机械体设备列表，并验证机械体设备是否正确识别。
+2. **设备转动控制**：调用 `setCameraTrackingEnabled()` 关闭跟踪功能，并通过 `getCameraTrackingEnabled()` 验证状态；调用 `rotate()` 或 `rotateBySpeed()` 控制机械体设备转动。
 
 **验证结果说明**
 
-- 如果 `getAttachedMechDevices` 返回包含机械体设备信息的列表，表示设备识别正常。
-- 如果调用 `rotate` 或 `rotateBySpeed` 后设备按预期开始转动，表示设备转动正常。
+- 如果 `getAttachedMechDevices()` 返回包含机械体设备信息的列表，表示设备识别正常。
+- 如果调用 `rotate()` 或 `rotateBySpeed()` 后设备按预期开始转动，表示设备转动正常。

@@ -51,14 +51,14 @@ Incorrect ability type.
 
 1. 被调用方（服务端）的Ability类型与调用方（客户端）接口期望的类型不匹配。
 2. 当目标服务端为AppServiceExtensionAbility类型时，未在module.json5配置文件中配置ACL权限（ohos.permission.SUPPORT_APP_SERVICE_EXTENSION）。<!--Del-->
-3. 调用[connectAgentExtensionAbility](js-apis-app-agent-agentManager-sys.md#agentmanagerconnectagentextensionability)时，入参指定的abilityName或moduleName与agentId对应AgentCard的appInfo内配置的abilityName或moduleName不匹配。<!--DelEnd-->
+3. 调用[connectAgentExtensionAbility()](js-apis-app-agent-agentManager-sys.md#agentmanagerconnectagentextensionability)时，入参指定的abilityName或moduleName与agentId对应AgentCard的appInfo内配置的abilityName或moduleName不匹配。<!--DelEnd-->
 
 **处理步骤**
 
 1. 检查Want中的bundleName、moduleName和abilityName是否正确。
-2. 确认被调用方（服务端）的Ability类型与调用接口是否匹配。对于ServiceExtensionAbility，应使用<!--Del-->[startServiceExtensionAbility](js-apis-inner-application-uiAbilityContext-sys.md#startserviceextensionability)方法启动或用<!--DelEnd-->[connectServiceExtensionAbility()](js-apis-inner-application-uiAbilityContext.md#connectserviceextensionability)方法连接。同时需要确保[module.json5配置文件](../../quick-start/module-configuration-file.md)中`extensionAbilities`的`type`设置为与接口匹配的`service`。
+2. 确认被调用方（服务端）的Ability类型与调用接口是否匹配。对于ServiceExtensionAbility，应使用<!--Del-->[startServiceExtensionAbility()](js-apis-inner-application-uiAbilityContext-sys.md#startserviceextensionability)方法启动或用<!--DelEnd-->[connectServiceExtensionAbility()](js-apis-inner-application-uiAbilityContext.md#connectserviceextensionability)方法连接。同时需要确保[module.json5配置文件](../../quick-start/module-configuration-file.md)中`extensionAbilities`的`type`设置为与接口匹配的`service`。
 3. 若被调用方（服务端）为appService类型，需在服务端的module.json5配置文件中配置ACL权限（ohos.permission.SUPPORT_APP_SERVICE_EXTENSION）。<!--Del-->
-4. 调用[connectAgentExtensionAbility](js-apis-app-agent-agentManager-sys.md#agentmanagerconnectagentextensionability)时，确保入参指定的abilityName或moduleName与agentId对应AgentCard的appInfo内配置的abilityName或moduleName保持一致。<!--DelEnd-->
+4. 调用[connectAgentExtensionAbility()](js-apis-app-agent-agentManager-sys.md#agentmanagerconnectagentextensionability)时，确保入参指定的abilityName或moduleName与agentId对应AgentCard的appInfo内配置的abilityName或moduleName保持一致。<!--DelEnd-->
 
 ## 16000003 指定的ID不存在
 
@@ -94,7 +94,7 @@ Cannot start an invisible component.
 
 **处理步骤**
 
-1. [Stage模型](../../application-models/ability-terminology.md#stage模型)下，拉起应用时抛出16000004异常，表示无法启动不可见组件，需要检查被拉应用module.json5的Ability字段的[exported](../../quick-start/module-configuration-file.md#abilities标签)配置是否为true。该配置字段为true，表示可以被其他应用调用；该配置字段为false，表示不可以被其他应用调用。
+1. [Stage模型](../../application-models/ability-terminology.md#stage-modelstage模型)下，拉起应用时抛出16000004异常，表示无法启动不可见组件，需要检查被拉应用module.json5的Ability字段的[exported](../../quick-start/module-configuration-file.md#abilities标签)配置是否为true。该配置字段为true，表示可以被其他应用调用；该配置字段为false，表示不可以被其他应用调用。
 2. 若应用需要拉起exported为false的ability，请申请ohos.permission.START_INVISIBLE_ABILITY权限（该权限仅系统应用可申请）。
 
 ## 16000005 指定的进程权限校验失败
@@ -293,7 +293,7 @@ Redirection to a third-party application is not allowed in API version greater t
 
 **处理步骤**
 
-使用隐式启动方式或通过[openLink](js-apis-inner-application-uiAbilityContext.md#openlink12)跳转其他应用。
+使用隐式启动方式或通过[openLink()](js-apis-inner-application-uiAbilityContext.md#openlink12)跳转其他应用。
 
 ## 16000019 隐式启动未查找到匹配Ability
 
@@ -672,11 +672,11 @@ App clone is not supported.
 
 **可能原因**
 
-该应用没有在app.json5配置文件[multiAppMode](../../quick-start/app-configuration-file.md#multiappmode标签)标签中配置应用分身字段，导致该应用不支持分身模式，调用[getCurrentAppCloneIndex](./js-apis-inner-application-applicationContext.md#applicationcontextgetcurrentappcloneindex12)接口时返回该错误码。
+该应用没有在app.json5配置文件[multiAppMode](../../quick-start/app-configuration-file.md#multiappmode标签)标签中配置应用分身字段，导致该应用不支持分身模式，调用[getCurrentAppCloneIndex()](./js-apis-inner-application-applicationContext.md#applicationcontextgetcurrentappcloneindex12)接口时返回该错误码。
 
 **处理步骤**
 
-参考[应用多实例的配置方法](../../quick-start/multiInstance.md)，在app.json5配置文件中配置multiAppMode标签，开启应用分身功能后，再调用[getCurrentAppCloneIndex](./js-apis-inner-application-applicationContext.md#applicationcontextgetcurrentappcloneindex12)接口。
+参考[应用多实例的配置方法](../../quick-start/multiInstance.md)，在app.json5配置文件中配置multiAppMode标签，开启应用分身功能后，再调用[getCurrentAppCloneIndex()](./js-apis-inner-application-applicationContext.md#applicationcontextgetcurrentappcloneindex12)接口。
 
 ## 16000072 不支持应用多开
 
@@ -690,18 +690,18 @@ App clone or multi-instance is not supported.
 
 **可能原因**
 
-调用[startAbility](./js-apis-inner-application-uiAbilityContext.md#startability)、[startAbilityForResult](./js-apis-inner-application-uiAbilityContext.md#startabilityforresult)等启动Ability接口时，如果目标应用不支持应用多开，则返回该错误码。
+调用[startAbility()](./js-apis-inner-application-uiAbilityContext.md#startability)、[startAbilityForResult()](./js-apis-inner-application-uiAbilityContext.md#startabilityforresult)等启动Ability接口时，如果目标应用不支持应用多开，则返回该错误码。
 
 <!--Del-->
-调用[getRunningMultiAppInfo](./js-apis-app-ability-appManager-sys.md#appmanagergetrunningmultiappinfo12)查询不支持应用多开的应用多开信息，则返回该错误码。
+调用[getRunningMultiAppInfo()](./js-apis-app-ability-appManager-sys.md#appmanagergetrunningmultiappinfo12)查询不支持应用多开的应用多开信息，则返回该错误码。
 <!--DelEnd-->
 
 **处理步骤**
 
-调用[startAbility](./js-apis-inner-application-uiAbilityContext.md#startability)、[startAbilityForResult](./js-apis-inner-application-uiAbilityContext.md#startabilityforresult)等启动Ability接口时，确保目标应用支持应用多开，并在app.json5配置文件中配置[multiAppMode](../../quick-start/app-configuration-file.md#multiappmode标签)标签开启应用分身功能。
+调用[startAbility()](./js-apis-inner-application-uiAbilityContext.md#startability)、[startAbilityForResult()](./js-apis-inner-application-uiAbilityContext.md#startabilityforresult)等启动Ability接口时，确保目标应用支持应用多开，并在app.json5配置文件中配置[multiAppMode](../../quick-start/app-configuration-file.md#multiappmode标签)标签开启应用分身功能。
 
 <!--Del-->
-调用[getRunningMultiAppInfo](./js-apis-app-ability-appManager-sys.md#appmanagergetrunningmultiappinfo12)时确保查询的应用支持应用多开。
+调用[getRunningMultiAppInfo()](./js-apis-app-ability-appManager-sys.md#appmanagergetrunningmultiappinfo12)时确保查询的应用支持应用多开。
 <!--DelEnd-->
 
 ## 16000073 传入的appCloneIndex是一个无效值
@@ -730,7 +730,7 @@ The app clone index is invalid.
 
 **错误信息**
 
-The caller does not exist.
+The caller application does not exist.
 
 **错误描述**
 
@@ -752,20 +752,22 @@ The caller does not exist.
 
 **错误信息**
 
-BackToCaller is not supported.
+Current application does not support back to caller application.
 
 **错误描述**
 
-不支持通过backToCallerAbilityWithResult或backToCallerAppWithResult接口返回到调用方时，返回该错误码。
+通过backToCallerAbilityWithResult或backToCallerAppWithResult接口返回结果时，如果本次启动请求不支持将调用方拉回前台，则返回该错误码。调用方仍可通过原启动请求接收结果。
 
 **可能原因**
 
-当前应用未进行linkFeature配置或未通过系统审核。
+本次启动未满足系统的返回调用方规则。例如，在需要linkFeature的跨应用链接场景中，目标应用可能未为匹配的链接配置对应的linkFeature，或未通过相关审核。
 
 **处理步骤**
 
-1. 确认当前应用已在module.json5文件中配置linkFeature字段。
-2. 确认当前应用声明的linkFeature取值正确，linkFeature描述的功能与应用链接对应的实际功能一致，且应用通过系统审核。
+在需要linkFeature的跨应用链接场景中，检查返回结果的目标应用。
+
+1. 确认目标应用已在module.json5中为本次启动匹配的链接配置对应的linkFeature。
+2. 确认linkFeature取值与链接的实际功能一致，并确认应用已通过相关审核。
 
 ## 16000076 指定的APP_INSTANCE_KEY不存在
 
@@ -1429,6 +1431,26 @@ Device disconnected during cross-device intent execution.
 **处理步骤**
 
 检查设备状态是否正常，并重新连接。
+
+## 16000139 意图执行被取消
+
+**错误信息**
+
+The intent execution was cancelled.
+
+**错误描述**
+
+意图执行被取消。
+
+**可能原因**
+
+1. 调用方通过[CancellationSignal.cancel()](js-apis-app-ability-insightIntentDriver-sys.md#cancel)主动取消了执行中的意图。
+2. 系统因超时或资源约束等原因触发了取消。
+
+**处理步骤**
+
+1. 若为调用方主动取消，实现方应通过取消监听器或轮询[isCancelled()](js-apis-app-ability-insightIntentDriver-sys.md#iscancelled)感知取消，完成资源清理后返回。
+2. 若为系统取消，检查执行是否存在超时或资源占用过高的问题。
 <!--DelEnd-->
 
 ## 16000150 发送请求失败
@@ -1502,7 +1524,7 @@ The caller is not in the appIdentifierAllowList of the target application.
 
 **可能原因**
 
-[startAppServiceExtensionAbility](js-apis-inner-application-uiAbilityContext.md#startappserviceextensionability20)、[stopAppServiceExtensionAbility](js-apis-inner-application-uiAbilityContext.md#stopappserviceextensionability20)接口调用方的app-identifier不在目标[AppServiceExtensionAbility](js-apis-app-ability-appServiceExtensionAbility.md)的[appIdentifierAllowList](../../quick-start/module-configuration-file.md#extensionabilities标签)中。
+[startAppServiceExtensionAbility()](js-apis-inner-application-uiAbilityContext.md#startappserviceextensionability20)、[stopAppServiceExtensionAbility()](js-apis-inner-application-uiAbilityContext.md#stopappserviceextensionability20)接口调用方的app-identifier不在目标[AppServiceExtensionAbility](js-apis-app-ability-appServiceExtensionAbility.md)的[appIdentifierAllowList](../../quick-start/module-configuration-file.md#extensionabilities标签)中。
 
 **处理步骤**
 
@@ -1520,7 +1542,7 @@ The target service has not been started yet.
 
 **可能原因**
 
-使用[connectAppServiceExtensionAbility](js-apis-inner-application-uiAbilityContext.md#connectappserviceextensionability20)接口时服务端还未启动且当前应用无权限拉起目标服务。
+使用[connectAppServiceExtensionAbility()](js-apis-inner-application-uiAbilityContext.md#connectappserviceextensionability20)接口时服务端还未启动且当前应用无权限拉起目标服务。
 
 **处理步骤**
 
@@ -1999,7 +2021,7 @@ The input bundleName is not a system HSP.
 
 **错误描述**
 
-通过[createSystemHspModuleResourceManager](js-apis-inner-application-context-sys.md#createsystemhspmoduleresourcemanager12)接口创建[ResourceManager](../apis-localization-kit/js-apis-resource-manager.md#resourcemanager)时，如果传入的bundleName不属于[系统级HSP](../../quick-start/application-package-glossary.md#系统级hsp)的模块，将返回该错误码。
+通过[createSystemHspModuleResourceManager()](js-apis-inner-application-context-sys.md#createsystemhspmoduleresourcemanager12)接口创建[ResourceManager](../apis-localization-kit/js-apis-resource-manager.md#resourcemanager)时，如果传入的bundleName不属于[系统级HSP](../../quick-start/application-package-glossary.md#系统级hsp)的模块，将返回该错误码。
 
 **可能原因**
 
@@ -2153,8 +2175,8 @@ Cannot exit because there is an unfinished request.
 
 当前进程存在未完成的请求：
 
-1. 进程中存在未完成的[onNewProcessRequest](js-apis-app-ability-abilityStage.md#onnewprocessrequest11)请求。
-2. 当启动模式为[specified](../../application-models/uiability-launch-type.md#specified启动模式)的UIAbility运行在独立进程时，当前进程中存在未完成的[onAcceptWant](js-apis-app-ability-abilityStage.md#onacceptwant)请求。
+1. 进程中存在未完成的[onNewProcessRequest()](js-apis-app-ability-abilityStage.md#onnewprocessrequest11)请求。
+2. 当启动模式为[specified](../../application-models/uiability-launch-type.md#specified启动模式)的UIAbility运行在独立进程时，当前进程中存在未完成的[onAcceptWant()](js-apis-app-ability-abilityStage.md#onacceptwant)请求。
 
 **处理步骤**
 
@@ -2179,7 +2201,7 @@ The API is not called in the main thread.
 请将接口调用逻辑迁移到主线程中执行。
 
 <!--Del-->
-## 16000206 指定应用未获授解锁前启动权限
+## 16000207 指定应用未获授解锁前启动权限
 
 **错误信息**
 
@@ -2196,6 +2218,26 @@ The specified application is not authorized to start before the user is unlocked
 **处理步骤**
 
 确认目标应用已申请并获授[ohos.permission.ALLOW_DIRECT_BOOT](../../security/AccessToken/permissions-for-system-apps.md#ohospermissionallow_direct_boot)权限，再重新设置用户解锁前自启动。
+<!--DelEnd-->
+
+<!--Del-->
+## 16000210 目标进程受MDM应用保护无法终止
+
+**错误信息**
+
+The target process is protected by an MDM application and cannot be terminated.
+
+**错误描述**
+
+调用[appManager.killProcessWithAccountSafely()](js-apis-app-ability-appManager-sys.md#appmanagerkillprocesswithaccountsafely)终止应用进程时，如果查询到目标应用已被MDM设置为禁止停止，方法将返回该错误码。
+
+**可能原因**
+
+目标应用已被MDM设置为禁止停止。
+
+**处理步骤**
+
+确认目标应用的MDM防禁用配置。如需终止该应用进程，请先由MDM解除防禁用配置，再重试。
 <!--DelEnd-->
 
 ## 10110000 装饰器参数声明错误
@@ -2697,12 +2739,12 @@ The specified agentId does not exist.
 **可能原因**
 
 1. 目标应用中不存在指定agentId对应的AgentCard。<!--Del-->
-2. 调用[connectAgentExtensionAbility](js-apis-app-agent-agentManager-sys.md#agentmanagerconnectagentextensionability)时，入参bundleName与入参agentId关联的AgentCard中appInfo所配置的bundleName不匹配。<!--DelEnd-->
+2. 调用[connectAgentExtensionAbility()](js-apis-app-agent-agentManager-sys.md#agentmanagerconnectagentextensionability)时，入参bundleName与入参agentId关联的AgentCard中appInfo所配置的bundleName不匹配。<!--DelEnd-->
 
 **处理步骤**
 
 1. 检查目标应用的静态配置信息，重新传入正确的agentId。<!--Del-->
-2. 调用[connectAgentExtensionAbility](js-apis-app-agent-agentManager-sys.md#agentmanagerconnectagentextensionability)时，确保入参bundleName与入参agentId关联的AgentCard中appInfo所配置的bundleName保持一致。<!--DelEnd-->
+2. 调用[connectAgentExtensionAbility()](js-apis-app-agent-agentManager-sys.md#agentmanagerconnectagentextensionability)时，确保入参bundleName与入参agentId关联的AgentCard中appInfo所配置的bundleName保持一致。<!--DelEnd-->
 
 ## 35600002 IPC消息发送失败
 
@@ -2742,7 +2784,6 @@ Maximum connections from the same caller have been reached.
 
 调用方断开一些连接后重新发起连接。
 
-<!--Del-->
 ## 35600030 CLI工具不存在
 
 **错误信息**
@@ -2765,7 +2806,7 @@ No tool with the specified name exists.
 
 **错误信息**
 
-Maximum number of concurrent tools has been reached.
+The maximum number of concurrent tool processes has been reached.
 
 **错误描述**
 
@@ -2815,6 +2856,7 @@ write系统调用失败。
 
 缓冲区满或对端异常，尝试等待一段时间后重新写入。
 
+<!--Del-->
 ## 35600034 设备未处于开发者模式
 
 **错误信息**
@@ -2871,6 +2913,61 @@ No hook is registered; nothing to unregister.
 
 确认是否已注册Hook，仅在已注册Hook后调用取消注册接口。
 
+## 35600037 工具不支持取消
+
+**错误信息**
+
+The tool does not support cancellation.
+
+**错误描述**
+
+取消会话失败，目标工具未配置取消能力，当前进程未被终止。
+
+**可能原因**
+
+调用[cancelSession()](js-apis-app-cli-cliManager-sys.md#climanagercancelsession)取消会话时，目标工具（或其子命令）未在配置中声明cancelable。
+
+**处理步骤**
+
+检查工具（或子命令）配置，确认其已声明cancelable；若工具不支持协作式取消，可调用[clearSession()](js-apis-app-cli-cliManager.md#climanagerclearsession)强制结束进程。
+
+## 35600038 向工具进程发送信号失败
+
+**错误信息**
+
+Failed to send the signal to the tool process.
+
+**错误描述**
+
+取消会话失败，向工具进程发送取消信号失败，当前进程未被终止。
+
+**可能原因**
+
+系统内部向目标工具进程发送取消信号时失败。
+
+**处理步骤**
+
+请稍后重试；若持续失败，可调用[clearSession()](js-apis-app-cli-cliManager.md#climanagerclearsession)强制结束进程。
+
+## 35600039 调用方非会话所有者
+
+**错误信息**
+
+The caller is not the session owner.
+
+**错误描述**
+
+取消会话失败，调用方非会话所有者，当前进程未被终止。
+
+**可能原因**
+
+只有创建该会话的进程可以取消会话，当前调用方不是会话的创建进程。
+
+**处理步骤**
+
+确认sessionId对应的会话是否由当前进程创建，需由会话创建进程调用[cancelSession()](js-apis-app-cli-cliManager-sys.md#climanagercancelsession)。
+<!--DelEnd-->
+
 ## 35600050 偶发性报错
 
 **错误信息**
@@ -2891,6 +2988,7 @@ System Error. 1. Failed to connect to the system service; 2. The system service 
 1. 退出应用后重新尝试。
 2. 重启设备后重新尝试。
 
+<!--Del-->
 ## 35600060 Function不存在
 
 **错误信息**
@@ -2945,6 +3043,24 @@ The function execution timed out.
 **处理步骤**
 
 检查函数执行过程和执行环境，稍后重试。
+
+## 35600063 Function执行被取消
+
+**错误信息**
+
+The function invocation was cancelled through InvokeOptions.cancellationSignal.
+
+**错误描述**
+
+函数调用被取消。
+
+**可能原因**
+
+调用方通过[InvokeOptions.cancellationSignal](js-apis-app-function-functionManager-sys.md#invokeoptions)传入取消信号，并调用[CancellationSignal.cancel()](js-apis-app-ability-insightIntentDriver-sys.md#cancel)取消了正在执行的函数调用。
+
+**处理步骤**
+
+检查函数调用流程，确认是否为调用方主动取消；若为主动取消，实现方应通过取消监听器或轮询感知取消，完成资源清理后返回。
 <!--DelEnd-->
 
 ## 16000161 当前进程延迟退出未处于等待状态，无法调用此API
@@ -3142,11 +3258,11 @@ Task already exists.
 
 **可能原因**
 
-调用[startTask](js-apis-app-agent-taskManager-sys.md#taskmanagerstarttask)接口时，传入的taskId对应的任务尚未结束。任务存续期间，不允许重复启动相同taskId的任务。
+调用[startTask()](js-apis-app-agent-taskManager-sys.md#taskmanagerstarttask)接口时，传入的taskId对应的任务尚未结束。任务存续期间，不允许重复启动相同taskId的任务。
 
 **处理步骤**
 
-1. 若该任务已存在，请先调用[finishTask](js-apis-app-agent-taskManager-sys.md#taskmanagerfinishtask)接口结束该任务，再重新启动。
+1. 若该任务已存在，请先调用[finishTask()](js-apis-app-agent-taskManager-sys.md#taskmanagerfinishtask)接口结束该任务，再重新启动。
 2. 若需要并行执行多个任务，请使用不同的taskId。
 
 ## 16000302 任务不存在
@@ -3161,7 +3277,7 @@ Task not found.
 
 **可能原因**
 
-1. 调用[finishTask](js-apis-app-agent-taskManager-sys.md#taskmanagerfinishtask)接口时，传入的taskId未通过[startTask](js-apis-app-agent-taskManager-sys.md#taskmanagerstarttask)接口启动，或该任务已结束（包括被系统自动结束，例如任务超时、创建者进程退出）。
+1. 调用[finishTask()](js-apis-app-agent-taskManager-sys.md#taskmanagerfinishtask)接口时，传入的taskId未通过[startTask()](js-apis-app-agent-taskManager-sys.md#taskmanagerstarttask)接口启动，或该任务已结束（包括被系统自动结束，例如任务超时、创建者进程退出）。
 2. 调用方不是创建该任务的应用，仅任务创建者可以结束任务。
 
 **处理步骤**
@@ -3169,3 +3285,177 @@ Task not found.
 1. 确认传入的taskId对应的任务已启动且尚未结束。
 2. 确认调用方为创建该任务的应用。
 <!--DelEnd-->
+
+## 16000211 指定的LaunchService不存在
+
+**错误信息**
+
+The specified service is not found.
+
+**错误描述**
+
+指定的LaunchService不存在。
+
+**可能原因**
+
+调用LaunchService管理接口时，传入的服务描述符未对应到目标服务。
+
+**处理步骤**
+
+检查服务描述符中的bundleName、moduleName、serviceName、userId和appIndex，确保目标应用已安装且声明了对应的LaunchService。
+
+## 16000212 指定的LaunchService已注册
+
+**错误信息**
+
+The specified service is already registered.
+
+**错误描述**
+
+指定的LaunchService已注册。
+
+**可能原因**
+
+调用[register()](js-apis-app-ability-launchServiceManager.md#launchservicemanagerregister)接口时，指定的LaunchService已经注册。
+
+**处理步骤**
+
+调用[getInformation()](js-apis-app-ability-launchServiceManager.md#launchservicemanagergetinformation)接口查询服务状态，避免重复注册。
+
+## 16000213 指定的LaunchService已禁用
+
+**错误信息**
+
+The specified service is disabled.
+
+**错误描述**
+
+指定的LaunchService已禁用。
+
+**可能原因**
+
+调用[start()](js-apis-app-ability-launchServiceManager.md#launchservicemanagerstart)接口时，指定的LaunchService处于禁用状态。
+
+**处理步骤**
+
+启用目标LaunchService后，重新调用启动接口。
+
+## 16000214 指定的LaunchService未运行
+
+**错误信息**
+
+The specified service is not running.
+
+**错误描述**
+
+指定的LaunchService未运行。
+
+**可能原因**
+
+调用[stop()](js-apis-app-ability-launchServiceManager.md#launchservicemanagerstop)接口时，指定的LaunchService进程未运行。
+
+**处理步骤**
+
+调用[getInformation()](js-apis-app-ability-launchServiceManager.md#launchservicemanagergetinformation)接口查询服务信息，确认进程正在运行后再停止，避免重复停止。
+
+## 16000215 授权请求被拒绝
+
+**错误信息**
+
+The approval request was rejected.
+
+**错误描述**
+
+授权请求被拒绝。
+
+**可能原因**
+
+调用setLaunchServicesEnabled接口时，授权请求未通过。
+
+**处理步骤**
+
+确认已获得用户授权，并在用户同意后重新发起操作；传入token时，确保使用有效的授权令牌。
+
+## 16000216 指定的ID无效
+
+**错误信息**
+
+The specified id is invalid.
+
+**错误描述**
+
+指定的ID无效。
+
+**可能原因**
+
+1. 调用offLaunchServiceObserver接口时，传入的观察者ID无效。
+2. 调用[disconnectService()](js-apis-app-ability-launchServiceManager.md#launchservicemanagerdisconnectservice)接口时，传入的连接ID无效。
+
+**处理步骤**
+
+1. 注销LaunchService监听时，使用onLaunchServiceObserver接口返回的有效观察者ID，避免使用未注册或已注销的ID。
+2. 断开LaunchService连接时，使用[connectService()](js-apis-app-ability-launchServiceManager.md#launchservicemanagerconnectservice)接口返回的有效连接ID，避免使用未连接或已断开的连接ID。
+
+## 16000217 指定的服务已发布
+
+**错误信息**
+
+The specified service has already been published.
+
+**错误描述**
+
+指定的服务已经发布。
+
+**可能原因**
+
+调用[OH_AbilityRuntime_LaunchService_Publish()](capi-launch-service-h.md#oh_abilityruntime_launchservice_publish)接口发布LaunchService时，该LaunchService已经发布。
+
+**处理步骤**
+
+LaunchService仅能发布一次，无需重复发布。
+
+## 16000218 指定的服务无效
+
+**错误信息**
+
+The specified service is invalid.
+
+**错误描述**
+
+指定的服务无效。
+
+**可能原因**
+
+调用[OH_AbilityRuntime_LaunchService_Publish()](capi-launch-service-h.md#oh_abilityruntime_launchservice_publish)接口发布LaunchService时：
+
+1. 当前进程不是LaunchService进程。
+2. module.json5中声明的服务未将provideIpcService配置为true。
+
+**处理步骤**
+
+1. 确认当前进程为LaunchService进程后，重新发布服务。
+2. 将module.json5中声明的服务的provideIpcService配置为true后，重新发布服务。
+
+## 16000219 连接指定的服务超时
+
+**错误信息**
+
+Connection to the specified service timed out.
+
+**错误描述**
+
+连接指定的服务超时。
+
+**可能原因**
+
+调用[connectService()](js-apis-app-ability-launchServiceManager.md#launchservicemanagerconnectservice)接口连接LaunchService进程时，连接未能在超时时间内建立，可能原因如下：
+
+1. 若LaunchService进程尚未运行，系统会在建立连接前自动将其启动，进程启动流程耗时过长。
+2. LaunchService进程未调用[OH_AbilityRuntime_LaunchService_Publish()](capi-launch-service-h.md#oh_abilityruntime_launchservice_publish)接口发布IPC服务。
+3. LaunchService进程处理[OH_AbilityRuntime_LaunchService_OnConnectFunc()](capi-launch-service-h.md#oh_abilityruntime_launchservice_onconnectfunc)回调耗时过长。
+
+**处理步骤**
+
+1. 若目标LaunchService进程尚未运行，可等待进程启动完成后再调用[connectService()](js-apis-app-ability-launchServiceManager.md#launchservicemanagerconnectservice)接口重新发起连接。
+2. 检查LaunchService进程的IPC服务发布逻辑，确保其已正确调用[OH_AbilityRuntime_LaunchService_Publish()](capi-launch-service-h.md#oh_abilityruntime_launchservice_publish)接口发布IPC服务。
+3. 若持续超时，请检查LaunchService进程处理[OH_AbilityRuntime_LaunchService_OnConnectFunc()](capi-launch-service-h.md#oh_abilityruntime_launchservice_onconnectfunc)回调是否耗时过长，并优化其处理逻辑。

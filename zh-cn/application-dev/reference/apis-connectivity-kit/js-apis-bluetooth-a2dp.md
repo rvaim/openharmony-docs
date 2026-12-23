@@ -7,7 +7,7 @@
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
 
-本模块提供基于增强音频分发协议（Advanced Audio Distribution Profile，[A2DP](../../connectivity/bluetooth/terminology.md#a2dp)）的蓝牙媒体音频能力，支持获取媒体播放状态和连接状态等方法。
+本模块提供基于增强音频分发协议（Advanced Audio Distribution Profile，[A2DP](../../connectivity/bluetooth/terminology.md#advanced-audio-distribution-profile-a2dp增强音频分发协议)）的蓝牙媒体音频能力，支持获取媒体播放状态和连接状态等方法。
 
 > **说明：**
 >
@@ -37,7 +37,7 @@ type BaseProfile = baseProfile.BaseProfile
 
 createA2dpSrcProfile(): A2dpSourceProfile
 
-创建蓝牙媒体[A2DP Source](../../connectivity/bluetooth/terminology.md#a2dp-source)实例。通过该实例，可以使用本端作为A2DP Source设备时提供的各项方法，如：获取和其他设备间的蓝牙媒体音频播放状态。
+创建蓝牙媒体[A2DP Source](../../connectivity/bluetooth/terminology.md#a2dp-source音频源端)实例。通过该实例，可以使用本端作为A2DP Source设备时提供的各项方法，如：获取和其他设备间的蓝牙媒体音频播放状态。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
@@ -74,7 +74,7 @@ try {
 
 createA2dpSnkProfile(): A2dpSinkProfile
 
-创建蓝牙媒体[A2DP Sink](../../connectivity/bluetooth/terminology.md#a2dp-sink)实例。通过该实例，可以调用本端作为A2DP Sink设备时所需的各项方法。
+创建蓝牙媒体[A2DP Sink](../../connectivity/bluetooth/terminology.md#a2dp-sink音频接收端)实例。通过该实例，可以调用本端作为A2DP Sink设备时所需的各项方法。
 
 **起始版本**： 26.0.1
 
@@ -111,10 +111,10 @@ try {
 
 ## A2dpSourceProfile
 
-该实例表示蓝牙媒体音频中的[A2DP Source](../../connectivity/bluetooth/terminology.md#a2dp-source)角色。
+该实例表示蓝牙媒体音频中的[A2DP Source](../../connectivity/bluetooth/terminology.md#a2dp-source音频源端)角色。
 - 该类继承于[BaseProfile](#baseprofile)，因此可以使用其父类中的方法。
 - 使用该类的方法前，需通过[createA2dpSrcProfile](#a2dpcreatea2dpsrcprofile)方法构造该类的实例。
-- 和该实例角色相对应的是[A2DP Sink](../../connectivity/bluetooth/terminology.md#a2dp-sink)。
+- 和该实例角色相对应的是[A2DP Sink](../../connectivity/bluetooth/terminology.md#a2dp-sink音频接收端)。
 
 ### getPlayingState
 
@@ -132,7 +132,7 @@ getPlayingState(deviceId: string): PlayingState
 
 | 参数名    | 类型     | 必填   | 说明      |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | 是    | 对端设备地址，例如："XX:XX:XX:XX:XX:XX"。 |
+| deviceId | string | 是    | 对端设备地址，例如："11:22:33:44:55:66"。 |
 
 **返回值：**
 
@@ -160,7 +160,7 @@ getPlayingState(deviceId: string): PlayingState
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let a2dpSrc = a2dp.createA2dpSrcProfile();
-    let state = a2dpSrc.getPlayingState('XX:XX:XX:XX:XX:XX');
+    let state = a2dpSrc.getPlayingState('11:22:33:44:55:66');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }
@@ -169,10 +169,10 @@ try {
 
 ## A2dpSinkProfile
 
-该实例表示蓝牙媒体音频中的[A2DP Sink](../../connectivity/bluetooth/terminology.md#a2dp-sink)角色。
+该实例表示蓝牙媒体音频中的[A2DP Sink](../../connectivity/bluetooth/terminology.md#a2dp-sink音频接收端)角色。
 - 该类继承于[BaseProfile](#baseprofile)，因此可以使用其父类中的方法。
 - 使用该类的接口前，需通过[createA2dpSnkProfile](#a2dpcreatea2dpsnkprofile)接口构造该类的实例。
-- 和该实例角色相对应的是[A2DP Source](../../connectivity/bluetooth/terminology.md#a2dp-source)角色。
+- 和该实例角色相对应的是[A2DP Source](../../connectivity/bluetooth/terminology.md#a2dp-source音频源端)角色。
 
 **起始版本**： 26.0.1
 

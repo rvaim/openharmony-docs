@@ -7,11 +7,25 @@
 <!--Tester: @jingbotao-->
 <!--Adviser: @ge-yafang-->
 
+## 场景介绍
 模态窗口用于临时展示关键信息或引导用户完成特定操作（如保存信息），它会中断用户当前的操作流程，要求用户必须做出响应才能继续其他操作，通常用于需要向用户传达重要信息的场景。
+
+> **说明：**
+>
+>  在[自由窗口](window-terminology.md#freeform-window自由窗口)状态下的独立子窗，其无法被模态窗口覆盖。
 
 ## 开发步骤
 
 1. 创建模态窗口。  
+
+   创建模态窗前，需先获取[WindowStage](../reference/apis-arkui/arkts-apis-window-WindowStage.md)和[Context](../reference/apis-ability-kit/js-apis-inner-application-context.md)。可以在EntryAbility.ets的[onWindowStageCreate()](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#onwindowstagecreate)回调中，将windowStage和context存入AppStorage，后续在业务页面中从AppStorage取出使用。示例代码如下：
+   <!-- @[dialog_window_store_windowStage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/AuxiliaryWindowSample/entry/src/main/ets/entryability/EntryAbility.ets) -->
+
+   ``` TypeScript
+   // 给Index页面传递windowStage、context
+   AppStorage.setOrCreate('windowStage', windowStage);
+   AppStorage.setOrCreate('context', this.context);
+   ```
 
    通过[window.createWindow()](../reference/apis-arkui/arkts-apis-window-f.md#windowcreatewindow9-1)接口创建模态窗口（TYPE_DIALOG）。
 
@@ -52,17 +66,14 @@
        return;
      }
      console.info('Succeeded in moving the window.');
-     if (!dialogWindowClass) {
-       console.error('dialogWindowClass is null');
+   });
+
+   dialogWindowClass.resize(500, 500, (err) => {
+     if (err?.code) {
+       console.error(`Failed to change the window size. Cause code: ${err.code}, message: ${err.message}`);
        return;
      }
-     dialogWindowClass.resize(500, 500, (err) => {
-       if (err?.code) {
-         console.error(`Failed to change the window size. Cause code: ${err.code}, message: ${err.message}`);
-         return;
-       }
-       console.info('Succeeded in changing the window size.');
-     });
+     console.info('Succeeded in changing the window size.');
    });
    ```
 
@@ -98,7 +109,7 @@
    <!-- @[destroy_dialog_window](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/AuxiliaryWindowSample/entry/src/main/ets/pages/DialogWindow.ets) -->  
    
    ``` TypeScript
-   // 4.销毁模态窗口。当不再需要模态窗口时，可根据具体实现逻辑，使用destroyWindow对其进行销毁。
+   // 4.销毁模态窗口。当不再需要模态窗口时，可根据具体实现逻辑，使用destroyWindow()对其进行销毁。
    dialogWindowClass.destroyWindow((err: BusinessError) => {
      let errCode: number = err.code;
      if (errCode) {

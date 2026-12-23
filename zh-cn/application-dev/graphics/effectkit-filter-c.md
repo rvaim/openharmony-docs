@@ -1,3 +1,11 @@
+---
+kits: ["ArkGraphics 2D / 方舟2D图形服务"]
+description: "基于OH_Filter滤镜接口对离线图像添加模糊、提亮、灰度和反色等视觉效果，适用于Native层离线图像处理与视觉增强场景。"
+keywords: [OH_Filter, 滤镜, 模糊效果, 提亮效果, 灰度效果, 反色效果, OH_PixelmapNative]
+doctype: guide
+status: active
+---
+
 # 添加图像效果 (C/C++)
 
 <!--Kit: ArkGraphics 2D-->
@@ -26,6 +34,7 @@
 | EffectErrorCode OH_Filter_Invert(OH_Filter\* filter) | 创建一个反色效果并且添加到滤镜中。 |
 | EffectErrorCode OH_Filter_GetEffectPixelMap(OH_Filter\* filter, OH_PixelmapNative\*\* pixelmap) | 获取滤镜处理后生成的像素图对象。 |
 | EffectErrorCode OH_Filter_Release(OH_Filter\* filter) | 释放滤镜对象。|
+| EffectErrorCode OH_Filter_ReleaseGpuContext(OH_Filter\* filter) | 释放本线程使用的与GPU设备相关的内存。 |
 
 ## 开发步骤
 1. 在Native工程的src/main/cpp/CMakeLists.txt中添加如下链接库：
@@ -132,7 +141,16 @@
    EffectErrorCode errCodeResult = OH_Filter_GetEffectPixelMap(filter, &filterResult);
    ```
 
-7. 当不再需要滤镜生成图像效果后，请及时使用OH_Filter_Release()释放OH_Filter对象。同样，当不再需要原图及滤镜处理后生成的像素图时，请使用OH_PixelmapNative_Release()及时释放。
+7. 从API版本26.1.0开始，支持使用[OH_Filter_ReleaseGpuContext()](../reference/apis-arkgraphics2d/capi-effect-filter-h.md#oh_filter_releasegpucontext)接口释放渲染过程中占用的GPU资源，以避免长期占用内存。
+
+   该接口需在使用OH_Filter_Release()释放滤镜对象之前调用，避免传入已释放的滤镜指针。
+
+   ``` C++
+   // 释放本线程使用的与GPU设备相关的内存，需在OH_Filter_Release()之前调用
+   EffectErrorCode errCodeReleaseGpuContext = OH_Filter_ReleaseGpuContext(filter);
+   ```
+
+8. 当不再需要滤镜生成图像效果后，请及时使用[OH_Filter_Release()](../reference/apis-arkgraphics2d/capi-effect-filter-h.md#oh_filter_release)释放OH_Filter对象。同样，当不再需要原图及滤镜处理后生成的像素图时，请使用OH_PixelmapNative_Release()及时释放。
 
    ``` C++
    EffectErrorCode errCodeRelease = OH_Filter_Release(filter);

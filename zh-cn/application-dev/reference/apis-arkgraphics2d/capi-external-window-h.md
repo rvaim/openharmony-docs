@@ -7,11 +7,7 @@
 <!--Adviser: @ge-yafang-->
 ## 概述
 
-定义获取和使用NativeWindow的相关函数。NativeWindow基于生产者-消费者模型，通过Buffer队列管理图形缓冲区的申请、写入和消费。开发者通过OHNativeWindow申请OHNativeWindowBuffer，向缓冲区写入内容后送回Buffer队列供消费者使用，完成内容渲染流程。
-
-
-<!--Del-->
-**相关示例：** [NDKNativeWindow](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/BasicFeature/Native/NdkNativeWindow)<!--DelEnd-->
+定义获取和使用NativeWindow的相关函数。NativeWindow基于生产者-消费者模型，通过Buffer队列管理图形缓冲区的申请、写入和消费。开发者通过OHNativeWindow申请OHNativeWindowBuffer，向缓冲区写入内容后送回Buffer队列供消费者使用，完成内容渲染流程。使用方法可参考[NativeWindow开发指导 (C/C++)](../../graphics/native-window-guidelines.md)。
 
 **引用文件：** <native_window/external_window.h>
 
@@ -171,7 +167,7 @@ enum OHScalingModeV2
 
 **描述**
 
-渲染缩放模式枚举。
+渲染缩放模式枚举。下表各枚举项的显示效果均基于[ArkUI_RenderFit](../apis-arkui/capi-native-type-visual-h.md#arkui_renderfit)的[ARKUI_RENDER_FIT_RESIZE_FILL](../apis-arkui/capi-native-type-visual-h.md#arkui_renderfit)枚举值实现。若设置为ArkUI_RenderFit的其他枚举值，缓冲区的实际显示效果可能与下表描述存在差异。
 
 **系统能力：** SystemCapability.Graphic.Graphic2D.NativeWindow
 

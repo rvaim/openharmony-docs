@@ -731,9 +731,9 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_AcquireUIAbilityChildProcessInfos(OH_
 
 **描述**
 
-获取当前应用的UIAbility子进程信息，包括通过[startSelfUIAbilityInChildProcess](js-apis-inner-application-uiAbilityContext.md#startselfuiabilityinchildprocess)接口启动的子进程，以及通过[startAbility](js-apis-inner-application-uiAbilityContext.md#startability-2)接口启动且[StartOptions](js-apis-app-ability-startOptions.md)参数中[processMode](js-apis-app-ability-contextConstant.md#processmode12)设置为NEW_PROCESS_ATTACH_TO_PARENT模式启动的子进程。
+获取当前应用的UIAbility子进程信息，包括通过[startSelfUIAbilityInChildProcess()](js-apis-inner-application-uiAbilityContext.md#startselfuiabilityinchildprocess)接口启动的子进程，以及通过[startAbility()](js-apis-inner-application-uiAbilityContext.md#startability-2)接口启动且[StartOptions](js-apis-app-ability-startOptions.md)参数中[processMode](js-apis-app-ability-contextConstant.md#processmode12)设置为NEW_PROCESS_ATTACH_TO_PARENT模式启动的子进程。
 
-获取到的 `infos` 使用完毕后需要调用[OH_AbilityRuntime_ReleaseChildProcessInfos](capi-child-process-info-h.md#oh_abilityruntime_releasechildprocessinfos)释放，避免内存泄漏。
+获取到的 `infos` 使用完毕后需要调用[OH_AbilityRuntime_ReleaseChildProcessInfos()](capi-child-process-info-h.md#oh_abilityruntime_releasechildprocessinfos)释放，避免内存泄漏。
 
 **起始版本：** 26.0.1
 
@@ -741,7 +741,7 @@ AbilityRuntime_ErrorCode OH_AbilityRuntime_AcquireUIAbilityChildProcessInfos(OH_
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AbilityRuntime_ChildProcessInfosHandle](capi-nativechildprocess-infos.md)* infos | 输出参数，子进程信息集合句柄的指针，不能为nullptr。调用成功后，`*infos` 指向子进程信息集合；使用完毕后需要调用[OH_AbilityRuntime_ReleaseChildProcessInfos](capi-child-process-info-h.md#oh_abilityruntime_releasechildprocessinfos)释放。 |
+| [OH_AbilityRuntime_ChildProcessInfosHandle](capi-nativechildprocess-infos.md)* infos | 输出参数，子进程信息集合句柄的指针，不能为nullptr。调用成功后，`*infos` 指向子进程信息集合；使用完毕后需要调用[OH_AbilityRuntime_ReleaseChildProcessInfos()](capi-child-process-info-h.md#oh_abilityruntime_releasechildprocessinfos)释放。 |
 | uint32_t* count | 输出参数，子进程数量，不能为nullptr。调用成功后，`*count` 表示当前应用的UIAbility子进程数量；当无子进程时，`*count` 为 0。 |
 
 **返回：**

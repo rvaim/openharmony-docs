@@ -5,13 +5,13 @@
 <!--Designer: @lilong32; @CCCZKing-->
 <!--Tester: @zhangjiaji111-->
 <!--Adviser: @zhang_yixin13-->
+<!-- md-trans-meta sourceCommit=35bab8b49988ba9994c314e97602f717c02d6283 translatedAt=2026-12-15T02:16:54.368Z pushedAt=2026-12-18T02:29:26.792Z nl=1 -->
 
 
 This module provides the NearLink scanning capability, including starting and stopping scanning and subscribing to scanning results.
 
 
 **Since:** 26.0.0
-
 
 ## Modules to Import
 
@@ -25,9 +25,13 @@ startScan(filters: ScanFilters[] | null, options?: ScanOptions): Promise&lt;void
 
 Starts NearLink scanning. This API uses a promise to return the result. You need to call [scan.onDeviceFound](#scanondevicefound) to subscribe to the scanning results. After this API initiates scanning, the scanned device information is reported through the [scan.onDeviceFound](#scanondevicefound) callback. After the scanning is complete, you can call [scan.stopScan](#scanstopscan) to stop scanning.
 
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **Required permissions:** ohos.permission.ACCESS_NEARLINK
 
@@ -52,8 +56,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 801 | Capability not supported because the chip does not support it. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 36100003 | NearLink disabled. |
 | 36100040 | Integer out of range. |
 | 36100041 | Invalid address. |
@@ -99,15 +103,19 @@ stopScan(): Promise&lt;void&gt;
 
 Stops NearLink scanning. This API uses a promise to return the result.
 
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **Required permissions:** ohos.permission.ACCESS_NEARLINK
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Return value**
+**Return value** 
 
 | Type| Description|
 | -------- | -------- |
@@ -119,12 +127,12 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 801 | Capability not supported because the chip does not support it. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 36100003 | NearLink disabled. |
 | 36100099 | Operation failed. |
 
-**Example:**
+**Example:** 
 ```typescript
 import { scan } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -149,13 +157,17 @@ Subscribes to NearLink scanning results. This API uses an asynchronous callback 
 
 The app must have the **ohos.permission.ACCESS_NEARLINK** permission to receive this event.
 
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
@@ -167,15 +179,15 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 801 | Capability not supported because the chip does not support it. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 
-**Example**
+**Example** 
 ```typescript
 import { scan } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 let onReceiveEvent:(data: scan.ScanResults[]) => void = (data: scan.ScanResults[]) => {
-  console.info('scan result addr:' + data[0].address + 'name:' + data[0].deviceName);
+  console.info('scan result addr: ' + data[0].address + ',name: ' + data[0].deviceName);
 };
 try {
   scan.onDeviceFound(onReceiveEvent);
@@ -191,13 +203,17 @@ offDeviceFound(callback?: Callback\<ScanResults[]\>): void
 
 Unsubscribes from NearLink scanning results. This API uses an asynchronous callback to return the result.
 
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
@@ -209,9 +225,9 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 801 | Capability not supported because the chip does not support it. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 
-**Example**
+**Example** 
 ```typescript
 import { scan } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -232,16 +248,19 @@ Represents the scanning results.
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
 | Name| Type| Read-Only| Optional| Description|
 | -------- | -------- | -------- | -------- | -------- |
-| address | string | No| No| Address of the device discovered. The address format is **11:22:33:AA:BB:FF**.|
+| address | string | No | No | Address of the device discovered. The address format is 11:22:33:AA:BB:FF. |
 | rssi | number | No| No| RSSI of the device discovered. The value range is [–128, +127], in dBm. The value **127** is invalid.|
 | data | ArrayBuffer | No| No| Advertising packet data.|
 | deviceName | string | No| No| Name of the device discovered. The value contains 0 to 30 characters.|
 | isConnectable | boolean | No| No| Whether the discovered device is connectable. The value **true** indicates that the discovered device is connectable, and the value **false** indicates the opposite.|
 | deviceClass | [nearlinkConstant.DeviceClass](js-apis-nearlink-constant.md#deviceclass) | No| Yes| Type of the device discovered. This field is not returned if the device advertising information does not carry the device type.|
+| frameType | [nearlinkConstant.FrameType](js-apis-nearlink-constant.md#frametype) | No | Yes | Radio frame type of the received broadcast packet. If this field is not returned, the frame type is FRAME_TYPE_1.<br>**Since:** 26.1.0 |
 
 
 ## ScanFilters
@@ -252,6 +271,8 @@ Defines the scan filters.
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
 | Name| Type| Read-Only| Optional| Description|
@@ -261,7 +282,7 @@ Defines the scan filters.
 | manufacturerId | number | No| Yes| Manufacturer ID. The value range is [1, 65535]. By default, this field is not used if it is not set.|
 | manufacturerData | ArrayBuffer | No| Yes| Manufacturer data. By default, this field is not used if it is not set. **manufacturerId** must be set along with the field.|
 | manufacturerDataMask | ArrayBuffer | No| Yes| Manufacturer data mask. By default, this field is not used if it is not set. This field must be set along with **manufacturerData**, and the lengths of the two fields must be the same. A bitwise AND operation is performed on the mask and manufacturer data to accurately match the specified bits in the manufacturer data.|
-| rssi | number | No| Yes| RSSI threshold, in dBm. The value range is [–128, 127]. Broadcast packets whose RSSI is greater than or equal to this threshold will be filtered out. You are advised to set the threshold within the range of [–90, 20]. By default, the signal strength is not filtered if this parameter is not set.|
+| rssi | number | No | Yes | RSSI threshold, in dBm. The value range is [–128, 127]. Broadcast packets whose RSSI is greater than or equal to this threshold will be filtered out. You are advised to set the threshold within the range of [–90, 20]. By default, the signal strength is not filtered if this parameter is not set. |
 
 
 ## ScanOptions
@@ -272,12 +293,15 @@ Represents the scan options.
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
 | Name| Type| Read-Only| Optional| Description|
 | -------- | -------- | -------- | -------- | -------- |
 | scanMode | [ScanMode](#scanmode) | No| Yes| Scan mode. The default value is **'SCAN_MODE_LOW_POWER'**.|
 | duration | number | No| Yes| Scan duration, in seconds. The value range is [10, 60]. Full-time scanning is used by default.|
+| frameType | [nearlinkConstant.FrameType](js-apis-nearlink-constant.md#frametype) | No | Yes | Radio frame type of the scan option. The default value is FRAME_TYPE_1.<br>**Since:** 26.1.0 |
 
 
 ## ScanMode
@@ -287,6 +311,8 @@ Enumerates the scan modes.
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 

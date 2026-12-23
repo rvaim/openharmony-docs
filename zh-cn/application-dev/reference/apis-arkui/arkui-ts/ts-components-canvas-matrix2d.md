@@ -10,11 +10,11 @@
 
 Matrix2D的使用场景包括：
 
-1. [CanvasRenderingContext2D](ts-canvasrenderingcontext2d.md)和[OffscreenCanvasRenderingContext2D](ts-offscreencanvasrenderingcontext2d.md)中调用[getTransform](ts-components-canvas-common-method.md#gettransform)接口获取画布的图形变换矩阵Matrix2D对象，调用[setTransform](ts-components-canvas-common-method.md#settransform-1)接口对后续绘制内容进行Matrix2D对象对应的图形变换。
+1. [CanvasRenderingContext2D](ts-canvasrenderingcontext2d.md)和[OffscreenCanvasRenderingContext2D](ts-offscreencanvasrenderingcontext2d.md)中调用[getTransform()](ts-components-canvas-common-method.md#gettransform)接口获取画布的图形变换矩阵Matrix2D对象，调用[setTransform()](ts-components-canvas-common-method.md#settransform-1)接口对后续绘制内容进行Matrix2D对象对应的图形变换。
 
-2. [CanvasPattern](ts-components-canvas-canvaspattern.md)中调用[setTransform](ts-components-canvas-canvaspattern.md#settransform)接口对[CanvasPattern](ts-components-canvas-canvaspattern.md)对象进行Matrix2D对象对应的图形变换。
+2. [CanvasPattern](ts-components-canvas-canvaspattern.md)中调用[setTransform()](ts-components-canvas-canvaspattern.md#settransform)接口对[CanvasPattern](ts-components-canvas-canvaspattern.md)对象进行Matrix2D对象对应的图形变换。
 
-3. [Path2D](ts-components-canvas-path2d.md)中调用[addPath](ts-components-canvas-path2d.md#addpath)接口对[Path2D](ts-components-canvas-path2d.md)对象进行Matrix2D对象对应的图形变换。
+3. [Path2D](ts-components-canvas-path2d.md)中调用[addPath()](ts-components-canvas-path2d.md#addpath)接口对[Path2D](ts-components-canvas-path2d.md)对象进行Matrix2D对象对应的图形变换。
 
 >  **说明：**
 > 
@@ -73,7 +73,7 @@ constructor(unit: LengthMetricsUnit)
 
 >  **说明：**
 >  
->  可使用[px2vp](../arkts-apis-uicontext-uicontext.md#px2vp12)接口进行单位转换。
+>  可使用[px2vp()](../arkts-apis-uicontext-uicontext.md#px2vp12)接口进行单位转换。
 
 **示例：**
 
@@ -248,7 +248,7 @@ rotate(rx?: number, ry?: number): Matrix2D
 
 > **说明：**
 >
-> 从API version 8开始支持，从API version 10开始废弃。建议使用[rotate](#rotate10)替代。
+> 从API version 8开始支持，从API version 10开始废弃。建议使用[rotate()](#rotate10)替代。
 
 **卡片能力：** 从API version 9开始，该接口支持在ArkTS卡片中使用。该接口为空接口。
 
@@ -308,8 +308,6 @@ struct Rotate {
 rotate(degree: number, rx?: number, ry?: number): Matrix2D
 
 以旋转点为中心，对当前矩阵进行左乘旋转运算。常用于图形旋转动画或图片旋转处理等场景。
-
-**模型约束：** 此接口仅可在Stage模型下使用。
 
 **卡片能力：** 从API version 10开始，该接口支持在ArkTS卡片中使用。
 

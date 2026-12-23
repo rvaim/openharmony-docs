@@ -71,16 +71,32 @@
 
 5. 在CryptoAbility.ets文件中导入依赖包，自定义类继承[CryptoExtensionAbility](../../reference/apis-universal-keystore-kit/js-apis-CryptoExtensionAbility.md)组件并按需实现其中的接口函数。此处给出实现参考，与底层驱动的调用对应关系参见下文。
 
-   ```ts
-   import { huks, huksExternalCrypto, CryptoExtensionAbility, HuksCryptoExtensionCertInfo, HuksCryptoExtensionResult, HuksCryptoExtensionResultCode } from '@kit.UniversalKeystoreKit';
-   import { util } from '@kit.ArkTS';
+   ``` TypeScript
+   import { huks, huksExternalCrypto, CryptoExtensionAbility, HuksCryptoExtensionResult, HuksCryptoExtensionParam, HuksCryptoExtensionParams } from '@kit.UniversalKeystoreKit';
    import { cryptoFramework } from '@kit.CryptoArchitectureKit';
-   import { deviceInfo } from '@kit.BasicServicesKit';
+
+   // 底层UKey句柄的实际结构。根据实际情况定义，此处仅做参考
+   interface DriverHandle {
+     ukeyHandle: number;
+   }
+
+   // 会话中间数据。根据实际情况定义，此处仅做参考
+   interface SessionState {
+     algorithm: string;
+     keySize: number;
+     purpose: number;
+   }
+
+   // 底层UKey返回的错误结构。根据实际情况定义，此处仅做参考
+   interface UKeyDriverError {
+     driverCode: number;
+     errorDesc?: string;
+   }
 
    export class CryptoExtension extends CryptoExtensionAbility {
      // 建议的状态管理机制，仅供参考
      // 1. 句柄映射表：key = "${uid}:${handle}"，value = 底层UKey句柄
-     private handleMap: Map<string, YourDriverHandle> = new Map();
+     private handleMap: Map<string, DriverHandle> = new Map();
 
      // 2. 会话状态表：key = "${uid}:${sessionHandle}"，value = 会话中间数据
      private sessionMap: Map<string, SessionState> = new Map();
@@ -100,18 +116,17 @@
      private extractUid(params: Array<huksExternalCrypto.HuksExternalCryptoParam> | HuksCryptoExtensionParam[]): string | undefined {
        const arr = params as Array<huksExternalCrypto.HuksExternalCryptoParam>;
        const param = arr.find(p =>
-         p.tag === huksExternalCrypto.HuksExternalCryptoTag.HUKS_EXT_CRYPTO_TAG_UID
+       p.tag === huksExternalCrypto.HuksExternalCryptoTag.HUKS_EXT_CRYPTO_TAG_UID
        );
        return param?.value?.toString();
      }
 
      // 从huks.HuksOptions/HuksCryptoExtensionParams类型params中提取UID
      private extractUidFromSessionParams(params: huks.HuksOptions | HuksCryptoExtensionParams): string | undefined {
-       const props = (params as huks.HuksOptions).properties as Array<huksExternalCrypto.HuksExternalCryptoParam> | undefined;
+       const props = (params as huks.HuksOptions).properties;
        if (!props) return undefined;
-       const param = props.find(p =>
-         p.tag === huksExternalCrypto.HuksExternalCryptoTag.HUKS_EXT_CRYPTO_TAG_UID
-       );
+       const uidTag = huksExternalCrypto.HuksExternalCryptoTag.HUKS_EXT_CRYPTO_TAG_UID as number;
+       const param = props.find(p => (p.tag as number) === uidTag);
        return param?.value?.toString();
      }
 
@@ -127,7 +142,7 @@
      }
 
      // 统一错误返回辅助
-     private failResult(result: HuksCryptoExtensionResult, code: number, error?: unknown): HuksCryptoExtensionResult {
+     private failResult(result: HuksCryptoExtensionResult, code: number, error?: UKeyDriverError): HuksCryptoExtensionResult {
        result.resultCode = code;
        if (error !== undefined) {
          result.errInfo = {
@@ -146,9 +161,9 @@
 
 ### 调用onOpenResource打开资源
 
-onOpenResource用于打开指定资源（如建立会话或连接），handle为资源句柄。当调用成功时，返回值中的resultCode成员需设置为0，handle成员非空；调用失败时，resultCode携带错误码信息。
+从API版本22开始，onOpenResource用于打开指定资源（如建立会话或连接），handle为资源句柄。当调用成功时，返回值中的resultCode成员需设置为0，handle成员非空；调用失败时，resultCode携带错误码信息。
 
-   ```ts
+   ``` TypeScript
    onOpenResource(resourceId: string, params: Array<huksExternalCrypto.HuksExternalCryptoParam>): Promise<HuksCryptoExtensionResult> {
      const result: HuksCryptoExtensionResult = {
        resultCode: HuksCryptoExtensionResultCode.HUKS_CRYPTO_EXTENSION_ERR_EXTENSION_FAIL,
@@ -203,9 +218,9 @@ onOpenResource用于打开指定资源（如建立会话或连接），handle为
 
 ### 调用onCloseResource关闭资源
 
-onCloseResource用于关闭指定资源（如释放会话或连接）,handle为待关闭资源的句柄。当调用成功时，返回值中的resultCode成员需设置为0；调用失败时，resultCode携带错误码信息。
+从API版本22开始，onCloseResource用于关闭指定资源（如释放会话或连接）,handle为待关闭资源的句柄。当调用成功时，返回值中的resultCode成员需设置为0；调用失败时，resultCode携带错误码信息。
 
-   ```ts
+   ``` TypeScript
    onCloseResource(handle: string, params: Array<huksExternalCrypto.HuksExternalCryptoParam> | HuksCryptoExtensionParam[]): Promise<HuksCryptoExtensionResult> {
      const result: HuksCryptoExtensionResult = {
        resultCode: HuksCryptoExtensionResultCode.HUKS_CRYPTO_EXTENSION_ERR_EXTENSION_FAIL,
@@ -239,11 +254,11 @@ onCloseResource用于关闭指定资源（如释放会话或连接）,handle为�
 
 ### 调用onGetProperty获取资源信息
 
-onGetProperty用于获取指定资源的属性信息，handle为资源句柄，propertyId为待获取的属性标识。当调用成功时，返回值中的resultCode成员需设置为0，返回值中的property成员包含属性信息。调用失败时，resultCode携带错误码信息。
+从API版本22开始，onGetProperty用于获取指定资源的属性信息，handle为资源句柄，propertyId为待获取的属性标识。当调用成功时，返回值中的resultCode成员需设置为0，返回值中的property成员包含属性信息。调用失败时，resultCode携带错误码信息。
 
 在onGetProperty中必须实现导出公钥功能，以便上游业务使用PIN加密传输并完成PIN码认证。加密算法支持RSA、SM2等。当入参propertyId为SKF_ExportPublicKey时，返回的公钥信息采用JSON格式，包含以下4个必选字段，分别是publicKey（公钥数据）、algo（算法类型及密钥长度）、transformation（密码学操作参数，如填充模式）、size（公钥数据长度）。具体实现可参考下方示例代码中onGetProperty接口的相关部分。
 
-   ```ts
+   ``` TypeScript
    onGetProperty(handle: string, propertyId: string, params: Array<huksExternalCrypto.HuksExternalCryptoParam> | HuksCryptoExtensionParam[]): Promise<HuksCryptoExtensionResult> {
      const result: HuksCryptoExtensionResult = {
        resultCode: HuksCryptoExtensionResultCode.HUKS_CRYPTO_EXTENSION_ERR_EXTENSION_FAIL,
@@ -306,7 +321,7 @@ onGetProperty用于获取指定资源的属性信息，handle为资源句柄，p
 
 ### 调用onAuthUkeyPin验证PIN码
 
-onAuthUkeyPin用于在使用私钥进行签名之前验证PIN码。加密后的PIN码通过param中传入[HUKS_EXT_CRYPTO_TAG_UKEY_PIN](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptotag)参数携带，需使用onGetProperty中保存的私钥进行解密。
+从API版本22开始，onAuthUkeyPin用于在使用私钥进行签名之前验证PIN码。加密后的PIN码通过param中传入[HUKS_EXT_CRYPTO_TAG_UKEY_PIN](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptotag)参数携带，需使用onGetProperty中保存的私钥进行解密。
 
 - **验证成功**：当PIN码校验成功时，返回值中的resultCode成员需设置为0，返回值中的authState设置为[HUKS_EXT_CRYPTO_PIN_AUTH_SUCCEEDED](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalpinauthstate)。
 
@@ -314,7 +329,7 @@ onAuthUkeyPin用于在使用私钥进行签名之前验证PIN码。加密后的P
 
 - **UKey锁住**：当重试次数为0时，resultCode设置为[HUKS_CRYPTO_EXTENSION_ERR_PIN_LOCKED](../../reference/apis-universal-keystore-kit/js-apis-CryptoExtensionAbility.md#hukscryptoextensionresultcode)，authState设置为[HUKS_EXT_CRYPTO_PIN_LOCKED](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalpinauthstate)。
 
-   ```ts
+   ``` TypeScript
    onAuthUkeyPin(handle: string, params: Array<huksExternalCrypto.HuksExternalCryptoParam> | HuksCryptoExtensionParam[]): Promise<HuksCryptoExtensionResult> {
      const result: HuksCryptoExtensionResult = {
        resultCode: HuksCryptoExtensionResultCode.HUKS_CRYPTO_EXTENSION_ERR_EXTENSION_FAIL,
@@ -382,9 +397,9 @@ onAuthUkeyPin用于在使用私钥进行签名之前验证PIN码。加密后的P
 
 ### 调用onGetUkeyPinAuthState查询PIN码认证状态
 
-onGetUkeyPinAuthState用于查询PIN码认证状态。当调用成功时，返回值中的resultCode成员需设置为0，返回值中的authState设置为对应的认证状态。调用失败时，resultCode携带错误码信息。
+从API版本22开始，onGetUkeyPinAuthState用于查询PIN码认证状态。当调用成功时，返回值中的resultCode成员需设置为0，返回值中的authState设置为对应的认证状态。调用失败时，resultCode携带错误码信息。
 
-   ```ts
+   ``` TypeScript
    onGetUkeyPinAuthState(handle: string, params: Array<huksExternalCrypto.HuksExternalCryptoParam> | HuksCryptoExtensionParam[]): Promise<HuksCryptoExtensionResult> {
     const result: HuksCryptoExtensionResult = {
       resultCode: HuksCryptoExtensionResultCode.HUKS_CRYPTO_EXTENSION_ERR_EXTENSION_FAIL,
@@ -406,9 +421,9 @@ onGetUkeyPinAuthState用于查询PIN码认证状态。当调用成功时，返�
 
 ### 调用onClearUkeyPinAuthState重置PIN码状态
 
-onClearUkeyPinAuthState用于重置PIN码认证状态。当调用成功时，返回值中的resultCode成员需设置为0。调用失败时，resultCode携带错误码信息。
+从API版本22开始，onClearUkeyPinAuthState用于重置PIN码认证状态。当调用成功时，返回值中的resultCode成员需设置为0。调用失败时，resultCode携带错误码信息。
 
-   ```ts
+   ``` TypeScript
    onClearUkeyPinAuthState(handle: string, params: Array<huksExternalCrypto.HuksExternalCryptoParam> | HuksCryptoExtensionParam[]): Promise<HuksCryptoExtensionResult> {
     const result: HuksCryptoExtensionResult = {
       resultCode: HuksCryptoExtensionResultCode.HUKS_CRYPTO_EXTENSION_ERR_EXTENSION_FAIL,
@@ -429,9 +444,9 @@ onClearUkeyPinAuthState用于重置PIN码认证状态。当调用成功时，返
 
 ### 调用onInitSession初始化密钥会话
 
-onInitSession用于初始化密钥会话。当调用成功时，返回值中的resultCode成员需设置为0，handle成员非空。调用失败时，resultCode携带错误码信息。
+从API版本22开始，onInitSession用于初始化密钥会话。当调用成功时，返回值中的resultCode成员需设置为0，handle成员非空。调用失败时，resultCode携带错误码信息。
 
-   ```ts
+   ``` TypeScript
    onInitSession(handle: string, params: huks.HuksOptions | HuksCryptoExtensionParams): Promise<HuksCryptoExtensionResult> {
      const result: HuksCryptoExtensionResult = {
        resultCode: HuksCryptoExtensionResultCode.HUKS_CRYPTO_EXTENSION_ERR_EXTENSION_FAIL,
@@ -487,9 +502,9 @@ onInitSession用于初始化密钥会话。当调用成功时，返回值中的r
 
 ### 调用onUpdateSession分段传输数据
 
-onUpdateSession用于分段传输大批量数据。当调用成功时，返回值中的resultCode成员需设置为0。调用失败时，resultCode携带错误码信息。
+从API版本22开始，onUpdateSession用于分段传输大批量数据。当调用成功时，返回值中的resultCode成员需设置为0。调用失败时，resultCode携带错误码信息。
 
-   ```ts
+   ``` TypeScript
    onUpdateSession(initHandle: string, params: huks.HuksOptions | HuksCryptoExtensionParams): Promise<HuksCryptoExtensionResult> {
      const result: HuksCryptoExtensionResult = {
        resultCode: HuksCryptoExtensionResultCode.HUKS_CRYPTO_EXTENSION_ERR_EXTENSION_FAIL,
@@ -522,9 +537,9 @@ onUpdateSession用于分段传输大批量数据。当调用成功时，返回�
 
 ### 调用onFinishSession完成数据传输
 
-onFinishSession用于传输最后一段明文，在验签操作中用于传输签名。当调用成功时，返回值中的resultCode成员需设置为0。调用失败时，resultCode携带错误码信息。
+从API版本22开始，onFinishSession用于传输最后一段明文，在验签操作中用于传输签名。当调用成功时，返回值中的resultCode成员需设置为0。调用失败时，resultCode携带错误码信息。
 
-   ```ts
+   ``` TypeScript
    onFinishSession(initHandle: string, params: huks.HuksOptions | HuksCryptoExtensionParams): Promise<HuksCryptoExtensionResult> {
      const result: HuksCryptoExtensionResult = {
        resultCode: HuksCryptoExtensionResultCode.HUKS_CRYPTO_EXTENSION_ERR_EXTENSION_FAIL,
@@ -560,9 +575,9 @@ onFinishSession用于传输最后一段明文，在验签操作中用于传输�
 
 ### 调用onExportCertificate查询证书
 
-onExportCertificate用于查询某个resourceId下的证书。可以通过解析参数[HUKS_EXT_CRYPTO_TAG_PURPOSE](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptotag)获取业务希望的证书类型。如未指定，密钥管理扩展应用实现方需设置默认类型（建议签名证书）。
+从API版本22开始，onExportCertificate用于查询某个resourceId下的证书。可以通过解析参数[HUKS_EXT_CRYPTO_TAG_PURPOSE](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptotag)获取业务希望的证书类型。如未指定，密钥管理扩展应用实现方需设置默认类型（建议签名证书）。
 
-   ```ts
+   ``` TypeScript
    onExportCertificate(resourceId: string, params?: Array<huksExternalCrypto.HuksExternalCryptoParam> | HuksCryptoExtensionParam[]): Promise<HuksCryptoExtensionResult> {
     const result: HuksCryptoExtensionResult = {
       resultCode: HuksCryptoExtensionResultCode.HUKS_CRYPTO_EXTENSION_ERR_EXTENSION_FAIL,
@@ -589,9 +604,9 @@ onExportCertificate用于查询某个resourceId下的证书。可以通过解析
 
 ### 调用onEnumCertificates查询证书列表
 
-onEnumCertificates用于枚举证书列表。当调用成功时，返回值中的resultCode成员需设置为0，返回值中的certs成员包含证书列表（类型为Array<[HuksCryptoExtensionCertInfo](../../reference/apis-universal-keystore-kit/js-apis-CryptoExtensionAbility.md#hukscryptoextensioncertinfo)>）。调用失败时，resultCode携带错误码信息。
+从API版本22开始，onEnumCertificates用于枚举证书列表。当调用成功时，返回值中的resultCode成员需设置为0，返回值中的certs成员包含证书列表（类型为Array<[HuksCryptoExtensionCertInfo](../../reference/apis-universal-keystore-kit/js-apis-CryptoExtensionAbility.md#hukscryptoextensioncertinfo)>）。调用失败时，resultCode携带错误码信息。
 
-   ```ts
+   ``` TypeScript
    onEnumCertificates(params?: Array<huksExternalCrypto.HuksExternalCryptoParam> | HuksCryptoExtensionParam[]): Promise<HuksCryptoExtensionResult> {
     let result: HuksCryptoExtensionResult = {
       resultCode: HuksCryptoExtensionResultCode.HUKS_CRYPTO_EXTENSION_ERR_EXTENSION_FAIL,
@@ -620,7 +635,7 @@ onEnumCertificates用于枚举证书列表。当调用成功时，返回值中�
 
 从API版本26.0.0开始，onImportCertificate用于导入证书到密钥管理扩展服务中。certInfo包含待导入的证书信息，包括证书用途、资源ID和证书数据。当调用成功时，返回值中的resultCode成员设置为0。调用失败时，resultCode携带错误码信息。
 
-   ```ts
+   ``` TypeScript
    onImportCertificate(handle: string, params: HuksCryptoExtensionParam[], certInfo: HuksCryptoExtensionCertInfo): Promise<HuksCryptoExtensionResult> {
      const result: HuksCryptoExtensionResult = {
        resultCode: HuksCryptoExtensionResultCode.HUKS_CRYPTO_EXTENSION_ERR_EXTENSION_FAIL,
@@ -652,7 +667,7 @@ onEnumCertificates用于枚举证书列表。当调用成功时，返回值中�
 
 从API版本26.0.0开始，onSetProperty用于执行设置属性操作，handle为资源句柄，propertyId为待设置的属性标识，操作参数在params中传入。当调用成功时，返回值中的resultCode成员需设置为0，表示设置属性成功。调用失败时，resultCode携带错误码信息。
 
-   ```ts
+   ``` TypeScript
    onSetProperty(handle: string, propertyId: string, params: HuksCryptoExtensionParam[]): Promise<HuksCryptoExtensionResult> {
     let result: HuksCryptoExtensionResult = {
       resultCode: HuksCryptoExtensionResultCode.HUKS_CRYPTO_EXTENSION_ERR_EXTENSION_FAIL,
@@ -684,7 +699,7 @@ onEnumCertificates用于枚举证书列表。当调用成功时，返回值中�
 
 从API版本26.0.0开始，onGetResourceId用于获取密钥扩展能力的资源ID。当调用成功时，返回值中的resultCode成员需设置为0，resourceId成员非空。调用失败时，resultCode携带错误码信息。
 
-   ```ts
+   ``` TypeScript
    onGetResourceId(params: HuksCryptoExtensionParam[]): Promise<HuksCryptoExtensionResult> {
      const result: HuksCryptoExtensionResult = {
        resultCode: HuksCryptoExtensionResultCode.HUKS_CRYPTO_EXTENSION_ERR_EXTENSION_FAIL,
@@ -721,7 +736,7 @@ onEnumCertificates用于枚举证书列表。当调用成功时，返回值中�
 
 从API版本26.0.0开始，onGenerateKeyItem用于在密钥管理扩展服务中生成密钥对。params中的参数为可选参数，由密钥管理扩展应用实现方定义支持范围。如未传入相应参数，密钥管理扩展应用实现方需设置默认行为。当调用成功时，返回值中的resultCode成员需设置为0；调用失败时，resultCode携带错误码信息。
 
-   ```ts
+   ``` TypeScript
    onGenerateKeyItem(handle: string, params: HuksCryptoExtensionParam[]): Promise<HuksCryptoExtensionResult> {
     const result: HuksCryptoExtensionResult = {
       resultCode: HuksCryptoExtensionResultCode.HUKS_CRYPTO_EXTENSION_ERR_EXTENSION_FAIL,
@@ -761,7 +776,7 @@ onEnumCertificates用于枚举证书列表。当调用成功时，返回值中�
 
 从API版本26.0.0开始，onExportKeyItem用于导出指定密钥的公钥。params中的参数为可选参数，由密钥管理扩展应用定义支持范围。如未传入相应参数，密钥管理扩展应用实现方需设置默认行为。推荐传入密钥用途（HUKS_TAG_PURPOSE）参数，以便导出指定用途的公钥。当调用成功时，返回值中的resultCode成员需设置为0，outData携带导出的公钥数据；调用失败时，resultCode携带错误码信息。
 
-   ```ts
+   ``` TypeScript
    onExportKeyItem(handle: string, params: HuksCryptoExtensionParam[]): Promise<HuksCryptoExtensionResult> {
     const result: HuksCryptoExtensionResult = {
       resultCode: HuksCryptoExtensionResultCode.HUKS_CRYPTO_EXTENSION_ERR_EXTENSION_FAIL,
@@ -799,7 +814,7 @@ onEnumCertificates用于枚举证书列表。当调用成功时，返回值中�
 
 从API版本26.0.0开始，onImportWrappedKeyItem用于导入加密封装的密钥对。params中的参数为可选参数，由密钥管理扩展应用实现方定义支持范围。如未传入相应参数，密钥管理扩展应用实现方需设置默认行为。wrappedHandle用于指定解封密钥的密钥资源句柄，wrappedKey为封装密钥数据。当调用成功时，返回值中的resultCode成员需设置为0；调用失败时，resultCode携带错误码信息。
 
-   ```ts
+   ``` TypeScript
    onImportWrappedKeyItem(handle: string, wrappingHandle: string, params: HuksCryptoExtensionParam[], wrappedKey: Uint8Array): Promise<HuksCryptoExtensionResult> {
     const result: HuksCryptoExtensionResult = {
       resultCode: HuksCryptoExtensionResultCode.HUKS_CRYPTO_EXTENSION_ERR_EXTENSION_FAIL,

@@ -220,7 +220,7 @@ createIntersectionObserver(param?:  ObserverParam): Observer
 
 | 参数名   | 参数类型          | 必填   | 描述             |
 | ----- | ------------- | ---- | -------------- |
-| param | ObserverParam | -    | 获取observer的回调。 |
+| param | ObserverParam | 否    | 获取observer的回调。 |
 
   **表6** ObserverParam对象说明<sup>6+</sup>
 

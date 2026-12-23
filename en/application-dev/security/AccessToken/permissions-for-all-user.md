@@ -6,7 +6,6 @@
 <!--Designer: @linshuqing; @hehehe-li-->
 <!--Tester: @leiyuqian-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=85e783728a95eed12292a72918842dfb2bf0bbc4 translatedAt=2026-10-30T08:56:46.445Z pushedAt=2026-10-31T00:40:12.188Z nl=1 -->
 
 All the permissions in this topic are available to all applications and granted by the user.
 
@@ -65,9 +64,11 @@ For example, the application can determine whether the user is in motion or to r
 
 **Authorization mode**: user_grant
 
-**Supported devices**: phone | PCs/2-in-1 devices | tablets | TV | wearable
+**Supported devices**: phones | PCs/2-in-1 devices | tablets | TVs | wearables | cars
 
 **Valid since**: 7
+
+**Changelog**: Since API version 26.0.1, this permission is also available on cars.
 
 ## ohos.permission.CAMERA
 
@@ -171,9 +172,11 @@ Allows an application to obtain users' health data, such as heart rate.
 
 **Authorization mode**: user_grant
 
-**Supported devices**: phone | PCs/2-in-1 devices | tablets | TV | wearable
+**Supported devices**: phones | PCs/2-in-1 devices | tablets | TVs | wearables | cars
 
 **Valid since**: 7
+
+**Changelog**: Since API version 26.0.1, this permission is also available on cars.
 
 ## ohos.permission.ACCESS_NEARLINK
 

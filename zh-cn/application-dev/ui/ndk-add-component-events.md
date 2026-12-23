@@ -282,6 +282,7 @@ nodeAPI->unregisterNodeEventReceiver();
                        auto type = OH_ArkUI_UIInputEvent_GetAction(uiInputEvent);
                        onTouch_(type, x, y);
                    }
+                   break;
                }
                case NODE_EVENT_ON_DISAPPEAR: {
                    if (onDisappear_) {
@@ -725,10 +726,10 @@ void onColorModeChange(ArkUI_SystemColorMode colorMode, void *userData)
     ColorModeInfo* info = static_cast<ColorModeInfo*>(userData);
     if (colorMode == ARKUI_SYSTEM_COLOR_MODE_LIGHT) {
         OH_LOG_Print(LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "[Sample_NdkAddInteractionEvent]",
-                     "NdkAddInteractionEvent_Light mode: ", info->lightMsg);
+                     "NdkAddInteractionEvent_Light mode: %{public}s", info->lightMsg);
     } else if (colorMode == ARKUI_SYSTEM_COLOR_MODE_DARK) {
         OH_LOG_Print(LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "[Sample_NdkAddInteractionEvent]",
-                     "NdkAddInteractionEvent_Dark mode: ", info->darkMsg);
+                     "NdkAddInteractionEvent_Dark mode: %{public}s", info->darkMsg);
     }
 }
 

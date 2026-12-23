@@ -38,7 +38,7 @@
 
 | 名称                                                         | 描述                                                         |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| [OH_PreferencesOption *OH_PreferencesOption_Create(void)](#oh_preferencesoption_create) | 创建一个Preferences配置选项的[OH_PreferencesOption](capi-preferences-oh-preferencesoption.md)实例对象以及指向它的指针。<br>当不再需要使用指针时，请使用[OH_PreferencesOption_Destroy](capi-oh-preferences-option-h.md#oh_preferencesoption_destroy)销毁实例对象，否则会导致内存泄漏。 |
+| [OH_PreferencesOption *OH_PreferencesOption_Create(void)](#oh_preferencesoption_create) | 创建一个Preferences配置选项的[OH_PreferencesOption](capi-preferences-oh-preferencesoption.md)实例对象以及指向它的指针。<br>当不再需要使用指针时，请使用[OH_PreferencesOption_Destroy()](capi-oh-preferences-option-h.md#oh_preferencesoption_destroy)销毁实例对象，否则会导致内存泄漏。 |
 | [int OH_PreferencesOption_SetFileName(OH_PreferencesOption *option, const char *fileName)](#oh_preferencesoption_setfilename) | 设置Preferences配置选项[OH_PreferencesOption](capi-preferences-oh-preferencesoption.md)实例对象的文件名称。 |
 | [int OH_PreferencesOption_SetBundleName(OH_PreferencesOption *option, const char *bundleName)](#oh_preferencesoption_setbundlename) | 设置Preferences配置选项[OH_PreferencesOption](capi-preferences-oh-preferencesoption.md)实例对象的包名称。 |
 | [int OH_PreferencesOption_SetDataGroupId(OH_PreferencesOption *option, const char *dataGroupId)](#oh_preferencesoption_setdatagroupid) | 设置Preferences配置选项[OH_PreferencesOption](capi-preferences-oh-preferencesoption.md)实例对象的应用组ID。<br>设置应用组ID后，会指定在此应用组ID对应的沙箱路径下创建Preferences实例。应用组ID需要向应用市场获取，暂不支持。<br>当传入的应用组ID为空字符串时，默认在本应用沙箱目录下创建Preferences实例。 |
@@ -63,7 +63,7 @@ enum Preferences_StorageType
 
 | 枚举项                      | 描述                                                         |
 | --------------------------- | ------------------------------------------------------------ |
-| PREFERENCES_STORAGE_XML = 0 | XML存储模式，对数据的操作发生在内存中，调用[OH_Preferences_Close](capi-oh-preferences-h.md#oh_preferences_close)时落盘，不支持多进程。 |
+| PREFERENCES_STORAGE_XML = 0 | XML存储模式，对数据的操作发生在内存中，调用[OH_Preferences_Close()](capi-oh-preferences-h.md#oh_preferences_close)时落盘，不支持多进程。 |
 | PREFERENCES_STORAGE_GSKV    | GSKV存储模式，对数据的操作实时落盘，可支持多进程。             |
 
 ## 函数说明
@@ -76,7 +76,7 @@ OH_PreferencesOption *OH_PreferencesOption_Create(void)
 
 **描述**
 
-创建一个Preferences配置选项的[OH_PreferencesOption](capi-preferences-oh-preferencesoption.md)实例对象以及指向它的指针。<br>当不再需要使用指针时，请使用[OH_PreferencesOption_Destroy](capi-oh-preferences-option-h.md#oh_preferencesoption_destroy)销毁实例对象，否则会导致内存泄漏。
+创建一个Preferences配置选项的[OH_PreferencesOption](capi-preferences-oh-preferencesoption.md)实例对象以及指向它的指针。<br>当不再需要使用指针时，请使用[OH_PreferencesOption_Destroy()](capi-oh-preferences-option-h.md#oh_preferencesoption_destroy)销毁实例对象，否则会导致内存泄漏。
 
 **起始版本：** 13
 
@@ -114,7 +114,7 @@ int OH_PreferencesOption_SetFileName(OH_PreferencesOption *option, const char *f
 
 **参考：**
 
-OH_Preferences_ErrCode
+[OH_Preferences_ErrCode](capi-oh-preferences-err-code-h.md#oh_preferences_errcode)
 
 ### OH_PreferencesOption_SetBundleName()
 
@@ -242,7 +242,7 @@ int32_t OH_PreferencesOption_GetSharedMapSize(OH_PreferencesOption *option)
 
 | 类型   | 说明                                                         |
 | ------ | ------------------------------------------------------------ |
-| int32_t | 返回共享缓存文件大小，单位为KB。若未调用[OH_PreferencesOption_SetSharedMapSize](#oh_preferencesoption_setsharedmapsize)设置或入参option无效，则返回0。|
+| int32_t | 返回共享缓存文件大小，单位为KB。若未调用[OH_PreferencesOption_SetSharedMapSize()](#oh_preferencesoption_setsharedmapsize)设置或入参option无效，则返回0。|
 
 ### OH_PreferencesOption_Destroy()
 

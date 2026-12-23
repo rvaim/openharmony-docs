@@ -2,11 +2,11 @@
 
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @yihao-lin; @liyi0903; @mayaolll-->
+<!--Owner: @zhou-chaobo; @liyi0903; @huangxiaolinabc-->
 <!--Designer: @piggyguy; @liyi0903; @fangzhiyuan1-->
 <!--Tester: @fredyuan912-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=4cffd417ce4153840a6f1321b4778e89f34ef96c translatedAt=2026-08-05T03:09:16.081Z pushedAt=2026-08-06T01:03:36.547Z -->
+<!-- md-trans-meta sourceCommit=7dfd5e73ad64987e222f3b90166777e2d728c0c3 translatedAt=2026-12-21T09:32:06.815Z pushedAt=2026-12-22T01:41:00.360Z nl=1 -->
 
 This section summarizes other ArkUI UIContext-related interfaces, which are used to describe component target nodes, page information, OverlayManager initialization parameters, gesture trigger information, Swiper content area information, and more.
 
@@ -40,8 +40,8 @@ Represents the page information of the router or navigation destination. If ther
 
 | Name| Type| Read-Only| Optional| Description|
 | -------- | -------- | -------- |-------- | -------- |
-| routerPageInfo | observer.[RouterPageInfo](js-apis-arkui-observer.md#routerpageinfo) | No|Yes| Router information.|
-| navDestinationInfo | observer.[NavDestinationInfo](js-apis-arkui-observer.md#navdestinationinfo) | No|Yes| Navigation destination information.|
+| routerPageInfo | observer.[RouterPageInfo](js-apis-arkui-observer.md#routerpageinfo) | No | Yes | Router page information, including the routing state and page information of the current Router page. When the page is a Router page, the corresponding Router page information can be obtained through this attribute; if the current page is not a Router page, this attribute is undefined. If there is no corresponding Router page information, this attribute is undefined. |
+| navDestinationInfo | observer.[NavDestinationInfo](js-apis-arkui-observer.md#navdestinationinfo) | No | Yes | NavDestination page information, including the navigation state and page information of the current NavDestination page. When the page is a NavDestination page, the corresponding NavDestination page information can be obtained through this attribute; if the current page is not a NavDestination page, this attribute is undefined. If there is no corresponding NavDestination page information, this attribute is undefined. |
 
 ## OverlayManagerOptions<sup>15+</sup>
 
@@ -72,7 +72,7 @@ Defines the information provided when a specific gesture callback is triggered.
 
 ## GestureObserverConfigs<sup>20+</sup>
 
-Specifies the gesture callback phases to listen for (passing an empty array means no gesture callback stage is listened for). Notifications are sent only when the gesture triggers the specified phases.
+Specifies the gesture callback phases to listen for (passing an empty array means no gesture callback phase is listened for). Notifications are sent only when the gesture triggers the specified phases.
 
 **Atomic service API**: This API can be used in atomic services since API version 20.
 
@@ -84,7 +84,7 @@ Specifies the gesture callback phases to listen for (passing an empty array mean
 
 ## SwiperContentInfo<sup>22+</sup>
 
-Provides content area information of the **Swiper** component.
+Defines the content area information of the **Swiper** component, including the **Swiper** component identifier, unique ID, and information about the child components currently displayed, used to obtain the content area state of **Swiper** at runtime.
 
 **Atomic service API**: This API can be used in atomic services since API version 22.
 
@@ -92,13 +92,13 @@ Provides content area information of the **Swiper** component.
 
 | Name     | Type| Read-Only | Optional| Description                   |
 | --------- | ---- | ----- | ---- | ----------------------- |
-| id        | string  | No| No| ID of the **Swiper** component.|
+| id        | string  | No | No | ID set for the **Swiper** component through the universal attribute **id**, which is specified by you. |
 | uniqueId  | number  | No| No| Unique ID of the **Swiper** component.|
 | swiperItemInfos   | Array\<[SwiperItemInfo](#swiperiteminfo22)\> | No| No| Information about the currently visible child components within the **Swiper** container.|
 
 ## SwiperItemInfo<sup>22+</sup>
 
-Provides information about **Swiper** child components.
+Defines the information about a child component of **Swiper**, including the unique ID and index of the child component, which can be obtained through **SwiperContentInfo**.
 
 **Atomic service API**: This API can be used in atomic services since API version 22.
 
@@ -107,4 +107,40 @@ Provides information about **Swiper** child components.
 | Name     | Type| Read-Only | Optional| Description                   |
 | --------- | ---- | ----- | ---- | -----------------------|
 | uniqueId  | number | No| No| Unique ID of the **Swiper** child component.  |
-| index     | number | No| No| Index of the child component in the **Swiper** container.|
+| index     | number | No | No | Index of the child component of **Swiper**, starting from 0 and up to the number of child components of **Swiper** minus 1. |
+
+## NodeSensitiveInputInfo
+
+Defines the information reported when an input event is distributed to the node specified by **nodeIdentity** in [onNodeSensitiveInput](arkts-apis-uicontext-uiobserver.md#onnodesensitiveinput).
+
+**Since**: 26.1.0
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
+
+| Name | Type | Read-Only | Optional | Description |
+| -------- | -------- | -------- | -------- | -------- |
+| isAgent | boolean | No | No | Whether the event is generated by an agent. The value **true** indicates that the event is generated by a system agent or injected by an application with the **ohos.permission.CONTROL_COMPONENT** permission; the value **false** indicates a user-generated input event or another injected event. |
+| type | [NodeSensitiveInputEventType](arkts-apis-uicontext-e.md#nodesensitiveinputeventtype) | No | No | Type of the reported input event. |
+| touchEvent | [TouchEvent](arkui-ts/ts-universal-events-touch.md#touchevent) | No | Yes | Touch event. This parameter takes effect only when **type** is set to **NodeSensitiveInputEventType.TOUCH**; when **type** is set to another value, this parameter does not take effect and defaults to **undefined**. |
+| mouseEvent | [MouseEvent](arkui-ts/ts-universal-mouse-key.md#mouseevent) | No | Yes | Mouse event. This parameter takes effect only when **type** is set to **NodeSensitiveInputEventType.MOUSE**; when **type** is set to another value, this parameter does not take effect and defaults to **undefined**. |
+| keyEvent | [KeyEvent](arkui-ts/ts-universal-events-key.md#keyevent) | No | Yes | Key event. This parameter takes effect only when **type** is set to **NodeSensitiveInputEventType.KEY**; when **type** is set to another value, this parameter does not take effect and defaults to **undefined**. |
+
+## ApplicationShortcutCallbackInfo
+
+Callback information when an application-level shortcut key is triggered.
+
+**Since**: 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+| Name | Type | Read-Only | Optional | Description |
+| -------- | -------- | -------- | -------- | -------- |
+| uiContext | [UIContext](./arkts-apis-uicontext-uicontext.md) | No | No | UIContext of the UI instance that triggers the application-level shortcut key. |

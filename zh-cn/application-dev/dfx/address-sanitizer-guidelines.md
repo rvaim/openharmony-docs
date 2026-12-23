@@ -12,7 +12,7 @@
 
 ## 常见越界类型与影响
 
-常见地址越界类型和影响可参看[地址越界经典问题类型](https://developer.huawei.com/consumer/cn/doc/best-practices/bpta-stability-address-sanitizer-catagory)。
+常见地址越界类型和影响可参看[地址越界经典问题类型](https://developer.huawei.com/consumer/cn/doc/doccenter-app-quality/bpta-stability-address-sanitizer-category)。
 
 ## 地址越界检测原理
 
@@ -399,6 +399,30 @@ Use After Free at 0x5b46ddaff0 (0 bytes into a 16-byte allocation at 0x5b46ddaff
 * End GWP-ASan report *
 ```
 
+### 异步线程栈跟踪故障场景日志规格
+
+从API版本26.1.0开始，ASan、HWASan、UBSan、GWP-ASan的故障日志新增异步栈、ArkTS栈以及函数名解析能力：当异步线程发生地址越界后，日志会把提交该异步任务的线程栈也打印出来，帮助定位由异步任务提交者造成的地址越界问题；同时在调用栈中解析并展示ArkTS源码帧，与native帧共同构成跨语言调用链；并解析展示native函数名及偏移，便于快速定位代码位置。
+
+异步线程栈跟踪功能的生成原理与开启规则与进程崩溃侧一致，详见[CPP Crash日志规格-异步线程栈跟踪故障场景日志规格](cppcrash-guidelines.md#异步线程栈跟踪故障场景日志规格)。地址越界线程的调用栈与其提交线程的调用栈通过`SubmitterStacktrace`字符串分隔。
+
+以ASan故障日志为例，提交者调用栈的核心内容如下：
+
+```text
+...
+========SubmitterStacktrace========       <- 异步任务执行线程地址越界时打印提交者调用栈
+    #0 0x5a6e727a4c  (/system/lib64/ndk/libffrt.so+0xa7a4c)(ffrt::HDependenceManager::onSubmit(bool, void*&, ffrt_function_header_t*, ffrt_deps_t const*, ffrt_deps_t const*, ffrt::task_attr_private const*, bool)+1332) (BuildId: 3be0e7cf857b79b8569d3a87112d5d1d)
+    #1 0x5a6e6b2fa8  (/system/lib64/ndk/libffrt.so+0x32fa8)(ffrt_submit_h_base+120) (BuildId: 3be0e7cf857b79b8569d3a87112d5d1d)  <- 函数名解析
+    #2 0x7c24ae063c  (/data/storage/el1/bundle/libs/arm64/libentry.so+0x72063c)(XsanRunFfrt(napi_env__*, void (*)())+436) (BuildId: 293027d6da6f07cd0f05982bb7c55b37b7234699)
+    #3 0x7c24ae1388  (/data/storage/el1/bundle/libs/arm64/libentry.so+0x721388)(TriggerASanHeapOverflowFfrt(napi_env__*, napi_callback_info__*)+28) (BuildId: 293027d6da6f07cd0f05982bb7c55b37b7234699)
+    #4 0x7af5332170  (/system/lib64/platformsdk/libace_napi.z.so+0x72170)(panda::JSValueRef ArkNativeFunctionCallBack<true>(panda::JsiRuntimeCallInfo*)+288) (BuildId: c0c402d8e0e9b56b5adbf5f40eb3189c)
+    #5 0x7f91637020  (/system/lib64/module/arkcompiler/stub.an+0xd93020)(RTStub_PushCallArgsAndDispatchNative+36)
+    #6 0x7f914ca6a4  (/system/lib64/module/arkcompiler/stub.an+0xc266a4)(BCStub_HandleCallthis0Imm8V8StwCopy+392)
+    #7 anonymous entry (entry/src/main/ets/pages/page_second/page_third_xsan/xsan_vodAdd.ets:455:30)  <- ArkTS源码帧
+    #8 0x7afb6b6e9c  (/system/lib64/platformsdk/libark_jsruntime.so+0x336e9c)(panda::ecmascript::JSFunction::Call(panda::ecmascript::EcmaRuntimeCallInfo*)+1336) (BuildId: 2392f15e89e1924e4e6cacfed3440296)
+    #9 0x7afb6a5ae8  (/system/lib64/platformsdk/libark_jsruntime.so+0x325ae8)(panda::FunctionRef::Call(panda::ecmascript::EcmaVM const*, panda::Local<panda::JSValueRef>, panda::Local<panda::JSValueRef> const*, int, bool)+608) (BuildId: 2392f15e89e1924e4e6cacfed3440296)
+...
+```
+
 ## AddrSanitizer聚类
 
 ### 聚类简介
@@ -422,7 +446,7 @@ Use After Free at 0x5b46ddaff0 (0 bytes into a 16-byte allocation at 0x5b46ddaff
 
    - GWP-ASan
 
-     在[GWP-ASan日志](#gwp-asan日志规格)中，故障类型根据原始日志中包含"at"的行提取。可能的故障类型包括Use After Free、Double Free、Invalid (Wild) Free等，详细类型说明可参考[GWP-ASan异常检测类型](https://developer.huawei.com/consumer/cn/doc/best-practices/bpta-stability-gwpasan-detection#section73731529454)。
+     在[GWP-ASan日志](#gwp-asan日志规格)中，故障类型根据原始日志中包含"at"的行提取。可能的故障类型包括Use After Free、Double Free、Invalid (Wild) Free等，详细类型说明可参考[GWP-ASan异常检测类型](https://developer.huawei.com/consumer/cn/doc/doccenter-app-quality/bpta-stability-gwpasan-detection#gwp-asan异常检测类型)。
 
    - ASan/HWASan/MemDebug
 
