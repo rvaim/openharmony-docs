@@ -108,7 +108,7 @@ struct OverlayExample {
         if (this.contentArray.length > 0) {
           this.overlayNode.removeComponentContent(this.contentArray.pop());
         } else {
-          console.info('No overlay to close, contenArray is empty');
+          console.info('No overlay to close, contentArray is empty');
         }
       })
     }
