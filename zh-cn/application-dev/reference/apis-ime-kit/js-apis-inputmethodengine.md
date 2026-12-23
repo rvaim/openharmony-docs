@@ -4944,7 +4944,7 @@ sendPrivateCommand(commandData: Record&lt;string, CommandDataType&gt;): Promise&
 
 | 参数名      | 类型                            | 必填 | 说明       |
 | ----------- | ------------------------------- | ---- | ---------- |
-| commandData | Record<string, [CommandDataType](#commanddatatype12)> | 是   | 私有数据。总大小限制32KB，数量限制5条。默认发送给文本框，若需发送给桌面应用，请在数据中携带一条{'sys_cmd':1}数据。 |
+| commandData | Record&lt;string, [CommandDataType](#commanddatatype12)&gt; | 是   | 私有数据。总大小限制32KB，数量限制5条。默认发送给文本框，若需发送给桌面应用，请在数据中携带一条{'sys_cmd':1}数据。 |
 
 **返回值：**
 
