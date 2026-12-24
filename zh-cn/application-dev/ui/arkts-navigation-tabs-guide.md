@@ -330,6 +330,14 @@ export struct AgeFriendlyTabs {
   @State showBuilderTab: boolean = false;
   @State fontSize: number = 15;
 
+  showToast(message: string): void {
+    try {
+      this.getUIContext().getPromptAction().showToast({ message: message });
+    } catch (err) {
+      hilog.error(DOMAIN, TAG, `showToast fail, message is ${(err as BusinessError).message}`);
+    }
+  }
+
   setFontScale(scale: number): void {
     try {
       this.getUIContext().getHostContext()?.getApplicationContext().setFontSizeScale(scale);
@@ -340,11 +348,11 @@ export struct AgeFriendlyTabs {
         this.fontSize = 15;
       }
       hilog.info(DOMAIN, TAG, 'setFontSizeScale success.');
-      this.getUIContext().getPromptAction().showToast({ message: `scale:${scale}, setFontSizeScale success.` });
+      this.showToast(`scale:${scale}, setFontSizeScale success.`);
     } catch (err) {
       let message = (err as BusinessError).message;
       hilog.error(DOMAIN, TAG, `setFontSizeScale fail, message is ${message}`);
-      this.getUIContext().getPromptAction().showToast({ message: `scale:${scale}, err:${message}` });
+      this.showToast(`scale:${scale}, err:${message}`);
     }
   }
 
