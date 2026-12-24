@@ -41,27 +41,26 @@ cpp 部分代码：
 
 <!-- @[oh_jsvm_about_trace](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/UsageInstructionsTwo/abouttrace/src/main/cpp/hello.cpp) -->
 
-```cpp
+``` C++
 #include <vector>
 #include <string>
 
-bool OutputStream(const char *data, int size, void *streamData) {
-    std::string value(data, size);
-    *(std::string *)streamData = std::string(data, size);
+static bool OutputStream(const char *data, int size, void *streamData)
+{
+    *(static_cast<std::string *>(streamData)) = std::string(data, size);
     return true;
 }
 
 // OH_JSVM_TraceStart/OH_JSVM_TraceStop样例方法
-static JSVM_Value Trace(JSVM_Env env, JSVM_CallbackInfo info) {
-    // start trace with categories
+static JSVM_Value Trace(JSVM_Env env, JSVM_CallbackInfo info)
+{
     std::vector<JSVM_TraceCategory> categories = {JSVM_TRACE_VM};
     JSVM_CALL(OH_JSVM_TraceStart(categories.size(), categories.data(), "trace test", 0));
 
-    // run and trace
     JSVM_Script script;
     JSVM_Value jsSrc;
     JSVM_Value result;
-    const char* trace_js = R"JS(
+    const char *traceJs = R"JS(
       function map(x, y) {
         return {"a": x, "b": y};
       }
@@ -69,28 +68,24 @@ static JSVM_Value Trace(JSVM_Env env, JSVM_CallbackInfo info) {
         var x = map(i, i);
       }
     )JS";
-    JSVM_CALL(OH_JSVM_CreateStringUtf8(env, trace_js, JSVM_AUTO_LENGTH, &jsSrc));
+    JSVM_CALL(OH_JSVM_CreateStringUtf8(env, traceJs, JSVM_AUTO_LENGTH, &jsSrc));
     JSVM_CALL(OH_JSVM_CompileScript(env, jsSrc, nullptr, 0, true, nullptr, &script));
     JSVM_CALL(OH_JSVM_RunScript(env, script, &result));
-    
-    // stop trace and write file
+
     std::string data;
-    JSVM_CALL(OH_JSVM_TraceStop(OutputStream, (void *)&data));
+    JSVM_CALL(OH_JSVM_TraceStop(OutputStream, static_cast<void *>(&data)));
 
     OH_LOG_INFO(LOG_APP, "JSVM Trace success:%{public}s", data.c_str());
     return nullptr;
 }
-// Trace注册回调
+
 static JSVM_CallbackStruct param[] = {
     {.data = nullptr, .callback = Trace},
 };
-static JSVM_CallbackStruct *method = param;
-// Trace方法别名，供JS调用
 static JSVM_PropertyDescriptor descriptor[] = {
-    {"trace", nullptr, method, nullptr, nullptr, nullptr, JSVM_DEFAULT},
+    {"trace", nullptr, &param[0], nullptr, nullptr, nullptr, JSVM_DEFAULT},
 };
-// 样例测试js
-const char *srcCallNative = R"JS(trace())JS";
+const char *SRC_CALL_NATIVE = R"JS(trace())JS";
 ```
 预计的输出结果：
 ```txt

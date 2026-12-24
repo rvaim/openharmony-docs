@@ -176,13 +176,80 @@ void TestJSVM() {
 
 <!-- @[oh_jsvm_open_inspector](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmDebug/openinspector/src/main/cpp/hello.cpp) -->
 
-```cpp
+``` C++
+#include "napi/native_api.h"
+#include "hilog/log.h"
+#include "ark_runtime/jsvm.h"
+#include <string>
+// ...
+
+// 待调试的JS源码
+static std::string g_srcDebugger = R"JS(
+const concat = (...args) => args.reduce((a, b) => a + b);
+var dialogue = concat('"What ', 'is ', 'your ', 'name ', '?"');
+dialogue = concat(dialogue, ' --', '"My ', 'name ', 'is ', 'Bob ', '."');
+)JS";
+
 // 开启debugger
-static void EnableInspector(JSVM_Env env) {
+static const int INSPECTOR_PORT = 9225;
+static void EnableInspector(JSVM_Env env)
+{
     // 在指定的主机和端口上激活inspector，创建socket。
-    OH_JSVM_OpenInspectorWithName(env, 123, "test");
+    OH_JSVM_OpenInspector(env, "localhost", INSPECTOR_PORT);
     // 等待建立socket连接。
     OH_JSVM_WaitForDebugger(env, true);
+}
+
+// 关闭debugger
+static void CloseInspector(JSVM_Env env)
+{
+    // 关闭inspector，结束socket连接。
+    OH_JSVM_CloseInspector(env);
+}
+
+static void RunScript(JSVM_Env env)
+{
+    JSVM_HandleScope handleScope;
+    OH_JSVM_OpenHandleScope(env, &handleScope);
+
+    JSVM_Value jsSrc;
+    OH_JSVM_CreateStringUtf8(env, g_srcDebugger.c_str(), g_srcDebugger.size(), &jsSrc);
+
+    JSVM_Script script;
+    OH_JSVM_CompileScript(env, jsSrc, nullptr, 0, true, nullptr, &script);
+
+    JSVM_Value result;
+    OH_JSVM_RunScript(env, script, &result);
+
+    OH_JSVM_CloseHandleScope(env, handleScope);
+}
+
+void TestJSVM()
+{
+    JSVM_InitOptions initOptions{};
+    OH_JSVM_Init(&initOptions);
+
+    JSVM_VM vm;
+    OH_JSVM_CreateVM(nullptr, &vm);
+    JSVM_VMScope vmScope;
+    OH_JSVM_OpenVMScope(vm, &vmScope);
+
+    JSVM_Env env;
+    OH_JSVM_CreateEnv(vm, 0, nullptr, &env);
+    // 执行JS代码之前打开debugger。
+    EnableInspector(env);
+    JSVM_EnvScope envScope;
+    OH_JSVM_OpenEnvScope(env, &envScope);
+
+    // 执行JS代码。
+    RunScript(env);
+
+    OH_JSVM_CloseEnvScope(env, envScope);
+    // 执行JS代码之后关闭debugger。
+    CloseInspector(env);
+    OH_JSVM_DestroyEnv(env);
+    OH_JSVM_CloseVMScope(vm, vmScope);
+    OH_JSVM_DestroyVM(vm);
 }
 ```
 
@@ -236,7 +303,7 @@ JSVM-API接口开发流程参考[使用JSVM-API实现JS与C/C++语言交互开�
 
 <!-- @[heap_snapshot](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmDebug/snapshot/src/main/cpp/hello.cpp) -->
 
-```cpp
+``` C++
 #include "napi/native_api.h"
 #include "hilog/log.h"
 #include "ark_runtime/jsvm.h"

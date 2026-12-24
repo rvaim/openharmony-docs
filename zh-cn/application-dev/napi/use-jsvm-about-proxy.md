@@ -32,14 +32,13 @@ cpp 部分代码
 
 <!-- @[oh_jsvm_about_proxy](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/UsageInstructionsTwo/aboutproxy/src/main/cpp/hello.cpp) -->
 
-```cpp
+``` C++
 // OH_JSVM_CreateProxy 的样例方法
-static JSVM_Value CreateProxy(JSVM_Env env, JSVM_CallbackInfo info) {
-    // 接收两个入参，第 1 个参数为 target，第 2 个参数为 handler
+static JSVM_Value CreateProxy(JSVM_Env env, JSVM_CallbackInfo info)
+{
     size_t argc = 2;
     JSVM_Value args[2] = {nullptr};
     JSVM_CALL(OH_JSVM_GetCbInfo(env, info, &argc, args, nullptr, nullptr));
-    // 用 OH_JSVM_CreateProxy 为目标对象创建代理
     JSVM_Value result = nullptr;
     JSVM_Status status = OH_JSVM_CreateProxy(env, args[0], args[1], &result);
     if (status != JSVM_OK) {
@@ -47,16 +46,15 @@ static JSVM_Value CreateProxy(JSVM_Env env, JSVM_CallbackInfo info) {
     } else {
         OH_LOG_INFO(LOG_APP, "JSVM OH_JSVM_CreateProxy: success");
     }
-
     return result;
 }
 
 // OH_JSVM_IsProxy 的样例方法
-static JSVM_Value IsProxy(JSVM_Env env, JSVM_CallbackInfo info) {
+static JSVM_Value IsProxy(JSVM_Env env, JSVM_CallbackInfo info)
+{
     size_t argc = 1;
     JSVM_Value args[1] = {nullptr};
     JSVM_CALL(OH_JSVM_GetCbInfo(env, info, &argc, args, nullptr, nullptr));
-    // 调用 OH_JSVM_IsProxy 判断 JSVM_Value 是否为代理
     bool result = false;
     JSVM_Status status = OH_JSVM_IsProxy(env, args[0], &result);
     if (status != JSVM_OK) {
@@ -70,11 +68,11 @@ static JSVM_Value IsProxy(JSVM_Env env, JSVM_CallbackInfo info) {
 }
 
 // OH_JSVM_ProxyGetTarget 的样例方法
-static JSVM_Value GetProxyTarget(JSVM_Env env, JSVM_CallbackInfo info) {
+static JSVM_Value GetProxyTarget(JSVM_Env env, JSVM_CallbackInfo info)
+{
     size_t argc = 1;
     JSVM_Value args[1] = {nullptr};
     JSVM_CALL(OH_JSVM_GetCbInfo(env, info, &argc, args, nullptr, nullptr));
-    // 调用 OH_JSVM_ProxyGetTarget 获取代理中的目标对象
     JSVM_Value result = nullptr;
     JSVM_Status status = OH_JSVM_ProxyGetTarget(env, args[0], &result);
     if (status != JSVM_OK) {
@@ -82,36 +80,32 @@ static JSVM_Value GetProxyTarget(JSVM_Env env, JSVM_CallbackInfo info) {
     } else {
         OH_LOG_INFO(LOG_APP, "JSVM OH_JSVM_ProxyGetTarget: success");
     }
-
     return result;
 }
 
-// Proxy 相关回调注册
-static JSVM_CallbackStruct param[] = {{.data = nullptr, .callback = CreateProxy},
-                                      {.data = nullptr, .callback = IsProxy},
-                                      {.data = nullptr, .callback = GetProxyTarget}};
-static JSVM_CallbackStruct *method = param;
-// Proxy 相关回调别名
+static JSVM_CallbackStruct param[] = {
+    {.data = nullptr, .callback = CreateProxy},
+    {.data = nullptr, .callback = IsProxy},
+    {.data = nullptr, .callback = GetProxyTarget},
+};
 static JSVM_PropertyDescriptor descriptor[] = {
-    {"CreateProxy", nullptr, method++, nullptr, nullptr, nullptr, JSVM_DEFAULT},
-    {"IsProxy", nullptr, method++, nullptr, nullptr, nullptr, JSVM_DEFAULT},
-    {"GetProxyTarget", nullptr, method++, nullptr, nullptr, nullptr, JSVM_DEFAULT}};
-
-const char *srcCallNative = R"JS(
-       target = {
-         message1: "hello",
-         message2: "everyone",
-       };
-
-       handler = {
-         get(target, prop, receiver) {
-           return "world";
-         },
-       };
-
-       proxy = CreateProxy(target, handler)
-       isProxy = IsProxy(proxy)
-       target1 = GetProxyTarget(proxy)
+    {"CreateProxy", nullptr, &param[0], nullptr, nullptr, nullptr, JSVM_DEFAULT},
+    {"IsProxy", nullptr, &param[1], nullptr, nullptr, nullptr, JSVM_DEFAULT},
+    {"GetProxyTarget", nullptr, &param[2], nullptr, nullptr, nullptr, JSVM_DEFAULT},
+};
+const char *SRC_CALL_NATIVE = R"JS(
+    target = {
+      message1: "hello",
+      message2: "everyone",
+    };
+    handler = {
+      get(target, prop, receiver) {
+        return "world";
+      },
+    };
+    proxy = CreateProxy(target, handler);
+    isProxy = IsProxy(proxy);
+    target1 = GetProxyTarget(proxy);
 )JS";
 ```
 

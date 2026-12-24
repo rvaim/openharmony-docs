@@ -43,8 +43,12 @@ cpp部分代码：
 
 <!-- @[oh_jsvm_about_private](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/UsageInstructionsTwo/aboutprivate/src/main/cpp/hello.cpp) -->
 
-```cpp
-static JSVM_Value privateTest(JSVM_Env env, JSVM_CallbackInfo info) {
+``` C++
+static constexpr int32_t FIRST_PRIVATE_VALUE = 1;
+static constexpr int32_t SECOND_PRIVATE_VALUE = 2;
+
+static JSVM_Value PrivateTest(JSVM_Env env, JSVM_CallbackInfo info)
+{
     JSVM_VM vm;
     JSVM_HandleScope outerScope;
     OH_JSVM_GetVM(env, &vm);
@@ -59,17 +63,17 @@ static JSVM_Value privateTest(JSVM_Env env, JSVM_CallbackInfo info) {
         OH_JSVM_OpenHandleScope(env, &handleScope);
         OH_JSVM_CreateObject(env, &object);
         OH_JSVM_CreatePrivate(env, nullptr, &privateKey);
-        OH_JSVM_CreateInt32(env, 1, &property);
+        OH_JSVM_CreateInt32(env, FIRST_PRIVATE_VALUE, &property);
         OH_JSVM_SetPrivate(env, object, privateKey, property);
         OH_JSVM_GetPrivate(env, object, privateKey, &property);
         int propertyValue = 0;
         OH_JSVM_GetValueInt32(env, property, &propertyValue);
-        OH_LOG_INFO(LOG_APP, "private property set: %{public}d\n", propertyValue);
+        OH_LOG_INFO(LOG_APP, "private property set: %{public}d", propertyValue);
         OH_JSVM_DeletePrivate(env, object, privateKey);
         OH_JSVM_GetPrivate(env, object, privateKey, &property);
         bool isUndefined = false;
         OH_JSVM_IsUndefined(env, property, &isUndefined);
-        OH_LOG_INFO(LOG_APP, "private property deleted is undefined: %{public}d\n", isUndefined);
+        OH_LOG_INFO(LOG_APP, "private property deleted is undefined: %{public}d", isUndefined);
         OH_JSVM_CreateDataReference(env, privateKey, 1, &privateRef);
         OH_JSVM_CloseHandleScope(env, handleScope);
     }
@@ -77,12 +81,12 @@ static JSVM_Value privateTest(JSVM_Env env, JSVM_CallbackInfo info) {
         OH_JSVM_OpenHandleScope(env, &handleScope);
         OH_JSVM_GetReferenceData(env, privateRef, &privateKey);
         OH_JSVM_CreateObject(env, &object);
-        OH_JSVM_CreateInt32(env, 2, &property);
+        OH_JSVM_CreateInt32(env, SECOND_PRIVATE_VALUE, &property);
         OH_JSVM_SetPrivate(env, object, privateKey, property);
         OH_JSVM_GetPrivate(env, object, privateKey, &property);
         int propertyValue = 0;
         OH_JSVM_GetValueInt32(env, property, &propertyValue);
-        OH_LOG_INFO(LOG_APP, "second private property set: %{public}d\n", propertyValue);
+        OH_LOG_INFO(LOG_APP, "second private property set: %{public}d", propertyValue);
         OH_JSVM_CloseHandleScope(env, handleScope);
     }
 
@@ -91,18 +95,12 @@ static JSVM_Value privateTest(JSVM_Env env, JSVM_CallbackInfo info) {
 }
 
 static JSVM_CallbackStruct param[] = {
-    {.data = nullptr, .callback = privateTest},
+    {.data = nullptr, .callback = PrivateTest},
 };
-
-static JSVM_CallbackStruct *method = param;
-
-// privateTest方法别名，供JS调用
 static JSVM_PropertyDescriptor descriptor[] = {
-    {"privateTest", nullptr, method++, nullptr, nullptr, nullptr, JSVM_DEFAULT},
+    {"privateTest", nullptr, &param[0], nullptr, nullptr, nullptr, JSVM_DEFAULT},
 };
-
-// 样例测试JS
-const char *srcCallNative = R"JS(privateTest();)JS";
+const char *SRC_CALL_NATIVE = R"JS(privateTest();)JS";
 ```
 
 ## 预期输出结果

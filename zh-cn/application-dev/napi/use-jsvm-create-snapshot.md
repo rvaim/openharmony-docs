@@ -318,7 +318,7 @@ ArkTS侧示例代码：
 
 <!-- @[create_snapshot_call_native](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/UsageInstructionsOne/createsnapshot/src/main/ets/pages/Index.ets) -->
 
-```ts
+``` TypeScript
 @Entry
 @Component
 struct Index {

@@ -47,94 +47,83 @@ JSVM-API接口开发流程参考[使用JSVM-API实现JS与C/C++语言交互开�
 
 <!-- @[oh_jsvm_trigger_gc](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/UsageInstructionsTwo/triggergc/src/main/cpp/hello.cpp) -->
 
-```cpp
-// hello.cpp
+``` C++
 #include <iostream>
 
-static bool before_flag1 = false;
-static bool before_flag2 = false;
-static bool after_flag1 = false;
-static bool after_flag2 = false;
-static bool after_flag3 = false;
+static constexpr int EXPECTED_GC_DATA = 2024;
+static bool g_beforeFlag1 = false;
+static bool g_beforeFlag2 = false;
+static bool g_afterFlag1 = false;
+static bool g_afterFlag2 = false;
+static bool g_afterFlag3 = false;
 
-void OnBeforeGC(JSVM_VM vm, JSVM_GCType gcType, JSVM_GCCallbackFlags flags, void *data)
+static void OnBeforeGC(JSVM_VM vm, JSVM_GCType gcType, JSVM_GCCallbackFlags flags, void *data)
 {
     OH_LOG_INFO(LOG_APP, "== before GC ==");
     OH_LOG_INFO(LOG_APP, "gc type: %{public}d", gcType);
     OH_LOG_INFO(LOG_APP, "gc flag: %{public}d", flags);
-    before_flag1 = true;
+    g_beforeFlag1 = true;
 }
 
-void OnBeforeGC2(JSVM_VM vm, JSVM_GCType gcType, JSVM_GCCallbackFlags flags, void *data)
+static void OnBeforeGC2(JSVM_VM vm, JSVM_GCType gcType, JSVM_GCCallbackFlags flags, void *data)
 {
     OH_LOG_INFO(LOG_APP, "== before GC2 ==");
     OH_LOG_INFO(LOG_APP, "gc type: %{public}d", gcType);
     OH_LOG_INFO(LOG_APP, "gc flag: %{public}d", flags);
-    OH_LOG_INFO(LOG_APP, "data: %{public}d", *(int*)data);
-    if (*(int*)data == 2024) {
-        before_flag2 = true;
+    int val = *static_cast<int *>(data);
+    OH_LOG_INFO(LOG_APP, "data: %{public}d", val);
+    if (val == EXPECTED_GC_DATA) {
+        g_beforeFlag2 = true;
     }
 }
 
-void OnAfterGC(JSVM_VM vm, JSVM_GCType gcType, JSVM_GCCallbackFlags flags, void *data)
+static void OnAfterGC(JSVM_VM vm, JSVM_GCType gcType, JSVM_GCCallbackFlags flags, void *data)
 {
-    after_flag1 = true;
+    g_afterFlag1 = true;
 }
 
-void OnAfterGC2(JSVM_VM vm, JSVM_GCType gcType, JSVM_GCCallbackFlags flags, void *data)
+static void OnAfterGC2(JSVM_VM vm, JSVM_GCType gcType, JSVM_GCCallbackFlags flags, void *data)
 {
-    after_flag2 = true;
+    g_afterFlag2 = true;
 }
 
 // 仅用于测试移除未注册回调场景，预期不会被触发
-void OnAfterGC3(JSVM_VM vm, JSVM_GCType gcType, JSVM_GCCallbackFlags flags, void *data)
+static void OnAfterGC3(JSVM_VM vm, JSVM_GCType gcType, JSVM_GCCallbackFlags flags, void *data)
 {
-    after_flag3 = true;
+    g_afterFlag3 = true;
 }
 
 static JSVM_Value TriggerGC(JSVM_Env env, JSVM_CallbackInfo info)
 {
-    bool remove_repeated = false;
-    bool remove_notAdded = false;
-    bool add_repeated = false;
-    before_flag1 = false;
-    before_flag2 = false;
-    after_flag1 = false;
-    after_flag2 = false;
-    after_flag3 = false;
+    bool removeRepeated = false;
+    bool removeNotAdded = false;
+    bool addRepeated = false;
+    g_beforeFlag1 = false;
+    g_beforeFlag2 = false;
+    g_afterFlag1 = false;
+    g_afterFlag2 = false;
+    g_afterFlag3 = false;
     JSVM_VM vm;
     OH_JSVM_GetVM(env, &vm);
-    // 设置两个回调函数，在GC执行之前触发回调
-    int data = 2024;
-    JSVM_CALL(OH_JSVM_AddHandlerForGC(vm, JSVM_CB_TRIGGER_BEFORE_GC, OnBeforeGC, JSVM_GC_TYPE_ALL, NULL));
-    JSVM_CALL(OH_JSVM_AddHandlerForGC(vm, JSVM_CB_TRIGGER_BEFORE_GC, OnBeforeGC2, JSVM_GC_TYPE_ALL, (void*)(&data)));
-    // 设置两个回调函数，在GC执行之后触发回调
-    JSVM_CALL(OH_JSVM_AddHandlerForGC(vm, JSVM_CB_TRIGGER_AFTER_GC, OnAfterGC, JSVM_GC_TYPE_ALL, NULL));
-    JSVM_CALL(OH_JSVM_AddHandlerForGC(vm, JSVM_CB_TRIGGER_AFTER_GC, OnAfterGC2, JSVM_GC_TYPE_ALL, NULL));
-    // (OnAfterGC2, NULL)的组合已经注册过了，重复注册为无效行为
-    if (OH_JSVM_AddHandlerForGC(vm, JSVM_CB_TRIGGER_AFTER_GC, OnAfterGC2, JSVM_GC_TYPE_ALL, NULL) == JSVM_INVALID_ARG) {
-        add_repeated = true;
+    int data = EXPECTED_GC_DATA;
+    JSVM_CALL(OH_JSVM_AddHandlerForGC(vm, JSVM_CB_TRIGGER_BEFORE_GC, OnBeforeGC, JSVM_GC_TYPE_ALL, nullptr));
+    JSVM_CALL(OH_JSVM_AddHandlerForGC(vm, JSVM_CB_TRIGGER_BEFORE_GC, OnBeforeGC2, JSVM_GC_TYPE_ALL, &data));
+    JSVM_CALL(OH_JSVM_AddHandlerForGC(vm, JSVM_CB_TRIGGER_AFTER_GC, OnAfterGC, JSVM_GC_TYPE_ALL, nullptr));
+    JSVM_CALL(OH_JSVM_AddHandlerForGC(vm, JSVM_CB_TRIGGER_AFTER_GC, OnAfterGC2, JSVM_GC_TYPE_ALL, nullptr));
+    if (OH_JSVM_AddHandlerForGC(vm, JSVM_CB_TRIGGER_AFTER_GC, OnAfterGC2, JSVM_GC_TYPE_ALL, nullptr) ==
+        JSVM_INVALID_ARG) {
+        addRepeated = true;
     }
-    // 移除OnAfterGC2回调函数
-    JSVM_CALL(OH_JSVM_RemoveHandlerForGC(vm, JSVM_CB_TRIGGER_AFTER_GC, OnAfterGC2, NULL));
-    // 重复移除OnAfterGC2属于无效用法
-    if (OH_JSVM_RemoveHandlerForGC(vm, JSVM_CB_TRIGGER_AFTER_GC, OnAfterGC2, NULL) == JSVM_INVALID_ARG) {
-        remove_repeated = true;
+    JSVM_CALL(OH_JSVM_RemoveHandlerForGC(vm, JSVM_CB_TRIGGER_AFTER_GC, OnAfterGC2, nullptr));
+    if (OH_JSVM_RemoveHandlerForGC(vm, JSVM_CB_TRIGGER_AFTER_GC, OnAfterGC2, nullptr) == JSVM_INVALID_ARG) {
+        removeRepeated = true;
     }
-    // 移除从未设置过的函数属于无效用法
-    if (OH_JSVM_RemoveHandlerForGC(vm, JSVM_CB_TRIGGER_AFTER_GC, OnAfterGC3, NULL) == JSVM_INVALID_ARG) {
-        remove_notAdded = true;
+    if (OH_JSVM_RemoveHandlerForGC(vm, JSVM_CB_TRIGGER_AFTER_GC, OnAfterGC3, nullptr) == JSVM_INVALID_ARG) {
+        removeNotAdded = true;
     }
-    // 通知引擎当前存在比较大的内存压力，能大概率触发JS引擎的GC流程。
     JSVM_CALL(OH_JSVM_MemoryPressureNotification(env, JSVM_MEMORY_PRESSURE_LEVEL_CRITICAL));
-    if ((before_flag1) &&
-        (before_flag2) &&
-        (after_flag1) &&
-        (!after_flag2) &&
-        (!after_flag3) &&
-        (remove_repeated) &&
-        (remove_notAdded) &&
-        (add_repeated)) {
+    if (g_beforeFlag1 && g_beforeFlag2 && g_afterFlag1 && !g_afterFlag2 && !g_afterFlag3 &&
+        removeRepeated && removeNotAdded && addRepeated) {
         OH_LOG_INFO(LOG_APP, "JSVM Trigger GC: success");
     } else {
         OH_LOG_ERROR(LOG_APP, "JSVM Trigger GC: failed");
@@ -147,11 +136,10 @@ static JSVM_Value TriggerGC(JSVM_Env env, JSVM_CallbackInfo info)
 static JSVM_CallbackStruct param[] = {
     {.data = nullptr, .callback = TriggerGC},
 };
-static JSVM_CallbackStruct *method = param;
-
 static JSVM_PropertyDescriptor descriptor[] = {
-    {"triggerGC", nullptr, method++, nullptr, nullptr, nullptr, JSVM_DEFAULT},
+    {"triggerGC", nullptr, &param[0], nullptr, nullptr, nullptr, JSVM_DEFAULT},
 };
+const char *SRC_CALL_NATIVE = R"JS(triggerGC();)JS";
 ```
 **样例测试JS**
 ```cpp
