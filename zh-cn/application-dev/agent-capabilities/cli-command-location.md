@@ -17,7 +17,6 @@
 ### 命令格式
 
 ```bash
-ohos-location help
 ohos-location <command> --help
 ```
 
@@ -39,8 +38,15 @@ ohos-location <command> --help
 
 ### 示例代码
 
+查看总帮助
+
 ```bash
 ohos-location --help
+```
+
+查看子命令帮助
+
+```bash
 ohos-location get-current-approximate-location --help
 ```
 
@@ -72,7 +78,7 @@ ohos-location is-enabled
 
 ### 错误码
 
-正常路径不做业务错误返回；参数错误参考公共错误码。
+本命令无错误码。
 
 ### 示例代码
 
