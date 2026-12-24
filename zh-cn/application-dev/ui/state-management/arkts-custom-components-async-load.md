@@ -163,7 +163,7 @@ import { UIUtils, ComponentInit } from '@kit.ArkUI';
 
 // 占位模板须为全局、无参、只读静态渲染的受限Builder：
 // 只能包含静态渲染内容，不得访问响应式状态、注册手势/动画/回调——
-// 动画组件（如LoadingProgress）不可用，违反约束的模板无法注册成功
+// 动画组件（如LoadingProgress）不可用，未声明isPlaceholder的builder会被拒绝注册
 @Builder({ isPlaceholder: true })
 function HeavyPlaceholder() {
   Column() {
@@ -180,7 +180,7 @@ function HeavyPlaceholder() {
 struct HeavyComponent {
   @ComponentInit
   init() {
-    // 占位id须与注册的模板id一致；size为占位建议尺寸，数字单位为vp，
+    // 占位id须与注册的模板id一致；size为布局建议尺寸，数字单位为vp，
     // 越接近实际内容尺寸，占位替换为实际内容时视觉跳动越小
     UIUtils.getCustomComponentContext(this).enableAsyncLoad({
       placeholder: {
