@@ -54,8 +54,7 @@
    <!-- @[camera_getSupportedSceneMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
    
    ``` TypeScript
-   function isCaptureModeSupported(cameraManager: camera.CameraManager, cameraDevice: camera.CameraDevice): boolean
-   {
+   isCaptureModeSupported(cameraManager: camera.CameraManager, cameraDevice: camera.CameraDevice): boolean {
      try {
        let modeArray = cameraManager.getSupportedSceneModes(cameraDevice);
        return modeArray.includes(camera.SceneMode.NORMAL_PHOTO);
