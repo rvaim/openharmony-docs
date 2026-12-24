@@ -53,7 +53,7 @@
 | 清理指定路由                                  | [removeByIndexes](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#removebyindexes11) & [removeByName](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#removebyname11)        | 不支持                                 |
 | 转场动画                                      | 支持                                  | 支持                                   |
 | 自定义转场动画                                | 支持                                  | 支持，动画类型受限。                     |
-| 屏蔽转场动画                                  | 支持全局和单次。                        | 支持，设置[pageTransition](../reference/apis-arkui/arkui-ts/ts-page-transition-animation.md)中的PageTransitionEnter()方法duration为0。 |
+| 屏蔽转场动画                                  | 支持全局和单次。                        | 支持，在[pageTransition()](../reference/apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#pagetransition9)中将PageTransitionEnter()与PageTransitionExit()的duration设为0，或将type设为RouteType.None。 |
 | geometryTransition共享元素动画                | 支持（NavDestination之间共享）。        | 不支持                                 |
 | 页面生命周期监听                              | [UIObserver.on('navDestinationUpdate')](../reference/apis-arkui/arkts-apis-uicontext-uiobserver.md#onnavdestinationupdate11) | [UIObserver.on('routerPageUpdate')](../reference/apis-arkui/arkts-apis-uicontext-uiobserver.md#onrouterpageupdate11)     |
 | 获取页面栈对象                                | 支持                                  | 不支持                                 |

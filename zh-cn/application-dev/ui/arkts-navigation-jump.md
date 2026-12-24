@@ -79,15 +79,15 @@ export struct PageOne {
 
 ### 配置路由表
 
-系统提供了系统路由表和自定义路由表两种实现方式，此处以系统路由表为例。将子页面中写好的实例化方法与它的name（开发者自定义）在路由表配置文件中注册，配置文件需要自行创建，路径：`entry/src/main/resources/base/profile/router_map.json5`。
+系统提供了系统路由表和自定义路由表两种实现方式，此处以系统路由表为例。将子页面中写好的实例化方法与它的name（开发者自定义）在路由表配置文件中注册，配置文件需要自行创建，路径：`entry/src/main/resources/base/profile/router_map.json`。
 
-``` json5
+``` json
 {
   "routerMap": [
     {
-      "name": "basicPageOne", // 路由页面的唯一标识符
-      "pageSourceFile": "src/main/ets/pages/PageOne.ets", // 源码所在路径
-      "buildFunction": "PageOneBuilder" // 页面的实例化方法名称
+      "name": "basicPageOne", 
+      "pageSourceFile": "src/main/ets/pages/PageOne.ets", 
+      "buildFunction": "PageOneBuilder" 
     }
   ]
 }
