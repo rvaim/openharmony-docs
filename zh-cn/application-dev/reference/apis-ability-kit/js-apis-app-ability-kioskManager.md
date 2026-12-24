@@ -236,8 +236,6 @@ struct Index {
 
 **系统能力**： SystemCapability.Ability.AbilityRuntime.Core
 
-**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
-
 | 名称 | 值 | 说明 |
 |------|----|------|
 | DEFAULT | 0 | 默认退出策略。同bundleName的任一进程退出时退出Kiosk模式，与[enterKioskMode()](#kioskmanagerenterkioskmode)的行为一致。 |
