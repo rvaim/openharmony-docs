@@ -673,7 +673,7 @@ OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO
 if (capability == nullptr) {
     // Handle exceptions.
 }
-// 1. Check whether the video height meets the high alignment requirements.
+// 1. Check whether the video height meets the height alignment requirements.
 int32_t heightAlignment = 0;
 int32_t ret = OH_AVCapability_GetVideoHeightAlignment(capability, &heightAlignment);
 if (ret != AV_ERR_OK || heightAlignment <= 0) {

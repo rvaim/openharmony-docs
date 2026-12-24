@@ -58,7 +58,7 @@ The observer module provides the function of subscribing to and unsubscribing fr
 
 1. Declare the required permission: **ohos.permission.PLACE_CALL**.
 
-   This permission is of the **system\_basic** level. Before applying for the permission, ensure that the [basic principles for permission management](../security/AccessToken/app-permission-mgmt-overview.md#basic-principles-for-using-permissions) are met. Then, declare the requried permission by referring to [Requesting Application Permissions](../security/AccessToken/determine-application-mode.md#requesting-permissions-for-system_basic-applications).
+   This permission is of the **system\_basic** level. Before applying for the permission, ensure that the [basic principles for permission management](../security/AccessToken/app-permission-mgmt-overview.md#basic-principles-for-using-permissions) are met. Then, declare the required permission by referring to [Requesting Application Permissions](../security/AccessToken/determine-application-mode.md#requesting-permissions-for-system_basic-applications).
 2. Import the **call** and **observer** modules.
 3. Invoke the **hasVoiceCapability** API to check whether the device supports the voice call function.
 4. Invoke the **dialCall** API to make a call.

@@ -34,7 +34,9 @@ NNRt通过HDI接口实现与设备芯片的对接，由HDI接口实现跨进程�
 
 ### 场景介绍
 当需要将一款AI加速芯片接入NNRt的时候，可以参考下文。下文以RK3568芯片为例，展示RK3568 CPU如何通过NNRt的V2.0版本HDI接口接入NNRt，并完成AI模型推理。V1.0版本HDI接口接入NNRt的流程与此类似。
-> 依赖说明：该教程展示的RK3568 CPU接入NNRt并没有真正实现CPU的驱动，而是借用了MindSpore Lite的runtime和CPU算子，因此会依赖MindSpore Lite的动态库以及头文件。实际开发时并不需要依赖MindSpore Lite的任何库或者头文件。
+> **说明：**
+>
+> 该教程展示的RK3568 CPU接入NNRt并没有真正实现CPU的驱动，而是借用了MindSpore Lite的runtime和CPU算子，因此会依赖MindSpore Lite的动态库以及头文件。实际开发时并不需要依赖MindSpore Lite的任何库或者头文件。
 
 ### 开发流程
 AI专用加速芯片接入NNRt的整体流程如下：
@@ -253,7 +255,9 @@ AI芯片设备HDI服务开发者具体可通过以下步骤实现AI专用加速�
       }
   }
   ```
-> 注意：修改hcs文件需要删除out目录重新编译，才能生效。
+> **注意：**
+>
+> 修改hcs文件需要删除out目录重新编译，才能生效。
 
 #### 配置host进程用户ID和组ID
   对于新增的nnrt_host进程的场景，需要配置对应进程的用户ID和组ID。 进程的用户ID在文件```base/startup/init/services/etc/passwd```中配置，进程的组ID在文件```base/startup/init/services/etc/group```中配置。 
@@ -357,8 +361,7 @@ OpenHarmony已经开启SELinux特性，需要对新增的进程和服务配置�
     allow sh nnrt_host:fd { use };
     ```
 
-10. 由于SELinux是白名单访问的权限机制，需要根据实际权限需求配置。将服务启动之后，可通过以下dmesg命令查看avc告警，
-avc告警会给出缺少的权限。SELinux的配置也可以参考[OpenHarmony SELinux子系统的说明](https://gitcode.com/openharmony/security_selinux/blob/master/README.md)。
+10. 由于SELinux是白名单访问的权限机制，需要根据实际权限需求配置。将服务启动之后，可通过以下dmesg命令查看avc告警，avc告警会给出缺少的权限。SELinux的配置也可以参考[OpenHarmony SELinux子系统的说明](https://gitcode.com/openharmony/security_selinux/blob/master/README.md)。
     ```shell
     hdc_std shell
     dmesg | grep nnrt
@@ -406,7 +409,7 @@ rm -rf ./out
 2. 将测试用例push到RK3568设备的```/data/local/tmp/```目录下。
     ```shell
     # 将测试用例可执行文件推送到设备上，HatsHdfNnrtFunctionTest是测试用例可执行文件。
-    hdc_std file send out/rk3568/suites/hats/testcases/HartsHdfNnrtFunctionTest /data/local/tmp/
+    hdc_std file send out/rk3568/suites/hats/testcases/HatsHdfNnrtFunctionTest /data/local/tmp/
 
     # 给测试用例可执行文件加上权限。
     hdc_std shell "chmod +x /data/local/tmp/HatsHdfNnrtFunctionTest"
@@ -430,7 +433,7 @@ rm -rf ./out
 ### 开发实例
 完整Demo代码可以参考[社区实现](https://gitcode.com/openharmony/ai_neural_network_runtime/tree/master/example/drivers)。
 
-1. 进入OpenHarmony源码根目录，在```drivers/peripheral```路径下创建```nnrt```目录，拷贝NNRt源码路径```foundation/ai/neural_network_runtime```下的```example/driver/nnrt/v2_0```目录到```drivers/peripheral/nnrt```路径下。
+1. 进入OpenHarmony源码根目录，在```drivers/peripheral```路径下创建```nnrt```目录，拷贝NNRt源码路径```foundation/ai/neural_network_runtime```下的```example/drivers/nnrt/v2_0```目录到```drivers/peripheral/nnrt```路径下。
     ```shell
     cp -r example/drivers/nnrt/v2_0 drivers/peripheral/nnrt
     ```

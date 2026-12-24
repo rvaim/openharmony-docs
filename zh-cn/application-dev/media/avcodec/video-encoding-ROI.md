@@ -60,7 +60,7 @@ ROI视频编码适用于因网络带宽限制导致码率不能满足视频画�
 
 ROI配置参数最终以字符串形式下发到编码器。从API版本26.0.0开始支持键值对格式，同时兼容旧版纯数值格式。所有坐标参数和数值参数均为整数。
 
-当ROI数据来源于相机帧的NativeBuffer元数据时，开发者无需手动拼接字符串。可使用`OH_VideoMetadata_GetRoiCount`、`OH_VideoMetadata_ParseRoiString`和`OH_VideoMetadata_AppendRoiString`接口直接从相机帧的ROI元数据中解析区域信息、设置键值对参数（如`OH_MD_KEY_VIDEO_METADATA_ROI_DELTA_QP`、`OH_MD_KEY_VIDEO_METADATA_ROI_SEM_LABEL`），并自动生成符合编码器要求的配置字符串。
+当ROI数据来源于相机帧的NativeBuffer元数据时，开发者无需手动拼接字符串。可使用`OH_VideoMetadata_GetRoiCount()`、`OH_VideoMetadata_ParseRoiString()`和`OH_VideoMetadata_AppendRoiString()`接口直接从相机帧的ROI元数据中解析区域信息、设置键值对参数（如`OH_MD_KEY_VIDEO_METADATA_ROI_DELTA_QP`、`OH_MD_KEY_VIDEO_METADATA_ROI_SEM_LABEL`），并自动生成符合编码器要求的配置字符串。
 
 **字符串格式：**
 
@@ -205,7 +205,7 @@ Surface模式下，相机将视频帧输出到OH_NativeImage的Surface上，开�
 
 3. 从视频帧NativeBuffer元数据提取ROI信息。
 
-   完成上述相机配置后，若检测到ROI区域（如人脸），相机会将ROI信息写入帧的NativeBuffer元数据中。开发者可通过`OH_NativeBuffer_GetMetadataValue`提取ROI原始字符串。
+   完成上述相机配置后，若检测到ROI区域（如人脸），相机会将ROI信息写入帧的NativeBuffer元数据中。开发者可通过`OH_NativeBuffer_GetMetadataValue()`提取ROI原始字符串。
 
    <!-- @[roi_buffer_roi_extraction](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/ROISample/entry/src/main/cpp/capbilities/render/render_thread.cpp) -->
    
@@ -225,11 +225,11 @@ Surface模式下，相机将视频帧输出到OH_NativeImage的Surface上，开�
 
    > **说明：**
    >
-   > `InBuffer`是通过OH_NativeImage_AcquireNativeWindowBuffer从OH_NativeImage获取的相机帧，相机输出的ROI信息已写入该Buffer的元数据中。关于NativeImage的创建和帧接收机制，请参考开发指南视频编码中[Surface模式](video-encoding.md#surface模式)的相关说明。
+   > `InBuffer`是通过`OH_NativeImage_AcquireNativeWindowBuffer()`从OH_NativeImage获取的相机帧，相机输出的ROI信息已写入该Buffer的元数据中。关于NativeImage的创建和帧接收机制，请参考开发指南视频编码中[Surface模式](video-encoding.md#surface模式)的相关说明。
 
 4. 使用OH_VideoMetadata API组装ROI配置字符串。
 
-   提取的ROI原始字符串包含区域坐标信息，开发者需要通过`OH_VideoMetadata_GetRoiCount`、`OH_VideoMetadata_ParseRoiString`和`OH_VideoMetadata_AppendRoiString`接口解析原始ROI并追加DeltaQP参数，生成完整的ROI配置字符串（如"100,50-300,200=dqp:-6"）。
+   提取的ROI原始字符串包含区域坐标信息，开发者需要通过`OH_VideoMetadata_GetRoiCount()`、`OH_VideoMetadata_ParseRoiString()`和`OH_VideoMetadata_AppendRoiString()`接口解析原始ROI并追加DeltaQP参数，生成完整的ROI配置字符串（如"100,50-300,200=dqp:-6"）。
 
    <!-- @[roi_buffer_roi_assembly](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/ROISample/entry/src/main/cpp/capbilities/render/render_thread.cpp) -->
    
@@ -269,11 +269,11 @@ Surface模式下，相机将视频帧输出到OH_NativeImage的Surface上，开�
 
    > **说明：**
    >
-   > `OH_VideoMetadata_AppendRoiString`会在内部进行内存扩容，返回的C风格字符串需要开发者调用`free()`释放。
+   > `OH_VideoMetadata_AppendRoiString()`会在内部进行内存扩容，返回的C风格字符串需要开发者调用`free()`释放。
 
 5. 将ROI配置字符串写入编码器输入帧的NativeBuffer元数据。
 
-   在Surface模式下，编码器通过Surface接收视频帧。开发者需要先通过`OH_NativeWindow_NativeWindowRequestBuffer`从编码器Surface请求Buffer，再将组装好的ROI字符串写入该Buffer的NativeBuffer元数据中。
+   在Surface模式下，编码器通过Surface接收视频帧。开发者需要先通过`OH_NativeWindow_NativeWindowRequestBuffer()`从编码器Surface请求Buffer，再将组装好的ROI字符串写入该Buffer的NativeBuffer元数据中。
 
    <!-- @[roi_nativebuffer_metadata_config](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/ROISample/entry/src/main/cpp/capbilities/render/render_thread.cpp) -->
    
@@ -301,7 +301,7 @@ Surface模式下，相机将视频帧输出到OH_NativeImage的Surface上，开�
 
 6. 将Buffer提交给编码器并释放资源。
 
-   ROI配置完成后，通过`OH_NativeWindow_NativeWindowFlushBuffer`将预览Buffer和编码器Buffer提交，并释放相机帧资源。
+   ROI配置完成后，通过`OH_NativeWindow_NativeWindowFlushBuffer()`将预览Buffer和编码器Buffer提交，并释放相机帧资源。
 
    <!-- @[roi_surface_flush_buffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/ROISample/entry/src/main/cpp/capbilities/render/render_thread.cpp) -->
    
@@ -324,14 +324,14 @@ Surface模式下，相机将视频帧输出到OH_NativeImage的Surface上，开�
 ## 方式二：通过编码输入回调配置
 
 方式二使用视频编码参数`OH_MD_KEY_VIDEO_ENCODER_ROI_PARAMS`在编码输入回调中配置ROI参数。根据编码模式的不同，分为以下两种模式：
-- Surface模式：通过`OH_VideoEncoder_RegisterParameterCallback`注册的编码输入参数回调配置。
-- Buffer模式：在`OnNeedInputBuffer`回调中通过`OH_AVBuffer_GetParameter`获取格式后设置ROI字符串。
+- Surface模式：通过`OH_VideoEncoder_RegisterParameterCallback()`注册的编码输入参数回调配置。
+- Buffer模式：在`OnNeedInputBuffer`回调中通过`OH_AVBuffer_GetParameter()`获取格式后设置ROI字符串。
 
 ### Surface模式：编码输入参数回调
 
-此方式同样适用于Surface模式。从帧的NativeBuffer元数据中提取ROI信息，通过`OH_VideoEncoder_RegisterParameterCallback`注册的编码输入参数回调完成配置（如图3所示）。
+此方式同样适用于Surface模式。从帧的NativeBuffer元数据中提取ROI信息，通过`OH_VideoEncoder_RegisterParameterCallback()`注册的编码输入参数回调完成配置（如图3所示）。
 
-编码器在接收到视频帧时触发参数回调，由于参数回调不包含帧时间戳信息，开发者需要使用以PTS（时间戳）为键的同步队列（RoiQueue）将帧处理线程中的ROI数据按时间顺序传递到编码回调。回调中从队列弹出PTS最小的ROI条目，通过`OH_AVFormat_SetStringValue`配置到参数格式中。
+编码器在接收到视频帧时触发参数回调，由于参数回调不包含帧时间戳信息，开发者需要使用以PTS（时间戳）为键的同步队列（RoiQueue）将帧处理线程中的ROI数据按时间顺序传递到编码回调。回调中从队列弹出PTS最小的ROI条目，通过`OH_AVFormat_SetStringValue()`配置到参数格式中。
 
 **图3：编码输入参数回调接口配置ROI流程图**
 
@@ -390,11 +390,11 @@ Surface模式下，相机将视频帧输出到OH_NativeImage的Surface上，开�
 
    > **说明：**
    >
-   > `OH_VideoEncoder_RegisterParameterCallback`必须在`OH_VideoEncoder_Configure`之前调用。回调注册后，编码器每接收一帧输入数据都会触发`OnNeedInputParameter`回调。
+   > `OH_VideoEncoder_RegisterParameterCallback()`必须在`OH_VideoEncoder_Configure()`之前调用。回调注册后，编码器每接收一帧输入数据都会触发`OnNeedInputParameter`回调。
 
 6. 在编码输入参数回调中配置ROI信息。
 
-   当编码器接收到输入数据时，会触发`OnNeedInputParameter`回调。在回调中，从RoiQueue中弹出PTS最小的ROI条目，并通过`OH_AVFormat_SetStringValue`配置到参数格式中。空字符串同样需配置至编码参数，以明确标识该帧未配置ROI区域。
+   当编码器接收到输入数据时，会触发`OnNeedInputParameter`回调。在回调中，从RoiQueue中弹出PTS最小的ROI条目，并通过`OH_AVFormat_SetStringValue()`配置到参数格式中。空字符串同样需配置至编码参数，以明确标识该帧未配置ROI区域。
 
    <!-- @[roi_encode_parameter_callback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/ROISample/entry/src/main/cpp/capbilities/codec/VideoEncoder.cpp) -->
    
@@ -455,7 +455,7 @@ Surface模式下，相机将视频帧输出到OH_NativeImage的Surface上，开�
 
 ### Buffer模式：编码输入Buffer回调
 
-Buffer模式下，视频帧通过`OH_VideoEncoder_PushInputBuffer`送入编码器。由于Buffer模式没有编码器Surface，ROI字符串无法通过NativeBuffer元数据下发，需要通过编码输入回调配置：在帧处理线程中将ROI字符串连同帧PTS推入RoiQueue（同[Surface模式：编码输入参数回调](#surface模式编码输入参数回调)的PTS同步队列），编码器请求输入Buffer时触发`OnNeedInputBuffer`回调，在回调中从RoiQueue取出ROI字符串并设置到输入Buffer参数中（如图4所示）。
+Buffer模式下，视频帧通过`OH_VideoEncoder_PushInputBuffer()`送入编码器。由于Buffer模式没有编码器Surface，ROI字符串无法通过NativeBuffer元数据下发，需要通过编码输入回调配置：在帧处理线程中将ROI字符串连同帧PTS推入RoiQueue（同[Surface模式：编码输入参数回调](#surface模式编码输入参数回调)的PTS同步队列），编码器请求输入Buffer时触发`OnNeedInputBuffer`回调，在回调中从RoiQueue取出ROI字符串并设置到输入Buffer参数中（如图4所示）。
 
 **图4：编码输入Buffer回调接口配置ROI流程图**
 
@@ -481,7 +481,7 @@ Buffer模式下，视频帧通过`OH_VideoEncoder_PushInputBuffer`送入编码�
 
 5. 在编码输入Buffer回调中配置ROI信息。
 
-   当编码器请求输入Buffer时，触发`OnNeedInputBuffer`回调。在回调中从RoiQueue取出PTS最小的ROI字符串，通过`OH_AVBuffer_GetParameter`获取输入Buffer的参数格式，使用`OH_AVFormat_SetStringValue`设置ROI字符串后，调用`OH_AVBuffer_SetParameter`写回Buffer使配置生效，最后将Buffer入队交由消费线程填充帧像素数据。
+   当编码器请求输入Buffer时，触发`OnNeedInputBuffer`回调。在回调中从RoiQueue取出PTS最小的ROI字符串，通过`OH_AVBuffer_GetParameter()`获取输入Buffer的参数格式，使用`OH_AVFormat_SetStringValue()`设置ROI字符串后，调用`OH_AVBuffer_SetParameter()`写回Buffer使配置生效，最后将Buffer入队交由消费线程填充帧像素数据。
 
    <!-- @[roi_buffer_input_callback_queue](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/ROISample/entry/src/main/cpp/capbilities/codec/CodecCallback.cpp) -->
 
@@ -510,7 +510,7 @@ Buffer模式下，视频帧通过`OH_VideoEncoder_PushInputBuffer`送入编码�
 
    > **说明：**
    >
-   > - ROI配置完成后，还需向输入Buffer填充帧像素数据并通过`OH_VideoEncoder_PushInputBuffer`送入编码器，此处不展开，具体参考异步模式视频编码中[Buffer模式](video-encoding.md#buffer模式)相关说明。
-   > - `OH_AVBuffer_GetParameter`返回的是参数副本，必须调用`OH_AVBuffer_SetParameter`写回才能使ROI配置生效，使用后需调用`OH_AVFormat_Destroy`释放。
+   > - ROI配置完成后，还需向输入Buffer填充帧像素数据并通过`OH_VideoEncoder_PushInputBuffer()`送入编码器，此处不展开，具体参考异步模式视频编码中[Buffer模式](video-encoding.md#buffer模式)相关说明。
+   > - `OH_AVBuffer_GetParameter()`返回的是参数副本，必须调用`OH_AVBuffer_SetParameter()`写回才能使ROI配置生效，使用后需调用`OH_AVFormat_Destroy()`释放。
    > - RoiQueue的PTS同步机制与关闭ROI时的清空处理同[Surface模式：编码输入参数回调](#surface模式编码输入参数回调)的相关说明。
 

@@ -382,7 +382,7 @@ export default new ServiceAbility();
 
 客户端调用connectServiceExtensionAbility()以连接服务时，客户端的onAbilityConnectDone中的onConnect回调会接收服务的onConnect()方法返回的IRemoteObject实例。由于客户端和服务在不同应用内，所以客户端应用的目录内必须包含.idl文件(SDK工具会自动生成Proxy代理类)的副本。客户端的onAbilityConnectDone中的onConnect回调会接收服务的onConnect()方法返回的IRemoteObject实例，使用IRemoteObject创建IdlTestServiceProxy类的实例对象testProxy，然后调用相关IPC方法。示例代码如下：
 
-<!-- @[idl_ts_client](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/IDLTool/entry/src/main/ets/pages/Index.ets) -->
+<!-- @[idl_ts_client](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/IDLTool/entry/src/main/ets/pages/Index.ets) --> 
 
 ``` TypeScript
 import { Want, common } from '@kit.AbilityKit';
@@ -426,10 +426,10 @@ let onAbilityConnectDone: common.ConnectOptions = {
     testProxy.testArrayTransaction(['1', '2'], callbackTestArrayTransaction);
   },
   onDisconnect: (elementName) => {
-    hilog.info(DOMAIN, TAG, '%{public}s', 'onDisconnectService onDisconnect');
+    hilog.info(DOMAIN, TAG, '%{public}s', 'onAbilityConnectDone onDisconnect');
   },
   onFailed: (code) => {
-    hilog.error(DOMAIN, TAG, '%{public}s', 'onDisconnectService onFailed');
+    hilog.error(DOMAIN, TAG, '%{public}s', 'onAbilityConnectDone onFailed');
   }
 };
 
@@ -629,7 +629,7 @@ interface OHOS.AAFwk.IQuickFixManager {
      # hitrace输出必须的依赖（如果idl_gen_interface中未配置hitrace，则不需要此依赖）
      "hitrace:hitrace_meter",
      # 模板文件必须的依赖
-     "ipc:ipc_core",
+     "ipc:ipc_single",
    ]
    ```
 
@@ -760,7 +760,7 @@ interface OHOS.AAFwk.IQuickFixManager {
      # hitrace输出必须的依赖
      "hitrace:hitrace_meter",
      # 模板文件必须的依赖
-     "ipc:ipc_core",
+     "ipc:ipc_single",
    ]
    ```
 
@@ -808,7 +808,7 @@ interface OHOS.AAFwk.IQuickFixManager {
        int32_t GetAppliedQuickFixInfo(const std::string &bundleName, ApplicationQuickFixInfo &quickFixInfo);
        int32_t RevokeQuickFix(const std::string &bundleName);
    # .idl文件中的定义
-   interface OHOS.AAFwk.QuickFixManager {
+   interface OHOS.AAFwk.IQuickFixManager {
        void ApplyQuickFix([in] String[] quickFixFiles);
        void GetAppliedQuickFixInfo([in] String bundleName, [out] ApplicationQuickFixInfo quickFixInfo);
        void RevokeQuickFix([in] String bundleName);

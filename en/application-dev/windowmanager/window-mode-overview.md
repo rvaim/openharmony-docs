@@ -247,7 +247,7 @@ An app can configure supported window modes in multiple ways to meet the require
 > 
 > - In non-[freeform window](freeform-window-overview.md#freeform-window) states, even if **FULL_SCREEN** is not included in the **supportWindowMode** attribute configured under the [abilities tag](../quick-start/module-configuration-file.md#abilities), the app still supports full-screen mode display by default.
 > 
-> - In the [freeform window](freeform-window-overview.md#freeform-window) state, the **FULL_SCREEN** mode configured in **supportWindowMode** indicates that the window supports both **windowStatusType.FULL_SCREEN** and **windowStatusType.MAXIMIZE** display modes.
+> - In the [freeform window](freeform-window-overview.md#freeform-window) state, the **FULL_SCREEN** mode configured in **supportWindowMode** indicates that the window supports both **WindowStatusType.FULL_SCREEN** and **WindowStatusType.MAXIMIZE** display modes.
 > 
 > - For development and implementation of different window modes in multi-device scenarios, refer to [Best Practices for Window Mode](https://developer.huawei.com/consumer/en/doc/best-practices/bpta-multi-device-window-mode).
 
@@ -289,7 +289,7 @@ When an app calls [startAbility()](../reference/apis-ability-kit/js-apis-inner-a
 
 ### Configuring via the metadata Tag Under the abilities Tag in the module.json5 Configuration File
 
-Through the [metadata tag](window-config-m.md#metadata) under the [abilities](../quick-start/module-configuration-file.md#abilities) in the [module.json5 configuration file](../quick-start/module-configuration-file.md), you can set window-related metadata attributes, including supported window modes in freeform multi-window.
+Through the [metadata tag](window-config-m.md#metadata) under the [abilities](../quick-start/module-configuration-file.md#abilities) tag in the [module.json5 configuration file](../quick-start/module-configuration-file.md), you can set window-related metadata attributes, including supported window modes in freeform multi-window.
 
 **Configuration item description:**
 
@@ -306,7 +306,7 @@ Through the [metadata tag](window-config-m.md#metadata) under the [abilities](..
 
 ### Configuring the supportWindowMode Attribute Under the abilities Tag in the module.json5 Configuration File
 
-The **supportWindowMode** attribute under the [abilities tag](../quick-start/module-configuration-file.md#abilities) tag in the [module.json5 configuration file](../quick-start/module-configuration-file.md) specifies the window modes supported by the app.
+The **supportWindowMode** attribute under the [abilities](../quick-start/module-configuration-file.md#abilities) tag in the [module.json5 configuration file](../quick-start/module-configuration-file.md) specifies the window modes supported by the app.
 
 **Supported mode values:**
 

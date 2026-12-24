@@ -15,7 +15,7 @@ You can use the [getOverlayManager](../reference/apis-arkui/arkts-apis-uicontext
 
 ## Specifications Constraints
 
-* The nodes on **OverlayManager** are above the page level, but below such components such as **Dialog**, **Popup**, **Menu**, **BindSheet**, **BindContentCover**, and **Toast**.
+* The nodes on **OverlayManager** are above the page level, but below components such as **Dialog**, **Popup**, **Menu**, **BindSheet**, **BindContentCover**, and **Toast**.
 * There is no default animation when nodes on **OverlayManager** appear or disappear.
 * The drawing method inside and outside the safe area of nodes on **OverlayManager** is consistent with that of the page, and the keyboard avoidance method is also the same as that of the page.
 * You are advised to use AppStorage to store attributes related to **OverlayManager** to prevent service errors caused by attribute value changes during page switching.

@@ -302,7 +302,7 @@ on(type: 'inputStart', callback: (kbController: KeyboardController, textInputCli
 inputMethodEngine.getInputMethodEngine()
   .on('inputStart',
     (keyboardController: inputMethodEngine.KeyboardController, textInputClient: inputMethodEngine.TextInputClient) => {
-      // 使用kbController和textClient进行相关操作
+      // 使用keyboardController和textInputClient进行相关操作
     });
 ```
 
@@ -438,7 +438,7 @@ on(type: 'inputStart', callback: (kbController: KeyboardController, inputClient:
 inputMethodEngine.getInputMethodAbility()
   .on('inputStart',
     (keyboardController: inputMethodEngine.KeyboardController, inputClient: inputMethodEngine.InputClient) => {
-      // 使用kbController和client进行相关操作
+      // 使用keyboardController和inputClient进行相关操作
     });
 ```
 
@@ -553,7 +553,7 @@ off(type: 'setCallingWindow', callback: (wid:number) => void): void
 | 参数名   | 类型   | 必填 | 说明                                                         |
 | -------- | ------ | ---- | ------------------------------------------------------------ |
 | type     | string | 是   | 设置监听类型，固定取值为'setCallingWindow'。|
-| callback | (wid:number) => void | 是   | 取消订阅的回调函数。参数不填写时，取消订阅type对应的所有回调事件。 |
+| callback | (wid:number) => void | 否   | 取消订阅的回调函数。参数不填写时，取消订阅type对应的所有回调事件。 |
 
 **示例：**
 
@@ -758,7 +758,8 @@ on(type: 'privateCommand', callback: Callback<Record<string, CommandDataType>>):
 ```ts
 let privateCommandCallback: (record: Record<string, inputMethodEngine.CommandDataType>) => void =
   (record: Record<string, inputMethodEngine.CommandDataType>) => {
-    for (const key in record) {
+    const keys: string[] = Object.keys(record);
+    for (const key of keys) {
       console.info(`private command key: ${key}, value: ${record[key]}`);
     }
   }
@@ -793,7 +794,8 @@ off(type: 'privateCommand', callback?: Callback<Record<string, CommandDataType>>
 ```ts
 let privateCommandCallback: (record: Record<string, inputMethodEngine.CommandDataType>) => void =
   (record: Record<string, inputMethodEngine.CommandDataType>) => {
-    for (const key in record) {
+    const keys: string[] = Object.keys(record);
+    for (const key of keys) {
       console.info(`private command key: ${key}, value: ${record[key]}`);
     }
   }
@@ -831,9 +833,9 @@ on(type: 'callingDisplayDidChange', callback: Callback\<number>): void
 **示例：**
 
 ```ts
-inputMethodEngine.getInputMethodAbility().on('callingDisplayDidChange', (displayId: number) => {
+let callingDisplayDidChangeCallback: (displayId: number) => void = (displayId: number) => {
   console.info(`display id: ${displayId}`);
-});
+};
 inputMethodEngine.getInputMethodAbility().on('callingDisplayDidChange', callingDisplayDidChangeCallback);
 ```
 
@@ -992,8 +994,8 @@ let panelInfo: inputMethodEngine.PanelInfo = {
 }
 
 class InputMethodExt extends InputMethodExtensionAbility {
-    onCreate(want: Want): void {
-        console.info(`onCreate, want: ${want.abilityName}`);
+  onCreate(want: Want): void {
+    console.info(`onCreate, want: ${want.abilityName}`);
         // context为InputMethodExtensionAbility类提供的上下文对象，无需额外获取
         if (this.context) {
             // 创建输入法面板
@@ -1058,17 +1060,17 @@ let panelInfo: inputMethodEngine.PanelInfo = {
 }
 
 class InputMethodExt extends InputMethodExtensionAbility {
-    onCreate(want: Want): void {
-        console.info(`onCreate, want: ${want.abilityName}`);
-        if (this.context) {
-            inputMethodEngine.getInputMethodAbility().createPanel(this.context, panelInfo)
-                .then((panel: inputMethodEngine.Panel) => {
-                console.info('Succeed in creating panel.');
-            }).catch((err: BusinessError) => {
-                console.error(`Failed to create panel. Code is ${err.code}, message is ${err.message}`);
-            })
-        }
+  onCreate(want: Want): void {
+    console.info(`onCreate, want: ${want.abilityName}`);
+    if (this.context) {
+      inputMethodEngine.getInputMethodAbility().createPanel(this.context, panelInfo)
+        .then((panel: inputMethodEngine.Panel) => {
+          console.info('Succeed in creating panel.');
+        }).catch((err: BusinessError) => {
+        console.error(`Failed to create panel. Code is ${err.code}, message is ${err.message}`);
+      })
     }
+  }
 }
 ```
 
@@ -1105,6 +1107,8 @@ destroyPanel(panel: Panel, callback: AsyncCallback&lt;void&gt; ): void
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
+import { inputMethodEngine, InputMethodExtensionAbility } from '@kit.IMEKit';
+import { Want } from '@kit.AbilityKit';
 
 // 创建面板信息，设置面板类型为软键盘，状态为固定态
 let panelInfo: inputMethodEngine.PanelInfo = {
@@ -1112,26 +1116,29 @@ let panelInfo: inputMethodEngine.PanelInfo = {
   flag: inputMethodEngine.PanelFlag.FLG_FIXED
 }
 
-// 在InputMethodExtensionAbility类中使用
-let inputPanel: inputMethodEngine.Panel | undefined = undefined;
-inputMethodEngine.getInputMethodAbility().createPanel(this.context, panelInfo, (err: BusinessError, panel: inputMethodEngine.Panel) => {
-  if (err) {
-    console.error(`Failed to create panel. Code is ${err.code}, message is ${err.message}`);
-    return;
-  }
-  inputPanel = panel;
-  console.info('Succeed in creating panel.');
-  // 创建成功后再销毁
-  if (inputPanel) {
-    inputMethodEngine.getInputMethodAbility().destroyPanel(inputPanel, (err: BusinessError) => {
-      if (err) {
-        console.error(`Failed to destroy panel. Code is ${err.code}, message is ${err.message}`);
-        return;
-      }
-      console.info('Succeed in destroying panel.');
-    });
-  }
-});
+class InputMethodExt extends InputMethodExtensionAbility {
+  onCreate(want: Want): void {
+    console.info(`onCreate, want: ${want.abilityName}`);
+      if (this.context) {
+        inputMethodEngine.getInputMethodAbility().createPanel(this.context, panelInfo)
+          .then((panel: inputMethodEngine.Panel) => {
+            console.info('Succeed in creating panel.');
+            // 创建成功后再销毁
+            if (panel) {
+                inputMethodEngine.getInputMethodAbility().destroyPanel(panel, (err: BusinessError) => {
+                if (err) {
+                  console.error(`Failed to destroy panel. Code is ${err.code}, message is ${err.message}`);
+                  return;
+                  }
+                  console.info('Succeed in destroying panel.');
+                });
+              }
+            }).catch((err: BusinessError) => {
+                console.error(`Failed to create panel. Code is ${err.code}, message is ${err.message}`);
+            })
+        }
+    }
+}
 ```
 
 ### destroyPanel<sup>10+</sup>
@@ -1171,6 +1178,8 @@ destroyPanel(panel: Panel): Promise&lt;void&gt;
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
+import { inputMethodEngine, InputMethodExtensionAbility } from '@kit.IMEKit';
+import { Want } from '@kit.AbilityKit';
 
 // 创建面板信息，设置面板类型为软键盘，状态为固定态
 let panelInfo: inputMethodEngine.PanelInfo = {
@@ -1178,26 +1187,27 @@ let panelInfo: inputMethodEngine.PanelInfo = {
   flag: inputMethodEngine.PanelFlag.FLG_FIXED
 }
 
-let inputPanel: inputMethodEngine.Panel | undefined = undefined;
-// context为InputMethodExtensionAbility类提供的上下文对象，无需额外获取
-if (this.context) {
-  inputMethodEngine.getInputMethodAbility()
-    .createPanel(this.context, panelInfo, (err: BusinessError, panel: inputMethodEngine.Panel) => {
-      if (err) {
-        console.error(`Failed to create panel. Code is ${err.code}, message is ${err.message}`);
-        return;
-      }
-      inputPanel = panel;
-      console.info('Succeed in creating panel.');
-    })
-}
-
-if (inputPanel) {
-  inputMethodEngine.getInputMethodAbility().destroyPanel(inputPanel).then(() => {
-    console.info('Succeed in destroying panel.');
-  }).catch((err: BusinessError) => {
-    console.error(`Failed to destroy panel. Code is ${err.code}, message is ${err.message}`);
-  });
+class InputMethodExt extends InputMethodExtensionAbility {
+  onCreate(want: Want): void {
+    console.info(`onCreate, want: ${want.abilityName}`);
+    if (this.context) {
+      inputMethodEngine.getInputMethodAbility()
+        .createPanel(this.context, panelInfo, (err: BusinessError, panel: inputMethodEngine.Panel) => {
+          if (err) {
+            console.error(`Failed to create panel. Code is ${err.code}, message is ${err.message}`);
+            return;
+          }
+          console.info('Succeed in creating panel.');
+          if (panel) {
+            inputMethodEngine.getInputMethodAbility().destroyPanel(panel).then(() => {
+              console.info('Succeed in destroying panel.');
+            }).catch((err: BusinessError) => {
+              console.error(`Failed to destroy panel. Code is ${err.code}, message is ${err.message}`);
+            });
+          }
+        })
+    }
+  }
 }
 ```
 
@@ -2573,7 +2583,7 @@ updateRegion(inputRegion: Array&lt;window.Rect&gt;): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[输入法框架错误码](errorcode-inputmethod-framework.md)。
+以下错误码的详细介绍请参见[输入法框架错误码](errorcode-inputmethod-framework.md)和[通用错误码说明文档](../errorcode-universal.md)。
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
@@ -2880,7 +2890,7 @@ panel.setPrivacyMode(isPrivacyMode);
 
 setImmersiveMode(mode: ImmersiveMode): void
 
-设置输入法应用的沉浸模式。只能设置为不使用沉浸模式(NONE_IMMERSIVE)、浅色沉浸模式(LIGHT_IMMERSIVE)或深色沉浸模式(DARK_IMMERSIVE)。
+设置输入法应用的沉浸模式。可设置为不使用沉浸模式(NONE_IMMERSIVE)、沉浸模式(IMMERSIVE)、浅色沉浸模式(LIGHT_IMMERSIVE)或深色沉浸模式(DARK_IMMERSIVE)。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -3028,7 +3038,7 @@ panel.setKeepScreenOn(true).then(() => {
 
 getSystemPanelCurrentInsets(displayId: number): Promise&lt;SystemPanelInsets&gt; 
 
-获取指定屏幕当前状态（例如：折叠或展开）下，当前输入法键盘状态（例如：悬浮、固定或分离态）下输入法软键盘相对系统面板的偏移区域。使用Promise异步回调。
+获取指定屏幕当前状态（例如：折叠或展开）下，当前输入法键盘状态（例如：悬浮、固定或分离态）下输入法软键盘相对系统面板的偏移区域。使用Promise异步回调。仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -3036,7 +3046,7 @@ getSystemPanelCurrentInsets(displayId: number): Promise&lt;SystemPanelInsets&gt;
 
 | 参数名   | 类型                   | 必填 | 说明     |
 | -------- | ---------------------- | ---- | -------- |
-| displayId | number | 是   | 输入法键盘所在屏幕的displayId，可通过[getDisplayId](#getdisplayid15)获取 |
+| displayId | number | 是   | 输入法键盘所在屏幕的displayId，可通过[getDisplayId()](#getdisplayid15)获取 |
 
 **返回值：**
 
@@ -4945,7 +4955,7 @@ sendPrivateCommand(commandData: Record&lt;string, CommandDataType&gt;): Promise&
 
 | 参数名      | 类型                            | 必填 | 说明       |
 | ----------- | ------------------------------- | ---- | ---------- |
-| commandData | Record<string, [CommandDataType](#commanddatatype12)> | 是   | 私有数据。 |
+| commandData | Record&lt;string, [CommandDataType](#commanddatatype12)&gt; | 是   | 私有数据。总大小限制32KB，数量限制5条。默认发送给文本框，若需发送给桌面应用，请在数据中携带一条{'sys_cmd':1}数据。 |
 
 **返回值：**
 
@@ -4970,13 +4980,13 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 inputMethodEngine.getInputMethodAbility().on('inputStart', (kbController, textInputClient) => {
   let record: Record<string, inputMethodEngine.CommandDataType> = {
-    "valueString1": "abcdefg",
-    "valueString2": true,
-    "valueString3": 500
+    "valueString": "abcdefg",
+    "valueBoolean": true,
+    "valueNumber": 500
   }
-textInputClient.sendPrivateCommand(record).then(() => {
-  // do something
-}).catch((err: BusinessError) => {
+  textInputClient.sendPrivateCommand(record).then(() => {
+    // do something
+  }).catch((err: BusinessError) => {
     if (err) {
       console.error(`sendPrivateCommand catch error: ${err.code}, message: ${err.message}`);
     }
@@ -5092,6 +5102,10 @@ setPreviewTextWithStyleSync(text: string, range: Range, style: PreviewTextStyle)
 
 颜色省略时默认跟随光标颜色。显式传入0表示黑色。
 
+> **说明：**
+> 
+> 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[setPreviewTextWithStyle()](#setpreviewtextwithstyle)。
+
 **起始版本：** 26.1.0
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
@@ -5141,7 +5155,7 @@ function setStyledPreviewSync(client: inputMethodEngine.InputClient): void {
 
 setPreviewText(text: string, range: Range): Promise&lt;void&gt;
 
-设置预上屏文本。使用promise异步回调。
+设置预上屏文本。使用promise异步回调。编辑框须支持预上屏，且已与当前输入法绑定并获得焦点。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -5150,7 +5164,7 @@ setPreviewText(text: string, range: Range): Promise&lt;void&gt;
 <!--Table: auto; auto; 10%; 60%-->
 | 参数名 | 类型              | 必填 | 说明                                                         |
 | ------ | ----------------- | ---- | ------------------------------------------------------------ |
-| text   | string            | 是   | 预上屏的文本。                                           |
+| text   | string            | 是   | 预上屏的文本。接口未单独限制文本长度，数据量过大时可能因IPC传输限制而调用失败。具体限制参见IPC[约束与限制](../../ipc/ipc-rpc-overview.md#约束与限制)。                                           |
 | range  | [Range](#range10) | 是   | 替换的文本范围。<br/>- 当值为{ start: -1, end: -1 }时，默认将参数text替换当前预上屏区域全部文本。<br/>- 当start等于end，默认将参数text插入start对应的光标位置。<br/>- 当start不等于end，将参数text替换range对应区域的文本。<br/>- 当start与end为其他含有负数值的组合，按照参数错误返回。<br/>- 当输入框已有预上屏文本，参数range不得超过预上屏文本范围，否则按照参数错误返回。<br/>- 当输入框无预上屏文本，参数range不得超过输入框文本范围，否则按照参数错误返回。 |
 
 **返回值：**
@@ -5188,7 +5202,7 @@ inputClient.setPreviewText('test', range).then(() => {
 
 setPreviewTextSync(text: string, range: Range): void
 
-设置预上屏文本。
+设置预上屏文本。编辑框须支持预上屏，且已与当前输入法绑定并获得焦点。
 > **说明：**
 > 
 > 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[setPreviewText()](#setpreviewtext12)。
@@ -5200,7 +5214,7 @@ setPreviewTextSync(text: string, range: Range): void
 <!--Table: auto; auto; 10%; 60%-->
 | 参数名 | 类型              | 必填 | 说明                                                         |
 | ------ | ----------------- | ---- | ------------------------------------------------------------ |
-| text   | string            | 是   | 预上屏的文本。                                           |
+| text   | string            | 是   | 预上屏的文本。接口未单独限制文本长度，数据量过大时可能因IPC传输限制而调用失败。具体限制参见IPC[约束与限制](../../ipc/ipc-rpc-overview.md#约束与限制)。                                           |
 | range  | [Range](#range10) | 是   | 替换的文本范围。<br/>- 当值为{ start: -1, end: -1 }时，默认将参数text替换当前预上屏区域全部文本。<br/>- 当start等于end，默认将参数text插入start对应的光标位置。<br/>- 当start不等于end，将参数text替换range对应区域的文本。<br/>- 当start与end为其他含有负数值的组合，按照参数错误返回。<br/>- 当输入框已有预上屏文本，参数range不得超过预上屏文本范围，否则按照参数错误返回。<br/>- 当输入框无预上屏文本，参数range不得超过输入框文本范围，否则按照参数错误返回。 |
 
 **错误码：**
@@ -5226,7 +5240,7 @@ inputClient.setPreviewTextSync('test', range);
 
 finishTextPreview(): Promise&lt;void&gt;
 
-结束预上屏。使用promise异步回调。
+结束预上屏。使用promise异步回调。编辑框须支持预上屏，且已与当前输入法绑定并获得焦点。
 
 >**说明：**
 >
@@ -5265,11 +5279,11 @@ inputClient.finishTextPreview().then(() => {
 
 finishTextPreviewSync(): void
 
-结束预上屏。
+结束预上屏。编辑框须支持预上屏，且已与当前输入法绑定并获得焦点。
 > **说明：**
 > 
 > 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口[finishTextPreview()](#finishtextpreview12)。
->
+> 
 > 若当前输入框已有预上屏状态文本，调用此接口后，预上屏内容将被系统正式上屏。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework

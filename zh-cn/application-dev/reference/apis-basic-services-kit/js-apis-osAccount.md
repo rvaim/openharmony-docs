@@ -212,30 +212,6 @@ checkOsAccountActivated(localId: number, callback: AsyncCallback&lt;boolean&gt;)
 | 12300002 | Invalid localId.    |
 | 12300003 | Account not found. |
 
-**示例：**
-
-判断ID为100的系统账号是否处于激活状态。
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  // localId为系统账号ID，请通过getOsAccountLocalId接口获取
-  let localId: number = 100;
-  try {
-    accountManager.checkOsAccountActivated(localId, (err: BusinessError, isActivated: boolean) => {
-      if (err) {
-        console.error(`checkOsAccountActivated failed, code is ${err.code}, message is ${err.message}`);
-      } else {
-        console.info('checkOsAccountActivated successfully, isActivated:' + isActivated);
-      }
-    });
-  } catch (e) {
-    const err = e as BusinessError;
-    console.error(`checkOsAccountActivated exception: code is ${err.code}, message is ${err.message}`);
-  }
-  ```
-
 ### checkOsAccountActivated<sup>(deprecated)</sup>
 
 checkOsAccountActivated(localId: number): Promise&lt;boolean&gt;
@@ -272,28 +248,6 @@ checkOsAccountActivated(localId: number): Promise&lt;boolean&gt;
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId.    |
 | 12300003 | Account not found. |
-
-**示例：**
-
-判断ID为100的系统账号是否处于激活状态。
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  // localId为系统账号ID，请通过getOsAccountLocalId接口获取
-  let localId: number = 100;
-  try {
-    accountManager.checkOsAccountActivated(localId).then((isActivated: boolean) => {
-      console.info('checkOsAccountActivated successfully, isActivated: ' + isActivated);
-    }).catch((err: BusinessError) => {
-      console.error(`checkOsAccountActivated failed, code is ${err.code}, message is ${err.message}`);
-    });
-  } catch (e) {
-    const err = e as BusinessError;
-    console.error(`checkOsAccountActivated exception: code is ${err.code}, message is ${err.message}`);
-  }
-  ```
 
 ### isOsAccountConstraintEnabled<sup>11+</sup>
 
@@ -377,31 +331,6 @@ checkOsAccountConstraintEnabled(localId: number, constraint: string, callback: A
 | 12300002 | Invalid localId or constraint.    |
 | 12300003 | Account not found. |
 
-**示例：**
-
-判断ID为100的系统账号是否有禁止使用Wi-Fi的约束。
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  // localId为系统账号ID，请通过getOsAccountLocalId接口获取
-  let localId: number = 100;
-  let constraint: string = 'constraint.wifi';
-  try {
-    accountManager.checkOsAccountConstraintEnabled(localId, constraint, (err: BusinessError, isEnabled: boolean)=>{
-      if (err) {
-        console.error(`checkOsAccountConstraintEnabled failed, code is ${err.code}, message is ${err.message}`);
-      } else {
-        console.info('checkOsAccountConstraintEnabled successfully, isEnabled: ' + isEnabled);
-      }
-    });
-  } catch (e) {
-    const err = e as BusinessError;
-    console.error(`checkOsAccountConstraintEnabled exception: code is ${err.code}, message is ${err.message}`);
-  }
-  ```
-
 ### checkOsAccountConstraintEnabled<sup>(deprecated)</sup>
 
 checkOsAccountConstraintEnabled(localId: number, constraint: string): Promise&lt;boolean&gt;
@@ -439,29 +368,6 @@ checkOsAccountConstraintEnabled(localId: number, constraint: string): Promise&lt
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId or constraint.    |
 | 12300003 | Account not found. |
-
-**示例：**
-
-判断ID为100的系统账号是否有禁止使用Wi-Fi的约束。
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  // localId为系统账号ID，请通过getOsAccountLocalId接口获取
-  let localId: number = 100;
-  let constraint: string = 'constraint.wifi';
-  try {
-    accountManager.checkOsAccountConstraintEnabled(localId, constraint).then((isEnabled: boolean) => {
-      console.info('checkOsAccountConstraintEnabled successfully, isEnabled: ' + isEnabled);
-    }).catch((err: BusinessError) => {
-      console.error(`checkOsAccountConstraintEnabled failed, code is ${err.code}, message is ${err.message}`);
-    });
-  } catch (e) {
-    const err = e as BusinessError;
-    console.error(`checkOsAccountConstraintEnabled exception: code is ${err.code}, message is ${err.message}`);
-  }
-  ```
 
 ### checkOsAccountTestable<sup>9+</sup>
 
@@ -574,8 +480,8 @@ isOsAccountUnlocked(): Promise&lt;boolean&gt;
 
   let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
   try {
-    accountManager.isOsAccountUnlocked().then((isVerified: boolean) => {
-      console.info('isOsAccountUnlocked successfully, isVerified: ' + isVerified);
+    accountManager.isOsAccountUnlocked().then((isUnlocked: boolean) => {
+      console.info('isOsAccountUnlocked successfully, isUnlocked: ' + isUnlocked);
     }).catch((err: BusinessError) => {
       console.error(`isOsAccountUnlocked failed, code is ${err.code}, message is ${err.message}`);
     });
@@ -611,26 +517,6 @@ checkOsAccountVerified(callback: AsyncCallback&lt;boolean&gt;): void
 | -------- | ------------------- |
 | 12300001 | The system service works abnormally. |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  try {
-    accountManager.checkOsAccountVerified((err: BusinessError, isVerified: boolean) => {
-      if (err) {
-        console.error(`checkOsAccountVerified failed, code is ${err.code}, message is ${err.message}`);
-      } else {
-        console.info('checkOsAccountVerified successfully, isVerified: ' + isVerified);
-      }
-    });
-  } catch (e) {
-    const err = e as BusinessError;
-    console.error(`checkOsAccountVerified exception: code is ${err.code}, message is ${err.message}`);
-  }
-  ```
-
 ### checkOsAccountVerified<sup>(deprecated)</sup>
 
 checkOsAccountVerified(): Promise&lt;boolean&gt;
@@ -656,24 +542,6 @@ checkOsAccountVerified(): Promise&lt;boolean&gt;
 | 错误码ID | 错误信息             |
 | -------- | ------------------- |
 | 12300001 | The system service works abnormally. |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  try {
-    accountManager.checkOsAccountVerified().then((isVerified: boolean) => {
-      console.info('checkOsAccountVerified successfully, isVerified: ' + isVerified);
-    }).catch((err: BusinessError) => {
-      console.error(`checkOsAccountVerified failed, code is ${err.code}, message is ${err.message}`);
-    });
-  } catch (e) {
-    const err = e as BusinessError;
-    console.error(`checkOsAccountVerified exception: code is ${err.code}, message is ${err.message}`);
-  }
-  ```
 
 ### checkOsAccountVerified<sup>(deprecated)</sup>
 
@@ -706,28 +574,6 @@ checkOsAccountVerified(localId: number, callback: AsyncCallback&lt;boolean&gt;):
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId.    |
 | 12300003 | Account not found. |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  // localId为系统账号ID，请通过getOsAccountLocalId接口获取
-  let localId: number = 100;
-  try {
-    accountManager.checkOsAccountVerified(localId, (err: BusinessError, isVerified: boolean) => {
-      if (err) {
-        console.error(`checkOsAccountVerified failed, code is ${err.code}, message is ${err.message}`);
-      } else {
-        console.info('checkOsAccountVerified successfully, isVerified: ' + isVerified);
-      }
-    });
-  } catch (e) {
-    const err = e as BusinessError;
-    console.error(`checkOsAccountVerified exception: code is ${err.code}, message is ${err.message}`);
-  }
-  ```
 
 ### checkOsAccountVerified<sup>(deprecated)</sup>
 
@@ -765,26 +611,6 @@ checkOsAccountVerified(localId: number): Promise&lt;boolean&gt;
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId.    |
 | 12300003 | Account not found. |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  // localId为系统账号ID，请通过getOsAccountLocalId接口获取
-  let localId: number = 100;
-  try {
-    accountManager.checkOsAccountVerified(localId).then((isVerified: boolean) => {
-      console.info('checkOsAccountVerified successfully, isVerified: ' + isVerified);
-    }).catch((err: BusinessError) => {
-      console.error(`checkOsAccountVerified failed, code is ${err.code}, message is ${err.message}`);
-    });
-  } catch (e) {
-    const err = e as BusinessError;
-    console.error(`checkOsAccountVerified exception: code is ${err.code}, message is ${err.message}`);
-  }
-  ```
 
 ### getOsAccountCount<sup>9+</sup>
 
@@ -1282,30 +1108,6 @@ getOsAccountConstraints(localId: number, callback: AsyncCallback&lt;Array&lt;str
 | 12300002 | Invalid localId.    |
 | 12300003 | Account not found. |
 
-**示例：**
-
-获取ID为100的系统账号的全部约束。
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  // localId为系统账号ID，请通过getOsAccountLocalId接口获取
-  let localId: number = 100;
-  try {
-    accountManager.getOsAccountConstraints(localId, (err: BusinessError, constraints: string[]) => {
-      if (err) {
-        console.error(`getOsAccountConstraints failed, err: code is ${err.code}, message is ${err.message}`);
-      } else {
-        console.info('getOsAccountConstraints successfully, constraints: ' + JSON.stringify(constraints));
-      }
-    });
-  } catch (e) {
-    const err = e as BusinessError;
-    console.error(`getOsAccountConstraints exception: code is ${err.code}, message is ${err.message}`);
-  }
-  ```
-
 ### getOsAccountConstraints<sup>(deprecated)</sup>
 
 getOsAccountConstraints(localId: number): Promise&lt;Array&lt;string&gt;&gt;
@@ -1342,28 +1144,6 @@ getOsAccountConstraints(localId: number): Promise&lt;Array&lt;string&gt;&gt;
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId.    |
 | 12300003 | Account not found. |
-
-**示例：**
-
-获取ID为100的系统账号的全部约束。
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  // localId为系统账号ID，请通过getOsAccountLocalId接口获取
-  let localId: number = 100;
-  try {
-    accountManager.getOsAccountConstraints(localId).then((constraints: string[]) => {
-      console.info('getOsAccountConstraints, constraints: ' + constraints);
-    }).catch((err: BusinessError) => {
-      console.error(`getOsAccountConstraints err: code is ${err.code}, message is ${err.message}`);
-    });
-  } catch (e) {
-    const err = e as BusinessError;
-    console.error(`getOsAccountConstraints exception: code is ${err.code}, message is ${err.message}`);
-  }
-  ```
 
 ### getActivatedOsAccountLocalIds<sup>9+</sup>
 
@@ -1479,26 +1259,6 @@ getCurrentOsAccount(callback: AsyncCallback&lt;OsAccountInfo&gt;): void
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 12300001 | The system service works abnormally. |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  try {
-    accountManager.getCurrentOsAccount((err: BusinessError, curAccountInfo: osAccount.OsAccountInfo)=>{
-      if (err) {
-        console.error(`getCurrentOsAccount code is ${err.code}, message is ${err.message}`);
-      } else {
-        console.info('getCurrentOsAccount curAccountInfo:' + JSON.stringify(curAccountInfo));
-      }
-    });
-  } catch (e) {
-    const err = e as BusinessError;
-    console.error(`getCurrentOsAccount exception: code is ${err.code}, message is ${err.message}`);
-  }
-  ```
-
 ### getCurrentOsAccount<sup>(deprecated)</sup>
 
 getCurrentOsAccount(): Promise&lt;OsAccountInfo&gt;
@@ -1527,24 +1287,6 @@ getCurrentOsAccount(): Promise&lt;OsAccountInfo&gt;
 | -------- | ------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 12300001 | The system service works abnormally. |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  try {
-    accountManager.getCurrentOsAccount().then((accountInfo: osAccount.OsAccountInfo) => {
-      console.info('getCurrentOsAccount, accountInfo: ' + JSON.stringify(accountInfo));
-    }).catch((err: BusinessError) => {
-      console.error(`getCurrentOsAccount err: code is ${err.code}, message is ${err.message}`);
-    });
-  } catch (e) {
-    const err = e as BusinessError;
-    console.error(`getCurrentOsAccount exception: code is ${err.code}, message is ${err.message}`);
-  }
-  ```
 
 ### getOsAccountType<sup>9+</sup>
 
@@ -1936,21 +1678,6 @@ isMultiOsAccountEnable(callback: AsyncCallback&lt;boolean&gt;): void
 | -------- | ---------------------------- | ---- | ------------------------------------------------------ |
 | callback | AsyncCallback&lt;boolean&gt; | 是   | 回调函数。返回true表示支持多系统账号；返回false表示不支持。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  accountManager.isMultiOsAccountEnable((err: BusinessError, isEnabled: boolean) => {
-    if (err) {
-      console.error(`isMultiOsAccountEnable failed, code is ${err.code}, message is ${err.message}`);
-    } else {
-      console.info('isMultiOsAccountEnable successfully, isEnabled: ' + isEnabled);
-    }
-  });
-  ```
-
 ### isMultiOsAccountEnable<sup>(deprecated)</sup>
 
 isMultiOsAccountEnable(): Promise&lt;boolean&gt;
@@ -1968,19 +1695,6 @@ isMultiOsAccountEnable(): Promise&lt;boolean&gt;
 | 类型                   | 说明                                                       |
 | --------------------- | --------------------------------------------------------- |
 | Promise&lt;boolean&gt; | Promise对象。返回true表示支持多系统账号；返回false表示不支持。 |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  accountManager.isMultiOsAccountEnable().then((isEnabled: boolean) => {
-    console.info('isMultiOsAccountEnable successfully, isEnabled: ' + isEnabled);
-  }).catch((err: BusinessError) => {
-    console.error(`isMultiOsAccountEnable failed, code is ${err.code}, message is ${err.message}`);
-  });
-  ```
 
 ### isOsAccountActived<sup>(deprecated)</sup>
 
@@ -2002,25 +1716,6 @@ isOsAccountActived(localId: number, callback: AsyncCallback&lt;boolean&gt;): voi
 | -------- | ---------------------------- | ---- | ------------------------------------------------------ |
 | localId  | number                       | 是   | 系统账号ID。                                            |
 | callback | AsyncCallback&lt;boolean&gt; | 是   | 回调函数。返回true表示账号已激活；返回false表示账号未激活。 |
-
-**示例：**
-
-判断ID为100的系统账号是否处于激活状态。
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  // localId为系统账号ID，请通过getOsAccountLocalId接口获取
-  let localId: number = 100;
-  accountManager.isOsAccountActived(localId, (err: BusinessError, isActived: boolean) => {
-    if (err) {
-      console.error(`isOsAccountActived failed, code is ${err.code}, message is ${err.message}`);
-    } else {
-      console.info('isOsAccountActived successfully, isActived:' + isActived);
-    }
-  });
-  ```
 
 ### isOsAccountActived<sup>(deprecated)</sup>
 
@@ -2048,23 +1743,6 @@ isOsAccountActived(localId: number): Promise&lt;boolean&gt;
 | --------------------- | ----------------------------------------------------------- |
 | Promise&lt;boolean&gt; | Promise对象。返回true表示账号已激活；返回false表示账号未激活。 |
 
-**示例：**
-
-判断ID为100的系统账号是否处于激活状态。
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  // localId为系统账号ID，请通过getOsAccountLocalId接口获取
-  let localId: number = 100;
-  accountManager.isOsAccountActived(localId).then((isActived: boolean) => {
-    console.info('isOsAccountActived successfully, isActived: ' + isActived);
-  }).catch((err: BusinessError) => {
-    console.error(`isOsAccountActived failed, code is ${err.code}, message is ${err.message}`);
-  });
-  ```
-
 ### isOsAccountConstraintEnable<sup>(deprecated)</sup>
 
 isOsAccountConstraintEnable(localId: number, constraint: string, callback: AsyncCallback&lt;boolean&gt;): void
@@ -2086,26 +1764,6 @@ isOsAccountConstraintEnable(localId: number, constraint: string, callback: Async
 | localId    | number                       | 是   | 系统账号ID。                                 |
 | constraint | string                       | 是   | 指定的[约束](appendix-osAccount-constraints.md)名称。                                |
 | callback   | AsyncCallback&lt;boolean&gt; | 是   | 回调函数。返回true表示已使能指定的约束；返回false表示未使能指定的约束。 |
-
-**示例：**
-
-判断ID为100的系统账号是否有禁止使用Wi-Fi的约束。
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  // localId为系统账号ID，请通过getOsAccountLocalId接口获取
-  let localId: number = 100;
-  let constraint: string = 'constraint.wifi';
-  accountManager.isOsAccountConstraintEnable(localId, constraint, (err: BusinessError, isEnabled: boolean) => {
-    if (err) {
-      console.error(`isOsAccountConstraintEnable failed, code is ${err.code}, message is ${err.message}`);
-    } else {
-      console.info('isOsAccountConstraintEnable successfully, isEnabled: ' + isEnabled);
-    }
-  });
-  ```
 
 ### isOsAccountConstraintEnable<sup>(deprecated)</sup>
 
@@ -2134,24 +1792,6 @@ isOsAccountConstraintEnable(localId: number, constraint: string): Promise&lt;boo
 | ---------------------- | --------------------------------------------------------------------- |
 | Promise&lt;boolean&gt; | Promise对象。返回true表示已使能指定的约束；返回false表示未使能指定的约束。 |
 
-**示例：**
-
-判断ID为100的系统账号是否有禁止使用Wi-Fi的约束。
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  // localId为系统账号ID，请通过getOsAccountLocalId接口获取
-  let localId: number = 100;
-  let constraint: string = 'constraint.wifi';
-  accountManager.isOsAccountConstraintEnable(localId, constraint).then((isEnabled: boolean) => {
-    console.info('isOsAccountConstraintEnable successfully, isEnabled: ' + isEnabled);
-  }).catch((err: BusinessError) => {
-    console.error(`isOsAccountConstraintEnable err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
-
 ### isTestOsAccount<sup>(deprecated)</sup>
 
 isTestOsAccount(callback: AsyncCallback&lt;boolean&gt;): void
@@ -2170,21 +1810,6 @@ isTestOsAccount(callback: AsyncCallback&lt;boolean&gt;): void
 | -------- | ---------------------------- | ---- | --------------------------------------------------------------------- |
 | callback | AsyncCallback&lt;boolean&gt; | 是   | 回调函数。返回true表示当前账号为测试账号；返回false表示当前账号非测试账号。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  accountManager.isTestOsAccount((err: BusinessError, isTestable: boolean) => {
-    if (err) {
-      console.error(`isTestOsAccount failed, code is ${err.code}, message is ${err.message}`);
-    } else {
-      console.info('isTestOsAccount successfully, isTestable: ' + isTestable);
-    }
-  });
-  ```
-
 ### isTestOsAccount<sup>(deprecated)</sup>
 
 isTestOsAccount(): Promise&lt;boolean&gt;
@@ -2202,19 +1827,6 @@ isTestOsAccount(): Promise&lt;boolean&gt;
 | 类型                   | 说明                                                                      |
 | ---------------------- | ------------------------------------------------------------------------ |
 | Promise&lt;boolean&gt; | Promise对象。返回true表示当前账号为测试账号；返回false表示当前账号非测试账号。 |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-    accountManager.isTestOsAccount().then((isTestable: boolean) => {
-      console.info('isTestOsAccount successfully, isTestable: ' + isTestable);
-    }).catch((err: BusinessError) => {
-      console.error(`isTestOsAccount failed, code is ${err.code}, message is ${err.message}`);
-  });
-  ```
 
 ### isOsAccountVerified<sup>(deprecated)</sup>
 
@@ -2236,21 +1848,6 @@ isOsAccountVerified(callback: AsyncCallback&lt;boolean&gt;): void
 | -------- | ---------------------------- | ---- | ------------------------------------------------------------- |
 | callback | AsyncCallback&lt;boolean&gt; | 是   | 回调函数。返回true表示当前账号已验证；返回false表示当前账号未验证。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  accountManager.isOsAccountVerified((err: BusinessError, isVerified: boolean) => {
-    if (err) {
-      console.error(`isOsAccountVerified failed, code is ${err.code}, message is ${err.message}`);
-    } else {
-      console.info('isOsAccountVerified successfully, isVerified: ' + isVerified);
-    }
-  });
-  ```
-
 ### isOsAccountVerified<sup>(deprecated)</sup>
 
 isOsAccountVerified(localId: number, callback: AsyncCallback&lt;boolean&gt;): void
@@ -2271,23 +1868,6 @@ isOsAccountVerified(localId: number, callback: AsyncCallback&lt;boolean&gt;): vo
 | -------- | ---------------------------- | ---- | ------------------------------------------------------------- |
 | localId  | number                       | 是   | 系统账号ID。                             |
 | callback | AsyncCallback&lt;boolean&gt; | 是   | 回调函数。返回true表示指定账号已验证；返回false表示指定账号未验证。 |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  // localId为系统账号ID，请通过getOsAccountLocalId接口获取
-  let localId: number = 100;
-  accountManager.isOsAccountVerified(localId, (err: BusinessError, isVerified: boolean) => {
-    if (err) {
-      console.error(`isOsAccountVerified failed, code is ${err.code}, message is ${err.message}`);
-    } else {
-      console.info('isOsAccountVerified successfully, isVerified: ' + isVerified);
-    }
-  });
-  ```
 
 ### isOsAccountVerified<sup>(deprecated)</sup>
 
@@ -2315,19 +1895,6 @@ isOsAccountVerified(localId?: number): Promise&lt;boolean&gt;
 | ---------------------- | ----------------------------------------------------------------- |
 | Promise&lt;boolean&gt; | Promise对象。返回true表示指定账号已验证；返回false表示指定账号未验证。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  accountManager.isOsAccountVerified().then((isVerified: boolean) => {
-    console.info('isOsAccountVerified successfully, isVerified: ' + isVerified);
-  }).catch((err: BusinessError) => {
-    console.error(`isOsAccountVerified failed, code is ${err.code}, message is ${err.message}`);
-  });
-  ```
-
 ### getCreatedOsAccountsCount<sup>(deprecated)</sup>
 
 getCreatedOsAccountsCount(callback: AsyncCallback&lt;number&gt;): void
@@ -2347,21 +1914,6 @@ getCreatedOsAccountsCount(callback: AsyncCallback&lt;number&gt;): void
 | 参数名   | 类型                        | 必填 | 说明                                                                         |
 | -------- | --------------------------- | ---- | -------------------------------------------------------------------------- |
 | callback | AsyncCallback&lt;number&gt; | 是   | 回调函数。如果获取成功，err为null，data为已创建的系统账号的数量；否则为错误对象。 |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  accountManager.getCreatedOsAccountsCount((err: BusinessError, count: number)=>{
-    if (err) {
-      console.error(`getCreatedOsAccountsCount failed, code is ${err.code}, message is ${err.message}`);
-    } else {
-      console.info('getCreatedOsAccountsCount successfully, count: ' + count);
-    }
-  });
-  ```
 
 ### getCreatedOsAccountsCount<sup>(deprecated)</sup>
 
@@ -2383,19 +1935,6 @@ getCreatedOsAccountsCount(): Promise&lt;number&gt;
 | --------------------- | -------------------------------------- |
 | Promise&lt;number&gt; | Promise对象，返回已创建的系统账号的数量。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  accountManager.getCreatedOsAccountsCount().then((count: number) => {
-    console.info('getCreatedOsAccountsCount successfully, count: ' + count);
-  }).catch((err: BusinessError) => {
-    console.error(`getCreatedOsAccountsCount failed, code is ${err.code}, message is ${err.message}`);
-  });
-  ```
-
 ### getOsAccountLocalIdFromProcess<sup>(deprecated)</sup>
 
 getOsAccountLocalIdFromProcess(callback: AsyncCallback&lt;number&gt;): void
@@ -2413,21 +1952,6 @@ getOsAccountLocalIdFromProcess(callback: AsyncCallback&lt;number&gt;): void
 | 参数名   | 类型                        | 必填 | 说明                                                                           |
 | -------- | --------------------------- | ---- | ---------------------------------------------------------------------------- |
 | callback | AsyncCallback&lt;number&gt; | 是   | 回调函数。如果获取成功，err为null，data为当前进程所属的系统账号ID；否则为错误对象。 |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  accountManager.getOsAccountLocalIdFromProcess((err: BusinessError, localId: number) => {
-    if (err) {
-      console.error(`getOsAccountLocalIdFromProcess failed, code is ${err.code}, message is ${err.message}`);
-    } else {
-      console.info('getOsAccountLocalIdFromProcess id:: ' + localId);
-    }
-  });
-  ```
 
 ### getOsAccountLocalIdFromProcess<sup>(deprecated)</sup>
 
@@ -2447,19 +1971,6 @@ getOsAccountLocalIdFromProcess(): Promise&lt;number&gt;
 | -------------------- | --------------------------------------- |
 | Promise&lt;number&gt; | Promise对象，返回当前进程所属的系统账号ID。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  accountManager.getOsAccountLocalIdFromProcess().then((localId: number) => {
-    console.info('getOsAccountLocalIdFromProcess successfully, localId: ' + localId);
-  }).catch((err: BusinessError) => {
-    console.error(`getOsAccountLocalIdFromProcess failed, code is ${err.code}, message is ${err.message}`);
-  });
-  ```
-
 ### getOsAccountLocalIdFromUid<sup>(deprecated)</sup>
 
 getOsAccountLocalIdFromUid(uid: number, callback: AsyncCallback&lt;number&gt;): void
@@ -2478,24 +1989,6 @@ getOsAccountLocalIdFromUid(uid: number, callback: AsyncCallback&lt;number&gt;): 
 | -------- | --------------------------- | ---- | --------------------------------------------------------------------- |
 | uid      | number                      | 是   | 进程uid。                                                              |
 | callback | AsyncCallback&lt;number&gt; | 是   | 回调函数。如果查询成功，err为null，data为对应的系统账号ID；否则为错误对象。 |
-
-**示例：**
-
-查询值为12345678的uid所属的系统账号ID。
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  let uid: number = 12345678;
-  accountManager.getOsAccountLocalIdFromUid(uid, (err: BusinessError, localId: number) => {
-    if (err) {
-      console.error(`getOsAccountLocalIdFromUid failed, code is ${err.code}, message is ${err.message}`);
-    } else {
-      console.info('getOsAccountLocalIdFromUid successfully, localId: ' + localId);
-    }
-  });
-  ```
 
 ### getOsAccountLocalIdFromUid<sup>(deprecated)</sup>
 
@@ -2521,22 +2014,6 @@ getOsAccountLocalIdFromUid(uid: number): Promise&lt;number&gt;
 | -------------------- | ----------------------------------- |
 | Promise&lt;number&gt; | Promise对象，返回uid对应的系统账号ID。 |
 
-**示例：**
-
-查询值为12345678的uid所属的系统账号ID。
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  let uid: number = 12345678;
-  accountManager.getOsAccountLocalIdFromUid(uid).then((localId: number) => {
-    console.info('getOsAccountLocalIdFromUid successfully, localId: ' + localId);
-  }).catch((err: BusinessError) => {
-    console.error(`getOsAccountLocalIdFromUid failed, code is ${err.code}, message is ${err.message}`);
-  });
-  ```
-
 ### getOsAccountLocalIdFromDomain<sup>(deprecated)</sup>
 
 getOsAccountLocalIdFromDomain(domainInfo: DomainAccountInfo, callback: AsyncCallback&lt;number&gt;): void
@@ -2557,22 +2034,6 @@ getOsAccountLocalIdFromDomain(domainInfo: DomainAccountInfo, callback: AsyncCall
 | ---------- | --------------------------------------- | ---- | --------------------------------------------------------------------------- |
 | domainInfo | [DomainAccountInfo](#domainaccountinfo8) | 是   | 域账号信息。                                                                |
 | callback   | AsyncCallback&lt;number&gt;             | 是   | 回调函数，如果获取成功，err为null，data为域账号关联的系统账号ID；否则为错误对象。 |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let domainInfo: osAccount.DomainAccountInfo = {domain: 'testDomain', accountName: 'testAccountName'};
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  accountManager.getOsAccountLocalIdFromDomain(domainInfo, (err: BusinessError, localId: number) => {
-    if (err) {
-      console.error(`getOsAccountLocalIdFromDomain failed, code is ${err.code}, message is ${err.message}`);
-    } else {
-      console.info('getOsAccountLocalIdFromDomain successfully, localId: ' + localId);
-    }
-  });
-  ```
 
 ### getOsAccountLocalIdFromDomain<sup>(deprecated)</sup>
 
@@ -2600,20 +2061,6 @@ getOsAccountLocalIdFromDomain(domainInfo: DomainAccountInfo): Promise&lt;number&
 | -------------------- | ------------------------------------- |
 | Promise&lt;number&gt; | Promise对象，返回域账号关联的系统账号ID。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  let domainInfo: osAccount.DomainAccountInfo = {domain: 'testDomain', accountName: 'testAccountName'};
-  accountManager.getOsAccountLocalIdFromDomain(domainInfo).then((localId: number) => {
-    console.info('getOsAccountLocalIdFromDomain successfully, localId: ' + localId);
-  }).catch((err: BusinessError) => {
-    console.error(`getOsAccountLocalIdFromDomain failed, code is ${err.code}, message is ${err.message}`);
-  });
-  ```
-
 ### getOsAccountAllConstraints<sup>(deprecated)</sup>
 
 getOsAccountAllConstraints(localId: number, callback: AsyncCallback&lt;Array&lt;string&gt;&gt;): void
@@ -2634,25 +2081,6 @@ getOsAccountAllConstraints(localId: number, callback: AsyncCallback&lt;Array&lt;
 | -------- | ---------------------------------------- | ---- | ---------------------------------------------------------------------------------------------- |
 | localId  | number                                   | 是   | 系统账号ID。                                                                                    |
 | callback | AsyncCallback&lt;Array&lt;string&gt;&gt; | 是   | 回调函数。如果获取成功，err为null，data为指定系统账号的全部[约束](appendix-osAccount-constraints.md)；否则为错误对象。 |
-
-**示例：**
-
-获取ID为100的系统账号的全部约束。
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  // localId为系统账号ID，请通过getOsAccountLocalId接口获取
-  let localId: number = 100;
-  accountManager.getOsAccountAllConstraints(localId, (err: BusinessError, constraints: string[])=>{
-    if (err) {
-      console.error(`getOsAccountAllConstraints code is ${err.code}, message is ${err.message}`);
-    } else {
-      console.info('getOsAccountAllConstraints:' + JSON.stringify(constraints));
-    }
-  });
-  ```
 
 ### getOsAccountAllConstraints<sup>(deprecated)</sup>
 
@@ -2680,23 +2108,6 @@ getOsAccountAllConstraints(localId: number): Promise&lt;Array&lt;string&gt;&gt;
 | --------------------------------- | ----------------------------------------------------------- |
 | Promise&lt;Array&lt;string&gt;&gt; | Promise对象，返回指定系统账号的全部[约束](appendix-osAccount-constraints.md)。 |
 
-**示例：**
-
-获取ID为100的系统账号的全部约束。
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  // localId为系统账号ID，请通过getOsAccountLocalId接口获取
-  let localId: number = 100;
-  accountManager.getOsAccountAllConstraints(localId).then((constraints: string[]) => {
-    console.info('getOsAccountAllConstraints, constraints: ' + constraints);
-  }).catch((err: BusinessError) => {
-    console.error(`getOsAccountAllConstraints err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
-
 ### queryActivatedOsAccountIds<sup>(deprecated)</sup>
 
 queryActivatedOsAccountIds(callback: AsyncCallback&lt;Array&lt;number&gt;&gt;): void
@@ -2715,24 +2126,6 @@ queryActivatedOsAccountIds(callback: AsyncCallback&lt;Array&lt;number&gt;&gt;): 
 | -------- | ---------------------------------------- | ---- | ------------------------------------------------------ |
 | callback | AsyncCallback&lt;Array&lt;number&gt;&gt; | 是   | 回调函数。如果查询成功，err为null，data为当前处于激活状态的系统账号的ID列表；否则为错误对象。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  accountManager.queryActivatedOsAccountIds((err: BusinessError, idArray: number[]) => {
-    if (err) {
-      console.error(`queryActivatedOsAccountIds code is ${err.code}, message is ${err.message}`);
-    } else {
-      console.info('queryActivatedOsAccountIds idArray length:' + idArray.length);
-      for (let i = 0; i < idArray.length; i++) {
-        console.info('activated os account id: ' + idArray[i]);
-      }
-    }
-  });
-  ```
-
 ### queryActivatedOsAccountIds<sup>(deprecated)</sup>
 
 queryActivatedOsAccountIds(): Promise&lt;Array&lt;number&gt;&gt;
@@ -2750,19 +2143,6 @@ queryActivatedOsAccountIds(): Promise&lt;Array&lt;number&gt;&gt;
 | 类型                               | 说明                                               |
 | ---------------------------------- | ------------------------------------------------- |
 | Promise&lt;Array&lt;number&gt;&gt; | Promise对象，返回当前处于激活状态的系统账号的ID列表。 |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  accountManager.queryActivatedOsAccountIds().then((idArray: number[]) => {
-    console.info('queryActivatedOsAccountIds, idArray: ' + idArray);
-  }).catch((err: BusinessError) => {
-    console.error(`queryActivatedOsAccountIds err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
 
 ### queryCurrentOsAccount<sup>(deprecated)</sup>
 
@@ -2784,21 +2164,6 @@ queryCurrentOsAccount(callback: AsyncCallback&lt;OsAccountInfo&gt;): void
 | -------- | ---------------------------------------------------- | ---- | ---------------------------------------------- |
 | callback | AsyncCallback&lt;[OsAccountInfo](#osaccountinfo)&gt; | 是   | 回调函数。如果查询成功，err为null，data为当前进程所属的系统账号信息；否则为错误对象。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  accountManager.queryCurrentOsAccount((err: BusinessError, curAccountInfo: osAccount.OsAccountInfo)=>{
-    if (err) {
-      console.error(`queryCurrentOsAccount code is ${err.code}, message is ${err.message}`);
-    } else {
-      console.info('queryCurrentOsAccount curAccountInfo:' + JSON.stringify(curAccountInfo));
-    }
-  });
-  ```
-
 ### queryCurrentOsAccount<sup>(deprecated)</sup>
 
 queryCurrentOsAccount(): Promise&lt;OsAccountInfo&gt;
@@ -2819,19 +2184,6 @@ queryCurrentOsAccount(): Promise&lt;OsAccountInfo&gt;
 | ---------------------------------------------- | ------------------------------------------ |
 | Promise&lt;[OsAccountInfo](#osaccountinfo)&gt; | Promise对象，返回当前进程所属的系统账号信息。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  accountManager.queryCurrentOsAccount().then((accountInfo: osAccount.OsAccountInfo) => {
-    console.info('queryCurrentOsAccount, accountInfo: ' + JSON.stringify(accountInfo));
-  }).catch((err: BusinessError) => {
-    console.error(`queryCurrentOsAccount err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
-
 ### getOsAccountTypeFromProcess<sup>(deprecated)</sup>
 
 getOsAccountTypeFromProcess(callback: AsyncCallback&lt;OsAccountType&gt;): void
@@ -2850,21 +2202,6 @@ getOsAccountTypeFromProcess(callback: AsyncCallback&lt;OsAccountType&gt;): void
 | -------- | ---------------------------------------------------- | ---- | ---------------------------------------------------- |
 | callback | AsyncCallback&lt;[OsAccountType](#osaccounttype)&gt; | 是   | 回调函数。如果查询成功，err为null，data为当前进程所属的系统账号的账号类型；否则为错误对象。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  accountManager.getOsAccountTypeFromProcess((err: BusinessError, accountType: osAccount.OsAccountType) => {
-    if (err) {
-      console.error(`getOsAccountTypeFromProcess err: code is ${err.code}, message is ${err.message}`);
-    } else {
-      console.info('getOsAccountTypeFromProcess accountType: ' + accountType);
-    }
-  });
-  ```
-
 ### getOsAccountTypeFromProcess<sup>(deprecated)</sup>
 
 getOsAccountTypeFromProcess(): Promise&lt;OsAccountType&gt;
@@ -2882,19 +2219,6 @@ getOsAccountTypeFromProcess(): Promise&lt;OsAccountType&gt;
 | 类型                                           | 说明                                            |
 | ---------------------------------------------- | ----------------------------------------------- |
 | Promise&lt;[OsAccountType](#osaccounttype)&gt; | Promise对象，返回当前进程所属的系统账号的账号类型。 |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  accountManager.getOsAccountTypeFromProcess().then((accountType: osAccount.OsAccountType) => {
-    console.info('getOsAccountTypeFromProcess, accountType: ' + accountType);
-  }).catch((err: BusinessError) => {
-    console.error(`getOsAccountTypeFromProcess err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
 
 ### getDistributedVirtualDeviceId<sup>(deprecated)</sup>
 
@@ -2916,21 +2240,6 @@ getDistributedVirtualDeviceId(callback: AsyncCallback&lt;string&gt;): void
 | -------- | --------------------------- | ---- | --------------------------------------------------------------------- |
 | callback | AsyncCallback&lt;string&gt; | 是   | 回调函数。如果获取成功，err为null，data为分布式虚拟设备ID；否则为错误对象。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  accountManager.getDistributedVirtualDeviceId((err: BusinessError, virtualID: string) => {
-    if (err) {
-      console.error(`getDistributedVirtualDeviceId err: code is ${err.code}, message is ${err.message}`);
-    } else {
-      console.info('getDistributedVirtualDeviceId virtualID: ' + virtualID);
-    }
-  });
-  ```
-
 ### getDistributedVirtualDeviceId<sup>(deprecated)</sup>
 
 getDistributedVirtualDeviceId(): Promise&lt;string&gt;
@@ -2951,19 +2260,6 @@ getDistributedVirtualDeviceId(): Promise&lt;string&gt;
 | --------------------- | --------------------------------- |
 | Promise&lt;string&gt; | Promise对象，返回分布式虚拟设备ID。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  accountManager.getDistributedVirtualDeviceId().then((virtualID: string) => {
-    console.info('getDistributedVirtualDeviceId, virtualID: ' + virtualID);
-  }).catch((err: BusinessError) => {
-    console.error(`getDistributedVirtualDeviceId err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
-
 ### getOsAccountLocalIdBySerialNumber<sup>(deprecated)</sup>
 
 getOsAccountLocalIdBySerialNumber(serialNumber: number, callback: AsyncCallback&lt;number&gt;): void
@@ -2982,24 +2278,6 @@ getOsAccountLocalIdBySerialNumber(serialNumber: number, callback: AsyncCallback&
 | ------------ | --------------------------- | ---- | -------------------------------------------------------------------------------- |
 | serialNumber | number                      | 是   | 账号SN码。                                                                        |
 | callback     | AsyncCallback&lt;number&gt; | 是   | 回调函数。如果查询成功，err为null，data为与SN码关联的系统账号的账号ID；否则为错误对象。 |
-
-**示例：**
-
-查询与SN码12345关联的系统账号的ID。
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  let serialNumber: number = 12345;
-  accountManager.getOsAccountLocalIdBySerialNumber(serialNumber, (err: BusinessError, localId: number)=>{
-    if (err) {
-      console.error(`get localId code is ${err.code}, message is ${err.message}`);
-    } else {
-      console.info('get localId:' + localId + ' by serialNumber: ' + serialNumber);
-    }
-  });
-  ```
 
 ### getOsAccountLocalIdBySerialNumber<sup>(deprecated)</sup>
 
@@ -3025,22 +2303,6 @@ getOsAccountLocalIdBySerialNumber(serialNumber: number): Promise&lt;number&gt;
 | --------------------- | -------------------------------------------- |
 | Promise&lt;number&gt; | Promise对象，返回与SN码关联的系统账号的账号ID。 |
 
-**示例：**
-
-查询与SN码12345关联的系统账号的ID。
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  let serialNumber: number = 12345;
-  accountManager.getOsAccountLocalIdBySerialNumber(serialNumber).then((localId: number) => {
-    console.info('getOsAccountLocalIdBySerialNumber localId: ' + localId);
-  }).catch((err: BusinessError) => {
-    console.error(`getOsAccountLocalIdBySerialNumber err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
-
 ### getSerialNumberByOsAccountLocalId<sup>(deprecated)</sup>
 
 getSerialNumberByOsAccountLocalId(localId: number, callback: AsyncCallback&lt;number&gt;): void
@@ -3059,25 +2321,6 @@ getSerialNumberByOsAccountLocalId(localId: number, callback: AsyncCallback&lt;nu
 | -------- | --------------------------- | ---- | --------------------------------------------------------------------------- |
 | localId  | number                      | 是   | 系统账号ID。                                                                 |
 | callback | AsyncCallback&lt;number&gt; | 是   | 回调函数。如果获取成功，err为null，data为与该系统账号关联的SN码；否则为错误对象。 |
-
-**示例：**
-
-获取ID为100的系统账号关联的SN码。
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  // localId为系统账号ID，请通过getOsAccountLocalId接口获取
-  let localId: number = 100;
-  accountManager.getSerialNumberByOsAccountLocalId(localId, (err: BusinessError, serialNumber: number)=>{
-    if (err) {
-      console.error(`get serialNumber code is ${err.code}, message is ${err.message}`);
-    } else {
-      console.info('get serialNumber:' + serialNumber + ' by localId: ' + localId);
-    }
-  });
-  ```
 
 ### getSerialNumberByOsAccountLocalId<sup>(deprecated)</sup>
 
@@ -3102,23 +2345,6 @@ getSerialNumberByOsAccountLocalId(localId: number): Promise&lt;number&gt;
 | 类型                  | 说明                                    |
 | --------------------- | -------------------------------------- |
 | Promise&lt;number&gt; | Promise对象，返回与该系统账号关联的SN码。 |
-
-**示例：**
-
-获取ID为100的系统账号关联的SN码。
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
-  // localId为系统账号ID，请通过getOsAccountLocalId接口获取
-  let localId: number = 100;
-  accountManager.getSerialNumberByOsAccountLocalId(localId).then((serialNumber: number) => {
-    console.info('getSerialNumberByOsAccountLocalId serialNumber: ' + serialNumber);
-  }).catch((err: BusinessError) => {
-    console.error(`getSerialNumberByOsAccountLocalId err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
 
 ### getOsAccountName<sup>12+</sup>
 

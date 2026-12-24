@@ -137,6 +137,42 @@ bool EGLCore::PrepareNativeBuffer() {
 // 使用完成后调用如下函数进行销毁
 OH_NativeWindow_DestroyNativeWindowBuffer((OHNativeWindowBuffer*)clientBuffer);
 ```
+
+**eglPresentationTimeANDROID**
+
+从API version 12开始，支持使用EGL扩展接口eglPresentationTimeANDROID()设置帧的UI时间戳，单位为纳秒。
+
+该接口通过[OH_NativeWindow_NativeWindowHandleOpt()](../apis-arkgraphics2d/capi-external-window-h.md#oh_nativewindow_nativewindowhandleopt)的[SET_UI_TIMESTAMP](../apis-arkgraphics2d/capi-external-window-h.md#nativewindowoperation)操作设置本地窗口的UI时间戳。系统会先将该时间戳记录在本地窗口上；当调用[OH_NativeWindow_NativeWindowRequestBuffer()](../apis-arkgraphics2d/capi-external-window-h.md#oh_nativewindow_nativewindowrequestbuffer)申请本帧缓冲区时，系统再将时间戳写入该缓冲区，随后通过[OH_NativeWindow_NativeWindowFlushBuffer()](../apis-arkgraphics2d/capi-external-window-h.md#oh_nativewindow_nativewindowflushbuffer)将时间戳随缓冲区一并提交。
+
+因此，**必须在申请本帧缓冲区之前调用eglPresentationTimeANDROID()**，即在本帧首次调用eglQuerySurface()、glClear()或任意以glDraw开头的绘制接口之前调用。否则，设置的时间戳不会作用于本帧，最早从下一帧申请的缓冲区开始生效。
+
+具体使用方法请参考如下示例代码：
+
+```c++
+EGLBoolean RenderFrame(EGLDisplay display, EGLSurface surface, EGLnsecsANDROID timestamp, bool updateViewport)
+{
+    // Set the timestamp before requesting a buffer for this frame.
+    if (!eglPresentationTimeANDROID(display, surface, timestamp)) {
+        return EGL_FALSE;
+    }
+
+    // Query the surface size only when the viewport needs an update.
+    if (updateViewport) {
+        EGLint width = 0;
+        EGLint height = 0;
+        if (!eglQuerySurface(display, surface, EGL_WIDTH, &width) ||
+            !eglQuerySurface(display, surface, EGL_HEIGHT, &height)) {
+            return EGL_FALSE;
+        }
+        glViewport(0, 0, width, height);
+    }
+
+    glClear(GL_COLOR_BUFFER_BIT);
+    glDrawArrays(GL_TRIANGLES, 0, 3);
+    return eglSwapBuffers(display, surface);
+}
+```
+
 ## 支持的接口说明
 
 OpenHarmony目前支持EGL部分接口，支持的接口会随着版本演进，持续更新。

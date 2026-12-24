@@ -340,7 +340,7 @@ ArkGraphics 3D中的材质类型通过[MaterialType](../reference/apis-arkgraphi
          // ...
        })
        .catch((err: BusinessError): void => {
-         console.error('Failed to load scene, code is %{public}d, message is %{public}s', err.code, err.message);
+         console.error(`Failed to load scene, code is ${err.code}, message is ${err.message}`);
        });
    }
    ```

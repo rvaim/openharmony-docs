@@ -691,7 +691,7 @@ test01();
 
 **NOTE**
 
-Call **napi_coerce_to_native_binding_object** to add the **detach()** and **attach()** callbacks and native object information to ArkTs object A, and then pass object A across threads. To pass object A across threads, you need to serialize and deserialize it by calling the **napi_serialize** and **napi_deserialize** APIs. As shown in the following figure, in thread 1, "data" is obtained after object A is serialized, and the **detach()** callback is invoked in the serialization process. Then, "data" is passed to thread 2 and deserialized in thread 2. The **attach()** callback is invoked to obtain the ArkTS object A. The **detach()** and **attach()** callback are used to notify that serialization and deserialization are complete.
+Call **napi_coerce_to_native_binding_object** to add the **detach()** and **attach()** callbacks and native object information to ArkTS object A, and then pass object A across threads. To pass object A across threads, you need to serialize and deserialize it by calling the **napi_serialize** and **napi_deserialize** APIs. As shown in the following figure, in thread 1, "data" is obtained after object A is serialized, and the **detach()** callback is invoked in the serialization process. Then, "data" is passed to thread 2 and deserialized in thread 2. The **attach()** callback is invoked to obtain the ArkTS object A. The **detach()** and **attach()** callback are used to notify that serialization and deserialization are complete.
 
 ![napi_coerce_to_native_binding_object](figures/napi_coerce_to_native_binding_object.png)
 
@@ -723,7 +723,7 @@ See [Running or Stopping an Event Loop in an Asynchronous Thread Using Node-API 
 
 **napi_create_ark_runtime, napi_destroy_ark_runtime**
 
-See [Creating an ArkTs Runtime Environment Using Node-API](use-napi-ark-runtime.md).
+See [Creating an ArkTS Runtime Environment Using Node-API](use-napi-ark-runtime.md).
 
 ## Serialization and Deserialization
 
@@ -1530,7 +1530,7 @@ testNapi.testNapiWrapEnhance();
 
 ### Example
 
-**napi_create_strong_reference, napi_delete_strong_reference, napi_get_value_strong_reference**
+**napi_create_strong_reference, napi_delete_strong_reference, napi_get_strong_reference_value**
 
 [Creating a Strong Reference to an ArkTS Object Using Node-API Extension APIs](use-napi-about-strong-reference.md)
 

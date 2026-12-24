@@ -88,7 +88,7 @@ let avRecorderConfig: media.AVRecorderConfig = {
   audioSourceType : media.AudioSourceType.AUDIO_SOURCE_TYPE_MIC,
   videoSourceType : media.VideoSourceType.VIDEO_SOURCE_TYPE_SURFACE_YUV,
   profile : avRecorderProfile,
-  url : 'fd://', // 文件需先通过fs.open接口（@kit.FileKit）打开获取文件描述符fd，赋予读写权限，将fd传给此参数，详见文件管理开发指导。
+  url : 'fd://',  // 文件需先通过fileIo.open接口（@kit.CoreFileKit）打开获取文件描述符fd，赋予读写权限，将fd传给此参数。
   metadata: videoMetaData,
   location : { latitude : 30, longitude : 130 }
 };
@@ -1469,11 +1469,11 @@ on(type: 'audioCapturerChange', callback: Callback\<audio.AudioCapturerChangeInf
 ```ts
 import { audio } from '@kit.AudioKit';
 
-let capturerChangeInfo: audio.AudioCapturerChangeInfo;
+let audioCapturerChangeInfo: audio.AudioCapturerChangeInfo;
 
 avRecorder.on('audioCapturerChange', (audioCapturerChangeInfo: audio.AudioCapturerChangeInfo) => {
   console.info('audioCapturerChange called');
-  capturerChangeInfo = audioCapturerChangeInfo;
+  audioCapturerChangeInfo = audioCapturerChangeInfo;
 });
 ```
 

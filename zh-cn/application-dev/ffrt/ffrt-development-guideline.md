@@ -32,15 +32,15 @@ FFRT提供开发者队列级和任务级超时维测机制，用来监控用户�
 
 | C++接口                                                                                                                                   | C接口                                                                                | 描述                   |
 | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ---------------------- |
-| [queue_attr::timeout](https://gitcode.com/openharmony/resourceschedule_ffrt/blob/master/docs/ffrt-api-guideline-cpp.md#set-queue-timeout)   | [ffrt_queue_attr_set_timeout](ffrt-api-guideline-c.md#ffrt_queue_attr_t)   | 设置队列超时时间。     |
-| [queue_attr::callback](https://gitcode.com/openharmony/resourceschedule_ffrt/blob/master/docs/ffrt-api-guideline-cpp.md#set-queue-callback) | [ffrt_queue_attr_set_callback](ffrt-api-guideline-c.md#ffrt_queue_attr_t) | 设置队列超时回调函数。 |
+| [queue_attr::timeout](https://gitcode.com/openharmony/resourceschedule_ffrt/blob/master/docs/ffrt-api-guideline-cpp.md#set-queue-timeout)   | [ffrt_queue_attr_set_timeout()](ffrt-api-guideline-c.md#ffrt_queue_attr_t)   | 设置队列超时时间。     |
+| [queue_attr::callback](https://gitcode.com/openharmony/resourceschedule_ffrt/blob/master/docs/ffrt-api-guideline-cpp.md#set-queue-callback) | [ffrt_queue_attr_set_callback()](ffrt-api-guideline-c.md#ffrt_queue_attr_t) | 设置队列超时回调函数。 |
 
 ### 长耗时任务监测
 
 **机制**
 
 - 长耗时任务打印机制 当任务执行时间超过一秒时，会触发一次堆栈打印，后续该任务堆栈打印频率调整为一分钟。连续打印十次后，打印频率调整为十分钟。再触发十次打印后，打印频率固定为三十分钟。
-- 该机制的堆栈打印调用的是DFX的`GetBacktraceStringByTid`接口，该接口会向阻塞线程发送抓栈信号，触发中断并抓取调用栈返回。
+- 该机制的堆栈打印依赖DFX提供的维测能力，用于抓取长耗时任务所在Worker线程的调用栈。
 
 **样例**
 
@@ -71,14 +71,14 @@ W C01719/ffrt: #09 pc 00000000000467b0 /system/lib64/chipset-sdk/libffrt.so
 
 **机制**
 
-FFRT提供一个对外的接口`ffrt_dump`以便转储FFRT子系统运行时的内部信息，主要包含：
+FFRT提供一个对外的接口`ffrt_dump()`以便转储FFRT子系统运行时的内部信息，主要包含：
 
 1. FFRT统计信息：提交任务数，运行任务数，协程切换次数，任务完成数；
 2. Worker线程信息：每个QoS下的Worker数量，Worker id，当前运行的任务id，任务名以及任务类型；
 3. 普通任务信息：当前进程中还未释放的普通任务，dump每个任务的任务名，id及调用栈信息；
 4. 队列任务信息：当前进程中还未释放的队列任务，dump每个任务的任务名，id及调用栈信息。
 
-在当前进程发生freeze时，OH的DFX模块会主动调用`ffrt_dump`接口转储FFRT的信息，落盘到freeze文件中，存储到`/data/log/faultlog/faultlogger/`目录下，用户可以直接利用该文件中的任务调用栈信息定位对应任务的卡顿问题。
+在当前进程发生freeze时，OH的DFX模块会主动调用`ffrt_dump()`接口转储FFRT的信息，落盘到freeze文件中，存储到`/data/log/faultlog/faultlogger/`目录下，用户可以直接利用该文件中的任务调用栈信息定位对应任务的卡顿问题。
 
 **样例**
 
@@ -117,7 +117,7 @@ proc status: taskCnt 23 vercnt 0sigCnt0
 
 **注意事项**
 
-由于OH DFX模块在freeze时有处理时间的要求，存在较小概率会导致`ffrt_dump`中收集的信息不全，freeze处理时间耗尽，此时落盘的信息会有缺失。
+由于OH DFX模块在freeze时有处理时间的要求，存在较小概率会导致`ffrt_dump()`中收集的信息不全，freeze处理时间耗尽，此时落盘的信息会有缺失。
 
 ### 黑匣子日志
 
@@ -488,8 +488,8 @@ FFRT任务中使用标准库的递归互斥锁可能发生死锁，需要更换�
 
 ### 输入输出依赖数量的限制
 
-- 使用`ffrt_submit_base`接口进行任务提交时，每个任务的输入依赖和输出依赖的数量之和不能超过8个。
-- 使用`ffrt_submit_h_base`接口进行任务提交时，每个任务的输入依赖和输出依赖的数量之和不能超过7个。
+- 使用`ffrt_submit_base()`接口进行任务提交时，每个任务的输入依赖和输出依赖的数量之和不能超过8个。
+- 使用`ffrt_submit_h_base()`接口进行任务提交时，每个任务的输入依赖和输出依赖的数量之和不能超过7个。
 - 参数既作为输入依赖又作为输出依赖的时候，统计依赖数量时只统计一次，如输入依赖是`{&x}`，输出依赖也是`{&x}`，实际依赖的数量是1。
 
 ### 进程或者线程退出时的限制
@@ -611,7 +611,7 @@ FFRT C API已集成在NDK中，在DevEco Studio中可以直接使用对应的接
 
 ### 使用FFRT C++ API
 
-FFRT的部署依赖FFRT动态库`libffrt.so`和一组头文件，其中动态库仅导出C接口，C++接口调用C接口，并基于头文件的方式将API中的C++元素编译到用户的动态库中，从而保证了ABI兼容性。
+FFRT的部署依赖FFRT动态库`libffrt.so`（应用开发链接时使用的库名为`libffrt.z.so`）和一组头文件，其中动态库仅导出C接口，C++接口调用C接口，并基于头文件的方式将API中的C++元素编译到用户的动态库中，从而保证了ABI兼容性。
 
 ![image](figures/ffrt_figure7.png)
 

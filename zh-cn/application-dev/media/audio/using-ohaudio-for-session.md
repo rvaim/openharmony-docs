@@ -216,7 +216,7 @@ OH_AudioSessionManager *audioSessionManager;
 ```
 
 ## 通过设置AudioSession场景参数申请焦点
-应用通过AudioSession申请焦点。首先要调用接口[OH_AudioSessionManager_SetScene](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_setscene)设置场景参数，然后调用[OH_AudioSessionManager_ActivateAudioSession](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_activateaudiosession)接口激活AudioSession。
+从API版本20开始，应用可以通过AudioSession申请焦点。首先要调用接口[OH_AudioSessionManager_SetScene](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_setscene)设置场景参数，然后调用[OH_AudioSessionManager_ActivateAudioSession](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_activateaudiosession)接口激活AudioSession。
 
 <!-- @[cset_audioscene](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioSessionSampleC/entry/src/main/cpp/audiosession.cpp) -->
 
@@ -253,7 +253,7 @@ OH_AudioSessionManager_ActivateAudioSession(audioSessionManager, &strategy);
 ```
 
 ## 监听AudioSession焦点状态变化事件
-通过[AudioSession焦点状态事件（OH_AudioSession_StateChangedEvent）](../../reference/apis-audio-kit/capi-ohaudio-oh-audiosession-statechangedevent.md)监听音频会话焦点状态的变化。
+从API版本20开始，应用可以通过[AudioSession焦点状态事件（OH_AudioSession_StateChangedEvent）](../../reference/apis-audio-kit/capi-ohaudio-oh-audiosession-statechangedevent.md)监听音频会话焦点状态的变化。
 
 **AudioSession申请焦点以及监听焦点变化事件的完整示例：**
 

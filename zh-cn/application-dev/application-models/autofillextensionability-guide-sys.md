@@ -9,12 +9,10 @@
 
 ## 概述
 
-[AutoFillExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-autoFillExtensionAbility-sys.md)是AUTO_FILL_PASSWORD/AUTO_FILL_SMART类型的[ExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-extensionAbility.md)组件，提供自动填充能力。
+[AutoFillExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-autoFillExtensionAbility-sys.md)是类型为AUTO_FILL_PASSWORD或AUTO_FILL_SMART的[ExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-extensionAbility.md)组件，用于提供自动填充能力。根据自动填充控件的内容差异，分为账号密码自动填充和情景化自动填充。
 
-自动填充能力根据自动填充控件内容的不同，分为账号密码自动填充和情景化自动填充。
-
-- 账号密码自动填充：帮助用户自动填充已保存的账号密码，提高用户输入信息的效率。
-- 情景化自动填充：根据组件的使用场景实现手机号、地址等信息的自动填充。
+- 账号密码自动填充（AUTO_FILL_PASSWORD）：自动填入用户已保存的账号与密码，提升用户登录及注册效率。
+- 情景化自动填充（AUTO_FILL_SMART）：结合当前组件的使用场景，智能填入手机号、地址等表单信息。
 
 为了便于表述，本例中将提供[AutoFillExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-autoFillExtensionAbility-sys.md)能力的一方称为提供方，将启动AutoFillExtensionAbility的一方称为使用方。
 

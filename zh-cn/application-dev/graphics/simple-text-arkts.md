@@ -1,3 +1,11 @@
+---
+kits: ["ArkGraphics 2D / 方舟2D图形服务"]
+description: "介绍如何通过ParagraphBuilder设置文本颜色与字号样式，经段落排版后在Canvas上绘制标签、按钮文字等简单静态文本。"
+keywords: [简单文本, 文本样式, 段落样式, 排版, 文本绘制, Canvas, 静态文本]
+doctype: guide
+status: active
+---
+
 # 简单文本绘制与显示（ArkTS）
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->

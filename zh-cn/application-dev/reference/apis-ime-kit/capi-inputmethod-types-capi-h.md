@@ -27,7 +27,7 @@
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
 | [OH_InputMethod_UnderlineStyle](#oh_inputmethod_underlinestyle) | OH_InputMethod_UnderlineStyle | 预上屏文本的下划线样式枚举。 |
-| [InputMethod_KeyboardStatus](#inputmethod_keyboardstatus) | InputMethod_KeyboardStatus | 键盘状态。定义软键盘的显示和隐藏状态，用于在OH_TextEditorProxy_SendKeyboardStatusFunc回调中标识当前键盘状态。 |
+| [InputMethod_KeyboardStatus](#inputmethod_keyboardstatus) | InputMethod_KeyboardStatus | 键盘状态。定义软键盘的显示和隐藏状态，用于在OH_TextEditorProxy_SendKeyboardStatusFunc()回调中标识当前键盘状态。 |
 | [InputMethod_EnterKeyType](#inputmethod_enterkeytype) | InputMethod_EnterKeyType | 回车键功能类型。定义在不同输入场景下回车键的触发行为，用于配置编辑框回车键的功能语义。 |
 | [InputMethod_Direction](#inputmethod_direction) | InputMethod_Direction | 移动方向。该类型定义了在编辑框中光标或选择区域的移动方向，用于支持输入法应用实现光标移动、文本选择等编辑操作。 |
 | [InputMethod_ExtendAction](#inputmethod_extendaction) | InputMethod_ExtendAction | 编辑框中文本的扩展编辑操作类型。该类型定义了可以对编辑框文本执行的常用编辑操作，包括全选、剪切、复制和粘贴。这些操作与系统剪贴板协同工作，用于实现输入法应用的文本编辑功能。 |
@@ -35,7 +35,7 @@
 | [InputMethod_CommandValueType](#inputmethod_commandvaluetype) | InputMethod_CommandValueType | 表示输入法扩展功能的私有数据类型。该类型定义了InputMethod_PrivateCommand中value的数据类型，用于支持输入法应用与客户端之间的私有参数传递。 |
 | [InputMethod_ErrorCode](#inputmethod_errorcode) | InputMethod_ErrorCode | 输入法错误码。该类型定义了输入法框架中可能出现的错误码，涵盖了参数检查失败、包管理异常、输入法应用异常、输入框客户端异常等各种错误场景。开发者应根据具体的错误码判断错误类型并采取相应的错误处理措施。详细错误处理说明请参见[输入法框架错误码](errorcode-inputmethod-framework.md)。 |
 | [InputMethod_RequestKeyboardReason](#inputmethod_requestkeyboardreason) | InputMethod_RequestKeyboardReason | 表示请求键盘输入的原因。用于区分不同的键盘触发场景，以便输入法进行针对性适配。 |
-| [OH_InputMethod_InputCapabilityType](#oh_inputmethod_inputcapabilitytype) | OH_InputMethod_InputCapabilityType | 系统输入能力类型。用于OH_InputMethod_InputMethodProxy_RequestSystemInputCapability指定请求的系统输入能力类型。 |
+| [OH_InputMethod_InputCapabilityType](#oh_inputmethod_inputcapabilitytype) | OH_InputMethod_InputCapabilityType | 系统输入能力类型。用于[OH_InputMethod_InputMethodProxy_RequestSystemInputCapability()](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethod_inputmethodproxy_requestsysteminputcapability)指定请求的系统输入能力类型。 |
 
 ## 枚举类型说明
 
@@ -66,7 +66,7 @@ enum InputMethod_KeyboardStatus
 
 **描述**
 
-键盘状态枚举，定义软键盘的显示和隐藏状态。该枚举用于在OH_TextEditorProxy_SendKeyboardStatusFunc回调中标识当前键盘的状态变化，编辑框客户端可根据键盘状态调整界面布局（如键盘弹起时避让编辑框区域）。
+键盘状态枚举，定义软键盘的显示和隐藏状态。该枚举用于在[OH_TextEditorProxy_SendKeyboardStatusFunc()](capi-inputmethod-text-editor-proxy-capi-h.md#oh_texteditorproxy_sendkeyboardstatusfunc)回调中标识当前键盘的状态变化，编辑框客户端可根据键盘状态调整界面布局（如键盘弹起时避让编辑框区域）。
 
 用途：标识软键盘的当前状态，用于编辑框客户端响应键盘显示/隐藏事件。
 
@@ -120,7 +120,7 @@ enum InputMethod_Direction
 
 **描述**
 
-移动方向枚举，定义了在编辑框中光标或选择区域的移动方向，用于支持输入法应用实现光标移动、文本选择等编辑操作。该枚举作为OH_TextEditorProxy_MoveCursorFunc回调的参数传入，指示输入法请求光标移动的方向。
+移动方向枚举，定义了在编辑框中光标或选择区域的移动方向，用于支持输入法应用实现光标移动、文本选择等编辑操作。该枚举作为[OH_TextEditorProxy_MoveCursorFunc()](capi-inputmethod-text-editor-proxy-capi-h.md#oh_texteditorproxy_movecursorfunc)回调的参数传入，指示输入法请求光标移动的方向。
 
 用途：指定光标在编辑框中的移动方向，用于输入法应用控制光标位置。
 
@@ -146,7 +146,7 @@ enum InputMethod_ExtendAction
 
 **描述**
 
-编辑框中文本的扩展编辑操作类型枚举，定义了可以对编辑框文本执行的常用编辑操作，包括全选、剪切、复制和粘贴。这些操作与系统剪贴板协同工作，用于实现输入法应用的文本编辑功能。该枚举作为OH_TextEditorProxy_HandleExtendActionFunc回调的参数传入，指示输入法请求执行的编辑操作。
+编辑框中文本的扩展编辑操作类型枚举，定义了可以对编辑框文本执行的常用编辑操作，包括全选、剪切、复制和粘贴。这些操作与系统剪贴板协同工作，用于实现输入法应用的文本编辑功能。该枚举作为[OH_TextEditorProxy_HandleExtendActionFunc()](capi-inputmethod-text-editor-proxy-capi-h.md#oh_texteditorproxy_handleextendactionfunc)回调的参数传入，指示输入法请求执行的编辑操作。
 
 用途：指定输入法请求编辑框执行的文本编辑操作类型。
 
@@ -171,13 +171,13 @@ enum InputMethod_TextInputType
 
 **描述**
 
-文本输入类型枚举，用于指定文本编辑框支持的输入类型，以便系统适配相应的输入法键盘。不同的TextInputType将触发输入法框架展示不同的键盘布局（如数字键盘、邮箱键盘、URL键盘等），并设置相应的输入过滤规则。该枚举作为InputMethod_TextConfig的inputType属性，通过OH_TextConfig_SetInputType设置，通过OH_TextConfig_GetInputType获取。
+文本输入类型枚举，用于指定文本编辑框支持的输入类型，以便系统适配相应的输入法键盘。不同的TextInputType将触发输入法框架展示不同的键盘布局（如数字键盘、邮箱键盘、URL键盘等），并设置相应的输入过滤规则。该枚举作为InputMethod_TextConfig的inputType属性，通过[OH_TextConfig_SetInputType()](capi-inputmethod-text-config-capi-h.md#oh_textconfig_setinputtype)设置，通过[OH_TextConfig_GetInputType()](capi-inputmethod-text-config-capi-h.md#oh_textconfig_getinputtype)获取。
 
 用途：指定编辑框的文本输入类型，影响输入法键盘布局和输入过滤规则。
 
 取值建议：根据编辑框的实际输入内容选择最匹配的TextInputType。普通文本使用IME_TEXT_INPUT_TYPE_TEXT，多行文本使用IME_TEXT_INPUT_TYPE_MULTILINE，纯数字使用IME_TEXT_INPUT_TYPE_NUMBER，密码使用IME_TEXT_INPUT_TYPE_VISIBLE_PASSWORD或IME_TEXT_INPUT_TYPE_NEW_PASSWORD，邮箱使用IME_TEXT_INPUT_TYPE_EMAIL_ADDRESS，验证码使用IME_TEXT_INPUT_TYPE_ONE_TIME_CODE。不确定类型时使用IME_TEXT_INPUT_TYPE_NONE（-1），系统将使用默认键盘布局。
 
-枚举值间关系：枚举值从-1开始，NONE为-1，其余值从0开始连续递增（0-13），共14个枚举项。NONE（-1）为特殊值，表示未指定输入类型，与TEXT（0）的区别在于：NONE不触发特定键盘适配，TEXT触发普通文本键盘。密码相关类型（VISIBLE_PASSWORD=7、NUMBER_PASSWORD=8、SCREEN_LOCK_PASSWORD=9、NEW_PASSWORD=11）自成一组，系统对密码类型输入框可能启用安全输入模式。数字相关类型（NUMBER=2、NUMBER_PASSWORD=8、NUMBER_DECIMAL=12）将触发数字键盘布局。
+枚举值间关系：枚举值从-1开始，NONE为-1，其余值从0开始连续递增（0-13），共15个枚举项。NONE（-1）为特殊值，表示未指定输入类型，与TEXT（0）的区别在于：NONE不触发特定键盘适配，TEXT触发普通文本键盘。密码相关类型（VISIBLE_PASSWORD=7、NUMBER_PASSWORD=8、SCREEN_LOCK_PASSWORD=9、NEW_PASSWORD=11）自成一组，系统对密码类型输入框可能启用安全输入模式。数字相关类型（NUMBER=2、NUMBER_PASSWORD=8、NUMBER_DECIMAL=12）将触发数字键盘布局。
 
 **起始版本：** 12
 
@@ -207,11 +207,11 @@ enum InputMethod_CommandValueType
 
 **描述**
 
-私有数据类型枚举，定义了InputMethod_PrivateCommand中value的数据类型，用于支持输入法应用与客户端之间的私有参数传递。每个PrivateCommand实例只能持有一种类型的value，通过OH_PrivateCommand_GetValueType获取当前value的类型后，再调用对应的GetValue函数获取实际值。
+私有数据类型枚举，定义了InputMethod_PrivateCommand中value的数据类型，用于支持输入法应用与客户端之间的私有参数传递。每个PrivateCommand实例只能持有一种类型的value，通过[OH_PrivateCommand_GetValueType()](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_getvaluetype)获取当前value的类型后，再调用对应的GetValue函数获取实际值。
 
 用途：标识PrivateCommand实例中value的数据类型，指导接收方选择正确的GetValue函数。
 
-取值建议：在获取PrivateCommand的value值之前，必须先通过OH_PrivateCommand_GetValueType获取类型，再根据类型选择对应的GetValue函数：IME_COMMAND_VALUE_TYPE_BOOL调用OH_PrivateCommand_GetBoolValue，IME_COMMAND_VALUE_TYPE_INT32调用OH_PrivateCommand_GetIntValue，IME_COMMAND_VALUE_TYPE_STRING调用OH_PrivateCommand_GetStrValue。IME_COMMAND_VALUE_TYPE_NONE表示未设置value，此时不应调用任何GetValue函数。
+取值建议：在获取PrivateCommand的value值之前，必须先通过[OH_PrivateCommand_GetValueType()](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_getvaluetype)获取类型，再根据类型选择对应的GetValue函数：IME_COMMAND_VALUE_TYPE_BOOL调用[OH_PrivateCommand_GetBoolValue()](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_getboolvalue)，IME_COMMAND_VALUE_TYPE_INT32调用[OH_PrivateCommand_GetIntValue()](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_getintvalue)，IME_COMMAND_VALUE_TYPE_STRING调用[OH_PrivateCommand_GetStrValue()](capi-inputmethod-private-command-capi-h.md#oh_privatecommand_getstrvalue)。IME_COMMAND_VALUE_TYPE_NONE表示未设置value，此时不应调用任何GetValue函数。
 
 枚举值间关系：枚举值从0开始连续递增（0-3），共4个枚举项。NONE（0）为初始状态，表示PrivateCommand创建后尚未设置value。STRING/BOOL/INT32三个值类型互斥，同一个PrivateCommand实例在任意时刻只能持有其中一种类型的value。设置一种类型的value后，之前设置的value及其类型将被覆盖。
 
@@ -220,9 +220,9 @@ enum InputMethod_CommandValueType
 | 枚举项 | 描述 |
 | -- | -- |
 | IME_COMMAND_VALUE_TYPE_NONE = 0 | 私有数据类型为NONE，表示PrivateCommand实例尚未设置任何value值。该值为PrivateCommand创建后的默认类型状态，调用任何GetValue函数（GetBoolValue/GetIntValue/GetStrValue）将返回IME_ERR_QUERY_FAILED错误码。 |
-| IME_COMMAND_VALUE_TYPE_STRING = 1 | 字符串类型，表示PrivateCommand实例的value为字符串数据。对应的设置函数为OH_PrivateCommand_SetStrValue，获取函数为OH_PrivateCommand_GetStrValue。适用于传递文本配置、URL、JSON格式参数等字符串语义的数据。 |
-| IME_COMMAND_VALUE_TYPE_BOOL = 2 | 布尔类型，表示PrivateCommand实例的value为布尔数据（true或false）。对应的设置函数为OH_PrivateCommand_SetBoolValue，获取函数为OH_PrivateCommand_GetBoolValue。适用于传递开关状态、是否启用某功能等布尔语义的数据。 |
-| IME_COMMAND_VALUE_TYPE_INT32 = 3 | 32位带符号整数类型，表示PrivateCommand实例的value为int32_t整数数据。对应的设置函数为OH_PrivateCommand_SetIntValue，获取函数为OH_PrivateCommand_GetIntValue。适用于传递数值参数、计数、版本号等整数语义的数据。 |
+| IME_COMMAND_VALUE_TYPE_STRING = 1 | 字符串类型，表示PrivateCommand实例的value为字符串数据。对应的设置函数为OH_PrivateCommand_SetStrValue()，获取函数为OH_PrivateCommand_GetStrValue()。适用于传递文本配置、URL、JSON格式参数等字符串语义的数据。 |
+| IME_COMMAND_VALUE_TYPE_BOOL = 2 | 布尔类型，表示PrivateCommand实例的value为布尔数据（true或false）。对应的设置函数为OH_PrivateCommand_SetBoolValue()，获取函数为OH_PrivateCommand_GetBoolValue()。适用于传递开关状态、是否启用某功能等布尔语义的数据。 |
+| IME_COMMAND_VALUE_TYPE_INT32 = 3 | 32位带符号整数类型，表示PrivateCommand实例的value为int32_t整数数据。对应的设置函数为OH_PrivateCommand_SetIntValue()，获取函数为OH_PrivateCommand_GetIntValue()。适用于传递数值参数、计数、版本号等整数语义的数据。 |
 
 ### InputMethod_ErrorCode
 
@@ -246,7 +246,7 @@ enum InputMethod_ErrorCode
 | -- | -- |
 | IME_ERR_OK = 0 | 成功。表示操作正常完成，无需额外处理。所有输入法C API接口在正常执行后均返回此值。开发者无需对此错误码执行任何错误处理逻辑。 |
 | IME_ERR_UNDEFINED = 1 | 未定义错误。可能是系统内部异常导致，建议检查系统日志并联系技术支持。该错误码表示输入法框架发生了无法归类到其他具体错误码的内部异常。 |
-| OH_INPUTMETHOD_ERR_PERMISSION_DENIED = 201 | 权限校验失败。<br>**起始版本：** 26.1.0 |
+| OH_INPUTMETHOD_ERR_PERMISSION_DENIED = 201 | 权限校验失败。请确认应用已申请对应接口所需的权限，权限申请方式请参考接口文档中的权限说明。<br>**起始版本：** 26.1.0 |
 | IME_ERR_PARAMCHECK = 401 | 参数检查失败。可能是参数类型、范围或格式不正确，请检查输入参数是否符合接口要求。该错误码在传入参数不符合接口规格（如参数类型错误、字符串长度超出限制等）时返回。 |
 | OH_INPUTMETHOD_ERR_DEVICE_NOT_SUPPORTED = 801 | 当前设备不支持此接口。<br>**起始版本：** 26.1.0 |
 | IME_ERR_PACKAGEMANAGER = 12800001 | 包管理异常。可能是输入法应用未正确安装或包信息异常，请检查输入法应用状态并重新安装。该错误码在系统包管理服务无法正确获取输入法应用信息时返回。 |
@@ -256,14 +256,14 @@ enum InputMethod_ErrorCode
 | IME_ERR_CONTROLLER = 12800006 | 输入法控制器异常。可能是输入法控制器初始化失败或服务异常，建议检查系统服务状态或重启设备。该错误码在输入法控制器无法正常工作时返回。 |
 | IME_ERR_SETTINGS = 12800007 | 输入法设置器异常。可能是输入法设置参数无效或权限不足，请检查设置参数和权限配置。该错误码在输入法设置服务无法正常处理配置变更时返回。 |
 | IME_ERR_IMMS = 12800008 | 输入法管理服务异常。可能是输入法管理服务未启动或异常终止，建议检查系统服务状态或重启输入法管理服务。该错误码在输入法管理服务（IMMS）无法正常工作时返回。 |
-| IME_ERR_DETACHED = 12800009 | 输入框未绑定。可能是输入框与输入法服务未建立连接，请调用绑定接口重新建立连接。该错误码在编辑框未通过OH_InputMethodController_Attach绑定输入法服务时调用需要绑定关系的接口时返回。 |
-| OH_INPUTMETHOD_ERR_NOT_DEFAULT_IME = 12800010 | 当前输入法应用不是系统配置的默认输入法。当调用[OH_InputMethod_InputMethodProxy_RequestSystemInputCapability](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethod_inputmethodproxy_requestsysteminputcapability)请求系统输入能力时，若当前输入法不是系统配置的默认输入法，将返回此错误码。<br>**起始版本：** 26.1.0 |
+| IME_ERR_DETACHED = 12800009 | 输入框未绑定。可能是输入框与输入法服务未建立连接，请调用绑定接口重新建立连接。该错误码在编辑框未通过[OH_InputMethodController_Attach()](capi-inputmethod-controller-capi-h.md#oh_inputmethodcontroller_attach)绑定输入法服务时调用需要绑定关系的接口时返回。 |
+| OH_INPUTMETHOD_ERR_NOT_DEFAULT_IME = 12800010 | 当前输入法应用不是系统配置的默认输入法。当调用[OH_InputMethod_InputMethodProxy_RequestSystemInputCapability()](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethod_inputmethodproxy_requestsysteminputcapability)请求系统输入能力时，若当前输入法不是系统配置的默认输入法，将返回此错误码。<br>**起始版本：** 26.1.0 |
 | OH_INPUTMETHOD_ERR_EDITABLE = 12800016 | 输入框处于非编辑态。输入框可能仍保持绑定，不能将此错误等同于已解绑。<br>**起始版本：** 26.1.0 |
-| OH_INPUTMETHOD_ERR_INPUT_CAPABILITY_TYPE_NOT_SUPPORTED = 12800029 | 输入类型不支持。当请求的输入能力类型在当前输入法中未配置对应子类型时返回此错误码。典型场景：调用[OH_InputMethod_InputMethodProxy_RequestSystemInputCapability](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethod_inputmethodproxy_requestsysteminputcapability)请求系统输入能力时，当前输入法未配置对应子类型。<br>**起始版本：** 26.1.0 |
+| OH_INPUTMETHOD_ERR_INPUT_CAPABILITY_TYPE_NOT_SUPPORTED = 12800029 | 输入类型不支持。当请求的输入能力类型在当前输入法中未配置对应子类型时返回此错误码。典型场景：调用[OH_InputMethod_InputMethodProxy_RequestSystemInputCapability()](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethod_inputmethodproxy_requestsysteminputcapability)请求系统输入能力时，当前输入法未配置对应子类型。<br>**起始版本：** 26.1.0 |
 | OH_INPUTMETHOD_ERR_WINDOW_NOT_EXIST = 12800030 | 指定窗口不存在。可能是传入的windowId对应的窗口已销毁、尚未创建或不属于当前用户，请确认窗口ID的有效性。<br>**起始版本：** 26.1.0 |
 | OH_INPUTMETHOD_ERR_WINDOW_NOT_SUPPORT_OPERATION = 12800031 | 指定窗口不支持此操作。典型场景：同一应用进程存在多个窗口，无法唯一确定目标编辑对象。<br>**起始版本：** 26.1.0 |
 | IME_ERR_NULL_POINTER = 12802000 | 空指针异常。可能是传入的参数为空指针，请检查输入参数是否正确初始化。部分C API接口收到NULL指针参数时返回此错误码。开发者应在调用接口前确保所有指针参数均为非NULL。 |
-| IME_ERR_QUERY_FAILED = 12802001 | 查询失败。可能是查询条件无效或目标数据不存在，请检查查询参数和数据状态。该错误码在Get类接口的查询条件与实际数据不匹配时返回，典型场景：OH_PrivateCommand_GetBoolValue在value实际类型为int32_t时调用，将返回此错误码表示类型不匹配——命令中没有布尔值。 |
+| IME_ERR_QUERY_FAILED = 12802001 | 查询失败。可能是查询条件无效或目标数据不存在，请检查查询参数和数据状态。该错误码在Get类接口的查询条件与实际数据不匹配时返回，典型场景：OH_PrivateCommand_GetBoolValue()在value实际类型为int32_t时调用，将返回此错误码表示类型不匹配——命令中没有布尔值。 |
 
 ### InputMethod_RequestKeyboardReason
 
@@ -273,7 +273,7 @@ enum InputMethod_RequestKeyboardReason
 
 **描述**
 
-请求键盘输入原因枚举，定义了触发键盘请求的不同触发源，用于区分不同的键盘触发场景，以便输入法进行针对性适配。该枚举作为InputMethod_AttachOptions的requestKeyboardReason属性，通过OH_InputMethodProxy_ShowTextInput传递给输入法框架。区分触发原因可以帮助输入法应用针对不同的交互场景优化键盘行为和输入体验。
+请求键盘输入原因枚举，定义了触发键盘请求的不同触发源，用于区分不同的键盘触发场景，以便输入法进行针对性适配。该枚举作为InputMethod_AttachOptions的requestKeyboardReason属性，通过[OH_InputMethodProxy_ShowTextInput()](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethodproxy_showtextinput)传递给输入法框架。区分触发原因可以帮助输入法应用针对不同的交互场景优化键盘行为和输入体验。
 
 用途：标识触发键盘弹出的原因（鼠标点击、触摸操作或其他），用于输入法应用针对性优化。
 
@@ -298,7 +298,7 @@ enum OH_InputMethod_InputCapabilityType
 
 **描述**
 
-系统输入能力类型枚举，定义了可请求的系统输入能力类型。用于[OH_InputMethod_InputMethodProxy_RequestSystemInputCapability](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethod_inputmethodproxy_requestsysteminputcapability)指定请求的系统输入能力类型。
+系统输入能力类型枚举，定义了可请求的系统输入能力类型。用于[OH_InputMethod_InputMethodProxy_RequestSystemInputCapability()](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethod_inputmethodproxy_requestsysteminputcapability)指定请求的系统输入能力类型。
 
 用途：标识请求的系统输入能力类型，用于应用请求输入法切换到对应的输入模式。
 

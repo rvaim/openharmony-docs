@@ -389,7 +389,7 @@ Obtains the **KVStoreResultSet** object that matches the specified **Predicates*
 
 | Type                                                | Description                     |
 | ---------------------------------------------------- | ------------------------- |
-| Promise&lt;[KVStoreResultSet](js-apis-distributedKVStore.md#kvstoreresultset)&gt; | Promise used to the **KVStoreResultSet** object.|
+| Promise&lt;[KVStoreResultSet](js-apis-distributedKVStore.md#kvstoreresultset)&gt; | Promise used to return the **KVStoreResultSet** object.|
 
 **Error codes**
 
@@ -529,7 +529,7 @@ Obtains a **KVStoreResultSet** object that matches the specified **Predicates** 
 
 | Type                                                | Description                     |
 | ---------------------------------------------------- | ------------------------- |
-| Promise&lt;[KVStoreResultSet](js-apis-distributedKVStore.md#kvstoreresultset)&gt; | Promise used to the **KVStoreResultSet** object.|
+| Promise&lt;[KVStoreResultSet](js-apis-distributedKVStore.md#kvstoreresultset)&gt; | Promise used to return the **KVStoreResultSet** object.|
 
 **Error codes**
 
@@ -668,7 +668,7 @@ Obtains the **KVStoreResultSet** object that matches the specified **Predicates*
 
 | Type                                                | Description                     |
 | ---------------------------------------------------- | ------------------------- |
-| Promise&lt;[KVStoreResultSet](js-apis-distributedKVStore.md#kvstoreresultset)&gt; | Promise used to the **KVStoreResultSet** object.|
+| Promise&lt;[KVStoreResultSet](js-apis-distributedKVStore.md#kvstoreresultset)&gt; | Promise used to return the **KVStoreResultSet** object.|
 
 **Error codes**
 

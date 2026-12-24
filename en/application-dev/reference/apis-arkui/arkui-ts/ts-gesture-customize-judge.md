@@ -114,7 +114,7 @@ struct Index {
         let swipeEvent = event as SwipeGestureEvent;
         console.info(`angle ${swipeEvent.angle}`);
       }
-      // If the gesture type is a swipe gesture, convert the event to a swipe gesture event.
+      // If the gesture type is a pan gesture, convert the event to a pan gesture event.
       if (gestureInfo.type == GestureControl.GestureType.PAN_GESTURE) {
         let panEvent = event as PanGestureEvent;
         console.info(`velocity ${panEvent.velocity}`);
@@ -126,7 +126,7 @@ struct Index {
       }
       // Custom criteria
       if (gestureInfo.type == GestureControl.GestureType.DRAG) {
-        // If GestureJudgeResult.REJECT is returned, the pan gesture recognition fails.
+        // If GestureJudgeResult.REJECT is returned, the drag gesture recognition fails.
         return GestureJudgeResult.REJECT;
       } else if (gestureInfo.tag === 'longPress1' && event.fingerList.length > 0 && event.fingerList[0].localY < 100) {
         // If GestureJudgeResult.CONTINUE is returned, the system recognition result is retained.

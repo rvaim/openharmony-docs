@@ -429,6 +429,7 @@ console.info(`isSupported: ${isSupported}`);
 | 名称         | 值  | 说明              |
 | ----------- | ---- | --------------- |
 | GIMBAL_DEVICE | 0 | 便携式云台设备。 |
+| POCKET_GIMBAL_CAMERA_DEVICE | 3 | 口袋云台相机。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 
 ## AttachState
 

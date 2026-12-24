@@ -37,7 +37,7 @@
 
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
-| [OH_netstack_TlsVersion](#oh_netstack_tlsversion) | OH_netstack_TlsVersion | 定义连接的TLS版本。 |
+| [OH_Http_TlsVersion](#oh_http_tlsversion) | OH_Http_TlsVersion | 定义连接的TLS版本。 |
 | [OH_Interceptor_Stage](#oh_interceptor_stage) | OH_Interceptor_Stage | 定义拦截器的执行阶段。 |
 | [OH_Interceptor_Type](#oh_interceptor_type) | OH_Interceptor_Type | 定义拦截器的类型。 |
 | [OH_Interceptor_Result](#oh_interceptor_result) | OH_Interceptor_Result | 定义拦截器的处理结果。 |
@@ -50,10 +50,10 @@
 
 ## 枚举类型说明
 
-### OH_netstack_TlsVersion
+### OH_Http_TlsVersion
 
 ```c
-enum OH_netstack_TlsVersion
+enum OH_Http_TlsVersion
 ```
 
 **描述：**
@@ -64,11 +64,11 @@ enum OH_netstack_TlsVersion
 
 | 枚举项 | 描述 |
 | -- | -- |
-| OH_NETSTACK_TLS_VERSION_DEFAULT = 0 | 未知TLS版本，表示TLS版本尚未协商或无法判定，采用系统默认值。明文HTTP连接的TLS版本默认返回0。 |
-| OH_NETSTACK_TLS_VERSION_1_0 = 4 | TLS 1.0版本。 |
-| OH_NETSTACK_TLS_VERSION_1_1 = 5 | TLS 1.1版本。 |
-| OH_NETSTACK_TLS_VERSION_1_2 = 6 | TLS 1.2版本。 |
-| OH_NETSTACK_TLS_VERSION_1_3 = 7 | TLS 1.3版本。 |
+| OH_HTTP_TLS_VERSION_DEFAULT = 0 | 未知TLS版本，表示TLS版本尚未协商或无法判定，采用系统默认值。明文HTTP连接的TLS版本默认返回0。 |
+| OH_HTTP_TLS_VERSION_1_0 = 4 | TLS 1.0版本。 |
+| OH_HTTP_TLS_VERSION_1_1 = 5 | TLS 1.1版本。 |
+| OH_HTTP_TLS_VERSION_1_2 = 6 | TLS 1.2版本。 |
+| OH_HTTP_TLS_VERSION_1_3 = 7 | TLS 1.3版本。 |
 
 ### OH_Interceptor_Stage
 

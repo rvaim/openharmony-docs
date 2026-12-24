@@ -132,7 +132,7 @@ setDate(date: Date, callback: AsyncCallback&lt;void&gt;): void
 
 > **说明：**
 > 
-> 从API version 9开始支持，从API version 10开始废弃。建议使用[systemDateTime.setTime](#systemdatetimesettime)替代。
+> 从API version 9开始支持，从API version 10开始废弃。建议使用[systemDateTime.setTime()](#systemdatetimesettime)替代。
 
 **系统接口：** 此接口为系统接口。
 
@@ -184,7 +184,7 @@ setDate(date: Date): Promise&lt;void&gt;
 设置系统日期，使用Promise异步回调。
 
 > **说明：**
-> 从API version 9开始支持，从API version 10开始废弃。建议使用[systemDateTime.setTime](#systemdatetimesettime)替代。
+> 从API version 9开始支持，从API version 10开始废弃。建议使用[systemDateTime.setTime()](#systemdatetimesettime)替代。
 
 **系统接口：** 此接口为系统接口。
 
@@ -381,7 +381,7 @@ try {
 
 getNtpTime(): number
 
-使用同步方式获取基于上次更新的NTP时间所计算出的真实时间。使用本方法前需先成功调用[updateNtpTime](#systemdatetimeupdatentptime14)更新NTP时间，否则会抛出13000002错误。
+使用同步方式获取基于上次更新的NTP时间所计算出的真实时间。使用本方法前需先成功调用[updateNtpTime()](#systemdatetimeupdatentptime14)更新NTP时间，否则会抛出13000002错误。
 
 **系统接口：** 此接口为系统接口。
 

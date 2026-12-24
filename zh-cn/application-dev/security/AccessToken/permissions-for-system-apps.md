@@ -2463,6 +2463,20 @@
 
 **起始版本**：14
 
+## ohos.permission.ENABLE_PROFILER
+
+允许应用导出目标进程的堆内存分配和释放信息。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | TV | Wearable | PC/2in1 | Tablet | Car | SmartHomeHost
+
+**起始版本**：12
+
 ## ohos.permission.PUBLISH_SYSTEM_COMMON_EVENT
 
 允许应用发布系统公共事件。
@@ -8314,8 +8328,6 @@
 
 **起始版本**：26.0.0
 
-**变更信息**：从API版本26.1.0开始，增加支持在设备类型Car上申请。
-
 ## ohos.permission.EXEC_CLI_TOOL
 
 允许系统应用执行CLI工具。
@@ -8329,8 +8341,6 @@
 **支持设备**：Phone | PC/2in1 | Tablet | Car
 
 **起始版本**：26.0.0
-
-**变更信息**：从API版本26.1.0开始，增加支持在设备类型Car上申请。
 
 ## ohos.permission.cli.GET_STORAGE_MANAGER
 
@@ -9136,7 +9146,7 @@
 
 **是否支持证书授权**：true
 
-**支持设备**：Phone | PC/2in1 | Tablet | TV | Car
+**支持设备**：Phone | PC/2in1 | Tablet | TV | Car | Wearable
 
 **起始版本**：26.0.0
 
@@ -10471,5 +10481,19 @@
 **是否支持证书授权**：true
 
 **支持设备**：Phone | PC/2in1 | Tablet
+
+**起始版本**：26.1.0
+
+## ohos.permission.ACCESS_ADMIN_PROVISIONING
+
+允许系统应用拉起设备管理服务协议。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：PC/2in1 | Tablet
 
 **起始版本**：26.1.0

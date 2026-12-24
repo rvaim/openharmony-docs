@@ -154,6 +154,15 @@ lldb工具在SDK中的路径为`\ohos-sdk\[system]\native\llvm`，其中system�
 (lldb) process attach -p 1234
 ```
 
+- 低内存模式（默认关闭）
+
+低内存模式仅对PC端的应用生效。开启后可降低LLDB的内存占用。仍可对应用的三方代码设置断点、单步执行和查看变量，但无法调试OpenHarmony系统库。无法按系统库的函数名或在其汇编指令处设置断点，也无法查看系统库的函数和全局变量符号。查看调用栈时，系统库的栈帧只显示库名称，不显示函数名或源码行号。需要调试系统库时，请关闭低内存模式。
+
+```bash
+# 在启动或附加进程前开启低内存模式
+(lldb) settings set target.experimental.filter-system-libraries true
+```
+
 ## 环境准备
 - 本地调试
    - 无需使用DevEco IDE，可以直接在设备端进行调试。
@@ -433,4 +442,4 @@ int main() {
 
    user用户只能调试应用，不能调试可执行文件。
 
-- 运行lldb-server，报错`Permission denied`。这一般是由于lldb-server无可执行文件导致的，添加权限即可。
+- 运行lldb-server，报错`Permission denied`。这一般是由于lldb-server无可执行权限导致的，添加权限即可。

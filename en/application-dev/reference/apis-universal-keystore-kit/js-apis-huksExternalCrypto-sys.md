@@ -26,7 +26,7 @@ import { huksExternalCrypto } from '@kit.UniversalKeystoreKit';
 
 authUkeyPin(resourceId: string, params: Array\<HuksExternalCryptoParam>): Promise\<void>
 
-Authenticates a Ukey PIN. This API uses a promise to return the result.
+Authenticates a UKey PIN. This API uses a promise to return the result.
 
 **System API**: This is a system API.
 

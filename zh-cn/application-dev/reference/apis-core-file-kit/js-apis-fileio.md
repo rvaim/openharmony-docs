@@ -2918,7 +2918,11 @@ createWatcher(filename: string, events: number, callback: AsyncCallback&lt;numbe
   ```ts
   let filePath = pathDir + "/test.txt";
   fileio.createWatcher(filePath, 1, (err: BusinessError, event: number) => {
-    console.info("event: " + event + "errmsg: " + JSON.stringify(err));
+    if (err) {
+      console.error(`createWatcher error: ${JSON.stringify(err)}`);
+    } else {
+      console.info("event: " + event);
+    }
   });
   ```
 
@@ -3175,7 +3179,11 @@ stop(): Promise&lt;void&gt;
   ```ts
   let filePath = pathDir + "/test.txt";
   let watcher = fileio.createWatcher(filePath, 1, (err: BusinessError, event: number) => {
-    console.info("event: " + event + "errmsg: " + JSON.stringify(err));
+    if (err) {
+      console.error(`createWatcher error: ${JSON.stringify(err)}`);
+    } else {
+      console.info("event: " + event);
+    }
   });
   watcher.stop().then(() => {
     console.info("close watcher succeed");
@@ -3206,7 +3214,11 @@ stop(callback: AsyncCallback&lt;void&gt;): void
   ```ts
   let filePath = pathDir + "/test.txt";
   let watcher = fileio.createWatcher(filePath, 1, (err: BusinessError, event: number) => {
-    console.info("event: " + event + "errmsg: " + JSON.stringify(err));
+    if (err) {
+      console.error(`createWatcher error: ${JSON.stringify(err)}`);
+    } else {
+      console.info("event: " + event);
+    }
   });
   watcher.stop(() => {
     console.info("close watcher succeed");
@@ -3249,7 +3261,7 @@ close(): Promise&lt;void&gt;
   ss.close().then(() => {
     console.info("close fileStream succeed");
   }).catch((err: BusinessError) => {
-    console.error("close fileStream  failed with error:" + err);
+    console.error(`close fileStream failed with error: ${err}`);
   });
   ```
 

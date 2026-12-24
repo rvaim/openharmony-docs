@@ -734,7 +734,7 @@ function startAtomicsExample(): void {
       workerInstance.postMessageWithSharedSendable(array);
     } catch (e) {
       workerInstance.terminate();
-      throw e;
+      throw e as Error;
     }
   } catch (e) {
     const error = e as BusinessError;

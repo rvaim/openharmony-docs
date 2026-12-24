@@ -1298,7 +1298,7 @@ struct DemoGrid {
                   this.isRefreshing = true;
                 })
                 .onAppear(() => {
-                  hilog.info(DOMAIN, TAG, 'AceTag', obj.item.name);
+                  hilog.info(DOMAIN, TAG, 'onAppear %{public}s', obj.item.name);
                 })
               } else {
                 GridItem() {
@@ -1317,7 +1317,7 @@ struct DemoGrid {
                 .borderRadius(16)
                 .backgroundColor(Color.White)
                 .onAppear(() => {
-                  hilog.info(DOMAIN, TAG, 'AceTag', obj.item.name);
+                  hilog.info(DOMAIN, TAG, 'onAppear %{public}s', obj.item.name);
                 })
               }
             })

@@ -503,8 +503,6 @@ console.info(`${circle.radius}`);      // 5（保持原值）
 
 只提供getter、不提供setter的计算属性为只读计算属性，只能读取不能写入；修改其源属性时，计算属性的值会自动更新。
 
-<!-- @[ts_readonly_computed_properties](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Properties.ts) -->
-
 ``` TypeScript
 class Rectangle {
   public width: number = 0;
@@ -633,8 +631,6 @@ console.info(`${bioLength}`);  // undefined
 
 只读属性使用`readonly`关键字声明，只能在声明处或构造函数中赋值，此后不可修改；需要“修改”时返回新实例而非修改原实例。
 
-<!-- @[ts_readonly_instance_properties](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Properties.ts) -->
-
 ``` TypeScript
 class ImmutablePoint {
   // readonly只读属性
@@ -675,8 +671,6 @@ console.info(`${point.x}`);  // 10
 ```
 
 将`readonly`与`static`结合，可以定义类级别不可变的常量。
-
-<!-- @[ts_static_readonly_constants](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Properties.ts) -->
 
 ``` TypeScript
 // readonly与static结合
@@ -863,8 +857,6 @@ console.info(`${result}`);  // 'Hello World'
 ### 静态方法
 
 静态方法使用`static`关键字声明，属于类本身而非实例，通过类名调用，无需实例化；静态方法无法访问实例属性和实例`this`，只能访问静态成员。
-
-<!-- @[ts_static_methods](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Classes.ts) -->
 
 ``` TypeScript
 class MathUtils {
@@ -1205,14 +1197,14 @@ let account: BankAccount = new BankAccount('123', 'Alice');
 console.info(`${account.accountNumber}`);
 
 // private不可访问
-console.info(`${account.balance}`);  // 编译错误
+console.info(`${account.balance}`); // 编译错误
 
 // protected不可访问
-console.info(`${account.ownerName}`);  // 编译错误
+console.info(`${account.ownerName}`); // 编译错误
 
 // 通过方法访问
 account.deposit(100);
-console.info(`${account.getBalance()}`);  // 100
+console.info(`${account.getBalance()}`); // 100
 ```
 
 方法同样支持访问控制修饰符：`public`方法构成类的对外接口，`private`/`protected`方法仅供内部或子类使用。
@@ -1252,19 +1244,19 @@ class Service {
 let service: Service = new Service();
 
 // public方法可调用
-service.start();  // Service started, Initializing..., Loading configuration
-service.stop();   // Cleaning up resources, Service stopped
+service.start(); // Service started, Initializing..., Loading configuration
+service.stop(); // Cleaning up resources, Service stopped
 
 // private方法不可访问
-service.initialize();  // 编译错误
+service.initialize(); // 编译错误
 
 // protected方法不可访问
-service.loadConfig();  // 编译错误
+service.loadConfig(); // 编译错误
 
 // 子类访问protected方法
 class CustomService extends Service {
   configure(): void {
-    this.loadConfig();  // 可访问protected
+    this.loadConfig(); // 可访问protected
   }
 }
 ```
@@ -1314,16 +1306,16 @@ console.info(`${example.publicProperty}`);
 example.publicMethod();
 
 // private不可访问
-console.info(`${example.privateProperty}`);  // 编译错误
-example.privateMethod();                // 编译错误
+console.info(`${example.privateProperty}`); // 编译错误
+example.privateMethod(); // 编译错误
 
 // protected不可访问
-console.info(`${example.protectedProperty}`);  // 编译错误
-example.protectedMethod();                // 编译错误
+console.info(`${example.protectedProperty}`); // 编译错误
+example.protectedMethod(); // 编译错误
 
 // readonly可读不可写
 console.info(`${example.readonlyProperty}`);
-example.readonlyProperty = 'new';  // 编译错误
+example.readonlyProperty = 'new'; // 编译错误
 ```
 
 修饰符的作用域：`public`在类内、子类和类外均可见；`private`仅在类内可见；`protected`在类内及子类可见，类外不可见。
@@ -1348,19 +1340,19 @@ class Derived extends Base {
   testDerivedAccess(): void {
     // 子类可访问public和protected
     console.info(`${this.publicValue}`);
-    console.info(`${this.privateValue}`);  // 编译错误
+    console.info(`${this.privateValue}`); // 编译错误
     console.info(`${this.protectedValue}`);
   }
 }
 
 // 外部访问
 let base: Base = new Base();
-console.info(`${base.publicValue}`);  // 1（public可访问）
-console.info(`${base.privateValue}`);   // 编译错误
+console.info(`${base.publicValue}`); // 1（public可访问）
+console.info(`${base.privateValue}`); // 编译错误
 console.info(`${base.protectedValue}`); // 编译错误
 
 let derived: Derived = new Derived();
-console.info(`${derived.publicValue}`);  // 1（public可访问）
+console.info(`${derived.publicValue}`); // 1（public可访问）
 ```
 
 **ES私有字段（#field）**：ArkTS不支持`#`前缀的私有字段，使用`private`修饰符声明私有成员。
@@ -1932,28 +1924,28 @@ class Parent {
 class AccessChildTest extends Parent {
   // 继承public属性和方法
   testPublic(): void {
-    console.info(`${this.publicValue}`);    // 可访问
-    this.publicMethod();               // 可访问
+    console.info(`${this.publicValue}`); // 可访问
+    this.publicMethod(); // 可访问
   }
 
   // 继承protected属性和方法
   testProtected(): void {
     console.info(`${this.protectedValue}`); // 可访问
-    this.protectedMethod();            // 可访问
+    this.protectedMethod(); // 可访问
   }
 
   // 无法继承private属性和方法
   testPrivate(): void {
-    // this.privateMethod();  // 编译错误
-    this.callPrivate();       // 通过公开方法访问
+    // this.privateMethod(); // 编译错误
+    this.callPrivate(); // 通过公开方法访问
   }
 }
 
 let accessChild: AccessChildTest = new AccessChildTest();
 
-accessChild.testPublic();     // 'public', 'Public method'
-accessChild.testProtected();  // 'protected', 'Protected method'
-accessChild.testPrivate();    // 'Private method'
+accessChild.testPublic(); // 'public', 'Public method'
+accessChild.testProtected(); // 'protected', 'Protected method'
+accessChild.testPrivate(); // 'Private method'
 ```
 
 静态属性和静态方法同样会被子类继承，通过子类类名即可访问。
@@ -2033,38 +2025,38 @@ class Child extends Parent {
 
   // 继承public属性
   getPublicFromParent(): string {
-    return this.publicProp;  // 可访问
+    return this.publicProp; // 可访问
   }
 
   // 继承protected属性
   getProtectedFromParent(): string {
-    return this.protectedProp;  // 可访问
+    return this.protectedProp; // 可访问
   }
 
   // 无法继承private属性
   getPrivateFromParent(): string {
-    return this.privateProp;  // 编译错误
+    return this.privateProp; // 编译错误
   }
 
   // 通过父类公开方法访问私有属性
   getParentPrivate(): string {
-    return this.getPrivateProp();  // 可访问
+    return this.getPrivateProp(); // 可访问
   }
 
   // 覆盖父类属性（隐藏）
   public publicProp: string = 'child override';
 
   testOverride(): void {
-    console.info(`${this.publicProp}`);  // 'child override'
+    console.info(`${this.publicProp}`); // 'child override'
   }
 }
 
 let child: Child = new Child();
 
-console.info(`${child.publicProp}`);           // 'child override'
+console.info(`${child.publicProp}`); // 'child override'
 console.info(`${child.getProtectedFromParent()}`); // 'protected'（继承）
-console.info(`${child.childProp}`);            // 'child'
-console.info(`${child.getParentPrivate()}`);   // 'private'
+console.info(`${child.childProp}`); // 'child'
+console.info(`${child.getParentPrivate()}`); // 'private'
 
 // 属性继承总结：
 // public：完全继承，可覆盖

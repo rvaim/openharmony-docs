@@ -10,11 +10,11 @@
 
 提供绑定、解绑输入法的方法，是应用与输入法服务交互的核心入口。
 
-功能：通过OH_InputMethodController_Attach将应用绑定到输入法服务，建立双向交互通道；通过OH_InputMethodController_Detach将应用从输入法服务解除绑定，关闭交互通道并释放相关资源。
+功能：通过[OH_InputMethodController_Attach()](#oh_inputmethodcontroller_attach)将应用绑定到输入法服务，建立双向交互通道；通过[OH_InputMethodController_Detach()](#oh_inputmethodcontroller_detach)将应用从输入法服务解除绑定，关闭交互通道并释放相关资源。
 
 使用场景：适用于使用NDK开发自绘输入框的应用，需要在应用启动或输入框获得焦点时绑定输入法服务，在应用退出或输入框失去焦点时解绑输入法服务的场景。
 
-使用后效果：OH_InputMethodController_Attach成功后，应用可通过返回的InputMethodProxy与输入法交互（如显示/隐藏键盘、通知光标更新等），同时输入法可通过TextEditorProxy的回调向应用发送文本插入、删除等通知。OH_InputMethodController_Detach后，交互通道关闭，inputMethodProxy不再有效。
+使用后效果：[OH_InputMethodController_Attach()](#oh_inputmethodcontroller_attach)成功后，应用可通过返回的InputMethodProxy与输入法交互（如显示/隐藏键盘、通知光标更新等），同时输入法可通过TextEditorProxy的回调向应用发送文本插入、删除等通知。[OH_InputMethodController_Detach()](#oh_inputmethodcontroller_detach)后，交互通道关闭，inputMethodProxy不再有效。
 
 **引用文件：** <inputmethod/inputmethod_controller_capi.h>
 
@@ -32,12 +32,12 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [InputMethod_ErrorCode OH_InputMethodController_Attach(InputMethod_TextEditorProxy *textEditorProxy, InputMethod_AttachOptions *options, InputMethod_InputMethodProxy **inputMethodProxy)](#oh_inputmethodcontroller_attach) | 将应用绑定到输入法服务。必须在创建TextEditorProxy和AttachOptions之后调用，绑定成功后返回InputMethodProxy用于后续交互。必须与OH_InputMethodController_Detach配对调用。 |
-| [InputMethod_ErrorCode OH_InputMethodController_AttachWithUIContext(ArkUI_ContextHandle context, InputMethod_TextEditorProxy *textEditorProxy, InputMethod_AttachOptions *options, InputMethod_InputMethodProxy **inputMethodProxy)](#oh_inputmethodcontroller_attachwithuicontext) | 将应用绑定到输入法服务，同时携带UI上下文信息。适用于需要将输入法与特定UI页面关联的场景（如多窗口场景下指定绑定到哪个页面）。必须在创建TextEditorProxy和AttachOptions之后调用，必须与OH_InputMethodController_Detach配对调用。 |
-| [InputMethod_ErrorCode OH_InputMethodController_Detach(InputMethod_InputMethodProxy *inputMethodProxy)](#oh_inputmethodcontroller_detach) | 将应用从输入法服务解除绑定。必须在OH_InputMethodController_Attach或AttachWithUIContext之后调用，解绑后inputMethodProxy不再有效，不可继续使用。 |
+| [InputMethod_ErrorCode OH_InputMethodController_Attach(InputMethod_TextEditorProxy *textEditorProxy, InputMethod_AttachOptions *options, InputMethod_InputMethodProxy **inputMethodProxy)](#oh_inputmethodcontroller_attach) | 将应用绑定到输入法服务。必须在创建TextEditorProxy和AttachOptions之后调用，绑定成功后返回InputMethodProxy用于后续交互。必须与OH_InputMethodController_Detach()配对调用。 |
+| [InputMethod_ErrorCode OH_InputMethodController_AttachWithUIContext(ArkUI_ContextHandle context, InputMethod_TextEditorProxy *textEditorProxy, InputMethod_AttachOptions *options, InputMethod_InputMethodProxy **inputMethodProxy)](#oh_inputmethodcontroller_attachwithuicontext) | 将应用绑定到输入法服务，同时携带UI上下文信息。适用于需要将输入法与特定UI页面关联的场景（如多窗口场景下指定绑定到哪个页面）。必须在创建TextEditorProxy和AttachOptions之后调用，必须与OH_InputMethodController_Detach()配对调用。 |
+| [InputMethod_ErrorCode OH_InputMethodController_Detach(InputMethod_InputMethodProxy *inputMethodProxy)](#oh_inputmethodcontroller_detach) | 将应用从输入法服务解除绑定。必须在OH_InputMethodController_Attach()或AttachWithUIContext之后调用，解绑后inputMethodProxy不再有效，不可继续使用。 |
 | [InputMethod_ErrorCode OH_InputMethod_InputMethodController_GetCurrentInputMethod(char **bundleName, uint32_t *bundleNameLength, char **abilityName, uint32_t *abilityNameLength)](#oh_inputmethod_inputmethodcontroller_getcurrentinputmethod) | 查询当前正在使用的输入法信息。 |
 | [InputMethod_ErrorCode OH_InputMethodController_InjectText(const char *text, uint32_t textLen)](#oh_inputmethodcontroller_injecttext) | 向当前获焦、与输入法应用绑定且处于编辑状态的编辑框插入文本。 |
-| [InputMethod_ErrorCode OH_InputMethodController_InjectTextWithWindowId(int32_t windowId, const char *text, uint32_t textLen)](#oh_inputmethodcontroller_injecttextwithwindowid) | 向指定窗口关联的编辑对象插入文本，无需目标编辑框处于获焦状态，适用于目标编辑框未持有焦点的跨窗口注入场景。必须在OH_InputMethodController_Attach或OH_InputMethodController_AttachWithUIContext之后调用。返回IME_ERR_OK仅表示请求发送成功，不确认编辑完成。 |
+| [InputMethod_ErrorCode OH_InputMethodController_InjectTextWithWindowId(int32_t windowId, const char *text, uint32_t textLen)](#oh_inputmethodcontroller_injecttextwithwindowid) | 向指定窗口关联的编辑对象插入文本，无需目标编辑框处于获焦状态，适用于目标编辑框未持有焦点的跨窗口注入场景。必须在OH_InputMethodController_Attach()或OH_InputMethodController_AttachWithUIContext()之后调用。返回IME_ERR_OK仅表示请求发送成功，不确认编辑完成。 |
 
 ## 函数说明
 
@@ -52,28 +52,28 @@ InputMethod_ErrorCode OH_InputMethodController_Attach(InputMethod_TextEditorProx
 将应用绑定到输入法服务，建立应用与输入法之间的双向交互通道。绑定成功后，应用可通过返回的InputMethodProxy主动向输入法发送请求和通知，同时输入法可通过TextEditorProxy中注册的回调函数向应用发送文本插入、删除等通知。
 
 前置条件：
-1. 必须先通过OH_TextEditorProxy_Create创建InputMethod_TextEditorProxy实例，并通过OH_TextEditorProxy_SetXXXFunc系列函数注册必要的回调（如InsertTextFunc、DeleteForwardFunc、GetTextConfigFunc等）。
-2. 必须先通过OH_AttachOptions_Create或OH_AttachOptions_CreateWithRequestKeyboardReason创建InputMethod_AttachOptions实例。
+1. 必须先通过[OH_TextEditorProxy_Create()](capi-inputmethod-text-editor-proxy-capi-h.md#oh_texteditorproxy_create)创建InputMethod_TextEditorProxy实例，并通过OH_TextEditorProxy_SetXXXFunc系列函数注册必要的回调（如InsertTextFunc、DeleteForwardFunc、GetTextConfigFunc等）。
+2. 必须先通过[OH_AttachOptions_Create()](capi-inputmethod-attach-options-capi-h.md#oh_attachoptions_create)或[OH_AttachOptions_CreateWithRequestKeyboardReason()](capi-inputmethod-attach-options-capi-h.md#oh_attachoptions_createwithrequestkeyboardreason)创建InputMethod_AttachOptions实例。
 3. TextEditorProxy中注册的回调函数必须已正确实现，否则输入法交互将不完整。
 
 配对调用：
-- 调用OH_InputMethodController_Attach后，必须在使用完毕后调用OH_InputMethodController_Detach解除绑定。
-- 未调用OH_InputMethodController_Detach会导致输入法资源泄漏。
-- 建议在应用退出或输入框不再需要输入法时及时调用OH_InputMethodController_Detach。
+- 调用[OH_InputMethodController_Attach()](#oh_inputmethodcontroller_attach)后，必须在使用完毕后调用[OH_InputMethodController_Detach()](#oh_inputmethodcontroller_detach)解除绑定。
+- 未调用[OH_InputMethodController_Detach()](#oh_inputmethodcontroller_detach)会导致输入法资源泄漏。
+- 建议在应用退出或输入框不再需要输入法时及时调用[OH_InputMethodController_Detach()](#oh_inputmethodcontroller_detach)。
 
 调用顺序：
-1. OH_TextEditorProxy_Create → 创建TextEditorProxy
+1. [OH_TextEditorProxy_Create()](capi-inputmethod-text-editor-proxy-capi-h.md#oh_texteditorproxy_create) → 创建TextEditorProxy
 2. OH_TextEditorProxy_SetXXXFunc → 注册回调函数
-3. OH_AttachOptions_Create → 创建AttachOptions
-4. OH_InputMethodController_Attach → 绑定输入法（返回InputMethodProxy）
-5. OH_InputMethodProxy_ShowKeyboard / NotifyCursorUpdate 等 → 使用输入法功能
-6. OH_InputMethodController_Detach → 解绑输入法
-7. OH_TextEditorProxy_Destroy / OH_AttachOptions_Destroy → 销毁创建的对象
+3. [OH_AttachOptions_Create()](capi-inputmethod-attach-options-capi-h.md#oh_attachoptions_create) → 创建AttachOptions
+4. [OH_InputMethodController_Attach()](#oh_inputmethodcontroller_attach) → 绑定输入法（返回InputMethodProxy）
+5. [OH_InputMethodProxy_ShowKeyboard()](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethodproxy_showkeyboard) / [OH_InputMethodProxy_NotifyCursorUpdate()](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethodproxy_notifycursorupdate) 等 → 使用输入法功能
+6. [OH_InputMethodController_Detach()](#oh_inputmethodcontroller_detach) → 解绑输入法
+7. [OH_TextEditorProxy_Destroy()](capi-inputmethod-text-editor-proxy-capi-h.md#oh_texteditorproxy_destroy) / [OH_AttachOptions_Destroy()](capi-inputmethod-attach-options-capi-h.md#oh_attachoptions_destroy) → 销毁创建的对象
 
 生命周期管理：
-- textEditorProxy：调用者自行管理生命周期。若OH_InputMethodController_Attach成功，在下次OH_InputMethodController_Attach或OH_InputMethodController_Detach完成之前不可释放textEditorProxy，否则会导致输入法回调时访问无效内存。
-- options：调用者自行管理生命周期。OH_InputMethodController_Attach调用完成后，options可立即通过OH_AttachOptions_Destroy销毁，因为OH_InputMethodController_Attach过程已读取完options中的配置信息。
-- inputMethodProxy：由OH_InputMethodController_Attach函数通过双指针输出参数分配内存，调用者在OH_InputMethodController_Detach之前需保持inputMethodProxy有效，OH_InputMethodController_Detach后该指针不可继续使用。
+- textEditorProxy：调用者自行管理生命周期。若[OH_InputMethodController_Attach()](#oh_inputmethodcontroller_attach)成功，在下次[OH_InputMethodController_Attach()](#oh_inputmethodcontroller_attach)或[OH_InputMethodController_Detach()](#oh_inputmethodcontroller_detach)完成之前不可释放textEditorProxy，否则会导致输入法回调时访问无效内存。
+- options：调用者自行管理生命周期。[OH_InputMethodController_Attach()](#oh_inputmethodcontroller_attach)调用完成后，options可立即通过[OH_AttachOptions_Destroy()](capi-inputmethod-attach-options-capi-h.md#oh_attachoptions_destroy)销毁，因为[OH_InputMethodController_Attach()](#oh_inputmethodcontroller_attach)过程已读取完options中的配置信息。
+- inputMethodProxy：由[OH_InputMethodController_Attach()](#oh_inputmethodcontroller_attach)函数通过双指针输出参数分配内存，调用者在[OH_InputMethodController_Detach()](#oh_inputmethodcontroller_detach)之前需保持inputMethodProxy有效，[OH_InputMethodController_Detach()](#oh_inputmethodcontroller_detach)后该指针不可继续使用。
 
 线程安全：非线程安全，建议在主线程调用。
 
@@ -83,9 +83,9 @@ InputMethod_ErrorCode OH_InputMethodController_Attach(InputMethod_TextEditorProx
 
 | 参数项 | 描述 |
 | -- | -- |
-| [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md) *textEditorProxy | 输入指针，表示指向InputMethod_TextEditorProxy实例的指针。含义/功能：作为应用接收输入法回调通知的通道载体，绑定后输入法将通过此对象中注册的回调函数与应用交互。使用场景：在绑定输入法前，应用需先创建TextEditorProxy并注册必要的回调函数。使用后效果：若OH_InputMethodController_Attach成功，输入法将通过此对象中的回调函数向应用发送通知；若失败，此对象不受影响可继续使用。<br>前置条件：必须通过OH_TextEditorProxy_Create创建，并通过SetXXXFunc系列函数注册回调。<br>NULL指针处理：不可为NULL，传入NULL将返回IME_ERR_NULL_POINTER。<br>生命周期管理：调用者自行管理。若Attach成功，在下次OH_InputMethodController_Attach或OH_InputMethodController_Detach完成之前不可释放textEditorProxy，否则输入法回调时将访问已释放的内存导致未定义行为。<br>内存分配责任：由调用者通过OH_TextEditorProxy_Create分配，通过OH_TextEditorProxy_Destroy释放。 |
-| [InputMethod_AttachOptions](capi-inputmethod-inputmethod-attachoptions.md) *options | 输入指针，表示指向InputMethod_AttachOptions实例的指针。含义/功能：指定绑定输入法时的行为配置，包括是否在绑定时显示键盘以及请求键盘的原因。使用场景：在绑定前创建并配置好AttachOptions，用于控制绑定时的键盘显示行为。使用后效果：OH_InputMethodController_Attach函数将读取options中的配置参数来决定绑定行为。<br>前置条件：必须通过OH_AttachOptions_Create或OH_AttachOptions_CreateWithRequestKeyboardReason创建。<br>NULL指针处理：不可为NULL，传入NULL将返回IME_ERR_NULL_POINTER。<br>生命周期管理：OH_InputMethodController_Attach完成后options可立即销毁，因为绑定过程已读取完配置信息。建议在OH_InputMethodController_Attach成功后调用OH_AttachOptions_Destroy释放内存。<br>内存分配责任：由调用者通过Create函数分配，通过OH_AttachOptions_Destroy释放。 |
-| [InputMethod_InputMethodProxy](capi-inputmethod-inputmethod-inputmethodproxy.md) **inputMethodProxy | 输出双指针，表示指向InputMethod_InputMethodProxy指针的指针。含义/功能：用于接收OH_InputMethodController_Attach成功后返回的InputMethodProxy实例，该实例是应用主动向输入法发送请求和通知的交互通道。使用场景：OH_InputMethodController_Attach成功后，调用者通过此指针获取InputMethodProxy，后续调用ShowKeyboard、HideKeyboard、NotifyCursorUpdate等函数时需传入此指针。使用后效果：若OH_InputMethodController_Attach成功，*inputMethodProxy将被赋值为有效的InputMethodProxy指针；若失败，*inputMethodProxy的值不确定，不应使用。<br>双指针说明：此参数为双指针（Pointer to Pointer），OH_InputMethodController_Attach函数内部将分配InputMethodProxy的内存并通过此双指针输出给调用者。调用者需提供有效的指针变量地址，不可为NULL。<br>NULL指针处理：inputMethodProxy本身不可为NULL，传入NULL将返回IME_ERR_NULL_POINTER。<br>内存管理：InputMethodProxy的内存由OH_InputMethodController_Attach函数内部分配，其生命周期由框架管理直到OH_InputMethodController_Detach完成。调用者不可自行释放此内存。OH_InputMethodController_Detach后inputMethodProxy指向的内存将被释放，该指针不可继续使用。<br>相关参数制约：此指针仅在OH_InputMethodController_Attach返回IME_ERR_OK时有效；OH_InputMethodController_Detach后此指针立即失效，不可继续使用，否则会导致未定义行为或崩溃。 |
+| [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md) *textEditorProxy | 输入指针，表示指向InputMethod_TextEditorProxy实例的指针。含义/功能：作为应用接收输入法回调通知的通道载体，绑定后输入法将通过此对象中注册的回调函数与应用交互。使用场景：在绑定输入法前，应用需先创建TextEditorProxy并注册必要的回调函数。使用后效果：若OH_InputMethodController_Attach()成功，输入法将通过此对象中的回调函数向应用发送通知；若失败，此对象不受影响可继续使用。<br>前置条件：必须通过OH_TextEditorProxy_Create()创建，并通过SetXXXFunc系列函数注册回调。<br>NULL指针处理：不可为NULL，传入NULL将返回IME_ERR_NULL_POINTER。<br>生命周期管理：调用者自行管理。若Attach成功，在下次OH_InputMethodController_Attach()或OH_InputMethodController_Detach()完成之前不可释放textEditorProxy，否则输入法回调时将访问已释放的内存导致未定义行为。<br>内存分配责任：由调用者通过OH_TextEditorProxy_Create()分配，通过OH_TextEditorProxy_Destroy()释放。 |
+| [InputMethod_AttachOptions](capi-inputmethod-inputmethod-attachoptions.md) *options | 输入指针，表示指向InputMethod_AttachOptions实例的指针。含义/功能：指定绑定输入法时的行为配置，包括是否在绑定时显示键盘以及请求键盘的原因。使用场景：在绑定前创建并配置好AttachOptions，用于控制绑定时的键盘显示行为。使用后效果：OH_InputMethodController_Attach()函数将读取options中的配置参数来决定绑定行为。<br>前置条件：必须通过OH_AttachOptions_Create()或OH_AttachOptions_CreateWithRequestKeyboardReason()创建。<br>NULL指针处理：不可为NULL，传入NULL将返回IME_ERR_NULL_POINTER。<br>生命周期管理：OH_InputMethodController_Attach()完成后options可立即销毁，因为绑定过程已读取完配置信息。建议在OH_InputMethodController_Attach()成功后调用OH_AttachOptions_Destroy()释放内存。<br>内存分配责任：由调用者通过Create函数分配，通过OH_AttachOptions_Destroy()释放。 |
+| [InputMethod_InputMethodProxy](capi-inputmethod-inputmethod-inputmethodproxy.md) **inputMethodProxy | 输出双指针，表示指向InputMethod_InputMethodProxy指针的指针。含义/功能：用于接收OH_InputMethodController_Attach()成功后返回的InputMethodProxy实例，该实例是应用主动向输入法发送请求和通知的交互通道。使用场景：OH_InputMethodController_Attach()成功后，调用者通过此指针获取InputMethodProxy，后续调用ShowKeyboard()、HideKeyboard()、NotifyCursorUpdate()等函数时需传入此指针。使用后效果：若OH_InputMethodController_Attach()成功，*inputMethodProxy将被赋值为有效的InputMethodProxy指针；若失败，*inputMethodProxy的值不确定，不应使用。<br>双指针说明：此参数为双指针（Pointer to Pointer），OH_InputMethodController_Attach()函数内部将分配InputMethodProxy的内存并通过此双指针输出给调用者。调用者需提供有效的指针变量地址，不可为NULL。<br>NULL指针处理：inputMethodProxy本身不可为NULL，传入NULL将返回IME_ERR_NULL_POINTER。<br>内存管理：InputMethodProxy的内存由OH_InputMethodController_Attach()函数内部分配，其生命周期由框架管理直到OH_InputMethodController_Detach()完成。调用者不可自行释放此内存。OH_InputMethodController_Detach()后inputMethodProxy指向的内存将被释放，该指针不可继续使用。<br>相关参数制约：此指针仅在OH_InputMethodController_Attach()返回IME_ERR_OK时有效；OH_InputMethodController_Detach()后此指针立即失效，不可继续使用，否则会导致未定义行为或崩溃。 |
 
 **返回：**
 
@@ -101,32 +101,32 @@ InputMethod_ErrorCode OH_InputMethodController_AttachWithUIContext(ArkUI_Context
 
 **描述：**
 
-将应用绑定到输入法服务，同时携带UI上下文信息。与OH_InputMethodController_Attach的区别在于，此函数额外接受一个ArkUI_ContextHandle参数，用于在多窗口或多页面场景下指定绑定到具体的UI上下文，使输入法服务能精确关联到当前活跃的页面。
+将应用绑定到输入法服务，同时携带UI上下文信息。与[OH_InputMethodController_Attach()](#oh_inputmethodcontroller_attach)的区别在于，此函数额外接受一个ArkUI_ContextHandle参数，用于在多窗口或多页面场景下指定绑定到具体的UI上下文，使输入法服务能精确关联到当前活跃的页面。
 
 前置条件：
 1. 必须先获取有效的ArkUI_ContextHandle（通过ArkUI模块创建UI上下文获取）。
-2. 必须先通过OH_TextEditorProxy_Create创建InputMethod_TextEditorProxy实例，并通过OH_TextEditorProxy_SetXXXFunc系列函数注册必要的回调。
-3. 必须先通过OH_AttachOptions_Create或OH_AttachOptions_CreateWithRequestKeyboardReason创建InputMethod_AttachOptions实例。
+2. 必须先通过[OH_TextEditorProxy_Create()](capi-inputmethod-text-editor-proxy-capi-h.md#oh_texteditorproxy_create)创建InputMethod_TextEditorProxy实例，并通过OH_TextEditorProxy_SetXXXFunc系列函数注册必要的回调。
+3. 必须先通过[OH_AttachOptions_Create()](capi-inputmethod-attach-options-capi-h.md#oh_attachoptions_create)或[OH_AttachOptions_CreateWithRequestKeyboardReason()](capi-inputmethod-attach-options-capi-h.md#oh_attachoptions_createwithrequestkeyboardreason)创建InputMethod_AttachOptions实例。
 
 配对调用：
-- 调用OH_InputMethodController_AttachWithUIContext后，必须在使用完毕后调用OH_InputMethodController_Detach解除绑定。
-- 未调用OH_InputMethodController_Detach会导致输入法资源泄漏。
+- 调用[OH_InputMethodController_AttachWithUIContext()](#oh_inputmethodcontroller_attachwithuicontext)后，必须在使用完毕后调用[OH_InputMethodController_Detach()](#oh_inputmethodcontroller_detach)解除绑定。
+- 未调用[OH_InputMethodController_Detach()](#oh_inputmethodcontroller_detach)会导致输入法资源泄漏。
 
 调用顺序：
 1. 获取ArkUI_ContextHandle
-2. OH_TextEditorProxy_Create → 创建TextEditorProxy
+2. [OH_TextEditorProxy_Create()](capi-inputmethod-text-editor-proxy-capi-h.md#oh_texteditorproxy_create) → 创建TextEditorProxy
 3. OH_TextEditorProxy_SetXXXFunc → 注册回调函数
-4. OH_AttachOptions_Create → 创建AttachOptions
-5. OH_InputMethodController_AttachWithUIContext → 绑定输入法（携带UI上下文）
-6. OH_InputMethodProxy_ShowKeyboard / NotifyCursorUpdate 等 → 使用输入法功能
-7. OH_InputMethodController_Detach → 解绑输入法
+4. [OH_AttachOptions_Create()](capi-inputmethod-attach-options-capi-h.md#oh_attachoptions_create) → 创建AttachOptions
+5. [OH_InputMethodController_AttachWithUIContext()](#oh_inputmethodcontroller_attachwithuicontext) → 绑定输入法（携带UI上下文）
+6. [OH_InputMethodProxy_ShowKeyboard()](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethodproxy_showkeyboard) / [OH_InputMethodProxy_NotifyCursorUpdate()](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethodproxy_notifycursorupdate) 等 → 使用输入法功能
+7. [OH_InputMethodController_Detach()](#oh_inputmethodcontroller_detach) → 解绑输入法
 8. 销毁创建的对象
 
 生命周期管理：
 - context：由ArkUI模块管理，需在绑定期间保持有效。
-- textEditorProxy：调用者自行管理。若OH_InputMethodController_AttachWithUIContext成功，在下次OH_InputMethodController_AttachWithUIContext或OH_InputMethodController_Detach完成之前不可释放。
-- options：OH_InputMethodController_AttachWithUIContext完成后可立即销毁。
-- inputMethodProxy：由AttachWithUIContext函数内部分配，OH_InputMethodController_Detach后释放。
+- textEditorProxy：调用者自行管理。若[OH_InputMethodController_AttachWithUIContext()](#oh_inputmethodcontroller_attachwithuicontext)成功，在下次[OH_InputMethodController_AttachWithUIContext()](#oh_inputmethodcontroller_attachwithuicontext)或[OH_InputMethodController_Detach()](#oh_inputmethodcontroller_detach)完成之前不可释放。
+- options：[OH_InputMethodController_AttachWithUIContext()](#oh_inputmethodcontroller_attachwithuicontext)完成后可立即销毁。
+- inputMethodProxy：由AttachWithUIContext函数内部分配，[OH_InputMethodController_Detach()](#oh_inputmethodcontroller_detach)后释放。
 
 使用场景：适用于多窗口或多页面应用场景，需要将输入法绑定到特定UI页面的场景。当应用有多个UI上下文（如多窗口），使用此函数可确保输入法与正确的页面关联，避免输入法事件发送到错误的窗口。
 
@@ -138,10 +138,10 @@ InputMethod_ErrorCode OH_InputMethodController_AttachWithUIContext(ArkUI_Context
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_ContextHandle](../apis-arkui/capi-arkui-nativemodule-arkui-context8h.md) context | 输入指针，表示指向ArkUI_Context实例的指针。含义/功能：指定输入法绑定到哪个UI上下文（页面/窗口），使输入法服务能精确关联到当前活跃的页面。使用场景：在多窗口或多页面应用中，需要将输入法绑定到特定UI上下文时使用。使用后效果：输入法事件将发送到与此上下文关联的页面。<br>前置条件：必须通过ArkUI模块获取有效的ArkUI_ContextHandle。<br>NULL指针处理：不可为NULL，传入NULL将返回IME_ERR_NULL_POINTER。<br>生命周期管理：需在绑定期间保持ArkUI_Context有效，OH_InputMethodController_Detach前不可销毁对应的UI上下文。 |
-| [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md) *textEditorProxy | 输入指针，表示指向InputMethod_TextEditorProxy实例的指针。含义/功能：与OH_InputMethodController_Attach中的textEditorProxy参数相同，作为应用接收输入法回调通知的通道载体。使用场景、前置条件、NULL指针处理、生命周期管理均与OH_InputMethodController_Attach中textEditorProxy参数一致。 |
-| [InputMethod_AttachOptions](capi-inputmethod-inputmethod-attachoptions.md) *options | 输入指针，表示指向InputMethod_AttachOptions实例的指针。含义/功能：与OH_InputMethodController_Attach中的options参数相同，用于指定绑定时的行为配置。使用场景、前置条件、NULL指针处理、生命周期管理均与OH_InputMethodController_Attach中options参数一致。 |
-| [InputMethod_InputMethodProxy](capi-inputmethod-inputmethod-inputmethodproxy.md) **inputMethodProxy | 输出双指针，表示指向InputMethod_InputMethodProxy指针的指针。含义/功能、使用场景、双指针说明、NULL指针处理、内存管理、相关参数制约均与OH_InputMethodController_Attach中的inputMethodProxy参数一致。 |
+| [ArkUI_ContextHandle](../apis-arkui/capi-arkui-nativemodule-arkui-context8h.md) context | 输入指针，表示指向ArkUI_Context实例的指针。含义/功能：指定输入法绑定到哪个UI上下文（页面/窗口），使输入法服务能精确关联到当前活跃的页面。使用场景：在多窗口或多页面应用中，需要将输入法绑定到特定UI上下文时使用。使用后效果：输入法事件将发送到与此上下文关联的页面。<br>前置条件：必须通过ArkUI模块获取有效的ArkUI_ContextHandle。<br>NULL指针处理：不可为NULL，传入NULL将返回IME_ERR_NULL_POINTER。<br>生命周期管理：需在绑定期间保持ArkUI_Context有效，OH_InputMethodController_Detach()前不可销毁对应的UI上下文。 |
+| [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md) *textEditorProxy | 输入指针，表示指向InputMethod_TextEditorProxy实例的指针。含义/功能：与OH_InputMethodController_Attach()中的textEditorProxy参数相同，作为应用接收输入法回调通知的通道载体。使用场景、前置条件、NULL指针处理、生命周期管理均与OH_InputMethodController_Attach()中textEditorProxy参数一致。 |
+| [InputMethod_AttachOptions](capi-inputmethod-inputmethod-attachoptions.md) *options | 输入指针，表示指向InputMethod_AttachOptions实例的指针。含义/功能：与OH_InputMethodController_Attach()中的options参数相同，用于指定绑定时的行为配置。使用场景、前置条件、NULL指针处理、生命周期管理均与OH_InputMethodController_Attach()中options参数一致。 |
+| [InputMethod_InputMethodProxy](capi-inputmethod-inputmethod-inputmethodproxy.md) **inputMethodProxy | 输出双指针，表示指向InputMethod_InputMethodProxy指针的指针。含义/功能、使用场景、双指针说明、NULL指针处理、内存管理、相关参数制约均与OH_InputMethodController_Attach()中的inputMethodProxy参数一致。 |
 
 **返回：**
 
@@ -157,25 +157,25 @@ InputMethod_ErrorCode OH_InputMethodController_Detach(InputMethod_InputMethodPro
 
 **描述：**
 
-将应用从输入法服务解除绑定，关闭交互通道。OH_InputMethodController_Detach后，inputMethodProxy不再有效，不可继续使用任何通过inputMethodProxy调用的函数（如ShowKeyboard、HideKeyboard、NotifyCursorUpdate等），否则会导致未定义行为或崩溃。
+将应用从输入法服务解除绑定，关闭交互通道。[OH_InputMethodController_Detach()](#oh_inputmethodcontroller_detach)后，inputMethodProxy不再有效，不可继续使用任何通过inputMethodProxy调用的函数（如ShowKeyboard()、HideKeyboard()、NotifyCursorUpdate()等），否则会导致未定义行为或崩溃。
 
 前置条件：
-- 必须先调用OH_InputMethodController_Attach或OH_InputMethodController_AttachWithUIContext成功绑定输入法，并获得有效的inputMethodProxy。
+- 必须先调用[OH_InputMethodController_Attach()](#oh_inputmethodcontroller_attach)或[OH_InputMethodController_AttachWithUIContext()](#oh_inputmethodcontroller_attachwithuicontext)成功绑定输入法，并获得有效的inputMethodProxy。
 
 调用顺序：
-- 必须先调用OH_InputMethodController_Attach或OH_InputMethodController_AttachWithUIContext绑定输入法。
-- 调用OH_InputMethodController_Detach完成输入法使用后，不能再使用inputMethodProxy。
-- OH_InputMethodController_Detach完成后，可安全销毁TextEditorProxy（通过OH_TextEditorProxy_Destroy）。
+- 必须先调用[OH_InputMethodController_Attach()](#oh_inputmethodcontroller_attach)或[OH_InputMethodController_AttachWithUIContext()](#oh_inputmethodcontroller_attachwithuicontext)绑定输入法。
+- 调用[OH_InputMethodController_Detach()](#oh_inputmethodcontroller_detach)完成输入法使用后，不能再使用inputMethodProxy。
+- [OH_InputMethodController_Detach()](#oh_inputmethodcontroller_detach)完成后，可安全销毁TextEditorProxy（通过[OH_TextEditorProxy_Destroy()](capi-inputmethod-text-editor-proxy-capi-h.md#oh_texteditorproxy_destroy)）。
 
 错误处理：
 - inputMethodProxy为NULL时返回IME_ERR_NULL_POINTER；当前无已绑定的输入法客户端时返回IME_ERR_DETACHED；inputMethodProxy与当前代理不匹配时返回IME_ERR_PARAMCHECK。客户端内部错误返回IME_ERR_IMCLIENT。
-- 重复调用OH_InputMethodController_Detach使用同一个inputMethodProxy可能导致未定义行为，应避免。
-- OH_InputMethodController_Detach失败后不应继续使用inputMethodProxy。
+- 重复调用[OH_InputMethodController_Detach()](#oh_inputmethodcontroller_detach)使用同一个inputMethodProxy可能导致未定义行为，应避免。
+- [OH_InputMethodController_Detach()](#oh_inputmethodcontroller_detach)失败后不应继续使用inputMethodProxy。
 
 生命周期管理：
-- OH_InputMethodController_Detach后，inputMethodProxy指向的内存由框架释放，调用者不可再使用此指针。
-- OH_InputMethodController_Detach后，应用可安全销毁TextEditorProxy，因为输入法不再会通过回调访问TextEditorProxy。
-- 建议OH_InputMethodController_Detach成功后立即调用OH_TextEditorProxy_Destroy和OH_AttachOptions_Destroy释放所有创建的对象。
+- [OH_InputMethodController_Detach()](#oh_inputmethodcontroller_detach)后，inputMethodProxy指向的内存由框架释放，调用者不可再使用此指针。
+- [OH_InputMethodController_Detach()](#oh_inputmethodcontroller_detach)后，应用可安全销毁TextEditorProxy，因为输入法不再会通过回调访问TextEditorProxy。
+- 建议[OH_InputMethodController_Detach()](#oh_inputmethodcontroller_detach)成功后立即调用[OH_TextEditorProxy_Destroy()](capi-inputmethod-text-editor-proxy-capi-h.md#oh_texteditorproxy_destroy)和[OH_AttachOptions_Destroy()](capi-inputmethod-attach-options-capi-h.md#oh_attachoptions_destroy)释放所有创建的对象。
 
 线程安全：非线程安全，建议在主线程调用。
 
@@ -185,7 +185,7 @@ InputMethod_ErrorCode OH_InputMethodController_Detach(InputMethod_InputMethodPro
 
 | 参数项 | 描述 |
 | -- | -- |
-| [InputMethod_InputMethodProxy](capi-inputmethod-inputmethod-inputmethodproxy.md) *inputMethodProxy | 输入指针，表示指向InputMethod_InputMethodProxy实例的指针。含义/功能：指定要解除绑定的输入法代理实例，OH_InputMethodController_Detach将关闭此代理对应的交互通道并释放相关资源。使用场景：在应用不再需要输入法交互时调用，如应用退出、输入框失去焦点等。使用后效果：OH_InputMethodController_Detach成功后，inputMethodProxy立即失效，不可继续使用；输入法不再向应用发送回调通知。<br>前置条件：此指针必须由OH_InputMethodController_Attach或OH_InputMethodController_AttachWithUIContext成功返回。<br>NULL指针处理：不可为NULL，传入NULL将返回IME_ERR_NULL_POINTER。<br>生命周期管理：此指针由OH_InputMethodController_Attach/AttachWithUIContext函数分配，OH_InputMethodController_Detach成功后由框架释放，调用者不可自行释放，也不可在OH_InputMethodController_Detach后继续使用。<br>使用注意：Detach后此指针立即失效，将此指针传入任何InputMethodProxy相关函数会导致未定义行为。同一inputMethodProxy不可重复调用OH_InputMethodController_Detach。 |
+| [InputMethod_InputMethodProxy](capi-inputmethod-inputmethod-inputmethodproxy.md) *inputMethodProxy | 输入指针，表示指向InputMethod_InputMethodProxy实例的指针。含义/功能：指定要解除绑定的输入法代理实例，OH_InputMethodController_Detach()将关闭此代理对应的交互通道并释放相关资源。使用场景：在应用不再需要输入法交互时调用，如应用退出、输入框失去焦点等。使用后效果：OH_InputMethodController_Detach()成功后，inputMethodProxy立即失效，不可继续使用；输入法不再向应用发送回调通知。<br>前置条件：此指针必须由OH_InputMethodController_Attach()或OH_InputMethodController_AttachWithUIContext()成功返回。<br>NULL指针处理：不可为NULL，传入NULL将返回IME_ERR_NULL_POINTER。<br>生命周期管理：此指针由OH_InputMethodController_Attach()/AttachWithUIContext函数分配，OH_InputMethodController_Detach()成功后由框架释放，调用者不可自行释放，也不可在OH_InputMethodController_Detach()后继续使用。<br>使用注意：Detach后此指针立即失效，将此指针传入任何InputMethodProxy相关函数会导致未定义行为。同一inputMethodProxy不可重复调用OH_InputMethodController_Detach()。 |
 
 **返回：**
 
@@ -276,23 +276,23 @@ InputMethod_ErrorCode OH_InputMethodController_InjectTextWithWindowId(int32_t wi
 
 **描述：**
 
-向指定窗口关联的编辑对象插入文本。与[OH_InputMethodController_InjectText](#oh_inputmethodcontroller_injecttext)的区别在于，此函数通过windowId指定目标窗口，无需目标编辑框处于获焦状态，适用于目标编辑框未持有焦点的跨窗口注入场景。调用成功仅表示请求已成功发送给目标，不代表已完成编辑。
+向指定窗口关联的编辑对象插入文本。与[OH_InputMethodController_InjectText()](#oh_inputmethodcontroller_injecttext)的区别在于，此函数通过windowId指定目标窗口，无需目标编辑框处于获焦状态，适用于目标编辑框未持有焦点的跨窗口注入场景。调用成功仅表示请求已成功发送给目标，不代表已完成编辑。
 
 使用场景：应用需要向指定窗口（非当前获焦窗口）的文本编辑框插入文本时调用此函数，如跨窗口文本填充、辅助输入等场景。
 
 前置条件：
-1. 必须先调用OH_InputMethodController_Attach或OH_InputMethodController_AttachWithUIContext成功绑定输入法，且目标窗口中的编辑框已与输入法应用绑定并处于编辑状态。
-2. windowId对应的窗口必须存在且支持此操作，否则分别返回OH_INPUTMETHOD_ERR_WINDOW_NOT_EXIST、OH_INPUTMETHOD_ERR_WINDOW_NOT_SUPPORT_OPERATION。
+1. 必须先调用[OH_InputMethodController_Attach()](#oh_inputmethodcontroller_attach)或[OH_InputMethodController_AttachWithUIContext()](#oh_inputmethodcontroller_attachwithuicontext)成功绑定输入法，且目标窗口中的编辑框已与输入法应用绑定并处于编辑状态。
+2. windowId对应的窗口必须存在且支持此操作，否则分别返回[OH_INPUTMETHOD_ERR_WINDOW_NOT_EXIST](capi-inputmethod-types-capi-h.md#inputmethod_errorcode)、[OH_INPUTMETHOD_ERR_WINDOW_NOT_SUPPORT_OPERATION](capi-inputmethod-types-capi-h.md#inputmethod_errorcode)。
 
 约束限制：仅支持PC上的Stage模型应用。在其他设备上调用返回OH_INPUTMETHOD_ERR_DEVICE_NOT_SUPPORTED。
 
 调用方式：本接口为同步接口，会阻塞调用线程，在主线程调用时需谨慎。
 
 调用顺序：
-1. OH_TextEditorProxy_Create → 创建TextEditorProxy并注册回调
-2. OH_AttachOptions_Create → 创建AttachOptions
-3. OH_InputMethodController_Attach或OH_InputMethodController_AttachWithUIContext → 绑定输入法
-4. OH_InputMethodController_InjectTextWithWindowId → 向指定窗口关联的编辑对象插入文本
+1. [OH_TextEditorProxy_Create()](capi-inputmethod-text-editor-proxy-capi-h.md#oh_texteditorproxy_create) → 创建TextEditorProxy并注册回调
+2. [OH_AttachOptions_Create()](capi-inputmethod-attach-options-capi-h.md#oh_attachoptions_create) → 创建AttachOptions
+3. [OH_InputMethodController_Attach()](#oh_inputmethodcontroller_attach)或[OH_InputMethodController_AttachWithUIContext()](#oh_inputmethodcontroller_attachwithuicontext) → 绑定输入法
+4. [OH_InputMethodController_InjectTextWithWindowId()](#oh_inputmethodcontroller_injecttextwithwindowid) → 向指定窗口关联的编辑对象插入文本
 
 错误处理：
 - text为空指针或textLen超过512时返回IME_ERR_PARAMCHECK；所需的两个权限均未授予时返回OH_INPUTMETHOD_ERR_PERMISSION_DENIED；设备不支持时返回OH_INPUTMETHOD_ERR_DEVICE_NOT_SUPPORTED。

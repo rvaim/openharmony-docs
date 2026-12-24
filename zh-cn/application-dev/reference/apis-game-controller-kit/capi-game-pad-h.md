@@ -93,7 +93,7 @@ GameController_ErrorCode OH_GamePad_LeftShoulder_RegisterButtonInputMonitor(Game
 
 | 参数项 | 描述 |
 | -- | -- |
-| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
+| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback()](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
 
 **返回：**
 
@@ -139,7 +139,7 @@ GameController_ErrorCode OH_GamePad_RightShoulder_RegisterButtonInputMonitor(Gam
 
 | 参数项 | 描述 |
 | -- | -- |
-| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
+| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback()](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
 
 **返回：**
 
@@ -185,7 +185,7 @@ GameController_ErrorCode OH_GamePad_LeftTrigger_RegisterButtonInputMonitor(GameP
 
 | 参数项 | 描述 |
 | -- | -- |
-| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
+| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback()](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
 
 **返回：**
 
@@ -231,7 +231,7 @@ GameController_ErrorCode OH_GamePad_LeftTrigger_RegisterAxisInputMonitor(GamePad
 
 | 参数项 | 描述 |
 | -- | -- |
-| [GamePad_AxisInputMonitorCallback](capi-game-pad-event-h.md#gamepad_axisinputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_AxisInputMonitorCallback](capi-game-pad-event-h.md#gamepad_axisinputmonitorcallback)，不能为空。 |
+| [GamePad_AxisInputMonitorCallback](capi-game-pad-event-h.md#gamepad_axisinputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_AxisInputMonitorCallback()](capi-game-pad-event-h.md#gamepad_axisinputmonitorcallback)，不能为空。 |
 
 **返回：**
 
@@ -277,7 +277,7 @@ GameController_ErrorCode OH_GamePad_RightTrigger_RegisterButtonInputMonitor(Game
 
 | 参数项 | 描述 |
 | -- | -- |
-| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
+| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback()](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
 
 **返回：**
 
@@ -323,7 +323,7 @@ GameController_ErrorCode OH_GamePad_RightTrigger_RegisterAxisInputMonitor(GamePa
 
 | 参数项 | 描述 |
 | -- | -- |
-| [GamePad_AxisInputMonitorCallback](capi-game-pad-event-h.md#gamepad_axisinputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_AxisInputMonitorCallback](capi-game-pad-event-h.md#gamepad_axisinputmonitorcallback)，不能为空。 |
+| [GamePad_AxisInputMonitorCallback](capi-game-pad-event-h.md#gamepad_axisinputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_AxisInputMonitorCallback()](capi-game-pad-event-h.md#gamepad_axisinputmonitorcallback)，不能为空。 |
 
 **返回：**
 
@@ -369,7 +369,7 @@ GameController_ErrorCode OH_GamePad_ButtonMenu_RegisterButtonInputMonitor(GamePa
 
 | 参数项 | 描述 |
 | -- | -- |
-| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
+| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback()](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
 
 **返回：**
 
@@ -415,7 +415,7 @@ GameController_ErrorCode OH_GamePad_ButtonHome_RegisterButtonInputMonitor(GamePa
 
 | 参数项 | 描述 |
 | -- | -- |
-| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
+| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback()](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
 
 **返回：**
 
@@ -461,7 +461,7 @@ GameController_ErrorCode OH_GamePad_ButtonA_RegisterButtonInputMonitor(GamePad_B
 
 | 参数项 | 描述 |
 | -- | -- |
-| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
+| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback()](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
 
 **返回：**
 
@@ -507,7 +507,7 @@ GameController_ErrorCode OH_GamePad_ButtonB_RegisterButtonInputMonitor(GamePad_B
 
 | 参数项 | 描述 |
 | -- | -- |
-| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
+| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback()](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
 
 **返回：**
 
@@ -553,7 +553,7 @@ GameController_ErrorCode OH_GamePad_ButtonX_RegisterButtonInputMonitor(GamePad_B
 
 | 参数项 | 描述 |
 | -- | -- |
-| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
+| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback()](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
 
 **返回：**
 
@@ -599,7 +599,7 @@ GameController_ErrorCode OH_GamePad_ButtonY_RegisterButtonInputMonitor(GamePad_B
 
 | 参数项 | 描述 |
 | -- | -- |
-| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
+| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback()](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
 
 **返回：**
 
@@ -645,7 +645,7 @@ GameController_ErrorCode OH_GamePad_ButtonC_RegisterButtonInputMonitor(GamePad_B
 
 | 参数项 | 描述 |
 | -- | -- |
-| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
+| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback()](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
 
 **返回：**
 
@@ -691,7 +691,7 @@ GameController_ErrorCode OH_GamePad_ButtonNonstandard_RegisterButtonInputMonitor
 
 | 参数项 | 描述 |
 | -- | -- |
-| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
+| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback()](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
 
 **返回：**
 
@@ -737,7 +737,7 @@ GameController_ErrorCode OH_GamePad_Dpad_LeftButton_RegisterButtonInputMonitor(G
 
 | 参数项 | 描述 |
 | -- | -- |
-| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
+| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback()](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
 
 **返回：**
 
@@ -783,7 +783,7 @@ GameController_ErrorCode OH_GamePad_Dpad_RightButton_RegisterButtonInputMonitor(
 
 | 参数项 | 描述 |
 | -- | -- |
-| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
+| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback()](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
 
 **返回：**
 
@@ -829,7 +829,7 @@ GameController_ErrorCode OH_GamePad_Dpad_UpButton_RegisterButtonInputMonitor(Gam
 
 | 参数项 | 描述 |
 | -- | -- |
-| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
+| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback()](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
 
 **返回：**
 
@@ -875,7 +875,7 @@ GameController_ErrorCode OH_GamePad_Dpad_DownButton_RegisterButtonInputMonitor(G
 
 | 参数项 | 描述 |
 | -- | -- |
-| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
+| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback()](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
 
 **返回：**
 
@@ -921,7 +921,7 @@ GameController_ErrorCode OH_GamePad_Dpad_RegisterAxisInputMonitor(GamePad_AxisIn
 
 | 参数项 | 描述 |
 | -- | -- |
-| [GamePad_AxisInputMonitorCallback](capi-game-pad-event-h.md#gamepad_axisinputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_AxisInputMonitorCallback](capi-game-pad-event-h.md#gamepad_axisinputmonitorcallback)，不能为空。 |
+| [GamePad_AxisInputMonitorCallback](capi-game-pad-event-h.md#gamepad_axisinputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_AxisInputMonitorCallback()](capi-game-pad-event-h.md#gamepad_axisinputmonitorcallback)，不能为空。 |
 
 **返回：**
 
@@ -967,7 +967,7 @@ GameController_ErrorCode OH_GamePad_LeftThumbstick_RegisterButtonInputMonitor(Ga
 
 | 参数项 | 描述 |
 | -- | -- |
-| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
+| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback()](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
 
 **返回：**
 
@@ -1013,7 +1013,7 @@ GameController_ErrorCode OH_GamePad_LeftThumbstick_RegisterAxisInputMonitor(Game
 
 | 参数项 | 描述 |
 | -- | -- |
-| [GamePad_AxisInputMonitorCallback](capi-game-pad-event-h.md#gamepad_axisinputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_AxisInputMonitorCallback](capi-game-pad-event-h.md#gamepad_axisinputmonitorcallback)，不能为空。 |
+| [GamePad_AxisInputMonitorCallback](capi-game-pad-event-h.md#gamepad_axisinputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_AxisInputMonitorCallback()](capi-game-pad-event-h.md#gamepad_axisinputmonitorcallback)，不能为空。 |
 
 **返回：**
 
@@ -1059,7 +1059,7 @@ GameController_ErrorCode OH_GamePad_RightThumbstick_RegisterButtonInputMonitor(G
 
 | 参数项 | 描述 |
 | -- | -- |
-| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
+| [GamePad_ButtonInputMonitorCallback](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_ButtonInputMonitorCallback()](capi-game-pad-event-h.md#gamepad_buttoninputmonitorcallback)，不能为空。 |
 
 **返回：**
 
@@ -1105,7 +1105,7 @@ GameController_ErrorCode OH_GamePad_RightThumbstick_RegisterAxisInputMonitor(Gam
 
 | 参数项 | 描述 |
 | -- | -- |
-| [GamePad_AxisInputMonitorCallback](capi-game-pad-event-h.md#gamepad_axisinputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_AxisInputMonitorCallback](capi-game-pad-event-h.md#gamepad_axisinputmonitorcallback)，不能为空。 |
+| [GamePad_AxisInputMonitorCallback](capi-game-pad-event-h.md#gamepad_axisinputmonitorcallback) inputMonitorCallback | 回调函数[GamePad_AxisInputMonitorCallback()](capi-game-pad-event-h.md#gamepad_axisinputmonitorcallback)，不能为空。 |
 
 **返回：**
 

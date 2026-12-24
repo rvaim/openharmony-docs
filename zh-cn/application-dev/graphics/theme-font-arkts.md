@@ -1,3 +1,11 @@
+---
+kits: ["ArkGraphics 2D / 方舟2D图形服务"]
+description: "介绍如何通过全局字体集使能系统主题应用中的主题字体，并订阅字体变更事件，实现主题字体切换后的页面实时刷新。"
+keywords: [主题字体, 主题字体切换, 全局字体集, 字体变更事件, 页面刷新]
+doctype: guide
+status: active
+---
+
 # 使用主题字体（ArkTS）
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->

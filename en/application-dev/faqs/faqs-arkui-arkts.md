@@ -404,7 +404,7 @@ A singleton works only in the same page. It becomes **undefined** when the page 
 
 **Solution**
 
-A JS file is generated for each page, and a defined singleton is generated in each JS file. Therefore, the singleton in applicable only to the owning page.
+A JS file is generated for each page, and a defined singleton is generated in each JS file. Therefore, the singleton is applicable only to the owning page.
 
 To share an instance across pages, it must be created at the UIAbility or application level.
 
@@ -431,7 +431,7 @@ new Date(yearValue, IndexOfMonth, dayValue, hours, minutes, seconds)
 
 Pass the date parameters as arguments.
 
-- **yearValue**: the year in the ISO 8061 YYYY format, for example, **2021**. If we specify a value in YY format, it may be incorrectly accepted. For example, the value **21** would be regarded as the year 1921 rather than 2021.
+- **yearValue**: the year in the ISO 8601 YYYY format, for example, **2021**. If we specify a value in YY format, it may be incorrectly accepted. For example, the value **21** would be regarded as the year 1921 rather than 2021.
 
 - **IndexOfMonth**: index of the month, which starts from 0. It is obtained by subtracting 1 from the month value. For example, for March, the month value is 3, but the value of **monthIndex** will be 2 (that is, 3 – 1 = 2). The value should typically be within the 0–11 range.
 
@@ -735,7 +735,7 @@ Method 2: Use the arrow function.
 
 **Solution**
 
-Use @Build and @BuilderParam in ArkTS.
+Use @Builder and @BuilderParam in ArkTS.
 
 **Reference**
 
@@ -757,7 +757,7 @@ Text in the **Text** component is centered by default. You do not need to set th
 
 **Solution**
 
-Use the global function **encodeURI** for encoding and **decodeURI** for decoding. For example, the space character ""is encoded as %20.
+Use the global function **encodeURI** for encoding and **decodeURI** for decoding. For example, the space character " " is encoded as %20.
 
 ```ts
 let a = encodeURI(" ")
