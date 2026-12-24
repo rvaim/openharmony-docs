@@ -425,6 +425,68 @@ audio.createAudioCapturer(audioCapturerOptions, (err, data) => {
 | currentVolume | number | 否 | 否 | 当前音量等级。取值范围在`getMinSystemVolume()`和`getMaxSystemVolume()`获取的值之间。 |
 | volumeThreshold | number | 否 | 否 | 当前音量类型的音量阈值。取值范围在`getMinSystemVolume()`和`getMaxSystemVolume()`获取的值之间。 |
 
+## SystemVolumeFilter
+
+描述系统音量过滤器。
+
+**起始版本：** 26.0.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Volume
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ---- | ---- | ---- | ---- | ---- |
+| uid | number | 否 | 否 | 应用UID。 |
+
+## StreamUsageArray<sup>20+</sup>
+
+type StreamUsageArray = Array&lt;StreamUsage&gt;
+
+StreamUsage数组。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Core
+
+| 类型      | 说明                                                            |
+|---------|---------------------------------------------------------------|
+|  Array&lt;[StreamUsage](arkts-apis-audio-e.md#streamusage)&gt; | 数组类型，[StreamUsage](arkts-apis-audio-e.md#streamusage)数组。 |
+
+## ActiveStreamVolumeInfo<sup>24+</sup>
+
+活跃音频流的音量信息。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Volume
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ---- | ---- | ---- | ---- | ---- |
+| volumeType | [AudioVolumeType](#audiovolumetype) | 否 | 否 | 音量类型。 |
+| appVolume | number | 否 | 否 | 应用音量，该值应为整数。 |
+| clientUid | number | 否 | 否 | 应用UID，该值应为整数。 |
+
+## ActiveStreamsVolumeInfoArray<sup>24+</sup>
+
+type ActiveStreamsVolumeInfoArray = Array&lt;Readonly&lt;ActiveStreamVolumeInfo&gt;&gt;
+
+ActiveStreamVolumeInfo数组。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Volume
+
+| 类型      | 说明                                                            |
+|---------|---------------------------------------------------------------|
+|  Array&lt;Readonly&lt;[ActiveStreamVolumeInfo](#activestreamvolumeinfo24)&gt;&gt; | 数组类型，[ActiveStreamVolumeInfo](#activestreamvolumeinfo24)数组。 |
+
 ## ConnectType<sup>9+</sup>
 
 枚举，设备连接类型。
@@ -1554,6 +1616,367 @@ audioVolumeManager.setVoipCapturerMuteForUid(uid, streamId, true).then(() => {
 });
 ```
 
+### setSystemVolumeByUid<sup>20+</sup>
+
+setSystemVolumeByUid(volumeType: AudioVolumeType, volume: number, callingUid: number): Promise&lt;void&gt;
+
+根据应用UID和音量类型，设置该应用输出设备的系统音量。使用Promise异步回调。
+
+**系统接口：** 此接口为系统接口。
+
+**需要权限：** ohos.permission.ACCESS_NOTIFICATION_POLICY
+
+**系统能力：** SystemCapability.Multimedia.Audio.Volume
+
+**参数：**
+
+| 参数名     | 类型                                      | 必填 | 说明                             |
+| ---------- | ---------------------------------------- | ---- |--------------------------------|
+| volumeType | [AudioVolumeType](arkts-apis-audio-e.md#audiovolumetype) | 是   | 音频音量类型。 |
+| volume | number | 是 | 要设置的音量。可通过调用[getMinVolume()](arkts-apis-audio-AudioVolumeGroupManager.md#getminvolumedeprecated)和[getMaxVolume()](arkts-apis-audio-AudioVolumeGroupManager.md#getmaxvolumedeprecated)获取取值范围。 |
+| callingUid | number | 是 | 应用UID。 |
+
+**返回值：**
+
+| 类型                | 说明                            |
+| ------------------- | ------------------------------- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 201 | Permission denied. |
+| 202 | Not system App. |
+| 6800101 | Parameter verification failed. |
+| 6800301 | Crash or blocking occurs in system process. |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let callingUid = 20010041; // 应用UID。
+let systemVolume = 10; // 要设置的系统音量等级。
+
+audioVolumeManager.setSystemVolumeByUid(audio.AudioVolumeType.MEDIA, systemVolume, callingUid).then(() => {
+  console.info('Succeeded in calling setSystemVolumeByUid.');
+}).catch((err: BusinessError) => {
+  console.error(`Failed to call setSystemVolumeByUid. Code: ${err.code}, message: ${err.message}`);
+});
+```
+
+### getSystemVolumeByUid<sup>20+</sup>
+
+getSystemVolumeByUid(volumeType: AudioVolumeType, callingUid: number): number
+
+根据应用UID和音量类型，获取该应用输出设备的系统音量。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Volume
+
+**参数：**
+
+| 参数名     | 类型                                      | 必填 | 说明                             |
+| ---------- | ---------------------------------------- | ---- |--------------------------------|
+| volumeType | [AudioVolumeType](arkts-apis-audio-e.md#audiovolumetype) | 是   | 音频音量类型。 |
+| callingUid | number | 是 | 应用UID。 |
+
+**返回值：**
+
+| 类型                | 说明                            |
+| ------------------- | ------------------------------- |
+| number | 当前系统音量级别。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 202 | Not system App. |
+| 6800101 | Parameter verification failed. |
+| 6800301 | Crash or blocking occurs in system process. |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let callingUid = 20010041; // 应用UID。
+
+try {
+  let systemVolume = audioVolumeManager.getSystemVolumeByUid(audio.AudioVolumeType.MEDIA, callingUid);
+  console.info(`Succeeded in calling getSystemVolumeByUid. SystemVolume: ${systemVolume}`);
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`Failed to call getSystemVolumeByUid. Code: ${error.code}, message: ${error.message}`);
+}
+```
+
+### getSupportedAudioVolumeTypes<sup>20+</sup>
+
+getSupportedAudioVolumeTypes(): Array&lt;Readonly&lt;AudioVolumeType&gt;&gt;
+
+获取系统支持的音量类型。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Volume
+
+**返回值：**
+
+| 类型                | 说明                            |
+| ------------------- | ------------------------------- |
+| Array&lt;Readonly&lt;[AudioVolumeType](arkts-apis-audio-e.md#audiovolumetype)&gt;&gt; | 音量类型数组。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 202 | Not system App. |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  let audioVolumeTypeArray = audioVolumeManager.getSupportedAudioVolumeTypes();
+  console.info(`Succeeded in calling getSupportedAudioVolumeTypes. AudioVolumeTypeArray: ${JSON.stringify(audioVolumeTypeArray)}`);
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`Failed to call getSupportedAudioVolumeTypes. Code: ${error.code}, message: ${error.message}`);
+}
+```
+
+### getStreamUsagesByVolumeType<sup>20+</sup>
+
+getStreamUsagesByVolumeType(volumeType: AudioVolumeType): StreamUsageArray
+
+获取指定音量类型对应的音频流类型。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Volume
+
+**参数：**
+
+| 参数名     | 类型                                      | 必填 | 说明                             |
+| ---------- | ---------------------------------------- | ---- |--------------------------------|
+| volumeType | [AudioVolumeType](arkts-apis-audio-e.md#audiovolumetype) | 是 | 音频音量类型。 |
+
+**返回值：**
+
+| 类型                | 说明                            |
+| ------------------- | ------------------------------- |
+| [StreamUsageArray](#streamusagearray20) | 音频流类型数组。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 202 | Not system App. |
+| 6800101 | Parameter verification failed. |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  let streamUsageArray = audioVolumeManager.getStreamUsagesByVolumeType(audio.AudioVolumeType.MEDIA);
+  console.info(`Succeeded in calling getStreamUsagesByVolumeType. StreamUsageArray: ${JSON.stringify(streamUsageArray)}`);
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`Failed to call getStreamUsagesByVolumeType. Code: ${error.code}, message: ${error.message}`);
+}
+```
+
+### getAudioVolumeTypeByStreamUsage<sup>20+</sup>
+
+getAudioVolumeTypeByStreamUsage(streamUsage: StreamUsage): AudioVolumeType
+
+获取指定音频流类型对应的音量类型。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Volume
+
+**参数：**
+
+| 参数名     | 类型                                      | 必填 | 说明                             |
+| ---------- | ---------------------------------------- | ---- |--------------------------------|
+| streamUsage | [StreamUsage](arkts-apis-audio-e.md#streamusage) | 是 | 音频流类型。 |
+
+**返回值：**
+
+| 类型                | 说明                            |
+| ------------------- | ------------------------------- |
+| [AudioVolumeType](arkts-apis-audio-e.md#audiovolumetype) | 音频音量类型。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 202 | Not system App. |
+| 6800101 | Parameter verification failed. |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  let audioVolumeType = audioVolumeManager.getAudioVolumeTypeByStreamUsage(audio.StreamUsage.STREAM_USAGE_MUSIC);
+  console.info(`Succeeded in calling getAudioVolumeTypeByStreamUsage. AudioVolumeType: ${audioVolumeType}`);
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`Failed to call getAudioVolumeTypeByStreamUsage. Code: ${error.code}, message: ${error.message}`);
+}
+```
+
+### getActiveStreamsVolumeInfo<sup>24+</sup>
+
+getActiveStreamsVolumeInfo(): ActiveStreamsVolumeInfoArray
+
+获取活跃音频流的音量信息。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Volume
+
+**返回值：**
+
+| 类型                | 说明                            |
+| ------------------- | ------------------------------- |
+| [ActiveStreamsVolumeInfoArray](#activestreamsvolumeinfoarray24) | 音量信息数组。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 202 | Not system App. |
+| 6800301 | System error, crash or blocking occurs in system process. |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  let activeStreamsVolumeInfoArray = audioVolumeManager.getActiveStreamsVolumeInfo();
+  console.info(`Succeeded in calling getActiveStreamsVolumeInfo. ActiveStreamsVolumeInfoArray: ${JSON.stringify(activeStreamsVolumeInfoArray)}`);
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`Failed to call getActiveStreamsVolumeInfo. Code: ${error.code}, message: ${error.message}`);
+}
+```
+
+### onSystemVolumeChangeByFilter
+
+onSystemVolumeChangeByFilter(filter: SystemVolumeFilter, callback: Callback&lt;VolumeEvent&gt;): void
+
+监听系统音量变化事件（当目标过滤器的系统音量发生变化时触发）。使用callback异步回调。
+
+**起始版本：** 26.0.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Volume
+
+**参数：**
+
+| 参数名   | 类型                                   | 必填 | 说明                                |
+| -------- | -------------------------------------- | ---- |-----------------------------------|
+| filter | [SystemVolumeFilter](#systemvolumefilter) | 是 | 用于系统音量变化的过滤器。 |
+| callback | Callback&lt;[VolumeEvent](arkts-apis-audio-i.md#volumeevent9)&gt; | 是   | 回调函数，返回变化后的音量信息。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 202 | Not a system app. |
+| 6800101 | Parameter verification failed. |
+
+**示例：**
+
+```ts
+let filter: audio.SystemVolumeFilter = {
+  uid: 20010041 // 应用UID。
+};
+
+audioVolumeManager.onSystemVolumeChangeByFilter(filter, (volumeEvent: audio.VolumeEvent) => {
+  console.info(`Succeeded in calling onSystemVolumeChangeByFilter. VolumeEvent: ${JSON.stringify(volumeEvent)}`);
+});
+```
+
+### offSystemVolumeChangeByFilter
+
+offSystemVolumeChangeByFilter(callback?: Callback&lt;VolumeEvent&gt;): void
+
+取消监听系统音量变化事件。使用callback异步回调。
+
+**起始版本：** 26.0.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Volume
+
+**参数：**
+
+| 参数名   | 类型                                   | 必填 | 说明                                                         |
+| -------- | -------------------------------------- | ---- | ------------------------------------------------------------ |
+| callback | Callback&lt;[VolumeEvent](arkts-apis-audio-i.md#volumeevent9)&gt; | 否   | 回调函数。传入回调函数时，仅取消该回调对应的监听事件，需与[onSystemVolumeChangeByFilter](#onsystemvolumechangebyfilter)绑定同一回调函数；不传参数时，取消此事件类型下所有已订阅的监听事件。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 202 | Not system app. |
+| 6800101 | Parameter verification failed. |
+
+**示例：**
+
+```ts
+// 取消该事件的所有监听。
+audioVolumeManager.offSystemVolumeChangeByFilter();
+
+// 同一监听事件中，on方法和off方法传入callback参数一致，off方法取消对应on方法订阅的监听。
+let systemVolumeChangeByFilterCallback = (volumeEvent: audio.VolumeEvent) => {
+  console.info(`VolumeEvent: ${JSON.stringify(volumeEvent)}`);
+};
+
+let filter: audio.SystemVolumeFilter = {
+  uid: 20010041 // 应用UID。
+};
+
+audioVolumeManager.onSystemVolumeChangeByFilter(filter, systemVolumeChangeByFilterCallback);
+
+audioVolumeManager.offSystemVolumeChangeByFilter(systemVolumeChangeByFilterCallback);
+```
+
 ### on('appVolumeChangeForUid')<sup>19+</sup>
 
 on(type: 'appVolumeChangeForUid', uid: number, callback: Callback\<VolumeEvent>): void
@@ -2654,10 +3077,45 @@ audioVolumeGroupManager.adjustSystemVolumeByStep(audio.AudioVolumeType.MEDIA, au
   console.error('Fail to adjust the system volume by step.');
 });
 ```
+
+## NoiseReductionCapability
+
+支持降噪能力的外接设备信息。
+
+**起始版本：** 26.0.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Core
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| --- | --- | --- | --- | --- |
+| device | [AudioDeviceDescriptor](arkts-apis-audio-i.md#audiodevicedescriptor) | 否 | 否 | 外接音频设备信息。 |
+| supportedModes | Array&lt;[NoiseReductionMode](arkts-apis-audio-e.md#noisereductionmode)&gt; | 否 | 否 | 外接设备支持的降噪模式列表。 |
+
+## NoiseReductionConfigAction
+
+降噪配置操作。
+
+**起始版本：** 26.0.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Core
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| --- | --- | --- | --- | --- |
+| device | [AudioDeviceDescriptor](arkts-apis-audio-i.md#audiodevicedescriptor) | 否 | 否 | 配置降噪的设备描述。 |
+| noiseReductionMode | [NoiseReductionMode](arkts-apis-audio-e.md#noisereductionmode) | 否 | 否 | 用于配置降噪的降噪模式。 |
+| appName | string | 否 | 否 | 配置降噪的应用名称。 |
+
 ## AudioEffectManager<sup>18+</sup>
 
 音频效果管理。在使用AudioEffectManager的接口前，需要使用[getEffectManager](#geteffectmanager18)获取AudioEffectManager实例。
-
 
 ### getSupportedAudioEffectProperty<sup>18+</sup>
 
@@ -2788,6 +3246,155 @@ try {
 }
 ```
 
+### updateDeviceNoiseReductionCapability
+
+updateDeviceNoiseReductionCapability(capability: NoiseReductionCapability): void
+
+当外接设备连接时，将外接设备的降噪能力更新到系统。
+
+**起始版本：** 26.0.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**需要权限：** ohos.permission.MANAGE_SYSTEM_AUDIO_EFFECTS
+
+**系统能力：** SystemCapability.Multimedia.Audio.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| capability | [NoiseReductionCapability](#noisereductioncapability) | 是 | 支持降噪能力的外接设备信息。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 201 | Permission denied. |
+| 202 | Caller is not a system application. |
+| 6800101 | Parameter verification failed. |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let audioRoutingManager = audio.getAudioManager().getRoutingManager();
+let inputDevices = audioRoutingManager.getDevicesSync(audio.DeviceFlag.INPUT_DEVICES_FLAG);
+if (inputDevices.length > 0) {
+  let capability: audio.NoiseReductionCapability = {
+    device: inputDevices[0],
+    supportedModes: [audio.NoiseReductionMode.FIDELITY, audio.NoiseReductionMode.STANDARD]
+  };
+  try {
+    audioEffectManager.updateDeviceNoiseReductionCapability(capability);
+    console.info('Succeeded in calling updateDeviceNoiseReductionCapability.');
+  } catch (err) {
+    let error = err as BusinessError;
+    console.error(`Failed to call updateDeviceNoiseReductionCapability. Code: ${error.code}, message: ${error.message}`);
+  }
+}
+```
+
+### onNoiseReductionSettingChange
+
+onNoiseReductionSettingChange(device: AudioDeviceDescriptor, callback: Callback&lt;NoiseReductionConfigAction&gt;): void
+
+监听降噪模式设置事件回调。使用callback异步回调。
+
+**起始版本：** 26.0.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| device | [AudioDeviceDescriptor](arkts-apis-audio-i.md#audiodevicedescriptor) | 是 | 外接连接设备的描述，用于设置该设备的降噪模式。 |
+| callback | Callback&lt;[NoiseReductionConfigAction](#noisereductionconfigaction)&gt; | 是 | 回调函数，返回设备需要设置的降噪模式。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 202 | Caller is not a system application. |
+| 6800101 | Parameter verification failed. |
+
+**示例：**
+
+```ts
+let audioRoutingManager = audio.getAudioManager().getRoutingManager();
+let inputDevices = audioRoutingManager.getDevicesSync(audio.DeviceFlag.INPUT_DEVICES_FLAG);
+let noiseReductionSettingChangeCallback = (action: audio.NoiseReductionConfigAction) => {
+  console.info(`Succeeded in calling onNoiseReductionSettingChange. NoiseReductionConfigAction: ${JSON.stringify(action)}`);
+};
+
+if (inputDevices.length > 0) {
+  audioEffectManager.onNoiseReductionSettingChange(inputDevices[0], noiseReductionSettingChangeCallback);
+}
+```
+
+### offNoiseReductionSettingChange
+
+offNoiseReductionSettingChange(device: AudioDeviceDescriptor, callback?: Callback&lt;NoiseReductionConfigAction&gt;): void
+
+取消监听降噪模式设置事件回调。使用callback异步回调。
+
+**起始版本：** 26.0.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| device | [AudioDeviceDescriptor](arkts-apis-audio-i.md#audiodevicedescriptor) | 是 | 外接连接设备的描述。 |
+| callback | Callback&lt;[NoiseReductionConfigAction](#noisereductionconfigaction)&gt; | 否 | 回调函数。传入回调函数时，仅取消该回调对应的监听事件，需与[onNoiseReductionSettingChange](#onnoisereductionsettingchange)绑定同一回调函数；不传参数时，取消此事件类型下所有已订阅的监听事件。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 202 | Caller is not a system application. |
+| 6800101 | Parameter verification failed. |
+
+**示例：**
+
+```ts
+let audioRoutingManager = audio.getAudioManager().getRoutingManager();
+let inputDevices = audioRoutingManager.getDevicesSync(audio.DeviceFlag.INPUT_DEVICES_FLAG);
+
+if (inputDevices.length > 0) {
+  // 取消该事件的所有监听。
+  audioEffectManager.offNoiseReductionSettingChange(inputDevices[0]);
+
+  // 同一监听事件中，on方法和off方法传入callback参数一致，off方法取消对应on方法订阅的监听。
+  let noiseReductionSettingChangeCallback = (action: audio.NoiseReductionConfigAction) => {
+    console.info(`Succeeded in calling onNoiseReductionSettingChange. NoiseReductionConfigAction: ${JSON.stringify(action)}`);
+  };
+
+  audioEffectManager.onNoiseReductionSettingChange(inputDevices[0], noiseReductionSettingChangeCallback);
+  
+  audioEffectManager.offNoiseReductionSettingChange(inputDevices[0], noiseReductionSettingChangeCallback);
+}
+```
+
 ### isAudioSeparationEffectSupported
 
 isAudioSeparationEffectSupported(): boolean
@@ -2825,7 +3432,7 @@ isAudioSeparationEffectSupported(): boolean
 ```ts
 import { audio } from '@kit.AudioKit';
 
-let isSupported: boolean = audioEffectManager.isAudioSeparationEffectSupported();
+let isSupported = audioEffectManager.isAudioSeparationEffectSupported();
 console.info(`Audio separation effect is supported: ${isSupported}`);
 ```
 
@@ -4580,7 +5187,7 @@ excludeOutputDevices(usage: DeviceUsage, devices: AudioDeviceDescriptors): Promi
 
 > **说明：**
 >
-> 该功能仅能排除外部输出设备，不支持本地输出设备。
+> 该功能仅能排除外接输出设备，不支持本地输出设备。
 
 **需要权限：** 
 - API版本23+：N/A
@@ -4915,7 +5522,7 @@ audioRoutingManager.getActiveOutputDeviceDescriptors().then((audioDeviceDescript
 
 ### getHighestPipeStreamInfo
 
-getHighestPipeStreamInfo(deviceDescriptor: AudioDeviceDescriptor, uid?: int): Promise&lt;AudioStreamInfo | null&gt;
+getHighestPipeStreamInfo(deviceDescriptor: AudioDeviceDescriptor, uid?: number): Promise&lt;AudioStreamInfo | null&gt;
 
 获取路由到指定设备的播放流实际所选通路中最高规格的流信息。使用Promise异步返回结果。
 
@@ -4937,7 +5544,7 @@ getHighestPipeStreamInfo(deviceDescriptor: AudioDeviceDescriptor, uid?: int): Pr
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | ----------------------------------- | ---- | ----------------------------------- |
 | deviceDescriptor | [AudioDeviceDescriptor](arkts-apis-audio-i.md#audiodevicedescriptor) | 是 | 音频设备描述符。指定的设备必须已存在且有效，否则返回6800101错误码。 |
-| uid | int | 否 | 表示要指定查询的应用ID。该参数为可选参数。取值限定为整数。默认值：不指定时查询所有应用的流信息。 |
+| uid | number | 否 | 表示要指定查询的应用UID。该参数为可选参数。取值限定为整数。默认值：不指定时查询所有应用的流信息。 |
 
 **返回值：**
 
@@ -4982,6 +5589,23 @@ try {
 }
 ```
 
+## CollaborativeRecordingConfiguration
+
+描述协同录音的配置信息。
+
+**起始版本：** 26.0.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Core
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| --- | --- | --- | --- | --- |
+| enabled | boolean | 否 | 否 | 协同录音启用状态，true表示已启用；false表示未启用。 |
+| devices | [AudioDeviceDescriptors](arkts-apis-audio-t.md#audiodevicedescriptors) | 否 | 是 | 协同录音的音频设备。 |
+
 ## AudioRecordingManager
 
 录音策略管理，提供协同录音和录音控制能力。
@@ -4989,6 +5613,186 @@ try {
 通过[getRecordingManager](arkts-apis-audio-AudioManager.md#getrecordingmanager)获取AudioRecordingManager实例。
 
 **起始版本：** 26.0.0
+
+### isCollaborativeRecordingEnabled
+
+isCollaborativeRecordingEnabled(): boolean
+
+查询本设备是否启用协同录音。
+
+**起始版本：** 26.0.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Capturer
+
+**返回值：**
+
+| 类型 | 说明 |
+| --- | --- |
+| boolean | 本设备是否启用协同录音。true表示已启用，false表示未启用。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 202 | Caller is not a system application. |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  let enabled = audioRecordingManager.isCollaborativeRecordingEnabled();
+  console.info(`Succeeded in calling isCollaborativeRecordingEnabled. Enabled: ${enabled}`);
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`Failed to call isCollaborativeRecordingEnabled. Code: ${error.code}, message: ${error.message}`);
+}
+```
+
+### getSupportedCollaborativeRecordingDevices
+
+getSupportedCollaborativeRecordingDevices(): AudioDeviceDescriptors
+
+获取支持协同录音的音频设备。
+
+**起始版本：** 26.0.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Capturer
+
+**返回值：**
+
+| 类型 | 说明 |
+| --- | --- |
+| [AudioDeviceDescriptors](arkts-apis-audio-t.md#audiodevicedescriptors) | 支持协同录音的设备列表。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 202 | Caller is not a system application. |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  let supportedDevices = audioRecordingManager.getSupportedCollaborativeRecordingDevices();
+  console.info(`Succeeded in calling getSupportedCollaborativeRecordingDevices. AudioDeviceDescriptors: ${JSON.stringify(supportedDevices)}`);
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`Failed to call getSupportedCollaborativeRecordingDevices. Code: ${error.code}, message: ${error.message}`);
+}
+```
+
+### setCollaborativeRecordingEnabledForDevices
+
+setCollaborativeRecordingEnabledForDevices(enable: boolean, devices: AudioDeviceDescriptors): Promise&lt;void&gt;
+
+设置指定音频设备的协同录音启用状态。使用Promise异步回调。
+
+**起始版本：** 26.0.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**需要权限：** ohos.permission.MANAGE_SYSTEM_AUDIO_EFFECTS
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| enable | boolean | 是 | 是否启用协同录音，true表示启用；false表示禁用。 |
+| devices | [AudioDeviceDescriptors](arkts-apis-audio-t.md#audiodevicedescriptors) | 是 | 协同录音的目标音频设备，应通过[getSupportedCollaborativeRecordingDevices()](#getsupportedcollaborativerecordingdevices)获取。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| --- | --- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 201 | Permission denied. |
+| 202 | Caller is not a system application. |
+| 6800101 | Parameter verification failed, the devices are invalid. |
+| 6800301 | Audio service error occurs, like service died. |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let devices = audioRecordingManager.getSupportedCollaborativeRecordingDevices();
+audioRecordingManager.setCollaborativeRecordingEnabledForDevices(true, devices).then(() => {
+  console.info('Succeeded in calling setCollaborativeRecordingEnabledForDevices.');
+}).catch((err: BusinessError) => {
+  console.error(`Failed to call setCollaborativeRecordingEnabledForDevices. Code: ${err.code}, message: ${err.message}`);
+});
+```
+
+### getCurrentCollaborativeRecordingConfiguration
+
+getCurrentCollaborativeRecordingConfiguration(): CollaborativeRecordingConfiguration
+
+获取当前协同录音配置。
+
+**起始版本：** 26.0.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Capturer
+
+**返回值：**
+
+| 类型 | 说明 |
+| --- | --- |
+| [CollaborativeRecordingConfiguration](#collaborativerecordingconfiguration) | 当前协同录音配置。如果协同录音功能已启用，返回值中包含音频设备信息。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 202 | Caller is not a system application. |
+| 6800301 | Audio service error occurs, like service died. |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  let configuration = audioRecordingManager.getCurrentCollaborativeRecordingConfiguration();
+  console.info(`Succeeded in calling getCurrentCollaborativeRecordingConfiguration. CollaborativeRecordingConfiguration: ${JSON.stringify(configuration)}`);
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`Failed to call getCurrentCollaborativeRecordingConfiguration. Code: ${error.code}, message: ${error.message}`);
+}
+```
 
 ### onSystemRecordControllerEnabledChange
 
@@ -6858,7 +7662,7 @@ getCollaborativeManager(): AudioCollaborativeManager
 
 | 错误码ID | 错误信息 |
 | ------- | --------------------------------------------|
-| 202     | Not system APP.                     |
+| 202     | Not system App. |
 
 **示例：**
 
@@ -7260,10 +8064,10 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 tonePlayer.stop((err: BusinessError) => {
   if (err) {
-    console.error(`callback call stop error: ${err.message}`);
+    console.error(`Failed to call stop. Code: ${err.code}, message: ${err.message}`);
     return;
   } else {
-    console.error('callback call stop success ');
+    console.info('Succeeded in calling stop.');
   }
 });
 ```
@@ -7855,6 +8659,45 @@ async function getTarget(){
   // 调用此接口前，若已经调用过SetTarget接口，请确保SetTarget接口已经设置成功，否则获取到的数值可能不准确。
   let renderTarget = audioRenderer.getTarget();
   console.info(`Succeeded in getting target, RenderTarget: ${renderTarget}.`);
+}
+```
+
+## AudioCapturer<sup>8+</sup>
+
+音频采集。在使用AudioCapturer的接口前，需先通过[audio.createAudioCapturer()](arkts-apis-audio-f.md#audiocreateaudiocapturer8)获取AudioCapturer实例。
+
+### setInputDeviceToAccessory<sup>19+</sup>
+
+setInputDeviceToAccessory(): void
+
+设置当前采集器的默认输入设备为辅助设备（[DeviceType](arkts-apis-audio-e.md#devicetype).ACCESSORY）。其他采集器的设备不受本方法影响。
+
+本方法仅可在采集流开始前调用。如果未连接音频辅助设备，调用本方法将失败。调用本方法后，当前采集器的输入设备不会受其他接口影响。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Capturer
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 202 | Caller is not a system application. |
+| 6800103 | Operation not permit at current state. |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  audioCapturer.setInputDeviceToAccessory();
+  console.info('Succeeded in calling setInputDeviceToAccessory.');
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`Failed to call setInputDeviceToAccessory. Code: ${error.code}, message: ${error.message}`);
 }
 ```
 
