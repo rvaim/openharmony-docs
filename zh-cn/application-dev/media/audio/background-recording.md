@@ -119,7 +119,7 @@ status: active
 
 4. 停止录音并释放资源。
 
-   用户停止录音、录音异常中断或业务结束时，应用需要调用AudioCapturer的[release](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#release8)接口停止录音、释放音频采集资源，并同步取消录音类型长时任务。
+   用户停止录音、录音异常中断或业务结束时，应用需要先调用AudioCapturer的[stop](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#stop8)接口停止录音，再调用[release](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#release8)接口释放音频采集资源，并同步取消录音类型长时任务。
 
    <!-- @[background_task_cancel](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioVoIPCallSampleC/entry/src/main/ets/pages/AudioPlayer.ets) -->  
    
