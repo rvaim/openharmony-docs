@@ -1743,7 +1743,7 @@ Obtains details about a USB Key certificate credential. This API uses a promise 
 **System capability**: SystemCapability.Security.CertificateManager
 
 **Device behavior differences**:
-- Since API version26.0.0, this API can be properly called on phones, PCs/2-in-1 devices, and tablets. If it is called on other device types, error code 801 is returned.
+- Since API version 26.0.0, this API can be properly called on phones, PCs/2-in-1 devices, and tablets. If it is called on other device types, error code 801 is returned.
 - In API versions 22 to 24, this API can be properly called on PCs and 2-in-1 devices. If it is called on other device types, error code 801 is returned.
 
 **Parameters**

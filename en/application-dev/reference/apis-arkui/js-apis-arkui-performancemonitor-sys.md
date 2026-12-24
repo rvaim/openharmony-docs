@@ -5,7 +5,7 @@
 <!--Designer: @lushi871202-->
 <!--Tester: @sally__-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=4877a4b9af4fe9a4f4ba971d6650b9252f0e7d60 translatedAt=2026-08-29T09:36:52.511Z pushedAt=2026-08-31T11:56:39.966Z -->
+<!-- md-trans-meta sourceCommit=5a18238c11bfc71e58df6ba77e45d5ebe2e6e163 translatedAt=2026-12-18T11:45:58.655Z pushedAt=2026-12-21T08:18:22.681Z nl=1 -->
 
 The **performanceMonitor** module provides APIs for monitoring performance metrics related to user scenes. By calling the **begin** and **end** APIs at the start and end of a scene respectively, you can obtain relevant performance metrics such as response latency, completion latency, and frame drops.
 
@@ -67,7 +67,7 @@ Marks the start of a user scene. Call this API when the scene begins.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -- | -- | -- | -- |
@@ -75,7 +75,7 @@ Marks the start of a user scene. Call this API when the scene begins.
 | startInputType | [ActionType](#actiontype)| Yes| Trigger mode of the user scene.|
 | note | string| No| Remarks for the user scene. The string length is unlimited, but it is recommended that you keep it within 255 characters. This field is optional. If provided, the performance metrics report will include the remark information; if not provided, there is no impact.|
 
-**Example**
+**Example** 
 
 Start point of the user scene where the user taps an icon to launch an application, triggered by a release event (**LAST_UP**).
 ```ts
@@ -89,14 +89,16 @@ end(scene: string): void
 
 Marks the end of a user scene. Call this API when the scene ends.
 
+**System API**: This is a system API.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 | Name| Type| Mandatory| Description|
 | -- | -- | -- | -- |
 | scene | string | Yes| User scene ID, which must be strictly consistent with that in **begin**; otherwise, the monitoring will be invalid.|
 
-**Example**
+**Example** 
 
 End point of the user scene where the user taps an icon to launch an application.
 ```ts
@@ -108,6 +110,8 @@ performanceMonitor.end("LAUNCHER_APP_LAUNCH_FROM_ICON");
 recordInputEventTime(type: ActionType, sourceType: SourceType, time: number): void
 
 Records the trigger event type and time before the start of the animation scene.
+
+**System API**: This is a system API.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 

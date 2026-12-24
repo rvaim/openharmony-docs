@@ -2548,7 +2548,7 @@ setRenderRate(rate: AudioRendererRate, callback: AsyncCallback\<void>): void
 Sets the render rate. This API uses an asynchronous callback to return the result.
 
 > **NOTE**
-> This API is supported since API version 8 and deprecated since API version 11. You are advised to use [uninitialize][setSpeed](#setspeed11) instead.
+> This API is supported since API version 8 and deprecated since API version 11. You are advised to use [setSpeed](#setspeed11) instead.
 
 **System capability**: SystemCapability.Multimedia.Audio.Renderer
 
@@ -2580,7 +2580,7 @@ setRenderRate(rate: AudioRendererRate): Promise\<void>
 Sets the render rate. This API uses a promise to return the result.
 
 > **NOTE**
-> This API is supported since API version 8 and deprecated since API version 11. You are advised to use [uninitialize][setSpeed](#setspeed11) instead.
+> This API is supported since API version 8 and deprecated since API version 11. You are advised to use [setSpeed](#setspeed11) instead.
 
 **System capability**: SystemCapability.Multimedia.Audio.Renderer
 

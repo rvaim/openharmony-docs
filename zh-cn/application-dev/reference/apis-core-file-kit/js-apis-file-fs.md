@@ -504,7 +504,7 @@ let srcDirUriLocal: string = fileUri.getUriFromPath(srcDirPathLocal);
 let dstDirUriLocal: string = fileUri.getUriFromPath(dstDirPathLocal);
 
 let progressListener: fileIo.ProgressListener = (progress: fileIo.Progress) => {
-  console.info(`progressSize: ${progress.processedSize}, totalSize: ${progress.totalSize}`);
+  console.info(`processedSize: ${progress.processedSize}, totalSize: ${progress.totalSize}`);
 };
 let copyOption: fileIo.CopyOptions = {
   "progressListener" : progressListener
@@ -606,7 +606,7 @@ let dstDirUriLocal: string = fileUri.getUriFromPath(dstDirPathLocal);
 
 try {
   let progressListener: fileIo.ProgressListener = (progress: fileIo.Progress) => {
-    console.info(`progressSize: ${progress.processedSize}, totalSize: ${progress.totalSize}`);
+    console.info(`processedSize: ${progress.processedSize}, totalSize: ${progress.totalSize}`);
   };
   let copyOption: fileIo.CopyOptions = {
     "progressListener" : progressListener
@@ -5231,7 +5231,7 @@ let srcDirUriLocal: string = fileUri.getUriFromPath(srcDirPathLocal);
 let dstDirUriLocal: string = fileUri.getUriFromPath(dstDirPathLocal);
 let copySignal = new fileIo.TaskSignal;
 let progressListener: fileIo.ProgressListener = (progress: fileIo.Progress) => {
-  console.info(`progressSize: ${progress.processedSize}, totalSize: ${progress.totalSize}`);
+  console.info(`processedSize: ${progress.processedSize}, totalSize: ${progress.totalSize}`);
   if (progress.processedSize / progress.totalSize > 0.5) {
     copySignal.cancel();
     console.info("copy cancel.");
@@ -5245,7 +5245,8 @@ let options: fileIo.CopyOptions = {
 try {
   fileIo.copy(srcDirUriLocal, dstDirUriLocal, options, (err: BusinessError) => {
     if (err) {
-      console.error("copy fail, err: ", err.message);
+      // 本示例预期被取消
+      console.info(`copy cancelled or failed, code: ${err.code}, message: ${err.message}`);
       return;
     }
     console.info("copy success.");

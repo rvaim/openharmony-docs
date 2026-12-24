@@ -85,7 +85,7 @@ onBackupEx返回值不能为空字符串，若onBackupEx返回值为空字符串
 
 | 类型                            | 说明    |
 | ----------------------------- | :---- |
-| string \| Promise&lt;string&gt; | 返回应用执行自定义备份操作的信息，返回值为JSON格式字符串，包含type、errorCode和errorInfo字段。type、errorCode和errorInfo由应用根据业务处理结果自行填充。<br>异步返回Promise&lt;string&gt;。<br>同步返回string。 |
+| string \| Promise&lt;string&gt; | 同步返回自定义备份结果的JSON格式字符串，异步返回Promise&lt;string&gt;。<br>**返回值示例**<br>`{"resultInfo": [{"type": "ErrorInfo", "errorCode": 0, "errorInfo": ""}]}`<br>**字段说明**<br>`resultInfo`为数组，每个元素表示一个结果项。框架根据`type`字段识别结果类型。当`type`为`"ErrorInfo"`时，该结果项用于上报应用的业务处理结果，包含以下三个字段：<br>`type`（string）：结果类型，取值为`"ErrorInfo"`，区分大小写。<br>`errorCode`（number）：业务码。<br>`errorInfo`（string）：错误描述。<br>示例中，`errorCode`为`0`且`errorInfo`为空字符串，表示业务成功。仅返回非零业务码不会使框架判定回调执行失败。<br>调用`JSON.stringify()`将顶层对象转换为字符串后返回。无需上报信息时，可返回`'{}'`。返回空字符串`''`时，框架会尝试调用onBackup。 |
 
 > **说明：**
 >
@@ -102,6 +102,11 @@ interface ErrorInfo {
   errorCode: number,
   errorInfo: string
 }
+
+interface ExtensionResult {
+  resultInfo: ErrorInfo[];
+}
+
 class BackupExt extends BackupExtensionAbility {
   onBackupEx(backupInfo: string): string {
     try {
@@ -113,9 +118,10 @@ class BackupExt extends BackupExtensionAbility {
       let errorInfo: ErrorInfo = {
         type: 'ErrorInfo',
         errorCode: 0,
-        errorInfo: 'app customized error info'
+        errorInfo: ''
       }
-      return JSON.stringify(errorInfo);
+      const result: ExtensionResult = { resultInfo: [errorInfo] };
+      return JSON.stringify(result);
     } catch (err) {
       let error: BusinessError = err as BusinessError;
       console.error(`BackupExt error. Code:${error.code}, message:${error.message}`);
@@ -124,7 +130,8 @@ class BackupExt extends BackupExtensionAbility {
         errorCode: error.code,
         errorInfo: error.message
       }
-      return JSON.stringify(errorInfo);
+      const result: ExtensionResult = { resultInfo: [errorInfo] };
+      return JSON.stringify(result);
     }
   }
 } 
@@ -145,6 +152,11 @@ interface ErrorInfo {
   errorCode: number,
   errorInfo: string
 }
+
+interface ExtensionResult {
+  resultInfo: ErrorInfo[];
+}
+
 class BackupExt extends BackupExtensionAbility {
   // 异步实现
   async onBackupEx(backupInfo: string): Promise<string> {
@@ -157,9 +169,10 @@ class BackupExt extends BackupExtensionAbility {
       let errorInfo: ErrorInfo = {
         type: 'ErrorInfo',
         errorCode: 0,
-        errorInfo: 'app customized error info'
+        errorInfo: ''
       }
-      return JSON.stringify(errorInfo);
+      const result: ExtensionResult = { resultInfo: [errorInfo] };
+      return JSON.stringify(result);
     } catch (err) {
       let error: BusinessError = err as BusinessError;
       console.error(`BackupExt error. Code:${error.code}, message:${error.message}`);
@@ -168,7 +181,8 @@ class BackupExt extends BackupExtensionAbility {
         errorCode: error.code,
         errorInfo: error.message
       }
-      return JSON.stringify(errorInfo);
+      const result: ExtensionResult = { resultInfo: [errorInfo] };
+      return JSON.stringify(result);
     }
   }
 } 
@@ -222,7 +236,7 @@ onRestoreEx的返回值为JSON格式，使用方法见示例代码。
 
 | 类型                            | 说明    |
 | ----------------------------- | :---- |
-| string \| Promise&lt;string&gt; | 返回应用执行自定义恢复操作的信息，返回值为JSON格式字符串，包含type、errorCode和errorInfo字段。type、errorCode和errorInfo由应用根据业务处理结果自行填充。<br>异步返回Promise&lt;string&gt;。<br>同步返回string。 |
+| string \| Promise&lt;string&gt; | 同步返回自定义恢复结果的JSON格式字符串，异步返回Promise&lt;string&gt;。<br>**返回值示例**<br>`{"resultInfo": [{"type": "ErrorInfo", "errorCode": 0, "errorInfo": ""}]}`<br>**字段说明**<br>`resultInfo`为数组，每个元素表示一个结果项。框架根据`type`字段识别结果类型。当`type`为`"ErrorInfo"`时，该结果项用于上报应用的业务处理结果，包含以下三个字段：<br>`type`（string）：结果类型，取值为`"ErrorInfo"`，区分大小写。<br>`errorCode`（number）：业务码。<br>`errorInfo`（string）：错误描述。<br>示例中，`errorCode`为`0`且`errorInfo`为空字符串，表示业务成功。仅返回非零业务码不会使框架判定回调执行失败。<br>调用`JSON.stringify()`将顶层对象转换为字符串后返回。无需上报信息时，可返回`'{}'`。返回空字符串`''`时，框架会尝试调用onRestore。 |
 
 > **说明：**
 >
@@ -238,6 +252,11 @@ interface ErrorInfo {
   errorCode: number,
   errorInfo: string
 }
+
+interface ExtensionResult {
+  resultInfo: ErrorInfo[];
+}
+
 class BackupExt extends BackupExtensionAbility {
   // 异步实现
   async onRestoreEx(bundleVersion : BundleVersion, restoreInfo: string): Promise<string> {
@@ -250,9 +269,10 @@ class BackupExt extends BackupExtensionAbility {
       let errorInfo: ErrorInfo = {
         type: 'ErrorInfo',
         errorCode: 0,
-        errorInfo: 'app customized error info'
+        errorInfo: ''
       }
-      return JSON.stringify(errorInfo);
+      const result: ExtensionResult = { resultInfo: [errorInfo] };
+      return JSON.stringify(result);
     } catch (err) {
       let error: BusinessError = err as BusinessError;
       console.error(`onRestoreEx error. Code:${error.code}, message:${error.message}`);
@@ -261,7 +281,8 @@ class BackupExt extends BackupExtensionAbility {
         errorCode: error.code,
         errorInfo: error.message
       }
-      return JSON.stringify(errorInfo);
+      const result: ExtensionResult = { resultInfo: [errorInfo] };
+      return JSON.stringify(result);
     }
   }
 }
@@ -282,6 +303,11 @@ interface ErrorInfo {
   errorInfo: string
 }
 
+interface ExtensionResult {
+  resultInfo: ErrorInfo[];
+}
+
+
 class BackupExt extends BackupExtensionAbility {
   // 同步实现
   onRestoreEx(bundleVersion : BundleVersion, restoreInfo: string): string {
@@ -294,9 +320,10 @@ class BackupExt extends BackupExtensionAbility {
       let errorInfo: ErrorInfo = {
         type: 'ErrorInfo',
         errorCode: 0,
-        errorInfo: 'app customized error info'
+        errorInfo: ''
       }
-      return JSON.stringify(errorInfo);
+      const result: ExtensionResult = { resultInfo: [errorInfo] };
+      return JSON.stringify(result);
     } catch (err) {
       let error: BusinessError = err as BusinessError;
       console.error(`onRestoreEx error. Code:${error.code}, message:${error.message}`);
@@ -305,7 +332,8 @@ class BackupExt extends BackupExtensionAbility {
         errorCode: error.code,
         errorInfo: error.message
       }
-      return JSON.stringify(errorInfo);
+      const result: ExtensionResult = { resultInfo: [errorInfo] };
+      return JSON.stringify(result);
     }
   }
 }

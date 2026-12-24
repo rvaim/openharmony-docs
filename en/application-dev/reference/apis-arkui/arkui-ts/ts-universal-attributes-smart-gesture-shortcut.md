@@ -43,7 +43,7 @@ Refer to the smart gesture controller [Example 1: Enabling Smart Gestures and Cu
 
 ## SmartGestureShortcutOptions
 
-Defines the configuration object for smart Gesture response behavior.
+Defines the configuration object for smart gesture response behavior.
 
 **Since:** 26.0.0
 

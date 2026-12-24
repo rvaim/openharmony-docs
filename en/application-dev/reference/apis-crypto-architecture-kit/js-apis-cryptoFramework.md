@@ -2527,7 +2527,7 @@ Defines the method for generating an asymmetric key. Before calling this method,
 
 | Name   | Type  | Read-Only| Optional| Description                            |
 | ------- | ------ | ---- | ---- | -------------------------------- |
-| algName | string | Yes  | No  | Algorithm used by the **AsKeyGenerator**.|
+| algName | string | Yes  | No  | Algorithm used by the **AsyKeyGenerator**.|
 
 ### generateKeyPair
 
@@ -2862,8 +2862,8 @@ Parses the key data and generates an asymmetric key object. This API is synchron
 
 | Name  | Type   | Mandatory| Description            |
 | ------ | -------- | ---- | ---------------- |
-| pubKey | [DataBlob](#datablob) \| null<sup>10+</sup> | Yes  | Public key material. If no public key needs to be converted, set this parameter to **null**. Before API version 10, only **DataBlob** is supported. Since API version 10s, **null** can be passed in.|
-| priKey | [DataBlob](#datablob) \| null<sup>10+</sup> | Yes  | Private key material. If no private key needs to be converted, set this parameter to **null**. Before API version 10, only **DataBlob** is supported. Since API version 10s, **null** can be passed in.|
+| pubKey | [DataBlob](#datablob) \| null<sup>10+</sup> | Yes  | Public key material. If no public key needs to be converted, set this parameter to **null**. Before API version 10, only **DataBlob** is supported. Since API version 10, **null** can be passed in.|
+| priKey | [DataBlob](#datablob) \| null<sup>10+</sup> | Yes  | Private key material. If no private key needs to be converted, set this parameter to **null**. Before API version 10, only **DataBlob** is supported. Since API version 10, **null** can be passed in.|
 
 **Return value**
 
@@ -5055,7 +5055,7 @@ doFinal(data: DataBlob | null): Promise\<DataBlob>
 >  1. In symmetric encryption and decryption, calling **doFinal()** indicates the completion of an encryption and decryption process, meaning the [Cipher](#cipher) instance status is cleared. When a new encryption or decryption process is started, **init()** must be called again with a full set of parameters.
 >
 >     Even if the same **Cipher** instance and symmetric key are used for encryption and decryption, the **params** parameter must be set in **init()** instead of being **null**.
->  2. If decryption fails, check whether the data matches the parameters in **ini()**, for example, check whether **authTag** obtained during encryption in GCM mode is filled in **GcmParamsSpec** during decryption.
+>  2. If decryption fails, check whether the data matches the parameters in **init()**, for example, check whether **authTag** obtained during encryption in GCM mode is filled in **GcmParamsSpec** during decryption.
 >  3. The result of **doFinal()** may be **null**. To avoid exceptions, determine whether the result is **null** before using the **.data** field to access the **doFinal()** result.
 >
 >     For encryption in CFB, OFB, or CTR mode, if **doFinal()** passes in **null**, the returned result is **null**.
@@ -5515,7 +5515,7 @@ The **Sign** instance does not support repeated initialization. When a new key i
 
 The signing mode is determined by **createSign()**, and the key is set by **init()**.
 
-If a small amount of data is to be signed, you can directly call **sign()** to pass in the data for signing after **ini()**.
+If a small amount of data is to be signed, you can directly call **sign()** to pass in the data for signing after **init()**.
 
 If a large amount of data is to be signed, you can use **update()** to pass in the data by segment, and then use **sign()** to sign the entire data.
 

@@ -54,25 +54,24 @@
 
 使用userAuth模块进行身份认证的典型流程如下：
 
+<!--no-check-->
 ```ts
 // 以下为阐述调用逻辑的伪代码，仅提供步骤说明，不提供详细的可执行代码。
 // 1. 检查认证能力是否可用。
 userAuth.getAvailableStatus(userAuth.UserAuthType.FACE, userAuth.AuthTrustLevel.ATL3);
 
 // 2. 获取认证实例。
-let authInstance = userAuth.getUserAuthInstance({
-  challenge: new Uint8Array([]), // challenge用于防止重放攻击，必须使用安全随机数生成器获取。
-  authType: [userAuth.UserAuthType.FACE, userAuth.UserAuthType.PIN],
-  authTrustLevel: userAuth.AuthTrustLevel.ATL3
-});
+let authInstance = userAuth.getUserAuthInstance(authParam, widgetParam); 
 
 // 3. 订阅认证结果事件。
-authInstance.on('result', (result: userAuth.UserAuthResult) => {
-  // 处理认证结果。
+authInstance.on('result', {
+  onResult: (result: userAuth.UserAuthResult) => {
+    // 处理认证结果。
+  }
 });
 
 // 4. 订阅认证提示事件（可选）。
-authInstance.on('authTip', (tipCode: userAuth.UserAuthTipCode) => {
+authInstance.on('authTip', (authTipInfo: userAuth.AuthTipInfo) => {
   // 处理认证提示信息
 });
 
@@ -336,7 +335,7 @@ try {
 | 名称     | 类型                           | 只读 | 可选 | 说明                                                         |
 | -------- | ------------------------------ | ---- | ---- | ------------------------------------------------------------ |
 | result   | number                         |  否  |  否  | 用户认证结果。若成功返回SUCCESS(12500000)，若失败返回相应错误码。错误码包括：<br>- FAIL(12500001)：认证不通过。<br>- CANCELED(12500003)：认证取消。<br>- TIMEOUT(12500004)：认证超时。<br>- LOCKED(12500009)：认证器锁定。<br>- NOT_ENROLLED(12500010)：未注册凭据。<br>- PIN_EXPIRED(12500013)：锁屏密码过期。<br>完整错误码列表参见[UserAuthResultCode](#userauthresultcode9)。 |
-| token    | Uint8Array                     |  否  |  是  | 认证通过时，返回认证通过的令牌信息。令牌最大长度为1024字节，包含用户身份认证的凭证，可用于后续的安全操作验证（如支付确认、敏感数据访问等）。令牌中包含认证时的挑战值，业务可通过验证挑战值来防止重放攻击。 |
+| token    | Uint8Array                     |  否  |  是  | 认证通过时，返回认证通过的令牌信息。令牌最大长度为1024字节，包含用户身份认证的凭据，可用于后续的安全操作验证（如支付确认、敏感数据访问等）。令牌中包含认证时的挑战值，业务可通过验证挑战值来防止重放攻击。 |
 | authType | [UserAuthType](#userauthtype8) |  否  |  是  | 认证通过时，返回实际使用的认证类型。当[AuthParam](#authparam10)的authType指定了多种认证类型时，此字段标识用户实际选择并完成认证的类型。                           |
 | enrolledState<sup>12+</sup> | [EnrolledState](#enrolledstate12) |  否  |  是  | 认证通过时，返回注册凭据的状态。包含当前认证类型的凭据摘要和数量。应用可通过对比此值与之前保存的值，判断用户凭据是否发生变化。若启用了认证结果复用且之前认证使用的凭据已被删除（人脸或指纹），返回的enrolledState中credentialCount和credentialDigest均为0。|
 
@@ -358,7 +357,7 @@ type AuthCallbackOnResultFunc = (result: UserAuthResult) => void
 
 ## IAuthCallback<sup>10+</sup>
 
-返回认证结果的回调对象。该接口定义了认证结果的回调方法，用于在认证完成后获取认证结果。应用通过实现onResult方法，可以在认证通过时获取认证令牌，在认证不通过时获取错误码和相关信息。
+返回认证结果的回调对象。该接口定义了认证结果的回调方法，用于在认证完成后获取认证结果。应用通过实现onResult()方法，可以在认证通过时获取认证令牌，在认证不通过时获取错误码和相关信息。
 
 ### onResult<sup>10+</sup>
 
@@ -596,7 +595,7 @@ try {
 
   const userAuthInstance = userAuth.getUserAuthInstance(authParam, widgetParam);
   console.info('get userAuth instance successfully.');
-  // 需要调用UserAuthInstance的start()接口，启动认证后，才能通过onAuthTip获取到认证中间状态。
+  // 需要调用UserAuthInstance的start()接口，启动认证后，才能通过on('authTip')获取到认证中间状态。
   userAuthInstance.on('authTip', (authTipInfo: userAuth.AuthTipInfo) => {
     console.info('userAuthInstance callback');
   });
@@ -938,6 +937,8 @@ cancel(): void
 
 **错误码：**
 
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[用户认证错误码](errorcode-useriam.md)。
+
 | 错误码ID | 错误信息                        |
 | -------- | ------------------------------- |
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
@@ -1047,7 +1048,7 @@ try {
   };
   const userAuthInstance = userAuth.getUserAuthInstance(authParam, widgetParam);
   console.info('get userAuth instance successfully.');
-  // 需要调用UserAuthInstance的start()接口，启动认证后，才能通过onAuthTip获取到认证中间状态。
+  // 需要调用UserAuthInstance的start()接口，启动认证后，才能通过on('authTip')获取到认证中间状态。
   userAuthInstance.on('authTip', (authTipInfo: userAuth.AuthTipInfo) => {
     console.info('userAuthInstance callback.');
   });
@@ -1246,7 +1247,7 @@ try {
 | status         | [UserRecognitionStatus](#userrecognitionstatus) | 否   | 否   | 识别状态。                        |
 | userId         | number                                  | 否   | 否   | 识别的系统用户ID，为非负整数。                              |
 | userInfo       | string                                  | 否   | 否   | 识别用户的信息。                                           |
-| authTrustLevel | [AuthTrustLevel](#authtrustlevel8)      | 否   | 是   | 认证信任等级。仅在status为MATCH时有效。                    |
+| authTrustLevel | [AuthTrustLevel](#authtrustlevel8)      | 否   | 是   | 认证可信等级。仅在status为MATCH时有效。                    |
 
 ## UserRecognitionResultCallback
 
@@ -1276,7 +1277,7 @@ type UserRecognitionResultCallback = (result: UserRecognitionResult) => void
 
 > **说明：**
 >
-> 每次调用getUserRecognitionMgr返回新的UserRecognitionMgr实例。on和off需使用同一实例。
+> 每次调用[getUserRecognitionMgr()](#userauthgetuserrecognitionmgr)返回新的UserRecognitionMgr实例。[onUserRecognitionChange()](#onuserrecognitionchange)和[offUserRecognitionChange()](#offuserrecognitionchange)需使用同一实例。
 
 **起始版本：** 26.0.1
 
@@ -1322,7 +1323,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 let mgr = userAuth.getUserRecognitionMgr();
 if (mgr == null) {
-  console.error('device does not support user recognition');
+  console.error(`device does not support user recognition`);
 } else {
   mgr.getUserRecognitionResult()
     .then((result: userAuth.UserRecognitionResult) => {
@@ -1371,7 +1372,7 @@ import { userAuth } from '@kit.UserAuthenticationKit';
 
 let mgr = userAuth.getUserRecognitionMgr();
 if (mgr == null) {
-  console.error('device does not support user recognition');
+  console.error(`device does not support user recognition`);
 } else {
   let callback: userAuth.UserRecognitionResultCallback = (result: userAuth.UserRecognitionResult) => {
     console.info(`status: ${result.status}, userId: ${result.userId}`);
@@ -1400,7 +1401,7 @@ offUserRecognitionChange(callback?: UserRecognitionResultCallback): void
 
 | 参数名   | 类型                                                         | 必填 | 说明                           |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------ |
-| callback | [UserRecognitionResultCallback()](#userrecognitionresultcallback) | 否   | 要取消的回调。仅可取消通过本实例[onUserRecognitionChange()](#onuserrecognitionchange)订阅的回调；不指定则取消本实例下所有已注册的回调。 |
+| callback | [UserRecognitionResultCallback](#userrecognitionresultcallback) | 否   | 要取消的回调。仅可取消通过本实例[onUserRecognitionChange()](#onuserrecognitionchange)订阅的回调；不指定则取消本实例下所有已注册的回调。 |
 
 **错误码：**
 
@@ -1417,7 +1418,7 @@ import { userAuth } from '@kit.UserAuthenticationKit';
 
 let mgr = userAuth.getUserRecognitionMgr();
 if (mgr == null) {
-  console.error('device does not support user recognition');
+  console.error(`device does not support user recognition`);
 } else {
   let callback: userAuth.UserRecognitionResultCallback = (result: userAuth.UserRecognitionResult) => {
     console.info(`status: ${result.status}, userId: ${result.userId}`);
@@ -1469,7 +1470,7 @@ import { userAuth } from '@kit.UserAuthenticationKit';
 
 let mgr = userAuth.getUserRecognitionMgr();
 if (mgr == null) {
-  console.error('device does not support user recognition');
+  console.error(`device does not support user recognition`);
 } else {
   console.info(`get user recognition mgr: ${mgr}`);
 }
@@ -1488,7 +1489,7 @@ if (mgr == null) {
 | 名称         | 类型   | 只读 | 可选 | 说明                 |
 | ----------- | ------ | ---- | ---- | -------------------- |
 | result        | number | 否 | 否 | 认证结果。       |
-| token        | Uint8Array | 否 | 是 | 用户身份认证通过的凭证。 |
+| token        | Uint8Array | 否 | 是 | 用户身份认证通过的凭据。 |
 | remainAttempts  | number     | 否 | 是 | 剩余的认证尝试次数。 |
 | lockoutDuration | number     | 否 | 是 | 认证操作的锁定时长，时间单位为毫秒ms。 |
 
@@ -1923,7 +1924,7 @@ getAvailableStatus(authType: UserAuthType, authTrustLevel: AuthTrustLevel): void
 
 | 参数名         | 类型                               | 必填 | 说明                       |
 | -------------- | ---------------------------------- | ---- | -------------------------- |
-| authType       | [UserAuthType](#userauthtype8)     | 是   | 认证类型。用于指定查询的认证类型，支持FACE（人脸）、FINGERPRINT（指纹）、PIN（密码）、COMPANION_DEVICE（伴随设备）。<br>**说明**：<br>从API version 11开始支持PIN查询。<br>从API版本26.0.0开始支持COMPANION_DEVICE查询。<br>**注意**：若用户注册的锁屏口令是4位PIN时，其认证可信等级为ATL3，调用该接口查询是否支持ATL4级别的密码认证时，需返回12500010。|
+| authType       | [UserAuthType](#userauthtype8)     | 是   | 认证类型。用于指定查询的认证类型，支持FACE（人脸）、FINGERPRINT（指纹）、PIN（密码）、COMPANION_DEVICE（伴随设备）。<br>**说明**：<br>从API version 11开始支持PIN查询。<br>从API版本26.0.0开始支持COMPANION_DEVICE查询。<br>**注意**：若用户注册的锁屏口令是4位PIN，其认证可信等级为ATL3，调用该接口查询是否支持ATL4级别的密码认证时，需返回12500010。|
 | authTrustLevel | [AuthTrustLevel](#authtrustlevel8) | 是   | 认证信任等级。用于指定查询的认证可信等级，有效值为ATL1(10000)、ATL2(20000)、ATL3(30000)、ATL4(40000)。等级越高，对认证方案的活体检测能力要求越高。       |
 
 **错误码：**

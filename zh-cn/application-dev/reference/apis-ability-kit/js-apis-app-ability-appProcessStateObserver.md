@@ -7,7 +7,7 @@
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
 
-定义应用进程状态观察者，用于监听应用内进程的创建和终止。开发者可调用[ApplicationContext.onAppProcessStateChange](js-apis-inner-application-applicationContext.md#applicationcontextonappprocessstatechange)方法传入自定义AppProcessStateObserver来监听应用内进程状态变化，并执行相应操作。例如，在进程创建时初始化资源，在进程终止时清理资源。
+定义应用进程状态观察者，用于监听应用内进程的创建和终止。开发者可调用[ApplicationContext.onAppProcessStateChange()](js-apis-inner-application-applicationContext.md#applicationcontextonappprocessstatechange)方法传入自定义AppProcessStateObserver来监听应用内进程状态变化，并执行相应操作。例如，在进程创建时初始化资源，在进程终止时清理资源。
 
 **起始版本**：26.1.0
 
@@ -41,7 +41,7 @@ onProcessCreated(processData: ProcessData): void
 
 **示例：**
 
-参见[onProcessDied](#appprocessstateobserveronprocessdied)。
+参见[onProcessDied()](#appprocessstateobserveronprocessdied)。
 
 ## AppProcessStateObserver.onProcessDied
 

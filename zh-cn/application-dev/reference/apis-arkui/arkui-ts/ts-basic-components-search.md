@@ -1154,7 +1154,7 @@ onSubmit(callback: Callback\<string>)
 
 | 参数名 | 类型   | 必填 | 说明                         |
 | ------ | ------ | ---- | ---------------------------- |
-| callback  | Callback\<string> | 是   | 搜索提交回调，其返回值为当前搜索框中输入的文本内容。 |
+| callback  | Callback\<string> | 是   | 搜索提交回调，其参数为当前搜索框中输入的文本内容。 |
 
 ### onSubmit<sup>14+</sup>
 
@@ -1220,7 +1220,7 @@ onCopy(callback:Callback\<string>)
 
 | 参数名    | 类型    | 必填 | 说明             |
 | --------- | ------- | ---- | ---------------- |
-| callback | Callback\<string> | 是   | 复制回调，其返回值为复制的文本内容。 |
+| callback | Callback\<string> | 是   | 复制回调，其参数为复制的文本内容。 |
 
 ### onWillCopy
 
@@ -1247,7 +1247,7 @@ onWillCopy(callback: Callback\<string, boolean>)
 
 | 参数名 | 类型   | 必填 | 说明             |
 | ------ | ------ | ---- | ---------------- |
-| callback  | Callback\<string, boolean> | 是   | 复制操作前的回调。回调返回值为string时，表示将要被复制的文本内容。回调返回值为boolean时，表示当前选中文本是否允许被复制，返回true：允许文本被复制；返回false：不允许文本被复制。 |
+| callback  | Callback\<string, boolean> | 是   | 复制操作前的回调。回调参数类型为string时，表示将要被复制的文本内容。回调返回值为boolean时，表示当前选中文本是否允许被复制，返回true：允许文本被复制；返回false：不允许文本被复制。 |
 
 ### onCut
 
@@ -1270,7 +1270,7 @@ onCut(callback:Callback\<string>)
 
 | 参数名    | 类型    | 必填 | 说明             |
 | --------- | ------- | ---- | ---------------- |
-| callback | Callback\<string> | 是   | 剪切回调，其返回值为剪切的文本内容。 |
+| callback | Callback\<string> | 是   | 剪切回调，其参数为剪切的文本内容。 |
 
 ### onWillCut
 
@@ -1312,7 +1312,7 @@ onPaste(callback:OnPasteCallback )
 **参数：** 
 | 参数名              | 类型                                                         | 必填 | 说明                   |
 | ------------------- | ------------------------------------------------------------ | ---- | ---------------------- |
-| callback | [OnPasteCallback](ts-basic-components-textinput.md#onpastecallback18)       | 是   | 粘贴回调，其返回值为粘贴的文本内容。 |
+| callback | [OnPasteCallback](ts-basic-components-textinput.md#onpastecallback18)       | 是   | 粘贴回调，其参数为粘贴的文本内容。 |
 
 ### onTextSelectionChange<sup>10+</sup>
 
@@ -1366,7 +1366,7 @@ onEditChange(callback:&nbsp;Callback<&nbsp;boolean&nbsp;>)
 
 | 参数名    | 类型                                | 必填 | 说明                 |
 | --------- | ---------------------------------- | ---- | -------------------- |
-| callback | &nbsp;Callback<&nbsp;boolean&nbsp;> | 是   | 编辑状态改变回调，其返回值为true表示正在输入，false表示无焦点，无法输入文字。 |
+| callback | &nbsp;Callback<&nbsp;boolean&nbsp;> | 是   | 输入状态变化回调，其参数为true表示输入框处于编辑态（有光标显示，可以接收用户输入）；false表示输入框处于非编辑态（无光标显示，不能接收用户输入）。 |
 
 ### onWillInsert<sup>12+</sup>
 
@@ -1391,7 +1391,7 @@ onWillInsert(callback: Callback\<InsertValue, boolean>)
 
 | 参数名 | 类型                                                         | 必填 | 说明               |
 | ------ | ------------------------------------------------------------ | ---- | ------------------ |
-| callback  | Callback\<[InsertValue](ts-text-common.md#insertvalue12对象说明), boolean> | 是   | 在将要输入时调用的回调。<br>在返回true时，表示正常插入，返回false时，表示不插入。<br>在预上屏和候选词操作时，该回调不触发。<br>仅支持系统输入法输入的场景。 |
+| callback  | Callback\<[InsertValue](ts-text-common.md#insertvalue12对象说明), boolean> | 是   | 在将要输入时调用的回调。回调参数类型为InsertValue时，包含将要插入的文本内容等信息。回调返回值为boolean时，表示是否允许此次插入，返回true：正常插入；返回false：不插入。<br>在预上屏和候选词操作时，该回调不触发。<br>仅支持系统输入法输入的场景。 |
 
 ### onDidInsert<sup>12+</sup>
 
@@ -1442,7 +1442,7 @@ onWillDelete(callback: Callback\<DeleteValue, boolean>)
 
 | 参数名 | 类型                                                         | 必填 | 说明               |
 | ------ | ------------------------------------------------------------ | ---- | ------------------ |
-| callback  | Callback\<[DeleteValue](ts-text-common.md#deletevalue12对象说明), boolean> | 是   | 在将要删除时调用的回调。<br>在返回true时，表示正常删除，返回false时，表示不删除。<br>在预上屏删除操作时，该回调不触发。<br>仅支持系统输入法输入的场景。 |
+| callback  | Callback\<[DeleteValue](ts-text-common.md#deletevalue12对象说明), boolean> | 是   | 在将要删除时调用的回调。回调参数类型为DeleteValue时，包含将要删除的文本内容等信息。回调返回值为boolean时，表示是否允许此次删除，返回true：正常删除；返回false：不删除。<br>在预上屏删除操作时，该回调不触发。<br>仅支持系统输入法输入的场景。 |
 
 ### onDidDelete<sup>12+</sup>
 
@@ -1493,7 +1493,7 @@ onWillChange(callback: Callback\<EditableTextChangeValue, boolean>)
 
 | 参数名 | 类型                                                         | 必填 | 说明               |
 | ------ | ------------------------------------------------------------ | ---- | ------------------ |
-| callback  | Callback\<[EditableTextChangeValue](ts-text-common.md#editabletextchangevalue15), boolean> | 是   | 在文本内容将要发生变化时的回调。<br>返回true时，表示正常修改。返回false时，表示拦截此次触发。 |
+| callback  | Callback\<[EditableTextChangeValue](ts-text-common.md#editabletextchangevalue15), boolean> | 是   | 在文本内容将要发生变化时的回调。回调参数类型为EditableTextChangeValue时，包含文本变化的相关信息。回调返回值为boolean时，表示是否允许此次文本变化，返回true：正常修改；返回false：拦截此次触发。 |
 
 ### onWillAttachIME<sup>20+</sup>
 

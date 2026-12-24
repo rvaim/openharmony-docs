@@ -1228,7 +1228,7 @@ class NumberUtils {
 
 **错误码：10605152**
 
-ArkTS不允许使用标准库函数`Function.apply`和`Function.call`，因为这些函数用于显式设置被调用函数的`this`参数。在ArkTS中，`this`的语义仅限于传统的OOP风格，函数体中禁止使用`this`。
+ArkTS不允许使用标准库函数`Function.apply()`和`Function.call()`，因为这些函数用于显式设置被调用函数的`this`参数。在ArkTS中，`this`的语义仅限于传统的OOP风格，函数体中禁止使用`this`。
 
 **TypeScript**
 
@@ -1264,7 +1264,7 @@ let result: number = sumValues(args[0], args[1]);
 
 **错误码：10605140**
 
-ArkTS禁用标准库函数`Function.bind`。标准库使用这些函数显式设置被调用函数的`this`参数。在ArkTS中，`this`仅限于传统OOP风格，函数体中禁用使用`this`。
+ArkTS禁用标准库函数`Function.bind()`。标准库使用该函数显式设置被调用函数的`this`参数。在ArkTS中，`this`仅限于传统OOP风格，函数体中禁止使用`this`。
 
 **TypeScript**
 
@@ -2802,7 +2802,7 @@ import fileContent from 'some.txt!text'
 
 **ArkTS**
 
-<!-- @[declare_namespace](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTS/MigrationFromTypeScriptToArkTS/TsToArkTSRules/entry/src/main/ets/ArkTSLimitations/ExportMod.ets) -->
+<!-- @[declare_namespace](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTS/MigrationFromTypeScriptToArkTS/TsToArkTSRules/entry/src/main/ets/ArkTSLimitations/ExportMod.d.ets) -->
 
 ``` TypeScript
 // 声明
@@ -2864,8 +2864,6 @@ mathLib.isPrime(2)
 ArkTS不支持导入断言。因为导入是编译时特性，运行时检查导入API是否正确没有意义。改用常规的`import`语法。
 
 **TypeScript**
-
-<!-- @[no_importAssertions](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTS/MigrationFromTypeScriptToArkTS/TsToArkTSRules/entry/src/main/ets/TypeScriptExample/NoImportAssertions.ts) -->
 
 ``` TypeScript
 import { obj } from './Something.json' assert { type: 'json' }
@@ -3762,31 +3760,31 @@ new Logger();
 
 ArkTS不允许使用TypeScript或JavaScript标准库中的某些接口。大部分接口与动态特性有关。ArkTS中禁止使用以下接口：
 
-全局对象的属性和方法：`eval`
+全局对象的属性和方法：`eval()`
 
-`Object`：`__proto__`、`__defineGetter__`、`__defineSetter__`、
+`Object`：`__proto__`、`__defineGetter__()`、`__defineSetter__()`、
 
-`__lookupGetter__`、`__lookupSetter__`、`assign`、`create`、
+`__lookupGetter__()`、`__lookupSetter__()`、`assign()`、`create()`、
 
-`defineProperties`、`defineProperty`、`freeze`、
+`defineProperties()`、`defineProperty()`、`freeze()`、
 
-`fromEntries`、`getOwnPropertyDescriptor`、`getOwnPropertyDescriptors`、
+`fromEntries()`、`getOwnPropertyDescriptor()`、`getOwnPropertyDescriptors()`、
 
-`getOwnPropertySymbols`、`getPrototypeOf`、
+`getOwnPropertySymbols()`、`getPrototypeOf()`、
 
-`hasOwnProperty`、`is`、`isExtensible`、`isFrozen`、
+`hasOwnProperty()`、`is()`、`isExtensible()`、`isFrozen()`、
 
-`isPrototypeOf`、`isSealed`、`preventExtensions`、
+`isPrototypeOf()`、`isSealed()`、`preventExtensions()`、
 
-`propertyIsEnumerable`、`seal`、`setPrototypeOf`
+`propertyIsEnumerable()`、`seal()`、`setPrototypeOf()`
 
-`Reflect`：`apply`、`construct`、`defineProperty`、`deleteProperty`、
+`Reflect`：`apply()`、`construct()`、`defineProperty()`、`deleteProperty()`、
 
-`getOwnPropertyDescriptor`、`getPrototypeOf`、
+`getOwnPropertyDescriptor()`、`getPrototypeOf()`、
 
-`isExtensible`、`preventExtensions`、
+`isExtensible()`、`preventExtensions()`、
 
-`setPrototypeOf`
+`setPrototypeOf()`
 
 `Proxy`：`handler.apply()`、`handler.construct()`、
 

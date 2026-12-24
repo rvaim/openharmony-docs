@@ -28,7 +28,7 @@ import { distributedMissionManager } from '@kit.AbilityKit';
 
 registerMissionListener(parameter: MissionDeviceInfo, options: MissionCallback, callback: AsyncCallback&lt;void&gt;): void;
 
-注册任务状态监听。使用callback异步回调。调用成功后，系统将开始监听指定设备上的任务状态变化，该监听需与 `unRegisterMissionListener` 成对使用，注册后应在不需要监听任务状态时及时调用 `unRegisterMissionListener` 取消监听，以释放资源。
+注册任务状态监听。使用callback异步回调。调用成功后，系统将开始监听指定设备上的任务状态变化，该监听需与 `unRegisterMissionListener()` 成对使用，注册后应在不需要监听任务状态时及时调用 `unRegisterMissionListener()` 取消监听，以释放资源。
 
 **需要权限**：ohos.permission.MANAGE_MISSIONS
 
@@ -97,7 +97,7 @@ registerMissionListener(parameter: MissionDeviceInfo, options: MissionCallback, 
 
 registerMissionListener(parameter: MissionDeviceInfo, options: MissionCallback): Promise&lt;void&gt;
 
-注册任务状态监听。使用Promise异步回调。调用成功后，系统将开始监听指定设备上的任务状态变化，该监听需与 `unRegisterMissionListener` 成对使用，注册后应在不需要监听任务状态时及时调用 `unRegisterMissionListener` 取消监听，以释放资源。
+注册任务状态监听。使用Promise异步回调。调用成功后，系统将开始监听指定设备上的任务状态变化，该监听需与 `unRegisterMissionListener()` 成对使用，注册后应在不需要监听任务状态时及时调用 `unRegisterMissionListener()` 取消监听，以释放资源。
 
 **需要权限**：ohos.permission.MANAGE_MISSIONS
 
@@ -769,7 +769,7 @@ continueMission(parameter: ContinueMissionInfo): Promise&lt;void&gt;
 
 on(type: 'continueStateChange',  callback: Callback&lt;ContinueCallbackInfo&gt;): void
 
-注册当前任务流转状态变化事件的监听。此接口需与 `off('continueStateChange')` 成对使用，不再监听时应及时取消；调用顺序为先通过 `on` 注册监听，不需要时再调用 `off` 取消监听。
+注册当前任务流转状态变化事件的监听。此接口需与 `off('continueStateChange')` 成对使用，不再监听时应及时取消；调用顺序为先通过 `on()` 注册监听，不需要时再调用 `off()` 取消监听。
 
 **需要权限**：ohos.permission.MANAGE_MISSIONS
 
@@ -859,7 +859,7 @@ off(type: 'continueStateChange',  callback?: Callback&lt;ContinueCallbackInfo&gt
 
 type MissionCallback = _MissionCallback
 
-用于监听任务状态变化的回调函数，包含任务列表变化通知、任务快照通知和断开连接通知等功能。作为[registerMissionListener](js-apis-distributedMissionManager-sys.md#distributedmissionmanagerregistermissionlistener)的入参，表示注册监听后建立的回调函数。
+用于监听任务状态变化的回调函数，包含任务列表变化通知、任务快照通知和断开连接通知等功能。作为[registerMissionListener()](js-apis-distributedMissionManager-sys.md#distributedmissionmanagerregistermissionlistener)的入参，表示注册监听后建立的回调函数。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
@@ -875,7 +875,7 @@ type MissionCallback = _MissionCallback
 
 type MissionParameter = _MissionParameter
 
-同步远程任务列表时所需的参数对象，包含deviceId、fixConflict和tag等字段。作为[startSyncRemoteMissions](js-apis-distributedMissionManager-sys.md#distributedmissionmanagerstartsyncremotemissions)的入参。
+同步远程任务列表时所需的参数对象，包含deviceId、fixConflict和tag等字段。作为[startSyncRemoteMissions()](js-apis-distributedMissionManager-sys.md#distributedmissionmanagerstartsyncremotemissions)的入参。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
@@ -891,7 +891,7 @@ type MissionParameter = _MissionParameter
 
 type MissionDeviceInfo = _MissionDeviceInfo
 
-注册任务状态监听时所需的设备信息对象，包含deviceId等设备标识符字段。作为[registerMissionListener](js-apis-distributedMissionManager-sys.md#distributedmissionmanagerregistermissionlistener)的入参。
+注册任务状态监听时所需的设备信息对象，包含deviceId等设备标识符字段。作为[registerMissionListener()](js-apis-distributedMissionManager-sys.md#distributedmissionmanagerregistermissionlistener)的入参。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 

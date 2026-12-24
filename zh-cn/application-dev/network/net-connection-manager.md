@@ -120,7 +120,7 @@
    // 订阅连接状态变化
    conn.register((err: BusinessError, data: void) => {
      // ...
-       hilog.error(0x0000, 'testTag', 'Error occurred during connection:', JSON.stringify(err));
+       hilog.error(0x0000, 'testTag', 'Error occurred during connection: %{public}s', JSON.stringify(err));
        // ...
    });
    ```
@@ -133,7 +133,7 @@
    // 当不使用该网络时，可以调用该对象的unregister()方法，取消订阅。
    conn.unregister((err: BusinessError, data: void) => {
      if (err) {
-       hilog.error(0x0000, 'testTag', 'Error occurred during unsubscription:', JSON.stringify(err));
+       hilog.error(0x0000, 'testTag', 'Error occurred during unsubscription: %{public}s', JSON.stringify(err));
      } else {
        // ...
        hilog.info(0x0000, 'testTag', 'Network connection disconnected.');
@@ -386,6 +386,7 @@ try {
     // 从@kit.NetworkKit中导入connection命名空间。
     import { connection } from '@kit.NetworkKit';
     import { hilog } from '@kit.PerformanceAnalysisKit';
+    import { BusinessError } from '@kit.BasicServicesKit';
     // ...
       getAllNetworks() {
         // 调用getAllNets,获取所有处于连接状态的网络列表(Array<NetHandle>)。
@@ -399,14 +400,20 @@ try {
               // 循环获取网络列表每个netHandle对应网络的能力信息
               connection.getNetCapabilities(item).then((data: connection.NetCapabilities) => {
                 hilog.info(0x0000, 'testTag', 'getNetCapabilities get data: ' + JSON.stringify(data));
+              }).catch((error: BusinessError) => {
+                hilog.error(0x0000, 'testTag', 'getNetCapabilities error: ' + JSON.stringify(error));
               });
     
               // 循环获取网络列表每个netHandle对应的网络的连接信息
               connection.getConnectionProperties(item).then((data: connection.ConnectionProperties) => {
                 hilog.info(0x0000, 'testTag', 'getConnectionProperties get data: ' + JSON.stringify(data));
+              }).catch((error: BusinessError) => {
+                hilog.error(0x0000, 'testTag', 'getConnectionProperties error: ' + JSON.stringify(error));
               });
             }
           }
+        }).catch((error: BusinessError) => {
+          hilog.error(0x0000, 'testTag', 'getAllNets error: ' + JSON.stringify(error));
         });
       }
     ```
@@ -435,31 +442,36 @@ try {
     import { hilog } from '@kit.PerformanceAnalysisKit';
     // ...
         // 获取默认激活的数据网络。
-        let netHandle = connection.getDefaultNetSync();
-        if (!netHandle || netHandle.netId === 0) {
-          hilog.error(0x0000, 'testTag', 'getDefaultNetSync fail');
-          // ...
-        } else {
-          hilog.info(0x0000, 'testTag', 'default network: ' + JSON.stringify(netHandle));
-          // 获取netHandle对应网络的能力信息。
-          let netCapabilities = connection.getNetCapabilitiesSync(netHandle);
-          let cap = netCapabilities.networkCap;
-          hilog.info(0x0000, 'testTag', 'network capabilities: ' + JSON.stringify(netCapabilities));
-          // 判断网络是否可以访问互联网。
-          if (cap?.includes(connection.NetCap.NET_CAPABILITY_CHECKING_CONNECTIVITY)) {
-            // 正在验证网络连通性，请稍后重试。
-            hilog.info(0x0000, 'testTag', 'default network is checking, please try again later');
+        try {
+          let netHandle = connection.getDefaultNetSync();
+          if (!netHandle || netHandle.netId === 0) {
+            hilog.error(0x0000, 'testTag', 'getDefaultNetSync fail');
+            // ...
           } else {
-            if (cap?.includes(connection.NetCap.NET_CAPABILITY_VALIDATED)) {
-              // 网络连通性验证成功，当前默认网络可以访问互联网。
-              hilog.info(0x0000, 'testTag', 'default network is validated');
-              // ...
+            hilog.info(0x0000, 'testTag', 'default network: ' + JSON.stringify(netHandle));
+            // 获取netHandle对应网络的能力信息。
+            let netCapabilities = connection.getNetCapabilitiesSync(netHandle);
+            let cap = netCapabilities.networkCap;
+            hilog.info(0x0000, 'testTag', 'network capabilities: ' + JSON.stringify(netCapabilities));
+            // 判断网络是否可以访问互联网。
+            if (cap?.includes(connection.NetCap.NET_CAPABILITY_CHECKING_CONNECTIVITY)) {
+              // 正在验证网络连通性，请稍后重试。
+              hilog.info(0x0000, 'testTag', 'default network is checking, please try again later');
             } else {
-              // 网络连通性验证失败，当前默认网络不可以访问互联网。
-              hilog.info(0x0000, 'testTag', 'default network is not validated');
-              // ...
+              if (cap?.includes(connection.NetCap.NET_CAPABILITY_VALIDATED)) {
+                // 网络连通性验证成功，当前默认网络可以访问互联网。
+                hilog.info(0x0000, 'testTag', 'default network is validated');
+                // ...
+              } else {
+                // 网络连通性验证失败，当前默认网络不可以访问互联网。
+                hilog.info(0x0000, 'testTag', 'default network is not validated');
+                // ...
+              }
             }
           }
+        } catch (err) { 
+          let error = err as BusinessError; 
+          hilog.error(0x0000, 'testTag', `getDefaultNetSync/getNetCapabilitiesSync error: code: ${error.code}, message: ${error.message}`);
         }
     ```
 

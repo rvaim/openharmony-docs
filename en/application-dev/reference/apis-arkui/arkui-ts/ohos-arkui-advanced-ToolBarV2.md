@@ -758,7 +758,7 @@ When toolbar space is insufficient, the title width is compressed first; when sp
 
 constructor(options?: ToolBarV2TitleOptions)
 
-Constructor of **ToolbarV2TitleConfigs**.
+Constructor of **ToolBarV2TitleConfigs**.
 
 **Since:** 26.1.0
 

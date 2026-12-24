@@ -114,8 +114,8 @@ httpRequest.request(// Enter the URL of the HTTP request. The URL can contain pa
     maxRedirects: 30, // Optional. The default value is 30. This field is supported since API version 23.
     sniHostName: "www.example.com", // Optional. This field is supported since API version 23.
     reuseConnections: true, // Optional. The default value is **true**. This field is supported since API version 26.0.0.
-    inactivityMs: 0, // Optional. The default value is 0, which means no limit. This filed is supported since API version 26.0.0.
-    usingSocks5Proxy: { // Optional. The SOCKS5 proxy is not used by default. This filed is supported since API version 26.0.0. If this field is specified, the usingProxy field does not take effect.
+    inactivityMs: 0, // Optional. The default value is 0, which means no limit. This field is supported since API version 26.0.0.
+    usingSocks5Proxy: { // Optional. The SOCKS5 proxy is not used by default. This field is supported since API version 26.0.0. If this field is specified, the usingProxy field does not take effect.
       host: 'host', // Host name of the SOCKS5 proxy server. This field is supported since API version 26.0.0.
       port: 1080, // Port of the SOCKS5 proxy server. This field is supported since API version 26.0.0.
       username: 'username', // Optional. User name for SOCKS5 proxy authentication. This field is supported since API version 26.0.0.
@@ -1450,7 +1450,7 @@ Defines an HTTP request method.
 | :------ | ------- | :------------------ |
 | OPTIONS | "OPTIONS" | Describes the communication options for the target resource.<br/>**Atomic service API:** This API can be used in atomic services since API version 11. |
 | GET     | "GET"     | Requests a representation of the specified resource. Requests using **GET** should only retrieve data and should not contain a request body.<br/>**Atomic service API:** This API can be used in atomic services since API version 11. |
-| HEAD    | "HEAD"    | Requests or a response identical to that of a **GET** request, but without the response body.<br/>**Atomic service API:** This API can be used in atomic services since API version 11. |
+| HEAD    | "HEAD"    | Requests a response identical to that of a **GET** request, but without the response body.<br/>**Atomic service API:** This API can be used in atomic services since API version 11. |
 | POST    | "POST"    | Submits an entity to the specified resource, often causing a change in state on the server.<br/>**Atomic service API:** This API can be used in atomic services since API version 11. |
 | PUT     | "PUT"     | Replaces all current representations of the target resource with the request content.<br/>**Atomic service API:** This API can be used in atomic services since API version 11. |
 | DELETE  | "DELETE"  | Deletes the specified resource.<br/>**Atomic service API:** This API can be used in atomic services since API version 11. |
@@ -1694,7 +1694,7 @@ When using these keywords, ensure that the response header is correctly configur
 
 - `private`: indicates that the response can be cached only by a single user and cannot be used as a shared cache (that is, the response cannot be cached by the proxy server).
 
-- `must-revalidate`: indicates that a resource must be revalidated with the origin server once it has become stable.
+- `must-revalidate`: indicates that a resource must be revalidated with the origin server once it has become stale.
 
 - **`no-transform`**: indicates that the proxy server is not allowed to modify the response content.
 

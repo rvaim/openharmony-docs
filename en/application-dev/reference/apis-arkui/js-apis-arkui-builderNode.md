@@ -5,7 +5,7 @@
 <!--Designer: @sunbees-->
 <!--Tester: @khq-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=0ade3bea7748333e85428e30651ba8b6f27a27e4 translatedAt=2026-11-18T09:29:59.171Z pushedAt=2026-11-20T07:03:19.841Z nl=1 -->
+<!-- md-trans-meta sourceCommit=158f993c6946b32120635db15f156abac0737b93 translatedAt=2026-12-18T11:41:54.155Z pushedAt=2026-12-21T07:56:59.737Z nl=1 -->
 
 The **BuilderNode** module provides APIs for a BuilderNode – a custom node that can be used to mount built-in components. A BuilderNode can be used only as a leaf node. It supports generating a component tree through **@Builder**, implementing component reuse and recycling, cross-node event posting, and state synchronization. It is suitable for scenarios where custom component nodes are dynamically created and managed within applications. For details, see [BuilderNode Development](../../ui/arkts-user-defined-arktsNode-builderNode.md). For best practices, see [Dynamic Component Creation: Dynamically Adding, Updating, and Deleting Components](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/arkts-ui-component-dynamic-creation#dynamically-adding-updating-and-deleting-components).
 
@@ -1618,7 +1618,9 @@ Before calling this API, you need to convert the value of **event** to the corre
 >
 > - The **postTouchEvent** API needs to provide the gesture coordinates relative to the local coordinates of the target component, and the **postInputEventWithStrategy** API needs to provide the gesture coordinates relative to the window coordinates of the target component.
 >
-> - The same event can be forwarded multiple times.<!--Del--> This API cannot be called by [UIExtensionComponent](arkui-ts/ts-container-ui-extension-component-sys.md).<!--DelEnd-->
+> - The same event can be forwarded multiple times.<!--Del--> This API cannot be called by [UIExtensionComponent](arkui-ts/ts-container-ui-extension-component-sys.md).<!--DelEnd-->.
+>
+> - When [hitTestBehavior](arkui-ts/ts-universal-attributes-hit-test-behavior.md#hittestbehavior) of the component is set to **HitTestMode.Transparent**, do not continue to use **postInputEventWithStrategy**; otherwise, the event sequence will be abnormal.
 
 **Model restriction**: This API can be used only in the stage model.
 

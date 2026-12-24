@@ -5,7 +5,7 @@
 <!--Designer: @sunbees-->
 <!--Tester: @liuli0427-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=dbda7514fc4d743a6408faca2950d6a1c0cb2262 translatedAt=2026-11-03T06:40:05.541Z pushedAt=2026-11-03T07:59:21.295Z nl=1 -->
+<!-- md-trans-meta sourceCommit=d031aa9aa2cb0bc8c33e484f15bddb112a846221 translatedAt=2026-12-23T01:24:35.386Z pushedAt=2026-12-23T01:49:08.191Z nl=1 -->
 
 This topic addresses common issues related to imperative nodes.
 
@@ -25,7 +25,7 @@ Go to the error log as prompted, view the error cause, and rectify the fault. Fo
 
 **Sample Code**
 
-This example demonstrates a scenario where FrameNode throws a [dispose](../reference/apis-arkui/js-apis-arkui-frameNode.md#dispose12) exception. After the sample code is executed, a JS crash error is reported. Refer to the animation below to jump to the specific error scenario. The error cause is that [getMeasuredSize](../reference/apis-arkui/js-apis-arkui-frameNode.md#getmeasuredsize12) cannot be called after **dispose** is called. In this example, deleting the code related to **dispose** will allow the application to run normally.
+This example demonstrates a scenario where FrameNode throws a [dispose](../reference/apis-arkui/js-apis-arkui-frameNode.md#dispose12) exception. After the sample code is executed, a JS crash error is reported. Refer to the fault log in the figure below, which indicates that the error cause is that [getMeasuredSize](../reference/apis-arkui/js-apis-arkui-frameNode.md#getmeasuredsize12) cannot be called after **dispose** is called. In this example, deleting the code related to **dispose** will allow the application to run normally.
 
 ```ts
 import { NodeController, FrameNode } from '@kit.ArkUI';

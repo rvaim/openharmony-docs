@@ -66,6 +66,8 @@ Allows an application to add, remove, and modify **Contacts**.
 
 **Authorization mode**: user_grant
 
+**Supported devices**: phones | TVs | wearables | PCs/2-in-1 devices | tablets | cars | smarthomehosts
+
 **Since**: 8
 
 ## ohos.permission.READ_AUDIO
@@ -176,7 +178,7 @@ Allows extended peripheral drivers to access the USB DDK interfaces to implement
 
 **Authorization mode**: system_grant
 
-**Since**: 11
+**Since**: 10
 
 ## ohos.permission.ACCESS_DDK_HID
 

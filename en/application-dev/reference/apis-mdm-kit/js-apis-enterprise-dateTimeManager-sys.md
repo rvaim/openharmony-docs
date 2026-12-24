@@ -112,7 +112,7 @@ Sets the system time. This API uses a promise to return the result.
 
 | Type  | Description                                 |
 | ----- | ----------------------------------- |
-| Promise\<void> | Promise that returns no value. If the operations fails, an error object is thrown.|
+| Promise\<void> | Promise that returns no value. If the operation fails, an error object is thrown.|
 
 **Error codes**
 

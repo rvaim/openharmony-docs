@@ -12,7 +12,7 @@ To assemble the basic elements of a page, you need a container component. The &l
 
 ## &lt;List&gt;
 
-If you use &lt;div&gt; repeatedly to render a complex page, frame freezing may occur. In this case, use the &lt;list&gt; component instead of &lt;div&gt; to lay out list items, which provides a smooth list scrolling. Note that &lt;list&gt; supports only &lt;list-item&gt; as it child components. The following is an example:
+If you use &lt;div&gt; repeatedly to render a complex page, frame freezing may occur. In this case, use the &lt;list&gt; component instead of &lt;div&gt; to lay out list items, which provides a smooth list scrolling. Note that &lt;list&gt; supports only &lt;list-item&gt; as its child components. The following is an example:
 
 ```html
 <!-- xxx.hml -->

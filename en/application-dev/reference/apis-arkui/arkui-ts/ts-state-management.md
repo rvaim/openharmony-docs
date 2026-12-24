@@ -1876,7 +1876,7 @@ Provides the capability to query device environment states. It can inject system
 
 static envProp&lt;S&gt;(key: string, value: S): boolean
 
-Stores the built-in environment variable key of [Environment](../../../ui/state-management/arkts-environment.md) into [AppStorage](../../../ui/state-management/arkts-appstorage.md). If the value of the environment variable key is not found in AppStorage, the default value is used and stored in AppStorage. If the value is successfully stored, **true** is returned. If the value of the environment variable key already exists in AppStorage, **false** is returned.
+Stores the built-in environment variable key of [Environment](../../../ui/state-management/arkts-environment.md) into [AppStorage](../../../ui/state-management/arkts-appstorage.md). If the value of the environment variable key is not found in the system, the default value is used and stored in AppStorage. If the value is successfully stored, **true** is returned. If the value of the environment variable key already exists in AppStorage, **false** is returned.
 
 If **envProp** is not called, reading environment variables directly from AppStorage will fail to obtain the corresponding environment variable values. You are advised to call this API at application startup.
 
@@ -1958,7 +1958,7 @@ let keys: Array<string> = Environment.keys(); // keys contains accessibilityEnab
 
 static EnvProp&lt;S&gt;(key: string, value: S): boolean
 
-Stores the built-in environment variable key of [Environment](../../../ui/state-management/arkts-environment.md) into [AppStorage](../../../ui/state-management/arkts-appstorage.md). If the value of the environment variable key is not found in AppStorage, the default value is used and stored in AppStorage. If the value is successfully stored, **true** is returned. If the value of the environment variable key already exists in AppStorage, **false** is returned.
+Stores the built-in environment variable key of [Environment](../../../ui/state-management/arkts-environment.md) into [AppStorage](../../../ui/state-management/arkts-appstorage.md). If the value of the environment variable key is not found in the system, the default value is used and stored in AppStorage. If the value is successfully stored, **true** is returned. If the value of the environment variable key already exists in AppStorage, **false** is returned.
 
 If **EnvProp** is not called, reading environment variables directly from AppStorage will fail to obtain the corresponding environment variable values. You are advised to call this API at application startup.
 

@@ -38,8 +38,6 @@ message = 'Hello, ArkTS';
 
 与`let`不同，`const`声明的绑定不可重新赋值，但对于引用类型，对象内部属性仍可修改。
 
-<!-- @[ts_const_reassignment](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Basics.ts) -->
-
 ``` TypeScript
 const MAX_SIZE: number = 100;
 const APP_NAME: string = 'MyApp';
@@ -56,8 +54,6 @@ numbers = [5, 6];          // 编译错误
 ### 命名
 
 标识符由字母、数字、下划线和`$`组成，不能以数字开头，不能使用[保留关键字](#保留关键字)。变量、类、常量等各场景的命名约定详见[ArkTS编程规范](arkts-coding-style-guide.md#命名)。
-
-<!-- @[ts_illegal_naming](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Basics.ts) -->
 
 ``` TypeScript
 // 合法命名
@@ -235,7 +231,6 @@ let tiRatio = 3.14;  // 推断为number（宽泛类型）
 
 ``` TypeScript
 let tiMixed = [0, 1, null]; // 自动推断为(number | null)[]，无需显式标注
-let tiNames: string[] = ['Alice', 'Bob'];      // 推断为string[]
 ```
 
 如果数组中某个元素的类型无法推导（如未标注类型的对象字面量），类型推断会失败，需要开发者显式标注数组类型，或对元素进行类型断言后再放入数组。

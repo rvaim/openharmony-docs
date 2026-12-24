@@ -136,7 +136,7 @@ try {
 
 getWorkStatus(workId: number, callback : AsyncCallback\<WorkInfo>): void
 
-Obtains the information a deferred task. This API uses an asynchronous callback to return the result.
+Obtains the information of a deferred task. This API uses an asynchronous callback to return the result.
 
 **System capability**: SystemCapability.ResourceSchedule.WorkScheduler
 
@@ -178,7 +178,7 @@ workScheduler.getWorkStatus(50, (error: BusinessError, res: workScheduler.WorkIn
 
 getWorkStatus(workId: number): Promise\<WorkInfo>
 
-Obtains the information a deferred task. This API uses a promise to return the result.
+Obtains the information of a deferred task. This API uses a promise to return the result.
 
 **System capability**: SystemCapability.ResourceSchedule.WorkScheduler
 
@@ -227,7 +227,7 @@ Obtains all the deferred tasks. This API uses an asynchronous callback to return
 
 > **NOTE**
 >
-> This API is supported since API version 9 and deprecated since API version 10. You are advised to use [obtainAllWorks<sup>10+<sup>](#workschedulerobtainallworks10) instead.
+> This API is supported since API version 9 and deprecated since API version 10. You are advised to use [obtainAllWorks<sup>10+</sup>](#workschedulerobtainallworks10) instead.
 
 **System capability**: SystemCapability.ResourceSchedule.WorkScheduler
 
@@ -369,7 +369,7 @@ try {
 
 isLastWorkTimeOut(workId: number, callback : AsyncCallback\<void>): boolean
 
-> This API is supported since API version 9 and deprecated since API version 10. You are advised to use [isLastWorkTimeOut<sup>10+<sup>](#workschedulerislastworktimeout10) instead.
+> This API is supported since API version 9 and deprecated since API version 10. You are advised to use [isLastWorkTimeOut<sup>10+</sup>](#workschedulerislastworktimeout10) instead.
 
 Checks whether the last execution of a task timed out. This API uses an asynchronous callback to return the result.
 
@@ -550,7 +550,7 @@ Enumerates the charging types that trigger deferred task callback.
 | Name                       | Value | Description                  |
 | ------------------------- | ---- | -------------------- |
 | CHARGING_PLUGGED_ANY      | 0    | Any charging type.|
-| CHARGING_PLUGGED_AC       | 1    | DC charging.   |
+| CHARGING_PLUGGED_AC       | 1    | AC charging.   |
 | CHARGING_PLUGGED_USB      | 2    | USB charging.    |
 | CHARGING_PLUGGED_WIRELESS | 3    | Wireless charging.   |
 

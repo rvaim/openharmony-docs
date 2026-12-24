@@ -1122,7 +1122,7 @@ hidumper: invalid arg: --fd and --thread cannot be used together
 
 ## Querying Network Information
 
-Run the **hidumper --net** command to obtain the network traffic information, network interface statistics, network port statistics, IP information, iptable information, and binder information. This capability is implemented by running system commands such as **netstat**, **ifconfig**, and **iptables**.
+Run the **hidumper --net** command to obtain the network traffic information, network interface statistics, network port statistics, IP information, iptables information, and binder information. This capability is implemented by running system commands such as **netstat**, **ifconfig**, and **iptables**.
 
 The output is as follows:
 
@@ -1611,7 +1611,7 @@ StopIpcStatistics pid:1473 success
 
 ## Compressing Exported Information
 
-HiDiumper provides the **--zip** command to export any type of exported information into a ZIP file in **/data/log/hidumper**. This command can be combined with other commands, and the file is named with the current timestamp, as shown in the following example.
+HiDumper provides the **--zip** command to export any type of exported information into a ZIP file in **/data/log/hidumper**. This command can be combined with other commands, and the file is named with the current timestamp, as shown in the following example.
 
 ```shell
 $ hidumper --zip

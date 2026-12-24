@@ -160,7 +160,7 @@ protected constructor()
 
 ## WritableEnvKey
 
-定义可写的系统环境变量Key集合，用于通过@Env装饰器获取对应的系统环境变量。可通过[WithEnv](./ts-container-with-env.md)中的[env](./ts-container-with-env.md#env)方法设置局部环境变量值以影响后代组件渲染，具体示例请参见[示例2（设置局部布局方向）](./ts-container-with-env.md#示例2设置局部布局方向)。
+定义可写的系统环境变量Key集合，用于通过@Env装饰器获取对应的系统环境变量。可通过[WithEnv](./ts-container-with-env.md)中的[env()](./ts-container-with-env.md#env)方法设置局部环境变量值以影响后代组件渲染，具体示例请参见[示例2（设置局部布局方向）](./ts-container-with-env.md#示例2设置局部布局方向)。
 
 **起始版本：** 26.0.0
 
@@ -172,8 +172,8 @@ protected constructor()
 
 | 名称 | 类型 | 只读 | 可选 | 说明                                                                                              |
 | -------- | -------- | -------- | -------- |-------------------------------------------------------------------------------------------------|
-| DIRECTION | [WritableSystemEnvKey](#writablesystemenvkeyt)\<Direction\>| 是 | 否 |布局方向系统环境变量参数，可作为[WithEnv](./ts-container-with-env.md)的[env](./ts-container-with-env.md#env)方法和[\@Env](#env)的参数用于指代布局方向的系统环境变量。|
-| FONT_SCALE | [WritableSystemEnvKey](#writablesystemenvkeyt)\<number\> | 是 | 否 |字体缩放倍数系统环境变量参数，可作为[WithEnv](./ts-container-with-env.md)的[env](./ts-container-with-env.md#env)方法和[\@Env](#env)的参数用于指代字体缩放倍数的系统环境变量。|
+| DIRECTION | [WritableSystemEnvKey](#writablesystemenvkeyt)\<Direction\>| 是 | 否 |布局方向系统环境变量参数，可作为[WithEnv](./ts-container-with-env.md)的[env()](./ts-container-with-env.md#env)方法和[\@Env](#env)的参数用于指代布局方向的系统环境变量。|
+| FONT_SCALE | [WritableSystemEnvKey](#writablesystemenvkeyt)\<number\> | 是 | 否 |字体缩放倍数系统环境变量参数，可作为[WithEnv](./ts-container-with-env.md)的[env()](./ts-container-with-env.md#env)方法和[\@Env](#env)的参数用于指代字体缩放倍数的系统环境变量。|
 
 ## ReadonlyEnvKey
 

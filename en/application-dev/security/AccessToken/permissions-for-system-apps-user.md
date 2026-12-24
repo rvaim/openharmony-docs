@@ -330,3 +330,17 @@ Allows an application to obtain the content on the screen.
 **Supported devices**: phones | PCs/2-in-1 devices | tablets | cars
  
 **Since**: 26.0.0
+
+## ohos.permission.AGENT_FILE_ACCESS
+
+Allows the system agent to access public data files.
+
+**Permission level**: system_basic
+
+**Authorization mode**: user_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | tablets
+
+**Since**: 26.0.0

@@ -266,7 +266,7 @@ Returned result:
         "stateVariableName": "age",
         "owningComponentOrClassName": "TrackUser",
         "owningComponentId": -1,
-        // Information about the component associated with the name property of the object.
+        // Information about the component associated with the age property of the object.
         "dependentInfo": [{
             "elementName": "Text",
             "elementId": 11
@@ -421,7 +421,7 @@ Returned result:
         "stateVariableName": "age",
         "owningComponentOrClassName": "LocalUser",
         "owningComponentId": -1,
-        // Information about the component associated with the name property of the object.
+        // Information about the component associated with the age property of the object.
         "dependentInfo": [{
             "elementId": 7,
             "elementName": "Text"
@@ -813,7 +813,7 @@ The returned result is as follows, indicating that this.styleList[i] is an obser
 
 ### UI Refresh Failure Due to Data Reset
 
-In the [UI Is Not Refreshed Due to Data Reset](./arkts-state-management-faq-inner-class.md#ui-is-not-refreshed-due-to-data-reset), use the **canBeObserved** API to locate the cause of the UI refresh failure.
+In the [UI Is Not Refreshed Due to Data Reset](./arkts-state-management-faq-inner-class.md#ui-is-not-refreshed-due-to-data-reset) case, use the **canBeObserved** API to locate the cause of the UI refresh failure.
 
 In the **X** button of the counter-example, before modifying the object property, call the **canBeObserved** API to check whether the object can be observed. The code is as follows:
 

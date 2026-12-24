@@ -83,7 +83,7 @@
 
 ## 样例代码
 
-<!-- @[certificate_management_development_guidance](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DeviceCertificateKit/CertificateManagement/entry/src/main/ets/samples/CertManagerPrivateCredSample.ets)  -->
+<!-- @[certificate_management_development_guidance](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DeviceCertificateKit/CertificateManagement/entry/src/main/ets/samples/CertManagerPrivateCredSample.ets)  --> 
 
 ``` TypeScript
 import { certificateManager } from '@kit.DeviceCertificateKit';
@@ -95,17 +95,17 @@ async function privateCredSample() {
   let keystoreBase64Str = 'MIIMJgIBAzCCC+AGCSqGSIb3DQEHAaCCC9EEggvNMIILyTCCBW4GCSqGSIb3DQEH' +
     // ...
     'G615kxCjeS6uixCHuij3pgQUhHiChcSeohRPrVkVPSPmYr9tjAYCAgQA';
-  /* 凭据数据转换为Uint8Array，凭据数据为der格式 */
+  /* 凭据数据转换为Uint8Array，凭据数据为P12格式 */
   let keystore: Uint8Array = new util.Base64Helper().decodeSync(keystoreBase64Str);
 
   /* 安装凭据对应的密码，业务赋值。 */
   let keystorePwd: string = 'huawei';
-  let appKeyUri: string = '';
+  let keyUri: string = '';
   try {
     /* 安装应用证书凭据。 */
     const res: certificateManager.CMResult = await certificateManager.installPrivateCertificate(keystore, keystorePwd, 'testPriCredential');
-    appKeyUri = (res.uri != undefined) ? res.uri : '';
-    console.info(`InstallPrivateCertificate success appKeyUri: ${appKeyUri}`);
+    keyUri = (res.uri != undefined) ? res.uri : '';
+    console.info(`InstallPrivateCertificate success keyUri: ${keyUri}`);
   } catch (err) {
     let e: BusinessError = err as BusinessError;
     console.error(`Failed to install private certificate. Code: ${e.code}, message: ${e.message}`);
@@ -113,7 +113,7 @@ async function privateCredSample() {
 
   try {
     /* 获取应用证书凭据。 */
-    let res: certificateManager.CMResult = await certificateManager.getPrivateCertificate(appKeyUri);
+    let res: certificateManager.CMResult = await certificateManager.getPrivateCertificate(keyUri);
     if (res === undefined || res.credential == undefined) {
       console.error('The result of getting private certificate is undefined.');
     } else {
@@ -138,7 +138,7 @@ async function privateCredSample() {
     };
 
     /* 签名。 */
-    const signHandle: certificateManager.CMHandle = await certificateManager.init(appKeyUri, signSpec);
+    const signHandle: certificateManager.CMHandle = await certificateManager.init(keyUri, signSpec);
     await certificateManager.update(signHandle.handle, srcData);
     const signResult: certificateManager.CMResult = await certificateManager.finish(signHandle.handle);
 
@@ -150,7 +150,7 @@ async function privateCredSample() {
     };
 
     /* 验签。 */
-    const verifyHandle: certificateManager.CMHandle = await certificateManager.init(appKeyUri, verifySpec);
+    const verifyHandle: certificateManager.CMHandle = await certificateManager.init(keyUri, verifySpec);
     await certificateManager.update(verifyHandle.handle, srcData);
     const verifyResult = await certificateManager.finish(verifyHandle.handle, signResult.outData);
     console.info('Succeeded in signing and verifying.');
@@ -161,7 +161,7 @@ async function privateCredSample() {
 
   try {
     /* 删除应用证书凭据。 */
-    await certificateManager.uninstallPrivateCertificate(appKeyUri);
+    await certificateManager.uninstallPrivateCertificate(keyUri);
   } catch (err) {
     let e: BusinessError = err as BusinessError;
     console.error(`Failed to uninstall private certificate. Code: ${e.code}, message: ${e.message}`);

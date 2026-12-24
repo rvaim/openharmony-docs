@@ -95,7 +95,7 @@ js_rawheap_translator --translate <input.rawheap> [--translate-out <output.heaps
 | 选项 | 必选 | 描述 |
 | -------- | --- | ----------------- |
 | --translate <input.rawheap> | 是 | 需要解析的JS堆OOM时生成的.rawheap文件路径。 |
-| --translate-out <output.heapsnapshot> | 否 | 解析生成的heapsnapshot文件路径，路径必须具有读写权限。<br>参数缺省时，默认为当前执行命令的路径。<br>参数给定时，文件的后缀名必须是heapsnapshot。|
+| --translate-out <output.heapsnapshot> | 否 | 解析生成的heapsnapshot文件路径，路径必须具有写入权限。<br>参数缺省时，默认为当前执行命令的路径。<br>参数给定时，文件的后缀名必须是heapsnapshot。|
 | [v8 flags] | 否 | 可附加v8相关的命令行参数。 |
 
 ## 解析命令示例

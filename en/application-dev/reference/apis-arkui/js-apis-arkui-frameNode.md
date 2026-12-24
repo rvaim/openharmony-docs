@@ -5,7 +5,7 @@
 <!--Designer: @sunbees-->
 <!--Tester: @khq-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=7b156f24b91bbd7fe044191ff04a57b5763c5765 translatedAt=2026-11-18T09:37:40.158Z pushedAt=2026-11-23T02:26:24.656Z nl=1 -->
+<!-- md-trans-meta sourceCommit=614c8775f6c725096a3277be7e5b0459d6f937fa translatedAt=2026-12-18T11:41:52.553Z pushedAt=2026-12-21T08:05:41.746Z nl=1 -->
 
 **FrameNode** represents an entity node in the component tree, supporting capabilities such as node tree operations, custom drawing and layout, position query, and animation. It can be used by a [NodeController](./js-apis-arkui-nodeController.md) to mount a [BuilderNode](./js-apis-arkui-builderNode.md) (that holds the FrameNode) to a [NodeContainer](arkui-ts/ts-basic-components-nodecontainer.md) or mount a [RenderNode](./js-apis-arkui-renderNode.md) to another FrameNode. It is suitable for scenarios where component node trees need to be dynamically created and managed through code, enabling flexible UI composition and custom rendering requirements that cannot be directly met by declarative components.
 
@@ -261,6 +261,10 @@ See [Example of Node Operations](#example-of-node-operations).
 dispatchInputEvent(event: InputEventType, competitionStrategy?: CompetitionStrategy): boolean
 
 Dispatches an input event to the current FrameNode, with a specified competition policy. This API supports [TouchEvent](arkui-ts/ts-universal-events-touch.md#touchevent), [MouseEvent](arkui-ts/ts-universal-mouse-key.md#mouseevent), and [AxisEvent](arkui-ts/ts-universal-events-axis.md#axisevent). For **KeyEvent**, use [dispatchKeyEvent](#dispatchkeyevent) to dispatch.
+
+> **NOTE**
+>
+> - When [hitTestBehavior](arkui-ts/ts-universal-attributes-hit-test-behavior.md#hittestbehavior) of the component is set to **HitTestMode.Transparent**, do not continue to use **dispatchInputEvent**; otherwise, the event sequence will be abnormal.
 
 **Since**: 26.1.0
 
@@ -11799,7 +11803,7 @@ struct Index {
 
 ## Example of Adopting a Node as an Affiliate
 
-This example demonstrates how to adopt a node as an affiliate node using the [adoptChild](#adoptchild22) and [removeAdoptedChild](#removeadoptedchild22) APIs of FrameNode, supported since API version 22.
+This example demonstrates how to adopt a node as an affiliated node using the [adoptChild](#adoptchild22) and [removeAdoptedChild](#removeadoptedchild22) APIs of FrameNode, supported since API version 22.
 
 ```ts
 import { NodeController, FrameNode, UIContext } from '@kit.ArkUI';

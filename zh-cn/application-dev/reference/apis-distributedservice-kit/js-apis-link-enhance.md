@@ -191,7 +191,7 @@ try {
 
 stop():&nbsp;void
 
-使用完服务时，调用`stop`停止服务，停止后可以调用`start`重新开启服务。
+使用完服务时，调用`stop()`停止服务，停止后可以调用`start()`重新开启服务。
 
 **需要权限**：ohos.permission.DISTRIBUTED_DATASYNC
 
@@ -289,7 +289,7 @@ on(type: 'connectionAccepted', callback: Callback&lt;Connection&gt;): void
 **参数：**
 | 参数名       | 类型                                    | 必填   | 说明    |
 | --------- | ------------------------------------- | ---- | ----- |
-| type | string  | 是    |   事件回调类型，支持的事件为'connectionAccepted'，收到对端连接，触发该事件。   |
+| type | string  | 是    |   事件回调类型，支持的事件为`connectionAccepted`，收到对端连接，触发该事件。   |
 | callback | Callback&lt;[Connection](#connection)&gt; | 是    | 注册的回调函数，参数为连接对象[Connection](#connection)。收到对端连接，触发该事件。 |
 
 **错误码：**
@@ -345,7 +345,7 @@ off(type: 'connectionAccepted', callback?: Callback&lt;Connection&gt;): void
 
 | 参数名       | 类型                                    | 必填   | 说明    |
 | --------- | ------------------------------------- | ---- | ----- |
-| type | string  | 是    |   事件回调类型，支持的事件为'connectionAccepted'，收到对端连接，触发该事件。   |
+| type | string  | 是    |   事件回调类型，支持的事件为`connectionAccepted`，收到对端连接，触发该事件。   |
 | callback | Callback&lt;[Connection](#connection)&gt; | 否 | 注册的回调函数，参数为连接对象[Connection](#connection)。收到对端连接，触发该事件。需传入对应on方法最后一次注册的回调函数，用于取消该回调的订阅，默认缺省效果与传入行为一致。|
 
 **错误码：**
@@ -402,7 +402,7 @@ on(type: 'serverStopped', callback: Callback&lt;number&gt;): void
 
 | 参数名       | 类型                                    | 必填   | 说明    |
 | --------- | ------------------------------------- | ---- | ----- |
-| type | string | 是 | 事件回调类型，支持的事件为'serverStopped'，底层服务异常时触发。 |
+| type | string | 是 | 事件回调类型，支持的事件为`serverStopped`，底层服务异常时触发。 |
 | callback |Callback&lt;number&gt; | 是 | 注册的回调函数，当底层服务异常停止时触发，number为返回的错误码。 |
 
 **错误码：**
@@ -459,7 +459,7 @@ off(type: 'serverStopped', callback?: Callback&lt;number&gt;): void
 
 | 参数名       | 类型                                    | 必填   | 说明    |
 | --------- | ------------------------------------- | ---- | ----- |
-| type | string  | 是    |   事件回调类型，支持的事件为'serverStopped'，底层服务异常时触发。   |
+| type | string  | 是    |   事件回调类型，支持的事件为`serverStopped`，底层服务异常时触发。   |
 | callback | Callback&lt;number&gt;| 否 | 注册的回调函数，当底层服务异常停止时触发，number为返回的错误码。需传入对应on方法最后一次注册的回调函数，用于取消该回调的订阅，默认缺省效果与传入行为一致。 |
 
 **错误码：**
@@ -542,7 +542,7 @@ connect():&nbsp;void
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
 | 201      | Permission verification failed. The application does not have the permission required to call the API.|
-| 32390204 | The number of connection exceeds the limit. |
+| 32390204 | The number of connections exceeds the limit. |
 | 32390300 | Internal error. |
 
 **示例：**
@@ -796,7 +796,7 @@ on(type: 'connectResult', callback: Callback&lt;ConnectResult&gt;): void
 
 | 参数名       | 类型                                    | 必填   | 说明    |
 | --------- | ------------------------------------- | ---- | ----- |
-| type | string  | 是    |   事件回调类型，支持的事件为'connectResult'，完成`connect()`调用，触发该事件。   |
+| type | string  | 是    |   事件回调类型，支持的事件为`connectResult`，完成`connect()`调用，触发该事件。   |
 | callback | Callback&lt;[ConnectResult](#connectresult)&gt; | 是    | 注册的回调函数。完成`connect()`调用，触发该事件。    |
 
 **错误码：**
@@ -852,7 +852,7 @@ off(type: 'connectResult', callback?: Callback&lt;ConnectResult&gt;): void
 
 | 参数名       | 类型                                    | 必填   | 说明    |
 | --------- | ------------------------------------- | ---- | ----- |
-| type | string  | 是    |   事件回调类型，支持的事件为'connectResult'，完成`connect()`调用，触发该事件。   |
+| type | string  | 是    |   事件回调类型，支持的事件为`connectResult`，完成`connect()`调用，触发该事件。   |
 | callback | Callback&lt;[ConnectResult](#connectresult)&gt; | 否    | 注册的回调函数。完成`connect()`调用，触发该事件。需传入对应on方法最后一次注册的回调函数，用于取消该回调的订阅，默认缺省效果与传入行为一致。 |
 
 **错误码：**
@@ -908,7 +908,7 @@ on(type: 'disconnected', callback: Callback&lt;number&gt;): void
 
 | 参数名       | 类型                                    | 必填   | 说明    |
 | --------- | ------------------------------------- | ---- | ----- |
-| type | string  | 是    |   事件回调类型，支持的事件为'disconnected'，连接被动断开或底层异常断开时，触发该事件。   |
+| type | string  | 是    |   事件回调类型，支持的事件为`disconnected`，连接被动断开或底层异常断开时，触发该事件。   |
 | callback |  Callback&lt;number&gt;| 是 | 注册的回调函数，连接被动断开或底层异常断开时触发，number为返回的错误码。 |
 
 **错误码：**
@@ -961,7 +961,7 @@ off(type: 'disconnected', callback?: Callback&lt;number&gt;): void
 
 | 参数名       | 类型                                    | 必填   | 说明    |
 | --------- | ------------------------------------- | ---- | ----- |
-| type | string  | 是    |   事件回调类型，支持的事件为'disconnected'，连接被动断开或底层异常断开时，触发该事件。   |
+| type | string  | 是    |   事件回调类型，支持的事件为`disconnected`，连接被动断开或底层异常断开时，触发该事件。   |
 | callback | Callback&lt;number&gt; | 否   | 注册的回调函数，连接被动断开或底层异常断开时触发，number为返回的错误码。需传入对应on方法最后一次注册的回调函数，用于取消该回调的订阅，默认缺省效果与传入行为一致。 |
 
 **错误码：**
@@ -1017,7 +1017,7 @@ on(type: 'dataReceived', callback: Callback&lt;ArrayBuffer&gt;): void
 
 | 参数名       | 类型                                    | 必填   | 说明    |
 | --------- | ------------------------------------- | ---- | ----- |
-| type | string  | 是    |   事件回调类型，支持的事件为'dataReceived'，收到数据时，触发该事件。   |
+| type | string  | 是    |   事件回调类型，支持的事件为`dataReceived`，收到数据时，触发该事件。   |
 | callback | Callback&lt;[ArrayBuffer](../../arkts-utils/arraybuffer-object.md)&gt; | 是    | 回调函数，用于接收对端设备发送的数据。回调参数data为接收到的数据，类型为ArrayBuffer。收到数据时，触发该事件。 |
 
 **错误码：**
@@ -1071,7 +1071,7 @@ off(type: 'dataReceived', callback?: Callback&lt;ArrayBuffer&gt;): void
 
 | 参数名       | 类型                                    | 必填   | 说明    |
 | --------- | ------------------------------------- | ---- | ----- |
-| type | string  | 是    |   事件回调类型，支持的事件为'dataReceived'，收到数据时，触发该事件。   |
+| type | string  | 是    |   事件回调类型，支持的事件为`dataReceived`，收到数据时，触发该事件。   |
 | callback | Callback&lt;[ArrayBuffer](../../arkts-utils/arraybuffer-object.md)&gt; | 否    | 回调函数，用于接收对端设备发送的数据。回调参数data为接收到的数据，类型为ArrayBuffer。收到数据时，触发该事件。需传入对应on方法最后一次注册的回调函数，用于取消该回调的订阅，默认缺省效果与传入行为一致。 |
 
 **错误码：**

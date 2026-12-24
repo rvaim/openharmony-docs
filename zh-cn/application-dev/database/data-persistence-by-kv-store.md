@@ -23,24 +23,11 @@
 - 键值型数据库事件回调方法中不允许进行阻塞操作，例如修改UI组件。
 
 
-## 接口说明
-
-以下是键值型数据库持久化功能的相关接口，更多接口及使用方式请见[分布式键值数据库](../reference/apis-arkdata/js-apis-distributedKVStore.md)。
-
-| 接口名称 | 描述 | 
-| -------- | -------- |
-| createKVManager(config: KVManagerConfig): KVManager | 创建一个KVManager对象实例，用于管理数据库对象。 | 
-| getKVStore&lt;T&gt;(storeId: string, options: Options, callback: AsyncCallback&lt;T&gt;): void | 指定options和storeId，创建并得到指定类型的KVStore数据库。 | 
-| put(key: string, value: Uint8Array \| string \| number \| boolean, callback: AsyncCallback&lt;void&gt;): void | 添加指定类型的键值对到数据库。 | 
-| get(key: string, callback: AsyncCallback\<boolean \| string \| number \| Uint8Array>): void | 获取指定键的值。 | 
-| delete(key: string, callback: AsyncCallback&lt;void&gt;): void | 从数据库中删除指定键值的数据。 | 
-| closeKVStore(appId: string, storeId: string, callback: AsyncCallback&lt;void&gt;): void | 通过storeId的值关闭指定的分布式键值数据库。 | 
-| deleteKVStore(appId: string, storeId: string, callback: AsyncCallback&lt;void&gt;): void | 通过storeId的值删除指定的分布式键值数据库。 | 
-
-
 ## 开发步骤
 
-1. 若要使用键值型数据库，首先要使用createKVManager()方法获取一个KVManager实例，用于管理数据库对象。此处context获取以Stage模型为例，FA模型context的获取请见[context](../application-models/application-context-fa.md)，示例代码如下所示：
+更多接口及使用方式请见[@ohos.data.distributedKVStore (分布式键值数据库)](../reference/apis-arkdata/js-apis-distributedKVStore.md)。
+
+1. 若要使用键值型数据库，首先要使用[createKVManager()](../reference/apis-arkdata/js-apis-distributedKVStore.md#distributedkvstorecreatekvmanager)接口获取一个KVManager实例，用于管理数据库对象。此处context获取以Stage模型为例，FA模型context的获取请见[context](../application-models/application-context-fa.md)，示例代码如下所示：
 
    <!-- @[CreateKvManager](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/KvStore/KvStoreSamples/entry/src/main/ets/pages/KvStoreInterface.ets) --> 
    
@@ -79,7 +66,7 @@
      })
    ```
 
-2. 使用getKVStore()方法创建并获取键值数据库。示例代码如下所示：
+2. 使用[getKVStore()](../reference/apis-arkdata/js-apis-distributedKVStore.md#getkvstore)接口创建并获取键值数据库。示例代码如下所示：
 
    <!-- @[kv_store3](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/KvStore/KvStoreSamples/entry/src/main/ets/pages/KvStoreInterface.ets) --> 
    
@@ -139,7 +126,7 @@
    })
    ```
 
-3. 使用on()方法订阅分布式数据变化，如需关闭订阅分布式数据变化，调用[off('dataChange')](../reference/apis-arkdata/js-apis-distributedKVStore.md#offdatachange)关闭。示例代码如下所示：
+3. 使用[on('dataChange')](../reference/apis-arkdata/js-apis-distributedKVStore.md#ondatachange)接口订阅分布式数据变化，如需关闭订阅分布式数据变化，调用[off('dataChange')](../reference/apis-arkdata/js-apis-distributedKVStore.md#offdatachange)接口关闭。示例代码如下所示：
 
    <!-- @[kv_store12](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/KvStore/KvStoreSamples/entry/src/main/ets/pages/KvStoreInterface.ets) --> 
    
@@ -161,7 +148,7 @@
    })
    ```
 
-4. 调用put()方法向键值数据库中插入数据。示例代码如下所示：
+4. 调用[put()](../reference/apis-arkdata/js-apis-distributedKVStore.md#put)接口向键值数据库中插入数据。示例代码如下所示：
 
    <!-- @[kv_store4](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/KvStore/KvStoreSamples/entry/src/main/ets/pages/KvStoreInterface.ets) --> 
    
@@ -194,7 +181,7 @@
    >
    > 当Key值存在时，put()方法会修改其值，否则新增一条数据。
 
-5. 调用get()方法获取指定键的值。示例代码如下所示：
+5. 调用[get()](../reference/apis-arkdata/js-apis-distributedKVStore.md#get)接口获取指定键的值。示例代码如下所示：
 
    <!-- @[kv_store5](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/KvStore/KvStoreSamples/entry/src/main/ets/pages/KvStoreInterface.ets) --> 
    
@@ -221,7 +208,7 @@
    })
    ```
 
-6. 调用delete()方法删除指定键值的数据。示例代码如下所示：
+6. 调用[delete()](../reference/apis-arkdata/js-apis-distributedKVStore.md#delete)接口删除指定键值的数据。示例代码如下所示：
 
    <!-- @[kv_store6](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/KvStore/KvStoreSamples/entry/src/main/ets/pages/KvStoreInterface.ets) --> 
    
@@ -248,7 +235,7 @@
    })
    ```
 
-7. 调用closeKVStore()方法通过storeId的值关闭指定的分布式键值数据库。示例代码如下所示：
+7. 调用[closeKVStore()](../reference/apis-arkdata/js-apis-distributedKVStore.md#closekvstore)接口通过storeId的值关闭指定的分布式键值数据库。示例代码如下所示：
 
     <!-- @[kv_store10](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/KvStore/KvStoreSamples/entry/src/main/ets/pages/KvStoreInterface.ets) --> 
     
@@ -276,7 +263,7 @@
     })
     ```
 
-8. 调用deleteKVStore()方法通过storeId的值删除指定的分布式键值数据库。示例代码如下所示：
+8. 调用[deleteKVStore()](../reference/apis-arkdata/js-apis-distributedKVStore.md#deletekvstore)接口通过storeId的值删除指定的分布式键值数据库。示例代码如下所示：
 
     <!-- @[kv_store11](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/KvStore/KvStoreSamples/entry/src/main/ets/pages/KvStoreInterface.ets) --> 
     

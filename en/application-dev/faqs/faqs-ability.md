@@ -199,7 +199,7 @@ Use **Context.cacheDir** to obtain the cache directory of the application.
 
 **Solution**
 
-When a widget is created, a **FormAblity.ts** file is generated, which contains the widget lifecycle.
+When a widget is created, a **FormAbility.ts** file is generated, which contains the widget lifecycle.
 
 **References**
 
@@ -231,7 +231,7 @@ Third-party application cannot use **ServiceExtensionAbility** and **DataShareEx
 
 **Solution**
 
-Obtain them from the application context. Specifically, use **this.context.getApplicationContext.tempDir** i to obtain the **temp** path, and use **this.context.getApplicationContext.filesDir** to obtain the **files** path.
+Obtain them from the application context. Specifically, use **this.context.getApplicationContext.tempDir** to obtain the **temp** path, and use **this.context.getApplicationContext.filesDir** to obtain the **files** path.
 
 **References**
 
@@ -408,7 +408,7 @@ struct AbilityContextTest {
 
 **Symptom**
 
-A ServiceAbility is started by calling **featureAbility.startAbility()**. When the ServiceAbility attempts to start a continuous task, the error message {"code":201,"message":"BussinessError 201: Permission denied."} is reported.
+A ServiceAbility is started by calling **featureAbility.startAbility()**. When the ServiceAbility attempts to start a continuous task, the error message {"code":201,"message":"BusinessError 201: Permission denied."} is reported.
 
 **Solution**
 

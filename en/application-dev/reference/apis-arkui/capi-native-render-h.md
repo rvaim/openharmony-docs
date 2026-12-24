@@ -5,7 +5,7 @@
 <!--Designer: @wangyang2022-->
 <!--Tester: @sally__-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=2b8b7ab1b8e5c397a7d936a258e74cf5d142fb57 translatedAt=2026-12-16T09:02:12.005Z pushedAt=2026-12-18T06:29:06.326Z nl=1 -->
+<!-- md-trans-meta sourceCommit=36d8a2e56f15506d41b3043a16ea6d1b4f1e5156 translatedAt=2026-12-21T09:40:36.093Z pushedAt=2026-12-22T06:37:10.421Z nl=1 -->
 
 ## Overview
 
@@ -45,15 +45,15 @@ Declares the APIs of **NativeRender**, which allows you to create and manage ren
 | [ArkUI_CircleShape](./capi-arkui-nativemodule-arkui-circleshapeoption.md)               | ArkUI_CircleShapeOption                                | Defines a circle shape option, which is used to create a circle shape in **ArkUI_RenderNodeUtils** and configure the circle center coordinates and radius as the mask or clipping shape of the render node.      |
 | [ArkUI_RoundRectShape](./capi-arkui-nativemodule-arkui-roundrectshapeoption.md)               | ArkUI_RoundRectShapeOption                                | Defines a rounded rectangle shape option, which is used to configure a rounded rectangle shape and can be used to create a mask or clipping for a render node.      |
 | [ArkUI_CommandPath](./capi-arkui-nativemodule-arkui-commandpathoption.md)               | ArkUI_CommandPathOption                                | Defines a custom drawing path option, which is used to create a path-based mask or clipping effect for a render node.      |
-| [ArkUI_RenderNodeMaskOption](./capi-arkui-nativemodule-arkui-rendernodemaskoption.md)               | ArkUI_RenderNodeMaskOption                                | Defines a render node mask option, which is used to describe the mask area of a render node using a rectangle, rounded rectangle, circle, ellipse, or custom drawing path, and apply the mask to the render node as the input parameter of [OH_ArkUI_RenderNodeUtils_SetMask](capi-native-render-h.md#oh_arkui_rendernodeutils_setmask).      |
-| [ArkUI_RenderNodeClipOption](./capi-arkui-nativemodule-arkui-rendernodeclipoption.md)               | ArkUI_RenderNodeClipOption                                | Defines a render node clipping option, which is used to describe the clipping area of a render node using a rectangle, rounded rectangle, circle, ellipse, or custom drawing path, and apply the clipping to the render node as the input parameter of [OH_ArkUI_RenderNodeUtils_SetClip](capi-native-render-h.md#oh_arkui_rendernodeutils_setclip).      |
-| [ArkUI_RenderBlurStyleOption](./capi-arkui-nativemodule-arkui-rendernodeblurstyleoption.md)               | ArkUI_RenderBlurStyleOption                                | Defines a blur style configuration.      |
+| [ArkUI_RenderNodeMaskOption](./capi-arkui-nativemodule-arkui-rendernodemaskoption.md)               | ArkUI_RenderNodeMaskOption                                | Defines a render node mask option, which is used to describe the mask area of a render node using a rectangle, rounded rectangle, circle, ellipse, or custom drawing path, and applies the mask to the render node as the input parameter of [OH_ArkUI_RenderNodeUtils_SetMask](capi-native-render-h.md#oh_arkui_rendernodeutils_setmask).      |
+| [ArkUI_RenderNodeClipOption](./capi-arkui-nativemodule-arkui-rendernodeclipoption.md)               | ArkUI_RenderNodeClipOption                                | Defines a render node clipping option, which is used to describe the clipping area of a render node using a rectangle, rounded rectangle, circle, ellipse, or custom drawing path, and applies the clipping to the render node as the input parameter of [OH_ArkUI_RenderNodeUtils_SetClip](capi-native-render-h.md#oh_arkui_rendernodeutils_setclip).      |
+| [ArkUI_RenderBlurStyleOption](./capi-arkui-nativemodule-arkui-rendernodeblurstyleoption.md)               | ArkUI_RenderBlurStyleOption                                | Defines a blur style configuration.       |
 
 ### Enums
 
 | Name | Description |
 | -- | -- |
-| [OH_ArkUI_RenderNodeAttachPolicy](#oh_arkui_rendernodeattachpolicy) | Enumerates the attachment policies of child render nodes, which specify whether a child node and its complete render node subtree inherit the instance of the parent render node. |
+| [OH_ArkUI_RenderNodeAttachPolicy](#oh_arkui_rendernodeattachpolicy) | Enumerates the attachment policies of child render nodes, which specify whether the added child node and its complete render node subtree inherit the instance of the parent render node. |
 
 ### Functions
 
@@ -225,7 +225,7 @@ enum OH_ArkUI_RenderNodeAttachPolicy
 
 **Description**
 
-Enumerates the attachment policies of child render nodes, which specify whether a child node and its complete render node subtree inherit the instance of the parent render node.
+Enumerates the attachment policies of child render nodes, which specify whether the added child node and its complete render node subtree inherit the instance of the parent render node.
 
 **Since**: 26.1.0
 

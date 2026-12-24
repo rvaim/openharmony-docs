@@ -285,7 +285,7 @@ predicates.equalTo("NAME", "Rose").distinct();
 
 groupBy(fields: Array&lt;string&gt;): DataSharePredicates
 
-Creates a **DataSharePredicates** object group the records according to the specified fields.
+Creates a **DataSharePredicates** object to group the records according to the specified fields.
 
 Currently, only RDB store supports this predicate.
 

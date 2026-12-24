@@ -78,6 +78,49 @@ OH_AVScreenCapture_ReleaseCaptureStrategy(strategy);
 >
 > 从API版本26.0.1开始，当录屏模式设置为[OH_CaptureMode](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_capturemode).OH_CAPTURE_VIRTUAL_EXTENDED_SCREEN时，无论OH_AVScreenCapture_StrategyForPickerPopUp设置为任何值，都不会弹出Picker。
 
+### 设置HDR格式输出
+
+从API版本26.1.0开始，支持使用[OH_AVScreenCapture_StrategyForHDRCapture()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforhdrcapture)设置录屏是否以HDR格式输出图像。
+
+<!-- @[screenCapture_buffer_strategy_HDRCapture](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
+
+``` C++
+// enable值设为true，表示图像以HDR格式输出。enable值设为false，表示图像以SDR格式输出。默认为SDR格式输出。可根据实际需求选择合适取值。
+bool enable = true;
+OH_AVScreenCapture_CaptureStrategy* strategy = OH_AVScreenCapture_CreateCaptureStrategy();
+OH_AVScreenCapture_StrategyForHDRCapture(strategy, enable);
+OH_AVScreenCapture_SetCaptureStrategy(capture, strategy);
+OH_AVScreenCapture_ReleaseCaptureStrategy(strategy);
+```
+
+> **说明：**
+>
+> - 录屏存文件模式（[OH_DataType](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_datatype)取值为OH_CAPTURE_FILE）下开启HDR输出时，需设置[OH_VideoEncInfo](../../reference/apis-media-kit/capi-avscreencapture-oh-videoencinfo.md)的videoCodec为H265编码格式，否则会导致文件存储失败。
+>
+> - 开启HDR输出后，获取到的视频像素格式为RGBA1010102，可使用[OH_AVCapability_GetVideoSupportedPixelFormats](../../reference/apis-avcodec-kit/capi-native-avcapability-h.md#oh_avcapability_getvideosupportedpixelformats)查询设备是否支持该格式。
+
+在录屏取码流模式（[OH_DataType](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_datatype)配置为OH_ORIGINAL_STREAM）下开启HDR输出时，还需在视频编码器的format中配置HDR相关参数，包括视频色域（BT2020）、传递函数（HLG）、矩阵系数（BT2020_NCL）和编码档次（Main_10）。其中，Buffer模式与Surface模式的配置存在差异：Buffer模式下编码器输入像素格式需设置为RGBA1010102；Surface模式下像素格式由Surface决定，无需额外设置。
+
+<!-- @[screenCapture_buffer_strategy_HDRCaptureEncodeFormat](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
+
+``` C++
+// HDR输出时，编码参数需配置为BT2020色域、HLG传递函数、Main_10编码档次。
+// 视频色域，设置为BT2020。
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_COLOR_PRIMARIES, OH_ColorPrimary::COLOR_PRIMARY_BT2020);
+// 视频传递函数，设置为HLG。
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_TRANSFER_CHARACTERISTICS,
+    OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_HLG);
+// 视频矩阵系数，设置为BT2020_NCL。
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_MATRIX_COEFFICIENTS,
+    OH_MatrixCoefficient::MATRIX_COEFFICIENT_BT2020_NCL);
+// 编码档次，设置为Main_10。
+OH_AVFormat_SetIntValue(format, OH_MD_KEY_PROFILE, OH_HEVCProfile::HEVC_PROFILE_MAIN_10);
+// Buffer模式下，编码器输入像素格式需设置为RGBA1010102，由编码器内部转换为10bit；Surface模式下，像素格式由Surface决定，无需设置。
+if (!isSurface) {
+    OH_AVFormat_SetIntValue(format, OH_MD_KEY_PIXEL_FORMAT, AV_PIXEL_FORMAT_RGBA1010102);
+}
+```
+
 ## 设置旋转适配
 
 从API version 20开始支持设置旋转适配。

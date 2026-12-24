@@ -134,7 +134,7 @@ For the complete API description and sample code for transferring data over Near
 
     > **NOTE**
     >
-    > Repeatedly calling `writeData` may cause the send queue to become congested, resulting in send failures. It is recommended that you set the data send interval using `setInterval`, with a recommended interval of 10 ms. For details, see [NearLink FAQs > Why Does Calling writeData() Consecutively Cause Send Failures?](nearlink-faq-guide.md#why-does-calling-writedata-consecutively-cause-send-failures)).
+    > Repeatedly calling `writeData` may cause the send queue to become congested, resulting in send failures. It is recommended that you set the data send interval using `setInterval`, with a recommended interval of 10 ms. For details, see [NearLink FAQs > Why Does Calling writeData() Consecutively Cause Send Failures?](nearlink-faq-guide.md#why-does-calling-writedata-consecutively-cause-send-failures).
 
     <!-- @[datatransfer_write_data](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ConnectivityKit/NearLink/entry/src/main/ets/nearlink/pages/DataTransferPage.ets) -->
     

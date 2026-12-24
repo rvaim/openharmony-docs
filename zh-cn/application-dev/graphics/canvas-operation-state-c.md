@@ -17,7 +17,7 @@ status: active
 
 ## 场景介绍
 
-创建或获取Canvas画布之后，可以基于画布进一步地进行图形操作和状态处理。画布操作属于可选操作，开发者可以根据场景需要进行。需要先进行画布操作，再进行后续绘制，只有这样画布操作才有效果。
+创建或获取Canvas画布之后，可以基于画布进一步地进行图形操作和状态处理。画布操作属于可选操作，开发者可以根据场景需要进行操作。需要先进行画布操作，再进行后续绘制，只有这样画布操作才有效果。
 
 常见的画布操作如下：
 
@@ -109,6 +109,8 @@ OH_Drawing_RectDestroy(rect);
 
 - 旋转
 
+- 倾斜
+
 
 ### 接口说明
 
@@ -124,7 +126,7 @@ OH_Drawing_RectDestroy(rect);
 
 ### 平移
 
-使用OH_Drawing_MatrixCreateTranslation()接口实现画布平移。接口接受2个参数，分别为水平方向和垂直方向的平移量，单位为px。
+使用OH_Drawing_CanvasTranslate()接口实现画布平移。接口接受3个参数，分别为：画布Canvas对象、x轴方向的平移距离和y轴方向的平移距离。
 
 简单示例和示意图如下所示：
 
@@ -137,17 +139,14 @@ OH_Drawing_Brush* brush = OH_Drawing_BrushCreate();
 OH_Drawing_BrushSetColor(brush, OH_Drawing_ColorSetArgb(RGBA_MAX, RGBA_MAX, RGBA_MIN, RGBA_MIN));
 // 设置画布中的画刷
 OH_Drawing_CanvasAttachBrush(canvas, brush);
-// 创建在水平和垂直方向分别平移300px的矩阵对象
-OH_Drawing_Matrix *matrix = OH_Drawing_MatrixCreateTranslation(value300_, value300_);
-// 对Canvas进行矩阵变换
-OH_Drawing_CanvasConcatMatrix(canvas, matrix);
+// 将画布沿x轴和y轴方向分别平移300px
+OH_Drawing_CanvasTranslate(canvas, value300_, value300_);
 // 绘制矩形
 OH_Drawing_Rect *rect = OH_Drawing_RectCreate(value200_, value300_, value700_, value600_);
 OH_Drawing_CanvasDrawRect(canvas, rect);
 // 去除画布中的画刷
 OH_Drawing_CanvasDetachBrush(canvas);
 OH_Drawing_RectDestroy(rect);
-OH_Drawing_MatrixDestroy(matrix);
 OH_Drawing_BrushDestroy(brush);
 ```
 
@@ -158,7 +157,7 @@ OH_Drawing_BrushDestroy(brush);
 
 ### 旋转
 
-使用OH_Drawing_MatrixCreateRotation()接口实现画布旋转，接口接受3个参数，分别为：旋转角度、旋转中心的x坐标和y坐标。
+使用OH_Drawing_CanvasRotate()接口实现画布旋转。接口接受4个参数，分别为：画布Canvas对象、旋转角度、旋转中心的x坐标和y坐标。
 
 简单示例和示意图如下所示：
 
@@ -171,17 +170,14 @@ OH_Drawing_Brush* brush = OH_Drawing_BrushCreate();
 OH_Drawing_BrushSetColor(brush, OH_Drawing_ColorSetArgb(RGBA_MAX, RGBA_MAX, RGBA_MIN, RGBA_MIN));
 // 设置画布中的画刷
 OH_Drawing_CanvasAttachBrush(canvas, brush);
-// 创建旋转的矩阵对象，三个参数分别是旋转角度和旋转中心坐标
-OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreateRotation(45, value200_, value300_);
-// 对Canvas进行矩阵变换
-OH_Drawing_CanvasConcatMatrix(canvas, matrix);
+// 将画布以(200, 300)为旋转中心顺时针旋转45度
+OH_Drawing_CanvasRotate(canvas, 45, value200_, value300_);
 // 绘制矩形
 OH_Drawing_Rect *rect = OH_Drawing_RectCreate(value200_, value300_, value700_, value600_);
 OH_Drawing_CanvasDrawRect(canvas, rect);
 // 去除画布中的画刷
 OH_Drawing_CanvasDetachBrush(canvas);
 OH_Drawing_RectDestroy(rect);
-OH_Drawing_MatrixDestroy(matrix);
 OH_Drawing_BrushDestroy(brush);
 ```
 
@@ -192,7 +188,7 @@ OH_Drawing_BrushDestroy(brush);
 
 ### 缩放
 
-使用OH_Drawing_MatrixCreateScale()接口进行画布缩放，接口接受4个参数，分别为沿x轴和y轴的缩放因子、缩放中心的x轴和y轴坐标。
+使用OH_Drawing_CanvasScale()接口进行画布缩放。接口接受3个参数，分别为：画布Canvas对象、x轴方向的缩放比例和y轴方向的缩放比例。
 
 简单示例和示意图如下所示：
 
@@ -205,23 +201,51 @@ OH_Drawing_Brush* brush = OH_Drawing_BrushCreate();
 OH_Drawing_BrushSetColor(brush, OH_Drawing_ColorSetArgb(RGBA_MAX, RGBA_MAX, RGBA_MIN, RGBA_MIN));
 // 设置画布中的画刷
 OH_Drawing_CanvasAttachBrush(canvas, brush);
-// 创建缩放的矩阵对象，4个参数分别是水平垂直方向的缩放因子和缩放中心坐标
-OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreateScale(2, 2, value200_, value300_);
-// 对Canvas进行矩阵变换
-OH_Drawing_CanvasConcatMatrix(canvas, matrix);
+// 将画布以坐标原点为缩放中心，沿x轴和y轴方向分别放大为原来的2倍
+OH_Drawing_CanvasScale(canvas, 2, 2);
 // 绘制矩形
 OH_Drawing_Rect *rect = OH_Drawing_RectCreate(value200_, value300_, value700_, value600_);
 OH_Drawing_CanvasDrawRect(canvas, rect);
 // 去除画布中的画刷
 OH_Drawing_CanvasDetachBrush(canvas);
 OH_Drawing_RectDestroy(rect);
-OH_Drawing_MatrixDestroy(matrix);
 OH_Drawing_BrushDestroy(brush);
 ```
 
 | 原始图 | 放大后的效果图 |
 | -------- | -------- |
 | ![Original-Image2](figures/Original-Image2.png) | ![Scaled-up-Image](figures/Scaled-up-Image.png) |
+
+
+### 倾斜
+
+使用OH_Drawing_CanvasSkew()接口实现画布倾斜变换。接口接受3个参数，分别为：画布Canvas对象、沿x轴和y轴方向的倾斜量。
+
+简单示例和示意图如下所示：
+
+<!-- @[native_graphics_draw_canvas_skew](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/NDKGraphicsDraw/entry/src/main/cpp/samples/sample_graphics.cpp) -->
+
+``` C++
+// 创建画刷对象
+OH_Drawing_Brush* brush = OH_Drawing_BrushCreate();
+// 设置填充颜色
+OH_Drawing_BrushSetColor(brush, OH_Drawing_ColorSetArgb(RGBA_MAX, RGBA_MAX, RGBA_MIN, RGBA_MIN));
+// 设置画布中的画刷
+OH_Drawing_CanvasAttachBrush(canvas, brush);
+// 对画布进行倾斜变换，x轴方向的倾斜量为0.5，y轴方向的倾斜量为0
+OH_Drawing_CanvasSkew(canvas, 0.5, 0);
+// 绘制矩形
+OH_Drawing_Rect* rect = OH_Drawing_RectCreate(value200_, value300_, value700_, value600_);
+OH_Drawing_CanvasDrawRect(canvas, rect);
+// 去除画布中的画刷
+OH_Drawing_CanvasDetachBrush(canvas);
+OH_Drawing_RectDestroy(rect);
+OH_Drawing_BrushDestroy(brush);
+```
+
+| 原始图 | 倾斜后的效果图 |
+| -------- | -------- |
+| ![Original-Image3](figures/Original-Image3.png) | ![Skewed-Image](figures/Skewed-Image.png) |
 
 
 ## 画布状态保存与恢复

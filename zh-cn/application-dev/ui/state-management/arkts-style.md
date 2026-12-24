@@ -270,7 +270,7 @@ struct GlobalFancy {
 
 ``` TypeScript
 const lowVersionStyleText: string = 'Lower version performance';
-const hightVersionStylesText: string = 'Higher version performance';
+const highVersionStylesText: string = 'Higher version performance';
 
 // 低版本适配样式：仅在系统版本大于等于12且小于26.0.0时生效
 // '5.0.0'与12、'12'写法等价，均表示系统版本5.0.0
@@ -296,7 +296,7 @@ struct VersionConditionUseDemo {
     Column({ space: 30 }) {
       Text(lowVersionStyleText)
         .lowVersionStyle()
-      Text(hightVersionStylesText)
+      Text(highVersionStylesText)
         .highVersionStyle()
     }
     .width('90%')

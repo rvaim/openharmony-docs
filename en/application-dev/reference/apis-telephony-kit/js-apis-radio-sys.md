@@ -2841,7 +2841,7 @@ Enumerates NR selection modes.
 | -------------------- | ---- | ---------------------------------- |
 | NR_OPTION_UNKNOWN    | 0    | Unknown NR selection mode.                |
 | NR_OPTION_NSA_ONLY   | 1    | NR selection mode in 5G non-standalone networking.        |
-| NR_OPTION_SA_ONLY    | 2    | NR selection mode in 5G non-standalone networking.          |
+| NR_OPTION_SA_ONLY    | 2    | NR selection mode in 5G standalone networking.          |
 | NR_OPTION_NSA_AND_SA | 3    | NR selection mode in non-standalone and standalone networking.|
 
 ## NROptionMode<sup>10+</sup>
@@ -2856,7 +2856,7 @@ Enumerates NR selection modes.
 | -------------------- | ---- | --------------------------------- |
 | NR_OPTION_UNKNOWN    | 0    | Unknown NR selection mode.                |
 | NR_OPTION_NSA_ONLY   | 1    | NR selection mode in 5G non-standalone networking.        |
-| NR_OPTION_SA_ONLY    | 2    | NR selection mode in 5G non-standalone networking.          |
+| NR_OPTION_SA_ONLY    | 2    | NR selection mode in 5G standalone networking.          |
 | NR_OPTION_NSA_AND_SA | 3    | NR selection mode in non-standalone and standalone networking. |
 
 ## NetworkSearchResult
