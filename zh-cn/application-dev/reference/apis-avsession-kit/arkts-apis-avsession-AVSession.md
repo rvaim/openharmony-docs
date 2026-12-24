@@ -2024,7 +2024,7 @@ currentAVSession.destroy((err: BusinessError) => {
 
 occupy(moduleName?: string): Promise\<void>
 
-设置是否抢占当前AVSession对象。在应用内多个模块复用一个会话时，可使用该接口进行抢占。使用Promise异步回调。
+设置是否抢占当前媒体会话。在应用内多个模块复用一个会话时，可使用该接口进行抢占。使用Promise异步回调。
 
 **起始版本：** 26.1.0
 
@@ -4145,7 +4145,7 @@ currentAVSession.off('customDataChange');
 
 onOccupiedLost(callback: Callback\<string>): void
 
-设置监听当前的AVSession对象是否被抢占。在应用内多个模块复用一个AVSession对象时需要注册该监听。使用callback异步回调。
+设置监听当前的媒体会话是否被抢占。在应用内多个模块复用一个媒体会话时需要注册该监听。使用callback异步回调。
 
 **起始版本：** 26.1.0
 
@@ -4181,7 +4181,7 @@ currentAVSession.onOccupiedLost((moduleName: string) => {
 
 offOccupiedLost(callback?: Callback\<string>): void
 
-取消监听当前的AVSession是否被抢占。在应用内多个模块复用一个会话时需要注册该监听。使用callback异步回调。
+取消监听当前的媒体会话是否被抢占。在应用内多个模块复用一个会话时需要注册该监听。使用callback异步回调。
 
 **起始版本：** 26.1.0
 
