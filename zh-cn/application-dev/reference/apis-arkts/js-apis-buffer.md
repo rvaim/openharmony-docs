@@ -2211,8 +2211,8 @@ values(): IterableIterator&lt;number&gt;
 import { buffer } from '@kit.ArkTS';
 
 let buf1 = buffer.from('buffer');
-let pair = buf1.values();
-let next:IteratorResult<number> = pair.next();
+let valueIterator = buf1.values();
+let next: IteratorResult<number> = valueIterator.next();
 while (!next.done) {
   console.info(next.value.toString());
   /*
@@ -2223,7 +2223,7 @@ while (!next.done) {
            101
            114
    */
-  next = pair.next();
+  next = valueIterator.next();
 }
 ```
 

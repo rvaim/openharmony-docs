@@ -149,23 +149,23 @@ constructor(array: ArrayLike\<number> | ArrayBuffer)
 
 ```ts
 // 例1 从一个ArrayLike构造对象
-let arrayLike = [1, 3, 5];
-let int32Array: collections.Int32Array = new collections.Int32Array(arrayLike);
+let arrayLike: number[] = [1, 3, 5];
+let int32Array1: collections.Int32Array = new collections.Int32Array(arrayLike);
 ```
 
 ```ts
 // 例2 从一个ArrayBuffer构造对象
 let arrayBuffer: collections.ArrayBuffer = new collections.ArrayBuffer(12);
-let int32Array: collections.Int32Array = new collections.Int32Array(arrayBuffer);
+let int32Array2: collections.Int32Array = new collections.Int32Array(arrayBuffer);
 ```
 
 ```ts
 // 例3 从另一ArkTS Int32Array构造对象
-let arrayLike = [1, 3, 5];
+let arrayLike2: number[] = [1, 3, 5];
 // int32Array1 [1, 3, 5]
-let int32Array1: collections.Int32Array = new collections.Int32Array(arrayLike);
-// int32Array2 [1, 3, 5]
-let int32Array2: collections.Int32Array = new collections.Int32Array(int32Array1);
+let int32Array1: collections.Int32Array = new collections.Int32Array(arrayLike2);
+// int32Array3 [1, 3, 5]
+let int32Array3: collections.Int32Array = new collections.Int32Array(int32Array1);
 ```
 
 ## constructor
@@ -255,19 +255,19 @@ static from\<T>(arrayLike: ArrayLike\<T>, mapFn: TypedArrayFromMapFn\<T, number>
 
 ```ts
 // 例1 从一个对象创建，Int32Array [0, 1, 2, 3, 4]
-let array: collections.Int32Array = collections.Int32Array.from<number>(
+let fromLength: collections.Int32Array = collections.Int32Array.from<number>(
   { length: 5 }, (v: Object, k: number) => k);
 ```
 
 ```ts
 // 例2 从一个字符数组创建，Int32Array [1, 3, 5]
-let array: collections.Int32Array = collections.Int32Array.from<string>(
+let fromStringArray: collections.Int32Array = collections.Int32Array.from<string>(
   ["1", "3", "5"], (v: string, k: number) => parseInt(v));
 ```
 
 ```ts
 // 例3 从一个字符串创建，Int32Array [1, 2, 3, 4, 5]
-let array: collections.Int32Array = collections.Int32Array.from<string>(
+let fromString: collections.Int32Array = collections.Int32Array.from<string>(
   "12345", (v: string, k: number) => parseInt(v));
 ```
 
@@ -296,17 +296,17 @@ static from(arrayLike: Iterable\<number>, mapFn?: TypedArrayFromMapFn\<number, n
 
 ```ts
 // 例1 不指定映射函数
-let set: Set<number> = new Set<number>([1, 2, 3]);
+let set1: Set<number> = new Set<number>([1, 2, 3]);
 // Int32Array [1, 2, 3]
-let array: collections.Int32Array = collections.Int32Array.from(set);
+let array1: collections.Int32Array = collections.Int32Array.from(set1);
 ```
 
 ```ts
 // 例2 指定映射函数
-let set: Set<number> = new Set<number>([1, 2, 3]);
+let set2: Set<number> = new Set<number>([1, 2, 3]);
 // Int32Array [1, 3, 5]
-let array: collections.Int32Array = collections.Int32Array.from(
-  set, (v: number, k: number) => v + k);
+let array2: collections.Int32Array = collections.Int32Array.from(
+  set2, (v: number, k: number) => v + k);
 ```
 
 ## of<sup>18+</sup>

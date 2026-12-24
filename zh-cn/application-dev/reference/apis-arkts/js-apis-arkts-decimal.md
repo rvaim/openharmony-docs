@@ -1017,8 +1017,8 @@ equals(n: Value): boolean
 
 ```ts
 let data: Decimal = new Decimal(0);
-let data1: boolean = data.equals('1e-324');
-console.info("test Decimal equals:" + data1); // 'test Decimal equals:false'
+let isEqual: boolean = data.equals(0.1);
+console.info("test Decimal equals:" + isEqual); // 'test Decimal equals:false'
 ```
 
 ### greaterThan
@@ -1290,7 +1290,7 @@ isZero(): boolean
 ```ts
 let data: Decimal = new Decimal(0);
 let data1: boolean = data.isZero();
-console.info("test Decimal isZero:" + data1.toString()); // 'test Decimal isZero:true'
+console.info("test Decimal isZero:" + data1); // 'test Decimal isZero:true'
 ```
 
 ### dividedToIntegerBy
