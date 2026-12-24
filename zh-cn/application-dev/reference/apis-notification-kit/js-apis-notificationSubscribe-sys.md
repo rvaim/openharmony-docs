@@ -1135,7 +1135,7 @@ notificationSubscribe.distributeOperation(hashCode, operationInfo).then(() => {
 
 triggerUserReply(operationName: string, hashcode: string, operationInfo: OperationInfo): Promise\<void\>
 
-触发用户向应用程序进行回复。使用Promise异步回调。
+触发用户回复，向应用发送回复信息。使用Promise异步回调。
 
 **起始版本：** 26.1.0
 
