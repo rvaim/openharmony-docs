@@ -6908,7 +6908,7 @@ onSetData(authSubType: AuthSubType, data: Uint8Array): void
 | 参数名      | 类型                                     | 必填 | 说明                                            |
 | ---------- | ---------------------------------------- | ---- | ----------------------------------------------- |
 | authSubType | [AuthSubType](#authsubtype8)             | 是   | 用于认证的凭据子类型。                            |
-| data       | Uint8Array                               | 是   | 要设置的数据是凭据，用来在认证、添加、修改凭据操作。 |
+| data       | Uint8Array                               | 是   | 要设置的数据是凭据，用来在认证、添加、修改凭据操作中使用。 |
 
 **错误码：**
 
