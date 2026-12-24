@@ -4,7 +4,7 @@
 <!--Owner: @qkfg-->
 <!--Designer: @qkfg-->
 <!--Tester: @caixincen-->
-<!--Adviser: @Brilliantry_Rui-->
+<!--Adviser: @chen8281-->
 ## 概述
 
 wukong稳定性工具提供系统稳定性压力测试能力，通过模拟用户行为对系统或应用进行随机事件注入。根据目标设备系统类型，提供两个版本：
