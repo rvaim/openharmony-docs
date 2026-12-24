@@ -349,7 +349,7 @@ cookie的相关字段。
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | --- | ---- | ---- | ---- |
 | globalPolicy | [WebDeviceGuardPolicy](./arkts-apis-webview-e.md#webdeviceguardpolicy) | 否 | 否 | 全局防护策略。仅可取ASK或BLOCK。<br>默认值：ASK。 |
-| sitePolicies | Array\<[WebDeviceSiteGuardPolicy](#webdevicesiteguardpolicy)\> | 否 | 否 | 网站级防护策略覆盖列表。最大长度为256个字符；同一origin只能出现一次，重复时仅第一个生效。 |
+| sitePolicies | Array\<[WebDeviceSiteGuardPolicy](#webdevicesiteguardpolicy)\> | 否 | 否 | 网站级防护策略覆盖列表。最大长度为256；同一origin只能出现一次，重复时仅第一个生效。 |
 
 ## WebDeviceSiteGuardPolicy
 
