@@ -317,13 +317,13 @@
    export const leakMB: (size: number) => void;
    ```
 
-3. 点击DevEco Studio界面中的运行按钮，运行应用工程，点击“pss leak”按钮，等待15~30分钟，系统会上报pss内存泄漏事件。
+3. 点击DevEco Studio界面中的运行按钮，运行应用工程，点击“pss leak”按钮注入内存泄漏，等待15~30分钟，系统会上报pss内存泄漏事件。
 
    > **说明：**
    >
    > 1. [nolog版本](performance-analysis-kit-terminology.md#nolog版本)默认不抓取内存调用栈日志。
    >
-   > 2. 同一应用在24小时内最多上报一次资源泄漏事件。若短时间内需要再次上报，需先重启设备。 触发内存泄漏后，开发者等待15～30分钟即可收到内存泄漏事件。
+   > 2. 同一应用在24小时内最多上报一次资源泄漏事件。若短时间内需要再次上报，需先重启设备。
    >
    > 3. 若开发者在“开发者选项”中开启“系统资源泄漏日志”（开关状态变更后需重启设备），则会开启内存调用栈抓取，内存泄漏事件的上报时间通常会额外延长半小时以上。同理，其他涉及调用栈抓取的资源泄漏事件也会受到“系统资源泄漏日志”开关的影响。
 
@@ -357,9 +357,7 @@
 
 请应用在收到该订阅事件后，首先从事件的external_log字段中获取堆快照文件存储路径，并将其尽快搬移或上传云，然后再删除原堆快照文件，以避免因应用沙箱路径目录剩余存储空间不足（最大2GB）导致下次堆快照文件无法生成。
 
-订阅后生成的.log日志文件需要将后缀名修改为.rawheap文件，再通过[translator工具](../tools/rawheap-translator.md)转换为.heapsnapshot文件，通过DevEco Studio或浏览器打开展示，详情见[离线导入内存快照](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-snapshot-basic-operations#section6760173514388)。
-
-API version 14后，开发者可以将日志文件后缀名修改为.rawheap后，将其导入DevEco Studio并展示，详情见[离线导入内存快照](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-snapshot-basic-operations#section6760173514388)。
+订阅后生成的.log日志文件需要将后缀名修改为.rawheap，再通过[translator工具](../tools/rawheap-translator.md)转换为.heapsnapshot文件后通过DevEco Studio或浏览器打开展示；从API version 14起，也可直接将.rawheap文件导入DevEco Studio展示，详情见[离线导入内存快照](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-snapshot-basic-operations#section6760173514388)。
 
 提供两种方法，任选其一即可。
 
