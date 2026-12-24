@@ -649,7 +649,7 @@ function finish(): void {
 | environmentMapFactor | [Vec4](js-apis-inner-scene-types.md#vec4) | 否 | 否 | 环境地图系数，x、y、z分量为颜色调制值，w分量为强度，默认值为(1, 1, 1, 1)。 |
 | environmentImage | [Image](#image) \| null | 否 | 是 | 环境图片，默认为undefined。 |
 | radianceImage | [Image](#image) \| null | 否 | 是 | 辐射图片，默认为undefined。 |
-| irradianceCoefficients | [Vec3](js-apis-inner-scene-types.md#vec3)[] | 否 | 是 | 辐射系数，球谐（SH）系数数组，默认值为undefined。数组长度必须为9，依次对应L0和L1、L2两阶共9个球谐基函数，顺序为：L0；L1的(y, z, x)；L2的(xy, zy, 3zz-1, xz, xx-yy)。各元素需预乘1/π。数组长度不为9时，该设置不生效。 |
+| irradianceCoefficients | [Vec3](js-apis-inner-scene-types.md#vec3)[] | 否 | 是 | 辐射系数，球谐（SH）系数数组，默认值为undefined。数组长度必须为9，依次对应L0和L1、L2两阶共9个球谐基函数。各元素需预乘1/π。数组长度不为9时，该设置不生效。 |
 | environmentRotation<sup>23+</sup> | [Quaternion](js-apis-inner-scene-types.md#quaternion) | 否 | 是 | 环境光的旋转，默认为undefined，接收参数需为归一化后的四元数。<br>**模型约束：** 此接口仅可在Stage模型下使用。|
 
 ## Image
