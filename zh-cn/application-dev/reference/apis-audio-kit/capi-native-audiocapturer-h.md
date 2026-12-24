@@ -22,6 +22,12 @@
 
 ## 汇总
 
+### 结构体
+
+| 名称 | typedef关键字 | 描述 |
+| -- | -- | -- |
+| [OH_Audio_NoiseReductionModeChangeInfo](capi-ohaudio-oh-audio-noisereductionmodechangeinfo.md) | OH_Audio_NoiseReductionModeChangeInfo | 描述录音流降噪模式变更信息。 |
+
 ### 函数
 
 | 名称 | typedef关键字 | 描述 |
@@ -57,6 +63,9 @@
 | [OH_AudioStream_Result OH_AudioCapturer_GetNoiseReductionMode(OH_AudioCapturer* capturer, OH_AudioNoiseReductionMode* noiseReductionMode)](#oh_audiocapturer_getnoisereductionmode) | - | 获取当前录音流的降噪模式。 |
 | [OH_AudioStream_Result OH_AudioCapturer_GetSupportedNoiseReductionModes(OH_AudioCapturer* capturer, OH_AudioNoiseReductionMode* noiseReductionModeArray, uint32_t inModeArraySize, uint32_t *outModeArraySize)](#oh_audiocapturer_getsupportednoisereductionmodes) | - | 获取当前设备平台支持的录音降噪模式。 |
 | [typedef void (\*OH_AudioCapturer_SensitiveRecordPermitCallback)(OH_AudioCapturer* capturer, void* userData, bool isPermitted)](#oh_audiocapturer_sensitiverecordpermitcallback) | OH_AudioCapturer_SensitiveRecordPermitCallback | 蜂窝通话录音场景下，风险提示语播放结束的回调函数。应用必须等待回调返回许可结果，且isPermitted为true时，方可开始蜂窝通话录音。 |
+| [typedef void (\*OH_AudioCapturer_OnNoiseReductionModeChangeCallback)(OH_AudioCapturer* capturer, void* userData, OH_Audio_NoiseReductionModeChangeInfo* changeInfo)](#oh_audiocapturer_onnoisereductionmodechangecallback) | OH_AudioCapturer_OnNoiseReductionModeChangeCallback | 录音流降噪模式发生变更时的回调函数。 |
+| [OH_AudioStream_Result OH_AudioCapturer_RegisterNoiseReductionModeChangeCallback(OH_AudioCapturer* capturer, OH_AudioCapturer_OnNoiseReductionModeChangeCallback callback, void* userData)](#oh_audiocapturer_registernoisereductionmodechangecallback) | - | 注册录音流降噪模式变更回调。注册后，当降噪模式发生变更时将触发回调。 |
+| [OH_AudioStream_Result OH_AudioCapturer_UnregisterNoiseReductionModeChangeCallback(OH_AudioCapturer* capturer, OH_AudioCapturer_OnNoiseReductionModeChangeCallback callback)](#oh_audiocapturer_unregisternoisereductionmodechangecallback) | - | 取消注册录音流降噪模式变更回调。取消注册后，将不再接收降噪模式变更事件。 |
 
 ## 函数说明
 
