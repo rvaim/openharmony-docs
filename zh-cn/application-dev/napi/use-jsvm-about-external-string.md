@@ -37,6 +37,8 @@ JSVM-API接口开发流程参考[使用JSVM-API实现JS与C/C++语言交互开�
 
 cpp部分代码：
 
+<!-- @[oh_jsvm_create_external_string](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/UsageInstructionsTwo/externalstring/src/main/cpp/hello.cpp) -->
+
 ```cpp
 #include <cstring>
 #include <string>

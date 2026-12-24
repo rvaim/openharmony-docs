@@ -46,6 +46,8 @@ status: active
 
 cpp部分代码：
 
+<!-- @[oh_jsvm_get_symbol_to_string_tag](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/UsageInstructionsTwo/wellknownsymbols/src/main/cpp/hello.cpp) -->
+
 ```cpp
 #include <string>
 

@@ -41,6 +41,8 @@ JSVM-API接口开发流程参考[使用JSVM-API实现JS与C/C++语言交互开�
 
 cpp部分代码：
 
+<!-- @[oh_jsvm_about_private](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/UsageInstructionsTwo/aboutprivate/src/main/cpp/hello.cpp) -->
+
 ```cpp
 static JSVM_Value privateTest(JSVM_Env env, JSVM_CallbackInfo info) {
     JSVM_VM vm;

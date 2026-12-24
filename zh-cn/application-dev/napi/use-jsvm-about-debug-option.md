@@ -43,6 +43,9 @@ JSVM-API接口开发流程参考[使用JSVM-API实现JS与C/C++语言交互开�
 仅需替换[使用JSVM-API实现JS与C/C++语言交互开发流程](use-jsvm-process.md)示例代码中的“TestJSVM()”函数即可运行。
 
 - 在正确的HandleScope内调用JSVM_Value类型变量。
+
+<!-- @[oh_jsvm_debug_option_valid](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/UsageInstructionsTwo/debugoption/src/main/cpp/hello.cpp) -->
+
 ```cpp
 static int32_t TestJSVM()
 {
@@ -105,6 +108,8 @@ JSVM OH_JSVM_IsBoolean: success: 1
 ```
 
 - 在错误的HandleScope内调用JSVM_Value类型变量。
+
+<!-- @[oh_jsvm_debug_option_invalid](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/UsageInstructionsTwo/debugoption/src/main/cpp/hello.cpp) -->
 
 ```cpp
 static int32_t TestJSVM()

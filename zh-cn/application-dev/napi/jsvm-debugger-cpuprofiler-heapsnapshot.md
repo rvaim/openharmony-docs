@@ -173,6 +173,9 @@ void TestJSVM() {
 **代码示例**
 
 对应的 EnableInspector 替换为下面的即可
+
+<!-- @[oh_jsvm_open_inspector](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmDebug/openinspector/src/main/cpp/hello.cpp) -->
+
 ```cpp
 // 开启debugger
 static void EnableInspector(JSVM_Env env) {

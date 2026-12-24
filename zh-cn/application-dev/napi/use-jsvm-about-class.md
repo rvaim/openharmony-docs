@@ -362,6 +362,8 @@ JSVM deref_item
 
 cpp部分代码
 
+<!-- @[oh_jsvm_define_class_with_options](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/JsvmAboutClass/defineclasswithoptions/src/main/cpp/hello.cpp) -->
+
 ```c++
 #include <string>
 #include <memory>

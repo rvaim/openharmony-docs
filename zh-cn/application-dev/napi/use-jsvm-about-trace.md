@@ -39,6 +39,8 @@ JSVM-API接口开发流程参考[使用JSVM-API实现JS与C/C++语言交互开�
 
 cpp 部分代码：
 
+<!-- @[oh_jsvm_about_trace](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/UsageInstructionsTwo/abouttrace/src/main/cpp/hello.cpp) -->
+
 ```cpp
 #include <vector>
 #include <string>

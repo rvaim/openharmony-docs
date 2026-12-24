@@ -29,6 +29,9 @@ JSVM-API 提供了创建 Proxy、判断 JSVM_Value 是否为 Proxy 类型和获�
 JSVM-API接口开发流程参考[使用JSVM-API实现JS与C/C++语言交互开发流程](use-jsvm-process.md)，本文仅展示接口对应的C++相关代码。
 
 cpp 部分代码
+
+<!-- @[oh_jsvm_about_proxy](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/UsageInstructionsTwo/aboutproxy/src/main/cpp/hello.cpp) -->
+
 ```cpp
 // OH_JSVM_CreateProxy 的样例方法
 static JSVM_Value CreateProxy(JSVM_Env env, JSVM_CallbackInfo info) {

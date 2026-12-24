@@ -195,6 +195,8 @@ OH_JSVM_RejectDeferred reject
 
 以下仅对 cpp 部分代码进行展示，其余框架代码如 `TestJSVM` 函数参考 [使用JSVM-API接口进行任务队列相关开发](use-jsvm-execute-tasks.md) OH_JSVM_SetMicrotaskPolicy() 段落中的实现。
 
+<!-- @[oh_jsvm_promise_register_handler](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/JsvmAboutPromise/promiseregisterhandler/src/main/cpp/hello.cpp) -->
+
 ``` C++
 static int PromiseRegisterHandler(JSVM_VM vm, JSVM_Env env) {
     const char *defineFunction = R"JS(

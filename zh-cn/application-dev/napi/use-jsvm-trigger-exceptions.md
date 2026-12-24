@@ -45,6 +45,8 @@ JSVM-API接口开发流程参考[使用JSVM-API实现JS与C/C++语言交互开�
 
 **cpp部分代码：**
 
+<!-- @[oh_jsvm_set_handler_for_oom_error](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/UsageInstructionsTwo/oomerror/src/main/cpp/hello.cpp) -->
+
 ```cpp
 #include <csetjmp>
 #include <vector>
@@ -120,6 +122,8 @@ JSVM Trigger OOM Error: success
 
 **cpp部分代码：**
 
+<!-- @[oh_jsvm_set_handler_for_fatal_error](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/UsageInstructionsTwo/fatalerror/src/main/cpp/hello.cpp) -->
+
 ```cpp
 #include <csetjmp>
 #include <vector>
@@ -193,6 +197,8 @@ JSVM Trigger Fatal Error: success
 通过OH_JSVM_SetHandlerForPromiseReject()，用户可以设置处理Promise Reject的函数。当多次调用这个API进行函数设置时，仅最后一次设置会生效。当用户传入的设置函数为NULL时，则表示取消之前设置的处理函数。
 
 **cpp部分代码：**
+
+<!-- @[oh_jsvm_set_handler_for_promise_reject](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/UsageInstructionsTwo/promisereject/src/main/cpp/hello.cpp) -->
 
 ```cpp
 static bool promiseRejectHandlerFinished = false;
