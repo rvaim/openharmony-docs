@@ -10418,6 +10418,20 @@ Allows a system application to delete model files of the model management servic
 
 **Valid since**: 26.1.0
 
+## ohos.permission.vehicle.ACCESS_PIXEL_SERVICE
+ 	 
+Allows an application to use the smart pixel light module capability.
+ 	 
+**Permission level**: system_basic
+ 	 
+**Authorization mode**: system_grant
+ 	 
+**Certificate-based authorization**: true
+ 	 
+**Supported devices**: cars
+ 	 
+**Since**: 26.0.1
+
 ## ohos.permission.ACCESS_MODEL_FILE
 
 Allows a system application to use model files managed by the model management service.
