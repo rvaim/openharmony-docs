@@ -1522,7 +1522,7 @@ function miniBarBuilder() {
 @Component
 struct TabsMiniBarExample {
   private tabsController: TabsController = new TabsController();
-  private miniBarContent: ComponentContent<void> = new ComponentContent(this.getUIContext(), wrapBuilder(miniBarBuilder));
+  private miniBarContent: ComponentContent<Object> = new ComponentContent(this.getUIContext(), wrapBuilder(miniBarBuilder));
 
   aboutToDisappear() {
     this.miniBarContent.dispose();
