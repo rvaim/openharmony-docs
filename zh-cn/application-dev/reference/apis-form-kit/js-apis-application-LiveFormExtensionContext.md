@@ -115,10 +115,10 @@ struct MyLiveFormPage {
           console.info('startAbilityByLiveForm succeed');
         })
         .catch((err: BusinessError) => {
-          console.error(`startAbilityByLiveForm failed, code is ${err?.code}, message is ${err?.message}`);
+          console.error(`startAbilityByLiveForm failed, code is ${err.code}, message is ${err.message}`);
         });
     } catch (err) {
-      console.error(`startAbilityByLiveForm failed, code is ${err?.code}, message is ${err?.message}`);
+      console.error(`startAbilityByLiveForm failed, code is ${(err as BusinessError).code}, message is ${(err as BusinessError).message}`);
     }
   }
 

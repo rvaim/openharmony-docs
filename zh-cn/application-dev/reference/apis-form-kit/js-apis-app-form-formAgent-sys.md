@@ -213,7 +213,7 @@ try {
     console.error(`promise error, code: ${error?.code}, message: ${error?.message}`);
   });
 } catch (error) {
-  console.error(`catch error, code: ${error?.code}, message: ${error?.message}`);
+  console.error(`catch error, code: ${(error as BusinessError).code}, message: ${(error as BusinessError).message}`);
 }
 ```
 
