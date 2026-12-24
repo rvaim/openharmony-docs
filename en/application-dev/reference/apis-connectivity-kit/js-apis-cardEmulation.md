@@ -6,7 +6,7 @@
 <!--Designer: @wenxiaolin-->
 <!--Tester: @zs_111-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=37e87e28b1f57566fffb557016c871f107cbe03a translatedAt=2026-09-08T07:22:55.006Z pushedAt=2026-09-08T10:11:48.074Z -->
+<!-- md-trans-meta sourceCommit=afd65590f468c2b87c8f9916031c760aae910a8c translatedAt=2026-12-15T01:56:58.305Z pushedAt=2026-12-18T02:19:40.044Z nl=1 -->
 
 The **cardEmulation** module implements Near-Field Communication (NFC) card emulation. You can use the APIs provided by this module to determine the card emulation type supported and implement Host Card Emulation (HCE).<br>
 HCE provides card emulation that does not depend on a secure element. It allows an application to emulate a card and communicate with an NFC card reader through the NFC service.
@@ -163,8 +163,8 @@ Enumerates the types of services used by the card emulation application.
 
 | Name     | Value        | Description               |
 | ------- | --------- | ----------------- |
-| PAYMENT | "payment" | Payment service.|
-| OTHER   | "other"   | Other services.|
+| PAYMENT | 'payment' | Payment service. |
+| OTHER   | 'other'   | Other services. |
 
 ## cardEmulation.isSupported<sup>(deprecated)</sup>
 
@@ -594,9 +594,9 @@ For details about the error codes, see [NFC Error Codes](errorcode-nfc.md).
 
 | ID| Error Message |
 | ------- | -------|
-|201 | Permission denied.                 |
-|401 | Invalid parameter.                 |
-|801 | Capability not supported.          |
+|201 | Permission denied.<br>Applicable versions: 12+                 |
+|401 | Invalid parameter.<br>Applicable versions: 12+                 |
+|801 | Capability not supported.<br>Applicable versions: 12+          |
 
 **Example**
 

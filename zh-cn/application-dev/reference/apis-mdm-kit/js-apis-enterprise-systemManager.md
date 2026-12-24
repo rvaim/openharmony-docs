@@ -135,7 +135,7 @@ try {
 
 setOtaUpdatePolicy(admin: Want, policy: OtaUpdatePolicy): void
 
-设置升级策略。设置成功后，系统将按照指定的策略类型进行OTA升级处理，不同策略类型对应不同的升级行为。内网升级场景下，需要先调用[systemManager.notifyUpdatePackages](#systemmanagernotifyupdatepackages)接口通知系统更新包，再调用该接口设置升级策略。当升级策略设置为禁止升级时，设备将禁止OTA升级，此时通过[systemManager.setLocalHotaDomain](#systemmanagersetlocalhotadomain)接口设置的本机HOTA域名不生效。
+设置升级策略。设置成功后，系统将按照指定的策略类型进行OTA升级处理，不同策略类型对应不同的升级行为。内网升级场景下，需要先调用[systemManager.notifyUpdatePackages()](#systemmanagernotifyupdatepackages)接口通知系统更新包，再调用该接口设置升级策略。当升级策略设置为禁止升级时，设备将禁止OTA升级，此时通过[systemManager.setLocalHotaDomain()](#systemmanagersetlocalhotadomain)接口设置的本机HOTA域名不生效。
 
 > **说明：**
 >
@@ -307,7 +307,7 @@ try {
 
 notifyUpdatePackages(admin: Want, packageInfo: UpdatePackageInfo): Promise&lt;void&gt;
 
-通知系统更新包信息。内网升级场景下，需要先调用该接口通知系统更新包，再调用[systemManager.setOtaUpdatePolicy](#systemmanagersetotaupdatepolicy)设置升级策略。使用Promise异步回调。
+通知系统更新包信息。内网升级场景下，需要先调用该接口通知系统更新包，再调用[systemManager.setOtaUpdatePolicy()](#systemmanagersetotaupdatepolicy)设置升级策略。使用Promise异步回调。
 > **说明：**
 > 
 > 该接口比较耗时，当调用此接口后，后续如果在应用主线程调用其他同步接口时需要等待该接口异步返回。
@@ -640,12 +640,12 @@ try {
 
 setLocalHotaDomain(domain: string): void
 
-设置设备本机HOTA（Huawei Over-the-Air）域名。设置成功后，系统将使用指定的HOTA域名进行升级。适用于企业内网升级场景，帮助企业管理员指定设备本机HOTA域名，使设备能够从企业指定的升级服务器获取升级包，避免通过公网升级，提升升级的安全性和可控性。部分产品版本不支持，调用本接口前，可通过[common.isFeatureSupported](./js-apis-enterprise-common.md#commonisfeaturesupported)接口（入参为common.ManagedFeature.LOCAL_HOTA_DOMAIN）查询设备是否支持本机HOTA域名特性。
+设置设备本机HOTA（Huawei Over-the-Air）域名。设置成功后，系统将使用指定的HOTA域名进行升级。适用于企业内网升级场景，帮助企业管理员指定设备本机HOTA域名，使设备能够从企业指定的升级服务器获取升级包，避免通过公网升级，提升升级的安全性和可控性。部分产品版本不支持，调用本接口前，可通过[common.isFeatureSupported()](./js-apis-enterprise-common.md#commonisfeaturesupported)接口（入参为common.ManagedFeature.LOCAL_HOTA_DOMAIN）查询设备是否支持本机HOTA域名特性。
 
 HOTA域名使用流程：
-1. 企业管理员通过MDM应用调用[systemManager.setLocalHotaDomain](#systemmanagersetlocalhotadomain)接口设置设备本机HOTA域名，指定升级包下载服务器。
+1. 企业管理员通过MDM应用调用[systemManager.setLocalHotaDomain()](#systemmanagersetlocalhotadomain)接口设置设备本机HOTA域名，指定升级包下载服务器。
 2. 设备执行HOTA升级时，系统根据本机配置的HOTA域名查找并下载升级包，完成升级。
-3. 企业管理员可调用[systemManager.getLocalHotaDomain](#systemmanagergetlocalhotadomain)接口查询设备当前配置的本机HOTA域名，验证配置是否正确。
+3. 企业管理员可调用[systemManager.getLocalHotaDomain()](#systemmanagergetlocalhotadomain)接口查询设备当前配置的本机HOTA域名，验证配置是否正确。
 4. 如需恢复系统默认升级服务器，可调用本接口并传入空字符串，将域名恢复为默认域名。
 
 适用场景：
@@ -655,7 +655,7 @@ HOTA域名使用流程：
 
 > **说明：**
 > 
-> 当通过[systemManager.setOtaUpdatePolicy](#systemmanagersetotaupdatepolicy)接口将升级策略设置为禁止升级时，设备将禁止OTA升级，此场景下设置的本机HOTA域名无法生效。
+> 当通过[systemManager.setOtaUpdatePolicy()](#systemmanagersetotaupdatepolicy)接口将升级策略设置为禁止升级时，设备将禁止OTA升级，此场景下设置的本机HOTA域名无法生效。
 >
 > 在多个MDM应用场景下，遵循[配置](../../mdm/mdm-kit-multi-mdm.md#规则3配置)规则。
 
@@ -796,7 +796,7 @@ addDisallowedNearLinkProtocols(admin: Want, protocols: Array&lt;NearLinkProtocol
 | -------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | admin    | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。                                   |
 | protocols  | Array&lt;[NearLinkProtocol](#nearlinkprotocol20)&gt;               | 是   | 星闪协议列表。 |
-| accountId | number                                                 | 是   | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+| accountId | number                                                 | 是   | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId()](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
 
 
 **错误码**：
@@ -865,7 +865,7 @@ removeDisallowedNearLinkProtocols(admin: Want, protocols: Array&lt;NearLinkProto
 | -------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | admin    | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。                                   |
 | protocols  | Array&lt;[NearLinkProtocol](#nearlinkprotocol20)&gt;               | 是   | 星闪协议列表。 |
-| accountId | number                                                 | 是   | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+| accountId | number                                                 | 是   | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId()](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
 
 **错误码**：
 
@@ -924,7 +924,7 @@ getDisallowedNearLinkProtocols(admin: Want, accountId: number): Array&lt;NearLin
 | 参数名  | 类型                                                    | 必填 | 说明                                                         |
 | ------- | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | admin   | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。                                   |
-| accountId | number                                                 | 是   | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+| accountId | number                                                 | 是   | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId()](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
 
 **返回值：**
 
@@ -1143,7 +1143,7 @@ getAutoUnlockAfterReboot(admin: Want): boolean
 
 获取设备是否重启自动解锁。适用于需要验证设备重启解锁策略是否正确配置的场景，帮助企业管理员确认设备自动解锁功能状态。
 
-本接口通过传入Want查询对应企业设备管理应用设置的策略，如需查询实际生效的策略，请使用[systemManager.getAutoUnlockAfterReboot](#systemmanagergetautounlockafterreboot)接口。
+本接口通过传入Want查询对应企业设备管理应用设置的策略，如需查询实际生效的策略，请使用[systemManager.getAutoUnlockAfterReboot()](#systemmanagergetautounlockafterreboot)接口。
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_SYSTEM
 
@@ -1252,7 +1252,7 @@ try {
 
 addKeyEventPolicies(admin: Want, keyPolicies: Array&lt;KeyEventPolicy&gt;): void
 
-添加按键事件处理策略。系统触发按键事件时，若匹配下发的按键事件策略，将通过[EnterpriseAdminExtensionAbility.onKeyEvent](js-apis-EnterpriseAdminExtensionAbility.md#onkeyevent23)回调通知MDM应用，并携带匹配策略的按键事件信息。 
+添加按键事件处理策略。系统触发按键事件时，若匹配下发的按键事件策略，将通过[EnterpriseAdminExtensionAbility.onKeyEvent()](js-apis-EnterpriseAdminExtensionAbility.md#onkeyevent23)回调通知MDM应用，并携带匹配策略的按键事件信息。
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_SYSTEM
 
@@ -1267,7 +1267,7 @@ addKeyEventPolicies(admin: Want, keyPolicies: Array&lt;KeyEventPolicy&gt;): void
 | 参数名 | 类型                                                    | 必填 | 说明                   |
 | ------ | ------------------------------------------------------- | ---- | ---------------------- |
 | admin  | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。 |
-| keyPolicies     | Array&lt;[KeyEventPolicy](#keyeventpolicy23)&gt; | 是   | 按键策略。支持物理按键（电源键、音量加、音量减），导航键（回退、主页、最近打开）。物理键支持任意组合为组合键，导航键不支持组合。组合键事件响应详见按键事件回调[onKeyEvent](js-apis-EnterpriseAdminExtensionAbility.md#onkeyevent23)接口。 |
+| keyPolicies     | Array&lt;[KeyEventPolicy](#keyeventpolicy23)&gt; | 是   | 按键策略。支持物理按键（电源键、音量加、音量减），导航键（回退、主页、最近打开）。物理键支持任意组合为组合键，导航键不支持组合。组合键事件响应详见按键事件回调[onKeyEvent()](js-apis-EnterpriseAdminExtensionAbility.md#onkeyevent23)接口。 |
 
 **错误码**：
 
@@ -1376,7 +1376,7 @@ getKeyEventPolicies(admin: Want): Array&lt;KeyEventPolicy&gt;
 
 获取按键事件处理策略。适用于需要查询当前按键事件处理策略配置的场景，帮助企业管理员验证策略是否正确下发，或在进行策略调整前获取当前配置。
 
-本接口通过传入Want查询对应企业设备管理应用设置的策略，如需查询实际生效的策略，请使用[systemManager.getKeyEventPolicies](#systemmanagergetkeyeventpolicies)接口。
+本接口通过传入Want查询对应企业设备管理应用设置的策略，如需查询实际生效的策略，请使用[systemManager.getKeyEventPolicies()](#systemmanagergetkeyeventpolicies)接口。
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_SYSTEM
 
@@ -1490,9 +1490,9 @@ startCollectLog(admin: Want): Promise&lt;void&gt;
 开始收集设备上已生成并存储至硬盘的[FaultType](../apis-performance-analysis-kit/js-apis-faultLogger.md#faulttype)类型的faultlog日志，不支持收集未存储至硬盘的faultlog日志、应用业务日志和系统运行日志。使用Promise异步回调。
 
 - 调用接口后，系统会启动一个日志收集任务，任务启动后接口立即返回。任务可能会因为系统性能等原因导致收集失败。
-- 任务执行完成后，通过[EnterpriseAdminExtensionAbility.onLogCollected](js-apis-EnterpriseAdminExtensionAbility.md#onlogcollected23)回调函数通知给MDM应用，系统将已收集的日志文件挂载到MDM应用沙箱路径，MDM应用可以在回调函数中读取已收集的日志。
-- 如果日志收集任务执行超过5分钟，[EnterpriseAdminExtensionAbility.onLogCollected](js-apis-EnterpriseAdminExtensionAbility.md#onlogcollected23)回调函数会返回日志收集任务失败。
-- 应用取走日志后，建议调用[systemManager.finishLogCollected](#systemmanagerfinishlogcollected23)删除已收集到的日志。
+- 任务执行完成后，通过[EnterpriseAdminExtensionAbility.onLogCollected()](js-apis-EnterpriseAdminExtensionAbility.md#onlogcollected23)回调函数通知给MDM应用，系统将已收集的日志文件挂载到MDM应用沙箱路径，MDM应用可以在回调函数中读取已收集的日志。
+- 如果日志收集任务执行超过5分钟，[EnterpriseAdminExtensionAbility.onLogCollected()](js-apis-EnterpriseAdminExtensionAbility.md#onlogcollected23)回调函数会返回日志收集任务失败。
+- 应用取走日志后，建议调用[systemManager.finishLogCollected()](#systemmanagerfinishlogcollected23)删除已收集到的日志。
 
 > **说明：**
 >
@@ -1558,9 +1558,9 @@ finishLogCollected(admin: Want): void
 
 > **说明：**
 > 
-> 在应用调用[startCollectLog](#systemmanagerstartcollectlog23)开始收集日志后，收到[EnterpriseAdminExtensionAbility.onLogCollected](js-apis-EnterpriseAdminExtensionAbility.md#onlogcollected23)回调时，建议立即拷贝或者处理日志，并调用此接口删除收集到的日志。
+> 在应用调用[startCollectLog()](#systemmanagerstartcollectlog23)开始收集日志后，收到[EnterpriseAdminExtensionAbility.onLogCollected()](js-apis-EnterpriseAdminExtensionAbility.md#onlogcollected23)回调时，建议立即拷贝或者处理日志，并调用此接口删除收集到的日志。
 > 
-> 若不调用本接口，设备日志会占用系统存储空间，不影响下一次调用[startCollectLog](#systemmanagerstartcollectlog23)启动日志收集任务。
+> 若不调用本接口，设备日志会占用系统存储空间，不影响下一次调用[startCollectLog()](#systemmanagerstartcollectlog23)启动日志收集任务。
 
 **需要权限：** ohos.permission.ENTERPRISE_READ_LOG
 
@@ -1728,9 +1728,9 @@ let wantTemp: Want = {
 };
 
 systemManager.isActivationLockDisabled(wantTemp).then(result => {
-  console.info(`Succeeded in getting activation lock status: ${JSON.stringify(result)}`);
+  console.info(`Succeeded in obtaining activation lock status: ${JSON.stringify(result)}`);
 }).catch((err: BusinessError) => {
-  console.error(`Failed to set activation lock status. Code: ${err.code}, message: ${err.message}`);
+  console.error(`Failed to obtain activation lock status. Code: ${err.code}, message: ${err.message}`);
 });
 ```
 
@@ -1746,7 +1746,7 @@ setInstallLocalEnterpriseAppEnabledForAccount(admin: Want, isEnable: boolean, ac
 >
 > 满足以下任意条件，PC/2in1企业设备在当前用户下即支持本地安装企业应用：
 >
-> 1. 已通过[setInstallLocalEnterpriseAppEnabled](#systemmanagersetinstalllocalenterpriseappenabled20)开启离线安装器；
+> 1. 已通过[setInstallLocalEnterpriseAppEnabled()](#systemmanagersetinstalllocalenterpriseappenabled20)开启离线安装器；
 > 2. 已通过本接口设置当前用户支持本地安装企业应用。
 >
 > 3. 在多个MDM应用场景下，遵循[从严管控](../../mdm/mdm-kit-multi-mdm.md#规则1从严管控)规则。任意一个MDM应用设置支持本地安装企业应用，则综合策略即为支持本地安装企业应用。
@@ -1766,7 +1766,7 @@ setInstallLocalEnterpriseAppEnabledForAccount(admin: Want, isEnable: boolean, ac
 | ----- | ----------------------------------- | ---- | ------- |
 | admin | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是 | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。 |
 | isEnable | boolean | 是 | 是否支持本地安装企业应用。true表示支持，false表示不支持。 |
-| accountId | number                                                 | 是   | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+| accountId | number                                                 | 是   | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId()](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
 
 **错误码**：
 
@@ -1822,7 +1822,7 @@ getInstallLocalEnterpriseAppEnabledForAccount(admin: Want | null, accountId: num
 | 参数名 | 类型                                                    | 必填 | 说明                   |
 | ------ | ------------------------------------------------------- | ---- | ---------------------- |
 | admin  | [Want](../apis-ability-kit/js-apis-app-ability-want.md) \| null | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。<br/>当设备存在多个MDM应用时，传入admin查询对应admin设置的策略。传入null时查询整机实际生效的策略。 |
-| accountId | number                                                 | 是   | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+| accountId | number                                                 | 是   | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId()](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
 
 **返回值：**
 
@@ -1867,10 +1867,10 @@ try {
 
 addAllowedPrinterIPAddressesForDevice(ipAddresses: Array&lt;string&gt;): void
 
-为当前设备添加基于IP的网络打印机白名单策略。设置该策略后，只有IP在白名单内的网络打印机允许打印，不在白名单内的网络打印机无法打印。调用本接口前，可通过[common.isFeatureSupported](./js-apis-enterprise-common.md#commonisfeaturesupported)接口（入参为common.ManagedFeature.PRINTER_IP_ADDRESS_POLICY）查询设备是否支持打印机IP地址策略特性。
-- 已通过[addAllowedPrinterIPAddressesForAccount](#systemmanageraddallowedprinteripaddressesforaccount)设置白名单后再调用本接口，会报策略冲突（9200010）。
-- 已通过[restrictions.setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated)禁用打印机功能或通过[restrictions.setDisallowedPolicyForAccount](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicyforaccountdeprecated)禁用当前用户打印功能后，再调用本接口，策略可设置成功，但打印功能依然被禁用。
-- 为设备添加白名单后，可通过[removeAllowedPrinterIPAddressesForDevice](#systemmanagerremoveallowedprinteripaddressesfordevice)移除白名单；白名单为空时，所有网络打印机均不受本策略管控。
+为当前设备添加基于IP的网络打印机白名单策略。设置该策略后，只有IP在白名单内的网络打印机允许打印，不在白名单内的网络打印机无法打印。调用本接口前，可通过[common.isFeatureSupported()](./js-apis-enterprise-common.md#commonisfeaturesupported)接口（入参为common.ManagedFeature.PRINTER_IP_ADDRESS_POLICY）查询设备是否支持打印机IP地址策略特性。
+- 已通过[addAllowedPrinterIPAddressesForAccount()](#systemmanageraddallowedprinteripaddressesforaccount)设置白名单后再调用本接口，会报策略冲突（9200010）。
+- 已通过[restrictions.setDisallowedPolicy()](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated)禁用打印机功能或通过[restrictions.setDisallowedPolicyForAccount()](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicyforaccountdeprecated)禁用当前用户打印功能后，再调用本接口，策略可设置成功，但打印功能依然被禁用。
+- 为设备添加白名单后，可通过[removeAllowedPrinterIPAddressesForDevice()](#systemmanagerremoveallowedprinteripaddressesfordevice)移除白名单；白名单为空时，所有网络打印机均不受本策略管控。
 
 > **说明：**
 >
@@ -1935,7 +1935,7 @@ if (isSupported) {
 
 removeAllowedPrinterIPAddressesForDevice(ipAddresses: Array&lt;string&gt;): void
 
-为当前设备移除基于IP管控的网络打印机白名单。移除成功后，当白名单为空时，所有网络打印机均不受本策略管控；当白名单不为空时，已从白名单中移除IP的网络打印机将无法打印。调用本接口前，可通过[common.isFeatureSupported](./js-apis-enterprise-common.md#commonisfeaturesupported)接口（入参为common.ManagedFeature.PRINTER_IP_ADDRESS_POLICY）查询设备是否支持打印机IP地址策略特性。
+为当前设备移除基于IP管控的网络打印机白名单。移除成功后，当白名单为空时，所有网络打印机均不受本策略管控；当白名单不为空时，已从白名单中移除IP的网络打印机将无法打印。调用本接口前，可通过[common.isFeatureSupported()](./js-apis-enterprise-common.md#commonisfeaturesupported)接口（入参为common.ManagedFeature.PRINTER_IP_ADDRESS_POLICY）查询设备是否支持打印机IP地址策略特性。
 
 > **说明：**
 >
@@ -2046,11 +2046,11 @@ try {
 
 addAllowedPrinterIPAddressesForAccount(ipAddresses: Array&lt;string&gt;): void
 
-为当前用户添加基于IP的网络打印机白名单策略。设置该策略后，只有IP在白名单内的网络打印机允许打印，不在白名单内的网络打印机无法打印。调用本接口前，可通过[common.isFeatureSupported](./js-apis-enterprise-common.md#commonisfeaturesupported)接口（入参为common.ManagedFeature.PRINTER_IP_ADDRESS_POLICY）查询设备是否支持打印机IP地址策略特性。
-- 已通过[addAllowedPrinterIPAddressesForDevice](#systemmanageraddallowedprinteripaddressesfordevice)设置白名单后，再调用本接口，会报策略冲突（9200010）。
-- 已通过[restrictions.setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated)禁用打印机功能或通过[restrictions.setDisallowedPolicyForAccount](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicyforaccountdeprecated)禁用当前用户打印功能后，再调用本接口，策略可设置成功，但打印功能依然被禁用。
-- 为当前用户添加白名单后，可通过[removeAllowedPrinterIPAddressesForAccount](#systemmanagerremoveallowedprinteripaddressesforaccount)移除白名单；当白名单为空时，所有网络打印机均不受本策略管控。
-- 如果需要为当前设备添加基于IP的网络打印机白名单策略，请参考[addAllowedPrinterIPAddressesForDevice](#systemmanageraddallowedprinteripaddressesfordevice)接口。
+为当前用户添加基于IP的网络打印机白名单策略。设置该策略后，只有IP在白名单内的网络打印机允许打印，不在白名单内的网络打印机无法打印。调用本接口前，可通过[common.isFeatureSupported()](./js-apis-enterprise-common.md#commonisfeaturesupported)接口（入参为common.ManagedFeature.PRINTER_IP_ADDRESS_POLICY）查询设备是否支持打印机IP地址策略特性。
+- 已通过[addAllowedPrinterIPAddressesForDevice()](#systemmanageraddallowedprinteripaddressesfordevice)设置白名单后，再调用本接口，会报策略冲突（9200010）。
+- 已通过[restrictions.setDisallowedPolicy()](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated)禁用打印机功能或通过[restrictions.setDisallowedPolicyForAccount()](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicyforaccountdeprecated)禁用当前用户打印功能后，再调用本接口，策略可设置成功，但打印功能依然被禁用。
+- 为当前用户添加白名单后，可通过[removeAllowedPrinterIPAddressesForAccount()](#systemmanagerremoveallowedprinteripaddressesforaccount)移除白名单；当白名单为空时，所有网络打印机均不受本策略管控。
+- 如果需要为当前设备添加基于IP的网络打印机白名单策略，请参考[addAllowedPrinterIPAddressesForDevice()](#systemmanageraddallowedprinteripaddressesfordevice)接口。
 
 > **说明：**
 >
@@ -2117,7 +2117,7 @@ if (isSupported) {
 
 removeAllowedPrinterIPAddressesForAccount(ipAddresses: Array&lt;string&gt;): void
 
-为当前用户移除基于IP管控的网络打印机白名单。移除成功后，当白名单为空时，所有网络打印机均不受本策略管控；当白名单不为空时，已从白名单中移除IP的网络打印机将无法打印。调用本接口前，可通过[common.isFeatureSupported](./js-apis-enterprise-common.md#commonisfeaturesupported)接口（入参为common.ManagedFeature.PRINTER_IP_ADDRESS_POLICY）查询设备是否支持打印机IP地址策略特性。
+为当前用户移除基于IP管控的网络打印机白名单。移除成功后，当白名单为空时，所有网络打印机均不受本策略管控；当白名单不为空时，已从白名单中移除IP的网络打印机将无法打印。调用本接口前，可通过[common.isFeatureSupported()](./js-apis-enterprise-common.md#commonisfeaturesupported)接口（入参为common.ManagedFeature.PRINTER_IP_ADDRESS_POLICY）查询设备是否支持打印机IP地址策略特性。
 
 > **说明：**
 >
@@ -2234,7 +2234,7 @@ createExactTimer(config: ExactTimerConfig): Promise&lt;number&gt;
 
 > **说明：**
 >
-> 1. 该接口需与[systemManager.destroyExactTimer](#systemmanagerdestroyexacttimer)接口配合使用，否则会导致内存泄漏。
+> 1. 该接口需与[systemManager.destroyExactTimer()](#systemmanagerdestroyexacttimer)接口配合使用，否则会导致内存泄漏。
 >
 > 2. 当设备管理应用被解除激活或进程终止时，EDM服务会自动销毁该设备管理应用创建的所有定时器。
 >
@@ -2242,7 +2242,7 @@ createExactTimer(config: ExactTimerConfig): Promise&lt;number&gt;
 >
 > 4. 单个设备管理应用最多可创建5个同时生效的定时器，超出上限时返回9201053错误码。
 >
-> 5. 应用进程长时间后台运行时可能被系统冻结或终止，导致定时器被销毁，可通过[addFreezeExemptedApps](./js-apis-enterprise-applicationManager.md#applicationmanageraddfreezeexemptedapps22)接口将应用添加至防冻结名单以避免此问题。
+> 5. 应用进程长时间后台运行时可能被系统冻结或终止，导致定时器被销毁，可通过[addFreezeExemptedApps()](./js-apis-enterprise-applicationManager.md#applicationmanageraddfreezeexemptedapps22)接口将应用添加至防冻结名单以避免此问题。
 
 **起始版本：** 26.0.1
 
@@ -2321,8 +2321,8 @@ startExactTimer(timer: number, triggerTime: number): Promise&lt;void&gt;
 
 | 参数名 | 类型                                                    | 必填 | 说明                   |
 | ------ | ------------------------------------------------------- | ---- | ---------------------- |
-| timer  | number | 是   | 定时器ID，由[systemManager.createExactTimer](#systemmanagercreateexacttimer)接口获取。 |
-| triggerTime  | number | 是   | 定时器触发时间，单位：毫秒。该值为目标触发时刻的系统启动后经过时间，需在当前系统启动后经过的时间基础上加上期望的延迟时长。例如，期望5秒后触发定时器，可通过[systemDateTime.getUptime](../apis-basic-services-kit/js-apis-date-time.md#systemdatetimegetuptime10)（传入[TimeType.STARTUP](../apis-basic-services-kit/js-apis-date-time.md#timetype10)）获取当前系统启动后经过的时间，再加上5s。 |
+| timer  | number | 是   | 定时器ID，由[systemManager.createExactTimer()](#systemmanagercreateexacttimer)接口获取。 |
+| triggerTime  | number | 是   | 定时器触发时间，单位：毫秒。该值为目标触发时刻的系统启动后经过时间，需在当前系统启动后经过的时间基础上加上期望的延迟时长。例如，期望5秒后触发定时器，可通过[systemDateTime.getUptime()](../apis-basic-services-kit/js-apis-date-time.md#systemdatetimegetuptime10)（传入[TimeType.STARTUP](../apis-basic-services-kit/js-apis-date-time.md#timetype10)）获取当前系统启动后经过的时间，再加上5s。 |
 
 **返回值：**
 
@@ -2366,7 +2366,7 @@ systemManager.startExactTimer(timerId, triggerTime).then(() => {
 
 stopExactTimer(timer: number): Promise&lt;void&gt;
 
-停止精确定时器。停止后定时器将不再触发回调，但定时器资源不会被释放，可通过[systemManager.startExactTimer](#systemmanagerstartexacttimer)接口重新启动。适用于暂停定时任务的场景。使用Promise异步回调。
+停止精确定时器。停止后定时器将不再触发回调，但定时器资源不会被释放，可通过[systemManager.startExactTimer()](#systemmanagerstartexacttimer)接口重新启动。适用于暂停定时任务的场景。使用Promise异步回调。
 
 **起始版本：** 26.0.1
 
@@ -2382,7 +2382,7 @@ stopExactTimer(timer: number): Promise&lt;void&gt;
 
 | 参数名 | 类型                                                    | 必填 | 说明                   |
 | ------ | ------------------------------------------------------- | ---- | ---------------------- |
-| timer  | number | 是   | 定时器ID，由[systemManager.createExactTimer](#systemmanagercreateexacttimer)接口获取。 |
+| timer  | number | 是   | 定时器ID，由[systemManager.createExactTimer()](#systemmanagercreateexacttimer)接口获取。 |
 
 **返回值：**
 
@@ -2438,7 +2438,7 @@ destroyExactTimer(timer: number): Promise&lt;void&gt;
 
 | 参数名 | 类型                                                    | 必填 | 说明                   |
 | ------ | ------------------------------------------------------- | ---- | ---------------------- |
-| timer  | number | 是   | 定时器ID，由[systemManager.createExactTimer](#systemmanagercreateexacttimer)接口获取。 |
+| timer  | number | 是   | 定时器ID，由[systemManager.createExactTimer()](#systemmanagercreateexacttimer)接口获取。 |
 
 **返回值：**
 
@@ -2576,6 +2576,130 @@ try {
 }
 ```
 
+## systemManager.installFont
+
+installFont(path: string): Promise&lt;void&gt;
+
+将指定路径下的字体文件安装到设备管理应用所在用户的系统字体库中。使用Promise异步回调。
+
+> **说明：**
+> 
+> - 支持安装的字体文件个数最大数量为200。其中PC/2in1和Tablet支持安装的字体文件最大数量为800。
+> 
+> - 支持安装的字体文件大小最大1G。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_SYSTEM
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：** 
+
+| 参数名   | 类型     | 必填   | 说明    |
+| ----- | ------ | ---- | ----- |
+| path | string | 是    | 待安装的字体文件路径，仅支持`.ttf`、`.ttc`和`.otf`格式的字体文件。字体文件路径为应用沙箱路径(应用沙箱路径和真实路径的对应关系可参见：[应用沙箱路径和真实物理路径的对应关系](../../file-management/app-sandbox-directory.md#应用沙箱路径和真实物理路径的对应关系))。 |
+
+**返回值：**
+
+| 类型                    | 说明                     |
+| --------------------- | ---------------------- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200012  | Parameter verification failed.                               |
+| 9200016  | Service timeout.|
+| 9201060  | Font file does not exist.|
+| 9201061  | Font not supported.|
+| 9201062  | Font already installed.|
+| 9201063  | Number of installed fonts exceeds the limit.|
+| 9201072  | Invalid path.|
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+import { systemManager } from '@kit.MDMKit';
+
+// 需根据实际情况进行替换
+let fontPath: string = 'font_path';
+systemManager.installFont(fontPath).then(() => {
+  console.info('Succeeded installFont.');
+}).catch((err: BusinessError) => {
+  console.error(`Failed to installFont. Code is ${err.code}, message is ${err.message}`);
+});
+```
+
+## systemManager.uninstallFont
+
+uninstallFont(fullName: string): Promise&lt;void&gt;
+
+根据字体名称从设备管理应用所在用户的系统字体库中卸载用户已安装的字体文件。使用Promise异步回调。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_SYSTEM
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：** 
+
+| 参数名   | 类型     | 必填   | 说明    |
+| ----- | ------ | ---- | ----- |
+| fullName | string | 是    | 需要卸载的字体名称，可使用[getSystemFontFullNamesByType()](../apis-arkgraphics2d/js-apis-graphics-text.md#textgetsystemfontfullnamesbytype14)接口获取用户安装的字体列表数据。 |
+
+**返回值：**
+
+| 类型                    | 说明                     |
+| --------------------- | ---------------------- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200012  | Parameter verification failed.                               |
+| 9200016  | Service timeout.|
+| 9201064  | Font to uninstall does not exist.|
+
+**示例：**
+
+```ts
+import { text } from '@kit.ArkGraphics2D';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { systemManager } from '@kit.MDMKit';
+
+text.getSystemFontFullNamesByType(text.SystemFontType.INSTALLED).then((fontFullNames: Array<string>) => {
+  if (fontFullNames.length > 0) {
+    let fontName: string = fontFullNames[0];
+    systemManager.uninstallFont(fontName).then(() => {
+      console.info('Succeeded uninstallFont.');
+    }).catch((err: BusinessError) => {
+      console.error(`Failed to uninstallFont. Code is ${err.code}, message is ${err.message}`);
+    });
+  }
+}).catch((err: BusinessError) => {
+    console.error(`Failed to getSystemFontFullNamesByType. Code is ${err.code}, message is ${err.message}`);
+});
+```
+
 ## SystemUpdateInfo
 
 待更新的系统版本信息。
@@ -2606,7 +2730,7 @@ try {
 | delayUpdateTime | number   | 否   | 是 | 表示延迟升级时间（单位：小时）。 |
 | installStartTime        | number   | 否   | 是 | 表示指定安装窗口起始时间（时间戳）。 |
 | installEndTime | number   | 否   | 是 | 表示指定安装窗口结束时间（时间戳）。 |
-| disableSystemOtaUpdate<sup>20+</sup> | boolean   | 否   | 是 | 表示是否禁用在公网环境下升级。true表示禁用公网升级，false表示不禁用公网升级。如果作为[systemManager.setOtaUpdatePolicy](#systemmanagersetotaupdatepolicy)的入参，该字段可缺省，缺省时保持当前配置不变。当前配置可通过[systemManager.getOtaUpdatePolicy](#systemmanagergetotaupdatepolicy)接口获取。禁用公网升级后，可以采用内网升级。推荐使用[restrictions.setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24)禁用公网升级。 |
+| disableSystemOtaUpdate<sup>20+</sup> | boolean   | 否   | 是 | 表示是否禁用在公网环境下升级。true表示禁用公网升级，false表示不禁用公网升级。如果作为[systemManager.setOtaUpdatePolicy()](#systemmanagersetotaupdatepolicy)的入参，该字段可缺省，缺省时保持当前配置不变。当前配置可通过[systemManager.getOtaUpdatePolicy()](#systemmanagergetotaupdatepolicy)接口获取。禁用公网升级后，可以采用内网升级。推荐使用[restrictions.setDisallowedPolicy()](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24)禁用公网升级。 |
 
 ## PolicyType
 
@@ -2761,7 +2885,7 @@ try {
 
 ## KeyCode<sup>23+</sup>
 
-按键编码。添加按键事件处理策略[addKeyEventPolicies](#systemmanageraddkeyeventpolicies23)、删除按键事件处理策略[removeKeyEventPolicies](#systemmanagerremovekeyeventpolicies23)、获取按键事件处理策略[getKeyEventPolicies](#systemmanagergetkeyeventpolicies23)和按键事件回调[onKeyEvent](js-apis-EnterpriseAdminExtensionAbility.md#onkeyevent23)接口通过按键编码映射到设备对应实际按键。
+按键编码。添加按键事件处理策略[addKeyEventPolicies()](#systemmanageraddkeyeventpolicies23)、删除按键事件处理策略[removeKeyEventPolicies()](#systemmanagerremovekeyeventpolicies23)、获取按键事件处理策略[getKeyEventPolicies()](#systemmanagergetkeyeventpolicies23)和按键事件回调[onKeyEvent()](js-apis-EnterpriseAdminExtensionAbility.md#onkeyevent23)接口通过按键编码映射到设备对应实际按键。
 
 **系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
 
@@ -2775,6 +2899,27 @@ try {
 | BACK       | 3 | 导航键-回退。 |
 | HOME       | 4 | 导航键-主页。 |
 | RECENT       | 5 | 导航键-最近打开。 |
+| FN       | 6 | 修饰键。<br>**起始版本**：26.1.0 |
+| DPAD_UP       | 7 | 方向键-上。<br>**起始版本**：26.1.0 |
+| DPAD_DOWN       | 8 | 方向键-下。<br>**起始版本**：26.1.0 |
+| DPAD_LEFT       | 9 | 方向键-左。<br>**起始版本**：26.1.0 |
+| DPAD_RIGHT       | 10 | 方向键-右。<br>**起始版本**：26.1.0 |
+| DPAD_CENTER       | 11 | 方向键-确认。<br>**起始版本**：26.1.0 |
+| BRIGHTNESS_UP       | 12 | 亮度调节键-增加。<br>**起始版本**：26.1.0 |
+| BRIGHTNESS_DOWN       | 13 | 亮度调节键-减少。<br>**起始版本**：26.1.0 |
+| ESCAPE       | 14 | ESC键。<br>**起始版本**：26.1.0 |
+| F1       | 15 | 功能键-F1。<br>**起始版本**：26.1.0 |
+| F2       | 16 | 功能键-F2。<br>**起始版本**：26.1.0 |
+| F3       | 17 | 功能键-F3。<br>**起始版本**：26.1.0 |
+| F4       | 18 | 功能键-F4。<br>**起始版本**：26.1.0 |
+| F5       | 19 | 功能键-F5。<br>**起始版本**：26.1.0 |
+| F6       | 20 | 功能键-F6。<br>**起始版本**：26.1.0 |
+| F7       | 21 | 功能键-F7。<br>**起始版本**：26.1.0 |
+| F8       | 22 | 功能键-F8。<br>**起始版本**：26.1.0 |
+| F9       | 23 | 功能键-F9。<br>**起始版本**：26.1.0 |
+| F10       | 24 | 功能键-F10。<br>**起始版本**：26.1.0 |
+| F11       | 25 | 功能键-F11。<br>**起始版本**：26.1.0 |
+| F12       | 26 | 功能键-F12。<br>**起始版本**：26.1.0 |
 
 ## KeyPolicy<sup>23+</sup>
 
@@ -2787,11 +2932,11 @@ try {
 | 名称               | 值  | 说明    |
 | -----------------  | ---- | ----- |
 | INTERCEPTION     | 0 |  拦截消息。设置后仅会拦截当前按键事件，系统不会再处理该事件，按键回调接口也不会响应按键事件。例如：下发电源键拦截策略后，按电源键无任何响应，无法关机，无法锁屏，仅影响开机状态下电源键事件，关机时可通过电源键正常开机。 |
-| CUSTOM        | 1 | 拦截并转发消息。 设置后会拦截当前按键事件，系统不会再处理该事件，同时通过[EnterpriseAdminExtensionAbility.onKeyEvent](js-apis-EnterpriseAdminExtensionAbility.md#onkeyevent23)回调接口将发生的按键事件通知给MDM应用，通知MDM应用处理该事件的过程不会阻塞系统后续的其他事件处理。|
+| CUSTOM        | 1 | 拦截并转发消息。 设置后会拦截当前按键事件，系统不会再处理该事件，同时通过[EnterpriseAdminExtensionAbility.onKeyEvent()](js-apis-EnterpriseAdminExtensionAbility.md#onkeyevent23)回调接口将发生的按键事件通知给MDM应用，通知MDM应用处理该事件的过程不会阻塞系统后续的其他事件处理。|
 
 ## KeyEvent<sup>23+</sup>
 
-按键事件。[EnterpriseAdminExtensionAbility.onKeyEvent](js-apis-EnterpriseAdminExtensionAbility.md#onkeyevent23)按键事件回调触发时，传递当前按键事件信息。
+按键事件。[EnterpriseAdminExtensionAbility.onKeyEvent()](js-apis-EnterpriseAdminExtensionAbility.md#onkeyevent23)按键事件回调触发时，传递当前按键事件信息。
 
 **系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
 
@@ -2834,7 +2979,7 @@ try {
 
 ## ExactTimerConfig
 
-精确定时器初始化配置。创建精确定时器[systemManager.createExactTimer](#systemmanagercreateexacttimer)接口的入参，用于配置定时器名称、是否循环触发、触发间隔和到期回调函数。
+精确定时器初始化配置。创建精确定时器[systemManager.createExactTimer()](#systemmanagercreateexacttimer)接口的入参，用于配置定时器名称、是否循环触发、触发间隔和到期回调函数。
 
 **起始版本：** 26.0.1
 
@@ -2870,7 +3015,7 @@ callback(): void
 
 ## AudioVolumeType
 
-音量类型。通过[setVolumeDegree](#systemmanagersetvolumedegree)、[getVolumeDegree](#systemmanagergetvolumedegree)接口指定需要设置或查询的音量类型。
+音量类型。通过[setVolumeDegree()](#systemmanagersetvolumedegree)、[getVolumeDegree()](#systemmanagergetvolumedegree)接口指定需要设置或查询的音量类型。
 
 **起始版本：** 26.1.0
 

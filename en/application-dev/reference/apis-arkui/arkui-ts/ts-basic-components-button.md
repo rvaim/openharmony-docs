@@ -5,7 +5,7 @@
 <!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=20f4cce8d470c93e7d47720e0c5e53f33bf074e1 translatedAt=2026-09-03T03:47:56.313Z pushedAt=2026-09-07T01:35:08.073Z -->
+<!-- md-trans-meta sourceCommit=d5d3b1fd3ce2f0ef59722d962ab0c64172c6c2de translatedAt=2026-12-23T03:09:01.939Z pushedAt=2026-12-23T06:33:33.765Z nl=1 -->
 
 The **Button** component can be used to create different types of buttons.
 
@@ -33,7 +33,7 @@ Creates a button that can contain a single child component. If this API is not c
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name | Type                                   | Mandatory| Description                |
 | ------- | --------------------------------------- | ---- | -------------------- |
@@ -53,7 +53,7 @@ By default, the text content is displayed in one line.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name | Type                                   | Mandatory| Description                |
 | ------- | --------------------------------------- | ---- | -------------------- |
@@ -102,7 +102,7 @@ Sets the button type.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                             | Mandatory| Description                                       |
 | ------ | --------------------------------- | ---- | ------------------------------------------- |
@@ -120,7 +120,7 @@ Sets the font size for the button.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                        | Mandatory| Description                                                        |
 | ------ | ---------------------------- | ---- | ------------------------------------------------------------ |
@@ -138,7 +138,7 @@ Sets the font color for the button.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description                                                        |
 | ------ | ------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -156,7 +156,7 @@ Sets the font weight for the button.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -174,7 +174,7 @@ Sets the font style for the button.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                       | Mandatory| Description                                           |
 | ------ | ------------------------------------------- | ---- | ----------------------------------------------- |
@@ -192,7 +192,7 @@ Specifies whether to enable the pressed state effect when the button is clicked.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description                                                        |
 | ------ | ------- | ---- | ------------------------------------------------------------ |
@@ -214,7 +214,7 @@ Sets the font family.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                | Mandatory| Description                                                        |
 | ------ | ---------------------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -226,13 +226,17 @@ labelStyle(value: LabelStyle)
 
 Sets the label style for the button.
 
+> **NOTE**
+> 
+> **labelStyle** overrides the previously set font-related attributes (such as [fontSize](#fontsize), [fontColor](#fontcolor), [fontWeight](#fontweight), [fontStyle](#fontstyle8), and [fontFamily](#fontfamily8)). Because the **font** field of [LabelStyle](#labelstyle10) has a default value, the previously set font-related attributes are overridden by this default value even if the user does not set the **font** field. Therefore, it is recommended that **labelStyle** be set before other text attributes.
+
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                               | Mandatory| Description                             |
 | ------ | ----------------------------------- | ---- | --------------------------------- |
@@ -256,7 +260,7 @@ Sets the style and primacy for the button. The system automatically adjusts the 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                         | Mandatory| Description                                                        |
 | ------ | --------------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -280,7 +284,7 @@ Sets the size for the button.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                 | Mandatory| Description                                             |
 | ------ | ------------------------------------- | ---- | ------------------------------------------------- |
@@ -300,7 +304,7 @@ Sets the role of the button. The system automatically adjusts the background col
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                               | Mandatory| Description                                                |
 | ------ | ----------------------------------- | ---- | ---------------------------------------------------- |
@@ -336,7 +340,7 @@ Sets the minimum font scale factor for text.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                         | Mandatory| Description                                         |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------- |
@@ -354,11 +358,11 @@ Sets the maximum font scale factor for text.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                         | Mandatory| Description                                         |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------- |
-| scale  | number \| [Resource](ts-types.md#resource) | Yes  | Maximum font scale factor for text.<br>Value range: [1, +∞)<br>**NOTE**<br>A value less than 1 is handled as **1**. Abnormal values are ineffective by default.<br>If this parameter is not configured, the maximum scale for a circular button is 1x, while the maximum scale for capsule-type buttons, standard buttons, and rounded rectangle buttons defaults to the system-defined value.|
+| scale  | number \| [Resource](ts-types.md#resource) | Yes  | Maximum font scale factor for text.<br>Value range: [1, +∞)<br>**NOTE**<br>A value less than 1 is handled as **1**. Abnormal values are ineffective by default.<br>If this parameter is not configured, the maximum scale for a circular button is 1x, while the maximum scale for capsule-type buttons, normal buttons, and rounded rectangle buttons defaults to the system-defined value.|
 
 ## ButtonType
 
@@ -394,7 +398,7 @@ Label text and font style of the button.
 | -------------------- | ------------------------------------------------------------ | ---- | ---- | ------------------------------------------------------------ |
 | overflow             | [TextOverflow](ts-appendix-enums.md#textoverflow)            | No  | Yes  | Display mode when the label text is too long. Text is clipped at the transition between words. For example, English text is clipped by word as the minimum unit. To clip text in the middle of a word, add zero-width spaces between characters.<br>Default value: **TextOverflow.Ellipsis**<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
 | maxLines             | number                                                       | No  | Yes  | Maximum number of lines in the label text. If this parameter is specified, the text will not exceed the specified number of lines. If there is extra text, you can use **overflow** to specify how it is displayed.<br>Default value: **1**<br>**Note:**<br>If this parameter is set to a value less than or equal to 0, the default value is used.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| minFontSize          | number \| [ResourceStr](ts-types.md#resourcestr)             | No   | Yes   | Minimum font size of the label text. It must be used together with **maxFontSize** and **maxLines** or layout constraints.<br/>**Note:**  <br/>If the value of **minFontSize** is less than or equal to 0, the adaptive font size does not take effect. For the number type, the unit is fp.<br>**Atomic service API:** This API can be used in atomic services since API version 11.|
+| minFontSize          | number \| [ResourceStr](ts-types.md#resourcestr)             | No   | Yes   | Minimum font size of the label text. It must be used together with **maxFontSize** and **maxLines** or layout size constraints.<br/>**Note:**  <br/>If the value of **minFontSize** is less than or equal to 0, the adaptive font size does not take effect. For the number type, the unit is fp.<br>**Atomic service API:** This API can be used in atomic services since API version 11.|
 | maxFontSize          | number \| [ResourceStr](ts-types.md#resourcestr)             | No   | Yes   | Maximum font size of the label text. It must be used together with **minFontSize** and **maxLines** or layout size constraints. For the number type, the unit is fp.<br/>**Note:** <br/>If the value of **maxFontSize** is less than or equal to 0, the adaptive font size does not take effect.<br>**Atomic service API:** This API can be used in atomic services since API version 11.|
 | heightAdaptivePolicy | [TextHeightAdaptivePolicy](ts-appendix-enums.md#textheightadaptivepolicy10) | No  | Yes  | How the adaptive height is determined for the label text.<br>Default value: **TextHeightAdaptivePolicy.MAX_LINES_FIRST**<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
 | font                 | [Font](ts-types.md#font)                                     | No  | Yes  | Font of the label text.<br>Default value:<br> {<br>size:'16.0fp',<br> weight:FontWeight.Medium,<br> style:FontStyle.Normal,<br>  family:'HarmonyOS Sans'<br>} <br>**Atomic service API**: This API can be used in atomic services since API version 11.|
@@ -480,7 +484,7 @@ Defines the callback type used in **ButtonConfiguration**.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name | Type   | Mandatory| Description             |
 | ------ | ------ | ---- | ---------------- |
@@ -827,7 +831,12 @@ struct Index {
 
 This example shows how to use the universal attribute [systemMaterial](ts-universal-attributes-image-effect.md#systemmaterial) to set the system material of a component, so as to achieve the immersive light effect.
 
-The immersive light effect of a component is adaptively adjusted based on the device computing power and the immersive light effect set by the user in the system, without requiring your additional adaptation.
+The illustration in this example shows the strong effect on a high-computing-power device. The immersive light effect of the component is adaptively adjusted based on the device computing power and the immersive light effect set by the user in the system, and you do not need to perform additional adaptation.
+
+> **NOTE**
+>
+> If you do not proactively set the background color attribute of **Button**, that is, when the default background color parameter of the **Button** component is used, the default background color parameter is automatically inherited after the system material is set. If you proactively set the background color, and the background color parameter is set before the system material parameter, the system material parameter forcibly clears the background color you set and changes it to a transparent color. If the proactively set background color is set after the system material, the background color and the system material are displayed in a stacked manner (with the background color at a higher layer).
+
 
 Since API version 26.0.0, the **systemMaterial** attribute is added.
 
@@ -843,6 +852,7 @@ struct Index {
       Button('helloWorld')
         .width(200)
         .fontColor(Color.Black)
+        // Set the system material through systemMaterial.
         .systemMaterial(new uiMaterial.ImmersiveMaterial({
           style: uiMaterial.ImmersiveStyle.THIN
         }))
@@ -877,7 +887,7 @@ struct Index {
           interactive: true,
           lightEffect: {}
         }),
-        // systemMaterial is not associated with barStyle, but setting barStyle to STACK at the same time provides the best immersive effect.
+        // It is recommended to set barStyle to STACK so that the content area extends to the title bar area for the best immersive effect.
         barStyle: BarStyle.STACK
       })
       .hideTitleBar(false)
@@ -894,6 +904,6 @@ System material not set
 
 ![When the system material is not set](figures/buttonWithoutNewMaterial.png)
 
-Immersive light effect set
+System material set
 
 ![After the system material is set](figures/buttonNewMaterial.png)

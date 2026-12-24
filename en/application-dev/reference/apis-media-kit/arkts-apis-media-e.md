@@ -57,7 +57,7 @@ Enumerates the media types.
 | -------------- | --------------------- | ------------------- |
 | MEDIA_TYPE_UNSUPPORTED<sup>20+</sup> | -1                     | The media type is not supported.<br> **Atomic service API**: This API can be used in atomic services since API version 20.|
 | MEDIA_TYPE_AUD | 0                     | Media.<br> **Atomic service API**: This API can be used in atomic services since API version 11.          |
-| MEDIA_TYPE_VID | 1                     | Video.<br> **Atomic service API**: This API can be used in atomic services since API version 11.         |
+| MEDIA_TYPE_VID | 1                     | Audio.<br> **Atomic service API**: This API can be used in atomic services since API version 11.         |
 | MEDIA_TYPE_SUBTITLE<sup>12+</sup> | 2    | Subtitle.<br> **Atomic service API**: This API can be used in atomic services since API version 12.|
 | MEDIA_TYPE_ATTACHMENT<sup>20+</sup> | 3    | Attachment information (for example, an embedded external file).<br> **Atomic service API**: This API can be used in atomic services since API version 20.|
 | MEDIA_TYPE_DATA<sup>20+</sup> | 4    | Data.<br> **Atomic service API**: This API can be used in atomic services since API version 20.|
@@ -385,7 +385,7 @@ Enumerates the reasons for data loading status changes.
 
 | Name                | Value  | Description                          |
 | -------------------- | ---- | ------------------------------ |
-| LOADING_ERROR_SUCCESS | 0    | Returned by the client to indicate that the end of the resource.|
+| LOADING_ERROR_SUCCESS | 0    | Returned by the client to indicate the end of the resource.|
 | LOADING_ERROR_NOT_READY | 1    | Returned by the client to indicate that the resource is not ready for access.|
 | LOADING_ERROR_NO_RESOURCE | 2    | Returned by the client to indicate that the requested resource URL does not exist.|
 | LOADING_ERROR_INVAID_HANDLE | 3    | Returned by the client to indicate that the ID of the requested resource handle (specified by **uuid**) is invalid.|

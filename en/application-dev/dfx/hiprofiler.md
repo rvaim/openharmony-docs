@@ -6,7 +6,7 @@
 <!--Designer: @Maplestroy91-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=1406ac32813ba4011dc2e344b4768c542f5eb92e translatedAt=2026-12-02T02:19:33.675Z nl=1 -->
+<!-- md-trans-meta sourceCommit=87d3ac539fb74797e7b8ec8dfa3f166b4460a025 translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 
 ## Overview
@@ -1135,7 +1135,7 @@ CONFIG
 
 ### Obtaining the CPU Usage of a Specified Process
 
-Collect CPU data of the process whose process ID is **1234**. The collection duration is 30s, the sampling period is 1000 ms, the size of the shared memory for transmitting profiling data is 16384 memory pages, and the collected data is saved to the **/data/local/tmp/hiprofiler_data.htrace** file.
+Collect CPU data of the process whose process ID is **1234**. The collection duration is 180 seconds, the sampling period is 1000 ms, the size of the shared memory for transmitting profiling data is 16384 memory pages, and the collected data is saved to the **/data/local/tmp/hiprofiler_data.htrace** file.
 
 ```shell
 $ hiprofiler_cmd \

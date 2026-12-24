@@ -4,7 +4,7 @@
 <!--Owner: @wangJE-->
 <!--Designer: @yangjun044-->
 <!--Tester: @Ytt-test-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=2928ce704e755384f0000d2ff5aa38998a2a6696 translatedAt=2026-11-03T10:53:51.072Z pushedAt=2026-11-03T11:29:33.547Z nl=1 -->
 
 > **NOTE**
@@ -166,7 +166,7 @@ An internal error occurs.
 
 **Solution**
 
-View the error log to identify the error cause. Take appropriate based on the actual cause:
+View the error log to identify the error cause. Take appropriate actions based on the actual cause:
 
 1. Check whether the deviceId passed in is the same as that obtained from the Bluetooth system API, and check whether the peer device is broadcasting.
 

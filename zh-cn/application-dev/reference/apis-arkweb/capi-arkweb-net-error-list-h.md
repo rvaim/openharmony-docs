@@ -47,7 +47,7 @@ enum ArkWeb_NetError
 | 枚举项 | 描述 |
 | -- | -- |
 | ARKWEB_NET_OK = 0 | 正常。 |
-| ARKWEB_ERR_IO_PENDING = -1 | 异步IO操作尚未完成。这通常并不表示致命错误。通常，这个错误将作为通知生成，以等待某个外部通知，表明IO操作最终已完成。 |
+| ARKWEB_ERR_IO_PENDING = -1 | 异步IO操作尚未完成。该错误通常不表示致命错误。一般仅作为通知产生，用于提示需等待外部通知，以确认IO操作最终完成。 |
 | ARKWEB_ERR_FAILED = -2 | 发生了通用故障。 |
 | ARKWEB_ERR_ABORTED = -3 | 操作被中止（由于用户操作）。 |
 | ARKWEB_ERR_INVALID_ARGUMENT = -4 | 该函数的参数不正确。 |
@@ -133,7 +133,7 @@ enum ArkWeb_NetError
 | ARKWEB_ERR_SSL_CLIENT_AUTH_CERT_BAD_FORMAT = -164 | 无法将客户端证书从平台存储导入到SSL库中。 |
 | ARKWEB_ERR_ICANN_NAME_COLLISION = -166 | 将主机名解析为IP地址列表时，包含了IPv4地址“127.0.53.53”。这是ICANN推荐的一个特殊IP地址，用于指示存在名称冲突，并提醒管理员注意潜在问题。 |
 | ARKWEB_ERR_SSL_SERVER_CERT_BAD_FORMAT = -167 | SSL服务器提供了一个无法解码的证书。这不是一个证书错误代码，因为没有可用的X509Certificate对象。这个错误是致命的。 |
-| ARKWEB_ERR_CT_STH_PARSING_FAILED = -168 | Certificate Transparency:收到的Signed Tree Head无法解析。 |
+| ARKWEB_ERR_CT_STH_PARSING_FAILED = -168 | 证书透明度：收到的已签名树头解析失败。 |
 | ARKWEB_ERR_CT_STH_INCOMPLETE = -169 | 证书透明度：收到的已签名树头可以成功解析为JSON，但缺少某些字段。 |
 | ARKWEB_ERR_UNABLE_TO_REUSE_CONNECTION_FOR_PROXY_AUTH = -170 | 在AuthController用于生成凭据之前，尝试重用连接以发送代理身份验证凭据失败。调用者应该使用新连接重新使用控制器。此错误仅由网络堆栈内部使用。 |
 | ARKWEB_ERR_CT_CONSISTENCY_PROOF_PARSING_FAILED = -171 | 证书透明度：无法解析收到的一致性证明。 |
@@ -151,8 +151,8 @@ enum ArkWeb_NetError
 | ARKWEB_ERR_ECH_FALLBACK_CERTIFICATE_INVALID = -184 | ECH（Encrypted Client Hello）已启用，但服务器无法解密加密的ClientHello，并且没有提供对公共名称有效的证书。 |
 | ARKWEB_ERR_CERT_COMMON_NAME_INVALID = -200 | 服务器响应了一个证书，其通用名称与主机名不匹配。这可能意味着：1. 攻击者已将我们的流量重定向到他们的服务器，并呈现了一个他们知道私钥的证书。2. 服务器配置错误，使用错误的证书进行响应。3. 用户在无线网络上，并被重定向到网络的登录页面。4. 操作系统使用了DNS搜索后缀，服务器在地址栏中没有缩写名称的证书。 |
 | ARKWEB_ERR_CERT_DATE_INVALID = -201 | 服务器以证书作为响应，但根据我们的时钟，该证书似乎尚未生效或已过期。这可能是以下情况之一：1. 攻击者提供了旧的证书，并设法获取了私钥。2. 服务器配置错误，没有提供有效的证书。3. 我们的时钟错误。 |
-| ARKWEB_ERR_CERT_AUTHORITY_INVALID = -202 | 服务器回应了一个由我们不信任的机构签名的证书。这可能意味着：1. 攻击者已经将真实的证书替换为包含其公钥并由其同伙签名的证书。 |
-| ARKWEB_ERR_CERT_CONTAINS_ERRORS = -203 | 服务器返回的证书包含错误。此错误无法恢复。MSDN对此错误的描述如下："SSL证书包含错误。"注意：目前尚不清楚这与ERR_CERT_INVALID有何不同。 |
+| ARKWEB_ERR_CERT_AUTHORITY_INVALID = -202 | 服务器回应了一个由我们不信任的机构签名的证书。这可能意味着：1. 攻击者已经将真实的证书替换为包含其公钥并由其同伙签名的证书。2. 服务器运营商拥有一个来自我们不了解但应该信任的CA的合法证书。3. 服务器正在展示一个自签名证书，这无法抵御活跃攻击者（但可以挫败被动攻击者）。 |
+| ARKWEB_ERR_CERT_CONTAINS_ERRORS = -203 | 服务器返回的证书包含错误。此错误无法恢复。MSDN对此错误的描述如下：“SSL证书包含错误。”注意：目前尚不清楚这与ERR_CERT_INVALID有何不同。为了保持一致性，从现在开始，请使用ERR_CERT_INVALID代码代替此代码。 |
 | ARKWEB_ERR_CERT_NO_REVOCATION_MECHANISM = -204 | 该证书没有用于确定其是否被吊销的机制。实际上，此证书无法被吊销。 |
 | ARKWEB_ERR_CERT_UNABLE_TO_CHECK_REVOCATION = -205 | 此站点的安全证书的吊销信息不可用。这可能意味着：1. 攻击者已破解证书中的私钥，并阻止了我们尝试查明证书已被吊销的操作。2. 证书未被吊销，但吊销服务器繁忙或不可用。 |
 | ARKWEB_ERR_CERT_REVOKED = -206 | 服务器响应的证书已被吊销。我们有能力忽略此错误，但这可能不是正确的做法。 |

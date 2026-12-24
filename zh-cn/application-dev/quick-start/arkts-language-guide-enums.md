@@ -107,8 +107,6 @@ enum StringEnum {
 
 在同一枚举中，所有枚举成员的关联值类型必须保持一致，混用字符串与数值会导致编译错误。
 
-<!-- @[enum_mixed_type_error](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Enums.ts) -->
-
 ``` TypeScript
 enum Mixed {
   No = 0,

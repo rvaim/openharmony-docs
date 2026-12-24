@@ -6,7 +6,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=ef2b3328db1b7fa83791ef0397254c5c61474766 translatedAt=2026-09-23T01:52:52.206Z pushedAt=2026-09-24T06:00:14.181Z -->
+<!-- md-trans-meta sourceCommit=2f87b9dfe2b0c8123e363983479a312814a874c2 translatedAt=2026-12-15T11:52:07.285Z pushedAt=2026-12-16T07:52:36.368Z nl=1 -->
 
 > **NOTE**
 >
@@ -99,9 +99,9 @@ The WebSocket connection has been established.
 
 **Solution**
 
-The WebSocket connection has been established. You do not need to call the **WebSocket.connect** API again. No further action is required.
+The WebSocket connection has been established. There is no need to call the WebSocket.connect API again. No other handling steps are required.
 
-## 2302004 Listening Failed on the Specified NIC
+## 2302004 WebSocketServer Listening Failed on the Specified NIC
 
 **Error Message**
 
@@ -119,7 +119,7 @@ The IP address in the WebSocketServer server configuration file is invalid.
 
 Check whether the network connection is normal and whether the IP address is valid.
 
-## 2302005 Listening Failed on the Specified Port
+## 2302005 WebSocketServer Listening Failed on the Specified Port
 
 **Error Message**
 
@@ -155,7 +155,7 @@ The WebSocketServer connection to be operated (closed or sent a message) has bee
 
 Check whether the connection is still valid, and re-establish the connection before performing the operation if necessary.
 
-## 2302007 Listening Port Already Occupied
+## 2302007 WebSocketServer Listening Port Has Been Occupied
 
 **Error Message**
 
@@ -163,7 +163,7 @@ Websocket port already occupied.
 
 **Description**
 
-This error code is reported if the port listened by the WebSocketServer is occupied.
+This error code is reported if the port listened for by the WebSocketServer has been occupied.
 
 **Possible Causes**
 

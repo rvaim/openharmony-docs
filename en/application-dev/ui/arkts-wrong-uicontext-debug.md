@@ -107,7 +107,7 @@ The parameters in the preceding code are described as follows.
 | createTime                 | Time when the instance is created.                             |
 | destroyTime                | Time when the instance is destroyed.                             |
 | windowId                   | ID of the window corresponding to the instance.                         |
-| windowName                 | ID of the window corresponding to the instance.                       |
+| windowName                 | Name of the window corresponding to the instance.                       |
 
 **Table 3** Description of the reasons for instance specification
 

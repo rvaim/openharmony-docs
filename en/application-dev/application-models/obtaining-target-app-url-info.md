@@ -1,15 +1,23 @@
+---
+kits: ["Ability Kit"]
+description: "Describes how to obtain the bundleName and URL configuration information of the target application through tools such as hdc, bm, and aa, and concatenate the complete link before launching the target application with openLink, providing a complete debugging and verification process for Deep Linking launch."
+keywords: [target application URL, Deep Linking, openLink, skills configuration, uri concatenation]
+doctype: guide
+status: active
+---
 # Obtaining the URL of the Target Application
 
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
 <!--Owner: @hanchen45; @Luobniz21-->
 <!--Designer: @ccllee1-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=f49acaaaf0f7da143c1457f1d97cb765c93cb196 translatedAt=2026-12-09T08:06:40.481Z pushedAt=2026-12-10T11:18:03.615Z nl=1 -->
 
 ## Use Cases
 
-When using the [UIAbilityContext.openLink](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#openlink12) API to start the target application, you need to pass the URL of the target application. This section describes how to obtain the URL of the target application.
+When using the [UIAbilityContext.openLink()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#openlink12) API to launch the target application, you need to pass the URL information of the target application. This section describes how to obtain the URL information of the target application.
 
 It is assumed that the [module.json5](../quick-start/module-configuration-file.md) configuration information of the UIAbility of the target application is as follows:
 
@@ -87,9 +95,9 @@ You need to obtain the [hdc](../dfx/hdc.md).
         ```json5
         // Output example (skills):
         // ...
-        "name": "EntryAbility",
-        // ...
         {
+          "name": "EntryAbility",
+          // ...
           "skills": [
             {
               "actions": [
@@ -150,7 +158,7 @@ You need to obtain the [hdc](../dfx/hdc.md).
 
 5. Start the target application in Deep Linking mode.
 
-    The following is a complete example of starting the target application through the [UIAbilityContext.openLink](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#openlink12) API.
+    The following is a complete example of launching the target application through the [UIAbilityContext.openLink()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#openlink12) API.
 
     > **NOTE**
     >
@@ -158,7 +166,7 @@ You need to obtain the [hdc](../dfx/hdc.md).
     >
     > - Application installation check: Before starting the target application, you are advised to check whether the application has been installed.
 
-    <!-- @[Deep Linking](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/ObtainingTargetAppUrlInfo/entry/src/main/ets/pages/Index.ets) --> 
+   <!-- @[Deep_Linking](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/ObtainingTargetAppUrlInfo/entry/src/main/ets/pages/Index.ets) --> 
     
     ``` TypeScript
     import { common } from '@kit.AbilityKit'
@@ -200,3 +208,4 @@ You need to obtain the [hdc](../dfx/hdc.md).
     **Figure 1** Starting the target application
 
     ![obtaining-target-app-url-info](figures/obtaining-target-app-url-info.gif) 
+

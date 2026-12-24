@@ -81,7 +81,7 @@ stride（步幅）描述了图片在内存中每一行像素数据的存储宽�
 - stride值需为硬件平台要求字节数的整数倍。
 - 当stride值大于等于图片宽度时，系统会自动补齐填充数据（padding）。
 
-stride的值可以通过[getImageInfo()](../../reference/apis-image-kit/arkts-apis-image-ImageSource.md#getimageinfo-1) 接口获取。
+stride的值可以通过[getImageInfo()](../../reference/apis-image-kit/arkts-apis-image-ImageSource.md#getimageinfo-1)接口获取。
 
 1. 调用[getImageInfo()](../../reference/apis-image-kit/arkts-apis-image-ImageSource.md#getimageinfo-1)方法，获取ImageInfo对象。
 

@@ -102,7 +102,7 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
 
 onBundleAdded(bundleName: string): void
 
-应用安装事件回调，回调中包含应用包名。通过接口[adminManager.subscribeManagedEventSync](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)注册MANAGED_EVENT_BUNDLE_ADDED事件才能收到此回调。企业设备管理场景下，设备管理应用订阅应用安装事件，端侧应用安装事件通知设备管理应用，设备管理应用可以在此回调函数中进行事件上报，通知企业管理员。
+应用安装事件回调，回调中包含应用包名。通过接口[adminManager.subscribeManagedEventSync()](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)注册MANAGED_EVENT_BUNDLE_ADDED事件才能收到此回调。企业设备管理场景下，设备管理应用订阅应用安装事件，端侧应用安装事件通知设备管理应用，设备管理应用可以在此回调函数中进行事件上报，通知企业管理员。
 
 **系统能力**：SystemCapability.Customization.EnterpriseDeviceManager
 
@@ -146,7 +146,7 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
 
 onBundleAdded(bundleName: string, accountId: number): void
 
-应用安装事件回调，回调中包含应用包名和账号ID。通过接口[adminManager.subscribeManagedEventSync](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)注册MANAGED_EVENT_BUNDLE_ADDED事件才能收到此回调。企业设备管理场景下，设备管理应用订阅应用安装事件，端侧应用安装事件通知设备管理应用，设备管理应用可以在此回调函数中进行事件上报，通知企业管理员。
+应用安装事件回调，回调中包含应用包名和账号ID。通过接口[adminManager.subscribeManagedEventSync()](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)注册MANAGED_EVENT_BUNDLE_ADDED事件才能收到此回调。企业设备管理场景下，设备管理应用订阅应用安装事件，端侧应用安装事件通知设备管理应用，设备管理应用可以在此回调函数中进行事件上报，通知企业管理员。
 
 **系统能力**：SystemCapability.Customization.EnterpriseDeviceManager
 
@@ -192,7 +192,7 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
 
 onBundleRemoved(bundleName: string): void
 
-应用卸载事件回调，回调中包含应用包名。通过接口[adminManager.subscribeManagedEventSync](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)注册MANAGED_EVENT_BUNDLE_REMOVED事件才能收到此回调。企业设备管理场景下，设备管理应用订阅应用卸载事件，端侧应用卸载事件通知设备管理应用，设备管理应用可以在此回调函数中进行事件上报，通知企业管理员。
+应用卸载事件回调，回调中包含应用包名。通过接口[adminManager.subscribeManagedEventSync()](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)注册MANAGED_EVENT_BUNDLE_REMOVED事件才能收到此回调。企业设备管理场景下，设备管理应用订阅应用卸载事件，端侧应用卸载事件通知设备管理应用，设备管理应用可以在此回调函数中进行事件上报，通知企业管理员。
 
 **系统能力**：SystemCapability.Customization.EnterpriseDeviceManager
 
@@ -236,7 +236,7 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
 
 onBundleRemoved(bundleName: string, accountId: number): void
 
-应用卸载事件回调，回调中包含应用包名和账号ID。通过接口[adminManager.subscribeManagedEventSync](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)注册MANAGED_EVENT_BUNDLE_REMOVED事件才能收到此回调。企业设备管理场景下，设备管理应用订阅应用卸载事件，端侧应用卸载事件通知设备管理应用，设备管理应用可以在此回调函数中进行事件上报，通知企业管理员。
+应用卸载事件回调，回调中包含应用包名和账号ID。通过接口[adminManager.subscribeManagedEventSync()](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)注册MANAGED_EVENT_BUNDLE_REMOVED事件才能收到此回调。企业设备管理场景下，设备管理应用订阅应用卸载事件，端侧应用卸载事件通知设备管理应用，设备管理应用可以在此回调函数中进行事件上报，通知企业管理员。
 
 **系统能力**：SystemCapability.Customization.EnterpriseDeviceManager
 
@@ -282,7 +282,7 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
 
 onAppStart(bundleName: string): void
 
-应用启动事件回调。通过接口[adminManager.subscribeManagedEventSync](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)注册MANAGED_EVENT_APP_START事件才能收到此回调。企业设备管理场景下，设备管理应用订阅应用启动事件，端侧应用启动事件通知设备管理应用，设备管理应用可以在此回调函数中进行事件上报，通知企业管理员。
+应用启动事件回调。通过接口[adminManager.subscribeManagedEventSync()](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)注册MANAGED_EVENT_APP_START事件才能收到此回调。企业设备管理场景下，设备管理应用订阅应用启动事件，端侧应用启动事件通知设备管理应用，设备管理应用可以在此回调函数中进行事件上报，通知企业管理员。
 
 **系统能力**：SystemCapability.Customization.EnterpriseDeviceManager
 
@@ -326,7 +326,7 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
 
 onAppStop(bundleName: string): void
 
-应用停止事件回调。通过接口[adminManager.subscribeManagedEventSync](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)注册MANAGED_EVENT_APP_STOP事件才能收到此回调。企业设备管理场景下，设备管理应用订阅应用停止事件，端侧应用停止事件通知设备管理应用，设备管理应用可以在此回调函数中进行事件上报，通知企业管理员。
+应用停止事件回调。通过接口[adminManager.subscribeManagedEventSync()](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)注册MANAGED_EVENT_APP_STOP事件才能收到此回调。企业设备管理场景下，设备管理应用订阅应用停止事件，端侧应用停止事件通知设备管理应用，设备管理应用可以在此回调函数中进行事件上报，通知企业管理员。
 
 **系统能力**：SystemCapability.Customization.EnterpriseDeviceManager
 
@@ -369,7 +369,7 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
 
 onSystemUpdate(systemUpdateInfo: systemManager.SystemUpdateInfo): void
 
-系统更新事件回调。通过接口[adminManager.subscribeManagedEventSync](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)注册MANAGED_EVENT_SYSTEM_UPDATE事件才能收到此回调。企业设备管理场景下，设备管理应用订阅系统更新事件，端侧系统更新事件通知设备管理应用，设备管理应用可以在此回调函数中进行事件上报，通知企业管理员。
+系统更新事件回调。通过接口[adminManager.subscribeManagedEventSync()](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)注册MANAGED_EVENT_SYSTEM_UPDATE事件才能收到此回调。企业设备管理场景下，设备管理应用订阅系统更新事件，端侧系统更新事件通知设备管理应用，设备管理应用可以在此回调函数中进行事件上报，通知企业管理员。
 
 **系统能力**：SystemCapability.Customization.EnterpriseDeviceManager
 
@@ -436,7 +436,7 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
 
 onAccountAdded(accountId: number): void
 
-系统账号新增事件回调。通过接口[adminManager.subscribeManagedEventSync](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)注册MANAGED_EVENT_ACCOUNT_ADDED事件才能收到此回调。企业设备管理场景下，设备管理应用订阅系统账号新增事件，系统账号新增事件通知设备管理应用，设备管理应用可以在此回调函数中进行事件上报，通知企业管理员。
+系统账号新增事件回调。通过接口[adminManager.subscribeManagedEventSync()](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)注册MANAGED_EVENT_ACCOUNT_ADDED事件才能收到此回调。企业设备管理场景下，设备管理应用订阅系统账号新增事件，系统账号新增事件通知设备管理应用，设备管理应用可以在此回调函数中进行事件上报，通知企业管理员。
 
 **系统能力**：SystemCapability.Customization.EnterpriseDeviceManager
 
@@ -479,7 +479,7 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
 
 onAccountSwitched(accountId: number): void
 
-系统账号切换事件回调。通过接口[adminManager.subscribeManagedEventSync](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)注册MANAGED_EVENT_ACCOUNT_SWITCHED事件才能收到此回调。企业设备管理场景下，设备管理应用订阅系统账号切换事件，系统账号切换事件通知设备管理应用，设备管理应用可以在此回调函数中进行事件上报，通知企业管理员。
+系统账号切换事件回调。通过接口[adminManager.subscribeManagedEventSync()](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)注册MANAGED_EVENT_ACCOUNT_SWITCHED事件才能收到此回调。企业设备管理场景下，设备管理应用订阅系统账号切换事件，系统账号切换事件通知设备管理应用，设备管理应用可以在此回调函数中进行事件上报，通知企业管理员。
 
 **系统能力**：SystemCapability.Customization.EnterpriseDeviceManager
 
@@ -522,7 +522,7 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
 
 onAccountSwitched(fromAccountId: number, toAccountId: number): void
 
-系统账号切换事件回调。当系统从当前账号切换到另一个账号时触发。与已有的[onAccountSwitched](#onaccountswitched18)相比，该回调同时提供切出账号ID和切入账号ID，便于更详细地跟踪账号切换过程。通过接口[adminManager.subscribeManagedEventSync](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)注册MANAGED_EVENT_ACCOUNT_SWITCHED事件才能收到此回调。企业设备管理场景下，设备管理应用可订阅系统账号切换事件，并在该回调中上报事件，通知企业管理员。
+系统账号切换事件回调。当系统从当前账号切换到另一个账号时触发。与已有的[onAccountSwitched()](#onaccountswitched18)相比，该回调同时提供切出账号ID和切入账号ID，便于更详细地跟踪账号切换过程。通过接口[adminManager.subscribeManagedEventSync()](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)注册MANAGED_EVENT_ACCOUNT_SWITCHED事件才能收到此回调。企业设备管理场景下，设备管理应用可订阅系统账号切换事件，并在该回调中上报事件，通知企业管理员。
 
 **起始版本：** 26.1.0
 
@@ -569,7 +569,7 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
 
 onAccountRemoved(accountId: number): void
 
-系统账号删除事件回调。通过接口[adminManager.subscribeManagedEventSync](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)注册MANAGED_EVENT_ACCOUNT_REMOVED事件才能收到此回调。企业设备管理场景下，设备管理应用订阅系统账号删除事件，系统账号删除事件通知设备管理应用，设备管理应用可以在此回调函数中进行事件上报，通知企业管理员。
+系统账号删除事件回调。通过接口[adminManager.subscribeManagedEventSync()](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)注册MANAGED_EVENT_ACCOUNT_REMOVED事件才能收到此回调。企业设备管理场景下，设备管理应用订阅系统账号删除事件，系统账号删除事件通知设备管理应用，设备管理应用可以在此回调函数中进行事件上报，通知企业管理员。
 
 **系统能力**：SystemCapability.Customization.EnterpriseDeviceManager
 
@@ -672,7 +672,7 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
 
 onMarketAppInstallResult(bundleName: string, result: common.InstallationResult): void
 
-安装应用市场应用接口[bundleManager.installMarketApps](./js-apis-enterprise-bundleManager.md#bundlemanagerinstallmarketapps22)安装结果回调，回调中包含应用包名和安装结果。
+安装应用市场应用接口[bundleManager.installMarketApps()](./js-apis-enterprise-bundleManager.md#bundlemanagerinstallmarketapps22)安装结果回调，回调中包含应用包名和安装结果。
 
 **系统能力**：SystemCapability.Customization.EnterpriseDeviceManager
 
@@ -693,6 +693,38 @@ import { EnterpriseAdminExtensionAbility, common } from '@kit.MDMKit';
 export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbility {
   onMarketAppInstallResult(bundleName: string, result: common.InstallationResult): void {
     console.info(`Succeeded in calling onMarketAppInstallResult callback, bundleName:${bundleName}, result:${result}`);
+  }
+}
+```
+
+### onInhouseAppInstallResult
+
+onInhouseAppInstallResult(bundleName: string, accountId: number, installationResult: common.InstallationResult): void
+
+In-house应用静默安装接口[bundleManager.installInhouseApp()](./js-apis-enterprise-bundleManager.md#bundlemanagerinstallinhouseapp)的安装结果回调，回调中包含应用包名、账号ID和安装结果。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名             | 类型                                                                     | 必填 | 说明                                          |
+| ------------------ | ------------------------------------------------------------------------ | ---- | --------------------------------------------- |
+| bundleName         | string                                                                   | 是   | 已安装应用的包名，取自安装清单中的app.bundleName字段。|
+| accountId          | number                                                                   | 是   | 本次安装结果回调携带的账号ID。取值范围：大于等于0。    |
+| installationResult | [common.InstallationResult](./js-apis-enterprise-common.md#installationresult) | 是 | In-house应用的安装结果。其中result为安装任务上报的状态原值，0表示应用安装成功，非0表示安装失败；message为安装结果消息。|
+
+**示例：**
+
+```ts
+import { EnterpriseAdminExtensionAbility, common } from '@kit.MDMKit';
+
+export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbility {
+  onInhouseAppInstallResult(bundleName: string, accountId: number, installationResult: common.InstallationResult): void {
+    console.info(`Succeeded in calling onInhouseAppInstallResult callback, bundleName:${bundleName}, accountId:${accountId}, installationResult:${JSON.stringify(installationResult)}`);
   }
 }
 ```
@@ -757,13 +789,13 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
 
 onKeyEvent(keyEvent: systemManager.KeyEvent): void
 
-[按键事件](./js-apis-enterprise-systemManager.md#keyevent23)回调。MDM应用需要通过[systemManager.addKeyEventPolicies](./js-apis-enterprise-systemManager.md#systemmanageraddkeyeventpolicies23)接口下发按键事件处理策略，当系统按键事件触发时，如果事件与已下发的策略匹配，则触发该回调。回调信息[keyEvent](./js-apis-enterprise-systemManager.md#keyevent23)中包含当前发生的按键事件信息。
+[按键事件](./js-apis-enterprise-systemManager.md#keyevent23)回调。MDM应用需要通过[systemManager.addKeyEventPolicies()](./js-apis-enterprise-systemManager.md#systemmanageraddkeyeventpolicies23)接口下发按键事件处理策略，当系统按键事件触发时，如果事件与已下发的策略匹配，则触发该回调。回调信息[keyEvent](./js-apis-enterprise-systemManager.md#keyevent23)中包含当前发生的按键事件信息。
 
-单按键事件响应。设备单按键被触发时，[onKeyEvent](#onkeyevent23)会在按下和抬起时触发两次回调事件，可由[keyEvent](./js-apis-enterprise-systemManager.md#keyevent23)中keyAction属性进行判断。[keyEvent](./js-apis-enterprise-systemManager.md#keyevent23)中keyItems属性在单按键事件中可忽略。
+单按键事件响应。设备单按键被触发时，[onKeyEvent()](#onkeyevent23)会在按下和抬起时触发两次回调事件，可由[keyEvent](./js-apis-enterprise-systemManager.md#keyevent23)中keyAction属性进行判断。[keyEvent](./js-apis-enterprise-systemManager.md#keyevent23)中keyItems属性在单按键事件中可忽略。
 
 组合按键事件响应。组合按键仅支持物理按键：电源键、音量加键、音量减键进行组合。用户按下组合键时，后按下按键的事件回调将通过[keyEvent](./js-apis-enterprise-systemManager.md#keyevent23)中的keyItems属性携带当前所有已按下的按键信息。其他与单按键事件响应逻辑一致。
 
-长按事件响应。当单个按键或组合按键被长时间按下时，[onKeyEvent](#onkeyevent23)会以50ms的间隔（具体间隔时间可能因系统状态及性能而稍有延长）被连续触发，其中每次回调事件[keyEvent](./js-apis-enterprise-systemManager.md#keyevent23)的actionTime属性均与按键首次按下事件回调的[keyEvent](./js-apis-enterprise-systemManager.md#keyevent23)的actionTime属性相同。其他情况下的响应逻辑与单个按键和组合按键一致。
+长按事件响应。当单个按键或组合按键被长时间按下时，[onKeyEvent()](#onkeyevent23)会以50ms的间隔（具体间隔时间可能因系统状态及性能而稍有延长）被连续触发，其中每次回调事件[keyEvent](./js-apis-enterprise-systemManager.md#keyevent23)的actionTime属性均与按键首次按下事件回调的[keyEvent](./js-apis-enterprise-systemManager.md#keyevent23)的actionTime属性相同。其他情况下的响应逻辑与单个按键和组合按键一致。
 
 **系统能力**：SystemCapability.Customization.EnterpriseDeviceManager
 
@@ -877,11 +909,11 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
 
 onLogCollected(result: common.Result): void
 
-通过[systemManager.startCollectLog](./js-apis-enterprise-systemManager.md#systemmanagerstartcollectlog23)接口成功创建日志收集任务后，当日志收集完成时，将触发该回调。回调中包含日志收集结果。
+通过[systemManager.startCollectLog()](./js-apis-enterprise-systemManager.md#systemmanagerstartcollectlog23)接口成功创建日志收集任务后，当日志收集完成时，将触发该回调。回调中包含日志收集结果。
 
 > **说明：**
 > 
-> 日志收集成功时，必须在应用的EnterpriseAdminExtensionAbility中访问沙箱目录（/data/edm/log）获取日志，获取日志方式参考下列示例代码。应用取走日志后，建议调用[systemManager.finishLogCollected](./js-apis-enterprise-systemManager.md#systemmanagerfinishlogcollected23)删除已收集到的日志。
+> 日志收集成功时，必须在应用的EnterpriseAdminExtensionAbility中访问沙箱目录（/data/edm/log）获取日志，获取日志方式参考下列示例代码。应用取走日志后，建议调用[systemManager.finishLogCollected()](./js-apis-enterprise-systemManager.md#systemmanagerfinishlogcollected23)删除已收集到的日志。
 
 **系统能力**：SystemCapability.Customization.EnterpriseDeviceManager
 
@@ -939,7 +971,7 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
 
 onStartupGuideCompleted(scene: common.StartupScene): void
 
-开机向导完成事件回调。通过接口[adminManager.subscribeManagedEventSync](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)注册MANAGED_EVENT_STARTUP_GUIDE_COMPLETED事件才能收到此回调。企业设备管理场景下，设备管理应用订阅开机向导完成事件，端侧系统在首次切换子用户完成（仅限PC）、OTA升级完成、首次开机完成开机向导时会通知设备管理应用，设备管理应用可以在此回调函数中进行事件上报，通知企业管理员。
+开机向导完成事件回调。通过接口[adminManager.subscribeManagedEventSync()](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)注册MANAGED_EVENT_STARTUP_GUIDE_COMPLETED事件才能收到此回调。企业设备管理场景下，设备管理应用订阅开机向导完成事件，端侧系统在首次切换子用户完成（仅限PC）、OTA升级完成、首次开机完成开机向导时会通知设备管理应用，设备管理应用可以在此回调函数中进行事件上报，通知企业管理员。
 
 **系统能力**：SystemCapability.Customization.EnterpriseDeviceManager
 
@@ -988,7 +1020,7 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
 
 onDeviceBootCompleted(): void
 
-设备开机完成事件回调。通过接口[adminManager.subscribeManagedEventSync](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)注册MANAGED_EVENT_BOOT_COMPLETED事件才能收到此回调。企业设备管理场景下，设备管理应用订阅设备启动完成事件，端侧系统在设备开机完成后会通知设备管理应用，设备管理应用可以在此回调函数中进行事件上报，通知企业管理员。
+设备开机完成事件回调。通过接口[adminManager.subscribeManagedEventSync()](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)注册MANAGED_EVENT_BOOT_COMPLETED事件才能收到此回调。企业设备管理场景下，设备管理应用订阅设备启动完成事件，端侧系统在设备开机完成后会通知设备管理应用，设备管理应用可以在此回调函数中进行事件上报，通知企业管理员。
 
 **系统能力**：SystemCapability.Customization.EnterpriseDeviceManager
 
@@ -1025,7 +1057,7 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
 
 onBundleUpdated(bundleName: string, accountId: number): void
 
-应用更新事件回调，回调中包含应用包名和用户ID。通过接口[adminManager.subscribeManagedEventSync](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)注册MANAGED_EVENT_BUNDLE_UPDATED事件才能收到此回调。企业设备管理场景下，设备管理应用可订阅所有用户下的应用更新事件，应用更新事件触发时会通知当前用户下的设备管理应用，设备管理应用可以在此回调函数中进行事件上报，通知主用户下的企业管理员。
+应用更新事件回调，回调中包含应用包名和用户ID。通过接口[adminManager.subscribeManagedEventSync()](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)注册MANAGED_EVENT_BUNDLE_UPDATED事件才能收到此回调。企业设备管理场景下，设备管理应用可订阅所有用户下的应用更新事件，应用更新事件触发时会通知当前用户下的设备管理应用，设备管理应用可以在此回调函数中进行事件上报，通知主用户下的企业管理员。
 
 **起始版本：** 26.0.0
 
@@ -1072,7 +1104,7 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
 
 onAdminPolicyChanged(event: common.PolicyChangedEvent): void
 
-策略变更事件回调。超级设备管理应用可以通过接口[adminManager.subscribeManagedEventSync](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)注册MANAGED_EVENT_POLICIES_CHANGED事件后可接收此回调。企业设备管理场景下，当任意MDM应用调用[策略变更上报列表](../../mdm/mdm-kit-appendix.md#策略变更上报列表)中的接口时，系统会通知当前用户下的超级设备管理应用。
+策略变更事件回调。超级设备管理应用可以通过接口[adminManager.subscribeManagedEventSync()](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)注册MANAGED_EVENT_POLICIES_CHANGED事件后可接收此回调。企业设备管理场景下，当任意MDM应用调用[策略变更上报列表](../../mdm/mdm-kit-appendix.md#策略变更上报列表)中的接口时，系统会通知当前用户下的超级设备管理应用。
 
 **起始版本：** 26.0.0
 
@@ -1119,7 +1151,7 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
 
 onUnmountExternalStorageDevice(deviceInfo: common.ExternalStorageDeviceInfo): void
 
-外置存储设备插入事件回调。无需注册，通过[usbManager.setExternalStorageInterceptEnable](./js-apis-enterprise-usbManager.md#usbmanagersetexternalstorageinterceptenable)接口开启外置存储设备拦截后，当有外置存储设备插入时，系统会通过该回调将插入的外置存储设备信息上报给开启了该拦截的设备管理应用。仅当插入的外置存储设备类型为[DiskType](./js-apis-enterprise-common.md#disktype)枚举所列的三种类型（SD卡、U盘、光盘）时，才会触发该回调进行上报。
+外置存储设备插入事件回调。无需注册，通过[usbManager.setExternalStorageInterceptEnable()](./js-apis-enterprise-usbManager.md#usbmanagersetexternalstorageinterceptenable)接口开启外置存储设备拦截后，当有外置存储设备插入时，系统会通过该回调将插入的外置存储设备信息上报给开启了该拦截的设备管理应用。仅当插入的外置存储设备类型为[DiskType](./js-apis-enterprise-common.md#disktype)枚举所列的三种类型（SD卡、U盘、光盘）时，才会触发该回调进行上报。
 
 **起始版本：** 26.0.1
 
@@ -1150,7 +1182,7 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
 
 onSmsReceived(smsInfo: common.SmsReceiveInfo): void
 
-短信接收回调。当设备收到短信时触发此回调。需要先通过[adminManager.subscribeSmsEvent](./js-apis-enterprise-adminManager.md#adminmanagersubscribesmsevent)接口订阅短信事件，系统接收到短信后才会触发此回调，适用于企业需要对设备收到的短信进行审计等场景。
+短信接收回调。当设备收到短信时触发此回调。需要先通过[adminManager.subscribeSmsEvent()](./js-apis-enterprise-adminManager.md#adminmanagersubscribesmsevent)接口订阅短信事件，系统接收到短信后才会触发此回调，适用于企业需要对设备收到的短信进行审计等场景。
 
 **起始版本：** 26.1.0
 
@@ -1186,7 +1218,7 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
 
 onPasswordFailed(cumulativeFailedCount: number, accountId: number): void
 
-锁屏密码认证失败事件回调。当锁屏密码认证失败时触发此回调，指纹、人脸等生物识别认证失败不会触发。需要通过接口[adminManager.subscribeManagedEventSync](./js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)注册MANAGED_EVENT_PASSWORD_FAILED事件。锁屏密码认证成功后累计失败次数重置为0，设备重启后累计失败次数不清零。累计失败次数达到200后，后续锁屏密码认证失败将不再触发此回调。
+锁屏密码认证失败事件回调。当锁屏密码认证失败时触发此回调，指纹、人脸等生物识别认证失败不会触发。需要通过接口[adminManager.subscribeManagedEventSync()](./js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)注册MANAGED_EVENT_PASSWORD_FAILED事件。锁屏密码认证成功后累计失败次数重置为0，设备重启后累计失败次数不清零。累计失败次数达到200后，后续锁屏密码认证失败将不再触发此回调。
 
 多个MDM应用订阅此事件时，每个MDM应用都能独立收到回调。多用户场景下，每个用户的累计失败次数独立计数，互不影响。存在隐私空间时，输入与主空间和隐私空间都不匹配的密码时，主空间和隐私空间的累计失败计数均加1；输入隐私空间的正确密码时，隐私空间的累计失败次数重置为0，主空间不变；输入主空间的正确密码时，主空间和隐私空间的累计失败次数均重置为0。
 
@@ -1236,7 +1268,7 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
 
 onNotificationReceived(notificationInfo: common.NotificationInfo): void
 
-通知到达事件回调。当通知到达时触发此回调；实况窗通知每次内容更新时会再次触发此回调。需要先通过[adminManager.subscribeNotificationEvent](./js-apis-enterprise-adminManager.md#adminmanagersubscribenotificationevent)接口订阅通知到达事件，订阅成功后通知到达才会触发此回调，适用于企业需要对设备通知进行审计与管控等场景。
+通知到达事件回调。当通知到达时触发此回调；实况窗通知每次内容更新时会再次触发此回调。需要先通过[adminManager.subscribeNotificationEvent()](./js-apis-enterprise-adminManager.md#adminmanagersubscribenotificationevent)接口订阅通知到达事件，订阅成功后通知到达才会触发此回调，适用于企业需要对设备通知进行审计与管控等场景。
 
 **起始版本：** 26.1.0
 
@@ -1273,7 +1305,7 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
 
 onUsbDeviceAdded(usbDeviceInfo: common.UsbDeviceInfo): void
 
-USB设备插入事件回调。通过[usbManager.setUsbInterceptEnable](./js-apis-enterprise-usbManager.md#usbmanagersetusbinterceptenable)接口启用USB拦截后，当有新插入的非USB hub（端口扩展坞）设备时，系统会通过本回调将设备信息上报给设备管理应用，应用可据此按业务策略调用[usbManager.setUsbDeviceStates](./js-apis-enterprise-usbManager.md#usbmanagersetusbdevicestates)启用或禁用该设备，支持按device维度、config维度或interface维度操作。典型使用场景：企业启用USB拦截管控后，需要基于设备信息（如厂商ID、产品ID、序列号等）对新插入的USB设备执行启用或禁用策略。未启用USB拦截时插入设备不会触发本回调；USB hub不受动态管控，也不会触发本回调。启用USB拦截后系统会自动上报，无需额外注册事件。
+USB设备插入事件回调。通过[usbManager.setUsbInterceptEnable()](./js-apis-enterprise-usbManager.md#usbmanagersetusbinterceptenable)接口启用USB拦截后，当有新插入的非USB hub（端口扩展坞）设备时，系统会通过本回调将设备信息上报给设备管理应用，应用可据此按业务策略调用[usbManager.setUsbDeviceStates()](./js-apis-enterprise-usbManager.md#usbmanagersetusbdevicestates)启用或禁用该设备，支持按device维度、config维度或interface维度操作。典型使用场景：企业启用USB拦截管控后，需要基于设备信息（如厂商ID、产品ID、序列号等）对新插入的USB设备执行启用或禁用策略。未启用USB拦截时插入设备不会触发本回调；USB hub不受动态管控，也不会触发本回调。启用USB拦截后系统会自动上报，无需额外注册事件。
 
 **起始版本：** 26.1.0
 
@@ -1297,6 +1329,53 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
     console.info(`Succeeded in calling onUsbDeviceAdded callback, usbDeviceInfo:${JSON.stringify(usbDeviceInfo)}`);
     // 示例：按业务策略启用新插入的设备
     // usbManager.setUsbDeviceStates({ busNum: usbDeviceInfo.busNum, devAddress: usbDeviceInfo.devAddress }, true);
+  }
+}
+```
+
+### onNetworkInterfaceStateChange
+
+onNetworkInterfaceStateChange(interfaceName: string, state: common.NetworkInterfaceState): void
+
+网络接口状态变更事件回调。当网络接口状态发生变更（如启动或关闭）时触发此回调。需要先通过[adminManager.subscribeManagedEventSync()](./js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)接口订阅[MANAGED_EVENT_INTERFACE_STATE_CHANGE](./js-apis-enterprise-adminManager.md#managedevent)事件，订阅成功后网络接口状态变更才会触发此回调，适用于企业需要对设备网络连接进行管控与审计等场景，例如通过[networkManager.setNetworkInterfaceState()](./js-apis-enterprise-networkManager.md#networkmanagersetnetworkinterfacestate)禁用或启用指定网络接口后，及时感知网络接口状态变更并执行后续业务处理。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名        | 类型                                                                              | 必填 | 说明                                                         |
+| ------------- | --------------------------------------------------------------------------------- | ---- | ------------------------------------------------------------ |
+| interfaceName | string                                                                            | 是   | 状态发生变更的网络接口名称，例如“eth0”或“wlan0”。            |
+| state         | [common.NetworkInterfaceState](./js-apis-enterprise-common.md#networkinterfacestate) | 是   | 网络接口的新状态。[NetworkInterfaceState.UP](./js-apis-enterprise-common.md#networkinterfacestate)表示网络接口已启动且处于活动状态，[NetworkInterfaceState.DOWN](./js-apis-enterprise-common.md#networkinterfacestate)表示网络接口已关闭且处于非活动状态。 |
+
+**示例：**
+
+```ts
+import { EnterpriseAdminExtensionAbility, adminManager, common } from '@kit.MDMKit';
+import { Want } from '@kit.AbilityKit';
+
+let wantTemp: Want = {
+  // 需根据实际情况进行替换
+  bundleName: 'com.example.myapplication',
+  abilityName: 'EnterpriseAdminAbility'
+};
+let events: Array<adminManager.ManagedEvent> = [adminManager.ManagedEvent.MANAGED_EVENT_INTERFACE_STATE_CHANGE];
+
+// 订阅网络接口状态变更事件
+try {
+  adminManager.subscribeManagedEventSync(wantTemp, events);
+  console.info('Succeeded in subscribing managed event.');
+} catch (err) {
+  console.error(`Failed to subscribe managed event. Code: ${err.code}, message: ${err.message}`);
+}
+
+export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbility {
+  onNetworkInterfaceStateChange(interfaceName: string, state: common.NetworkInterfaceState): void {
+    console.info(`Succeeded in calling onNetworkInterfaceStateChange callback, interfaceName:${interfaceName}, state:${state}`);
   }
 }
 ```

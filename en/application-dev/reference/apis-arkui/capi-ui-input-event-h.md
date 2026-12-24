@@ -5,11 +5,11 @@
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=3b17ae247298f1cf952b1cbdcb60f1ff0e80beac translatedAt=2026-10-30T11:42:42.845Z pushedAt=2026-10-31T02:47:27.276Z nl=1 -->
+<!-- md-trans-meta sourceCommit=6c0164994a10a14b136207cb5de4395e12d7718e translatedAt=2026-12-18T11:34:11.485Z pushedAt=2026-12-21T06:56:25.853Z nl=1 -->
 
 ## Overview
 
-Provides input event definitions for ArkUI on the native side, including touch, mouse, axis, and key events. It also supports event attribute obtaining, event bubbling control, and event cloning, enabling native components to identify and process user input.
+Provides input event definitions for ArkUI on the native side, including touch, mouse, axis, key, crown, and touchpad events. It also supports event attribute obtaining, event bubbling control, and event cloning, enabling native components to identify and process user input.
 
 **File to include**: <arkui/ui_input_event.h>
 
@@ -56,6 +56,7 @@ Provides input event definitions for ArkUI on the native side, including touch, 
 | [ArkUI_CompetitionStrategy](#arkui_competitionstrategy) | ArkUI_CompetitionStrategy | Strategy that determines whether the gesture identification result between the event injector and the injected end is in a competition scenario. This strategy determines how the event injector interacts with the gesture processing logic of the injected end. In non-competition scenarios, the gestures of the two parties are triggered simultaneously. In competition scenarios, only the gesture of one party is triggered.|
 | [ArkUI_TouchTestStrategy](#arkui_touchteststrategy) | ArkUI_TouchTestStrategy | Defines the touch test policy.|
 | [ArkUI_CrownEvent_Action](#arkui_crownevent_action) | ArkUI_CrownEvent_Action | Defines the phases of a crown event. |
+| [OH_ArkUI_TouchPadEventPhase](#oh_arkui_touchpadeventphase) | OH_ArkUI_TouchPadEventPhase | Defines the phases of a touchpad event. |
 
 ### Functions
 
@@ -85,9 +86,9 @@ Provides input event definitions for ArkUI on the native side, including touch, 
 | [float OH_ArkUI_PointerEvent_GetDisplayXByIndex(const ArkUI_UIInputEvent* event, uint32_t pointerIndex)](#oh_arkui_pointerevent_getdisplayxbyindex) | Obtains the x-coordinate of a specific contact point relative to the upper left corner of the current screen from a pointer event (such as a touch, mouse, or axis event). For mouse and axis events, this API returns the default value of **0.0f** if the given index is greater than 0.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | [float OH_ArkUI_PointerEvent_GetDisplayY(const ArkUI_UIInputEvent* event)](#oh_arkui_pointerevent_getdisplayy) | Obtains the y-coordinate relative to the upper left corner of the current screen from a pointer event (such as a touch, mouse, or axis event).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | [float OH_ArkUI_PointerEvent_GetDisplayYByIndex(const ArkUI_UIInputEvent* event, uint32_t pointerIndex)](#oh_arkui_pointerevent_getdisplayybyindex) | Obtains the y-coordinate of a specific contact point relative to the upper left corner of the current screen from a pointer event (such as a touch, mouse, or axis event). For mouse and axis events, this API returns the default value of **0.0f** if the given index is greater than 0.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| [float OH_ArkUI_PointerEvent_GetGlobalDisplayX(const ArkUI_UIInputEvent* event)](#oh_arkui_pointerevent_getglobaldisplayx) | Obtains the x-coordinate relative to the global display from a pointer event (such as a touch, mouse, or axis event). The position information can be obtained only from a [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md) event.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| [float OH_ArkUI_PointerEvent_GetGlobalDisplayX(const ArkUI_UIInputEvent* event)](#oh_arkui_pointerevent_getglobaldisplayx) | Obtains the x-coordinate relative to the global display from a pointer event (such as a touch, mouse, or axis event). The position information can be obtained only from an [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md) event.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | [float OH_ArkUI_PointerEvent_GetGlobalDisplayXByIndex(const ArkUI_UIInputEvent* event, uint32_t pointerIndex)](#oh_arkui_pointerevent_getglobaldisplayxbyindex) | Obtains the x-coordinate relative to the global display from a pointer event (such as a touch, mouse, or axis event). Position information can only be obtained from pointer events. For mouse and axis events, if the provided **pointerIndex** is greater than 0, this API always returns the default value **0.0f**. |
-| [float OH_ArkUI_PointerEvent_GetGlobalDisplayY(const ArkUI_UIInputEvent* event)](#oh_arkui_pointerevent_getglobaldisplayy) | Obtains the y-coordinate relative to the global display from a pointer event (such as a touch, mouse, or axis event). The position information can be obtained only from a [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md) event.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| [float OH_ArkUI_PointerEvent_GetGlobalDisplayY(const ArkUI_UIInputEvent* event)](#oh_arkui_pointerevent_getglobaldisplayy) | Obtains the y-coordinate relative to the global display from a pointer event (such as a touch, mouse, or axis event). The position information can be obtained only from an [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md) event.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | [float OH_ArkUI_PointerEvent_GetGlobalDisplayYByIndex(const ArkUI_UIInputEvent* event, uint32_t pointerIndex)](#oh_arkui_pointerevent_getglobaldisplayybyindex) | Obtains the y-coordinate relative to the global display from a pointer event (such as a touch, mouse, or axis event). Position information can only be obtained from pointer events. For mouse and axis events, if the provided **pointerIndex** is greater than 0, this API always returns the default value **0.0f**. |
 | [float OH_ArkUI_PointerEvent_GetPressure(const ArkUI_UIInputEvent* event, uint32_t pointerIndex)](#oh_arkui_pointerevent_getpressure) | Obtains the pressure applied to the touchscreen from a pointer event (such as a touch event).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | [float OH_ArkUI_PointerEvent_GetTiltX(const ArkUI_UIInputEvent* event, uint32_t pointerIndex)](#oh_arkui_pointerevent_gettiltx) | Obtains the angle relative to the YZ plane from a pointer event (for example, a touch event). The value range is [-90, 90], in deg. A positive value indicates a rightward tilt. This API is applicable only to stylus-based touch events from devices that support tilt angle reporting.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
@@ -119,10 +120,10 @@ Provides input event definitions for ArkUI on the native side, including touch, 
 | [double OH_ArkUI_AxisEvent_GetPinchAxisScaleValue(const ArkUI_UIInputEvent* event)](#oh_arkui_axisevent_getpinchaxisscalevalue) | Obtains the scale value of the pinch axis for this axis event. This value is generated by a two-finger pinch gesture on a touchpad. The reported scale value is relative to the initial state when the system first detects the pinch gesture, with an initial scale value of 1.0. During the pinch operation, the scale value decreases from 1.0 towards 0.0 when the user pinches inward and increases from 1.0 when the user spreads fingers outward. |
 | [int32_t OH_ArkUI_AxisEvent_GetAxisAction(const ArkUI_UIInputEvent* event)](#oh_arkui_axisevent_getaxisaction) | Obtains the action type of this axis event.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | [int32_t OH_ArkUI_AxisEvent_HasAxis(const ArkUI_UIInputEvent* event, int32_t axis)](#oh_arkui_axisevent_hasaxis) | Checks whether this axis event contains the specified axis type.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| [int32_t OH_ArkUI_PointerEvent_SetInterceptHitTestMode(const ArkUI_UIInputEvent* event, HitTestMode mode)](#oh_arkui_pointerevent_setintercepthittestmode) | Sets the touch test mode. This API only applies to scenarios raw input events are received, such as when **NODE_ON_TOUCH** is used for touch event handling. It cannot be used with **ArkUI_UIInputEvent** objects obtained from gesture events through [OH_ArkUI_GestureEvent_GetRawInputEvent](capi-native-gesture-h.md#oh_arkui_gestureevent_getrawinputevent).                                                                                                                                                                                                                                                                                                                                                                        |
+| [int32_t OH_ArkUI_PointerEvent_SetInterceptHitTestMode(const ArkUI_UIInputEvent* event, HitTestMode mode)](#oh_arkui_pointerevent_setintercepthittestmode) | Sets the touch test mode. This API only applies to scenarios where raw input events are received, such as when **NODE_ON_TOUCH** is used for touch event handling. It cannot be used with **ArkUI_UIInputEvent** objects obtained from gesture events through [OH_ArkUI_GestureEvent_GetRawInputEvent](capi-native-gesture-h.md#oh_arkui_gestureevent_getrawinputevent).                                                                                                                                                                                                                                                                                                                                                                        |
 | [int32_t OH_ArkUI_MouseEvent_GetMouseButton(const ArkUI_UIInputEvent* event)](#oh_arkui_mouseevent_getmousebutton) | Obtains the button type of a mouse event.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | [int32_t OH_ArkUI_MouseEvent_GetMouseAction(const ArkUI_UIInputEvent* event)](#oh_arkui_mouseevent_getmouseaction) | Obtains the action type of a mouse event.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| [int32_t OH_ArkUI_PointerEvent_SetStopPropagation(const ArkUI_UIInputEvent* event, bool stopPropagation)](#oh_arkui_pointerevent_setstoppropagation) | Sets whether to stop event propagation. This API only applies to scenarios raw input events are received, such as when **NODE_ON_TOUCH** is used for touch event handling, and does not apply to axis events. It cannot be used with **ArkUI_UIInputEvent** objects obtained from gesture events through [OH_ArkUI_GestureEvent_GetRawInputEvent](capi-native-gesture-h.md#oh_arkui_gestureevent_getrawinputevent). |
+| [int32_t OH_ArkUI_PointerEvent_SetStopPropagation(const ArkUI_UIInputEvent* event, bool stopPropagation)](#oh_arkui_pointerevent_setstoppropagation) | Sets whether to stop event propagation. This API only applies to scenarios where raw input events are received, such as when **NODE_ON_TOUCH** is used for touch event handling, and does not apply to axis events. It cannot be used with **ArkUI_UIInputEvent** objects obtained from gesture events through [OH_ArkUI_GestureEvent_GetRawInputEvent](capi-native-gesture-h.md#oh_arkui_gestureevent_getrawinputevent). |
 | [int32_t OH_ArkUI_UIInputEvent_GetDeviceId(const ArkUI_UIInputEvent* event)](#oh_arkui_uiinputevent_getdeviceid) | Obtains the device ID of the current UI input event.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | [int32_t OH_ArkUI_UIInputEvent_GetPressedKeys(const ArkUI_UIInputEvent* event, int32_t* pressedKeyCodes, int32_t* length)](#oh_arkui_uiinputevent_getpressedkeys) | Obtains all pressed keys. Currently, only key events are supported.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | [double OH_ArkUI_FocusAxisEvent_GetAxisValue(const ArkUI_UIInputEvent* event, int32_t axis)](#oh_arkui_focusaxisevent_getaxisvalue) | Obtains the axis value of a focus axis event.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
@@ -150,7 +151,7 @@ Provides input event definitions for ArkUI on the native side, including touch, 
 | [int32_t OH_ArkUI_PointerEvent_SetClonedEventChangedFingerId(const ArkUI_UIInputEvent* event, int32_t fingerId)](#oh_arkui_pointerevent_setclonedeventchangedfingerid) | Sets the touch point ID of a cloned pointer event.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | [int32_t OH_ArkUI_PointerEvent_SetClonedEventFingerIdByIndex(const ArkUI_UIInputEvent* event, int32_t fingerId, int32_t pointerIndex)](#oh_arkui_pointerevent_setclonedeventfingeridbyindex) | Sets the touch point ID of a specific contact point of a cloned event.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | [int32_t OH_ArkUI_PointerEvent_PostClonedEvent(ArkUI_NodeHandle node, const ArkUI_UIInputEvent* event)](#oh_arkui_pointerevent_postclonedevent) | Posts a cloned event to a specific node.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| [ArkUI_ErrorCode OH_ArkUI_PointerEvent_CreateClonedPointerEvent(const ArkUI_UIInputEvent* event, ArkUI_UIInputEvent** clonedEvent)](#oh_arkui_pointerevent_createclonedpointerevent) | Creates a clone event for a specified event. This API applies to touch, mouse, and axis events.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| [ArkUI_ErrorCode OH_ArkUI_PointerEvent_CreateClonedPointerEvent(const ArkUI_UIInputEvent* event, ArkUI_UIInputEvent** clonedEvent)](#oh_arkui_pointerevent_createclonedpointerevent) | Creates a cloned event for a specified event. This API applies to touch, mouse, and axis events.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | [ArkUI_ErrorCode OH_ArkUI_PointerEvent_CreatePointerEvent(ArkUI_UIInputEvent** event, ArkUI_UIInputEvent_Type type)](#oh_arkui_pointerevent_createpointerevent) | Creates a new event (not clone the existing event). This API applies to touch, mouse, and axis events.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | [ArkUI_ErrorCode OH_ArkUI_PointerEvent_DestroyClonedPointerEvent(const ArkUI_UIInputEvent* event)](#oh_arkui_pointerevent_destroyclonedpointerevent) | Destroys a cloned event pointer. This API applies to touch, mouse, and axis events. This API can be used only for the **ArkUI_UIInputEvent** objects created by [OH_ArkUI_PointerEvent_CreateClonedPointerEvent](#oh_arkui_pointerevent_createclonedpointerevent) and [OH_ArkUI_PointerEvent_CreatePointerEvent](#oh_arkui_pointerevent_createpointerevent).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | [ArkUI_ErrorCode OH_ArkUI_ClonedEvent_SetActionType(const ArkUI_UIInputEvent* event, int32_t type)](#oh_arkui_clonedevent_setactiontype) | Sets an action type for a cloned event. This API applies to touch, mouse, and axis events. This API can be used only for the **ArkUI_UIInputEvent** objects created by [OH_ArkUI_PointerEvent_CreateClonedPointerEvent](#oh_arkui_pointerevent_createclonedpointerevent) and [OH_ArkUI_PointerEvent_CreatePointerEvent](#oh_arkui_pointerevent_createpointerevent).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
@@ -210,6 +211,12 @@ Provides input event definitions for ArkUI on the native side, including touch, 
 | [double OH_ArkUI_DigitalCrownEvent_GetDegree(const ArkUI_UIInputEvent* event)](#oh_arkui_digitalcrownevent_getdegree) | Obtains the rotation angle at which a crown event occurs. The unit is °. This API applies only when the input parameter **UIInputEvent** contains a crown event object. |
 | [ArkUI_CrownEvent_Action OH_ArkUI_DigitalCrownEvent_GetAction(const ArkUI_UIInputEvent* event)](#oh_arkui_digitalcrownevent_getaction) | Obtains the phase at which a crown event occurs. This API applies only when the input parameter **UIInputEvent** contains a crown event object. |
 | [ArkUI_ErrorCode OH_ArkUI_DigitalCrownEvent_SetStopPropagation(const ArkUI_UIInputEvent* event, bool stopPropagation)](#oh_arkui_digitalcrownevent_setstoppropagation) | Sets whether to prevent event bubbling. This API is applicable when the current component has handled a crown event and does not want the event to be passed to its parent component or other ancestor components. This API applies only when the input parameter **UIInputEvent** contains a crown event object. |
+| [int32_t OH_ArkUI_TouchPadEvent_GetIdByIndex(const ArkUI_UIInputEvent* event, uint32_t index)](#oh_arkui_touchpadevent_getidbyindex) | Obtains the touch point ID in the touchpad event by index. |
+| [int32_t OH_ArkUI_TouchPadEvent_GetPhaseByIndex(const ArkUI_UIInputEvent* event, uint32_t index)](#oh_arkui_touchpadevent_getphasebyindex) | Obtains the touch point phase in the touchpad event by index. |
+| [double OH_ArkUI_TouchPadEvent_GetNormalizedPositionXByIndex(const ArkUI_UIInputEvent* event, uint32_t index)](#oh_arkui_touchpadevent_getnormalizedpositionxbyindex) | Obtains the normalized X-axis position of the touch point in the touchpad event by index. |
+| [double OH_ArkUI_TouchPadEvent_GetNormalizedPositionYByIndex(const ArkUI_UIInputEvent* event, uint32_t index)](#oh_arkui_touchpadevent_getnormalizedpositionybyindex) | Obtains the normalized Y-axis position of the touch point in the touchpad event by index. |
+| [double OH_ArkUI_TouchPadEvent_GetDeviceWidth(const ArkUI_UIInputEvent* event)](#oh_arkui_touchpadevent_getdevicewidth) | Obtains the width of the touchpad based on the touchpad event. |
+| [double OH_ArkUI_TouchPadEvent_GetDeviceHeight(const ArkUI_UIInputEvent* event)](#oh_arkui_touchpadevent_getdeviceheight) | Obtains the height of the touchpad based on the touchpad event. |
 
 ## Enum Description
 
@@ -234,6 +241,7 @@ Enumerates the UI input event types.
 | ARKUI_UIINPUTEVENT_TYPE_MOUSE = 3 | Mouse event.|
 | ARKUI_UIINPUTEVENT_TYPE_KEY = 4 | Key event.<br>**Since**: 20|
 | ARKUI_UIINPUTEVENT_TYPE_DIGITAL_CROWN = 5 | Crown event.<br>**Since**: 24|
+| ARKUI_UIINPUTEVENT_TYPE_TOUCHPAD = 6 | Touchpad event.<br>**Since**: 26.1.0 |
 
 ### anonymous1
 
@@ -297,6 +305,7 @@ Enumerates the source types of the input event.
 | UI_INPUT_EVENT_SOURCE_TYPE_TOUCH_SCREEN = 2 | Touchscreen.|
 | UI_INPUT_EVENT_SOURCE_TYPE_KEY = 4 | Key.<br>**Since**: 22|
 | UI_INPUT_EVENT_SOURCE_TYPE_JOYSTICK = 5 | Joystick.<br>**Since**: 22|
+| UI_INPUT_EVENT_SOURCE_TYPE_TOUCHPAD_TOUCH = 6 | Raw touch point of the touchpad.<br>**Since**: 26.1.0 |
 
 ### HitTestMode
 
@@ -552,6 +561,26 @@ Defines the phases of a crown event.
 | ARKUI_CROWNEVENT_ACTION_UNKNOWN = 0 | Unknown phase of the crown event. |
 | ARKUI_CROWNEVENT_ACTION_UPDATE = 1 | The crown event is updated. |
 | ARKUI_CROWNEVENT_ACTION_END = 2 | The crown event ends. |
+
+### OH_ArkUI_TouchPadEventPhase
+
+```c
+enum OH_ArkUI_TouchPadEventPhase
+```
+
+**Description**
+
+
+Defines the phases of a touchpad event.
+
+**Since**: 26.1.0
+
+| Value | Description |
+| -- | -- |
+| OH_ARKUI_TOUCH_PAD_EVENT_PHASE_BEGIN = 0 | The touch point starts touching. |
+| OH_ARKUI_TOUCH_PAD_EVENT_PHASE_MOVE = 1 | The touch point moves. |
+| OH_ARKUI_TOUCH_PAD_EVENT_PHASE_END = 2 | The touch point ends touching. |
+| OH_ARKUI_TOUCH_PAD_EVENT_PHASE_CANCEL = 3 | The touch point event is canceled. |
 
 ## Function Description
 
@@ -1210,7 +1239,7 @@ float OH_ArkUI_PointerEvent_GetGlobalDisplayX(const ArkUI_UIInputEvent* event)
 **Description**
 
 
-Obtains the x-coordinate relative to the global display from a pointer event (such as a touch, mouse, or axis event). The position information can be obtained only from a [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md) event.
+Obtains the x-coordinate relative to the global display from a pointer event (such as a touch, mouse, or axis event). The position information can be obtained only from an [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md) event.
 
 **Since**: 20
 
@@ -1263,7 +1292,7 @@ float OH_ArkUI_PointerEvent_GetGlobalDisplayY(const ArkUI_UIInputEvent* event)
 **Description**
 
 
-Obtains the y-coordinate relative to the global display from a pointer event (such as a touch, mouse, or axis event). The position information can be obtained only from a [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md) event.
+Obtains the y-coordinate relative to the global display from a pointer event (such as a touch, mouse, or axis event). The position information can be obtained only from an [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md) event.
 
 **Since**: 20
 
@@ -2153,7 +2182,7 @@ int32_t OH_ArkUI_PointerEvent_SetInterceptHitTestMode(const ArkUI_UIInputEvent* 
 **Description**
 
 
-Sets the hit test mode to control whether the component itself, its child components, sibling components, and ancestor components participate in the touch hit test when a basic touch event is received. This API is used in scenarios where the touch event distribution scope needs to be adjusted. This API only applies to scenarios raw input events are received, such as when **NODE_ON_TOUCH** is used for touch event handling. It cannot be used with **ArkUI_UIInputEvent** objects obtained from gesture events through [OH_ArkUI_GestureEvent_GetRawInputEvent](capi-native-gesture-h.md#oh_arkui_gestureevent_getrawinputevent).
+Sets the hit test mode to control whether the component itself, its child components, sibling components, and ancestor components participate in the touch hit test when a basic touch event is received. This API is used in scenarios where the touch event distribution scope needs to be adjusted. This API only applies to scenarios where raw input events are received, such as when **NODE_ON_TOUCH** is used for touch event handling. It cannot be used with **ArkUI_UIInputEvent** objects obtained from gesture events through [OH_ArkUI_GestureEvent_GetRawInputEvent](capi-native-gesture-h.md#oh_arkui_gestureevent_getrawinputevent).
 
 **Since**: 12
 
@@ -2232,7 +2261,7 @@ int32_t OH_ArkUI_PointerEvent_SetStopPropagation(const ArkUI_UIInputEvent* event
 **Description**
 
 
-Sets whether to prevent event bubbling. This API is applicable when the current component has handled a basic touch event and does not want the event to be passed to its parent component or other ancestor components. This API only applies to scenarios raw input events are received, such as when **NODE_ON_TOUCH** is used for touch event handling, and does not apply to axis events. It cannot be used with **ArkUI_UIInputEvent** objects obtained from gesture events through [OH_ArkUI_GestureEvent_GetRawInputEvent](capi-native-gesture-h.md#oh_arkui_gestureevent_getrawinputevent).
+Sets whether to prevent event bubbling. This API is applicable when the current component has handled a basic touch event and does not want the event to be passed to its parent component or other ancestor components. This API only applies to scenarios where raw input events are received, such as when **NODE_ON_TOUCH** is used for touch event handling, and does not apply to axis events. It cannot be used with **ArkUI_UIInputEvent** objects obtained from gesture events through [OH_ArkUI_GestureEvent_GetRawInputEvent](capi-native-gesture-h.md#oh_arkui_gestureevent_getrawinputevent).
 
 **Since**: 12
 
@@ -2772,7 +2801,7 @@ Creates a cloned event pointer based on an event pointer. This API is effective 
 | Name| Description|
 | -- | -- |
 | [const ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | Pointer to the target **ArkUI_UIInputEvent** object.|
-| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)** clonedEvent | Double pointer to the output parameter, which points the newly created cloned **ArkUI_UIInputEvent** object written by the API. After the pointer is used, call **OH_ArkUI_PointerEvent_DestroyClonedEvent** to release the resources. |
+| [ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)** clonedEvent | Double pointer to the output parameter, which points to the newly created cloned **ArkUI_UIInputEvent** object written by the API. After the pointer is used, call **OH_ArkUI_PointerEvent_DestroyClonedEvent** to release the resources. |
 
 **Return value**
 
@@ -2981,7 +3010,7 @@ ArkUI_ErrorCode OH_ArkUI_PointerEvent_CreateClonedPointerEvent(const ArkUI_UIInp
 **Description**
 
 
-Creates a clone event for a specified event. This API applies to touch, mouse, and axis events. After the API is successfully called, you can use the **OH_ArkUI_ClonedEvent_SetXXX** series APIs to set the attributes of the clone event. After using the clone event, call **OH_ArkUI_PointerEvent_DestroyClonedPointerEvent()** to destroy the cloned event to avoid resource leakage.
+Creates a cloned event for a specified event. This API applies to touch, mouse, and axis events. After the API is successfully called, you can use the **OH_ArkUI_ClonedEvent_SetXXX** series APIs to set the attributes of the cloned event. After using the cloned event, call **OH_ArkUI_PointerEvent_DestroyClonedPointerEvent()** to destroy the cloned event to avoid resource leakage.
 
 **Since**: 24
 
@@ -3098,7 +3127,7 @@ Sets a source type for a cloned event. This API applies to touch, mouse, and axi
 | Name| Description|
 | -- | -- |
 | [const ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | Pointer to the target **ArkUI_UIInputEvent** object.|
-| int32_t sourceType | Source type of the clone event. The value can be **0**, **1**, **2**, **4**, or **5**. The value **0** indicates unknown, **1** indicates the mouse, **2** indicates the touchscreen, **4** indicates the keyboard, and **5** indicates the handle control. |
+| int32_t sourceType | Source type of the cloned event. The value can be **0**, **1**, **2**, **4**, or **5**. The value **0** indicates unknown, **1** indicates the mouse, **2** indicates the touchscreen, **4** indicates the keyboard, and **5** indicates the handle control. |
 
 **Return value**
 
@@ -3736,7 +3765,7 @@ Sets the time when a specific touch point is pressed in a cloned event. This API
 | Name| Description|
 | -- | -- |
 | [const ArkUI_UIInputEvent](capi-arkui-eventmodule-arkui-uiinputevent.md)* event | Pointer to the target **ArkUI_UIInputEvent** object.|
-| int64_t pressedTime | Time when the specific touch point, in ns.|
+| int64_t pressedTime | Time when the specific touch point is pressed, in ns.|
 | int32_t pointerIndex | Index of the target touch point in the multi-touch data list. The valid value range is [0, OH_ArkUI_PointerEvent_GetPointerCount(event) – 1]. Negative indexes are not supported. If the value is out of range, [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) is returned. |
 
 **Return value**
@@ -4540,3 +4569,151 @@ Sets whether to prevent event bubbling. This API is applicable when the current 
 | Type| Description|
 | -- | -- |
 | [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br>         Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>         Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if a parameter error occurs. The possible cause is that the event pointer or **stopPropagation** is invalid. Check the parameters and try again.<br>|
+
+### OH_ArkUI_TouchPadEvent_GetIdByIndex()
+
+```c
+int32_t OH_ArkUI_TouchPadEvent_GetIdByIndex(const ArkUI_UIInputEvent* event, uint32_t index)
+```
+
+**Description**
+
+Obtains the touch point ID in the touchpad event by index.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Parameter | Description |
+| -- | -- |
+| const [ArkUI_UIInputEvent*](capi-arkui-eventmodule-arkui-uiinputevent.md) event | [Input parameter] Pointer to the UI input event. It cannot be null. |
+| uint32_t index | [Input parameter] Index of the touch point in the touch point list. The valid value range is [0, [OH_ArkUI_PointerEvent_GetPointerCount](#oh_arkui_pointerevent_getpointercount)() - 1]. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| int32_t | Touch point ID. **-1** is returned if the parameter is invalid, the index is out of range, or the event is not a touchpad event. |
+
+### OH_ArkUI_TouchPadEvent_GetPhaseByIndex()
+
+```c
+int32_t OH_ArkUI_TouchPadEvent_GetPhaseByIndex(const ArkUI_UIInputEvent* event, uint32_t index)
+```
+
+**Description**
+
+Obtains the touch point phase in the touchpad event by index.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Parameter | Description |
+| -- | -- |
+| const [ArkUI_UIInputEvent*](capi-arkui-eventmodule-arkui-uiinputevent.md) event | [Input parameter] Pointer to the UI input event. It cannot be null. |
+| uint32_t index | [Input parameter] Index of the touch point in the touch point list. The valid value range is [0, [OH_ArkUI_PointerEvent_GetPointerCount](#oh_arkui_pointerevent_getpointercount)() - 1]. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| int32_t | Touch point phase, defined by [OH_ArkUI_TouchPadEventPhase](#oh_arkui_touchpadeventphase). -1 is returned if the parameter is invalid, the index is out of range, or the event is not a touchpad event. |
+
+### OH_ArkUI_TouchPadEvent_GetNormalizedPositionXByIndex()
+
+```c
+double OH_ArkUI_TouchPadEvent_GetNormalizedPositionXByIndex(const ArkUI_UIInputEvent* event, uint32_t index)
+```
+
+**Description**
+
+Obtains the normalized X-axis position of the touch point in the touchpad event by index.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Parameter | Description |
+| -- | -- |
+| const [ArkUI_UIInputEvent*](capi-arkui-eventmodule-arkui-uiinputevent.md) event | [Input parameter] Pointer to the UI input event. It cannot be null. |
+| uint32_t index | [Input parameter] Index of the touch point in the touch point list. The valid value range is [0, [OH_ArkUI_PointerEvent_GetPointerCount](#oh_arkui_pointerevent_getpointercount)() - 1]. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| double | Normalized X-axis position of the touch point, in the range of [0, 1]. **0.0** is returned if the parameter is invalid, the index is out of range, or the event is not a touchpad event. |
+
+### OH_ArkUI_TouchPadEvent_GetNormalizedPositionYByIndex()
+
+```c
+double OH_ArkUI_TouchPadEvent_GetNormalizedPositionYByIndex(const ArkUI_UIInputEvent* event, uint32_t index)
+```
+
+**Description**
+
+Obtains the normalized Y-axis position of the touch point in the touchpad event by index.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Parameter | Description |
+| -- | -- |
+| const [ArkUI_UIInputEvent*](capi-arkui-eventmodule-arkui-uiinputevent.md) event | [Input parameter] Pointer to the UI input event. It cannot be null. |
+| uint32_t index | [Input parameter] Index of the touch point in the touch point list. The valid value range is [0, [OH_ArkUI_PointerEvent_GetPointerCount](#oh_arkui_pointerevent_getpointercount)() - 1]. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| double | Normalized Y-axis position of the touch point, in the range of [0, 1]. **0.0** is returned if the parameter is invalid, the index is out of range, or the event is not a touchpad event. |
+
+### OH_ArkUI_TouchPadEvent_GetDeviceWidth()
+
+```c
+double OH_ArkUI_TouchPadEvent_GetDeviceWidth(const ArkUI_UIInputEvent* event)
+```
+
+**Description**
+
+Obtains the width of the touchpad based on the touchpad event.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Parameter | Description |
+| -- | -- |
+| const [ArkUI_UIInputEvent*](capi-arkui-eventmodule-arkui-uiinputevent.md) event | [Input parameter] Pointer to the UI input event. It cannot be null. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| double | Width of the touchpad, in mm. **0.0** is returned if the parameter is invalid or the event is not a touchpad event. |
+
+### OH_ArkUI_TouchPadEvent_GetDeviceHeight()
+
+```c
+double OH_ArkUI_TouchPadEvent_GetDeviceHeight(const ArkUI_UIInputEvent* event)
+```
+
+**Description**
+
+Obtains the height of the touchpad based on the touchpad event.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Parameter | Description |
+| -- | -- |
+| const [ArkUI_UIInputEvent*](capi-arkui-eventmodule-arkui-uiinputevent.md) event | [Input parameter] Pointer to the UI input event. It cannot be null. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| double | Height of the touchpad, in mm. **0.0** is returned if the parameter is invalid or the event is not a touchpad event. |

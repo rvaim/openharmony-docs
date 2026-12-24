@@ -5,7 +5,7 @@
 <!--Designer: @wnazgul-->
 <!--Tester: @jiang_99-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=d24d003a07db9ee1ded2d51b1a31fb4eb823af5f translatedAt=2026-11-03T04:04:22.651Z pushedAt=2026-11-03T10:29:27.300Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3e743d6286b3a238218961f20cb735ea5a78adc0 translatedAt=2026-12-15T01:56:15.253Z pushedAt=2026-12-18T01:46:46.169Z nl=1 -->
 
 The **sms** module provides basic SMS management functions. With the APIs provided by this module, you can create and send SMS messages, obtain the ID of the default SIM card used to send and receive SMS messages, and obtain and set the SMSC address.
 
@@ -166,7 +166,7 @@ For details about the error codes, see [Telephony Error Codes](errorcode-telepho
 | -------- | -------------------------------------------- |
 | 201      | Permission denied.                           |
 | 202      | Non-system applications use system APIs.                           |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.                             |
+| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.              |
 | 8300001  | Invalid parameter value.                     |
 | 8300002  | Operation failed. Cannot connect to service. |
 | 8300003  | System internal error.                       |
@@ -523,7 +523,7 @@ import { sms } from '@kit.TelephonyKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 sms.setDefaultSmsSlotId(0, (err: BusinessError) => {
-    console.info(`callback: err->${JSON.stringify(err)}.`);
+    console.error(`callback: err->${JSON.stringify(err)}.`);
 });
 ```
 
@@ -623,7 +623,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 let slotId: number = 0;
 let smscAddr: string = '+861xxxxxxxxxx';
 sms.setSmscAddr(slotId, smscAddr, (err: BusinessError) => {
-      console.info(`callback: err->${JSON.stringify(err)}`);
+      console.error(`callback: err->${JSON.stringify(err)}`);
 });
 ```
 
@@ -724,7 +724,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 let slotId: number = 0;
 sms.getSmscAddr(slotId, (err: BusinessError, data: string) => {
-      console.info(`callback: err->${JSON.stringify(err)}, data->${JSON.stringify(data)}`);
+      console.error(`callback: err->${JSON.stringify(err)}, data->${JSON.stringify(data)}`);
 });
 ```
 
@@ -823,7 +823,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 let content: string = "long message";
 sms.splitMessage(content, (err: BusinessError, data: string[]) => {
-      console.info(`callback: err->${JSON.stringify(err)}, data->${JSON.stringify(data)}`);
+      console.error(`callback: err->${JSON.stringify(err)}, data->${JSON.stringify(data)}`);
 });
 ```
 
@@ -927,7 +927,7 @@ let simMessageOptions: sms.SimMessageOptions = {
     status: sms.SimMessageStatus.SIM_MESSAGE_STATUS_READ
 };
 sms.addSimMessage(simMessageOptions, (err: BusinessError) => {
-      console.info(`callback: err->${JSON.stringify(err)}`);
+      console.error(`callback: err->${JSON.stringify(err)}`);
 });
 ```
 
@@ -1032,7 +1032,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 let slotId: number = 0;
 let msgIndex: number = 1;
 sms.delSimMessage(slotId, msgIndex, (err: BusinessError) => {
-      console.info(`callback: err->${JSON.stringify(err)}`);
+      console.error(`callback: err->${JSON.stringify(err)}`);
 });
 ```
 
@@ -1139,7 +1139,7 @@ let updateSimMessageOptions: sms.UpdateSimMessageOptions = {
     smsc: "test"
 };
 sms.updateSimMessage(updateSimMessageOptions, (err: BusinessError) => {
-      console.info(`callback: err->${JSON.stringify(err)}`);
+      console.error(`callback: err->${JSON.stringify(err)}`);
 });
 ```
 
@@ -1244,7 +1244,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 let slotId: number = 0;
 sms.getAllSimMessages(slotId, (err: BusinessError, data: sms.SimShortMessage[]) => {
-      console.info(`callback: err->${JSON.stringify(err)}, data->${JSON.stringify(data)}`);
+      console.error(`callback: err->${JSON.stringify(err)}, data->${JSON.stringify(data)}`);
 });
 ```
 
@@ -1349,7 +1349,7 @@ let cbConfigOptions: sms.CBConfigOptions = {
     ranType: sms.RanType.TYPE_GSM
 };
 sms.setCBConfig(cbConfigOptions, (err: BusinessError) => {
-      console.info(`callback: err->${JSON.stringify(err)}`);
+      console.error(`callback: err->${JSON.stringify(err)}`);
 });
 ```
 
@@ -1509,7 +1509,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 let slotId: number = 0;
 sms.getSmsSegmentsInfo(slotId, "message", false, (err: BusinessError, data: sms.SmsSegmentsInfo) => {
-      console.info(`callback: err->${JSON.stringify(err)}, data->${JSON.stringify(data)}`);
+      console.error(`callback: err->${JSON.stringify(err)}, data->${JSON.stringify(data)}`);
 });
 ```
 
@@ -1604,7 +1604,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 let slotId: number = 0;
 sms.isImsSmsSupported(slotId, (err: BusinessError, data: boolean) => {
-      console.info(`callback: err->${JSON.stringify(err)}, data->${JSON.stringify(data)}`);
+      console.error(`callback: err->${JSON.stringify(err)}, data->${JSON.stringify(data)}`);
 });
 ```
 
@@ -1695,7 +1695,7 @@ import { sms } from '@kit.TelephonyKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 sms.getImsShortMessageFormat((err: BusinessError, data: string) => {
-      console.info(`callback: err->${JSON.stringify(err)}, data->${JSON.stringify(data)}`);
+      console.error(`callback: err->${JSON.stringify(err)}, data->${JSON.stringify(data)}`);
 });
 ```
 
@@ -1778,12 +1778,12 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 let mmsFilePathName: string = "filename";
 sms.decodeMms(mmsFilePathName, (err: BusinessError, data: sms.MmsInformation) => {
-      console.info(`callback: err->${JSON.stringify(err)}, data->${JSON.stringify(data)}`);
+      console.error(`callback: err->${JSON.stringify(err)}, data->${JSON.stringify(data)}`);
 });
 
 const mmsPdu: Array<number> = [0x8c, 0x80, 0x98, 0x31, 0x00, 0x8d, 0x92, 0x89, 0x09, 0x80, 0x07, 0xea, 0x31, 0x30, 0x30, 0x38, 0x36, 0x00, 0x97, 0x07, 0xea, 0x31, 0x30, 0x30,0x31, 0x30, 0x00, 0x84, 0x74, 0x79, 0x70, 0x65, 0x00, 0x00];
 sms.decodeMms(mmsPdu, (err: BusinessError, data: sms.MmsInformation) => {
-    console.info(`callback: err->${JSON.stringify(err)}, data->${JSON.stringify(data)}`);
+    console.error(`callback: err->${JSON.stringify(err)}, data->${JSON.stringify(data)}`);
 });
 ```
 
@@ -1808,7 +1808,7 @@ Decodes MMS messages. This API uses a promise to return the result.
 
 | Type                                                     | Description                       |
 | --------------------------------------------------------- | --------------------------- |
-| Promise&lt;&lt;[MmsInformation](#mmsinformation8)&gt;&gt; | Promise used to return the result.|
+| Promise&lt;[MmsInformation](#mmsinformation8)&gt; | Promise used to return the result. |
 
 **Error codes**
 
@@ -1892,7 +1892,7 @@ let mmsInformation: sms.MmsInformation = {
     mmsType: mmsAcknowledgeInd
 };
 sms.encodeMms(mmsInformation, (err: BusinessError, data: number[]) => {
-      console.info(`callback: err->${JSON.stringify(err)}, data->${JSON.stringify(data)}`);
+      console.error(`callback: err->${JSON.stringify(err)}, data->${JSON.stringify(data)}`);
 });
 ```
 
@@ -2008,18 +2008,18 @@ sms.getSmsShortCodeType(slotId, destAddr)
 
 ## MmsParams<sup>11+</sup>
 
-Defines the parameters for sending SMS messages.
+Defines the parameters for sending MMS messages.
 
 **System API**: This is a system API.
 
 **System capability**: SystemCapability.Telephony.SmsMms
 
-|       Name      | Type                                                        | Mandatory| Description                                                        |
-| ---------------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| slotId<sup>11+</sup>           | number                                                       | Yes  | Slot ID of the SIM card used for sending SMS messages. <br>- **0**: card slot 1<br>- **1**: card slot 2     |
-| mmsc<sup>11+</sup>  | string                                                       | Yes  | MMSC address.                                            |
-| data<sup>11+</sup>          | string                               | Yes  | MMS PDU address.|
-| mmsConfig<sup>11+</sup>    | MmsConfig                                                       | No  | MMS configuration file. For details, see [MmsParams](#mmsparams11).               |
+|       Name       | Type          | Read-Only | Optional | Description                                                         |
+| ---------------- | ------------ | ---- | ---- | ------------------------------------------------------------ |
+| slotId<sup>11+</sup>  | number  | No   | No | Slot ID of the SIM card used for sending SMS messages. <br>- **0**: card slot 1<br>- **1**: card slot 2      |
+| mmsc<sup>11+</sup>  | string    | No   | No | MMSC address.                                             |
+| data<sup>11+</sup>    | string    | No   | No | MMS PDU address. |
+| mmsConfig<sup>11+</sup> | MmsConfig  | No   | No | MMS configuration file. For details, see [MmsConfig](#mmsconfig11).                |
 
 ## MmsConfig<sup>11+</sup>
 
@@ -2029,10 +2029,10 @@ MMS configuration file.
 
 **System capability**: SystemCapability.Telephony.SmsMms
 
-|       Name      | Type                                                        | Mandatory| Description                                                        |
-| ---------------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| userAgent<sup>11+</sup>  | string                                                       | Yes  | User agent.                                            |
-| userAgentProfile<sup>11+</sup>    | string                                                       | Yes  | User agent profile.               |
+|       Name       | Type                         | Read-Only | Optional | Description |
+| ---------------- | --------------------------- | ---- | ---- | ------ |
+| userAgent<sup>11+</sup>  | string              | No   | No | User agent. |
+| userAgentProfile<sup>11+</sup>    | string     | No   | No | User agent profile.|
 
 
 
@@ -2044,11 +2044,11 @@ Defines the MMS message information.
 
 **System capability**: SystemCapability.Telephony.SmsMms
 
-|     Name   | Type                                                        | Mandatory|    Description   |
-| ----------- | ------------------------------------------------------------ | ---- | ---------- |
-| messageType | [MessageType](#messagetype8)                                 | Yes  | Message type.|
-| mmsType     | [MmsSendReq](#mmssendreq8) \|[MmsSendConf](#mmssendconf8) \|[MmsNotificationInd](#mmsnotificationind8) \|[MmsRespInd](#mmsrespind8) \|[MmsRetrieveConf](#mmsretrieveconf8)\|[MmsAcknowledgeInd](#mmsacknowledgeind8)\|[MmsDeliveryInd](#mmsdeliveryind8)\|[MmsReadOrigInd](#mmsreadorigind8)\|[MmsReadRecInd](#mmsreadrecind8) | Yes  | PDU header type.|
-| attachment  | Array<[MmsAttachment](#mmsattachment8)\>                     | No  | Attachment.     |
+|     Name    | Type                                                         | Read-Only | Optional |    Description    |
+| ----------- | ------------------------------------------------------------ | ---- | ---- | ---------- |
+| messageType | [MessageType](#messagetype8)                                 | No   | No | Message type. |
+| mmsType     | [MmsSendReq](#mmssendreq8) \|[MmsSendConf](#mmssendconf8) \|[MmsNotificationInd](#mmsnotificationind8) \|[MmsRespInd](#mmsrespind8) \|[MmsRetrieveConf](#mmsretrieveconf8)\|[MmsAcknowledgeInd](#mmsacknowledgeind8)\|[MmsDeliveryInd](#mmsdeliveryind8)\|[MmsReadOrigInd](#mmsreadorigind8)\|[MmsReadRecInd](#mmsreadrecind8) | No   | No | PDU header type |
+| attachment  | Array<[MmsAttachment](#mmsattachment8)\>                     | No   | Yes | Attachment.      |
 
 ## MmsSendReq<sup>8+</sup>
 
@@ -2058,23 +2058,23 @@ Defines an MMS message sending request.
 
 **System capability**: SystemCapability.Telephony.SmsMms
 
-|       Name      | Type                                | Mandatory| Description        |
-| ---------------- | ------------------------------------ | ---- | ------------ |
-| from             | [MmsAddress](#mmsaddress8)           | Yes  | MMS message source.    |
-| transactionId    | string                               | Yes  | Transaction ID.      |
-| contentType      | string                               | Yes  | Content type.    |
-| version          | [MmsVersionType](#mmsversiontype8)   | Yes  | Version.        |
-| to               | Array<[MmsAddress](#mmsaddress8)\>   | No  | Destination address.      |
-| date             | number                               | No  | Date.        |
-| cc               | Array<[MmsAddress](#mmsaddress8)\>   | No  | Carbon copy.        |
-| bcc              | Array<[MmsAddress](#mmsaddress8)\>   | No  | Blind carbon copy.      |
-| subject          | string                               | No  | Subject.        |
-| messageClass     | number                               | No  | Message class.      |
-| expiry           | number                               | No  | Expiration.        |
-| priority         | [MmsPriorityType](#mmsprioritytype8) | No  | Priority.        |
-| senderVisibility | number                               | No  | Sender visibility.|
-| deliveryReport   | number                               | No  | Delivery report.    |
-| readReport       | number                               | No  | Read report.    |
+|       Name       | Type                                 | Read-Only | Optional | Description         |
+| ---------------- | ------------------------------------ | ---- | ---- | ------------ |
+| from             | [MmsAddress](#mmsaddress8)           | No   | No   | MMS message source.     |
+| transactionId    | string                               | No   | No   | Transaction ID.       |
+| contentType      | string                               | No   | No   | Content type.     |
+| version          | [MmsVersionType](#mmsversiontype8)   | No   | No   | Version.         |
+| to               | Array<[MmsAddress](#mmsaddress8)\>   | No   | Yes   | Destination address.       |
+| date             | number                               | No   | Yes   | Date.         |
+| cc               | Array<[MmsAddress](#mmsaddress8)\>   | No   | Yes   | Carbon copy.         |
+| bcc              | Array<[MmsAddress](#mmsaddress8)\>   | No   | Yes   | Blind carbon copy.       |
+| subject          | string                               | No   | Yes   | Light Theme         |
+| messageClass     | number                               | No   | Yes   | Message class.       |
+| expiry           | number                               | No   | Yes   | Expiration.         |
+| priority         | [MmsPriorityType](#mmsprioritytype8) | No   | Yes   | Priority.         |
+| senderVisibility | number                               | No   | Yes   | Sender visibility. |
+| deliveryReport   | number                               | No   | Yes   | Delivery report.     |
+| readReport       | number                               | No   | Yes   | Read report.     |
 
 ## MmsSendConf<sup>8+</sup>
 
@@ -2084,12 +2084,12 @@ Defines the MMS message sending configuration.
 
 **System capability**: SystemCapability.Telephony.SmsMms
 
-|     Name     | Type                              | Mandatory| Description    |
-| ------------- | ---------------------------------- | ---- | -------- |
-| responseState | number                             | Yes  | Response status.|
-| transactionId | string                             | Yes  | Transaction ID.  |
-| version       | [MmsVersionType](#mmsversiontype8) | Yes  | Version.    |
-| messageId     | string                             | No  | Message ID.  |
+|     Name      | Type                               | Read-Only | Optional | Description     |
+| ------------- | ---------------------------------- | ---- | ---- | -------- |
+| responseState | number                             | No   | No | Response status. |
+| transactionId | string                             | No   | No | Transaction ID.   |
+| version       | [MmsVersionType](#mmsversiontype8) | No   | No | Version.     |
+| messageId     | string                             | No   | No | Message ID.   |
 
 ## MmsNotificationInd<sup>8+</sup>
 
@@ -2099,18 +2099,18 @@ Defines an MMS notification index.
 
 **System capability**: SystemCapability.Telephony.SmsMms
 
-|      Name      | Type                              | Mandatory| Description    |
-| --------------- | ---------------------------------- | ---- | -------- |
-| transactionId   | string                             | Yes  | Transaction ID.  |
-| messageClass    | number                             | Yes  | Message class.  |
-| messageSize     | number                             | Yes  | Message size.|
-| expiry          | number                             | Yes  | Expiration.    |
-| contentLocation | string                             | Yes  | Content location.|
-| version         | [MmsVersionType](#mmsversiontype8) | Yes  | Version.    |
-| from            | [MmsAddress](#mmsaddress8)         | No  | Source address.    |
-| subject         | string                             | No  | Subject.    |
-| deliveryReport  | number                             | No  | Status report.|
-| contentClass    | number                             | No  | Content class.  |
+|      Name       | Type                               | Read-Only | Optional | Description     |
+| --------------- | ---------------------------------- | ---- | --- | -------- |
+| transactionId   | string                             | No   | No | Transaction ID.   |
+| messageClass    | number                             | No   | No | Message class.   |
+| messageSize     | number                             | No   | No | Message size. |
+| expiry          | number                             | No   | No | Expiration.     |
+| contentLocation | string                             | No   | No | Content location. |
+| version         | [MmsVersionType](#mmsversiontype8) | No   | No | Version.     |
+| from            | [MmsAddress](#mmsaddress8)         | No   | Yes | Source address.     |
+| subject         | string                             | No   | Yes | Light Theme     |
+| deliveryReport  | number                             | No   | Yes | Status report. |
+| contentClass    | number                             | No   | Yes | Content class.   |
 
 ## MmsAcknowledgeInd<sup>8+</sup>
 
@@ -2120,11 +2120,11 @@ Defines an MMS confirmation index.
 
 **System capability**: SystemCapability.Telephony.SmsMms
 
-|      Name    | Type                              | Mandatory| Description    |
-| ------------- | ---------------------------------- | ---- | -------- |
-| transactionId | string                             | Yes  | Transaction ID.  |
-| version       | [MmsVersionType](#mmsversiontype8) | Yes  | Version.    |
-| reportAllowed | [ReportType](#reporttype8)         | No  | Report allowed.|
+|      Name     | Type                               | Read-Only | Optional | Description     |
+| ------------- | ---------------------------------- | ---- | ---- | -------- |
+| transactionId | string                             | No   | No | Transaction ID.   |
+| version       | [MmsVersionType](#mmsversiontype8) | No   | No | Version.     |
+| reportAllowed | [ReportType](#reporttype8)         | No   | Yes | Report allowed. |
 
 ## MmsRetrieveConf<sup>8+</sup>
 
@@ -2134,22 +2134,22 @@ Defines the MMS message retrieval configuration.
 
 **System capability**: SystemCapability.Telephony.SmsMms
 
-|      Name     | Type                                | Mandatory| Description    |
-| -------------- | ------------------------------------ | ---- | -------- |
-| transactionId  | string                               | Yes  | Transaction ID.  |
-| messageId      | string                               | Yes  | Message ID.  |
-| date           | number                               | Yes  | Date.    |
-| contentType    | string                               | Yes  | Content type.|
-| to             | Array<[MmsAddress](#mmsaddress8)\>   | Yes  | Destination address.  |
-| version        | [MmsVersionType](#mmsversiontype8)   | Yes  | Version.    |
-| from           | [MmsAddress](#mmsaddress8)           | No  | Source address.    |
-| cc             | Array<[MmsAddress](#mmsaddress8)\>   | No  | Carbon copy.    |
-| subject        | string                               | No  | Subject.    |
-| priority       | [MmsPriorityType](#mmsprioritytype8) | No  | Priority.  |
-| deliveryReport | number                               | No  | Status report.|
-| readReport     | number                               | No  | Read report.|
-| retrieveStatus | number                               | No  | Retrieval status.|
-| retrieveText   | string                               | No  | Retrieval text.|
+|      Name      | Type                                 | Read-Only | Optional | Description     |
+| -------------- | ------------------------------------ | ---- | ---- | -------- |
+| transactionId  | string                               | No   | No | Transaction ID.   |
+| messageId      | string                               | No   | No | Message ID.   |
+| date           | number                               | No   | No | Date.     |
+| contentType    | string                               | No   | No | Content type. |
+| to             | Array<[MmsAddress](#mmsaddress8)\>   | No   | No | Destination address.   |
+| version        | [MmsVersionType](#mmsversiontype8)   | No   | No | Version.     |
+| from           | [MmsAddress](#mmsaddress8)           | No   | Yes | Source address.     |
+| cc             | Array<[MmsAddress](#mmsaddress8)\>   | No   | Yes | Carbon copy.     |
+| subject        | string                               | No   | Yes | Light Theme     |
+| priority       | [MmsPriorityType](#mmsprioritytype8) | No   | Yes | Priority.   |
+| deliveryReport | number                               | No   | Yes | Status report. |
+| readReport     | number                               | No   | Yes | Read report. |
+| retrieveStatus | number                               | No   | Yes | Retrieval status. |
+| retrieveText   | string                               | No   | Yes | Retrieval text. |
 
 ## MmsReadOrigInd<sup>8+</sup>
 
@@ -2159,14 +2159,14 @@ Defines the original MMS message reading index.
 
 **System capability**: SystemCapability.Telephony.SmsMms
 
-|    Name   | Type                              | Mandatory| Description    |
-| ---------- | ---------------------------------- | ---- | -------- |
-| version    | [MmsVersionType](#mmsversiontype8) | Yes  | Version.    |
-| messageId  | string                             | Yes  | Message ID.  |
-| to         | Array<[MmsAddress](#mmsaddress8)\> | Yes  | Destination address.  |
-| from       | [MmsAddress](#mmsaddress8)         | Yes  | Source address.    |
-| date       | number                             | Yes  | Date.    |
-| readStatus | number                             | Yes  | Read status.|
+|    Name    | Type                               | Read-Only | Optional | Description     |
+| ---------- | ---------------------------------- | ---- | ---- | -------- |
+| version    | [MmsVersionType](#mmsversiontype8) | No   | No | Version.     |
+| messageId  | string                             | No   | No | Message ID.   |
+| to         | Array<[MmsAddress](#mmsaddress8)\> | No   | No | Destination address.   |
+| from       | [MmsAddress](#mmsaddress8)         | No   | No | Source address.     |
+| date       | number                             | No   | No | Date.     |
+| readStatus | number                             | No   | No | Read status. |
 
 ## MmsReadRecInd<sup>8+</sup>
 
@@ -2176,14 +2176,14 @@ Defines the MMS message reading index.
 
 **System capability**: SystemCapability.Telephony.SmsMms
 
-|    Name   | Type                              | Mandatory| Description    |
-| ---------- | ---------------------------------- | ---- | -------- |
-| version    | [MmsVersionType](#mmsversiontype8) | Yes  | Version.    |
-| messageId  | string                             | Yes  | Message ID.  |
-| to         | Array<[MmsAddress](#mmsaddress8)\> | Yes  | Destination address.  |
-| from       | [MmsAddress](#mmsaddress8)         | Yes  | Source address.    |
-| readStatus | number                             | Yes  | Read status.|
-| date       | number                             | No  | Date.    |
+|    Name    | Type                               | Read-Only | Optional | Description     |
+| ---------- | ---------------------------------- | ---- | --- | -------- |
+| version    | [MmsVersionType](#mmsversiontype8) | No   | No | Version.     |
+| messageId  | string                             | No   | No | Message ID.   |
+| to         | Array<[MmsAddress](#mmsaddress8)\> | No   | No | Destination address.   |
+| from       | [MmsAddress](#mmsaddress8)         | No   | No | Source address.     |
+| readStatus | number                             | No   | No | Read status. |
+| date       | number                             | No   | Yes | Date.     |
 
 ## MmsAttachment<sup>8+</sup>
 
@@ -2193,18 +2193,18 @@ Defines the attachment of an MMS message.
 
 **System capability**: SystemCapability.Telephony.SmsMms
 
-|          Name          | Type                                | Mandatory| Description              |
-| ----------------------- | ------------------------------------ | ---- | ------------------ |
-| contentId               | string                               | Yes  | Content ID.            |
-| contentLocation         | string                               | Yes  | Content location.          |
-| contentDisposition      | [DispositionType](#dispositiontype8) | Yes  | Content disposition.          |
-| contentTransferEncoding | string                               | Yes  | Encoding for content transfer.      |
-| contentType             | string                               | Yes  | Content type.          |
-| isSmil                  | boolean                              | Yes  | Whether the synchronized multimedia integration language is used.|
-| path                    | string                               | No  | Path.              |
-| inBuff                  | Array<number\>                       | No  | Whether the message is in the buffer.          |
-| fileName                | string                               | No  | File name.            |
-| charset                 | [MmsCharSets](#mmscharsets8)         | No  | Character set.            |
+|          Name          | Type                                 | Read-Only | Optional | Description               |
+| ----------------------- | ------------------------------------ | ---- | ---- | ------------------ |
+| contentId               | string                               | No   | No | Content ID.             |
+| contentLocation         | string                               | No   | No | Content location.           |
+| contentDisposition      | [DispositionType](#dispositiontype8) | No   | No | Content disposition.           |
+| contentTransferEncoding | string                               | No   | No | Encoding for content transfer.       |
+| contentType             | string                               | No   | No | Content type.           |
+| isSmil                  | boolean                              | No   | No | Whether the synchronized multimedia integration language is used. |
+| path                    | string                               | No   | Yes | Path.               |
+| inBuff                  | Array<number\>                       | No   | Yes | Whether the message is in the buffer.           |
+| fileName                | string                               | No   | Yes | File name.             |
+| charset                 | [MmsCharSets](#mmscharsets8)         | No   | Yes | Character set.             |
 
 ## MmsAddress<sup>8+</sup>
 
@@ -2214,10 +2214,10 @@ Defines an MMSC address.
 
 **System capability**: SystemCapability.Telephony.SmsMms
 
-|   Name | Type                        | Mandatory| Description  |
-| ------- | ---------------------------- | ---- | ------ |
-| address | string                       | Yes  | Network address.  |
-| charset | [MmsCharSets](#mmscharsets8) | Yes  | Character set.|
+|   Name  | Type                         | Read-Only | Optional | Description   |
+| ------- | ---------------------------- | ---- | ---- | ------ |
+| address | string                       | No   | No | Network address.   |
+| charset | [MmsCharSets](#mmscharsets8) | No   | No | Character set. |
 
 ## MessageType<sup>8+</sup>
 
@@ -2328,13 +2328,13 @@ Defines the cell broadcast configuration options.
 
 **System capability**: SystemCapability.Telephony.SmsMms
 
-|      Name     | Type                | Mandatory| Description        |
-| -------------- | -------------------- | ---- | ------------ |
-| slotId         | number               | Yes  | Card slot ID.      |
-| enable         | boolean              | Yes  | Whether to enable cell broadcast.        |
-| startMessageId | number               | Yes  | Start message ID.  |
-| endMessageId   | number               | Yes  | End message ID.  |
-| ranType        | [RanType](#rantype7) | Yes  | RAN type.|
+|      Name      | Type                 | Read-Only | Optional | Description         |
+| -------------- | -------------------- | ---- | ---- | ------------ |
+| slotId         | number               | No   | No | Card slot ID.       |
+| enable         | boolean              | No   | No | Whether to enable cell broadcast.         |
+| startMessageId | number               | No   | No | Start message ID.   |
+| endMessageId   | number               | No   | No | End message ID.   |
+| ranType        | [RanType](#rantype7) | No   | No | RAN type. |
 
 ## SimMessageStatus<sup>7+</sup>
 
@@ -2376,9 +2376,9 @@ Enumerates SMS encoding schemes.
 |         Name        | Value  | Description        |
 | -------------------- | ---- | ------------ |
 | SMS_ENCODING_UNKNOWN | 0    | Unknown code.|
-| SMS_ENCODING_7BIT    | 1    | 7-digit code. |
-| SMS_ENCODING_8BIT    | 2    | 8-digit code. |
-| SMS_ENCODING_16BIT   | 3    | 16-digit code.|
+| SMS_ENCODING_7BIT    | 1    | 7-bit code. |
+| SMS_ENCODING_8BIT    | 2    | 8-bit code. |
+| SMS_ENCODING_16BIT   | 3    | 16-bit code.|
 
 ## CBConfigListConfigs<sup>23+</sup>
 
@@ -2402,12 +2402,12 @@ Defines the SIM message options.
 
 **System capability**: SystemCapability.Telephony.SmsMms
 
-|  Name | Type                                  | Mandatory| Description          |
-| ------ | -------------------------------------- | ---- | -------------- |
-| slotId | number                                 | Yes  | Card slot ID.        |
-| smsc   | string                                 | Yes  | Short message service center.|
-| pdu    | string                                 | Yes  | Protocol data unit.  |
-| status | [SimMessageStatus](#simmessagestatus7) | Yes  | Status.          |
+|  Name  | Type                                   | Read-Only | Optional | Description           |
+| ------ | -------------------------------------- | ---- | --- | -------------- |
+| slotId | number                                 | No   | No | Card slot ID.         |
+| smsc   | string                                 | No   | No | Short message service center. |
+| pdu    | string                                 | No   | No | Protocol data unit.   |
+| status | [SimMessageStatus](#simmessagestatus7) | No   | No | Status           |
 
 ## UpdateSimMessageOptions<sup>7+</sup>
 
@@ -2417,13 +2417,13 @@ Defines the updating SIM message options.
 
 **System capability**: SystemCapability.Telephony.SmsMms
 
-|   Name   | Type                                  | Mandatory| Description          |
-| --------- | -------------------------------------- | ---- | -------------- |
-| slotId    | number                                 | Yes  | Card slot ID.        |
-| msgIndex  | number                                 | Yes  | Message index.      |
-| newStatus | [SimMessageStatus](#simmessagestatus7) | Yes  | New status.        |
-| pdu       | string                                 | Yes  | Protocol data unit.  |
-| smsc      | string                                 | Yes  | Short message service center.|
+|   Name    | Type                                   | Read-Only | Optional | Description           |
+| --------- | -------------------------------------- | ---- | ---- | -------------- |
+| slotId    | number                                 | No   | No | Card slot ID.         |
+| msgIndex  | number                                 | No   | No | Message index.       |
+| newStatus | [SimMessageStatus](#simmessagestatus7) | No   | No | New status.         |
+| pdu       | string                                 | No   | No | Protocol data unit.   |
+| smsc      | string                                 | No   | No | Short message service center. |
 
 ## SimShortMessage<sup>7+</sup>
 
@@ -2433,11 +2433,11 @@ Defines a SIM message.
 
 **System capability**: SystemCapability.Telephony.SmsMms
 
-|       Name      | Type                                  | Mandatory| Description         |
-| ---------------- | -------------------------------------- | ---- | ------------- |
-| shortMessage     | [ShortMessage](js-apis-sms.md#shortmessage)          | Yes  | SMS message.       |
-| simMessageStatus | [SimMessageStatus](#simmessagestatus7) | Yes  | SIM message status.|
-| indexOnSim       | number                                 | Yes  | SIM card index.    |
+|       Name       | Type                                   | Read-Only | Optional | Description          |
+| ---------------- | -------------------------------------- | ---- | ---- | ------------- |
+| shortMessage     | [ShortMessage](js-apis-sms.md#shortmessage)          | No   | No | SMS message.        |
+| simMessageStatus | [SimMessageStatus](#simmessagestatus7) | No   | No | SIM message status. |
+| indexOnSim       | number                                 | No   | No | SIM card index.     |
 
 ## MmsDeliveryInd<sup>8+</sup>
 
@@ -2447,13 +2447,13 @@ Defines an MMS message delivery index.
 
 **System capability**: SystemCapability.Telephony.SmsMms
 
-|    Name  | Type                              | Mandatory| Description  |
-| --------- | ---------------------------------- | ---- | ------ |
-| messageId | string                             | Yes  | Message ID.|
-| date      | number                             | Yes  | Date.  |
-| to        | Array<[MmsAddress](#mmsaddress8)\> | Yes  | Destination address.|
-| status    | number                             | Yes  | Status.  |
-| version   | [MmsVersionType](#mmsversiontype8) | Yes  | Version.  |
+|    Name   | Type                               | Read-Only | Optional | Description   |
+| --------- | ---------------------------------- | ---- | --- | ------ |
+| messageId | string                             | No   | No | Message ID. |
+| date      | number                             | No   | No | Date.   |
+| to        | Array<[MmsAddress](#mmsaddress8)\> | No   | No | Destination address. |
+| status    | number                             | No   | No | Status   |
+| version   | [MmsVersionType](#mmsversiontype8) | No   | No | Version.   |
 
 ## MmsRespInd<sup>8+</sup>
 
@@ -2463,12 +2463,12 @@ Defines an MMS response index.
 
 **System capability**: SystemCapability.Telephony.SmsMms
 
-|     Name     | Type                              | Mandatory| Description    |
-| ------------- | ---------------------------------- | ---- | -------- |
-| transactionId | string                             | Yes  | Event ID.  |
-| status        | number                             | Yes  | Status.    |
-| version       | [MmsVersionType](#mmsversiontype8) | Yes  | Version.    |
-| reportAllowed | [ReportType](#reporttype8)         | No  | Report allowed.|
+|     Name      | Type                               | Read-Only | Optional | Description     |
+| ------------- | ---------------------------------- | ---- | --- | -------- |
+| transactionId | string                             | No   | No | Event ID.   |
+| status        | number                             | No   | No | Status     |
+| version       | [MmsVersionType](#mmsversiontype8) | No   | No | Version.     |
+| reportAllowed | [ReportType](#reporttype8)         | No   | No | Report allowed. |
 
 ## SmsSegmentsInfo<sup>8+</sup>
 
@@ -2478,12 +2478,12 @@ Defines the SMS message segment information.
 
 **System capability**: SystemCapability.Telephony.SmsMms
 
-|        Name         | Type                                    | Mandatory| Description        |
-| -------------------- | ---------------------------------------- | ---- | ------------ |
-| splitCount           | number                                   | Yes  | Split count.    |
-| encodeCount          | number                                   | Yes  | Encoding count.    |
-| encodeCountRemaining | number                                   | Yes  | Remaining encoding count.|
-| scheme               | [SmsEncodingScheme](#smsencodingscheme8) | Yes  | Encoding scheme.|
+|        Name          | Type                                     | Read-Only | Optional | Description         |
+| -------------------- | ---------------------------------------- | ---- | ---- | ------------ |
+| splitCount           | number                                   | No   | No | Split count.     |
+| encodeCount          | number                                   | No   | No | Encoding count.     |
+| encodeCountRemaining | number                                   | No   | No | Remaining encoding count. |
+| scheme               | [SmsEncodingScheme](#smsencodingscheme8) | No   | No | Encoding scheme. |
 
 ## SmsShortCodeType<sup>23+</sup>
 

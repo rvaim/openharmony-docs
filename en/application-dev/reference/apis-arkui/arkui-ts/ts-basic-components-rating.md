@@ -5,6 +5,7 @@
 <!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=4e3ada01d539c317609af0759973c0d02207ed00 translatedAt=2026-12-23T03:14:08.721Z pushedAt=2026-12-23T07:39:28.380Z nl=1 -->
 
 The **Rating** component is used to select a rating within a given range, which is typically suitable for application scenarios such as product reviews and content rating.
 
@@ -50,11 +51,11 @@ Sets the total number of stars. The default value is **5**.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description                        |
 | ------ | ------ | ---- | ---------------------------- |
-| value  | number | Yes  | Total number of stars.<br>Value range: greater than 0. Values less than or equal to 0 are treated as **5**.|
+| value  | number | Yes   | Total number of stars.<br/>Value range: greater than 0. Values less than or equal to 0 are treated as **5**.<br/>It is recommended that the value not exceed 10. An excessively large value may cause rendering lag or even a crash of the component. |
 
 ### stars<sup>18+</sup>
 
@@ -70,17 +71,17 @@ Sets the total number of stars. Compared with [stars](#stars), this API supports
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name   | Type                                                        | Mandatory| Description                                                      |
 | --------- | ------------------------------------------------------------ | ---- | ---------------------------------------------------------- |
-| starCount | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<number> | Yes  | Total number of stars.<br>Value range: greater than 0. If the value is less than or equal to 0 or is **undefined**, the value **5** is displayed.|
+| starCount | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<number> | Yes | Total number of stars.<br/>Value range: greater than 0. If the value is less than or equal to 0 or is **undefined**, the value **5** is displayed.<br/>It is recommended that the value not exceed 10. An excessively large value may cause rendering lag or even a crash of the component. |
 
 ### stepSize
 
 stepSize(value: number)
 
-Sets the step for rating. Values less than 0.1 are treated as the default value. The default value is **0.5**.
+Sets the step size for rating. Values less than 0.1 are treated as the default value. The default value is **0.5**. The set rating value is rounded to an integer multiple of the value of **stepSize** (rounded to the nearest integer multiple).
 
 **Widget capability**: This API can be used in ArkTS widgets since API version 9.
 
@@ -88,17 +89,17 @@ Sets the step for rating. Values less than 0.1 are treated as the default value.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description                                                       |
 | ------ | ------ | ---- | ----------------------------------------------------------- |
-| value  | number | Yes  | Step for rating.<br>Value range: [0.1, stars]|
+| value  | number | Yes  | Step size for rating.<br>Value range: [0.1, stars]|
 
 ### stepSize<sup>18+</sup>
 
 stepSize(size: Optional\<number>)
 
-Sets the step for rating. Values less than 0.1 are treated as the default value. Compared with [stepSize](#stepsize), this API supports the **undefined** type for the **size** parameter. If **size** is set to **undefined**, the default value **0.5** is used.
+Sets the step size for rating. Values less than 0.1 are treated as the default value. Compared with [stepSize](#stepsize), this API supports the **undefined** type for the **size** parameter. If **size** is set to **undefined**, the default value **0.5** is used. The set rating value is rounded to an integer multiple of the value of **stepSize** (rounded to the nearest integer multiple).
 
 **Widget capability**: This API can be used in ArkTS widgets since API version 18.
 
@@ -108,11 +109,11 @@ Sets the step for rating. Values less than 0.1 are treated as the default value.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| size   | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<number> | Yes  | Step for rating.<br>If **size** is set to **undefined**, the default value **0.5** is used.<br>Value range: [0.1, stars]|
+| size   | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<number> | Yes  | Step size for rating.<br>If **size** is set to **undefined**, the default value **0.5** is used.<br>Value range: [0.1, stars]|
 
 ### starStyle
 
@@ -130,11 +131,11 @@ By default, the image is loaded in asynchronous mode. Synchronous loading is not
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name | Type                                           | Mandatory| Description                                                        |
 | ------- | ----------------------------------------------- | ---- | ------------------------------------------------------------ |
-| options | [StarStyleOptions](#starstyleoptions18) | Yes  | Star style.<br>**NOTE**<br>If an incorrect image path is provided for **backgroundUri**, **foregroundUri**, or **secondaryUri**, the previously displayed image will be retained. If the first provided path is incorrect, no image will be displayed.<br>When **backgroundUri** or **foregroundUri** is set to **undefined** or an empty string, the **Rating** component falls back to the default star image.<br>If **secondaryUri** is not set, or is set to **undefined** or an empty string, **backgroundUri** will be used as a fallback. The behavior in this case is the same as when only **foregroundUri** and **backgroundUri** are configured.|
+| options | [StarStyleOptions](#starstyleoptions18) | Yes   | Star style.<br/>**NOTE** <br/>If an incorrect image path is provided for **backgroundUri**, **foregroundUri**, or **secondaryUri**, the previously displayed image will be retained. If the first provided path is incorrect, no image will be displayed.<br/>When **backgroundUri** or **foregroundUri** is set to **undefined** or an empty string, the **Rating** component falls back to the default star image.<br/>If **secondaryUri** is not set, or is set to **undefined** or an empty string, **backgroundUri** will be used as a fallback. The behavior in this case is the same as when only **foregroundUri** and **backgroundUri** are configured. |
 
 ### starStyle<sup>18+</sup>
 
@@ -156,11 +157,11 @@ Compared with [starStyle](#starstyle), this API supports the **undefined** type 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name | Type                                                        | Mandatory| Description                                                        |
 | ------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| options | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[StarStyleOptions](#starstyleoptions18)> | Yes  | Star style.<br>**NOTE**<br>If an incorrect image path is provided for **backgroundUri**, **foregroundUri**, or **secondaryUri**, the previously displayed image will be retained. If the first provided path is incorrect, no image will be displayed.<br>When **backgroundUri** or **foregroundUri** is set to **undefined** or an empty string, the **Rating** component falls back to the default star image.<br>If **secondaryUri** is not set, or is set to **undefined** or an empty string, **backgroundUri** will be used as a fallback. The behavior in this case is the same as when only **foregroundUri** and **backgroundUri** are configured.|
+| options | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[StarStyleOptions](#starstyleoptions18)> | Yes | Star style.<br/>**NOTE** <br/>If an incorrect image path is provided for **backgroundUri**, **foregroundUri**, or **secondaryUri**, the previously displayed image will be retained. If the first provided path is incorrect, no image will be displayed.<br/>When **backgroundUri** or **foregroundUri** is set to **undefined** or an empty string, the **Rating** component falls back to the default star image.<br/>If **secondaryUri** is not set, or is set to **undefined** or an empty string, **backgroundUri** will be used as a fallback. The behavior in this case is the same as when only **foregroundUri** and **backgroundUri** are configured. |
 
 >  **NOTE**
 >
@@ -218,11 +219,11 @@ Called when the rating value changes.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description          |
 | ------ | ------ | ---- | -------------- |
-| value  | number | Yes  | Rating value. The value range is [0, **stars**], and the precision is affected by **stepSize**.|
+| value  | number | Yes   | Rating value. The value range is [0, stars], and the value is rounded to an integer multiple of the value of [stepSize](#stepsize). |
 
 ### onChange<sup>18+</sup>
 
@@ -238,7 +239,7 @@ Called when the rating value changes. Compared with [onChange](#onchange), this 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -256,17 +257,17 @@ Called when the rating value changes.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description          |
 | ------ | ------ | ---- | -------------- |
-| rating | number | Yes  | Rating value. The value range is [0, **stars**].|
+| rating | number | Yes | Rating value. The value range is [0, stars], and the value is rounded to an integer multiple of the value of [stepSize](#stepsize). |
 
-## Sequential Keyboard Navigation Specifications                                   
+## Sequential Keyboard Navigation Specifications
 | Key        | Description                       |
 |------------|-----------------------------|
 | Tab        | Switch the focus between components.                   |
-| Left and right arrow keys  | Increase or decrease the rating on preview at the specified step (set by **stepSize**), without changing the actual rating.|
+| Left and right arrow keys  | Increase or decrease the rating on preview at the specified step size (set by **stepSize**), without changing the actual rating.|
 | Home       | Move the focus to the first star, without changing the actual rating.         |
 | End        | Move the focus to the last star, without changing the actual rating.        |
 | Space/Enter | Set the currently previewed rating value as the actual rating.              |
@@ -283,10 +284,10 @@ You need a custom class to implement the **ContentModifier** API. Inherits from 
 
 | Name | Type   |    Read-Only   |    Optional     |  Description             |
 | ------ | ------ | ------ |-------------------------------- |-------------------------------- |
-| rating    | number  | No| No| Value to rate.<br>Default value: **0**<br>Value range: [0, stars]<br>If the value is less than 0, 0 is used. If the value is greater than the value of [stars](#stars), the value of [stars](#stars) is used.<br>This parameter supports two-way binding through [$$](../../../ui/state-management/arkts-two-way-sync.md).<br>This parameter supports two-way binding through [!!](../../../ui/state-management/arkts-new-binding.md#two-way-binding-between-built-in-component-parameters).|
+| rating    | number  | No | No | Rating value to set and receive.<br/>Default value: **0**<br/>Value range: [0, stars]<br/>If the value is less than 0, **0** is used. If the value is greater than the value of [stars](#stars), the value of [stars](#stars) is used.<br/>The set rating value is rounded to an integer multiple of the value of [stepSize](#stepsize) (rounded to the nearest integer multiple). Both the actually displayed value and the value in the [onChange](#onchange) callback are the rounded values. This parameter supports two-way binding variables through [$$](../../../ui/state-management/arkts-two-way-sync.md) and [!!](../../../ui/state-management/arkts-new-binding.md#two-way-binding-between-built-in-component-parameters). |
 | indicator | boolean | No| No| Whether the rating bar is used as an indicator. **true**: used as an indicator. **false**: not used as an indicator.<br>Default value: **false**|
 | stars | number | No| No|Total number of stars.<br>Default value: **5**<br>Value range: greater than 0. Values less than or equal to 0 are treated as the default value.<br>This parameter also defines the maximum values of both **rating** and **stepSize**.|
-| stepSize | number | No| No|Step of an operation.<br>Default value: **0.5**<br>Value range: [0.1, stars]|
+| stepSize | number | No | No |Step size of the rating bar.<br/>Default value: **0.5**<br/>Value range: [0.1, stars]<br/>The set rating value is rounded to an integer multiple of the value of **stepSize** (rounded to the nearest integer multiple). |
 | triggerChange | [Callback](ts-types.md#callback12)\<number> | No| No|Called when the rating value changes. The parameter is the new rating value.|
 
 ## RatingOptions<sup>18+</sup>
@@ -307,7 +308,7 @@ Provides configuration options for the **Rating** component.
 
 | Name                  | Type   | Read-Only| Optional| Description                                                        |
 | ---------------------- | ------- | ---- | ---- | ------------------------------------------------------------ |
-| rating<sup>7+</sup>    | number  | No  | No  | Value to rate.<br>Default value: **0**<br>Value range: [0, stars]<br>Values less than 0 are treated as **0**, and values greater than the value of [stars](#stars) are treated as the value of **stars**.<br>This parameter supports two-way binding through [$$](../../../ui/state-management/arkts-two-way-sync.md).<br>**Widget capability**: This API can be used in ArkTS widgets since API version 9.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
+| rating<sup>7+</sup>    | number  | No   | No   | Rating value to set and receive.<br/>Default value: **0**<br/>Value range: [0, stars]<br/>Values less than 0 are treated as 0, and values greater than the value of [stars](#stars) are treated as the value of **stars**.<br/>The set rating value is rounded to an integer multiple of the value of [stepSize](#stepsize) (rounded to the nearest integer multiple). Both the actually displayed value and the value in the [onChange](#onchange) callback are the rounded value. This parameter supports two-way binding through [$$](../../../ui/state-management/arkts-two-way-sync.md).<br/>**Widget capability:** This API can be used in ArkTS widgets since API version 9.<br/>**Atomic service API:** This API can be used in atomic services since API version 11. |
 | indicator<sup>7+</sup> | boolean | No  | Yes  | Whether the **Rating** component is used as an indicator. The value **true** indicates the component is used as an indicator without changing the rating. The value **false** indicates the component is not used as an indicator and the rating can be changed.<br>Default value: **false**<br>**NOTE**<br>When **indicator** is set to **true**, the default component height is 12.0 vp, and the component width is calculated as follows: Height x Value of **stars**.<br>When **indicator** is set to **false**, the default component height is 28.0 vp, and the component width is calculated as follows: Height x Value of **stars**.<br>**Widget capability**: This API can be used in ArkTS widgets since API version 9.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
 
 ## StarStyleOptions<sup>18+</sup>
@@ -332,7 +333,7 @@ Provides style settings for the selected, unselected, and partially selected sta
 | foregroundUri<sup>7+</sup> | [ResourceStr](ts-types.md#resourcestr) | No | No | Image path for the selected star. You can use the default system image or a custom image.<br>**Widget capability**: This API can be used in ArkTS widgets since API version 9.<br>**Atomic service API**: This API can be used in atomic services since API version 11.<br>Since API version 20, this parameter supports **Resource** configuration. For details, see [Example 3: Setting the Rating Style Through Resource Configuration](#example-3-setting-the-rating-style-through-resource-configuration).|
 | secondaryUri<sup>7+</sup>  | [ResourceStr](ts-types.md#resourcestr) | No  | Yes | Image path for the partially selected star. You can use the default system image or a custom image. If this parameter is not set, **backgroundUri** is used preferentially. The effect is the same as that when only **foregroundUri** and **backgroundUri** are set.<br>**Widget capability**: This API can be used in ArkTS widgets since API version 9.<br>**Atomic service API**: This API can be used in atomic services since API version 11.<br>Since API version 20, this parameter supports **Resource** configuration. For details, see [Example 3: Setting the Rating Style Through Resource Configuration](#example-3-setting-the-rating-style-through-resource-configuration).|
 
-> **NOTE**
+> **NOTE** 
 >
 > The string type can be used to load network images and local images, and also supports Base64 strings. When a local image is referenced through a relative path, for example, Image("common/test.jpg"), the **common** directory must be at the same level as the **pages** directory.
 
@@ -398,7 +399,7 @@ struct RatingExample {
 ![rating](figures/rating.gif)
 
 ### Example 2: Implementing a Custom Rating Bar
-This example implements a custom rating bar, where each circle represents 0.5 points. When **ratingIndicator** is set to **true**, the rating bar is used as an indicator and the rating cannot be changed. **ratingStars** sets the total number of stars, and **ratingStepSize** sets the increment step.
+This example implements a custom rating bar, where each circle represents 0.5 points. When **ratingIndicator** is set to **true**, the rating bar is used as an indicator and the rating cannot be changed. **ratingStars** sets the total number of stars, and **ratingStepSize** sets the increment step size.
 
 ```ts
 // xxx.ets
@@ -423,7 +424,7 @@ function buildRating(config: RatingConfiguration) {
     Row() {
       Circle({ width: 25, height: 25 })
         .fill(config.rating >= 0.4 ? Color.Black : Color.Red)
-        // In non-indicator mode, trigger the corresponding rating change based on the step.
+        // In non-indicator mode, trigger the corresponding rating change based on the step size.
         .onClick((event: ClickEvent) => {
           if (!config.indicator) {
             if (config.stepSize === 0.5) {
@@ -529,7 +530,7 @@ function buildRating(config: RatingConfiguration) {
         }).visibility(config.stars >= 5 ? Visibility.Visible : Visibility.Hidden)
     }
 
-    Text("Rating: "+ config.rating)
+    Text("Rating: " + config.rating)
   }
 }
 

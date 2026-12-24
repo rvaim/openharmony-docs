@@ -143,7 +143,7 @@ import { distributedKVStore } from '@kit.ArkData';
 >
 > 在单设备使用场景下，KV数据库支持修改securityLevel参数进行安全等级升级。升级操作需要注意以下几点：
 > * 该操作不支持跨设备同步的数据库。不同安全等级的数据库之间不能进行数据同步。若需升级数据库的安全等级，建议重新创建更高安全等级的数据库。
-> * 关闭当前数据库后，修改securityLevel参数以重新设置数据库的安全等级，然后调用[getKVStore](#getkvstore)接口重新打开数据库。
+> * 关闭当前数据库后，修改securityLevel参数以重新设置数据库的安全等级，然后调用[getKVStore()](#getkvstore)接口重新打开数据库。
 > * 该操作仅支持升级，例如从S2到S3，不支持降级，例如从S3到S2。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
@@ -238,7 +238,7 @@ schema.skip = 0;
 | -------- | ------- | ---- | ---- |-------------------------------------------------------------------------------------------------------|
 | nullable | boolean | 否   | 否   | 表示数据库字段是否可以为空。true表示此节点数据可以为空，false表示此节点数据不能为空。                                                       |
 | default  | string  | 否   | 否   | 表示FieldNode的默认值。default需传入type对应类型可解析的字符串字面量，确保内容类型与type字段类型一致。                                       |
-| type     | number  | 否   | 否   | 表示指定节点对应的数据类型，取值为[ValueType](#valuetype)对应的枚举值。说明：暂不支持BYTE_ARRAY，使用此类型会导致[getKVStore](#getkvstore)失败。 |
+| type     | number  | 否   | 否   | 表示指定节点对应的数据类型，取值为[ValueType](#valuetype)对应的枚举值。说明：暂不支持BYTE_ARRAY，使用此类型会导致[getKVStore()](#getkvstore)失败。 |
 
 ### constructor
 
@@ -405,13 +405,13 @@ if (kvManager !== undefined) {
 
 ## KVManager
 
-分布式键值数据库管理实例，用于获取分布式键值数据库的相关信息。在调用KVManager的方法前，需要先通过[createKVManager](#distributedkvstorecreatekvmanager)构建一个KVManager实例。
+分布式键值数据库管理实例，用于获取分布式键值数据库的相关信息。在调用KVManager的方法前，需要先通过[createKVManager()](#distributedkvstorecreatekvmanager)构建一个KVManager实例。
 
 ### getKVStore
 
 getKVStore&lt;T&gt;(storeId: string, options: Options, callback: AsyncCallback&lt;T&gt;): void
 
-通过指定options和storeId，创建并获取分布式键值数据库，使用callback异步回调。获取数据库后，在使用完毕时需调用[closeKVStore](#closekvstore)关闭数据库释放资源。
+通过指定options和storeId，创建并获取分布式键值数据库，使用callback异步回调。获取数据库后，在使用完毕时需调用[closeKVStore()](#closekvstore)关闭数据库释放资源。
 
 > **注意：**
 >
@@ -474,7 +474,7 @@ try {
 
 getKVStore&lt;T&gt;(storeId: string, options: Options): Promise&lt;T&gt;
 
-指定options和storeId，创建并获取分布式键值数据库，使用Promise回调。获取数据库后，在使用完毕时需调用[closeKVStore](#closekvstore)关闭数据库释放资源。
+指定options和storeId，创建并获取分布式键值数据库，使用Promise回调。获取数据库后，在使用完毕时需调用[closeKVStore()](#closekvstore)关闭数据库释放资源。
 
 > **注意：**
 >
@@ -815,7 +815,7 @@ try {
 
 getAllKVStoreId(appId: string, callback: AsyncCallback&lt;string[]&gt;): void
 
-获取所有通过[getKVStore](#getkvstore)方法创建的且没有调用[deleteKVStore](#deletekvstore)方法删除的分布式键值数据库的storeId，使用callback异步回调。
+获取所有通过[getKVStore()](#getkvstore)方法创建的且没有调用[deleteKVStore()](#deletekvstore)方法删除的分布式键值数据库的storeId，使用callback异步回调。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -859,7 +859,7 @@ try {
 
 getAllKVStoreId(appId: string): Promise&lt;string[]&gt;
 
-获取所有通过[getKVStore](#getkvstore)方法创建的且没有调用[deleteKVStore](#deletekvstore)方法删除的分布式键值数据库的storeId，使用Promise异步回调。
+获取所有通过[getKVStore()](#getkvstore)方法创建的且没有调用[deleteKVStore()](#deletekvstore)方法删除的分布式键值数据库的storeId，使用Promise异步回调。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -989,7 +989,7 @@ try {
 
 KVStoreResultSet实例不会实时刷新。使用结果集后，如果数据库中的数据发生变化（如增删改操作），需要重新查询才能获取到最新的数据。
 
-在调用KVStoreResultSet的方法前，需要先通过[getKVStore](#getkvstore)构建一个SingleKVStore或者DeviceKVStore实例。
+在调用KVStoreResultSet的方法前，需要先通过[getKVStore()](#getkvstore)构建一个SingleKVStore或者DeviceKVStore实例。
 
 > **说明：**
 >
@@ -1035,7 +1035,7 @@ try {
 
 getPosition(): number
 
-获取结果集中当前的读取位置。读取位置会因[moveToFirst](#movetofirst)、[moveToLast](#movetolast)等操作而发生变化。
+获取结果集中当前的读取位置。读取位置会因[moveToFirst()](#movetofirst)、[moveToLast()](#movetolast)等操作而发生变化。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -1527,7 +1527,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
   let query: distributedKVStore.Query | null = new distributedKVStore.Query();
   if (query != null) {
-    query.equalTo('key', 'value');
+    query.equalTo('name', 'zhangsan');
     console.info('query is ' + query.getSqlLike());
     query.reset();
     console.info('query is ' + query.getSqlLike());
@@ -1582,7 +1582,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
   let query: distributedKVStore.Query | null = new distributedKVStore.Query();
   if (query != null) {
-    query.equalTo('field', 'value');
+    query.equalTo('name', 'zhangsan');
     console.info(`query is ${query.getSqlLike()}`);
   }
   query = null;
@@ -1635,7 +1635,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
   let query: distributedKVStore.Query | null = new distributedKVStore.Query();
   if (query != null) {
-    query.notEqualTo('field', 'value');
+    query.notEqualTo('name', 'zhangsan');
     console.info(`query is ${query.getSqlLike()}`);
   }
   query = null;
@@ -1687,7 +1687,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
-      query.greaterThan('field', 'value');
+      query.greaterThan('age', 18);
       console.info(`query is ${query.getSqlLike()}`);
     }
     query = null;
@@ -1741,7 +1741,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
-      query.lessThan('field', 'value');
+      query.lessThan('age', 18);
       console.info(`query is ${query.getSqlLike()}`);
     }
     query = null;
@@ -1795,7 +1795,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
-      query.greaterThanOrEqualTo('field', 'value');
+      query.greaterThanOrEqualTo('age', 18);
       console.info(`query is ${query.getSqlLike()}`);
     }
     query = null;
@@ -1849,7 +1849,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
-      query.lessThanOrEqualTo('field', 'value');
+      query.lessThanOrEqualTo('age', 18);
       console.info(`query is ${query.getSqlLike()}`);
     }
     query = null;
@@ -1901,7 +1901,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
-      query.isNull('field');
+      query.isNull('name');
       console.info(`query is ${query.getSqlLike()}`);
     }
     query = null;
@@ -1954,7 +1954,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
-      query.inNumber('field', [0, 1]);
+      query.inNumber('age', [18, 20]);
       console.info(`query is ${query.getSqlLike()}`);
     }
     query = null;
@@ -2007,7 +2007,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
-      query.inString('field', ['test1', 'test2']);
+      query.inString('name', ['zhangsan', 'lisi']);
       console.info(`query is ${query.getSqlLike()}`);
     }
     query = null;
@@ -2060,7 +2060,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
-      query.notInNumber('field', [0, 1]);
+      query.notInNumber('age', [18, 20]);
       console.info(`query is ${query.getSqlLike()}`);
     }
     query = null;
@@ -2113,7 +2113,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
-      query.notInString('field', ['test1', 'test2']);
+      query.notInString('name', ['zhangsan', 'lisi']);
       console.info(`query is ${query.getSqlLike()}`);
     }
     query = null;
@@ -2166,7 +2166,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
-      query.like('field', 'value');
+      query.like('name', 'zhangsan');
       console.info(`query is ${query.getSqlLike()}`);
     }
     query = null;
@@ -2219,7 +2219,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
-      query.unlike('field', 'value');
+      query.unlike('name', 'zhangsan');
       console.info(`query is ${query.getSqlLike()}`);
     }
     query = null;
@@ -2251,9 +2251,9 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
-      query.notEqualTo('field', 'value1');
+      query.greaterThan('age', 18);
       query.and();
-      query.notEqualTo('field', 'value2');
+      query.equalTo('name', 'zhangsan');
       console.info('query is ' + query.getSqlLike());
     }
     query = null;
@@ -2285,9 +2285,9 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
-      query.notEqualTo('field', 'value1');
+      query.equalTo('name', 'zhangsan');
       query.or();
-      query.notEqualTo('field', 'value2');
+      query.equalTo('name', 'lisi');
       console.info('query is ' + query.getSqlLike());
     }
     query = null;
@@ -2339,8 +2339,8 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
-      query.notEqualTo('field', 'value');
-      query.orderByAsc('field');
+      query.notEqualTo('name', 'zhangsan');
+      query.orderByAsc('age');
       console.info(`query is ${query.getSqlLike()}`);
     }
     query = null;
@@ -2392,8 +2392,8 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
-      query.notEqualTo('field', 'value');
-      query.orderByDesc('field');
+      query.notEqualTo('name', 'zhangsan');
+      query.orderByDesc('age');
       console.info(`query is ${query.getSqlLike()}`);
     }
     query = null;
@@ -2442,7 +2442,7 @@ let offset = 1;
 try {
   let query: distributedKVStore.Query | null = new distributedKVStore.Query();
   if (query != null) {
-    query.notEqualTo('field', 'value');
+    query.notEqualTo('name', 'zhangsan');
     query.limit(total, offset);
     console.info(`query is ${query.getSqlLike()}`);
   }
@@ -2495,7 +2495,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
   let query: distributedKVStore.Query | null = new distributedKVStore.Query();
   if (query != null) {
-    query.isNotNull('field');
+    query.isNotNull('name');
     console.info(`query is ${query.getSqlLike()}`);
   }
   query = null;
@@ -2528,7 +2528,7 @@ try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
       query.beginGroup();
-      query.isNotNull('field');
+      query.isNotNull('name');
       query.endGroup();
       console.info('query is ' + query.getSqlLike());
     }
@@ -2562,7 +2562,7 @@ try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
       query.beginGroup();
-      query.isNotNull('field');
+      query.isNotNull('name');
       query.endGroup();
       console.info('query is ' + query.getSqlLike());
     }
@@ -2674,7 +2674,7 @@ deviceId(deviceId:string):Query
 添加设备ID作为Key的前缀。
 > **说明：**
 >
-> 其中deviceId为[DeviceBasicInfo](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#devicebasicinfo)中的networkId，通过调用[deviceManager.getAvailableDeviceListSync](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
+> 其中deviceId为[DeviceBasicInfo](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#devicebasicinfo)中的networkId，通过调用[deviceManager.getAvailableDeviceListSync()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
 > deviceId具体获取方式请参考[sync接口示例](#sync)。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
@@ -2707,7 +2707,9 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
-      query.deviceId('deviceId');
+      // deviceId可从getAvailableDeviceListSync()返回的DeviceBasicInfo.networkId获取
+      const deviceId = 'A1B2C3D4E5F60718293A4B5C6D7E8F901A2B3C4D5E6F708192A3B4C5D6E78F90';
+      query.deviceId(deviceId);
       console.info(`query is ${query.getSqlLike()}`);
     }
 } catch (err) {
@@ -2728,7 +2730,7 @@ getSqlLike():string
 
 | 类型   | 说明                                 |
 | ------ | ------------------------------------ |
-| string | 返回Query对象构建的查询语句字符串，可用于查看和调试当前的查询条件。 |
+| string | 返回Query对象构建的查询语句字符串，可用于查看和调试当前的查询条件。如果查询语句长度超过5120字节（Byte），将返回空字符串。 |
 
 **示例：**
 
@@ -2751,7 +2753,7 @@ try {
 
 SingleKVStore数据库实例，提供增加数据、删除数据和订阅数据变更、订阅数据端端同步完成的方法。
 
-在调用SingleKVStore的方法前，需要先通过[getKVStore](#getkvstore)构建一个SingleKVStore实例。
+在调用SingleKVStore的方法前，需要先通过[getKVStore()](#getkvstore)构建一个SingleKVStore实例。
 
 ### put
 
@@ -3289,7 +3291,7 @@ removeDeviceData(deviceId: string, callback: AsyncCallback&lt;void&gt;): void
 删除指定设备的数据，使用callback异步回调。删除成功后，指定设备的所有数据将从本地数据库中永久移除，无法再通过get等方法查询该设备的数据。
 > **说明：**
 >
-> 其中deviceId为[DeviceBasicInfo](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#devicebasicinfo)中的networkId，通过调用[deviceManager.getAvailableDeviceListSync](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
+> 其中deviceId为[DeviceBasicInfo](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#devicebasicinfo)中的networkId，通过调用[deviceManager.getAvailableDeviceListSync()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
 > deviceId具体获取方式请参考[sync接口示例](#sync)。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.DistributedKVStore
@@ -3324,7 +3326,8 @@ try {
       return;
     }
     console.info('Succeeded in putting data');
-    const deviceId = 'no_exist_device_id';
+    // deviceId可从getAvailableDeviceListSync()返回的DeviceBasicInfo.networkId获取
+    const deviceId = 'A1B2C3D4E5F60718293A4B5C6D7E8F901A2B3C4D5E6F708192A3B4C5D6E78F90';
     if (kvStore) {
       kvStore.removeDeviceData(deviceId, async (err: BusinessError) => {
         if (err) {
@@ -3357,7 +3360,7 @@ removeDeviceData(deviceId: string): Promise&lt;void&gt;
 删除指定设备的数据，使用Promise异步回调。删除成功后，指定设备的所有数据将从本地数据库中永久移除，无法再通过get等方法查询该设备的数据。
 > **说明：**
 >
-> 其中deviceId为[DeviceBasicInfo](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#devicebasicinfo)中的networkId，通过调用[deviceManager.getAvailableDeviceListSync](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
+> 其中deviceId为[DeviceBasicInfo](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#devicebasicinfo)中的networkId，通过调用[deviceManager.getAvailableDeviceListSync()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
 > deviceId具体获取方式请参考[sync接口示例](#sync)。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.DistributedKVStore
@@ -3393,7 +3396,8 @@ const VALUE_TEST_STRING_ELEMENT = 'value-string-001';
 try {
   kvStore!.put(KEY_TEST_STRING_ELEMENT, VALUE_TEST_STRING_ELEMENT).then(() => {
     console.info('Succeeded in putting data');
-    const deviceId = 'no_exist_device_id';
+    // deviceId可从getAvailableDeviceListSync()返回的DeviceBasicInfo.networkId获取
+    const deviceId = 'A1B2C3D4E5F60718293A4B5C6D7E8F901A2B3C4D5E6F708192A3B4C5D6E78F90';
     kvStore!.removeDeviceData(deviceId).then(() => {
       console.info('succeeded in removing device data');
       kvStore!.get(KEY_TEST_STRING_ELEMENT).then((data: boolean | string | number | Uint8Array) => {
@@ -3811,7 +3815,7 @@ try {
 
 getResultSet(keyPrefix: string, callback: AsyncCallback&lt;KVStoreResultSet&gt;): void
 
-从SingleKVStore数据库中获取具有指定前缀的结果集，使用callback异步回调。获取结果集后，在使用完毕时需调用[closeResultSet](#closeresultset)关闭结果集释放资源。
+从SingleKVStore数据库中获取具有指定前缀的结果集，使用callback异步回调。获取结果集后，在使用完毕时需调用[closeResultSet()](#closeresultset)关闭结果集释放资源。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -3889,7 +3893,7 @@ try {
 
 getResultSet(keyPrefix: string): Promise&lt;KVStoreResultSet&gt;
 
-从SingleKVStore数据库中获取具有指定前缀的结果集，使用Promise异步回调。获取结果集后，在使用完毕时需调用[closeResultSet](#closeresultset)关闭结果集释放资源。
+从SingleKVStore数据库中获取具有指定前缀的结果集，使用Promise异步回调。获取结果集后，在使用完毕时需调用[closeResultSet()](#closeresultset)关闭结果集释放资源。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -3963,7 +3967,7 @@ try {
 
 getResultSet(query: Query, callback: AsyncCallback&lt;KVStoreResultSet&gt;): void
 
-获取与指定Query对象匹配的KVStoreResultSet对象，使用callback异步回调。获取结果集后，在使用完毕时需调用[closeResultSet](#closeresultset)关闭结果集释放资源。
+获取与指定Query对象匹配的KVStoreResultSet对象，使用callback异步回调。获取结果集后，在使用完毕时需调用[closeResultSet()](#closeresultset)关闭结果集释放资源。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -4032,7 +4036,7 @@ try {
 
 getResultSet(query: Query): Promise&lt;KVStoreResultSet&gt;
 
-获取与指定Query对象匹配的KVStoreResultSet对象，使用Promise异步回调。获取结果集后，在使用完毕时需调用[closeResultSet](#closeresultset)关闭结果集释放资源。
+获取与指定Query对象匹配的KVStoreResultSet对象，使用Promise异步回调。获取结果集后，在使用完毕时需调用[closeResultSet()](#closeresultset)关闭结果集释放资源。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -4099,7 +4103,7 @@ try {
 
 closeResultSet(resultSet: KVStoreResultSet, callback: AsyncCallback&lt;void&gt;): void
 
-关闭由[SingleKVStore.getResultSet](#getresultset-1)返回的KVStoreResultSet对象，使用callback异步回调。关闭结果集后，该结果集对象将不可再用，相关数据库资源被释放。
+关闭由[SingleKVStore.getResultSet()](#getresultset-1)返回的KVStoreResultSet对象，使用callback异步回调。关闭结果集后，该结果集对象将不可再用，相关数据库资源被释放。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -4153,7 +4157,7 @@ try {
 
 closeResultSet(resultSet: KVStoreResultSet): Promise&lt;void&gt;
 
-关闭由[SingleKVStore.getResultSet](#getresultset-1)返回的KVStoreResultSet对象，使用Promise异步回调。关闭结果集后，该结果集对象将不可再用，相关数据库资源被释放。
+关闭由[SingleKVStore.getResultSet()](#getresultset-1)返回的KVStoreResultSet对象，使用Promise异步回调。关闭结果集后，该结果集对象将不可再用，相关数据库资源被释放。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -4343,7 +4347,7 @@ try {
 
 backup(file:string, callback: AsyncCallback&lt;void&gt;):void
 
-以指定名称备份数据库到默认路径（context.databaseDir），使用callback异步回调。如需备份到自定义路径，请使用[backupEx](#backupex24)接口。
+以指定名称备份数据库到默认路径（context.databaseDir），使用callback异步回调。如需备份到自定义路径，请使用[backupEx()](#backupex24)接口。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -4387,7 +4391,7 @@ try {
 
 backup(file:string): Promise&lt;void&gt;
 
-以指定名称备份数据库到默认路径（context.databaseDir），使用Promise异步回调。如需备份到自定义路径，请使用[backupEx](#backupex24)接口。
+以指定名称备份数据库到默认路径（context.databaseDir），使用Promise异步回调。如需备份到自定义路径，请使用[backupEx()](#backupex24)接口。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -4483,7 +4487,7 @@ try {
 
 restore(file:string, callback: AsyncCallback&lt;void&gt;):void
 
-从数据库默认路径（context.databaseDir）下指定名称的备份文件恢复数据库，使用callback异步回调。恢复成功后，当前数据库中的数据将被替换为备份文件中的数据，原有的未备份数据将丢失。如需从自定义路径恢复，请使用[restoreEx](#restoreex24)接口。
+从数据库默认路径（context.databaseDir）下指定名称的备份文件恢复数据库，使用callback异步回调。恢复成功后，当前数据库中的数据将被替换为备份文件中的数据，原有的未备份数据将丢失。如需从自定义路径恢复，请使用[restoreEx()](#restoreex24)接口。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -4527,7 +4531,7 @@ try {
 
 restore(file:string): Promise&lt;void&gt;
 
-从数据库默认路径（context.databaseDir）下指定名称的备份文件恢复数据库，使用Promise异步回调。恢复成功后，当前数据库中的数据将被替换为备份文件中的数据，原有的未备份数据将丢失。如需从自定义路径恢复，请使用[restoreEx](#restoreex24)接口。
+从数据库默认路径（context.databaseDir）下指定名称的备份文件恢复数据库，使用Promise异步回调。恢复成功后，当前数据库中的数据将被替换为备份文件中的数据，原有的未备份数据将丢失。如需从自定义路径恢复，请使用[restoreEx()](#restoreex24)接口。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -4624,7 +4628,7 @@ try {
 
 deleteBackup(files:Array&lt;string&gt;, callback: AsyncCallback&lt;Array&lt;[string, number]&gt;&gt;):void
 
-根据指定名称从默认路径（context.databaseDir）删除备份文件，使用callback异步回调。删除备份文件后，将无法再通过[restore](#restore-1)接口恢复该备份文件中的数据。如需从自定义路径删除备份，请使用[deleteBackupEx](#deletebackupex24)接口。
+根据指定名称从默认路径（context.databaseDir）删除备份文件，使用callback异步回调。删除备份文件后，将无法再通过[restore()](#restore-1)接口恢复该备份文件中的数据。如需从自定义路径删除备份，请使用[deleteBackupEx()](#deletebackupex24)接口。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -4667,7 +4671,7 @@ try {
 
 deleteBackup(files:Array&lt;string&gt;): Promise&lt;Array&lt;[string, number]&gt;&gt;
 
-根据指定名称从默认路径（context.databaseDir）删除备份文件，使用Promise异步回调。删除备份文件后，将无法再通过[restore](#restore)接口恢复该备份文件中的数据。如需从自定义路径删除备份，请使用[deleteBackupEx](#deletebackupex24)接口。
+根据指定名称从默认路径（context.databaseDir）删除备份文件，使用Promise异步回调。删除备份文件后，将无法再通过[restore()](#restore)接口恢复该备份文件中的数据。如需从自定义路径删除备份，请使用[deleteBackupEx()](#deletebackupex24)接口。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -4762,7 +4766,7 @@ try {
 
 startTransaction(callback: AsyncCallback&lt;void&gt;): void
 
-启动SingleKVStore数据库中的事务，使用callback异步回调。启动事务后，后续的数据库操作将纳入此事务范围，直到调用[commit](#commit)提交或[rollback](#rollback)回滚才会结束事务。
+启动SingleKVStore数据库中的事务，使用callback异步回调。启动事务后，后续的数据库操作将纳入此事务范围，直到调用[commit()](#commit)提交或[rollback()](#rollback)回滚才会结束事务。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -4840,7 +4844,7 @@ try {
 
 startTransaction(): Promise&lt;void&gt;
 
-启动SingleKVStore数据库中的事务，使用Promise异步回调。启动事务后，后续的数据库操作将纳入此事务范围，直到调用[commit](#commit)提交或[rollback](#rollback)回滚才会结束事务。
+启动SingleKVStore数据库中的事务，使用Promise异步回调。启动事务后，后续的数据库操作将纳入此事务范围，直到调用[commit()](#commit)提交或[rollback()](#rollback)回滚才会结束事务。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -4888,7 +4892,7 @@ try {
 
 commit(callback: AsyncCallback&lt;void&gt;): void
 
-提交SingleKVStore数据库中的事务，使用callback异步回调。需先调用[startTransaction](#starttransaction)启动事务后再调用本接口提交事务。提交成功后，事务期间的所有数据变更将永久生效并写入数据库。
+提交SingleKVStore数据库中的事务，使用callback异步回调。需先调用[startTransaction()](#starttransaction)启动事务后再调用本接口提交事务。提交成功后，事务期间的所有数据变更将永久生效并写入数据库。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -4929,7 +4933,7 @@ try {
 
 commit(): Promise&lt;void&gt;
 
-提交SingleKVStore数据库中的事务，使用Promise异步回调。需先调用[startTransaction](#starttransaction)启动事务后再调用本接口提交事务。提交成功后，事务期间的所有数据变更将永久生效并写入数据库。
+提交SingleKVStore数据库中的事务，使用Promise异步回调。需先调用[startTransaction()](#starttransaction)启动事务后再调用本接口提交事务。提交成功后，事务期间的所有数据变更将永久生效并写入数据库。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -4968,7 +4972,7 @@ try {
 
 rollback(callback: AsyncCallback&lt;void&gt;): void
 
-在SingleKVStore数据库中回滚事务，使用callback异步回调。需先调用[startTransaction](#starttransaction)启动事务后再调用本接口回滚事务。回滚成功后，事务期间的所有数据变更将被丢弃，不会写入数据库。
+在SingleKVStore数据库中回滚事务，使用callback异步回调。需先调用[startTransaction()](#starttransaction)启动事务后再调用本接口回滚事务。回滚成功后，事务期间的所有数据变更将被丢弃，不会写入数据库。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -5009,7 +5013,7 @@ try {
 
 rollback(): Promise&lt;void&gt;
 
-在SingleKVStore数据库中回滚事务，使用Promise异步回调。需先调用[startTransaction](#starttransaction)启动事务后再调用本接口回滚事务。回滚成功后，事务期间的所有数据变更将被丢弃，不会写入数据库。
+在SingleKVStore数据库中回滚事务，使用Promise异步回调。需先调用[startTransaction()](#starttransaction)启动事务后再调用本接口回滚事务。回滚成功后，事务期间的所有数据变更将被丢弃，不会写入数据库。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -5048,7 +5052,7 @@ try {
 
 enableSync(enabled: boolean, callback: AsyncCallback&lt;void&gt;): void
 
-设定是否开启端端同步，使用callback异步回调。开启端端同步后，数据库中的数据可在多设备间自动同步；关闭后则不会自动同步，需要手动调用[sync](#sync)接口触发同步。
+设定是否开启端端同步，使用callback异步回调。开启端端同步后，数据库中的数据可在多设备间自动同步；关闭后则不会自动同步，需要手动调用[sync()](#sync)接口触发同步。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -5090,7 +5094,7 @@ try {
 
 enableSync(enabled: boolean): Promise&lt;void&gt;
 
-设定是否开启端端同步，使用Promise异步回调。开启端端同步后，数据库中的数据可在多设备间自动同步；关闭后则不会自动同步，需要手动调用[sync](#sync)接口触发同步。
+设定是否开启端端同步，使用Promise异步回调。开启端端同步后，数据库中的数据可在多设备间自动同步；关闭后则不会自动同步，需要手动调用[sync()](#sync)接口触发同步。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -5232,7 +5236,7 @@ setSyncParam(defaultAllowedDelayMs: number, callback: AsyncCallback&lt;void&gt;)
 
 > **说明：**
 >
-> 设置默认延时后，调用[sync](#sync)接口不会立即触发端端同步，而是等待指定的延时时间后再执行。
+> 设置默认延时后，调用[sync()](#sync)接口不会立即触发端端同步，而是等待指定的延时时间后再执行。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -5279,7 +5283,7 @@ setSyncParam(defaultAllowedDelayMs: number): Promise&lt;void&gt;
 
 > **说明：**
 >
-> 设置默认延时后，调用[sync](#sync)接口不会立即触发端端同步，而是等待指定的延时时间后再执行。
+> 设置默认延时后，调用[sync()](#sync)接口不会立即触发端端同步，而是等待指定的延时时间后再执行。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -5328,7 +5332,7 @@ sync(deviceIds: string[], mode: SyncMode, delayMs?: number): void
 在手动同步方式下，触发数据库端端同步。同步结果可通过订阅[on('syncComplete')](#onsynccomplete)事件获取。关于键值型数据库的端端同步方式说明，请见[键值型数据库跨设备数据同步](../../database/data-sync-of-kv-store.md)。
 > **说明：**
 >
-> 其中deviceIds为[DeviceBasicInfo](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#devicebasicinfo)中的networkId, 通过调用[deviceManager.getAvailableDeviceListSync](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
+> 其中deviceIds为[DeviceBasicInfo](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#devicebasicinfo)中的networkId, 通过调用[deviceManager.getAvailableDeviceListSync()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
 
 **需要权限**： ohos.permission.DISTRIBUTED_DATASYNC。
 
@@ -5340,7 +5344,7 @@ sync(deviceIds: string[], mode: SyncMode, delayMs?: number): void
 | --------- | --------------------- | ---- | ---------------------------------------------- |
 | deviceIds | string[]              | 是   | 同一组网环境下，需要同步的设备的networkId列表。 |
 | mode      | [SyncMode](#syncmode) | 是   | 同步模式。                                     |
-| delayMs   | number                | 否   | 可选参数，允许延时时间，单位：ms（毫秒），默认为0。设置delayMs后，调用sync接口时延时时间为delayMs。未设置时以[setSyncParam](#setsyncparam)设置的时长为准。|
+| delayMs   | number                | 否   | 可选参数，允许延时时间，单位：ms（毫秒），默认为0。设置delayMs后，调用sync接口时延时时间为delayMs。未设置时以[setSyncParam()](#setsyncparam)设置的时长为准。|
 
 **错误码：**
 
@@ -5414,7 +5418,7 @@ sync(deviceIds: string[], query: Query, mode: SyncMode, delayMs?: number): void
 在手动同步方式下，触发数据库端端同步，支持按查询条件过滤同步数据。同步结果可通过订阅[on('syncComplete')](#onsynccomplete)事件获取。关于键值型数据库的端端同步方式说明，请见[键值型数据库跨设备数据同步](../../database/data-sync-of-kv-store.md)。
 > **说明：**
 >
-> 其中deviceIds为[DeviceBasicInfo](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#devicebasicinfo)中的networkId, 通过调用[deviceManager.getAvailableDeviceListSync](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
+> 其中deviceIds为[DeviceBasicInfo](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#devicebasicinfo)中的networkId, 通过调用[deviceManager.getAvailableDeviceListSync()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
 
 **需要权限**： ohos.permission.DISTRIBUTED_DATASYNC。
 
@@ -5427,7 +5431,7 @@ sync(deviceIds: string[], query: Query, mode: SyncMode, delayMs?: number): void
 | deviceIds | string[]              | 是   | 同一组网环境下，需要同步的设备的networkId列表。 |
 | query     | [Query](#query)        | 是   | 表示数据库的查询谓词条件。                      |
 | mode      | [SyncMode](#syncmode) | 是   | 同步模式。                                     |
-| delayMs   | number                | 否   | 可选参数，允许延时时间，单位：ms（毫秒），默认为0。设置delayMs后，调用sync接口时延时时间为delayMs。未设置时以[setSyncParam](#setsyncparam)设置的时长为准。|
+| delayMs   | number                | 否   | 可选参数，允许延时时间，单位：ms（毫秒），默认为0。设置delayMs后，调用sync接口时延时时间为delayMs。未设置时以[setSyncParam()](#setsyncparam)设置的时长为准。|
 
 **错误码：**
 
@@ -5654,7 +5658,7 @@ off(event: 'syncComplete', syncCallback?: Callback&lt;Array&lt;[string, number]&
 | 参数名       | 类型                                      | 必填 | 说明                                                       |
 | ------------ | --------------------------------------------- | ---- | ---------------------------------------------------------- |
 | event        | string                                        | 是   | 取消订阅的事件名，固定为'syncComplete'，表示同步完成事件。 |
-| syncCallback | Callback&lt;Array&lt;[string, number]&gt;&gt; | 否   | 取消订阅的同步完成回调函数。如果该参数不填，则取消所有已订阅的同步完成回调函数。需要注意的是：如果同一个数据库存在多个ArkTS实例（通过[getKVStore](#getkvstore)接口获取），且这些实例分别注册了同步完成事件回调，那么当任意一个实例调用off('syncComplete')且不传入syncCallback参数（即取消该实例的所有回调）时，其他实例已订阅的同步完成回调函数也会被一并取消。  |
+| syncCallback | Callback&lt;Array&lt;[string, number]&gt;&gt; | 否   | 取消订阅的同步完成回调函数。如果该参数不填，则取消所有已订阅的同步完成回调函数。需要注意的是：如果同一个数据库存在多个ArkTS实例（通过[getKVStore()](#getkvstore)接口获取），且这些实例分别注册了同步完成事件回调，那么当任意一个实例调用off('syncComplete')且不传入syncCallback参数（即取消该实例的所有回调）时，其他实例已订阅的同步完成回调函数也会被一并取消。  |
 
 **错误码：**
 
@@ -5674,25 +5678,25 @@ class KvstoreModel {
     console.info(`syncComplete : ${data}`);
   }
 
-  subscribeDataChange() {
+  subscribeSyncComplete() {
     try {
       if (kvStore != null) {
         kvStore.on('syncComplete', this.call);
       }
     } catch (err) {
       let error = err as BusinessError;
-      console.error(`Failed to subscribeDataChange. Code: ${error.code}, message: ${error.message}`);
+      console.error(`Failed to subscribeSyncComplete. Code: ${error.code}, message: ${error.message}`);
     }
   }
 
-  unsubscribeDataChange() {
+  unsubscribeSyncComplete() {
     try {
       if (kvStore != null) {
         kvStore.off('syncComplete', this.call);
       }
     } catch (err) {
       let error = err as BusinessError;
-      console.error(`Failed to unsubscribeDataChange. Code: ${error.code}, message: ${error.message}`);
+      console.error(`Failed to unsubscribeSyncComplete. Code: ${error.code}, message: ${error.message}`);
     }
   } 
 }
@@ -5832,7 +5836,7 @@ try {
 
 比如，可以使用设备协同数据库实现设备间的图片分享，可以查看其他设备的图片，但无法修改和删除其他设备的图片。
 
-在调用DeviceKVStore的方法前，需要先通过[getKVStore](#getkvstore)构建一个DeviceKVStore实例。
+在调用DeviceKVStore的方法前，需要先通过[getKVStore()](#getkvstore)构建一个DeviceKVStore实例。
 
 ### get
 
@@ -5954,7 +5958,7 @@ get(deviceId: string, key: string, callback: AsyncCallback&lt;boolean | string |
 获取与指定设备ID和Key匹配的值，使用callback异步回调。
 > **说明：**
 >
-> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
+> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
 > deviceId具体获取方式请参考[sync接口示例](#sync)。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.DistributedKVStore
@@ -5993,7 +5997,9 @@ try {
     }
     console.info('Succeeded in putting');
     if (kvStore != null) {
-      kvStore.get('localDeviceId', KEY_TEST_STRING_ELEMENT, (err: BusinessError, data: boolean | string | number | Uint8Array) => {
+      // deviceId可从getAvailableDeviceListSync()返回的DeviceBasicInfo.networkId获取
+      const deviceId = 'A1B2C3D4E5F60718293A4B5C6D7E8F901A2B3C4D5E6F708192A3B4C5D6E78F90';
+      kvStore.get(deviceId, KEY_TEST_STRING_ELEMENT, (err: BusinessError, data: boolean | string | number | Uint8Array) => {
         if (err) {
           console.error(`Failed to get. Code: ${err.code}, message: ${err.message}`);
           return;
@@ -6015,7 +6021,7 @@ get(deviceId: string, key: string): Promise&lt;boolean | string | number | Uint8
 获取与指定设备ID和Key匹配的值，使用Promise异步回调。
 > **说明：**
 >
-> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
+> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
 > deviceId具体获取方式请参考[sync接口示例](#sync)。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.DistributedKVStore
@@ -6055,7 +6061,9 @@ try {
   kvStore.put(KEY_TEST_STRING_ELEMENT, VALUE_TEST_STRING_ELEMENT).then(async () => {
     console.info('Succeeded in putting');
     if (kvStore != null) {
-      kvStore.get('localDeviceId', KEY_TEST_STRING_ELEMENT).then((data: boolean | string | number | Uint8Array) => {
+      // deviceId可从getAvailableDeviceListSync()返回的DeviceBasicInfo.networkId获取
+      const deviceId = 'A1B2C3D4E5F60718293A4B5C6D7E8F901A2B3C4D5E6F708192A3B4C5D6E78F90';
+      kvStore.get(deviceId, KEY_TEST_STRING_ELEMENT).then((data: boolean | string | number | Uint8Array) => {
         console.info('Succeeded in getting');
       }).catch((err: BusinessError) => {
         console.error(`Failed to get. Code: ${err.code}, message: ${err.message}`);
@@ -6213,7 +6221,7 @@ getEntries(deviceId: string, keyPrefix: string, callback: AsyncCallback&lt;Entry
 获取与指定设备ID和Key前缀匹配的所有键值对，使用callback异步回调。
 > **说明：**
 >
-> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
+> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
 > deviceId具体获取方式请参考[sync接口示例](#sync)。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.DistributedKVStore
@@ -6262,7 +6270,9 @@ try {
     }
     console.info('Succeeded in putting batch');
     if (kvStore != null) {
-      kvStore.getEntries('localDeviceId', 'batch_test_string_key', (err: BusinessError, entries: distributedKVStore.Entry[]) => {
+      // deviceId可从getAvailableDeviceListSync()返回的DeviceBasicInfo.networkId获取
+      const deviceId = 'A1B2C3D4E5F60718293A4B5C6D7E8F901A2B3C4D5E6F708192A3B4C5D6E78F90';
+      kvStore.getEntries(deviceId, 'batch_test_string_key', (err: BusinessError, entries: distributedKVStore.Entry[]) => {
         if (err) {
           console.error(`Failed to get entries. Code: ${err.code}, message: ${err.message}`);
           return;
@@ -6286,7 +6296,7 @@ getEntries(deviceId: string, keyPrefix: string): Promise&lt;Entry[]&gt;
 获取与指定设备ID和Key前缀匹配的所有键值对，使用Promise异步回调。
 > **说明：**
 >
-> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
+> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
 > deviceId具体获取方式请参考[sync接口示例](#sync)。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.DistributedKVStore
@@ -6337,7 +6347,9 @@ try {
   kvStore.putBatch(entries).then(async () => {
     console.info('Succeeded in putting batch');
     if (kvStore != null) {
-      kvStore.getEntries('localDeviceId', 'batch_test_string_key').then((entries: distributedKVStore.Entry[]) => {
+      // deviceId可从getAvailableDeviceListSync()返回的DeviceBasicInfo.networkId获取
+      const deviceId = 'A1B2C3D4E5F60718293A4B5C6D7E8F901A2B3C4D5E6F708192A3B4C5D6E78F90';
+      kvStore.getEntries(deviceId, 'batch_test_string_key').then((entries: distributedKVStore.Entry[]) => {
         console.info('Succeeded in getting entries');
         console.info(`entries.length: ${entries.length}`);
         console.info(`entries[0]: ${entries[0]}`);
@@ -6505,7 +6517,7 @@ getEntries(deviceId: string, query: Query, callback: AsyncCallback&lt;Entry[]&gt
 获取与指定设备ID和Query对象匹配的键值对列表，使用callback异步回调。
 > **说明：**
 >
-> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
+> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
 > deviceId具体获取方式请参考[sync接口示例](#sync)。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.DistributedKVStore
@@ -6555,10 +6567,12 @@ try {
     }
     console.info('Succeeded in putting batch');
     let query = new distributedKVStore.Query();
-    query.deviceId('localDeviceId');
+    // deviceId可从getAvailableDeviceListSync()返回的DeviceBasicInfo.networkId获取
+    const deviceId = 'A1B2C3D4E5F60718293A4B5C6D7E8F901A2B3C4D5E6F708192A3B4C5D6E78F90';
+    query.deviceId(deviceId);
     query.prefixKey('batch_test');
     if (kvStore != null) {
-      kvStore.getEntries('localDeviceId', query, (err: BusinessError, entries: distributedKVStore.Entry[]) => {
+      kvStore.getEntries(deviceId, query, (err: BusinessError, entries: distributedKVStore.Entry[]) => {
         if (err) {
           console.error(`Failed to get entries. Code: ${err.code}, message: ${err.message}`);
           return;
@@ -6583,7 +6597,7 @@ getEntries(deviceId: string, query: Query): Promise&lt;Entry[]&gt;
 获取与指定设备ID和Query对象匹配的键值对列表，使用Promise异步回调。
 > **说明：**
 >
-> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
+> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
 > deviceId具体获取方式请参考[sync接口示例](#sync)。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.DistributedKVStore
@@ -6635,10 +6649,12 @@ try {
   kvStore.putBatch(entries).then(async () => {
     console.info('Succeeded in putting batch');
     let query = new distributedKVStore.Query();
-    query.deviceId('localDeviceId');
+    // deviceId可从getAvailableDeviceListSync()返回的DeviceBasicInfo.networkId获取
+    const deviceId = 'A1B2C3D4E5F60718293A4B5C6D7E8F901A2B3C4D5E6F708192A3B4C5D6E78F90';
+    query.deviceId(deviceId);
     query.prefixKey('batch_test');
     if (kvStore != null) {
-      kvStore.getEntries('localDeviceId', query).then((entries: distributedKVStore.Entry[]) => {
+      kvStore.getEntries(deviceId, query).then((entries: distributedKVStore.Entry[]) => {
         console.info('Succeeded in getting entries');
       }).catch((err: BusinessError) => {
         console.error(`Failed to get entries. Code: ${err.code}, message: ${err.message}`);
@@ -6658,7 +6674,7 @@ try {
 
 getResultSet(keyPrefix: string, callback: AsyncCallback&lt;KVStoreResultSet&gt;): void
 
-从DeviceKVStore数据库中获取本设备具有指定前缀的结果集，使用callback异步回调。获取结果集后，在使用完毕时需调用[closeResultSet](#closeresultset)关闭结果集释放资源。
+从DeviceKVStore数据库中获取本设备具有指定前缀的结果集，使用callback异步回调。获取结果集后，在使用完毕时需调用[closeResultSet()](#closeresultset)关闭结果集释放资源。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -6735,7 +6751,7 @@ try {
 
 getResultSet(keyPrefix: string): Promise&lt;KVStoreResultSet&gt;
 
-从DeviceKVStore数据库中获取本设备具有指定前缀的结果集，使用Promise异步回调。获取结果集后，在使用完毕时需调用[closeResultSet](#closeresultset)关闭结果集释放资源。
+从DeviceKVStore数据库中获取本设备具有指定前缀的结果集，使用Promise异步回调。获取结果集后，在使用完毕时需调用[closeResultSet()](#closeresultset)关闭结果集释放资源。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -6812,7 +6828,7 @@ getResultSet(deviceId: string, keyPrefix: string, callback: AsyncCallback&lt;KVS
 获取与指定设备ID和Key前缀匹配的KVStoreResultSet对象，使用callback异步回调。
 > **说明：**
 >
-> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
+> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
 > deviceId具体获取方式请参考[sync接口示例](#sync)。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.DistributedKVStore
@@ -6843,7 +6859,9 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
   let resultSet: distributedKVStore.KVStoreResultSet;
-  kvStore.getResultSet('localDeviceId', 'batch_test_string_key', async (err: BusinessError, result: distributedKVStore.KVStoreResultSet) => {
+  // deviceId可从getAvailableDeviceListSync()返回的DeviceBasicInfo.networkId获取
+  const deviceId = 'A1B2C3D4E5F60718293A4B5C6D7E8F901A2B3C4D5E6F708192A3B4C5D6E78F90';
+  kvStore.getResultSet(deviceId, 'batch_test_string_key', async (err: BusinessError, result: distributedKVStore.KVStoreResultSet) => {
     if (err) {
       console.error(`Failed to get resultSet. Code: ${err.code}, message: ${err.message}`);
       return;
@@ -6873,7 +6891,7 @@ getResultSet(deviceId: string, keyPrefix: string): Promise&lt;KVStoreResultSet&g
 获取与指定设备ID和Key前缀匹配的KVStoreResultSet对象，使用Promise异步回调。
 > **说明：**
 >
-> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
+> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
 > deviceId具体获取方式请参考[sync接口示例](#sync)。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.DistributedKVStore
@@ -6910,7 +6928,9 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
   let resultSet: distributedKVStore.KVStoreResultSet;
-  kvStore.getResultSet('localDeviceId', 'batch_test_string_key').then((result: distributedKVStore.KVStoreResultSet) => {
+  // deviceId可从getAvailableDeviceListSync()返回的DeviceBasicInfo.networkId获取
+  const deviceId = 'A1B2C3D4E5F60718293A4B5C6D7E8F901A2B3C4D5E6F708192A3B4C5D6E78F90';
+  kvStore.getResultSet(deviceId, 'batch_test_string_key').then((result: distributedKVStore.KVStoreResultSet) => {
     console.info('Succeeded in getting resultSet');
     resultSet = result;
     if (kvStore != null) {
@@ -6933,10 +6953,10 @@ try {
 
 getResultSet(deviceId: string, query: Query, callback: AsyncCallback&lt;KVStoreResultSet&gt;): void
 
-获取与指定设备ID和Query对象匹配的KVStoreResultSet对象，使用callback异步回调。获取结果集后，在使用完毕时需调用[closeResultSet](#closeresultset)关闭结果集释放资源。
+获取与指定设备ID和Query对象匹配的KVStoreResultSet对象，使用callback异步回调。获取结果集后，在使用完毕时需调用[closeResultSet()](#closeresultset)关闭结果集释放资源。
 > **说明：**
 >
-> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
+> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
 > deviceId具体获取方式请参考[sync接口示例](#sync)。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.DistributedKVStore
@@ -6988,7 +7008,9 @@ try {
     const query = new distributedKVStore.Query();
     query.prefixKey('batch_test');
     if (kvStore != null) {
-      kvStore.getResultSet('localDeviceId', query, async (err: BusinessError, result: distributedKVStore.KVStoreResultSet) => {
+      // deviceId可从getAvailableDeviceListSync()返回的DeviceBasicInfo.networkId获取
+      const deviceId = 'A1B2C3D4E5F60718293A4B5C6D7E8F901A2B3C4D5E6F708192A3B4C5D6E78F90';
+      kvStore.getResultSet(deviceId, query, async (err: BusinessError, result: distributedKVStore.KVStoreResultSet) => {
         if (err) {
           console.error(`Failed to get resultSet. Code: ${err.code}, message: ${err.message}`);
           return;
@@ -7017,10 +7039,10 @@ try {
 
 getResultSet(deviceId: string, query: Query): Promise&lt;KVStoreResultSet&gt;
 
-获取与指定设备ID和Query对象匹配的KVStoreResultSet对象，使用Promise异步回调。获取结果集后，在使用完毕时需调用[closeResultSet](#closeresultset)关闭结果集释放资源。
+获取与指定设备ID和Query对象匹配的KVStoreResultSet对象，使用Promise异步回调。获取结果集后，在使用完毕时需调用[closeResultSet()](#closeresultset)关闭结果集释放资源。
 > **说明：**
 >
-> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
+> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
 > deviceId具体获取方式请参考[sync接口示例](#sync)。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.DistributedKVStore
@@ -7077,7 +7099,9 @@ try {
   const query = new distributedKVStore.Query();
   query.prefixKey('batch_test');
   if (kvStore != null) {
-    kvStore.getResultSet('localDeviceId', query).then((result: distributedKVStore.KVStoreResultSet) => {
+    // deviceId可从getAvailableDeviceListSync()返回的DeviceBasicInfo.networkId获取
+    const deviceId = 'A1B2C3D4E5F60718293A4B5C6D7E8F901A2B3C4D5E6F708192A3B4C5D6E78F90';
+    kvStore.getResultSet(deviceId, query).then((result: distributedKVStore.KVStoreResultSet) => {
       console.info('Succeeded in getting resultSet');
       resultSet = result;
       if (kvStore != null) {
@@ -7091,8 +7115,6 @@ try {
       console.error(`Failed to get resultSet. Code: ${err.code}, message: ${err.message}`);
     });
   }
-  query.deviceId('localDeviceId');
-  console.info('GetResultSet ' + query.getSqlLike());
 
 } catch (err) {
   let error = err as BusinessError;
@@ -7391,7 +7413,7 @@ getResultSize(deviceId: string, query: Query, callback: AsyncCallback&lt;number&
 获取与指定设备ID和Query对象匹配的结果数，使用callback异步回调。
 > **说明：**
 >
-> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
+> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
 > deviceId具体获取方式请参考[sync接口示例](#sync)。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.DistributedKVStore
@@ -7442,7 +7464,9 @@ try {
     const query = new distributedKVStore.Query();
     query.prefixKey('batch_test');
     if (kvStore != null) {
-      kvStore.getResultSize('localDeviceId', query, (err: BusinessError, resultSize: number) => {
+      // deviceId可从getAvailableDeviceListSync()返回的DeviceBasicInfo.networkId获取
+      const deviceId = 'A1B2C3D4E5F60718293A4B5C6D7E8F901A2B3C4D5E6F708192A3B4C5D6E78F90';
+      kvStore.getResultSize(deviceId, query, (err: BusinessError, resultSize: number) => {
         if (err) {
           console.error(`Failed to get resultSize. Code: ${err.code}, message: ${err.message}`);
           return;
@@ -7464,7 +7488,7 @@ getResultSize(deviceId: string, query: Query): Promise&lt;number&gt;
 获取与指定设备ID和Query对象匹配的结果数，使用Promise异步回调。
 > **说明：**
 >
-> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
+> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
 > deviceId具体获取方式请参考[sync接口示例](#sync)。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.DistributedKVStore
@@ -7518,7 +7542,9 @@ try {
   });
   let query = new distributedKVStore.Query();
   query.prefixKey('batch_test');
-  kvStore.getResultSize('localDeviceId', query).then((resultSize: number) => {
+  // deviceId可从getAvailableDeviceListSync()返回的DeviceBasicInfo.networkId获取
+  const deviceId = 'A1B2C3D4E5F60718293A4B5C6D7E8F901A2B3C4D5E6F708192A3B4C5D6E78F90';
+  kvStore.getResultSize(deviceId, query).then((resultSize: number) => {
     console.info('Succeeded in getting resultSize');
   }).catch((err: BusinessError) => {
     console.error(`Failed to get resultSize. Code: ${err.code}, message: ${err.message}`);

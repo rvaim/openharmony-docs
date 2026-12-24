@@ -5,7 +5,7 @@
 <!--Designer: @wnazgul-->
 <!--Tester: @jiang_99-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=d64a99aa024a5197674f515de678fd82affa00d4 translatedAt=2026-11-03T03:47:53.970Z pushedAt=2026-11-03T08:48:44.735Z nl=1 -->
+<!-- md-trans-meta sourceCommit=2dc99795300edc66c9172b63ca00a518fe3c8dc1 translatedAt=2026-12-15T01:37:37.538Z pushedAt=2026-12-18T01:39:30.831Z nl=1 -->
 
 The **call** module provides call management functions, including making calls, redirecting to the dial screen, obtaining the call status, and formatting phone numbers.
 
@@ -391,7 +391,7 @@ call.makeCallWithToken("138xxxxxxxx", makeOptions).then(() => {
 
 makeDirectCall\(phoneNumber: string\): Promise\<void\>
 
-Allows an app to make a one-tap call. Only supported in [UIAbility](../apis-ability-kit/js-apis-app-ability-uiAbility.md#uiability). This API uses an asynchronous callback in Promise form.
+Allows an app to make a one-tap call (supported only on some commercial devices in 26.0.1). This API can only be called in [UIAbility](../apis-ability-kit/js-apis-app-ability-uiAbility.md#uiability). This API uses a promise to return the result.
 
 **Since:** 26.0.1
 
@@ -1297,7 +1297,7 @@ Enumerates call transfer types.
 | --------------------------- | ---- | ------------ |
 | TRANSFER_TYPE_UNCONDITIONAL | 0    | Call forwarding unconditional.  |
 | TRANSFER_TYPE_BUSY          | 1    | Call forwarding busy.    |
-| TRANSFER_TYPE_NO_REPLY      | 2    | Call forwarding on no reply.  |
+| TRANSFER_TYPE_NO_REPLY      | 2    | Call forwarding no reply.  |
 | TRANSFER_TYPE_NOT_REACHABLE | 3    | Call forwarding on no user not reachable.|
 
 ## CallTransferResult

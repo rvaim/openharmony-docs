@@ -453,7 +453,7 @@ getLuminanceSampler(target: TargetInfo): LuminanceSampler | undefined
 
 | 类型                                              | 说明                                                         |
 | ------------------------------------------------- | ------------------------------------------------------------ |
-| [LuminanceSampler](arkts-apis-uicontext-luminancesampler-sys.md) | 返回背景亮度取色器。 |
+| [LuminanceSampler](arkts-apis-uicontext-luminancesampler-sys.md) \| undefined | 返回背景亮度取色器；无法获取时返回undefined。 |
 
 **示例：**
 
@@ -577,7 +577,7 @@ struct ModalUIExtensionExample {
                 console.info('UIExtension onReceive');
               },
               onError: (error) => {
-                console.info('UIExtension onReceive');
+                console.error('UIExtension onError. Code: ${error.code}');
               },
               onTerminated: (info) => {
                 console.info('UIExtension onTerminated');
@@ -656,7 +656,7 @@ struct ModalUIExtensionExample {
                 console.info('UIExtension onReceive');
               },
               onError: (error) => {
-                console.info('UIExtension onReceive');
+                console.error('UIExtension onError. Code: ${error.code}');
               },
               onTerminated: (info) => {
                 console.info('UIExtension onTerminated');
@@ -710,7 +710,7 @@ struct ModalUIExtensionExample {
 | onRemoteReady | [Callback](../apis-basic-services-kit/js-apis-base.md#callback)&lt;[UIExtensionProxy](arkui-ts/ts-container-ui-extension-component-sys.md#uiextensionproxy)&gt; | 否 | 是 | UIExtensionAbility连接完成时的回调。回调参数为[UIExtensionProxy](arkui-ts/ts-container-ui-extension-component-sys.md#uiextensionproxy)实例，可通过该实例向被拉起的Ability发送数据。 |
 | onReceive     | [ReceiveCallback](arkui-ts/ts-container-ui-extension-component-sys.md#receivecallback18) | 否   | 是   | 收到被拉起的Ability发送的数据时触发的回调。                  |
 | onError       | [ErrorCallback](../apis-basic-services-kit/js-apis-base.md#errorcallback) | 否   | 是   | 被拉起的Ability扩展在运行过程中发生异常时触发的回调。可通过回调参数中的code、name和message获取错误信息，业务错误码详细介绍请参见[UIExtension错误码](errorcode-uiextension.md)。 |
-| onTerminated  | [Callback](../apis-basic-services-kit/js-apis-base.md#callback)&lt;[TerminationInfo](arkui-ts/ts-container-ui-extension-component-sys.md#terminationinfo12)&gt; | 否 | 是 | 被拉起的UIExtensionAbility通过调用[terminateSelfWithResult](../apis-ability-kit/js-apis-app-ability-uiExtensionContentSession.md#terminateselfwithresult)或者[terminateSelf](../apis-ability-kit/js-apis-app-ability-uiExtensionContentSession.md#terminateself)正常退出时触发的回调。 |
+| onTerminated  | [Callback](../apis-basic-services-kit/js-apis-base.md#callback)&lt;[TerminationInfo](arkui-ts/ts-container-ui-extension-component-sys.md#terminationinfo12)&gt; | 否 | 是 | 被拉起的UIExtensionAbility通过调用[terminateSelfWithResult()](../apis-ability-kit/js-apis-app-ability-uiExtensionContentSession.md#terminateselfwithresult)或者[terminateSelf()](../apis-ability-kit/js-apis-app-ability-uiExtensionContentSession.md#terminateself)正常退出时触发的回调。 |
 | onDrawReady   | [Callback](../apis-basic-services-kit/js-apis-base.md#callback)&lt;void&gt; | 否   | 是   | 被拉起的UIExtensionAbility绘制第一帧时触发的回调。           |
 
 ## ComponentSnapshot<sup>12+</sup>

@@ -39,7 +39,7 @@ import { contextConstant } from '@kit.AbilityKit';
 
 UIAbility启动后的进程模式，用于指定UIAbility在新进程中启动并绑定到指定对象（如父进程或状态栏图标）。
 
-ProcessMode作为[StartOptions](js-apis-app-ability-startOptions.md)的一个属性，仅在[UIAbilityContext.startAbility](js-apis-inner-application-uiAbilityContext.md#startability-1)中生效，用来指定目标UIAbility的进程模式。
+ProcessMode作为[StartOptions](js-apis-app-ability-startOptions.md)的一个属性，仅在[UIAbilityContext.startAbility()](js-apis-inner-application-uiAbilityContext.md#startability-1)中生效，用来指定目标UIAbility的进程模式。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
@@ -96,9 +96,9 @@ ProcessMode作为[StartOptions](js-apis-app-ability-startOptions.md)的一个属
 
 UIAbility启动后是否可见。
 
-当用户设置目标UIAbility为不可见时，目标UIAbility的窗口不会显示在前台，dock栏也不会有图标，同时目标UIAbility的onForeground生命周期不会被调用。
+当用户设置目标UIAbility为不可见时，目标UIAbility的窗口不会显示在前台，dock栏也不会有图标，同时目标UIAbility的onForeground()生命周期不会被调用。
 
-StartupVisibility作为[StartOptions](js-apis-app-ability-startOptions.md)的一个属性，仅在[UIAbilityContext.startAbility](js-apis-inner-application-uiAbilityContext.md#startability-1)中生效，用来指定目标UIAbility启动后的可见性。
+StartupVisibility作为[StartOptions](js-apis-app-ability-startOptions.md)的一个属性，仅在[UIAbilityContext.startAbility()](js-apis-inner-application-uiAbilityContext.md#startability-1)中生效，用来指定目标UIAbility启动后的可见性。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
@@ -106,7 +106,7 @@ StartupVisibility作为[StartOptions](js-apis-app-ability-startOptions.md)的一
 
 | 名称  | 值 | 说明                                                                                                                   |
 |-----| -------- |----------------------------------------------------------------------------------------------------------------------|
-| STARTUP_HIDE | 0 | 目标UIAbility启动后，进入隐藏状态。不会调用UIAbility的onForeground生命周期。        |
+| STARTUP_HIDE | 0 | 目标UIAbility启动后，进入隐藏状态。不会调用UIAbility的onForeground()生命周期。        |
 | STARTUP_SHOW | 1 | 目标UIAbility启动后，正常显示。     |
 
 **示例：**
@@ -115,7 +115,7 @@ StartupVisibility作为[StartOptions](js-apis-app-ability-startOptions.md)的一
 
 ## Scenarios<sup>20+</sup>
 
-表示不触发[onNewWant](./js-apis-app-ability-uiAbility.md#onnewwant)生命周期回调场景的枚举，用于[setOnNewWantSkipScenarios](./js-apis-inner-application-uiAbilityContext.md#setonnewwantskipscenarios20)接口。
+表示不触发[onNewWant()](./js-apis-app-ability-uiAbility.md#onnewwant)生命周期回调场景的枚举，用于[setOnNewWantSkipScenarios()](./js-apis-inner-application-uiAbilityContext.md#setonnewwantskipscenarios20)接口。
 
 **原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。
 
@@ -123,9 +123,9 @@ StartupVisibility作为[StartOptions](js-apis-app-ability-startOptions.md)的一
 
 | 名称  | 值 | 说明                                                                                                                   |
 |-----| -------- |----------------------------------------------------------------------------------------------------------------------|
-| SCENARIO_MOVE_MISSION_TO_FRONT | 0x00000001 | <!--RP1-->系统接口[missionManager.moveMissionToFront](./js-apis-app-ability-missionManager-sys.md#missionmanagermovemissiontofront-2)接口触发的UIAbility到前台场景。<!--RP1End-->        |
-| SCENARIO_SHOW_ABILITY | 0x00000002 | [showAbility](./js-apis-inner-application-uiAbilityContext.md#showability12)接口触发的UIAbility到前台场景。     |
-| SCENARIO_BACK_TO_CALLER_ABILITY_WITH_RESULT | 0x00000004 | [backToCallerAbilityWithResult](./js-apis-inner-application-uiAbilityContext.md#backtocallerabilitywithresultdeprecated)接口触发的UIAbility到前台场景。     |
+| SCENARIO_MOVE_MISSION_TO_FRONT | 0x00000001 | <!--RP1-->系统接口[missionManager.moveMissionToFront()](./js-apis-app-ability-missionManager-sys.md#missionmanagermovemissiontofront-2)接口触发的UIAbility到前台场景。<!--RP1End-->        |
+| SCENARIO_SHOW_ABILITY | 0x00000002 | [showAbility()](./js-apis-inner-application-uiAbilityContext.md#showability12)接口触发的UIAbility到前台场景。     |
+| SCENARIO_BACK_TO_CALLER_ABILITY_WITH_RESULT | 0x00000004 | [backToCallerAbilityWithResult()](./js-apis-inner-application-uiAbilityContext.md#backtocallerabilitywithresultdeprecated)接口触发的UIAbility到前台场景。     |
 
 **示例：**
 
@@ -161,7 +161,7 @@ export default class EntryAbility extends UIAbility {
 
 ## ContextType
 
-表示常见Context类型的枚举，用于[isContextOf](./js-apis-inner-application-context.md#iscontextof)接口。
+表示常见Context类型的枚举，用于[isContextOf()](./js-apis-inner-application-context.md#iscontextof)接口。
 
 **起始版本**：26.0.0
 

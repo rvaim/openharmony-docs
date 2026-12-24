@@ -5,7 +5,7 @@
 <!--Designer: @htt1997-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=7ef9b5061ca4cac695cf7b193861ba482e2c784a translatedAt=2026-09-04T02:36:58.976Z pushedAt=2026-09-09T09:11:03.627Z -->
+<!-- md-trans-meta sourceCommit=ea590b2d734f84621d635111d1c5712fe2ec4092 translatedAt=2026-12-15T12:22:21.404Z pushedAt=2026-12-16T07:52:36.417Z nl=1 -->
 
 > **NOTE**
 > 
@@ -345,6 +345,8 @@ Enumerates the device-cloud sync state codes. Use the enum name rather than the 
 | NO_SPACE_FOR_ASSET    | 6    | The remaining cloud space is less than the size of the data to be synced.                                         |
 | BLOCKED_BY_NETWORK_STRATEGY<sup>12+</sup>    | 7    | The device-cloud sync is blocked due to the network strategy.                                               |
 | STOP_CLOUD_SYNC    | 8    | The device-cloud sync is stopped.<br>**Since:** 26.0.0<br>**Model restriction:** This API can be used only in the stage model.                                                   |
+| NO_LOCAL_SPACE_FOR_ASSET    | 9    | The local storage space is insufficient to complete the requested asset operation.<br>This error code is returned when attempting to download or write an asset and the available local storage space is insufficient. Check the local storage space, clean it up, and try again.<br/>**Since:** 26.1.0<br/>**Model restriction:** This API can only be used under the Stage model.                                                    |
+| DEVICE_TEMPERATURE_TOO_HIGH    | 10    | The device temperature exceeds the security threshold for asset operations.<br>This error code is returned when an asset operation is attempted while the device is in a high-temperature state that may compromise data integrity or device security. Retry after the device temperature returns to the normal range.<br/>**Since:** 26.1.0<br/>**Model restriction:** This API can only be used under the Stage model.                                                    |
 
 ## TransactionType<sup>14+</sup>
 
@@ -391,7 +393,7 @@ Enumerates the distributed table types. Use the enum name rather than the enum v
 
 ## SyncResultCode
 
-Enumerates the device syn result codes. Use the enum name rather than the enum value.
+Enumerates the device sync result codes. Use the enum name rather than the enum value.
 
 **Since:** 26.0.0
 

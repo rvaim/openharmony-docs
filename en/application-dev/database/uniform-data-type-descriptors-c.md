@@ -6,7 +6,7 @@
 <!--Designer: @xuexuexuehc-->
 <!--Tester: @lj_liujing; @yippo; @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=4b27ee99b60018ae756ae4a85f575ae90a5dbf4a translatedAt=2026-11-30T09:20:08.209Z nl=2 -->
+<!-- md-trans-meta sourceCommit=dd3f167eec7c563861afade54fae1c71d2aebc3b translatedAt=2026-12-11T06:24:03.526Z nl=2 -->
 
 ## When to Use
 
@@ -45,13 +45,9 @@ libudmf.so, libhilog_ndk.z.so
 <!-- @[import_module](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/Udmf/UniformDataTypeDescriptors_C/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
-#include <cstdio>
-#include <cstring>
 #include <database/udmf/utd.h>
 #include <database/udmf/uds.h>
 #include <database/udmf/udmf.h>
-#include <database/udmf/udmf_meta.h>
-#include <database/udmf/udmf_err_code.h>
 #include <hilog/log.h>
 
 #undef LOG_TAG

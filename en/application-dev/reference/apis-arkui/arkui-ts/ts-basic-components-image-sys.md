@@ -5,6 +5,7 @@
 <!--Designer: @weixin_52725220-->
 <!--Tester: @xiong0104-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=ed3de2783dde8cb54884637ad7b2e432d32c7a1d translatedAt=2026-12-07T11:50:42.410Z pushedAt=2026-12-08T03:28:18.899Z nl=1 -->
 
 The **Image** component is usually used to display images in applications.
 
@@ -28,7 +29,7 @@ Sets the AI image analysis types, including subject recognition and character re
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                         | Mandatory| Description        |
 | ------ | --------------------------------------------- | ---- | ------------ |
@@ -48,7 +49,7 @@ This attribute can be used to optimize jagged edges in SVG images on devices wit
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description                               |
 | ------ | ------ | ---- | ----------------------------------- |
@@ -66,7 +67,7 @@ Sets a point light style to add 3D lighting and high gloss effects to an image. 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description        |
 | ------ | ------------------------------------------------------------ | ---- | ------------ |
@@ -91,6 +92,30 @@ This attribute does not support non-decoded image types such as SVG, [PixelMap](
 | Name| Type                                   | Mandatory| Description                            |
 | ------ | --------------------------------------- | ---- | -------------------------------- |
 | imageQuality | [ResolutionQuality](#resolutionquality12) | Yes  | Image resolution used for decoding.<br>Default value: **ResolutionQuality.Low**. That is, low-resolution decoding is used by default to reduce memory usage and improve decoding performance.|
+
+### vibrancyMode
+
+vibrancyMode(mode: VibrancyMode)
+
+Sets the brighten/darken mode of the image. After this API is called, the image display becomes brighter or darker accordingly to improve readability against a semi-transparent material background. This API takes effect only on high- and mid-computing devices. The computing power level of a device can be obtained through [uiMaterial.getGlobalMaterialLevel](../arkts-apis-uimaterial.md#uimaterialgetglobalmateriallevel). If this API is not called, the default value is **VibrancyMode.DISABLED**.
+
+> **NOTE**
+>
+> This API conflicts with [advancedBlendMode](ts-universal-attributes-image-effect-sys.md#advancedblendmode13) and [blendMode](ts-universal-attributes-image-effect.md#blendmode11).
+
+**Since:** 26.1.0
+
+**System API**: This is a system API.
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Parameters**
+
+| Name | Type                                   | Mandatory | Description                            |
+| ------ | --------------------------------------- | ---- | -------------------------------- |
+| mode  | [VibrancyMode](ts-appendix-enums-sys.md#vibrancymode) | Yes   | Brighten/darken mode of the image.<br/>If this parameter is set to **undefined** or **null**, the default value **VibrancyMode.DISABLED** is used. |
 
 ## ResolutionQuality<sup>12+</sup>
 

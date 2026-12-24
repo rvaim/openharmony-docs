@@ -4,7 +4,7 @@
 <!--Owner: @Lucky-M-->
 <!--Designer: @Lucky-M-->
 <!--Tester: @openharmony_ci-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=631a24a0d79fe46114b0c57edc7f51ad6c59d946 translatedAt=2026-11-03T10:54:47.514Z pushedAt=2026-11-03T11:30:17.009Z nl=1 -->
 
 The device perception module provides device discovery and perception capabilities based on the distributed soft bus. It supports scanning nearby devices and obtaining the list of perceived devices, and is applicable to scenarios such as device interconnection and distributed services that require discovering nearby devices.

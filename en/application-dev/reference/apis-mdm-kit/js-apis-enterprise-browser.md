@@ -5,7 +5,7 @@
 <!--Designer: @hp_guo-->
 <!--Tester: @lpw_work-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=48705cd83be49ad2e9cc7b69c4b522c4d41e00e4 translatedAt=2026-11-03T04:58:00.299Z pushedAt=2026-11-03T12:08:25.521Z nl=1 -->
+<!-- md-trans-meta sourceCommit=4b64b86b96f3f13e37f90342ce957be93d008776 translatedAt=2026-12-09T01:28:05.081Z pushedAt=2026-12-11T01:55:59.180Z nl=1 -->
 
 The **browser** module provides browser management, including setting, canceling, and obtaining browser policies. It is applicable to scenarios such as enterprise device management, employee online behavior management, and security compliance audit.
 
@@ -223,7 +223,7 @@ Sets a browser policy for a specified browser. This API is applicable to scenari
 | admin       | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes  | EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the EnterpriseAdminExtensionAbility and the bundle name of the application.                                              |
 | bundleName  | string                                                  | Yes  | Application bundle name, which is used to specify the browser. It uniquely identifies an application.                                    |
 | policyName  | string                                                  | Yes   | Name of the browser policy, agreed upon by the API caller and the specified browser. <!--RP2--><!--RP2End--> |
-| policyValue | string                                                  | Yes  | Browser policy value. If the value is an empty string, the policy corresponding to the policy name is removed.|
+| policyValue | string                                                  | Yes   | Browser policy value. When this value is an empty string, it indicates that the browser policy corresponding to the browser policy name is canceled. |
 
 **Error codes**
 
@@ -257,6 +257,89 @@ let policyValue: string = '{"level":"mandatory","scope":"machine","source":"plat
 
 try {
   browser.setManagedBrowserPolicy(wantTemp, bundleName, policyName, policyValue);
+  console.info('Succeeded in setting managed browser policy.');
+} catch (err) {
+  console.error(`Failed to set managed browser policy. Code is ${err.code}, message is ${err.message}`);
+}
+```
+
+## browser.setManagedBrowserPolicy
+
+setManagedBrowserPolicy(bundleName: string, policyName: string, policyValue: string, forceOverride?: boolean): void
+
+Sets a browser policy for the specified browser. This API is applicable to the scenario where an enterprise manages employee browser behavior in a unified manner, for example, configuring browser security policies. After the success, a system common event [COMMON_EVENT_MANAGED_BROWSER_POLICY_CHANGED](../apis-basic-services-kit/common_event/commonEventManager-definitions.md#common_event_managed_browser_policy_changed) is published.
+
+The difference between this API and [browser.setManagedBrowserPolicy<sup>15+</sup>](#browsersetmanagedbrowserpolicy15) is that this API supports force overwriting the policies configured by other MDM applications through the [browser.setManagedBrowserPolicy<sup>15+</sup>](#browsersetmanagedbrowserpolicy15) API or the [browser.setManagedBrowserPolicy](#browsersetmanagedbrowserpolicy) API. This overwrite operation will cause the invalidation of the policies configured by other MDM applications. For scenarios that are not business requirements, enabling force overwrite is not recommended.
+
+> **NOTE**
+>
+> The browser policy set through this API needs to be adapted by the browser. The corresponding browser needs to listen for the [COMMON_EVENT_MANAGED_BROWSER_POLICY_CHANGED](../apis-basic-services-kit/common_event/commonEventManager-definitions.md#common_event_managed_browser_policy_changed) common event and call the [browser.getSelfManagedBrowserPolicyVersion](#browsergetselfmanagedbrowserpolicyversion15) API to query whether the browser policy version has changed. If the version changes, the browser then calls the [browser.getSelfManagedBrowserPolicy](#browsergetselfmanagedbrowserpolicy15) API to obtain the latest browser policy, and the browser updates the browser policy configuration itself.
+>
+> In the multi-MDM application scenario, the same policy of the same browser application is [exclusive](../../mdm/mdm-kit-multi-mdm.md#rule-2-policy-exclusivity) by default. Setting forceOverride to true can force overwrite it. Different browsers and different policies of the same browser are [merged](../../mdm/mdm-kit-multi-mdm.md#rule-4-policy-merging).
+> In the multi-MDM application scenario, force overwrite will cause the invalidation of the configurations of other MDM applications, and other MDM applications must also use forced override to modify the configuration. Before using forced override, it is recommended to call the [browser.getManagedBrowserPolicy<sup>15+</sup>](#browsergetmanagedbrowserpolicy15) API to query whether configuration information already exists. If the configuration already exists, directly overwriting it is not recommended.
+
+**Since:** 26.1.0
+
+**Required permissions:** ohos.permission.ENTERPRISE_SET_BROWSER_POLICY
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
+
+| Name          | Type    | Mandatory | Description                                                         |
+| ------------- | ------- | --------- | ------------------------------------------------------------ |
+| bundleName    | string  | Yes       | Application bundle name, used to specify the browser. It indicates the unique identifier of the application. |
+| policyName    | string  | Yes       | Browser policy name, agreed upon by the API caller and the specified browser. |
+| policyValue   | string  | Yes       | Browser policy value. When this value is an empty string, it indicates that the browser policy corresponding to the browser policy name is canceled. |
+| forceOverride | boolean | No        | Whether to force overwrite the existing policies. The value true indicates force overwriting the existing policies, and the value false indicates not force overwriting the existing policies. |
+
+**Error codes**
+
+For details about the following error codes, see [Enterprise Device Management error code](errorcode-enterpriseDeviceManager.md) and [universal error code](../errorcode-universal.md).
+
+| ID | Error Message                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200012  | Parameter verification failed. |
+| 9200016  | Service timeout.                                             |
+
+**Example**
+
+```ts
+import { browser } from '@kit.MDMKit';
+import { Want } from '@kit.AbilityKit';
+import { util } from '@kit.ArkTS';
+
+// Replace with the actual value.
+// Enterprise Device Management Extension Component information, used to query existing browser policies.
+let wantTemp: Want = {
+  bundleName: 'com.example.myapplication',
+  abilityName: 'EnterpriseAdminAbility'
+};
+// Browser application bundle name.
+let bundleName: string = 'com.example.testbrowser';
+// Browser policy name.
+let policyName: string = 'InsecurePrivateNetworkRequestsAllowed';
+// Browser policy value.
+let policyValue: string = '{"level":"mandatory","scope":"machine","source":"platform","value":true}';
+
+try {
+  // Before setting, query the existing policies of the specified browser through getManagedBrowserPolicy.
+  let buffer: ArrayBuffer = browser.getManagedBrowserPolicy(wantTemp, bundleName);
+  let intBuffer: Uint8Array = new Uint8Array(buffer);
+  let decoder: util.TextDecoder = util.TextDecoder.create('utf-8');
+  let policies: Record<string, string> = JSON.parse(decoder.decodeToString(intBuffer)) as Record<string, string>;
+  if (Object.keys(policies).includes(policyName)) {
+    // When the existing policy value is queried, forced override is not recommended; if the business has a real requirement, use forced override with caution.
+    browser.setManagedBrowserPolicy(bundleName, policyName, policyValue, true);
+  } else {
+    // If no existing policy value is queried, forced override is not required.
+    browser.setManagedBrowserPolicy(bundleName, policyName, policyValue);
+  }
   console.info('Succeeded in setting managed browser policy.');
 } catch (err) {
   console.error(`Failed to set managed browser policy. Code is ${err.code}, message is ${err.message}`);

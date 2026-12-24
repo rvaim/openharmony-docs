@@ -63,7 +63,7 @@ preloadUIExtensionAbility(want: Want): Promise\<void\>
 | ------- | -------------------------------- |
 | 201     | Permission verification failed. The application does not have the permission required to call the API. |
 | 202     | Permission verification failed. A non-system application calls a system API. |
-| 401     | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401     | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 | 16000001 | The specified ability does not exist. |
 | 16000002 | Incorrect ability type. |
 | 16000004 | Cannot start an invisible component. |
@@ -136,7 +136,7 @@ registerAbilityLifecycleCallback(abilityLifecycleCallback: AbilityLifecycleCallb
 
 | 类型   | 说明                                                         |
 | ------ | ------------------------------------------------------------ |
-| number | 返回此次注册的callbackID，该ID用于在[ApplicationContext.unregisterAbilityLifecycleCallback](#applicationcontextunregisterabilitylifecyclecallbackdeprecated)方法中取消注册对应的callback。 |
+| number | 返回此次注册的callbackID，该ID用于在[ApplicationContext.unregisterAbilityLifecycleCallback()](#applicationcontextunregisterabilitylifecyclecallbackdeprecated)方法中取消注册对应的callback。 |
 
 **示例：**
 
@@ -216,7 +216,7 @@ unregisterAbilityLifecycleCallback(callbackId: number, callback: AsyncCallback\<
 
 | 参数名        | 类型     | 必填 | 说明                       |
 | ------------- | -------- | ---- | -------------------------- |
-| callbackId    | number   | 是   | 通过[ApplicationContext.registerAbilityLifecycleCallback](#applicationcontextregisterabilitylifecyclecallbackdeprecated)接口注册监听应用内UIAbility的生命周期时返回的ID。 |
+| callbackId    | number   | 是   | 通过[ApplicationContext.registerAbilityLifecycleCallback()](#applicationcontextregisterabilitylifecyclecallbackdeprecated)接口注册监听应用内UIAbility的生命周期时返回的ID。 |
 | callback | AsyncCallback\<void> | 是   | 回调方法。当取消监听应用内生命周期成功，err为undefined，否则为错误对象。   |
 
 **示例：**
@@ -267,7 +267,7 @@ unregisterAbilityLifecycleCallback(callbackId: number): Promise\<void>
 
 | 参数名        | 类型     | 必填 | 说明                       |
 | ------------- | -------- | ---- | -------------------------- |
-| callbackId    | number   | 是   | 通过[ApplicationContext.registerAbilityLifecycleCallback](#applicationcontextregisterabilitylifecyclecallbackdeprecated)接口注册监听应用内UIAbility的生命周期时返回的ID。 |
+| callbackId    | number   | 是   | 通过[ApplicationContext.registerAbilityLifecycleCallback()](#applicationcontextregisterabilitylifecyclecallbackdeprecated)接口注册监听应用内UIAbility的生命周期时返回的ID。 |
 
 **返回值：**
 
@@ -304,8 +304,8 @@ registerEnvironmentCallback(environmentCallback: EnvironmentCallback): number
 
 > **说明：**
 >
-> - 使用[onConfigurationUpdate](../apis-ability-kit/js-apis-app-ability-ability.md#abilityonconfigurationupdate)也可以实现对系统环境变量的监听。相较于Ability的[onConfigurationUpdate](../apis-ability-kit/js-apis-app-ability-ability.md#abilityonconfigurationupdate)接口，当前接口的使用场景更加灵活，不仅可以在应用组件中使用，还可以在页面中使用，但是支持订阅的环境变量与Ability的[onConfigurationUpdate](../apis-ability-kit/js-apis-app-ability-ability.md#abilityonconfigurationupdate)接口存在差异，如不支持订阅direction、screenDensity、displayId，详见[Configuration](../apis-ability-kit/js-apis-app-ability-configuration.md#configuration)中各个环境变量的说明。
-> - 当前接口在实际触发时存在一定限制。例如如果开发者通过[setLanguage](../apis-ability-kit/js-apis-inner-application-applicationContext.md#applicationcontextsetlanguage11)接口设置应用的语言，即便系统语言发生变化，系统也不再触发当前接口的[environmentCallback](js-apis-app-ability-environmentCallback.md)回调。详见[使用场景](../../application-models/subscribe-system-environment-variable-changes.md#使用场景)。
+> - 使用[onConfigurationUpdate()](../apis-ability-kit/js-apis-app-ability-ability.md#abilityonconfigurationupdate)也可以实现对系统环境变量的监听。相较于Ability的[onConfigurationUpdate()](../apis-ability-kit/js-apis-app-ability-ability.md#abilityonconfigurationupdate)接口，当前接口的使用场景更加灵活，不仅可以在应用组件中使用，还可以在页面中使用，但是支持订阅的环境变量与Ability的[onConfigurationUpdate()](../apis-ability-kit/js-apis-app-ability-ability.md#abilityonconfigurationupdate)接口存在差异，如不支持订阅direction、screenDensity、displayId，详见[Configuration](../apis-ability-kit/js-apis-app-ability-configuration.md#configuration)中各个环境变量的说明。
+> - 当前接口在实际触发时存在一定限制。例如如果开发者通过[setLanguage()](../apis-ability-kit/js-apis-inner-application-applicationContext.md#applicationcontextsetlanguage11)接口设置应用的语言，即便系统语言发生变化，系统也不再触发当前接口的[environmentCallback](js-apis-app-ability-environmentCallback.md)回调。详见[使用场景](../../application-models/subscribe-system-environment-variable-changes.md#使用场景)。
 >
 > 从API version 9开始支持，从API version 10开始废弃，建议使用[ApplicationContext.on('environment')](js-apis-inner-application-applicationContext.md#applicationcontextonenvironment)替代。
 
@@ -325,7 +325,7 @@ registerEnvironmentCallback(environmentCallback: EnvironmentCallback): number
 
 | 类型   | 说明                                                         |
 | ------ | ------------------------------------------------------------ |
-| number | 返回此次注册的callbackID，该ID用于在[ApplicationContext.unregisterEnvironmentCallback](#applicationcontextunregisterenvironmentcallbackdeprecated)方法中取消注册对应的callback。 |
+| number | 返回此次注册的callbackID，该ID用于在[ApplicationContext.unregisterEnvironmentCallback()](#applicationcontextunregisterenvironmentcallbackdeprecated)方法中取消注册对应的callback。 |
 
 **示例：**
 
@@ -380,7 +380,7 @@ unregisterEnvironmentCallback(callbackId: number, envcallback: AsyncCallback\<vo
 
 | 参数名         | 类型     | 必填 | 说明                       |
 | ------------- | -------- | ---- | -------------------------- |
-| callbackId    | number   | 是   | 通过[ApplicationContext.registerEnvironmentCallback](#applicationcontextregisterenvironmentcallbackdeprecated)接口注册监听系统环境变化时返回的ID。 |
+| callbackId    | number   | 是   | 通过[ApplicationContext.registerEnvironmentCallback()](#applicationcontextregisterenvironmentcallbackdeprecated)接口注册监听系统环境变化时返回的ID。 |
 | envcallback | AsyncCallback\<void> | 是   | 回调方法。当取消对系统环境变化的监听成功，err为undefined，否则为错误对象。   |
 
 **示例：**
@@ -430,7 +430,7 @@ unregisterEnvironmentCallback(callbackId: number): Promise\<void\>
 
 | 参数名         | 类型     | 必填 | 说明                       |
 | ------------- | -------- | ---- | -------------------------- |
-| callbackId    | number   | 是   | 通过[ApplicationContext.registerEnvironmentCallback](#applicationcontextregisterenvironmentcallbackdeprecated)接口注册监听系统环境变化时返回的ID。 |
+| callbackId    | number   | 是   | 通过[ApplicationContext.registerEnvironmentCallback()](#applicationcontextregisterenvironmentcallbackdeprecated)接口注册监听系统环境变化时返回的ID。 |
 
 **返回值：**
 
@@ -467,7 +467,7 @@ getProcessRunningInformation(): Promise\<Array\<ProcessInformation>>
 
 > **说明：**
 >
-> 从API version 9开始支持，从API version 10开始废弃，建议使用[ApplicationContext.getRunningProcessInformation](js-apis-inner-application-applicationContext.md#applicationcontextgetrunningprocessinformation)替代。
+> 从API version 9开始支持，从API version 10开始废弃，建议使用[ApplicationContext.getRunningProcessInformation()](js-apis-inner-application-applicationContext.md#applicationcontextgetrunningprocessinformation)替代。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -515,7 +515,7 @@ getProcessRunningInformation(callback: AsyncCallback\<Array\<ProcessInformation>
 
 > **说明：**
 >
-> 从API version 9开始支持，从API version 10开始废弃，建议使用[ApplicationContext.getRunningProcessInformation](js-apis-inner-application-applicationContext.md#applicationcontextgetrunningprocessinformation)替代。
+> 从API version 9开始支持，从API version 10开始废弃，建议使用[ApplicationContext.getRunningProcessInformation()](js-apis-inner-application-applicationContext.md#applicationcontextgetrunningprocessinformation)替代。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 

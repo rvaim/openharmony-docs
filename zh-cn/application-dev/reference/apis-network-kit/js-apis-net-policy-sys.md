@@ -7,7 +7,7 @@
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
 
-网络策略管理通过对用户使用数据流量进行控制管理，采用防火墙技术实现网络策略的管理。
+网络策略管理模块提供系统级网络策略管理能力，支持按应用UID进行网络策略管理（如后台联网限制、联网权限、流量配额），以及设备idle和功耗模式白名单管理等功能。
 
 > **说明：**
 >
@@ -700,6 +700,59 @@ policy
   .catch((error: BusinessError) => {
     console.error(JSON.stringify(error));
   });
+```
+
+## policy.restoreAllPolicies
+
+restoreAllPolicies(iccid: string): Promise\<void\>
+
+根据指定的SIM卡识别码，恢复所有网络管理相关的策略配置，如UID策略、配额策略、防火墙规则等，使用Promise异步回调。
+
+**起始版本：** 26.0.0
+
+**系统接口**：此接口为系统接口。
+
+**需要权限**：ohos.permission.MANAGE_NET_STRATEGY
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Communication.NetManager.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ----- | ---- | ---- | ---- |
+| iccid | string | 是 | SIM卡唯一识别码，通常为20位。 |
+
+**返回值：**
+
+| 类型           | 说明                                                              |
+| -------------- | ----------------------------------------------------------------- |
+| Promise\<void> | Promise对象。无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[策略管理错误码](errorcode-net-policy.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码 ID | 错误信息                                     |
+| --------- | -------------------------------------------- |
+| 201       | Permission verification failed. The application does not have the permission required to call the API. |
+| 202       | Non-system applications use system APIs.     |
+| 2100002   | Failed to connect to the service.            |
+| 2100003   | System internal error.                       |
+
+**示例：**
+
+```ts
+import { policy } from '@kit.NetworkKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let iccid = '89860000000000000000';
+policy.restoreAllPolicies(iccid).then(() => {
+  console.info(`restoreAllPolicies success`);
+}).catch((error: BusinessError) => {
+  console.error(JSON.stringify(error));
+});
 ```
 
 ## policy.isUidNetAllowed
@@ -2013,7 +2066,7 @@ off(type: 'netMeteredIfacesChange', callback?: Callback\<Array\<string>>): void
 | 参数名   | 类型                      | 必填 | 说明                                      |
 | -------- | ------------------------- | ---- | ----------------------------------------- |
 | type     | string                    | 是   | 注销的事件类型。'netMeteredIfacesChange'：注销计量iface发生改变事件。                 |
-| callback | Callback\<Array\<string>> | 否   | 回调函数。注册计量iface发生改变时调用。 |
+| callback | Callback\<Array\<string>> | 否   | 回调函数。注销计量iface发生改变时调用。 |
 
 **错误码：**
 
@@ -2118,7 +2171,7 @@ off(type: 'netQuotaPolicyChange', callback?: Callback\<Array\<NetQuotaPolicy>>):
 | 参数名   | 类型                                                   | 必填 | 说明                                       |
 | -------- | ------------------------------------------------------ | ---- | ------------------------------------------ |
 | type     | string                                                 | 是   | 注销的事件类型。'netQuotaPolicyChange'：注销计量网络策略发生改变事件。                 |
-| callback | Callback\<Array\<[NetQuotaPolicy](#netquotapolicy)>> | 否   | 回调函数。注册计量网络策略发生改变时调用。 |
+| callback | Callback\<Array\<[NetQuotaPolicy](#netquotapolicy)>> | 否   | 回调函数。注销计量网络策略发生改变时调用。 |
 
 **错误码：**
 
@@ -2218,7 +2271,7 @@ off(type: 'netBackgroundPolicyChange', callback?: Callback\<boolean>): void
 | 参数名   | 类型               | 必填 | 说明                                       |
 | -------- | ------------------ | ---- | ------------------------------------------ |
 | type     | string             | 是   | 注销的事件类型。'netBackgroundPolicyChange'：注销后台网络策略发生改变事件。                 |
-| callback | Callback\<boolean> | 否   | 回调函数。注册后台网络策略发生改变时调用。 |
+| callback | Callback\<boolean> | 否   | 回调函数。注销后台网络策略发生改变时调用。 |
 
 **错误码：**
 

@@ -13,7 +13,7 @@ status: active
 <!--Designer: @lijin1039-->
 <!--Tester: @test_lzz-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=1bcf41641a10f17d0f56bfc82362dc9488eaf7eb translatedAt=2026-11-09T08:52:17.344Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a656ba7c144116d8a86f76b87e12745331b5cbc8 translatedAt=2026-12-10T08:18:41.014Z nl=1 -->
 
 ## Introduction
 
@@ -84,7 +84,7 @@ static JSVM_CallbackStruct param[] = {
 };
 static JSVM_CallbackStruct *method = param;
 
-// Set a property descriptor named getValueUint and associate it with a callback. This allows the GetValueUint callback to be called from JS.
+// Set a property descriptor named getValueUint32 and associate it with a callback. This allows the GetValueUint32 callback to be called from JS.
 static JSVM_PropertyDescriptor descriptor[] = {
     {"getValueUint32", nullptr, method++, nullptr, nullptr, nullptr, JSVM_DEFAULT},
 };

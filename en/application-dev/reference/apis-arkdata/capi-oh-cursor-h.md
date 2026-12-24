@@ -5,7 +5,7 @@
 <!--Designer: @htt1997-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=34d468971c598bfa559c4eeed468969214f84dc6 translatedAt=2026-09-04T02:40:55.579Z pushedAt=2026-09-09T09:11:03.631Z -->
+<!-- md-trans-meta sourceCommit=41a9dd3a6b60c25fa7d467f06465b564199b891b translatedAt=2026-12-15T12:32:04.038Z pushedAt=2026-12-16T07:52:36.430Z nl=1 -->
 
 ## Overview
 
@@ -84,7 +84,7 @@ Obtains the value in the specified column of the current row in the form of a fl
 | -------------------------------------- | ------------------------------------------------------------ |
 | [OH_Cursor](capi-rdb-oh-cursor.md) *cursor | Pointer to the [OH_Cursor](capi-rdb-oh-cursor.md) instance.          |
 | int32_t columnIndex                    | Index of the column, which starts from **0**.                   |
-| float *val                             | Ponter to the value obtained, in a float array. The caller needs to apply for the memory.|
+| float *val                             | Pointer to the value obtained, in a float array. The caller needs to apply for the memory.|
 | size_t inLen                           | Length of the float array requested.                                  |
 | size_t *outLen                         | Pointer to the actual length of the float array.                |
 
@@ -93,6 +93,10 @@ Obtains the value in the specified column of the current row in the form of a fl
 | Type| Description                                                        |
 | ---- | ------------------------------------------------------------ |
 | int  | Result code.<br>Returns **RDB_OK** if the operation is successful.<br>Returns **RDB_E_ERROR** if a common database error occurs.<br>Returns **RDB_E_INVALID_ARGS** if the parameter is invalid.<br>Returns **RDB_E_SQLITE_CORRUPT** if the database is corrupted.<br>Returns **RDB_E_STEP_RESULT_CLOSED** if the result set obtained by the query is closed.<br>Returns **RDB_E_ALREADY_CLOSED** if the database is already closed.<br>Returns **RDB_E_SQLITE_PERM** if an SQLite error occurs: access permission denied.<br>Returns **RDB_E_SQLITE_BUSY** if an SQLite error occurs: the database file is locked.<br>Returns **RDB_E_SQLITE_LOCKED** if an SQLite error occurs: a table in the database is locked.<br>Returns **RDB_E_SQLITE_NOMEM** if an SQLite error occurs: the database is out of memory.<br>Returns **RDB_E_SQLITE_IOERR** if an SQLite error occurs: a disk I/O error occurs.<br>Returns **RDB_E_SQLITE_TOO_BIG** if an SQLite error occurs: the TEXT or BLOB exceeds the size limit.<br>Returns **RDB_E_SQLITE_MISMATCH** if an SQLite error occurs: the data type does not match. |
+
+**See also**
+
+[OH_Cursor_GetFloatVectorCount](capi-oh-cursor-h.md#oh_cursor_getfloatvectorcount)
 
 
 

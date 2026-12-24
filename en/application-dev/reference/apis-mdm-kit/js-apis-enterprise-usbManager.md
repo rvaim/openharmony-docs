@@ -5,7 +5,7 @@
 <!--Designer: @hp_guo-->
 <!--Tester: @lpw_work-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=a894d7980411a2984f50dafd44488a2990ac825c translatedAt=2026-11-03T05:37:19.760Z pushedAt=2026-11-03T12:08:25.564Z nl=1 -->
+<!-- md-trans-meta sourceCommit=5ba97dd5ca6c617922fe69c2a6e527561e19c686 translatedAt=2026-12-09T02:08:12.222Z pushedAt=2026-12-11T01:56:15.796Z nl=1 -->
 
 The **usbManager** module provides APIs for USB management.
 
@@ -42,7 +42,6 @@ A policy conflict is reported when this API is called in the following scenarios
 2. The USB storage device access policy has been disabled using the [setUsbStorageDeviceAccessPolicy](#usbmanagersetusbstoragedeviceaccesspolicy) API.
 3. Disallowed USB device types have been added using the [addDisallowedUsbDevices](#usbmanageradddisallowedusbdevices14) API.
 4. Disallowed USB device types have been added via [addDisallowedPermissiveUsbDevices](#usbmanageradddisallowedpermissiveusbdevices).
-5. External storage device mount interception has been enabled via [setExternalStorageInterceptEnable](#usbmanagersetexternalstorageinterceptenable).
 
 > **NOTE**
 >
@@ -274,9 +273,12 @@ setUsbStorageDeviceAccessPolicy(admin: Want, usbPolicy: UsbPolicy): void
 Sets the USB storage device (baseClass = 0x08) access policy.
 
 > **NOTE**
-> Before calling the interface, ensure that read and write operations on the USB storage device have been suspended to guarantee operational stability and data integrity. Otherwise, unexpected exceptions may occur.
 >
-> In scenarios with multiple MDM applications, the [strictest control](../../mdm/mdm-kit-multi-mdm.md#rule-1-security-first) rule applies. The strict priority is: disabled > read-only > read-write.
+> Before calling this API, ensure that read and write operations on the USB storage device are suspended to guarantee operation stability and data integrity. Otherwise, unexpected exceptions may occur.
+>
+> In a multi-MDM application scenario, the [security-first](../../mdm/mdm-kit-multi-mdm.md#rule-1-security-first) rule is followed. The strict priority is: disable > read-only > readable and writable.
+>
+> After the USB storage device access policy is set to read-only or readable and writable through this API, if external storage device mount interception is subsequently enabled through the [setExternalStorageInterceptEnable](#usbmanagersetexternalstorageinterceptenable) API and the mount policy is set through the [setExternalStorageDeviceMountPolicy](#usbmanagersetexternalstoragedevicemountpolicy) API, the mount policy takes effect ultimately.
 
 A policy conflict occurs when you set the USB storage device access policy to read, write, or read-only in the following scenarios:
 
@@ -471,7 +473,6 @@ A policy conflict is reported when this API is called in the following scenarios
 2. The available USB devices have been added through [addAllowedUsbDevices](#usbmanageraddallowedusbdevices).
 3. The USB storage write capability has been disabled for specific users via [setDisallowedPolicyForAccount](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicyforaccountdeprecated).
 4. Disallowed USB device types have been added via [addDisallowedPermissiveUsbDevices](#usbmanageradddisallowedpermissiveusbdevices).
-5. The external storage device mount interception has been enabled through the [setExternalStorageInterceptEnable](#usbmanagersetexternalstorageinterceptenable) API.
 
 **Required permission**: ohos.permission.ENTERPRISE_MANAGE_USB
 
@@ -707,7 +708,6 @@ A policy conflict is reported when this API is called in the following scenarios
 2. The USB capability of the device has been disabled via [setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated).
 3. The available USB devices have been added through [addAllowedUsbDevices](#usbmanageraddallowedusbdevices).
 4. The USB storage write capability has been disabled for specific users via [setDisallowedPolicyForAccount](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicyforaccountdeprecated).
-5. External storage device mount interception has already been enabled by calling the [setExternalStorageInterceptEnable](#usbmanagersetexternalstorageinterceptenable) interface.
 
 **Since:** 26.0.0
 
@@ -959,7 +959,7 @@ try {
 
 addAllowedOpticalDiscDriveBurnUsbDevices(usbDevices: Array\<UsbDevice>): Promise\<void>
 
-Adds external USB optical disc drive burning devices to the allowed list. A maximum of 10000 allowed list entries can be added in a single call. Adding devices does not affect devices that are currently burning discs. The policy takes effect immediately, and optical disc drive burning can be controlled without re-plugging the optical disc drive device. After the allowed list is added, only the device types in the allowed list are permitted to burn discs. When the allowed list of optical disc drive burning devices is empty, optical disc drive burning is not controlled. This API uses an asynchronous callback to return the result.
+Adds external USB optical drive burning devices to the available list, with a maximum of 10000 entries added at a time. <!--RP1--><!--RP1End-->Adding devices does not impact devices that are currently burning on the optical drive. The policy is hot effective, and without re-plugging the optical drive device, the optical drive burning can be controlled. After the available list is added, only the device types in the available list are allowed to burn. When the available list for optical drive burning devices is empty, optical drive burning is not controlled. This API uses a Promise to return the result asynchronously.
 
 **Since:** 26.0.1
 
@@ -1129,20 +1129,16 @@ usbManager.getAllowedOpticalDiscDriveBurnUsbDevices(common.QueryPolicy.SELF).the
 
 setExternalStorageInterceptEnable(enable: boolean): void
 
-Sets the enable status of external storage device mount interception. After interception is successfully enabled, already mounted external storage devices are not affected. Newly inserted external storage devices will no longer be mounted automatically, and the [usbManager.setExternalStorageDeviceMountPolicy](#usbmanagersetexternalstoragedevicemountpolicy) interface must be called to mount them. After interception is disabled, unmounted external storage devices must be re-inserted before they can be mounted successfully. Intercepted external storage devices support only the types corresponding to [common.DiskType](./js-apis-enterprise-common.md#disktype).
+Sets the enablement status of external storage device mount interception. <!--RP1--><!--RP1End-->After interception is enabled successfully, already mounted external storage devices are not impacted. Newly inserted external storage devices are no longer automatically mounted. The system reports the information of the inserted external storage device through the [onUnmountExternalStorageDevice](./js-apis-EnterpriseAdminExtensionAbility.md#onunmountexternalstoragedevice) callback (this callback is triggered without registration), and then mounts it through the [usbManager.setExternalStorageDeviceMountPolicy](#usbmanagersetexternalstoragedevicemountpolicy) API. After interception is disabled, unmounted external storage devices need to be re-plugged to be mounted successfully. The intercepted external storage devices support only the types corresponding to [common.DiskType](./js-apis-enterprise-common.md#disktype).
 
 > **NOTE**
 >
-> In a multi-MDM application scenario, the [strictest control](../../mdm/mdm-kit-multi-mdm.md#rule-1-security-first) rule is followed. As long as any MDM application enables interception, the system keeps interception enabled.
+> In a multi-MDM application scenario, the [security-first](../../mdm/mdm-kit-multi-mdm.md#rule-1-security-first) rule is followed. As long as any MDM application enables interception, the system keeps interception enabled.
 
 In the following cases, enabling external storage device mount interception (enable is true) reports a policy conflict:
 
-1. A prohibited USB device type has already been added through the [addDisallowedPermissiveUsbDevices](#usbmanageradddisallowedpermissiveusbdevices) interface.
-2. A prohibited USB device type has already been added through the [addDisallowedUsbDevices](#usbmanageradddisallowedusbdevices14) interface.
-3. The device USB capability has already been disabled through the [setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated) interface.
-4. An allowed USB device list has already been added through the [addAllowedUsbDevices](#usbmanageraddallowedusbdevices) interface.
-5. The USB storage device write capability of a user has already been disabled through the [setDisallowedPolicyForAccount](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicyforaccountdeprecated) interface.
-6. The USB storage device access policy has been set to disabled through the [setUsbStorageDeviceAccessPolicy](#usbmanagersetusbstoragedeviceaccesspolicy) interface.
+1. The device USB capability has been disabled through the [setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24) API.
+2. The USB storage device access policy has been set to disable through the [setUsbStorageDeviceAccessPolicy](#usbmanagersetusbstoragedeviceaccesspolicy) API.
 
 **Since:** 26.0.1
 
@@ -1211,7 +1207,7 @@ Queries the enabled status of external storage device mount interception. This A
 
 **Error codes**
 
-For details about the following error codes, see [Enterprise Device Management Error Codes](errorcode-enterpriseDeviceManager.md) and [Common Error Codes](../errorcode-universal.md).
+For details about the following error codes, see [Enterprise Device Management Error Codes](errorcode-enterpriseDeviceManager.md) and [Universal Error Codes](../errorcode-universal.md).
 
 | ID | Error Message                                                |
 | -------- | ------------------------------------------------------------ |
@@ -1324,6 +1320,248 @@ try {
   console.info(`Succeeded in getting external storage device infos. Result: ${JSON.stringify(result)}`);
 } catch (err) {
   console.error(`Failed to get external storage device infos. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## usbManager.setUsbInterceptEnable
+
+setUsbInterceptEnable(enable: boolean): void
+
+Sets the USB interception enablement status to enable or disable dynamic USB management. After interception is successfully enabled, the availability status of currently connected USB devices remains unchanged. Subsequently, newly inserted non-USB hub (port extension dock) devices are disabled by default and cannot be used normally by the system or applications. To use them, call [setUsbDeviceStates](#usbmanagersetusbdevicestates) to enable them by device, configuration, or interface. USB hubs (port extension docks) are not affected by dynamic management. After interception is disabled, the enabled/disabled statuses that have been delivered to devices remain unchanged and are not automatically rolled back.
+
+This API can be used together with the companion APIs of dynamic USB management in the following process:
+
+1. Call this API to enable USB interception.
+2. Confirm that interception is enabled through [isUsbInterceptEnable](#usbmanagerisusbinterceptenable); query the currently connected devices through [getUsbDeviceInfos](#usbmanagergetusbdeviceinfos), or receive the information of newly inserted devices (including the serial number) in the [EnterpriseAdminExtensionAbility.onUsbDeviceAdded](./js-apis-EnterpriseAdminExtensionAbility.md#onusbdeviceadded) callback.
+3. Call [setUsbDeviceStates](#usbmanagersetusbdevicestates) based on the service policy to enable the specified device or its interface.
+4. When a device is re-inserted after being unplugged, it remains disabled by default and needs to be enabled by calling [setUsbDeviceStates](#usbmanagersetusbdevicestates) again.
+
+> **NOTE**
+>
+> In the multi-MDM application scenario, comply with the [security-first](../../mdm/mdm-kit-multi-mdm.md#rule-1-security-first) rule. As long as any MDM application enables USB interception, the system keeps interception enabled. Interception is released only after all MDM applications disable USB interception.
+
+In the following cases, a policy conflict will be reported when USB interception is enabled (enable is true):
+
+The device USB capability has been enabled through the [setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24) API to disable it.
+
+**Since:** 26.1.0
+
+**Required Permissions:** ohos.permission.ENTERPRISE_MANAGE_USB
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type    | Mandatory | Description                                                         |
+| ------ | ------- | ---- | ------------------------------------------------------------ |
+| enable | boolean | Yes   | Whether to enable USB interception. true indicates that USB interception is enabled, and false indicates that USB interception is disabled. |
+
+**Error Code**
+
+For details about the following error codes, see [Enterprise Device Management Error Codes](errorcode-enterpriseDeviceManager.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200016  | Service timeout.                                             |
+
+**Example**
+
+```ts
+import { usbManager } from '@kit.MDMKit';
+
+try {
+  usbManager.setUsbInterceptEnable(true);
+  console.info(`Succeeded in setting USB intercept enable.`);
+} catch (err) {
+  console.error(`Failed to set USB intercept enable. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## usbManager.isUsbInterceptEnable
+
+isUsbInterceptEnable(): boolean
+
+Queries the USB interception enablement status. This API can be called to query the current status before [setUsbInterceptEnable](#usbmanagersetusbinterceptenable) is called to enable or disable USB interception, and the status can also be displayed in the management interface.
+
+**Since:** 26.1.0
+
+**Required Permissions:** ohos.permission.ENTERPRISE_MANAGE_USB
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Return value**
+
+| Type    | Description                                                         |
+| ------- | ------------------------------------------------------------ |
+| boolean | USB interception enablement status. The value **true** indicates that USB interception is enabled; the value **false** indicates that USB interception is not enabled.      |
+
+**Error Code:**
+
+For details about the following error codes, see [Enterprise Device Management Error Codes](errorcode-enterpriseDeviceManager.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200016  | Service timeout.                                             |
+
+**Example**
+
+```ts
+import { usbManager } from '@kit.MDMKit';
+
+try {
+  let result: boolean = usbManager.isUsbInterceptEnable();
+  console.info(`Succeeded in querying USB intercept enable. Result: ${result}`);
+} catch (err) {
+  console.error(`Failed to query USB intercept enable. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## usbManager.setUsbDeviceStates
+
+setUsbDeviceStates(usbDeviceConfigInfo: common.USBDeviceConfigInfo, isEnable: boolean): void
+
+Enables or disables a specified USB device in interception control mode. The operation can be performed at the device, config, or interface level. USB interception (control) must be enabled first through [setUsbInterceptEnable](#usbmanagersetusbinterceptenable); otherwise, calling this API returns error code 9201059. Typical usage scenario: when an enterprise needs fine-grained control over USB device connection, it enables or disables specific USB devices based on business policies after enabling USB interception.
+
+**Since:** 26.1.0
+
+**Required permissions:** ohos.permission.ENTERPRISE_MANAGE_USB
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------------------- | ------------------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
+| usbDeviceConfigInfo | [common.USBDeviceConfigInfo](./js-apis-enterprise-common.md#usbdeviceconfiginfo) | Yes | USB device configuration information. For the meaning and effective scope of each field, see [USBDeviceConfigInfo](./js-apis-enterprise-common.md#usbdeviceconfiginfo). |
+| isEnable | boolean | Yes | Whether to enable the USB device. The value true indicates enabled, and false indicates disabled. |
+
+**Error codes**
+
+For details about the following error codes, see [Enterprise Device Management Error Codes](errorcode-enterpriseDeviceManager.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200012  | Parameter verification failed.                               |
+| 9200016  | Service timeout.                                             |
+| 9201059  | Failed to set the state because dynamic USB control is not enabled. |
+
+**Example**
+
+```ts
+import { usbManager, common } from '@kit.MDMKit';
+
+try {
+  // Replace it as required. busNum and devAddress can be obtained through the usbManager.getUsbDeviceInfos API.
+  let usbDeviceConfigInfo: common.USBDeviceConfigInfo = {
+    busNum: 1,
+    devAddress: 2
+  };
+  usbManager.setUsbDeviceStates(usbDeviceConfigInfo, false);
+  console.info(`Succeeded in setting USB device states.`);
+} catch (err) {
+  console.error(`Failed to set USB device states. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+Scenario example: after an enterprise enables USB dynamic interception, it disables a specified connected device by bus number and device address, and then queries to confirm that the device is unavailable.
+
+```ts
+import { usbManager, common } from '@kit.MDMKit';
+
+async function disableConnectedUsbDevice(): Promise<void> {
+  // Step 1: Enable USB interception.
+  try {
+    usbManager.setUsbInterceptEnable(true);
+    console.info('Succeeded in enabling USB intercept.');
+  } catch (err) {
+    console.error(`Failed to enable USB intercept. Code: ${err.code}, message: ${err.message}`);
+    return;
+  }
+
+  // Step 2: Prepare the target device information. busNum and devAddress can be queried through the getUsbDeviceInfos API,
+  // or obtained in the onUsbDeviceAdded callback of EnterpriseAdminExtensionAbility.
+  let usbDeviceConfigInfo: common.USBDeviceConfigInfo = {
+    busNum: 1,
+    devAddress: 2
+  };
+
+  // Step 3: Disable the specified USB device.
+  try {
+    usbManager.setUsbDeviceStates(usbDeviceConfigInfo, false);
+    console.info('Succeeded in disabling the USB device.');
+  } catch (err) {
+    // This error is usually caused by USB interception not being enabled.
+    console.error(`Failed to set USB device states. Code: ${err.code}, message: ${err.message}`);
+  }
+
+  // Step 4: Query the device status to verify whether the policy takes effect.
+  try {
+    let devices: Array<common.UsbDeviceInfo> = usbManager.getUsbDeviceInfos();
+    let target: common.UsbDeviceInfo | undefined = devices.find((item: common.UsbDeviceInfo) =>
+      item.busNum === usbDeviceConfigInfo.busNum && item.devAddress === usbDeviceConfigInfo.devAddress);
+    console.info(`Device mount state: ${target?.isMount}`);
+  } catch (err) {
+    console.error(`Failed to get USB device infos. Code: ${err.code}, message: ${err.message}`);
+  }
+}
+```
+
+## usbManager.getUsbDeviceInfos
+
+getUsbDeviceInfos(): Array\<common.UsbDeviceInfo>
+
+Obtains the information about all currently connected USB devices, including disabled devices.
+
+**Since:** 26.1.0
+
+**Required permissions:** ohos.permission.ENTERPRISE_MANAGE_USB
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Return value**
+
+| Type                                                              | Description                         |
+| ----------------------------------------------------------------- | ---------------------------- |
+| Array\<[common.UsbDeviceInfo](./js-apis-enterprise-common.md#usbdeviceinfo)> | USB device information array.       |
+
+**Error codes:**
+
+For details about the following error codes, see [Enterprise Device Management Error Codes](errorcode-enterpriseDeviceManager.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200016  | Service timeout.                                             |
+
+**Example**
+
+```ts
+import { usbManager, common } from '@kit.MDMKit';
+
+try {
+  let result: Array<common.UsbDeviceInfo> = usbManager.getUsbDeviceInfos();
+  console.info(`Succeeded in getting USB device infos. Result: ${JSON.stringify(result)}`);
+} catch (err) {
+  console.error(`Failed to get USB device infos. Code: ${err.code}, message: ${err.message}`);
 }
 ```
 

@@ -5,7 +5,7 @@
 <!--Designer: @gcw_sPCsris4-->
 <!--Tester: @jingbotao-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=ab89515506b869d3913393ad672b04e5ebb10852 translatedAt=2026-11-02T13:00:07.284Z pushedAt=2026-11-09T06:16:48.354Z nl=1 -->
+<!-- md-trans-meta sourceCommit=fcdfa1c45e560bea4b8a17cf6ab3c4ee9e68198c translatedAt=2026-12-21T09:32:45.636Z pushedAt=2026-12-22T02:26:14.029Z nl=1 -->
 
 > **NOTE**
 >
@@ -24,8 +24,8 @@ Describes the parameters for creating a child window or system window.
 | name       | string                     | No| No| Window name.<br>**System capability**: SystemCapability.WindowManager.WindowManager.Core                                              |
 | windowType | [WindowType](arkts-apis-window-e.md#windowtype7) | No| No| Window type.<br>**System capability**: SystemCapability.WindowManager.WindowManager.Core                       |
 | ctx        | [BaseContext](../apis-ability-kit/js-apis-inner-application-baseContext.md) | No | Yes | Current application context. If no value is passed, no context is used.<br>In the FA model, do not pass in this parameter when creating a child window. Otherwise, an error is reported.<br>In the stage model, you must pass in this parameter when creating a global floating window, modal window, or system window.<br>**System capability:** SystemCapability.WindowManager.WindowManager.Core|
-| displayId  | number                     | No| Yes| Screen ID of the current window. If it is not set, the screen ID of the parent window is used by default.<br>The value is a non-negative integer and must correspond to an existing screen.<br>In scenarios involving extended screens or heterogeneous virtual screens, a global floating window can be displayed on a specified screen by setting the screen ID.<br>For modal windows and system windows, this parameter takes no effect, and the parent window's screen ID is used by default.<br>**System capability**: SystemCapability.WindowManager.WindowManager.Core    |
-| parentId   | number                     | No| Yes| ID of the parent window. If this parameter is not set, the default value **-1** is used. The default parent window is the main window corresponding to the current application context.<br>In the FA model, the parameter value must be a non-negative integer and must correspond to an existing parent window.<br>This parameter is invalid in the stage model.<br>**System capability**: SystemCapability.WindowManager.WindowManager.Core                                              |
+| displayId  | number                     | No | Yes | Display ID of the current window. If it is not set, the display ID of the parent window is used by default.<br>The value is a non-negative integer and must correspond to an existing display.<br>In scenarios involving extended screens or heterogeneous virtual screens, a global floating window can be displayed on a specified display by setting the display ID.<br>For modal windows and system windows, this parameter takes no effect, and the parent window's display ID is used by default. If an incorrect value is set, the verification fails and error code [401](../errorcode-universal.md#401-function-parameter-quantity-or-type-mismatch) is thrown.<br>**System capability:** SystemCapability.WindowManager.WindowManager.Core     |
+| parentId   | number                     | No| Yes| ID of the parent window. If this parameter is not set, the default value **-1** is used. The default parent window is the main window corresponding to the current application context.<br>In the FA model, the parameter value must be a non-negative integer and must correspond to an existing parent window.<br>This parameter is invalid in the stage model.<br>**System capability:** SystemCapability.WindowManager.WindowManager.Core                                              |
 | decorEnabled<sup>12+</sup> | boolean | No | Yes | Whether to display the window title bar. This parameter is valid only when **windowType** is set to **TYPE_DIALOG**. **true** if enabled, **false** otherwise. The default value is **false**.<br>**System capability:** SystemCapability.Window.SessionManager |
 | title<sup>12+</sup> | string| No| Yes| Title of the window when **decorEnabled** is set to **true**. The rightmost end of the title display area should not go past the leftmost end of the three-button area of the system. Any part that goes beyond will show as an ellipsis. If this parameter is not set, an empty string is used.<br>**System capability**: SystemCapability.Window.SessionManager|
 
@@ -82,6 +82,9 @@ Enumerates the metrics for frame performance.
 | inputHandlingDuration    | number   | No  | No  | Duration of gesture handling in a frame, in nanoseconds.|
 | layoutMeasureDuration  | number   | No  | No  | Duration of layout measurement in a frame, in nanoseconds.|
 | vsyncTimestamp | number   | No  | No  | Timestamp marking the start of the current frame, in nanoseconds.|
+| intendedVsyncTimestamp | number   | No   | Yes   | Expected start timestamp of the current frame, in nanoseconds. The default value is **undefined**.<br>**Since:** 26.1.0 <br>**Model restriction:** This API can be used only in the stage model. |
+| totalDuration | number   | No   | Yes   | Total time required to render this frame and send it to the display subsystem, in nanoseconds. The default value is **undefined**.<br>**Since:** 26.1.0 <br>**Model restriction:** This API can be used only in the stage model. |
+| animationDuration | number   | No   | Yes   | Time consumed by executing the animation callback in a frame, in nanoseconds. The default value is **undefined**.<br>**Since:** 26.1.0 <br>**Model restriction:** This API can be used only in the stage model. |
 
 ## Rect<sup>7+</sup>
 
@@ -143,9 +146,32 @@ In the avoid area, the application window content is obscured and does not respo
 >
 >  ![avoidArea](figures/avoidArea.png)
 
+## AvoidAreaInsets
+
+Avoid area insets of the window.
+
+The avoid area insets indicate the distances that the window content needs to avoid in the four directions (up, down, left, and right) due to the existence of the [avoid area](#avoidarea7).
+
+> **NOTE**
+>
+> The calculation of the avoid area insets does not include the avoid area of the [TYPE_KEYBOARD](arkts-apis-window-e.md#avoidareatype7) type.
+
+**Since**: 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.Window.SessionManager
+
+| Name   | Type | Read-Only | Optional | Description                         |
+| ------ | -------- | ---- | ---- | ---------------------------- |
+| top    | number   | No   | No   | Distance to avoid from the top of the window. Unit: px. The value must be an integer. |
+| left   | number   | No   | No   | Distance to avoid from the left of the window. Unit: px. The value must be an integer. |
+| right  | number   | No   | No   | Distance to avoid from the right of the window. Unit: px. The value must be an integer. |
+| bottom | number   | No   | No   | Distance to avoid from the bottom of the window. Unit: px. The value must be an integer. |
+
 ## UIEnvAvoidAreaVP<sup>23+</sup>
 
-Describes the information about the window avoidance area in units of vp, which requires careful attention during [immersive layout](../../windowmanager/immersive-window-feature.md#immersive-layout) adaptation.
+Describes the information about the window avoid area in units of vp, which requires careful attention during [immersive layout](../../windowmanager/immersive-window-feature.md#immersive-layout) adaptation.
 
 **System capability**: SystemCapability.Window.SessionManager
 
@@ -159,29 +185,29 @@ Describes the information about the window avoidance area in units of vp, which 
 
 ## UIEnvWindowAvoidAreaInfoPX<sup>23+</sup>
 
-Describes [environment variable](../../ui/arkts-env-system-property.md) data types for window avoidance areas of different types. All types of window avoidance areas are measured in px.
+Describes [environment variable](../../ui/arkts-env-system-property.md) data types for window avoid areas of different types. All types of window avoid areas are measured in px.
 
 **System capability**: SystemCapability.Window.SessionManager
 
 | Name      | Type     | Read-Only| Optional| Description              |
 | ---------- | ------------- | ---- | ---- | ------------------ |
-| statusBar            | [AvoidArea](#avoidarea7) | No  | No  | Avoidance area whose [AvoidAreaType](arkts-apis-window-e.md#avoidareatype7) is **TYPE_SYSTEM** type, in px.|
-| cutout               | [AvoidArea](#avoidarea7) | No  | No  | Avoidance area whose [AvoidAreaType](arkts-apis-window-e.md#avoidareatype7) is **TYPE_CUTOUT** type, in px.|
-| keyboard             | [AvoidArea](#avoidarea7) | No  | No  | Avoidance area whose [AvoidAreaType](arkts-apis-window-e.md#avoidareatype7) is **TYPE_KEYBOARD** type, in px.|
-| navigationIndicator  | [AvoidArea](#avoidarea7) | No  | No  | Avoidance area whose [AvoidAreaType](arkts-apis-window-e.md#avoidareatype7) is **TYPE_NAVIGATION_INDICATOR** type, in px.|
+| statusBar            | [AvoidArea](#avoidarea7) | No  | No  | Avoid area whose [AvoidAreaType](arkts-apis-window-e.md#avoidareatype7) is **TYPE_SYSTEM** type, in px.|
+| cutout               | [AvoidArea](#avoidarea7) | No  | No  | Avoid area whose [AvoidAreaType](arkts-apis-window-e.md#avoidareatype7) is **TYPE_CUTOUT** type, in px.|
+| keyboard             | [AvoidArea](#avoidarea7) | No  | No  | Avoid area whose [AvoidAreaType](arkts-apis-window-e.md#avoidareatype7) is **TYPE_KEYBOARD** type, in px.|
+| navigationIndicator  | [AvoidArea](#avoidarea7) | No  | No  | Avoid area whose [AvoidAreaType](arkts-apis-window-e.md#avoidareatype7) is **TYPE_NAVIGATION_INDICATOR** type, in px.|
 
 ## UIEnvWindowAvoidAreaInfoVP<sup>23+</sup>
 
-Describes [environment variable](../../ui/arkts-env-system-property.md) data types for window avoidance areas of different types. All types of window avoidance areas are measured in vp.
+Describes [environment variable](../../ui/arkts-env-system-property.md) data types for window avoid areas of different types. All types of window avoid areas are measured in vp.
 
 **System capability**: SystemCapability.Window.SessionManager
 
 | Name      | Type     | Read-Only| Optional| Description              |
 | ---------- | ------------- | ---- | ---- | ------------------ |
-| statusBar            | [UIEnvAvoidAreaVP](#uienvavoidareavp23) | No  | No  | Avoidance area whose [AvoidAreaType](arkts-apis-window-e.md#avoidareatype7) is **TYPE_SYSTEM** type, in vp.|
-| cutout               | [UIEnvAvoidAreaVP](#uienvavoidareavp23) | No  | No  | Avoidance area whose [AvoidAreaType](arkts-apis-window-e.md#avoidareatype7) is **TYPE_CUTOUT** type, in vp.|
-| keyboard             | [UIEnvAvoidAreaVP](#uienvavoidareavp23) | No  | No  | Avoidance area whose [AvoidAreaType](arkts-apis-window-e.md#avoidareatype7) is **TYPE_KEYBOARD** type, in vp.|
-| navigationIndicator  | [UIEnvAvoidAreaVP](#uienvavoidareavp23) | No  | No  | Avoidance area whose [AvoidAreaType](arkts-apis-window-e.md#avoidareatype7) is **TYPE_NAVIGATION_INDICATOR** type, in vp.|
+| statusBar            | [UIEnvAvoidAreaVP](#uienvavoidareavp23) | No  | No  | Avoid area whose [AvoidAreaType](arkts-apis-window-e.md#avoidareatype7) is **TYPE_SYSTEM** type, in vp.|
+| cutout               | [UIEnvAvoidAreaVP](#uienvavoidareavp23) | No  | No  | Avoid area whose [AvoidAreaType](arkts-apis-window-e.md#avoidareatype7) is **TYPE_CUTOUT** type, in vp.|
+| keyboard             | [UIEnvAvoidAreaVP](#uienvavoidareavp23) | No  | No  | Avoid area whose [AvoidAreaType](arkts-apis-window-e.md#avoidareatype7) is **TYPE_KEYBOARD** type, in vp.|
+| navigationIndicator  | [UIEnvAvoidAreaVP](#uienvavoidareavp23) | No  | No  | Avoid area whose [AvoidAreaType](arkts-apis-window-e.md#avoidareatype7) is **TYPE_NAVIGATION_INDICATOR** type, in vp.|
 
 ## Size<sup>7+</sup>
 
@@ -294,7 +320,7 @@ The actual window size limits applied are determined by the intersection of the 
 
 1. Window size limits configured by the application via [setWindowLimits](arkts-apis-window-Window.md#setwindowlimits11).
 2. Window size limits specified by the application via [StartOptions](../apis-ability-kit/js-apis-app-ability-startOptions.md#startoptions) when the application starts the window through [startAbility](../apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#startability-2). (This approach is supported since API version 17.)
-3. Window size limits configured by the application in [abilities in the module.json5 file](../../quick-start/module-configuration-file.md#abilities).
+3. Window size limits specified by the application in [abilities in the module.json5 file](../../quick-start/module-configuration-file.md#abilities).
 4. Default system limits (which vary depending on the product and window type).
 
 **System capability**: SystemCapability.Window.SessionManager
@@ -308,14 +334,15 @@ The actual window size limits applied are determined by the intersection of the 
 > - The default value is **0**, indicating that the property does not change.
 > - The lower bound of the effective range is the minimum height/width limited by the system.
 > - The upper bound of the effective range is the maximum height/width limited by the system.
+> - When the window is larger than the system maximum or smaller than the system minimum, it is automatically adjusted to the system-specified maximum or minimum value.
 
 | Name     | Type  | Read-Only| Optional| Description                                                         |
 | :-------- | :----- | :--- | :--- | :----------------------------------------------------------- |
-| maxWidth  | number | No   | Yes   | Maximum window width. <br>**Atomic service API:** This API can be used in atomic services since API version 12.<br>Before <!--RP3-->OpenHarmony 6.1<!--RP3End-->, this parameter is mandatory.<br>Since <!--RP3-->OpenHarmony 6.1<!--RP3End-->, this parameter is optional, and the default value is **0**. |
-| maxHeight | number | No   | Yes   | Maximum window height. <br>**Atomic service API:** This API can be used in atomic services since API version 12.<br>Before <!--RP3-->OpenHarmony 6.1<!--RP3End-->, this parameter is mandatory.<br>Since <!--RP3-->OpenHarmony 6.1<!--RP3End-->, this parameter is optional, and the default value is **0**. |
-| minWidth  | number | No   | Yes   | Minimum window width.<br>**Atomic service API:** This API can be used in atomic services since API version 12.<br>Before <!--RP3-->OpenHarmony 6.1<!--RP3End-->, this parameter is mandatory.<br>Since <!--RP3-->OpenHarmony 6.1<!--RP3End-->, this parameter is optional, and the default value is **0**. |
-| minHeight | number | No   | Yes   | Minimum window height. <br>**Atomic service API:** This API can be used in atomic services since API version 12.<br>Before <!--RP3-->OpenHarmony 6.1<!--RP3End-->, this parameter is mandatory.<br>Since <!--RP3-->OpenHarmony 6.1<!--RP3End-->, this parameter is optional, and the default value is **0**. |
-| pixelUnit<sup>22+</sup> | [PixelUnit](arkts-apis-window-e.md#pixelunit22) | No| Yes| Unit of the window size limits. The default value is **px**. The value can be **px** or **vp**.|
+| maxWidth  | number | No   | Yes   | Maximum window width. The default unit is px. <br>**Atomic service API:** This API can be used in atomic services since API version 12.<br>Before <!--RP3-->OpenHarmony 6.1<!--RP3End-->, this parameter is mandatory.<br>Since <!--RP3-->OpenHarmony 6.1<!--RP3End-->, this parameter is optional, and the default value is **0**. |
+| maxHeight | number | No   | Yes   | Maximum window height. The default unit is px. <br>**Atomic service API:** This API can be used in atomic services since API version 12.<br>Before <!--RP3-->OpenHarmony 6.1<!--RP3End-->, this parameter is mandatory.<br>Since <!--RP3-->OpenHarmony 6.1<!--RP3End-->, this parameter is optional, and the default value is **0**. |
+| minWidth  | number | No   | Yes   | Minimum window width. The default unit is px. <br>**Atomic service API:** This API can be used in atomic services since API version 12.<br>Before <!--RP3-->OpenHarmony 6.1<!--RP3End-->, this parameter is mandatory.<br>Since <!--RP3-->OpenHarmony 6.1<!--RP3End-->, this parameter is optional, and the default value is **0**. |
+| minHeight | number | No   | Yes   | Minimum window height. The default unit is px. <br>**Atomic service API:** This API can be used in atomic services since API version 12.<br>Before <!--RP3-->OpenHarmony 6.1<!--RP3End-->, this parameter is mandatory.<br>Since <!--RP3-->OpenHarmony 6.1<!--RP3End-->, this parameter is optional, and the default value is **0**. |
+| pixelUnit<sup>22+</sup> | [PixelUnit](arkts-apis-window-e.md#pixelunit22) | No | Yes | Unit of the window size limits. The default value is **px**. The value can be **px** or **vp**. |
 
 ## TitleButtonRect<sup>11+</sup>
 
@@ -443,6 +470,21 @@ Describes the parameters used when displaying a child window, the main window of
 | ------ | ------ | ---- | ---- |------------------------------------------ |
 | focusOnShow | boolean  |  No  |  Yes  | Whether the window automatically gains focus when [showWindow()](arkts-apis-window-Window.md#showwindow20) is called to display it. The value **true** indicates that the window automatically obtains focus, and **false** indicates the opposite. The default value is **true**. This parameter does not take effect for the main window. For a child window (with the modal attribute [isModal](#subwindowoptions11)) and a modal window [TYPE_DIALOG](arkts-apis-window-e.md#windowtype7), error code 1300004 is returned. |
 
+## WindowShowParams
+
+Window parameters when the application is shown.
+
+**Since**: 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.Window.SessionManager
+
+| Name   | Type   | Read-Only | Optional | Description                                       |
+| ------ | ------ | ---- | ---- |------------------------------------------ |
+| windowFocused | boolean  |  No  |  Yes  | Whether the window automatically obtains focus when it is displayed. The value **true** means the window automatically obtains focus when it is displayed, and **false** means the opposite. The default value is **true**.|
+| raiseTop | boolean  |  No  |  Yes  | Whether the window is automatically raised to the top when it is displayed. The value **true** means the window is automatically raised to the top when it is displayed, and **false** means the opposite. The default value is **true**.<br>**NOTE**<br>1. This parameter takes effect only on the main window of the application. To raise a subwindow to the top within the application, use [raiseToAppTop()](arkts-apis-window-Window.md#raisetoapptop14).<br>2. This parameter only adjusts the front-to-back hierarchy among the main windows of the application, and does not place the window above windows at a higher hierarchy (such as PiP windows and global floating windows). To pin a window to the top across applications, use [setWindowTopmost()](arkts-apis-window-Window.md#setwindowtopmost14).|
+
 ## WindowAnimationConfig<sup>20+</sup>
 
 Describes the configuration for window animation.
@@ -454,7 +496,7 @@ Describes the configuration for window animation.
 | Name    | Type                                                     | Read-Only| Optional| Description                                                        |
 | -------- | --------------------------------------------------------- | ---- | ---- |------------------------------------------------------------ |
 | curve    | [WindowAnimationCurve](arkts-apis-window-e.md#windowanimationcurve20)           |  No |  No  | Type of an animation curve.                                              |
-| duration | number                                                    |  No  |  Yes   | Duration for playing the animation, in milliseconds (ms).<br/>The value range is [0, 3000]. The default value is **0**, which means no animation is played.<br/>Whether it is required depends on the animation curve type. |
+| duration | number                                                    |  No  |  Yes   | Duration for playing the animation, in milliseconds (ms).<br/>The value range is [0, 3000]. If the value exceeds the range, error code 1300016 is returned. The default value is **0**, indicating that the animation is not played.<br/>Whether it is required depends on the animation curve type. |
 | param    | [WindowAnimationCurveParam](arkts-apis-window-t.md#windowanimationcurveparam20) |  No  |  Yes   | Animation curve parameter. Whether it is required depends on the animation curve type. If not set, it defaults to empty.                 |
 
 ## WindowSnapshotAnimationConfig
@@ -517,7 +559,7 @@ Describes the window transition animation.
 | Name   | Type                                             | Read-Only| Optional| Description                                                        |
 | ------- | ------------------------------------------------- | ---- | ---- |------------------------------------------------------------ |
 | config  | [WindowAnimationConfig](arkts-apis-window-i.md#windowanimationconfig20) |  No |  No  | Transition animation configuration.                                          |
-| opacity | number                                            |  No |  Yes  | Opacity of the window during the transition animation. If this parameter is set to **0**, the window is completely transparent. The default value is **1.0**. When the animation type is **WindowTransitionType.DESTROY**, this represents the opacity at the end of the animation. The value ranges from 0 to 1.0. The value is reset to **1.0** when the animation ends.|
+| opacity | number                                            |  No  |  Yes   | Opacity of the window during the transition animation. If this parameter is set to **0**, the window is completely transparent. The default value is **1.0**. When the animation type is **WindowTransitionType.DESTROY**, this represents the opacity at the end of the animation. The value range is [0, 1.0]. If the value is out of range, error code 1300016 is returned. The value is reset to **1.0** when the animation ends. <br/>This parameter is stored with float32 precision. The value obtained through [getWindowTransitionAnimation()](arkts-apis-window-Window.md#getwindowtransitionanimation20) may differ slightly from the input value due to precision truncation caused by double-to-float conversion in the system. |
 
 ## StartAnimationParams<sup>20+</sup>
 
@@ -525,7 +567,7 @@ Describes the parameters for the startup animation.
 
 The configuration is valid only for transitions between different abilities within the same application.
 
-The configuration is valid only full-screen applications.
+The configuration is valid only for full-screen applications.
 
 **Device behavior differences:** This API can be called properly on phones that are not working in [free windows mode](../../windowmanager/window-terminology.md#free-windows) and on tablets that are working in neither free windows mode nor desktop mode. On phones and tablets in free windows mode or desktop mode and other devices, calls to this API do not take effect or return an error.
 
@@ -543,9 +585,10 @@ Describes the window parameters during application startup.
 | ---------------- | ----------------------------------------------------------------------- | ---- | ---- | ------------------------------------------------------------ |
 | animationParams             | [StartAnimationParams](arkts-apis-window-i.md#startanimationparams20)                 | No  | Yes  | Parameters for the startup animation. The default value is **undefined**. If this parameter is not set, the default animation of the system is used.|
 | needAnimation<sup>23+</sup> | boolean | No | Yes | If this parameter is set to **true**, the system's default animation will be used. If this parameter is set to **false**, the window creation animation is disabled. This value takes effect for [freeform windows](../../windowmanager/window-terminology.md#freeform-window) only.<br>If this parameter is not set, it defaults to **undefined** and the system's default animation will be used.<br> **Model restriction:** This API can be used only in the stage model. |
-| minimizeOnStart| boolean | No | Yes | Whether the window starts in the minimized state.<br>**true** indicates that the current window starts in the minimized state, and **false** indicates that the window starts in the foreground. The default value is **false**.<br>This parameter takes effect only when it is passed between the processes within the same application. If the main window to be started is already in the foreground, passing **true** or **false** does not take effect and no error is reported. If the main window to be started is already in the background, passing **true** does not take effect and no error is reported, while passing **false** takes effect. If the main window is started for the first time, both **true** and **false** take effect.<br> **Device behavior differences:** This parameter can be used properly on PC/2-in-1 devices and on other devices in desktop mode. When used as an input parameter on other devices and in other modes, it does not take effect and no error is reported.<br> **Since:** 26.0.1 <br> **Model restriction:** This API can be used only in the stage model.|
-| excludeFromDock| boolean | No | Yes | Whether to hide the Dock icon and preview window.<br>**true** indicates that the current window hides the Dock icon and preview window, and **false** indicates that the window displays the Dock icon and preview window normally. The default value is **undefined**, which does not change the display of the Dock icon and preview window.<br>This parameter takes effect only when it is passed between the processes within the same application. The party to be started needs to add the application icon to the status bar. For details, see [Adding App Icons to the Status Bar](https://developer.huawei.com/consumer/en/doc/doccenter-capabilities/statusbar-extension-guide). The setting is invalid when the main window to be started is in the foreground.<br> **Device behavior differences:** This parameter can be used properly on PC/2-in-1 devices and on other devices in desktop mode. When used as an input parameter on other devices and in other modes, it does not take effect and no error is reported.<br> **Since:** 26.0.1 <br> **Model restriction:** This API can be used only in the stage model.|
-| excludeFromRecent| boolean | No | Yes | Whether to hide the preview window in the recent tasks view.<br>**true** indicates that the current window hides the preview window in the recent tasks view, and **false** indicates that the window displays the preview window in the recent tasks view normally. The default value is **undefined**, which does not change the display of the preview window in the recent tasks view.<br>This parameter takes effect only when it is passed between the processes within the same application. The party to be started needs to add the application icon to the status bar. For details, see [Adding App Icons to the Status Bar](https://developer.huawei.com/consumer/en/doc/doccenter-capabilities/statusbar-extension-guide). The setting is invalid when the main window to be started is in the foreground.<br>**Device behavior differences:** This parameter can be used properly on PC/2-in-1 devices and other devices in desktop mode. When used as an input parameter on other devices and in other modes, it does not take effect and no error is reported.<br> **Since:** 26.0.1 <br> **Model restriction:** This API can be used only in the stage model.|
+| minimizeOnStart| boolean | No | Yes | Whether the window starts in the minimized state.<br>**true** indicates that the current window starts in the minimized state, and **false** indicates that the window starts in the foreground. The default value is **false**.<br>This parameter takes effect only when it is passed between the processes within the same application. If the main window to be started is already in the foreground, passing **true** or **false** does not take effect and no error is reported. If the main window to be started is already in the background, passing **true** does not take effect and no error is reported, while passing **false** takes effect. If the main window is started for the first time, both **true** and **false** take effect.<br> **Device behavior differences:** This parameter can be used properly on PCs/2-in-1 devices and on other devices in desktop mode. When used as an input parameter on other devices and in other modes, it does not take effect and no error is reported.<br> **Since:** 26.0.1 <br> **Model restriction:** This API can be used only in the stage model.|
+| excludeFromDock| boolean | No | Yes | Whether to hide the dock bar icon and preview window.<br>**true** indicates that the current window hides the dock bar icon and preview window, and **false** indicates that the window displays the dock bar icon and preview window normally. The default value is **undefined**, which does not change the display of the dock bar icon and preview window.<br>This parameter takes effect only when it is passed between the processes within the same application. The party to be started needs to add the application icon to the status bar. The setting is invalid when the main window to be started is in the foreground.<br> **Device behavior differences:** This parameter can be used properly on PCs/2-in-1 devices and on other devices in desktop mode. When used as an input parameter on other devices and in other modes, it does not take effect and no error is reported.<br> **Since:** 26.0.1 <br> **Model restriction:** This API can be used only in the stage model.|
+| excludeFromRecent| boolean | No | Yes | Whether to hide the preview window in the recent tasks view.<br>**true** indicates that the current window hides the preview window in the recent tasks view, and **false** indicates that the window displays the preview window in the recent tasks view normally. The default value is **undefined**, which does not change the display of the preview window in the recent tasks view.<br>This parameter takes effect only when it is passed between the processes within the same application. The party to be started needs to add the application icon to the status bar. The setting is invalid when the main window to be started is in the foreground.<br>**Device behavior differences:** This parameter can be used properly on PCs/2-in-1 devices and other devices in desktop mode. When used as an input parameter on other devices and in other modes, it does not take effect and no error is reported.<br> **Since:** 26.0.1 <br> **Model restriction:** This API can be used only in the stage model.|
+| positionZ | [WindowPosition](arkts-apis-window-e.md#windowposition) | No | Yes | Window layer position, which can be set to **WindowPosition.TOP** or **WindowPosition.BOTTOM**. The default value is **WindowPosition.TOP**.<br> **Device behavior differences:** This parameter can be used properly on PCs/2-in-1 devices. When used as an input parameter on other devices, it does not take effect and no error is reported.<br> **Since:** 26.1.0 <br> **Model restriction:** This API can be used only in the stage model. |
 
 ## Callback<sup>15+</sup>
 
@@ -631,13 +674,14 @@ Describes the parameters used for creating a child window.
 | ---------- | ---- | ---- | ---- | ----------- |
 | title<sup>11+</sup>    | string | No| No| Title of the child window. The rightmost end of the title display area should not go past the leftmost end of the three-button area of the system. Any part that goes beyond will show as an ellipsis.<br>**Atomic service API:** This API can be used in atomic services since API version 12.     |
 | decorEnabled<sup>11+</sup> | boolean | No | No | Whether to show the title bar of the child window. The value **true** indicates yes, and the value **false** indicates no.<br>**Atomic service API:** This API can be used in atomic services since API version 12.       |
-| isModal<sup>12+</sup>    | boolean | No | Yes | Whether the modal property is enabled for the child window. It takes effect only when the independent child window property is not enabled for the child window, that is, when **zLevelAboveParentLoosened** is not set. **true** if enabled, **false** otherwise. The default value is **false**.<br>**Atomic service API:** This API can be used in atomic services since API version 12.      |
+| isModal<sup>12+</sup>    | boolean | No | Yes | Whether the modality property is enabled for the child window. It takes effect only when the independent child window property is not enabled for the child window, that is, when **zLevelAboveParentLoosened** is not set. **true** if enabled, **false** otherwise. The default value is **false**.<br>**Atomic service API:** This API can be used in atomic services since API version 12.      |
 | modalityType<sup>14+</sup>    | [ModalityType](arkts-apis-window-e.md#modalitytype14) | No | Yes | Modality type of the child window. It can be set and takes effect only when the modality property is enabled for the child window (that is, [isModal](#subwindowoptions11) is set to **true**). Otherwise, setting this parameter throws an exception (error code [401](../errorcode-universal.md#401-function-parameter-quantity-or-type-mismatch)). If not set, the default value is **WINDOW_MODALITY**.<br>**Atomic service API:** This API can be used in atomic services since API version 14.       |
 | windowRect<sup>18+</sup>    | [Rect](arkts-apis-window-i.md#rect7) | No | Yes | Rectangle of the child window. The size of the child window is limited. For details, see [resize()](arkts-apis-window-Window.md#resize9). If this parameter is not set and [showWindow()](arkts-apis-window-Window.md#showwindow9) is not called, the default value is **{left: 0, top: 0, width: 0, height: 0}**. For details, see [Subwindow Development](../../windowmanager/subwindow-guide.md).<br>**Atomic service API:** This API can be used in atomic services since API version 18.|
-| zLevel<sup>18+</sup>    | number | No | Yes | Z-level of the child window. This parameter is valid only when the modal property is not enabled for the child window, that is, **isModal** is not set. The value is an integer in the range [-10000, 10000]. Floating-point numbers will be rounded down. The default value is **0**.<br>**Atomic service API:** This API can be used in atomic services since API version 18.|
+| zLevel<sup>18+</sup>    | number | No | Yes | Z-level of the child window. This parameter is valid only when the modality property is not enabled for the child window, that is, when **isModal** is not set. The value is an integer in the range [-10000, 10000]. Floating-point numbers will be rounded down. The default value is **0**.<br>**Atomic service API:** This API can be used in atomic services since API version 18.|
 | maximizeSupported<sup>19+</sup>    | boolean | No | Yes | Whether the child window supports maximization. **true** if supported, **false** otherwise. The default value is **false**.<br>**Atomic service API:** This API can be used in atomic services since API version 19.<br> **Device behavior differences:** This parameter can be used properly on devices that support [freeform windows](../../windowmanager/window-terminology.md#freeform-window) and are in the freeform window state. On devices that do not support the freeform windows, the API call will neither take effect nor report an error when it is used as an input. On devices that support freeform windows but are not in the freeform window state, the API call will neither take effect nor report an error when it is used as an input, and the setting will take effect after the devices switch to the state.|
-| outlineEnabled<sup>20+</sup>    | boolean | No | Yes | Whether the child window displays an outline. **true** if displayed, **false** otherwise. The default value is **false**.<br>**Atomic service API:** This API can be used in atomic services since API version 20.<br> **Device behavior differences:** This parameter can be used properly on PC/2-in-1 devices and other devices in desktop mode. When it is used as an input parameter on other devices and in other modes, the corresponding API does not take effect and no error is reported.|
+| outlineEnabled<sup>20+</sup>    | boolean | No | Yes | Whether the child window displays an outline. **true** if displayed, **false** otherwise. The default value is **false**.<br>**Atomic service API:** This API can be used in atomic services since API version 20.<br> **Device behavior differences:** This parameter can be used properly on PCs/2-in-1 devices and other devices in desktop mode. When it is used as an input parameter on other devices and in other modes, the corresponding API does not take effect and no error is reported.|
 | zLevelAboveParentLoosened | boolean | No | Yes | Whether the child window is an [independent child window](../../windowmanager/window-type-overview.md#auxiliary-window). The value **true** indicates that the child window is an independent child window, and **false** indicates that the child window is not an independent child window. If not set, it defaults to **false**.<br>**Since:** 26.0.0 <br>**Atomic service API:** This API can be used in atomic services since API version 26.0.0.<br>**Model restriction:** This API can be used only in the stage model.|
+| bindDock | boolean | No | Yes | Whether to bind a subwindow to the dock bar. After binding, the dock bar displays the icon of the subwindow and shows a thumbnail preview on hover. This parameter takes effect only when [zLevelAboveParentLoosened](#subwindowoptions11) is set to **true**. The value **true** means to bind, and **false** means not to bind. The default value is **false**.<br>**Since:** 26.1.0 <br>**Model restriction:** This API can be used only in the stage model.|
 
 ## KeyFramePolicy<sup>20+</sup>
 

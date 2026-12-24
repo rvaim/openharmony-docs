@@ -6,7 +6,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=2c14f23cc27db79d98c822393a7cc28cffcc08a6 translatedAt=2026-09-23T02:07:50.019Z pushedAt=2026-09-24T06:00:14.199Z -->
+<!-- md-trans-meta sourceCommit=2f87b9dfe2b0c8123e363983479a312814a874c2 translatedAt=2026-12-15T12:02:28.990Z pushedAt=2026-12-16T07:52:36.379Z nl=1 -->
 
 Multicast DNS (MDNS) provides functions such as adding, removing, discovering, and resolving local services on a LAN.
 
@@ -52,7 +52,7 @@ For details about the error codes, see [MDNS Error Codes](errorcode-net-mdns.md)
 
 **Example**
 
-> **NOTE**
+> **NOTE** 
 >
 >In the examples in this document, **this.context** is used to obtain the **UIAbilityContext**, where **this** represents the **UIAbility** instance inherited from **UIAbility**. To use the capabilities provided by **UIAbilityContext** on a page, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -122,7 +122,7 @@ For details about the error codes, see [MDNS Error Codes](errorcode-net-mdns.md)
 
 **Example**
 
-> **NOTE**
+> **NOTE** 
 >
 >In the examples in this document, **this.context** is used to obtain the **UIAbilityContext**, where **this** represents the **UIAbility** instance inherited from **UIAbility**. To use the capabilities provided by **UIAbilityContext** on a page, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -186,7 +186,7 @@ For details about the error codes, see [MDNS Error Codes](errorcode-net-mdns.md)
 
 **Example**
 
-> **NOTE**
+> **NOTE** 
 >
 >In the examples in this document, **this.context** is used to obtain the **UIAbilityContext**, where **this** represents the **UIAbility** instance inherited from **UIAbility**. To use the capabilities provided by **UIAbilityContext** on a page, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -255,7 +255,7 @@ For details about the error codes, see [MDNS Error Codes](errorcode-net-mdns.md)
 
 **Example**
 
-> **NOTE**
+> **NOTE** 
 >
 >In the examples in this document, **this.context** is used to obtain the UIAbilityContext, where **this** represents the UIAbility instance inherited from UIAbility. To use the capabilities provided by UIAbilityContext on a page, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -317,7 +317,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 **Example**
 
-> **NOTE**
+> **NOTE** 
 >
 >In the examples in this document, **this.context** is used to obtain the UIAbilityContext, where **this** represents the UIAbility instance inherited from UIAbility. To use the capabilities provided by UIAbilityContext on a page, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -352,7 +352,7 @@ Resolves an MDNS service. This API uses an asynchronous callback to return the r
 |-------------|----------------------------------|-----------|-------------------------------------------------------------|
 | context     | Context                          | Yes      | Application context.<br>For details about the application context of the FA model, see [Context](../apis-ability-kit/js-apis-inner-app-context.md).<br>For details about the application context of the stage model, see [Context](../apis-ability-kit/js-apis-inner-application-context.md).|
 | serviceInfo | [LocalServiceInfo](#localserviceinfo)                 | Yes       |   MDNS service information.     |
-| callback | AsyncCallback\<[LocalServiceInfo](#localserviceinfo)> | Yes | Callback invoked to return the result. If the removal is successful, **error** is **undefined** and **data** is the parsed MDNS service information; otherwise, **error** is an error object. |
+| callback | AsyncCallback\<[LocalServiceInfo](#localserviceinfo)> | Yes | Callback function. On successful resolution, error is undefined and data is the resolved MDNS service information; otherwise, it is an error object. |
 
 **Error codes**
 
@@ -370,7 +370,7 @@ For details about the error codes, see [MDNS Error Codes](errorcode-net-mdns.md)
 
 **Example**
 
-> **NOTE**
+> **NOTE** 
 >
 >In the examples in this document, **this.context** is used to obtain the UIAbilityContext, where **this** represents the UIAbility instance inherited from UIAbility. To use the capabilities provided by UIAbilityContext on a page, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -439,7 +439,7 @@ For details about the error codes, see [MDNS Error Codes](errorcode-net-mdns.md)
 
 **Example**
 
-> **NOTE**
+> **NOTE** 
 >
 >In the examples in this document, **this.context** is used to obtain the UIAbilityContext, where **this** represents the UIAbility instance inherited from UIAbility. To use the capabilities provided by UIAbilityContext on a page, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -484,7 +484,7 @@ Searches for MDNS services on the LAN.
 
 **Example**
 
-> **NOTE**
+> **NOTE** 
 >
 >In the examples in this document, **this.context** is used to obtain the UIAbilityContext, where **this** represents the UIAbility instance inherited from UIAbility. To use the capabilities provided by UIAbilityContext on a page, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -515,7 +515,7 @@ Stops searching for MDNS services on the LAN.
 
 **Example**
 
-> **NOTE**
+> **NOTE** 
 >
 > In the examples in this document, **this.context** is used to obtain the **UIAbilityContext**, where **this** represents a **UIAbility** instance inherited from **UIAbility**. To use the capabilities provided by **UIAbilityContext** in a page, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -553,7 +553,7 @@ Subscribes to the notification for starting to listen for MDNS services.
 
 **Example**
 
-> **NOTE**
+> **NOTE** 
 >
 > In the examples in this document, **this.context** is used to obtain the **UIAbilityContext**, where **this** represents a **UIAbility** instance inherited from **UIAbility**. To use the capabilities provided by **UIAbilityContext** in a page, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -595,7 +595,7 @@ Disables listening for **discoveryStart** events.
 
 **Example**
 
-> **NOTE**
+> **NOTE** 
 >
 > In the examples in this document, **this.context** is used to obtain the **UIAbilityContext**, where **this** represents a **UIAbility** instance inherited from **UIAbility**. To use the capabilities provided by **UIAbilityContext** in a page, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -641,7 +641,7 @@ Enables listening for **discoveryStop** events.
 
 **Example**
 
-> **NOTE**
+> **NOTE** 
 >
 > In the examples in this document, **this.context** is used to obtain the **UIAbilityContext**, where **this** represents a **UIAbility** instance inherited from **UIAbility**. To use the capabilities provided by **UIAbilityContext** in a page, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -683,7 +683,7 @@ Disables listening for **discoveryStop** events.
 
 **Example**
 
-> **NOTE**
+> **NOTE** 
 >
 > In the examples in this document, **this.context** is used to obtain the **UIAbilityContext**, where **this** represents a **UIAbility** instance inherited from **UIAbility**. To use the capabilities provided by **UIAbilityContext** in a page, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -729,7 +729,7 @@ Enables listening for **serviceFound** events.
 
 **Example**
 
-> **NOTE**
+> **NOTE** 
 >
 > In the examples in this document, **this.context** is used to obtain the **UIAbilityContext**, where **this** represents a **UIAbility** instance inherited from **UIAbility**. To use the capabilities provided by **UIAbilityContext** in a page, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -774,7 +774,7 @@ Disables listening for **serviceFound** events.
 
 **Example**
 
-> **NOTE**
+> **NOTE** 
 >
 > In the examples in this document, **this.context** is used to obtain the **UIAbilityContext**, where **this** represents a **UIAbility** instance inherited from **UIAbility**. To use the capabilities provided by **UIAbilityContext** in a page, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -823,7 +823,7 @@ Enables listening for **serviceLost** events.
 
 **Example**
 
-> **NOTE**
+> **NOTE** 
 >
 > In the examples in this document, **this.context** is used to obtain the **UIAbilityContext**, where **this** represents a **UIAbility** instance inherited from **UIAbility**. To use the capabilities provided by **UIAbilityContext** in a page, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -865,7 +865,7 @@ Disables listening for **serviceLost** events.
 
 **Example**
 
-> **NOTE**
+> **NOTE** 
 >
 > In the examples in this document, **this.context** is used to obtain the **UIAbilityContext**, where **this** represents a **UIAbility** instance inherited from **UIAbility**. To use the capabilities provided by **UIAbilityContext** in a page, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 

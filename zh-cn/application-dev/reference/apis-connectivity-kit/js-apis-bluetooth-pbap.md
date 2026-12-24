@@ -7,7 +7,7 @@
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
 
-本模块提供基于电话簿访问协议（Phone Book Access Profile，[PBAP](../../connectivity/bluetooth/terminology.md#pbap)）的蓝牙电话簿访问能力，支持创建[PSE](../../connectivity/bluetooth/terminology.md#pse)服务端实例、获取设备间蓝牙电话簿服务连接状态等，适用于本端设备作为PSE对外提供电话簿访问服务的场景，可帮助开发者快速实现蓝牙电话簿的共享与连接管理功能。
+本模块提供基于电话簿访问协议（Phone Book Access Profile，[PBAP](../../connectivity/bluetooth/terminology.md#phone-book-access-profile-pbap蓝牙电话簿访问协议)）的蓝牙电话簿访问能力，支持创建[PSE](../../connectivity/bluetooth/terminology.md#phone-book-server-equipment-pse电话簿服务端)服务端实例、获取设备间蓝牙电话簿服务连接状态等，适用于本端设备作为PSE对外提供电话簿访问服务的场景，可帮助开发者快速实现蓝牙电话簿的共享与连接管理功能。
 
 > **说明：**
 >
@@ -35,7 +35,7 @@ type BaseProfile = baseProfile.BaseProfile
 
 createPbapServerProfile(): PbapServerProfile
 
-创建蓝牙电话簿访问协议中的[PSE](../../connectivity/bluetooth/terminology.md#pse)实例。通过该实例可使用本端作为PSE设备的接口，如：获取本端和其他设备间的蓝牙电话簿服务连接状态。典型使用场景包括：车载蓝牙系统访问手机电话簿、跨设备联系人同步等需要本端作为电话簿服务端的场景。
+创建蓝牙电话簿访问协议中的[PSE](../../connectivity/bluetooth/terminology.md#phone-book-server-equipment-pse电话簿服务端)实例。通过该实例可使用本端作为PSE设备的接口，如：获取本端和其他设备间的蓝牙电话簿服务连接状态。典型使用场景包括：车载蓝牙系统访问手机电话簿、跨设备联系人同步等需要本端作为电话簿服务端的场景。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
@@ -43,7 +43,7 @@ createPbapServerProfile(): PbapServerProfile
 
 | 类型                            | 说明         |
 | ----------------------------- | ---------- |
-|PbapServerProfile | 返回PSE实例。<br>- 该类继承于[BaseProfile](#baseprofile)，因此可以使用其父类中的方法。<br>- 和该实例角色相对应的是[PCE](../../connectivity/bluetooth/terminology.md#pce)角色。 |
+|PbapServerProfile | 返回PSE实例。<br>- 该类继承于[BaseProfile](#baseprofile)，因此可以使用其父类中的方法。<br>- 和该实例角色相对应的是[PCE](../../connectivity/bluetooth/terminology.md#phone-book-client-equipment-pce电话簿客户端)角色。 |
 
 **错误码**：
 
@@ -72,7 +72,7 @@ try {
 
 createPbapClientProfile(): PbapClientProfile
 
-创建蓝牙电话簿访问协议中的[PCE](../../connectivity/bluetooth/terminology.md#pce)实例。通过该实例可使用本端作为PCE设备时提供的接口，如：获取电话簿同步状态、订阅电话簿同步状态变化事件等。典型使用场景包括：车载蓝牙系统作为PCE访问手机电话簿、跨设备联系人同步等。
+创建蓝牙电话簿访问协议中的[PCE](../../connectivity/bluetooth/terminology.md#phone-book-client-equipment-pce电话簿客户端)实例。通过该实例可使用本端作为PCE设备时提供的接口，如：获取电话簿同步状态、订阅电话簿同步状态变化事件等。典型使用场景包括：车载蓝牙系统作为PCE访问手机电话簿、跨设备联系人同步等。
 
 **起始版本**： 26.0.1
 
@@ -84,7 +84,7 @@ createPbapClientProfile(): PbapClientProfile
 
 | 类型                            | 说明         |
 | ----------------------------- | ---------- |
-|PbapClientProfile | 返回PCE实例。<br>- 该类继承于[BaseProfile](#baseprofile)，因此可以使用其父类中的方法。<br>- 和该实例角色相对应的是[PSE](../../connectivity/bluetooth/terminology.md#pse)角色。 |
+|PbapClientProfile | 返回PCE实例。<br>- 该类继承于[BaseProfile](#baseprofile)，因此可以使用其父类中的方法。<br>- 和该实例角色相对应的是[PSE](../../connectivity/bluetooth/terminology.md#phone-book-server-equipment-pse电话簿服务端)角色。 |
 
 **错误码**：
 

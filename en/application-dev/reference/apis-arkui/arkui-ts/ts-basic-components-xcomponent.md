@@ -5,6 +5,7 @@
 <!--Designer: @dutie123-->
 <!--Tester: @sally__-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=aceb0ca3c7aa7982c91193c4b9999e2758e9e845 translatedAt=2026-12-23T03:19:42.478Z pushedAt=2026-12-23T08:42:33.544Z nl=1 -->
 
 **XComponent** provides a surface for graphics rendering and media data input into the view. This component embeds the surface into the view, allowing you to customize the position and size of the surface. It also supports AI image analysis, HDR video brightness adjustment, privacy protection against screen capture and recording, and canvas drawing. This component is suitable for scenarios that require high-performance rendering and media content display, such as video playback, camera preview, game rendering, and AI-based image recognition. For details, see [Custom Rendering (XComponent)](../../../ui/napi-xcomponent-guidelines.md).
 
@@ -68,7 +69,7 @@ This API is deprecated since API version 12. You are advised to use [XComponent(
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name     | Type                                     | Mandatory| Description                                                        |
 | ----------- | --------------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -87,7 +88,7 @@ XComponent(value: {id: string, type: string, libraryname?: string, controller?: 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name     | Type                                     | Mandatory| Description                                                        |
 | ----------- | --------------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -109,7 +110,7 @@ Defines the options of the **XComponent**.
 | Name| Type| Read-Only| Optional| Description|
 | -------- | -------- | -------- | -------- | -------- |
 | type | [XComponentType](ts-appendix-enums.md#xcomponenttype10)         | No| No  | Type of the component.|
-| controller | [XComponentController](#xcomponentcontroller) | No| No| Controller bound to the component, which can be used to invoke methods of the component. This parameter is effective only when **type** is **SURFACE** or **TEXTURE**.|
+| controller | [XComponentController](#xcomponentcontroller) | No | No | Controller bound to the component, which can be used to invoke methods of the component. This parameter is effective only when **type** is **SURFACE** or **TEXTURE**. |
 | imageAIOptions | [ImageAIOptions](ts-image-common.md#imageaioptions12) | No| Yes| AI analysis options for the component, which can be used to set the analysis type or bind an analysis controller. This parameter is effective only when **type** is **SURFACE** or **TEXTURE**. If this parameter is not set, no AI analysis option is configured. You can use the **enableAnalyzer** attribute to enable AI analysis separately.|
 
 ## NativeXComponentParameters<sup>19+</sup>
@@ -244,6 +245,83 @@ The mapping is as follows.
 | brightness | number | Yes  | Brightness of HDR content.<br>Default value: **1.0**.<br>The value range is [0.0, 1.0]. Values below 0.0 are clamped to **0.0**, values above 1.0 are clamped to **1.0**, and all other invalid values default to **1.0**.<br>A value of **0.0** means the content is displayed at SDR brightness, while **1.0** represents the maximum permitted HDR brightness level.|
 | type | [HdrType](#hdrtype24)| No  | HDR type when HDR content is displayed.<br>Default value: **HdrType.DEFAULT**|
 
+### bufferQueueCount
+
+bufferQueueCount(count: number)
+
+Sets the buffer queue size of **XComponent**. If this API is not called, the default size is **5**.
+
+The surface held by **XComponent** renders to the screen through a buffer queue: the producer side (application, camera, player, etc.) submits rendered content to the buffer queue, and the system rendering side obtains the buffer from the queue and displays it on the screen. The buffer queue size determines the number of buffers that can flow simultaneously in the rendering pipeline:
+
+- A smaller queue results in lower latency from production to display and less memory usage, and is suitable for scenarios sensitive to display latency, such as camera preview and screen casting.
+- A larger queue provides more ample rendering buffering, which better absorbs frame rate fluctuations on the producer side, and is suitable for scenarios that require high smoothness but are insensitive to latency, such as video playback.
+
+This attribute supports dynamic modification at runtime: after the component is created, the buffer queue size can be switched dynamically based on the usage scenario. For example, when video playback is switched to camera preview, the queue can be reduced to lower display latency; when camera preview is switched to video playback, the queue can be increased to obtain more ample rendering buffering.
+
+> **NOTE**
+>
+> Changing the buffer queue size during buffer rotation may cause frame loss. It is recommended to briefly stop rendering submission on the producer side before and after the switch to reduce frame loss.
+
+**Since**: 26.1.0
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Parameters**
+
+| Name  | Type   | Mandatory| Description                  |
+| -------- | ------- | ---- | ---------------------- |
+| count | number | Yes  | Buffer queue size.<br>Value range: [2, 5]. A value greater than 5 is treated as **5**, a value less than 2 is treated as **2**, and a non-integer value is treated as the default value **5**.|
+
+### enableSurfaceVisibilityLifecycle
+
+enableSurfaceVisibilityLifecycle(isVisibilityLifecycle: Optional\<boolean\>)
+
+Enables the surface visibility lifecycle for **XComponent**. If this API is not called, the surface visibility lifecycle is disabled by default.
+
+By default, the surface lifecycle callbacks held by **XComponent** are triggered when the component is mounted and unmounted. After this feature is enabled, the surface lifecycle callbacks are triggered when the visibility of the component changes: the [onSurfaceDestroyed](#onsurfacedestroyed12) callback is triggered when the component becomes invisible, and the [onSurfaceCreated](#onsurfacecreated12) callback is triggered when the component becomes visible again. You can release surface resources when the component is not displayed to reduce memory usage.
+
+> **NOTE** 
+>
+> Visibility changes include modification of the **visibility** attribute, mounting and unmounting of the component, the component moving out of or into the visible area of the screen, foreground/background switching of the application window, and the scenario where the PC application window is completely covered by a fully opaque upper-layer window.
+
+**Since**: 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Parameters**
+
+| Name   | Type    | Mandatory | Description                   |
+| -------- | ------- | ---- | ---------------------- |
+| isVisibilityLifecycle | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | Yes   | Whether to enable the surface visibility lifecycle.<br>**true**: enabled, and the surface lifecycle callbacks follow the visibility changes of the component. **false**: disabled, and the surface lifecycle callbacks follow the mounting and unmounting of the component. If **undefined** is passed in, it is processed as **false**. |
+
+**Example**
+
+```ts
+// xxx.ets
+@Entry
+@Component
+struct Index {
+  build() {
+    Column({ space: 20 }) {
+      XComponent({ id: 'enableSurfaceVisibilityLifecycle', type: XComponentType.SURFACE, libraryname: 'nativerender' })
+        // Enable the surface visibility lifecycle. Destroy the surface when the component is invisible, and create the surface when it becomes visible again.
+        .enableSurfaceVisibilityLifecycle(true)
+        .width('90%')
+        .height('40%')
+    }
+    .width('100%')
+    .height('100%')
+    .justifyContent(FlexAlign.Center)
+  }
+}
+```
+
 ## HdrType<sup>24+</sup>
 
 Enumerates HDR rendering types for content.
@@ -260,7 +338,7 @@ Enumerates HDR rendering types for content.
 
 Since API version 12, the [universal events](ts-component-general-events.md) are supported when **type** is set to **SURFACE** or **TEXTURE**.
 
-> **NOTE**
+> **NOTE** 
 >
 > When the **libraryname** parameter is set, [click events](ts-universal-events-click.md), [touch events](ts-universal-events-touch.md), [show/hide events](ts-universal-events-show-hide.md), [key events](ts-universal-events-key.md), [focus events](ts-universal-focus-event.md), and [mouse events](ts-universal-mouse-key.md) only respond to event APIs on the C API side.
 
@@ -318,7 +396,7 @@ Triggered when the native loading of the **XComponent** is complete. This event 
 
 | Name  | Type  | Mandatory  | Description                                      |
 | ----- | ------ | ---- | ---------------------------------------- |
-| event | object | No   | Context of the **XComponent** object. The APIs contained in the context are defined at the native layer by developers. This parameter is passed when you need to use the methods defined at the native layer in the callback. If this parameter is not passed, the context object cannot be obtained in the callback.|
+| event | object | No    | Context of the **XComponent** object. The APIs contained in the context are defined by you at the native layer. This parameter is passed when you need to use the methods defined at the native layer in the callback. If this parameter is not passed, the context object cannot be obtained in the callback. |
 
 ## XComponentController
 
@@ -369,25 +447,27 @@ Obtains the ID of the surface held by the **XComponent**. This API works only wh
 ```ts
 // xxx.ets
 
-@Entry
-  @Component
-  struct Index {
-    myXComponentController: XComponentController = new XComponentController();
+class MyXComponentController extends XComponentController {
+  onSurfaceCreated(surfaceId: string): void {
+    console.info("XComponent SurfaceId: " + this.getXComponentSurfaceId());
+  }
+}
 
-    build() {
-      Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center }) {
-        XComponent({
-          type: XComponentType.SURFACE,
-          controller: this.myXComponentController
-        })
-          .onLoad(() => {
-            let surfaceId: string = this.myXComponentController.getXComponentSurfaceId();
-            console.info("XComponent SurfaceId: " + surfaceId);
-          })
-      }
+@Entry
+@Component
+struct Index {
+  myXComponentController: XComponentController = new MyXComponentController();
+
+  build() {
+    Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center }) {
+      XComponent({
+        type: XComponentType.SURFACE,
+        controller: this.myXComponentController
+      })
     }
   }
-  ```
+}
+```
 
 ### setXComponentSurfaceSize<sup>(deprecated)</sup>
 
@@ -779,12 +859,11 @@ You can preview how this component looks on a real device, but not in DevEco Stu
 
 This example shows how to use the **enableAnalyzer** attribute to enable the AI image analyzer. You can use **XComponentController** to start or stop the AI image analyzer.
 
-<!--RP1-->
 > **NOTE**
 >
-> For details about how to implement the rendering logic (functions related to **nativeRender**), see [ArkTS XComponent Example](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkUISample/ArkTSXComponent).
-<!--RP1End-->
+> For details about how to implement the rendering logic (functions related to nativeRender), see [Custom Rendering (XComponent) Development Example](../../../ui/napi-xcomponent-guidelines.md#development-example).
 
+<!--code_no_check-->
 ```ts
 // xxx.ets
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -915,16 +994,23 @@ This example shows how to use **setXComponentSurfaceRotation** to lock the surfa
 
 > **NOTE**
 >
-> For details about how to implement the rendering logic (functions related to **nativeRender**), see <!--RP2-->[ArkTS XComponent Example](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkUISample/ArkTSXComponent).<!--RP2End-->
+> For details about how to implement the rendering logic (functions related to nativeRender), see [Custom Rendering (XComponent) Development Example](../../../ui/napi-xcomponent-guidelines.md#development-example).
 
+<!--code_no_check-->
 ```ts
 // xxx.ets
 import nativeRender from 'libnativerender.so';
 
 class MyXComponentController extends XComponentController {
+  isLock: boolean = true;
+
   onSurfaceCreated(surfaceId: string): void {
     console.info(`onSurfaceCreated surfaceId: ${surfaceId}`);
     nativeRender.SetSurfaceId(BigInt(surfaceId));
+    let surfaceRotation: SurfaceRotationOptions = { lock: this.isLock };
+    this.setXComponentSurfaceRotation(surfaceRotation);
+    console.info("Surface getXComponentSurfaceRotation lock = " +
+    this.getXComponentSurfaceRotation().lock);
   }
 
   onSurfaceChanged(surfaceId: string, rect: SurfaceRect): void {
@@ -941,10 +1027,9 @@ class MyXComponentController extends XComponentController {
 @Entry
 @Component
 struct Index {
-  @State isLock: boolean = true;
   @State xcWidth: number = 500;
   @State xcHeight: number = 700;
-  myXComponentController: XComponentController = new MyXComponentController();
+  myXComponentController: MyXComponentController = new MyXComponentController();
 
   build() {
     Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Center, justifyContent: FlexAlign.Start }) {
@@ -953,12 +1038,6 @@ struct Index {
         type: XComponentType.SURFACE,
         controller: this.myXComponentController
       })
-        .onLoad(() => {
-          let surfaceRotation: SurfaceRotationOptions = { lock: this.isLock };
-          this.myXComponentController.setXComponentSurfaceRotation(surfaceRotation);
-          console.info("Surface getXComponentSurfaceRotation lock = " +
-          this.myXComponentController.getXComponentSurfaceRotation().lock);
-        })
         .width(this.xcWidth)
         .height(this.xcHeight)
       Button("Draw")
@@ -979,39 +1058,43 @@ From API version 20, this example demonstrates how to return a canvas object by 
 // xxx.ets
 import { drawing } from '@kit.ArkGraphics2D';
 
+class MyXComponentController extends XComponentController {
+  private mCanvas: DrawingCanvas | null = null;
+
+  onSurfaceCreated(surfaceId: string): void {
+    this.mCanvas = this.lockCanvas();
+    if (this.mCanvas) {
+      this.mCanvas.drawColor(255, 240, 250, 255); // Before each drawing operation, the entire XComponent area must be fully redrawn. This API can be used to achieve this.
+      const brush = new drawing.Brush(); // Create a brush object.
+      brush.setColor({ // Set the color of the brush.
+        alpha: 255,
+        red: 39,
+        green: 135,
+        blue: 217
+      });
+      this.mCanvas.attachBrush(brush); // Attach the brush to the canvas.
+      this.mCanvas.drawRect({ // Draw a rectangle.
+        left: 300,
+        right: 800,
+        top: 100,
+        bottom: 800
+      });
+      this.mCanvas.detachBrush(); // Detach the brush from the canvas.
+      this.unlockCanvasAndPost(this.mCanvas);
+    }
+  }
+}
+
 @Entry
 @Component
 struct Index {
-  private xcController: XComponentController = new XComponentController();
-  private mCanvas: DrawingCanvas | null = null;
+  private xcController: XComponentController = new MyXComponentController();
 
   build() {
     Column() {
       XComponent({ type: XComponentType.SURFACE, controller: this.xcController })
         .width("80%")
         .height("80%")
-        .onLoad(() => {
-          this.mCanvas = this.xcController.lockCanvas();
-          if (this.mCanvas) {
-            this.mCanvas.drawColor(255, 240, 250, 255); // Before each drawing operation, the entire XComponent area must be fully redrawn. This API can be used to achieve this.
-            const brush = new drawing.Brush(); // Create a brush object.
-            brush.setColor({ // Set the color of the brush.
-              alpha: 255,
-              red: 39,
-              green: 135,
-              blue: 217
-            });
-            this.mCanvas.attachBrush(brush); // Attach the brush to the canvas.
-            this.mCanvas.drawRect({ // Draw a rectangle.
-              left: 300,
-              right: 800,
-              top: 100,
-              bottom: 800
-            });
-            this.mCanvas.detachBrush(); // Detach the brush from the canvas.
-            this.xcController.unlockCanvasAndPost(this.mCanvas);
-          }
-        })
     }
     .height('100%')
     .width('100%')
@@ -1027,37 +1110,36 @@ From API version 20, building upon Example 3, the **setXComponentSurfaceRect** A
 ```ts
 // xxx.ets
 import { display } from '@kit.ArkUI';
-@Entry
-@Component
-struct Index {
-  private xcController: XComponentController = new XComponentController();
+
+class MyXComponentController extends XComponentController {
   private mCanvas: DrawingCanvas | null = null;
-  @State screenWidth: number = 0;
-  @State screenHeight:number = 0;
-  aboutToAppear() {
+
+  onSurfaceCreated(surfaceId: string): void {
     try {
       const displayClass = display.getDefaultDisplaySync();
-      this.screenWidth = displayClass.width;
-      this.screenHeight = displayClass.height;
+      // Set the surface size. If the size is too large, the drawing time may be long.
+      this.setXComponentSurfaceRect({surfaceWidth: displayClass.width, surfaceHeight: displayClass.height, offsetX: 0, offsetY: 0});
     } catch (error) {
       console.error(`Failed to get default display. Code: ${error.code}, message: ${error.message}`);
     }
+    this.mCanvas = this.lockCanvas();
+    if (this.mCanvas) {
+      this.mCanvas.drawColor(255, 39, 135, 217); // Before each drawing operation, the entire XComponent area must be fully redrawn. This API can be used to achieve this.
+      this.unlockCanvasAndPost(this.mCanvas);
+    }
   }
+}
+
+@Entry
+@Component
+struct Index {
+  private xcController: XComponentController = new MyXComponentController();
 
   build() {
     Column() {
       XComponent({ type: XComponentType.SURFACE, controller: this.xcController })
         .width('100%')
         .height('100%')
-        .onLoad(() => {
-          // Set the surface size. If the size is too large, the drawing time may be long.
-          this.xcController.setXComponentSurfaceRect({surfaceWidth: this.screenWidth, surfaceHeight: this.screenHeight, offsetX: 0, offsetY: 0});
-          this.mCanvas = this.xcController.lockCanvas();
-          if (this.mCanvas) {
-            this.mCanvas.drawColor(255, 39, 135, 217); // Before each drawing operation, the entire XComponent area must be fully redrawn. This API can be used to achieve this.
-            this.xcController.unlockCanvasAndPost(this.mCanvas);
-          }
-        })
         .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM]);
     }
     .height('100%')
@@ -1073,8 +1155,9 @@ In API version 22 and later versions, this example calls the [setXComponentSurfa
 
 > **NOTE**
 >
-> For details about how to implement the rendering logic (functions related to **nativeRender**), see <!--RP2-->[ArkTS XComponent Example](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkUISample/ArkTSXComponent).<!--RP2End-->
+> For details about how to implement the rendering logic (functions related to nativeRender), see [Custom Rendering (XComponent) Development Example](../../../ui/napi-xcomponent-guidelines.md#development-example).
 
+<!--code_no_check-->
 ```ts
 // xxx.ets
 import nativeRender from 'libnativerender.so'; // Custom own .so file implementation (see the preceding note for details).
@@ -1170,3 +1253,45 @@ struct Index {
 ```
 
 ![Example of setXComponentSurfaceConfig](./figures/surfaceConfig.jpeg)
+
+### Example 6: Setting the Buffer Queue Size of XComponent
+
+This example shows how to use the [bufferQueueCount](#bufferqueuecount) attribute to set the buffer queue size of **XComponent** and demonstrates dynamic switching at runtime: in latency-sensitive scenarios such as camera preview and screen casting, you can reduce the buffer queue to lower the latency from frame production to display and reduce memory usage; in scenarios that require high smoothness, such as video playback, you can keep the default value to obtain a more sufficient rendering buffer.
+
+Since API version 26.1.0, the **bufferQueueCount** attribute is added.
+
+```ts
+// xxx.ets
+@Entry
+@Component
+struct Index {
+  @State isLowLatency: boolean = false;
+  @State queueSize: number = 5; // Size of the buffer queue. The default value is 5.
+  xComponentController: XComponentController = new XComponentController();
+
+  build() {
+    Column({ space: 20 }) {
+      XComponent({ type: XComponentType.SURFACE, controller: this.xComponentController })
+        // Set the buffer queue size based on the scenario. Value range: [2, 5]. Values greater than 5 are treated as 5, and values less than 2 are treated as 2.
+        // A smaller queue results in lower display latency, while a larger queue provides more rendering buffer.
+        .bufferQueueCount(this.queueSize)
+        .width('90%')
+        .height('40%')
+
+      Row({ space: 8 }) {
+        Toggle({ type: ToggleType.Switch, isOn: this.isLowLatency })
+          .onChange((isOn: boolean) => {
+            this.isLowLatency = isOn;
+            // The buffer queue size can be dynamically changed at runtime.
+            // Note: Changing the buffer queue size during buffer rotation may cause frame loss.
+            this.queueSize = isOn ? 2 : 5;
+          })
+        Text(this.isLowLatency ? 'Low-latency mode (buffer queue size: 2)' : 'Standard mode (buffer queue size: 5)')
+      }
+    }
+    .width('100%')
+    .height('100%')
+    .justifyContent(FlexAlign.Center)
+  }
+}
+```

@@ -6,7 +6,7 @@
 <!--Designer: @zhangboren-->
 <!--Tester: @TerryTsao-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=79e4597a11fe0470e85a7a6ec526decbb0cbcff4 translatedAt=2026-07-15T07:37:13.627Z pushedAt=2026-07-15T10:11:21.077Z -->
+<!-- md-trans-meta sourceCommit=ffc46ac87c68e37f20f04e1c8a7faac1b65e6d80 translatedAt=2026-12-23T03:22:27.371Z pushedAt=2026-12-23T08:52:15.885Z nl=1 -->
 
 **\@SyncMonitor** is used for [state management V2](../../../ui/state-management/arkts-state-management-overview.md#state-management-v2) to synchronously listen to the changes of state variables, enabling deep listening for state variables. It is applicable to scenarios where precise listening to deep state changes, such as changes in nested object properties and in elements in an array, is required. This addresses the issue that traditional listening methods cannot detect changes in deep-level properties, thereby improving the accuracy of state management and development efficiency.
 
@@ -20,15 +20,13 @@ For details, see [@SyncMonitor Decorator: Synchronous Listening for Value Change
 
 const SyncMonitor: MonitorDecorator
 
+The type of the **@SyncMonitor** decorator is [MonitorDecorator](./ts-state-management-monitor.md#monitordecorator).
+
 **Atomic service API**: This API can be used in atomic services since API version 23.
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Model restriction:** This API can be used only in the stage model.
-
-| Type    | Description                                        |
-| -------- | -------------------------------------------- |
-| [MonitorDecorator](./ts-state-management-monitor.md#monitordecorator) | **@SyncMonitor** decorator type.|
 
 **Error codes**
 
@@ -36,7 +34,7 @@ For details about the error codes, see [State Management Error Codes](../errorco
 
 | ID| Error Message            |
 | -------- | -------------------- |
-| 130001   | The path is invalid. |
+| 130001   | @SyncMonitor failed to initialize, path type not valid, path(s) must be of type string |
 
 **Example:**
 

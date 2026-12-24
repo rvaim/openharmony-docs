@@ -12,7 +12,7 @@ status: active
 <!--Designer: @zhanganxiang1-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=11c336dabcaf9bcc19fbd2fb15c84da588750798 translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
+<!-- md-trans-meta sourceCommit=3d16b4837b3205a24e38d010c49cee7bec8a8275 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 When an app outputs audio, the system automatically matches the corresponding output device based on the audio stream type. If the system output device does not meet the app's requirements, the app can implement audio output device routing switch through `AVCastPicker` or `setDefaultOutputDevice`. When an external audio device (such as a Bluetooth headset or a wired headset) is connected, the app can also force media output to switch to the speaker through `setMediaOutputDevice`.
 
@@ -75,8 +75,8 @@ Starting from API version 12, apps can use the [setDefaultOutputDevice](../../re
 
    > **NOTE**
    >
-   > - AudioRenderer operates at the stream level. Therefore, the default audio output device set via this API take effect only for the current stream.
-   > - This API has a lower priority than [setDefaultOutputDevice](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setdefaultoutputdevice20) of AudioSessionManager. If [setDefaultOutputDevice](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setdefaultoutputdevice20) of AudioSessionManager has been used to set the default audio output device, the settings made via this API does not take effect.
+   > - AudioRenderer operates at the stream level. Therefore, the default audio output device set via this API takes effect only for the current stream.
+   > - This API has a lower priority than [setDefaultOutputDevice](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setdefaultoutputdevice20) of AudioSessionManager. If [setDefaultOutputDevice](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setdefaultoutputdevice20) of AudioSessionManager has been used to set the default audio output device, the settings made via this API do not take effect.
 
    <!-- @[audioRenderer_setDefaultOutputDevice](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRoutingAndVolumeSample/entry/src/main/ets/pages/AudioOutputDeviceSwitcher.ets) -->  
    
@@ -519,7 +519,7 @@ The system prefers a newly connected peripheral for playback. The default output
 
 Call [AudioSessionManager.getDefaultOutputDevice](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#getdefaultoutputdevice20) to query the default output device type set through `setDefaultOutputDevice`. Alternatively, listen for [CurrentOutputDeviceChangedEvent](../../reference/apis-audio-kit/arkts-apis-audio-i.md#currentoutputdevicechangedevent20) to obtain the actual current output device and confirm whether switching has taken effect.
 
-## Related Topics
+## Related Resources
 
 - [Querying and Listening for Audio Output Devices](audio-output-device-management.md)
 - [Switching Audio Input Devices](audio-input-device-switcher.md)

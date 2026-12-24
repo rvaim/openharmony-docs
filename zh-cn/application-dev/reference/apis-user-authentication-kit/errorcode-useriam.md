@@ -115,13 +115,13 @@ The authentication type is not supported.
 
 **可能原因**
 
-1. 传入的认证类型参数无效，例如调用[getAvailableStatus](js-apis-useriam-userauth.md#userauthgetavailablestatus9)接口时传入的authType参数不在支持的范围内（PIN、FACE、FINGERPRINT等）。
+1. 传入的认证类型参数无效，例如调用[getAvailableStatus()](js-apis-useriam-userauth.md#userauthgetavailablestatus9)接口时传入的authType参数不在支持的范围内（PIN、FACE、FINGERPRINT等）。
 2. 传入的认证类型参数在本设备上不支持，例如在没有部署指纹传感器的设备上发起指纹认证。
 
 **处理步骤**
 
 1. 请检查传入的认证类型参数是否正确，确保参数值在支持的范围内。
-2. 发起认证之前，调用[getAvailableStatus](js-apis-useriam-userauth.md#userauthgetavailablestatus9)预先检查设备是否支持指定的认证类型，如果设备不支持某种认证类型，建议切换到其他支持的认证类型。
+2. 发起认证之前，调用[getAvailableStatus()](js-apis-useriam-userauth.md#userauthgetavailablestatus9)预先检查设备是否支持指定的认证类型，如果设备不支持某种认证类型，建议切换到其他支持的认证类型。
 
 ## 12500006 认证信任等级不支持
 
@@ -135,7 +135,7 @@ The authentication trust level is not supported.
 
 **可能原因**
 
-1. 调用[getAvailableStatus](js-apis-useriam-userauth.md#userauthgetavailablestatus9)或[getUserAuthInstance](js-apis-useriam-userauth.md#userauthgetuserauthinstance10)接口时，传入的authTrustLevel参数不在有效范围内（应为ATL1（10000）、ATL2（20000）、ATL3（30000）或ATL4（40000））。
+1. 调用[getAvailableStatus()](js-apis-useriam-userauth.md#userauthgetavailablestatus9)或[getUserAuthInstance()](js-apis-useriam-userauth.md#userauthgetuserauthinstance10)接口时，传入的authTrustLevel参数不在有效范围内（应为ATL1（10000）、ATL2（20000）、ATL3（30000）或ATL4（40000））。
 2. 当前设备的认证能力无法达到指定的认证信任等级，例如在2D人脸认证设备上发起ATL4等级的人脸认证。
 3. 用户注册的凭据安全等级低于请求的认证信任等级，如4位PIN密码只能达到ATL3，无法满足ATL4要求。
 
@@ -211,7 +211,7 @@ Authentication is locked out.
 **处理步骤**
 
 1. 提示用户认证已锁定，需等待锁定解除后才能继续认证。
-2. 可通过[getAuthLockState](js-apis-useriam-userauth.md#userauthgetauthlockstate22)接口查询当前锁定状态，包括剩余锁定时间和剩余尝试次数。
+2. 可通过[getAuthLockState()](js-apis-useriam-userauth.md#userauthgetauthlockstate22)接口查询当前锁定状态，包括剩余锁定时间和剩余尝试次数。
 3. 如果是临时锁定，提示用户等待锁定时间到期后重新尝试。
 4. 如果是永久锁定，提示用户使用密码解锁后才能继续使用生物认证。
 5. 建议用户在锁定解除后使用正确的凭据进行认证，避免再次触发锁定。
@@ -228,7 +228,7 @@ The type of credential has not been enrolled.
 
 **可能原因**
 
-1. 调用userAuth模块的[getAvailableStatus](js-apis-useriam-userauth.md#userauthgetavailablestatus9)接口检查认证能力时，传入的authType参数为FACE或FINGERPRINT，但用户未在设备上录入人脸或指纹凭据。
+1. 调用userAuth模块的[getAvailableStatus()](js-apis-useriam-userauth.md#userauthgetavailablestatus9)接口检查认证能力时，传入的authType参数为FACE或FINGERPRINT，但用户未在设备上录入人脸或指纹凭据。
 2. 调用start接口发起认证时，请求的认证类型对应的凭据未录入，如发起指纹认证但用户未录入指纹。
 3. 用户曾录入的凭据已被删除，如用户在设置中删除了已注册的人脸或指纹。
 4. 新用户账号未录入任何认证凭据。
@@ -237,7 +237,7 @@ The type of credential has not been enrolled.
 
 1. 检查用户是否已录入该类型的认证凭据。
 2. 如果用户未录入，引导用户前往系统设置录入相应凭据（人脸、指纹或PIN）。
-3. 可通过[getEnrolledState](js-apis-useriam-userauth.md#userauthgetenrolledstate12)接口查询凭据注册状态。
+3. 可通过[getEnrolledState()](js-apis-useriam-userauth.md#userauthgetenrolledstate12)接口查询凭据注册状态。
 4. 如果用户拒绝录入，建议切换到其他已录入的认证类型。
 5. 提示用户录入凭据后才能使用相应的认证功能。
 
@@ -292,7 +292,7 @@ Operation failed because of authToken integrity check failed.
 
 **错误描述**
 
-AuthToken完整性校验失败，表示验证的认证令牌无效或已被篡改。令牌的数字签名或数据完整性校验失败，无法确认令牌的真实性。
+AuthToken完整性校验失败。verifyAuthToken()和redeemScheduledAuthToken()系统接口错误码，表示令牌完整性校验失败，令牌可能被篡改或损坏，无法确认令牌的真实性。
 
 **可能原因**
 
@@ -307,7 +307,7 @@ AuthToken完整性校验失败，表示验证的认证令牌无效或已被篡�
 1. 重新发起认证请求，获取系统签发的有效AuthToken。
 2. 确保AuthToken在传输过程中未被修改，使用安全的数据传输方式。
 3. 如果凭据已变更，需重新认证获取新的AuthToken。
-4. 参考[verifyAuthToken](js-apis-useriam-useraccessctrl-sys.md#useraccessctrlverifyauthtoken)接口了解AuthToken校验流程。
+4. 参考[verifyAuthToken()](js-apis-useriam-useraccessctrl-sys.md#useraccessctrlverifyauthtoken)、[redeemScheduledAuthToken()](js-apis-useriam-useraccessctrl-sys.md#useraccessctrlredeemscheduledauthtoken)接口了解AuthToken校验与兑换流程。
 
 ## 12500016 AuthToken过期
 
@@ -317,7 +317,7 @@ Operation failed because of authToken has expired.
 
 **错误描述**
 
-AuthToken已过期，表示认证令牌的签发时间至验证时的时间间隔超过了允许的最大有效时长。
+AuthToken已过期。verifyAuthToken()和redeemScheduledAuthToken()系统接口错误码。对于verifyAuthToken()，令牌从签发到验证的时长超过allowableDuration时也会返回此错误。
 
 **可能原因**
 
@@ -331,6 +331,7 @@ AuthToken已过期，表示认证令牌的签发时间至验证时的时间间�
 1. 重新发起认证请求，获取新的有效AuthToken。
 2. 在AuthToken签发后24小时内使用，避免延迟导致过期。
 3. 根据业务场景合理设置allowableDuration参数，确保满足业务需求；在复用场景下需注意AuthToken签发时间为原认证时间，应据此合理评估参数取值。
+4. 兑换定时认证令牌时，检查当前时间是否处于令牌声明的某个兑换窗口内，具体请参见[12500018](#12500018-当前时间不在定时认证令牌的任何兑换窗口内)。
 
 ## 12500017 复用身份认证结果失败
 
@@ -340,7 +341,7 @@ Failed to reuse authentication result.
 
 **错误描述**
 
-复用身份认证结果失败，表示系统无法找到满足复用条件的认证结果。
+复用身份认证结果失败，表示系统无法找到满足复用条件的认证结果。queryReusableAuthResult()系统接口错误码。
 
 **可能原因**
 
@@ -358,6 +359,67 @@ Failed to reuse authentication result.
 3. 如果需要复用认证结果，确保在有效时长内发起请求（最长5分钟）。
 4. 参考[认证结果复用](js-apis-useriam-userauth.md#reuseunlockresult12)了解复用机制和条件，选择合适的ReuseMode，设置合理的有效时长。
 
+## 12500018 当前时间不在定时认证令牌的任何兑换窗口内
+
+**错误信息**
+
+The current time is outside all redemption windows.
+
+**错误描述**
+
+兑换定时认证令牌失败，表示兑换操作发生在令牌声明的所有兑换窗口之外。兑换窗口由令牌兑换计划（schedules）中的startTime、windowDuration及recurrence计算得出。
+
+**可能原因**
+
+1. 调用[redeemScheduledAuthToken()](js-apis-useriam-useraccessctrl-sys.md#useraccessctrlredeemscheduledauthtoken)兑换定时认证令牌时，当前时间不在令牌声明的兑换计划窗口内。
+2. 令牌声明的兑换计划配置错误，如startTime、windowDuration或recurrence设置不符合预期。
+
+**处理步骤**
+
+1. 检查定时认证令牌的兑换计划（schedules）配置，确认当前时间处于某个兑换窗口内。
+2. 在兑换窗口内重新调用[redeemScheduledAuthToken()](js-apis-useriam-useraccessctrl-sys.md#useraccessctrlredeemscheduledauthtoken)兑换令牌。
+3. 参考[RedemptionSchedule](js-apis-useriam-userauth-sys.md#redemptionschedule)了解兑换计划的窗口计算规则。
+
+## 12500019 令牌绑定的凭据已删除
+
+**错误信息**
+
+The credential bound to the token is deleted.
+
+**错误描述**
+
+表示认证令牌绑定的凭据已被删除或变更，令牌绑定的凭据信息与当前已录入的凭据不再匹配，导致令牌无法通过校验。verifyAuthToken()和redeemScheduledAuthToken()系统接口错误码。
+
+**可能原因**
+
+1. 认证令牌绑定的凭据（如人脸、指纹）在认证后被用户删除。
+2. 凭据被重新录入，导致令牌绑定的凭据信息与当前凭据不匹配。
+
+**处理步骤**
+
+1. 重新发起认证请求，获取绑定当前有效凭据的新AuthToken。
+2. 如果凭据被误删除，引导用户重新录入凭据后再发起认证。
+3. 参考[verifyAuthToken()](js-apis-useriam-useraccessctrl-sys.md#useraccessctrlverifyauthtoken)了解AuthToken校验流程。
+
+## 12500020 兑换调用者与认证调用者不一致
+
+**错误信息**
+
+The caller of the redemption is different from the caller that performed the token authentication.
+
+**错误描述**
+
+表示兑换定时认证令牌的应用与发起认证获取该令牌的应用不一致。定时认证令牌仅支持由执行认证的调用者兑换，其他应用或用户触发兑换时会兑换失败。redeemScheduledAuthToken()系统接口错误码。
+
+**可能原因**
+
+调用[redeemScheduledAuthToken()](js-apis-useriam-useraccessctrl-sys.md#useraccessctrlredeemscheduledauthtoken)兑换定时认证令牌的应用，与发起认证获取定时认证令牌的应用不是同一个应用。
+
+**处理步骤**
+
+1. 确保由发起认证的同一个应用调用[redeemScheduledAuthToken()](js-apis-useriam-useraccessctrl-sys.md#useraccessctrlredeemscheduledauthtoken)兑换令牌。
+2. 如果业务上确需跨应用兑换，应在发起认证的应用内完成兑换后，再将兑换得到的实时认证令牌传递给其他应用使用。
+
 ## 12700001 人脸服务不可用
 
 **错误信息**
@@ -370,7 +432,7 @@ The service is unavailable.
 
 **可能原因**
 
-1. 调用faceAuth模块的[setSurfaceId](js-apis-useriam-faceauth-sys.md#setsurfaceid)接口时，人脸认证服务未启动。
+1. 调用faceAuth模块的[setSurfaceId()](js-apis-useriam-faceauth-sys.md#setsurfaceid)接口时，人脸认证服务未启动。
 2. IPC通信的proxy客户端写数据出错，数据传输异常。
 3. IPC通信的stub服务端解析数据出错，数据接收异常。
 4. 人脸driver层调用出错，底层驱动服务异常。
@@ -431,7 +493,7 @@ The template is not found.
 1. 在更新业务范围或订阅认证状态前，先确认模板存在。
 2. 如果模板已被删除，需重新添加伴随设备并注册模板。
 3. 确保传入的模板ID与用户注册的模板匹配。
-4. 确认模板ID是否正确，可通过[getTemplateStatus](js-apis-useriam-companiondeviceauth-sys.md#gettemplatestatus)查询当前用户的模板列表。
+4. 确认模板ID是否正确，可通过[getTemplateStatus()](js-apis-useriam-companiondeviceauth-sys.md#gettemplatestatus)查询当前用户的模板列表。
 
 ## 32600003 业务ID无效
 
@@ -446,8 +508,8 @@ The business id is invalid.
 **可能原因**
 
 1. 传入的业务ID错误，不在系统支持的业务范围内。
-2. 业务ID值小于系统保留值范围（0-9999），与系统预定义的业务ID冲突。
-3. 业务ID值大于VENDOR_BEGIN(10000)但未在应用中定义。
+2. 业务ID值在系统保留值范围（0-9999）内，与系统预定义的业务ID冲突。
+3. 业务ID值大于等于VENDOR_BEGIN(10000)但未在应用中定义。
 4. 传入的业务ID数组中包含无效值。
 5. 业务ID格式错误，应为整数类型。
 
@@ -457,5 +519,5 @@ The business id is invalid.
 2. 使用系统预定义的业务ID（如DEFAULT）或厂商自定义ID（≥10000）。
 3. 确保自定义业务ID在应用中有明确定义，避免与系统保留值冲突。
 4. 传入业务ID数组时，确保所有元素均为有效值。
-5. 参考[updateEnabledBusinessIds](js-apis-useriam-companiondeviceauth-sys.md#companiondeviceauthupdateenabledbusinessids)接口了解业务ID的使用要求。
+5. 参考[updateEnabledBusinessIds()](js-apis-useriam-companiondeviceauth-sys.md#companiondeviceauthupdateenabledbusinessids)接口了解业务ID的使用要求。
 <!--DelEnd-->

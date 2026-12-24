@@ -1,21 +1,25 @@
 # DepthComponent (System API)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @houguobiao-->
-<!--Designer: @houguobiao-->
+<!--Owner: @sun-xinyan-->
+<!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=555be954f1c8289c7271884e98d8aa7e12085b2a translatedAt=2026-09-03T03:51:19.455Z pushedAt=2026-09-07T08:22:51.987Z -->
+<!-- md-trans-meta sourceCommit=88b8494e0f7ba14695eced810785ed30a3a76d32 translatedAt=2026-12-23T03:09:43.222Z pushedAt=2026-12-23T06:40:22.981Z nl=1 -->
 
 This component uses a background and a depth map to generate content with a depth space effect.
 
 > **NOTE**
 >
-> - Child components need to set the [spatial effect](./ts-universal-attributes-spatial-effect-sys.md) to interact with the background of **DepthComponent**.
+> - Child components need to set the [spatial effect](./ts-universal-attributes-spatial-effect-sys.md) to interact with the background of the depth component.
 >
-> - To better use this component, you need to master basic knowledge of computer graphics.
+> - The spatial effect is not supported by the [Web](../../../web/web-component-overview.md), [XComponent](./ts-basic-components-xcomponent.md), [RichEditor](./ts-basic-components-richeditor.md), [RichText](./ts-basic-components-richtext.md), [Video](./ts-media-components-video.md), [Component3D](./ts-basic-components-component3d.md), and [EmbeddedComponent](./ts-container-embedded-component.md) components.
 >
-> - The APIs provided by this module are system APIs.
+> - Basic computer graphics knowledge helps you use this component more effectively.
+>
+> - This module is a system API.
+>
+> - For the complete component constraints and limitations, common issue troubleshooting, and parameter tuning suggestions, see [Depth Component Development Guide](../../../ui/arkts-depth-components-sys.md#constraints).
 
 **Since**: 26.0.0
 
@@ -41,10 +45,10 @@ Creates a **DepthComponent** component.
 
 **Parameters**
 
-| Name | Type | Required | Description |
+| Name | Type | Mandatory | Description |
 | -------- | -------- | -------- | -------- |
-| background | [ResourceStr](ts-types.md#resourcestr) \| [PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md) | Yes | Background resource, which supports static images or 3D models.<br>Static images support loading data sources of the **PixelMap** and **ResourceStr** types. For details about how to reference them, see [Loading Image Resources](../../../ui/arkts-graphics-display.md#loading-image-resources).<br>3D models support loading only data sources of the **ResourceStr** type, and only the glTF and GLB 3D model formats are supported. **ResourceStr** includes the Resource and string formats. The string format can be used to load local 3D models, and supports absolute paths or sandbox URIs with the **file://** prefix. Loading network resources is not supported. The Resource format can access model resource files across packages or modules. It is recommended to load local 3D models in this way. |
-| options | [DepthComponentOptions](#depthcomponentoptions) | No | Configuration options of **DepthComponent**. Default value: `{ depthSpace: DepthSpaceType.INSTANCE }`. |
+| background | [ResourceStr](ts-types.md#resourcestr) \| [PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md) | Yes | Background resource, which supports static images or 3D models.<br/>Static images support loading data sources of the **PixelMap** and **ResourceStr** types. For details about how to reference them, see [Loading Image Resources](../../../ui/arkts-graphics-display.md#loading-image-resources).<br/>3D models support loading only data sources of the **ResourceStr** type, and only the glTF and GLB 3D model formats are supported. **ResourceStr** includes the Resource and string formats. The string format can be used to load local 3D models, and supports absolute paths or sandbox URIs with the **file://** prefix. Loading network resources is not supported. The Resource format can access model resource files across packages or modules. It is recommended to load local 3D models in this way. |
+| options | [DepthComponentOptions](#depthcomponentoptions) | No | Configuration options of the depth component. Default value: `{ depthSpace: DepthSpaceType.INSTANCE, render3DScale: 1.0, colorSpace: colorSpaceManager.ColorSpace.SRGB }`. |
 
 ## DepthComponentOptions
 
@@ -60,9 +64,9 @@ Provides configuration options of **DepthComponent**.
 
 **System API**: This is a system API.
 
-| Name | Type | Read-only | Optional | Description |
+| Name | Type | Read Only | Optional | Description |
 | -------- | -------- | -------- | -------- | -------- |
-| depthSpace | [DepthSpaceType](#depthspacetype) | No | Yes | Depth space type. |
+| depthSpace | [DepthSpaceType](#depthspacetype) | No | Yes | Depth space type. Default value: `DepthSpaceType.INSTANCE`. If a value not defined in the enumeration is passed in, this parameter does not take effect and the default value `DepthSpaceType.INSTANCE` is retained. |
 | render3DScale | number | No | Yes | Scale factor of the 3D rendering window, applied to both width and height. Value range: (0.0, 1.0]. Values outside this range are invalid (the previous value is inherited; if no value has been set, the default value is used). Default value: **1.0**. |
 | colorSpace | import('../api/@ohos.graphics.colorSpaceManager').default.[ColorSpace](../../apis-arkgraphics2d/js-apis-colorSpaceManager.md#colorspace) | No | Yes | Color space of the rendering surface. When set, the color space information is applied to the underlying rendering surface. When not set, no color space information is applied, and the rendering surface retains the default color space. Default value: **colorSpaceManager.ColorSpace.SRGB**. |
 
@@ -189,7 +193,7 @@ Triggered when the background resource is loaded successfully. This API returns 
 
 **Parameters**
 
-| Name | Type | Required | Description |
+| Name | Type | Mandatory | Description |
 | -------- | -------- | -------- | -------- |
 | callback | [DepthComponentCompleteCallback](#depthcomponentcompletecallback) | Yes | Callback invoked when the background resource is loaded successfully. |
 
@@ -251,13 +255,13 @@ Provides camera parameters.
 
 **System API**: This is a system API.
 
-| Name | Type | Read-only | Optional | Description |
+| Name | Type | Read Only | Optional | Description |
 | -------- | -------- | -------- | -------- | -------- |
 | position | [DepthVector3](ts-universal-attributes-spatial-effect-sys.md#depthvector3) | No | No | Position of the camera in 3D space, without a unit. The value indicates the coordinates in 3D space. |
-| quaternion | [DepthVector4](ts-universal-attributes-spatial-effect-sys.md#depthvector4) | No | No | Rotation quaternion of the camera, represented as (x, y, z, w). There is no unit. |
-| yFov | number | No | No | Vertical field of view of the camera, in radians. |
-| zNear | number | No | No | Distance to the near clipping plane, without a unit. The value must be a positive number. |
-| zFar | number | No | No | Distance to the far clipping plane, without a unit. The value must be a positive number. |
+| quaternion | [DepthVector4](ts-universal-attributes-spatial-effect-sys.md#depthvector4) | No | No | Camera rotation quaternion, expressed as (x, y, z, w), without a unit. (0, 0, 0, 1) is the identity quaternion, indicating no rotation, and the camera keeps the default orientation (facing the -Z direction by default). To change the orientation, rotate around the Y axis to adjust the orientation left or right, rotate around the X axis to pitch, and rotate around the Z axis to roll. It can be converted from a rotation axis and an angle using the formula (x, y, z, w) = (Rotation axis vector · sin(θ/2), cos(θ/2)). |
+| yFov | number | No | No | Vertical field of view of the camera, in radians. The component provides only the vertical field of view. The horizontal field of view is automatically derived from yFov and the aspect ratio of the component and cannot be set separately. |
+| zNear | number | No | No | Distance of the near clipping plane, without a unit. It must be a positive number and less than **zFar**. If the value is 0 or a negative number, the parameter is invalid. If the value of **zNear** is greater than or equal to that of **zFar**, the visible range is empty and nothing is rendered. |
+| zFar | number | No | No | Distance of the far clipping plane, without a unit. The value must be a positive number and greater than that of **zNear**. If the value is 0 or a negative number, the parameter is invalid. If the value of **zNear** is greater than or equal to that of **zFar**, the visible range is empty and nothing is rendered. |
 | cameraBufferCrop | [CameraBufferCrop](#camerabuffercrop) | No | Yes | Camera buffer crop parameters. If not set, the component layout size is used as the default image reference size, with a crop offset of (0, 0) and a scale factor of 1.0. |
 
 ## CameraBufferCrop
@@ -274,12 +278,12 @@ Provides camera buffer crop parameters.
 
 **System API**: This is a system API.
 
-| Name | Type | Read-only | Optional | Description |
+| Name | Type | Read Only | Optional | Description |
 | -------- | -------- | -------- | -------- | -------- |
 | bufferWidth | number | No | No | Width of the base image, in pixels. Ensure that the width of the input image is consistent with the actual image width; otherwise, display exceptions such as position offset may occur. |
 | bufferHeight | number | No | No | Height of the base image, in pixels. Ensure that the height of the input image is consistent with the actual image height; otherwise, display exceptions such as position offset may occur. |
 | cropOffset | [CropOffset](#cropoffset) | No | No | Crop offset. |
-| cropScale | number | No | No | Scale factor of the crop area. The base size of the crop area is the size of the **DepthComponent** component. |
+| cropScale | number | No | No | Scale factor of the crop area. The base size of the crop area is the size of the **DepthComponent** component. Value range: (0, +∞). A value less than 1 indicates a smaller crop area, corresponding to zooming in on a local area; a value greater than 1 indicates a larger crop area, corresponding to zooming out the content. Default value: **1.0**. |
 
 ## CropOffset
 
@@ -295,7 +299,7 @@ Provides crop offset.
 
 **System API**: This is a system API.
 
-| Name | Type | Read-only | Optional | Description |
+| Name | Type | Read Only | Optional | Description |
 | -------- | -------- | -------- | -------- | -------- |
 | x | number | No | No | Horizontal offset, in pixels. |
 | y | number | No | No | Vertical offset, in pixels. |
@@ -314,11 +318,11 @@ Provides lighting parameters.
 
 **System API**: This is a system API.
 
-| Name | Type | Read-only | Optional | Description |
+| Name | Type | Read Only | Optional | Description |
 | -------- | -------- | -------- | -------- | -------- |
-| direction | [DepthVector3](ts-universal-attributes-spatial-effect-sys.md#depthvector3) | No | No | Lighting direction vector, without a unit. The value indicates the coordinates in 3D space. |
+| direction | [DepthVector3](ts-universal-attributes-spatial-effect-sys.md#depthvector3) | No | No | Light direction vector, which indicates the propagation direction of light (from the light source to the illuminated object), without a unit. For example, { x: 0, y: 0, z: -1 } indicates that the light shines in the -Z direction, and the illuminated face is the one whose normal points toward +Z (facing the light source). |
 | color | [DepthColorRGB](ts-universal-attributes-spatial-effect-sys.md#depthcolorrgb) | No | No | Lighting color. |
-| intensity | number | No | No | Lighting intensity, without a unit. The value range is [0, +∞).<br>The recommended value range is [0, 1]. When set to 0, there is no light. |
+| intensity | number | No | No | Light intensity, without a unit. The value range is [0, +∞).<br/>The recommended value range is [0, 1]. When set to 0, there is no lighting. When the value exceeds 1, the lighting is too strong and may form locally highlighted spots on the illuminated face, causing the display effect to be inconsistent with expectations. It is not recommended to exceed this range. |
 
 ## DepthComponentCompleteCallback
 
@@ -356,10 +360,10 @@ Provides the event information about the successful loading of the background re
 
 **System API**: This is a system API.
 
-| Name | Type | Read-only | Optional | Description |
+| Name | Type | Read Only | Optional | Description |
 | -------- | -------- | -------- | -------- | -------- |
-| componentWidth | number | Yes | No | Width of the component, in vp. |
-| componentHeight | number | Yes | No | Height of the component, in vp. |
+| componentWidth | number | No | No | Width of the component, in vp. |
+| componentHeight | number | No | No | Height of the component, in vp. |
 
 ## DepthComponentErrorCallback
 
@@ -397,11 +401,11 @@ Provides the event information about the background resource load failure.
 
 **System API**: This is a system API.
 
-| Name | Type | Read-Only | Optional | Description |
+| Name | Type | Read Only | Optional | Description |
 | -------- | -------- | -------- | -------- | -------- |
-| componentWidth | number | Yes | No | Width of the component, in vp. |
-| componentHeight | number | Yes | No | Height of the component, in vp. |
-| error | [BusinessError](../../apis-basic-services-kit/js-apis-base.md#businesserror)&lt;void&gt; | Yes | Yes | Error information of the load failure. |
+| componentWidth | number | No | No | Width of the component, in vp. |
+| componentHeight | number | No | No | Height of the component, in vp. |
+| error | [BusinessError](../../apis-basic-services-kit/js-apis-base.md#businesserror)&lt;void&gt; | No | Yes | Error information of the load failure. |
 
 ## Example
 
@@ -414,6 +418,7 @@ This example demonstrates how to implement visually tilted text with part of the
 ```ts
 // xxx.ets
 import { colorSpaceManager } from '@kit.ArkGraphics2D';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 @Entry
 @Component
@@ -424,7 +429,7 @@ struct DepthComponentInstanceExample {
       DepthComponent($r('app.media.background'), {
         colorSpace: colorSpaceManager.ColorSpace.DISPLAY_P3
       }) {
-        Text('Spatial Effect')
+        Text('Depth Component')
           .fontSize(100)
           .spatialEffect({
             position: {
@@ -473,7 +478,7 @@ struct DepthComponentInstanceExample {
   }
 }
 ```
-![toggle](figures/DepthComponent_position_1.png)
+![Text visual tilt and occlusion effect](figures/DepthComponent-2D.png)
 
 ### Example 2: Implementing Depth Occlusion for Part of the Text
 
@@ -518,7 +523,7 @@ struct DepthComponentInstanceExample {
   }
 }
 ```
-![toggle](figures/DepthComponent_position_2.png)
+![Text occlusion effect with depth only](figures/DepthComponent-depthonly.png)
 
 ### Example 3: Implementing Cropping of Partial Rendered Content
 
@@ -569,4 +574,4 @@ struct DepthComponentInstanceExample {
   }
 }
 ```
-![toggle](figures/DepthComponent_cameraBufferCrop_1.png)
+![Cropping partial rendered content with tilt-shift](figures/DepthComponent-cameraCrop.png)

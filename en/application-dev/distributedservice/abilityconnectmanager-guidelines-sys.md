@@ -6,7 +6,7 @@
 <!--Designer: @gsxiaowen-->
 <!--Tester: @zhaodengqi-->
 <!--Adviser: @hu-zhiqiang1-->
-<!-- md-trans-meta sourceCommit=90bccdabb917cb4284c63a3121ecf7aeefe0689b translatedAt=2026-12-02T08:35:05.163Z nl=2 -->
+<!-- md-trans-meta sourceCommit=2e311d414c4202d72ccb3e7c4e2eb75e06e3877a translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 ## Introduction
 
@@ -52,6 +52,8 @@ Cross-device connection management is built on a distributed component managemen
 
 - When devices are logged in with the same account, collaboration is supported between applications with the same or different bundle names. When devices are logged in with different accounts, the system verifies the application AppID, and collaboration is supported only between applications with the same AppID.
 
+- When you initiate a collaborative connection to a Car device from a phone or another device, it connects to the app in the user space of the car's center display by default. You cannot target an app in another user space, such as one associated with a passenger or rear-seat display.
+
 - The byte stream, image, and transport stream capabilities are supported only for system applications.
 
 - After the service collaboration is complete, the collaboration status must be ended in a timely manner. To ensure system security and proper resource utilization, if an application has not requested a continuous task, the collaboration lifecycle will be ended when the screen is locked or the application is switched to the background for more than 5 seconds.
@@ -71,7 +73,7 @@ You have logged in to devices A and B with the same HUAWEI ID and the two device
 
 1. Install [DevEco Studio](https://developer.huawei.com/consumer/en/download/deveco-studio) 4.1 or later on the PC.
 
-2. Update the public-SDK to API 18 or later. For details about how to update the SDK, see [OpenHarmony SDK Upgrade Assistant]( ../tools/openharmony_sdk_upgrade_assistant.md).
+2. Update the public-SDK to API 18 or later. For details about how to update the SDK, see [OpenHarmony SDK Upgrade Assistant](../tools/openharmony-sdk-upgrade-assistant.md).
 
 3. Connect device A and device B to the PC using USB cables.
 
@@ -127,7 +129,7 @@ import {abilityConnectionManager, distributedDeviceManager } from '@kit.Distribu
 
 **Discovering Devices**
 
-The application on device A needs to discover device B and use its [networkId](../reference/apis-distributedservice-kit/js-apis-distributedDeviceManager.md#devicebasicinfo) as the input parameter of the collaboration API. You can call APIs of the distributed device management module to discover and select the peer device. For details, see [Distributed Device Management Development](devicemanager-guidelines.md).
+The application on device A needs to discover device B and use its [networkId](../reference/apis-distributedservice-kit/js-apis-distributedDeviceManager.md#devicebasicinfo) as the input parameter of the collaboration API. You can call APIs of the distributed device management module to discover and select the peer device. For details, see [Querying Device Information](devicemanager-guidelines.md#querying-device-information).
 
 **Initiating a Session Between Applications**
 

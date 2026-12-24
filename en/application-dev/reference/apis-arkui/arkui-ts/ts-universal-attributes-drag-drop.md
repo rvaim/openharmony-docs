@@ -5,7 +5,7 @@
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=3b17ae247298f1cf952b1cbdcb60f1ff0e80beac translatedAt=2026-11-03T03:18:07.462Z pushedAt=2026-11-13T01:06:00.089Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b03d5a11c24734eef2aca5eaa725d0d70bd81ee3 translatedAt=2026-12-11T06:45:51.652Z pushedAt=2026-12-11T08:51:57.195Z nl=1 -->
 
 Components provide attributes and APIs to configure their response to drag events and influence system handling of drag operations, including drag enablement settings, data types, preview image styles, and interaction effects.
 
@@ -303,10 +303,10 @@ struct ImageExample {
           .allowDrop([uniformTypeDescriptor.UniformDataType.TEXT])
           .onDrop((event?: DragEvent, extraParams?: string) => {
             if (extraParams === undefined) { return; }
-            const dropInfo = JSON.parse(extraParams);
-            this.uri = dropInfo?.extraInfo;
-            if (typeof dropInfo.insertIndex !== 'number') { return; }
-            this.disallowedBlockArr.splice(dropInfo.insertIndex, 0, this.uri);
+            const dropInfo: Record<string, Object> = JSON.parse(extraParams) as Record<string, Object>;
+            this.uri = dropInfo['extraInfo'] as string;
+            if (typeof dropInfo['insertIndex'] !== 'number') { return; }
+            this.disallowedBlockArr.splice(dropInfo['insertIndex'] as number, 0, this.uri);
             console.info('ondrop not udmf data');
           })
           .border({ width: 1 })
@@ -343,9 +343,9 @@ struct ImageExample {
               if (arr.length > 0) {
                 let image = arr[0] as unifiedDataChannel.Image;
                 this.uri = image.imageUri;
-                const dropInfo = JSON.parse(extraParams ?? '{}');
-                if (typeof dropInfo.insertIndex !== 'number') { return; }
-                this.allowedBlockArr.splice(dropInfo.insertIndex, 0, this.uri);
+                const dropInfo: Record<string, Object> = JSON.parse(extraParams ?? '{}') as Record<string, Object>;
+                if (typeof dropInfo['insertIndex'] !== 'number') { return; }
+                this.allowedBlockArr.splice(dropInfo['insertIndex'] as number, 0, this.uri);
               } else {
                 console.info(`dragData arr is null`);
               }
@@ -1199,7 +1199,7 @@ struct CustomExample {
             .fontWeight(FontWeight.Medium)
             .margin(10)
 
-          // Custom component - dragable
+          // Custom component - draggable
           CustomCard({title:'Custom card', color: Color.Blue})
             .draggable(true)
             .onDragStart((event: DragEvent) => {
@@ -1308,8 +1308,7 @@ Since API version 26.0.0, the modifier parameter in the [DragPreviewOptions](#im
 
 ```ts
 // xxx.ets
-import { ImageModifier } from '@kit.ArkUI';
-import { uiMaterial } from '@kit.ArkUI';
+import { ImageModifier,uiMaterial } from '@kit.ArkUI';
 
 @Entry
 @Component

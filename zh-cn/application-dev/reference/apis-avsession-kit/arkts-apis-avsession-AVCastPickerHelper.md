@@ -129,6 +129,57 @@ this.avCastPicker.select(avCastPickerOptions).then(() => {
 }
 ```
 
+## selectForId
+
+selectForId(options?: AVCastPickerOptions): Promise\<number>
+
+拉起AVCastPicker界面，并返回组件ID用于标识本次拉起的AVCastPicker实例，可通过[close](#close)接口关闭指定实例。使用Promise异步回调。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.Multimedia.AVSession.AVCast
+
+**参数：**
+
+| 参数名    | 类型                                                        | 必填 | 说明                                                         |
+| --------- | ----------------------------------------------------------- | ---- | ------------------------------------------------------------ |
+| options  | [AVCastPickerOptions](arkts-apis-avsession-i.md#avcastpickeroptions14) | 否   | AVCastPicker选择选项。无此参数时，以AVCastPickerOptions默认值拉起，默认值如下：<br>- sessionType = 'audio'（音频会话类型）<br>- pickerStyle = 0，即STYLE_PANEL（面板样式）<br>- menuPosition：不设置（仅pickerStyle为STYLE_MENU时生效）<br>即默认以音频会话的面板样式拉起投播选择面板。 |
+
+**返回值：**
+
+| 类型           | 说明                          |
+| -------------- | ----------------------------- |
+| Promise\<number> | Promise对象。调用成功时返回组件ID（即AVCastPicker的唯一标识），该组件ID可作为[close](#close)接口的pickerId参数使用。 |
+
+**示例：**
+
+```ts
+import { common } from '@kit.AbilityKit';
+import { avSession } from '@kit.AVSessionKit';
+
+class MyPage {
+  private avCastPicker: avSession.AVCastPickerHelper;
+
+  constructor(context: common.Context) {
+    this.avCastPicker = new avSession.AVCastPickerHelper(context);
+  }
+
+  async selectCastDeviceForId() {
+    const avCastPickerOptions: avSession.AVCastPickerOptions = {
+      sessionType: 'video',
+    };
+
+    this.avCastPicker.selectForId(avCastPickerOptions).then((pickerId: number) => {
+      console.info(`Succeeded in selecting, pickerId: ${pickerId}`);
+    });
+  }
+}
+```
+
 ## resetCommunicationDevice<sup>21+</sup>
 
 resetCommunicationDevice(): Promise\<void>
@@ -191,8 +242,7 @@ on(type: 'pickerStateChange', callback: Callback<AVCastPickerState\>) : void
 
 ```ts
 import { common } from '@kit.AbilityKit';
-import { AVCastPickerState } from '@kit.AVSessionKit';
-import { avSession } from '@kit.AVSessionKit';
+import { AVCastPickerState, avSession } from '@kit.AVSessionKit';
 
 async function onPickerStateChange(context: common.Context) {
   let avCastPicker = new avSession.AVCastPickerHelper(context);
@@ -234,8 +284,120 @@ off(type: 'pickerStateChange', callback?: Callback<AVCastPickerState\>) : void
 import { common } from '@kit.AbilityKit';
 import { avSession } from '@kit.AVSessionKit';
 
-async function onPickerStateChange(context: common.Context) {
+async function offPickerStateChange(context: common.Context) {
   let avCastPicker = new avSession.AVCastPickerHelper(context);
   avCastPicker.off('pickerStateChange');
+}
+```
+
+## onPickerStateChangeForId
+
+onPickerStateChangeForId(callback: Callback<AVCastPickerStateWithId\>) : void
+
+注册AVCastPicker状态监听。当AVCastPicker界面显示或关闭时触发回调。如需监听指定AVCastPicker的状态变化，可使用该接口。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.Multimedia.AVSession.AVCast
+
+**参数：**
+
+| 参数名   | 类型       | 必填 | 说明      |
+| --------| -----------|-----|------------|
+| callback | Callback\<[AVCastPickerStateWithId](arkts-apis-avsession-i.md#avcastpickerstatewithid)>       | 是   | 用于监听AVCastPicker状态变化的callback函数。|
+
+**示例：**
+
+```ts
+import { common } from '@kit.AbilityKit';
+import { avSession } from '@kit.AVSessionKit';
+
+async function onPickerStateChangeForId(context: common.Context) {
+  let avCastPicker = new avSession.AVCastPickerHelper(context);
+  avCastPicker.onPickerStateChangeForId((stateWithId: avSession.AVCastPickerStateWithId) => {
+    console.info(`picker state change : ${stateWithId.state}, id : ${stateWithId.id}`);
+  });
+}
+```
+
+## offPickerStateChangeForId
+
+offPickerStateChangeForId(callback?: Callback<AVCastPickerStateWithId\>) : void
+
+取消AVCastPicker状态监听。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.Multimedia.AVSession.AVCast
+
+**参数：**
+
+| 参数名   | 类型                                               | 必填 | 说明                                                    |
+| -------- | ------------------------------------------------ | ---- | ------------------------------------------------------ |
+| callback | Callback\<[AVCastPickerStateWithId](arkts-apis-avsession-i.md#avcastpickerstatewithid)> | 否   | 需要取消的回调函数，应与注册监听时传入的回调函数一致。未传入时，取消所有已注册的回调。|
+
+**示例：**
+
+```ts
+import { common } from '@kit.AbilityKit';
+import { avSession } from '@kit.AVSessionKit';
+
+async function offPickerStateChangeForId(context: common.Context) {
+  let avCastPicker = new avSession.AVCastPickerHelper(context);
+  avCastPicker.offPickerStateChangeForId();
+}
+```
+
+## close
+
+close(pickerId?: number): Promise\<void>
+
+关闭由本AVCastPickerHelper实例创建的AVCastPicker。使用Promise异步回调。关闭后如需再拉起AVCastPicker，可通过[selectForId](#selectforid)或[select](#select14)拉起。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.Multimedia.AVSession.AVCast
+
+**参数：**
+
+| 参数名    | 类型                                                        | 必填 | 说明                                                         |
+| --------- | ----------------------------------------------------------- | ---- | ------------------------------------------------------------ |
+| pickerId  | number | 否   | 用于标识AVCastPicker实例的组件ID。若传入由[selectForId](#selectforid)返回的组件ID，则正常关闭；若传入为空时，则关闭AVCastPickerHelper下所有的AVCastPicker界面；若传入其它数值，则不生效。 |
+
+**返回值：**
+
+| 类型           | 说明                          |
+| -------------- | ----------------------------- |
+| Promise\<void> | Promise对象，无返回结果。 |
+
+**示例：**
+
+```ts
+import { common } from '@kit.AbilityKit';
+import { avSession } from '@kit.AVSessionKit';
+
+async function closePicker(context: common.Context) {
+  let avCastPicker = new avSession.AVCastPickerHelper(context);
+  const avCastPickerOptions: avSession.AVCastPickerOptions = {
+    sessionType: 'video',
+  };
+  // 先通过selectForId获取组件ID，再使用该ID关闭对应的AVCastPicker。
+  avCastPicker.selectForId(avCastPickerOptions).then((pickerId: number) => {
+    avCastPicker.close(pickerId).then(() => {
+      console.info('Succeeded in closing picker.');
+    });
+  });
 }
 ```

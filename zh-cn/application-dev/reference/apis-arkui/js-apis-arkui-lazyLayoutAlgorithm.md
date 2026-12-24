@@ -69,7 +69,7 @@ import { LazyLayoutAlgorithm, LazyCustomLayoutAlgorithm, LazyLayoutHelper, LazyL
 
 getViewStart(): number
 
-获取可视区域的起始位置，可与[getViewEnd](#getviewend)配合确定自定义测量的可视范围。
+获取可视区域的起始位置，可与[getViewEnd](#getviewend)配合确定自定义测量的可视区域。
 
 **起始版本：** 26.0.0
 
@@ -89,7 +89,7 @@ getViewStart(): number
 
 getViewEnd(): number
 
-获取可视区域的结束位置，可与[getViewStart](#getviewstart)配合确定自定义测量的可视范围。
+获取可视区域的结束位置，可与[getViewStart](#getviewstart)配合确定自定义测量的可视区域。
 
 **起始版本：** 26.0.0
 

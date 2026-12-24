@@ -7,7 +7,7 @@
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
 
-以太网连接管理主要提供有线网络能力，提供设置有线网络的IP地址，子网掩码，网关，DNS，代理等信息。
+以太网连接管理主要提供有线网络能力，提供设置有线网络的IP地址，子网掩码，网关，DNS，代理等信息，以及判断接口是否激活，获取所有激活接口列表的能力。
 
 > **说明：**
 >
@@ -325,90 +325,3 @@ ethernet.getAllActiveIfaces().then((data: string[]) => {
   console.error("getAllActiveIfaces promise error = " + JSON.stringify(error));
 });
 ```
-
-## ethernet.on('interfaceStateChange')<sup>10+</sup>
-
-on(type: 'interfaceStateChange', callback: Callback\<InterfaceStateInfo>): void
-
-注册网卡热插拔事件。使用callback异步回调。
-
-**系统接口**：此接口为系统接口。
-
-**需要权限**：ohos.permission.GET_NETWORK_INFO
-
-**系统能力**：SystemCapability.Communication.NetManager.Ethernet
-
-**参数：**
-
-| 参数名   | 类型                                    | 必填 | 说明       |
-| -------- | --------------------------------------- | ---- | ---------- |
-| type     | string                  | 是   | 订阅的事件类型，'interfaceStateChange'。 |
-| callback | Callback\<[InterfaceStateInfo](#interfacestateinfo11)> | 是   | 回调函数，返回以太网卡状态信息。 |
-
-**错误码：**
-
-| 错误码ID | 错误信息                                      |
-| ------- | -------------------------------------------- |
-| 201     | Permission denied.                      |
-| 202     | Non-system applications use system APIs.                      |
-| 401     | Parameter error.                     |
-
-**示例：**
-
-```ts
-import { ethernet } from '@kit.NetworkKit';
-
-ethernet.on('interfaceStateChange', (data: object) => {
-  console.info('on interfaceSharingStateChange：' + JSON.stringify(data));
-});
-```
-
-## ethernet.off('interfaceStateChange')<sup>10+</sup>
-
-off(type: 'interfaceStateChange', callback?: Callback\<InterfaceStateInfo\>): void
-
-注销网卡热插拔事件。使用callback异步回调。
-
-**系统接口**：此接口为系统接口。
-
-**需要权限**：ohos.permission.GET_NETWORK_INFO
-
-**系统能力**：SystemCapability.Communication.NetManager.Ethernet
-
-**参数：**
-
-| 参数名   | 类型                                    | 必填 | 说明       |
-| -------- | --------------------------------------- | ---- | ---------- |
-| type     | string                  | 是   | 订阅的事件类型，'interfaceStateChange'。 |
-| callback | Callback\<[InterfaceStateInfo](#interfacestateinfo11)> | 否   | 回调函数，返回以太网卡状态信息。 |
-
-**错误码：**
-
-| 错误码ID | 错误信息                                      |
-| ------- | -------------------------------------------- |
-| 201     | Permission denied.                      |
-| 202     | Non-system applications use system APIs.                      |
-| 401     | Parameter error.                     |
-
-**示例：**
-
-```ts
-import { ethernet } from '@kit.NetworkKit';
-
-ethernet.off('interfaceStateChange');
-```
-
-
-## InterfaceStateInfo<sup>11+</sup>
-
-监听以太网卡状态变化。
-
-**系统接口**：此接口为系统接口。
-
-**系统能力**：SystemCapability.Communication.NetManager.Ethernet
-
-| 名称         | 类型                    | 只读 |可选| 说明                                                 |
-| ------------ | ----------------------- | --- | ---|------------------------------------------------- |
-| iface        | string                  |  否 |否 |以太网卡名称。                                        |
-| active       | boolean                 |  否 |否 |以太网卡是否处于激活状态。true表示激活，false表示未激活。 |
-

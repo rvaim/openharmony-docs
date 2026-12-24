@@ -1,7 +1,7 @@
 ---
-kits: ["ArkTS / Ark Programming Language"]
-description: "The ArkTS compilation toolchain compiles application source code into Ark bytecode, covering syntax check, UI transformation, source code obfuscation, custom bytecode modification, and disassembly, helping developers understand the HAP build process."
-keywords: [ArkTS, Hvigor, syntax check, UI transformation, ArkGuard source code obfuscation, Ark bytecode, custom bytecode modification, Disassembler disassembly, HAP build]
+kits: ["ArkTS Kit"]
+description: "The ArkTS compilation toolchain compiles application source code into Ark bytecode, covering syntax check, UI conversion, source code obfuscation, bytecode custom modification, and disassembly, helping developers understand the HAP build process."
+keywords: [ArkTS, Hvigor, syntax check, UI conversion, ArkGuard source code obfuscation, Ark bytecode, bytecode custom modification, Disassembler disassembly, HAP build]
 doctype: guide
 status: active
 ---
@@ -13,7 +13,7 @@ status: active
 <!--Designer: @luchenxu; @calyx1111-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=3983c2e63ae5991b63a2e4ecd06ac86253005522 translatedAt=2026-11-06T10:27:51.050Z pushedAt=2026-11-12T02:46:08.106Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3fed71ce12343edfd9646dce8c3f18a0600ceec9 translatedAt=2026-12-09T08:45:54.951Z pushedAt=2026-12-11T06:58:25.414Z nl=1 -->
 
 The ArkTS SDK provides a comprehensive toolchain for compiling ArkTS applications. Integrated with the [Hvigor](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/ide-hvigor) task orchestration tool, this toolchain compiles ArkTS/TS/JS source code into Ark bytecode files (*.abc).
 

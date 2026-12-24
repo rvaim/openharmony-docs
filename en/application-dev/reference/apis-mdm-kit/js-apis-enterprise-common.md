@@ -5,7 +5,7 @@
 <!--Designer: @hp_guo-->
 <!--Tester: @lpw_work-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=a894d7980411a2984f50dafd44488a2990ac825c translatedAt=2026-11-03T04:57:33.963Z pushedAt=2026-11-03T12:08:25.520Z nl=1 -->
+<!-- md-trans-meta sourceCommit=e958cbe4c0d2d8e253a115ce8e44c371a84caec8 translatedAt=2026-12-09T01:31:37.815Z pushedAt=2026-12-11T01:56:01.729Z nl=1 -->
 
 This module provides common capabilities frequently used in MDM Kit, including enum types, data structs, and management control feature query APIs.
 
@@ -160,6 +160,56 @@ Provides information about an external storage device. This API is currently use
 | productId   | number                | No   | No   | Product ID.                                                     |
 | serial      | string                | No   | No   | Serial number.                                                     |
 
+## SmsReceiveInfo
+
+Defines the short message reception information. When the device receives a short message, this information is reported to the device management application via callback through [EnterpriseAdminExtensionAbility.onSmsReceived](./js-apis-EnterpriseAdminExtensionAbility.md#onsmsreceived), and is used as a callback parameter.
+
+**Since:** 26.1.0
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+| Name            | Type   | Read-Only | Optional | Description           |
+| --------------- | ------ | ---- | ---- | -------------- |
+| slotId          | number | No   | No   | SIM card slot number. The value range is 0 or 1, where 0 indicates slot 1 and 1 indicates slot 2.    |
+| telephoneNumber | string | No   | No   | Phone number.     |
+| count           | number | No   | No   | Number of short messages. The capacity of a single short message is fixed at 140 bytes, and the number of characters it can hold varies with the encoding scheme: 70 characters under UCS-2 encoding (for example, Chinese) and 160 characters under GSM-7 encoding (for example, English). When the content exceeds the capacity of a single short message, it is split into multiple segments, with each segment counted as one short message.        |
+| content         | string | No   | No   | Short message content. The length of a single short message is unlimited.    |
+
+## SlotType
+
+Enumerates the notification types.
+
+**Since:** 26.1.0
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+| Name      | Value | Description                                                  |
+| --------- | ----- | ------------------------------------------------------------ |
+| NORMAL    | 0     | Normal notification. All notifications other than Live View notifications are of this type. |
+| LIVE_VIEW | 1     | Live View notification.                                      |
+
+## NotificationInfo
+
+Defines the notification information. When a notification arrives, this information is reported to the device management application via callback through [EnterpriseAdminExtensionAbility.onNotificationReceived](./js-apis-EnterpriseAdminExtensionAbility.md#onnotificationreceived), and is used as a callback parameter.
+
+**Since:** 26.1.0
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+| Name             | Type                                  | Read-Only | Optional | Description                                                  |
+| ---------------- | ------------------------------------- | --------- | -------- | ------------------------------------------------------------ |
+| hashCode         | string                                | No        | No       | Unique identifier of the notification. It can be used as an input parameter of [applicationManager.removeNotification](./js-apis-enterprise-applicationManager.md#applicationmanagerremovenotification) to delete the notification. |
+| bundleName       | string                                | No        | No       | Bundle name of the application to which the notification belongs. |
+| appIndex         | number                                | No        | No       | Application clone index. The value must be greater than or equal to 0. |
+| appName          | string                                | No        | No       | Application name.                                            |
+| slotType         | [SlotType](#slottype)                 | No        | No       | Notification type.                                           |
+
 ## QueryPolicy
 
 Enumerates the policies to obtain.
@@ -174,6 +224,86 @@ Enumerates the policies to obtain.
 | ----------- | -------- | ------------------------------- |
 | SELF | 0  | Policies set by the current Admin. |
 | ALL | 1  | Policies set by all Admins. |
+
+## UsbDeviceInfo
+
+Defines the USB device information. This type is currently used as a return value in the [usbManager.getUsbDeviceInfos](./js-apis-enterprise-usbManager.md#usbmanagergetusbdeviceinfos) API and used as a callback input parameter in the [EnterpriseAdminExtensionAbility.onUsbDeviceAdded](./js-apis-EnterpriseAdminExtensionAbility.md#onusbdeviceadded) API.
+
+**Since:** 26.1.0
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+| Name             | Type                                                | Read-Only | Optional | Description                                                         |
+| ---------------- | -------------------------------------------------- | ---- | ---- | ------------------------------------------------------------ |
+| busNum           | number                                             | No   | No   | Bus number.                                                   |
+| devAddress       | number                                             | No   | No   | Device address.                                                   |
+| serial           | string                                             | No   | No   | Serial number.                                                     |
+| name             | string                                             | No   | No   | Device name.                                                   |
+| manufacturerName | string                                             | No   | No   | Manufacturer name.                                               |
+| productName      | string                                             | No   | No   | Product name.                                                   |
+| version          | string                                             | No   | No   | Device version.                                                   |
+| vendorId         | number                                             | No   | No   | Vendor ID.                                                     |
+| productId        | number                                             | No   | No   | Product ID.                                                     |
+| clazz            | number                                             | No   | No   | Device category.                                                   |
+| subClass         | number                                             | No   | No   | Device subclass.                                                   |
+| protocol         | number                                             | No   | No   | Device protocol.                                                   |
+| isMount          | boolean                                            | No   | No   | Mount status. true indicates the device is mounted; false indicates the device is unmounted.          |
+| configs          | Array\<[USBConfigurationInfo](#usbconfigurationinfo)> | No   | No   | USB configuration information list.                                            |
+
+## USBDeviceConfigInfo
+
+Defines the USB device configuration information. This type is used as an input parameter in the [usbManager.setUsbDeviceStates](./js-apis-enterprise-usbManager.md#usbmanagersetusbdevicestates) API. It identifies a USB device through **busNum** and **devAddress**, and **configId** and **interfaceId** can be optionally filled in to specify the range in which the operation takes effect. Typical usage scenario: when an enterprise needs fine-grained control over USB device access, this type is used to specify the target device and its configuration or interface, and **setUsbDeviceStates** is called to enable or disable it.
+
+**Since:** 26.1.0
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+| Name         | Type   | Read-Only | Optional | Description                                                         |
+| ------------ | ------ | ---- | ---- | ------------------------------------------------------------ |
+| busNum       | number | No   | No   | Bus number. Together with **devAddress**, it identifies a USB device. It can be obtained through [usbManager.getUsbDeviceInfos](./js-apis-enterprise-usbManager.md#usbmanagergetusbdeviceinfos) or [EnterpriseAdminExtensionAbility.onUsbDeviceAdded](./js-apis-EnterpriseAdminExtensionAbility.md#onusbdeviceadded). When only **busNum** and **devAddress** are passed in, it indicates that the operation takes effect on the entire USB device. |
+| devAddress   | number | No   | No   | Device address. Together with **busNum**, it identifies a USB device.                          |
+| configId     | number | No   | Yes   | Configuration ID. If not filled in, it indicates that the operation takes effect on the entire USB device; if filled in, it indicates that the operation takes effect only on the specified configuration of the USB device. |
+| interfaceId  | number | No   | Yes   | Interface ID, which must be used together with **configId**. If filled in, it indicates that the operation takes effect on the specified interface under the specified configuration (**configId**); if **interfaceId** is filled in separately, it does not take effect. |
+
+## USBConfigurationInfo
+
+Defines the USB configuration information. As the element type of the configs attribute of [UsbDeviceInfo](#usbdeviceinfo), it describes the configuration and mount status of a USB device, and contains all [USBInterfaceInfo](#usbinterfaceinfo) under the configuration. It can be obtained through the [usbManager.getUsbDeviceInfos](./js-apis-enterprise-usbManager.md#usbmanagergetusbdeviceinfos) API.
+
+**Since:** 26.1.0
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+| Name       | Type                                        | Read-Only | Optional | Description                                                  |
+| ---------- | ------------------------------------------- | --------- | -------- | ------------------------------------------------------------ |
+| id         | number                                      | No        | No       | Configuration ID.                                            |
+| name       | string                                      | No        | No       | Configuration name.                                          |
+| isMount    | boolean                                     | No        | No       | Mount status of the configuration. The value **true** indicates that the configuration is mounted, and **false** indicates that the configuration is unmounted. |
+| interfaces | Array\<[USBInterfaceInfo](#usbinterfaceinfo)> | No        | No       | List of USB device interface information.                    |
+
+## USBInterfaceInfo
+
+Defines the USB device interface information.
+
+**Since:** 26.1.0
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+| Name     | Type    | Read-Only | Optional | Description                                                  |
+| -------- | ------- | --------- | -------- | ------------------------------------------------------------ |
+| id       | number  | No        | No       | Interface ID.                                                |
+| protocol | number  | No        | No       | Interface protocol.                                          |
+| clazz    | number  | No        | No       | Interface category.                                          |
+| subClass | number  | No        | No       | Interface subclass.                                          |
+| name     | string  | No        | No       | Interface name.                                              |
+| isMount  | boolean | No        | No       | Interface mount status. The value true indicates that the interface is mounted, and false indicates that the interface is unmounted. |
 
 ## ManagedFeature
 

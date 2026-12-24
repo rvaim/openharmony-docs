@@ -500,10 +500,11 @@ async function claimInterfaceExclusive() {
     usbManager.claimInterfaceExclusive(devicePipe, interfaces, false, (conflictInfo: usbManager.InterfaceConflictInfo) => {
       console.info(`interface conflict: busNum=${conflictInfo.busNum}, devAddr=${conflictInfo.devAddr}, interfaceId=${conflictInfo.interfaceId}`);
     });
+    console.info(`claimInterfaceExclusive success`);
   } catch (err) {
     console.error(`claimInterfaceExclusive failed, err=${JSON.stringify(err)}`);
+    return;
   }
-  console.info(`claimInterfaceExclusive success`);
   // 释放接口并关闭连接
   try {
     let ret: number = usbManager.releaseInterface(devicePipe, interfaces);

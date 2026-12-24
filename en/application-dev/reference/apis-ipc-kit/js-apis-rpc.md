@@ -5,8 +5,9 @@
 <!--Designer: @zhaopeng_gitee-->
 <!--Tester: @maxiaorong-->
 <!--Adviser: @zhang_yixin13-->
+<!-- md-trans-meta sourceCommit=87e840e1c640fe47634bda4b7cefdd4bb62c68bc translatedAt=2026-12-03T12:30:25.523Z pushedAt=2026-12-14T03:32:38.140Z nl=1 -->
 
-The **RPC** module implements communication between processes, including inter-process communication (IPC) on a single device and remote procedure call (RPC) between processes on difference devices. IPC is implemented based on the Binder driver, and RPC is based on the DSoftBus driver.
+The **RPC** module implements communication between processes, including inter-process communication (IPC) on a single device and remote procedure call (RPC) between processes on different devices. IPC is implemented based on the Binder driver, and RPC is based on the DSoftBus driver.
 
 > **NOTE**
 >
@@ -3214,7 +3215,7 @@ Reads the **IRemoteObject** array from this **MessageSequence** object.
 
 | Type           | Description                       |
 | --------------- | --------------------------- |
-| [IRemoteObject](#iremoteobject)[] | **IRemoteObject** object array. If an empty array is written, **nullptr** is returned.|
+| [IRemoteObject](#iremoteobject)[] | Returns an array of **IRemoteObject** objects; returns null when an empty array is written. |
 
 **Error codes**
 
@@ -7095,7 +7096,7 @@ Reads the anonymous shared object from this **MessageParcel** object.
 
 | Type  | Description              |
 | ------ | ------------------ |
-| [Ashmem](#ashmem8) | Anonymous share object obtained.|
+| [Ashmem](#ashmem8) | Anonymous shared object obtained.|
 
 **Example**
 
@@ -7587,7 +7588,7 @@ if (proxy != undefined) {
 
 ## DeathRecipient
 
-Subscribes to death notifications of a remote object. When the remote object is dead, the local end will receive a notification and **[onRemoteDied](#onremotedied)** will be called. A remote object is dead when the process holding the object is terminated or the device of the remote object is shut down or restarted. If the local and remote objects belong to different devices, the remote object is dead when the device holding the remote object is detached from the network. 
+Subscribes to death notifications of a remote object. When the remote object is dead, the local end will receive a notification and **[onRemoteDied](#onremotedied)** will be called. A remote object is dead when the process holding the object is terminated or the device of the remote object is shut down or restarted. If the local and remote objects belong to different devices, the remote object is dead when the device holding the remote object is detached from the network.
 
 **System capability**: SystemCapability.Communication.IPC.Core
 

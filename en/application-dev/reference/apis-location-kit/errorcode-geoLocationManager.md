@@ -388,7 +388,7 @@ The number of beacon fences has reached the maximum (that is, 16).
 
 **Solution**
 
-Delete unnecessary geofences before adding new ones.
+Delete unnecessary beacon fences before adding new ones.
 
 ## 3501602 Failed to Delete a Beacon Fence Because of Incorrect Information
 

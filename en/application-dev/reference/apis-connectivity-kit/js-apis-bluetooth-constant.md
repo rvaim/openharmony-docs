@@ -56,7 +56,7 @@ Enumerates the types of Bluetooth devices. This is a standard field in the Bluet
 
 | Name                 | Value   | Description        |
 | ------------------- | ------ | ---------- |
-| MAJOR_MISC          | 0x0000 | Miscellaneous device, which that does not belong to any standard category.   |
+| MAJOR_MISC          | 0x0000 | Miscellaneous device, which does not belong to any standard category.   |
 | MAJOR_COMPUTER      | 0x0100 | Computer.  |
 | MAJOR_PHONE         | 0x0200 | Mobile phone.   |
 | MAJOR_NETWORKING    | 0x0300 | LAN or network access point.   |

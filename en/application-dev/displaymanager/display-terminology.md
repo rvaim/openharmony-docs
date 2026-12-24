@@ -6,7 +6,7 @@ doctype: glossary
 status: active
 ---
 
-# Display Management Development Terminology
+# Glossary
 <!--Kit: ArkUI-->
 <!--Subsystem: Window-->
 <!--Owner: @fei_1007-->

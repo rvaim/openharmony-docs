@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=e61650a32250c5f2f8b697a0e19a452be5ed7040 translatedAt=2026-11-28T00:56:29.266Z pushedAt=2026-11-28T01:15:29.444Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b6a80765a7fcba05328084dc33c89e374071afce translatedAt=2026-12-10T02:47:52.908Z pushedAt=2026-12-10T06:37:56.701Z nl=1 -->
 
 For details about the algorithm specifications, see [Supported Algorithms and Specifications](crypto-generate-message-digest-overview.md#supported-algorithms-and-specifications).
 
@@ -22,13 +22,13 @@ The following provides examples of MD operations with different data passing met
 
 ### Generating an MD by Passing In Full Data
 
-1. Call [cryptoFramework.createMd](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatemd) with the MD algorithm **SHA256** to create a message digest (**Md**) instance.
+1. Call [cryptoFramework.createMd()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatemd) to specify the digest algorithm **SHA256** and create a digest instance (**Md**).
 
-2. Call [Md.update](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-6) to pass in the full data. The data to be passed in by a single **update()** operation is not size bound.
+2. Call [Md.update()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-6) to pass in a custom message and perform digest update calculation. A single **update()** operation has no length limit.
 
-3. Call [Md.digest](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#digest) to obtain the MD computation result.
+3. Call [Md.digest()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#digest) to obtain the digest calculation result.
 
-4. Call [Md.getMdLength](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getmdlength) to obtain the MD length, in bytes.
+4. Call [Md.getMdLength()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getmdlength) to obtain the digest calculation length, in bytes.
 
 - Example: Pass in the full data to generate an MD using **await**.
 
@@ -90,13 +90,13 @@ The following provides examples of MD operations with different data passing met
 
 ### Generating an MD by Passing In Data by Segment
 
-1. Call [cryptoFramework.createMd](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatemd) with the MD algorithm **SHA256** to create a message digest (**Md**) instance.
+1. Call [cryptoFramework.createMd()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatemd) to specify the digest algorithm **SHA256** and create a digest instance (**Md**).
 
-2. Call [Md.update](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-7) multiple times to pass in 20 bytes each time.
+2. Pass in a custom message, set the data size passed in each time to 20 bytes, and call [Md.update()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#update-7) multiple times to perform digest update calculation.
 
-3. Call [Md.digest](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#digest-1) to generate an MD.
+3. Call [Md.digest()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#digest-1) to obtain the digest calculation result.
 
-4. Call [Md.getMdLength](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getmdlength) to obtain the MD length, in bytes.
+4. Call [Md.getMdLength()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getmdlength) to obtain the digest calculation length, in bytes.
 
 - Example: Pass in data by segment to generate an MD using **await**.
   <!-- @[message_digest_sha256_segmentation_async](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/MessageDigestComputation/entry/src/main/ets/pages/sha256/segmentation/SegmentationAsync.ets) -->
@@ -146,7 +146,7 @@ The following provides examples of MD operations with different data passing met
     try {
       let mdAlgName = 'SHA256'; // Digest algorithm name.
       let md = cryptoFramework.createMd(mdAlgName);
-      // Assume the total information is 43 bytes, and it is also 43 bytes after UTF-8 decoding.
+      // assume the total message is 43 bytes, according to UTF-8 encoding, it is also 43 bytes.
       let messageText = 'aaaaa.....bbbbb.....ccccc.....ddddd.....eee';
       let messageData = new Uint8Array(buffer.from(messageText, 'utf-8').buffer);
       let updateLength = 20; // Assume using 20 bytes as the unit to segment the update. There is no actual requirement.

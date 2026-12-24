@@ -44,7 +44,7 @@ status: active
 
 ## 开发步骤
 
-获取图片专有元数据相关API的详细介绍请参见[ImageSource](../../reference/apis-image-kit/arkts-apis-image-ImageSource.md)和[Metadata](../../reference/apis-image-kit/arkts-apis-image-Metadata.md)。
+获取图片专有元数据相关API的详细介绍请参见[ImageSource](../../reference/apis-image-kit/arkts-apis-image-ImageSource.md)和[ImageMetadata](../../reference/apis-image-kit/arkts-apis-image-i.md#imagemetadata23)。
 
 1. 全局导入Image模块，根据实际需求导入对应的Kit模块。
 

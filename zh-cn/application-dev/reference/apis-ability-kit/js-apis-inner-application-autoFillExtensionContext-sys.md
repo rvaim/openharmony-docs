@@ -58,7 +58,7 @@ reloadInModal(customData: CustomData): Promise\<void>
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
 | 202      | Permission verification failed. A non-system application calls a system API.        |
-| 401      | If the input parameter is not valid parameter.               |
+| 401      | [Async] If the input parameter is not valid parameter.               |
 | 16000011 | The context does not exist.                                  |
 | 16000050 | Internal error.                                              |
 
@@ -186,7 +186,7 @@ ServiceExtensionAbility是一类由系统提供的特殊[ExtensionAbility](../..
 
 | 类型 | 说明 |
 | -------- | -------- |
-| number | 返回连接ID，客户端可以通过[disconnectServiceExtensionAbility](#disconnectserviceextensionability)传入该连接ID来断开连接。 |
+| number | 返回连接ID，客户端可以通过[disconnectServiceExtensionAbility()](#disconnectserviceextensionability)传入该连接ID来断开连接。 |
 
 **错误码：**
 
@@ -204,7 +204,7 @@ ServiceExtensionAbility是一类由系统提供的特殊[ExtensionAbility](../..
 | 16000011 | The context does not exist. |
 | 16000012 | The application is controlled. |
 | 16000013 | The application is controlled by EDM. |
-| 16000050 | Internal error. |
+| 16000050 | Internal error. Possible causes: 1.Connect to system service failed. 2.System service failed to communicate with dependency module. |
 | 16000053 | The ability is not on the top of the UI. |
 | 16000055 | Installation-free timed out. |
 | 16000070 | The extension cannot start the service. |
@@ -268,7 +268,7 @@ disconnectServiceExtensionAbility(connection: number): Promise\<void>
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| connection | number | 是 | 连接的ServiceExtensionAbility的标识ID，即[connectServiceExtensionAbility](#connectserviceextensionability)返回的连接ID。 |
+| connection | number | 是 | 连接的ServiceExtensionAbility的标识ID，即[connectServiceExtensionAbility()](#connectserviceextensionability)返回的连接ID。 |
 
 **返回值：**
 
@@ -284,7 +284,7 @@ disconnectServiceExtensionAbility(connection: number): Promise\<void>
 | ------- | -------------------------------- |
 | 202 | Permission verification failed. A non-system application calls a system API. |
 | 16000011 | The context does not exist. |
-| 16000050 | Internal error. |
+| 16000050 | Internal error. Possible causes: 1.Connect to system service failed. 2.System service failed to communicate with dependency module. |
 
 **示例：**
 

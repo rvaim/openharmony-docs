@@ -5,7 +5,7 @@
 <!--Designer: @houguobiao-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=36feeee0c23b24a74a08883c144b7f4adb756ef9 translatedAt=2026-11-03T02:50:16.219Z pushedAt=2026-11-13T01:06:00.026Z nl=1 -->
+<!-- md-trans-meta sourceCommit=fa16d995f1a5f9ac949b7eeed159fa3a04bc79fa translatedAt=2026-12-10T11:55:07.011Z pushedAt=2026-12-11T06:33:24.036Z nl=1 -->
 
 A dialog box component used to display list selection items.
 
@@ -478,79 +478,7 @@ struct ActionSheetExample {
 
 ![en-us_image_action_style](figures/image-action-style.gif)
 
-### Example 5: Configuring a Dialog Box in the Hover State
-
-<!--RP1-->This example demonstrates the effect of setting the dialog box layout area in the hover state.<!--RP1End-->
-
-```ts
-// xxx.ets
-@Entry
-@Component
-struct ActionSheetExample {
-  build() {
-    Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center }) {
-      Button('Click to Show ActionSheet')
-        .onClick(() => {
-          this.getUIContext().showActionSheet({
-            title: 'ActionSheet title',
-            subtitle: 'ActionSheet subtitle',
-            message: 'message',
-            autoCancel: true,
-            confirm: {
-              defaultFocus: true,
-              value: 'Confirm button',
-              action: () => {
-                console.info('Get ActionSheet handled');
-              }
-            },
-            cancel: () => {
-              console.info('ActionSheet canceled');
-            },
-            onWillDismiss: (dismissDialogAction: DismissDialogAction) => {
-              console.info(`reason= ${dismissDialogAction.reason}`);
-              console.info('ActionSheet onWillDismiss');
-              if (dismissDialogAction.reason === DismissReason.PRESS_BACK) {
-                dismissDialogAction.dismiss();
-              }
-              if (dismissDialogAction.reason === DismissReason.TOUCH_OUTSIDE) {
-                dismissDialogAction.dismiss();
-              }
-            },
-            alignment: DialogAlignment.Bottom,
-            offset: { dx: 0, dy: -10 },
-            enableHoverMode: true,
-            hoverModeArea: HoverModeAreaType.TOP_SCREEN,
-            sheets: [
-              {
-                title: 'apples',
-                action: () => {
-                  console.info('apples');
-                }
-              },
-              {
-                title: 'bananas',
-                action: () => {
-                  console.info('bananas');
-                }
-              },
-              {
-                title: 'pears',
-                action: () => {
-                  console.info('pears');
-                }
-              }
-            ]
-          })
-        })
-    }.width('100%')
-    .height('100%')
-  }
-}
-```
-
-<!--RP2--><!--RP2End-->
-
-### Example 6: Using Dialog Box Lifecycle Callbacks
+### Example 5: Using Dialog Box Lifecycle Callbacks
 
 This example demonstrates how to configure the lifecycle callbacks for the dialog box.
 
@@ -628,7 +556,7 @@ struct Example1 {
 
 ![image-action-lifecycle](figures/image-action-lifecycle.gif)
 
-### Example 7: Customizing the Background Blur Effect
+### Example 6: Customizing the Background Blur Effect
 
 This example demonstrates how to customize the background blur effect by configuring [backgroundBlurStyleOptions](#actionsheetoptions).
 
@@ -688,7 +616,7 @@ struct ActionSheetExample {
 
 ![image-action-backgroundBlurStyleOptions](figures/image-action-backgroundBlurStyleOptions.png)
 
-### Example 8: Customizing the Background Effect
+### Example 7: Customizing the Background Effect
 
 This example demonstrates how to customize the background effect by configuring [backgroundEffect](#actionsheetoptions).
 
@@ -748,7 +676,7 @@ struct ActionSheetExample {
 ```
 ![image-action-backgroundEffect](figures/image-action-backgroundEffect.png)
 
-### Example 9: Setting the System Material of the Dialog Box
+### Example 8: Setting the Immersive Light Effect of the Dialog Box
 
 This example sets the system material of the component through the **systemMaterial** attribute in [ActionSheetOptions](#actionsheetoptions) to implement the immersive light effect. After the system material is set, nonlinear deformation and edge light flow occur during the popup process of the **ActionSheet**.
 
@@ -814,7 +742,7 @@ With system material
 
 ![With system material](figures/actionsheetwithmaterial.gif)
 
-### Example 10: Setting the Dialog Box to Adapt to Handedness
+### Example 9: Setting the Dialog Box to Adapt to Handedness
 
 This example uses the **adaptToHandedness** attribute in [ActionSheetOptions](#actionsheetoptions) to set the dialog box to adapt to handedness, so that the dialog box follows the position offset of the component that triggers it.
 
@@ -868,4 +796,3 @@ struct ActionSheetExample {
 ```
 
 ![Set popup to adapt to handedness](figures/actionsheethandedness.gif)
-<!--no_check-->

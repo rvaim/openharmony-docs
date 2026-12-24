@@ -5,11 +5,11 @@
 <!--Designer: @wnazgul-->
 <!--Tester: @jiang_99-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=d24d003a07db9ee1ded2d51b1a31fb4eb823af5f translatedAt=2026-11-03T03:46:08.794Z pushedAt=2026-11-03T08:29:37.993Z nl=1 -->
+<!-- md-trans-meta sourceCommit=5ee96fde55c65cee9fab48db4ef783daf104d441 translatedAt=2026-12-15T01:39:05.126Z pushedAt=2026-12-18T01:50:49.982Z nl=1 -->
 
 The **call** module provides call management functions, including making calls, redirecting to the dial screen, obtaining the call status, and formatting phone numbers.
 
-To subscribe to call status changes, use [`observer.on('callStateChange')`](js-apis-observer.md#observeroncallstatechange).
+To subscribe to call state changes, use [observer.on('callStateChange')](js-apis-observer.md#observeroncallstatechange).
 
 > **NOTE**
 >
@@ -147,7 +147,7 @@ Initiates a call. You can set call options as needed. This API uses a promise to
 | Name     |                 Type               | Mandatory|                Description                   |
 | ----------- | ----------------------------------- | ---- | -------------------------------------- |
 | phoneNumber | string                              | Yes  | Phone number.                            |
-| options     | [DialCallOptions](#dialcalloptions9)| No  | Call options, which carry other configuration information of the call.<br>If this field is not set, the following configuration is used by default. For details, see [DialCallOptions](#dialcalloptions9).<br>- **accountId**: 0 (card slot 1)<br>- **videoState**: voice call<br>- **dialScene**: common call<br>- **dialType**: carrier call |
+| options     | [DialCallOptions](#dialcalloptions9)| No   | Call options, which carry other configuration information of the call.<br>If this field is not set, the following configuration is used by default. For details, see [DialCallOptions](#dialcalloptions9).<br>- **accountId**: slot 1<br>- **videoState**: voice call<br>- **dialScene**: common call<br>- **dialType**: carrier call  |
 
 **Return value**
 
@@ -253,7 +253,7 @@ Mutes the ringtone while it is playing. It does not work if the ringtone has bee
 
 | Type               | Description                       |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | Promise used to return the result.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -350,7 +350,7 @@ Answers a call. This API uses a promise to return the result.
 
 | Type               | Description                       |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | Promise used to return the result.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -382,7 +382,7 @@ call.answerCall(1).then(() => {
 
 answerCall(videoState: VideoStateType, callId: number, isRtt:boolean\): Promise\<void\>
 
-Answers an RTT incoming call. This API uses a promise to return the result.
+Answers an RTT call. This API uses a promise to return the result.
 
 **System API**: This is a system API.
 
@@ -396,7 +396,7 @@ Answers an RTT incoming call. This API uses a promise to return the result.
 | ------ | ------ | ---- | ------------------------------------------------------------ |
 | videoState | [VideoStateType](#videostatetype7) | Yes | Video or voice mode used to answer the call. |
 | callId | number | Yes | ID of the call to be answered. |
-| isRtt | boolean | Yes | Whether the call is a real-time text (RTT) call.<br>**true**: The call is an RTT call.<br>**false**: The call is not an RTT call. |
+| isRtt | boolean | Yes | Whether the call is a real-time transmission (RTT) call.<br>**true**: The call is an RTT call.<br>**false**: The call is not an RTT call. |
 
 **Return value**
 
@@ -501,7 +501,7 @@ Ends a call. This API uses a promise to return the result.
 
 | Type               | Description                       |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | Promise used to return the result.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -654,7 +654,7 @@ Rejects a call. This API uses a promise to return the result.
 
 | Type               | Description                       |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | Promise used to return the result.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -806,7 +806,7 @@ Holds a call based on the specified call ID. This API uses a promise to return t
 
 | Type               | Description                       |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | Promise used to return the result.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -904,7 +904,7 @@ Unholds a call based on the specified call ID. This API uses a promise to return
 
 | Type               | Description                       |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | Promise used to return the result.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -1002,7 +1002,7 @@ Switches a call. This API uses a promise to return the result.
 
 | Type               | Description                       |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | Promise used to return the result.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -1096,7 +1096,7 @@ Combines two calls into a conference call. This API uses a promise to return the
 
 | Type               | Description                       |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | Promise used to return the result.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -1193,7 +1193,7 @@ Removes a specified call from a conference call. This API uses a promise to retu
 
 | Type               | Description                       |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | Promise used to return the result.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -1669,7 +1669,7 @@ Specifies whether to enable the call waiting service. This API uses a promise to
 
 | Type               | Description                       |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | Promise used to return the result.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -1819,6 +1819,7 @@ For details about the error codes, see [Telephony Error Codes](errorcode-telepho
 
 | ID|                 Error Message                    |
 | -------- | -------------------------------------------- |
+| 201      | Permission denied.                           |
 | 202      | Non-system applications use system APIs.     |
 | 401      | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2. Incorrect parameters types;|
 | 801      | Capability not supported.                    |
@@ -1863,7 +1864,7 @@ Stops playing DTMF tones. This API uses a promise to return the result.
 
 | Type               | Description                       |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | Promise used to return the result.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -1963,7 +1964,7 @@ If the called number is in the format of "common phone number + semicolon (;) + 
 
 | Type               | Description                       |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | Promise used to return the result.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -2054,7 +2055,7 @@ Checks whether a call is an emergency call. This API uses a promise to return th
 
 | Type                  | Description                       |
 | ---------------------- | --------------------------- |
-| Promise&lt;boolean&gt; | Promise used to return the result. The value **true** indicates an emergency call, and the value false indicates a non-emergency call.|
+| Promise&lt;boolean&gt; | Promise that returns no value. The value **true** indicates an emergency call, and the value **false** indicates a non-emergency call. |
 
 **Error codes**
 
@@ -2574,6 +2575,240 @@ call.off('postDialDelay', (data: string) => {
 });
 ```
 
+## call.onReceiveRttMessage<sup>22+</sup>
+
+onReceiveRttMessage\(callback: Callback\<RttMessageInfo\>\): void
+
+Subscribes to the RTT message event. This API uses an asynchronous callback to return the result.
+
+**System API:** This is a system API.
+
+**Required permissions**: ohos.permission.SET_TELEPHONY_STATE
+
+**System capability**: SystemCapability.Telephony.CallManager
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | ------------------------------------------------------- | ---- | -------------------------- |
+| callback | Callback\<[RttMessageInfo](#rttmessageinfo22)\> | Yes | Callback invoked to return the subscribed RTT message. |
+
+**Error codes**
+
+For details about the error codes, see [Telephony Error Codes](errorcode-telephony.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID |                  Error Message                    |
+| -------- | -------------------------------------------- |
+| 201      | Permission denied.                           |
+| 202      | Non-system applications use system APIs.     |
+| 8400001  | Invalid parameter value.                     |
+| 8400002  | Operation failed. Cannot connect to service. |
+| 8400003  | System internal error.                       |
+| 8400999  | Unknown error code.                          |
+
+**Example**
+
+```ts
+call.onReceiveRttMessage((data: call.RttMessageInfo) => {
+    console.info(`onReceiveRttMessage, data->${JSON.stringify(data)}`);
+});
+```
+
+## call.offReceiveRttMessage<sup>22+</sup>
+
+offReceiveRttMessage\(callback?: Callback\<RttMessageInfo\>\): void
+
+Unsubscribes from the RTT message event. This API uses an asynchronous callback to return the result.
+
+**System API:** This is a system API.
+
+**Required permissions**: ohos.permission.SET_TELEPHONY_STATE
+
+**System capability**: SystemCapability.Telephony.CallManager
+
+**Parameters**
+
+| Name   | Type                                                    | Mandatory | Description                       |
+| -------- | ------------------------------------------------------- | ---- | -------------------------- |
+| callback | Callback\<[RttMessageInfo](#rttmessageinfo22)\> | No  | Callback used to return the result. If this field is not set, no subscription cancellation result will be received.     |
+
+**Error codes**
+
+For details about the error codes, see [Telephony Error Codes](errorcode-telephony.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID |                  Error Message                    |
+| -------- | -------------------------------------------- |
+| 201      | Permission denied.                           |
+| 202      | Non-system applications use system APIs.     |
+| 8400001  | Invalid parameter value.                     |
+| 8400002  | Operation failed. Cannot connect to service. |
+| 8400003  | System internal error.                       |
+| 8400999  | Unknown error code.                          |
+
+**Example**
+
+```ts
+call.offReceiveRttMessage((data: call.RttMessageInfo) => {
+    console.info(`offReceiveRttMessage, data->${JSON.stringify(data)}`);
+});
+```
+
+## call.onRttModifyInd<sup>22+</sup>
+
+onRttModifyInd\(callback: Callback\<RttEventInfo\>\): void
+
+Subscribes to the RTT call modification request event. This API uses an asynchronous callback to return the result.
+
+**System API:** This is a system API.
+
+**Required permissions**: ohos.permission.SET_TELEPHONY_STATE
+
+**System capability**: SystemCapability.Telephony.CallManager
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | ------------------------------------------------------- | ---- | -------------------------- |
+| callback | Callback\<[RttEventInfo](#rtteventinfo22)\> | Yes | Callback invoked to return the RTT call modification request event. |
+
+**Error codes**
+
+For details about the error codes, see [Telephony Error Codes](errorcode-telephony.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID |                  Error Message                    |
+| -------- | -------------------------------------------- |
+| 201      | Permission denied.                           |
+| 202      | Non-system applications use system APIs.     |
+| 8400001  | Invalid parameter value.                     |
+| 8400002  | Operation failed. Cannot connect to service. |
+| 8400003  | System internal error.                       |
+| 8400999  | Unknown error code.                          |
+
+**Example**
+
+```ts
+call.onRttModifyInd((data: call.RttEventInfo) => {
+    console.info(`onRttModifyInd, data->${JSON.stringify(data)}`);
+});
+```
+
+## call.offRttModifyInd<sup>22+</sup>
+
+offRttModifyInd\(callback?: Callback\<RttEventInfo\>\): void
+
+Unsubscribes from the RTT call modification request event. This API uses an asynchronous callback.
+
+**System API:** This is a system API.
+
+**Required permissions**: ohos.permission.SET_TELEPHONY_STATE
+
+**System capability**: SystemCapability.Telephony.CallManager
+
+**Parameters**
+
+| Name     | Type                                                    | Mandatory | Description                       |
+| -------- | ------------------------------------------------------- | --------- | -------------------------------- |
+| callback | Callback\<[RttEventInfo](#rtteventinfo22)\> | No  | Callback used to return the result. If this field is not set, no subscription cancellation result will be received.     |
+
+**Error codes**
+
+For details about the error codes, see [Telephony Error Codes](errorcode-telephony.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID |                  Error Message                    |
+| -------- | -------------------------------------------- |
+| 201      | Permission denied.                           |
+| 202      | Non-system applications use system APIs.     |
+| 8400001  | Invalid parameter value.                     |
+| 8400002  | Operation failed. Cannot connect to service. |
+| 8400003  | System internal error.                       |
+| 8400999  | Unknown error code.                          |
+
+**Example**
+
+```ts
+call.offRttModifyInd((data: call.RttEventInfo) => {
+    console.info(`offRttModifyInd, data->${JSON.stringify(data)}`);
+});
+```
+
+## call.onRttErrCause<sup>22+</sup>
+
+onRttErrCause\(callback: Callback\<RttErrorInfo\>\): void
+
+Subscribes to the RTT call error report event. This API uses an asynchronous callback.
+
+**System API:** This is a system API.
+
+**Required permissions**: ohos.permission.SET_TELEPHONY_STATE
+
+**System capability**: SystemCapability.Telephony.CallManager
+
+**Parameters**
+
+| Name     | Type                                                    | Mandatory | Description                       |
+| -------- | ------------------------------------------------------- | -------- | -------------------------- |
+| callback | Callback\<[RttErrorInfo](#rtterrorinfo22)\> | Yes  | Callback invoked to return the RTT call error report of the subscription.     |
+
+**Error codes**
+
+For details about the error codes, see [Telephony Error Codes](errorcode-telephony.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID |                  Error Message                    |
+| -------- | -------------------------------------------- |
+| 201      | Permission denied.                           |
+| 202      | Non-system applications use system APIs.     |
+| 8400001  | Invalid parameter value.                     |
+| 8400002  | Operation failed. Cannot connect to service. |
+| 8400003  | System internal error.                       |
+| 8400999  | Unknown error code.                          |
+
+**Example**
+
+```ts
+call.onRttErrCause((data: call.RttErrorInfo) => {
+    console.info(`onRttErrCause, data->${JSON.stringify(data)}`);
+});
+```
+
+## call.offRttErrCause<sup>22+</sup>
+
+offRttErrCause\(callback?: Callback\<RttErrorInfo\>\): void
+
+Unsubscribes from the RTT call error report event. This API uses an asynchronous callback to return the result.
+
+**System API:** This is a system API.
+
+**Required permissions**: ohos.permission.SET_TELEPHONY_STATE
+
+**System capability**: SystemCapability.Telephony.CallManager
+
+**Parameters**
+
+| Name   | Type                                                    | Mandatory | Description                       |
+| -------- | ------------------------------------------------------- | ---- | -------------------------- |
+| callback | Callback\<[RttErrorInfo](#rtterrorinfo22)\> | No  | Callback used to return the result. If this field is not set, no subscription cancellation result will be received.     |
+
+**Error codes**
+
+For details about the error codes, see [Telephony Error Codes](errorcode-telephony.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID |                  Error Message                    |
+| -------- | -------------------------------------------- |
+| 201      | Permission denied.                           |
+| 202      | Non-system applications use system APIs.     |
+| 8400001  | Invalid parameter value.                     |
+| 8400002  | Operation failed. Cannot connect to service. |
+| 8400003  | System internal error.                       |
+| 8400999  | Unknown error code.                          |
+
+**Example**
+
+```ts
+call.offRttErrCause((data: call.RttErrorInfo) => {
+    console.info(`offRttErrCause, data->${JSON.stringify(data)}`);
+});
+```
+
 ## call.isNewCallAllowed<sup>8+</sup>
 
 isNewCallAllowed\(callback: AsyncCallback\<boolean\>\): void
@@ -2728,7 +2963,7 @@ Separates calls from a conference call. This API uses a promise to return the re
 
 | Type               | Description                       |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | Promise used to return the result.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -2934,7 +3169,7 @@ Sets the call restriction status. This API uses a promise to return the result.
 
 | Type               | Description                       |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | Promise used to return the result.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -3040,7 +3275,7 @@ Changes the call barring password. This API uses a promise to return the result.
 
 | Type               | Description                       |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | Promise used to return the result.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -3245,7 +3480,7 @@ Sets call transfer information. This API uses a promise to return the result.
 
 | Type               | Description                       |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | Promise used to return the result.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -3425,7 +3660,7 @@ Sets call muting. This API uses a promise to return the result.
 
 | Type               | Description                       |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | Promise used to return the result.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -3508,7 +3743,7 @@ Cancels call muting. This API uses a promise to return the result.
 
 | Type               | Description                       |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | Promise used to return the result.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -3605,7 +3840,7 @@ Sets the audio device for a call. This API uses a promise to return the result.
 
 | Type               | Description                       |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | Promise used to return the result.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -3705,7 +3940,7 @@ Joins a conference call. This API uses a promise to return the result.
 
 | Type               | Description                       |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | Promise used to return the result.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -3790,6 +4025,8 @@ Updates the IMS call mode. This API uses a promise to return the result.
 
 **System API**: This is a system API.
 
+**Required permissions**: ohos.permission.SET_TELEPHONY_STATE
+
 **System capability**: SystemCapability.Telephony.CallManager
 
 **Parameters**
@@ -3803,7 +4040,7 @@ Updates the IMS call mode. This API uses a promise to return the result.
 
 | Type               | Description                       |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | Promise used to return the result.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -3811,6 +4048,7 @@ For details about the error codes, see [Telephony Error Codes](errorcode-telepho
 
 | ID|                 Error Message                    |
 | -------- | -------------------------------------------- |
+| 201      | Permission denied.                           |
 | 202      | Non-system applications use system APIs.     |
 | 401      | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2. Incorrect parameters types;|
 | 8300001  | Invalid parameter value.                     |
@@ -3899,7 +4137,7 @@ Enables the IMS service. This API uses a promise to return the result.
 
 | Type               | Description                       |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | Promise used to return the result.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -3996,7 +4234,7 @@ Disables the IMS service. This API uses a promise to return the result.
 
 | Type               | Description                        |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | Promise used to return the result. |
+| Promise&lt;void&gt; | Promise that returns no value.  |
 
 **Error codes**
 
@@ -4234,7 +4472,7 @@ Cancels the unfinished USSD services. This API uses a promise to return the resu
 
 | Type               | Description                        |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | Promise used to return the result. |
+| Promise&lt;void&gt; | Promise that returns no value.  |
 
 **Error codes**
 
@@ -4338,7 +4576,7 @@ Sets the status of the VoNR switch. This API uses a promise to return the result
 
 | Type                  | Description                                         |
 | ---------------------- | --------------------------------------------- |
-| Promise&lt;void&gt; | Promise used to return the result.    |
+| Promise&lt;void&gt; | Promise that returns no value.     |
 
 **Error codes**
 
@@ -4639,7 +4877,7 @@ Performs a secret code broadcast. This API uses a promise to return the result.
 
 | Type               | Description                       |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | Promise used to return the result.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -4730,7 +4968,7 @@ Removes missed call notifications. This API uses a promise to return the result.
 
 | Type               | Description                       |
 | ------------------- | --------------------------- |
-| Promise&lt;void&gt; | Promise used to return the result.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -4808,6 +5046,296 @@ call.sendCallUiEvent(callId, 'eventName').then(() => {
 });
 ```
 
+## call.setRttCapability<sup>22+</sup>
+
+setRttCapability\(accountId: number, isEnable: boolean\): Promise\<void\>
+
+Sets the RTT capability. This API uses a promise to return the result.
+
+**System API:** This is a system API.
+
+**Required Permissions**: ohos.permission.PLACE_CALL
+
+**System capability**: SystemCapability.Telephony.CallManager
+
+**Parameters**
+
+| Name      | Type    | Mandatory | Description                                                        |
+| --------- | ------- | -------- | ------------------------------------------------------------------ |
+| accountId | number  | Yes      | Account ID for which the RTT capability is to be set.              |
+| isEnable  | boolean | Yes      | Whether to enable the RTT capability. The value **true** indicates enabling, and **false** indicates disabling. |
+
+**Return value**
+
+| Type                | Description                    |
+| ------------------- | ------------------------------ |
+| Promise&lt;void&gt; | Promise that returns no value. |
+
+**Error codes**
+
+For details about the error codes, see [Telephony Error Codes](errorcode-telephony.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID |                  Error Message                    |
+| -------- | -------------------------------------------- |
+| 201      | Permission denied.                           |
+| 202      | Non-system applications use system APIs.     |
+| 8400001  | Invalid parameter value.                     |
+| 8400002  | Operation failed. Cannot connect to service. |
+| 8400003  | System internal error.                       |
+| 8400999  | Unknown error code.                          |
+
+**Example**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let accountId: number = 0;
+call.setRttCapability(accountId, true).then(() => {
+    console.info(`setRttCapability success.`);
+}).catch((err: BusinessError) => {
+    console.error(`setRttCapability fail, promise: err->${JSON.stringify(err)}`);
+});
+```
+
+## call.sendRttMessage<sup>22+</sup>
+
+sendRttMessage\(callId: number, rttMessage: string\): Promise\<void\>
+
+Sends an RTT message. This API uses a promise to return the result.
+
+**System API:** This is a system API.
+
+**Required Permissions**: ohos.permission.PLACE_CALL
+
+**System capability**: SystemCapability.Telephony.CallManager
+
+**Parameters**
+
+| Name     | Type   | Mandatory | Description     |
+| --------- | ------ | ---- | -------- |
+| callId    | number | Yes  | Call ID. |
+| rttMessage | string | Yes  | RTT message to send. |
+
+**Return value**
+
+| Type                | Description                    |
+| ------------------- | ----------------------- |
+| Promise&lt;void&gt; | Promise that returns no value. |
+
+**Error codes**
+
+For details about the error codes, see [Telephony Error Codes](errorcode-telephony.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID |                  Error Message                    |
+| -------- | -------------------------------------------- |
+| 201      | Permission denied.                           |
+| 202      | Non-system applications use system APIs.     |
+| 8400001  | Invalid parameter value.                     |
+| 8400002  | Operation failed. Cannot connect to service. |
+| 8400003  | System internal error.                       |
+| 8400999  | Unknown error code.                          |
+
+**Example**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let callId: number = 0;
+call.sendRttMessage(callId, 'rtt message').then(() => {
+    console.info(`sendRttMessage success.`);
+}).catch((err: BusinessError) => {
+    console.error(`sendRttMessage fail, promise: err->${JSON.stringify(err)}`);
+});
+```
+
+## call.startRtt<sup>22+</sup>
+
+startRtt\(callId: number, type: ImsRttMode\): Promise\<void\>
+
+Starts an RTT call. This API uses a promise to return the result.
+
+**System API:** This is a system API.
+
+**Required Permissions**: ohos.permission.PLACE_CALL
+
+**System capability**: SystemCapability.Telephony.CallManager
+
+**Parameters**
+
+| Name   | Type   | Mandatory | Description     |
+| ------ | ------ | ---- | -------- |
+| callId | number | Yes   | Call ID. |
+| type   | [ImsRttMode](#imsrttmode22) | Yes   | Indicates the RTT operation type. |
+
+**Return value**
+
+| Type                | Description                    |
+| ------------------- | ----------------------- |
+| Promise&lt;void&gt; | Promise that returns no value. |
+
+**Error codes**
+
+For details about the error codes, see [Telephony Error Codes](errorcode-telephony.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID |                  Error Message                    |
+| -------- | -------------------------------------------- |
+| 201      | Permission denied.                           |
+| 202      | Non-system applications use system APIs.     |
+| 8400001  | Invalid parameter value.                     |
+| 8400002  | Operation failed. Cannot connect to service. |
+| 8400003  | System internal error.                       |
+| 8400999  | Unknown error code.                          |
+
+**Example**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let callId: number = 0;
+call.startRtt(callId, call.ImsRttMode.LOCAL_REQUEST_UPGRADE).then(() => {
+    console.info(`startRtt success.`);
+}).catch((err: BusinessError) => {
+    console.error(`startRtt fail, promise: err->${JSON.stringify(err)}`);
+});
+```
+
+## call.stopRtt<sup>22+</sup>
+
+stopRtt\(callId: number, type: ImsRttMode\): Promise\<void\>
+
+Stops an RTT call. This API uses a promise to return the result.
+
+**System API:** This is a system API.
+
+**Required Permissions**: ohos.permission.PLACE_CALL
+
+**System capability**: SystemCapability.Telephony.CallManager
+
+**Parameters**
+
+| Name   | Type   | Mandatory | Description     |
+| ------ | ------ | ---- | -------- |
+| callId | number | Yes   | Call ID. |
+| type   | [ImsRttMode](#imsrttmode22) | Yes   | Indicates the RTT operation type. |
+
+**Return value**
+
+| Type                | Description                    |
+| ------------------- | ----------------------- |
+| Promise&lt;void&gt; | Promise that returns no value. |
+
+**Error codes**
+
+For details about the error codes, see [Telephony Error Codes](errorcode-telephony.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID |                  Error Message                    |
+| -------- | -------------------------------------------- |
+| 201      | Permission denied.                           |
+| 202      | Non-system applications use system APIs.     |
+| 8400001  | Invalid parameter value.                     |
+| 8400002  | Operation failed. Cannot connect to service. |
+| 8400003  | System internal error.                       |
+| 8400999  | Unknown error code.                          |
+
+**Example**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let callId: number = 0;
+call.stopRtt(callId, call.ImsRttMode.LOCAL_REQUEST_DOWNGRADE).then(() => {
+    console.info(`stopRtt success.`);
+}).catch((err: BusinessError) => {
+    console.error(`stopRtt fail, promise: err->${JSON.stringify(err)}`);
+});
+```
+
+## call.preloadCallUI<sup>24+</sup>
+
+preloadCallUI\(\): Promise\<boolean\>
+
+Preloads the call UI. This API uses a Promise to return the result asynchronously.
+
+**System API:** This is a system API.
+
+**Required permissions**: ohos.permission.SET_TELEPHONY_STATE
+
+**System capability**: SystemCapability.Telephony.CallManager
+
+**Return value**
+
+| Type                   | Description                        |
+| ---------------------- | --------------------------- |
+| Promise&lt;boolean&gt; | Promise used to asynchronously return the preload result. true indicates that the preload succeeds, and false indicates that the preload fails. |
+
+**Error codes**
+
+For details about the error codes, see [Telephony Error Codes](errorcode-telephony.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID |                  Error Message                    |
+| -------- | -------------------------------------------- |
+| 201      | Permission denied.                           |
+| 202      | Non-system applications use system APIs.     |
+| 8400001  | Invalid parameter value.                     |
+| 8400002  | Operation failed. Cannot connect to service. |
+| 8400003  | System internal error.                       |
+| 8400999  | Unknown error code.                          |
+
+**Example**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+call.preloadCallUI().then((data: boolean) => {
+    console.info(`preloadCallUI success, promise: data->${JSON.stringify(data)}`);
+}).catch((err: BusinessError) => {
+    console.error(`preloadCallUI fail, promise: err->${JSON.stringify(err)}`);
+});
+```
+
+## call.unloadCallUI<sup>24+</sup>
+
+unloadCallUI\(\): Promise\<boolean\>
+
+Unloads the call application. This API uses a promise to return the result.
+
+**System API:** This is a system API.
+
+**Required permissions**: ohos.permission.SET_TELEPHONY_STATE
+
+**System capability**: SystemCapability.Telephony.CallManager
+
+**Return value**
+
+| Type                   | Description                        |
+| ---------------------- | --------------------------- |
+| Promise&lt;boolean&gt; | Promise used to return the unload result. **true** indicates that the unload is successful, and **false** indicates that the unload fails. |
+
+**Error codes**
+
+For details about the error codes, see [Telephony Error Codes](errorcode-telephony.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID |                  Error Message                    |
+| -------- | -------------------------------------------- |
+| 201      | Permission denied.                           |
+| 202      | Non-system applications use system APIs.     |
+| 8400001  | Invalid parameter value.                     |
+| 8400002  | Operation failed. Cannot connect to service. |
+| 8400003  | System internal error.                       |
+| 8400999  | Unknown error code.                          |
+
+**Example**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+call.unloadCallUI().then((data: boolean) => {
+    console.info(`unloadCallUI success, promise: data->${JSON.stringify(data)}`);
+}).catch((err: BusinessError) => {
+    console.error(`unloadCallUI fail, promise: err->${JSON.stringify(err)}`);
+});
+```
+
 ## call.sendUssdResponse
 
 sendUssdResponse\(slotId: number, content: string\): void
@@ -4837,9 +5365,9 @@ For details about the error codes, see [Telephony Error Codes](errorcode-telepho
 | -------- | -------------------------------------------- |
 | 201      | Permission denied.                           |
 | 202      | Non-system applications use system APIs.     |
-| 8300001  | Invalid parameter value.                     |
-| 8300002  | Operation failed. Cannot connect to service. |
-| 8300003  | System internal error.                       |
+| 8400001  | Invalid parameter value.                           |
+| 8400002  | Operation failed. Cannot connect to service.       |
+| 8400003  | System internal error, system database write fail. |
 
 **Example**
 
@@ -4867,12 +5395,12 @@ Provides an option for determining whether a call is a video call.
 
 **System capability**: SystemCapability.Telephony.CallManager
 
-|        Name             | Type                              | Mandatory| Description                                                                                            |
-| ------------------------ | ---------------------------------- | ---- | ----------------------------------------------------------------------------------------------- |
-| accountId <sup>8+</sup>  | number                             | No  | Account ID.<br>- **0**: card slot 1.<br>- **1**: card slot 2.<br> This is a system API.                                  |
-| videoState <sup>8+</sup> | [VideoStateType](#videostatetype7) | No  | Video state type. This is a system API.                                                                 |
-| dialScene <sup>8+</sup>  | [DialScene](#dialscene8)           | No  | Dialup scenario. This is a system API.                                                                     |
-| dialType <sup>8+</sup>   | [DialType](#dialtype8)             | No  | Dialup type. This is a system API.                                                                     |
+|         Name              | Type                               | Read-Only | Optional |  Description            |
+| ------------------------ | ---------------------------------- | ---- | ---- | --------------------- |
+| accountId <sup>8+</sup>  | number                             | No   | Yes  | Account ID.<br/>- **0**: card slot 1.<br/>- **1**: card slot 2.<br/>This API is a system API.              |
+| videoState <sup>8+</sup> | [VideoStateType](#videostatetype7) | No   | Yes  | Video state type. This is a system API.                                                |
+| dialScene <sup>8+</sup>  | [DialScene](#dialscene8)           | No   | Yes  | Dialup scenario. This is a system API.                                                    |
+| dialType <sup>8+</sup>   | [DialType](#dialtype8)             | No   | Yes  | Dialup type. This is a system API.                                                    |
 
 ## DialCallOptions<sup>9+</sup>
 
@@ -4882,13 +5410,13 @@ Provides an option for determining whether a call is a video call.
 
 **System capability**: SystemCapability.Telephony.CallManager
 
-|        Name             | Type                              | Mandatory| Description                                        |
-| ------------------------ | ---------------------------------- | ---- | ------------------------------------------- |
-| accountId <sup>9+</sup>  | number                             | No  | Account ID.<br>- **0**: card slot 1.<br>- **1**: card slot 2.   |
-| videoState <sup>9+</sup> | [VideoStateType](#videostatetype7) | No  | Video state type.                              |
-| dialScene <sup>9+</sup>  | [DialScene](#dialscene8)           | No  | Dialup scenario.                                  |
-| dialType <sup>9+</sup>   | [DialType](#dialtype8)             | No  | Dialup type.                                  |
-| xCallType                | [xCallType](#xcalltype)            | No  | XCALL type.<br>**Since:** 26.0.0        |
+|         Name              | Type                               | Read-Only | Optional | Description                                         |
+| ------------------------ | ---------------------------------- | ---- | ---- | ------------------------------------------- |
+| accountId <sup>9+</sup>  | number                             | No   | Yes  | Account ID.<br/>- **0**: card slot 1.<br/>- **1**: card slot 2.    |
+| videoState <sup>9+</sup> | [VideoStateType](#videostatetype7) | No   | Yes  | Video state type.                               |
+| dialScene <sup>9+</sup>  | [DialScene](#dialscene8)           | No   | Yes  | Dialup scenario.                                   |
+| dialType <sup>9+</sup>   | [DialType](#dialtype8)             | No   | Yes  | Dialup type.                                   |
+| xCallType                | [XCallType](#xcalltype)            | No   | Yes  | X-Call.<br>**Since:** 26.0.0         |
 
 
 ## ImsCallMode<sup>8+</sup>
@@ -4928,11 +5456,11 @@ Enumerates audio devices.
 
 **System capability**: SystemCapability.Telephony.CallManager
 
-|                Name              |                  Type                | Mandatory |        Description     |
-| --------------------------------- | ------------------------------------- | ---- | ---------------- |
-| deviceType         | [AudioDeviceType](#audiodevicetype10) | Yes  | Audio device type.   |
-| address            | string                                | No  | Audio device address.   |
-| deviceName <sup>11+</sup>         | string                                | No  | Audio device name.   |
+|                Name               |                  Type                 | Read-Only | Optional |        Description      |
+| --------------------------------- | ------------------------------------- | ---- | ---- | ---------------- |
+| deviceType         | [AudioDeviceType](#audiodevicetype10) | No   | No   | Audio device flag.    |
+| address            | string                                | No   | Yes  | Audio device address.    |
+| deviceName <sup>11+</sup>         | string                 | No   | Yes  | Audio device name.    |
 
 ## AudioDeviceType<sup>10+</sup>
 
@@ -4958,12 +5486,12 @@ Defines the audio device information.
 
 **System capability**: SystemCapability.Telephony.CallManager
 
-|                Name              |                  Type                | Mandatory |        Description     |
-| --------------------------------- | ------------------------------------- | ---- | ---------------- |
-| audioDeviceList   | Array\<[AudioDevice](#audiodevice10)\> | Yes  | Audio device list.   |
-| currentAudioDevice | [AudioDevice](#audiodevice10)          | Yes  | Current audio device.   |
-| isMuted            | boolean                               | Yes  | Whether the audio device is muted.       |
-| isMicDisabled<sup>24+</sup>     |  boolean                                | No   | Whether to disable the microphone.<br>- **true**: yes.<br>- **false**: no.|
+|                Name               |                  Type                 | Read-Only | Optional |        Description      |
+| --------------------------------- | ------------------------------------- | ---- | ---- | ---------------- |
+| audioDeviceList   | Array\<[AudioDevice](#audiodevice10)\> | No   | No   | Audio device list.    |
+| currentAudioDevice | [AudioDevice](#audiodevice10)         | No   | No   | Current audio device.    |
+| isMuted            | boolean                               | No   | No   | Whether the audio device is muted.        |
+| isMicDisabled<sup>24+</sup>     |  boolean                 | No   | Yes  | Whether to disable the microphone.<br>- **true**: yes.<br>- **false**: no. |
 
 
 ## CallRestrictionType<sup>8+</sup>
@@ -4993,15 +5521,15 @@ Defines the call transfer information.
 
 **System capability**: SystemCapability.Telephony.CallManager
 
-|          Name           | Type                                                | Mandatory| Description            |
-| ------------------------ | ---------------------------------------------------- | ---- | ---------------- |
-| transferNum              | string                                               | Yes  | Call transfer number.        |
-| type                     | [CallTransferType](js-apis-call.md#calltransfertype)               | Yes  | Call transfer type.    |
-| settingType              | [CallTransferSettingType](#calltransfersettingtype8) | Yes  | Enumerates call transfer setting types.|
-| startHour<sup>9+</sup>   | number                                               | No  | Hour in the start time.|
-| startMinute<sup>9+</sup> | number                                               | No  | Minute in the start time.|
-| endHour<sup>9+</sup>     | number                                               | No  | Hour in the end time.|
-| endMinute<sup>9+</sup>   | number                                               | No  | Minute in the end time.|
+|          Name            | Type                                                 | Read-Only | Optional | Description             |
+| ------------------------ | ---------------------------------------------------- | ---- | ---- | ---------------- |
+| transferNum              | string                                               | No   | No   | Call transfer number.         |
+| type                     | [CallTransferType](js-apis-call.md#calltransfertype) | No   | No   | Call transfer type.     |
+| settingType              | [CallTransferSettingType](#calltransfersettingtype8) | No   | No   | Enumerates call transfer setting types. |
+| startHour<sup>9+</sup>   | number                                               | No   | Yes  | Hour in the start time. |
+| startMinute<sup>9+</sup> | number                                               | No   | Yes  | Minute in the start time. |
+| endHour<sup>9+</sup>     | number                                               | No   | Yes  | Hour in the end time. |
+| endMinute<sup>9+</sup>   | number                                               | No   | Yes  | Minute in the end time. |
 
 
 ## CallTransferSettingType<sup>8+</sup>
@@ -5027,25 +5555,27 @@ Defines the call attribute options.
 
 **System capability**: SystemCapability.Telephony.CallManager
 
-|      Name      | Type                                    | Mandatory| Description          |
-| --------------- | ---------------------------------------- | ---- | -------------- |
-| accountNumber   | string                                   | Yes  | Account number.      |
-| speakerphoneOn  | boolean                                  | Yes  | Whether the speakerphone is used to answer a call. The default value is **false**.<br>- **true**: yes<br>- **false**: no|
-| accountId       | number                                   | Yes  | Account ID.        |
-| videoState      | [VideoStateType](#videostatetype7)       | Yes  | Video state type.  |
-| startTime       | number                                   | Yes  | Start time.      |
-| isEcc           | boolean                                  | Yes  | Whether the call is an ECC. The default value is **false**.<br>- **true**: yes<br>- **false**: no     |
-| callType        | [CallType](#calltype7)                   | Yes  | Enumerates call types.      |
-| callId          | number                                   | Yes  | Call ID.        |
-| callState       | [DetailedCallState](#detailedcallstate7) | Yes  | Detailed call state.  |
-| conferenceState | [ConferenceState](#conferencestate7)     | Yes  | Enumerates conference states.      |
-| voipCallAttribute<sup>11+</sup> | [VoipCallAttribute](#voipcallattribute11)     | No  | Defines the VoIP call information.      |
-| crsType<sup>11+</sup> | number                             | Yes  | Video RBT type.|
-| originalCallType<sup>11+</sup> | number                    | Yes  | Original call type of the Video RBT service.|
-| numberLocation<sup>12+</sup> | string | No| Home location area of the number.|
-| numberMarkInfo<sup>12+</sup> | [NumberMarkInfo](#numbermarkinfo12) | No| Number mark.|
-| xCallType | [XCallType](#xcalltype) | No| X-Call type.<br>**Since:** 26.0.0|
-| isCustomAccessibility  | boolean              | No | Whether the app supports custom accessibility capabilities. The default value is **false**.<br>-**true**: supported<br>-**false**: not supported  <br>**Since:** 26.0.0|
+|      Name       | Type                                     | Read-Only | Optional | Description           |
+| --------------- | ---------------------------------------- | ---- | ---- | -------------- |
+| accountNumber   | string                                   | No   | No   | Account number.       |
+| speakerphoneOn  | boolean                                  | No   | No   | Whether the speakerphone is used to answer a call. The default value is **false**.<br>- **true**: yes<br>- **false**: no |
+| accountId       | number                                   | No   | No   | Account ID.         |
+| videoState      | [VideoStateType](#videostatetype7)       | No   | No   | Video state type.   |
+| startTime       | number                                   | No   | No   | Start time.       |
+| isEcc           | boolean                                  | No   | No   | Whether the call is an ECC. The default value is **false**.<br>- **true**: yes<br>- **false**: no      |
+| callType        | [CallType](#calltype7)                   | No   | No   | Enumerates call types.       |
+| callId          | number                                   | No   | No   | Call ID.         |
+| callState       | [DetailedCallState](#detailedcallstate7) | No   | No   | Detailed call state.   |
+| conferenceState | [ConferenceState](#conferencestate7)     | No   | No   | Enumerates conference states.       |
+| voipCallAttribute<sup>11+</sup> | [VoipCallAttribute](#voipcallattribute11)     | No   | No   | Defines the VoIP call information.       |
+| crsType<sup>11+</sup> | number                             | No   | No   | Video RBT type.|
+| originalCallType<sup>11+</sup> | number                    | No   | No   | Original call type of the Video RBT service.|
+| numberLocation<sup>12+</sup> | string | No   | No | Home location area of the number. |
+| numberMarkInfo<sup>12+</sup> | [NumberMarkInfo](#numbermarkinfo12) | No   | No | Number mark. |
+| extraParams <sup>14+</sup>   | Record\<string, Object\>       | No   | No   | Indicates additional call parameters.                          |
+| rttState <sup>22+</sup>   | [RttState](#rttstate22)      | No   | No   | RTT call state.                          |
+| xCallType | [XCallType](#xcalltype) | No   | No | X-Call.<br>**Since:** 26.0.0|
+| isCustomAccessibility  | boolean              | No   | No | Whether the app supports custom accessibility. The default value is **false**.<br>-**true**: supported<br>-**false**: not supported<br>**Since:** 26.0.0|
 
 ## VoipCallAttribute<sup>11+</sup>
 
@@ -5055,17 +5585,17 @@ Defines the VoIP call information.
 
 **System capability**: SystemCapability.Telephony.CallManager
 
-|      Name      | Type              | Mandatory| Description          |
-| --------------- | ------------------- | ---- | -------------- |
-| voipCallId   | string    | Yes  | Unique ID of a VoIP call.      |
-| userName  | string    | Yes  | User nickname.|
-| userProfile       | [image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md)    | Yes  | User profile picture. |
-| extensionId      | string     | Yes  |  Process ID of the third-party application. |
-| abilityName      | string     | Yes  |  Ability name of the third-party application. |
-| voipBundleName    | string     | Yes  |  Bundle name of the third-party application. |
-| showBannerForIncomingCall<sup>12+</sup>    | boolean     | No  |  Whether to display the incoming call banner. |
-| isConferenceCall<sup>12+</sup>    | boolean     | No  |  Whether the call is a conference call. |
-| isVoiceAnswerSupported<sup>12+</sup>    | boolean     | No  |  Whether call answering with voice commands is supported. |
+|      Name       | Type               | Read-Only | Optional | Description           |
+| --------------- | ------------------- | ---- | ---- | -------------- |
+| voipCallId   | string    | No   | No   | Unique ID of a VoIP call.       |
+| userName  | string    | No   | No   | User nickname. |
+| userProfile       | [image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md)    | No   | No   | User profile picture.  |
+| extensionId      | string     | No   | No   |  Process ID of the third-party application.  |
+| abilityName      | string     | No   | No   |  Ability name of the third-party application.  |
+| voipBundleName    | string     | No   | No   |  Bundle name of the third-party application.  |
+| showBannerForIncomingCall<sup>12+</sup>    | boolean     | No   | Yes   |  Whether to display the incoming call banner when reporting an incoming call. The default value is **true**.<br>-**true**: Display the incoming call banner when reporting an incoming call.<br>-**false**: Do not display the incoming call banner when reporting an incoming call.  |
+| isConferenceCall<sup>12+</sup>    | boolean     | No   | Yes   |  Whether the reported incoming call is a conference call. The default value is **false**.<br>-**true**: Yes.<br>-**false**: No.  |
+| isVoiceAnswerSupported<sup>12+</sup>    | boolean     | No   | Yes   |  Whether voice answering is supported when reporting an incoming call. The default value is **false**.<br>-**true**: Supported.<br>-**false**: Not supported.  |
 
 ## ConferenceState<sup>7+</sup>
 
@@ -5110,10 +5640,10 @@ Video state type.
 | Name                                  | Value  | Description    |
 | ------------------------------------- | ---- | --------|
 | TYPE_VOICE                            | 0    | Voice state.|
+| TYPE_VIDEO                            | 1    | Video state.<br>**Note:** Supported since API version 7 and deprecated since API version 11. You are advised to use **TYPE_VIDEO_BIDIRECTIONA**L instead. |
 | TYPE_VIDEO_SEND_ONLY<sup>11+</sup>    | 1    | Data sending only during a video call.|
 | TYPE_VIDEO_RECEIVE_ONLY<sup>11+</sup> | 2    | Data receiving only during a video call.|
-| TYPE_VIDEO                            | 3    | Video state.|
-| TYPE_VIDEO_BIDIRECTIONAL<sup>11+</sup>| 4    | Data receiving/sending status during a video call.|
+| TYPE_VIDEO_BIDIRECTIONAL<sup>11+</sup>| 3    | Data receiving/sending status during a video call.|
 
 ## DetailedCallState<sup>7+</sup>
 
@@ -5143,11 +5673,11 @@ Defines the call restriction information.
 
 **System capability**: SystemCapability.Telephony.CallManager
 
-|   Name  | Type                                        | Mandatory| Description        |
-| -------- | -------------------------------------------- | ---- | ------------ |
-| type     | [CallRestrictionType](#callrestrictiontype8) | Yes  | Call restriction type.|
-| password | string                                       | Yes  | Password.        |
-| mode     | [CallRestrictionMode](#callrestrictionmode8) | Yes  | Enumerates call restriction modes.|
+|   Name   | Type                                         | Read-Only | Optional | Description         |
+| -------- | -------------------------------------------- | ---- | ---- | ------------ |
+| type     | [CallRestrictionType](#callrestrictiontype8) | No   | No   | Call restriction type. |
+| password | string                                       | No   | No   | Password used for encoding the private key.         |
+| mode     | [CallRestrictionMode](#callrestrictionmode8) | No   | No   | Enumerates call restriction modes. |
 
 ## CallRestrictionMode<sup>8+</sup>
 
@@ -5170,9 +5700,9 @@ Defines the call event options.
 
 **System capability**: SystemCapability.Telephony.CallManager
 
-|   Name | Type                                      | Mandatory| Description          |
-| ------- | ------------------------------------------ | ---- | -------------- |
-| eventId | [CallAbilityEventId](#callabilityeventid8) | Yes  | Enumerates call ability event IDs.|
+|   Name  | Type                                       | Read-Only | Optional | Description           |
+| ------- | ------------------------------------------ | ---- | ---- | -------------- |
+| eventId | [CallAbilityEventId](#callabilityeventid8) | No   | No  | Enumerates call ability event IDs. |
 
 ## CallAbilityEventId<sup>8+</sup>
 
@@ -5191,7 +5721,7 @@ Enumerates call ability event IDs.
 | EVENT_COMBINE_CALL_FAILED<sup>11+</sup>  | 5 | Failed to combine calls.|
 | EVENT_SPLIT_CALL_FAILED<sup>11+</sup> | 6    | Failed to split the call.|
 | EVENT_SHOW_FULL_SCREEN<sup>12+</sup>  | 7    | Displaying the call UI in full screen.  |
-| EVENT_SHOW_FLOAT_WINDOW<sup>12+</sup> | 8    | Displaying the call UI in a floating widow.|
+| EVENT_SHOW_FLOAT_WINDOW<sup>12+</sup> | 8    | Displaying the call UI in a floating window.|
 
 ## DialScene<sup>8+</sup>
 
@@ -5230,9 +5760,9 @@ Defines options for the call rejection message.
 
 **System capability**: SystemCapability.Telephony.CallManager
 
-|     Name      | Type  | Mandatory| Description    |
-| -------------- | ------ | ---- | -------- |
-| messageContent | string | Yes  | Message content.|
+|     Name       | Type   | Read-Only | Optional | Description     |
+| -------------- | ------ | ---- | ---- | -------- |
+| messageContent | string | No   | No   | Message content. |
 
 ## CallTransferResult<sup>8+</sup>
 
@@ -5280,10 +5810,10 @@ Defines the call disconnection cause.
 
 **System capability**: SystemCapability.Telephony.CallManager
 
-| Name   |                    Type                   | Mandatory| Description           |
-| ------- | ------------------------------------------ | ---- | --------------- |
-| reason  | [DisconnectedReason](#disconnectedreason8) | Yes  | Defines the call disconnection cause.   |
-| message | string                                     | Yes  | Call ending message.|
+| Name    |                    Type                    | Read-Only | Optional | Description            |
+| ------- | ------------------------------------------ | ---- | ---- | --------------- |
+| reason  | [DisconnectedReason](#disconnectedreason8) | No   | No | Defines the call disconnection cause.    |
+| message | string                                     | No   | No | Call ending message.|
 
 ## DisconnectedReason<sup>8+</sup>
 
@@ -5325,7 +5855,7 @@ Enumerates call disconnection causes.
 | REQUESTED_FACILITY_NOT_SUBSCRIBED<sup>9+</sup>               | 50   | Requested facility not subscribed.                       |
 | INCOMING_CALLS_BARRED_WITHIN_THE_CUG<sup>9+</sup>            | 55   | Incoming calls barred within the CUG.                          |
 | BEARER_CAPABILITY_NOT_AUTHORIZED<sup>9+</sup>                | 57   | Bearer capability not authorized.                         |
-| BEARER_CAPABILITY_NOT_PRESENTLY_AVAILABLE<sup>9+</sup>       | 58   | Bearer capability presently available.                     |
+| BEARER_CAPABILITY_NOT_PRESENTLY_AVAILABLE<sup>9+</sup>       | 58   | Bearer capability presently unavailable.                     |
 | SERVICE_OR_OPTION_NOT_AVAILABLE_UNSPECIFIED<sup>9+</sup>     | 63   | Service or option not available, unspecified.               |
 | BEARER_SERVICE_NOT_IMPLEMENTED<sup>9+</sup>                  | 65   | Bearer service not implemented.                         |
 | ACM_EQUALTO_OR_GREATER_THAN_THE_MAXIMUM_VALUE<sup>9+</sup>   | 68   | ACM greater than or equal to the maximum value.                    |
@@ -5383,10 +5913,10 @@ Defines the MMI code result.
 
 **System capability**: SystemCapability.Telephony.CallManager
 
-| Name   | Type                            | Mandatory| Description           |
-| ------- | -------------------------------- | ---- | --------------- |
-| result  | [MmiCodeResult](#mmicoderesult9) | Yes  | Defines the MMI code result.|
-| message | string                           | Yes  | MMI code message.|
+| Name    | Type                             | Read-Only | Optional | Description            |
+| ------- | -------------------------------- | ---- | ---- | --------------- |
+| result  | [MmiCodeResult](#mmicoderesult9) | No   | No   | Defines the MMI code result. |
+| message | string                           | No   | No   | MMI code message. |
 
 ## MmiCodeResult<sup>9+</sup>
 
@@ -6103,12 +6633,12 @@ Defines the video call mode information.
 
 **System capability**: SystemCapability.Telephony.CallManager
 
-| Name   |                    Type                            | Mandatory| Description          |
-| ------- | -------------------------------------------------- | ---- | ------------- |
-| callId  | number                                             | Yes  | Call ID.        |
-| isRequestInfo| boolean                                       | Yes  | Whether the information is request information.|
-| imsCallMode  | [ImsCallMode](#imscallmode8)                  | Yes  | Video call mode.   |
-| result  | [VideoRequestResultType](#videorequestresulttype11)| Yes  | Call ending message.|
+| Name    |                    Type                             | Read-Only | Optional | Description           |
+| ------- | -------------------------------------------------- | ---- | ---- | ------------- |
+| callId  | number                                             | No   | No | Call ID.         |
+| isRequestInfo| boolean                                       | No   | No | Whether the information is request information.|
+| imsCallMode  | [ImsCallMode](#imscallmode8)                  | No   | No | Video call mode.    |
+| result  | [VideoRequestResultType](#videorequestresulttype11)| No   | No | Call ending message.|
 
 ## CallSessionEvent<sup>11+</sup>
 
@@ -6118,10 +6648,10 @@ Defines the video call event information.
 
 **System capability**: SystemCapability.Telephony.CallManager
 
-| Name   |                    Type                            | Mandatory| Description          |
-| ------- | -------------------------------------------------- | ---- | ------------- |
-| callId  | number                                             | Yes  | Call ID.        |
-| eventId  | [CallSessionEventId](#callsessioneventid11)       | Yes  | Video call event.   |
+| Name    |                    Type                             | Read-Only | Optional | Description           |
+| ------- | -------------------------------------------------- | ---- | ---- | ------------- |
+| callId  | number                                             | No   | No | Call ID.         |
+| eventId  | [CallSessionEventId](#callsessioneventid11)       | No   | No | Video call event.    |
 
 ## PeerDimensionsDetail<sup>11+</sup>
 
@@ -6131,11 +6661,11 @@ Defines the peer image resolution in a video call.
 
 **System capability**: SystemCapability.Telephony.CallManager
 
-| Name   |     Type     | Mandatory| Description          |
-| ------- | ------------ | ---- | ------------- |
-| callId  | number       | Yes  | Call ID.        |
-| width   | number       | Yes  | Width of the peer image, in pixels. |
-| height  | number       | Yes  | Height of the peer image, in pixels. |
+| Name    |     Type      | Read-Only | Optional | Description           |
+| ------- | ------------ | ---- | ---- | ------------- |
+| callId  | number       | No   | No | Call ID.         |
+| width   | number       | No   | No | Width of the peer image, in pixels.  |
+| height  | number       | No   | No | Height of the peer image, in pixels.  |
 
 ## CameraCapabilities<sup>11+</sup>
 
@@ -6145,11 +6675,11 @@ Defines the local image resolution in a video call.
 
 **System capability**: SystemCapability.Telephony.CallManager
 
-| Name   |     Type     | Mandatory| Description          |
-| ------- | ------------ | ---- | ------------- |
-| callId  | number       | Yes  | Call ID.        |
-| width   | number       | Yes  | Width of the local image, in pixels. |
-| height  | number       | Yes  | Height of the local image, in pixels. |
+| Name    |     Type      | Read-Only | Optional | Description           |
+| ------- | ------------ | ---- | ---- | ------------- |
+| callId  | number       | No   | No | Call ID.         |
+| width   | number       | No   | No | Width of the local image, in pixels.  |
+| height  | number       | No   | No | Height of the local image, in pixels.  |
 
 ## NumberMarkInfo<sup>12+</sup>
 
@@ -6159,14 +6689,56 @@ Defines a number mark.
 
 **System capability**: SystemCapability.Telephony.CallManager
 
-| Name   |     Type     | Mandatory| Description          |
-| ------- | ------------ | ---- | ------------- |
-| markType | [MarkType](#marktype12) | Yes  | Mark type.|
-| markContent | string | No | Mark content. When **markType** is set to **MARK_TYPE_ENTERPRISE**, the returned information consists of the employee name and ID.|
-| markCount | number       | No | Mark count.|
-| markSource | string | No| Mark source.|
-| isCloud | boolean | No| Whether the number mark is from the cloud. The default value is **false**.<br>- **true**: yes<br>- **false**: no|
-| markDetails<sup>14+</sup> | string | No| Mark details. When **markType** is set to **MARK_TYPE_ENTERPRISE**, the value of this parameter is the department position.|
+| Name    |     Type      | Read-Only | Optional | Description           |
+| ------- | ------------ | ---- | ---- | ------------- |
+| markType | [MarkType](#marktype12) | No   | No | Mark type. |
+| markContent | string | No  | Yes | Mark content. When **markType** is set to **MARK_TYPE_ENTERPRISE**, the returned information consists of the employee name and ID. |
+| markCount | number       | No  | Yes | Mark count. |
+| markSource | string | No | Yes | Mark source. |
+| isCloud | boolean | No | Yes | Whether the number mark is from the cloud. The default value is **false**.<br>- **true**: yes<br>- **false**: no|
+| markDetails<sup>14+</sup> | string | No | Yes | Mark details. When **markType** is set to **MARK_TYPE_ENTERPRISE**, the value of this parameter is the department position. |
+
+## RttErrorInfo<sup>22+</sup>
+
+RTT call error report.
+
+**System API:** This is a system API.
+
+**System capability**: SystemCapability.Telephony.CallManager
+
+| Name    |     Type      | Read-Only | Optional | Description           |
+| ------- | ------------ | ---- | ---- | ------------- |
+| callId  | number       | No   | No | RTT call ID.         |
+| operationType   | number       | No   | No | RTT operation type.  |
+| causeCode  | number       | No   | No | RTT failure cause value.  |
+| reasonText  | string       | No   | No | RTT failure reason.  |
+
+## RttEventInfo<sup>22+</sup>
+
+RTT call event.
+
+**System API:** This is a system API.
+
+**System capability**: SystemCapability.Telephony.CallManager
+
+| Name    |     Type      | Read-Only | Optional | Description           |
+| ------- | ------------ | ---- | ---- | ------------- |
+| callId  | number       | No   | No | RTT call ID.         |
+| eventType   | number       | No   | No | RTT call event type.  |
+| reason  | number       | No   | No | RTT event reason.  |
+
+## RttMessageInfo<sup>22+</sup>
+
+RTT (Real-Time Text) call message.
+
+**System API:** This is a system API.
+
+**System capability**: SystemCapability.Telephony.CallManager
+
+| Name    |     Type      | Read-Only | Optional | Description           |
+| ------- | ------------ | ---- | ---- | ------------- |
+| callId  | number       | No   | No | RTT call ID.         |
+| rttMessage   | string       | No   | No | RTT message.  |
 
 ## MarkType<sup>12+</sup>
 
@@ -6190,6 +6762,36 @@ Enumerates number mark types.
 | MARK_TYPE_OTHERS | 9 | Other.|
 | MARK_TYPE_YELLOW_PAGE | 10 | Yellow page.|
 | MARK_TYPE_ENTERPRISE<sup>14+</sup> | 11 | Enterprise contact.|
+
+## RttState<sup>22+</sup>
+
+RTT call state.
+
+**System API:** This is a system API.
+
+**System capability**: SystemCapability.Telephony.CallManager
+
+| Name                          | Value    | Description    |
+| ------------------------------ | ------ | --------|
+| RTT_STATE_NO | 0      | RTT disabled. |
+| RTT_STATE_YES | 1      | RTT enabled. |
+| RTT_STATE_REMOTE_TTY | 2      | TTY mode. |
+| RTT_STATE_REMOTE_NOT_SUPPORT | 3      | The remote end does not support RTT. |
+
+## ImsRttMode<sup>22+</sup>
+
+RTT call mode.
+
+**System API:** This is a system API.
+
+**System capability**: SystemCapability.Telephony.CallManager
+
+| Name                           | Value  | Description     |
+| ------------------------------ | ------ | --------|
+| LOCAL_REQUEST_UPGRADE | 0      | The local end requests to upgrade to an RTT call. |
+| LOCAL_REQUEST_DOWNGRADE | 1      | The local end requests to downgrade the RTT call. |
+| REMOTE_REQUEST_UPGRADE_LOCAL_ACCEPT | 2      | The remote requests to upgrade to an RTT call, and the local end accepts. |
+| REMOTE_REQUEST_UPGRADE_LOCAL_REJECT | 3      | The remote requests to upgrade to an RTT call, and the local end rejects. |
 
 ## XCallType
 

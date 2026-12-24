@@ -86,7 +86,7 @@ status: active
      console.info(`${this.tag}: setAVPlayerCallback AVPlayer volumeChange, vol is ${vol}`);
    });
    this.avPlayer.on('bufferingUpdate', (infoType: media.BufferingInfoType, value: number) => {
-     console.info(`${this.tag}: setAVPlayerCallback AVPlayer bufferingUpdate, vol is ${infoType}, value is ${value}`);
+     console.info(`${this.tag}: setAVPlayerCallback AVPlayer bufferingUpdate, infoType is ${infoType}, value is ${value}`);
    });
    this.avPlayer.on('audioInterrupt', (info: audio.InterruptEvent) => {
      console.info(`${this.tag}: setAVPlayerCallback AVPlayer audioInterrupt, info is ${info}`);
@@ -121,7 +121,7 @@ status: active
        case 'prepared': // prepare调用成功后上报该状态机。
          console.info(`${this.tag}: setAVPlayerCallback AVPlayer state prepared called.`);
          this.avPlayer.on('bufferingUpdate', (infoType: media.BufferingInfoType, value: number) => {
-           console.info(`${this.tag}: bufferingUpdate called, infoType value: ${infoType}, value:${value}}`);
+           console.info(`${this.tag}: bufferingUpdate called, infoType value: ${infoType}, value:${value}`);
          })
          this.durationTime = this.avPlayer.duration;
          this.currentTime = this.avPlayer.currentTime;
@@ -252,16 +252,17 @@ status: active
    let fdPath = 'fd://'; // 此处仅为示意，请替换为真实资源文件URL。
    let path : string = `${this.context?.filesDir}/${this.fileName}`; // 此处仅为示意，请替换为真实的应用沙箱文件路径。
    let file = await fs.open(path);
-   try {
-     fdPath = fdPath + file.fd;
-     this.avPlayer = await media.createAVPlayer();
-     this.avPlayer.url = fdPath;
-   } finally {
-     fs.closeSync(file);
+   if (this.avPlayer) {
+     try {
+       fdPath = fdPath + file.fd;
+       this.avPlayer.url = fdPath;
+     } finally {
+       fs.closeSync(file);
+     }
    }
    ```
 
-4. （可选）设置音频渲染：只允许在initialized状态下，第一次调用prepare()之前设置，以便音频渲染器信息在之后生效。若媒体源包含视频，则usage默认值为STREAM_USAGE_MOVIE，否则usage默认值为STREAM_USAGE_MUSIC。rendererFlags默认值为0。
+4. （可选）设置音频渲染：只允许在initialized状态下，第一次调用prepare()之前设置，以便音频渲染器信息在之后生效。若媒体源包含视频，则usage默认值为STREAM_USAGE_MOVIE，否则usage默认值为STREAM_USAGE_MUSIC。rendererFlags要显式设置为0。
 
     为了确保音频行为符合使用预期，建议根据具体业务场景和实际需求，主动配置[audio.AudioRendererInfo](../../reference/apis-audio-kit/arkts-apis-audio-i.md#audiorendererinfo8)，为音频[选择合适的播放流类型](../../media/audio/using-right-streamusage-for-playback.md)。
 
@@ -365,7 +366,6 @@ status: active
    <!-- @[changeUrl](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVPlayer/AVPlayerArkTSAudio/entry/src/main/ets/pages/Index.ets) -->
    
    ``` TypeScript
-   // 更换URL。
    let url = '';
    if (this.avPlayer == null) {
      return;

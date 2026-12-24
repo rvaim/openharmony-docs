@@ -74,7 +74,7 @@ Enumerates error codes of the location service.
 | LOCATION_SUCCESS = 0 | Operation success.|
 | LOCATION_PERMISSION_DENIED = 201 | Permission denied.|
 | LOCATION_INVALID_PARAM = 401 | The parameter is invalid.<br> Possible causes: 1. The input parameter is a null pointer. 2. The parameter value is out of the value range.|
-| LOCATION_NOT_SUPPORTED = 801 | Function not supported. due to limited device capabilities.|
+| LOCATION_NOT_SUPPORTED = 801 | Function not supported due to limited device capabilities.|
 | LOCATION_SERVICE_UNAVAILABLE = 3301000 | Location service unavailable.|
 | LOCATION_SWITCH_OFF = 3301100 | Location switch disabled.|
 
@@ -209,7 +209,7 @@ Obtains the additional information in the location information.
 
 | Type| Description|
 | -- | -- |
-| [Location_ResultCode](capi-oh-location-type-h.md#location_resultcode) | Operation result. For details, see [Location_ResultCode](capi-oh-location-type-h.md#location_resultcode).<br>     [LOCATION_SUCCESS](capi-oh-location-type-h.md#location_resultcode) if additional information obtained successfully;<br>     [LOCATION_INVALID_PARAM](capi-oh-location-type-h.md#location_resultcode) if the input **location** or **additionalInfo** is a null pointer,<br>         2. or the value of the input **length** is too small, that is, the memory size of **additionalInfo** is too small, which is unable to save the complete additional information.|
+| [Location_ResultCode](capi-oh-location-type-h.md#location_resultcode) | Operation result. For details, see [Location_ResultCode](capi-oh-location-type-h.md#location_resultcode).<br>     [LOCATION_SUCCESS](capi-oh-location-type-h.md#location_resultcode) if additional information is obtained successfully;<br>     [LOCATION_INVALID_PARAM](capi-oh-location-type-h.md#location_resultcode) if the input **location** or **additionalInfo** is a null pointer, or the value of the input **length** is too small, that is, the memory size of **additionalInfo** is too small, which is unable to save the complete additional information.|
 
 ### Location_InfoCallback()
 
@@ -331,7 +331,7 @@ void OH_LocationRequestConfig_SetCallback(Location_RequestConfig* requestConfig,
 
 **Description**
 
-Sets a callback for sign generation.
+Sets the callback function.
 
 **Since**: 13
 

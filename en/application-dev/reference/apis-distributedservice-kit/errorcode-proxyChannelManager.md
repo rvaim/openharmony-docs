@@ -4,7 +4,7 @@
 <!--Owner: @jzy_123-->
 <!--Designer: @yangjun044-->
 <!--Tester: @Ytt-test-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=6bfcf5261eb2f83e0869ab9ec15c9d0a1edd6edd translatedAt=2026-11-03T10:54:38.444Z pushedAt=2026-11-03T11:29:47.350Z nl=1 -->
 
 > **NOTE**
@@ -167,15 +167,15 @@ Data too long.
 
 **Description**
 
-The length of the data sent through the proxy channel exceeds the maximum limit (4096 bytes), causing the sending to fail.
+The length of the data sent through the proxy channel exceeds the maximum limit (4194304 bytes), causing the sending to fail.
 
 **Possible Causes**
 
-The length of the data to be sent exceeds 4096 bytes.
+The length of the data to be sent exceeds 4194304 bytes.
 
 **Solution**
 
-Ensure that the length of the data to be sent does not exceed 4096 bytes. If the data is too long, send it in segments.
+Ensure that the length of the data to be sent does not exceed 4194304 bytes. If the data is too long, send it in segments.
 
 ## 32390104 Data Sending Failed
 

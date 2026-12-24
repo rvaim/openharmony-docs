@@ -5,17 +5,18 @@
 <!--Designer: @lilong32; @CCCZKing-->
 <!--Tester: @zhangjiaji111-->
 <!--Adviser: @zhang_yixin13-->
+<!-- md-trans-meta sourceCommit=97feebb4982ea37e78b849d777e545884e1693de translatedAt=2026-12-15T02:07:41.521Z pushedAt=2026-12-18T02:23:24.409Z nl=1 -->
 
 
 
-This module provides definitions of common constants for NearLink communication, including the device pairing status, device connection status, and device type.
+This module provides the enum values of connection interval in NearLink communication.
 
 
 **Since:** 26.0.0
 
 > **NOTE**
 >
-> The APIs provided by this module are system APIs.
+> This page contains only the system APIs of this module. For details about other public APIs, see [@ohos.nearlink.constant (NearLink Common Constants)](js-apis-nearlink-constant.md).
 
 
 ## Modules to Import
@@ -31,6 +32,8 @@ Enumerates the connection intervals. A smaller interval indicates a lower latenc
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **System API:** This is a system API.
 

@@ -13,7 +13,7 @@ status: active
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=d26be2dbd9c7515df66e7bfc976bf2f50d0df058 translatedAt=2026-11-09T08:52:17.372Z nl=1 -->
+<!-- md-trans-meta sourceCommit=75f4a766d792fda571462cb9344b7dbac8d5e436 translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
 
 ## Introduction
 
@@ -46,6 +46,7 @@ import { taskpool } from '@kit.ArkTS';
 | napi_load_module | Loads an .abc file as a module. This API returns the namespace of the module. You can use it for the applications that need to dynamically load modules or resources in runtime.|
 | napi_load_module_with_info | Loads a module. After the module is loaded, you can use **napi_get_property** to obtain the variables exported by the module or use **napi_get_named_property** to obtain the functions exported by the module. The **napi_load_module_with_info** API can be used in a [newly created ArkTS runtime environment](use-napi-ark-runtime.md).|
 | napi_module_register | Registers a native module. Sometimes, you may need to implement certain functionalities using Node-API for better performance. You can use **napi_module_register** to customize the functionalities implemented using Node-API as a module and register it with ArkTS. This can improve the overall performance.|
+| napi_shared_module_register | Registers a shared Sendable Node-API module. The init function runs once per process, and the exported object is shared across workers. |
 
 ### Example
 
@@ -69,7 +70,7 @@ CPP code:
 // Module Loading
 static napi_value Add(napi_env env, napi_callback_info info)
 {
-    // Obtain the two parameters passed in.
+    // Accept two arguments.
     size_t requireArgc = 2;
     size_t argc = 2;
     napi_value args[2] = {nullptr};
@@ -140,6 +141,10 @@ ArkTS code:
 ``` TypeScript
 hilog.info(0x0000, 'testTag', 'Test Node-API 2 + 3 = %{public}d', testNapi.add(2, 3));
 ```
+
+**napi_shared_module_register**
+
+[Sharing a Node-API Module Across Workers and TaskPool Tasks](use-napi-shared-module.md)
 
 
 ## ArkTS Object Operations
@@ -686,7 +691,7 @@ test01();
 
 **NOTE**
 
-Call **napi_coerce_to_native_binding_object** to add the **detach()** and **attach()** callbacks and native object information to ArkTs object A, and then pass object A across threads. To pass object A across threads, you need to serialize and deserialize it by calling the **napi_serialize** and **napi_deserialize** APIs. As shown in the following figure, in thread 1, "data" is obtained after object A is serialized, and the **detach()** callback is invoked in the serialization process. Then, "data" is passed to thread 2 and deserialized in thread 2. The **attach()** callback is invoked to obtain the ArkTS object A. The **detach()** and **attach()** callback are used to notify that serialization and deserialization are complete.
+Call **napi_coerce_to_native_binding_object** to add the **detach()** and **attach()** callbacks and native object information to ArkTS object A, and then pass object A across threads. To pass object A across threads, you need to serialize and deserialize it by calling the **napi_serialize** and **napi_deserialize** APIs. As shown in the following figure, in thread 1, "data" is obtained after object A is serialized, and the **detach()** callback is invoked in the serialization process. Then, "data" is passed to thread 2 and deserialized in thread 2. The **attach()** callback is invoked to obtain the ArkTS object A. The **detach()** and **attach()** callback are used to notify that serialization and deserialization are complete.
 
 ![napi_coerce_to_native_binding_object](figures/napi_coerce_to_native_binding_object.png)
 
@@ -718,7 +723,7 @@ See [Running or Stopping an Event Loop in an Asynchronous Thread Using Node-API 
 
 **napi_create_ark_runtime, napi_destroy_ark_runtime**
 
-See [Creating an ArkTs Runtime Environment Using Node-API](use-napi-ark-runtime.md).
+See [Creating an ArkTS Runtime Environment Using Node-API](use-napi-ark-runtime.md).
 
 ## Serialization and Deserialization
 
@@ -1429,6 +1434,7 @@ Call **napi_wrap_enhance** to wrap a native instance of the specified size into 
 CPP code:
 
 ```cpp
+#include <cstring>
 #include "napi/native_api.h"
 
 static napi_value TestNapiWrapEnhance(napi_env env, napi_callback_info info)
@@ -1524,7 +1530,7 @@ testNapi.testNapiWrapEnhance();
 
 ### Example
 
-**napi_create_strong_reference, napi_delete_strong_reference, napi_get_value_strong_reference**
+**napi_create_strong_reference, napi_delete_strong_reference, napi_get_strong_reference_value**
 
 [Creating a Strong Reference to an ArkTS Object Using Node-API Extension APIs](use-napi-about-strong-reference.md)
 

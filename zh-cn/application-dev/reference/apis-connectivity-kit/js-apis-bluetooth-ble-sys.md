@@ -7,7 +7,7 @@
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
 
-本模块提供了基于低功耗蓝牙（Bluetooth Low Energy，[BLE](../../connectivity/bluetooth/terminology.md#ble)）技术的蓝牙能力，首批接口包括基于通用属性协议（Generic Attribute Profile，[GATT](../../connectivity/bluetooth/terminology.md#gatt)）的写特征值方法。适用于需要与低功耗蓝牙设备进行GATT数据写入交互的场景，帮助应用在完成特征值写入后获取server端响应信息，提升数据传输的可靠性与可追溯性。
+本模块提供了基于低功耗蓝牙（Bluetooth Low Energy，[BLE](../../connectivity/bluetooth/terminology.md#bluetooth-low-energy-ble低功耗蓝牙)）技术的蓝牙能力，首批接口包括基于通用属性协议（Generic Attribute Profile，[GATT](../../connectivity/bluetooth/terminology.md#generic-attribute-profile-gatt通用属性协议)）的写特征值方法。适用于需要与低功耗蓝牙设备进行GATT数据写入交互的场景，帮助应用在完成特征值写入后获取server端响应信息，提升数据传输的可靠性与可追溯性。
 
 > **说明：**
 >
@@ -46,6 +46,8 @@ client端向指定的server端特征值写入数据。使用Promise异步回调�
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**模型约束**：此接口仅可在Stage模型下使用。
+
 **参数：**
 
 | 参数名            | 类型                                      | 必填   | 说明                  |
@@ -65,9 +67,9 @@ client端向指定的server端特征值写入数据。使用Promise异步回调�
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API.                 |
+|202 | Permission verification failed. A non-system application calls a system API.                 |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900011 | The operation is busy. The last operation is not complete.             |
 |2900099 | Operation failed.                        |
 |2901001 | Write forbidden.                        |
@@ -113,6 +115,8 @@ client端调用[writeCharacteristicValueWithContext](#writecharacteristicvaluewi
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**模型约束**：此接口仅可在Stage模型下使用。
+
 | 名称       | 类型        | 只读 | 可选   | 说明                                 |
 | -------- | ----------- | ---- | ---- | ---------------------------------- |
 | timestamp     | number      | 否 | 否    | 本端接收到对端GATT回复消息的时间点，格式为微秒级的UNIX时间戳。                    |
@@ -122,6 +126,8 @@ client端调用[writeCharacteristicValueWithContext](#writecharacteristicvaluewi
 扫描BLE广播的过滤条件，只有符合该条件的广播报文才会上报。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**模型约束**：此接口仅可在Stage模型下使用。
 
 | 名称                                     | 类型    | 只读 | 可选  | 说明                                                         |
 | ------------------------------------------ | -------- | ---- | ---- | ------------------------------------------------------------ |

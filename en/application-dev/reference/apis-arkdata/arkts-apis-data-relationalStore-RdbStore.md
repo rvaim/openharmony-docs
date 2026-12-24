@@ -5,7 +5,7 @@
 <!--Designer: @htt1997-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=72a7a601c9f4ddff4087b27e514dc97c8b1c92b4 translatedAt=2026-11-16T01:24:28.581Z pushedAt=2026-11-20T07:24:32.412Z nl=1 -->
+<!-- md-trans-meta sourceCommit=2de5eccf9b13feccad49fe242e824465d76a2e12 translatedAt=2026-12-15T12:27:59.764Z pushedAt=2026-12-16T07:52:36.423Z nl=1 -->
 
 Provides APIs for managing data in an RDB store.
 
@@ -4679,8 +4679,6 @@ setDistributedTables(tables: Array&lt;string&gt;, callback: AsyncCallback&lt;voi
 
 Sets distributed tables. This API uses an asynchronous callback to return the result.
 
-**Required permissions**: ohos.permission.DISTRIBUTED_DATASYNC
-
 **System capability**: SystemCapability.DistributedDataManager.RelationalStore.Core
 
 **Parameters**
@@ -4720,8 +4718,6 @@ if (store != undefined) {
  setDistributedTables(tables: Array&lt;string&gt;): Promise&lt;void&gt;
 
 Sets distributed tables. This API uses a promise to return the result.
-
-**Required permissions**: ohos.permission.DISTRIBUTED_DATASYNC
 
 **System capability**: SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -4768,8 +4764,6 @@ setDistributedTables(tables: Array&lt;string&gt;, type: DistributedType, callbac
 
 Sets distributed tables. The distributed type of the table can be specified. This API uses an asynchronous callback to return the result.
 
-**Required permissions**: ohos.permission.DISTRIBUTED_DATASYNC
-
 **System capability**: SystemCapability.DistributedDataManager.RelationalStore.Core
 
 **Parameters**
@@ -4811,8 +4805,6 @@ if (store != undefined) {
 setDistributedTables(tables: Array&lt;string&gt;, type: DistributedType, config: DistributedConfig, callback: AsyncCallback&lt;void&gt;): void
 
 Sets distributed tables. The distributed type and configuration of the table can be specified. This API uses an asynchronous callback to return the result.
-
-**Required permissions**: ohos.permission.DISTRIBUTED_DATASYNC
 
 **System capability**: SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -4858,8 +4850,6 @@ if (store != undefined) {
  setDistributedTables(tables: Array&lt;string>, type?: DistributedType, config?: DistributedConfig): Promise&lt;void>
 
 Sets distributed tables. The distributed type and configuration of the table can be specified. This API uses a promise to return the result.
-
-**Required permissions**: ohos.permission.DISTRIBUTED_DATASYNC
 
 **System capability**: SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -4914,8 +4904,6 @@ Obtains the distributed table name of a remote device based on the local table n
 > **NOTE**
 >
 > **device** can be obtained by [deviceManager.getAvailableDeviceListSync](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync).
-
-**Required permissions**: ohos.permission.DISTRIBUTED_DATASYNC
 
 **System capability**: SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -4981,8 +4969,6 @@ Obtains the distributed table name of a remote device based on the local table n
 > **NOTE**
 >
 > **device** can be obtained by [deviceManager.getAvailableDeviceListSync](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync).
-
-**Required permissions**: ohos.permission.DISTRIBUTED_DATASYNC
 
 **System capability**: SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -5083,9 +5069,9 @@ let deviceIds: Array<string> = [];
 try {
   dmInstance = distributedDeviceManager.createDeviceManager("com.example.appdatamgrverify");
   let devices: Array<distributedDeviceManager.DeviceBasicInfo> = dmInstance.getAvailableDeviceListSync();
-  for (let i = 0; i < devices.length; i++) {
-    deviceIds[i] = devices[i].networkId!;
-  }
+  devices.forEach((item: distributedDeviceManager.DeviceBasicInfo) => {
+    deviceIds.push(item.networkId!);
+  });
 } catch (err) {
   let code = (err as BusinessError).code;
   let message = (err as BusinessError).message;
@@ -5101,9 +5087,9 @@ if (store != undefined) {
       return;
     }
     console.info('Sync done.');
-    for (let i = 0; i < result.length; i++) {
-      console.info(`device= ${result[i][0]}, status= ${result[i][1]}`);
-    }
+    result.forEach((item) => {
+      console.info(`device= ${item[0]}, status= ${item[1]}`);
+    });
   });
 }
 ```
@@ -5154,9 +5140,9 @@ let deviceIds: Array<string> = [];
 try {
   dmInstance = distributedDeviceManager.createDeviceManager("com.example.appdatamgrverify");
   let devices: Array<distributedDeviceManager.DeviceBasicInfo> = dmInstance.getAvailableDeviceListSync();
-  for (let i = 0; i < devices.length; i++) {
-    deviceIds[i] = devices[i].networkId!;
-  }
+  devices.forEach((item: distributedDeviceManager.DeviceBasicInfo) => {
+    deviceIds.push(item.networkId!);
+  });
 } catch (err) {
   let code = (err as BusinessError).code;
   let message = (err as BusinessError).message;
@@ -5168,9 +5154,9 @@ predicates.inDevices(deviceIds);
 if (store != undefined) {
   (store as relationalStore.RdbStore).sync(relationalStore.SyncMode.SYNC_MODE_PUSH, predicates).then((result: Object[][]) => {
     console.info('Sync done.');
-    for (let i = 0; i < result.length; i++) {
-      console.info(`device= ${result[i][0]}, status= ${result[i][1]}`);
-    }
+    result.forEach((item) => {
+      console.info(`device= ${item[0]}, status= ${item[1]}`);
+    });
   }).catch((err: BusinessError) => {
     console.error(`Sync failed, code is ${err.code},message is ${err.message}`);
   });
@@ -5226,9 +5212,9 @@ let deviceIds: Array<string> = [];
 try {
   dmInstance = distributedDeviceManager.createDeviceManager("com.example.appdatamgrverify");
   let devices: Array<distributedDeviceManager.DeviceBasicInfo> = dmInstance.getAvailableDeviceListSync();
-  for (let i = 0; i < devices.length; i++) {
-    deviceIds[i] = devices[i].networkId!;
-  }
+  devices.forEach((item: distributedDeviceManager.DeviceBasicInfo) => {
+    deviceIds.push(item.networkId!);
+  });
 } catch (err) {
   let code = (err as BusinessError).code;
   let message = (err as BusinessError).message;
@@ -5238,15 +5224,15 @@ try {
 let predicates = new relationalStore.RdbPredicates('EMPLOYEE');
 predicates.inDevices(deviceIds);
 store.syncEx(relationalStore.SyncMode.SYNC_MODE_PUSH, predicates).then((result: relationalStore.SyncResult[]) => {
-  for (let i = 0; i < result.length; i++) {
-    let code = result[i].code;
-    let message = result[i].message;
+  result.forEach((item: relationalStore.SyncResult) => {
+    let code = item.code;
+    let message = item.message;
     if (code === 0) {
       console.info(`SyncEx success`);
     } else {
       console.error(`SyncEx failed, message: ${message} code : ${code}`);
     }
-  }
+  });
 }).catch((err: Error) => {
     let code = (err as BusinessError).code;
     let message = (err as BusinessError).message;
@@ -5590,9 +5576,9 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 let storeObserver = (devices: Array<string>) => {
   if (devices !== undefined) {
-    for (let i = 0; i < devices.length; i++) {
-      console.info(`device= ${devices[i]} data changed`);
-    }
+    devices.forEach((device: string) => {
+      console.info(`device= ${device} data changed`);
+    });
   }
 };
 
@@ -5629,7 +5615,6 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | **ID**| **Error Message**       |
 |-----------|-------------|
-| 202       | Permission verification failed. A non-system application calls a system API. |
 | 401       | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 801       | Capability not supported. Possible causes:<br>1. The hardware does not support the capability; 2. The chip does not support the capability;<br>3. A dependent service feature is not supported. |
 | 14800014  | The target instance is already closed.<br>Applicable versions: 12+   |
@@ -5641,9 +5626,9 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 let storeObserver = (devices: Array<string>) => {
   if (devices !== undefined) {
-    for (let i = 0; i < devices.length; i++) {
-      console.info(`device= ${devices[i]} data changed`);
-    }
+    devices.forEach((device: string) => {
+      console.info(`device= ${device} data changed`);
+    });
   }
 };
 
@@ -5664,9 +5649,9 @@ Example 2: **type** is **SUBSCRIBE_TYPE_LOCAL_DETAILS**.
 import { BusinessError } from '@kit.BasicServicesKit';
 
 let changeInfos = (changeInfos: Array<relationalStore.ChangeInfo>) => {
-  for (let i = 0; i < changeInfos.length; i++) {
-    console.info(`changeInfos = ${JSON.stringify(changeInfos[i])}`);
-  }
+  changeInfos.forEach((changeInfo: relationalStore.ChangeInfo) => {
+    console.info(`changeInfos = ${JSON.stringify(changeInfo)}`);
+  });
 };
 
 try {
@@ -6032,9 +6017,9 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 let storeObserver = (devices: Array<string>) => {
   if (devices !== undefined) {
-    for (let i = 0; i < devices.length; i++) {
-      console.info(`device= ${devices[i]} data changed`);
-    }
+    devices.forEach((device: string) => {
+      console.info(`device= ${device} data changed`);
+    });
   }
 };
 
@@ -6082,7 +6067,6 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | **ID**| **Error Message**       |
 |-----------|-------------|
-| 202       | Permission verification failed. A non-system application calls a system API. |
 | 401       | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 801       | Capability not supported. Possible causes:<br>1. The hardware does not support the capability; 2. The chip does not support the capability;<br>3. A dependent service feature is not supported. |
 | 14800014  | The target instance is already closed.<br>Applicable versions: 12+   |
@@ -6094,9 +6078,9 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 let storeObserver = (devices: Array<string>) => {
   if (devices !== undefined) {
-    for (let i = 0; i < devices.length; i++) {
-      console.info(`device= ${devices[i]} data changed`);
-    }
+    devices.forEach((device: string) => {
+      console.info(`device= ${device} data changed`);
+    });
   }
 };
 
@@ -6586,7 +6570,7 @@ The **attach** API cannot be called concurrently. Concurrent calls may cause the
 | Name       | Type    | Mandatory | Description          |
 | ----------- | ------ | --- | ------------ |
 | fullPath | string | Yes  | Path of the store to be attached. The value cannot be an empty string and can contain a maximum of 1024 bytes.|
-| attachName | string | Yes  | Alias of the attached store, which cannot be a string.|
+| attachName | string | Yes  | Alias of the attached store, which cannot be an empty string.|
 | waitTime | number | No  | Waiting time for attaching a database file, in seconds. <br>Value range: 1 to 300<br>Default value: **2**|
 
 **Return value**
@@ -6659,7 +6643,7 @@ The **attach** API cannot be called concurrently. Concurrent calls may cause the
 | ----------- | ------ | --- | ------------ |
 | context | Context                          | Yes  | Application context.<br>For details about the application context of the FA model, see [Context](../apis-ability-kit/js-apis-inner-app-context.md).<br>For details about the application context of the stage model, see [Context](../apis-ability-kit/js-apis-inner-application-context.md).|
 | config  | [StoreConfig](arkts-apis-data-relationalStore-i.md#storeconfig) | Yes  | Configuration of the RDB store.                               |
-| attachName | string | Yes  | Alias of the attached store, which cannot be a string.|
+| attachName | string | Yes  | Alias of the attached store, which cannot be an empty string.|
 | waitTime | number | No  | Waiting time for attaching a database file, in seconds. <br>Value range: 1 to 300<br>Default value: **2**|
 
 **Return value**
@@ -6770,7 +6754,7 @@ Before calling **detach()**, ensure that all database operations are complete an
 
 | Name       | Type    | Mandatory | Description          |
 | ----------- | ------ | --- | ------------ |
-| attachName | string | Yes  | Alias of the attached store, which cannot be a string.|
+| attachName | string | Yes  | Alias of the attached store, which cannot be an empty string.|
 | waitTime | number | No  | Waiting time for detaching a database, in seconds. <br>Value range: 1 to 300<br>Default value: **2**|
 
 **Return value**

@@ -6,7 +6,7 @@
 <!--Tester: @memghaiyang-->
 <!--Adviser: @HelloCrease-->
 
-应用配置文件中定义的快捷方式信息，[FA模型](../../application-models/ability-terminology.md#fa模型)配置在[config.json](../../quick-start/application-configuration-file-overview-fa.md)文件中进行配置，[Stage模型](../../application-models/ability-terminology.md#stage模型)配置在开发视图的resources/base/profile下面定义配置文件即可。
+应用配置文件中定义的快捷方式信息，[FA模型](../../application-models/ability-terminology.md#feature-ability-model-fafa模型)配置在[config.json](../../quick-start/application-configuration-file-overview-fa.md)文件中进行配置，[Stage模型](../../application-models/ability-terminology.md#stage-modelstage模型)配置在开发视图的resources/base/profile下面定义配置文件即可。
 
 > **说明：**
 >

@@ -70,9 +70,10 @@ struct Index {
             let currentAVSession: avSession.AVSession;
             let tag = "createNewSession";
             let context: Context = this.getUIContext().getHostContext() as Context;
-            let sessionId: string;  // 供后续函数入参使用。
+            let sessionId: string;
+            let sessionType: avSession.AVSessionType = 'audio';
 
-            avSession.createAVSession(context, tag, "audio").then(async (data: avSession.AVSession) => {
+            avSession.createAVSession(context, tag, sessionType).then(async (data: avSession.AVSession) => {
             currentAVSession = data;
             sessionId = currentAVSession.sessionId;
             console.info(`Succeeded in creating AV session, sessionId: ${sessionId}`);
@@ -133,9 +134,10 @@ struct Index {
           let currentAVSession: avSession.AVSession;
           let tag = "createNewSession";
           let context: Context = this.getUIContext().getHostContext() as Context;
-          let sessionId: string;  // 供后续函数入参使用。
+          let sessionId: string;
+          let sessionType: avSession.AVSessionType = 'audio';
 
-          avSession.createAVSession(context, tag, "audio", async (err:BusinessError, data: avSession.AVSession) => {
+          avSession.createAVSession(context, tag, sessionType, async (err: BusinessError, data: avSession.AVSession) => {
               if (err) {
                 console.error(`Failed to create AV session, error code: ${err.code}, error message: ${err.message}`);
                 return;
@@ -201,7 +203,7 @@ struct Index {
           .onClick(()=>{
             let currentAVSession: avSession.AVSession;
             let context: Context = this.getUIContext().getHostContext() as Context;
-            let sessionId: string;  // 供后续函数入参使用。
+            let sessionId: string;
             let sessionTag: string;
 
             avSession.getAVSession(context).then(async (data: avSession.AVSession) => {
@@ -224,8 +226,7 @@ getAllSessionDescriptors(): Promise\<Array\<Readonly\<AVSessionDescriptor>>>
 
 获取所有设置过媒体信息且注册过控制回调的会话的描述符信息。使用Promise异步回调。
 
-**需要权限：** ohos.permission.MANAGE_MEDIA_RESOURCES 或 ohos.permission.MANAGE_MEDIA_RESOURCES_FOR_PUBLIC
-系统应用可以从ohos.permission.MANAGE_MEDIA_RESOURCES或ohos.permission.MANAGE_MEDIA_RESOURCES_FOR_PUBLIC两个权限中选择一个进行申请，普通应用仅允许申请ohos.permission.MANAGE_MEDIA_RESOURCES_FOR_PUBLIC受限权限。
+**需要权限：** ohos.permission.MANAGE_MEDIA_RESOURCES（权限仅系统应用可申请）或 ohos.permission.MANAGE_MEDIA_RESOURCES_FOR_PUBLIC
 
 **系统能力：** SystemCapability.Multimedia.AVSession.Manager
 
@@ -324,7 +325,7 @@ struct Index {
             avSession.getAllSessionDescriptors().then((descriptors: avSession.AVSessionDescriptor[]) => {
               console.info(`Succeeded in getting all session descriptors, length: ${descriptors.length}`);
               if (descriptors.length > 0 ) {
-                avSession.createController(descriptors[0]?.sessionId).then((avcontroller: avSession.AVSessionController) => {
+                avSession.createController(descriptors[0]?.sessionId).then((avSessionController: avSession.AVSessionController) => {
                   console.info('Succeeded in creating controller.');
                 });
               }

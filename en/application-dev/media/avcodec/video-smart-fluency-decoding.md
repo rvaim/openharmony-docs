@@ -14,7 +14,7 @@ status: active
 <!--Designer: @dpy2650--->
 <!--Tester: @cyakee-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=526070e7cead159c355ebd15a58966ab2a11a4cc translatedAt=2026-12-07T06:25:45.251Z nl=1 -->
+<!-- md-trans-meta sourceCommit=1f7bfa6dfd09fece880b1626681f2383d60167f7 translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 ## Overview
 
@@ -53,12 +53,12 @@ This capability takes effect only after you actively deliver the configuration. 
 3. **OH_MD_KEY_VIDEO_DECODER_FRAME_RETENTION_RATIO (retention ratio)**
    - Type: `double`
    - Value range: `[0.01, 1.0]` (for example, `0.5` means retaining 50% of decoded frames).
-   - Description: Takes effect only in UNIFORM mode. When the configured value is out of range or abnormal, the system falls back to a target frame rate of 30 fps by default.
+   - Description: The frame retention ratio takes effect in `UNIFORM` mode. If you set only a valid retention ratio during initialization, the decoder automatically uses `UNIFORM` mode. Out-of-range values are ignored.
 
 ## Constraints
 
 - **Supported formats**: This capability is available only for video decoding and currently supports H.264, H.265, and H.266 video streams.
-- **Invalid parameter handling**: In UNIFORM mode, if the configured retention ratio is invalid or not explicitly specified, the system defaults to a target output frame rate of 30 fps for decoding and display.
+- **Default output frame rate**: In `UNIFORM` mode, if no valid retention ratio is set, the decoder caps the output frame rate at 30 fps by default.
 - **Hardware capability fallback**: Perceptual Adaptive mode relies on the hardware decoder's ability to output motion vector (MV) information. On hardware platforms where MV data cannot be provided, the system automatically triggers a basic fallback strategy at the underlying layer (while still retaining the Perceptual Adaptive mode state externally). In this case, the system can still maintain basic smooth playback, but cannot obtain the optimal benefits based on content awareness.
 - **MV information output**: Perceptual Adaptive mode relies on the MV information output during decoding. The specific configuration requirements vary with the system version.
   - On devices running <!--RP1-->OpenHarmony 7.0.0.109 or later<!--RP1End-->, MV information can be obtained after switching to Perceptual Adaptive mode at runtime, regardless of the frame retention mode configured during initialization. Whether MV information is available still depends on the hardware decoder's support capability.

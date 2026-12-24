@@ -5,7 +5,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=5c2d6b59cf823fa5e295c4e60b19b444cab3c800 translatedAt=2026-12-07T02:24:38.704Z pushedAt=2026-12-07T02:47:57.770Z nl=1 -->
+<!-- md-trans-meta sourceCommit=ef2a87aba77001f877b530a4ad91dada141bd6d7 translatedAt=2026-12-11T10:00:48.921Z pushedAt=2026-12-11T10:48:51.153Z nl=1 -->
 
 ## Overview
 
@@ -65,7 +65,7 @@ The file declares the basic data structure of OHAudio.
 
 | Name| typedef Keyword| Description|
 | -- | -- | -- |
-| [typedef void (\*OH_AudioRenderer_OutputDeviceChangeCallback)(OH_AudioRenderer* renderer, void* userData, OH_AudioStream_DeviceChangeReason reason)](#oh_audiorenderer_outputdevicechangecallback) | OH_AudioRenderer_OutputDeviceChangeCallback | Defines a pointer to the callback invoked when the audio capturer device changes.|
+| [typedef void (\*OH_AudioRenderer_OutputDeviceChangeCallback)(OH_AudioRenderer* renderer, void* userData, OH_AudioStream_DeviceChangeReason reason)](#oh_audiorenderer_outputdevicechangecallback) | OH_AudioRenderer_OutputDeviceChangeCallback | Defines a pointer to the callback invoked when the audio renderer changes.|
 | [typedef void (\*OH_AudioRenderer_OnMarkReachedCallback)(OH_AudioRenderer* renderer, uint32_t samplePos, void* userData)](#oh_audiorenderer_onmarkreachedcallback) | OH_AudioRenderer_OnMarkReachedCallback | Defines a pointer to the callback invoked when the mark position is reached.|
 | [typedef int32_t (\*OH_AudioRenderer_WriteDataWithMetadataCallback)(OH_AudioRenderer* renderer, void* userData, void* audioData, int32_t audioDataSize, void* metadata, int32_t metadataSize)](#oh_audiorenderer_writedatawithmetadatacallback) | OH_AudioRenderer_WriteDataWithMetadataCallback | Defines a function pointer to the callback used to write audio data and metadata.|
 | [typedef OH_AudioData_Callback_Result (\*OH_AudioRenderer_OnWriteDataCallback)(OH_AudioRenderer* renderer, void* userData, void* audioData, int32_t audioDataSize)](#oh_audiorenderer_onwritedatacallback) | OH_AudioRenderer_OnWriteDataCallback | This function pointer will point to the callback function used to write audio data.<br> The callback function is used only to write audio data. Do not call AudioRenderer-related APIs in the callback function.<br> The return result of this function indicates whether the data filled into the buffer is valid. If the result is invalid, the data written by the user will not be played.<br> After the callback function ends, the audio service places the data pointed to by audioData into a queue for playback. Therefore, do not modify the data pointed to by audioData outside the callback, and ensure that audioData is filled with audioDataSize bytes of data to be played; otherwise, the audio service may play noise.<br> The audioDataSize parameter can be set through [OH_AudioStreamBuilder_SetFrameSizeInCallback](capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_setframesizeincallback).<br> To avoid noise caused by discontinuous data when audio playback starts and stops, the system usually applies fade-in and fade-out processing of no more than 20 ms to the audio data at startup and shutdown. |
@@ -480,8 +480,8 @@ Indicates the filter type of playback capture (recording the sound of applicatio
 | Enum Item| Description|
 | -- | -- |
 | AUDIOSTREAM_PLAYBACKCAPTURE_MODE_DEFAULT = 0x0 | Default mode. Most audio streams are recorded, excluding the prompt streams and privacy streams.<br>**Since**: 23|
-| AUDIOSTREAM_PLAYBACKCAPTURE_MODE_MEDIA = 0x1 | Media mode. Media, voice messages, and unknown streams are retrieved.<br>**Since**: 23|
-| AUDIOSTREAM_PLAYBACKCAPTURE_MODE_EXCLUDING_SELF = 0x8000 | Self-exclusion mode. All audio streams except for those played by the application itself are retrieved.<br>**Since**: 23|
+| AUDIOSTREAM_PLAYBACKCAPTURE_MODE_MEDIA = 0x1 | Media mode. Records media, voice messages, and unknown-type audio streams.<br>**Since:** 23 |
+| AUDIOSTREAM_PLAYBACKCAPTURE_MODE_EXCLUDING_SELF = 0x8000 | Excluding-self mode. Does not record the audio played by the process that initiates internal recording.<br>**Since:** 23 |
 
 ### OH_AudioStream_PlaybackCaptureStartState
 
@@ -512,7 +512,7 @@ typedef void (*OH_AudioRenderer_OutputDeviceChangeCallback)(OH_AudioRenderer* re
 
 **Description**
 
-Defines a pointer to the callback invoked when the audio capturer device changes.
+Defines a pointer to the callback invoked when the audio renderer changes.
 
 **Since**: 11
 

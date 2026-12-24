@@ -6,6 +6,7 @@
 <!--Designer: @lichangting518-->
 <!--Tester: @jane_lz-->
 <!--Adviser: @zengyawen-->
+<!-- md-trans-meta sourceCommit=65b091f7aee018ab9ea4968381cc886618d5bec4 translatedAt=2026-12-17T06:22:57.782Z pushedAt=2026-12-23T01:42:53.024Z nl=1 -->
 
 The **userAuth** module is the core module for user authentication in OpenHarmony. It provides authentication capabilities in scenarios such as device unlocking, payment verification, and application login.
 
@@ -20,6 +21,8 @@ You can use them in the following scenarios:
 - The privacy password needs to be used for authentication.
 - A specific user or credential needs to be specified for authentication.
 - Remote authentication is required. When a remote device initiates authentication, the authentication page parameters need to be obtained and the authentication result needs to be returned.
+- A system service that does not control the authentication UI is required to initiate identity authentication through a system authentication instance.
+- A timed authentication token is required to be issued and redeemed for a real-time authentication token within the redemption schedule window.
 
 > **NOTE**<br>
 >
@@ -39,10 +42,17 @@ Represents the user authentication parameters. This API is used to set parameter
 
 **System capability**: SystemCapability.UserIAM.UserAuth.Core
 
+**System API**: This is a system API.
+
 | Name          | Type                              | Read-Only| Optional| Description                                                        |
 | -------------- | ---------------------------------- | ---- | ---- | ------------------------------------------------------------ |
-| userId<sup>18+</sup> | number | No  | Yes  | ID of the target user to be authenticated, which specifies the user to be authenticated. This parameter is passed when a specific user instead of the current login user needs to be authenticated. If this parameter is not passed, the ID of the current login user is used by default. The value is a non-negative integer.<br>**System API**: This is a system API.|
-| credentialIdList<sup>23+</sup> | Uint8Array[] | No| Yes| Credential ID list, which is used to specify the credentials to be authenticated. This parameter is passed when only specific credentials instead of all credentials of the user need to be authenticated. If this parameter is not passed or an empty array is passed, all credentials of the user are authenticated by default.<br>**System API**: This is a system API.<br>**Model restriction:** This API can be used only in the stage model.|
+| userId<sup>18+</sup> | number | No | Yes | ID of the target user to be authenticated, used to specify the user to be authenticated. Pass this parameter when a specific user rather than the currently logged-in user needs to be authenticated. If not passed, the ID of the currently logged-in user is used by default. The value is a non-negative integer. |
+| credentialIdList<sup>23+</sup> | Uint8Array[] | No | Yes | List of credential IDs, used to specify the credentials to be authenticated. Pass this parameter when only specific credentials rather than all credentials of the user need to be authenticated. If not passed or an empty array is passed, all credentials of the user are authenticated by default.<br>**Model restriction:** This API can only be used in the stage model. |
+| authIntent | [AuthIntent](#authintent) | No | Yes | Authentication intent, which defaults to **undefined**.<br>**Since:** 26.1.0 |
+| remoteAuthOptions | [RemoteAuthOptions](#remoteauthoptions) | No | Yes | Remote authentication options, which default to undefined. Cannot be specified together with scheduledAuthTokenOptions. This parameter is supported only by system authentication (for example, [getSystemUserAuthInstance()](#userauthgetsystemuserauthinstance)). Specifying it in [getUserAuthInstance()](js-apis-useriam-userauth.md#userauthgetuserauthinstance10) causes a parameter error.<br>**Since:** 26.1.0 |
+| additionalInfo | string | No | Yes | Additional information of identity authentication, which defaults to **undefined**. The maximum length is 10000 characters.<br>**Since:** 26.1.0<br>**Model restriction:** This API can only be used in the stage model. |
+| scheduledAuthTokenOptions | [TokenRedemptionSchedule](#tokenredemptionschedule)[] | No | Yes | Options for issuing timed authentication tokens, which default to undefined. If not specified, a common authentication token is issued. Cannot be specified together with **remoteAuthOptions**. This parameter is supported only by system authentication (for example, [getSystemUserAuthInstance()](#userauthgetsystemuserauthinstance)). Specifying it in [getUserAuthInstance()](js-apis-useriam-userauth.md#userauthgetuserauthinstance10) causes a parameter error.<br>**Since:** 26.1.0<br>**Model restriction:** This API can only be used in the stage model. |
+
 ## WindowModeType<sup>10+</sup>
 
 Enumerates the display types of the user authentication screen. This enum defines the display modes that can be used on the authentication screen and is used to control the window style of the system authentication widget.
@@ -62,10 +72,12 @@ Represents the information presented on the user authentication page. This API i
 
 **System capability**: SystemCapability.UserIAM.UserAuth.Core
 
+**System API**: This is a system API.
+
 | Name                | Type                               | Read-Only| Optional| Description                                                        |
 | -------------------- | ----------------------------------- | ---- | ---- | ------------------------------------------------------------ |
-| windowMode           | [WindowModeType](#windowmodetype10) | No  | Yes  | Window type of the authentication widget. **DIALOG_BOX** is applicable to most authentication scenarios (with good user experience), and **FULLSCREEN** is applicable to scenarios that require immersive authentication experience or scenarios where a large amount of authentication information needs to be displayed. If no value is passed, **WindowModeType.DIALOG_BOX** is used by default.<br>**System API**: This is a system API.|
-| appWindow          | [window.Window](../apis-arkui/arkts-apis-window-Window.md) | No  | Yes  | Application window object. This API is used to display the authentication dialog box as an application modal dialog. It is applicable to scenarios where the dialog box needs to be displayed by using the window object. If this parameter is provided, **uiContext** will be ignored. If this parameter is not passed, the display of the authentication dialog box is controlled by **uiContext**.<br>**Since:** 26.0.0<br>**System API**: This is a system API.<br>**Model restriction:** This API can be used only in the stage model.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.|
+| windowMode           | [WindowModeType](#windowmodetype10) | No   | Yes   | Window mode of the user authentication UI. **DIALOG_BOX** applies to most authentication scenarios (with a better user experience), and **FULLSCREEN** applies to scenarios that require an immersive authentication experience or contain a large amount of authentication information. If not passed, it defaults to **WindowModeType.DIALOG_BOX**. |
+| appWindow          | [window.Window](../apis-arkui/arkts-apis-window-Window.md) | No   | Yes   | Application window object. It is used to display the identity authentication dialog box in modal application pop-up mode, and applies to scenarios where the display of the authentication dialog box needs to be controlled through the window object. If this parameter is provided, **uiContext** is ignored. If not passed, the display of the authentication UI is controlled by **uiContext**.<br>**Since:** 26.0.0<br>**Model restriction:** This API can only be used in the stage model.<br>**Atomic service API:** Since API version 26.0.0, this API supports use in atomic services. |
 
 ## NoticeType<sup>10+</sup>
 
@@ -104,9 +116,9 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message                               |
 | -------- | --------------------------------------- |
-| 201      | Permission denied.       |
-| 202      | Permission denied. Called by non-system application. |
-| 401      | Parameter error. Possible causes: <br>1.Mandatory parameters are left unspecified. <br>2.Incorrect parameter types. <br>3.Parameter verification failed.    |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 202      | Permission verification failed. A non-system application calls a system API. |
+| 401      | [Sync] Parameter error. Possible causes: <br>1.Mandatory parameters are left unspecified. <br>2.Incorrect parameter types. <br>3.Parameter verification failed.    |
 | 12500002 | General operation error.                |
 
 **Example**
@@ -147,7 +159,7 @@ try {
 
 Defines the authentication widget manager. It is used to register the custom authentication widget with the **UserAuthWidgetMgr** for unified management and scheduling. The custom authentication widget can receive commands from the user authentication framework and perform corresponding operations.
 
-### on<sup>10+</sup>
+### on('command')<sup>10+</sup>
 
 on(type: 'command', callback: IAuthWidgetCallback): void
 
@@ -170,7 +182,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message                |
 | -------- | ------------------------ |
-| 401      | Parameter error. Possible causes: <br>1.Mandatory parameters are left unspecified. <br>2.Incorrect parameter types. <br>3.Parameter verification failed. |
+| 401      | [Sync] Parameter error. Possible causes: <br>1.Mandatory parameters are left unspecified. <br>2.Incorrect parameter types. <br>3.Parameter verification failed. |
 | 12500002 | General operation error. |
 
 **Example**
@@ -195,7 +207,7 @@ try {
 }
 ```
 
-### off<sup>10+</sup>
+### off('command')<sup>10+</sup>
 
 off(type: 'command', callback?: IAuthWidgetCallback): void
 
@@ -209,8 +221,8 @@ Unsubscribes from command events from the user authentication framework. The aut
 
 | Name  | Type                                         | Mandatory| Description                                                        |
 | -------- | --------------------------------------------- | ---- | ------------------------------------------------------------ |
-| type     | 'command'                                     | Yes  | Event type to subscribe to. The value **'command'** indicates that the event that the user authentication framework sends commands to the identity authentication widget is unsubscribed.|
-| callback | [IAuthWidgetCallback](#iauthwidgetcallback10) | No  | Callback function. Callback to be unregistered, which must be the same as that passed to the **on** method. If this parameter is not passed, all registered callbacks are unregistered. Before using this method, ensure that the corresponding callback has been registered using the [on](#on10) method.|
+| type     | 'command'                                     | Yes  | Event type to subscribe to. The value **'command'** indicates unsubscribing from the event that the user authentication framework sends commands to the identity authentication widget.|
+| callback | [IAuthWidgetCallback](#iauthwidgetcallback10) | No | Callback to be unregistered, which must be consistent with the callback passed in the **on** method. If this parameter is not passed, all registered callbacks are unregistered. Before use, ensure that the corresponding callback has been registered through the [on('command')](#oncommand10) method. |
 
 **Error codes**
 
@@ -218,7 +230,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message                |
 | -------- | ------------------------ |
-| 401      | Parameter error. Possible causes: <br>1.Mandatory parameters are left unspecified. <br>2.Incorrect parameter types. <br>3.Parameter verification failed. |
+| 401      | [Sync] Parameter error. Possible causes: <br>1.Mandatory parameters are left unspecified. <br>2.Incorrect parameter types. <br>3.Parameter verification failed. |
 | 12500002 | General operation error. |
 
 **Example**
@@ -277,9 +289,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message                               |
 | -------- | --------------------------------------- |
-| 201      | Permission denied.       |
-| 202      | Permission denied. Called by non-system application. |
-| 401      | Parameter error. Possible causes: <br>1.Mandatory parameters are left unspecified. <br>2.Incorrect parameter types. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 202      | Permission verification failed. A non-system application calls a system API. |
 | 12500002 | General operation error.                |
 
 **Example**
@@ -346,9 +357,13 @@ Enumerates the types of credentials for identity authentication. This topic defi
 
 **System capability**: SystemCapability.UserIAM.UserAuth.Core
 
+**System API**: This is a system API.
+
 | Name       | Value  | Description      |
 | ----------- | ---- | ---------- |
-| PRIVATE_PIN<sup>14+</sup>  | 16   | Privacy PIN. It is a special PIN authentication type, which is generally used for secondary access control after the screen is unlocked. (That is, after the device is unlocked, the user needs to be authenticated again before accessing specific apps or content.) For example, a user can use the privacy PIN to protect the application lock (the application lock is a secondary verification function for application startup, which can prevent others from opening the user's application), so as to prevent family members who know the lock screen password from accessing some applications of the user.<br>**System API**: This is a system API.|
+| RECOVERY_KEY | 8    | Recovery key. It is a special PIN authentication type. After the user forgets the PIN, the previously enrolled recovery key can be used to reset the PIN.<br>**Since:** 26.1.0 |
+| PRIVATE_PIN<sup>14+</sup>  | 16   | Private PIN. A special PIN authentication type, generally used for secondary access control after the device is unlocked (that is, the user must perform identity authentication again before accessing a specific application or content after the device is unlocked). For example, the user can choose to use the privacy password to protect the app lock (the app lock is a function that performs secondary verification on application startup and can prevent others from opening the user's applications), thereby preventing family members who know the lock screen password from accessing certain applications. |
+| CUSTOM   | 128  | Custom authentication. The user completes authentication through a preconfigured third-party custom authentication credential. It is mainly used in scenarios where the user logs in to the device through UKey, SMS, QR code scanning, and the like.<br>**Since:** 26.1.0<br>**Model restriction:** This API can only be used in the stage model. |
 
 **Example**
 
@@ -389,6 +404,100 @@ try {
 }
 ```
 
+## AuthIntent
+
+Enumerates the authentication intents. An authentication intent identifies the business scenario of authentication execution, so that the system application can apply the corresponding authentication policy.
+
+**Since:** 26.1.0
+
+**System capability**: SystemCapability.UserIAM.UserAuth.Core
+
+**System API**: This is a system API.
+
+| Name       | Value   | Description       |
+| ---------- | ---- | ---------- |
+| UNLOCK     | 1    | Authentication for unlocking the device or application. |
+| SILENT_AUTH | 2   | Silent authentication. No user interaction is required during authentication. |
+| QUESTION_AUTH | 3 | Authentication by answering preset security questions. Authentication succeeds when the user correctly answers the preconfigured security questions, commonly used for identity verification when the lock screen password is forgotten. |
+| ABANDONED_PIN_AUTH | 4 | Authentication using an abandoned PIN. The old PIN becomes abandoned after the lock screen password is changed. Users who forget the current password may authenticate with the old PIN and reset the lock screen password upon successful verification. |
+| SUDO_PIN_AUTH | 5 | Authentication for privilege elevation requests. |
+
+## RemoteAuthOptions
+
+Defines the optional parameter set of remote authentication.
+
+**Since:** 26.1.0
+
+**System capability**: SystemCapability.UserIAM.UserAuth.Core
+
+**System API**: This is a system API.
+
+| Name | Type | Read-Only | Optional | Description |
+| ---- | ---- | ---- | ---- | ---- |
+| verifierNetworkId | string | No | Yes | Network ID of the credential verifier. Defaults to an empty string. The maximum length is 64 characters. |
+| collectorNetworkId | string | No | Yes | Network ID of the credential collector. Defaults to an empty string. The maximum length is 64 characters. |
+| collectorTokenId | number | No | Yes | Token ID of the credential collector. Defaults to **undefined**. The value is limited to an integer. |
+
+## TokenRedemptionSchedule
+
+Represents the redemption plan of a timed authentication token. The overall validity period is [S, E), where **S** is the value of **validStartTime** and **E** is the value of **validEndTime**. If **validStartTime** is not specified, the plan starts from the moment the token is issued. If **validEndTime** is not specified, the plan has no time limit. If **windowConfig** is not specified, the entire [S, E) is a redeemable window. If **windowConfig** is specified, the token can be redeemed only within windows whose start point is **S + n × windowConfig.repeatInterval** (where **n** is a non-negative integer) and whose length is **windowConfig.windowDuration**. Each window is truncated at **E**.
+
+**Since:** 26.1.0
+
+**System capability**: SystemCapability.UserIAM.UserAuth.Core
+
+**System API**: This is a system API.
+
+| Name | Type | Read-Only | Optional | Description |
+| ---- | ---- | ---- | ---- | ---- |
+| validStartTime | number | No | Yes | Start time of the overall validity period, in epoch milliseconds, of the long (64-bit) type. It is also the anchor of the first redemption window. It defaults to undefined, which indicates that the plan starts from the moment the token is issued. |
+| validEndTime | number | No | Yes | End time of the overall validity period, in epoch milliseconds, of the long (64-bit) type. This time point is not included. Its value must be greater than **validStartTime**. It defaults to undefined, which indicates that the plan has no time limit. |
+| windowConfig | [RedemptionWindow](#redemptionwindow) | No | Yes | Configuration of the periodic redemption window. It defaults to **undefined**. If it is not specified, the entire [validStartTime, validEndTime) is a redemption window. |
+
+## RedemptionWindow
+
+Represents a periodic window in which a timed authentication token can be redeemed. The **validStartTime** of [TokenRedemptionSchedule](#tokenredemptionschedule) is the anchor of the first window, and each window is truncated at **validEndTime**.
+
+**Since:** 26.1.0
+
+**System capability**: SystemCapability.UserIAM.UserAuth.Core
+
+**System API**: This is a system API.
+
+| Name | Type | Read-Only | Optional | Description |
+| ---- | ---- | ---- | ---- | ---- |
+| repeatInterval | number | No | No | Interval between the start times of two adjacent windows, in ms. The value must be greater than 0, not less than **windowDuration**, and not less than 1 hour (3600000 ms). |
+| windowDuration | number | No | No | Duration of each redemption window, in ms. The value must be greater than 0 and not greater than **repeatInterval**. |
+
+## UserAuthResult<sup>10+</sup>
+
+Defines the user authentication result. The current topic only defines system API-specific parameters. For the complete parameter definitions, see [UserAuthResult](js-apis-useriam-userauth.md#userauthresult10).
+
+**System capability**: SystemCapability.UserIAM.UserAuth.Core
+
+**System API**: This is a system API.
+
+| Name     | Type                           | Read-Only | Optional | Description       |
+| -------- | ------------------------------ | ---- | ---- | ---------- |
+| remainingAuthAttempts | number | No | Yes | Number of remaining authentication attempts before authentication is frozen. The value **-1** indicates that the remaining attempt information is not applicable to the current authentication. The value is limited to an integer.<br>**Since:** 26.1.0|
+| lockoutDuration | number | No | Yes | Lockout duration of authentication, in ms. The value **-1** indicates that authentication is not locked. The value is limited to an integer.<br>**Since:** 26.1.0|
+| nextPhaseLockoutDuration | number | No | Yes | Lockout duration of the next authentication phase, in ms. This parameter is returned when a subsequent lockout phase exists. If this parameter is not returned, no subsequent lockout phase exists. The value is limited to an integer.<br>**Since:** 26.1.0|
+| credentialId | Uint8Array | No | Yes | ID of the credential that is successfully matched during the current authentication. It is used to associate the authentication result with a specific credential.<br>**Since:** 26.1.0|
+| userId | number | No | Yes | ID of the user that completes authentication. If this parameter is not returned, it indicates the current user. The value is limited to an integer.<br>**Since:** 26.1.0|
+| pinValidityPeriod | number | No | Yes | Validity period of the lock screen password used for authentication, in ms. This parameter is returned when the system policy configures a lock screen password validity period. If this parameter is not returned, no lock screen password validity period is configured.<br>**Since:** 26.1.0|
+
+## AuthTipInfo<sup>20+</sup>
+
+Defines the user authentication intermediate state. The current topic only defines system API-specific parameters. For the complete parameter definition, see [AuthTipInfo](js-apis-useriam-userauth.md#authtipinfo20).
+
+**System capability**: SystemCapability.UserIAM.UserAuth.Core
+
+**System API**: This is a system API.
+
+| Name     | Type                           | Read-Only | Optional | Description       |
+| -------- | ------------------------------ | ---- | ---- | ---------- |
+| extraInfo | Uint8Array | No | Yes | Extra information corresponding to the intermediate state. This field is returned only through [SystemUserAuthInstance.onAcquireInfo()](#onacquireinfo). For the authentication tip callback of **UserAuthInstance**, this field is **undefined**. If the authentication executor does not provide extended information, an empty **Uint8Array** is returned.<br>**Since:** 26.1.0|
+
 ## userAuth.queryReusableAuthResult<sup>20+</sup>
 
 queryReusableAuthResult(authParam: AuthParam): Uint8Array
@@ -419,8 +528,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message                               |
 | -------- | --------------------------------------- |
-| 201      | Permission denied.       |
-| 202      | Permission denied. Called by non-system application. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 202      | Permission verification failed. A non-system application calls a system API. |
 | 12500002 | General operation error.                |
 | 12500008 | The parameter is out of range.          |
 | 12500017 | Failed to reuse authentication result.       |
@@ -464,9 +573,12 @@ Enumerates the authentication result codes. This topic defines only the error co
 
 | Name                   |   Value  | Description                |
 | ----------------------- | ------ | -------------------- |
-| AUTH_TOKEN_CHECK_FAILED<sup>18+</sup> | 12500015      | Failed to verify the **AuthToken**. It is an error code of the system API **verifyAuthToken**, indicating that the integrity verification of the verified **AuthToken** fails and the token may be tampered or damaged.|
-| AUTH_TOKEN_EXPIRED<sup>18+</sup>      | 12500016      | The **AuthToken** has expired. It is an error code of the system API **verifyAuthToken**, indicating that the interval between the **AuthToken** issuance time and the **AuthToken** verification time exceeds the maximum validity period (**allowableDuration**).|
+| AUTH_TOKEN_CHECK_FAILED<sup>18+</sup> | 12500015      | **AuthToken** verification failed. Error code of the **verifyAuthToken** and **redeemScheduledAuthToken** system APIs, indicating that the token integrity verification failed and the token may have been tampered with or corrupted.|
+| AUTH_TOKEN_EXPIRED<sup>18+</sup>      | 12500016      | **AuthToken** has expired. Error code of the **verifyAuthToken** and **redeemScheduledAuthToken** system APIs. For **verifyAuthToken**, the interval from the time when the **AuthToken** was issued to the time when verification is initiated exceeds the maximum allowable duration (**allowableDuration**) passed in, or the current time is not within the overall validity period declared by the timed authentication token. For **redeemScheduledAuthToken**, the current time is not within the overall validity period declared by the token.|
 | REUSE_AUTH_RESULT_FAILED<sup>20+</sup>| 12500017      | Failed to reuse the authentication result. It is an error code of the system API **queryReusableAuthResult**, indicating that the reusable authentication result fails to be queried. The possible causes are as follows: No authentication result that meets the reuse conditions exists, the authentication result has expired, or the credential has been changed.|
+| AUTH_TOKEN_NOT_IN_WINDOW | 12500018 | The current time is not within the redemption window of the timed authentication token. Error code of the **redeemScheduledAuthToken** system API, indicating that the redemption operation occurs outside the redemption window declared by the token.<br>**Since:** 26.1.0|
+| AUTH_TOKEN_CREDENTIAL_INVALID | 12500019 | The credential bound to the timed authentication token has been deleted or changed. Error code of the **verifyAuthToken** and **redeemScheduledAuthToken** system APIs, indicating that the credential bound to the token no longer matches the enrolled credential.<br>**Since:** 26.1.0|
+| AUTH_TOKEN_CALLER_MISMATCH | 12500020 | The redemption caller is inconsistent with the caller that performed authentication. Error code of the **redeemScheduledAuthToken** system API, indicating that the redemption operation is not triggered by the application that initiated authentication to obtain the timed authentication token.<br>**Since:** 26.1.0<br>**Model restriction:** This API can only be used in the stage model.|
 
 ## WidgetParamCallback
 
@@ -536,7 +648,7 @@ Defines the callback of remote authentication. This API is used in remote authen
 
 registerRemoteAuthCallback(callback: IRemoteAuthCallback): void
 
-Registers a remote authentication callback. This API is used to register a callback in remote authentication scenarios. After the callback is registered, the system can obtain the page parameters required for remote authentication through the callback and receive the authentication result after the authentication is complete. Repeated registration is not allowed. If the callback is not used, call [unregisterRemoteAuthCallback](#userauthunregisterremoteauthcallback) to unregister it to avoid callback release failures.
+Registers a remote authentication callback. This API is used in remote authentication scenarios. After registration, the system can obtain the page parameters required for remote authentication through the callback and receive the authentication result after the authentication is complete. Duplicate registration is not allowed. When the callback is no longer needed, call [unregisterRemoteAuthCallback()](#userauthunregisterremoteauthcallback) to unregister it to ensure the callback can be released.
 
 **Since:** 26.0.0
 
@@ -560,8 +672,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 202 | Permission denied. Called by non-system application. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 12500002 | General operation error. |
 
 **Example**
@@ -615,8 +727,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 202 | Permission denied. Called by non-system application. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 12500002 | General operation error. |
 
 **Example**
@@ -631,5 +743,514 @@ try {
 } catch (error) {
   const err: BusinessError = error as BusinessError;
   console.error(`failed to unregister remote auth callback. Code is ${err?.code}, message is ${err?.message}`);
+}
+```
+
+## userAuth.getSystemUserAuthInstance
+
+getSystemUserAuthInstance(authParam: AuthParam): SystemUserAuthInstance
+
+Obtains a [SystemUserAuthInstance](#systemuserauthinstance) object to perform system user identity authentication. This API is intended for system services that do not control the authentication interface: it does not involve control configuration, and the authentication dialog is managed by the system and uses the default style.
+
+> **NOTE**
+>
+> Each **SystemUserAuthInstance** can be used for authentication only once. To perform authentication again, a new **SystemUserAuthInstance** must be obtained. After the authentication is complete (regardless of whether it is successful or fails), the instance cannot be used again.
+
+**Since:** 26.1.0
+
+**System API**: This is a system API.
+
+**Required permissions**: ohos.permission.ACCESS_USER_AUTH_INTERNAL
+
+**System capability**: SystemCapability.UserIAM.UserAuth.Core
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ---- | ---- | ---- |
+| authParam | [AuthParam](#authparam10) | Yes | User authentication related parameters, including the challenge value, authentication type list, authentication trust level, and options for the authentication token to be issued. **authType** must contain only one authentication type. Empty lists or multiple authentication types are not supported. |
+
+**Return value**
+
+| Type | Description |
+| ---- | ---- |
+| [SystemUserAuthInstance](#systemuserauthinstance) | **SystemUserAuthInstance** object. After the instance is obtained, call [onResult](#onresult) to subscribe to the authentication result, and then call [start](#start) to start authentication. |
+
+**Error Codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [User Authentication Error Codes](errorcode-useriam.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 12500002 | General operation error. |
+| 12500005 | The authentication type is not supported. |
+| 12500006 | The authentication trust level is not supported. |
+| 12500008 | The parameter is out of range. |
+
+**Example**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+import { userAuth } from '@kit.UserAuthenticationKit';
+
+try {
+  const rand = cryptoFramework.createRandom();
+  const len: number = 16;
+  let randData: Uint8Array | null = null;
+  let retryCount = 0;
+  while (retryCount < 3) {
+    randData = rand?.generateRandomSync(len)?.data;
+    if (randData) {
+      break;
+    }
+    retryCount++;
+  }
+  if (!randData) {
+    return;
+  }
+  const authParam: userAuth.AuthParam = {
+    challenge: randData,
+    authType: [userAuth.UserAuthType.PIN],
+    authTrustLevel: userAuth.AuthTrustLevel.ATL3,
+  };
+  const systemAuthInstance = userAuth.getSystemUserAuthInstance(authParam);
+  console.info('get system userAuth instance successfully.');
+  // Subscribe to authentication result first, and then call start() to start authentication.
+  systemAuthInstance.onResult((result: userAuth.UserAuthResult) => {
+    console.info(`systemAuthInstance result = ${result.result}`);
+  });
+  // Start authentication.
+  systemAuthInstance.start();
+  console.info('auth start successfully.');
+} catch (error) {
+  const err: BusinessError = error as BusinessError;
+  console.error(`Failed to auth. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## SystemUserAuthInstance
+
+Represents a system user identity authentication instance, which is used by system services to execute user identity authentication without widget configuration. The authentication dialog is managed by the system and uses the default style. An instance is obtained through [getSystemUserAuthInstance()](#userauthgetsystemuserauthinstance).
+
+**Since:** 26.1.0
+
+**System capability**: SystemCapability.UserIAM.UserAuth.Core
+
+**System API**: This is a system API.
+
+### onResult
+
+onResult(callback: AuthCallbackOnResultFunc): void
+
+Subscribes to the user identity authentication result. This API uses an asynchronous callback to return the result. Only the final authentication result (success or failure) is returned through this callback. To obtain the authentication intermediate information, use [onAcquireInfo](#onacquireinfo).
+
+**Since:** 26.1.0
+
+**System capability**: SystemCapability.UserIAM.UserAuth.Core
+
+**System API**: This is a system API.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ---- | ---- | ---- |
+| callback | [AuthCallbackOnResultFunc](js-apis-useriam-userauth.md#authcallbackonresultfunc) | Yes | Callback invoked to return the user identity authentication result. |
+
+**Error Codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [User Authentication Error Codes](errorcode-useriam.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 12500002 | General operation error. |
+
+**Example**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+import { userAuth } from '@kit.UserAuthenticationKit';
+
+try {
+  const rand = cryptoFramework.createRandom();
+  const len: number = 16;
+  let randData: Uint8Array | null = null;
+  let retryCount = 0;
+  while (retryCount < 3) {
+    randData = rand?.generateRandomSync(len)?.data;
+    if (randData) {
+      break;
+    }
+    retryCount++;
+  }
+  if (!randData) {
+    return;
+  }
+  const authParam: userAuth.AuthParam = {
+    challenge: randData,
+    authType: [userAuth.UserAuthType.PIN],
+    authTrustLevel: userAuth.AuthTrustLevel.ATL3,
+  };
+  const systemAuthInstance = userAuth.getSystemUserAuthInstance(authParam);
+  // Subscribe to authentication result. This must be called before start().
+  systemAuthInstance.onResult((result: userAuth.UserAuthResult) => {
+    console.info(`systemAuthInstance result = ${result.result}`);
+  });
+} catch (error) {
+  const err: BusinessError = error as BusinessError;
+  console.error(`onResult failed. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+### offResult
+
+offResult(callback?: AuthCallbackOnResultFunc): void
+
+Unsubscribes from the user identity authentication result.
+
+> **NOTE**
+>
+> The [SystemUserAuthInstance](#systemuserauthinstance) instance that subscribes to events must invoke this API to unsubscribe.
+
+**Since:** 26.1.0
+
+**System capability**: SystemCapability.UserIAM.UserAuth.Core
+
+**System API**: This is a system API.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ---- | ---- | ---- |
+| callback | [AuthCallbackOnResultFunc](js-apis-useriam-userauth.md#authcallbackonresultfunc) | No | Callback function for unsubscription. If this parameter is not passed, all callbacks registered through [onResult](#onresult) are unsubscribed. |
+
+**Error Codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [User Authentication Error Codes](errorcode-useriam.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 12500002 | General operation error. |
+
+**Example**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+import { userAuth } from '@kit.UserAuthenticationKit';
+
+try {
+  const rand = cryptoFramework.createRandom();
+  const len: number = 16;
+  let randData: Uint8Array | null = null;
+  let retryCount = 0;
+  while (retryCount < 3) {
+    randData = rand?.generateRandomSync(len)?.data;
+    if (randData) {
+      break;
+    }
+    retryCount++;
+  }
+  if (!randData) {
+    return;
+  }
+  const authParam: userAuth.AuthParam = {
+    challenge: randData,
+    authType: [userAuth.UserAuthType.PIN],
+    authTrustLevel: userAuth.AuthTrustLevel.ATL3,
+  };
+  const systemAuthInstance = userAuth.getSystemUserAuthInstance(authParam);
+  const resultCallback = (result: userAuth.UserAuthResult) => {
+    console.info(`systemAuthInstance result = ${result.result}`);
+  };
+  // Subscribe to authentication result.
+  systemAuthInstance.onResult(resultCallback);
+  // Unsubscribe from authentication result.
+  systemAuthInstance.offResult(resultCallback);
+} catch (error) {
+  const err: BusinessError = error as BusinessError;
+  console.error(`offResult failed. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+### onAcquireInfo
+
+onAcquireInfo(callback: AuthTipCallback): void
+
+Subscribes to standardized authentication intermediate information. This API uses an asynchronous callback to return the result. Only standardized information that can be represented by [UserAuthType](js-apis-useriam-userauth.md#userauthtype8) and [UserAuthTipCode](js-apis-useriam-userauth.md#userauthtipcode20) is returned. Information specific to the authentication executor that cannot be represented by these two enumerations is not returned through this API.
+
+**Since:** 26.1.0
+
+**System capability**: SystemCapability.UserIAM.UserAuth.Core
+
+**System API**: This is a system API.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ---- | ---- | ---- |
+| callback | [AuthTipCallback](js-apis-useriam-userauth.md#authtipcallback20) | Yes | Callback invoked to return the standardized authentication intermediate information. The authentication type, tip code, and extended information are carried by [AuthTipInfo](js-apis-useriam-userauth.md#authtipinfo20). |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [User Authentication Error Codes](errorcode-useriam.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 12500002 | General operation error. |
+
+**Example**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+import { userAuth } from '@kit.UserAuthenticationKit';
+
+try {
+  const rand = cryptoFramework.createRandom();
+  const len: number = 16;
+  let randData: Uint8Array | null = null;
+  let retryCount = 0;
+  while (retryCount < 3) {
+    randData = rand?.generateRandomSync(len)?.data;
+    if (randData) {
+      break;
+    }
+    retryCount++;
+  }
+  if (!randData) {
+    return;
+  }
+  const authParam: userAuth.AuthParam = {
+    challenge: randData,
+    authType: [userAuth.UserAuthType.PIN],
+    authTrustLevel: userAuth.AuthTrustLevel.ATL3,
+  };
+  const systemAuthInstance = userAuth.getSystemUserAuthInstance(authParam);
+  // Subscribe to authentication intermediate information. This must be called before start().
+  systemAuthInstance.onAcquireInfo((authTipInfo: userAuth.AuthTipInfo) => {
+    console.info(`onAcquireInfo tipType = ${authTipInfo.tipType}, tipCode = ${authTipInfo.tipCode}`);
+  });
+} catch (error) {
+  const err: BusinessError = error as BusinessError;
+  console.error(`onAcquireInfo failed. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+### offAcquireInfo
+
+offAcquireInfo(callback?: AuthTipCallback): void
+
+Unsubscribes from standardized authentication intermediate information.
+
+> **NOTE**
+>
+> The [SystemUserAuthInstance](#systemuserauthinstance) instance that needs to use the subscription event invokes this API to unsubscribe.
+
+**Since:** 26.1.0
+
+**System capability**: SystemCapability.UserIAM.UserAuth.Core
+
+**System API**: This is a system API.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ---- | ---- | ---- |
+| callback | [AuthTipCallback](js-apis-useriam-userauth.md#authtipcallback20) | No | Callback function for unsubscription. If this parameter is not passed, all callbacks registered through [onAcquireInfo](#onacquireinfo) are canceled. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [User Authentication Error Codes](errorcode-useriam.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 12500002 | General operation error. |
+
+**Example**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+import { userAuth } from '@kit.UserAuthenticationKit';
+
+try {
+  const rand = cryptoFramework.createRandom();
+  const len: number = 16;
+  let randData: Uint8Array | null = null;
+  let retryCount = 0;
+  while (retryCount < 3) {
+    randData = rand?.generateRandomSync(len)?.data;
+    if (randData) {
+      break;
+    }
+    retryCount++;
+  }
+  if (!randData) {
+    return;
+  }
+  const authParam: userAuth.AuthParam = {
+    challenge: randData,
+    authType: [userAuth.UserAuthType.PIN],
+    authTrustLevel: userAuth.AuthTrustLevel.ATL3,
+  };
+  const systemAuthInstance = userAuth.getSystemUserAuthInstance(authParam);
+  const tipCallback = (authTipInfo: userAuth.AuthTipInfo) => {
+    console.info(`tipType = ${authTipInfo.tipType}, tipCode = ${authTipInfo.tipCode}`);
+  };
+  // Subscribe to authentication intermediate information.
+  systemAuthInstance.onAcquireInfo(tipCallback);
+  // Unsubscribe from authentication intermediate information.
+  systemAuthInstance.offAcquireInfo(tipCallback);
+} catch (error) {
+  const err: BusinessError = error as BusinessError;
+  console.error(`offAcquireInfo failed. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+### start
+
+start(): void
+
+Initiates system user identity authentication. The authentication dialog is managed by the system and uses the default style.
+
+> **NOTE**
+>
+> Each **SystemUserAuthInstance** can be used for only one authentication process. To perform authentication again, a new **SystemUserAuthInstance** instance must be obtained.
+
+**Since:** 26.1.0
+
+**System API**: This is a system API.
+
+**Required permissions**: ohos.permission.ACCESS_USER_AUTH_INTERNAL
+
+**System capability**: SystemCapability.UserIAM.UserAuth.Core
+
+**Error code**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [User Authentication Error Codes](errorcode-useriam.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 801 | Capability not supported. |
+| 12500002 | General operation error. |
+| 12500003 | Authentication canceled. |
+| 12500005 | The authentication type is not supported. |
+| 12500006 | The authentication trust level is not supported. |
+| 12500009 | Authentication is locked out. |
+| 12500010 | The type of credential has not been enrolled. |
+| 12500013 | Operation failed because of PIN expired. |
+
+**Example**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+import { userAuth } from '@kit.UserAuthenticationKit';
+
+try {
+  const rand = cryptoFramework.createRandom();
+  const len: number = 16;
+  let randData: Uint8Array | null = null;
+  let retryCount = 0;
+  while (retryCount < 3) {
+    randData = rand?.generateRandomSync(len)?.data;
+    if (randData) {
+      break;
+    }
+    retryCount++;
+  }
+  if (!randData) {
+    return;
+  }
+  const authParam: userAuth.AuthParam = {
+    challenge: randData,
+    authType: [userAuth.UserAuthType.PIN],
+    authTrustLevel: userAuth.AuthTrustLevel.ATL3,
+  };
+  const systemAuthInstance = userAuth.getSystemUserAuthInstance(authParam);
+  // Subscribe to authentication result through onResult() first, and then start authentication.
+  systemAuthInstance.onResult((result: userAuth.UserAuthResult) => {
+    console.info(`systemAuthInstance result = ${result.result}`);
+  });
+  // Start authentication.
+  systemAuthInstance.start();
+} catch (error) {
+  const err: BusinessError = error as BusinessError;
+  console.error(`start failed. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+### cancel
+
+cancel(): void
+
+Cancels this authentication.
+
+> **NOTE**
+>
+> The [SystemUserAuthInstance](#systemuserauthinstance) instance that is being authenticated needs to invoke this API.
+
+**Since:** 26.1.0
+
+**System API**: This is a system API.
+
+**Required permissions**: ohos.permission.ACCESS_USER_AUTH_INTERNAL
+
+**System capability**: SystemCapability.UserIAM.UserAuth.Core
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [User Authentication Error Codes](errorcode-useriam.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 12500002 | General operation error. |
+
+**Example**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+import { userAuth } from '@kit.UserAuthenticationKit';
+
+try {
+  const rand = cryptoFramework.createRandom();
+  const len: number = 16;
+  let randData: Uint8Array | null = null;
+  let retryCount = 0;
+  while (retryCount < 3) {
+    randData = rand?.generateRandomSync(len)?.data;
+    if (randData) {
+      break;
+    }
+    retryCount++;
+  }
+  if (!randData) {
+    return;
+  }
+  const authParam: userAuth.AuthParam = {
+    challenge: randData,
+    authType: [userAuth.UserAuthType.PIN],
+    authTrustLevel: userAuth.AuthTrustLevel.ATL3,
+  };
+  const systemAuthInstance = userAuth.getSystemUserAuthInstance(authParam);
+  // Subscribe to authentication result and start authentication first. During authentication, cancel() can be called to cancel this authentication.
+  systemAuthInstance.onResult((result: userAuth.UserAuthResult) => {
+    console.info(`systemAuthInstance result = ${result.result}`);
+  });
+  systemAuthInstance.start();
+  // Cancel this authentication.
+  systemAuthInstance.cancel();
+} catch (error) {
+  const err: BusinessError = error as BusinessError;
+  console.error(`cancel failed. Code: ${err.code}, message: ${err.message}`);
 }
 ```

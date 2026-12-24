@@ -6,7 +6,7 @@
 <!--Designer: @wenxiaolin-->
 <!--Tester: @zs_111-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=0d5bc9298f401d2d43e377f0c6777e605efaeed7 translatedAt=2026-10-29T12:23:51.479Z pushedAt=2026-10-30T07:35:14.532Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b5faa334ad4cc49814ebf91d0b4eaa50b63b0de8 translatedAt=2026-12-15T02:22:34.564Z pushedAt=2026-12-18T02:33:21.352Z nl=1 -->
 
 The **tag** module provides APIs for operating and managing NFC tags. The following tag read modes are available:
 <br>Background mode: The device reads the tag by using NFC without starting any application, and then searches for applications based on the tag type. If only one application is matched, the card reading page of that application will be started. If multiple applications are matched, an application selector will be started, asking the user to select an application. Background mode does not involve tag-related APIs. For details, see [nfc-tag Read/Write Development](../../connectivity/nfc/nfc-tag-access-guide.md#accessing-an-nfc-tag-without-starting-an-application).
@@ -561,8 +561,8 @@ For details about the error codes, see [NFC Error Codes](errorcode-nfc.md).
 | 201  | Permission denied. |
 | 401  | The parameter check failed. Possible causes: <br>1. Mandatory parameters are left unspecified.<br>2. Incorrect parameters types.<br>3. Parameter verification failed. |
 | 801  | Capability not supported. |
-| 3100201 | The tag running state is abnormal in the service. |
-| 3100202  | The element state is invalid. |
+| 3100201 | The tag running state is abnormal in the service.<br>Applicable versions: 12+ |
+| 3100202  | The element state is invalid.<br>Applicable versions: 12+ |
 
 **Example**
 
@@ -595,7 +595,7 @@ For details about the error codes, see [NFC Error Codes](errorcode-nfc.md).
 | 201  | Permission denied. |
 | 401  | The parameter check failed. Possible causes: <br>1. Mandatory parameters are left unspecified.<br>2. Incorrect parameters types.<br>3. Parameter verification failed. |
 | 801  | Capability not supported. |
-| 3100201 | The tag running state is abnormal in the service. |
+| 3100201 | The tag running state is abnormal in the service.<br>Applicable versions: 12+ |
 
 **Example**
 
@@ -611,14 +611,14 @@ function foregroundCb(err : BusinessError, tagInfo : tag.TagInfo) {
     if (!err) {
         console.info("foreground callback: tag found tagInfo = ", JSON.stringify(tagInfo));
     } else {
-        console.error("foreground callback err: " + err.message);
+        console.error(`foreground callback err: ${err.message}`);
         return;
     }
   // Other operations on taginfo
 }
 
 export default class MainAbility extends UIAbility {
-    OnCreate(want : Want, launchParam : AbilityConstant.LaunchParam) {
+    onCreate(want : Want, launchParam : AbilityConstant.LaunchParam) {
         console.info("OnCreate");
         elementName = {
             bundleName: want.bundleName as string,
@@ -632,7 +632,7 @@ export default class MainAbility extends UIAbility {
         try {
             tag.registerForegroundDispatch(elementName, discTech, foregroundCb);
         } catch (e) {
-            console.error("registerForegroundDispatch error: " + (e as BusinessError).message);
+            console.error(`registerForegroundDispatch error:  ${(e as BusinessError).message}`);
         }
     }
 
@@ -641,7 +641,7 @@ export default class MainAbility extends UIAbility {
         try {
             tag.unregisterForegroundDispatch(elementName);
         } catch (e) {
-            console.error("unregisterForegroundDispatch error: " + (e as BusinessError).message);
+            console.error(`unregisterForegroundDispatch error: ${(e as BusinessError).message}`);
         }
     }
 
@@ -650,7 +650,7 @@ export default class MainAbility extends UIAbility {
         try {
             tag.unregisterForegroundDispatch(elementName);
         } catch (e) {
-            console.error("unregisterForegroundDispatch error: " + (e as BusinessError).message);
+            console.error(`unregisterForegroundDispatch error: ${(e as BusinessError).message}`);
         }
     }
 
@@ -688,7 +688,7 @@ For details about the error codes, see [NFC Error Codes](errorcode-nfc.md).
 | 201  | Permission denied. |
 | 401  | The parameter check failed. Possible causes: <br>1. Mandatory parameters are left unspecified.<br>2. Incorrect parameters types.<br>3. Parameter verification failed. |
 | 801  | Capability not supported. |
-| 3100201 | The tag running state is abnormal in the service. |
+| 3100201 | The tag running state is abnormal in the service.<br>Applicable versions: 12+ |
 | 3100202  | The element state is invalid. |
 
 **Example**
@@ -724,7 +724,7 @@ For details about the error codes, see [NFC Error Codes](errorcode-nfc.md).
 | 201  | Permission denied. |
 | 401  | The parameter check failed. Possible causes: <br>1. Mandatory parameters are left unspecified.<br>2. Incorrect parameters types.<br>3. Parameter verification failed. |
 | 801  | Capability not supported. |
-| 3100201 | The tag running state is abnormal in the service. |
+| 3100201 | The tag running state is abnormal in the service.<br>Applicable versions: 12+ |
 | 3100203  | The off() API can be called only when the on() has been called. |
 
 **Example**
@@ -741,14 +741,14 @@ function readerModeCb(err : BusinessError, tagInfo : tag.TagInfo) {
     if (!err) {
         console.info("offCallback: tag found tagInfo = ", JSON.stringify(tagInfo));
     } else {
-        console.error("offCallback err: " + err.message);
+        console.error(`offCallback err: ${err.message}`);
         return;
     }
   // Other operations on taginfo
 }
 
 export default class MainAbility extends UIAbility {
-    OnCreate(want : Want, launchParam : AbilityConstant.LaunchParam) {
+    onCreate(want : Want, launchParam : AbilityConstant.LaunchParam) {
         console.info("OnCreate");
         elementName = {
             bundleName: want.bundleName as string,
@@ -762,7 +762,7 @@ export default class MainAbility extends UIAbility {
         try {
             tag.on('readerMode', elementName, discTech, readerModeCb);
         } catch (e) {
-            console.error("tag.on error: " + (e as BusinessError).message);
+            console.error(`tag.on error: ${(e as BusinessError).message}`);
         }
     }
 
@@ -771,7 +771,7 @@ export default class MainAbility extends UIAbility {
         try {
             tag.off('readerMode', elementName, readerModeCb);
         } catch (e) {
-            console.error("tag.off error: " + (e as BusinessError).message);
+            console.error(`tag.off error: ${(e as BusinessError).message}`);
         }
     }
 
@@ -780,7 +780,7 @@ export default class MainAbility extends UIAbility {
         try {
             tag.off('readerMode', elementName, readerModeCb);
         } catch (e) {
-            console.error("tag.off error: " + (e as BusinessError).message);
+            console.error(`tag.off error: ${(e as BusinessError).message}`);
         }
     }
 
@@ -881,7 +881,7 @@ function readerModeCb(tagInfo: tag.TagInfo) {
 }
 
 export default class MainAbility extends UIAbility {
-    OnCreate(want : Want, launchParam : AbilityConstant.LaunchParam) {
+    onCreate(want : Want, launchParam : AbilityConstant.LaunchParam) {
         console.info("OnCreate");
         elementName = {
             bundleName: want.bundleName as string,
@@ -895,7 +895,7 @@ export default class MainAbility extends UIAbility {
         try {
             tag.on('readerModeWithInterval', elementName, discTech, readerModeCb, interval);
         } catch (e) {
-            console.error("tag.on error: " + (e as BusinessError).message);
+            console.error(`tag.on error: ${(e as BusinessError).message}`);
         }
     }
 
@@ -904,7 +904,7 @@ export default class MainAbility extends UIAbility {
         try {
             tag.off('readerModeWithInterval', elementName, readerModeCb);
         } catch (e) {
-            console.error("tag.off error: " + (e as BusinessError).message);
+            console.error(`tag.off error: ${(e as BusinessError).message}`);
         }
     }
 
@@ -913,7 +913,7 @@ export default class MainAbility extends UIAbility {
         try {
             tag.off('readerModeWithInterval', elementName, readerModeCb);
         } catch (e) {
-            console.error("tag.off error: " + (e as BusinessError).message);
+            console.error(`tag.off error: ${(e as BusinessError).message}`);
         }
     }
 

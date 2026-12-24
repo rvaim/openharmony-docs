@@ -10,9 +10,9 @@
 
 本模块是一个系统接口模块，提供输入法系统面板（系统级面板组件）与系统预置输入法应用之间的双向通信通道。系统面板通过本模块可以感知输入法状态变化、接收输入法应用发送的私有命令，也可向输入法应用发送私有命令。
 
-本模块提供三大核心能力：1）通过`connectSystemChannel`建立系统面板与输入法应用之间的通信通道；2）通过`onSystemPanelStatusChange`订阅系统面板状态变化（包括输入类型、面板标志、面板升起状态、功能按钮需求），系统面板据此自适应调整自身布局；3）通过`onSystemPrivateCommand`/`sendPrivateCommand`实现系统面板与输入法应用之间的私有数据双向通信，用于传递自定义指令和配置数据。
+本模块提供三大核心能力：1）通过`connectSystemChannel()`建立系统面板与输入法应用之间的通信通道；2）通过`onSystemPanelStatusChange()`订阅系统面板状态变化（包括输入类型、面板标志、面板升起状态、功能按钮需求），系统面板据此自适应调整自身布局；3）通过`onSystemPrivateCommand()`/`sendPrivateCommand()`实现系统面板与输入法应用之间的私有数据双向通信，用于传递自定义指令和配置数据。
 
-当开发输入法系统面板（系统级面板组件）时使用本模块。系统面板需要与系统预置输入法应用协同工作时，须先调用`connectSystemChannel`建立通道，再订阅状态变化和私有命令事件。
+当开发输入法系统面板（系统级面板组件）时使用本模块。系统面板需要与系统预置输入法应用协同工作时，须先调用`connectSystemChannel()`建立通道，再订阅状态变化和私有命令事件。
 
 本模块的核心开放能力由以下关键类型承载：
 
@@ -24,8 +24,8 @@
 
 本模块的核心功能通过命名空间级函数直接提供，无需获取实例对象：
 
-- 私有数据命令通信：系统面板与输入法应用之间的双向自定义数据传输。系统面板可通过[sendPrivateCommand](#inputmethodsystempanelmanagersendprivatecommand)向输入法应用发送私有命令，通过[onSystemPrivateCommand](#inputmethodsystempanelmanageronsystemprivatecommand)接收输入法应用发送的私有命令。私有数据通道常用于设备级厂商在特定设备上实现自定义的输入法功能。
-- 面板状态同步：系统面板通过[onSystemPanelStatusChange](#inputmethodsystempanelmanageronsystempanelstatuschange)订阅并获取面板状态变化通知，包括输入类型、面板标志、底部抬高状态和功能按钮需求等。
+- 私有数据命令通信：系统面板与输入法应用之间的双向自定义数据传输。系统面板可通过[sendPrivateCommand()](#inputmethodsystempanelmanagersendprivatecommand)向输入法应用发送私有命令，通过[onSystemPrivateCommand()](#inputmethodsystempanelmanageronsystemprivatecommand)接收输入法应用发送的私有命令。私有数据通道常用于设备级厂商在特定设备上实现自定义的输入法功能。
+- 面板状态同步：系统面板通过[onSystemPanelStatusChange()](#inputmethodsystempanelmanageronsystempanelstatuschange)订阅并获取面板状态变化通知，包括输入类型、面板标志、底部抬高状态和功能按钮需求等。
 
 本模块与输入法框架其他模块的关系如下：
 
@@ -33,15 +33,15 @@
 - [@ohos.inputMethod.Panel](js-apis-inputmethod-panel.md)：定义面板属性类型[PanelFlag](js-apis-inputmethod-panel.md#panelflag)和[PanelType](js-apis-inputmethod-panel.md#paneltype)，本模块的SystemPanelStatus中引用了PanelFlag类型。
 - @ohos.inputMethodSystemPanelManager（本模块）：面向系统面板，提供系统面板与输入法应用之间的通信和状态同步能力。
 
-典型调用流程：[connectSystemChannel](#inputmethodsystempanelmanagerconnectsystemchannel)（建立通信通道）→ [onSystemPrivateCommand](#inputmethodsystempanelmanageronsystemprivatecommand) / [onSystemPanelStatusChange](#inputmethodsystempanelmanageronsystempanelstatuschange)（订阅事件）→ [sendPrivateCommand](#inputmethodsystempanelmanagersendprivatecommand)（发送私有命令）。在使用本模块的通信和订阅接口前，需先调用connectSystemChannel建立系统通道连接。
+典型调用流程：[connectSystemChannel()](#inputmethodsystempanelmanagerconnectsystemchannel)（建立通信通道）→ [onSystemPrivateCommand()](#inputmethodsystempanelmanageronsystemprivatecommand) / [onSystemPanelStatusChange()](#inputmethodsystempanelmanageronsystempanelstatuschange)（订阅事件）→ [sendPrivateCommand()](#inputmethodsystempanelmanagersendprivatecommand)（发送私有命令）。在使用本模块的通信和订阅接口前，需先调用connectSystemChannel建立系统通道连接。
 
-使用本模块需要多个API组合配合：先调用`connectSystemChannel`建立通信通道 -> 再订阅状态变化和私有命令事件 -> 在事件回调中处理状态数据和私有命令 -> 可通过`sendPrivateCommand`向输入法应用发送命令。
+使用本模块需要多个API组合配合：先调用`connectSystemChannel()`建立通信通道 -> 再订阅状态变化和私有命令事件 -> 在事件回调中处理状态数据和私有命令 -> 可通过`sendPrivateCommand()`向输入法应用发送命令。
 
 ```javascript
 // 以下为阐述调用逻辑的伪代码
 
 // 1. 连接系统通道（必须在其他操作之前调用）
-inputMethodSystemPanelManager.connectSystemChannel();
+await inputMethodSystemPanelManager.connectSystemChannel();
 
 // 2. 订阅系统面板状态变化事件
 inputMethodSystemPanelManager.onSystemPanelStatusChange((status) => {
@@ -66,7 +66,7 @@ inputMethodSystemPanelManager.offSystemPrivateCommand();
 
 > **说明：**
 >
-> `connectSystemChannel`必须在订阅事件和发送命令之前调用，否则相关操作将因通道未连接而返回错误码12800026。
+> `connectSystemChannel()`必须在订阅事件和发送命令之前调用，否则相关操作将因通道未连接而返回错误码12800026。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -82,7 +82,7 @@ import { inputMethodSystemPanelManager } from '@kit.IMEKit';
 
 ## SystemPanelStatus
 
-系统面板状态信息，用于描述当前系统面板的输入类型、面板标志、升起状态和功能按钮需求。当系统面板状态发生变化时，会通过[onSystemPanelStatusChange](#inputmethodsystempanelmanageronsystempanelstatuschange)接口通知订阅者。
+系统面板状态信息，用于描述当前系统面板的输入类型、面板标志、升起状态和功能按钮需求。当系统面板状态发生变化时，会通过[onSystemPanelStatusChange()](#inputmethodsystempanelmanageronsystempanelstatuschange)接口通知订阅者。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -131,7 +131,7 @@ onSystemPrivateCommand(callback: Callback&lt;Record&lt;string, CommandDataType&g
 
 使用后效果：订阅成功后，每当输入法应用发送私有命令，系统面板将通过callback接收到Record<string, CommandDataType>格式的命令数据。
 
-前提条件：需先调用[connectSystemChannel](#inputmethodsystempanelmanagerconnectsystemchannel)建立系统通道连接。
+前提条件：需先调用[connectSystemChannel()](#inputmethodsystempanelmanagerconnectsystemchannel)建立系统通道连接。
 
 相关接口间的配合/制约关系：本接口是系统面板侧的私有命令接收接口，对应输入法应用侧的[inputMethodEngine.sendPrivateCommand](js-apis-inputmethodengine.md#sendprivatecommand12)（发送端）和[inputMethodEngine.on('privateCommand')](js-apis-inputmethodengine.md#onprivatecommand12)（输入法应用侧接收端）。私有命令通信方向：输入法应用 → 系统面板。
 
@@ -173,7 +173,9 @@ offSystemPrivateCommand(callback?: Callback&lt;Record&lt;string, CommandDataType
 
 使用场景：当系统面板不再需要接收来自输入法应用的私有命令通知时使用此接口，如面板关闭或退出时。
 
-相关接口间的配合/制约关系：取消订阅后，之前通过[onSystemPrivateCommand](#inputmethodsystempanelmanageronsystemprivatecommand)注册的回调将不再被触发。
+前提条件：需先调用connectSystemChannel()建立系统通道连接。
+
+相关接口间的配合/制约关系：取消订阅后，之前通过[onSystemPrivateCommand()](#inputmethodsystempanelmanageronsystemprivatecommand)注册的回调将不再被触发。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -213,7 +215,7 @@ onSystemPanelStatusChange(callback: Callback&lt;SystemPanelStatus&gt;): void
 
 使用后效果：订阅成功后，每当系统面板状态发生变化，系统将通过callback传入最新的[SystemPanelStatus](#systempanelstatus)对象，包含当前输入类型、面板标志、底部抬高状态和功能按钮需求。
 
-前提条件：需先调用[connectSystemChannel](#inputmethodsystempanelmanagerconnectsystemchannel)建立系统通道连接。
+前提条件：需先调用[connectSystemChannel()](#inputmethodsystempanelmanagerconnectsystemchannel)建立系统通道连接。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -253,7 +255,9 @@ offSystemPanelStatusChange(callback?: Callback&lt;SystemPanelStatus&gt;): void
 
 使用场景：当系统面板不再需要接收面板状态变化通知时使用此接口，如面板关闭或退出时。
 
-相关接口间的配合/制约关系：取消订阅后，之前通过[onSystemPanelStatusChange](#inputmethodsystempanelmanageronsystempanelstatuschange)注册的回调将不再被触发。
+前提条件：需先调用connectSystemChannel()建立系统通道连接。
+
+相关接口间的配合/制约关系：取消订阅后，之前通过[onSystemPanelStatusChange()](#inputmethodsystempanelmanageronsystempanelstatuschange)注册的回调将不再被触发。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -295,7 +299,7 @@ sendPrivateCommand(commandData: Record&lt;string, CommandDataType&gt;): Promise&
 
 使用后效果：调用后，私有命令数据将发送给当前系统预置输入法应用。输入法应用可通过[inputMethodEngine.on('privateCommand')](js-apis-inputmethodengine.md#onprivatecommand12)接收此命令数据。
 
-前提条件：需先调用[connectSystemChannel](#inputmethodsystempanelmanagerconnectsystemchannel)建立系统通道连接。
+前提条件：需先调用[connectSystemChannel()](#inputmethodsystempanelmanagerconnectsystemchannel)建立系统通道连接。
 
 相关接口间的配合/制约关系：本接口是系统面板侧的私有命令发送接口，对应输入法应用侧的[inputMethodEngine.on('privateCommand')](js-apis-inputmethodengine.md#onprivatecommand12)（接收端）。私有命令通信方向：系统面板 → 输入法应用。
 
@@ -353,11 +357,11 @@ connectSystemChannel(): Promise&lt;void&gt;
 
 使用场景：当系统面板需要与系统预置输入法应用进行私有命令通信或面板状态同步时，必须先调用此接口建立通信通道。
 
-使用后效果：连接成功后，系统面板与输入法应用之间的通信通道建立，后续可调用[sendPrivateCommand](#inputmethodsystempanelmanagersendprivatecommand)、[onSystemPrivateCommand](#inputmethodsystempanelmanageronsystemprivatecommand)和[onSystemPanelStatusChange](#inputmethodsystempanelmanageronsystempanelstatuschange)等接口进行数据通信和状态同步。
+使用后效果：连接成功后，系统面板与输入法应用之间的通信通道建立，后续可调用[sendPrivateCommand()](#inputmethodsystempanelmanagersendprivatecommand)、[onSystemPrivateCommand()](#inputmethodsystempanelmanageronsystemprivatecommand)和[onSystemPanelStatusChange()](#inputmethodsystempanelmanageronsystempanelstatuschange)等接口进行数据通信和状态同步。
 
 前提条件：需具有ohos.permission.CONNECT_IME_ABILITY权限，且调用者必须是系统应用和系统预置输入法面板。
 
-相关接口间的配合/制约关系：本接口是使用本模块其他通信接口的前提，必须先调用connectSystemChannel建立通道后，才能使用[sendPrivateCommand](#inputmethodsystempanelmanagersendprivatecommand)、[onSystemPrivateCommand](#inputmethodsystempanelmanageronsystemprivatecommand)和[onSystemPanelStatusChange](#inputmethodsystempanelmanageronsystempanelstatuschange)等接口。
+相关接口间的配合/制约关系：本接口是使用本模块其他通信接口的前提，必须先调用connectSystemChannel建立通道后，才能使用[sendPrivateCommand()](#inputmethodsystempanelmanagersendprivatecommand)、[onSystemPrivateCommand()](#inputmethodsystempanelmanageronsystemprivatecommand)和[onSystemPanelStatusChange()](#inputmethodsystempanelmanageronsystempanelstatuschange)等接口。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 

@@ -5,7 +5,7 @@
 <!--Designer: @fangzhiyuan1-->
 <!--Tester: @gouyuanyuan-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=3773c93197f92fca41c91700d9d7214b3dd9913a translatedAt=2026-11-13T09:26:15.283Z pushedAt=2026-11-18T08:39:36.209Z nl=1 -->
+<!-- md-trans-meta sourceCommit=d5d3b1fd3ce2f0ef59722d962ab0c64172c6c2de translatedAt=2026-12-23T03:12:47.162Z pushedAt=2026-12-23T07:34:16.350Z nl=1 -->
 
 The **Navigation** component is the root view container for navigation. It typically functions as the root container of a page and includes a title bar, content area, and toolbar. The content area switches between the home page content (child components of **Navigation**) and non-home page content (child components of [NavDestination](ts-basic-components-navdestination.md)) through routing.
 
@@ -310,7 +310,7 @@ Sets the position of the navigation page. It takes effect only when [mode](#mode
 
 | Name| Type                                      | Mandatory| Description                                         |
 | ------ | ------------------------------------------ | ---- | --------------------------------------------- |
-| value  | [NavBarPosition](#navbarposition9) | Yes  | Position of the navigation page.<br>Default value: **NavBarPosition.Start**|
+| value  | [NavBarPosition](#navbarposition9-1) | Yes  | Position of the navigation page.<br>Default value: **NavBarPosition.Start**|
 
 ### mode<sup>9+</sup>
 
@@ -525,8 +525,8 @@ Sets whether the **Navigation** component is recoverable. If set to recoverable,
 >
 > 1. For this API to work properly, you must first set the universal attribute [id](ts-universal-attributes-component-id.md#id) of the **Navigation** component.
 > 2. This API must be used together with the [recoverable](./ts-basic-components-navdestination.md#recoverable14) API of **NavDestination**.
-> 3. Non-serializable information, such as non-serializable parameters and custom **onPop**, is discarded and cannot be restored during the recovery process.
-> 4. If an application is terminated due to insufficient system resources after it is switched to the background, any page configured as recoverable will be automatically restored when the application is revived to the foreground. For details, see [UIAbility Backup and Restore](../../../application-models/ability-recover-guideline.md). For the usage example, see [Example 18: Setting Navigation as Recoverable](#example-18-setting-navigation-as-recoverable).
+> 3. During recovery, unserializable information is discarded and cannot be recovered, including unserializable fields in page parameters such as functions, callbacks, Map/Set, Date, Proxy, and class instances, as well as callbacks passed through the **onPop** parameter of push APIs such as [pushPathByName](#pushpathbyname11). For details about how to determine serializable data and how to handle unserializable fields, see [Handling Non-serializable Fields](../../../application-models/app-restore-adaptation.md#handling-non-serializable-fields).
+> 4. If an application is terminated due to insufficient system resources after it is switched to the background, any page configured as recoverable will be automatically restored when the application is revived to the foreground. For details, see [UIAbility Backup and Restore](../../../application-models/ability-recover-guideline.md). For usage, see [Example 18](#example-18-setting-navigation-as-recoverable).
 
 **Model restriction**: This API can be used only in the stage model.
 
@@ -537,6 +537,32 @@ Sets whether the **Navigation** component is recoverable. If set to recoverable,
 | Name| Type        | Mandatory| Description              |
 | ------ | -------------- | ---- | ------------------ |
 | recoverable  | [Optional](ts-universal-attributes-custom-property.md#optionalt)&lt;boolean&gt; | Yes  | Whether the **Navigation** component is recoverable. By default, it is not recoverable.<br>**true**: yes<br>**false**: no<br>If the input parameter is invalid, the value **false** is used.|
+
+### recoverable
+
+recoverable(recoverable: Optional&lt;boolean&gt;, navDestinationRecoverable?: boolean)
+
+Sets whether the **Navigation** component is recoverable and whether the **NavDestination** pages under this **Navigation** component are recoverable by default. If they are set to recoverable, when the application process exits abnormally and is cold-started again, the **Navigation** component or **NavDestination** page is automatically created and the routing stack at the time of the abnormal exit is restored.
+
+> **NOTE**
+>
+> - For this API to work properly, you must first set the universal attribute [id](ts-universal-attributes-component-id.md#id) of the **Navigation** component.
+> - This API must be used together with the [recoverable](./ts-basic-components-navdestination.md#recoverable14) API of **NavDestination**: After this API is used to set an object to recoverable, only the **NavDestination** pages set as recoverable can be recovered. If this API is not used, the [recoverable](./ts-basic-components-navdestination.md#recoverable14) setting of **NavDestination** does not take effect.
+> - During recovery, unserializable information is discarded and cannot be recovered, including unserializable fields in page parameters such as functions, callbacks, Map/Set, Date, Proxy, and class instances, as well as callbacks passed through the **onPop** parameter of push APIs such as [pushPathByName](#pushpathbyname11). For details about how to determine serializable data and how to handle unserializable fields, see [Handling Non-serializable Fields](../../../application-models/app-restore-adaptation.md#handling-non-serializable-fields).
+> - If an application is terminated due to insufficient system resources after it is switched to the background, any page configured as recoverable will be automatically restored when the application is revived to the foreground. For details, see [UIAbility Backup and Restore](../../../application-models/ability-recover-guideline.md). For usage, see [Example 18](#example-18-setting-navigation-as-recoverable).
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Parameters** 
+
+| Name | Type         | Mandatory | Description               |
+| ------ | -------------- | ---- | ------------------ |
+| recoverable  | [Optional](ts-universal-attributes-custom-property.md#optionalt)&lt;boolean&gt; | Yes   | Whether the **Navigation** component is recoverable. By default, it is not recoverable.<br>**true**: yes<br>**false**: no<br>If the input parameter is invalid, the value **false** is used.|
+| navDestinationRecoverable | boolean | No | Whether the **NavDestination** pages under this **Navigation** component are recoverable by default. For **NavDestination** pages whose [recoverable](./ts-basic-components-navdestination.md#recoverable14) is not explicitly set, this value is used as the default value.<br/>**true**: The pages are recoverable by default.<br/>**false**: The pages are not recoverable by default.<br/>If this parameter is not set, the default value set in the module metadata is used. The module metadata is configured through the metadata tag in the [module.json5 configuration file](../../../quick-start/module-configuration-file.md#metadata): when the name of a metadata item is **navDestinationRecoverableDefault** and its value is **false**, the pages are not recoverable by default. If this metadata item is not configured or its value is not **false**, the pages are recoverable by default.|
 
 ### enableDragBar<sup>14+</sup>
 
@@ -578,7 +604,7 @@ Sets whether to enable the animation for switching between single- and split-col
 
 enableToolBarAdaptation(enable: Optional&lt;boolean&gt;)
 
-Sets whether to enable toolbar adaptation ([toolbarConfiguration](#toolbarconfiguration10)) for the **Navigation** and **NavDestination** components. If this feature is disabled, the bottom toolbar ([toolbarConfiguration](#toolbarconfiguration10)) will no longer be moved into the menu in the upper right corner of the page. This API does not apply to custom menus; using it requires defining the [menus](#menus) via the [NavigationMenuItem](#navigationmenuitem) API.
+Sets whether to enable toolbar adaptation ([toolbarConfiguration](#toolbarconfiguration10)) for the **Navigation** and **NavDestination** components. If this feature is disabled, the bottom toolbar ([toolbarConfiguration](#toolbarconfiguration10)) will no longer be moved into the menu in the upper right corner of the page. This API does not apply to custom menus; using it requires defining the [NavigationMenuItem](#navigationmenuitem) via the [menus](#menus) API.
 
 **Atomic service API**: This API can be used in atomic services since API version 19.
 
@@ -634,7 +660,7 @@ Sets the divider style in the split-column mode of the **Navigation** component.
 
 enableVisibilityLifecycleWithContentCover(isEnabled: Optional&lt;boolean&gt;)
 
-Sets whether to enable the linkage between the [onShown](./ts-basic-components-navdestination.md#onshown10) and [onHidden](./ts-basic-components-navdestination.md#onhidden10) lifecycle callbacks of the [NavDestination](./ts-basic-components-navdestination.md) page and the full-modal triggering.
+Sets whether to enable the linkage between the [onShown](./ts-basic-components-navdestination.md#onhidden10) and [onHidden](./ts-basic-components-navdestination.md#onshown10) lifecycle callbacks of the [NavDestination](./ts-basic-components-navdestination.md) page and the full-modal triggering.
 
 >**NOTE**
 >
@@ -813,7 +839,7 @@ Starting from API version 12, **NavPathStack** is inheritable. Objects of a deri
 > **NOTE**
 >
 > 1. When multiple navigation controller operations are triggered in succession, the intermediate states are bypassed, and only the final result of the operations is rendered.<br/>
-> Example: If a pop operation is performed on page 1 followed by a push on the same page, the system considers the states before and after the operations to be the same and does not perform any operations. To forcibly push a new page 1 instance, set the **launchMode** attribute in [NavigationOption](#navigationoptions12) to **LaunchMode.NEW_INSTANCE**.
+> Example: If a pop operation is performed on page 1 followed by a push on the same page, the system considers the states before and after the operations to be the same and does not perform any operations. To forcibly push a new page 1 instance, set the **launchMode** attribute in [NavigationOptions](#navigationoptions12) to **LaunchMode.NEW_INSTANCE**.
 >
 > 2. You are advised not to manage the navigation controllers by listening to page lifecycles.
 >
@@ -1715,7 +1741,7 @@ Creates a **NavPathInfo** object.
 <!--Table: 15%; 15%; 8%; 62%-->
 | Name   | Type     | Mandatory  | Description                  |
 | ----- | ------- | ---- | --------------------- |
-| name  | string  | Yes   | Name of the navigation destination page. The name matches the name in the following route tables:<br>1. Custom route table, which is passed via the [navDestination](#navdestination10) method.<br>2. System route table, which is set by **name** in **routerMap**. For details, please refer to [Example 2: Using NavPathStack APIs](#example-2-using-navpathstack-apis).|
+| name  | string  | Yes   | Name of the navigation destination page. The name matches the name in the following route tables:<br>1. Custom route table, which is passed via the [navDestination](#navdestination10) method.<br>2. System routing table, which is set by **name** in **routerMap**. For details, please refer to [Example 2: Using NavPathStack APIs](#example-2-using-navpathstack-apis).|
 | param | unknown | Yes   | Detailed parameters for the custom **NavDestination** page. The **unknown** type can be replaced with a user-defined type.|
 | onPop<sup>11+</sup> | import('../api/@ohos.base').Callback\<[PopInfo](#popinfo11)> | No| Callback returned when [pop](#pop11), [popToName](#poptoname11), or [popToIndex](#poptoindex11) is called on the navigation destination page. It is triggered only when the **result** parameter is set in [pop](#pop11), [popToName](#poptoname11), or [popToIndex](#poptoindex11).|
 | isEntry<sup>12+</sup> | boolean | No| Whether the navigation destination page is the entry page.<br>**true**: yes; **false**: no<br>Default value: **false**<br>The value of this parameter is reviewed or reset under the following conditions:<br>1. A global return event is triggered on the current navigation destination page.<br>2. The application is switched to the background.<br>**NOTE**<br>The navigation destination page serving as an entry does not respond to the in-app global back events; instead, it directly triggers the global back event between applications.|
@@ -1731,7 +1757,7 @@ Provides parameters of **NavPathInfo**.
 <!--Table: 15%; 15%; 8%; 62%-->
 | Name   | Type     | Read-Only| Optional| Description                  |
 | ----- | ------- | ---- | ---- | --------------------- |
-| name  | string  | No   | No   | Name of the navigation destination page. The name matches the name in the following route tables:<br>1. Custom route table, which is passed via the [navDestination](#navdestination10) method.<br>2. System route table, which is set by **name** in **routerMap**. For details, please refer to [Example 2: Using NavPathStack APIs](#example-2-using-navpathstack-apis).<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
+| name  | string  | No   | No   | Name of the navigation destination page. The name matches the name in the following route tables:<br>1. Custom route table, which is passed via the [navDestination](#navdestination10) method.<br>2. System routing table, which is set by **name** in **routerMap**. For details, please refer to [Example 2: Using NavPathStack APIs](#example-2-using-navpathstack-apis).<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
 | param | unknown | No   | Yes   | Detailed parameters for the custom **NavDestination** page. The **unknown** type can be replaced with a user-defined type.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
 | onPop<sup>11+</sup> | Callback\<[PopInfo](#popinfo11)> | No| Yes   | Callback returned when [pop](#pop11), [popToName](#poptoname11), or [popToIndex](#poptoindex11) is called on the navigation destination page. It is triggered only when the **result** parameter is set in [pop](#pop11), [popToName](#poptoname11), or [popToIndex](#poptoindex11).<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
 | isEntry<sup>12+</sup> | boolean | No| Yes   | Whether the navigation destination page is the entry page.<br>**true**: yes; **false**: no<br>Default value: **false**<br>The value of this parameter is reviewed or reset under the following conditions:<br>1. A global back event is triggered on the current navigation destination page.<br>2. The application is switched to the background.<br>**NOTE**<br>The navigation destination page serving as an entry does not respond to the in-app global back events; instead, it directly triggers the global back event between applications.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
@@ -2186,7 +2212,7 @@ Defines the title bar options.
 | scrollEffectOptions | [ScrollEffectOptions](#scrolleffectoptions) | No| Yes| Scroll blur effect options of the title bar. The default value is **undefined**, indicating that the scroll blur effect is disabled for the title bar.<br>**Since:** 26.0.0<br>**Atomic service API:** This API can be used in atomic services since API version 26.0.0.<br>**Model restriction**: This API can be used only in the stage model.|
 | systemMaterial | [Material](#material) | No   | Yes   | System material of the title bar. The default value is **undefined**. The system material effect depends on the device computing power. For details, see [@ohos.arkui.uiMaterial (System Material)](../arkts-apis-uimaterial.md).<br>**Since:** 26.0.0<br>**Atomic service API:** This API can be used in atomic services since API version 26.0.0.<br>**Model restriction**: This API can be used only in the stage model.|
 
-> **systemMaterial attribute description**
+> **NOTE**
 >
 > The title bar material takes effect on the background of the back button, the background of the menu button, and the background of the **More** dialog box of the menu. When the application-level system material switch is set to **disable**, the title bar material effect does not take effect regardless of the value of **systemMaterial**. For details about the application-level system material switch, see [MaterialState](../arkts-apis-uimaterial.md#materialstate). The effects of different values for the system material of the title bar are as follows:
 >
@@ -2605,7 +2631,7 @@ export struct PageOne {
           .height(40)
           .margin(20)
           .onClick(() => {
-            this.pageInfos.popToIndex(1); // Return the routing stack to the navigation destination page that matches the value of index.
+            this.pageInfos.popToIndex(1); // Pop the routing stack back to the navigation destination page that matches the value of index.
             console.info(`popToIndex ${JSON.stringify(this.pageInfos)}`);
           })
         Button('moveToTop', { stateEffect: true, type: ButtonType.Capsule })
@@ -3425,7 +3451,7 @@ export struct PageTwo {
           .height(40)
           .margin(20)
           .onClick(() => {
-            this.pathStack.pop(new ResultClass(1)); // Return to the previous page and pass in the processing result to the onPop callback of push.
+            this.pathStack.pop(new ResultClass(1)); // Pop to the previous page and pass in the processing result to the onPop callback of push.
           })
 
         Button('popToName', { stateEffect: true, type: ButtonType.Capsule })
@@ -4466,7 +4492,7 @@ Configure **"routerMap": "$profile:router_map"** in the **module** field of the 
 
 ### Example 12: Setting the Custom Title Bar Margin
 
-This example demonstrates how to set custom title bar padding in **Navigation** and [NavDestination](ts-basic-components-navdestination.md), and how to modify the main title and subtitle text styles through **TextModifier**.
+This example demonstrates how to set custom title bar margin in **Navigation** and [NavDestination](ts-basic-components-navdestination.md), and how to modify the main title and subtitle text styles through **TextModifier**.
 
 ```ts
 // Index.ets
@@ -5384,7 +5410,7 @@ export struct PageOne {
           .height(40)
           .margin(20)
           .onClick(() => {
-            this.pageInfos.popToIndex(1); // Return the routing stack to the navigation destination page that matches the value of index.
+            this.pageInfos.popToIndex(1); // Pop the routing stack back to the navigation destination page that matches the value of index.
             console.info('popToIndex' + JSON.stringify(this.pageInfos));
           })
         Button('moveToTop', { stateEffect: true, type: ButtonType.Capsule })
@@ -5520,6 +5546,8 @@ This example demonstrates how to set **Navigation** as recoverable by using the 
 
 The recoverable API is supported since API version 14.
 
+Since API version 26.1.0, the **navDestinationRecoverable** parameter is added to the [recoverable](#recoverable) API, which is used to set whether the **NavDestination** pages under this **Navigation** component are recoverable by default. This example uses **recoverable(true, true)** to demonstrate the use of this parameter, so that subsequent **NavDestination** pages under this **Navigation** component are recoverable by default.
+
 ```ts
 // Index.ets
 import { SymbolGlyphModifier } from '@kit.ArkUI';
@@ -5591,7 +5619,8 @@ struct NavigationExample {
     .toolbarConfiguration(this.toolItems)
     .title('Level-1 page')
     .id('test')
-    .recoverable(true)
+    // The second parameter is the navDestinationRecoverable parameter added since API version 26.1.0. It sets the subsequent NavDestination pages under this Navigation to be recoverable by default.
+    .recoverable(true, true)
   }
 }
 ```
@@ -5648,7 +5677,7 @@ export struct NavigationMenu {
     .backButtonIcon(new SymbolGlyphModifier($r('sys.symbol.ohos_star'))
     .fontColor([Color.Blue]))
     .menus(this.menuItems)
-    .recoverable(true)
+    // recoverable is not explicitly set here. This page uses the value set by the navDestinationRecoverable parameter in Navigation by default, that is, it is recoverable by default.
   }
 }
 ```
@@ -5680,7 +5709,7 @@ Configure **"routerMap": "$profile:router_map"** in the **module** field of the 
 >
 > 3. Run **hdc shell**, and then run **pidof Package name** to query the value of **pid**.
 >
-> 4. Run the **aa force-stop *Project name* -p *Value of pid* -r RESOURCE_CONTROL** command to simulate the scenario where the app exits due to improper resource usage.
+> 4. Run the **aa force-stop *Package name* -p *Value of pid* -r RESOURCE_CONTROL** command to simulate the scenario where the app exits due to improper resource usage.
 >
 > 5. Click the application. The displayed page is still the page after the jump button is clicked.
 
@@ -5690,7 +5719,7 @@ Configure **"routerMap": "$profile:router_map"** in the **module** field of the 
 
 This example demonstrates how to use [ScrollEffectOptions](#scrolleffectoptions) item to enable the scroll blur effect for the title bar.
 
-Since API version 26.0.0, the [scrollEffectOptions](#scrolleffectoptions) attribute has been added to the **options** parameter of the [title](#title) API.
+Since API version 26.0.0, the [title](#title) attribute has been added to the **options** parameter of the [ScrollEffectOptions](#scrolleffectoptions) API.
 
 ```ts
 // xxx.ets
@@ -5828,7 +5857,7 @@ struct MyDest {
         interactive: true,
         lightEffect: {}
       }),
-      // systemMaterial and barStyle are not associated. However, setting barStyle to STACK can achieve the best immersive effect.
+      // It is recommended to set barStyle to STACK so that the content area extends to the title bar area for the best immersive effect.
       barStyle: BarStyle.STACK
     })
     .menus(BuildMenu())
@@ -5864,7 +5893,7 @@ struct NavigationTitleMaterialDemo {
           interactive: true,
           lightEffect: {}
         }),
-        // systemMaterial and barStyle are not associated. However, setting barStyle to STACK can achieve the best immersive effect.
+        // It is recommended to set barStyle to STACK so that the content area extends to the title bar area for the best immersive effect.
         barStyle: BarStyle.STACK
       })
       .menus(BuildMenu())

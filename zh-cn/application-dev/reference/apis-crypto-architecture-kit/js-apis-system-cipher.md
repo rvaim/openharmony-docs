@@ -57,11 +57,11 @@ import cipher from '@system.cipher';
 | ---- | ---------- | ---- | ---- | ------ |
 | action | string | 否   | 否   | 加解密操作类型，可选项有：<br/>1. encrypt 加密；<br/>2. decrypt 解密。 |
 | text | string | 否   | 否   | 待加密或解密的文本内容。待加密的文本内容应该是一段普通文本。待解密的文本内容应该是经过Base64编码的一段二进制值。Base64编码使用默认风格。 |
-| key | string | 否   | 否   | 加密或解密使用到的密钥，经过Base64编码后生成的字符串。 |
+| key | string | 否   | 否   | 加密或解密使用的密钥，经过Base64编码后生成的字符串。 |
 | transformation | string | 否   | 是   | AES算法的加密模式和填充项，默认AES/CBC/PKCS5Padding。 |
 | iv | string | 否   | 是   | AES加解密的初始向量，经过Base64编码后的字符串，默认值为key值。 |
-| ivOffset | string | 否   | 是   | AES加解密的初始向量偏移，默认值0，仅支持0。 |
-| ivLen | string | 否   | 是   | AES加解密的初始向量字节长度，当前为预留字段，默认值16，仅支持16。 |
+| ivOffset | string | 否   | 是   | AES加解密的初始向量偏移，默认值为'0'，仅支持'0'。 |
+| ivLen | string | 否   | 是   | AES加解密的初始向量字节长度，当前为预留字段，默认值为'16'，仅支持'16'。 |
 | success | (data: [CipherResponse](#cipherresponse)) => void | 否   | 是   | 接口调用成功的回调函数。 |
 | fail | (data: string, code: number) => void | 否   | 是   | 接口调用失败的回调函数。 |
 | complete | () => void | 否   | 是   | 接口调用结束的回调函数。 |
@@ -70,7 +70,7 @@ import cipher from '@system.cipher';
 
 rsa(options: CipherRsaOptions): void
 
-RSA 算法加解密。
+使用RSA对数据进行加密或解密。
 
 **系统能力：** SystemCapability.Security.Cipher
 
@@ -148,7 +148,7 @@ export default {
 
 aes(options: CipherAesOptions): void
 
-AES 算法加解密。
+使用AES对数据进行加密或解密。
 
 **系统能力：** SystemCapability.Security.Cipher
 

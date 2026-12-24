@@ -35,7 +35,6 @@ PKCS #7是用于存储签名或加密数据的标准语法。CMS（Cryptographic
 <!-- @[create-cms-sign-object-async](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DeviceCertificateKit/CertificateAlgorithmLibrary/entry/src/main/ets/pages/CreateCmsSignObjectAsync.ets) -->
 
 ``` TypeScript
-
 import { cert } from '@kit.DeviceCertificateKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
@@ -86,7 +85,7 @@ function stringToUint8Array(str: string): Uint8Array {
 async function testPkcs7SignByPromise() {
   let certEncodingBlob: cert.EncodingBlob = {
     data: stringToUint8Array(certData),
-    // 根据encodingData的格式进行赋值，支持FORMAT_PEM和FORMAT_DER。
+    // 支持FORMAT_PEM和FORMAT_DER。
     encodingFormat: cert.EncodingFormat.FORMAT_PEM
   };
   try {
@@ -180,7 +179,7 @@ function stringToUint8Array(str: string): Uint8Array {
 async function testPkcs7SignBySync() {
   let certEncodingBlob: cert.EncodingBlob = {
     data: stringToUint8Array(certData),
-    // 根据encodingData的格式进行赋值，支持FORMAT_PEM和FORMAT_DER。
+    // 支持FORMAT_PEM和FORMAT_DER。
     encodingFormat: cert.EncodingFormat.FORMAT_PEM
   };
   try {

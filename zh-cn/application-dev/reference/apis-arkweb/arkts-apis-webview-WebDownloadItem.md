@@ -393,7 +393,7 @@ struct WebComponent {
             })
             this.delegate.onDownloadFailed((webDownloadItem: webview.WebDownloadItem) => {
               console.error("download failed guid: " + webDownloadItem.getGuid());
-              console.info("download error code: " + webDownloadItem.getLastErrorCode());
+              console.error("download error code: " + webDownloadItem.getLastErrorCode());
             })
             this.delegate.onDownloadFinish((webDownloadItem: webview.WebDownloadItem) => {
               console.info("download finish guid: " + webDownloadItem.getGuid());

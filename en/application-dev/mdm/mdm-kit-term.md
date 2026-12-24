@@ -6,7 +6,7 @@
 <!--Designer: @hp_guo-->
 <!--Tester: @lpw_work-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=188ff5fef3d90fc0078e4760b9813c31639f710c translatedAt=2026-08-10T01:27:11.581Z pushedAt=2026-08-10T02:41:11.899Z -->
+<!-- md-trans-meta sourceCommit=47a95a8a3bf4491894c4283123180f2dfab0aba2 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 ## B
 
@@ -36,13 +36,13 @@ An Admin role activated by an MDM app as a DA. It can control devices but cannot
 
 The core foundation service of the enterprise device management framework. It manages the lifecycle of Admin components, including creation, keep-alive, startup, and shutdown, as well as permission verification and policy conflict handling for management interfaces.
 
-### EnterpriseAdminExtensionAbility
-
-A mandatory component for MDM apps. When developing an MDM app, you need to create an **EnterpriseAdminExtensionAbility** instance and implement MDM service logic in this instance. EnterpriseAdminExtensionAbility implements notifications of system management status changes and defines the callbacks to be invoked when a device administrator app is enabled or disabled or an app is installed or uninstalled. Once this ability is activated, it remains alive and will launch automatically after a system restart or user switch. Note that an MDM app with EnterpriseAdminExtensionAbility activated cannot be uninstalled.
-
 ### Enterprise Mobility Management (EMM)
 
 A business domain that provides enterprises with a complete set of mobile device management software, solutions, and services. An EMM provider is a company that specializes in offering such products and services.
+
+### EnterpriseAdminExtensionAbility
+
+A mandatory component for MDM apps. When developing an MDM app, you need to create an **EnterpriseAdminExtensionAbility** instance and implement MDM service logic in this instance. EnterpriseAdminExtensionAbility implements notifications of system management status changes and defines the callbacks to be invoked when a device administrator app is enabled or disabled or an app is installed or uninstalled. Once this ability is activated, it remains alive and will launch automatically after a system restart or user switch. Note that an MDM app with EnterpriseAdminExtensionAbility activated cannot be uninstalled.
 
 ## M
 

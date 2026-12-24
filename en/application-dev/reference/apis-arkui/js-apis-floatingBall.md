@@ -3,10 +3,15 @@
 <!--Subsystem: Window-->
 <!--Owner: @betafringe007-->
 <!--Designer: @taoweihua-->
-<!--Tester: @qinliwen0417-->
+<!--Tester: @jingbotao-->
 <!--Adviser: @ge-yafang-->
+<!-- md-trans-meta sourceCommit=6a584cd90d5dce55f9404fe5eff958cfb00e8e0b translatedAt=2026-12-04T11:21:05.641Z pushedAt=2026-12-07T06:06:25.813Z nl=1 -->
 
-This module provides essential functionalities for floating balls. It lets you check whether the device supports floating balls and create a controller to start, update, or stop them. This module is ideal for cross-application scenarios such as question search, bill records, product price comparison, order grabbing, and translation, as well as real-time market monitoring in financial apps. It displays content in a small window. The floating ball appears as a floating widget above other application, quickly showing important information.
+This module provides essential functionalities for floating balls. It lets you check whether the device supports floating balls and create a controller to start, update, or stop them.
+
+This module is ideal for cross-application scenarios such as question search, bill records, product price comparison, order grabbing, and translation, as well as real-time market monitoring in financial apps. It displays content in a small window. The floating ball appears as a floating widget above other applications, quickly showing important information.
+
+For the comparison and combined use of the floating ball and the float view, see [Comparison Between Floating Ball and Float View](../../windowmanager/window-type-overview.md#comparison-between-floating-ball-and-float-view).
 
 > **NOTE**
 >
@@ -15,14 +20,6 @@ This module provides essential functionalities for floating balls. It lets you c
 > - In versions earlier than OpenHarmony 7.0.0, the floating ball feature is supported only on tablets in non-[desktop mode](../../windowmanager/freeform-window-overview.md#desktop-mode) and on phones. Since OpenHarmony 7.0.0, the floating ball feature is supported only on phones, PCs/2-in-1 devices, and tablets.
 >
 > - For the system capability SystemCapability.Window.SessionManager, use [canIUse()](../common/js-apis-syscap.md#caniuse) to check whether the device supports this system capability and the corresponding APIs.
-
-**Comparison between the floating ball and float view**:
-
-- Similarities: Both the floating ball and [float view](js-apis-floatView.md) are special types of application auxiliary windows that can remain displayed on the foreground even after the application's main window and corresponding UIAbility transition to the background. They can be used to continue displaying the UI after the application transitions to the background.
-- Differences:
-  - They have different display forms: A floating ball is displayed as a small ball and is suitable for displaying key information. A float view is displayed as a small window with a relatively large display area, which can continuously display application content or provide shortcut operations.
-  - The floating ball can only be displayed on the edge, while the float view does not have this restriction.
-  - The floating ball template is fixed, and the UI cannot be customized for applications. The float view also has a template, and the float view is managed by the system and its UI is drawn in a unified manner. However, it provides a drawing area for applications to load specified page content.
 
 **Linkage with the float view**:
 
@@ -84,9 +81,9 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 |------------|------------|
-| 801 | Capability not supported.Failed to call the API due to limited device capabilities. |
-| 1300019 | Wrong parameters for operating the floating ball. |
-| 1300023 | Floating ball internal error. |
+| 801 | Capability not supported. Failed to call the API due to limited device capabilities. |
+| 1300019 | Wrong parameters for operating the floating ball. Possible causes: 1.The context parameter is null. 2.The FloatingBallConfiguration parameter is null. |
+| 1300023 | Floating ball internal error. Possible causes: 1.The application context or main window is invalid. 2.System internal error, such as null pointer or insufficient memory. |
 
 **Example**
 
@@ -163,13 +160,13 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ID| Error Message|
 |------------|------------|
 | 201 | Permission verification failed, usually returned by VerifyAccessToken. |
-| 1300019 | Wrong parameters for operating the floating ball. |
-| 1300020 | Failed to create the floating ball window. |
+| 1300019 | Wrong parameters for operating the floating ball. Possible causes: 1. FloatingBallParams parameter is null. 2. Parameter is invalid, such as invalid icon object, template type, or title (empty or exceeds 64 bytes). |
+| 1300020 | Failed to create the floating ball window. Possible cause: The main window is not shown. |
 | 1300021 | Failed to start multiple floating ball windows. |
 | 1300022 | Repeated floating ball operation. |
-| 1300023 | Floating ball internal error. |
-| 1300024 | The floating ball window state is abnormal. |
-| 1300025 | The floating ball state does not support this operation. |
+| 1300023 | Floating ball internal error. Possible causes: 1. The floating ball controller has been destroyed. 2. Internal error, failed to show the floating ball window. Such as insufficient resources or abnormal window service. |
+| 1300024 | The floating ball window state is abnormal. Possible cause: The floating ball window is not created or has been destroyed. |
+| 1300025 | The floating ball state does not support this operation. Possible cause: The floating ball state is stopping. |
 | 1300034 | This operation conflicts with other floating windows. Possible cause: App has already started float view.<br>Applicable versions: 26.0.0+|
 
 **Example**
@@ -221,13 +218,13 @@ For details about the error codes, see [Window Error Codes](errorcode-window.md)
 
 | ID| Error Message|
 |------------|------------|
-| 1300002 | This window state is abnormal. |
-| 1300003 | This window manager service works abnormally. |
-| 1300004 | Unauthorized operation. |
-| 1300019 | Wrong parameters for operating the floating ball. |
-| 1300023 | Floating ball internal error. |
-| 1300024 | The floating ball window state is abnormal. |
-| 1300025 | The floating ball state does not support this operation. |
+| 1300002 | This window state is abnormal. Possible cause: Internal error, the window type is not a floating ball.|
+| 1300003 | This window manager service works abnormally. Possible cause: Internal IPC error.|
+| 1300004 | Unauthorized operation. Possible cause: The process ID calling the API does not match the process ID of the session that created the floating ball.|
+| 1300019 | Wrong parameters for operating the floating ball. Possible causes: 1.FloatingBallParams parameter is null. 2.Parameter is invalid, such as invalid icon object, template type, or title (empty or exceeds 64 bytes).|
+| 1300023 | Floating ball internal error. Possible cause:  System error, such as a null pointer, insufficient memory.|
+| 1300024 | The floating ball window state is abnormal. Possible cause: The floating ball window is not created or has been destroyed.|
+| 1300025 | The floating ball state does not support this operation. Possible cause: The floating ball is not started.|
 | 1300027 | When updating the floating ball, the template type cannot be changed. |
 | 1300028 | Updating static template-based floating balls is not supported. |
 
@@ -275,8 +272,8 @@ For details about the error codes, see [Window Error Codes](errorcode-window.md)
 | ID| Error Message|
 |------------|------------|
 | 1300022 | Repeated floating ball operation. |
-| 1300023 | Floating ball internal error. |
-| 1300024 | The floating ball window state is abnormal. |
+| 1300023 | Floating ball internal error. Possible cause: System error, such as a null pointer, insufficient memory.|
+| 1300024 | The floating ball window state is abnormal. Possible cause: The floating ball window is not created or has been destroyed. |
 
 **Example**
 
@@ -312,10 +309,10 @@ For details about the error codes, see [Window Error Codes](errorcode-window.md)
 
 | ID| Error Message|
 |------------|------------|
-| 1300019 | Wrong parameters for operating the floating ball. |
+| 1300019 | Wrong parameters for operating the floating ball. Possible causes:  1.Mandatory parameters are left unspecified. 2.Callback is null or not callable.|
 | 1300022 | Repeated floating ball operation. |
-| 1300023 | Floating ball internal error. |
-| 1300024 | The floating ball window state is abnormal. |
+| 1300023 | Floating ball internal error. Possible cause: System error, such as a null pointer, insufficient memory.|
+| 1300024 | The floating ball window state is abnormal. Possible cause: The floating ball controller has been destroyed.|
 
 **Example**
 
@@ -353,9 +350,9 @@ For details about the error codes, see [Window Error Codes](errorcode-window.md)
 
 | ID| Error Message|
 |------------|------------|
-| 1300019 | Wrong parameters for operating the floating ball. |
-| 1300023 | Floating ball internal error. |
-| 1300024 | The floating ball window state is abnormal. |
+| 1300019 | Wrong parameters for operating the floating ball. Possible causes: 1. Mandatory parameters are left unspecified. 2. Callback is null or not callable.|
+| 1300023 | Floating ball internal error. Possible cause: System error, such as a null pointer, insufficient memory.|
+| 1300024 | The floating ball window state is abnormal. Possible cause: The floating ball controller has been destroyed.|
 
 **Example**
 
@@ -393,10 +390,10 @@ For details about the error codes, see [Window Error Codes](errorcode-window.md)
 
 | ID| Error Message|
 |------------|------------|
-| 1300019 | Wrong parameters for operating the floating ball. |
+| 1300019 | Wrong parameters for operating the floating ball. Possible causes: 1.Mandatory parameters are left unspecified. 2.Callback is null or not callable.|
 | 1300022 | Repeated floating ball operation. |
-| 1300023 | Floating ball internal error. |
-| 1300024 | The floating ball window state is abnormal. |
+| 1300023 | Floating ball internal error. Possible cause: System error, such as a null pointer, insufficient memory.|
+| 1300024 | The floating ball window state is abnormal. Possible cause: The floating ball controller has been destroyed.|
 
 **Example**
 
@@ -434,9 +431,9 @@ For details about the error codes, see [Window Error Codes](errorcode-window.md)
 
 | ID| Error Message|
 |------------|------------|
-| 1300019 | Wrong parameters for operating the floating ball. |
-| 1300023 | Floating ball internal error. |
-| 1300024 | The floating ball window state is abnormal. |
+| 1300019 | Wrong parameters for operating the floating ball. Possible causes: 1.Mandatory parameters are left unspecified. 2.Callback is null or not callable.|
+| 1300023 | Floating ball internal error. Possible cause: System error, such as a null pointer, insufficient memory.|
+| 1300024 | The floating ball window state is abnormal. Possible cause: The floating ball controller has been destroyed.|
 
 **Example**
 
@@ -473,12 +470,12 @@ For details about the error codes, see [Window Error Codes](errorcode-window.md)
 
 | ID| Error Message|
 |------------|------------|
-| 1300002 | This window state is abnormal. |
-| 1300003 | This window manager service works abnormally. |
-| 1300004 | Unauthorized operation. |
-| 1300023 | Floating ball internal error. |
-| 1300024 | The floating ball window state is abnormal. |
-| 1300025 | The floating ball state does not support this operation. |
+| 1300002 | This window state is abnormal.  Possible cause:  Internal error, the window type is not a floating ball. |
+| 1300003 | This window manager service works abnormally.  Possible cause: Internal IPC error.|
+| 1300004 | Unauthorized operation. Possible cause: The process ID calling the API does not match the process ID of the session that created the floating ball.|
+| 1300023 | Floating ball internal error. Possible cause: System error, such as a null pointer, insufficient memory.|
+| 1300024 | The floating ball window state is abnormal.  Possible causes: 1. The floating ball controller has been destroyed. 2. The floating ball window is not created or has been destroyed.|
+| 1300025 | The floating ball state does not support this operation. Possible cause: The floating ball is not started.|
 
 **Example**
 
@@ -522,13 +519,13 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ID| Error Message|
 |------------|------------|
 | 201 | Permission verification failed, usually returned by VerifyAccessToken. |
-| 1300002 | This window state is abnormal. |
-| 1300003 | This window manager service works abnormally. |
-| 1300004 | Unauthorized operation. |
-| 1300019 | Wrong parameters for operating the floating ball. |
-| 1300023 | Floating ball internal error. |
-| 1300024 | The floating ball window state is abnormal. |
-| 1300025 | The floating ball state does not support this operation. |
+| 1300002 | This window state is abnormal. Possible cause: Internal error, the window type is not a floating ball.|
+| 1300003 | This window manager service works abnormally. Possible cause: Internal IPC error.|
+| 1300004 | Unauthorized operation. Possible cause: The process ID calling the API does not match the process ID of the session that created the floating ball.|
+| 1300019 | Wrong parameters for operating the floating ball. Possible cause: Want parameter is null or invalid. |
+| 1300023 | Floating ball internal error. Possible cause: System error, such as a null pointer, insufficient memory. |
+| 1300024 | The floating ball window state is abnormal. Possible causes: 1.The floating ball controller has been destroyed. 2.The floating ball window is not created or has been destroyed.|
+| 1300025 | The floating ball state does not support this operation.  Possible cause: The floating ball is not started.|
 | 1300026 | Failed to restore the main window. Possible causes: <br>1. Invalid parameter. The provided bundleName does not match the caller's application bundleName.<br>2. The application lacks the ohos.permission.AUTO_RESTORE_MAIN_WINDOW permission, and no user interaction (click) on the floating ball has occurred. |
 
 **Example**
@@ -560,7 +557,7 @@ setFloatingBallVisibilityInApp(isVisible: boolean): Promise&lt;void&gt;
 
 Sets whether the floating ball is visible in the application. This API uses a promise to return the result.
 - When the application is in the multitasking screen (the [lifecycle state](../../windowmanager/window-lifecycle.md#lifecycle-states-of-an-apps-main-window) is **PAUSED**), the floating ball is invisible.
-- By default (when this API is not called) or when this API is called with the value **true** passed in, the floating ball is visible except on the recent tasks screen.
+- By default (when this API is not called) or when this API is called with the value **true** passed in, the floating ball is visible except on the multitasking screen.
 - When this API is called with the value **false** passed in, the floating ball is invisible when the application is in the foreground (the [lifecycle state](../../windowmanager/window-lifecycle.md#lifecycle-states-of-an-apps-main-window) is **SHOWN** or **RESUMED**) and is visible when the application is in the background (the [lifecycle state](../../windowmanager/window-lifecycle.md#lifecycle-states-of-an-apps-main-window) is **HIDDEN**).
 
 **System capability**: SystemCapability.Window.SessionManager
@@ -618,7 +615,7 @@ Registers a callback to listen for floating ball destruction events. When a floa
 
 | Name| Type| Mandatory| Description|
 |------------|------------|------------|------------|
-| callback | Callback&lt;string&gt; | Yes| Callback used to the reason why the floating ball is stopped. The stop reasons include:<br>- **"APP_STOP"**: The application proactively stops the floating ball.<br>- **"DUMPSTER_STOP"**: The floating ball is dragged to the trash can.<br>- **"LONG_PRESS_SINGLE_STOP"**: A single floating ball is long-pressed.<br>- **"LONG_PRESS_ALL_STOP"**: All floating balls are long-pressed.<br>- **"MAIN_WINDOW_DESTROY_STOP"**: The main window associated with the context is destroyed.<br>- **"SQUEEZE"**: The number of floating balls on the device exceeds the upper limit, and the floating ball is stopped by other floating balls.<br>- **"FLOAT_VIEW_STOP"**: After being bound to a float view, the floating ball stops with the float view.<br>- **"STOP_IN_SIDEBAR"**: The floating ball is stopped on the sidebar.|
+| callback | Callback&lt;string&gt; | Yes| Callback used to return the reason why the floating ball is stopped. The stop reasons include:<br>- **"APP_STOP"**: The application proactively stops the floating ball.<br>- **"DUMPSTER_STOP"**: The floating ball is dragged to the trash can.<br>- **"LONG_PRESS_SINGLE_STOP"**: A single floating ball is long-pressed.<br>- **"LONG_PRESS_ALL_STOP"**: All floating balls are long-pressed.<br>- **"MAIN_WINDOW_DESTROY_STOP"**: The main window associated with the context is destroyed.<br>- **"SQUEEZE"**: The number of floating balls on the device exceeds the upper limit, and the floating ball is stopped by other floating balls.<br>- **"FLOAT_VIEW_STOP"**: After being bound to a float view, the floating ball stops with the float view.<br>- **"STOP_IN_SIDEBAR"**: The floating ball is stopped on the sidebar.|
 
 **Error codes**
 

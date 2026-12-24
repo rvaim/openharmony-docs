@@ -39,7 +39,7 @@ You can obtain the MindSpore Lite model conversion tool in either of the followi
    - System environment: Linux x86_64 (Ubuntu 18.04.02LTS recommended)
    - C++ build dependencies:
      -  GCC >= 7.3.0
-     -  CMake >= 3.18.3
+     -  CMake >= 3.22.3
      -  Git >= 2.28.0
 
 2. Obtain the [MindSpore Lite source code](https://gitcode.com/openharmony/third_party_mindspore). The complete source code of MindSpore Lite is available at `mindspore-src/source/`.
@@ -157,7 +157,7 @@ Field description:
 
 ### Disabling the Fusion of Specified Operators
 
-If you need to disable the fusion of specified operators, create a configuration file, for example, **converter.cfg**, and configure and file content as follows:
+If you need to disable the fusion of specified operators, create a configuration file, for example, **converter.cfg**, and configure the file content as follows:
 
 ```ini
 [registry]

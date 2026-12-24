@@ -13,7 +13,7 @@ status: active
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=5b3b117ef4fba7da4c746305e7bf97e5aefa70e3 translatedAt=2026-12-03T08:40:27.355Z nl=2 -->
+<!-- md-trans-meta sourceCommit=76f9b03f27f7e522c01815821826ffaacd578672 translatedAt=2026-12-11T06:36:43.404Z nl=2 -->
 
 Starting from API version 9, the background continuous task development feature is supported. An app can configure a background continuous task to enable background recording.
 
@@ -67,7 +67,7 @@ For details about how to implement the recording feature, see [Using AudioCaptur
 
    When recording needs to continue running in the background, the app must apply for a continuous task of the `AUDIO_RECORDING` type so that the system can identify that the background task matches the recording service.
 
-   <!-- @[background_task](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioVoIPCallSampleC/entry/src/main/ets/pages/AudioPlayer.ets) --> 
+   <!-- @[background_task](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioVoIPCallSampleC/entry/src/main/ets/pages/AudioPlayer.ets) -->
    
    ``` TypeScript
    import { BusinessError } from '@kit.BasicServicesKit';
@@ -98,7 +98,7 @@ For details about how to implement the recording feature, see [Using AudioCaptur
          // Obtain the WantAgent object through the getWantAgent method in the wantAgent module.
          wantAgent.getWantAgent(wantAgentInfo).then((wantAgentObj: WantAgent) => {
            try {
-             let list: string[] = ['audioPlayback', 'audioRecording'];
+             let list: string[] = ['audioRecording'];
              backgroundTaskManager.startBackgroundRunning(context, list, wantAgentObj)
                .then(() => {
                  console.info('Operate startBackgroundRunning succeeded');

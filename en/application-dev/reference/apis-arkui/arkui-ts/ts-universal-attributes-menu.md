@@ -5,7 +5,7 @@
 <!--Designer: @zhanghaibo0-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=9cf6e9d6eecc53cf6c2052ed392ff5d2d2cd520d translatedAt=2026-11-20T08:41:05.708Z pushedAt=2026-11-23T07:42:17.060Z nl=1 -->
+<!-- md-trans-meta sourceCommit=1cc1bea4b7793b55d622c5d49bbefcbbf9eaf124 translatedAt=2026-12-11T06:49:00.187Z pushedAt=2026-12-11T08:51:57.205Z nl=1 -->
 
 A context menu – a vertical list of items – can be bound to a component and displayed by long-pressing, clicking, or right-clicking the component. Menu control is applicable to scenarios where shortcut operations, setting options, or context-related operations are required. It provides users with convenient operation entries and improves the interaction experience of applications. The menu content and style can be customized to flexibly adapt to different service requirements.
 
@@ -369,6 +369,7 @@ Configures menu item information.
 | targetSpace | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | No| Yes| Spacing between the menu and the target component.<br> **NOTE**<br>- When both **targetSpace** and **offset** are used, they take effect together. You are advised to use the **targetSpace** attribute to set the spacing between the menu and the target, and use the **offset** attribute to set the offset of the menu pop-up position.<br>- The level-2 menu will avoid the **targetSpace** range.<br>- If this attribute is set to a negative value or **undefined**, the spacing between the menu and the target component is 8 vp by default, and the submenu does not avoid the **targetSpace** range.<br>- The **targetSpace** attribute takes effect directly when there is a default placement. If there is no default placement, the targetSpace attribute takes effect only when used together with the placement attribute.<br>- The priority of **anchorPosition** is higher than that of **targetSpace**.<br>- This attribute cannot be set in percentage.<br>**Since:** 26.0.0<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.<br>**Model restriction**: This API can be used only in the stage model.|
 | systemMaterial | [SystemUiMaterial](ts-universal-attributes-image-effect.md#systemuimaterial) | No| Yes| System material of the menu. Different system materials correspond to different attribute effects. This API affects the background color [backgroundColor](ts-universal-attributes-background.md#backgroundcolor), border color [borderColor](ts-universal-attributes-border.md#bordercolor), border width [borderWidth](ts-universal-attributes-border.md#borderwidth), and shadow [shadow](ts-universal-attributes-image-effect.md#shadow). When the system material is set, the preceding APIs do not take effect. If the material is set to an invalid value or **undefined**, no system material is set.<br>Default value: **undefined**<br>**Since:** 26.0.0<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.<br>**Model restriction**: This API can be used only in the stage model.|
 | gridStyle | [MenuGridStyleOptions](#menugridstyleoptions) | No| Yes| Grid style of the menu. Only the fixed style menu takes effect. For example, [bindMenu](#bindmenu) is used in [bindMenu](#bindcontextmenu8), [bindContextMenuByResponseType](#bindcontextmenubyresponsetype), [bindContextMenuByIsShow](#bindcontextmenubyisshow), [bindContextMenuWithResponse](#bindcontextmenuwithresponse) or [MenuElement](#menuelement), or MenuItemOptions is used in [MenuItem](ts-basic-components-menuitem.md).<br>**Since:** 26.0.0<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.<br>**Model restriction**: This API can be used only in the stage model.|
+| colorFilterEffect | [ColorFilter](ts-types.md#colorfilter9) | No | Yes | Color filter effect for the menu. The color filter transforms the colors of component pixels through a 4x5 color matrix, and can be used to implement visual effects such as eye protection mode and color temperature adjustment.<br>**Note:**<br>If it is not set or is set to **undefined**, it does not take effect.<br>**Since:** 26.1.0<br>**Atomic service API:** This API can be used in atomic services since API version 26.1.0.<br>**Model restriction:** This API can be used only in the stage model. |
 
 **Table 1: Menu offset when both offset and placement are set** 
 
@@ -915,7 +916,7 @@ struct Index {
 
 ### Example 8: Using Custom Menu and Preview Animations
 
-This example demonstrates how implement custom entrance and exit animations for the menu and preview by setting the **transition** property in [ContextMenuOptions](#contextmenuoptions10) of **bindContextMenu**.
+This example demonstrates how to implement custom entrance and exit animations for the menu and preview by setting the **transition** property in [ContextMenuOptions](#contextmenuoptions10) of **bindContextMenu**.
 
 ```ts
 @Entry

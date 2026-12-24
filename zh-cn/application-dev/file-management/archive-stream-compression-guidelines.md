@@ -25,6 +25,7 @@
 | -------- | ---- |
 | OH_Archive_StreamWrite_Create(OH_Archive_Stream_Config config) | 创建流式压缩写入器。 |
 | OH_Archive_StreamWrite_Start(OH_Archive_StreamWrite_Ctx ctx, OH_Archive_Stream_OutputHandler outputHandler, void *userData) | 启动流式压缩。 |
+| OH_Archive_StreamWrite_SetCompressLevel(OH_Archive_StreamWrite_Ctx ctx, int32_t compressLevel) | 设置流式压缩的压缩级别。 |
 | OH_Archive_StreamWrite_Update(OH_Archive_StreamWrite_Ctx ctx, const uint8_t *data, uint64_t size) | 向流式压缩器输入数据进行压缩。 |
 | OH_Archive_StreamWrite_End(OH_Archive_StreamWrite_Ctx ctx, OH_Archive_StreamInfo *streamInfo) | 结束流式压缩并获取压缩结果信息。 |
 | OH_Archive_StreamWrite_Cancel(OH_Archive_StreamWrite_Ctx ctx) | 取消流式压缩。 |
@@ -60,12 +61,12 @@ target_link_libraries(entry PUBLIC liboharchive.so)
 
 ### 流式压缩
 
-1. 创建流式压缩配置并调用OH_Archive_StreamWrite_Create创建流式压缩写入器。需指定配置信息，包括block大小、线程数、压缩算法和校验方式。
-2. 调用OH_Archive_StreamWrite_Start启动流式压缩。压缩过程中通过输出回调函数处理压缩后的数据。
-3. 调用OH_Archive_StreamWrite_SetCompressLevel设置压缩级别（可选，默认为6）。
-4. 多次调用OH_Archive_StreamWrite_Update输入数据，适合流式处理。
-5. 调用OH_Archive_StreamWrite_End结束流式压缩并获取结果信息。
-6. 调用OH_Archive_StreamWrite_Destroy销毁流式压缩写入器，释放资源。
+1. 创建流式压缩配置并调用OH_Archive_StreamWrite_Create()创建流式压缩写入器。需指定配置信息，包括block大小、线程数、压缩算法和校验方式。
+2. 调用OH_Archive_StreamWrite_SetCompressLevel()设置压缩级别（可选，默认为6）。
+3. 调用OH_Archive_StreamWrite_Start()启动流式压缩。压缩过程中通过输出回调函数处理压缩后的数据。
+4. 多次调用OH_Archive_StreamWrite_Update()输入待压缩数据，适合流式处理。
+5. 调用OH_Archive_StreamWrite_End()结束流式压缩并获取结果信息。
+6. 调用OH_Archive_StreamWrite_Destroy()销毁流式压缩写入器，释放资源。
 
 <!--@[stream_compress_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/NDKCompressSample/entry/src/main/cpp/napi_init.cpp)-->
 
@@ -109,7 +110,7 @@ static napi_value StreamCompress(napi_env env, napi_callback_info info)
         return nullptr;
     }
     OH_Archive_ErrCode result = OH_ARCHIVE_OK;
-    result = OH_Archive_StreamWrite_SetCompressLevel(ctx, 6); // 设置压缩等级为6
+    result = OH_Archive_StreamWrite_SetCompressLevel(ctx, 6); // 设置压缩级别为6
     // 启动流式压缩，通过WriteCallBack回调将压缩数据写入文件
     result = OH_Archive_StreamWrite_Start(ctx, WriteCallBack, fout);
     uint64_t totalSize = 0;
@@ -133,6 +134,8 @@ static napi_value StreamCompress(napi_env env, napi_callback_info info)
     // 结束流式压缩并获取压缩结果信息
     OH_Archive_StreamInfo streamInfo;
     result = OH_Archive_StreamWrite_End(ctx, &streamInfo);
+    // 销毁流式压缩写入器，释放资源
+    OH_Archive_StreamWrite_Destroy(ctx);
     (void)fclose(fout);
 
     napi_value retVal = nullptr;
@@ -143,12 +146,12 @@ static napi_value StreamCompress(napi_env env, napi_callback_info info)
 
 ### 取消流式压缩
 
-1. 调用OH_Archive_StreamWrite_Create创建流式压缩写入器。
-2. 调用OH_Archive_StreamWrite_Start启动流式压缩。
-3. 多次调用OH_Archive_StreamWrite_Update输入压缩数据。
-4. 调用OH_Archive_StreamWrite_Cancel取消流式压缩。
-5. 调用OH_Archive_StreamWrite_End结束流式压缩。
-6. 调用OH_Archive_StreamWrite_Destroy销毁流式压缩写入器，释放资源。
+1. 调用OH_Archive_StreamWrite_Create()创建流式压缩写入器。
+2. 调用OH_Archive_StreamWrite_Start()启动流式压缩。
+3. 多次调用OH_Archive_StreamWrite_Update()输入待压缩数据。
+4. 调用OH_Archive_StreamWrite_Cancel()取消流式压缩。
+5. 调用OH_Archive_StreamWrite_End()结束流式压缩。
+6. 调用OH_Archive_StreamWrite_Destroy()销毁流式压缩写入器，释放资源。
 
 <!--@[stream_compress_cancel_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/NDKCompressSample/entry/src/main/cpp/napi_init.cpp)-->
 
@@ -177,7 +180,7 @@ static napi_value StreamCompressCancel(napi_env env, napi_callback_info info)
         return nullptr;
     }
     OH_Archive_ErrCode result = OH_ARCHIVE_OK;
-    result = OH_Archive_StreamWrite_SetCompressLevel(ctx, 6); // 设置压缩等级为6
+    result = OH_Archive_StreamWrite_SetCompressLevel(ctx, 6); // 设置压缩级别为6
     // 启动流式压缩，通过WriteCallBack回调将压缩数据写入文件
     result = OH_Archive_StreamWrite_Start(ctx, WriteCallBack, fout);
     const int bufferSize = 32 * 1024 * 4 + 2; // 设置读取缓冲区大小
@@ -208,6 +211,8 @@ static napi_value StreamCompressCancel(napi_env env, napi_callback_info info)
     (void)fclose(fi);
     // 结束流式压缩，取消场景下不获取压缩结果信息
     result = OH_Archive_StreamWrite_End(ctx, nullptr);
+    // 销毁流式压缩写入器，释放资源
+    OH_Archive_StreamWrite_Destroy(ctx);
     (void)fclose(fout);
     napi_value retVal = nullptr;
     napi_create_int32(env, result, &retVal);
@@ -217,11 +222,11 @@ static napi_value StreamCompressCancel(napi_env env, napi_callback_info info)
 
 ### 流式解压缩
 
-1. 创建流式解压缩配置并调用OH_Archive_StreamRead_Create创建流式解压缩读取器。需指定配置信息，需与压缩时的配置一致。
-2. 调用OH_Archive_StreamRead_Start启动流式解压缩。解压缩过程中通过输出回调函数处理解压缩后的原始数据。
-3. 多次调用OH_Archive_StreamRead_Update输入压缩数据进行解压缩。
-4. 调用OH_Archive_StreamRead_End结束流式解压缩并获取结果信息。
-5. 调用OH_Archive_StreamRead_Destroy销毁流式解压缩读取器，释放资源。
+1. 创建流式解压缩配置并调用OH_Archive_StreamRead_Create()创建流式解压缩读取器。需指定配置信息，需与压缩时的配置一致。
+2. 调用OH_Archive_StreamRead_Start()启动流式解压缩。解压缩过程中通过输出回调函数处理解压缩后的原始数据。
+3. 多次调用OH_Archive_StreamRead_Update()输入压缩数据进行解压缩。
+4. 调用OH_Archive_StreamRead_End()结束流式解压缩并获取结果信息。
+5. 调用OH_Archive_StreamRead_Destroy()销毁流式解压缩读取器，释放资源。
 
 <!--@[stream_decompress_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/NDKCompressSample/entry/src/main/cpp/napi_init.cpp)-->
 
@@ -281,12 +286,12 @@ static napi_value StreamDecompress(napi_env env, napi_callback_info info)
 
 ### 取消流式解压缩
 
-1. 调用OH_Archive_StreamRead_Create创建流式解压缩读取器。
-2. 调用OH_Archive_StreamRead_Start启动流式解压缩。
-3. 多次调用OH_Archive_StreamRead_Update输入压缩数据。
-4. 调用OH_Archive_StreamRead_Cancel取消流式解压缩。
-5. 调用OH_Archive_StreamRead_End结束流式解压缩。
-6. 调用OH_Archive_StreamRead_Destroy销毁流式解压缩读取器，释放资源。
+1. 调用OH_Archive_StreamRead_Create()创建流式解压缩读取器。
+2. 调用OH_Archive_StreamRead_Start()启动流式解压缩。
+3. 多次调用OH_Archive_StreamRead_Update()输入压缩数据。
+4. 调用OH_Archive_StreamRead_Cancel()取消流式解压缩。
+5. 调用OH_Archive_StreamRead_End()结束流式解压缩。
+6. 调用OH_Archive_StreamRead_Destroy()销毁流式解压缩读取器，释放资源。
 
 <!--@[stream_decompress_cancel_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/NDKCompressSample/entry/src/main/cpp/napi_init.cpp)-->
 
@@ -325,7 +330,6 @@ static napi_value StreamDecompressCancel(napi_env env, napi_callback_info info)
         if (unzLeft < 20 * 1024) { // 剩余数据小于 20 * 1024 bytes时取消
             // 取消流式解压缩
             ret = OH_Archive_StreamRead_Cancel(readCtx);
-            ret = OH_Archive_StreamRead_Update(readCtx, unzPtr, unzchunk);
             break;
         }
         ret = OH_Archive_StreamRead_Update(readCtx, unzPtr, unzchunk);

@@ -270,8 +270,8 @@ execCmd(cmd: string, execCmdOptions?: ExecCmdOptions): Promise\<CliSessionInfo\>
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| cmd | string | 是 | 要执行的命令，可为Shell命令或CLI命令字符串。 |
-| execCmdOptions | [ExecCmdOptions](#execcmdoptions) | 否 | 执行命令的可选参数。默认值：详见[ExecCmdOptions](#execcmdoptions)的具体属性默认值。 |
+| cmd | string | 是 | 要执行的命令，可为Shell命令或CLI命令字符串。<br/>取值约束：当execCmdOptions.isShellCommand为true时，execCmd的cmd参数不限制长度；当isShellCommand为false时，cmd参数最大长度为8192字节。 |
+| execCmdOptions | [ExecCmdOptions](#execcmdoptions) | 否 | 执行命令的可选参数。<br/>默认值：详见[ExecCmdOptions](#execcmdoptions)的具体属性。 |
 
 **返回值：**
 
@@ -287,7 +287,7 @@ execCmd(cmd: string, execCmdOptions?: ExecCmdOptions): Promise\<CliSessionInfo\>
 | ------- | -------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 801 | Capability not supported. Possible causes: Failed to call the API due to limited device capabilities. |
-| 35600031 | Maximum number of processes has been reached. |
+| 35600031 | The maximum number of concurrent tool processes has been reached. |
 | 35600050  | System Error. 1. Failed to connect to the system service; 2. The system service failed to communicate with the dependent module. |
 
 **示例：**
@@ -328,8 +328,8 @@ subscribeSession(sessionId: string, callback: ToolEventCallback): Promise\<void\
 
 > **说明：**
 >
-> - 会话仅限创建进程管理：只有调用`execCmd`创建该会话的进程可以调用本接口。其他进程即使获取到`sessionId`，调用本接口也会抛出错误码201（Permission denied）。
-> - 如果在调用[execCmd](#climanagerexeccmd)时已通过[ExecCmdOptions](#execcmdoptions)的callback参数提供了事件回调，则无需再调用本接口。
+> - 会话仅限创建进程管理：只有调用[execCmd()](#climanagerexeccmd)创建该会话的进程可以调用本接口。其他进程即使获取到`sessionId`，调用本接口也会抛出错误码201（Permission denied）。
+> - 如果在调用[execCmd()](#climanagerexeccmd)时已通过[ExecCmdOptions](#execcmdoptions)的callback参数提供了事件回调，则无需再调用本接口。
 
 **起始版本：** 26.0.1
 
@@ -365,22 +365,20 @@ subscribeSession(sessionId: string, callback: ToolEventCallback): Promise\<void\
 **示例：**
 
 ```ts
-import { cliManager, common } from '@kit.AbilityKit';
+import { cliManager } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 let sessionId = 'example_session_id';
-// 定义CLI工具会话事件回调
-let callback: common.ToolEventCallback = {
-  onEvent: (event: common.CliToolEvent) => {
-    hilog.info(0x0000, 'CliManager', 'subscribeSession event type: %{public}s, data: %{public}s',
-      event.toolEventType, event.data);
-  }
-};
 
 try {
   // 订阅指定会话的事件
-  cliManager.subscribeSession(sessionId, callback).then(() => {
+  cliManager.subscribeSession(sessionId, {
+    onEvent: (event) => {
+      hilog.info(0x0000, 'CliManager', 'subscribeSession event type: %{public}s, data: %{public}s',
+        event.toolEventType, event.data);
+    }
+  }).then(() => {
     hilog.info(0x0000, 'CliManager', 'subscribeSession success.');
   }).catch((error: BusinessError) => {
     hilog.error(0x0000, 'CliManager', 'subscribeSession failed, code: %{public}d, message: %{public}s',
@@ -399,7 +397,7 @@ clearSession(sessionId: string): Promise\<void\>
 
 > **说明：**
 >
-> - 会话仅限创建进程管理：只有调用`execCmd`创建该会话的进程可以调用本接口。其他进程即使获取到`sessionId`，调用本接口也会抛出错误码201（Permission denied）。
+> - 会话仅限创建进程管理：只有调用[execCmd()](#climanagerexeccmd)创建该会话的进程可以调用本接口。其他进程即使获取到`sessionId`，调用本接口也会抛出错误码201（Permission denied）。
 
 **起始版本：** 26.0.1
 
@@ -460,7 +458,7 @@ querySession(sessionId: string): Promise\<CliSessionInfo\>
 
 > **说明：**
 >
-> - 会话仅限创建进程管理：只有调用`execCmd`创建该会话的进程可以调用本接口。其他进程即使获取到`sessionId`，调用本接口也会抛出错误码201（Permission denied）。
+> - 会话仅限创建进程管理：只有调用[execCmd()](#climanagerexeccmd)创建该会话的进程可以调用本接口。其他进程即使获取到`sessionId`，调用本接口也会抛出错误码201（Permission denied）。
 
 **起始版本：** 26.0.1
 
@@ -521,7 +519,7 @@ sendMessage(sessionId: string, message: string): Promise\<void\>
 
 > **说明：**
 >
-> - 会话仅限创建进程管理：只有调用`execCmd`创建该会话的进程可以调用本接口。其他进程即使获取到`sessionId`，调用本接口也会抛出错误码201（Permission denied）。
+> - 会话仅限创建进程管理：只有调用[execCmd()](#climanagerexeccmd)创建该会话的进程可以调用本接口。其他进程即使获取到`sessionId`，调用本接口也会抛出错误码201（Permission denied）。
 
 **起始版本：** 26.0.1
 

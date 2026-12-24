@@ -51,8 +51,8 @@ struct CanvasExample1 {
   ![2023022793003](figures/2023022793003.jpg)
 
 - 离屏绘制是指将需要绘制的内容先绘制在缓存区，再将其转换成图片，一次性绘制到Canvas上，加快了绘制速度。过程为：
-  1. 通过[transferToImageBitmap](../reference/apis-arkui/arkui-ts/ts-offscreencanvasrenderingcontext2d.md#transfertoimagebitmap)方法将离屏画布最近渲染的图像创建为一个[ImageBitmap](../reference/apis-arkui/arkui-ts/ts-components-canvas-imagebitmap.md)对象。
-  2. 通过[CanvasRenderingContext2D](../reference/apis-arkui/arkui-ts/ts-canvasrenderingcontext2d.md)对象的[transferFromImageBitmap](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#transferfromimagebitmap)方法显示给定的ImageBitmap对象。
+  1. 通过[transferToImageBitmap()](../reference/apis-arkui/arkui-ts/ts-offscreencanvasrenderingcontext2d.md#transfertoimagebitmap)方法将离屏画布最近渲染的图像创建为一个[ImageBitmap](../reference/apis-arkui/arkui-ts/ts-components-canvas-imagebitmap.md)对象。
+  2. 通过[CanvasRenderingContext2D](../reference/apis-arkui/arkui-ts/ts-canvasrenderingcontext2d.md)对象的[transferFromImageBitmap()](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#transferfromimagebitmap)方法显示给定的ImageBitmap对象。
 
     具体使用参考[OffscreenCanvasRenderingContext2D](../reference/apis-arkui/arkui-ts/ts-offscreencanvasrenderingcontext2d.md)对象。
 
@@ -107,6 +107,124 @@ import lottie from '@ohos/lottie'
 ```
 
 
+## OffscreenCanvas并发线程绘制
+
+从API version 11开始，当应用创建[Worker线程](../arkts-utils/worker-introduction.md)时，支持使用postMessage将OffscreenCanvas实例传到Worker中进行绘制，并使用onmessage接收Worker线程发送的ImageBitmap对象进行显示。
+
+> **说明：**
+>
+> OffscreenCanvas对象使用getContext获取绘图上下文后，不允许通过postMessage传该对象给任何其他线程，否则会抛出异常。
+>
+> OffscreenCanvas对象已通过postMessage传递到Worker线程后，原线程（发送方）不允许再使用该对象的getContext和transferToImageBitmap方法，否则会抛出异常。
+>
+> OffscreenCanvas对象已通过postMessage传递到Worker线程后，不允许再将该对象通过postMessage传递给其他线程，否则会抛出异常。
+>
+> DevEco Studio的预览器不支持显示在Worker线程中绘制的内容。
+
+**示例：**
+
+<!-- @[offScreenCanvasConcurrentDrawing_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomCanvas/entry/src/main/ets/pages/canvas/OffScreenCanvasConcurrentDrawing.ets) -->
+
+``` TypeScript
+import { worker } from '@kit.ArkTS';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { image } from '@kit.ImageKit';
+import { resourceManager } from '@kit.LocalizationKit';
+import { common } from '@kit.AbilityKit';
+
+@Entry
+@Component
+struct OffscreenCanvasExamplePage {
+  private settings: RenderingContextSettings = new RenderingContextSettings(true);
+  private context: CanvasRenderingContext2D = new CanvasRenderingContext2D(this.settings);
+  private myWorker = new worker.ThreadWorker('entry/ets/workers/Worker.ets');
+  private imgPixelMap: image.PixelMap | undefined = undefined
+
+  aboutToAppear(): void {
+    let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
+    const resourceMgr: resourceManager.ResourceManager = context.resourceManager;
+    try {
+      this.imgPixelMap = resourceMgr.getDrawableDescriptor($r('app.media.startIcon').id).getPixelMap();
+    } catch (error) {
+      console.error(`resourceMgr getDrawableDescriptor error, error code: ${(error as BusinessError).code}`);
+    }
+  }
+
+  build() {
+    Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Start, justifyContent: FlexAlign.Start }) {
+      Column() {
+        Canvas(this.context)
+          .width('100%')
+          .height('100%')
+          .borderWidth(5)
+          .borderColor('#057D02')
+          .backgroundColor('#FFFFFF')
+          .onReady(() => {
+            let offCanvas = new OffscreenCanvas(600, 800)
+            // worker线程中绘制图像
+            this.myWorker.postMessage({ myOffCanvas: offCanvas, imgPixelMap: this.imgPixelMap });
+            this.myWorker.onmessage = (e): void => {
+              if (e.data.myImage) {
+                let image: ImageBitmap = e.data.myImage
+                this.context.transferFromImageBitmap(image)
+              }
+            }
+          })
+      }
+      .width('100%')
+      .height('100%')
+    }
+    .width('100%')
+    .height('100%')
+  }
+}
+```
+
+Worker线程在onmessage中接收到主线程postMessage发送的OffscreenCanvas，并进行绘制。
+
+<!-- @[offScreenCanvasWorker_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomCanvas/entry/src/main/ets/workers/Worker.ets) -->
+
+``` TypeScript
+// entry/src/main/ets/workers/Worker.ets
+import { MessageEvents, ThreadWorkerGlobalScope, worker } from '@kit.ArkTS';
+import { image } from '@kit.ImageKit';
+
+const workerPort: ThreadWorkerGlobalScope = worker.workerPort;
+
+workerPort.onmessage = (e: MessageEvents) => {
+  if (e.data.myOffCanvas) {
+    let offCanvas: OffscreenCanvas = e.data.myOffCanvas
+    let offContext = offCanvas.getContext('2d')
+    offContext.fillStyle = '#CDCDCD'
+    offContext.fillRect(0, 0, 200, 150)
+
+    let imgPixelMap: image.PixelMap = e.data.imgPixelMap
+    let imgBitmap: ImageBitmap = new ImageBitmap(imgPixelMap)
+    offContext.drawImage(imgBitmap, 0, 200)
+
+    let path2d = new Path2D('M250 150 L150 350 L350 350 Z')
+    offContext.stroke(path2d)
+
+    let matrix: Matrix2D = new Matrix2D()
+    matrix.scaleX = 1
+    matrix.scaleY = 1
+    matrix.rotateX = -0.5
+    matrix.rotateY = 0.5
+    matrix.translateX = 10
+    matrix.translateY = 10
+    offContext.setTransform(matrix)
+    offContext.fillStyle = '#707070'
+    offContext.fillRect(20, 20, 100, 100)
+
+    let image = offCanvas.transferToImageBitmap()
+    workerPort.postMessage({ myImage: image });
+  }
+}
+```
+
+![offscreenCanvasPostMessage](figures/offscreen_canvas_postMessage.png)
+
+
 ## 初始化画布组件
 
 onReady(event: () =&gt; void)是Canvas组件初始化完成时的事件回调，调用该事件后，可获取Canvas组件的确定宽度[width](../reference/apis-arkui/arkui-ts/ts-canvasrenderingcontext2d.md#属性)和高度[height](../reference/apis-arkui/arkui-ts/ts-canvasrenderingcontext2d.md#属性)，进一步使用CanvasRenderingContext2D对象和OffscreenCanvasRenderingContext2D对象调用相关API进行图形绘制。
@@ -154,7 +272,7 @@ Canvas(this.context)
 
   ![2023022793719(1)](figures/2023022793719.jpg)
 
-- 先单独定义path2D对象构造理想的路径，再通过调用CanvasRenderingContext2D对象和OffscreenCanvasRenderingContext2D对象的[stroke](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#stroke-1)接口或者[fill](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#fill-1)接口进行绘制，具体使用可以参考[Path2D](../reference/apis-arkui/arkui-ts/ts-components-canvas-path2d.md)对象。
+- 先单独定义path2D对象构造理想的路径，再通过调用CanvasRenderingContext2D对象和OffscreenCanvasRenderingContext2D对象的[stroke()](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#stroke-1)接口或者[fill()](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#fill-1)接口进行绘制，具体使用可以参考[Path2D](../reference/apis-arkui/arkui-ts/ts-components-canvas-path2d.md)对象。
 
 
 <!-- @[definePath2d_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomCanvas/entry/src/main/ets/pages/canvas/CanvasComponentDrawingMethod.ets) -->
@@ -177,11 +295,11 @@ Canvas(this.context2)
 
 ## 画布组件常用方法
 
-OffscreenCanvasRenderingContext2D对象和CanvasRenderingContext2D对象提供了大量的属性和方法，可以用来绘制文本、图形，处理像素等，是Canvas组件的核心。常用接口有[fill](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#fill)（对封闭路径进行填充）、[clip](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#clip)（设置当前路径为剪切路径）、[stroke](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#stroke)（进行边框绘制操作）等等，同时提供了[fillStyle](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-property.md#fillstyle)（指定绘制的填充色）、[globalAlpha](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-property.md#globalalpha)（设置透明度）与[strokeStyle](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-property.md#strokestyle)（设置描边的颜色）等属性修改绘制内容的样式。将通过以下几个方面简单介绍画布组件常见使用方法：
+OffscreenCanvasRenderingContext2D对象和CanvasRenderingContext2D对象提供了大量的属性和方法，可以用来绘制文本、图形，处理像素等，是Canvas组件的核心。常用接口有[fill()](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#fill)（对封闭路径进行填充）、[clip()](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#clip)（设置当前路径为剪切路径）、[stroke()](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#stroke)（进行边框绘制操作）等等，同时提供了[fillStyle](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-property.md#fillstyle)（指定绘制的填充色）、[globalAlpha](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-property.md#globalalpha)（设置透明度）与[strokeStyle](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-property.md#strokestyle)（设置描边的颜色）等属性修改绘制内容的样式。将通过以下几个方面简单介绍画布组件常见使用方法：
 
 - 绘制基础形状。
 
-  可以通过[arc](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#arc)（绘制弧线路径）、 [ellipse](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#ellipse)（绘制一个椭圆）、[rect](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#rect)（创建矩形路径）等接口绘制基础形状。
+  可以通过[arc()](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#arc)（绘制弧线路径）、 [ellipse()](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#ellipse)（绘制一个椭圆）、[rect()](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#rect)（创建矩形路径）等接口绘制基础形状。
 
 
   <!-- @[CanvasComponentBasicShapes_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomCanvas/entry/src/main/ets/pages/canvas/CanvasComponentBasicShapes.ets) -->
@@ -212,7 +330,7 @@ Canvas(this.context)
 
 - 绘制文本。
 
-  可以通过[fillText](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#filltext)（文本填充）、[strokeText](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#stroketext)（文本描边）等接口进行文本绘制，示例中设置了font为50像素高加粗的"sans-serif"字体，然后调用fillText方法在(50, 100)处绘制文本"Hello World!"，设置strokeStyle为红色，lineWidth为2，font为50像素高加粗的"sans-serif"字体，然后调用strokeText方法在(50, 150)处绘制文本"Hello World!"的轮廓。
+  可以通过[fillText()](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#filltext)（文本填充）、[strokeText()](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#stroketext)（文本描边）等接口进行文本绘制，示例中设置了font为50像素高加粗的"sans-serif"字体，然后调用fillText方法在(50, 100)处绘制文本"Hello World!"，设置strokeStyle为红色，lineWidth为2，font为50像素高加粗的"sans-serif"字体，然后调用strokeText方法在(50, 150)处绘制文本"Hello World!"的轮廓。
 
 
 <!-- @[canvasComponentText_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomCanvas/entry/src/main/ets/pages/canvas/CanvasComponentText.ets) -->
@@ -239,7 +357,7 @@ Canvas(this.context)
 
 - 绘制文本边框。
 
-  可以通过[measureText](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#measuretext)（文本测量）计算绘制文本的宽度和高度，使用测量的宽度和高度作为边框的尺寸。在示例中，设置textBaseline为'top'，font为30像素的"monospace"字体，通过measureText测量出文本的宽度和高度，然后调用fillText方法在(20, 100)处绘制文本"Hello World"，并调用strokeRect方法在同一位置使用测量的宽度和高度绘制相应尺寸的边框。接着，设置font为60像素的粗体"sans-serif"字体，再次通过measureText测量文本的宽度和高度，接着调用fillText方法在(20, 150)处绘制文本"Hello World"，并调用strokeRect方法在同一位置使用测量的宽度和高度绘制对应尺寸的边框。
+  可以通过[measureText()](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#measuretext)（文本测量）计算绘制文本的宽度和高度，使用测量的宽度和高度作为边框的尺寸。在示例中，设置textBaseline为'top'，font为30像素的"monospace"字体，通过measureText测量出文本的宽度和高度，然后调用fillText方法在(20, 100)处绘制文本"Hello World"，并调用strokeRect方法在同一位置使用测量的宽度和高度绘制相应尺寸的边框。接着，设置font为60像素的粗体"sans-serif"字体，再次通过measureText测量文本的宽度和高度，接着调用fillText方法在(20, 150)处绘制文本"Hello World"，并调用strokeRect方法在同一位置使用测量的宽度和高度绘制对应尺寸的边框。
 
 
 <!-- @[canvasComponentTextBorder_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomCanvas/entry/src/main/ets/pages/canvas/CanvasComponentTextBorder.ets) -->
@@ -287,7 +405,7 @@ struct CanvasComponentTextBorder {
 
 - 使用自定义字体绘制文本。
 
-  从API version 20开始，可以通过[getGlobalInstance](../reference/apis-arkgraphics2d/js-apis-graphics-text.md#getglobalinstance)获取应用全局字体管理器的实例，然后使用[loadFontSync](../reference/apis-arkgraphics2d/js-apis-graphics-text.md#loadfontsync)接口从设置的路径中加载自定义字体并通过[font](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-property.md#font)（设置文本绘制中的字体样式）接口设置文本绘制中的字体样式，接着通过[fillText](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#filltext)（绘制填充类文本）、[strokeText](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#stroketext)（绘制描边类文本）等接口进行文本绘制。
+  从API version 20开始，可以通过[getGlobalInstance()](../reference/apis-arkgraphics2d/js-apis-graphics-text.md#getglobalinstance)获取应用全局字体管理器的实例，然后使用[loadFontSync()](../reference/apis-arkgraphics2d/js-apis-graphics-text.md#loadfontsync)接口从设置的路径中加载自定义字体并通过[font](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-property.md#font)（设置文本绘制中的字体样式）接口设置文本绘制中的字体样式，接着通过[fillText()](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#filltext)（绘制填充类文本）、[strokeText()](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#stroketext)（绘制描边类文本）等接口进行文本绘制。
 
 
 <!-- @[canvasComponentCustomFontsDrawText_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomCanvas/entry/src/main/ets/pages/canvas/CanvasComponentCustomFontsDrawText.ets) -->
@@ -327,7 +445,7 @@ struct CustomFont {
 
 - 绘制图片和图像像素信息处理。
 
-  可以通过[drawImage](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#drawimage)（图像绘制）、[putImageData](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#putimagedata)（使用[ImageData](../reference/apis-arkui/arkui-ts/ts-components-canvas-imagedata.md)数据填充新的矩形区域）等接口绘制图片，通过[createImageData](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#createimagedata)（创建新的ImageData 对象）、[getPixelMap](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#getpixelmap)（以当前canvas指定区域内的像素创建[PixelMap](../reference/apis-image-kit/arkts-apis-image-PixelMap.md)对象）、[getImageData](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#getimagedata)（以当前canvas指定区域内的像素创建ImageData对象）等接口进行图像像素信息处理。
+  可以通过[drawImage()](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#drawimage)（图像绘制）、[putImageData()](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#putimagedata)（使用[ImageData](../reference/apis-arkui/arkui-ts/ts-components-canvas-imagedata.md)数据填充新的矩形区域）等接口绘制图片，通过[createImageData()](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#createimagedata)（创建新的ImageData 对象）、[getPixelMap()](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#getpixelmap)（以当前canvas指定区域内的像素创建[PixelMap](../reference/apis-image-kit/arkts-apis-image-PixelMap.md)对象）、[getImageData()](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#getimagedata)（以当前canvas指定区域内的像素创建ImageData对象）等接口进行图像像素信息处理。
 
 
 <!-- @[CanvasComponentDrawingPictureAndImagePixel_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomCanvas/entry/src/main/ets/pages/canvas/CanvasComponentDrawingPictureAndImagePixel.ets) -->
@@ -372,7 +490,7 @@ struct CanvasComponentDrawingPictureAndImagePixel {
 
 - 其他方法。
 
-  Canvas中还提供其他类型的方法。渐变（[CanvasGradient](../reference/apis-arkui/arkui-ts/ts-components-canvas-canvasgradient.md)对象）相关的方法：[createLinearGradient](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#createlineargradient)（创建一个线性渐变色）、[createRadialGradient](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#createradialgradient)（创建一个径向渐变色）等。
+  Canvas中还提供其他类型的方法。渐变（[CanvasGradient](../reference/apis-arkui/arkui-ts/ts-components-canvas-canvasgradient.md)对象）相关的方法：[createLinearGradient()](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#createlineargradient)（创建一个线性渐变色）、[createRadialGradient()](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#createradialgradient)（创建一个径向渐变色）等。
 
 
 <!-- @[canvasComponentOtherMethods_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomCanvas/entry/src/main/ets/pages/canvas/CanvasComponentOtherMethods.ets) -->
@@ -446,7 +564,7 @@ struct CanvasContentUpdate {
 
 可以使用以下两种方式监听Canvas组件可见性，避免不可见时仍在无效绘制。
 
-- 从API version 13开始，使用[setOnVisibleAreaApproximateChange](../reference/apis-arkui/arkui-ts/ts-uicommonevent.md#setonvisibleareaapproximatechange)接口监听Canvas组件可见性。
+- 从API version 13开始，使用[setOnVisibleAreaApproximateChange()](../reference/apis-arkui/arkui-ts/ts-uicommonevent.md#setonvisibleareaapproximatechange)接口监听Canvas组件可见性。
 
 <!-- @[canvasContentSetOnVisibleAreaApproximateChange_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomCanvas/entry/src/main/ets/pages/canvas/CanvasContentSetOnVisibleAreaApproximateChange.ets) -->
 
@@ -669,7 +787,7 @@ struct Path2d {
 
 - 绘制可拖动的光标。
 
-  可以通过[beginPath](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#beginpath)、[moveTo](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#moveto)、[lineTo](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#lineto)和[arc](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#arc)方法设置光标的位置，使用[stroke](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#stroke)和[fill](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#fill)方法绘制光标，将是否按下和位置变化通过@Watch监听，并绑定自定义的drawCursor()方法。当拖动光标时，@Watch绑定的方法会执行绘制逻辑，计算并更新光标的颜色和位置。
+  可以通过[beginPath()](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#beginpath)、[moveTo()](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#moveto)、[lineTo()](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#lineto)和[arc()](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#arc)方法设置光标的位置，使用[stroke()](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#stroke)和[fill()](../reference/apis-arkui/arkui-ts/ts-components-canvas-common-method.md#fill)方法绘制光标，将是否按下和位置变化通过@Watch监听，并绑定自定义的drawCursor()方法。当拖动光标时，@Watch绑定的方法会执行绘制逻辑，计算并更新光标的颜色和位置。
 
 
 <!-- @[cursor_moving_canvas](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomCanvas/entry/src/main/ets/pages/canvas/DrawDraggableCursor.ets) -->
@@ -692,7 +810,7 @@ struct CursorMoving {
   private sw: number = 360; // Canvas固定宽度
   private sh: number = 270; // Canvas固定高度
   private cursorWH: number = 50; // 光标区域宽高
-  private dashedLineW: number = 7; // 光标宽高
+  private dashedLineW: number = 7; // 虚线宽度
   private arcRadius: number = 6; // 光标中心圆半径
   private isReadyMove: boolean = false;
   private touchPosition: Position = {

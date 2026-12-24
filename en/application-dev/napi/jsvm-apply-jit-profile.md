@@ -13,7 +13,7 @@ status: active
 <!--Designer: @lijin1039-->
 <!--Tester: @test_lzz-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=1bcf41641a10f17d0f56bfc82362dc9488eaf7eb translatedAt=2026-11-09T08:52:17.288Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a656ba7c144116d8a86f76b87e12745331b5cbc8 translatedAt=2026-12-10T08:18:41.014Z nl=1 -->
 
 Just In Time (JIT) compilation introduces the security risk of arbitrary code injection. To protect app security and maintain the pure HarmonyOS ecosystem, the system disables the JSVM JIT feature by default. If you need to use this feature, you must submit an application for the restricted ACL permission `ohos.permission.kernel.ALLOW_EXECUTABLE_FORT_MEMORY` to the app marketplace (AppGallery Connect), and describe the specific scenarios in which the JSVM engine's JIT feature will be used in the supplementary materials. After the permission is approved, you can update the profile certificate from the AppGallery Connect website, and then repackage and release the app. For the permission application and adaptation process, see *[Requesting Restricted Permissions](../security/AccessToken/declare-permissions-in-acl.md)*.
 

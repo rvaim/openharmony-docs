@@ -5,7 +5,7 @@
 <!--Designer: @ghxbob-->
 <!--Tester: @weitiantian-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=3561af0ee67a3832f5c67652a261a92799e8e549 translatedAt=2026-11-03T04:08:19.920Z pushedAt=2026-11-03T10:23:28.522Z nl=1 -->
+<!-- md-trans-meta sourceCommit=d33613b7198447dd6d32b5a3a9a494d07fff42bb translatedAt=2026-12-15T01:55:27.678Z pushedAt=2026-12-18T01:44:40.872Z nl=1 -->
 
 The SIM card management module provides basic SIM card management capabilities, including obtaining the ISO country code, home PLMN number, service provider name, SIM card status, card type, whether a SIM card is inserted, whether it is activated, SIM account information, operator privileges, OpKey/OpName, default voice service card information, number of SIM slots, and SIM card label of the SIM card in a specified slot. It applies to scenarios where basic SIM card information and status need to be queried and managed in applications.
 
@@ -43,7 +43,7 @@ import { sim } from '@kit.TelephonyKit';
 
 sim.isSimActive(0, (err: BusinessError, data: boolean) => {
     if (err) {
-        console.err(`isSimActive failed. callback: err->${JSON.stringify(err)}`);
+        console.error(`isSimActive failed. callback: err->${JSON.stringify(err)}`);
         return;
     }
     console.info(`callback: data->${JSON.stringify(data)}`);
@@ -126,7 +126,7 @@ Obtains the slot ID of the default voice service. For devices that support eSIM,
 
 | Name  | Type                       | Mandatory| Description      |
 | -------- | --------------------------- | ---- | ---------- |
-| callback | AsyncCallback&lt;number&gt; | Yes  | Callback used to return the result.<br>- **0**: card slot 1.<br>- **1**: card slot 2.<br>- **-1**: card slot not set or service not unavailable|
+| callback | AsyncCallback&lt;number&gt; | Yes  | Callback used to return the result.<br>- **0**: card slot 1.<br>- **1**: card slot 2.<br>- **-1**: card slot not set or service unavailable|
 
 **Example**
 
@@ -136,7 +136,7 @@ import { sim } from '@kit.TelephonyKit';
 
 sim.getDefaultVoiceSlotId((err: BusinessError, data: number) => {
     if (err) {
-        console.err(`getDefaultVoiceSlotId failed. callback: err->${JSON.stringify(err)}`);
+        console.error(`getDefaultVoiceSlotId failed. callback: err->${JSON.stringify(err)}`);
         return;
     }
     console.info(`callback: data->${JSON.stringify(data)}`);
@@ -155,7 +155,7 @@ Obtains the slot ID of the default voice service. For devices that support eSIM,
 
 | Type             | Description                                   |
 | ----------------- | --------------------------------------- |
-| Promise\<number\> | Promise used to return the result.<br>- **0**: card slot 1.<br>- **1**: card slot 2.<br>- **-1**: card slot not set or service not unavailable|
+| Promise\<number\> | Promise used to return the result.<br>- **0**: card slot 1.<br>- **1**: card slot 2.<br>- **-1**: card slot not set or service unavailable|
 
 **Example**
 
@@ -205,7 +205,7 @@ import { sim } from '@kit.TelephonyKit';
 
 sim.hasOperatorPrivileges(0, (err: BusinessError, data: boolean) => {
     if (err) {
-        console.err(`hasOperatorPrivileges failed. callback: err->${JSON.stringify(err)}`);
+        console.error(`hasOperatorPrivileges failed. callback: err->${JSON.stringify(err)}`);
         return;
     }
     console.info(`callback: data->${JSON.stringify(data)}`);
@@ -293,7 +293,7 @@ import { sim } from '@kit.TelephonyKit';
 
 sim.getISOCountryCodeForSim(0, (err: BusinessError, data: string) => {
     if (err) {
-        console.err(`getISOCountryCodeForSim failed. callback: err->${JSON.stringify(err)}`);
+        console.error(`getISOCountryCodeForSim failed. callback: err->${JSON.stringify(err)}`);
         return;
     }
     console.info(`callback: data->${JSON.stringify(data)}`);
@@ -414,7 +414,7 @@ import { sim } from '@kit.TelephonyKit';
 
 sim.getSimOperatorNumeric(0, (err: BusinessError, data: string) => {
     if (err) {
-        console.err(`getSimOperatorNumeric failed. callback: err->${JSON.stringify(err)}`);
+        console.error(`getSimOperatorNumeric failed. callback: err->${JSON.stringify(err)}`);
         return;
     }
     console.info(`callback: data->${JSON.stringify(data)}`);
@@ -535,7 +535,7 @@ import { sim } from '@kit.TelephonyKit';
 
 sim.getSimSpn(0, (err: BusinessError, data: string) => {
     if (err) {
-        console.err(`getSimSpn failed. callback: err->${JSON.stringify(err)}`);
+        console.error(`getSimSpn failed. callback: err->${JSON.stringify(err)}`);
         return;
     }
     console.info(`callback: data->${JSON.stringify(data)}`);
@@ -655,7 +655,7 @@ import { sim } from '@kit.TelephonyKit';
 
 sim.getSimState(0, (err: BusinessError, data: sim.SimState) => {
     if (err) {
-        console.err(`getSimState failed. callback: err->${JSON.stringify(err)}`);
+        console.error(`getSimState failed. callback: err->${JSON.stringify(err)}`);
         return;
     }
     console.info(`callback: data->${JSON.stringify(data)}`);
@@ -774,7 +774,7 @@ import { sim } from '@kit.TelephonyKit';
 
 sim.getCardType(0, (err: BusinessError, data: sim.CardType) => {
     if (err) {
-        console.err(`getCardType failed. callback: err->${JSON.stringify(err)}`);
+        console.error(`getCardType failed. callback: err->${JSON.stringify(err)}`);
         return;
     }
     console.info(`callback: data->${JSON.stringify(data)}`);
@@ -894,7 +894,7 @@ import { sim } from '@kit.TelephonyKit';
 
 sim.hasSimCard(0, (err: BusinessError, data: boolean) => {
     if (err) {
-        console.err(`hasSimCard failed. callback: err->${JSON.stringify(err)}`);
+        console.error(`hasSimCard failed. callback: err->${JSON.stringify(err)}`);
         return;
     }
     console.info(`callback: data->${JSON.stringify(data)}`);
@@ -1003,6 +1003,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID|                 Error Message                    |
 | -------- | -------------------------------------------- |
+| 201      | Permission denied.<br/>  Applicable versions: 10 to 22          |
 | 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.                             |
 | 8300001  | Invalid parameter value.                     |
 | 8300002  | Service connection failed.                   |
@@ -1019,7 +1020,7 @@ import { sim } from '@kit.TelephonyKit';
 
 sim.getSimAccountInfo(0, (err:BusinessError , data: sim.IccAccountInfo) => {
     if (err) {
-        console.err(`getSimAccountInfo failed. callback: err->${JSON.stringify(err)}`);
+        console.error(`getSimAccountInfo failed. callback: err->${JSON.stringify(err)}`);
         return;
     }
     console.info(`callback: data->${JSON.stringify(data)}`);
@@ -1059,6 +1060,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID|                 Error Message                    |
 | -------- | -------------------------------------------- |
+| 201      | Permission denied.<br/> Applicable versions: 10 to 22                          |
 | 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.                             |
 | 8300001  | Invalid parameter value.                     |
 | 8300002  | Service connection failed.                   |
@@ -1121,7 +1123,7 @@ import { sim } from '@kit.TelephonyKit';
 
 sim.getActiveSimAccountInfoList((err: BusinessError, data: Array<sim.IccAccountInfo>) => {
     if (err) {
-        console.err(`getActiveSimAccountInfoList failed. callback: err->${JSON.stringify(err)}`);
+        console.error(`getActiveSimAccountInfoList failed. callback: err->${JSON.stringify(err)}`);
         return;
     }
     console.info(`callback: data->${JSON.stringify(data)}`);
@@ -1480,7 +1482,7 @@ import { sim } from '@kit.TelephonyKit';
 
 sim.getDefaultVoiceSimId((err: BusinessError, data: number) => {
     if (err) {
-        console.err(`getDefaultVoiceSimId failed. callback: err->${JSON.stringify(err)}`);
+        console.error(`getDefaultVoiceSimId failed. callback: err->${JSON.stringify(err)}`);
         return;
     }
     console.info(`callback: data->${JSON.stringify(data)}`);
@@ -1563,7 +1565,7 @@ import { sim } from '@kit.TelephonyKit';
 
 sim.getSimLabel(0, (err: BusinessError, data: sim.SimLabel) => {
   if (err) {
-        console.err(`getSimLabel failed. callback: err->${JSON.stringify(err)}`);
+        console.error(`getSimLabel failed. callback: err->${JSON.stringify(err)}`);
         return;
     }
     console.info(`callback: data->${JSON.stringify(data)}`);

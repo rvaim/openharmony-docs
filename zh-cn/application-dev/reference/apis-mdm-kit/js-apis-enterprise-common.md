@@ -42,21 +42,21 @@ import { common } from '@kit.MDMKit';
 
 应用的实例数据。
 
-该接口目前在[addUserNonStopApps](./js-apis-enterprise-applicationManager.md#applicationmanageraddusernonstopapps22)、[removeUserNonStopApps](./js-apis-enterprise-applicationManager.md#applicationmanagerremoveusernonstopapps22)、[addFreezeExemptedApps](./js-apis-enterprise-applicationManager.md#applicationmanageraddfreezeexemptedapps22)、[removeFreezeExemptedApps](./js-apis-enterprise-applicationManager.md#applicationmanagerremovefreezeexemptedapps22)接口中作为入参使用。
+该接口目前在[addUserNonStopApps()](./js-apis-enterprise-applicationManager.md#applicationmanageraddusernonstopapps22)、[removeUserNonStopApps()](./js-apis-enterprise-applicationManager.md#applicationmanagerremoveusernonstopapps22)、[addFreezeExemptedApps()](./js-apis-enterprise-applicationManager.md#applicationmanageraddfreezeexemptedapps22)、[removeFreezeExemptedApps()](./js-apis-enterprise-applicationManager.md#applicationmanagerremovefreezeexemptedapps22)接口中作为入参使用。
 
 **系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
 
 | 名称          | 类型                             | 只读 | 可选 | 说明                                                        |
 | ------------- | --------------------------------| ---- | -----| ------------------------------------------------------ |
-| appIdentifier          | string       | 否   | 否 | 应用[唯一标识符](../apis-ability-kit/js-apis-bundleManager-bundleInfo.md#signatureinfo)，可以通过接口[bundleManager.getBundleInfo](../apis-ability-kit/js-apis-bundleManager.md#bundlemanagergetbundleinfo14-2)获取bundleInfo.signatureInfo.appIdentifier。           |
-| accountId        | number       | 否   | 否 | 用户ID。取值范围：大于等于0的整数。<br> accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)接口获取。            |
-| appIndex        | number       | 否   | 否 | 应用分身索引。取值范围：大于等于0的整数。<br> appIndex可以通过[getAppCloneIdentity](../apis-ability-kit/js-apis-bundleManager.md#bundlemanagergetappcloneidentity14)接口获取。           |
+| appIdentifier          | string       | 否   | 否 | 应用[唯一标识符](../apis-ability-kit/js-apis-bundleManager-bundleInfo.md#signatureinfo)，可以通过接口[bundleManager.getBundleInfo()](../apis-ability-kit/js-apis-bundleManager.md#bundlemanagergetbundleinfo14-2)获取bundleInfo.signatureInfo.appIdentifier。           |
+| accountId        | number       | 否   | 否 | 用户ID。取值范围：大于等于0的整数。<br> accountId可以通过[getOsAccountLocalId()](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)接口获取。            |
+| appIndex        | number       | 否   | 否 | 应用分身索引。取值范围：大于等于0的整数。<br> appIndex可以通过[getAppCloneIdentity()](../apis-ability-kit/js-apis-bundleManager.md#bundlemanagergetappcloneidentity14)接口获取。           |
 
 ## InstallationResult
 
 应用安装结果。
 
-该对象目前在[EnterpriseAdminExtensionAbility.onMarketAppInstallResult](./js-apis-EnterpriseAdminExtensionAbility.md#onmarketappinstallresult22)作为回调入参使用。
+该对象目前在[EnterpriseAdminExtensionAbility.onMarketAppInstallResult()](./js-apis-EnterpriseAdminExtensionAbility.md#onmarketappinstallresult22)作为回调入参使用。
 
 **系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
 
@@ -92,7 +92,7 @@ EnterpriseAdminExtensionContext是[EnterpriseAdminExtensionAbility](js-apis-Ente
 
 ## StartupScene<sup>24+</sup>
 
-开机向导完成场景。端侧系统在首次切换子用户完成（仅限PC）、OTA升级完成、首次开机完成开机向导时会通过[onStartupGuideCompleted](./js-apis-EnterpriseAdminExtensionAbility.md#onstartupguidecompleted24)回调接口通知设备管理应用。
+开机向导完成场景。端侧系统在首次切换子用户完成（仅限PC）、OTA升级完成、首次开机完成开机向导时会通过[onStartupGuideCompleted()](./js-apis-EnterpriseAdminExtensionAbility.md#onstartupguidecompleted24)回调接口通知设备管理应用。
 
 **系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
 
@@ -108,7 +108,7 @@ EnterpriseAdminExtensionContext是[EnterpriseAdminExtensionAbility](js-apis-Ente
 
 策略变更事件。
 
-该接口目前在[onAdminPolicyChanged](./js-apis-EnterpriseAdminExtensionAbility.md#onadminpolicychanged)接口中作为回调入参使用。
+该接口目前在[onAdminPolicyChanged()](./js-apis-EnterpriseAdminExtensionAbility.md#onadminpolicychanged)接口中作为回调入参使用。
 
 **起始版本：** 26.0.0
 
@@ -119,8 +119,8 @@ EnterpriseAdminExtensionContext是[EnterpriseAdminExtensionAbility](js-apis-Ente
 | 名称          | 类型                             | 只读 | 可选 | 说明                                                        |
 | ------------- | --------------------------------| ---- | -----| ------------------------------------------------------ |
 | bundleName          | string       | 否   | 否 | 应用包名。           |
-| functionName        | string       | 否   | 否 | 接口名称。例如调用[setPasswordPolicy](./js-apis-enterprise-securityManager.md#securitymanagersetpasswordpolicy)接口时，该字段返回值为setPasswordPolicy。            |
-| parameters        | string       | 否   | 否 | 调用接口时传入的参数值（不包含admin参数），JSON格式字符串。例如调用[setPasswordPolicy](./js-apis-enterprise-securityManager.md#securitymanagersetpasswordpolicy)接口，该字段返回值为{"policy":{"complexityRegex":"^(?=.\*[a-zA-Z])(?=.\*\\\\d).{8},$","validityPeriod":1808309786000,"additionalDescription":"至少8个字符，且包含数字和字母。"}}。            |
+| functionName        | string       | 否   | 否 | 接口名称。例如调用[setPasswordPolicy()](./js-apis-enterprise-securityManager.md#securitymanagersetpasswordpolicy)接口时，该字段返回值为setPasswordPolicy。            |
+| parameters        | string       | 否   | 否 | 调用接口时传入的参数值（不包含admin参数），JSON格式字符串。例如调用[setPasswordPolicy()](./js-apis-enterprise-securityManager.md#securitymanagersetpasswordpolicy)接口，该字段返回值为{"policy":{"complexityRegex":"^(?=.\*[a-zA-Z])(?=.\*\\\\d).{8},$","validityPeriod":1808309786000,"additionalDescription":"至少8个字符，且包含数字和字母。"}}。            |
 | time        | number       | 否   | 否 | 调用接口的时间戳，单位：ms。           |
 
 ## DiskType
@@ -141,7 +141,7 @@ EnterpriseAdminExtensionContext是[EnterpriseAdminExtensionAbility](js-apis-Ente
 
 ## ExternalStorageDeviceInfo
 
-外置存储设备信息。该接口目前在[usbManager.getExternalStorageDeviceInfos](./js-apis-enterprise-usbManager.md#usbmanagergetexternalstoragedeviceinfos)接口中作为返回值使用，在[EnterpriseAdminExtensionAbility.onUnmountExternalStorageDevice](./js-apis-EnterpriseAdminExtensionAbility.md#onunmountexternalstoragedevice)接口中作为回调入参使用。
+外置存储设备信息。该接口目前在[usbManager.getExternalStorageDeviceInfos()](./js-apis-enterprise-usbManager.md#usbmanagergetexternalstoragedeviceinfos)接口中作为返回值使用，在[EnterpriseAdminExtensionAbility.onUnmountExternalStorageDevice()](./js-apis-EnterpriseAdminExtensionAbility.md#onunmountexternalstoragedevice)接口中作为回调入参使用。
 
 **起始版本：** 26.0.1
 
@@ -161,7 +161,7 @@ EnterpriseAdminExtensionContext是[EnterpriseAdminExtensionAbility](js-apis-Ente
 
 ## SmsReceiveInfo
 
-短信接收信息。当设备接收到短信时，该信息通过[EnterpriseAdminExtensionAbility.onSmsReceived](./js-apis-EnterpriseAdminExtensionAbility.md#onsmsreceived)回调上报给设备管理应用，作为回调入参使用。
+短信接收信息。当设备接收到短信时，该信息通过[EnterpriseAdminExtensionAbility.onSmsReceived()](./js-apis-EnterpriseAdminExtensionAbility.md#onsmsreceived)回调上报给设备管理应用，作为回调入参使用。
 
 **起始版本：** 26.1.0
 
@@ -176,7 +176,22 @@ EnterpriseAdminExtensionContext是[EnterpriseAdminExtensionAbility](js-apis-Ente
 | count           | number | 否   | 否   | 短信条数。单条短信容量固定为140字节，可容纳的字符数因编码方式而异：UCS-2编码下为70个字符（如中文），GSM-7编码下为160个字符（如英文）；内容超出单条容量时拆分为多个分段，每个分段计为一条。        |
 | content         | string | 否   | 否   | 短信内容。单条短信长度无限制。    |
 
-## SlotType
+## NetworkInterfaceState
+
+网络接口状态。该类型目前在[networkManager.getNetworkInterfaceState()](./js-apis-enterprise-networkManager.md#networkmanagergetnetworkinterfacestate)接口中作为返回值使用，在[EnterpriseAdminExtensionAbility.onNetworkInterfaceStateChange()](./js-apis-EnterpriseAdminExtensionAbility.md#onnetworkinterfacestatechange)接口中作为回调入参使用。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+| 名称 | 值   | 说明                           |
+| ---- | ---- | ------------------------------ |
+| UP   | 0    | 网络接口已启动且处于活动状态。 |
+| DOWN | 1    | 网络接口已关闭且处于非活动状态。 |
+
+## NotificationType
 
 通知类型的枚举。
 
@@ -193,7 +208,7 @@ EnterpriseAdminExtensionContext是[EnterpriseAdminExtensionAbility](js-apis-Ente
 
 ## NotificationInfo
 
-通知信息。当通知到达时，该信息通过[EnterpriseAdminExtensionAbility.onNotificationReceived](./js-apis-EnterpriseAdminExtensionAbility.md#onnotificationreceived)回调上报给设备管理应用，作为回调入参使用。
+通知信息。当通知到达时，该信息通过[EnterpriseAdminExtensionAbility.onNotificationReceived()](./js-apis-EnterpriseAdminExtensionAbility.md#onnotificationreceived)回调上报给设备管理应用，作为回调入参使用。
 
 **起始版本：** 26.1.0
 
@@ -203,11 +218,11 @@ EnterpriseAdminExtensionContext是[EnterpriseAdminExtensionAbility](js-apis-Ente
 
 | 名称             | 类型                                  | 只读 | 可选 | 说明                                                         |
 | ---------------- | ------------------------------------- | ---- | ---- | ------------------------------------------------------------ |
-| hashCode         | string                                | 否   | 否   | 通知的唯一标识符。可作为[applicationManager.removeNotification](./js-apis-enterprise-applicationManager.md#applicationmanagerremovenotification)的入参，用于删除该通知。 |
+| hashCode         | string                                | 否   | 否   | 通知的唯一标识符。可作为[applicationManager.removeNotification()](./js-apis-enterprise-applicationManager.md#applicationmanagerremovenotification)的入参，用于删除该通知。 |
 | bundleName       | string                                | 否   | 否   | 通知归属应用的包名。                                         |
 | appIndex         | number                                | 否   | 否   | 应用分身索引。取值应大于等于0。                            |
 | appName          | string                                | 否   | 否   | 应用名称。                                                   |
-| slotType         | [SlotType](#slottype)                 | 否   | 否   | 通知类型。                                                   |
+| notificationType | [NotificationType](#notificationtype) | 否   | 否   | 通知类型。                                                   |
 
 ## QueryPolicy
 
@@ -226,7 +241,7 @@ EnterpriseAdminExtensionContext是[EnterpriseAdminExtensionAbility](js-apis-Ente
 
 ## UsbDeviceInfo
 
-USB设备信息。该类型目前在[usbManager.getUsbDeviceInfos](./js-apis-enterprise-usbManager.md#usbmanagergetusbdeviceinfos)接口中作为返回值使用，在[EnterpriseAdminExtensionAbility.onUsbDeviceAdded](./js-apis-EnterpriseAdminExtensionAbility.md#onusbdeviceadded)接口中作为回调入参使用。
+USB设备信息。该类型目前在[usbManager.getUsbDeviceInfos()](./js-apis-enterprise-usbManager.md#usbmanagergetusbdeviceinfos)接口中作为返回值使用，在[EnterpriseAdminExtensionAbility.onUsbDeviceAdded()](./js-apis-EnterpriseAdminExtensionAbility.md#onusbdeviceadded)接口中作为回调入参使用。
 
 **起始版本：** 26.1.0
 
@@ -253,7 +268,7 @@ USB设备信息。该类型目前在[usbManager.getUsbDeviceInfos](./js-apis-ent
 
 ## USBDeviceConfigInfo
 
-USB设备配置信息。该类型在[usbManager.setUsbDeviceStates](./js-apis-enterprise-usbManager.md#usbmanagersetusbdevicestates)接口中作为入参使用，通过busNum和devAddress标识USB设备，可选填configId和interfaceId以指定操作生效范围。典型使用场景：企业需要对USB设备接入进行精细化管控时，通过本类型指定目标设备及其配置或接口，调用setUsbDeviceStates启用或禁用。
+USB设备配置信息。该类型在[usbManager.setUsbDeviceStates()](./js-apis-enterprise-usbManager.md#usbmanagersetusbdevicestates)接口中作为入参使用，通过busNum和devAddress标识USB设备，可选填configId和interfaceId以指定操作生效范围。典型使用场景：企业需要对USB设备接入进行精细化管控时，通过本类型指定目标设备及其配置或接口，调用setUsbDeviceStates启用或禁用。
 
 **起始版本：** 26.1.0
 
@@ -263,14 +278,14 @@ USB设备配置信息。该类型在[usbManager.setUsbDeviceStates](./js-apis-en
 
 | 名称         | 类型   | 只读 | 可选 | 说明                                                         |
 | ------------ | ------ | ---- | ---- | ------------------------------------------------------------ |
-| busNum       | number | 否   | 否   | 总线编号。与devAddress共同标识USB设备，可通过[usbManager.getUsbDeviceInfos](./js-apis-enterprise-usbManager.md#usbmanagergetusbdeviceinfos)或[EnterpriseAdminExtensionAbility.onUsbDeviceAdded](./js-apis-EnterpriseAdminExtensionAbility.md#onusbdeviceadded)获取。仅传入busNum和devAddress时，表示对整个USB设备生效。 |
+| busNum       | number | 否   | 否   | 总线编号。与devAddress共同标识USB设备，可通过[usbManager.getUsbDeviceInfos()](./js-apis-enterprise-usbManager.md#usbmanagergetusbdeviceinfos)或[EnterpriseAdminExtensionAbility.onUsbDeviceAdded()](./js-apis-EnterpriseAdminExtensionAbility.md#onusbdeviceadded)获取。仅传入busNum和devAddress时，表示对整个USB设备生效。 |
 | devAddress   | number | 否   | 否   | 设备地址。与busNum共同标识USB设备。                          |
 | configId     | number | 否   | 是   | 配置ID。不填表示对整个USB设备生效；填写时表示仅对USB设备的指定配置生效。 |
 | interfaceId  | number | 否   | 是   | 接口ID，需与configId配合使用。填写时表示对指定配置（configId）下的指定接口生效；单独填写interfaceId不生效。 |
 
 ## USBConfigurationInfo
 
-USB配置信息。作为[UsbDeviceInfo](#usbdeviceinfo)的configs属性的元素类型，描述USB设备的配置及挂载状态，包含该配置下的全部[USBInterfaceInfo](#usbinterfaceinfo)。可通过[usbManager.getUsbDeviceInfos](./js-apis-enterprise-usbManager.md#usbmanagergetusbdeviceinfos)接口获取。
+USB配置信息。作为[UsbDeviceInfo](#usbdeviceinfo)的configs属性的元素类型，描述USB设备的配置及挂载状态，包含该配置下的全部[USBInterfaceInfo](#usbinterfaceinfo)。可通过[usbManager.getUsbDeviceInfos()](./js-apis-enterprise-usbManager.md#usbmanagergetusbdeviceinfos)接口获取。
 
 **起始版本：** 26.1.0
 

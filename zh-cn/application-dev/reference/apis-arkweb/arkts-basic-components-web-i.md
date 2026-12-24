@@ -35,7 +35,7 @@
 
 | 名称             | 类型      | 只读 | 可选  | 说明                                       |
 | -------------- | ------- | ---- | ---- | ---------------------------------------- |
-| resumeInterval | number  | 否 | 是 | 被其他应用暂停的Web音视频能够自动续播的有效期，单位：秒。取值范围：[-2147483648, 2147483647]。值为0时，不自动续播；大于0时，将在该时间内尝试续播；小于0时，将在无限时间内尝试续播。由于近似值原因，该有效期可能存在一秒内的误差。 <br>**说明：** <br>HLS视频被打断后，回到前台将自动续播，不受该时间控制。<br/>默认值：0。|
+| resumeInterval | number  | 否 | 是 | 被其他应用暂停的Web音视频能够自动续播的有效期，单位：秒。取值范围：[-2147483648, 2147483647]。值为0时，不自动续播；大于0时，将在该时间内尝试续播；小于0时，将在无限时间内尝试续播。由于近似值原因，该有效期可能存在一秒内的误差。 <br>**说明：** <br>HLS视频被打断后，回到前台将自动续播，不受该时间控制。<br>默认值：0。|
 | audioExclusive | boolean | 否 | 是 | 应用内多个Web实例的音频是否独占。<br>true表示应用内多个Web实例的音频独占，false表示不独占。<br>默认值：true。                       |
 | audioSessionType<sup>20+</sup> | [AudioSessionType](./arkts-basic-components-web-e.md#audiosessiontype20) | 否 | 是 | 应用中Web音频类型。默认值对应系统音频流类型[StreamUsage](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage)中的STREAM_USAGE_MUSIC。用于改变组件音频类型与系统音频类型映射关系，影响ArkWeb音频焦点策略。|
 
@@ -85,8 +85,8 @@
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 |------|------|------|------|------|
-|  enable  | boolean | 否 | 否 | 是否开启应用接管网页媒体播放功能。<br/> true表示开启应用接管网页媒体播放功能，false表示关闭该功能。<br/> 默认值：false。 |
-|  shouldOverlay | boolean | 否 | 否 | 开启应用接管网页媒体播放功能后，应用接管网页视频的播放器画面是否覆盖网页内容。<br/> true表示改变视频图层的层级，覆盖网页内容。false表示保持原层级，嵌入在网页中。<br>默认值：false。 |
+|  enable  | boolean | 否 | 否 | 是否开启应用接管网页媒体播放功能。<br> true表示开启应用接管网页媒体播放功能，false表示关闭该功能。<br> 默认值：false。 |
+|  shouldOverlay | boolean | 否 | 否 | 开启应用接管网页媒体播放功能后，应用接管网页视频的播放器画面是否覆盖网页内容。<br> true表示改变视频图层的层级，覆盖网页内容。false表示保持原层级，嵌入在网页中。<br>默认值：false。 |
 
 ## ExpandedMenuItemOptions<sup>(deprecated)</sup>
 
@@ -143,15 +143,15 @@
 
 ## EmbedOptions<sup>16+</sup>
 
-Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固定大小和CSS显示属性。适用于需要优化同层元素渲染效果的场景，提升渲染的兼容性和灵活性。
+Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固定大小和CSS显示等属性。适用于需要优化同层元素渲染效果的场景，提升渲染的兼容性和灵活性。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
 | 名称             | 类型      | 只读 | 可选 | 说明                                       |
 | -------------- | ------- | ---- |  ---- |---------------------------------------- |
 | supportDefaultIntrinsicSize | boolean | 否    | 是 | 设置同层渲染元素是否支持固定大小 300 * 150。<br>当H5侧CSS设置了大小时，同层渲染元素大小为CSS大小，否则为固定大小。<br>为true时，固定大小为 300 * 150。<br>为false时，若H5侧CSS未设置大小，则同层渲染元素不渲染。<br>默认值：false<br>单位：px |
-| supportCssDisplayChange<sup>20+</sup> | boolean | 否    | 是 | 设置同层渲染可见性接口是否支持显示属性。 <br>同层渲染可见性接口默认支持同层标签相对于视口的可见状态。 <br>设置为true时，支持显示CSS属性，包括visibility、display和宽高。 <br>设置为false时，不支持显示CSS属性，仅支持同层标签相对于视口的可见性。 |
-| supportTransformRotateAndSkew | boolean | 否    | 是 | 设置同层渲染是否支持CSS transform中的rotate和skew属性。<br>CSS的rotate属性用于将元素围绕定点旋转，skew属性用于倾斜元素。<br>设置为true时，支持CSS transform中的rotate和skew属性。<br>设置为false时，不支持CSS transform中的rotate和skew属性。<br>默认值：false。<br>**起始版本：** 26.1.0 <br>**模型约束：** 此接口仅可在Stage模型下使用。|
+| supportCssDisplayChange<sup>20+</sup> | boolean | 否    | 是 | 设置同层渲染可见性接口是否支持显示属性。<br>同层渲染可见性接口默认支持同层标签相对于视口的可见状态。<br>设置为true时，支持显示CSS属性，包括visibility、display和宽高。<br>设置为false时，不支持显示CSS属性，仅支持同层标签相对于视口的可见性。<br>默认值：false。 |
+| supportTransformRotateAndSkew | boolean | 否    | 是 | 设置同层渲染组件是否支持CSS transform中的rotate和skew属性（rotate用于围绕定点旋转元素，skew用于倾斜元素）。<br>该属性仅在enableNativeEmbedMode开关打开时生效，不支持动态修改。<br>设置为true时，同层渲染组件可以正确处理CSS变换旋转/倾斜。<br>设置为false或未设置时，保留原始行为。<br>默认值：false。<br>**起始版本：** 26.1.0 <br>**模型约束：** 此接口仅可在Stage模型下使用。|
 
 ## OnAlertEvent<sup>12+</sup>
 
@@ -653,7 +653,7 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 | 名称           | 类型                                | 只读 | 可选 | 说明              |
 | -------------  | ------------------------------------| ----- | ----- | ------------------ |
 | visibility     | boolean                             | 否     | 否 | 可见性。<br>true表示可见，false表示不可见。         |
-| embedId        | string                              | 否     | 否 | 同层渲染标签的唯一id。  |
+| embedId        | string                              | 否     | 否 | 同层标签的唯一id。  |
 
 ## RenderProcessNotRespondingData<sup>12+</sup>
 
@@ -904,7 +904,7 @@ Web组件返回的请求/响应头对象。适用于需要读取或修改HTTP头
 
 | 名称             | 类型      | 只读 | 可选   | 说明                                       |
 | -------------- | ---- | ---- | ---- | ---------------------------------------- |
-| url | string | 否 | 否 | 检测到白屏时，页面的url。    |
+| url | string | 否 | 否 | 检测到白屏时，页面的URL。    |
 | blankScreenReason | [DetectedBlankScreenReason](./arkts-basic-components-web-e.md#detectedblankscreenreason22) | 否 | 否 | 本次检测到白屏时，具体原因与检测的方法相关。    |
 | blankScreenDetails | [BlankScreenDetails](#blankscreendetails22) | 否 | 是 | 本次检测白屏的结果的细节。当使用检测有内容的节点检测策略，且检测到的有内容节点数量未超过阈值时，此参数包含当前命中了多少有内容节点等详细信息；未使用该策略或节点数量超过阈值时，此参数为空。 |
 
@@ -929,8 +929,8 @@ Web组件返回的请求/响应头对象。适用于需要读取或修改HTTP头
 | -------------- | ---- | ---- | ---- | ---------------------------------------- |
 | enable | boolean | 否 | 否 | 是否启用白屏策略功能。true表示启用，false表示不启用。   |
 | detectionTiming | number[] | 否 | 是 | 用以设置需要在加载后多少秒的时机来检测是否白屏。<br>单位：秒。<br>注：<br>1.重复值会忽略。<br>2.需大于0，小于0的值会被忽略。<br>默认值：[1.0,3.0,5.0]。 |
-| detectionMethods | [BlankScreenDetectionMethod](./arkts-basic-components-web-e.md#blankscreendetectionmethod22)[] | 否 | 是 | 使用检测策略的方法，是一个数组。<br>注：<br>1.重复值会忽略。  <br/>默认值：[BlankScreenDetectionMethod.DETECTION_CONTENTFUL_NODES_SEVENTEEN]。  |
-| contentfulNodesCountThreshold | number | 否 | 是 | 在使用到检测有内容的节点检测策略时，才会生效。<br/>可以设置0-${检测策略最大节点}，如果小于等于阈值则会触发近似白屏。<br/>默认值：0。<br>注：检测策略最大节点依赖于所选择的检测策略。|
+| detectionMethods | [BlankScreenDetectionMethod](./arkts-basic-components-web-e.md#blankscreendetectionmethod22)[] | 否 | 是 | 使用检测策略的方法，是一个数组。<br>注：<br>1.重复值会忽略。  <br>默认值：[BlankScreenDetectionMethod.DETECTION_CONTENTFUL_NODES_SEVENTEEN]。  |
+| contentfulNodesCountThreshold | number | 否 | 是 | 在使用到检测有内容的节点检测策略时，才会生效。<br>可以设置0-${检测策略最大节点}，如果小于等于阈值则会触发近似白屏。<br>默认值：0。<br>注：检测策略最大节点依赖于所选择的检测策略。|
 
 ## MonitoredBlankScreenEventInfo
 
@@ -989,9 +989,9 @@ Web组件返回的请求/响应头对象。适用于需要读取或修改HTTP头
 
 | 名称             | 类型      | 只读 | 可选   | 说明                                       |
 | -------------- | ---- | ---- | ---- | ---------------------------------------- |
-| url | string | 否 | 否 | 本次首屏渲染统计所对应的url。    |
-| navigationStartTime | number | 否 | 否 | url所指页面开始导航的时刻。<br>单位：毫秒。 |
-| firstScreenPaintTime | number | 否 | 否 | url所指页面首屏绘制完成的时刻。<br>单位：毫秒。|
+| url | string | 否 | 否 | 本次首屏渲染统计所对应的URL。    |
+| navigationStartTime | number | 否 | 否 | URL所指页面开始导航的时刻。<br>单位：毫秒。 |
+| firstScreenPaintTime | number | 否 | 否 | URL所指页面首屏绘制完成的时刻。<br>单位：毫秒。|
 
 ## AISessionEvent
 
@@ -1022,4 +1022,4 @@ Web组件返回的请求/响应头对象。适用于需要读取或修改HTTP头
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| enable | boolean | 否 | 是 | 表示上下文菜单项是否启用。 |
+| enable | boolean | 否 | 是 | 表示上下文菜单项是否可用。默认值：false。 |

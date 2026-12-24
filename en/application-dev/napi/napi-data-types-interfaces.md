@@ -13,7 +13,7 @@ status: active
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=e1179fcf9f901221cede77c428024df1bad69e0a translatedAt=2026-11-09T08:52:17.303Z nl=1 -->
+<!-- md-trans-meta sourceCommit=6621d4a9732c1393f7b02960a90e2b2a6acfa2b2 translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
 
 ## Data Types
 
@@ -47,8 +47,9 @@ typedef enum {
     napi_arraybuffer_expected,
     napi_detachable_arraybuffer_expected,
     napi_would_deadlock, /* unused */
-    napi_no_external_buffers_allowed,
-    napi_cannot_run_js
+    napi_create_ark_runtime_too_many_envs = 22,
+    napi_create_ark_runtime_only_one_env_per_thread = 23,
+    napi_destroy_ark_runtime_env_not_exist = 24
 } napi_status;
 ```
 
@@ -228,10 +229,6 @@ Function pointer used when an async operation is complete. When an async operati
 **napi_threadsafe_function_call_js**
 
 Function pointer used in the event loop thread to interact with ArkTS/JS to implement more complex scenarios. It is used in **napi_create_threadsafe_function(napi_env env,...,napi_threadsafe_function_call_js call_js_cb,...)**.
-
-**napi_cleanup_hook**
-
-Function pointer used with **napi_add_env_cleanup_hook**. It will be called when the environment is destroyed.
 
 **napi_async_cleanup_hook**
 
@@ -601,6 +598,7 @@ Node-API is extended based on the native modules provided by Node.js. The follow
 | napi_get_global_handle_count | Traverses and counts global handles. |
 | napi_open_microtask_scope | Opens a microtask scope to restrict microtask execution. |
 | napi_close_microtask_scope | Closes a microtask scope and synchronously executes the microtasks accumulated while the scope was open. |
+| napi_shared_module_register | Registers a shared Sendable Node-API module. The init function runs once per process, and the exported object is shared across workers. |
  
 **napi_queue_async_work_with_qos**
 
@@ -610,7 +608,7 @@ napi_status napi_queue_async_work_with_qos(napi_env env,
                                            napi_qos_t qos);
 ```
 
-This API has the same usage as **napi_queue_async_work**. The difference is you can specify the QoS for the work to run. For details about how to use **napi_queue_async_work_with_qos**, see "Prioritizing Asynchronous Tasks". For details about QoS, see [QoS Development](../kernel-enhance/qos-guidelines.md).
+This API works like **napi_queue_async_work**, but you can specify the QoS level. For the function signature and parameters, see [napi_queue_async_work_with_qos](../reference/native-lib/napi.md#napi_queue_async_work_with_qos). For details about QoS, see [QoS Development](../kernel-enhance/qos-guidelines.md).
 
 **napi_run_script_path**
 
@@ -867,13 +865,13 @@ napi_status napi_create_strong_reference(napi_env env, napi_value value, napi_st
 **napi_delete_strong_reference**
 
 ```c
-napi_status napi_delete_strong_reference(napi_env env, napi_strong_ref ref)
+napi_status napi_delete_strong_reference(napi_env env, napi_strong_ref ref);
 ```
 
 **napi_get_strong_reference_value**
 
 ```c
-napi_status napi_get_strong_reference_value(napi_env env, napi_strong_ref ref, napi_value* result)
+napi_status napi_get_strong_reference_value(napi_env env, napi_strong_ref ref, napi_value* result);
 ```
 
 **napi_create_external_string_utf16**
@@ -978,6 +976,12 @@ napi_status napi_open_microtask_scope(napi_env env, napi_microtask_scope* scope)
 
 ```c
 napi_status napi_close_microtask_scope(napi_env env, napi_microtask_scope scope);
+```
+
+**napi_shared_module_register**
+
+```c
+void napi_shared_module_register(napi_module* mod);
 ```
 
 ### Other Utilities

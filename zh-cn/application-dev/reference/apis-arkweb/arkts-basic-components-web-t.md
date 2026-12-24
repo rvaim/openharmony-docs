@@ -158,7 +158,7 @@ type OnFirstMeaningfulPaintCallback = (firstMeaningfulPaint: [FirstMeaningfulPai
 
 type OnLargestContentfulPaintCallback = (largestContentfulPaint: [LargestContentfulPaint](./arkts-basic-components-web-i.md#largestcontentfulpaint12)) => void
 
-当网页绘制最大内容区域时触发的回调，用于获取最大内容绘制的性能度量信息。适用于需要监控网页加载性能、优化页面渲染速度等场景。与OnFirstMeaningfulPaintCallback关注主要内容加载完成、OnFirstScreenPaintCallback关注首屏可见内容渲染完成相比，本回调关注最大内容元素的绘制时间，适合评估页面渲染完成度和性能瓶颈。
+当网页绘制最大内容元素时触发的回调，用于获取最大内容绘制的性能度量信息。适用于需要监控网页加载性能、优化页面渲染速度等场景。与OnFirstMeaningfulPaintCallback关注主要内容加载完成、OnFirstScreenPaintCallback关注首屏可见内容渲染完成相比，本回调关注最大内容元素的绘制时间，适合评估页面渲染完成度和性能瓶颈。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -328,7 +328,7 @@ type OnDetectBlankScreenCallback = (event: BlankScreenDetectionEventInfo) => voi
 
 type OnMonitorBlankScreenCallback = (event: MonitoredBlankScreenEventInfo) => void
 
-Web组件检测到白屏时会触发回调。
+监测到白屏并完成根因归因时触发此回调。
 
 **起始版本：** 26.0.1
 
@@ -340,7 +340,7 @@ Web组件检测到白屏时会触发回调。
 
 | 参数名 | 类型 | 必填 | 说明 |
 |--------|------|------|------|
-| event | [MonitoredBlankScreenEventInfo](./arkts-basic-components-web-i.md#monitoredblankscreeneventinfo) | 是 | 检测到白屏时的详细信息。 |
+| event | [MonitoredBlankScreenEventInfo](./arkts-basic-components-web-i.md#monitoredblankscreeneventinfo) | 是 | 监测到白屏并完成根因归因时的详细信息。 |
 
 **示例：**
 
@@ -350,7 +350,7 @@ Web组件检测到白屏时会触发回调。
 
 type OnCameraCaptureStateChangeCallback = (event: CameraCaptureStateChangeInfo) => void
 
-当页面摄像设备状态发生改变时触发此回调。
+当网页摄像头状态发生改变时触发此回调。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -364,7 +364,7 @@ type OnCameraCaptureStateChangeCallback = (event: CameraCaptureStateChangeInfo) 
 
 type OnMicrophoneCaptureStateChangeCallback = (event: MicrophoneCaptureStateChangeInfo) => void
 
-当页面麦克风状态发生改变时触发此回调。
+当网页麦克风状态发生改变时触发此回调。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 

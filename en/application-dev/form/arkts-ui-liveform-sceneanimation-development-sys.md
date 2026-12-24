@@ -5,9 +5,9 @@
 <!--Designer: @cx983299475-->
 <!--Tester: @mahailong123456-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=194c32c9600be375249b1b1fdce08370070d8615 translatedAt=2026-12-03T00:59:11.224Z nl=2 -->
+<!-- md-trans-meta sourceCommit=8f2c4cc6cfb136028dcae0f2746442b04e19c6c8 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
-For details about the development guidelines of scene-based widgets, see [Developing a Scene-based Widget](arkts-ui-liveform-sceneanimation-development.md). For system applications, scene-based widgets provide two extended capabilities: gesture suspension configuration and long-term widget activation.
+Scene-based widgets are supported since API version 20. For development guidance, see [Developing a Scene-based Widget](arkts-ui-liveform-sceneanimation-development.md). For system applications, scene-based widgets provide two additional capabilities: **disabling gestures** and **keeping a widget active for an extended period**.
 
 ## Gesture Suspension Configuration
 For [scene-based interactive cards](arkts-ui-liveform-sceneanimation-development.md), operations such as long-pressing and dragging on the home screen will interrupt the current animation, causing the card to revert to the inactive state. However, system applications can cancel this limitation by configuring [disabledDesktopBehaviors](arkts-ui-widget-configuration.md#sceneanimationparams-field) in the **form_config.json** file, ensuring smooth animations within the interactive target of the activated card. If no configuration is performed, the system does not intercept any valid gesture operations on the home screen by default. Once gestures are intercepted, the corresponding gesture events are handled by the LiveFormExtensionAbility.
@@ -51,12 +51,12 @@ When the system updates the key state information of a widget, it sends the widg
 |stopOverflow|The widget exits the animation.|
 |startSwipe|The user triggers a horizontal swipe gesture on the home screen.|
 |endSwipe|The user completes the horizontal swipe gesture on the home screen.|
-|extensionready|The widget's state has been switched.|
+|extensionReady|The widget's state has been switched.|
 |longPress|The user triggers a long-press gesture on the widget, and the system is about to display the widget's long-press menu.|
 
 ### Constraints
 
-In addition to [animation request constraints](arkts-ui-liveform-sceneanimation-development.md#parameter-request), the following limitations apply once an interactive widget enters the long-term activated state:
+In addition to [animation request constraints](arkts-ui-liveform-sceneanimation-development.md#animation-request), the following limitations apply once an interactive widget enters the long-term activated state:
 1. The system allows a maximum of five widgets in active state at a time. If more than five widgets are in active state, the widget that first switched to the active state will be deactivated.
 2. After an interactive widget successfully requests an animation, the current widget's animation will be interrupted and the widget will switch to the inactive state if any of the following conditions are met:
    - The [cancelOverflow](../reference/apis-form-kit/js-apis-app-form-formProvider.md#formprovidercanceloverflow20) API is called to cancel the animation.

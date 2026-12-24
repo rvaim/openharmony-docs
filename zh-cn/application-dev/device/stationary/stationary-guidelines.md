@@ -4,7 +4,7 @@
 <!--Owner: @dilligencer-->
 <!--Designer: @osmanthusblossom-->
 <!--Tester: @judan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 
 ## 场景介绍

@@ -49,13 +49,13 @@ target_link_libraries(entry PUBLIC libohavsession.so)
    OH_AVSession_Activate(avsession);
    ```
  
-   `AVSession_Type`包含如下四种类型：
+   `AVSession_Type`包含如下五种类型：
  
    - SESSION_TYPE_AUDIO
    - SESSION_TYPE_VIDEO
    - SESSION_TYPE_VOICE_CALL 
    - SESSION_TYPE_VIDEO_CALL
-
+   - SESSION_TYPE_PHOTO
 
 2. 应用内播放对应的媒体资源时，同步设置媒体元数据信息。
 
@@ -197,8 +197,7 @@ target_link_libraries(entry PUBLIC libohavsession.so)
 
 - [媒体会话——提供方（C/C++）（API13）](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/BasicFeature/Media/AVSession/MediaProvider)
 
-## 相关主题推荐
+## 相关资源
 
 - [媒体会话提供方(ArkTS)](using-avsession-developer.md)
 - [应用接入AVSession场景介绍](avsession-access-scene.md)
-- [AVSession Kit指南配套示例代码](avsession-kit-samples.md)

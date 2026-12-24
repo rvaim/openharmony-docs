@@ -2,10 +2,10 @@
 <!--Kit: Mechanic Kit-->
 <!--Subsystem: Mechanic-->
 <!--Owner: @qxqxqxqxqx-->
-<!--Designer: @peter_1024-->
+<!--Designer: @peter__1024-->
 <!--Tester: @Aullar-->
-<!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=7a8f3f74f6fa8e0d7bd6e3d3ab9a0ba6dcc13e39 translatedAt=2026-11-03T09:17:02.335Z pushedAt=2026-11-03T09:17:02.335Z nl=1 -->
+<!--Adviser: @hu-zhiqiang1-->
+<!-- md-trans-meta sourceCommit=e6c435b5ffcc996df76a573fe119c0c28885e54e translatedAt=2026-12-11T06:36:43.404Z nl=1 -->
 
 Mechanic Manager is supported since API version 20, offering richer photography experiences with professional features such as object tracking and automatic composition for applications (including third-party applications).
 
@@ -244,5 +244,5 @@ To ensure proper functioning of Mechanic Manager, perform the following steps fo
 
 **Test Result Description**
 
-- If a list containing all mechanic device is returned after `getAttachedMechDevices` is called, the device identification is normal.
+- If a list containing all mechanic devices is returned after `getAttachedMechDevices` is called, the device identification is normal.
 - If **true** is returned after `getCameraTrackingEnabled` is called, the object tracking photography function is successfully enabled. After the application opens the camera, when a face appears on the screen, the device will rotate to follow the face.

@@ -5,7 +5,7 @@
 <!--Designer: @fenglinbailu-->
 <!--Tester: @liuli0427-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=75a7d62c0702c21a06ca0119552a942305a023cc translatedAt=2026-09-03T03:53:30.367Z pushedAt=2026-09-07T08:56:56.473Z -->
+<!-- md-trans-meta sourceCommit=deba8763949f150991040eef39d4ffdc1e1485b5 translatedAt=2026-12-23T03:10:27.095Z pushedAt=2026-12-23T06:47:03.196Z nl=1 -->
 
 The **Divider** component is used to separate content blocks and content elements.
 
@@ -13,7 +13,7 @@ The **Divider** component is used to separate content blocks and content element
 >
 >  This component is supported since API version 7. Updates will be marked with a superscript to indicate their earliest API version.
 >
->  If the divider appears with inconsistent thickness or becomes invisible, follow the instructions in [FAQs](./ts-universal-attributes-pixelRoundForComponent.md#faqs).
+>  If the divider appears with inconsistent thickness or becomes invisible, follow the instructions in the FAQs in [Component-Level Pixel Rounding](./ts-universal-attributes-pixelRoundForComponent.md).
 
 ## Child Components
 
@@ -79,7 +79,7 @@ Sets the stroke width of the divider. This attribute can be dynamically set usin
 
 > **NOTE**
 > - The width of the divider cannot be in percentage.
-> - When a horizontal divider is used, **strokeWidth** controls the height, and its priority is lower than that of the universal attribute [height](ts-universal-attributes-size.md#height). When a vertical divider is used, **strokeWidth** controls the width, and its priority is lower than that of the universal attribute [width](ts-universal-attributes-size.md#width).
+> - When a horizontal divider is used, **strokeWidth** controls the height, and its priority is lower than that of the universal attribute [height()](ts-universal-attributes-size.md#height). When a vertical divider is used, **strokeWidth** controls the width, and its priority is lower than that of the universal attribute [width()](ts-universal-attributes-size.md#width).
 > - If the size exceeds the value set by the universal attribute, the divider is clipped based on the universal attribute.
 > - If the divider is not displayed due to 1-pixel rounding on the device hardware, 2 pixels are recommended.
 
@@ -93,7 +93,7 @@ Sets the stroke width of the divider. This attribute can be dynamically set usin
 
 | Name| Type                      | Mandatory| Description                                                        |
 | ------ | -------------------------- | ---- | ------------------------------------------------------------ |
-| value  | number&nbsp;\|&nbsp;string | Yes   | Stroke width of the divider.<br/>Default value: **1px**  <br />Invalid values are treated as the default value. <br/>Unit: vp |
+| value  | number&nbsp;\|&nbsp;string | Yes   | Stroke width of the divider.<br/>Default value: **1px**  <br />Invalid values are treated as the default value. <br/>Default unit: vp<br/>For the string type, a [pixel unit](ts-pixel-units.md) (for example, '10px' and '10vp') can be explicitly specified. If no unit is specified, the default unit vp is used (for example, '10' is equivalent to 10vp). Percentage is not supported. |
 
 ### lineCap
 

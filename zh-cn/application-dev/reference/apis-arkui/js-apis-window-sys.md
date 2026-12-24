@@ -258,7 +258,7 @@ import { window } from '@kit.ArkUI';
 
 > **说明：**
 >
-> <!--RP4--><!--RP4End-->从API version 9开始支持，从API version 26.0.0开始废弃，无替代接口。
+> <!--RP4--><!--RP4End-->从API version 9开始支持，从API版本26.0.0开始废弃，无替代接口。
 
 **系统接口：** 此接口为系统接口。
 
@@ -266,8 +266,8 @@ import { window } from '@kit.ArkUI';
 
 | 名称       | 值   | 说明                          |
 | ---------- | ---- | ----------------------------- |
-| WINDOW_LAYOUT_MODE_CASCADE<sup>(deprecated)</sup>  | 0    | 表示使用层叠布局模式。层叠布局下，多个自由窗口层叠放置，以Z轴次序区分。<br>**说明：** <!--RP4--><!--RP4End-->从API version 9开始支持，从API version 26.0.0开始废弃，无替代枚举。|
-| WINDOW_LAYOUT_MODE_TILE<sup>(deprecated)</sup> | 1    | 表示使用平铺布局模式。平铺布局下，新打开的应用窗口出现在最右侧。<br>**说明：** <!--RP4--><!--RP4End-->从API version 9开始支持，从API version 26.0.0开始废弃，无替代枚举。|
+| WINDOW_LAYOUT_MODE_CASCADE<sup>(deprecated)</sup>  | 0    | 表示使用层叠布局模式。层叠布局下，多个自由窗口层叠放置，以Z轴次序区分。<br>**说明：** <!--RP4--><!--RP4End-->从API version 9开始支持，从API版本26.0.0开始废弃，无替代枚举。|
+| WINDOW_LAYOUT_MODE_TILE<sup>(deprecated)</sup> | 1    | 表示使用平铺布局模式。平铺布局下，新打开的应用窗口出现在最右侧。<br>**说明：** <!--RP4--><!--RP4End-->从API version 9开始支持，从API版本26.0.0开始废弃，无替代枚举。|
 
 ## window.minimizeAll<sup>9+</sup>
 minimizeAll(id: number, callback: AsyncCallback&lt;void&gt;): void
@@ -1149,6 +1149,64 @@ try {
 }
 ```
 
+## window.getAllWindowInfo
+
+getAllWindowInfo(): Promise&lt;Array&lt;WindowInfo&gt;&gt;
+
+获取所有窗口信息，包括应用窗口和系统窗口。使用Promise异步回调。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Window.SessionManager
+
+**返回值：**
+
+| 类型 | 说明 |
+| ------------------- | ----------------------- |
+| Promise&lt;Array&lt;[WindowInfo](arkts-apis-window-i.md#windowinfo18)&gt;&gt; | Promise对象，返回窗口的相关信息。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[窗口错误码](errorcode-window.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | ------------------------------ |
+| 202     | Permission verification failed. A non-system application calls a system API. |
+| 801     | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
+| 1300003 | This window manager service works abnormally. Possible cause: Internal task error. |
+
+**示例：**
+
+```ts
+import { window } from '@kit.ArkUI';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  let promise = window.getAllWindowInfo();
+  promise.then((data) => {
+    data.forEach((windowInfo) => {
+      console.info(`rect=${JSON.stringify(windowInfo.rect)}`);
+      console.info(`bundleName=${windowInfo.bundleName}`);
+      console.info(`abilityName=${windowInfo.abilityName}`);
+      console.info(`windowId=${windowInfo.windowId}`);
+      console.info(`windowStatusType=${windowInfo.windowStatusType}`);
+      console.info(`isFocused=${windowInfo.isFocused}`);
+      console.info(`globalDisplayRect=${JSON.stringify(windowInfo.globalDisplayRect)}`);
+      console.info(`displayId=${windowInfo.displayId}`);
+      console.info(`globalRect=${JSON.stringify(windowInfo.globalRect)}`);
+    });
+  }).catch((err: BusinessError) => {
+    console.error(`Failed. Cause code: ${err.code}, message: ${err.message}`);
+  });
+} catch (exception) {
+  console.error(`Panic. Cause code: ${exception.code}, message: ${exception.message}`);
+}
+```
+
 ## window.getTopNavDestinationName<sup>20+</sup>
 
 getTopNavDestinationName(windowId: number): Promise&lt;string&gt;
@@ -1418,6 +1476,169 @@ export default class EntryAbility extends UIAbility {
 }
 ```
 
+## window.moveById
+
+moveById(windowId: number, x: number, y: number): Promise&lt;void&gt;
+
+移动指定窗口到目标位置。使用Promise异步回调。
+
+> **说明：**
+>
+> - 主窗处于自由悬浮窗口模式（即窗口模式为window.WindowStatusType.FLOATING）时，在非[自由窗口](../../windowmanager/window-terminology.md#freeform-window自由窗口)状态下调用不生效不报错。
+> - [自由窗口](../../windowmanager/window-terminology.md#freeform-window自由窗口)状态下，若主窗口或子窗口的标题栏移出屏幕可视区域，系统将自动回弹窗口，确保标题栏保持可见。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Window.SessionManager
+
+**需要权限：** [ohos.permission.CONTROL_DEVICE](../../security/AccessToken/restricted-permissions.md#ohospermissioncontrol_device)
+
+**参数：**
+
+| 参数名          | 类型   | 必填  | 说明                    |
+| -------------- | ------ | ----- | ----------------------- |
+| windowId | number | 是    | 目标窗口的ID。该参数应为非负整数。 |
+| x | number | 是    | 窗口在x轴方向移动到的坐标位置，以屏幕左上角为原点，单位为px，值为正表示在原点右侧，值为负表示在原点左侧。该参数仅支持整数输入，浮点数输入将向下取整。 |
+| y | number | 是    | 窗口在y轴方向移动到的坐标位置，以屏幕左上角为原点，单位为px，值为正表示在原点下方，值为负表示在原点上方。该参数仅支持整数输入，浮点数输入将向下取整。 |
+
+**返回值：**
+
+| 类型                | 说明                      |
+| ------------------- | ------------------------- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[窗口错误码](errorcode-window.md)。
+
+| 错误码ID | 错误信息                                      |
+| ------- | --------------------------------------------- |
+| 201     | Permission verification failed. The application does not have the permission required to call the API. |
+| 202     | Permission verification failed. A non-system application calls a system API. |
+| 1300002 | This window state is abnormal. Possible cause: Failed to find specified window by id. |
+| 1300003 | This window manager service works abnormally. |
+| 1300010 | The operation in the current window status is invalid. Possible cause: The window status is not FLOATING. |
+
+**示例：**
+
+```ts
+// EntryAbility.ets
+import { UIAbility } from '@kit.AbilityKit';
+import { window } from '@kit.ArkUI';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+export default class EntryAbility extends UIAbility {
+  // ...
+  onWindowStageCreate(windowStage: window.WindowStage): void {
+    console.info('onWindowStageCreate');
+    windowStage.loadContent('pages/Index', (err: BusinessError) => {
+      if (err.code) {
+        console.error(`Failed to load content for main window. Cause code: ${err.code}, message: ${err.message}`);
+        return;
+      }
+      let mainWindow = windowStage.getMainWindowSync();
+      try {
+        window.moveById(mainWindow.getWindowProperties().id, 100, 150).then(() => {
+          console.info('Succeeded in moving window.');
+        }).catch((err: BusinessError) => {
+          console.error(`Failed to move window. Cause code: ${err.code}, message: ${err.message}`);
+        });
+      } catch (exception) {
+        console.error(`Failed to move window. Cause code: ${exception.code}, message: ${exception.message}`);
+      }
+    });
+  }
+}
+```
+
+## window.resizeById
+
+resizeById(windowId: number, width: number, height: number): Promise&lt;void&gt;
+
+基于窗口左上角顶点改变指定窗口大小。使用Promise异步回调。
+
+该接口设置的宽度与高度受到以下规则的限制约束：
+
+若所设置的窗口宽/高尺寸小于窗口最小宽/高限制值，则窗口最小宽/高限制值生效，系统窗口和全局悬浮窗设置最小值不受窗口最小宽/高限制值限制。
+
+若所设置的窗口宽/高尺寸大于窗口最大宽/高限制值，则窗口最大宽/高限制值生效。
+
+> **说明：**
+>
+> 在非[自由窗口](../../windowmanager/window-terminology.md#freeform-window自由窗口)状态下，主窗口调用不生效。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Window.SessionManager
+
+**需要权限：** [ohos.permission.CONTROL_DEVICE](../../security/AccessToken/restricted-permissions.md#ohospermissioncontrol_device)
+
+**参数：**
+
+| 参数名          | 类型   | 必填  | 说明                    |
+| -------------- | ------ | ----- | ----------------------- |
+| windowId | number | 是    | 目标窗口的ID。该参数应为非负整数。 |
+| width | number | 是    | 目标窗口的宽度，单位为px，该参数仅支持整数输入，浮点数输入将向下取整，负值为非法参数。 |
+| height | number | 是    | 目标窗口的高度，单位为px，该参数仅支持整数输入，浮点数输入将向下取整，负值为非法参数。 |
+
+**返回值：**
+
+| 类型                | 说明                      |
+| ------------------- | ------------------------- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[窗口错误码](errorcode-window.md)。
+
+| 错误码ID | 错误信息                                      |
+| ------- | --------------------------------------------- |
+| 201     | Permission verification failed. The application does not have the permission required to call the API. |
+| 202     | Permission verification failed. A non-system application calls a system API. |
+| 1300002 | This window state is abnormal. Possible cause: Failed to find specified window by id. |
+| 1300003 | This window manager service works abnormally. |
+| 1300010 | The operation in the current window status is invalid. Possible cause: The window status is not FLOATING. |
+
+**示例：**
+
+```ts
+// EntryAbility.ets
+import { UIAbility } from '@kit.AbilityKit';
+import { window } from '@kit.ArkUI';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+export default class EntryAbility extends UIAbility {
+  // ...
+  onWindowStageCreate(windowStage: window.WindowStage): void {
+    console.info('onWindowStageCreate');
+    windowStage.loadContent('pages/Index', (err: BusinessError) => {
+      if (err.code) {
+        console.error(`Failed to load content for main window. Cause code: ${err.code}, message: ${err.message}`);
+        return;
+      }
+      let mainWindow = windowStage.getMainWindowSync();
+      try {
+        window.resizeById(mainWindow.getWindowProperties().id, 50, 50).then(() => {
+          console.info('Succeeded in resizing window.');
+        }).catch((err: BusinessError) => {
+          console.error(`Failed to resize window. Cause code: ${err.code}, message: ${err.message}`);
+        });
+      } catch (exception) {
+        console.error(`Failed to resize window. Cause code: ${exception.code}, message: ${exception.message}`);
+      }
+    });
+  }
+}
+```
+
 ## window.setWindowLayoutMode<sup>(deprecated)</sup>
 setWindowLayoutMode(mode: WindowLayoutMode, callback: AsyncCallback&lt;void&gt;): void
 
@@ -1425,7 +1646,7 @@ setWindowLayoutMode(mode: WindowLayoutMode, callback: AsyncCallback&lt;void&gt;)
 
 > **说明：**
 >
-> <!--RP4--><!--RP4End-->从API version 9开始支持，从API version 26.0.0开始废弃，无替代接口。
+> <!--RP4--><!--RP4End-->从API version 9开始支持，从API版本26.0.0开始废弃，无替代接口。
 
 **系统接口：** 此接口为系统接口。
 
@@ -1474,7 +1695,7 @@ setWindowLayoutMode(mode: WindowLayoutMode): Promise&lt;void&gt;
 
 > **说明：**
 >
-> <!--RP4--><!--RP4End-->从API version 9开始支持，从API version 26.0.0开始废弃，无替代接口。
+> <!--RP4--><!--RP4End-->从API version 9开始支持，从API版本26.0.0开始废弃，无替代接口。
 
 **系统接口：** 此接口为系统接口。
 
@@ -2036,7 +2257,7 @@ detachLayoutToParentWindow(): Promise&lt;void&gt;
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------------------- |
-| 801     | Capability not supported. Function detachLayoutToParentWindow can not work correctly due to limited device capabilities.|
+| 801     | Capability not supported. Function detachLayoutToParentWindow cannot work correctly due to limited device capabilities.|
 | 202     | Permission verification failed. A non-system application calls a system API. |
 | 1300002 | This window state is abnormal. Possible cause: 1. The window is not created or destroyed; 2. Internal task error.|
 | 1300003 | This window manager service works abnormally.|
@@ -4366,7 +4587,7 @@ setForbidSplitMove(isForbidSplitMove: boolean, callback: AsyncCallback&lt;void&g
 
 > **说明：**
 >
-> <!--RP4--><!--RP4End-->从API version 9开始支持，从API version 26.0.0开始废弃，无替代接口。
+> <!--RP4--><!--RP4End-->从API version 9开始支持，从API版本26.0.0开始废弃，无替代接口。
 
 **系统接口：** 此接口为系统接口。
 
@@ -4435,7 +4656,7 @@ setForbidSplitMove(isForbidSplitMove: boolean): Promise&lt;void&gt;
 
 > **说明：**
 >
-> <!--RP4--><!--RP4End-->从API version 9开始支持，从API version 26.0.0开始废弃，无替代接口。
+> <!--RP4--><!--RP4End-->从API version 9开始支持，从API版本26.0.0开始废弃，无替代接口。
 
 **系统接口：** 此接口为系统接口。
 

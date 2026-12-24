@@ -47,6 +47,8 @@
 - 仅限于API version 18及以上版本设备。
 
 - 双端设备登录同账号的场景下，支持相同或不同bundleName的应用间协同；非同账号场景下，系统侧会校验应用AppID，仅支持相同AppID的应用间协同。
+
+- 从Phone等设备向Car设备发起协同连接时，默认连接Car设备中控屏所在用户空间的应用，不支持指定副驾屏、后排屏等其它用户空间的应用作为协同连接目标。
 <!--Del-->
 - 字节流、图片以及传输流的能力仅支持系统应用。
 <!--DelEnd-->
@@ -68,7 +70,7 @@
 ### 搭建环境
 
 1. 在PC上安装[DevEco Studio](https://developer.huawei.com/consumer/cn/download/deveco-studio)，要求版本在4.1及以上。
-2. 将public-SDK更新到API 18或以上<!--Del-->，更新SDK的具体操作可参见[更新指南](../tools/openharmony-sdk-upgrade-assistant.md)<!--DelEnd-->。
+2. 将public-SDK更新到API 18或以上。
 3. 用USB线缆将任意一台调试设备（设备A或者设备B）连接到PC。
 4. 打开设备A和设备B的Wi-Fi和蓝牙。如果登录同一个华为账号，则设备间会进行自组网；非同账号环境下，需先通过[设备发现](devicemanager-guidelines.md#设备发现开发指导)和[设备绑定](devicemanager-guidelines.md#设备绑定开发指导)建立可信关系以完成组网。
 
@@ -140,7 +142,6 @@ import {abilityConnectionManager, distributedDeviceManager } from '@kit.Distribu
 let dmClass: distributedDeviceManager.DeviceManager;
 
 function initDmClass(): void {
-  // 其中createDeviceManager接口为系统API
   try {
     dmClass = distributedDeviceManager.createDeviceManager('com.example.remotephotodemo');
   } catch (err) {
@@ -197,7 +198,7 @@ createSession(): void {
   let context = this.getUIContext().getHostContext();
   try {
     this.sessionId = abilityConnectionManager.createAbilityConnectionSession('collabTest', context, peerInfo, connectOption);
-    hilog.info(0x0000, 'testTag', 'createSession sessionId is', this.sessionId);
+    hilog.info(0x0000, 'testTag', 'createSession sessionId is %{public}s', `${this.sessionId}`);
     abilityConnectionManager.connect(this.sessionId).then((connectResult) => {
       if (!connectResult.isConnected) {
         hilog.error(0x0000, 'testTag', 'connect failed');
@@ -207,7 +208,7 @@ createSession(): void {
       hilog.error(0x0000, 'testTag', 'connect failed');
     })
   } catch (error) {
-    hilog.error(0x0000, 'testTag', error);
+    hilog.error(0x0000, 'testTag', 'createSession failed: %{public}s', JSON.stringify(error));
   }
 }
 ```
@@ -252,7 +253,7 @@ createSessionFromWant(collabParam: Record<string, Object>): number {
   try {
     sessionId = abilityConnectionManager.createAbilityConnectionSession('collabTest', this.context, peerInfo, options);
   } catch (error) {
-    console.error(error);
+    console.error(TAG + 'createSession failed: ' + JSON.stringify(error));
   }
   return sessionId;
 }

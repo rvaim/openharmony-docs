@@ -124,7 +124,7 @@ In this example, as shown in Figure 5 and Figure 6, the frame freezing issue lie
 
 - **Preceding flows Slice** indicates the associated frame in Render Service.
 
-In the following figure that shows the expanded application lanes, there are two lanes with the same name and PID. The first lane indicates the thread usage, and the second lane indicates the call stack in the thread. Based on the trace data of the time corresponding to the janky frame, it can be discerned that the FlushLayoutTask, which re-measures and lays out items, is time consuming. A closer look reveals that Layout[Gird] takes the longest time. Therefore, it is safe to conclude that the frame freezing can be ascribed to the gird layout processing logic being too complex or inefficient.
+In the following figure that shows the expanded application lanes, there are two lanes with the same name and PID. The first lane indicates the thread usage, and the second lane indicates the call stack in the thread. Based on the trace data of the time corresponding to the janky frame, it can be discerned that the FlushLayoutTask, which re-measures and lays out items, is time consuming. A closer look reveals that Layout[Grid] takes the longest time. Therefore, it is safe to conclude that the frame freezing can be ascribed to the grid layout processing logic being too complex or inefficient.
 
 **Figure 8** Application layout drawing trace data
 

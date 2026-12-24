@@ -33,8 +33,8 @@
 ### 核心接口类型
 
 - **[DeviceKey](#devicekey)**：设备关键信息接口，包含设备ID类型、设备ID、设备用户ID和设备子身份资料ID。
-- **[DeviceStatus](#devicestatus)**：设备状态接口，包含设备密钥、设备用户名、设备型号、设备名称、在线状态、支持的服务ID列表和设备子身份资料名称。
-- **[TemplateStatus](#templatestatus)**：模板状态接口，包含模板ID、实时数据标识、有效性标识、本地用户ID、添加时间、支持的服务ID列表和设备状态。
+- **[DeviceStatus](#devicestatus)**：设备状态接口，包含设备密钥、设备用户名、设备型号、设备名称、在线状态、支持的服务ID列表、设备子身份资料名称和设备支持的最大认证信任等级。
+- **[TemplateStatus](#templatestatus)**：模板状态接口，包含模板ID、实时数据标识、有效性标识、本地用户ID、添加时间、支持的服务ID列表、设备状态和认证可信等级。
 - **[ContinuousAuthParam](#continuousauthparam)**：持续认证参数接口。
 - **[DeviceSelectResult](#deviceselectresult)**：设备选择结果接口。
 - **[PasscodePromptParams](#passcodepromptparams)**：通行码输入请求的参数接口。
@@ -58,6 +58,7 @@
 
 使用companionDeviceAuth模块的典型流程如下：
 
+<!--no-check-->
 ```ts
 // 以下为阐述调用逻辑的伪代码，仅提供步骤说明，不提供详细的可执行代码。
 // 1. 获取状态监听器。
@@ -175,7 +176,7 @@ import { companionDeviceAuth } from '@kit.UserAuthenticationKit';
 
 ## DeviceStatus
 
-设备状态信息。用于描述伴随设备的当前状态，包括设备业务标识、用户名、型号信息、设备名、在线状态、支持的业务ID列表以及设备子身份资料名称等。
+设备状态信息。用于描述伴随设备的当前状态，包括设备业务标识、用户名、型号信息、设备名、在线状态、支持的业务ID列表、设备子身份资料名称以及设备支持的最大认证信任等级等。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -192,10 +193,11 @@ import { companionDeviceAuth } from '@kit.UserAuthenticationKit';
 | isOnline | boolean | 否 | 否 | 设备在线状态。true表示设备处于在线状态，可以与主设备通信；false表示设备处于离线状态，无法进行认证交互。 |
 | supportedBusinessIds | number[] | 否 | 否 | 设备支持的业务ID列表。表示该设备支持的业务场景范围，如解锁锁屏、解锁应用锁等。不同设备因认证安全性差异，支持的业务范围不同。 |
 | deviceSubProfileName | string | 否 | 是 | 设备子身份资料名称。对应分布式账号的昵称，作为设备上前台子身份资料的显示名称，用于在设备选择界面展示。<br>**默认值：** ""<br>**起始版本：** 26.0.1 |
+| maxAuthTrustLevel | [userAuth.AuthTrustLevel](js-apis-useriam-userauth.md#authtrustlevel8) | 否 | 是 | 设备支持的最大认证信任等级。取值为ATL1（10000）、ATL2（20000）、ATL3（30000）或ATL4（40000）。等级越高，表示认证安全性越强。设备未上报该字段时，该字段不存在。<br>**起始版本：** 26.1.0 |
 
 ## TemplateStatus
 
-用于描述已注册的伴随设备认证模板的完整状态信息，包括模板ID、数据确认状态、有效性、用户ID、添加时间、支持的业务范围以及关联的设备状态等。
+用于描述已注册的伴随设备认证模板的完整状态信息，包括模板ID、数据确认状态、有效性、用户ID、添加时间、支持的业务范围、关联的设备状态以及伴随设备当前能达到的最高认证可信等级等。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -210,8 +212,9 @@ import { companionDeviceAuth } from '@kit.UserAuthenticationKit';
 | isValid | boolean | 否 | 否 | 模板有效性。true表示模板有效，可用于认证；false表示模板无效，可能已被删除或失效，无法用于认证。 |
 | localUserId | number | 否 | 否 | 本地用户ID。主设备上与该模板关联的用户标识，为非负整数。 |
 | addedTime | Date | 否 | 否 | 模板添加时间，类型为Date对象。 |
-| enabledBusinessIds | number[] | 否 | 否 | 支持的业务ID列表。该模板已启用的业务场景范围，可通过[updateEnabledBusinessIds](#companiondeviceauthupdateenabledbusinessids)接口更新。 |
+| enabledBusinessIds | number[] | 否 | 否 | 支持的业务ID列表。该模板已启用的业务场景范围，可通过[updateEnabledBusinessIds()](#companiondeviceauthupdateenabledbusinessids)接口更新。 |
 | deviceStatus | [DeviceStatus](#devicestatus) | 否 | 否 | 设备状态信息。与该模板关联的伴随设备的当前状态，包括在线状态、设备名等。 |
+| authTrustLevel | [userAuth.AuthTrustLevel](js-apis-useriam-userauth.md#authtrustlevel8) | 否 | 是 | 伴随设备当前能达到的最高认证可信等级。值为ATL1（10000）、ATL2（20000）、ATL3（30000）或ATL4（40000），等级越高表示认证安全性越强。<br>**起始版本：** 26.1.0 |
 
 ## TemplateStatusCallback
 
@@ -284,7 +287,7 @@ type AvailableDeviceStatusCallback = (deviceStatusList: DeviceStatus[]) => void
 
 ## StatusMonitor
 
-状态监听器对象。用于监听或获取模板状态、持续认证状态、可添加设备状态等信息。通过[getStatusMonitor](#companiondeviceauthgetstatusmonitor)获取此对象。
+状态监听器对象。用于监听或获取模板状态、持续认证状态、可添加设备状态等信息。通过[getStatusMonitor()](#companiondeviceauthgetstatusmonitor)获取此对象。
 
 **系统能力：** SystemCapability.UserIAM.UserAuth.CompanionDeviceAuth
 
@@ -569,9 +572,7 @@ import { userAuth } from '@kit.UserAuthenticationKit';
 const localUserId = 100;
 try {
   const statusMonitor = companionDeviceAuth.getStatusMonitor(localUserId);
-  const continuousAuthParam: companionDeviceAuth.ContinuousAuthParam = {
-    templateId: new Uint8Array([])
-  };
+  const continuousAuthParam: companionDeviceAuth.ContinuousAuthParam = {};
   const handler = (isAuthPassed: boolean, authTrustLevel?: userAuth.AuthTrustLevel): void => {
     console.info('continuous auth changed');
     console.info(`isAuthPassed: ${isAuthPassed}`);
@@ -624,9 +625,7 @@ import { userAuth } from '@kit.UserAuthenticationKit';
 const localUserId = 100;
 try {
   const statusMonitor = companionDeviceAuth.getStatusMonitor(localUserId);
-  const continuousAuthParam: companionDeviceAuth.ContinuousAuthParam = {
-    templateId: new Uint8Array([])
-  };
+  const continuousAuthParam: companionDeviceAuth.ContinuousAuthParam = {};
   const handler = (isAuthPassed: boolean, authTrustLevel?: userAuth.AuthTrustLevel): void => {
     console.info('continuous auth changed');
     console.info(`isAuthPassed: ${isAuthPassed}`);
@@ -669,7 +668,7 @@ getStatusMonitor(localUserId: number): StatusMonitor
 
 | 类型 | 说明 |
 | --------------------------------- | ------------------------------ |
-| [StatusMonitor](#statusmonitor) | 状态监听器对象。可用于查询模板状态（[getTemplateStatus](#gettemplatestatus)）、订阅模板变化（[onTemplateChange](#ontemplatechange)）、订阅可添加设备变化（[onAvailableDeviceChange](#onavailabledevicechange)）、订阅持续认证状态（[onContinuousAuthChange](#oncontinuousauthchange)）等操作。 |
+| [StatusMonitor](#statusmonitor) | 状态监听器对象。可用于查询模板状态（[getTemplateStatus()](#gettemplatestatus)）、订阅模板变化（[onTemplateChange()](#ontemplatechange)）、订阅可添加设备变化（[onAvailableDeviceChange()](#onavailabledevicechange)）、订阅持续认证状态（[onContinuousAuthChange()](#oncontinuousauthchange)）等操作。 |
 
 **错误码：**
 
@@ -691,9 +690,7 @@ import { userAuth } from '@kit.UserAuthenticationKit';
 const localUserId = 100;
 try {
   const statusMonitor = companionDeviceAuth.getStatusMonitor(localUserId);
-  const continuousAuthParam: companionDeviceAuth.ContinuousAuthParam = {
-    templateId: new Uint8Array([])
-  };
+  const continuousAuthParam: companionDeviceAuth.ContinuousAuthParam = {};
   const handler = (isAuthPassed: boolean, authTrustLevel?: userAuth.AuthTrustLevel): void => {
     console.info('continuous auth changed');
     console.info(`isAuthPassed: ${isAuthPassed}`);
@@ -786,6 +783,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
   companionDeviceAuth.registerDeviceSelectCallback((purpose) => {
+    // 实际使用时，设备ID、设备用户ID和设备子身份资料ID可通过onAvailableDeviceChange订阅返回的DeviceStatus.deviceKey获取
     const addDeviceId = 'addDeviceId'; // 用于添加模板的设备ID
     const otherDeviceId = 'otherDeviceId'; // 用于认证的设备ID
     const addDeviceUserId = 100; // 添加模板设备的用户ID
@@ -875,7 +873,7 @@ updateEnabledBusinessIds(templateId: Uint8Array, enabledBusinessIds: number[]): 
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------------------ | ---------- | ---- | ------------------------ |
-| templateId | Uint8Array | 是 | 目标模板ID。要更新业务范围的模板的唯一标识，可通过[getTemplateStatus](#gettemplatestatus)获取。 |
+| templateId | Uint8Array | 是 | 目标模板ID。要更新业务范围的模板的唯一标识，可通过[getTemplateStatus()](#gettemplatestatus)获取。 |
 | enabledBusinessIds | number[] | 是 | 模板支持的业务ID集合。要启用的业务场景列表，如[BusinessId.DEFAULT]。不同业务ID对应不同的认证场景，应用可根据业务需求配置（厂商自定义业务ID需 ≥ 10000）。 |
 
 **返回值：**
@@ -901,7 +899,8 @@ updateEnabledBusinessIds(templateId: Uint8Array, enabledBusinessIds: number[]): 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-const templateId = new Uint8Array([1, 2, 3]);
+// 示例模板ID（8个0字节），实际使用时需通过getTemplateStatus()获取模板ID
+const templateId = new Uint8Array(8);
 companionDeviceAuth.updateEnabledBusinessIds(templateId, [companionDeviceAuth.BusinessId.DEFAULT])
   .then(() => {
     console.info('business scope updated');

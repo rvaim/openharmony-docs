@@ -5,7 +5,7 @@
 <!--Designer: @hp_guo-->
 <!--Tester: @lpw_work-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=716304dd0f214493c61a62f4ca83a3f10fd2771c translatedAt=2026-11-03T05:42:35.523Z pushedAt=2026-11-03T12:08:25.568Z nl=1 -->
+<!-- md-trans-meta sourceCommit=ec3c02064e5f3d197833d5744c1b5882599edecb translatedAt=2026-12-09T02:10:12.604Z pushedAt=2026-12-11T01:56:18.029Z nl=1 -->
 
 This module provides Wi-Fi management capabilities for enterprise devices, including querying the Wi-Fi enabling status, configuring Wi-Fi connections, and managing the Wi-Fi list.
 
@@ -1029,6 +1029,160 @@ try {
   console.info(`Succeeded in turning off Wi-Fi.`);
 } catch (err) {
   console.error(`Failed to turn off Wi-Fi. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## wifiManager.addAllowedHotspotClientList
+
+addAllowedHotspotClientList(macAddresses: Array\<string\>): void
+
+Adds the MAC address allowlist of clients that are allowed to connect to this device's Wi-Fi hotspot. When the allowlist is empty, clients with any MAC address are allowed to connect to the Wi-Fi hotspot shared by this device. After the allowlist is added, only the devices corresponding to the MAC addresses in the allowlist are allowed to connect to the Wi-Fi hotspot shared by this device. The allowlist policy takes effect dynamically. For example, after a MAC address is added to the allowlist, the client with the corresponding MAC address can connect to the Wi-Fi hotspot shared by this device. This API is applicable to enterprise network sharing control scenarios, for example, restricting the Wi-Fi hotspot enabled on an employee device to be connectable only by enterprise-authorized devices, preventing unauthorized devices from accessing the network and ensuring enterprise network security.
+
+> **NOTE**
+>
+> In multiple MDM application scenarios, follow the [merge](../../mdm/mdm-kit-multi-mdm.md#rule-4-policy-merging) rule.
+
+**Since:** 26.1.0
+
+**Required permissions:** ohos.permission.ENTERPRISE_MANAGE_WIFI
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ---- | ---- | ---- |
+| macAddresses | Array\<string\> | Yes | Array of MAC addresses of clients that are allowed to connect to the Wi-Fi hotspot. If an invalid MAC address exists in the allowlist, the entire list fails to be added. The maximum array length is 1000. This limit does not distinguish between MDM applications, that is, the maximum total number of MAC addresses added by all MDM applications is 1000. For example, if MDM application A has added 500 MAC addresses, MDM application B can add at most 500 more through this API. |
+
+**Error codes**
+
+For details about the following error codes, see [enterprise device management error codes](errorcode-enterpriseDeviceManager.md) and [common error codes](../errorcode-universal.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001 | The application is not an administrator application of the device. |
+| 9200002 | The administrator application does not have permission to manage the device. |
+| 9200012 | Parameter verification failed. |
+| 9200016 | Service timeout. |
+| 9200019 | The policy list has exceeded the limit. |
+
+**Example**
+
+```ts
+import { wifiManager } from '@kit.MDMKit';
+
+try {
+  // Replace it based on the actual situation.
+  let macAddresses: Array<string> = ['00:11:22:33:44:55', '66:77:88:99:AA:BB'];
+  wifiManager.addAllowedHotspotClientList(macAddresses);
+  console.info(`Succeeded in adding allowed hotspot client list.`);
+} catch (err) {
+  console.error(`Failed to add allowed hotspot client list. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## wifiManager.removeAllowedHotspotClientList
+
+removeAllowedHotspotClientList(macAddresses: Array\<string\>): void
+
+Removes the MAC addresses of clients that are allowed to connect to this device's Wi-Fi hotspot from the allowlist. If some MAC addresses are removed from the allowlist, only the devices corresponding to the remaining MAC addresses in the allowlist are allowed to connect to this device's shared Wi-Fi hotspot. If all MAC addresses are removed from the allowlist, any device can connect to this device's shared Wi-Fi hotspot. The allowlist policy takes effect dynamically. For example, when the MAC address of a client that is already connected to this device's Wi-Fi hotspot is removed from the allowlist, the device is disconnected immediately. This API is applicable to enterprise Wi-Fi hotspot policy adjustment scenarios, for example, removing the hotspot connection restriction on a specific device, or completely removing the hotspot client allowlist control.
+
+> **NOTE**
+>
+> In multiple MDM application scenarios, follow the [merge](../../mdm/mdm-kit-multi-mdm.md#rule-4-policy-merging) rule.
+
+**Since:** 26.1.0
+
+**Required permissions:** ohos.permission.ENTERPRISE_MANAGE_WIFI
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ---- | ---- | ---- |
+| macAddresses | Array\<string\> | Yes | Array of MAC addresses of clients to be removed from the Wi-Fi hotspot connection allowlist. The maximum array length is 1000. |
+
+**Error codes**
+
+For details about the following error codes, see [Enterprise Device Management Error Codes](errorcode-enterpriseDeviceManager.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001 | The application is not an administrator application of the device. |
+| 9200002 | The administrator application does not have permission to manage the device. |
+| 9200012 | Parameter verification failed. |
+| 9200016 | Service timeout. |
+| 9200019 | The policy list has exceeded the limit. |
+
+**Example**
+
+```ts
+import { wifiManager } from '@kit.MDMKit';
+
+try {
+  // Replace it based on the actual situation.
+  let macAddresses: Array<string> = ['00:11:22:33:44:55', '66:77:88:99:AA:BB'];
+  wifiManager.removeAllowedHotspotClientList(macAddresses);
+  console.info(`Succeeded in removing allowed hotspot client list.`);
+} catch (err) {
+  console.error(`Failed to remove allowed hotspot client list. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## wifiManager.getAllowedHotspotClientList
+
+getAllowedHotspotClientList(queryPolicy?: common.QueryPolicy): Array\<string\>
+
+Obtains the MAC address allowlist of clients that are allowed to connect to this device's Wi-Fi hotspot.
+
+**Since:** 26.1.0
+
+**Required permissions:** ohos.permission.ENTERPRISE_MANAGE_WIFI
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ---- | ---- | ---- |
+| queryPolicy | [common.QueryPolicy](./js-apis-enterprise-common.md#querypolicy) | No | Query policy. The default value is [common.QueryPolicy.SELF](./js-apis-enterprise-common.md#querypolicy), which indicates querying the policy set by the current device management application. When [common.QueryPolicy.ALL](./js-apis-enterprise-common.md#querypolicy) is passed in, the policy set on the current device can be queried. |
+
+**Return value**
+
+| Type | Description |
+| ---- | ---- |
+| Array\<string\> | Array of MAC addresses of clients that are allowed to connect to this device's Wi-Fi hotspot. |
+
+**Error codes**
+
+For details about the following error codes, see [Enterprise Device Management Error Codes](errorcode-enterpriseDeviceManager.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001 | The application is not an administrator application of the device. |
+| 9200002 | The administrator application does not have permission to manage the device. |
+| 9200016 | Service timeout. |
+
+**Example**
+
+```ts
+import { common, wifiManager } from '@kit.MDMKit';
+
+try {
+  let result: Array<string> = wifiManager.getAllowedHotspotClientList(common.QueryPolicy.ALL);
+  console.info(`Succeeded in getting allowed hotspot client list. Result: ${JSON.stringify(result)}`);
+} catch (err) {
+  console.error(`Failed to get allowed hotspot client list. Code: ${err.code}, message: ${err.message}`);
 }
 ```
 

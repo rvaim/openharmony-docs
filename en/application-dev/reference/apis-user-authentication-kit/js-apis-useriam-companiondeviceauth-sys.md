@@ -5,7 +5,7 @@
 <!--Designer: @lichangting518-->
 <!--Tester: @jane_lz-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=2ef498c443c82602fb8e12e0f5348710a2368dcd translatedAt=2026-10-19T10:27:32.904Z pushedAt=2026-10-19T11:36:36.154Z nl=1 -->
+<!-- md-trans-meta sourceCommit=78ca9bfbf077e423e885a33c492805bdeed496c2 translatedAt=2026-12-17T06:17:55.253Z pushedAt=2026-12-23T01:42:53.011Z nl=1 -->
 
 The **companionDeviceAuth** module is an important part of the OpenHarmony user identity and access management (UserIAM) system. It is dedicated to companion device authentication management. This module provides the system application with capabilities such as querying and subscribing to companion devices, and managing the business scope.
 
@@ -33,9 +33,9 @@ This module applies to the following scenarios:
 
 ### Key APIs
 
-- **[DeviceKey](#devicekey)**: Defines key device information, including the device ID type, device ID, device user ID, and device sub-identity credential ID.
-- **[DeviceStatus](#devicestatus)**: Defines the device status, including the device key, device user name, device model, device name, online status, list of supported business IDs, and device sub-identity credential name.
-- **[TemplateStatus](#templatestatus)**: Defines the template status, including the template ID, real-time data ID, validity flag, local user ID, adding time, list of supported business IDs, and device status.
+- **[DeviceKey](#devicekey)**: Defines key device information, including the device ID type, device ID, device user ID, and device sub-profile ID.
+- **[DeviceStatus](#devicestatus)**: Defines the device status, including the device key, device user name, device model, device name, online status, list of supported business IDs, device sub-profile name, and maximum authentication trust level supported by the device.
+- **[TemplateStatus](#templatestatus)**: Defines the template status, including the template ID, real-time data identifier, validity flag, local user ID, adding time, list of supported business IDs, device status, and authentication trust level.
 - **[ContinuousAuthParam](#continuousauthparam)**: Defines continuous authentication parameters.
 - **[DeviceSelectResult](#deviceselectresult)**: Defines the device selection result.
 - **[PasscodePromptParams](#passcodepromptparams)**: Defines the parameters of a passcode input request.
@@ -123,12 +123,12 @@ Adding services has requirements on the scenarios supported by the server device
 
 | **Name**| **Value**| **Description**|
 | ----------- | ---- | ---------- |
-| DEFAULT | 0 | Default business ID. A system-preset default business used for basic Companion Device authentication scenarios. |
+| DEFAULT | 0 | Default business ID. A system-preset default business used for basic companion device authentication scenarios. |
 | VENDOR_BEGIN | 10000 | Starting value of vendor-defined business IDs. Vendors can define extended business IDs based on this value. The actual value must be greater than or equal to 10000 to avoid conflicts with system-reserved values \[0-9999\]. |
 
 ## DeviceIdType
 
-Enumerates device ID types. They are used to define the device service identifier type. System-defined types and vendor-defined types are supported.
+Enumerates device ID types. They are used to define the device business ID type. System-defined types and vendor-defined types are supported.
 
 **Model restriction**: This API can be used only in the stage model.
 
@@ -159,7 +159,7 @@ Selects the purpose of the companion device.
 
 ## DeviceKey
 
-Defines the device identifier. It is used to uniquely identify a device and its user, and contains information such as the device ID type, device ID, device user ID, and device sub-identity credential ID.
+Defines the device identifier. It is used to uniquely identify a device and its user, and contains information such as the device ID type, device ID, device user ID, and device sub-profile ID.
 
 **Model restriction**: This API can be used only in the stage model.
 
@@ -172,11 +172,11 @@ Defines the device identifier. It is used to uniquely identify a device and its 
 | deviceIdType | number | No| No| Device ID type. It is used to specify the type of the device business ID and can be extended based on [DeviceIdType](#deviceidtype). For example, you can use **UNIFIED_DEVICE_ID(1)** to indicate the unified device ID or use the vendor-defined value (≥ 10000).|
 | deviceId | string | No| No| Device ID. It is a string that uniquely identifies a device. The format is determined by the value of **deviceIdType**.|
 | deviceUserId | number | No | No | Device user ID. A non-negative integer that identifies a user on the device and distinguishes different users on the device. |
-| deviceSubProfileId | number | No | Yes | Device sub-identity credential ID. A non-negative integer that identifies a sub-identity credential on the device and distinguishes different sub-identity credentials under the same user on the same device.<br>**Default value:** -1<br>**Since Version:** 26.0.1 |
+| deviceSubProfileId | number | No | Yes | Device sub-profile ID. A non-negative integer that identifies a sub-profile on the device and distinguishes different sub-profiles under the same user on the same device.<br>**Default value:** -1<br>**Since Version:** 26.0.1 |
 
 ## DeviceStatus
 
-Defines the device status information. It is used to describe the current status of a companion device, including the device service identifier, user name, model information, device name, online status, list of supported business IDs, and device sub-identity credential name.
+Describes the device status information. It is used to describe the current status of a companion device, including the device business ID, user name, model information, device name, online status, list of supported business IDs, device sub-profile name, and maximum authentication trust level supported by the device.
 
 **Model restriction**: This API can be used only in the stage model.
 
@@ -184,19 +184,20 @@ Defines the device status information. It is used to describe the current status
 
 **System API**: This is a system API.
 
-| **Name**| **Type**| **Read-Only**| **Optional**| **Description**|
+| Name | Type | Read-Only | Optional | Description |
 | -------------------- | ------------------------- | ---- | ---- | ---------------------- |
-| deviceKey | [DeviceKey](#devicekey) | No | No | Key information about the device. It contains the device ID type, device ID, device user ID, and device sub-identity credential ID, serving as the unique identifier of the device. |
+| deviceKey | [DeviceKey](#devicekey) | No | No | Key information about the device. It contains the device ID type, device ID, device user ID, and device sub-profile ID, serving as the unique identifier of the device. |
 | deviceUserName | string | No| No| Device user name. It is the display name of the current user on the device, and is displayed on the device selection screen.|
 | deviceModelInfo | string | No| No| Device model information. It identifies the device model, such as the product model and device type.|
 | deviceName | string | No| No| Device name. It is the name or alias of a device, and is displayed to the user in the device list.|
 | isOnline | boolean | No| No| Device online status. The value **true** indicates that the device is online and can communicate with the primary device. The value **false** indicates that the device is offline and cannot perform authentication interaction.|
 | supportedBusinessIds | number[] | No| No| List of business IDs supported by the device. It indicates the business scenarios supported by the device, such as unlocking the screen lock and unlocking the application lock. The business scenarios supported by a device vary depending on the authentication security.|
-| deviceSubProfileName | string | No | Yes | Name of the device sub-identity credentials. It corresponds to the nickname of the distributed account, serving as the display name of the foreground sub-identity credentials on the device and used for display on the device selection screen.<br>**Default value:** ""<br>**Since:** 26.0.1 |
+| deviceSubProfileName | string | No | Yes | Name of the device sub-profile. It corresponds to the nickname of the distributed account, serving as the display name of the foreground sub-profiles on the device and used for display on the device selection screen.<br>**Default value:** ""<br>**Since:** 26.0.1 |
+| maxAuthTrustLevel | [userAuth.AuthTrustLevel](js-apis-useriam-userauth.md#authtrustlevel8) | No | Yes | Maximum authentication trust level supported by the device. The value can be ATL1 (10000), ATL2 (20000), ATL3 (30000), or ATL4 (40000). A higher level indicates stronger authentication security. If the device does not report this field, the field does not exist.<br>**Since:** 26.1.0 |
 
 ## TemplateStatus
 
-Describes the complete status information about a registered companion device authentication template, including the template ID, data confirmation status, validity, user ID, time when the template is added, supported services, and associated device status.
+Describes the complete status information of a registered companion device authentication template, including the template ID, data confirmation status, validity, user ID, adding time, supported business scope, associated device status, and the maximum authentication trust level that the companion device can currently reach.
 
 **Model restriction**: This API can be used only in the stage model.
 
@@ -204,15 +205,16 @@ Describes the complete status information about a registered companion device au
 
 **System API**: This is a system API.
 
-| **Name**| **Type**| **Read-Only**| **Optional**| **Description**|
+| Name | Type | Read-Only | Optional | Description |
 | ------------------ | ------------------------------- | ---- | ---- | -------------------- |
 | templateId | Uint8Array | No| No| Template ID. Unique ID of a companion device authentication template, which is used to specify the target template when the business scope is updated or the authentication status is subscribed to.|
 | isConfirmed | boolean | No| No| Data confirmation status. The value **true** indicates that the data is real-time data and has been confirmed and synchronized with the device. The value **false** indicates that the data is cached data, which may be different from the actual device status.|
 | isValid | boolean | No| No| Template validity. The value **true** indicates that the template is valid and can be used for authentication. The value **false** indicates that the template is invalid, may have been deleted or expired, and cannot be used for authentication.|
 | localUserId | number | No | No | Local user ID. The identifier of the user associated with the template on the primary device, which is a non-negative integer. |
 | addedTime | Date | No | No | Time when the template is added, of the **Date** object type. |
-| enabledBusinessIds | number[] | No| No| List of supported business IDs. It specifies the business scenarios where the template is enabled. You can update the business scenarios by calling the [updateEnabledBusinessIds](#companiondeviceauthupdateenabledbusinessids) API.|
+| enabledBusinessIds | number[] | No | No | List of supported business IDs. It specifies the business scenarios where the template is enabled. You can update the business scenarios by calling the [updateEnabledBusinessIds()](#companiondeviceauthupdateenabledbusinessids) API. |
 | deviceStatus | [DeviceStatus](#devicestatus) | No| No| Device status information. It specifies the current status of the companion device associated with the template, including the online status and device name.|
+| authTrustLevel | [userAuth.AuthTrustLevel](js-apis-useriam-userauth.md#authtrustlevel8) | No | Yes | Maximum authentication trust level that the companion device can currently reach. The value is ATL1 (10000), ATL2 (20000), ATL3 (30000), or ATL4 (40000). A higher level indicates stronger authentication security.<br>**Since:** 26.1.0 |
 
 ## TemplateStatusCallback
 
@@ -236,7 +238,7 @@ Defines the callback triggered for receiving notifications of template status ch
 
 type ContinuousAuthStatusCallback = (isAuthPassed: boolean, authTrustLevel?: UserAuth.AuthTrustLevel) => void
 
-Defines the callback triggered for receiving notifications of continuous authentication status changes. When the authentication status of a companion device changes, the system applies the current authentication result and authentication trust level through this callback notification.
+Defines the callback triggered for receiving notifications of continuous authentication status changes. When the authentication status of a companion device changes, the system uses this callback to notify the application of the current authentication result and authentication trust level.
 
 **Model restriction**: This API can be used only in the stage model.
 
@@ -249,7 +251,7 @@ Defines the callback triggered for receiving notifications of continuous authent
 | **Name**| **Type**| **Mandatory**| **Description**|
 | -------------- | ----------------------- | ---- | ------------------------------------------------------------ |
 | isAuthPassed | boolean | Yes| Whether the authentication is successful. The value **true** indicates that the companion device is successfully authenticated and the user identity is confirmed. The value **false** indicates that the authentication fails, the user identity is not confirmed, or the authentication has expired.|
-| authTrustLevel | [UserAuth.AuthTrustLevel](./js-apis-useriam-userauth.md#authtrustlevel8) | No | Highest authentication trust level that the companion device can currently achieve. The value is ATL1 (10000), ATL2 (20000), ATL3 (30000), or ATL4 (40000). A higher level indicates stronger authentication security.<br>**Note:**<br>This parameter is provided only when **isAuthPassed** is **true**; otherwise, it defaults to **undefined**.<br>For the identity authentication trust level required by typical operations, see [Principles for Classifying Biometric Authentication Trust Levels](../../security/UserAuthenticationKit/user-authentication-overview.md#principles-for-classifying-biometric-authentication-trust-levels). |
+| authTrustLevel | [UserAuth.AuthTrustLevel](./js-apis-useriam-userauth.md#authtrustlevel8) | No | Maximum authentication trust level that the companion device can currently achieve. The value is ATL1 (10000), ATL2 (20000), ATL3 (30000), or ATL4 (40000). A higher level indicates stronger authentication security.<br>**Note:**<br>This parameter is provided only when **isAuthPassed** is **true**; otherwise, it defaults to **undefined**.<br>For the identity authentication trust level required by typical operations, see [Principles for Classifying Biometric Authentication Trust Levels](../../security/UserAuthenticationKit/user-authentication-overview.md#principles-for-classifying-biometric-authentication-trust-levels). |
 
 ## AvailableDeviceStatusCallback
 
@@ -285,7 +287,7 @@ Defines continuous authentication parameters. They are used to configure paramet
 
 ## StatusMonitor
 
-Status monitor object. It is used to listen for or obtain information such as the template status, continuous authentication status, and available device status. This object can be obtained by calling [getStatusMonitor](#companiondeviceauthgetstatusmonitor).
+Defines the status listener object. It is used to listen for or obtain information such as the template status, continuous authentication status, and available device status. This object can be obtained by calling [getStatusMonitor()](#companiondeviceauthgetstatusmonitor).
 
 **System capability:** SystemCapability.UserIAM.UserAuth.CompanionDeviceAuth
 
@@ -295,7 +297,7 @@ Status monitor object. It is used to listen for or obtain information such as th
 
 getTemplateStatus(): Promise&lt;TemplateStatus[]&gt;
 
-Obtains the status of the companion device template. This API is used to query the status of all registered companion device authentication templates of the current user, including the template validity, supported services, and associated device status. This API uses a promise to return the result.
+Obtains the status of the companion device template. This API is used to query the status of all registered companion device authentication templates of the current user, including the template validity, supported business scope, and associated device status. This API uses a promise to return the result.
 
 Data source: returns an in-memory snapshot of the template status maintained by the system service (UserIAM), rather than a real-time cross-device query.
 
@@ -535,7 +537,7 @@ onContinuousAuthChange(param: ContinuousAuthParam, callback: ContinuousAuthStatu
 
 Subscribes to the events for continuous authentication status of companion devices. This API uses an asynchronous callback to return the result.
 
-Continuous authentication: The continuous authentication status indicates whether the companion device holds a valid authentication token. The status changes and the callback is triggered when a token is issued (authentication succeeds), a token times out, the associated device goes offline, or a token is revoked. **authTrustLevel** is the highest authentication trust level among the currently valid tokens. Notification is sent only when the authentication trust level changes. The current status is pushed once immediately upon subscription.
+Continuous authentication: The continuous authentication status indicates whether the companion device holds a valid authentication token. The status changes and the callback is triggered when a token is issued (authentication succeeds), a token times out, the associated device goes offline, or a token is revoked. **authTrustLevel** is the maximum authentication trust level among the currently valid tokens. Notification is sent only when the authentication trust level changes. The current status is pushed once immediately upon subscription.
 
 **Required permissions**: ohos.permission.USE_USER_IDM
 
@@ -664,13 +666,13 @@ Lifecycle: Subscriptions are maintained per user on the system service side. Cal
 
 | **Name**| **Type**| **Mandatory**| **Description**|
 | ----------- | ---- | ---- | ------------ |
-| localUserId | number | Yes | Local user ID. A non-negative integer that identifies the user on the primary device and is used to obtain the Companion Device status monitor for the user. An exception is thrown with error code 32600002 if a nonexistent user ID is passed in. |
+| localUserId | number | Yes | Local user ID. A non-negative integer that identifies the user on the primary device and is used to obtain the companion device status monitor for the user. An exception is thrown with error code 32600002 if a nonexistent user ID is passed in. |
 
 **Return value**
 
-| **Type**| **Description**|
+| Type | Description |
 | --------------------------------- | ------------------------------ |
-| [StatusMonitor](#statusmonitor) | Status monitor object. It can be used to query the template status ([getTemplateStatus](#gettemplatestatus)), subscribe to template changes ([onTemplateChange](#ontemplatechange)), subscribe to available device status changes ([onAvailableDeviceChange](#onavailabledevicechange)), and subscribe to continuous authentication status changes ([onContinuousAuthChange](#oncontinuousauthchange)).|
+| [StatusMonitor](#statusmonitor) | Status monitor object. It can be used to query the template status ([getTemplateStatus](#gettemplatestatus)), subscribe to template changes ([onTemplateChange](#ontemplatechange)), subscribe to available device changes ([onAvailableDeviceChange](#onavailabledevicechange)), and subscribe to continuous authentication status ([onContinuousAuthChange](#oncontinuousauthchange)). |
 
 **Error codes**
 
@@ -721,10 +723,10 @@ Returns the result of companion device selection. It is used to return the devic
 
 **System API**: This is a system API.
 
-| **Name**| **Type**| **Read-Only**| **Optional**| **Description**|
+| Name | Type | Read-Only | Optional | Description |
 | ---------------- | --------------------------- | ---- | ---- | ------------------------------------------ |
-| deviceKeys | [DeviceKey](#devicekey)[] | No | No | Device information list. It contains the business identifier information of the devices selected by the user. Each **DeviceKey** contains the device ID type, device ID, device user ID, and device sub-identity credential ID. The system performs subsequent template addition or authentication operations based on this information. |
-| selectionContext | Uint8Array | No | Yes | Device selection context. Carries extended information in JSON format (the specific fields are defined by the service party), which can be used to pass additional parameters during device selection. If this field is not provided, it is empty by default and carries no extended information. |
+| deviceKeys | [DeviceKey](#devicekey)[] | No | No | Device information list. It contains the business identifier information of the devices selected by the user. Each **DeviceKey** contains the device ID type, device ID, device user ID, and device sub-profile ID. The system performs subsequent template addition or authentication operations based on this information. |
+| selectionContext | Uint8Array | No | Yes | Device selection context. It carries extended information in JSON format (the specific fields are defined by the service party), which can be used to pass additional parameters during device selection. If this field is not provided, it is empty by default and carries no extended information. |
 
 ## DeviceSelectCallback
 
@@ -746,9 +748,9 @@ Defines the callback triggered for the companion device selection. When the syst
 
 **Return value**
 
-| **Type**| **Description**|
+| Type | Description |
 | ------------------------------------------- | -------------------- |
-| [DeviceSelectResult](#deviceselectresult) | Used to return the device information selected by the user to the system, so that the system can perform subsequent template addition or authentication operations. Contains the list of device information selected by the user (**deviceKeys**) and the optional extended context (**selectionContext**). |
+| [DeviceSelectResult](#deviceselectresult) | Returns the device information selected by the user to the system, so that the system can perform subsequent template addition or authentication operations. It contains the list of device information selected by the user (**deviceKeys**) and the optional extended context (**selectionContext**). |
 
 ## companionDeviceAuth.registerDeviceSelectCallback
 
@@ -791,7 +793,7 @@ try {
     const otherDeviceId = 'otherDeviceId'; // Device ID used for authentication.
     const addDeviceUserId = 100; // User ID of the device for adding a template.
     const otherDeviceUserId = 100; // User ID of the device for authentication.
-    const addDeviceSubProfileId = 100001; // Since API version 26.0.1, the device sub-identity credential ID for adding a template is supported.
+    const addDeviceSubProfileId = 100001; // Since API version 26.0.1, the device sub-profile ID for adding a template is supported.
     // Return the corresponding device information based on the selection purpose.
     if (purpose === companionDeviceAuth.SelectPurpose.SELECT_ADD_DEVICE) {
       // When adding a template is selected, return the device information for adding a template.
@@ -874,9 +876,9 @@ Effective mechanism: The update takes effect immediately. The next authenticatio
 
 **Parameters**
 
-| **Name**| **Type**| **Mandatory**| **Description**|
+| Name| Type | Mandatory | Description |
 | ------------------ | ---------- | ---- | ------------------------ |
-| templateId | Uint8Array | Yes| ID of the target template. Unique ID of the template whose business scope is to be updated, which can be obtained through [getTemplateStatus](#gettemplatestatus).|
+| templateId | Uint8Array | Yes | ID of the target template. Unique identifier of the template whose business scope is to be updated, which can be obtained through [getTemplateStatus](#gettemplatestatus). |
 | enabledBusinessIds | number[] | Yes | Set of business IDs supported by the template. That is, list of business scenarios to enable, for example, **[BusinessId.DEFAULT]**. Different business IDs correspond to different authentication scenarios, and applications can configure them based on business requirements (vendor-defined business IDs must be ≥ 10000). |
 
 **Return value**
@@ -967,7 +969,7 @@ Defines the callback type for a passcode request. When the system requires the u
 | Parameter | Type | Mandatory | Description |
 | -------- | ------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | submit | [PasscodeSubmitCallback](#passcodesubmitcallback) | Yes | Callback invoked to submit the passcode. After receiving the passcode entered by the user, the application submits the passcode to the system through this callback. |
-| params | [PasscodePromptParams](#passcodepromptparams) | Yes | Parameters of the passcode input request, including the challenge value and other information. |
+| params | [PasscodePromptParams](#passcodepromptparams) | Yes | Parameters of the passcode input request, including the challenge value. |
 
 ## companionDeviceAuth.registerPasscodePromptCallback
 
@@ -989,7 +991,7 @@ Registers a passcode request callback. This callback is invoked when the system 
 
 | Parameter | Type | Mandatory | Description |
 | -------- | ------------------------------------------------- | ---- | ------------------------------------------------------------ |
-| callback | [PasscodePromptCallback](#passcodepromptcallback) | Yes | Passcode request callback. Invoked when the system requests a passcode. |
+| callback | [PasscodePromptCallback](#passcodepromptcallback) | Yes | Callback invoked when the system requests a passcode. |
 
 **Error Codes**
 

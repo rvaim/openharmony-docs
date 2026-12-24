@@ -5,6 +5,7 @@
 <!--Designer: @xiangyuan6-->
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=d5632188e14fbfbf46c3452026949aa975697989 translatedAt=2026-12-23T03:17:37.639Z pushedAt=2026-12-23T08:25:57.707Z nl=1 -->
 
 The **TextArea** component provides multi-line text input and automatically wraps text to ensure that no line extends beyond the component's width. It is suitable for scenarios that require multi-line text input, such as comment input, feedback forms, and content editing.
 
@@ -71,7 +72,7 @@ Sets the placeholder text color. If this API is not used, the placeholder text c
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description                                        |
 | ------ | ------------------------------------------ | ---- | -------------------------------------------- |
@@ -91,7 +92,7 @@ Placeholder text style, including the font size, font weight, font family, and f
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                    | Mandatory| Description                 |
 | ------ | ------------------------ | ---- | --------------------- |
@@ -119,13 +120,13 @@ When **textAlign** is set to **TextAlign.JUSTIFY**, the text in the last line is
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                       | Mandatory| Description                                                      |
 | ------ | ------------------------------------------- | ---- | ---------------------------------------------------------- |
 | value  | [TextAlign](ts-appendix-enums.md#textalign) | Yes  | Horizontal alignment of the text.|
 
->  **NOTE** 
+>  **NOTE**  
 >
 >  **textAlign** only adjusts the overall text layout and does not affect character display order. For character display order adjustment, see [Bidirectional Text Layout and Alignment](../../../ui/arkts-internationalization.md#bidirectional-text-layout-and-alignment).
 
@@ -179,7 +180,7 @@ Sets the color of the caret in the text box. If both the **caretColor** attribut
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description                                  |
 | ------ | ------------------------------------------ | ---- | -------------------------------------- |
@@ -198,7 +199,7 @@ Sets the font color. If this API is not used, the font color follows the theme b
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description      |
 | ------ | ------------------------------------------ | ---- | ---------- |
@@ -214,7 +215,7 @@ Sets the text size. If this API is not used, the default font size is 16 fp. The
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                        | Mandatory| Description                                                        |
 | ------ | ---------------------------- | ---- | ------------------------------------------------------------ |
@@ -230,7 +231,7 @@ Sets the font style. If this API is not used, the default font style is **FontSt
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                       | Mandatory| Description                                   |
 | ------ | ------------------------------------------- | ---- | --------------------------------------- |
@@ -266,7 +267,7 @@ Sets the font family.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                  | Mandatory| Description                                                        |
 | ------ | -------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -286,7 +287,7 @@ Starting from API version 11, setting **inputFilter** with a non-empty string in
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                  | Mandatory| Description                              |
 | ------ | -------------------------------------- | ---- | ---------------------------------- |
@@ -305,7 +306,7 @@ If this attribute is set to **CopyOptions.None**, drag and drop operations are n
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                            | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -333,11 +334,11 @@ Sets the maximum number of characters for text input. When the maximum number is
 
 showCounter(value: boolean, options?: InputCounterOptions)
 
-Sets the character counter displayed when the number of characters entered exceeds the threshold. If the **showCounter** API is not called, the character counter is not displayed by default.
+Sets the character counter displayed when the number of characters entered exceeds the threshold. The threshold is set through [InputCounterOptions](ts-universal-attributes-text-style.md#inputcounteroptions11). If the **showCounter** API is not called, the character counter is not displayed by default.
 
-The **InputCounterOptions** parameter can be set only when **value** is set to **true**. The counter feature is enabled in the text box and must be used together with the **maxLength** parameter (which sets the maximum number of characters allowed). If **maxLength** is not set, the counter feature does not take effect. The character counter is displayed in this format: Number of characters entered/Character limit.
+The **InputCounterOptions** parameter can be set only when **value** is set to **true**. The counter feature is enabled in the text box and must be used together with the [maxLength](#maxlength10) parameter (which sets the maximum number of characters allowed). If **maxLength** is not set, the counter feature does not take effect. The character counter is displayed in this format: Number of characters entered/Character limit.
 
-It is visible when the number of characters entered is greater than the character limit multiplied by the threshold percentage value. If **InputCounterOptions** is not set, the text box border and character counter subscript turn red when the number of characters entered reaches the limit. If **value** is set to **true** and **InputCounterOptions** is set, the text box border and character counter subscript turn red and the text box shakes when the number of characters entered reaches the limit, provided that the value of **thresholdPercentage** is valid. By default, the counter is displayed with a red border. If **highlightBorder** is set to **false**, the red border is not displayed. The character counter is not displayed for text boxes in inline input style.
+It is visible when the number of characters entered is greater than the maximum number of characters multiplied by the **thresholdPercentage** value in [InputCounterOptions](ts-universal-attributes-text-style.md#inputcounteroptions11). If **InputCounterOptions** is not set, the text box border and character counter subscript turn red when the number of characters entered exceeds the limit. If **value** is set to **true** and [InputCounterOptions](ts-universal-attributes-text-style.md#inputcounteroptions11) is set, the text box border and character counter subscript turn red and the text box shakes when the number of characters entered exceeds the limit, provided that the value of **thresholdPercentage** in **InputCounterOptions** is within the valid range [1, 100]. If **highlightBorder** in **InputCounterOptions** is set to **false**, the red border is not displayed. The character counter is not displayed for text boxes in inline input style.
 
 [Example 2: Implementing a Counter](#example-2-implementing-a-counter) shows the effect of setting **showCounter**.
 
@@ -347,7 +348,7 @@ It is visible when the number of characters entered is greater than the characte
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name               | Type                                                        | Mandatory| Description            |
 | --------------------- | ------------------------------------------------------------ | ---- | ---------------- |
@@ -366,7 +367,7 @@ Sets the polymorphic style of the text box. The inline input style is only avail
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                       | Mandatory| Description                                                 |
 | ------ | ----------------------------------------------------------- | ---- | ----------------------------------------------------- |
@@ -541,7 +542,7 @@ From API version 23, the [setCustomKeyboardContinueFeature](../arkts-apis-uicont
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name               | Type                                       | Mandatory| Description                                                        |
 | --------------------- | ------------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -744,11 +745,11 @@ For example, the input format for monospaced digits is "ss01" on.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description          |
 | ------ | ------ | ---- | -------------- |
-| value  | string | Yes  | Text feature effect, which is used to set the special display effect of text, such as monospace. Format: normal \| \<feature-tag-value\>|
+| value  | string | Yes   | Feature effect, which is used to set the special display effect of text, such as monospaced digits. Format: normal \| \<feature-tag-value\>. |
 
 For details about the supported font features, see the [fontFeature](ts-basic-components-text.md#fontfeature12) list.
 
@@ -871,7 +872,7 @@ minFontSize(value: number | string | Resource)
 
 Sets the minimum font size. For the string type, numeric string values with optional units, for example, **"10"** or **"10fp"**, are supported.
 
-For the setting to take effect, this attribute must be used together with [maxFontSize](#maxfontsize12) and [maxLines](#maxlines10), or layout constraint settings.
+For the setting to take effect, this attribute must be used together with [maxFontSize](#maxfontsize12) and [maxLines](#maxlines10), or layout size constraint settings.
 
 When the adaptive font size is used, the **fontSize** settings do not take effect.
 
@@ -895,7 +896,7 @@ maxFontSize(value: number | string | Resource)
 
 Sets the maximum font size. For the string type, numeric string values with optional units, for example, **"10"** or **"10fp"**, are supported.
 
-For the setting to take effect, this attribute must be used together with [minFontSize](#minfontsize12) and [maxLines](#maxlines10), or layout constraint settings.
+For the setting to take effect, this attribute must be used together with [minFontSize](#minfontsize12) and [maxLines](#maxlines10), or layout size constraint settings.
 
 When the adaptive font size is used, the **fontSize** settings do not take effect.
 
@@ -919,13 +920,13 @@ heightAdaptivePolicy(value: TextHeightAdaptivePolicy)
 
 Sets how the adaptive height is determined for the text. If this API is not used, the default text height adaptation mode is **TextHeightAdaptivePolicy.MAX_LINES_FIRST**.
 
-When this attribute is set to **TextHeightAdaptivePolicy.MAX_LINES_FIRST**, the [maxLines](#maxlines10) attribute takes precedence for adjusting the text height. If the **maxLines** setting results in a layout beyond the layout constraints, the text will shrink to a font size between [minFontSize](#minfontsize12) and [maxFontSize](#maxfontsize12) to allow for more content to be shown.
+When this attribute is set to **TextHeightAdaptivePolicy.MAX_LINES_FIRST**, the [maxLines](#maxlines10) attribute takes precedence for adjusting the text height. If the **maxLines** setting results in a layout beyond the layout size constraints, the text will shrink to a font size between [minFontSize](#minfontsize12) and [maxFontSize](#maxfontsize12) to allow for more content to be shown.
 
 If the text box is in inline input style, the font size in the editing state may be different from that in the non-editing state.
 
 If this attribute is set to **TextHeightAdaptivePolicy.MIN_FONT_SIZE_FIRST**, the **minFontSize** attribute takes precedence for adjusting the text height. If the text can fit in one line with the **minFontSize** setting, the text will enlarge to the largest possible font size between **minFontSize** and **maxFontSize**.
 
-If this attribute is set to **TextHeightAdaptivePolicy.LAYOUT_CONSTRAINT_FIRST**, the layout constraints take precedence for adjusting the text height. If the resultant layout is beyond the layout constraints, the text will shrink to a font size between **minFontSize** and **maxFontSize** to respect the layout constraints.
+If this attribute is set to **TextHeightAdaptivePolicy.LAYOUT_CONSTRAINT_FIRST**, the layout size constraints take precedence for adjusting the text height. If the resultant layout is beyond the layout size constraints, the text will shrink to a font size between **minFontSize** and **maxFontSize** to respect the layout size constraints.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -937,7 +938,7 @@ If this attribute is set to **TextHeightAdaptivePolicy.LAYOUT_CONSTRAINT_FIRST**
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| value  | [TextHeightAdaptivePolicy](ts-appendix-enums.md#textheightadaptivepolicy10) | Yes  | How the adaptive height is determined for the text.<br>**MAX_LINES_FIRST**: The height is adjusted based on the value of **maxLines** first. If the height exceeds the layout constraints, the font size is reduced within the range specified by **minFontSize** and **maxFontSize**. **MIN_FONT_SIZE_FIRST**: The height is adjusted based on the value of **minFontSize** first. **LAYOUT_CONSTRAINT_FIRST**: The height is adjusted based on the layout constraints first. If the height exceeds the layout constraints, the font size is reduced.|
+| value  | [TextHeightAdaptivePolicy](ts-appendix-enums.md#textheightadaptivepolicy10) | Yes  | How the adaptive height is determined for the text.<br>**MAX_LINES_FIRST**: The height is adjusted based on the value of **maxLines** first. If the height exceeds the layout size constraints, the font size is reduced within the range specified by **minFontSize** and **maxFontSize**. **MIN_FONT_SIZE_FIRST**: The height is adjusted based on the value of **minFontSize** first. **LAYOUT_CONSTRAINT_FIRST**: The height is adjusted based on the layout size constraints first. If the height exceeds the layout size constraints, the font size is reduced.|
 
 ### lineSpacing<sup>12+</sup>
 
@@ -1008,11 +1009,11 @@ When [disableMenuItems](../arkts-apis-uicontext-textmenucontroller.md#disablemen
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                         | Mandatory| Description                                         |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------- |
-| editMenu  | [EditMenuOptions](ts-text-common.md#editmenuoptions) | Yes  | Extended menu options, which are used to customize the text selection menu extension items. You can set the text content, icon, and callback for the extension items.|
+| editMenu  | [EditMenuOptions](ts-text-common.md#editmenuoptions12) | Yes   | Extended menu options, which are used to customize the text selection menu extension items. You can set the text content, icon, and callback for the extension items. |
 
 ### enablePreviewText<sup>12+</sup>
 
@@ -1070,7 +1071,7 @@ To enable haptic feedback, you must declare the **ohos.permission.VIBRATE** perm
 
 autoCapitalizationMode(mode: AutoCapitalizationMode)
 
-Sets the auto-capitalization text mode. This API provides the capability, but actual implementation depends on the input method app. If this API is not used, the auto-capitalization effect is not generated by default. Actual implementation depends on the input method application.
+Sets the auto-capitalization text mode. This API provides the capability, but actual implementation depends on the input method application. If this API is not used, the auto-capitalization effect is not generated by default. Actual implementation depends on the input method application.
 
 **Atomic service API**: This API can be used in atomic services since API version 20.
 
@@ -1118,7 +1119,7 @@ Sets the text stroke width. If both **strokeWidth** and [shaderStyle](#shadersty
 
 | Name| Type                                                        | Mandatory| Description            |
 | ------ | ------------------------------------------------------------ | ---- | ---------------- |
-| width  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)> | Yes  | Text stroke width. If the **unit** attribute of the **LengthMetrics** object is set to **LengthUnit.PERCENT**, the current setting does not take effect and the default value is used.<br>Values < 0: solid text. Values > 0: outlined text.|
+| width  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)> | Yes   | Text stroke width.<br>Values < 0: solid text. Values > 0: outlined text.|
 
 ### strokeColor<sup>20+</sup>
 
@@ -1186,7 +1187,7 @@ Sets the minimum font scale factor for text.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                         | Mandatory| Description                                         |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------- |
@@ -1204,7 +1205,7 @@ Sets the maximum font scale factor for text.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                         | Mandatory| Description                                         |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------- |
@@ -1228,7 +1229,7 @@ Sets the ellipsis position. For the settings to work, [textOverflow](#textoverfl
 
 | Name| Type                                               | Mandatory| Description                                     |
 | ------ | --------------------------------------------------- | ---- | ----------------------------------------- |
-| mode  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[EllipsisMode](ts-appendix-enums.md#ellipsismode11)> | Yes  | Ellipsis position. This must be used with [textOverflow](#textoverflow12) set to **TextOverflow.Ellipsis** and [maxLines](#maxlines10) for the settings to take effect.<br>**EllipsisMode.START** and **EllipsisMode.CENTER** take effect only when [maxLines](#maxlines10) is set to **1**.|
+| mode  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[EllipsisMode](ts-appendix-enums.md#ellipsismode11)> | Yes  | Ellipsis position. This must be used with [textOverflow](#textoverflow12) set to **TextOverflow.Ellipsis** and [maxLines](#maxlines10) for the settings to take effect.<br>**EllipsisMode.START** and **EllipsisMode.CENTER** take effect only when **maxLines** is set to **1**.|
 
 ### enableAutoSpacing<sup>20+</sup>
 
@@ -1328,7 +1329,7 @@ Sets the text stroke join style.
 
 | Name          | Type            | Mandatory| Description                                           |
 | ---------------- | ------- | ---- | ----------------------------------------------- |
-| strokeJoinStyle         | [StrokeJoinStyle](ts-text-common.md#strokejoinstyle) \| undefined | Yes| Text stroke join style.<br>If the value is **undefined**, the value **StrokeJoinStyle.MITER_JOIN** is used. For details, see [StrokeJoinStyle](ts-text-common.md#strokejoinstyle). The stroke join style is a sharp angle.|
+| strokeJoinStyle         | [StrokeJoinStyle](ts-text-common.md#strokejoinstyle) \| undefined | Yes | Text stroke join style.<br>If the value is **undefined**, the value **StrokeJoinStyle.MITER_JOIN** is used. For details, see [StrokeJoinStyle](ts-text-common.md#strokejoinstyle). The stroke join style is a sharp angle. |
 
 ### shaderStyle
 
@@ -1382,6 +1383,16 @@ includeFontPadding(include: Optional\<boolean>)
 
 Sets whether to add spacing to the first and last lines to avoid text truncation. If this API is not used, spacing is not added by default.
 
+Since API version 26.1.0, this API and [fallbackLineSpacing](#fallbacklinespacing23) can be enabled together by setting the [metadata](../../../../application-dev/quick-start/module-structure.md#internal-structure-of-the-metadata-attribute) field in **module.json5**. The two APIs take effect simultaneously and cannot be enabled separately. When the application has completed the configuration and the system language is a minority language, text components such as [Text](ts-basic-components-text.md), [TextArea](ts-basic-components-textarea.md), [TextInput](ts-basic-components-textinput.md), [RichEditor](ts-basic-components-richeditor.md), and [Search](ts-basic-components-search.md) are processed as the value being set to **true** by default when the corresponding attribute is not explicitly set. The value explicitly set on a component takes precedence over the metadata switch. The behavior of applications without the metadata configured remains unchanged. The configuration is as follows:
+```json
+"metadata": [
+  {
+    "name": "configTextStyleOptimizeFlagInArkUI",
+    "value": "true"
+  }
+]
+```
+
 **Atomic service API**: This API can be used in atomic services since API version 23.
 
 **Model restriction**: This API can be used only in the stage model.
@@ -1399,6 +1410,16 @@ Sets whether to add spacing to the first and last lines to avoid text truncation
 fallbackLineSpacing(enabled: Optional\<boolean>)
 
 Adapts the line height to the actual text height for overlapped multi-line text. This API takes effect only when the line height is less than the actual text height. If this API is not used, the line height does not adapt to the actual text height by default.
+
+Since API version 26.1.0, this API and [includeFontPadding](#includefontpadding23) can be enabled together by setting the [metadata](../../../../application-dev/quick-start/module-structure.md#internal-structure-of-the-metadata-attribute) field in **module.json5**. The two APIs take effect simultaneously and cannot be enabled separately. When the application has completed the configuration and the system language is a minority language, text components such as [Text](ts-basic-components-text.md), [TextArea](ts-basic-components-textarea.md), [TextInput](ts-basic-components-textinput.md), [RichEditor](ts-basic-components-richeditor.md), and [Search](ts-basic-components-search.md) are processed as the value being set to **true** by default when the corresponding attribute is not explicitly set. The value explicitly set on a component takes precedence over the metadata switch. The behavior of applications without the metadata configured remains unchanged. The configuration is as follows:
+```json
+"metadata": [
+  {
+    "name": "configTextStyleOptimizeFlagInArkUI",
+    "value": "true"
+  }
+]
+```
 
 **Atomic service API**: This API can be used in atomic services since API version 23.
 
@@ -1424,7 +1445,7 @@ Sets the drag preview style for text being dragged in the multi-line text box.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                            | Mandatory| Description                                                      |
 | ------ | ------------------------------------------------ | ---- | ---------------------------------------------------------- |
@@ -1453,7 +1474,7 @@ In this callback, if caret operations are performed, you must adjust the caret l
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description                |
 | ------ | ------ | ---- | -------------------- |
@@ -1471,7 +1492,7 @@ Called when the input state changes. The text box is in the editing state when i
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name   | Type   | Mandatory| Description                |
 | --------- | ------- | ---- | -------------------- |
@@ -1494,7 +1515,7 @@ Called when a copy operation is performed.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description            |
 | ------ | ------ | ---- | ---------------- |
@@ -1521,7 +1542,7 @@ Called before the copy operation is performed.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description            |
 | ------ | ------ | ---- | ---------------- |
@@ -1544,7 +1565,7 @@ Called when a cut operation is performed.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description            |
 | ------ | ------ | ---- | ---------------- |
@@ -1571,7 +1592,7 @@ Called before the cut operation is performed.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description            |
 | ------ | ------ | ---- | ---------------- |
@@ -1587,7 +1608,7 @@ Called when a paste operation is performed.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name             | Type                                                        | Mandatory| Description                  |
 | ------------------- | ------------------------------------------------------------ | ---- | ---------------------- |
@@ -1606,7 +1627,7 @@ Called when the text selection changes or the caret position changes during edit
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name        | Type  | Mandatory| Description                                   |
 | -------------- | ------ | ---- | --------------------------------------- |
@@ -1625,7 +1646,7 @@ Called when the text content is scrolled.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name      | Type  | Mandatory| Description                              |
 | ------------ | ------ | ---- | ---------------------------------- |
@@ -1644,7 +1665,7 @@ Called when the Enter key on the soft keyboard is pressed.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                                            | Mandatory| Description                                                        |
 | -------- | ------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -1662,7 +1683,7 @@ Called when the Enter key of the soft keyboard input method is pressed. The call
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description                         |
 | ------ | ------- | ---- | ----------------------------- |
@@ -1784,7 +1805,6 @@ Called when the text content is about to change.
 >   - The **onWillChange** callback is triggered before the text change. You can return **false** to intercept the change. If **true** is returned, the change is allowed and the **onChange** callback is triggered.
 >   - The **onChange** callback is triggered after the change is complete and cannot be intercepted.
 >   - The two callbacks can be used together. The **onWillChange** callback is used for interception control, and the **onChange** callback is used to obtain the change result.
-This callback is triggered after **onWillInsert** and **onWillDelete**, but before **onDidInsert** and **onDidDelete**.
 
 **Atomic service API**: This API can be used in atomic services since API version 15.
 
@@ -1931,7 +1951,7 @@ Represents the callback invoked when the Enter key on the soft keyboard is press
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                                                        | Mandatory| Description                                                    |
 | -------- | ------------------------------------------------------------ | ---- | -------------------------------------------------------- |
@@ -2418,41 +2438,74 @@ struct TextAreaExample {
 
 ![lineSpacing](figures/TextArea_lineSpacing.png)
 
-### Example 11: Setting Autofill
+### Example 11: Setting the Text Shader Effect
 
-This example illustrates how to implement the autofill feature for text input using the [contentType](#contenttype12) and [enableAutoFill](#enableautofill12) attributes, available since API version 12.
+This example demonstrates how to use [shaderStyle](#shaderstyle) to set the text shader effect in the **TextArea** component.
+
+Since API version 26.0.0, the **shaderStyle** API is added.
 
 ```ts
-// xxx.ets
 @Entry
 @Component
-struct TextAreaExample {
-  @State text: string = '';
-
+struct ShaderColorStyle {
+  @State message: string = 'Hello World';
+  @State linearGradientOptions1: LinearGradientOptions =
+    {
+      angle: 45,
+      colors: [[Color.Red, 0.0], [Color.Blue, 0.3], [Color.Green, 0.5]]
+    };
+  @State linearGradientOptions2: LinearGradientOptions =
+    {
+      direction: GradientDirection.LeftTop,
+      colors: [[Color.Red, 0.0], [Color.Blue, 0.3], [Color.Green, 0.5]],
+      repeating: true,
+    };
+  @State radialGradientOptions: RadialGradientOptions =
+    {
+      center: [50, 50],
+      radius: 20,
+      colors: [[Color.Red, 0.0], [Color.Blue, 0.3], [Color.Green, 0.5]],
+      repeating: true,
+    };
+  @State colorShaderStyle: ColorShaderStyle =
+    {
+      color: Color.Blue
+    };
   build() {
-    Column() {
-      // Email address autofill.
-      TextArea({ placeholder: 'input your email...' })
-        .width('95%')
+    Column({ space: 5 }) {
+      Text('Linear gradient with angle setting to 45°').fontSize(18).width('90%')
+        .margin({ top: 40, left: 40 })
+      TextArea({ text: this.message })
+        .fontSize(20)
+        .width('80%')
         .height(40)
-        .margin(20)
-        .contentType(ContentType.EMAIL_ADDRESS)
-        .enableAutoFill(true)
-        .maxLength(20)
-      // Full street address autofill.
-      TextArea({ placeholder: 'input your street address...' })
-        .width('95%')
+        .shaderStyle(this.linearGradientOptions1)
+      Text('Linear gradient with direction setting to LeftTop').fontSize(18).width('90%')
+        .margin({ top: 40, left: 40 })
+      TextArea({ text: this.message })
+        .fontSize(20)
+        .width('80%')
         .height(40)
-        .margin(20)
-        .contentType(ContentType.FULL_STREET_ADDRESS)
-        .enableAutoFill(true)
-        .maxLength(20)
-    }.width('100%').height('100%').backgroundColor('#F1F3F5')
+        .shaderStyle(this.linearGradientOptions2)
+      Text('Radial gradient').fontSize(18).width('90%')
+        .margin({ top: 40, left: 40 })
+      TextArea({ text: this.message })
+        .fontSize(20)
+        .width('80%')
+        .height(40)
+        .shaderStyle(this.radialGradientOptions)
+      Text('Solid color').fontSize(18).width('90%')
+        .margin({ top: 40, left: 40 })
+      TextArea({ text: this.message })
+        .fontSize(20)
+        .width('80%')
+        .height(40)
+        .shaderStyle(this.colorShaderStyle)
+    }
   }
 }
 ```
-
-<!--RP5--><!--RP5End-->
+![TextAreaShaderStyle](figures/textAreaShaderStyle.png)
 
 ### Example 12: Setting Line Break Rules
 
@@ -2587,8 +2640,13 @@ struct TextAreaExample {
       id: TextMenuItemId.of('create2'),
       icon: $r('app.media.startIcon'),
     };
+    // Find and remove the system AI writing menu item.
+    let targetIndex = menuItems.findIndex(item => item.id.equals(TextMenuItemId.AI_WRITER));
+    if (targetIndex !== -1) {
+      menuItems.splice(targetIndex, 1); // Delete an element from the target index.
+    }
     // TextMenuItemId.autoFill is supported since API version 23.
-    let targetIndex = menuItems.findIndex(item => item.id.equals(TextMenuItemId.autoFill));
+    targetIndex = menuItems.findIndex(item => item.id.equals(TextMenuItemId.autoFill));
     if (targetIndex !== -1) {
       menuItems.splice(targetIndex, 1); // Delete an element at the target index.
     }
@@ -2647,9 +2705,7 @@ struct TextAreaExample {
   }
 }
 ```
-<!--RP4-->
-![textAreaEditMenuOptions](figures/textAreaEditMenuOptions.png)
-<!--RP4End-->
+![textAreaEditMenuOptions](figures/textAreaEditMenuOptions-2.gif)
 
 ### Example 15: Setting Text Overflow
 
@@ -2819,7 +2875,7 @@ struct TextAreaExample {
 
 ### Example 17: Setting the Minimum and Maximum Font Scale Factors
 
-This example demonstrates how to set the minimum and maximum font scale factors using [minFontScale](#minfontscale18) and [maxFontScale](#maxfontscale18), available since API version 18.<!--Del--> (This example uses system APIs. The application type needs to be adjusted to a system application. For details, see [Available APIs](../../../reference/development-intro-api.md#available-apis).)<!--DelEnd-->
+This example demonstrates how to set the minimum and maximum font scale factors using [minFontScale](#minfontscale18) and [maxFontScale](#maxfontscale18), available since API version 18.
 <!--code_no_check-->
 ```json5
 // Enable application font scaling to follow system settings.
@@ -2848,36 +2904,14 @@ This example demonstrates how to set the minimum and maximum font scale factors 
   }
 }
 ```
-<!--RP1-->
 <!--code_no_check-->
 ```ts
 // xxx.ets
-import { abilityManager, Configuration } from '@kit.AbilityKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
 @Entry
 @Component
 struct TextAreaExample {
-  @State currentFontSizeScale: number = 1;
   @State minFontScale: number = 0.85;
   @State maxFontScale: number = 2;
-
-  // Set the font size.
-  async setFontScale(scale: number): Promise<void> {
-    let configInit: Configuration = {
-      fontSizeScale: scale
-    };
-    // Update system font scaling.
-    // Add the ohos.permission.UPDATE_CONFIGURATION permission to the requestPermissions field in the module.json5 file of the project.
-    abilityManager.updateConfiguration(configInit, (err: BusinessError) => {
-      if (err) {
-        console.error(`Failed to updateConfiguration. Code: ${err.code}, message: ${err.message}`);
-      } else {
-        this.currentFontSizeScale = scale;
-        console.info('updateConfiguration success.');
-      }
-    });
-  }
 
   build() {
     Column() {
@@ -2890,34 +2924,13 @@ struct TextAreaExample {
           .minFontScale(this.minFontScale) // Set the minimum font scale factor. If the parameter is set to undefined, the default scale factor is used.
           .maxFontScale(this.maxFontScale) // Set the maximum font scale factor. If the parameter is set to undefined, the default scale factor is used.
       }.width('100%')
-      // The following buttons are used only to adjust the font size and are not displayed in the example.
-      Column() {
-        Row() {
-          Button('1x').onClick(() => {
-            this.setFontScale(1)
-          }).margin(10)
-          Button('1.75x').onClick(() => {
-            this.setFontScale(1.75)
-          }).margin(10)
-        }
-
-        Row() {
-          Button('2x').onClick(() => {
-            this.setFontScale(2)
-          }).margin(10)
-          Button('3.2x').onClick(() => {
-            this.setFontScale(3.2)
-          }).margin(10)
-        }
-      }.margin({ top: 50 })
     }
   }
 }
 ```
-| System font scale factor: 2x| System font scale factor: 3.2x|
+| System Font Scale Factor: 2x| System Font Scale Factor: 3.2x|
 | ---------------------------------- | ------------------------------------ |
 | ![](figures/TextArea_font_scale1.png)  | ![](figures/TextArea_font_scale2.png)  |
-<!--RP1End-->
 
 ### Example 18: Setting Text Selection for a Specified Region
 
@@ -3336,7 +3349,7 @@ struct PunctuationDemo {
   }
 }
 ```
-
+![textAreaPunctuation](figures/textAreaPunctuation.gif)
 
 ### Example 28: Setting Adaptive Spacing
 
@@ -3538,9 +3551,9 @@ struct TextAreaExample {
   }
 
   aboutToAppear(): void {
-    for (let i = 0; i < 5; i++) {
-      this.text += this.text
-    }
+    new Array(5).fill(0).forEach(() => {
+      this.text += this.text;
+    })
   }
 }
 ```
@@ -3581,7 +3594,7 @@ Hello World Hello World Hello World Hello World Hello World\n
 }
 ```
 
-
+![horizontal_scrolling](figures/textarea_horizontal_scrolling.png)
 
 ### Example 34: Enabling/Disabling Orphan Character Optimization During Text Typesetting
 
@@ -3620,103 +3633,6 @@ struct TextExample {
 
 The display effect may vary depending on the device sizes and is for reference only.
 
-
-
-### Example 35: Setting the Text Shader Effect
-
-This example demonstrates how to use [shaderStyle](#shaderstyle) to set the text shader effect in the **TextArea** component.
-
-Since API version 26.0.0, the **shaderStyle** API is added.
-
-```ts
-@Entry
-@Component
-struct ShaderColorStyle {
-  @State message: string = 'Hello World';
-  @State linearGradientOptions1: LinearGradientOptions =
-    {
-      angle: 45,
-      colors: [[Color.Red, 0.0], [Color.Blue, 0.3], [Color.Green, 0.5]]
-    };
-  @State linearGradientOptions2: LinearGradientOptions =
-    {
-      direction: GradientDirection.LeftTop,
-      colors: [[Color.Red, 0.0], [Color.Blue, 0.3], [Color.Green, 0.5]],
-      repeating: true,
-    };
-  @State radialGradientOptions: RadialGradientOptions =
-    {
-      center: [50, 50],
-      radius: 20,
-      colors: [[Color.Red, 0.0], [Color.Blue, 0.3], [Color.Green, 0.5]],
-      repeating: true,
-    };
-  @State colorShaderStyle: ColorShaderStyle =
-    {
-      color: Color.Blue
-    };
-  build() {
-    Column({ space: 5 }) {
-      Text('Linear gradient with angle setting to 45°').fontSize(18).width('90%')
-        .margin({ top: 40, left: 40 })
-      TextArea({ text: this.message })
-        .fontSize(20)
-        .width('80%')
-        .height(40)
-        .shaderStyle(this.linearGradientOptions1)
-      Text('Linear gradient with direction setting to LeftTop').fontSize(18).width('90%')
-        .margin({ top: 40, left: 40 })
-      TextArea({ text: this.message })
-        .fontSize(20)
-        .width('80%')
-        .height(40)
-        .shaderStyle(this.linearGradientOptions2)
-      Text('Radial gradient').fontSize(18).width('90%')
-        .margin({ top: 40, left: 40 })
-      TextArea({ text: this.message })
-        .fontSize(20)
-        .width('80%')
-        .height(40)
-        .shaderStyle(this.radialGradientOptions)
-      Text('Solid color').fontSize(18).width('90%')
-        .margin({ top: 40, left: 40 })
-      TextArea({ text: this.message })
-        .fontSize(20)
-        .width('80%')
-        .height(40)
-        .shaderStyle(this.colorShaderStyle)
-    }
-  }
-}
-```
-
-
-### Example 36: Setting an AI Menu for Text Selection
-
-This example demonstrates how to configure the AI menu for text selection using the [enableSelectedDataDetector](#enableselecteddatadetector22) API.
-
-The **enableSelectedDataDetector** API is added in API version 22.
-
-```ts
-@Entry
-@Component
-struct Demo36 {
-  exampleText: string ='Example website: www.example.com';
-
-  build() {
-    Column() {
-      Row() {
-        TextArea({ text: this.exampleText })
-          .copyOption(CopyOptions.LocalDevice)
-          .enableSelectedDataDetector(true)
-          .border({ width: 1, color: Color.Black })
-          .height(300)
-          .margin(10)
-      }
-    }
-  }
-}
-```
-<!--RP7--><!--RP7End-->
+![textAreaOrphanCharOptimization](figures/textAreaOrphanCharOptimization.png)
 
 <!--no_check-->

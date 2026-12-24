@@ -8,6 +8,7 @@
 <!--Adviser: @ge-yafang-->
 
 - [ArkGraphics 2D简介](arkgraphics2D-introduction.md)
+- [ArkGraphics 2D指南配套示例代码](arkgraphics-2d-kit-samples.md)
 - 使用可变帧率能力定制不同内容的绘制帧率<!--displaysync-->
   - [可变帧率简介](displaysync-overview.md)
   - [请求动画绘制帧率](displaysync-animation.md)
@@ -58,6 +59,7 @@
     - [自定义文本绘制与显示（C/C++）](text-custom-c.md)
   - [文本开发常见问题](text-faqs.md)
 - 离线图像处理<!--offline-image-processing-->
+  - [添加图像效果 (ArkTS)](effectkit-filter-arkts.md)
   - [添加图像效果 (C/C++)](effectkit-filter-c.md)
 - [NativeVSync开发指导 (C/C++)](native-vsync-guidelines.md)
 - 图形缓冲区<!--native-surface-->

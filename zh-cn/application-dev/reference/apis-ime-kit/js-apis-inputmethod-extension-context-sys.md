@@ -49,7 +49,7 @@ terminateSelf(callback: AsyncCallback&lt;void&gt;): void
 
 > **说明：**
 >
-> 从API version 9 开始支持，从API version 10 开始废弃，建议使用[destroy](./js-apis-inputmethod-extension-context.md#destroy)替代。
+> 从API version 9 开始支持，从API version 10 开始废弃，建议使用[destroy()](./js-apis-inputmethod-extension-context.md#destroy)替代。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -90,7 +90,7 @@ terminateSelf(): Promise&lt;void&gt;
 
 > **说明：**
 >
-> 从API version 9 开始支持，从API version 10 开始废弃，建议使用[destroy](./js-apis-inputmethod-extension-context.md#destroy)替代。
+> 从API version 9 开始支持，从API version 10 开始废弃，建议使用[destroy()](./js-apis-inputmethod-extension-context.md#destroy)替代。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -284,7 +284,7 @@ connectAbility(want: Want, options: ConnectOptions): number
 
 > **说明：**
 >
-> 从API version 9 开始支持，从API version 10 开始废弃。无替代接口。输入法应用不建议主动连接ServiceExtensionAbility，如需与系统组件通信建议使用[sendPrivateCommand](js-apis-inputmethodengine.md#sendprivatecommand12)或[on('privateCommand')](js-apis-inputmethodengine.md#onprivatecommand12)私有命令通道。
+> 从API version 9 开始支持，从API version 10 开始废弃。无替代接口。输入法应用不建议主动连接ServiceExtensionAbility，如需与系统组件通信建议使用[sendPrivateCommand()](js-apis-inputmethodengine.md#sendprivatecommand12)或[on('privateCommand')](js-apis-inputmethodengine.md#onprivatecommand12)私有命令通道。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -447,7 +447,7 @@ connectServiceExtensionAbility(want: Want, options: ConnectOptions): number
 
 > **说明：**
 >
-> 从API version 9 开始支持，从API version 10 开始废弃。无替代接口。输入法应用不建议主动连接ServiceExtensionAbility，如需与系统组件通信建议使用[sendPrivateCommand](js-apis-inputmethodengine.md#sendprivatecommand12)或[on('privateCommand')](js-apis-inputmethodengine.md#onprivatecommand12)私有命令通道。
+> 从API version 9 开始支持，从API version 10 开始废弃。无替代接口。输入法应用不建议主动连接ServiceExtensionAbility，如需与系统组件通信建议使用[sendPrivateCommand()](js-apis-inputmethodengine.md#sendprivatecommand12)或[on('privateCommand')](js-apis-inputmethodengine.md#onprivatecommand12)私有命令通道。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 

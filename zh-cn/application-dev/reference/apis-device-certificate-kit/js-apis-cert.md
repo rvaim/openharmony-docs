@@ -282,7 +282,7 @@ X.509中定义的GeneralName类型的枚举，这些类型可出现在“使用�
 | publicKeyAlgID | string | 否  | 是 |指定证书公钥的算法。<br>**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。 |
 | subjectAlternativeNames<sup>12+</sup> | Array\<[GeneralName](#generalname12)> | 否  | 是 |指定证书主体备用名称。<br>**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。 |
 | matchAllSubjectAltNames<sup>12+</sup> | boolean | 否  | 是 |指定是否需要匹配证书主体备用名称。true为需要，false为不需要。<br>**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。 |
-| authorityKeyIdentifier<sup>12+</sup> | Uint8Array | 否  | 是 |指定证书颁发机构密钥。<br>**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。 |
+| authorityKeyIdentifier<sup>12+</sup> | Uint8Array | 否  | 是 |指定证书颁发机构密钥标识符。<br>**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。 |
 | minPathLenConstraint<sup>12+</sup> | number | 否  | 是 |指定证书CA路径长度。<br>**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。 |
 | extendedKeyUsage<sup>12+</sup> | Array\<string> | 否  | 是 |指定证书扩展用途。<br>**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。 |
 | nameConstraints<sup>12+</sup> | Uint8Array | 否  | 是 |指定待匹配名称约束条目，与证书nameConstraints扩展中任一名称约束条目的类型与值进行匹配。<br>**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。 |
@@ -414,8 +414,8 @@ X.509中定义的GeneralName类型的枚举，这些类型可出现在“使用�
 | --------------------------------------| -------- | -----------------------------|
 | CERT_REVOCATION_PREFER_OCSP | 0 | 优先OCSP检查。仅当CERT_REVOCATION_CRL_CHECK与CERT_REVOCATION_OCSP_CHECK同时设置时，该标志生效。<br>设置后先执行OCSP检查，未找到响应或超时时回退CRL；<br>不设置则先执行CRL检查，未找到CRL或超时时回退OCSP。 |
 | CERT_REVOCATION_CRL_CHECK | 1 | 启用CRL检查。使用证书吊销列表检查证书状态。<br>首先使用[X509CertRevokedParams](#x509certrevokedparams)的crls参数，未匹配到CRL且[X509CertRevokedParams](#x509certrevokedparams)的allowDownloadCrl参数设置为true则尝试使用证书的CDP扩展下载CRL。 |
-| CERT_REVOCATION_OCSP_CHECK | 2 | 启用OCSP检查。使用在线证书状态协议检查证书状态。<br>首先使用[X509CertRevokedParams](#x509certrevokedparams)的ocspResponses参数，未匹配到响应且[X509CertRevokedParams](#x509certrevokedparams)的allowOcspCheckOnline参数设置为true则尝试从证书AIA扩展获取OCSP URL并发送请求获取响应。<br>始终使用系统当前时间校验ocsp响应的有效期，并允许前后5分钟的时间容差。<br>始终使用系统当前时间校验ocsp签名者证书链的有效期。<br>允许ocsp响应缺少nonce和nextUpdate。 |
-| CERT_REVOCATION_CHECK_ALL_CERT | 3 | 检查所有证书的吊销状态。<br>设置后对证书链中所有证书执行吊销检查（跳过自签名证书）；<br>不设置则仅检查终端证书（证书链第一个证书）。 |
+| CERT_REVOCATION_OCSP_CHECK | 2 | 启用OCSP检查。使用在线证书状态协议检查证书状态。<br>首先使用[X509CertRevokedParams](#x509certrevokedparams)的ocspResponses参数，未匹配到响应且[X509CertRevokedParams](#x509certrevokedparams)的allowOcspCheckOnline参数设置为true则尝试从证书AIA扩展获取OCSP URL并发送请求获取响应。<br>始终使用系统当前时间校验OCSP响应的有效期，并允许前后5分钟的时间容差。<br>始终使用系统当前时间校验OCSP签名者证书链的有效期。<br>允许OCSP响应缺少nonce和nextUpdate。 |
+| CERT_REVOCATION_CHECK_ALL_CERT | 3 | 检查所有证书的吊销状态。<br>设置后对证书链中所有证书执行吊销检查（跳过自签名证书）；<br>不设置则仅检查终端实体证书（证书链第一个证书）。 |
 
 ## OcspDigest
 
@@ -531,7 +531,7 @@ X.509中定义的GeneralName类型的枚举，这些类型可出现在“使用�
 | date         | string                                            | 否   | 是  |用于检查证书有效性的日期。 <br> **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。            |
 | trustAnchors | Array\<[X509TrustAnchor](#x509trustanchor11)>     | 否   | 否   |表示信任锚列表。  <br> **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。                     |
 | trustSystemCa<sup>20+</sup>| boolean | 否   | 是  |是否信任系统CA。默认值为false。true表示使用系统预置的CA证书库作为信任锚；false表示不使用系统预置的CA证书库作为信任锚。<br> **原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。 |
-| allowDownloadIntermediateCa<sup>23+</sup>| boolean | 否   | 是  |表示是否允许尝试从网络下载缺失的中间CA证书。<br>true表示允许；false表示不允许。默认值为false。<br>下载地址将从证书AIA扩展中获取，仅支持http，如需使用网络下载，需申请ohos.permission.INTERNET权限。配置方式请参见[声明权限](../../security/AccessToken/declare-permissions.md)。<br> **原子化服务API：** 从API版本23开始，该接口支持在原子化服务中使用。 |
+| allowDownloadIntermediateCa<sup>23+</sup>| boolean | 否   | 是  |表示是否允许尝试从网络下载缺失的中间CA证书。<br>true表示允许；false表示不允许。默认值为false。<br>下载地址将从证书AIA扩展中获取，仅支持HTTP，如需使用网络下载，需申请ohos.permission.INTERNET权限。配置方式请参见[声明权限](../../security/AccessToken/declare-permissions.md)。<br> **原子化服务API：** 从API版本23开始，该接口支持在原子化服务中使用。 |
 | certCRLs     | Array\<[CertCRLCollection](#certcrlcollection11)> | 否   | 是  |用于检查证书是否被吊销的CRL集合。 <br> **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。|
 | revocationCheckParam<sup>12+</sup>      | [RevocationCheckParameter](#revocationcheckparameter12) | 否   | 是  |表示需要校验证书吊销状态的参数对象。<br> **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。 |
 | policy<sup>12+</sup>     | [ValidationPolicyType](#validationpolicytype12) | 否   | 是  |表示需要校验证书的策略类型。 <br> **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。|
@@ -639,12 +639,12 @@ P12（PKCS #12）数据，包含私钥、证书和其他证书。
 | encryptCert  | boolean                                           | 否   | 是   |表示是否加密证书。默认为true。true为加密，false为不加密。 |
 | certEncParams | [PbesParams](#pbesparams21)                      | 否   | 是   |表示证书加密的算法参数。 |
 | macSaltLen   | number                                            | 否   | 是   |表示PKCS #12的MAC的盐值长度。最小值为8，默认为16。 |
-| macIterations | number                                           | 否   | 是   |表示PKCS #12的MAC的迭代次数。默认为2048。 |
+| macIterations | number                                           | 否   | 是   |表示PKCS #12的MAC的迭代次数。默认为2048。取值应为正整数。 |
 | macDigestAlgorithm | [Pkcs12MacDigestAlgorithm](#pkcs12macdigestalgorithm21) | 否   | 是   |表示PKCS #12的MAC的摘要算法。默认为SHA256。 |
 
 ## CmsContentType<sup>18+</sup>
 
-表示Cms内容类型的枚举。
+表示CMS内容类型的枚举。
 
 **系统能力：** SystemCapability.Security.Cert
 
@@ -655,7 +655,7 @@ P12（PKCS #12）数据，包含私钥、证书和其他证书。
 
 ## CmsContentDataFormat<sup>18+</sup>
 
-表示Cms内容数据格式的枚举。
+表示CMS内容数据格式的枚举。
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
@@ -751,7 +751,7 @@ CMS封装数据的内容加密算法的枚举。
 
 ## CmsSignerConfig<sup>18+</sup>
 
-表示Cms签名者的配置选项。
+表示CMS签名者的配置选项。
 
 **系统能力：** SystemCapability.Security.Cert
 
@@ -816,8 +816,8 @@ CMS封装数据的接收者信息。
 | 名称                  | 类型                          | 只读 | 可选 |说明                                                   |
 | --------------------- | ----------------------------- | ---- | ---- |------------------------------------------------------ |
 | contentDataFormat     | [CmsContentDataFormat](#cmscontentdataformat18)               | 否   | 是   |内容数据的格式。默认为CmsContentDataFormat.BINARY。   |
-| outFormat             | [CmsFormat](#cmsformat18)                          | 否   |是   | Cms最终数据的输出格式。默认为DER。         |
-| isDetached     | boolean                            | 否   |是   | Cms最终数据是否不包含原始数据。默认为false。true为不包含，false为包含。         |
+| outFormat             | [CmsFormat](#cmsformat18)                          | 否   |是   | CMS最终数据的输出格式。默认为DER。         |
+| isDetached     | boolean                            | 否   |是   | CMS最终数据是否不包含原始数据。默认为false。true为不包含，false为包含。         |
 
 ## CmsVerificationConfig<sup>22+</sup>
 
@@ -2213,7 +2213,7 @@ cert.createX509Cert(encodingBlob, (error, x509Cert) => {
 
 getSignatureAlgOid() : string
 
-表示获取X.509证书签名算法的对象标识符OID(Object Identifier)。OID是由国际标准组织(ISO)的名称注册机构分配。
+表示获取X.509证书签名算法的对象标识符OID（Object Identifier）。OID是由国际标准组织（ISO）的名称注册机构分配。
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
@@ -8487,7 +8487,7 @@ try {
 
 ### validateCert
 
-validateCert(cert: X509Cert, params: CertValidationParams): Promise&lt;CertValidationResult&gt;
+validateCert(cert: X509Cert, params: CertValidationParams): Promise\<CertValidationResult\>
 
 通过构建并验证证书链来验证证书。使用Promise异步回调。
 
@@ -11280,7 +11280,7 @@ function doTestParsePkcs12() {
 
 parsePkcs12(data: Uint8Array, password: string): Promise\<Pkcs12Data>
 
-解析PKCS #12。使用Promise方式返回结果。
+解析PKCS #12。使用Promise异步回调。
 
 **原子化服务API：** 从API版本21开始，该接口支持在原子化服务中使用。
 
@@ -11481,8 +11481,8 @@ async function doTestParsePkcs12() {
     }
     if (p12.otherCerts && Array.isArray(p12.otherCerts)) {
       console.info('otherCerts counts:', p12.otherCerts.length);
-      p12.otherCerts.forEach((cert, idx) => {
-        console.info(`otherCerts[${idx}]:\n${cert.toString()}`);
+      p12.otherCerts.forEach((certItem, idx) => {
+        console.info(`otherCerts[${idx}]:\n${certItem.toString()}`);
       });
     } else {
       console.info('otherCerts is empty or not an array.');
@@ -12733,7 +12733,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 async function createCsrTest() {
   let nameStr = '/CN=John Doe/OU=IT Department/O=ACME Inc./L=San Francisco/ST=California/C=US/CN=ALN C/CN=XTS';
-  let priKeyEnstr: string =
+  let priKeyEncStr: string =
     '-----BEGIN RSA PRIVATE KEY-----\n' +
       'Proc-Type: 4,ENCRYPTED\n' +
       'DEK-Info: AES-128-CBC,B5FFA3AEEE7176106FDDB0988B532F07\n\n' +
@@ -12752,7 +12752,7 @@ async function createCsrTest() {
       'd5Y4a6q13V4O5b73T5INmKl8rEbPGIw7WLR7BNj05QuzNcn5kA1aBFIJqsxQv46l\n' +
       '-----END RSA PRIVATE KEY-----\n';
   let priKeyInfo: cert.PrivateKeyInfo = {
-    key: priKeyEnstr,
+    key: priKeyEncStr,
     password: '123abc'
   };
   let keyUsage: cert.CsrAttribute = {
@@ -12834,15 +12834,6 @@ createX500DistinguishedName(nameStr: string): Promise\<X500DistinguishedName>
 ```ts
 import { cert } from '@kit.DeviceCertificateKit';
 import { BusinessError } from '@kit.BasicServicesKit';
-
-// string转Uint8Array。
-function stringToUint8Array(str: string): Uint8Array {
-  let arr: Array<number> = [];
-  for (let i = 0, j = str.length; i < j; i++) {
-    arr.push(str.charCodeAt(i));
-  }
-  return new Uint8Array(arr);
-}
 
 let nameStr = '/CN=John Doe/OU=IT Department/O=ACME Inc./L=San Francisco/ST=California/C=US/CN=ALN C/CN=XTS';
 async function createX500DistinguishedName() {
@@ -13027,7 +13018,7 @@ async function getName() {
     cert.createX500DistinguishedName(nameStr)
       .then((data) => {
         console.info('createX500DistinguishedName result: success.');
-        console.info('createX500DistinguishedName getName: ' + data.getName("CN"));
+        console.info('createX500DistinguishedName getName: ' + data.getName('CN'));
       })
       .catch((err: BusinessError) => {
         console.error(`createX500DistinguishedName failed, errCode: ${err.code}, errMsg: ${err.message}`);
@@ -13146,7 +13137,7 @@ async function getName() {
     cert.createX500DistinguishedName(nameStr)
       .then((data) => {
         console.info('createX500DistinguishedName result: success.');
-        console.info('createX500DistinguishedName getName: ' + data.getName("CN", cert.EncodingType.ENCODING_UTF8));
+        console.info('createX500DistinguishedName getName: ' + data.getName('CN', cert.EncodingType.ENCODING_UTF8));
       })
       .catch((err: BusinessError) => {
         console.error(`createX500DistinguishedName failed, errCode: ${err.code}, errMsg: ${err.message}`);
@@ -13818,7 +13809,7 @@ async function testDoFinalByPromise() {
 
 doFinalSync(data: Uint8Array, options?: CmsGeneratorOptions): Uint8Array | string
 
-用于获取CMS消息，例如CMS签名数据或CMS封装数据。
+用于获取CMS最终数据，例如CMS签名数据或CMS封装数据。
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
@@ -14102,7 +14093,7 @@ createCmsParser(): CmsParser
 import { cert } from '@kit.DeviceCertificateKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-let ECC_256_PUB_ENTRY_CERT: string =
+const ECC_256_PUB_ENTRY_CERT: string =
   '-----BEGIN CERTIFICATE-----\n' +
     'MIICejCCAiCgAwIBAgIUGE371/LcCW79mzMm6UiJdyC4khcwCgYIKoZIzj0EAwIw\n' +
     'fjELMAkGA1UEBhMCQ04xEDAOBgNVBAgMB0JlaWppbmcxEDAOBgNVBAcMB0JlaWpp\n' +
@@ -14120,7 +14111,7 @@ let ECC_256_PUB_ENTRY_CERT: string =
     '1Cyy/+qufhBUJw5om7E=\n' +
     '-----END CERTIFICATE-----';
 
-let ECC_256_PUB_INTER_CERT: string =
+const ECC_256_PUB_INTER_CERT: string =
   '-----BEGIN CERTIFICATE-----\n' +
     'MIICTDCCAfGgAwIBAgIUc1x0keEiLIcS1oKtSpeEiPoaepkwCgYIKoZIzj0EAwIw\n' +
     'bjELMAkGA1UEBhMCQ04xEDAOBgNVBAgMB0JlaWppbmcxEDAOBgNVBAcMB0JlaWpp\n' +
@@ -14137,7 +14128,7 @@ let ECC_256_PUB_INTER_CERT: string =
     'ia4tt478nYeQgMChg+xtSw==\n' +
     '-----END CERTIFICATE-----';
 
-let ECC_256_PUB_ROOT_CERT: string =
+const ECC_256_PUB_ROOT_CERT: string =
   '-----BEGIN CERTIFICATE-----\n' +
     'MIICUzCCAfqgAwIBAgIUPma0DkC+ck+t/3eykmsKsy5D0egwCgYIKoZIzj0EAwIw\n' +
     'bjELMAkGA1UEBhMCQ04xEDAOBgNVBAgMB0JlaWppbmcxEDAOBgNVBAcMB0JlaWpp\n' +
@@ -14153,7 +14144,7 @@ let ECC_256_PUB_ROOT_CERT: string =
     'ADBEAiAjo+sFDtGVhyc+NqdwxhepqSXOjRI5As6TSz3OYTvERwIgayLgfBn2uABH\n' +
     'wYQI60CEJkDF9Pn2fxsGuNEyyn0ks28=\n' +
     '-----END CERTIFICATE-----';
-let ECC_256_PRI_ENTRY_KEY: string =
+const ECC_256_PRI_ENTRY_KEY: string =
   '-----BEGIN EC PRIVATE KEY-----\n' +
     'MHcCAQEEII8+yfaMTjUyWtjIopGgNxHUMPKhAYTnIVYbiTOVB4x5oAoGCCqGSM49\n' +
     'AwEHoUQDQgAEDSjuWFwLJnZv0oRFOVckJUEnZ1eoTUCKHx4UPxsnitVu7dypzInu\n' +
@@ -14263,7 +14254,7 @@ setRawData(data: Uint8Array | string, cmsFormat: CmsFormat): Promise\<void>
 import { cert } from '@kit.DeviceCertificateKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-let ECC_256_PUB_ENTRY_CERT: string =
+const ECC_256_PUB_ENTRY_CERT: string =
   '-----BEGIN CERTIFICATE-----\n' +
     'MIICejCCAiCgAwIBAgIUGE371/LcCW79mzMm6UiJdyC4khcwCgYIKoZIzj0EAwIw\n' +
     'fjELMAkGA1UEBhMCQ04xEDAOBgNVBAgMB0JlaWppbmcxEDAOBgNVBAcMB0JlaWpp\n' +
@@ -14281,7 +14272,7 @@ let ECC_256_PUB_ENTRY_CERT: string =
     '1Cyy/+qufhBUJw5om7E=\n' +
     '-----END CERTIFICATE-----';
 
-let ECC_256_PUB_INTER_CERT: string =
+const ECC_256_PUB_INTER_CERT: string =
   '-----BEGIN CERTIFICATE-----\n' +
     'MIICTDCCAfGgAwIBAgIUc1x0keEiLIcS1oKtSpeEiPoaepkwCgYIKoZIzj0EAwIw\n' +
     'bjELMAkGA1UEBhMCQ04xEDAOBgNVBAgMB0JlaWppbmcxEDAOBgNVBAcMB0JlaWpp\n' +
@@ -14298,7 +14289,7 @@ let ECC_256_PUB_INTER_CERT: string =
     'ia4tt478nYeQgMChg+xtSw==\n' +
     '-----END CERTIFICATE-----';
 
-let ECC_256_PUB_ROOT_CERT: string =
+const ECC_256_PUB_ROOT_CERT: string =
   '-----BEGIN CERTIFICATE-----\n' +
     'MIICUzCCAfqgAwIBAgIUPma0DkC+ck+t/3eykmsKsy5D0egwCgYIKoZIzj0EAwIw\n' +
     'bjELMAkGA1UEBhMCQ04xEDAOBgNVBAgMB0JlaWppbmcxEDAOBgNVBAcMB0JlaWpp\n' +
@@ -14314,7 +14305,7 @@ let ECC_256_PUB_ROOT_CERT: string =
     'ADBEAiAjo+sFDtGVhyc+NqdwxhepqSXOjRI5As6TSz3OYTvERwIgayLgfBn2uABH\n' +
     'wYQI60CEJkDF9Pn2fxsGuNEyyn0ks28=\n' +
     '-----END CERTIFICATE-----';
-let ECC_256_PRI_ENTRY_KEY: string =
+const ECC_256_PRI_ENTRY_KEY: string =
   '-----BEGIN EC PRIVATE KEY-----\n' +
     'MHcCAQEEII8+yfaMTjUyWtjIopGgNxHUMPKhAYTnIVYbiTOVB4x5oAoGCCqGSM49\n' +
     'AwEHoUQDQgAEDSjuWFwLJnZv0oRFOVckJUEnZ1eoTUCKHx4UPxsnitVu7dypzInu\n' +
@@ -14405,7 +14396,7 @@ getContentType(): CmsContentType
 import { cert } from '@kit.DeviceCertificateKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-let ECC_256_PUB_ENTRY_CERT: string =
+const ECC_256_PUB_ENTRY_CERT: string =
   '-----BEGIN CERTIFICATE-----\n' +
     'MIICejCCAiCgAwIBAgIUGE371/LcCW79mzMm6UiJdyC4khcwCgYIKoZIzj0EAwIw\n' +
     'fjELMAkGA1UEBhMCQ04xEDAOBgNVBAgMB0JlaWppbmcxEDAOBgNVBAcMB0JlaWpp\n' +
@@ -14423,7 +14414,7 @@ let ECC_256_PUB_ENTRY_CERT: string =
     '1Cyy/+qufhBUJw5om7E=\n' +
     '-----END CERTIFICATE-----';
 
-let ECC_256_PUB_INTER_CERT: string =
+const ECC_256_PUB_INTER_CERT: string =
   '-----BEGIN CERTIFICATE-----\n' +
     'MIICTDCCAfGgAwIBAgIUc1x0keEiLIcS1oKtSpeEiPoaepkwCgYIKoZIzj0EAwIw\n' +
     'bjELMAkGA1UEBhMCQ04xEDAOBgNVBAgMB0JlaWppbmcxEDAOBgNVBAcMB0JlaWpp\n' +
@@ -14440,7 +14431,7 @@ let ECC_256_PUB_INTER_CERT: string =
     'ia4tt478nYeQgMChg+xtSw==\n' +
     '-----END CERTIFICATE-----';
 
-let ECC_256_PUB_ROOT_CERT: string =
+const ECC_256_PUB_ROOT_CERT: string =
   '-----BEGIN CERTIFICATE-----\n' +
     'MIICUzCCAfqgAwIBAgIUPma0DkC+ck+t/3eykmsKsy5D0egwCgYIKoZIzj0EAwIw\n' +
     'bjELMAkGA1UEBhMCQ04xEDAOBgNVBAgMB0JlaWppbmcxEDAOBgNVBAcMB0JlaWpp\n' +
@@ -14456,7 +14447,7 @@ let ECC_256_PUB_ROOT_CERT: string =
     'ADBEAiAjo+sFDtGVhyc+NqdwxhepqSXOjRI5As6TSz3OYTvERwIgayLgfBn2uABH\n' +
     'wYQI60CEJkDF9Pn2fxsGuNEyyn0ks28=\n' +
     '-----END CERTIFICATE-----';
-let ECC_256_PRI_ENTRY_KEY: string =
+const ECC_256_PRI_ENTRY_KEY: string =
   '-----BEGIN EC PRIVATE KEY-----\n' +
     'MHcCAQEEII8+yfaMTjUyWtjIopGgNxHUMPKhAYTnIVYbiTOVB4x5oAoGCCqGSM49\n' +
     'AwEHoUQDQgAEDSjuWFwLJnZv0oRFOVckJUEnZ1eoTUCKHx4UPxsnitVu7dypzInu\n' +
@@ -14521,7 +14512,7 @@ async function testCmsVerifyTest() {
 
 verifySignedData(config: CmsVerificationConfig): Promise\<void>
 
-用于验证签名数据类型的CMS消息。使用Promise方式返回结果。
+用于验证签名数据类型的CMS消息。使用Promise异步回调。
 
 **原子化服务API：** 从API版本22开始，该接口支持在原子化服务中使用。
 
@@ -14559,7 +14550,7 @@ verifySignedData(config: CmsVerificationConfig): Promise\<void>
 import { cert } from '@kit.DeviceCertificateKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-let ECC_256_PUB_ENTRY_CERT: string =
+const ECC_256_PUB_ENTRY_CERT: string =
   '-----BEGIN CERTIFICATE-----\n' +
     'MIICejCCAiCgAwIBAgIUGE371/LcCW79mzMm6UiJdyC4khcwCgYIKoZIzj0EAwIw\n' +
     'fjELMAkGA1UEBhMCQ04xEDAOBgNVBAgMB0JlaWppbmcxEDAOBgNVBAcMB0JlaWpp\n' +
@@ -14577,7 +14568,7 @@ let ECC_256_PUB_ENTRY_CERT: string =
     '1Cyy/+qufhBUJw5om7E=\n' +
     '-----END CERTIFICATE-----';
 
-let ECC_256_PUB_INTER_CERT: string =
+const ECC_256_PUB_INTER_CERT: string =
   '-----BEGIN CERTIFICATE-----\n' +
     'MIICTDCCAfGgAwIBAgIUc1x0keEiLIcS1oKtSpeEiPoaepkwCgYIKoZIzj0EAwIw\n' +
     'bjELMAkGA1UEBhMCQ04xEDAOBgNVBAgMB0JlaWppbmcxEDAOBgNVBAcMB0JlaWpp\n' +
@@ -14594,7 +14585,7 @@ let ECC_256_PUB_INTER_CERT: string =
     'ia4tt478nYeQgMChg+xtSw==\n' +
     '-----END CERTIFICATE-----';
 
-let ECC_256_PUB_ROOT_CERT: string =
+const ECC_256_PUB_ROOT_CERT: string =
   '-----BEGIN CERTIFICATE-----\n' +
     'MIICUzCCAfqgAwIBAgIUPma0DkC+ck+t/3eykmsKsy5D0egwCgYIKoZIzj0EAwIw\n' +
     'bjELMAkGA1UEBhMCQ04xEDAOBgNVBAgMB0JlaWppbmcxEDAOBgNVBAcMB0JlaWpp\n' +
@@ -14610,7 +14601,7 @@ let ECC_256_PUB_ROOT_CERT: string =
     'ADBEAiAjo+sFDtGVhyc+NqdwxhepqSXOjRI5As6TSz3OYTvERwIgayLgfBn2uABH\n' +
     'wYQI60CEJkDF9Pn2fxsGuNEyyn0ks28=\n' +
     '-----END CERTIFICATE-----';
-let ECC_256_PRI_ENTRY_KEY: string =
+const ECC_256_PRI_ENTRY_KEY: string =
   '-----BEGIN EC PRIVATE KEY-----\n' +
     'MHcCAQEEII8+yfaMTjUyWtjIopGgNxHUMPKhAYTnIVYbiTOVB4x5oAoGCCqGSM49\n' +
     'AwEHoUQDQgAEDSjuWFwLJnZv0oRFOVckJUEnZ1eoTUCKHx4UPxsnitVu7dypzInu\n' +
@@ -14700,7 +14691,7 @@ getContentData(): Promise\<Uint8Array>
 import { cert } from '@kit.DeviceCertificateKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-let ECC_256_PUB_ENTRY_CERT: string =
+const ECC_256_PUB_ENTRY_CERT: string =
   '-----BEGIN CERTIFICATE-----\n' +
     'MIICejCCAiCgAwIBAgIUGE371/LcCW79mzMm6UiJdyC4khcwCgYIKoZIzj0EAwIw\n' +
     'fjELMAkGA1UEBhMCQ04xEDAOBgNVBAgMB0JlaWppbmcxEDAOBgNVBAcMB0JlaWpp\n' +
@@ -14718,7 +14709,7 @@ let ECC_256_PUB_ENTRY_CERT: string =
     '1Cyy/+qufhBUJw5om7E=\n' +
     '-----END CERTIFICATE-----';
 
-let ECC_256_PUB_INTER_CERT: string =
+const ECC_256_PUB_INTER_CERT: string =
   '-----BEGIN CERTIFICATE-----\n' +
     'MIICTDCCAfGgAwIBAgIUc1x0keEiLIcS1oKtSpeEiPoaepkwCgYIKoZIzj0EAwIw\n' +
     'bjELMAkGA1UEBhMCQ04xEDAOBgNVBAgMB0JlaWppbmcxEDAOBgNVBAcMB0JlaWpp\n' +
@@ -14735,7 +14726,7 @@ let ECC_256_PUB_INTER_CERT: string =
     'ia4tt478nYeQgMChg+xtSw==\n' +
     '-----END CERTIFICATE-----';
 
-let ECC_256_PUB_ROOT_CERT: string =
+const ECC_256_PUB_ROOT_CERT: string =
   '-----BEGIN CERTIFICATE-----\n' +
     'MIICUzCCAfqgAwIBAgIUPma0DkC+ck+t/3eykmsKsy5D0egwCgYIKoZIzj0EAwIw\n' +
     'bjELMAkGA1UEBhMCQ04xEDAOBgNVBAgMB0JlaWppbmcxEDAOBgNVBAcMB0JlaWpp\n' +
@@ -14751,7 +14742,7 @@ let ECC_256_PUB_ROOT_CERT: string =
     'ADBEAiAjo+sFDtGVhyc+NqdwxhepqSXOjRI5As6TSz3OYTvERwIgayLgfBn2uABH\n' +
     'wYQI60CEJkDF9Pn2fxsGuNEyyn0ks28=\n' +
     '-----END CERTIFICATE-----';
-let ECC_256_PRI_ENTRY_KEY: string =
+const ECC_256_PRI_ENTRY_KEY: string =
   '-----BEGIN EC PRIVATE KEY-----\n' +
     'MHcCAQEEII8+yfaMTjUyWtjIopGgNxHUMPKhAYTnIVYbiTOVB4x5oAoGCCqGSM49\n' +
     'AwEHoUQDQgAEDSjuWFwLJnZv0oRFOVckJUEnZ1eoTUCKHx4UPxsnitVu7dypzInu\n' +
@@ -14850,7 +14841,7 @@ getCerts(type: CmsCertType): Promise<Array\<X509Cert>>
 import { cert } from '@kit.DeviceCertificateKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-let ECC_256_PUB_ENTRY_CERT: string =
+const ECC_256_PUB_ENTRY_CERT: string =
   '-----BEGIN CERTIFICATE-----\n' +
     'MIICejCCAiCgAwIBAgIUGE371/LcCW79mzMm6UiJdyC4khcwCgYIKoZIzj0EAwIw\n' +
     'fjELMAkGA1UEBhMCQ04xEDAOBgNVBAgMB0JlaWppbmcxEDAOBgNVBAcMB0JlaWpp\n' +
@@ -14868,7 +14859,7 @@ let ECC_256_PUB_ENTRY_CERT: string =
     '1Cyy/+qufhBUJw5om7E=\n' +
     '-----END CERTIFICATE-----';
 
-let ECC_256_PUB_INTER_CERT: string =
+const ECC_256_PUB_INTER_CERT: string =
   '-----BEGIN CERTIFICATE-----\n' +
     'MIICTDCCAfGgAwIBAgIUc1x0keEiLIcS1oKtSpeEiPoaepkwCgYIKoZIzj0EAwIw\n' +
     'bjELMAkGA1UEBhMCQ04xEDAOBgNVBAgMB0JlaWppbmcxEDAOBgNVBAcMB0JlaWpp\n' +
@@ -14885,7 +14876,7 @@ let ECC_256_PUB_INTER_CERT: string =
     'ia4tt478nYeQgMChg+xtSw==\n' +
     '-----END CERTIFICATE-----';
 
-let ECC_256_PUB_ROOT_CERT: string =
+const ECC_256_PUB_ROOT_CERT: string =
   '-----BEGIN CERTIFICATE-----\n' +
     'MIICUzCCAfqgAwIBAgIUPma0DkC+ck+t/3eykmsKsy5D0egwCgYIKoZIzj0EAwIw\n' +
     'bjELMAkGA1UEBhMCQ04xEDAOBgNVBAgMB0JlaWppbmcxEDAOBgNVBAcMB0JlaWpp\n' +
@@ -14901,7 +14892,7 @@ let ECC_256_PUB_ROOT_CERT: string =
     'ADBEAiAjo+sFDtGVhyc+NqdwxhepqSXOjRI5As6TSz3OYTvERwIgayLgfBn2uABH\n' +
     'wYQI60CEJkDF9Pn2fxsGuNEyyn0ks28=\n' +
     '-----END CERTIFICATE-----';
-let ECC_256_PRI_ENTRY_KEY: string =
+const ECC_256_PRI_ENTRY_KEY: string =
   '-----BEGIN EC PRIVATE KEY-----\n' +
     'MHcCAQEEII8+yfaMTjUyWtjIopGgNxHUMPKhAYTnIVYbiTOVB4x5oAoGCCqGSM49\n' +
     'AwEHoUQDQgAEDSjuWFwLJnZv0oRFOVckJUEnZ1eoTUCKHx4UPxsnitVu7dypzInu\n' +
@@ -14928,7 +14919,7 @@ async function createX509Cert(inStream: string): Promise<cert.X509Cert> {
   return x509Cert;
 }
 
-async function testCmsVerifyTest() {
+async function testGetCerts() {
   try {
     let plainText: Uint8Array = new Uint8Array([0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07]);
     let x509CertEntry: cert.X509Cert = await createX509Cert(ECC_256_PUB_ENTRY_CERT);
@@ -14956,9 +14947,10 @@ async function testCmsVerifyTest() {
     let signerCerts: cert.X509Cert[] = await verify.getCerts(cert.CmsCertType.SIGNER_CERTS);
     console.info('getCerts result: success, signerCerts.length = ' + signerCerts.length);
     await verify.getContentData();
+    console.info('getContentData result: success.');
   } catch (err) {
     let e: BusinessError = err as BusinessError;
-    console.error(`verifySignedData failed: errCode: ${e.code}, errMsg: ${e.message}`);
+    console.error(`testGetCerts failed: errCode: ${e.code}, errMsg: ${e.message}`);
   }
 }
 ```
@@ -15002,7 +14994,7 @@ decryptEnvelopedData(config: CmsEnvelopedDecryptionConfig): Promise\<Uint8Array>
 import { cert } from '@kit.DeviceCertificateKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-let ECC_256_PUBKEY: string =
+const ECC_256_PUBKEY: string =
   '-----BEGIN CERTIFICATE-----\n' +
     'MIICGDCCAb6gAwIBAgIGAXKnJjrAMAoGCCqGSM49BAMCMFcxCzAJBgNVBAYTAkNO\n' +
     'MQ8wDQYDVQQIDAbpmZXopb8xDzANBgNVBAcMBuilv+WuiTEPMA0GA1UECgwG5rWL\n' +
@@ -15017,7 +15009,7 @@ let ECC_256_PUBKEY: string =
     'zUnFFL3X3lRQ0IOJrb6cvkSZuaFd4bW2lgUCIHW6QGGnECDFMbDNz7Og9kjkt+3k\n' +
     'FmEJWqEMYudBH3Ul\n' +
     '-----END CERTIFICATE-----';
-let ECC_256_PRIVATE: string =
+const ECC_256_PRIVATE: string =
   '-----BEGIN PRIVATE KEY-----\n' +
     'MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgOYwEyIw3ZNIAL4xO\n' +
     'pP6eVcQYcrL2sfnt6vB0z9tKmMmhRANCAAQHTqHhLM6vKLd3s9b3I3bAAIJXGV24\n' +

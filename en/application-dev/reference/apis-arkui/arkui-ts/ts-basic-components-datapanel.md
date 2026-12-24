@@ -5,7 +5,7 @@
 <!--Designer: @xiangyuan6-->
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=8aa8522c1582655206875d9c89c21656113a2dda translatedAt=2026-09-03T03:49:11.036Z pushedAt=2026-09-07T07:10:01.719Z -->
+<!-- md-trans-meta sourceCommit=2230c1cf332c8b0f68c4ca9d7a16da8c55c0e112 translatedAt=2026-12-23T03:10:03.099Z pushedAt=2026-12-23T06:40:02.764Z nl=1 -->
 
 The **DataPanel** component is used to display the proportions of multiple data items in a chart. It supports two display types: circle and linear. You can customize visual effects such as the color, shadow, and background. It is applicable to data visualization scenarios such as storage capacity, task progress, and resource proportions, helping users intuitively understand data distribution.
 
@@ -33,7 +33,7 @@ Creates a data panel component.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
@@ -80,7 +80,7 @@ In addition to the [universal attributes](ts-component-general-attributes.md), t
 
 closeEffect(value: boolean)
 
-Sets whether to disable the rotation and shadow effects for the data proportion chart. When the [trackShadow](#trackshadow10) attribute is not set, this attribute controls the shadow effect. When **closeEffect** is set to **false** (shadow enabled), the default shadow effect is used. When the **trackShadow** attribute is set, the shadow effect is controlled by the value of the **trackShadow** attribute.
+Sets whether to disable the rotation animation and shadow effect for the data proportion chart. When the [trackShadow](#trackshadow10) attribute is not set, this attribute controls the shadow effect. When **closeEffect** is set to **false** (shadow enabled), the default shadow effect is used. When the **trackShadow** attribute is set, the shadow effect is controlled by the value of the **trackShadow** attribute. The rotation animation exists only when the data panel type is [DataPanelType.Circle](#datapaneltype8). When the data panel type is **DataPanelType.Line**, there is no rotation animation, and this attribute controls only the shadow effect.
 
 **Widget capability**: This API can be used in ArkTS widgets since API version 9.
 
@@ -88,11 +88,11 @@ Sets whether to disable the rotation and shadow effects for the data proportion 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description                                                  |
 | ------ | ------- | ---- | ------------------------------------------------------ |
-| value  | boolean | Yes   | Whether to disable the rotation and shadow effects for the data proportion chart.<br>Default value: **false**, which means the rotation and shadow effects are enabled. The value **true** means the rotation and shadow effects are disabled. |
+| value  | boolean | Yes   | Whether to disable the rotation animation and shadow effect for the data proportion chart.<br>Default value: **false**, which means to enable the rotation animation and shadow effect. **true** means to disable the rotation animation and shadow effect.<br>**NOTE:**<br>When the data panel type is **DataPanelType.Line**, there is no rotation animation, and this attribute controls only the shadow effect. |
 
 ### valueColors<sup>10+</sup>
 
@@ -100,13 +100,15 @@ valueColors(value: Array<ResourceColor | LinearGradient>)
 
 Sets an array of data segment colors.
 
+**Widget capability**: This API can be used in ArkTS widgets since API version 26.1.0.
+
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                       |
 | ------ | ------------------------------------------------------------ | ---- | ----------------------------------------------------------- |
@@ -118,13 +120,15 @@ trackBackgroundColor(value: ResourceColor)
 
 Sets the background color.
 
+**Widget capability**: This API can be used in ArkTS widgets since API version 26.1.0.
+
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description                                                        |
 | ------ | ------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -136,13 +140,15 @@ strokeWidth(value: Length)
 
 Sets the stroke width of the border. This attribute does not take effect when the data panel type is **DataPanelType.Line**.
 
+**Widget capability**: This API can be used in ArkTS widgets since API version 26.1.0.
+
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                        | Mandatory| Description                                                        |
 | ------ | ---------------------------- | ---- | ------------------------------------------------------------ |
@@ -153,7 +159,7 @@ Sets the stroke width of the border. This attribute does not take effect when th
 
 trackShadow(value: DataPanelShadowOptions)
 
-Sets the shadow style. If this attribute is set, the shadow effect is controlled by this attribute, and the control of **closeEffect** over the shadow effect no longer takes effect (the control of **closeEffect** over the rotation effect is not affected).
+Sets the shadow style. If this attribute is set, the shadow effect is controlled by this attribute, and the control of **closeEffect** over the shadow effect no longer takes effect (the control of **closeEffect** over the rotation animation is not affected).
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -161,7 +167,7 @@ Sets the shadow style. If this attribute is set, the shadow effect is controlled
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                       | Mandatory| Description                                                 |
 | ------ | ----------------------------------------------------------- | ---- | ----------------------------------------------------- |
@@ -183,7 +189,7 @@ Creates a content modifier.
 
 | Name| Type                                         | Mandatory| Description                                            |
 | ------ | --------------------------------------------- | ---- | ------------------------------------------------ |
-| modifier  | [ContentModifier](./ts-universal-attributes-content-modifier.md#contentmodifiert)\<[DataPanelConfiguration](#datapanelconfiguration12) | Yes   | Content modifier to apply to the **DataPanel** component. After this parameter, the content you define replaces the original content displayed by **DataPanel**.<br>**modifier**: content modifier. You need to define a custom class to implement the **ContentModifier** API. |
+| modifier  | [ContentModifier](./ts-universal-attributes-content-modifier.md#contentmodifiert)\<[DataPanelConfiguration](#datapanelconfiguration12)> | Yes   | Content modifier to apply to the **DataPanel** component. After this parameter, the content you define replaces the original content displayed by **DataPanel**.<br>**modifier**: content modifier. You need to define a custom class to implement the **ContentModifier** API. |
 
 
 ## DataPanelShadowOptions<sup>10+</sup>
@@ -208,13 +214,15 @@ constructor(colorStops: ColorStop[])
 
 Describes the linear gradient.
 
+**Widget capability**: This API can be used in ArkTS widgets since API version 26.1.0.
+
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name        | Type| Mandatory| Description|
 | ------------- | ------- | ---- | -------- |
@@ -224,6 +232,8 @@ Describes the linear gradient.
 ## ColorStop<sup>10+</sup>
 
 Describes the gradient color stop.
+
+**Widget capability**: This API can be used in ArkTS widgets since API version 26.1.0.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 

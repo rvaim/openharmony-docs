@@ -5,14 +5,14 @@
 <!--Designer: @lilong32; @CCCZKing-->
 <!--Tester: @zhangjiaji111-->
 <!--Adviser: @zhang_yixin13-->
+<!-- md-trans-meta sourceCommit=35bab8b49988ba9994c314e97602f717c02d6283 translatedAt=2026-12-15T02:05:01.989Z pushedAt=2026-12-18T02:22:52.633Z nl=1 -->
 
 
 
-This module provides Nearlink advertising functions, including starting and stopping advertising as well as subscribing to the advertising status.
+This module provides NearLink advertising functions, including starting and stopping advertising as well as subscribing to the advertising status.
 
 
 **Since:** 26.0.0
-
 
 ## Modules to Import
 
@@ -28,6 +28,8 @@ Enumerates the advertising parameters.
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 
@@ -45,13 +47,16 @@ Represents the advertising settings.
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
 | Name| Type| Read-Only| Optional| Description|
 | -------- | -------- | -------- | -------- | -------- |
-| interval | number | No| Yes| Advertising interval, in slots. The value ranges from 160 to 16777215, and the default value is **5000**. One slot equals to 0.125 ms. For example, 5000 slots equal to 625 ms.|
+| interval | number | No| Yes| Advertising interval, in slots. The value ranges from 160 to 16777215, and the default value is **5000**. One slot equals 0.125 ms. For example, 5000 slots equal 625 ms.|
 | power | [TxPowerMode](#txpowermode) | No| Yes| Advertising transmission power. If this parameter is not specified, the default value **ADV_TX_POWER_LOW** is used.|
 | isConnectable | boolean | No| Yes| Whether advertising is connectable. **true**: Advertising is connectable. **false**: Advertising is not connectable. The default value is **true**.|
+| frameType | [nearlinkConstant.FrameType](js-apis-nearlink-constant.md#frametype) | No | Yes | Type of the advertising radio frame. The default value is FRAME_TYPE_1.<br>**Since:** 26.1.0 |
 
 
 ## AdvertisingData
@@ -61,6 +66,8 @@ Represents an advertising data packet.
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 
@@ -80,6 +87,8 @@ Represents the manufacturer data.
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
 | Name| Type| Read-Only| Optional| Description|
@@ -95,6 +104,8 @@ Represents the service data.
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 
@@ -112,6 +123,8 @@ Represents the advertising state change information.
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
 | Name| Type| Read-Only| Optional| Description|
@@ -122,11 +135,13 @@ Represents the advertising state change information.
 
 ## TxPowerMode
 
-Enumerates the advertising transmission power modes.
+Indicates the broadcast transmit power mode, which is an enum value.
 
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 
@@ -139,11 +154,13 @@ Enumerates the advertising transmission power modes.
 
 ## AdvertisingState
 
-Enumerated the advertising states.
+Enumerates the advertising states.
 
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 
@@ -159,25 +176,29 @@ startAdvertising(advertisingParams: AdvertisingParams): Promise&lt;number&gt;
 
 Starts NearLink advertising. This API uses a promise to return the result. This API is applicable to scenarios where the local device capabilities or data needs to be advertised, such as device discovery and device information advertising. You can use [advertising.onAdvertisingStateChange](#advertisingonadvertisingstatechange) to monitor the advertising status.
 
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **Required permissions:** ohos.permission.ACCESS_NEARLINK
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | advertisingParams | [AdvertisingParams](#advertisingparams) | Yes| Advertising parameters.|
 
-**Return value**
+**Return value** 
 
 | Type| Description|
 | -------- | -------- |
-| Promise&lt;number&gt; | Promise used to return the advertising ID. The advertising ID is a unique ID randomly allocated. The value range is [0, 255]. Similar to [advertising.stopAdvertising](#advertisingstopadvertising) and [AdvertisingStateChangeInfo](#advertisingstatechangeinfo).advertisingId, this ID can be used to distinguish the current advertising instance.|
+| Promise&lt;number&gt; | Promise used to return the advertising ID. The advertising ID is a unique ID randomly allocated. The value range is [0, 255]. Similar to [advertising.stopAdvertising](#advertisingstopadvertising) and [AdvertisingStateChangeInfo](#advertisingstatechangeinfo).advertisingId, this ID can be used to distinguish the current advertising instance. |
 
 **Error codes**
 
@@ -185,14 +206,14 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 801 | Capability not supported because the chip does not support it. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 36100003 | NearLink disabled. |
 | 36100040 | Integer out of range. |
 | 36100043 | Invalid UUID. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { advertising } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -210,21 +231,21 @@ serviceValueBuffer[3] = 8;
 console.info('manufactureValueBuffer = ' + JSON.stringify(manufactureValueBuffer));
 console.info('serviceValueBuffer = ' + JSON.stringify(serviceValueBuffer));
 let setting: advertising.AdvertisingSettings = {
-  interval:5000,
-  power:advertising.TxPowerMode.ADV_TX_POWER_LOW
+  interval: 5000,
+  power: advertising.TxPowerMode.ADV_TX_POWER_LOW
 };
 let manufactureDataUnit: advertising.ManufacturerData = {
-  manufacturerId:4567,
-  manufacturerData:manufactureValueBuffer.buffer
+  manufacturerId: 4567,
+  manufacturerData: manufactureValueBuffer.buffer
 };
 let serviceDataUnit: advertising.ServiceData = {
-  serviceUuid:'FFFFFFFF-1234-5678-ABCD-000000001234',
-  serviceData:serviceValueBuffer.buffer
+  serviceUuid: 'FFFFFFFF-1234-5678-ABCD-000000001234',
+  serviceData: serviceValueBuffer.buffer
 };
 let advData: advertising.AdvertisingData = {
-  serviceUuids:['FFFFFFFF-1234-5678-ABCD-000000001234'],
-  manufacturerData:[manufactureDataUnit],
-  serviceData:[serviceDataUnit]
+  serviceUuids: ['FFFFFFFF-1234-5678-ABCD-000000001234'],
+  manufacturerData: [manufactureDataUnit],
+  serviceData: [serviceDataUnit]
 };
 let advertisingParams: advertising.AdvertisingParams = {
   advertisingSettings: setting,
@@ -250,21 +271,25 @@ stopAdvertising(advertisingId: number): Promise&lt;void&gt;
 
 Stops NearLink advertising. This API uses a promise to return the result.
 
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **Required permissions:** ohos.permission.ACCESS_NEARLINK
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | advertisingId | number | Yes| Advertising ID, which is obtained when advertising is started. The value range is [0, 255].|
 
-**Return value**
+**Return value** 
 
 | Type| Description|
 | -------- | -------- |
@@ -276,13 +301,13 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 801 | Capability not supported because the chip does not support it. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 36100003 | NearLink disabled. |
 | 36100040 | Invalid advertising ID. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { advertising } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -308,13 +333,17 @@ Subscribes to the NearLink advertising state change event. This API uses an asyn
 
 The app must have the **ohos.permission.ACCESS_NEARLINK** permission to receive this event.
 
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
@@ -326,9 +355,9 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 801 | Capability not supported because the chip does not support it. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 
-**Example**
+**Example** 
 ```typescript
 import { advertising } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -352,13 +381,17 @@ offAdvertisingStateChange(callback?: Callback&lt;AdvertisingStateChangeInfo&gt;)
 
 Unsubscribes from the NearLink advertising state change event. This API uses an asynchronous callback to return the result.
 
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
@@ -370,9 +403,9 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 801 | Capability not supported because the chip does not support it. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 
-**Example**
+**Example** 
 ```typescript
 import { advertising } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';

@@ -1372,7 +1372,7 @@ UDMF提供的数据操作接口包含三个可选参数：intention、key和visi
 
 | 名称     | 类型                                  | 只读 | 可选 | 说明                                                             |
 | -------- |-------------------------------------| ---- | ---- |----------------------------------------------------------------|
-| progress | number                              | 否   | 否   | 系统上报拖拽任务进度百分比。取值范围为[-1-100]的整数，其中-1时代表本次获取数据失败，100时表示本次获取数据完成。 |
+| progress | number                              | 否   | 否   | 系统上报拖拽任务进度百分比。取值范围为[-1, 100]的整数，其中-1时代表本次获取数据失败，100时表示本次获取数据完成。 |
 | status | [ListenerStatus](#listenerstatus15) | 否   | 否   | 系统上报拖拽任务的状态码。                                                  |
 
 ## DataProgressListener<sup>15+</sup>
@@ -1389,7 +1389,7 @@ type DataProgressListener = (progressInfo: ProgressInfo, data: UnifiedData | nul
 
 | 参数名      | 类型                            | 必填    | 说明           |
 |----------|-------------------------------|-------|--------------|
-| progressInfo | [ProgressInfo](#progressinfo15) | 是 | 定义进度上报的进度信息，用于接收拖拽任务的进度状态和进度百分比。包含progress（进度百分比，取值范围[-1-100]）和status（任务状态码）两个字段，其中progress为-1表示获取数据失败，100表示获取数据完成。 |
+| progressInfo | [ProgressInfo](#progressinfo15) | 是 | 定义进度上报的进度信息，用于接收拖拽任务的进度状态和进度百分比。包含progress（进度百分比，取值范围[-1, 100]）和status（任务状态码）两个字段，其中progress为-1表示获取数据失败，100表示获取数据完成。 |
 | data        | [UnifiedData](#unifieddata)  \| null  |  是    | 进度达到100时获取的数据，进度未到100时返回null。 |
 
 ## GetDataParams<sup>15+</sup>
@@ -2118,7 +2118,6 @@ convertRecordsToEntries(data: UnifiedData): void
 **示例：**
 
 ```ts
-import { unifiedDataChannel } from '@kit.ArkData';
 import { uniformDataStruct, uniformTypeDescriptor } from '@kit.ArkData';
 import { BusinessError } from '@kit.BasicServicesKit';
 
@@ -2147,7 +2146,7 @@ unifiedData.properties.tag = 'records_to_entries_data_format';
 try {
   unifiedDataChannel.convertRecordsToEntries(unifiedData);
   let records: Array<unifiedDataChannel.UnifiedRecord> = unifiedData.getRecords();
-  console.info(`Records size is ${records.length}`); // After conversion, its length must be less than 1
+  console.info(`Records size is ${records.length}`); // 转换后，长度必须不小于1
   if (records.length == 1) {
     let plainTextObjRead: uniformDataStruct.PlainText =
       records[0].getEntry(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT) as uniformDataStruct.PlainText;

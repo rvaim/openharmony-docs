@@ -29,13 +29,13 @@
 | AUDIO_RECORDING | 录制。 | audioRecording | 录音、录屏退后台。 |
 | LOCATION | 定位导航。<br/>**说明：** 从API版本26.0.0开始，支持在原子化服务中使用。 | location | 定位、导航。 |
 | BLUETOOTH_INTERACTION | 蓝牙相关业务。 | bluetoothInteraction | 通过蓝牙传输文件时退后台。 |
-| MULTI_DEVICE_CONNECTION | 多设备互联。<br> **说明：** 从API version 12开始，支持在原子化服务中使用。 | multiDeviceConnection | 分布式业务连接、投播。 |
+| MULTI_DEVICE_CONNECTION | 多设备互联。<br> **说明：** 从API version 12开始，支持在原子化服务中使用。 | multiDeviceConnection | 分布式业务连接、投播。|
 | <!--DelRow-->WIFI_INTERACTION | WLAN相关业务（仅对系统应用开放）。 | wifiInteraction  | 通过WLAN传输文件时退后台。 |
 | VOIP | 音视频通话。<br/>**说明：** 从API version 13开始支持。 | voip  | 某些聊天类应用（具有音视频业务）音频、视频通话时退后台。|
 | TASK_KEEPING | 计算任务。<br/>**说明：** 从API version 21开始，对非PC/2in1设备但申请了ACL权限为[ohos.permission.KEEP_BACKGROUND_RUNNING_SYSTEM](../security/AccessToken/restricted-permissions.md#ohospermissionkeep_background_running_system)的应用开放；对PC/2in1设备，应用不需要申请ACL权限。API version 20及之前版本，仅对PC/2in1设备开放。 | taskKeeping  | 如杀毒软件。 |
 | MODE_AV_PLAYBACK_AND_RECORD | 多媒体相关业务。<br/>**说明：** 从API version 22开始支持。<br>从API版本26.0.0开始，支持在原子化服务中使用。 | avPlaybackAndRecord  | 音视频播放，录制，音视频通话时退后台。在上述三种场景下，选择本类型或对应类型的长时任务均可。例如：音视频播放场景下，选择AUDIO_PLAYBACK或者MODE_AV_PLAYBACK_AND_RECORD任意一个即可。 |
 | MODE_SPECIAL_SCENARIO_PROCESSING | 特殊场景类型（仅对Phone、Tablet、PC/2in1设备开放）。<br/>**说明：** 从API version 22开始支持。 | specialScenarioProcessing  | 在后台进行导出媒体文件，使用三方投播组件在后台进行投播，应用在后台有室内运动场景。|
-| MODE_NEARLINK | 星闪业务。<br/>**起始版本：** 26.0.0  | nearlink | 通过星闪传输文件时退后台。 |
+| MODE_NEARLINK | 星闪业务。<br/>**起始版本：** 26.0.0 | nearlink | 通过星闪传输文件时退后台。 |
 | MODE_USB_CONNECTION | USB业务（仅对Phone、Tablet、PC/2in1、TV设备开放）。<br/>**起始版本：** 26.0.1 | usbConnection | 通过USB设备进行音频播放时退后台。 |
 
 关于DATA_TRANSFER（数据传输）说明：
@@ -69,7 +69,7 @@
 1. 主动注册长时任务暂停监听的事件以避免蓝牙断连之后长时任务被系统直接取消，可参考[on('continuousTaskSuspend')](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-backgroundTaskManager.md#backgroundtaskmanageroncontinuoustasksuspend20)，这样在蓝牙断连时系统不会立即取消长时任务，而是将其标记为暂停态。
 2. 为保证在蓝牙断连之后能及时恢复连接，在蓝牙连接之后通过[on('connectionStateChange')](../reference/apis-connectivity-kit/js-apis-bluetooth-ble.md#onconnectionstatechange)订阅蓝牙连接状态变化的事件，断连之后通过[startScan](../reference/apis-connectivity-kit/js-apis-bluetooth-ble.md#startscan15)主动发起BLE蓝牙扫描，订阅BLE设备扫描结果上报[on('BLEDeviceFind')](../reference/apis-connectivity-kit/js-apis-bluetooth-ble.md#onbledevicefind15)事件，检测设备是否重回连接范围。
 3. 成功扫描到设备之后，应用需要通过[connect](../reference/apis-connectivity-kit/js-apis-bluetooth-ble.md#connect)主动恢复蓝牙连接，使系统检测到蓝牙恢复连接后重新激活暂停的长时任务，实现重新保活。
-4. 从API版本26.0.0开始，[BR](../connectivity/bluetooth/terminology.md#br)蓝牙断开连接后一定时间内（具体时长受系统负载影响，最长可达十分钟），可通过[onAclStateChange](../reference/apis-connectivity-kit/js-apis-bluetooth-connection.md#connectiononaclstatechange)接口感知ACL连接状态变化，实现重新保活。
+4. 从API版本26.0.0开始，[BR](../connectivity/bluetooth/terminology.md#basic-rate-br蓝牙基础速率)蓝牙断开连接后一定时间内（具体时长受系统负载影响，最长可达十分钟），可通过[onAclStateChange](../reference/apis-connectivity-kit/js-apis-bluetooth-connection.md#connectiononaclstatechange)接口感知ACL连接状态变化，实现重新保活。
 
 关于MODE_NEARLINK（星闪业务）说明： 
 
@@ -133,8 +133,6 @@
 - 点击“申请长时任务”按钮，应用申请音视频播放类型长时任务成功，通知栏显示相关通知。
 
 - 点击“取消长时任务”按钮，取消长时任务，通知栏撤销相关通知。
-
-### Stage模型
 
 1. 需要申请ohos.permission.KEEP_BACKGROUND_RUNNING权限，配置方式请参见[声明权限](../security/AccessToken/declare-permissions.md)。
 
@@ -476,284 +474,6 @@
      }
    }
    ```
-   <!--Del-->
-
-   **跨设备或跨应用**申请长时任务示例代码如下。跨设备或跨应用在后台执行长时任务时，可以通过Call的方式在后台创建并运行UIAbility，具体使用请参考[通过跨设备Call调用实现多端协同](../application-models/hop-multi-device-collaboration.md#通过跨设备call调用实现多端协同)。
-   
-   <!-- @[continuous_task_call](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/BackGroundTasksKit/ContinuousTask/entry/src/main/ets/MainAbility/BgTaskAbility.ets) -->
-   
-   ``` TypeScript
-   const MSG_SEND_METHOD: string = 'CallSendMsg';
-   
-   let mContext: Context;
-   
-   function startContinuousTask() {
-     let wantAgentInfo : wantAgent.WantAgentInfo = {
-       // 点击通知后，将要执行的动作列表
-       wants: [
-         {
-           bundleName: 'ohos.samples.continuoustask',
-           abilityName: 'MainAbility'
-         }
-       ],
-       // 点击通知后，动作类型
-       actionType: wantAgent.OperationType.START_ABILITY,
-       // 使用者自定义的一个私有值
-       requestCode: 0,
-       // 点击通知后，动作执行属性
-       actionFlags: [wantAgent.WantAgentFlags.UPDATE_PRESENT_FLAG]
-     };
-   
-     // 通过wantAgent模块的getWantAgent方法获取WantAgent对象
-     // 在原子化服务中，使用wantAgent.getWantAgent(wantAgentInfo).then((wantAgentObj: object) => {替换下面一行代码
-     wantAgent.getWantAgent(wantAgentInfo).then((wantAgentObj : WantAgent) => {
-       backgroundTaskManager.startBackgroundRunning(mContext,
-         backgroundTaskManager.BackgroundMode.AUDIO_PLAYBACK, wantAgentObj).then(() => {
-         console.info(`Succeeded in operationing startBackgroundRunning.`);
-       }).catch((err: BusinessError) => {
-         console.error(`Failed to operation startBackgroundRunning. Code is ${err.code}, message is ${err.message}`);
-       });
-     });
-   }
-   
-   function stopContinuousTask() {
-     backgroundTaskManager.stopBackgroundRunning(mContext).then(() => {
-       console.info(`Succeeded in operationing stopBackgroundRunning.`);
-     }).catch((err: BusinessError) => {
-       console.error(`Failed to operation stopBackgroundRunning. Code is ${err.code}, message is ${err.message}`);
-     });
-   }
-   
-   class MyParcelable implements rpc.Parcelable {
-     public num: number = 0;
-     public str: string = '';
-   
-     constructor(num: number, str: string) {
-       this.num = num;
-       this.str = str;
-     }
-   
-     marshalling(messageSequence: rpc.MessageSequence) {
-       messageSequence.writeInt(this.num);
-       messageSequence.writeString(this.str);
-       return true;
-     }
-   
-     unmarshalling(messageSequence: rpc.MessageSequence) {
-       this.num = messageSequence.readInt();
-       this.str = messageSequence.readString();
-       return true;
-     }
-   }
-   
-   function sendMsgCallback(data: rpc.MessageSequence) {
-     console.info('BgTaskAbility funcCallBack is called ' + data);
-     let receivedData: MyParcelable = new MyParcelable(0, '');
-     data.readParcelable(receivedData);
-     console.info(`receiveData[${receivedData.num}, ${receivedData.str}]`);
-     // 可以根据Caller端发送的序列化数据的str值，执行不同的方法。
-     if (receivedData.str === 'start_bgtask') {
-       // 申请长时
-       startContinuousTask();
-     } else if (receivedData.str === 'stop_bgtask') {
-       // 取消长时
-       stopContinuousTask();
-     }
-     return new MyParcelable(10, 'Callee test');
-   }
-   
-   export default class BgTaskAbility extends UIAbility {
-     // Ability创建
-     onCreate(want: Want, launchParam: AbilityConstant.LaunchParam) {
-       console.info('[Demo] BgTaskAbility onCreate');
-       try {
-         this.callee.on(MSG_SEND_METHOD, sendMsgCallback);
-       } catch (error) {
-         console.error(`${MSG_SEND_METHOD} register failed with error ${JSON.stringify(error)}`);
-       }
-       mContext = this.context;
-     }
-   
-     // Ability销毁
-     onDestroy() {
-       console.info('[Demo] BgTaskAbility onDestroy');
-     }
-   
-     onWindowStageCreate(windowStage: window.WindowStage) {
-       console.info('[Demo] BgTaskAbility onWindowStageCreate');
-   
-       windowStage.loadContent('pages/Index', (error, data) => {
-         if (error.code) {
-           console.error(`load content failed with error ${JSON.stringify(error)}`);
-           return;
-         }
-         console.info(`load content succeed with data ${JSON.stringify(data)}`);
-       });
-     }
-   
-     onWindowStageDestroy() {
-       console.info('[Demo] BgTaskAbility onWindowStageDestroy');
-     }
-   
-     onForeground() {
-       console.info('[Demo] BgTaskAbility onForeground');
-     }
-   
-     onBackground() {
-       console.info('[Demo] BgTaskAbility onBackground');
-     }
-   };
-   ```
-
-   <!--DelEnd-->
-
-<!--Del-->
-### FA模型
-
-1. 启动并连接ServiceAbility。
-
-   - 不需要与用户进行交互时，采用startAbility()方法启动ServiceAbility（具体使用请参考[ServiceAbility组件](../application-models/serviceability-overview.md)，并在ServiceAbility的onStart回调方法中，调用长时任务的申请和取消接口。
-
-   - 需要与用户进行交互时（如播放音乐），采用connectAbility()方法启动并连接ServiceAbility（具体使用请参考[ServiceAbility组件](../application-models/serviceability-overview.md)，在获取到服务的代理对象后，与服务进行通信，控制长时任务的申请和取消。
-
-2. 配置权限和声明后台模式类型。
-
-   在config.json文件中配置长时任务权限ohos.permission.KEEP_BACKGROUND_RUNNING，配置方式请参见[声明权限](../security/AccessToken/declare-permissions.md)。同时，为需要使用长时任务的ServiceAbility声明相应的长时任务类型。
-   
-   ``` json5
-   "module": {
-       "package": "com.example.myapplication",
-       "abilities": [
-           {
-               "backgroundModes": [
-               "audioRecording"
-               ], // 后台模式类型
-               "type": "service"  // ability类型为service
-           }
-       ],
-       "reqPermissions": [
-           {
-               "name": "ohos.permission.KEEP_BACKGROUND_RUNNING"  // 长时任务权限
-           }
-       ]
-   }
-   ```
-
-3. 导入模块。
-   
-   ```js
-    import { backgroundTaskManager } from '@kit.BackgroundTasksKit';
-    import { rpc } from '@kit.IPCKit'
-    import { BusinessError } from '@kit.BasicServicesKit';
-    import { wantAgent, WantAgent } from '@kit.AbilityKit';
-   ```
-
-4. 申请和取消长时任务。在 ServiceAbility 中，调用 [startBackgroundRunning](#接口说明) 接口和 [stopBackgroundRunning](#接口说明) 接口实现长时任务的申请和取消，通过js代码实现。
-  
-   ```js
-    function startContinuousTask() {
-      let wantAgentInfo: wantAgent.WantAgentInfo = {
-        // 点击通知后，将要执行的动作列表
-        wants: [
-          {
-            bundleName: "com.example.myapplication",
-            abilityName: "com.example.myapplication.MainAbility"
-          }
-        ],
-        // 点击通知后，动作类型
-        actionType: wantAgent.OperationType.START_ABILITY,
-        // 使用者自定义的一个私有值
-        requestCode: 0,
-        // 点击通知后，动作执行属性
-        actionFlags: [wantAgent.WantAgentFlags.UPDATE_PRESENT_FLAG]
-      };
-
-      // 通过wantAgent模块的getWantAgent方法获取WantAgent对象
-      wantAgent.getWantAgent(wantAgentInfo).then((wantAgentObj: WantAgent) => {
-        backgroundTaskManager.startBackgroundRunning(featureAbility.getContext(),
-          backgroundTaskManager.BackgroundMode.AUDIO_RECORDING, wantAgentObj).then(() => {
-          console.info(`Succeeded in operationing startBackgroundRunning.`);
-        }).catch((err: BusinessError) => {
-          console.error(`Failed to operation startBackgroundRunning. Code is ${err.code}, message is ${err.message}`);
-        });
-      });
-    }
-
-    function stopContinuousTask() {
-      backgroundTaskManager.stopBackgroundRunning(featureAbility.getContext()).then(() => {
-        console.info(`Succeeded in operationing stopBackgroundRunning.`);
-      }).catch((err: BusinessError) => {
-        console.error(`Failed to operation stopBackgroundRunning. Code is ${err.code}, message is ${err.message}`);
-      });
-    }
-
-    async function processAsyncJobs() {
-      // 此处执行具体的长时任务。
-
-      // 长时任务执行完，调用取消接口，释放资源。
-      stopContinuousTask();
-    }
-
-    let mMyStub: MyStub;
-
-    // 采用connectAbility的方式启动服务
-    class MyStub extends rpc.RemoteObject {
-      constructor(des: string) {
-        super(des);
-      }
-
-      onRemoteRequest(code: number, data: rpc.MessageParcel, reply: rpc.MessageParcel, option: rpc.MessageOption) {
-        console.info('ServiceAbility onRemoteRequest called');
-        // code 的具体含义用户自定义
-        if (code === 1) {
-          // 接收到申请长时任务的请求码
-          startContinuousTask();
-          // 此处执行具体长时任务
-        } else if (code === 2) {
-          // 接收到取消长时任务的请求码
-          stopContinuousTask();
-        } else {
-          console.info('ServiceAbility unknown request code');
-        }
-        return true;
-      }
-    }
-
-    // 采用startAbility的方式启动服务
-    class ServiceAbility {
-      onStart(want: Want) {
-        console.info('ServiceAbility onStart');
-        mMyStub = new MyStub("ServiceAbility-test");
-        // 在执行长时任务前，调用申请接口。
-        startContinuousTask();
-        processAsyncJobs();
-      }
-
-      onStop() {
-        console.info('ServiceAbility onStop');
-      }
-
-      onConnect(want: Want) {
-        console.info('ServiceAbility onConnect');
-        return mMyStub;
-      }
-
-      onReconnect(want: Want) {
-        console.info('ServiceAbility onReconnect');
-      }
-
-      onDisconnect() {
-        console.info('ServiceAbility onDisconnect');
-      }
-
-      onCommand(want: Want, startId: number) {
-        console.info('ServiceAbility onCommand');
-      }
-    }
-
-    export default new ServiceAbility();
-    ```
-<!--DelEnd-->
 
 ## 相关实例
 

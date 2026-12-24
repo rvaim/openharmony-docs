@@ -5,7 +5,7 @@
 <!--Designer: @hehongyang3-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=8dd2d5cdf88acdc31ee17ec2006247a008c91d7c translatedAt=2026-08-29T09:32:20.115Z pushedAt=2026-08-31T09:19:42.354Z -->
+<!-- md-trans-meta sourceCommit=1fa3bff37528f76a8faf63e4df54764aa38949ac translatedAt=2026-12-18T11:38:17.049Z pushedAt=2026-12-21T07:51:25.750Z nl=1 -->
 
 The **Animator** module provides APIs for applying animation effects, including defining animations, starting animations, and playing animations in reverse order.
 
@@ -55,13 +55,13 @@ Creates an **AnimatorResult** object for animations.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name    | Type                                 | Mandatory  | Description     |
 | ------- | ----------------------------------- | ---- | ------- |
 | options | [AnimatorOptions](#animatoroptions) | Yes | Animation options, including the playback duration, interpolation curve, delay, fill mode, play direction, iterations, and interpolation start and end values. |
 
-**Return value**
+**Return value** 
 
 | Type                               | Description           |
 | --------------------------------- | ------------- |
@@ -75,7 +75,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ------- | -------- |
 | 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2.Incorrect parameters types; 3. Parameter verification failed.   |
 
-**Example**
+**Example** 
 
 See [ArkTS-based Declarative Development Paradigm](#arkts-based-declarative-development-paradigm).
 
@@ -112,13 +112,13 @@ Creates an **AnimatorResult** object for animations. Compared with [create](#cre
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name    | Type                                 | Mandatory  | Description     |
 | ------- | ----------------------------------- | ---- | ------- |
 | options | [AnimatorOptions](#animatoroptions) \| [SimpleAnimatorOptions](#simpleanimatoroptions18) | Yes | Animation options. **AnimatorOptions** is used in scenarios where all animation parameters need to be fully customized. **SimpleAnimatorOptions** is used in simple animation scenarios where only the start and end points need to be specified, with other parameters using default values. |
 
-**Return value**
+**Return value** 
 
 | Type                               | Description           |
 | --------------------------------- | ------------- |
@@ -160,19 +160,19 @@ Creates an animation. The APIs of this module depend on the UI execution context
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name    | Type                                 | Mandatory  | Description     |
 | ------- | ----------------------------------- | ---- | ------- |
 | options | [AnimatorOptions](#animatoroptions) | Yes | Animation options, including the playback duration, interpolation curve, delay, fill mode, play direction, iterations, and interpolation start and end values. |
 
-**Return value**
+**Return value** 
 
 | Type                               | Description           |
 | --------------------------------- | ------------- |
 | [AnimatorResult](#animatorresult) | Animation control object, used to set a callback function during animation. |
 
-**Example**
+**Example** 
 
 See [ArkTS-based Declarative Development Paradigm](#arkts-based-declarative-development-paradigm).
 
@@ -221,7 +221,7 @@ Resets the animation parameters of this animator. You are advised to call this A
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name    | Type                                 | Mandatory  | Description     |
 | ------- | ----------------------------------- | ---- | ------- |
@@ -288,7 +288,7 @@ Resets the animation parameters of this animator. Compared with [reset](#reset9)
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name    | Type                                 | Mandatory  | Description     |
 | ------- | ----------------------------------- | ---- | ------- |
@@ -436,7 +436,7 @@ Sets the expected frame rate range, including the minimum, maximum, and expected
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name          | Type                                      | Mandatory| Description                         |
 | --------------- | ------------------------------------------ | ---- | -----------------------------|
@@ -488,13 +488,13 @@ update(options: AnimatorOptions): void
 
 Updates the current animator animation parameters.
 
-> **NOTE** 
+> **NOTE**  
 >
 > This API is supported since API version 6 and deprecated since API version 9. You are advised to use [reset](#reset9) instead.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name    | Type                                 | Mandatory  | Description     |
 | ------- | ----------------------------------- | ---- | ------- |
@@ -530,7 +530,7 @@ Defines animator options.
 | begin      | number                                                      | No | No   | Start point of the animation interpolation.<br>**Note:** This setting affects the input parameter value of the [onFrame](#properties) callback.<br>Default value: **0**                                              |
 | end        | number                                                      | No | No   | End point of the animation interpolation.<br>**Note:** This setting affects the input parameter value of the [onFrame](#properties) callback.<br>Default value: **1**                                            |
 
-**Table 1 Supported curve types**
+**Table 1 Supported curve types** 
 
 | Type      | Description                                                      |
 | ---------- | ----------------------------------------------------- |
@@ -567,7 +567,7 @@ Creates a **SimpleAnimatorOptions** instance, specifying the start and end point
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name      | Type                                                       | Mandatory| Description                                                        |
 | ---------- | ----------------------------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -601,7 +601,7 @@ struct AnimatorTest {
 
 duration(duration: number): SimpleAnimatorOptions
 
-Sets the animation duration.
+Sets the animation duration. 
 
 **Atomic service API**: This API can be used in atomic services since API version 18.
 
@@ -609,13 +609,13 @@ Sets the animation duration.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name    | Type                                 | Mandatory  | Description     |
 | ------- | ----------------------------------- | ---- | ------- |
 | duration | number | Yes | Animation playback duration, in milliseconds.<br>Default value: **1000**<br>**Note:** When the interpolating spring curve is used, **duration** does not take effect and the duration is determined by the spring parameters. |
 
-**Return value**
+**Return value** 
 
 | Type                               | Description           |
 | --------------------------------- | ------------- |
@@ -656,13 +656,13 @@ Sets the interpolation curve for this animation.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name    | Type                                 | Mandatory  | Description     |
 | ------- | ----------------------------------- | ---- | ------- |
 | curve | string | Yes | Interpolation curve. For details, see [AnimatorOptions](#animatoroptions).<br>Default value: **"ease"** |
 
-**Return value**
+**Return value** 
 
 | Type                               | Description           |
 | --------------------------------- | ------------- |
@@ -703,13 +703,13 @@ Sets the playback delay for the animator animation.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name    | Type                                 | Mandatory  | Description     |
 | ------- | ----------------------------------- | ---- | ------- |
 | delay | number | Yes | Playback delay, in milliseconds. The value **0** indicates no delay. If the value specified is a negative number, the animation starts playing ahead of its scheduled time. If the amount of time by which the playback is advanced exceeds the total duration of the animation, the animation immediately skips to its end state.<br>Default value: **0** |
 
-**Return value**
+**Return value** 
 
 | Type                               | Description           |
 | --------------------------------- | ------------- |
@@ -750,13 +750,13 @@ Sets the fill mode for the animator animation. When the interpolating spring cur
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name    | Type                                 | Mandatory  | Description     |
 | ------- | ----------------------------------- | ---- | ------- |
 | fillMode | [FillMode](./arkui-ts/ts-appendix-enums.md#fillmode) | Yes    | Fill mode, which affects how the animation behaves during the delay period and after it ends. When the interpolating spring curve is used, the **fill** setting is invalid and is fixed to **FillMode.Forwards**.<br>Default value: **FillMode.Forwards** |
 
-**Return value**
+**Return value** 
 
 | Type                               | Description           |
 | --------------------------------- | ------------- |
@@ -797,13 +797,13 @@ Sets the playback direction for the animator animation. When the interpolating s
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name    | Type                                 | Mandatory  | Description     |
 | ------- | ----------------------------------- | ---- | ------- |
 | direction | [PlayMode](./arkui-ts/ts-appendix-enums.md#playmode) | Yes    | Playback direction of the animator animation.<br>**PlayMode.Normal**: plays the animation in forward loop mode.<br>**PlayMode.Reverse**: plays the animation in reverse loop mode.<br>**PlayMode.Alternate**: plays the animation in alternating loop mode. When the animation is played for an odd number of times, the playback is in forward direction. When the animation is played for an even number of times, the playback is in reverse direction.<br>**PlayMode.AlternateReverse**: plays the animation in reverse alternating loop mode. When the animation is played for an odd number of times, the playback is in reverse direction. When the animation is played for an even number of times, the playback is in forward direction.<br>Default value: **PlayMode.Normal** |
 
-**Return value**
+**Return value** 
 
 | Type                               | Description           |
 | --------------------------------- | ------------- |
@@ -844,13 +844,13 @@ Sets the number of times that this animation is played.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name    | Type                                 | Mandatory  | Description     |
 | ------- | ----------------------------------- | ---- | ------- |
 | iterations | number | Yes | Number of times that the animation is played. The value **0** means the animation is not played, and **-1** means the animation is played for an unlimited number of times.<br>**Note:** Negative values other than -1 are considered invalid, and the animation plays once by default for invalid values.<br>Default value: **1**<br>When the interpolating spring curve is used, the setting of **iterations** is invalid and its value is fixed to **1**. |
 
-**Return value**
+**Return value** 
 
 | Type                               | Description           |
 | --------------------------------- | ------------- |
@@ -892,85 +892,71 @@ struct AnimatorTest {
 
 <!--code_no_check-->
 <!--deprecated_code_no_check-->
-```ts
-import { Animator as animator, AnimatorResult, AnimatorOptions } from '@kit.ArkUI';
-import { BusinessError } from '@kit.BasicServicesKit';
+```js
+import animator from '@ohos.animator';
 
-let DataTmp: Record<string, Animator> = {
-  'divWidth': 200,
-  'divHeight': 200,
-  'animator': animator
-}
-
-class Tmp {
-  data: animator = DataTmp
-  onInit: Function = () => {
-  }
-  show: Function = () => {
-  }
+let DataTmp = {
+    'divWidth': 200,
+    'divHeight': 200
 }
 
 class AnimatorState {
-  divWidth: number = 0
-  divHeight: number = 0
-  animator: AnimatorResult | null = null
+    constructor() {
+        this.divWidth = 0;
+        this.divHeight = 0;
+        this.animator = null;
+    }
 }
 
-(Fn: (v: Tmp) => void) => {
-  Fn({
+export default {
     data: DataTmp,
+    animatorState: null,
     onInit() {
-      let options: AnimatorOptions = {
-        duration: 1500,
-        easing: "friction",
-        delay: 0,
-        fill: "forwards",
-        direction: "normal",
-        iterations: 2,
-        begin: 200.0,
-        end: 400.0
-      };
-      let animatorState: AnimatorState = {
-        divWidth: 200,
-        divHeight: 200,
-        animator: null
-      }
-      animatorState.animator = animator.create(options);
+        let options = {
+            duration: 1500,
+            easing: "friction",
+            delay: 0,
+            fill: "forwards",
+            direction: "normal",
+            iterations: 2,
+            begin: 200.0,
+            end: 400.0
+        };
+        this.animatorState = new AnimatorState();
+        this.animatorState.animator = animator.create(options);
     },
     show() {
-      let resetOptions: AnimatorOptions = {
-        duration: 1500,
-        easing: "friction",
-        delay: 0,
-        fill: "forwards",
-        direction: "normal",
-        iterations: 2,
-        begin: 0,
-        end: 400.0,
-      };
-      let animatorState: AnimatorState = {
-        divWidth: 200,
-        divHeight: 200,
-        animator: null
-      }
-      try {
-        animatorState.animator = animator.create(resetOptions);
-        animatorState.animator.reset(resetOptions);
-      } catch (error) {
-        let message = (error as BusinessError).message
-        let code = (error as BusinessError).code
-        console.error(`Animator reset failed. Code: ${code}, message: ${message}`);
-      }
-      let _this = animatorState;
-      if (animatorState.animator) {
-        animatorState.animator.onFrame = (value: number) => {
-          _this.divWidth = value;
-          _this.divHeight = value;
+        let resetOptions = {
+            duration: 1500,
+            easing: "friction",
+            delay: 0,
+            fill: "forwards",
+            direction: "normal",
+            iterations: 2,
+            begin: 0,
+            end: 400.0,
         };
-        animatorState.animator.play();
-      }
+        if (!this.animatorState) {
+            this.animatorState = new AnimatorState();
+        }
+        let animatorState = this.animatorState;
+        try {
+            animatorState.animator = animator.create(resetOptions);
+            animatorState.animator.reset(resetOptions);
+        } catch (error) {
+            let message = error.message;
+            let code = error.code;
+            console.error(`Animator reset failed. Code: ${code}, message: ${message}`);
+        }
+        let _this = this;
+        if (animatorState.animator) {
+            animatorState.animator.onframe = (value) => {
+                _this.divWidth = value;
+                _this.divHeight = value;
+            };
+            animatorState.animator.play();
+        }
     }
-  })
 }
 ```
 

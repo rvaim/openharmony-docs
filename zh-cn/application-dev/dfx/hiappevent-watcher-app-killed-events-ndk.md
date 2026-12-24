@@ -38,7 +38,7 @@ API接口的具体使用说明（参数使用限制、具体取值范围等）�
                jsoncpp:    //  放置jsoncpp关联三方库的文件夹
            types:
                libentry:
-               - index.d.ts
+               - Index.d.ts
            - CMakeLists.txt
            - napi_init.cpp
            ets:

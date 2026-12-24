@@ -5,7 +5,7 @@
 <!--Designer: @ding_dong_dong-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=38904fe42b22c25d045cbe6b05536cf427110b07 translatedAt=2026-11-03T04:37:58.362Z pushedAt=2026-11-03T04:37:58.362Z nl=2 -->
+<!-- md-trans-meta sourceCommit=66eb8608b63c912e77ebe7eeb1612cc32157f960 translatedAt=2026-12-11T06:36:43.404Z nl=2 -->
 
 ## When to Use
 
@@ -122,6 +122,7 @@ The following uses a single KV store as an example to describe how to implement 
    let kvStore: distributedKVStore.SingleKVStore | undefined = undefined;
    let appId: string = 'com.example.kvstoresamples';
    let storeId: string = 'storeId';
+   // Obtain the context.
    const context = EntryAbility.getContext();
    ```
 
@@ -138,7 +139,7 @@ The following uses a single KV store as an example to describe how to implement 
    <!-- @[kv_store1](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/KvStore/KvStoreSamples/entry/src/main/ets/pages/KvStoreInterface.ets) -->
    
    ``` TypeScript
-   public CreateKvManager = (() => {
+   public createKvManager = (() => {
      Logger.info('CreateKvManager start');
      if (typeof (kvManager) === 'undefined') {
        const kvManagerConfig: distributedKVStore.KVManagerConfig = {
@@ -166,7 +167,7 @@ The following uses a single KV store as an example to describe how to implement 
    <!-- @[kv_store3](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/KvStore/KvStoreSamples/entry/src/main/ets/pages/KvStoreInterface.ets) -->
    
    ``` TypeScript
-   public GetKvStore = (() => {
+   public getKvStore = (() => {
      Logger.info('GetKvStore start');
      if (kvManager === undefined) {
        Logger.info('KvManager not initialized');
@@ -226,7 +227,7 @@ The following uses a single KV store as an example to describe how to implement 
    <!-- @[kv_store12](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/KvStore/KvStoreSamples/entry/src/main/ets/pages/KvStoreInterface.ets) -->
    
    ``` TypeScript
-   public On = (() =>{
+   public on = (() =>{
      Logger.info('On start');
      if(kvStore === undefined) {
        Logger.info('On: kvStore not initialized');
@@ -251,7 +252,7 @@ The following uses a single KV store as an example to describe how to implement 
    <!-- @[kv_store4](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/KvStore/KvStoreSamples/entry/src/main/ets/pages/KvStoreInterface.ets) -->
    
    ``` TypeScript
-   public Put = (() => {
+   public put = (() => {
      Logger.info('Put start');
      if (kvStore === undefined) {
        Logger.info('Put: kvStore not initialized');
@@ -283,7 +284,7 @@ The following uses a single KV store as an example to describe how to implement 
    <!-- @[kv_store5](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/KvStore/KvStoreSamples/entry/src/main/ets/pages/KvStoreInterface.ets) -->
    
    ``` TypeScript
-   public Get = (() => {
+   public get = (() => {
      Logger.info('Get start');
      if (kvStore === undefined) {
        Logger.info('Get: kvStore not initialized');
@@ -316,7 +317,7 @@ The following uses a single KV store as an example to describe how to implement 
    <!-- @[kv_store13](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/KvStore/KvStoreSamples/entry/src/main/ets/pages/KvStoreInterface.ets) -->
    
    ``` TypeScript
-   public Sync = (() =>{
+   public sync = (() =>{
      Logger.info('Sync start');
      if(kvStore === undefined) {
        Logger.info('Sync: kvStore not initialized');
@@ -324,7 +325,7 @@ The following uses a single KV store as an example to describe how to implement 
      }
      let devManager: distributedDeviceManager.DeviceManager;
      try {
-       // Create deviceManager.
+       // create deviceManager
        devManager = distributedDeviceManager.createDeviceManager(context.applicationInfo.name);
        // deviceIds is obtained by devManager.getAvailableDeviceListSync.
        let deviceIds: string[] = [];

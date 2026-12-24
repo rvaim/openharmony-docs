@@ -7,7 +7,7 @@
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
 
-三方VPN管理模块，支持三方VPN的启动和停止功能。三方VPN是指由第三方提供的VPN服务，它们通常提供更多的功能和更广泛的网络连接选项，包括更多的安全和隐私功能，以及更全面的定制选项。当前提供三方VPN能力主要用于创建虚拟网卡及配置VPN路由信息，连接隧道过程及内部连接的协议需要应用内部自行实现。
+本模块提供三方VPN的启动、停止及VPN连接管理能力，包括创建虚拟网卡、配置及在线更新VPN路由信息、监听VPN授权结果、保护套接字直连物理网络以及多VPN管理等。三方VPN是指由第三方提供的VPN服务，它们通常提供更多的功能和更广泛的网络连接选项，包括更多的安全和隐私功能，以及更全面的定制选项。当前提供三方VPN能力主要用于创建虚拟网卡及配置VPN路由信息，连接隧道过程及内部连接的协议需要应用内部自行实现。
 
 > **说明：**
 >
@@ -133,6 +133,233 @@ struct Index {
 }
 ```
 
+## vpnExtension.startVpnExtensionAbility
+
+startVpnExtensionAbility(want: Want, systemProxyKeepalive?: boolean): Promise\<void>
+
+启动VPN扩展能力，可选择启用系统代理保活。使用Promise异步返回结果。
+
+> **说明：**
+>
+> 当启用系统代理保活且存在VPN连接时，VPN扩展能力不会随应用主进程退出而停止。<br>
+> 若要使用系统代理保活能力，请确保应用内存在用户可以主动关闭VPN连接的方式，否则可能出现用户无法关闭VPN连接的场景，影响用户上网体验。
+
+**起始版本：** 26.1.0
+
+**系统能力**：SystemCapability.Ability.AbilityRuntime.Core
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| want | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是 | 指定要启动的VPN扩展能力。 |
+| systemProxyKeepalive | boolean | 否 | 是否启用系统代理保活。true表示启用，false表示不启用，默认值为false。<br>- 不配置systemProxyKeepalive或配置为false时，与[vpnExtension.startVpnExtensionAbility()](#vpnextensionstartvpnextensionability)接口行为一致。<br>- systemProxyKeepalive配置为true（启用保活），当应用主进程退出时，如果VPN扩展仍有已建立的VPN连接，扩展可以继续运行。主进程退出后，如果VPN扩展已没有VPN连接，系统会停止该扩展；若主进程仍在运行时，VPN扩展的VPN连接数变为零不会触发扩展停止。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| ---- | ---- |
+| Promise\<void> | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[VPN错误码](errorcode-net-vpn.md)和[元能力子系统错误码](../apis-ability-kit/errorcode-ability.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 2200002 | Operation failed. Cannot connect to service. |
+| 2200003 | System internal error. |
+| 16000001 | The specified ability does not exist. |
+| 16000002 | Incorrect ability type. |
+| 16000006 | Cross-user operations are not allowed. |
+| 16000008 | The crowdtesting application expires. |
+| 16000011 | The context does not exist. |
+| 16000050 | Internal error. |
+| 16200001 | The caller has been released. |
+
+**示例：**
+
+```ts
+// pages/Index.ets
+import { Want } from '@kit.AbilityKit';
+import { vpnExtension } from '@kit.NetworkKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let want: Want = {
+  deviceId: '',
+  bundleName: 'com.example.myvpndemo',
+  abilityName: 'MyVpnExtAbility'
+};
+
+@Entry
+@Component
+struct Index {
+  @State message: string = 'Hello World';
+
+  build() {
+    Row() {
+      Column() {
+        Text(this.message)
+          .fontSize(40)
+          .fontWeight(FontWeight.Bold)
+          .onClick(() => {
+            console.info('Button clicked.');
+          })
+        Button('Start Extension')
+          .onClick(() => {
+            vpnExtension.startVpnExtensionAbility(want, true)
+              .then(() => {
+                console.info('Succeeded in starting the VPN extension.');
+              })
+              .catch((err: BusinessError) => {
+                console.error(`Failed to start the VPN extension. Code: ${err.code}, message: ${err.message}`);
+              });
+          }).width('70%').fontSize(30).margin(16)
+      }.width('100%')
+    }.height('100%')
+  }
+}
+```
+
+## vpnExtension.connectToVpnExtension
+
+connectToVpnExtension(want: Want): Promise\<[VpnConnection](#vpnconnection)>
+
+应用主进程重启后，重新接管本应用中仍在运行的VPN扩展能力。使用Promise异步返回结果。
+
+> **说明：**
+>
+> 此前启动该扩展时，必须将[vpnExtension.startVpnExtensionAbility()](#vpnextensionstartvpnextensionability-1)接口的systemProxyKeepalive参数设置为true才能调用本接口重新接管。
+> <br/>接管成功后，可通过返回的[VpnConnection](#vpnconnection)实例管理已有VPN连接，例如调用[destroy()](#destroy)销毁连接。接管本身不会创建VPN连接。
+
+**起始版本：** 26.1.0
+
+**系统能力**：SystemCapability.Communication.NetManager.Vpn
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| want | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是 | 指定要重新接管的VPN扩展能力。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| ---- | ---- |
+| Promise\<[VpnConnection](#vpnconnection)> | Promise对象，返回用于管理已有VPN连接的VpnConnection实例。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[VPN错误码](errorcode-net-vpn.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 2200002 | Operation failed. Cannot connect to service. |
+
+**示例：**
+
+以下示例包含VPN扩展和主进程页面两部分。VPN扩展在[onCreate()](../apis-network-kit/js-apis-VpnExtensionAbility.md#vpnextensionabilityoncreate)中建立一条VPN连接；主进程页面先以保活方式启动VPN扩展，应用主进程退出并重新启动后，调用connectToVpnExtension接口接管仍在运行的VPN扩展，并销毁已有VPN连接。
+
+VPN扩展示例：
+
+```ts
+// VPNExtensionAbility.ets
+import { vpnExtension, VpnExtensionAbility } from '@kit.NetworkKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+export default class MyVpnExtAbility extends VpnExtensionAbility {
+  onCreate() {
+    let vpnConnection: vpnExtension.VpnConnection = vpnExtension.createVpnConnection(this.context);
+    let config: vpnExtension.VpnConfig = {
+      addresses: [{
+        address: {
+          address: '10.x.x.x',
+          family: 1
+        },
+        prefixLength: 24
+      }],
+      mtu: 1400,
+      dnsAddresses: ['10.x.x.x'],
+      trustedApplications: [],
+      blockedApplications: ['com.example.myvpndemo']
+    };
+    vpnConnection.create(config)
+      .then((fd: number) => {
+        console.info(`Succeeded in creating the VPN connection, fd: ${fd}.`);
+      })
+      .catch((err: BusinessError) => {
+        console.error(`Failed to create the VPN connection. Code: ${err.code}, message: ${err.message}`);
+      });
+  }
+}
+```
+
+主进程页面示例：
+
+```ts
+// pages/Index.ets
+import { Want } from '@kit.AbilityKit';
+import { vpnExtension } from '@kit.NetworkKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let want: Want = {
+  deviceId: '',
+  bundleName: 'com.example.myvpndemo',
+  abilityName: 'MyVpnExtAbility'
+};
+
+@Entry
+@Component
+struct Index {
+  @State message: string = 'Hello World';
+
+  build() {
+    Row() {
+      Column() {
+        Text(this.message)
+          .fontSize(40)
+          .fontWeight(FontWeight.Bold)
+          .onClick(() => {
+            console.info('Button clicked.');
+          })
+        Button('Start Extension').onClick(() => {
+          // 以保活方式启动VPN扩展，VPN扩展的onCreate中会建立一条VPN连接。
+          vpnExtension.startVpnExtensionAbility(want, true)
+            .then(() => {
+              console.info('Succeeded in starting the VPN extension.');
+            })
+            .catch((err: BusinessError) => {
+              console.error(`Failed to start the VPN extension. Code: ${err.code}, message: ${err.message}`);
+            });
+        }).width('70%').fontSize(30).margin(16)
+        Button('Connect Extension')
+          .onClick(() => {
+            // 应用主进程退出并重新启动后，接管仍在运行的VPN扩展并销毁已有VPN连接。
+            vpnExtension.connectToVpnExtension(want)
+              .then((connection: vpnExtension.VpnConnection) => {
+                console.info('Succeeded in connecting to the VPN extension.');
+                connection.destroy()
+                  .then(() => {
+                    console.info('Succeeded in destroying the VPN connection.');
+                  })
+                  .catch((err: BusinessError) => {
+                    console.error(`Failed to destroy the VPN connection. Code: ${err.code}, message: ${err.message}`);
+                  });
+              })
+              .catch((err: BusinessError) => {
+                console.error(`Failed to connect to the VPN extension. Code: ${err.code}, message: ${err.message}`);
+              });
+          }).width('70%').fontSize(30).margin(16)
+      }.width('100%')
+    }.height('100%')
+  }
+}
+```
+
 ## vpnExtension.stopVpnExtensionAbility
 
 stopVpnExtensionAbility(want: Want): Promise\<void>
@@ -246,13 +473,13 @@ let vpnObserver: vpnExtension.VpnObserver = vpnExtension.createVpnObserver();
 
 ## VpnObserver
 
-VPN观察者对象。用于监听VPN相关事件。在调用VpnObserver的方法前，需要先通过[vpnExtension.createVpnObserver](#vpnextensioncreatevpnobserver)创建VPN观察者对象。
+VPN观察者对象。用于监听VPN相关事件。在调用VpnObserver的方法前，需要先通过[vpnExtension.createVpnObserver()](#vpnextensioncreatevpnobserver)创建VPN观察者对象。
 
 ### onAuthorizationResult
 
 onAuthorizationResult(callback: Callback\<boolean\>): void
 
-注册用户授权结果监听器。授权结果在调用[startVpnExtensionAbility](#vpnextensionstartvpnextensionability)弹出授权弹窗，用户点击弹窗后通知，仅接收当前VPN的结果。在不需要监听授权结果时可以调用[offAuthorizationResult](#offauthorizationresult)接口取消注册。
+注册用户授权结果监听器。授权结果在调用[startVpnExtensionAbility()](#vpnextensionstartvpnextensionability)弹出授权弹窗，用户点击弹窗后通知，仅接收当前VPN的结果。在不需要监听授权结果时可以调用[offAuthorizationResult()](#offauthorizationresult)接口取消注册。
 
 >**注意**
 >
@@ -293,7 +520,7 @@ offAuthorizationResult(callback?: Callback\<boolean\>): void
 
 >**注意**
 >
->多次调用[onAuthorizationResult](#onauthorizationresult)注册监听时，若需取消授权结果监听，需要传最后一次调用时传入的callback，或者不传入参数。
+>多次调用[onAuthorizationResult()](#onauthorizationresult)注册监听时，若需取消授权结果监听，需要传最后一次调用时传入的callback，或者不传入参数。
 
 **起始版本：** 26.0.0
 
@@ -588,7 +815,7 @@ protect(socketFd: number): Promise\<void\>
 
 | 参数名   | 类型   | 必填 | 说明                                                                                        |
 | -------- | ------ | ---- | ------------------------------------------------------------------------------------------- |
-| socketFd | number | 是   | 指定保护的 socketfd，该文件描述符通过[getSocketFd](js-apis-socket.md#getsocketfd10-1)获取。 |
+| socketFd | number | 是   | 指定保护的 socketfd，该文件描述符通过[getSocketFd()](js-apis-socket.md#getsocketfd10-1)获取。 |
 
 **返回值：**
 
@@ -648,7 +875,7 @@ protectSync(socketFd: number): void
 
 > **说明：**
 > 
-> - 该接口为同步调用，会在当前线程完成服务校验等过程，不建议在UI主线程循环中对大量socketFd串行调用；批量场景可使用异步[protect](#protect)接口或分批处理。
+> - 该接口为同步调用，会在当前线程完成服务校验等过程，不建议在UI主线程循环中对大量socketFd串行调用；批量场景可使用异步[protect()](#protect)接口或分批处理。
 > - 本接口仅对传入的socketFD生效，需在socket连接建立后调用；由该socket派生的新连接需重新调用本接口。
 > - 接口抛2203004错误码时，表示fwmark（firewall mark，防火墙标记）设置失败，该socket的流量仍按VPN规则转发；请在确认socket有效后重试，或改用异步protect接口。
 
@@ -662,7 +889,7 @@ protectSync(socketFd: number): void
 
 | 参数名   | 类型   | 必填 | 说明                                                                                        |
 | -------- | ------ | ---- | ------------------------------------------------------------------------------------------- |
-| socketFd | number | 是   | 指定保护的socketfd，该文件描述符通过[getSocketFd](js-apis-socket.md#getsocketfd10-1)获取，取值必须为整数。 |
+| socketFd | number | 是   | 指定保护的socketfd，该文件描述符通过[getSocketFd()](js-apis-socket.md#getsocketfd10-1)获取，取值必须为整数。 |
 
 **错误码：**
 

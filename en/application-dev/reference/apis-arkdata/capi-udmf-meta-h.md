@@ -2,10 +2,10 @@
 <!--Kit: ArkData-->
 <!--Subsystem: DistributedDataManager-->
 <!--Owner: @jcwen-->
-<!--Designer: @junathuawei1; @zph000-->
+<!--Designer: @xuexuexuehc-->
 <!--Tester: @lj_liujing; @yippo; @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=82685951231dfbdc9c0904715262b4dcaa8040a6 translatedAt=2026-11-16T01:36:50.967Z pushedAt=2026-11-20T07:27:20.282Z nl=1 -->
+<!-- md-trans-meta sourceCommit=4b27ee99b60018ae756ae4a85f575ae90a5dbf4a translatedAt=2026-12-15T12:41:11.429Z pushedAt=2026-12-16T07:52:36.462Z nl=1 -->
 
 ## Overview
 
@@ -128,7 +128,7 @@ Declares the unified data types.
 | UDMF_META_XBITMAP_IMAGE "general.xbitmap-image"              | X BitMAP (XBM) used in the X Window system (X11).<br>This type belongs to **IMAGE**.<br>**Since**: 12|
 | UDMF_META_TGA_IMAGE "com.truevision.tga-image"               | Tagged Graphics (TGA) format.<br>This type belongs to **IMAGE**.<br>**Since**: 12|
 | UDMF_META_SGI_IMAGE "com.sgi.sgi-image"                      | Silicon Graphics image (SGI) format.<br>This type belongs to **IMAGE**.<br>**Since**: 12|
-| UDMF_META_OPENEXR_IMAGE "com.ilm.openexr-image"              | OpenXR image format.<br>This type belongs to **IMAGE**.<br>**Since**: 12|
+| UDMF_META_OPENEXR_IMAGE "com.ilm.openexr-image"              | OpenEXR image format.<br>This type belongs to **IMAGE**.<br>**Since**: 12|
 | UDMF_META_FLASHPIX_IMAGE "com.kodak.flashpix.image"          | FlashPix image format.<br>This type belongs to **IMAGE**.<br>**Since**: 12|
 | UDMF_META_REALMEDIA "com.real.realmedia"                     | RealMedia format.<br>This type belongs to **VIDEO**.<br>**Since**: 12      |
 | UDMF_META_AU_AUDIO "general.au-audio"                        | AU format.<br>This type belongs to **AUDIO**.<br>**Since**: 12          |

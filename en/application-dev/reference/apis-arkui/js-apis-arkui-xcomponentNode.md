@@ -6,7 +6,7 @@
 <!--Tester: @liuli0427-->
 <!--Adviser: @Brilliantry_Rui-->
 <!--deprecated_code_no_check-->
-<!-- md-trans-meta sourceCommit=e2e8608c64e606248f00eb66f3b2d4805fae44da translatedAt=2026-08-29T09:40:43.921Z pushedAt=2026-09-01T02:56:11.817Z -->
+<!-- md-trans-meta sourceCommit=27399daffad9cc618af8a7ae1576a7b6ebf3b163 translatedAt=2026-12-21T09:48:12.493Z pushedAt=2026-12-22T07:48:52.025Z nl=1 -->
 
 The XComponentNode module provides APIs for the XComponentNode, which represents an [XComponent](arkui-ts/ts-basic-components-xcomponent.md) in the component tree. You can write [EGL](../native-lib/egl.md)/[OpenGL ES](../native-lib/opengles.md) and media data and display it on the **XComponent**, whose render type can be dynamically modified. It is suitable for scenarios where native self-rendering content needs to be embedded in the ArkUI component tree.
 
@@ -17,7 +17,7 @@ The XComponentNode module provides APIs for the XComponentNode, which represents
 > - The APIs of this module can be used only in the stage model.
 >
 > - The initial APIs of this module are supported since API version 11. Newly added APIs will be marked with a superscript to indicate their earliest API version.
->
+> 
 > - **XComponentNode** is not available in DevEco Studio Previewer.
 
 ## Modules to Import
@@ -46,7 +46,7 @@ Constructor used to create an XComponentNode.
 | ----------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
 | uiContext   | [UIContext](./arkts-apis-uicontext-uicontext.md)                      | Yes  | UI context. For details about how to obtain it, see [Obtaining UI Context](./js-apis-arkui-node.md#obtaining-ui-context). |
 | options     | [RenderOptions](./js-apis-arkui-builderNode.md#renderoptions) | Yes  | Rendering options of an XComponentNode, used to set node rendering related parameters such as the ideal size (**selfIdealSize**). |
-| id          | string                                                       | Yes  | Unique ID of the **XComponent**. The value can contain a maximum of 128 characters. If the length exceeds the limit, the API fails to create the component. For details, see [XComponent](arkui-ts/ts-basic-components-xcomponent.md). |
+| id          | string                                                       | Yes   | Unique ID of the **XComponent**. The value can contain a maximum of 128 characters. If the length exceeds the limit, the ID is invalid. For details, see [XComponent](arkui-ts/ts-basic-components-xcomponent.md). |
 | type        | [XComponentType](arkui-ts/ts-appendix-enums.md#xcomponenttype10) | Yes  | Type of the **XComponent**, specified using the [XComponentType](arkui-ts/ts-appendix-enums.md#xcomponenttype10) enumeration. For details, see [XComponent](arkui-ts/ts-basic-components-xcomponent.md). |
 | libraryName | string                                                       | No   | Name of the dynamic library compiled and output at the native layer. If this parameter is not passed, the native dynamic library is not loaded by default. For details, see [XComponent](arkui-ts/ts-basic-components-xcomponent.md). |
 
@@ -62,7 +62,7 @@ Called when the XComponentNode loading is complete.
 
 > **NOTE**
 >
-> This API is supported since API version 11 and deprecated since API version 12. You are advised to use [onLoad](arkui-ts/ts-basic-components-xcomponent.md#onload) instead.
+> This API is supported since API version 11 and deprecated since API version 12. You are advised to use [onLoad()](arkui-ts/ts-basic-components-xcomponent.md#onload) instead.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
@@ -70,7 +70,7 @@ Called when the XComponentNode loading is complete.
 
 | Name| Type  | Mandatory| Description                                                        |
 | ------ | ------ | ---- | ------------------------------------------------------------ |
-| event  | Object | No   | Event parameter of the **XComponent** instance, used to obtain the context of the **XComponent** instance. The APIs mounted on the context are defined by you at the C++ layer, and you can call the APIs registered at the native layer through this context. |
+| event  | Object | No   | Event parameter of the **XComponent** instance, used to obtain the context of the **XComponent** instance. The APIs mounted on the context are defined by you at the native layer, and you can call the APIs registered at the native layer through this context. |
 
 ### onDestroy<sup>(deprecated)</sup>
 
@@ -80,7 +80,7 @@ Called when the XComponentNode is destroyed.
 
 > **NOTE**
 >
-> This API is supported since API version 11 and deprecated since API version 12. You are advised to use [onDestroy](arkui-ts/ts-basic-components-xcomponent.md#ondestroy) instead.
+> This API is supported since API version 11 and deprecated since API version 12. You are advised to use [onDestroy()](arkui-ts/ts-basic-components-xcomponent.md#ondestroy) instead.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
@@ -88,7 +88,7 @@ Called when the XComponentNode is destroyed.
 
 changeRenderType(type: NodeRenderType): boolean
 
-Dynamically changes the render type of the **XComponentNode**. The render policy can be switched dynamically at runtime, which is suitable for scenarios where different render types are selected based on content rendering requirements. For example, the **DISPLAY** type can be used when direct EGL/OpenGL ES drawing on the component is required; the **TEXTURE** type can be used when the rendered content needs to participate in composition as a texture (such as implementing semi-transparent overlay effects or off-screen rendering).
+Dynamically changes the render type of the **XComponentNode**. The render policy can be switched dynamically at runtime, which is suitable for scenarios where different render types are selected based on content rendering requirements. For example, the **RENDER_TYPE_DISPLAY** type can be used when direct EGL/OpenGL ES drawing on the component is required; the **RENDER_TYPE_TEXTURE** type can be used when the rendered content needs to participate in composition as a texture (such as implementing semi-transparent overlay effects or off-screen rendering).
 
 > **NOTE**
 >
@@ -115,7 +115,7 @@ import { NodeController, FrameNode, XComponentNode, NodeRenderType, XComponentTy
 
 class XComponentNodeController extends NodeController {
   private xComponentNode: MyXComponentNode | null = null;
-  private soName: string = 'tetrahedron_napi'; // This .so file is written and generated by you using the Node-API.
+  private soName: string = 'tetrahedron_napi'; // The rendered image below is implemented by you through Node-API coding and generated .so files.
 
   constructor() {
     super();
@@ -162,9 +162,3 @@ struct Index {
 ```
 
 ![XComponentNodeSample](figures/xcomponent_node.jpg)
-
-<!--Del-->
-> **NOTE**
->
-> The native layer compilation output in this example references the [OpenGL Triangular Pyramid](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/BasicFeature/Native/NdkOpenGL) (API version 10) dynamic library. To build the complete example, download that project and copy all files from its **cpp** directory to your current project's **cpp** directory.
-<!--DelEnd-->

@@ -10,8 +10,8 @@ status: active
 
 <!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @Maxi_241437-->
-<!--Designer: @da_wei_li11-->
+<!--Owner: @liuyingying19-->
+<!--Designer: @liuyingying19-->
 <!--Tester: @chenhliang-->
 <!--Adviser: @k1ngqaquuu-->
 
@@ -58,8 +58,8 @@ lldb工具在SDK中的路径为`\ohos-sdk\[system]\native\llvm`，其中system�
 - 断点管理
 
 ```bash
-# 设置函数断点（支持模糊匹配）
-(lldb) breakpoint -f main.cpp -l 266
+# 设置行断点（指定源文件和行号）
+(lldb) breakpoint set -f main.cpp -l 266
 # 设置条件断点（当x>100时触发）
 (lldb) breakpoint set -f main.cpp -l 20 -c '(x > 100)'
 # 列出所有断点
@@ -152,6 +152,15 @@ lldb工具在SDK中的路径为`\ohos-sdk\[system]\native\llvm`，其中system�
 ```bash
 # 附加到PID（需调试权限）
 (lldb) process attach -p 1234
+```
+
+- 低内存模式（默认关闭）
+
+低内存模式仅对PC端的应用生效。开启后可降低LLDB的内存占用。仍可对应用的三方代码设置断点、单步执行和查看变量，但无法调试OpenHarmony系统库。无法按系统库的函数名或在其汇编指令处设置断点，也无法查看系统库的函数和全局变量符号。查看调用栈时，系统库的栈帧只显示库名称，不显示函数名或源码行号。需要调试系统库时，请关闭低内存模式。
+
+```bash
+# 在启动或附加进程前开启低内存模式
+(lldb) settings set target.experimental.filter-system-libraries true
 ```
 
 ## 环境准备

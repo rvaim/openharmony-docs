@@ -13,7 +13,7 @@ status: active
 <!--Designer: @lijin1039-->
 <!--Tester: @test_lzz-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=1bcf41641a10f17d0f56bfc82362dc9488eaf7eb translatedAt=2026-11-09T08:52:17.346Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a656ba7c144116d8a86f76b87e12745331b5cbc8 translatedAt=2026-12-10T08:18:41.014Z nl=1 -->
 
 ## Introduction
 
@@ -30,7 +30,7 @@ It helps simplify complex programming tasks and improve VM management and mainte
 | API                      | Description                      |
 |----------------------------|-------------------------------|
 | OH_JSVM_CreateSnapshot     | Creates a VM startup snapshot.       |
-|OH_JSVM_CreateEnvFromSnapshot| Creates an environment based on the start snapshot of a VM.|
+|OH_JSVM_CreateEnvFromSnapshot| Creates an environment based on the startup snapshot of a VM.|
 ## Example
 
 ### OH_JSVM_CreateSnapshot & OH_JSVM_CreateEnvFromSnapshot
