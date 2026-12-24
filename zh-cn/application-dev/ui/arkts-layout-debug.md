@@ -44,6 +44,8 @@ UI显示异常问题主要是通过分析UI布局信息来定位。当前分析U
 
 **代码示例**
 
+<!-- @[layout_debug_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/LayoutSample/entry/src/main/ets/pages/layoutDebug/LayoutDebugPage.ets) -->
+
 ```ts
 import { ComponentUtils } from '@kit.ArkUI';
 

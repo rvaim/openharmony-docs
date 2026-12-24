@@ -32,6 +32,8 @@
 > 
 > 该能力从API version 17开始支持。
 
+<!-- @[visibility_exposure_tracking](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/LayoutSample/entry/src/main/ets/pages/visibility/ExposureTracking.ets) -->
+
 ```typescript
 class ListDataSource implements IDataSource {
   private list: number[] = [];
@@ -250,10 +252,12 @@ struct ExposureTrackingPage {
 > - 由于存在浮点数比较，系统会在计算结果接近所设置的阈值时触发回调；
 > - 为确保可见性变化通知的及时性，系统在每帧进行计算可见比例的变化检测，为了减小系统负载，应尽可能少地使用这个接口。
 
+<!-- @[visibility_resource_on_demand](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/LayoutSample/entry/src/main/ets/pages/visibility/ImageVisibility.ets) -->
+
 ```typescript
 import { image } from '@kit.ImageKit';
 
-class ListDataSource implements IDataSource {
+class ImageListDataSource implements IDataSource {
   private list: number[] = [];
   private listeners: DataChangeListener[] = [];
 
@@ -307,10 +311,10 @@ class ListDataSource implements IDataSource {
 
 @Entry
 @ComponentV2
-struct Index {
+struct ImageVisibilityExample {
   @Local headerImage: PixelMap | null = null
-  private data: ListDataSource =
-    new ListDataSource([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]);
+  private data: ImageListDataSource =
+    new ImageListDataSource([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]);
 
   build() {
     Column() {
@@ -401,13 +405,15 @@ struct Index {
 > 鉴于on('nodeRenderState')接口的特点，不建议将其用于列表项这种划出屏幕区域外节点就会被回收下树的场景。
 
 
+<!-- @[visibility_node_render_state](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/LayoutSample/entry/src/main/ets/pages/visibility/NodeRenderState.ets) -->
+
 ```typescript
-// Index.ets
+// NodeRenderState.ets
 import { NodeRenderState } from '@kit.ArkUI';
 
 @Entry
 @ComponentV2
-struct Index {
+struct NodeRenderStateExample {
   private childNavStack: NavPathStack = new NavPathStack();
   private tabController: TabsController = new TabsController();
 
@@ -519,6 +525,8 @@ struct Index {
 }
 ```
 
+<!-- @[visibility_page_two](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/LayoutSample/entry/src/main/ets/pages/visibility/PageTwo.ets) -->
+
 ```typescript
 // PageTwo.ets
 @Builder
@@ -543,7 +551,7 @@ export function PageTwoBuilder(name: string) {
   "routerMap": [
     {
       "name": "pageTwo",
-      "pageSourceFile": "src/main/ets/pages/PageTwo.ets",
+      "pageSourceFile": "src/main/ets/pages/visibility/PageTwo.ets",
       "buildFunction": "PageTwoBuilder",
       "data": {
         "description": "this is pageTwo"

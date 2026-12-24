@@ -100,12 +100,19 @@ mode取值及含义如下。
 
 以注入一次点击为例，先引入头文件。
 
+<!-- @[inject_event_include](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/InjectGestureCommand/entry/src/main/cpp/NativeEntry.cpp) -->
+
 ```C++
-#include <hilog/log.h>
 #include <sstream>
 #include <string>
+
+#include <arkui/native_node_napi.h>
 #include <arkui/ui_event_injection.h>
 #include <arkui/ui_json_wrapper.h>
+#include <hilog/log.h>
+#include <napi/native_api.h>
+
+#include "NativeEntry.h"
 
 #define LOG_DOMAIN 0x0000
 #define LOG_TAG "NdkInject"
@@ -129,7 +136,7 @@ void InjectClickCommand(ArkUI_ContextHandle uiContext, double x, double y)
     // 构造命令JSON并创建命令对象。
     std::ostringstream oss;
     oss << R"({"schemaVersion":1,"cmd":{"type":"click","mode":"auto",)"
-        << R"("action_info":{"coordinates":{"x1":)" << x << R"(,"y1":)" << y << R"(}}}))";
+        << R"("action_info":{"coordinates":{"x1":)" << x << R"(,"y1":)" << y << R"(}}}})";
     std::string json = oss.str();
     OH_ArkUI_NativeModule_UIJsonWrapper* command = nullptr;
     ArkUI_ErrorCode ret = OH_ArkUI_NativeModule_UIJsonWrapperCreate(
