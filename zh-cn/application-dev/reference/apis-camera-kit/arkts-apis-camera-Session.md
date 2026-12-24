@@ -358,9 +358,9 @@ removeOutput(cameraOutput: CameraOutput): void
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-function removeOutput(session: camera.Session, previewOutput: camera.PreviewOutput): void {
+function removeOutput(session: camera.Session, output: camera.CameraOutput): void {
   try {
-    session.removeOutput(previewOutput);
+    session.removeOutput(output);
   } catch (error) {
     // 失败返回错误码error.code并处理。
     let err = error as BusinessError;

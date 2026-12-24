@@ -199,7 +199,7 @@
      }
      ```
 
-   - **分段式拍照（PhotoAvailable）开发流程**：
+   - **分段式拍照（photoAvailable）开发流程**：
 
      - 在会话[commitConfig](../../reference/apis-camera-kit/arkts-apis-camera-Session.md#commitconfig11-1)前注册分段式拍照回调。
      - 在分段式拍照回调函数中获取图片信息，解析出pixelMap数据，做自定义业务处理。
@@ -323,7 +323,7 @@
 
 在相机应用开发过程中，可以随时监听拍照输出流状态，包括拍照流开始、拍照帧的开始与结束、拍摄下一张图片是否就绪、拍照输出流的错误等。
 
-- 通过注册固定的captureStart回调函数监听拍照开始结果，当photoOutput创建成功时，即可监听。在相机设备准备开始当前拍照时触发，该事件返回此次拍照的captureId。
+- 通过注册固定的captureStartWithInfo回调函数监听拍照开始结果，当photoOutput创建成功时，即可监听。在相机设备准备开始当前拍照时触发，该事件返回此次拍照的captureId。
 
   <!-- @[set_capture_start_cb](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/YUVPhotoSample/camera/src/main/ets/cameramanagers/PhotoManager.ets) -->
   

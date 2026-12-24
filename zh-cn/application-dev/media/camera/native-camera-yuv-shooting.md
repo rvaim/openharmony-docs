@@ -305,7 +305,7 @@
      {
          Camera_ErrorCode ret = OH_PhotoOutput_RegisterPhotoAssetAvailableCallback(photoOutput, OnPhotoAssetAvailable);
          if (ret != CAMERA_OK) {
-             OH_LOG_ERROR(LOG_APP, "RegisterPhotoAssetAvailable failed. %d ", ret);
+             OH_LOG_ERROR(LOG_APP, "RegisterPhotoAssetAvailable failed. %{public}d.", ret);
          }
          return ret;
      }
@@ -314,7 +314,7 @@
      {
          Camera_ErrorCode ret = OH_PhotoOutput_UnregisterPhotoAssetAvailableCallback(photoOutput, OnPhotoAssetAvailable);
          if (ret != CAMERA_OK) {
-             OH_LOG_ERROR(LOG_APP, "UnregisterPhotoAssetAvailable failed. %d ", ret);
+             OH_LOG_ERROR(LOG_APP, "UnregisterPhotoAssetAvailable failed. %{public}d.", ret);
          }
          return ret;
      }

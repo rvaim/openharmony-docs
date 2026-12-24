@@ -266,7 +266,19 @@ setFrameRate(minFps: number, maxFps: number): void
 
 ```ts
 function setFrameRateRange(previewOutput: camera.PreviewOutput, frameRateRange: Array<number>): void {
-  previewOutput.setFrameRate(frameRateRange[0], frameRateRange[1]);
+  try {
+    let supportedFrameRateRanges = previewOutput.getSupportedFrameRates();
+    for (const supportedFrameRateRange of supportedFrameRateRanges) {
+      if (supportedFrameRateRange.min >= frameRateRange[0] && supportedFrameRateRange.max <= frameRateRange[1]) {
+        previewOutput.setFrameRate(frameRateRange[0], frameRateRange[1]);
+        return;
+      }
+    }
+    console.error(`invalid frameRateRange: ${frameRateRange}.`);
+  } catch (error) {
+    let err = error as BusinessError;
+    console.error(`The setFrameRate call failed. error code: ${err.code}`);
+  }
 }
 ```
 
@@ -810,11 +822,15 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 function setLogViewAssistEnable(previewOutput: camera.PreviewOutput, enable: boolean): void {
   try {
-      previewOutput.setLogViewAssistEnable(enable);
+    if (!previewOutput.isLogViewAssistSupported()) {
+      console.error(`not supported logViewAssist.`);
+      return;
+    }
+    previewOutput.setLogViewAssistEnable(enable);
   } catch (error) {
-      // 失败返回错误码error.code并处理。
-      let err = error as BusinessError;
-      console.error(`The previewOutput.setLogViewAssistEnable call failed. error code: ${err.code}`);
+    // 失败返回错误码error.code并处理。
+    let err = error as BusinessError;
+    console.error(`The previewOutput.setLogViewAssistEnable call failed. error code: ${err.code}`);
   }
 }
 ```

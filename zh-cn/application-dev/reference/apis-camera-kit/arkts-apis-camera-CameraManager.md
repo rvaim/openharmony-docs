@@ -1139,7 +1139,7 @@ function isTorchLevelControlSupported(cameraManager: camera.CameraManager): bool
 
 setTorchModeOnWithLevel(torchLevel: number): void
 
-手电筒设置指定亮度级别。
+手电筒设置指定亮度级别。设置之前先通过[isTorchLevelControlSupported](#istorchlevelcontrolsupported)接口查询设备是否支持手电筒亮度调节功能。
 
 **起始版本：** 26.0.0
 
@@ -1167,9 +1167,8 @@ setTorchModeOnWithLevel(torchLevel: number): void
 **示例：**
 
 ```ts
-function SetTorchModeOnWithLevel(cameraManager: camera.CameraManager, torchLevel: number): void {
+function setTorchModeOnWithLevel(cameraManager: camera.CameraManager, torchLevel: number): void {
   cameraManager.setTorchModeOnWithLevel(torchLevel);
-  return ;
 }
 ```
 

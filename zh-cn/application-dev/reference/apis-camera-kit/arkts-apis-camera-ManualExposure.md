@@ -70,7 +70,7 @@ setExposureDuration(exposureDuration: number): void
 
 设置曝光时长值。
 
-仅在[ExposureMode](arkts-apis-camera-e.md#exposuremode).EXPOSURE_MODE_MANUAL 手动曝光模式下设置生效。
+仅在[ExposureMode](arkts-apis-camera-e.md#exposuremode).EXPOSURE_MODE_MANUAL 手动曝光模式下设置生效。通过[getExposureMode](./arkts-apis-camera-AutoExposure.md#getexposuremode11)接口查询当前曝光模式。
 
 **原子化服务API：** 从API version 24开始，该接口支持在原子化服务中使用。
 
@@ -97,6 +97,10 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 function setExposureDuration(photoSession: camera.PhotoSession, exposureDuration: number): void {
   try {
+    if (photoSession.getExposureMode() !== camera.ExposureMode.EXPOSURE_MODE_MANUAL) {
+      console.error(`invalide exposureMode.`);
+      return;
+    }
     let durationRange = photoSession.getSupportedExposureDurationRange();
     if (!durationRange.includes(exposureDuration)) {
       console.error(`invalid exposureDuration.`);

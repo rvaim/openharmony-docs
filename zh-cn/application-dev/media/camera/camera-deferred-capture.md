@@ -54,18 +54,15 @@
    <!-- @[camera_getSupportedSceneMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
    
    ``` TypeScript
-   getSupportedSceneMode(cameraDevice: camera.CameraDevice,
-     cameraManager: camera.CameraManager): camera.SceneMode[] {
-     // 获取相机设备支持的模式列表。
-     let sceneModeArray: camera.SceneMode[] = cameraManager.getSupportedSceneModes(cameraDevice);
-     if (sceneModeArray != undefined && sceneModeArray.length > 0) {
-       for (let index = 0; index < sceneModeArray.length; index++) {
-         console.info(`Camera SceneMode : ${sceneModeArray[index]}`);
-       }
-       return sceneModeArray;
-     } else {
-       console.error(`getSupportedSceneModes error`);
-       return [];
+   function isCaptureModeSupported(cameraManager: camera.CameraManager, cameraDevice: camera.CameraDevice): boolean
+   {
+     try {
+       let modeArray = cameraManager.getSupportedSceneModes(cameraDevice);
+       return modeArray.includes(camera.SceneMode.NORMAL_PHOTO);
+     } catch (error) {
+       let err = error as BusinessError;
+       console.error(`failed to getSupportedSceneModes, err code: ${err.code}`);
+       return false;
      }
    }
    ```

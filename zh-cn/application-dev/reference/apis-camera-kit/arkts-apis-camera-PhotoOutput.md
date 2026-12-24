@@ -472,6 +472,8 @@ enableMovingPhoto(enabled: boolean): void
 
 使能动态照片拍照。
 
+使能动态拍照之前，通过[isMovingPhotoSupported](#ismovingphotosupported12)接口查询是否支持动态照片拍摄。
+
 **需要权限：** ohos.permission.MICROPHONE
 
 **原子化服务API：** 从API version 19开始，该接口支持在原子化服务中使用。
@@ -501,6 +503,10 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 function enableMovingPhoto(photoOutput: camera.PhotoOutput): void {
   try {
+    if (!photoOutput.isMovingPhotoSupported()) {
+      console.error(`movingPhoto not supported.`);
+      return;
+    }
     photoOutput.enableMovingPhoto(true);
   } catch (error) {
     // 失败返回错误码error.code并处理。
@@ -542,7 +548,7 @@ function photoAssetAvailableCallback(err: BusinessError, photoAsset: photoAccess
     console.error(`photoAssetAvailable error code: ${err.code}.`);
     return;
   }
-  console.info('photoOutPutCallBack photoAssetAvailable');
+  console.info(`photoAssetAvailable received, photoAsset uri: ${photoAsset.uri}`);
   // 开发者可通过photoAsset获取图片相关信息。
 }
 
@@ -709,7 +715,16 @@ setMovingPhotoVideoCodecType(codecType: VideoCodecType): void
 
 ```ts
 function setMovingPhotoVideoCodecTypes(photoOutput: camera.PhotoOutput, videoCodecType: camera.VideoCodecType): void {
-  photoOutput.setMovingPhotoVideoCodecType(videoCodecType);
+  try {
+    let supportedMovingPhotoVideoCodecTypes = photoOutput.getSupportedMovingPhotoVideoCodecTypes();
+    if (!supportedMovingPhotoVideoCodecTypes.includes(videoCodecType)) {
+      console.error(`invalid videoCodecType: ${videoCodecType}.`);
+    }
+    photoOutput.setMovingPhotoVideoCodecType(videoCodecType);
+  } catch (error) {
+    let err = error as BusinessError;
+    console.error(`The setMovingPhotoVideoCodecType call failed. error code: ${err.code}`);
+  }
 }
 ```
 
@@ -1407,6 +1422,8 @@ enableAutoExtendedGainmapDelivery(enabled: boolean): void
 
 是否启用自动扩展增益图（Gainmap）的输出。
 
+设置之前，先通过[isAutoExtendedGainmapDeliverySupported](#isautoextendedgainmapdeliverysupported)接口查询是否支持自动扩展增益图输出的能力。
+
 **起始版本：** 26.0.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -1439,6 +1456,10 @@ import { camera } from '@kit.CameraKit';
 
 function enableAutoExtendedGainmapDelivery(photoOutput: camera.PhotoOutput): void {
   try {
+    if (!photoOutput.isAutoExtendedGainmapDeliverySupported()) {
+      console.error(`autoExtendedGainmapDelivery not supported.`);
+      return;
+    }
     photoOutput.enableAutoExtendedGainmapDelivery(true);
   } catch (error) {
     // 失败返回错误码error.code并处理。
@@ -1507,6 +1528,8 @@ setAutoAuxiliaryPhotosDeliveryEnabled(auxPhotoTypes: CameraAuxiliaryPhotoType[],
 
 启用或禁用拍照自动回传指定类型的辅助图。
 
+使用之前，先通过[isAutoAuxiliaryPhotoDeliverySupported](#isautoauxiliaryphotodeliverysupported)接口查询是否支持拍摄输出指定类型的辅助图。
+
 **起始版本：** 26.0.1
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -1540,6 +1563,10 @@ import { camera } from '@kit.CameraKit';
 
 function setAutoAuxiliaryPhotosDeliveryEnabled(photoOutput: camera.PhotoOutput): void {
   try {
+    if (!photoOutput.isAutoAuxiliaryPhotoDeliverySupported()) {
+      console.error(`AutoAuxiliaryPhotoDelivery not supported.`);
+      return;
+    }
     photoOutput.setAutoAuxiliaryPhotosDeliveryEnabled(
       [camera.CameraAuxiliaryPhotoType.OXYGEN, camera.CameraAuxiliaryPhotoType.PIGMENTATION], true);
   } catch (error) {
@@ -1593,7 +1620,9 @@ function isC2PASignatureSupported(photoOutput: camera.PhotoOutput): boolean {
 
 configureC2PASignature(enableC2PA: boolean, config?: C2PASignatureConfig): void
 
-是否启用C2PA签名功能，并传入签名相关数据。
+是否启用C2PA（Coalition for Content Provenance and Authenticity）签名功能，并传入签名相关数据。
+
+使用之前，先通过[isC2PASignatureSupported](#isc2pasignaturesupported)接口查询设备是否支持C2PA签名功能。
 
 **起始版本：** 26.1.0
 

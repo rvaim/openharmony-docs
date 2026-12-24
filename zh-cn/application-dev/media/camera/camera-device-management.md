@@ -109,7 +109,7 @@
        cameraArray = cameraArray.filter((item: camera.CameraDevice) => !item.isLogicalCamera);
        return cameraArray;
      } else {
-       console.error(`cameraManager.getSupportedCameras error`);
+       console.error(`cameraManager.getCameraDevices error`);
        return [];
      }
    }
