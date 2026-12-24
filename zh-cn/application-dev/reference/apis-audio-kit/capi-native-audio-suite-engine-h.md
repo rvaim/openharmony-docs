@@ -1616,7 +1616,7 @@ OH_AudioSuite_Result OH_AudioSuite_SetMetronomeProfile(OH_AudioNode *audioNode, 
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_AudioNode](capi-ohaudiosuite-oh-audionodestruct.md)* audioNode | [in] 节拍器节点句柄，通过[OH_AudioSuiteEngine_CreateNode()](capi-native-audio-suite-engine-h.md#oh_audiosuiteengine_createnode)获取。 |
-| const void* profile | [in] 指向输入音频分析结果的指针。 |
+| const void* profile | [in] 指向输入音频分析结果的指针。系统会拷贝该数据，调用方须在本次调用返回前保持其有效。 |
 | int32_t profileSize | [in] profile内容的大小，单位为字节（Byte），取值范围为(0, 131072]，即最大128 KB。 |
 
 **返回值：**
@@ -1646,7 +1646,7 @@ OH_AudioSuite_Result OH_AudioSuite_SetMetronomeStyle(OH_AudioNode *audioNode, co
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_AudioNode](capi-ohaudiosuite-oh-audionodestruct.md)* audioNode | [in] 节拍器节点句柄，通过[OH_AudioSuiteEngine_CreateNode()](capi-native-audio-suite-engine-h.md#oh_audiosuiteengine_createnode)获取。 |
-| const char* styleName | [in] 待设置的节拍器风格名，为[OH_AudioSuite_GetSupportedMetronomeStyles()](#oh_audiosuite_getsupportedmetronomestyles)返回值之一。 |
+| const char* styleName | [in] 待设置的节拍器风格名，为[OH_AudioSuite_GetSupportedMetronomeStyles()](#oh_audiosuite_getsupportedmetronomestyles)返回值之一。以NUL结尾的UTF-8编码字符串，不允许空字符串。 |
 
 **返回值：**
 
@@ -1675,7 +1675,7 @@ OH_AudioSuite_Result OH_AudioSuite_GetMetronomeStyle(OH_AudioNode *audioNode, ch
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_AudioNode](capi-ohaudiosuite-oh-audionodestruct.md)* audioNode | [in] 节拍器节点句柄，通过[OH_AudioSuiteEngine_CreateNode()](capi-native-audio-suite-engine-h.md#oh_audiosuiteengine_createnode)获取。 |
-| char* styleName | [out] 返回当前的风格名，包含结束符，建议按[OH_AUDIO_SUITE_METRONOME_STYLE_NAME_MAX_LEN](capi-native-audio-suite-base-h.md#宏定义)字节分配大小。无需初始化，调用失败时不会写入内容。 |
+| char* styleName | [out] 返回当前的风格名，以NUL结尾的UTF-8编码字符串，不允许空字符串。建议按[OH_AUDIO_SUITE_METRONOME_STYLE_NAME_MAX_LEN](capi-native-audio-suite-base-h.md#宏定义)字节分配大小。无需初始化，调用失败时不会写入内容。 |
 | uint32_t styleNameSize | [in] styleName缓冲区的大小，单位为字节（Byte），必须大于0。 |
 
 **返回值：**
@@ -1750,7 +1750,7 @@ OH_AudioSuite_Result OH_AudioSuite_SetMetronomeInputLoudness(OH_AudioNode *audio
 
 **描述：**
 
-设置节拍器节点的输入音频平均响度。输入音频的平均响度，生成节拍器的音频响度以此为参考生成。只能在管线状态为[OH_AudioSuite_PipelineState](capi-native-audio-suite-base-h.md#oh_audiosuite_pipelinestate).AUDIOSUITE_PIPELINE_STOPPED时设置。
+设置节拍器节点的输入音频平均响度。节拍器的输出音频响度以输入音频的平均响度为参考生成。只能在管线状态为[OH_AudioSuite_PipelineState](capi-native-audio-suite-base-h.md#oh_audiosuite_pipelinestate).AUDIOSUITE_PIPELINE_STOPPED时设置。
 
 **系统能力：** SystemCapability.Multimedia.Audio.SuiteEngine
 
@@ -1779,7 +1779,7 @@ typedef void (*OH_AudioSuite_ResourceInstallCallback)(void *userData, OH_AudioSu
 
 **描述：**
 
-定义资源安装请求完成时的回调函数类型。[OH_AudioSuite_InstallResource()](#oh_audiosuite_installresource)调用成功、框架异步安装完成后，触发回调时调用。[OH_AudioSuite_InstallResource()](#oh_audiosuite_installresource)调用失败时不触发回调。
+定义资源安装请求完成时的回调函数类型。[OH_AudioSuite_InstallResource()](#oh_audiosuite_installresource)调用成功后，框架在独立线程中异步触发本回调上报安装结果。安装成功或失败时，本回调均仅触发一次，失败原因通过errorCode返回，且失败时不保存任何已安装的资源。回调中不可重入调用安装接口。[OH_AudioSuite_InstallResource()](#oh_audiosuite_installresource)调用失败时不触发回调。
 
 **系统能力：** SystemCapability.Multimedia.Audio.SuiteEngine
 
@@ -1816,7 +1816,7 @@ OH_AudioSuite_Result OH_AudioSuite_InstallResource(OH_AudioSuite_ResourceType ty
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_AudioSuite_ResourceType](capi-native-audio-suite-base-h.md#oh_audiosuite_resourcetype) type | [in] 待安装的资源类型。 |
-| const [OH_AudioSuite_ResourceFileInfo](capi-ohaudiosuite-oh-audiosuite-resourcefileinfo-sys.md)* files | [in] 待安装的资源文件数组。 |
+| const [OH_AudioSuite_ResourceFileInfo](capi-ohaudiosuite-oh-audiosuite-resourcefileinfo-sys.md)* files | [in] 待安装的资源文件数组。系统会拷贝文件内容，调用方须保持files在回调完成前有效，数组中元素的fd由调用方负责关闭。 |
 | uint32_t size | [in] files数组的元素个数，支持范围(0, 128]。 |
 | [OH_AudioSuite_ResourceInstallCallback](capi-native-audio-suite-engine-h.md#oh_audiosuite_resourceinstallcallback) callback | [in] 接收整体安装结果的回调。 |
 | void* userData | [in] 传递给callback的用户数据，可以为空。需要确保在callback调用时有效。 |

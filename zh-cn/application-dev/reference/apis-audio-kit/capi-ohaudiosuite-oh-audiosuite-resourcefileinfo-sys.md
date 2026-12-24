@@ -30,6 +30,6 @@ typedef struct OH_AudioSuite_ResourceFileInfo {...} OH_AudioSuite_ResourceFileIn
 
 | 名称 | 描述 |
 | -- | -- |
-| char fileName[OH_AUDIO_SUITE_RESOURCE_FILE_NAME_MAX_LEN] | 资源文件名，不得包含路径分隔符。<br>**起始版本：** 26.1.0 |
+| char fileName[OH_AUDIO_SUITE_RESOURCE_FILE_NAME_MAX_LEN] | 资源文件名，以NUL结尾的UTF-8编码字符串，不允许空字符串，不得包含路径分隔符。<br>**起始版本：** 26.1.0 |
 | int32_t fd | 资源文件的文件描述符。<br>**起始版本：** 26.1.0 |
 | int64_t fileSize | 资源文件的大小，单位为字节（Byte）。<br>**起始版本：** 26.1.0 |
