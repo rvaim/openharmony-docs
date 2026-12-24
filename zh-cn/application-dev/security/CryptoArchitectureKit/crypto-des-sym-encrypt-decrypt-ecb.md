@@ -33,7 +33,7 @@
 
 5. 调用[Cipher.doFinal()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#dofinal-1)，获取加密后的数据。
    
-   - 由于已使用update传入数据，此处data传入null。
+   - 如果未使用update接口、直接调用doFinal传入数据，此处data传入明文数据。
    - doFinal输出结果可能为null，在访问具体数据前，需要先判断结果是否为null，避免产生异常。
 
 **解密**
