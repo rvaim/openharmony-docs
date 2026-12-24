@@ -180,7 +180,7 @@ function readVideoData(uri: string): ArrayBuffer | undefined {
       return undefined;
     }
     let offset: number = photoAccessHelper.SingleFileMovingPhotoUtil.getVideoOffset(uri);
-    let path: string = fileUri.getPathFromUri(uri);
+    let path: string = fileUri.getUriFromPath(uri);
     let file: fs.File = fs.openSync(path, fs.OpenMode.READ_ONLY);
     let fileSize: number = fs.statSync(file.fd).size;
     let videoData: ArrayBuffer = new ArrayBuffer(fileSize - offset);
