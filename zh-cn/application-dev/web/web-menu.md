@@ -18,7 +18,7 @@ status: active
 |----|----|----|----|
 |[文本选中菜单](./web-menu.md#文本选中菜单)|文本|手势长按|可增减菜单项，菜单样式不可自定义|
 |[上下文菜单](./web-menu.md#上下文菜单)|超链接、图片、文字|手势长按、鼠标右键|支持通过菜单组件自定义|
-|[自定义菜单](./web-menu.md#自定义菜单)|图片|手势长按|支持通过菜单组件自定义|
+|[自定义菜单](./web-menu.md#自定义菜单)|超链接、图片、文字|手势长按|支持通过菜单组件自定义|
 ## 文本选中菜单
 Web组件的文本选中菜单是一种通过自定义元素实现的上下文交互组件，当用户选中文本时会动态显示，提供复制、分享、标注等语义化操作，具备标准化功能与良好可扩展性，是移动端文本操作的核心功能之一。文本选中菜单在用户长按选中文本或编辑状态下长按出现单手柄时弹出，菜单项横向排列。系统提供默认的菜单实现。应用可通过[editMenuOptions](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#editmenuoptions12)接口对文本选中菜单进行自定义操作。
 1. 通过onCreateMenu方法自定义菜单项，通过操作Array<[TextMenuItem](../reference/apis-arkui/arkui-ts/ts-text-common.md#textmenuitem12对象说明)>数组可对显示菜单项进行增减操作，在[TextMenuItem](../reference/apis-arkui/arkui-ts/ts-text-common.md#textmenuitem12对象说明)中定义菜单项名称、图标、ID等内容。
@@ -224,7 +224,7 @@ struct WebComponent {
           console.info(TAG, `x: ${this.offsetX}, y: ${this.offsetY}`);
           this.showMenu = true;
           this.offsetX = 0;
-          this.offsetY = Math.max(this.uiContext!.px2vp(event?.param.y() ?? 0) - 0, 0);
+          this.offsetY = Math.max(this.uiContext!.px2vp(event?.param.y() ?? 0), 0);
           return true;
         })
         .bindPopup(this.showMenu,
@@ -363,7 +363,7 @@ struct WebComponent {
 <!---->
 
 ```html
-<!--index.html-->
+<!--index2.html-->
 <!DOCTYPE html>
 <html>
   <head>
@@ -558,6 +558,7 @@ struct SelectionMenuLongPress {
 
 html示例
 ```html
+<!-- index3.html -->
 <html lang="zh-CN"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -792,6 +793,7 @@ struct WebComponent {
 <!---->
 
   ```html
+  <!-- index5.html -->
   <!DOCTYPE html>
   <html>
   <head>
@@ -879,7 +881,7 @@ struct WebComponent {
 <!---->
 
   ```html
-  <!--index.html-->
+  <!--index7.html-->
   <!DOCTYPE html>
   <html>
     <head>
