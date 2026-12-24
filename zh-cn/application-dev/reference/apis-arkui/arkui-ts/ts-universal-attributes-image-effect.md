@@ -1416,7 +1416,7 @@ colorFilterEffect(filter: ColorFilter | undefined): T
 
 **示例：**
 
-该示例通过[colorFilterEffect](#colorfiltereffect)为包含插画和色卡的Column组件添加颜色滤镜，将蓝色分量降至原来的80%。点击“清除滤镜”按钮，传入undefined以恢复原色。点击“应用滤镜”按钮，重新应用滤镜。
+该示例通过[colorFilterEffect()](#colorfiltereffect)为包含插画和色卡的Column组件添加颜色滤镜。启动时默认应用滤镜，插画和色卡的蓝色分量降至原来的80%（左图）。点击“清除滤镜”按钮，传入undefined，蓝色分量恢复至100%（右图）。点击“应用滤镜”按钮可重新应用滤镜。切换滤镜时，下方文字和按钮的颜色保持不变。
 
 ```ts
 // xxx.ets
@@ -1493,9 +1493,7 @@ struct ColorFilterExample {
 }
 ```
 
-示例启动时默认应用滤镜（左图），插画和色卡的蓝色分量为原来的80%。点击“清除滤镜”按钮后，蓝色分量恢复至100%（右图）。切换滤镜时，下方文字和按钮的颜色保持不变。
-
-<img src="figures/colorFilterEffect.png" alt="颜色滤镜效果对比" width="446" height="373" />
+![颜色滤镜效果对比](figures/colorFilterEffect.png)
 
 ## 示例
 
