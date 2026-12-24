@@ -22,12 +22,6 @@
 
 ## 汇总
 
-### 结构体
-
-| 名称 | typedef关键字 | 描述 |
-| -- | -- | -- |
-| [OH_Audio_NoiseReductionModeChangeInfo](capi-ohaudio-oh-audio-noisereductionmodechangeinfo.md) | OH_Audio_NoiseReductionModeChangeInfo | 描述录音流降噪模式变更信息。 |
-
 ### 函数
 
 | 名称 | typedef关键字 | 描述 |
