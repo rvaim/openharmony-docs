@@ -4980,7 +4980,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 inputMethodEngine.getInputMethodAbility().on('inputStart', (kbController, textInputClient) => {
   let record: Record<string, inputMethodEngine.CommandDataType> = {
-    "valueString1": "abcdefg",
+    "valueString": "abcdefg",
     "valueBoolean": true,
     "valueNumber": 500
   }
