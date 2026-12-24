@@ -215,8 +215,8 @@ struct OverlayExample {
       Button('删除ComponentContent' + this.arrayIndex).onClick(() => {
         if (this.arrayIndex >= 0 && this.arrayIndex < this.contentArray.length) {
           const removedList: ComponentContent<Params>[] = this.contentArray.splice(this.arrayIndex, 1);
-          const removedContent:ComponentContent<Params> | undefined = removedList.pop();
-          if (removedContent !== undefined){
+          const removedContent: ComponentContent<Params> | undefined = removedList.pop();
+          if (removedContent !== undefined) {
             this.overlayNode.removeComponentContent(removedContent);
             removedContent.dispose();
           }
