@@ -72,7 +72,7 @@ HDF扩展驱动框架为扩展外设驱动开发，提供稳定统一的外设�
    | API 类型 | DDK类型 | 权限名称 |
    | --------- | --------- | --------- |
    | ArkTS-API | 不涉及 | ohos.permission.ACCESS_EXTENSIONAL_DEVICE_DRIVER |
-   | ArkTS-API（API 19 及以上绑定/解绑接口） | 不涉及 | ohos.permission.ACCESS_DDK_DRIVERS |
+   | ArkTS-API | 不涉及 | ohos.permission.ACCESS_DDK_DRIVERS |
    | C-API     | UsbDdk | ohos.permission.ACCESS_DDK_USB |
    | C-API     | HidDdk | ohos.permission.ACCESS_DDK_HID |
    | C-API     | USBSerialDDK | ohos.permission.ACCESS_DDK_USB_SERIAL |
