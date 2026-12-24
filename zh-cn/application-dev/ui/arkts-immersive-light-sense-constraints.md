@@ -180,7 +180,7 @@ Stack() {
 Column() {
   // ...多数内容不开启反色
   Column() {
-    Text('标题').fontColor($r('app.color.text'))
+    Text('标题').fontColor(Color.Black)
   }
   .systemMaterial(new uiMaterial.ImmersiveMaterial({
     style: uiMaterial.ImmersiveStyle.THIN,
@@ -190,8 +190,8 @@ Column() {
 
 // 反例：在包含大量子项的列表外层开启反色，所有子项颜色都参与计算
 Column() {
-  ForEach(this.largeList, (item: string) => {
-    Text(item).fontColor($r('app.color.text'))
+  ForEach(['文本0', '文本1', '文本2', '文本3', '文本4', '文本5', '文本6', '文本7', '文本8', '文本9'], (item: string) => {
+    Text(item).fontColor(Color.Black)
   })
 }
 .systemMaterial(new uiMaterial.ImmersiveMaterial({
@@ -212,8 +212,9 @@ new uiMaterial.ImmersiveMaterial({
 })
 
 // 反例：在定时器中频繁修改材质颜色，反复触发材质重算
+let materialColor: ResourceColor = '#80FF0000'
 setInterval(() => {
-  this.materialColor = this.nextColor()
+  materialColor = materialColor === '#80FF0000' ? '#8000FF00' : '#80FF0000'
 }, 100)
 ```
 

@@ -21,7 +21,7 @@
    ```TypeScript
    @Entry
    @ComponentV2
-   struct BestPractise {
+   struct BestPractice {
      @Local currentTab: number = 0
      exploreStack: NavPathStack = new NavPathStack()
      gameStack: NavPathStack = new NavPathStack()

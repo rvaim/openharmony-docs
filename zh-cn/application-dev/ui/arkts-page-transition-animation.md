@@ -23,14 +23,14 @@ pageTransition() {
 PageTransitionEnter的接口为：
 
 ```ts
-PageTransitionEnter({ type?: RouteType, duration?: number, curve?: Curve | string, delay?: number })
+PageTransitionEnter({ type?: RouteType, duration?: number, curve?: Curve | string | ICurve, delay?: number })
 ```
 
 
 PageTransitionExit的接口为：
 
 ```ts
-PageTransitionExit({ type?: RouteType, duration?: number, curve?: Curve | string, delay?: number })
+PageTransitionExit({ type?: RouteType, duration?: number, curve?: Curve | string | ICurve, delay?: number })
 ```
 
 
