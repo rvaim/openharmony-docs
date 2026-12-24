@@ -756,4 +756,4 @@ function GetProjectionMatrix(): void {
       let projectionMatrix: Mat4x4 = camera.getProjectionMatrix();
     });
 }
-```
+``` 
