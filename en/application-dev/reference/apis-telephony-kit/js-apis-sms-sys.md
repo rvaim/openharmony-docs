@@ -2008,7 +2008,7 @@ sms.getSmsShortCodeType(slotId, destAddr)
 
 ## MmsParams<sup>11+</sup>
 
-Defines the parameters for sending SMS messages.
+Defines the parameters for sending MMS messages.
 
 **System API**: This is a system API.
 
@@ -2019,7 +2019,7 @@ Defines the parameters for sending SMS messages.
 | slotId<sup>11+</sup>  | number  | No   | No | Slot ID of the SIM card used for sending SMS messages. <br>- **0**: card slot 1<br>- **1**: card slot 2      |
 | mmsc<sup>11+</sup>  | string    | No   | No | MMSC address.                                             |
 | data<sup>11+</sup>    | string    | No   | No | MMS PDU address. |
-| mmsConfig<sup>11+</sup> | MmsConfig  | No   | No | MMS configuration file. For details, see [MmsParams](#mmsconfig11).                |
+| mmsConfig<sup>11+</sup> | MmsConfig  | No   | No | MMS configuration file. For details, see [MmsConfig](#mmsconfig11).                |
 
 ## MmsConfig<sup>11+</sup>
 
@@ -2376,9 +2376,9 @@ Enumerates SMS encoding schemes.
 |         Name        | Value  | Description        |
 | -------------------- | ---- | ------------ |
 | SMS_ENCODING_UNKNOWN | 0    | Unknown code.|
-| SMS_ENCODING_7BIT    | 1    | 7-digit code. |
-| SMS_ENCODING_8BIT    | 2    | 8-digit code. |
-| SMS_ENCODING_16BIT   | 3    | 16-digit code.|
+| SMS_ENCODING_7BIT    | 1    | 7-bit code. |
+| SMS_ENCODING_8BIT    | 2    | 8-bit code. |
+| SMS_ENCODING_16BIT   | 3    | 16-bit code.|
 
 ## CBConfigListConfigs<sup>23+</sup>
 

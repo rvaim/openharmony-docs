@@ -389,7 +389,7 @@ Defines the general voice change type for audio creation.
 | Value| Description|
 | -- | -- |
 | GENERAL_VOICE_CHANGE_TYPE_CUTE = 1 | Sets the general voice change type to cute.|
-| GENERAL_VOICE_CHANGE_TYPE_CYBERPUNK = 2 | Sets the general voice change type to cuberpunk.|
+| GENERAL_VOICE_CHANGE_TYPE_CYBERPUNK = 2 | Sets the general voice change type to cyberpunk.|
 | GENERAL_VOICE_CHANGE_TYPE_FEMALE = 3 | Sets the general voice change type to female.|
 | GENERAL_VOICE_CHANGE_TYPE_MALE = 4 | Sets the general voice change type to male.|
 | GENERAL_VOICE_CHANGE_TYPE_MIX = 5 | Sets the general voice change type to mix.|

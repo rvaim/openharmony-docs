@@ -502,7 +502,7 @@ Obtains the metering network policy. This API uses an asynchronous callback to r
 
 | Name  | Type                                                       | Mandatory| Description                    |
 | -------- | ----------------------------------------------------------- | ---- | ------------------------ |
-| callback | AsyncCallback\<Array\<[NetQuotaPolicy](#netquotapolicy)>> | Yes  | Callback used to return the result.  .|
+| callback | AsyncCallback\<Array\<[NetQuotaPolicy](#netquotapolicy)>> | Yes  | Callback used to return the result.|
 
 **Error codes**
 
@@ -1007,7 +1007,7 @@ Obtains the UIDs contained in the sleep mode trustlist. This API uses an asynchr
 
 | Name  | Type                          | Mandatory| Description                    |
 | -------- | ------------------------------ | ---- | ------------------------ |
-| callback | AsyncCallback\<Array\<number>> | Yes  | Callback used to return the result.  .|
+| callback | AsyncCallback\<Array\<number>> | Yes  | Callback used to return the result.|
 
 **Error codes**
 
@@ -1092,7 +1092,7 @@ Obtains whether the specified UID can access the background network. This API us
 | Name  | Type                                                         | Mandatory| Description                    |
 | -------- | ------------------------------------------------------------- | ---- | ------------------------ |
 | uid      | number                                                        | Yes   | Unique identifier of the app. The value is a positive integer within the range of int32_t.           |
-| callback | AsyncCallback\<[NetBackgroundPolicy](#netbackgroundpolicy)> | Yes  | Callback used to return the result.  .|
+| callback | AsyncCallback\<[NetBackgroundPolicy](#netbackgroundpolicy)> | Yes  | Callback used to return the result.|
 
 **Error codes**
 
@@ -1485,7 +1485,7 @@ Obtains the UID array contained in the power save mode trustlist. This API uses 
 
 | Name  | Type                          | Mandatory| Description                    |
 | -------- | ------------------------------ | ---- | ------------------------ |
-| callback | AsyncCallback\<Array\<number>> | Yes  | Callback used to return the result.  .|
+| callback | AsyncCallback\<Array\<number>> | Yes  | Callback used to return the result.|
 
 **Error codes**
 

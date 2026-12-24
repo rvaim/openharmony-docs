@@ -82,7 +82,7 @@ The following are common cases when the AVPlayer service returns error code 5400
 **Possible Causes**
 
 1. The player is not in the idle state (such as prepared, playing, paused, completed, or stopped). It is not allowed to directly set a new playback resource such as **url**, **fdSrc**, or **dataSrc**. AVPlayer requires that the player be reset to the idle state before the resource is changed.
-2. After only **stop()** is called, the player is not reset to the idle state and a new playback resource is set. You can only switch the player to the stopped state by calling **stop()**, but it will not return to the idle state. You need to call **reset()** for the player return to the idle state.
+2. After only **stop()** is called, the player is not reset to the idle state and a new playback resource is set. You can only switch the player to the stopped state by calling **stop()**, but it will not return to the idle state. You need to call **reset()** for the player to return to the idle state.
 3. The state machine of the player cannot properly switch between different states. The correct state transition sequence is not followed, and necessary state transition steps are skipped.
 
 **Solution**

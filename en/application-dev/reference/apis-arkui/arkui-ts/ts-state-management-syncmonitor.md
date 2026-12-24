@@ -6,7 +6,7 @@
 <!--Designer: @zhangboren-->
 <!--Tester: @TerryTsao-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=ad6e19148a2e0fc0380b16e183aef2ad5ce1d4ae translatedAt=2026-12-09T11:44:00.652Z pushedAt=2026-12-14T11:12:35.132Z nl=1 -->
+<!-- md-trans-meta sourceCommit=ffc46ac87c68e37f20f04e1c8a7faac1b65e6d80 translatedAt=2026-12-23T03:22:27.371Z pushedAt=2026-12-23T08:52:15.885Z nl=1 -->
 
 **\@SyncMonitor** is used for [state management V2](../../../ui/state-management/arkts-state-management-overview.md#state-management-v2) to synchronously listen to the changes of state variables, enabling deep listening for state variables. It is applicable to scenarios where precise listening to deep state changes, such as changes in nested object properties and in elements in an array, is required. This addresses the issue that traditional listening methods cannot detect changes in deep-level properties, thereby improving the accuracy of state management and development efficiency.
 
@@ -34,7 +34,7 @@ For details about the error codes, see [State Management Error Codes](../errorco
 
 | ID| Error Message            |
 | -------- | -------------------- |
-| 130001   | The path is invalid. |
+| 130001   | @SyncMonitor failed to initialize, path type not valid, path(s) must be of type string |
 
 **Example:**
 

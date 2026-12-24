@@ -65,7 +65,7 @@ The file declares the basic data structure of OHAudio.
 
 | Name| typedef Keyword| Description|
 | -- | -- | -- |
-| [typedef void (\*OH_AudioRenderer_OutputDeviceChangeCallback)(OH_AudioRenderer* renderer, void* userData, OH_AudioStream_DeviceChangeReason reason)](#oh_audiorenderer_outputdevicechangecallback) | OH_AudioRenderer_OutputDeviceChangeCallback | Defines a pointer to the callback invoked when the audio capturer device changes.|
+| [typedef void (\*OH_AudioRenderer_OutputDeviceChangeCallback)(OH_AudioRenderer* renderer, void* userData, OH_AudioStream_DeviceChangeReason reason)](#oh_audiorenderer_outputdevicechangecallback) | OH_AudioRenderer_OutputDeviceChangeCallback | Defines a pointer to the callback invoked when the audio renderer changes.|
 | [typedef void (\*OH_AudioRenderer_OnMarkReachedCallback)(OH_AudioRenderer* renderer, uint32_t samplePos, void* userData)](#oh_audiorenderer_onmarkreachedcallback) | OH_AudioRenderer_OnMarkReachedCallback | Defines a pointer to the callback invoked when the mark position is reached.|
 | [typedef int32_t (\*OH_AudioRenderer_WriteDataWithMetadataCallback)(OH_AudioRenderer* renderer, void* userData, void* audioData, int32_t audioDataSize, void* metadata, int32_t metadataSize)](#oh_audiorenderer_writedatawithmetadatacallback) | OH_AudioRenderer_WriteDataWithMetadataCallback | Defines a function pointer to the callback used to write audio data and metadata.|
 | [typedef OH_AudioData_Callback_Result (\*OH_AudioRenderer_OnWriteDataCallback)(OH_AudioRenderer* renderer, void* userData, void* audioData, int32_t audioDataSize)](#oh_audiorenderer_onwritedatacallback) | OH_AudioRenderer_OnWriteDataCallback | This function pointer will point to the callback function used to write audio data.<br> The callback function is used only to write audio data. Do not call AudioRenderer-related APIs in the callback function.<br> The return result of this function indicates whether the data filled into the buffer is valid. If the result is invalid, the data written by the user will not be played.<br> After the callback function ends, the audio service places the data pointed to by audioData into a queue for playback. Therefore, do not modify the data pointed to by audioData outside the callback, and ensure that audioData is filled with audioDataSize bytes of data to be played; otherwise, the audio service may play noise.<br> The audioDataSize parameter can be set through [OH_AudioStreamBuilder_SetFrameSizeInCallback](capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_setframesizeincallback).<br> To avoid noise caused by discontinuous data when audio playback starts and stops, the system usually applies fade-in and fade-out processing of no more than 20 ms to the audio data at startup and shutdown. |
@@ -512,7 +512,7 @@ typedef void (*OH_AudioRenderer_OutputDeviceChangeCallback)(OH_AudioRenderer* re
 
 **Description**
 
-Defines a pointer to the callback invoked when the audio capturer device changes.
+Defines a pointer to the callback invoked when the audio renderer changes.
 
 **Since**: 11
 

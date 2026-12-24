@@ -25,7 +25,7 @@ import { mechanicManager } from '@kit.MechanicKit';
 
 setUserOperation(operation: Operation, mac: string, params: string): void
 
-Sets the the user operation, such as connection or disconnection.
+Sets the user operation, such as connection or disconnection.
 
 **Required permissions**: ohos.permission.CONNECT_MECHANIC_HARDWARE
 

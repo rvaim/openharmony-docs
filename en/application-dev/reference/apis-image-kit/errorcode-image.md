@@ -38,7 +38,7 @@ The operation failed. Possible cause: 1.Image upload exception. 2. Decoding proc
 
 **Symptom**
 
-This error code is reported when the operations fails.
+This error code is reported when the operation fails.
 
 **Possible Cause**
 

@@ -8874,7 +8874,7 @@ On PCs/2-in-1 devices and tablets in [desktop mode](../../windowmanager/window-t
 
 | Name      | Type                         | Mandatory| Description                          |
 | :----------- | :---------------------------- | :--- | :----------------------------- |
-| rects | Array&lt;[Rect](arkts-apis-window-i.md#rect7)&gt; | Yes  | Touchable areas. The maximum number of touchable areas cannot exceed 10, and each touchable area cannot exceed the window area. If the number of passed touchable areas exceed the maximum, error code 1300016 will be returned.|
+| rects | Array&lt;[Rect](arkts-apis-window-i.md#rect7)&gt; | Yes  | Touchable areas. The maximum number of touchable areas cannot exceed 10, and each touchable area cannot exceed the window area. If the number of passed touchable areas exceeds the maximum, error code 1300016 will be returned.|
 
 **Return value**
 
