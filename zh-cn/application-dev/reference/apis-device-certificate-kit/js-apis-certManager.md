@@ -174,7 +174,7 @@ import { certificateManager } from '@kit.DeviceCertificateKit';
 
 | 名称        | 类型                                | 只读 | 可选 | 说明  |
 | ----------- | ----------------------------------- | ---- | ---- | ---- |
-| certData    | Uint8Array                           | 否   | 否  | 表示证书文件数据。当certFormat传入PEM_DER时，最大长度为8KB。当certFormat传入P7B，最大长度为300KB。 |
+| certData    | Uint8Array                           | 否   | 否  | 表示证书文件数据。当certFormat传入PEM_DER时，最大长度为8KB。当certFormat传入P7B时，最大长度为300KB。 |
 | certFormat  | [CertFileFormat](#certfileformat)   | 否   | 是  | 表示证书文件格式。默认值：PEM_DER。 |
 | certScope   | [CertScope](#certscope18)         | 否   | 是  | 表示用户CA证书的存储位置。默认值：CURRENT_USER。 |
 
