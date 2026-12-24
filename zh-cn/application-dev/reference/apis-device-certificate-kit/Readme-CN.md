@@ -20,9 +20,13 @@
     - [CertManager](capi-certmanager.md)
     - [CertManagerType](capi-certmanagertype.md)
   - 头文件<!--device-certificate-headerfile-->
+    - [cm_dialog_api.h](capi-cm-dialog-api-h.md)
+    - [cm_dialog_type.h](capi-cm-dialog-type-h.md)
     - [cm_native_api.h](capi-cm-native-api-h.md)
     - [cm_native_type.h](capi-cm-native-type-h.md)
   - 结构体<!--device-certificate-struct-->
+    - [OH_CertManager_UkeyAuthDialogInfo](capi-certmanager-oh-certmanager-ukeyauthdialoginfo.md)
+    - [OH_CertManager_UkeyAuthRequest](capi-certmanager-oh-certmanager-ukeyauthrequest.md)
     - [OH_CM_Blob](capi-certmanagertype-oh-cm-blob.md)
     - [OH_CM_Credential](capi-certmanagertype-oh-cm-credential.md)
     - [OH_CM_CredentialDetailList](capi-certmanagertype-oh-cm-credentialdetaillist.md)
