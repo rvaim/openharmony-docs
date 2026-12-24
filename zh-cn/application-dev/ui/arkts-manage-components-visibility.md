@@ -219,7 +219,7 @@ struct ExposureTrackingPage {
   private getAdvertisingSlotInfo(index: number): string {
     let advertisingSlot = this.calculateAdvertisingSlot(index)
     if (advertisingSlot) {
-      return advertisingSlot + " 号广告位"
+      return advertisingSlot + ' 号广告位'
     }
     return '普通内容 ' + index
   }
@@ -408,7 +408,6 @@ struct ImageVisibilityExample {
 <!-- @[visibility_node_render_state](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/LayoutSample/entry/src/main/ets/pages/visibility/NodeRenderState.ets) -->
 
 ```typescript
-// NodeRenderState.ets
 import { NodeRenderState } from '@kit.ArkUI';
 
 @Entry
@@ -463,7 +462,7 @@ struct NodeRenderStateExample {
                   .margin(20)
                   .onClick(() => {
                     let parentStack = this.childNavStack.getParent();
-                    parentStack?.pushPath({ name: "pageTwo" });
+                    parentStack?.pushPath({ name: 'pageTwo' });
                   })
               }
               .clip(true)
@@ -532,7 +531,7 @@ struct NodeRenderStateExample {
 @Builder
 export function PageTwoBuilder(name: string) {
   NavDestination() {
-    Text("this is " + name)
+    Text('this is ' + name)
       .width('100%')
       .height('100%')
       .textAlign(TextAlign.Center)
