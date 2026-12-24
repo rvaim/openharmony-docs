@@ -1910,6 +1910,8 @@ Allows an application to mount hdc debugging paths.
 
 Allows an application to keep running in the background when the system is idle.
 
+With this permission, an application is exempt from background power consumption restrictions when the system is idle and can continue running in the background, ensuring that long-running tasks such as audio playback or location reporting are not interrupted by the system. 
+
 <!--RP134--><!--RP134End-->
 
 **Permission level**: system_basic
