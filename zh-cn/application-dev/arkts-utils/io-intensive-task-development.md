@@ -70,6 +70,8 @@ I/O密集型任务的性能关键在于I/O操作的速度和效率，而非CPU�
        }
        return true;
      } catch (error) {
+       let err = error as BusinessError;
+       console.error(`concurrentTest failed. Code is ${err.code}, message is ${err.message}`);
        return false;
      }
    }

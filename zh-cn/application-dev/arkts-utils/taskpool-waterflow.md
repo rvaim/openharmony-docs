@@ -26,7 +26,6 @@ status: active
     
     ``` TypeScript
     import { taskpool } from '@kit.ArkTS';
-    import { fillImg } from './WaterfallRendering';
     
     @Concurrent
     function query() {
@@ -38,10 +37,10 @@ status: active
       taskpool.Task.sendData(result);
     }
     
-    export function getImgFromDB() {
+    export function getImgFromDB(onDataReceived: (imgArr: Array<string>) => void) {
       // 此处模拟查询数据库，并返回数据
       let task = new taskpool.Task(query);
-      task.onReceiveData(fillImg);
+      task.onReceiveData(onDataReceived);
       taskpool.execute(task);
     }
     ```
@@ -242,7 +241,7 @@ status: active
        Column({ space: 2 }) {
          Text('ArkUI WaterFlow Demo')
            .onAppear(() => {
-             getImgFromDB();
+             getImgFromDB(fillImg);
            })
          WaterFlow() {
            LazyForEach(this.dataSource, (item: number) => {
