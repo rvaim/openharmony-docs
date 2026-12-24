@@ -201,7 +201,7 @@ Registers a callback to obtain the row and column span for the grid item at the 
 | -- | -- |
 | [ArkUI_GridLayoutOptions](capi-arkui-nativemodule-arkui-gridlayoutoptions.md)* option | Pointer to the **Grid** layout option array.|
 | void* userData | Pointer to the user-defined data.|
-| [ArkUI_GridItemSize](capi-arkui-nativemodule-arkui-griditemsize.md) (\*callback)(int32_t itemIndex, void* userData) | Row and column span occupied by the grid item at the specified index.<br> **itemIndex**: index of the grid item, whose value range comes from [OH_ArkUI_GridLayoutOptions_SetIrregularIndexes](#oh_arkui_gridlayoutoptions_setirregularindexes). |
+| [ArkUI_GridItemSize](capi-arkui-nativemodule-arkui-griditemsize.md) (\*callback)(int32_t itemIndex, void* userData) | Pointer to the callback used to return the row and column span occupied by the grid item at the specified index.<br> **itemIndex**: index of the grid item, whose value range comes from [OH_ArkUI_GridLayoutOptions_SetIrregularIndexes](#oh_arkui_gridlayoutoptions_setirregularindexes). |
 
 ### OH_ArkUI_GridLayoutOptions_RegisterGetRectByIndexCallback()
 
@@ -222,4 +222,4 @@ Registers a callback to obtain the starting row, starting column, row span, and 
 | -- | -- |
 | [ArkUI_GridLayoutOptions](capi-arkui-nativemodule-arkui-gridlayoutoptions.md)* option | Pointer to the **Grid** layout option array.|
 | void* userData | Pointer to the user-defined data.|
-| [ArkUI_GridItemRect](capi-arkui-nativemodule-arkui-griditemrect.md) (\*callback)(int32_t itemIndex, void* userData) | Starting row, starting column, row span, and column span for the grid item at the specified index.<br>   **itemIndex**: index of the grid item. |
+| [ArkUI_GridItemRect](capi-arkui-nativemodule-arkui-griditemrect.md) (\*callback)(int32_t itemIndex, void* userData) | Pointer to the callback used to return the starting row, starting column, row span, and column span for the grid item at the specified index.<br>   **itemIndex**: index of the grid item. |

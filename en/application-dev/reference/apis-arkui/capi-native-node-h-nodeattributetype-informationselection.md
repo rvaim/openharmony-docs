@@ -844,7 +844,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 
 | Type| Description|
 | -- | -- |
-| .value[0].i32 | Whether the picker supports looping. **1** indicates that scrolling is supported; **0** indicates that scrolling is not supported. |
+| .value[0].i32 | Whether the picker supports looping. **1** indicates that looping is supported; **0** indicates that looping is not supported. |
 
 ## NODE_PICKER_SELECTION_INDICATOR
 
