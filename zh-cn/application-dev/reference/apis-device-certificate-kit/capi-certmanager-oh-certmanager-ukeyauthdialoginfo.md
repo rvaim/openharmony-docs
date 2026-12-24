@@ -29,5 +29,5 @@ typedef struct OH_CertManager_UkeyAuthDialogInfo {...} OH_CertManager_UkeyAuthDi
 
 | 名称 | 描述 |
 | -- | -- |
-| [OH_CM_Blob](capi-certmanagertype-oh-cm-blob.md) abilityName | USB Key认证对话框的ability名称。最大长度为256字节，且不能为空。<br>**起始版本：** 26.1.0 |
-| [OH_CertManager_AbilityType](capi-cm-dialog-type-h.md#oh_certmanager_abilitytype) abilityType | USB Key认证对话框的ability类型。当前仅支持OH_CERTMANAGER_UKEY_AUTH_EXTENSION_ABILITY类型。<br>**起始版本：** 26.1.0 |
+| [OH_CM_Blob](capi-certmanagertype-oh-cm-blob.md) abilityName | USB Key认证对话框的Ability名称。最大长度为256字节，且不能为空。<br>**起始版本：** 26.1.0 |
+| [OH_CertManager_AbilityType](capi-cm-dialog-type-h.md#oh_certmanager_abilitytype) abilityType | USB Key认证对话框的Ability类型。当前仅支持OH_CERTMANAGER_UKEY_AUTH_EXTENSION_ABILITY类型。<br>**起始版本：** 26.1.0 |

@@ -28,7 +28,7 @@
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
 | [OH_CertManager_UkeyAuthDialogInfo](capi-certmanager-oh-certmanager-ukeyauthdialoginfo.md) | OH_CertManager_UkeyAuthDialogInfo | 需要打开的USB Key认证对话框信息。 |
-| [OH_CertManager_UkeyAuthRequest](capi-certmanager-oh-certmanager-ukeyauthrequest.md) | OH_CertManager_UkeyAuthRequest | USB Key的PIN码认证请求。 |
+| [OH_CertManager_UkeyAuthRequest](capi-certmanager-oh-certmanager-ukeyauthrequest.md) | OH_CertManager_UkeyAuthRequest | USB Key PIN码认证请求。 |
 
 ### 枚举
 

@@ -27,7 +27,7 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [int32_t OH_CertManager_OpenAuthDialogForUkeyProvider(const OH_CertManager_UkeyAuthDialogInfo \*dialogInfo, const OH_CertManager_UkeyAuthRequest \*ukeyAuthRequest, OH_CertManager_UkeyAuthDialogResultCallback callback, const void \*callerContext)](#oh_certmanager_openauthdialogforukeyprovider) | 打开USB Key的PIN码认证对话框。该接口仅限USB Key驱动应用调用。实现支付、证书更新等场景下的自定义对话框功能。 USB Key认证对话框需要USB Key驱动应用实现。该接口为异步调用，使用OH_CertManager_UkeyAuthDialogResultCallback()返回结果。 |
+| [int32_t OH_CertManager_OpenAuthDialogForUkeyProvider(const OH_CertManager_UkeyAuthDialogInfo \*dialogInfo, const OH_CertManager_UkeyAuthRequest \*ukeyAuthRequest, OH_CertManager_UkeyAuthDialogResultCallback callback, const void \*callerContext)](#oh_certmanager_openauthdialogforukeyprovider) | 打开USB Key PIN码认证对话框。该接口仅限USB Key驱动应用调用。实现支付、证书更新等场景下的自定义对话框功能。 USB Key认证对话框需要USB Key驱动应用实现。该接口为异步调用，使用OH_CertManager_UkeyAuthDialogResultCallback()返回结果。 |
 
 ## 函数说明
 
@@ -39,7 +39,7 @@ int32_t OH_CertManager_OpenAuthDialogForUkeyProvider(const OH_CertManager_UkeyAu
 
 **描述：**
 
-打开USB Key的PIN码认证对话框。该接口仅限USB Key驱动应用调用。实现支付、证书更新等场景下的自定义对话框功能。 USB Key认证对话框需要USB Key驱动应用实现。该接口为异步调用，使用OH_CertManager_UkeyAuthDialogResultCallback()返回结果。
+打开USB Key PIN码认证对话框。该接口仅限USB Key驱动应用调用。实现支付、证书更新等场景下的自定义对话框功能。 USB Key认证对话框需要USB Key驱动应用实现。该接口为异步调用，使用OH_CertManager_UkeyAuthDialogResultCallback()返回结果。
 
 **系统能力：** SystemCapability.Security.CertificateManagerDialog
 
