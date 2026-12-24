@@ -1889,3 +1889,33 @@ Allows an application to mount hdc debugging paths.
 **Valid since**: 20
 
 **Changelog**: This permission is available to system applications in API versions 20 to 26.0.0, and available to normal applications since API version 26.0.1.
+
+## ohos.permission.KEEP_BACKGROUND_RUNNING_WHEN_IDLE
+
+Allows an application to keep running in the background when the system is idle.
+
+With this permission, an application is exempt from background power consumption restrictions when the system is idle and can continue running in the background, ensuring that long-running tasks such as audio playback or location reporting are not interrupted by the system. 
+
+<!--RP134--><!--RP134End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Supported devices**: phones | tablets
+
+**Since**: 26.1.0
+
+## ohos.permission.KEEP_BLUETOOTH_ALIVE
+
+Allows an application to maintain a Bluetooth connection while running in the background.
+
+<!--RP135--><!--RP135End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Supported devices**: phones | tablets
+
+**Since**: 26.1.0

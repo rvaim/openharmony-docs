@@ -1895,3 +1895,33 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 **起始版本**：20
 
 **变更信息**：对于API版本20-26.0.0，权限的开放范围为系统应用；从API版本26.0.1开始，开放范围变更为普通应用。
+
+## ohos.permission.KEEP_BACKGROUND_RUNNING_WHEN_IDLE
+
+允许应用在系统闲置时持续在后台运行。
+
+获取该权限后，应用在闲置状态下可豁免后台功耗管控，持续在后台运行，保证音频播放或定位上报等长时任务不被系统中断。 
+
+<!--RP134--><!--RP134End-->
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**支持设备**：Phone | Tablet
+
+**起始版本**：26.1.0
+
+## ohos.permission.KEEP_BLUETOOTH_ALIVE
+
+允许应用在后台运行时保持蓝牙连接。
+
+<!--RP135--><!--RP135End-->
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**支持设备**：Phone | Tablet
+
+**起始版本**：26.1.0
