@@ -2230,7 +2230,7 @@ struct CompV2 {
 
 ## CustomComponentContext
 
-`CustomComponentContext`类提供对组件级服务的访问，包括复用池。通过[UIUtils.getCustomComponentContext()](#getcustomcomponentcontext)获取实例，开发者请勿自行实现或重写该接口。
+`CustomComponentContext`类提供对组件级服务的访问，包括复用池和自定义组件异步加载。通过[UIUtils.getCustomComponentContext()](#getcustomcomponentcontext)获取实例，开发者请勿自行实现或重写该接口。
 
 **起始版本：** 26.0.0
 
@@ -2389,11 +2389,26 @@ struct Index {
 
 enableAsyncLoad(options?: CustomComponentAsyncLoadOptions): void
 
-将当前自定义组件置为异步加载。组件创建（实例化）仍为同步，其内容构建（[build()](arkui-ts/ts-custom-component-lifecycle.md#build)函数执行）由框架推迟到异步任务中完成，不再阻塞当前帧的构建和渲染。
+将当前自定义组件置为异步加载。组件创建（实例化）仍为同步，其内容构建（[build()](./arkui-ts/ts-custom-component-lifecycle.md#build)函数执行）由框架推迟到异步任务中完成，不再阻塞当前帧的构建和渲染。
 
 调用成功后，该自定义组件进入由组件上下文管理的异步加载状态。
 
-加载未完成期间，显示已注册的占位组件（经[PlaceholderRegister](./arkts-apis-placeholderregister.md)注册的占位模板，已配置且可找到时）或不显示内容；加载完成后，占位组件自动替换为实际内容，并由框架自动触发渲染更新。
+加载未完成期间，若已配置占位组件（经[PlaceholderRegister](./arkts-apis-placeholderregister.md)注册的占位模板）且可找到，则显示该占位组件，否则不显示内容；加载完成后，占位组件自动替换为实际内容，并由框架自动触发渲染更新。
+
+异步加载过程中的状态变化如下图所示：
+
+```mermaid
+graph LR
+    A[调用enableAsyncLoad] --> B[同步实例化组件]
+    B --> C[build推迟到异步任务执行]
+    C --> D{加载期间}
+    D -->|已配置占位组件且可找到| E[显示占位组件]
+    D -->|未配置占位组件| F[不显示内容]
+    D -->|超过timeout| G[后续帧强制加载]
+    E -->|加载完成，占位组件替换为实际内容| H[框架自动触发渲染更新]
+    F -->|加载完成| H
+    G --> H
+```
 
 具体使用方式和限制，详见[自定义组件异步加载](../../ui/state-management/arkts-custom-components-async-load.md)。
 
@@ -2436,8 +2451,6 @@ struct HeavyComponent {
 
 描述自定义组件异步加载的配置选项，作为[enableAsyncLoad()](#enableasyncload)的入参。
 
-### 属性
-
 **起始版本：** 26.1.0
 
 **原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
@@ -2448,8 +2461,8 @@ struct HeavyComponent {
 
 | 名称        | 类型                                                                         | 只读 | 可选 | 说明 |
 | ----------- | ---------------------------------------------------------------------------- | ---- | ---- | ---- |
-| placeholder | [PlaceholderOptions](./arkts-apis-placeholderregister.md#placeholderoptions) | 否   | 是   | 异步加载期间显示的占位组件。**id**指向经[getPlaceholderRegister()](./arkts-apis-uicontext-uicontext.md#getplaceholderregister)注册的模板，**size**为[SizeOptions](arkui-ts/ts-types.md#sizeoptions)类型的布局建议。若配置，该尺寸作为占位根节点的理想尺寸参与测量：数字单位为vp，带单位字符串保留其单位，Resource类型视为未设置。**size**未配置，或其中某一维未设置或非法时，占位组件按占位模板自身的设置布局。<br/>未配置**placeholder**，或其**id**为空或未注册时，异步加载完成前不显示占位组件。<br/>默认值：undefined |
-| timeout     | number                                                                       | 否   | 是   | 异步加载的超时阈值，单位ms，自异步加载生效起计算。<br/>取值可为任意数值：**NaN**按默认值处理，正/负无穷大按负值处理，正小数值向上取整到整毫秒。若组件在该阈值内未完成加载，框架会在后续帧中强制加载该组件，且单帧强制加载的组件数量不超过系统定义的上限。取值**0**表示不等待：组件在后续帧中被强制加载。取值为负数（含正/负无穷大）表示永不超时：组件持续等待直至异步加载完成。<br/>默认值：1000 |
+| placeholder | [PlaceholderOptions](./arkts-apis-placeholderregister.md#placeholderoptions) | 否   | 是   | 异步加载期间显示的占位组件。**id**指向经[getPlaceholderRegister()](./arkts-apis-uicontext-uicontext.md#getplaceholderregister)注册的模板，**size**为[SizeOptions](./arkui-ts/ts-types.md#sizeoptions)类型的布局建议。若配置，该尺寸作为占位根节点的理想尺寸参与测量：数字单位为vp，带单位字符串保留其单位，Resource类型视为未设置。**size**未配置，或其中某一维未设置或非法时，占位组件按占位模板自身的设置布局。<br>未配置**placeholder**，或其**id**为空或未注册时，异步加载完成前不显示占位组件。<br>默认值：undefined |
+| timeout     | number                                                                       | 否   | 是   | 异步加载的超时阈值，单位ms，自异步加载生效起计算。<br>取值可为任意数值：**NaN**按默认值处理，正/负无穷大按负值处理，正小数值向上取整到整毫秒。若组件在该阈值内未完成加载，框架会在后续帧中强制加载该组件，且单帧强制加载的组件数量不超过系统定义的上限。取值**0**表示不等待：组件在后续帧中被强制加载。取值为负数（含正/负无穷大）表示永不超时：组件持续等待直至异步加载完成。<br>默认值：1000 |
 
 **示例：**
 
