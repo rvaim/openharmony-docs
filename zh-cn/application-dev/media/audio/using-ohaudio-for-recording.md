@@ -183,24 +183,15 @@ OH_AudioStreamBuilder_Destroy(builder);
    | 暂停 | [OH_AudioCapturer_Pause](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_pause) | 调用本接口无需ohos.permission.MICROPHONE权限。 |
    | 停止 | [OH_AudioCapturer_Stop](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_stop) | 调用本接口无需ohos.permission.MICROPHONE权限。 |
    | 释放 | [OH_AudioCapturer_Release](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_release) | 调用本接口无需ohos.permission.MICROPHONE权限。 |
+   | 释放缓存 | [OH_AudioCapturer_Flush](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_flush) | 释放缓存数据。 |
 
    暂停、停止和释放操作仍需满足对应接口的实例及状态要求。后台录音还需满足[后台录音](background-recording.md)中的使用要求。
 
    录音期间，用户撤销麦克风权限后，应用应停止录音并释放资源。重新录音前，需再次确认应用已获得麦克风权限。
 
-   录制音频流中包含以下接口，用来实现对音频流的控制。
-
-    | 接口                                                         | 说明         |
-    | ------------------------------------------------------------ | ------------ |
-    | OH_AudioStream_Result OH_AudioCapturer_Start(OH_AudioCapturer* capturer) | 开始录制。    |
-    | OH_AudioStream_Result OH_AudioCapturer_Pause(OH_AudioCapturer* capturer) | 暂停录制。     |
-    | OH_AudioStream_Result OH_AudioCapturer_Stop(OH_AudioCapturer* capturer) | 停止录制。     |
-    | OH_AudioStream_Result OH_AudioCapturer_Flush(OH_AudioCapturer* capturer) | 释放缓存数据。 |
-    | OH_AudioStream_Result OH_AudioCapturer_Release(OH_AudioCapturer* capturer) | 释放录制实例。 |
-
-    > **注意：**
-    >
-    > 音频流控制接口执行会有耗时（例如OH_AudioCapturer_Stop接口单次执行普遍超过50ms），应避免在主线程中直接调用，以免造成界面显示卡顿。
+   > **注意：**
+   >
+   > 音频流控制接口执行会有耗时（例如OH_AudioCapturer_Stop接口单次执行普遍超过50ms），应避免在主线程中直接调用，以免造成界面显示卡顿。
 
 6. 释放构造器。
 
