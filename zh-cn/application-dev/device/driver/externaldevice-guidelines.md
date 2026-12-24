@@ -120,11 +120,7 @@
      try {
        let remoteDeviceDriver: deviceManager.RemoteDeviceDriver = await deviceManager.bindDriverWithDeviceId(deviceId,
          (err: BusinessError, id: number) => {
-          if(err){
-           hilog.error(DOMAIN, 'testTag', `device ${id} disconnected with error: ${JSON.stringify(err)}`);
-          }else{
-           hilog.info(DOMAIN, 'testTag', `device ${id} disconnected`);
-          }
+         hilog.error(DOMAIN, 'testTag', `device[${id}] disconnect, err: ${JSON.stringify(err)}`);
          });
        return remoteDeviceDriver.remote;
      } catch (error) {
