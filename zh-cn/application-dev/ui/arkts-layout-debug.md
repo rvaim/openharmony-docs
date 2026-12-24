@@ -123,7 +123,7 @@ struct Page {
         Row() {
           Button('Rect')
             .onClick(() => {
-              this.msg = JSON.stringify(this.componentUtils?.getRectangleById('tab-pink'))
+              this.msg = JSON.stringify(this.componentUtils?.getRectangleById('tab-pink'));
             })
             .width('33%')
           Button('replay')

@@ -444,23 +444,20 @@ struct NodeRenderStateExample {
                 .backgroundColor(Color.Blue)
                 .id('component_to_be_monitor')
                 .onAttach(() => {
-                  // 10ms后再注册监听回调，避免挂载还未完全完成
-                  setTimeout(()=>{
-                    // 在被监听的组件挂载的时候开启对该组件的状态监听
-                    this.getUIContext()
-                      .getUIObserver()
-                      .on('nodeRenderState', 'component_to_be_monitor', (state: NodeRenderState, node?: FrameNode) => {
-                        if (state == NodeRenderState.ABOUT_TO_RENDER_IN) {
-                          console.info('组件将显示')
-                        } else {
-                          console.info('组件将消失')
-                        }
-                      })
-                  }, 10)
+                  // 在被监听的组件挂载的时候开启对该组件的状态监听
+                  this.getUIContext()
+                    .getUIObserver()
+                    .on('nodeRenderState', 'component_to_be_monitor', (state: NodeRenderState, node?: FrameNode) => {
+                      if (state == NodeRenderState.ABOUT_TO_RENDER_IN) {
+                        console.info('组件将显示');
+                      } else {
+                        console.info('组件将消失');
+                      }
+                    });
                 })
                 .onDetach(() => {
                   // 在被监听的组件从组件树上下树时取消监听
-                  this.getUIContext().getUIObserver().off('nodeRenderState', 'component_to_be_monitor')
+                  this.getUIContext().getUIObserver().off('nodeRenderState', 'component_to_be_monitor');
                 })
 
                 Button('跳转下一页', { stateEffect: true, type: ButtonType.Capsule })
