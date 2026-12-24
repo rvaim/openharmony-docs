@@ -108,11 +108,11 @@ target_link_libraries(sample PUBLIC libOpenSLES.so)
        SL_DATALOCATOR_IODEVICE,
        SL_IODEVICE_AUDIOINPUT,
        SL_DEFAULTDEVICEID_AUDIOINPUT,
-       NULL
+       nullptr
    };
    SLDataSource audioSource = {
        &io_device,
-       NULL
+       nullptr
    };
    SLDataLocator_BufferQueue buffer_queue = {
        SL_DATALOCATOR_BUFFERQUEUE,
