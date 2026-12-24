@@ -120,7 +120,7 @@ EXTERN_C_END
 1. 打开src\main\cpp\types\libentry\index.d.ts（其中libentry根据工程名生成），导入如下引用文件：
 
    <!-- @[ndk_pixelmap_js_import_image](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/NdkPixelMap_js/entry/src/main/cpp/types/libentry/Index.d.ts) -->
-      
+   
    ``` TypeScript
    import { image } from '@kit.ImageKit';
    ```
