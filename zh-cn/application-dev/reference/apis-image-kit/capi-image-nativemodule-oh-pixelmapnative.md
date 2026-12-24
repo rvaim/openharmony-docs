@@ -29,7 +29,7 @@ OH_PixelmapNative结构体的部分相关函数和操作方式如下：
 | float, float | x, y | x平移量、y平移量，单位：像素（px）。正值x表示向右平移，负值x表示向左平移；正值y表示向下平移，负值y表示向上平移。 | [OH_PixelmapNative_Translate](capi-pixelmap-native-h.md#oh_pixelmapnative_translate) | 根据输入的平移距离对图片进行位置变换。 |
 | float | angle | 旋转角度，单位：角度（°），正值表示顺时针方向旋转，负值表示逆时针方向旋转。 |[OH_PixelmapNative_Rotate](capi-pixelmap-native-h.md#oh_pixelmapnative_rotate) | 根据输入的角度对图片进行旋转。 |
 | bool, bool | shouldFlipHorizontally, shouldFlipVertically | 是否水平翻转图像、是否垂直翻转图像。true表示翻转，false表示不翻转。 | [OH_PixelmapNative_Flip](capi-pixelmap-native-h.md#oh_pixelmapnative_flip) | 根据输入的水平/垂直翻转标志对图片进行翻转。 |
-| [Image_Region](capi-image-nativemodule-image-region.md)* | region | 裁剪区间，包含起始坐标(x,y)和宽高，宽高需为正值且裁剪区域需在图像范围内，参考[Image_Region](capi-image-nativemodule-image-region.md)。 | [OH_PixelmapNative_Crop](capi-pixelmap-native-h.md#oh_pixelmapnative_crop) | 根据输入的区域信息对图片进行裁剪。 |
+| [Image_Region](capi-image-nativemodule-image-region.md)* | region | 裁剪区间，包含起始坐标(x, y)和宽高，宽高需为正值且裁剪区域需在图像范围内，参考[Image_Region](capi-image-nativemodule-image-region.md)。 | [OH_PixelmapNative_Crop](capi-pixelmap-native-h.md#oh_pixelmapnative_crop) | 根据输入的区域信息对图片进行裁剪。 |
 
 **起始版本：** 12
 

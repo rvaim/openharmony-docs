@@ -880,10 +880,10 @@ Image_ErrorCode OH_PixelmapNative_CreatePixelmap(uint8_t *data, size_t dataLengt
 
 | 参数项 | 描述 |
 | -- | -- |
-| uint8_t *data | [入参] 像素数据的数组。<br>传入的像素数据默认按BGRA_8888格式解析，如果需要设置为其他格式，请参考[OH_PixelmapInitializationOptions_SetSrcPixelFormat](#oh_pixelmapinitializationoptions_setsrcpixelformat)。<br>如果像素数据中含有用于内存对齐的行末填充字节，则必须使用[OH_PixelmapInitializationOptions_SetRowStride](#oh_pixelmapinitializationoptions_setrowstride)设置行跨距。 |
-| size_t dataLength | [入参] 像素数组的长度。单位：字节（Byte）。 |
-| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) *options | [入参] 创建图像的初始化属性。 |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **pixelmap | [出参] 被创建的OH_PixelmapNative对象指针。 |
+| uint8_t *data | [in] 像素数据的数组。<br>传入的像素数据默认按BGRA_8888格式解析，如果需要设置为其他格式，请参考[OH_PixelmapInitializationOptions_SetSrcPixelFormat](#oh_pixelmapinitializationoptions_setsrcpixelformat)。<br>如果像素数据中含有用于内存对齐的行末填充字节，则必须使用[OH_PixelmapInitializationOptions_SetRowStride](#oh_pixelmapinitializationoptions_setrowstride)设置行跨距。 |
+| size_t dataLength | [in] 像素数组的长度。单位：字节（Byte）。 |
+| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) *options | [in] 创建图像的初始化属性。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **pixelmap | [out] 被创建的OH_PixelmapNative对象指针。 |
 
 **返回：**
 
@@ -1055,10 +1055,10 @@ Pixelmap宽度 × Pixelmap高度 × 每像素字节数
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [入参][出参] 待修改像素数据的Pixelmap指针，不能为空指针。 |
-| const uint8_t *source | [入参] 源像素数据的缓冲区指针，不能为空指针，其数据会被拷贝并覆盖写入整个Pixelmap。<br>数据按sourcePixelFormat格式紧密排列，不含行末填充字节。缓冲区大小必须大于等于上方公式的计算结果，超出部分不会被写入。 |
-| uint32_t bufferSize | [入参] 缓冲区大小。单位：字节（Byte）。所需的最小缓冲区大小请参考上方计算公式。 |
-| [PIXEL_FORMAT](#pixel_format) sourcePixelFormat | [入参] 源数据的像素格式。支持的值为PIXEL_FORMAT_BGRA_8888、PIXEL_FORMAT_RGBA_8888、PIXEL_FORMAT_RGB_888、PIXEL_FORMAT_RGB_565和PIXEL_FORMAT_RGBA_F16。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in,out] 待修改像素数据的Pixelmap指针，不能为空指针。 |
+| const uint8_t *source | [in] 源像素数据的缓冲区指针，不能为空指针，其数据会被拷贝并覆盖写入整个Pixelmap。<br>数据按sourcePixelFormat格式紧密排列，不含行末填充字节。缓冲区大小必须大于等于上方公式的计算结果，超出部分不会被写入。 |
+| uint32_t bufferSize | [in] 缓冲区大小。单位：字节（Byte）。所需的最小缓冲区大小请参考上方计算公式。 |
+| [PIXEL_FORMAT](#pixel_format) sourcePixelFormat | [in] 源数据的像素格式。支持的值为PIXEL_FORMAT_BGRA_8888、PIXEL_FORMAT_RGBA_8888、PIXEL_FORMAT_RGB_888、PIXEL_FORMAT_RGB_565和PIXEL_FORMAT_RGBA_F16。 |
 
 **返回：**
 
@@ -1181,9 +1181,9 @@ offset + (height - 1) × stride + width × 每像素字节数（其中stride ≥
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [入参][出参] 待修改像素数据的Pixelmap指针，不能为空指针。 |
-| const [Image_PositionArea](capi-image-nativemodule-image-positionarea.md) *area | [入参] 写入的区域数据。<br>数据将从area->pixels拷贝至area->region指定的区域。 |
-| [PIXEL_FORMAT](#pixel_format) sourcePixelFormat | [入参] 源数据的像素格式。支持的值为PIXEL_FORMAT_BGRA_8888、PIXEL_FORMAT_RGBA_8888、PIXEL_FORMAT_RGB_888、PIXEL_FORMAT_RGB_565和PIXEL_FORMAT_RGBA_F16。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in,out] 待修改像素数据的Pixelmap指针，不能为空指针。 |
+| const [Image_PositionArea](capi-image-nativemodule-image-positionarea.md) *area | [in] 写入的区域数据。<br>数据将从area->pixels拷贝至area->region指定的区域。 |
+| [PIXEL_FORMAT](#pixel_format) sourcePixelFormat | [in] 源数据的像素格式。支持的值为PIXEL_FORMAT_BGRA_8888、PIXEL_FORMAT_RGBA_8888、PIXEL_FORMAT_RGB_888、PIXEL_FORMAT_RGB_565和PIXEL_FORMAT_RGBA_F16。 |
 
 **返回：**
 
@@ -1332,9 +1332,9 @@ Image_ErrorCode OH_PixelmapNative_ApplyScale(OH_PixelmapNative *pixelmap, float 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [入参] 被缩放的OH_PixelmapNative的指针。 |
-| float scaleX | [入参] 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
-| float scaleY | [入参] 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in] 被缩放的OH_PixelmapNative的指针。 |
+| float scaleX | [in] 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
+| float scaleY | [in] 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
 
 **返回：**
 
@@ -1384,10 +1384,10 @@ Image_ErrorCode OH_PixelmapNative_ApplyScaleWithAntiAliasing(OH_PixelmapNative *
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [入参] 被缩放的OH_PixelmapNative的指针。 |
-| float scaleX | [入参] 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
-| float scaleY | [入参] 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
-| [OH_PixelmapNative_AntiAliasingLevel](#oh_pixelmapnative_antialiasinglevel) level | [入参] 采用的缩放算法。<br>对于ASTC格式的Pixelmap，无论传入何值，效果都与传入OH_PixelmapNative_AntiAliasing_NONE时相同。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in] 被缩放的OH_PixelmapNative的指针。 |
+| float scaleX | [in] 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
+| float scaleY | [in] 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
+| [OH_PixelmapNative_AntiAliasingLevel](#oh_pixelmapnative_antialiasinglevel) level | [in] 采用的缩放算法。<br>对于ASTC格式的Pixelmap，无论传入何值，效果都与传入OH_PixelmapNative_AntiAliasing_NONE时相同。 |
 
 **返回：**
 
@@ -1411,10 +1411,10 @@ Image_ErrorCode OH_PixelmapNative_ScaleWithAntiAliasing(OH_PixelmapNative *pixel
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [入参] 被操作的OH_PixelmapNative指针。 |
-| float scaleX | [入参] 宽度的缩放比例。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
-| float scaleY | [入参] 高度的缩放比例。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
-| [OH_PixelmapNative_AntiAliasingLevel](#oh_pixelmapnative_antialiasinglevel) level | [入参] 缩放算法。<br>对于ASTC格式的Pixelmap，无论传入何值，效果都与传入OH_PixelmapNative_AntiAliasing_NONE时相同。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in] 被操作的OH_PixelmapNative指针。 |
+| float scaleX | [in] 宽度的缩放比例。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
+| float scaleY | [in] 高度的缩放比例。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
+| [OH_PixelmapNative_AntiAliasingLevel](#oh_pixelmapnative_antialiasinglevel) level | [in] 缩放算法。<br>对于ASTC格式的Pixelmap，无论传入何值，效果都与传入OH_PixelmapNative_AntiAliasing_NONE时相同。 |
 
 **返回：**
 
@@ -1438,10 +1438,10 @@ Image_ErrorCode OH_PixelmapNative_CreateScaledPixelMap(OH_PixelmapNative *srcPix
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *srcPixelmap | [入参] 被操作的OH_PixelmapNative指针，源Pixelmap对象指针。 |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **dstPixelmap | [出参] 被操作的OH_PixelmapNative指针，目标Pixelmap对象指针。 |
-| float scaleX | [入参] 宽度的缩放比例。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
-| float scaleY | [入参] 高度的缩放比例。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *srcPixelmap | [in] 被操作的OH_PixelmapNative指针，源Pixelmap对象指针。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **dstPixelmap | [out] 被操作的OH_PixelmapNative指针，目标Pixelmap对象指针。 |
+| float scaleX | [in] 宽度的缩放比例。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
+| float scaleY | [in] 高度的缩放比例。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
 
 **返回：**
 
@@ -1465,11 +1465,11 @@ Image_ErrorCode OH_PixelmapNative_CreateScaledPixelMapWithAntiAliasing(OH_Pixelm
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *srcPixelmap | [入参] 被操作的OH_PixelmapNative指针，源Pixelmap对象指针。 |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **dstPixelmap | [出参] 被操作的OH_PixelmapNative指针，目标Pixelmap对象指针。 |
-| float scaleX | [入参] 宽度的缩放比例。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
-| float scaleY | [入参] 高度的缩放比例。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
-| [OH_PixelmapNative_AntiAliasingLevel](#oh_pixelmapnative_antialiasinglevel) level | [入参] 缩放算法。<br>对于ASTC格式的Pixelmap，无论传入何值，效果都与传入OH_PixelmapNative_AntiAliasing_NONE时相同。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *srcPixelmap | [in] 被操作的OH_PixelmapNative指针，源Pixelmap对象指针。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **dstPixelmap | [out] 被操作的OH_PixelmapNative指针，目标Pixelmap对象指针。 |
+| float scaleX | [in] 宽度的缩放比例。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
+| float scaleY | [in] 高度的缩放比例。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
+| [OH_PixelmapNative_AntiAliasingLevel](#oh_pixelmapnative_antialiasinglevel) level | [in] 缩放算法。<br>对于ASTC格式的Pixelmap，无论传入何值，效果都与传入OH_PixelmapNative_AntiAliasing_NONE时相同。 |
 
 **返回：**
 
@@ -1543,11 +1543,11 @@ Image_ErrorCode OH_PixelmapNative_CreateCroppedAndScaledPixelMap(OH_PixelmapNati
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *srcPixelmap | [入参] 源Pixelmap。 |
-| [Image_Region](capi-image-nativemodule-image-region.md) *region | [入参] 裁剪区域。裁剪区域必须完全位于源Pixelmap内。 |
-| [Image_Scale](capi-image-nativemodule-image-scale.md) *scale | [入参] 宽和高的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
-| [OH_PixelmapNative_AntiAliasingLevel](capi-pixelmap-native-h.md#oh_pixelmapnative_antialiasinglevel) level | [入参] 要使用的缩放插值算法。<br>对于ASTC格式的Pixelmap，无论传入何值，效果都与传入OH_PixelmapNative_AntiAliasing_NONE时相同。 |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **dstPixelmap | [出参] 被创建的目标Pixelmap。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *srcPixelmap | [in] 源Pixelmap。 |
+| [Image_Region](capi-image-nativemodule-image-region.md) *region | [in] 裁剪区域。裁剪区域必须完全位于源Pixelmap内。 |
+| [Image_Scale](capi-image-nativemodule-image-scale.md) *scale | [in] 宽和高的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
+| [OH_PixelmapNative_AntiAliasingLevel](capi-pixelmap-native-h.md#oh_pixelmapnative_antialiasinglevel) level | [in] 要使用的缩放插值算法。<br>对于ASTC格式的Pixelmap，无论传入何值，效果都与传入OH_PixelmapNative_AntiAliasing_NONE时相同。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **dstPixelmap | [out] 被创建的目标Pixelmap。 |
 
 **返回：**
 
@@ -1571,9 +1571,9 @@ Image_ErrorCode OH_PixelmapNative_ApplyTranslate(OH_PixelmapNative *pixelmap, fl
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [入参] 被平移的OH_PixelmapNative的指针。 |
-| float x | [入参] 横向平移的距离。方向为正数向右，负数向左。取值范围是(-图像宽度, +∞)。单位：像素（px）。<br>取值为负数时，平移的效果等同于裁剪掉自图像左侧起的x列像素。 |
-| float y | [入参] 纵向平移的距离。方向为正数向下，负数向上。取值范围是(-图像高度, +∞)。单位：像素（px）。<br>取值为负数时，平移的效果等同于裁剪掉自图像上方起的y行像素。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in] 被平移的OH_PixelmapNative的指针。 |
+| float x | [in] 横向平移的距离。方向为正数向右，负数向左。取值范围是(-图像宽度, +∞)。单位：像素（px）。<br>取值为负数时，平移的效果等同于裁剪掉自图像左侧起的x列像素。 |
+| float y | [in] 纵向平移的距离。方向为正数向下，负数向上。取值范围是(-图像高度, +∞)。单位：像素（px）。<br>取值为负数时，平移的效果等同于裁剪掉自图像上方起的y行像素。 |
 
 **返回：**
 
@@ -1623,8 +1623,8 @@ Image_ErrorCode OH_PixelmapNative_ApplyRotate(OH_PixelmapNative *pixelmap, float
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [入参] 被旋转的OH_PixelmapNative的指针。 |
-| float angle | [入参] 旋转的角度。方向为正数顺时针，负数逆时针。单位：角度（°）。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in] 被旋转的OH_PixelmapNative的指针。 |
+| float angle | [in] 旋转的角度。方向为正数顺时针，负数逆时针。单位：角度（°）。 |
 
 **返回：**
 
@@ -1648,8 +1648,8 @@ Image_ErrorCode OH_PixelmapNative_Rotate(OH_PixelmapNative *pixelmap, float angl
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [入参] 被操作的OH_PixelmapNative指针。 |
-| float angle | [入参] 图片旋转的角度。方向为正数顺时针，负数逆时针。单位：角度（°）。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in] 被操作的OH_PixelmapNative指针。 |
+| float angle | [in] 图片旋转的角度。方向为正数顺时针，负数逆时针。单位：角度（°）。 |
 
 **返回：**
 
@@ -1673,9 +1673,9 @@ Image_ErrorCode OH_PixelmapNative_ApplyFlip(OH_PixelmapNative *pixelmap, bool sh
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [入参] 被翻转的OH_PixelmapNative的指针。 |
-| bool shouldFlipHorizontally | [入参] 是否进行水平翻转。true表示进行水平翻转，false表示不进行水平翻转。 |
-| bool shouldFlipVertically | [入参] 是否进行垂直翻转。true表示进行垂直翻转，false表示不进行垂直翻转。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in] 被翻转的OH_PixelmapNative的指针。 |
+| bool shouldFlipHorizontally | [in] 是否进行水平翻转。true表示进行水平翻转，false表示不进行水平翻转。 |
+| bool shouldFlipVertically | [in] 是否进行垂直翻转。true表示进行垂直翻转，false表示不进行垂直翻转。 |
 
 **返回：**
 
@@ -1725,8 +1725,8 @@ Image_ErrorCode OH_PixelmapNative_ApplyCrop(OH_PixelmapNative *pixelmap, Image_R
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [入参] 被裁剪的OH_PixelmapNative的指针。 |
-| [Image_Region](capi-image-nativemodule-image-region.md) *region | [入参] 裁剪区域的指针。裁剪区域必须完全位于当前Pixelmap内。<br>YUV格式下，区域的宽高必须大于等于2×2。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in] 被裁剪的OH_PixelmapNative的指针。 |
+| [Image_Region](capi-image-nativemodule-image-region.md) *region | [in] 裁剪区域的指针。裁剪区域必须完全位于当前Pixelmap内。<br>YUV格式下，区域的宽高必须大于等于2×2。 |
 
 **返回：**
 
@@ -2039,9 +2039,9 @@ Image_ErrorCode OH_PixelmapNative_GetMetadata(OH_PixelmapNative *pixelmap, OH_Pi
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [入参] 被操作的OH_PixelmapNative指针，Pixelmap的内存类型必须是DMA。 |
-| [OH_Pixelmap_HdrMetadataKey](capi-pixelmap-native-h.md#oh_pixelmap_hdrmetadatakey) key | [入参] 元数据的关键字。 |
-| [OH_Pixelmap_HdrMetadataValue](capi-image-nativemodule-oh-pixelmap-hdrmetadatavalue.md) **value | [出参] 元数据的值。<br>本接口不会为value指向的结构体分配内存，调用前需自行分配[OH_Pixelmap_HdrMetadataValue](capi-image-nativemodule-oh-pixelmap-hdrmetadatavalue.md)结构体，并通过value传入其指针，否则接口将返回错误。<br>如果获取的是动态元数据（HDR_DYNAMIC_METADATA）且接口调用成功，使用完成后必须调用free(value->dynamicMetadata.data)释放内存。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in] 被操作的OH_PixelmapNative指针，Pixelmap的内存类型必须是DMA。 |
+| [OH_Pixelmap_HdrMetadataKey](capi-pixelmap-native-h.md#oh_pixelmap_hdrmetadatakey) key | [in] 元数据的关键字。 |
+| [OH_Pixelmap_HdrMetadataValue](capi-image-nativemodule-oh-pixelmap-hdrmetadatavalue.md) **value | [out] 元数据的值。<br>本接口不会为value指向的结构体分配内存，调用前需自行分配[OH_Pixelmap_HdrMetadataValue](capi-image-nativemodule-oh-pixelmap-hdrmetadatavalue.md)结构体，并通过value传入其指针，否则接口将返回错误。<br>如果获取的是动态元数据（HDR_DYNAMIC_METADATA）且接口调用成功，使用完成后必须调用free(value->dynamicMetadata.data)释放内存。 |
 
 **返回：**
 
@@ -2116,8 +2116,8 @@ Image_ErrorCode OH_PixelmapNative_GetColorSpaceNative(OH_PixelmapNative *pixelma
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [入参] 获取到NativeColorSpaceManager的源Pixelmap。 |
-| [OH_NativeColorSpaceManager](capi-image-nativemodule-oh-nativecolorspacemanager.md) **colorSpaceNative | [出参] 获取到的NativeColorSpaceManager对象，由本接口创建并返回，调用方无需预先分配，使用完毕后需调用[OH_NativeColorSpaceManager_Destroy()](../apis-arkgraphics2d/capi-native-color-space-manager-h.md#oh_nativecolorspacemanager_destroy)释放。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in] 获取到NativeColorSpaceManager的源Pixelmap。 |
+| [OH_NativeColorSpaceManager](capi-image-nativemodule-oh-nativecolorspacemanager.md) **colorSpaceNative | [out] 获取到的NativeColorSpaceManager对象，由本接口创建并返回，调用方无需预先分配，使用完毕后需调用[OH_NativeColorSpaceManager_Destroy()](../apis-arkgraphics2d/capi-native-color-space-manager-h.md#oh_nativecolorspacemanager_destroy)释放。 |
 
 **返回：**
 
@@ -2141,9 +2141,9 @@ Image_ErrorCode OH_PixelmapNative_SetMemoryName(OH_PixelmapNative *pixelmap, cha
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [入参] 被操作的OH_PixelmapNative指针。 |
-| char *name | [入参] 指向要设置的内存标识符字符串的指针，不能为空指针。字符串编码为UTF-8，必须以'\0'结尾。<br>DMA内存标识符的字符串长度取值范围为[1, 255]字节，SHARE_MEMORY内存标识符的字符串长度取值范围为[1, 244]字节。 |
-| size_t *size | [入参] 指向内存标识符字符串长度的指针，不能为空指针。长度不包括结束符'\0'，必须大于0。单位：字节（Byte）。<br>本接口不校验size与name指向的字符串的实际长度是否一致，建议二者保持一致。否则，size小于实际长度时，内存标识符会被截断为前size个字符；size大于实际长度时，会继续读取结束符'\0'之后的内容，可能读取到缓冲区之外的数据。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in] 被操作的OH_PixelmapNative指针。 |
+| char *name | [in] 指向要设置的内存标识符字符串的指针，不能为空指针。字符串编码为UTF-8，必须以'\0'结尾。<br>DMA内存标识符的字符串长度取值范围为[1, 255]字节，SHARE_MEMORY内存标识符的字符串长度取值范围为[1, 244]字节。 |
+| size_t *size | [in] 指向内存标识符字符串长度的指针，不能为空指针。长度不包括结束符'\0'，必须大于0。单位：字节（Byte）。<br>本接口不校验size与name指向的字符串的实际长度是否一致，建议二者保持一致。否则，size小于实际长度时，内存标识符会被截断为前size个字符；size大于实际长度时，会继续读取结束符'\0'之后的内容，可能读取到缓冲区之外的数据。 |
 
 **返回：**
 
