@@ -1,4 +1,4 @@
-# Ability管理工具（ohos-aa）
+# Ability管理命令（ohos-aa）
 
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
