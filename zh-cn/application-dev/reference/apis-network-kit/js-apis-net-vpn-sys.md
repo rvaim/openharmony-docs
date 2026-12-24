@@ -530,7 +530,7 @@ VPN配置参数。
 | trustedApplications | Array\<string\>                                                | 否   |是 | string类型表示的包名可以接入VPN网络。不设置该参数时默认为空。  |
 | blockedApplications | Array\<string\>                                                | 否   |是 | string类型表示的包名不能接入VPN网络。不设置该参数时默认为空。  |
 
-## vpn.on(type: 'connect')<sup>12+</sup>
+## vpn.on('connect')<sup>12+</sup>
 
 on(type: 'connect', callback: Callback\<VpnConnectState\>): void
 
@@ -547,7 +547,7 @@ on(type: 'connect', callback: Callback\<VpnConnectState\>): void
 | 参数名   | 类型                        | 必填 | 说明                                                         |
 | -------- | --------------------------- | ---- | ------------------------------------------------------------ |
 | type     | string                      | 是   | 事件类型，固定为'connect'，表示VPN连接状态变化事件。          |
-| callback | Callback\<VpnConnectState\> | 是   | 回调函数。返回VPN连接状态。                                   |
+| callback | Callback\<[VpnConnectState](#vpnconnectstate12)\> | 是   | 回调函数。返回VPN连接状态。                                   |
 
 **错误码：**
 
@@ -573,7 +573,7 @@ let connectCallback = (state: Object) => {
 vpn.on('connect', connectCallback);
 ```
 
-## vpn.on(type: 'connectMulti')<sup>20+</sup>
+## vpn.on('connectMulti')<sup>20+</sup>
 
 on(type: 'connectMulti', callback: Callback\<MultiVpnConnectState\>): void
 
@@ -590,7 +590,7 @@ on(type: 'connectMulti', callback: Callback\<MultiVpnConnectState\>): void
 | 参数名   | 类型                             | 必填 | 说明                                                         |
 | -------- | -------------------------------- | ---- | ------------------------------------------------------------ |
 | type     | string                           | 是   | 事件类型，固定为'connectMulti'，表示多VPN连接状态变化事件。  |
-| callback | Callback\<MultiVpnConnectState\> | 是   | 回调函数。返回多VPN连接状态。                                 |
+| callback | Callback\<[MultiVpnConnectState](#multivpnconnectstate20)\> | 是   | 回调函数。返回多VPN连接状态。                                 |
 
 **错误码：**
 
@@ -614,7 +614,7 @@ let connectMultiCallback = (state: Object) => {
 vpn.on('connectMulti', connectMultiCallback);
 ```
 
-## vpn.off(type: 'connect')<sup>12+</sup>
+## vpn.off('connect')<sup>12+</sup>
 
 off(type: 'connect', callback?: Callback\<VpnConnectState\>): void
 
@@ -631,7 +631,7 @@ off(type: 'connect', callback?: Callback\<VpnConnectState\>): void
 | 参数名   | 类型                        | 必填 | 说明                                                                 |
 | -------- | --------------------------- | ---- | -------------------------------------------------------------------- |
 | type     | string                      | 是   | 事件类型，固定为'connect'，表示VPN连接状态变化事件。                  |
-| callback | Callback\<VpnConnectState\> | 否   | 回调函数。不传入该参数时，取消订阅该事件类型的所有回调函数。          |
+| callback | Callback\<[VpnConnectState](#vpnconnectstate12)\> | 否   | 回调函数。不传入该参数时，取消订阅该事件类型的所有回调函数。          |
 
 **错误码：**
 
@@ -658,7 +658,7 @@ vpn.on('connect', connectCallback);
 vpn.off('connect', connectCallback);
 ```
 
-## vpn.off(type: 'connectMulti')<sup>20+</sup>
+## vpn.off('connectMulti')<sup>20+</sup>
 
 off(type: 'connectMulti', callback?: Callback\<MultiVpnConnectState\>): void
 
@@ -675,7 +675,7 @@ off(type: 'connectMulti', callback?: Callback\<MultiVpnConnectState\>): void
 | 参数名   | 类型                             | 必填 | 说明                                                                 |
 | -------- | -------------------------------- | ---- | -------------------------------------------------------------------- |
 | type     | string                           | 是   | 事件类型，固定为'connectMulti'，表示多VPN连接状态变化事件。          |
-| callback | Callback\<MultiVpnConnectState\> | 否   | 回调函数。不传入该参数时，取消订阅该事件类型的所有回调函数。          |
+| callback | Callback\<[MultiVpnConnectState](#multivpnconnectstate20)\> | 否   | 回调函数。不传入该参数时，取消订阅该事件类型的所有回调函数。          |
 
 **错误码：**
 
@@ -753,7 +753,7 @@ let config: vpn.SysVpnConfig = {
 vpn.addSysVpnConfig(config).then(() => {
   console.info("addSysVpnConfig success");
 }).catch((error: BusinessError) => {
-  console.error("addSysVpnConfig error: " + JSON.stringify(error));
+  console.error(`Failed to addSysVpnConfig. Code:${error.code}, message:${error.message}`);
 });
 ```
 
@@ -804,7 +804,7 @@ let vpnId: string = "test_vpn_id";
 vpn.deleteSysVpnConfig(vpnId).then(() => {
   console.info("deleteSysVpnConfig success");
 }).catch((error: BusinessError) => {
-  console.error("deleteSysVpnConfig error: " + JSON.stringify(error));
+  console.error(`Failed to deleteSysVpnConfig. Code:${error.code}, message:${error.message}`);
 });
 ```
 
@@ -846,7 +846,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 vpn.getSysVpnConfigList().then((configList: Array<vpn.SysVpnConfig>) => {
   console.info("getSysVpnConfigList success: " + JSON.stringify(configList));
 }).catch((error: BusinessError) => {
-  console.error("getSysVpnConfigList error: " + JSON.stringify(error));
+  console.error(`Failed to getSysVpnConfigList. Code:${error.code}, message:${error.message}`);
 });
 ```
 
@@ -897,7 +897,7 @@ let vpnId: string = "test_vpn_id";
 vpn.getSysVpnConfig(vpnId).then((config: vpn.SysVpnConfig) => {
   console.info("getSysVpnConfig success: " + JSON.stringify(config));
 }).catch((error: BusinessError) => {
-  console.error("getSysVpnConfig error: " + JSON.stringify(error));
+  console.error(`Failed to getSysVpnConfig. Code:${error.code}, message:${error.message}`);
 });
 ```
 
@@ -939,7 +939,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 vpn.getConnectedSysVpnConfig().then((config: vpn.SysVpnConfig) => {
   console.info("getConnectedSysVpnConfig success: " + JSON.stringify(config));
 }).catch((error: BusinessError) => {
-  console.error("getConnectedSysVpnConfig error: " + JSON.stringify(error));
+  console.error(`Failed to getConnectedSysVpnConfig. Code:${error.code}, message:${error.message}`);
 });
 ```
 
@@ -981,7 +981,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 vpn.getConnectedVpnAppInfo().then((appInfo: Array<string>) => {
   console.info("getConnectedVpnAppInfo success: " + JSON.stringify(appInfo));
 }).catch((error: BusinessError) => {
-  console.error("getConnectedVpnAppInfo error: " + JSON.stringify(error));
+  console.error(`Failed to getConnectedVpnAppInfo. Code:${error.code}, message:${error.message}`);
 });
 ```
 
@@ -1101,3 +1101,29 @@ L2TP VPN网络配置。继承自[SysVpnConfig](#sysvpnconfig12)。
 | IPSEC_XAUTH_RSA          | 7  | IPsec XAUTH RSA VPN。         |
 | IPSEC_HYBRID_RSA         | 8  | IPsec HYBRID RSA VPN。        |
 | OPENVPN                  | 9  | OpenVPN。                     |
+
+## VpnConnectState<sup>12+</sup>
+
+VPN连接状态。
+
+**系统接口**：此接口为系统接口。
+
+**系统能力**：SystemCapability.Communication.NetManager.Vpn
+
+| 名称        | 类型    | 只读 | 可选 | 说明                                           |
+| ----------- | ------- | ---- | ---- | ---------------------------------------------- |
+| isConnected | boolean | 否   | 否   | VPN连接状态。true表示已连接，false表示未连接。 |
+
+## MultiVpnConnectState<sup>20+</sup>
+
+多VPN连接状态。
+
+**系统接口**：此接口为系统接口。
+
+**系统能力**：SystemCapability.Communication.NetManager.Vpn
+
+| 名称        | 类型    | 只读 | 可选 | 说明                                           |
+| ----------- | ------- | ---- | ---- | ---------------------------------------------- |
+| isConnected | boolean | 否   | 否   | VPN连接状态。true表示已连接，false表示未连接。 |
+| bundleName  | string  | 否   | 否   | VPN所属应用的包名。                            |
+| vpnId       | string  | 否   | 否   | VPN唯一标识（uuid）。                          |

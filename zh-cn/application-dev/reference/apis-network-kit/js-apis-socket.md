@@ -6509,6 +6509,7 @@ constructTLSSocketInstance(tcpSocket: TCPSocket): TLSSocket
 | 2300002 | System internal error.  |
 | 2303601 | Invalid socket FD.     |
 | 2303602 | Socket is not connected.  |
+| 2303603 | SSL server hostname verification failed.<br/>适用版本：26.1.0+  |
 
 **示例：**
 
