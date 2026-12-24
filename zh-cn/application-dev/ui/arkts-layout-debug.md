@@ -59,13 +59,13 @@ struct Page {
   @State pivotShow: boolean = false;
   @State tabBarShow: boolean = true;
 
-  private controller : TabsController = new TabsController();
-  private uiContext : UIContext | undefined = undefined;
-  private componentUtils : ComponentUtils | undefined = undefined;
-  private componentId : string = 'tab-pink';
-  private flag : boolean = false;
-  private baseX : number = 0;
-  private baseY : number = 0;
+  private controller: TabsController = new TabsController();
+  private uiContext: UIContext | undefined = undefined;
+  private componentUtils: ComponentUtils | undefined = undefined;
+  private componentId: string = 'tab-pink';
+  private flag: boolean = false;
+  private baseX: number = 0;
+  private baseY: number = 0;
 
   @Builder
   tabBuilder(index: number, name: string) {
@@ -88,17 +88,17 @@ struct Page {
     this.componentUtils = this.getUIContext().getComponentUtils();
   }
 
-  getRectInfo(id?: string) : string {
-    let componentId : string = id??this.componentId;
+  getRectInfo(id?: string): string {
+    let componentId: string = id??this.componentId;
     let info = this.componentUtils?.getRectangleById(componentId);
-    let infoStr : string = '';
+    let infoStr: string = '';
     if (info) {
       infoStr = 'Size: ' + JSON.stringify(info.size) + ', WindowOffset: ' + JSON.stringify(info.windowOffset);
     }
     return infoStr;
   }
 
-  getBasePosition() : void {
+  getBasePosition(): void {
     if (this.flag) {
       return;
     }
@@ -132,8 +132,8 @@ struct Page {
               this.tabBarShow = false;
               this.pivotShow = true;
               setTimeout(() => {
-                this.tabBarShow = true
-              }, 100)
+                this.tabBarShow = true;
+              }, 100);
             })
             .width('33%')
           Button('pivot')
