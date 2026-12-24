@@ -218,7 +218,7 @@ struct ExposureTrackingPage {
 
   private getAdvertisingSlotInfo(index: number): string {
     let advertisingSlot = this.calculateAdvertisingSlot(index)
-    if (advertisingSlot) {
+    if (advertisingSlot !== null) {
       return advertisingSlot + ' 号广告位'
     }
     return '普通内容 ' + index
@@ -255,6 +255,7 @@ struct ExposureTrackingPage {
 <!-- @[visibility_resource_on_demand](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/LayoutSample/entry/src/main/ets/pages/visibility/ImageVisibility.ets) -->
 
 ```typescript
+import { BusinessError } from '@kit.BasicServicesKit';
 import { image } from '@kit.ImageKit';
 
 class ImageListDataSource implements IDataSource {
@@ -365,6 +366,10 @@ struct ImageVisibilityExample {
     try {
       this.getUIContext().getHostContext()!.resourceManager.getMediaContent($r('app.media.startIcon').id,
         (error, value: Uint8Array) => {
+          if (error) {
+            console.error(`getMediaContent failed, code: ${error.code}, message: ${error.message}`)
+            return
+          }
           let opts: image.InitializationOptions = {
             editable: true,
             pixelFormat: 3,
@@ -376,6 +381,8 @@ struct ImageVisibilityExample {
           image.createPixelMap(buffer, opts).then((pixelMap) => {
             this.headerImage = pixelMap
             console.info('图片加载完成')
+          }).catch((err: BusinessError) => {
+            console.error(`createPixelMap failed, code: ${err.code}, message: ${err.message}`)
           })
         });
     } catch (error) {
