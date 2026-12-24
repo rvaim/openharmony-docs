@@ -1,4 +1,4 @@
-# @ohos.stationary (设备状态感知框架)
+# @ohos.stationary (设备状态感知框架)（已废弃）
 <!--Kit: Multimodal Awareness Kit-->
 <!--Subsystem: MultimodalAwareness-->
 <!--Owner: @dilligencer-->
