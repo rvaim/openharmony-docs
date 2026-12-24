@@ -656,6 +656,7 @@ status: active
      }
    }
    ```
+
 9.  多模块会话抢占（可选）<br>
 
     (1). 模块A创建AVSession对象后，注册[onOccupiedLost](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#onoccupiedlost)监听，以响应被抢占事件。
