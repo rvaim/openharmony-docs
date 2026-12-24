@@ -150,14 +150,6 @@ Decimal的构造函数。
 | ------ | --------------- | ---- | ----------------------- |
 | n      | [Value](#value) | 是   | 构造Decimal时的初始值。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
-
 **示例：**
 
 ```ts
@@ -286,7 +278,6 @@ clamp(min: Value, max: Value): Decimal
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 | 10200001 | The value of \`min\` is out of range.                          |
 
 **示例：**
@@ -327,14 +318,6 @@ add(n: Value): Decimal
 | ------- | ------------------------------- |
 | [Decimal](#decimal) | 返回加法运算后的Decimal对象实例。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
-
 **示例：**
 
 ```ts
@@ -364,14 +347,6 @@ sub(n: Value): Decimal
 | 类型    | 说明                            |
 | ------- | ------------------------------- |
 | [Decimal](#decimal) | 返回减法运算后的Decimal对象实例。 |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 
 **示例：**
 
@@ -403,14 +378,6 @@ mul(n: Value): Decimal
 | ------- | ------------------------------- |
 | [Decimal](#decimal) | 返回乘法运算后的Decimal对象实例。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
-
 **示例：**
 
 ```ts
@@ -441,14 +408,6 @@ div(n: Value): Decimal
 | ------- | ------------------------------- |
 | [Decimal](#decimal) | 返回除法运算后的Decimal对象实例。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
-
 **示例：**
 
 ```ts
@@ -478,14 +437,6 @@ mod(n: Value): Decimal
 | 类型    | 说明                            |
 | ------- | ------------------------------- |
 | [Decimal](#decimal) | 返回模运算后的Decimal对象实例。 |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 
 **示例：**
 
@@ -571,7 +522,6 @@ pow(n: Value): Decimal
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 | 10200060 | Precision limit exceeded.                                    |
 
 **示例：**
@@ -634,7 +584,6 @@ log(n: Value): Decimal
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 | 10200060 | Precision limit exceeded.                                    |
 
 **示例：**
@@ -1046,14 +995,6 @@ comparedTo(n: Value): number
 | ------ | ------------------------------------------------------------ |
 | number | 返回该Decimal与n的比较结果。<br>1:该Decimal大于比较值。<br>-1:该Decimal小于比较值。<br>0:该Decimal等于比较值。<br>NaN:该Decimal与比较值有一个值为NaN。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
-
 **示例：**
 
 ```ts
@@ -1088,14 +1029,6 @@ equals(n: Value): boolean
 | ------- | ------------------------------------------------ |
 | boolean | true表示该Decimal与比较值相等，false表示该Decimal与比较值不相等。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
-
 **示例：**
 
 ```ts
@@ -1125,14 +1058,6 @@ greaterThan(n: Value): boolean
 | 类型    | 说明                                           |
 | ------- | ---------------------------------------------- |
 | boolean | true表示该Decimal大于比较值，false表示该Decimal小于等于比较值。 |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 
 **示例：**
 
@@ -1164,14 +1089,6 @@ greaterThanOrEqualTo(n: Value): boolean
 | ------- | -------------------------------------------------- |
 | boolean | true表示该Decimal大于等于比较值，false表示该Decimal小于比较值。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
-
 **示例：**
 
 ```ts
@@ -1202,14 +1119,6 @@ lessThan(n: Value): boolean
 | ------- | ---------------------------------------------- |
 | boolean | true表示该Decimal小于比较值，false表示该Decimal大于等于比较值。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
-
 **示例：**
 
 ```ts
@@ -1239,14 +1148,6 @@ lessThanOrEqualTo(n: Value): boolean
 | 类型    | 说明                                               |
 | ------- | -------------------------------------------------- |
 | boolean | true表示该Decimal小于等于比较值，false表示该Decimal大于比较值。 |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 
 **示例：**
 
@@ -1430,14 +1331,6 @@ dividedToIntegerBy(n: Value): Decimal
 | 类型                | 说明                                                         |
 | ------------------- | ------------------------------------------------------------ |
 | [Decimal](#decimal) | 返回一个Decimal对象，其值是将此Decimal的值除以n值的整数部分。 |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 
 **示例：**
 
@@ -2144,14 +2037,6 @@ toFraction(maxDenominator: Value): Decimal[]
 | --------------------- | ------------------------------------------------------------ |
 | [Decimal](#decimal)[] | 返回一个Decimal数组，该数组长度固定为2，其值表示为具有整数分子和整数分母的简单分数。且分子在前，分母在后。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
-
 **示例：**
 
 ```ts
@@ -2185,14 +2070,6 @@ toNearest(n: Value): Decimal
 | 类型    | 说明                                        |
 | ------- | ------------------------------------------- |
 | [Decimal](#decimal) | 返回一个Decimal对象，为最接近原值的指定值的倍数值。 |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 
 **示例：**
 
@@ -2231,7 +2108,6 @@ toNearest(n: Value, rounding: Rounding): Decimal
 
 | 错误码ID | 错误信息                                 |
 | -------- | ---------------------------------------- |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 | 10200001 | The value of \`rounding\` is out of range. |
 
 **示例：**
@@ -2641,14 +2517,6 @@ static abs(n: Value): Decimal
 | ------------------- | -------------------------------------- |
 | [Decimal](#decimal) | 返回一个值为参数n的绝对值的Decimal。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
-
 **示例：**
 
 ```ts
@@ -2677,14 +2545,6 @@ static floor(n: Value): Decimal
 | 类型                | 说明                            |
 | ------------------- | ------------------------------- |
 | [Decimal](#decimal) | 返回舍入之后的Decimal对象实例。 |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 
 **示例：**
 
@@ -2715,14 +2575,6 @@ static ceil(n: Value): Decimal
 | ------------------- | ------------------------------- |
 | [Decimal](#decimal) | 返回舍入之后的Decimal对象实例。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
-
 **示例：**
 
 ```ts
@@ -2751,14 +2603,6 @@ static trunc(n: Value): Decimal
 | 类型                | 说明                            |
 | ------------------- | ------------------------------- |
 | [Decimal](#decimal) | 返回截断之后的Decimal对象实例。 |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 
 **示例：**
 
@@ -2797,7 +2641,6 @@ static clamp(n: Value, min: Value, max: Value): Decimal
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 | 10200001 | The value of \`min\` is out of range.                          |
 
 **示例：**
@@ -2831,14 +2674,6 @@ static add(x: Value, y: Value): Decimal
 | ------------------- | --------------------------------- |
 | [Decimal](#decimal) | 返回加法运算后的Decimal对象实例。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
-
 **示例：**
 
 ```ts
@@ -2868,14 +2703,6 @@ static sum(...n: Value[]): Decimal
 | 类型                | 说明                              |
 | ------------------- | --------------------------------- |
 | [Decimal](#decimal) | 返回加法运算后的Decimal对象实例。 |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 
 **示例：**
 
@@ -2908,14 +2735,6 @@ static sub(x: Value, y: Value): Decimal
 | ------------------- | --------------------------------- |
 | [Decimal](#decimal) | 返回减法运算后的Decimal对象实例。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
-
 **示例：**
 
 ```ts
@@ -2947,14 +2766,6 @@ static mul(x: Value, y: Value): Decimal
 | ------------------- | --------------------------------- |
 | [Decimal](#decimal) | 返回乘法运算后的Decimal对象实例。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
-
 **示例：**
 
 ```ts
@@ -2985,14 +2796,6 @@ static div(x: Value, y: Value): Decimal
 | 类型                | 说明                              |
 | ------------------- | --------------------------------- |
 | [Decimal](#decimal) | 返回除法运算后的Decimal对象实例。 |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 
 
 **示例：**
@@ -3026,14 +2829,6 @@ static mod(x: Value, y: Value): Decimal
 | ------------------- | --------------------------------- |
 | [Decimal](#decimal) | 返回模运算后的Decimal对象实例。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
-
 **示例：**
 
 ```ts
@@ -3064,14 +2859,6 @@ static sqrt(n: Value): Decimal
 | ------------------- | ----------------------------------- |
 | [Decimal](#decimal) | 返回平方根运算后的Decimal对象实例。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
-
 **示例：**
 
 ```ts
@@ -3101,14 +2888,6 @@ static cbrt(n: Value): Decimal
 | 类型                | 说明                                |
 | ------------------- | ----------------------------------- |
 | [Decimal](#decimal) | 返回立方根运算后的Decimal对象实例。 |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 
 **示例：**
 
@@ -3146,7 +2925,6 @@ static pow(base: Value, exponent: Value): Decimal
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 | 10200060 | Precision limit exceeded.                                    |
 
 **示例：**
@@ -3178,14 +2956,6 @@ static exp(n: Value): Decimal
 | 类型                | 说明                                  |
 | ------------------- | ------------------------------------- |
 | [Decimal](#decimal) | 返回自然指数运算后的Decimal对象实例。 |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[语言基础类库错误码](errorcode-utils.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 
 **示例：**
 
@@ -3224,7 +2994,6 @@ static log(n: Value, base: Value): Decimal
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 | 10200060 | Precision limit exceeded.                                    |
 
 **示例：**
@@ -3263,7 +3032,6 @@ static ln(n: Value): Decimal
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 | 10200060 | Precision limit exceeded.                                    |
 
 **示例：**
@@ -3302,7 +3070,6 @@ static log2(n: Value): Decimal
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 | 10200060 | Precision limit exceeded.                                    |
 
 **示例：**
@@ -3341,7 +3108,6 @@ static log10(n: Value): Decimal
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 | 10200060 | Precision limit exceeded.                                    |
 
 **示例：**
@@ -3380,7 +3146,6 @@ static cos(n: Value): Decimal
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 | 10200060 | Precision limit exceeded.                                    |
 
 **示例：**
@@ -3419,7 +3184,6 @@ static sin(n: Value): Decimal
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 | 10200060 | Precision limit exceeded.                                    |
 
 **示例：**
@@ -3458,7 +3222,6 @@ static tan(n: Value): Decimal
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 | 10200060 | Precision limit exceeded.                                    |
 
 **示例：**
@@ -3491,14 +3254,6 @@ static cosh(n: Value): Decimal
 | ------------------- | ------------------------------------------ |
 | [Decimal](#decimal) | 返回n的双曲余弦值对应的Decimal对象实例。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
-
 **示例：**
 
 ```ts
@@ -3529,14 +3284,6 @@ static sinh(n: Value): Decimal
 | ------------------- | ------------------------------------------ |
 | [Decimal](#decimal) | 返回n的双曲正弦值对应的Decimal对象实例。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
-
 **示例：**
 
 ```ts
@@ -3566,14 +3313,6 @@ static tanh(n: Value): Decimal
 | 类型                | 说明                                       |
 | ------------------- | ------------------------------------------ |
 | [Decimal](#decimal) | 返回n的双曲正切值对应的Decimal对象实例。 |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 
 **示例：**
 
@@ -3611,7 +3350,6 @@ static acos(n: Value): Decimal
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 | 10200060 | Precision limit exceeded.                                    |
 
 **示例：**
@@ -3650,7 +3388,6 @@ static asin(n: Value): Decimal
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 | 10200060 | Precision limit exceeded.                                    |
 
 **示例：**
@@ -3689,7 +3426,6 @@ static atan(n: Value): Decimal
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 | 10200060 | Precision limit exceeded.                                    |
 
 **示例：**
@@ -3728,7 +3464,6 @@ static acosh(n: Value): Decimal
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 | 10200060 | Precision limit exceeded.                                    |
 
 **示例：**
@@ -3767,7 +3502,6 @@ static asinh(n: Value): Decimal
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 | 10200060 | Precision limit exceeded.                                    |
 
 **示例：**
@@ -3806,7 +3540,6 @@ static atanh(n: Value): Decimal
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 | 10200060 | Precision limit exceeded.                                    |
 
 **示例：**
@@ -3846,7 +3579,6 @@ static atan2(y: Value, x: Value): Decimal
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 | 10200060 | Precision limit exceeded.                                    |
 
 **示例：**
@@ -3879,14 +3611,6 @@ static hypot(...n: Value[]): Decimal
 | ------------------- | ------------------------------------------------- |
 | [Decimal](#decimal) | 返回值为所有参数平方和的平方根的Decimal对象实例。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
-
 **示例：**
 
 ```ts
@@ -3916,14 +3640,6 @@ static max(...n: Value[]): Decimal
 | ------------------- | ----------------------------------------- |
 | [Decimal](#decimal) | 返回所有参数中的最大值的Decimal对象实例。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
-
 **示例：**
 
 ```ts
@@ -3952,14 +3668,6 @@ static min(...n: Value[]): Decimal
 | 类型                | 说明                                      |
 | ------------------- | ----------------------------------------- |
 | [Decimal](#decimal) | 返回所有参数中的最小值的Decimal对象实例。 |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 
 **示例：**
 
@@ -4058,14 +3766,6 @@ static sign(n: Value): number
 | Decimal | 适用版本：12-17。返回参数的符号判断结果。 |
 | number | 适用版本：18+。返回参数的符号判断结果。<br>1：参数为正数。<br>-1：参数为负数。<br>0：参数为0。<br>-0：参数为-0。<br>NaN：参数为NaN。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
-
 **示例：**
 
 ```ts
@@ -4117,14 +3817,6 @@ static round(n: Value): Decimal
 | ------------------- | ----------------------------------------- |
 | [Decimal](#decimal) | 返回舍入之后的整数对应的Decimal对象实例。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
-
 **示例：**
 
 ```ts
@@ -4155,7 +3847,6 @@ static set(config: DecimalConfig):void
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes:1. Incorrect parameter types;2. Parameter verification failed. |
 | 10200001 | The value of \`DecimalConfig.properties\` is out of range.     |
 | 10200061 | Crypto unavailable.                                          |
 
