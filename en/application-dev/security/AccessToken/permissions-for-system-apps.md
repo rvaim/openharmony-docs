@@ -10445,3 +10445,17 @@ Allows a system application to launch the device management service agreement.
 **Supported devices**: PCs/2-in-1 devices | tablets
 
 **Valid since**: 26.1.0
+
+## ohos.permission.cli.GET_HOTSPOT
+
+Allows an application to query whether the hotspot is supported or shared on the local device via CLI commands.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | TVs | wearables | PCs/2-in-1 devices | tablets | cars | lite wearables
+
+**Valid since**: 26.0.0
