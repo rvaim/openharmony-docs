@@ -105,7 +105,11 @@ struct Index {
 
 **定义占位模板**
 
-占位模板须为全局、无参、只读静态渲染的受限[@Builder](./arkts-builder.md)函数，通过isPlaceholder参数声明。受限Builder只能包含静态渲染内容：不得访问响应式状态（如绑定状态变量），不得注册手势、动画或回调；动画组件（如LoadingProgress）依赖动画驱动，同样不可用。违反任一约束的模板将注册失败。合规的占位模板定义如下：
+占位模板须为全局、无参、只读静态渲染的受限[@Builder](./arkts-builder.md)函数，通过isPlaceholder参数声明。受限Builder只能包含静态渲染内容：不得访问响应式状态（如绑定状态变量），不得注册手势、动画或回调；动画组件（如LoadingProgress）依赖动画驱动，同样不可用。
+
+> **注意**：未声明为\@Builder({ isPlaceholder: true })的builder会被拒绝注册，该id不会注册成功。
+
+合规的占位模板定义如下：
 
 ```ts
 @Builder({ isPlaceholder: true })
