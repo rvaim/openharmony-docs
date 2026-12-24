@@ -5,7 +5,7 @@
 <!--Designer: @dutie123-->
 <!--Tester: @sally__-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=9fb913cfdabb5e8919f33df32d5a57ee2f82b643 translatedAt=2026-12-09T11:29:37.050Z pushedAt=2026-12-14T08:59:26.648Z nl=1 -->
+<!-- md-trans-meta sourceCommit=aceb0ca3c7aa7982c91193c4b9999e2758e9e845 translatedAt=2026-12-23T03:19:42.478Z pushedAt=2026-12-23T08:42:33.544Z nl=1 -->
 
 **XComponent** provides a surface for graphics rendering and media data input into the view. This component embeds the surface into the view, allowing you to customize the position and size of the surface. It also supports AI image analysis, HDR video brightness adjustment, privacy protection against screen capture and recording, and canvas drawing. This component is suitable for scenarios that require high-performance rendering and media content display, such as video playback, camera preview, game rendering, and AI-based image recognition. For details, see [Custom Rendering (XComponent)](../../../ui/napi-xcomponent-guidelines.md).
 
@@ -863,6 +863,7 @@ This example shows how to use the **enableAnalyzer** attribute to enable the AI 
 >
 > For details about how to implement the rendering logic (functions related to nativeRender), see [Custom Rendering (XComponent) Development Example](../../../ui/napi-xcomponent-guidelines.md#development-example).
 
+<!--code_no_check-->
 ```ts
 // xxx.ets
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -995,6 +996,7 @@ This example shows how to use **setXComponentSurfaceRotation** to lock the surfa
 >
 > For details about how to implement the rendering logic (functions related to nativeRender), see [Custom Rendering (XComponent) Development Example](../../../ui/napi-xcomponent-guidelines.md#development-example).
 
+<!--code_no_check-->
 ```ts
 // xxx.ets
 import nativeRender from 'libnativerender.so';
@@ -1155,6 +1157,7 @@ In API version 22 and later versions, this example calls the [setXComponentSurfa
 >
 > For details about how to implement the rendering logic (functions related to nativeRender), see [Custom Rendering (XComponent) Development Example](../../../ui/napi-xcomponent-guidelines.md#development-example).
 
+<!--code_no_check-->
 ```ts
 // xxx.ets
 import nativeRender from 'libnativerender.so'; // Custom own .so file implementation (see the preceding note for details).

@@ -1,12 +1,11 @@
 # grid.h
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @rongShao-Z; @guozejun-->
 <!--Designer: @guozejun-->
 <!--Tester: @leiyuqian-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=cbf5851550afa52d321502e3e883e167845b30e3 translatedAt=2026-08-10T03:34:43.805Z pushedAt=2026-08-10T06:41:56.731Z -->
+<!-- md-trans-meta sourceCommit=03509b9b6339c12cae5ccb4aca6fee0d2a8de1f1 translatedAt=2026-12-23T03:23:58.856Z pushedAt=2026-12-23T11:07:04.855Z nl=1 -->
 
 ## Overview
 
@@ -49,8 +48,8 @@ Defines enumerations and APIs related to **Grid**.
 | [void OH_ArkUI_GridLayoutOptions_Dispose(ArkUI_GridLayoutOptions* option)](#oh_arkui_gridlayoutoptions_dispose) | Disposes of the **Grid** layout options to release resources. |
 | [int32_t OH_ArkUI_GridLayoutOptions_SetIrregularIndexes(ArkUI_GridLayoutOptions* option, uint32_t* irregularIndexes, int32_t size)](#oh_arkui_gridlayoutoptions_setirregularindexes) | Sets the irregular grid item index array for the grid layout.|
 | [int32_t OH_ArkUI_GridLayoutOptions_GetIrregularIndexes(ArkUI_GridLayoutOptions* option, uint32_t* irregularIndexes, int32_t* size)](#oh_arkui_gridlayoutoptions_getirregularindexes) | Obtains the irregular grid item index array for the grid layout. When **OH_ArkUI_GridLayoutOptions_RegisterGetIrregularSizeByIndexCallback** is not set, the grid item specified in this parameter occupies an entire row of the grid that scrolls vertically or an entire column of the grid that scrolls horizontally.|
-| [void OH_ArkUI_GridLayoutOptions_RegisterGetIrregularSizeByIndexCallback(ArkUI_GridLayoutOptions* option, void* userData, ArkUI_GridItemSize(\*callback)(int32_t itemIndex, void* userData))](#oh_arkui_gridlayoutoptions_registergetirregularsizebyindexcallback) | Registers a callback to obtain the row and column span for the grid item at the specified index.|
-| [void OH_ArkUI_GridLayoutOptions_RegisterGetRectByIndexCallback(ArkUI_GridLayoutOptions* option, void* userData, ArkUI_GridItemRect (\*callback)(int32_t itemIndex, void* userData))](#oh_arkui_gridlayoutoptions_registergetrectbyindexcallback) | Registers a callback to obtain the starting row, starting column, row span, and column span for the grid item at the specified index.|
+| [void OH_ArkUI_GridLayoutOptions_RegisterGetIrregularSizeByIndexCallback(ArkUI_GridLayoutOptions* option, void* userData, ArkUI_GridItemSize(\*callback)(int32_t itemIndex, void* userData))](#oh_arkui_gridlayoutoptions_registergetirregularsizebyindexcallback) | Registers a callback to obtain the row and column span for the grid item at the specified index. |
+| [void OH_ArkUI_GridLayoutOptions_RegisterGetRectByIndexCallback(ArkUI_GridLayoutOptions* option, void* userData, ArkUI_GridItemRect (\*callback)(int32_t itemIndex, void* userData))](#oh_arkui_gridlayoutoptions_registergetrectbyindexcallback) | Registers a callback to obtain the starting row, starting column, row span, and column span for the grid item at the specified index. |
 
 ## Enum Description
 
@@ -59,7 +58,6 @@ Defines enumerations and APIs related to **Grid**.
 ```c
 enum ArkUI_GridItemAlignment
 ```
-
 **Description**
 
 Enumerates the alignment modes of the [GridItem](../apis-arkui/arkui-ts/ts-container-griditem.md) component.
@@ -71,6 +69,7 @@ Enumerates the alignment modes of the [GridItem](../apis-arkui/arkui-ts/ts-conta
 | GRID_ITEM_ALIGNMENT_DEFAULT = 0 | Use the default alignment mode of the grid.|
 | GRID_ITEM_ALIGNMENT_STRETCH  = 1  | Use the height of the tallest grid item in a row as the height for all other grid items in that row.|
 
+
 ### ArkUI_GridItemStyle
 
 ```c
@@ -78,6 +77,7 @@ enum ArkUI_GridItemStyle
 ```
 
 **Description**
+
 
 Enumerates styles of grid items.
 
@@ -120,11 +120,13 @@ Disposes of the **Grid** layout options to release resources.
 
 **Since:** 22
 
+
 **Parameters**
 
 | Name| Description|
 | -- | -- |
 | [ArkUI_GridLayoutOptions](capi-arkui-nativemodule-arkui-gridlayoutoptions.md)* option | Pointer to the **Grid** layout option array to dispose of. |
+
 
 ### OH_ArkUI_GridLayoutOptions_SetIrregularIndexes()
 
@@ -137,6 +139,7 @@ int32_t OH_ArkUI_GridLayoutOptions_SetIrregularIndexes(ArkUI_GridLayoutOptions* 
 Sets the irregular grid item index array for the grid layout.
 
 **Since:** 22
+
 
 **Parameters**
 
@@ -164,6 +167,7 @@ Obtains the irregular grid item index array for the grid layout. When **OH_ArkUI
 
 **Since:** 22
 
+
 **Parameters**
 
 | Name| Description|
@@ -190,13 +194,14 @@ Registers a callback to obtain the row and column span for the grid item at the 
 
 **Since:** 22
 
+
 **Parameters**
 
 | Name| Description|
 | -- | -- |
 | [ArkUI_GridLayoutOptions](capi-arkui-nativemodule-arkui-gridlayoutoptions.md)* option | Pointer to the **Grid** layout option array.|
 | void* userData | Pointer to the user-defined data.|
-| [ArkUI_GridItemSize](capi-arkui-nativemodule-arkui-griditemsize.md) (\*callback)(int32_t itemIndex, void* userData) | Pointer to the callback used to obtain the row and column count occupied by a specified item based on the index.<br> **itemIndex**: grid item index, with the value range from [OH_ArkUI_GridLayoutOptions_SetIrregularIndexes](#oh_arkui_gridlayoutoptions_setirregularindexes). |
+| [ArkUI_GridItemSize](capi-arkui-nativemodule-arkui-griditemsize.md) (\*callback)(int32_t itemIndex, void* userData) | Row and column span occupied by the grid item at the specified index.<br> **itemIndex**: index of the grid item, whose value range comes from [OH_ArkUI_GridLayoutOptions_SetIrregularIndexes](#oh_arkui_gridlayoutoptions_setirregularindexes). |
 
 ### OH_ArkUI_GridLayoutOptions_RegisterGetRectByIndexCallback()
 
@@ -210,10 +215,11 @@ Registers a callback to obtain the starting row, starting column, row span, and 
 
 **Since:** 22
 
+
 **Parameters**
 
 | Name| Description|
 | -- | -- |
 | [ArkUI_GridLayoutOptions](capi-arkui-nativemodule-arkui-gridlayoutoptions.md)* option | Pointer to the **Grid** layout option array.|
 | void* userData | Pointer to the user-defined data.|
-| [ArkUI_GridItemRect](capi-arkui-nativemodule-arkui-griditemrect.md) (\*callback)(int32_t itemIndex, void* userData) | Pointer to the callback used to obtain the start row and column and the occupied row and column count of the specified item based on the index.<br>   **itemIndex**: grid item index. |
+| [ArkUI_GridItemRect](capi-arkui-nativemodule-arkui-griditemrect.md) (\*callback)(int32_t itemIndex, void* userData) | Starting row, starting column, row span, and column span for the grid item at the specified index.<br>   **itemIndex**: index of the grid item. |
