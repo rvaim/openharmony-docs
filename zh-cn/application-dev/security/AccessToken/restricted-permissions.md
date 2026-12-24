@@ -1911,31 +1911,3 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 **起始版本**：20
 
 **变更信息**：对于API版本20-26.0.0，权限的开放范围为系统应用；从API版本26.0.1开始，开放范围变更为普通应用。
-
-## ohos.permission.cli.SET_HOTSPOT
-
-允许应用通过CLI命令开启、关闭Wi-Fi热点或设置Wi-Fi热点配置。
-
-<!--RP134--><!--RP134End-->
-
-**权限级别**：system_basic
-
-**授权方式**：用户授权（user_grant）
-
-**支持设备**：Phone | TV | Wearable | PC/2in1 | Tablet | Car | LiteWearable
-
-**起始版本**：26.0.0
-
-## ohos.permission.cli.GET_HOTSPOT
-
-允许应用通过CLI命令查询Wi-Fi热点信息。
-
-<!--RP135--><!--RP135End-->
-
-**权限级别**：system_basic
-
-**授权方式**：系统授权（system_grant）
-
-**支持设备**：Phone | TV | Wearable | PC/2in1 | Tablet | Car | LiteWearable
-
-**起始版本**：26.0.0
