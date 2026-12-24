@@ -86,7 +86,7 @@ struct Index {
 
   completionHandler: CompletionHandlerForAbilityStartCallback = {
     onRequestSuccess: (name: string) => {
-      console.info(`testTag onRequestSuccess name` + name);
+      console.info(`testTag onRequestSuccess name:` + name);
     },
     onRequestFailure: (name: string, failureCode: AbilityStartFailureCode, failureMessage: string) => {
       console.error(`testTag onRequestFailure name: ` + name + `, failureCode:` + failureCode + `, failureMessage:` +
@@ -95,10 +95,10 @@ struct Index {
   };
   abilityStartCallback: common.AbilityStartCallback = {
     onError: (code: number, name: string, message: string) => {
-      console.error(`testTag code:` + code + `name:` + name + `message:` + message);
+      console.error(`testTag code:` + code + `, name:` + name + `, message:` + message);
     },
     onResult: (abilityResult: common.AbilityResult) => {
-      console.info(`testTag resultCode:` + abilityResult.resultCode + `bundleName:` + abilityResult.want?.bundleName);
+      console.info(`testTag resultCode:` + abilityResult.resultCode + `, bundleName:` + abilityResult.want?.bundleName);
     },
     completionHandler: this.completionHandler,
   };
