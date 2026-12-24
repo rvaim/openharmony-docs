@@ -143,7 +143,7 @@ Sets the type of the Enter key. If this API is not used, the default value is **
 
 caretColor(value: ResourceColor)
 
-Sets the color of the caret in the text box. If this API is not used, the default value is **'#007DFF'** (blue) and **'#5EA1FF'** (blue, lighter than **'#007DFF'**) on wearables.
+Sets the color of the caret in the text box. If this API is not used, the default value is **'#007DFF'** (blue) and **'#5EA1FF'** (blue, slightly lighter than **'#007DFF'**) on wearables.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -377,7 +377,7 @@ Specifies the text layout direction. If this attribute is not set, the default t
 
 selectedBackgroundColor(value: ResourceColor)
 
-Sets the highlight color for the selected text. If the color is not set with opacity or is set to fully opaque, 20% opacity is used by default. If this API is not used, the default value is **'#007DFF'** (blue) and **'#1F71FF'** (blue, lighter than **'#007DFF'**) on wearables.
+Sets the highlight color for the selected text. If the color is not set with opacity or is set to fully opaque, 20% opacity is used by default. If this API is not used, the default value is **'#007DFF'** (blue) and **'#1F71FF'** (blue, slightly darker than **'#007DFF'**) on wearables.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 

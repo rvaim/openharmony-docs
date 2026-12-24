@@ -198,9 +198,9 @@ Enumerates the material levels, which indicate the rendering effect levels of th
 
 | Name    | Value| Description             |
 | ------ | --- | --------------- |
-| EXQUISITE | 0 | Material level of devices with high-level computing power. |
-| GENTLE | 1 | Material level of devices with medium-level computing power. |
-| SMOOTH | 2 | Material level of devices with low-level computing power. |
+| EXQUISITE | 0 | Complete immersive material rendering effect that contains all visual features, suitable for high-computing-power devices. |
+| GENTLE | 1 | Moderate immersive material rendering effect that balances visual features and performance, suitable for medium-computing-power devices. |
+| SMOOTH | 2 | Lightweight immersive material rendering effect that retains only the core visual features, suitable for low-computing-power devices. |
 
 ## uiMaterial.getGlobalMaterialLevel
 
