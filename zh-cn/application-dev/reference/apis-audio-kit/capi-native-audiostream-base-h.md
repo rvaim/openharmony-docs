@@ -428,7 +428,7 @@ enum OH_AudioStream_PrivacyType
 | -- | -- |
 | AUDIO_STREAM_PRIVACY_TYPE_PUBLIC = 0 | 表示音频流可以被其他应用录制或屏幕投射，不包含隐私类型的流，为默认值。媒体类音频（如[AUDIOSTREAM_USAGE_MUSIC](#oh_audiostream_usage)、[AUDIOSTREAM_USAGE_MOVIE](#oh_audiostream_usage)、[AUDIOSTREAM_USAGE_GAME](#oh_audiostream_usage)、[AUDIOSTREAM_USAGE_AUDIOBOOK](#oh_audiostream_usage)）可以被其他应用录制，也可以被屏幕投射；出于隐私安全考虑，当前不允许应用录制其他应用的VoIP类音频流（如[AUDIOSTREAM_USAGE_VOICE_COMMUNICATION](#oh_audiostream_usage)、[AUDIOSTREAM_USAGE_VIDEO_COMMUNICATION](#oh_audiostream_usage)），这些VoIP类音频流也不会被屏幕投射。 |
 | AUDIO_STREAM_PRIVACY_TYPE_PRIVATE = 1 | 表示音频流不可以被其他应用录制或屏幕投射。 |
-| AUDIO_STREAM_PRIVACY_TYPE_SHARED<sup>21+</sup> = 2 | 表示音频流可以被屏幕投射，包含隐私类型的流。仅在屏幕投射的游戏直播场景中生效。媒体类音频可以被其他应用录制，也可以被屏幕投射；VoIP类音频（如[AUDIOSTREAM_USAGE_VOICE_COMMUNICATION](#oh_audiostream_usage)、[AUDIOSTREAM_USAGE_VIDEO_COMMUNICATION](#oh_audiostream_usage)）可以被屏幕投射，但不可以被其他应用录制。 |
+| AUDIO_STREAM_PRIVACY_TYPE_SHARED = 2 | 表示音频流可以被屏幕投射，包含隐私类型的流。仅在屏幕投射的游戏直播场景中生效。媒体类音频可以被其他应用录制，也可以被屏幕投射；VoIP类音频（如[AUDIOSTREAM_USAGE_VOICE_COMMUNICATION](#oh_audiostream_usage)、[AUDIOSTREAM_USAGE_VIDEO_COMMUNICATION](#oh_audiostream_usage)）可以被屏幕投射，但不可以被其他应用录制。<br>**起始版本：** 21 |
 
 ### OH_AudioData_Callback_Result
 
