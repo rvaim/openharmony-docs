@@ -646,7 +646,7 @@ async function updatePolicy(): Promise<void> {
 | eventId | number | 否 | 否 | 事件类型ID。 |
 | version | string | 否 | 否 | 事件版本号。 |
 | content | string | 否 | 否 | 事件内容，JSON字符串格式。最大长度10240字节（不含结束符）。 |
-| clientStatus | [AuthClientStatus](#authclientstatus)[] | 否 | 是 | 客户端会话状态列表，用于标记降级客户端。降级的客户端仅上报通知，不参与从严聚合（从严聚合指任一客户端阻断即阻断、全部客户端放行才放行，参见[AuthProvider.requestAuthResult](js-apis-security-guard-sys.md#requestauthresult)()的说明）。 |
+| clientStatus | [AuthClientStatus](#authclientstatus)[] | 否 | 是 | 客户端会话状态列表，用于标记降级客户端。降级的客户端仅上报通知，不参与从严聚合（从严聚合指任一客户端阻断即阻断、全部客户端放行才放行，参见[AuthProvider.requestAuthResult()](js-apis-security-guard-sys.md#requestauthresult)的说明）。 |
 
 ## AuthClientStatus
 
