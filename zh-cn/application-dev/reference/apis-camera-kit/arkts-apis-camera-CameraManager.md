@@ -1004,7 +1004,7 @@ function getTorchMode(cameraManager: camera.CameraManager): camera.TorchMode | u
 
 setTorchMode(mode: TorchMode): void
 
-设置设备手电筒模式。设置前先通过[isTorchSupported](#istorchsupported11)接口查询设备是否支持手电筒，并通过[isTorchModeSupported](#istorchmodesupported11)接口查询设备是否支持设置的手电筒模式。
+设置设备手电筒模式。设置前先通过[isTorchSupported](#istorchsupported11)接口查询设备是否支持手电筒，再通过[isTorchModeSupported](#istorchmodesupported11)接口查询设备支持设置的手电筒模式。
 
 **原子化服务API：** 从API version 19开始，该接口支持在原子化服务中使用。
 

@@ -77,7 +77,7 @@
 | [Camera_ErrorCode OH_PhotoOutput_IsPhotoQualityPrioritizationSupported(Camera_PhotoOutput* photoOutput, Camera_PhotoQualityPrioritization qualityPrioritization, bool* isSupported)](#oh_photooutput_isphotoqualityprioritizationsupported) | - | 检查是否支持指定的拍照画质优先策略。 |
 | [Camera_ErrorCode OH_PhotoOutput_SetPhotoQualityPrioritization(Camera_PhotoOutput* photoOutput, Camera_PhotoQualityPrioritization qualityPrioritization)](#oh_photooutput_setphotoqualityprioritization) | - | 设置拍照画质优先策略。调用之前，先通过[OH_PhotoOutput_IsPhotoQualityPrioritizationSupported](#oh_photooutput_isphotoqualityprioritizationsupported)接口查询是否支持指定的拍照画质优先策略。 |
 | [bool OH_PhotoOutput_IsAutoExtendedGainmapDeliverySupported(const Camera_PhotoOutput* photoOutput)](#oh_photooutput_isautoextendedgainmapdeliverysupported) | - | 检查是否支持自动扩展增益图（Gainmap）的输出。 |
-| [Camera_ErrorCode OH_PhotoOutput_EnableAutoExtendedGainmapDelivery(Camera_PhotoOutput* photoOutput, bool enabled)](#oh_photooutput_enableautoextendedgainmapdelivery) | - | 是否启用自动扩展增益图（Gainmap）的输出。使用接口前，先通过[OH_PhotoOutput_IsAutoExtendedGainmapDeliverySupported](#oh_photooutput_isautoextendedgainmapdeliverysupported)接口查询是否支持自动扩展增益图（Gainmap）的输出。 |
+| [Camera_ErrorCode OH_PhotoOutput_EnableAutoExtendedGainmapDelivery(Camera_PhotoOutput* photoOutput, bool enabled)](#oh_photooutput_enableautoextendedgainmapdelivery) | - | 是否启用自动扩展增益图（Gainmap）的输出。使用接口前，先通过[OH_PhotoOutput_IsAutoExtendedGainmapDeliverySupported](#oh_photooutput_isautoextendedgainmapdeliverysupported)接口查询是否支持自动扩展增益图的输出。 |
 | [Camera_ErrorCode OH_PhotoOutput_CreatePhotoCaptureSettingExt(Camera_PhotoOutput* photoOutput, OH_Camera_PhotoCaptureSettingExt** setting)](#oh_photooutput_createphotocapturesettingext) | - | 创建拍照扩展设置实例。 |
 | [Camera_ErrorCode OH_PhotoOutput_DestroyPhotoCaptureSettingExt(OH_Camera_PhotoCaptureSettingExt* setting)](#oh_photooutput_destroyphotocapturesettingext) | - | 销毁拍照扩展设置对象的实例。 |
 | [Camera_ErrorCode OH_PhotoCaptureSettingExt_SetImageRotation(OH_Camera_PhotoCaptureSettingExt* photoCaptureSettingExt, Camera_ImageRotation rotation)](#oh_photocapturesettingext_setimagerotation) | - | 拍照扩展设置中的图像旋转角度。 |
@@ -1064,7 +1064,7 @@ Camera_ErrorCode OH_PhotoOutput_EnableAutoExtendedGainmapDelivery(Camera_PhotoOu
 
 **描述**
 
-是否启用自动扩展增益图（Gainmap）的输出。使用接口前，先通过[OH_PhotoOutput_IsAutoExtendedGainmapDeliverySupported](#oh_photooutput_isautoextendedgainmapdeliverysupported)接口查询是否支持自动扩展增益图（Gainmap）的输出。
+是否启用自动扩展增益图（Gainmap）的输出。使用接口前，先通过[OH_PhotoOutput_IsAutoExtendedGainmapDeliverySupported](#oh_photooutput_isautoextendedgainmapdeliverysupported)接口查询是否支持自动扩展增益图的输出。
 
 **起始版本：** 26.0.0
 

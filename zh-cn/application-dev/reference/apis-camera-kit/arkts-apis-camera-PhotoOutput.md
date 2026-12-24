@@ -472,7 +472,7 @@ enableMovingPhoto(enabled: boolean): void
 
 使能动态照片拍照。
 
-使能动态照片拍照之前，通过[isMovingPhotoSupported](#ismovingphotosupported12)接口查询是否支持动态照片拍摄。
+启用动态照片拍照之前，通过[isMovingPhotoSupported](#ismovingphotosupported12)接口查询是否支持动态照片拍摄。
 
 **需要权限：** ohos.permission.MICROPHONE
 

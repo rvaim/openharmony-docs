@@ -527,7 +527,7 @@
 
 - [CAMERA_PHOTO_QUALITY_PRIORITIZATION_HIGH_QUALITY](../../reference/apis-camera-kit/capi-camera-h.md#camera_photoqualityprioritization)对应着画质优先，表示通过较长的耗时来得到画质更高的图片。
 - [CAMERA_PHOTO_QUALITY_PRIORITIZATION_SPEED](../../reference/apis-camera-kit/capi-camera-h.md#camera_photoqualityprioritization)对应着速度优先，表示降低画质来提升拍照的速度。如果开发者在进行单段式拍照时没有设置明确的画质优先策略，**单段式拍照就默认为速度优先状态**。
-- [CAMERA_PHOTO_QUALITY_PRIORITIZATION_LOW_QUALITY](../../reference/apis-camera-kit/capi-camera-h.md#camera_photoqualityprioritization)对应着低画质优先，表示以最短的拍摄时间为目标，同时降低图片质量以最小化系统开销。
+- [CAMERA_PHOTO_QUALITY_PRIORITIZATION_LOW_QUALITY](../../reference/apis-camera-kit/capi-camera-h.md#camera_photoqualityprioritization)对应着低画质优先，表示以最短的拍摄时间为目标，同时降低图片质量以最小化系统开销。该策略从API version 26.1.0开始支持。
 
 ### 如何正确设置画质优先策略
 
