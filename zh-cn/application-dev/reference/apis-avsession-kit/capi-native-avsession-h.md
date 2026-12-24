@@ -40,7 +40,7 @@
 | [typedef AVSessionCallback_Result (\*OH_AVSessionCallback_OnSetLoopMode)(OH_AVSession* session, AVSession_LoopMode curLoopMode, void* userData)](#oh_avsessioncallback_onsetloopmode) | OH_AVSessionCallback_OnSetLoopMode | 设置循环模式的回调。 |
 | [typedef AVSessionCallback_Result (\*OH_AVSessionCallback_OnToggleFavorite)(OH_AVSession* session, const char* assetId, void* userData)](#oh_avsessioncallback_ontogglefavorite) | OH_AVSessionCallback_OnToggleFavorite | 收藏的回调。 |
 | [typedef AVSessionCallback_Result (\*OH_AVSessionCallback_OutputDeviceChange)(OH_AVSession* session, AVSession_ConnectionState state, AVSession_OutputDeviceInfo* outputDeviceInfo)](#oh_avsessioncallback_outputdevicechange) | OH_AVSessionCallback_OutputDeviceChange | 设备变化的回调。 |
-| [typedef AVSessionCallback_Result (\*OH_AVSessionCallback_SessionOccupiedLost)(OH_AVSession* session, const char* moduleName)](#oh_avsessioncallback_sessionoccupiedlost) | OH_AVSessionCallback_SessionOccupiedLost | 设置用于监听当前媒体会话是否被抢占的回调。。 |
+| [typedef AVSessionCallback_Result (\*OH_AVSessionCallback_SessionOccupiedLost)(OH_AVSession* session, const char* moduleName)](#oh_avsessioncallback_sessionoccupiedlost) | OH_AVSessionCallback_SessionOccupiedLost | 设置用于监听当前媒体会话是否被抢占的回调。 |
 | [AVSession_ErrCode OH_AVSession_Create(AVSession_Type sessionType, const char* sessionTag, const char* bundleName, const char* abilityName, OH_AVSession** avsession)](#oh_avsession_create) | - | 创建会话对象。 |
 | [AVSession_ErrCode OH_AVSession_Destroy(OH_AVSession* avsession)](#oh_avsession_destroy) | - | 销毁会话对象。 |
 | [AVSession_ErrCode OH_AVSession_Activate(OH_AVSession* avsession)](#oh_avsession_activate) | - | 激活会话。 |
