@@ -30,7 +30,7 @@
     - [app.json5配置文件](app-configuration-file.md)
     - [module.json5配置文件](module-configuration-file.md)
   - 典型场景的开发指导<!--application-typical-scenarios-->
-    - [创建应用快捷方式](typical-scenario-configuration.md)
+    - [创建应用静态快捷方式](typical-scenario-configuration.md)
     - [创建应用分身](app-clone.md)
     - [创建应用多实例](multiInstance.md)
     - [配置应用图标和名称](layered-image.md)
