@@ -100,7 +100,7 @@ struct SheetTitleBarVibrancyExample {
             height: SheetSize.MEDIUM,
             title: { title: '标题', subtitle: '副标题' },
             systemMaterial: new uiMaterial.ImmersiveMaterial({
-              style: uiMaterial.ImmersiveStyle.ULTRA_THIN,
+              style: uiMaterial.ImmersiveStyle.ULTRA_THICK,
             }),
             titleBarVibrancyMode: this.vibrancyMode,
           })
