@@ -182,6 +182,11 @@ struct Child {
 }
 ```
 
+- 在\@ComponentV2中，当[WithEnv.customEnv](../reference/apis-arkui/arkui-ts/ts-container-with-env.md#customenv)为\@CustomEnv装饰的变量提供值时，使用[\@Monitor](./state-management/arkts-new-monitor.md)监听该变量或在[\@Computed](./state-management/arkts-new-computed.md)中读取该变量有以下限制。
+  - 组件构造时，\@Monitor记录该变量的本地初始值，\@Computed根据该值计算并缓存结果。
+  - 组件挂载到组件树后，直接读取\@CustomEnv装饰的变量可以获取WithEnv设置的值，但挂载操作不会更新\@Monitor和\@Computed的缓存。
+  - WithEnv更改该环境变量的值后，\@Monitor才会更新记录的值，\@Computed才会重新计算并更新缓存。首次触发\@Monitor回调时，`before`为该变量的本地初始值，`now`为变化后的值。
+
 ## \@CustomEnv初始化流程
 
 \@CustomEnv变量初始化遵循以下流程：
@@ -560,9 +565,7 @@ struct MonitorChild {
 }
 ```
 
-在上面的示例中：
-
-点击'change message'更改message的值，将会触发\@Monitor装饰器的回调并输出对应日志。
+首次点击“change message”时，父组件将`message`从`20`改为`21`。由于\@Monitor在组件构造时记录的是子组件的本地初始值`0`，回调输出`message changed from 0 to 21`。再次点击时，回调输出`message changed from 21 to 22`。
 
 运行效果图如下。
 

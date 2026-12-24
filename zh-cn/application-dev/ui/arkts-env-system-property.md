@@ -181,6 +181,11 @@
 
   ![env-font-scale-initialization](./figures/env-font-scale-initialization.png)
 
+- 在\@ComponentV2中，当[WithEnv.env](../reference/apis-arkui/arkui-ts/ts-container-with-env.md#env)为\@Env装饰的变量提供值时，使用[\@Monitor](./state-management/arkts-new-monitor.md)监听该变量或在[\@Computed](./state-management/arkts-new-computed.md)中读取该变量有以下限制。
+  - 组件构造时，\@Env装饰的变量值为`undefined`。\@Monitor记录该值，\@Computed根据该值计算并缓存结果。
+  - 组件挂载到组件树后，直接读取\@Env装饰的变量可以获取WithEnv设置的值，但挂载操作不会更新\@Monitor和\@Computed的缓存。
+  - WithEnv更改该环境变量的值后，\@Monitor才会更新记录的值，\@Computed才会重新计算并更新缓存。首次触发\@Monitor回调时，`before`为`undefined`，`now`为变化后的值。
+
 - 在`aboutToAppear()`等非声明阶段将\@Env装饰的变量赋给其他成员变量时，接收变量保存当时的值或对象引用。\@Env装饰的变量整体赋值时，框架不会自动为接收变量重新赋值。具体行为见下表。
 
   | \@Env装饰的变量类型 | 可被赋值的变量 | 环境变化后的表现 |
@@ -980,6 +985,4 @@ struct Child {
 }
 ```
 
-运行效果图如下。
-
-![image](./figures/env-m.png)
+首次点击“change message”时，父组件将字体缩放比例从`2`改为`3`。由于\@Monitor在组件构造时记录的初始值为`undefined`，回调输出`message changed from undefined to 3`。再次点击时，回调输出`message changed from 3 to 4`。
