@@ -89,7 +89,7 @@ id(): number
 
 createTwoWaySync(subscribeMe?: IPropertySubscriber, info?: string): SyncedPropertyTwoWay\<T\>
 
-创建双向同步属性。数据变更在数据源与订阅者之间双向传播。与[createOneWaySync](#createonewaysync)相比，该方法支持数据源与订阅者之间的双向同步，适用于订阅者也需要反向修改数据源的场景；若仅需数据源向订阅者单向同步，请使用[createOneWaySync](#createonewaysync)。订阅关系不再需要时，应调用[unlinkSuscriber()](#unlinksuscriber)解除订阅（订阅者ID通过[IPropertySubscriber](#ipropertysubscriber).[id()](#id-1)获取），或由返回的[SyncedPropertyTwoWay](#syncedpropertytwowayt)对象的[aboutToBeDeleted()](#abouttobedeleted-1)方法处理取消订阅。
+创建双向同步属性。数据变更在数据源与订阅者之间双向传播。与[createOneWaySync()](#createonewaysync)相比，该方法支持数据源与订阅者之间的双向同步，适用于订阅者也需要反向修改数据源的场景；若仅需数据源向订阅者单向同步，请使用[createOneWaySync()](#createonewaysync)。订阅关系不再需要时，应调用[unlinkSuscriber()](#unlinksuscriber)解除订阅（订阅者ID通过[IPropertySubscriber](#ipropertysubscriber).[id()](#id-1)获取），或由返回的[SyncedPropertyTwoWay](#syncedpropertytwowayt)对象的[aboutToBeDeleted()](#abouttobedeleted-1)方法处理取消订阅。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -139,7 +139,7 @@ unlinkSuscriber(subscriberId: number): void
 
 |参数名   |类型   |必填   |说明             |
 |---------|-----------|------------|--------------|
-|subscriberId   |number   |是   |要解除订阅的订阅者ID，需为已通过[createTwoWaySync](#createtwowaysync)或[createOneWaySync](#createonewaysync)建立订阅关系的订阅者ID，通过[IPropertySubscriber](#ipropertysubscriber).[id()](#id-1)方法获取。    |
+|subscriberId   |number   |是   |要解除订阅的订阅者ID，需为已通过[createTwoWaySync()](#createtwowaysync)或[createOneWaySync()](#createonewaysync)建立订阅关系的订阅者ID，通过[IPropertySubscriber](#ipropertysubscriber).[id()](#id-1)方法获取。    |
 
 ### notifyHasChanged
 
@@ -458,7 +458,7 @@ protected notifyPropertyHasChanged(propName: string, newValue: any): void
 
 public addOwningProperty(subscriber: IPropertySubscriber): void
 
-添加持有的属性。属性不再使用时，应调用[removeOwningProperty](#removeowningproperty)或[removeOwningPropertyById](#removeowningpropertybyid)移除。
+添加持有的属性。属性不再使用时，应调用[removeOwningProperty()](#removeowningproperty)或[removeOwningPropertyById()](#removeowningpropertybyid)移除。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -480,7 +480,7 @@ public removeOwningProperty(property: IPropertySubscriber): void
 
 |参数名   |类型   |必填   |说明             |
 |---------|-----------|------------|--------------|
-|property   |[IPropertySubscriber](#ipropertysubscriber)   |是   |要删除的订阅者，需为已通过[addOwningProperty](#addowningproperty)添加的订阅者。    |
+|property   |[IPropertySubscriber](#ipropertysubscriber)   |是   |要删除的订阅者，需为已通过[addOwningProperty()](#addowningproperty)添加的订阅者。    |
 
 ### removeOwningPropertyById
 
@@ -494,7 +494,7 @@ public removeOwningPropertyById(subscriberId: number): void
 
 |参数名   |类型   |必填   |说明             |
 |---------|-----------|------------|--------------|
-|subscriberId   |number   |是   |要删除的订阅者ID，需为已通过[addOwningProperty](#addowningproperty)添加的订阅者ID，通过[IPropertySubscriber](#ipropertysubscriber).[id()](#id-1)方法获取。    |
+|subscriberId   |number   |是   |要删除的订阅者ID，需为已通过[addOwningProperty()](#addowningproperty)添加的订阅者ID，通过[IPropertySubscriber](#ipropertysubscriber).[id()](#id-1)方法获取。    |
 
 ## Environment
 

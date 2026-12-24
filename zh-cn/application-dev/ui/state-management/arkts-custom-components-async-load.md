@@ -6,7 +6,7 @@
 <!--Tester: @TerryTsao-->
 <!--Adviser: @zhang_yixin13-->
 
-页面转场、首帧渲染等对帧率敏感的场景下，构建耗时较长的自定义组件同步构建（[build函数](./arkts-create-custom-components.md#build函数)执行）会占据主线程的帧内时间，导致丢帧卡顿。自定义组件异步加载（[enableAsyncLoad](../../reference/apis-arkui/js-apis-stateManagement.md#enableasyncload)）将组件实际内容的构建从首帧推迟到之后的空闲时段执行，页面其余部分正常渲染，转场更流畅；加载完成前可显示占位组件，超时未完成时由框架通过强制加载进行兜底。
+页面转场、首帧渲染等对帧率敏感的场景下，构建耗时较长的自定义组件同步构建（[build函数](./arkts-create-custom-components.md#build函数)执行）会占据主线程的帧内时间，导致丢帧卡顿。自定义组件异步加载（[enableAsyncLoad()](../../reference/apis-arkui/js-apis-stateManagement.md#enableasyncload)）将组件实际内容的构建从首帧推迟到之后的空闲时段执行，页面其余部分正常渲染，转场更流畅；加载完成前可显示占位组件，超时未完成时由框架通过强制加载进行兜底。
 
 在阅读本文档之前，建议先阅读[创建自定义组件](./arkts-create-custom-components.md)和[自定义组件生命周期（推荐）](./arkts-custom-components-new-lifecycle.md)。配置占位组件时，须先了解[\@ohos.arkui.placeholderRegister (滚动占位注册)](../../reference/apis-arkui/arkts-apis-placeholderregister.md)。
 
@@ -38,13 +38,13 @@
 ## 约束与限制
 
 - **调用时机与作用范围**：仅在组件构造期调用生效，即[\@ComponentInit](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#componentinit)装饰的函数内（组件构造函数尾部执行）；仅对当前自定义组件实例生效，未调用enableAsyncLoad的组件保持既有同步加载行为。
-- **构造期外调用无效**：构造期以外的其余时机（含[aboutToAppear](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#abouttoappear)、build执行中、组件已显示后）调用时无异步效果：调用正常返回、不抛异常，也无错误日志等可观测的失败信号，组件按既有同步方式完成加载显示。
+- **构造期外调用无效**：构造期以外的其余时机（含[aboutToAppear()](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#abouttoappear)、build执行中、组件已显示后）调用时无异步效果：调用正常返回、不抛异常，也无错误日志等可观测的失败信号，组件按既有同步方式完成加载显示。
 - **仅首次生效**：同一组件重复调用enableAsyncLoad无效，仅首次调用生效；重复调用会记录维测告警日志（可观察于hilog）。
 - **嵌套规则**：祖先自定义组件异步构建过程中创建的子组件，其enableAsyncLoad调用不生效——子组件随父组件同步构建，父组件的异步加载预算与超时兜底已覆盖其构建。
 - **LazyForEach预加载子项**：[LazyForEach](../rendering-control/arkts-rendering-control-lazyforeach.md)在宿主容器（List/Grid/Swiper/WaterFlow）中启用cachedCount预加载时，预加载区域内的子项在挂入组件树前即按预加载既有语义（空闲分帧）完成内容构建，其enableAsyncLoad调用不生效——此类子项滑入可视区域时直接显示实际内容，不推迟构建、不显示占位组件。
 - **占位模板要求**：占位模板须先通过[getPlaceholderRegister()](../../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#getplaceholderregister)注册，且builder须为全局、无参、只读静态渲染的[\@Builder](./arkts-builder.md)({ isPlaceholder: true })函数（不得访问响应式状态，不得注册手势、动画或回调，动画组件如LoadingProgress不可用于占位模板），受限Builder要求详见[\@ohos.arkui.placeholderRegister (滚动占位注册)](../../reference/apis-arkui/arkts-apis-placeholderregister.md)；占位模板注册表按UI实例隔离，注册结果对其他UI实例不可见。
-- **生命周期时序变化**：启用异步加载后，aboutToAppear/[\@ComponentAppear](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#componentappear)不在首帧触发，推迟至实际内容构建所在的帧（先于该帧内内容构建）触发；[\@ComponentBuilt](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#componentbuilt)、[onDidBuild](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#ondidbuild)、[onWillApplyTheme](../../reference/apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#onwillapplytheme12)的触发时机与顺序为：onWillApplyTheme → \@ComponentBuilt → onDidBuild（onWillApplyTheme 先于内容构建，后两者在构建完成后依次触发，与同步加载场景一致）；每个回调仍恰好触发一次。
-- **测量回调**：[onMeasureSize](../../reference/apis-arkui/arkui-ts/ts-custom-component-layout.md#onmeasuresize10)/[onPlaceChildren](../../reference/apis-arkui/arkui-ts/ts-custom-component-layout.md#onplacechildren10)首次触发于加载完成后，占位期间不触发，占位子树不作为LayoutChild暴露。
+- **生命周期时序变化**：启用异步加载后，aboutToAppear/[\@ComponentAppear](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#componentappear)不在首帧触发，推迟至实际内容构建所在的帧（先于该帧内内容构建）触发；[\@ComponentBuilt](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#componentbuilt)、[onDidBuild()](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#ondidbuild)、[onWillApplyTheme()](../../reference/apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#onwillapplytheme12)的触发时机与顺序为：onWillApplyTheme() → \@ComponentBuilt → onDidBuild()（onWillApplyTheme() 先于内容构建，后两者在构建完成后依次触发，与同步加载场景一致）；每个回调仍恰好触发一次。
+- **测量回调**：[onMeasureSize()](../../reference/apis-arkui/arkui-ts/ts-custom-component-layout.md#onmeasuresize10)/[onPlaceChildren()](../../reference/apis-arkui/arkui-ts/ts-custom-component-layout.md#onplacechildren10)首次触发于加载完成后，占位期间不触发，占位子树不作为LayoutChild暴露。
 - **失败处理**：当前版本不处理异步加载失败场景，由超时强制加载机制兜底。
 
 ## 使用场景
