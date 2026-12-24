@@ -89,7 +89,7 @@ ServiceExtensionAbility提供后台服务扩展能力，支持后台运行并对
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 202      | Permission verification failed. A non-system application calls a system API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 16500100 | Failed to obtain the configuration information.              |
 | 16501000 | An internal functional error occurred.                       |
 | 16501011 | The form can not support this operation.                      |
@@ -205,7 +205,7 @@ ServiceExtensionAbility是一类特殊的[ExtensionAbility](../../application-mo
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 202      | Permission verification failed. A non-system application calls a system API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 16501000 | An internal functional error occurred.                       |
 | 16501011 | The form can not support this operation.                      |
 
