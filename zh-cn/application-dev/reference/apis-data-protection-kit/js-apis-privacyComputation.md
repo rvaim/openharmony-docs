@@ -125,7 +125,7 @@ import { privacyComputation } from '@kit.DataProtectionKit';
 | -------- | -------- | -------- | -------- | -------- |
 | elemKey | Uint8Array | 否 | 否 | 数据集元素的键，用于与隐私目标进行匹配。长度必须不大于1KB。 |
 | hashAlg | [HashAlg](#hashalg) | 否 | 是 | 用于对元素键计算哈希值的哈希算法。未显式指定哈希算法时，默认为NONE。需与发起端目标元素的哈希算法保持一致，否则无法匹配。 |
-| elemValue | Uint8Array | 否 | 是 | 与元素键关联的附加值。<br>**说明：** <br>仅在PIR协议中使用，当找到匹配项时检索该附加值。<br>未指定时元素只支持键匹配，不支持值检索。 |
+| elemValue | Uint8Array | 否 | 是 | 与元素键关联的附加值。<br>**说明：** <br>仅在PIR协议中使用，当找到匹配元素时检索该附加值。<br>未指定时元素只支持键匹配，不支持值检索。 |
 
 ## PrivacySearchResult
 
@@ -140,11 +140,11 @@ import { privacyComputation } from '@kit.DataProtectionKit';
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
 | resultCipherText | Uint8Array[] | 否 | 否 | 隐私搜索生成的结果密文数组。可通过[getSearchResult()](#privacycomputationgetsearchresult)进行解密。 |
-| valueCipherText | Uint8Array[] | 否 | 是 | 使用PIR协议进行隐私搜索时生成的附加值密文数组。这些密文包含与匹配项相关的加密值。<br>**说明：** 仅PIR协议下存在，PSI协议不读取该值。 |
+| valueCipherText | Uint8Array[] | 否 | 是 | 使用PIR协议进行隐私搜索时生成的附加值密文数组。这些密文包含与匹配元素相关的加密值。<br>**说明：** 仅PIR协议下存在，PSI协议不读取该值。 |
 
 ## SearchResult
 
-定义解密后的最终搜索结果，指示是否找到匹配项，以及该项关联的可选附加值。
+定义解密后的最终搜索结果，指示是否找到匹配元素，以及该匹配元素关联的可选附加值。
 
 **起始版本**：26.0.1
 
@@ -154,8 +154,8 @@ import { privacyComputation } from '@kit.DataProtectionKit';
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
-| matchedResult | boolean | 否 | 否 | 指示是否在数据集中找到隐私目标。true表示找到匹配项；false表示未匹配。 |
-| attachedValues | Uint8Array[] | 否 | 是 | 与匹配项关联的附加值。仅当使用PIR协议且匹配成功时返回；否则为undefined。 |
+| matchedResult | boolean | 否 | 否 | 指示是否在数据集中找到隐私目标。true表示找到匹配元素；false表示未匹配。 |
+| attachedValues | Uint8Array[] | 否 | 是 | 与匹配元素关联的附加值。仅当使用PIR协议且匹配成功时返回；否则为undefined。 |
 
 ## privacyComputation.genPrivacyTarget
 
@@ -313,7 +313,7 @@ getSearchResult(privacySearchResult: PrivacySearchResult, privacyProtocol: Priva
 
 | 类型 | 说明 |
 | -------- | -------- |
-| Promise&lt;[SearchResult](#searchresult)&gt; | Promise对象，返回最终搜索结果。matchedResult指示是否匹配；attachedValues为匹配项附加值（仅PIR协议且匹配时返回）。 |
+| Promise&lt;[SearchResult](#searchresult)&gt; | Promise对象，返回最终搜索结果。matchedResult指示是否匹配；attachedValues为匹配元素的附加值（仅PIR协议且匹配时返回）。 |
 
 **错误码**：
 

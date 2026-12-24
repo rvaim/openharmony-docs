@@ -8,7 +8,7 @@
 
 ## 介绍
 
-从API版本26.0.1开始，提供隐私保护的数据比对与检索能力，包括隐私目标生成、隐私搜索、搜索结果检索。在不向对方透露原始数据与数据集内容的前提下，判断目标元素是否存在于对方数据集中，或检索匹配项的附加值。
+从API版本26.0.1开始，提供隐私保护的数据比对与检索能力，包括隐私目标生成、隐私搜索、搜索结果检索。在不向对方透露原始数据与数据集内容的前提下，判断目标元素是否存在于对方数据集中，或检索匹配元素的附加值。
 
 隐私计算支持两类协议：
 
@@ -19,7 +19,7 @@
 
 1. 发起端调用[genPrivacyTarget()](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationgenprivacytarget)生成隐私目标（目标元素的加密表示）。
 2. 响应端调用[privacySearch()](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationprivacysearch)，根据隐私目标在数据集上执行隐私搜索，返回结果密文。
-3. 发起端调用[getSearchResult()](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationgetsearchresult)解密结果密文，得到是否命中；使用PIR协议且命中时，还可得到匹配项的附加值。
+3. 发起端调用[getSearchResult()](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationgetsearchresult)解密结果密文，得到是否命中；使用PIR协议且命中时，还可得到匹配元素的附加值。
 
 本功能面向即时场景，建议在同一次业务流程内完成上述三个步骤，不建议将隐私目标或结果密文长时间保存或延迟使用。具体的协议开发步骤，参见[使用PSI协议进行隐私集合求交](privacy-computation-psi.md)和[使用PIR协议进行隐私信息检索](privacy-computation-pir.md)。
 
