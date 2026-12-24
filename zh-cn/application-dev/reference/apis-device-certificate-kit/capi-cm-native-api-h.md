@@ -123,7 +123,7 @@ int32_t OH_CertManager_GetPublicCertificate(const OH_CM_Blob *keyUri, OH_CM_Cred
 
 | 类型 | 说明 |
 | -- | -- |
-| int32_t | <ul> <li>[OH_CM_ErrorCode](capi-cm-native-type-h.md#oh_cm_errorcode) ： </li> <li>OH_CM_SUCCESS = 0 ：操作成功。</li> <li>OH_CM_HAS_NO_PERMISSION = 201 ：权限校验失败。</li> <li>OH_CM_PARAMETER_VALIDATION_FAILED = 17500011 ：入参校验失败。可能原因：1. 参数格式错误。2. 参数范围无效。</li> <li>OH_CM_INNER_FAILURE = 17500001 ：内部错误。可能原因：1. IPC通信失败。2. 内存操作错误。3. 文件操作错误。</li> <li>OH_CM_NOT_FOUND = 17500002 ：证书不存在。</li> <li>OH_CM_NO_AUTHORIZATION =  17500005 ：应用未经用户授权。</li> </ul> |
+| int32_t | <ul> <li>[OH_CM_ErrorCode](capi-cm-native-type-h.md#oh_cm_errorcode) ：</li> <li>OH_CM_SUCCESS = 0 ：操作成功。</li> <li>OH_CM_HAS_NO_PERMISSION = 201 ：权限校验失败。</li> <li>OH_CM_PARAMETER_VALIDATION_FAILED = 17500011 ：入参校验失败。可能原因：1. 参数格式错误。2. 参数范围无效。</li> <li>OH_CM_INNER_FAILURE = 17500001 ：内部错误。可能原因：1. IPC通信失败。2. 内存操作错误。3. 文件操作错误。</li> <li>OH_CM_NOT_FOUND = 17500002 ：证书不存在。</li> <li>OH_CM_NO_AUTHORIZATION = 17500005 ：应用未经用户授权。</li> </ul> |
 
 ### OH_CertManager_FreeUkeyCertificate()
 
