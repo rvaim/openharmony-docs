@@ -465,7 +465,7 @@ struct CardExample {
           }
         })
         .onError((error: ErrorInformation)=>{
-          console.error(`fail to add form, error code: ${error?.errcode}, error message: ${error?.msg}`);
+          console.error(`fail to add form, error code: ${error.errcode}, error message: ${error.msg}`);
         })
         .onUninstall((form: FormCallbackInfo)=>{
           console.info(`uninstall form success : ${form?.id}`);
@@ -521,7 +521,7 @@ struct CardExample2 {
           }
         })
         .onError((error: ErrorInformation)=>{
-          console.error(`fail to add form, error code: ${error?.errcode}, error message: ${error?.msg}`);
+          console.error(`fail to add form, error code: ${error.errcode}, error message: ${error.msg}`);
         })
     }
     .width('100%')
