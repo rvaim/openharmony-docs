@@ -567,7 +567,7 @@ getRunningFormInfos(callback: AsyncCallback&lt;Array&lt;formInfo.RunningFormInfo
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 201      | Permission verification failed. The application does not have the permission required to call the API.                                          |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.                                          |
 | 202      | Permission verification failed. A non-system application calls a system API.                                    |
 | 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16500050 | IPC connection error.                            |
@@ -618,7 +618,7 @@ getRunningFormInfos(callback: AsyncCallback&lt;Array&lt;formInfo.RunningFormInfo
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 201      | Permission verification failed. The application does not have the permission required to call the API.                                          |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.                                          |
 | 202      | Permission verification failed. A non-system application calls a system API.                                    |
 | 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16500050 | IPC connection error.                            |
@@ -673,7 +673,7 @@ getRunningFormInfos(hostBundleName?: string):  Promise&lt;Array&lt;formInfo.Runn
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 201      | Permission verification failed. The application does not have the permission required to call the API.                                          |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.                                          |
 | 202      | Permission verification failed. A non-system application calls a system API.                                    |
 | 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16500050 | IPC connection error.                            |
@@ -725,7 +725,7 @@ getRunningFormInfos(isUnusedIncluded: boolean, hostBundleName?: string):  Promis
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 201      | Permission verification failed. The application does not have the permission required to call the API.                                          |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.                                          |
 | 202      | Permission verification failed. A non-system application calls a system API.                                    |
 | 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16500050 | IPC connection error.                            |
@@ -956,7 +956,7 @@ getRunningFormInfoById(formId: string, isUnusedIncluded: boolean): Promise&lt;fo
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 201      | Permission verification failed. The application does not have the permission required to call the API.                             |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.                             |
 | 202      | Permission verification failed. A non-system application calls a system API.                       |
 | 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16500050 | IPC connection error. |
@@ -1059,7 +1059,7 @@ getRunningFormInfoById(formId: string, isUnusedIncluded: boolean, callback: Asyn
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 201      | Permission verification failed. The application does not have the permission required to call the API.                             |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.                             |
 | 202      | Permission verification failed. A non-system application calls a system API.                       |
 | 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16500050 | IPC connection error. |
