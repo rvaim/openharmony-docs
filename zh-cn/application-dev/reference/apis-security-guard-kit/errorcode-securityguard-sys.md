@@ -24,12 +24,12 @@ The possible causes are as follows:
 
 **错误描述**
 
-调用阻断服务相关接口（[createAuthProvider](js-apis-security-guard-sys.md#securityguardcreateauthprovider)()、[destroyAuthProvider](js-apis-security-guard-sys.md#securityguarddestroyauthprovider)()、[requestAuthResult](js-apis-security-guard-sys.md#requestauthresult)()）时，系统内部发生错误，无法完成对应操作。
+调用阻断服务相关接口（[createAuthProvider](js-apis-security-guard-sys.md#securityguardcreateauthprovider)()、[destroyAuthProvider](js-apis-security-guard-sys.md#securityguarddestroyauthprovider)()、[AuthProvider.requestAuthResult](js-apis-security-guard-sys.md#requestauthresult)()）时，系统内部发生错误，无法完成对应操作。
 
 **可能原因**
 
 - 系统服务异常或未正常运行。
-- 阻断框架内部状态异常，如会话已失效、底层通信失败等。
+- 阻断框架内部状态异常，如Provider实例已失效、底层通信失败等。
 
 **处理步骤**
 
@@ -44,7 +44,7 @@ Provider count of the current process has reached the upper limit.
 
 **错误描述**
 
-调用[createAuthProvider](js-apis-security-guard-sys.md#securityguardcreateauthprovider)()创建阻断服务提供者会话时，当前进程内的Provider实例数已达到上限，创建失败。
+调用[createAuthProvider](js-apis-security-guard-sys.md#securityguardcreateauthprovider)()创建阻断服务提供者实例时，当前进程内的Provider实例数已达到上限，创建失败。
 
 **可能原因**
 
@@ -62,7 +62,7 @@ Global provider count has reached the upper limit.
 
 **错误描述**
 
-调用[createAuthProvider](js-apis-security-guard-sys.md#securityguardcreateauthprovider)()创建阻断服务提供者会话时，全局（跨进程）的Provider实例数已达到上限，创建失败。
+调用[createAuthProvider](js-apis-security-guard-sys.md#securityguardcreateauthprovider)()创建阻断服务提供者实例时，全局（跨进程）的Provider实例数已达到上限，创建失败。
 
 **可能原因**
 

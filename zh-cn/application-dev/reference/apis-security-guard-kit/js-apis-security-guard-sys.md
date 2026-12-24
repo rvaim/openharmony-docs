@@ -226,8 +226,8 @@ try {
   // 按事件ID启动采集，持续到主动停止
   securityGuard.startSecurityEventCollector({ eventId: 1011015004 });
 } catch (error) {
-  let e: BusinessError = error as BusinessError;
-  hilog.error(0x0000, 'testTag', 'errorCode %{public}d, errorMessage %{public}s', e.code, e.message);
+  let err: BusinessError = error as BusinessError;
+  hilog.error(0x0000, 'testTag', 'errorCode %{public}d, errorMessage %{public}s', err.code, err.message);
 }
 ```
 
@@ -269,8 +269,8 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 try {
   securityGuard.stopSecurityEventCollector({ eventId: 1011015004 });
 } catch (error) {
-  let e: BusinessError = error as BusinessError;
-  hilog.error(0x0000, 'testTag', 'errorCode %{public}d, errorMessage %{public}s', e.code, e.message);
+  let err: BusinessError = error as BusinessError;
+  hilog.error(0x0000, 'testTag', 'errorCode %{public}d, errorMessage %{public}s', err.code, err.message);
 }
 ```
 
@@ -331,8 +331,8 @@ try {
     querier
   );
 } catch (error) {
-  let e: BusinessError = error as BusinessError;
-  hilog.error(0x0000, 'testTag', 'errorCode %{public}d, errorMessage %{public}s', e.code, e.message);
+  let err: BusinessError = error as BusinessError;
+  hilog.error(0x0000, 'testTag', 'errorCode %{public}d, errorMessage %{public}s', err.code, err.message);
 }
 ```
 
@@ -379,8 +379,8 @@ try {
   };
   securityGuard.reportSecurityEvent(event);
 } catch (error) {
-  let e: BusinessError = error as BusinessError;
-  hilog.error(0x0000, 'testTag', 'errorCode %{public}d, errorMessage %{public}s', e.code, e.message);
+  let err: BusinessError = error as BusinessError;
+  hilog.error(0x0000, 'testTag', 'errorCode %{public}d, errorMessage %{public}s', err.code, err.message);
 }
 ```
 
@@ -435,8 +435,8 @@ let callback: Callback<securityGuard.SecurityEvent> = (event: securityGuard.Secu
 try {
   securityGuard.on('securityEventOccur', { eventId: 1011015004 }, callback);
 } catch (error) {
-  let e: BusinessError = error as BusinessError;
-  hilog.error(0x0000, 'testTag', 'errorCode %{public}d, errorMessage %{public}s', e.code, e.message);
+  let err: BusinessError = error as BusinessError;
+  hilog.error(0x0000, 'testTag', 'errorCode %{public}d, errorMessage %{public}s', err.code, err.message);
 }
 ```
 
@@ -494,8 +494,8 @@ try {
   // 取消该eventId下全部订阅
   securityGuard.off('securityEventOccur', { eventId: 1011015004 });
 } catch (error) {
-  let e: BusinessError = error as BusinessError;
-  hilog.error(0x0000, 'testTag', 'errorCode %{public}d, errorMessage %{public}s', e.code, e.message);
+  let err: BusinessError = error as BusinessError;
+  hilog.error(0x0000, 'testTag', 'errorCode %{public}d, errorMessage %{public}s', err.code, err.message);
 }
 ```
 
@@ -549,8 +549,8 @@ try {
       hilog.error(0x0000, 'testTag', 'errorCode %{public}d, errorMessage %{public}s', error.code, error.message);
     });
 } catch (error) {
-  let e: BusinessError = error as BusinessError;
-  hilog.error(0x0000, 'testTag', 'errorCode %{public}d, errorMessage %{public}s', e.code, e.message);
+  let err: BusinessError = error as BusinessError;
+  hilog.error(0x0000, 'testTag', 'errorCode %{public}d, errorMessage %{public}s', err.code, err.message);
 }
 ```
 
@@ -570,7 +570,7 @@ updatePolicyFile(policyFile: PolicyFile): Promise\<void\>
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
-| policyFile | [PolicyFile](#policyfile) | 是 | 策略文件信息name、fd必填，且传入的文件描述符及文件名为打开状态。 |
+| policyFile | [PolicyFile](#policyfile) | 是 | 策略文件信息，name、fd必填，且传入的文件描述符及文件名所对应的文件需处于打开状态。 |
 
 **返回值：**
 
@@ -602,8 +602,8 @@ async function updatePolicy(): Promise<void> {
     await securityGuard.updatePolicyFile({ name: 'policy.cfg', fd: file.fd });
     hilog.info(0x0000, 'testTag', 'update policy success');
   } catch (error) {
-    let e: BusinessError = error as BusinessError;
-    hilog.error(0x0000, 'testTag', 'errorCode %{public}d, errorMessage %{public}s', e.code, e.message);
+    let err: BusinessError = error as BusinessError;
+    hilog.error(0x0000, 'testTag', 'errorCode %{public}d, errorMessage %{public}s', err.code, err.message);
   } finally {
     fileIo.closeSync(file);
   }
@@ -645,8 +645,8 @@ async function updatePolicy(): Promise<void> {
 | ---- | ---- | ---- | ---- | ---- |
 | eventId | number | 否 | 否 | 事件类型ID。 |
 | version | string | 否 | 否 | 事件版本号。 |
-| content | string | 否 | 否 | 事件内容，JSON字符串格式。 |
-| clientStatus | [AuthClientStatus](#authclientstatus)[] | 否 | 是 | 客户端会话状态列表，用于标记降级客户端。降级的客户端仅上报通知，不参与从严聚合。 |
+| content | string | 否 | 否 | 事件内容，JSON字符串格式。最大长度10240字节（不含结束符）。 |
+| clientStatus | [AuthClientStatus](#authclientstatus)[] | 否 | 是 | 客户端会话状态列表，用于标记降级客户端。降级的客户端仅上报通知，不参与从严聚合（从严聚合指任一客户端阻断即阻断、全部客户端放行才放行，参见[AuthProvider.requestAuthResult](js-apis-security-guard-sys.md#requestauthresult)()的说明）。 |
 
 ## AuthClientStatus
 
@@ -663,7 +663,7 @@ async function updatePolicy(): Promise<void> {
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
 | clientId | string | 否 | 否 | 客户端会话唯一标识。 |
-| isDegraded | boolean | 否 | 否 | 事件是否降级。true表示降级，降级的事件仅上报通知，不需要接收阻断结果，不参与从严聚合；false表示未降级，正常参与阻断决策与从严聚合。 |
+| isDegraded | boolean | 否 | 否 | 客户端是否降级。true表示降级，降级的客户端仅上报通知，不需要接收阻断结果，不参与从严聚合；false表示未降级，正常参与阻断决策与从严聚合。 |
 
 ## AuthClientInfo
 
@@ -717,7 +717,7 @@ async function updatePolicy(): Promise<void> {
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| mergedAuthStrategy | [AuthStrategy](#authstrategy) | 否 | 否 | 所有客户端聚合后的阻断策略。 |
+| mergedAuthStrategy | [AuthStrategy](#authstrategy) | 否 | 否 | 所有参与决策的客户端（不含降级客户端）聚合后的阻断策略。 |
 | clientAuthResult | [ClientAuthResult](#clientauthresult)[] | 否 | 否 | 各客户端的阻断结果列表。 |
 
 ## AuthProviderCallback
@@ -851,8 +851,8 @@ async function requestAuthResult(): Promise<void> {
     hilog.info(0x0000, 'testTag', 'mergedStrategy %{public}d, clientCount %{public}d',
       result.mergedAuthStrategy, result.clientAuthResult.length);
   } catch (error) {
-    let e: BusinessError = error as BusinessError;
-    hilog.error(0x0000, 'testTag', 'errorCode %{public}d, errorMessage %{public}s', e.code, e.message);
+    let err: BusinessError = error as BusinessError;
+    hilog.error(0x0000, 'testTag', 'errorCode %{public}d, errorMessage %{public}s', err.code, err.message);
   }
 }
 ```
@@ -922,8 +922,8 @@ try {
     'myAuthService'
   );
 } catch (error) {
-  let e: BusinessError = error as BusinessError;
-  hilog.error(0x0000, 'testTag', 'errorCode %{public}d, errorMessage %{public}s', e.code, e.message);
+  let err: BusinessError = error as BusinessError;
+  hilog.error(0x0000, 'testTag', 'errorCode %{public}d, errorMessage %{public}s', err.code, err.message);
 }
 ```
 
@@ -974,7 +974,7 @@ try {
   securityGuard.destroyAuthProvider(provider);
   hilog.info(0x0000, 'testTag', 'destroy provider success');
 } catch (error) {
-  let e: BusinessError = error as BusinessError;
-  hilog.error(0x0000, 'testTag', 'errorCode %{public}d, errorMessage %{public}s', e.code, e.message);
+  let err: BusinessError = error as BusinessError;
+  hilog.error(0x0000, 'testTag', 'errorCode %{public}d, errorMessage %{public}s', err.code, err.message);
 }
 ```
