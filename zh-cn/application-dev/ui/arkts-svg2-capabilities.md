@@ -8,7 +8,7 @@
 
 ## 概述
 
-从API version 21开始，当Image组件的[supportSvg2](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md#supportsvg221)属性设置为true时，将启用SVG标签解析能力增强功能，该增强功能主要包含SVG1.1规范中的以下功能。
+从API版本21开始，当Image组件的[supportSvg2](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md#supportsvg221)属性设置为true时，将启用SVG标签解析能力增强功能，该增强功能主要包含SVG1.1规范中的以下功能。
 
 - 易用性提升：SVG图源颜色默认解析格式从#ARGB变更为符合SVG标准规范的#RGBA；引用的国际化资源标识（IRI）类型进行严格校验；Image组件的[colorFilter](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md#colorfilter9)属性对整个SVG图源生效；Image组件的[fillColor](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md#fillcolor20)属性不对SVG图源中fill = 'none'的元素填充颜色。
 

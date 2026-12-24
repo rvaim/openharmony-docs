@@ -389,7 +389,7 @@ fitOriginalSize(value: boolean)
 
 fillColor(value: ResourceColor)
 
-设置SVG图源的填充颜色。从API version 21开始，填充范围受supportSvg2属性取值及SVG元素fill属性约束，具体规则见参数说明。如需对png图片进行修改颜色，可以使用[colorFilter](#colorfilter9)。
+设置SVG图源的填充颜色。从API版本21开始，填充范围受supportSvg2属性取值及SVG元素fill属性约束，具体规则见参数说明。如需对png图片进行修改颜色，可以使用[colorFilter](#colorfilter9)。
 
 当组件的参数类型为[AnimatedDrawableDescriptor](../js-apis-arkui-drawableDescriptor.md#animateddrawabledescriptor12)时设置该属性不生效。
 
