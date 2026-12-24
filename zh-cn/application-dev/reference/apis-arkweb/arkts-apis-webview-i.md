@@ -184,7 +184,7 @@ Web组件预编译JavaScript生成字节码缓存的配置对象，用于控制�
 | 名称        | 类型   | 只读 | 可选 |说明                 |
 | ----------- | ------ | -----|------|------------------- |
 | key | string | 否   | 否   | 唯一标识插帧页面的key值。与[setBlanklessLoadingWithParams](./arkts-apis-webview-WebviewController.md#setblanklessloadingwithparams23)的key值相同。 |
-| state | [BlanklessFrameInterpolationState](./arkts-apis-webview-e.md#blanklessframeinterpolationstate-23) | 否   | 否   | 当前插帧状态。 |
+| state | [BlanklessFrameInterpolationState](./arkts-apis-webview-e.md#blanklessframeinterpolationstate23) | 否   | 否   | 当前插帧状态。 |
 | timestamp | number | 否   | 否   | 插帧成功、失败或移除的时间点，UTC时间，单位ms。 |
 | reason | string | 否   | 否   | 插帧失败的原因。 |
 
