@@ -1475,7 +1475,7 @@ Camera_ErrorCode OH_CaptureSession_SetExposureDuration(const Camera_CaptureSessi
 
 **描述**
 
-设置曝光时间。单位：微秒（μs）。若传感器无法精确使用该曝光时间，系统会自动调整为最近的支持值，并通过[OH_CaptureSession_OnExposureDurationChange](capi-capture-session-h.md#oh_capturesession_onexposuredurationchange)回调通知。仅在[ExposureMode](capi-camera-h.md#camera_exposuremode).EXPOSURE_MODE_MANUAL手动曝光模式下设置生效。通过[OH_CaptureSession_GetSupportedExposureDurationRange](#oh_capturesession_getexposuremode)接口获取当前曝光模式。设置exposureDuration前请通过[getSupportedExposureDurationRange](#oh_capturesession_getsupportedexposuredurationrange)接口获取支持的曝光时长范围。
+设置曝光时间。单位：微秒（μs）。若传感器无法精确使用该曝光时间，系统会自动调整为最近的支持值，并通过[OH_CaptureSession_OnExposureDurationChange](capi-capture-session-h.md#oh_capturesession_onexposuredurationchange)回调通知。仅在[ExposureMode](capi-camera-h.md#camera_exposuremode).EXPOSURE_MODE_MANUAL手动曝光模式下设置生效。通过[OH_CaptureSession_GetExposureMode](#oh_capturesession_getexposuremode)接口获取当前曝光模式。设置exposureDuration前请通过[getSupportedExposureDurationRange](#oh_capturesession_getsupportedexposuredurationrange)接口获取支持的曝光时长范围。
 
 **起始版本：** 24
 

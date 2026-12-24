@@ -409,7 +409,7 @@ function setFrameRateRange(videoOutput: camera.VideoOutput, frameRateRange: Arra
   try {
     let supportedFrameRateRanges = videoOutput.getSupportedFrameRates();
     for (const supportedFrameRateRange of supportedFrameRateRanges) {
-      if (supportedFrameRateRange.min >= frameRateRange[0] && supportedFrameRateRange.max <= frameRateRange[1]) {
+      if (frameRateRange[0] >= supportedFrameRateRange.min && frameRateRange[1] <= supportedFrameRateRange.max) {
         videoOutput.setFrameRate(frameRateRange[0], frameRateRange[1]);
         return;
       }

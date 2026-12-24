@@ -98,7 +98,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 function setExposureDuration(photoSession: camera.PhotoSession, exposureDuration: number): void {
   try {
     if (photoSession.getExposureMode() !== camera.ExposureMode.EXPOSURE_MODE_MANUAL) {
-      console.error(`invalide exposureMode.`);
+      console.error(`invalid exposureMode.`);
       return;
     }
     let durationRange = photoSession.getSupportedExposureDurationRange();

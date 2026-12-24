@@ -1168,6 +1168,10 @@ setTorchModeOnWithLevel(torchLevel: number): void
 
 ```ts
 function setTorchModeOnWithLevel(cameraManager: camera.CameraManager, torchLevel: number): void {
+  if (!cameraManager.isTorchLevelControlSupported()) {
+    console.error(`torchLevelControl not supported.`);
+    return;
+  }
   cameraManager.setTorchModeOnWithLevel(torchLevel);
 }
 ```

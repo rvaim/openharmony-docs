@@ -472,7 +472,7 @@ enableMovingPhoto(enabled: boolean): void
 
 使能动态照片拍照。
 
-使能动态拍照之前，通过[isMovingPhotoSupported](#ismovingphotosupported12)接口查询是否支持动态照片拍摄。
+使能动态照片拍照之前，通过[isMovingPhotoSupported](#ismovingphotosupported12)接口查询是否支持动态照片拍摄。
 
 **需要权限：** ohos.permission.MICROPHONE
 
@@ -714,11 +714,12 @@ setMovingPhotoVideoCodecType(codecType: VideoCodecType): void
 **示例：**
 
 ```ts
-function setMovingPhotoVideoCodecTypes(photoOutput: camera.PhotoOutput, videoCodecType: camera.VideoCodecType): void {
+function setMovingPhotoVideoCodecType(photoOutput: camera.PhotoOutput, videoCodecType: camera.VideoCodecType): void {
   try {
     let supportedMovingPhotoVideoCodecTypes = photoOutput.getSupportedMovingPhotoVideoCodecTypes();
     if (!supportedMovingPhotoVideoCodecTypes.includes(videoCodecType)) {
       console.error(`invalid videoCodecType: ${videoCodecType}.`);
+      return;
     }
     photoOutput.setMovingPhotoVideoCodecType(videoCodecType);
   } catch (error) {
@@ -1422,7 +1423,7 @@ enableAutoExtendedGainmapDelivery(enabled: boolean): void
 
 是否启用自动扩展增益图（Gainmap）的输出。
 
-设置之前，先通过[isAutoExtendedGainmapDeliverySupported](#isautoextendedgainmapdeliverysupported)接口查询是否支持自动扩展增益图输出的能力。
+使用之前，先通过[isAutoExtendedGainmapDeliverySupported](#isautoextendedgainmapdeliverysupported)接口查询是否支持自动扩展增益图输出的能力。
 
 **起始版本：** 26.0.0
 
@@ -1563,12 +1564,14 @@ import { camera } from '@kit.CameraKit';
 
 function setAutoAuxiliaryPhotosDeliveryEnabled(photoOutput: camera.PhotoOutput): void {
   try {
-    if (!photoOutput.isAutoAuxiliaryPhotoDeliverySupported()) {
-      console.error(`AutoAuxiliaryPhotoDelivery not supported.`);
-      return;
+    let auxPhotoTypes = [camera.CameraAuxiliaryPhotoType.OXYGEN, camera.CameraAuxiliaryPhotoType.PIGMENTATION];
+    for (const auxPhotoType of auxPhotoTypes) {
+      if (!photoOutput.isAutoAuxiliaryPhotoDeliverySupported(auxPhotoType)) {
+        console.error(`AutoAuxiliaryPhotoDelivery not supported.`);
+        return;
+      }
     }
-    photoOutput.setAutoAuxiliaryPhotosDeliveryEnabled(
-      [camera.CameraAuxiliaryPhotoType.OXYGEN, camera.CameraAuxiliaryPhotoType.PIGMENTATION], true);
+    photoOutput.setAutoAuxiliaryPhotosDeliveryEnabled(auxPhotoTypes, true);
   } catch (error) {
     // 失败返回错误码error.code并处理。
     let err = error as BusinessError;
@@ -1655,6 +1658,10 @@ import { camera } from '@kit.CameraKit';
 
 function configureC2PASignature(photoOutput: camera.PhotoOutput): void {
   try {
+    if (!photoOutput.isC2PASignatureSupported()) {
+      console.error(`C2PASignature not supported.`);
+      return;
+    }
     let signature: camera.C2PASignatureConfig = {
       authorName: 'wang',
       authorID: '9527'
