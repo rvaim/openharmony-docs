@@ -41,7 +41,7 @@
 
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
-| [typedef void (\*OH_CertManager_UkeyAuthDialogResultCallback)(int32_t resultCode, void \*callerContext)](#oh_certmanager_ukeyauthdialogresultcallback) | OH_CertManager_UkeyAuthDialogResultCallback | 定义USB Key PIN码认证回调函数。 参数resultCode为证书管理的错误码，请参考[OH_CertManager_OpenAuthDialogForUkeyProvider()](capi-cm-dialog-api-h.md#oh_certmanager_openauthdialogforukeyprovider)函数的错误码定义。 参数callerContext为调用方的上下文信息，通过[OH_CertManager_OpenAuthDialogForUkeyProvider()](capi-cm-dialog-api-h.md#oh_certmanager_openauthdialogforukeyprovider)函数进行指定。 |
+| [typedef void (\*OH_CertManager_UkeyAuthDialogResultCallback)(int32_t resultCode, void \*callerContext)](#oh_certmanager_ukeyauthdialogresultcallback) | OH_CertManager_UkeyAuthDialogResultCallback | 定义USB Key PIN码认证回调函数。参数resultCode为证书管理的错误码，请参考[OH_CertManager_OpenAuthDialogForUkeyProvider()](capi-cm-dialog-api-h.md#oh_certmanager_openauthdialogforukeyprovider)函数的错误码定义。参数callerContext为调用方的上下文信息，通过[OH_CertManager_OpenAuthDialogForUkeyProvider()](capi-cm-dialog-api-h.md#oh_certmanager_openauthdialogforukeyprovider)函数进行指定。 |
 
 ## 枚举类型说明
 
@@ -104,7 +104,7 @@ typedef void (*OH_CertManager_UkeyAuthDialogResultCallback)(int32_t resultCode, 
 
 **描述：**
 
-定义USB Key PIN码认证回调函数。 参数resultCode为证书管理的错误码，请参考[OH_CertManager_OpenAuthDialogForUkeyProvider()](capi-cm-dialog-api-h.md#oh_certmanager_openauthdialogforukeyprovider)函数的错误码定义。 参数callerContext为调用方的上下文信息，通过[OH_CertManager_OpenAuthDialogForUkeyProvider()](capi-cm-dialog-api-h.md#oh_certmanager_openauthdialogforukeyprovider)函数进行指定。
+定义USB Key PIN码认证回调函数。参数resultCode为证书管理的错误码，请参考[OH_CertManager_OpenAuthDialogForUkeyProvider()](capi-cm-dialog-api-h.md#oh_certmanager_openauthdialogforukeyprovider)函数的错误码定义。参数callerContext为调用方的上下文信息，通过[OH_CertManager_OpenAuthDialogForUkeyProvider()](capi-cm-dialog-api-h.md#oh_certmanager_openauthdialogforukeyprovider)函数进行指定。
 
 **系统能力：** SystemCapability.Security.CertificateManagerDialog
 
