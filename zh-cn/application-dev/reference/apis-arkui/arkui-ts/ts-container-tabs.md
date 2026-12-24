@@ -1494,7 +1494,7 @@ TabsMiniBar用于配置悬浮页签栏的迷你栏，通过FloatingTabBarStyle�
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
 | builder | [ComponentContent](../js-apis-arkui-ComponentContent.md) | 否 | 是 | 迷你栏的自定义内容区。未设置时不显示迷你栏内容。 |
-| miniBarWidth | [TabsMiniBarWidth](#tabsminibarwidth) | 否 | 是 | 迷你栏展开时在不同断点下的宽度。不支持百分比，最大宽度不超过328vp。 |
+| miniBarWidth | [TabsMiniBarWidth](#tabsminibarwidth) | 否 | 是 | 不同Tabs宽度下迷你栏非圆形折叠态时的宽度。不支持百分比。宽度默认计算规则见[TabsMiniBarWidth](#tabsminibarwidth)说明。 |
 | miniBarStyle | [TabsMiniBarStyle](#tabsminibarstyle) | 否 | 是 | 迷你栏的折叠或展开样式。<br>默认值：TabsMiniBarStyle.COLLAPSE。 |
 | barLayoutMode | [TabsMiniBarLayoutMode](#tabsminibarlayoutmode) | 否 | 是 | 迷你栏相对于页签栏的布局模式，Tabs宽度大于等于600vp时，布局模式只会生效单行布局。<br>默认值：TabsMiniBarLayoutMode.HORIZONTAL（单行布局）。 |
 | onBarStyleChange | [BarStyleChangeCallback](#barstylechangecallback) | 否 | 是 | 迷你栏或页签栏样式变化时触发。 |
@@ -1522,6 +1522,11 @@ function miniBarBuilder() {
 @Component
 struct TabsMiniBarExample {
   private tabsController: TabsController = new TabsController();
+  private miniBarContent: ComponentContent<void> = new ComponentContent(this.getUIContext(), wrapBuilder(miniBarBuilder));
+
+  aboutToDisappear() {
+    this.miniBarContent.dispose();
+  }
 
   build() {
     Column({ space: 12 }) {
@@ -1544,7 +1549,7 @@ struct TabsMiniBarExample {
       .barOverlap(true)
       .barFloatingStyle({
         miniBar: {
-          builder: new ComponentContent(this.getUIContext(), wrapBuilder(miniBarBuilder)),
+          builder: this.miniBarContent,
           miniBarStyle: TabsMiniBarStyle.COLLAPSE,
           barLayoutMode: TabsMiniBarLayoutMode.HORIZONTAL,
           onBarStyleChange: (miniBarStyle: TabsMiniBarStyle, tabBarStyle: TabsMiniBarStyle,
@@ -1631,7 +1636,7 @@ struct TabsMiniBarExample {
 
 | 名称 | 值 | 说明 |
 | -------- | -------- | -------- |
-| HORIZONTAL | 0 | 迷你栏位于页签栏左侧（单行布局）。 |
+| HORIZONTAL | 0 | 迷你栏位于页签栏右侧（单行布局）。 |
 | VERTICAL | 1 | 迷你栏位于页签栏上方（双行布局）。 |
  
 ## TabsMiniBarChangeMode
