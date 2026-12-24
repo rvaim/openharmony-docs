@@ -1419,13 +1419,13 @@ colorFilterEffect(filter: ColorFilter | undefined): T
 该示例通过[colorFilterEffect](#colorfiltereffect)为包含插画和色卡的Column组件添加颜色滤镜，将蓝色分量降至原来的80%。点击“清除滤镜”按钮，传入undefined以恢复原色。点击“应用滤镜”按钮，重新应用滤镜。
 
 ```ts
-// xxx.ets
+//xxx.ets
 @Entry
 @Component
 struct ColorFilterExample {
-  // 默认开启滤镜。状态变化时，滤镜效果、蓝色分量百分比和按钮文字同步更新。
+  //默认开启滤镜。状态变化时，滤镜效果、蓝色分量百分比和按钮文字同步更新。
   @State useFilter: boolean = true;
-  // 4×5 颜色矩阵的四行分别计算红、绿、蓝和透明度分量。第三行将蓝色分量降至原来的80%，其余分量不变。
+  //4×5颜色矩阵的四行分别计算红、绿、蓝和透明度分量。第三行将蓝色分量降至原来的80%，其余分量不变。
   private blueFilter: ColorFilter = new ColorFilter([
     1, 0, 0, 0, 0,
     0, 1, 0, 0, 0,
@@ -1433,7 +1433,7 @@ struct ColorFilterExample {
     0, 0, 0, 1, 0
   ]);
 
-  // 复用色块和文字标签，便于对比同一滤镜对不同颜色的影响。
+  //复用色块和文字标签，便于对比同一滤镜对不同颜色的影响。
   @Builder
   swatch(color: string, label: string) {
     Column({ space: 10 }) {
@@ -1450,7 +1450,7 @@ struct ColorFilterExample {
       }.width('100%').alignItems(HorizontalAlign.Start)
 
       Column() {
-        // 在渐变背景上叠放圆形，利用父容器的裁剪效果绘制太阳和山丘。
+        //在渐变背景上叠放圆形，利用父容器的裁剪效果绘制太阳和山丘。
         Stack({ alignContent: Alignment.TopStart }) {
           Circle().width(84).height(84).fill('#FFFCEB').position({ x: '57%', y: 38 })
           Circle().width(366).height(366).fill('#6BA6FF').position({ x: '-54%', y: 105 })
@@ -1466,7 +1466,7 @@ struct ColorFilterExample {
           this.swatch('#FFDA49', '黄色')
         }.width('100%').padding(20).backgroundColor('#14213B')
       }.width('100%').borderRadius(22).clip(true)
-      // 滤镜只作用于包含插画和色卡的Column。传入undefined可清除滤镜，外部文字和按钮始终保持原色。
+      //滤镜只作用于包含插画和色卡的Column。传入undefined可清除滤镜，外部文字和按钮始终保持原色。
       .colorFilterEffect(this.useFilter ? this.blueFilter : undefined)
 
       Row() {
