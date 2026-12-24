@@ -1816,7 +1816,7 @@ bundleManager.installExistedApp(bundleName, accountId).then(() => {
 | iconResource              | [Resource](#resource20) | 是 | 否 | 应用程序的图标资源信息，包含了该资源的信息的bundleName、moduleName和id。 |
 | labelResource             | [Resource](#resource20) | 是 | 否 | 应用程序的标签资源信息，包含了该资源的信息的bundleName、moduleName和id。 |
 | descriptionResource       | [Resource](#resource20) | 是 | 否 | 应用程序的描述资源信息，包含了该资源的信息的bundleName、moduleName和id。 |
-| appDistributionType       | string                                                       | 是   | 否   | 应用程序签名证书的分发类型，详细信息请参考[ApplicationInfo](../apis-ability-kit/js-apis-bundleManager-applicationInfo.md#applicationinfo-1)的appProvisionType字段。|
+| appDistributionType       | string                                                       | 是   | 否   | 应用程序签名证书的分发类型，详细信息请参考[ApplicationInfo](../apis-ability-kit/js-apis-bundleManager-applicationInfo.md#applicationinfo-1)的appDistributionType字段。|
 | appProvisionType          | string                                                       | 是   | 否   | 应用程序签名证书文件的类型，分为debug和release两种类型。 |
 | systemApp          | boolean                                                       | 是   | 否   | 标识应用是否为系统应用，取值为true表示系统应用，取值为false表示非系统应用。 |
 | debug       | boolean                                | 是   | 否   | 标识应用是否处于调试模式，取值为true表示应用处于调试模式，取值为false表示应用处于非调试模式。 |

@@ -120,7 +120,7 @@ EnterpriseAdminExtensionContext是[EnterpriseAdminExtensionAbility](js-apis-Ente
 | ------------- | --------------------------------| ---- | -----| ------------------------------------------------------ |
 | bundleName          | string       | 否   | 否 | 应用包名。           |
 | functionName        | string       | 否   | 否 | 接口名称。例如调用[setPasswordPolicy()](./js-apis-enterprise-securityManager.md#securitymanagersetpasswordpolicy)接口时，该字段返回值为setPasswordPolicy。            |
-| parameters        | string       | 否   | 否 | 调用接口时传入的参数值（不包含admin参数），JSON格式字符串。例如调用[setPasswordPolicy()](./js-apis-enterprise-securityManager.md#securitymanagersetpasswordpolicy)接口，该字段返回值为{"policy":{"complexityRegex":"^(?=.\*[a-zA-Z])(?=.\*\\\\d).{8},$","validityPeriod":1808309786000,"additionalDescription":"至少8个字符，且包含数字和字母。"}}。            |
+| parameters        | string       | 否   | 否 | 调用接口时传入的参数值（不包含admin参数），JSON格式字符串。例如调用[setPasswordPolicy()](./js-apis-enterprise-securityManager.md#securitymanagersetpasswordpolicy)接口，该字段返回值为{"policy":{"complexityRegex":"^(?=.\*[a-zA-Z])(?=.\*\\\\d).{8,}$","validityPeriod":1808309786000,"additionalDescription":"至少8个字符，且包含数字和字母。"}}。            |
 | time        | number       | 否   | 否 | 调用接口的时间戳，单位：ms。           |
 
 ## DiskType
@@ -370,20 +370,14 @@ isFeatureSupported(feature: ManagedFeature): boolean
 
 ```ts
 import { common, systemManager } from '@kit.MDMKit';
-import { Want } from '@kit.AbilityKit';
 
-let wantTemp: Want = {
-  // 需根据实际情况进行替换
-  bundleName: 'com.example.myapplication',
-  abilityName: 'EnterpriseAdminAbility'
-};
 // 需根据实际情况进行替换
 let domain: string = "https://www.hotaExample.com";
 // 调用接口前，先使用本接口查询设备是否支持本机HOTA域名特性
 let isSupported: boolean = common.isFeatureSupported(common.ManagedFeature.LOCAL_HOTA_DOMAIN);
 if (isSupported) {
   try {
-    systemManager.setLocalHotaDomain(wantTemp, domain);
+    systemManager.setLocalHotaDomain(domain);
     console.info('Succeeded in setting local HOTA domain.');
   } catch (err) {
     console.error(`Failed to set local HOTA domain. Code is ${err.code}, message is ${err.message}`);
