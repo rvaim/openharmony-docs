@@ -2024,7 +2024,7 @@ currentAVSession.destroy((err: BusinessError) => {
 
 occupy(moduleName?: string): Promise\<void>
 
-设置是否抢占当前AVSession对象。在应用内多个模块复用一个会话时使用该接口进行抢占。
+设置是否抢占当前AVSession对象。在应用内多个模块复用一个会话时，可使用该接口进行抢占。使用Promise异步回调。
 
 **起始版本：** 26.1.0
 
@@ -2038,7 +2038,7 @@ occupy(moduleName?: string): Promise\<void>
 
 | 参数名 | 类型   | 必填 | 说明       |
 | ------ | ------ | ---- | ---------- |
-| moduleName | string | 否   | 抢占会话的模块名，用于通知被抢占者抢占来源。当传入为空时，moduleName为空字符串。 |
+| moduleName | string | 否   | 抢占会话的模块名，用于向被抢占方告知抢占来源。默认为空。 |
 
 **返回值：**
 
@@ -4145,7 +4145,7 @@ currentAVSession.off('customDataChange');
 
 onOccupiedLost(callback: Callback\<string>): void
 
-设置监听当前的AVSession是否被抢占。在应用内多个模块复用一个会话时需要注册该监听。
+设置监听当前的AVSession对象是否被抢占。在应用内多个模块复用一个AVSession对象时需要注册该监听。使用callback异步回调。
 
 **起始版本：** 26.1.0
 
@@ -4159,7 +4159,7 @@ onOccupiedLost(callback: Callback\<string>): void
 
 | 参数名   | 类型                 | 必填 | 说明     |
 | -------- | -------------------- | ---- | --------- |
-| callback | Callback\<string> | 是   | 处理会话抢占事件的回调。 |
+| callback | Callback\<string> | 是   | 会话抢占事件的回调。 |
 
 **错误码：**
 
@@ -4181,7 +4181,7 @@ currentAVSession.onOccupiedLost((moduleName: string) => {
 
 offOccupiedLost(callback?: Callback\<string>): void
 
-取消监听当前的AVSession是否被抢占。在应用内多个模块复用一个会话时需要注册该监听。
+取消监听当前的AVSession是否被抢占。在应用内多个模块复用一个会话时需要注册该监听。使用callback异步回调。
 
 **起始版本：** 26.1.0
 
@@ -4195,7 +4195,7 @@ offOccupiedLost(callback?: Callback\<string>): void
 
 | 参数名   | 类型                 | 必填 | 说明     |
 | -------- | -------------------- | ---- | --------- |
-| callback | Callback\<string> | 否   | 处理会话抢占事件的回调。当传入有效值时，取消对应的抢占事件监听，当传入为空时，取消当前进程所有的抢占事件监听。|
+| callback | Callback\<string> | 否   | 处理会话抢占事件的回调。当传入有效值时，取消对应抢占事件监听；当不传入参数时，取消当前进程所有抢占事件监听。|
 
 **错误码：**
 
