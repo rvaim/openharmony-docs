@@ -178,7 +178,7 @@ Allows extended peripheral drivers to access the USB DDK interfaces to implement
 
 **Authorization mode**: system_grant
 
-**Since**: 11
+**Since**: 10
 
 ## ohos.permission.ACCESS_DDK_HID
 
