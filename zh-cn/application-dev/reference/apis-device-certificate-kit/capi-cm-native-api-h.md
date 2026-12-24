@@ -75,7 +75,7 @@ int32_t OH_CertManager_GetPrivateCertificate(const OH_CM_Blob *keyUri, OH_CM_Cre
 
 **描述：**
 
-获取特定应用私有证书凭据详细信息。
+获取特定应用私有证书凭据详细信息。调用完成后，需要调用[OH_CertManager_FreeCredential()](#oh_certmanager_freecredential)释放certificate内存。
 
 **系统能力：** SystemCapability.Security.CertificateManager
 
