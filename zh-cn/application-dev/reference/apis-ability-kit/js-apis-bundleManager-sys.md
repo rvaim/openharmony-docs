@@ -1785,7 +1785,7 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 
 try {
   bundleManager.cleanAllBundleCacheAndGetSize().then((data) => {
-    hilog.info(0x0000, 'testTag', 'cleanAllBundleCacheAndGetSize successful. Data: ' + JSON.stringify(data));
+hilog.info(0x0000, 'testTag', 'cleanAllBundleCacheAndGetSize successfully. Data: ' + JSON.stringify(data));
   }).catch((err: BusinessError) => {
     hilog.error(0x0000, 'testTag', 'cleanAllBundleCacheAndGetSize failed: %{public}s', err.message);
   });
@@ -2029,7 +2029,7 @@ let appIndex = 0;
 
 try {
   bundleManager.cleanBundleCacheFilesAndGetSize(bundleName, appIndex).then((data) => {
-    hilog.info(0x0000, 'testTag', 'cleanBundleCacheFilesAndGetSize successful. Data: ' + JSON.stringify(data));
+hilog.info(0x0000, 'testTag', 'cleanBundleCacheFilesAndGetSize successfully. Data: ' + JSON.stringify(data));
   }).catch((err: BusinessError) => {
     hilog.error(0x0000, 'testTag', 'cleanBundleCacheFilesAndGetSize failed: %{public}s', err.message);
   });
