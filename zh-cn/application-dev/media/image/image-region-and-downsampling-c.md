@@ -32,6 +32,7 @@ status: active
 区域解码通过设置解码参数cropRegion，指定需要解码的矩形区域。解码器仅解码该区域的数据。参数详情请参考[Image_Region](../../reference/apis-image-kit/capi-image-nativemodule-image-region.md)。
 
 > **说明：**
+>
 > Native C版本区域解码需使用[OH_DecodingOptions_SetCropRegion()](../../reference/apis-image-kit/capi-image-source-native-h.md#oh_decodingoptions_setcropregion)接口。
 
 ### 开发步骤
