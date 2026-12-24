@@ -97,10 +97,6 @@ OH_AudioStream_Result OH_AudioCapturer_Start(OH_AudioCapturer* capturer)
 
 启动音频采集器，开始获取音频数据。
 
-使用麦克风录音时，应用需获得ohos.permission.MICROPHONE权限。暂停或停止后再次调用本接口时，仍需满足该权限要求。
-
-启动时，系统还会按录音场景校验后台录音权限。校验失败时，本接口启动失败。后台录音的使用要求请参考[后台录音](../../media/audio/background-recording.md)。
-
 **需要权限：** ohos.permission.MICROPHONE
 
 **起始版本：** 10
