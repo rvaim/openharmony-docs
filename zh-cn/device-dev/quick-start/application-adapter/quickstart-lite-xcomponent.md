@@ -16,7 +16,7 @@
 
 ## 属性
 
-除支持[通用属性](../../../../application-dev/reference/apis-arkui/arkui-js-lite/js-lite-common-attributes.md)外，还支持如下属性：
+除支持[通用属性](../../../application-dev/reference/apis-arkui/arkui-js-lite/js-lite-common-attributes.md)外，还支持如下属性：
 
 | 名称 | 类型 | 必填 | 描述 |
 | :---------- | :----- | :---- | :-------------------------------------------------- |
@@ -25,11 +25,11 @@
 
 ## 样式
 
-支持[通用样式](../../../../application-dev/reference/apis-arkui/arkui-js-lite/js-lite-common-styles.md)。
+支持[通用样式](../../../application-dev/reference/apis-arkui/arkui-js-lite/js-lite-common-styles.md)。
 
 ## 事件
 
-除支持[通用事件](../../../../application-dev/reference/apis-arkui/arkui-js-lite/js-lite-common-events.md)外，还支持如下事件：
+除支持[通用事件](../../../application-dev/reference/apis-arkui/arkui-js-lite/js-lite-common-events.md)外，还支持如下事件：
 
 | 名称 | 参数 | 描述 |
 | :------------------- | :----- | :------------------------------------------------------------------------------------------ |
