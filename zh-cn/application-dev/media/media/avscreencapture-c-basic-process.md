@@ -81,7 +81,7 @@ AVScreenCapture提供录屏存文件和录屏取码流两套接口，能够输�
 
 <!-- @[CMake_so_for_file](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/CMakeLists.txt) --> 
 
-``` C
+``` Text
 target_link_libraries(entry PUBLIC libnative_avscreen_capture.so libability_runtime.so libnative_display_manager.so)
 ```
 
