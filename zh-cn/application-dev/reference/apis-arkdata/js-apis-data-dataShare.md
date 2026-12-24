@@ -224,8 +224,9 @@ const config: dataShare.DataProxyConfig = {
 };
 const callback = (err: BusinessError<void>, changes: dataShare.DataProxyChangeInfo[]): void => {
   if (err) {
-    console.error(`Failed to receive data change notification. Code: ${err.code}, message: ${err.message}`);
+    console.error(`Failed to subscribe dataChange. Code: ${err.code}, message: ${err.message}`);
   } else {
+    console.info('Subscribe dataChange succeed');
     changes.forEach((change) => {
       console.info(`Change Type: ${change.type}, URI: ${change.uri}, Value: ${change.value}`);
     });
@@ -284,8 +285,9 @@ const config: dataShare.DataProxyConfig = {
 };
 const callback = (err: BusinessError<void>, changes: dataShare.DataProxyChangeInfo[]): void => {
   if (err) {
-    console.error(`Failed to receive data change notification. Code: ${err.code}, message: ${err.message}`);
+    console.error(`Failed to unsubscribe dataChange. Code: ${err.code}, message: ${err.message}`);
   } else {
+    console.info('Unsubscribe dataChange succeed');
     changes.forEach((change) => {
       console.info(`Change Type: ${change.type}, URI: ${change.uri}, Value: ${change.value}`);
     });
