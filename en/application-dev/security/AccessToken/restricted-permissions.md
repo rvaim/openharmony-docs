@@ -178,7 +178,7 @@ Allows extended peripheral drivers to access the USB DDK interfaces to implement
 
 **Authorization mode**: system_grant
 
-**Since**: 11
+**Since**: 10
 
 ## ohos.permission.ACCESS_DDK_HID
 
@@ -1832,22 +1832,6 @@ After obtaining this permission, an application can start the HiShell command-li
 
 **Since**: 26.1.0
 
-## ohos.permission.CONTROL_COMPONENT
-
-Allows an application to manage whether specified components can be controlled via simulated control.
-
-With this permission, the application can mark specified components as restricted from simulated control, preventing other applications (such as AI agent applications) from operating these components via simulated control.
-
-<!--RP119--><!--RP119End-->
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-**Supported devices**: phones | PCs/2-in-1 devices | tablets
-
-**Since**: 26.1.0
-
 ## ohos.permission.HOOK_INPUT_EVENT
 
 Allows an application to intercept input events.
@@ -1905,3 +1889,33 @@ Allows an application to mount hdc debugging paths.
 **Valid since**: 20
 
 **Changelog**: This permission is available to system applications in API versions 20 to 26.0.0, and available to normal applications since API version 26.0.1.
+
+## ohos.permission.KEEP_BACKGROUND_RUNNING_WHEN_IDLE
+
+Allows an application to keep running in the background when the system is idle.
+
+With this permission, an application is exempt from background power consumption restrictions when the system is idle and can continue running in the background, ensuring that long-running tasks such as audio playback or location reporting are not interrupted by the system. 
+
+<!--RP134--><!--RP134End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Supported devices**: phones | tablets
+
+**Since**: 26.1.0
+
+## ohos.permission.KEEP_BLUETOOTH_ALIVE
+
+Allows an application to maintain a Bluetooth connection while running in the background.
+
+<!--RP135--><!--RP135End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Supported devices**: phones | tablets
+
+**Since**: 26.1.0

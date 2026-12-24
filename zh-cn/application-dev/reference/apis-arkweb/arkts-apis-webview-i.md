@@ -184,7 +184,7 @@ Web组件预编译JavaScript生成字节码缓存的配置对象，用于控制�
 | 名称        | 类型   | 只读 | 可选 |说明                 |
 | ----------- | ------ | -----|------|------------------- |
 | key | string | 否   | 否   | 唯一标识插帧页面的key值。与[setBlanklessLoadingWithParams](./arkts-apis-webview-WebviewController.md#setblanklessloadingwithparams23)的key值相同。 |
-| state | [BlanklessFrameInterpolationState](./arkts-apis-webview-e.md#blanklessframeinterpolationstate-23) | 否   | 否   | 当前插帧状态。 |
+| state | [BlanklessFrameInterpolationState](./arkts-apis-webview-e.md#blanklessframeinterpolationstate23) | 否   | 否   | 当前插帧状态。 |
 | timestamp | number | 否   | 否   | 插帧成功、失败或移除的时间点，UTC时间，单位ms。 |
 | reason | string | 否   | 否   | 插帧失败的原因。 |
 
@@ -315,8 +315,8 @@ cookie的相关字段。
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | --- | ---- | ---- | ---- |
 | hardwareType | [WebHardwareType](./arkts-apis-webview-e.md#webhardwaretype) | 否 | 否 | 硬件设备类型。同一hardwareType只能出现一次；非法枚举值时该配置项被忽略。 |
-| permissionList | Array<[WebDevicePermissionItem](./arkts-apis-webview-i.md#webdevicepermissionitem)> | 否 | 否 | 该硬件类型下的授权记录列表。最大长度为1024。 |
-| guard | [WebDeviceGuardConfig](./arkts-apis-webview-i.md#webdeviceguardconfig) | 否 | 否 | 该硬件类型的防护策略配置。 |
+| permissionList | Array\<[WebDevicePermissionItem](#webdevicepermissionitem)\> | 否 | 否 | 该硬件类型下的授权记录列表。最大长度为1024。 |
+| guard | [WebDeviceGuardConfig](#webdeviceguardconfig) | 否 | 否 | 该硬件类型的防护策略配置。 |
 
 ## WebDevicePermissionItem
 
@@ -332,8 +332,8 @@ cookie的相关字段。
 | ---- | --- | ---- | ---- | ---- |
 | vendorId | number | 否 | 否 | 设备厂商ID。取值应为[0, 65535]内的整数；超出范围时该记录被忽略。 |
 | productId | number | 否 | 否 | 设备产品ID。取值应为[0, 65535]内的整数；超出范围时该记录被忽略。 |
-| deviceKey | string | 否 | 否 | 设备的匿名化标识。由ArkWeb提供，应用不应自行生成。最大长度为256；超长时该记录被忽略。 |
-| origin | string | 否 | 否 | 被授权的网站。须符合RFC 6454，最大长度为512；非法或超长时该记录被忽略。 |
+| deviceKey | string | 否 | 否 | 设备的匿名化标识。由ArkWeb提供，应用不应自行构造。最大长度为256个字符；超长时该记录被忽略。 |
+| origin | string | 否 | 否 | 被授权的网站。须符合RFC 6454，最大长度为512个字符；非法或超长时该记录被忽略。 |
 | incognito | boolean | 否 | 是 | 是否处于隐私模式。<br>- true：处于隐私模式<br>- false：处于普通模式<br>默认值：false。 |
 
 ## WebDeviceGuardConfig
@@ -349,7 +349,7 @@ cookie的相关字段。
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | --- | ---- | ---- | ---- |
 | globalPolicy | [WebDeviceGuardPolicy](./arkts-apis-webview-e.md#webdeviceguardpolicy) | 否 | 否 | 全局防护策略。仅可取ASK或BLOCK。<br>默认值：ASK。 |
-| sitePolicies | Array<[WebDeviceSiteGuardPolicy](./arkts-apis-webview-i.md#webdevicesiteguardpolicy)> | 否 | 否 | 网站级防护策略覆盖列表。最大长度为256；同一origin只能出现一次，重复时仅第一个生效。 |
+| sitePolicies | Array\<[WebDeviceSiteGuardPolicy](#webdevicesiteguardpolicy)\> | 否 | 否 | 网站级防护策略覆盖列表。最大长度为256；同一origin只能出现一次，重复时仅第一个生效。 |
 
 ## WebDeviceSiteGuardPolicy
 
@@ -363,7 +363,7 @@ cookie的相关字段。
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | --- | ---- | ---- | ---- |
-| origin | string | 否 | 否 | 网站。须符合RFC 6454，最大长度为512；非法或超长时该策略被忽略。 |
+| origin | string | 否 | 否 | 网站。须符合RFC 6454，最大长度为512个字符；非法或超长时该策略被忽略。 |
 | policy | [WebDeviceGuardPolicy](./arkts-apis-webview-e.md#webdeviceguardpolicy) | 否 | 否 | 该网站的防护策略。取DEFAULT时表示该网站配置实时跟随全局配置。 |
 | incognito | boolean | 否 | 是 | 是否处于隐私模式。<br>- true：处于隐私模式<br>- false：处于普通模式<br>默认值：false。 |
 
@@ -380,12 +380,12 @@ cookie的相关字段。
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | --- | ---- | ---- | ---- |
 | hardwareType | [WebHardwareType](./arkts-apis-webview-e.md#webhardwaretype) | 否 | 否 | 请求授权的硬件设备类型。 |
-| origin | string | 否 | 否 | 触发请求的顶层网站。须符合RFC 6454，最大长度为512。 |
+| origin | string | 否 | 否 | 触发请求的顶层网站。须符合RFC 6454，最大长度为512个字符。 |
 | incognito | boolean | 否 | 否 | 设备权限请求是否来自隐私模式。<br>- true：来自隐私模式<br>- false：来自普通模式 |
 
 ## WebDeviceIdentifier
 
-表示一个具体的硬件设备，其类型为WebHardwareType之一。设备标识由ArkWeb提供，应用不应伪造；伪造的应用标识无法匹配真实设备，相关操作会被忽略。
+表示一个具体的硬件设备，其类型为WebHardwareType之一。设备标识由ArkWeb提供，应用不应伪造；应用伪造的设备标识无法匹配真实设备，相关操作会被忽略。
 
 **起始版本：** 26.1.0
 
@@ -395,10 +395,10 @@ cookie的相关字段。
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | --- | ---- | ---- | ---- |
-| vendorId | number | 否 | 否 | 设备厂商ID。由ArkWeb提供，应用不应自行构造。 |
-| productId | number | 否 | 否 | 设备产品ID。由ArkWeb提供，应用不应自行构造。 |
-| deviceKey | string | 否 | 否 | 设备的匿名化标识。由ArkWeb提供，应用不应自行构造。最大长度为256。 |
-| deviceName | string | 否 | 否 | 便于显示的设备名称。由设备上报。最大长度为256。 |
+| vendorId | number | 否 | 否 | 设备厂商ID。取值应为[0, 65535]内的整数。由ArkWeb提供，应用不应自行构造。 |
+| productId | number | 否 | 否 | 设备产品ID。取值应为[0, 65535]内的整数。由ArkWeb提供，应用不应自行构造。 |
+| deviceKey | string | 否 | 否 | 设备的匿名化标识。由ArkWeb提供，应用不应自行构造。最大长度为256个字符。 |
+| deviceName | string | 否 | 否 | 便于显示的设备名称。由设备上报。最大长度为256个字符。 |
 
 ## WebDevicePermissionRevokeEvent
 
@@ -413,13 +413,13 @@ cookie的相关字段。
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | --- | ---- | ---- | ---- |
 | hardwareType | [WebHardwareType](./arkts-apis-webview-e.md#webhardwaretype) | 否 | 否 | 硬件设备类型。 |
-| origin | string | 否 | 否 | 正在撤销权限的网站。最大长度为512。 |
-| device | [WebDeviceIdentifier](./arkts-apis-webview-i.md#webdeviceidentifier) | 否 | 否 | 被撤销权限的设备标识。 |
+| origin | string | 否 | 否 | 正在撤销权限的网站。须符合RFC 6454，最大长度为512个字符。 |
+| device | [WebDeviceIdentifier](#webdeviceidentifier) | 否 | 否 | 被撤销权限的设备标识。 |
 | incognito | boolean | 否 | 否 | 是否处于隐私模式。<br>- true：处于隐私模式<br>- false：处于普通模式 |
 
 ## WebDeviceListUpdateEvent
 
-权限选择器展示期间，设备上下线导致设备列表变化后触发的事件数据。
+设备选择弹框展示期间，设备上下线导致设备列表变化后触发的事件数据。
 
 **起始版本：** 26.1.0
 
@@ -429,7 +429,7 @@ cookie的相关字段。
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | --- | ---- | ---- | ---- |
-| requestId | string | 否 | 否 | 与设备选择请求匹配的唯一请求ID。最大长度为63。 |
+| requestId | string | 否 | 否 | 与设备选择请求匹配的唯一请求ID。最大长度为63个字符。 |
 | action | [WebDeviceListUpdateAction](./arkts-apis-webview-e.md#webdevicelistupdateaction) | 否 | 否 | 更新操作类型。 |
-| devices | Array<[WebDeviceIdentifier](./arkts-apis-webview-i.md#webdeviceidentifier)> | 否 | 否 | 本次变化的增量设备列表。最大长度为256。 |
+| devices | Array\<[WebDeviceIdentifier](#webdeviceidentifier)\> | 否 | 否 | 本次变化的增量设备列表。最大长度为256。 |
 

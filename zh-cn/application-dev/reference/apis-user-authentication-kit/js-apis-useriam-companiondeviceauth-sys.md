@@ -679,7 +679,6 @@ getStatusMonitor(localUserId: number): StatusMonitor
 | 201 | Permission denied. |
 | 202 | Not system application. |
 | 32600001 | The system service is not working properly. Please try again later. |
-| 32600002 | The local user is not found. |
 
 **示例：**
 

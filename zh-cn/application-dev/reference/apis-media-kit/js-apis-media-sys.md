@@ -456,6 +456,56 @@ avMetadataExtractor.getFrameIndexByTime(0).then((index: number) => {
 >
 > 使用相机进行视频录制时，需要与相机模块配合，相机模块接口的使用详情见[相机管理](../apis-camera-kit/arkts-apis-camera.md)。
 
+### getInputMetaSurface<sup>12+</sup>
+
+getInputMetaSurface(type: MetaSourceType): Promise\<string>
+
+获取指定元数据源类型的输入元数据surface。必须在[prepare()](arkts-apis-media-AVRecorder.md#prepare9-1)完成后和[start()](arkts-apis-media-AVRecorder.md#start9)之前调用。
+
+**系统能力：** SystemCapability.Multimedia.Media.AVRecorder
+
+**系统接口：** 此接口为系统接口。
+
+**参数：**
+
+| 参数名   | 类型                                             | 必填 | 说明             |
+| -------- | ------------------------------------------------ | ---- | ---------------- |
+| type     | [MetaSourceType](#metasourcetype12)              | 是   | 元数据源类型。   |
+
+**返回值：**
+
+| 类型             | 说明                                 |
+| ---------------- | ------------------------------------ |
+| Promise\<string> | Promise对象，返回输入surface id字符串。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Media错误码](errorcode-media.md)。
+
+| 错误码ID | 错误信息                                                                                                                                                                             |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 202      | Called from Non-System applications. Return by promise.                                                                                                                              |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.                               |
+| 5400102  | Operation not allowed. Return by promise.                                                                                                                                             |
+| 5400103  | IO error. Return by promise.                                                                                                                                                           |
+| 5400105  | Service died. Return by promise.                                                                                                                                                       |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let metaInputSurfaceId: string;
+
+avRecorder.getInputMetaSurface(media.MetaSourceType.VIDEO_MAKER_INFO).then((surfaceId: string) => {
+  console.info('Succeeded in getting InputMetaSurface');
+  metaInputSurfaceId = surfaceId;
+}).catch((err: Error) => {
+  let error: BusinessError = err as BusinessError;
+  console.error(`Failed to get InputMetaSurface and error is: Code: ${error.code}, message: ${error.message}`);
+});
+```
+
 ### isWatermarkSupported<sup>13+</sup>
 
 isWatermarkSupported(): Promise\<boolean>
@@ -517,7 +567,7 @@ setWatermark(watermark: image.PixelMap, config: WatermarkConfig): Promise\<void>
 
 | 错误码ID | 错误信息                                 |
 | -------- | --------------------------------------   |
-|   401    | The parameter check failed.            |
+|   401    | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.            |
 |   801    | Capability not supported.              |
 
 **示例：**
@@ -535,6 +585,30 @@ avRecorder.setWatermark(watermark, watermarkConfig).then(() => {
   console.error(`Failed to setWatermark and catch error is ${error.message}`);
 });
 ```
+
+## MetaSourceType<sup>12+</sup>
+
+表示录制元数据源类型的枚举。
+
+**系统能力：** SystemCapability.Multimedia.Media.AVRecorder
+
+**系统接口：** 此接口为系统接口。
+
+| 名称             | 值   | 说明               |
+| ---------------- | ---- | ------------------ |
+| VIDEO_MAKER_INFO | 0    | 系统相机使用此枚举值为视频创建相应的元数据轨道。  |
+
+## AVRecorderConfig<sup>9+</sup>
+
+表示音视频录制的参数设置。
+
+通过audioSourceType和videoSourceType区分纯音频录制、纯视频录制或音视频录制。录制纯音频时，仅需要设置audioSourceType；录制纯视频时，仅需要设置videoSourceType；录制音视频时，audioSourceType和videoSourceType均需要设置。
+
+**系统能力：** SystemCapability.Multimedia.Media.AVRecorder
+
+| 名称             | 类型                                              | 只读 | 可选 | 说明                                                         |
+| ---------------- | ------------------------------------------------- | ---- | ---- | ------------------------------------------------------------ |
+| metaSourceTypes<sup>12+</sup> | Array\<[MetaSourceType](#metasourcetype12)> | 否   | 是   | 元数据源类型。<br>**系统接口：** 此接口为系统接口。 |
 
 ## AVRecorderProfile<sup>9+</sup>
 

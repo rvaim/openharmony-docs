@@ -36,6 +36,8 @@ iconSize(value: Dimension): T
 
 设置安全控件图标的尺寸。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
@@ -57,6 +59,8 @@ iconSize(value: Dimension): T
 layoutDirection(value: SecurityComponentLayoutDirection): T
 
 设置安全控件图标和文字分布的方向。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -80,6 +84,8 @@ position(value: Position): T
 
 设置绝对定位，即安全控件的左上角相对于父容器左上角的偏移位置。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
@@ -101,6 +107,8 @@ position(value: Position): T
 markAnchor(value: Position): T
 
 设置安全控件在位置定位时的锚点，以控件左上角作为基准点进行偏移。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -124,6 +132,8 @@ offset(value: Position | Edges | LocalizedEdges): T
 
 设置安全控件相对于自身布局位置的坐标偏移。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
@@ -145,6 +155,8 @@ offset(value: Position | Edges | LocalizedEdges): T
 fontSize(value: Dimension): T
 
 设置安全控件文字的尺寸。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -168,6 +180,8 @@ fontStyle(value: FontStyle): T
 
 设置安全控件文字的样式。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
@@ -189,6 +203,8 @@ fontStyle(value: FontStyle): T
 fontWeight(value: number | FontWeight | string | Resource): T
 
 设置安全控件文字的粗细。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -212,6 +228,8 @@ fontFamily(value: string | Resource): T
 
 设置安全控件文字的字体。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
@@ -233,6 +251,8 @@ fontFamily(value: string | Resource): T
 fontColor(value: ResourceColor): T
 
 设置安全控件文字的颜色。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -256,6 +276,8 @@ iconColor(value: ResourceColor): T
 
 设置安全控件图标的颜色。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
@@ -277,6 +299,8 @@ iconColor(value: ResourceColor): T
 backgroundColor(value: ResourceColor): T
 
 设置安全控件的背景颜色。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -300,6 +324,8 @@ borderStyle(value: BorderStyle): T
 
 设置安全控件边框的样式。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
@@ -322,6 +348,8 @@ borderWidth(value: Dimension): T
 
 设置安全控件的边框宽度。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
@@ -343,6 +371,8 @@ borderWidth(value: Dimension): T
 borderColor(value: ResourceColor): T
 
 设置安全控件的边框颜色。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -368,6 +398,8 @@ borderRadius(value: Dimension): T
 
 borderRadius()的设置效果受ButtonType影响。当按钮类型为Capsule或Circle时，borderRadius()设置不生效，按钮圆角半径由按钮类型自动确定；当按钮类型为Normal或ROUNDED_RECTANGLE时，borderRadius()设置生效。具体影响请参见[ButtonType](#buttontype)。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
@@ -392,6 +424,8 @@ borderRadius(radius: Dimension | BorderRadiuses): T
 
 borderRadius()的设置效果受ButtonType影响。当按钮类型为Capsule或Circle时，borderRadius()设置不生效，按钮圆角半径由按钮类型自动确定；当按钮类型为Normal或ROUNDED_RECTANGLE时，borderRadius()设置生效。具体影响请参见[ButtonType](#buttontype)。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **原子化服务API：** 从API version 15开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
@@ -413,6 +447,8 @@ borderRadius()的设置效果受ButtonType影响。当按钮类型为Capsule或C
 padding(value: Padding | Dimension): T
 
 设置安全控件的内边距。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -436,6 +472,8 @@ align(alignType: Alignment): T
 
 设置安全控件图标文本的对齐方式。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **原子化服务API：** 从API version 15开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
@@ -457,6 +495,8 @@ align(alignType: Alignment): T
 textIconSpace(value: Dimension): T
 
 设置安全控件中图标和文字的间距。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -480,6 +520,8 @@ width(value: Length): T
 
 设置安全控件自身的宽度，缺省时将根据元素内容自适配宽度。配合自适应字号相关属性使用时，width()的设置会影响文本是否能完整显示。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
@@ -501,6 +543,8 @@ width(value: Length): T
 height(value: Length): T
 
 设置安全控件自身的高度，缺省时将根据元素内容自适配高度。配合自适应字号相关属性使用时，height()的设置会影响文本是否能完整显示。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -524,6 +568,8 @@ size(value: SizeOptions): T
 
 设置宽度和高度，缺省时将根据元素内容自适配宽高尺寸。size()方法用于同时设置宽度和高度，如需单独设置宽度或高度，可使用[width()](#width11)或[height()](#height11)方法。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
@@ -545,6 +591,8 @@ size(value: SizeOptions): T
 constraintSize(value: ConstraintSizeOptions): T
 
 设置约束尺寸，组件布局时限制尺寸范围。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -568,6 +616,8 @@ alignRules(alignRule: AlignRuleOption): T
 
 设置在相对容器中子组件的对齐规则，仅当父容器为[RelativeContainer](ts-container-relativecontainer.md)时生效。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **原子化服务API：** 从API version 15开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
@@ -589,6 +639,8 @@ alignRules(alignRule: AlignRuleOption): T
 alignRules(alignRule: LocalizedAlignRuleOptions): T
 
 设置在相对容器中子组件的对齐规则，仅当父容器为[RelativeContainer](ts-container-relativecontainer.md)时生效。该方法水平方向上以start和end分别替代上述[alignRules()](#alignrules15)的left和right，以便在RTL模式下能镜像显示，建议优先使用该方法。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **原子化服务API：** 从API version 15开始，该接口支持在原子化服务中使用。
 
@@ -612,6 +664,8 @@ id(id: string): T
 
 组件的唯一标识，唯一性由使用者保证。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **原子化服务API：** 从API version 15开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
@@ -633,6 +687,8 @@ id(id: string): T
 chainMode(direction: Axis, style: ChainStyle): T
 
 设置以该组件为链头所构成的链式布局的参数（包括链的方向和样式），仅当父容器为[RelativeContainer](ts-container-relativecontainer.md)时生效。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **原子化服务API：** 从API version 15开始，该接口支持在原子化服务中使用。
 
@@ -659,6 +715,8 @@ minFontScale(scale: number | Resource): T
 
 与[maxFontScale()](#maxfontscale18)可配合使用，minFontScale()控制缩小倍数的下限，maxFontScale()控制放大倍数的上限。两者可独立设置，也可同时设置以精确控制字体缩放范围。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
@@ -682,6 +740,8 @@ maxFontScale(scale: number | Resource): T
 设置文本最大的字体放大倍数。调用后，当系统字体缩放使文本放大时，文本放大倍数不会超过设定的最大放大倍数。
 
 与[minFontScale()](#minfontscale18)可配合使用，maxFontScale()控制放大倍数的上限，minFontScale()控制缩小倍数的下限。两者可独立设置，也可同时设置以精确控制字体缩放范围。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
@@ -710,6 +770,8 @@ minFontSize(minSize: number | string | Resource): T
 - 自适应字号生效时，fontSize()设置不生效。
 - 安全控件文本未完全显示时，点击不授权。minFontSize()的设置会影响文本是否能完整显示，进而影响安全控件的授权行为。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
@@ -736,6 +798,8 @@ maxFontSize(maxSize: number | string | Resource): T
 - 当自适应字号生效时，设置的fontSize()将不生效。
 - 安全控件文本未完全显示时，点击不授权。maxFontSize()的设置会影响文本是否能完整显示，进而影响安全控件的授权行为。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
@@ -757,6 +821,8 @@ maxFontSize(maxSize: number | string | Resource): T
 maxLines(line: number | Resource): T
 
 设置文本的最大行数。默认情况下，文本自动换行，指定此属性后，文本的最大显示行数不会超过指定值。可独立使用限制文本行数，也可配合[minFontSize()](#minfontsize18)、[maxFontSize()](#maxfontsize18)以及[heightAdaptivePolicy()](#heightadaptivepolicy18)使用。配合自适应字号相关属性使用时，安全控件文本未完全显示将导致点击不授权。maxLines()的设置会影响文本是否能完整显示，进而影响安全控件的授权行为。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
@@ -792,6 +858,8 @@ heightAdaptivePolicy(policy: TextHeightAdaptivePolicy): T
 
 具体效果请见[示例](#示例3)。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
@@ -814,6 +882,8 @@ enabled(respond: boolean): T
 
 设置安全控件是否可交互。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
@@ -835,6 +905,8 @@ enabled(respond: boolean): T
 focusBox(style: FocusBoxStyle): T
 
 设置安全控件系统焦点框样式。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。
 
@@ -988,6 +1060,8 @@ accessibilityDescription(description: string | Resource): T
 ## SecurityComponentLayoutDirection
 
 安全控件上图标和文字的排列方向。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1468,7 +1542,7 @@ struct Index {
             Column() {
               Column({ space: 10 }) {
                 Row() {
-                  Text(`Maxlines不够\n文字被截断`)
+                  Text(`maxLines不够\n文字被截断`)
                 }.width('90%')
 
                 // 当前布局无法完整显示文字，优先缩小fontSize，缩小后无法完整显示，但由于height只能显示一行，所以文字被截断。

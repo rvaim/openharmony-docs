@@ -412,8 +412,8 @@ isOsAccountUnlocked(localId: number): Promise&lt;boolean&gt;
   let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
   let localId: number = 100;
   try {
-    accountManager.isOsAccountUnlocked(localId).then((isVerified: boolean) => {
-      console.info('isOsAccountUnlocked successfully, isVerified: ' + isVerified);
+    accountManager.isOsAccountUnlocked(localId).then((isUnlocked: boolean) => {
+      console.info('isOsAccountUnlocked successfully, isUnlocked: ' + isUnlocked);
     }).catch((err: BusinessError) => {
       console.error(`isOsAccountUnlocked failed, code is ${err.code}, message is ${err.message}`);
     });

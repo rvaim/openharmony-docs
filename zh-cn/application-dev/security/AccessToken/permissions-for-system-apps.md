@@ -10470,6 +10470,20 @@
 
 **起始版本**：26.1.0
 
+## ohos.permission.CONTROL_COMPONENT
+
+允许应用管理指定组件是否支持被模拟操控。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | PC/2in1 | Tablet
+
+**起始版本**：26.1.0
+
 ## ohos.permission.ACCESS_MODEL_FILE
 
 允许系统应用使用模型管理服务的模型文件。
@@ -10497,3 +10511,17 @@
 **支持设备**：PC/2in1 | Tablet
 
 **起始版本**：26.1.0
+
+## ohos.permission.cli.GET_HOTSPOT
+
+允许应用查看热点是否在本设备上支持或共享。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | TV | Wearable | PC/2in1 | Tablet | Car | LiteWearable
+
+**起始版本**：26.0.0

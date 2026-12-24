@@ -55,7 +55,7 @@ the component is not on tree or does not exist.
 
 **Description**
 
-The ID passed in points to a component that does not exist or is not mounted to the component tree. This error code is of the string type.
+This error code is reported when the ID passed in points to a component that does not exist or is not mounted to the component tree. This error code is of the string type.
 
 **Possible Causes**
 

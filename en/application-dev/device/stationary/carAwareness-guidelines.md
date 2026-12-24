@@ -170,7 +170,7 @@ For details about how to request the permission, see [Declaring Permissions](../
 | Name | Type | Description |
 | ------ | ---- | ---- |
 | timestamp | number | Recognition result timestamp, in milliseconds |
-| weather | number | Weather status:<br>-1: Invalid<br> 0: Sunny/Cloudy<br> 1: Mist<br> 2: Dense fog <br>3: Light snow<br> 4: Heavy snow<br> 5: Light rain<br> 6: Heavy rain |
+| weather | number | Weather status:<br>-1: Invalid<br> 0: Sunny/Cloudy<br> 1: Fog<br> 2: Dense fog <br>3: Snow<br> 4: Heavy snow<br> 5: Rain<br> 6: Heavy rain |
 
 ### Constraints
 

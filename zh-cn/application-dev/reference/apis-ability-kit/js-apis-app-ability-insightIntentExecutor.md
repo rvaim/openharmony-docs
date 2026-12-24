@@ -181,6 +181,63 @@ onExecuteInUIAbilityForegroundMode(name: string, param: Record\<string, Object>,
 | -------- | -------- |
 | [insightIntent.ExecuteResult](./js-apis-app-ability-insightIntent.md#executeresult) \| Promise\<[insightIntent.ExecuteResult](./js-apis-app-ability-insightIntent.md#executeresult)> | 返回意图执行结果或返回带有意图执行结果的Promise对象，表示本次意图执行返回给系统入口的数据。 |
 
+**示例：**
+
+注册取消监听器并同步返回意图执行结果的示例如下：
+
+  ```ts
+  import { InsightIntentExecutor, insightIntent } from '@kit.AbilityKit';
+  import { InsightIntentExecutionContext } from '@ohos.app.ability.InsightIntentExecutor';
+  import { window } from '@kit.ArkUI';
+  import { hilog } from '@kit.PerformanceAnalysisKit';
+
+  export default class IntentExecutorImpl extends InsightIntentExecutor {
+    onExecuteInUIAbilityForegroundMode(name: string, param: Record<string, Object>,
+      pageLoader: window.WindowStage, executionContext?: InsightIntentExecutionContext): insightIntent.ExecuteResult {
+      // 注册取消监听器，闭包捕获本次执行的业务上下文
+      executionContext?.cancellationSignal.setOnCancelListener((reason: insightIntent.CancelReason) => {
+        if (reason === insightIntent.CancelReason.USER_CANCELLED) {
+          // 用户取消：回滚未完成的工作
+          hilog.info(0x0000, 'testTag', 'Intent cancelled by user, rollback unfinished work.');
+        } else {
+          // 系统取消（超时/资源受限等）：释放占用的资源
+          hilog.info(0x0000, 'testTag', 'Intent cancelled by system, release resources.');
+        }
+      });
+
+      let result: insightIntent.ExecuteResult;
+      if (name !== 'SupportedInsightIntentName') {
+        hilog.warn(0x0000, 'testTag', 'Unsupported insight intent %{public}s', name);
+        result = {
+          // 由开发者定义
+          code: 404,
+          result: {
+            message: 'Unsupported insight intent.',
+          }
+        };
+        return result;
+      }
+
+      // 若开发者需要加载意图内容，pages/IntentPage即为意图页面
+      pageLoader.loadContent('pages/IntentPage', (err, data) => {
+        if (err.code) {
+          hilog.error(0x0000, 'testTag', `Failed to load the content. Code: ${err.code}, message: ${err.message}`);
+        } else {
+          hilog.info(0x0000, 'testTag', '%{public}s', 'Succeeded in loading the content');
+        }
+      });
+
+      result = {
+        code: 0,
+        result: {
+          message: 'Execute insight intent succeed.',
+        }
+      };
+      return result;
+    }
+  }
+  ```
+
 ### onExecuteInUIAbilityBackgroundMode
 
 onExecuteInUIAbilityBackgroundMode(name: string, param: Record\<string, Object>): insightIntent.ExecuteResult | Promise\<insightIntent.ExecuteResult>
@@ -293,6 +350,41 @@ onExecuteInUIAbilityBackgroundMode(name: string, param: Record\<string, Object>,
 | 类型 | 说明 |
 | -------- | -------- |
 | [insightIntent.ExecuteResult](./js-apis-app-ability-insightIntent.md#executeresult) \| Promise\<[insightIntent.ExecuteResult](./js-apis-app-ability-insightIntent.md#executeresult)> | 返回意图执行结果或返回带有意图执行结果的Promise对象，表示本次意图执行返回给系统入口的数据。 |
+
+**示例：**
+
+注册取消监听器并在同步循环中轮询取消状态的示例如下：
+
+  ```ts
+  import { InsightIntentExecutor, insightIntent } from '@kit.AbilityKit';
+  import { InsightIntentExecutionContext } from '@ohos.app.ability.InsightIntentExecutor';
+  import { hilog } from '@kit.PerformanceAnalysisKit';
+
+  export default class IntentExecutorImpl extends InsightIntentExecutor {
+    onExecuteInUIAbilityBackgroundMode(name: string, param: Record<string, Object>,
+      executionContext?: InsightIntentExecutionContext): insightIntent.ExecuteResult {
+      // 注册取消监听器，闭包捕获本次执行的业务上下文
+      executionContext?.cancellationSignal.setOnCancelListener((reason: insightIntent.CancelReason) => {
+        hilog.info(0x0000, 'testTag', 'Intent cancelled, reason: %{public}d', reason);
+      });
+
+      // 在同步循环中轮询取消状态；每执行一个分片前检查一次
+      while (!(executionContext?.cancellationSignal.isCancelled() ?? false)) {
+        // 继续执行分片任务
+        // ...
+        break; // 示例中执行一次后退出循环
+      }
+
+      let result: insightIntent.ExecuteResult = {
+        code: 0,
+        result: {
+          message: 'Execute insight intent succeed.',
+        }
+      };
+      return result;
+    }
+  }
+  ```
 
 ### onExecuteInUIExtensionAbility
 
@@ -520,6 +612,60 @@ onExecuteInServiceExtensionAbility(name: string, param: Record\<string, Object>,
 | 类型 | 说明 |
 | -------- | -------- |
 | [insightIntent.ExecuteResult](./js-apis-app-ability-insightIntent.md#executeresult) \| Promise\<[insightIntent.ExecuteResult](./js-apis-app-ability-insightIntent.md#executeresult)> | 返回意图执行结果或返回带有意图执行结果的Promise对象，表示本次意图执行返回给系统入口的数据。 |
+
+**示例：**
+
+注册取消监听器并使用Promise异步返回意图执行结果的示例如下：
+
+  ```ts
+  import { InsightIntentExecutor, insightIntent } from '@kit.AbilityKit';
+  import { InsightIntentExecutionContext } from '@ohos.app.ability.InsightIntentExecutor';
+  import { hilog } from '@kit.PerformanceAnalysisKit';
+
+  async function executeInsightIntent(param: Record<string, Object>): Promise<insightIntent.ExecuteResult> {
+    return new Promise((resolve, reject) => {
+      let result: insightIntent.ExecuteResult = {
+        code: 0,
+        result: {
+          message: 'Execute insight intent succeed.',
+        }
+      };
+      resolve(result);
+    })
+  }
+
+  export default class IntentExecutorImpl extends InsightIntentExecutor {
+    // 实现异步接口需要使用async/await语法糖，通过async声明该接口是一个异步函数
+    async onExecuteInServiceExtensionAbility(name: string, param: Record<string, Object>,
+      executionContext?: InsightIntentExecutionContext): Promise<insightIntent.ExecuteResult> {
+      // 注册取消监听器，闭包捕获本次执行的业务上下文
+      executionContext?.cancellationSignal.setOnCancelListener((reason: insightIntent.CancelReason) => {
+        hilog.info(0x0000, 'testTag', 'Intent cancelled, reason: %{public}d', reason);
+      });
+
+      // 执行耗时任务前轮询取消状态
+      if (executionContext?.cancellationSignal.isCancelled() ?? false) {
+        hilog.info(0x0000, 'testTag', 'Intent is cancelled before execution.');
+      }
+
+      let result: insightIntent.ExecuteResult;
+      if (name !== 'SupportedInsightIntentName') {
+        hilog.warn(0x0000, 'testTag', 'Unsupported insight intent %{public}s', name);
+        result = {
+          // 由开发者定义
+          code: 404,
+          result: {
+            message: 'Unsupported insight intent.',
+          }
+        };
+        return result;
+      }
+
+      result = await executeInsightIntent(param);
+      return result;
+    }
+  }
+  ```
 
 ## InsightIntentCancellationSignal
 
