@@ -760,12 +760,12 @@ struct EmbossExample {
         Image($r('app.media.bg'))
           .width('100%')
           .height('100%')
-        Row()
-          .width('100%')
-          .height('100%')
+        Column()
+          .width(146)
+          .height(146)
           // 为组件内容添加浮雕效果
-          .backgroundFilter(uiEffect.createFilter().emboss(
-            this.picture!,
+          .materialFilter(uiEffect.createFilter().emboss(
+            this.picture as image.PixelMap,
             9,
             {
               dirIntensity: 1.0,
@@ -1985,8 +1985,11 @@ struct IridescenceExample {
           .width('100%')
           .height('100%')
           // 为组件内容添加镭射效果
+          Column()
+          .width(146)
+          .height(146)
           .visualEffect(uiEffect.createEffect().iridescence(
-            this.picture!,
+            this.picture as image.PixelMap,
             {
               direction: { x: 1, y: 0 },
               frequency: 1.0,

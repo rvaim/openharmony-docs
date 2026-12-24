@@ -780,8 +780,6 @@ function imageEmboss(imageBuffer: ArrayBuffer): Promise<image.PixelMap> {
   return new Promise((resolve, reject) => {
     let imageSource = image.createImageSource(imageBuffer);
     imageSource.createPixelMap().then((pixelMap: image.PixelMap) => {
-      // 图像源使用完毕后及时释放
-      imageSource.release();
       // 设置描边宽度
       let outlineWidth = 9;
       // 配置浮雕多重光效参数
@@ -1032,8 +1030,6 @@ function imageIridescence(imageBuffer: ArrayBuffer): Promise<image.PixelMap> {
   return new Promise((resolve, reject) => {
     let imageSource = image.createImageSource(imageBuffer);
     imageSource.createPixelMap().then((pixelMap: image.PixelMap) => {
-      // 图像源使用完毕后及时释放
-      imageSource.release();
       // 配置光谱参数
       let iridescenceParam: effectKit.IridescenceParam = {
         direction: { x: 1, y: 0 },
