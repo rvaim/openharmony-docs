@@ -88,6 +88,114 @@ ohos-location is-enabled
 
 ---
 
+## 启用位置开关（enable）
+
+### 场景介绍
+
+用于开启设备的位置开关，可指定多用户场景下的用户 ID。
+
+### 命令格式
+
+```bash
+ohos-location enable [--userId <id>]
+```
+
+### 约束限制
+
+- **设备与权限要求**：设备要求详见[面向Agent的CLI命令概述](cli-for-agent-overview.md#约束与限制)。执行本命令需申请`ohos.permission.cli.CONTROL_LOCATION_SWITCH`权限。
+
+### 参数说明
+
+| 参数 | 类型 | 必填 | 说明 |
+| -------- | -------- | -------- | -------- |
+| --userId | integer | 否 | 系统账号ID，范围 `-1` 或 `0`~`999`，默认 `-1` 表示当前用户。 |
+| --help | flag | 否 | 显示 `enable` 子命令帮助信息。 |
+
+### 返回字段说明
+
+| 返回字段 | 说明 |
+| -------- | -------- |
+| isEnabled | 操作完成后的位置开关状态，固定为 `true`。 |
+
+### 错误码
+
+| 错误码 | 说明 | 处理建议 |
+| -------- | -------- | -------- |
+| ERR_ARG_INVALID | `--userId` 超出有效范围（大于 999） | 系统账号ID，范围 `-1` 或 `0`~`999`，默认 `-1` 表示当前用户。 |
+| ERR_LOC_ENABLE_FAIL | 开启位置开关失败 | 检查位置服务是否正常、权限是否满足 |
+
+### 示例代码
+
+```bash
+# 为当前用户开启位置开关
+ohos-location enable
+
+# 为指定用户开启位置开关
+ohos-location enable --userId 100
+```
+
+成功输出示例：
+
+```json
+{"type":"result","status":"success","data":{"isEnabled":true}}
+```
+
+---
+
+## 禁用位置开关（disable）
+
+### 场景介绍
+
+用于关闭设备的位置开关，可指定多用户场景下的用户 ID。
+
+### 命令格式
+
+```bash
+ohos-location disable [--userId <id>]
+```
+
+### 约束限制
+
+- **设备与权限要求**：设备要求详见[面向Agent的CLI命令概述](cli-for-agent-overview.md#约束与限制)。执行本命令需申请`ohos.permission.cli.CONTROL_LOCATION_SWITCH`权限。
+
+### 参数说明
+
+| 参数 | 类型 | 必填 | 说明 |
+| -------- | -------- | -------- | -------- |
+| --userId | integer | 否 | 系统账号ID，范围 `-1` 或 `0`~`999`，默认 `-1` 表示当前用户。 |
+| --help | flag | 否 | 显示 `disable` 子命令帮助信息。 |
+
+### 返回字段说明
+
+| 返回字段 | 说明 |
+| -------- | -------- |
+| isEnabled | 操作完成后的位置开关状态，固定为 `false`。 |
+
+### 错误码
+
+| 错误码 | 说明 | 处理建议 |
+| -------- | -------- | -------- |
+| ERR_ARG_INVALID | `--userId` 超出有效范围（大于 999） | 系统账号ID，范围 `-1` 或 `0`~`999`，默认 `-1` 表示当前用户。  |
+| ERR_LOC_DISABLE_FAIL | 关闭位置开关失败 | 检查位置服务是否正常、权限是否满足 |
+
+### 示例代码
+
+```bash
+# 为当前用户关闭位置开关
+ohos-location disable
+
+# 为指定用户关闭位置开关
+ohos-location disable --userId 100
+```
+
+成功输出示例：
+
+```json
+{"type":"result","status":"success","data":{"isEnabled":false}}
+```
+
+---
+
 ## 获取缓存粗略位置（get-last-approximate-location）
 
 ### 场景介绍
