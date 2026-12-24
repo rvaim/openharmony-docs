@@ -94,6 +94,8 @@ target_link_libraries(player PUBLIC libnative_media_core.so)
    ``` C++
    // 为URI资源文件创建source资源实例（可选）。使用网络URI前需先在module.json5中申请Internet权限。
    source_ = OH_AVSource_CreateWithURI(const_cast<char *>(info.source.inputUri.c_str()));
+   CHECK_AND_RETURN_RET_LOG(source_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR,
+       "Create demuxer source failed, uri: %{public}s", info.source.inputUri.c_str());
    ```
 
    <!-- @[Demuxer::CreateSourceWithDataSource](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/demuxer.cpp) -->
@@ -106,6 +108,8 @@ target_link_libraries(player PUBLIC libnative_media_core.so)
        "Get file status failed, path: %{public}s", g_filePath.c_str());
    OH_AVDataSource dataSource = {fileStatus.st_size, AVSourceReadAt};
    source_ = OH_AVSource_CreateWithDataSource(&dataSource);
+   CHECK_AND_RETURN_RET_LOG(source_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR,
+       "Create demuxer source with data source failed, path: %{public}s", g_filePath.c_str());
    ```
 
    <!-- @[Demuxer::CreateSourceWithFD](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/demuxer.cpp) -->
