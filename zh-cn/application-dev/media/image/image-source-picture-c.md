@@ -78,7 +78,7 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libimage_source.so)
    ```
    
    <!-- @[define_max_size](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageNativeSample/entry/src/main/cpp/loadPicture.cpp) -->         
-
+   
    ``` C++
    const int MAX_SIZE = 1024;
    ```
@@ -165,7 +165,7 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libimage_source.so)
 
 
    <!-- @[picture_operations](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageNativeSample/entry/src/main/cpp/loadPicture.cpp) -->       
-
+   
    ``` C++
    // 释放ImageSource。
    napi_value ReleasePictureSource(napi_env env, napi_callback_info info)
