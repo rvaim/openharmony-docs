@@ -10448,7 +10448,7 @@ Allows a system application to launch the device management service agreement.
 
 ## ohos.permission.cli.GET_HOTSPOT
 
-Allows an application to check whether the hotspot is supported or shared on this device.
+Allows an application to query whether the hotspot is supported or shared on the local device via CLI commands.
 
 **Permission level**: system_basic
 
