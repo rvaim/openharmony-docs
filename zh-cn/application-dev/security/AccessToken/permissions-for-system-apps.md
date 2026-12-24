@@ -10470,6 +10470,20 @@
 
 **起始版本**：26.1.0
 
+## ohos.permission.vehicle.ACCESS_PIXEL_SERVICE
+ 	
+允许应用使用智能像素车灯模组能力。
+ 	 
+**权限级别**：system_basic
+ 	 
+**授权方式**：系统授权（system_grant）
+ 	 
+**是否支持证书授权**：true
+ 	 
+**支持设备**：Car
+ 	 
+**起始版本**：26.0.1
+
 ## ohos.permission.ACCESS_MODEL_FILE
 
 允许系统应用使用模型管理服务的模型文件。
