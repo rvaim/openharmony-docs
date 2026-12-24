@@ -10418,6 +10418,20 @@ Allows a system application to delete model files of the model management servic
 
 **Valid since**: 26.1.0
 
+## ohos.permission.CONTROL_COMPONENT
+
+Allows an application to manage whether specified components can be controlled via simulated control.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Valid since**: 26.1.0
+
 ## ohos.permission.ACCESS_MODEL_FILE
 
 Allows a system application to use model files managed by the model management service.
