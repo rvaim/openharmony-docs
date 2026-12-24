@@ -1495,7 +1495,7 @@ struct ColorFilterExample {
 
 示例启动时默认应用滤镜（左图），插画和色卡的蓝色分量为原来的80%。点击“清除滤镜”按钮后，蓝色分量恢复至100%（右图）。切换滤镜时，下方文字和按钮的颜色保持不变。
 
-![颜色滤镜效果对比](figures/colorFilterEffect.png)
+<img src="figures/colorFilterEffect.png" alt="颜色滤镜效果对比" width="446" height="373" />
 
 ## 示例
 
