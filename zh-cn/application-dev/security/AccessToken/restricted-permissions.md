@@ -66,6 +66,8 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 
 **授权方式**：用户授权（user_grant）
 
+**支持设备**：Phone | TV | Wearable | PC/2in1 | Tablet | Car | SmartHomeHost
+
 **起始版本**：8
 
 ## ohos.permission.READ_AUDIO
@@ -178,7 +180,7 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 
 **支持设备：** PC/2in1 | Tablet
 
-**起始版本**：11
+**起始版本**：10
 
 ## ohos.permission.ACCESS_DDK_HID
 
@@ -1176,7 +1178,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 **授权方式**: 系统授权（system_grant）
 
-**支持设备**: Phone | PC/2in1 | Tablet | TV | Car
+**支持设备**: Phone | PC/2in1 | Tablet | TV | Wearable | Car
 
 **起始版本**: 23
 

@@ -41,7 +41,7 @@ To change the unobservable data to observable data, you can use the [makeObserve
   ```ts
   import { UIUtils } from '@kit.ArkUI';
   let res1 = UIUtils.makeObserved(2); // Invalid input parameter. An error is reported during compilation.
-  let res2 = UIUtils.makeObserved(undefined); // Invalid input parameter. The parameter itself is returned, that is, res2 = = = undefined.
+  let res2 = UIUtils.makeObserved(undefined); // Invalid input parameter. The parameter itself is returned, that is, res2 === undefined.
   let res3 = UIUtils.makeObserved(null); // Invalid input parameter. The parameter itself is returned, that is, res3 === null.
 
   class Info {

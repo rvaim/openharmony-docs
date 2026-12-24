@@ -157,7 +157,7 @@ status: active
        const data = await imageSource.createImageRawData();
        if (data.bitsPerPixel == 16 && data.buffer) {
          let array: Uint16Array = new Uint16Array(data.buffer);
-         let length = array.byteLength.valueOf();
+         const length = array.length;
          console.info(`uint16Array length: ${length}`);
          let value: string = '';
          for (let i = 0; i < array.length && i < 10; i++) {

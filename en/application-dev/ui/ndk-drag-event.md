@@ -42,7 +42,7 @@ ArkUI provides the capability to develop drag function using C and C++, allowing
    
    ``` C
    #define DEFAULT_WIDTH 200.0
-   // Set the node brightness.
+   // Set the node width.
    void SetWidth(ArkUI_NodeHandle &node, float width = DEFAULT_WIDTH)
    {
        if (!nodeAPI) {
@@ -372,7 +372,7 @@ In addition to basic drag, ArkUI also provides the capability to actively initia
    
    ``` C
    #define DEFAULT_WIDTH 200.0
-   // Set the node brightness.
+   // Set the node width.
    void SetWidth(ArkUI_NodeHandle &node, float width = DEFAULT_WIDTH)
    {
        if (!nodeAPI) {

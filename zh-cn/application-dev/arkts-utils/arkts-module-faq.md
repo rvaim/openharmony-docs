@@ -112,7 +112,7 @@ ModuleImportStack:
 
 1. 使用clean删除DevEco Studio缓存，重新构建。
 
-2. 确认crash文件中的versionCode与hap包中module.json的versionCode是否一致。
+2. 确认crash文件中的versionCode与HAP包中module.json的versionCode是否一致。
 
    若不一致，则为应用版本号降级导致更新失败，应用需要更新版本号。
 
@@ -142,7 +142,7 @@ ModuleImportStack:
 
 1. 该文件使用了动态import加载模块，但未在build-profile.json5的"buildOption"中进行[相关配置](./arkts-dynamic-import.md#动态import变量表达式)。
 
-2. 文件路径配置错误，导致无法在hap包中找到对应文件。
+2. 文件路径配置错误，导致无法在HAP包中找到对应文件。
 
 **解决措施**
 

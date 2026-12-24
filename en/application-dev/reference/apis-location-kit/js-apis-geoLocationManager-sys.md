@@ -881,7 +881,7 @@ For details about the error codes, see [Location Kit Error Codes](errorcode-geoL
 
 disableReverseGeocodingMock(): void
 
-Disables the mock geocoding function.
+Disables the mock reverse geocoding function.
 
 **System capability**: SystemCapability.Location.Location.Core
 
@@ -1191,7 +1191,7 @@ Subscribes to status changes of the location icon. This API uses an asynchronous
 
   | Name| Type| Mandatory| Description|
   | -------- | -------- | -------- | -------- |
-  | type | string | Yes| Event type. Event type. The value **locationIconStatusChange** indicates status changes of the location icon.|
+  | type | string | Yes| Event type. The value **locationIconStatusChange** indicates status changes of the location icon.|
   | callback | Callback&lt;[LocationIconStatus](#locationiconstatus12)&gt; | Yes| Callback used to return the location icon status.|
 
 **Error codes**
@@ -1235,7 +1235,7 @@ Unsubscribes from status changes of the location icon.
 
   | Name| Type| Mandatory| Description|
   | -------- | -------- | -------- | -------- |
-  | type | string | Yes| Event type. Event type. The value **locationIconStatusChange** indicates status changes of the location icon.|
+  | type | string | Yes| Event type. The value **locationIconStatusChange** indicates status changes of the location icon.|
   | callback | Callback&lt;[LocationIconStatus](#locationiconstatus12)&gt;  | No| Callback to unregister. The callback must be the same as that passed by the **on** API. If this parameter is not specified, all callbacks of the specified event type are unregistered.|
 
 **Error codes**

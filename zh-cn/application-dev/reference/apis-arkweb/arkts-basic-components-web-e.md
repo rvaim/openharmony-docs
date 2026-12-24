@@ -228,7 +228,7 @@ ProtectedResourceType 枚举定义了 Web 组件需要访问的受保护资源�
 
 | 名称                          | 值 | 说明            |    可申请的权限          |
 | --------------------------- | --------------- | ------------- |  ---------------------|
-| MidiSysex                   | TYPE_MIDI_SYSEX | MIDI SYSEX资源。<br>目前仅支持权限事件上报，MIDI设备的使用还未支持。 | 暂不支持申请使用MIDI(Musical Instrument Digital Interface)设备相关权限。|
+| MidiSysex                   | TYPE_MIDI_SYSEX | MIDI SYSEX资源。<br>目前仅支持权限事件上报，MIDI设备的使用还未支持。 | 暂不支持申请使用MIDI（Musical Instrument Digital Interface）设备相关权限。|
 | VIDEO_CAPTURE<sup>10+</sup> | TYPE_VIDEO_CAPTURE | 视频捕获资源，例如相机。  | 相机权限：ohos.permission.CAMERA。|
 | AUDIO_CAPTURE<sup>10+</sup> | TYPE_AUDIO_CAPTURE | 音频捕获资源，例如麦克风。 | 麦克风权限：ohos.permission.MICROPHONE。|
 | SENSOR<sup>12+</sup>        | TYPE_SENSOR | 传感器资源，例如加速度传感器。 | 加速度传感器权限：ohos.permission.ACCELEROMETER、 <br>陀螺仪传感器权限：ohos.permission.GYROSCOPE。 |
@@ -286,7 +286,7 @@ ProtectedResourceType 枚举定义了 Web 组件需要访问的受保护资源�
 
 ## NativeEmbedStatus<sup>11+</sup>
 
-定义同层标签生命周期，当加载页面中有同层标签会触发CREATE，同层标签移动或者放大会触发UPDATE，退出页面会触发DESTROY。
+定义同层标签生命周期，当加载页面中有同层标签时会触发CREATE，同层标签移动或者放大会触发UPDATE，退出页面会触发DESTROY。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -342,7 +342,9 @@ ProtectedResourceType 枚举定义了 Web 组件需要访问的受保护资源�
 
 定义Web组件的渲染方式，默认为异步渲染模式。
 
-建议使用异步渲染模式，异步渲染模式有更好的性能和更低的功耗。
+>**说明：**
+>
+>建议使用异步渲染模式，异步渲染模式有更好的性能和更低的功耗。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -408,8 +410,6 @@ ProtectedResourceType 枚举定义了 Web 组件需要访问的受保护资源�
 应用中 Web 音频类型，用于控制 Web 音频的音频流类型和行为，帮助开发者根据应用场景优化音频体验，如支持网页游戏声音与系统音乐同时播放。
 
 **系统能力：** SystemCapability.Web.Webview.Core
-
-**参数：**
 
 | 名称            | 值 | 说明                |
 | -------------- | -- | ------------------  |
@@ -481,11 +481,11 @@ ProtectedResourceType 枚举定义了 Web 组件需要访问的受保护资源�
 
 | 名称          | 值 | 说明                 |
 | ----------- | -- | ------------------ |
-| DETECTION_CONTENTFUL_NODES_SEVENTEEN        | 0 | 以17点检测法进行页面检测。当检测点命中已经渲染了且有意义的节点，则认为有命中。有意义的节点指的是图片，视频和文字节点。<br>当无命中，或少于用户设置阈值命中时，则认为是白屏或者近似白屏。<br>其中，检测的17个点位包括：<br>中心点 (1个)： 位于页面的几何中心。<br>内部网格交点 (16个)：在页面区域内定义一个5×5 的均匀网格，这16个点即为页面内4条垂直等分线和4条水平等分线的交点。         |
+| DETECTION_CONTENTFUL_NODES_SEVENTEEN        | 0 | 以17点检测法进行页面检测。当检测点命中已经渲染了且有意义的节点，则认为有命中。有意义的节点指的是图片、视频和文字节点。<br>当无命中，或少于用户设置阈值命中时，则认为是白屏或者近似白屏。<br>其中，检测的17个点位包括：<br>中心点（1个）：位于页面的几何中心。<br>内部网格交点（16个）：在页面区域内定义一个5×5 的均匀网格，这16个点即为页面内4条垂直等分线和4条水平等分线的交点。         |
 
 ## BlankScreenReason
 
-白屏的具体原因。从网络层、资源层、渲染与 JS 层、内核与进程层、容器层五个维度进行归因。
+白屏的具体原因，从网络层、资源层、渲染与 JS 层、内核与进程层、容器层五个维度进行归因。
 
 **起始版本：** 26.0.1
 

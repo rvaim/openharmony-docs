@@ -5,9 +5,10 @@
 <!--Designer: @tsj_20201-->
 <!--Tester: @fredyuan912-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=6c65faa460f958c51d1f086bcaae53d7bd52a454 translatedAt=2026-11-16T01:29:03.340Z pushedAt=2026-11-16T01:58:11.610Z nl=2 -->
+<!-- md-trans-meta sourceCommit=806a82c369b85ee35bdae57b78f44c8557511993 translatedAt=2026-12-21T02:22:17.941Z pushedAt=2026-12-23T02:45:58.125Z nl=2 -->
 
 - [About This Kit](arkui-overview.md)
+- [ArkUI Guide Sample Code](arkui-kit-samples.md)
 - UI Development (ArkTS-based Declarative Development Paradigm)<!--arkts-ui-development-->
   - [UI Development (ArkTS-based Declarative Development Paradigm) Overview](arkts-ui-development-overview.md)
   - Basic Syntax of UI Paradigms<!--arkts-ui-paradigm-basic-syntax-->
@@ -24,6 +25,7 @@
         - [\@Reusable Decorator: Reusing V1 Components](state-management/arkts-reusable.md)   
         - [\@ReusableV2 Decorator: Reusing V2 Components](state-management/arkts-new-reusableV2.md) 
         - [Global Reuse: Centralized Component Recycling and Reuse](state-management/arkts-global-reuse-pool.md)<!--RP7--><!--RP7End-->
+      - [Asynchronous Loading of Custom Components](state-management/arkts-custom-components-async-load.md)
       - Custom Component Freezing<!--arkts-component-freeze-->
         - [Freezing a Custom Component (V1)](state-management/arkts-custom-components-freeze.md)
         - [Freezing a Custom Component (V2)](state-management/arkts-custom-components-freezeV2.md)<!--RP8--><!--RP8End-->
@@ -37,7 +39,7 @@
       - [\@Styles Decorator: Defining Reusable Component Styles](state-management/arkts-style.md)
       - [\@Extend Decorator: Defining Extended Component Styles](state-management/arkts-extend.md)
       - [stateStyles: Applying Polymorphic Styles](state-management/arkts-statestyles.md)
-      - [\@AnimatableExtend Decorator: Defining Animatable Attributes](state-management/arkts-animatable-extend.md)
+      - [\@AnimatableExtend Decorator: Defining Animatable Properties](state-management/arkts-animatable-extend.md)
     - [\@Require Decorator: Validating Constructor Input Parameters](state-management/arkts-require.md)
   - UI Paradigm State Management<!--arkts-state-management-->
     - [State Management Overview](state-management/arkts-state-management-overview.md)
@@ -59,7 +61,7 @@
         - [Application State Management Overview](state-management/arkts-application-state-management-overview.md)
         - [LocalStorage: Storing Page-Level UI State](state-management/arkts-localstorage.md)
         - [AppStorage: Storing Application-wide UI State](state-management/arkts-appstorage.md)
-        - [PersistentStorage: Persisting Application State](state-management/arkts-persiststorage.md)
+        - [PersistentStorage: Persisting UI State](state-management/arkts-persiststorage.md)
         - [Environment: Querying the Device Environment](state-management/arkts-environment.md)
     - State Management V2<!--arkts-state-management-v2-->
       - Component State Management<!--arkts-v2-manage-component-state-->
@@ -77,6 +79,8 @@
       - Application State Management<!--arkts-v2-manage-application-state-->
         - [AppStorageV2: Storing Application-wide UI State](state-management/arkts-new-appstoragev2.md)
         - [PersistenceV2: Persisting UI States](state-management/arkts-new-persistencev2.md)
+    - Recoverable State Storage<!--arkts-state-management-recoverable-->
+      - [RecoverableStorage: Automatically Restoring UI States](state-management/arkts-new-recoverablestorage.md)
     - Auxiliary APIs<!--arkts-state-management-uiutils-->
       - [getTarget API: Obtaining Original Objects](state-management/arkts-new-getTarget.md)
       - [makeObserved API: Changing Unobservable Data to Observable Data](state-management/arkts-new-makeObserved.md)
@@ -86,7 +90,7 @@
     - Syntax Sugar<!--arkts-state-management-syntactic-sugar-->
       - [$$ Syntax: Implementing Two-Way Synchronization for Built-in Components](state-management/arkts-two-way-sync.md)
       - [!! Syntax: Enabling Two-Way Binding](state-management/arkts-new-binding.md)
-    - State Management V1 to V2 Migration Guide <!--arkts-v1-v2-guide-->
+    - State Management V1 to V2 Migration Guide<!--arkts-v1-v2-guide-->
       - [V1 to V2 Migration Overview](state-management/arkts-v1-v2-migration.md)
       - State Management V1 to V2 Migration<!--arkts-state-management-v1-v2-migration-guide-->
         - [Migration for Component State Variables](state-management/arkts-v1-v2-migration-inner-component.md)
@@ -118,34 +122,41 @@
     - [\@CustomEnv: Custom Environment Variable](arkts-custom-env-property.md)
   - Setting Component Navigation and Page Routing<!--arkts-set-navigation-routing-->
     - [Component Navigation and Page Routing Overview](arkts-navigation-introduction.md)
-    - [Component Navigation (Navigation) (Recommended)]<!--arkts-navigation-navigation-->
+    - Component Navigation (Navigation) (Recommended)<!--arkts-navigation-navigation-->
       - [Navigation Architecture](./arkts-navigation-architecture.md)
       - [Subpage](./arkts-navigation-navdestination.md)
       - [Page Routing](./arkts-navigation-jump.md)
       - [Transition Animation](./arkts-navigation-animation.md)
       - [Cross-Package Routing](./arkts-navigation-cross-package.md)
+      - [Navigation Memory Optimization](./arkts-navigation-memory-optimization.md)
+      - [Implementing Page-Level Immersive Effects with Navigation](./arkts-navigation-page-level-config.md)
       - [Split-View Layout](./arkts-navigation-split-mode.md)
-    - [Page Routing (@ohos.router) (Not Recommended)](arkts-routing.md)
+    - [Page Routing (Router) (Not Recommended)](arkts-routing.md)
     - [Transition from Router to Navigation](arkts-router-to-navigation.md)
+    - [Component Navigation and Page Routing FAQs](arkts-navigation-faq.md)
+  - Using Tabs (Tabs)<!--arkts-use-tabs-->
+    - [Tabs Overview](arkts-navigation-tabs-overview.md)
+    - [Setting the Tabs Layout Mode](arkts-navigation-tabs-layout.md)
+    - [Setting the Tabs Enhanced Side Navigation Bar](arkts-navigation-tabs-sidebar.md)<!--RP16-->
+    - [Tabs Typical Scenario Development](arkts-navigation-tabs-guide.md)<!--RP16End-->
   - Component Layouts<!--arkts-layout-development-->
     - [Layout Overview](arkts-layout-development-overview.md)
-    - Building a Layout<!--arkts-build-layout-->
-      - [Linear Layout (Row/Column)](arkts-layout-development-linear.md)
-      - [Stack Layout (Stack)](arkts-layout-development-stack-layout.md)
-      - [Flex Layout (Flex)](arkts-layout-development-flex-layout.md)
-      - [Relative Layout (RelativeContainer)](arkts-layout-development-relative-layout.md)
-      - [Responsive Grid Layout (GridRow/GridCol)](arkts-layout-development-grid-layout.md)
-      - [Dynamic Layout (DynamicLayout)](arkts-layout-development-dynamiclayout.md)
-      - [Container Breakpoint (ContainerReader)](arkts-layout-development-container-reader.md)<!--RP1-->
-      - [Using Tabs (Tabs)](arkts-navigation-tabs.md)<!--RP1End-->
+    - [Linear Layout (Row/Column)](arkts-layout-development-linear.md)
+    - [Stack Layout (Stack)](arkts-layout-development-stack-layout.md)
+    - [Flex Layout (Flex)](arkts-layout-development-flex-layout.md)
+    - [Relative Layout (RelativeContainer)](arkts-layout-development-relative-layout.md)
+    - [Grid Layout (GridRow/GridCol)](arkts-layout-development-grid-layout.md)
+    - [Dynamic Layout (DynamicLayout)](arkts-layout-development-dynamiclayout.md)
+    - [Container Breakpoint (ContainerReader)](arkts-layout-development-container-reader.md)<!--RP1--><!--RP1End-->
+    - [Safe Area Extension](arkts-layout-development-safearea-expand.md)
   - Lists and Grids<!--arkts-list-and-grid-->
     - [List and Grid Overview](arkts-list-grid-development-overview.md)
     - [Creating a List (List)](arkts-layout-development-create-list.md)
     - [Creating an Arc List (ArcList) (Recommended for Circular Screens)](arkts-layout-development-create-arclist.md)
     - [Creating a Grid (Grid/GridItem)](arkts-layout-development-create-grid.md)<!--RP11--><!--RP11End-->
     - [Creating a Waterfall Flow (WaterFlow)](arkts-layout-development-create-waterflow.md)<!--RP12--><!--RP12End-->
-    - [Creating Lazy Loading Layout (LazyColumnLayout/LazyVGridLayout/LazyVWaterFlowLayout)](arkts-layout-development-create-lazy-layout.md)
-    - [Creating Lazy Layouts (LazyDynamicLayout)](arkts-layout-development-create-lazy-custom-layout.md)<!--RP4--><!--RP4End-->
+    - [Creating Lazy Layouts (LazyColumnLayout/LazyVGridLayout/LazyVWaterFlowLayout)](arkts-layout-development-create-lazy-layout.md)
+    - [Creating a Lazy Custom Layout (LazyDynamicLayout)](arkts-layout-development-create-lazy-custom-layout.md)<!--RP4--><!--RP4End-->
   - Using Text<!--arkts-use-text-->
     - [Introduction to Text](arkts-text-introduction.md)
     - [Text Display (Text/Span)](arkts-common-components-text-display.md)
@@ -155,7 +166,7 @@
     - [Styled String (StyledString/MutableStyledString)](arkts-styled-string.md)
     - [Text and Image Layout](arkts-text-image-layout.md)
     - [Soft Keyboard Management](arkts-manage-keyboard.md)<!--RP5--><!--RP5End-->
-  - Media Display <!--arkts-media-display-->
+  - Media Display<!--arkts-media-display-->
     - [Image Display (Image)](arkts-graphics-display.md)
     - [Video Playback (Video)](arkts-common-components-video-player.md)
     - [Creating a Swiper (Swiper)](arkts-layout-development-create-looping.md)
@@ -166,6 +177,7 @@
     - [Arc Button (ArcButton) (Recommended for Circular Screens)](arkts-advanced-components-arcbutton.md)
     - [Radio Button (Radio)](arkts-common-components-radio-button.md)
     - [Toggle](arkts-common-components-switch.md)
+  - [Polymorphic Toolbar (ToolBarContainer)](arkts-development-toolbarcontainer.md)
   - Adding a Component<!--arkts-add-component-->
     - [Custom Rendering (XComponent)](napi-xcomponent-guidelines.md)
     - [Progress Indicator (Progress)](arkts-common-components-progress-indicator.md)
@@ -204,8 +216,8 @@
       - [Adapting Components to Immersive Lighting](arkts-immersive-light-sense-component-adaptation.md)
       - [Immersive System Material Visual Effects](arkts-immersive-light-sense-common-capability.md)
     - [Power Consumption Optimization for Immersive Lighting](arkts-immersive-light-sense-constraints.md)
-    - [FAQs About Immersive Lighting](arkts-immersive-light-sense-faq.md)
     - [Typical Scenarios of Immersive Lighting](arkts-immersive-light-sample.md)
+    - [FAQs About Immersive Lighting](arkts-immersive-light-sense-faq.md)
   - Geometric Shapes<!--arkts-draw-graphics-->
     - [Geometric Shape Drawing Overview](arkts-shape-overview.md)
     - [Drawing Geometric Shapes (Shape)](arkts-geometric-shape-drawing.md)
@@ -229,6 +241,7 @@
       - [Gesture Conflict Handling](arkts-gesture-events-gesture-judge.md)
     - [Implementing Unified Drag and Drop](arkts-common-events-drag-event.md)
     - [Implementing Focus Support](arkts-common-events-focus-event.md)
+    - [Controlling Interaction Events Input by Agent](arkts-interaction-agent-input-control.md)
   - Using Animation<!--arkts-use-animation-->
     - [Animation Overview](arkts-animation.md)
     - Property Animation<!--arkts-animation-attribute-->
@@ -253,7 +266,7 @@
       - [Shadow Effect](arkts-shadow-effect.md)
       - [Color Effect](arkts-color-effect.md)
       - Blur<!--arkts-blur-->
-        - [Dynamic Blur](arkts-blur-effect.md)<!--RP13--><!--RP13End-->
+        - [Motion Blur](arkts-blur-effect.md)<!--RP13--><!--RP13End-->
     - [Frame Animation (ohos.animator)](arkts-animator.md)<!--RP10--><!--RP10End-->
   - Using Customization Capabilities<!--arkts-user-defined-capabilities-->
     - [Customization Capability Overview](arkts-user-defined.md)
@@ -287,7 +300,7 @@
     - [Inspecting Page Layouts](arkts-inspector-overview.md)
     - [Media Query (@ohos.mediaquery)](arkts-layout-development-media-query.md)
     - Using Embedded Components<!--arkts-ui-cross-process-->
-      - [Atomic Service Full Screen Launch Component (FullScreenLaunchComponent)](arkts-FullScreenComponent.md)
+      - [Full-Screen Launch of Atomic Services (FullScreenLaunchComponent)](arkts-FullScreenComponent.md)
       - [In-Application Embedded Component (EmbeddedComponent)](arkts-embedded-components.md)
     <!--Del-->
     - [Cross-Process Application Capability Extension (UIExtension, for System Applications Only)](arkts-ui-extension-components-sys.md)
@@ -312,16 +325,16 @@
     - [Using Styled Strings](ndk-styled-string.md)
     - [Adding a Text Event Listener for a Text Box](ndk-textarea-event.md)
   - Media Display<!--arkts-build-media-ndk-->
-    - [Image Display (Image)](ndk-image-component.md)
-    - [Using the Swiper Component](ndk-swiper.md)
-    - [Using the ArcSwiper Component](ndk-arc-swiper.md)
+    - [Displaying Images (Image)](ndk-image-component.md)
+    - [Using the Swiper Container](ndk-swiper.md)
+    - [Using the Arc Swiper Container (ArcSwiper)](ndk-arc-swiper.md)
   - [Building Form Components](ndk-build-form-components.md)
   - [Building a Dialog Box](ndk-build-pop-up-window.md)
   - Using Animation<!--arkts-use-animation-ndk-->
-    - [Using Animations](ndk-use-animation.md)
+    - [Animation Overview](ndk-use-animation.md)
     - [Animation Development](ndk-use-animation-scene.md)
   - Using Selection Components<!--arkts-build-picker-ndk-->
-      - [Using the Sliding Selector Picker](ndk-picker.md)
+      - [Using the Sliding Selector (Picker)](ndk-picker.md)
   - [Adding Event Responses](ndk-add-event-response.md)
     - [Adding an Event Listener](ndk-add-component-events.md)
     - [Binding Basic Input Events](ndk-bind-input-events.md)
@@ -336,6 +349,17 @@
   - [NDK Multi-Instance Scenario Development](ndk-scope-task.md)
   - [Creating Components in Multiple Threads with NDK](ndk-build-on-multi-thread.md)
   - [Building a Rendering Node](ndk-embed-render-components.md)
+  - UI Information Collection and Interaction Injection<!--arkts-ui-info-inject-ndk-->
+    - [UI Information Collection and Interaction Injection Overview](ndk-ui-info-overview.md)
+    - [UI Information Data Format Description](ndk-ui-info-data-structure.md)
+    - [Collecting Component Tree Information](ndk-ui-info-collect-tree.md)
+    - [Collecting Image Information](ndk-ui-info-collect-image.md)
+    - [Collecting Text Information](ndk-ui-info-collect-text.md)
+    - [Injecting Control Commands](ndk-ui-command-injection.md)
+    - [Injecting Interaction Commands](ndk-ui-event-injection.md)
+    - [Listening to Page Change Events](ndk-ui-content-change-event.md)
+    - [Listening to Global Gestures](ndk-sense-gestures-and-events.md)
+    - [UI Structured Data Mapping Appendix](ndk-ui-appendix.md)
 - UI Development (JavaScript-compatible Web-like Development Paradigm)<!--ui-js-dev-->
   - [UI Development (JavaScript-compatible Web-like Development Paradigm) Overview](ui-js-overview.md)
   - Framework Overview<!--js-framework-overview-->
@@ -412,6 +436,7 @@
 - UI Debugging and Optimization<!--ui-debug-optimize-->
   - UI Stability Issue Debugging<!--ui-stability-->
     - [UI Stability Issue Analysis Overview](arkts-stability-guide.md)
+   - [ArkUI NDK Stability Detection](ndk-stability-detection.md)
     - [Common UI-Related Application Crash Issues](arkts-stability-crash-issues.md)
     - [Common UI Application Freezing Issues](arkts-stability-freeze-issues.md)
   - [Debugging UI Display Exceptions](arkts-layout-debug.md)
@@ -420,7 +445,6 @@
   - [UI Profiling](ui-inspector-profiler.md)
   - [High-Performance UI Development](ui-performance-overview.md)
   - UI Development FAQs<!--ui-development-faq-->
-    - [Navigation FAQs](arkts-navigation-faq.md)
     - [FAQs About Custom Nodes](arkts-user-defined-node-faq.md)
     - [FAQs About Buttons and Selection Components](arkts-select-component-faq.md)
     - [Popup Component FAQs](arkts-popup-component-faq.md)

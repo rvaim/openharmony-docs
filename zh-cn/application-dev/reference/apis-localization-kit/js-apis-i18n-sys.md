@@ -529,7 +529,7 @@ static setSystemCollation(identifier: string): void
 
 | 参数名  | 类型      | 必填   | 说明                              |
 | ---- | ------- | ---- | ------------------------------- |
-| identifier | string | 是 | 系统支持的排序方式。支持的范围可以通过[getSystemCollations](#getsystemcollations20)获取。 |
+| identifier | string | 是 | 系统支持的排序方式。支持的范围可以通过[getSystemCollations()](#getsystemcollations20)获取。 |
 
 **错误码：**
 
@@ -644,7 +644,7 @@ static setSystemNumberingSystem(identifier: string):void
 
 | 参数名  | 类型      | 必填   | 说明                              |
 | ---- | ------- | ---- | ------------------------------- |
-| identifier | string | 是 | 系统支持的数字系统。支持的范围可以通过[getSystemNumberingSystems](#getsystemnumberingsystems20)获取。 |
+| identifier | string | 是 | 系统支持的数字系统。支持的范围可以通过[getSystemNumberingSystems()](#getsystemnumberingsystems20)获取。 |
 
 **错误码：**
 
@@ -759,7 +759,7 @@ static setSystemNumberPattern(pattern: string): void
 
 | 参数名  | 类型      | 必填   | 说明                              |
 | ---- | ------- | ---- | ------------------------------- |
-| pattern | string | 是 | 系统支持的数字格式。支持的范围可以通过[getSystemNumberPatterns](#getsystemnumberpatterns20)获取。 |
+| pattern | string | 是 | 系统支持的数字格式。支持的范围可以通过[getSystemNumberPatterns()](#getsystemnumberpatterns20)获取。 |
 
 **错误码：**
 
@@ -874,7 +874,7 @@ static setSystemMeasurement(identifier: string): void
 
 | 参数名  | 类型      | 必填   | 说明                              |
 | ---- | ------- | ---- | ------------------------------- |
-| identifier | string | 是 | 系统支持的度量衡。支持的范围可以通过[getSystemMeasurements](#getsystemmeasurements20)获取。 |
+| identifier | string | 是 | 系统支持的度量衡。支持的范围可以通过[getSystemMeasurements()](#getsystemmeasurements20)获取。 |
 
 **错误码：**
 
@@ -989,7 +989,7 @@ static setSystemNumericalDatePattern(identifier: string): void
 
 | 参数名  | 类型      | 必填   | 说明                              |
 | ---- | ------- | ---- | ------------------------------- |
-| identifier | string | 是 | 系统支持的数字日期格式。支持的范围可以通过[getSystemNumericalDatePatterns](#getsystemnumericaldatepatterns20)获取。 |
+| identifier | string | 是 | 系统支持的数字日期格式。支持的范围可以通过[getSystemNumericalDatePatterns()](#getsystemnumericaldatepatterns20)获取。 |
 
 **错误码：**
 

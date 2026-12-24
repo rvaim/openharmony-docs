@@ -84,7 +84,7 @@ Obtains the value in the specified column of the current row in the form of a fl
 | -------------------------------------- | ------------------------------------------------------------ |
 | [OH_Cursor](capi-rdb-oh-cursor.md) *cursor | Pointer to the [OH_Cursor](capi-rdb-oh-cursor.md) instance.          |
 | int32_t columnIndex                    | Index of the column, which starts from **0**.                   |
-| float *val                             | Ponter to the value obtained, in a float array. The caller needs to apply for the memory.|
+| float *val                             | Pointer to the value obtained, in a float array. The caller needs to apply for the memory.|
 | size_t inLen                           | Length of the float array requested.                                  |
 | size_t *outLen                         | Pointer to the actual length of the float array.                |
 

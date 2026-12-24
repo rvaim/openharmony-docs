@@ -2254,7 +2254,7 @@ Multiple callbacks can be registered for each command. If the legacy callback is
 
 | Name  | Type                | Mandatory| Description    |
 | -------- | -------------------- | ---- | --------- |
-| type     | string               | Yes  | Event type. The event **'playPrevious'** is triggered when the command for playing the previous item sent to the session.|
+| type     | string               | Yes  | Event type. The event **'playPrevious'** is triggered when the command for playing the previous item is sent to the session.|
 | callback | () => void | Yes  | Callback used to return the result.      |
 
 **Error codes**

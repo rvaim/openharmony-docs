@@ -167,7 +167,7 @@ setFoldDisplayMode(mode: FoldDisplayMode): void
 
 **系统能力：** SystemCapability.Window.SessionManager
 
-**设备行为差异：** 该接口在支持多种显示模式（[getAllDisplayPhysicalResolution](js-apis-display.md#displaygetalldisplayphysicalresolution12)接口返回值中包含设备支持的所有显示模式）的设备中可正常调用，在其他设备上不生效或返回1400003错误码。
+**设备行为差异：** 该接口在支持多种显示模式（[getAllDisplayPhysicalResolution()](js-apis-display.md#displaygetalldisplayphysicalresolution12)接口返回值中包含设备支持的所有显示模式）的设备中可正常调用，在其他设备上不生效或返回1400003错误码。
 
 **参数：**
 
@@ -208,7 +208,7 @@ setFoldDisplayMode(mode: FoldDisplayMode, reason: string): void
 
 **系统能力：** SystemCapability.Window.SessionManager
 
-**设备行为差异：** 该接口在支持多种显示模式（[getAllDisplayPhysicalResolution](js-apis-display.md#displaygetalldisplayphysicalresolution12)接口返回值中包含设备支持的所有显示模式）的设备中可正常调用，在其他设备上不生效或返回1400003错误码。
+**设备行为差异：** 该接口在支持多种显示模式（[getAllDisplayPhysicalResolution()](js-apis-display.md#displaygetalldisplayphysicalresolution12)接口返回值中包含设备支持的所有显示模式）的设备中可正常调用，在其他设备上不生效或返回1400003错误码。
 
 **参数：**
 
@@ -421,7 +421,7 @@ addVirtualScreenSurface(screenId: number, surfaceId: string, surfaceRegion?: Rec
 | 参数名    | 类型   | 必填 | 说明          |
 | --------- | ------ | ---- | ------------- |
 | screenId  | number | 是   | 虚拟屏幕ID，与创建的虚拟屏幕ID保持一致，即使用[createVirtualScreen()](js-apis-display.md#displaycreatevirtualscreen16)接口成功创建对应虚拟屏幕时的返回值，该参数仅支持整数输入。 |
-| surfaceId | string | 是   | 虚拟屏幕绑定的surfaceId，由用户指定某一实际存在的surface对应的surfaceId。可通过[getXComponentSurfaceId](../apis-arkui/arkui-ts/ts-basic-components-xcomponent.md#getxcomponentsurfaceid9)方法获取。该参数最大长度为4096个字节，超出最大长度时则取前4096个字节。 |
+| surfaceId | string | 是   | 虚拟屏幕绑定的surfaceId，由用户指定某一实际存在的surface对应的surfaceId。可通过[getXComponentSurfaceId()](../apis-arkui/arkui-ts/ts-basic-components-xcomponent.md#getxcomponentsurfaceid9)方法获取。该参数最大长度为4096个字节，超出最大长度时则取前4096个字节。 |
 | surfaceRegion | [Rect](js-apis-display.md#rect9) | 否   | surface中显示虚拟屏幕的矩形区域。如果虚拟屏幕未通过[setVirtualScreenSurface()](js-apis-display.md#displaysetvirtualscreensurface16)或[addVirtualScreenSurface()](#displayaddvirtualscreensurface)绑定过surface，surfaceRegion无效，默认全屏。在镜像模式下，surfaceRegion无效，默认全屏；在异源模式下，surfaceRegion有效。以虚拟屏幕左顶点为原点，当指定的surfaceRegion区域与虚拟屏幕无重叠区域时，返回1400004错误码。 |
 
 **返回值：**
@@ -500,7 +500,7 @@ removeVirtualScreenSurface(screenId: number, surfaceId: string): Promise&lt;void
 | 参数名    | 类型   | 必填 | 说明          |
 | --------- | ------ | ---- | ------------- |
 | screenId  | number | 是   | 虚拟屏幕ID，与创建的虚拟屏幕ID保持一致，即使用[createVirtualScreen()](js-apis-display.md#displaycreatevirtualscreen16)接口成功创建对应虚拟屏幕时的返回值，该参数仅支持整数输入。 |
-| surfaceId | string | 是   | 虚拟屏幕绑定的surfaceId，由用户指定某一实际存在的surface对应的surfaceId。可通过[getXComponentSurfaceId](../apis-arkui/arkui-ts/ts-basic-components-xcomponent.md#getxcomponentsurfaceid9)方法获取。该参数最大长度为4096个字节，超出最大长度时则取前4096个字节。 |
+| surfaceId | string | 是   | 虚拟屏幕绑定的surfaceId，由用户指定某一实际存在的surface对应的surfaceId。可通过[getXComponentSurfaceId()](../apis-arkui/arkui-ts/ts-basic-components-xcomponent.md#getxcomponentsurfaceid9)方法获取。该参数最大长度为4096个字节，超出最大长度时则取前4096个字节。 |
 
 **返回值：**
 

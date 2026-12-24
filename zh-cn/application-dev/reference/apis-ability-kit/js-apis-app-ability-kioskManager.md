@@ -102,8 +102,6 @@ enterKioskModeWithExitPolicy(context: UIAbilityContext, exitPolicy: KioskExitPol
 
 **系统能力**： SystemCapability.Ability.AbilityRuntime.Core
 
-**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
-
 **设备行为差异**：该接口仅在Phone、PC/2in1和Tablet设备中可正常调用，在其他设备中返回801错误码。
 
 **参数**：

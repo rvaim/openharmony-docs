@@ -1,11 +1,11 @@
 # @ohos.arkui.dialog (Dialog Box) (System API)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @houguobiao-->
-<!--Designer: @houguobiao-->
+<!--Owner: @sun-xinyan-->
+<!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=55df9c11d6d7c450cc6d9d1ac7b0b998394459f6 translatedAt=2026-12-04T11:17:07.357Z pushedAt=2026-12-07T03:09:39.228Z nl=1 -->
+<!-- md-trans-meta sourceCommit=88b8494e0f7ba14695eced810785ed30a3a76d32 translatedAt=2026-12-18T11:46:09.780Z pushedAt=2026-12-21T08:19:25.231Z nl=1 -->
 
 A dialog box is one of the important ways for an application to interact with users. It is used to display prompt information, or obtain user confirmation or selection in key operation scenarios. This module provides unified `Dialog` type declarations, including dialog box options, button configuration, worksheet items, and enums such as the dialog box controller, alignment mode, and state. To call specific APIs, use the [DialogPresenter](arkts-apis-uicontext-dialogpresenter.md) object in `UIContext`.
 

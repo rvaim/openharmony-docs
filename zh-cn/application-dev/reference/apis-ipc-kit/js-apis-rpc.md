@@ -45,7 +45,7 @@ import { rpc } from '@kit.IPCKit';
 
 ## TypeCode<sup>12+</sup>
 
-从API version 12起，IPC新增[writeArrayBuffer](#writearraybuffer12)和[readArrayBuffer](#readarraybuffer12)方法传递ArrayBuffer数据，传递数据时通过具体类型值来分辨业务是以哪一种TypedArray去进行数据的读写。类型码对应数值及含义如下。
+从API version 12起，IPC新增[writeArrayBuffer()](#writearraybuffer12)和[readArrayBuffer()](#readarraybuffer12)方法传递ArrayBuffer数据，传递数据时通过具体类型值来分辨业务是以哪一种TypedArray去进行数据的读写。类型码对应数值及含义如下。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -259,7 +259,7 @@ writeInterfaceToken(token: string): void
 
 将接口描述符写入MessageSequence对象，远端对象可使用该信息校验本次通信。适用于需要验证通信双方接口一致性的场景，如跨进程服务调用、安全通信验证以及标识服务端提供的接口类型。建议使用唯一且有意义的描述符字符串（如"com.example.service"），避免使用敏感信息，长度应小于40960。调用此方法后，接口描述符字符串会被序列化并存入MessageSequence缓冲区。远端在接收到通信请求后，可读取该描述符来验证请求来源的合法性。
 
-- 必须与[readInterfaceToken](#readinterfacetoken9)配对使用。
+- 必须与[readInterfaceToken()](#readinterfacetoken9)配对使用。
 - 长度超过限制会抛出参数错误异常。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
@@ -289,7 +289,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
   let data = rpc.MessageSequence.create();
   // 将接口描述符写入MessageSequence对象
-  data.writeInterfaceToken('aaa');
+  data.writeInterfaceToken('com.example.test.IRemoteObject');
 } catch (error) {
   let e: BusinessError = error as BusinessError;
   hilog.error(0x0000, 'testTag', 'errorCode ' + e.code);
@@ -303,7 +303,7 @@ readInterfaceToken(): string
 
 从MessageSequence对象中读取接口描述符，接口描述符按写入MessageSequence的顺序读取，本地对象可使用该信息检验本次通信。
 
-- 必须与[writeInterfaceToken](#writeinterfacetoken9)配对使用。
+- 必须与[writeInterfaceToken()](#writeinterfacetoken9)配对使用。
 - 读取前应确保缓冲区中有可读数据。
 - 建议在收到IPC请求后立即读取校验。
 
@@ -332,7 +332,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
   let data = rpc.MessageSequence.create();
-  data.writeInterfaceToken('aaa');
+  data.writeInterfaceToken('com.example.test.IRemoteObject');
   let interfaceToken = data.readInterfaceToken();
   hilog.info(0x0000, 'testTag', 'RpcServer: interfaceToken is ' + interfaceToken);
 } catch (error) {
@@ -516,8 +516,8 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
   let data = rpc.MessageSequence.create();
   data.setCapacity(100);
-  let getWritableBytes = data.getWritableBytes();
-  hilog.info(0x0000, 'testTag', 'RpcServer: getWritableBytes is ' + getWritableBytes);
+  let result = data.getWritableBytes();
+  hilog.info(0x0000, 'testTag', 'result is ' + result);
 } catch (error) {
   let e: BusinessError = error as BusinessError;
   hilog.error(0x0000, 'testTag', 'errorCode ' + e.code);
@@ -636,7 +636,7 @@ rewindRead(pos: number): void
 
   | 参数名 | 类型   | 必填 | 说明    |
   | ------ | ------ | ---- | ------- |
-  | pos    | number | 是   | 开始读取数据的目标位置，以字节为单位。用于重新定位MessageSequence的读指针，值应在[0, [getSize](#getsize9)]范围内。 |
+  | pos    | number | 是   | 开始读取数据的目标位置，以字节为单位。用于重新定位MessageSequence的读指针，值应在[0, [getSize()](#getsize9)]范围内。 |
 
 **错误码：**
 
@@ -723,8 +723,8 @@ writeByte(val: number): void
 - 存储范围：[0, 255]（无符号）或[-128, 127]（有符号）。
 - 数据对齐方式为字节对齐。
 - 数值必须在字节范围内，超出范围可能导致数据截断。
-- 读取时必须使用[readByte](#readbyte9)方法配对读取。
-- 不适合传输大范围数值，大范围数值建议使用[writeInt](#writeint9)/[writeLong](#writelong9)等。
+- 读取时必须使用[readByte()](#readbyte9)方法配对读取。
+- 不适合传输大范围数值，大范围数值建议使用[writeInt()](#writeint9)/[writeLong()](#writelong9)等。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -766,7 +766,7 @@ readByte(): number
 
 从MessageSequence实例中读取字节值。
 
-- 必须与[writeByte](#writebyte9)配对使用。
+- 必须与[writeByte()](#writebyte9)配对使用。
 - 一次写入对应一次读取。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
@@ -811,7 +811,7 @@ writeShort(val: number): void
 将短整数值写入MessageSequence实例。
 
 - 超出范围会导致数据截断。
-- 必须与[readShort](#readshort9)配对使用。
+- 必须与[readShort()](#readshort9)配对使用。
 - 一次写入对应一次读取。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
@@ -820,7 +820,7 @@ writeShort(val: number): void
 
   | 参数名 | 类型   | 必填 | 说明 |
   | ------ | ------ | ---  | ---  |
-  | val    | number | 是   | 要写入的短整数值。取值范围：[-2^15, 2^15-1]。适用于传输小范围整数数据(如端口号、标识ID等)。超出此范围会导致数据截断或写入失败。对于0-255范围建议使用writeByte，对于标准整数建议使用writeInt，对于大整数建议使用writeLong。 |
+  | val    | number | 是   | 要写入的短整数值。取值范围：[-2^15, 2^15-1]。适用于传输小范围整数数据(如端口号、标识ID等)。超出此范围会导致数据截断或写入失败。对于0-255范围建议使用[writeByte()](#writebyte9)，对于标准整数建议使用[writeInt()](#writeint9)，对于大整数建议使用[writeLong()](#writelong9)。 |
 
 **错误码：**
 
@@ -854,7 +854,7 @@ readShort(): number
 
 从MessageSequence实例中读取短整数值。
 
-- 必须与[writeShort](#writeshort9)配对使用。
+- 必须与[writeShort()](#writeshort9)配对使用。
 - 注意写入时的取值范围[-2^15, 2^15-1]，超出此范围会导致数据截断。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
@@ -896,9 +896,9 @@ try {
 
 writeInt(val: number): void
 
-将整数值写入MessageSequence实例。 调用此方法后，整数值会被以32位有符号整数形式存入缓冲区当前写指针位置，并自动更新写指针。该方法适用于传输标准整数数据。对于小范围数值建议使用[writeByte](#writebyte9)/[writeShort](#writeshort9)提高效率；对于大范围数值建议使用[writeLong](#writelong9)。
+将整数值写入MessageSequence实例。 调用此方法后，整数值会被以32位有符号整数形式存入缓冲区当前写指针位置，并自动更新写指针。该方法适用于传输标准整数数据。对于小范围数值建议使用[writeByte()](#writebyte9)/[writeShort()](#writeshort9)提高效率；对于大范围数值建议使用[writeLong()](#writelong9)。
 
-- 必须与[readInt](#readint9)配对使用。
+- 必须与[readInt()](#readint9)配对使用。
 - 一次写入对应一次读取
 - 占用4字节(32位)存储空间。
 - 采用系统默认字节序存储。
@@ -912,7 +912,7 @@ writeInt(val: number): void
 
   | 参数名 | 类型   | 必填 | 说明             |
   | ------ | ------ | ---- | ---------------- |
-  | val    | number | 是   | 要写入的整数值。取值范围：[-2^31, 2^31-1]。适用于传输标准整数数据(如计数器、索引值、配置参数等)。超出此范围会导致数据截断或写入失败。对于小范围数值(0-255或-128-127)建议使用writeByte提高效率，对于小范围整数(-32768-32767)建议使用writeShort，对于大整数建议使用writeLong。 |
+  | val    | number | 是   | 要写入的整数值。取值范围：[-2^31, 2^31-1]。适用于传输标准整数数据(如计数器、索引值、配置参数等)。超出此范围会导致数据截断或写入失败。对于小范围数值(0-255或-128-127)建议使用[writeByte()](#writebyte9)提高效率，对于小范围整数(-32768-32767)建议使用[writeShort()](#writeshort9)，对于大整数建议使用[writeLong()](#writelong9)。 |
 
 **错误码：**
 
@@ -994,7 +994,7 @@ writeLong(val: number): void
 
 将长整数值写入MessageSequence实例。
 
-- 必须与[readLong](#readlong9)配对使用。
+- 必须与[readLong()](#readlong9)配对使用。
 - 一次写入对应一次读取。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
@@ -1003,7 +1003,7 @@ writeLong(val: number): void
 
   | 参数名 | 类型   | 必填 | 说明             |
   | ------ | ------ | ---- | ---------------- |
-  | val    | number | 是   | 要写入的长整数值。取值范围：[-2^63, 2^63-1]。超出此范围会导致数据截断或写入失败。建议根据数值范围选择合适的类型(writeByte/writeShort/writeInt/writeLong)以提高传输效率。 |
+  | val    | number | 是   | 要写入的长整数值。取值范围：[-2^63, 2^63-1]。超出此范围会导致数据截断或写入失败。建议根据数值范围选择合适的类型[writeByte()](#writebyte9)/[writeShort()](#writeshort9)/[writeInt()](#writeint9)/[writeLong()](#writelong9)以提高传输效率。 |
 
 **错误码：**
 
@@ -1087,7 +1087,7 @@ writeFloat(val: number): void
 
   | 参数名 | 类型   | 必填 | 说明  |
   | ------ | ------ | ---- | ----- |
-  | val    | number | 是   | 要写入的双精度浮点值。适用于传输浮点数据(如坐标、比例、测量值等)。必须与[readFloat](#readfloat9)配对使用。 |
+  | val    | number | 是   | 要写入的双精度浮点值。适用于传输浮点数据(如坐标、比例、测量值等)。必须与[readFloat()](#readfloat9)配对使用。 |
 
 **错误码：**
 
@@ -1162,7 +1162,7 @@ writeDouble(val: number): void
 
 将双精度浮点值写入MessageSequence实例。
 
-- 必须与[readDouble](#readdouble9)配对使用。
+- 必须与[readDouble()](#readdouble9)配对使用。
 - 一次写入对应一次读取。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
@@ -1246,7 +1246,7 @@ writeBoolean(val: boolean): void
 
 将布尔值写入MessageSequence实例。
 
-- 必须与[readBoolean](#readboolean9)配对使用。
+- 必须与[readBoolean()](#readboolean9)配对使用。
 - 一次写入对应一次读取。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
@@ -1330,7 +1330,7 @@ writeChar(val: number): void
 
 将单个字符值写入MessageSequence实例。
 
-- 必须与[readChar](#readchar9)配对使用。
+- 必须与[readChar()](#readchar9)配对使用。
 - 一次写入对应一次读取。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
@@ -1414,7 +1414,7 @@ writeString(val: string): void
 
 将字符串值写入MessageSequence实例。
 
-- 此方法与[readString](#readstring9)方法配对使用。
+- 此方法与[readString()](#readstring9)方法配对使用。
 - 支持多语言字符集。
 - 空字符串也可以正常写入。
 
@@ -1643,7 +1643,7 @@ writeByteArray(byteArray: number[]): void
 
 将字节数组写入MessageSequence实例。
 
-- 必须与[readByteArray](#readbytearray9)配对使用。
+- 必须与[readByteArray()](#readbytearray9)配对使用。
 - 读取数组长度必须与写入数组长度一致。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
@@ -1776,7 +1776,7 @@ writeShortArray(shortArray: number[]): void
 
 将短整数数组写入MessageSequence实例。
 
-- 必须与[readShortArray](#readshortarray9)配对使用。
+- 必须与[readShortArray()](#readshortarray9)配对使用。
 - 读取数组长度必须与写入数组长度一致。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
@@ -1903,7 +1903,7 @@ writeIntArray(intArray: number[]): void
 
 将整数数组写入MessageSequence实例。
 
-- 必须与[readIntArray](#readintarray9)配对使用。
+- 必须与[readIntArray()](#readintarray9)配对使用。
 - 读取数组长度必须与写入数组长度一致。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
@@ -2033,7 +2033,7 @@ writeLongArray(longArray: number[]): void
 
 将长整数数组写入MessageSequence实例。
 
-- 必须与[readLongArray](#readlongarray9)配对使用。
+- 必须与[readLongArray()](#readlongarray9)配对使用。
 - 读取数组长度必须与写入数组长度一致。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
@@ -2160,7 +2160,7 @@ writeFloatArray(floatArray: number[]): void
 
 将双精度浮点数组写入MessageSequence实例。
 
-- 必须与[readFloatArray](#readfloatarray9)配对使用。
+- 必须与[readFloatArray()](#readfloatarray9)配对使用。
 - 读取数组长度必须与写入数组长度一致。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
@@ -2287,7 +2287,7 @@ writeDoubleArray(doubleArray: number[]): void
 
 将双精度浮点数组写入MessageSequence实例。
 
-- 必须与[readDoubleArray](#readdoublearray9)配对使用。
+- 必须与[readDoubleArray()](#readdoublearray9)配对使用。
 - 读取数组长度必须与写入数组长度一致。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
@@ -2414,7 +2414,7 @@ writeBooleanArray(booleanArray: boolean[]): void
 
 将布尔数组写入MessageSequence实例。
 
-- 必须与[readBooleanArray](#readbooleanarray9)配对使用。
+- 必须与[readBooleanArray()](#readbooleanarray9)配对使用。
 - 读取数组长度必须与写入数组长度一致。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
@@ -2544,7 +2544,7 @@ writeCharArray(charArray: number[]): void
 
 将单个字符数组写入MessageSequence实例。
 
-- 必须与[readCharArray](#readchararray9)配对使用。
+- 必须与[readCharArray()](#readchararray9)配对使用。
 - 读取数组长度必须与写入数组长度一致。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
@@ -2674,7 +2674,7 @@ writeStringArray(stringArray: string[]): void
 
 将字符串数组写入MessageSequence实例。
 
-- 必须与[readStringArray](#readstringarray9)配对使用。
+- 必须与[readStringArray()](#readstringarray9)配对使用。
 - 读取数组长度必须与写入数组长度一致。
 - 数组单个元素的长度范围[0, 40960)。
 
@@ -2807,10 +2807,10 @@ writeNoException(): void
 
 向MessageSequence写入“指示未发生异常”的信息。通常在IPC/RPC通信的服务端实现以及onRemoteMessageRequest回调中调用。
 
-- 此方法与[readException](#readexception9)方法配对使用。
+- 此方法与[readException()](#readexception9)方法配对使用。
 - 服务端在处理请求完成后，应调用writeNoException()写入未发生异常的信息。
-- 客户端在收到响应后，应调用[readException](#readexception9)读取异常信息。
-- 如果服务端未调用writeNoException()，客户端调用[readException](#readexception9)会读取失败。
+- 客户端在收到响应后，应调用[readException()](#readexception9)读取异常信息。
+- 如果服务端未调用writeNoException()，客户端调用[readException()](#readexception9)会读取失败。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -2863,8 +2863,8 @@ readException(): void
 - 在调用sendMessageRequest收到响应后调用。
 - 在每次IPC/RPC调用后优先调用此方法。
 - 如有异常立即处理并终止后续数据读取，异常处理后建议调用reclaim()释放MessageSequence对象。
-- 此方法与[writeNoException](#writenoexception9)方法配对使用。
-- 调用顺序：服务端处理请求 → [writeNoException](#writenoexception9) → 客户端收到响应 → [readException](#readexception9) - 如果服务端未调用[writeNoException](#writenoexception9)，调用此方法会失败。
+- 此方法与[writeNoException()](#writenoexception9)方法配对使用。
+- 调用顺序：服务端处理请求 → [writeNoException()](#writenoexception9) → 客户端收到响应 → [readException()](#readexception9) - 如果服务端未调用[writeNoException()](#writenoexception9)，调用此方法会失败。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -2912,7 +2912,6 @@ let want: Want = {
 // FA模型使用此方法连接服务
 // FA.connectAbility(want,connect);
 
-// 建立连接后返回的Id需要保存下来，在解绑服务时需要作为参数传入
 let context: common.UIAbilityContext = this.getUIContext().getHostContext(); // UIAbilityContext
 // 建立连接后返回的Id需要保存下来，在解绑服务时需要作为参数传入
 let connectionId = context.connectServiceExtensionAbility(want, connect);
@@ -2963,7 +2962,7 @@ writeParcelableArray(parcelableArray: Parcelable[]): void
 
 将可序列化对象数组写入MessageSequence实例。适用于批量传输多个自定义数据结构对象的场景，如传输多条业务记录、批量配置信息、多个实体对象等。
 
-- 必须与[readParcelableArray](#readparcelablearray9)配对使用。
+- 必须与[readParcelableArray()](#readparcelablearray9)配对使用。
 - 读取数组长度必须与写入数组长度一致。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
@@ -3013,9 +3012,9 @@ try {
   let parcelable = new MyParcelable(1, 'aaa');
   let parcelable2 = new MyParcelable(2, 'bbb');
   let parcelable3 = new MyParcelable(3, 'ccc');
-  let a = [parcelable, parcelable2, parcelable3];
+  let writeArray = [parcelable, parcelable2, parcelable3];
   let data = rpc.MessageSequence.create();
-  data.writeParcelableArray(a);
+  data.writeParcelableArray(writeArray);
 } catch (error) {
   let e: BusinessError = error as BusinessError;
   hilog.error(0x0000, 'testTag', 'rpc write parcelable array fail, errorCode ' + e.code);
@@ -3077,11 +3076,11 @@ try {
   let parcelable = new MyParcelable(1, 'aaa');
   let parcelable2 = new MyParcelable(2, 'bbb');
   let parcelable3 = new MyParcelable(3, 'ccc');
-  let a = [parcelable, parcelable2, parcelable3];
+  let writeArray = [parcelable, parcelable2, parcelable3];
   let data = rpc.MessageSequence.create();
-  data.writeParcelableArray(a);
-  let b = [new MyParcelable(0, ''), new MyParcelable(0, ''), new MyParcelable(0, '')];
-  data.readParcelableArray(b);
+  data.writeParcelableArray(writeArray);
+  let readArray = [new MyParcelable(0, ''), new MyParcelable(0, ''), new MyParcelable(0, '')];
+  data.readParcelableArray(readArray);
 } catch (error) {
   let e: BusinessError = error as BusinessError;
   hilog.error(0x0000, 'testTag', 'rpc write parcelable array fail, errorCode ' + e.code);
@@ -3095,7 +3094,7 @@ writeRemoteObjectArray(objectArray: IRemoteObject[]): void
 
 将IRemoteObject对象数组写入MessageSequence。适用于需要传递多个远程对象的场景，如批量注册多个服务代理、传递多个回调接口、多服务端点管理等。
 
-- 必须与[readRemoteObjectArray](#readremoteobjectarray9)配对使用。
+- 必须与[readRemoteObjectArray()](#readremoteobjectarray9)配对使用。
 - 读取数组长度必须与写入数组长度一致。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
@@ -3134,9 +3133,9 @@ class TestRemoteObject extends rpc.RemoteObject {
 }
 
 try {
-  let a = [new TestRemoteObject('testObject1'), new TestRemoteObject('testObject2'), new TestRemoteObject('testObject3')];
+  let writeArray = [new TestRemoteObject('testObject1'), new TestRemoteObject('testObject2'), new TestRemoteObject('testObject3')];
   let data = rpc.MessageSequence.create();
-  data.writeRemoteObjectArray(a);
+  data.writeRemoteObjectArray(writeArray);
 } catch (error) {
   let e: BusinessError = error as BusinessError;
   hilog.error(0x0000, 'testTag', 'errorCode ' + e.code);
@@ -3189,12 +3188,12 @@ class TestRemoteObject extends rpc.RemoteObject {
 }
 
 try {
-  let a = [new TestRemoteObject('testObject1'), new TestRemoteObject('testObject2'), new TestRemoteObject('testObject3')];
+  let writeArray = [new TestRemoteObject('testObject1'), new TestRemoteObject('testObject2'), new TestRemoteObject('testObject3')];
   let data = rpc.MessageSequence.create();
-  data.writeRemoteObjectArray(a);
-  let b: Array<rpc.IRemoteObject> = new Array(3);
-  data.readRemoteObjectArray(b);
-  hilog.info(0x0000, 'testTag', 'readRemoteObjectArray is ' + b);
+  data.writeRemoteObjectArray(writeArray);
+  let readArray: Array<rpc.IRemoteObject> = new Array(3);
+  data.readRemoteObjectArray(readArray);
+  hilog.info(0x0000, 'testTag', 'readRemoteObjectArray is ' + readArray);
 } catch (error) {
   let e: BusinessError = error as BusinessError;
   hilog.error(0x0000, 'testTag', 'errorCode ' + e.code);
@@ -3243,10 +3242,11 @@ class TestRemoteObject extends rpc.RemoteObject {
 }
 
 try {
-  let a = [new TestRemoteObject('testObject1'), new TestRemoteObject('testObject2'), new TestRemoteObject('testObject3')];
+  let writeArray = [new TestRemoteObject('testObject1'), new TestRemoteObject('testObject2'), new TestRemoteObject('testObject3')];
   let data = rpc.MessageSequence.create();
-  let b = data.readRemoteObjectArray();
-  hilog.info(0x0000, 'testTag', 'readRemoteObjectArray is ' + b);
+  data.writeRemoteObjectArray(writeArray);
+  let readArray = data.readRemoteObjectArray();
+  hilog.info(0x0000, 'testTag', 'readRemoteObjectArray is ' + readArray);
 } catch (error) {
   let e: BusinessError = error as BusinessError;
   hilog.error(0x0000, 'testTag', 'errorCode ' + e.code);
@@ -3394,7 +3394,7 @@ try {
 
 writeFileDescriptor(fd: number): void
 
-写入文件描述符到MessageSequence。 调用此方法后，文件描述符会被封装并通过Binder机制跨进程传递。接收端可通过readFileDescriptor获取文件描述符并进行文件操作。
+写入文件描述符到MessageSequence。 调用此方法后，文件描述符会被封装并通过Binder机制跨进程传递。接收端可通过[readFileDescriptor()](#readfiledescriptor9)获取文件描述符并进行文件操作。
 
 - 文件描述符通过Binder的FD传递机制跨进程传输。
 - 接收端获得的是映射后的新文件描述符。
@@ -3402,7 +3402,7 @@ writeFileDescriptor(fd: number): void
 - 支持普通文件、管道、socket等多种描述符。
 - 文件描述符必须是有效的、已打开的描述符。
 - 写入后原描述符仍然有效，需要业务自行管理。
-- 建议使用dupFileDescriptor复制后再传递。
+- 建议使用[dupFileDescriptor()](#dupfiledescriptor9)复制后再传递。
 - 传递后接收端应及时使用，避免资源浪费。
 - 读取后建议及时关闭，防止资源泄漏。
 
@@ -3412,7 +3412,7 @@ writeFileDescriptor(fd: number): void
 
   | 参数名 | 类型   | 必填 | 说明         |
   | ------ | ------ | ---- | ------------ |
-  | fd     | number | 是   | 文件描述符，通常通过文件操作接口（如fileIo.open）获取。 |
+  | fd     | number | 是   | 文件描述符，通常通过文件操作接口（如fileIo.open()）获取。 |
 
 **错误码：**
 
@@ -3447,9 +3447,9 @@ try {
 
 readFileDescriptor(): number
 
-从MessageSequence中读取文件描述符。接收端读取到的是映射后的新文件描述符编号，与发送端写入的描述符编号不同，但指向同一个文件资源。读取后建议及时使用并关闭，防止资源泄漏。如需长期使用，可调用dupFileDescriptor复制描述符。
+从MessageSequence中读取文件描述符。接收端读取到的是映射后的新文件描述符编号，与发送端写入的描述符编号不同，但指向同一个文件资源。读取后建议及时使用并关闭，防止资源泄漏。如需长期使用，可调用[dupFileDescriptor()](#dupfiledescriptor9)复制描述符。
 
-- 必须与[writeFileDescriptor](#writefiledescriptor9)配对使用。
+- 必须与[writeFileDescriptor()](#writefiledescriptor9)配对使用。
 - 不要依赖源端的fd编号。
 - 读取后需要管理生命周期。
 - 建议及时使用避免资源浪费。
@@ -3500,12 +3500,12 @@ writeAshmem(ashmem: Ashmem): void
 将指定的匿名共享对象写入此MessageSequence。
 
 - 创建Ashmem对象：Ashmem.create()。
-- 映射内存并写入数据：[mapReadWriteAshmem](#mapreadwriteashmem9) + [writeDataToAshmem](#writedatatoashmem11)。
+- 映射内存并写入数据：[mapReadWriteAshmem()](#mapreadwriteashmem9) + [writeDataToAshmem()](#writedatatoashmem11)。
 - 将Ashmem写入MessageSequence：writeAshmem()。
-- 接收端读取Ashmem：[readAshmem](#readashmem9)。
+- 接收端读取Ashmem：[readAshmem()](#readashmem9)。
 - 接收端映射内存并读取数据：mapReadWriteAshmem() + readDataFromAshmem()。
 - 此方法与readAshmem()方法配对使用。
-- 调用顺序：writeAshmem() → 传输MessageSequence → [readAshmem](#readashmem9) → [mapReadWriteAshmem](#mapreadwriteashmem9) → [readDataFromAshmem](#readdatafromashmem11)。
+- 调用顺序：writeAshmem() → 传输MessageSequence → [readAshmem()](#readashmem9) → [mapReadWriteAshmem()](#mapreadwriteashmem9) → [readDataFromAshmem()](#readdatafromashmem11)。
 - 使用前需先创建Ashmem对象并写入数据。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
@@ -3559,11 +3559,11 @@ try {
 
 readAshmem(): Ashmem
 
-从MessageSequence读取匿名共享对象。使用前需先调用[mapReadWriteAshmem](#mapreadwriteashmem9)方法进行内存映射。
+从MessageSequence读取匿名共享对象。使用前需先调用[mapReadWriteAshmem()](#mapreadwriteashmem9)方法进行内存映射。
 
 - readAshmem()获取对象。
-- [mapReadWriteAshmem](#mapreadwriteashmem9)映射内存。
-- [readDataFromAshmem](#readdatafromashmem11)读取数据。
+- [mapReadWriteAshmem()](#mapreadwriteashmem9)映射内存。
+- [readDataFromAshmem()](#readdatafromashmem11)读取数据。
 - unmapAshmem()取消映射。
 - closeAshmem()关闭对象。
 - 必须先映射才能读取数据。
@@ -3576,7 +3576,7 @@ readAshmem(): Ashmem
 
 | 类型   | 说明               |
 | ------ | ------------------ |
-| [Ashmem](#ashmem8) | 返回匿名共享对象，用于跨进程共享内存数据。读取数据前需先调用[mapReadWriteAshmem](#mapreadwriteashmem9)方法进行内存映射。 |
+| [Ashmem](#ashmem8) | 返回匿名共享对象，用于跨进程共享内存数据。读取数据前需先调用[mapReadWriteAshmem()](#mapreadwriteashmem9)方法进行内存映射。 |
 
 **错误码：**
 
@@ -3666,7 +3666,7 @@ writeRawData(rawData: number[], size: number): void
 
 > **说明：**
 >
-> 从API version 9 开始支持，API version 11 开始废弃，建议使用[writeRawDataBuffer](#writerawdatabuffer11)替代。
+> 从API version 9 开始支持，API version 11 开始废弃，建议使用[writeRawDataBuffer()](#writerawdatabuffer11)替代。
 >
 > 该接口是一次性接口，不允许在一次parcel通信中多次调用该接口。
 >
@@ -3769,7 +3769,7 @@ readRawData(size: number): number[]
 
 > **说明：**
 >
-> 从API version 9 开始支持，API version 11 开始废弃，建议使用[readRawDataBuffer](#readrawdatabuffer11)替代。
+> 从API version 9 开始支持，API version 11 开始废弃，建议使用[readRawDataBuffer()](#readrawdatabuffer11)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -3825,7 +3825,7 @@ readRawDataBuffer(size: number): ArrayBuffer
 - 需与写入时的数据大小匹配。
 - 该接口是一次性接口，不允许在一次parcel通信中多次调用。
 - 大数据量传输时注意系统资源占用。
-- 必须与[writeRawDataBuffer](#writerawdatabuffer11)配对使用。
+- 必须与[writeRawDataBuffer()](#writerawdatabuffer11)配对使用。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -3883,9 +3883,9 @@ writeArrayBuffer(buf: ArrayBuffer, typeCode: TypeCode): void
 将ArrayBuffer类型数据写入MessageSequence对象。
 
 
-- 此方法与[readArrayBuffer](#readarraybuffer12)方法配对使用。
+- 此方法与[readArrayBuffer()](#readarraybuffer12)方法配对使用。
 - 写入的typeCode必须与读取的typeCode一致，否则会导致数据异常。
-- 调用顺序：先调用writeArrayBuffer()写入数据 → 再调用[readArrayBuffer](#readarraybuffer12)读取数据。
+- 调用顺序：先调用writeArrayBuffer()写入数据 → 再调用[readArrayBuffer()](#readarraybuffer12)读取数据。
 - typeCode参数决定了数据的写入和读取方式。
 - 读写typeCode不匹配会导致数据解析错误。
 - 必须根据实际数据类型选择正确的[TypeCode](#typecode12)枚举值。
@@ -3937,7 +3937,7 @@ readArrayBuffer(typeCode: TypeCode): ArrayBuffer
 
 从MessageSequence读取ArrayBuffer类型数据。
 
-- 必须与[writeArrayBuffer](#writearraybuffer12)配对使用。
+- 必须与[writeArrayBuffer()](#writearraybuffer12)配对使用。
 - 读取typeCode必须与写入typeCode一致，顺序必须匹配。
 - typeCode必须正确匹配，不匹配会导致数据异常或错误，建议根据业务类型选择合适的[TypeCode](#typecode12)。
 
@@ -4008,7 +4008,7 @@ static create(): MessageParcel
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[create](#create9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[create()](#create9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -4044,7 +4044,7 @@ reclaim(): void
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[reclaim](#reclaim9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[reclaim()](#reclaim9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -4071,7 +4071,7 @@ writeRemoteObject(object: IRemoteObject): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeRemoteObject](#writeremoteobject9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeRemoteObject()](#writeremoteobject9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -4121,7 +4121,7 @@ readRemoteObject(): IRemoteObject
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readRemoteObject](#readremoteobject9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readRemoteObject()](#readremoteobject9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -4168,7 +4168,7 @@ writeInterfaceToken(token: string): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeInterfaceToken](#writeinterfacetoken9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeInterfaceToken()](#writeinterfacetoken9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -4193,7 +4193,7 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 
 try {
   let data = rpc.MessageParcel.create();
-  let result = data.writeInterfaceToken('aaa');
+  let result = data.writeInterfaceToken('com.example.test.IRemoteObject');
   hilog.info(0x0000, 'testTag', 'RpcServer: writeInterfaceToken is ' + result);
 } catch (error) {
   hilog.error(0x0000, 'testTag', 'error ' + error);
@@ -4208,7 +4208,7 @@ readInterfaceToken(): string
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readInterfaceToken](#readinterfacetoken9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readInterfaceToken()](#readinterfacetoken9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -4227,7 +4227,7 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 
 try {
   let data = rpc.MessageParcel.create();
-  let result = data.writeInterfaceToken('aaa');
+  data.writeInterfaceToken('com.example.test.IRemoteObject');
   let interfaceToken = data.readInterfaceToken();
   hilog.info(0x0000, 'testTag', 'RpcServer: interfaceToken is ' + interfaceToken);
 } catch (error) {
@@ -4243,7 +4243,7 @@ getSize(): number
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[getSize](#getsize9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[getSize()](#getsize9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -4278,7 +4278,7 @@ getCapacity(): number
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[getCapacity](#getcapacity9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[getCapacity()](#getcapacity9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -4312,7 +4312,7 @@ setSize(size: number): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[setSize](#setsize9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[setSize()](#setsize9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -4337,8 +4337,8 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 
 try {
   let data = rpc.MessageParcel.create();
-  let setSize = data.setSize(16);
-  hilog.info(0x0000, 'testTag', 'setSize is ' + setSize);
+  let result = data.setSize(16);
+  hilog.info(0x0000, 'testTag', 'result is ' + result);
 } catch (error) {
   hilog.error(0x0000, 'testTag', 'error ' + error);
 }
@@ -4352,7 +4352,7 @@ setCapacity(size: number): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[setCapacity](#setcapacity9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[setCapacity()](#setcapacity9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -4392,7 +4392,7 @@ getWritableBytes(): number
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[getWritableBytes](#getwritablebytes9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[getWritableBytes()](#getwritablebytes9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -4412,8 +4412,8 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 try {
   let data = rpc.MessageParcel.create();
   data.writeInt(1);
-  let getWritableBytes = data.getWritableBytes();
-  hilog.info(0x0000, 'testTag', 'RpcServer: getWritableBytes is ' + getWritableBytes);
+  let result = data.getWritableBytes();
+  hilog.info(0x0000, 'testTag', 'result is ' + result);
 } catch (error) {
   hilog.error(0x0000, 'testTag', 'error ' + error);
 }
@@ -4427,7 +4427,7 @@ getReadableBytes(): number
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[getReadableBytes](#getreadablebytes9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[getReadableBytes()](#getreadablebytes9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -4462,7 +4462,7 @@ getReadPosition(): number
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[getReadPosition](#getreadposition9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[getReadPosition()](#getreadposition9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -4496,7 +4496,7 @@ getWritePosition(): number
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[getWritePosition](#getwriteposition9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[getWritePosition()](#getwriteposition9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -4531,7 +4531,7 @@ rewindRead(pos: number): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[rewindRead](#rewindread9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[rewindRead()](#rewindread9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -4576,7 +4576,7 @@ rewindWrite(pos: number): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[rewindWrite](#rewindwrite9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[rewindWrite()](#rewindwrite9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -4619,7 +4619,7 @@ writeByte(val: number): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeByte](#writebyte9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeByte()](#writebyte9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -4659,7 +4659,7 @@ readByte(): number
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readByte](#readbyte9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readByte()](#readbyte9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -4695,7 +4695,7 @@ writeShort(val: number): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeShort](#writeshort9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeShort()](#writeshort9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -4735,7 +4735,7 @@ readShort(): number
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readShort](#readshort9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readShort()](#readshort9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -4771,7 +4771,7 @@ writeInt(val: number): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeInt](#writeint9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeInt()](#writeint9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -4811,7 +4811,7 @@ readInt(): number
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readInt](#readint9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readInt()](#readint9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -4847,7 +4847,7 @@ writeLong(val: number): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeLong](#writelong9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeLong()](#writelong9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -4887,7 +4887,7 @@ readLong(): number
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readLong](#readlong9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readLong()](#readlong9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -4923,7 +4923,7 @@ writeFloat(val: number): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeFloat](#writefloat9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeFloat()](#writefloat9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -4963,7 +4963,7 @@ readFloat(): number
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readFloat](#readfloat9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readFloat()](#readfloat9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -4999,7 +4999,7 @@ writeDouble(val: number): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeDouble](#writedouble9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeDouble()](#writedouble9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -5039,7 +5039,7 @@ readDouble(): number
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readDouble](#readdouble9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readDouble()](#readdouble9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -5075,7 +5075,7 @@ writeBoolean(val: boolean): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeBoolean](#writeboolean9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeBoolean()](#writeboolean9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -5115,7 +5115,7 @@ readBoolean(): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readBoolean](#readboolean9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readBoolean()](#readboolean9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -5151,7 +5151,7 @@ writeChar(val: number): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeChar](#writechar9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeChar()](#writechar9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -5191,7 +5191,7 @@ readChar(): number
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readChar](#readchar9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readChar()](#readchar9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -5227,7 +5227,7 @@ writeString(val: string): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeString](#writestring9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeString()](#writestring9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -5267,7 +5267,7 @@ readString(): string
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readString](#readstring9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readString()](#readstring9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -5303,7 +5303,7 @@ writeSequenceable(val: Sequenceable): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeParcelable](#writeparcelable9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeParcelable()](#writeparcelable9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -5363,7 +5363,7 @@ readSequenceable(dataIn: Sequenceable): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readParcelable](#readparcelable9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readParcelable()](#readparcelable9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -5426,7 +5426,7 @@ writeByteArray(byteArray: number[]): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeByteArray](#writebytearray9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeByteArray()](#writebytearray9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -5467,7 +5467,7 @@ readByteArray(dataIn: number[]): void
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readByteArray](#readbytearray9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readByteArray()](#readbytearray9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -5504,7 +5504,7 @@ readByteArray(): number[]
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readByteArray](#readbytearray9-1)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readByteArray()](#readbytearray9-1)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -5541,7 +5541,7 @@ writeShortArray(shortArray: number[]): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeShortArray](#writeshortarray9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeShortArray()](#writeshortarray9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -5581,7 +5581,7 @@ readShortArray(dataIn: number[]): void
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readShortArray](#readshortarray9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readShortArray()](#readshortarray9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -5618,7 +5618,7 @@ readShortArray(): number[]
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readShortArray](#readshortarray9-1)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readShortArray()](#readshortarray9-1)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -5654,7 +5654,7 @@ writeIntArray(intArray: number[]): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeIntArray](#writeintarray9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeIntArray()](#writeintarray9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -5694,7 +5694,7 @@ readIntArray(dataIn: number[]): void
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readIntArray](#readintarray9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readIntArray()](#readintarray9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -5731,7 +5731,7 @@ readIntArray(): number[]
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readIntArray](#readintarray9-1)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readIntArray()](#readintarray9-1)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -5767,7 +5767,7 @@ writeLongArray(longArray: number[]): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeLongArray](#writelongarray9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeLongArray()](#writelongarray9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -5807,7 +5807,7 @@ readLongArray(dataIn: number[]): void
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readLongArray](#readlongarray9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readLongArray()](#readlongarray9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -5844,7 +5844,7 @@ readLongArray(): number[]
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readLongArray](#readlongarray9-1)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readLongArray()](#readlongarray9-1)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -5880,7 +5880,7 @@ writeFloatArray(floatArray: number[]): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeFloatArray](#writefloatarray9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeFloatArray()](#writefloatarray9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -5920,7 +5920,7 @@ readFloatArray(dataIn: number[]): void
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readFloatArray](#readfloatarray9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readFloatArray()](#readfloatarray9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -5957,7 +5957,7 @@ readFloatArray(): number[]
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readFloatArray](#readfloatarray9-1)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readFloatArray()](#readfloatarray9-1)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -5993,7 +5993,7 @@ writeDoubleArray(doubleArray: number[]): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeDoubleArray](#writedoublearray9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeDoubleArray()](#writedoublearray9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -6033,7 +6033,7 @@ readDoubleArray(dataIn: number[]): void
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readDoubleArray](#readdoublearray9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readDoubleArray()](#readdoublearray9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -6070,7 +6070,7 @@ readDoubleArray(): number[]
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readDoubleArray](#readdoublearray9-1)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readDoubleArray()](#readdoublearray9-1)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -6106,7 +6106,7 @@ writeBooleanArray(booleanArray: boolean[]): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeBooleanArray](#writebooleanarray9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeBooleanArray()](#writebooleanarray9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -6146,7 +6146,7 @@ readBooleanArray(dataIn: boolean[]): void
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readBooleanArray](#readbooleanarray9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readBooleanArray()](#readbooleanarray9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -6183,7 +6183,7 @@ readBooleanArray(): boolean[]
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readBooleanArray](#readbooleanarray9-1)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readBooleanArray()](#readbooleanarray9-1)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -6219,7 +6219,7 @@ writeCharArray(charArray: number[]): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeCharArray](#writechararray9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeCharArray()](#writechararray9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -6259,7 +6259,7 @@ readCharArray(dataIn: number[]): void
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readCharArray](#readchararray9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readCharArray()](#readchararray9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -6296,7 +6296,7 @@ readCharArray(): number[]
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readCharArray](#readchararray9-1)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readCharArray()](#readchararray9-1)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -6332,7 +6332,7 @@ writeStringArray(stringArray: string[]): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeStringArray](#writestringarray9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeStringArray()](#writestringarray9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -6372,7 +6372,7 @@ readStringArray(dataIn: string[]): void
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readStringArray](#readstringarray9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readStringArray()](#readstringarray9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -6409,7 +6409,7 @@ readStringArray(): string[]
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readStringArray](#readstringarray9-1)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[readStringArray()](#readstringarray9-1)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -6445,7 +6445,7 @@ writeNoException(): void
 
 > **说明：**
 >
-> 从API version 8 开始支持，API version 9 开始废弃，建议使用[writeNoException](#writenoexception9)替代。
+> 从API version 8 开始支持，API version 9 开始废弃，建议使用[writeNoException()](#writenoexception9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -6456,11 +6456,6 @@ writeNoException(): void
 import { rpc } from '@kit.IPCKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
-class MyDeathRecipient implements rpc.DeathRecipient {
-  onRemoteDied() {
-    hilog.info(0x0000, 'testTag', 'server died');
-  }
-}
 class TestRemoteObject extends rpc.RemoteObject {
   constructor(descriptor: string) {
     super(descriptor);
@@ -6487,7 +6482,7 @@ readException(): void
 
 > **说明：**
 >
-> 从API version 8 开始支持，API version 9 开始废弃，建议使用[readException](#readexception9)替代。
+> 从API version 8 开始支持，API version 9 开始废弃，建议使用[readException()](#readexception9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -6527,7 +6522,6 @@ let want: Want = {
 // FA模型使用此方法连接服务
 // FA.connectAbility(want,connect);
 
-// 建立连接后返回的Id需要保存下来，在解绑服务时需要作为参数传入
 let context: common.UIAbilityContext = this.getUIContext().getHostContext(); // UIAbilityContext
 // 建立连接后返回的Id需要保存下来，在解绑服务时需要作为参数传入
 let connectionId = context.connectServiceExtensionAbility(want, connect);
@@ -6578,7 +6572,7 @@ writeSequenceableArray(sequenceableArray: Sequenceable[]): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeParcelableArray](#writeparcelablearray9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[writeParcelableArray()](#writeparcelablearray9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -6624,9 +6618,9 @@ try {
   let sequenceable = new MySequenceable(1, 'aaa');
   let sequenceable2 = new MySequenceable(2, 'bbb');
   let sequenceable3 = new MySequenceable(3, 'ccc');
-  let a = [sequenceable, sequenceable2, sequenceable3];
+  let writeArray = [sequenceable, sequenceable2, sequenceable3];
   let data = rpc.MessageParcel.create();
-  let result = data.writeSequenceableArray(a);
+  let result = data.writeSequenceableArray(writeArray);
   hilog.info(0x0000, 'testTag', 'writeSequenceableArray is ' + result);
 } catch (error) {
   hilog.error(0x0000, 'testTag', 'error ' + error);
@@ -6641,7 +6635,7 @@ readSequenceableArray(sequenceableArray: Sequenceable[]): void
 
 > **说明：**
 >
-> 从API version 8 开始支持，API version 9 开始废弃，建议使用[readParcelableArray](#readparcelablearray9)替代。
+> 从API version 8 开始支持，API version 9 开始废弃，建议使用[readParcelableArray()](#readparcelablearray9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -6681,12 +6675,12 @@ try {
   let sequenceable = new MySequenceable(1, 'aaa');
   let sequenceable2 = new MySequenceable(2, 'bbb');
   let sequenceable3 = new MySequenceable(3, 'ccc');
-  let a = [sequenceable, sequenceable2, sequenceable3];
+  let writeArray = [sequenceable, sequenceable2, sequenceable3];
   let data = rpc.MessageParcel.create();
-  let result = data.writeSequenceableArray(a);
+  let result = data.writeSequenceableArray(writeArray);
   hilog.info(0x0000, 'testTag', 'writeSequenceableArray is ' + result);
-  let b = [new MySequenceable(0, ''), new MySequenceable(0, ''), new MySequenceable(0, '')];
-  data.readSequenceableArray(b);
+  let readArray = [new MySequenceable(0, ''), new MySequenceable(0, ''), new MySequenceable(0, '')];
+  data.readSequenceableArray(readArray);
 } catch (error) {
   hilog.error(0x0000, 'testTag', 'error ' + error);
 }
@@ -6700,7 +6694,7 @@ writeRemoteObjectArray(objectArray: IRemoteObject[]): boolean
 
 > **说明：**
 >
-> 从API version 8 开始支持，API version 9 开始废弃，建议使用[writeRemoteObjectArray](#writeremoteobjectarray9)替代。
+> 从API version 8 开始支持，API version 9 开始废弃，建议使用[writeRemoteObjectArray()](#writeremoteobjectarray9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -6735,9 +6729,9 @@ class TestRemoteObject extends rpc.RemoteObject {
 }
 
 try {
-  let a = [new TestRemoteObject('testObject1'), new TestRemoteObject('testObject2'), new TestRemoteObject('testObject3')];
+  let writeArray = [new TestRemoteObject('testObject1'), new TestRemoteObject('testObject2'), new TestRemoteObject('testObject3')];
   let data = rpc.MessageParcel.create();
-  let result = data.writeRemoteObjectArray(a);
+  let result = data.writeRemoteObjectArray(writeArray);
   hilog.info(0x0000, 'testTag', 'writeRemoteObjectArray is ' + result);
 } catch (error) {
   hilog.error(0x0000, 'testTag', 'error ' + error);
@@ -6752,7 +6746,7 @@ readRemoteObjectArray(objects: IRemoteObject[]): void
 
 > **说明：**
 >
-> 从API version 8 开始支持，API version 9 开始废弃，建议使用[readRemoteObjectArray](#readremoteobjectarray9)替代。
+> 从API version 8 开始支持，API version 9 开始废弃，建议使用[readRemoteObjectArray()](#readremoteobjectarray9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -6781,13 +6775,13 @@ class TestRemoteObject extends rpc.RemoteObject {
 }
 
 try {
-  let a = [new TestRemoteObject('testObject1'), new TestRemoteObject('testObject2'),
+  let writeArray = [new TestRemoteObject('testObject1'), new TestRemoteObject('testObject2'),
     new TestRemoteObject('testObject3')];
   let data = rpc.MessageParcel.create();
-  data.writeRemoteObjectArray(a);
-  let b: Array<rpc.IRemoteObject> = new Array(3);
-  data.readRemoteObjectArray(b);
-  hilog.info(0x0000, 'testTag', 'readRemoteObjectArray is ' + b);
+  data.writeRemoteObjectArray(writeArray);
+  let readArray: Array<rpc.IRemoteObject> = new Array(3);
+  data.readRemoteObjectArray(readArray);
+  hilog.info(0x0000, 'testTag', 'readRemoteObjectArray is ' + readArray);
 } catch (error) {
   hilog.error(0x0000, 'testTag', 'error ' + error);
 }
@@ -6801,7 +6795,7 @@ readRemoteObjectArray(): IRemoteObject[]
 
 > **说明：**
 >
-> 从API version 8 开始支持，API version 9 开始废弃，建议使用[readRemoteObjectArray](#readremoteobjectarray9)替代。
+> 从API version 8 开始支持，API version 9 开始废弃，建议使用[readRemoteObjectArray()](#readremoteobjectarray9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -6830,13 +6824,13 @@ class TestRemoteObject extends rpc.RemoteObject {
 }
 
 try {
-  let a = [new TestRemoteObject('testObject1'), new TestRemoteObject('testObject2'),
+  let writeArray = [new TestRemoteObject('testObject1'), new TestRemoteObject('testObject2'),
     new TestRemoteObject('testObject3')];
   let data = rpc.MessageParcel.create();
-  let result = data.writeRemoteObjectArray(a);
-  hilog.info(0x0000, 'testTag', 'readRemoteObjectArray is ' + result);
-  let b = data.readRemoteObjectArray();
-  hilog.info(0x0000, 'testTag', 'readRemoteObjectArray is ' + b);
+  let result = data.writeRemoteObjectArray(writeArray);
+  hilog.info(0x0000, 'testTag', 'writeRemoteObjectArray is ' + result);
+  let readArray = data.readRemoteObjectArray();
+  hilog.info(0x0000, 'testTag', 'readRemoteObjectArray is ' + readArray);
 } catch (error) {
   hilog.error(0x0000, 'testTag', 'error ' + error);
 }
@@ -6850,7 +6844,7 @@ static closeFileDescriptor(fd: number): void
 
 > **说明：**
 >
-> 从API version 8 开始支持，API version 9 开始废弃，建议使用[closeFileDescriptor](#closefiledescriptor9)替代。
+> 从API version 8 开始支持，API version 9 开始废弃，建议使用[closeFileDescriptor()](#closefiledescriptor9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -6885,7 +6879,7 @@ static dupFileDescriptor(fd: number) :number
 
 > **说明：**
 >
-> 从API version 8 开始支持，API version 9 开始废弃，建议使用[dupFileDescriptor](#dupfiledescriptor9)替代。
+> 从API version 8 开始支持，API version 9 开始废弃，建议使用[dupFileDescriptor()](#dupfiledescriptor9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -6926,7 +6920,7 @@ containFileDescriptors(): boolean
 
 > **说明：**
 >
-> 从API version 8 开始支持，API version 9 开始废弃，建议使用[containFileDescriptors](#containfiledescriptors9)替代。
+> 从API version 8 开始支持，API version 9 开始废弃，建议使用[containFileDescriptors()](#containfiledescriptors9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -6965,7 +6959,7 @@ writeFileDescriptor(fd: number): boolean
 
 > **说明：**
 >
-> 从API version 8 开始支持，API version 9 开始废弃，建议使用[writeFileDescriptor](#writefiledescriptor9)替代。
+> 从API version 8 开始支持，API version 9 开始废弃，建议使用[writeFileDescriptor()](#writefiledescriptor9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -7008,7 +7002,7 @@ readFileDescriptor(): number
 
 > **说明：**
 >
-> 从API version 8 开始支持，API version 9 开始废弃，建议使用[readFileDescriptor](#readfiledescriptor9)替代。
+> 从API version 8 开始支持，API version 9 开始废弃，建议使用[readFileDescriptor()](#readfiledescriptor9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -7046,7 +7040,7 @@ writeAshmem(ashmem: Ashmem): boolean
 
 > **说明：**
 >
-> 从API version 8 开始支持，API version 9 开始废弃，建议使用[writeAshmem](#writeashmem9)替代。
+> 从API version 8 开始支持，API version 9 开始废弃，建议使用[writeAshmem()](#writeashmem9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -7087,7 +7081,7 @@ readAshmem(): Ashmem
 
 > **说明：**
 >
-> 从API version 8 开始支持，API version 9 开始废弃，建议使用[readAshmem](#readashmem9)替代。
+> 从API version 8 开始支持，API version 9 开始废弃，建议使用[readAshmem()](#readashmem9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -7124,7 +7118,7 @@ getRawDataCapacity(): number
 
 > **说明：**
 >
-> 从API version 8 开始支持，API version 9 开始废弃，建议使用[getRawDataCapacity](#getrawdatacapacity9)替代。
+> 从API version 8 开始支持，API version 9 开始废弃，建议使用[getRawDataCapacity()](#getrawdatacapacity9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -7158,7 +7152,7 @@ writeRawData(rawData: number[], size: number): boolean
 
 > **说明：**
 >
-> 从API version 8 开始支持，API version 9 开始废弃，建议使用[writeRawDataBuffer](#writerawdatabuffer11)替代。
+> 从API version 8 开始支持，API version 9 开始废弃，建议使用[writeRawDataBuffer()](#writerawdatabuffer11)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -7200,7 +7194,7 @@ readRawData(size: number): number[]
 
 > **说明：**
 >
-> 从API version 8 开始支持，API version 9 开始废弃，建议使用[readRawDataBuffer](#readrawdatabuffer11)替代。
+> 从API version 8 开始支持，API version 9 开始废弃，建议使用[readRawDataBuffer()](#readrawdatabuffer11)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -7373,7 +7367,7 @@ marshalling(dataOut: MessageParcel): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[marshalling](#marshalling9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[marshalling()](#marshalling9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -7436,7 +7430,7 @@ unmarshalling(dataIn: MessageParcel): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[unmarshalling](#unmarshalling9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[unmarshalling()](#unmarshalling9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -7560,7 +7554,6 @@ let want: Want  = {
 // FA模型使用此方法连接服务
 // FA.connectAbility(want,connect);
 
-// 建立连接后返回的Id需要保存下来，在解绑服务时需要作为参数传入
 let context: common.UIAbilityContext = this.getUIContext().getHostContext(); // UIAbilityContext
 // 建立连接后返回的Id需要保存下来，在解绑服务时需要作为参数传入
 let connectionId = context.connectServiceExtensionAbility(want, connect);
@@ -7587,7 +7580,7 @@ if (proxy != undefined) {
 
 ## DeathRecipient
 
-用于订阅远端对象的死亡通知。当被订阅该通知的远端对象死亡时，本端可收到消息，调用[onRemoteDied](#onremotedied)接口。远端对象死亡可以为远端对象所在进程死亡，远端对象所在设备关机或重启，当远端对象与本端对象属于不同设备时，也可为远端对象离开组网时。
+用于订阅远端对象的死亡通知。当被订阅该通知的远端对象死亡时，本端可收到消息，调用[onRemoteDied()](#onremotedied)接口。远端对象死亡可以为远端对象所在进程死亡，远端对象所在设备关机或重启，当远端对象与本端对象属于不同设备时，也可为远端对象离开组网时。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -7699,7 +7692,7 @@ queryLocalInterface(descriptor: string): IRemoteBroker
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[getLocalInterface](#getlocalinterface9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[getLocalInterface()](#getlocalinterface9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -7723,7 +7716,7 @@ sendRequest(code: number, data: MessageParcel, reply: MessageParcel, options: Me
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[sendMessageRequest](#sendmessagerequest9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[sendMessageRequest()](#sendmessagerequest9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -7781,7 +7774,7 @@ sendRequest(code: number, data: MessageParcel, reply: MessageParcel, options: Me
 
 > **说明：**
 >
-> 从API version 8 开始支持，API version 9 开始废弃，建议使用[sendMessageRequest](#sendmessagerequest9)替代。
+> 从API version 8 开始支持，API version 9 开始废弃，建议使用[sendMessageRequest()](#sendmessagerequest9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -7834,7 +7827,7 @@ sendRequest(code: number, data: MessageParcel, reply: MessageParcel, options: Me
 
 > **说明：**
 >
-> 从API version 8 开始支持，API version 9 开始废弃，建议使用[sendMessageRequest](#sendmessagerequest9-1)替代。
+> 从API version 8 开始支持，API version 9 开始废弃，建议使用[sendMessageRequest()](#sendmessagerequest9-1)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -7881,7 +7874,7 @@ addDeathRecipient(recipient: DeathRecipient, flags: number): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[registerDeathRecipient](#registerdeathrecipient9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[registerDeathRecipient()](#registerdeathrecipient9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -7931,7 +7924,7 @@ removeDeathRecipient(recipient: DeathRecipient, flags: number): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[unregisterDeathRecipient](#unregisterdeathrecipient9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[unregisterDeathRecipient()](#unregisterdeathrecipient9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -7978,7 +7971,7 @@ getInterfaceDescriptor(): string
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[getDescriptor](#getdescriptor9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[getDescriptor()](#getdescriptor9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -8028,7 +8021,7 @@ sendRequest(code: number, data: MessageParcel, reply: MessageParcel, options: Me
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 8 开始废弃，建议使用[sendMessageRequest](#sendmessagerequest9-2)替代。
+> 从API version 7 开始支持，API version 8 开始废弃，建议使用[sendMessageRequest()](#sendmessagerequest9-2)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -8083,7 +8076,6 @@ let want: Want = {
 // FA模型使用此方法连接服务
 // FA.connectAbility(want,connect);
 
-// 建立连接后返回的Id需要保存下来，在解绑服务时需要作为参数传入
 let context: common.UIAbilityContext = this.getUIContext().getHostContext(); // UIAbilityContext
 // 建立连接后返回的Id需要保存下来，在解绑服务时需要作为参数传入
 let connectionId = context.connectServiceExtensionAbility(want, connect);
@@ -8187,7 +8179,6 @@ let want: Want = {
 // FA模型使用此方法连接服务
 // FA.connectAbility(want,connect);
 
-// 建立连接后返回的Id需要保存下来，在解绑服务时需要作为参数传入
 let context: common.UIAbilityContext = this.getUIContext().getHostContext(); // UIAbilityContext
 // 建立连接后返回的Id需要保存下来，在解绑服务时需要作为参数传入
 let connectionId = context.connectServiceExtensionAbility(want, connect);
@@ -8238,7 +8229,7 @@ sendRequest(code: number, data: MessageParcel, reply: MessageParcel, options: Me
 
 > **说明：**
 >
-> 从API version 8 开始支持，API version 9 开始废弃，建议使用[sendMessageRequest](#sendmessagerequest9-2)替代。
+> 从API version 8 开始支持，API version 9 开始废弃，建议使用[sendMessageRequest()](#sendmessagerequest9-2)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -8293,7 +8284,6 @@ let want: Want = {
 // FA模型使用此方法连接服务
 // FA.connectAbility(want,connect);
 
-// 建立连接后返回的Id需要保存下来，在解绑服务时需要作为参数传入
 let context: common.UIAbilityContext = this.getUIContext().getHostContext(); // UIAbilityContext
 // 建立连接后返回的Id需要保存下来，在解绑服务时需要作为参数传入
 let connectionId = context.connectServiceExtensionAbility(want, connect);
@@ -8342,7 +8332,7 @@ try {
 
 sendMessageRequest(code: number, data: MessageSequence, reply: MessageSequence, options: MessageOption, callback: AsyncCallback&lt;RequestResult&gt;): void
 
-以同步或异步方式向对端进程发送MessageSequence消息。使用callback异步回调。如果为选项设置了异步模式，则立即收到回调，reply报文里没有内容，具体回复需要在业务侧的回调中获取。如果为选项设置了同步模式，将在[sendMessageRequest](#sendmessagerequest9)返回后、服务端处理请求完成时执行回调，回调中可读取[RequestResult](#requestresult9)获取服务端返回的数据。
+以同步或异步方式向对端进程发送MessageSequence消息。使用callback异步回调。如果为选项设置了异步模式，则立即收到回调，reply报文里没有内容，具体回复需要在业务侧的回调中获取。如果为选项设置了同步模式，将在[sendMessageRequest()](#sendmessagerequest9)返回后、服务端处理请求完成时执行回调，回调中可读取[RequestResult](#requestresult9)获取服务端返回的数据。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -8372,7 +8362,7 @@ sendRequest(code: number, data: MessageParcel, reply: MessageParcel, options: Me
 
 > **说明：**
 >
-> 从API version 8 开始支持，API version 9 开始废弃，建议使用[sendMessageRequest](#sendmessagerequest9-3)替代。
+> 从API version 8 开始支持，API version 9 开始废弃，建议使用[sendMessageRequest()](#sendmessagerequest9-3)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -8451,7 +8441,6 @@ let want: Want = {
 // FA模型使用此方法连接服务
 // FA.connectAbility(want,connect);
 
-// 建立连接后返回的Id需要保存下来，在解绑服务时需要作为参数传入
 let context: common.UIAbilityContext = this.getUIContext().getHostContext(); // UIAbilityContext
 // 建立连接后返回的Id需要保存下来，在解绑服务时需要作为参数传入
 let connectionId = context.connectServiceExtensionAbility(want, connect);
@@ -8485,7 +8474,7 @@ queryLocalInterface(interface: string): IRemoteBroker
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[getLocalInterface](#getlocalinterface9-1)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[getLocalInterface()](#getlocalinterface9-1)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -8537,7 +8526,6 @@ let want: Want = {
 // FA模型使用此方法连接服务
 // FA.connectAbility(want,connect);
 
-// 建立连接后返回的Id需要保存下来，在解绑服务时需要作为参数传入
 let context: common.UIAbilityContext = this.getUIContext().getHostContext(); // UIAbilityContext
 // 建立连接后返回的Id需要保存下来，在解绑服务时需要作为参数传入
 let connectionId = context.connectServiceExtensionAbility(want, connect);
@@ -8616,7 +8604,6 @@ let want: Want = {
 // FA模型使用此方法连接服务
 // FA.connectAbility(want,connect);
 
-// 建立连接后返回的Id需要保存下来，在解绑服务时需要作为参数传入
 let context: common.UIAbilityContext = this.getUIContext().getHostContext(); // UIAbilityContext
 // 建立连接后返回的Id需要保存下来，在解绑服务时需要作为参数传入
 let connectionId = context.connectServiceExtensionAbility(want, connect);
@@ -8654,7 +8641,7 @@ addDeathRecipient(recipient: DeathRecipient, flags: number): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[registerDeathRecipient](#registerdeathrecipient9-1)类替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[registerDeathRecipient()](#registerdeathrecipient9-1)类替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -8707,7 +8694,6 @@ let want: Want = {
 // FA模型使用此方法连接服务
 // FA.connectAbility(want,connect);
 
-// 建立连接后返回的Id需要保存下来，在解绑服务时需要作为参数传入
 let context: common.UIAbilityContext = this.getUIContext().getHostContext(); // UIAbilityContext
 // 建立连接后返回的Id需要保存下来，在解绑服务时需要作为参数传入
 let connectionId = context.connectServiceExtensionAbility(want, connect);
@@ -8791,7 +8777,6 @@ let want: Want = {
 // FA模型使用此方法连接服务
 // FA.connectAbility(want,connect);
 
-// 建立连接后返回的Id需要保存下来，在解绑服务时需要作为参数传入
 let context: common.UIAbilityContext = this.getUIContext().getHostContext(); // UIAbilityContext
 // 建立连接后返回的Id需要保存下来，在解绑服务时需要作为参数传入
 let connectionId = context.connectServiceExtensionAbility(want, connect);
@@ -8830,7 +8815,7 @@ removeDeathRecipient(recipient: DeathRecipient, flags: number): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[unregisterDeathRecipient](#unregisterdeathrecipient9-1)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[unregisterDeathRecipient()](#unregisterdeathrecipient9-1)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -8883,7 +8868,6 @@ let want: Want = {
 // FA模型使用此方法连接服务
 // FA.connectAbility(want,connect);
 
-// 建立连接后返回的Id需要保存下来，在解绑服务时需要作为参数传入
 let context: common.UIAbilityContext = this.getUIContext().getHostContext(); // UIAbilityContext
 // 建立连接后返回的Id需要保存下来，在解绑服务时需要作为参数传入
 let connectionId = context.connectServiceExtensionAbility(want, connect);
@@ -8967,7 +8951,6 @@ let want: Want = {
 // FA模型使用此方法连接服务
 // FA.connectAbility(want,connect);
 
-// 建立连接后返回的Id需要保存下来，在解绑服务时需要作为参数传入
 let context: common.UIAbilityContext = this.getUIContext().getHostContext(); // UIAbilityContext
 // 建立连接后返回的Id需要保存下来，在解绑服务时需要作为参数传入
 let connectionId = context.connectServiceExtensionAbility(want, connect);
@@ -9000,7 +8983,7 @@ getInterfaceDescriptor(): string
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[getDescriptor](#getdescriptor9-1)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[getDescriptor()](#getdescriptor9-1)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -9046,7 +9029,6 @@ let want: Want = {
 // FA模型使用此方法连接服务
 // FA.connectAbility(want,connect);
 
-// 建立连接后返回的Id需要保存下来，在解绑服务时需要作为参数传入
 let context: common.UIAbilityContext = this.getUIContext().getHostContext(); // UIAbilityContext
 // 建立连接后返回的Id需要保存下来，在解绑服务时需要作为参数传入
 let connectionId = context.connectServiceExtensionAbility(want, connect);
@@ -9115,7 +9097,6 @@ let want: Want = {
 // FA模型使用此方法连接服务
 // FA.connectAbility(want,connect);
 
-// 建立连接后返回的Id需要保存下来，在解绑服务时需要作为参数传入
 let context: common.UIAbilityContext = this.getUIContext().getHostContext(); // UIAbilityContext
 // 建立连接后返回的Id需要保存下来，在解绑服务时需要作为参数传入
 let connectionId = context.connectServiceExtensionAbility(want, connect);
@@ -9147,7 +9128,7 @@ if (proxy != undefined) {
   | ------------- | ------ | ----- | ----- | ------------------------------------------------------------------------ |
   | TF_SYNC       | number | 是    | 否    | 同步调用标识。<br/>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。                                                            |
   | TF_ASYNC      | number | 是    | 否    | 异步调用标识。<br/>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。                                                            |
-  | TF_ACCEPT_FDS | number | 是    | 否    | 指示[sendMessageRequest](#sendmessagerequest9-2)接口可以传递文件描述符。<br/>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。   |
+  | TF_ACCEPT_FDS | number | 是    | 否    | 指示[sendMessageRequest()](#sendmessagerequest9-2)接口可以传递文件描述符。<br/>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。   |
   | TF_WAIT_TIME  | number | 是    | 否    | RPC等待时间（单位：秒），IPC场景下无效。默认等待为8秒（不建议修改等待时间）。<br/>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。 |
 
 ### constructor<sup>9+</sup>
@@ -9171,7 +9152,7 @@ MessageOption构造函数。
 ```ts
 import { rpc } from '@kit.IPCKit';
 
-class TestRemoteObject extends rpc.MessageOption {
+class MyMessageOption extends rpc.MessageOption {
   constructor(async: boolean) {
     super(async);
   }
@@ -9200,7 +9181,7 @@ MessageOption构造函数。
 ```ts
 import { rpc } from '@kit.IPCKit';
 
-class TestRemoteObject extends rpc.MessageOption {
+class MyMessageOption extends rpc.MessageOption {
   constructor(syncFlags?: number,waitTime?: number) {
     super(syncFlags,waitTime);
   }
@@ -9211,7 +9192,7 @@ class TestRemoteObject extends rpc.MessageOption {
 
 isAsync(): boolean
 
-获取[sendMessageRequest](#sendmessagerequest9-2)调用中确定同步或是异步的标志。
+获取[sendMessageRequest()](#sendmessagerequest9-2)调用中确定同步或是异步的标志。
 
 **原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
 
@@ -9241,7 +9222,7 @@ try {
 
 setAsync(isAsync: boolean): void
 
-设置[sendMessageRequest](#sendmessagerequest9-2)调用中确定同步或是异步的标志。
+设置[sendMessageRequest()](#sendmessagerequest9-2)调用中确定同步或是异步的标志。
 
 **原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
 
@@ -9440,7 +9421,7 @@ try {
 
 static getCallingPid(): number
 
-静态方法，获取调用者的PID。此方法由[RemoteObject](#remoteobject)对象在IPC上下文环境（[onRemoteMessageRequest](#onremotemessagerequest9)）中调用，不在则返回本进程的PID。
+静态方法，获取调用者的PID。此方法由[RemoteObject](#remoteobject)对象在IPC上下文环境（[onRemoteMessageRequest()](#onremotemessagerequest9)）中调用，不在则返回本进程的PID。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -9474,7 +9455,7 @@ class Stub extends rpc.RemoteObject {
 
 static getCallingUid(): number
 
-静态方法，获取调用者的UID。此方法由[RemoteObject](#remoteobject)对象在IPC上下文环境（[onRemoteMessageRequest](#onremotemessagerequest9)）中调用，不在则返回本进程的UID。
+静态方法，获取调用者的UID。此方法由[RemoteObject](#remoteobject)对象在IPC上下文环境（[onRemoteMessageRequest()](#onremotemessagerequest9)）中调用，不在则返回本进程的UID。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -9697,7 +9678,7 @@ static flushCommands(object: IRemoteObject): number
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[flushCmdBuffer](#flushcmdbuffer9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[flushCmdBuffer()](#flushcmdbuffer9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -9777,7 +9758,7 @@ class Stub extends rpc.RemoteObject {
 
 static restoreCallingIdentity(identity: string): void
 
-静态方法，将UID和PID恢复为远程用户的UID和PID。它通常在使用resetCallingIdentity后调用，需要resetCallingIdentity返回的远程用户的UID和PID。该接口仅支持在IPC上下文（[onRemoteMessageRequest](#onremotemessagerequest9)）中使用，否则直接返回。
+静态方法，将UID和PID恢复为远程用户的UID和PID。它通常在使用resetCallingIdentity后调用，需要resetCallingIdentity返回的远程用户的UID和PID。该接口仅支持在IPC上下文（[onRemoteMessageRequest()](#onremotemessagerequest9)）中使用，否则直接返回。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -9824,7 +9805,7 @@ static setCallingIdentity(identity: string): boolean
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[restoreCallingIdentity](#restorecallingidentity9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[restoreCallingIdentity()](#restorecallingidentity9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -9903,7 +9884,7 @@ sendRequest(code: number, data: MessageParcel, reply: MessageParcel, options: Me
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 8 开始废弃，建议使用[sendMessageRequest](#sendmessagerequest9-4)替代。
+> 从API version 7 开始支持，API version 8 开始废弃，建议使用[sendMessageRequest()](#sendmessagerequest9-4)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -10044,7 +10025,7 @@ sendRequest(code: number, data: MessageParcel, reply: MessageParcel, options: Me
 
 > **说明：**
 >
-> 从API version 8 开始支持，API version 9 开始废弃，建议使用[sendMessageRequest](#sendmessagerequest9-4)替代。
+> 从API version 8 开始支持，API version 9 开始废弃，建议使用[sendMessageRequest()](#sendmessagerequest9-4)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -10144,7 +10125,7 @@ sendRequest(code: number, data: MessageParcel, reply: MessageParcel, options: Me
 
 > **说明：**
 >
-> 从API version 8 开始支持，API version 9 开始废弃，建议使用[sendMessageRequest](#sendmessagerequest9-5)替代。
+> 从API version 8 开始支持，API version 9 开始废弃，建议使用[sendMessageRequest()](#sendmessagerequest9-5)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -10404,7 +10385,7 @@ sendRequest请求的响应处理函数，服务端在该函数里处理请求，
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[onRemoteMessageRequest](#onremotemessagerequest9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[onRemoteMessageRequest()](#onremotemessagerequest9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -10584,7 +10565,7 @@ queryLocalInterface(descriptor: string): IRemoteBroker
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[getLocalInterface](#getlocalinterface9-2)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[getLocalInterface()](#getlocalinterface9-2)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -10683,7 +10664,7 @@ getInterfaceDescriptor(): string
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[getDescriptor](#getdescriptor9-2)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[getDescriptor()](#getdescriptor9-2)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -10784,7 +10765,7 @@ attachLocalInterface(localInterface: IRemoteBroker, descriptor: string): void
 
 > **说明：**
 >
-> 从API version 7 开始支持，API version 9 开始废弃，建议使用[modifyLocalInterface](#modifylocalinterface9)替代。
+> 从API version 7 开始支持，API version 9 开始废弃，建议使用[modifyLocalInterface()](#modifylocalinterface9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -10906,7 +10887,7 @@ static createAshmem(name: string, size: number): Ashmem
 
 > **说明：**
 >
-> 从API version 8 开始支持，API version 9 开始废弃，建议使用[create](#create9)替代。
+> 从API version 8 开始支持，API version 9 开始废弃，建议使用[create()](#create9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -10995,7 +10976,7 @@ static createAshmemFromExisting(ashmem: Ashmem): Ashmem
 
 > **说明：**
 >
-> 从API version 8 开始支持，API version 9 开始废弃，建议使用[create](#create9-1)替代。
+> 从API version 8 开始支持，API version 9 开始废弃，建议使用[create()](#create9-1)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -11153,7 +11134,7 @@ mapAshmem(mapType: number): boolean
 
 > **说明：**
 >
-> 从API version 8 开始支持，API version 9 开始废弃，建议使用[mapTypedAshmem](#maptypedashmem9)替代。
+> 从API version 8 开始支持，API version 9 开始废弃，建议使用[mapTypedAshmem()](#maptypedashmem9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -11226,7 +11207,7 @@ mapReadAndWriteAshmem(): boolean
 
 > **说明：**
 >
-> 从API version 8 开始支持，API version 9 开始废弃，建议使用[mapReadWriteAshmem](#mapreadwriteashmem9)替代。
+> 从API version 8 开始支持，API version 9 开始废弃，建议使用[mapReadWriteAshmem()](#mapreadwriteashmem9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -11293,7 +11274,7 @@ mapReadOnlyAshmem(): boolean
 
 > **说明：**
 >
-> 从API version 8 开始支持，API version 9 开始废弃，建议使用[mapReadonlyAshmem](#mapreadonlyashmem9)替代。
+> 从API version 8 开始支持，API version 9 开始废弃，建议使用[mapReadonlyAshmem()](#mapreadonlyashmem9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -11367,7 +11348,7 @@ setProtection(protectionType: number): boolean
 
 > **说明：**
 >
-> 从API version 8 开始支持，API version 9 开始废弃，建议使用[setProtectionType](#setprotectiontype9)替代。
+> 从API version 8 开始支持，API version 9 开始废弃，建议使用[setProtectionType()](#setprotectiontype9)替代。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -11407,7 +11388,7 @@ writeDataToAshmem(buf: ArrayBuffer, size: number, offset: number): void
 
 > **说明：**
 >
-> 对Ashmem对象进行写操作时，需要先调用[mapReadWriteAshmem](#mapreadwriteashmem9)进行映射。
+> 对Ashmem对象进行写操作时，需要先调用[mapReadWriteAshmem()](#mapreadwriteashmem9)进行映射。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -11460,9 +11441,9 @@ writeAshmem(buf: number[], size: number, offset: number): void
 
 > **说明：**
 >
-> 从API version 9 开始支持，API version 11 开始废弃，建议使用[writeDataToAshmem](#writedatatoashmem11)替代。
+> 从API version 9 开始支持，API version 11 开始废弃，建议使用[writeDataToAshmem()](#writedatatoashmem11)替代。
 >
-> 对Ashmem对象进行写操作时，需要先调用[mapReadWriteAshmem](#mapreadwriteashmem9)进行映射。
+> 对Ashmem对象进行写操作时，需要先调用[mapReadWriteAshmem()](#mapreadwriteashmem9)进行映射。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -11511,9 +11492,9 @@ writeToAshmem(buf: number[], size: number, offset: number): boolean
 
 > **说明：**
 >
-> 从API version 8 开始支持，API version 9 开始废弃，建议使用[writeDataToAshmem](#writedatatoashmem11)替代。
+> 从API version 8 开始支持，API version 9 开始废弃，建议使用[writeDataToAshmem()](#writedatatoashmem11)替代。
 >
-> 对Ashmem对象进行写操作时，需要先调用[mapReadWriteAshmem](#mapreadwriteashmem9)进行映射。
+> 对Ashmem对象进行写操作时，需要先调用[mapReadWriteAshmem()](#mapreadwriteashmem9)进行映射。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -11558,7 +11539,7 @@ readDataFromAshmem(size: number, offset: number): ArrayBuffer
 
 > **说明：**
 >
-> 对Ashmem对象进行读操作时，需要先调用[mapReadWriteAshmem](#mapreadwriteashmem9)进行映射。
+> 对Ashmem对象进行读操作时，需要先调用[mapReadWriteAshmem()](#mapreadwriteashmem9)进行映射。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -11619,9 +11600,9 @@ readAshmem(size: number, offset: number): number[]
 
 > **说明：**
 >
-> 从API version 9 开始支持，API version 11 开始废弃，建议使用[readDataFromAshmem](#readdatafromashmem11)替代。
+> 从API version 9 开始支持，API version 11 开始废弃，建议使用[readDataFromAshmem()](#readdatafromashmem11)替代。
 >
-> 对Ashmem对象进行读操作时，需要先调用[mapReadWriteAshmem](#mapreadwriteashmem9)进行映射。
+> 对Ashmem对象进行读操作时，需要先调用[mapReadWriteAshmem()](#mapreadwriteashmem9)进行映射。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 
@@ -11677,9 +11658,9 @@ readFromAshmem(size: number, offset: number): number[]
 
 > **说明：**
 >
-> 从API version 8 开始支持，API version 9 开始废弃，建议使用[readDataFromAshmem](#readdatafromashmem11)替代。
+> 从API version 8 开始支持，API version 9 开始废弃，建议使用[readDataFromAshmem()](#readdatafromashmem11)替代。
 >
-> 对Ashmem对象进行读操作时，需要先调用[mapReadWriteAshmem](#mapreadwriteashmem9)进行映射。
+> 对Ashmem对象进行读操作时，需要先调用[mapReadWriteAshmem()](#mapreadwriteashmem9)进行映射。
 
 **系统能力：** SystemCapability.Communication.IPC.Core
 

@@ -285,7 +285,7 @@ Scroll滚动类型，用于[setScrollable](./arkts-apis-webview-WebviewControlle
 
 | 名称 | 值 | 说明 |
 |------|----|------|
-| ENTER_BACK_FORWARD_CACHE | 0 | 页面进入BFCache。 |
+| ENTER_BACK_FORWARD_CACHE | 0 | 页面进入BFCache（Back/Forward Cache，前进/后退缓存）。 |
 | ENTER_BACKGROUND         | 1 | 页面进入后台。 |
 | AUTO_CLEANUP             | 2 | 系统自动清理。 |
 
@@ -375,7 +375,7 @@ Web页面场景下，全局滚动条模式。
 | ERR_DURATION_OUT_OF_RANGE<sup>23+</sup>   | -6 | 在[BlanklessLoadingParam](./arkts-apis-webview-i.md#blanklessloadingparam23)设置的插帧持续时间超出范围。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 | ERR_EXPIRATION_TIME_OUT_OF_RANGE<sup>23+</sup>   | -7 | 在[BlanklessLoadingParam](./arkts-apis-webview-i.md#blanklessloadingparam23)设置的历史帧失效时间超出范围。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 
-## BlanklessFrameInterpolationState <sup>23+</sup>
+## BlanklessFrameInterpolationState<sup>23+</sup>
 
 白屏插帧状态。
 

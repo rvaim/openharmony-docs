@@ -6,7 +6,7 @@
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
 
-为系统应用提供模型管理能力，如管理系统AI模型。模型接入模型管理后可实现更新检查、下载、暂停、恢复、取消、状态信息查询、下载授权结果上报与模型状态订阅。
+为系统应用提供模型管理能力，如管理系统AI模型。模型接入模型管理后可实现更新检查、下载、暂停、恢复、取消、状态信息查询、下载授权结果上报、模型使用行为上报与模型状态订阅，适用于系统应用需要统一管理AI模型生命周期的场景。
 
 > **说明：**
 >
@@ -502,7 +502,7 @@ try {
 
 onModelStatusChange(modelName: string, callback: Callback&lt;ModelStatusInfo&gt;): void
 
-订阅指定模型的状态变化的监听事件。
+订阅指定模型的状态变化事件。若需接收[downloadModel()](#modelmanagerdownloadmodel)等接口触发的状态变化及下载进度，需先通过本接口注册回调。
 
 **起始版本：** 26.1.0
 

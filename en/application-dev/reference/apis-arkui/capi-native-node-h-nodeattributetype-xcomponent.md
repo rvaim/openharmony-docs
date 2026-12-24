@@ -126,7 +126,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 
 | Name| Description|
 | -- | -- |
-| .value[0].i32 | Whether to enable the image analyzer. `1` indicates enable the image analyzer, and `0` indicates the opposite. The default value is `0`. Values other than 0 and 1 are treated as `0`. |
+| .value[0].i32 | Whether to enable the image analyzer. `1` indicates to enable the image analyzer, and `0` indicates the opposite. The default value is `0`. Values other than 0 and 1 are treated as `0`. |
 
 **Returns**
 

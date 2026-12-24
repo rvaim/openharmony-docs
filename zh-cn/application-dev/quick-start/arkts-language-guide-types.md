@@ -559,14 +559,14 @@ id = displayName;    // OK：string是string | number的子类型
 
 ``` TypeScript
 let typeCheckAge: number = 25;
-typeCheckAge = 'text';  // 编译错误：类型不匹配
+typeCheckAge = 'text'; // 编译错误：类型不匹配
 
 function typeCheckAdd(a: number, b: number): number {
   return a + b;
 }
 
-typeCheckAdd(1, 2);      // 正确
-typeCheckAdd(1, '2');    // 编译错误
+typeCheckAdd(1, 2); // 正确
+typeCheckAdd(1, '2'); // 编译错误
 ```
 
 类型安全能在编译时提前发现错误、避免运行时崩溃，同时提高代码可读性和重构安全性，并支持DevEco Studio的智能提示。

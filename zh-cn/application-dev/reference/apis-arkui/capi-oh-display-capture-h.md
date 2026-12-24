@@ -53,7 +53,7 @@ NativeDisplayManager_ErrorCode OH_NativeDisplayManager_CaptureScreenPixelmap(uin
 | 参数项 | 描述 |
 | -- | -- |
 | uint32_t displayId | 需要截屏的屏幕ID，该值为非负整数。 |
-| [OH_PixelmapNative](../apis-image-kit/capi-image-nativemodule-oh-pixelmapnative.md) **pixelMap | 创建指定屏幕ID的OH_PixelmapNative对象，此处作为出参返回。使用完成需要调用[OH_PixelmapNative_Release](../apis-image-kit/capi-pixelmap-native-h.md#oh_pixelmapnative_release)手动释放OH_PixelmapNative对象资源。 |
+| [OH_PixelmapNative](../apis-image-kit/capi-image-nativemodule-oh-pixelmapnative.md) **pixelMap | 创建指定屏幕ID的OH_PixelmapNative对象，此处作为出参返回。使用完成需要调用[OH_PixelmapNative_Release()](../apis-image-kit/capi-pixelmap-native-h.md#oh_pixelmapnative_release)手动释放OH_PixelmapNative对象资源。 |
 
 **返回：**
 

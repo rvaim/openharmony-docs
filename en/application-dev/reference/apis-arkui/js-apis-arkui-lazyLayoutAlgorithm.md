@@ -6,7 +6,7 @@
 <!--Designer: @yangcan18-->
 <!--Tester: @leiyuqian-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=b6f38d021a31abc28b1dd271b68098ebc074e7ab translatedAt=2026-07-29T09:31:43.662Z pushedAt=2026-07-31T01:06:00.344Z -->
+<!-- md-trans-meta sourceCommit=f1d4eb4b535582ea426284c14b4bf385a7210d63 translatedAt=2026-12-18T11:42:25.848Z pushedAt=2026-12-21T08:06:14.617Z nl=1 -->
 
 Provides the details about the lazy loading layout algorithms supported by the [LazyDynamicLayout](./arkui-ts/ts-container-lazydynamiclayout.md) component, helping you customize measurement and arrangement of child components, obtain visible area information, and control the active state of child components.
 
@@ -146,7 +146,7 @@ When parameters such as the number of layout columns and spacing change, this AP
 
 | Name| Type| Mandatory| Description|
 | ---- | ---- | ---- | ---- |
-| offset | number | Yes| Adjusted offset. A positive value indicates that the position is adjusted towards the end of the content, and a negative value indicates that the position is adjusted towards the start of the content. The unit is px.|
+| offset | number | Yes | Adjustment offset to set. A positive value adjusts toward the end of the content, and a negative value adjusts toward the start of the content. Unit: px.<br>The value must be an integer. |
 
 ### setChildrenInactive
 
@@ -207,7 +207,7 @@ Constructor of the custom lazy loading layout algorithm class.
 
 | Name| Type| Mandatory| Description|
 | ---- | ---- | ---- | ---- |
-| option | [LazyCustomLayoutAlgorithmOptions](#lazycustomlayoutalgorithmoptions) | No | Input parameters for constructing the custom lazy loading layout algorithm, which are used to set the axis direction of the layout algorithm. This parameter needs to be passed when the main axis direction needs to be specified. If not passed, the main axis direction is **Axis.Vertical**. |
+| option | [LazyCustomLayoutAlgorithmOptions](#lazycustomlayoutalgorithmoptions) | No | Input parameters for constructing the custom lazy loading layout algorithm, which are used to set the main axis direction of the layout algorithm. This parameter needs to be passed in when the main axis direction needs to be specified. If not passed, the main axis direction is **Axis.Vertical**. |
 
 ### onMeasure
 
@@ -281,5 +281,3 @@ Input parameters for constructing the custom lazy loading layout algorithm, whic
 | Name| Type| Read-Only| Optional| Description|
 | ---- | ---- | ---- | ---- | ---- |
 | axis | [Axis](./arkui-ts/ts-appendix-enums.md#axis) | No | Yes | Main axis direction of the lazy loading layout. **Axis.Vertical** is used for the vertical layout of the main axis, and **Axis.Horizontal** is used for the horizontal layout of the main axis.<br/>Default value: **Axis.Vertical** |
-
-<!--no_check-->

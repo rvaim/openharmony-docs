@@ -12,4 +12,5 @@
 - [设备状态感知开发指导](deviceStatus-guidelines.md)
 - [元数据绑定开发指导](metadataBinding-guidelines.md)
 - [车辆感知开发指导](carAwareness-guidelines.md)<!--RP1--><!--RP1End-->
+- [屏上感知开发指导](multimodalawareness-onscreen-guidelines.md)
 - [Multimodal Awareness Kit术语](stationary-glossary.md)

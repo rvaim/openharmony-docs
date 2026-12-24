@@ -1,4 +1,4 @@
-# 字体管理命令（ohos-fontManager）
+# 字体管理命令（ohos-fontManager）（仅对系统应用开放）
 
 <!--Kit: Localization Kit-->
 <!--Subsystem: Global-->

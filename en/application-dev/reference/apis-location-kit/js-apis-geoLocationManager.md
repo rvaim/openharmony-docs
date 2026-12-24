@@ -5,7 +5,7 @@
 <!--Designer: @liu-binjun-->
 <!--Tester: @mhy123456789-->
 <!--Adviser: @RayShih-->
-<!-- md-trans-meta sourceCommit=7c704f58aa1ad7c5eefeca9c5454849c7eb52634 translatedAt=2026-11-16T01:18:53.383Z pushedAt=2026-11-20T07:28:24.978Z nl=1 -->
+<!-- md-trans-meta sourceCommit=7c704f58aa1ad7c5eefeca9c5454849c7eb52634 translatedAt=2026-11-16T01:18:53.383Z pushedAt=2026-12-22T08:58:13.265Z nl=1 -->
 
 The **geoLocationManager** module provides basic location services such as Global Navigation Satellite System (GNSS)-based positioning, network positioning (for example, base station positioning or WLAN/Bluetooth positioning), geofencing, as well as geocoding and reverse geocoding.
 
@@ -378,9 +378,9 @@ Enumerates satellite constellation types.
 | CONSTELLATION_CATEGORY_UNKNOWN   | 0 | Unknown category. This is the default value.|
 | CONSTELLATION_CATEGORY_GPS   | 1 | Global positioning system (GPS), a high-precision radio navigation positioning system made up of artificial earth satellites launched by the United States.|
 | CONSTELLATION_CATEGORY_SBAS    | 2 | Satellite-based augmentation system (SBAS), which supports wide-area or regional augmentation through the use of geostationary (GEO) satellites for broadcasting augmentation information, such as ephemeris error, satellite clock difference, and ionospheric delay, to users. It enhances the accuracy, integrity, and availability of basic global navigation satellite systems.|
-| CONSTELLATION_CATEGORY_GLONASS    | 3 | Global navigation satellite system (GLONASS), a Russia space-based satellite navigation system that provides a global coverage positioning service similar to the GPS.|
+| CONSTELLATION_CATEGORY_GLONASS    | 3 | Global navigation satellite system (GLONASS), a Russian space-based satellite navigation system that provides a global coverage positioning service similar to the GPS.|
 | CONSTELLATION_CATEGORY_QZSS    | 4 | Quasi-Zenith satellite system (QZSS), a regional navigation satellite system developed by Japan to enhance and augment GPS coverage over Japan's territory.|
-| CONSTELLATION_CATEGORY_BEIDOU     | 5 | BeiDou navigation satellite system (BNSS), a global satellite navigation system developed by China.|
+| CONSTELLATION_CATEGORY_BEIDOU     | 5 | BeiDou navigation satellite system (BDS), a global satellite navigation system developed by China.|
 | CONSTELLATION_CATEGORY_GALILEO     | 6 | Galileo satellite navigation system (GALILEO), a global satellite navigation and positioning system developed and established by the European Union.|
 | CONSTELLATION_CATEGORY_IRNSS     | 7 | Indian regional navigation satellite system (IRNSS), an independent regional satellite navigation system developed and operated by India.|
 
@@ -511,7 +511,7 @@ Defines the POI.
 | confidence | number | No| No| POI confidence. A higher confidence indicates that the user is closer to the POI. The value range is [0, 1].|
 | name | string | No| No| POI name.|
 | latitude | number | No| No| Latitude of the POI. The value ranges from **-90** to **90**.|
-| longitude | number | No| No| Latitude of the POI. The value ranges from **-180** to **180**.|
+| longitude | number | No| No| Longitude of the POI. The value ranges from **-180** to **180**.|
 | administrativeArea | string | No| No| Level-1 administrative region of the country where the POI is located, which is generally a province or state.|
 | subAdministrativeArea | string | No| No| Level-2 administrative region of the country where the POI is located, which is generally a prefectural-level city.|
 | locality | string | No| No| City where the POI is located.|
@@ -3733,7 +3733,7 @@ Starts a Bluetooth scan to search for the specified Bluetooth devices. The Bluet
 
 **Atomic service API:** This API can be used in atomic services since API version 26.0.0.
 
-**System capability:** ohos.permission.APPROXIMATELY_LOCATION
+**Required permissions:**  ohos.permission.APPROXIMATELY_LOCATION
 
 **System capability:** SystemCapability.Location.Location.Core
 

@@ -7,7 +7,7 @@
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
 
-网络连接管理提供一些网络基础能力，包括获取默认激活的数据网络、获取所有激活数据网络列表、开启关闭飞行模式、获取网络能力信息等功能。
+网络连接管理提供一些网络基础能力，包括开启关闭飞行模式、设置和查询全局代理、查询代理模式、恢复出厂设置、创建和销毁VLAN接口、增删VLAN IP等功能。获取默认激活的数据网络、获取所有激活数据网络列表、获取网络能力信息等能力由公开接口提供，参见[@ohos.net.connection (网络连接管理)](js-apis-net-connection.md)。
 
 > **说明：**
 >
@@ -370,6 +370,56 @@ connection.disableAirplaneMode().then((error: void) => {
 });
 ```
 
+## connection.setInterfaceUp
+
+setInterfaceUp(ifaceName: string): Promise\<void\>
+
+将指定的网卡接口设置为启用状态，使其可以收发网络数据包，参与网络通信；启用后的网卡接口可以被路由子系统选择用于数据传输；系统可以检测到该网络的存在并尝试建立连接，使用Promise异步回调。
+
+**起始版本：** 26.0.0
+
+**系统接口**：此接口为系统接口。
+
+**需要权限**：ohos.permission.CONNECTIVITY_INTERNAL
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Communication.NetManager.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ------ | ---- | ----------------- |
+| ifaceName | string | 是 | 网卡名。长度不超过15字节，且必须是系统中已存在的网卡；网卡不存在或名称非法时，接口调用失败。 |
+
+**返回值：**
+
+| 类型                   | 说明                    |
+| ---------------------- | ----------------------- |
+| Promise\<void\>        | Promise对象。无返回结果。  |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[网络连接管理错误码](errorcode-net-connection.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                    |
+| ------- | ------------------------------------------  |
+| 201     | Permission verification failed. The application does not have the permission required to call the API. |
+| 2100002 | Failed to connect to the service.           |
+
+**示例：**
+
+```ts
+import { connection } from '@kit.NetworkKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let ifaceName = 'eth0';
+connection.setInterfaceUp(ifaceName).then(() => {
+    console.info(`setInterfaceUp success`);
+}).catch((error: BusinessError) => {
+    console.error(JSON.stringify(error));
+});
+```
 
 ## connection.factoryReset<sup>11+</sup>
 

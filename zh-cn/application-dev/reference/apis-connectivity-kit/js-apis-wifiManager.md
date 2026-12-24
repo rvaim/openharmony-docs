@@ -2100,6 +2100,56 @@ isBandTypeSupported(bandType: WifiBandType): boolean
 ```
 
 
+## wifiManager.setPortalInfo
+
+setPortalInfo(apInfo: string, portalState: number): void
+
+设置Portal热点状态，上报需要认证的公共Wi-Fi网络（例如酒店、机场等场所的网络）的Portal认证状态，用于维测及Portal自愈优化。
+
+调用此接口前，您可以调用[wifiManager.isWlanSupported](#wifimanageriswlansupported)查询设备是否支持Wi-Fi。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.SET_WIFI_INFO
+
+**系统能力：** SystemCapability.Communication.WiFi.STA
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | -------- | -------- | -------- |
+| apInfo | string | 是 | Wi-Fi热点信息。字符串长度范围：[1, 100]，单位：Byte。 |
+| portalState | number | 是 | Portal认证状态。取值必须为大于或等于0的整数。取值说明：<br>0：开始认证。<br>1：认证成功。<br>2：服务端拒绝。<br>3：认证超时。<br>4：认证参数无效。<br>9：其他原因认证失败。<br>暂不支持其他值。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[Wi-Fi错误码](errorcode-wifi.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+| 2501007 | Parameter validation failed. |
+| 2501008 | The app is not running in the foreground. |
+
+**示例：**
+```ts
+import { wifiManager } from '@kit.ConnectivityKit';
+
+try {
+  let apInfo: string = "HUAWEI-WiFi";
+  let portalState: number = 1;
+  wifiManager.setPortalInfo(apInfo, portalState);
+} catch (error) {
+  console.error(`failed: ${JSON.stringify(error)}`);
+}
+```
+
+
 ## wifiManager.isMeteredHotspot<sup>11+</sup>
 
 isMeteredHotspot(): boolean

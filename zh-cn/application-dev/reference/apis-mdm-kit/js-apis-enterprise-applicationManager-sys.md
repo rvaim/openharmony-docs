@@ -14,7 +14,7 @@
 >
 > 本模块接口仅可在Stage模型下使用。
 >
-> 本模块接口仅对[MDM应用](../../mdm/mdm-kit-term.md#mdm应用)开放，需通过[enableAdmin](js-apis-enterprise-adminManager-sys.md#adminmanagerenableadmin-2)接口将设备管理应用激活后调用。
+> 本模块接口仅对[MDM应用](../../mdm/mdm-kit-term.md#mdm应用)开放，需通过[enableAdmin()](js-apis-enterprise-adminManager-sys.md#adminmanagerenableadmin-2)接口将设备管理应用激活后调用。
 > 
 > 当前页面仅包含本模块的系统接口，其他公开接口参见[@ohos.enterprise.applicationManager](js-apis-enterprise-applicationManager.md)。
 
@@ -28,11 +28,11 @@ import { applicationManager } from '@kit.MDMKit';
 
 addDisallowedRunningBundles(admin: Want, appIds: Array\<string>, callback: AsyncCallback&lt;void&gt;): void
 
-添加应用至应用运行禁止名单，添加至禁止名单的应用不允许在当前用户下运行，不在禁止名单中的应用允许运行。使用callback异步回调。从API version 21开始，如果应用运行允许名单[addAllowedRunningBundles](./js-apis-enterprise-applicationManager.md#applicationmanageraddallowedrunningbundles21)非空，就不能再通过本接口添加应用运行禁止名单，否则会报9200010冲突错误码。
+添加应用至应用运行禁止名单，添加至禁止名单的应用不允许在当前用户下运行，不在禁止名单中的应用允许运行。使用callback异步回调。从API version 21开始，如果应用运行允许名单[addAllowedRunningBundles()](./js-apis-enterprise-applicationManager.md#applicationmanageraddallowedrunningbundles21)非空，就不能再通过本接口添加应用运行禁止名单，否则会报9200010冲突错误码。
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [addDisallowedRunningBundlesSync](./js-apis-enterprise-applicationManager.md#applicationmanageradddisallowedrunningbundlessync)
+**替代接口：** [addDisallowedRunningBundlesSync()](./js-apis-enterprise-applicationManager.md#applicationmanageradddisallowedrunningbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_SET_APP_RUNNING_POLICY
 
@@ -91,11 +91,11 @@ applicationManager.addDisallowedRunningBundles(wantTemp, appIds, (err) => {
 
 addDisallowedRunningBundles(admin: Want, appIds: Array\<string>, userId: number, callback: AsyncCallback&lt;void&gt;): void
 
-添加应用至应用运行禁止名单，添加至禁止名单的应用不允许在指定用户（通过userId指定）下运行，不在禁止名单中的应用允许运行。使用callback异步回调。从API version 21开始，如果应用运行允许名单[addAllowedRunningBundles](./js-apis-enterprise-applicationManager.md#applicationmanageraddallowedrunningbundles21)非空，就不能再通过本接口添加应用运行禁止名单，否则会报9200010冲突错误码。
+添加应用至应用运行禁止名单，添加至禁止名单的应用不允许在指定用户（通过userId指定）下运行，不在禁止名单中的应用允许运行。使用callback异步回调。从API version 21开始，如果应用运行允许名单[addAllowedRunningBundles()](./js-apis-enterprise-applicationManager.md#applicationmanageraddallowedrunningbundles21)非空，就不能再通过本接口添加应用运行禁止名单，否则会报9200010冲突错误码。
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [addDisallowedRunningBundlesSync](./js-apis-enterprise-applicationManager.md#applicationmanageradddisallowedrunningbundlessync)
+**替代接口：** [addDisallowedRunningBundlesSync()](./js-apis-enterprise-applicationManager.md#applicationmanageradddisallowedrunningbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_SET_APP_RUNNING_POLICY
 
@@ -154,11 +154,11 @@ applicationManager.addDisallowedRunningBundles(wantTemp, appIds, 100, (err) => {
 
 addDisallowedRunningBundles(admin: Want, appIds: Array\<string>, userId?: number): Promise&lt;void&gt;
 
-添加应用至应用运行禁止名单，添加至禁止名单的应用不允许在当前/指定用户下运行。使用Promise异步回调。从API version 21开始，如果应用运行允许名单[addAllowedRunningBundles](./js-apis-enterprise-applicationManager.md#applicationmanageraddallowedrunningbundles21)非空，就不能再通过本接口添加应用运行禁止名单，否则会报9200010冲突错误码。
+添加应用至应用运行禁止名单，添加至禁止名单的应用不允许在当前/指定用户下运行。使用Promise异步回调。从API version 21开始，如果应用运行允许名单[addAllowedRunningBundles()](./js-apis-enterprise-applicationManager.md#applicationmanageraddallowedrunningbundles21)非空，就不能再通过本接口添加应用运行禁止名单，否则会报9200010冲突错误码。
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [addDisallowedRunningBundlesSync](./js-apis-enterprise-applicationManager.md#applicationmanageradddisallowedrunningbundlessync)
+**替代接口：** [addDisallowedRunningBundlesSync()](./js-apis-enterprise-applicationManager.md#applicationmanageradddisallowedrunningbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_SET_APP_RUNNING_POLICY
 
@@ -225,7 +225,7 @@ removeDisallowedRunningBundles(admin: Want, appIds: Array\<string>, callback: As
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [removeDisallowedRunningBundlesSync](./js-apis-enterprise-applicationManager.md#applicationmanagerremovedisallowedrunningbundlessync)
+**替代接口：** [removeDisallowedRunningBundlesSync()](./js-apis-enterprise-applicationManager.md#applicationmanagerremovedisallowedrunningbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_SET_APP_RUNNING_POLICY
 
@@ -286,7 +286,7 @@ removeDisallowedRunningBundles(admin: Want, appIds: Array\<string>, userId: numb
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [removeDisallowedRunningBundlesSync](./js-apis-enterprise-applicationManager.md#applicationmanagerremovedisallowedrunningbundlessync)
+**替代接口：** [removeDisallowedRunningBundlesSync()](./js-apis-enterprise-applicationManager.md#applicationmanagerremovedisallowedrunningbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_SET_APP_RUNNING_POLICY
 
@@ -348,7 +348,7 @@ removeDisallowedRunningBundles(admin: Want, appIds: Array\<string>, userId?: num
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [removeDisallowedRunningBundlesSync](./js-apis-enterprise-applicationManager.md#applicationmanagerremovedisallowedrunningbundlessync)
+**替代接口：** [removeDisallowedRunningBundlesSync()](./js-apis-enterprise-applicationManager.md#applicationmanagerremovedisallowedrunningbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_SET_APP_RUNNING_POLICY
 
@@ -414,7 +414,7 @@ getDisallowedRunningBundles(admin: Want, callback: AsyncCallback&lt;Array&lt;str
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getDisallowedRunningBundlesSync](./js-apis-enterprise-applicationManager.md#applicationmanagergetdisallowedrunningbundlessync)
+**替代接口：** [getDisallowedRunningBundlesSync()](./js-apis-enterprise-applicationManager.md#applicationmanagergetdisallowedrunningbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_SET_APP_RUNNING_POLICY
 
@@ -470,7 +470,7 @@ getDisallowedRunningBundles(admin: Want, userId: number, callback: AsyncCallback
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getDisallowedRunningBundlesSync](./js-apis-enterprise-applicationManager.md#applicationmanagergetdisallowedrunningbundlessync)
+**替代接口：** [getDisallowedRunningBundlesSync()](./js-apis-enterprise-applicationManager.md#applicationmanagergetdisallowedrunningbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_SET_APP_RUNNING_POLICY
 
@@ -529,7 +529,7 @@ getDisallowedRunningBundles(admin: Want, userId?: number): Promise&lt;Array&lt;s
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getDisallowedRunningBundlesSync](./js-apis-enterprise-applicationManager.md#applicationmanagergetdisallowedrunningbundlessync)
+**替代接口：** [getDisallowedRunningBundlesSync()](./js-apis-enterprise-applicationManager.md#applicationmanagergetdisallowedrunningbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_SET_APP_RUNNING_POLICY
 

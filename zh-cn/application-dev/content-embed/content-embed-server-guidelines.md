@@ -24,14 +24,14 @@ OE服务端应用使用OE Extension框架[content_embed_extension.h](../referenc
 
 | 接口名称 | 功能描述 |
 | ------- | ---- |
-| [OH_ContentEmbed_Extension_GetExtensionInstance()](../reference/apis-content-embed-kit/capi-content-embed-extension-h.md#oh_contentembed_extension_getextensioninstance) | 从ExtensionAbility基类实例中获取对应的[OE Extension](content-embed-kit-terminology.md#oe-extension)实例。|
+| [OH_ContentEmbed_Extension_GetExtensionInstance()](../reference/apis-content-embed-kit/capi-content-embed-extension-h.md#oh_contentembed_extension_getextensioninstance) | 从ExtensionAbility基类实例中获取对应的[OE Extension](content-embed-kit-terminology.md#oe-extensionoe扩展)实例。|
 | [OH_ContentEmbed_Extension_GetContentEmbedContext()](../reference/apis-content-embed-kit/capi-content-embed-extension-h.md#oh_contentembed_extension_getcontentembedcontext) | 从OE Extension实例中获取其对应的OE Extension上下文对象。|
 | [OH_ContentEmbed_Extension_GetContext()](../reference/apis-content-embed-kit/capi-content-embed-extension-h.md#oh_contentembed_extension_getcontext) | 从OE Extension上下文中获取AbilityRuntime上下文。|
 | [OH_ContentEmbed_Extension_RegisterOnCreateFunc()](../reference/apis-content-embed-kit/capi-content-embed-extension-h.md#oh_contentembed_extension_registeroncreatefunc) | 注册OE Extension实例创建时的生命周期函数。|
 | [OH_ContentEmbed_Extension_RegisterOnDestroyFunc()](../reference/apis-content-embed-kit/capi-content-embed-extension-h.md#oh_contentembed_extension_registerondestroyfunc) | 注册OE Extension实例销毁时的生命周期函数。|
-| [OH_ContentEmbed_Extension_RegisterOnObjectAttachFunc()](../reference/apis-content-embed-kit/capi-content-embed-extension-h.md#oh_contentembed_extension_registeronobjectattachfunc) | 注册[客户端OE对象](content-embed-kit-terminology.md#客户端oe对象)连接时的回调函数。|
+| [OH_ContentEmbed_Extension_RegisterOnObjectAttachFunc()](../reference/apis-content-embed-kit/capi-content-embed-extension-h.md#oh_contentembed_extension_registeronobjectattachfunc) | 注册[客户端OE对象](content-embed-kit-terminology.md#client-oe-object客户端oe对象)连接时的回调函数。|
 | [OH_ContentEmbed_Extension_RegisterOnObjectDetachFunc()](../reference/apis-content-embed-kit/capi-content-embed-extension-h.md#oh_contentembed_extension_registeronobjectdetachfunc) | 注册客户端OE对象断开连接时的回调函数。|
-| [OH_ContentEmbed_Extension_RegisterOnWriteToDataStreamFunc()](../reference/apis-content-embed-kit/capi-content-embed-extension-h.md#oh_contentembed_extension_registeronwritetodatastreamfunc) | 注册[服务端OE对象](content-embed-kit-terminology.md#服务端oe对象)写入[OE文档](content-embed-kit-terminology.md#oe文档)数据流时的回调函数。|
+| [OH_ContentEmbed_Extension_RegisterOnWriteToDataStreamFunc()](../reference/apis-content-embed-kit/capi-content-embed-extension-h.md#oh_contentembed_extension_registeronwritetodatastreamfunc) | 注册[服务端OE对象](content-embed-kit-terminology.md#server-oe-object服务端oe对象)写入[OE文档](content-embed-kit-terminology.md#oe-documentoe文档)数据流时的回调函数。|
 | [OH_ContentEmbed_Extension_RegisterOnGetSnapshotFunc()](../reference/apis-content-embed-kit/capi-content-embed-extension-h.md#oh_contentembed_extension_registerongetsnapshotfunc) | 注册客户端OE对象请求获取OE文档快照时的回调函数。|
 | [OH_ContentEmbed_Extension_RegisterOnDoEditFunc()](../reference/apis-content-embed-kit/capi-content-embed-extension-h.md#oh_contentembed_extension_registerondoeditfunc) | 注册客户端OE对象请求编辑OE文档时的回调函数。|
 | [OH_ContentEmbed_Extension_RegisterOnGetEditStatusFunc()](../reference/apis-content-embed-kit/capi-content-embed-extension-h.md#oh_contentembed_extension_registerongeteditstatusfunc) | 注册客户端OE对象请求OE文档编辑状态时的回调函数。|
