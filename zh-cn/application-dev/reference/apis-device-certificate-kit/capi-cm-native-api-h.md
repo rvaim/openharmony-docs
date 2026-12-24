@@ -65,7 +65,7 @@ int32_t OH_CertManager_GetUkeyCertificate(const OH_CM_Blob *keyUri, const OH_CM_
 
 | 类型 | 说明 |
 | -- | -- |
-| int32_t | <ul> <li>[OH_CM_ErrorCode](capi-cm-native-type-h.md#oh_cm_errorcode) : </li> <li>**OH_CM_SUCCESS = 0**: 操作成功。</li> <li>**OH_CM_HAS_NO_PERMISSION = 201**: 权限校验失败。</li> <li>**OH_CM_CAPABILITY_NOT_SUPPORTED = 801**: 设备不支持。</li> <li>**OH_CM_PARAMETER_VALIDATION_FAILED = 17500011**: 入参校验失败。可能原因：1.参数格式错误。2.参数范围无效。</li> <li>**OH_CM_INNER_FAILURE = 17500001**: 内部错误。可能原因：1.IPC通信失败。2.内存操作错误。3.文件操作错误。</li> <li>**OH_CM_NOT_FOUND = 17500002**: 证书不存在。</li> <li>**OH_CM_ACCESS_UKEY_SERVICE_FAILED = 17500010**: USB Key证书凭据访问失败。</li> </ul> |
+| int32_t | <ul> <li>[OH_CM_ErrorCode](capi-cm-native-type-h.md#oh_cm_errorcode) ：</li> <li>**OH_CM_SUCCESS = 0**：操作成功。</li> <li>**OH_CM_HAS_NO_PERMISSION = 201**：权限校验失败。</li> <li>**OH_CM_CAPABILITY_NOT_SUPPORTED = 801**：设备不支持。</li> <li>**OH_CM_PARAMETER_VALIDATION_FAILED = 17500011**：入参校验失败。可能原因：1. 参数格式错误。2. 参数范围无效。</li> <li>**OH_CM_INNER_FAILURE = 17500001**：内部错误。可能原因：1. IPC通信失败。2. 内存操作错误。3. 文件操作错误。</li> <li>**OH_CM_NOT_FOUND = 17500002**：证书不存在。</li> <li>**OH_CM_ACCESS_UKEY_SERVICE_FAILED = 17500010**：USB Key证书凭据访问失败。</li> </ul> |
 
 ### OH_CertManager_GetPrivateCertificate()
 
@@ -94,7 +94,7 @@ int32_t OH_CertManager_GetPrivateCertificate(const OH_CM_Blob *keyUri, OH_CM_Cre
 
 | 类型 | 说明 |
 | -- | -- |
-| int32_t | [OH_CM_ErrorCode](capi-cm-native-type-h.md#oh_cm_errorcode)：OH_CM_SUCCESS = 0 ：操作成功。OH_CM_HAS_NO_PERMISSION = 201 ：权限校验失败。OH_CM_PARAMETER_VALIDATION_FAILED = 17500011 ：入参校验失败。可能原因：1.参数格式错误。2.参数范围无效。OH_CM_INNER_FAILURE = 17500001 ：内部错误。可能原因：1.IPC通信失败。2.内存操作错误。3.文件操作错误。OH_CM_NOT_FOUND = 17500002 ：证书不存在。 |
+| int32_t | [OH_CM_ErrorCode](capi-cm-native-type-h.md#oh_cm_errorcode)：OH_CM_SUCCESS = 0 ：操作成功。OH_CM_HAS_NO_PERMISSION = 201 ：权限校验失败。OH_CM_PARAMETER_VALIDATION_FAILED = 17500011 ：入参校验失败。可能原因：1. 参数格式错误。2. 参数范围无效。OH_CM_INNER_FAILURE = 17500001 ：内部错误。可能原因：1. IPC通信失败。2. 内存操作错误。3. 文件操作错误。OH_CM_NOT_FOUND = 17500002 ：证书不存在。 |
 
 ### OH_CertManager_GetPublicCertificate()
 
@@ -123,7 +123,7 @@ int32_t OH_CertManager_GetPublicCertificate(const OH_CM_Blob *keyUri, OH_CM_Cred
 
 | 类型 | 说明 |
 | -- | -- |
-| int32_t | <ul> <li>[OH_CM_ErrorCode](capi-cm-native-type-h.md#oh_cm_errorcode) ： </li> <li>OH_CM_SUCCESS = 0 ：操作成功。</li> <li>OH_CM_HAS_NO_PERMISSION = 201 ：权限校验失败。</li> <li>OH_CM_PARAMETER_VALIDATION_FAILED = 17500011 ：入参校验失败。可能原因：1.参数格式错误。2.参数范围无效。</li> <li>OH_CM_INNER_FAILURE = 17500001 ：内部错误。可能原因：1.IPC通信失败。2.内存操作错误。3.文件操作错误。</li> <li>OH_CM_NOT_FOUND = 17500002 ：证书不存在。</li> <li>OH_CM_NO_AUTHORIZATION =  17500005 ：应用未经用户授权。</li> </ul> |
+| int32_t | <ul> <li>[OH_CM_ErrorCode](capi-cm-native-type-h.md#oh_cm_errorcode) ： </li> <li>OH_CM_SUCCESS = 0 ：操作成功。</li> <li>OH_CM_HAS_NO_PERMISSION = 201 ：权限校验失败。</li> <li>OH_CM_PARAMETER_VALIDATION_FAILED = 17500011 ：入参校验失败。可能原因：1. 参数格式错误。2. 参数范围无效。</li> <li>OH_CM_INNER_FAILURE = 17500001 ：内部错误。可能原因：1. IPC通信失败。2. 内存操作错误。3. 文件操作错误。</li> <li>OH_CM_NOT_FOUND = 17500002 ：证书不存在。</li> <li>OH_CM_NO_AUTHORIZATION =  17500005 ：应用未经用户授权。</li> </ul> |
 
 ### OH_CertManager_FreeUkeyCertificate()
 
@@ -193,7 +193,7 @@ int32_t OH_CertManager_GetUkeyCertificateList(const OH_CM_Blob *ukeyProvider, co
 
 | 类型 | 说明 |
 | -- | -- |
-| int32_t | 证书管理的错误码，错误码定义请参考[OH_CM_ErrorCode](capi-cm-native-type-h.md#oh_cm_errorcode)。<ul> <li>[OH_CM_SUCCESS](capi-cm-native-type-h.md#oh_cm_errorcode): 操作成功。</li> <li>[OH_CM_HAS_NO_PERMISSION](capi-cm-native-type-h.md#oh_cm_errorcode): 权限校验失败。</li> <li>[OH_CM_CAPABILITY_NOT_SUPPORTED](capi-cm-native-type-h.md#oh_cm_errorcode): 设备不支持。</li> <li>[OH_CM_INNER_FAILURE](capi-cm-native-type-h.md#oh_cm_errorcode): 内部错误。可能原因：<br>1.IPC通信失败。<br>2.内存操作错误。<br>3.文件操作错误。</li> <li>[OH_CM_ACCESS_UKEY_SERVICE_FAILED](capi-cm-native-type-h.md#oh_cm_errorcode): USB Key证书凭据访问失败。</li> <li>[OH_CM_PARAMETER_VALIDATION_FAILED](capi-cm-native-type-h.md#oh_cm_errorcode): 入参校验失败。可能原因：<br>1.参数格式错误。<br>2.参数范围无效。</li> </ul> |
+| int32_t | 证书管理的错误码，错误码定义请参考[OH_CM_ErrorCode](capi-cm-native-type-h.md#oh_cm_errorcode)。<ul> <li>[OH_CM_SUCCESS](capi-cm-native-type-h.md#oh_cm_errorcode)：操作成功。</li> <li>[OH_CM_HAS_NO_PERMISSION](capi-cm-native-type-h.md#oh_cm_errorcode)：权限校验失败。</li> <li>[OH_CM_CAPABILITY_NOT_SUPPORTED](capi-cm-native-type-h.md#oh_cm_errorcode)：设备不支持。</li> <li>[OH_CM_INNER_FAILURE](capi-cm-native-type-h.md#oh_cm_errorcode)：内部错误。可能原因：<br>1. IPC通信失败。<br>2. 内存操作错误。<br>3. 文件操作错误。</li> <li>[OH_CM_ACCESS_UKEY_SERVICE_FAILED](capi-cm-native-type-h.md#oh_cm_errorcode)：USB Key证书凭据访问失败。</li> <li>[OH_CM_PARAMETER_VALIDATION_FAILED](capi-cm-native-type-h.md#oh_cm_errorcode)：入参校验失败。可能原因：<br>1. 参数格式错误。<br>2. 参数范围无效。</li> </ul> |
 
 ### OH_CertManager_ImportUkeyCert()
 
@@ -223,6 +223,4 @@ int32_t OH_CertManager_ImportUkeyCert(const OH_CM_Blob *keyUri, const OH_CM_Blob
 
 | 类型 | 说明 |
 | -- | -- |
-| int32_t | 证书管理的错误码，错误码定义请参考[OH_CM_ErrorCode](capi-cm-native-type-h.md#oh_cm_errorcode)。<ul> <li>[OH_CM_SUCCESS](capi-cm-native-type-h.md#oh_cm_errorcode): 操作成功。</li> <li>[OH_CM_HAS_NO_PERMISSION](capi-cm-native-type-h.md#oh_cm_errorcode): 权限校验失败。</li> <li>[OH_CM_CAPABILITY_NOT_SUPPORTED](capi-cm-native-type-h.md#oh_cm_errorcode): 设备不支持。</li> <li>[OH_CM_INNER_FAILURE](capi-cm-native-type-h.md#oh_cm_errorcode): 内部错误。可能原因：<br>1.IPC通信失败。<br>2.内存操作错误。<br>3.文件操作错误。</li> <li>[OH_CM_NOT_FOUND](capi-cm-native-type-h.md#oh_cm_errorcode): keyUri指定的证书凭据不存在。</li> <li>[OH_CM_ACCESS_UKEY_SERVICE_FAILED](capi-cm-native-type-h.md#oh_cm_errorcode): USB Key证书凭据访问失败。</li> <li>[OH_CM_PARAMETER_VALIDATION_FAILED](capi-cm-native-type-h.md#oh_cm_errorcode): 入参校验失败。可能原因：<br>1.参数格式错误。<br>2.参数范围无效。</li> </ul> |
-
-
+| int32_t | 证书管理的错误码，错误码定义请参考[OH_CM_ErrorCode](capi-cm-native-type-h.md#oh_cm_errorcode)。<ul> <li>[OH_CM_SUCCESS](capi-cm-native-type-h.md#oh_cm_errorcode)：操作成功。</li> <li>[OH_CM_HAS_NO_PERMISSION](capi-cm-native-type-h.md#oh_cm_errorcode)：权限校验失败。</li> <li>[OH_CM_CAPABILITY_NOT_SUPPORTED](capi-cm-native-type-h.md#oh_cm_errorcode)：设备不支持。</li> <li>[OH_CM_INNER_FAILURE](capi-cm-native-type-h.md#oh_cm_errorcode)：内部错误。可能原因：<br>1. IPC通信失败。<br>2. 内存操作错误。<br>3. 文件操作错误。</li> <li>[OH_CM_NOT_FOUND](capi-cm-native-type-h.md#oh_cm_errorcode)：keyUri指定的证书凭据不存在。</li> <li>[OH_CM_ACCESS_UKEY_SERVICE_FAILED](capi-cm-native-type-h.md#oh_cm_errorcode)：USB Key证书凭据访问失败。</li> <li>[OH_CM_PARAMETER_VALIDATION_FAILED](capi-cm-native-type-h.md#oh_cm_errorcode)：入参校验失败。可能原因：<br>1. 参数格式错误。<br>2. 参数范围无效。</li> </ul> |

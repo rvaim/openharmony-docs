@@ -61,19 +61,19 @@ enum OH_CertManager_Dialog_ErrorCode
 
 | 枚举项 | 描述 |
 | -- | -- |
-| OH_CERTMANAGER_DIALOG_SUCCESS = 0 | 操作成功。<br>**起始版本：** 26.1.0<br> |
-| OH_CERTMANAGER_DIALOG_HAS_NO_PERMISSION = 201 | 权限校验失败。<br>**起始版本：** 26.1.0<br> |
-| OH_CERTMANAGER_DIALOG_CAPABILITY_NOT_SUPPORTED = 801 | 系统能力不支持当前设备。<br>**起始版本：** 26.1.0<br> |
-| OH_CERTMANAGER_DIALOG_INNER_FAILURE = 29700001 | 内部错误。可能原因：1.IPC通信失败；2.内存操作错误；3.文件操作错误。<br>**起始版本：** 26.1.0<br> |
-| OH_CERTMANAGER_DIALOG_OPERATION_CANCELED = 29700002 | 用户在证书管理对话框中取消操作。<br>**起始版本：** 26.1.0<br> |
-| OH_CERTMANAGER_DIALOG_OPERATION_FAILED = 29700003 | 用户在证书管理对话框中操作失败。例如安装证书失败。<br>**起始版本：** 26.1.0<br> |
-| OH_CERTMANAGER_DIALOG_DEVICE_NOT_SUPPORTED = 29700004 | 设备不支持当前接口。例如该设备不允许拉起安装用户CA证书对话框。<br>**起始版本：** 26.1.0<br> |
-| OH_CERTMANAGER_DIALOG_NOT_COMPLY_SECURITY_POLICY = 29700005 | 该操作不符合设备的安全策略。例如设备不允许用户管理GLOBAL_USER的CA证书。<br>**起始版本：** 26.1.0<br> |
-| OH_CERTMANAGER_DIALOG_PARAMETER_VALIDATION_FAILED = 29700006 | 参数校验失败，例如参数格式或参数范围无效。<br>**起始版本：** 26.1.0<br> |
-| OH_CERTMANAGER_DIALOG_NO_AVAILABLE_CERTIFICATE = 29700007 | 没有可用证书。<br>**起始版本：** 26.1.0<br> |
-| OH_CERTMANAGER_DIALOG_PASSWORD_IS_INCORRECT = 29700008 | 密码不正确。<br>**起始版本：** 26.1.0<br> |
-| OH_CERTMANAGER_DIALOG_OPERATION_TIMEOUT = 29700009 | 证书管理对话框操作超时。<br>**起始版本：** 26.1.0<br> |
-| OH_CERTMANAGER_DIALOG_NOT_CONCURRENT_SUPPORT = 29700010 | API不支持并发调用。<br>**起始版本：** 26.1.0<br> |
+| OH_CERTMANAGER_DIALOG_SUCCESS = 0 | 操作成功。<br>**起始版本：** 26.1.0 |
+| OH_CERTMANAGER_DIALOG_HAS_NO_PERMISSION = 201 | 权限校验失败。<br>**起始版本：** 26.1.0 |
+| OH_CERTMANAGER_DIALOG_CAPABILITY_NOT_SUPPORTED = 801 | 系统能力不支持当前设备。<br>**起始版本：** 26.1.0 |
+| OH_CERTMANAGER_DIALOG_INNER_FAILURE = 29700001 | 内部错误。可能原因：1. IPC通信失败；2. 内存操作错误；3. 文件操作错误。<br>**起始版本：** 26.1.0 |
+| OH_CERTMANAGER_DIALOG_OPERATION_CANCELED = 29700002 | 用户在证书管理对话框中取消操作。<br>**起始版本：** 26.1.0 |
+| OH_CERTMANAGER_DIALOG_OPERATION_FAILED = 29700003 | 用户在证书管理对话框中操作失败。例如安装证书失败。<br>**起始版本：** 26.1.0 |
+| OH_CERTMANAGER_DIALOG_DEVICE_NOT_SUPPORTED = 29700004 | 设备不支持当前接口。例如该设备不允许拉起安装用户CA证书对话框。<br>**起始版本：** 26.1.0 |
+| OH_CERTMANAGER_DIALOG_NOT_COMPLY_SECURITY_POLICY = 29700005 | 该操作不符合设备的安全策略。例如设备不允许用户管理GLOBAL_USER的CA证书。<br>**起始版本：** 26.1.0 |
+| OH_CERTMANAGER_DIALOG_PARAMETER_VALIDATION_FAILED = 29700006 | 参数校验失败，例如参数格式或参数范围无效。<br>**起始版本：** 26.1.0 |
+| OH_CERTMANAGER_DIALOG_NO_AVAILABLE_CERTIFICATE = 29700007 | 没有可用证书。<br>**起始版本：** 26.1.0 |
+| OH_CERTMANAGER_DIALOG_PASSWORD_IS_INCORRECT = 29700008 | 密码不正确。<br>**起始版本：** 26.1.0 |
+| OH_CERTMANAGER_DIALOG_OPERATION_TIMEOUT = 29700009 | 证书管理对话框操作超时。<br>**起始版本：** 26.1.0 |
+| OH_CERTMANAGER_DIALOG_NOT_CONCURRENT_SUPPORT = 29700010 | API不支持并发调用。<br>**起始版本：** 26.1.0 |
 
 ### OH_CertManager_AbilityType
 
@@ -91,7 +91,7 @@ Ability类型。
 
 | 枚举项 | 描述 |
 | -- | -- |
-| OH_CERTMANAGER_UKEY_AUTH_EXTENSION_ABILITY = 1 | UkeyAuthExtensionAbility类型的Ability。<br>**起始版本：** 26.1.0<br> |
+| OH_CERTMANAGER_UKEY_AUTH_EXTENSION_ABILITY = 1 | UkeyAuthExtensionAbility类型的Ability。<br>**起始版本：** 26.1.0 |
 
 
 ## 函数说明
