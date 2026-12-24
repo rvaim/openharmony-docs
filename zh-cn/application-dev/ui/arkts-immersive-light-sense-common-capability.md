@@ -10,7 +10,7 @@
 
 ## 设置沉浸式系统材质反色
 
-当组件设置为透明度较高的沉浸式系统材质（如ULTRA_THIN或THIN）时，例如组件内的文字可能与背景色对比度不足，导致阅读体验不佳。开启[ImmersiveOptions](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)中的colorInvert自动反色功能后，系统会持续采样材质下方的背景颜色，自动反色包含以下两方面效果：
+当组件设置为透明度较高的沉浸式系统材质（如ULTRA_THIN或THIN）时，例如组件内的文字可能与背景色对比度不足，导致阅读体验不佳。开启[ImmersiveOptions](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)中的colorInvert自动反色功能后，系统会在组件绘制时定时采样材质下方的背景颜色，自动反色包含以下两方面效果：
 
 - **子树内容颜色反色**：组件子节点中设置了特殊资源值的文字和图标颜色，会自动调整为沉浸式系统材质下方背景色的反色，确保文字始终可读。
 - **材质自身深浅色自适应**：材质自身的深浅色模式随材质下方的背景自适应，背景较深时材质呈深色外观，背景较浅时材质呈浅色外观，切换过程平滑过渡。
