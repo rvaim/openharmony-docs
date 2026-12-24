@@ -227,7 +227,7 @@ myURLObject.params.forEach((value, name, searchParams) => {
 
 ### get<sup>9+</sup>
 
-get(name: string): string | undefined
+get(name: string): string | null
 
 获取指定名称对应的第一个值。
 
@@ -249,7 +249,7 @@ get(name: string): string | undefined
 
 | 类型 | 说明 |
 | -------- | -------- |
-| string \| undefined | 返回第一个值，如果没找到，返回 undefined。 |
+| string \| null | 返回第一个值，如果没找到，返回 null。 |
 
 **示例：**
 
@@ -917,7 +917,7 @@ myURLObject.searchParams.forEach((value, name, searchParams) => {
 
 ### get<sup>(deprecated)</sup>
 
-get(name: string): string | undefined
+get(name: string): string | null
 
 获取指定名称对应的第一个值。
 
@@ -938,7 +938,7 @@ get(name: string): string | undefined
 
 | 类型 | 说明 |
 | -------- | -------- |
-| string \| undefined | 返回第一个值，如果没找到，返回 undefined。 |
+| string \| null | 返回第一个值，如果没找到，返回 null。 |
 
 **示例：**
 
