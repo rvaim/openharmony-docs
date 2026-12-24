@@ -247,7 +247,7 @@ Users can obtain system updates in a timely manner, improving upgrade efficiency
 
 ```mermaid
 graph TD
-    A[Obtain an Updater object by calling getOnlineUpdater and pass the app upgrade information and service type.] --> B[Check for new versions by calling checkNewVersion and obtain the result graph TD.]
+    A[Obtain an Updater object by calling getOnlineUpdater and pass the app upgrade information and service type.] --> B[Check for new versions by calling checkNewVersion and obtain the result.]
     B --> C[Check the isExistNewVersion field in the returned result. If the value is true, call getNewVersionInfo to obtain the detailed information about the new version.]
     C --> D[Download the upgrade package to the device by calling download. The download can be paused and resumed.]
     D --> E[Perform the upgrade and installation by calling upgrade. The device will restart to apply the new version.]

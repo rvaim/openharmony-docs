@@ -1434,7 +1434,7 @@ Subscribes to account information changes of apps.
 
 | Name     | Type                                      | Mandatory  | Description                            |
 | -------- | ---------------------------------------- | ---- | ------------------------------ |
-| type     | 'accountChange'                          | Yes   | Event type to unsubscribe from. The value is **'accountChange'**.|
+| type     | 'accountChange'                          | Yes   | Event type to subscribe to. The value is **'accountChange'**.|
 | owners   | Array&lt;string&gt;                      | Yes   | Application bundle names of the account.                     |
 | callback | Callback&lt;Array&lt;[AppAccountInfo](#appaccountinfo)&gt;&gt; | Yes   | Callback registered to return the list of changed application accounts.          |
 
@@ -4212,7 +4212,7 @@ Unsubscribes from account information changes.
 
 | Name     | Type                              | Mandatory  | Description          |
 | -------- | -------------------------------- | ---- | ------------ |
-| type     | 'change'                         | Yes   | Event type to subscribe to. The value is **'change'**. An event will be reported when the account information changes.   |
+| type     | 'change'                         | Yes   | Event type to unsubscribe from. The value is **'change'**. An event will be reported when the account information changes.   |
 | callback | Callback&lt;Array&lt;[AppAccountInfo](#appaccountinfo)&gt;&gt; | No   | Callback to unregister. By default, no value is passed, which means to unregister all callbacks for the specified event.|
 
 **Example**
