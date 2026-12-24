@@ -2305,7 +2305,7 @@
 
 ## ohos.permission.PLUGIN_UPDATE
 
-允许业务方调用升级相关接口完成插件、AI模型的后下载和更新业务。
+允许应用和系统服务调用升级接口下载、更新插件和AI模型。
 
 **权限级别**：system_basic
 
@@ -8142,7 +8142,7 @@
 
 ## ohos.permission.ACCESS_INTIMATE_RELATION_INFO
 
-允许获取亲密关系人信息及拉起亲密人页面。
+允许获取亲密关系人信息及拉起亲密关系人页面。
 
 **权限级别**：system_basic
 
@@ -10358,7 +10358,7 @@
 
 ## ohos.permission.vehicle.FCM_P2P_ADMISSION
 
-允许系统应用控制WI-FI P2P组客户端的接入。
+允许系统应用控制Wi-Fi P2P组客户端的接入。
 
 **权限级别**：system_basic
 
