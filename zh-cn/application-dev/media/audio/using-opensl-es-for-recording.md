@@ -81,6 +81,7 @@ target_link_libraries(sample PUBLIC libOpenSLES.so)
 1. 添加头文件。
 
    ```cpp
+   #include <stddef.h>
    #include "SLES/OpenSLES.h"
    #include "SLES/OpenSLES_OpenHarmony.h"
    #include "SLES/OpenSLES_Platform.h"
@@ -108,11 +109,11 @@ target_link_libraries(sample PUBLIC libOpenSLES.so)
        SL_DATALOCATOR_IODEVICE,
        SL_IODEVICE_AUDIOINPUT,
        SL_DEFAULTDEVICEID_AUDIOINPUT,
-       nullptr
+       NULL
    };
    SLDataSource audioSource = {
        &io_device,
-       nullptr
+       NULL
    };
    SLDataLocator_BufferQueue buffer_queue = {
        SL_DATALOCATOR_BUFFERQUEUE,
