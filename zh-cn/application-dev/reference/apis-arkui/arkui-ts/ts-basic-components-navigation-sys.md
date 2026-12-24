@@ -1,7 +1,7 @@
 # Navigation (系统接口)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @tsj_20201-->
+<!--Owner: @fangzhiyuan1-->
 <!--Designer: @fangzhiyuan1-->
 <!--Tester: @gouyuanyuan-->
 <!--Adviser: @Brilliantry_Rui-->
