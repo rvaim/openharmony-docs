@@ -1493,7 +1493,9 @@ struct ColorFilterExample {
 }
 ```
 
-![应用和清除颜色滤镜的效果](figures/colorFilterEffect.gif)
+左图为原始效果，右图为应用滤镜后的效果。应用滤镜后，插画和色卡的蓝色分量降至原来的80%，下方的文字和按钮保持原色。
+
+![颜色滤镜效果对比](figures/colorFilterEffect.png)
 
 ## 示例
 
