@@ -132,7 +132,7 @@ struct TabsVibrancyExample {
             lightEffect: { color: Color.White }
           }
         ),
-        // Vibrancy mode is dynamically switched by button
+        // 提亮压暗模式通过按钮动态切换
         vibrancyMode: this.vibrancyMode
       })
       .barOverlap(true)
