@@ -605,7 +605,7 @@ OH_AVErrCode OH_AVMediaSourceLoader_SetSourceOpenCallback(OH_AVMediaSourceLoader
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_AVMediaSourceLoader](capi-avmedia-source-oh-avmediasourceloader.md) *loader | 要设置回调函数的OH_AVMediaSourceLoader实例。 |
-| [OH_AVMediaSourceLoaderOnSourceOpenedCallback()](capi-avmedia-source-h.md#oh_avmediasourceloaderonsourceopenedcallback) callback | 要设置的打开回调函数。 |
+| [OH_AVMediaSourceLoaderOnSourceOpenedCallback](capi-avmedia-source-h.md#oh_avmediasourceloaderonsourceopenedcallback) callback | 要设置的打开回调函数。 |
 | void *userData | 回调函数中使用的用户自定义数据。 |
 
 **返回：**
@@ -631,7 +631,7 @@ OH_AVErrCode OH_AVMediaSourceLoader_SetSourceReadCallback(OH_AVMediaSourceLoader
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_AVMediaSourceLoader](capi-avmedia-source-oh-avmediasourceloader.md) *loader | 要设置回调函数的OH_AVMediaSourceLoader实例。 |
-| [OH_AVMediaSourceLoaderOnSourceReadCallback()](capi-avmedia-source-h.md#oh_avmediasourceloaderonsourcereadcallback) callback | 要设置的读取回调函数。 |
+| [OH_AVMediaSourceLoaderOnSourceReadCallback](capi-avmedia-source-h.md#oh_avmediasourceloaderonsourcereadcallback) callback | 要设置的读取回调函数。 |
 | void *userData | 回调函数中使用的用户自定义数据。 |
 
 **返回：**
@@ -657,7 +657,7 @@ OH_AVErrCode OH_AVMediaSourceLoader_SetSourceCloseCallback(OH_AVMediaSourceLoade
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_AVMediaSourceLoader](capi-avmedia-source-oh-avmediasourceloader.md) *loader | 要设置回调函数的OH_AVMediaSourceLoader实例。 |
-| [OH_AVMediaSourceLoaderOnSourceClosedCallback()](capi-avmedia-source-h.md#oh_avmediasourceloaderonsourceclosedcallback) callback | 要设置的关闭回调函数。 |
+| [OH_AVMediaSourceLoaderOnSourceClosedCallback](capi-avmedia-source-h.md#oh_avmediasourceloaderonsourceclosedcallback) callback | 要设置的关闭回调函数。 |
 | void *userData | 回调函数中使用的用户自定义数据。 |
 
 **返回：**
