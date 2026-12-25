@@ -158,9 +158,9 @@ getRecommendedResolutionLevel(decoderType: DecoderType): Promise\<ResolutionLeve
 **示例：**
 
 ```ts
-let decoderType = avSession.DecoderType.OH_AVCODEC_MIMETYPE_VIDEO_AVC;
+let decoderType: avSession.DecoderType = avSession.DecoderType.OH_AVCODEC_MIMETYPE_VIDEO_AVC;
 avCastController.getRecommendedResolutionLevel(decoderType).then((resolutionLevel: avSession.ResolutionLevel) => {
-  console.info('Succeeded in getting recommended resolution level.');
+  console.info(`Succeeded in getting recommended resolution level, resolutionLevel: ${resolutionLevel}`);
 }).catch((err: BusinessError) => {
   console.error(`Failed to get recommended resolution level, code: ${err.code}, message: ${err.message}`);
 });
@@ -1033,7 +1033,7 @@ on(type: 'mediaItemChange', callback: Callback\<AVQueueItem>): void
 
 ```ts
 avCastController.on('mediaItemChange', (item: avSession.AVQueueItem) => {
-  console.info(`on mediaItemChange state : ${item.itemId}`);
+  console.info(`on mediaItemChange, itemId : ${item.itemId}`);
 });
 ```
 
@@ -1232,7 +1232,7 @@ on(type: 'requestPlay', callback: Callback\<AVQueueItem>): void
 
 ```ts
 avCastController.on('requestPlay', (item: avSession.AVQueueItem) => {
-  console.info(`on requestPlay state : ${item.itemId}`);
+  console.info(`on requestPlay, itemId : ${item.itemId}`);
 });
 ```
 
@@ -1566,8 +1566,8 @@ on(type: 'error', callback: ErrorCallback): void
 import { BusinessError } from '@kit.BasicServicesKit';
 
 avCastController.on('error', (error: BusinessError) => {
-  console.error(`error happened, error code: ${error.code}, error message : ${error.message}.`)
-})
+  console.error(`error happened, error code: ${error.code}, error message : ${error.message}.`);
+});
 ```
 
 ## off('error')<sup>10+</sup>
@@ -1724,8 +1724,8 @@ on(type: 'castControlGenericError', callback: ErrorCallback): void
 import { BusinessError } from '@kit.BasicServicesKit';
 
 avCastController.on('castControlGenericError', (error: BusinessError) => {
-  console.error(`castControlGenericError happened, error code: ${error.code}, error message : ${error.message}.`)
-})
+  console.error(`castControlGenericError happened, error code: ${error.code}, error message : ${error.message}.`);
+});
 ```
 
 ## off('castControlGenericError')<sup>13+</sup>
@@ -1809,8 +1809,8 @@ on(type: 'castControlIoError', callback: ErrorCallback): void
 import { BusinessError } from '@kit.BasicServicesKit';
 
 avCastController.on('castControlIoError', (error: BusinessError) => {
-  console.error(`castControlIoError happened, error code: ${error.code}, error message : ${error.message}.`)
-})
+  console.error(`castControlIoError happened, error code: ${error.code}, error message : ${error.message}.`);
+});
 ```
 
 ## off('castControlIoError')<sup>13+</sup>
@@ -1882,8 +1882,8 @@ on(type: 'castControlParsingError', callback: ErrorCallback): void
 import { BusinessError } from '@kit.BasicServicesKit';
 
 avCastController.on('castControlParsingError', (error: BusinessError) => {
-  console.error(`castControlParsingError happened, error code: ${error.code}, error message : ${error.message}.`)
-})
+  console.error(`castControlParsingError happened, error code: ${error.code}, error message : ${error.message}.`);
+});
 ```
 
 ## off('castControlParsingError')<sup>13+</sup>
@@ -1956,8 +1956,8 @@ on(type: 'castControlDecodingError', callback: ErrorCallback): void
 import { BusinessError } from '@kit.BasicServicesKit';
 
 avCastController.on('castControlDecodingError', (error: BusinessError) => {
-  console.error(`castControlDecodingError happened, error code: ${error.code}, error message : ${error.message}.`)
-})
+  console.error(`castControlDecodingError happened, error code: ${error.code}, error message : ${error.message}.`);
+});
 ```
 
 ## off('castControlDecodingError')<sup>13+</sup>
@@ -2027,8 +2027,8 @@ on(type: 'castControlAudioRendererError', callback: ErrorCallback): void
 import { BusinessError } from '@kit.BasicServicesKit';
 
 avCastController.on('castControlAudioRendererError', (error: BusinessError) => {
-  console.error(`castControlAudioRendererError happened, error code: ${error.code}, error message : ${error.message}.`)
-})
+  console.error(`castControlAudioRendererError happened, error code: ${error.code}, error message : ${error.message}.`);
+});
 ```
 
 ## off('castControlAudioRendererError')<sup>13+</sup>
@@ -2105,8 +2105,8 @@ on(type: 'castControlDrmError', callback: ErrorCallback): void
 import { BusinessError } from '@kit.BasicServicesKit';
 
 avCastController.on('castControlDrmError', (error: BusinessError) => {
-  console.error(`castControlDrmError happened, error code: ${error.code}, error message : ${error.message}.`)
-})
+  console.error(`castControlDrmError happened, error code: ${error.code}, error message : ${error.message}.`);
+});
 ```
 
 ## off('castControlDrmError')<sup>13+</sup>

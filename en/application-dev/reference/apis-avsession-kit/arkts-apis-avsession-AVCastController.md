@@ -1152,7 +1152,7 @@ Multiple callbacks can be registered for this event. To ensure only the latest c
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| type     | string                                                       | Yes  | Event type. The event **'playPrevious'** is triggered when the command for playing the previous event is received.|
+| type     | string                                                       | Yes  | Event type. The event **'playPrevious'** is triggered when the command for playing the previous item is received.|
 | callback | Callback\<void\>         | Yes  | Callback used to return the result.                     |
 
 **Error codes**
@@ -1743,7 +1743,7 @@ Unsubscribes from generic error events during cast control. If a callback is spe
 
 | Name  | Type    | Mandatory| Description                                                        |
 | -------- | -------- | ---- | ------------------------------------------------------------ |
-| type     | string   | Yes  |  Type of the event to be unsubscribed from. Currently, only the **'keyRequest'** event is supported.|
+| type     | string   | Yes  |  Type of the event to be unsubscribed from. Currently, only the **'castControlGenericError'** event is supported.|
 | callback | ErrorCallback | No  | Callback used to return the result. The **callback** parameter is optional. If it is not specified, all the subscriptions to the specified event are canceled for this session.|
 
 **Error codes**

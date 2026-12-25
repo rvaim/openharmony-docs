@@ -7,7 +7,7 @@
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
 
-流量管理模块，支持基于网卡/UID 的实时流量统计和历史流量统计查询能力。
+流量管理模块，支持实时流量变化事件通知，以及基于网卡/UID/网络的流量统计查询能力。
 
 > **说明：**
 >
@@ -481,6 +481,122 @@ statistics.getTrafficStatsByUidNetwork(uid, networkInfo).then((statsInfoSequence
   }
 }).catch((error: BusinessError) => {
   console.error(JSON.stringify(error));
+});
+```
+
+## statistics.updateStatsData
+
+updateStatsData(): Promise\<void\>
+
+更新网络流量统计数据，可用于定时触发、关机事件触发、账户状态变更触发，持久化网络流量统计数据到缓存和数据库，使用Promise异步回调。
+
+**起始版本：** 26.0.0
+
+**系统接口**：此接口为系统接口。
+
+**需要权限**：ohos.permission.CONNECTIVITY_INTERNAL
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Communication.NetManager.Core
+
+**返回值：**
+
+| 类型                | 说明             |
+|-------------------|--------------|
+| Promise\<void> | Promise对象，无返回结果。|
+
+**错误码：**
+
+以下错误码的详细介绍请参见[流量管理错误码](errorcode-net-statistics.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码 ID | 错误信息                                      |
+| --------- | -------------------------------------------- |
+| 201       | Permission verification failed. The application does not have the permission required to call the API.  |
+| 202       | Non-system applications use system APIs.     |
+| 2100002   | Failed to connect to the service.            |
+| 2100003   | System internal error.                       |
+
+**示例：**
+
+```js
+import { statistics } from '@kit.NetworkKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+statistics.updateStatsData().then(() => {
+  console.info(`updateStatsData success`);
+}).catch((error: BusinessError) => {
+  console.error(`updateStatsData error. Code:${error.code}, message:${error.message}`);
+});
+```
+ 
+## statistics.updateIfacesStats
+
+updateIfacesStats(iface: string, start: number, end: number, stats: NetStatsInfo): Promise\<void\>
+
+删除指定时间区间内已保存的网卡流量统计记录，并写入一条新的流量统计记录，使用Promise异步回调。
+
+> **说明：**
+>
+> 本接口为覆盖式写入：删除[start, end]区间内所有网卡的流量统计记录后，插入一条新记录；新记录不携带网卡名与日期信息，流量数据取自stats参数；iface参数当前不参与数据写入。
+
+**起始版本：** 26.0.0
+
+**系统接口**：此接口为系统接口。
+
+**需要权限**：ohos.permission.GET_NETWORK_STATS
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Communication.NetManager.Core
+
+**参数：**
+
+| 参数名         | 类型                  | 必填 | 说明                         |
+|-------------|-------------------------|----|---------------------------|
+| iface       | string                  | 是  | 指定的网卡名。                               |
+| start       | number                  | 是  | 起始时间戳(单位：秒)，不能大于end，否则返回错误码2100001。           |
+| end         | number                  | 是  | 结束时间戳(单位：秒)。            |
+| stats | [NetStatsInfo](js-apis-net-statistics.md#netstatsinfo22) | 是  | 需要写入的流量信息，参见[NetStatsInfo](js-apis-net-statistics.md#netstatsinfo22)。 |
+
+**返回值：**
+
+| 类型            | 说明         |
+|--------------------|----------|
+| Promise\<void> | Promise对象，无返回结果。|
+
+**错误码：**
+
+以下错误码的详细介绍请参见[流量管理错误码](errorcode-net-statistics.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码 ID | 错误信息                                      |
+| --------- | -------------------------------------------- |
+| 201       | Permission verification failed. The application does not have the permission required to call the API.   |
+| 202       | Non-system applications use system APIs.     |
+| 2100001   | Invalid parameter value.                     |
+| 2100002   | Failed to connect to the service.            |
+| 2103016   | Write data into database failed.             |
+
+**示例：**
+
+```js
+import { statistics } from '@kit.NetworkKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let iface = "eth0";
+let start = 1770100000;
+let end = 1778100000;
+let stats: statistics.NetStatsInfo = {
+  rxBytes: 2200,
+  txBytes: 1100,
+  rxPackets: 22,
+  txPackets: 11
+};
+
+statistics.updateIfacesStats(iface, start, end, stats).then(() => {
+  console.info(`updateIfacesStats success`);
+}).catch((error: BusinessError) => {
+  console.error(`Failed to updateIfacesStats. Code:${error.code}, message:${error.message}`);
 });
 ```
 

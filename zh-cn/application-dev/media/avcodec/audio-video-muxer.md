@@ -47,10 +47,17 @@ status: active
 
 ### 在 CMake 脚本中链接动态库
 
+<!-- @[Muxer::TargetLinkLibraries](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/CMakeLists.txt) -->
+
 ``` cmake
-target_link_libraries(sample PUBLIC libnative_media_avmuxer.so)
-target_link_libraries(sample PUBLIC libnative_media_core.so)
+target_link_libraries(recorder PUBLIC libnative_media_avmuxer.so)
+target_link_libraries(recorder PUBLIC libnative_media_core.so)
 ```
+
+> **说明：**
+>
+> 上述`recorder`字样仅为示例，此处由开发者根据实际工程目录自定义。
+>
 
 示例代码引用了示例工程中自定义的工具宏与数据结构（如CHECK_AND_RETURN_RET_LOG、AVCODEC_SAMPLE_ERR_\*、AVCODEC_SAMPLE_LOG\*、SampleInfo等），不属于SDK的接口，完整定义请参见示例工程，移植时需自行实现或替换。
 
@@ -437,9 +444,10 @@ target_link_libraries(sample PUBLIC libnative_media_core.so)
             CHECK_AND_CONTINUE_LOG(bufferInfo != nullptr, "Buffer queue is empty, continue");
     
             audioEncContext_->outputFrameCount++;
-            AVCODEC_SAMPLE_LOGW(
+            AVCODEC_SAMPLE_LOGI(
                 "Audio Out buffer count: %{public}u, size: %{public}d, flag: %{public}u, pts: %{public}" PRId64,
-                audioEncContext_->outputFrameCount, bufferInfo->attr.size, bufferInfo->attr.flags, bufferInfo->attr.pts);
+                audioEncContext_->outputFrameCount.load(), bufferInfo->attr.size, bufferInfo->attr.flags,
+                bufferInfo->attr.pts);
             const bool isEosBuffer = (bufferInfo->attr.flags & AVCODEC_BUFFER_FLAGS_EOS) != 0;
             int32_t writeRet = AVCODEC_SAMPLE_ERR_OK;
             if (!isEosBuffer && bufferInfo->attr.size > 0) {

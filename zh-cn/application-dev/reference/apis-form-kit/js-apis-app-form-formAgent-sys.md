@@ -44,8 +44,8 @@ requestPublishForm(want: Want, callback: AsyncCallback&lt;string&gt;): void
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 202 | The application is not a system application. |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16500050 | IPC connection error. |
 | 16500100 | Failed to obtain the configuration information. |
 | 16501000 | An internal functional error occurred. |
@@ -113,8 +113,8 @@ requestPublishForm(want: Want): Promise&lt;string&gt;
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 202 | The application is not a system application. |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16500050 | IPC connection error. |
 | 16500100 | Failed to obtain the configuration information. |
 | 16501000 | An internal functional error occurred. |
@@ -185,8 +185,8 @@ updateFormCrossBundle(formId: string, formBindingData: formBindingData.FormBindi
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 201 | Permissions denied. |
-| 202 | The application is not a system application. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 16500050 | Possible cause IPC connection error. Such as the remote object does not exist. |
 | 16500060 | Possible cause Service State error. Such as the form is recovering. |
 | 16501000 | Possible cause internal functional error. Such as virtualization failed. |
@@ -245,8 +245,8 @@ getAvailableFormHostServices(): Promise&lt;Array&lt;formInfo.PeerFormHostService
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 201 | Permissions denied. |
-| 202 | The application is not a system application. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 16500050 | IPC connection error. |
 | 16501000 | An internal functional error occurred. |
 
@@ -303,8 +303,8 @@ requestPublishFormCrossDevice(peerServiceInfo: formInfo.PeerFormHostServiceInfo,
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 201 | Permissions denied. |
-| 202 | The application is not a system application. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 16500050 | IPC connection error. |
 | 16501020 | Remote form service is unavailable. |
 | 16501021 | The peer form application is not installed or the version is too old. |

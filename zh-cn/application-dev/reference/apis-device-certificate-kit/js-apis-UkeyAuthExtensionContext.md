@@ -19,7 +19,7 @@ import { UkeyAuthExtensionContext } from '@kit.DeviceCertificateKit';
 
 ## UkeyAuthExtensionContext
 
-表示UkeyAuthExtensionAbility的上下文，提供终止UkeyAuthExtensionAbility等能力。
+表示UkeyAuthExtensionAbility的上下文，提供终止UkeyAuthExtensionAbility能力。
 
 **起始版本：** 26.0.1
 

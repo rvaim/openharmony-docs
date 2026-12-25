@@ -4992,7 +4992,8 @@ applyDefaultImmersiveStrategy(...types: ImmersiveStrategy[]): void
 
 ```ts
 // EntryAbility.ets
-import { UIContext } from '@kit.ArkUI';
+import { UIAbility } from '@kit.AbilityKit';
+import { UIContext, window } from '@kit.ArkUI';
 
 export default class EntryAbility extends UIAbility {
   onWindowStageCreate(windowStage: window.WindowStage) {
@@ -5165,8 +5166,7 @@ static registerApplicationShortcut(value: string | FunctionKey, keys: Array\<Mod
 **示例：**
 
 ```ts
-import { UIContext } from '@kit.ArkUI';
-import { ApplicationShortcutCallbackInfo } from '@ohos.arkui.UIContext';
+import { UIContext, ApplicationShortcutCallbackInfo } from '@kit.ArkUI';
 
 @Entry
 @Component

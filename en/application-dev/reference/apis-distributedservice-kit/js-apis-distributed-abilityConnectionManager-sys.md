@@ -546,7 +546,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 startStream(streamId:&nbsp;number):&nbsp;void
 
-Starts a specified transmission stream so that it begins to send or receive video data. Before starting, ensure that the transmission stream has been bound to a Surface; otherwise, it cannot be started properly. This API must be used in pair with **stopStream()**. After use, call **stopStream()** to stop the transmission stream, and finally call **destroyStream()** to destroy the transmission stream and release resources.
+Starts a specified transmission stream so that it begins to send or receive video data. Before starting, ensure that the transmission stream has been bound to a Surface; otherwise, it cannot be started properly. This API must be used in pairs with **stopStream()**. After use, call **stopStream()** to stop the transmission stream, and finally call **destroyStream()** to destroy the transmission stream and release resources.
 
 **Device behavior differences:** If this API is called on a wearable that does not support distributed services or on a device managed by enterprise policies, error code 401 is returned.
 
@@ -587,7 +587,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 stopStream(streamId:&nbsp;number):&nbsp;void
 
-Stops a specified transmission stream so that it stops sending or receiving video data. This API must be used in pair with **startStream()**. When data transmission is no longer needed, call this API to stop the transmission stream, and finally call **destroyStream()** to destroy the transmission stream and release resources. Typical use cases include pausing a video call, turning off the camera, and switching between the front and rear cameras, where video transmission needs to be temporarily stopped.
+Stops a specified transmission stream so that it stops sending or receiving video data. This API must be used in pairs with **startStream()**. When data transmission is no longer needed, call this API to stop the transmission stream, and finally call **destroyStream()** to destroy the transmission stream and release resources. Typical use cases include pausing a video call, turning off the camera, and switching between the front and rear cameras, where video transmission needs to be temporarily stopped.
 
 **Device behavior differences:** If this API is called on a wearable that does not support distributed services or on a device managed by enterprise policies, error code 401 is returned.
 

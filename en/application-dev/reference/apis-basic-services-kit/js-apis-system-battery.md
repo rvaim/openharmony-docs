@@ -120,7 +120,7 @@ Defines an object that contains the API call options, including success, failure
 | Name  | Type                                               | Mandatory| Description                                                        |
 | -------- | --------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | success  | (data: [BatteryResponse](#batteryresponsedeprecated)) => void | No  | Called when an API call is successful. **data** is a return value of the [BatteryResponse](#batteryresponsedeprecated) type.|
-| fail     | (data: string, code: number) => void                | No  | Called invoked when the API call fails. **data** indicates the error message, and **code** indicates the error code.      |
+| fail     | (data: string, code: number) => void                | No  | Called when the API call fails. **data** indicates the error message, and **code** indicates the error code.      |
 | complete | () => void | No | Callback invoked when the API call ends, regardless of whether the API call succeeds or fails. Pass this callback when cleanup or notification operations need to be performed after the API call is complete. If this callback is not passed, no end notification is provided. |
 
 ## BatteryResponse<sup>(deprecated)</sup>
@@ -131,5 +131,5 @@ Defines a response that returns the charging status and remaining power of the d
 
 | Name| Type| Read-Only| Optional| Description|
 | -------- | -------- | -------- | -------- | -------- |
-| charging | boolean | No| No| Whether the battery is being charged. The value **true** indicates that the battery is being changed; **false** indicates the opposite. The default value is **false**.<br>Note: This API is no longer maintained since API version 6 except for lite wearables. You are advised to use batteryInfo.[chargingStatus](js-apis-battery-info.md#constants) instead.|
+| charging | boolean | No| No| Whether the battery is being charged. The value **true** indicates that the battery is being charged; **false** indicates the opposite. The default value is **false**.<br>Note: This API is no longer maintained since API version 6 except for lite wearables. You are advised to use batteryInfo.[chargingStatus](js-apis-battery-info.md#constants) instead.|
 | level | number | No| No| Battery level, in percentage. The value ranges from 0.00 to 1.00.<br>Note: This API is no longer maintained since API version 6 except for lite wearables. You are advised to use batteryInfo.[batterySOC](js-apis-battery-info.md#constants) instead.|

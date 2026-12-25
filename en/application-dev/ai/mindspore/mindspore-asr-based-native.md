@@ -165,7 +165,7 @@ In **entry/src/main/cpp/mslite_napi.cpp**, call [MindSpore](../../reference/apis
    #include <vector>
    ```
 
-2. Read related files such as audio files and model files, and converts them to buffer data.
+2. Read related files such as audio files and model files, and convert them to buffer data.
 
    <!-- @[napi_asr_log](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MindSporeLiteKit/MindSporeLiteCDemoASR/entry/src/main/cpp/mslite_napi.cpp) -->
 
@@ -727,7 +727,7 @@ In **entry/src/main/cpp/mslite_napi.cpp**, call [MindSpore](../../reference/apis
 
 ### Invoke the encapsulated ArkTS module to perform inference and output the result.
 
-In **entry/src/main/ets/pages/Index.ets**, call the encapsulated ArkTS module to process the inference result. If the system displays a message indicating that @nutpi/chinese_transverter does not exist, install @nutpi/chinese_transverter by referring to the guide of the third-party library for the simplified and traditional chinese converter.
+In **entry/src/main/ets/pages/Index.ets**, call the encapsulated ArkTS module to process the inference result. If the system displays a message indicating that @nutpi/chinese_transverter does not exist, install @nutpi/chinese_transverter by referring to the guide of the third-party library for the simplified and traditional Chinese converter.
 
 
 <!-- @[index_asr](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MindSporeLiteKit/MindSporeLiteCDemoASR/entry/src/main/ets/pages/Index.ets) --> 

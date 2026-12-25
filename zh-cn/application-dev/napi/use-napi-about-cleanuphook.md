@@ -9,8 +9,8 @@ status: active
 # 使用Node-API接口注册和使用环境清理钩子
 <!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @shilei123; @liudachuan3-->
-<!--Designer: @shilei123-->
+<!--Owner: @liuhcunlin; @liudachuan3-->
+<!--Designer: @liuhcunlin-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
 

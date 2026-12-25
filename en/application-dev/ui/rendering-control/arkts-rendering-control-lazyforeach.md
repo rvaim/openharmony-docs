@@ -55,7 +55,7 @@ These requirements ensure correct and efficient child component updates. Violati
 
 ### Component Creation Rules
 
-After the key generation rules are determined, the **itemGenerator** function – the second parameter in **LazyForEach** – creates a component for each array item of the data source based on the rules. Component creation involves two scenarios: [initial rendering](#initial-rendering) and [date updates](#data-update) in non-initial rendering.
+After the key generation rules are determined, the **itemGenerator** function – the second parameter in **LazyForEach** – creates a component for each array item of the data source based on the rules. Component creation involves two scenarios: [initial rendering](#initial-rendering) and [data updates](#data-update) in non-initial rendering.
 
 ### Initial Rendering
 
@@ -202,7 +202,7 @@ LazyForEach(this.data, (item: string) => {
         })
     }.margin({ left: 10, right: 10 })
   }
-}, (item: string, index: number) => `${item}-${index}`) // The customize the key generation function generates unique keys.
+}, (item: string, index: number) => `${item}-${index}`) // The custom key generation function generates unique keys.
 ```
 
 The corrected implementation produces the following rendering behavior.

@@ -18,10 +18,10 @@ The child elements in the flex container do not have the [displayPriority](../re
 
 - If the total main axis size of the child elements is less than the main axis size of the container, those child elements that have a valid [flexGrow](../reference/apis-arkui/arkui-ts/ts-universal-attributes-flex-layout.md#flexgrow) value will trigger second layout and expand to fill additional available space.
 
-  ![layout-performace-2](figures/layout-performace-2.gif)
+  ![layout-performance-2](figures/layout-performace-2.gif)
 
 - If the total main axis size of the child elements is greater than the main axis size of the container, those child elements that have a valid **flexShrink** value will trigger second layout and shrink to fit into smaller space.
-  ![layout-performace-3](figures/layout-performace-3.gif)
+  ![layout-performance-3](figures/layout-performace-3.gif)
 
 
 ## Scenario 2
@@ -36,7 +36,7 @@ In this scenario, the child elements are laid out by group in descending order o
   ![layout-performance-4](figures/layout-performance-4.png)
 
 - If the total main axis size of the child elements is less than the main axis size of the container, those child elements that have a valid **flexGrow** value will trigger second layout and expand to fill additional available space.
-  ![layout-performace-5](figures/layout-performace-5.gif)
+  ![layout-performance-5](figures/layout-performace-5.gif)
 
 
 ## Scenario 3
@@ -50,7 +50,7 @@ The remaining space in the container is filled by the child elements whose **lay
 
 
 - All the child elements are laid out only once in this process, and second layout is not triggered.
-  ![layout-performace-6](figures/layout-performace-6.gif)
+  ![layout-performance-6](figures/layout-performace-6.gif)
 
 
 ## How to Optimize Flex Layout Performance

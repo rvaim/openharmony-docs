@@ -307,7 +307,7 @@ The function of exporting a public key must be implemented in **onGetProperty** 
 
 ### Calling onAuthUkeyPin to Verify the PIN
 
-**onAuthUkeyPin** verifies the PIN before signing with the private key. The encrypted PIN is carried by the [HUKS_EXT_CRYPTO_TAG_UKEY_PIN](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptotag) parameter in **param**, and must be decrypted using the private key saved in **onGetProperty**.
+**onAuthUkeyPin** verifies the PIN before signing with the private key. The encrypted PIN is carried by the [HUKS_EXT_CRYPTO_TAG_UKEY_PIN](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptotag) parameter in **params**, and must be decrypted using the private key saved in **onGetProperty**.
 
 - **Verification success**: When the PIN verification succeeds, the **resultCode** member in the return value must be set to 0, and **authState** in the return value must be set to [HUKS_EXT_CRYPTO_PIN_AUTH_SUCCEEDED](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalpinauthstate).
 
@@ -798,7 +798,7 @@ Starting from API version 26.0.0, onExportKeyItem is used to export the public k
 
 ### Calling onImportWrappedKeyItem to Import a Key Pair
 
-Starting from API version 26.0.0, **onImportWrappedKeyItem** imports an encrypted and wrapped key pair. The parameters in **params** are optional, and their supported range is defined by the key management extension application implementer. If the corresponding parameters are not passed, the key management extension application implementer must set the default behavior. **wrappedHandle** specifies the key resource handle used to unwrap the key, and **wrappedKey** is the wrapped key data. When the call succeeds, the **resultCode** member in the return value must be set to **0**. When the call fails, **resultCode** carries the error code information.
+Starting from API version 26.0.0, **onImportWrappedKeyItem** imports an encrypted and wrapped key pair. The parameters in **params** are optional, and their supported range is defined by the key management extension application implementer. If the corresponding parameters are not passed, the key management extension application implementer must set the default behavior. **wrappingHandle** specifies the key resource handle used to unwrap the key, and **wrappedKey** is the wrapped key data. When the call succeeds, the **resultCode** member in the return value must be set to **0**. When the call fails, **resultCode** carries the error code information.
 
    ``` TypeScript
    onImportWrappedKeyItem(handle: string, wrappingHandle: string, params: HuksCryptoExtensionParam[], wrappedKey: Uint8Array): Promise<HuksCryptoExtensionResult> {

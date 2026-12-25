@@ -82,6 +82,8 @@ remove(obj: object, property: string): void
 
 从对象中删除指定的属性。
 
+**与原生的区别：**
+
 | 特性 | 原生方式（delete obj.key） | 本库remove |
 | -------- | -------- | -------- | 
 | 参数校验 | 无校验（可能误删） | 强制检查obj是普通对象，property是非空字符串 |

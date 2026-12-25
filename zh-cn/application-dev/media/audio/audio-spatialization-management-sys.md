@@ -28,7 +28,7 @@ status: active
 
 ## 获取空间音频管理接口
 
-在使用AudioSpatializationManager的接口前，需要先调用[getSpatializationManager](../../reference/apis-audio-kit/arkts-apis-audio-AudioManager.md#getspatializationmanager18)创建AudioSpatializationManager实例。
+从API版本18开始，在使用AudioSpatializationManager的接口前，需要先调用[getSpatializationManager](../../reference/apis-audio-kit/arkts-apis-audio-AudioManager.md#getspatializationmanager18)创建AudioSpatializationManager实例。
 
   ```ts
   import { audio } from '@kit.AudioKit';

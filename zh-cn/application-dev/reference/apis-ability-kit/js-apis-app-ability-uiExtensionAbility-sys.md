@@ -37,7 +37,7 @@ import { UIExtensionAbility } from '@kit.AbilityKit';
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
-| onGetConfigurationStrategy | [OnGetConfigurationStrategyFn](#ongetconfigurationstrategyfn) | 否 | 是 | 组件的配置策略回调。系统在[onCreate](js-apis-app-ability-uiExtensionAbility.md#oncreate)回调之后、[onSessionCreate](js-apis-app-ability-uiExtensionAbility.md#onsessioncreate)回调之前触发该回调，用于获取组件的配置策略，例如组件中品牌色的取值来源。该生命周期回调为可选事件。组件未实现时，系统使用默认配置策略，例如品牌色会跟随系统。该回调仅对系统应用生效，非系统应用实现该回调后不会被触发。 |
+| onGetConfigurationStrategy | [OnGetConfigurationStrategyFn](#ongetconfigurationstrategyfn) | 否 | 是 | 组件的配置策略回调。系统在[onCreate()](js-apis-app-ability-uiExtensionAbility.md#oncreate)回调之后、[onSessionCreate()](js-apis-app-ability-uiExtensionAbility.md#onsessioncreate)回调之前触发该回调，用于获取组件的配置策略，例如组件中品牌色的取值来源。该生命周期回调为可选事件。组件未实现时，系统使用默认配置策略，例如品牌色会跟随系统。该回调仅对系统应用生效，非系统应用实现该回调后不会被触发。 |
 
 **示例：**
 

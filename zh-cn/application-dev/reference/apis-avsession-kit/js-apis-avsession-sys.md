@@ -410,7 +410,7 @@ struct Index {
             avSession.getAllSessionDescriptors().then((descriptors: avSession.AVSessionDescriptor[]) => {
               console.info(`Succeeded in getting all session descriptors, length: ${descriptors.length}`);
               if (descriptors.length > 0) {
-                avSession.createController(descriptors[0]?.sessionId, (avcontroller: avSession.AVSessionController) => { 
+                avSession.createController(descriptors[0]?.sessionId, (avSessionController: avSession.AVSessionController) => { 
                   console.info('Succeeded in creating controller.'); 
                 });
               }
@@ -634,7 +634,7 @@ avSession.startAVPlayback("com.example.myapplication", "121278", info).then(() =
 
 ## avSession.startAVPlaybackForAudioZone
  
-startAVPlaybackForAudioZone(userId: number, bundleName: string, assetId: string, info?: CommandInfo, extraInfo?: ExtraInfo): Promise\<void\>
+startAVPlaybackForAudioZone(userId: number, bundleName: string, assetId: string, info?: CommandInfo, extraInfo?: ExtraInfo): Promise\<void>
  
 启动指定用户的媒体播放应用程序。使用Promise异步回调。
 
@@ -1883,8 +1883,8 @@ struct Index {
           let sessionId = descriptors[0].sessionId;
 
           let avCastController: avSession.AVCastController;
-          avSession.getAVCastController(sessionId, (avcontroller: avSession.AVCastController) => {
-            avCastController = avcontroller;
+          avSession.getAVCastController(sessionId, (controller: avSession.AVCastController) => {
+            avCastController = controller;
             console.info('Succeeded in getting AV cast controller.');
           });
         })
@@ -1957,8 +1957,8 @@ struct Index {
           let sessionId = descriptors[0].sessionId;
 
           let avCastController: avSession.AVCastController;
-          avSession.getAVCastController(sessionId).then((avcontroller: avSession.AVCastController) => {
-            avCastController = avcontroller;
+          avSession.getAVCastController(sessionId).then((controller: avSession.AVCastController) => {
+            avCastController = controller;
             console.info('Succeeded in getting AV cast controller.');
           });
         })
@@ -2425,8 +2425,8 @@ on(type: 'deviceStateChanged', callback: Callback\<DeviceState\>): void
 ```ts
 avSession.on('deviceStateChanged', (state: avSession.DeviceState) => {
   console.info(`on deviceStateChanged state, deviceId=${state.deviceId}, connect status=${state.deviceState},
-    reasonCode=${state.reasonCode}, radarErrorCode=${state.radarErrorCode}`)
-})
+    reasonCode=${state.reasonCode}, radarErrorCode=${state.radarErrorCode}`);
+});
 ```
 
 ## avSession.off('deviceStateChanged')<sup>20+</sup>
@@ -2516,7 +2516,7 @@ media.createAVRecorder().then((avRecorder) => {
       });
     }
   });
-})
+});
 ```
 
 ### setDisplaySurface<sup>10+</sup>
@@ -2563,7 +2563,7 @@ media.createAVRecorder().then((avRecorder) => {
       });
     }
   });
-})
+});
 ```
 
 ## avSession.onActiveSessionChanged<sup>23+</sup>
@@ -2849,7 +2849,8 @@ avSession.offSystemCommonEvent();
 
 | 名称          | 类型              | 只读 | 可选 | 说明  |
 | --------------| ---------------- | ---------------- | ---------------- |------|
-| outputDevice | [OutputDeviceInfo](arkts-apis-avsession-i.md#outputdeviceinfo10)    | 否 | 否 | 分布式设备相关信息。<br/>**系统接口：** 该接口为系统接口。<br> **系统能力：** SystemCapability.Multimedia.AVSession.Manager        |
+| outputDevice | [OutputDeviceInfo](arkts-apis-avsession-i.md#outputdeviceinfo10)    | 否 | 否 | 分布式设备相关信息。<br/>**系统接口：** 该接口为系统接口。<br> **系统能力：** SystemCapability.Multimedia.AVSession.Manager<br>**起始版本：** 9        |
+| userId | number | 否 | 是 | 对应会话所属的userId。取值限定为整数。<br/>**系统接口：** 该接口为系统接口。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br> **系统能力：** SystemCapability.Multimedia.AVSession.Manager<br>**起始版本：** 26.0.1 |
 
 ## DeviceLogEventCode<sup>13+</sup>
 

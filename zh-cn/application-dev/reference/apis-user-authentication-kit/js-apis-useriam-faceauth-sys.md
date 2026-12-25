@@ -37,6 +37,7 @@
 
 使用faceAuth模块的典型流程如下：
 
+<!--no-check-->
 ```ts
 // 以下为阐述调用逻辑的伪代码，仅提供步骤说明，不提供详细的可执行代码。
 // 1. 创建FaceAuthManager实例。
@@ -66,17 +67,11 @@ import { faceAuth } from '@kit.UserAuthenticationKit';
 
 constructor()
 
-用于创建人脸认证管理器对象。
+FaceAuthManager的构造函数。
 
 **系统能力：** SystemCapability.UserIAM.UserAuth.FaceAuth
 
 **系统接口：** 此接口为系统接口。
-
-**返回值：**
-
-| 类型                   | 说明                 |
-| ---------------------- | -------------------- |
-| [FaceAuthManager](#faceauthmanager) | 人脸认证管理器对象。创建后可调用setSurfaceId方法设置人脸预览界面。 |
 
 **示例：**
 

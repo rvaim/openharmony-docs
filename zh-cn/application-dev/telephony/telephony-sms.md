@@ -63,17 +63,24 @@
 3. 发送SMS消息。
 
 <!-- @[SmsService_SendSMS](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Telephony_Kit/SmsService/SmsService_SendSMS/entry/src/main/ets/pages/Index.ets) -->
-
 ``` TypeScript
 // 示例代码
 import { sms } from '@kit.TelephonyKit';
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 // ...
           let sendCallback: AsyncCallback<sms.ISendShortMessageCallback> = (err: BusinessError, data: sms.ISendShortMessageCallback) => {
-              console.info(`sendCallback: err->${JSON.stringify(err)}, data->${JSON.stringify(data)}`); 
+            if (err) {
+              console.error(`sendCallback: err->${JSON.stringify(err)}`);
+            } else {
+              console.info(`sendCallback: data->${JSON.stringify(data)}`);
+            }
           }
           let deliveryCallback: AsyncCallback<sms.IDeliveryShortMessageCallback> = (err: BusinessError, data: sms.IDeliveryShortMessageCallback) => {
-              console.info(`deliveryCallback: err->${JSON.stringify(err)}, data->${JSON.stringify(data)}`); 
+            if (err) {
+              console.error(`deliveryCallback: err->${JSON.stringify(err)}`);
+            } else {
+              console.info(`deliveryCallback: data->${JSON.stringify(data)}`);
+            }
           }
           let slotId: number = 0;
           let content: string = '短信内容';

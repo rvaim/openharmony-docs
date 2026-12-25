@@ -75,6 +75,7 @@ PhotoPickerComponent({ pickerOptions?: PickerOptions, onSelect?: (uri: string) =
 | onError<sup>23+</sup> | [ErrorCallback](#errorcallback23) | 否 | - | 使用图片选择器组件发生错误时产生的回调。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API version 23开始，该接口支持在原子化服务中使用。 |
 | onPhotoBrowserZoom| [PhotoBrowserZoomCallback](#photobrowserzoomcallback) | 否 | - | 图片选择器组件进入大图后，双指放大缩小时的回调。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。<br>**起始版本：** 26.0.0 |
 | onUnselectableItemClicked| [UnselectableItemClickedCallback](#unselectableitemclickedcallback) | 否 | - | 在picker宫格或大图预览界面，当不可选中的图片被点击时产生的回调。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。<br>**起始版本：** 26.0.1 |
+| onItemLongPressed | [ItemLongPressedCallback](#itemlongpressedcallback) | 否 | - | 用户在宫格界面长按图片时触发的回调。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 
 ## PickerOptions
 
@@ -364,6 +365,26 @@ struct PickerPage {
   }
 }
 ```
+
+## ItemLongPressedCallback
+
+type ItemLongPressedCallback = (longPressedItemInfo: BaseItemInfo) => void
+
+在宫格界面长按照片事件的回调。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**参数：**
+
+| 参数名 | 类型                            | 必填 | 说明 |
+| ----- |-------------------------------| ----- |----------------------------------------------|
+| longPressedItemInfo    | [BaseItemInfo](#baseiteminfo) | 是    | 照片的基本信息。<br>**注意：**<br>返回信息只包含[BaseItemInfo](#baseiteminfo)中的uri。 |
 
 ## ScrollStopAtEndCallback<sup>23+</sup>
 
@@ -835,6 +856,7 @@ completed(): Promise\<CompletedResult>
 | itemDisplayRatio | [ItemDisplayRatio](#itemdisplayratio20) | 否   | 是 | 宫格显示宽高比，支持1:1，原图宽高比两种模式，默认为宽高比1:1显示。 |
 | itemBorderRadius | [Length](../apis-arkui/arkui-ts/ts-types.md#length) &verbar; [BorderRadiuses](../apis-arkui/arkui-ts/ts-types.md#borderradiuses9) &verbar; [LocalizedBorderRadiuses](../apis-arkui/arkui-ts/ts-types.md#localizedborderradiuses12) | 否   | 是 |宫格圆角属性。 |
 | itemGap | [Length](../apis-arkui/arkui-ts/ts-types.md#length) | 否   | 是 | 宫格间距。 |
+| maxDisplayCount | number | 否   | 是 | 单行模式下最多展示的资产数量。<br>未设置，或设置为负数、非整数、0时，均视为不限制，按当前顺序展示全部资产。<br>设置为正整数N时，按当前顺序仅展示前N张资产。<br>取值范围：0或正整数。实际展示数量受当前相册资产数量约束。<br>当配置生效时，由于单行模式有最大显示数量限制，因此不支持图片选择器内的搜索能力。<br>默认值：0。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 
 ## BadgeConfig<sup>21+</sup>
 

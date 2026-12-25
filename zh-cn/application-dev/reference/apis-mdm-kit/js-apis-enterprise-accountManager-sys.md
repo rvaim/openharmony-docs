@@ -14,7 +14,7 @@
 >
 > 本模块接口仅可在Stage模型下使用。
 >
-> 本模块接口仅对[MDM应用](../../mdm/mdm-kit-term.md#mdm应用)开放，需调用[adminManager.enableAdmin](js-apis-enterprise-adminManager-sys.md#adminmanagerenableadmin-2)将设备管理应用激活后调用。
+> 本模块接口仅对[MDM应用](../../mdm/mdm-kit-term.md#mdm应用)开放，需调用[adminManager.enableAdmin()](js-apis-enterprise-adminManager-sys.md#adminmanagerenableadmin-2)将设备管理应用激活后调用。
 > 
 > 当前页面仅包含本模块的系统接口，其他公开接口参见[@ohos.enterprise.accountManager](js-apis-enterprise-accountManager.md)。
 
@@ -32,7 +32,7 @@ disallowAddLocalAccount(admin: Want, disallow: boolean, callback: AsyncCallback&
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [disallowOsAccountAddition](./js-apis-enterprise-accountManager.md#accountmanagerdisallowosaccountaddition)
+**替代接口：** [disallowOsAccountAddition()](./js-apis-enterprise-accountManager.md#accountmanagerdisallowosaccountaddition)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_ACCOUNT_POLICY
 
@@ -91,7 +91,7 @@ disallowAddLocalAccount(admin: Want, disallow: boolean): Promise&lt;void&gt;
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [disallowOsAccountAddition](./js-apis-enterprise-accountManager.md#accountmanagerdisallowosaccountaddition)
+**替代接口：** [disallowOsAccountAddition()](./js-apis-enterprise-accountManager.md#accountmanagerdisallowosaccountaddition)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_ACCOUNT_POLICY
 
@@ -154,7 +154,7 @@ disallowAddOsAccountByUser(admin: Want, userId: number, disallow: boolean): void
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [disallowOsAccountAddition](./js-apis-enterprise-accountManager.md#accountmanagerdisallowosaccountaddition)
+**替代接口：** [disallowOsAccountAddition()](./js-apis-enterprise-accountManager.md#accountmanagerdisallowosaccountaddition)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_ACCOUNT_POLICY
 
@@ -213,7 +213,7 @@ isAddOsAccountByUserDisallowed(admin: Want, userId: number): boolean
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [isOsAccountAdditionDisallowed](./js-apis-enterprise-accountManager.md#accountmanagerisosaccountadditiondisallowed)
+**替代接口：** [isOsAccountAdditionDisallowed()](./js-apis-enterprise-accountManager.md#accountmanagerisosaccountadditiondisallowed)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_ACCOUNT_POLICY
 
@@ -277,7 +277,7 @@ addOsAccount(admin: Want, name: string, type: osAccount.OsAccountType): osAccoun
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [addOsAccountAsync](./js-apis-enterprise-accountManager.md#accountmanageraddosaccountasync)
+**替代接口：** [addOsAccountAsync()](./js-apis-enterprise-accountManager.md#accountmanageraddosaccountasync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_ACCOUNT_POLICY
 

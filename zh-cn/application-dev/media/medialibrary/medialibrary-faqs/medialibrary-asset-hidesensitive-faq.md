@@ -67,6 +67,9 @@ export struct Scene1 {
 }
 
 async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, context: Context): Promise<string> {
+  let fetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> = null;
+  const imageSourceObj = null;
+  let file: fs.File = null;
   try {
     // 获取图片URI。
     let predicates: dataSharePredicates.DataSharePredicates = new dataSharePredicates.DataSharePredicates();
@@ -74,12 +77,11 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, cont
       fetchColumns: [],
       predicates: predicates
     };
-    let fetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> = 
-      await phAccessHelper.getAssets(fetchOption);
+    fetchResult = await phAccessHelper.getAssets(fetchOption);
     let photoAsset: photoAccessHelper.PhotoAsset = await fetchResult.getFirstObject();
     // 通过图片URI打开图片。
-    let file: fs.File = fs.openSync(photoAsset.uri, fs.OpenMode.READ_ONLY);
-    const imageSourceObj = image.createImageSource(file.fd);
+    file = fs.openSync(photoAsset.uri, fs.OpenMode.READ_ONLY);
+    imageSourceObj = image.createImageSource(file.fd);
     console.info("getImagePropertySync");
     // 获取图片中的纬度信息。
     let latitude = imageSourceObj.getImagePropertySync(image.PropertyKey.GPS_LATITUDE);
@@ -87,6 +89,16 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, cont
   } catch (err) {
     console.error(`get latitude failed with error: ${err.code}, ${err.message}`);
     return `get latitude failed with error: ${err.code}, ${err.message}`;
+  } finally {
+    if (fetchResult !== null) {
+      fetchResult.close();
+    }
+    if (imageSourceObj !== null) {
+      imageSourceObj.release();
+    }
+    if (file !== null) {
+      fs.closeSync(file);
+    }
   }
 }
 ```

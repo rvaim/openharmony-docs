@@ -25,7 +25,7 @@
 
 ### AES
 
-算法库当前提供了[AES](crypto-key-generation-conversion.md#aes)加解密常用的7种加密模式：ECB、CBC、OFB、CFB、CTR、GCM、CCM和XTS。不同的加密模式适用的加解密参数不同，具体请参考[ParamsSpec](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#paramsspec)。
+算法库当前提供了[AES](crypto-key-generation-conversion.md#aes)加解密常用的加密模式：ECB、CBC、OFB、CFB、CTR、GCM、CCM和XTS。不同的加密模式适用的加解密参数不同，具体请参考[ParamsSpec](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#paramsspec)。
 
 由于AES为分组加密算法，分组长度为16字节。在实际应用中，最后一组明文可能不足16字节，此时可以通过不同的[填充模式](#填充模式)进行数据填充。
 
@@ -163,9 +163,9 @@
 
 | 算法名称 | 字符串参数 | API版本 | 
 | -------- | -------- | -------- |
-| AES128_WRAP | AES128_WRAP | 22+ | 
-| AES192_WRAP | AES192_WRAP | 22+ | 
-| AES256_WRAP | AES256_WRAP | 22+ | 
+| AES128_WRAP | AES128-WRAP | 22+ | 
+| AES192_WRAP | AES192-WRAP | 22+ | 
+| AES256_WRAP | AES256-WRAP | 22+ | 
 
 ### 填充模式
 
@@ -311,7 +311,7 @@ CBC、OFB、CFB模式需传入IV，IV长度为8字节，对应[IvParamsSpec](../
 
 > **注意：**
 >
-> 使用同步接口生成RSA2048、RSA3072、RSA4096、RSA8192非对称密钥或明文长度超过2048均会增加耗时。
+> 使用同步接口生成RSA2048、RSA3072、RSA4096、RSA8192非对称密钥或明文长度超过2048位均会增加耗时。
 >
 > 系统对主线程有时间限制，耗时较长会导致失败。建议生成大位数密钥时，使用异步接口或[使用多线程并发能力](../../arkts-utils/multi-thread-concurrency-overview.md)。
 

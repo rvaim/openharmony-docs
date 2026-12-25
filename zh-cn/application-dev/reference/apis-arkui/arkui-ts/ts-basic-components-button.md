@@ -886,7 +886,7 @@ struct Index {
           interactive: true,
           lightEffect: {}
         }),
-        // systemMaterial和barStyle没有关联性，但是同时设置barStyle为STACK样式可获得最佳沉浸效果
+        // 推荐将barStyle设置为STACK样式，使内容区延伸至标题栏区域，获得最佳沉浸效果
         barStyle: BarStyle.STACK
       })
       .hideTitleBar(false)

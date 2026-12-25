@@ -6,7 +6,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=1275b89181ca8fc1862130ee865235369b412dd3 translatedAt=2026-09-15T02:41:22.980Z pushedAt=2026-09-16T03:13:13.907Z -->
+<!-- md-trans-meta sourceCommit=d8ade8a1bf6997e046fa12b246312a0a6ac17ea5 translatedAt=2026-12-15T01:36:06.253Z pushedAt=2026-12-18T02:12:29.969Z nl=1 -->
 
 The **hfp** module provides APIs for using the Bluetooth Hands-Free Profile (HFP) and supports operations such as connecting and disconnecting [HFP](../../connectivity/bluetooth/terminology.md#hfp). This module is applicable to scenarios where the Bluetooth call audio connection needs to be established between devices.
 
@@ -51,7 +51,7 @@ You need to register the callback using the [BaseProfile.on('connectionStateChan
 
 | Name   | Type    | Mandatory  | Description     |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes | MAC address of the remote device, for example, "XX:XX:XX:XX:XX:XX". |
+| deviceId | string | Yes | MAC address of the remote device, for example, **11:22:33:44:55:66**. |
 
 **Error codes**
 
@@ -74,7 +74,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let hfpAg = hfp.createHfpAgProfile();
-    hfpAg.connect('XX:XX:XX:XX:XX:XX');
+    hfpAg.connect('11:22:33:44:55:66');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }
@@ -99,7 +99,7 @@ You need to register the callback using the [BaseProfile.on('connectionStateChan
 
 | Name    | Type     | Mandatory  | Description      |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes    | MAC address of the remote device, for example, "XX:XX:XX:XX:XX:XX". |
+| deviceId | string | Yes | MAC address of the remote device, for example, **11:22:33:44:55:66**. |
 
 **Error codes**:
 
@@ -122,7 +122,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let hfpAg = hfp.createHfpAgProfile();
-    hfpAg.disconnect('XX:XX:XX:XX:XX:XX');
+    hfpAg.disconnect('11:22:33:44:55:66');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }
@@ -165,7 +165,7 @@ You need to register the callback using the [BaseProfile.on('connectionStateChan
 
 | Name | Type | Mandatory | Description |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes | MAC address of the remote device, for example, "XX:XX:XX:XX:XX:XX". |
+| deviceId | string | Yes | MAC address of the remote device, for example, **11:22:33:44:55:66**. |
 
 **Error codes**
 
@@ -186,7 +186,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 ```js
 try {
     let hf = hfp.createHfpHfProfile();
-    hf.connect('XX:XX:XX:XX:XX:XX');
+    hf.connect('11:22:33:44:55:66');
 } catch (err) {
     console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
@@ -215,7 +215,7 @@ You need to register the callback using the [BaseProfile.on('connectionStateChan
 
 | Name   | Type    | Mandatory  | Description     |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes | MAC address of the remote device, for example, "XX:XX:XX:XX:XX:XX". |
+| deviceId | string | Yes | MAC address of the remote device, for example, **11:22:33:44:55:66**. |
 
 **Error codes**
 
@@ -236,7 +236,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 ```js
 try {
     let hf = hfp.createHfpHfProfile();
-    hf.disconnect('XX:XX:XX:XX:XX:XX');
+    hf.disconnect('11:22:33:44:55:66');
 } catch (err) {
     console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }

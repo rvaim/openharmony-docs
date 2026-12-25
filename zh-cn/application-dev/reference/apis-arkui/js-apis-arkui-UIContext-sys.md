@@ -577,7 +577,7 @@ struct ModalUIExtensionExample {
                 console.info('UIExtension onReceive');
               },
               onError: (error) => {
-                console.info('UIExtension onReceive');
+                console.error('UIExtension onError. Code: ${error.code}');
               },
               onTerminated: (info) => {
                 console.info('UIExtension onTerminated');
@@ -656,7 +656,7 @@ struct ModalUIExtensionExample {
                 console.info('UIExtension onReceive');
               },
               onError: (error) => {
-                console.info('UIExtension onReceive');
+                console.error('UIExtension onError. Code: ${error.code}');
               },
               onTerminated: (info) => {
                 console.info('UIExtension onTerminated');

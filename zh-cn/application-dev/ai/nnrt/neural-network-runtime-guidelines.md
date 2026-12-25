@@ -110,6 +110,7 @@ Neural Network Runtime部件的环境要求如下：
 | OH_NN_ReturnCode OH_NNTensor_GetSize(const NN_Tensor *tensor, size_t *size) | 获取张量数据所在共享内存的大小。 |
 | OH_NN_ReturnCode OH_NNTensor_GetOffset(const NN_Tensor *tensor, size_t *offset) | 获取张量数据所在共享内存上的偏移量，张量数据可使用的大小为所在共享内存的大小减去偏移量。 |
 | OH_NN_ReturnCode OH_NNTensor_Destroy(NN_Tensor **tensor) | 销毁张量实例。 |
+| OH_NN_ReturnCode OH_NNModel_SetTensorType(OH_NNModel *model, uint32_t index, OH_NN_TensorType tensorType) | 设置张量类型。 |
 
 ### 执行推理接口
 
@@ -324,7 +325,7 @@ Neural Network Runtime的开发流程主要包含**模型构造**、**模型编�
         CHECKNEQ(returnCode, OH_NN_SUCCESS, OH_NN_FAILED, "Set TensorDesc format failed.");
 
         returnCode = OH_NNModel_AddTensorToModel(model, tensorDesc);
-        CHECKNEQ(returnCode, OH_NN_SUCCESS, OH_NN_FAILED, "Add second TensorDesc to model failed.");
+        CHECKNEQ(returnCode, OH_NN_SUCCESS, OH_NN_FAILED, "Add third TensorDesc to model failed.");
 
         returnCode = OH_NNModel_SetTensorType(model, 2, OH_NN_ADD_ACTIVATIONTYPE);
         CHECKNEQ(returnCode, OH_NN_SUCCESS, OH_NN_FAILED, "Set model tensor type failed.");
@@ -348,7 +349,7 @@ Neural Network Runtime的开发流程主要包含**模型构造**、**模型编�
         CHECKNEQ(returnCode, OH_NN_SUCCESS, OH_NN_FAILED, "Set TensorDesc format failed.");
 
         returnCode = OH_NNModel_AddTensorToModel(model, tensorDesc);
-        CHECKNEQ(returnCode, OH_NN_SUCCESS, OH_NN_FAILED, "Add forth TensorDesc to model failed.");
+        CHECKNEQ(returnCode, OH_NN_SUCCESS, OH_NN_FAILED, "Add fourth TensorDesc to model failed.");
 
         returnCode = OH_NNModel_SetTensorType(model, 3, OH_NN_TENSOR);
         CHECKNEQ(returnCode, OH_NN_SUCCESS, OH_NN_FAILED, "Set model tensor type failed.");
@@ -411,7 +412,7 @@ Neural Network Runtime的开发流程主要包含**模型构造**、**模型编�
     {
         // 创建编译实例compilation，将构图的模型实例或MSLite传下来的模型实例传入
         OH_NNCompilation* compilation = OH_NNCompilation_Construct(model);
-        CHECKEQ(compilation, nullptr, OH_NN_FAILED, "OH_NNCore_ConstructCompilationWithNNModel failed.");
+        CHECKEQ(compilation, nullptr, OH_NN_FAILED, "OH_NNCompilation_Construct failed.");
 
         // 设置编译的硬件、缓存路径、性能模式、计算优先级、是否开启float16低精度计算等选项
         // 选择在第一个设备上编译模型

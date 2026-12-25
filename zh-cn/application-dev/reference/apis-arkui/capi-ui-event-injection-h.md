@@ -113,7 +113,7 @@ type取如下值时，对应的参数说明如下；除非特别标注为必填�
 
 所有位置坐标均相对于窗口，单位为物理像素（px）。如果缺少必填字段或数值超出有效范围，将返回ARKUI_ERROR_CODE_PARAM_INVALID错误码。
 
-该函数是线程安全的，可从任意线程调用，不会阻塞调用者，且非异步信号安全。
+该函数是线程安全的，可从任意线程调用，不会阻塞调用方，且非异步信号安全。
 
 **起始版本：** 26.1.0
 
@@ -121,10 +121,10 @@ type取如下值时，对应的参数说明如下；除非特别标注为必填�
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_ContextHandle](capi-arkui-nativemodule-arkui-context8h.md) uiContext | [入参] 指向UI实例的指针。不能为空。 |
-| const [OH_ArkUI_NativeModule_UIJsonWrapper](capi-arkui-nativemodule-oh-arkui-nativemodule-uijsonwrapper.md) *command | [入参] 配置的JSON命令。它不能为空，调用期间须保持有效。框架不保留该对象。 |
-| [OH_ArkUI_NativeModule_UIEventInjectionCallback](#oh_arkui_nativemodule_uieventinjectioncallback) callback | [入参] 可选回调，当注入的命令执行完成时调用一次。可以为空。 |
-| void *userData | [入参] 传递给回调的自定义用户数据，可以为NULL。框架不接管数据的所有权，调用者必须保持它有效，直到回调完成。 |
+| [ArkUI_ContextHandle](capi-arkui-nativemodule-arkui-context8h.md) uiContext | [入参] 指向UI实例的指针。不能为NULL。 |
+| const [OH_ArkUI_NativeModule_UIJsonWrapper](capi-arkui-nativemodule-oh-arkui-nativemodule-uijsonwrapper.md) *command | [入参] 配置的JSON命令。它不能为NULL，调用期间须保持有效。框架不保留该对象。 |
+| [OH_ArkUI_NativeModule_UIEventInjectionCallback](#oh_arkui_nativemodule_uieventinjectioncallback) callback | [入参] 可选回调，当注入的命令执行完成时调用一次。可以为NULL。 |
+| void *userData | [入参] 传递给回调的自定义用户数据，可以为NULL。框架不接管数据的所有权，调用方必须保持它有效，直到回调完成。 |
 
 **返回值：**
 

@@ -5,7 +5,7 @@
 <!--Designer: @ghxbob-->
 <!--Tester: @weitiantian-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=c2e9b54f01e8d3ed1b4f2c04564da915879d953c translatedAt=2026-11-03T04:01:27.614Z pushedAt=2026-11-03T10:00:03.664Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b42433a53f855cc838abf809dac59b15f975d1d8 translatedAt=2026-12-15T01:54:22.470Z pushedAt=2026-12-18T01:44:08.288Z nl=1 -->
 
 The SIM card management module provides basic SIM card management capabilities, including obtaining the name, number, ISO country code, home PLMN, service provider name, SIM card state, card type, whether a card is inserted, whether it is activated, and the lock state of the SIM card in a specified SIM slot. The APIs provided by this module can also be used to set the displayed name, number, and lock state of the SIM card in a specified SIM slot, activate and disable the SIM card in a specified SIM slot, change the PIN, and unlock the password of the SIM card in a specified SIM slot and the unlock password of the SIM card password.
 
@@ -34,7 +34,7 @@ Obtains whether the SIM card in a specified SIM slot is a card of a specified ca
 
 | Name | Type                                    | Mandatory| Description                               |
 | ------ | --------------------------------------- | ---- | ---------------------------------  |
-| slotId | number                                  | Yes  | Card slot ID.<br>- **0**: card slot 1<br>- **1**: card slot 2|
+| slotId | number                                  | Yes  | Slot ID.<br/>- **0**: slot 1<br/>- **1**: slot 2.<br>The value must be an integer. |
 | operator | [OperatorSimCard](#operatorsimcard11) | Yes | Name of the carrier SIM card. Currently only China Telecom SIM cards are supported. |
 
 **Return value**
@@ -3224,7 +3224,7 @@ For details about the error codes, see [Telephony Error Codes](errorcode-telepho
 | 201      | Permission denied.                           |
 | 202      | Non-system applications use system APIs.     |
 | 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.                             |
-| 8300002  | Service connection failed.                   |
+| 8300002  |Operation failed. Cannot connect to service.  |
 | 8300003  | System internal error.                       |
 | 8300999  | Unknown error.                               |
 
@@ -3369,7 +3369,6 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | -------- | -------------------------------------------- |
 | 201      | Permission denied.|
 | 202 | Non-system applications use system APIs.         |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.                             |
 | 8300001 | Invalid parameter value.                     |
 | 8300002  | Operation failed. Cannot connect to service.                      |
 | 8300003 | System internal error.                               |
@@ -3467,12 +3466,10 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ID|                 Error Message                    |
 | -------- | -------------------------------------------- |
 | 201      | Permission denied.|
-| 202 | Non-system applications use system APIs.                     |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.                             |
+| 202 | Nonsystem applications use system APIs.                     |
 | 8300001  | Invalid parameter value.                      |
 | 8300002 | Service connection failed.                               |
 | 8300003  | System internal error.  |
-| 8300004  | Do not have SIM card. |
 | 8300999  |Unknown error code.|
 
 **Example**
@@ -3698,11 +3695,11 @@ Defines the SIM card authentication response.
 
 **System capability**: SystemCapability.Telephony.CoreService
 
-| Name        | Type  | Mandatory|    Description   |
-| ------------ | ------ | ---- | ---------- |
-| simStatusWord1 | number |  Yes | SIM card status word 1.|
-| simStatusWord2 | number |  Yes | SIM card status word 2.|
-| response       | string |  Yes | Authentication response.    |
+| Name         | Type   | Read-Only | Optional | Description |
+| ------------ | ------  | ---- | ---------- | ---------- |
+| simStatusWord1 | number  |  No | No | SIM card status word 1. |
+| simStatusWord2 | number |  No | No | SIM card status word 2. |
+| response       | string |  No | No | Authentication response. |
 
 ## IccAccountInfo<sup>10+</sup>
 

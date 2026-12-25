@@ -1,6 +1,6 @@
 ---
 kits: ["ArkTS Kit / 方舟编程语言"]
-description: "介绍如何使用OH_JSVM_AdjustExternalMemory登记JS对象持有的外部分配内存，并通过内存压力通知接口告知虚拟机内存不足，优化内存与垃圾回收控制。"
+description: "介绍如何使用OH_JSVM_AdjustExternalMemory()登记JS对象持有的外部分配内存，并通过内存压力通知接口告知虚拟机内存不足，优化内存与垃圾回收控制。"
 keywords: [OH_JSVM_AdjustExternalMemory, OH_JSVM_MemoryPressureNotification, 外部内存, 内存压力通知, 垃圾回收, 内存管理]
 doctype: guide
 status: active
@@ -33,7 +33,7 @@ JSVM-API提供了一组用于管理JavaScript虚拟机内存的API，可以更�
 
 JSVM-API接口开发流程请参考[使用JSVM-API实现JS与C/C++语言交互开发流程](use-jsvm-process.md)。本文仅展示接口对应C++及ArkTS相关代码。
 
-### OH_JSVM_AdjustExternalMemory
+### OH_JSVM_AdjustExternalMemory()
 
 设置JavaScript对象保持活动状态的外部分配内存的数量
 
@@ -90,9 +90,9 @@ const char *srcCallNative = R"JS(adjustExternalMemory())JS";
 JSVM OH_JSVM_AdjustExternalMemory: success
 JSVM Allocate memory size: 1048576
 ```
-### OH_JSVM_MemoryPressureNotification
+### OH_JSVM_MemoryPressureNotification()
 
-使用OH_JSVM_MemoryPressureNotification通知虚拟机系统内存不足并有选择地触发垃圾回收。
+使用OH_JSVM_MemoryPressureNotification()通知虚拟机系统内存不足并有选择地触发垃圾回收。
 
 cpp部分代码：
 

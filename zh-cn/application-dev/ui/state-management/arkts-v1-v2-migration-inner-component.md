@@ -36,7 +36,7 @@
 
 **示例**
 
-**简单类型（string，number和boolean）**
+**简单类型**
 
 对于简单类型（string，number和boolean）变量，V1的\@State可以直接替换为V2的\@Local。
 
@@ -250,7 +250,7 @@ struct Parent {
 
 **示例**
 
-**简单类型（string，number和boolean）**
+**简单类型**
 
 对于简单类型（string，number和boolean）变量，V1的\@Prop可以直接替换为V2的\@Param。
 

@@ -5,13 +5,13 @@
 <!--Designer: @lushi871202 -->
 <!--Tester: @sally__-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=4b782a4c62ca52bc00a7b866ba50125e07e60908 translatedAt=2026-11-03T08:45:20.968Z pushedAt=2026-11-04T06:55:00.450Z nl=1 -->
+<!-- md-trans-meta sourceCommit=ea81e07f38ab6bbd3c3e91c46d76118cf26cb9e4 translatedAt=2026-12-18T11:34:55.790Z pushedAt=2026-12-21T03:23:40.496Z nl=1 -->
 
 ## Overview
 
 Declares the APIs for in-application agents and UI automation, used to listen for UI interaction events and obtain the hit nodes.<br>APIs that return a status code report errors through [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode). After the execution of an API completes, the execution result is returned asynchronously through a callback function. These APIs do not report errors through the **errno** variable. After the APIs are called, the value of this variable is unspecified and must not be used to determine whether the call succeeds.
 
-**File to include:** <arkui/ui_info_collection.h>
+**File to include**: \<arkui/ui_info_collection.h\>
 
 **Library:** libace_ndk.z.so
 
@@ -37,16 +37,16 @@ Declares the APIs for in-application agents and UI automation, used to listen fo
 | -- | -- | -- |
 | [OH_ArkUI_NativeModule_UIInfoCollection_InteractionEventType](#oh_arkui_nativemodule_uiinfocollection_interactioneventtype) | OH_ArkUI_NativeModule_UIInfoCollection_InteractionEventType | Enumerates the UI interaction event types that can be listened for.<br>Each enumerated value is a bit flag, used to construct **eventMask** passed to [OH_ArkUI_NativeModule_UIInfoCollectionRegisterInteractionObserver()](capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiinfocollectionregisterinteractionobserver). |
 | [OH_ArkUI_NativeModule_UIAgentTreeType](#oh_arkui_nativemodule_uiagenttreetype) | OH_ArkUI_NativeModule_UIAgentTreeType | Enumerates the UI tree collection types. |
-| [OH_ArkUI_NativeModule_UIContentChangeEventCategory](#oh_arkui_nativemodule_uicontentchangeeventcategory) | OH_ArkUI_NativeModule_UIContentChangeEventCategory | Enumerates the UI content change event categories. |
-| [OH_ArkUI_NativeModule_UIContentChangeIgnoreType](#oh_arkui_nativemodule_uicontentchangeignoretype) | OH_ArkUI_NativeModule_UIContentChangeIgnoreType | Enumerates the UI content change event types that can be ignored. |
+| [OH_ArkUI_NativeModule_UIContentChangeEventCategory](#oh_arkui_nativemodule_uicontentchangeeventcategory) | OH_ArkUI_NativeModule_UIContentChangeEventCategory | Enumerates the ArkUI content change event categories. |
+| [OH_ArkUI_NativeModule_UIContentChangeIgnoreType](#oh_arkui_nativemodule_uicontentchangeignoretype) | OH_ArkUI_NativeModule_UIContentChangeIgnoreType | Enumerates the ArkUI content change event types that can be ignored. |
 | [OH_ArkUI_NativeModule_UIContentChangeEventType](#oh_arkui_nativemodule_uicontentchangeeventtype) | OH_ArkUI_NativeModule_UIContentChangeEventType | Enumerates the ArkUI content change event types. |
 
 ### Functions
 
 | Name | typedef Keyword | Description |
 | -- | -- | -- |
-| [typedef void (\*OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback)(const OH_ArkUI_NativeModule_UIJsonWrapper *json, void *userData)](#oh_arkui_nativemodule_uiinfocollectioninteractionjsoncallback) | OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback | Defines the callback function for receiving perceived interaction events.<br>The callback receives event data through a borrowed [OH_ArkUI_NativeModule_UIJsonWrapper](capi-arkui-nativemodule-oh-arkui-nativemodule-uijsonwrapper.md) object and does not obtain the object's ownership. The object is valid only during the execution of this callback. The callback must not retain or destroy the object. All position coordinates in the event data are relative to the screen (display), and the unit is physical pixels (px). The top level of the event data always contains the **schemaVersion** field. The top-level structure is { "schemaVersion": 1, "type": "\<event type\>", ... }.<br>For the fields corresponding to each event type, see [OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback()](#oh_arkui_nativemodule_uiinfocollectioninteractionjsoncallback). |
-| [ArkUI_ErrorCode OH_ArkUI_NativeModule_UIInfoCollectionRegisterInteractionObserver(ArkUI_ContextHandle uiContext, uint32_t eventMask, uint32_t *registerID, OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback callback, void *userData)](#oh_arkui_nativemodule_uiinfocollectionregisterinteractionobserver) | - | Registers a UI interaction event observer.<br>The observer receives event callbacks only for the types specified by **eventMask**. Multiple observers can be registered for the same UI instance. Registering repeatedly with the same callback and **userData** combination creates a new independent observer and assigns a new registration ID.<br>When the observer is no longer used, [OH_ArkUI_NativeModule_UIInfoCollectionUnregisterInteractionObserver()](capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiinfocollectionunregisterinteractionobserver) must be called to unregister the callback. |
+| [typedef void (\*OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback)(const OH_ArkUI_NativeModule_UIJsonWrapper *json, void *userData)](#oh_arkui_nativemodule_uiinfocollectioninteractionjsoncallback) | OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback | Defines the callback type for receiving perceived interaction events.<br>The callback receives event data through a borrowed [OH_ArkUI_NativeModule_UIJsonWrapper](capi-arkui-nativemodule-oh-arkui-nativemodule-uijsonwrapper.md) object and does not obtain the object's ownership. The object is valid only during the execution of this callback. The callback must not retain or destroy the object. All position coordinates in the event data are relative to the screen (display), and the unit is physical pixels (px). The top level of the event data always contains the **schemaVersion** field. The top-level structure is { "schemaVersion": 1, "type": "\<event type\>", ... }.<br>For the fields corresponding to each event type, see [OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback()](#oh_arkui_nativemodule_uiinfocollectioninteractionjsoncallback). |
+| [ArkUI_ErrorCode OH_ArkUI_NativeModule_UIInfoCollectionRegisterInteractionObserver(ArkUI_ContextHandle uiContext, uint32_t eventMask, uint32_t *registerID, OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback callback, void *userData)](#oh_arkui_nativemodule_uiinfocollectionregisterinteractionobserver) | - | Registers a UI interaction event observer.<br>This API is not thread-safe and must not be called from a non-UI thread.<br>The observer receives event callbacks only for the types specified by **eventMask**. Multiple observers can be registered for the same UI instance. Registering repeatedly with the same callback and **userData** combination creates a new independent observer and assigns a new registration ID.<br>When the observer is no longer used, [OH_ArkUI_NativeModule_UIInfoCollectionUnregisterInteractionObserver()](capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiinfocollectionunregisterinteractionobserver) must be called to unregister the callback. |
 | [ArkUI_ErrorCode OH_ArkUI_NativeModule_UIInfoCollectionUnregisterInteractionObserver(uint32_t registerID)](#oh_arkui_nativemodule_uiinfocollectionunregisterinteractionobserver) | - | Unregisters a UI interaction event observer.<br>After this call completes, the corresponding callback function is no longer invoked.<br>This API is not thread-safe and must not be called from a non-UI thread. |
 | [typedef void (\*OH_ArkUI_NativeModule_UIAgentJsonCallback)(ArkUI_ContextHandle context, uint64_t requestId, ArkUI_ErrorCode errorCode, OH_ArkUI_NativeModule_UIJsonWrapper *json, void *userData)](#oh_arkui_nativemodule_uiagentjsoncallback) | OH_ArkUI_NativeModule_UIAgentJsonCallback | Defines the callback function called when an asynchronous JSON tree collection request completes.<br>Each accepted request triggers the callback on the UI thread and only once. Only when **errorCode** is [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) does the callback receive a non-**NULL** JSON object and obtain its ownership. The caller must call [OH_ArkUI_NativeModule_UIJsonWrapperDestroy()](capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrapperdestroy) to release the object. |
 | [ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentTreeRequestCreate(OH_ArkUI_NativeModule_UIAgentTreeType treeType, OH_ArkUI_NativeModule_UIAgentTreeRequest **request)](#oh_arkui_nativemodule_uiagenttreerequestcreate) | - | Creates a UI tree collection request. |
@@ -67,7 +67,7 @@ Declares the APIs for in-application agents and UI automation, used to listen fo
 | [ArkUI_ErrorCode OH_ArkUI_NativeModule_UIContentChangeEventGetType(const OH_ArkUI_NativeModule_UIContentChangeEvent* event, OH_ArkUI_NativeModule_UIContentChangeEventType* type)](#oh_arkui_nativemodule_uicontentchangeeventgettype) | - | Obtains the event type from an ArkUI content change event snapshot. |
 | [ArkUI_ErrorCode OH_ArkUI_NativeModule_UIContentChangeEventGetTimestamp(const OH_ArkUI_NativeModule_UIContentChangeEvent* event, uint64_t* nanoTimestamp)](#oh_arkui_nativemodule_uicontentchangeeventgettimestamp) | - | Obtains the monotonic timestamp of an ArkUI content change event snapshot.<br>The timestamp is recorded when the event completes, in nanoseconds, using a monotonic clock, and does not represent calendar time. |
 | [ArkUI_ErrorCode OH_ArkUI_NativeModule_UIContentChangeEventGetContext(const OH_ArkUI_NativeModule_UIContentChangeEvent* event, ArkUI_ContextHandle* uiContext)](#oh_arkui_nativemodule_uicontentchangeeventgetcontext) | - | Obtains the UI context associated with an ArkUI content change event snapshot.<br>The returned handle is a borrowed handle. The caller does not own it, must not release it, and must not use it after the callback returns. |
-| [ArkUI_ErrorCode OH_ArkUI_NativeModule_UIContentChangeEventGetContentChangeEventJson(const OH_ArkUI_NativeModule_UIContentChangeEvent* event, const OH_ArkUI_NativeModule_UIJsonWrapper** json)](#oh_arkui_nativemodule_uicontentchangeeventgetcontentchangeeventjson) | - | Obtains the content change event details from an ArkUI content change event snapshot and returns them as a JSON wrapper object.<br>The top level of the JSON output contains the **schemaVersion** field, and includes the content change type, trigger node, target node, overlay type, and subtree dump information whose inclusion depends on the event category.<br>A page event identifies the target page, a scroll event identifies the node where scrolling occurs, and an overlay event identifies the overlay node and provides the overlay type, such as "dialog". The trigger node is the node that causes the content change, and is available in overlay events and general start and end scenarios. For page events and scroll events, if the trigger node cannot be provided, the node is **NULL**. If the target node cannot be provided, the operation still succeeds, and the returned JSON still contains the **schemaVersion** field. The handles referenced in the JSON wrapper object are all borrowed handles and must not be released or used after the callback returns. |
+| [ArkUI_ErrorCode OH_ArkUI_NativeModule_UIContentChangeEventGetContentChangeEventJson(const OH_ArkUI_NativeModule_UIContentChangeEvent* event, const OH_ArkUI_NativeModule_UIJsonWrapper** json)](#oh_arkui_nativemodule_uicontentchangeeventgetcontentchangeeventjson) | - | Obtains the content change event details from an ArkUI content change event snapshot and returns them as a JSON data object.<br>The top level of the JSON output contains the **schemaVersion** field, and includes the content change type, trigger node, target node, overlay type, and subtree dump information whose inclusion depends on the event category.<br>A page event identifies the target page, a scroll event identifies the node where scrolling occurs, and an overlay event identifies the overlay node and provides the overlay type, such as "dialog". The trigger node is the node that causes the content change, and is available in overlay events and general start and end scenarios. For page events and scroll events, if the trigger node cannot be provided, the node is **NULL**. If the target node cannot be provided, the operation still succeeds, and the returned JSON still contains the **schemaVersion** field. The handles referenced in the JSON data object are all borrowed handles and must not be released or used after the callback returns. |
 | [typedef void (\*OH_ArkUI_NativeModule_ImageCollectionCallback)(ArkUI_ErrorCode errorCode, OH_ArkUI_NativeModule_ImageCollection* collection, void* userData)](#oh_arkui_nativemodule_imagecollectioncallback) | OH_ArkUI_NativeModule_ImageCollectionCallback | Defines the callback function used to return the ArkUI node image collection result.<br>For each accepted request, the framework invokes this callback on the UI thread and only once. Each non-**NULL** collection is transferred to the caller. A collection is returned even if some result items fail. The caller must call [OH_ArkUI_NativeModule_ImageCollectionDestroy()](#oh_arkui_nativemodule_imagecollectiondestroy) to release each non-**NULL** collection.<br>The framework passes **userData** back as is, does not dereference the pointer, and does not copy or release the object it points to. The caller must ensure that the object remains valid until the callback finishes using it. |
 | [ArkUI_ErrorCode OH_ArkUI_NativeModule_GetImagesByNodeIdAsync(ArkUI_ContextHandle context, const int32_t* nodeIds, uint32_t count, OH_ArkUI_NativeModule_ImageCollectionCallback callback, void* userData)](#oh_arkui_nativemodule_getimagesbynodeidasync) | - | Asynchronously collects the images corresponding to the specified ArkUI node IDs.<br>A single request can contain 1 to 20 non-duplicate node IDs. The framework copies the **nodeIds** array before this API returns. If the value of **count** is less than or equal to 0 or greater than 20, this API returns [ARKUI_ERROR_CODE_PARAM_OUT_OF_RANGE](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode).<br>Each accepted node ID has a corresponding result item in the result collection, even if the node is not found or its image cannot be captured. For an **Image** node, if its source PixelMap can be obtained, the complete source PixelMap is returned; otherwise, a snapshot of the rendered content within the node boundary is taken. For a non-**Image** node, a snapshot of the rendered content within the node boundary is also taken. The node does not need to be visible.<br>If the ArkUI node corresponding to a requested node ID is not found, the corresponding result item reports [ARKUI_ERROR_CODE_NODE_NOT_FOUND](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode), and the caller should check the node ID. When the snapshot times out, the corresponding result item reports [ARKUI_ERROR_CODE_COMPONENT_SNAPSHOT_TIMEOUT](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode), and the caller can retry the request. When a result item is consumed in the collection, the error code of that result item can be obtained. When any result item fails, the callback reports [ARKUI_ERROR_CODE_COLLECTION_PARTIAL_FAILED](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode), but the collection is still returned.<br>The caller can call this API from any thread. For each accepted request, the framework invokes the callback exactly once on the UI thread associated with the context. If the previous request has not completed, this API returns [ARKUI_ERROR_CODE_COMMAND_UNFINISHED](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode). The caller must wait for that request to complete before submitting the next request. |
 | [ArkUI_ErrorCode OH_ArkUI_NativeModule_ImageCollectionTakeItemByNodeId(OH_ArkUI_NativeModule_ImageCollection* collection, int32_t nodeId, OH_PixelmapNative** outPixelmap, ArkUI_ErrorCode* outItemError)](#oh_arkui_nativemodule_imagecollectiontakeitembynodeid) | - | Takes out the result corresponding to the specified node ID.<br>For a result item whose image collection succeeds, this API transfers the ownership of the PixelMap to the caller. The caller must call [OH_PixelmapNative_Destroy()](../apis-image-kit/capi-pixelmap-native-h.md#oh_pixelmapnative_destroy) to release the object. This API can also take out a result item whose image collection fails, in which case **\*outPixelmap** is set to **NULL** and the error code of that result item is written to **\*outItemError**. The result corresponding to each node ID in the collection can be taken out only once.<br>When the collection is destroyed, only the PixelMap instances that the caller has not taken out are released. The PixelMap instances already transferred to the caller are not invalidated by this.<br>The caller must not call this API concurrently with other collection operation APIs on the same collection. |
@@ -77,7 +77,7 @@ Declares the APIs for in-application agents and UI automation, used to listen fo
 
 | Name | Description |
 | -- | -- |
-| void (*OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback)( const OH_ArkUI_NativeModule_UIJsonWrapper *json, void *userData) | Defines the callback function for receiving perceived interaction events.<br>The callback receives event data through a borrowed [OH_ArkUI_NativeModule_UIJsonWrapper](capi-arkui-nativemodule-oh-arkui-nativemodule-uijsonwrapper.md) object and does not obtain the ownership of the object. The object is valid only during the execution of this callback, and the callback must not retain or destroy the object. All position coordinates in the event data are relative to the screen (display), and the unit is physical pixels (px). The top level of the event data always contains the **schemaVersion** field. The top-level structure is { "schemaVersion": 1, "type": "\<event type\>", ... }.<br>For the fields corresponding to each event type, see [OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback()](#oh_arkui_nativemodule_uiinfocollectioninteractionjsoncallback). |
+| void (*OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback)( const OH_ArkUI_NativeModule_UIJsonWrapper *json, void *userData) | Defines the callback function for receiving perceived interaction events.<br>The callback receives event data through a borrowed [OH_ArkUI_NativeModule_UIJsonWrapper](capi-arkui-nativemodule-oh-arkui-nativemodule-uijsonwrapper.md) object and does not obtain the object's ownership. The object is valid only during the execution of this callback. The callback must not retain or destroy the object. All position coordinates in the event data are relative to the screen (display), and the unit is physical pixels (px). The top-level structure of the event data always contains the **schemaVersion** field. The top-level structure is { "schemaVersion": 1, "type": "\<event type\>", ... }.<br>For the fields corresponding to each event type, see [OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback()](#oh_arkui_nativemodule_uiinfocollectioninteractionjsoncallback). |
 | void (*OH_ArkUI_NativeModule_UIAgentJsonCallback)(ArkUI_ContextHandle context, uint64_t requestId, ArkUI_ErrorCode errorCode, OH_ArkUI_NativeModule_UIJsonWrapper *json, void *userData) | Defines the callback function invoked when an asynchronous JSON tree collection request completes.<br>Each accepted request is triggered on the UI thread and only triggers the callback once. Only when **errorCode** is [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) does the callback receive a non-**NULL** JSON object and obtain its ownership. The caller must call [OH_ArkUI_NativeModule_UIJsonWrapperDestroy()](capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrapperdestroy) to release the object. |
 | void (*OH_ArkUI_NativeModule_UIContentChangeEventCallback)( const OH_ArkUI_NativeModule_UIContentChangeEvent* event, void* userData)| Defines the callback function invoked when a registered ArkUI content change event is triggered.<br>The callback is executed on the UI thread associated with the UI context specified at registration. The event snapshot is immutable and is valid only before this callback returns. ArkUI only borrows **userData**, does not obtain its ownership, and does not access or release the data it points to. |
 | void (*OH_ArkUI_NativeModule_ImageCollectionCallback)(ArkUI_ErrorCode errorCode, OH_ArkUI_NativeModule_ImageCollection* collection, void* userData) | Defines the callback function used to return the result of ArkUI node image collection.<br>For each accepted request, the framework invokes this callback exactly once on the UI thread. Each non-**NULL** collection is transferred to the caller. Even if some result items fail, the collection is still returned. The caller must call [OH_ArkUI_NativeModule_ImageCollectionDestroy()](#oh_arkui_nativemodule_imagecollectiondestroy) to release each non-**NULL** collection.<br>The framework passes **userData** back as is, without dereferencing the pointer, and without copying or releasing the object it points to. The caller must ensure that the object remains valid until the callback finishes using it. |
@@ -99,15 +99,15 @@ Enumerates the UI interaction event types that can be listened for.<br>Each enum
 | Value | Description |
 | -- | -- |
 | OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_NONE = 0 | No event. |
-| OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_TAP = 1 << 0 | Tap gesture. |
-| OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_CLICK = 1 << 1 | Click event. |
-| OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_LONG_PRESS = 1 << 2 | Long press gesture. |
-| OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_PAN = 1 << 3 | Pan gesture. |
-| OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_PINCH = 1 << 4 | Pinch gesture. |
-| OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_ROTATION = 1 << 5 | Rotation gesture. |
-| OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_SWIPE = 1 << 6 | Swipe gesture. |
-| OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_DRAG = 1 << 7 | Unified drag event. |
-| OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_TOUCH = 1 << 8 | Raw touch press or lift event. |
+| OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_TAP = 1 \<\< 0 | Tap. |
+| OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_CLICK = 1 \<\< 1 | Click. |
+| OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_LONG_PRESS = 1 \<\< 2 | Long press. |
+| OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_PAN = 1 \<\< 3 | Pan. |
+| OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_PINCH = 1 \<\< 4 | Pinch. |
+| OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_ROTATION = 1 \<\< 5 | Rotate. |
+| OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_SWIPE = 1 \<\< 6 | Swipe. |
+| OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_DRAG = 1 \<\< 7 | Unified drag event. |
+| OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_TOUCH = 1 \<\< 8 | Raw touch press or lift event. |
 
 ### OH_ArkUI_NativeModule_UIAgentTreeType
 
@@ -124,7 +124,7 @@ Enumerates the UI tree collection types.
 | Value | Description |
 | -- | -- |
 | OH_ARKUI_NATIVE_MODULE_UI_AGENT_TREE_FULL = 0 | Collects the complete UI tree, including invisible, transparent, off-screen, and occluded nodes. |
-| OH_ARKUI_NATIVE_MODULE_UI_AGENT_TREE_VISIBLE = 1 | Collects the visible UI tree after visibility, clipping, off-screen, and occlusion filtering. |
+| OH_ARKUI_NATIVE_MODULE_UI_AGENT_TREE_VISIBLE = 1 | Collects the visible UI tree after filtering by visibility, clipping, off-screen, and fully transparent nodes. Occlusion filtering is not enabled by default and can be enabled through the collection request options. |
 
 ### OH_ArkUI_NativeModule_UIContentChangeEventCategory
 
@@ -134,15 +134,15 @@ enum OH_ArkUI_NativeModule_UIContentChangeEventCategory
 
 **Description**
 
-Enumerates the UI content change event categories.
+Enumerates the ArkUI content change event categories.
 
 **Since:** 26.1.0
 
 | Value | Description |
 | -- | -- |
-| OH_ARKUI_NATIVEMODULE_EVENT_CATEGORY_PAGE = 1U << 0 | Page switch event, including the switch events of **Navigation**, **Router**, **Swiper**, and **Tabs**. |
-| OH_ARKUI_NATIVEMODULE_EVENT_CATEGORY_SCROLL = 1U << 1 | Scroll event. |
-| OH_ARKUI_NATIVEMODULE_EVENT_CATEGORY_OVERLAY = 1U << 2 | Overlay event, for example, a modal, menu, or popup event. |
+| OH_ARKUI_NATIVEMODULE_EVENT_CATEGORY_PAGE = 1U \<\< 0 | Page switch event, including the switch events of **Navigation**, **Router**, **Swiper**, and **Tabs**. |
+| OH_ARKUI_NATIVEMODULE_EVENT_CATEGORY_SCROLL = 1U \<\< 1 | Scroll event. |
+| OH_ARKUI_NATIVEMODULE_EVENT_CATEGORY_OVERLAY = 1U \<\< 2 | Overlay event, for example, a modal, menu, or dialog-box event. |
 | OH_ARKUI_NATIVEMODULE_EVENT_CATEGORY_ALL = ~0U | All supported event categories. |
 
 ### OH_ArkUI_NativeModule_UIContentChangeIgnoreType
@@ -153,15 +153,15 @@ enum OH_ArkUI_NativeModule_UIContentChangeIgnoreType
 
 **Description**
 
-Enumerates the UI content change event types that can be ignored.
+Enumerates the ArkUI content change event types that can be ignored.
 
 **Since:** 26.1.0
 
 | Value | Description |
 | -- | -- |
-| OH_ARKUI_NATIVEMODULE_CONTENTCHANGE_IGNORE_SCROLLBY = 1U << 0 | Event of scrolling by a specified offset ([scrollBy](arkui-ts/ts-container-scroll.md#scrollby9)). |
-| OH_ARKUI_NATIVEMODULE_CONTENTCHANGE_IGNORE_SCROLLTO = 1U << 1 | Event of scrolling to a specified position ([scrollTo](arkui-ts/ts-container-scroll.md#scrollto)). |
-| OH_ARKUI_NATIVEMODULE_CONTENTCHANGE_IGNORE_TOAST = 1U << 2 | Toast event. |
+| OH_ARKUI_NATIVEMODULE_CONTENTCHANGE_IGNORE_SCROLLBY = 1U \<\< 0 | Event of scrolling by a specified offset ([scrollBy()](arkui-ts/ts-container-scroll.md#scrollby9)). |
+| OH_ARKUI_NATIVEMODULE_CONTENTCHANGE_IGNORE_SCROLLTO = 1U \<\< 1 | Event of scrolling to a specified position ([scrollTo()](arkui-ts/ts-container-scroll.md#scrollto)). |
+| OH_ARKUI_NATIVEMODULE_CONTENTCHANGE_IGNORE_TOAST = 1U \<\< 2 | Toast event. |
 
 ### OH_ArkUI_NativeModule_UIContentChangeEventType
 
@@ -203,7 +203,7 @@ typedef void (*OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback)(co
 
 Defines the callback function for receiving perceived interaction events.
 
-The callback receives event data through a borrowed [OH_ArkUI_NativeModule_UIJsonWrapper](capi-arkui-nativemodule-oh-arkui-nativemodule-uijsonwrapper.md) object and does not obtain the ownership of the object. The object is valid only during the execution of this callback, and the callback must not retain or destroy the object. All position coordinates in the event data are relative to the screen (display), and the unit is physical pixels (px). The top level of the event data always contains the **schemaVersion** field. The top-level structure is { "schemaVersion": 1, "type": "\<event type\>", ... }.
+The callback receives event data through a borrowed [OH_ArkUI_NativeModule_UIJsonWrapper](capi-arkui-nativemodule-oh-arkui-nativemodule-uijsonwrapper.md) object and does not obtain the ownership of the object. The object is valid only during the execution of this callback, and the callback must not retain or destroy the object. All position coordinates in the event data are relative to the screen (display), and the unit is physical pixels (px). The top level of the event data always contains the **schemaVersion** field. The top-level structure is { "schemaVersion": 1, "type": "\<event type\>", ... }. For the **type** value and corresponding fields of each event type, see [Listening to Global Gestures](../../ui/ndk-sense-gestures-and-events.md#interaction-event-description).
 
 **Since:** 26.1.0
 
@@ -222,7 +222,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIInfoCollectionRegisterInteractionObserve
 
 **Description**
 
-Registers a UI interaction event observer.<br>The observer receives event callbacks only for the types specified by **eventMask**. Multiple observers can be registered for the same UI instance. Registering repeatedly with the same callback and **userData** combination creates a new independent observer and assigns a new registration ID.<br>When the observer is no longer used, [OH_ArkUI_NativeModule_UIInfoCollectionUnregisterInteractionObserver()](capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiinfocollectionunregisterinteractionobserver) must be called to unregister the callback.
+Registers a UI interaction event observer.<br>This API is not thread-safe and must not be called from a non-UI thread.<br>The observer receives event callbacks only for the types specified by **eventMask**. Multiple observers can be registered for the same UI instance. Registering repeatedly with the same callback and **userData** combination creates a new independent observer and assigns a new registration ID.<br>When the observer is no longer used, [OH_ArkUI_NativeModule_UIInfoCollectionUnregisterInteractionObserver()](capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiinfocollectionunregisterinteractionobserver) must be called to unregister the callback.
 
 **Since:** 26.1.0
 
@@ -232,7 +232,7 @@ Registers a UI interaction event observer.<br>The observer receives event callba
 | -- | -- |
 | [ArkUI_ContextHandle](capi-arkui-nativemodule-arkui-context8h.md) uiContext | [Input parameter] Pointer to the UI instance, which cannot be **NULL**. |
 | uint32_t eventMask | [Input parameter] Bit mask of the event types to listen for, formed by the bitwise OR of the enumerated values of [OH_ArkUI_NativeModule_UIInfoCollection_InteractionEventType](capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiinfocollection_interactioneventtype). The supported flag range is from **OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_TAP** to **OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_TOUCH**; bits outside this range are ignored. If no supported flag is set, [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) is returned. |
-| uint32_t *registerID | [Out parameter] Pointer to the observer registration ID, which cannot be **NULL**. The value it points to does not need to be initialized; the registration ID is written on success, and set to **0** on failure. |
+| uint32_t *registerID | [Output parameter] Pointer to the observer registration ID, which cannot be **NULL**. The value it points to does not need to be initialized; the registration ID is written on success, and set to **0** on failure. |
 | [OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback](capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiinfocollectioninteractionjsoncallback) callback | [Input parameter] Callback function invoked when a matching event occurs, which cannot be **NULL**. |
 | void *userData | [Input parameter] Pointer to the custom user data passed to the callback, which can be **NULL**. The framework does not take ownership of it; the caller must ensure that the data remains valid until the observer is unregistered. |
 
@@ -240,7 +240,7 @@ Registers a UI interaction event observer.<br>The observer receives event callba
 
 | Type | Description |
 | -- | -- |
-| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if a required pointer parameter is **NULL**, or **eventMask** does not contain any supported flag.<br>Returns [ARKUI_ERROR_CODE_UI_CONTEXT_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the UI context is invalid. |
+| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if a mandatory pointer parameter is **NULL**, or **eventMask** does not contain any supported flags.<br>Returns [ARKUI_ERROR_CODE_UI_CONTEXT_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the UI context is invalid.<br>Returns [ARKUI_ERROR_CODE_CAPI_INIT_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the native implementation is unavailable. |
 
 ### OH_ArkUI_NativeModule_UIInfoCollectionUnregisterInteractionObserver()
 
@@ -264,7 +264,7 @@ Unregisters a UI interaction event observer.<br>After this call completes, the c
 
 | Type | Description |
 | -- | -- |
-| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the registration ID is invalid. |
+| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the registration ID is invalid.<br>Returns [ARKUI_ERROR_CODE_CAPI_INIT_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the native implementation is unavailable. |
 
 ### OH_ArkUI_NativeModule_UIAgentJsonCallback()
 
@@ -634,7 +634,7 @@ Registers a subscription for ArkUI content change events of the selected categor
 
 | Type | Description |
 | -- | -- |
-| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation succeeds.<br>Returns [ARKUI_ERROR_CODE_UI_CONTEXT_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if **uiContext** is **NULL** or no longer active.<br>Returns [ARKUI_ERROR_CODE_CALLBACK_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if **callback** is **NULL**.<br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if **eventMask** or **subscriptionId** is invalid.<br>Returns [ARKUI_ERROR_CODE_CAPI_INIT_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the native module has not been initialized. |
+| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>Returns [ARKUI_ERROR_CODE_UI_CONTEXT_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if **uiContext** is **NULL** or no longer active.<br>Returns [ARKUI_ERROR_CODE_CALLBACK_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if **callback** is **NULL**.<br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if **eventMask** or **subscriptionId** is invalid.<br>Returns [ARKUI_ERROR_CODE_CAPI_INIT_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the native module has not been initialized. |
 
 ### OH_ArkUI_NativeModule_UnRegisterUIContentChangeEvent()
 
@@ -744,7 +744,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIContentChangeEventGetContentChangeEventJ
 
 **Description**
 
-Obtains the content change event details from an ArkUI content change event snapshot and returns them as a JSON wrapper object.<br>The top level of the JSON output contains the **schemaVersion** field, and includes the content change type, trigger node, target node, overlay type, and subtree dump information whose inclusion depends on the event category.<br>A page event identifies the target page, a scroll event identifies the node where scrolling occurs, and an overlay event identifies the overlay node and provides the overlay type, such as "dialog". The trigger node is the node that causes the content change, and is available in overlay events and general start and end scenarios. For page events and scroll events, if the trigger node cannot be provided, the node is **NULL**. If the target node cannot be provided, the operation still succeeds, and the returned JSON still contains the **schemaVersion** field. The handles referenced in the JSON wrapper object are all borrowed handles and must not be released or used after the callback returns.
+Obtains the content change event details from an ArkUI content change event snapshot and returns them as a JSON data object.<br>The top level of the JSON output contains the **schemaVersion** field, and includes the content change type, trigger node, target node, overlay type, and subtree dump information whose inclusion depends on the event category.<br>A page event identifies the target page, a scroll event identifies the node where scrolling occurs, and an overlay event identifies the overlay node and provides the overlay type, for example, "dialog". The trigger node is the node that causes the content change, and is available in overlay events and general start and end scenarios. For page events and scroll events, if the trigger node cannot be provided, the node is **NULL**. If the target node cannot be provided, the operation still succeeds, and the returned JSON still contains the **schemaVersion** field. The handles referenced in the JSON data object are all borrowed handles and must not be released or used after the callback returns.
 
 **Since:** 26.1.0
 
@@ -797,7 +797,7 @@ Asynchronously collects the images corresponding to the specified ArkUI node IDs
 
 | Name | Description |
 | -- | -- |
-| [ArkUI_ContextHandle](capi-arkui-nativemodule-arkui-context8h.md) context | [Input parameter] ArkUI context used to process the request. It cannot be **NULL**. |
+| [ArkUI_ContextHandle](capi-arkui-nativemodule-arkui-context8h.md) context | [Input parameter] UI context used to process the request. It cannot be **NULL**. |
 | const int32_t* nodeIds | [Input parameter] Pointer to the first element of the node ID array. The array contains **count** non-duplicate ArkUI node IDs. The pointer cannot be **NULL**. |
 | uint32_t count | [Input parameter] Number of node IDs. The valid range is (0, 20]. |
 | [OH_ArkUI_NativeModule_ImageCollectionCallback](capi-ui-info-collection-h.md#oh_arkui_nativemodule_imagecollectioncallback) callback | [Input parameter] Callback used to receive the result. It cannot be **NULL**. |

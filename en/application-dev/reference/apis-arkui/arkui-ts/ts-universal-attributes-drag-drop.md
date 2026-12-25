@@ -1199,7 +1199,7 @@ struct CustomExample {
             .fontWeight(FontWeight.Medium)
             .margin(10)
 
-          // Custom component - dragable
+          // Custom component - draggable
           CustomCard({title:'Custom card', color: Color.Blue})
             .draggable(true)
             .onDragStart((event: DragEvent) => {

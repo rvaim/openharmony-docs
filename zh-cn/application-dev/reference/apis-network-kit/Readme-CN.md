@@ -112,6 +112,7 @@
     - [OH_TrafficFilter_RedirectRule](capi-trafficfilter-oh-trafficfilter-redirectrule.md)
     - [OH_TrafficFilter_Redirector](capi-trafficfilter-oh-trafficfilter-redirector.md)
     - [OH_TrafficFilter_TCPFlagsMatch](capi-trafficfilter-oh-trafficfilter-tcpflagsmatch.md)
+    - [OH_TrafficFilter_UdpTproxyRule](capi-trafficfilter-oh-trafficfilter-udptproxyrule.md)
     - [OH_Http_Interceptor_Headers](capi-netstack-http-interceptor-headers.md)
     - [OH_Http_Interceptor_Request](capi-netstack-http-interceptor-request.md)
     - [OH_Http_Interceptor_Response](capi-netstack-http-interceptor-response.md)

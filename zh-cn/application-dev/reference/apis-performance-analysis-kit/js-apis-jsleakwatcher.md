@@ -170,7 +170,7 @@ enableLeakWatcher(isEnabled: boolean, configs: Array&lt;string&gt;, callback: Ca
 ```ts
 let config: Array<string> = ['XComponent'];
 // 监测ArkTS对象XComponent的内存泄漏
-// 传入空数组代表监测全部对象
+// 本示例仅监测XComponent对象；如需监测全部对象，可传入空数组[]
 jsLeakWatcher.enableLeakWatcher(true, config, (filePath: Array<string>) => {
     console.info('JsLeakWatcher leaklistFileName:' + filePath[0]);
     console.info('JsLeakWatcher heapDumpFileName:' + filePath[1]);
@@ -293,6 +293,14 @@ markLifecycleEnded(obj: object): void
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
 | obj | object | 是 | 需要标记为生命周期已结束的对象。<br>**值约束**：1：非null值<br>2：非undefined值<br>3：非原始类型值。|
+
+**错误码：**
+
+以下错误码的详细介绍请参见[JsLeakWatcher错误码](./errorcode-jsleakwatcher.md)。
+
+| 错误码ID| 错误信息|
+| ------- | ----------------------------------------------------------------- |
+| 10801004 | Parameter invalid. The input parameter cannot be extended to add a marker. |
 
 **示例**：
 

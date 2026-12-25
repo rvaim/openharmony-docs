@@ -1,11 +1,11 @@
 # Menu
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @H-xinwei-->
+<!--Owner: @sun-xinyan-->
 <!--Designer: @zhanghaibo0-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=b8b4794b3c3d5c0d1e8a60dabec4f0be6dbcbe75 translatedAt=2026-12-07T11:56:04.823Z pushedAt=2026-12-08T06:37:45.092Z nl=1 -->
+<!-- md-trans-meta sourceCommit=88b8494e0f7ba14695eced810785ed30a3a76d32 translatedAt=2026-12-23T03:11:24.086Z pushedAt=2026-12-23T06:48:59.509Z nl=1 -->
 
 The **Menu** component is a vertical list of items presented to the user. It supports menu items, submenus, icons, and separators, which can be used to display operation options and feature entries.
 

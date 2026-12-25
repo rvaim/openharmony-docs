@@ -6,7 +6,7 @@
 <!--Designer: @wangyantian0-->
 <!--Tester: @alien0208-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=5aff2357dc56653b2222b40c616bb5d5d16a22ec translatedAt=2026-11-12T04:31:38.773Z pushedAt=2026-11-12T12:22:54.030Z nl=1 -->
+<!-- md-trans-meta sourceCommit=ddb494698c727d4c192ca15eb474236447384fa1 translatedAt=2026-12-15T02:58:26.573Z pushedAt=2026-12-16T11:41:08.292Z nl=1 -->
 
 This module provides system APIs for device power state management, including shutting down and restarting a device, waking up a device, putting a device to sleep or into hibernation, setting the power mode, setting the screen-off timeout, refreshing the device active state, configuring the power key filtering policy, subscribing to and unsubscribing from shutdown/restart callbacks, and querying and setting power configurations. It applies to scenarios where system apps need to manage and control the device power state, such as controlling device power-on/off, hibernation and wakeup, power saving mode switching, and screen timeout management by device management apps. This module can help you implement refined management and automated control of device power behavior.
 
@@ -201,6 +201,8 @@ setPowerMode(mode: DevicePowerMode, callback: AsyncCallback&lt;void&gt;): void
 
 Sets the power mode of the current device. Different power modes affect the performance and power consumption policies of the device. This API uses an asynchronous callback to return the result.
 
+If you need to set the power mode and sub-mode simultaneously, please use [power.setPowerMode](#powersetpowermode).
+
 **System API**: This is a system API.
 
 **Required permissions**: ohos.permission.POWER_OPTIMIZATION
@@ -244,6 +246,8 @@ setPowerMode(mode: DevicePowerMode): Promise&lt;void&gt;
 
 Sets the power mode of the current device. The power mode affects the performance and power consumption policies of the device. This API uses a promise to return the result.
 
+If you need to set the power mode and sub-mode simultaneously, please use [power.setPowerMode](#powersetpowermode).
+
 **System API**: This is a system API.
 
 **Required permissions**: ohos.permission.POWER_OPTIMIZATION
@@ -280,6 +284,73 @@ For details about the error codes, see [Power Manager Error Codes](errorcode-pow
 power.setPowerMode(power.DevicePowerMode.MODE_PERFORMANCE)
 .then(() => {
     console.info('set power mode to MODE_PERFORMANCE');
+})
+.catch((err: BusinessError) => {
+    console.error(`Failed to set power mode. Code: ${err.code}, message: ${err.message}`);
+});
+```
+
+## power.setPowerMode
+
+setPowerMode(mode: DevicePowerMode, subMode?: DevicePowerSubMode): Promise&lt;void&gt;
+
+Sets the power mode and its sub-mode of the device. This API uses a promise to return the result.
+
+If only the power mode needs to be set, use [power.setPowerMode](#powersetpowermode9).
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API:** This is a system API.
+
+**Required permissions**: ohos.permission.POWER_OPTIMIZATION
+
+**System capability**: SystemCapability.PowerManager.PowerManager.Core
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| mode | [DevicePowerMode](js-apis-power.md#devicepowermode9) | Yes | Power mode. For the meaning of each mode, see the [DevicePowerMode](js-apis-power.md#devicepowermode9) enum. |
+| subMode | [DevicePowerSubMode](js-apis-power.md#devicepowersubmode) | No | Sub-mode of the power mode. For details about the meaning of each sub-mode, see the [DevicePowerSubMode](js-apis-power.md#devicepowersubmode). Only **MODE_EXTREME_POWER_SAVE (603)** supports the power mode sub-mode. The default value of **subMode** is **SUB_MODE_EMERGENCY (603002)**. |
+
+**Return value**
+
+| Type | Description |
+| --- | --- |
+| Promise&lt;void&gt; | Promise that returns no value. |
+
+**Error codes**
+
+For details about the error codes, see [Power Manager Error Codes](errorcode-power.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message |
+| --- | --- |
+| 4900301 | Failed to set the power mode. Possible causes:<br>1. The power mode switching constraint is not met;<br>2. The power mode does not support the sub-mode, or the sub-mode does not match the power mode. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 203 | This function is prohibited by enterprise management policies. |
+| 4900101 | Failed to connect to the service. |
+
+**Example**
+
+```js
+// Set 603 + super power saving sub-mode.
+power.setPowerMode(power.DevicePowerMode.MODE_EXTREME_POWER_SAVE,
+    power.DevicePowerSubMode.SUB_MODE_SUPER_POWER_SAVE)
+.then(() => {
+    console.info('setPowerMode succeeded');
+})
+.catch((err: BusinessError) => {
+    console.error(`Failed to set power mode. Code: ${err.code}, message: ${err.message}`);
+});
+
+// Set 603 + emergency sub-mode.
+power.setPowerMode(power.DevicePowerMode.MODE_EXTREME_POWER_SAVE,
+    power.DevicePowerSubMode.SUB_MODE_EMERGENCY)
+.then(() => {
+    console.info('setPowerMode succeeded');
 })
 .catch((err: BusinessError) => {
     console.error(`Failed to set power mode. Code: ${err.code}, message: ${err.message}`);
@@ -633,5 +704,447 @@ try {
     console.info('set power config success');
 } catch (err) {
     console.error(`Failed to set power config. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## InvokeMode
+
+Enumerates the function call modes.
+
+This method demonstrates how an API call is executed and how its result is delivered.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API:** This is a system API.
+
+**System capability**: SystemCapability.PowerManager.PowerManager.Core
+
+| Name                    | Value   | Description                   |
+| ----------------------- | ---- | ---------------------- |
+| SYNC | 0  | Synchronous call. The caller is blocked until the API returns the result. |
+| ASYNC | 1  | Asynchronous call. The caller returns a result immediately using a promise. |
+
+## power.wakeup
+
+wakeup(detail: string, mode?: InvokeMode): void | Promise&lt;void&gt;
+
+Wakes up a device and restores it from the sleep state to the active state.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API:** This is a system API.
+
+**Required permissions**: ohos.permission.POWER_MANAGER
+
+**System capability**: SystemCapability.PowerManager.PowerManager.Core
+
+**Device behavior differences:** When this API is called on a car device, error code 801 is returned. On other devices, it is called normally.
+
+**Parameters**
+
+| Name    | Type     | Mandatory   | Description    |
+| ------ | ------ | ---- | ----- |
+| detail | string | Yes    | Wakeup reason. The value must be a string. |
+| mode | [InvokeMode](#invokemode) | No    | Call mode. If this parameter is not set, the default value is **InvokeMode.SYNC**. |
+
+**Return value**
+
+| Type                | Description                                   |
+| ------------------- | -------------------------------------- |
+| void \| Promise&lt;void&gt; | Promise used to return the result. When called synchronously, no value is returned; when called asynchronously, a promise that returns no value is used. |
+
+**Error codes**
+
+For details about the error codes, see [Power Manager Error Codes](errorcode-power.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID   | Error Message    |
+|---------|---------|
+| 4900101 | Failed to connect to the service. |
+| 201     | Permission verification failed. The application does not have the permission required to call the API. |
+| 202     | Permission verification failed. A non-system application calls a system API.  |
+| 801     | Capability not supported. This API cannot work in car devices. |
+
+**Example**
+
+```js
+// wakeup - asynchronous
+(power.wakeup('scheduled_task', power.InvokeMode.ASYNC) as Promise<void>)
+  .then(() => {
+    console.info('wakeup success');
+  })
+  .catch((err: BusinessError) => {
+    console.error(`Failed to wakeup. Code: ${err.code}, message: ${err.message}`);
+  });
+
+// wakeup - synchronous
+try {
+  power.wakeup('scheduled_task', power.InvokeMode.SYNC);
+} catch (error) {
+  const err: BusinessError = error as BusinessError;
+  console.error(`Failed to wakeup. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## power.suspend
+
+suspend(isImmediate?: boolean, mode?: InvokeMode): void | Promise&lt;void&gt;
+
+Enables a device to enter the sleep state.
+
+The device enters sleep after this method is called. To restore the device to the active state, call [power.wakeup](#powerwakeup) to wake up the device.
+
+The difference between the **suspend** and **hibernate** methods is as follows: when **suspend** is called, the device enters a shallower low-power sleep state (the device enters sleep after the screen is turned off); when **hibernate** is called, the device enters a deeper hibernation state (the buffer can be optionally cleared before hibernation). Use **suspend** when the device needs to be restored to the active state quickly, and use **hibernate** when power needs to be saved to the greatest extent.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API:** This is a system API.
+
+**Required permissions**: ohos.permission.POWER_MANAGER
+
+**System capability**: SystemCapability.PowerManager.PowerManager.Core
+
+**Device behavior differences:** When this API is called on a car device, error code 801 is returned. On other devices, it is called normally.
+
+**Parameters**
+
+| Name    | Type     | Mandatory   | Description    |
+| ------ | ------ | ---- | ----- |
+| isImmediate | boolean | No    | Whether to directly put the device into sleep. The value **true** indicates entering sleep immediately after screen off. If this parameter is not set, the default value is **false**, which indicates that after screen off, the system automatically detects when to enter sleep. If only the screen off operation is needed, do not set this parameter. |
+| mode | [InvokeMode](#invokemode) | No    | Call mode. If this parameter is not set, the default value is **InvokeMode.SYNC**. |
+
+**Return value**
+
+| Type                | Description                                   |
+| ------------------- | -------------------------------------- |
+| void \| Promise&lt;void&gt; | Promise used to return the result. When called synchronously, no value is returned; when called asynchronously, a promise that returns no value is used. |
+
+**Error codes**
+
+For details about the error codes, see [Power Manager Error Codes](errorcode-power.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID   | Error Message    |
+|---------|---------|
+| 4900101 | Failed to connect to the service. |
+| 201     | Permission verification failed. The application does not have the permission required to call the API. |
+| 202     | Permission verification failed. A non-system application calls a system API.  |
+| 4900701 | Failed to suspend the device. Possible causes: 1. Not allowed to turn off the screen during the exam. |
+| 801     | Capability not supported. This API cannot work in car devices. |
+
+**Example**
+
+```js
+// suspend - sleep immediately, asynchronous
+(power.suspend(true, power.InvokeMode.ASYNC) as Promise<void>)
+  .then(() => {
+    console.info('suspend success');
+  })
+  .catch((err: BusinessError) => {
+    console.error(`Failed to suspend. Code: ${err.code}, message: ${err.message}`);
+  });
+
+// suspend - sleep immediately, synchronous
+try {
+  power.suspend(true, power.InvokeMode.SYNC);
+} catch (error) {
+  const err: BusinessError = error as BusinessError;
+  console.error(`Failed to suspend. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## power.shutdown
+
+shutdown(reason: string, mode?: InvokeMode): void | Promise&lt;void&gt;
+
+Shuts down the system. The difference between the **shutdown** and **reboot** methods is as follows: **shutdown** completely powers off the device so that it no longer runs, while **reboot** automatically restarts the device after it is powered off.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API:** This is a system API.
+
+**Required permissions**: ohos.permission.REBOOT
+
+**System capability**: SystemCapability.PowerManager.PowerManager.Core
+
+**Parameters**
+
+| Name    | Type     | Mandatory   | Description    |
+| ------ | ------ | ---- | ----- |
+| reason | string | Yes    | Shutdown reason. |
+| mode | [InvokeMode](#invokemode) | No    | Call mode. If this parameter is not set, the default value is **InvokeMode.SYNC**. |
+
+**Return value**
+
+| Type                | Description                                   |
+| ------------------- | -------------------------------------- |
+| void \| Promise&lt;void&gt; | Promise used to return the result. When called synchronously, no value is returned; when called asynchronously, a promise that returns no value is used. |
+
+**Error codes**
+
+For details about the error codes, see [Power Manager Error Codes](errorcode-power.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID   | Error Message    |
+|---------|---------|
+| 4900101 | Failed to connect to the service. |
+| 201     | Permission verification failed. The application does not have the permission required to call the API. |
+| 202     | Permission verification failed. A non-system application calls a system API.  |
+
+**Example**
+
+```js
+// shutdown - asynchronous
+(power.shutdown('maintenance', power.InvokeMode.ASYNC) as Promise<void>)
+  .then(() => {
+    console.info('shutdown success');
+  })
+  .catch((err: BusinessError) => {
+    console.error(`Failed to shutdown. Code: ${err.code}, message: ${err.message}`);
+  });
+
+// shutdown - synchronous
+try {
+  power.shutdown('maintenance', power.InvokeMode.SYNC);
+} catch (error) {
+  const err: BusinessError = error as BusinessError;
+  console.error(`Failed to shutdown. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## power.reboot
+
+reboot(reason: string, mode?: InvokeMode): void | Promise&lt;void&gt;
+
+Reboots a device.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API:** This is a system API.
+
+**Required permissions**: ohos.permission.REBOOT
+
+**System capability**: SystemCapability.PowerManager.PowerManager.Core
+
+**Parameters**
+
+| Name    | Type     | Mandatory   | Description    |
+| ------ | ------ | ---- | ----- |
+| reason | string | Yes    | Restart reason. For example, **updater** indicates entering update mode after restart. When an empty string is passed, the system enters normal mode after restart. |
+| mode | [InvokeMode](#invokemode) | No    | Call mode. If this parameter is not set, the default value is **InvokeMode.SYNC**. |
+
+**Return value**
+
+| Type                | Description                                   |
+| ------------------- | -------------------------------------- |
+| void \| Promise&lt;void&gt; | Promise used to return the result. When called synchronously, no value is returned; when called asynchronously, a promise that returns no value is used. |
+
+**Error codes**
+
+For details about the error codes, see [Power Manager Error Codes](errorcode-power.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID   | Error Message    |
+|---------|---------|
+| 4900101 | Failed to connect to the service. |
+| 201     | Permission verification failed. The application does not have the permission required to call the API. |
+| 202     | Permission verification failed. A non-system application calls a system API.  |
+
+**Example**
+
+```js
+// reboot - asynchronous
+(power.reboot('updater', power.InvokeMode.ASYNC) as Promise<void>)
+  .then(() => {
+    console.info('reboot success');
+  })
+  .catch((err: BusinessError) => {
+    console.error(`Failed to reboot. Code: ${err.code}, message: ${err.message}`);
+  });
+
+// reboot - synchronous
+try {
+  power.reboot('updater', power.InvokeMode.SYNC);
+} catch (error) {
+  const err: BusinessError = error as BusinessError;
+  console.error(`Failed to reboot. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## HibernateCallback
+
+Callback for the sleep event, which is used to receive event notifications when the device enters sleep and exits sleep. Use [power.registerHibernateCallback](#powerregisterhibernatecallback) to register the callback.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API:** This is a system API.
+
+**System capability**: SystemCapability.PowerManager.PowerManager.Core
+
+### onHibernate
+
+onHibernate(): Promise&lt;void&gt;
+
+Called when the device is about to enter sleep. The system waits for the promise object returned by the callback to be completed before continuing the sleep process.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API:** This is a system API.
+
+**System capability**: SystemCapability.PowerManager.PowerManager.Core
+
+**Return value**
+
+| Type | Description |
+| -------- | -------- |
+| Promise&lt;void&gt; | Promise that returns no value. |
+
+### onWakeup
+
+onWakeup(hibernateResult: boolean): Promise&lt;void&gt;
+
+Called when the device exits sleep. The system waits for the promise object returned by the callback to be completed before continuing the wakeup process.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API:** This is a system API.
+
+**System capability**: SystemCapability.PowerManager.PowerManager.Core
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | -------- | -------- | -------- |
+| hibernateResult | boolean | Yes | Whether sleep is successful. The value **true** indicates that sleep is successful, and **false** indicates that sleep fails. |
+
+**Return value**
+
+| Type | Description |
+| -------- | -------- |
+| Promise&lt;void&gt; | Promise that returns no value. |
+
+**Example**
+
+```js
+let hibernateCallback: power.HibernateCallback = {
+  onHibernate: (): Promise<void> => {
+    return new Promise<void>((resolve) => {
+      console.info('device is entering hibernation.');
+      resolve();
+    });
+  },
+  onWakeup: (hibernateResult: boolean): Promise<void> => {
+    return new Promise<void>((resolve) => {
+      console.info('device wakeup, hibernateResult: ' + hibernateResult);
+      resolve();
+    });
+  }
+};
+```
+
+## power.registerHibernateCallback
+
+registerHibernateCallback(callback: HibernateCallback): void
+
+Registers a callback invoked when the device enters or exits sleep. This API uses an asynchronous callback to return the result. After registering the callback by calling this method, you can call [power.unregisterHibernateCallback](#powerunregisterhibernatecallback) to unregister the callback when it no longer needed, so as to release system resources.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API:** This is a system API.
+
+**Required permissions**: ohos.permission.POWER_MANAGER
+
+**System capability**: SystemCapability.PowerManager.PowerManager.Core
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | -------- | -------- | -------- |
+| callback | [HibernateCallback](#hibernatecallback) | Yes | Callback for the sleep event. The **onHibernate** and **onWakeup** methods need to be implemented at the same time. |
+
+**Error codes**
+
+For details about the error codes, see [Power Manager Error Codes](errorcode-power.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message |
+|---------|---------|
+| 4900101 | Failed to connect to the service. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+
+**Example**
+
+```js
+let hibernateCallback: power.HibernateCallback = {
+  onHibernate: (): Promise<void> => {
+    return new Promise<void>((resolve) => {
+      console.info('device is entering hibernation.');
+      resolve();
+    });
+  },
+  onWakeup: (hibernateResult: boolean): Promise<void> => {
+    return new Promise<void>((resolve) => {
+      console.info('device wakeup, hibernateResult: ' + hibernateResult);
+      resolve();
+    });
+  }
+};
+
+try {
+  power.registerHibernateCallback(hibernateCallback);
+  console.info('register hibernate callback success');
+} catch (err) {
+  console.error(`Failed to register hibernate callback. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## power.unregisterHibernateCallback
+
+unregisterHibernateCallback(): void
+
+Unregisters the callback invoked when the device enters or exits sleep. This method and [power.registerHibernateCallback](#powerregisterhibernatecallback) are used in pairs. **registerHibernateCallback** must be called first to register a callback, and then this method is called to unregister the callback. After the callback is unregistered, all registered callbacks for sleep events are unregistered.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API:** This is a system API.
+
+**Required permissions**: ohos.permission.POWER_MANAGER
+
+**System capability**: SystemCapability.PowerManager.PowerManager.Core
+
+**Error codes**
+
+For details about the error codes, see [Power Manager Error Codes](errorcode-power.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message |
+|---------|---------|
+| 4900101 | Failed to connect to the service. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+
+**Example**
+
+```js
+try {
+  power.unregisterHibernateCallback();
+  console.info('unregister hibernate callback success');
+} catch (err) {
+  console.error(`Failed to unregister hibernate callback. Code: ${err.code}, message: ${err.message}`);
 }
 ```

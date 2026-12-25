@@ -22,7 +22,7 @@ None
 
 ## Child Components
 
-The following are supported: [\<svg>](js-components-svg.md), [\<rect>](js-components-svg-rect.md), [\<circle>](js-components-svg-circle.md), [\<ellipse>](js-components-svg-ellipse.md), [\<path>](js-components-svg-path.md), [\<line](js-components-svg-line.md), [\<polygon>](js-components-svg-polygon.md), [\<polyline>](js-components-svg-polyline.md), [\<text>](js-components-svg-text.md), [\<animate>](js-components-svg-animate.md), and [\<animateTransform>](js-components-svg-animatetransform.md).
+The following are supported: [\<svg>](js-components-svg.md), [\<rect>](js-components-svg-rect.md), [\<circle>](js-components-svg-circle.md), [\<ellipse>](js-components-svg-ellipse.md), [\<path>](js-components-svg-path.md), [\<line>](js-components-svg-line.md), [\<polygon>](js-components-svg-polygon.md), [\<polyline>](js-components-svg-polyline.md), [\<text>](js-components-svg-text.md), [\<animate>](js-components-svg-animate.md), and [\<animateTransform>](js-components-svg-animatetransform.md).
 
 
 ## Attributes
@@ -36,7 +36,7 @@ The [universal attributes](js-components-svg-common-attributes.md) and the attri
 | height  | &lt;length&gt;\|&lt;percentage&gt; | -             | No        | Component height.                        |
 | x       | &lt;length&gt;\|&lt;percentage&gt; | -             | No        | X-coordinate of the current **\<svg>** component. The setting does not work for the root **\<svg>** node. |
 | y       | &lt;length&gt;\|&lt;percentage&gt; | -              | No        | Y-coordinate of the current **\<svg>** component. The setting does not work for the root **\<svg>** node. |
-| viewBox | string                             | -    | No    | View box of the current **\<svg**> component. The supported format is &lt;number&nbsp;number&nbsp;number&nbsp;number&gt;. The four parameters indicate **min-x**, **min-y**, **width**, and **height**, respectively. The width and height of the view box are different from those of the **\<svg>** component. The view box is scaled in center-aligned mode. |
+| viewBox | string                             | -    | No    | View box of the current **\<svg>** component. The supported format is &lt;number&nbsp;number&nbsp;number&nbsp;number&gt;. The four parameters indicate **min-x**, **min-y**, **width**, and **height**, respectively. The width and height of the view box are different from those of the **\<svg>** component. The view box is scaled in center-aligned mode. |
 
 
 ## Example

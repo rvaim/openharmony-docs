@@ -772,7 +772,7 @@ let queueItemDescription_1: avSession.AVMediaDescription = {
 let queueItem_1: avSession.AVQueueItem = {
   itemId: 1,
   description: queueItemDescription_1
-} as avSession.AVQueueItem;
+};
 let queueItemDescription_2: avSession.AVMediaDescription = {
   assetId: '002',
   title: 'music_name',
@@ -784,7 +784,7 @@ let queueItemDescription_2: avSession.AVMediaDescription = {
 let queueItem_2: avSession.AVQueueItem = {
   itemId: 2,
   description: queueItemDescription_2
-} as avSession.AVQueueItem;
+};
 let queueItemsArray: avSession.AVQueueItem[] = [queueItem_1, queueItem_2];
 currentAVSession.setAVQueueItems(queueItemsArray).then(() => {
   console.info('Succeeded in setting AVQueueItems.');
@@ -1018,7 +1018,7 @@ currentAVSession.setExtras({extras : "This is custom media packet"}, (err: Busin
     return;
   }
   console.info('Succeeded in setting extras.');
-})
+});
 ```
 
 ## sendCustomData<sup>20+</sup>
@@ -1100,7 +1100,7 @@ enableDesktopLyric(enable: boolean): Promise\<void>
 if (currentAVSession !== undefined) {
   (currentAVSession as avSession.AVSession).enableDesktopLyric(true).then(() => {
     console.info('Succeeded in enabling desktop lyric.');
-  })
+  });
 }
 ```
 
@@ -1182,7 +1182,7 @@ isDesktopLyricVisible(): Promise\<boolean>
 if (currentAVSession !== undefined) {
   (currentAVSession as avSession.AVSession).isDesktopLyricVisible().then((visible: boolean) => {
     console.info(`isDesktopLyricVisible: ${visible}`);
-  })
+  });
 }
 ```
 
@@ -1215,7 +1215,7 @@ onDesktopLyricVisibilityChanged(callback: Callback\<boolean>): void
 ```ts
 if (currentAVSession !== undefined) {
   (currentAVSession as avSession.AVSession).onDesktopLyricVisibilityChanged((visible: boolean) => {
-    console.info(`desktop lyric visible state: ${visible}`);
+    console.info(`desktop lyric visible : ${visible}`);
   });
 }
 ```
@@ -1295,7 +1295,7 @@ let state: avSession.DesktopLyricState = {
 };
 currentAVSession.setDesktopLyricState(state).then(() => {
   console.info('Succeeded in setting desktop lyric state.');
-})
+});
 ```
 
 ## getDesktopLyricState<sup>23+</sup>
@@ -1334,7 +1334,7 @@ if (currentAVSession !== undefined) {
   (currentAVSession as avSession.AVSession).getDesktopLyricState()
     .then((state: avSession.DesktopLyricState) => {
     console.info(`getDesktopLyricState: ${state.isLocked}`);
-  })
+  });
 }
 ```
 
@@ -1368,7 +1368,7 @@ onDesktopLyricStateChanged(callback: Callback\<DesktopLyricState>): void
 if (currentAVSession !== undefined) {
   (currentAVSession as avSession.AVSession).onDesktopLyricStateChanged((state: avSession.DesktopLyricState) => {
     console.info(`desktop lyric isLocked : ${state.isLocked}`);
-  })
+  });
 }
 ```
 
@@ -1624,8 +1624,8 @@ getController(): Promise\<AVSessionController>
 **示例：**
 
 ```ts
-currentAVSession.getController().then((avcontroller: avSession.AVSessionController) => {
-  console.info(`Succeeded in getting controller, sessionid: ${avcontroller.sessionId}`);
+currentAVSession.getController().then((avSessionController: avSession.AVSessionController) => {
+  console.info(`Succeeded in getting controller, sessionId: ${avSessionController.sessionId}`);
 });
 ```
 
@@ -1655,12 +1655,12 @@ getController(callback: AsyncCallback\<AVSessionController>): void
 **示例：**
 
 ```ts
-currentAVSession.getController((err: BusinessError, avcontroller: avSession.AVSessionController) => {
+currentAVSession.getController((err: BusinessError, avSessionController: avSession.AVSessionController) => {
   if (err) {
     console.error(`Failed to get controller, code: ${err.code}, message: ${err.message}`);
     return;
   }
-  console.info(`Succeeded in getting controller, sessionid: ${avcontroller.sessionId}`);
+  console.info(`Succeeded in getting controller, sessionId: ${avSessionController.sessionId}`);
 });
 ```
 
@@ -1693,8 +1693,8 @@ getAVCastController(): Promise\<AVCastController>
 
 ```ts
 let avCastController: avSession.AVCastController;
-currentAVSession.getAVCastController().then((avcontroller: avSession.AVCastController) => {
-  avCastController = avcontroller;
+currentAVSession.getAVCastController().then((controller: avSession.AVCastController) => {
+  avCastController = controller;
   console.info('Succeeded in getting AV cast controller.');
 });
 ```
@@ -1728,12 +1728,12 @@ getAVCastController(callback: AsyncCallback\<AVCastController>): void
 import { BusinessError } from '@kit.BasicServicesKit';
 
 let avCastController: avSession.AVCastController;
-currentAVSession.getAVCastController((err: BusinessError, avcontroller: avSession.AVCastController) => {
+currentAVSession.getAVCastController((err: BusinessError, controller: avSession.AVCastController) => {
   if (err) {
     console.error(`Failed to get AV cast controller, code: ${err.code}, message: ${err.message}`);
     return;
   }
-  avCastController = avcontroller;
+  avCastController = controller;
   console.info('Succeeded in getting AV cast controller.');
 });
 ```
@@ -1768,7 +1768,7 @@ getOutputDevice(): Promise\<OutputDeviceInfo>
 ```ts
 currentAVSession.getOutputDevice().then((outputDeviceInfo: avSession.OutputDeviceInfo) => {
   console.info(`Succeeded in getting output device, devices length: ${outputDeviceInfo.devices.length}`);
-})
+});
 ```
 
 ## getOutputDevice<sup>10+</sup>
@@ -2017,6 +2017,49 @@ currentAVSession.destroy((err: BusinessError) => {
     return;
   }
   console.info('Succeeded in destroying.');
+});
+```
+
+## occupy
+
+occupy(moduleName?: string): Promise\<void>
+
+抢占媒体会话对象。使用Promise异步回调。<br>
+当一个进程已有媒体会话时，该进程无法再创建新的媒体会话。若此时需要为本进程已创建的媒体会话设置其他媒体信息，且无法通过进程内通信告知创建媒体会话的模块销毁媒体会话时，可以通过该接口获取媒体会话的所有权，进行媒体信息设置等操作。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.Multimedia.AVSession.Core
+
+**参数：**
+
+| 参数名 | 类型   | 必填 | 说明       |
+| ------ | ------ | ---- | ---------- |
+| moduleName | string | 否   | 抢占会话的模块名，用于向被抢占方告知抢占来源。默认为空。 |
+
+**返回值：**
+
+| 类型           | 说明                          |
+| -------------- | ----------------------------- |
+| Promise\<void> | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[媒体会话管理错误码](errorcode-avsession.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------|
+| 6600102  | The session does not exist. |
+
+**示例：**
+
+```ts
+currentAVSession.occupy('novel_module').then(() => {
+  console.info('Succeeded in occupying session.');
 });
 ```
 
@@ -2705,7 +2748,7 @@ on(type: 'toggleFavorite', callback: (assetId: string) => void): void
 
 ```ts
 currentAVSession.on('toggleFavorite', (assetId: string) => {
-  console.info(`on toggleFavorite mode : ${assetId}`);
+  console.info(`on toggleFavorite, assetId : ${assetId}`);
 });
 ```
 
@@ -4097,4 +4140,74 @@ off(type: 'customDataChange', callback?: Callback\<Record\<string, Object>>): vo
 
 ```ts
 currentAVSession.off('customDataChange');
+```
+
+## onOccupiedLost
+
+onOccupiedLost(callback: Callback\<string>): void
+
+设置监听当前的媒体会话是否被抢占。在应用内多个模块复用一个媒体会话时需要注册该监听。使用callback异步回调。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.Multimedia.AVSession.Core
+
+**参数：**
+
+| 参数名   | 类型                 | 必填 | 说明     |
+| -------- | -------------------- | ---- | --------- |
+| callback | Callback\<string> | 是   | 会话抢占事件的回调。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[媒体会话管理错误码](errorcode-avsession.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------|
+| 6600102  | The session does not exist. |
+
+**示例：**
+
+```ts
+currentAVSession.onOccupiedLost((moduleName: string) => {
+  console.info(`Session is occupied by module: ${moduleName}`);
+});
+```
+
+## offOccupiedLost
+
+offOccupiedLost(callback?: Callback\<string>): void
+
+取消监听当前的媒体会话是否被抢占。在应用内多个模块复用一个会话时需要注册该监听。使用callback异步回调。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.Multimedia.AVSession.Core
+
+**参数：**
+
+| 参数名   | 类型                 | 必填 | 说明     |
+| -------- | -------------------- | ---- | --------- |
+| callback | Callback\<string> | 否   | 处理会话抢占事件的回调。当传入有效值时，取消对应抢占事件监听；当不传入参数时，取消当前进程所有抢占事件监听。|
+
+**错误码：**
+
+以下错误码的详细介绍请参见[媒体会话管理错误码](errorcode-avsession.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------|
+| 6600102  | The session does not exist. |
+
+**示例：**
+
+```ts
+currentAVSession.offOccupiedLost();
 ```

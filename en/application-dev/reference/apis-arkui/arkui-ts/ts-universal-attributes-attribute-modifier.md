@@ -269,7 +269,7 @@ Defines the style of a component in the hover state. See [Example 9: Implementin
 
 1. Attributes that accept or return a [CustomBuilder](ts-types.md#custombuilder8) are not supported.
 2. Attributes whose input parameter is of the [modifier](../../../ui/arkts-user-defined-modifier.md) type are not supported, specifically the following attribute methods: [attributeModifier](#attributemodifier), [drawModifier](./ts-universal-attributes-draw-modifier.md#drawmodifier), and [gestureModifier](./ts-universal-attributes-gesture-modifier.md#gesturemodifier).
-3. Attribute related to [animation](./ts-animatorproperty.md) are not supported.
+3. Attributes related to [animation](./ts-animatorproperty.md) are not supported.
 4. Attributes of the [gesture](../../../ui/arkts-gesture-events-binding.md) type are not supported.
 5. The [stateStyles](./ts-universal-attributes-polymorphic-style.md#statestyles) attribute is not supported.
 6. Deprecated attributes are not supported.

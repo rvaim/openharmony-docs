@@ -8,16 +8,16 @@
 
 ## 概述
 
-从API版本26.1.0开始，可以通过[OH_ArkUI_NativeModule_UIInfoCollectionRegisterInteractionObserver](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiinfocollectionregisterinteractionobserver)接口为指定的UI实例注册交互事件观察者，全局感知点击、长按、拖动、捏合、旋转、快滑、统一拖拽和原始触摸共9类交互事件。事件以JSON描述，携带交互发生时命中的节点信息，通过回调通知。
+从API版本26.1.0开始，可以通过[OH_ArkUI_NativeModule_UIInfoCollectionRegisterInteractionObserver](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiinfocollectionregisterinteractionobserver)接口为指定的UI实例注册交互事件观察者，全局感知点击手势、点击事件、长按、拖动、捏合、旋转、快滑、统一拖拽和原始触摸共9类交互事件。事件触发时，框架通过回调向观察者交付一段JSON数据，其中包含交互命中的节点信息。
 
-观察者是**只读的全局观察**：与[绑定手势事件](ndk-bind-gesture-events.md)（自己处理某个节点上的交互）不同，观察者无需逐节点绑定回调，不改变任何手势识别、命中测试和事件分发行为，适合应用内智能体、自动化测试、交互埋点等需要进程内、实时、全量事件流的场景。
+与[绑定手势事件](ndk-bind-gesture-events.md)（由开发者处理某个节点上的交互）不同，观察者一次注册即可感知整个UI实例的交互事件，无需逐节点绑定，也不会改变任何手势识别、命中测试和事件分发行为。该能力适合应用内智能体（基于用户操作提供上下文建议）、自动化测试（验证交互逻辑）、UI状态监控等需要在本进程内实时获取完整交互事件流的场景。
 
 ## 约束与限制
 
 | 约束项 | 说明 |
 | --- | --- |
 | 线程要求 | 注册、注销和事件回调均须在UI主线程上执行，从非UI线程调用注册/注销接口会导致进程终止。 |
-| 借用语义 | 回调中的json对象为借用对象，仅在本次回调执行期间有效，不得保留或在回调返回后使用，也不得调用[OH_ArkUI_NativeModule_UIJsonWrapperDestroy](../reference/apis-arkui/capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrapperdestroy)销毁；需要留存数据时必须在回调内拷贝。 |
+| 数据所有权 | 回调中的json对象由框架创建和持有，仅在本次回调执行期间有效，回调返回后由框架自动销毁。因此，请勿在回调返回后继续使用该对象或其数据，也请勿对其调用[OH_ArkUI_NativeModule_UIJsonWrapperDestroy()](../reference/apis-arkui/capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrapperdestroy)（销毁由框架负责）；需要留存事件数据时，请在回调内完成拷贝。 |
 | eventMask | 仅TAP至TOUCH之间的标志位有效，范围外的位会被忽略；未包含任何有效标志位时接口同步返回[ARKUI_ERROR_CODE_PARAM_INVALID](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)。 |
 | 多观察者 | 同一UI实例可注册多个观察者；使用相同的callback和userData组合重复注册，会创建新的独立观察者并分配新的注册ID。 |
 | 注销纪律 | 观察者不再使用时必须注销；注销后回调不再触发。回调内可以安全注销观察者（包括自身），不会改变当前正在分发的这一批回调。 |
@@ -51,17 +51,17 @@ type取值及对应说明如下。
 | --- | --- | --- | --- |
 | 点击手势（Tap） | OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_TAP | 节点上绑定的TapGesture识别成功 | id、point、count、fingers |
 | 点击事件（Click） | OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_CLICK | 节点上设置的onClick等内置点击事件识别成功 | id、point、count、fingers |
-| 长按（LongPress） | OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_LONG_PRESS | 长按完成（抬起）时上报一次 | id、point、actualDuration、action |
+| 长按（LongPress） | OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_LONG_PRESS | 长按完成（抬起）时上报一次 | id、point、actualDuration（单位为ms）、action |
 | 拖动手势（Pan） | OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_PAN | 拖动开始、结束或取消 | id、point、direction、action |
 | 捏合（Pinch） | OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_PINCH | 捏合开始、结束或取消；scale仅在结束时携带 | id、point、fingers、action、scale |
-| 旋转（Rotation） | OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_ROTATION | 旋转开始、结束或取消；angle仅在结束时携带 | id、point、fingers、action、angle |
-| 快滑（Swipe） | OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_SWIPE | 滑动完成（抬起且速度达标）时上报一次 | id、downPoint、upPoint、direction、speed、actualSpeed |
+| 旋转（Rotation） | OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_ROTATION | 旋转开始、结束或取消；angle仅在结束时携带 | id、point、fingers、action、angle（度） |
+| 快滑（Swipe） | OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_SWIPE | 滑动完成（抬起且速度达标）时上报一次 | id、downPoint、upPoint、direction、speed（px/s）、actualSpeed（px/s） |
 | 统一拖拽（Drag） | OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_DRAG | 统一拖拽开始、结束 | 见下方说明 |
 | 原始触摸（Touch） | OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_TOUCH | 任意手指按下或抬起 | action、fingerId、point；按下时还携带id |
 
-Tap与Click的区别：Tap对应开发者显式绑定的TapGesture，Click对应组件内置的onClick等点击事件；两者数据结构相同，一次“单击组件”通常只会触发其中一种。Tap、Click、Swipe、LongPress为完成型事件，在交互完成时各上报一次；其中LongPress的action固定为end，并在actualDuration中携带实际按压时长（毫秒）。Pan、Pinch、Rotation为连续型事件，携带action字段（start、end、cancel）区分交互阶段；Pinch的scale和Rotation的angle仅在end时携带。
+Tap与Click的区别：Tap对应开发者显式绑定的TapGesture，Click对应组件内置的onClick等点击事件；两者数据结构相同，一次“单击组件”通常只会触发其中一种。Tap、Click、Swipe、LongPress为完成型事件，在交互完成时各上报一次；其中LongPress的action固定为end，并在actualDuration中携带实际按压时长（ms）。Pan、Pinch、Rotation为连续型事件，携带action字段（start、end、cancel）区分交互阶段；Pinch的scale和Rotation的angle仅在end时携带。
 
-统一拖拽（Drag）在开始（action为start）时携带id（拖拽源节点）、point、hostName（所属应用包名）和actualDuration（从按下到开始拖拽的时长）；在结束（action为end）时携带point、dropResult（success或fail）和hostName，仅在拖拽成功时携带id（此次为放置目标节点ID）。
+统一拖拽（Drag）在开始（action为start）时携带id（拖拽源节点）、point、hostName（所属应用包名）和actualDuration（从按下到开始拖拽的时长，单位为ms）；在结束（action为end）时携带point、dropResult（success或fail）和hostName，仅在拖拽成功时携带id（此次为放置目标节点ID）。
 
 原始触摸（Touch）在事件分发层感知，早于手势识别，且不要求命中任何可交互组件：按下（action为down）时携带命中节点的id，抬起（action为up）时不携带节点ID；触摸取消不会上报给观察者。
 
@@ -106,7 +106,7 @@ Tap与Click的区别：Tap对应开发者显式绑定的TapGesture，Click对应
 - 快滑的示例。
 
   ```json
-  { "schemaVersion": 1, "type": "Swipe", "id": 5, "downPoint": [[540, 1500]], "upPoint": [[540, 900]], "direction": 4, "speed": 800.0, "actualSpeed": 842.5 }
+  { "schemaVersion": 1, "type": "Swipe", "id": 5, "downPoint": [[540, 1500]], "upPoint": [[540, 900]], "direction": 2, "speed": 800.0, "actualSpeed": 842.5 }
   ```
 
 - 统一拖拽开始和结束的示例。
@@ -143,7 +143,7 @@ Tap与Click的区别：Tap对应开发者显式绑定的TapGesture，Click对应
 #define LOG_TAG "GestureEventObserver"
 ```
 
-示例中uiContext为目标UI实例的[ArkUI_ContextHandle](../reference/apis-arkui/capi-arkui-nativemodule-arkui-context8h.md)。ArkTS侧通过getUIContext()获取UIContext并传给Native模块，在Native侧通过[OH_ArkUI_GetContextFromNapiValue()](../reference/apis-arkui/capi-native-node-napi-h.md#oh_arkui_getcontextfromnapivalue)映射为ArkUI_ContextHandle后再注册。
+示例中uiContext为目标UI实例的[ArkUI_ContextHandle](../reference/apis-arkui/capi-arkui-nativemodule-arkui-context8h.md)，g_observerId为保存注册ID的全局变量。ArkTS侧通过getUIContext()获取UIContext并传给Native模块，在Native侧通过[OH_ArkUI_GetContextFromNapiValue()](../reference/apis-arkui/capi-native-node-napi-h.md#oh_arkui_getcontextfromnapivalue)映射为ArkUI_ContextHandle后再注册。
 
 <!-- @[interaction_observer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/GestureEventObserver/entry/src/main/cpp/NativeEntry.cpp) -->
 
@@ -155,7 +155,7 @@ static void OnInteractionEvent(const OH_ArkUI_NativeModule_UIJsonWrapper* json, 
     if (data == nullptr || OH_ArkUI_NativeModule_UIJsonWrapperGetSize(json) == 0) {
         return;
     }
-    // 需要留存数据时必须在本回调内拷贝，例如：std::string payload(data, size);
+    // 需要留存数据时必须在本回调内拷贝，例如：std::string payload(data, OH_ArkUI_NativeModule_UIJsonWrapperGetSize(json));
     OH_LOG_Print(LOG_APP, LOG_INFO, LOG_DOMAIN, LOG_TAG, "interaction event: %{public}s", data);
 }
 

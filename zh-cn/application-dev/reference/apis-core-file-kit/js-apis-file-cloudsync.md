@@ -558,7 +558,7 @@ let callback = (data: cloudSync.MultiDownloadProgress) => {
   if (data.state == cloudSync.State.COMPLETED) {
     console.info('Batch download finished.');
   } else if (data.state == cloudSync.State.FAILED) {
-    console.info(`Batch download stopped, error type: ${data.errType}.`);
+    console.error(`Batch download stopped, error type: ${data.errType}.`);
   }
 };
 
@@ -1196,7 +1196,7 @@ let fileCache = new cloudSync.CloudFileCache();
 let callback = (data: cloudSync.MultiDownloadProgress) => {
   console.info(`Batch download progress: downloadedSize: ${data.downloadedSize}, totalSize: ${data.totalSize}`);
   if (data.state == cloudSync.State.FAILED) {
-    console.info(`Batch download stopped, error type: ${data.errType}.`);
+    console.error(`Batch download stopped, error type: ${data.errType}.`);
     failedList = data.getFailedFiles();
   }
 };
@@ -1572,7 +1572,7 @@ let callback = (data: cloudSync.VersionDownloadProgress) => {
   if (data.state == cloudSync.State.RUNNING) {
     console.info("download progress: " + data.progress);
   } else if (data.state == cloudSync.State.FAILED) {
-    console.info("download failed errType: " + data.errType);
+    console.error(`download failed errType: ${data.errType}`);
   } else if (data.state == cloudSync.State.COMPLETED) {
     console.info("download version file success");
   }
@@ -1639,7 +1639,7 @@ let callback = (data: cloudSync.VersionDownloadProgress) => {
   if (data.state == cloudSync.State.RUNNING) {
     console.info("download progress: " + data.progress);
   } else if (data.state == cloudSync.State.FAILED) {
-    console.info("download failed errType: " + data.errType);
+    console.error(`download failed errType: ${data.errType}`);
   } else if (data.state == cloudSync.State.COMPLETED) {
     console.info("download version file success");
   }
@@ -1758,9 +1758,7 @@ let fileVersion = new cloudSync.FileVersion();
 let path = "/data/storage/el2/cloud/1.txt";
 let uri = fileUri.getUriFromPath(path);
 
-let isConflict = false;
 fileVersion.isFileConflict(uri).then((isConflictRet: boolean) => {
-  isConflict = isConflictRet;
   console.info("current file is conflict: " + isConflictRet);
 }).catch((err: BusinessError) => {
   console.error(`get current file conflict flag failed with error message: ${err.message}, error code: ${err.code}`);

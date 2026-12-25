@@ -266,7 +266,7 @@ openInstallCertificateDialog(context: common.Context, certType: CertificateType,
 | 参数名   | 类型                                              | 必填 | 说明                       |
 | -------- | ------------------------------------------------- | ---- | -------------------------- |
 | context | [common.Context](../apis-ability-kit/js-apis-app-ability-common.md#context)                   | 是   | 应用的Context。 |
-| certType | [CertificateType](#certificatetype14)                   | 是   | 要安装的证书类型，当前支持CA_CERT、CREDENTIAL_USER和CREDENTIAL_SYSTEM。 |
+| certType | [CertificateType](#certificatetype14)                   | 是   | 要安装的证书类型，支持CA_CERT，从API版本23开始支持CREDENTIAL_USER和CREDENTIAL_SYSTEM。 |
 | certScope | [CertificateScope](#certificatescope14)                   | 是   | 要安装的证书的使用范围，当前支持CURRENT_USER和NOT_SPECIFIED。 |
 | cert | Uint8Array                  | 是   | 表示证书数据，大小不超过8KB。<br>当certType为CA_CERT时，证书数据必须为PEM或DER编码格式的证书数据。<br>当certType为CREDENTIAL_USER或CREDENTIAL_SYSTEM时，证书数据必须为P12编码格式的证书凭据数据。 |
 

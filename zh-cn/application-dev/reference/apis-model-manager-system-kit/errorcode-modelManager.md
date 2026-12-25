@@ -29,8 +29,8 @@ Internal service error.
 
 **处理步骤**
 
-1. 等待服务完成初始化后重试，若持续失败，重启设备后再次尝试。
-2. 稍后重试，若持续失败，重启设备后再次尝试。
+1. 等待服务完成初始化后重试。
+2. 重新调用接口；若持续失败，重启设备后再次尝试。
 3. 收集hilog报错日志并联系技术支持。
 
 ## 37001002 模型处理失败
@@ -49,7 +49,7 @@ Model processing failed.
 2. 模型包解压、安装或复制失败。
 
 **处理步骤**
-1. 重新触发下载或更新，确认模型包完整。
+1. 重新调用[downloadModel()](js-apis-modelManager-sys.md#modelmanagerdownloadmodel)下载或更新模型，确认模型包完整后重试。
 2. 检查设备存储空间与模型配置是否正常。
 
 ## 37002001 模型不存在
@@ -82,7 +82,7 @@ Model not installed.
 
 **可能原因**
 
-模型尚未安装在设备上。
+未调用[downloadModel()](js-apis-modelManager-sys.md#modelmanagerdownloadmodel)下载安装模型，或模型安装过程中异常中断。
 
 **处理步骤**
 
@@ -100,11 +100,11 @@ Model not supported.
 
 **可能原因**
 
-模型名称填写错误。
+当前设备的型号或系统版本不支持该模型。
 
 **处理步骤**
 
-检查模型名称是否正确。
+确认当前设备是否支持指定的模型。
 
 ## 37002004 无可用新版本
 
@@ -140,7 +140,7 @@ Operation not allowed in current state.
 
 **处理步骤**
 
-通过[getInstallModelInfo()](js-apis-modelManager-sys.md#modelmanagergetinstallmodelinfo)查询模型当前状态，确认当前操作的合法状态后重试。
+通过[onModelStatusChange()](js-apis-modelManager-sys.md#modelmanageronmodelstatuschange)订阅并查看模型状态，确认当前操作的合法状态后重试。
 
 ## 37003002 下载任务不存在
 
@@ -159,7 +159,7 @@ Download task not found.
 
 **处理步骤**
 
-1. 通过[getInstallModelInfo()](js-apis-modelManager-sys.md#modelmanagergetinstallmodelinfo)查询模型状态，确认存在进行中的下载任务后重试。
+1. 通过[onModelStatusChange()](js-apis-modelManager-sys.md#modelmanageronmodelstatuschange)订阅并查看模型状态，确认存在进行中的下载任务后重试。
 2. 重新调用[downloadModel()](js-apis-modelManager-sys.md#modelmanagerdownloadmodel)创建下载任务。
 
 ## 37003003 WLAN自动下载关闭
@@ -174,7 +174,7 @@ WLAN auto download disabled.
 
 **可能原因**
 
-WLAN自动下载开关处于关闭状态。
+用户未在系统设置中开启WLAN自动下载开关。
 
 **处理步骤**
 
@@ -212,7 +212,7 @@ Insufficient disk space.
 
 **可能原因**
 
-设备可用存储空间不足。
+设备剩余存储空间不足以容纳待下载或安装的模型包。
 
 **处理步骤**
 
@@ -230,7 +230,7 @@ WLAN unavailable.
 
 **可能原因**
 
-WLAN未连接或不可用。
+设备未连接WLAN，或已连接的WLAN异常断开。
 
 **处理步骤**
 

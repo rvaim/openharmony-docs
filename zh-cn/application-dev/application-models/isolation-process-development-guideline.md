@@ -158,7 +158,7 @@ status: active
 
 ### 开发步骤
 
-当需要将同一HAP的UIAbility运行在独立进程时，需HAP模块的[module.json5配置文件](../quick-start/module-configuration-file.md)中的[配置文件标签](../quick-start/module-configuration-file.md#配置文件标签)下添加isolationMode字段，将其配置为"isolationOnly"或"isolationFirst"。
+当需要将同一HAP的UIAbility运行在独立进程时，需在HAP模块的[module.json5配置文件](../quick-start/module-configuration-file.md)中，将`module`标签下的[isolationMode](../quick-start/module-configuration-file.md#配置文件标签)字段配置为`"isolationOnly"`或`"isolationFirst"`。
 
 以下示例以entry模块配置isolationOnly模式为例：
 

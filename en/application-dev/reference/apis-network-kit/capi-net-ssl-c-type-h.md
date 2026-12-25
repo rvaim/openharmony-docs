@@ -28,9 +28,9 @@ Defines data structures for the C APIs of the SSL/TLS certificate chain verifica
 
 | Name| typedef Keyword| Description|
 | -- | -- | -- |
-| [NetStack_CertBlob](capi-netstack-netstack-certblob.md) | - | Certificate data structure.|
+| [NetStack_CertBlob](capi-netstack-netstack-certblob.md) | - | Defines certificate data structure.|
 | [NetStack_CertificatePinning](capi-netstack-netstack-certificatepinning.md) | NetStack_CertificatePinning | Defines certificate pinning information.|
-| [NetStack_Certificates](capi-netstack-netstack-certificates.md) | NetStack_Certificates | Define certificate information.|
+| [NetStack_Certificates](capi-netstack-netstack-certificates.md) | NetStack_Certificates | Defines certificate information.|
 
 ### Enums
 

@@ -6,8 +6,7 @@
 <!--Tester: @chenmingxi1_huawei-->
 <!--Adviser: @w_Machine_cc-->
 
-- [AVSession Kit简介](avsession-overview.md)
-- [AVSession Kit指南配套示例代码](avsession-kit-samples.md)
+- [AVSession Kit简介](avsession-overview.md)<!--RP3--><!--RP3End-->
 - 本地媒体会话<!--local-avsession-->
   - [本地媒体会话概述](local-avsession-overview.md)
   - [媒体会话提供方(ArkTS)](using-avsession-developer.md)

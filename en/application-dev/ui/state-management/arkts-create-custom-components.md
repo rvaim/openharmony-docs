@@ -250,7 +250,7 @@ Using @Reusable to decorate V1 custom components makes them reusable. For detail
 
 ### \@ReusableV2
 
-Using \@ReusableV2 to decorate V2 custom components makes them reusable. For details, see [\@Reusable V2 Decorator: Reusing V2 Components](./arkts-new-reusableV2.md#use-cases).
+Using \@ReusableV2 to decorate V2 custom components makes them reusable. For details, see [\@ReusableV2 Decorator: Reusing V2 Components](./arkts-new-reusableV2.md#use-cases).
 
   ``` TypeScript
   @ReusableV2

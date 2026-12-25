@@ -41,7 +41,7 @@ import { Configuration } from '@kit.AbilityKit';
 
 > **说明：**
 > 
-> - Configuration对象中每个属性的“只读”列值为“否”，表示开发者可以在代码中对这些属性进行赋值操作，但这仅是修改Configuration对象实例的属性值，并不会改变应用的运行环境或系统设置。若需设置应用的语言、深浅色模式、字体大小等环境变量，应使用对应的API接口（如[setLanguage](js-apis-inner-application-applicationContext.md#applicationcontextsetlanguage11)、[setColorMode](js-apis-inner-application-applicationContext.md#applicationcontextsetcolormode11)、[setFontSizeScale](js-apis-inner-application-applicationContext.md#applicationcontextsetfontsizescale13)等）。
+> - Configuration对象中每个属性的“只读”列值为“否”，表示开发者可以在代码中对这些属性进行赋值操作，但这仅是修改Configuration对象实例的属性值，并不会改变应用的运行环境或系统设置。若需设置应用的语言、深浅色模式、字体大小等环境变量，应使用对应的API接口（如[setLanguage()](js-apis-inner-application-applicationContext.md#applicationcontextsetlanguage11)、[setColorMode()](js-apis-inner-application-applicationContext.md#applicationcontextsetcolormode11)、[setFontSizeScale()](js-apis-inner-application-applicationContext.md#applicationcontextsetfontsizescale13)等）。
 
 **示例：**
 

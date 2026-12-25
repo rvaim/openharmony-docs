@@ -275,6 +275,8 @@ int (*getText)(OH_Cursor *cursor, int32_t columnIndex, char *value, int length)
 
 函数指针，以字符串形式获取当前行中指定列的值。
 
+若指定列为整型、浮点型、NULL或BLOB类型，会将其隐式转换为文本形式。整型转换为十进制文本；浮点型转换为其文本表示；NULL和BLOB转换为空字符串。若指定列为[TYPE_ASSET](capi-oh-data-value-h.md#oh_columntype)、[TYPE_ASSETS](capi-oh-data-value-h.md#oh_columntype)、[TYPE_FLOAT_VECTOR](capi-oh-data-value-h.md#oh_columntype)或[TYPE_UNLIMITED_INT](capi-oh-data-value-h.md#oh_columntype)，则会返回RDB_E_INVALID_OBJECT_TYPE。当length小于待写入数据的实际长度（含字符串结尾符）时，返回RDB_ERR。
+
 **起始版本：** 10
 
 
@@ -307,6 +309,8 @@ int (*getInt64)(OH_Cursor *cursor, int32_t columnIndex, int64_t *value)
 
 函数指针，以int64_t形式获取当前行中指定列的值。
 
+若指定列为文本、浮点型、NULL或BLOB类型，会将其隐式转换为整型。文本值按C标准库strtoll的解析规则转换，无法解析时返回0；浮点型截断取整；NULL和BLOB返回0。若指定列为[TYPE_ASSET](capi-oh-data-value-h.md#oh_columntype)、[TYPE_ASSETS](capi-oh-data-value-h.md#oh_columntype)、[TYPE_FLOAT_VECTOR](capi-oh-data-value-h.md#oh_columntype)或[TYPE_UNLIMITED_INT](capi-oh-data-value-h.md#oh_columntype)，则会返回RDB_E_INVALID_OBJECT_TYPE。
+
 **起始版本：** 10
 
 
@@ -338,6 +342,8 @@ int (*getReal)(OH_Cursor *cursor, int32_t columnIndex, double *value)
 
 函数指针，以double形式获取当前行中指定列的值。
 
+若指定列为整型、文本、NULL或BLOB类型，会将其隐式转换为浮点数。整型转换为浮点数；文本值按C标准库strtod的解析规则转换，无法解析时返回0.0；NULL和BLOB返回0.0。若指定列为[TYPE_ASSET](capi-oh-data-value-h.md#oh_columntype)、[TYPE_ASSETS](capi-oh-data-value-h.md#oh_columntype)、[TYPE_FLOAT_VECTOR](capi-oh-data-value-h.md#oh_columntype)或[TYPE_UNLIMITED_INT](capi-oh-data-value-h.md#oh_columntype)，则会返回RDB_E_INVALID_OBJECT_TYPE。
+
 **起始版本：** 10
 
 
@@ -368,6 +374,8 @@ int (*getBlob)(OH_Cursor *cursor, int32_t columnIndex, unsigned char *value, int
 **描述**
 
 函数指针，以字节数组的形式获取当前行中指定列的值。
+
+若指定列为字符串、整型、浮点型、NULL或BLOB类型，会将其隐式转换为字节数组。字符串转换为其字节序列；整型、浮点型和NULL转换为空字节数组。若指定列为[TYPE_ASSET](capi-oh-data-value-h.md#oh_columntype)、[TYPE_ASSETS](capi-oh-data-value-h.md#oh_columntype)、[TYPE_FLOAT_VECTOR](capi-oh-data-value-h.md#oh_columntype)或[TYPE_UNLIMITED_INT](capi-oh-data-value-h.md#oh_columntype)，则会返回RDB_E_INVALID_OBJECT_TYPE。当length小于待写入数据的实际长度时，返回RDB_ERR。
 
 **起始版本：** 10
 

@@ -916,7 +916,7 @@ struct Index {
 
 ### Example 8: Using Custom Menu and Preview Animations
 
-This example demonstrates how implement custom entrance and exit animations for the menu and preview by setting the **transition** property in [ContextMenuOptions](#contextmenuoptions10) of **bindContextMenu**.
+This example demonstrates how to implement custom entrance and exit animations for the menu and preview by setting the **transition** property in [ContextMenuOptions](#contextmenuoptions10) of **bindContextMenu**.
 
 ```ts
 @Entry

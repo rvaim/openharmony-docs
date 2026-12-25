@@ -9,7 +9,7 @@
 
 ## Overview
 
-The file declares the basic data struct of an audio session.
+The file declares the basic data structure of an audio session.
 
 **File to include**: <ohaudio/native_audio_session_base.h>
 

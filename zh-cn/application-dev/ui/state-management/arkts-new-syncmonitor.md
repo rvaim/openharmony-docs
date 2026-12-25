@@ -159,7 +159,7 @@ Monitor - sum changed from 0 to 6
 * `arr.*`（观察数组）
   - 当给arr赋新值时触发；
   - 当数组中任意项或数组长度变化时触发；
-  - 调用`Array`类型的API，比如`copyWithin`、`fill`、`sort`、`push`，\@SyncMonitor装饰的回调函数也会执行；
+  - 调用`Array`类型的API，比如`copyWithin()`、`fill()`、`sort()`、`push()`，\@SyncMonitor装饰的回调函数也会执行；
 * `obj.ObjA.objB.*`（观察嵌套对象中的对象）
   - 当obj、ObjA被重新赋值且objB变化时触发；
   - 当objB被重新赋值时触发；
@@ -415,9 +415,9 @@ IMonitor类型和IMonitorValue\<T\>类型的接口说明参考API文档：[@Moni
 
 \@SyncMonitor还有一些通用的监听能力。
 
-- \@SyncMonitor支持对数组项进行监听，包括多维数组，对象数组。\@SyncMonitor支持使用通配符监听由调用`Array`的API引起的变化，比如`copyWithin`、`fill`、`sort`、`push`。
+- \@SyncMonitor支持对数组项进行监听，包括多维数组，对象数组。\@SyncMonitor支持使用通配符监听由调用`Array`的API引起的变化，比如`copyWithin()`、`fill()`、`sort()`、`push()`。
 
-- \@SyncMonitor可以观察由调用内置类型`Map`，`Date`和`Set`的API引起的变化，例如，如果调用`set`、`add`、`delete`修改数据集合，则将执行监听函数。`Map`和`Set`中对应key的变化，不会执行监听函数，框架会打印错误日志。
+- \@SyncMonitor可以观察由调用内置类型`Map`，`Date`和`Set`的API引起的变化，例如，如果调用`set()`、`add()`、`delete()`修改数据集合，则将执行监听函数。`Map`和`Set`中对应key的变化，不会执行监听函数，框架会打印错误日志。
 
   <!-- @[monitor_variables_in_multidimensional_arrays](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SyncMonitor/entry/src/main/ets/pages/MonitorVariablesInMultidimensionalArrays.ets) -->
   
@@ -699,7 +699,7 @@ IMonitor类型和IMonitorValue\<T\>类型的接口说明参考API文档：[@Moni
 
   启动应用。按下`Change array by making separate assignments`按钮，代码执行流程如下:
 
-  1. 执行`onClick`；
+  1. 执行`onClick()`；
   2. 打印`arr[1] assign ...`；
   3. 执行`onArrChangedSync`，打印日志: '@SyncMonitor: arr: [0,100,2,3,4,5], m.dirty: [arr.1]'；
   4. 打印日志`arr[2] assign ...`；
@@ -708,7 +708,7 @@ IMonitor类型和IMonitorValue\<T\>类型的接口说明参考API文档：[@Moni
 
   启动应用。按下`Change array with array functions`按钮，代码执行流程如下:
 
-  1. 执行`onClick`；
+  1. 执行`onClick()`；
   2. 打印`splice execute ...`；
   3. 执行`onArrChangedSync`，打印日志'@SyncMonitor: arr: [0,100,101,102,5], m.dirty: [arr.1,arr.2,arr.3,arr.4,arr.length]'；
   4. 打印日志`shift execute ...`；
@@ -1919,7 +1919,7 @@ struct Index {
 
 \@Monitor仅会保存变量可访问时的值，当状态变量变为不可访问的状态时，并不会记录其值的变化。从API version 20开始，可以使用addMonitor[监听变量从可访问到不可访问和从不可访问到可访问](./arkts-new-addMonitor-clearMonitor.md#监听变量从可访问到不可访问和从不可访问到可访问)的状态变化。
 
-\@SyncMonitor可以监听变量从可访问变为不可访问或从不可访问变为可访问的变化。在下面的例子中，点击三个Button，均会触发`onChange`的回调。
+\@SyncMonitor可以监听变量从可访问变为不可访问或从不可访问变为可访问的变化。在下面的例子中，点击三个Button，均会触发`onChange()`的回调。
 
 <!-- @[monitor_variable_from_accessible_to_inaccessible](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SyncMonitor/entry/src/main/ets/pages/MonitorVariableFromAccessibleToInaccessible.ets) -->
 

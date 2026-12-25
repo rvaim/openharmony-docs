@@ -8,24 +8,24 @@
 
 随着应用页面层级加深，[Navigation](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md)路由栈中的[NavDestination](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md)页面数量不断增多，页面持有的组件树、图片、视频等资源会持续占用内存；应用退至后台后，也可能因系统内存紧张被终止进程，导致用户丢失当前浏览进度。针对这些问题，Navigation提供了如下内存优化能力：
 
-| 能力 | 接口 | 说明 |
-| --- | --- | --- |
-| [限制活跃页面节点数量](#限制活跃页面节点数量) | [configuration()](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#configuration)（stackSizeLimit） | 限制路由栈中活跃页面节点数量，超限自动销毁较早入栈的页面节点。 |
-| [设置内存不足时回收页面](#设置内存不足时回收页面) | [configuration()](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#configuration)（recyclePagesOnLowMemory） | 收到低内存信号时自动回收不可见页面节点。 |
-| [保存与恢复页面状态](#保存与恢复页面状态) | [onSaveState()](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#onsavestate) / [onRestoreState()](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#onrestorestate) | 页面被回收销毁前保存自定义状态，重建时恢复。 |
-| [后台应用被系统终止后恢复路由栈](#后台应用被系统终止后恢复路由栈) | [Navigation.recoverable](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#recoverable14) + [NavDestination.recoverable](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#recoverable14) | 应用在后台因系统资源不足被系统终止进程后，冷启动时自动恢复路由栈；普通应用崩溃（如CPP Crash、JS Crash）不触发。 |
+| 能力 | 说明 |
+| --- | --- |
+| [限制活跃页面节点数量](#限制活跃页面节点数量) | 限制路由栈中活跃页面节点数量，超限自动销毁较早入栈的页面节点。 |
+| [设置内存不足时回收页面](#设置内存不足时回收页面) | 收到低内存信号时自动回收不可见页面节点。 |
+| [保存与恢复页面状态](#保存与恢复页面状态) | 页面被回收销毁前保存自定义状态，重建时恢复。 |
+| [后台应用被系统终止后恢复路由栈](#后台应用被系统终止后恢复路由栈) | 应用在后台因系统资源不足被系统终止进程后，冷启动时自动恢复路由栈；应用自身崩溃（如CPP Crash、JS Crash）不触发。 |
 
 > **说明：**
 >
-> - 前三种能力解决的是“页面节点占内存”的问题：页面被销毁后，其[NavPathInfo](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#navpathinfo10)（页面名称、参数等路由信息）仍完整保留在路由栈中，用户返回或再次进入该页面时系统会自动重建页面。第四种能力解决的是“应用在后台被系统因资源不足终止进程后路由栈丢失”的问题，普通应用崩溃不会触发该恢复机制。
+> - 前三种能力解决的是“页面节点占内存”的问题：页面被销毁后，其[NavPathInfo](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#navpathinfo10)（页面名称、参数等路由信息）仍完整保留在路由栈中，用户返回或再次进入该页面时系统会自动重建页面。第四种能力解决的是“应用在后台被系统因资源不足终止进程后路由栈丢失”的问题，应用自身崩溃不会触发该恢复机制。
 > - 无论是否开启上述能力，都建议在NavDestination的[onHidden()](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#onhidden10)中主动释放页面独占的高内存占用资源（如视频播放器、地图实例、大图解码缓存等），在[onShown()](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#onshown10)中恢复，生命周期说明参考[Navigation子页面](./arkts-navigation-navdestination.md#页面生命周期)。
 
 ## 限制活跃页面节点数量
 
-深层路由栈是应用内存持续增长的常见原因。从API版本26.0.0开始，支持通过Navigation的configuration()接口设置stackSizeLimit，可以限制路由栈中**活跃页面节点**的数量：
+路由栈过深是应用内存持续增长的常见原因。从API版本26.0.0开始，支持通过Navigation的[configuration()](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#configuration)接口设置[stackSizeLimit](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#navigationconfiguration)，可以限制路由栈中活跃页面节点的数量。其中：
 
 - 取值为0（默认值）或小于0时，不限制路由栈中页面节点数量。
-- 取值大于0时，活跃页面节点数量被限制为指定值。超过限制后，系统按照**先入先出**顺序自动销毁较早入栈的页面节点。
+- 取值大于0时，活跃页面节点数量被限制为指定值。超过限制后，系统按照先入先出顺序自动销毁较早入栈的页面节点。
 - 页面节点销毁后，其NavPathInfo完整保留在路由栈中，用户返回到该页面时，系统会重新创建页面（重新走完整的页面创建生命周期）。
 
 下面的示例通过一个全局单例统计当前活跃的页面节点数量：NavDestination在aboutToAppear()中加1、在aboutToDisappear()中减1，各页面实时显示该计数，便于观察超过上限后页面节点被销毁、返回时重新创建的过程（例如stackSizeLimit为3时，连续push 4个详情页后计数保持为3，返回时被销毁的页面重新创建）。
@@ -33,7 +33,7 @@
 > **说明：**
 >
 > - 被销毁的只是页面节点（组件实例），路由栈的层级、顺序、名称与参数均不受影响，[size()](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#size10)、[getAllPathName()](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#getallpathname10)、[getIndexByName()](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#getindexbyname10)、[getParamByIndex()](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#getparambyindex10)、[getParamByName()](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#getparambyname10)、[getPathStack()](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#getpathstack19)等查询接口的结果不变。
-> - 页面重建时会使用入栈时传递的初始参数，因此**初始参数必须可序列化**；页面运行期间产生的临时状态不会自动保留，需要配合[保存与恢复页面状态](#保存与恢复页面状态)使用。
+> - 页面重建时会使用入栈时传递的初始参数，因此初始参数必须可序列化；页面运行期间产生的临时状态不会自动保留，需要配合[保存与恢复页面状态](#保存与恢复页面状态)使用。
 > - 上限值需结合业务场景设置，一般建议取3~5：取值过小会导致页面频繁重建、返回时出现加载过程，取值过大则内存优化效果有限；页面普遍较轻时可以不设置，保持默认的不限制。
 > - 页面内的长列表建议配合[LazyForEach](rendering-control/arkts-rendering-control-lazyforeach.md)按需加载数据，减少单个页面自身的内存占用，与限制活跃页面节点数量功能配合使用可获得更好的内存收益。
 
@@ -131,17 +131,16 @@ struct NavigationStackSizeLimit {
 
 ## 设置内存不足时回收页面
 
-设备内存紧张时，系统会向应用发出低内存信号。通过configuration()接口设置recyclePagesOnLowMemory（从API版本26.0.1开始支持），Navigation会在收到低内存信号时自动回收**不可见**的NavDestination页面节点：
+设备内存紧张时，系统会向应用发出低内存信号。从API版本26.0.1开始，支持通过[configuration()](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#configuration)接口将[recyclePagesOnLowMemory](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#navigationconfiguration)设置为true，Navigation会在收到低内存信号时自动回收不可见的NavDestination页面节点：
 
 - 仅回收不可见页面，栈顶正在显示的页面不受影响。
 - 被回收页面的NavPathInfo保留，用户返回到该页面时自动重建。
-- 默认值为false，即不回收。
 
 > **说明：**
 >
 > - 该配置适合页面较重（含大图、列表、视频封面等）且用户会深层跳转的应用；对于内存占用本身较小的轻量页面，可以不开启，避免不必要的重建开销。
 > - 常规应用开启该配置即可在内存紧张时自动释放不可见页面，接入成本最低。
-> - stackSizeLimit与recyclePagesOnLowMemory作用互补、互不冲突：前者限制活跃页面节点数量，后者应对系统内存紧张，两者可按需同时开启。深层路由栈应用（比如存在深层页面跳转的应用）建议同时开启，并为复杂内容的页面实现[保存与恢复页面状态](#保存与恢复页面状态)功能。
+> - stackSizeLimit与recyclePagesOnLowMemory作用互补、互不冲突：前者限制活跃页面节点数量，后者应对系统内存紧张，两者可按需同时开启。深层路由栈应用（比如存在深层页面跳转的应用）建议同时开启stackSizeLimit与recyclePagesOnLowMemory，并为复杂内容的页面实现[保存与恢复页面状态](#保存与恢复页面状态)功能。
 
 <!-- @[LowMemory](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NavigationSample/entry/src/main/ets/pages/navigation/memory/NavigationLowMemory.ets) -->
 
@@ -225,15 +224,15 @@ struct RecyclePagesOnLowMemory {
 
 ## 保存与恢复页面状态
 
-页面因[限制活跃页面节点数量](#限制活跃页面节点数量)或[设置内存不足时回收页面](#设置内存不足时回收页面)被销毁后，重建时只能拿到入栈时的初始参数，用户在页面上产生的交互状态（如输入内容、滚动位置、选中项）会丢失。NavDestination提供了onSaveState()/onRestoreState()回调（从API版本26.0.0开始支持）来解决该问题：
+页面因[限制活跃页面节点数量](#限制活跃页面节点数量)或[设置内存不足时回收页面](#设置内存不足时回收页面)被销毁后，重建时只能拿到入栈时的初始参数，用户在页面上产生的交互状态（如输入内容、滚动位置、选中项）会丢失。从API版本26.0.0开始，NavDestination提供了[onSaveState()](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#onsavestate)/[onRestoreState()](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#onrestorestate)回调来解决该问题：
 
 - onSaveState()：在页面[onHidden()](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#onhidden10)生命周期之后触发，返回一个可序列化的`Record<string, Object>`对象作为页面自定义状态；返回null表示不保存。
 - onRestoreState()：页面被重建时触发，入参为onSaveState()保存的状态对象；如果没有保存过状态，入参为null。
 
-使用步骤：
+onSaveState()/onRestoreState()的使用步骤如下：
 
 1. 在NavDestination上通过onSaveState()返回需要保存的自定义状态（只保存增量状态，页面初始参数由Navigation单独保留，无需重复保存）。
-2. 在onRestoreState()回调中读取状态并刷新成员变量；需要操作组件（如列表滚动位置）的恢复逻辑，先记录待恢复标记，在onWillShow()回调中消费标记并执行。
+2. 在onRestoreState()回调中读取状态并刷新成员变量。若恢复逻辑需要操作组件（如列表滚动位置），先记录待恢复标记，在onWillShow()回调中消费标记并执行。
 3. 在Navigation上通过configuration()开启stackSizeLimit或recyclePagesOnLowMemory。
 
 以下示例可运行验证：详情页支持逐级入栈，stackSizeLimit设为2，入栈第3个详情页时会销毁最早入栈的详情页；返回时被销毁的页面重新创建，输入内容和列表滚动位置自动恢复。示例在aboutToAppear()/aboutToDisappear()中通过Toast提示页面的创建与销毁，便于观察生命周期。
@@ -386,10 +385,10 @@ struct NavigationOnSaveState {
 
 ## 后台应用被系统终止后恢复路由栈
 
-上述能力面向应用存活期间的内存优化。当应用退到后台后，由于系统资源限制等原因被系统终止进程，可通过recoverable()能力（从API版本14开始支持）在应用再次冷启动时自动恢复路由栈。需要注意，普通应用崩溃（如CPP Crash、JS Crash）不会触发该恢复机制：
+当应用退到后台后，由于系统资源限制等原因被系统终止进程，可通过[recoverable()](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#recoverable14)能力在应用再次冷启动时自动恢复路由栈，具体步骤如下：
 
 1. 为Navigation设置通用属性[id](../reference/apis-arkui/arkui-ts/ts-universal-attributes-component-id.md#id)并配置recoverable(true)（不设置id则接口无效）。
-2. 为需要恢复的NavDestination配置recoverable(true)（NavDestination默认可恢复，需配合Navigation的recoverable()生效）。
+2. 为需要恢复的NavDestination配置[recoverable()](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#recoverable14)为true（NavDestination默认可恢复，需配合Navigation的recoverable()生效）。
 3. 在应用模块初始化时启用UIAbility的备份恢复功能，参考[UIAbility备份恢复](../application-models/ability-recover-guideline.md)。
 
 其中步骤3需要在UIAbility的onCreate中调用[setRestoreEnabled()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#setrestoreenabled14)启用备份恢复功能，代码如下：
@@ -409,7 +408,8 @@ struct NavigationOnSaveState {
 
 > **说明：**
 >
-> 恢复过程中，不可序列化的信息（如不可序列化的入参、用户设置的onPop回调等）会被丢弃，页面重建后需要通过初始参数或持久化数据自行恢复完整状态。
+> - 应用自身崩溃（如CPP Crash、JS Crash）不会触发该恢复机制。
+> - 恢复过程中，不可序列化的信息（如不可序列化的入参、用户设置的onPop回调等）会被丢弃，页面重建后需要通过初始参数或持久化数据自行恢复完整状态。
 
 <!-- @[Recoverable](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NavigationRecoverableSample/entry/src/main/ets/pages/Index.ets) -->
 

@@ -1184,7 +1184,7 @@ Defines the floating style of the tab bar.
 | barWidth | [FloatingTabBarWidth](#floatingtabbarwidth)             | No | Yes    | Width of the **TabBar** at different Tabs widths. For the default width calculation rule, see [FloatingTabBarWidth](#floatingtabbarwidth).<br/>**Atomic service API:** This API can be used in atomic services since API version 26.0.0. |
 | barSideMargin      | [Length](ts-types.md#length) | No | Yes   | Left and right margins in the default width calculation rule of the **TabBar**.<br/>Value range: [0, +∞)<br/>When the Tabs width is less than 600 vp, the default value is 16 vp. When the Tabs width is between 600 vp and 840 vp, the default value is 24 vp. When the Tabs width is greater than 840 vp, the default value is 32 vp.<br/>**Atomic service API:** This API can be used in atomic services since API version 26.0.0. |
 | barBottomMargin   | [Length](ts-types.md#length)           | No | Yes    | Distance from the **TabBar** to the bottom of the Tabs.<br/>Value range: [0, +∞)<br/>Default value: 28 vp.<br/>**Atomic service API:** This API can be used in atomic services since API version 26.0.0. |
-| maskColor   | [ResourceColor](ts-types.md#resourcecolor)           | No | Yes    | Color of the mask. The mask display area is rendered with a opacity gradient based on the mask color, with the opacity decreasing from bottom to top. In light mode, the default value is **#CCF1F3F5**, which appears white. In dark mode, the default value is #99000000, which appears black.<br/>**Atomic service API:** This API can be used in atomic services since API version 26.0.0. |
+| maskColor   | [ResourceColor](ts-types.md#resourcecolor)           | No | Yes    | Color of the mask. The mask display area is rendered with an opacity gradient based on the mask color, with the opacity decreasing from bottom to top. In light mode, the default value is **#CCF1F3F5**, which appears white. In dark mode, the default value is #99000000, which appears black.<br/>**Atomic service API:** This API can be used in atomic services since API version 26.0.0. |
 | maskHeight   | [Length](ts-types.md#length)           | No | Yes    | Height of the mask. By default, the upper edge of the mask display is 16 vp higher than the upper edge of the TabBar.<br/>**Atomic service API:** This API can be used in atomic services since API version 26.0.0. |
 | adaptToHandedness   | boolean           | No | Yes    | Whether to follow the left-right layout of the operating hand.<br/>The value **true** means to follow the left-right layout of the operating hand, and **false** means not to follow it.<br/>Default value: **false**<br/>**Atomic service API:** This API can be used in atomic services since API version 26.0.0. |
 | systemMaterial | [UIMaterial](#uimaterial).[ImmersiveMaterial](../arkts-apis-uimaterial.md#immersivematerial) | No | Yes | Immersive material style of the **TabBar** board. The immersive light effect of the bottom **TabBar** takes effect only when the Tabs is in horizontal layout and **barPosition** is **BarPosition.End**.<br/>**Atomic service API:** This API can be used in atomic services since API version 26.0.0. |
@@ -1217,7 +1217,7 @@ Defines the configuration options for the top floating style of the tab bar.
 
 type TabsSidebarSearchFilterCallback = (tabIndex: number, text: string) => boolean
 
-Searches filter function of the search box in the Tabs side tab bar.
+Defines the search filter function of the search box in the Tabs side tab bar.
 
 **Since:** 26.0.1
 
@@ -1242,7 +1242,7 @@ Searches filter function of the search box in the Tabs side tab bar.
 
 ## TabsSidebarSearchableOptions
 
-Searches options for the side tab bar of Tabs.
+Defines the search options for the side tab bar of Tabs.
 
 > **NOTE**
 >

@@ -18,15 +18,15 @@ status: active
 
 ArrayBuffer 是 JavaScript 中的一种数据类型，用于表示通用的、固定长度的原始二进制数据缓冲区。它提供了一种在 JavaScript 中有效地表示和操作原始二进制数据的方式。SharedArrayBuffer是特殊的ArrayBuffer，主要用于表示可共享的、固定长度的原始二进制数据缓冲区。与ArrayBuffer不同，SharedArrayBuffer的底层内存可以被多个线程、甚至同一进程内的多个JSVM虚拟机实例同时引用，适用于Worker线程间共享数据、native与JS层共享一块热数据等场景。
 
-从API版本26.1.0开始，JSVM-API新增SharedArrayBuffer与JSVM_BackingStore相关接口（[OH_JSVM_CreateSharedArrayBuffer](../reference/common/capi-jsvm-h.md#oh_jsvm_createsharedarraybuffer)、[OH_JSVM_IsSharedArrayBuffer](../reference/common/capi-jsvm-h.md#oh_jsvm_issharedarraybuffer)、[OH_JSVM_GetSharedArrayBufferInfo](../reference/common/capi-jsvm-h.md#oh_jsvm_getsharedarraybufferinfo)、[OH_JSVM_GetSharedArrayBufferBackingStore](../reference/common/capi-jsvm-h.md#oh_jsvm_getsharedarraybufferbackingstore)、[OH_JSVM_RetainBackingStore](../reference/common/capi-jsvm-h.md#oh_jsvm_retainbackingstore)、[OH_JSVM_ReleaseBackingStore](../reference/common/capi-jsvm-h.md#oh_jsvm_releasebackingstore)、[OH_JSVM_GetBackingStoreInfo](../reference/common/capi-jsvm-h.md#oh_jsvm_getbackingstoreinfo)、[OH_JSVM_CreateSharedArrayBufferFromBackingStore](../reference/common/capi-jsvm-h.md#oh_jsvm_createsharedarraybufferfrombackingstore)），配合使用可实现跨虚拟机共享内存；本文其余ArrayBuffer接口从API版本11开始支持。
+从API版本26.1.0开始，JSVM-API新增SharedArrayBuffer与JSVM_BackingStore相关接口（[OH_JSVM_CreateSharedArrayBuffer()](../reference/common/capi-jsvm-h.md#oh_jsvm_createsharedarraybuffer)、[OH_JSVM_IsSharedArrayBuffer()](../reference/common/capi-jsvm-h.md#oh_jsvm_issharedarraybuffer)、[OH_JSVM_GetSharedArrayBufferInfo()](../reference/common/capi-jsvm-h.md#oh_jsvm_getsharedarraybufferinfo)、[OH_JSVM_GetSharedArrayBufferBackingStore()](../reference/common/capi-jsvm-h.md#oh_jsvm_getsharedarraybufferbackingstore)、[OH_JSVM_RetainBackingStore()](../reference/common/capi-jsvm-h.md#oh_jsvm_retainbackingstore)、[OH_JSVM_ReleaseBackingStore()](../reference/common/capi-jsvm-h.md#oh_jsvm_releasebackingstore)、[OH_JSVM_GetBackingStoreInfo()](../reference/common/capi-jsvm-h.md#oh_jsvm_getbackingstoreinfo)、[OH_JSVM_CreateSharedArrayBufferFromBackingStore()](../reference/common/capi-jsvm-h.md#oh_jsvm_createsharedarraybufferfrombackingstore)），配合使用可实现跨虚拟机共享内存；本文其余ArrayBuffer接口从API版本11开始支持。
 
 ## 基本概念
 
 - **ArrayBuffer**：ArrayBuffer 对象用来表示一个通用的、固定长度的原始二进制数据缓冲区。不能直接操作 ArrayBuffer 的内容，而是需要通过包装成 TypedArray 对象或 DataView 对象来读写。ArrayBuffer 常用于处理固定长度的原始二进制数据，如文件、网络数据包等。
 - **生命周期和内存管理**：在使用 JSVM 处理 ArrayBuffer 时，需要特别注意对象的生命周期管理，确保及时释放内存。
-- **SharedArrayBuffer与ArrayBuffer的区别**：两者都是二进制缓冲区，但SharedArrayBuffer的底层内存是共享的，**不支持Detach操作**（调用[OH_JSVM_DetachArraybuffer](../reference/common/capi-jsvm-h.md#oh_jsvm_detacharraybuffer)会返回JSVM_ARRAYBUFFER_EXPECTED）。同一块共享内存可以被多个JSVM实例以各自的SharedArrayBuffer对象形式引用。
-- **JSVM_BackingStore句柄**：一个**与虚拟机无关**的native句柄，代表对共享内存的一个独立引用。每个通过JSVM-API获取或复制的句柄都必须调用`OH_JSVM_ReleaseBackingStore`释放一次。句柄在其源SharedArrayBuffer对象甚至源虚拟机销毁后依然有效，可以在另一个虚拟机中重建SharedArrayBuffer。
-- **视图对象**：与ArrayBuffer一样，SharedArrayBuffer在JS侧不能直接按索引读写，需要通过TypedArray或DataView视图访问；[OH_JSVM_CreateTypedarray](../reference/common/capi-jsvm-h.md#oh_jsvm_createtypedarray)与[OH_JSVM_CreateDataview](../reference/common/capi-jsvm-h.md#oh_jsvm_createdataview)均可接受SharedArrayBuffer作为底层缓冲区。native侧则可直接通过数据指针读写。
+- **SharedArrayBuffer与ArrayBuffer的区别**：两者都是二进制缓冲区，但SharedArrayBuffer的底层内存是共享的，**不支持Detach操作**（调用[OH_JSVM_DetachArraybuffer()](../reference/common/capi-jsvm-h.md#oh_jsvm_detacharraybuffer)会返回JSVM_ARRAYBUFFER_EXPECTED）。同一块共享内存可以被多个JSVM实例以各自的SharedArrayBuffer对象形式引用。
+- **JSVM_BackingStore句柄**：一个**与虚拟机无关**的native句柄，代表对共享内存的一个独立引用。每个通过JSVM-API获取或复制的句柄都必须调用`OH_JSVM_ReleaseBackingStore()`释放一次。句柄在其源SharedArrayBuffer对象甚至源虚拟机销毁后依然有效，可以在另一个虚拟机中重建SharedArrayBuffer。
+- **视图对象**：与ArrayBuffer一样，SharedArrayBuffer在JS侧不能直接按索引读写，需要通过TypedArray或DataView视图访问；[OH_JSVM_CreateTypedarray()](../reference/common/capi-jsvm-h.md#oh_jsvm_createtypedarray)与[OH_JSVM_CreateDataview()](../reference/common/capi-jsvm-h.md#oh_jsvm_createdataview)均可接受SharedArrayBuffer作为底层缓冲区。native侧则可直接通过数据指针读写。
 - **并发同步**：多个线程并发读写同一块共享内存时，必须由开发者保证同步（如JS侧使用Atomics、native侧使用锁），否则会产生数据竞争。
 
 ## 接口说明
@@ -50,16 +50,16 @@ ArrayBuffer 是 JavaScript 中的一种数据类型，用于表示通用的、�
 ### 注意事项
 
 1. **需开启实验性宏**：在`#include "ark_runtime/jsvm.h"`和`#include "ark_runtime/jsvm_types.h"`前必须`#define JSVM_EXPERIMENTAL`，否则接口不可见。
-2. **句柄必须释放**：`OH_JSVM_GetSharedArrayBufferBackingStore`和`OH_JSVM_RetainBackingStore`每返回一个句柄，就对应一次`OH_JSVM_ReleaseBackingStore`调用，否则会造成内存泄漏。释放句柄不影响仍然存活的SharedArrayBuffer对象（它们持有自己的引用）。
+2. **句柄必须释放**：`OH_JSVM_GetSharedArrayBufferBackingStore()`和`OH_JSVM_RetainBackingStore()`每返回一个句柄，就对应一次`OH_JSVM_ReleaseBackingStore()`调用，否则会造成内存泄漏。释放句柄不影响仍然存活的SharedArrayBuffer对象（它们持有自己的引用）。
 3. **跨虚拟机传递**：JSVM_BackingStore句柄可以跨线程、跨JSVM实例传递，但其本身不是线程安全的，并发访问需要外部同步。
-4. **不可分离**：SharedArrayBuffer不支持Detach，对SharedArrayBuffer调用`OH_JSVM_DetachArraybuffer`返回JSVM_ARRAYBUFFER_EXPECTED。
+4. **不可分离**：SharedArrayBuffer不支持Detach，对SharedArrayBuffer调用`OH_JSVM_DetachArraybuffer()`返回JSVM_ARRAYBUFFER_EXPECTED。
 5. **视图越界**：在SharedArrayBuffer上创建TypedArray/DataView时，越界或未按元素大小对齐同样抛出RangeError。
 
 ## 使用示例
 
 JSVM-API 接口开发流程参考[使用JSVM-API实现JS与C/C++语言交互开发流程](use-jsvm-process.md)，本文仅对接口对应 C++ 相关代码进行展示。
 
-### OH_JSVM_GetArraybufferInfo
+### OH_JSVM_GetArraybufferInfo()
 
 检索 ArrayBuffer 的底层数据缓冲区及其长度。
 
@@ -117,7 +117,7 @@ getArraybufferInfo(new ArrayBuffer(10));
 JSVM GetArraybufferInfo: success
 ```
 
-### OH_JSVM_IsArraybuffer
+### OH_JSVM_IsArraybuffer()
 
 判断一个 JavaScript 对象是否为 ArrayBuffer 类型对象。
 
@@ -171,13 +171,13 @@ JSVM IsArrayBuffer: success
 JSVM IsArrayBuffer: 1
 ```
 
-### OH_JSVM_DetachArraybuffer
+### OH_JSVM_DetachArraybuffer()
 
 调用 ArrayBuffer 对象的 Detach 操作。
 
-示例代码与OH_JSVM_IsDetachedArraybuffer合并展示，请参考下文[OH_JSVM_IsDetachedArraybuffer](#oh_jsvm_isdetachedarraybuffer)中的`DetachArraybuffer`方法。
+示例代码与OH_JSVM_IsDetachedArraybuffer()合并展示，请参考下文[OH_JSVM_IsDetachedArraybuffer()](#oh_jsvm_isdetachedarraybuffer)中的`DetachArraybuffer`方法。
 
-### OH_JSVM_IsDetachedArraybuffer
+### OH_JSVM_IsDetachedArraybuffer()
 
 检查给定的 ArrayBuffer 是否已被分离。
 
@@ -251,7 +251,7 @@ JSVM IsDetachedArraybuffer: success
 JSVM IsDetachedArraybuffer: 1
 ```
 
-### OH_JSVM_CreateArraybuffer
+### OH_JSVM_CreateArraybuffer()
 
 创建一个指定大小的 ArrayBuffer 对象。
 

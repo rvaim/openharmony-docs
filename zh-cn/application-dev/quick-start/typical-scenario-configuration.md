@@ -5,7 +5,7 @@ keywords: [静态快捷方式, shortcuts, 桌面快捷方式, metadata, module.j
 doctype: guide
 status: active
 ---
-# 创建应用静态快捷方式
+# 创建应用快捷方式
 <!--Kit: Ability Kit-->
 <!--Subsystem: BundleManager-->
 <!--Owner: @wanghang904-->
@@ -18,8 +18,6 @@ status: active
 ## 场景介绍
 
 以导航场景为例，用户使用地图应用导航时，通常先搜索目的地，然后开始导航。为了提升导航效率和操作便捷性，建议在地图应用中添加常去地点的快捷方式，如公司、家等。添加这些快捷方式后，用户长按应用图标，即可打开快捷方式入口，快速启动导航。详情请参见[桌面快捷方式](https://developer.huawei.com/consumer/cn/doc/best-practices/bpta-desktop-shortcuts)。
-
-<!--RP1--><!--RP1End-->
 
 ## 配置方法
 
