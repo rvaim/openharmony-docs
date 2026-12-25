@@ -7688,6 +7688,20 @@ Allows a system application to connect to the Agent.
 
 **Valid since**: 24
 
+## ohos.permission.DATACLONE_ACCESS_FILE_MANAGER
+ 
+Allows a system application to edit the file properties.
+
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: PCs/2-in-1 devices
+ 
+**Valid since**: 24
+
 ## ohos.permission.READ_SPAM_SHIELD_SETTING
 
 Allows a system application to read the spam shield settings.
@@ -10473,19 +10487,3 @@ Allows an application to query whether the hotspot is supported or shared on the
 **Supported devices**: phones | TVs | wearables | PCs/2-in-1 devices | tablets | cars | lite wearables
 
 **Valid since**: 26.0.0
-
-## ohos.permission.DATACLONE_ACCESS_FILE_MANAGER
- 
-Allows a system application to edit the file properties.
- 
-With this permission, the PC DataClone can modify the time attributes of files.
- 
-**Permission level**: system_basic
- 
-**Authorization mode**: system_grant
- 
-**Certificate-based authorization**: true
- 
-**Supported devices**: PCs/2-in-1 devices
- 
-**Since**:24
