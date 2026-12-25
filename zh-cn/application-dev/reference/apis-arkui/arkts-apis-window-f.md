@@ -1295,7 +1295,7 @@ setWindowPosition(list: Array&lt;WindowPositionParams&gt;): Promise&lt;void&gt;
 
 调整当前应用进程中一个或多个主窗口的Z序。支持的调整方式请见[WindowPosition](arkts-apis-window-e.md#windowposition)枚举。使用Promise异步回调。
 
-不支持调整位于[虚拟屏](../../displaymanager/display-terminology.md#虚拟屏)上的主窗口的Z序。
+不支持调整位于[虚拟屏](../../displaymanager/display-terminology.md#virtual-screen虚拟屏)上的主窗口的Z序。
 
 **需要权限：** ohos.permission.WINDOW_TOPMOST（当设置主窗口置顶，或将处于置顶状态的主窗口取消置顶时需申请，非置顶状态的窗口设置取消置顶时则不需要该权限）
 
