@@ -573,7 +573,7 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
 
     调用[cleanSandboxAppConfig()](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissioncleansandboxappconfig11)接口清理该应用的所有配置信息。
 
-    该接口只允许普通应用中调用。
+    该接口只允许普通应用调用。
 
     <!-- @[dlp_cleanSandboxAppConfig](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DataProtectionKit/DLP/entry/src/main/ets/pages/Index.ets) -->
     
