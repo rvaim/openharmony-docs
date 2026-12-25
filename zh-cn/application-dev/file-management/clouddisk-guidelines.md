@@ -1305,13 +1305,13 @@ static napi_value UnmarkPlaceholderFile(napi_env env, napi_callback_info info)
    }
    ```
 
-3. OnCallbackTableCallback()中处理DEHYDRATE（脱水授权）分支。
+3. OnCallbackTableCallback()中处理DEHYDRATE（脱水授权）回调类型。
 
    DEHYDRATE为**同步回调**：应用调用OH_CloudDisk_DehydrateFile()后，网盘服务底座通过回调向应用征求脱水授权。应用须在回调返回前读取reqContext.dehydrateData（OH_CloudDisk_DehydrateInfo），结合自身同步状态决策并填写allow后返回：allow为true时系统执行脱水；allow为false时OH_CloudDisk_DehydrateFile()返回OH_CLOUD_DISK_DEHYDRATE_DENIED。系统侧不会根据同步状态拦截脱水请求，是否允许脱水完全由应用决策（例如目标文件存在未上传的本地修改时，应用应该校验并拒绝脱水）。
 
    > **说明**：
    >
-   > 此分支仅为应用侧回调函数内部的处理逻辑，不修改系统回调表本身，无需取消注册再重新注册——开发者在实现回调函数时同时处理FETCH_DATA、CANCEL_FETCH_DATA、DEHYDRATE三种回调类型即可。
+   > 此段仅为应用侧回调函数内部处理DEHYDRATE回调类型的逻辑，不修改系统回调表本身，无需取消注册再重新注册——开发者在实现回调函数时同时处理FETCH_DATA、CANCEL_FETCH_DATA、DEHYDRATE三种回调类型即可。
 
    <!-- @[dehydrate_callback_branch](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
