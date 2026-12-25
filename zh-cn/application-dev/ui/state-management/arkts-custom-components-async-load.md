@@ -27,7 +27,7 @@ flowchart LR
     A[启动异步加载] --> B{有没有占位组件}
     B -->|有| C[显示占位组件]
     B -->|没有| D[不显示内容]
-    C --> E[等待空闲时间]
+    C --> E[等待空闲时段]
     D --> E
     E --> F[加载]
     F --> H[占位组件替换为实际内容<br/>并触发UI刷新]
@@ -36,35 +36,35 @@ flowchart LR
 ```
 
 - **首帧不构建**：首帧不执行该组件的build函数，页面其余部分正常渲染；组件位置显示占位组件（已配置且可找到时）或不显示内容。
-- **空闲分片构建**：实际内容在后续帧的空闲时段（IDLE）构建，以帧剩余时间为预算分片执行，不占用帧内渲染预算；页面持续空闲时，框架会自动调度后续空闲时段直至构建完成。
+- **空闲分片构建**：实际内容在后续帧的空闲时段（IDLE）分片执行，每帧只使用该帧剩余的时间，不占用帧内渲染时间；页面持续空闲时，框架会自动调度后续空闲时段直至构建完成。
 - **超时强制加载**：超过超时阈值（默认1000 ms）仍未完成时，框架在后续帧强制加载该组件（单帧强制加载的组件数量有上限），保证组件最终呈现。
-- **自动替换**：加载完成后，占位组件自动替换为实际内容，框架自动触发渲染更新，无需开发者干预。
+- **自动替换**：加载完成后，占位组件自动替换为实际内容，框架自动触发UI刷新，无需开发者干预。
 
 ## 基本概念
 
 **异步加载**：组件实际内容的构建推迟至首帧之后的空闲时段执行的加载方式。启用后，组件生命周期回调时序相应推迟（详见[约束与限制](#约束与限制)）。
 
-**占位组件**：异步加载期间显示的临时组件，通过[PlaceholderOptions](../../reference/apis-arkui/arkts-apis-placeholderregister.md#placeholderoptions)配置：id指向经[getPlaceholderRegister()](../../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#getplaceholderregister)注册的占位模板，size为布局建议尺寸（数字单位为vp，越接近实际内容尺寸，替换时视觉跳动越小）。未配置占位时，加载完成前组件位置不显示内容。
+**占位组件**：异步加载期间显示的临时组件，通过[PlaceholderOptions](../../reference/apis-arkui/arkts-apis-placeholderregister.md#placeholderoptions)配置：id指向经[getPlaceholderRegister()](../../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#getplaceholderregister)注册的占位模板，size为布局建议尺寸（数字单位为vp，越接近实际内容尺寸，替换时视觉跳动越小）。未配置占位组件时，加载完成前组件位置不显示内容。
 
-**超时强制加载**：超时阈值到期后仍未完成加载的组件，由框架在后续帧强制加载的兜底机制。timeout取正数（默认1000 ms）时在阈值内等待空闲完成、到期后强制加载，取0表示不等待，取负数（含正/负无穷大）表示永不超时；取值语义详见[CustomComponentAsyncLoadOptions](../../reference/apis-arkui/js-apis-stateManagement.md#customcomponentasyncloadoptions)。
+**超时强制加载**：一种兜底机制。超时阈值到期后仍未完成加载的组件，由框架在后续帧强制加载。timeout取正数（默认1000 ms）时，在阈值内等待空闲完成，到期后强制加载；取0表示不等待；取负数或正/负无穷大表示永不超时（正无穷大按负值处理）。取值语义详见[CustomComponentAsyncLoadOptions](../../reference/apis-arkui/js-apis-stateManagement.md#customcomponentasyncloadoptions)。
 
 ## 约束与限制
 
 - **调用时机与作用范围**：仅在组件构造期调用生效，即[@ComponentInit](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#componentinit)装饰的函数内（组件构造函数尾部执行）；仅对当前自定义组件实例生效，未调用enableAsyncLoad的组件保持既有同步加载行为。
-- **构造期外调用无效**：构造期以外的其余时机（含[aboutToAppear()](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#abouttoappear)、build执行中、组件已显示后）调用时无异步效果：调用正常返回、不抛异常，也无错误日志等可观测的失败信号，组件按既有同步方式完成加载显示。
-- **仅首次生效**：同一组件重复调用enableAsyncLoad无效，仅首次调用生效；重复调用会记录维测告警日志（可观察于hilog）。
-- **嵌套规则**：祖先自定义组件异步构建过程中创建的子组件，其enableAsyncLoad调用不生效——子组件随父组件同步构建，父组件的异步加载预算与超时兜底已覆盖其构建。
-- **LazyForEach预加载子项**：[LazyForEach](../rendering-control/arkts-rendering-control-lazyforeach.md)在宿主容器（List/Grid/Swiper/WaterFlow）中启用cachedCount预加载时，预加载区域内的子项在挂入组件树前即按预加载既有语义（空闲分帧）完成内容构建，其enableAsyncLoad调用不生效——此类子项滑入可视区域时直接显示实际内容，不推迟构建、不显示占位组件。
-- **占位模板要求**：占位模板须先通过[getPlaceholderRegister()](../../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#getplaceholderregister)注册，且占位模板须为全局、无参、只读静态渲染的[@Builder](./arkts-builder.md)({ isPlaceholder: true })函数（不得访问响应式状态，不得注册手势、动画或回调，动画组件如LoadingProgress不可用于占位模板），受限Builder要求详见[@ohos.arkui.placeholderRegister (滚动占位注册)](../../reference/apis-arkui/arkts-apis-placeholderregister.md)；占位注册表按UI实例隔离，注册结果对其他UI实例不可见。
-- **生命周期时序变化**：启用异步加载后，aboutToAppear/[@ComponentAppear](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#componentappear)不在首帧触发，推迟至实际内容构建所在的帧（先于该帧内内容构建）触发；[@ComponentBuilt](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#componentbuilt)、[onDidBuild()](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#ondidbuild)、[onWillApplyTheme()](../../reference/apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#onwillapplytheme12)的触发时机与顺序为：onWillApplyTheme() → @ComponentBuilt → onDidBuild()（onWillApplyTheme() 先于内容构建，后两者在构建完成后依次触发，与同步加载场景一致）；每个回调仍恰好触发一次。
-- **测量回调**：[onMeasureSize()](../../reference/apis-arkui/arkui-ts/ts-custom-component-layout.md#onmeasuresize10)/[onPlaceChildren()](../../reference/apis-arkui/arkui-ts/ts-custom-component-layout.md#onplacechildren10)首次触发于加载完成后，占位期间不触发，占位子树不作为LayoutChild暴露。
-- **失败处理**：当前版本不处理异步加载失败场景，由超时强制加载机制兜底。
+- **构造期外调用无效**：构造期以外的任何时机（如在[aboutToAppear()](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#abouttoappear)中、build执行过程中或组件显示后）调用时无异步效果，组件按既有同步方式完成加载显示；调用正常返回、不抛异常，也没有错误日志等可观测的失败信号。
+- **仅首次生效**：同一组件重复调用enableAsyncLoad无效，仅首次调用生效；重复调用会记录告警日志（可在hilog中查看）。
+- **嵌套规则**：祖先自定义组件异步构建过程中创建的子组件，其enableAsyncLoad调用不生效——子组件随该祖先组件同步构建，并一同受超时强制加载约束。
+- **LazyForEach预加载子项**：[LazyForEach](../rendering-control/arkts-rendering-control-lazyforeach.md)在宿主容器（List/Grid/Swiper/WaterFlow）中启用cachedCount预加载时，预加载区域内的子项会在挂载到组件树之前，按LazyForEach预加载原有的方式（空闲时逐帧）完成内容构建。因此，在这些子项中调用enableAsyncLoad不生效——子项滑入可视区域时直接显示实际内容，不推迟构建，也不显示占位组件。
+- **占位模板要求**：占位模板须先通过[getPlaceholderRegister()](../../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#getplaceholderregister)注册。占位模板须为全局、无参、只读静态渲染的[@Builder](./arkts-builder.md)({ isPlaceholder: true })函数，其中不得访问响应式状态，不得注册手势、动画或回调；动画组件（如LoadingProgress）不可用于占位模板。受限Builder要求详见[@ohos.arkui.placeholderRegister (滚动占位注册)](../../reference/apis-arkui/arkts-apis-placeholderregister.md)。占位注册表按UI实例隔离，注册结果对其他UI实例不可见。
+- **生命周期时序变化**：启用异步加载后，aboutToAppear()/[@ComponentAppear](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#componentappear)不在首帧触发，推迟至实际内容构建所在的帧（先于该帧内内容构建）触发；[@ComponentBuilt](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#componentbuilt)、[onDidBuild()](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#ondidbuild)、[onWillApplyTheme()](../../reference/apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#onwillapplytheme12)的触发时机与顺序为：onWillApplyTheme() → @ComponentBuilt → onDidBuild()（onWillApplyTheme()先于内容构建，后两者在构建完成后依次触发，与同步加载场景一致）；每个回调仍恰好触发一次。
+- **测量回调**：[onMeasureSize()](../../reference/apis-arkui/arkui-ts/ts-custom-component-layout.md#onmeasuresize10)/[onPlaceChildren()](../../reference/apis-arkui/arkui-ts/ts-custom-component-layout.md#onplacechildren10)首次触发于加载完成后，占位期间不触发；占位组件不会作为LayoutChild提供给这两个回调。
+- **失败处理**：异步加载没有单独的失败处理。timeout取正值或0时，由超时强制加载保证组件最终呈现；取负数时，加载会持续到完成或组件销毁为止。
 
 ## 使用场景
 
 ### 避免重型组件阻塞首帧
 
-构建耗时较长的自定义组件启用异步加载后，首帧仅构建页面其余部分，实际内容在后续空闲时段完成。
+构建耗时较长的自定义组件启用异步加载后，首帧仅构建页面其余部分，实际内容在后续空闲时段完成构建。
 
 <!-- @[AsyncLoadBasic](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/AsyncLoad/entry/src/main/ets/pages/AsyncLoadBasic.ets) -->
 
@@ -106,15 +106,15 @@ struct Index {
 
 ### 配置占位组件，降低视觉空白
 
-未配置占位时，异步加载完成前组件位置不显示内容。配置占位组件后，加载期间显示占位（如加载提示、骨架样式等静态渲染内容），加载完成后自动替换为实际内容。
+未配置占位组件时，异步加载完成前组件位置不显示内容。配置占位组件后，加载期间显示占位组件（如加载提示、骨架样式等静态渲染内容），加载完成后自动替换为实际内容。
 
-占位模板的注册方式（经[getPlaceholderRegister()](../../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#getplaceholderregister)注册全局无参[@Builder](./arkts-builder.md)({ isPlaceholder: true })函数）与[@ohos.arkui.placeholderRegister (滚动占位注册)](../../reference/apis-arkui/arkts-apis-placeholderregister.md)一致。
+占位模板的注册方式（经[getPlaceholderRegister()](../../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#getplaceholderregister)注册全局无参[@Builder](./arkts-builder.md)({ isPlaceholder: true })函数）与[@ohos.arkui.placeholderRegister (滚动占位注册)](../../reference/apis-arkui/arkts-apis-placeholderregister.md)中占位模板的注册方式相同。
 
 **定义占位模板**
 
 占位模板须为全局、无参、只读静态渲染的受限[@Builder](./arkts-builder.md)函数，通过isPlaceholder参数声明。受限Builder只能包含静态渲染内容：不得访问响应式状态（如绑定状态变量），不得注册手势、动画或回调；动画组件（如LoadingProgress）依赖动画驱动，同样不可用。
 
-> **注意**：未声明为`@Builder({ isPlaceholder: true })`的builder会被拒绝注册，该id不会注册成功。
+> **注意**：未声明为`@Builder({ isPlaceholder: true })`的builder会被拒绝注册，对应的id不会注册成功。
 
 合规的占位模板定义如下：
 
@@ -134,7 +134,7 @@ function HeavyPlaceholder() {
 
 **注册占位模板**
 
-占位注册表经getUIContext().getPlaceholderRegister()获取，按UI实例隔离。在页面aboutToAppear中注册占位模板，aboutToDisappear中注销。未注销不会造成跨UI实例的内存泄漏：注册条目（含占位模板的常驻实例）随UI实例销毁统一释放。但条目在UI实例存续期间常驻内存，不及时注销会使对应id持续被占用；此外，以不同id重复注册还会持续累积。因此建议随页面生命周期注销：
+占位注册表经getUIContext().getPlaceholderRegister()获取，按UI实例隔离。在页面的aboutToAppear()中注册占位模板，在aboutToDisappear()中注销。未注销也不会造成内存泄漏：注册的条目会随UI实例销毁一并释放。但条目在UI实例存续期间常驻内存，不及时注销会使对应id持续被占用；此外，以不同id重复注册时，注册条目还会不断累积。因此建议随页面生命周期注销：
 
 ```ts
 aboutToAppear() {
@@ -150,7 +150,7 @@ aboutToDisappear() {
 
 **启用异步加载并绑定占位**
 
-在组件构造期调用enableAsyncLoad时通过placeholder绑定占位模板：id须与注册的模板id一致；size为布局建议尺寸，数字单位为vp，越接近实际内容尺寸，占位替换为实际内容时视觉跳动越小：
+在组件构造期调用enableAsyncLoad时，通过placeholder绑定占位模板。id须与注册的模板id一致；size为布局建议尺寸，数字单位为vp，越接近实际内容尺寸，占位组件替换为实际内容时视觉跳动越小。配置示例如下：
 
 ```ts
 UIUtils.getCustomComponentContext(this).enableAsyncLoad({
@@ -234,14 +234,14 @@ struct Index {
 
 ### 按内容特点选择超时策略
 
-超时阈值决定“空闲等待”与“强制加载”的平衡，可按组件内容特点选择。超时计时自异步加载生效（组件在首帧注册异步加载）起算，至实际内容构建完成。
+超时阈值决定了组件最多等待空闲时段多长时间，超过后转为强制加载。阈值可按组件内容特点选择。超时计时自异步加载生效（组件在首帧注册异步加载）起算，至实际内容构建完成。
 
 **选择超时策略**
 
-- **默认1000 ms**：适合大多数场景，兼顾转场流畅与呈现及时性。
+- **默认1000 ms**：适合大多数场景，兼顾转场流畅性与内容呈现的及时性。
 - **较小的正值**：内容较轻、希望尽快稳定呈现的组件，可适当调小。
-- **0**：不等待空闲，组件在后续帧中被强制加载——适合内容轻但对呈现时机敏感的场景，此时异步加载主要收益是避开首帧。
-- **负数（含正/负无穷大）**：永不超时，持续等待空闲完成——适合配合占位组件做长时间加载呈现（如骨架屏）的耗时较长的内容。等待持续至加载完成或组件销毁（如用户离开页面）为止：销毁时若仍未完成，框架取消后续构建并清理状态，不再继续加载、无残留显示。
+- **0**：不等待空闲，组件在后续帧中被强制加载——适合内容轻但对呈现时机敏感的场景，此时异步加载的主要收益是避开首帧。
+- **负数或正/负无穷大**：永不超时，持续等待空闲完成——适合构建耗时很长、需要用占位组件（如骨架屏）长时间显示的内容。等待持续至加载完成或组件销毁（如用户离开页面）为止：销毁时若仍未完成，框架取消后续构建并清理状态，不再继续加载、无残留显示。
 
 **启用异步加载并配置超时**
 
