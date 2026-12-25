@@ -422,7 +422,7 @@ lastIndexOf(searchElement: T, fromIndex?: number): number
 | 参数名           | 类型     | 必填  | 说明                                                                                |
 | ------------- | ------ | --- | --------------------------------------------------------------------------------- |
 | searchElement | T | 是   | 要搜索的值。 |
-| fromIndex     | number | 否   | 开始搜索的索引。默认值为ArkTS Array长度减1（即从末尾开始）。如果索引大于或等于ArkTS Array的长度，则从末尾开始往前查找。如果传入负数，则指代fromIndex + array.length位置的下标。 |
+| fromIndex     | number | 否   | 搜索的起始下标。默认值为ArkTS Array长度减1（即从末尾开始）。如果下标大于等于ArkTS Array的长度，则返回-1。如果fromIndex < 0，则会从fromIndex + array.length位置开始搜索。 |
 
 **返回值：**
 
