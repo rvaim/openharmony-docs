@@ -221,7 +221,7 @@ struct Index {
 
 ## 接入页面退出（以ExtensionAbility方式接入）
 
-如果是UIExtensionAbility的方式接入，接入方需主动退出时，例如页面有返回按钮，想要销毁应用的页面时，可以通过UIExtensionContentSession的sendData向使用方发送数据 `{“action”: "exit"}`，使用方接收到消息之后将退出拉起的页面。
+如果是UIExtensionAbility的方式接入，接入方需主动退出时，例如页面有返回按钮，想要销毁应用的页面时，可以通过UIExtensionContentSession的sendData向使用方发送数据 `{"action": "exit"}`，使用方接收到消息之后将退出拉起的页面。
 
 示例：
 
