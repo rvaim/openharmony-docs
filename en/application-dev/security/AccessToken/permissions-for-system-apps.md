@@ -9790,7 +9790,7 @@ Allows an application to modify the device security level (DSL) configuration.
 
 **Supported devices**: PCs/2-in-1 devices | tablets
 
-**Valid since**: 26.1.0
+**Valid since**: 26.0.1
 
 ## ohos.permission.vehicle.INNER_NETWORK
 
