@@ -53,14 +53,16 @@
 ### 命令格式
 
 ```bash
-# 查看工具整体帮助
+# 查看工具整体帮助（以下三种方式等价）
 ohos-location --help
+ohos-location -h
+ohos-location help
 
 # 查看指定子命令帮助
 ohos-location <command> --help
 ```
 
-未指定任何命令直接执行`ohos-location`时，默认输出工具整体帮助。
+未指定任何命令直接执行`ohos-location`时，输出用法提示并返回失败（退出码为1），不显示完整帮助信息。
 
 ### 约束限制
 
@@ -70,14 +72,14 @@ ohos-location <command> --help
 
 | 参数 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| command | string | 否 | 子命令名称。缺省时显示工具整体帮助；填写时显示该子命令的详细帮助。 |
-| --help | flag | 否 | 显示工具整体帮助或指定子命令的帮助信息。 |
+| --help、-h | flag | 否 | 显示工具整体帮助信息。 |
+| command | string | 否 | 子命令名称，需配合`--help`使用，用于查看指定子命令的帮助信息。 |
 
 ### 错误码
 
 | 错误码 | 说明 | 处理建议 |
 | -------- | -------- | -------- |
-| INVALID_COMMAND | 未知的子命令名称。该错误码为工具级错误码（help命令专用），无ERR_前缀。 | 执行`ohos-location --help`查看可用子命令。 |
+| ERR_UNKNOWN_COMMAND | 未知的子命令名称。 | 执行`ohos-location --help`查看可用子命令。 |
 
 ### 示例代码
 
@@ -160,13 +162,13 @@ ohos-location enable [--userId <userId>]
 ### 约束限制
 
 - **设备与权限要求**：设备要求详见[面向Agent的CLI命令概述](cli-for-agent-overview.md#约束与限制)；执行本命令需申请[ohos.permission.cli.CONTROL_LOCATION_SWITCH](../security/AccessToken/permissions-for-system-apps-user.md#ohospermissionclicontrol_location_switch)权限（权限级别为system_core，授权方式为用户授权，支持通过ACL跨级别申请），权限申请与配置详见[申请CLI访问权限](cli-permission-guide.md)。
-- **参数约束**：`--userId`取值范围为`-1`或`0`~`999`。由于参数值不能以连字符（`-`）开头，传入`-1`时需使用`--userId=-1`格式。
+- **参数约束**：`--userId`仅支持`--userId <userId>`（空格分隔）形式，不支持`--userId=<userId>`形式。`0`~`999`表示指定系统账号ID；负值（含默认值`-1`）均按当前用户处理，不会报错。仅当取值大于`999`时返回参数错误。
 
 ### 参数说明
 
 | 参数 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| --userId | integer | 否 | 系统账号ID，取值范围 `-1` 或 `0`~`999`，默认 `-1` 表示当前用户。支持`--userId <userId>`和`--userId=<userId>`两种传参格式；传入 `-1` 时使用`--userId=-1`。 |
+| --userId | integer | 否 | 系统账号ID。`0`~`999`表示指定用户；负值（默认 `-1`）表示当前用户。仅支持空格分隔形式`--userId <userId>`。取值大于`999`时返回错误。 |
 | --help | flag | 否 | 显示`enable`子命令的帮助信息。 |
 
 ### 返回结果说明
@@ -181,8 +183,7 @@ ohos-location enable [--userId <userId>]
 
 | 错误码 | 说明 | 处理建议 |
 | -------- | -------- | -------- |
-| ERR_ARG_INVALID | `--userId`超出有效范围（小于 `-1` 或大于 `999`）。 | 使用 `-1` 或 `0`~`999` 范围内的整数；传入 `-1` 时使用`--userId=-1`格式。 |
-| ERR_INVALID_ARGUMENTS | 参数格式异常，如`--userId`不是整数或缺少参数值。 | 检查参数格式，确保`--userId`后传入整数。 |
+| ERR_ARG_INVALID | `--userId`大于 `999`。 | 将`--userId`设置为 `0`~`999`；不指定或传负值（如 `-1`）表示当前用户。`--userId`不是整数时该参数被忽略，按默认值 `-1` 处理。 |
 | ERR_LOC_ENABLE_FAIL | 开启位置开关失败。 | 检查位置服务是否正常、权限是否满足。 |
 
 ### 示例代码
@@ -222,13 +223,13 @@ ohos-location disable [--userId <userId>]
 ### 约束限制
 
 - **设备与权限要求**：设备要求详见[面向Agent的CLI命令概述](cli-for-agent-overview.md#约束与限制)；执行本命令需申请[ohos.permission.cli.CONTROL_LOCATION_SWITCH](../security/AccessToken/permissions-for-system-apps-user.md#ohospermissionclicontrol_location_switch)权限（权限级别为system_core，授权方式为用户授权，支持通过ACL跨级别申请），权限申请与配置详见[申请CLI访问权限](cli-permission-guide.md)。
-- **参数约束**：`--userId`取值范围为`-1`或`0`~`999`。由于参数值不能以连字符（`-`）开头，传入`-1`时需使用`--userId=-1`格式。
+- **参数约束**：`--userId`仅支持`--userId <userId>`（空格分隔）形式，不支持`--userId=<userId>`形式。`0`~`999`表示指定系统账号ID；负值（含默认值`-1`）均按当前用户处理，不会报错。仅当取值大于`999`时返回参数错误。
 
 ### 参数说明
 
 | 参数 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| --userId | integer | 否 | 系统账号ID，取值范围 `-1` 或 `0`~`999`，默认 `-1` 表示当前用户。支持`--userId <userId>`和`--userId=<userId>`两种传参格式；传入 `-1` 时使用`--userId=-1`。 |
+| --userId | integer | 否 | 系统账号ID。`0`~`999`表示指定用户；负值（默认 `-1`）表示当前用户。仅支持空格分隔形式`--userId <userId>`。取值大于`999`时返回错误。 |
 | --help | flag | 否 | 显示`disable`子命令的帮助信息。 |
 
 ### 返回结果说明
@@ -243,8 +244,7 @@ ohos-location disable [--userId <userId>]
 
 | 错误码 | 说明 | 处理建议 |
 | -------- | -------- | -------- |
-| ERR_ARG_INVALID | `--userId`超出有效范围（小于 `-1` 或大于 `999`）。 | 使用 `-1` 或 `0`~`999` 范围内的整数；传入 `-1` 时使用`--userId=-1`格式。 |
-| ERR_INVALID_ARGUMENTS | 参数格式异常，如`--userId`不是整数或缺少参数值。 | 检查参数格式，确保`--userId`后传入整数。 |
+| ERR_ARG_INVALID | `--userId`大于 `999`。 | 将`--userId`设置为 `0`~`999`；不指定或传负值（如 `-1`）表示当前用户。`--userId`不是整数时该参数被忽略，按默认值 `-1` 处理。 |
 | ERR_LOC_DISABLE_FAIL | 关闭位置开关失败。 | 检查位置服务是否正常、权限是否满足。 |
 
 ### 示例代码
@@ -399,7 +399,7 @@ ohos-location get-last-precise-location
 
 ### 场景介绍
 
-发起一次实时定位请求，获取模糊位置（精确度约为5公里），并在`--timeout`指定的超时时间内阻塞等待结果。超时仍未获取到结果时返回定位失败。
+发起一次实时定位请求，获取模糊位置（精确度约为5公里），并在`--timeout`指定的超时时间内阻塞等待结果。若等待超时，则返回系统缓存位置；若缓存位置也不存在，仍返回成功，但`data`为空对象。
 
 ### 命令格式
 
@@ -415,8 +415,8 @@ ohos-location get-current-approximate-location [--priority <accuracy|speed>] [--
 
 | 参数 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| --priority | string | 否 | 定位优先级：`accuracy`（精度优先，默认）或`speed`（速度优先）。其他取值按`accuracy`处理。 |
-| --timeout | integer | 否 | 等待定位结果的超时时间（毫秒），取值范围 `1000`~`10000`，默认 `2000`。 |
+| --priority | string | 否 | 定位优先级：`accuracy`（精度优先，默认）或`speed`（速度优先）。除`speed`外的其他取值均按`accuracy`处理。 |
+| --timeout | integer | 否 | 等待定位结果的超时时间（毫秒），取值范围 `1000`~`10000`，默认 `2000`。仅支持空格分隔形式`--timeout <ms>`；不是整数时该参数被忽略，按默认值处理。 |
 | --help | flag | 否 | 显示`get-current-approximate-location`子命令的帮助信息。 |
 
 ### 返回结果说明
@@ -428,8 +428,7 @@ ohos-location get-current-approximate-location [--priority <accuracy|speed>] [--
 | 错误码 | 说明 | 处理建议 |
 | -------- | -------- | -------- |
 | ERR_ARG_INVALID | `--timeout`超出 `1000`~`10000` 范围。 | 调整`--timeout`取值至 `1000`~`10000`。 |
-| ERR_INVALID_ARGUMENTS | 参数格式异常，如`--timeout`不是整数或缺少参数值。 | 检查参数格式，确保`--timeout`后传入整数。 |
-| ERR_LOC_GET_CURRENT_LOCATION_FAIL | 启动定位失败，或等待定位结果超时。 | 确认位置开关已开启、权限已授予、位置服务正常，并适当增大`--timeout`。 |
+| ERR_LOC_GET_CURRENT_LOCATION_FAIL | 启动定位失败。 | 确认位置开关已开启、权限已授予、位置服务正常。 |
 
 ### 示例代码
 
@@ -476,8 +475,7 @@ ohos-location get-current-approximate-location --priority speed --timeout 3000
   "type": "result",
   "status": "failed",
   "errCode": "ERR_LOC_GET_CURRENT_LOCATION_FAIL",
-  "errMsg": "Failed to get current location.",
-  "suggestion": "Check whether the location switch is enabled, the permission is granted, and the location service is running properly."
+  "errMsg": "Failed to start locating."
 }
 ```
 
@@ -485,7 +483,7 @@ ohos-location get-current-approximate-location --priority speed --timeout 3000
 
 ### 场景介绍
 
-发起一次实时定位请求，获取精确位置（精确度可达米级），并在`--timeout`指定的超时时间内阻塞等待结果。超时仍未获取到结果时返回定位失败。
+发起一次实时定位请求，获取精确位置（精确度可达米级），并在`--timeout`指定的超时时间内阻塞等待结果。若等待超时，则返回系统缓存位置；若缓存位置也不存在，仍返回成功，但`data`为空对象。
 
 ### 命令格式
 
@@ -501,8 +499,8 @@ ohos-location get-current-precise-location [--priority <accuracy|speed>] [--time
 
 | 参数 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| --priority | string | 否 | 定位优先级：`accuracy`（精度优先，默认）或`speed`（速度优先）。其他取值按`accuracy`处理。 |
-| --timeout | integer | 否 | 等待定位结果的超时时间（毫秒），取值范围 `1000`~`10000`，默认 `2000`。 |
+| --priority | string | 否 | 定位优先级：`accuracy`（精度优先，默认）或`speed`（速度优先）。除`speed`外的其他取值均按`accuracy`处理。 |
+| --timeout | integer | 否 | 等待定位结果的超时时间（毫秒），取值范围 `1000`~`10000`，默认 `2000`。仅支持空格分隔形式`--timeout <ms>`；不是整数时该参数被忽略，按默认值处理。 |
 | --help | flag | 否 | 显示`get-current-precise-location`子命令的帮助信息。 |
 
 ### 返回结果说明
@@ -514,8 +512,7 @@ ohos-location get-current-precise-location [--priority <accuracy|speed>] [--time
 | 错误码 | 说明 | 处理建议 |
 | -------- | -------- | -------- |
 | ERR_ARG_INVALID | `--timeout`超出 `1000`~`10000` 范围。 | 调整`--timeout`取值至 `1000`~`10000`。 |
-| ERR_INVALID_ARGUMENTS | 参数格式异常，如`--timeout`不是整数或缺少参数值。 | 检查参数格式，确保`--timeout`后传入整数。 |
-| ERR_LOC_GET_CURRENT_LOCATION_FAIL | 启动定位失败，或等待定位结果超时。 | 确认位置开关已开启、权限已授予、位置服务正常，并适当增大`--timeout`。 |
+| ERR_LOC_GET_CURRENT_LOCATION_FAIL | 启动定位失败。 | 确认位置开关已开启、权限已授予、位置服务正常。 |
 
 ### 示例代码
 
