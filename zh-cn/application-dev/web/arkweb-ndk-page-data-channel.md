@@ -202,7 +202,7 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
 
 - ArkTS侧代码
 
-  <!-- @[webview_and_native_modules_are_used_to_implement_complex_message_interaction_between_applications_and_h5_pages](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsBridge/entry/src/main/ets/pages/Index.ets) -->  
+  <!-- @[webview_and_native_modules_are_used_to_implement_complex_message_interaction_between_applications_and_h5_pages](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsBridge/entry/src/main/ets/pages/Index.ets) -->
   
   ``` TypeScript
   import testNapi from 'libentry.so';
@@ -245,7 +245,7 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
                   testNapi.createWebMessagePorts('noTag');
                 } catch (error) {
                   console.error(
-                    `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                    `ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
                 }
               })
             Button('createPort')
@@ -255,7 +255,7 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
                   testNapi.createWebMessagePorts(this.webTag);
                 } catch (error) {
                   console.error(
-                    `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                    `ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
                 }
               })
           }
@@ -269,7 +269,7 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
                   testNapi.setMessageEventHandler(this.webTag);
                 } catch (error) {
                   console.error(
-                    `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                    `ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
                 }
               })
   
@@ -280,7 +280,7 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
                   testNapi.setMessageEventHandlerThread(this.webTag);
                 } catch (error) {
                   console.error(
-                    `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                    `ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
                 }
               })
           }
@@ -294,7 +294,7 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
                   testNapi.postMessage(this.webTag);
                 } catch (error) {
                   console.error(
-                    `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                    `ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
                 }
               })
             Button('SendStringThread')
@@ -305,7 +305,7 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
                   testNapi.postMessageThread(this.webTag);
                 } catch (error) {
                   console.error(
-                    `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                    `ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
                 }
               })
           }
@@ -319,7 +319,7 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
                   testNapi.postBufferMessage(this.webTag);
                 } catch (error) {
                   console.error(
-                    `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                    `ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
                 }
               })
             Button('SendNone')
@@ -330,7 +330,7 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
                   testNapi.postNoneMessage(this.webTag);
                 } catch (error) {
                   console.error(
-                    `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                    `ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
                 }
               })
           }
@@ -344,7 +344,7 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
                   testNapi.closeMessagePort(this.webTag);
                 } catch (error) {
                   console.error(
-                    `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                    `ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
                 }
               })
             Button('destroyNullPort')
@@ -354,7 +354,7 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
                   testNapi.destroyNullMessagePort(this.webTag);
                 } catch (error) {
                   console.error(
-                    `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                    `ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
                 }
               })
             Button('destroyPort')
@@ -364,7 +364,7 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
                   testNapi.destroyMessagePort(this.webTag);
                 } catch (error) {
                   console.error(
-                    `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                    `ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
                 }
               })
           }
@@ -382,7 +382,7 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
                     this.controller.runJavaScript('for(var i = 0; i < 2000; i++) postStringToApp()');
                   } catch (error) {
                     console.error(
-                      `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                      `ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
                   }
                 })
               Button('H5Buffer')
@@ -392,7 +392,7 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
                     this.controller.runJavaScript('postBufferToApp()');
                   } catch (error) {
                     console.error(
-                      `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                      `ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
                   }
                 })
               Button('H5Number')
@@ -402,7 +402,7 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
                     this.controller.runJavaScript('postNumberToApp()');
                   } catch (error) {
                     console.error(
-                      `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                      `ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
                   }
                 })
             }
@@ -415,7 +415,7 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
                     this.controller.runJavaScript('postJsonToApp()');
                   } catch (error) {
                     console.error(
-                      `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                      `ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
                   }
                 })
               Button('H5Array')
@@ -425,7 +425,7 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
                     this.controller.runJavaScript('postArrayStringToApp()');
                   } catch (error) {
                     console.error(
-                      `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                      `ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
                   }
                 })
               Button('H5Object')
@@ -435,7 +435,7 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
                     this.controller.runJavaScript('postObjectToApp()');
                   } catch (error) {
                     console.error(
-                      `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                      `ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
                   }
                 })
             }
