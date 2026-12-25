@@ -1143,13 +1143,13 @@ int OH_Rdb_BatchInsert(OH_Rdb_Store *store, const char *table, const OH_Data_VBu
 | const char *table                                                                 |  表示要插入数据的目标表名。 |
 | const [OH_Data_VBuckets](capi-rdb-oh-data-vbuckets.md) *rows                           | 表示要插入到表中的一组数据。<br>本接口执行时才读取各行数据，调用者须保证各行在本接口执行完成前保持有效；若某行在本接口调用前被销毁，将导致悬垂指针被解引用，属于未定义行为（use-after-free），可能崩溃或产生不可预期结果。 |
 | [Rdb_ConflictResolution](capi-oh-rdb-types-h.md#rdb_conflictresolution) resolution | 表示发生冲突时的解决策略。 |
-| int64_t *changes                                                                   | 输出参数，表示插入成功的次数；执行失败时置为-1，调用者须检查该值是否小于0。 |
+| int64_t *changes                                                                   | 输出参数，表示插入成功的次数。 |
 
 **返回：**
 
 | 类型 | 说明 |
 | -- | -- |
-| int | 当操作成功时，返回RDB_OK（0）。<br>当SQL执行失败（如目标表不存在、约束冲突，锁定类错误除外）时，本接口仍返回RDB_OK并将changes置为-1，须检查changes是否小于0以发现此类失败；如需细粒度错误码，可使用[OH_Rdb_BatchInsertWithReturning()](#oh_rdb_batchinsertwithreturning)。<br>当参数无效时，返回RDB_E_INVALID_ARGS。<br>当数据库已经关闭时，返回RDB_E_ALREADY_CLOSED。<br>当数据库繁忙时，返回RDB_E_DATABASE_BUSY。<br>当数据库文件被锁定时，返回RDB_E_SQLITE_BUSY。<br>当数据库中的表被锁定时，返回RDB_E_SQLITE_LOCKED。<br>当发生数据库常见错误时，返回RDB_E_ERROR。<br>各错误码具体含义可见[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)。 |
+| int | 当操作成功时，返回RDB_OK（0），changes为实际插入的行数。<br>当插入违反约束时，返回RDB_E_SQLITE_CONSTRAINT，changes为实际已插入的行数，可能为0或部分成功（取决于冲突解决策略；RDB_CONFLICT_IGNORE跳过冲突行并返回RDB_OK）。<br>当参数无效（含超出单次插入的参数数量上限）时，返回RDB_E_INVALID_ARGS。<br>当数据库已经关闭时，返回RDB_E_ALREADY_CLOSED。<br>当数据库繁忙时，返回RDB_E_DATABASE_BUSY。<br>当数据库文件被锁定时，返回RDB_E_SQLITE_BUSY。<br>当数据库中的表被锁定时，返回RDB_E_SQLITE_LOCKED。<br>当发生数据库常见错误时，返回RDB_E_ERROR。<br>除RDB_OK与RDB_E_SQLITE_CONSTRAINT外，返回其余错误码时changes均为-1。<br>各错误码具体含义可见[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)。 |
 
 ### OH_Rdb_Update()
 

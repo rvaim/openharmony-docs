@@ -4109,7 +4109,7 @@ createTransaction(options?: TransactionOptions): Promise&lt;Transaction&gt;
 
 与[beginTransaction](#begintransaction)的区别在于：createTransaction接口会返回一个事务对象，不同事务对象之间是隔离的。使用事务对象进行插入、删除或更新数据等操作，无法被注册数据变更通知[on('dataChange')](#ondatachange)监听到。
 
-一个store最多支持同时存在四个事务对象，超过后会返回14800015错误码，此时需要检查是否持有事务对象时间过长或并发事务过多，若确认无法通过上述优化解决问题，建议等待现有事务释放后，再尝试新建事务对象。
+一个store最多支持同时存在四个并发事务连接（每个事务对象占用一个连接），超过后会返回14800015错误码，此时需要检查是否持有事务对象时间过长或并发事务过多，若确认无法通过上述优化解决问题，建议等待现有事务释放后，再尝试新建事务对象。
 
 优先使用createTransaction，不再推荐使用beginTransaction。
 
@@ -5738,7 +5738,7 @@ try {
 
 on(event: 'autoSyncProgress', progress: Callback&lt;ProgressDetails&gt;): void
 
-在已打开端云同步，并且网络状态正常的条件下，注册自动同步进度通知，自动同步进行时调用回调。
+在已打开端云同步，并且网络状态正常的条件下，注册自动同步进度通知，自动同步进行时调用回调。一次同步过程中可能多次回调，[ProgressDetails](arkts-apis-data-relationalStore-i.md#progressdetails10)的schedule字段表示同步处于开始、进行中还是结束阶段。
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 

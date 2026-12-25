@@ -31,6 +31,10 @@ getRdbStore(context: Context, config: StoreConfig, version: number, callback: As
 
 获得一个相关的RdbStore，操作关系型数据库，用户可以根据自己的需求配置RdbStore的参数，然后通过RdbStore调用相关接口可以执行相关的数据操作，使用callback异步回调。
 
+> **说明：**
+>
+> 本接口从API version 9开始废弃，建议使用[relationalStore.getRdbStore](arkts-apis-data-relationalStore-f.md#relationalstoregetrdbstore)替代。
+
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
 **参数：**
