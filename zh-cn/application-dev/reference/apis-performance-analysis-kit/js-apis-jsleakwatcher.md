@@ -292,7 +292,7 @@ markLifecycleEnded(obj: object): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| obj | object | 是 | 需要标记为生命周期已结束的对象。<br>**值约束**：1：非null值<br>2：非undefined值<br>3：非原始类型值<br>4：可扩展的ArkTS对象（不能是被@Sendable标记等不可扩展的对象）。|
+| obj | object | 是 | 需要标记为生命周期已结束的对象。<br>**值约束**：1：非null值<br>2：非undefined值<br>3：非原始类型值。|
 
 **错误码：**
 
