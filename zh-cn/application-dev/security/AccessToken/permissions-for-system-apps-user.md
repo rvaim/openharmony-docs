@@ -319,7 +319,7 @@
 
 ## ohos.permission.cli.CONTROL_LOCATION_SWITCH
 
-允许应用打开和关闭位置信息开关。
+允许应用通过CLI命令设置全局位置开关。
 
 **权限级别**：system_core
 
