@@ -617,7 +617,7 @@ class MyPrintDocumentAdapter implements print.PrintDocumentAdapter {
 
 print(files: Array&lt;string&gt;, callback: AsyncCallback&lt;PrintTask&gt;): void
 
-打印接口，传入文件进行打印，使用callback异步回调。如需拉起系统打印预览界面，需要使用[print](#printprint11-1)接口，传入context。
+打印接口，传入文件进行打印，使用callback异步回调。如需拉起系统打印预览界面，需要使用[print](#printprint11)接口，传入context。
 
 > **说明：**
 >
@@ -2146,7 +2146,7 @@ updatePrintJobState(jobId: string, state: PrintJobState, subState: PrintJobSubSt
 | 错误码ID | 错误信息                                    |
 | -------- | ------------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.<br>2. Incorrect parameter types.<br>3. Parameter verification failed. |
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.<br>2. Incorrect parameter types.<br>3. Parameter verification failed. |
 
 **示例：**
 
@@ -2197,7 +2197,7 @@ updatePrintJobState(jobId: string, state: PrintJobState, subState: PrintJobSubSt
 | 错误码ID | 错误信息                                    |
 | -------- | ------------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.<br>2. Incorrect parameter types.<br>3. Parameter verification failed. |
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.<br>2. Incorrect parameter types.<br>3. Parameter verification failed. |
 
 **示例：**
 
