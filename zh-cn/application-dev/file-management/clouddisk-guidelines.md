@@ -1385,7 +1385,7 @@ static napi_value UnregisterCallbackTable(napi_env env, napi_callback_info info)
 
 | 约束项 | 上限/规则 | 后果 |
 | -------- | -------- | -------- |
-| 占位符logicalSize上限 | 2⁶³−1字节 | 创建/更新占位符返回OH_CLOUD_DISK_FILE_TOO_LARGE。 |
+| 占位符logicalSize上限 | 2⁶³−1字节，实际应按云侧文件真实大小设置 | 创建/更新占位符返回OH_CLOUD_DISK_FILE_TOO_LARGE。 |
 | 单次Execute回传数据块上限 | 128 KiB | 回传请求被拒绝，返回CLOUD_DISK_INVALID_ARG。 |
 | 同一应用并发水合任务上限（水合中状态） | 5个 | 超过后新任务排队等待、不报错，取数回调延后下发。 |
 | 水合任务空闲超时 | 5分钟（自上次成功回传起计时，每次Execute回传刷新，排队任务不计入） | 任务被取消，并通过回调表下发取消取数请求。 |
