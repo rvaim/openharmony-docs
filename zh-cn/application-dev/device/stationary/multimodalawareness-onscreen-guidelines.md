@@ -62,7 +62,7 @@ flowchart LR
 
    <!-- @[onscreen_import](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Stationary/LiveAssistant/entry/src/main/ets/pages/Index.ets) -->
 
-   ``` TypeScript
+   ```ts
    import onScreen from '@ohos.multimodalAwareness.onScreen';
    ```
 
@@ -72,7 +72,7 @@ flowchart LR
 
    <!-- @[onscreen_page_info](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Stationary/LiveAssistant/entry/src/main/ets/pages/Index.ets) -->
    
-   ``` TypeScript
+   ``` ts
    private buildPageInfo(liveStatus: onScreen.OnscreenLiveStatus): onScreen.OnscreenPageInfo | undefined {
      const sessionId: number = Number(this.sessionId);
      if (this.sessionId.trim() === '' || Number.isNaN(sessionId)) {
@@ -139,7 +139,7 @@ flowchart LR
 
    <!-- @[onscreen_page_info](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Stationary/LiveAssistant/entry/src/main/ets/pages/Index.ets) -->
    
-   ``` TypeScript
+   ``` ts
    private buildPageInfo(liveStatus: onScreen.OnscreenLiveStatus): onScreen.OnscreenPageInfo | undefined {
      const sessionId: number = Number(this.sessionId);
      if (this.sessionId.trim() === '' || Number.isNaN(sessionId)) {
