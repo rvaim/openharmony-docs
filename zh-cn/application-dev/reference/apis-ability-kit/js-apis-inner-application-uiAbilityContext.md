@@ -2035,7 +2035,8 @@ showAbility(): Promise\<void>
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
 | 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
-| 16000050 | Internal error. |
+| 16000011 | The context does not exist. |
+| 16000050 | Internal error. Possible causes: 1. Connect to system service failed; 2. System service failed to communicate with dependency module. |
 | 16000067 | The StartOptions check failed. |
 
 **示例：**
@@ -2145,7 +2146,8 @@ showAbility(params: ShowParams): Promise\<void>
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
 | 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
-| 16000050 | Internal error. |
+| 16000011 | The context does not exist. |
+| 16000050 | Internal error. Possible causes: 1. Connect to system service failed; 2. System service failed to communicate with dependency module. |
 | 16000067 | The StartOptions check failed. |
 
 **示例：**
@@ -2217,7 +2219,8 @@ hideAbility(): Promise\<void>
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
 | 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
-| 16000050 | Internal error. |
+| 16000011 | The context does not exist. |
+| 16000050 | Internal error. Possible causes: 1. Connect to system service failed; 2. System service failed to communicate with dependency module. |
 | 16000067 | The StartOptions check failed. |
 
 **示例：**

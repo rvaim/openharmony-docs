@@ -13,7 +13,7 @@ typedef struct OH_UsbManager_UsbInterface {...} OH_UsbManager_UsbInterface
 
 ## 概述
 
-定义USB接口。一个[OH_UsbManager_UsbConfig](capi-usbmanager-oh-usbmanager-usbconfig.md)可以包含多个OH_UsbManager_UsbInterface实例，每个实例提供特定功能。
+定义USB接口，表示USB设备的特定功能，包含接口类、子类、协议和端点等信息。一个[OH_UsbManager_UsbConfig](capi-usbmanager-oh-usbmanager-usbconfig.md)可以包含多个OH_UsbManager_UsbInterface实例，每个实例提供特定功能。
 
 **起始版本：** 26.0.1
 

@@ -1498,7 +1498,7 @@ struct Index {
 
 上面的例子中，\@SyncMonitor会在info创建完成后生效，这个时机晚于类的constructor，早于自定义组件的aboutToAppear。当界面加载完成后，点击'change message'，修改message变量。此时日志输出信息如下：
 
-```ts
+```txt
 message change from initialized to Index aboutToAppear
 message change from Index aboutToAppear to Index click to change message
 ```

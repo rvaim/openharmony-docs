@@ -65,7 +65,7 @@ try {
   }
 } catch (err) {
   const error: BusinessError = err as BusinessError;
-  console.error(`getTrustedDevices errCode: ${error.code}, errMessage: ${error.message}`);
+  console.error(`Failed to gettrusteddevices. Code: ${error.code}, message: ${error.message}`);
 }
 ```
 
@@ -73,7 +73,7 @@ try {
 
 postConversationData(deviceId:&nbsp;string,&nbsp;bundleName:&nbsp;string,&nbsp;abilityName:&nbsp;string,&nbsp;msg:&nbsp;ArrayBuffer):&nbsp;Promise&lt;void&gt;
 
-向目标设备发送会话数据。目标设备须为同一账号下的可信设备。以目标设备的networkId或UDID进行设备寻址，数据发送至目标设备上与指定Bundle名和Ability名匹配的已注册监听应用。典型使用场景包括：跨设备协同指令发送。
+向目标设备发送会话数据，使用Promise异步回调。目标设备须为同一账号下的可信设备。以目标设备的networkId或UDID进行设备寻址，数据发送至目标设备上与指定Bundle名和Ability名匹配的已注册监听应用。典型使用场景包括：跨设备协同指令发送。
 
 **需要权限**：`ohos.permission.DISTRIBUTED_DATASYNC`
 
@@ -135,7 +135,7 @@ try {
   });
 } catch (err) {
   const error: BusinessError = err as BusinessError;
-  console.error(`postConversationData errCode: ${error.code}, errMessage: ${error.message}`);
+  console.error(`Failed to postconversationdata. Code: ${error.code}, message: ${error.message}`);
 }
 ```
 
@@ -191,7 +191,7 @@ try {
   console.info(`registerConversationListener success`);
 } catch (err) {
   const error: BusinessError = err as BusinessError;
-  console.error(`registerConversationListener errCode: ${error.code}, errMessage: ${error.message}`);
+  console.error(`Failed to registerconversationlistener. Code: ${error.code}, message: ${error.message}`);
 }
 ```
 
@@ -213,8 +213,8 @@ unregisterConversationListener(bundleName:&nbsp;string,&nbsp;abilityName:&nbsp;s
 
 | 参数名       | 类型                                       | 必填   | 说明       |
 | --------- | ---------------------------------------- | ---- | -------- |
-| bundleName  | string  | 是    | 要取消监听的Bundle名，Bundle名长度范围为1-127字节，需与注册监听时使用的Bundle名一致。传入无效或空值时返回错误码401。  |
-| abilityName | string  | 是    | 要取消监听的Ability名，Ability名长度范围为1-127字节，需与注册监听时使用的Ability名一致。传入无效或空值时返回错误码401。  |
+| bundleName  | string  | 是    | 要注销监听的Bundle名，Bundle名长度范围为1-127字节，需与注册监听时使用的Bundle名一致。传入无效或空值时返回错误码401。  |
+| abilityName | string  | 是    | 要注销监听的Ability名，Ability名长度范围为1-127字节，需与注册监听时使用的Ability名一致。传入无效或空值时返回错误码401。  |
 
 **错误码**：
 
@@ -242,7 +242,7 @@ try {
   console.info(`unregisterConversationListener success`);
 } catch (err) {
   const error: BusinessError = err as BusinessError;
-  console.error(`unregisterConversationListener errCode: ${error.code}, errMessage: ${error.message}`);
+  console.error(`Failed to unregisterconversationlistener. Code: ${error.code}, message: ${error.message}`);
 }
 ```
 

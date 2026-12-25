@@ -267,7 +267,7 @@ type GetFormRectInfoCallback = (formId: string) => Promise&lt;formInfo.Rect&gt;
 
 | 错误码ID | 错误信息                                                                                                  |
 |-------|-----------------------------------------------------------------------------------------------------------|
-| 202   | The application is not a system application.                                                              |
+| 202 | Permission verification failed. A non-system application calls a system API.                                                              |
 
 **示例：**
 
@@ -335,7 +335,7 @@ type TemplateFormDetailInfoCallback =  (info: Array\<TemplateFormDetailInfo>) =>
 
 | 错误码ID | 错误信息                                                                                                  |
 |-------|-----------------------------------------------------------------------------------------------------------|
-| 202   | The application is not a system application.                                                              |
+| 202 | Permission verification failed. A non-system application calls a system API.                                                              |
 
 **示例：**
 
@@ -422,7 +422,7 @@ type GetLiveFormStatusCallback = () => Record&lt;string, string&gt;
 
 | 错误码ID | 错误信息                                                                                                  |
 |-------|-----------------------------------------------------------------------------------------------------------|
-| 202   | The application is not a system application.                                                              |
+| 202 | Permission verification failed. A non-system application calls a system API.                                                              |
 
 **示例：**
 

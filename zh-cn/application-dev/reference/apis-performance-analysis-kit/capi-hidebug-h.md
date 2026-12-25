@@ -70,10 +70,10 @@
 | [OH_HiDebug_ProfilerOptions* OH_HiDebug_CreateProfilerOptions(void)](#oh_hidebug_createprofileroptions) | - | 创建资源Profiler配置对象。 |
 | [HiDebug_ErrorCode OH_HiDebug_DestroyProfilerOptions(OH_HiDebug_ProfilerOptions* opts)](#oh_hidebug_destroyprofileroptions) | - | 释放通过[OH_HiDebug_CreateProfilerOptions](capi-hidebug-h.md#oh_hidebug_createprofileroptions)创建的配置对象。 |
 | [HiDebug_ErrorCode OH_HiDebug_SetMaxAsyncNestingDepth(OH_HiDebug_ProfilerOptions* opts, uint32_t depth)](#oh_hidebug_setmaxasyncnestingdepth) | - | 设置异步调用的最大嵌套深度（也称为最大嵌套层数）。 |
-| [HiDebug_ErrorCode OH_HiDebug_SetMaxAsyncTaskStackDepth(OH_HiDebug_ProfilerOptions* opts, uint32_t depth)](#oh_hidebug_setmaxasynctaskstackdepth) | - | 设置异步任务函数的最大回栈深度。 |
+| [HiDebug_ErrorCode OH_HiDebug_SetMaxAsyncTaskStackDepth(OH_HiDebug_ProfilerOptions* opts, uint32_t depth)](#oh_hidebug_setmaxasynctaskstackdepth) | - | 设置异步任务函数的栈回溯深度。 |
 | [HiDebug_ErrorCode OH_HiDebug_SetSampleIntervalBytes(OH_HiDebug_ProfilerOptions* opts, uint32_t bytes)](#oh_hidebug_setsampleintervalbytes) | - | 设置采样间隔，单位为Byte。 |
 | [HiDebug_ErrorCode OH_HiDebug_SetStatisticsIntervalSec(OH_HiDebug_ProfilerOptions* opts, uint32_t seconds)](#oh_hidebug_setstatisticsintervalsec) | - | 设置统计间隔，单位为s。 |
-| [HiDebug_ErrorCode OH_HiDebug_SetMaxStackDepth(OH_HiDebug_ProfilerOptions* opts, uint32_t depth)](#oh_hidebug_setmaxstackdepth) | - | 设置最大回栈深度。 |
+| [HiDebug_ErrorCode OH_HiDebug_SetMaxStackDepth(OH_HiDebug_ProfilerOptions* opts, uint32_t depth)](#oh_hidebug_setmaxstackdepth) | - | 设置栈回溯深度。 |
 | [HiDebug_ErrorCode OH_HiDebug_SetFilterSize(OH_HiDebug_ProfilerOptions* opts, uint32_t size)](#oh_hidebug_setfiltersize) | - | 设置内存分配过滤大小。 |
 | [HiDebug_ErrorCode OH_HiDebug_SetMaxDurationSec(OH_HiDebug_ProfilerOptions* opts, uint32_t seconds)](#oh_hidebug_setmaxdurationsec) | - | 设置最大采集时长，单位为s。 |
 | [HiDebug_ErrorCode OH_HiDebug_SetStackTraceMode(OH_HiDebug_ProfilerOptions *opts, OH_HiDebug_ProfilerStackTraceMode mode)](#oh_hidebug_setstacktracemode) | - | 设置调用栈追踪模式。 |
@@ -618,27 +618,37 @@ HiDebug_ErrorCode OH_HiDebug_StartProfiler(OH_HiDebug_ResourceType type, OH_HiDe
 
 **描述**
 
-异步启动当前进程资源采集功能。<br>回调函数只在终止采集（含系统自动停止采集）时调用，其携带采集资源类型和采集文件路径。<br>若采集异常，则文件路径为NULL。
+异步启动当前进程资源采集功能。回调函数只在终止采集（含系统自动停止采集）时调用，其携带采集资源类型和采集文件路径。若采集异常，则文件路径为NULL。
 
 **规格和约束：**
 
-1. 采集配额限制：<br>
-   - 应用（单应用独享）：每日最多可采集2次；同一时刻，最高支持应用内2个进程并行采集。<br>
-   - 进程（单进程独享）：同一时刻，仅支持启动1个采集任务。<br>
-   以上配额限制仅对非debug应用生效，debug应用不受此约束。<br>
-2. 系统负载熔断机制：<br>
-   当系统触发以下任一负载保护条件时，API采集请求将被拒绝，并返回相应错误码：<br>
-   - CPU限制：整机系统CPU占用率超过70%。<br>
-   - 内存限制：整机系统可用内存低于2GB。<br>
-   - 存储限制：整机系统可用存储空间低于存储阈值，阈值为系统总存储容量的3%与15GB中的较大值。<br>
-3. 并发冲突约束：<br>
-   - 当API采集与命令行工具或系统采集任务发生冲突时，API采集请求将被拒绝，并返回相应错误码。<br>
-4. 采集结果保存：<br>
-   - 存储路径：采集到的调用栈日志文件将自动保存在应用沙箱/data/storage/el2/base/files/目录下。<br>
-   - 文件名规则：“资源采集类型-进程名-进程号-时间戳.htrace”。<br>
-5. 权限约束：<br>
-   - 采集资源的目标进程仅支持调用接口进程本身，不支持跨进程采集。<br>
+1. 采集配额限制：
 
+   - 应用（单应用独享）：每日最多可采集2次；同一时刻，最高支持应用内2个进程并行采集。
+   - 进程（单进程独享）：同一时刻，仅支持启动1个采集任务。
+
+   以上配额限制仅对非debug应用生效，debug应用不受此约束。
+
+2. 系统负载熔断机制：
+
+   当系统触发以下任一负载保护条件时，API采集请求将被拒绝，并返回相应错误码：
+
+   - CPU限制：整机系统CPU占用率超过70%。
+   - 内存限制：整机系统可用内存低于2GB。
+   - 存储限制：整机系统可用存储空间低于存储阈值，阈值为系统总存储容量的3%与15GB中的较大值。
+
+3. 并发冲突约束：
+
+   - 当API采集与命令行工具或系统采集任务发生冲突时，API采集请求将被拒绝，并返回相应错误码。
+
+4. 采集结果保存：
+
+   - 存储路径：采集到的调用栈日志文件将自动保存在应用沙箱/data/storage/el2/base/files/目录下。
+   - 文件名规则：“资源采集类型-进程名-进程号-时间戳.htrace”。
+
+5. 权限约束：
+
+   - 采集资源的目标进程仅支持调用接口进程本身，不支持跨进程采集。
 
 **起始版本：** 24
 
@@ -654,7 +664,7 @@ HiDebug_ErrorCode OH_HiDebug_StartProfiler(OH_HiDebug_ResourceType type, OH_HiDe
 
 | 类型 | 说明 |
 | -- | -- |
-| [HiDebug_ErrorCode](capi-hidebug-type-h.md#hidebug_errorcode) | 返回结果码：<br>         HIDEBUG_RES_PROF_SUCCESS：启动资源采集成功。<br>         HIDEBUG_RES_PROF_INVALID_ARG：资源采集参数无效。<br>         HIDEBUG_RES_PROF_INVALID_MAX_DURATION：资源采集最大持续时间参数无效。<br>         HIDEBUG_RES_PROF_INVALID_FILTER_SIZE：资源采集过滤大小参数无效。<br>         HIDEBUG_RES_PROF_INVALID_MAX_STACK_DEPTH：资源采集最大回栈深度参数无效。<br>         HIDEBUG_RES_PROF_INVALID_STATISTICS_INTERVAL：资源采集统计间隔参数无效。<br>         HIDEBUG_RES_PROF_INVALID_SAMPLE_INTERVAL：资源采集采样大小参数无效。<br>         HIDEBUG_RES_PROF_INVALID_RESOURCE_TYPE：资源采集类型参数无效。<br>         HIDEBUG_RES_PROF_PERMISSION_DENIED：资源采集权限不足，采集资源的目标进程仅支持调用接口进程自身。<br>         HIDEBUG_RES_PROF_ALREADY_STARTED：资源采集重复启动。<br>         HIDEBUG_RES_PROF_PROCESS_OVERLIMIT：资源采集并行进程数超出限制，整机最多4个不同应用并行采集，应用内最多2个进程并行采集。<br>         HIDEBUG_RES_PROF_CONFLICT：资源采集与命令行工具或系统采集任务冲突。<br>         HIDEBUG_RES_PROF_DAILY_QUOTA_EXCEEDED：资源采集每日配额超出限制，整机每日最多4次，应用每日最多2次。<br>         HIDEBUG_RES_PROF_CPU_OVERLOADED：整机系统CPU占用率超过70%。<br>         HIDEBUG_RES_PROF_MEM_PRESSURE_CRITICAL：整机系统可用内存低于2GB。<br>         HIDEBUG_RES_PROF_STORAGE_PRESSURE_CRITICAL：整机系统可用存储空间低于存储阈值，阈值为总存储容量的3%与15GB中的较大值。<br>         HIDEBUG_RES_PROF_FAILURE：启动资源采集失败。 |
+| [HiDebug_ErrorCode](capi-hidebug-type-h.md#hidebug_errorcode) | 返回结果码：<br>         HIDEBUG_RES_PROF_SUCCESS：启动资源采集成功。<br>         HIDEBUG_RES_PROF_INVALID_ARG：资源采集参数无效。<br>         HIDEBUG_RES_PROF_INVALID_MAX_DURATION：资源采集最大持续时间参数无效。<br>         HIDEBUG_RES_PROF_INVALID_FILTER_SIZE：资源采集过滤大小参数无效。<br>         HIDEBUG_RES_PROF_INVALID_MAX_STACK_DEPTH：资源采集栈回溯深度参数无效。<br>         HIDEBUG_RES_PROF_INVALID_STATISTICS_INTERVAL：资源采集统计间隔参数无效。<br>         HIDEBUG_RES_PROF_INVALID_SAMPLE_INTERVAL：资源采集采样大小参数无效。<br>         HIDEBUG_RES_PROF_INVALID_RESOURCE_TYPE：资源采集类型参数无效。<br>         HIDEBUG_RES_PROF_PERMISSION_DENIED：资源采集权限不足，采集资源的目标进程仅支持调用接口进程自身。<br>         HIDEBUG_RES_PROF_ALREADY_STARTED：资源采集重复启动。<br>         HIDEBUG_RES_PROF_PROCESS_OVERLIMIT：资源采集并行进程数超出限制，整机最多4个不同应用并行采集，应用内最多2个进程并行采集。<br>         HIDEBUG_RES_PROF_CONFLICT：资源采集与命令行工具或系统采集任务冲突。<br>         HIDEBUG_RES_PROF_DAILY_QUOTA_EXCEEDED：资源采集每日配额超出限制，整机每日最多4次，应用每日最多2次。<br>         HIDEBUG_RES_PROF_CPU_OVERLOADED：整机系统CPU占用率超过70%。<br>         HIDEBUG_RES_PROF_MEM_PRESSURE_CRITICAL：整机系统可用内存低于2GB。<br>         HIDEBUG_RES_PROF_STORAGE_PRESSURE_CRITICAL：整机系统可用存储空间低于存储阈值，阈值为总存储容量的3%与15GB中的较大值。<br>         HIDEBUG_RES_PROF_FAILURE：启动资源采集失败。 |
 
 ### OH_HiDebug_StopProfiler()
 
@@ -762,7 +772,7 @@ Profiler辅助接口，获取一个AsyncContext供后续使用。对应的释放
 
 > **注意：**
 >
-> 该接口仅支持ARM64架构，且仅可在debug版本应用中使用。
+> 该接口仅支持ARM64架构，且仅可在使用[debug模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)构建的应用中使用。
 
 **起始版本：** 26.0.0
 
@@ -901,7 +911,7 @@ HiDebug_ErrorCode OH_HiDebug_SetMaxAsyncTaskStackDepth(OH_HiDebug_ProfilerOption
 
 **描述**
 
-设置异步任务函数的最大回栈深度。
+设置异步任务函数的栈回溯深度。
 
 **起始版本：** 26.0.1
 
@@ -976,7 +986,7 @@ HiDebug_ErrorCode OH_HiDebug_SetMaxStackDepth(OH_HiDebug_ProfilerOptions* opts, 
 
 **描述**
 
-设置最大回栈深度。
+设置栈回溯深度。
 
 **起始版本：** 26.0.1
 
@@ -985,13 +995,13 @@ HiDebug_ErrorCode OH_HiDebug_SetMaxStackDepth(OH_HiDebug_ProfilerOptions* opts, 
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_HiDebug_ProfilerOptions](capi-hidebug-oh-hidebug-profileroptions.md)* opts | 指向OH_HiDebug_ProfilerOptions结构体的指针，不能为NULL。 |
-| uint32_t depth | 最大回栈深度，取值范围为[1, 30]。 |
+| uint32_t depth | 栈回溯深度，取值范围为[1, 30]。 |
 
 **返回：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [HiDebug_ErrorCode](capi-hidebug-type-h.md#hidebug_errorcode) | 返回结果码：<br>         HIDEBUG_SUCCESS：操作成功。<br>         HIDEBUG_RES_PROF_INVALID_ARG：opts为空指针。<br>         HIDEBUG_RES_PROF_INVALID_MAX_STACK_DEPTH：最大回栈深度参数无效。 |
+| [HiDebug_ErrorCode](capi-hidebug-type-h.md#hidebug_errorcode) | 返回结果码：<br>         HIDEBUG_SUCCESS：操作成功。<br>         HIDEBUG_RES_PROF_INVALID_ARG：opts为空指针。<br>         HIDEBUG_RES_PROF_INVALID_MAX_STACK_DEPTH：栈回溯深度参数无效。 |
 
 ### OH_HiDebug_SetFilterSize()
 
@@ -1092,6 +1102,6 @@ HiDebug_ErrorCode OH_HiDebug_StartProfilerWithOptions(OH_HiDebug_ResourceType ty
 
 | 类型 | 说明 |
 | -- | -- |
-| [HiDebug_ErrorCode](capi-hidebug-type-h.md#hidebug_errorcode) | 返回结果码：<br>         HIDEBUG_RES_PROF_SUCCESS：启动资源采集成功。<br>         HIDEBUG_RES_PROF_INVALID_ARG：opts或callback为空指针。<br>         HIDEBUG_RES_PROF_INVALID_MAX_DURATION：最大持续采集时间参数无效。<br>         HIDEBUG_RES_PROF_INVALID_FILTER_SIZE：过滤大小参数无效。<br>         HIDEBUG_RES_PROF_INVALID_MAX_STACK_DEPTH：最大回栈深度参数无效。<br>         HIDEBUG_RES_PROF_INVALID_STATISTICS_INTERVAL：统计间隔参数无效。<br>         HIDEBUG_RES_PROF_INVALID_SAMPLE_INTERVAL：采样间隔参数无效。<br>         HIDEBUG_RES_PROF_INVALID_MAX_ASYNC_NESTING_DEPTH：资源采集异步嵌套深度参数无效。<br>         HIDEBUG_RES_PROF_INVALID_MAX_ASYNC_TASK_STACK_DEPTH：资源采集异步任务回栈深度参数无效。<br>         HIDEBUG_RES_PROF_INVALID_STACK_TRACE_MODE：无效的调用栈追踪模式。<br>         HIDEBUG_RES_PROF_INVALID_RESOURCE_TYPE：资源采集类型参数无效。<br>         HIDEBUG_RES_PROF_PERMISSION_DENIED：资源采集权限不足。<br>         HIDEBUG_RES_PROF_ALREADY_STARTED：资源采集重复启动。<br>         HIDEBUG_RES_PROF_PROCESS_OVERLIMIT：资源采集并行进程数超出限制，整机最多4个不同应用并行采集，应用内最多2个进程并行采集。<br>         HIDEBUG_RES_PROF_CONFLICT：资源采集与命令行工具或系统采集任务冲突。<br>         HIDEBUG_RES_PROF_DAILY_QUOTA_EXCEEDED：资源采集每日配额超出限制，整机每日最多4次，应用每日最多2次。<br>         HIDEBUG_RES_PROF_CPU_OVERLOADED：整机系统CPU占用率超过70%。<br>         HIDEBUG_RES_PROF_MEM_PRESSURE_CRITICAL：整机系统可用内存低于2GB。<br>         HIDEBUG_RES_PROF_STORAGE_PRESSURE_CRITICAL：整机系统可用存储空间低于存储阈值，阈值为总存储容量的3%与15GB中的较大值。<br>         HIDEBUG_RES_PROF_FAILURE：启动资源采集失败。 |
+| [HiDebug_ErrorCode](capi-hidebug-type-h.md#hidebug_errorcode) | 返回结果码：<br>         HIDEBUG_RES_PROF_SUCCESS：启动资源采集成功。<br>         HIDEBUG_RES_PROF_INVALID_ARG：opts或callback为空指针。<br>         HIDEBUG_RES_PROF_INVALID_MAX_DURATION：最大持续采集时间参数无效。<br>         HIDEBUG_RES_PROF_INVALID_FILTER_SIZE：过滤大小参数无效。<br>         HIDEBUG_RES_PROF_INVALID_MAX_STACK_DEPTH：栈回溯深度参数无效。<br>         HIDEBUG_RES_PROF_INVALID_STATISTICS_INTERVAL：统计间隔参数无效。<br>         HIDEBUG_RES_PROF_INVALID_SAMPLE_INTERVAL：采样间隔参数无效。<br>         HIDEBUG_RES_PROF_INVALID_MAX_ASYNC_NESTING_DEPTH：资源采集异步嵌套深度参数无效。<br>         HIDEBUG_RES_PROF_INVALID_MAX_ASYNC_TASK_STACK_DEPTH：资源采集异步任务回栈深度参数无效。<br>         HIDEBUG_RES_PROF_INVALID_STACK_TRACE_MODE：无效的调用栈追踪模式。<br>         HIDEBUG_RES_PROF_INVALID_RESOURCE_TYPE：资源采集类型参数无效。<br>         HIDEBUG_RES_PROF_PERMISSION_DENIED：资源采集权限不足。<br>         HIDEBUG_RES_PROF_ALREADY_STARTED：资源采集重复启动。<br>         HIDEBUG_RES_PROF_PROCESS_OVERLIMIT：资源采集并行进程数超出限制，整机最多4个不同应用并行采集，应用内最多2个进程并行采集。<br>         HIDEBUG_RES_PROF_CONFLICT：资源采集与命令行工具或系统采集任务冲突。<br>         HIDEBUG_RES_PROF_DAILY_QUOTA_EXCEEDED：资源采集每日配额超出限制，整机每日最多4次，应用每日最多2次。<br>         HIDEBUG_RES_PROF_CPU_OVERLOADED：整机系统CPU占用率超过70%。<br>         HIDEBUG_RES_PROF_MEM_PRESSURE_CRITICAL：整机系统可用内存低于2GB。<br>         HIDEBUG_RES_PROF_STORAGE_PRESSURE_CRITICAL：整机系统可用存储空间低于存储阈值，阈值为总存储容量的3%与15GB中的较大值。<br>         HIDEBUG_RES_PROF_FAILURE：启动资源采集失败。 |
 
 

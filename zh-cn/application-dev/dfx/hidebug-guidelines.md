@@ -33,11 +33,11 @@ HiDebug可用于获取整机内存、应用进程内存占用、应用线程内�
 | hidebug.getSharedDirty | 获取进程的共享脏内存大小。读取/proc/{pid}/smaps_rollup节点中的Shared_Dirty值。 |
 | hidebug.getPrivateDirty | 获取进程的私有脏内存大小。读取/proc/{pid}/smaps_rollup中的Private_Dirty值。 |
 | hidebug.getAppNativeMemInfo | 获取应用进程内存信息。读取/proc/{pid}/smaps_rollup和/proc/{pid}/statm节点的数据。 |
-| hidebug.getAppNativeMemInfoAsync | 异步方式获取应用进程内存信息。<br/>**说明**：从API version 20开始，支持该接口。 |
-| hidebug.getAppNativeMemInfoWithCache | 获取应用进程内存信息（该接口存在缓存机制以提高接口性能）。<br/>**说明**：从API version 20开始，支持该接口。 |
+| hidebug.getAppNativeMemInfoAsync | 异步方式获取应用进程内存信息。<br/>**说明**：从API版本20开始，支持该接口。 |
+| hidebug.getAppNativeMemInfoWithCache | 获取应用进程内存信息（该接口存在缓存机制以提高接口性能）。<br/>**说明**：从API版本20开始，支持该接口。 |
 | hidebug.getSystemMemInfo | 获取系统内存信息。读取/proc/meminfo节点的数据。 |
 | hidebug.getAppMemoryLimit | 获取应用程序进程内存限制，其中rsslimit由getrlimit接口获取到的RLIMIT_RSS资源值，vsslimit由getrlimit接口获取到的RLIMIT_AS资源值。 |
-| hidebug.getRssInfo | 获取应用进程使用的物理内存信息。读取/proc/{pid}/status节点的数据。<br/>与hidebug.getAppNativeMemInfo相比，该接口开销小更加轻量。<br/>**说明**：从API version 24开始，支持该接口。 |
+| hidebug.getRssInfo | 获取应用进程使用的物理内存信息。读取/proc/{pid}/status节点的数据。<br/>与hidebug.getAppNativeMemInfo相比，该接口开销小更加轻量。<br/>**说明**：从API版本24开始，支持该接口。 |
 
 ### 接口说明（C/C++）
 
@@ -45,7 +45,7 @@ HiDebug可用于获取整机内存、应用进程内存占用、应用线程内�
 | -------- | -------- |
 | OH_HiDebug_GetSystemMemInfo | 获取系统内存信息。读取/proc/meminfo节点的数据。 |
 | OH_HiDebug_GetAppNativeMemInfo | 获取应用进程内存信息。读取/proc/{pid}/smaps_rollup和/proc/{pid}/statm节点的数据。 |
-| OH_HiDebug_GetAppNativeMemInfoWithCache | 获取应用程序进程的内存信息，该接口存在缓存机制以提高性能。<br/>**说明**：从API version 20开始，支持该接口。 |
+| OH_HiDebug_GetAppNativeMemInfoWithCache | 获取应用程序进程的内存信息，该接口存在缓存机制以提高性能。<br/>**说明**：从API版本20开始，支持该接口。 |
 | OH_HiDebug_GetAppMemoryLimit | 获取应用程序进程内存限制，其中rsslimit由getrlimit接口获取到的RLIMIT_RSS资源值，vsslimit由getrlimit接口获取到的RLIMIT_AS资源值。 |
 
 ## 获取显存信息
@@ -62,14 +62,14 @@ HiDebug可获取应用占用的显存资源数据。在图形密集型应用中�
 | -------- |----------------------------------------------------|
 | hidebug.getGraphicsMemory | 使用异步方式获取应用的显存总大小（graph + gl）。                      |
 | hidebug.getGraphicsMemorySync | 使用同步方式获取应用的显存总大小（graph + gl）。 |
-| hidebug.getGraphicsMemorySummary | 使用异步方式获取应用程序的显存数据。<br/>说明：从API version 21开始，支持该接口。 |
+| hidebug.getGraphicsMemorySummary | 使用异步方式获取应用程序的显存数据。<br/>说明：从API版本21开始，支持该接口。 |
 
 ### 接口说明（C/C++）
 
 | 接口名 | 描述                                             |
 | -------- |------------------------------------------------|
 | OH_HiDebug_GetGraphicsMemory | 用于获取应用程序的显存总大小（graph + gl）。                    |
-| OH_HiDebug_GetGraphicsMemorySummary | 用于获取应用程序的显存数据。<br/>说明：从API version 21开始，支持该接口。 |
+| OH_HiDebug_GetGraphicsMemorySummary | 用于获取应用程序的显存数据。<br/>说明：从API版本21开始，支持该接口。 |
 
 ## 获取CPU使用率
 
@@ -178,18 +178,18 @@ HiDebug可用于获取VM内存数据、GC统计数据及VM堆转储。
 | hidebug.getAppVMMemoryInfo | 获取VM内存相关信息。 |
 | hidebug.getVMRuntimeStats | 获取系统[GC](../arkts-utils/gc-introduction.md)统计信息。 |
 | hidebug.getVMRuntimeStat | 根据参数获取指定的系统[GC](../arkts-utils/gc-introduction.md)统计信息。 |
-| hidebug.dumpJsRawHeapData | 使用异步方式为当前线程转储虚拟机的原始堆快照，辅助[JS内存泄漏分析](https://developer.huawei.com/consumer/cn/doc/best-practices/bpta-stability-js-memleak-detection)。<br/>**说明**：<br/>从API version 18开始，支持该接口。<br/>从API version 24开始，该接口支持清除nodeId缓存。 <br/>从API版本26.0.0开始，该接口支持转储当前线程所属进程的虚拟机原始堆快照。|
-| hidebug.setJsRawHeapTrimLevel | 设置当前进程转储虚拟机原始堆快照的裁剪级别。<br/>**说明**：从API version 20开始，支持该接口。 |
+| hidebug.dumpJsRawHeapData | 使用异步方式为当前线程转储虚拟机的原始堆快照，辅助[JS内存泄漏分析](https://developer.huawei.com/consumer/cn/doc/best-practices/bpta-stability-js-memleak-detection)。<br/>**说明**：<br/>从API版本18开始，支持该接口。<br/>从API版本24开始，该接口支持清除nodeId缓存。 <br/>从API版本26.0.0开始，该接口支持转储当前线程所属进程的虚拟机原始堆快照。|
+| hidebug.setJsRawHeapTrimLevel | 设置当前进程转储虚拟机原始堆快照的裁剪级别。<br/>**说明**：从API版本20开始，支持该接口。 |
 | hidebug.dumpJsHeapData | 使用同步方式导出虚拟机堆，辅助[JS内存泄漏分析](https://developer.huawei.com/consumer/cn/doc/best-practices/bpta-stability-js-memleak-detection)。<br/>**说明**：从API版本24开始支持，从API版本26.1.0开始废弃，建议使用[hidebug.dumpJsRawHeapData](#获取vm信息)替代，该接口支持清除nodeId缓存。 |
 | hidebug.getAppMemoryLimit | 获取应用程序进程内存限制，其中vmHeapLimit为当前线程对应的虚拟机堆大小限制，vmTotalHeapSize为当前进程所有虚拟机堆总和大小的限制。 |
-| hidebug.getAppVMObjectUsedSize | 获取当前虚拟机中ArkTS对象所占用的内存大小。<br/>**说明**：从API version 21开始，支持该接口。 |
+| hidebug.getAppVMObjectUsedSize | 获取当前虚拟机中ArkTS对象所占用的内存大小。<br/>**说明**：从API版本21开始，支持该接口。 |
 | hidebug.getAppSharedHeapObjectUsedSize | 获取虚拟机中共享堆对象所占用的内存大小。<br/>**说明**：从API版本26.1.0开始，支持该接口。|
 
 ## 获取应用Trace记录信息
 
 HiTrace提供业务流程调用链跟踪的维测接口，帮助开发者获取指定业务流程调用链的运行日志，定位跨设备、跨进程、跨线程的故障问题。详情请参考[Trace性能跟踪](hitracemeter-intro.md)。为了便于实现HiTrace的自动化采集，HiDebug模块提供了启动和停止HiTrace采集的接口。
 
-从API version 24开始，提供包括内核信息在内的请求Trace采集接口。
+从API版本24开始，提供包括内核信息在内的请求Trace采集接口。
 
 ### 接口说明（ArkTS）
 
@@ -197,7 +197,7 @@ HiTrace提供业务流程调用链跟踪的维测接口，帮助开发者获取�
 | -------- | -------- |
 | hidebug.startAppTraceCapture | 启动应用Trace采集。 |
 | hidebug.stopAppTraceCapture | 停止应用Trace采集。 |
-| hidebug.requestTrace | 请求Trace采集。<br/>**说明**：从API version 24开始，支持该接口。 |
+| hidebug.requestTrace | 请求Trace采集。<br/>**说明**：从API版本24开始，支持该接口。 |
 
 ### 接口说明（C/C++）
 
@@ -205,7 +205,7 @@ HiTrace提供业务流程调用链跟踪的维测接口，帮助开发者获取�
 | -------- | -------- |
 | OH_HiDebug_StartAppTraceCapture | 启动应用Trace采集。 |
 | OH_HiDebug_StopAppTraceCapture | 停止应用Trace采集。 |
-| OH_HiDebug_RequestTrace | 请求Trace采集。<br/>**说明**：从API version 24开始，支持该接口。 |
+| OH_HiDebug_RequestTrace | 请求Trace采集。<br/>**说明**：从API版本24开始，支持该接口。 |
 
 ## 启动虚拟机CpuProfiler采集
 
@@ -241,10 +241,10 @@ LR：保存函数返回的地址。
 
 | 接口名 | 描述   |
 | -------- | -------- |
-| OH_HiDebug_CreateBacktraceObject | 创建一个用于栈回溯及栈解析的对象。<br/>**说明**：从API version 20开始，支持该接口。 |
-| OH_HiDebug_DestroyBacktraceObject | 销毁OH_HiDebug_CreateBacktraceObject接口创建的用于栈回溯及栈解析对象。<br/>**说明**：从API version 20开始，支持该接口。 |
-| OH_HiDebug_BacktraceFromFp | 获取从给定的栈帧指针开始的回溯帧。<br/>**说明**：从API version 20开始，支持该接口。 |
-| OH_HiDebug_SymbolicAddress | 通过给定的程序计数器（PC）获取详细的符号信息。<br/>**说明**：从API version 20开始，支持该接口。 |
+| OH_HiDebug_CreateBacktraceObject | 创建一个用于栈回溯及栈解析的对象。<br/>**说明**：从API版本20开始，支持该接口。 |
+| OH_HiDebug_DestroyBacktraceObject | 销毁OH_HiDebug_CreateBacktraceObject接口创建的用于栈回溯及栈解析对象。<br/>**说明**：从API版本20开始，支持该接口。 |
+| OH_HiDebug_BacktraceFromFp | 获取从给定的栈帧指针开始的回溯帧。<br/>**说明**：从API版本20开始，支持该接口。 |
+| OH_HiDebug_SymbolicAddress | 通过给定的程序计数器（PC）获取详细的符号信息。<br/>**说明**：从API版本20开始，支持该接口。 |
 
 ## 线程栈Perf采集
 
@@ -314,7 +314,7 @@ JS帧格式如下：
 
 | 接口名 | 描述       |
 | -------- |----------|
-| OH_HiDebug_RequestThreadLiteSampling | 申请线程栈采样。<br/>**说明**：从API version 22开始，支持该接口。 |
+| OH_HiDebug_RequestThreadLiteSampling | 申请线程栈采样。<br/>**说明**：从API版本22开始，支持该接口。 |
 
 ## 设置资源泄漏检测阈值
 
@@ -334,9 +334,9 @@ HiDebug提供了启停[GWP-ASan](https://developer.huawei.com/consumer/cn/doc/be
 
 | 接口名 | 描述 |
 | -------- | -------- |
-| hidebug.enableGwpAsanGrayscale | 使能GWP-ASan，用于检测堆内存使用中的非法行为。<br/>**说明**：从API version 20开始，支持该接口。 |
-| hidebug.disableGwpAsanGrayscale | 停止使能GWP-ASan。<br/>**说明**：从API version 20开始，支持该接口。 |
-| hidebug.getGwpAsanGrayscaleState | 获取当前GWP-ASan剩余使能天数。<br/>**说明**：从API version 20开始，支持该接口。 |
+| hidebug.enableGwpAsanGrayscale | 使能GWP-ASan，用于检测堆内存使用中的非法行为。<br/>**说明**：从API版本20开始，支持该接口。 |
+| hidebug.disableGwpAsanGrayscale | 停止使能GWP-ASan。<br/>**说明**：从API版本20开始，支持该接口。 |
+| hidebug.getGwpAsanGrayscaleState | 获取当前GWP-ASan剩余使能天数。<br/>**说明**：从API版本20开始，支持该接口。 |
 
 ## 添加维测信息到崩溃日志中
 
@@ -346,8 +346,8 @@ HiDebug提供添加维测信息的接口，开发者可根据业务需要将维�
 
 | 接口名 | 描述 |
 | -------- | -------- |
-| OH_HiDebug_SetCrashObj | 将维测信息添加到崩溃日志中，与OH_HiDebug_ResetCrashObj配对使用。若程序在OH_HiDebug_SetCrashObj与OH_HiDebug_ResetCrashObj之间发生崩溃，会将OH_HiDebug_SetCrashObj设置的维测信息添加到记录本次崩溃的日志中。<br/>**说明**：从API version 23开始，支持该接口。 |
-| OH_HiDebug_ResetCrashObj | 将维测信息对象还原到OH_HiDebug_SetCrashObj之前的状态，与OH_HiDebug_SetCrashObj配对使用。<br/>**说明**：从API version 23开始，支持该接口。 |
+| OH_HiDebug_SetCrashObj | 将维测信息添加到崩溃日志中，与OH_HiDebug_ResetCrashObj配对使用。若程序在OH_HiDebug_SetCrashObj与OH_HiDebug_ResetCrashObj之间发生崩溃，会将OH_HiDebug_SetCrashObj设置的维测信息添加到记录本次崩溃的日志中。<br/>**说明**：从API版本23开始，支持该接口。 |
+| OH_HiDebug_ResetCrashObj | 将维测信息对象还原到OH_HiDebug_SetCrashObj之前的状态，与OH_HiDebug_SetCrashObj配对使用。<br/>**说明**：从API版本23开始，支持该接口。 |
 
 ## 将堆快照由线程级改成进程级
 
@@ -357,25 +357,66 @@ HiDebug提供修改转储堆快照级别的接口。
 
 | 接口名 | 描述 |
 | -------- | -------- |
-| hidebug.setProcDumpInSharedOOM | 当发生JS OOM的内存类型为SharedHeap，如果应用已经调用过该接口，且传参为true，那么转储的堆快照将会由线程级别变成进程级别。通过[订阅资源泄漏事件（ArkTS）](hiappevent-watcher-resourceleak-events-arkts.md)获取对应日志。<br/>该接口仅影响SharedHeap发生OOM时转储的堆快照，不影响其他情况下转储的堆快照。<br/>当应用需要定位JS泄漏问题时，建议总是调用该接口并传参为true。<br/>**说明**：从API version 24开始，支持该接口。 |
+| hidebug.setProcDumpInSharedOOM | 当发生JS OOM的内存类型为SharedHeap，如果应用已经调用过该接口，且传参为true，那么转储的堆快照将会由线程级别变成进程级别。通过[订阅资源泄漏事件（ArkTS）](hiappevent-watcher-resourceleak-events-arkts.md)获取对应日志。<br/>该接口仅影响SharedHeap发生OOM时转储的堆快照，不影响其他情况下转储的堆快照。<br/>当应用需要定位JS泄漏问题时，建议总是调用该接口并传参为true。<br/>**说明**：从API版本24开始，支持该接口。 |
 
 ## 采集进程资源调用栈
 
-从API version 24开始，HiDebug新增资源采集功能，支持按需采集应用进程资源分配栈至沙箱，覆盖文件描述符、线程、Native/GPU内存及全局句柄等类别，辅助定位资源泄漏。
+从API版本24开始，HiDebug新增C++接口资源采集功能，支持按需采集应用进程资源分配栈至沙箱，覆盖文件描述符、线程、Native/GPU内存及全局句柄等类别，辅助定位资源泄漏。
+
+从API版本26.1.0开始，支持通过ArkTS接口采集当前应用进程的资源调用栈。
+
+使用此能力进行资源采集时，存在以下使用限制与机制：
+
+1. 采集配额限制：
+
+   - 应用（单应用独享）：每日最多可采集2次；同一时刻，最高支持应用内2个进程并行采集。
+   - 进程（单进程独享）：同一时刻，仅支持启动1个采集任务。如当前进程已启动采集任务，须先调用[OH_HiDebug_StopProfiler()](../reference/apis-performance-analysis-kit/capi-hidebug-h.md#oh_hidebug_stopprofiler)或[hidebug.stopProfiler()](../reference/apis-performance-analysis-kit/js-apis-hidebug.md#hidebugstopprofiler)停止当前采集或等待采集自动结束后再启动。
+   
+   以上配额限制仅对非debug应用生效，debug应用不受此约束。
+
+2. 系统负载熔断机制：
+
+   当系统触发以下任一负载保护条件时，API采集请求将被拒绝，并返回相应错误码：
+
+   - CPU限制：整机系统CPU占用率超过70%。
+   - 内存限制：整机系统可用内存低于2GB。
+   - 存储限制：整机系统可用存储空间低于存储阈值，阈值为系统总存储容量的3%与15GB中的较大值。
+
+3. 并发冲突约束：
+
+   - 当API采集与命令行工具或系统采集任务发生冲突时，API采集请求将被拒绝，并返回相应错误码。
+
+4. 采集结果保存：
+
+   - 存储路径：采集到的调用栈日志文件将自动保存在应用沙箱/data/storage/el2/base/files/目录下。
+   - 文件名规则：“资源采集类型-进程名-进程号-时间戳.htrace”。
+
+5. 权限约束：
+
+   - 采集资源的目标进程仅支持调用接口进程本身，不支持跨进程采集。
+
+资源采集失败时返回的错误码及详细处理步骤请参见[HiDebug_ErrorCode](../reference/apis-performance-analysis-kit/capi-hidebug-type-h.md#hidebug_errorcode)和[HiDebug Profiler错误码](../reference/apis-performance-analysis-kit/errorcode-hiviewdfx-hidebug-profiler.md)。
+
+### 接口说明（ArkTS）
+
+| 接口名 | 描述 |
+|--------|------|
+| [hidebug.startProfiler()](../reference/apis-performance-analysis-kit/js-apis-hidebug.md#hidebugstartprofiler) | 按指定资源类型和配置启动资源采集，通过回调返回采集结果。须与[hidebug.stopProfiler()](../reference/apis-performance-analysis-kit/js-apis-hidebug.md#hidebugstopprofiler)配对使用。<br>**说明**：从API版本26.1.0开始，支持该接口。 |
+| [hidebug.stopProfiler()](../reference/apis-performance-analysis-kit/js-apis-hidebug.md#hidebugstopprofiler) | 停止资源采集，须与[hidebug.startProfiler()](../reference/apis-performance-analysis-kit/js-apis-hidebug.md#hidebugstartprofiler)配对使用。<br>**说明**：从API版本26.1.0开始，支持该接口。 |
 
 ### 接口说明（C/C++）
 
 | 接口名 | 描述 |
 |--------|------|
-| OH_HiDebug_StartProfiler | 按指定类型启动资源分配栈信息采集，须与OH_HiDebug_StopProfiler配对使用。<br/>**说明**：从API version 24开始，支持该接口。 |
-| OH_HiDebug_StopProfiler | 停止资源分配栈信息采集，须与OH_HiDebug_StartProfiler配对使用。<br/>**说明**：从API version 24开始，支持该接口。 |
+| OH_HiDebug_StartProfiler | 按指定类型启动资源分配栈信息采集，须与OH_HiDebug_StopProfiler配对使用。<br/>**说明**：从API版本24开始，支持该接口。 |
+| OH_HiDebug_StopProfiler | 停止资源分配栈信息采集，须与OH_HiDebug_StartProfiler配对使用。<br/>**说明**：从API版本24开始，支持该接口。 |
 | OH_HiDebug_CreateProfilerOptions | 创建资源Profiler配置对象。须与OH_HiDebug_DestroyProfilerOptions配对使用。<br/>**说明**：从API版本26.0.1开始，支持该接口。 |
 | OH_HiDebug_DestroyProfilerOptions | 释放通过OH_HiDebug_CreateProfilerOptions创建的配置对象。<br/>**说明**：从API版本26.0.1开始，支持该接口。 |
 | OH_HiDebug_SetMaxAsyncNestingDepth | 设置异步调用最大嵌套深度（也称为最大嵌套层数）。<br/>**说明**：从API版本26.0.1开始，支持该接口。 |
-| OH_HiDebug_SetMaxAsyncTaskStackDepth | 设置异步任务函数的最大回栈深度。<br/>**说明**：从API版本26.0.1开始，支持该接口。 |
+| OH_HiDebug_SetMaxAsyncTaskStackDepth | 设置异步任务函数的栈回溯深度。<br/>**说明**：从API版本26.0.1开始，支持该接口。 |
 | OH_HiDebug_SetSampleIntervalBytes | 设置采样间隔，单位字节。<br/>**说明**：从API版本26.0.1开始，支持该接口。 |
 | OH_HiDebug_SetStatisticsIntervalSec | 设置统计间隔，单位秒。<br/>**说明**：从API版本26.0.1开始，支持该接口。 |
-| OH_HiDebug_SetMaxStackDepth | 设置最大回栈深度。<br/>**说明**：从API版本26.0.1开始，支持该接口。 |
+| OH_HiDebug_SetMaxStackDepth | 设置栈回溯深度。<br/>**说明**：从API版本26.0.1开始，支持该接口。 |
 | OH_HiDebug_SetFilterSize | 设置内存分配过滤大小。<br/>**说明**：从API版本26.0.1开始，支持该接口。 |
 | OH_HiDebug_SetMaxDurationSec | 设置最大采集时长，单位秒。<br/>**说明**：从API版本26.0.1开始，支持该接口。 |
 | OH_HiDebug_SetStackTraceMode | 设置调用栈追踪模式，用于配置资源采集时已销毁调用栈追踪的处理方式。<br/>**说明**：从API版本26.0.1开始，支持该接口。 |
@@ -398,7 +439,7 @@ HiDebug提供修改转储堆快照级别的接口。
 
 > **注意：**
 >
-> 该功能仅支持ARM64架构，且仅可在[debug版本应用](performance-analysis-kit-terminology.md#debug版本应用)中使用。
+> 该功能仅支持ARM64架构，且仅可在使用[debug模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)构建的应用中使用。
 
 ### 使用流程
 

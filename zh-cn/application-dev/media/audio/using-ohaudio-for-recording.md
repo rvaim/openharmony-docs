@@ -49,6 +49,8 @@ target_link_libraries(sample PUBLIC libohaudio.so)
 
 详细的API说明请参考[OHAudio](../../reference/apis-audio-kit/capi-ohaudio.md)。
 
+麦克风录音前，应用需提前申请ohos.permission.MICROPHONE权限。
+
 ### 音频流构造器
 
 OHAudio提供OH_AudioStreamBuilder接口，遵循构造器设计模式，用于构建音频流。开发者需要根据业务场景，指定对应的[OH_AudioStream_Type](../../reference/apis-audio-kit/capi-native-audiostream-base-h.md#oh_audiostream_type)。
@@ -159,6 +161,10 @@ OH_AudioStreamBuilder_Destroy(builder);
 
 4. 构造录制音频流。
 
+   检查[OH_AudioStreamBuilder_GenerateCapturer](../../reference/apis-audio-kit/capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_generatecapturer)的返回值。仅当返回AUDIOSTREAM_SUCCESS时，才可使用创建的音频采集器。
+
+   如果创建失败，除检查构造器和录制参数外，还需确认应用已获得麦克风权限。
+
    <!-- @[GenerateCapturer_Capture](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCapturerSampleC/entry/src/main/cpp/AudioCapture.cpp) -->
 
    ``` C++
@@ -168,19 +174,24 @@ OH_AudioStreamBuilder_Destroy(builder);
 
 5. 使用音频流。
 
-   录制音频流中包含以下接口，用来实现对音频流的控制。
+   麦克风录音各生命周期阶段的权限要求如下，其中创建对应第4步，启动或恢复、暂停、停止、释放对应第5步及之后，请结合对应步骤一起阅读。
 
-    | 接口                                                         | 说明         |
-    | ------------------------------------------------------------ | ------------ |
-    | OH_AudioStream_Result OH_AudioCapturer_Start(OH_AudioCapturer* capturer) | 开始录制。    |
-    | OH_AudioStream_Result OH_AudioCapturer_Pause(OH_AudioCapturer* capturer) | 暂停录制。     |
-    | OH_AudioStream_Result OH_AudioCapturer_Stop(OH_AudioCapturer* capturer) | 停止录制。     |
-    | OH_AudioStream_Result OH_AudioCapturer_Flush(OH_AudioCapturer* capturer) | 释放缓存数据。 |
-    | OH_AudioStream_Result OH_AudioCapturer_Release(OH_AudioCapturer* capturer) | 释放录制实例。 |
+   | 阶段 | 接口 | 权限要求 |
+   | -- | -- | -- |
+   | 创建 | [OH_AudioStreamBuilder_GenerateCapturer](../../reference/apis-audio-kit/capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_generatecapturer) | 创建前获得ohos.permission.MICROPHONE权限。缺少该权限会导致创建失败。 |
+   | 启动或恢复 | [OH_AudioCapturer_Start](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_start) | 首次启动、暂停后恢复和停止后重新启动，均需满足麦克风录音的权限要求。启动时还会按录音场景校验后台录音权限，校验失败时启动失败。 |
+   | 暂停 | [OH_AudioCapturer_Pause](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_pause) | 调用本接口无需ohos.permission.MICROPHONE权限。 |
+   | 停止 | [OH_AudioCapturer_Stop](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_stop) | 调用本接口无需ohos.permission.MICROPHONE权限。 |
+   | 释放 | [OH_AudioCapturer_Release](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_release) | 调用本接口无需ohos.permission.MICROPHONE权限。 |
+   | 释放缓存 | [OH_AudioCapturer_Flush](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_flush) | 释放缓存数据。 |
 
-    > **注意：**
-    >
-    > 音频流控制接口执行会有耗时（例如OH_AudioCapturer_Stop接口单次执行普遍超过50ms），应避免在主线程中直接调用，以免造成界面显示卡顿。
+   暂停、停止和释放操作仍需满足对应接口的实例及状态要求。后台录音还需满足[后台录音](background-recording.md)中的使用要求。
+
+   录音期间，用户撤销麦克风权限后，应用应停止录音并释放资源。重新录音前，需再次确认应用已获得麦克风权限。
+
+   > **注意：**
+   >
+   > 音频流控制接口执行会有耗时（例如OH_AudioCapturer_Stop接口单次执行普遍超过50ms），应避免在主线程中直接调用，以免造成界面显示卡顿。
 
 6. 释放构造器。
 

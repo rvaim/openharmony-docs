@@ -5888,7 +5888,7 @@ Allows a system application or SA to mute the camera persistently.
 
 **Certificate-based authorization**: true
 
-**Supported devices**: general devices
+**Supported devices**: phones | TVs | wearables | PCs/2-in-1 devices | tablets | cars | smarthomehosts
 
 **Since**: 12
 
@@ -9790,7 +9790,7 @@ Allows an application to modify the device security level (DSL) configuration.
 
 **Supported devices**: PCs/2-in-1 devices | tablets
 
-**Valid since**: 26.1.0
+**Valid since**: 26.0.1
 
 ## ohos.permission.vehicle.INNER_NETWORK
 

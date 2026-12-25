@@ -71,7 +71,7 @@ struct Index {
   build() {
     Row() {
       Column() {
-        // 对象、数组中某一单个属性或数组项变化，不会触发UI刷新
+        // 无法实现对对象、数组中某一单个属性或数组项变化的监听
         Button('change info name')
           .width(300)
           .margin(10)
@@ -1876,7 +1876,7 @@ struct Index {
 
 上面的例子中，\@Monitor会在info创建完成后生效，这个时机晚于类的constructor，早于自定义组件的aboutToAppear。当界面加载完成后，点击“change message”，修改message变量。此时日志输出信息如下：
 
-```ts
+```txt
 message change from initialized to Index aboutToAppear
 message change from Index aboutToAppear to Index click to change message
 ```

@@ -144,7 +144,7 @@ connectDevice(device: USBDevice): Readonly&lt;USBDevicePipe&gt;
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | ---------------- |
-| device | [USBDevice](#usbdevice) | 是 | USB设备信息，用[getDevices](#usbmanagergetdevices)获取的`busNum`和`devAddress`确定设备，当前其他属性（如`name`、`vendorId`等）不参与设备匹配。 |
+| device | [USBDevice](#usbdevice) | 是 | USB设备信息，用[usbManager.getDevices](#usbmanagergetdevices)获取的`busNum`和`devAddress`确定设备，当前其他属性（如`name`、`vendorId`等）不参与设备匹配。 |
 
 **返回值：**
 
@@ -204,7 +204,7 @@ hasRight(deviceName: string): boolean
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| deviceName | string | 是 | 设备名称，来自[getDevices](#usbmanagergetdevices)获取的设备列表USBDevice的`name`。 |
+| deviceName | string | 是 | 设备名称，来自[usbManager.getDevices](#usbmanagergetdevices)获取的设备列表USBDevice的`name`。 |
 
 **返回值：**
 
@@ -256,7 +256,7 @@ requestRight(deviceName: string): Promise&lt;boolean&gt;
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| deviceName | string | 是 | 设备名称，来自[getDevices](#usbmanagergetdevices)获取的设备列表USBDevice的name。|
+| deviceName | string | 是 | 设备名称，来自[usbManager.getDevices](#usbmanagergetdevices)获取的设备列表USBDevice的name。|
 
 **返回值：**
 
@@ -303,7 +303,7 @@ removeRight(deviceName: string): boolean
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| deviceName | string | 是 | 设备名称，来自[getDevices](#usbmanagergetdevices)获取的设备列表USBDevice的name。|
+| deviceName | string | 是 | 设备名称，来自[usbManager.getDevices](#usbmanagergetdevices)获取的设备列表USBDevice的name。|
 
 **返回值：**
 
@@ -347,12 +347,12 @@ function removeRight(): boolean {
 
 claimInterface(pipe: USBDevicePipe, iface: USBInterface, force?: boolean): number
 
-声明对USB设备某个接口的控制权。UsbManager获得独占权，可以通过UsbManager提供的接口进行数据传输等操作。如需声明独占接口，并感知其它应用声明冲突，请使用[claimInterfaceExclusive](#usbmanagerclaiminterfaceexclusive)。使用完后需调用[releaseInterface](#usbmanagerreleaseinterface)释放该接口的控制权。
+声明对USB设备某个接口的控制权。UsbManager获得独占权，可以通过UsbManager提供的接口进行数据传输等操作。如需声明独占接口，并感知其它应用声明冲突，请使用[usbManager.claimInterfaceExclusive](#usbmanagerclaiminterfaceexclusive)。使用完后需调用[usbManager.releaseInterface](#usbmanagerreleaseinterface)释放该接口的控制权。
 
 > **说明：**
 >
 > 在USB编程中，claim interface是一个常见操作，指的是应用请求操作系统将某个USB接口从内核驱动中释放并交由用户空间程序控制。<br>
-> 下面用到的claim通信接口都表示claim interface操作。
+> 下面提到的claim相关接口都表示claim interface操作。
 
 **使用场景：** 在需要进行USB数据传输时，需要先声明接口控制权以独占访问该接口。例如，在USB存储设备读写、USB摄像头数据采集、USB串口通信等场景中，都需要先声明接口控制权。
 
@@ -363,14 +363,14 @@ claimInterface(pipe: USBDevicePipe, iface: USBInterface, force?: boolean): numbe
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
 | pipe | [USBDevicePipe](#usbdevicepipe) | 是 | 用于确定总线地址和设备地址，需要调用[connectDevice](#usbmanagerconnectdevice)获取。|
-| iface | [USBInterface](#usbinterface) | 是 | 用于确定需要获取控制的接口对象，需要调用[getDevices](#usbmanagergetdevices)获取设备信息并通过`id`确定唯一接口。|
+| iface | [USBInterface](#usbinterface) | 是 | 用于确定需要获取控制的接口对象，需要调用[usbManager.getDevices](#usbmanagergetdevices)获取设备信息并通过`id`确定唯一接口。|
 | force | boolean | 否 | 可选参数，是否强制获取。默认值为false，表示不强制获取，如果无内核驱动占用该接口，则获取成功，否则获取失败；设置为true时，将强制释放内核驱动对该接口的控制权并交由用户空间程序控制。|
 
 **返回值：**
 
 | 类型 | 说明 |
 | -------- | -------- |
-| number | claim通信接口成功返回0；claim通信接口失败返回其他错误码如下：<br>- 88080389：服务未启动，可能原因：1.无设备插入；2.服务异常退出。<br>- 88080486：服务初始化中，请稍后重试。<br>- 88080488：无设备访问权限，请先调用[requestRight](#usbmanagerrequestright)接口申请授权。<br>- -1：驱动异常。可能原因：1、设备连接不稳定或已断开；2、USB驱动加载失败；3、内核USB模块异常。|
+| number | claim通信接口成功返回0；claim通信接口失败返回其他错误码如下：<br>- 88080389：服务未启动，可能原因：1.无设备插入；2.服务异常退出。<br>- 88080486：服务初始化中，请稍后重试。<br>- 88080488：无设备访问权限，请先调用[usbManager.requestRight](#usbmanagerrequestright)接口申请授权。<br>- -1：驱动异常。可能原因：1、设备连接不稳定或已断开；2、USB驱动加载失败；3、内核USB模块异常。|
 
 **错误码：**
 
@@ -422,7 +422,7 @@ async function claimInterface() {
 
 claimInterfaceExclusive(pipe: USBDevicePipe, iface: USBInterface, force?: boolean, onConflict?: Callback&lt;InterfaceConflictInfo&gt;): void
 
-以独占方式声明USB设备接口。本接口在调用时检查其他进程是否已占用指定的USB接口，避免声明时发生冲突。设置**force**为**true**时，操作系统会先从内核驱动程序中释放该接口，再将控制权授予调用方应用。独占声明成功后，其他进程仍可通过[usbManager.claimInterface](#usbmanagerclaiminterface)声明同一接口（即本接口的独占声明不会阻止其他进程的声明行为，与claimInterface声明成功后其他程序无法访问该接口的独占语义不同）；可使用**onConflict**回调接收此类冲突通知。使用完后需调用[releaseInterface](#usbmanagerreleaseinterface)释放该接口的控制权。
+以独占方式声明USB设备接口。本接口在调用时检查其他进程是否已占用指定的USB接口，避免声明时发生冲突。设置**force**为**true**时，操作系统会先从内核驱动程序中释放该接口，再将控制权授予调用方应用。独占声明成功后，其他进程仍可通过[usbManager.claimInterface](#usbmanagerclaiminterface)声明同一接口（即本接口的独占声明不会阻止其他进程的声明行为，与claimInterface声明成功后其他程序无法访问该接口的独占语义不同）；可使用**onConflict**回调接收此类冲突通知。使用完后需调用[usbManager.releaseInterface](#usbmanagerreleaseinterface)释放该接口的控制权。
 
 **使用场景：** 适用于需要独占访问USB接口并及时感知其他进程访问冲突的场景（如多进程竞争使用同一USB接口）；若无需感知其他进程的冲突访问，直接使用[usbManager.claimInterface](#usbmanagerclaiminterface)即可。
 
@@ -437,13 +437,13 @@ claimInterfaceExclusive(pipe: USBDevicePipe, iface: USBInterface, force?: boolea
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
 | pipe | [USBDevicePipe](#usbdevicepipe) | 是 | 总线地址和设备地址，通过调用[connectDevice](#usbmanagerconnectdevice)获取。|
-| iface | [USBInterface](#usbinterface) | 是 | 目标USB接口对象。可以使用[getDevices](#usbmanagergetdevices)获取设备信息，并根据ID识别USB接口。|
+| iface | [USBInterface](#usbinterface) | 是 | 目标USB接口对象。可以使用[usbManager.getDevices](#usbmanagergetdevices)获取设备信息，并根据ID识别USB接口。|
 | force | boolean | 否 | 是否强制声明USB接口。默认值为**false**，表示不强制声明USB接口。|
 | onConflict | Callback&lt;[InterfaceConflictInfo](#interfaceconflictinfo)&gt; | 否 | 回调函数，返回独占声明成功后其他进程通过非独占的[usbManager.claimInterface](#usbmanagerclaiminterface)接口声明同一USB接口时的冲突信息。如果不指定此参数，则发生此类冲突时不发送通知。|
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[USB服务错误码](errorcode-usb.md)。
+以下错误码的详细介绍请参见[USB服务错误码](errorcode-usb.md)。
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
@@ -537,13 +537,13 @@ releaseInterface(pipe: USBDevicePipe, iface: USBInterface): number
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
 | pipe | [USBDevicePipe](#usbdevicepipe) | 是 | 用于确定总线地址和设备地址，需要调用[connectDevice](#usbmanagerconnectdevice)获取。|
-| iface | [USBInterface](#usbinterface) | 是 | 用于确定需要释放控制的接口对象，需要调用[getDevices](#usbmanagergetdevices)获取设备信息并通过`id`确定唯一接口。|
+| iface | [USBInterface](#usbinterface) | 是 | 用于确定需要释放控制的接口对象，需要调用[usbManager.getDevices](#usbmanagergetdevices)获取设备信息并通过`id`确定唯一接口。|
 
 **返回值：**
 
 | 类型 | 说明 |
 | -------- | -------- |
-| number | 释放接口成功返回0；释放接口失败返回其他错误码。<br>- 88080389：服务未启动，可能原因：1.无设备插入；2.服务异常退出。<br>- 88080486：服务初始化中，请稍后重试。<br>- 88080488：无设备访问权限，请先调用[requestRight](#usbmanagerrequestright)接口申请授权。<br>- -1：驱动异常。可能原因：1、设备连接不稳定或已断开；2、USB驱动加载失败；3、内核USB模块异常。|
+| number | 释放接口成功返回0；释放接口失败返回其他错误码。<br>- 88080389：服务未启动，可能原因：1.无设备插入；2.服务异常退出。<br>- 88080486：服务初始化中，请稍后重试。<br>- 88080488：无设备访问权限，请先调用[usbManager.requestRight](#usbmanagerrequestright)接口申请授权。<br>- -1：驱动异常。可能原因：1、设备连接不稳定或已断开；2、USB驱动加载失败；3、内核USB模块异常。|
 
 **错误码：**
 
@@ -605,13 +605,13 @@ setConfiguration(pipe: USBDevicePipe, config: USBConfiguration): number
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
 | pipe | [USBDevicePipe](#usbdevicepipe) | 是 | 用于确定总线地址和设备地址，需要调用[connectDevice](#usbmanagerconnectdevice)获取。|
-| config | [USBConfiguration](#usbconfiguration) | 是 | 用于确定需要设置的配置，需要调用[getDevices](#usbmanagergetdevices)获取设备信息并通过`id`确定唯一配置。|
+| config | [USBConfiguration](#usbconfiguration) | 是 | 用于确定需要设置的配置，需要调用[usbManager.getDevices](#usbmanagergetdevices)获取设备信息并通过`id`确定唯一配置。|
 
 **返回值：**
 
 | 类型 | 说明 |
 | -------- | -------- |
-| number | 返回设置设备配置操作的结果。设置设备配置成功返回0；设置设备配置失败返回其他错误码。<br>- 88080389：服务未启动，可能原因：1.无设备插入；2.服务异常退出。<br>- 88080486：服务初始化中，请稍后重试。<br>- 88080488：无设备访问权限，请先调用[requestRight](#usbmanagerrequestright)接口申请授权。<br>- -1：驱动异常。可能原因：1、设备连接不稳定或已断开；2、USB驱动加载失败；3、内核USB模块异常。<br>- -17：I/O（Input/Output）失败。可能原因：1.设备通信异常导致I/O操作失败；2.数据传输过程中发生中断。|
+| number | 返回设置设备配置操作的结果。设置设备配置成功返回0；设置设备配置失败返回其他错误码。<br>- 88080389：服务未启动，可能原因：1.无设备插入；2.服务异常退出。<br>- 88080486：服务初始化中，请稍后重试。<br>- 88080488：无设备访问权限，请先调用[usbManager.requestRight](#usbmanagerrequestright)接口申请授权。<br>- -1：驱动异常。可能原因：1、设备连接不稳定或已断开；2、USB驱动加载失败；3、内核USB模块异常。<br>- -17：I/O（Input/Output）失败。可能原因：1.设备通信异常导致I/O操作失败；2.数据传输过程中发生中断。|
 
 **错误码：**
 
@@ -675,13 +675,13 @@ setInterface(pipe: USBDevicePipe, iface: USBInterface): number
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
 | pipe | [USBDevicePipe](#usbdevicepipe) | 是 | 用于确定总线地址和设备地址，需要调用[connectDevice](#usbmanagerconnectdevice)获取。|
-| iface | [USBInterface](#usbinterface)   | 是 | 用于确定需要设置的接口，需要调用[getDevices](#usbmanagergetdevices)获取设备信息，通过接口的`id`和`alternateSetting`共同确定唯一接口。其中`id`为接口的唯一标识符，`alternateSetting`用于在同一接口的多个可选模式间切换，为0时表示不支持可选模式。|
+| iface | [USBInterface](#usbinterface)   | 是 | 用于确定需要设置的接口，需要调用[usbManager.getDevices](#usbmanagergetdevices)获取设备信息，通过接口的`id`和`alternateSetting`共同确定唯一接口。其中`id`为接口的唯一标识符，`alternateSetting`用于在同一接口的多个可选模式间切换，为0时表示不支持可选模式。|
 
 **返回值：**
 
 | 类型 | 说明 |
 | -------- | -------- |
-| number | 返回设置设备接口操作的结果。设置设备接口成功返回0；设置设备接口失败返回其他错误码。<br>- 88080389：服务未启动，可能原因：1.无设备插入；2.服务异常退出。<br>- 88080486：服务初始化中，请稍后重试。<br>- 88080488：无设备访问权限，请先调用[requestRight](#usbmanagerrequestright)接口申请授权。<br>- -1：驱动异常。可能原因：1、设备连接不稳定或已断开；2、USB驱动加载失败；3、内核USB模块异常。|
+| number | 返回设置设备接口操作的结果。设置设备接口成功返回0；设置设备接口失败返回其他错误码。<br>- 88080389：服务未启动，可能原因：1.无设备插入；2.服务异常退出。<br>- 88080486：服务初始化中，请稍后重试。<br>- 88080488：无设备访问权限，请先调用[usbManager.requestRight](#usbmanagerrequestright)接口申请授权。<br>- -1：驱动异常。可能原因：1、设备连接不稳定或已断开；2、USB驱动加载失败；3、内核USB模块异常。|
 
 **错误码：**
 
@@ -803,7 +803,7 @@ getFileDescriptor(pipe: USBDevicePipe): number
 
 | 类型     | 说明                   |
 | ------ | -------------------- |
-| number | 返回设备对应的文件描述符，失败返回其他错误码。<br>- 88080486：服务初始化中，请稍后重试。<br>- 88080488：无设备访问权限，请先调用[requestRight](#usbmanagerrequestright)接口申请授权。<br>- -1：驱动异常。可能原因：1、设备连接不稳定或已断开；2、USB驱动加载失败；3、内核USB模块异常。|
+| number | 返回设备对应的文件描述符，失败返回其他错误码。<br>- 88080486：服务初始化中，请稍后重试。<br>- 88080488：无设备访问权限，请先调用[usbManager.requestRight](#usbmanagerrequestright)接口申请授权。<br>- -1：驱动异常。可能原因：1、设备连接不稳定或已断开；2、USB驱动加载失败；3、内核USB模块异常。|
 
 **错误码：**
 
@@ -862,7 +862,7 @@ usbControlTransfer(pipe: USBDevicePipe, requestparam: USBDeviceRequestParams, ti
 
 | 类型 | 说明 |
 | -------- | -------- |
-| Promise&lt;number&gt; | Promise对象，获取传输或接收到的数据块大小。失败返回其他错误码。<br>- -1：驱动异常。可能原因：1、设备连接不稳定或已断开；2、USB驱动加载失败；3、内核USB模块异常。|
+| Promise&lt;number&gt; | Promise对象，返回传输或接收到的数据块大小。失败返回其他错误码。<br>- -1：驱动异常。可能原因：1、设备连接不稳定或已断开；2、USB驱动加载失败；3、内核USB模块异常。|
 
 **错误码：**
 
@@ -937,7 +937,7 @@ bulkTransfer(pipe: USBDevicePipe, endpoint: USBEndpoint, buffer: Uint8Array, tim
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
 | pipe | [USBDevicePipe](#usbdevicepipe) | 是 | 用于确定总线地址和设备地址，需要调用[connectDevice](#usbmanagerconnectdevice)获取。|
-| endpoint | [USBEndpoint](#usbendpoint) | 是 | 用于确定传输的端点，需要调用[getDevices](#usbmanagergetdevices)获取设备信息列表。通过`endpoint`的`address`确定端点地址，`direction`用于确定端点的传输方向（0表示输出，128表示输入），`interfaceId`用于确定所属接口，当前其他属性不做处理。|
+| endpoint | [USBEndpoint](#usbendpoint) | 是 | 用于确定传输的端点，需要调用[usbManager.getDevices](#usbmanagergetdevices)获取设备信息列表。通过`endpoint`的`address`确定端点地址，`direction`用于确定端点的传输方向（0表示输出，128表示输入），`interfaceId`用于确定所属接口，当前其他属性不做处理。|
 | buffer | Uint8Array | 是 | 用于写入或读取数据的缓冲区，数组长度即为缓冲区大小。用于批量传输时写入或读取数据。 |
 | timeout | number | 否 | 超时时间（单位：ms），可选参数，指定时间内等待批量传输完成，若在指定时间内传输完成则正常返回，否则返回超时；默认值为0，表示无限等待直到传输完成。传入负数时抛出参数错误异常。 |
 
@@ -945,7 +945,7 @@ bulkTransfer(pipe: USBDevicePipe, endpoint: USBEndpoint, buffer: Uint8Array, tim
 
 | 类型 | 说明 |
 | -------- | -------- |
-| Promise&lt;number&gt; | Promise对象，获取传输或接收到的数据块大小。失败返回其他错误码如下：<br>- -1：驱动异常。可能原因：1、设备连接不稳定或已断开；2、USB驱动加载失败；3、内核USB模块异常。|
+| Promise&lt;number&gt; | Promise对象，返回传输或接收到的数据块大小。失败返回其他错误码如下：<br>- -1：驱动异常。可能原因：1、设备连接不稳定或已断开；2、USB驱动加载失败；3、内核USB模块异常。|
 
 **错误码：**
 
@@ -1200,7 +1200,7 @@ async function usbCancelTransfer() {
   };
   try {
     transferParams.endpoint = endpoint?.address as number;
-    transferParams.callback = (err, callbackData: usbManager.SubmitTransferCallback)=>{
+    transferParams.callback = (err, callbackData: usbManager.SubmitTransferCallback) => {
       console.info('callbackData =' + JSON.stringify(callbackData));
     };
     usbManager.usbSubmitTransfer(transferParams);
@@ -1287,7 +1287,7 @@ hasAccessoryRight(accessory: USBAccessory): boolean
 
 | 参数名    | 类型         | 必填 | 说明                                  |
 | --------- | ------------ | ---- | ------------------------------------- |
-| accessory | [USBAccessory](#usbaccessory14) | 是   | USB配件，需要通过[getAccessoryList](#usbmanagergetaccessorylist14)获取。 |
+| accessory | [USBAccessory](#usbaccessory14) | 是   | USB配件，需要通过[usbManager.getAccessoryList](#usbmanagergetaccessorylist14)获取。 |
 
 **返回值：**
 
@@ -1335,7 +1335,7 @@ requestAccessoryRight(accessory: USBAccessory): Promise&lt;boolean&gt;
 
 | 参数名    | 类型         | 必填 | 说明                                  |
 | --------- | ------------ | ---- | ------------------------------------- |
-| accessory | [USBAccessory](#usbaccessory14) | 是   | USB配件，需要通过[getAccessoryList](#usbmanagergetaccessorylist14)获取。 |
+| accessory | [USBAccessory](#usbaccessory14) | 是   | USB配件，需要通过[usbManager.getAccessoryList](#usbmanagergetaccessorylist14)获取。 |
 
 **返回值：**
 
@@ -1385,7 +1385,7 @@ cancelAccessoryRight(accessory: USBAccessory): void
 
 | 参数名    | 类型         | 必填 | 说明                                  |
 | --------- | ------------ | ---- | ------------------------------------- |
-| accessory | [USBAccessory](#usbaccessory14) | 是   | USB配件，需要通过[getAccessoryList](#usbmanagergetaccessorylist14)获取。 |
+| accessory | [USBAccessory](#usbaccessory14) | 是   | USB配件，需要通过[usbManager.getAccessoryList](#usbmanagergetaccessorylist14)获取。 |
 
 **错误码：**
 
@@ -1424,7 +1424,7 @@ async function cancelAccessoryRight() {
 
 getAccessoryList(): Array&lt;Readonly&lt;USBAccessory&gt;&gt;
 
-获取当前已接入主机的USB配件列表。可作为调用`requestAccessoryRight`申请配件访问权限、`openAccessory`打开配件等后续操作的前置步骤。
+获取当前已接入主机的USB配件列表。可作为调用[usbManager.requestAccessoryRight](#usbmanagerrequestaccessoryright14)申请配件访问权限、[usbManager.openAccessory](#usbmanageropenaccessory14)打开配件等后续操作的前置步骤。
 
 **系统能力：**  SystemCapability.USB.USBManager
 
@@ -1460,7 +1460,7 @@ try {
 
 openAccessory(accessory: USBAccessory): USBAccessoryHandle
 
-获取配件句柄并打开配件文件描述符。之后可以通过CoreFileKit提供的read/write接口和配件进行通信。使用完后需要调用[closeAccessory](#usbmanagercloseaccessory14)接口关闭文件描述符。
+获取配件句柄并打开配件文件描述符。之后可以通过CoreFileKit提供的read/write接口和配件进行通信。使用完后需要调用[usbManager.closeAccessory](#usbmanagercloseaccessory14)接口关闭文件描述符。
 
 需要调用[usbManager.getAccessoryList](#usbmanagergetaccessorylist14)获取配件列表，得到[USBAccessory](#usbaccessory14)作为参数。调用前需先调用[usbManager.requestAccessoryRight](#usbmanagerrequestaccessoryright14)请求访问配件权限，权限申请成功（返回true）后方可调用本接口打开配件。
 
@@ -1470,7 +1470,7 @@ openAccessory(accessory: USBAccessory): USBAccessoryHandle
 
 | 参数名    | 类型         | 必填 | 说明                                  |
 | --------- | ------------ | ---- | ------------------------------------- |
-| accessory | [USBAccessory](#usbaccessory14) | 是   | USB配件，需要通过[getAccessoryList](#usbmanagergetaccessorylist14)获取。 |
+| accessory | [USBAccessory](#usbaccessory14) | 是   | USB配件，需要通过[usbManager.getAccessoryList](#usbmanagergetaccessorylist14)获取。 |
 
 **返回值：**
 
@@ -1666,7 +1666,7 @@ controlTransfer(pipe: USBDevicePipe, controlparam: USBControlParams, timeout?: n
 
 | 类型 | 说明 |
 | -------- | -------- |
-| Promise&lt;number&gt; | Promise对象，获取传输或接收到的数据块大小。失败返回其他错误码如下：<br>- -1：驱动异常。可能原因：1、设备连接不稳定或已断开；2、USB驱动加载失败；3、内核USB模块异常。|
+| Promise&lt;number&gt; | Promise对象，返回传输或接收到的数据块大小。失败返回其他错误码如下：<br>- -1：驱动异常。可能原因：1、设备连接不稳定或已断开；2、USB驱动加载失败；3、内核USB模块异常。|
 
 **错误码：**
 
@@ -1914,7 +1914,7 @@ USB数据传输参数对象，包含USB数据传输所需的所有参数，用�
 | ---------- | ------ | ---- | ----- |----- |
 | devPipe | [USBDevicePipe](#usbdevicepipe) | 否 | 否 | 用于确定总线地址和设备地址，需要调用[connectDevice](#usbmanagerconnectdevice)获取。 |
 | flags | [UsbTransferFlags](#usbtransferflags18) | 否 |否 | USB传输标志，用于控制传输行为。可选值包括：0（将短帧报告为错误）、1（自动释放传输缓冲区）、2（完成回调后自动释放传输资源）、3（传输将增加一个额外的零长度数据包）。 |
-| endpoint | number | 否 | 否 | 端点地址，取值范围为[1, 255]的正整数。需要调用[getDevices](#usbmanagergetdevices)获取设备信息，通过endpoint的address属性确定端点信息，通过direction属性确定端点方向。 |
+| endpoint | number | 否 | 否 | 端点地址，取值范围为[1, 255]的正整数。需要调用[usbManager.getDevices](#usbmanagergetdevices)获取设备信息，通过endpoint的address属性确定端点信息，通过direction属性确定端点方向。 |
 | type | [UsbEndpointTransferType](#usbendpointtransfertype18) | 否 |否 | 传输类型，指定USB传输的方式。可选值包括：0x1（实时传输，适合音视频等实时数据流）、0x2（批量传输，适合大量数据非实时传输）、0x3（中断传输，适合小数据量实时传输）。 |
 | timeout | number | 否 | 否 | 超时时间（单位：ms），指定时间内等待传输完成，若在指定时间内传输完成则正常返回否则返回超时。设置为0时无限等待直到传输完成。传入负数时抛出参数错误异常。 |
 | length | number | 否 |否 | 数据缓冲区的长度，取值范围为[0, INT_MAX]的非负数（期望长度，单位：B）。 |

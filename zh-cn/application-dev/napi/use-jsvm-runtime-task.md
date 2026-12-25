@@ -366,7 +366,7 @@ static int32_t TestJSVM()
 ```
 
 预计的输出结果：
-``` C++
+```txt
 JSVM CreateJsCore START
 JSVM CreateJsCore END
 TEST coreId: 0

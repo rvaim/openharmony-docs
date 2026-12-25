@@ -1,4 +1,4 @@
-# @ohos.app.ability.ShowParams (ShowParams)
+# @ohos.app.ability.ShowParams (用于指定目标UIAbility的显示参数)
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
 <!--Owner: @dsz2025; @yangxuguang-huawei; @Luobniz21-->

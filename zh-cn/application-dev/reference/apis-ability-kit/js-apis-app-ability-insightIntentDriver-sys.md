@@ -48,7 +48,7 @@ import { insightIntentDriver } from '@kit.AbilityKit';
 | flags<sup>18+</sup> | number | 否 | 是 | 意图调用时，意图调用方给意图执行方授权的uris的[flags](js-apis-app-ability-wantConstant.md#flags)。 <br>**说明：**<br>该参数仅支持FLAG_AUTH_READ_URI_PERMISSION、FLAG_AUTH_WRITE_URI_PERMISSION、FLAG_AUTH_READ_URI_PERMISSION\|FLAG_AUTH_WRITE_URI_PERMISSION。|
 | userId<sup>23+</sup> | number | 否 | 是 | 目标意图所属的用户ID。<br>**说明：**<br>如果调用方应用的用户ID与目标意图所属的用户ID不同，则需要申请权限`ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS`。    |
 | deviceId | string | 否 | 是 | 连接的目标设备ID。<br>**说明：**<br>如果调用方应用的设备ID与目标意图所属的设备ID不同，则需要申请权限`ohos.permission.EXECUTE_DISTRIBUTED_INTENT`。<br>**起始版本：** 26.0.0    |
-| toolCallId | string | 否 | 是 | 工具调用ID，用于将本次意图执行与调用方的维测步骤进行关联。<br>**说明：**<br>调用方未传入该字段或传入空字符串时，意图执行方通过[InsightIntentContext.toolCallId](js-apis-app-ability-insightIntentContext-sys.md#属性)获取到的值为undefined。<br>**起始版本：** 26.1.0 |
+| toolCallId | string | 否 | 是 | 工具调用ID，用于将本次意图执行与调用方的维测步骤进行关联。<br>**说明：**<br>调用方未传入该字段或传入空字符串时，意图执行方通过[InsightIntentContext.toolCallId](js-apis-app-ability-insightIntentContext-sys.md#属性)获取到的值为undefined。<br>**起始版本：** 26.0.1 |
 | cancellationSignal | [CancellationSignal](#cancellationsignal) | 否 | 是 | 与当前执行绑定的取消信号。设置该字段后，系统会将其与执行实例绑定，调用方随后可通过CancellationSignal.cancel终止在途任务。该信号仅对声明了可取消能力（即意图定义中的cancellable字段）的意图生效；若对未声明该能力的意图传入此信号，系统将在提交阶段直接拒绝。若未设置该字段，则不绑定取消信号并保持默认行为：调用方无法主动取消，但任务仍可能因超时或资源受限等原因被系统侧终止。<br>**起始版本：** 26.1.0 |
 | context | [Context](js-apis-inner-application-context.md) | 否 | 是 | [UIAbilityContext](js-apis-inner-application-uiAbilityContext.md)实例。<br>**起始版本：** 26.1.0|
 
@@ -161,11 +161,11 @@ isCancelled(): boolean
 
 | 名称 | 值 | 说明 |
 | -------- | -------- | -------- |
-| LINK | @InsightIntentLink | [@InsightIntentLink](./js-apis-app-ability-InsightIntentDecorator.md#insightintentlink)类型装饰器。 |
-| PAGE | @InsightIntentPage | [@InsightIntentPage](./js-apis-app-ability-InsightIntentDecorator.md#insightintentpage)类型装饰器。 |
-| ENTRY | @InsightIntentEntry | [@InsightIntentEntry](./js-apis-app-ability-InsightIntentDecorator.md#insightintententry)类型装饰器。 |
-| FUNCTION | @InsightIntentFunctionMethod | [@InsightIntentFunctionMethod](./js-apis-app-ability-InsightIntentDecorator.md#insightintentfunctionmethod)类型装饰器。 |
-| FORM | @InsightIntentForm | [@InsightIntentForm](./js-apis-app-ability-InsightIntentDecorator.md#insightintentform)类型装饰器。 |
+| LINK | '@InsightIntentLink' | [@InsightIntentLink](./js-apis-app-ability-InsightIntentDecorator.md#insightintentlink)类型装饰器。 |
+| PAGE | '@InsightIntentPage' | [@InsightIntentPage](./js-apis-app-ability-InsightIntentDecorator.md#insightintentpage)类型装饰器。 |
+| ENTRY | '@InsightIntentEntry' | [@InsightIntentEntry](./js-apis-app-ability-InsightIntentDecorator.md#insightintententry)类型装饰器。 |
+| FUNCTION | '@InsightIntentFunctionMethod' | [@InsightIntentFunctionMethod](./js-apis-app-ability-InsightIntentDecorator.md#insightintentfunctionmethod)类型装饰器。 |
+| FORM | '@InsightIntentForm' | [@InsightIntentForm](./js-apis-app-ability-InsightIntentDecorator.md#insightintentform)类型装饰器。 |
 
 ## ExecuteModeForConfiguration<sup>23+</sup>
 

@@ -5071,6 +5071,7 @@ setPreviewTextWithStyle(text: string, range: Range, style: PreviewTextStyle): Pr
 | -- | -- |
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
 | 12800011 | text preview not supported. |
+| 12800016 | input method client is not editable. |
 
 **示例：**
 
@@ -5128,6 +5129,7 @@ setPreviewTextWithStyleSync(text: string, range: Range, style: PreviewTextStyle)
 | -- | -- |
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
 | 12800011 | text preview not supported. |
+| 12800016 | input method client is not editable. |
 
 **示例：**
 
@@ -5553,6 +5555,7 @@ getLeftRichText(length: number): Promise&lt;InputMethodRichText&gt;
 | 错误码ID | 错误信息 |
 | -------- | -------- |
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
+| 12800016 | input method client is not editable. |
 
 **示例：**
 
@@ -5615,6 +5618,7 @@ getLeftRichTextSync(length: number): InputMethodRichText
 | 错误码ID | 错误信息 |
 | -------- | -------- |
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
+| 12800016 | input method client is not editable. |
 
 **示例：**
 
@@ -5681,6 +5685,7 @@ getRightRichText(length: number): Promise&lt;InputMethodRichText&gt;
 | 错误码ID | 错误信息 |
 | -------- | -------- |
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
+| 12800016 | input method client is not editable. |
 
 **示例：**
 
@@ -5743,6 +5748,7 @@ getRightRichTextSync(length: number): InputMethodRichText
 | 错误码ID | 错误信息 |
 | -------- | -------- |
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
+| 12800016 | input method client is not editable. |
 
 **示例：**
 
@@ -6793,6 +6799,7 @@ registerInAppProxyIme(options?: RegisterOptions): Promise&lt;void&gt;
 
 | 错误码ID | 错误信息 |
 | --- | --- |
+| 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 | 12800027 | The caller is not a focused application. |
 | 12800028 | The input method extension is not allowed. |
 
@@ -6828,6 +6835,14 @@ unregisterInAppProxyIme(): Promise&lt;void&gt;
 | 类型 | 说明 |
 | --- | --- |
 | Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[输入法框架错误码](errorcode-inputmethod-framework.md)。
+
+| 错误码ID | 错误信息 |
+| --- | --- |
+| 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 
 **示例：**
 

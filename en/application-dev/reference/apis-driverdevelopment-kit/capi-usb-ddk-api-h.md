@@ -155,7 +155,7 @@ Obtains the configuration descriptor. To prevent memory leak, use [OH_Usb_FreeCo
 | Name                                           | Description |
 |---------------------------------------------------| -- |
 | uint64_t deviceId                                 | Device ID, which can be obtained through [OH_Usb_GetDevices](#oh_usb_getdevices). It represents the device whose configuration descriptor is to be obtained. |
-| uint8_t configIndex                               | Configuration index, corresponding to the bConfigurationValue field in the USB protocol configuration descriptor. |
+| uint8_t configIndex                               | Configuration index, corresponding to the **bConfigurationValue** field in the USB protocol configuration descriptor. |
 | struct [UsbDdkConfigDescriptor](capi-usbddk-usbddkconfigdescriptor.md) ** const config | Output parameter used to receive the obtained configuration descriptor, including the standard configuration descriptor defined in the USB protocol, as well as the associated interface descriptors and endpoint descriptors. |
 
 **Returns:**
@@ -203,7 +203,7 @@ Claims a USB interface exclusively. After calling this method, you must call [OH
 | Name | Description |
 | -- | -- |
 | uint64_t deviceId | Device ID, which can be obtained through [OH_Usb_GetDevices](#oh_usb_getdevices). It represents the device to operate. |
-| uint8_t interfaceIndex | Interface index, which corresponds to bInterfaceNumber in the USB protocol. |
+| uint8_t interfaceIndex | Interface index, which corresponds to **bInterfaceNumber** in the USB protocol. |
 | uint64_t *interfaceHandle | Output parameter used to receive the claimed interface operation handle. After the interface is successfully claimed, this parameter is assigned a value. |
 
 **Returns:**

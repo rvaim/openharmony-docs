@@ -61,7 +61,7 @@ hilog模块日志接口定义，通过这些接口实现日志打印相关功能
 >
 > 如果设置的日志级别低于[全局日志级别](../../dfx/hilog.md#查看和设置日志级别)，OH_LOG_SetMinLogLevel()设置不生效。
 >
-> debug版本应用下，OH_LOG_SetMinLogLevel()和OH_LOG_SetLogLevel()函数均不生效。
+> 使用[debug模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)构建的应用中，OH_LOG_SetMinLogLevel()和OH_LOG_SetLogLevel()函数均不生效。
 
 ## 枚举类型说明
 
@@ -444,7 +444,7 @@ void OH_LOG_SetMinLogLevel(LogLevel level)
 
 1. 如果设置的日志级别低于[全局日志级别](../../dfx/hilog.md#查看和设置日志级别)，设置不生效。
 
-2. debug版本应用下，此函数不生效。
+2. 使用[debug模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)构建的应用中，此函数不生效。
 
 **起始版本：** 15
 
@@ -466,7 +466,7 @@ void OH_LOG_SetLogLevel(LogLevel level, PreferStrategy prefer)
 
 可通过prefer参数配置不同的偏好策略。如果选择策略PREFER_CLOSE_LOG，等同于调用OH_LOG_SetMinLogLevel。
 
-注意：debug版本应用下，此函数不生效。
+注意：使用[debug模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)构建的应用中，此函数不生效。
 
 **起始版本：** 21
 

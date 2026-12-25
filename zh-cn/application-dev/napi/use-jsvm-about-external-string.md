@@ -37,13 +37,18 @@ JSVM-API接口开发流程参考[使用JSVM-API实现JS与C/C++语言交互开�
 
 cpp部分代码：
 
-```cpp
+<!-- @[oh_jsvm_create_external_string](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/UsageInstructionsTwo/externalstring/src/main/cpp/hello.cpp) -->
+
+``` C++
 #include <cstring>
 #include <string>
-static char stringLatin1[] = "hello";
-static char16_t stringUTF16[] = u"world";
 
-static JSVM_Value testExternalString(JSVM_Env env, JSVM_CallbackInfo info) {
+static constexpr size_t STRING_BUF_SIZE = 10;
+static char g_stringLatin1[] = "hello";
+static char16_t g_stringUtf16[] = u"world";
+
+static JSVM_Value TestExternalString(JSVM_Env env, JSVM_CallbackInfo info)
+{
     JSVM_VM vm;
     OH_JSVM_GetVM(env, &vm);
 
@@ -51,40 +56,33 @@ static JSVM_Value testExternalString(JSVM_Env env, JSVM_CallbackInfo info) {
     OH_JSVM_OpenHandleScope(env, &handleScope);
     JSVM_Value jsStrLatin1 = nullptr;
     bool copied = true;
-    char buf[10];
-    OH_JSVM_CreateExternalStringLatin1(env, stringLatin1, strlen(stringLatin1), nullptr, nullptr,
+    char buf[STRING_BUF_SIZE];
+    OH_JSVM_CreateExternalStringLatin1(env, g_stringLatin1, strlen(g_stringLatin1), nullptr, nullptr,
                                        &jsStrLatin1, &copied);
-    OH_JSVM_GetValueStringUtf8(env, jsStrLatin1, buf, 10, nullptr);
-    OH_LOG_INFO(LOG_APP, "created latin1 string is : %{public}s\n", buf);
+    OH_JSVM_GetValueStringUtf8(env, jsStrLatin1, buf, STRING_BUF_SIZE, nullptr);
+    OH_LOG_INFO(LOG_APP, "created latin1 string is : %{public}s", buf);
     // 这里 copied 为 true 表示创建 external string 失败，否则表示创建成功
-    OH_LOG_INFO(LOG_APP, "create external string result, copied : %{public}d\n", copied);
+    OH_LOG_INFO(LOG_APP, "create external string result, copied : %{public}d", copied);
     copied = true;
     JSVM_Value jsStrUTF16 = nullptr;
-    OH_JSVM_CreateExternalStringUtf16(env, stringUTF16, std::char_traits<char16_t>::length(stringUTF16),
+    OH_JSVM_CreateExternalStringUtf16(env, g_stringUtf16, std::char_traits<char16_t>::length(g_stringUtf16),
                                       nullptr, nullptr, &jsStrUTF16, &copied);
-    OH_JSVM_GetValueStringUtf8(env, jsStrUTF16, buf, 10, nullptr);
-    OH_LOG_INFO(LOG_APP, "created utf16 string is : %{public}s\n", buf);
+    OH_JSVM_GetValueStringUtf8(env, jsStrUTF16, buf, STRING_BUF_SIZE, nullptr);
+    OH_LOG_INFO(LOG_APP, "created utf16 string is : %{public}s", buf);
     // 这里 copied 为 true 表示创建 external string 失败，否则表示创建成功
-    OH_LOG_INFO(LOG_APP, "create external string result, copied : %{public}d\n", copied);
+    OH_LOG_INFO(LOG_APP, "create external string result, copied : %{public}d", copied);
     OH_JSVM_CloseHandleScope(env, handleScope);
 
     return nullptr;
 }
 
 static JSVM_CallbackStruct param[] = {
-    {.data = nullptr, .callback = testExternalString},
+    {.data = nullptr, .callback = TestExternalString},
 };
-
-static JSVM_CallbackStruct *method = param;
-
-// testExternalString方法别名，供JS调用
 static JSVM_PropertyDescriptor descriptor[] = {
-    {"testExternalString", nullptr, method++, nullptr, nullptr, nullptr, JSVM_DEFAULT},
+    {"testExternalString", nullptr, &param[0], nullptr, nullptr, nullptr, JSVM_DEFAULT},
 };
-
-// 样例测试JS
-const char *srcCallNative = R"JS(testExternalString();)JS";
-
+const char *SRC_CALL_NATIVE = R"JS(testExternalString();)JS";
 ```
 
 ## 预期输出结果
