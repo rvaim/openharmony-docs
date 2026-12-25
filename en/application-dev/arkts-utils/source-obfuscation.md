@@ -36,7 +36,7 @@ It primarily offers renaming and trustlist configuration for retention.
 
 Source code obfuscation tools vary in type analysis mechanisms, obfuscation strategies, and execution efficiency based on the target language. For example, ProGuard targets strongly-typed languages like Java, where each type has a clear definition source. This feature makes the type relationship tracing and processing in the obfuscation process more accurate, greatly reducing the need for retention rules.
 
-In contrast, ArkGuard targets JS, TS, and ArkTS. Suppose ArkGuard supports configuring a trustlist for specific types. JS supports dynamic modification of objects and functions at runtime, but obfuscation is a static process in the compilation phase. This difference may cause a failure in parsing obfuscated named at runtime, resulting in runtime exceptions. TS and ArkTS use a structural type system, where different named types with the same structure are considered as equivalent types. Therefore, it is difficult to trace the exact source of types. 
+In contrast, ArkGuard targets JS, TS, and ArkTS. Suppose ArkGuard supports configuring a trustlist for specific types. JS supports dynamic modification of objects and functions at runtime, but obfuscation is a static process in the compilation phase. This difference may cause a failure in parsing obfuscated names at runtime, resulting in runtime exceptions. TS and ArkTS use a structural type system, where different named types with the same structure are considered as equivalent types. Therefore, it is difficult to trace the exact source of types. 
 As such, when using ArkGuard, you need to configure trustlists for more syntax scenarios. Moreover, ArkGuard uses a global property retention mechanism that retains all properties with the same name according to the trustlist. It does not support precise retention settings for specific types.
 
 The following is an example:
@@ -469,7 +469,7 @@ If this option is configured, the console.* statements in the following scenario
    <!-- @[optionExample_removeLog2](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSCompilationToolchain/ArkGuardForSourceCodeObfuscation/ArkGuardObfuscationAbility/entry/src/main/ets/arkguardability/ArkGuardAbility.ts) -->    
    
    ``` TypeScript
-   console.info("in tolevel");
+   console.info("in toplevel");
    ```
 2. Calls within a code block. 
    Example:
@@ -522,7 +522,7 @@ Example:
 
 >**NOTE**
 >
->A new **namecache.json** file is generated each time the module if fully built. Therefore, save a copy of the file each time you publish a new version.
+>A new **namecache.json** file is generated each time the module is fully built. Therefore, save a copy of the file each time you publish a new version.
 
 ### -apply-namecache
 
@@ -634,7 +634,7 @@ You can configure the `-extra-options strip-not-compiled-module-name` option to 
 
 This option is supported since API version 22.
 
-When this option is enabled, only the names of compiled modules and their directly or indirectly dependent local source code Har modules are added to the obfuscation trustlist. All other module names are not retained.
+When this option is enabled, only the names of compiled modules and their directly or indirectly dependent local source code HAR modules are added to the obfuscation trustlist. All other module names are not retained.
 
 **How to use -extra-options**
 

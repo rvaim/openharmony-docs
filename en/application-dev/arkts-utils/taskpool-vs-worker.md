@@ -75,7 +75,7 @@ In the following scenarios, tasks usually need to run for a long time or depend 
 
   For details, see [Using Worker for Interdependent Synchronous Tasks](sync-task-development.md#using-worker-for-interdependent-synchronous-tasks).
 
-### Recommended Scenarios for Worker
+### Recommended Scenarios for TaskPool
 
 In the following scenarios, tasks are typically relatively independent and have higher requirements for scheduling, cancellation, or management capabilities, making TaskPool the suitable choice:
 

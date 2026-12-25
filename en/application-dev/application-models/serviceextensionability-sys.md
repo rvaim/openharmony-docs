@@ -664,9 +664,9 @@ When a ServiceExtensionAbility is used to provide sensitive services, the client
       });
   
       let callerTokenId = rpc.IPCSkeleton.getCallingTokenId();
-      let accessManger = abilityAccessCtrl.createAtManager();
+      let accessManager = abilityAccessCtrl.createAtManager();
       // The permission to be verified varies depending on the service requirements. ohos.permission.GET_BUNDLE_INFO_PRIVILEGED is only an example.
-      let grantStatus = accessManger.verifyAccessTokenSync(callerTokenId, 'ohos.permission.GET_BUNDLE_INFO_PRIVILEGED');
+      let grantStatus = accessManager.verifyAccessTokenSync(callerTokenId, 'ohos.permission.GET_BUNDLE_INFO_PRIVILEGED');
       if (grantStatus === abilityAccessCtrl.GrantStatus.PERMISSION_DENIED) {
         hilog.info(DOMAIN_NUMBER, TAG, 'PERMISSION_DENIED');
         callback(ERR_DENY, data); // The verification fails and an error is returned.
