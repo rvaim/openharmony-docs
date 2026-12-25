@@ -2401,12 +2401,14 @@ enableAsyncLoad(options?: CustomComponentAsyncLoadOptions): void
 graph LR
     A[调用enableAsyncLoad] --> B[同步实例化组件]
     B --> C[build推迟到异步任务执行]
-    C --> D{加载期间}
-    D -->|已配置占位组件且可找到| E[显示占位组件]
-    D -->|未配置占位组件| F[不显示内容]
-    D -->|超过timeout| G[后续帧强制加载]
-    E -->|加载完成，占位组件替换为实际内容| H[框架自动触发渲染更新]
-    F -->|加载完成| H
+    C --> D{有没有占位组件}
+    D -->|有| E[显示占位组件]
+    D -->|没有| F[不显示内容]
+    E --> I[等待空闲时间]
+    F --> I
+    I --> J[加载]
+    J --> H[完成]
+    I -->|超时| G[强制加载]
     G --> H
 ```
 
