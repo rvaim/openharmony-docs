@@ -30,8 +30,8 @@ import { securityGuard } from '@kit.SecurityGuardKit';
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
 | eventId | number | 否 | 否 | 安全事件ID。 |
-| version | string | 否 | 否 | 事件版本。不同版本对应不同数据格式。最大长度50字节（UTF-8编码）。 |
-| content | string | 否 | 否 | 事件内容。上报时最大长度10240字节（UTF-8编码）。 |
+| version | string | 否 | 否 | 事件版本。不同版本对应不同数据格式。最大长度50字节（不含结束符）。 |
+| content | string | 否 | 否 | 事件内容。上报时最大长度10240字节（不含结束符）。 |
 | timestamp | string | 否 | 是 | 事件时间戳，格式为YYYYMMDDHHMMSS（14位数字）。查询结果中会返回该字段；订阅回调中不返回。 |
 
 ## SecurityEventRule
@@ -645,7 +645,7 @@ async function updatePolicy(): Promise<void> {
 | ---- | ---- | ---- | ---- | ---- |
 | eventId | number | 否 | 否 | 事件类型ID。 |
 | version | string | 否 | 否 | 事件版本号。 |
-| content | string | 否 | 否 | 事件内容，JSON字符串格式。最大长度10240字节（UTF-8编码）。 |
+| content | string | 否 | 否 | 事件内容，JSON字符串格式。 |
 | clientStatus | [AuthClientStatus](#authclientstatus)[] | 否 | 是 | 客户端会话状态列表，用于标记降级客户端。降级的客户端仅上报通知，不参与从严聚合（从严聚合指任一客户端阻断即阻断、全部客户端放行才放行，参见[AuthProvider.requestAuthResult()](js-apis-security-guard-sys.md#requestauthresult)的说明）。 |
 
 ## AuthClientStatus
