@@ -461,7 +461,7 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
 
     DLP沙箱分身关闭后会进行沙箱卸载，如果不希望DLP沙箱分身关闭时卸载该沙箱可以在沙箱中调用
   
-    设置保留沙箱接口，只有当再次调用取消保留沙箱接口并关闭DLP沙箱分身才会触发沙箱的卸载。
+    设置保留沙箱接口，只有当再次调用取消保留沙箱接口并关闭DLP沙箱分身时，才会触发沙箱的卸载。
 
     9.1 调用接口[setRetentionState()](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionsetretentionstate)设置保留沙箱，传入参数为本沙箱内打开的DLP文件的URI列表，该接口只允许在沙箱中调用。
 
