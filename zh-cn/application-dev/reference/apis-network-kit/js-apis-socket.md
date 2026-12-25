@@ -2652,8 +2652,11 @@ let tcpconnectoptions: socket.TCPConnectOptions = {
 }
 tcp.connect(tcpconnectoptions)
 tcp.getSocketFd((err: BusinessError, data: number) => {
-  console.error("getSocketFd failed: " + err);
-  console.info("socketFd: " + data);
+	if(err){
+  		console.error("getSocketFd failed: " + err);
+        return;
+     }
+  	console.info("socketFd: " + data);
 })
 ```
 ### getSocketFd<sup>10+</sup>
