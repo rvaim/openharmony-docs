@@ -284,7 +284,7 @@ try {
   console.info('get installTime failed, code: ' + err.code + ', message: ' + err.message);
 }
 ```
- 
+
 ## PerformanceClassLevel<sup>19+</sup>
 
 表示设备能力定级的枚举。
