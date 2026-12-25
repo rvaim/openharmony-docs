@@ -69,9 +69,9 @@ import { common } from '@kit.AbilityKit';
 @Component
 struct Index {
   private context: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
-  private VpnConnection: vpn.VpnConnection = vpn.createVpnConnection(this.context);
+  private vpnConnection: vpn.VpnConnection = vpn.createVpnConnection(this.context);
   functionTest(): void {
-    console.info("vpn createVpnConnection: " + JSON.stringify(this.VpnConnection));
+    console.info("vpn createVpnConnection: " + JSON.stringify(this.vpnConnection));
   }
   build() {  }
 }
@@ -130,7 +130,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 @Component
 struct Index {
   private context: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
-  private VpnConnection: vpn.VpnConnection = vpn.createVpnConnection(this.context);
+  private vpnConnection: vpn.VpnConnection = vpn.createVpnConnection(this.context);
   SetUp(): void {
     let config: vpn.VpnConfig = {
       addresses: [{
@@ -143,7 +143,7 @@ struct Index {
       mtu: 1400,
       dnsAddresses: ["114.114.114.114"]
     }
-    this.VpnConnection.setUp(config, (error: BusinessError, data: number) => {
+    this.vpnConnection.setUp(config, (error: BusinessError, data: number) => {
       if (error) {
         console.error(JSON.stringify(error));
         return;
@@ -213,7 +213,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 @Component
 struct Index {
   private context: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
-  private VpnConnection: vpn.VpnConnection = vpn.createVpnConnection(this.context);
+  private vpnConnection: vpn.VpnConnection = vpn.createVpnConnection(this.context);
   SetUp(): void {
     let config: vpn.VpnConfig = {
       addresses: [{
@@ -226,7 +226,7 @@ struct Index {
       mtu: 1400,
       dnsAddresses: ["114.114.114.114"]
     }
-    this.VpnConnection.setUp(config).then((data: number) => {
+    this.vpnConnection.setUp(config).then((data: number) => {
       console.info("setUp success, tunfd: " + JSON.stringify(data));
     }).catch((err: BusinessError) => {
       console.error("setUp fail" + JSON.stringify(err));
@@ -284,7 +284,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 @Component
 struct Index {
   private context: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
-  private VpnConnection: vpn.VpnConnection = vpn.createVpnConnection(this.context);
+  private vpnConnection: vpn.VpnConnection = vpn.createVpnConnection(this.context);
 
   Protect(): void {
     let tcp: socket.TCPSocket = socket.constructTCPSocketInstance();
@@ -303,7 +303,7 @@ struct Index {
     tcp.connect(addressConnect);
     tcp.getSocketFd().then((tunnelFd: number) => {
       console.info("tunnelFd: " + tunnelFd);
-      this.VpnConnection.protect(tunnelFd, (error: BusinessError) => {
+      this.vpnConnection.protect(tunnelFd, (error: BusinessError) => {
         console.error(JSON.stringify(error));
       });
     });
@@ -365,7 +365,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 @Component
 struct Index {
   private context: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
-  private VpnConnection: vpn.VpnConnection = vpn.createVpnConnection(this.context);
+  private vpnConnection: vpn.VpnConnection = vpn.createVpnConnection(this.context);
 
   Protect(): void {
     let tcp: socket.TCPSocket = socket.constructTCPSocketInstance();
@@ -384,7 +384,7 @@ struct Index {
     tcp.connect(addressConnect);
     tcp.getSocketFd().then((tunnelFd: number) => {
       console.info("tunnelFd: " + tunnelFd);
-      this.VpnConnection.protect(tunnelFd).then(() => {
+      this.vpnConnection.protect(tunnelFd).then(() => {
         console.info("protect success.");
       }).catch((err: BusinessError) => {
         console.error("protect fail" + JSON.stringify(err));
@@ -440,9 +440,9 @@ import { BusinessError } from '@kit.BasicServicesKit';
 @Component
 struct Index {
   private context: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
-  private VpnConnection: vpn.VpnConnection = vpn.createVpnConnection(this.context);
+  private vpnConnection: vpn.VpnConnection = vpn.createVpnConnection(this.context);
   Destroy(): void {
-    this.VpnConnection.destroy((error: BusinessError) => {
+    this.vpnConnection.destroy((error: BusinessError) => {
       console.error(JSON.stringify(error));
     });
   }
@@ -495,9 +495,9 @@ import { BusinessError } from '@kit.BasicServicesKit';
 @Component
 struct Index {
   private context: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
-  private VpnConnection: vpn.VpnConnection = vpn.createVpnConnection(this.context);
+  private vpnConnection: vpn.VpnConnection = vpn.createVpnConnection(this.context);
   Destroy(): void {
-    this.VpnConnection.destroy().then(() => {
+    this.vpnConnection.destroy().then(() => {
       console.info("destroy success.");
     }).catch((err: BusinessError) => {
       console.error("destroy fail" + JSON.stringify(err));
