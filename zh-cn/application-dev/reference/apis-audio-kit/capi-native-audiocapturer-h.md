@@ -70,7 +70,9 @@ OH_AudioStream_Result OH_AudioCapturer_Release(OH_AudioCapturer* capturer)
 
 释放输入音频流。
 
-调用本接口无需ohos.permission.MICROPHONE权限。释放成功后，音频采集器实例不能再使用。
+释放成功后，音频采集器实例不能再使用。
+
+**需要权限：**从API版本10开始至API版本26.0.1，需要申请ohos.permission.MICROPHONE权限。从API版本26.1.0开始，无需该权限。
 
 **起始版本：** 10
 
@@ -124,7 +126,9 @@ OH_AudioStream_Result OH_AudioCapturer_Pause(OH_AudioCapturer* capturer)
 
 暂停输入音频流。在暂停音频后，后续需要恢复录音的场景，建议使用pause。
 
-调用本接口无需ohos.permission.MICROPHONE权限。暂停后恢复录音，需调用[OH_AudioCapturer_Start](#oh_audiocapturer_start)，并满足该接口的权限要求。
+暂停后恢复录音，需调用[OH_AudioCapturer_Start](#oh_audiocapturer_start)，并满足该接口的权限要求。
+
+**需要权限：**从API版本10开始至API版本26.0.1，需要申请ohos.permission.MICROPHONE权限。从API版本26.1.0开始，无需该权限。
 
 **起始版本：** 10
 
@@ -151,7 +155,9 @@ OH_AudioStream_Result OH_AudioCapturer_Stop(OH_AudioCapturer* capturer)
 
 停止音频采集器，停止输入音频流后，如果需要彻底结束录音，建议使用stop。
 
-调用本接口无需ohos.permission.MICROPHONE权限。停止后重新启动录音，需调用[OH_AudioCapturer_Start](#oh_audiocapturer_start)，并满足该接口的权限要求。
+停止后重新启动录音，需调用[OH_AudioCapturer_Start](#oh_audiocapturer_start)，并满足该接口的权限要求。
+
+**需要权限：**从API版本10开始至API版本26.0.1，需要申请ohos.permission.MICROPHONE权限。从API版本26.1.0开始，无需该权限。
 
 **起始版本：** 10
 
