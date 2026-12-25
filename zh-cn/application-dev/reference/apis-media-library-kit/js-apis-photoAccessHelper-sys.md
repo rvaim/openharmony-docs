@@ -9992,11 +9992,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 
 批量资产变更请求。
 
-### 属性
-
 **系统接口**：此接口为系统接口。
-
-**模型约束**：此接口仅可在Stage模型下使用。
 
 **系统能力**：SystemCapability.FileManagement.PhotoAccessHelper.Core
 
@@ -11832,7 +11828,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 
 ### setSubTitle<sup>18+</sup> 
 
-setSubTitle(title: string): Promise&lt;void&gt;
+setSubTitle(subTitle: string): Promise&lt;void&gt;
 
 设置时刻副标题内容。
 
@@ -11858,7 +11854,7 @@ setSubTitle(title: string): Promise&lt;void&gt;
 
 | 类型                        | 说明           |
 | --------------------------- | -------------- |
-| Promise&lt;void&gt; | Promise对象。无返回结果的Promise对象。|
+| Promise&lt;void&gt; | Promise<void>：Promise对象，无返回结果。|
 
 **错误码：**
 
@@ -12159,7 +12155,7 @@ setRelationship(relationship: string): Promise&lt;void&gt;
 | :------- | :-------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 23800151 | The scenario parameter verification fails. Possible causes: 1. The input parameter is not within the valid range.  | 
+| 23800151 | The scenario parameter verification fails. Possible causes: The input parameter is not within the valid range.  | 
 | 23800301 | Internal system error. It is recommended to retry and check the logs. Possible causes: 1. Database corrupted; 2. The file system is abnormal; 3. The IPC request timed out.            |
 
 **示例：**
@@ -15755,10 +15751,10 @@ try {
 | dateTakenMs | number  | 否 | 否 | 文件拍摄时的Unix时间戳（单位：毫秒）。<br>**系统接口**：此接口为系统接口。  |
 | dateModifiedMs| number  | 否 | 是 | 文件修改时的Unix时间戳。单位为毫秒。<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。  |
 | hiddenTime | number  | 否 | 是 | 媒体资产（图片/视频）的隐藏时间。单位为毫秒。<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。  |
-| position | [PositionType](arkts-apis-photoAccessHelper-e.md#positiontype16)  | 否 | 是 | 媒体资产（图片/视频）的所在位置。<br>**起始版本：** 23<br>**系统接口**：此接口为系统接口。  |
+| position<sup>23+</sup> | [PositionType](arkts-apis-photoAccessHelper-e.md#positiontype16)  | 否 | 是 | 媒体资产（图片/视频）的所在位置。<br>**系统接口**：此接口为系统接口。  |
 | displayName | string  | 否 | 是 | 媒体资产（图片/视频）的显示名称。<br>**起始版本：** 23<br>**系统接口**：此接口为系统接口。  |
-| size | number  | 否 | 是 | 媒体资产（图片/视频）的文件大小（单位：字节）。动态照片的size包括图片和视频的总大小。<br>**起始版本：** 23<br>**系统接口**：此接口为系统接口。  |
-| albumChangeInfos | [AlbumChangeInfo](#albumchangeinfo20)[]  | 否 | 是 | 智慧相册的相册变更信息。<br>**起始版本：** 23<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。  |
+| size<sup>23+</sup> | number  | 否 | 是 | 媒体资产（图片/视频）的文件大小（单位：字节）。动态照片的size包括图片和视频的总大小。<br>**系统接口**：此接口为系统接口。  |
+| albumChangeInfos<sup>23+</sup> | [AlbumChangeInfo](#albumchangeinfo20)[]  | 否 | 是 | 智慧相册的相册变更信息。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。  |
 | shareRiskStatus | [ShareAlbumRiskStatus](#sharealbumriskstatus) | 否 | 是 | 共享相册资产的风险状态。该值为整数。<br>**起始版本：** 26.0.1<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。  |
 | assetSourceType | [AssetSourceType](#assetSourceType26.0.0) | 否 | 是 | 资产来源类型。默认值：0。<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。  |
 | shareDateDay | number | 否 | 是 | 共享相册资产共享的日期。该值为整数。<br>**起始版本：** 26.0.1<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。  |
@@ -15779,6 +15775,10 @@ try {
 ## AssetSourceType<sup>26.0.0+</sup>
 
 资产的来源类型。
+
+**起始版本**： 26.0.0。
+
+**模型约束**： 此接口仅可在Stage模型下使用。
 
 **系统接口**：此接口为系统接口。
 
