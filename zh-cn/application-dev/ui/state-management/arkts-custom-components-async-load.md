@@ -33,7 +33,7 @@
 
 **异步加载**：组件实际内容的构建推迟至首帧之后的空闲时段执行的加载方式。启用后，组件生命周期回调时序相应推迟（详见[约束与限制](#约束与限制)）。
 
-**占位组件**：异步加载期间显示的临时组件，通过[PlaceholderOptions](../../reference/apis-arkui/arkts-apis-placeholderregister.md#placeholderoptions)配置：id指向经[getPlaceholderRegister()](../../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#getplaceholderregister)注册的占位模板，size为布局建议尺寸（数字单位为vp，越接近实际内容尺寸，替换时视觉跳动越小）。未配置占位组件时，加载完成前组件位置不显示内容。
+**占位组件**：异步加载期间显示的临时组件，通过[PlaceholderOptions](../../reference/apis-arkui/arkts-apis-placeholderregister.md#placeholderoptions)配置：ID指向经[getPlaceholderRegister()](../../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#getplaceholderregister)注册的占位模板，size为布局建议尺寸（数字单位为vp，越接近实际内容尺寸，替换时视觉跳动越小）。未配置占位组件时，加载完成前组件位置不显示内容。
 
 **超时强制加载**：一种兜底机制。超时阈值到期后仍未完成加载的组件，由框架在后续帧强制加载。timeout取正数（默认1000 ms）时，在阈值内等待空闲完成，到期后强制加载；取0表示不等待；取负数或正/负无穷大表示永不超时（正无穷大按负值处理）。取值语义详见[CustomComponentAsyncLoadOptions](../../reference/apis-arkui/js-apis-stateManagement.md#customcomponentasyncloadoptions)。
 
@@ -103,7 +103,9 @@ struct Index {
 
 占位模板须为全局、无参、只读静态渲染的受限[@Builder](./arkts-builder.md)函数，通过isPlaceholder参数声明。受限Builder只能包含静态渲染内容：不得访问响应式状态（如绑定状态变量），不得注册手势、动画或回调；动画组件（如LoadingProgress）依赖动画驱动，同样不可用。
 
-> **注意**：未声明为`@Builder({ isPlaceholder: true })`的builder会被拒绝注册，对应的id不会注册成功。
+> **说明**：
+>
+> 未声明为`@Builder({ isPlaceholder: true })`的builder会被拒绝注册，对应的ID不会注册成功。
 
 合规的占位模板定义如下：
 
@@ -123,7 +125,7 @@ function HeavyPlaceholder() {
 
 **注册占位模板**
 
-占位注册表经getUIContext().getPlaceholderRegister()获取，按UI实例隔离。在页面的aboutToAppear()中注册占位模板，在aboutToDisappear()中注销。未注销也不会造成内存泄漏：注册的条目会随UI实例销毁一并释放。但条目在UI实例存续期间常驻内存，不及时注销会使对应id持续被占用；此外，以不同id重复注册时，注册条目还会不断累积。因此建议随页面生命周期注销：
+占位注册表经getUIContext().getPlaceholderRegister()获取，按UI实例隔离。在页面的aboutToAppear()中注册占位模板，在aboutToDisappear()中注销。未注销也不会造成内存泄漏：注册的条目会随UI实例销毁一并释放。但条目在UI实例存续期间常驻内存，不及时注销会使对应ID持续被占用；此外，以不同ID重复注册时，注册条目还会不断累积。因此建议随页面生命周期注销：
 
 ```ts
 aboutToAppear() {
@@ -139,7 +141,7 @@ aboutToDisappear() {
 
 **启用异步加载并绑定占位**
 
-在组件构造期调用enableAsyncLoad时，通过placeholder绑定占位模板。id须与注册的模板id一致；size为布局建议尺寸，数字单位为vp，越接近实际内容尺寸，占位组件替换为实际内容时视觉跳动越小。配置示例如下：
+在组件构造期调用enableAsyncLoad时，通过placeholder绑定占位模板。ID须与注册的模板ID一致；size为布局建议尺寸，数字单位为vp，越接近实际内容尺寸，占位组件替换为实际内容时视觉跳动越小。配置示例如下：
 
 ```ts
 UIUtils.getCustomComponentContext(this).enableAsyncLoad({
@@ -176,7 +178,7 @@ function HeavyPlaceholder() {
 struct HeavyComponent {
   @ComponentInit
   init() {
-    // 占位id须与注册的模板id一致；size为布局建议尺寸，数字单位为vp，
+    // 占位ID须与注册的模板ID一致；size为布局建议尺寸，数字单位为vp，
     // 越接近实际内容尺寸，占位替换为实际内容时视觉跳动越小
     UIUtils.getCustomComponentContext(this).enableAsyncLoad({
       placeholder: {
