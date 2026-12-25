@@ -229,7 +229,7 @@ getCellularRxBytes(callback: AsyncCallback\<number>): void
 | 2100003   | System internal error.                       |
 | 2103005   | Failed to read the system map.               |
 | 2103011   | Failed to create a system map.               |
-| 2103012   | Failed to obtain the NIC name.               |
+| 2103012   | Failed to obtain the NIC name. <br>适用版本：10-26.0.1              |
 
 **示例：**
 
@@ -274,7 +274,7 @@ getCellularRxBytes(): Promise\<number>
 | 2100003   | System internal error.                       |
 | 2103005   | Failed to read the system map.               |
 | 2103011   | Failed to create a system map.               |
-| 2103012   | Failed to obtain the NIC name.               |
+| 2103012   | Failed to obtain the NIC name.<br>适用版本：10-26.0.1               |
 
 **示例：**
 
@@ -317,7 +317,7 @@ getCellularTxBytes(callback: AsyncCallback\<number>): void
 | 2100003   | System internal error.                       |
 | 2103005   | Failed to read the system map.               |
 | 2103011   | Failed to create a system map.               |
-| 2103012   | Failed to obtain the NIC name.               |
+| 2103012   | Failed to obtain the NIC name. <br>适用版本：10-26.0.1              |
 
 **示例：**
 
@@ -362,7 +362,7 @@ getCellularTxBytes(): Promise\<number>
 | 2100003   | System internal error.                       |
 | 2103005   | Failed to read the system map.               |
 | 2103011   | Failed to create a system map.               |
-| 2103012   | Failed to obtain the NIC name.               |
+| 2103012   | Failed to obtain the NIC name. <br>适用版本：10-26.0.1              |
 
 **示例：**
 
