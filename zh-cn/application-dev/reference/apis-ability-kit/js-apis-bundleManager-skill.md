@@ -25,8 +25,8 @@ import { bundleManager } from '@kit.AbilityKit';
 
 | 名称     | 类型   | 只读 | 可选 | 说明       |
 | -------- | ------ | ---- | ---- | ---------- |
-| actions     | Array\<string> | 是   | 否   | Skill接收的[Action集合](js-apis-ability-wantConstant.md#action)。 |
-| entities    | Array\<string> | 是   | 否   | Skill接收的[Entity集合](js-apis-ability-wantConstant.md#entity)。   |
+| actions     | Array\<string> | 是   | 否   | Skill接收的[Action](js-apis-app-ability-wantConstant.md#action)集合。 |
+| entities    | Array\<string> | 是   | 否   | Skill接收的Entity集合，详情参考[entities](js-apis-app-ability-want.md#want)介绍。|
 | uris | Array\<[SkillUri](#skilluri)> | 是   | 否   | Want匹配的Uri集合。 |
 | domainVerify     | boolean | 是   | 否   | 标识是否开启域名校验，仅在AbilityInfo中存在。取值为true表示开启域名校验，需要进行域名验证；取值为false表示未开启域名校验。 |
 
