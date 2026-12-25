@@ -973,7 +973,7 @@ getEncoded(): DataBlob
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -1022,7 +1022,7 @@ getKeySize(): number
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息              |
 | -------- | ---------------------- |
@@ -1121,7 +1121,7 @@ getAsyKeySpec(itemType: AsyKeySpecItem): bigint | string | number
 | bigint \| string \| number | 用于查看密钥参数的具体内容。 |
 
 **错误码：**
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -1205,7 +1205,7 @@ getEncodedDer(format: string): DataBlob
 | [DataBlob](#datablob) | 返回满足ASN.1语法和DER编码的指定密钥格式的公钥数据。 |
 
 **错误码：**
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -1260,7 +1260,7 @@ getEncodedPem(format: string): string
 | string | PEM编码的公钥数据。 |
 
 **错误码：**
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -1325,7 +1325,7 @@ getKeyData(itemType: AsyKeyDataItem): Promise\<Uint8Array>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -1474,7 +1474,7 @@ getAsyKeySpec(itemType: AsyKeySpecItem): bigint | string | number
 | bigint \| string \| number | 用于查看密钥参数的具体内容。 |
 
 **错误码：**
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -1555,7 +1555,7 @@ getEncodedDer(format: string): DataBlob
 | [DataBlob](#datablob) | DER编码的私钥数据。 |
 
 **错误码：**
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -1609,7 +1609,7 @@ getEncodedPem(format: string): string
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -1681,7 +1681,7 @@ getEncodedPem(format: string, config: KeyEncodingConfig): string
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -1749,7 +1749,7 @@ getPubKey(): Promise\<PubKey>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -1848,7 +1848,7 @@ getPubKeySync(): PubKey
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -1957,7 +1957,7 @@ getKeyData(itemType: AsyKeyDataItem): Promise\<Uint8Array>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -2014,7 +2014,7 @@ getKeyDataSync(itemType: AsyKeyDataItem): Uint8Array
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -2096,7 +2096,7 @@ createSymKeyGenerator(algName: string): SymKeyGenerator
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -2159,7 +2159,7 @@ generateSymKey(callback: AsyncCallback\<SymKey>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息      |
 | -------- | ------------- |
@@ -2208,7 +2208,7 @@ generateSymKey(): Promise\<SymKey>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息      |
 | -------- | ------------- |
@@ -2255,7 +2255,7 @@ generateSymKeySync(): SymKey
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息      |
 | -------- | ------------- |
@@ -2308,7 +2308,7 @@ convertKey(key: DataBlob, callback: AsyncCallback\<SymKey>): void
 | callback | AsyncCallback\<[SymKey](#symkey)> | 是   | 回调函数。当生成对称密钥成功，err为undefined，data为获取到的SymKey；否则为错误对象。 |
 
 **错误码：**
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                                               |
 | -------- | --------------------------------------------------- |
@@ -2369,7 +2369,7 @@ convertKey(key: DataBlob): Promise\<SymKey>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                                          |
 | -------- | --------------------------------------------- |
@@ -2433,7 +2433,7 @@ convertKeySync(key: DataBlob): SymKey
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                                               |
 | -------- | --------------------------------------------------- |
@@ -2494,7 +2494,7 @@ createAsyKeyGenerator(algName: string): AsyKeyGenerator
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -2552,7 +2552,7 @@ generateKeyPair(callback: AsyncCallback\<KeyPair>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -2595,7 +2595,7 @@ generateKeyPair(): Promise\<KeyPair>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -2637,7 +2637,7 @@ generateKeyPairSync(): KeyPair
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -2718,7 +2718,7 @@ convertKey(pubKey: DataBlob | null, priKey: DataBlob | null, callback: AsyncCall
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -2816,7 +2816,7 @@ convertKey(pubKey: DataBlob | null, priKey: DataBlob | null): Promise\<KeyPair>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -2876,7 +2876,7 @@ convertKeySync(pubKey: DataBlob | null, priKey: DataBlob | null): KeyPair
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -2945,7 +2945,7 @@ convertPemKey(pubKey: string | null, priKey: string | null): Promise\<KeyPair>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -3027,7 +3027,7 @@ convertPemKey(pubKey: string | null, priKey: string | null, password: string): P
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -3100,7 +3100,7 @@ convertPemKeySync(pubKey: string | null, priKey: string | null): KeyPair
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -3184,7 +3184,7 @@ convertPemKeySync(pubKey: string | null, priKey: string | null, password: string
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -3260,7 +3260,7 @@ createAsyKeyGeneratorBySpec(asyKeySpec: AsyKeySpec): AsyKeyGeneratorBySpec
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -3346,7 +3346,7 @@ generateKeyPair(callback: AsyncCallback\<KeyPair>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -3419,7 +3419,7 @@ generateKeyPair(): Promise\<KeyPair>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -3490,7 +3490,7 @@ generateKeyPairSync(): KeyPair
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -3568,7 +3568,7 @@ generatePriKey(callback: AsyncCallback\<PriKey>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -3641,7 +3641,7 @@ generatePriKey(): Promise\<PriKey>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -3712,7 +3712,7 @@ generatePriKeySync(): PriKey
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -3790,7 +3790,7 @@ generatePubKey(callback: AsyncCallback\<PubKey>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -3863,7 +3863,7 @@ generatePubKey(): Promise\<PubKey>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -3934,7 +3934,7 @@ generatePubKeySync(): PubKey
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -4020,7 +4020,7 @@ static genECCCommonParamsSpec(curveName: string): ECCCommonParamsSpec
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                         |
 | -------- | -------------------------------- |
@@ -4073,7 +4073,7 @@ static convertPoint(curveName: string, encodedPoint: Uint8Array): Point
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -4128,7 +4128,7 @@ static getEncodedPoint(curveName: string, point: Point, format: string): Uint8Ar
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -4196,7 +4196,7 @@ static genDHCommonParamsSpec(pLen: number, skLen?: number): DHCommonParamsSpec
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                         |
 | -------- | -------------------------------- |
@@ -4248,7 +4248,7 @@ static genCipherTextBySpec(spec: SM2CipherTextSpec, mode?: string): DataBlob
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                         |
 | -------- | -------------------------------- |
@@ -4304,7 +4304,7 @@ static getCipherTextSpec(cipherText: DataBlob, mode?: string): SM2CipherTextSpec
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                         |
 | -------- | -------------------------------- |
@@ -4366,7 +4366,7 @@ createCipher(transformation: string): Cipher
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -4473,7 +4473,7 @@ init(opMode: CryptoMode, key: Key, params: ParamsSpec | null, callback: AsyncCal
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                                                 |
 | -------- | --------------------------------------------------------- |
@@ -4554,7 +4554,7 @@ init(opMode: CryptoMode, key: Key, params: ParamsSpec | null): Promise\<void>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                                          |
 | -------- | ------------------------------------------------- |
@@ -4587,7 +4587,7 @@ initSync(opMode: CryptoMode, key: Key, params: ParamsSpec | null): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -4640,7 +4640,7 @@ update(data: DataBlob, callback: AsyncCallback\<DataBlob>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                                    |
 | -------- | ------------------------------------------- |
@@ -4688,7 +4688,7 @@ update(data: DataBlob): Promise\<DataBlob>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                                     |
 | -------- | -------------------------------------------- |
@@ -4727,7 +4727,7 @@ updateSync(data: DataBlob): DataBlob
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -4803,7 +4803,7 @@ doFinal(data: DataBlob | null, callback: AsyncCallback\<DataBlob>): void
 | callback | AsyncCallback\<[DataBlob](#datablob)> | 是   | 回调函数。最终加/解密成功时，err为undefined，data为加/解密结果DataBlob；否则为错误对象。 |
 
 **错误码：**
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -5089,7 +5089,7 @@ doFinal(data: DataBlob | null): Promise\<DataBlob>
 | Promise\<[DataBlob](#datablob)> | Promise对象，返回剩余数据的加/解密结果DataBlob。 |
 
 **错误码：**
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                                     |
 | -------- | -------------------------------------------- |
@@ -5195,7 +5195,7 @@ doFinalSync(data: DataBlob | null): DataBlob
 | [DataBlob](#datablob) | 返回剩余数据的加/解密结果DataBlob。 |
 
 **错误码：**
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -5384,7 +5384,7 @@ setCipherSpec(itemType: CipherSpecItem, itemValue: Uint8Array): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -5438,7 +5438,7 @@ getCipherSpec(itemType: CipherSpecItem): string | Uint8Array
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -5491,7 +5491,7 @@ createSign(algName: string): Sign
 | [Sign](#sign) | 返回对应算法的Sign实例。 |
 
 **错误码：**
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -5568,7 +5568,7 @@ Sign实例不支持重复初始化。
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -5606,7 +5606,7 @@ Sign实例不支持重复初始化。
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -5636,7 +5636,7 @@ Sign实例不支持重复调用initSync。
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -5677,7 +5677,7 @@ update(data: DataBlob, callback: AsyncCallback\<void>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -5723,7 +5723,7 @@ update(data: DataBlob): Promise\<void>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -5761,7 +5761,7 @@ updateSync(data: DataBlob): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -5823,7 +5823,7 @@ sign(data: DataBlob | null, callback: AsyncCallback\<DataBlob>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -5975,7 +5975,7 @@ sign(data: DataBlob | null): Promise\<DataBlob>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -6081,7 +6081,7 @@ signSync(data: DataBlob | null): DataBlob
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -6220,7 +6220,7 @@ setSignSpec(itemType: SignSpecItem, itemValue: number \| Uint8Array): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -6273,7 +6273,7 @@ setSignSpec(itemType: SignSpecItem, itemValue: number \| Uint8Array \| boolean):
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -6326,7 +6326,7 @@ getSignSpec(itemType: SignSpecItem): string | number
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -6381,7 +6381,7 @@ createVerify(algName: string): Verify
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -6452,7 +6452,7 @@ init(pubKey: PubKey, callback: AsyncCallback\<void>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -6488,7 +6488,7 @@ init(pubKey: PubKey): Promise\<void>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -6516,7 +6516,7 @@ initSync(pubKey: PubKey): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -6557,7 +6557,7 @@ update(data: DataBlob, callback: AsyncCallback\<void>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -6603,7 +6603,7 @@ update(data: DataBlob): Promise\<void>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -6641,7 +6641,7 @@ updateSync(data: DataBlob): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -6705,7 +6705,7 @@ verify(data: DataBlob | null, signatureData: DataBlob, callback: AsyncCallback\<
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -6869,7 +6869,7 @@ verify(data: DataBlob | null, signatureData: DataBlob): Promise\<boolean>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -6986,7 +6986,7 @@ verifySync(data: DataBlob | null, signatureData: DataBlob): boolean
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -7106,7 +7106,7 @@ recover(signatureData: DataBlob): Promise\<DataBlob | null>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -7222,7 +7222,7 @@ recoverSync(signatureData: DataBlob): DataBlob | null
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -7292,7 +7292,7 @@ setVerifySpec(itemType: SignSpecItem, itemValue: number \| Uint8Array): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -7346,7 +7346,7 @@ setVerifySpec(itemType: SignSpecItem, itemValue: number \| Uint8Array \| boolean
 | itemValue | number \| Uint8Array \| boolean | 是   | 用于指定验签参数的具体值，具体参数含义请参见[SignSpecItem](#signspecitem10)。 |
 
 **错误码：**
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -7399,7 +7399,7 @@ getVerifySpec(itemType: SignSpecItem): string | number
 | string \| number | 获取的验签参数的具体值。 |
 
 **错误码：**
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -7454,7 +7454,7 @@ createKeyAgreement(algName: string): KeyAgreement
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -7514,7 +7514,7 @@ generateSecret(priKey: PriKey, pubKey: PubKey, callback: AsyncCallback\<DataBlob
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -7550,7 +7550,7 @@ generateSecret(priKey: PriKey, pubKey: PubKey): Promise\<DataBlob>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -7584,7 +7584,7 @@ generateSecretSync(priKey: PriKey, pubKey: PubKey): DataBlob
 |[DataBlob](#datablob) | 共享密钥。 |
 
 **错误码：**
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -7694,7 +7694,7 @@ createMd(algName: string): Md
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
@@ -7762,7 +7762,7 @@ update(input: DataBlob, callback: AsyncCallback\<void>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -7804,7 +7804,7 @@ update(input: DataBlob): Promise\<void>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -7836,7 +7836,7 @@ updateSync(input: DataBlob): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -8062,7 +8062,7 @@ digestSync(): DataBlob
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -8371,7 +8371,7 @@ createMac(algName: string): Mac
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
@@ -8420,7 +8420,7 @@ createMac(macSpec: MacSpec): Mac
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
@@ -8489,7 +8489,7 @@ init(key: SymKey, callback: AsyncCallback\<void>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -8523,7 +8523,7 @@ init(key: SymKey): Promise\<void>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -8550,7 +8550,7 @@ initSync(key: SymKey): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -8583,7 +8583,7 @@ update(input: DataBlob, callback: AsyncCallback\<void>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -8621,7 +8621,7 @@ update(input: DataBlob): Promise\<void>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -8653,7 +8653,7 @@ updateSync(input: DataBlob): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -8859,7 +8859,7 @@ doFinal(): Promise\<DataBlob>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -8912,7 +8912,7 @@ doFinalSync(): DataBlob
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -9054,7 +9054,7 @@ getMacLength(): number
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -9185,7 +9185,7 @@ generateRandom(len: number, callback: AsyncCallback\<DataBlob>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -9238,7 +9238,7 @@ generateRandom(len: number): Promise\<DataBlob>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -9362,7 +9362,7 @@ generateRandomSync(len: number): DataBlob
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -9476,7 +9476,7 @@ enableHardwareEntropy(): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息           |
 | -------- | ----------------- |
@@ -9586,7 +9586,7 @@ createKdf(algName: string): Kdf
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -9645,7 +9645,7 @@ generateSecret(params: KdfSpec, callback: AsyncCallback\<DataBlob>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -9724,7 +9724,7 @@ generateSecret(params: KdfSpec): Promise\<DataBlob>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -9801,7 +9801,7 @@ generateSecretSync(params: KdfSpec): DataBlob
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -10023,7 +10023,7 @@ createKem(algNameId: KemAlgNameId): Kem
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                                                  |
 | -------- | --------------------------------------------------------- |
