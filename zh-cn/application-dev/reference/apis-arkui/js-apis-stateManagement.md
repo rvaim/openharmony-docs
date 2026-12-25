@@ -2397,20 +2397,7 @@ enableAsyncLoad(options?: CustomComponentAsyncLoadOptions): void
 
 异步加载过程中的状态变化如下图所示：
 
-```mermaid
-graph LR
-    A[调用enableAsyncLoad] --> B[同步实例化组件]
-    B --> C[build推迟到异步任务执行]
-    C --> D{有没有占位组件}
-    D -->|有| E[显示占位组件]
-    D -->|没有| F[不显示内容]
-    E --> I[等待空闲时段]
-    F --> I
-    I --> J[加载]
-    J --> H[占位组件替换为实际内容<br/>并触发UI刷新]
-    I -->|超时| G[强制加载]
-    G --> H
-```
+![AsyncLoadStateDiagram](figures/AsyncLoadStateDiagram.png)
 
 具体使用方式和限制，详见[自定义组件异步加载](../../ui/state-management/arkts-custom-components-async-load.md)。
 
