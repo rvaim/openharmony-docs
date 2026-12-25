@@ -938,7 +938,7 @@ OH_AudioStream_Result OH_AudioStreamBuilder_SetOffloadAllowed(OH_AudioStreamBuil
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_AudioStreamBuilder](capi-ohaudio-oh-audiostreambuilderstruct.md)* builder | 指向[OH_AudioStreamBuilder_Create](capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_create)创建的构造器实例。 |
-| bool allowed | 输入参数，是否允许使用低功耗模式。true表示允许，false表示不允许。系统默认允许使用低功耗模式（即默认行为等同于传入true）。 |
+| bool allowed | 是否允许使用低功耗模式。true表示允许，false表示不允许。系统默认允许使用低功耗模式（即默认行为等同于传入true）。 |
 
 **返回值：**
 
