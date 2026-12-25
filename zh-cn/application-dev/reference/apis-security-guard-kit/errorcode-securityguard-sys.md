@@ -24,7 +24,7 @@ The possible causes are as follows:
 
 **错误描述**
 
-调用阻断服务相关接口（[createAuthProvider](js-apis-security-guard-sys.md#securityguardcreateauthprovider)()、[destroyAuthProvider](js-apis-security-guard-sys.md#securityguarddestroyauthprovider)()、[AuthProvider.requestAuthResult](js-apis-security-guard-sys.md#requestauthresult)()）时，系统内部发生错误，无法完成对应操作。
+调用阻断服务相关接口（[createAuthProvider](js-apis-security-guard-sys.md#securityguardcreateauthprovider)()、[destroyAuthProvider](js-apis-security-guard-sys.md#securityguarddestroyauthprovider)()、[AuthProvider.requestAuthResult()](js-apis-security-guard-sys.md#requestauthresult)）时，系统内部发生错误，无法完成对应操作。
 
 **可能原因**
 
@@ -81,7 +81,7 @@ Concurrent request count has reached the upper limit.
 
 **错误描述**
 
-调用[AuthProvider.requestAuthResult](js-apis-security-guard-sys.md#requestauthresult)()请求事件阻断结果时，单个Provider的并发请求数已达到上限，新请求被拒绝。
+调用[AuthProvider.requestAuthResult()](js-apis-security-guard-sys.md#requestauthresult)请求事件阻断结果时，单个Provider的并发请求数已达到上限，新请求被拒绝。
 
 **可能原因**
 
