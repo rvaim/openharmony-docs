@@ -26,8 +26,6 @@ ArkTS通过`try-catch-finally`捕获运行时错误，通过`throw`主动抛出`
 
 其中，编译期错误与运行时错误的处理方式不同。编译期错误（如类型不匹配、引用未声明的变量）在编译阶段即被拦截，不会进入运行时，无法被`try-catch`捕获，应通过修正代码解决，而非依赖运行时错误处理机制。运行时错误在程序运行过程中才暴露，可通过`try-catch`捕获并处理。以下示例中，前两段为编译期诊断示例，仅第三段为运行时错误示例。
 
-<!-- @[ts_basic_error_types](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/ErrorHandling.ts) -->
-
 ``` TypeScript
 // 编译期类型错误：number没有toUpperCase方法
 let num: number = 10;

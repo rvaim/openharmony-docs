@@ -98,9 +98,9 @@ ARMv8a架构CPU默认集成Neon扩展，在AArch64与AArch32两种状态下都�
      static const ArmFeatures features = GetArmInfo().features;
      // 根据features的字段进行支持cpu features的特性判断
      if (features.neon) {
-       // Run optimized code.
+       // 运行优化后的代码
      } else {
-       // call normal function written in c
+       // 调用C语言编写的普通函数
      }
    #endif
    }

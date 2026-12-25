@@ -5,7 +5,7 @@
 <!--Designer: @zhangboren-->
 <!--Tester: @TerryTsao-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=e07c9d2625509dbcab09447752dbe499ef2aa68c translatedAt=2026-12-04T11:32:34.776Z pushedAt=2026-12-08T01:29:33.139Z nl=1 -->
+<!-- md-trans-meta sourceCommit=8418629a31099b4fbe082816aa720c5a374c0d98 translatedAt=2026-12-21T01:51:33.264Z pushedAt=2026-12-21T02:36:16.766Z nl=1 -->
 
 This module provides capabilities for application data storage, data persistence management, and UIAbility (application component that contains a UI) data storage. It also covers scenarios such as environment state, tool, and UI state synchronization, helping you simplify state management logic and improve application responsiveness and data consistency.
 
@@ -75,6 +75,17 @@ Stores key-value pair data in the application memory. If the given key already e
 | -------------------------------------- | ------------------------------------------------------------ |
 | T \| undefined | Returns data if the creation or data acquisition from AppStorageV2 is successful; returns **undefined** otherwise.|
 
+**Error codes**
+
+For details about the error codes, see [State Management Error Codes](./errorcode-stateManagement.md).
+
+| ID | Error Message |
+| ------- | -------------------------------- |
+| 140103 | The specified type is not supported. |
+| 140104 | The data is not stored in AppStorageV2, and the constructor used to obtain the default value is not a valid function. |
+| 140107 | The default value type or the connected data type does not match the key. |
+| 140116 | The key is invalid; for example, the type name cannot be resolved to a valid key. |
+
 **Example**
 
 ```ts
@@ -115,6 +126,13 @@ Removes the specified key-value pair from [AppStorageV2](../../ui/state-manageme
 | -------- | ------ | ---- | ---------------------- |
 | keyOrType | string \| [TypeConstructorWithArgs](#typeconstructorwithargst)\<T\> | Yes  | Key to be removed. If a type is specified, the key to be removed is the name of that type.|
 
+**Error codes**
+
+For details about the error codes, see [State Management Error Codes](./errorcode-stateManagement.md).
+
+| ID | Error Message |
+| ------- | -------------------------------- |
+| 140116 | The key is invalid: the actual type does not match the type or the string. |
 
 **Example**
 
@@ -205,6 +223,18 @@ Stores key-value pair data on the application disk. If the given key already exi
 |Type  |Description                |
 |----------|-----------------------------------|
 |T \| undefined    |Returns the data if creation or acquisition is successful; otherwise, returns **undefined**.   |
+
+**Error codes**
+
+For details about the error codes, see [State Management Error Codes](./errorcode-stateManagement.md).
+
+| ID | Error Message |
+| ------- | -------------------------------- |
+| 140103 | The specified type is not supported. |
+| 140105 | The key has already been connected by connect. |
+| 140106 | The specified security level is not in the range **0** to **4**. |
+| 140107 | The data type does not match the key. |
+| 140116 | The key is invalid; for example, the key cannot be parsed as a valid key. |
 
 **Example**:<br>This example is provided for you to understand the usage of **globalConnect**. You need to write your own **@Entry** component for complete usage.
 
@@ -308,6 +338,18 @@ struct Page1 {
 |----------|-----------------------------------|
 |T \| undefined    |Returns the data if creation or acquisition is successful; otherwise, returns **undefined**.   |
 
+**Error codes**
+
+For details about the error codes, see [State Management Error Codes](./errorcode-stateManagement.md).
+
+| ID | Error Message |
+| ------- | -------------------------------- |
+| 140103 | The specified type is not supported. |
+| 140105 | The key has already been connected by connect. |
+| 140106 | The specified security level is not in the range **0** to **4**. |
+| 140107 | The data type does not match the key. |
+| 140116 | The key is invalid; for example, the key cannot be parsed as a valid key. |
+
 **Example**
 
 The following is the sample code for **globalConnect** to persist data of the Map type:
@@ -354,9 +396,13 @@ Persists the specified key-value pair data once.
 
 > **NOTE**
 >
-> Since changes to non-[\@Trace](../../ui/state-management/arkts-new-observedV2-and-trace.md) data do not trigger automatic persistence of [PersistenceV2](../../ui/state-management/arkts-new-persistencev2.md), when non-\**@Trace** data changes and needs to be persisted, you can call this API to persist the data of the corresponding key.
+> Since data changes of non-[\@Trace](../../ui/state-management/arkts-new-observedV2-and-trace.md) do not trigger automatic persistence of [PersistenceV2](../../ui/state-management/arkts-new-persistencev2.md), when non-\@Trace data changes and needs to be persisted, you can call this API to persist the data of the corresponding key.
 >
-> It is useless to manually persist the keys that are not in the **connect** state in the memory.
+> Manually persisting a key that is not in the **connect** state in the current memory is meaningless.
+>
+> If an error occurs during persistence (such as serialization failure or quota exceeded), and a callback has been registered through [notifyOnError](#notifyonerror), the error is reported through that callback. You are advised to register a callback to detect persistence failures; otherwise, persistence failures are reported by throwing an exception or outputting an error log, depending on the error type.
+>
+> When the input parameter is **null** or **undefined**, no exception is thrown; only a warning is reported, and this API does not take effect.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -367,6 +413,15 @@ Persists the specified key-value pair data once.
 | Name  | Type  | Mandatory| Description              |
 | -------- | ------ | ---- | ---------------------- |
 | keyOrType | string \| [TypeConstructorWithArgs\<T\>](#typeconstructorwithargst) | Yes  | Key to be persisted. If a type is specified, the key for persistence is the name of the type.|
+
+**Error codes**
+
+For details about the error codes, see [State Management Error Codes](./errorcode-stateManagement.md).
+
+| ID | Error Message |
+| ------- | -------------------------------- |
+| 140103 | The specified type is not supported. |
+| 140116 | The key is invalid; for example, the key cannot be parsed as a valid key. |
 
 **Example**
 
@@ -402,7 +457,7 @@ Registers a callback invoked when persistence fails.
 
 | Name  | Type  | Mandatory| Description              |
 | -------- | ------ | ---- | ---------------------- |
-| callback | [PersistenceErrorCallback](#persistenceerrorcallback) \| undefined  | Yes   | Callback called when persistence fails. The callback parameters include **key** (the key that caused the error), **reason** (the type of error cause, which can be **'quota'**, **'serialization'**, or **'unknown'**), **message** (detailed error information), and **oldValue** (optional, indicating the old data returned when deserialization fails). |
+| callback | [PersistenceErrorCallback](#persistenceerrorcallback) \| undefined  | Yes   | Callback invoked when persistence fails. The callback parameters include: **key** (the key where the error occurs), **reason** (the error cause type, which can be **'quota'**, **'serialization'**, or **'unknown'**), **message** (the detailed error information), and **oldValue** (the old data returned when deserialization fails, which is optional). If this API is not called (or **undefined** is passed in to unregister the callback), a persistence failure is reported to you by throwing an exception or outputting an error log based on the error type. You are advised to register the callback to detect persistence failures. |
 
 **Example**
 
@@ -426,7 +481,7 @@ Defines the parameter type for **globalConnect**.
 |type        | [TypeConstructorWithArgs\<T\>](#typeconstructorwithargst)   |No  |No  |Specified type.        |
 |key         | string   |No  |Yes  |Input key. If no value is passed in, the type name is used as the key.            |
 |defaultCreator   | [StorageDefaultCreator\<T\>](#storagedefaultcreatort)   |No  |Yes  |Default constructor. You are advised to pass this parameter. If **globalConnect** is connected to the key for the first time, an error is reported if this parameter is not passed in.|
-|areaMode      | [contextConstant.AreaMode](../apis-ability-kit/js-apis-app-ability-contextConstant.md#areamode)   |No   |Yes    |Encryption level, ranging from EL1 to EL5 (corresponding to the value from 0 to 4). For details, see [Encryption Levels](../../application-models/application-context-stage.md#obtaining-and-modifying-encryption-levels). If no value is passed in, EL2 is used by default. Different encryption levels correspond to different encryption partitions, that is, different storage paths. If the passed encryption level value is not within the range of 0 to 4, a crash will occur during running. When the same key uses different encryption levels, the encryption level in the first **globalConnect** call is used. |
+|areaMode      | [contextConstant.AreaMode](../apis-ability-kit/js-apis-app-ability-contextConstant.md#areamode)   |No   |Yes    |Encryption level, ranging from EL1 to EL5 (corresponding to the value from 0 to 4). For details, see [Encryption Levels](../../application-models/application-context-stage.md#obtaining-and-modifying-encryption-levels). If no value is passed in, EL2 is used by default. Different encryption levels correspond to different encryption partitions, that is, different storage paths. If the passed encryption level value is not within the range of 0 to 4, a **BusinessError** exception (140106) is thrown.<br>When the same key uses different encryption levels, the encryption level in the first **globalConnect** call is used. |
 |ignoreReadOnlyProperties      | boolean   |No   |Yes    |Whether to ignore read-only properties. When the value is **false**, an error is thrown when deserializing a class that contains read-only properties (for example, a getter function decorated by [@Computed](../../ui/state-management/arkts-new-computed.md)). When the value is **true**, read-only properties are ignored and no error is thrown. The default value is **false**.<br>**Since**: 26.1.0 <br>**Atomic service API:** This API can be used in atomic services since API version 26.1.0. |
 
 ## ConnectOptionsCollections\<T, S\><sup>23+</sup>
@@ -1174,9 +1229,9 @@ Dynamically adds a listener to the state variable of state management V2. For de
 For details about the error codes, see [State Management Error Codes](./errorcode-stateManagement.md).
 | ID| Error Message|
 | ------- | -------------------------------- |
-|130000|The target is not a custom component instance or V2 class instance.|
-|130001|The path is invalid.|
-|130002|monitorCallback is not a function or an anonymous function.|
+|130000|addMonitor failed because the target is illegal. The target must be an instance of @ObservedV2 (with at least one @Trace inside) or @ComponentV2.|
+|130001|addMonitor failed because path must be string or Array of string.|
+|130002|addMonitor failed because the monitorFunc is illegal, monitorFunc must be function or but cannot be an anonymous function.|
 
 **Example**
 In the following example:
@@ -1247,9 +1302,9 @@ For details about the error codes, see [State Management Error Codes](./errorcod
 
 | ID| Error Message|
 | ------- | -------------------------------- |
-|130000|The target is not a custom component instance or V2 class instance.|
-|130001|The path is invalid.|
-|130002|monitorCallback is not a function or an anonymous function.|
+|130000|clearMonitor failed because the target is illegal. The target must be an instance of @ObservedV2 (with at least one @Trace inside) or @ComponentV2.|
+|130001|clearMonitor failed because path must be string or Array of string.|
+|130002|clearMonitor failed because the monitorFunc is illegal, monitorFunc must be function or but cannot be an anonymous function.|
 
 **Example**
 In the following example:
@@ -1866,7 +1921,7 @@ struct Index {
 
 type TypeDecorator = \<T\>(type: TypeConstructor\<T\>) => PropertyDecorator
 
-Defines the attribute decorator, which is used to decorate attributes of the custom class in a nested class.
+Defines the property decorator, which is used to decorate properties of the custom class in a nested class.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -2340,7 +2395,7 @@ After a successful call, the custom component enters the asynchronous loading st
 
 Before loading is complete, the registered placeholder component is displayed (the placeholder template registered through [PlaceholderRegister](./arkts-apis-placeholderregister.md), when configured and found) or no content is displayed. After loading is complete, the placeholder component is automatically replaced with the actual content, and the framework automatically triggers a rendering update.
 
-For details about the usage and restrictions, see [Asynchronous Loading of Custom Components](../../ui/state-management/arkts-custom-component-async-load.md).
+For details about the usage and restrictions, see Asynchronous Loading of Custom Components.
 
 **Since**: 26.1.0
 
@@ -2360,7 +2415,6 @@ For details about the usage and restrictions, see [Asynchronous Loading of Custo
 
 The following example calls **enableAsyncLoad** in the function decorated by **\@ComponentInit** to set the current component to asynchronous loading:
 
-<!--code_no_check-->
 ```ts
 import { UIUtils, ComponentInit } from '@kit.ArkUI';
 
@@ -2401,7 +2455,6 @@ Describes the configuration options for asynchronous loading of a custom compone
 
 The following example configures the placeholder component and the timeout threshold. The placeholder template is registered in the same way as the scrolling placeholder registration. For details, see [\@ohos.arkui.placeholderRegister](./arkts-apis-placeholderregister.md).
 
-<!--code_no_check-->
 ```ts
 import { UIUtils, ComponentInit } from '@kit.ArkUI';
 

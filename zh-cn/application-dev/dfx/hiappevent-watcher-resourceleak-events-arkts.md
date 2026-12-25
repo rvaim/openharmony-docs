@@ -321,7 +321,7 @@
 
    > **说明：**
    >
-   > 1. [nolog版本](performance-analysis-kit-terminology.md#nolog版本)默认不抓取内存调用栈日志。
+   > 1. [nolog版本](performance-analysis-kit-terminology.md#nolog-versionnolog版本)默认不抓取内存调用栈日志。
    >
    > 2. 同一应用在24小时内最多上报一次资源泄漏事件。若短时间内需要再次上报，需先重启设备。 触发内存泄漏后，开发者等待15～30分钟即可收到内存泄漏事件。
    >

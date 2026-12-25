@@ -48,7 +48,7 @@ observer模块为开发者提供订阅和取消订阅通话业务状态的功能
 
 | 接口名                                                       | 描述               |
 | ------------------------------------------------------------ | ------------------ |
-| on(type: 'callStateChange', options: { slotId: number }, callback: Callback<[CallStateInfo](../reference/apis-telephony-kit/js-apis-observer.md#callstateinfo11)>): void; | 监听通话状态变化。 |
+| on(type: 'callStateChange', options: [ObserverOptions](../reference/apis-telephony-kit/js-apis-observer.md#observeroptions11), callback: Callback<[CallStateInfo](../reference/apis-telephony-kit/js-apis-observer.md#callstateinfo11)>): void; | 监听通话状态变化。 |
 
 ## 开发步骤
 

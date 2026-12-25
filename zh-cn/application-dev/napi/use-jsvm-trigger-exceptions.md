@@ -17,7 +17,7 @@ status: active
 
 ## 简介
 
-从API版本18开始，支持通过[OH_JSVM_SetHandlerForOOMError](../reference/common/capi-jsvm-h.md#oh_jsvm_sethandlerforoomerror)、[OH_JSVM_SetHandlerForFatalError](../reference/common/capi-jsvm-h.md#oh_jsvm_sethandlerforfatalerror)、[OH_JSVM_SetHandlerForPromiseReject](../reference/common/capi-jsvm-h.md#oh_jsvm_sethandlerforpromisereject)为虚拟机设置内存溢出（Out of Memory，OOM）、致命错误与未捕获Promise拒绝的定制化处理函数，帮助开发者管理运行时错误和异常。
+从API版本18开始，支持通过[OH_JSVM_SetHandlerForOOMError()](../reference/common/capi-jsvm-h.md#oh_jsvm_sethandlerforoomerror)、[OH_JSVM_SetHandlerForFatalError()](../reference/common/capi-jsvm-h.md#oh_jsvm_sethandlerforfatalerror)、[OH_JSVM_SetHandlerForPromiseReject()](../reference/common/capi-jsvm-h.md#oh_jsvm_sethandlerforpromisereject)为虚拟机设置内存溢出（Out of Memory，OOM）、致命错误与未捕获Promise拒绝的定制化处理函数，帮助开发者管理运行时错误和异常。
 
 ## 基本概念
 
@@ -39,9 +39,9 @@ status: active
 
 JSVM-API接口开发流程参考[使用JSVM-API实现JS与C/C++语言交互开发流程](use-jsvm-process.md)，本文仅对接口对应C++相关代码进行展示。
 
-### OH_JSVM_SetHandlerForOOMError
+### OH_JSVM_SetHandlerForOOMError()
 
-通过OH_JSVM_SetHandlerForOOMError，用户可以设置处理OOM Error的函数。当多次调用这个API进行函数设置时，仅最后一次设置会生效。当用户传入的设置函数为NULL时，则表示取消之前设置的处理函数。
+通过OH_JSVM_SetHandlerForOOMError()，用户可以设置处理OOM Error的函数。当多次调用这个API进行函数设置时，仅最后一次设置会生效。当用户传入的设置函数为NULL时，则表示取消之前设置的处理函数。
 
 **cpp部分代码：**
 
@@ -114,9 +114,9 @@ const char *srcCallNative = R"JS(triggerOOMError();)JS";
 JSVM Trigger OOM Error: success
 ```
 
-### OH_JSVM_SetHandlerForFatalError
+### OH_JSVM_SetHandlerForFatalError()
 
-通过OH_JSVM_SetHandlerForFatalError，用户可以设置处理Fatal Error的函数。当多次调用这个API进行函数设置时，仅最后一次设置会生效。当用户传入的设置函数为NULL时，则表示取消之前设置的处理函数。
+通过OH_JSVM_SetHandlerForFatalError()，用户可以设置处理Fatal Error的函数。当多次调用这个API进行函数设置时，仅最后一次设置会生效。当用户传入的设置函数为NULL时，则表示取消之前设置的处理函数。
 
 **cpp部分代码：**
 
@@ -188,9 +188,9 @@ const char* srcCallNative = R"JS(triggerFatalError())JS";
 JSVM Trigger Fatal Error: success
 ```
 
-### OH_JSVM_SetHandlerForPromiseReject
+### OH_JSVM_SetHandlerForPromiseReject()
 
-通过OH_JSVM_SetHandlerForPromiseReject，用户可以设置处理Promise Reject的函数。当多次调用这个API进行函数设置时，仅最后一次设置会生效。当用户传入的设置函数为NULL时，则表示取消之前设置的处理函数。
+通过OH_JSVM_SetHandlerForPromiseReject()，用户可以设置处理Promise Reject的函数。当多次调用这个API进行函数设置时，仅最后一次设置会生效。当用户传入的设置函数为NULL时，则表示取消之前设置的处理函数。
 
 **cpp部分代码：**
 

@@ -113,7 +113,7 @@ status: active
 
 <!--RP1--><!--RP1End-->
 
-## 相关主题推荐
+## 相关资源
 
 - [应用接入AVSession场景介绍](avsession-access-scene.md)
 - [后台播放](avsession-background-scene.md)

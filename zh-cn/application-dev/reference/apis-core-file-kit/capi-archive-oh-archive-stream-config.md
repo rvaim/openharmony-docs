@@ -12,7 +12,7 @@ typedef struct {...} OH_Archive_Stream_Config
 
 ## 概述
 
-流式压缩配置结构体。
+流式压缩/解压缩配置结构体。
 
 **起始版本：** 26.0.0
 

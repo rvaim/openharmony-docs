@@ -203,7 +203,7 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
 
     3.1 普通应用内权限设置。
 
-    3.1.1 首先要有一个DLP权限应用有读写权限的（比如文件管理的文档目录下）。
+    3.1.1 首先要有一个DLP权限应用有读写权限的文件（比如文件管理的文档目录下的文件）。
 
     3.1.2 以无边框形式打开DLP权限管理应用。此方法只能在UIAbility上下文中调用。调用[startDLPManagerForResult()](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionstartdlpmanagerforresult11)，拉起DLP权限管理应用的设置权限页面，输入相关的授权账号信息，点击保存，在拉起的文件Picker中选择DLP文件的保存路径，保存DLP文件。
 
@@ -327,7 +327,7 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
 
 6. 获取当前可支持DLP方案的文件扩展名类型列表。
 
-    [getDLPSupportedFileTypes()](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissiongetdlpsupportedfiletypes)用于应用判断当前文件能否生成进行加密。
+    [getDLPSupportedFileTypes()](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissiongetdlpsupportedfiletypes)用于应用判断当前文件能否进行加密。
 
     <!-- @[dlp_getDLPSupportedFileTypes](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DataProtectionKit/DLP/entry/src/main/ets/pages/Index.ets) -->
     
@@ -461,7 +461,7 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
 
     DLP沙箱分身关闭后会进行沙箱卸载，如果不希望DLP沙箱分身关闭时卸载该沙箱可以在沙箱中调用
   
-    设置保留沙箱接口，只有当再次调用取消保留沙箱接口并关闭DLP沙箱分身才会触发沙箱的卸载。
+    设置保留沙箱接口，只有当再次调用取消保留沙箱接口并关闭DLP沙箱分身时，才会触发沙箱的卸载。
 
     9.1 调用接口[setRetentionState()](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionsetretentionstate)设置保留沙箱，传入参数为本沙箱内打开的DLP文件的URI列表，该接口只允许在沙箱中调用。
 
@@ -575,7 +575,7 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
 
     调用[cleanSandboxAppConfig()](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissioncleansandboxappconfig11)接口清理该应用的所有配置信息。
 
-    该接口只允许普通应用中调用。
+    该接口只允许在普通应用中调用。
 
     <!-- @[dlp_cleanSandboxAppConfig](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DataProtectionKit/DLP/entry/src/main/ets/pages/Index.ets) -->
     

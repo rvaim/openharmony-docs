@@ -266,7 +266,7 @@ When creating a Native C++ app in DevEco Studio, the generated project includes 
            OH_LOG_DEBUG(LOG_APP, "OH_ImageSourceNative_CreateFromUri success !");
        }
        
-       // Create decoding options and then decode the video. The API for creating the decoding options is implemented in SetDesiredAuxiliaryPictures.
+       // Create decoding options and then decode the image. The API for creating the decoding options is implemented in SetDesiredAuxiliaryPictures.
        g_thisPicture->errorCode =
            OH_ImageSourceNative_CreatePicture(g_thisPicture->source, g_thisPicture->options, &g_thisPicture->picture);
        

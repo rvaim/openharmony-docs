@@ -14,7 +14,7 @@
 >
 > 本模块接口仅可在Stage模型下使用。
 >
-> 本模块接口仅对[MDM应用](../../mdm/mdm-kit-term.md#mdm应用)开放，需通过[enableAdmin](js-apis-enterprise-adminManager-sys.md#adminmanagerenableadmin-2)接口将设备管理应用激活后调用。
+> 本模块接口仅对[MDM应用](../../mdm/mdm-kit-term.md#mdm应用)开放，需通过[enableAdmin()](js-apis-enterprise-adminManager-sys.md#adminmanagerenableadmin-2)接口将设备管理应用激活后调用。
 > 
 > 当前页面仅包含本模块的系统接口，其他公开接口参见[@ohos.enterprise.networkManager](js-apis-enterprise-networkManager.md)。
 
@@ -32,7 +32,7 @@ getAllNetworkInterfaces(admin: Want, callback: AsyncCallback&lt;Array&lt;string&
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getAllNetworkInterfacesSync](./js-apis-enterprise-networkManager.md#networkmanagergetallnetworkinterfacessync)
+**替代接口：** [getAllNetworkInterfacesSync()](./js-apis-enterprise-networkManager.md#networkmanagergetallnetworkinterfacessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_GET_NETWORK_INFO
 
@@ -90,7 +90,7 @@ getAllNetworkInterfaces(admin: Want): Promise&lt;Array&lt;string&gt;&gt;
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getAllNetworkInterfacesSync](./js-apis-enterprise-networkManager.md#networkmanagergetallnetworkinterfacessync)
+**替代接口：** [getAllNetworkInterfacesSync()](./js-apis-enterprise-networkManager.md#networkmanagergetallnetworkinterfacessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_GET_NETWORK_INFO
 
@@ -152,7 +152,7 @@ getIpAddress(admin: Want, networkInterface: string, callback: AsyncCallback&lt;s
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getIpAddressSync](./js-apis-enterprise-networkManager.md#networkmanagergetipaddresssync)
+**替代接口：** [getIpAddressSync()](./js-apis-enterprise-networkManager.md#networkmanagergetipaddresssync)
 
 **需要权限：** ohos.permission.ENTERPRISE_GET_NETWORK_INFO
 
@@ -212,7 +212,7 @@ getIpAddress(admin: Want, networkInterface: string): Promise&lt;string&gt;
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getIpAddressSync](./js-apis-enterprise-networkManager.md#networkmanagergetipaddresssync)
+**替代接口：** [getIpAddressSync()](./js-apis-enterprise-networkManager.md#networkmanagergetipaddresssync)
 
 **需要权限：** ohos.permission.ENTERPRISE_GET_NETWORK_INFO
 
@@ -276,7 +276,7 @@ getMac(admin: Want, networkInterface: string, callback: AsyncCallback&lt;string&
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getMacSync](./js-apis-enterprise-networkManager.md#networkmanagergetmacsync)
+**替代接口：** [getMacSync()](./js-apis-enterprise-networkManager.md#networkmanagergetmacsync)
 
 **需要权限：** ohos.permission.ENTERPRISE_GET_NETWORK_INFO
 
@@ -336,7 +336,7 @@ getMac(admin: Want, networkInterface: string): Promise\<string>
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getMacSync](./js-apis-enterprise-networkManager.md#networkmanagergetmacsync)
+**替代接口：** [getMacSync()](./js-apis-enterprise-networkManager.md#networkmanagergetmacsync)
 
 **需要权限：** ohos.permission.ENTERPRISE_GET_NETWORK_INFO
 
@@ -400,7 +400,7 @@ isNetworkInterfaceDisabled(admin: Want, networkInterface: string, callback: Asyn
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [isNetworkInterfaceDisabledSync](./js-apis-enterprise-networkManager.md#networkmanagerisnetworkinterfacedisabledsync)
+**替代接口：** [isNetworkInterfaceDisabledSync()](./js-apis-enterprise-networkManager.md#networkmanagerisnetworkinterfacedisabledsync)
 
 **需要权限：** ohos.permission.ENTERPRISE_GET_NETWORK_INFO
 
@@ -460,7 +460,7 @@ isNetworkInterfaceDisabled(admin: Want, networkInterface: string): Promise&lt;bo
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [isNetworkInterfaceDisabledSync](./js-apis-enterprise-networkManager.md#networkmanagerisnetworkinterfacedisabledsync)
+**替代接口：** [isNetworkInterfaceDisabledSync()](./js-apis-enterprise-networkManager.md#networkmanagerisnetworkinterfacedisabledsync)
 
 **需要权限：** ohos.permission.ENTERPRISE_GET_NETWORK_INFO
 
@@ -524,7 +524,7 @@ setNetworkInterfaceDisabled(admin: Want, networkInterface: string, isDisabled: b
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [setNetworkInterfaceDisabledSync](./js-apis-enterprise-networkManager.md#networkmanagersetnetworkinterfacedisabledsync)
+**替代接口：** [setNetworkInterfaceDisabledSync()](./js-apis-enterprise-networkManager.md#networkmanagersetnetworkinterfacedisabledsync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_NETWORK
 
@@ -585,7 +585,7 @@ setNetworkInterfaceDisabled(admin: Want, networkInterface: string, isDisabled: b
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [setNetworkInterfaceDisabledSync](./js-apis-enterprise-networkManager.md#networkmanagersetnetworkinterfacedisabledsync)
+**替代接口：** [setNetworkInterfaceDisabledSync()](./js-apis-enterprise-networkManager.md#networkmanagersetnetworkinterfacedisabledsync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_NETWORK
 
@@ -650,7 +650,7 @@ setGlobalProxy(admin: Want, httpProxy: connection.HttpProxy, callback: AsyncCall
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [setGlobalProxySync](./js-apis-enterprise-networkManager.md#networkmanagersetglobalproxysync)
+**替代接口：** [setGlobalProxySync()](./js-apis-enterprise-networkManager.md#networkmanagersetglobalproxysync)
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_NETWORK
 
@@ -719,7 +719,7 @@ setGlobalProxy(admin: Want, httpProxy: connection.HttpProxy): Promise\<void>
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [setGlobalProxySync](./js-apis-enterprise-networkManager.md#networkmanagersetglobalproxysync)
+**替代接口：** [setGlobalProxySync()](./js-apis-enterprise-networkManager.md#networkmanagersetglobalproxysync)
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_NETWORK
 
@@ -792,7 +792,7 @@ getGlobalProxy(admin: Want, callback: AsyncCallback\<connection.HttpProxy>): voi
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getGlobalProxySync](./js-apis-enterprise-networkManager.md#networkmanagergetglobalproxysync)
+**替代接口：** [getGlobalProxySync()](./js-apis-enterprise-networkManager.md#networkmanagergetglobalproxysync)
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_NETWORK
 
@@ -850,7 +850,7 @@ getGlobalProxy(admin: Want): Promise\<connection.HttpProxy>
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getGlobalProxySync](./js-apis-enterprise-networkManager.md#networkmanagergetglobalproxysync)
+**替代接口：** [getGlobalProxySync()](./js-apis-enterprise-networkManager.md#networkmanagergetglobalproxysync)
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_NETWORK
 

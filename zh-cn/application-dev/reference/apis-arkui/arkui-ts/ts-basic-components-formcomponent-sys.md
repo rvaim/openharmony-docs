@@ -52,7 +52,7 @@ FormComponent(value: FormInfo)
 >
 > - 使用该组件可以创建一个卡片实例，通过formId标识。不再使用的卡片实例，需要调用[formHost.deleteForm](../../apis-form-kit/js-apis-app-form-formHost-sys.md#formhostdeleteform)接口主动删除，否则将常驻内存。
 
-## FormInfo<sup>12+</sup>
+### FormInfo<sup>12+</sup>
 
 卡片信息。
 
@@ -78,7 +78,7 @@ FormComponent(value: FormInfo)
 | shape  | [FormShape](#formshape12)      | 否    | 是    | 卡片的形状。 |
 | exemptAppLock<sup>20+</sup> |boolean        |  否   | 是   | 卡片是否豁免应用锁，true表示卡片所属应用添加应用锁时，不受应用锁管控，不显示应用锁蒙层；false表示卡片所属应用添加应用锁时，受应用锁管控，正常展示应用锁蒙层。<br/>默认值：false。 |
 
-## FormCallbackInfo<sup>12+</sup>
+### FormCallbackInfo<sup>12+</sup>
 
 卡片查询或者卸载时获取formId的参数。
 
@@ -92,7 +92,7 @@ FormComponent(value: FormInfo)
 | idString      | string            |   否   |  否   | 卡片标识。                             |
 | isLocked<sup>22+</sup>      | boolean             |   否   |   否   | 表示卡片是否被锁定，true表示卡片被锁定，false表示卡片没有被锁定。|
 
-## FormSize<sup>18+</sup>
+### FormSize<sup>18+</sup>
 
 卡片大小信息。
 
@@ -105,7 +105,7 @@ FormComponent(value: FormInfo)
 | width        | number                 | 否   | 否   | 卡片宽的尺寸，单位：vp。<br/>**说明：**<br>width的取值范围大于0，小于2^53。如果不在范围内的数值卡片不显示。 |
 | height      | number            | 否   | 否   | 卡片高的尺寸，单位：vp。<br/>**说明：**<br>height的取值范围大于0，小于2^53。如果不在范围内的数值卡片不显示。 |
 
-## ErrorInformation<sup>18+</sup>
+### ErrorInformation<sup>18+</sup>
 
 卡片错误信息。
 
@@ -118,7 +118,7 @@ FormComponent(value: FormInfo)
 | errcode        | number                 | 否  | 否   | [错误码](../../apis-form-kit/errorcode-form.md)。                                        |
 | msg      | string            | 否       | 否   | 错误信息。                             |
 
-## FormDimension
+### FormDimension
 
 卡片尺寸枚举
 
@@ -140,7 +140,7 @@ FormComponent(value: FormInfo)
 | DIMENSION_2_1 | 10 | 2*1 卡片。<br>**起始版本：** 26.1.0 |
 | DIMENSION_4_2 | 11 | 4*2 卡片。<br>**起始版本：** 26.1.0 |
 
-## FormRenderingMode<sup>11+</sup>
+### FormRenderingMode<sup>11+</sup>
 
 卡片渲染模式枚举
 
@@ -153,7 +153,7 @@ FormComponent(value: FormInfo)
 | FULL_COLOR                 | 0 | 全色模式。|
 | SINGLE_COLOR               | 1 | 单色模式。|
 
-## FormColorMode<sup>23+</sup>
+### FormColorMode<sup>23+</sup>
 
 卡片色彩模式枚举。
 
@@ -169,7 +169,7 @@ FormComponent(value: FormInfo)
 | MODE_DARK                  | 0 | 深色模式。|
 | MODE_LIGHT                 | 1 |浅色模式。|
 
-## FormShape<sup>12+</sup>
+### FormShape<sup>12+</sup>
 
 定义卡片形状枚举。
 
@@ -182,7 +182,7 @@ FormComponent(value: FormInfo)
 | RECT                  | 1 | 方形卡片。|
 | CIRCLE                  | 2 | 圆形卡片。|
 
-## FormColorInfo
+### FormColorInfo
 
 卡片赋色的颜色信息。
 
@@ -299,6 +299,26 @@ colorMode(value: FormColorMode)
 | ------ | --------------------------------------------- | ---- | -------------------------------------- |
 | value  | [FormColorMode](#formcolormode23) | 是   | 卡片深浅模式。 |
 
+### tintColor
+
+tintColor(colorInfo: Array&lt;FormColorInfo&gt;)
+
+设置卡片赋色的颜色信息。在创建卡片时配置卡片赋色。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**系统接口：** 此接口为系统接口。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| colorInfo | Array&lt;[FormColorInfo](#formcolorinfo)&gt; | 是 | 卡片赋色的颜色信息。数组长度为0时，表示取消卡片赋色。 |
+
 ## 事件
 
 ### onAcquired
@@ -405,26 +425,6 @@ onUpdate(callback:&nbsp;Callback<[FormCallbackInfo](#formcallbackinfo12)>)&nbsp;
 | 参数名      | 类型                                | 必填 | 说明       |
 |----------| ----------------------------------- | ---- | ---------- |
 | callback | Callback<[FormCallbackInfo](#formcallbackinfo12)> | 是   | 回调函数，获得FormCallbackInfo对象。 |
-
-### tintColor
-
-tintColor(colorInfo: Array&lt;FormColorInfo&gt;)
-
-设置卡片赋色的颜色信息。在创建卡片时配置卡片赋色。
-
-**起始版本：** 26.1.0
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**系统接口：** 此接口为系统接口。
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| ------ | ---- | ---- | ---- |
-| colorInfo | Array&lt;[FormColorInfo](#formcolorinfo)&gt; | 是 | 卡片赋色的颜色信息。数组长度为0时，表示取消卡片赋色。 |
 
 ## 示例
 

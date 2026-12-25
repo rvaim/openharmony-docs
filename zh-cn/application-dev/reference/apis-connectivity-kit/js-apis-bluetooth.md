@@ -7,7 +7,7 @@
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
 
-蓝牙模块提供了基础的传统蓝牙能力以及[BLE](../../connectivity/bluetooth/terminology.md#ble)的扫描、广播等功能。
+蓝牙模块提供了基础的传统蓝牙能力以及[BLE](../../connectivity/bluetooth/terminology.md#bluetooth-low-energy-ble低功耗蓝牙)的扫描、广播等功能。
 
 > **说明：**
 > 本模块首批接口从API version 7开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。

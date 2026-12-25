@@ -188,7 +188,7 @@ Change the switch status to toggle between the star background images and drag t
     </div>
     <div style="flex-direction: column;width: 80%;align-items: center;">
         <div style="width: 100%;height: 100px;align-items: center;justify-content: space-around;">
-            <text&>Use custom image</text&>
+            <text>Use custom image</text>
             <switch checked="false" showtext="true" onchange="setstar"></switch>
         </div>
         <div style="width: 100%;height:120px;margin-top: 50px;margin-bottom: 50px;flex-direction: column;align-items: center;

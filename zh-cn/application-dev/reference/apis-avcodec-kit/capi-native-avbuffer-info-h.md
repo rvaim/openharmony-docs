@@ -62,5 +62,6 @@ enum OH_AVCodecBufferFlags
 | AVCODEC_BUFFER_FLAGS_CODEC_DATA = 1 << 3 | 表示缓冲区包含编解码特定数据。 |
 | AVCODEC_BUFFER_FLAGS_DISCARD = 1 << 4 | 表示缓冲区被解码器依赖，解码之后的数据可丢弃。<br>**起始版本：** 12 |
 | AVCODEC_BUFFER_FLAGS_DISPOSABLE = 1 << 5 | 表示缓冲区不被参考，可直接丢弃。<br>**起始版本：** 12 |
+| AVCODEC_BUFFER_FLAGS_FRAME_DROPPED = 1 << 6 | 表示帧被丢弃，只在启用[OH_MD_KEY_VIDEO_DECODER_ONLY_I_FRAME](capi-native-avcodec-videobase-h.md#变量)时生效。<br>**起始版本：** 26.1.0 |
 
 

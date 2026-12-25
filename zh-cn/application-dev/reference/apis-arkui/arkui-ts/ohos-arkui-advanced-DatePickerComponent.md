@@ -57,7 +57,7 @@ DatePickerComponentOptions定义日期时间选择器组件的选项。
 | timeOptions | [TimeOptions](#timeoptions) | 否 | 是 | 时间选项。<br>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。 |
 | selectedTextStyle | [PickerComponentTextStyle](ts-picker-common.md#pickercomponenttextstyle) | 否 | 是 | 选中项的文本样式。<br>默认值：<br>{<br>color: $r('sys.color.font_primary'),<br>font: {<br>size: '14vp'（显示列数大于或等于6时）或 '16vp'（其他情况）,<br>weight: FontWeight.Normal<br>},<br>overflow: TextOverflow.Clip<br>}<br>**起始版本：** 26.1.0<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 | itemTextStyle | [PickerComponentTextStyle](ts-picker-common.md#pickercomponenttextstyle) | 否 | 是 | 全部项的文本样式。当selectedTextStyle与itemTextStyle同时设置时，itemTextStyle应用于非选中项。<br>默认值：<br>{<br>color: $r('sys.color.font_primary'),<br>font: {<br>size: '14vp'（显示列数大于或等于6时）或 '16vp'（其他情况）,<br>weight: FontWeight.Normal<br>},<br>overflow: TextOverflow.Clip<br>}<br>**起始版本：** 26.1.0<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
-| selectionIndicator | [PickerIndicatorStyle](ts-container-ui-picker-component.md#pickerindicatorstyle对象说明) | 否 | 是 | 选中项指示器的样式。<br>默认值：<br>{<br>type: PickerIndicatorType.BACKGROUND,<br>strokeWidth: {<br>value: 2,<br>unit: LengthUnit.px<br>},<br>dividerColor: 'sys.color.comp_divider',<br>startMargin: {<br>value: 0,<br>unit: LengthUnit.px<br>},<br>endMargin: {<br>value: 0,<br>unit: LengthUnit.px<br>},<br>borderRadius: {<br>value: 12,<br>unit: LengthUnit.vp<br>},<br>backgroundColor: 'sys.color.comp_background_tertiary'<br>}<br>**起始版本：** 26.1.0<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
+| selectionIndicator | [PickerIndicatorStyle](ts-container-ui-picker-component.md#pickerindicatorstyle对象说明) | 否 | 是 | 选中项指示器的样式。<br>默认值：<br>{<br>type: PickerIndicatorType.BACKGROUND,<br>strokeWidth: {<br>value: 2,<br>unit: LengthUnit.px<br>},<br>dividerColor: $r('sys.color.comp_divider'),<br>startMargin: {<br>value: 0,<br>unit: LengthUnit.px<br>},<br>endMargin: {<br>value: 0,<br>unit: LengthUnit.px<br>},<br>borderRadius: {<br>value: 12,<br>unit: LengthUnit.vp<br>},<br>backgroundColor: $r('sys.color.comp_background_tertiary')<br>}<br>**起始版本：** 26.1.0<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 
 ## DisplayMode
 
@@ -229,7 +229,7 @@ TimeOptions定义时间选择器的选项。
 
 > **说明：**
 >
-> 若设置了start或end参数且为有效值，loop参数将不生效，具体请参考[CommonOptions](#commonoptions)的参数说明。
+> 若设置了start或end参数且为有效值，loop参数的生效情况请参考[CommonOptions](#commonoptions)的参数说明：API版本26.1.0之前loop不生效，从API版本26.1.0开始，loop对非边界列生效，对边界列不生效。
 
 **起始版本：** 26.0.0
 
@@ -386,7 +386,7 @@ struct DateTimePickerExample {
 
 ### 示例4（关闭循环模式）
 
-该示例通过设置[DateOptions](#dateoptions)中的loop为false，关闭选择器的循环滚动模式。
+该示例通过设置[DateOptions](#dateoptions)中的loop为false，关闭选择器的循环模式。
 
 从API版本26.0.0开始，新增[DateOptions](#dateoptions)参数。
 

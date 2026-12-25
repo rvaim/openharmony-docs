@@ -14,7 +14,7 @@ status: active
 <!--Designer: @dpy2650-->
 <!--Tester: @cyakee-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=908020b331b2d0fc8a0193a96bfbc54ad6afbbd3 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=842025c17f8eb853c02cd979228099880e5957ad translatedAt=2026-12-18T10:05:00.115Z nl=1 -->
 
 Starting from API version 26.0.0, video encoders support preprocessing, including downsampling, cropping, and frame dropping.
 
@@ -93,7 +93,7 @@ Coordinate system description:
 | 1 | Prerequisite: The caller must have set the original frame rate (`OH_MD_KEY_FRAME_RATE`). |
 | 2 | Precision requirement: The value precision is retained to **2** decimal places (using **rounding**). |
 | 3 | Value `0.00`: The frame dropping feature is disabled. |
-| 4 | Valid positive value: When set to a positive number greater than 0 and less than the original frame rate, frame dropping is performed at the configured frame rate. |
+| 4 | Valid positive value: When the value is greater than 0 and less than the original frame rate, frames are dropped at the configured frame rate. |
 | 5 | Invalid value: When set to a negative number or a value greater than or equal to the original frame rate, `AV_ERR_INVALID_VAL` is returned. |
 | 6 | Combinability: Can be used **simultaneously** with the downsampling parameter. |
 | 7 | Combinability: Can be used **simultaneously** with the cropping parameter.|
@@ -271,7 +271,7 @@ The steps are the same as those for a regular encoder. For details, see steps 12
 
 ## Query via GetInputDescription
 
-After preprocessing is enabled, you can query the actual input information and configuration parameters after preprocessing via `GetInputDescription`:
+Use `GetInputDescription` to query the actual input information and configuration parameters after preprocessing takes effect:
 
 ```c++
 OH_AVFormat *inputDesc = OH_VideoEncoder_GetInputDescription(encoder);
@@ -286,6 +286,7 @@ if (inputDesc != nullptr) {
         OH_MD_KEY_VIDEO_ENCODER_PREPROC_DOWNSAMPLING_WIDTH, &dsWidth)) {
     }
 }
+OH_AVFormat_Destroy(inputDesc);
 ```
 
 

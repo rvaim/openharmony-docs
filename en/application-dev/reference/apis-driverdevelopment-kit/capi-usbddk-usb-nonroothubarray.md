@@ -1,11 +1,11 @@
 # Usb_NonRootHubArray
 <!--Kit: Driver Development Kit-->
 <!--Subsystem: Driver-->
-<!--Owner: @lixinsheng2-->
+<!--Owner: @zgene94-->
 <!--Designer: @w00373942-->
 <!--Tester: @dong-dongzhen-->
 <!--Adviser: @hu-zhiqiang1-->
-<!-- md-trans-meta sourceCommit=4e4b18ce5c3346ee05b620e87051d886ec217a55 translatedAt=2026-10-14T04:56:37.731Z pushedAt=2026-10-22T03:18:58.684Z nl=2 -->
+<!-- md-trans-meta sourceCommit=f319a1f5f4fb3dc589c0619d1ee8f7eaf4bd8837 translatedAt=2026-12-25T03:31:39.680Z pushedAt=2026-12-25T06:15:51.258Z nl=1 -->
 
 ```c
 typedef struct Usb_NonRootHubArray {...} Usb_NonRootHubArray

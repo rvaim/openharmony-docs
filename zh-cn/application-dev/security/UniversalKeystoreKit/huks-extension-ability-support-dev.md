@@ -218,7 +218,7 @@
 
 ### 调用onCloseResource关闭资源
 
-从API版本22开始，onCloseResource用于关闭指定资源（如释放会话或连接）,handle为待关闭资源的句柄。当调用成功时，返回值中的resultCode成员需设置为0；调用失败时，resultCode携带错误码信息。
+从API版本22开始，onCloseResource用于关闭指定资源（如释放会话或连接），handle为待关闭资源的句柄。当调用成功时，返回值中的resultCode成员需设置为0；调用失败时，resultCode携带错误码信息。
 
    ``` TypeScript
    onCloseResource(handle: string, params: Array<huksExternalCrypto.HuksExternalCryptoParam> | HuksCryptoExtensionParam[]): Promise<HuksCryptoExtensionResult> {
@@ -282,7 +282,7 @@
        const keyPair = rsaGenerator.generateKeyPairSync();
        this.pinDecryptKey = keyPair.priKey;
        this.pinDecryptAlgo = `${encryptionAlgo}|${padding}`;
-       // 3. 将公钥导出，并转换为Json字符串
+       // 3. 将公钥导出，并转换为JSON字符串
        const pkData = Array.from(keyPair.pubKey.getEncoded().data);
        const encoder = new util.TextEncoder();
        const info = encoder.encodeInto(JSON.stringify({
@@ -812,7 +812,7 @@
 
 ### 调用onImportWrappedKeyItem导入密钥对
 
-从API版本26.0.0开始，onImportWrappedKeyItem用于导入加密封装的密钥对。params中的参数为可选参数，由密钥管理扩展应用实现方定义支持范围。如未传入相应参数，密钥管理扩展应用实现方需设置默认行为。wrappedHandle用于指定解封密钥的密钥资源句柄，wrappedKey为封装密钥数据。当调用成功时，返回值中的resultCode成员需设置为0；调用失败时，resultCode携带错误码信息。
+从API版本26.0.0开始，onImportWrappedKeyItem用于导入加密封装的密钥对。params中的参数为可选参数，由密钥管理扩展应用实现方定义支持范围。如未传入相应参数，密钥管理扩展应用实现方需设置默认行为。wrappingHandle用于指定解封密钥的密钥资源句柄，wrappedKey为封装密钥数据。当调用成功时，返回值中的resultCode成员需设置为0；调用失败时，resultCode携带错误码信息。
 
    ``` TypeScript
    onImportWrappedKeyItem(handle: string, wrappingHandle: string, params: HuksCryptoExtensionParam[], wrappedKey: Uint8Array): Promise<HuksCryptoExtensionResult> {

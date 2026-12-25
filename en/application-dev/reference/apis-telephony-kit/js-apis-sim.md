@@ -126,7 +126,7 @@ Obtains the slot ID of the default voice service. For devices that support eSIM,
 
 | Name  | Type                       | Mandatory| Description      |
 | -------- | --------------------------- | ---- | ---------- |
-| callback | AsyncCallback&lt;number&gt; | Yes  | Callback used to return the result.<br>- **0**: card slot 1.<br>- **1**: card slot 2.<br>- **-1**: card slot not set or service not unavailable|
+| callback | AsyncCallback&lt;number&gt; | Yes  | Callback used to return the result.<br>- **0**: card slot 1.<br>- **1**: card slot 2.<br>- **-1**: card slot not set or service unavailable|
 
 **Example**
 
@@ -155,7 +155,7 @@ Obtains the slot ID of the default voice service. For devices that support eSIM,
 
 | Type             | Description                                   |
 | ----------------- | --------------------------------------- |
-| Promise\<number\> | Promise used to return the result.<br>- **0**: card slot 1.<br>- **1**: card slot 2.<br>- **-1**: card slot not set or service not unavailable|
+| Promise\<number\> | Promise used to return the result.<br>- **0**: card slot 1.<br>- **1**: card slot 2.<br>- **-1**: card slot not set or service unavailable|
 
 **Example**
 

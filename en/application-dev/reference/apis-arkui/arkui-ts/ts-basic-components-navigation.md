@@ -5,7 +5,7 @@
 <!--Designer: @fangzhiyuan1-->
 <!--Tester: @gouyuanyuan-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=f3a1cc44420f53296ddf180abab379392c6658e9 translatedAt=2026-12-07T12:00:02.085Z pushedAt=2026-12-08T08:36:43.681Z nl=1 -->
+<!-- md-trans-meta sourceCommit=d5d3b1fd3ce2f0ef59722d962ab0c64172c6c2de translatedAt=2026-12-23T03:12:47.162Z pushedAt=2026-12-23T07:34:16.350Z nl=1 -->
 
 The **Navigation** component is the root view container for navigation. It typically functions as the root container of a page and includes a title bar, content area, and toolbar. The content area switches between the home page content (child components of **Navigation**) and non-home page content (child components of [NavDestination](ts-basic-components-navdestination.md)) through routing.
 
@@ -310,7 +310,7 @@ Sets the position of the navigation page. It takes effect only when [mode](#mode
 
 | Name| Type                                      | Mandatory| Description                                         |
 | ------ | ------------------------------------------ | ---- | --------------------------------------------- |
-| value  | [NavBarPosition](#navbarposition9) | Yes  | Position of the navigation page.<br>Default value: **NavBarPosition.Start**|
+| value  | [NavBarPosition](#navbarposition9-1) | Yes  | Position of the navigation page.<br>Default value: **NavBarPosition.Start**|
 
 ### mode<sup>9+</sup>
 
@@ -604,7 +604,7 @@ Sets whether to enable the animation for switching between single- and split-col
 
 enableToolBarAdaptation(enable: Optional&lt;boolean&gt;)
 
-Sets whether to enable toolbar adaptation ([toolbarConfiguration](#toolbarconfiguration10)) for the **Navigation** and **NavDestination** components. If this feature is disabled, the bottom toolbar ([toolbarConfiguration](#toolbarconfiguration10)) will no longer be moved into the menu in the upper right corner of the page. This API does not apply to custom menus; using it requires defining the [menus](#menus) via the [NavigationMenuItem](#navigationmenuitem) API.
+Sets whether to enable toolbar adaptation ([toolbarConfiguration](#toolbarconfiguration10)) for the **Navigation** and **NavDestination** components. If this feature is disabled, the bottom toolbar ([toolbarConfiguration](#toolbarconfiguration10)) will no longer be moved into the menu in the upper right corner of the page. This API does not apply to custom menus; using it requires defining the [NavigationMenuItem](#navigationmenuitem) via the [menus](#menus) API.
 
 **Atomic service API**: This API can be used in atomic services since API version 19.
 
@@ -660,7 +660,7 @@ Sets the divider style in the split-column mode of the **Navigation** component.
 
 enableVisibilityLifecycleWithContentCover(isEnabled: Optional&lt;boolean&gt;)
 
-Sets whether to enable the linkage between the [onShown](./ts-basic-components-navdestination.md#onshown10) and [onHidden](./ts-basic-components-navdestination.md#onhidden10) lifecycle callbacks of the [NavDestination](./ts-basic-components-navdestination.md) page and the full-modal triggering.
+Sets whether to enable the linkage between the [onShown](./ts-basic-components-navdestination.md#onhidden10) and [onHidden](./ts-basic-components-navdestination.md#onshown10) lifecycle callbacks of the [NavDestination](./ts-basic-components-navdestination.md) page and the full-modal triggering.
 
 >**NOTE**
 >
@@ -5709,7 +5709,7 @@ Configure **"routerMap": "$profile:router_map"** in the **module** field of the 
 >
 > 3. Run **hdc shell**, and then run **pidof Package name** to query the value of **pid**.
 >
-> 4. Run the **aa force-stop *Project name* -p *Value of pid* -r RESOURCE_CONTROL** command to simulate the scenario where the app exits due to improper resource usage.
+> 4. Run the **aa force-stop *Package name* -p *Value of pid* -r RESOURCE_CONTROL** command to simulate the scenario where the app exits due to improper resource usage.
 >
 > 5. Click the application. The displayed page is still the page after the jump button is clicked.
 
@@ -5719,7 +5719,7 @@ Configure **"routerMap": "$profile:router_map"** in the **module** field of the 
 
 This example demonstrates how to use [ScrollEffectOptions](#scrolleffectoptions) item to enable the scroll blur effect for the title bar.
 
-Since API version 26.0.0, the [scrollEffectOptions](#scrolleffectoptions) attribute has been added to the **options** parameter of the [title](#title) API.
+Since API version 26.0.0, the [title](#title) attribute has been added to the **options** parameter of the [ScrollEffectOptions](#scrolleffectoptions) API.
 
 ```ts
 // xxx.ets
@@ -5857,7 +5857,7 @@ struct MyDest {
         interactive: true,
         lightEffect: {}
       }),
-      // systemMaterial and barStyle are not associated. However, setting barStyle to STACK can achieve the best immersive effect.
+      // It is recommended to set barStyle to STACK so that the content area extends to the title bar area for the best immersive effect.
       barStyle: BarStyle.STACK
     })
     .menus(BuildMenu())
@@ -5893,7 +5893,7 @@ struct NavigationTitleMaterialDemo {
           interactive: true,
           lightEffect: {}
         }),
-        // systemMaterial and barStyle are not associated. However, setting barStyle to STACK can achieve the best immersive effect.
+        // It is recommended to set barStyle to STACK so that the content area extends to the title bar area for the best immersive effect.
         barStyle: BarStyle.STACK
       })
       .menus(BuildMenu())

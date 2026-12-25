@@ -33,7 +33,7 @@ import { ComposeListItemV2, IconTypeV2, ContentItemV2, OperateItemV2 } from "@ki
 
 ComposeListItemV2({ contentItemV2?: ContentItemV2, operateItemV2?: OperateItemV2 })
 
-列表项组件，可自定义列表左侧、中间元素以及右侧显示内容。
+列表项组件，可自定义列表项左侧、中间元素以及右侧显示内容。
 
 **起始版本：** 26.0.0
 
@@ -55,7 +55,7 @@ ComposeListItemV2({ contentItemV2?: ContentItemV2, operateItemV2?: OperateItemV2
 
 ## ContentItemV2
 
-列表左侧显示的图标、图标大小以及中间元素文字内容。
+列表项左侧显示的图标、图标大小以及中间元素文字内容。
 
 **装饰器类型:** \@ObservedV2
 
@@ -101,7 +101,7 @@ ContentItemV2的构造函数。
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
-| options | [ContentItemV2Options](#contentitemv2options) | 否 | 列表左侧属性配置。<br/>默认不设置或设置为undefined时，按各属性的默认效果创建对象。 |
+| options | [ContentItemV2Options](#contentitemv2options) | 否 | 列表项左侧属性配置。<br/>默认不设置或设置为undefined时，按各属性的默认效果创建对象。 |
 
 
 ## ContentItemV2Options
@@ -129,7 +129,7 @@ ContentItemV2构造函数的参数选项。
 
 ## IconTypeV2
 
-列表左侧图标类型。
+列表项左侧图标类型。
 
 **起始版本：** 26.0.0
 
@@ -253,7 +253,7 @@ OperateItemV2构造函数的参数选项。
 
 | 名称 | 类型 | 只读 | 可选 | 说明               |
 | -------- | -------- |---|---|------------------|
-| value | [ResourceStr](ts-types.md#resourcestr) | 否 | 否 | 列表项右侧图标/箭头资源。<br/>同时设置symbolStyle时，只显示Symbol图标。<br>**装饰器类型：** @Trace    |
+| value | [ResourceStr](ts-types.md#resourcestr) | 否 | 否 | 列表项右侧图标/箭头资源。<br/>默认值为空字符串。<br/>同时设置symbolStyle时，只显示Symbol图标。<br>**装饰器类型：** @Trace    |
 | symbolStyle | [SymbolGlyphModifier](ts-universal-attributes-attribute-symbolglyphmodifier.md#symbolglyphmodifier) | 否 | 是 | 列表项右侧Symbol图标/箭头资源，优先级大于value。<br/>默认不设置或设置为undefined，Symbol图标不显示。<br>**装饰器类型：** @Trace      |
 | action | [OnActionCallback](#onactioncallback) | 否 | 是 | 列表项右侧图标/箭头点击回调。<br/>默认不设置或设置为undefined时，点击图标/箭头不触发回调。<br>**装饰器类型：** @Trace       |
 | accessibilityText | [ResourceStr](ts-types.md#resourcestr) | 否 | 是 | 列表项右侧图标/箭头的无障碍文本属性。当组件不包含文本属性时，屏幕朗读选中此组件时不播报，使用者无法清楚地知道当前选中了什么组件。为了解决此场景，开发人员可为不包含文字信息的组件设置无障碍文本，当屏幕朗读选中此组件时播报无障碍文本的内容，帮助屏幕朗读的使用者清楚地知道自己选中了什么组件。<br/>默认值:""<br>**装饰器类型：** @Trace   |
@@ -481,7 +481,7 @@ type OnChangeCallback = (value: boolean) => void
 
 | 参数名  | 类型      | 必填 | 说明                                                         |
 | ------- | --------- | ---- | ------------------------------------------------------------ |
-| value | boolean   | 是   | 列表项右侧元素Switch/CheckBox/Radio选中状态改变时的回调函数。<br>value为true时，表示从未选中变为选中。<br>value为false时，表示从选中变为未选中。 |
+| value | boolean   | 是   | 列表项右侧元素Switch/CheckBox/Radio的选中状态。<br>value为true时，表示从未选中变为选中。<br>value为false时，表示从选中变为未选中。 |
 
 ## 事件
 不支持[通用事件](ts-component-general-events.md)。
@@ -490,7 +490,7 @@ type OnChangeCallback = (value: boolean) => void
 
 ### 示例1(设置简单列表项)
 
-从API版本26.0.0开始，通过组件ComposeListItemV2接口实现带有主标题、副标题、描述、右侧按钮及文本的简单列表项。
+从API版本26.0.0开始，通过组件ComposeListItemV2接口实现带有主标题、副标题、描述、右侧图标及文本的简单列表项。
 
 ```ts
 // 该示例主要演示该组件的基础功能使用，包含左侧右侧元素的情况

@@ -45,7 +45,7 @@ setValue(admin: Want, item: string, value: string): void
 | ------ | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | admin  | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。 |
 | item   | string                                                  | 是   | 设备设置策略类型。<br/>- screenOff：设备息屏策略。对于PC/2in1设备，支持设置电池和电源供电下的设备息屏策略。<br/>- dateTime：设置系统时间。<br/>- powerPolicy：设备电源策略。该能力仅支持PC/2in1设备，策略设置之后不刷新设置—电源和电池页面，在手机平板设备设置后不生效。<br/>对于PC/2in1设备，仅支持设置电池供电下的设备电源策略。设置设备超时灭屏时睡眠延迟策略，睡眠动作需要在设置—电源和电池页面显示的睡眠时间之后等待设置的delayTime才会生效。<br/>- eyeComfort：从API version 23开始支持，设置护眼模式开关状态，仅支持全天开启和关闭护眼模式。<br/>- defaultInputMethod：从API version 23开始支持，设置默认输入法。 |
-| value  | string                                                  | 是   | 策略类型值。<br/>当item为screenOff时，value为设备息屏时间（单位：毫秒）。建议value值和设置页面手动操作下拉框中的可选项保持一致。仅在PC/2in1设备上支持传-1设置永不息屏，其他设备无效。<br/>当item为dateTime时，value为要设置的系统时间（单位：毫秒）。<br/>当item为powerPolicy时，value为JSON字符串，格式：{"powerScene":xx,"powerPolicy":{"powerPolicyAction":xx,"delayTime":xx}}。<br/>powerScene为电源策略场景，可设置参数如下：<br/>- 0：超时灭屏场景。<br/>powerPolicyAction为休眠动作策略场景，可设置参数如下：<br/>- 0：不执行动作。<br/>- 1：自动进入睡眠。<br/>- 2：强制进入睡眠。<br/>- 3：进入休眠，该策略暂不生效。<br/>- 4：关机。<br/>delayTime为延迟时间（单位：毫秒），不支持设置为30000毫秒，其余数值均在允许范围内。<br/>当item为eyeComfort时，value为护眼模式开关状态的字符串。<br/>- on：全天开启护眼模式。<br/>- off：关闭护眼模式。<br/>当item为defaultInputMethod时，value为输入法应用包名字符串。<br/>- 可以通过[getCurrentInputMethod](../apis-ime-kit/js-apis-inputmethod.md#inputmethodgetcurrentinputmethod9)获取当前输入法应用包名。 |
+| value  | string                                                  | 是   | 策略类型值。<br/>当item为screenOff时，value为设备息屏时间（单位：毫秒）。建议value值和设置页面手动操作下拉框中的可选项保持一致。仅在PC/2in1设备上支持传-1设置永不息屏，其他设备无效。<br/>当item为dateTime时，value为要设置的系统时间（单位：毫秒）。<br/>当item为powerPolicy时，value为JSON字符串，格式：{"powerScene":xx,"powerPolicy":{"powerPolicyAction":xx,"delayTime":xx}}。<br/>powerScene为电源策略场景，可设置参数如下：<br/>- 0：超时灭屏场景。<br/>powerPolicyAction为休眠动作策略场景，可设置参数如下：<br/>- 0：不执行动作。<br/>- 1：自动进入睡眠。<br/>- 2：强制进入睡眠。<br/>- 3：进入休眠，该策略暂不生效。<br/>- 4：关机。<br/>delayTime为延迟时间（单位：毫秒），不支持设置为30000毫秒，其余数值均在允许范围内。<br/>当item为eyeComfort时，value为护眼模式开关状态的字符串。<br/>- on：全天开启护眼模式。<br/>- off：关闭护眼模式。<br/>当item为defaultInputMethod时，value为输入法应用包名字符串。<br/>- 可以通过[getCurrentInputMethod()](../apis-ime-kit/js-apis-inputmethod.md#inputmethodgetcurrentinputmethod9)获取当前输入法应用包名。 |
 
 **错误码**：
 
@@ -223,7 +223,7 @@ setHomeWallpaper(admin: Want, fd: number): Promise&lt;void&gt;
 | 参数名 | 类型                                                    | 必填 | 说明                                                         |
 | ------ | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | admin  | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。 |
-| fd     | number                                                  | 是   | 需要设置为桌面壁纸图片的文件描述符，可以通过file.fs的[openSync](../apis-core-file-kit/js-apis-file-fs.md#fileioopensync)接口获取应用沙箱目录下的图片文件描述符。壁纸图片大小不能超过100MB。 |
+| fd     | number                                                  | 是   | 需要设置为桌面壁纸图片的文件描述符，可以通过file.fs的[openSync()](../apis-core-file-kit/js-apis-file-fs.md#fileioopensync)接口获取应用沙箱目录下的图片文件描述符。壁纸图片大小不能超过100MB。 |
 
 **返回值：**
 
@@ -292,7 +292,7 @@ setUnlockWallpaper(admin: Want, fd: number): Promise&lt;void&gt;
 | 参数名 | 类型                                                    | 必填 | 说明                                                         |
 | ------ | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | admin  | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。 |
-| fd     | number                                                  | 是   | 需要设置为锁屏壁纸图片的文件描述符，可以通过file.fs的[openSync](../apis-core-file-kit/js-apis-file-fs.md#fileioopensync)接口获取应用沙箱目录下的图片文件描述符。壁纸图片大小不能超过100MB。 |
+| fd     | number                                                  | 是   | 需要设置为锁屏壁纸图片的文件描述符，可以通过file.fs的[openSync()](../apis-core-file-kit/js-apis-file-fs.md#fileioopensync)接口获取应用沙箱目录下的图片文件描述符。壁纸图片大小不能超过100MB。 |
 
 **返回值：**
 
@@ -359,8 +359,8 @@ setValueForAccount(admin: Want, item: SettingsItem, accountId: number, value: st
 | ------ | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | admin  | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。 |
 | item   | [SettingsItem](#settingsitem24)                                                  | 是   | 设备设置策略类型。|
-| accountId | number                                                 | 是   | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。                       |
-| value  | string                                                  | 是   | 策略类型值。<br/>当item为[SettingsItem.DEVICE_NAME](#settingsitem24)时，value为设备名称的字符串。 字符串长度范围：大于等于1，小于等于100。只允许设置当前用户的设备名称，设置其他用户的设备名称返回9200012错误码。<br/>当item为[SettingsItem.FLOATING_NAVIGATION](#settingsitem24)时，在Phone和Tablet设备中可正常调用，在其他设备中返回801错误码。只允许设置当前用户的三键导航，设置其他用户的三键导航不会生效，value为三键导航的开关状态。<br/>- '0'：表示开启三键导航（通过接口[enterKioskMode](../apis-ability-kit/js-apis-app-ability-kioskManager.md#kioskmanagerenterkioskmode)进入Kiosk模式下，三键导航显示依赖底部手势开启；即三键导航开关和底部手势开关同时开启时，三键导航才会显示。底部手势可通过接口[applicationManager.setKioskFeatures](./js-apis-enterprise-applicationManager.md#applicationmanagersetkioskfeatures20)设置开启或关闭）。<br/>- '1'：表示关闭三键导航。|
+| accountId | number                                                 | 是   | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId()](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。                       |
+| value  | string                                                  | 是   | 策略类型值。<br/>当item为[SettingsItem.DEVICE_NAME](#settingsitem24)时，value为设备名称的字符串。 字符串长度范围：大于等于1，小于等于100。只允许设置当前用户的设备名称，设置其他用户的设备名称返回9200012错误码。<br/>当item为[SettingsItem.FLOATING_NAVIGATION](#settingsitem24)时，在Phone和Tablet设备中可正常调用，在其他设备中返回801错误码。只允许设置当前用户的三键导航，设置其他用户的三键导航不会生效，value为三键导航的开关状态。<br/>- '0'：表示开启三键导航（通过接口[enterKioskMode()](../apis-ability-kit/js-apis-app-ability-kioskManager.md#kioskmanagerenterkioskmode)进入Kiosk模式下，三键导航显示依赖底部手势开启；即三键导航开关和底部手势开关同时开启时，三键导航才会显示。底部手势可通过接口[applicationManager.setKioskFeatures()](./js-apis-enterprise-applicationManager.md#applicationmanagersetkioskfeatures20)设置开启或关闭）。<br/>- '1'：表示关闭三键导航。|
 
 **错误码**：
 
@@ -415,7 +415,7 @@ getValueForAccount(admin: Want, item: SettingsItem, accountId: number): string
 | ------ | ------------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | admin  | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。 |
 | item   | [SettingsItem](#settingsitem24)                         | 是   | 设备设置策略类型。支持的策略类型包括：DEVICE_NAME（设备名称）、FLOATING_NAVIGATION（三键导航）。|
-| accountId | number                                                 | 是   | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。  |
+| accountId | number                                                 | 是   | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId()](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。  |
 
 **返回值：**
 
@@ -523,7 +523,7 @@ removeHiddenSettingsMenu(admin: Want, menusToHidden: Array\<SettingsMenu>): void
 
 将设置项从当前用户下的隐藏设置项列表中移除。隐藏设置项列表中的设置项在当前用户的设置菜单中会被隐藏，隐藏后不可以在设置的搜索中搜索到，如果通过某种方式搜索到该设置项，点击后也无法打开。若移除后剩余的隐藏设置项列表为空，则设置项会全部显示。调用接口后即刻生效，无需重启设置应用。
 
-从API版本26.0.0开始，调用[setDisallowedPolicyForAccount](./js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicyforaccount)接口禁用[SUPER_HUB](./js-apis-enterprise-restrictions.md#featureforaccount)后，再调用该接口将中转站从隐藏设置项列表中移除时，会发生策略冲突，抛出9200010错误码。
+从API版本26.0.0开始，调用[setDisallowedPolicyForAccount()](./js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicyforaccount)接口禁用[SUPER_HUB](./js-apis-enterprise-restrictions.md#featureforaccount)后，再调用该接口将中转站从隐藏设置项列表中移除时，会发生策略冲突，抛出9200010错误码。
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_SETTINGS
 
@@ -645,7 +645,7 @@ try {
 
 setSwitchStatus(admin: Want, key: SwitchKey, status: SwitchStatus): void
 
-设置开关的状态。支持设置星闪、蓝牙、Wi-Fi、NFC的状态为开启或关闭，设置完毕后，用户可以手动开关。支持设置蓝牙、NFC的状态为强制开启，设置完毕后，用户不可以手动开关。若已经通过[setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated) 接口禁用了某个开关，则通过本接口设置这个开关的状态会抛出错误码203，需通过[setDisallowedPolicy](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated) 接口解除该开关禁用策略。当设备有多个MDM应用时，各MDM应用设置开关状态不存在冲突，最后设置的策略生效。开启（用户可手动开启、关闭）、关闭（用户可手动开启、关闭）、强制开启（用户不可手动关闭）三个状态可以随意切换，也不存在冲突。
+设置开关的状态。支持设置星闪、蓝牙、Wi-Fi、NFC的状态为开启或关闭，设置完毕后，用户可以手动开关。支持设置蓝牙、NFC的状态为强制开启，设置完毕后，用户不可以手动开关。若已经通过[setDisallowedPolicy()](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated) 接口禁用了某个开关，则通过本接口设置这个开关的状态会抛出错误码203，需通过[setDisallowedPolicy()](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated) 接口解除该开关禁用策略。当设备有多个MDM应用时，各MDM应用设置开关状态不存在冲突，最后设置的策略生效。开启（用户可手动开启、关闭）、关闭（用户可手动开启、关闭）、强制开启（用户不可手动关闭）三个状态可以随意切换，也不存在冲突。
 
 > **说明：**
 >
@@ -664,8 +664,8 @@ setSwitchStatus(admin: Want, key: SwitchKey, status: SwitchStatus): void
 | 参数名   | 类型                                           | 必填   | 说明                                  |
 | ------- | ---------------------------------------------- | ---- |------------------------------------------------------------|
 | admin   | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。   |
-| key     | [SwitchKey](#switchkey)                        | 是      | 开关的名称，应用申请权限 ohos.permission.PERSONAL_MANAGE_RESTRICTIONS 并通过接口[startAdminProvision](./js-apis-enterprise-adminManager.md#adminmanagerstartadminprovision15)激活为自带设备管理应用，可以使用此接口设置以下开关：星闪、蓝牙、Wi-Fi。设置NFC开关时会报错误码9200002。 |
-| status  | [SwitchStatus](#switchstatus)                  | 是      | 开关的状态，应用申请权限 ohos.permission.PERSONAL_MANAGE_RESTRICTIONS 并通过接口[startAdminProvision](./js-apis-enterprise-adminManager.md#adminmanagerstartadminprovision15)激活为自带设备管理应用，可以使用此接口设置以下状态：ON、OFF。设置为FORCE_ON状态时会报错误码9200002。 |
+| key     | [SwitchKey](#switchkey)                        | 是      | 开关的名称，应用申请权限 ohos.permission.PERSONAL_MANAGE_RESTRICTIONS 并通过接口[startAdminProvision()](./js-apis-enterprise-adminManager.md#adminmanagerstartadminprovision15)激活为自带设备管理应用，可以使用此接口设置以下开关：星闪、蓝牙、Wi-Fi。设置NFC开关时会报错误码9200002。 |
+| status  | [SwitchStatus](#switchstatus)                  | 是      | 开关的状态，应用申请权限 ohos.permission.PERSONAL_MANAGE_RESTRICTIONS 并通过接口[startAdminProvision()](./js-apis-enterprise-adminManager.md#adminmanagerstartadminprovision15)激活为自带设备管理应用，可以使用此接口设置以下状态：ON、OFF。设置为FORCE_ON状态时会报错误码9200002。 |
 
 **错误码**：
 
@@ -708,7 +708,7 @@ try {
 
 setEnterpriseDisplayInfo(displayInfo: DisPlayInfo): void
 
-设置企业展示信息。设置后，锁屏与设置首页按本接口设置的规则展示企业定制文案（企业名称）。可通过[getEnterpriseDisplayInfo](#devicesettingsgetenterprisedisplayinfo)查询当前企业展示信息。
+设置企业展示信息。设置后，锁屏与设置首页按本接口设置的规则展示企业定制文案（企业名称）。可通过[getEnterpriseDisplayInfo()](#devicesettingsgetenterprisedisplayinfo)查询当前企业展示信息。
 
 <!--RP1--><!--RP1End-->
 
@@ -758,7 +758,7 @@ try {
 
 getEnterpriseDisplayInfo(): DisPlayInfo
 
-获取企业展示信息，即锁屏与设置首页展示的企业定制文案（企业名称）。可通过[setEnterpriseDisplayInfo](#devicesettingssetenterprisedisplayinfo)设置企业展示信息。
+获取企业展示信息，即锁屏与设置首页展示的企业定制文案（企业名称）。可通过[setEnterpriseDisplayInfo()](#devicesettingssetenterprisedisplayinfo)设置企业展示信息。
 
 **起始版本：** 26.1.0
 
@@ -802,7 +802,7 @@ try {
 
 setValueForAccount(item: SettingsItem, accountId: number, value: string): void
 
-设置指定用户的设备设置策略，设置后可通过[getValueForAccount](#devicesettingsgetvalueforaccount)查询指定用户的设备设置策略。
+设置指定用户的设备设置策略，设置后可通过[getValueForAccount()](#devicesettingsgetvalueforaccount)查询指定用户的设备设置策略。
 
 > **说明：**
 >
@@ -821,7 +821,7 @@ setValueForAccount(item: SettingsItem, accountId: number, value: string): void
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
 | item | [SettingsItem](#settingsitem24) | 是 | 设备设置策略类型。 |
-| accountId | number | 是 | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+| accountId | number | 是 | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId()](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
 | value | string | 是 | 策略类型值。不同策略项对应的value取值范围和格式请参考[SettingsItem](#settingsitem24)。 |
 
 **错误码**：
@@ -865,13 +865,7 @@ try {
 
 // 设置电池供电场景下指定用户的电源策略，超时灭屏后自动进入睡眠，延迟时间为60000毫秒
 try {
-  let powerPolicyValue: string = JSON.stringify({
-    powerScene: 0,
-    powerPolicy: {
-      powerPolicyAction: 1,
-      delayTime: 60000
-    }
-  });
+  let powerPolicyValue: string = '{"powerScene":0,"powerPolicy":{"powerPolicyAction":1,"delayTime":60000}}';
   deviceSettings.setValueForAccount(deviceSettings.SettingsItem.POWER_POLICY_DC, accountId, powerPolicyValue);
   console.info('Succeeded in setting power policy for battery power supply scenario.');
 } catch (err) {
@@ -883,7 +877,7 @@ try {
 
 getValueForAccount(item: SettingsItem, accountId: number): string
 
-获取指定用户的设备设置策略。可通过[setValueForAccount](#devicesettingssetvalueforaccount)设置指定用户的设备设置策略。
+获取指定用户的设备设置策略。可通过[setValueForAccount()](#devicesettingssetvalueforaccount)设置指定用户的设备设置策略。
 
 **起始版本：** 26.1.0
 
@@ -898,7 +892,7 @@ getValueForAccount(item: SettingsItem, accountId: number): string
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
 | item | [SettingsItem](#settingsitem24) | 是 | 设备设置策略类型。 |
-| accountId | number | 是 | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+| accountId | number | 是 | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId()](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
 
 **返回值：**
 
@@ -949,7 +943,7 @@ try {
 
 setControlPanelRestricted(restricted: boolean): Promise\<void\>
 
-设置是否启用控制中心图标裁剪管控模式。启用后，控制中心仅显示可用名单中的开关项，未配置可用名单时，控制中心所有可裁剪图标均隐藏。关闭后，可用名单不生效。设置后立即生效，无需重启。可用名单通过[setControlPanelTopToggleListForAccount](#devicesettingssetcontrolpaneltoptogglelistforaccount)和[setControlPanelQuickToggleListForAccount](#devicesettingssetcontrolpanelquicktogglelistforaccount)配置。可通过[getControlPanelRestricted](#devicesettingsgetcontrolpanelrestricted)查询当前管控状态，或下拉控制中心查看图标裁剪效果。
+设置是否启用控制中心图标裁剪管控模式。启用后，控制中心仅显示可用名单中的开关项，未配置可用名单时，控制中心所有可裁剪图标均隐藏。关闭后，可用名单不生效。设置后立即生效，无需重启。可用名单通过[setControlPanelTopToggleListForAccount()](#devicesettingssetcontrolpaneltoptogglelistforaccount)和[setControlPanelQuickToggleListForAccount()](#devicesettingssetcontrolpanelquicktogglelistforaccount)配置。可通过[getControlPanelRestricted()](#devicesettingsgetcontrolpanelrestricted)查询当前管控状态，或下拉控制中心查看图标裁剪效果。
 
 > **说明：**
 >
@@ -1005,7 +999,7 @@ async function setControlPanelRestricted(): Promise<void> {
 
 getControlPanelRestricted(): Promise\<boolean\>
 
-查询是否启用控制中心图标裁剪管控模式。未设置过该策略时返回false。可通过[setControlPanelRestricted](#devicesettingssetcontrolpanelrestricted)设置管控模式。
+查询是否启用控制中心图标裁剪管控模式。未设置过该策略时返回false。可通过[setControlPanelRestricted()](#devicesettingssetcontrolpanelrestricted)设置管控模式。
 
 **起始版本：** 26.1.0
 
@@ -1051,7 +1045,7 @@ async function getControlPanelRestricted(): Promise<void> {
 
 setControlPanelTopToggleListForAccount(toggleList: Array\<ControlPanelTopToggleType\>, accountId: number): Promise\<void\>
 
-设置控制中心1×2区域开关项可用名单，对指定用户生效。管控模式启用时，可用名单设置后会立即生效。管控模式未启用时可用名单仍会保存，但不会生效。可以调用[setControlPanelRestricted](#devicesettingssetcontrolpanelrestricted)启用管控模式。可通过[getControlPanelTopToggleListForAccount](#devicesettingsgetcontrolpaneltoptogglelistforaccount)查询已配置的可用名单。
+设置控制中心1×2区域开关项可用名单，对指定用户生效。管控模式启用时，可用名单设置后会立即生效。管控模式未启用时可用名单仍会保存，但不会生效。可以调用[setControlPanelRestricted()](#devicesettingssetcontrolpanelrestricted)启用管控模式。可通过[getControlPanelTopToggleListForAccount()](#devicesettingsgetcontrolpaneltoptogglelistforaccount)查询已配置的可用名单。
 
 > **说明：**
 >
@@ -1070,7 +1064,7 @@ setControlPanelTopToggleListForAccount(toggleList: Array\<ControlPanelTopToggleT
 | 参数名| 类型| 必填| 说明|
 | --- | --- | --- | --- |
 | toggleList | Array\<[ControlPanelTopToggleType](#controlpaneltoptoggletype)\> | 是 | 1×2区域开关项可用名单。新列表会覆盖原有列表，空数组表示该区域所有可裁剪图标均隐藏。|
-| accountId | number | 是 | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。|
+| accountId | number | 是 | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId()](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。|
 
 **返回值：**
 
@@ -1113,7 +1107,7 @@ async function setTopToggleList(): Promise<void> {
 
 getControlPanelTopToggleListForAccount(accountId: number): Promise\<Array\<ControlPanelTopToggleType\>\>
 
-查询指定用户控制中心1×2区域开关项可用名单。返回值为已保存的可用名单，可用名单通过[setControlPanelTopToggleListForAccount](#devicesettingssetcontrolpaneltoptogglelistforaccount)设置。
+查询指定用户控制中心1×2区域开关项可用名单。返回值为已保存的可用名单，可用名单通过[setControlPanelTopToggleListForAccount()](#devicesettingssetcontrolpaneltoptogglelistforaccount)设置。
 
 **起始版本：** 26.1.0
 
@@ -1127,7 +1121,7 @@ getControlPanelTopToggleListForAccount(accountId: number): Promise\<Array\<Contr
 
 | 参数名| 类型| 必填| 说明|
 | --- | --- | --- | --- |
-| accountId | number | 是 | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。|
+| accountId | number | 是 | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId()](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。|
 
 **返回值：**
 
@@ -1167,7 +1161,7 @@ async function getTopToggleList(): Promise<void> {
 
 setControlPanelQuickToggleListForAccount(toggleList: Array\<ControlPanelQuickToggleType\>, accountId: number): Promise\<void\>
 
-设置控制中心1×1区域开关项可用名单，对指定用户生效。管控模式启用时，可用名单设置后会立即生效。管控模式未启用时可用名单仍会保存，但不会生效。可以调用[setControlPanelRestricted](#devicesettingssetcontrolpanelrestricted)启用管控模式。可通过[getControlPanelQuickToggleListForAccount](#devicesettingsgetcontrolpanelquicktogglelistforaccount)查询已配置的可用名单。
+设置控制中心1×1区域开关项可用名单，对指定用户生效。管控模式启用时，可用名单设置后会立即生效。管控模式未启用时可用名单仍会保存，但不会生效。可以调用[setControlPanelRestricted()](#devicesettingssetcontrolpanelrestricted)启用管控模式。可通过[getControlPanelQuickToggleListForAccount()](#devicesettingsgetcontrolpanelquicktogglelistforaccount)查询已配置的可用名单。
 
 > **说明：**
 >
@@ -1186,7 +1180,7 @@ setControlPanelQuickToggleListForAccount(toggleList: Array\<ControlPanelQuickTog
 | 参数名| 类型| 必填| 说明|
 | --- | --- | --- | --- |
 | toggleList | Array\<[ControlPanelQuickToggleType](#controlpanelquicktoggletype)\> | 是 | 1×1区域开关项可用名单。新列表会覆盖原有列表，空数组表示该区域所有可裁剪图标均隐藏。|
-| accountId | number | 是 | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。|
+| accountId | number | 是 | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId()](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。|
 
 **返回值：**
 
@@ -1229,7 +1223,7 @@ async function setQuickToggleList(): Promise<void> {
 
 getControlPanelQuickToggleListForAccount(accountId: number): Promise\<Array\<ControlPanelQuickToggleType\>\>
 
-查询指定用户控制中心1×1区域开关项可用名单。返回值为已保存的可用名单，可用名单通过[setControlPanelQuickToggleListForAccount](#devicesettingssetcontrolpanelquicktogglelistforaccount)设置。
+查询指定用户控制中心1×1区域开关项可用名单。返回值为已保存的可用名单，可用名单通过[setControlPanelQuickToggleListForAccount()](#devicesettingssetcontrolpanelquicktogglelistforaccount)设置。
 
 **起始版本：** 26.1.0
 
@@ -1243,7 +1237,7 @@ getControlPanelQuickToggleListForAccount(accountId: number): Promise\<Array\<Con
 
 | 参数名| 类型| 必填| 说明|
 | --- | --- | --- | --- |
-| accountId | number | 是 | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。|
+| accountId | number | 是 | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId()](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。|
 
 **返回值：**
 
@@ -1350,7 +1344,7 @@ try {
 
 > **说明：**
 >
-> [setValueForAccount<sup>24+</sup>](#devicesettingssetvalueforaccount24)和[getValueForAccount<sup>24+</sup>](#devicesettingsgetvalueforaccount24)接口，仅支持设置SettingsItem.DEVICE_NAME和SettingsItem.FLOATING_NAVIGATION，设置其他枚举值均返回801错误码。
+> [setValueForAccount<sup>24+</sup>()](#devicesettingssetvalueforaccount24)和[getValueForAccount<sup>24+</sup>()](#devicesettingsgetvalueforaccount24)接口，仅支持设置SettingsItem.DEVICE_NAME和SettingsItem.FLOATING_NAVIGATION，设置其他枚举值均返回801错误码。
 
 **系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
 

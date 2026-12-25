@@ -219,7 +219,7 @@ Enumerates complete status codes indicating whether the JSVM-API call is success
 | JSVM_DETACHABLE_ARRAYBUFFER_EXPECTED | Detachable array buffer expected.|
 | JSVM_WOULD_DEADLOCK | Would be in deadlock.|
 | JSVM_NO_EXTERNAL_BUFFERS_ALLOWED | No external buffers allowed.|
-| JSVM_CANNOT_RUN_JS | Cannot run JavaSript.|
+| JSVM_CANNOT_RUN_JS | Cannot run JavaScript.|
 | JSVM_INVALID_TYPE | Invalid type.<br>**Since**: 18|
 | JSVM_JIT_MODE_EXPECTED | JIT mode expected.<br>**Since**: 18|
 

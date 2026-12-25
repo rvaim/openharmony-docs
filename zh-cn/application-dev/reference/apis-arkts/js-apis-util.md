@@ -661,6 +661,14 @@ static hintGC(level?: UrgencyLevel): void
 | -------- | -------- | -------- | -------- |
 | level | [UrgencyLevel](#urgencylevel) | 否 | 提示触发GC的紧急程度。不传入时默认值为LOW。|
 
+**错误码：**
+
+以下错误码的详细介绍请参见[语言基础类库错误码](errorcode-utils.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 10200001 | The value of "level" is out of range. It must be UrgencyLevel.LOW(0), MEDIUM(1) or HIGH(2). |
+
 **示例：**
 
 ```ts

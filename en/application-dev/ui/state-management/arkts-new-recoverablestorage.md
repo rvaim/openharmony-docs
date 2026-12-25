@@ -1,4 +1,4 @@
-# RecoverableStorage: Recoverable UI State Storage
+# RecoverableStorage: Automatically Restoring UI States
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @jiyujia926-->

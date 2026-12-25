@@ -29,7 +29,7 @@ hidumper --mem $(pidof dest_app)
 
 ## Native内存泄漏定位
 ### 典型场景
-1. OH_JSVM_CreateReference 和 OH_JSVM_DeleteReference 接口没有成对调用，导致Reference没有被释放。
+1. OH_JSVM_CreateReference() 和 OH_JSVM_DeleteReference() 接口没有成对调用，导致Reference没有被释放。
 ```c++
 JSVM_Value obj = nullptr;
 OH_JSVM_CreateObject(env, &obj);
@@ -72,7 +72,7 @@ function createElements() {
 
 ### 定位步骤
 
-JSVM目前提供了OH_JSVM_OpenInspector开启inspector，参考[使用OH_JSVM_OpenInspector](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/jsvm-debugger-cpuprofiler-heapsnapshot#%E4%BD%BF%E7%94%A8-oh_jsvm_openinspector)，在此基础上可以[使用 Chrome inspect 页面进行调试](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/jsvm-debugger-cpuprofiler-heapsnapshot#%E4%BD%BF%E7%94%A8-chrome-inspect-%E9%A1%B5%E9%9D%A2%E8%BF%9B%E8%A1%8C%E8%B0%83%E8%AF%95)。
+JSVM目前提供了OH_JSVM_OpenInspector()开启inspector，参考[使用OH_JSVM_OpenInspector()](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/jsvm-debugger-cpuprofiler-heapsnapshot#%E4%BD%BF%E7%94%A8-oh_jsvm_openinspector)，在此基础上可以[使用 Chrome inspect 页面进行调试](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/jsvm-debugger-cpuprofiler-heapsnapshot#%E4%BD%BF%E7%94%A8-chrome-inspect-%E9%A1%B5%E9%9D%A2%E8%BF%9B%E8%A1%8C%E8%B0%83%E8%AF%95)。
 
 通过使用DevTools工具，对目标场景内的堆内存进行快照（快照前先点击上方的垃圾回收按钮进行垃圾回收），利用快照对比功能，找到未释放的JS对象和其所在源码中的位置，进一步指导定位堆内存未释放的原因。
 
@@ -82,7 +82,7 @@ JSVM目前提供了OH_JSVM_OpenInspector开启inspector，参考[使用OH_JSVM_O
 
 除了通过DevTools手动抓取堆快照进行对比分析外，JSVM还支持在JS堆内存耗尽（OOM，Out Of Memory）时，由引擎自动将当前堆内存导出为堆转储文件，用于事后定位堆内存泄漏。
 
-在初始化JSVM时，通过`JSVM_InitOptions`的`argc`/`argv`传入`--heap-dump-on-oom`选项即可开启该能力。`OH_JSVM_Init`会将argv中的引擎参数透传给底层JS引擎。
+在初始化JSVM时，通过`JSVM_InitOptions`的`argc`/`argv`传入`--heap-dump-on-oom`选项即可开启该能力。`OH_JSVM_Init()`会将argv中的引擎参数透传给底层JS引擎。
 
 ```c++
 // 初始化JSVM时开启OOM堆转储

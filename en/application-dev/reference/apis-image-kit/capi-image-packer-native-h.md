@@ -50,7 +50,7 @@ The file declares the APIs for image encoding.
 | [ Image_ErrorCode OH_PackingOptions_GetNeedsPackProperties(OH_PackingOptions *options, bool *needsPackProperties)](#oh_packingoptions_getneedspackproperties) | Obtains the **needsPackProperties** parameter in the **OH_PackingOptions** struct.|
 | [Image_ErrorCode OH_PackingOptions_SetNeedsPackProperties(OH_PackingOptions *options, bool needsPackProperties)](#oh_packingoptions_setneedspackproperties) | Sets the **needsPackProperties** parameter in the **OH_PackingOptions** struct.|
 | <!--DelRow--> [Image_ErrorCode OH_PackingOptions_GetNeedsPackDfxData(OH_PackingOptions *options, bool *needsPackDfxData)](#oh_packingoptions_getneedspackdfxdata) | Obtains the **needsPackDfxData** parameter in the **OH_PackingOptions** struct.|
-| <!--DelRow--> [Image_ErrorCode OH_PackingOptions_SetNeedsPackDfxData(OH_PackingOptions *options, bool needsPackDfxData)](#oh_packingoptions_setneedspackdfxdata) | Obtains the **needsPackDfxData** parameter in the **OH_PackingOptions** struct.|
+| <!--DelRow--> [Image_ErrorCode OH_PackingOptions_SetNeedsPackDfxData(OH_PackingOptions *options, bool needsPackDfxData)](#oh_packingoptions_setneedspackdfxdata) | Sets the **needsPackDfxData** parameter in the **OH_PackingOptions** struct.|
 | <!--DelRow--> [Image_ErrorCode OH_PackingOptions_SetC2paDataSize(OH_PackingOptions *options, uint32_t c2paDataSize)](#oh_packingoptions_setc2padatasize) | Sets the size of the space reserved for coalition for content provenance and authenticity (C2PA) data in the encoding output. |
 | <!--DelRow--> [Image_ErrorCode OH_PackingOptions_GetC2paDataSize(const OH_PackingOptions *options, uint32_t *c2paDataSize)](#oh_packingoptions_getc2padatasize) | Obtains the size of the space reserved for C2PA data in the encoding output, in bytes. |
 | [Image_ErrorCode OH_PackingOptions_GetDesiredDynamicRange(OH_PackingOptions \*options, int32_t\* desiredDynamicRange)](#oh_packingoptions_getdesireddynamicrange) | Obtains the desired dynamic range of the image during encoding. |
@@ -141,7 +141,7 @@ Obtains the MIME type in the encoding parameters. **format.data** obtained throu
 
 Restrictions: **options** and **format** cannot be null pointers. If **format->size** is not **0** before the API is called, **format->size** must be greater than or equal to the length of the current MIME type. If the API returns a failure, **format.data** should not be read.
 
-Resource management: After the API is successfully executed, **format.data** is allocated by the API. The caller needs to use **free[]** to release it after use. **format.data** returned by this API is not null-terminated with the string terminator '\0'. If it needs to be handled as a C string, you are advised to use [OH_PackingOptions_GetMimeTypeWithNull()](#oh_packingoptions_getmimetypewithnull).
+Resource management: After the API is successfully executed, **format.data** is allocated by the API. The caller needs to use **free()** to release it after use. **format.data** returned by this API is not null-terminated with the string terminator '\0'. If it needs to be handled as a C string, you are advised to use [OH_PackingOptions_GetMimeTypeWithNull()](#oh_packingoptions_getmimetypewithnull).
 
 **Since**: 12
 
@@ -173,7 +173,7 @@ Use scenarios: This API is suitable for reading the MIME type in string format. 
 
 Restrictions: **options** and **format** cannot be null pointers. If **format->size** is not **0** before the API is called, **format->size** must be greater than or equal to the length of the current MIME type. If the API returns a failure, **format.data** should not be read.
 
-Resource management: After the API is successfully executed, **format.data** is allocated by the API. The caller needs to use **free[]** to release it after use.
+Resource management: After the API is successfully executed, **format.data** is allocated by the API. The caller needs to use **free()** to release it after use.
 
 **Since**: 19
 
@@ -372,7 +372,7 @@ Image_ErrorCode OH_PackingOptions_SetNeedsPackDfxData(OH_PackingOptions *options
 
 **Description**
 
-Obtains the **needsPackDfxData** parameter in the **OH_PackingOptions** struct.
+Sets the **needsPackDfxData** parameter in the **OH_PackingOptions** struct.
 
 **Since:** 26.0.0
 

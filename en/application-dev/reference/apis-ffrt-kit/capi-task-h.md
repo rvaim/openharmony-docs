@@ -548,7 +548,7 @@ Increments the reference count of the task handle. The reference count of the ta
 
 | Type| Description|
 | -- | -- |
-| FFRT_C_API uint32_t | Reference count value before the task handle is incremented. If the `handle` is `NULL`, `UINT_MAX` is returned.|
+| FFRT_C_API uint32_t | Reference count before the task handle is added. If the `handle` is `NULL`, `UINT_MAX` is returned.|
 
 ### ffrt_task_handle_dec_ref()
 
@@ -572,7 +572,7 @@ Decreases the number of task handle references. The reference count of the task 
 
 | Type| Description|
 | -- | -- |
-| FFRT_C_API uint32_t | Reference count value before the task handle is incremented. If the `handle` is `NULL`, `UINT_MAX` is returned.|
+| FFRT_C_API uint32_t | Reference count before the task handle is removed. If the `handle` is `NULL`, `UINT_MAX` is returned.|
 
 ### ffrt_task_handle_destroy()
 

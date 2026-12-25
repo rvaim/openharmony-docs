@@ -7,7 +7,7 @@
 <!--Adviser: @zhang_yixin13-->
 <!-- md-trans-meta sourceCommit=87e840e1c640fe47634bda4b7cefdd4bb62c68bc translatedAt=2026-12-03T12:30:25.523Z pushedAt=2026-12-14T03:32:38.140Z nl=1 -->
 
-The **RPC** module implements communication between processes, including inter-process communication (IPC) on a single device and remote procedure call (RPC) between processes on difference devices. IPC is implemented based on the Binder driver, and RPC is based on the DSoftBus driver.
+The **RPC** module implements communication between processes, including inter-process communication (IPC) on a single device and remote procedure call (RPC) between processes on different devices. IPC is implemented based on the Binder driver, and RPC is based on the DSoftBus driver.
 
 > **NOTE**
 >
@@ -7096,7 +7096,7 @@ Reads the anonymous shared object from this **MessageParcel** object.
 
 | Type  | Description              |
 | ------ | ------------------ |
-| [Ashmem](#ashmem8) | Anonymous share object obtained.|
+| [Ashmem](#ashmem8) | Anonymous shared object obtained.|
 
 **Example**
 

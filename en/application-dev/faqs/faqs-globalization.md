@@ -51,7 +51,7 @@ context
 ```
 
 
-## How do I obtain the path of the resource directory by using an API? (API 9)?
+## How do I obtain the path of the resource directory by using an API? (API 9)
 
 **Symptom**
 

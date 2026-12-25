@@ -67,7 +67,7 @@ OpenHarmony系统预置的播控中心，作为媒体会话控制方与音视频
 | getOutputDeviceSync(): OutputDeviceInfo<sup>10+</sup> | 使用同步方法获取当前输出设备信息。 |
 | getAVPlaybackStateSync(): AVPlaybackState<sup>10+</sup> | 使用同步方法获取当前会话播放状态相关信息。 |
 | getAVMetadataSync(): AVMetadata<sup>10+</sup> | 使用同步方法获取当前会话元数据信息。 |
-| getAVQueueTitleSync(): string<sup>10+</sup> | 使用同步方法当前播放列表的名称。 |
+| getAVQueueTitleSync(): string<sup>10+</sup> | 使用同步方法获取当前播放列表的名称。 |
 | getAVQueueItemsSync(): Array&lt;AVQueueItem&gt;<sup>10+</sup> | 使用同步方法获取当前播放列表相关信息。 |
 | isActiveSync(): boolean<sup>10+</sup> | 使用同步方法判断会话是否被激活。 |
 | getValidCommandsSync(): Array&lt;AVControlCommandType&gt;<sup>10+</sup> | 使用同步方法获取会话支持的有效命令。 |
@@ -273,7 +273,7 @@ OpenHarmony系统预置的播控中心，作为媒体会话控制方与音视频
      // 取目标session的sessionId创建controller。
      let sessionId = descriptors[0].sessionId;
      let controller = await AVSessionManager.createController(sessionId);
-     console.info(`get sessionId by controller : isActive : ${sessionId}`);
+     console.info(`get sessionId by controller : ${sessionId}`);
      // 获取session激活状态。
      let isActive = await controller.isActive();
      console.info(`get activeState by controller : ${isActive}`);

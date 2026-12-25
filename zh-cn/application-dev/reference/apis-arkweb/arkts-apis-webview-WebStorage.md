@@ -90,7 +90,7 @@ static deleteOrigin(origin: string): void
 | 错误码ID | 错误信息                                               |
 | -------- | ------------------------------------------------------ |
 | 17100011 | Invalid origin.                             |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed. |
 
 **示例：**
 
@@ -233,7 +233,7 @@ static getOrigins(callback: AsyncCallback\<Array\<WebStorageOrigin>>): void
 | 错误码ID | 错误信息                                               |
 | -------- | ------------------------------------------------------ |
 | 17100012 | Invalid web storage origin.                             |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed. |
 
 **示例：**
 
@@ -297,7 +297,7 @@ static getOrigins(): Promise\<Array\<WebStorageOrigin>>
 | 错误码ID | 错误信息                                               |
 | -------- | ------------------------------------------------------ |
 | 17100012 | Invalid web storage origin.                             |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed. |
 
 **示例：**
 
@@ -366,7 +366,7 @@ static getOriginQuota(origin: string, callback: AsyncCallback\<number>): void
 | 错误码ID | 错误信息                                               |
 | -------- | ------------------------------------------------------ |
 | 17100011 | Invalid origin.                             |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed. |
 
 **示例：**
 
@@ -437,7 +437,7 @@ static getOriginQuota(origin: string): Promise\<number>
 | 错误码ID | 错误信息                                               |
 | -------- | ------------------------------------------------------ |
 | 17100011 | Invalid origin.                             |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed. |
 
 **示例：**
 
@@ -503,7 +503,7 @@ static getOriginUsage(origin: string, callback: AsyncCallback\<number>): void
 | 错误码ID | 错误信息                                               |
 | -------- | ------------------------------------------------------ |
 | 17100011 | Invalid origin.                             |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed. |
 
 **示例：**
 
@@ -574,7 +574,7 @@ static getOriginUsage(origin: string): Promise\<number>
 | 错误码ID | 错误信息                                              |
 | -------- | ----------------------------------------------------- |
 | 17100011 | Invalid origin.                            |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed. |
 
 **示例：**
 

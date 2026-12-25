@@ -9,7 +9,7 @@
 
 ## 概述
 
-声明[ffrt_usleep](capi-sleep-h.md#ffrt_usleep)和[ffrt_yield](capi-sleep-h.md#ffrt_yield)的C接口。
+声明[ffrt_usleep()](capi-sleep-h.md#ffrt_usleep)和[ffrt_yield()](capi-sleep-h.md#ffrt_yield)的C接口。
 
 **引用文件：** <ffrt/sleep.h>
 

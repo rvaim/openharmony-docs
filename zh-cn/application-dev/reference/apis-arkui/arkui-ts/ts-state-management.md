@@ -35,7 +35,7 @@ static ref\<T\>(propName: string): AbstractProperty\<T\>&nbsp;\|&nbsp;undefined
 
 如果给定的propName在[AppStorage](../../../ui/state-management/arkts-appstorage.md)中存在，则返回AppStorage中propName对应属性的引用。否则，返回undefined。
 
-与[link](#link10)的功能基本一致，区别在于不需要手动释放返回的[AbstractProperty&lt;T&gt;](#abstractpropertyt12)类型的变量。
+与[link()](#link10)的功能基本一致，区别在于不需要手动释放返回的[AbstractProperty&lt;T&gt;](#abstractpropertyt12)类型的变量。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -66,9 +66,9 @@ refToPropA1?.set(48); // 同步修改AppStorage：refToPropA1.get() == refToProp
 
 static setAndRef&lt;T&gt;(propName: string, defaultValue: T): AbstractProperty&lt;T&gt;
 
-与[ref](#ref12)接口类似，如果给定的propName在[AppStorage](../../../ui/state-management/arkts-appstorage.md)中存在，则返回AppStorage中propName对应属性的引用。如果不存在，则使用defaultValue在AppStorage中创建和初始化propName对应的属性，并返回其引用。
+与[ref()](#ref12)接口类似，如果给定的propName在[AppStorage](../../../ui/state-management/arkts-appstorage.md)中存在，则返回AppStorage中propName对应属性的引用。如果不存在，则使用defaultValue在AppStorage中创建和初始化propName对应的属性，并返回其引用。
 
-与[setAndLink](#setandlink10)的功能基本一致，区别在于不需要手动释放返回的[AbstractProperty&lt;T&gt;](#abstractpropertyt12)类型的变量。
+与[setAndLink()](#setandlink10)的功能基本一致，区别在于不需要手动释放返回的[AbstractProperty&lt;T&gt;](#abstractpropertyt12)类型的变量。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -99,7 +99,7 @@ let ref2: AbstractProperty<number> = AppStorage.setAndRef('PropA', 50); // PropA
 
 static link&lt;T&gt;(propName: string): SubscribedAbstractProperty&lt;T&gt;
 
-与[AppStorage](../../../ui/state-management/arkts-appstorage.md)中对应的propName建立双向数据绑定。如果给定的propName在AppStorage中存在，返回AppStorage中propName对应属性的双向绑定数据。与[prop](#prop10)的单向数据绑定不同，link的修改会同步回AppStorage，AppStorage会将变化同步到所有绑定该propName的数据和自定义组件中。
+与[AppStorage](../../../ui/state-management/arkts-appstorage.md)中对应的propName建立双向数据绑定。如果给定的propName在AppStorage中存在，返回AppStorage中propName对应属性的双向绑定数据。与[prop()](#prop10)的单向数据绑定不同，link的修改会同步回AppStorage，AppStorage会将变化同步到所有绑定该propName的数据和自定义组件中。
 
 如果AppStorage中不存在propName，则返回undefined。
 
@@ -131,7 +131,7 @@ linkToPropA1.set(48); // 双向同步：linkToPropA1.get() == linkToPropA2.get()
 
 static setAndLink&lt;T&gt;(propName: string, defaultValue: T): SubscribedAbstractProperty&lt;T&gt;
 
-与[link](#link10)接口类似，如果给定的propName在[AppStorage](../../../ui/state-management/arkts-appstorage.md)中存在，则返回该propName对应的属性的双向绑定数据。如果不存在，则使用defaultValue在AppStorage中创建和初始化propName对应的属性，返回其双向绑定数据。
+与[link()](#link10)接口类似，如果给定的propName在[AppStorage](../../../ui/state-management/arkts-appstorage.md)中存在，则返回该propName对应的属性的双向绑定数据。如果不存在，则使用defaultValue在AppStorage中创建和初始化propName对应的属性，返回其双向绑定数据。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -192,7 +192,7 @@ prop1.set(1); // 单向同步：prop1.get()的值为1，prop2.get()的值为47
 
 static setAndProp&lt;T&gt;(propName: string, defaultValue: T): SubscribedAbstractProperty&lt;T&gt;
 
-与[prop](#prop10)接口类似，如果给定的propName在[AppStorage](../../../ui/state-management/arkts-appstorage.md)中存在，则返回该propName对应的属性的单向绑定数据。如果不存在，则使用defaultValue在AppStorage中创建和初始化propName对应的属性，返回其单向绑定数据。
+与[prop()](#prop10)接口类似，如果给定的propName在[AppStorage](../../../ui/state-management/arkts-appstorage.md)中存在，则返回该propName对应的属性的单向绑定数据。如果不存在，则使用defaultValue在AppStorage中创建和初始化propName对应的属性，返回其单向绑定数据。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -276,7 +276,7 @@ let value: number = AppStorage.get('PropA') as number; // 47
 
 static set&lt;T&gt;(propName: string, newValue: T): boolean
 
-在[AppStorage](../../../ui/state-management/arkts-appstorage.md)中设置propName对应属性的值。如果newValue与propName对应属性的值相同，则不做赋值操作，状态变量不会通知UI刷新propName对应属性的值。与[setOrCreate](#setorcreate10)不同，set仅在propName已存在时生效，propName不存在时返回false。
+在[AppStorage](../../../ui/state-management/arkts-appstorage.md)中设置propName对应属性的值。如果newValue与propName对应属性的值相同，则不做赋值操作，状态变量不会通知UI刷新propName对应属性的值。与[setOrCreate()](#setorcreate10)不同，set仅在propName已存在时生效，propName不存在时返回false。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -338,13 +338,13 @@ static delete(propName: string): boolean
 
 1. [@StorageLink](../../../ui/state-management/arkts-appstorage.md#storagelink)、[@StorageProp](../../../ui/state-management/arkts-appstorage.md#storageprop)装饰的变量。
 
-2. 通过[link](#link10)、[prop](#prop10)、[setAndLink](#setandlink10)、[setAndProp](#setandprop10)接口返回的[SubscribedAbstractProperty](#subscribedabstractpropertyt9)的实例。
+2. 通过[link()](#link10)、[prop()](#prop10)、[setAndLink()](#setandlink10)、[setAndProp()](#setandprop10)接口返回的[SubscribedAbstractProperty](#subscribedabstractpropertyt9)的实例。
 
 如需删除这些订阅者，可通过以下方式：
 
 1. 删除\@StorageLink、\@StorageProp所在的自定义组件。删除自定义组件请参考[自定义组件的删除](../../../ui/state-management/arkts-page-custom-components-lifecycle.md#自定义组件的删除)。
 
-2. 对link、prop、setAndLink、setAndProp接口返回的SubscribedAbstractProperty的实例调用[aboutToBeDeleted](#abouttobedeleted10)接口。
+2. 对link、prop、setAndLink、setAndProp接口返回的SubscribedAbstractProperty的实例调用[aboutToBeDeleted()](#abouttobedeleted10)接口。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -400,7 +400,7 @@ static clear(): boolean
 
 删除[AppStorage](../../../ui/state-management/arkts-appstorage.md)中所有属性。仅当AppStorage没有任何订阅者时可删除成功并返回true；如果有订阅者，clear不会生效并返回false。
 
-订阅者的含义参考[delete](#delete10)。
+订阅者的含义参考[delete()](#delete10)。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -452,7 +452,7 @@ static Link(propName: string): any
 
 > **说明：**
 >
-> 从API version 7开始支持，从API version 10开始废弃，建议使用[link](#link10)替代。
+> 从API version 7开始支持，从API version 10开始废弃，建议使用[link()](#link10)替代。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -480,11 +480,11 @@ linkToPropA1.set(48); // 双向同步：linkToPropA1.get() == linkToPropA2.get()
 
 static SetAndLink&lt;T&gt;(propName: string, defaultValue: T): SubscribedAbstractProperty&lt;T&gt;
 
-与[Link](#linkdeprecated)接口类似，如果给定的propName在[AppStorage](../../../ui/state-management/arkts-appstorage.md)中存在，则返回该propName对应的属性的双向绑定数据。如果不存在，则使用defaultValue在AppStorage中创建和初始化propName对应的属性，并返回其双向绑定数据。defaultValue必须为T类型，且不能为null或undefined。
+与[Link()](#linkdeprecated)接口类似，如果给定的propName在[AppStorage](../../../ui/state-management/arkts-appstorage.md)中存在，则返回该propName对应的属性的双向绑定数据。如果不存在，则使用defaultValue在AppStorage中创建和初始化propName对应的属性，并返回其双向绑定数据。defaultValue必须为T类型，且不能为null或undefined。
 
 > **说明：**
 >
-> 从API version 7开始支持，从API version 10开始废弃，建议使用[setAndLink](#setandlink10)替代。
+> 从API version 7开始支持，从API version 10开始废弃，建议使用[setAndLink()](#setandlink10)替代。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -517,7 +517,7 @@ static Prop(propName: string): any
 > **说明：**
 >
 > Prop仅支持S类型（number、boolean、string）。
-> 从API version 7开始支持，从API version 10开始废弃，建议使用[prop](#prop10)替代。
+> 从API version 7开始支持，从API version 10开始废弃，建议使用[prop()](#prop10)替代。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -545,11 +545,11 @@ prop1.set(1); // 单向同步：prop1.get()的值为1，prop2.get()的值为47
 
 static SetAndProp&lt;S&gt;(propName: string, defaultValue: S): SubscribedAbstractProperty&lt;S&gt;
 
-与[Prop](#propdeprecated)接口类似，如果给定的propName在[AppStorage](../../../ui/state-management/arkts-appstorage.md)中存在，则返回该propName对应的属性的单向绑定数据。如果不存在，则使用defaultValue在AppStorage中创建和初始化propName对应的属性，返回其单向绑定数据。defaultValue必须为S类型，且不能为null或undefined。
+与[Prop()](#propdeprecated)接口类似，如果给定的propName在[AppStorage](../../../ui/state-management/arkts-appstorage.md)中存在，则返回该propName对应的属性的单向绑定数据。如果不存在，则使用defaultValue在AppStorage中创建和初始化propName对应的属性，返回其单向绑定数据。defaultValue必须为S类型，且不能为null或undefined。
 
 > **说明：**
 >
-> 从API version 7开始支持，从API version 10开始废弃，建议使用[setAndProp](#setandprop10)替代。
+> 从API version 7开始支持，从API version 10开始废弃，建议使用[setAndProp()](#setandprop10)替代。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -580,7 +580,7 @@ static Has(propName: string): boolean
 
 > **说明：**
 >
-> 从API version 7开始支持，从API version 10开始废弃，建议使用[has](#has10)替代。
+> 从API version 7开始支持，从API version 10开始废弃，建议使用[has()](#has10)替代。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -609,7 +609,7 @@ static Get&lt;T&gt;(propName: string): T \| undefined
 
 > **说明：**
 >
-> 从API version 7开始支持，从API version 10开始废弃，建议使用[get](#get10)替代。
+> 从API version 7开始支持，从API version 10开始废弃，建议使用[get()](#get10)替代。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -635,11 +635,11 @@ let value: number = AppStorage.Get('PropA') as number; // 47
 
 static Set&lt;T&gt;(propName: string, newValue: T): boolean
 
-在[AppStorage](../../../ui/state-management/arkts-appstorage.md)中设置propName对应属性的值。如果newValue与propName对应属性的值相同，则不做赋值操作，状态变量不会通知UI刷新propName对应属性的值。与[SetOrCreate](#setorcreatedeprecated)不同，Set仅在propName已存在时生效，propName不存在时返回false。从API version 12开始，newValue可以为null或undefined。
+在[AppStorage](../../../ui/state-management/arkts-appstorage.md)中设置propName对应属性的值。如果newValue与propName对应属性的值相同，则不做赋值操作，状态变量不会通知UI刷新propName对应属性的值。与[SetOrCreate()](#setorcreatedeprecated)不同，Set仅在propName已存在时生效，propName不存在时返回false。从API version 12开始，newValue可以为null或undefined。
 
 > **说明：**
 >
-> 从API version 7开始支持，从API version 10开始废弃，建议使用[set](#set10)替代。
+> 从API version 7开始支持，从API version 10开始废弃，建议使用[set()](#set10)替代。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -671,7 +671,7 @@ static SetOrCreate&lt;T&gt;(propName: string, newValue: T): void
 
 > **说明：**
 >
-> 从API version 7开始支持，从API version 10开始废弃，建议使用[setOrCreate](#setorcreate10)替代。
+> 从API version 7开始支持，从API version 10开始废弃，建议使用[setOrCreate()](#setorcreate10)替代。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -695,11 +695,11 @@ static Delete(propName: string): boolean
 
 仅当AppStorage中该属性没有任何订阅者时可删除成功并返回true；如果有订阅者，则返回false。
 
-属性的订阅者为[Link](#linkdeprecated)、[Prop](#propdeprecated)等接口返回的实例，以及[@StorageLink](../../../ui/state-management/arkts-appstorage.md#storagelink)和[@StorageProp](../../../ui/state-management/arkts-appstorage.md#storageprop)装饰的变量。如果\@StorageLink('propName')、\@StorageProp('propName')装饰的变量或SubscribedAbstractProperty实例依旧对propName有同步关系，则该属性不能从AppStorage中删除。
+属性的订阅者为[Link()](#linkdeprecated)、[Prop()](#propdeprecated)等接口返回的实例，以及[@StorageLink](../../../ui/state-management/arkts-appstorage.md#storagelink)和[@StorageProp](../../../ui/state-management/arkts-appstorage.md#storageprop)装饰的变量。如果\@StorageLink('propName')、\@StorageProp('propName')装饰的变量或SubscribedAbstractProperty实例依旧对propName有同步关系，则该属性不能从AppStorage中删除。
 
 > **说明：**
 >
-> 从API version 7开始支持，从API version 10开始废弃，建议使用[delete](#delete10)替代。
+> 从API version 7开始支持，从API version 10开始废弃，建议使用[delete()](#delete10)替代。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -733,7 +733,7 @@ static Keys(): IterableIterator&lt;string&gt;
 
 > **说明：**
 >
-> 从API version 7开始支持，从API version 10开始废弃，建议使用[keys](#keys10)替代。
+> 从API version 7开始支持，从API version 10开始废弃，建议使用[keys()](#keys10)替代。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -754,11 +754,11 @@ let keys: IterableIterator<string> = AppStorage.Keys();
 
 static staticClear(): boolean
 
-删除[AppStorage](../../../ui/state-management/arkts-appstorage.md)中所有属性。仅当AppStorage没有任何订阅者时可删除成功并返回true；如果有订阅者，staticClear不会生效并返回false。订阅者的含义参考[delete](#delete10)。
+删除[AppStorage](../../../ui/state-management/arkts-appstorage.md)中所有属性。仅当AppStorage没有任何订阅者时可删除成功并返回true；如果有订阅者，staticClear不会生效并返回false。订阅者的含义参考[delete()](#delete10)。
 
 > **说明：**
 >
-> 从API version 7开始支持，从API version 9开始废弃，建议使用[clear](#clear10)替代。
+> 从API version 7开始支持，从API version 9开始废弃，建议使用[clear()](#clear10)替代。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -780,11 +780,11 @@ static Clear(): boolean
 
 删除[AppStorage](../../../ui/state-management/arkts-appstorage.md)中所有属性。前提是AppStorage已经没有任何订阅者。如果有订阅者，Clear将不会生效并返回false。如果没有订阅者且删除成功则返回true。
 
-订阅者的含义参考[delete](#delete10)。
+订阅者的含义参考[delete()](#delete10)。
 
 > **说明：**
 >
-> 从API version 9开始支持，从API version 10开始废弃，建议使用[clear](#clear10)替代。
+> 从API version 9开始支持，从API version 10开始废弃，建议使用[clear()](#clear10)替代。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -840,7 +840,7 @@ static Size(): number
 
 > **说明：**
 >
-> 从API version 7开始支持，从API version 10开始废弃，建议使用[size](#size10)替代。
+> 从API version 7开始支持，从API version 10开始废弃，建议使用[size()](#size10)替代。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -898,9 +898,9 @@ static getShared(): LocalStorage
 
 > **说明：**
 > 
-> 从API version 10开始支持，从API version 18开始废弃，建议使用[UIContext](../arkts-apis-uicontext-uicontext.md)中的[getSharedLocalStorage](../arkts-apis-uicontext-uicontext.md#getsharedlocalstorage12)替代。
+> 从API version 10开始支持，从API version 18开始废弃，建议使用[UIContext](../arkts-apis-uicontext-uicontext.md)中的[getSharedLocalStorage()](../arkts-apis-uicontext-uicontext.md#getsharedlocalstorage12)替代。
 >
-> 从API version 12开始，可使用[UIContext](../arkts-apis-uicontext-uicontext.md)中的[getSharedLocalStorage](../arkts-apis-uicontext-uicontext.md#getsharedlocalstorage12)明确UI执行上下文中的LocalStorage实例。
+> 从API version 12开始，可使用[UIContext](../arkts-apis-uicontext-uicontext.md)中的[getSharedLocalStorage()](../arkts-apis-uicontext-uicontext.md#getsharedlocalstorage12)明确UI执行上下文中的LocalStorage实例。
 
 **卡片能力：** 从API version 10开始，该接口支持在ArkTS卡片中使用。
 
@@ -984,7 +984,7 @@ let value: number = storage.get('PropA') as number; // 47
 
 set&lt;T&gt;(propName: string, newValue: T): boolean
 
-在[LocalStorage](../../../ui/state-management/arkts-localstorage.md)中设置propName对应属性的值。如果newValue与propName对应属性的值相同，则不做赋值操作，状态变量不会通知UI刷新propName对应属性的值。与[setOrCreate](#setorcreate9)不同，set仅在propName已存在时生效，propName不存在时返回false。
+在[LocalStorage](../../../ui/state-management/arkts-localstorage.md)中设置propName对应属性的值。如果newValue与propName对应属性的值相同，则不做赋值操作，状态变量不会通知UI刷新propName对应属性的值。与[setOrCreate()](#setorcreate9)不同，set仅在propName已存在时生效，propName不存在时返回false。
 
 **卡片能力：** 从API version 9开始，该接口支持在ArkTS卡片中使用。
 
@@ -1058,7 +1058,7 @@ ref\<T\>(propName: string): AbstractProperty\<T\>&nbsp;\|&nbsp;undefined
 
 如果给定的propName在[LocalStorage](../../../ui/state-management/arkts-localstorage.md)中存在，则返回LocalStorage中propName对应属性的引用。否则，返回undefined。
 
-与[link](#link9)的功能基本一致，区别在于不需要手动释放返回的[AbstractProperty&lt;T&gt;](#abstractpropertyt12)类型的变量。
+与[link()](#link9)的功能基本一致，区别在于不需要手动释放返回的[AbstractProperty&lt;T&gt;](#abstractpropertyt12)类型的变量。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -1090,9 +1090,9 @@ refToPropA1?.set(48); // refToPropA1.get() == refToPropA2.get() == 48
 
 setAndRef&lt;T&gt;(propName: string, defaultValue: T): AbstractProperty&lt;T&gt;
 
-与[ref](#ref12-1)接口类似，如果给定的propName在[LocalStorage](../../../ui/state-management/arkts-localstorage.md)中存在，则返回LocalStorage中propName对应属性的引用。如果不存在，则使用defaultValue在LocalStorage中创建和初始化propName对应的属性，并返回其引用。
+与[ref()](#ref12-1)接口类似，如果给定的propName在[LocalStorage](../../../ui/state-management/arkts-localstorage.md)中存在，则返回LocalStorage中propName对应属性的引用。如果不存在，则使用defaultValue在LocalStorage中创建和初始化propName对应的属性，并返回其引用。
 
-与[setAndLink](#setandlink9)的功能基本一致，区别在于不需要手动释放返回的[AbstractProperty&lt;T&gt;](#abstractpropertyt12)类型的变量。
+与[setAndLink()](#setandlink9)的功能基本一致，区别在于不需要手动释放返回的[AbstractProperty&lt;T&gt;](#abstractpropertyt12)类型的变量。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -1124,7 +1124,7 @@ let ref2: AbstractProperty<number> = storage.setAndRef('PropA', 50); // PropA已
 
 link&lt;T&gt;(propName: string): SubscribedAbstractProperty&lt;T&gt;
 
-如果给定的propName在[LocalStorage](../../../ui/state-management/arkts-localstorage.md)实例中存在，则返回与LocalStorage中propName对应属性的双向绑定数据。与[prop](#prop9)的单向数据绑定不同，link建立双向数据绑定，修改会同步回LocalStorage，LocalStorage会将变化同步到所有绑定该propName的数据和自定义组件中。
+如果给定的propName在[LocalStorage](../../../ui/state-management/arkts-localstorage.md)实例中存在，则返回与LocalStorage中propName对应属性的双向绑定数据。与[prop()](#prop9)的单向数据绑定不同，link建立双向数据绑定，修改会同步回LocalStorage，LocalStorage会将变化同步到所有绑定该propName的数据和自定义组件中。
 
 如果LocalStorage中不存在propName，则返回undefined。
 
@@ -1160,7 +1160,7 @@ linkToPropA1.set(48); // 双向同步：linkToPropA1.get() == linkToPropA2.get()
 
 setAndLink&lt;T&gt;(propName: string, defaultValue: T): SubscribedAbstractProperty&lt;T&gt;
 
-与[link](#link9)接口类似，如果给定的propName在[LocalStorage](../../../ui/state-management/arkts-localstorage.md)中存在，则返回该propName对应的属性的双向绑定数据。如果不存在，则使用defaultValue在LocalStorage中创建和初始化propName对应的属性，返回其双向绑定数据。
+与[link()](#link9)接口类似，如果给定的propName在[LocalStorage](../../../ui/state-management/arkts-localstorage.md)中存在，则返回该propName对应的属性的双向绑定数据。如果不存在，则使用defaultValue在LocalStorage中创建和初始化propName对应的属性，返回其双向绑定数据。
 
 **卡片能力：** 从API version 9开始，该接口支持在ArkTS卡片中使用。
 
@@ -1228,7 +1228,7 @@ prop1.set(1); // 单向同步：prop1.get()的值为1，prop2.get()的值为47
 
 setAndProp&lt;S&gt;(propName: string, defaultValue: S): SubscribedAbstractProperty&lt;S&gt;
 
-与[prop](#prop9)接口类似，如果给定的propName在[LocalStorage](../../../ui/state-management/arkts-localstorage.md)中存在，则返回该propName对应的属性的单向绑定数据。如果不存在，则使用defaultValue在LocalStorage中创建和初始化propName对应的属性，返回其单向绑定数据。
+与[prop()](#prop9)接口类似，如果给定的propName在[LocalStorage](../../../ui/state-management/arkts-localstorage.md)中存在，则返回该propName对应的属性的单向绑定数据。如果不存在，则使用defaultValue在LocalStorage中创建和初始化propName对应的属性，返回其单向绑定数据。
 
 **卡片能力：** 从API version 9开始，该接口支持在ArkTS卡片中使用。
 
@@ -1268,13 +1268,13 @@ delete(propName: string): boolean
 
 1. [@LocalStorageLink](../../../ui/state-management/arkts-localstorage.md#localstoragelink)、[@LocalStorageProp](../../../ui/state-management/arkts-localstorage.md#localstorageprop)装饰的变量。
 
-2. 通过[link](#link9)、[prop](#prop9)、[setAndLink](#setandlink9)、[setAndProp](#setandprop9)接口返回的[SubscribedAbstractProperty](#subscribedabstractpropertyt9)的实例。
+2. 通过[link()](#link9)、[prop()](#prop9)、[setAndLink()](#setandlink9)、[setAndProp()](#setandprop9)接口返回的[SubscribedAbstractProperty](#subscribedabstractpropertyt9)的实例。
 
 如需删除这些订阅者，可通过以下方式：
 
 1. 删除\@LocalStorageLink、\@LocalStorageProp所在的自定义组件。删除自定义组件请参考[自定义组件的删除](../../../ui/state-management/arkts-page-custom-components-lifecycle.md#自定义组件的删除)。
 
-2. 对link、prop、setAndLink、setAndProp接口返回的SubscribedAbstractProperty的实例调用[aboutToBeDeleted](#abouttobedeleted10)接口。
+2. 对link、prop、setAndLink、setAndProp接口返回的SubscribedAbstractProperty的实例调用[aboutToBeDeleted()](#abouttobedeleted10)接口。
 
 **卡片能力：** 从API version 9开始，该接口支持在ArkTS卡片中使用。
 
@@ -1364,7 +1364,7 @@ clear(): boolean
 
 删除[LocalStorage](../../../ui/state-management/arkts-localstorage.md)中所有的属性。仅当LocalStorage中的属性没有任何订阅者时可删除成功并返回true；如果有订阅者，clear不会生效并返回false。
 
-订阅者的含义参考[delete](#delete9)。
+订阅者的含义参考[delete()](#delete9)。
 
 **卡片能力：** 从API version 9开始，该接口支持在ArkTS卡片中使用。
 
@@ -1396,7 +1396,7 @@ static GetShared(): LocalStorage
 
 > **说明：** 
 > 
-> 从API version 9开始支持，从API version 10开始废弃，建议使用[UIContext](../arkts-apis-uicontext-uicontext.md)中的[getSharedLocalStorage](../arkts-apis-uicontext-uicontext.md#getsharedlocalstorage12)替代。
+> 从API version 9开始支持，从API version 10开始废弃，建议使用[UIContext](../arkts-apis-uicontext-uicontext.md)中的[getSharedLocalStorage()](../arkts-apis-uicontext-uicontext.md#getsharedlocalstorage12)替代。
 
 **卡片能力：** 从API version 9开始，该接口支持在ArkTS卡片中使用。
 
@@ -1512,7 +1512,7 @@ ref1?.info(); // ref1.info()='PropA'
 
 ## SubscribedAbstractProperty\<T\><sup>9+</sup>
 
-SubscribedAbstractProperty是[AppStorage](../../../ui/state-management/arkts-appstorage.md)/[LocalStorage](../../../ui/state-management/arkts-localstorage.md)中属性的单/双向同步绑定对象，用于与AppStorage/LocalStorage中的属性建立数据同步关系。SubscribedAbstractProperty实例需要通过[aboutToBeDeleted](#abouttobedeleted10)接口手动释放，以取消同步关系并无效化实例。
+SubscribedAbstractProperty是[AppStorage](../../../ui/state-management/arkts-appstorage.md)/[LocalStorage](../../../ui/state-management/arkts-localstorage.md)中属性的单/双向同步绑定对象，用于与AppStorage/LocalStorage中的属性建立数据同步关系。SubscribedAbstractProperty实例需要通过[aboutToBeDeleted()](#abouttobedeleted10)接口手动释放，以取消同步关系并无效化实例。
 
 > **说明：** 
 > 
@@ -1588,7 +1588,7 @@ prop3.set(undefined);
 
 abstract aboutToBeDeleted(): void
 
-取消[SubscribedAbstractProperty](#subscribedabstractpropertyt9)实例对[AppStorage](../../../ui/state-management/arkts-appstorage.md)/[LocalStorage](../../../ui/state-management/arkts-localstorage.md)的单向或双向同步关系，并无效化SubscribedAbstractProperty实例。即调用aboutToBeDeleted方法之后，不能再使用SubscribedAbstractProperty实例调用[set](#set9-1)或[get](#get9-1)方法。
+取消[SubscribedAbstractProperty](#subscribedabstractpropertyt9)实例对[AppStorage](../../../ui/state-management/arkts-appstorage.md)/[LocalStorage](../../../ui/state-management/arkts-localstorage.md)的单向或双向同步关系，并无效化SubscribedAbstractProperty实例。即调用aboutToBeDeleted方法之后，不能再使用SubscribedAbstractProperty实例调用[set()](#set9-1)或[get()](#get9-1)方法。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1626,7 +1626,7 @@ prop1.info(); // prop1.info() = 'PropA'
 
 ## PersistPropsOptions<sup>10+</sup>
 
-用于指定持久化属性及其默认值的键值对对象，作为[persistProps](#persistprops10)参数传入。
+用于指定持久化属性及其默认值的键值对对象，作为[persistProps()](#persistprops10)参数传入。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1682,7 +1682,7 @@ persistProp具体用法详见[从AppStorage中访问PersistentStorage初始化�
 
 static deleteProp(key: string): void
 
-是[persistProp](#persistprop10)的逆向操作。将key对应的属性从[PersistentStorage](../../../ui/state-management/arkts-persiststorage.md)中删除，后续[AppStorage](../../../ui/state-management/arkts-appstorage.md)的操作对PersistentStorage不会再有影响。如需再次持久化，可再次调用[persistProp](#persistprop10)接口。
+是[persistProp()](#persistprop10)的逆向操作。将key对应的属性从[PersistentStorage](../../../ui/state-management/arkts-persiststorage.md)中删除，后续[AppStorage](../../../ui/state-management/arkts-appstorage.md)的操作对PersistentStorage不会再有影响。如需再次持久化，可再次调用[persistProp()](#persistprop10)接口。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1704,7 +1704,7 @@ PersistentStorage.deleteProp('highScore');
 
 static persistProps(props: PersistPropsOptions[]): void
 
-行为与[persistProp](#persistprop10)类似，不同在于可以一次性持久化多个数据。该接口通常在访问AppStorage之前调用，适合在应用启动时初始化。
+行为与[persistProp()](#persistprop10)类似，不同在于可以一次性持久化多个数据。该接口通常在访问AppStorage之前调用，适合在应用启动时初始化。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1763,7 +1763,7 @@ static PersistProp&lt;T&gt;(key: string, defaultValue: T): void
 
 > **说明：**
 >
-> 从API version 7开始支持，从API version 10开始废弃，建议使用[persistProp](#persistprop10)替代。
+> 从API version 7开始支持，从API version 10开始废弃，建议使用[persistProp()](#persistprop10)替代。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1787,12 +1787,12 @@ PersistentStorage.PersistProp('highScore', '0');
 
 static DeleteProp(key: string): void
 
-是[PersistProp](#persistpropdeprecated)的逆向操作。将key对应的属性从[PersistentStorage](../../../ui/state-management/arkts-persiststorage.md)中删除，后续[AppStorage](../../../ui/state-management/arkts-appstorage.md)的操作对PersistentStorage不会再有影响。如需再次持久化，可再次调用[PersistProp](#persistpropdeprecated)接口。
+是[PersistProp()](#persistpropdeprecated)的逆向操作。将key对应的属性从[PersistentStorage](../../../ui/state-management/arkts-persiststorage.md)中删除，后续[AppStorage](../../../ui/state-management/arkts-appstorage.md)的操作对PersistentStorage不会再有影响。如需再次持久化，可再次调用[PersistProp()](#persistpropdeprecated)接口。
 
 
 > **说明：**
 >
-> 从API version 7开始支持，从API version 10开始废弃，建议使用[deleteProp](#deleteprop10)替代。
+> 从API version 7开始支持，从API version 10开始废弃，建议使用[deleteProp()](#deleteprop10)替代。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1812,11 +1812,11 @@ PersistentStorage.DeleteProp('highScore');
 
 static PersistProps(properties: {key: string; defaultValue: any;}[]): void
 
-行为与[PersistProp](#persistpropdeprecated)类似，不同在于可以一次性持久化多个数据。该接口应在访问AppStorage之前调用，适合在应用启动时初始化。
+行为与[PersistProp()](#persistpropdeprecated)类似，不同在于可以一次性持久化多个数据。该接口应在访问AppStorage之前调用，适合在应用启动时初始化。
 
 > **说明：**
 >
-> 从API version 7开始支持，从API version 10开始废弃，建议使用[persistProps](#persistprops10)替代。
+> 从API version 7开始支持，从API version 10开始废弃，建议使用[persistProps()](#persistprops10)替代。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1840,7 +1840,7 @@ static Keys(): Array&lt;string&gt;
 
 > **说明：**
 >
-> 从API version 7开始支持，从API version 10开始废弃，建议使用[keys](#keys10-1)替代。
+> 从API version 7开始支持，从API version 10开始废弃，建议使用[keys()](#keys10-1)替代。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1856,7 +1856,7 @@ let keys: Array<string> = PersistentStorage.Keys();
 ```
 ## EnvPropsOptions<sup>10+</sup>
 
-用于指定环境变量名称及其默认值的键值对对象，作为[envProps](#envprops10)参数传入。
+用于指定环境变量名称及其默认值的键值对对象，作为[envProps()](#envprops10)参数传入。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1905,7 +1905,7 @@ envProp具体使用，详见[从UI中访问Environment参数](../../../ui/state-
 
 static envProps(props: EnvPropsOptions[]): void
 
-和[envProp](#envprop10)功能类似，不同点在于参数为数组，可以一次性初始化多个数据。在没有调用envProps的情况下，直接使用AppStorage读取环境变量，将无法获取到对应的环境变量值。建议在应用启动时调用，将系统环境变量批量存入[AppStorage](../../../ui/state-management/arkts-appstorage.md)中。
+和[envProp()](#envprop10)功能类似，不同点在于参数为数组，可以一次性初始化多个数据。在没有调用envProps的情况下，直接使用AppStorage读取环境变量，将无法获取到对应的环境变量值。建议在应用启动时调用，将系统环境变量批量存入[AppStorage](../../../ui/state-management/arkts-appstorage.md)中。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1963,7 +1963,7 @@ static EnvProp&lt;S&gt;(key: string, value: S): boolean
 
 > **说明：**
 >
-> 从API version 7开始支持，从API version 10开始废弃，建议使用[envProp](#envprop10)替代。
+> 从API version 7开始支持，从API version 10开始废弃，建议使用[envProp()](#envprop10)替代。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1992,11 +1992,11 @@ Environment.EnvProp('accessibilityEnabled', 'default');
 
 static EnvProps(props: {key: string; defaultValue: any;}[]): void
 
-和[EnvProp](#envpropdeprecated)功能类似，不同点在于参数为数组，可以一次性初始化多个数据。在没有调用EnvProps的情况下，直接使用AppStorage读取环境变量，将无法获取到对应的环境变量值。建议在应用启动时调用，将系统环境变量批量存入[AppStorage](../../../ui/state-management/arkts-appstorage.md)中。
+和[EnvProp()](#envpropdeprecated)功能类似，不同点在于参数为数组，可以一次性初始化多个数据。在没有调用EnvProps的情况下，直接使用AppStorage读取环境变量，将无法获取到对应的环境变量值。建议在应用启动时调用，将系统环境变量批量存入[AppStorage](../../../ui/state-management/arkts-appstorage.md)中。
 
 > **说明：**
 >
-> 从API version 7开始支持，从API version 10开始废弃，建议使用[envProps](#envprops10)替代。
+> 从API version 7开始支持，从API version 10开始废弃，建议使用[envProps()](#envprops10)替代。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -2023,7 +2023,7 @@ static Keys(): Array&lt;string&gt;
 
 > **说明：**
 >
-> 从API version 7开始支持，从API version 10开始废弃，建议使用[keys](#keys10-2)替代。
+> 从API version 7开始支持，从API version 10开始废弃，建议使用[keys()](#keys10-2)替代。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -2049,7 +2049,7 @@ let keys: Array<string> = Environment.Keys(); // keys 包含 accessibilityEnable
 
 | key                  | 类型            | 说明                                                         |
 | -------------------- | --------------- | ------------------------------------------------------------ |
-| accessibilityEnabled | string          | 无障碍屏幕朗读是否启用。当无法获取环境变量中的accessibilityEnabled的值时，将通过envProp、envProps等接口传入的开发者指定的默认值添加到AppStorage中。 |
+| accessibilityEnabled | string          | 无障碍屏幕朗读是否启用。当无法获取环境变量中的accessibilityEnabled的值时，将通过envProp()、envProps等接口传入的开发者指定的默认值添加到AppStorage中。 |
 | colorMode            | [ColorMode](./ts-state-management-environment-variables.md#colormode)       | 深浅色模式，可选值为：<br>-&nbsp;ColorMode.LIGHT：浅色模式；<br>-&nbsp;ColorMode.DARK：深色模式。 |
 | fontScale            | number          | 字体大小比例。                                               |
 | fontWeightScale      | number          | 字重比例。                                                   |

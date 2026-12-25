@@ -137,7 +137,7 @@ Resource unavailable.
 
 > **说明**：
 >
-> 开发者模式下[debug版本应用](../../dfx/performance-analysis-kit-terminology.md#debug版本应用)不被管控。
+> 开发者模式下使用[debug模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)构建的应用不被管控。
 
 **可能原因**
 

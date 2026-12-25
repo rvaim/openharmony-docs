@@ -396,7 +396,7 @@ struct Page_UIServiceExtensionAbility {
 
 disconnectServiceExtensionAbility(connectionId: number): Promise&lt;void&gt;
 
-断开与[ServiceExtensionAbility](js-apis-app-ability-serviceExtensionAbility-sys.md#serviceextensionability)的连接，与[connectServiceExtensionAbility](#uiserviceextensioncontextconnectserviceextensionability)功能相反。使用Promise异步回调。使用场景：不再需要与ServiceExtensionAbility交互时断开连接，例如业务完成后释放资源。
+断开与[ServiceExtensionAbility](js-apis-app-ability-serviceExtensionAbility-sys.md#serviceextensionability)的连接，与[connectServiceExtensionAbility()](#uiserviceextensioncontextconnectserviceextensionability)功能相反。使用Promise异步回调。使用场景：不再需要与ServiceExtensionAbility交互时断开连接，例如业务完成后释放资源。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
@@ -406,7 +406,7 @@ disconnectServiceExtensionAbility(connectionId: number): Promise&lt;void&gt;
 
 | 参数名                | 类型                     | 必填 | 说明              |
 | -------------------- | ------------------------ | ---- | ----------------- |
-| connectionId         | number                   | 是 | 从[connectServiceExtensionAbility](#uiserviceextensioncontextconnectserviceextensionability)接口返回的连接Id，必须为有效的连接ID。 |
+| connectionId         | number                   | 是 | 从[connectServiceExtensionAbility()](#uiserviceextensioncontextconnectserviceextensionability)接口返回的连接Id，必须为有效的连接ID。 |
 
 
 **返回值：**

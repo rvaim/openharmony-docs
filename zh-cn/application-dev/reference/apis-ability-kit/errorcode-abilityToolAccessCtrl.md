@@ -78,7 +78,7 @@ Common internal error.
 
 1. 确认系统内存充足可用。若内存不足，需关闭不必要的后台进程释放内存后重试。
 2. 若错误为偶发，确认调用时机是否处于服务切换或重启窗口期。可间隔1~2秒后重试。
-3. 在应用的module.json5的requestPermissions配置缺少权限。
+3. 在应用的module.json5的requestPermissions配置中缺少权限。
 
 ## 24010006 设备处于锁屏状态时不允许执行操作
 

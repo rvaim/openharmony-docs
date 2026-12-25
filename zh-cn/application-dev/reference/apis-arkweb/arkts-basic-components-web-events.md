@@ -75,7 +75,7 @@ onAlert(callback: Callback\<OnAlertEvent, boolean\>)
 
   加载的html文件。
   ```html
-  <!--index.html-->
+  <!-- index.html -->
   <!DOCTYPE html>
   <html>
   <head>
@@ -160,7 +160,7 @@ onBeforeUnload(callback: Callback\<OnBeforeUnloadEvent, boolean\>)
 
   加载的html文件。
   ```html
-  <!--index.html-->
+  <!-- index.html -->
   <!DOCTYPE html>
   <html>
   <head>
@@ -242,7 +242,7 @@ onConfirm(callback: Callback\<OnConfirmEvent, boolean\>)
 
   加载的html文件。
   ```html
-  <!--index.html-->
+  <!-- index.html -->
   <!DOCTYPE html>
   <html>
   <head>
@@ -368,7 +368,7 @@ onPrompt(callback: Callback\<OnPromptEvent, boolean\>)
 
   加载的html文件。
   ```html
-  <!--index.html-->
+  <!-- index.html -->
   <!DOCTYPE html>
   <html>
   <head>
@@ -1676,7 +1676,6 @@ onClientAuthenticationRequest(callback: Callback\<OnClientAuthenticationEvent\>)
 ```ts
 // xxx.ets
 import { webview } from '@kit.ArkWeb';
-import { common } from '@kit.AbilityKit';
 import { certificateManager } from '@kit.DeviceCertificateKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
@@ -1685,7 +1684,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 struct Index {
   controller: webview.WebviewController = new webview.WebviewController();
   uiContext : UIContext = this.getUIContext();
-  context : Context | undefined = this.uiContext.getHostContext() as common.UIAbilityContext;
+  context : Context | undefined = this.uiContext.getHostContext();
   uri: string = ''
 
   aboutToAppear(): void {
@@ -1967,7 +1966,6 @@ onVerifyPin(callback: OnVerifyPinCallback)
 ```ts
 // xxx.ets
 import { webview } from '@kit.ArkWeb';
-import { common } from '@kit.AbilityKit';
 import { certificateManagerDialog } from '@kit.DeviceCertificateKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
@@ -1976,7 +1974,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 struct Index {
   controller: webview.WebviewController = new webview.WebviewController();
   uiContext : UIContext = this.getUIContext();
-  context : Context | undefined = this.uiContext.getHostContext() as common.UIAbilityContext;
+  context : Context | undefined = this.uiContext.getHostContext();
 
   aboutToAppear(): void {
     webview.WebviewController.setRenderProcessMode(webview.RenderProcessMode.MULTIPLE)
@@ -2058,7 +2056,9 @@ struct Index {
 
 onPermissionRequest(callback: Callback\<OnPermissionRequestEvent\>)
 
-通知收到获取权限请求，需配置"ohos.permission.CAMERA"、"ohos.permission.MICROPHONE"权限。用于自定义权限申请弹窗样式、实现细粒度的权限控制、在特定条件下拒绝或授予权限请求，提供更好的权限管理体验。
+通知收到获取权限请求。用于自定义权限申请弹窗样式、实现细粒度的权限控制、在特定条件下拒绝或授予权限请求，提供更好的权限管理体验。
+
+**需要权限：** ohos.permission.CAMERA 和 ohos.permission.MICROPHONE
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -2318,11 +2318,11 @@ onContextMenuShow(callback: Callback\<OnContextMenuShowEvent, boolean\>)
               console.info(TAG + "x coord = " + event.param.x());
               console.info(TAG + "link url = " + event.param.getLinkUrl());
               this.linkUrl = event.param.getLinkUrl();
+              this.showMenu = true;
+              this.offsetX = 0;
+              this.offsetY = Math.max(this.uiContext.px2vp(event?.param.y() ?? 0), 0);
+              console.info(TAG, `x: ${this.offsetX}, y: ${this.offsetY}`);
             }
-            console.info(TAG, `x: ${this.offsetX}, y: ${this.offsetY}`);
-            this.showMenu = true;
-            this.offsetX = 0;
-            this.offsetY = Math.max(this.uiContext!.px2vp(event?.param.y() ?? 0) - 0, 0);
             return true;
           })
           .bindPopup(this.showMenu,
@@ -2526,7 +2526,7 @@ onContextMenuUpdate(callback: OnContextMenuUpdateCallback)
             }
             this.showMenu = true;
             this.offsetX = 0;
-            this.offsetY = Math.max(px2vp(event?.param.y() ?? 0), 0);
+            this.offsetY = Math.max(this.getUIContext().px2vp(event?.param.y() ??0),0);
             return true;
           })
           .onContextMenuUpdate((menuItemId, options) => {
@@ -2569,7 +2569,7 @@ onContextMenuUpdate(callback: OnContextMenuUpdateCallback)
 
             this.showNewMenu = true;
             this.offsetX = 0;
-            this.offsetY = Math.max(px2vp(event?.param.y() ?? 0), 0);
+            this.offsetY = Math.max(this.getUIContext().px2vp(event?.param.y() ??0),0);
             return true;
           })
           .bindPopup(this.showNewMenu,
@@ -4124,7 +4124,7 @@ export default class EntryAbility extends UIAbility {
         })
 
 
-        // API12新增同层标签进入离开BFCache状态：非http与https协议加载的网页，Web内核不支持进入BFCache;
+        // API12新增同层标签进入离开BFCache状态：非http与https协议加载的网页，Web内核不支持进入BFCache；
         // 因此如果要测试ENTER_BFCACHE/LEAVE_BFCACHE状态，需要将index.html放到Web服务器上，使用http或者https协议加载，如：
         // Web({ src: "http://xxxx/index.html", controller: this.controller })
         Web({ src: $rawfile("index.html"), controller: this.controller })
@@ -4169,7 +4169,7 @@ export default class EntryAbility extends UIAbility {
 
   加载的html文件
   ```html
-  <!--index.html-->
+  <!-- index.html -->
   <!DOCTYPE html>
   <html>
   <head>
@@ -4329,7 +4329,7 @@ onNativeEmbedGestureEvent(callback: (event: NativeEmbedTouchInfo) => void)
   ```
 加载的html文件
   ```html
-  <!--index.html-->
+  <!-- index.html -->
   <!DOCTYPE html>
   <html>
   <head>
@@ -4444,7 +4444,7 @@ onOverrideUrlLoading(callback: OnOverrideUrlLoadingCallback)
 
   加载的html文件。
   ```html
-  <!--index.html-->
+  <!-- index.html -->
   <!DOCTYPE html>
   <html>
   <head>
@@ -4965,7 +4965,7 @@ onNativeEmbedMouseEvent(callback: MouseInfoCallback)
   ```
 加载的html文件
   ```html
-  <!--index.html-->
+  <!-- index.html -->
   <!DOCTYPE html>
   <html>
   <head>
@@ -5108,7 +5108,7 @@ onNativeEmbedObjectParamChange(callback: OnNativeEmbedObjectParamChangeCallback)
 
 加载的html文件。
   ```html
-  <!--index.html-->
+  <!-- index.html -->
   <!DOCTYPE html>
   <html>
   <head>
@@ -5377,7 +5377,7 @@ Web组件检测到白屏时触发此回调。
             contentfulNodesCountThreshold: 4,
             detectionMethods:[BlankScreenDetectionMethod.DETECTION_CONTENTFUL_NODES_SEVENTEEN]
           })
-          .onDetectedBlankScreen((event: BlankScreenDetectionEventInfo)=>{
+          .onDetectedBlankScreen((event: BlankScreenDetectionEventInfo) => {
             console.info(`Found blank screen on ${event.url}.`);
             console.info(`The blank screen reason is ${event.blankScreenReason}.`);
             console.info(`The blank screen detail is ${event.blankScreenDetails?.detectedContentfulNodesCount}.`);
@@ -5463,7 +5463,7 @@ onCameraCaptureStateChange(callback: OnCameraCaptureStateChangeCallback)
 
 通知应用当前网页的摄像头状态，摄像头有三个状态：无状态、捕获中、暂停中。使用callback异步回调。
 
-可以通过startCamera，stopCamera，closeCamera这三个接口来切换摄像头的状态。这三个接口分别对应开启，暂停，停止摄像头功能。示例使用场景详见[startCamera](arkts-apis-webview-WebviewController.md#startcamera12)。
+可以通过startCamera，stopCamera，closeCamera这三个接口来切换摄像头的状态。这三个接口分别对应开启、暂停、停止摄像头功能。示例使用场景详见[startCamera](arkts-apis-webview-WebviewController.md#startcamera12)。
 
 > **说明：**
 >
@@ -5643,6 +5643,10 @@ onMicrophoneCaptureStateChange(callback: OnMicrophoneCaptureStateChangeCallback)
     aboutToAppear(): void {
       let context: Context | undefined = this.uiContext.getHostContext() as common.UIAbilityContext;
       atManager.requestPermissionsFromUser(context, ['ohos.permission.MICROPHONE'], (err: BusinessError, data: PermissionRequestResult) => {
+        if (err) {
+          console.error(`requestPermissionsFromUser failed, Code: ${err.code}, Message: ${err.message}`);
+          return;
+        }
         console.info('data:' + JSON.stringify(data));
         console.info('data permissions:' + data.permissions);
         console.info('data authResults:' + data.authResults);
@@ -5832,7 +5836,7 @@ onFirstScreenPaint(callback: OnFirstScreenPaintCallback)
     build() {
       Column() {
         Web({ src: 'www.example.com', controller: this.controller })
-          .onFirstScreenPaint((event: FirstScreenPaint)=>{
+          .onFirstScreenPaint((event: FirstScreenPaint) => {
             console.info(`Found first screen paint on ${event.url}.`);
             console.info(`The navigation start time is ${event.navigationStartTime}.`);
             console.info(`The first screen paint time is ${event.firstScreenPaintTime}.`);

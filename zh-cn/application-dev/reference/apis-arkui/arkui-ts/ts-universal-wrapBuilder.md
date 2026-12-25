@@ -6,9 +6,9 @@
 <!--Tester: @TerryTsao-->
 <!--Adviser: @zhang_yixin13-->
 
-`wrapBuilder`用于封装全局[@Builder](./ts-universal-builder-dynamic.md#builder)，可以将全局`@Builder`函数作为参数传递，实现按引用传递和动态调用，提升代码复用性。
+`wrapBuilder()`用于封装全局[@Builder](./ts-universal-builder-dynamic.md#builder)，可以将全局`@Builder`函数作为参数传递，实现按引用传递和动态调用，提升代码复用性。
 
-开发指南见：[wrapBuilder：封装全局@Builder](../../../ui/state-management/arkts-wrapBuilder.md)。
+开发指南见：[wrapBuilder()：封装全局@Builder](../../../ui/state-management/arkts-wrapBuilder.md)。
 
 > **说明：**
 >
@@ -22,7 +22,7 @@
 
 wrapBuilder&lt;Args extends Object[]&gt;(builder: (...args: Args) => void): WrappedBuilder&lt;Args&gt;
 
-`wrapBuilder`是一个模板函数，返回一个`WrappedBuilder`对象。模板参数`Args extends Object[]`是需要封装的`@Builder`函数的参数列表。需要传递全局`@Builder`函数时，建议先通过`wrapBuilder`封装，再将返回的`WrappedBuilder`对象作为参数或变量使用。
+`wrapBuilder()`是一个模板函数，返回一个`WrappedBuilder`对象。模板参数`Args extends Object[]`是需要封装的`@Builder`函数的参数列表。需要传递全局`@Builder`函数时，建议先通过`wrapBuilder()`封装，再将返回的`WrappedBuilder`对象作为参数或变量使用。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 

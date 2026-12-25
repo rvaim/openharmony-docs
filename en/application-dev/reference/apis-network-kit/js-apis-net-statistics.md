@@ -926,7 +926,7 @@ Obtains the downlink traffic (in bytes) of the specified socket. This API uses a
 
 | Name| Type  | Mandatory| Description                                    |
 | ------ | ------ | ---- | ---------------------------------------- |
-| sockfd | number | Yes | File description (FD) of the socket to query. |
+| sockfd | number | Yes | File descriptor (FD) of the socket to query. |
 
 **Return value**
 
@@ -1021,7 +1021,7 @@ Obtains the uplink traffic (in bytes) of the specified socket. This API uses a p
 
 | Name| Type  | Mandatory| Description                                    |
 | ------ | ------ | ---- | ---------------------------------------- |
-| sockfd | number | Yes | File description (FD) of the socket to query. |
+| sockfd | number | Yes | File descriptor (FD) of the socket to query. |
 
 **Return value**
 

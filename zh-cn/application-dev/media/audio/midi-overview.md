@@ -14,20 +14,18 @@ status: active
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
 
-## MIDI简介
-
 乐器数字接口（Musical Instrument Digital Interface）是一种用于电子乐器、计算机和其他设备之间进行通信的国际标准协议。同时定义了音符、控制信号等音乐数据的传输方式，广泛应用于音乐制作、舞台演出和游戏开发等领域。
 
 从API version 24开始，Audio Kit支持MIDI（Musical Instrument Digital Interface）功能，应用可通过OH_MIDI API与外接MIDI设备（如USB MIDI键盘、蓝牙MIDI设备）进行数据交互。由于OH_MIDI采用UMP（Universal MIDI Packet）作为统一的数据交互格式，所以开发者无需关心底层协议差异，只需要以现代化的方式构建音乐创作、乐器控制和MIDI数据处理等应用。
 
-### MIDI协议版本
+## MIDI协议版本
 
 - MIDI 1.0：1983年发布的经典协议，使用7位（bit）分辨率（取值范围为[0, 127]），单向通信，广泛兼容现有设备。
 - MIDI 2.0：2020年发布的新一代协议，支持32位高分辨率、双向通信、自动配置（MIDI-CI）等特性。
 
 OH_MIDI支持连接标准MIDI 1.0设备，并通过系统服务层自动将传统的MIDI 1.0字节流转换为32位UMP格式，从而简化应用开发。同时，该架构设计在数据格式上兼容MIDI 2.0标准，为未来系统内核支持高分辨率MIDI设备提供了必要的技术基础。
 
-### UMP数据格式说明
+## UMP数据格式说明
 
 通用MIDI数据包（Universal MIDI Packet）是MIDI 2.0标准中定义的统一数据包格式，采用32位对齐结构，可同时承载MIDI 1.0和MIDI 2.0协议消息。
 
@@ -162,5 +160,5 @@ UMP格式通过消息类型（Message Type）区分不同消息。MT是UMP数据
 ## 相关参考
 
 - [使用OH_MIDI进行MIDI开发(C/C++)](using-ohmidi.md)
-- - [OHMIDI](../../reference/apis-audio-kit/capi-ohmidi.md)API参考
+- [OHMIDI](../../reference/apis-audio-kit/capi-ohmidi.md)API参考
 - MIDI状态码枚举：[OH_MIDIStatusCode](../../reference/apis-audio-kit/capi-native-midi-base-h.md#oh_midistatuscode)

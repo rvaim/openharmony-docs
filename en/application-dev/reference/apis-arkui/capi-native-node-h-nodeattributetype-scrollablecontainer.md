@@ -5,7 +5,7 @@
 <!--Designer: @yangcan18-->
 <!--Tester: @leiyuqian-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=1ff35f03d104ff996cf7f0dd49c26be25bc6c3ba translatedAt=2026-12-16T08:55:04.201Z pushedAt=2026-12-18T03:19:48.845Z nl=1 -->
+<!-- md-trans-meta sourceCommit=1951f75f29b760e4a22466bd9ddb70f792947741 translatedAt=2026-12-21T09:38:20.093Z pushedAt=2026-12-22T06:27:54.990Z nl=1 -->
 
 ```c
 enum ArkUI_NodeAttributeType
@@ -483,7 +483,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 NODE_SCROLL_FLING_SPEED_LIMIT = 1002019
 ```
 
-Maximum initial velocity at the start of the fling animation that occurs after gesture-driven scrolling ends. This attribute can be set, reset, and obtained as required through APIs.<br>
+Maximum initial speed at the start of the fling animation that occurs after gesture-driven scrolling ends. This attribute can be set, reset, and obtained as required through APIs.<br>
 The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md) parameter for setting the attribute and the format of the return value **ArkUI_AttributeItem** are as follows.<br>
 
 **Since**: 18
@@ -493,13 +493,13 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 
 | Name| Description|
 | -- | -- |
-| .value[0].f32 | Maximum initial velocity at the start of the fling animation, in vp/s. The default value is **9000** for non-wearable devices and **5000** for wearable devices. Value range: (0, +∞). If the value is set to less than or equal to 0, the default value is used. |
+| .value[0].f32 | Maximum initial speed at the start of the fling animation, in vp/s. The default value is **9000** for non-wearable devices and **5000** for wearable devices. Value range: (0, +∞). If the value is set to less than or equal to 0, the default value is used. |
 
 **Returns**
 
 | Type| Description|
 | -- | -- |
-| .value[0].f32 | Maximum initial velocity at the start of the fling animation.|
+| .value[0].f32 | Maximum initial speed at the start of the fling animation. Unit: vp/s.|
 
 ## NODE_SCROLL_CLIP_CONTENT
 
@@ -951,13 +951,13 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 
 | Name| Description|
 | -- | -- |
-| .value[0].i32 | Alignment mode of list items along the cross axis. The parameter type is [ArkUI_ListItemAlign](capi-list-h.md#arkui_listitemalignment). The default value is **ARKUI_LIST_ITEM_ALIGNMENT_START**.|
+| .value[0].i32 | Alignment mode of list items along the cross axis. The parameter type is [ArkUI_ListItemAlignment](capi-list-h.md#arkui_listitemalignment). The default value is **ARKUI_LIST_ITEM_ALIGNMENT_START**. |
 
 **Returns**
 
 | Type| Description|
 | -- | -- |
-| .value[0].i32 | Alignment mode of list items along the cross axis. The parameter type is [ArkUI_ListItemAlign](capi-list-h.md#arkui_listitemalignment).|
+| .value[0].i32 | Alignment mode of list items along the cross axis. The parameter type is [ArkUI_ListItemAlignment](capi-list-h.md#arkui_listitemalignment). |
 
 ## NODE_LIST_CHILDREN_MAIN_SIZE
 
@@ -2953,13 +2953,13 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 
 | Name| Description|
 | -- | -- |
-| .value[0].f32 | Maximum initial velocity at the start of the fling animation, in vp/s. Default value: **9000**.|
+| .value[0].f32 | Maximum initial speed at the start of the fling animation, in vp/s. Default value: **9000**.|
 
 **Returns**
 
 | Type| Description|
 | -- | -- |
-| .value[0].f32 | Maximum initial velocity at the start of the fling animation, in vp/s. |
+| .value[0].f32 | Maximum initial speed at the start of the fling animation, in vp/s. |
 
 
 ## NODE_ARC_LIST_ITEM_AUTO_SCALE

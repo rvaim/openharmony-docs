@@ -2,7 +2,7 @@
 <!--Kit: Distributed Service Kit-->
 <!--Subsystem: DistributedSched-->
 <!--Owner: @jzy_123-->
-<!--Designer: @zhaopeng_gitee-->
+<!--Designer: @zianed-->
 <!--Tester: @Ytt-test-->
 <!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=70605e9e03cc5caf912e0f5912d63f2dbde25895 translatedAt=2026-12-03T12:04:52.488Z pushedAt=2026-12-08T11:49:34.227Z nl=1 -->
@@ -51,7 +51,7 @@ The typical calling process is as follows:
 
 openProxyChannel(channelInfo:&nbsp;ChannelInfo):&nbsp;Promise&lt;number&gt;
 
-Opens a proxy channel. This API uses a promise to return the result. A bidirectional data channel is established with the peer device through the BR protocol negotiation based on the link type and peer device information configured in **ChannelInfo**, and the unique ID of the channel (**channelId**) is returned. This method is applicable to scenarios where a bidirectional data channel needs to be established between an app on the phone and an app on the wearable, for example, message notification forwarding. After calling this method, you must call [closeProxyChannel](#proxychannelmanagercloseproxychannel) to close the proxy channel when it is no longer needed to release resources.
+Opens a proxy channel. This API uses a promise to return the result. A bidirectional data channel is established with the peer device through the BR protocol negotiation based on the link type and peer device information configured in **ChannelInfo**, and the unique ID of the channel (**channelId**) is returned. This method is applicable to scenarios where a bidirectional data channel needs to be established between an app on the phone and an app on the wearable, for example, message notification forwarding. After calling this method, you must call [closeProxyChannel()](#proxychannelmanagercloseproxychannel) to close the proxy channel when it is no longer needed to release resources.
 
 **Required permissions**: ohos.permission.ACCESS_BLUETOOTH
 
@@ -132,7 +132,7 @@ struct Index {
 
 closeProxyChannel(channelId:&nbsp;number):&nbsp;void
 
-Closes a proxy channel that has been opened. This method is applicable to scenarios where the mobile app no longer needs to communicate with the wearable app, for example, when the channel resources need to be released after a data synchronization task is complete. This method must be used together with [openProxyChannel](#proxychannelmanageropenproxychannel). After using the proxy channel, call this method to close the channel and release resources. After the channel is closed, the registered **receiveData** and **channelStateChange** callbacks will be automatically unregistered, and the data that is being transmitted will be interrupted. If the proxy channel is not closed in a timely manner, a channel resource leak may occur.
+Closes a proxy channel that has been opened. This method is applicable to scenarios where the mobile app no longer needs to communicate with the wearable app, for example, when the channel resources need to be released after a data synchronization task is complete. This method must be used together with [openProxyChannel()](#proxychannelmanageropenproxychannel). After using the proxy channel, call this method to close the channel and release resources. After the channel is closed, the registered **receiveData** and **channelStateChange** callbacks will be automatically unregistered, and the data that is being transmitted will be interrupted. If the proxy channel is not closed in a timely manner, a channel resource leak may occur.
 
 **Required permissions**: ohos.permission.ACCESS_BLUETOOTH
 
@@ -194,7 +194,7 @@ struct Index {
 
 sendData(channelId:&nbsp;number, data:&nbsp;ArrayBuffer):&nbsp;Promise&lt;void&gt;
 
-Sends data to the peer device. This API uses a promise to return the result. It can be used by a phone application to send commands or data to a wearable application through the proxy channel, for example, sending configuration updates and notification messages. This method can be called to send data only after [openProxyChannel](#proxychannelmanageropenproxychannel) is called to successfully open the proxy channel. When the proxy channel is unavailable (for example, [ChannelState](#channelstate).CHANNEL_WAIT_RESUME, CHANNEL_EXCEPTION_SOFTWARE_FAILED, or CHANNEL_BR_NO_PAIRED), calling this method will fail. You are advised to subscribe to the [on('channelStateChange')](#proxychannelmanageronchannelstatechange) event to monitor the channel status, pause data sending when the channel is unavailable, and continue sending after the channel is restored. The data is transmitted to the peer device through the established proxy channel over the Bluetooth BR link. The maximum length is 4,194,304 bytes. If this limit is exceeded,error code 32390103 will be returned.
+Sends data to the peer device. This API uses a promise to return the result. It can be used by a phone application to send commands or data to a wearable application through the proxy channel, for example, sending configuration updates and notification messages. This method can be called to send data only after [openProxyChannel()](#proxychannelmanageropenproxychannel) is called to successfully open the proxy channel. When the proxy channel is unavailable (for example, [ChannelState](#channelstate).CHANNEL_WAIT_RESUME, CHANNEL_EXCEPTION_SOFTWARE_FAILED, or CHANNEL_BR_NO_PAIRED), calling this method will fail. You are advised to subscribe to the [on('channelStateChange')](#proxychannelmanageronchannelstatechange) event to monitor the channel status, pause data sending when the channel is unavailable, and continue sending after the channel is restored. The data is transmitted to the peer device through the established proxy channel over the Bluetooth BR link. The maximum length is 4,194,304 bytes. If this limit is exceeded,error code 32390103 will be returned.
 
 **Required permissions**: ohos.permission.ACCESS_BLUETOOTH
 
@@ -269,7 +269,7 @@ struct Index {
 
 on(type:&nbsp;'receiveData', channelId:&nbsp;number, callback:&nbsp;Callback&lt;DataInfo&gt;):&nbsp;void
 
-Subscribes to data receiving events. This API uses an asynchronous callback to return the result. This method is applicable when the phone app needs to continuously receive data reported by the wearable app, for example, receiving the wearable app data. The proxy module receives data from the peer device based on the peer UUID configured when **openProxyChannel** is called, and transfers the received wearable app data to the subscriber through a callback. You can subscribe to data receiving events only after the proxy channel is successfully opened by calling [openProxyChannel](#proxychannelmanageropenproxychannel). To enable the proxy channel to wake up the phone app process to receive and process data from the peer device, set the **action** field to **action.ohos.pull.listener** in the **module.json5** file. After the subscription, call [off('receiveData')](#proxychannelmanageroffreceivedata) to cancel the subscription to prevent the callback from being continuously triggered.
+Subscribes to data receiving events. This API uses an asynchronous callback to return the result. This method is applicable when the phone app needs to continuously receive data reported by the wearable app, for example, receiving the wearable app data. The proxy module receives data from the peer device based on the peer UUID configured when **openProxyChannel** is called, and transfers the received wearable app data to the subscriber through a callback. You can subscribe to data receiving events only after the proxy channel is successfully opened by calling [openProxyChannel()](#proxychannelmanageropenproxychannel). To enable the proxy channel to wake up the phone app process to receive and process data from the peer device, set the **action** field to **action.ohos.pull.listener** in the **module.json5** file. After the subscription, call [off('receiveData')](#proxychannelmanageroffreceivedata) to cancel the subscription to prevent the callback from being continuously triggered.
 
 **Required permissions**: ohos.permission.ACCESS_BLUETOOTH
 
@@ -332,7 +332,7 @@ struct Index {
 
 off(type:&nbsp;'receiveData', channelId:&nbsp;number, callback?:&nbsp;Callback&lt;DataInfo&gt;):&nbsp;void
 
-Unsubscribes from data receiving events. Data will no longer be received through a callback. This method is applicable when the phone app no longer needs to receive data from the wearable app, for example, when the user switches to another function module. You can unsubscribe from data receiving events only after the proxy channel is successfully opened by calling [openProxyChannel](#proxychannelmanageropenproxychannel). This method must be used together with [on('receiveData')](#proxychannelmanageronreceivedata) to unregister the data receiving callback registered using **on('receiveData')**.
+Unsubscribes from data receiving events. Data will no longer be received through a callback. This method is applicable when the phone app no longer needs to receive data from the wearable app, for example, when the user switches to another function module. You can unsubscribe from data receiving events only after the proxy channel is successfully opened by calling [openProxyChannel()](#proxychannelmanageropenproxychannel). This method must be used together with [on('receiveData')](#proxychannelmanageronreceivedata) to unregister the data receiving callback registered using **on('receiveData')**.
 
 **Required permissions**: ohos.permission.ACCESS_BLUETOOTH
 
@@ -393,7 +393,7 @@ struct Index {
 
 on(type:&nbsp;'channelStateChange', channelId:&nbsp;number, callback:&nbsp;Callback&lt;ChannelStateInfo&gt;):&nbsp;void
 
-Subscribes to channel state change events. This API uses an asynchronous callback to return the result. This method is applicable to scenarios where the phone app needs to detect the proxy channel connection state in real time. For example, the app can pause data transmission after the channel is disconnected and automatically retry services after the channel is reconnected. The proxy module monitors the BR link status in real time. When an event such as connection restoration, abnormal disconnection, or pairing relationship deletion occurs, the proxy module reports **ChannelStateInfo** using a callback. You can subscribe to channel state change events only after the proxy channel is successfully opened by calling [openProxyChannel](#proxychannelmanageropenproxychannel). After the subscription, call [off('channelStateChange')](#proxychannelmanageroffchannelstatechange) to cancel the subscription to prevent the callback from being continuously triggered. After the channel is closed by calling [closeProxyChannel](#proxychannelmanagercloseproxychannel), the registered **channelStateChange** callback will be automatically unsubscribed from.
+Subscribes to channel state change events. This API uses an asynchronous callback to return the result. This method is applicable to scenarios where the phone app needs to detect the proxy channel connection state in real time. For example, the app can pause data transmission after the channel is disconnected and automatically retry services after the channel is reconnected. The proxy module monitors the BR link status in real time. When an event such as connection restoration, abnormal disconnection, or pairing relationship deletion occurs, the proxy module reports **ChannelStateInfo** using a callback. You can subscribe to channel state change events only after the proxy channel is successfully opened by calling [openProxyChannel()](#proxychannelmanageropenproxychannel). After the subscription, call [off('channelStateChange')](#proxychannelmanageroffchannelstatechange) to cancel the subscription to prevent the callback from being continuously triggered. After the channel is closed by calling [closeProxyChannel()](#proxychannelmanagercloseproxychannel), the registered **channelStateChange** callback will be automatically unsubscribed from.
 
 **Required permissions**: ohos.permission.ACCESS_BLUETOOTH
 
@@ -456,7 +456,7 @@ struct Index {
 
 off(type:&nbsp;'channelStateChange', channelId:&nbsp;number, callback?:&nbsp;Callback&lt;ChannelStateInfo&gt;):&nbsp;void
 
-Unsubscribes from channel state change events. This method is applicable when the phone app no longer needs to listen for the proxy channel connection state change events, for example, when the user exits the related service page or the data transmission process is completed. You can unsubscribe from data receiving events only after the proxy channel is successfully opened by calling [openProxyChannel](#proxychannelmanageropenproxychannel). This method must be used together with [on('channelStateChange')](#proxychannelmanageronchannelstatechange) to unregister the channel state change callback registered using **on('channelStateChange')**.
+Unsubscribes from channel state change events. This method is applicable when the phone app no longer needs to listen for the proxy channel connection state change events, for example, when the user exits the related service page or the data transmission process is completed. You can unsubscribe from data receiving events only after the proxy channel is successfully opened by calling [openProxyChannel()](#proxychannelmanageropenproxychannel). This method must be used together with [on('channelStateChange')](#proxychannelmanageronchannelstatechange) to unregister the channel state change callback registered using **on('channelStateChange')**.
 
 **Required permissions**: ohos.permission.ACCESS_BLUETOOTH
 

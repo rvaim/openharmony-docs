@@ -261,8 +261,8 @@ function get(): void {
     if (result) {
       let node : Node | null = result.getNodeByPath("rootNode/Scene/");
       if (node) {
-        // 从children中get 0号节点
-        result.root?.children.get(0)?.children.insertAfter(node, null);
+        // 获取children中下标为0的节点，若无则返回null。
+        let childNode : Node | null = result.root ? result.root.children.get(0) : null;
       }
     }
   }).catch((err: Error) => {
@@ -354,7 +354,7 @@ function count(): void {
 | layerMask | [LayerMask](#layermask) | 是 | 否 | 节点的图层掩码。 |
 | path | string | 是 | 否 | 节点路径。 |
 | parent | [Node](#node) \| null | 是 | 否 | 节点的父节点，不存在则为空值。 |
-| children | [Container](#containert)\<[Node](#node)> | 是 | 否 | 节点的子节点，不存在则为空值。为只读属性，表示不能替换整个children容器，但可以通过容器方法操作子节点（如[append()](#append)、[insertAfter()](#insertafter)、[remove()](#remove)或[clear()](#clear)）。如果append或insertAfter的节点已存在于容器中，容器会先移除该节点再插入，因此数量不会增加，看似“无效”；添加新节点才会真正增加子节点数量。 |
+| children | [Container](#containert)\<[Node](#node)> | 是 | 否 | 节点的子节点。当节点不存在子节点时，该容器为空容器。为只读属性，表示不能替换整个children容器，但可以通过容器方法操作子节点（如[append()](#append)、[insertAfter()](#insertafter)、[remove()](#remove)或[clear()](#clear)）。如果append或insertAfter的节点已存在于容器中，容器会先移除该节点再插入，因此数量不会增加，看似“无效”；添加新节点才会真正增加子节点数量。 |
 
 ### getNodeByPath
 
@@ -387,7 +387,7 @@ function getNode(): void {
   scene.then(async (result: Scene) => {
     if (result && result.root) {
       // 查找节点
-      let geo : Node | null = result.root.getNodeByPath("scene/node");
+      let node : Node | null = result.root.getNodeByPath("scene/node");
     }
   });
 }

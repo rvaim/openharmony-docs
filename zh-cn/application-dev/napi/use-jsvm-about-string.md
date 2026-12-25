@@ -42,9 +42,9 @@ string是编程中常用的数据类型。用于存储和操作文本数据，�
 
 JSVM-API接口开发流程参考[使用JSVM-API实现JS与C/C++语言交互开发流程](use-jsvm-process.md)。本文仅展示接口对应的C++相关代码。
 
-### OH_JSVM_GetValueStringUtf8
+### OH_JSVM_GetValueStringUtf8()
 
-OH_JSVM_GetValueStringUtf8接口可以将JavaScript的字符类型的数据转换为utf8编码的字符。
+OH_JSVM_GetValueStringUtf8()接口可以将JavaScript的字符类型的数据转换为utf8编码的字符。
 
 cpp部分代码：
 
@@ -106,7 +106,7 @@ JSVM GetValueStringUtf8 success: aaBC+-$%^你好123
 ```
 **注意事项**：`getValueStringUtf8(arg)`入参`arg`非字符串型数据时接口会调用失败。
 
-### OH_JSVM_CreateStringUtf8
+### OH_JSVM_CreateStringUtf8()
 
 用于创建一个UTF-8编码的JavaScript字符串。
 
@@ -156,9 +156,9 @@ const char *SRC_CALL_NATIVE = R"JS(
 ``` C++
 JSVM CreateStringUtf8 success: 你好, World!, succeed in creating UTF-8 string!
 ```
-### OH_JSVM_GetValueStringUtf16
+### OH_JSVM_GetValueStringUtf16()
 
-OH_JSVM_GetValueStringUtf16，将JavaScript的字符类型的数据转换为utf16编码的字符。
+OH_JSVM_GetValueStringUtf16()接口可以将JavaScript的字符类型的数据转换为utf16编码的字符。
 
 cpp部分代码：
 
@@ -181,7 +181,6 @@ static JSVM_Value GetValueStringUtf16(JSVM_Env env, JSVM_CallbackInfo info)
     size_t argc = 1;
     JSVM_Value args[1] = {nullptr};
     OH_JSVM_GetCbInfo(env, info, &argc, args, nullptr, nullptr);
-    JSVM_Value result = nullptr;
     size_t length = 0;
     char16_t buffer[MAX_BUFFER_SIZE] = {0};
     // 字符串的缓冲区大小
@@ -199,7 +198,7 @@ static JSVM_Value GetValueStringUtf16(JSVM_Env env, JSVM_CallbackInfo info)
     } else {
         OH_LOG_INFO(LOG_APP, "JSVM GetValueStringUtf16 success: %{public}s", str.c_str());
     }
-    return result;
+    return nullptr;
 }
 // GetValueStringUtf16注册回调
 static JSVM_CallbackStruct param[] = {
@@ -224,7 +223,7 @@ JSVM GetValueStringUtf16 success: ahello。
 ```
 **注意事项**：`getValueStringUtf16(arg)`的参数`arg`必须是字符串，否则接口会调用失败。
 
-### OH_JSVM_CreateStringUtf16
+### OH_JSVM_CreateStringUtf16()
 
 用于创建一个UTF-16编码的JavaScript字符串。
 
@@ -280,9 +279,9 @@ const char *SRC_CALL_NATIVE = R"JS(
 ``` C++
 JSVM CreateStringUtf16 success: 你好, World!, succeed in creating UTF-16 string!
 ```
-### OH_JSVM_GetValueStringLatin1
+### OH_JSVM_GetValueStringLatin1()
 
-OH_JSVM_GetValueStringLatin1接口可以将JavaScript的字符类型的数据转换为ISO-8859-1编码的字符。
+OH_JSVM_GetValueStringLatin1()接口可以将JavaScript的字符类型的数据转换为ISO-8859-1编码的字符。
 
 cpp部分代码：
 
@@ -338,7 +337,7 @@ const char *SRC_CALL_NATIVE = R"JS(
 
 **注意事项**：`getValueStringLatin1(arg)`入参`arg`必须为字符串类型，否则接口调用会失败。
 
-### OH_JSVM_CreateStringLatin1
+### OH_JSVM_CreateStringLatin1()
 
 用于创建一个Latin1编码的JavaScript字符串。
 

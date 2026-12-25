@@ -315,9 +315,11 @@ ArkTS：[@ohos.web.netErrorList (ArkWeb网络协议栈错误列表)](../referenc
 
 NDK示例：
   ```c++
-  void OnRequestStart(){
+  void OnURLRequestStart(const ArkWeb_SchemeHandler *schemeHandler, ArkWeb_ResourceRequest *resourceRequest,
+                        const ArkWeb_ResourceHandler *resourceHandler, bool *intercept){
+    *intercept = true;                     
     // 直接返回网络错误码ARKWEB_ERR_CONNECTION_FAILED结束该请求。
-    OH_ArkWebResourceHandler_DidFailWithErrorV2(resourceHandler_, ARKWEB_ERR_CONNECTION_FAILED, true);
+    OH_ArkWebResourceHandler_DidFailWithErrorV2(resourceHandler, ARKWEB_ERR_CONNECTION_FAILED, true);
   }
   ```
 ArkTS示例：

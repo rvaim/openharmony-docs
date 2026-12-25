@@ -3272,7 +3272,7 @@ Synchronizes tab content information to the audio template controller. This API 
 
 | Name    | Type                                                        | Mandatory| Description            |
 | ---------- | ------------------------------------------------------------ | ---- | ---------------- |
-| tabId      | string                                                       | Yes  | Tag ID.      |
+| tabId      | string                                                       | Yes  | Tab ID.      |
 | tabContent | [MediaTabContent](arkts-apis-avMusicTemplate-i.md#mediatabcontent) | Yes  | Media tab content.|
 
 **Return value**

@@ -7,7 +7,7 @@
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
 
-本模块提供利用Socket进行数据传输的能力，支持TCPSocket、UDPSocket、WebSocket和TLSSocket。
+本模块提供利用Socket进行数据传输的能力，支持TCPSocket、UDPSocket、MulticastSocket、TLSSocket、LocalSocket等Socket连接类型，以及TCPSocketServer、LocalSocketServer等服务端类型。
 
 > **说明：**
 >

@@ -17,7 +17,7 @@ Both KV stores and RDB stores support database backup and restore. You can also 
 
 ## Backing Up, Restoring, and Deleting a KV Store
 
-You can use **backup()** to back up a KV store, use **restore()** to restore a KV store, and use **deletebackup()** to delete a KV store backup file. For details about the APIs, see [Distributed KV Store](../reference/apis-arkdata/js-apis-distributedKVStore.md).
+You can use **backup()** to back up a KV store, use **restore()** to restore a KV store, and use **deleteBackup()** to delete a KV store backup file. For details about the APIs, see [Distributed KV Store](../reference/apis-arkdata/js-apis-distributedKVStore.md).
 
 1. Create a KV store.
 

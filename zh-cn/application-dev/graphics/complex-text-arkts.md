@@ -1,3 +1,11 @@
+---
+kits: ["ArkGraphics 2D / 方舟2D图形服务"]
+description: "介绍通过locale实现多语言文本绘制，通过段落样式控制多行断词、对齐与行数限制，以及装饰线、可变字体、文本阴影、占位符等多样式文本绘制。"
+keywords: [断词策略, 文本对齐, 装饰线, 可变字体, 高对比度, 省略号样式, 行首标点压缩, 文本阴影]
+doctype: guide
+status: active
+---
+
 # 复杂文本绘制与显示（ArkTS）
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->
@@ -369,7 +377,7 @@ let myParagraphStyle: text.ParagraphStyle = {
 
 ### 省略号样式设置
 
-从API version 22开始，支持设置省略号样式，在文本内容超出显示区域时截断文本。从API version 24开始，支持多行省略模式。
+从API version 12开始，支持设置省略号样式，在文本内容超出显示区域时截断文本。从API version 24开始，支持多行省略模式。
 
 通过[ParagraphStyle](../reference/apis-arkgraphics2d/js-apis-graphics-text.md#paragraphstyle)中的textStyle属性设置省略号模式，可选的省略号模式可见[EllipsisMode](../reference/apis-arkgraphics2d/js-apis-graphics-text.md#ellipsismode)。
 
@@ -379,7 +387,7 @@ let myParagraphStyle: text.ParagraphStyle = {
 
 ### 文字换行方式设置
 
-从API version 22开始，支持在文本排版时设置断行策略，断行策略决定了文本如何在行尾进行换行处理。
+从API version 12开始，支持在文本排版时设置断行策略，断行策略决定了文本如何在行尾进行换行处理。
 
 通过设置[ParagraphStyle](../reference/apis-arkgraphics2d/js-apis-graphics-text.md#paragraphstyle)中的breakStrategy属性可以控制断行策略，可选的断行策略可见[BreakStrategy](../reference/apis-arkgraphics2d/js-apis-graphics-text.md#breakstrategy)。
 

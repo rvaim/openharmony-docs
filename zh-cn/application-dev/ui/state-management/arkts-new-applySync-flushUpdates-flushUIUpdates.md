@@ -7,7 +7,7 @@
 <!--Tester: @TerryTsao-->
 <!--Adviser: @zhang_yixin13-->
 
-为了实现状态管理V2与[animateTo](../../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#animateto)等动效的同步刷新，开发者可以使用[applySync](../../reference/apis-arkui/js-apis-stateManagement.md#applysync22)、[flushUpdates](../../reference/apis-arkui/js-apis-stateManagement.md#flushupdates22)或[flushUIUpdates](../../reference/apis-arkui/js-apis-stateManagement.md#flushuiupdates22)接口。
+为了实现状态管理V2与[animateTo()](../../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#animateto)等动效的同步刷新，开发者可以使用[applySync()](../../reference/apis-arkui/js-apis-stateManagement.md#applysync22)、[flushUpdates()](../../reference/apis-arkui/js-apis-stateManagement.md#flushupdates22)或[flushUIUpdates()](../../reference/apis-arkui/js-apis-stateManagement.md#flushuiupdates22)接口。
 
 > **说明：**
 >

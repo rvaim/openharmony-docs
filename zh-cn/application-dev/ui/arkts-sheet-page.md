@@ -143,14 +143,14 @@ struct SheetDemo {
 > **说明：** 
 >
 > 声明onWillDismiss后，半模态页面的所有关闭操作，包括侧滑、点击关闭按钮、点击蒙层和下拉关闭，都需通过调用dismiss方法来实现。若未实现此逻辑，半模态页面将无法响应上述关闭操作。
-<!-- @[onWillDismiss_Dismiss](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/BindSheet/entry/src/main/ets/pages/bindSheet/template11/OnWillDismiss_Dismiss.ets) -->  
+<!-- @[onWillDismiss_Dismiss](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/BindSheet/entry/src/main/ets/pages/bindSheet/template11/OnWillDismiss_Dismiss.ets) -->
 
 ``` TypeScript
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
-const TAG = '[Sample_SupportingAgingFriendly]';
+const TAG = '[Sample_OnWillDismiss]';
 const DOMAIN = 0xF811;
-const BUNDLE = 'SupportingAgingFriendly_';
+const BUNDLE = 'OnWillDismiss_';
 
 @Entry
 @Component
@@ -227,9 +227,9 @@ struct OnWillDismiss_Dismiss {
 下述示例显示半模态页面只在下滑的时候关闭。
 
 ```ts
-onWillDismiss: ((DismissSheetAction: DismissSheetAction) => {
-  if (DismissSheetAction.reason === DismissReason.SLIDE_DOWN) {
-    DismissSheetAction.dismiss();// 注册dismiss行为
+onWillDismiss: ((dismissSheetAction: DismissSheetAction) => {
+  if (dismissSheetAction.reason === DismissReason.SLIDE_DOWN) {
+    dismissSheetAction.dismiss();// 调用dismiss关闭半模态
   }
 }),
 ```
@@ -241,13 +241,13 @@ onWillDismiss: ((DismissSheetAction: DismissSheetAction) => {
 具体代码如下，在半模态下滑的时候无需回弹。
 
 ```ts
-onWillDismiss: ((DismissSheetAction: DismissSheetAction) => {
-  if (DismissSheetAction.reason === DismissReason.SLIDE_DOWN) {
-    DismissSheetAction.dismiss();// 注册dismiss行为
+onWillDismiss: ((dismissSheetAction: DismissSheetAction) => {
+  if (dismissSheetAction.reason === DismissReason.SLIDE_DOWN) {
+    dismissSheetAction.dismiss();// 调用dismiss关闭半模态
   }
 }),
 
-onWillSpringBackWhenDismiss: ((SpringBackAction: SpringBackAction) => {
+onWillSpringBackWhenDismiss: ((springBackAction: SpringBackAction) => {
 // 没有注册springBack，下拉半模态页面无回弹行为
 }),
 ```

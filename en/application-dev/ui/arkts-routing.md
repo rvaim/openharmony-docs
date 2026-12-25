@@ -1,4 +1,4 @@
-# Page Routing (@ohos.router) (Not Recommended)
+# Page Routing (Router) (Not Recommended)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @tsj_20201-->
@@ -359,7 +359,7 @@ struct Home {
 
 >**NOTE**
 >
->When the **back** API is used to return to a specified page, all pages between the top page (included) and the specified page (excluded) are pushed from the page stack and destroyed.
+> When the **back** API is used to return to a specified page, all pages between the top page (included) and the specified page (excluded) are popped from the page stack and destroyed.
 >
 > Additionally, if you use the **back** method to return to the previous page, the original page will not be recreated. Therefore, variables declared with [\@State](state-management/arkts-state.md) will not be redeclared, and the [aboutToAppear](../reference/apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttoappear) lifecycle callback will not be triggered. If you want to use the custom parameters transferred from the returned page on the original page, you can parse the parameters in the required position. For example, parameter parsing can be performed in the **onPageShow** lifecycle callback.
 
@@ -532,7 +532,7 @@ When the user clicks the back button, a confirmation dialog box is displayed, pr
 
 ### Custom Confirmation Dialog Box
 
-To implement a custom confirmation dialog box, use [showDialog](../reference/apis-arkui/arkts-apis-uicontext-promptaction.md#showdialog-1) or create a custom dialog box . This topic uses the APIs in the **PromptAction** module an example to describe how to implement a custom confirmation dialog box.
+To implement a custom confirmation dialog box, use [showDialog](../reference/apis-arkui/arkts-apis-uicontext-promptaction.md#showdialog-1) or create a custom dialog box . This topic uses the APIs in the **PromptAction** module as an example to describe how to implement a custom confirmation dialog box.
 
 Directly using **router** can lead to the issue of [ambiguous UI context](./arkts-global-interface.md#ambiguous-ui-context). To avoid this, obtain a [UIContext](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md) instance using the **getUIContext()** API, and then obtain the **router** object bound to that instance through the [getRouter](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#getrouter) API.
 
