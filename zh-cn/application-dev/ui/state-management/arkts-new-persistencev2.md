@@ -717,7 +717,7 @@ struct Page1 {
 // Sample.ets
 import { Type } from '@kit.ArkUI';
 
-// 数据中心
+// 数据页面
 @ObservedV2
 class SampleChild {
   @Trace public p1: number = 0;
@@ -941,7 +941,7 @@ struct Page1 {
   options: ConnectOptions<SampleGlobalConnect> =
     { type: SampleGlobalConnect, key: 'global2', defaultCreator: () => new SampleGlobalConnect() };
   @Local p2: SampleGlobalConnect = PersistenceV2.globalConnect(this.options)!;
-  // 使用key:global3连接，直接写加密数值，范围只能在0-4，否则运行会crash,例如加密设置为EL3
+  // 使用“key:global3”连接，直接写加密数值，范围只能在0-4，例如加密设置为EL3，否则运行会crash
   @Local p3: SampleGlobalConnect = PersistenceV2.globalConnect({
     type: SampleGlobalConnect,
     key: 'global3',

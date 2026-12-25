@@ -794,7 +794,7 @@ struct Page {
 
 ### 动态取消\@ObservedV2/\@ComponentV2实例的监听
 
-和@Monitor不同，addMonitor/clearMonitor可以对不同的\@ObservedV2/\@ComponentV2实例动态添加监听函数。例子如下。
+和@Monitor不同，addMonitor/clearMonitor可以对不同的\@ObservedV2/\@ComponentV2实例动态添加/取消监听函数。例子如下。
 
 <!-- @[DynamicCancelMonitor](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/AddMonitorClearMonitorSample/entry/src/main/ets/pages/DynamicCancelMonitor.ets) -->
 

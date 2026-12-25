@@ -186,7 +186,7 @@ struct Child {
 <!-- @[appStorageV2_sample](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/AppStorageV2/entry/src/main/ets/pages/Sample.ets) -->
 
 ``` TypeScript
-// 数据中心
+// 数据页面
 // Sample.ets
 @ObservedV2
 export class Sample {
