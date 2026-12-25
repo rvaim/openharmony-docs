@@ -1157,7 +1157,7 @@ getFrameNodeById(id: string): FrameNode | null
 
 **示例：**
 
-完整示例请参考[获取根节点示例](js-apis-arkui-frameNode.md#获取根节点示例)。
+完整示例请参考[getParent()](js-apis-arkui-frameNode.md#getparent12)中的示例。
 
 ## getAttachedFrameNodeById<sup>12+</sup>
 
