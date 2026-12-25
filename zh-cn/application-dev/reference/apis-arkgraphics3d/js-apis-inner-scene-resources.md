@@ -111,7 +111,7 @@ setShaderInputs(inputs: Record<string, number \| Vec2 \| Vec3 \| Vec4 \| Image>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ---- | ---- | ---- | ---- |
-| inputs | Record<string, number \| [Vec2](js-apis-inner-scene-types.md#vec2) \| [Vec3](js-apis-inner-scene-types.md#vec3) \| [Vec4](js-apis-inner-scene-types.md#vec4) \| Image> | 是 | 一个字符串到值的映射，用于设置着色器输入。number、Vec2、Vec3、Vec4类型的值对应着色器文件中`customProperties`声明的自定义属性，键需与该属性的`name`一致；number对应float，Vec2、Vec3、Vec4分别对应vec2、vec3、vec4。Image类型的值用于设置纹理，键需为纹理槽名称与`_image`组合的字符串（如`BASE_COLOR_image`）。键与声明不一致时该输入将被忽略；类型不匹配时该输入不生效并输出警告日志。自定义属性的类型取值详见[.shader资源文件格式要求](../../graphics3d/arkgraphics3D-shader-resource.md)。 |
+| inputs | Record<string, number \| [Vec2](js-apis-inner-scene-types.md#vec2) \| [Vec3](js-apis-inner-scene-types.md#vec3) \| [Vec4](js-apis-inner-scene-types.md#vec4) \| Image> | 是 | 一个字符串到值的映射，用于设置着色器输入。number、[Vec2](js-apis-inner-scene-types.md#vec2)、[Vec3](js-apis-inner-scene-types.md#vec3)、[Vec4](js-apis-inner-scene-types.md#vec4)类型的值对应着色器文件中`[customProperties](../../graphics3d/arkgraphics3D-shader-resource.md#customProperties)`声明的自定义属性，键需与该属性的`[name](../../graphics3d/arkgraphics3D-shader-resource.md#name)`一致；number对应float，[Vec2](js-apis-inner-scene-types.md#vec2)、[Vec3](js-apis-inner-scene-types.md#vec3)、[Vec4](js-apis-inner-scene-types.md#vec4)分别对应vec2、vec3、vec4。[Image](js-apis-inner-scene-resources.md#image)类型的值用于设置纹理，键需为纹理槽名称与`_image`组合的字符串（如`BASE_COLOR_image`）。键与声明不一致时该输入将被忽略；类型不匹配时该输入不生效并输出警告日志。自定义属性的类型取值详见[.shader资源文件格式要求](../../graphics3d/arkgraphics3D-shader-resource.md)。 |
 
 **示例：**
 
