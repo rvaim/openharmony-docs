@@ -204,7 +204,7 @@ import { drawing } from '@kit.ArkGraphics2D';
 
 let path = new drawing.Path();
 path.moveTo(10, 10);
-path.arcTo(10, 15, 10, 10, 10, 10);
+path.arcTo(10, 10, 200, 200, 0, 90);
 ```
 
 ## quadTo
@@ -278,7 +278,8 @@ conicTo(ctrlX: number, ctrlY: number, endX: number, endY: number, weight: number
 import { drawing } from '@kit.ArkGraphics2D';
 
 const path = new drawing.Path();
-path.conicTo(200, 400, 100, 200, 0);
+path.moveTo(0, 0);
+path.conicTo(0, 100, 100, 100, Math.sqrt(2) / 2);
 ```
 
 ## cubicTo
@@ -458,7 +459,8 @@ rConicTo(ctrlX: number, ctrlY: number, endX: number, endY: number, weight: numbe
 import { drawing } from '@kit.ArkGraphics2D';
 
 const path = new drawing.Path();
-path.rConicTo(200, 400, 100, 200, 0);
+path.moveTo(0, 0);
+path.rConicTo(0, 100, 100, 100, Math.sqrt(2) / 2);
 ```
 
 ## rCubicTo<sup>12+</sup>
