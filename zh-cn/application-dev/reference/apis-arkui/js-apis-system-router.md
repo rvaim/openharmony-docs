@@ -421,6 +421,8 @@ export default new Z()
 
 ## ParamsInterface
 
+路由参数列表。
+
 | 名称          | 参数类型 | 说明           |
 | ------------- | -------- | -------------- |
 | [key: string] | object   | 路由参数列表。 |

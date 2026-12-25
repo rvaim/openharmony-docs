@@ -256,6 +256,8 @@ showCloseIcon(value: boolean)
 
 ## PanelType枚举说明
 
+设置可滑动面板的类型
+
 > **说明：**
 >
 > 从API version 7开始支持，从API version 12开始废弃。建议使用[SheetSize](./ts-universal-attributes-sheet-transition.md#sheetsize枚举说明)替代。
@@ -273,6 +275,8 @@ showCloseIcon(value: boolean)
 
 ## PanelMode枚举说明
 
+设置可滑动面板的初始状态
+
 > **说明：**
 >
 > 从API version 7开始支持，从API version 12开始废弃。
@@ -288,6 +292,8 @@ showCloseIcon(value: boolean)
 | Full |2  | 类型为Minibar、Foldable和Temporary时，为类全屏状态；类型为CUSTOM，则不生效。 |
 
 ## PanelHeight<sup>10+</sup>枚举说明
+
+设置可滑动面板的高度。
 
 > **说明：**
 >

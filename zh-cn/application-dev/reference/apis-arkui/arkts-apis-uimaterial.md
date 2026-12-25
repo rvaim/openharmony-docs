@@ -40,7 +40,7 @@ import { uiMaterial } from '@kit.ArkUI';
 
 constructor(options?: ImmersiveOptions)
 
-ImmersiveMaterial的构造函数。创建的ImmersiveMaterial对象需通过组件的[systemMaterial](arkui-ts/ts-universal-attributes-image-effect.md#systemmaterial)通用属性设置到组件上才能生效，其设备兼容性和算力分档表现参考[ImmersiveMaterial](#immersivematerial)的描述。
+ImmersiveMaterial的构造函数。创建沉浸式材质对象，仅在支持沉浸式材质的设备上有效果，在不支持沉浸式材质的设备上可设置但无效果，可通过[uiMaterial.isImmersiveMaterialSupported](#uimaterialisimmersivematerialsupported)判断设备是否支持沉浸式材质。在支持沉浸式材质的设备上，根据设备算力等级有分档表现，可通过[uiMaterial.getGlobalMaterialLevel](#uimaterialgetglobalmateriallevel)获取设备的材质等级。创建的ImmersiveMaterial对象需通过组件的[systemMaterial](arkui-ts/ts-universal-attributes-image-effect.md#systemmaterial)通用属性设置到组件上才能生效。
 
 **起始版本：** 26.0.0
 

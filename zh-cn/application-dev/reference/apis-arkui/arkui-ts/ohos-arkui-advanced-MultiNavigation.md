@@ -373,7 +373,7 @@ popToIndex(index: number, result: Object, animated?: boolean): void
 
 |  参数名   |             类型                | 必填 | 说明           |
 | ----- | ------ | ---- | ---------------------- |
-| index | number | 是    | NavDestination页面的位置索引。<br/>取值范围：[0, +∞)  |
+| index | number | 是    | NavDestination页面的位置索引。<br/>取值范围：[0, +∞)。超出范围时操作不生效。  |
 | result | Object | 是 | 页面自定义处理结果。具体内容由开发者自定义，建议包含明确的业务标识和处理结果数据。 |
 | animated | boolean | 否    | 是否支持转场动画。<br/>默认值：true<br/>true：支持转场动画。<br/>false：不支持转场动画。 |
 
@@ -497,7 +497,7 @@ getParamByIndex(index: number): Object | undefined
 
 |  参数名   |             类型                | 必填 | 说明           |
 |:-------:|:--------:|:------:| ---------------------- |
-|  index  |  number  |   是    | NavDestination页面的位置索引。<br/>取值范围：[0, +∞) |
+|  index  |  number  |   是    | NavDestination页面的位置索引。<br/>取值范围：[0, +∞)。超出范围时操作不生效。 |
 
 **返回值：**
 
