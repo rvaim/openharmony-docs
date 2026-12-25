@@ -262,14 +262,14 @@ setMediaSource(src:MediaSource, strategy?: PlaybackStrategy): Promise\<void>
 async function test(){
   let player = await media.createAVPlayer();
   let headers: Record<string, string> = {'User-Agent' : 'User-Agent-Value'};
-  let mediaSource : media.MediaSource = media.createMediaSourceWithUrl('http://xxx',  headers);
+  let mediaSource : media.MediaSource = media.createMediaSourceWithUrl("http://example.com/video1.mp4",  headers);
   let playStrategy : media.PlaybackStrategy = {
-    preferredWidth: 1,
-    preferredHeight: 2,
-    preferredBufferDuration: 3,
+    preferredWidth: 1280,
+    preferredHeight: 720,
+    preferredBufferDuration: 5000,
     preferredHdr: false,
-    preferredBufferDurationForPlaying: 1,
-    thresholdForAutoQuickPlay: 5
+    preferredBufferDurationForPlaying: 1000,
+    thresholdForAutoQuickPlay: 100
   };
   player.setMediaSource(mediaSource, playStrategy);
 }
@@ -3334,7 +3334,7 @@ on(type: 'subtitleUpdate', callback: Callback\<SubtitleInfo>): void
 async function test(){
   let avPlayer = await media.createAVPlayer();
   // 订阅获取外挂字幕的事件，当有外挂字幕时，会触发事件。
-  avPlayer.on('subtitleUpdate', async (info: media.SubtitleInfo) => {
+  avPlayer.on('subtitleUpdate', (info: media.SubtitleInfo) => {
     if (info) {
       let text = (!info.text) ? '' : info.text
       let startTime = (!info.startTime) ? 0 : info.startTime
