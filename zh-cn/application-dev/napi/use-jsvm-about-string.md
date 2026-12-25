@@ -101,7 +101,7 @@ const char *SRC_CALL_NATIVE = R"JS(
 ```
 
 预期输出结果：
-``` C++
+```txt
 JSVM GetValueStringUtf8 success: aaBC+-$%^你好123
 ```
 **注意事项**：`getValueStringUtf8(arg)`入参`arg`非字符串型数据时接口会调用失败。
@@ -153,7 +153,7 @@ const char *SRC_CALL_NATIVE = R"JS(
 ```
 
 预期输出结果：
-``` C++
+```txt
 JSVM CreateStringUtf8 success: 你好, World!, succeed in creating UTF-8 string!
 ```
 ### OH_JSVM_GetValueStringUtf16()
@@ -218,7 +218,7 @@ const char *SRC_CALL_NATIVE = R"JS(
 ```
 
 预期输出结果：
-``` C++
+```txt
 JSVM GetValueStringUtf16 success: ahello。
 ```
 **注意事项**：`getValueStringUtf16(arg)`的参数`arg`必须是字符串，否则接口会调用失败。
@@ -276,7 +276,7 @@ const char *SRC_CALL_NATIVE = R"JS(
 ```
 
 预期输出结果：
-``` C++
+```txt
 JSVM CreateStringUtf16 success: 你好, World!, succeed in creating UTF-16 string!
 ```
 ### OH_JSVM_GetValueStringLatin1()
@@ -388,6 +388,6 @@ const char *SRC_CALL_NATIVE = R"JS(
 ```
 
 预期输出结果：
-``` C++
+```txt
 JSVM CreateStringLatin1 success: Hello, World! éçñ, succeed in creating Latin1 string!
 ```

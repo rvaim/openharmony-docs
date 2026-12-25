@@ -86,7 +86,7 @@ const char *srcCallNative = R"JS(adjustExternalMemory())JS";
 输出结果：
 
 在LOG中输出以下信息：
-``` C++
+```txt
 JSVM OH_JSVM_AdjustExternalMemory: success
 JSVM Allocate memory size: 1048576
 ```
@@ -140,7 +140,7 @@ const char *srcCallNative = R"JS(memoryPressureNotification())JS";
 输出结果：
 
 在LOG中输出以下信息：
-``` C++
+```txt
 JSVM OH_JSVM_MemoryPressureNotification: success
 JSVM Current JSVM memory pressure level: 2
 ```

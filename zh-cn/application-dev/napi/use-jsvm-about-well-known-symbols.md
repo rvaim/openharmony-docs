@@ -46,10 +46,13 @@ status: active
 
 cpp部分代码：
 
-```cpp
+<!-- @[oh_jsvm_get_symbol_to_string_tag](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/UsageInstructionsTwo/wellknownsymbols/src/main/cpp/hello.cpp) -->
+
+``` C++
 #include <string>
 
-static JSVM_Value WellKnownSymbols(JSVM_Env env, JSVM_CallbackInfo info) {
+static JSVM_Value WellKnownSymbols(JSVM_Env env, JSVM_CallbackInfo info)
+{
     JSVM_VM vm;
     OH_JSVM_GetVM(env, &vm);
 
@@ -65,9 +68,9 @@ static JSVM_Value WellKnownSymbols(JSVM_Env env, JSVM_CallbackInfo info) {
     OH_JSVM_RunScript(env, script, &result1);
     JSVM_Value result2;
     OH_JSVM_GetSymbolToStringTag(env, &result2);
-    bool is_equals = false;
-    OH_JSVM_StrictEquals(env, result1, result2, &is_equals);
-    OH_LOG_INFO(LOG_APP, "JSVM OH_JSVM_GetSymbolToStringTag result is correct : %{public}d\n", is_equals);
+    bool isEquals = false;
+    OH_JSVM_StrictEquals(env, result1, result2, &isEquals);
+    OH_LOG_INFO(LOG_APP, "JSVM OH_JSVM_GetSymbolToStringTag result is correct : %{public}d", isEquals);
     OH_JSVM_CloseHandleScope(env, handleScope);
 
     return nullptr;
@@ -76,17 +79,10 @@ static JSVM_Value WellKnownSymbols(JSVM_Env env, JSVM_CallbackInfo info) {
 static JSVM_CallbackStruct param[] = {
     {.data = nullptr, .callback = WellKnownSymbols},
 };
-
-static JSVM_CallbackStruct *method = param;
-
-// wellKnownSymbols方法别名，供JS调用
 static JSVM_PropertyDescriptor descriptor[] = {
-    {"wellKnownSymbols", nullptr, method++, nullptr, nullptr, nullptr, JSVM_DEFAULT},
+    {"wellKnownSymbols", nullptr, &param[0], nullptr, nullptr, nullptr, JSVM_DEFAULT},
 };
-
-// 样例测试JS
-const char *srcCallNative = R"JS(wellKnownSymbols();)JS";
-
+const char *SRC_CALL_NATIVE = R"JS(wellKnownSymbols();)JS";
 ```
 
 预期输出：

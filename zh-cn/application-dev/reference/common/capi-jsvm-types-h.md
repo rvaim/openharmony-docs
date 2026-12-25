@@ -607,7 +607,7 @@ enum JSVM_RawHeapSnapshotFormat
 
 原始堆快照输出格式。JSVM默认输出rawheap v4格式。
 
-**起始版本：** 26.0.1
+**起始版本：** 26.1.0
 
 | 枚举项 | 描述 |
 | -- | -- |

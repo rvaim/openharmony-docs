@@ -99,7 +99,7 @@ static const char *STR_TASK = R"JS(jsonParseNumber();jsonParseObject();)JS";
 ```
 
 ### 预期结果：
-``` C++
+```txt
 Test JSVM jsonParseNumber: 10.555000
 
 Test JSVM jsonParseObject: {"first":"one","second":"two","third":"three"}
