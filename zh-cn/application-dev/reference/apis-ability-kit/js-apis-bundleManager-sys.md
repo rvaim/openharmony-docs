@@ -1774,7 +1774,7 @@ cleanAllBundleCacheAndGetSize(): Promise\<number>
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
 | 17700101 | Bundle manager service exception. |
-| 17700102 | The cache cleaning task is in progress, Please try again later. |
+| 17700102 | The cache cleaning task is in progress. Please try again later. |
 
 **示例：**
 
@@ -2015,7 +2015,7 @@ cleanBundleCacheFilesAndGetSize(bundleName: string, appIndex: number): Promise\<
 | 17700030 | The specified bundle does not support clearing of cache files. |
 | 17700061 | AppIndex not in valid range. |
 | 17700101 | Bundle manager service exception. |
-| 17700102 | The cache cleaning task is in progress, Please try again later. |
+| 17700102 | The cache cleaning task is in progress. Please try again later. |
 
 **示例：**
 
