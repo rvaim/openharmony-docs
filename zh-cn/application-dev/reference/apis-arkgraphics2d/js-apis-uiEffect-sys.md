@@ -703,9 +703,9 @@ emboss(picture: image.PixelMap, outlineWidth: number, embossParam: EmbossParam):
 >
 > 建议作为材质滤镜或背景滤镜使用。
 >
-> 输入内容应为仅包含单个主体、轮廓清晰的抠图图像，主体部分完全不透明，背景区域完全透明，不符合该标准的输入内容可能产生异常效果。
+> 输入图像应为仅包含单个主体、轮廓清晰的抠图图像，主体部分完全不透明，背景区域完全透明，不符合该标准的输入内容可能产生异常效果。
 >
-> 输入PixelMap的像素格式应为RGBA_8888、BGRA_8888、RGBA_F16或RGBA_1010102，不符合该标准的像素格式会导致输出异常。
+> 输入图像的像素格式应为RGBA_8888、BGRA_8888、RGBA_F16或RGBA_1010102，不符合该标准的像素格式会导致输出异常。
 
 **起始版本：** 26.1.0
 
@@ -1944,8 +1944,8 @@ iridescence(picture: image.PixelMap, iridescenceParam: IridescenceParam, outline
 | --- | --- | --- | --- |
 | picture | [image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md) | 是 | 用于确定效果施加范围的图片，图片中主体区域不透明，其余区域透明。 |
 | iridescenceParam | [IridescenceParam](#iridescenceparam) | 是 | 光谱相关的参数，用于设置光谱条纹密度、光谱方向和进度。 |
-| outlineWidth | number | 否 | 可选参数，描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的白色边缘，超过作用图像范围自动截断。取值范围为[0.0, +∞)，默认值为0.0。 |
-| shadowOptions | [ShadowOptions](#shadowoptions) | 否 | 可选参数，阴影配置参数，不传时使用默认阴影配置。 |
+| outlineWidth | number | 否 | 描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的白色边缘，超过作用图像范围自动截断。取值范围为[0.0, +∞)，默认值为0.0。 |
+| shadowOptions | [ShadowOptions](#shadowoptions) | 否 | 阴影配置参数，不传时使用默认阴影配置。 |
 
 **返回值：**
 
@@ -3345,7 +3345,7 @@ BrightnessBlender的参数列表，用于配置提亮效果的各项属性，包
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | --- | --- | --- | --- | --- |
-| dirIntensity | number | 否 | 否 | 方向光（轮廓光）亮度系数，其漫反射结果同时用于控制边缘光强度。取值范围为[0.0, 2.0]，超出取值范围时按边界值截断。0.0表示方向光效果消失，2.0表示方向光亮度最大。 |
+| dirIntensity | number | 否 | 否 | 方向光（轮廓光）亮度系数，其漫反射结果用于控制边缘光强度。取值范围为[0.0, 2.0]，超出取值范围时按边界值截断。0.0表示方向光效果消失，2.0表示方向光亮度最大。 |
 | edgeDarkIntensity | number | 否 | 否 | 边缘光压暗强度。取值范围为[0.0, +∞)，负值按0.0处理。0.0表示边缘压暗效果消失。与edgeLightIntensity同时设置时，面朝光的边缘由edgeLightIntensity提亮，背对的边缘由edgeDarkIntensity压暗。光照方向为spotLightCenter指向图片中心的方向。同一像素只会被提亮或压暗，不会同时作用。 |
 | edgeLightFeatherRate | number | 否 | 否 | 边缘羽化程度，取值范围为[0.0, 1.0]，超出取值范围时按边界值截断。0.0表示不羽化，1.0表示整个边缘光带均参与羽化。边缘羽化程度用于指定边缘光带内开始羽化的位置：0.0对应靠近图像的一端，1.0对应远离图像的一端。从该位置到远离图像的一端，边缘光强保持不变；从该位置到靠近图像的一端，边缘光强逐渐衰减至0.0，形成平滑过渡。 |
 | edgeLightIntensity | number | 否 | 否 | 边缘光提亮强度。取值范围为[0.0, +∞)，负值按0.0处理。0.0表示边缘提亮效果消失。以spotLightCenter指向图片中心的方向为光照方向，面朝光的边缘提亮。根据光照方向与像素位置处的法向量，对边缘光带内的像素进行提亮。 |
