@@ -95,7 +95,7 @@ function destroy(): void {
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| inputs | Record<string, number \| [Vec2](js-apis-inner-scene-types.md#vec2) \| [Vec3](js-apis-inner-scene-types.md#vec3) \| [Vec4](js-apis-inner-scene-types.md#vec4) \| [Image](js-apis-inner-scene-resources.md#image)> | 是 | 否 | 着色器输入。键为着色器中uniform变量或材质自定义属性的名称，值为要设置的输入数据。具体类型对应关系及约束见[setShaderInputs](#setshaderinputs23)的inputs参数说明。 |
+| inputs | Record<string, number \| [Vec2](js-apis-inner-scene-types.md#vec2) \| [Vec3](js-apis-inner-scene-types.md#vec3) \| [Vec4](js-apis-inner-scene-types.md#vec4) \| [Image](js-apis-inner-scene-resources.md#image)> | 是 | 否 | 着色器输入。键为着色器文件中自定义属性的名称或纹理槽名称，值为要设置的输入数据。具体类型对应关系及约束见[setShaderInputs](#setshaderinputs23)的inputs参数说明。 |
 
 ### setShaderInputs<sup>23+</sup>
 
@@ -111,7 +111,7 @@ setShaderInputs(inputs: Record<string, number \| Vec2 \| Vec3 \| Vec4 \| Image>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ---- | ---- | ---- | ---- |
-| inputs | Record<string, number \| [Vec2](js-apis-inner-scene-types.md#vec2) \| [Vec3](js-apis-inner-scene-types.md#vec3) \| [Vec4](js-apis-inner-scene-types.md#vec4) \| Image> | 是 | 一个字符串到值的映射，用于设置着色器输入。键需与着色器中的uniform变量或材质自定义属性名称一致，否则该输入将被忽略。值的类型与着色器变量类型的对应关系为：number对应float，Vec2对应vec2，Vec3对应vec3，Vec4对应vec4，Image对应纹理（sampler2D）。当值的类型与着色器变量类型不匹配时，该输入不生效并输出警告日志。 |
+| inputs | Record<string, number \| [Vec2](js-apis-inner-scene-types.md#vec2) \| [Vec3](js-apis-inner-scene-types.md#vec3) \| [Vec4](js-apis-inner-scene-types.md#vec4) \| Image> | 是 | 一个字符串到值的映射，用于设置着色器输入。number、Vec2、Vec3、Vec4类型的值对应着色器文件中`customProperties`声明的自定义属性，键需与该属性的`name`一致；number对应float，Vec2、Vec3、Vec4分别对应vec2、vec3、vec4。Image类型的值用于设置纹理，键需为纹理槽名称与`_image`组合的字符串（如`BASE_COLOR_image`）。键与声明不一致时该输入将被忽略；类型不匹配时该输入不生效并输出警告日志。自定义属性的类型取值详见[.shader资源文件格式要求](../../graphics3d/arkgraphics3D-shader-resource.md)。 |
 
 **示例：**
 
@@ -143,10 +143,10 @@ function setShaderInputs(): void {
       material.colorShader = shader;
       // 设置shader输入
       material.colorShader.setShaderInputs({
-        // 键需与着色器中的uniform变量名一致，值类型需与变量类型匹配
-        "uTime": 1.0, // 对应着色器中float类型变量
-        "uVelocity": {x: 1.0, y: 1.0, z:-1.0, w:-1.0}, // 对应着色器中vec4类型变量
-        "uTexture": image // 对应着色器中纹理（sampler2D）类型变量
+        // 键需与着色器文件中自定义属性的name一致，值类型需与该属性的类型匹配
+        "uTime": 1.0, // 对应着色器文件中float类型的自定义属性
+        "uVelocity": {x: 1.0, y: 1.0, z:-1.0, w:-1.0}, // 对应着色器文件中vec4类型的自定义属性
+        "uTexture": image // 对应着色器中的纹理
       });
     }
   });
