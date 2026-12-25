@@ -11,11 +11,11 @@
 
 > **说明：**
 >
-> 针对非对称密钥的convertPemKey操作：
+> 针对非对称密钥的OH_CryptoAsymKeyGenerator_Convert操作：
 >
-> - 公钥需满足X.509规范、PKCS\#1规范、PEM编码格式。
+> - 公钥需满足ASN.1语法、X.509规范、PEM编码格式。
 >
-> - 私钥需满足PKCS\#8规范、PKCS\#1规范、PEM编码格式。
+> - 私钥需满足ASN.1语法、PKCS\#8规范、PEM编码格式。
 
 ## 在CMake脚本中链接相关动态库
 ```txt

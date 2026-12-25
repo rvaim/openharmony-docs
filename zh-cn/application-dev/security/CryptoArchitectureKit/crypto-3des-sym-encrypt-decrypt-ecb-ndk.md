@@ -65,7 +65,7 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
 
 当前示例以ECB分组模式为例，不需要设置加解密参数。
 
-如果使用CBC、CTR、OFB、CFB分组模式，需设置加解密参数IV。请参考[设置加解密参数IV](#设置加解密参数iv)，无论加密还是解密，在生成和初始化Cipher实例时均需修改相关参数。
+如果使用CBC、OFB、CFB分组模式，需设置加解密参数IV。请参考[设置加解密参数IV](#设置加解密参数iv)，无论加密还是解密，在生成和初始化Cipher实例时均需修改相关参数。
 
 <!-- @[crypt_decrypt_flow](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/EncryptionDecryption/EncryptionDecryptionGuidance3DES/entry/src/main/cpp/types/project/3des_ecb_encryption_decryption.cpp) -->
 
@@ -150,7 +150,7 @@ end:
 
 下述示例为CBC分组模式，需要设置加解密参数IV。
 
-如果分组模式为CBC、CTR、OFB或CFB，需参考如下设置IV。ECB模式无需设置加解密参数。
+如果分组模式为CBC、OFB或CFB，需参考如下设置IV。ECB模式无需设置加解密参数。
 
 ```c++
     OH_CryptoSymCipherParams *params = nullptr;
@@ -176,5 +176,5 @@ end:
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
-    // 本段代码只展示CBC、CTR、OFB、CFB分组模式的不同，其他流程请参考开发示例。
+    // 本段代码只展示CBC、OFB、CFB分组模式的不同，其他流程请参考开发示例。
 ```
