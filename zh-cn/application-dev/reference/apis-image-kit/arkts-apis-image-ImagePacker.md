@@ -8,11 +8,11 @@
 
 ImagePacker类，用于图片压缩和编码。
 
-在调用ImagePacker的方法前，需要先通过[image.createImagePacker](arkts-apis-image-f.md#imagecreateimagepacker)构建一个ImagePacker实例。
+在调用ImagePacker的方法前，需要先通过[image.createImagePacker()](arkts-apis-image-f.md#imagecreateimagepacker)构建一个ImagePacker实例。
 
 编码期间，请避免修改或释放作为输入的ImageSource/PixelMap/Picture对象，以免出现crash或其他未定义行为。
 
-由于图片占用内存较大，所以当ImagePacker实例使用完成后，应主动调用[release](#release)方法及时释放内存。释放时应确保该实例的所有异步方法均执行完成，且后续不再使用该实例。
+由于图片占用内存较大，所以当ImagePacker实例使用完成后，应主动调用[release()](#release)方法及时释放内存。释放时应确保该实例的所有异步方法均执行完成，且后续不再使用该实例。
 
 当前支持的格式有：JPEG、WebP、PNG、HEIC<sup>12+</sup>、GIF<sup>18+</sup>、从API版本26.0.0开始支持TIFF格式（不同硬件设备支持情况不同，可通过ImagePacker的supportedFormats属性查看）。
 
@@ -876,7 +876,7 @@ packing(source: ImageSource, option: PackingOption, callback: AsyncCallback\<Arr
 
 > **说明：**
 >
-> 从API version 6开始支持，从API version 13开始废弃，建议使用[packToData](#packtodata13)代替。
+> 从API version 6开始支持，从API version 13开始废弃，建议使用[packToData()](#packtodata13)代替。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -919,7 +919,7 @@ packing(source: ImageSource, option: PackingOption): Promise\<ArrayBuffer>
 
 > **说明：**
 >
-> 从API version 6开始支持，从API version 13开始废弃，建议使用[packToData](#packtodata13)代替。
+> 从API version 6开始支持，从API version 13开始废弃，建议使用[packToData()](#packtodata13)代替。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -966,7 +966,7 @@ packing(source: PixelMap, option: PackingOption, callback: AsyncCallback\<ArrayB
 
 > **说明：**
 >
-> - 从API version 8开始支持，从API version 13开始废弃，建议使用[packToData](#packtodata13)代替。
+> - 从API version 8开始支持，从API version 13开始废弃，建议使用[packToData()](#packtodata13)代替。
 >
 > - 接口如果返回“PixelMap mismatch”，表明参数异常，可能是PixelMap对象被提前释放了。需要调用方排查，在该方法调用结束后再释放PixelMap对象。
 
@@ -1014,7 +1014,7 @@ packing(source: PixelMap, option: PackingOption): Promise\<ArrayBuffer>
 
 > **说明：**
 >
-> - 从API version 8开始支持，从API version 13开始废弃，建议使用[packToData](#packtodata13)代替。
+> - 从API version 8开始支持，从API version 13开始废弃，建议使用[packToData()](#packtodata13)代替。
 >
 > - 接口如果返回“PixelMap mismatch”，表明参数异常，可能是PixelMap对象被提前释放了。需要调用方排查，在该方法调用结束后再释放PixelMap对象。
 

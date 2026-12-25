@@ -27,7 +27,7 @@ status: active
 - SHARE_MEMORY：共享内存。需要进行纹理上传。
 - DMA_ALLOC：DMA内存。无需纹理上传。
 
-系统提供了[createPixelMapUsingAllocator](../../reference/apis-image-kit/arkts-apis-image-ImageSource.md#createpixelmapusingallocator15)接口，以便用户能够自定义内存分配类型进行解码。接口定义及使用示例详见图片解码接口说明[Interface (ImageSource)](../../reference/apis-image-kit/arkts-apis-image-ImageSource.md)。
+系统提供了[createPixelMapUsingAllocator()](../../reference/apis-image-kit/arkts-apis-image-ImageSource.md#createpixelmapusingallocator15)接口，以便用户能够自定义内存分配类型进行解码。接口定义及使用示例详见图片解码接口说明[Interface (ImageSource)](../../reference/apis-image-kit/arkts-apis-image-ImageSource.md)。
 
 ### SHARE_MEMORY和DMA_ALLOC的区别
 
@@ -66,7 +66,7 @@ status: active
 - 硬件解码仅支持DMA_ALLOC的内存模式。
 - SVG格式图片解码仅支持SHARE_MEMORY的内存模式。
 
-使用接口[createPixelMapUsingAllocator](../../reference/apis-image-kit/arkts-apis-image-ImageSource.md#createpixelmapusingallocator15)进行解码时，若设置的内存分配模式与图片格式或解码方式不匹配，则会抛出内存分配失败的异常。
+使用接口[createPixelMapUsingAllocator()](../../reference/apis-image-kit/arkts-apis-image-ImageSource.md#createpixelmapusingallocator15)进行解码时，若设置的内存分配模式与图片格式或解码方式不匹配，则会抛出内存分配失败的异常。
 
 如果用户选择的分配类型为AUTO，系统将根据解码和渲染的时间综合评估，以决定使用DMA_ALLOC还是SHARE_MEMORY分配机制。
 
@@ -184,9 +184,9 @@ async CreatePixelMapWithYUV(context: Context): Promise<image.PixelMap | undefine
 
 ## 系统默认的内存分配方式
 
-使用[createPixelMap](../../reference/apis-image-kit/arkts-apis-image-ImageSource.md#createpixelmap7)或[createPixelMapSync](../../reference/apis-image-kit/arkts-apis-image-ImageSource.md#createpixelmapsync12)解码时，系统自动选择共享内存或DMA内存。
+使用[createPixelMap()](../../reference/apis-image-kit/arkts-apis-image-ImageSource.md#createpixelmap7)或[createPixelMapSync()](../../reference/apis-image-kit/arkts-apis-image-ImageSource.md#createpixelmapsync12)解码时，系统自动选择共享内存或DMA内存。
 
-需要指定内存类型时，应调用[createPixelMapUsingAllocator](../../reference/apis-image-kit/arkts-apis-image-ImageSource.md#createpixelmapusingallocator15)或[createPixelMapUsingAllocatorSync](../../reference/apis-image-kit/arkts-apis-image-ImageSource.md#createpixelmapusingallocatorsync15)，将allocatorType设置为image.AllocatorType.DMA或image.AllocatorType.SHARE_MEMORY。
+需要指定内存类型时，应调用[createPixelMapUsingAllocator()](../../reference/apis-image-kit/arkts-apis-image-ImageSource.md#createpixelmapusingallocator15)或[createPixelMapUsingAllocatorSync()](../../reference/apis-image-kit/arkts-apis-image-ImageSource.md#createpixelmapusingallocatorsync15)，将allocatorType设置为image.AllocatorType.DMA或image.AllocatorType.SHARE_MEMORY。
 
 ## 解码单张图片的内存限制
 
@@ -194,7 +194,7 @@ async CreatePixelMapWithYUV(context: Context): Promise<image.PixelMap | undefine
 
 图片框架对单张图片的解码设置了2GB的内存限制。进程需要主动管理自身内存，建议在不使用[PixelMap](../../reference/apis-image-kit/arkts-apis-image-PixelMap.md)时及时释放，以避免进程被系统终止。
 
-应用可使用[onMemoryLevel](../../reference/apis-ability-kit/js-apis-app-ability-abilityStage.md#onmemorylevel)监听系统内存变化情况。
+应用可使用[onMemoryLevel()](../../reference/apis-ability-kit/js-apis-app-ability-abilityStage.md#onmemorylevel)监听系统内存变化情况。
 
 PixelMap申请像素内存的计算规则如下所示。
 
@@ -202,7 +202,7 @@ PixelMap申请像素内存的计算规则如下所示。
 pixels_size(像素内存大小) = stride(图片像素存储宽度) * height(图片像素高度)
 ```
 
-对于原始像素内存超过2GB且支持下采样的图片，建议开发者使用[createPixelMap](../../reference/apis-image-kit/arkts-apis-image-ImageSource.md#createpixelmap7)或[createPixelMapUsingAllocator](../../reference/apis-image-kit/arkts-apis-image-ImageSource.md#createpixelmapusingallocator15)接口，并在[DecodingOptions](../../reference/apis-image-kit/arkts-apis-image-i.md#decodingoptions7)中设置desiredSize（期望输出大小）进行下采样解码。
+对于原始像素内存超过2GB且支持下采样的图片，建议开发者使用[createPixelMap()](../../reference/apis-image-kit/arkts-apis-image-ImageSource.md#createpixelmap7)或[createPixelMapUsingAllocator()](../../reference/apis-image-kit/arkts-apis-image-ImageSource.md#createpixelmapusingallocator15)接口，并在[DecodingOptions()](../../reference/apis-image-kit/arkts-apis-image-i.md#decodingoptions7)中设置desiredSize（期望输出大小）进行下采样解码。
 
 从API version 21开始，对于支持下采样解码的图片，设置desiredSize（期望输出大小）后，解码器将以基准梯度为1/8的最优下采样率计算PixelMap的像素内存，即按照7/8、6/8、...、1/8的采样率，逐次递减取一个清晰度最高的采样数。
 

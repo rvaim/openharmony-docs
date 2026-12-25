@@ -61,13 +61,13 @@ Image Kit提供的枚举类型集合，涵盖图片像素格式、图片格式�
 
 辅助图不直接参与图片显示，且并非所有图片中都含有辅助图。
 
-在获取和使用特定辅助图前，应首先调用Picture的[getAuxiliaryPicture](./arkts-apis-image-Picture.md#getauxiliarypicture13)方法尝试获取该辅助图。
+在获取和使用特定辅助图前，应首先调用Picture的[getAuxiliaryPicture()](./arkts-apis-image-Picture.md#getauxiliarypicture13)方法尝试获取该辅助图。
 
 **系统能力：** SystemCapability.Multimedia.Image.Core
 
 | 名称          | 值   | 说明         |
 | ------------- | ---- | ------------ |
-| GAINMAP       | 1    | 增益图（Gain Map）。<br>用于更准确地生成HDR图像。<br>HDR合成通常需要同时使用SDR主图、增益图和HDR元数据（[getMetadata](./arkts-apis-image-PixelMap.md#getmetadata12)）共同计算亮度映射关系。 |
+| GAINMAP       | 1    | 增益图（Gain Map）。<br>用于更准确地生成HDR图像。<br>HDR合成通常需要同时使用SDR主图、增益图和HDR元数据（[getMetadata()](./arkts-apis-image-PixelMap.md#getmetadata12)）共同计算亮度映射关系。 |
 | DEPTH_MAP     | 2    | 深度图（Depth Map）。<br>用于存储每个像素与摄像头之间的距离信息，提供场景的三维结构。<br>可用于3D重建、背景分离和场景理解等任务。     |
 | UNREFOCUS_MAP | 3    | 未重对焦原图（UnReFocus Map）。<br>用于保存拍摄时未重对焦的图片像素内容。<br>可用于人像虚化等后期处理，便于用户自由选择焦点区域。  |
 | LINEAR_MAP    | 4    | 线性图（Linear Map）。<br>以线性方式记录光照、颜色或其他视觉要素，为图像处理提供补充信息。<br>可用于视觉效果增强与色彩后期处理。  |
@@ -119,7 +119,7 @@ Image Kit提供的枚举类型集合，涵盖图片像素格式、图片格式�
 
 
 - 格式示例中的key为：image.PropertyKey.XXX（XXX为枚举的名称，如：image.PropertyKey.NEW_SUBFILE_TYPE） 。
-- 格式示例仅用于说明修改传值和读取结果的格式。具体接口使用方法请参考：[modifyImageProperty](arkts-apis-image-ImageSource.md#modifyimageproperty11)（修改单个Exif字段）、[modifyImageProperties](arkts-apis-image-ImageSource.md#modifyimageproperties12)（修改多个Exif字段）、[getImageProperty](arkts-apis-image-ImageSource.md#getimageproperty11)（读取单个Exif字段）、[getImageProperties](arkts-apis-image-ImageSource.md#getimageproperties12)（读取多个Exif字段）。
+- 格式示例仅用于说明修改传值和读取结果的格式。具体接口使用方法请参考：[modifyImageProperty()](arkts-apis-image-ImageSource.md#modifyimageproperty11)（修改单个Exif字段）、[modifyImageProperties()](arkts-apis-image-ImageSource.md#modifyimageproperties12)（修改多个Exif字段）、[getImageProperty()](arkts-apis-image-ImageSource.md#getimageproperty11)（读取单个Exif字段）、[getImageProperties()](arkts-apis-image-ImageSource.md#getimageproperties12)（读取多个Exif字段）。
 
 > **说明：**
 >
@@ -636,7 +636,7 @@ Image Kit提供的枚举类型集合，涵盖图片像素格式、图片格式�
 
 表示裁剪与缩放的先后策略的枚举。
 
-如果在配置解码选项[DecodingOptions](arkts-apis-image-i.md#decodingoptions7)时，未填入参数cropAndScaleStrategy，并且同时设置了参数desiredRegion和desiredSize，由于系统对于不同图片格式采用的解码算法不同，最终解码效果将略有差异。
+如果在配置解码选项[DecodingOptions()](arkts-apis-image-i.md#decodingoptions7)时，未填入参数cropAndScaleStrategy，并且同时设置了参数desiredRegion和desiredSize，由于系统对于不同图片格式采用的解码算法不同，最终解码效果将略有差异。
 
 例如原始图片大小为200x200，传入desiredSize:{width: 150, height: 150}，desiredRegion:{x: 0, y: 0, width: 100, height: 100}，即预期解码原图左上角1/4区域，最终将pixelMap大小缩放至150x150返回。
 
@@ -788,4 +788,4 @@ Image Kit提供的枚举类型集合，涵盖图片像素格式、图片格式�
 | 名称    | 值   | 说明 |
 | ------- | ---- | ---- |
 | NONE    | 0    | 不请求关联可回收内存（purgeable memory）。 |
-| REBUILD | 1    | 请求关联可回收内存。PixelMap内容被系统回收后，可通过重新解码恢复。关联失败不影响解码成功，仍返回未关联可回收内存的PixelMap。关联成功后，可回收内存的Pin计数初始值为1。首次使用结束后，应调用一次[unpinPurgeableMemory](arkts-apis-image-PixelMap.md#unpinpurgeablememory)释放该计数。关联条件和回退行为见[purgeableMode](arkts-apis-image-i.md#decodingoptions7)。 |
+| REBUILD | 1    | 请求关联可回收内存。PixelMap内容被系统回收后，可通过重新解码恢复。关联失败不影响解码成功，仍返回未关联可回收内存的PixelMap。关联成功后，可回收内存的Pin计数初始值为1。首次使用结束后，应调用一次[unpinPurgeableMemory()](arkts-apis-image-PixelMap.md#unpinpurgeablememory)释放该计数。关联条件和回退行为见[purgeableMode](arkts-apis-image-i.md#decodingoptions7)。 |

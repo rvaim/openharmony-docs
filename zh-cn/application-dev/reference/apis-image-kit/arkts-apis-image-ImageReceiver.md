@@ -6,13 +6,13 @@
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
 
-ImageReceiver类，用于获取组件surface id、接收最新的图片和读取下一张图片以及释放ImageReceiver实例。ImageReceiver作为图片的接收方和消费者，其参数属性实际上不会对接收到的图片产生影响。图片属性的配置应在发送方和生产者上进行，如相机预览流[createPreviewOutput](../apis-camera-kit/arkts-apis-camera-CameraManager.md#createpreviewoutput)。
+ImageReceiver类，用于获取组件surface id、接收最新的图片和读取下一张图片以及释放ImageReceiver实例。ImageReceiver作为图片的接收方和消费者，其参数属性实际上不会对接收到的图片产生影响。图片属性的配置应在发送方和生产者上进行，如相机预览流[createPreviewOutput()](../apis-camera-kit/arkts-apis-camera-CameraManager.md#createpreviewoutput)。
 
-在调用以下方法前需要先通过[image.createImageReceiver](arkts-apis-image-f.md#imagecreateimagereceiver11)创建ImageReceiver实例。
+在调用以下方法前需要先通过[image.createImageReceiver()](arkts-apis-image-f.md#imagecreateimagereceiver11)创建ImageReceiver实例。
 
-从API version 23开始，更推荐使用[image.createImageReceiver](arkts-apis-image-f.md#imagecreateimagereceiver23)，通过传入[ImageReceiverOptions](arkts-apis-image-i.md#imagereceiveroptions23)创建ImageReceiver实例。
+从API version 23开始，更推荐使用[image.createImageReceiver()](arkts-apis-image-f.md#imagecreateimagereceiver23)，通过传入[ImageReceiverOptions()](arkts-apis-image-i.md#imagereceiveroptions23)创建ImageReceiver实例。
 
-由于图片占用内存较大，所以当ImageReceiver实例使用完成后，应主动调用[release](#release9)方法及时释放内存。释放时应确保该实例的所有异步方法均执行完成，且后续不再使用该实例。
+由于图片占用内存较大，所以当ImageReceiver实例使用完成后，应主动调用[release()](#release9)方法及时释放内存。释放时应确保该实例的所有异步方法均执行完成，且后续不再使用该实例。
 
 > **说明：**
 >
@@ -128,7 +128,7 @@ readLatestImage(callback: AsyncCallback\<Image>): void
 
 > **注意**：
 >
-> 此接口需要在[on](#on9)回调触发后调用，才能正常地接收到数据。且此接口返回的[Image](arkts-apis-image-Image.md)对象使用完毕后需要调用[release](arkts-apis-image-Image.md#release9)方法释放，释放后才可以继续接收新的数据。
+> 此接口需要在[on()](#on9)回调触发后调用，才能正常地接收到数据。且此接口返回的[Image](arkts-apis-image-Image.md)对象使用完毕后需要调用[release()](arkts-apis-image-Image.md#release9)方法释放，释放后才可以继续接收新的数据。
 
 **系统能力：** SystemCapability.Multimedia.Image.ImageReceiver
 
@@ -175,7 +175,7 @@ readLatestImage(): Promise\<Image>
 
 > **注意**：
 >
-> 此接口需要在[on](#on9)回调触发后调用，才能正常地接收到数据。且此接口返回的[Image](arkts-apis-image-Image.md)对象使用完毕后需要调用[release](arkts-apis-image-Image.md#release9)方法释放，释放后才可以继续接收新的数据。
+> 此接口需要在[on()](#on9)回调触发后调用，才能正常地接收到数据。且此接口返回的[Image](arkts-apis-image-Image.md)对象使用完毕后需要调用[release()](arkts-apis-image-Image.md#release9)方法释放，释放后才可以继续接收新的数据。
 
 **系统能力：** SystemCapability.Multimedia.Image.ImageReceiver
 
@@ -220,7 +220,7 @@ readNextImage(callback: AsyncCallback\<Image>): void
 
 > **注意**：
 >
-> 此接口需要在[on](#on9)回调触发后调用，才能正常地接收到数据。且此接口返回的[Image](arkts-apis-image-Image.md)对象使用完毕后需要调用[release](arkts-apis-image-Image.md#release9)方法释放，释放后才可以继续接收新的数据。
+> 此接口需要在[on()](#on9)回调触发后调用，才能正常地接收到数据。且此接口返回的[Image](arkts-apis-image-Image.md)对象使用完毕后需要调用[release()](arkts-apis-image-Image.md#release9)方法释放，释放后才可以继续接收新的数据。
 
 **系统能力：** SystemCapability.Multimedia.Image.ImageReceiver
 
@@ -267,7 +267,7 @@ readNextImage(): Promise\<Image>
 
 > **注意**：
 >
-> 此接口需要在[on](#on9)回调触发后调用，才能正常地接收到数据。且此接口返回的[Image](arkts-apis-image-Image.md)对象使用完毕后需要调用[release](arkts-apis-image-Image.md#release9)方法释放，释放后才可以继续接收新的数据。
+> 此接口需要在[on()](#on9)回调触发后调用，才能正常地接收到数据。且此接口返回的[Image](arkts-apis-image-Image.md)对象使用完毕后需要调用[release()](arkts-apis-image-Image.md#release9)方法释放，释放后才可以继续接收新的数据。
 
 **系统能力：** SystemCapability.Multimedia.Image.ImageReceiver
 
@@ -432,7 +432,7 @@ async function Release(receiver : image.ImageReceiver) {
 
 setMemoryName(name: string): void
 
-为ImageReceiver接收的图像缓冲区设置内存标识符，便于在内存调试或问题定位时识别相关缓冲区。建议在注册[on](#on9)回调，以及调用[readNextImage](#readnextimage9)或[readLatestImage](#readlatestimage9)读取图像前进行设置。
+为ImageReceiver接收的图像缓冲区设置内存标识符，便于在内存调试或问题定位时识别相关缓冲区。建议在注册[on()](#on9)回调，以及调用[readNextImage()](#readnextimage9)或[readLatestImage()](#readlatestimage9)读取图像前进行设置。
 
 > **说明：**
 >
