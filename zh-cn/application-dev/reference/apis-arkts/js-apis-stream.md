@@ -1002,8 +1002,8 @@ push(chunk: Uint8Array | string | undefined | null, encoding?: string): boolean
 
 | 参数名    | 类型     | 必填     | 说明 |
 | -------- | -------- | -------- | -------- |
-| chunk<sup>12-22</sup> | Uint8Array \| string \| null | 是 | 读取的数据。 |
-| chunk<sup>23+</sup> | Uint8Array \| string \| undefined \| null | 是 | 读取的数据。 <br> API version22开始发生兼容性变更，在API version21及之前的版本其类型为：`Uint8Array \| string \| null`。 |
+| chunk | Uint8Array \| string \| null | 是 | 读取的数据。<br> API version22开始发生兼容性变更，在API version21及之前的版本其类型为：`Uint8Array \| string \| null`。<br>**适用版本：** 12 - 22 |
+| chunk | Uint8Array \| string \| undefined \| null | 是 | 读取的数据。 <br> API version22开始发生兼容性变更，在API version21及之前的版本其类型为：`Uint8Array \| string \| null`。<br>**适用版本：** 23 |
 | encoding | string | 否 | 数据的字符编码类型。默认值是'utf8'，当前版本支持'utf8'、'gb18030'、'gbk'以及'gb2312'。|
 
 **返回值：**
