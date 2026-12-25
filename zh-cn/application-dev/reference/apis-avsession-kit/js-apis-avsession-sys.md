@@ -369,6 +369,78 @@ avSession.getHistoricalAVQueueInfos(3, 5, (error: BusinessError, avQueueInfos: a
 });
 ```
 
+## avSession.createController
+ 
+createController(sessionId: string): Promise\<AVSessionController>
+ 
+根据会话ID创建会话控制器，可以创建多个会话控制器。使用Promise异步回调。
+ 
+**需要权限：** ohos.permission.MANAGE_MEDIA_RESOURCES，仅系统应用可用。
+ 
+**系统能力：** SystemCapability.Multimedia.AVSession.Manager
+ 
+**系统接口：** 该接口为系统接口。
+ 
+**ArkTS-Dyn起始版本：** 9
+ 
+**ArkTS-Sta起始版本：** 23
+ 
+**参数：**
+ 
+| 参数名    | 类型   | 必填 | 说明     |
+| --------- | ------ | ---- | -------- |
+| sessionId | string | 是   | 会话ID，如果提供 'default'，系统将创建一个默认控制器，用于控制系统默认会话。 |
+ 
+**返回值：**
+ 
+| 类型                                                  | 说明                                                         |
+| ----------------------------------------------------- | ------------------------------------------------------------ |
+| Promise<[AVSessionController](arkts-apis-avsession-AVSessionController.md)\> | Promise对象。返回会话控制器实例，可查看会话ID，<br>并完成对会话发送命令及事件，获取元数据、播放状态信息等操作。|
+ 
+**错误码：**
+ 
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[媒体会话管理错误码](errorcode-avsession.md)。
+ 
+| 错误码ID | 错误信息 |
+| -------- | ---------------------------------------- |
+| 201 | permission denied. |
+| 401 |  parameter check failed. 1.Mandatory parameters are left unspecified. 2.Parameter verification failed. |
+| 6600101  | Session service exception. |
+| 6600102  | The session does not exist. |
+ 
+**示例：**
+ 
+```ts
+import { avSession } from '@kit.AVSessionKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+ 
+@Entry
+@Component
+struct Index {
+  @State message: string = 'hello world';
+ 
+  build() {
+    Column() {
+        Text(this.message)
+          .onClick(()=>{
+            avSession.getAllSessionDescriptors().then((descriptors: avSession.AVSessionDescriptor[]) => {
+              console.info(`Succeeded in getting all session descriptors, length: ${descriptors.length}`);
+              if (descriptors.length > 0) {
+                let currentAVcontroller: avSession.AVSessionController | undefined = undefined;
+                avSession.createController(descriptors[0]?.sessionId).then((avSessionController: avSession.AVSessionController) => {
+                  currentAVcontroller = avSessionController;
+                  console.info('Succeeded in creating controller.');
+                });
+              }
+            });
+          })
+      }
+    .width('100%')
+    .height('100%')
+  }
+}
+```
+
 ## avSession.createController 
 
 createController(sessionId: string, callback: AsyncCallback\<AVSessionController>): void 
