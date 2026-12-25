@@ -5888,7 +5888,7 @@ Allows a system application or SA to mute the camera persistently.
 
 **Certificate-based authorization**: true
 
-**Supported devices**: PC/2in1 | Car | Phone| Smarthomehost | Table | TV | Wearable
+**Supported devices**: phones | TVs | wearables | PCs/2-in-1 devices | tablets | cars | smarthomehosts
 
 **Since**: 12
 
