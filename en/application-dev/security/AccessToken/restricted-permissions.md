@@ -178,6 +178,8 @@ Allows extended peripheral drivers to access the USB DDK interfaces to implement
 
 **Authorization mode**: system_grant
 
+**Supported devices**: PCs/2-in-1 devices | tablets
+
 **Since**: 10
 
 ## ohos.permission.ACCESS_DDK_HID
@@ -189,6 +191,8 @@ Allows extended peripheral drivers to access the HID DDK interfaces to implement
 **Permission level**: system_basic
 
 **Authorization mode**: system_grant
+
+**Supported devices**: PCs/2-in-1 devices | tablets
 
 **Since**: 11
 
@@ -298,6 +302,8 @@ Currently, this permission is available only to 2-in-1 device applications.
 **Permission level**: system_basic
 
 **Authorization mode**: system_grant
+
+**Supported devices**: PCs/2-in-1 devices | tablets
 
 **Since**: 13
 
@@ -616,6 +622,8 @@ This permission can be requested successfully only when:
 
 **Extra data**: Yes. For details about the configuration method, see [UI-based Driver Development](../../device/driver/externaldevice-guidelines.md#application-signing).
 
+**Supported devices**: PCs/2-in-1 devices | tablets
+
 **Since**: 18
 
 ## ohos.permission.ACCESS_DDK_SCSI_PERIPHERAL
@@ -634,6 +642,8 @@ Peripherals connected to the host via a USB bus and:
 **Permission level**: system_basic
 
 **Authorization mode**: system_grant
+
+**Supported devices**: PCs/2-in-1 devices | tablets
 
 **Since**: 18
 
@@ -654,7 +664,7 @@ Peripherals connected to the host via a USB bus and:
 
 **Authorization mode**: system_grant
 
-**Supported devices: ** PCs/2-in-1 devices | tablets
+**Supported devices**: PCs/2-in-1 devices | tablets
 
 **Since**: 18
 

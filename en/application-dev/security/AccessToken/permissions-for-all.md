@@ -355,6 +355,8 @@ Allows an application to use enhanced functions of the devices connected to this
 
 **Authorization mode**: system_grant
 
+**Supported devices**: PCs/2-in-1 devices | tablets
+
 **Since**: 11
 
 ## ohos.permission.READ_ACCOUNT_LOGIN_STATE
