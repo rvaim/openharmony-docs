@@ -86,7 +86,11 @@ MIDI功能的权限需求根据使用场景不同而有所区别。
 "requestPermissions": [
     {
         "name": "ohos.permission.ACCESS_BLUETOOTH",
-        "reason": "$string:bluetooth_permission_reason"
+        "reason": "$string:bluetooth_permission_reason",
+        "usedScene": {
+            "abilities": ["EntryAbility"],
+            "when": "inuse"
+        }
     }
 ]
 ```
