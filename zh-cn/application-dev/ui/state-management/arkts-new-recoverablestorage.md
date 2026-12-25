@@ -8,7 +8,7 @@
 
 为了增强状态管理框架在应用被资源管控终止或异常退出场景下的数据恢复能力，开发者可以使用[RecoverableStorage](../../reference/apis-arkui/js-apis-stateManagement.md#recoverablestorage)自动保存与恢复状态变量。
 
-RecoverableStorage是应用程序中的可选单例对象。此对象的作用是：当应用被系统以资源管控方式终止（如低内存）或因JS_ERROR、APP_FREEZE异常退出时，自动保存所声明的状态变量的当前值；应用被系统重新拉起后，在恢复页面栈和路由栈的同时读取此前保存的状态变量值，实现UI无感恢复。
+RecoverableStorage是应用程序中的可选单例对象。此对象的作用是：当应用被系统以资源管控方式终止（如低内存）或因JS_ERROR、APP_FREEZE异常退出时，自动保存所声明的状态变量的当前值；应用被系统恢复重启后，在恢复页面栈和路由栈的同时读取此前保存的状态变量值，实现UI无感恢复。
 
 >**说明：**
 >
@@ -18,18 +18,18 @@ RecoverableStorage是应用程序中的可选单例对象。此对象的作用�
 
 ## 概述
 
-RecoverableStorage是应用启动时创建的单例，提供资源管控终止/异常退出场景下状态变量的声明、保存与恢复能力。开发者通过[connect()](../../reference/apis-arkui/js-apis-stateManagement.md#connect-1)声明变量后，系统在存盘时机自动提取当前值；应用被系统恢复重启（系统携带恢复参数自动拉起，区别于手动打开）后，再次执行connect()即可读回保存的值。
+RecoverableStorage是应用启动时创建的单例，提供资源管控终止/异常退出场景下状态变量的声明、保存与恢复能力。开发者通过[connect()](../../reference/apis-arkui/js-apis-stateManagement.md#connect-1)声明变量后，系统在存盘时机自动提取当前值；应用被系统恢复重启（系统携带恢复参数自动启动，区别于手动打开）后，再次执行connect()即可读回保存的值。
 
-与现有的持久化能力（[PersistentStorage](./arkts-persiststorage.md)、[PersistenceV2](./arkts-new-persistencev2.md)）不同，RecoverableStorage采用快照模型：仅在系统存盘时机（应用退后台时预先存档/异常发生时存档）一次性提取当前值，而非每次变量变更即写入磁盘。它们的差异如下：
+与现有的持久化能力（[PersistentStorage](./arkts-persiststorage.md)、[PersistenceV2](./arkts-new-persistencev2.md)）不同，RecoverableStorage采用快照模型：仅在系统存盘时机（应用切入后台时预先存档/异常发生时存档）一次性提取当前值，而非每次变量变更即写入磁盘。它们的差异如下：
 
 | 维度 | RecoverableStorage（快照） | 现有持久化能力（PersistentStorage、PersistenceV2） |
 |------|---------------------------|----------------------|
-| 写入时机 | 仅系统存盘时机（退后台/异常退出） | 每次变量变更即写盘 |
+| 写入时机 | 仅系统存盘时机（切入后台/异常退出） | 每次变量变更即写盘 |
 | 读回时机 | 仅在恢复重启时读回，手动启动应用返回默认值 | 每次启动应用均读回上一次的值 |
 | 数据生命周期 | 临时（上滑删除/重启后清除） | 持久（写入磁盘） |
 | 适用场景 | 页面草稿、滚动位置等轻量UI状态 | 用户设置、历史记录等持久数据 |
 
-现有持久化能力面向需要长期保留的数据：变量每次变更都会写盘，且每次启动应用（包括用户手动冷启动）都会读回上一次的值，无法区分恢复重启与冷启动，因此不适用于页面草稿这类仅在应用被终止或异常退出后才需要恢复、正常启动时应回到默认值的状态。RecoverableStorage的值仅在系统携带恢复参数拉起应用时读回，手动启动应用时[connect()](../../reference/apis-arkui/js-apis-stateManagement.md#connect-1)返回默认值。
+现有持久化能力面向需要长期保留的数据：变量每次变更都会写盘，且每次启动应用（包括用户手动冷启动）都会读回上一次的值，无法区分恢复重启与冷启动，因此不适用于页面草稿这类仅在应用被终止或异常退出后才需要恢复、正常启动时应回到默认值的状态。RecoverableStorage的值仅在系统携带恢复参数启动应用时读回，手动启动应用时[connect()](../../reference/apis-arkui/js-apis-stateManagement.md#connect-1)返回默认值。
 
 ## 使用前提
 
@@ -48,7 +48,7 @@ RecoverableStorage需要与应用已有的恢复能力配合使用。已有恢�
 this.context.setRestoreEnabled(true);
 ```
 
-完成上述配置后，应用退后台时自动存档；被资源管控终止后，从最近任务重新打开即恢复。备份恢复功能的生效条件与设备限制见[setRestoreEnabled()](../../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#setrestoreenabled14)。
+完成上述配置后，应用切入后台时自动存档；被资源管控终止后，从最近任务重新打开即恢复。备份恢复功能的生效条件与设备限制见[setRestoreEnabled()](../../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#setrestoreenabled14)。
 
 ### 使能异常退出恢复
 
@@ -58,7 +58,7 @@ this.context.setRestoreEnabled(true);
 >
 >[enableAppRecovery()](../../reference/apis-ability-kit/js-apis-app-ability-appRecovery.md#apprecoveryenableapprecovery)必须在AbilityStage的onCreate（应用级入口）调用，否则异常退出场景不保存、不自动重启。
 >
->本场景要求应用未通过[errorManager](../../reference/apis-ability-kit/js-apis-app-ability-errorManager.md)注册错误观察者。
+>本场景要求应用未通过[errorManager](../../reference/apis-ability-kit/js-apis-app-ability-errorManager.md)注册错误观察者，否则应用可能不会因异常退出，系统也不会执行自动保存与自动重启，本场景的恢复无法生效。
 
 <!-- @[recoverable_storage_restore_window_stage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ParadigmStateManagement/entry/src/main/ets/entryability/EntryAbility.ets) -->
 
@@ -112,13 +112,13 @@ onCreate(): void {
 
 4. [多实例](../../application-models/uiability-launch-type.md)（multiton启动模式的各窗口）各自独立分区，同一key在不同窗口互不干扰。
 
-5. 不支持[PixelMap](../../reference/apis-image-kit/arkts-apis-image-PixelMap.md)、NativePointer、[ArrayList](../../reference/apis-arkts/js-apis-arraylist.md)等非内置类型。
+5. 不支持[PixelMap](../../reference/apis-image-kit/arkts-apis-image-PixelMap.md)、NativePointer、[ArrayList](../../reference/apis-arkts/js-apis-arraylist.md)等非内置类型，否则相关变量无法保存与恢复。
 
 6. 对象之间相互引用（循环引用）时，仅当环上每个嵌套类字段在声明时初始化（如`peer: Node = new Node()`）或使用[\@Type](./arkts-new-type.md)标注类型后才能恢复；初始化为`null`且未标注\@Type的字段无法确定类型，该变量恢复时回退为默认值；若connect时传入了`notifyOnError()`，会通过该回调上报。
 
 7. 典型用法为修改所连接对象的属性。对状态变量整体重新赋值（如`this.draft = new Draft()`）会使已保存的引用失效，此后的修改不被跟踪。
 
-8. 不建议保存用户敏感信息（如密码、令牌等）。
+8. 不建议保存用户敏感信息（如密码、令牌等），RecoverableStorage保存数据时仅做序列化，不做加密处理。
 
 ## 使用场景
 
@@ -331,7 +331,7 @@ struct CartPage {
 
 保存或恢复失败时（如数据超出150KB上限），失败的数据不会被保存，经回调上报原因、受影响的key与附加信息。
 
-下面的示例注册notifyOnError回调，并将回调上报的信息显示在界面上。aboutToAppear中构造了超过150KB上限的数据，应用退后台触发保存时保存失败，回调被调用：
+下面的示例注册notifyOnError回调，并将回调上报的信息显示在界面上。aboutToAppear中构造了超过150KB上限的数据，应用切入后台触发保存时保存失败，回调被调用：
 
 <!-- @[recoverable_storage_notify_on_error](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ParadigmStateManagement/entry/src/main/ets/pages/recoverableStorage/RecoverableStorageNotifyOnError.ets) -->
 
@@ -383,7 +383,7 @@ struct BigPage {
 }
 ```
 
-将应用退后台后重新进入，界面上显示的回调信息如下：
+将应用切入后台后重新进入，界面上显示的回调信息如下：
 
 ```text
 notifyOnError: reason=serialization, keys=bigDraft, message=serialize budget exceeded, key 'bigDraft' evicted from snapshot
