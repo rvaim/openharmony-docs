@@ -641,7 +641,7 @@ setAppClipboardPolicy(admin: Want, tokenId: number, policy: ClipboardPolicy): vo
 | -------- | ---------------------------------------- | ---- | ------------------------------- |
 | admin    | [Want](../apis-ability-kit/js-apis-app-ability-want.md)     | 是    | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。                  |
 | tokenId | number | 是 | 目标应用的身份标识。可通过[bundleManager.getApplicationInfo](../apis-ability-kit/js-apis-bundleManager-applicationInfo.md)获取accessTokenId。 |
-| policy | [ClipboardPolicy](#clipboardpolicy) | 是 | 剪贴板策略。单个设备在API版本26.0.0之前最多支持设置100个剪贴板策略，从API版本26.0.0开始最多支持设置10000个，设置数量超过上限时报401错误码。 |
+| policy | [ClipboardPolicy](#clipboardpolicy) | 是 | 剪贴板策略。在API26.0.0以前，单个设备最多支持设置100个剪贴板策略；从API26.0.0及以后，单个设备最多支持设置10000个剪贴板策略。设置数量超过上限时报401错误码。 |
 
 **错误码**：
 
@@ -811,7 +811,7 @@ setAppClipboardPolicy(admin: Want, bundleName: string, accountId: number, policy
 | admin      | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。                                                                                                                                          |
 | bundleName | string                                                  | 是   | 被设置剪贴板策略的应用包名。                                                                                                                                      |
 | accountId  | number                                                  | 是   | 用户ID，指定具体用户，取值范围：大于等于0。accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId()](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
-| policy     | [ClipboardPolicy](#clipboardpolicy)                     | 是   | 剪贴板策略。单个设备在API版本26.0.0之前最多支持设置100个剪贴板策略，从API版本26.0.0开始最多支持设置10000个，设置数量超过上限时报401错误码。 |
+| policy     | [ClipboardPolicy](#clipboardpolicy)                     | 是   | 剪贴板策略。在API26.0.0以前，单个设备最多支持设置100个剪贴板策略；从API26.0.0及以后，单个设备最多支持设置10000个剪贴板策略。设置数量超过上限时报401错误码。 |
 
 **错误码**：
 
