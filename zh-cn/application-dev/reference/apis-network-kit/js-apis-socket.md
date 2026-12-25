@@ -194,21 +194,21 @@ udp.bind(bindAddr, (err: BusinessError) => {
     return;
   }
   console.info('bind success');
-});
-let netAddress: socket.NetAddress = {
-  address: '192.168.xx.xxx',  // 对端地址
-  port: 8080
-}
-let sendOptions: socket.UDPSendOptions = {
-  data: 'Hello, server!',
-  address: netAddress
-}
-udp.send(sendOptions, (err: BusinessError) => {
-  if (err) {
-    console.error('send fail');
-    return;
+  let netAddress: socket.NetAddress = {
+    address: '192.168.xx.xxx',  // 对端地址
+    port: 8080
+   }
+  let sendOptions: socket.UDPSendOptions = {
+    data: 'Hello, server!',
+    address: netAddress
   }
-  console.info('send success');
+  udp.send(sendOptions, (err: BusinessError) => {
+    if (err) {
+     	 	console.error('send fail');
+    	 	return;
+   	 	}
+   		console.info('send success');
+	 });
 });
 ```
 
@@ -1420,14 +1420,25 @@ setMulticastTTL(ttl: number, callback: AsyncCallback\<void\>): void
 import { socket } from '@kit.NetworkKit';
 
 let multicast: socket.MulticastSocket = socket.constructMulticastSocketInstance();
-let ttl = 8
-multicast.setMulticastTTL(ttl, (err: Object) => {
-  if (err) {
-    console.error('set ttl fail, err: ' + JSON.stringify(err));
-    return;
-  }
-  console.info('set ttl success');
-})
+let addr: socket.NetAddress = {
+	address: '239.255.0.1',
+    port: 8080
+    };
+multicast.addMembership(addr, (err: Object) => {
+	if (err) {
+		console.error('addMembership fail, err: ' + JSON.stringify(err));
+		return;
+	}
+	console.info('addMembership success');
+    let ttl = 8;
+    multicast.setMulticastTTL(ttl, (err: Object) => {
+		if (err) {
+    		console.error('set ttl fail, err: ' + JSON.stringify(err));
+        	return;
+        }
+        console.info('set ttl success');
+       });
+});
 ```
 
 ### setMulticastTTL<sup>11+</sup>
@@ -1472,10 +1483,18 @@ setMulticastTTL(ttl: number): Promise\<void\>
 import { socket } from '@kit.NetworkKit';
 
 let multicast: socket.MulticastSocket = socket.constructMulticastSocketInstance();
-multicast.setMulticastTTL(8).then(() => {
-  console.info('set ttl success');
+let addr: socket.NetAddress = {
+	address: '239.255.0.1',
+    port: 8080
+ };  
+multicast.addMembership(addr, (err: Object) => {
+	if (err) {
+		console.error('addMembership fail, err: ' + JSON.stringify(err));
+	return multicast.setMulticastTTL(8);
+}).then((value: Number) => {
+	console.info('ttl: ', JSON.stringify(value));
 }).catch((err: Object) => {
-  console.error('set ttl failed');
+	console.error('setMulticastTTL fail, err: ' + JSON.stringify(err));
 });
 ```
 
@@ -1514,13 +1533,24 @@ getMulticastTTL(callback: AsyncCallback\<number\>): void
 import { socket } from '@kit.NetworkKit';
 
 let multicast: socket.MulticastSocket = socket.constructMulticastSocketInstance();
-multicast.getMulticastTTL((err: Object, value: Number) => {
+let addr: socket.NetAddress = {
+	address: '239.255.0.1',
+    port: 8080
+    };
+multicast.addMembership(addr, (err: Object) => {
   if (err) {
-    console.error('set ttl fail, err: ' + JSON.stringify(err));
+    console.error('addMembership fail, err: ' + JSON.stringify(err));
     return;
-  }
-  console.info('set ttl success, value: ' + JSON.stringify(value));
-})
+	}
+	console.info('addMembership success');
+    multicast.getMulticastTTL((err: Object, value: Number) => {
+		if (err) {
+        	console.error('get ttl fail, err: ' + JSON.stringify(err));
+            return;
+           }
+           console.info('get ttl success, value: ' + JSON.stringify(value));
+	});
+});
 ```
 
 ### getMulticastTTL<sup>11+</sup>
@@ -1558,10 +1588,17 @@ getMulticastTTL(): Promise\<number\>
 import { socket } from '@kit.NetworkKit';
 
 let multicast: socket.MulticastSocket = socket.constructMulticastSocketInstance();
-multicast.getMulticastTTL().then((value: Number) => {
-  console.info('ttl: ', JSON.stringify(value));
+let addr: socket.NetAddress = {
+	address: '239.255.0.1',
+    port: 8080
+    };
+multicast.addMembership(addr).then(() => {
+	console.info('addMembership success');
+	return multicast.setMulticastTTL(8);
+}).then((value: Number) => {
+	console.info('ttl: ', JSON.stringify(value));
 }).catch((err: Object) => {
-  console.error('set ttl failed');
+	console.error('setMulticastTTL fail, err: ' + JSON.stringify(err));
 });
 ```
 
@@ -1600,13 +1637,24 @@ setLoopbackMode(flag: boolean, callback: AsyncCallback\<void\>): void
 import { socket } from '@kit.NetworkKit';
 
 let multicast: socket.MulticastSocket = socket.constructMulticastSocketInstance();
-multicast.setLoopbackMode(false, (err: Object) => {
-  if (err) {
-    console.error('set loopback mode fail, err: ' + JSON.stringify(err));
-    return;
+let addr: socket.NetAddress = {
+address: '239.255.0.1',
+port: 8080
+};
+multicast.addMembership(addr, (err: Object) => {
+	if (err) {
+		console.error('addMembership fail, err: ' + JSON.stringify(err));
+        return;
   }
-  console.info('set loopback mode success');
-})
+	console.info('addMembership success');
+	multicast.setLoopbackMode(false, (err: Object) => {
+		if (err) {
+ 			console.error('set loopback mode fail, err: ' + JSON.stringify(err));
+ 			return;
+		}
+		console.info('set loopback mode success');
+	});
+});
 ```
 
 ### setLoopbackMode<sup>11+</sup>
@@ -1649,10 +1697,17 @@ setLoopbackMode(flag: boolean): Promise\<void\>
 import { socket } from '@kit.NetworkKit';
 
 let multicast: socket.MulticastSocket = socket.constructMulticastSocketInstance();
-multicast.setLoopbackMode(false).then(() => {
+let addr: socket.NetAddress = {
+	address: '239.255.0.1',
+	port: 8080
+	};
+multicast.addMembership(addr).then(() => {
+	console.info('addMembership success');
+	return multicast.setLoopbackMode(false);
+}).then(() => {
   console.info('set loopback mode success');
 }).catch((err: Object) => {
-  console.error('set loopback mode failed');
+  console.error('setLoopbackMode fail, err: ' + JSON.stringify(err));
 });
 ```
 
@@ -1690,13 +1745,24 @@ getLoopbackMode(callback: AsyncCallback\<boolean\>): void
 import { socket } from '@kit.NetworkKit';
 
 let multicast: socket.MulticastSocket = socket.constructMulticastSocketInstance();
-multicast.getLoopbackMode((err: Object, value: Boolean) => {
-  if (err) {
-    console.error('get loopback mode fail, err: ' + JSON.stringify(err));
-    return;
-  }
-  console.info('get loopback mode success, value: ' + JSON.stringify(value));
-})
+let addr: socket.NetAddress = {
+	address: '239.255.0.1',
+	port: 8080
+	};
+multicast.addMembership(addr, (err: Object) => {
+	if (err) {
+    	console.error('addMembership fail, err: ' + JSON.stringify(err));
+        return;
+  	}
+	console.info('addMembership success');
+    multicast.getLoopbackMode((err: Object, value: Boolean) => {
+      if (err) {
+        console.error('get loopback mode fail, err: ' + JSON.stringify(err));
+        return;
+  		}
+        console.info('get loopback mode success, value: ' + JSON.stringify(value));
+      });
+});
 ```
 
 ### getLoopbackMode<sup>11+</sup>
@@ -1733,10 +1799,17 @@ getLoopbackMode(): Promise\<boolean\>
 import { socket } from '@kit.NetworkKit';
 
 let multicast: socket.MulticastSocket = socket.constructMulticastSocketInstance();
-multicast.getLoopbackMode().then((value: Boolean) => {
-  console.info('loopback mode: ', JSON.stringify(value));
+let addr: socket.NetAddress = {
+	address: '239.255.0.1',
+	port: 8080
+};
+multicast.addMembership(addr).then(() => {
+	console.info('addMembership success');
+	return multicast.getLoopbackMode();
+}).then((value: Boolean) => {
+	console.info('loopback mode: ', JSON.stringify(value));
 }).catch((err: Object) => {
-  console.error('get loopback mode failed');
+  console.error('getLoopbackMode fail, err: ' + JSON.stringify(err));
 });
 ```
 
