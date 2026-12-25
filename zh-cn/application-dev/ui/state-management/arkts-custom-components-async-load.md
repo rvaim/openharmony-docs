@@ -103,6 +103,8 @@ struct Index {
 
 未配置占位时，异步加载完成前组件位置不显示内容。配置占位组件后，加载期间显示占位（如加载提示、骨架样式等静态渲染内容），加载完成后自动替换为实际内容。
 
+占位模板的注册方式（经[getPlaceholderRegister()](../../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#getplaceholderregister)注册全局无参[@Builder](./arkts-builder.md)({ isPlaceholder: true })函数）与[@ohos.arkui.placeholderRegister (滚动占位注册)](../../reference/apis-arkui/arkts-apis-placeholderregister.md)一致。
+
 **定义占位模板**
 
 占位模板须为全局、无参、只读静态渲染的受限[@Builder](./arkts-builder.md)函数，通过isPlaceholder参数声明。受限Builder只能包含静态渲染内容：不得访问响应式状态（如绑定状态变量），不得注册手势、动画或回调；动画组件（如LoadingProgress）依赖动画驱动，同样不可用。
