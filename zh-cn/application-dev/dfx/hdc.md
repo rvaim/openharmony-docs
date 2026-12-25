@@ -1532,7 +1532,7 @@ hdc -l [level] [command]
 
 ```shell
 # 客户端打印LOG_DEBUG及以下级别日志，以执行shell ls为例。
-$ hdc -l 5 shell ls
+$ hdc -l 4 shell ls
 [D][1970-01-01 00:00:00.000][12dc][xxxx.xxx:123] Mallocchannel:1234567
 ...
 
