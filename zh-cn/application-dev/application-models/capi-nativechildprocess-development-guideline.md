@@ -37,7 +37,7 @@ status: active
 
 ## 创建支持IPC通信的Native子进程
 
-通过[OH_Ability_CreateNativeChildProcessWithConfigs](../reference/apis-ability-kit/capi-native-child-process-h.md#oh_ability_createnativechildprocesswithconfigs)接口异步创建Native子进程，子进程需实现并导出NativeChildProcess_OnConnect和NativeChildProcess_MainProc两个函数。子进程启动后先调用NativeChildProcess_OnConnect获取IPC Stub对象，再调用NativeChildProcess_MainProc移交主线程控制权，该函数返回后子进程随即退出。该方式对[IPC Kit](../ipc/ipc-rpc-overview.md)存在依赖。
+从API version 20开始，支持通过[OH_Ability_CreateNativeChildProcessWithConfigs](../reference/apis-ability-kit/capi-native-child-process-h.md#oh_ability_createnativechildprocesswithconfigs)接口异步创建Native子进程，子进程需实现并导出NativeChildProcess_OnConnect和NativeChildProcess_MainProc两个函数。子进程启动后先调用NativeChildProcess_OnConnect获取IPC Stub对象，再调用NativeChildProcess_MainProc移交主线程控制权，该函数返回后子进程随即退出。该方式对[IPC Kit](../ipc/ipc-rpc-overview.md)存在依赖。
 
 
 1. 添加动态库文件和头文件引用。
@@ -235,7 +235,7 @@ status: active
 
 ## 创建支持参数传递的Native子进程
 
-通过[OH_Ability_StartNativeChildProcessWithConfigs](../reference/apis-ability-kit/capi-native-child-process-h.md#oh_ability_startnativechildprocesswithconfigs)接口同步创建Native子进程，子进程需实现以[NativeChildProcess_Args](../reference/apis-ability-kit/capi-nativechildprocess-args.md)为参数的入口函数。通过NativeChildProcess_Args传入entryParams字符串和fd列表，入口函数返回后子进程自动退出。
+从API version 20开始，支持通过[OH_Ability_StartNativeChildProcessWithConfigs](../reference/apis-ability-kit/capi-native-child-process-h.md#oh_ability_startnativechildprocesswithconfigs)接口同步创建Native子进程，子进程需实现以[NativeChildProcess_Args](../reference/apis-ability-kit/capi-nativechildprocess-args.md)为参数的入口函数。通过NativeChildProcess_Args传入entryParams字符串和fd列表，入口函数返回后子进程自动退出。
 
 
 1. 添加动态库文件和头文件引用。
