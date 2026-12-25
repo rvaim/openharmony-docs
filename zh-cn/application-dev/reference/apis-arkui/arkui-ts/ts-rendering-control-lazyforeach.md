@@ -117,7 +117,7 @@ getData(index:&nbsp;number): any
 
 > **说明：** 
 >
-> 应避免在`getData`函数中执行耗时操作，以减少应用滑动时的卡顿丢帧，最佳实践请参考[主线程耗时操作优化-循环渲染](https://developer.huawei.com/consumer/cn/doc/best-practices/bpta-time-optimization-of-the-main-thread#section4551193714439)。
+> 应避免在`getData`函数中执行耗时操作，以减少应用滑动时的卡顿丢帧，最佳实践请参考[主线程耗时操作优化-循环渲染](https://developer.huawei.com/consumer/cn/doc/doccenter-app-quality/bpta-time-optimization-of-the-main-thread#%E5%BE%AA%E7%8E%AF%E6%B8%B2%E6%9F%93)。
 
 ### registerDataChangeListener
 
