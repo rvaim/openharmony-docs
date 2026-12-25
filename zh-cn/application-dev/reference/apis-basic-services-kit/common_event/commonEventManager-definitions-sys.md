@@ -564,7 +564,7 @@
 
 **系统能力：** SystemCapability.Notification.CommonEvent
 
-**订阅者所需权限：** 无
+**订阅者所需权限：** ohos.permission.GET_NETWORK_INFO
 
 **取值：** "usual.event.VPN_CONNECTION_STATUS_CHANGED"
 

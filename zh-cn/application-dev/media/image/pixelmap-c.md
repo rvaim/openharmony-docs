@@ -235,7 +235,7 @@ static Image_ErrorCode PixelmapConvertAlphaTypeTest()
 
 **提取图片平均颜色示例**
 
-通过将图片缩放到较小尺寸，遍历所有像素计算RGB平均值来获取图片的主色调。
+通过将图片缩放到较小尺寸，遍历所有像素计算RGB平均值来获取图片的平均颜色。
 
 ```c++
 #include <hilog/log.h>

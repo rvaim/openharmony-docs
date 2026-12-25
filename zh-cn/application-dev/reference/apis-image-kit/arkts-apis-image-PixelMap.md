@@ -2453,10 +2453,6 @@ import { BusinessError } from '@kit.BasicServicesKit';
 function createAlphaPixelmapSync(pixelMap: image.PixelMap) {
   try {
     let alphaPixelMap: image.PixelMap = pixelMap.createAlphaPixelmapSync();
-    if (alphaPixelMap == undefined) {
-      console.error(`Failed to create alpha PixelMap.`);
-      return;
-    }
     console.info('Succeeded in creating alpha PixelMap.');
   } catch (error) {
     const err = error as BusinessError;
@@ -2473,7 +2469,8 @@ applyScale(x: number, y: number, level?: AntiAliasingLevel): Promise\<void\>
 
 > **说明：**
 >
-> 缩放倍数 = 缩放后的图像尺寸 / 缩放前的图像尺寸。
+> - 缩放倍数 = 缩放后的图像尺寸 / 缩放前的图像尺寸。
+> - 本接口不支持被Y8格式的PixelMap调用。
 
 **起始版本：** 26.0.0
 
@@ -2491,7 +2488,7 @@ applyScale(x: number, y: number, level?: AntiAliasingLevel): Promise\<void\>
 | -------- | -------------------- | ---- | ---------------------------------------------------------------------------------------- |
 | x        | number               | 是   | 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。                                |
 | y        | number               | 是   | 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。                                |
-| level    | [AntiAliasingLevel](arkts-apis-image-e.md#antialiasinglevel12) | 否   | 采用的缩放算法。该参数对于ASTC格式的PixelMap不生效。默认值为AntiAliasingLevel.NONE。 |
+| level    | [AntiAliasingLevel](arkts-apis-image-e.md#antialiasinglevel12) | 否   | 采用的缩放算法。默认值为`AntiAliasingLevel.NONE`。<br>对于ASTC格式的PixelMap，无论传入何值，效果都与传入`AntiAliasingLevel.NONE`时相同。 |
 
 **返回值：**
 
@@ -2505,12 +2502,12 @@ applyScale(x: number, y: number, level?: AntiAliasingLevel): Promise\<void\>
 
 | 错误码ID | 错误信息 |
 | ------ | --------------------------------------------|
-| 7600104 | Failed to get image data. Possible cause: Internal data is corrupted. Please check the logs for detailed information. |
+| 7600104 | Failed to get image data. Possible causes:<br>1. Internal data is corrupted. Please check the logs for detailed information.<br>2. The PixelMap format is not supported. |
 | 7600105 | The PixelMap has been released. |
 | 7600106 | The PixelMap has been passed to another thread. |
 | 7600201 | Unsupported operation because the PixelMap is locked. |
-| 7600206 | Invalid parameter. |
-| 7600301 | Failed to allocate memory. Possible causes: 1. The resulting PixelMap size is too large. 2. The system is out of memory. |
+| 7600206 | Invalid parameter. Possible causes:<br>1. x or y is 0.<br>2. x or y is not a finite value in the float range. |
+| 7600301 | Failed to allocate memory. Possible causes:<br>1. The resulting PixelMap occupies too much memory.<br>2. The system is out of memory. |
 
 **示例：**
 
@@ -2538,7 +2535,8 @@ applyScaleSync(x: number, y: number, level?: AntiAliasingLevel): void
 
 > **说明：**
 >
-> 缩放倍数 = 缩放后的图像尺寸 / 缩放前的图像尺寸。
+> - 缩放倍数 = 缩放后的图像尺寸 / 缩放前的图像尺寸。
+> - 本接口不支持被Y8格式的PixelMap调用。
 
 **起始版本：** 26.0.0
 
@@ -2556,7 +2554,7 @@ applyScaleSync(x: number, y: number, level?: AntiAliasingLevel): void
 | -------- | -------------------- | ---- | ---------------------------------------------------------------------------------------- |
 | x        | number               | 是   | 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。                                |
 | y        | number               | 是   | 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。                                |
-| level    | [AntiAliasingLevel](arkts-apis-image-e.md#antialiasinglevel12) | 否   | 采用的缩放算法。该参数对于ASTC格式的PixelMap不生效。默认值为AntiAliasingLevel.NONE。 |
+| level    | [AntiAliasingLevel](arkts-apis-image-e.md#antialiasinglevel12) | 否   | 采用的缩放算法。默认值为`AntiAliasingLevel.NONE`。<br>对于ASTC格式的PixelMap，无论传入何值，效果都与传入`AntiAliasingLevel.NONE`时相同。 |
 
 **错误码：**
 
@@ -2564,12 +2562,12 @@ applyScaleSync(x: number, y: number, level?: AntiAliasingLevel): void
 
 | 错误码ID | 错误信息 |
 | ------ | --------------------------------------------|
-| 7600104 | Failed to get image data. Possible cause: Internal data is corrupted. Please check the logs for detailed information. |
+| 7600104 | Failed to get image data. Possible causes:<br>1. Internal data is corrupted. Please check the logs for detailed information.<br>2. The PixelMap format is not supported. |
 | 7600105 | The PixelMap has been released. |
 | 7600106 | The PixelMap has been passed to another thread. |
 | 7600201 | Unsupported operation because the PixelMap is locked. |
-| 7600206 | Invalid parameter. |
-| 7600301 | Failed to allocate memory. Possible causes: 1. The resulting PixelMap size is too large. 2. The system is out of memory. |
+| 7600206 | Invalid parameter. Possible causes:<br>1. x or y is 0.<br>2. x or y is not a finite value in the float range. |
+| 7600301 | Failed to allocate memory. Possible causes:<br>1. The resulting PixelMap occupies too much memory.<br>2. The system is out of memory. |
 
 **示例：**
 
@@ -2750,7 +2748,7 @@ scale(x: number, y: number, level: AntiAliasingLevel): Promise\<void>
 | ------ | ------ | ---- | ------------------------------- |
 | x      | number | 是   | 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
 | y      | number | 是   | 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
-| level  | [AntiAliasingLevel](arkts-apis-image-e.md#antialiasinglevel12) | 是   | 采用的缩放算法。该参数对于ASTC格式的PixelMap不生效。 |
+| level  | [AntiAliasingLevel](arkts-apis-image-e.md#antialiasinglevel12) | 是   | 采用的缩放算法。<br>对于ASTC格式的PixelMap，无论传入何值，效果都与传入`AntiAliasingLevel.NONE`时相同。 |
 
 **返回值：**
 
@@ -2804,7 +2802,7 @@ scaleSync(x: number, y: number, level: AntiAliasingLevel): void
 | ------ | ------ | ---- | ------------------------------- |
 | x      | number | 是   | 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
 | y      | number | 是   | 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
-| level  | [AntiAliasingLevel](arkts-apis-image-e.md#antialiasinglevel12) | 是   | 采用的缩放算法。该参数对于ASTC格式的PixelMap不生效。 |
+| level  | [AntiAliasingLevel](arkts-apis-image-e.md#antialiasinglevel12) | 是   | 采用的缩放算法。<br>对于ASTC格式的PixelMap，无论传入何值，效果都与传入`AntiAliasingLevel.NONE`时相同。 |
 
 **错误码：**
 
@@ -2841,7 +2839,8 @@ createScaledPixelMap(x: number, y: number, level?: AntiAliasingLevel): Promise\<
 
 > **说明：**
 >
-> 该接口不会拷贝原图像的HDR元数据和EXIF信息。
+> - 该接口不会拷贝原图像的HDR元数据和EXIF信息。
+> - 该接口不支持YUV格式的PixelMap。
 
 **系统能力：** SystemCapability.Multimedia.Image.Core
 
@@ -2851,13 +2850,13 @@ createScaledPixelMap(x: number, y: number, level?: AntiAliasingLevel): Promise\<
 | ------ | ------ | ---- | ------------------------------- |
 | x      | number | 是   | 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
 | y      | number | 是   | 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
-| level  | [AntiAliasingLevel](arkts-apis-image-e.md#antialiasinglevel12) | 否   | 采用的缩放算法，默认值为AntiAliasingLevel.NONE。该参数对于ASTC格式的PixelMap不生效。 |
+| level  | [AntiAliasingLevel](arkts-apis-image-e.md#antialiasinglevel12) | 否   | 采用的缩放算法，默认值为`AntiAliasingLevel.NONE`。<br>对于ASTC格式的PixelMap，无论传入何值，效果都与传入`AntiAliasingLevel.NONE`时相同。 |
 
 **返回值：**
 
 | 类型           | 说明                        |
 | -------------- | --------------------------- |
-| Promise\<[PixelMap](arkts-apis-image-PixelMap.md)> | Promise对象，返回缩放后的PixelMap。 |
+| Promise\<[PixelMap](arkts-apis-image-PixelMap.md)> | Promise对象，返回缩放后的PixelMap。如果缩放失败（包括缩放倍数无效、缩放后的尺寸过大或内存不足），不返回错误，而是返回未经缩放的PixelMap，其尺寸与当前PixelMap相同；错误码表中的错误只在参数校验、创建副本等缩放之前的步骤失败时返回。 |
 
 **错误码：**
 
@@ -2865,7 +2864,7 @@ createScaledPixelMap(x: number, y: number, level?: AntiAliasingLevel): Promise\<
 
 | 错误码ID | 错误信息 |
 | ------- | --------------------------------------------|
-|  401    | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. 3.Parameter verification failed. |
+|  401    | Parameter error. Possible causes:<br>1. Mandatory parameters are left unspecified.<br>2. Incorrect parameter types.<br>3. Parameter verification failed.<br>4. The PixelMap format is not supported. |
 |  501    | Access denied because the resource is occupied by another thread. |
 
 **示例：**
@@ -2892,7 +2891,8 @@ createScaledPixelMapSync(x: number, y: number, level?: AntiAliasingLevel): Pixel
 
 > **说明：**
 >
-> 该接口不会拷贝原图像的HDR元数据和EXIF信息。
+> - 该接口不会拷贝原图像的HDR元数据和EXIF信息。
+> - 该接口不支持YUV格式的PixelMap。
 
 **系统能力：** SystemCapability.Multimedia.Image.Core
 
@@ -2902,13 +2902,13 @@ createScaledPixelMapSync(x: number, y: number, level?: AntiAliasingLevel): Pixel
 | ------ | ------ | ---- | ------------------------------- |
 | x      | number | 是   | 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
 | y      | number | 是   | 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
-| level  | [AntiAliasingLevel](arkts-apis-image-e.md#antialiasinglevel12) | 否   | 采用的缩放算法，默认值为AntiAliasingLevel.NONE。该参数对于ASTC格式的PixelMap不生效。 |
+| level  | [AntiAliasingLevel](arkts-apis-image-e.md#antialiasinglevel12) | 否   | 采用的缩放算法，默认值为`AntiAliasingLevel.NONE`。<br>对于ASTC格式的PixelMap，无论传入何值，效果都与传入`AntiAliasingLevel.NONE`时相同。 |
 
 **返回值：**
 
 | 类型                             | 说明                  |
 | -------------------------------- | --------------------- |
-| [PixelMap](arkts-apis-image-PixelMap.md) | 成功同步返回缩放后的PixelMap对象，失败抛出异常。 |
+| [PixelMap](arkts-apis-image-PixelMap.md) | 成功则同步返回缩放后的PixelMap对象；如果缩放失败（包括缩放倍数无效、缩放后的尺寸过大或内存不足），不抛出异常，而是返回未经缩放的PixelMap，其尺寸与当前PixelMap相同；错误码表中的错误只在参数校验、创建副本等缩放之前的步骤失败时抛出。 |
 
 **错误码：**
 
@@ -2916,7 +2916,7 @@ createScaledPixelMapSync(x: number, y: number, level?: AntiAliasingLevel): Pixel
 
 | 错误码ID | 错误信息 |
 | ------- | --------------------------------------------|
-|  401    | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. 3.Parameter verification failed. |
+|  401    | Parameter error. Possible causes:<br>1. Mandatory parameters are left unspecified.<br>2. Incorrect parameter types.<br>3. Parameter verification failed.<br>4. The PixelMap format is not supported. |
 |  501    | Access denied because the resource is occupied by another thread. |
 
 **示例：**
@@ -2945,7 +2945,8 @@ createCroppedAndScaledPixelMap(region: Region, x: number, y: number, level?: Ant
 
 > **说明：**
 >
-> 该接口不会拷贝原图像的EXIF信息。
+> - 该接口不会拷贝原图像的EXIF信息。
+> - 该接口不支持YUV格式的PixelMap。
 
 **系统能力：** SystemCapability.Multimedia.Image.Core
 
@@ -2953,16 +2954,16 @@ createCroppedAndScaledPixelMap(region: Region, x: number, y: number, level?: Ant
 
 | 参数名   | 类型                 | 必填 | 说明                          |
 | -------- | ------------------- | ---- | ----------------------------- |
-| region   | [Region](arkts-apis-image-i.md#region8) | 是   | 裁剪的区域。取值范围不能超过图片的宽和高。单位：像素（px）。 |
+| region   | [Region](arkts-apis-image-i.md#region8) | 是   | 裁剪的区域，必须完全位于当前PixelMap内。单位：像素（px）。 |
 | x        | number | 是   | 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
 | y        | number | 是   | 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
-| level    | [AntiAliasingLevel](arkts-apis-image-e.md#antialiasinglevel12) | 否   | 采用的缩放算法。默认值为AntiAliasingLevel.NONE。该参数对于ASTC格式的PixelMap不生效。 |
+| level    | [AntiAliasingLevel](arkts-apis-image-e.md#antialiasinglevel12) | 否   | 采用的缩放算法。默认值为`AntiAliasingLevel.NONE`。<br>对于ASTC格式的PixelMap，无论传入何值，效果都与传入`AntiAliasingLevel.NONE`时相同。 |
 
 **返回值：**
 
 | 类型           | 说明                        |
 | -------------- | --------------------------- |
-| Promise\<[PixelMap](arkts-apis-image-PixelMap.md)\> | Promise对象，返回裁剪并缩放后的PixelMap。 |
+| Promise\<[PixelMap](arkts-apis-image-PixelMap.md)\> | Promise对象，返回裁剪并缩放后的PixelMap。如果缩放失败（包括缩放倍数无效、缩放后的尺寸过大或内存不足），不返回错误，而是返回已裁剪但未经缩放的PixelMap，其尺寸与`region`指定的裁剪区域相同；错误码表中的错误只在参数校验、创建副本、裁剪等缩放之前的步骤失败时返回。 |
 
 **错误码：**
 
@@ -2970,10 +2971,10 @@ createCroppedAndScaledPixelMap(region: Region, x: number, y: number, level?: Ant
 
 | 错误码ID | 错误信息 |
 | ------- | --------------------------------------------|
-| 7600201 | The PixelMap has been released. |
-| 7600204 | Invalid region. |
+| 7600201 | Unsupported operation. Possible causes:<br>1. The PixelMap has been released.<br>2. The PixelMap is used across threads.<br>3. The number of arguments is invalid, or x, y, or level is invalid. |
+| 7600204 | Invalid region. Possible causes:<br>1. The specified region is invalid or cannot be cropped from the source PixelMap.<br>2. The PixelMap has been locked.<br>3. The crop operation fails, for example because memory allocation for the crop operation fails or pixel format conversion fails. |
 | 7600205 | Unsupported memory format or pixel format. |
-| 7600301 | Memory alloc failed. |
+| 7600301 | Memory allocation, data copying, or size validation failed when creating the copy of the source PixelMap (for example, the byte count exceeds the upper limit, or copying the pixel data fails). |
 
 **示例：**
 
@@ -3007,7 +3008,8 @@ createCroppedAndScaledPixelMapSync(region: Region, x: number, y: number, level?:
 
 > **说明：**
 >
-> 该接口不会拷贝原图像的EXIF信息。
+> - 该接口不会拷贝原图像的EXIF信息。
+> - 该接口不支持YUV格式的PixelMap。
 
 **系统能力：** SystemCapability.Multimedia.Image.Core
 
@@ -3015,16 +3017,16 @@ createCroppedAndScaledPixelMapSync(region: Region, x: number, y: number, level?:
 
 | 参数名   | 类型                 | 必填 | 说明                          |
 | -------- | ------------------- | ---- | ----------------------------- |
-| region   | [Region](arkts-apis-image-i.md#region8) | 是   | 裁剪的区域。取值范围不能超过图片的宽和高。单位：像素（px）。 |
+| region   | [Region](arkts-apis-image-i.md#region8) | 是   | 裁剪的区域，必须完全位于当前PixelMap内。单位：像素（px）。 |
 | x        | number | 是   | 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
 | y        | number | 是   | 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
-| level    | [AntiAliasingLevel](arkts-apis-image-e.md#antialiasinglevel12) | 否   | 采用的缩放算法。默认值为AntiAliasingLevel.NONE。该参数对于ASTC格式的PixelMap不生效。 |
+| level    | [AntiAliasingLevel](arkts-apis-image-e.md#antialiasinglevel12) | 否   | 采用的缩放算法。默认值为`AntiAliasingLevel.NONE`。<br>对于ASTC格式的PixelMap，无论传入何值，效果都与传入`AntiAliasingLevel.NONE`时相同。 |
 
 **返回值：**
 
 | 类型                             | 说明                  |
 | -------------------------------- | --------------------- |
-| [PixelMap](arkts-apis-image-PixelMap.md) | 成功则同步返回裁剪并缩放后的PixelMap对象，失败则抛出异常。 |
+| [PixelMap](arkts-apis-image-PixelMap.md) | 成功则同步返回裁剪并缩放后的PixelMap对象；如果缩放失败（包括缩放倍数无效、缩放后的尺寸过大或内存不足），不抛出异常，而是返回已裁剪但未经缩放的PixelMap，其尺寸与`region`指定的裁剪区域相同；错误码表中的错误只在参数校验、创建副本、裁剪等缩放之前的步骤失败时抛出。 |
 
 **错误码：**
 
@@ -3032,10 +3034,10 @@ createCroppedAndScaledPixelMapSync(region: Region, x: number, y: number, level?:
 
 | 错误码ID | 错误信息 |
 | ------- | --------------------------------------------|
-| 7600201 | The PixelMap has been released. |
-| 7600204 | Invalid region. |
+| 7600201 | Unsupported operation. Possible causes:<br>1. The PixelMap has been released.<br>2. The PixelMap is used across threads.<br>3. The number of arguments is invalid, or x, y, or level is invalid. |
+| 7600204 | Invalid region. Possible causes:<br>1. The specified region is invalid or cannot be cropped from the source PixelMap.<br>2. The PixelMap has been locked.<br>3. The crop operation fails, for example because memory allocation for the crop operation fails or pixel format conversion fails. |
 | 7600205 | Unsupported memory format or pixel format. |
-| 7600301 | Memory alloc failed. |
+| 7600301 | Memory allocation, data copying, or size validation failed when creating the copy of the source PixelMap (for example, the byte count exceeds the upper limit, or copying the pixel data fails). |
 
 **示例：**
 
@@ -3161,6 +3163,7 @@ applyTranslate(x: number, y: number): Promise\<void\>
 >
 > - 平移后的图像尺寸将变为：宽度 = 原宽度 + x，高度 = 原高度 + y。
 > - 如果平移造成图像尺寸扩大，新增的区域（原图范围之外）以空白填充：非[YUV](../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式填充为透明黑色（所有分量为0），YUV格式填充为白色（Y分量为255、UV分量为128）。
+> - 本接口不支持被Y8格式的PixelMap调用。
 
 **起始版本：** 26.0.0
 
@@ -3191,12 +3194,12 @@ applyTranslate(x: number, y: number): Promise\<void\>
 
 | 错误码ID | 错误信息 |
 | ------ | --------------------------------------------|
-| 7600104 | Failed to get image data. Possible cause: Internal data is corrupted. Please check the logs for detailed information. |
+| 7600104 | Failed to get image data. Possible causes:<br>1. Internal data is corrupted. Please check the logs for detailed information.<br>2. The PixelMap format is not supported. |
 | 7600105 | The PixelMap has been released. |
 | 7600106 | The PixelMap has been passed to another thread. |
 | 7600201 | Unsupported operation because the PixelMap is locked. |
-| 7600206 | Invalid parameter. |
-| 7600301 | Failed to allocate memory. Possible causes: 1. The resulting PixelMap size is too large. 2. The system is out of memory. |
+| 7600206 | Invalid parameter. Possible causes:<br>1. x or y is not a finite value in the float range.<br>2. In YUV or ASTC formats, the parameters cause the width or height after translation to be less than or equal to 0.<br>3. In ASTC format, the parameters cause the width or height after translation to be beyond the int32 range.<br>4. In YUV format, x and y are both 0 after the fractional part is discarded, or the width or height after translation exceeds one quarter of the maximum int32 value. |
+| 7600301 | Failed to allocate memory. Possible causes:<br>1. The resulting PixelMap occupies too much memory.<br>2. The system is out of memory.<br>3. In non-YUV, non-ASTC formats, the parameters cause the width or height after translation to be less than or equal to 0, or beyond the int32 range. |
 
 **示例：**
 
@@ -3226,6 +3229,7 @@ applyTranslateSync(x: number, y: number): void
 >
 > - 平移后的图像尺寸将变为：宽度 = 原宽度 + x，高度 = 原高度 + y。
 > - 如果平移造成图像尺寸扩大，新增的区域（原图范围之外）以空白填充：非[YUV](../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式填充为透明黑色（所有分量为0），YUV格式填充为白色（Y分量为255、UV分量为128）。
+> - 本接口不支持被Y8格式的PixelMap调用。
 
 **起始版本：** 26.0.0
 
@@ -3250,12 +3254,12 @@ applyTranslateSync(x: number, y: number): void
 
 | 错误码ID | 错误信息 |
 | ------ | --------------------------------------------|
-| 7600104 | Failed to get image data. Possible cause: Internal data is corrupted. Please check the logs for detailed information. |
+| 7600104 | Failed to get image data. Possible causes:<br>1. Internal data is corrupted. Please check the logs for detailed information.<br>2. The PixelMap format is not supported. |
 | 7600105 | The PixelMap has been released. |
 | 7600106 | The PixelMap has been passed to another thread. |
 | 7600201 | Unsupported operation because the PixelMap is locked. |
-| 7600206 | Invalid parameter. |
-| 7600301 | Failed to allocate memory. Possible causes: 1. The resulting PixelMap size is too large. 2. The system is out of memory. |
+| 7600206 | Invalid parameter. Possible causes:<br>1. x or y is not a finite value in the float range.<br>2. In YUV or ASTC formats, the parameters cause the width or height after translation to be less than or equal to 0.<br>3. In ASTC format, the parameters cause the width or height after translation to be beyond the int32 range.<br>4. In YUV format, x and y are both 0 after the fractional part is discarded, or the width or height after translation exceeds one quarter of the maximum int32 value. |
+| 7600301 | Failed to allocate memory. Possible causes:<br>1. The resulting PixelMap occupies too much memory.<br>2. The system is out of memory.<br>3. In non-YUV, non-ASTC formats, the parameters cause the width or height after translation to be less than or equal to 0, or beyond the int32 range. |
 
 **示例：**
 
@@ -3424,8 +3428,10 @@ applyRotate(angle: number): Promise\<void\>
 
 > **说明：**
 >
-> - 旋转角度入参无限制，超出[0, 360]时将根据圆周360°自动矫正（例如，-100°与260°效果相同）；[YUV](../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式仅支持90°倍数的旋转角。
+> - 非[YUV](../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：旋转角度入参无限制，超出[0, 360]时将以360°为周期自动矫正。例如，-100°与260°效果相同。
+> - YUV格式：仅支持90°整数倍的旋转角，其他角度不做旋转且不返回错误。入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。例如，90.5°按90°旋转，89.9°不做旋转。入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。例如，-90°按270°旋转。入参大于等于360°时不做矫正，因此不会旋转。例如，450°不做旋转。
 > - 当旋转角度不是90°的倍数时，图像的尺寸会扩大为旋转后的外接矩形尺寸，以容纳旋转后的图像内容。例如：正方形图像旋转45°后，输出图像的尺寸（边长）变为原图像的√2倍。
+> - 本接口不支持被Y8格式的PixelMap调用。
 
 **起始版本：** 26.0.0
 
@@ -3455,12 +3461,12 @@ applyRotate(angle: number): Promise\<void\>
 
 | 错误码ID | 错误信息 |
 | ------ | --------------------------------------------|
-| 7600104 | Failed to get image data. Possible cause: Internal data is corrupted. Please check the logs for detailed information. |
+| 7600104 | Failed to get image data. Possible causes:<br>1. Internal data is corrupted. Please check the logs for detailed information.<br>2. The PixelMap format is not supported. |
 | 7600105 | The PixelMap has been released. |
 | 7600106 | The PixelMap has been passed to another thread. |
 | 7600201 | Unsupported operation because the PixelMap is locked. |
-| 7600206 | Invalid parameter. |
-| 7600301 | Failed to allocate memory. Possible causes: 1. The resulting PixelMap size is too large. 2. The system is out of memory. |
+| 7600206 | Invalid parameter. Possible cause: angle is not a finite value in the float range. |
+| 7600301 | Failed to allocate memory. Possible causes:<br>1. The resulting PixelMap occupies too much memory.<br>2. The system is out of memory. |
 
 **示例：**
 
@@ -3487,8 +3493,10 @@ applyRotateSync(angle: number): void
 
 > **说明：**
 >
-> - 旋转角度入参无限制，超出[0, 360]时将根据圆周360°自动矫正（例如，-100°与260°效果相同）；[YUV](../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式仅支持90°倍数的旋转角。
+> - 非[YUV](../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：旋转角度入参无限制，超出[0, 360]时将以360°为周期自动矫正。例如，-100°与260°效果相同。
+> - YUV格式：仅支持90°整数倍的旋转角，其他角度不做旋转且不抛出异常。入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。例如，90.5°按90°旋转，89.9°不做旋转。入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。例如，-90°按270°旋转。入参大于等于360°时不做矫正，因此不会旋转。例如，450°不做旋转。
 > - 当旋转角度不是90°的倍数时，图像的尺寸会扩大为旋转后的外接矩形尺寸，以容纳旋转后的图像内容。例如：正方形图像旋转45°后，输出图像的尺寸（边长）变为原图像的√2倍。
+> - 本接口不支持被Y8格式的PixelMap调用。
 
 **起始版本：** 26.0.0
 
@@ -3512,12 +3520,12 @@ applyRotateSync(angle: number): void
 
 | 错误码ID | 错误信息 |
 | ------ | --------------------------------------------|
-| 7600104 | Failed to get image data. Possible cause: Internal data is corrupted. Please check the logs for detailed information. |
+| 7600104 | Failed to get image data. Possible causes:<br>1. Internal data is corrupted. Please check the logs for detailed information.<br>2. The PixelMap format is not supported. |
 | 7600105 | The PixelMap has been released. |
 | 7600106 | The PixelMap has been passed to another thread. |
 | 7600201 | Unsupported operation because the PixelMap is locked. |
-| 7600206 | Invalid parameter. |
-| 7600301 | Failed to allocate memory. Possible causes: 1. The resulting PixelMap size is too large. 2. The system is out of memory. |
+| 7600206 | Invalid parameter. Possible cause: angle is not a finite value in the float range. |
+| 7600301 | Failed to allocate memory. Possible causes:<br>1. The resulting PixelMap occupies too much memory.<br>2. The system is out of memory. |
 
 **示例：**
 
@@ -3544,7 +3552,8 @@ rotate(angle: number, callback: AsyncCallback\<void>): void
 
 > **说明：**
 >
-> - 旋转角度入参无限制，超出[0, 360]时将根据圆周360°自动矫正（例如，-100°与260°效果相同）；[YUV](../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式仅支持90°倍数的旋转角。
+> - 非[YUV](../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：旋转角度入参无限制，超出[0, 360]时将以360°为周期自动矫正。例如，-100°与260°效果相同。
+> - YUV格式：仅支持90°整数倍的旋转角，其他角度不做旋转且不返回错误。入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。例如，90.5°按90°旋转，89.9°不做旋转。入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。例如，-90°按270°旋转。入参大于等于360°时不做矫正，因此不会旋转。例如，450°不做旋转。
 > - 如果图片旋转的角度不是90的整数倍，旋转后图片的尺寸会发生改变。
 > - 从API版本26.0.0开始，建议使用[applyRotate()](#applyrotate)代替，以获得更完善的异常处理能力。
 
@@ -3586,7 +3595,8 @@ rotate(angle: number): Promise\<void>
 
 > **说明：**
 >
-> - 旋转角度入参无限制，超出[0, 360]时将根据圆周360°自动矫正（例如，-100°与260°效果相同）；[YUV](../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式仅支持90°倍数的旋转角。
+> - 非[YUV](../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：旋转角度入参无限制，超出[0, 360]时将以360°为周期自动矫正。例如，-100°与260°效果相同。
+> - YUV格式：仅支持90°整数倍的旋转角，其他角度不做旋转且不返回错误。入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。例如，90.5°按90°旋转，89.9°不做旋转。入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。例如，-90°按270°旋转。入参大于等于360°时不做矫正，因此不会旋转。例如，450°不做旋转。
 > - 如果图片旋转的角度不是90的整数倍，旋转后图片的尺寸会发生改变。
 > - 从API版本26.0.0开始，建议使用[applyRotate()](#applyrotate)代替，以获得更完善的异常处理能力。
 
@@ -3631,7 +3641,8 @@ rotateSync(angle: number): void
 
 > **说明：**
 >
-> - 旋转角度入参无限制，超出[0, 360]时将根据圆周360°自动矫正（例如，-100°与260°效果相同）；[YUV](../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式仅支持90°倍数的旋转角。
+> - 非[YUV](../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：旋转角度入参无限制，超出[0, 360]时将以360°为周期自动矫正。例如，-100°与260°效果相同。
+> - YUV格式：仅支持90°整数倍的旋转角，其他角度不做旋转且不抛出异常。入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。例如，90.5°按90°旋转，89.9°不做旋转。入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。例如，-90°按270°旋转。入参大于等于360°时不做矫正，因此不会旋转。例如，450°不做旋转。
 > - 如果图片旋转的角度不是90的整数倍，旋转后图片的尺寸会发生改变。
 > - 从API版本26.0.0开始，建议使用[applyRotateSync()](#applyrotatesync)代替，以获得更完善的异常处理能力。
 
@@ -3677,6 +3688,10 @@ applyFlip(horizontal: boolean, vertical: boolean): Promise\<void\>
 
 根据指定的水平或垂直翻转条件对PixelMap进行翻转。使用Promise异步回调。
 
+> **说明：**
+>
+> 本接口不支持被Y8格式的PixelMap调用。
+
 **起始版本：** 26.0.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -3706,7 +3721,7 @@ applyFlip(horizontal: boolean, vertical: boolean): Promise\<void\>
 
 | 错误码ID | 错误信息 |
 | ------ | --------------------------------------------|
-| 7600104 | Failed to get image data. Possible cause: Internal data is corrupted. Please check the logs for detailed information. |
+| 7600104 | Failed to get image data. Possible causes:<br>1. Internal data is corrupted. Please check the logs for detailed information.<br>2. The PixelMap format is not supported. |
 | 7600105 | The PixelMap has been released. |
 | 7600106 | The PixelMap has been passed to another thread. |
 | 7600201 | Unsupported operation because the PixelMap is locked. |
@@ -3737,6 +3752,10 @@ applyFlipSync(horizontal: boolean, vertical: boolean): void
 
 根据指定的水平或垂直翻转条件对PixelMap进行翻转。同步返回结果。
 
+> **说明：**
+>
+> 本接口不支持被Y8格式的PixelMap调用。
+
 **起始版本：** 26.0.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -3760,7 +3779,7 @@ applyFlipSync(horizontal: boolean, vertical: boolean): void
 
 | 错误码ID | 错误信息 |
 | ------ | --------------------------------------------|
-| 7600104 | Failed to get image data. Possible cause: Internal data is corrupted. Please check the logs for detailed information. |
+| 7600104 | Failed to get image data. Possible causes:<br>1. Internal data is corrupted. Please check the logs for detailed information.<br>2. The PixelMap format is not supported. |
 | 7600105 | The PixelMap has been released. |
 | 7600106 | The PixelMap has been passed to another thread. |
 | 7600201 | Unsupported operation because the PixelMap is locked. |
@@ -3926,6 +3945,10 @@ applyCrop(region: Region): Promise\<void\>
 
 根据指定的区域信息对PixelMap进行裁剪。使用Promise异步回调。
 
+> **说明：**
+>
+> 本接口不支持被Y8格式的PixelMap调用。
+
 **起始版本：** 26.0.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -3940,7 +3963,7 @@ applyCrop(region: Region): Promise\<void\>
 
 | 参数名   | 类型                 | 必填 | 说明                                           |
 | -------- | -------------------- | ---- | --------------------------------------------------------------------------------------- |
-| region   | [Region](arkts-apis-image-i.md#region8)   | 是   | 裁剪的区域，区域范围不能超过图片的宽高。单位：像素（px）。              |
+| region   | [Region](arkts-apis-image-i.md#region8)   | 是   | 裁剪的区域，必须完全位于当前PixelMap内。单位：像素（px）。<br>YUV格式下，区域的宽高必须大于等于2×2。              |
 
 **返回值：**
 
@@ -3954,11 +3977,11 @@ applyCrop(region: Region): Promise\<void\>
 
 | 错误码ID | 错误信息 |
 | ------ | --------------------------------------------|
-| 7600104 | Failed to get image data. Possible cause: Internal data is corrupted. Please check the logs for detailed information. |
+| 7600104 | Failed to get image data. Possible causes:<br>1. Internal data is corrupted. Please check the logs for detailed information.<br>2. The PixelMap format is not supported.<br>3. In ASTC format, the specified region is invalid or out of range of the current PixelMap. |
 | 7600105 | The PixelMap has been released. |
 | 7600106 | The PixelMap has been passed to another thread. |
 | 7600201 | Unsupported operation because the PixelMap is locked. |
-| 7600204 | The specified region is invalid or out of range. |
+| 7600204 | In non-ASTC formats, the specified region is invalid or out of the range of the current PixelMap. |
 | 7600301 | Failed to allocate memory. Possible causes: 1. Failed to process pixel data. 2. The system is out of memory. |
 
 **示例：**
@@ -3993,6 +4016,10 @@ applyCropSync(region: Region): void
 
 根据指定的区域信息对PixelMap进行裁剪。同步返回结果。
 
+> **说明：**
+>
+> 本接口不支持被Y8格式的PixelMap调用。
+
 **起始版本：** 26.0.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -4007,7 +4034,7 @@ applyCropSync(region: Region): void
 
 | 参数名   | 类型                 | 必填 | 说明                                           |
 | -------- | -------------------- | ---- | --------------------------------------------------------------------------------------- |
-| region   | [Region](arkts-apis-image-i.md#region8)   | 是   | 裁剪的区域，区域范围不能超过图片的宽高。单位：像素（px）。              |
+| region   | [Region](arkts-apis-image-i.md#region8)   | 是   | 裁剪的区域，必须完全位于当前PixelMap内。单位：像素（px）。<br>YUV格式下，区域的宽高必须大于等于2×2。              |
 
 **错误码：**
 
@@ -4015,11 +4042,11 @@ applyCropSync(region: Region): void
 
 | 错误码ID | 错误信息 |
 | ------ | --------------------------------------------|
-| 7600104 | Failed to get image data. Possible cause: Internal data is corrupted. Please check the logs for detailed information. |
+| 7600104 | Failed to get image data. Possible causes:<br>1. Internal data is corrupted. Please check the logs for detailed information.<br>2. The PixelMap format is not supported.<br>3. In ASTC format, the specified region is invalid or out of range of the current PixelMap. |
 | 7600105 | The PixelMap has been released. |
 | 7600106 | The PixelMap has been passed to another thread. |
 | 7600201 | Unsupported operation because the PixelMap is locked. |
-| 7600204 | The specified region is invalid or out of range. |
+| 7600204 | In non-ASTC formats, the specified region is invalid or out of the range of the current PixelMap. |
 | 7600301 | Failed to allocate memory. Possible causes: 1. Failed to process pixel data. 2. The system is out of memory. |
 
 **示例：**
@@ -4198,7 +4225,7 @@ getColorSpace(): colorSpaceManager.ColorSpaceManager
 | 错误码ID | 错误信息 |
 | -------- | ------------------------------------------ |
 | 62980101 | The image data is abnormal.                |
-| 62980103 | The image data is not supported.           |
+| 62980103 | The image data is not supported. Possible cause: No color space is set for the PixelMap. |
 | 62980115 | Invalid image parameter.                   |
 
 **示例：**

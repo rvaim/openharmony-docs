@@ -2,7 +2,7 @@
 <!--Kit: Distributed Service Kit-->
 <!--Subsystem: DistributedSched-->
 <!--Owner: @jzy_123-->
-<!--Designer: @zhaopeng_gitee-->
+<!--Designer: @zianed-->
 <!--Tester: @Ytt-test-->
 <!--Adviser: @hu-zhiqiang1-->
 
@@ -50,7 +50,7 @@ import { proxyChannelManager } from '@kit.DistributedServiceKit';
 
 openProxyChannel(channelInfo:&nbsp;ChannelInfo):&nbsp;Promise&lt;number&gt;
 
-打开代理通道，使用Promise异步回调。基于ChannelInfo中配置的链路类型和对端设备信息，通过蓝牙BR协议与对端设备协商建立双向数据通道，并返回唯一标识该通道的channelId。适用于手机侧应用需要与穿戴设备侧应用建立双向数据通道的场景，例如消息通知转发等。调用此方法后，必须在不再使用代理通道时调用[closeProxyChannel](#proxychannelmanagercloseproxychannel)关闭通道以释放资源。
+打开代理通道，使用Promise异步回调。基于ChannelInfo中配置的链路类型和对端设备信息，通过蓝牙BR协议与对端设备协商建立双向数据通道，并返回唯一标识该通道的channelId。适用于手机侧应用需要与穿戴设备侧应用建立双向数据通道的场景，例如消息通知转发等。调用此方法后，必须在不再使用代理通道时调用[closeProxyChannel()](#proxychannelmanagercloseproxychannel)关闭通道以释放资源。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -131,7 +131,7 @@ struct Index {
 
 closeProxyChannel(channelId:&nbsp;number):&nbsp;void
 
-关闭已打开的代理通道。适用于手机侧应用不再需要与穿戴设备侧应用通信的场景，例如完成数据同步任务后主动释放通道资源等。此方法必须与[openProxyChannel](#proxychannelmanageropenproxychannel)配对使用，在使用完毕后调用此方法关闭通道以释放资源。关闭通道后，已注册的receiveData和channelStateChange回调将自动取消订阅，正在传输的数据将中断。未及时关闭代理通道可能导致通道资源泄漏。
+关闭已打开的代理通道。适用于手机侧应用不再需要与穿戴设备侧应用通信的场景，例如完成数据同步任务后主动释放通道资源等。此方法必须与[openProxyChannel()](#proxychannelmanageropenproxychannel)配对使用，在使用完毕后调用此方法关闭通道以释放资源。关闭通道后，已注册的receiveData和channelStateChange回调将自动取消订阅，正在传输的数据将中断。未及时关闭代理通道可能导致通道资源泄漏。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -193,7 +193,7 @@ struct Index {
 
 sendData(channelId:&nbsp;number, data:&nbsp;ArrayBuffer):&nbsp;Promise&lt;void&gt;
 
-向对端发送数据，使用Promise异步回调。适用于手机侧应用通过代理通道向穿戴设备侧应用发送指令或数据的场景，例如发送配置更新、通知消息等。必须在[openProxyChannel](#proxychannelmanageropenproxychannel)成功打开代理通道后才能调用此方法发送数据。当代理通道处于不可用状态（如[ChannelState](#channelstate).CHANNEL_WAIT_RESUME、CHANNEL_EXCEPTION_SOFTWARE_FAILED、CHANNEL_BR_NO_PAIRED）时，调用此方法将失败，建议订阅[on('channelStateChange')](#proxychannelmanageronchannelstatechange)事件监测通道状态，在通道不可用时暂停数据发送，通道恢复后继续发送。数据通过已建立的代理通道经蓝牙BR链路传输至对端设备，数据长度最大为4194304字节，超出将返回错误码32390103。
+向对端发送数据，使用Promise异步回调。适用于手机侧应用通过代理通道向穿戴设备侧应用发送指令或数据的场景，例如发送配置更新、通知消息等。必须在[openProxyChannel()](#proxychannelmanageropenproxychannel)成功打开代理通道后才能调用此方法发送数据。当代理通道处于不可用状态（如[ChannelState](#channelstate).CHANNEL_WAIT_RESUME、CHANNEL_EXCEPTION_SOFTWARE_FAILED、CHANNEL_BR_NO_PAIRED）时，调用此方法将失败，建议订阅[on('channelStateChange')](#proxychannelmanageronchannelstatechange)事件监测通道状态，在通道不可用时暂停数据发送，通道恢复后继续发送。数据通过已建立的代理通道经蓝牙BR链路传输至对端设备，数据长度最大为4194304字节，超出将返回错误码32390103。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -268,7 +268,7 @@ struct Index {
 
 on(type:&nbsp;'receiveData', channelId:&nbsp;number, callback:&nbsp;Callback&lt;DataInfo&gt;):&nbsp;void
 
-订阅数据接收事件，使用Callback异步回调。适用于手机侧应用需要持续接收穿戴设备侧应用上报数据的场景，例如接收穿戴设备侧应用数据等。代理模块基于openProxyChannel时配置的对端UUID接收对端数据，将接收到的穿戴设备侧应用数据通过回调传递给订阅者。必须在[openProxyChannel](#proxychannelmanageropenproxychannel)成功打开代理通道后才能订阅数据接收事件。若需代理唤醒手机侧应用进程以接收和处理对端数据，使用前请在module.json5中配置action字段"action.ohos.pull.listener"。订阅后需调用[off('receiveData')](#proxychannelmanageroffreceivedata)取消订阅，避免回调持续触发。
+订阅数据接收事件，使用Callback异步回调。适用于手机侧应用需要持续接收穿戴设备侧应用上报数据的场景，例如接收穿戴设备侧应用数据等。代理模块基于openProxyChannel时配置的对端UUID接收对端数据，将接收到的穿戴设备侧应用数据通过回调传递给订阅者。必须在[openProxyChannel()](#proxychannelmanageropenproxychannel)成功打开代理通道后才能订阅数据接收事件。若需代理唤醒手机侧应用进程以接收和处理对端数据，使用前请在module.json5中配置action字段"action.ohos.pull.listener"。订阅后需调用[off('receiveData')](#proxychannelmanageroffreceivedata)取消订阅，避免回调持续触发。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -331,7 +331,7 @@ struct Index {
 
 off(type:&nbsp;'receiveData', channelId:&nbsp;number, callback?:&nbsp;Callback&lt;DataInfo&gt;):&nbsp;void
 
-取消订阅数据接收事件，不再通过回调接收数据。适用于手机侧应用不再需要接收穿戴设备侧应用数据的场景，例如用户切换到其他功能模块等。必须在[openProxyChannel](#proxychannelmanageropenproxychannel)成功打开代理通道后才能取消订阅。此方法必须与[on('receiveData')](#proxychannelmanageronreceivedata)配对使用，用于取消之前通过on('receiveData')注册的数据接收回调。
+取消订阅数据接收事件，不再通过回调接收数据。适用于手机侧应用不再需要接收穿戴设备侧应用数据的场景，例如用户切换到其他功能模块等。必须在[openProxyChannel()](#proxychannelmanageropenproxychannel)成功打开代理通道后才能取消订阅。此方法必须与[on('receiveData')](#proxychannelmanageronreceivedata)配对使用，用于取消之前通过on('receiveData')注册的数据接收回调。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -392,7 +392,7 @@ struct Index {
 
 on(type:&nbsp;'channelStateChange', channelId:&nbsp;number, callback:&nbsp;Callback&lt;ChannelStateInfo&gt;):&nbsp;void
 
-订阅通道状态事件，使用Callback异步回调。适用于手机侧应用需要实时感知代理通道连接状态的场景，例如监测通道断开后暂停数据发送、通道恢复后自动重试业务等。代理模块实时监控蓝牙BR链路状态变化，当发生连接恢复、异常断连、配对关系删除等事件时通过回调上报ChannelStateInfo。必须在[openProxyChannel](#proxychannelmanageropenproxychannel)成功打开代理通道后才能订阅通道状态事件。订阅后需调用[off('channelStateChange')](#proxychannelmanageroffchannelstatechange)取消订阅，避免回调持续触发。调用[closeProxyChannel](#proxychannelmanagercloseproxychannel)关闭通道后，已注册的channelStateChange回调将自动取消订阅。
+订阅通道状态事件，使用Callback异步回调。适用于手机侧应用需要实时感知代理通道连接状态的场景，例如监测通道断开后暂停数据发送、通道恢复后自动重试业务等。代理模块实时监控蓝牙BR链路状态变化，当发生连接恢复、异常断连、配对关系删除等事件时通过回调上报ChannelStateInfo。必须在[openProxyChannel()](#proxychannelmanageropenproxychannel)成功打开代理通道后才能订阅通道状态事件。订阅后需调用[off('channelStateChange')](#proxychannelmanageroffchannelstatechange)取消订阅，避免回调持续触发。调用[closeProxyChannel()](#proxychannelmanagercloseproxychannel)关闭通道后，已注册的channelStateChange回调将自动取消订阅。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -455,7 +455,7 @@ struct Index {
 
 off(type:&nbsp;'channelStateChange', channelId:&nbsp;number, callback?:&nbsp;Callback&lt;ChannelStateInfo&gt;):&nbsp;void
 
-取消订阅通道状态事件。适用于手机侧应用不再需要监听代理通道连接状态变化的场景，例如用户退出相关业务页面、完成数据传输流程后等。必须在[openProxyChannel](#proxychannelmanageropenproxychannel)成功打开代理通道后才能取消订阅。此方法必须与[on('channelStateChange')](#proxychannelmanageronchannelstatechange)配对使用，用于取消之前通过on('channelStateChange')注册的通道状态回调。
+取消订阅通道状态事件。适用于手机侧应用不再需要监听代理通道连接状态变化的场景，例如用户退出相关业务页面、完成数据传输流程后等。必须在[openProxyChannel()](#proxychannelmanageropenproxychannel)成功打开代理通道后才能取消订阅。此方法必须与[on('channelStateChange')](#proxychannelmanageronchannelstatechange)配对使用，用于取消之前通过on('channelStateChange')注册的通道状态回调。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 

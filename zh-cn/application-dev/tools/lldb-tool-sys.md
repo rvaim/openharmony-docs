@@ -442,4 +442,4 @@ int main() {
 
    user用户只能调试应用，不能调试可执行文件。
 
-- 运行lldb-server，报错`Permission denied`。这一般是由于lldb-server无可执行文件导致的，添加权限即可。
+- 运行lldb-server，报错`Permission denied`。这一般是由于lldb-server无可执行权限导致的，添加权限即可。
