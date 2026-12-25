@@ -831,7 +831,7 @@ static napi_value UpdatePlaceholder(napi_env env, napi_callback_info info)
     placeholderInfo.logicalSize = logicalSize; // 逻辑大小（字节）
 
     // ...
-    // 更新占位符文件元数据（customInfo为NULL时保留原有自定义信息，非NULL时更新）
+    // 更新占位符文件元数据（customInfo为NULL时保留原有自定义信息，非NULL时更新；会清空本地已水合数据）
     auto ret = OH_CloudDisk_UpdatePlaceholder(syncFolderPath, relativePathInfo, placeholderInfo, customInfoPtr);
     if (ret != CLOUD_DISK_OK) {
         LOGE("OH_CloudDisk_UpdatePlaceholder failed, errorCode: %{public}d.", ret);
