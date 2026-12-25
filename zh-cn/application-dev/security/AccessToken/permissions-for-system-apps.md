@@ -9193,6 +9193,20 @@
 **支持设备**：Wearable | TV | Tablet | Phone | PC/2in1 | Car | LiteWearable | Smartlock | Router
 
 **起始版本**：26.0.1
+ 
+## ohos.permission.START_CALL_AI_SERVICE
+ 
+允许系统应用拉起通信智能化服务。
+ 
+**权限级别**：system_basic
+ 
+**授权方式**：系统授权（system_grant）
+ 
+**是否支持证书授权**：true
+ 
+**支持设备**：Tablet | Phone
+ 
+**起始版本**：26.0.0
 
 ## ohos.permission.MUTE_VOIP_CAPTURE
 
