@@ -546,8 +546,8 @@ struct SelectionMenuLongPress {
         this.controller.backward();
         return true;
       }
-    } catch (err) {
-      console.error(`onBackPress failed with error: ${err.code}, ${err.message}`);
+    } catch (error) {
+      console.error('onBackPress failed');
     }
     return false;
   }
@@ -613,6 +613,7 @@ struct WebComponent {
   @State imgUrl: string = '';
   context = this.getUIContext().getHostContext() as common.UIAbilityContext;
 
+  // 拷贝本地路径图片到指定目录
   copyLocalPicToDir(rawfilePath: string, newFileName: string): string {
     try {
       let srcFileDes = this.context.resourceManager.getRawFdSync(rawfilePath);
@@ -622,24 +623,25 @@ struct WebComponent {
       let buf = new ArrayBuffer(bufsize);
       let off = 0;
       let len = 0;
-      let readedLen = 0;
+      let readLen = 0;
       while ((len = fileIo.readSync(srcFileDes.fd, buf, { offset: srcFileDes.offset + off, length: bufsize })) != 0) {
-        readedLen += len;
+        readLen += len;
         fileIo.writeSync(dest.fd, buf, { offset: off, length: len });
         off = off + len;
-        if ((srcFileDes.length - readedLen) < bufsize) {
-          bufsize = srcFileDes.length - readedLen;
+        if ((srcFileDes.length - readLen) < bufsize) {
+          bufsize = srcFileDes.length - readLen;
         }
       }
       fileIo.close(dest.fd);
-      fileIo.close(srcFileDes.fd)
+      fileIo.close(srcFileDes.fd);
       return dest.path;
-    } catch (err) {
-      console.error(`copyLocalPicToDir failed with error: ${err.code}, ${err.message}`);
+    } catch (error) {
+      console.error('copyLocalPicToDir failed: ' + error);
       return '';
     }
   }
 
+  // 拷贝在线资源图片到指定目录
   async copyUrlPicToDir(picUrl: string, newFileName: string): Promise<string> {
     let uri = '';
     let httpRequest = http.createHttp();
@@ -651,8 +653,8 @@ struct WebComponent {
         let writeLen: number = fileIo.writeSync(dest.fd, data.result as ArrayBuffer);
         uri = dest.path;
       }
-    } catch (err) {
-      console.error(`copyUrlPicToDir failed with error: ${err.code}, ${err.message}`);
+    } catch (error) {
+      console.error('copyUrlPicToDir failed: ' + error);
     } finally {
       httpRequest.destroy();
     }
@@ -670,12 +672,14 @@ struct WebComponent {
                 let context = this.context;
                 let phAccessHelper = photoAccessHelper.getPhotoAccessHelper(context);
                 let uri = '';
+                // 判断源路径是本地资源还是在线资源
                 if (this.imgUrl?.includes('rawfile')) {
                   let rawFileName: string = this.imgUrl.substring(this.imgUrl.lastIndexOf('/') + 1);
                   uri = this.copyLocalPicToDir(rawFileName, 'copyFile.png');
                 } else if (this.imgUrl?.includes('http') || this.imgUrl?.includes('https')) {
                   uri = await this.copyUrlPicToDir(this.imgUrl, `onlinePic${systemDateTime.getTime()}.png`);
                 }
+                // 对媒体资源实施修改
                 let assetChangeRequest: photoAccessHelper.MediaAssetChangeRequest =
                   photoAccessHelper.MediaAssetChangeRequest.createImageAssetRequest(context,  uri);
                 await phAccessHelper.applyChanges(assetChangeRequest);
@@ -979,8 +983,8 @@ struct WebComponent {
         this.controller.backward();
         return true;
       }
-    } catch (err) {
-      console.error(`onBackPress failed with error: ${err.code}, ${err.message}`);
+    } catch (error) {
+      console.error('onBackPress failed: ' + error);
     }
     return false;
   }
