@@ -181,10 +181,10 @@ x、y、z分别为三个坐标轴方向的分量，w不是坐标轴分量，其�
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
 | topology | [PrimitiveTopology](#primitivetopology18)| 否 | 是 | 三角形图元的解析方式，默认值为TRIANGLE_LIST。 |
-| vertices | [Vec3](#vec3)[] | 否 | 否 | 模型的顶点数组，使用模型局部坐标系，单位为世界坐标系下的场景单位（比如cm、m、km等），数组长度需大于等于0。 |
-| indices | number[] | 否 | 是 | 顶点索引数组，数组中元素的取值范围大于等于0。默认值为undefined。 |
+| vertices | [Vec3](#vec3)[] | 否 | 否 | 模型的顶点数组，使用模型局部坐标系，单位为世界坐标系下的场景单位（比如cm、m、km等），数组长度需大于0。 |
+| indices | number[] | 否 | 是 | 顶点索引数组，数组中元素的取值范围为[0, vertices数组长度-1]。默认值为undefined。 |
 | normals | [Vec3](#vec3)[] | 否 | 是 | 顶点数组对应的法向量数组，每个法向量需为归一化后的单位向量。默认值为undefined。 |
-| uvs | [Vec2](#vec2)[] | 否 | 是 | 顶点数组对应的UV坐标数组，uv分量的取值范围大于等于0。(0, 0)表示纹理左上角，数组长度需与vertices一致，默认值为undefined。 |
+| uvs | [Vec2](#vec2)[] | 否 | 是 | 顶点数组对应的UV坐标数组，uv分量的取值范围大于等于0。(0, 0)表示纹理左上角，数组长度需与vertices数组长度一致，默认值为undefined。 |
 | colors | [Color](#color)[] | 否 | 是 | 顶点数组对应的颜色数组，默认值为undefined。 |
 
 ## CubeGeometry<sup>18+</sup>
