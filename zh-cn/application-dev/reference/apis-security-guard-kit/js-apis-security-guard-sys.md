@@ -393,7 +393,7 @@ on(type: 'securityEventOccur', securityEventInfo: SecurityEventInfo, callback: C
 - type必须为字符串`'securityEventOccur'`。
 - 参数个数必须为3个。
 - 同一callback重复订阅会被忽略，不会抛错。
-- 订阅成功后需在适当时机调用[off](#securityguardoffsecurityeventoccur)()取消订阅。
+- 订阅成功后需在适当时机调用[off()](#securityguardoffsecurityeventoccur)取消订阅。
 
 **需要权限：** ohos.permission.QUERY_SECURITY_EVENT
 
@@ -667,7 +667,7 @@ async function updatePolicy(): Promise<void> {
 
 ## AuthClientInfo
 
-客户端会话信息，由框架通过[onClientStatusChanged](#onclientstatuschanged)()回调下发给阻断服务提供者。
+客户端会话信息，由框架通过[onClientStatusChanged()](#onclientstatuschanged)回调下发给阻断服务提供者。
 
 **起始版本：** 26.1.0
 
@@ -722,7 +722,7 @@ async function updatePolicy(): Promise<void> {
 
 ## AuthProviderCallback
 
-阻断服务提供者回调接口，在调用[createAuthProvider](#securityguardcreateauthprovider)()时传入。
+阻断服务提供者回调接口，在调用[createAuthProvider()](#securityguardcreateauthprovider)时传入。
 
 **起始版本：** 26.1.0
 
@@ -734,7 +734,7 @@ async function updatePolicy(): Promise<void> {
 
 onClientStatusChanged: (clientInfos: AuthClientInfo[]) => void
 
-客户端会话状态变更时触发。[createAuthProvider](#securityguardcreateauthprovider)()成功后会立即触发一次，下发当前全量客户端列表；后续客户端创建、销毁或订阅变更时再次触发。
+客户端会话状态变更时触发。[createAuthProvider()](#securityguardcreateauthprovider)成功后会立即触发一次，下发当前全量客户端列表；后续客户端创建、销毁或订阅变更时再次触发。
 
 **起始版本：** 26.1.0
 
@@ -778,7 +778,7 @@ let callback: securityGuard.AuthProviderCallback = {
 
 ## AuthProvider
 
-阻断服务提供者类，由[createAuthProvider](#securityguardcreateauthprovider)()工厂函数创建。通过该类实例可请求事件的阻断结果。
+阻断服务提供者类，由[createAuthProvider()](#securityguardcreateauthprovider)工厂函数创建。通过该类实例可请求事件的阻断结果。
 
 **起始版本：** 26.1.0
 
