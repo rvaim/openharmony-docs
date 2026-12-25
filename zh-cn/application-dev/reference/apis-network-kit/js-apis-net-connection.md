@@ -3128,7 +3128,11 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 let netCon: connection.NetConnection = connection.createNetConnection();
 netCon.register((error: BusinessError) => {
-  console.error(`Failed to register.Code:${error.code}, message:${error.message}`);
+	if(error){
+  		console.error(`Failed to register.Code:${error.code}, message:${error.message}`);
+  		return;
+  	}
+    console.info('Succeeded to register');
 });
 ```
 
@@ -3168,7 +3172,11 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 let netCon: connection.NetConnection = connection.createNetConnection();
 netCon.unregister((error: BusinessError) => {
-  console.error(`Failed to unregister.Code:${error.code}, message:${error.message}`);
+	if(error){
+  		console.error(`Failed to unregister.Code:${error.code}, message:${error.message}`);
+        	return;
+       }
+       console.info(''Succeeded to unregister');
 });
 ```
 
