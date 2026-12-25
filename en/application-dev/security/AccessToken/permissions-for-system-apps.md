@@ -6298,6 +6298,8 @@ Allows a system application to start the page for setting privacy protection.
 
 **Certificate-based authorization**: true
 
+**Supported devices**: phones | PCs/2-in-1 devices
+
 **Since**: 18
 
 ## ohos.permission.GET_ANIM_POLICY
@@ -6520,6 +6522,8 @@ Allows a system application to read data from the Peep Protect database.
 
 **Certificate-based authorization**: true
 
+**Supported devices**: phones | PCs/2-in-1 devices
+
 **Since**: 18
 
 ## ohos.permission.WRITE_DLP_HIDE_SWITCH
@@ -6531,6 +6535,8 @@ Allows a system application to write data to the Peep Protect database.
 **Authorization mode**: system_grant
 
 **Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices
 
 **Since**: 18
 
