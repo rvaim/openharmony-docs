@@ -6026,19 +6026,19 @@ import { socket } from '@kit.NetworkKit';
 import { common } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-let localserver: socket.LocalSocketServer = socket.constructLocalSocketServerInstance();
+let server: socket.LocalSocketServer = socket.constructLocalSocketServerInstance();
 let context: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
 let sandboxPath: string = context.filesDir + '/testSocket';
 let addr: socket.LocalAddress = {
   address: sandboxPath
 }
-localserver.on('connect', (connection: socket.LocalSocketConnection) => {
+server.on('connect', (connection: socket.LocalSocketConnection) => {
   console.info("connection clientId: " + connection.clientId);
   // 逻辑处理
-  localserver.close(); // 停止监听
+ server.close(); // 停止监听
   connection.close(); // 关闭当前连接
 });
-localserver.listen(addr).then(() => {
+server.listen(addr).then(() => {
   console.info('listen success');
 }).catch((err: BusinessError) => {
   console.error('listen fail: ' + err.code);
