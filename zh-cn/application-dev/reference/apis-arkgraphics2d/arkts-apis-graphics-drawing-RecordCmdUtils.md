@@ -60,6 +60,7 @@ beginRecording(width: number, height: number): Canvas
 
 ```ts
 import { RenderNode, DrawContext } from '@kit.ArkUI';
+import { drawing } from '@kit.ArkGraphics2D';
 
 class DrawingRenderNode extends RenderNode {
   draw(context : DrawContext) {
