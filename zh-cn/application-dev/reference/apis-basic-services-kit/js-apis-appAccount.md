@@ -424,7 +424,7 @@ removeAccount(name: string): Promise&lt;void&gt;
   import { BusinessError } from '@kit.BasicServicesKit';
 
   try {
-    appAccountManager.removeAccount('Lisi').then(() => {
+    appAccountManager.removeAccount('LiSi').then(() => {
       console.info('removeAccount successfully');
     }).catch((err: BusinessError) => {
       console.error(`removeAccount failed, code is ${err.code}, message is ${err.message}`);
@@ -663,12 +663,16 @@ setDataSyncEnabled(name: string, isEnabled: boolean, callback: AsyncCallback&lt;
   import { BusinessError } from '@kit.BasicServicesKit';
   
   try {
-      appAccountManager.setDataSyncEnabled('ZhangSan', true, (err: BusinessError) => { 
-          console.error(`setDataSyncEnabled err: code is ${err.code}, message is ${err.message}`);
+      appAccountManager.setDataSyncEnabled('ZhangSan', true, (err: BusinessError) => {
+          if (err) {
+              console.error(`setDataSyncEnabled failed, code is ${err.code}, message is ${err.message}`);
+          } else {
+              console.info('setDataSyncEnabled successfully');
+          }
       });
   } catch (e) {
       const err = e as BusinessError;
-      console.error(`setDataSyncEnabled err: code is ${err.code}, message is ${err.message}`);
+      console.error(`setDataSyncEnabled exception: code is ${err.code}, message is ${err.message}`);
   }
   ```
 
@@ -1798,8 +1802,9 @@ setAuthToken(name: string, authType: string, token: string, callback: AsyncCallb
   ```ts
   import { BusinessError } from '@kit.BasicServicesKit';
   
+  let token: string = 'xxxxxx';
   try {
-    appAccountManager.setAuthToken('LiSi', 'getSocialData', 'xxxx', (err: BusinessError) => {
+    appAccountManager.setAuthToken('LiSi', 'getSocialData', token, (err: BusinessError) => {
       if (err) {
         console.error(`setAuthToken failed, code is ${err.code}, message is ${err.message}`);
       } else {
@@ -1850,8 +1855,9 @@ setAuthToken(name: string, authType: string, token: string): Promise&lt;void&gt;
   ```ts
   import { BusinessError } from '@kit.BasicServicesKit';
   
+  let token: string = 'xxxxxx';
   try {
-    appAccountManager.setAuthToken('LiSi', 'getSocialData', 'xxxx').then(() => {
+    appAccountManager.setAuthToken('LiSi', 'getSocialData', token).then(() => {
       console.info('setAuthToken successfully');
     }).catch((err: BusinessError) => {
       console.error(`setAuthToken failed, code is ${err.code}, message is ${err.message}`);
@@ -1896,8 +1902,9 @@ deleteAuthToken(name: string, owner: string, authType: string, token: string, ca
   ```ts
   import { BusinessError } from '@kit.BasicServicesKit';
   
+  let token: string = 'xxxxxx';
   try {
-    appAccountManager.deleteAuthToken('LiSi', 'com.example.accountjsdemo', 'getSocialData', 'xxxxx',
+    appAccountManager.deleteAuthToken('LiSi', 'com.example.accountjsdemo', 'getSocialData', token,
       (err: BusinessError) => {
         if (err) {
           console.error(`deleteAuthToken failed, code is ${err.code}, message is ${err.message}`);
@@ -1950,8 +1957,9 @@ deleteAuthToken(name: string, owner: string, authType: string, token: string): P
   ```ts
   import { BusinessError } from '@kit.BasicServicesKit';
   
+  let token: string = 'xxxxxx';
   try {
-    appAccountManager.deleteAuthToken('LiSi', 'com.example.accountjsdemo', 'getSocialData', 'xxxxx').then(() => {
+    appAccountManager.deleteAuthToken('LiSi', 'com.example.accountjsdemo', 'getSocialData', token).then(() => {
       console.info('deleteAuthToken successfully');
     }).catch((err: BusinessError) => {
       console.error(`deleteAuthToken failed, code is ${err.code}, message is ${err.message}`);
@@ -2397,7 +2405,7 @@ getAuthCallback(sessionId: string, callback: AsyncCallback&lt;AuthCallback&gt;):
           }
           let result: appAccount.AuthResult = {
             account: {
-              name: 'Lisi',
+              name: 'LiSi',
               owner: 'com.example.accountjsdemo',
             },
             tokenInfo: {
@@ -2458,7 +2466,7 @@ getAuthCallback(sessionId: string): Promise&lt;AuthCallback&gt;
         appAccountManager.getAuthCallback(sessionId).then((callback: appAccount.AuthCallback) => {
         let result: appAccount.AuthResult = {
           account: {
-            name: 'Lisi',
+            name: 'LiSi',
             owner: 'com.example.accountjsdemo',
           },
           tokenInfo: {
@@ -3100,16 +3108,6 @@ addAccount(name: string, callback: AsyncCallback&lt;void&gt;): void
 | name     | string                    | 是    | 应用账号的名称。最大长度为512个字符。          |
 | callback | AsyncCallback&lt;void&gt; | 是    | 回调函数。当创建成功时，err为null，否则为错误对象。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.addAccount('WangWu', (err: BusinessError) => { 
-    console.error(`addAccount err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
-
 ### addAccount<sup>(deprecated)</sup>
 
 addAccount(name: string, extraInfo: string, callback: AsyncCallback&lt;void&gt;): void
@@ -3129,16 +3127,6 @@ addAccount(name: string, extraInfo: string, callback: AsyncCallback&lt;void&gt;)
 | name      | string                    | 是    | 应用账号的名称。最大长度为512个字符。                              |
 | extraInfo | string                    | 是    | 额外信息（能转换string类型的其它信息），额外信息不能是应用账号的敏感信息（如应用账号密码、token等）。最大长度为1024个字符。 |
 | callback  | AsyncCallback&lt;void&gt; | 是    | 回调函数。当创建成功时，err为null，否则为错误对象。             |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.addAccount('LiSi', 'token101', (err: BusinessError) => { 
-    console.error(`addAccount err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
 
 ### addAccount<sup>(deprecated)</sup>
 
@@ -3164,18 +3152,6 @@ addAccount(name: string, extraInfo?: string): Promise&lt;void&gt;
 | ------------------- | --------------------- |
 | Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.addAccount('LiSi', 'token101').then(()=> { 
-    console.info('addAccount Success');
-  }).catch((err: BusinessError) => {
-    console.error(`addAccount err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
-
 ### addAccountImplicitly<sup>(deprecated)</sup>
 
 addAccountImplicitly(owner: string, authType: string, options: { [key: string]: any }, callback: AuthenticatorCallback): void
@@ -3197,47 +3173,6 @@ addAccountImplicitly(owner: string, authType: string, options: { [key: string]: 
 | options  | {[key: string]: any}  | 是    | 鉴权所需要的可选项。可选项可根据自己需要设置。 |
 | callback | [AuthenticatorCallback](#authenticatorcallbackdeprecated) | 是    | 认证器回调对象，返回添加结果。         |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  import { Want, common } from '@kit.AbilityKit';
-
-  @Entry
-  @Component
-  struct Index {
-    context = this.getUIContext().getHostContext() as common.UIAbilityContext; // UIAbilityContext
-
-    onResultCallback(code: number, result: Record<string, Object>): void {
-      console.info('resultCode: ' + code);
-      console.info('result: ' + JSON.stringify(result));
-    }
-
-    onRequestRedirectedCallback(request: Want): void {
-      let wantInfo: Want = {
-        deviceId: '',
-        bundleName: 'com.example.accountjsdemo',
-        action: 'ohos.want.action.viewData',
-        entities: ['entity.system.default'],
-      }
-      this.context.startAbility(wantInfo).then(() => {
-        console.info('startAbility successfully');
-      }).catch((err: BusinessError) => {
-        console.error(`startAbility err: code is ${err.code}, message is ${err.message}`);
-      })
-    }
-
-    aboutToAppear(): void {
-      appAccountManager.addAccountImplicitly('com.example.accountjsdemo', 'getSocialData', {}, {
-        onResult: this.onResultCallback,
-        onRequestRedirected: this.onRequestRedirectedCallback
-      });
-    }
-
-    build() {}
-  }
-  ```
-
 ### deleteAccount<sup>(deprecated)</sup>
 
 deleteAccount(name: string, callback: AsyncCallback&lt;void&gt;): void
@@ -3256,16 +3191,6 @@ deleteAccount(name: string, callback: AsyncCallback&lt;void&gt;): void
 | -------- | ------------------------- | ---- | ---------------- |
 | name     | string                    | 是    | 应用账号的名称。最大长度为512个字符。      |
 | callback | AsyncCallback&lt;void&gt; | 是    | 回调函数。当删除成功时，err为null，否则为错误对象。 |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.deleteAccount('ZhaoLiu', (err: BusinessError) => { 
-    console.error(`deleteAccount err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
 
 ### deleteAccount<sup>(deprecated)</sup>
 
@@ -3291,18 +3216,6 @@ deleteAccount(name: string): Promise&lt;void&gt;
 | ------------------ | -------------------- |
 | Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  appAccountManager.deleteAccount('ZhaoLiu').then(() => { 
-    console.info('deleteAccount Success');
-  }).catch((err: BusinessError) => {
-    console.error(`deleteAccount err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
-
 ### disableAppAccess<sup>(deprecated)</sup>
 
 disableAppAccess(name: string, bundleName: string, callback: AsyncCallback&lt;void&gt;): void
@@ -3322,16 +3235,6 @@ disableAppAccess(name: string, bundleName: string, callback: AsyncCallback&lt;vo
 | name       | string                    | 是    | 应用账号的名称。最大长度为512个字符。                  |
 | bundleName | string                    | 是    | 第三方应用的包名。最大长度为512个字符。                         |
 | callback   | AsyncCallback&lt;void&gt; | 是    | 回调函数。当禁止指定第三方应用账号对指定包名称的第三方应用进行访问设置成功时，err为null，否则为错误对象。 |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  appAccountManager.disableAppAccess('ZhangSan', 'com.example.accountjsdemo', (err: BusinessError) => { 
-    console.error(`disableAppAccess err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
 
 ### disableAppAccess<sup>(deprecated)</sup>
 
@@ -3358,18 +3261,6 @@ disableAppAccess(name: string, bundleName: string): Promise&lt;void&gt;
 | ------------------ | -------------------- |
 | Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  appAccountManager.disableAppAccess('ZhangSan', 'com.example.accountjsdemo').then(() => { 
-    console.info('disableAppAccess Success');
-  }).catch((err: BusinessError) => {
-    console.error(`disableAppAccess err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
-
 ### enableAppAccess<sup>(deprecated)</sup>
 
 enableAppAccess(name: string, bundleName: string, callback: AsyncCallback&lt;void&gt;): void
@@ -3389,20 +3280,6 @@ enableAppAccess(name: string, bundleName: string, callback: AsyncCallback&lt;voi
 | name       | string                    | 是    | 应用账号的名称。最大长度为512个字符。                           |
 | bundleName | string                    | 是    | 第三方应用的包名。最大长度为512个字符。                         |
 | callback   | AsyncCallback&lt;void&gt; | 是    | 回调函数。当允许指定第三方应用账号名称对指定包名称的第三方应用进行访问设置成功时，err为null，否则为错误对象。 |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.enableAppAccess('ZhangSan', 'com.example.accountjsdemo', (err: BusinessError) => {
-    if (err) {
-      console.error(`enableAppAccess err: code is ${err.code}, message is ${err.message}`);
-    } else {
-      console.info('enableAppAccess successful.');
-    }
-  });
-  ```
 
 ### enableAppAccess<sup>(deprecated)</sup>
 
@@ -3429,18 +3306,6 @@ enableAppAccess(name: string, bundleName: string): Promise&lt;void&gt;
 | ------------------ | -------------------- |
 | Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.enableAppAccess('ZhangSan', 'com.example.accountjsdemo').then(() => { 
-    console.info('enableAppAccess Success');
-  }).catch((err: BusinessError) => {
-    console.error(`enableAppAccess err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
-
 ### checkAppAccountSyncEnable<sup>(deprecated)</sup>
 
 checkAppAccountSyncEnable(name: string, callback: AsyncCallback&lt;boolean&gt;): void
@@ -3461,20 +3326,6 @@ checkAppAccountSyncEnable(name: string, callback: AsyncCallback&lt;boolean&gt;):
 | -------- | ---------------------------- | ---- | --------------------- |
 | name     | string                       | 是    | 应用账号的名称。最大长度为512个字符。               |
 | callback | AsyncCallback&lt;boolean&gt; | 是    | 回调函数。返回true表示指定应用账号已开启数据同步功能；返回false表示未开启。 |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.checkAppAccountSyncEnable('ZhangSan', (err: BusinessError, result: boolean) => { 
-    if (err) {
-      console.error(`checkAppAccountSyncEnable code: code is ${err.code}, message is ${err.message}`);
-    } else {
-      console.info('checkAppAccountSyncEnable result: ' + result);
-    }
-  });
-  ```
 
 ### checkAppAccountSyncEnable<sup>(deprecated)</sup>
 
@@ -3502,18 +3353,6 @@ checkAppAccountSyncEnable(name: string): Promise&lt;boolean&gt;
 | ---------------------- | --------------------- |
 | Promise&lt;boolean&gt; | Promise对象。返回true表示指定应用账号已开启数据同步功能；返回false表示未开启。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.checkAppAccountSyncEnable('ZhangSan').then((data: boolean) => { 
-    console.info('checkAppAccountSyncEnable, result: ' + data);
-  }).catch((err: BusinessError) => {
-    console.error(`checkAppAccountSyncEnable err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
-
 ### setAccountCredential<sup>(deprecated)</sup>
 
 setAccountCredential(name: string, credentialType: string, credential: string,callback: AsyncCallback&lt;void&gt;): void
@@ -3534,20 +3373,6 @@ setAccountCredential(name: string, credentialType: string, credential: string,ca
 | credentialType | string                    | 是    | 凭据类型。自定义的类型，最大长度为1024个字符。     |
 | credential     | string                    | 是    | 凭据取值。自定义的数据，最大长度为1024个字符。      |
 | callback       | AsyncCallback&lt;void&gt; | 是    | 回调函数。当设置指定应用账号的凭据成功时，err为null，否则为错误对象。 |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.setAccountCredential('ZhangSan', 'credentialType001', 'credential001', (err: BusinessError) => { 
-    if (err) {
-      console.error(`setAccountCredential err: code is ${err.code}, message is ${err.message}`);
-    } else {
-      console.info('setAccountCredential successful.');
-    }
-  });
-  ```
 
 ### setAccountCredential<sup>(deprecated)</sup>
 
@@ -3575,18 +3400,6 @@ setAccountCredential(name: string, credentialType: string, credential: string): 
 | ------------------ | -------------------- |
 | Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.setAccountCredential('ZhangSan', 'credentialType001', 'credential001').then(() => { 
-    console.info('setAccountCredential Success');
-  }).catch((err: BusinessError) => {
-    console.error(`setAccountCredential err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
-
 ### setAccountExtraInfo<sup>(deprecated)</sup>
 
 setAccountExtraInfo(name: string, extraInfo: string, callback: AsyncCallback&lt;void&gt;): void
@@ -3606,20 +3419,6 @@ setAccountExtraInfo(name: string, extraInfo: string, callback: AsyncCallback&lt;
 | name      | string                    | 是    | 应用账号的名称。最大长度为512个字符。         |
 | extraInfo | string                    | 是    | 额外信息（能转换string类型的其它信息），额外信息不能是应用账号的敏感信息（如应用账号密码、token等）。最大长度为1024个字符。 |
 | callback  | AsyncCallback&lt;void&gt; | 是    | 回调函数。当设置成功时，err为null，否则为错误对象。 |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.setAccountExtraInfo('ZhangSan', 'Tk002', (err: BusinessError) => { 
-    if (err) {
-      console.error(`setAccountExtraInfo err: code is ${err.code}, message is ${err.message}`);
-    } else {
-      console.info('setAccountExtraInfo successful.');
-    }
-  });
-  ```
 
 ### setAccountExtraInfo<sup>(deprecated)</sup>
 
@@ -3646,18 +3445,6 @@ setAccountExtraInfo(name: string, extraInfo: string): Promise&lt;void&gt;
 | ------------------ | -------------------- |
 | Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.setAccountExtraInfo('ZhangSan', 'Tk002').then(() => { 
-    console.info('setAccountExtraInfo Success');
-  }).catch((err: BusinessError) => {
-    console.error(`setAccountExtraInfo err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
-
 ### setAppAccountSyncEnable<sup>(deprecated)</sup>
 
 setAppAccountSyncEnable(name: string, isEnable: boolean, callback: AsyncCallback&lt;void&gt;): void
@@ -3679,20 +3466,6 @@ setAppAccountSyncEnable(name: string, isEnable: boolean, callback: AsyncCallback
 | name     | string                    | 是    | 应用账号的名称。最大长度为512个字符。                  |
 | isEnable | boolean                   | 是    | 是否开启数据同步。true表示开启数据同步，false表示关闭数据同步。   |
 | callback | AsyncCallback&lt;void&gt; | 是    | 回调函数。当开启或禁止成功时，err为null，否则为错误对象。 |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.setAppAccountSyncEnable('ZhangSan', true, (err: BusinessError) => {
-    if (err) {
-      console.error(`setAppAccountSyncEnable err: code is ${err.code}, message is ${err.message}`);
-    } else {
-      console.info('setAppAccountSyncEnable successful.');
-    }
-  });
-  ```
 
 ### setAppAccountSyncEnable<sup>(deprecated)</sup>
 
@@ -3721,18 +3494,6 @@ setAppAccountSyncEnable(name: string, isEnable: boolean): Promise&lt;void&gt;
 | ------------------ | -------------------- |
 | Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.setAppAccountSyncEnable('ZhangSan', true).then(() => { 
-    console.info('setAppAccountSyncEnable Success');
-  }).catch((err: BusinessError) => {
-    console.error(`setAppAccountSyncEnable err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
-
 ### setAssociatedData<sup>(deprecated)</sup>
 
 setAssociatedData(name: string, key: string, value: string, callback: AsyncCallback&lt;void&gt;): void
@@ -3753,20 +3514,6 @@ setAssociatedData(name: string, key: string, value: string, callback: AsyncCallb
 | key      | string                    | 是    | 关联数据的键名。最大长度为1024个字符。          |
 | value    | string                    | 是    | 关联数据的取值。最大长度为1024个字符。          |
 | callback | AsyncCallback&lt;void&gt; | 是    | 回调函数。当设置与此应用账号关联的数据成功时，err为null，否则为错误对象。 |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.setAssociatedData('ZhangSan', 'k001', 'v001', (err: BusinessError) => {
-    if (err) {
-      console.error(`setAssociatedData err: code is ${err.code}, message is ${err.message}`);
-    } else {
-      console.info('setAssociatedData successful.');
-    }
-  });
-  ```
 
 ### setAssociatedData<sup>(deprecated)</sup>
 
@@ -3794,18 +3541,6 @@ setAssociatedData(name: string, key: string, value: string): Promise&lt;void&gt;
 | ------------------ | -------------------- |
 | Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.setAssociatedData('ZhangSan', 'k001', 'v001').then(() => { 
-    console.info('setAssociatedData Success');
-  }).catch((err: BusinessError) => {
-    console.error(`setAssociatedData err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
-
 ### getAllAccessibleAccounts<sup>(deprecated)</sup>
 
 getAllAccessibleAccounts(callback: AsyncCallback&lt;Array&lt;AppAccountInfo&gt;&gt;): void
@@ -3825,20 +3560,6 @@ getAllAccessibleAccounts(callback: AsyncCallback&lt;Array&lt;AppAccountInfo&gt;&
 | 参数名      | 类型                                       | 必填   | 说明        |
 | -------- | ---------------------------------------- | ---- | --------- |
 | callback | AsyncCallback&lt;Array&lt;[AppAccountInfo](#appaccountinfo)&gt;&gt; | 是    | 回调函数。当查询成功时，err为null，data为获取到的应用账号信息列表；否则为错误对象。 |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.getAllAccessibleAccounts((err: BusinessError, data: appAccount.AppAccountInfo[])=>{
-    if (err) {
-      console.error(`getAllAccessibleAccounts err: code is ${err.code}, message is ${err.message}`);
-    } else {
-      console.info('getAllAccessibleAccounts data: ' + JSON.stringify(data));
-    }
-  });
-  ```
 
 ### getAllAccessibleAccounts<sup>(deprecated)</sup>
 
@@ -3860,18 +3581,6 @@ getAllAccessibleAccounts(): Promise&lt;Array&lt;AppAccountInfo&gt;&gt;
 | ---------------------------------------- | --------------------- |
 | Promise&lt;Array&lt;[AppAccountInfo](#appaccountinfo)&gt;&gt; | Promise对象，返回全部应用已授权账号信息对象。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.getAllAccessibleAccounts().then((data: appAccount.AppAccountInfo[]) => { 
-    console.info('getAllAccessibleAccounts: ' + data);
-  }).catch((err: BusinessError) => {
-    console.error(`getAllAccessibleAccounts err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
-
 ### getAllAccounts<sup>(deprecated)</sup>
 
 getAllAccounts(owner: string, callback: AsyncCallback&lt;Array&lt;AppAccountInfo&gt;&gt;): void
@@ -3892,21 +3601,6 @@ getAllAccounts(owner: string, callback: AsyncCallback&lt;Array&lt;AppAccountInfo
 | -------- | ---------------------------------------- | ---- | --------- |
 | owner    | string                                   | 是    | 应用账号所有者的包名。最大长度为1024个字符。    |
 | callback | AsyncCallback&lt;Array&lt;[AppAccountInfo](#appaccountinfo)&gt;&gt; | 是    | 回调函数。当获取成功时，err为null，data为应用账号信息列表；否则为错误对象。 |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  const selfBundle = 'com.example.actsgetallaaccounts';
-  appAccountManager.getAllAccounts(selfBundle, (err: BusinessError, data: appAccount.AppAccountInfo[])=>{
-    if (err) {
-      console.error(`getAllAccounts err: code is ${err.code}, message is ${err.message}`);
-    } else {
-      console.info('getAllAccounts data:' + JSON.stringify(data));
-    }
-  });
-  ```
 
 ### getAllAccounts<sup>(deprecated)</sup>
 
@@ -3934,19 +3628,6 @@ getAllAccounts(owner: string): Promise&lt;Array&lt;AppAccountInfo&gt;&gt;
 | ---------------------------------------- | --------------------- |
 | Promise&lt;Array&lt;[AppAccountInfo](#appaccountinfo)&gt;&gt; | Promise对象，返回指定应用全部账号信息对象。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  const selfBundle = 'com.example.actsgetallaaccounts';
-  appAccountManager.getAllAccounts(selfBundle).then((data: appAccount.AppAccountInfo[]) => { 
-    console.info('getAllAccounts: ' + data);
-  }).catch((err: BusinessError) => {
-    console.error(`getAllAccounts err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
-
 ### getAccountCredential<sup>(deprecated)</sup>
 
 getAccountCredential(name: string, credentialType: string, callback: AsyncCallback&lt;string&gt;): void
@@ -3966,20 +3647,6 @@ getAccountCredential(name: string, credentialType: string, callback: AsyncCallba
 | name           | string                      | 是    | 应用账号的名称。最大长度为512个字符。        |
 | credentialType | string                      | 是    | 凭据类型。自定义的类型，最大长度为1024个字符。 |
 | callback       | AsyncCallback&lt;string&gt; | 是    | 回调函数。当获取凭据成功时，err为null，data为指定应用账号的凭据；否则为错误对象。 |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.getAccountCredential('ZhangSan', 'credentialType001', (err: BusinessError, result: string) => { 
-    if (err) {
-      console.error(`getAccountCredential err: code is ${err.code}, message is ${err.message}`);
-    } else {
-      console.info('getAccountCredential result: ' + result);
-    }
-  });
-  ```
 
 ### getAccountCredential<sup>(deprecated)</sup>
 
@@ -4006,18 +3673,6 @@ getAccountCredential(name: string, credentialType: string): Promise&lt;string&gt
 | -------------------- | -------------------- |
 | Promise&lt;string&gt; | Promise对象，返回指定应用账号的凭据。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.getAccountCredential('ZhangSan', 'credentialType001').then((data: string) => { 
-    console.info('getAccountCredential, result: ' + data);
-  }).catch((err: BusinessError) => {
-    console.error(`getAccountCredential err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
-
 ### getAccountExtraInfo<sup>(deprecated)</sup>
 
 getAccountExtraInfo(name: string, callback: AsyncCallback&lt;string&gt;): void
@@ -4036,20 +3691,6 @@ getAccountExtraInfo(name: string, callback: AsyncCallback&lt;string&gt;): void
 | -------- | --------------------------- | ---- | --------------- |
 | name     | string                      | 是    | 应用账号的名称。最大长度为512个字符。         |
 | callback | AsyncCallback&lt;string&gt; | 是    | 回调函数。当获取此应用账号的额外信息成功时，err为null，data返回此应用账号的额外信息对象；否则为错误对象。 |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.getAccountExtraInfo('ZhangSan', (err: BusinessError, result: string) => { 
-    if (err) {
-      console.error(`getAccountExtraInfo err: code is ${err.code}, message is ${err.message}`);
-    } else {
-      console.info('getAccountExtraInfo result: ' + result);
-    }
-  });
-  ```
 
 ### getAccountExtraInfo<sup>(deprecated)</sup>
 
@@ -4075,18 +3716,6 @@ getAccountExtraInfo(name: string): Promise&lt;string&gt;
 | -------------------- | -------------------- |
 | Promise&lt;string&gt; | Promise对象，返回指定应用账号的额外信息。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.getAccountExtraInfo('ZhangSan').then((data: string) => { 
-    console.info('getAccountExtraInfo, result: ' + data);
-  }).catch((err: BusinessError) => {
-    console.error(`getAccountExtraInfo err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
-
 ### getAssociatedData<sup>(deprecated)</sup>
 
 getAssociatedData(name: string, key: string, callback: AsyncCallback&lt;string&gt;): void
@@ -4106,20 +3735,6 @@ getAssociatedData(name: string, key: string, callback: AsyncCallback&lt;string&g
 | name     | string                      | 是    | 应用账号的名称。最大长度为512个字符。           |
 | key      | string                      | 是    | 关联数据的键名。最大长度为1024个字符。         |
 | callback | AsyncCallback&lt;string&gt; | 是    | 回调函数。当获取成功时，err为null，data为关联数据的取值；否则为错误对象。 |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.getAssociatedData('ZhangSan', 'k001', (err: BusinessError, result: string) => { 
-    if (err) {
-      console.error(`getAssociatedData err: code is ${err.code}, message is ${err.message}`);
-    } else {
-      console.info('getAssociatedData result: ' + result);
-    }
-  });
-  ```
 
 ### getAssociatedData<sup>(deprecated)</sup>
 
@@ -4146,18 +3761,6 @@ getAssociatedData(name: string, key: string): Promise&lt;string&gt;
 | -------------------- | -------------------- |
 | Promise&lt;string&gt; | Promise对象，返回关联数据的取值。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.getAssociatedData('ZhangSan', 'k001').then((data: string) => { 
-    console.info('getAssociatedData: ' + data);
-  }).catch((err: BusinessError) => {
-    console.error(`getAssociatedData err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
-
 ### on('change')<sup>(deprecated)</sup>
 
 on(type: 'change', owners: Array&lt;string&gt;, callback: Callback&lt;Array&lt;AppAccountInfo&gt;&gt;): void
@@ -4178,23 +3781,6 @@ on(type: 'change', owners: Array&lt;string&gt;, callback: Callback&lt;Array&lt;A
 | owners   | Array&lt;string&gt;                      | 是    | 应用账号所有者的包名列表。                      |
 | callback | Callback&lt;Array&lt;[AppAccountInfo](#appaccountinfo)&gt;&gt; | 是    | 需要注册的回调函数，返回信息发生变更的应用账号列表。           |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  function changeOnCallback(data: appAccount.AppAccountInfo[]): void {
-    console.info('receive change data:' + JSON.stringify(data));
-  }
-
-  try {
-    appAccountManager.on('change', ['com.example.actsaccounttest'], changeOnCallback);
-  } catch (e) {
-    const err = e as BusinessError;
-    console.error(`on accountOnOffDemo code is ${err.code}, message is ${err.message}`);
-  }
-  ```
-
 ### off('change')<sup>(deprecated)</sup>
 
 off(type: 'change', callback?: Callback&lt;Array&lt;AppAccountInfo&gt;&gt;): void
@@ -4213,26 +3799,6 @@ off(type: 'change', callback?: Callback&lt;Array&lt;AppAccountInfo&gt;&gt;): voi
 | -------- | -------------------------------- | ---- | ------------ |
 | type     | 'change'                         | 是    | 事件回调类型，支持的事件为'change'，当账号所有者更新账号信息时，触发该事件。    |
 | callback | Callback&lt;Array&lt;[AppAccountInfo](#appaccountinfo)&gt;&gt; | 否    | 需要注销的回调函数，默认为空，表示取消该类型事件的所有回调。 |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  function changeOnCallback(data: appAccount.AppAccountInfo[]): void {
-    console.info('receive change data: ' + JSON.stringify(data));
-    appAccountManager.off('change', () => {
-      console.info('off finish');
-    })
-  }
-
-  try {
-    appAccountManager.on('change', ['com.example.actsaccounttest'], changeOnCallback);
-  } catch (e) {
-    const err = e as BusinessError;
-    console.error(`on accountOnOffDemo err: code is ${err.code}, message is ${err.message}`);
-  }
-  ```
 
 ### authenticate<sup>(deprecated)</sup>
 
@@ -4256,47 +3822,6 @@ authenticate(name: string, owner: string, authType: string, options: { [key: str
 | options  | {[key: string]: any}  | 是    | 鉴权所需的可选项。       |
 | callback | [AuthenticatorCallback](#authenticatorcallbackdeprecated) | 是    | 回调对象，返回鉴权结果。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  import { Want, common } from '@kit.AbilityKit';
-
-  @Entry
-  @Component
-  struct Index {
-    context = this.getUIContext().getHostContext() as common.UIAbilityContext; // UIAbilityContext
-
-    onResultCallback(code: number, result: Record<string, Object>): void {
-      console.info('resultCode: ' + code);
-      console.info('result: ' + JSON.stringify(result));
-    }
-
-    onRequestRedirectedCallback(request: Want): void {
-      let wantInfo: Want = {
-        deviceId: '',
-        bundleName: 'com.example.accountjsdemo',
-        action: 'ohos.want.action.viewData',
-        entities: ['entity.system.default'],
-      }
-      this.context.startAbility(wantInfo).then(() => {
-        console.info('startAbility successfully');
-      }).catch((err: BusinessError) => {
-        console.error(`startAbility err: code is ${err.code}, message is ${err.message}`);
-      })
-    }
-
-    aboutToAppear(): void {
-      appAccountManager.authenticate('LiSi', 'com.example.accountjsdemo', 'getSocialData', {}, {
-        onResult: this.onResultCallback,
-        onRequestRedirected: this.onRequestRedirectedCallback
-      });
-    }
-
-    build() {}
-  }
-  ```
-
 ### getOAuthToken<sup>(deprecated)</sup>
 
 getOAuthToken(name: string, owner: string, authType: string, callback: AsyncCallback&lt;string&gt;): void
@@ -4317,21 +3842,6 @@ getOAuthToken(name: string, owner: string, authType: string, callback: AsyncCall
 | owner    | string                      | 是    | 应用账号所有者的包名。最大长度为1024个字符。 |
 | authType | string                      | 是    | 鉴权类型。自定义数据，最大长度为1024个字符。       |
 | callback | AsyncCallback&lt;string&gt; | 是    | 回调函数。当获取成功时，err为null，data为授权令牌值；否则为错误对象。   |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.getOAuthToken('LiSi', 'com.example.accountjsdemo', 'getSocialData',
-    (err: BusinessError, data: string) => {
-      if (err) {
-        console.error(`getOAuthToken err: code is ${err.code}, message is ${err.message}`);
-      } else {
-        console.info('getOAuthToken token: ' + data);
-      }
-    });
-  ```
 
 ### getOAuthToken<sup>(deprecated)</sup>
 
@@ -4359,18 +3869,6 @@ getOAuthToken(name: string, owner: string, authType: string): Promise&lt;string&
 | --------------------- | --------------------- |
 | Promise&lt;string&gt; | Promise对象，返回授权令牌。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.getOAuthToken('LiSi', 'com.example.accountjsdemo', 'getSocialData').then((data: string) => {
-    console.info('getOAuthToken token: ' + data);
-  }).catch((err: BusinessError) => {
-    console.error(`getOAuthToken err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
-
 ### setOAuthToken<sup>(deprecated)</sup>
 
 setOAuthToken(name: string, authType: string, token: string, callback: AsyncCallback&lt;void&gt;): void
@@ -4391,20 +3889,6 @@ setOAuthToken(name: string, authType: string, token: string, callback: AsyncCall
 | authType | string                    | 是    | 鉴权类型。自定义数据，最大长度为1024个字符。    |
 | token    | string                    | 是    | 授权令牌。最大长度为1024个字符。 |
 | callback | AsyncCallback&lt;void&gt; | 是    | 回调函数。当设置成功时，err为null；否则为错误对象。 |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.setOAuthToken('LiSi', 'getSocialData', 'xxxx', (err: BusinessError) => {
-    if (err) {
-      console.error(`setOAuthToken err: code is ${err.code}, message is ${err.message}`);
-    } else {
-      console.info('setOAuthToken successful.');
-    }
-  });
-  ```
 
 ### setOAuthToken<sup>(deprecated)</sup>
 
@@ -4432,18 +3916,6 @@ setOAuthToken(name: string, authType: string, token: string): Promise&lt;void&gt
 | ------------------- | --------------------- |
 | Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.setOAuthToken('LiSi', 'getSocialData', 'xxxx').then(() => {
-    console.info('setOAuthToken successfully');
-  }).catch((err: BusinessError) => {
-    console.error(`setOAuthToken err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
-
 ### deleteOAuthToken<sup>(deprecated)</sup>
 
 deleteOAuthToken(name: string, owner: string, authType: string, token: string, callback: AsyncCallback&lt;void&gt;): void
@@ -4465,21 +3937,6 @@ deleteOAuthToken(name: string, owner: string, authType: string, token: string, c
 | authType | string                    | 是    | 鉴权类型。自定义数据，最大长度为1024个字符。        |
 | token    | string                    | 是    | 授权令牌。最大长度为1024个字符。 |
 | callback | AsyncCallback&lt;void&gt; | 是    | 回调函数。当删除成功时，err为null；否则为错误对象。     |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.deleteOAuthToken('LiSi', 'com.example.accountjsdemo', 'getSocialData', 'xxxxx',
-    (err: BusinessError) => {
-      if (err) {
-        console.error(`deleteOAuthToken err: code is ${err.code}, message is ${err.message}`);
-      } else {
-        console.info('deleteOAuthToken successful.');
-      }
-    });
-  ```
 
 ### deleteOAuthToken<sup>(deprecated)</sup>
 
@@ -4508,18 +3965,6 @@ deleteOAuthToken(name: string, owner: string, authType: string, token: string): 
 | ------------------- | --------------------- |
 | Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.deleteOAuthToken('LiSi', 'com.example.accountjsdemo', 'getSocialData', 'xxxxx').then(() => {
-    console.info('deleteOAuthToken successfully');
-  }).catch((err: BusinessError) => {
-    console.error(`deleteOAuthToken err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
-
 ### setOAuthTokenVisibility<sup>(deprecated)</sup>
 
 setOAuthTokenVisibility(name: string, authType: string, bundleName: string, isVisible: boolean, callback: AsyncCallback&lt;void&gt;): void
@@ -4541,21 +3986,6 @@ setOAuthTokenVisibility(name: string, authType: string, bundleName: string, isVi
 | bundleName | string                    | 是    | 被设置可见性的应用包名。最大长度为512个字符。              |
 | isVisible  | boolean                   | 是    | 是否可见。true表示可见，false表示不可见。 |
 | callback   | AsyncCallback&lt;void&gt; | 是    | 回调函数。当设置成功时，err为null；否则为错误对象。                  |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.setOAuthTokenVisibility('LiSi', 'getSocialData', 'com.example.accountjsdemo', true,
-    (err: BusinessError) => {
-      if (err) {
-        console.error(`setOAuthTokenVisibility err: code is ${err.code}, message is ${err.message}`);
-      } else {
-        console.info('setOAuthTokenVisibility successful.');
-      }
-    });
-  ```
 
 ### setOAuthTokenVisibility<sup>(deprecated)</sup>
 
@@ -4584,18 +4014,6 @@ setOAuthTokenVisibility(name: string, authType: string, bundleName: string, isVi
 | ------------------- | --------------------- |
 | Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.setOAuthTokenVisibility('LiSi', 'getSocialData', 'com.example.accountjsdemo', true).then(() => {
-    console.info('setOAuthTokenVisibility successfully');
-  }).catch((err: BusinessError) => {
-    console.error(`setOAuthTokenVisibility err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
-
 ### checkOAuthTokenVisibility<sup>(deprecated)</sup>
 
 checkOAuthTokenVisibility(name: string, authType: string, bundleName: string, callback: AsyncCallback&lt;boolean&gt;): void
@@ -4616,21 +4034,6 @@ checkOAuthTokenVisibility(name: string, authType: string, bundleName: string, ca
 | authType   | string                       | 是    | 鉴权类型。自定义数据，最大长度为1024个字符。       |
 | bundleName | string                       | 是    | 检查可见性的应用包名。最大长度为512个字符。 |
 | callback   | AsyncCallback&lt;boolean&gt; | 是    | 回调函数。当检查成功时，err为null，data为true表示可见，data为false表示不可见；否则为错误对象。    |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.checkOAuthTokenVisibility('LiSi', 'getSocialData', 'com.example.accountjsdemo',
-    (err: BusinessError, data: boolean) => {
-      if (err) {
-        console.error(`checkOAuthTokenVisibility err: code is ${err.code}, message is ${err.message}`);
-      } else {
-        console.info('checkOAuthTokenVisibility isVisible: ' + data);
-      }
-    });
-  ```
 
 ### checkOAuthTokenVisibility<sup>(deprecated)</sup>
 
@@ -4658,19 +4061,6 @@ checkOAuthTokenVisibility(name: string, authType: string, bundleName: string): P
 | ---------------------- | --------------------- |
 | Promise&lt;boolean&gt; | Promise对象。返回true表示指定鉴权类型的OAuth令牌对特定应用的可见，返回false表示不可见。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.checkOAuthTokenVisibility('LiSi', 'getSocialData', 'com.example.accountjsdemo').then((
-    data: boolean) => {
-    console.info('checkOAuthTokenVisibility isVisible: ' + data);
-  }).catch((err: BusinessError) => {
-    console.error(`checkOAuthTokenVisibility err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
-
 ### getAllOAuthTokens<sup>(deprecated)</sup>
 
 getAllOAuthTokens(name: string, owner: string, callback: AsyncCallback&lt;Array&lt;OAuthTokenInfo&gt;&gt;): void
@@ -4690,21 +4080,6 @@ getAllOAuthTokens(name: string, owner: string, callback: AsyncCallback&lt;Array&
 | name     | string                                   | 是    | 应用账号的名称。最大长度为512个字符。    |
 | owner    | string                                   | 是    | 应用账号所有者的包名。最大长度为1024个字符。 |
 | callback | AsyncCallback&lt;Array&lt;[OAuthTokenInfo](#oauthtokeninfodeprecated)&gt;&gt; | 是    | 回调函数。当获取成功时，err为null，data为授权令牌数组；否则为错误对象。    |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.getAllOAuthTokens('LiSi', 'com.example.accountjsdemo',
-    (err: BusinessError, data: appAccount.OAuthTokenInfo[]) => {
-      if (err) {
-        console.error(`getAllOAuthTokens err: code is ${err.code}, message is ${err.message}`);
-      } else {
-        console.info('getAllOAuthTokens data: ' + JSON.stringify(data));
-      }
-    });
-  ```
 
 ### getAllOAuthTokens<sup>(deprecated)</sup>
 
@@ -4731,19 +4106,6 @@ getAllOAuthTokens(name: string, owner: string): Promise&lt;Array&lt;OAuthTokenIn
 | ---------------------------------------- | --------------------- |
 | Promise&lt;Array&lt; [OAuthTokenInfo](#oauthtokeninfodeprecated)&gt;&gt; | Promise对象，返回授权令牌数组。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.getAllOAuthTokens('LiSi', 'com.example.accountjsdemo').then((
-    data: appAccount.OAuthTokenInfo[]) => {
-    console.info('getAllOAuthTokens data: ' + JSON.stringify(data));
-  }).catch((err: BusinessError) => {
-    console.error(`getAllOAuthTokens err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
-
 ### getOAuthList<sup>(deprecated)</sup>
 
 getOAuthList(name: string, authType: string, callback: AsyncCallback&lt;Array&lt;string&gt;&gt;): void
@@ -4763,20 +4125,6 @@ getOAuthList(name: string, authType: string, callback: AsyncCallback&lt;Array&lt
 | name     | string                                   | 是    | 应用账号的名称。最大长度为512个字符。                |
 | authType | string                                   | 是    | 鉴权类型。自定义数据，最大长度为1024个字符。 |
 | callback | AsyncCallback&lt;Array&lt;string&gt;&gt; | 是    | 回调函数。当获取成功时，err为null，data为被授权的包名数组；否则为错误对象。               |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.getOAuthList('LiSi', 'getSocialData', (err: BusinessError, data: string[]) => {
-    if (err) {
-      console.error(`getOAuthList err: code is ${err.code}, message is ${err.message}`);
-    } else {
-      console.info('getOAuthList data: ' + JSON.stringify(data));
-    }
-  });
-  ```
 
 ### getOAuthList<sup>(deprecated)</sup>
 
@@ -4803,18 +4151,6 @@ getOAuthList(name: string, authType: string): Promise&lt;Array&lt;string&gt;&gt;
 | ---------------------------------- | --------------------- |
 | Promise&lt;Array&lt;string&gt;&gt; | Promise对象，返回被授权的包名数组。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.getOAuthList('LiSi', 'getSocialData').then((data: string[]) => {
-    console.info('getOAuthList data: ' + JSON.stringify(data));
-  }).catch((err: BusinessError) => {
-    console.error(`getOAuthList err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
-
 ### getAuthenticatorCallback<sup>(deprecated)</sup>
 
 getAuthenticatorCallback(sessionId: string, callback: AsyncCallback&lt;AuthenticatorCallback&gt;): void
@@ -4833,32 +4169,6 @@ getAuthenticatorCallback(sessionId: string, callback: AsyncCallback&lt;Authentic
 | --------- | ---------------------------------------- | ---- | -------- |
 | sessionId | string                                   | 是    | 鉴权会话的标识。最大长度为1024个字符。 |
 | callback  | AsyncCallback&lt;[AuthenticatorCallback](#authenticatorcallbackdeprecated)&gt; | 是    | 回调函数。当获取鉴权会话的认证器回调函数成功时，err为null，data为认证器回调函数；否则为错误对象。 |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  import { Want, UIAbility, AbilityConstant } from '@kit.AbilityKit';
-
-  export default class EntryAbility extends UIAbility {
-    onCreate(want: Want, param: AbilityConstant.LaunchParam) { // ability 生命周期函数
-      let sessionId: string = want.parameters![appAccount.Constants.KEY_SESSION_ID] as string;
-      appAccountManager.getAuthenticatorCallback(sessionId,
-          (err: BusinessError, callback: appAccount.AuthenticatorCallback) => {
-          if (err.code != appAccount.ResultCode.SUCCESS) {
-              console.error(`getAuthenticatorCallback err: code is ${err.code}, message is ${err.message}`);
-              return;
-          }
-          callback.onResult(appAccount.ResultCode.SUCCESS, {
-            name: 'LiSi',
-            owner: 'com.example.accountjsdemo',
-            authType: 'getSocialData',
-            token: 'xxxxxx'
-          });
-        });
-    }
-  }
-  ```
 
 ### getAuthenticatorCallback<sup>(deprecated)</sup>
 
@@ -4884,30 +4194,6 @@ getAuthenticatorCallback(sessionId: string): Promise&lt;AuthenticatorCallback&gt
 | ------------------------------------ | --------------------- |
 | Promise&lt;[AuthenticatorCallback](#authenticatorcallbackdeprecated)&gt; | Promise对象，返回鉴权会话的认证器回调对象。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  import { Want, UIAbility, AbilityConstant } from '@kit.AbilityKit';
-
-  export default class EntryAbility extends UIAbility {
-    onCreate(want: Want, param: AbilityConstant.LaunchParam) { // ability 生命周期函数
-      let sessionId: string = want.parameters![appAccount.Constants.KEY_SESSION_ID] as string;
-      appAccountManager.getAuthenticatorCallback(sessionId).then((
-        callback: appAccount.AuthenticatorCallback) => {
-        callback.onResult(appAccount.ResultCode.SUCCESS, {
-          name: 'LiSi',
-          owner: 'com.example.accountjsdemo',
-          authType: 'getSocialData',
-          token: 'xxxxxx'
-        });
-      }).catch((err: BusinessError) => {
-        console.error(`getAuthenticatorCallback err: code is ${err.code}, message is ${err.message}`);
-      });
-    }
-  }
-  ```
-
 ### getAuthenticatorInfo<sup>(deprecated)</sup>
 
 getAuthenticatorInfo(owner: string, callback: AsyncCallback&lt;AuthenticatorInfo&gt;): void
@@ -4926,21 +4212,6 @@ getAuthenticatorInfo(owner: string, callback: AsyncCallback&lt;AuthenticatorInfo
 | -------- | -------------------------------------- | ---- | ----------- |
 | owner    | string                                 | 是    | 应用账号所有者的包名。最大长度为1024个字符。 |
 | callback | AsyncCallback&lt;[AuthenticatorInfo](#authenticatorinfo8)&gt; | 是    | 回调函数。当获取成功时，err为null，data为认证器信息对象；否则为错误对象。    |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.getAuthenticatorInfo('com.example.accountjsdemo',
-    (err: BusinessError, data: appAccount.AuthenticatorInfo) => {
-      if (err) {
-        console.error(`getAuthenticatorInfo err: code is ${err.code}, message is ${err.message}`);
-      } else {
-        console.info('getAuthenticatorInfo data: ' + JSON.stringify(data));
-      }
-    });
-  ```
 
 ### getAuthenticatorInfo<sup>(deprecated)</sup>
 
@@ -4965,19 +4236,6 @@ getAuthenticatorInfo(owner: string): Promise&lt;AuthenticatorInfo&gt;
 | 类型                               | 说明                    |
 | -------------------------------- | --------------------- |
 | Promise&lt;[AuthenticatorInfo](#authenticatorinfo8)&gt; | Promise对象，返回指定应用的认证器信息对象。 |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  appAccountManager.getAuthenticatorInfo('com.example.accountjsdemo').then((
-    data: appAccount.AuthenticatorInfo) => { 
-    console.info('getAuthenticatorInfo: ' + JSON.stringify(data));
-  }).catch((err: BusinessError) => {
-    console.error(`getAuthenticatorInfo err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
 
 ## AppAccountInfo
 
@@ -5183,7 +4441,7 @@ onResult: (code: number, result?: AuthResult) =&gt; void
   appAccountManager.getAuthCallback(sessionId).then((callback: appAccount.AuthCallback) => {
     let result: appAccount.AuthResult = {
       account: {
-        name: 'Lisi',
+        name: 'LiSi',
         owner: 'com.example.accountjsdemo',
       },
       tokenInfo: {
@@ -5230,7 +4488,7 @@ onRequestRedirected: (request: Want) =&gt; void
       options: Record<string, Object>, callback: appAccount.AuthCallback) {
       let result: appAccount.AuthResult = {
         account: {
-          name: 'Lisi',
+          name: 'LiSi',
           owner: 'com.example.accountjsdemo',
         },
         tokenInfo: {
@@ -5294,25 +4552,6 @@ onResult: (code: number, result: { [key: string]: any }) =&gt; void
 | code   | number               | 是    | 鉴权结果码。 |
 | result | {[key: string]: any} | 是    | 鉴权结果。  |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let appAccountManager: appAccount.AppAccountManager = appAccount.createAppAccountManager();
-  let sessionId = '1234';
-  appAccountManager.getAuthenticatorCallback(sessionId).then((callback: appAccount.AuthenticatorCallback) => {
-    callback.onResult(appAccount.ResultCode.SUCCESS, {
-      name: 'LiSi',
-      owner: 'com.example.accountjsdemo',
-      authType: 'getSocialData',
-      token: 'xxxxxx'
-    });
-  }).catch((err: BusinessError) => {
-    console.error(`getAuthenticatorCallback err: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
-
 ### onRequestRedirected<sup>(deprecated)</sup>
 
 onRequestRedirected: (request: Want) =&gt; void
@@ -5330,32 +4569,6 @@ onRequestRedirected: (request: Want) =&gt; void
 | 参数名     | 类型   | 必填   | 说明         |
 | ------- | ---- | ---- | ---------- |
 | request | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是    | 用于跳转的请求信息。 |
-
-**示例：**
-
-  ```ts
-  import { Want } from '@kit.AbilityKit';
-
-  class MyAuthenticator extends appAccount.Authenticator {
-    addAccountImplicitly(authType: string, callerBundleName: string,
-      options: Record<string, Object>, callback: appAccount.AuthenticatorCallback) {
-      let want: Want = {
-        bundleName: 'com.example.accountjsdemo',
-        abilityName: 'com.example.accountjsdemo.LoginAbility',
-      };
-      callback.onRequestRedirected(want);
-    }
-
-    authenticate(name: string, authType: string, callerBundleName: string,
-      options: Record<string, Object>, callback: appAccount.AuthenticatorCallback) {
-      callback.onResult(appAccount.ResultCode.SUCCESS, {
-        name: name,
-        authType: authType,
-        token: 'xxxxxx'
-      });
-    }
-  }
-  ```
 
 ## Authenticator<sup>8+</sup>
 
@@ -5553,7 +4766,7 @@ getRemoteObject(): rpc.RemoteObject
       options: Record<string, Object>, callback: appAccount.AuthCallback) {
       let result: appAccount.AuthResult = {
         account: {
-          name: 'Lisi',
+          name: 'LiSi',
           owner: 'com.example.accountjsdemo',
         },
         tokenInfo: {

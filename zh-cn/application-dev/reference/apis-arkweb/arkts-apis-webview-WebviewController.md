@@ -2087,7 +2087,7 @@ zoom(factor: number): void
 | -------- | ------------------------------------------------------------ |
 | 17100001 | Init error. The WebviewController must be associated with a Web component. |
 | 17100004 | Function not enabled.                                         |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed. |
 
 **示例：**
 
@@ -3400,7 +3400,7 @@ scrollTo(x:number, y:number, duration?:number): void
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
 | 17100001 | Init error. The WebviewController must be associated with a Web component. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed. |
 
 **示例：**
 
@@ -3484,7 +3484,7 @@ scrollBy(deltaX:number, deltaY:number,duration?:number): void
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
 | 17100001 | Init error. The WebviewController must be associated with a Web component. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed. |
 
 > **说明：**
 >
@@ -3576,7 +3576,7 @@ scrollByWithResult(deltaX: number, deltaY: number): boolean
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
 | 17100001 | Init error. The WebviewController must be associated with a Web component. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed. |
 
 > **说明：**
 >
@@ -3658,7 +3658,7 @@ slideScroll(vx:number, vy:number): void
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
 | 17100001 | Init error. The WebviewController must be associated with a Web component. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed. |
 
 **示例：**
 
@@ -4124,7 +4124,7 @@ pageUp(top: boolean): void
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
 | 17100001 | Init error. The WebviewController must be associated with a Web component. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 
 **示例：**
 
@@ -4207,7 +4207,7 @@ pageDown(bottom: boolean): void
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
 | 17100001 | Init error. The WebviewController must be associated with a Web component. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 
 **示例：**
 
@@ -6695,7 +6695,7 @@ setScrollable(enable: boolean, type?: ScrollType): void
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed. |
+| 401      | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed. |
 | 17100001 | Init error. The WebviewController must be associated with a Web component. |
 
 **示例：**
@@ -8252,7 +8252,7 @@ struct WebComponent {
 
 webPageSnapshot(info: SnapshotInfo, callback: AsyncCallback\<SnapshotResult>): void
 
-获取网页全量绘制结果。
+获取网页全量绘制结果。使用callback异步回调。
 
 > **说明：**
 >
@@ -9395,7 +9395,7 @@ getPageOffset(): ScrollOffset
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-|  801     | Capability not supported. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 
 **示例：**
 
@@ -11999,7 +11999,6 @@ static setDataDirectorySuffix(suffix: string): void
 
 | 错误码ID | 错误信息 |
 | -------- | ------------------------------------------------------------ |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed. The suffix only supports letters and digits with length 1 to 128. |
 | 17100025 | Engine already initialized. The suffix must be set before the web engine is initialized. |
 | 17100026 | Data directory suffix has already been set. Only one suffix can be set per process. |
 
@@ -12657,7 +12656,7 @@ revokeDevicePermissions(hardwareType: WebHardwareType, origin: string, incognito
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
 | hardwareType | [WebHardwareType](./arkts-apis-webview-e.md#webhardwaretype) | 是 | 硬件设备类型。 |
-| origin | string | 是 | 网站。须符合RFC 6454，最大长度为512；非法或超长时抛出17100011。 |
+| origin | string | 是 | 网站。须符合RFC 6454，最大长度为512个字符；非法或超长时抛出17100011。 |
 | incognito | boolean | 否 | 是否处于隐私模式。<br>- true：处于隐私模式<br>- false：处于普通模式<br>默认值：false。 |
 
 **错误码：**
@@ -12717,7 +12716,7 @@ revokeDevicePermissions(hardwareType: WebHardwareType, origin: string, device: W
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
 | hardwareType | [WebHardwareType](./arkts-apis-webview-e.md#webhardwaretype) | 是 | 硬件设备类型。 |
-| origin | string | 是 | 网站。须符合RFC 6454，最大长度为512；非法或超长时抛出17100011。 |
+| origin | string | 是 | 网站。须符合RFC 6454，最大长度为512个字符；非法或超长时抛出17100011。 |
 | device | [WebDeviceIdentifier](./arkts-apis-webview-i.md#webdeviceidentifier) | 是 | 被撤销权限的设备标识。 |
 | incognito | boolean | 否 | 是否处于隐私模式。<br>- true：处于隐私模式<br>- false：处于普通模式<br>默认值：false。 |
 
@@ -12785,7 +12784,7 @@ setDeviceGuardPolicy(hardwareType: WebHardwareType, policy: WebDeviceGuardPolicy
 | ------ | ---- | ---- | ---- |
 | hardwareType | [WebHardwareType](./arkts-apis-webview-e.md#webhardwaretype) | 是 | 硬件设备类型。 |
 | policy | [WebDeviceGuardPolicy](./arkts-apis-webview-e.md#webdeviceguardpolicy) | 是 | 防护策略。指定origin时可取ASK、BLOCK或DEFAULT；未指定origin（即设置全局策略）时仅可取ASK或BLOCK，取DEFAULT时按ASK处理。 |
-| origin | string | 否 | 网站。须符合RFC 6454，最大长度为512；未指定时设置全局策略，非法或超长时抛出17100011。 |
+| origin | string | 否 | 网站。须符合RFC 6454，最大长度为512个字符；未指定时设置全局策略，非法或超长时抛出17100011。 |
 | incognito | boolean | 否 | 是否处于隐私模式。<br>- true：处于隐私模式<br>- false：处于普通模式<br>默认值：false。 |
 
 **错误码：**
@@ -12868,7 +12867,7 @@ getDeviceGuardPolicy(hardwareType: WebHardwareType, origin?: string, incognito?:
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
 | hardwareType | [WebHardwareType](./arkts-apis-webview-e.md#webhardwaretype) | 是 | 硬件设备类型。 |
-| origin | string | 否 | 网站。须符合RFC 6454，最大长度为512；未指定时查询全局策略，非法或超长时抛出17100011。 |
+| origin | string | 否 | 网站。须符合RFC 6454，最大长度为512个字符；未指定时查询全局策略，非法或超长时抛出17100011。 |
 | incognito | boolean | 否 | 是否处于隐私模式。<br>- true：处于隐私模式<br>- false：处于普通模式<br>默认值：false。 |
 
 **返回值：**

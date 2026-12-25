@@ -527,7 +527,6 @@ const area = { // 没有写明类型 不方便维护
 
 ``` TypeScript
 import { image } from '@kit.ImageKit';
-// ...
 const area: image.PositionArea = { // 写明具体类型
   pixels: new ArrayBuffer(8),
   offset: 0,
@@ -585,8 +584,6 @@ let t: Test = new Test(2);
 ```
 
 **原因**
-
-<!-- @[ts_no_structural_typing_two](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/MigrationFromTypeScriptToArkTS/AdaptationCases/entry/src/main/ets/tsPages/BasicAdaptation.ts) -->    
 
 ``` TypeScript
 class C {
@@ -828,8 +825,6 @@ declare namespace test {
 export default test;
 ```
 
-<!-- @[ts_namespace_app](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/MigrationFromTypeScriptToArkTS/AdaptationCases/entry/src/main/ets/tsPages/app.ets) -->  
-
 ``` TypeScript
 // app.ets
 import test from './test';
@@ -856,8 +851,6 @@ declare namespace Test {
 
 export default Test;
 ```
-
-<!-- @[obtaining_the_type](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/MigrationFromTypeScriptToArkTS/AdaptationCases/entry/src/main/ets/pages/ArkTsNoUntypedObjLiterals.ets) -->
 
 ``` TypeScript
 // app.ets
@@ -1247,11 +1240,10 @@ type OptionsFlags = Record<keyof C, string>
 
 **应用代码**
 
-<!-- @[ts_limited_throw](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/MigrationFromTypeScriptToArkTS/AdaptationCases/entry/src/main/ets/tsPages/BasicAdaptation.ts) -->  
+<!-- @[ts_limited_throw](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/MigrationFromTypeScriptToArkTS/AdaptationCases/entry/src/main/ets/tsPages/BasicAdaptation.ts) -->
 
 ``` TypeScript
 import { BusinessError } from '@kit.BasicServicesKit'
-
 function ThrowError(error: BusinessError) {
   throw error;
 }
@@ -1425,8 +1417,6 @@ declare namespace Test {
 
 export default Test;
 ```
-
-<!-- @[no_spread_ets](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/MigrationFromTypeScriptToArkTS/AdaptationCases/entry/src/main/ets/pages/app.ets) -->  
 
 ``` TypeScript
 // app.ets
@@ -1945,8 +1935,6 @@ foo((value: string) => { console.info(value.toUpperCase()) }, ''); // Cannot rea
 
 **应用代码**
 
-<!-- @[ts_null_undefined_check_two](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/MigrationFromTypeScriptToArkTS/AdaptationCases/entry/src/main/ets/tsPages/BasicAdaptation.ts) -->  
-
 ``` TypeScript
 class Test {
   private value?: string;
@@ -2039,8 +2027,6 @@ let a1: A = foo6(1);
 
 修改变量`a`的类型：`let a: A | null = foo()`。
 
-<!-- @[null_is_not_assignable_to_type1](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/MigrationFromTypeScriptToArkTS/AdaptationCases/entry/src/main/ets/pages/StrictModeCheck.ets) -->  
-
 ``` TypeScript
 class A1 {
   value: number
@@ -2068,8 +2054,6 @@ if (a != null) {
 **建议改法2**
 
 如果确定此处调用`foo`一定返回非空值，可以使用非空断言`!`。
-
-<!-- @[null_is_not_assignable_to_type2](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/MigrationFromTypeScriptToArkTS/AdaptationCases/entry/src/main/ets/pages/StrictModeCheck.ets) -->  
 
 ``` TypeScript
 class A2 {
@@ -2389,8 +2373,6 @@ console.info(getC2Value());
 
 **应用代码**
 
-<!-- @[ts_import_module](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/MigrationFromTypeScriptToArkTS/AdaptationCases/entry/src/main/ets/tsPages/BasicAdaptation.ts) -->  
-
 ``` TypeScript
 import 'module'
 ```
@@ -2458,8 +2440,6 @@ export function foo(): any {
   return null;
 }
 ```
-
-<!-- @[ts_main](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/MigrationFromTypeScriptToArkTS/AdaptationCases/entry/src/main/ets/tsPages/main.ets) -->  
 
 ``` TypeScript
 // main.ets

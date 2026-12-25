@@ -68,11 +68,11 @@ AppStorage中的属性可以被双向同步，并具有不同的功能，比如�
 
 - 当装饰的对象是数组时，可以观察到数组添加、删除、更新数组单元的变化。
 
-- 当装饰的对象是Date时，可以观察到Date整体的赋值，以及通过调用Date的接口`setFullYear`、`setMonth`、`setDate`、`setHours`、`setMinutes`、`setSeconds`、`setMilliseconds`、`setTime`、`setUTCFullYear`、`setUTCMonth`、`setUTCDate`、`setUTCHours`、`setUTCMinutes`、`setUTCSeconds`、`setUTCMilliseconds`更新Date的属性。详见[装饰Date类型变量](#装饰date类型变量)。
+- 当装饰的对象是Date时，可以观察到Date整体的赋值，以及通过调用Date的接口`setFullYear()`、`setMonth()`、`setDate()`、`setHours()`、`setMinutes()`、`setSeconds()`、`setMilliseconds()`、`setTime()`、`setUTCFullYear()`、`setUTCMonth()`、`setUTCDate()`、`setUTCHours()`、`setUTCMinutes()`、`setUTCSeconds()`、`setUTCMilliseconds()`更新Date的属性。详见[装饰Date类型变量](#装饰date类型变量)。
 
-- 当装饰的变量是Map时，可以观察到Map整体的赋值，以及通过调用Map的接口`set`、`clear`、`delete`更新Map的值。详见[装饰Map类型变量](#装饰map类型变量)。
+- 当装饰的变量是Map时，可以观察到Map整体的赋值，以及通过调用Map的接口`set()`、`clear()`、`delete()`更新Map的值。详见[装饰Map类型变量](#装饰map类型变量)。
 
-- 当装饰的变量是Set时，可以观察到Set整体的赋值，以及通过调用Set的接口`add`、`clear`、`delete`更新Set的值。详见[装饰Set类型变量](#装饰set类型变量)。
+- 当装饰的变量是Set时，可以观察到Set整体的赋值，以及通过调用Set的接口`add()`、`clear()`、`delete()`更新Set的值。详见[装饰Set类型变量](#装饰set类型变量)。
 
 **框架行为**
 
@@ -121,11 +121,11 @@ AppStorage中的属性可以被双向同步，并具有不同的功能，比如�
 
 - 当装饰的对象是数组时，可以观察到数组添加、删除、更新数组单元的变化。详见[装饰Array类型变量](#装饰array类型变量)。
 
-- 当装饰的对象是Date时，可以观察到Date整体的赋值，以及通过调用Date的接口`setFullYear`、`setMonth`、`setDate`、`setHours`、`setMinutes`、`setSeconds`、`setMilliseconds`、`setTime`、`setUTCFullYear`、`setUTCMonth`、`setUTCDate`、`setUTCHours`、`setUTCMinutes`、`setUTCSeconds`、`setUTCMilliseconds`更新Date的属性。详见[装饰Date类型变量](#装饰date类型变量)。
+- 当装饰的对象是Date时，可以观察到Date整体的赋值，以及通过调用Date的接口`setFullYear()`、`setMonth()`、`setDate()`、`setHours()`、`setMinutes()`、`setSeconds()`、`setMilliseconds()`、`setTime()`、`setUTCFullYear()`、`setUTCMonth()`、`setUTCDate()`、`setUTCHours()`、`setUTCMinutes()`、`setUTCSeconds()`、`setUTCMilliseconds()`更新Date的属性。详见[装饰Date类型变量](#装饰date类型变量)。
 
-- 当装饰的变量是Map时，可以观察到Map整体的赋值，以及通过调用Map的接口`set`、`clear`、`delete`更新Map的值。详见[装饰Map类型变量](#装饰map类型变量)。
+- 当装饰的变量是Map时，可以观察到Map整体的赋值，以及通过调用Map的接口`set()`、`clear()`、`delete()`更新Map的值。详见[装饰Map类型变量](#装饰map类型变量)。
 
-- 当装饰的变量是Set时，可以观察到Set整体的赋值，以及通过调用Set的接口`add`、`clear`、`delete`更新Set的值。详见[装饰Set类型变量](#装饰set类型变量)。
+- 当装饰的变量是Set时，可以观察到Set整体的赋值，以及通过调用Set的接口`add()`、`clear()`、`delete()`更新Set的值。详见[装饰Set类型变量](#装饰set类型变量)。
 
 **框架行为**
 
@@ -158,9 +158,9 @@ AppStorage中的属性可以被双向同步，并具有不同的功能，比如�
 
 3. AppStorage与[PersistentStorage](arkts-persiststorage.md)以及[Environment](arkts-environment.md)配合使用时，需要注意以下几点：
 
-   (1) 在AppStorage中创建属性后，调用PersistentStorage.[persistProp](../../reference/apis-arkui/arkui-ts/ts-state-management.md#persistprop10)接口时，会使用AppStorage中已存在的值，并覆盖PersistentStorage中的同名属性。因此，建议使用相反的调用顺序。反例可见[在PersistentStorage之前访问AppStorage中的属性](arkts-persiststorage.md#在persistentstorage之前访问appstorage中的属性)。
+   (1) 在AppStorage中创建属性后，调用PersistentStorage.[persistProp()](../../reference/apis-arkui/arkui-ts/ts-state-management.md#persistprop10)接口时，会使用AppStorage中已存在的值，并覆盖PersistentStorage中的同名属性。因此，建议使用相反的调用顺序。反例可见[在PersistentStorage之前访问AppStorage中的属性](arkts-persiststorage.md#在persistentstorage之前访问appstorage中的属性)。
 
-   (2) 如果在AppStorage中已创建属性，再调用Environment.[envProp](../../reference/apis-arkui/arkui-ts/ts-state-management.md#envprop10)创建同名属性，会调用失败。因为AppStorage已有同名属性，Environment环境变量不会再写入AppStorage中，所以建议不要在AppStorage中使用Environment预置环境变量名。
+   (2) 如果在AppStorage中已创建属性，再调用Environment.[envProp()](../../reference/apis-arkui/arkui-ts/ts-state-management.md#envprop10)创建同名属性，会调用失败。因为AppStorage已有同名属性，Environment环境变量不会再写入AppStorage中，所以建议不要在AppStorage中使用Environment预置环境变量名。
 
    ```ts
    AppStorage.setOrCreate('languageCode', 'en');
@@ -839,7 +839,7 @@ export struct TapImage {
 }
 ```
 
-相比借助@StorageLink的双向同步机制实现事件通知，开发者可以使用[emit](../../reference/apis-basic-services-kit/js-apis-emitter.md#emitteremit)订阅某个事件并接收事件回调的方式来减少开销，增强代码的可读性。
+相比借助@StorageLink的双向同步机制实现事件通知，开发者可以使用[emit()](../../reference/apis-basic-services-kit/js-apis-emitter.md#emitteremit)订阅某个事件并接收事件回调的方式来减少开销，增强代码的可读性。
 
 > **说明：**
 >

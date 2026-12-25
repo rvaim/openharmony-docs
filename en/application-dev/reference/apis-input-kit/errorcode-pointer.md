@@ -41,7 +41,7 @@ Internal error of the multimodal input service.
 
 **Possible Causes**
 
-Unexpected errors occurred, such as memory allocation failure, busy thread, and service execution.
+Unexpected errors occurred, such as memory allocation failure, busy thread, and service execution exception.
 
 **Solution**
 

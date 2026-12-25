@@ -178,7 +178,7 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 
 **授权方式**：系统授权（system_grant）
 
-**起始版本**：11
+**起始版本**：10
 
 ## ohos.permission.ACCESS_DDK_HID
 
@@ -515,7 +515,7 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 
 允许应用管控虚拟屏。
 
-获得该权限的应用可以调用虚拟屏相关接口管理虚拟屏，包括创建虚拟屏，使虚拟屏，销毁虚拟屏等。
+获得该权限的应用可以调用虚拟屏相关接口管理虚拟屏，包括创建虚拟屏，使用虚拟屏，销毁虚拟屏等。
 
 <!--RP37--><!--RP37End-->
 
@@ -1838,22 +1838,6 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 **起始版本**：26.1.0
 
-## ohos.permission.CONTROL_COMPONENT
-
-允许应用管理指定组件是否支持被模拟操控。
-
-获取该权限后，应用可将指定组件标记为禁止模拟操控，使其他应用（如智能体应用）无法通过模拟操控操作该组件。
-
-<!--RP119--><!--RP119End-->
-
-**权限级别**：system_basic
-
-**授权方式**：系统授权（system_grant）
-
-**支持设备**：Phone | PC/2in1 | Tablet
-
-**起始版本**：26.1.0
-
 ## ohos.permission.HOOK_INPUT_EVENT
 
 允许应用拦截输入事件。
@@ -1911,3 +1895,33 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 **起始版本**：20
 
 **变更信息**：对于API版本20-26.0.0，权限的开放范围为系统应用；从API版本26.0.1开始，开放范围变更为普通应用。
+
+## ohos.permission.KEEP_BACKGROUND_RUNNING_WHEN_IDLE
+
+允许应用在系统闲置时持续在后台运行。
+
+获取该权限后，应用在闲置状态下可豁免后台功耗管控，持续在后台运行，保证音频播放或定位上报等长时任务不被系统中断。 
+
+<!--RP134--><!--RP134End-->
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**支持设备**：Phone | Tablet
+
+**起始版本**：26.1.0
+
+## ohos.permission.KEEP_BLUETOOTH_ALIVE
+
+允许应用在后台运行时保持蓝牙连接。
+
+<!--RP135--><!--RP135End-->
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**支持设备**：Phone | Tablet
+
+**起始版本**：26.1.0

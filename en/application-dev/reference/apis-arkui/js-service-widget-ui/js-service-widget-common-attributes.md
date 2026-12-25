@@ -21,7 +21,7 @@ Common attributes are used to set component identities and appearance.
 | style | string | - | No| Style declaration of the component.|
 | class | string | - | No| Style class of the component, which is used to refer to a style table.|
 | ref | string | - | No| Reference information of child elements or child components, which is registered with the parent component on **$refs**.|
-| disabled | boolean | false | No| Whether the component is disabled. If it is disabled, it cannot respond to user interaction. The value **true** indicates that the component is disabled, and **false** indicates the oppsite.|
+| disabled | boolean | false | No| Whether the component is disabled. If it is disabled, it cannot respond to user interaction. The value **true** indicates that the component is disabled, and **false** indicates the opposite.|
 | dir | string | auto | No| Component layout mode. Available values are as follows:<br>- **rtl**: right-to-left layout.<br>- **ltr**: left-to-right layout.<br>- **auto**: follows the system language environment.|
 
 

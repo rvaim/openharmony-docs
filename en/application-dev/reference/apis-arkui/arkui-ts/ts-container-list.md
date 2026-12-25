@@ -443,7 +443,7 @@ Sets the speed of the snap animation for list item scrolling. This parameter tak
 
 | Name| Type                                         | Mandatory| Description                                                     |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------------------- |
-| speed  | [ScrollSnapAnimationSpeed](#scrollsnapanimationspeed22) | Yes  | Speed of the snap animation for listing scrolling.<br>Default value: **ScrollSnapAnimationSpeed.NORMAL**|
+| speed  | [ScrollSnapAnimationSpeed](#scrollsnapanimationspeed22) | Yes  | Speed of the snap animation for list scrolling.<br>Default value: **ScrollSnapAnimationSpeed.NORMAL**|
 
 ### enableScrollInteraction<sup>10+</sup>
 

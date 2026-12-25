@@ -1163,7 +1163,7 @@ Applies a foreground color animation to the drag preview. It does not take effec
 | Name  | Type                            | Mandatory| Description                              |
 | -------- | -------------------------------- | ---- | -----------------------------------|
 | options  | [AnimationOptions](#animationoptions11)                | Yes   | Animation options for the foreground color change, which are used to set the animation duration, animation curve, and other effects. |
-| handler  | () => void                         | Yes  | Callback used to change attributes such as the foreground color. |
+| handler  | () => void                         | Yes  | Callback used to change attributes such as the foreground color of the drag preview. |
 
 **Example**
 
@@ -1384,7 +1384,7 @@ Defines callback context information passed to applications during hover detecti
 
 abort(): void
 
-Terminates subsequent hover detection. This API should be called through the **SpringLoadingContext** object in the hover detection callback. This API does not trigger the **CANCEL** state notification, and the application needs to perform state cleanup when executing this API.
+Aborts subsequent hover detection. This API should be called through the **SpringLoadingContext** object in the hover detection callback. This API does not trigger the **CANCEL** state notification, and the application needs to perform state cleanup when executing this API.
 
 **Atomic service API**: This API can be used in atomic services since API version 20.
 

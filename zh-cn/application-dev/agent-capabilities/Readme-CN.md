@@ -14,7 +14,7 @@
   - [申请CLI访问权限](cli-permission-guide.md)
   - [实现CLI调用](cli-invocation-guide.md)
   - 预置CLI命令<!--cli-preset-commands-->
-    - [Ability管理工具（ohos-aa）](cli-command-aa.md)
+    - [Ability管理命令（ohos-aa）](cli-command-aa.md)
     - [查询应用信息命令（public-dump）](cli-public-dump.md)
     - [剪贴板命令（ohos-pasteboard）](cli-command-pasteboard.md)
     - [窗口管理命令（ohos-window）](cli-command-window.md)

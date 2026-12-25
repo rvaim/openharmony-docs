@@ -6570,7 +6570,7 @@ The **attach** API cannot be called concurrently. Concurrent calls may cause the
 | Name       | Type    | Mandatory | Description          |
 | ----------- | ------ | --- | ------------ |
 | fullPath | string | Yes  | Path of the store to be attached. The value cannot be an empty string and can contain a maximum of 1024 bytes.|
-| attachName | string | Yes  | Alias of the attached store, which cannot be a string.|
+| attachName | string | Yes  | Alias of the attached store, which cannot be an empty string.|
 | waitTime | number | No  | Waiting time for attaching a database file, in seconds. <br>Value range: 1 to 300<br>Default value: **2**|
 
 **Return value**
@@ -6643,7 +6643,7 @@ The **attach** API cannot be called concurrently. Concurrent calls may cause the
 | ----------- | ------ | --- | ------------ |
 | context | Context                          | Yes  | Application context.<br>For details about the application context of the FA model, see [Context](../apis-ability-kit/js-apis-inner-app-context.md).<br>For details about the application context of the stage model, see [Context](../apis-ability-kit/js-apis-inner-application-context.md).|
 | config  | [StoreConfig](arkts-apis-data-relationalStore-i.md#storeconfig) | Yes  | Configuration of the RDB store.                               |
-| attachName | string | Yes  | Alias of the attached store, which cannot be a string.|
+| attachName | string | Yes  | Alias of the attached store, which cannot be an empty string.|
 | waitTime | number | No  | Waiting time for attaching a database file, in seconds. <br>Value range: 1 to 300<br>Default value: **2**|
 
 **Return value**
@@ -6754,7 +6754,7 @@ Before calling **detach()**, ensure that all database operations are complete an
 
 | Name       | Type    | Mandatory | Description          |
 | ----------- | ------ | --- | ------------ |
-| attachName | string | Yes  | Alias of the attached store, which cannot be a string.|
+| attachName | string | Yes  | Alias of the attached store, which cannot be an empty string.|
 | waitTime | number | No  | Waiting time for detaching a database, in seconds. <br>Value range: 1 to 300<br>Default value: **2**|
 
 **Return value**

@@ -5,7 +5,7 @@
 <!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=c39b0acb669ffa0cb780f80e1a171507365d0f49 translatedAt=2026-12-07T11:43:01.160Z pushedAt=2026-12-08T02:07:37.725Z nl=1 -->
+<!-- md-trans-meta sourceCommit=d5d3b1fd3ce2f0ef59722d962ab0c64172c6c2de translatedAt=2026-12-23T03:09:01.939Z pushedAt=2026-12-23T06:33:33.765Z nl=1 -->
 
 The **Button** component can be used to create different types of buttons.
 
@@ -362,7 +362,7 @@ Sets the maximum font scale factor for text.
 
 | Name| Type                                         | Mandatory| Description                                         |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------- |
-| scale  | number \| [Resource](ts-types.md#resource) | Yes  | Maximum font scale factor for text.<br>Value range: [1, +∞)<br>**NOTE**<br>A value less than 1 is handled as **1**. Abnormal values are ineffective by default.<br>If this parameter is not configured, the maximum scale for a circular button is 1x, while the maximum scale for capsule-type buttons, standard buttons, and rounded rectangle buttons defaults to the system-defined value.|
+| scale  | number \| [Resource](ts-types.md#resource) | Yes  | Maximum font scale factor for text.<br>Value range: [1, +∞)<br>**NOTE**<br>A value less than 1 is handled as **1**. Abnormal values are ineffective by default.<br>If this parameter is not configured, the maximum scale for a circular button is 1x, while the maximum scale for capsule-type buttons, normal buttons, and rounded rectangle buttons defaults to the system-defined value.|
 
 ## ButtonType
 
@@ -398,7 +398,7 @@ Label text and font style of the button.
 | -------------------- | ------------------------------------------------------------ | ---- | ---- | ------------------------------------------------------------ |
 | overflow             | [TextOverflow](ts-appendix-enums.md#textoverflow)            | No  | Yes  | Display mode when the label text is too long. Text is clipped at the transition between words. For example, English text is clipped by word as the minimum unit. To clip text in the middle of a word, add zero-width spaces between characters.<br>Default value: **TextOverflow.Ellipsis**<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
 | maxLines             | number                                                       | No  | Yes  | Maximum number of lines in the label text. If this parameter is specified, the text will not exceed the specified number of lines. If there is extra text, you can use **overflow** to specify how it is displayed.<br>Default value: **1**<br>**Note:**<br>If this parameter is set to a value less than or equal to 0, the default value is used.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| minFontSize          | number \| [ResourceStr](ts-types.md#resourcestr)             | No   | Yes   | Minimum font size of the label text. It must be used together with **maxFontSize** and **maxLines** or layout constraints.<br/>**Note:**  <br/>If the value of **minFontSize** is less than or equal to 0, the adaptive font size does not take effect. For the number type, the unit is fp.<br>**Atomic service API:** This API can be used in atomic services since API version 11.|
+| minFontSize          | number \| [ResourceStr](ts-types.md#resourcestr)             | No   | Yes   | Minimum font size of the label text. It must be used together with **maxFontSize** and **maxLines** or layout size constraints.<br/>**Note:**  <br/>If the value of **minFontSize** is less than or equal to 0, the adaptive font size does not take effect. For the number type, the unit is fp.<br>**Atomic service API:** This API can be used in atomic services since API version 11.|
 | maxFontSize          | number \| [ResourceStr](ts-types.md#resourcestr)             | No   | Yes   | Maximum font size of the label text. It must be used together with **minFontSize** and **maxLines** or layout size constraints. For the number type, the unit is fp.<br/>**Note:** <br/>If the value of **maxFontSize** is less than or equal to 0, the adaptive font size does not take effect.<br>**Atomic service API:** This API can be used in atomic services since API version 11.|
 | heightAdaptivePolicy | [TextHeightAdaptivePolicy](ts-appendix-enums.md#textheightadaptivepolicy10) | No  | Yes  | How the adaptive height is determined for the label text.<br>Default value: **TextHeightAdaptivePolicy.MAX_LINES_FIRST**<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
 | font                 | [Font](ts-types.md#font)                                     | No  | Yes  | Font of the label text.<br>Default value:<br> {<br>size:'16.0fp',<br> weight:FontWeight.Medium,<br> style:FontStyle.Normal,<br>  family:'HarmonyOS Sans'<br>} <br>**Atomic service API**: This API can be used in atomic services since API version 11.|
@@ -887,7 +887,7 @@ struct Index {
           interactive: true,
           lightEffect: {}
         }),
-        // systemMaterial is not associated with barStyle, but setting barStyle to STACK at the same time provides the best immersive effect.
+        // It is recommended to set barStyle to STACK so that the content area extends to the title bar area for the best immersive effect.
         barStyle: BarStyle.STACK
       })
       .hideTitleBar(false)
