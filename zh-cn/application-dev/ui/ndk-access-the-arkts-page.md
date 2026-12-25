@@ -171,7 +171,7 @@ OH_ArkUI_GetModuleInterface(ARKUI_NATIVE_NODE, ArkUI_NativeNodeAPI_1, arkUINativ
 | 
 |——ets
 |    |——pages
-|         |——index.ets 应用启动页，加载承载Native的容器。
+|         |——Index.ets 应用启动页，加载承载Native的容器。
 |
 ```
 

@@ -6,7 +6,7 @@
 <!--Tester: @liuli0427-->
 <!--Adviser: @Brilliantry_Rui-->
 <!--deprecated_code_no_check-->
-<!-- md-trans-meta sourceCommit=4bf0ba51f342b10a17e490dcf55ef7d5a1f86480 translatedAt=2026-12-04T11:16:23.396Z pushedAt=2026-12-07T02:57:05.780Z nl=1 -->
+<!-- md-trans-meta sourceCommit=27399daffad9cc618af8a7ae1576a7b6ebf3b163 translatedAt=2026-12-21T09:48:12.493Z pushedAt=2026-12-22T07:48:52.025Z nl=1 -->
 
 The XComponentNode module provides APIs for the XComponentNode, which represents an [XComponent](arkui-ts/ts-basic-components-xcomponent.md) in the component tree. You can write [EGL](../native-lib/egl.md)/[OpenGL ES](../native-lib/opengles.md) and media data and display it on the **XComponent**, whose render type can be dynamically modified. It is suitable for scenarios where native self-rendering content needs to be embedded in the ArkUI component tree.
 
@@ -62,7 +62,7 @@ Called when the XComponentNode loading is complete.
 
 > **NOTE**
 >
-> This API is supported since API version 11 and deprecated since API version 12. You are advised to use [onLoad](arkui-ts/ts-basic-components-xcomponent.md#onload) instead.
+> This API is supported since API version 11 and deprecated since API version 12. You are advised to use [onLoad()](arkui-ts/ts-basic-components-xcomponent.md#onload) instead.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
@@ -80,7 +80,7 @@ Called when the XComponentNode is destroyed.
 
 > **NOTE**
 >
-> This API is supported since API version 11 and deprecated since API version 12. You are advised to use [onDestroy](arkui-ts/ts-basic-components-xcomponent.md#ondestroy) instead.
+> This API is supported since API version 11 and deprecated since API version 12. You are advised to use [onDestroy()](arkui-ts/ts-basic-components-xcomponent.md#ondestroy) instead.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 

@@ -110,8 +110,8 @@ Defines JSVM-APIs. These APIs are used to provide independent, standard, and com
 | [JSVM_EXTERN JSVM_Status OH_JSVM_GetArraybufferInfo(JSVM_Env env,JSVM_Value arraybuffer,void** data,size_t* byteLength)](#oh_jsvm_getarraybufferinfo) | Obtains the underlying data buffer of the **ArrayBuffer** and its length.|
 | [JSVM_EXTERN JSVM_Status OH_JSVM_GetPrototype(JSVM_Env env,JSVM_Value object,JSVM_Value* result)](#oh_jsvm_getprototype) | Obtains the prototype of an object.|
 | [JSVM_EXTERN JSVM_Status OH_JSVM_GetTypedarrayInfo(JSVM_Env env,JSVM_Value typedarray,JSVM_TypedarrayType* type,size_t* length,void** data,JSVM_Value* arraybuffer,size_t* byteOffset)](#oh_jsvm_gettypedarrayinfo) | Obtains the properties of a typed array. If any property is not required, its output parameter can be **NULL**.|
-| [JSVM_EXTERN JSVM_Status OH_JSVM_GetDataviewInfo(JSVM_Env env,JSVM_Value dataview,size_t* bytelength,void** data,JSVM_Value* arraybuffer,size_t* byteOffset)](#oh_jsvm_getdataviewinfo) | Obtains the proprieties of a **DataView**. If any property is not required, its output parameter can be **NULL**.|
-| [JSVM_EXTERN JSVM_Status OH_JSVM_GetDateValue(JSVM_Env env,JSVM_Value value,double* result)](#oh_jsvm_getdatevalue) | Obtains the C double-precision primitive equivalent of a given JavaScript date. If this API call is successfully, **JSVM_OK** is returned. If a **JSVM_Value** of a non-JavaScript date type is passed in, **JSVM_DATA_EXPECTED** is returned.|
+| [JSVM_EXTERN JSVM_Status OH_JSVM_GetDataviewInfo(JSVM_Env env,JSVM_Value dataview,size_t* bytelength,void** data,JSVM_Value* arraybuffer,size_t* byteOffset)](#oh_jsvm_getdataviewinfo) | Obtains the properties of a **DataView**. If any property is not required, its output parameter can be **NULL**.|
+| [JSVM_EXTERN JSVM_Status OH_JSVM_GetDateValue(JSVM_Env env,JSVM_Value value,double* result)](#oh_jsvm_getdatevalue) | Obtains the C double-precision primitive equivalent of a given JavaScript date. If this API call is successful, **JSVM_OK** is returned. If a **JSVM_Value** of a non-JavaScript date type is passed in, **JSVM_DATA_EXPECTED** is returned.|
 | [JSVM_EXTERN JSVM_Status OH_JSVM_GetValueBool(JSVM_Env env,JSVM_Value value,bool* result)](#oh_jsvm_getvaluebool) | Obtains the C Boolean primitive equivalent of a given JavaScript Boolean value.|
 | [JSVM_EXTERN JSVM_Status OH_JSVM_GetValueDouble(JSVM_Env env,JSVM_Value value,double* result)](#oh_jsvm_getvaluedouble) | Obtains the C double-precision primitive equivalent of a given JavaScript number.|
 | [JSVM_EXTERN JSVM_Status OH_JSVM_GetValueBigintInt64(JSVM_Env env,JSVM_Value value,int64_t* result,bool* lossless)](#oh_jsvm_getvaluebigintint64) | Obtains the C int64_t primitive equivalent of a given JavaScript BigInt value. If necessary, it truncates the value and sets **lossless** to **false**.|
@@ -123,7 +123,7 @@ Defines JSVM-APIs. These APIs are used to provide independent, standard, and com
 | [JSVM_EXTERN JSVM_Status OH_JSVM_GetValueStringLatin1(JSVM_Env env,JSVM_Value value,char* buf,size_t bufsize,size_t* result)](#oh_jsvm_getvaluestringlatin1) | Obtains the ISO-8859-1-encoded string corresponding to the input value.|
 | [JSVM_EXTERN JSVM_Status OH_JSVM_GetValueStringUtf8(JSVM_Env env,JSVM_Value value,char* buf,size_t bufsize,size_t* result)](#oh_jsvm_getvaluestringutf8) | Obtains the UTF-8-encoded string corresponding to the input value.|
 | [JSVM_EXTERN JSVM_Status OH_JSVM_GetValueStringUtf16(JSVM_Env env,JSVM_Value value,char16_t* buf,size_t bufsize,size_t* result)](#oh_jsvm_getvaluestringutf16) | Obtains the UTF-16-encoded string corresponding to the input value.|
-| [JSVM_EXTERN JSVM_Status OH_JSVM_GetValueUint32(JSVM_Env env,JSVM_Value value,uint32_t* result)](#oh_jsvm_getvalueuint32) | Obtains the C uint_32 primitive equivalent of a given JavaScript number.|
+| [JSVM_EXTERN JSVM_Status OH_JSVM_GetValueUint32(JSVM_Env env,JSVM_Value value,uint32_t* result)](#oh_jsvm_getvalueuint32) | Obtains the C uint32_t primitive equivalent of a given JavaScript number.|
 | [JSVM_EXTERN JSVM_Status OH_JSVM_GetBoolean(JSVM_Env env,bool value,JSVM_Value* result)](#oh_jsvm_getboolean) | Obtains a JavaScript singleton object that is used to represent the given Boolean value.|
 | [JSVM_EXTERN JSVM_Status OH_JSVM_GetGlobal(JSVM_Env env,JSVM_Value* result)](#oh_jsvm_getglobal) | Obtains the global object.|
 | [JSVM_EXTERN JSVM_Status OH_JSVM_GetNull(JSVM_Env env,JSVM_Value* result)](#oh_jsvm_getnull) | Obtains the null object.|
@@ -2270,7 +2270,7 @@ JSVM_EXTERN JSVM_Status OH_JSVM_GetDataviewInfo(JSVM_Env env,JSVM_Value dataview
 
 **Description**
 
-Obtains the proprieties of a **DataView**. If any property is not required, its output parameter can be **NULL**.
+Obtains the properties of a **DataView**. If any property is not required, its output parameter can be **NULL**.
 
 **Since**: 11
 
@@ -2300,7 +2300,7 @@ JSVM_EXTERN JSVM_Status OH_JSVM_GetDateValue(JSVM_Env env,JSVM_Value value,doubl
 
 **Description**
 
-Obtains the C double-precision primitive equivalent of a given JavaScript date. If this API call is successfully, **JSVM_OK** is returned. If a **JSVM_Value** of a non-JavaScript date type is passed in, **JSVM_DATA_EXPECTED** is returned.
+Obtains the C double-precision primitive equivalent of a given JavaScript date. If this API call is successful, **JSVM_OK** is returned. If a **JSVM_Value** of a non-JavaScript date type is passed in, **JSVM_DATA_EXPECTED** is returned.
 
 **Since**: 11
 
@@ -4105,7 +4105,7 @@ Creates a deferred object and a JavaScript promise.
 | Name| Description|
 | -- | -- |
 | [JSVM_Env](capi-jsvm-jsvm-env--8h.md) env | Environment for calling the JSVM-API.|
-| [JSVM_Deferred](capi-jsvm-jsvm-deferred--8h.md)* deferred | Pointer to the new deferred object, which can be passed to **OH_JSVM_ResolveDeferred()** or **OH_JSVM_RejectDeferred()** to resolve **resp** or reject the promise.|
+| [JSVM_Deferred](capi-jsvm-jsvm-deferred--8h.md)* deferred | Pointer to the new deferred object, which can be passed to **OH_JSVM_ResolveDeferred()** or **OH_JSVM_RejectDeferred()** to resolve or reject the promise.|
 | [JSVM_Value](capi-jsvm-jsvm-value--8h.md)* promise | Pointer to the JavaScript promise associated with the deferred object.|
 
 **Returns**
@@ -5648,7 +5648,7 @@ Obtains the **Symbol.HasInstance** capability from the well-known symbol.
 | Name| Description|
 | -- | -- |
 | [JSVM_Env](capi-jsvm-jsvm-env--8h.md) env | Environment for calling the JSVM-API.|
-| [JSVM_Value](capi-jsvm-jsvm-value--8h.md)* result | Pointer to **Symbol.HasInstance** of the well-Known symbol.|
+| [JSVM_Value](capi-jsvm-jsvm-value--8h.md)* result | Pointer to **Symbol.HasInstance** of the well-known symbol.|
 
 **Returns**
 
@@ -5674,7 +5674,7 @@ Obtains the **Symbol.IsConcatSpreadable** capability from the well-known symbol.
 | Name| Description|
 | -- | -- |
 | [JSVM_Env](capi-jsvm-jsvm-env--8h.md) env | Environment for calling the JSVM-API.|
-| [JSVM_Value](capi-jsvm-jsvm-value--8h.md)* result | Pointer to **Symbol.IsConcatSpreadable** of the well-Known symbol.|
+| [JSVM_Value](capi-jsvm-jsvm-value--8h.md)* result | Pointer to **Symbol.IsConcatSpreadable** of the well-known symbol.|
 
 **Returns**
 
@@ -5804,7 +5804,7 @@ Obtains the **Symbol.ToPrimitive** capability of the well-known symbol.
 | Name| Description|
 | -- | -- |
 | [JSVM_Env](capi-jsvm-jsvm-env--8h.md) env | Environment for calling the JSVM-API.|
-| [JSVM_Value](capi-jsvm-jsvm-value--8h.md)* result | Pointer to **Symbol.ToPrimitive** of the well-Known symbol.|
+| [JSVM_Value](capi-jsvm-jsvm-value--8h.md)* result | Pointer to **Symbol.ToPrimitive** of the well-known symbol.|
 
 **Returns**
 
@@ -5830,7 +5830,7 @@ Obtains the **Symbol.Unscopables** capability of the well-known symbol.
 | Name| Description|
 | -- | -- |
 | [JSVM_Env](capi-jsvm-jsvm-env--8h.md) env | Environment for calling the JSVM-API.|
-| [JSVM_Value](capi-jsvm-jsvm-value--8h.md)* result | Pointer to **Symbol.Unscopables** of the well-Known symbol.|
+| [JSVM_Value](capi-jsvm-jsvm-value--8h.md)* result | Pointer to **Symbol.Unscopables** of the well-known symbol.|
 
 **Returns**
 
@@ -5856,7 +5856,7 @@ Obtains the **Symbol.ToStringTag** capability of the well-known symbol.
 | Name| Description|
 | -- | -- |
 | [JSVM_Env](capi-jsvm-jsvm-env--8h.md) env | Environment for calling the JSVM-API.|
-| [JSVM_Value](capi-jsvm-jsvm-value--8h.md)* result | Pointer to **Symbol.ToStringTag** of the well-Known symbol.|
+| [JSVM_Value](capi-jsvm-jsvm-value--8h.md)* result | Pointer to **Symbol.ToStringTag** of the well-known symbol.|
 
 **Returns**
 

@@ -104,7 +104,7 @@ Defines the atomic service capabilities supported by user status.
 | SENSOR_ORIENTATION | 10 | Sensor orientation data detection. |
 | BLOWING_STATUS | 11 | User blowing data detection. |
 | MOOD_STATUS | 12 | User mood data detection. |
-| ENV_SOUND | 13 | Users environment sound intensity. |
+| ENV_SOUND | 13 | User environment sound intensity. |
 | NOISE_SOUND | 14 | User noise intensity detection. |
 | EYE_GAZE_SCREEN | 15 | Detection of user gaze at the screen. |
 

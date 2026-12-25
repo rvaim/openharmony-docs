@@ -262,7 +262,7 @@ Column() {
 .accessibilityGroup(true)
 .accessibilityLevel('yes')
 .accessibilityText('Group')
-.accessibilityDescription('The Column component can be selected, and the announced content is "Group".'p"')
+.accessibilityDescription('The Column component can be selected, and the announced content is "Group".')
 .accessibilityChecked(true)
 ```
 
@@ -288,7 +288,7 @@ Column() {
 .accessibilityLevel('yes')
 // Set accessibilityText to 'Group'.
 .accessibilityText('Group')
-.accessibilityDescription('The Column component can be selected, and the announced content is 'Group'.')
+.accessibilityDescription('The Column component can be selected, and the announced content is "Group".')
 .accessibilitySelected(undefined)
 ```
 
@@ -409,7 +409,7 @@ export struct AccessibilityText {
         .accessibilityGroup(true)
         .accessibilityLevel('yes')
         .accessibilityText('Group')
-        .accessibilityDescription('The Column component can be selected, and the announced content is "Group".'p"')
+        .accessibilityDescription('The Column component can be selected, and the announced content is "Group".')
         .accessibilityVirtualNode(this.customAccessibilityNode)
         .accessibilityChecked(true)
         .accessibilitySelected(undefined)

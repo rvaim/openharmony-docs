@@ -14,11 +14,11 @@
 
 **错误信息**
 
-The target is not a custom component instance or V2 class instance.
+addMonitor/clearMonitor failed because the target is illegal. The target must be an instance of @ObservedV2 (with at least one @Trace inside) or @ComponentV2.
 
 **错误描述**
 
-[addMonitor](./js-apis-stateManagement.md#addmonitor20)/[clearMonitor](./js-apis-stateManagement.md#clearmonitor20)的目标对象参数不合法。
+[addMonitor()](./js-apis-stateManagement.md#addmonitor20)/[clearMonitor()](./js-apis-stateManagement.md#clearmonitor20)的目标对象参数不合法。
 
 **可能原因**
 
@@ -30,7 +30,7 @@ The target is not a custom component instance or V2 class instance.
 
 确保addMonitor/clearMonitor的目标对象合法，详情请参见[addMonitor/clearMonitor开发指南](../../ui/state-management/arkts-new-addMonitor-clearMonitor.md#限制条件)。
 
-## 130001 addMonitor/clearMonitor非法路径
+## 130001 addMonitor/clearMonitor/@SyncMonitor非法路径
 
 **错误信息**
 
@@ -38,7 +38,7 @@ The path is invalid.
 
 **错误描述**
 
-addMonitor/clearMonitor的路径参数不合法。
+addMonitor/clearMonitor/@SyncMonitor的路径参数不合法。
 
 **可能原因**
 
@@ -46,7 +46,7 @@ addMonitor/clearMonitor的路径参数不合法。
 
 **处理步骤**
 
-确保addMonitor/clearMonitor的路径合法，详情请参见[addMonitor/clearMonitor开发指南](../../ui/state-management/arkts-new-addMonitor-clearMonitor.md#限制条件)。
+确保addMonitor/clearMonitor/@SyncMonitor的路径合法，详情请参见[addMonitor/clearMonitor开发指南](../../ui/state-management/arkts-new-addMonitor-clearMonitor.md#限制条件)和[@SyncMonitor装饰器](../../ui/state-management/arkts-new-syncmonitor.md)。
 
 ## 130002 addMonitor/clearMonitor非法回调方法
 
@@ -110,7 +110,7 @@ Not supported type! The type should have function constructor signature.
 
 **错误描述**
 
-使用[AppStorageV2](./js-apis-stateManagement.md#appstoragev2)的[connect](./js-apis-stateManagement.md#connect)或[PersistenceV2](./js-apis-stateManagement.md#persistencev2)的[connect](./js-apis-stateManagement.md#connect)和[globalConnect](./js-apis-stateManagement.md#globalconnect18)时，type参数类型不合法。
+使用[AppStorageV2](./js-apis-stateManagement.md#appstoragev2)的[connect()](./js-apis-stateManagement.md#connect)或[PersistenceV2](./js-apis-stateManagement.md#persistencev2)的[connect()](./js-apis-stateManagement.md#connect)和[globalConnect()](./js-apis-stateManagement.md#globalconnect18)时，type参数类型不合法。
 
 **可能原因**
 
@@ -128,7 +128,7 @@ The default creator should be function when first connect.
 
 **错误描述**
 
-首次使用[AppStorageV2](./js-apis-stateManagement.md#appstoragev2)的[connect](./js-apis-stateManagement.md#connect)或[PersistenceV2](./js-apis-stateManagement.md#persistencev2)的[connect](./js-apis-stateManagement.md#connect)和[globalConnect](./js-apis-stateManagement.md#globalconnect18)时，defaultCreator默认数据的构造器不是[StorageDefaultCreator\<T\>](./js-apis-stateManagement.md#storagedefaultcreatort)。
+首次使用[AppStorageV2](./js-apis-stateManagement.md#appstoragev2)的[connect()](./js-apis-stateManagement.md#connect)或[PersistenceV2](./js-apis-stateManagement.md#persistencev2)的[connect()](./js-apis-stateManagement.md#connect)和[globalConnect()](./js-apis-stateManagement.md#globalconnect18)时，defaultCreator默认数据的构造器不是[StorageDefaultCreator\<T\>](./js-apis-stateManagement.md#storagedefaultcreatort)。
 
 **可能原因**
 
@@ -136,7 +136,7 @@ defaultCreator不是StorageDefaultCreator\<T\>类型。
 
 **处理步骤**
 
-确保connect/globalConnect传入的defaultCreator为StorageDefaultCreator\<T\>类型。以globalConnect为例，示例请参考[globalConnect](./js-apis-stateManagement.md#globalconnect18)。
+确保connect/globalConnect()传入的defaultCreator为StorageDefaultCreator\<T\>类型。以globalConnect()为例，示例请参考[globalConnect()](./js-apis-stateManagement.md#globalconnect18)。
 
 ## 140105 PersistenceV2混用connect和globalConnect并使用相同的key
 
@@ -146,7 +146,7 @@ ERROR, Duplicate key used when connect
 
 **错误描述**
 
-[connect](./js-apis-stateManagement.md#connect)和[globalConnect](./js-apis-stateManagement.md#globalconnect18)使用相同的key。
+[connect()](./js-apis-stateManagement.md#connect)和[globalConnect()](./js-apis-stateManagement.md#globalconnect18)使用相同的key。
 
 **可能原因**
 
@@ -164,7 +164,7 @@ AreaMode Value Error! value range can only in EL1-EL5
 
 **错误描述**
 
-使用[PersistenceV2](./js-apis-stateManagement.md#persistencev2)的[globalConnect](./js-apis-stateManagement.md#globalconnect18)存储数据设置的加密级别不在EL1-EL5范围内。
+使用[PersistenceV2](./js-apis-stateManagement.md#persistencev2)的[globalConnect()](./js-apis-stateManagement.md#globalconnect18)存储数据设置的加密级别不在EL1-EL5范围内。
 
 **可能原因**
 
@@ -182,7 +182,7 @@ The type of target mismatches the type of source.
 
 **错误描述**
 
-使用[AppStorageV2](./js-apis-stateManagement.md#appstoragev2)的[connect](./js-apis-stateManagement.md#connect)或[PersistenceV2](./js-apis-stateManagement.md#persistencev2)的[connect](./js-apis-stateManagement.md#connect)和[globalConnect](./js-apis-stateManagement.md#globalconnect18)时，发生类型不匹配错误。
+使用[AppStorageV2](./js-apis-stateManagement.md#appstoragev2)的[connect()](./js-apis-stateManagement.md#connect)或[PersistenceV2](./js-apis-stateManagement.md#persistencev2)的[connect()](./js-apis-stateManagement.md#connect)和[globalConnect()](./js-apis-stateManagement.md#globalconnect18)时，发生类型不匹配错误。
 
 **可能原因**
 
@@ -202,7 +202,7 @@ Miss @Type.
 
 **错误描述**
 
-[PersistenceV2](./js-apis-stateManagement.md#persistencev2)的[globalConnect](./js-apis-stateManagement.md#globalconnect18)时，缺少[\@Type](../../ui/state-management/arkts-new-type.md)装饰器。
+[PersistenceV2](./js-apis-stateManagement.md#persistencev2)的[globalConnect()](./js-apis-stateManagement.md#globalconnect18)时，缺少[\@Type](../../ui/state-management/arkts-new-type.md)装饰器。
 
 **可能原因**
 
@@ -267,7 +267,7 @@ Illegal usage of not @Track'ed property on UI!
 **处理步骤**
 
 1. 确保初始化\@Consume时，其父组件上存在相同key的\@Provide变量，或设置默认值，示例见[\@Consume限制条件](../../ui/state-management/arkts-provide-and-consume.md#限制条件)。
-2. 确保创建\@Consume所在组件时，父组件及其祖先节点生命周期未结束，即[aboutToDisappear](./arkui-ts/ts-custom-component-lifecycle.md#abouttodisappear)未调用。
+2. 确保创建\@Consume所在组件时，父组件及其祖先节点生命周期未结束，即[aboutToDisappear()](./arkui-ts/ts-custom-component-lifecycle.md#abouttodisappear)未调用。
 
 ## 140113 复用\@ComponentV2自定义组件但工具链版本过低
 
@@ -331,7 +331,7 @@ The key is invalid, key must be string or TypeConstructorWithArgs type.
 
 **错误描述**
 
-使用[AppStorageV2](./js-apis-stateManagement.md#appstoragev2)、[PersistenceV2](./js-apis-stateManagement.md#persistencev2)的[remove](./js-apis-stateManagement.md#remove)接口和PersistenceV2的[save](./js-apis-stateManagement.md#save)接口传入key不合法。
+使用[AppStorageV2](./js-apis-stateManagement.md#appstoragev2)、[PersistenceV2](./js-apis-stateManagement.md#persistencev2)的[remove()](./js-apis-stateManagement.md#remove)接口和PersistenceV2的[save()](./js-apis-stateManagement.md#save)接口传入key不合法。
 
 **可能原因**
 
@@ -371,7 +371,7 @@ Unsupported type or parameters.
 
 **可能原因**
 
-1. type参数传入基本类型（number、string、boolean）或不支持的数据类型（如PixelMap、NativePointer、ArrayList等）。
+1. type参数传入基本类型（number、string、boolean）。
 2. component参数传入null、undefined或非自定义组件实例。
 3. key为空字符串或长度大于等于1024字节。
 4. 同一key连接不同类型的数据。

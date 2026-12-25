@@ -393,7 +393,7 @@ struct FancyUse {
 
 ``` TypeScript
 const lowVersionExtendText: string = 'Lower version performance';
-const hightVersionExtendText: string = 'Higher version performance';
+const highVersionExtendText: string = 'Higher version performance';
 
 // 低版本适配样式：仅在系统版本大于等于12且小于26.0.0时生效
 @Extend(Text, { minApiVersion: 12, maxApiVersion: '26.0.0' })
@@ -417,7 +417,7 @@ struct VersionConditionUseDemo {
     Column({ space: 30 }) {
       Text(lowVersionExtendText)
         .lowVersionText(Color.Gray)
-      Text(hightVersionExtendText)
+      Text(highVersionExtendText)
         .highVersionText(Color.Blue)
     }
     .width('90%')

@@ -226,8 +226,8 @@ Failed to replace the administrator application of the device.
 
 **处理步骤**
 
-1. 采用[disableSuperAdmin](js-apis-enterprise-adminManager-sys.md#adminmanagerdisablesuperadmin)接口取消超级设备管理权限，即可取消指定应用的被委托、被授权的设备管理权限。
-2. 采用[disableAdmin](js-apis-enterprise-adminManager.md#adminmanagerdisableadmin)接口取消指定应用的普通设备管理权限。
+1. 采用[disableSuperAdmin()](js-apis-enterprise-adminManager-sys.md#adminmanagerdisablesuperadmin)接口取消超级设备管理权限，即可取消指定应用的被委托、被授权的设备管理权限。
+2. 采用[disableAdmin()](js-apis-enterprise-adminManager.md#adminmanagerdisableadmin)接口取消指定应用的普通设备管理权限。
 <!--DelEnd-->
 
 ## 9200012 参数校验失败
@@ -287,13 +287,13 @@ Failed to start the ability.
 
 **可能原因**
 
-1. 当设置了禁止运行应用名单（例如调用[addDisallowedRunningBundlesSync](js-apis-enterprise-applicationManager.md#applicationmanageradddisallowedrunningbundlessync)接口），且应用在禁止运行应用名单中时，启动组件会失败。
-2. 当设置了允许运行应用名单（例如调用[addAllowedRunningBundles](js-apis-enterprise-applicationManager.md#applicationmanageraddallowedrunningbundles21)接口），且应用不在允许运行应用名单中时，启动组件会失败。
+1. 当设置了禁止运行应用名单（例如调用[addDisallowedRunningBundlesSync()](js-apis-enterprise-applicationManager.md#applicationmanageradddisallowedrunningbundlessync)接口），且应用在禁止运行应用名单中时，启动组件会失败。
+2. 当设置了允许运行应用名单（例如调用[addAllowedRunningBundles()](js-apis-enterprise-applicationManager.md#applicationmanageraddallowedrunningbundles21)接口），且应用不在允许运行应用名单中时，启动组件会失败。
 
 **处理步骤**
 
-1. 将应用从禁止运行名单中移除，例如调用[removeDisallowedRunningBundlesSync](js-apis-enterprise-applicationManager.md#applicationmanagerremovedisallowedrunningbundlessync)接口。
-2. 将应用添加到允许运行名单，例如调用[addAllowedRunningBundles](js-apis-enterprise-applicationManager.md#applicationmanageraddallowedrunningbundles21)接口。
+1. 将应用从禁止运行名单中移除，例如调用[removeDisallowedRunningBundlesSync()](js-apis-enterprise-applicationManager.md#applicationmanagerremovedisallowedrunningbundlessync)接口。
+2. 将应用添加到允许运行名单，例如调用[addAllowedRunningBundles()](js-apis-enterprise-applicationManager.md#applicationmanageraddallowedrunningbundles21)接口。
 
 ## 9200015 组件不存在
 
@@ -367,11 +367,15 @@ This device is not an enterprise device.
 
 **可能原因**
 
+<!--RP6-->
 该设备非企业设备。
+<!--RP6End-->
 
 **处理步骤**
 
+<!--RP7-->
 检查该设备是否设置为企业设备。
+<!--RP7End-->
 
 ## 9200019 策略列表超限
 
@@ -409,6 +413,24 @@ Cross-user configuration is not supported.
 
 检查传入的策略项是否支持跨用户设置。
 
+## 9200027 卸载设备管理应用失败
+
+**错误信息**
+
+Failed to uninstall the device management application.
+
+**错误描述**
+
+当设备管理应用卸载失败时，会产生此错误码。
+
+**可能原因**
+
+内部运行程序异常。
+
+**处理步骤**
+
+<!--RP8-->进行重试操作。<!--RP8End-->
+
 ## 9201001 管理证书失败
 
 **错误信息**
@@ -441,7 +463,7 @@ Failed to install the application.
 
 该错误码表示安装企业应用失败。
 
-如果调用接口为[bundleManager.install](./js-apis-enterprise-bundleManager.md#bundlemanagerinstall)，可能原因如下。
+如果调用接口为[bundleManager.install()](./js-apis-enterprise-bundleManager.md#bundlemanagerinstall)，可能原因如下。
 1. 应用安装路径为空、不存在、无效路径。
 2. 安装多个不同包名的应用。
 3. 当安装参数flag为0时再次安装已存在的应用。
@@ -452,7 +474,7 @@ Failed to install the application.
 
 **处理步骤**
 
-如果调用接口为[bundleManager.install](./js-apis-enterprise-bundleManager.md#bundlemanagerinstall)，处理步骤如下。
+如果调用接口为[bundleManager.install()](./js-apis-enterprise-bundleManager.md#bundlemanagerinstall)，处理步骤如下。
 
 1. 检查应用安装路径是有效的安装路径。
 2. 检查安装参数是有效的安装参数。
@@ -608,11 +630,11 @@ Collecting logs, please try again later.
 
 **可能原因**
 
-当已有一个日志收集任务正在执行时，调用了[systemManager.startCollectLog](./js-apis-enterprise-systemManager.md#systemmanagerstartcollectlog23)接口创建日志收集任务。
+当已有一个日志收集任务正在执行时，调用了[systemManager.startCollectLog()](./js-apis-enterprise-systemManager.md#systemmanagerstartcollectlog23)接口创建日志收集任务。
 
 **处理步骤**
 
-等前一个日志收集任务完成（即收到[EnterpriseAdminExtensionAbility.onLogCollected](js-apis-EnterpriseAdminExtensionAbility.md#onlogcollected23)回调）后，再调用[systemManager.startCollectLog](./js-apis-enterprise-systemManager.md#systemmanagerstartcollectlog23)接口创建日志收集任务。
+等前一个日志收集任务完成（即收到[EnterpriseAdminExtensionAbility.onLogCollected()](js-apis-EnterpriseAdminExtensionAbility.md#onlogcollected23)回调）后，再调用[systemManager.startCollectLog()](./js-apis-enterprise-systemManager.md#systemmanagerstartcollectlog23)接口创建日志收集任务。
 
 ## 9201010 以太网网络接口配置失败
 
@@ -1271,7 +1293,7 @@ Prerequisites for the API call have not been satisfied. For example, distributed
 
 **处理步骤**
 
-先通过[setDisallowedPolicyForAccount](./js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicyforaccountdeprecated)接口禁用设备间单向传输数据的能力，再添加允许分布式双向协同应用名单。
+先通过[setDisallowedPolicyForAccount()](./js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicyforaccountdeprecated)接口禁用设备间单向传输数据的能力，再添加允许分布式双向协同应用名单。
 
 ## 9201044 指定权限未被禁用
 
@@ -1289,7 +1311,7 @@ This permission is not disallowed. Applications cannot be added to or removed fr
 
 **处理步骤**
 
-先通过[setDisallowedPermission](./js-apis-enterprise-securityManager.md#securitymanagersetdisallowedpermission)接口禁用指定权限，再给指定权限添加权限使用例外名单。
+先通过[setDisallowedPermission()](./js-apis-enterprise-securityManager.md#securitymanagersetdisallowedpermission)接口禁用指定权限，再给指定权限添加权限使用例外名单。
 
 ## 9201045 指定权限不可被禁用
 
@@ -1382,7 +1404,7 @@ The number of timers has reached the upper limit.
 
 **处理步骤**
 
-销毁不再使用的定时器后重试。可通过[systemManager.destroyExactTimer](./js-apis-enterprise-systemManager.md#systemmanagerdestroyexacttimer)接口销毁定时器，释放定时器资源后再创建新的定时器。
+销毁不再使用的定时器后重试。可通过[systemManager.destroyExactTimer()](./js-apis-enterprise-systemManager.md#systemmanagerdestroyexacttimer)接口销毁定时器，释放定时器资源后再创建新的定时器。
 
 ## 9201054 指定的定时器不存在或不属于当前设备管理应用
 
@@ -1402,7 +1424,7 @@ The specified timer does not exist or does not belong to the current administrat
 
 **处理步骤**
 
-1. 检查传入的定时器ID是否正确，定时器ID由[systemManager.createExactTimer](./js-apis-enterprise-systemManager.md#systemmanagercreateexacttimer)接口创建时返回。
+1. 检查传入的定时器ID是否正确，定时器ID由[systemManager.createExactTimer()](./js-apis-enterprise-systemManager.md#systemmanagercreateexacttimer)接口创建时返回。
 2. 检查传入的定时器ID是否属于当前设备管理应用，设备管理应用只能操作自身创建的定时器。
 
 ## 9201055 获取USB设备序列号失败
@@ -1496,7 +1518,7 @@ Failed to set the state because dynamic USB control is not enabled.
 
 **处理步骤**
 
-先通过[setUsbInterceptEnable](js-apis-enterprise-usbManager.md#usbmanagersetusbinterceptenable)接口启用USB拦截（开启动态USB管控），再调用依赖该能力的接口。
+先通过[setUsbInterceptEnable()](js-apis-enterprise-usbManager.md#usbmanagersetusbinterceptenable)接口启用USB拦截（开启动态USB管控），再调用依赖该能力的接口。
 
 ## 9201060 字体文件不存在
 
@@ -1620,7 +1642,7 @@ The system Live View cannot be deleted.
 
 **错误描述**
 
-调用[applicationManager.removeNotification](./js-apis-enterprise-applicationManager.md#applicationmanagerremovenotification)删除通知时，目标通知为系统实况窗类型，受管控删除通道保护，不允许移除。
+调用[applicationManager.removeNotification()](./js-apis-enterprise-applicationManager.md#applicationmanagerremovenotification)删除通知时，目标通知为系统实况窗类型，受管控删除通道保护，不允许移除。
 
 **可能原因**
 
@@ -1638,7 +1660,7 @@ Only the user can delete this notification.
 
 **错误描述**
 
-调用[applicationManager.removeNotification](./js-apis-enterprise-applicationManager.md#applicationmanagerremovenotification)删除通知时，目标通知被标记为仅用户可删，受管控删除通道保护，不允许移除。
+调用[applicationManager.removeNotification()](./js-apis-enterprise-applicationManager.md#applicationmanagerremovenotification)删除通知时，目标通知被标记为仅用户可删，受管控删除通道保护，不允许移除。
 
 **可能原因**
 
@@ -1656,16 +1678,16 @@ The notification does not exist.
 
 **错误描述**
 
-调用[applicationManager.removeNotification](./js-apis-enterprise-applicationManager.md#applicationmanagerremovenotification)删除通知时，指定hashcode对应的通知不存在或已失效。
+调用[applicationManager.removeNotification()](./js-apis-enterprise-applicationManager.md#applicationmanagerremovenotification)删除通知时，指定hashcode对应的通知不存在或已失效。
 
 **可能原因**
 
 1. 该通知已被用户或其他应用清除。
-2. 传入的hashcode不是通过[EnterpriseAdminExtensionAbility.onNotificationReceived](./js-apis-EnterpriseAdminExtensionAbility.md#onnotificationreceived)回调获取的有效标识符。
+2. 传入的hashcode不是通过[EnterpriseAdminExtensionAbility.onNotificationReceived()](./js-apis-EnterpriseAdminExtensionAbility.md#onnotificationreceived)回调获取的有效标识符。
 
 **处理步骤**
 
-确认hashcode取自最近的[EnterpriseAdminExtensionAbility.onNotificationReceived](./js-apis-EnterpriseAdminExtensionAbility.md#onnotificationreceived)回调。该通知可能已被清除，无需重复删除。
+确认hashcode取自最近的[EnterpriseAdminExtensionAbility.onNotificationReceived()](./js-apis-EnterpriseAdminExtensionAbility.md#onnotificationreceived)回调。该通知可能已被清除，无需重复删除。
 
 ## 9201069 连接AppServiceExtensionAbility失败
 
@@ -1851,6 +1873,26 @@ Failed to disconnect the AppServiceExtensionAbility.
 1. 检查目标AppServiceExtensionAbility的运行状态。
 2. 稍后重试，若仍失败请重启设备后重试。
 
+## 9201080 网卡不存在
+
+**错误信息**
+
+The network interface does not exist.
+
+**错误描述**
+
+调用网络管理相关接口时，传入的网络接口名称不存在。
+
+**可能原因**
+
+1. 传入的网络接口名称有误。
+2. 设备上不存在对应的网络接口。
+
+**处理步骤**
+
+1. 确认传入的网络接口名称正确，可通过[networkManager.getAllNetworkInterfacesSync()](./js-apis-enterprise-networkManager.md#networkmanagergetallnetworkinterfacessync)接口查询当前设备所有激活的有线网络接口名称。
+2. 确认设备存在对应的网络接口，可通过[networkManager.getAllNetworkInterfacesSync()](./js-apis-enterprise-networkManager.md#networkmanagergetallnetworkinterfacessync)接口查询，若返回的网络接口名称列表中不包含传入的接口名称，则说明该网口不存在。
+
 ## 9201081 应用清单校验失败
 
 **错误信息**
@@ -1859,7 +1901,7 @@ Manifest verification failed.
 
 **错误描述**
 
-调用[bundleManager.installInhouseApp](./js-apis-enterprise-bundleManager.md#bundlemanagerinstallinhouseapp)安装In-house应用时，传入的安装清单校验失败，会产生此错误码。
+调用[bundleManager.installInhouseApp()](./js-apis-enterprise-bundleManager.md#bundlemanagerinstallinhouseapp)安装In-house应用时，传入的安装清单校验失败，会产生此错误码。
 
 **可能原因**
 
@@ -1888,7 +1930,7 @@ Installation package verification failed.
 
 **错误描述**
 
-调用[bundleManager.installInhouseApp](./js-apis-enterprise-bundleManager.md#bundlemanagerinstallinhouseapp)安装In-house应用时，安装包校验失败，会产生此错误码。
+调用[bundleManager.installInhouseApp()](./js-apis-enterprise-bundleManager.md#bundlemanagerinstallinhouseapp)安装In-house应用时，安装包校验失败，会产生此错误码。
 
 **可能原因**
 
@@ -1914,7 +1956,7 @@ Failed to verify the installation package distribution type.
 
 **错误描述**
 
-调用[bundleManager.installInhouseApp](./js-apis-enterprise-bundleManager.md#bundlemanagerinstallinhouseapp)安装In-house应用时，安装包的分发类型校验失败，会产生此错误码。
+调用[bundleManager.installInhouseApp()](./js-apis-enterprise-bundleManager.md#bundlemanagerinstallinhouseapp)安装In-house应用时，安装包的分发类型校验失败，会产生此错误码。
 
 **可能原因**
 
@@ -1938,7 +1980,7 @@ Failed to create the installation task.
 
 **错误描述**
 
-调用[bundleManager.installInhouseApp](./js-apis-enterprise-bundleManager.md#bundlemanagerinstallinhouseapp)安装In-house应用时，已存在相同的安装任务，或设备上已存在相同或更高版本的应用，会产生此错误码。
+调用[bundleManager.installInhouseApp()](./js-apis-enterprise-bundleManager.md#bundlemanagerinstallinhouseapp)安装In-house应用时，已存在相同的安装任务，或设备上已存在相同或更高版本的应用，会产生此错误码。
 
 **可能原因**
 
@@ -1952,26 +1994,63 @@ Failed to create the installation task.
 **处理步骤**
 
 1. 先根据错误描述信息区分是安装任务重复还是版本不满足，再针对性处理。
-2. 安装任务重复时，等待已存在的安装任务执行完成，收到[EnterpriseAdminExtensionAbility.onInhouseAppInstallResult](./js-apis-EnterpriseAdminExtensionAbility.md#oninhouseappinstallresult)回调后再重新发起安装。
+2. 安装任务重复时，等待已存在的安装任务执行完成，收到[EnterpriseAdminExtensionAbility.onInhouseAppInstallResult()](./js-apis-EnterpriseAdminExtensionAbility.md#oninhouseappinstallresult)回调后再重新发起安装。
 3. 版本不满足时，确认待安装应用的版本号高于设备上已安装的版本；确需安装低版本时，先卸载设备上已安装的应用再发起安装。
 4. 避免对同一应用并发发起多次安装调用，应待上一次安装结果回调返回后再提交下一次安装。
 
-## 9201080 网卡不存在
+## 9201085 目标账号约束导致安装应用失败
 
 **错误信息**
 
-The network interface does not exist.
+Failed to install the HAP due to target account constraints.
 
 **错误描述**
 
-调用[networkManager.getNetworkInterfaceState](./js-apis-enterprise-networkManager.md#networkmanagergetnetworkinterfacestate)或[networkManager.setNetworkInterfaceState](./js-apis-enterprise-networkManager.md#networkmanagersetnetworkinterfacestate)时，传入的网络接口名称不存在。
+调用安装接口时，若传入的目标账号（accountId）存在应用安装限制，导致无法在该账号下安装应用，则产生此错误码。
 
 **可能原因**
 
-1. 传入的网络接口名称有误。
-2. 设备上不存在对应的网络接口。
+目标账号可能处于维修模式，该模式下禁止安装应用。
 
 **处理步骤**
 
-1. 确认传入的网络接口名称正确，可以通过get接口查询。
-2. 确认设备存在对应的网络接口。
+<!--RP5-->检查目标账号是否处于维修模式。<!--RP5End-->
+
+## 9201086 主屏幕无法设置扩展策略
+
+**错误信息**
+
+Cannot set the extension policy on the main screen.
+
+**错误描述**
+
+设置扩展屏显示模式时，如果screenId为主屏ID或设备未连接扩展屏，会产生此错误码。
+
+**可能原因**
+
+1. 传入的screenId为主屏ID。
+2. 设备未连接扩展屏。
+
+**处理步骤**
+
+1. 检查screenId是否为有效的扩展屏ID，主屏ID不支持设置扩展策略。
+2. 确认设备已连接扩展屏后重试。
+
+## 9201087 屏幕不存在
+
+**错误信息**
+
+Screen does not exist.
+
+**错误描述**
+
+设置扩展屏显示模式时，如果传入的screenId对应的屏幕不存在，会产生此错误码。
+
+**可能原因**
+
+screenId对应的屏幕不存在或已断开连接。
+
+**处理步骤**
+
+1. 通过[getAllDisplays()](../apis-arkui/js-apis-display.md#displaygetalldisplays9)获取当前有效的屏幕ID。
+2. 使用有效的扩展屏ID重试。

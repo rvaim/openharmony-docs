@@ -11,11 +11,11 @@
   - Account Management<!--account-management-arkts-->
     - [@ohos.account.appAccount (Application Account Management)](js-apis-appAccount.md)
     - [@ohos.account.distributedAccount (Distributed Account Management)](js-apis-distributed-account.md)
-    - [@ohos.account.osAccount (System Account Management)](js-apis-osAccount.md)
+    - [@ohos.account.osAccount (OS Account Management)](js-apis-osAccount.md)
     - [@ohos.account.osAccount.authorization (OS Account Authorization Manager)](js-apis-osAccount-authorization.md)
     <!--Del-->
     - [@ohos.account.distributedAccount (Distributed Account Management) (System API)](js-apis-distributed-account-sys.md)
-    - [@ohos.account.osAccount (System Account Management) (System API)](js-apis-osAccount-sys.md)
+    - [@ohos.account.osAccount (OS Account Management) (System API)](js-apis-osAccount-sys.md)
     <!--DelEnd-->
     - [OS Account Constraints](appendix-osAccount-constraints.md)
     - [OS Account Privilege List](appendix-osAccount-authorization-privileges.md)
@@ -27,7 +27,7 @@
     - [@ohos.power (Power Management)](js-apis-power.md)
     - [@ohos.runningLock (RunningLock)](js-apis-runninglock.md)
     - [@ohos.thermal (Thermal Management)](js-apis-thermal.md)
-    - [@ohos.usbManager (USB Management)](js-apis-usbManager.md)
+    - [@ohos.usbManager (USB Manager)](js-apis-usbManager.md)
     - [@ohos.usbManager.serial (Serial Port Management)](js-apis-serialManager.md)
     <!--Del-->
     - [@ohos.batteryInfo (Battery Information) (System API)](js-apis-battery-info-sys.md)
@@ -51,7 +51,7 @@
     - [@ohos.print (Print)](js-apis-print.md)
     - [@ohos.scan (Scan)](js-apis-scan.md)
     - [@ohos.request (Upload and Download)](js-apis-request.md)
-    - [@ohos.request.cacheDownload (Cache Download)](js-apis-request-cacheDownload.md)
+    - [@ohos.request.cacheDownload (Download and Cache)](js-apis-request-cacheDownload.md)
     - [@ohos.zlib (Zip Module)](js-apis-zlib.md)
     - [@ohos.selectionInput.SelectionExtensionAbility (SelectionExtensionAbility)](js-apis-selectionInput-selectionExtensionAbility.md)
     - [@ohos.selectionInput.SelectionExtensionContext (Word Selection Extension Context)](js-apis-selectionInput-selectionExtensionContext.md)
@@ -87,8 +87,8 @@
     - [@ohos.base (Common Callback Information)](js-apis-base.md)
     - [@ohos.annotation (Annotation)](js-apis-annotation.md)
     - [@ohos.customization.customConfig (Custom Configurations)](js-apis-customization-customConfig.md)
-    - [@ohos.settings (Settings activation Item Name)](js-apis-settings.md)
-    - [@ohos.settingsLite (Settings Information)](js-apis-settings-lite.md)
+    - [@ohos.settings (Data Item Settings)](js-apis-settings.md)
+    - [@ohos.settingsLite (Setting Information)](js-apis-settings-lite.md)
     - [@ohos.wallpaper (Wallpaper)](js-apis-wallpaper.md)
     - [@ohos.resourceschedule.systemload (System Load Level Management)](js-apis-resourceschedule-systemload.md)
     - [@ohos.systemDateTime (System Time and Time Zone)](js-apis-date-time.md)

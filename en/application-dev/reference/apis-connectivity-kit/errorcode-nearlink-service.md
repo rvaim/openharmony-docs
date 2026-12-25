@@ -5,6 +5,7 @@
 <!--Designer: @lilong32; @CCCZKing-->
 <!--Tester: @zhangjiaji111-->
 <!--Adviser: @zhang_yixin13-->
+<!-- md-trans-meta sourceCommit=35bab8b49988ba9994c314e97602f717c02d6283 translatedAt=2026-12-15T01:19:06.005Z pushedAt=2026-12-18T01:54:14.718Z nl=1 -->
 
 
 > **NOTE**
@@ -92,7 +93,7 @@ Ensure that the port to be destroyed has been registered, or [submit a ticket on
 
 **Error Message**
 
-Write data congestion.
+Data transmission congested.
 
 **Description**
 
@@ -178,7 +179,7 @@ The UUID is invalid.
 
 **Possible Causes**
 
-The format of the passed UUID is incorrect. For example, the length is incorrect or the URL contains invalid characters.
+The format of the passed UUID is incorrect. For example, the length is incorrect or the UUID contains invalid characters.
 
 **Solution**
 
@@ -207,9 +208,11 @@ The standard NearLink service UUID is not allowed in the API parameters. It is n
 
 **Solution**
 
-Replace the standard service UUID in the API parameters with a custom service UUID, or [submit a ticket online](https://developer.huawei.com/consumer/en/support/feedback/#/).
+1. Replace the standard service UUID in the API parameters with a custom service UUID.
 
-The standard service UUID consists of **37BEA880-FC70-11EA-B720-000000000000** officially defined by the NearLink Alliance and a 16-bit UUID. The first 112 bits of the custom service UUID must be different from the basic ID.
+2. Check the custom service, attribute, method, and other structures to ensure that they do not contain a NearLink standard service UUID. If the problem persists, please file a ticket online at [Online Ticket](https://developer.huawei.com/consumer/en/support/feedback/#/).
+
+A standard service UUID is formed by concatenating the first 112 bits of the Base UUID (37BEA880-FC70-11EA-B720-000000000000), which is officially defined by the NearLink Alliance, with a 16-bit standard identifier. A custom service UUID must not use the first 112 bits of the Base UUID as its prefix.
 
 
 ## 36100050 Coordinated Device Set Management Not supported
@@ -228,7 +231,7 @@ The current device hardware does not support coordinated device set management.
 
 **Solution**
 
-To use the coordinated device set function, use a device that supports NearLink coordinated device set management, such as the phones and tablets that support NearLink audio. You can also check whether the device supports this feature by calling the device capability query API. Alternatively, [submit a ticket online](https://developer.huawei.com/consumer/en/support/feedback/#/).
+To use the cooperative device set management function, use a device that supports the NearLink cooperative device set management feature, such as the phones and tablets that support NearLink audio. You can also query the device capability API to check whether the device supports this feature, or [file a ticket online](https://developer.huawei.com/consumer/en/support/feedback/#/).
 
 
 ## 36100099 Operation Failed
@@ -243,10 +246,12 @@ An unexpected internal error occurred during system processing.
 
 **Possible Causes**
 
-An unknown error occurred.
+1. [startPairing](js-apis-nearlink-remote-device.md#startpairing) is repeatedly called to initiate pairing when the device has already been paired.
 
-If the device has been paired, this error code will be returned when you call [startPairing](js-apis-nearlink-remote-device.md#startpairing) to initiate pairing.
+2. Other unexpected internal errors.
 
 **Solution**
 
-Try again. If the fault persists, [submit a ticket online](https://developer.huawei.com/consumer/en/support/feedback/#/).
+1. Check whether the device has been paired. If it has, do not repeatedly call [startPairing](js-apis-nearlink-remote-device.md#startpairing) to initiate pairing.
+
+2. Try again. If the problem persists, [submit a ticket online](https://developer.huawei.com/consumer/en/support/feedback/#/).

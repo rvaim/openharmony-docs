@@ -18,7 +18,7 @@ Through Mechanic Kit, your applications can control and interact with mechanic d
 Mechanic Kit primarily targets interaction control scenarios involving mechanic devices such as gimbals.
 
 - **Object tracking**: Enable face tracking and object tracking through mechanic devices to enhance photography quality.
-- **Photographying control**: With mobile phones serving as control terminals, manipulate mechanic devices like gimbals for precise angle adjustment and motion trajectory control.
+- **Photographing control**: With mobile phones serving as control terminals, manipulate mechanic devices like gimbals for precise angle adjustment and motion trajectory control.
 
 Mechanic Kit provides device connection, target tracking, and precise control functions, making it more convenient to build mechanic accessory control applications. 
 

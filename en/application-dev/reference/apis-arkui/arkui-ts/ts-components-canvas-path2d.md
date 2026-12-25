@@ -378,7 +378,7 @@ Draws a cubic Bezier curve on the canvas.
           .backgroundColor('#ffff00')
           .onReady(() => {
             this.path2Db.moveTo(10, 10)
-            this.path2Db.BezierCurveTo(20, 100, 200, 100, 200, 20)
+            this.path2Db.bezierCurveTo(20, 100, 200, 100, 200, 20)
             this.context.stroke(this.path2Db)
           })
       }

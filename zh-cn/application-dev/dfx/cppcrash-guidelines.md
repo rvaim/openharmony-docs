@@ -188,7 +188,7 @@ HiAppEvent给开发者提供了故障订阅接口，详见[HiAppEvent介绍](hia
 | Fingerprint | 故障特征，聚类同类问题的哈希值，哈希值相同即判定为同一故障原因。 | 8 | 是 | - |
 | Enabled app log configs | 使能的配置参数列表 | 20 | 否 | 仅用户配置时打印，详见[应用通过HiAppEvent设置崩溃日志配置参数场景日志规格](#应用通过hiappevent设置崩溃日志配置参数场景日志规格)。 |
 | Module name | 模块名 | 8 | 是 | - |
-| ReleaseType | 应用的版本类型 | 23 | 否 | 仅在应用进程提供，release表示应用为[release版本应用](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)，debug表示应用为[debug版本应用](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)。 |
+| ReleaseType | 应用的版本类型 | 23 | 否 | 仅在应用进程提供，release表示应用为使用[release模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)构建的应用，debug表示应用为使用[debug模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)构建的应用。 |
 | CpuAbi | 二进制接口类型 | 23 | 否 | 仅在应用进程提供。 |
 | Version | 应用版本号（点分格式） | 8 | 否 | 仅在应用进程提供。 |
 | VersionCode | 应用版本号（整数格式） | 8 | 否 | 仅在应用进程提供。 |
@@ -207,11 +207,11 @@ HiAppEvent给开发者提供了故障订阅接口，详见[HiAppEvent介绍](hia
 | Device Memory(kB) | 整机内存信息 | 20 | 否 | 依赖维测服务进程，若发生故障时维测服务进程停止或设备重启则无此字段，详见[实现原理](#实现原理)。 |
 | Log source | 用于标识采集日志的方式，目前有以下几种方式： <br> **processdump：** 由用户态生成<br> **pdump：** 用户态生成cppcrash日志失败时由内核补偿生成<br> **liteprocessdump：** render/cpu等低权限进程崩溃时由用户态生成<br> 不同方式下生成日志规格会有差异，详见[不同采集方式下日志规格差异](#不同采集方式下日志规格差异)。 | 26.0.0 | 是 | - |
 | Reason | 故障原因 | 8 | 是 | - |
-| LastFatalMessage | Fatal消息 | 8 | 否 | 以下几种情况共用此字段：<br> 解析到不可靠的栈帧地址时输出的提示信息。<br> 因ABORT信号崩溃退出时保存最后一条FATAL级Hilog日志。<br>系统内部的维测信息。<br>应用通过[OH_HiDebug_SetCrashObj](hidebug-guidelines.md#添加维测信息到崩溃日志中)设置的字符串信息。<br>从API版本26.0.0开始，应用若开启[模块加载链路调试开关](../arkts-utils/arkts-module-debug.md)，则此字段包含模块加载链路。|
+| LastFatalMessage | Fatal消息 | 8 | 否 | 以下几种情况共用此字段：<br> 解析到不可靠的栈帧地址时输出的提示信息。<br> 因ABORT信号崩溃退出时保存最后一条FATAL级Hilog日志。<br>系统内部的维测信息。<br>应用通过[OH_HiDebug_SetCrashObj()](hidebug-guidelines.md#添加维测信息到崩溃日志中)设置的字符串信息。<br>从API版本26.0.0开始，应用若开启[模块加载链路调试开关](../arkts-utils/arkts-module-debug.md)，则此字段包含模块加载链路。|
 | Fault thread info | 故障线程信息 | 8 | 是 | - |
 | SubmitterStacktrace | 提交者线程栈 | 12 | 否 | 异步线程栈跟踪维测功能默认仅在ARM 64位系统中开启。<br>对于**API version 22**之前版本，**三方和系统应用**通过libuv和ffrt提交异步任务仅debug版本默认开启。<br>对于**API version 22**及之后版本，**三方应用**通过libuv提交异步任务debug和release版本均默认开启；**三方和系统应用**通过ffrt提交异步任务仅debug版本默认开启。 |
 | Registers | 故障现场寄存器 | 8 | 是 | - |
-| ExtraCrashInfo | 额外的内存信息 | 23 | 否 | 应用通过[OH_HiDebug_SetCrashObj](hidebug-guidelines.md#添加维测信息到崩溃日志中)设置的内存信息。 |
+| ExtraCrashInfo | 额外的内存信息 | 23 | 否 | 应用通过[OH_HiDebug_SetCrashObj()](hidebug-guidelines.md#添加维测信息到崩溃日志中)设置的内存信息。 |
 | Other thread info | 其他线程信息 | 8 | 是 | - |
 | Memory near registers | 故障现场寄存器附近内存值 | 8 | 是 | - |
 | FaultStack | 故障线程栈内存信息 | 8 | 是 | - |
@@ -721,7 +721,7 @@ Tid:29192, Name:OS_FFRT_2_0                 <- 故障线程号，线程名
 
 ### 应用通过HiAppEvent设置崩溃日志配置参数场景日志规格
 
-系统提供了通用的崩溃日志生成功能，但部分应用有自定义日志内容的需求。因此从**API version 20**开始，可通过设置[setEventConfig](hiappevent-watcher-crash-events.md#seteventconfig接口说明)接口配置自定义日志内容。
+系统提供了通用的崩溃日志生成功能，但部分应用有自定义日志内容的需求。因此从**API version 20**开始，可通过设置[setEventConfig()](hiappevent-watcher-crash-events.md#seteventconfig接口说明)接口配置自定义日志内容。
 
 以下是一份DevEco Studio归档在FaultLog的系统崩溃日志的核心内容：
 
@@ -823,7 +823,7 @@ Uid:0
 > leaves foreground：应用在后台运行。
 
 ### 包含额外内存信息的故障场景日志规格
-通过使用HiDebug提供添加维测信息的接口[OH_HiDebug_SetCrashObj](hidebug-guidelines.md#添加维测信息到崩溃日志中)，开发者可根据业务需要将维测信息添加到崩溃日志中，若程序发生崩溃，可在崩溃日志中找到该维测信息。
+通过使用HiDebug提供添加维测信息的接口[OH_HiDebug_SetCrashObj()](hidebug-guidelines.md#添加维测信息到崩溃日志中)，开发者可根据业务需要将维测信息添加到崩溃日志中，若程序发生崩溃，可在崩溃日志中找到该维测信息。
 
 故障文件按照设置长度从指定地址记录内存内容。以长度64字节为例：
 
@@ -1059,7 +1059,7 @@ at onPageShow (sample|sample|1.0.0|src/main/ets/pages/Index.ts:381:36)
 
 > **注意：**
 >
-> 此功能只能在[debug版本应用](performance-analysis-kit-terminology.md#debug版本应用)开启。
+> 此功能只能在使用[debug模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)构建的应用中开启。
 
 SIGPIPE异常退出时关键日志如下所示：
 ```text
@@ -1142,7 +1142,7 @@ SIGPIPE异常退出时关键日志如下所示：
 
 ### 应用主动退出缺失崩溃日志
 
-为解决应用调用`exit()`、`_exit()`等函数主动退出时因缺失调用栈而难以定位的问题，从API版本26.1.0开始，系统支持“退出捕获”功能。该功能默认关闭且仅限于[debug版本应用](performance-analysis-kit-terminology.md#debug版本应用)的开发调试，开启后会将符合条件的主动退出转换为`SIGABRT`信号，从而生成包含调用栈的CppCrash日志。
+为解决应用调用`exit()`、`_exit()`等函数主动退出时因缺失调用栈而难以定位的问题，从API版本26.1.0开始，系统支持“退出捕获”功能。该功能默认关闭且仅限于使用[debug模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)构建的应用的开发调试，开启后会将符合条件的主动退出转换为`SIGABRT`信号，从而生成包含调用栈的CppCrash日志。
 
 开发者可通过hdc工具设置系统参数`hilog.exit.catch.abort`，该参数控制退出捕获功能的开启和关闭。由于该参数在应用进程启动时读取，修改后必须重启目标应用进程才能生效。
 

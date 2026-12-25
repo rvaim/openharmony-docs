@@ -172,7 +172,7 @@ Defines quantization types.
 
 | Enum Item| Description|
 | -- | -- |
-| OH_AI_NO_QUANT = 0 | No quantification.|
+| OH_AI_NO_QUANT = 0 | No quantization.|
 | OH_AI_WEIGHT_QUANT = 1 | Weight quantization.|
 | OH_AI_FULL_QUANT = 2 | Full quantization.|
 | OH_AI_UNKNOWN_QUANT_TYPE = 0xFFFFFFFF | Invalid quantization type.|

@@ -39,24 +39,24 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [FFRT_C_API int ffrt_queue_attr_init(ffrt_queue_attr_t* attr)](#ffrt_queue_attr_init) | 初始化队列属性。该队列属性不再使用时，必须通过[ffrt_queue_attr_destroy](capi-queue-h.md#ffrt_queue_attr_destroy)销毁。 |
-| [FFRT_C_API void ffrt_queue_attr_destroy(ffrt_queue_attr_t* attr)](#ffrt_queue_attr_destroy) | 销毁队列属性。该队列属性必须已通过[ffrt_queue_attr_init](capi-queue-h.md#ffrt_queue_attr_init)初始化。 |
+| [FFRT_C_API int ffrt_queue_attr_init(ffrt_queue_attr_t* attr)](#ffrt_queue_attr_init) | 初始化队列属性。该队列属性不再使用时，必须通过[ffrt_queue_attr_destroy()](capi-queue-h.md#ffrt_queue_attr_destroy)销毁。 |
+| [FFRT_C_API void ffrt_queue_attr_destroy(ffrt_queue_attr_t* attr)](#ffrt_queue_attr_destroy) | 销毁队列属性。该队列属性必须已通过[ffrt_queue_attr_init()](capi-queue-h.md#ffrt_queue_attr_init)初始化。 |
 | [FFRT_C_API void ffrt_queue_attr_set_qos(ffrt_queue_attr_t* attr, ffrt_qos_t qos)](#ffrt_queue_attr_set_qos) | 设置队列属性的QoS。 |
 | [FFRT_C_API ffrt_qos_t ffrt_queue_attr_get_qos(const ffrt_queue_attr_t* attr)](#ffrt_queue_attr_get_qos) | 获取队列属性的QoS。 |
 | [FFRT_C_API void ffrt_queue_attr_set_timeout(ffrt_queue_attr_t* attr, uint64_t timeout_us)](#ffrt_queue_attr_set_timeout) | 设置队列属性的任务执行超时时长。 |
 | [FFRT_C_API uint64_t ffrt_queue_attr_get_timeout(const ffrt_queue_attr_t* attr)](#ffrt_queue_attr_get_timeout) | 获取队列属性的任务执行超时时长。 |
-| [FFRT_C_API void ffrt_queue_attr_set_callback(ffrt_queue_attr_t* attr, ffrt_function_header_t* f)](#ffrt_queue_attr_set_callback) | 设置队列属性的超时回调函数。当队列中的任务执行时间超过通过[ffrt_queue_attr_set_timeout](capi-queue-h.md#ffrt_queue_attr_set_timeout)设置的超时时长时触发该回调。 |
+| [FFRT_C_API void ffrt_queue_attr_set_callback(ffrt_queue_attr_t* attr, ffrt_function_header_t* f)](#ffrt_queue_attr_set_callback) | 设置队列属性的超时回调函数。当队列中的任务执行时间超过通过[ffrt_queue_attr_set_timeout()](capi-queue-h.md#ffrt_queue_attr_set_timeout)设置的超时时长时触发该回调。 |
 | [FFRT_C_API ffrt_function_header_t* ffrt_queue_attr_get_callback(const ffrt_queue_attr_t* attr)](#ffrt_queue_attr_get_callback) | 获取队列属性的超时回调函数。 |
 | [FFRT_C_API void ffrt_queue_attr_set_max_concurrency(ffrt_queue_attr_t* attr, const int max_concurrency)](#ffrt_queue_attr_set_max_concurrency) | 设置并发队列属性的最大并发度。 |
 | [FFRT_C_API int ffrt_queue_attr_get_max_concurrency(const ffrt_queue_attr_t* attr)](#ffrt_queue_attr_get_max_concurrency) | 获取并发队列属性的最大并发度。 |
 | [FFRT_C_API void ffrt_queue_attr_set_thread_mode(ffrt_queue_attr_t* attr, bool mode)](#ffrt_queue_attr_set_thread_mode) | 设置队列属性的执行模式。该接口指定队列中的任务是以协程模式还是线程模式执行。默认以协程模式执行。将mode设为`true`时启用基于线程的执行。 |
 | [FFRT_C_API bool ffrt_queue_attr_get_thread_mode(const ffrt_queue_attr_t* attr)](#ffrt_queue_attr_get_thread_mode) | 获取队列属性的执行模式。 |
-| [FFRT_C_API ffrt_queue_t ffrt_queue_create(ffrt_queue_type_t type, const char* name, const ffrt_queue_attr_t* attr)](#ffrt_queue_create) | 创建队列。该队列不再使用时，必须通过[ffrt_queue_destroy](capi-queue-h.md#ffrt_queue_destroy)销毁。 |
-| [FFRT_C_API void ffrt_queue_destroy(ffrt_queue_t queue)](#ffrt_queue_destroy) | 销毁队列。该队列必须已通过[ffrt_queue_create](capi-queue-h.md#ffrt_queue_create)创建。销毁时会取消尚未开始执行的任务，并阻塞等待正在执行的任务完成。 |
+| [FFRT_C_API ffrt_queue_t ffrt_queue_create(ffrt_queue_type_t type, const char* name, const ffrt_queue_attr_t* attr)](#ffrt_queue_create) | 创建队列。该队列不再使用时，必须通过[ffrt_queue_destroy()](capi-queue-h.md#ffrt_queue_destroy)销毁。 |
+| [FFRT_C_API void ffrt_queue_destroy(ffrt_queue_t queue)](#ffrt_queue_destroy) | 销毁队列。该队列必须已通过[ffrt_queue_create()](capi-queue-h.md#ffrt_queue_create)创建。销毁时会取消尚未开始执行的任务，并阻塞等待正在执行的任务完成。 |
 | [FFRT_C_API void ffrt_queue_submit(ffrt_queue_t queue, ffrt_function_header_t* f, const ffrt_task_attr_t* attr)](#ffrt_queue_submit) | 提交任务到队列。 |
 | [FFRT_C_API ffrt_task_handle_t ffrt_queue_submit_h(ffrt_queue_t queue, ffrt_function_header_t* f, const ffrt_task_attr_t* attr)](#ffrt_queue_submit_h) | 提交任务到队列，并获取任务句柄。 |
-| [FFRT_C_API void ffrt_queue_submit_f(ffrt_queue_t queue, ffrt_function_t func, void* arg, const ffrt_task_attr_t* attr)](#ffrt_queue_submit_f) | 提交任务到队列，是[ffrt_queue_submit](capi-queue-h.md#ffrt_queue_submit)接口的简化形式。该接口将给定的任务函数及其参数包装为用于队列提交的任务包装器（`ffrt_function_kind_queue`）。其中用于处理执行后清理的任务销毁回调（after_func）会被设为NULL，因而省略任何额外清理动作。生成的任务包装器随后通过[ffrt_queue_submit](capi-queue-h.md#ffrt_queue_submit)接口被提交到指定队列。 |
-| [FFRT_C_API ffrt_task_handle_t ffrt_queue_submit_h_f(ffrt_queue_t queue, ffrt_function_t func, void* arg, const ffrt_task_attr_t* attr)](#ffrt_queue_submit_h_f) | 提交任务到队列并获取任务句柄，是[ffrt_queue_submit_h](capi-queue-h.md#ffrt_queue_submit_h)接口的简化形式。该接口将给定的任务函数及其参数包装为用于队列提交的任务包装器（`ffrt_function_kind_queue`）。其中用于处理执行后清理的任务销毁回调（after_func）会被设为NULL，因而省略任何额外清理动作。生成的任务包装器随后通过[ffrt_queue_submit_h](capi-queue-h.md#ffrt_queue_submit_h)接口被提交到指定队列。 |
+| [FFRT_C_API void ffrt_queue_submit_f(ffrt_queue_t queue, ffrt_function_t func, void* arg, const ffrt_task_attr_t* attr)](#ffrt_queue_submit_f) | 提交任务到队列，是[ffrt_queue_submit()](capi-queue-h.md#ffrt_queue_submit)接口的简化形式。该接口将给定的任务函数及其参数包装为用于队列提交的任务包装器（`ffrt_function_kind_queue`）。其中用于处理执行后清理的任务销毁回调（after_func）会被设为NULL，因而省略任何额外清理动作。生成的任务包装器随后通过[ffrt_queue_submit()](capi-queue-h.md#ffrt_queue_submit)接口被提交到指定队列。 |
+| [FFRT_C_API ffrt_task_handle_t ffrt_queue_submit_h_f(ffrt_queue_t queue, ffrt_function_t func, void* arg, const ffrt_task_attr_t* attr)](#ffrt_queue_submit_h_f) | 提交任务到队列并获取任务句柄，是[ffrt_queue_submit_h()](capi-queue-h.md#ffrt_queue_submit_h)接口的简化形式。该接口将给定的任务函数及其参数包装为用于队列提交的任务包装器（`ffrt_function_kind_queue`）。其中用于处理执行后清理的任务销毁回调（after_func）会被设为NULL，因而省略任何额外清理动作。生成的任务包装器随后通过[ffrt_queue_submit_h()](capi-queue-h.md#ffrt_queue_submit_h)接口被提交到指定队列。 |
 | [FFRT_C_API void ffrt_queue_wait(ffrt_task_handle_t handle)](#ffrt_queue_wait) | 等待队列中的任务执行完成。 |
 | [FFRT_C_API int ffrt_queue_cancel(ffrt_task_handle_t handle)](#ffrt_queue_cancel) | 取消队列中的任务。已开始执行的任务无法被取消。 |
 | [FFRT_C_API ffrt_queue_t ffrt_get_main_queue(void)](#ffrt_get_main_queue) | 获取应用主线程队列。 |
@@ -93,7 +93,7 @@ FFRT_C_API int ffrt_queue_attr_init(ffrt_queue_attr_t* attr)
 
 **描述**
 
-初始化队列属性。该队列属性不再使用时，必须通过[ffrt_queue_attr_destroy](capi-queue-h.md#ffrt_queue_attr_destroy)销毁。
+初始化队列属性。该队列属性不再使用时，必须通过[ffrt_queue_attr_destroy()](capi-queue-h.md#ffrt_queue_attr_destroy)销毁。
 
 **起始版本：** 10
 
@@ -117,7 +117,7 @@ FFRT_C_API void ffrt_queue_attr_destroy(ffrt_queue_attr_t* attr)
 
 **描述**
 
-销毁队列属性。该队列属性必须已通过[ffrt_queue_attr_init](capi-queue-h.md#ffrt_queue_attr_init)初始化。
+销毁队列属性。该队列属性必须已通过[ffrt_queue_attr_init()](capi-queue-h.md#ffrt_queue_attr_init)初始化。
 
 **起始版本：** 10
 
@@ -221,7 +221,7 @@ FFRT_C_API void ffrt_queue_attr_set_callback(ffrt_queue_attr_t* attr, ffrt_funct
 
 **描述**
 
-设置队列属性的超时回调函数。当队列中的任务执行时间超过通过[ffrt_queue_attr_set_timeout](capi-queue-h.md#ffrt_queue_attr_set_timeout)设置的超时时长时触发该回调。
+设置队列属性的超时回调函数。当队列中的任务执行时间超过通过[ffrt_queue_attr_set_timeout()](capi-queue-h.md#ffrt_queue_attr_set_timeout)设置的超时时长时触发该回调。
 
 **起始版本：** 10
 
@@ -350,7 +350,7 @@ FFRT_C_API ffrt_queue_t ffrt_queue_create(ffrt_queue_type_t type, const char* na
 
 **描述**
 
-创建队列。该队列不再使用时，必须通过[ffrt_queue_destroy](capi-queue-h.md#ffrt_queue_destroy)销毁。
+创建队列。该队列不再使用时，必须通过[ffrt_queue_destroy()](capi-queue-h.md#ffrt_queue_destroy)销毁。
 
 **起始版本：** 10
 
@@ -376,7 +376,7 @@ FFRT_C_API void ffrt_queue_destroy(ffrt_queue_t queue)
 
 **描述**
 
-销毁队列。该队列必须已通过[ffrt_queue_create](capi-queue-h.md#ffrt_queue_create)创建。销毁时会取消尚未开始执行的任务，并阻塞等待正在执行的任务完成。
+销毁队列。该队列必须已通过[ffrt_queue_create()](capi-queue-h.md#ffrt_queue_create)创建。销毁时会取消尚未开始执行的任务，并阻塞等待正在执行的任务完成。
 
 **起始版本：** 10
 
@@ -408,7 +408,7 @@ FFRT_C_API void ffrt_queue_submit(ffrt_queue_t queue, ffrt_function_header_t* f,
 
 **参考：**
 
-[ffrt_queue_submit_h](capi-queue-h.md#ffrt_queue_submit_h)
+[ffrt_queue_submit_h()](capi-queue-h.md#ffrt_queue_submit_h)
 
 
 ### ffrt_queue_submit_h()
@@ -439,7 +439,7 @@ FFRT_C_API ffrt_task_handle_t ffrt_queue_submit_h(ffrt_queue_t queue, ffrt_funct
 
 **参考：**
 
-[ffrt_queue_submit](capi-queue-h.md#ffrt_queue_submit)
+[ffrt_queue_submit()](capi-queue-h.md#ffrt_queue_submit)
 
 
 ### ffrt_queue_submit_f()
@@ -450,7 +450,7 @@ FFRT_C_API void ffrt_queue_submit_f(ffrt_queue_t queue, ffrt_function_t func, vo
 
 **描述**
 
-提交任务到队列，是[ffrt_queue_submit](capi-queue-h.md#ffrt_queue_submit)接口的简化形式。该接口将给定的任务函数及其参数包装为用于队列提交的任务包装器（`ffrt_function_kind_queue`）。其中用于处理执行后清理的任务销毁回调（after_func）会被设为NULL，因而省略任何额外清理动作。生成的任务包装器随后通过[ffrt_queue_submit](capi-queue-h.md#ffrt_queue_submit)接口被提交到指定队列。
+提交任务到队列，是[ffrt_queue_submit()](capi-queue-h.md#ffrt_queue_submit)接口的简化形式。该接口将给定的任务函数及其参数包装为用于队列提交的任务包装器（`ffrt_function_kind_queue`）。其中用于处理执行后清理的任务销毁回调（after_func）会被设为NULL，因而省略任何额外清理动作。生成的任务包装器随后通过[ffrt_queue_submit()](capi-queue-h.md#ffrt_queue_submit)接口被提交到指定队列。
 
 **起始版本：** 20
 
@@ -465,7 +465,7 @@ FFRT_C_API void ffrt_queue_submit_f(ffrt_queue_t queue, ffrt_function_t func, vo
 
 **参考：**
 
-[ffrt_queue_submit](capi-queue-h.md#ffrt_queue_submit)
+[ffrt_queue_submit()](capi-queue-h.md#ffrt_queue_submit)
 
 
 ### ffrt_queue_submit_h_f()
@@ -476,7 +476,7 @@ FFRT_C_API ffrt_task_handle_t ffrt_queue_submit_h_f(ffrt_queue_t queue, ffrt_fun
 
 **描述**
 
-提交任务到队列并获取任务句柄，是[ffrt_queue_submit_h](capi-queue-h.md#ffrt_queue_submit_h)接口的简化形式。该接口将给定的任务函数及其参数包装为用于队列提交的任务包装器（`ffrt_function_kind_queue`）。其中用于处理执行后清理的任务销毁回调（after_func）会被设为NULL，因而省略任何额外清理动作。生成的任务包装器随后通过[ffrt_queue_submit_h](capi-queue-h.md#ffrt_queue_submit_h)接口被提交到指定队列。
+提交任务到队列并获取任务句柄，是[ffrt_queue_submit_h()](capi-queue-h.md#ffrt_queue_submit_h)接口的简化形式。该接口将给定的任务函数及其参数包装为用于队列提交的任务包装器（`ffrt_function_kind_queue`）。其中用于处理执行后清理的任务销毁回调（after_func）会被设为NULL，因而省略任何额外清理动作。生成的任务包装器随后通过[ffrt_queue_submit_h()](capi-queue-h.md#ffrt_queue_submit_h)接口被提交到指定队列。
 
 **起始版本：** 20
 
@@ -497,7 +497,7 @@ FFRT_C_API ffrt_task_handle_t ffrt_queue_submit_h_f(ffrt_queue_t queue, ffrt_fun
 
 **参考：**
 
-[ffrt_queue_submit_h](capi-queue-h.md#ffrt_queue_submit_h)
+[ffrt_queue_submit_h()](capi-queue-h.md#ffrt_queue_submit_h)
 
 
 ### ffrt_queue_wait()

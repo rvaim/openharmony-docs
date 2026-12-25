@@ -4,10 +4,10 @@
 <!--Owner: @wangrui7-->
 <!--Designer: @yangyang2-->
 <!--Tester: @Ytt-test-->
-<!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=951edb63b07f207bbb4fcf80eb63c2ad5eabd6ff translatedAt=2026-12-15T01:17:06.932Z pushedAt=2026-12-16T01:32:36.150Z nl=1 -->
+<!--Adviser: @hu-zhiqiang1-->
+<!-- md-trans-meta sourceCommit=9e4113ba499c03cbf97a96102f0e2401b740e5bf translatedAt=2026-12-22T07:25:34.332Z pushedAt=2026-12-22T08:49:39.019Z nl=1 -->
 
-The DSoftBus module **conversation** provides APIs for cross-device interaction of apps, including obtaining the trusted device list, and sending and receiving session data. With this module, your app can obtain trusted devices under the same account, register a listener to receive cross-device data, and send data to a specified device through a session channel. This module is applicable to scenarios that require cross-device collaboration and multi-device data transfer, simplifying the development of cross-device interaction.
+The DSoftBus module **conversation** provides APIs for cross-device interaction of apps, including obtaining the trusted device list and sending and receiving session data. With this module, your app can obtain trusted devices under the same account, register a listener to receive cross-device data, and send data to a specified device through a session channel. This module is applicable to scenarios that require cross-device collaboration and multi-device data transfer, simplifying the development of cross-device interaction.
 
 **Since:** 26.0.1
 
@@ -17,7 +17,7 @@ The DSoftBus module **conversation** provides APIs for cross-device interaction 
 
 ## Modules to Import
 
-```TypeScript
+```ts
 import { conversation } from '@kit.DistributedServiceKit';
 ```
 
@@ -39,7 +39,7 @@ Obtains the trusted device list. Typical use scenarios include querying availabl
 
 | Type                 | Description              |
 | ------------------- | ---------------- |
-| [DeviceNodeInfo[]](#devicenodeinfo) | List of obtained device information. The **udid** field in the returned device information is valid only when the **ohos.permission.sec.ACCESS_UDID** permission is configured. Otherwise, it is an empty string. |
+| [DeviceNodeInfo[]](#devicenodeinfo) | Device node information. The **udid** field in the returned device information is valid only when the **ohos.permission.sec.ACCESS_UDID** permission is configured. Otherwise, it is an empty string. |
 
 **Error codes**
 
@@ -54,7 +54,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 **Example**
 
-```TypeScript
+```ts
 import { conversation } from '@kit.DistributedServiceKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
@@ -65,8 +65,8 @@ try {
     console.info(`device name: ${device.deviceName}, networkId: ${device.networkId}`);
   }
 } catch (err) {
-  const e: BusinessError = err as BusinessError;
-  console.error(`getTrustedDevices errCode: ${e.code}, errMessage: ${e.message}`);
+  const error: BusinessError = err as BusinessError;
+  console.error(`getTrustedDevices errCode: ${error.code}, errMessage: ${error.message}`);
 }
 ```
 
@@ -76,7 +76,7 @@ postConversationData(deviceId:&nbsp;string,&nbsp;bundleName:&nbsp;string,&nbsp;a
 
 Sends session data to the target device. The target device must be a trusted device under the same account. The network ID or UDID of the target device is used for device addressing. Data is sent to the app with the registered listener on the target device based on the specified bundle name and ability name. Typical use scenarios include sending collaboration commands across devices.
 
-**Required permissions**: ohos.permission.DISTRIBUTED_DATASYNC
+**Required permissions:** ohos.permission.DISTRIBUTED_DATASYNC
 
 **System capability:** SystemCapability.Communication.SoftBus.Core
 
@@ -88,10 +88,16 @@ Sends session data to the target device. The target device must be a trusted dev
 
 | Name      | Type                                      | Mandatory  | Description      |
 | --------- | ---------------------------------------- | ---- | -------- |
-| deviceId  | string  | Yes    | Network ID or UDID of the target device. It can be obtained by calling [getTrustedDevices()](#conversationgettrusteddevices). When **UDID** is passed, a wider range of cross-device message transmission scenarios is supported. When a **networkId** is passed, basic message transmission requirements can be met. You are advised to pass **UDID** first. Both the **networkId** and **UDID** must contain 64 bytes. Error code 401 is returned when an invalid value is passed.  |
-| bundleName | string  | Yes   | Name of the target bundle to which data is sent. The value contains 1 to 127 bytes and must be the same as the bundle name of the app registered with a listener on the target device by calling [registerConversationListener](#conversationregisterconversationlistener). If this requirement is not met, data cannot be sent to the target app. If an invalid or empty value is passed, error code 401 is returned. |
+| deviceId  | string  | Yes    | Network ID or UDID of the target device. It can be obtained by calling [getTrustedDevices()](#conversationgettrusteddevices). When **UDID** is passed, a wider range of cross-device message transmission scenarios is supported. When **networkId** is passed, basic message transmission requirements can be met. You are advised to pass **UDID** first. Both **networkId** and **UDID** must contain 64 bytes. Error code 401 is returned when an invalid value is passed.  |
+| bundleName | string  | Yes    | Name of the target bundle to which data is sent. The value contains 1 to 127 bytes and must be the same as the bundle name of the app registered with a listener on the target device by calling [registerConversationListener()](#conversationregisterconversationlistener). If this requirement is not met, data cannot be sent to the target app. If an invalid or empty value is passed, error code 401 is returned.  |
 | abilityName | string  | Yes   | Name of the target ability to which data is sent. The value contains 1 to 127 bytes and must be the same as the ability name of the app registered with a session listener on the target device. If this requirement is not met, data cannot be sent to the target app. If an invalid or empty value is passed, error code 401 is returned. |
 | msg | ArrayBuffer  | Yes   | Message to be sent. A maximum of 10,240 bytes can be sent at a time. The data structure is defined by the application layer protocol. If empty or invalid data is passed, error code 401 is returned. |
+
+**Return value**
+
+| Type                    | Description                       |
+| ------------------- | ------------------ |
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -111,7 +117,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 **Example**
 
-```TypeScript
+```ts
 import { conversation } from '@kit.DistributedServiceKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
@@ -129,8 +135,8 @@ try {
     console.error(`postConversationData errCode: ${err.code}, errMessage: ${err.message}`);
   });
 } catch (err) {
-  const e: BusinessError = err as BusinessError;
-  console.error(`postConversationData errCode: ${e.code}, errMessage: ${e.message}`);
+  const error: BusinessError = err as BusinessError;
+  console.error(`postConversationData errCode: ${error.code}, errMessage: ${error.message}`);
 }
 ```
 
@@ -138,11 +144,11 @@ try {
 
 registerConversationListener(bundleName:&nbsp;string,&nbsp;abilityName:&nbsp;string,&nbsp;dataCallback:&nbsp;DataCallback):&nbsp;void
 
-Registers a listener to receive data from trusted devices under the same account. When the remote device sends data to the local device by calling [postConversationData](#conversationpostconversationdata), the data is distributed to the registered callback based on the specified bundle name and ability name. Only one listener can be registered for the same bundle name and ability name. Duplicate registration will overwrite the previously registered listener.
+Registers a listener to receive data from trusted devices under the same account. When the remote device sends data to the local device by calling [postConversationData()](#conversationpostconversationdata), the data is distributed to the registered callback based on the specified bundle name and ability name. Only one listener can be registered for the same bundle name and ability name. Duplicate registration will overwrite the previously registered listener.
 
-**API called in pairs:** This API must be used in pairs with [unregisterConversationListener](#conversationunregisterconversationlistener), which is called to unregister the listener to release resources.
+**API called in pairs:** This API must be used in pairs with [unregisterConversationListener()](#conversationunregisterconversationlistener), which is called to unregister the listener to release resources.
 
-**Required permissions**: ohos.permission.DISTRIBUTED_DATASYNC
+**Required permissions:** ohos.permission.DISTRIBUTED_DATASYNC
 
 **System capability:** SystemCapability.Communication.SoftBus.Core
 
@@ -172,7 +178,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 **Example**
 
-```TypeScript
+```ts
 import { conversation } from '@kit.DistributedServiceKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
@@ -185,8 +191,8 @@ try {
   });
   console.info(`registerConversationListener success`);
 } catch (err) {
-  const e: BusinessError = err as BusinessError;
-  console.error(`registerConversationListener errCode: ${e.code}, errMessage: ${e.message}`);
+  const error: BusinessError = err as BusinessError;
+  console.error(`registerConversationListener errCode: ${error.code}, errMessage: ${error.message}`);
 }
 ```
 
@@ -194,9 +200,9 @@ try {
 
 unregisterConversationListener(bundleName:&nbsp;string,&nbsp;abilityName:&nbsp;string):&nbsp;void
 
-Unregisters the listener with the specified bundle name and ability name. This API must be used in pairs with [registerConversationListener](#conversationregisterconversationlistener) to unregister a registered listener. When the listener is no longer needed, call this API to unregister the listener to release resources. If the listener is not unregistered, resources will be continuously occupied. Only one listener can be registered for the same bundle name and ability name. Duplicate registration will overwrite the previously registered listener. After the listener is unregistered, the listener that is currently in effect will be removed. After this API is called, the app will no longer receive session data of the specified bundle name and ability name. If no listener has been registered for the specified bundle name and ability name, this API returns a success message.
+Unregisters the listener with the specified bundle name and ability name. This API must be used in pairs with [registerConversationListener()](#conversationregisterconversationlistener) to unregister a registered listener. When the listener is no longer needed, call this API to unregister the listener to release resources.  Only one listener can be registered for the same bundle name and ability name. Duplicate registration will overwrite the previously registered listener. After the listener is unregistered, the listener that is currently in effect will be removed. After this API is called, the app will no longer receive session data of the specified bundle name and ability name. If no listener with the specified bundle name and ability name has been registered before, this API returns a success message.
 
-**Required permissions**: ohos.permission.DISTRIBUTED_DATASYNC
+**Required permissions:** ohos.permission.DISTRIBUTED_DATASYNC
 
 **System capability:** SystemCapability.Communication.SoftBus.Core
 
@@ -225,7 +231,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 **Example**
 
-```TypeScript
+```ts
 import { conversation } from '@kit.DistributedServiceKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
@@ -236,8 +242,8 @@ try {
   conversation.unregisterConversationListener(bundleName, abilityName);
   console.info(`unregisterConversationListener success`);
 } catch (err) {
-  const e: BusinessError = err as BusinessError;
-  console.error(`unregisterConversationListener errCode: ${e.code}, errMessage: ${e.message}`);
+  const error: BusinessError = err as BusinessError;
+  console.error(`unregisterConversationListener errCode: ${error.code}, errMessage: ${error.message}`);
 }
 ```
 

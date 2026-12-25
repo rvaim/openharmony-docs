@@ -5,7 +5,7 @@
 <!--Designer: @w00373942-->
 <!--Tester: @dong-dongzhen-->
 <!--Adviser: @hu-zhiqiang1-->
-<!-- md-trans-meta sourceCommit=30ff403ace182f0de0060bb4c7a6927c49cd76ac translatedAt=2026-10-14T05:06:00.864Z pushedAt=2026-10-22T07:51:23.163Z nl=2 -->
+<!-- md-trans-meta sourceCommit=f319a1f5f4fb3dc589c0619d1ee8f7eaf4bd8837 translatedAt=2026-12-25T03:32:49.080Z pushedAt=2026-12-25T06:18:07.197Z nl=1 -->
 
 The **DriverExtensionContext** module provides the context of **DriverExtensionAbility**. It inherits from **ExtensionContext**.
 

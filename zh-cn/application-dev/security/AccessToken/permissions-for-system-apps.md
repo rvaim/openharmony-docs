@@ -2305,7 +2305,7 @@
 
 ## ohos.permission.PLUGIN_UPDATE
 
-允许业务方调用升级相关接口完成插件、AI模型的后下载和更新业务。
+允许应用和系统服务调用升级接口下载、更新插件和AI模型。
 
 **权限级别**：system_basic
 
@@ -2462,6 +2462,20 @@
 **支持设备**：Phone | PC/2in1 | Tablet
 
 **起始版本**：14
+
+## ohos.permission.ENABLE_PROFILER
+
+允许应用导出目标进程的堆内存分配和释放信息。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | TV | Wearable | PC/2in1 | Tablet | Car | SmartHomeHost
+
+**起始版本**：12
 
 ## ohos.permission.PUBLISH_SYSTEM_COMMON_EVENT
 
@@ -8128,7 +8142,7 @@
 
 ## ohos.permission.ACCESS_INTIMATE_RELATION_INFO
 
-允许获取亲密关系人信息及拉起亲密人页面。
+允许获取亲密关系人信息及拉起亲密关系人页面。
 
 **权限级别**：system_basic
 
@@ -8314,8 +8328,6 @@
 
 **起始版本**：26.0.0
 
-**变更信息**：从API版本26.1.0开始，增加支持在设备类型Car上申请。
-
 ## ohos.permission.EXEC_CLI_TOOL
 
 允许系统应用执行CLI工具。
@@ -8329,8 +8341,6 @@
 **支持设备**：Phone | PC/2in1 | Tablet | Car
 
 **起始版本**：26.0.0
-
-**变更信息**：从API版本26.1.0开始，增加支持在设备类型Car上申请。
 
 ## ohos.permission.cli.GET_STORAGE_MANAGER
 
@@ -9136,7 +9146,7 @@
 
 **是否支持证书授权**：true
 
-**支持设备**：Phone | PC/2in1 | Tablet | TV | Car
+**支持设备**：Phone | PC/2in1 | Tablet | TV | Car | Wearable
 
 **起始版本**：26.0.0
 
@@ -9804,7 +9814,7 @@
 
 **支持设备**：PC/2in1 | Tablet
 
-**起始版本**：26.1.0
+**起始版本**：26.0.1
 
 ## ohos.permission.vehicle.INNER_NETWORK
 
@@ -10348,7 +10358,7 @@
 
 ## ohos.permission.vehicle.FCM_P2P_ADMISSION
 
-允许系统应用控制WI-FI P2P组客户端的接入。
+允许系统应用控制Wi-Fi P2P组客户端的接入。
 
 **权限级别**：system_basic
 
@@ -10445,3 +10455,73 @@
 **支持设备**：Car
 
 **起始版本**：26.1.0
+
+## ohos.permission.DELETE_MODEL_FILE
+
+允许系统应用删除模型管理服务的模型文件。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | PC/2in1 | Tablet
+
+**起始版本**：26.1.0
+
+## ohos.permission.CONTROL_COMPONENT
+
+允许应用管理指定组件是否支持被模拟操控。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | PC/2in1 | Tablet
+
+**起始版本**：26.1.0
+
+## ohos.permission.ACCESS_MODEL_FILE
+
+允许系统应用使用模型管理服务的模型文件。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | PC/2in1 | Tablet
+
+**起始版本**：26.1.0
+
+## ohos.permission.ACCESS_ADMIN_PROVISIONING
+
+允许系统应用拉起设备管理服务协议。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：PC/2in1 | Tablet
+
+**起始版本**：26.1.0
+
+## ohos.permission.cli.GET_HOTSPOT
+
+允许应用查看热点是否在本设备上支持或共享。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | TV | Wearable | PC/2in1 | Tablet | Car | LiteWearable
+
+**起始版本**：26.0.0

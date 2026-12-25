@@ -16,4 +16,4 @@
 | 名称 | 描述 |
 | -- | -- |
 | [oh_archive.h](capi-oh-archive-h.md) | 压缩解压缩模块接口定义，提供文件压缩解压缩、数据的流式压缩解压缩，缓冲区压缩解压缩的native接口。 |
-| [oh_archive_errcode.h](capi-oh-archive-errcode-h.md) | 提供压缩解压模块错误码的声明。 |
+| [oh_archive_errcode.h](capi-oh-archive-errcode-h.md) | 提供压缩解压缩模块错误码的声明。 |

@@ -9,7 +9,7 @@
 
 ## Overview
 
-Declares the APIs for querying hardware device information.
+Declares APIs for querying hardware device information.
 
 **File to include:** <boardinfo.h>
 
@@ -27,8 +27,8 @@ Declares the APIs for querying hardware device information.
 
 | Name | Description |
 | -- | -- |
-| [const char *OH_BoardInfo_GetCpuId(void)](#oh_boardinfo_getcpuid) | Obtains the device CPUID. |
-| [int32_t OH_BoardInfo_GetBoardSn(char *boardSn)](#oh_boardinfo_getboardsn) | Obtains the device SN. The value length is 16. The parameter buffer capacity must not be less than 17 bytes (including the terminator). |
+| [const char *OH_BoardInfo_GetCpuId(void)](#oh_boardinfo_getcpuid) | Obtains the CPU ID of the device. |
+| [int32_t OH_BoardInfo_GetBoardSn(char *boardSn)](#oh_boardinfo_getboardsn) | Obtains the device serial number. The value length is 16. The buffer capacity must not be less than 17 bytes (including the terminator). |
 
 ## Function Description
 
@@ -40,7 +40,7 @@ const char *OH_BoardInfo_GetCpuId(void)
 
 **Description**
 
-Obtains the device CPUID.
+Obtains the CPU ID of the device.
 
 **Since:** 26.1.0
 
@@ -48,7 +48,7 @@ Obtains the device CPUID.
 
 | Type | Description |
 | -- | -- |
-| const char* | Device CPUID. String type. |
+| const char* | Pointer to the CPU ID of the device. The value is of the string type. |
 
 ### OH_BoardInfo_GetBoardSn()
 
@@ -58,7 +58,7 @@ int32_t OH_BoardInfo_GetBoardSn(char *boardSn)
 
 **Description**
 
-Obtains the device SN. The value length is 16. The parameter buffer capacity must not be less than 17 bytes (including the terminator).
+Obtains the device serial number. The value length is 16. The buffer capacity must not be less than 17 bytes (including the terminator).
 
 **Required permissions:** ohos.permission.ACCESS_BOARD_INFO
 
@@ -66,7 +66,7 @@ Obtains the device SN. The value length is 16. The parameter buffer capacity mus
 
 | Name | Description |
 | --  | -- |
-| char* boardSn | Board serial number. The buffer capacity must not be less than 17 bytes (including the terminator). |
+| char* boardSn | Board serial number. The buffer capacity cannot be less than 17 bytes (including the terminator). |
 
 **Since:** 26.1.0
 
@@ -74,4 +74,4 @@ Obtains the device SN. The value length is 16. The parameter buffer capacity mus
 
 | Type | Description |
 | -- | -- |
-| int32_t | <ul><li>Returns **0** if the operation is successful.</li><li>Returns **201** if the caller does not have **ohos.permission.ACCESS_BOARD_INFO**.</li><li>Returns **401** if the input parameter passed by the caller is null or invalid.</li></ul> |
+| int32_t | <ul><li>Returns **0** if the operation is successful.</li><li>Returns **201** if the caller does not have the **ohos.permission.ACCESS_BOARD_INFO** permission.</li><li>Returns **401** if the input parameter passed by the caller is null or invalid.</li></ul> |

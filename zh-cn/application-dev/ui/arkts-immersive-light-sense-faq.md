@@ -372,6 +372,43 @@ Column() {
 }))
 ```
 
+## 设置colorMode后组件内容深浅色不随材质变化
+
+**问题现象**
+
+为沉浸式系统材质的[colorMode](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)设置非[ThemeColorMode](../reference/apis-arkui/arkui-ts/ts-universal-attributes-foreground-blur-style.md#themecolormode枚举说明).SYSTEM的值后，材质的深浅色被固定为指定模式，但组件内容的深浅色不随材质变化。例如材质固定为深色模式时，组件文字颜色仍跟随浅色主题显示为深色，深色文字叠加深色材质，内容难以辨认。
+
+**可能原因**
+
+colorMode仅控制材质自身的深浅色，不影响子组件内容。设置后组件及其子组件的文字等颜色仍跟随[WithTheme](../reference/apis-arkui/arkui-ts/ts-container-with-theme.md)和系统深浅色主题。当组件内容跟随的主题深浅色与材质固定的深浅色不同时，内容颜色会与材质颜色接近（如深色文字叠加深色材质），导致内容难以辨认。此外，colorMode设置为非ThemeColorMode.SYSTEM的值时，[colorInvert](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)不生效，无法通过自动反色适配文字颜色。
+
+**解决措施**
+
+开发者根据材质的深浅色，主动设置组件内容的颜色（如[fontColor()](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md#fontcolor)），确保内容与材质有足够的对比度。
+
+**代码示例**
+
+```ts
+// 材质固定为深色模式时，主动设置文字颜色为浅色，确保内容清晰可见
+Column() {
+  Text('沉浸光感')
+    .fontSize(16)
+    .fontColor(Color.White)
+}
+.width(328)
+.height(56)
+.justifyContent(FlexAlign.Center)
+.borderRadius(28)
+.backgroundColor(Color.Transparent)
+.systemMaterial(new uiMaterial.ImmersiveMaterial({
+  style: uiMaterial.ImmersiveStyle.THIN,
+  // 材质固定为深色模式，优先于WithTheme和系统深浅色主题
+  colorMode: ThemeColorMode.DARK,
+}))
+```
+
+![colorMode-faq](figures/colorMode-faq.png)
+
 ## 同时设置shadow属性和沉浸式系统材质后阴影效果不符合预期
 
 **问题现象**

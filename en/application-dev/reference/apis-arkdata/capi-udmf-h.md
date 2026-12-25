@@ -30,7 +30,7 @@ Defines the APIs, data structs, and enums for accessing the UDMF. If the paramet
 | [OH_UdmfData](capi-udmf-oh-udmfdata.md) | OH_UdmfData | Defines a struct for a unified data object.|
 | [OH_UdmfRecord](capi-udmf-oh-udmfrecord.md) | OH_UdmfRecord | Defines a struct for a data record in a unified data object.|
 | [OH_UdmfRecordProvider](capi-udmf-oh-udmfrecordprovider.md) | OH_UdmfRecordProvider | Defines a struct for the data record provider in a unified data object.|
-| [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md) | OH_UdmfProperty | Defines a struct for a data record property in a uniform data object.|
+| [OH_UdmfProperty](capi-udmf-oh-udmfproperty.md) | OH_UdmfProperty | Defines a struct for a data record property in a unified data object.|
 | [OH_Udmf_ProgressInfo](capi-udmf-oh-udmf-progressinfo.md) | OH_Udmf_ProgressInfo | Defines a struct for progress information.|
 | [OH_UdmfGetDataParams](capi-udmf-oh-udmfgetdataparams.md) | OH_UdmfGetDataParams | Defines a struct for parameters used to obtain UDMF data asynchronously.|
 | [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md) | OH_UdmfOptions | Defines the optional parameters for data operations.|
@@ -1907,7 +1907,7 @@ Obtains the data channel information from an [OH_UdmfOptions](capi-udmf-oh-udmfo
 
 | Type| Description|
 | -- | -- |
-| [Udmf_Intention](#udmf_intention) | Returns the value of [Udmf_Intent](capi-udmf-h.md#udmf_intention).|
+| [Udmf_Intention](#udmf_intention) | Returns the value of [Udmf_Intention](capi-udmf-h.md#udmf_intention).|
 
 ### OH_UdmfOptions_SetIntention()
 
@@ -1978,7 +1978,7 @@ Obtains an [OH_UdmfData](capi-udmf-oh-udmfdata.md) instance from the UDMF databa
 | Name| Description|
 | -- | -- |
 | const char* key | Pointer to the unique identifier of the data in the database.|
-| [Udmf_Intention](#udmf_intention) intention | Data channel type [Udmf_Intent](capi-udmf-h.md#udmf_intention).|
+| [Udmf_Intention](#udmf_intention) intention | Data channel type [Udmf_Intention](capi-udmf-h.md#udmf_intention).|
 | [OH_UdmfData](capi-udmf-oh-udmfdata.md)* unifiedData | Pointer to the [OH_UdmfData](capi-udmf-oh-udmfdata.md) instance obtained.|
 
 **Returns**
@@ -2031,7 +2031,7 @@ Writes the unified data object [OH_UdmfData](capi-udmf-oh-udmfdata.md) into the 
 
 | Name| Description|
 | -- | -- |
-| [Udmf_Intention](#udmf_intention) intention | Data channel type [Udmf_Intent](capi-udmf-h.md#udmf_intention).|
+| [Udmf_Intention](#udmf_intention) intention | Data channel type [Udmf_Intention(capi-udmf-h.md#udmf_intention).|
 | [OH_UdmfData](capi-udmf-oh-udmfdata.md)* unifiedData | Pointer to the [OH_UdmfData](capi-udmf-oh-udmfdata.md) instance.|
 | char* key | Pointer to the key that uniquely identifies the data in the database.|
 | unsigned int keyLen | Length of the key. The memory size must be greater than or equal to 512 bytes.|

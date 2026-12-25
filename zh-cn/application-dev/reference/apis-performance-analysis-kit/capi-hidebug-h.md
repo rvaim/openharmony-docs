@@ -762,7 +762,7 @@ Profiler辅助接口，获取一个AsyncContext供后续使用。对应的释放
 
 > **注意：**
 >
-> 该接口仅支持ARM64架构，且仅可在debug版本应用中使用。
+> 该接口仅支持ARM64架构，且仅可在使用[debug模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)构建的应用中使用。
 
 **起始版本：** 26.0.0
 

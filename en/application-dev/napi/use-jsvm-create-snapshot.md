@@ -30,7 +30,7 @@ It helps simplify complex programming tasks and improve VM management and mainte
 | API                      | Description                      |
 |----------------------------|-------------------------------|
 | OH_JSVM_CreateSnapshot     | Creates a VM startup snapshot.       |
-|OH_JSVM_CreateEnvFromSnapshot| Creates an environment based on the start snapshot of a VM.|
+|OH_JSVM_CreateEnvFromSnapshot| Creates an environment based on the startup snapshot of a VM.|
 ## Example
 
 ### OH_JSVM_CreateSnapshot & OH_JSVM_CreateEnvFromSnapshot

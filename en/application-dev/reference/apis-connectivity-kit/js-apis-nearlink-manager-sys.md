@@ -5,6 +5,7 @@
 <!--Designer: @lilong32; @CCCZKing-->
 <!--Tester: @zhangjiaji111-->
 <!--Adviser: @zhang_yixin13-->
+<!-- md-trans-meta sourceCommit=dc7759cb7d92f4601aa0331afcaebbf357998fb5 translatedAt=2026-12-15T02:10:43.477Z pushedAt=2026-12-18T02:25:03.024Z nl=1 -->
 
 
 This module provides basic NearLink management capabilities, including enabling or disabling NearLink, obtaining the MAC address of the local device, and setting the connection mode.
@@ -14,7 +15,7 @@ This module provides basic NearLink management capabilities, including enabling 
 
 > **NOTE**
 >
-> The APIs provided by this module are system APIs.
+> This page contains only the system APIs of this module. For details about other public APIs, see [@ohos.nearlink.manager (NearLink Basic Management Capability)](js-apis-nearlink-manager.md).
 
 
 ## Modules to Import
@@ -30,9 +31,13 @@ enable(): void
 
 Enables NearLink.
 
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **System API:** This is a system API.
 
@@ -46,19 +51,69 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 202 | Non-system applications are not allowed to use system APIs. |
-| 203 | EDM denied. |
-| 801 | Capability not supported because the chip does not support it. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 203 | This function is prohibited by enterprise management policies. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 36100099 | Operation failed. |
 
 **Example**
 ```typescript
 import { manager } from '@kit.ConnectivityKit';
-import { BusinessError } from '@ohos.base';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
   manager.enable();
+} catch (err) {
+  console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
+
+## manager.enableWithOptions
+
+enableWithOptions(options?: EnableOptions): void
+
+Enables NearLink with the specified options.
+
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API:** This is a system API.
+
+**Required permissions:** ohos.permission.ACCESS_NEARLINK and ohos.permission.MANAGE_NEARLINK
+
+**System capability:** SystemCapability.Communication.NearLink.Base
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | -------- | -------- | -------- |
+| options | [EnableOptions](#enableoptions) | No | Options used when enabling NearLink. |
+
+**Error codes**
+
+For details about the error codes, see [General Error Codes](../errorcode-universal.md) and [NearLink Error Codes](errorcode-nearlink-service.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 203 | This function is prohibited by enterprise management policies. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
+| 36100099 | Operation failed. |
+
+**Example**
+```typescript
+import { manager } from '@kit.ConnectivityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  manager.enableWithOptions({ autoConnPolicy: manager.AutoConnectPolicy.AUTO_CONN_EXCEPT_AUDIO_DEVICES });
 } catch (err) {
   console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }
@@ -70,9 +125,13 @@ disable(): void
 
 Disables NearLink.
 
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **System API:** This is a system API.
 
@@ -86,15 +145,15 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 202 | Non-system applications are not allowed to use system APIs. |
-| 801 | Capability not supported because the chip does not support it. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 36100099 | Operation failed. |
 
 **Example**
 ```typescript
 import { manager } from '@kit.ConnectivityKit';
-import { BusinessError } from '@ohos.base';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
   manager.disable();
@@ -109,9 +168,13 @@ getLocalAddress(): string
 
 Queries the MAC address of the local device.
 
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **System API:** This is a system API.
 
@@ -131,16 +194,16 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 202 | Non-system applications are not allowed to use system APIs. |
-| 801 | Capability not supported because the chip does not support it. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 36100003 | NearLink disabled. |
 | 36100099 | Operation failed. |
 
 **Example**
 ```typescript
 import { manager } from '@kit.ConnectivityKit';
-import { BusinessError } from '@ohos.base';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
   let addr: string = manager.getLocalAddress();
@@ -156,9 +219,13 @@ factoryReset(): Promise&lt;void&gt;
 
 Restores a device to its factory settings. This API uses a promise to return the result.
 
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **System API:** This is a system API.
 
@@ -178,15 +245,15 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 202 | Non-system applications are not allowed to use system APIs. |
-| 801 | Capability not supported because the chip does not support it. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 36100099 | Operation failed. |
 
 **Example**
 ```typescript
 import { manager } from '@kit.ConnectivityKit';
-import { BusinessError } from '@ohos.base';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
   manager.factoryReset().then(() => {
@@ -207,6 +274,8 @@ Enumerates the connection modes.
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System API:** This is a system API.
 
 **System capability:** SystemCapability.Communication.NearLink.Base
@@ -216,15 +285,57 @@ Enumerates the connection modes.
 | SLE_MODE_UNCONNECTABLE | 0 | The device cannot be connected.|
 | SLE_MODE_CONNECTABLE | 1 | The device can be connected.|
 
+## AutoConnectPolicy
+
+Enumerates the automatic connection policies when NearLink is enabled.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API:** This is a system API.
+
+**System capability:** SystemCapability.Communication.NearLink.Base
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+| Name | Value | Description |
+| -------- | -------- | -------- |
+| AUTO_CONN_GENERAL | 0 | After NearLink is enabled, automatically reconnect to all paired devices. |
+| AUTO_CONN_EXCEPT_AUDIO_DEVICES | 1 | After NearLink is enabled, automatically reconnect to all paired devices except audio devices. |
+| AUTO_CONN_EXCEPT_USER_DISCONNECTED_DEVICES | 2 | After NearLink is enabled, automatically reconnect to all paired devices except the devices actively disconnected by the user. |
+
+## EnableOptions
+
+Options used when enabling NearLink.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API:** This is a system API.
+
+**System capability:** SystemCapability.Communication.NearLink.Base
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+| Name | Type | Mandatory | Description |
+| -------- | -------- | -------- | -------- |
+| autoConnPolicy | [AutoConnectPolicy](#autoconnectpolicy) | No | Automatic connection policy used when enabling NearLink. The default value is **AUTO_CONN_GENERAL**. |
+
 ## manager.setConnectionMode
 
 setConnectionMode(mode: ConnectionMode, duration: number): Promise&lt;void&gt;
 
 Sets the connection mode. This API uses a promise to return the result.
 
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **System API:** This is a system API.
 
@@ -251,9 +362,9 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 202 | Non-system applications are not allowed to use system APIs. |
-| 801 | Capability not supported because the chip does not support it. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 36100003 | NearLink disabled. |
 | 36100040 | Integer out of range. |
 | 36100099 | Operation failed. |
@@ -261,7 +372,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 ```typescript
 import { manager } from '@kit.ConnectivityKit';
-import { BusinessError } from '@ohos.base';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
   let mode: manager.ConnectionMode = manager.ConnectionMode.SLE_MODE_CONNECTABLE;

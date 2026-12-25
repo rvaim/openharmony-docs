@@ -12,7 +12,7 @@
 
 A freeform window is a window state that allows users to display content at any size and position on the same screen. Freeform windows support dragging, resizing, and split-screen combinations, enabling multitasking.
 
-Freeform windows are stacked along the Z-axis in the order they are opened or gain focus. When a freeform window is clicked or touched, it will be raised higher on the Z‑axis and gain focus.
+Freeform windows are stacked along the Z-axis in the order they are opened or gain focus. When a freeform window is clicked or touched, it will be raised higher on the Z-axis and gain focus.
 
 When a new freeform window is launched, it is displayed by default at a certain offset to the lower right of the previous window in a cascading manner.
 

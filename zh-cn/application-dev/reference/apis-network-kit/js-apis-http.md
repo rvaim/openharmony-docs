@@ -7,7 +7,7 @@
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
 
-本模块提供HTTP数据请求能力。应用可以通过HTTP发起一个数据请求，支持常见的GET、POST、OPTIONS、HEAD、PUT、DELETE、PATCH、TRACE、CONNECT方法。
+本模块提供HTTP数据请求能力。应用可以通过本模块发起HTTP数据请求并获取服务器响应，支持GET、POST、OPTIONS、HEAD、PUT、DELETE、PATCH、TRACE、CONNECT等请求方法，并提供代理、响应缓存、TLS与证书配置、拦截器等能力。
 
 > **说明：**
 >

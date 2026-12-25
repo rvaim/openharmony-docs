@@ -8,7 +8,7 @@
 <!--Adviser: @fang-jinxu-->
 <!-- md-trans-meta sourceCommit=84d49555fb850c5347aabc4d30f4ecc5b056b55e translatedAt=2026-11-06T01:45:15.090Z pushedAt=2026-11-09T06:15:44.309Z nl=1 -->
 
-This module provides APIs for thermal management, including thermal level query and callback registration. The system divides the thermal status into multiple levels based on device temperature thresholds. For details, see [ThermalLevel](#thermallevel). When the device temperature crosses a level threshold, a callback notification is triggered, and you can execute implement service degradation policies based on the level.
+This module provides APIs for thermal management, including thermal level query and callback registration. The system divides the thermal status into multiple levels based on device temperature thresholds. For details, see [ThermalLevel](#thermallevel). When the device temperature crosses a level threshold, a callback notification is triggered, and you can implement service degradation policies based on the level.
 
 > **NOTE**
 >

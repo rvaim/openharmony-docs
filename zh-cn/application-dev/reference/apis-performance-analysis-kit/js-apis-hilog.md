@@ -262,7 +262,7 @@ setMinLogLevel(level: LogLevel): void
 >
 > 如果设置的日志级别低于[全局日志级别](../../dfx/hilog.md#查看和设置日志级别)，设置不生效。
 >
-> debug版本应用下，此函数不生效。
+> 使用[debug模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)构建的应用中，此函数不生效。
 
 **原子化服务API**：从API version 15开始，该接口支持在原子化服务中使用。
 
@@ -313,7 +313,7 @@ setLogLevel(level: LogLevel, prefer: PreferStrategy): void
 
 > **注意：**
 >
-> debug版本应用下，此函数不生效。
+> 使用[debug模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)构建的应用中，此函数不生效。
 
 **原子化服务API**：从API version 21开始，该接口支持在原子化服务中使用。
 
@@ -348,7 +348,7 @@ setLogLevel(level: LogLevel, prefer: PreferStrategy): void
 hilog.info(0x0001, "testTag", 'this is an info level log, id: %{public}d', 1);
 hilog.setLogLevel(hilog.LogLevel.WARN, hilog.PreferStrategy.PREFER_OPEN_LOG);
 hilog.info(0x0001, "testTag", 'this is an info level log, id: %{public}d', 2);
-hilog.error(0x0001, 'testTag', 'this is an error level log, id: %{public}d', 3);
+hilog.error(0x0001, "testTag", 'this is an error level log, id: %{public}d', 3);
 hilog.setLogLevel(hilog.LogLevel.DEBUG, hilog.PreferStrategy.PREFER_CLOSE_LOG);
 hilog.debug(0x0001, "testTag", 'this is a debug level log, id: %{public}d', 4);
 hilog.info(0x0001, "testTag", 'this is an info level log, id: %{public}d', 5);

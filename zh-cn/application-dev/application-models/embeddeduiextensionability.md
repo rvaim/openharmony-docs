@@ -32,14 +32,14 @@ EmbeddedUIExtensionAbility需要和[EmbeddedComponent](../reference/apis-arkui/a
 
 ## 生命周期 
 
-[EmbeddedUIExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-embeddedUIExtensionAbility.md)提供了onCreate、onSessionCreate、onSessionDestroy、onForeground、onBackground和onDestroy生命周期回调，根据需要重写对应的回调方法。以下生命周期回调均继承自[UIExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md)。
+[EmbeddedUIExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-embeddedUIExtensionAbility.md)提供了onCreate()、onSessionCreate()、onSessionDestroy()、onForeground()、onBackground()和onDestroy()生命周期回调，根据需要重写对应的回调方法。以下生命周期回调均继承自[UIExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md)。
 
-- **onCreate**：当EmbeddedUIExtensionAbility创建时回调，执行初始化业务逻辑操作。
-- **onSessionCreate**：当EmbeddedUIExtensionAbility界面内容对象创建后调用。
-- **onSessionDestroy**：当EmbeddedUIExtensionAbility界面内容对象销毁后调用。
-- **onForeground**：当EmbeddedUIExtensionAbility从后台转到前台时触发。
-- **onBackground**：当EmbeddedUIExtensionAbility从前台转到后台时触发。
-- **onDestroy**：当EmbeddedUIExtensionAbility销毁时回调，可以执行资源清理等操作。
+- **onCreate()**：当EmbeddedUIExtensionAbility创建时回调，执行初始化业务逻辑操作。
+- **onSessionCreate()**：当EmbeddedUIExtensionAbility界面内容对象创建后调用。
+- **onSessionDestroy()**：当EmbeddedUIExtensionAbility界面内容对象销毁后调用。
+- **onForeground()**：当EmbeddedUIExtensionAbility从后台转到前台时触发。
+- **onBackground()**：当EmbeddedUIExtensionAbility从前台转到后台时触发。
+- **onDestroy()**：当EmbeddedUIExtensionAbility销毁时回调，可以执行资源清理等操作。
 
 > **说明：**
 >
@@ -59,7 +59,7 @@ EmbeddedUIExtensionAbility通过[UIExtensionContext](../reference/apis-ability-k
 
 2. 在embeddeduiextability目录，右键选择“New &gt; File”，新建一个.ets文件并命名为EmbeddedUIExtAbility.ets。
 
-3. 打开EmbeddedUIExtAbility.ets文件，导入EmbeddedUIExtensionAbility的依赖包，自定义类继承EmbeddedUIExtensionAbility并实现onCreate、onSessionCreate、onSessionDestroy、onForeground、onBackground和onDestroy生命周期回调。
+3. 打开EmbeddedUIExtAbility.ets文件，导入EmbeddedUIExtensionAbility的依赖包，自定义类继承EmbeddedUIExtensionAbility并实现onCreate()、onSessionCreate()、onSessionDestroy()、onForeground()、onBackground()和onDestroy()生命周期回调。
 
     <!-- @[embeddedAbility_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/EmbeddedUIExtensionAbility/entry/src/main/ets/embeddeduiextability/EmbeddedUIExtAbility.ets) -->
     
@@ -105,7 +105,7 @@ EmbeddedUIExtensionAbility通过[UIExtensionContext](../reference/apis-ability-k
     ```
 
 
-4. EmbeddedUIExtensionAbility的onSessionCreate中加载了入口页面文件pages/extension.ets内容如下：
+4. EmbeddedUIExtensionAbility的onSessionCreate()中加载了入口页面文件pages/extension.ets内容如下：
 
     <!-- @[extension_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/EmbeddedUIExtensionAbility/entry/src/main/ets/pages/Extension.ets) -->
 

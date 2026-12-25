@@ -404,7 +404,7 @@ setDownloadInfoListSize(size: number): void
 
 getDownloadInfo(url: string): DownloadInfo | undefined
 
-基于url获取预下载的下载信息。信息存储在内存中的下载信息列表，当应用程序退出时清除。需先调用[setDownloadInfoListSize](#cachedownloadsetdownloadinfolistsize20)设置列表大小（大于0）后，预下载信息才会被存储到列表中，否则列表默认大小为0，不存储任何下载信息，getDownloadInfo将返回undefined。
+基于url获取预下载的下载信息。信息存储在内存中的下载信息列表，当应用程序退出时清除。需先调用[setDownloadInfoListSize()](#cachedownloadsetdownloadinfolistsize20)设置列表大小（大于0）后，预下载信息才会被存储到列表中，否则列表默认大小为0，不存储任何下载信息，getDownloadInfo将返回undefined。
 
 - 如果下载信息列表中能够找到指定url，返回该url对应的最新[DownloadInfo](#downloadinfo20)。
 

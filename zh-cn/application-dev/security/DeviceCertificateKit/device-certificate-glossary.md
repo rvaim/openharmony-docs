@@ -27,7 +27,7 @@
 ## D
 
 ### Digital Certificate；数字证书
-简称Certificate（证书）。经数字证书认证机构（Certificate Authority，CA）进行数字签名的、包含公钥拥有者信息以及公钥信息。当前Device Certificate Kit只支持X.509规范的数字证书。
+简称Certificate（证书）。数字证书是经数字证书认证机构（Certificate Authority，CA）进行数字签名的、包含公钥拥有者信息以及公钥信息的电子文件。当前Device Certificate Kit只支持X.509规范的数字证书。
 
 ## E
 
@@ -45,7 +45,7 @@
 ## S
 
 ### Signature；签名
-使用私钥对需要传输的数据计算摘要并进行签名运算得到的签名值。
+使用私钥对需要传输的数据进行密码运算得到数字签名。
 
 ### Signature Verification；验签
-用公钥对签名值进行解密，得到文本的摘要，然后使用与发送方同样的方法对文本计算摘要值，再与解密得到的摘要做对比，二者一致则说明文本没有被篡改过。
+使用签名者对应的公钥与原始数据，校验数字签名是否合法，以此确认数据来源可靠且未被篡改的密码学验证过程。

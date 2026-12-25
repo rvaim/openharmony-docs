@@ -5,7 +5,7 @@
 <!--Designer: @hp_guo-->
 <!--Tester: @lpw_work-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=47a95a8a3bf4491894c4283123180f2dfab0aba2 translatedAt=2026-12-09T01:50:16.240Z pushedAt=2026-12-11T01:56:09.624Z nl=1 -->
+<!-- md-trans-meta sourceCommit=c1883e4f9c00ae7ab5bede241819f91965b34aac translatedAt=2026-12-22T09:03:36.451Z pushedAt=2026-12-22T09:19:05.366Z nl=1 -->
 
 This module provides enterprise device security management capabilities, including certificate management, device security policy management, password policy management, clipboard policy management, watermark policy management, and permission management. Enterprises can use this module to monitor the device security status in real time, manage the lifecycle of enterprise certificates, configure device password policies in a unified manner, control the use of the app clipboard, set screen and app watermarks to prevent information leakage, and implement refined management of app permissions. This helps enterprises enhance device security protection capabilities and reduce data leakage risks.
 
@@ -1669,7 +1669,7 @@ imageSource.createPixelMap().then((pixelMap: image.PixelMap) => {
 
 cancelScreenWatermarkImage(admin: Want): void
 
-Cancels a screen watermark policy, which takes effect for all users. After the cancellation is successful, the watermark on the device screen disappears. When a device no longer requires screen watermark protection, enterprises can call this API to cancel the watermark policy. Only the user who sets the screen watermark can cancel it. For example, user 101 cannot cancel the screen mark set by user 100
+Cancels a screen watermark policy, which takes effect for all users. After the cancellation is successful, the watermark on the device screen disappears. When a device no longer requires screen watermark protection, enterprises can call this API to cancel the watermark policy. Only the user who sets the screen watermark can cancel it. For example, user 101 cannot cancel the screen watermark set by user 100.
 
 **Since:** 26.0.0
 
@@ -3165,7 +3165,7 @@ Represents a device clipboard policy.
 | DEFAULT | 0  | Default policy, which indicates no policy.|
 | IN_APP | 1  | Allow the clipboard to be used in the same application.|
 | LOCAL_DEVICE | 2  | Allow the clipboard to be used on the same device.|
-| CROSS_DEVICE | 3  | Allow the clipboard to be used across devices.|
+| CROSS_DEVICE | 3  | Allow the clipboard to be used across devices. The cross-device clipboard switch in system settings must remain enabled; when the switch is disabled, cross-device use of the clipboard is prohibited. |
 
 ## ApplicationInstance<sup>20+</sup>
 
@@ -3333,4 +3333,4 @@ Defines the enterprise resigning certificate information.
 | ---------------- | ------ | -- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | certificateAlias | string | Yes  | Certificate alias.                                                                                                                                                                                                                                                                                                                         |
 | enterpriseName   | string | Yes  | Enterprise name.                                                                                                                                                                                                                                                                                                                         |
-| expirationTime   | number | Yes  | Expiration time, which is the timestamp in milliseconds from 1970-01-01 00:00:00 UTC to the certificate [notAfter](https://developer.huawei.com/consumer/en/doc/doccenter-references/api/js-apis-certmanager#certinfo). The [notAfter](https://developer.huawei.com/consumer/en/doc/doccenter-references/api/js-apis-certmanager#certinfo) field of the certificate can be viewed by running the certutil -dump <certificate name> command, which is the expiration time in the "year/month/day hour:minute:second" format. |
+| expirationTime   | number | Yes  | Expiration time, which is the timestamp in milliseconds from 1970-01-01 00:00:00 UTC to the certificate [notAfter](https://developer.huawei.com/consumer/en/doc/doccenter-references/api/js-apis-certmanager#certinfo). The [notAfter](https://developer.huawei.com/consumer/en/doc/doccenter-references/api/js-apis-certmanager#certinfo) field of the certificate can be viewed by running the certutil -dump <certificate name\> command, which is the expiration time in the "year/month/day hour:minute:second" format. |

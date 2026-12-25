@@ -65,7 +65,7 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
 
 当前示例以ECB分组模式为例，不需要设置加解密参数。
 
-如果使用CBC、CTR、OFB、CFB分组模式，需设置加解密参数IV。请参考[设置加解密参数IV](#设置加解密参数iv)，无论加密还是解密，在生成和初始化Cipher实例时均需修改相关参数。
+如果使用CBC、OFB、CFB分组模式，需设置加解密参数IV。请参考[设置加解密参数IV](#设置加解密参数iv)，无论加密还是解密，在生成和初始化Cipher实例时均需修改相关参数。
 
 <!-- @[crypt_decrypt_flow](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/EncryptionDecryption/EncryptionDecryptionGuidance3DES/entry/src/main/cpp/types/project/3des_ecb_encryption_decryption.cpp) -->
 
@@ -76,15 +76,15 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
 #include "file.h"
 
 // 加密函数
-static OH_Crypto_ErrCode Do3DesEcbEncrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
-    Crypto_DataBlob *input, Crypto_DataBlob *outUpdate)
+static OH_Crypto_ErrCode Do3DesEcbEncrypt(OH_CryptoSymKey *keyCtx, Crypto_DataBlob *input,
+    Crypto_DataBlob *outUpdate)
 {
     OH_CryptoSymCipher *encCtx = nullptr;
     OH_Crypto_ErrCode ret = OH_CryptoSymCipher_Create("3DES192|ECB|PKCS7", &encCtx); // 加密操作
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
-    ret = OH_CryptoSymCipher_Init(encCtx, CRYPTO_ENCRYPT_MODE, keyCtx, params);
+    ret = OH_CryptoSymCipher_Init(encCtx, CRYPTO_ENCRYPT_MODE, keyCtx, nullptr);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
@@ -96,15 +96,15 @@ end:
 }
 
 // 解密函数
-static OH_Crypto_ErrCode Do3DesEcbDecrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
-    Crypto_DataBlob *outUpdate, Crypto_DataBlob *decUpdate)
+static OH_Crypto_ErrCode Do3DesEcbDecrypt(OH_CryptoSymKey *keyCtx, Crypto_DataBlob *outUpdate,
+    Crypto_DataBlob *decUpdate)
 {
     OH_CryptoSymCipher *decCtx = nullptr;
     OH_Crypto_ErrCode ret = OH_CryptoSymCipher_Create("3DES192|ECB|PKCS7", &decCtx); // 解密操作
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
-    ret = OH_CryptoSymCipher_Init(decCtx, CRYPTO_DECRYPT_MODE, keyCtx, params);
+    ret = OH_CryptoSymCipher_Init(decCtx, CRYPTO_DECRYPT_MODE, keyCtx, nullptr);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
@@ -119,7 +119,6 @@ OH_Crypto_ErrCode DoTest3DesEcb()
 {
     OH_CryptoSymKeyGenerator *genCtx = nullptr;
     OH_CryptoSymKey *keyCtx = nullptr;
-    OH_CryptoSymCipherParams *params = nullptr;
     char *plainText = const_cast<char *>("this is test!");
     Crypto_DataBlob input = {.data = (uint8_t *)(plainText), .len = strlen(plainText)};
     Crypto_DataBlob outUpdate = {.data = nullptr, .len = 0};
@@ -132,18 +131,13 @@ OH_Crypto_ErrCode DoTest3DesEcb()
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
-    ret = OH_CryptoSymCipherParams_Create(&params); // 创建参数
+    ret = Do3DesEcbEncrypt(keyCtx, &input, &outUpdate);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
-    ret = Do3DesEcbEncrypt(keyCtx, params, &input, &outUpdate);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = Do3DesEcbDecrypt(keyCtx, params, &outUpdate, &decUpdate);
+    ret = Do3DesEcbDecrypt(keyCtx, &outUpdate, &decUpdate);
 
 end:
-    OH_CryptoSymCipherParams_Destroy(params);
     OH_CryptoSymKeyGenerator_Destroy(genCtx);
     OH_CryptoSymKey_Destroy(keyCtx);
     OH_Crypto_FreeDataBlob(&outUpdate);
@@ -156,7 +150,7 @@ end:
 
 下述示例为CBC分组模式，需要设置加解密参数IV。
 
-如果分组模式为CBC、CTR、OFB或CFB，需参考如下设置IV。ECB模式无需设置加解密参数。
+如果分组模式为CBC、OFB或CFB，需参考如下设置IV。ECB模式无需设置加解密参数。
 
 ```c++
     OH_CryptoSymCipherParams *params = nullptr;
@@ -182,5 +176,5 @@ end:
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
-    // 本段代码只展示CBC、CTR、OFB、CFB分组模式的不同，其他流程请参考开发示例。
+    // 本段代码只展示CBC、OFB、CFB分组模式的不同，其他流程请参考开发示例。
 ```

@@ -2033,18 +2033,6 @@ deviceId(deviceId:string):Query
 | ------  | -------   |
 | [Query](#query8) |返回Query对象。|
 
-**示例：**
-
-```js
-try {
-    let query = new distributedData.Query();
-    query.deviceId("deviceId");
-    console.info("query is " + query.getSqlLike());
-} catch (e) {
-    console.error("should be ok on Method Chaining : " + e);
-}
-```
-
 
 ### getSqlLike<sup>8+</sup>
 
@@ -3000,28 +2988,6 @@ get(key: string, callback: AsyncCallback&lt;Uint8Array | string | boolean | numb
 | key    |string   | 是    |要查询数据的key，不能为空且长度不大于[MAX_KEY_LENGTH](#constants)。  |
 | callback  |AsyncCallback&lt;Uint8Array \| string \| boolean \| number&gt; | 是    |回调函数。返回获取查询的值。  |
 
-**示例：**
-
-```js
-let kvStore;
-const KEY_TEST_STRING_ELEMENT = 'key_test_string';
-const VALUE_TEST_STRING_ELEMENT = 'value-test-string';
-try {
-    kvStore.put(KEY_TEST_STRING_ELEMENT, VALUE_TEST_STRING_ELEMENT, function (err,data) {
-        if (err != undefined) {
-            console.error("put err: " + JSON.stringify(err));
-            return;
-        }
-        console.info("put success");
-        kvStore.get(KEY_TEST_STRING_ELEMENT, function (err,data) {
-            console.info("get success data: " + data);
-        });
-    });
-}catch (e) {
-    console.error("An unexpected error occurred. Error:" + e);
-}
-```
-
 
 ### get
 
@@ -3044,27 +3010,6 @@ get(key: string): Promise&lt;Uint8Array | string | boolean | number&gt;
 | ------  | -------   |
 |Promise&lt;Uint8Array \| string \| boolean \| number&gt; |Promise对象。返回获取查询的值。|
 
-**示例：**
-
-```js
-let kvStore;
-const KEY_TEST_STRING_ELEMENT = 'key_test_string';
-const VALUE_TEST_STRING_ELEMENT = 'value-test-string';
-try {
-    kvStore.put(KEY_TEST_STRING_ELEMENT, VALUE_TEST_STRING_ELEMENT).then((data) => {
-        console.info("put success: " + JSON.stringify(data));
-        kvStore.get(KEY_TEST_STRING_ELEMENT).then((data) => {
-            console.info("get success data: " + data);
-        }).catch((err) => {
-            console.error("get err: " + JSON.stringify(err));
-        });
-    }).catch((err) => {
-        console.error("put err: " + JSON.stringify(err));
-    });
-}catch (e) {
-    console.error("An unexpected error occurred. Error:" + e);
-}
-```
 
 ### getEntries<sup>8+</sup>
 
@@ -3507,24 +3452,6 @@ closeResultSet(resultSet: KvStoreResultSet, callback: AsyncCallback&lt;void&gt;)
 | resultSet  |[KvStoreResultSet](#kvstoreresultset8)   | 是    |表示要关闭的KvStoreResultSet对象。             |
 | callback  |AsyncCallback&lt;void&gt;   | 是    |回调函数。             |
 
-**示例：**
-
-```js
-let kvStore;
-try {
-    let resultSet = null;
-    kvStore.closeResultSet(resultSet, function (err, data) {
-        if (err == undefined) {
-            console.info('closeResultSet success');
-        } else {
-            console.error('closeResultSet fail');
-        }
-    });
-}catch(e) {
-    console.error('CloseResultSet e ' + e);
-}
-```
-
 
 ### closeResultSet<sup>8+</sup>
 
@@ -3545,22 +3472,6 @@ closeResultSet(resultSet: KvStoreResultSet): Promise&lt;void&gt;
 | 类型    | 说明       |
 | ------  | -------   |
 |Promise&lt;void&gt; |无返回结果的Promise对象。|
-
-**示例：**
-
-```js
-let kvStore;
-try {
-    let resultSet = null;
-    kvStore.closeResultSet(resultSet).then(() => {
-        console.info('closeResultSet success');
-    }).catch((err) => {
-        console.error('closeResultSet fail ' + JSON.stringify(err));
-    });
-}catch(e) {
-    console.error('CloseResultSet e ' + e);
-}
-```
 
 
 ### getResultSize<sup>8+</sup>
@@ -3679,32 +3590,6 @@ removeDeviceData(deviceId: string, callback: AsyncCallback&lt;void&gt;): void
 | deviceId  |string   | 是    |表示要删除设备的名称。       |
 | callback  |AsyncCallback&lt;void&gt;   | 是    |回调函数。      |
 
-**示例：**
-
-```js
-let kvStore;
-const KEY_TEST_STRING_ELEMENT = 'key_test_string_2';
-const VALUE_TEST_STRING_ELEMENT = 'value-string-002';
-try {
-    kvStore.put(KEY_TEST_STRING_ELEMENT, VALUE_TEST_STRING_ELEMENT, async function (err,data) {
-        console.info('put success');
-        const deviceid = 'no_exist_device_id';
-        kvStore.removeDeviceData(deviceid, async function (err,data) {
-            if (err == undefined) {
-                console.info('removeDeviceData success');
-            } else {
-                console.error('removeDeviceData fail');
-                kvStore.get(KEY_TEST_STRING_ELEMENT, async function (err,data) {
-                    console.info('RemoveDeviceData get success');
-                });
-            }
-        });
-    });
-}catch(e) {
-    console.error('RemoveDeviceData e ' + e);
-}
-```
-
 
 ### removeDeviceData<sup>8+</sup>
 
@@ -3726,33 +3611,6 @@ removeDeviceData(deviceId: string): Promise&lt;void&gt;
 | ------  | -------   |
 |Promise&lt;void&gt; |无返回结果的Promise对象。|
 
-**示例：**
-
-```js
-let kvStore;
-const KEY_TEST_STRING_ELEMENT = 'key_test_string_2';
-const VALUE_TEST_STRING_ELEMENT = 'value-string-001';
-try {
-    kvStore.put(KEY_TEST_STRING_ELEMENT, VALUE_TEST_STRING_ELEMENT).then((err) => {
-        console.info('removeDeviceData put success');
-    }).catch((err) => {
-        console.error('put fail ' + JSON.stringify(err));
-    });
-    const deviceid = 'no_exist_device_id';
-    kvStore.removeDeviceData(deviceid).then((err) => {
-        console.info('removeDeviceData success');
-    }).catch((err) => {
-        console.error('removeDeviceData fail ' + JSON.stringify(err));
-    });
-    kvStore.get(KEY_TEST_STRING_ELEMENT).then((data) => {
-        console.info('get success data:' + data);
-    }).catch((err) => {
-        console.error('RemoveDeviceData get fail ' + JSON.stringify(err));
-    });
-}catch(e) {
-    console.error('RemoveDeviceData e ' + e);
-}
-```
 
 ### sync
 
@@ -3773,30 +3631,6 @@ sync(deviceIds: string[], mode: SyncMode, delayMs?: number): void
 | mode      | [SyncMode](#syncmode) | 是   | 同步模式。                                     |
 | delayMs   | number                | 否   | 可选参数，允许延时时间，单位：ms（毫秒），默认为0。     |
 
-**示例：**
-
-```js
-let kvStore;
-const KEY_TEST_SYNC_ELEMENT = 'key_test_sync';
-const VALUE_TEST_SYNC_ELEMENT = 'value-string-001';
-const deviceIds = ['networkId1', 'networkId2'];
-try {
-  kvStore.on('syncComplete', function (data) {
-    console.info('Sync dataChange');
-  });
-  kvStore.put(KEY_TEST_SYNC_ELEMENT + 'testSync101', VALUE_TEST_SYNC_ELEMENT, function (err, data) {
-    if (err != undefined) {
-      console.error("put err: " + JSON.stringify(err));
-      return;
-    }
-    console.info('Succeeded in putting data');
-    const mode = distributedData.SyncMode.PULL_ONLY;
-    kvStore.sync(deviceIds, mode, 1000);
-  });
-} catch (e) {
-  console.error('Sync e' + e);
-}
-```
 
 ### on('dataChange')<sup>8+</sup>
 
@@ -4082,24 +3916,6 @@ get(deviceId: string, key: string, callback: AsyncCallback&lt;boolean|string|num
 | key       |string  | 是    |表示要查询key值的键。    |
 | callback  |AsyncCallback&lt;boolean\|string\|number\|Uint8Array&gt;  | 是    |回调函数，返回匹配给定条件的字符串值。    |
 
-**示例：**
-
-```js
-let kvStore;
-const KEY_TEST_STRING_ELEMENT = 'key_test_string_2';
-const VALUE_TEST_STRING_ELEMENT = 'value-string-002';
-try{
-    kvStore.put(KEY_TEST_STRING_ELEMENT, VALUE_TEST_STRING_ELEMENT, async function (err,data) {
-        console.info('put success');
-        kvStore.get('localDeviceId', KEY_TEST_STRING_ELEMENT, function (err,data) {
-            console.info('get success');
-        });
-    })
-}catch(e) {
-    console.error('get e' + e);
-}
-```
-
 
 ### get<sup>8+</sup>
 
@@ -4122,28 +3938,6 @@ get(deviceId: string, key: string): Promise&lt;boolean|string|number|Uint8Array&
 | ------  | -------   |
 |Promise&lt;boolean\|string\|number\|Uint8Array&gt; |Promise对象。返回匹配给定条件的字符串值。|
 
-**示例：**
-
-```js
-let kvStore;
-const KEY_TEST_STRING_ELEMENT = 'key_test_string_2';
-const VALUE_TEST_STRING_ELEMENT = 'value-string-002';
-try {
-    kvStore.put(KEY_TEST_STRING_ELEMENT, VALUE_TEST_STRING_ELEMENT).then(async (data) => {
-        console.info(' put success');
-        kvStore.get('localDeviceId', KEY_TEST_STRING_ELEMENT).then((data) => {
-            console.info('get success');
-        }).catch((err) => {
-            console.error('get fail ' + JSON.stringify(err));
-        });
-    }).catch((error) => {
-        console.error('put error' + error);
-    });
-} catch (e) {
-    console.error('Get e ' + e);
-}
-```
-
 
 ### getEntries<sup>8+</sup>
 
@@ -4160,37 +3954,6 @@ getEntries(deviceId: string, keyPrefix: string, callback: AsyncCallback&lt;Entry
 | deviceId  |string  | 是    |标识要查询其数据的设备。    |
 | keyPrefix |string  | 是    |表示要匹配的键前缀。    |
 | callback  |AsyncCallback&lt;[Entry](#entry)[]&gt;  | 是  |回调函数，返回满足给定条件的所有键值对的列表。    |
-
-**示例：**
-
-```js
-let kvStore;
-try {
-    let entries = [];
-    for (var i = 0; i < 10; i++) {
-        var key = 'batch_test_string_key';
-        var entry = {
-            key : key + i,
-            value : {
-                type : distributedData.ValueType.STRING,
-                value : 'batch_test_string_value'
-            }
-        }
-        entries.push(entry);
-    }
-    console.info('entries: ' + entries);
-    kvStore.putBatch(entries, async function (err,data) {
-        console.info('putBatch success');
-        kvStore.getEntries('localDeviceId', 'batch_test_string_key', function (err,entries) {
-            console.info('getEntries success');
-            console.info('entries.length: ' + entries.length);
-            console.info('entries[0]: ' + JSON.stringify(entries[0]));
-        });
-    });
-}catch(e) {
-    console.error('PutBatch e ' + e);
-}
-```
 
 
 ### getEntries<sup>8+</sup>
@@ -4213,43 +3976,6 @@ getEntries(deviceId: string, keyPrefix: string): Promise&lt;Entry[]&gt;
 | 类型    | 说明       |
 | ------  | -------   |
 |Promise&lt;[Entry](#entry)[]&gt; |Promise对象。返回匹配给定条件的所有键值对的列表。|
-
-**示例：**
-
-```js
-let kvStore;
-try {
-    let entries = [];
-    for (var i = 0; i < 10; i++) {
-        var key = 'batch_test_string_key';
-        var entry = {
-            key : key + i,
-            value : {
-                type : distributedData.ValueType.STRING,
-                value : 'batch_test_string_value'
-            }
-        }
-        entries.push(entry);
-    }
-    console.info('entries: ' + entries);
-    kvStore.putBatch(entries).then(async (err) => {
-        console.info('putBatch success');
-        kvStore.getEntries('localDeviceId', 'batch_test_string_key').then((entries) => {
-            console.info('getEntries success');
-            console.info('entries.length: ' + entries.length);
-            console.info('entries[0]: ' + JSON.stringify(entries[0]));
-            console.info('entries[0].value: ' + JSON.stringify(entries[0].value));
-            console.info('entries[0].value.value: ' + entries[0].value.value);
-        }).catch((err) => {
-            console.error('getEntries fail ' + JSON.stringify(err));
-        });
-    }).catch((err) => {
-        console.error('putBatch fail ' + JSON.stringify(err));
-    });
-}catch(e) {
-    console.error('PutBatch e ' + e);
-}
-```
 
 
 ### getEntries<sup>8+</sup>
@@ -4290,7 +4016,6 @@ try {
         console.info('putBatch success');
         const query = new distributedData.Query();
         query.prefixKey("batch_test");
-        query.deviceId('localDeviceId');
         kvStore.getEntries(query, function (err,entries) {
             console.info('getEntries success');
             console.info('entries.length: ' + entries.length);
@@ -4378,42 +4103,6 @@ getEntries(deviceId: string, query: Query, callback: AsyncCallback&lt;Entry[]&gt
 | query  |[Query](#query8)  | 是    |表示查询对象。    |
 | callback |AsyncCallback&lt;[Entry](#entry)[]&gt;  | 是    |回调函数。返回与指定设备ID和Query对象匹配的键值对列表。    |
 
-**示例：**
-
-```js
-let kvStore;
-try {
-    var arr = new Uint8Array([21,31]);
-    let entries = [];
-    for (var i = 0; i < 10; i++) {
-        var key = 'batch_test_bool_key';
-        var entry = {
-            key : key + i,
-            value : {
-                type : distributedData.ValueType.BYTE_ARRAY,
-                value : arr
-            }
-        }
-        entries.push(entry);
-    }
-    console.info('entries: ' + JSON.stringify(entries));
-    kvStore.putBatch(entries, async function (err,data) {
-        console.info('putBatch success');
-        var query = new distributedData.Query();
-        query.deviceId('localDeviceId');
-        query.prefixKey("batch_test");
-        kvStore.getEntries('localDeviceId', query, function (err,entries) {
-            console.info('getEntries success');
-            console.info('entries.length: ' + entries.length);
-            console.info('entries[0]: ' + JSON.stringify(entries[0]));
-        })
-    });
-    console.info('GetEntries success');
-}catch(e) {
-    console.error('GetEntries e ' + e);
-}
-```
-
 
 ### getEntries<sup>8+</sup>
 
@@ -4436,44 +4125,6 @@ getEntries(deviceId: string, query: Query): Promise&lt;Entry[]&gt;
 | ------  | -------   |
 |Promise&lt;[Entry](#entry)[]&gt; |Promise对象。返回与指定设备ID和Query对象匹配的键值对列表。|
 
-**示例：**
-
-```js
-let kvStore;
-try {
-    var arr = new Uint8Array([21,31]);
-    let entries = [];
-    for (var i = 0; i < 10; i++) {
-        var key = 'batch_test_bool_key';
-        var entry = {
-            key : key + i,
-            value : {
-                type : distributedData.ValueType.BYTE_ARRAY,
-                value : arr
-            }
-        }
-        entries.push(entry);
-    }
-    console.info('entries: ' + JSON.stringify(entries));
-    kvStore.putBatch(entries).then(async (err) => {
-        console.info('putBatch success');
-        var query = new distributedData.Query();
-        query.deviceId('localDeviceId');
-        query.prefixKey("batch_test");
-        kvStore.getEntries('localDeviceId', query).then((entries) => {
-            console.info('getEntries success');
-        }).catch((err) => {
-            console.error('getEntries fail ' + JSON.stringify(err));
-        });
-    }).catch((err) => {
-        console.error('putBatch fail ' + JSON.stringify(err));
-    });
-    console.info('GetEntries success');
-}catch(e) {
-    console.error('GetEntries e ' + e);
-}
-```
-
 
 ### getResultSet<sup>8+</sup>
 
@@ -4490,24 +4141,6 @@ getResultSet(deviceId: string, keyPrefix: string, callback: AsyncCallback&lt;KvS
 | deviceId  |string  | 是    |标识要查询其数据的设备。    |
 | keyPrefix |string  | 是    |表示要匹配的键前缀。    |
 | callback  |AsyncCallback&lt;[KvStoreResultSet](#kvstoreresultset8)&gt;  | 是  |回调函数。返回与指定设备ID和key前缀匹配的KvStoreResultSet对象。    |
-
-**示例：**
-
-```js
-let kvStore;
-try {
-    let resultSet;
-    kvStore.getResultSet('localDeviceId', 'batch_test_string_key', async function (err, result) {
-        console.info('getResultSet succeed.');
-        resultSet = result;
-        kvStore.closeResultSet(resultSet, function (err, data) {
-            console.info('closeResultSet success');
-        })
-    });
-}catch(e) {
-    console.error('GetResultSet e ' + e);
-}
-```
 
 
 ### getResultSet<sup>8+</sup>
@@ -4530,28 +4163,6 @@ getResultSet(deviceId: string, keyPrefix: string): Promise&lt;KvStoreResultSet&g
 | 类型    | 说明       |
 | ------  | -------   |
 |Promise&lt;[KvStoreResultSet](#kvstoreresultset8)&gt; |Promise对象。返回与指定设备ID和key前缀匹配的KvStoreResultSet对象。|
-
-**示例：**
-
-```js
-let kvStore;
-try {
-    let resultSet;
-    kvStore.getResultSet('localDeviceId', 'batch_test_string_key').then((result) => {
-        console.info('getResultSet succeed.');
-        resultSet = result;
-    }).catch((err) => {
-        console.error('getResultSet failed: ' + JSON.stringify(err));
-    });
-    kvStore.closeResultSet(resultSet).then((err) => {
-        console.info('closeResultSet success');
-    }).catch((err) => {
-        console.error('closeResultSet fail ' + JSON.stringify(err));
-    });
-}catch(e) {
-    console.error('GetResultSet e ' + e);
-}
-```
 
 
 ### getResultSet<sup>8+</sup>
@@ -4591,7 +4202,6 @@ try {
         console.info('putBatch success');
         const query = new distributedData.Query();
         query.prefixKey("batch_test");
-        query.deviceId('localDeviceId');
         kvStore.getResultSet(query, async function (err, result) {
             console.info('getResultSet succeed.');
             resultSet = result;
@@ -4650,7 +4260,6 @@ try {
         console.error('putBatch fail ' + err);
     });
     const query = new distributedData.Query();
-    query.deviceId('localDeviceId');
     query.prefixKey("batch_test");
     console.info("GetResultSet " + query.getSqlLike());
     kvStore.getResultSet(query).then((result) => {
@@ -4686,41 +4295,6 @@ getResultSet(deviceId: string, query: Query, callback: AsyncCallback&lt;KvStoreR
 | query  |[Query](#query8)  | 是    |表示查询对象。    |
 | callback  |AsyncCallback&lt;[KvStoreResultSet](#kvstoreresultset8)&gt;  | 是  |回调函数。返回与指定设备ID和Query对象匹配的KvStoreResultSet对象。    |
 
-**示例：**
-
-```js
-let kvStore;
-try {
-    let resultSet;
-    let entries = [];
-    for (var i = 0; i < 10; i++) {
-        var key = 'batch_test_string_key';
-        var entry = {
-            key : key + i,
-            value : {
-                type : distributedData.ValueType.STRING,
-                value : 'batch_test_string_value'
-            }
-        }
-        entries.push(entry);
-    }
-    kvStore.putBatch(entries, async function (err, data) {
-        console.info('putBatch success');
-        const query = new distributedData.Query();
-        query.prefixKey("batch_test");
-        kvStore.getResultSet('localDeviceId', query, async function (err, result) {
-            console.info('getResultSet succeed.');
-            resultSet = result;
-            kvStore.closeResultSet(resultSet, function (err, data) {
-                console.info('closeResultSet success');
-            })
-        });
-    });
-} catch(e) {
-    console.error('GetResultSet e ' + e);
-}
-```
-
 
 ### getResultSet<sup>8+</sup>
 
@@ -4743,50 +4317,6 @@ getResultSet(deviceId: string, query: Query): Promise&lt;KvStoreResultSet&gt;
 | ------  | -------   |
 |Promise&lt;[KvStoreResultSet](#kvstoreresultset8)&gt; |Promise对象。返回与指定设备ID和Query对象匹配的KvStoreResultSet对象。|
 
-**示例：**
-
-```js
-let kvStore;
-try {
-    let resultSet;
-    let entries = [];
-    for (var i = 0; i < 10; i++) {
-        var key = 'batch_test_string_key';
-        var entry = {
-            key : key + i,
-            value : {
-                type : distributedData.ValueType.STRING,
-                value : 'batch_test_string_value'
-            }
-        }
-        entries.push(entry);
-    }
-    kvStore.putBatch(entries).then(async (err) => {
-        console.info('GetResultSet putBatch success');
-    }).catch((err) => {
-        console.error('PutBatch putBatch fail ' + JSON.stringify(err));
-    });
-    const query = new distributedData.Query();
-    query.prefixKey("batch_test");
-    kvStore.getResultSet('localDeviceId', query).then((result) => {
-        console.info('GetResultSet getResultSet succeed.');
-        resultSet = result;
-    }).catch((err) => {
-        console.error('GetResultSet getResultSet failed: ' + JSON.stringify(err));
-    });
-    query.deviceId('localDeviceId');
-    console.info("GetResultSet " + query.getSqlLike());
-    kvStore.closeResultSet(resultSet).then((err) => {
-        console.info('GetResultSet closeResultSet success');
-    }).catch((err) => {
-        console.error('GetResultSet closeResultSet fail ' + JSON.stringify(err));
-    });
-
-}catch(e) {
-    console.error('GetResultSet e ' + e);
-}
-```
-
 
 ### closeResultSet<sup>8+</sup>
 
@@ -4802,25 +4332,6 @@ closeResultSet(resultSet: KvStoreResultSet, callback: AsyncCallback&lt;void&gt;)
 | -----  | ------   | ----  | ----------------------- |
 | resultSet  |[KvStoreResultSet](#kvstoreresultset8)  | 是    |指示要关闭的KvStoreResultSet对象。   |
 | callback   |AsyncCallback&lt;void&gt;                 | 是    |回调函数。    |
-
-**示例：**
-
-```js
-let kvStore;
-try {
-    console.info('CloseResultSet success');
-    let resultSet = null;
-    kvStore.closeResultSet(resultSet, function (err, data) {
-        if (err == undefined) {
-            console.info('closeResultSet success');
-        } else {
-            console.error('closeResultSet fail');
-        }
-    });
-}catch(e) {
-    console.error('CloseResultSet e ' + e);
-}
-```
 
 
 ### closeResultSet<sup>8+</sup>
@@ -4842,23 +4353,6 @@ closeResultSet(resultSet: KvStoreResultSet): Promise&lt;void&gt;
 | 类型    | 说明       |
 | ------  | -------   |
 |Promise&lt;void&gt; |无返回结果的Promise对象。|
-
-**示例：**
-
-```js
-let kvStore;
-try {
-    console.info('CloseResultSet success');
-    let resultSet = null;
-    kvStore.closeResultSet(resultSet).then(() => {
-        console.info('closeResultSet success');
-    }).catch((err) => {
-        console.error('closeResultSet fail ' + JSON.stringify(err));
-    });
-}catch(e) {
-    console.error('CloseResultSet e ' + e);
-}
-```
 
 
 ### getResultSize<sup>8+</sup>
@@ -4897,7 +4391,6 @@ try {
         console.info('putBatch success');
         const query = new distributedData.Query();
         query.prefixKey("batch_test");
-        query.deviceId('localDeviceId');
         kvStore.getResultSize(query, async function (err, resultSize) {
             console.info('getResultSet succeed.');
         });
@@ -4952,7 +4445,6 @@ try {
     });
     const query = new distributedData.Query();
     query.prefixKey("batch_test");
-    query.deviceId('localDeviceId');
     kvStore.getResultSize(query).then((resultSize) => {
         console.info('getResultSet succeed.');
     }).catch((err) => {
@@ -4980,36 +4472,6 @@ getResultSize(deviceId: string, query: Query, callback: AsyncCallback&lt;number&
 | query     |[Query](#query8)       | 是    |表示查询对象。    |
 | callback  |AsyncCallback&lt;number&gt;  | 是    |回调函数。返回与指定设备ID和Query对象匹配的结果数。    |
 
-**示例：**
-
-```js
-let kvStore;
-try {
-    let entries = [];
-    for (var i = 0; i < 10; i++) {
-        var key = 'batch_test_string_key';
-        var entry = {
-            key : key + i,
-            value : {
-                type : distributedData.ValueType.STRING,
-                value : 'batch_test_string_value'
-            }
-        }
-        entries.push(entry);
-    }
-    kvStore.putBatch(entries, async function (err, data) {
-        console.info('putBatch success');
-        const query = new distributedData.Query();
-        query.prefixKey("batch_test");
-        kvStore.getResultSize('localDeviceId', query, async function (err, resultSize) {
-            console.info('getResultSet succeed.');
-        });
-    });
-} catch(e) {
-    console.error('GetResultSize e ' + e);
-}
-```
-
 
 ### getResultSize<sup>8+</sup>
 
@@ -5032,40 +4494,6 @@ getResultSize(deviceId: string, query: Query): Promise&lt;number&gt;
 | ------  | -------   |
 |Promise&lt;number&gt; |Promise对象。返回与指定设备ID和Query对象匹配的结果数。|
 
-**示例：**
-
-```js
-let kvStore;
-try {
-    let entries = [];
-    for (var i = 0; i < 10; i++) {
-        var key = 'batch_test_string_key';
-        var entry = {
-            key : key + i,
-            value : {
-                type : distributedData.ValueType.STRING,
-                value : 'batch_test_string_value'
-            }
-        }
-        entries.push(entry);
-    }
-    kvStore.putBatch(entries).then(async (err) => {
-        console.info('putBatch success');
-    }).catch((err) => {
-        console.error('putBatch fail ' + JSON.stringify(err));
-    });
-    var query = new distributedData.Query();
-    query.prefixKey("batch_test");
-    kvStore.getResultSize('localDeviceId', query).then((resultSize) => {
-        console.info('getResultSet succeed.');
-    }).catch((err) => {
-        console.error('getResultSet failed: ' + JSON.stringify(err));
-    });
-}catch(e) {
-    console.error('GetResultSize e ' + e);
-}
-```
-
 
 ### removeDeviceData<sup>8+</sup>
 
@@ -5081,32 +4509,6 @@ removeDeviceData(deviceId: string, callback: AsyncCallback&lt;void&gt;): void
 | -----  | ------   | ----  | ----------------------- |
 | deviceId  |string                       | 是    |标识要删除其数据的设备。  |
 | callback  |AsyncCallback&lt;void&gt;    | 是    |回调函数。    |
-
-**示例：**
-
-```js
-let kvStore;
-const KEY_TEST_STRING_ELEMENT = 'key_test_string';
-const VALUE_TEST_STRING_ELEMENT = 'value-string-001';
-try {
-    kvStore.put(KEY_TEST_STRING_ELEMENT, VALUE_TEST_STRING_ELEMENT, async function (err,data) {
-        console.info('RemoveDeviceData  put success');
-        const deviceid = 'no_exist_device_id';
-        kvStore.removeDeviceData(deviceid, async function (err,data) {
-            if (err == undefined) {
-                console.info('removeDeviceData success');
-            } else {
-                console.error('removeDeviceData fail');
-                kvStore.get('localDeviceId', KEY_TEST_STRING_ELEMENT, async function (err,data) {
-                    console.info('RemoveDeviceData get success');
-                });
-            }
-        });
-    });
-}catch(e) {
-    console.error('RemoveDeviceData e ' + e);
-}
-```
 
 
 ### removeDeviceData<sup>8+</sup>
@@ -5129,34 +4531,6 @@ removeDeviceData(deviceId: string): Promise&lt;void&gt;
 | ------  | -------   |
 |Promise&lt;void&gt; |无返回结果的Promise对象。|
 
-**示例：**
-
-```js
-let kvStore;
-const KEY_TEST_STRING_ELEMENT = 'key_test_string';
-const VALUE_TEST_STRING_ELEMENT = 'value-string-001';
-try {
-    kvStore.put(KEY_TEST_STRING_ELEMENT, VALUE_TEST_STRING_ELEMENT).then((err) => {
-        console.info('RemoveDeviceData put success');
-    }).catch((err) => {
-        console.error('RemoveDeviceData put fail ' + JSON.stringify(err));
-    });
-    const deviceid = 'no_exist_device_id';
-    kvStore.removeDeviceData(deviceid).then((err) => {
-        console.info('removeDeviceData success');
-    }).catch((err) => {
-        console.error('removeDeviceData fail ' + JSON.stringify(err));
-    });
-    kvStore.get('localDeviceId', KEY_TEST_STRING_ELEMENT).then((data) => {
-        console.info('RemoveDeviceData get success data:' + data);
-    }).catch((err) => {
-        console.error('RemoveDeviceData get fail ' + JSON.stringify(err));
-    });
-}catch(e) {
-    console.error('RemoveDeviceData e ' + e);
-}
-```
-
 
 ### sync<sup>8+</sup>
 
@@ -5177,31 +4551,6 @@ sync(deviceIds: string[], mode: SyncMode, delayMs?: number): void
 | mode            |[SyncMode](#syncmode)  | 是    |同步模式。  |
 | delayMs  |number                 | 否    |可选参数，允许延时时间，单位：ms（毫秒），默认为0。  |
 
-**示例：**
-
-```js
-
-let kvStore;
-const KEY_TEST_SYNC_ELEMENT = 'key_test_sync';
-const VALUE_TEST_SYNC_ELEMENT = 'value-string-001';
-const deviceIds = ['networkId1', 'networkId2'];
-try {
-  kvStore.on('syncComplete', function (data) {
-    console.info('Sync dataChange');
-  });
-  kvStore.put(KEY_TEST_SYNC_ELEMENT + 'testSync101', VALUE_TEST_SYNC_ELEMENT, function (err, data) {
-    if (err != undefined) {
-      console.error("put err: " + JSON.stringify(err));
-      return;
-    }
-    console.info('Succeeded in putting data');
-    const mode = distributedData.SyncMode.PULL_ONLY;
-    kvStore.sync(deviceIds, mode, 1000);
-  });
-} catch (e) {
-  console.error('Sync e' + e);
-}
-```
 
 ### on('dataChange')<sup>8+</sup>
 

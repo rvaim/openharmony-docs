@@ -2463,6 +2463,20 @@ Allows a system application to subscribe to the policy events published by the E
 
 **Valid since**: 14
 
+## ohos.permission.ENABLE_PROFILER
+
+Allows an application to export heap memory allocation and deallocation information of a target process.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | TVs | wearables | PCs/2-in-1 devices | tablets | cars | smarthomehosts
+
+**Valid since**: 12
+
 ## ohos.permission.PUBLISH_SYSTEM_COMMON_EVENT
 
 Allows an application to publish system common events.
@@ -8302,8 +8316,6 @@ Allows a system application to query CLI tools.
 
 **Valid since**: 26.0.0
 
-**Changelog**: Since API version 26.1.0, this permission is also available on cars.
-
 ## ohos.permission.EXEC_CLI_TOOL
 
 Allows a system application to run CLI tools.
@@ -8317,8 +8329,6 @@ Allows a system application to run CLI tools.
 **Supported devices**: phones | PCs/2-in-1 devices | tablets | cars
 
 **Valid since**: 26.0.0
-
-**Changelog**: Since API version 26.1.0, this permission is also available on cars.
 
 ## ohos.permission.cli.GET_STORAGE_MANAGER
 
@@ -9112,7 +9122,7 @@ Allows an application to update widgets of other applications.
 
 **Certificate-based authorization**: true
 
-**Supported devices**: Phone | PC/2in1 | Tablet | TV | Car
+**Supported devices**: phones | PCs/2-in-1 devices | tablets | TVs | cars | wearables
 
 **Since**: 26.0.0
 
@@ -9780,7 +9790,7 @@ Allows an application to modify the device security level (DSL) configuration.
 
 **Supported devices**: PCs/2-in-1 devices | tablets
 
-**Valid since**: 26.1.0
+**Valid since**: 26.0.1
 
 ## ohos.permission.vehicle.INNER_NETWORK
 
@@ -10393,3 +10403,73 @@ Allows an application to control the upgrade and installation of the application
 **Supported devices**: cars
 
 **Since**: 26.1.0
+
+## ohos.permission.DELETE_MODEL_FILE
+
+Allows a system application to delete model files of the model management service.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Valid since**: 26.1.0
+
+## ohos.permission.CONTROL_COMPONENT
+
+Allows an application to manage whether specified components can be controlled via simulated control.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Valid since**: 26.1.0
+
+## ohos.permission.ACCESS_MODEL_FILE
+
+Allows a system application to use model files managed by the model management service.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Valid since**: 26.1.0
+
+## ohos.permission.ACCESS_ADMIN_PROVISIONING
+
+Allows a system application to launch the device management service agreement.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: PCs/2-in-1 devices | tablets
+
+**Valid since**: 26.1.0
+
+## ohos.permission.cli.GET_HOTSPOT
+
+Allows an application to query whether the hotspot is supported or shared on the local device via CLI commands.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | TVs | wearables | PCs/2-in-1 devices | tablets | cars | lite wearables
+
+**Valid since**: 26.0.0

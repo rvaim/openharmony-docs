@@ -114,7 +114,7 @@ startRanging(params: RangingParams, callback: Callback&lt;RangingResult&gt;): vo
 - 若本端设备已与目标设备建立了星闪连接，调用此接口会直接向目标设备发起测距。
 - 若本端设备与目标设备未建立星闪连接，该接口将执行以下流程：
   1. 融合测距服务内部先尝试与目标设备建立连接，连接成功后进行配对和加密操作。配对时需要用户主动在设备上操作授权。如果用户拒绝授权或者超时未授权，本次测距将会停止，停止状态会通过[onRangingStateChange](#rangingonrangingstatechange)接口注册的callback通知，停止后需在应用侧主动调用[stopRanging](#rangingstopranging)接口停止测距并释放测距资源。
-  2. 连接完成后，测距服务会先查询目标设备是否支持对应的测距服务[UUID](../../connectivity/bluetooth/terminology.md#uuid)，确认服务支持后自动发起测距；如果在连接后，目标设备不支持测距服务[UUID](../../connectivity/bluetooth/terminology.md#uuid)，融合测距服务内部会主动断开与目标设备已建立的连接，并通过回调通知测距停止。
+  2. 连接完成后，测距服务会先查询目标设备是否支持对应的测距服务[UUID](../../connectivity/bluetooth/terminology.md#universally-unique-identifier-uuid通用唯一标识符)，确认服务支持后自动发起测距；如果在连接后，目标设备不支持测距服务[UUID](../../connectivity/bluetooth/terminology.md#universally-unique-identifier-uuid通用唯一标识符)，融合测距服务内部会主动断开与目标设备已建立的连接，并通过回调通知测距停止。
 
 开始测距后，可通过[onRangingStateChange](#rangingonrangingstatechange)实时监听测距状态变化，测距结果通过本接口中的入参callback返回。
 
@@ -554,7 +554,7 @@ if (isRegistered) {
 | deviceId | string                           | 否   | 否   | 测距设备地址。    |
 | distance | [RangingMeasurement](#rangingmeasurement) | 否   | 否   | 测距输出的距离测量结果，value单位：cm。  |
 | angle   | [RangingMeasurement](#rangingmeasurement) | 否   | 否   | 测距输出的方位角，value单位：度，有效值的取值范围：[0, 360)，返回-1表示不支持测角。   |
-| rssi    | number                           | 否   | 否   | 接收信号强度指示[RSSI](../../connectivity/bluetooth/terminology.md#rssi)，单位：dBm。    |
+| rssi    | number                           | 否   | 否   | 接收信号强度指示[RSSI](../../connectivity/bluetooth/terminology.md#received-signal-strength-indicator-rssi接收信号强度指示)，单位：dBm。    |
 
 ## RangingCapabilitySupported
 

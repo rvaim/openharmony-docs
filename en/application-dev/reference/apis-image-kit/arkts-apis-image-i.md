@@ -146,7 +146,7 @@ Describes the image decoding options.
 
 | Name                    | Type                                                   | Read Only| Optional| Description                                                        |
 | ------------------------ | ------------------------------------------------------- | ---- | ---- | ------------------------------------------------------------ |
-| desiredAuxiliaryPictures | Array\<[AuxiliaryPictureType](arkts-apis-image-e.md#auxiliarypicturetype13)> | No  | No  | Auxiliary picture type. If no auxiliary picture type is specified or an empty array is passed, the system decodes all available auxiliary picture types.<br>To exclude all auxiliary picture, you can decode the auxiliary picture to a PixelMap and use the PixelMap to create a Picture that contains only the main picture.|
+| desiredAuxiliaryPictures | Array\<[AuxiliaryPictureType](arkts-apis-image-e.md#auxiliarypicturetype13)> | No  | No  | Auxiliary picture type. If no auxiliary picture type is specified or an empty array is passed, the system decodes all available auxiliary picture types.<br>To exclude all auxiliary pictures, you can decode the auxiliary picture to a PixelMap and use the PixelMap to create a Picture that contains only the main picture.|
 | desiredSizeForMainPixelMap<sup>24+</sup> | [Size](#size) | No  | Yes  | Expected size of the main image. The value must be a positive integer. The default value is the original size of the main image. The unit is px.<br>If the original size of the main picture is different from the specified size, the main picture is stretched or scaled to the specified size.<br>The width and height of the auxiliary picture are scaled in the same proportion as those of the main picture.<br>**Model restriction**: This API can be used only in the stage model.|
 | desiredPixelFormat<sup>24+</sup> | [PixelMapFormat](arkts-apis-image-e.md#pixelmapformat7) | No  | Yes  | Pixel format for decoding. The default value is **RGBA_8888**.<br>Only RGBA_8888, BGRA_8888, RGB_565, NV12, and NV21 are supported.<br>If an unsupported pixel format is set, a decoding failure is returned.<br>**Model restriction**: This API can be used only in the stage model.|
 
@@ -386,7 +386,7 @@ DNG image metadata class, which is used to store image metadata.
 | previewDateTime | string | Yes| Yes| Preview image generation time.|
 | rawImageDigest | string | Yes| Yes| MD5 digest of the raw image data.|
 | originalRawFileDigest | string | Yes| Yes| MD5 digest of the original raw file data.|
-| subTileBlockSize | number[] | Yes| Yes| Block length and width for image titled storage.|
+| subTileBlockSize | number[] | Yes| Yes| Block length and width for image tiled storage.|
 | rowInterleaveFactor | number | Yes| Yes| Row interleaving factor.|
 | profileLookTableDims | number[] | Yes| Yes| **ProfileLookTableData** dimensions.|
 | profileLookTableData | number[] | Yes| Yes| Color table data.|
@@ -401,7 +401,7 @@ DNG image metadata class, which is used to store image metadata.
 | profileLookTableEncoding | number | Yes| Yes| Color table encoding mode.|
 | baselineExposureOffset | number | Yes| Yes| Baseline exposure offset, in EV.|
 | defaultBlackRender | number | Yes| Yes| Default black field rendering mode.|
-| newRawImageDigest | string | Yes| Yes| New MD5 digest of the update raw image data.|
+| newRawImageDigest | string | Yes| Yes| New MD5 digest of the updated raw image data.|
 | rawToPreviewGain | number | Yes| Yes| Gain ratio of the main raw image to the preview image.|
 | defaultUserCrop | number[] | Yes| Yes| Default user crop area.|
 

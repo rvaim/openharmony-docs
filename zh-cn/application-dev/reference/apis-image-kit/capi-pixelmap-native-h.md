@@ -90,22 +90,22 @@
 | [Image_ErrorCode OH_PixelmapNative_GetImageInfo(OH_PixelmapNative *pixelmap, OH_Pixelmap_ImageInfo *imageInfo)](#oh_pixelmapnative_getimageinfo) | 获取图像像素信息。 |
 | [Image_ErrorCode OH_PixelmapNative_SetOpacity(OH_PixelmapNative *pixelmap, float value)](#oh_pixelmapnative_setopacity) | 设置Pixelmap的不透明度。指定的不透明度值将被应用于所有像素。 |
 | [Image_ErrorCode OH_PixelmapNative_Opacity(OH_PixelmapNative *pixelmap, float rate)](#oh_pixelmapnative_opacity) | 设置Pixelmap的不透明度。指定的不透明度值将被应用于所有像素。<br>     从API版本26.0.0开始，建议使用[OH_PixelmapNative_SetOpacity](capi-pixelmap-native-h.md#oh_pixelmapnative_setopacity)代替，以获得更完善的异常报错信息。 |
-| [Image_ErrorCode OH_PixelmapNative_ApplyScale(OH_PixelmapNative *pixelmap, float scaleX, float scaleY)](#oh_pixelmapnative_applyscale) | 根据指定的宽高缩放倍数对Pixelmap进行水平或垂直方向的缩放。 |
+| [Image_ErrorCode OH_PixelmapNative_ApplyScale(OH_PixelmapNative *pixelmap, float scaleX, float scaleY)](#oh_pixelmapnative_applyscale) | 根据指定的宽高缩放倍数对Pixelmap进行水平或垂直方向的缩放。<br>本接口不支持Y8格式的源Pixelmap。 |
 | [Image_ErrorCode OH_PixelmapNative_Scale(OH_PixelmapNative *pixelmap, float scaleX, float scaleY)](#oh_pixelmapnative_scale) | 根据输入的缩放比例对Pixelmap进行缩放。<br>     从API版本26.0.0开始，建议使用[OH_PixelmapNative_ApplyScale](capi-pixelmap-native-h.md#oh_pixelmapnative_applyscale)代替，以获得更完善的异常报错信息。 |
-| [Image_ErrorCode OH_PixelmapNative_ApplyScaleWithAntiAliasing(OH_PixelmapNative *pixelmap, float scaleX, float scaleY, OH_PixelmapNative_AntiAliasingLevel level)](#oh_pixelmapnative_applyscalewithantialiasing) | 根据指定的宽高缩放倍数和缩放算法对Pixelmap进行水平或垂直方向的缩放。 |
+| [Image_ErrorCode OH_PixelmapNative_ApplyScaleWithAntiAliasing(OH_PixelmapNative *pixelmap, float scaleX, float scaleY, OH_PixelmapNative_AntiAliasingLevel level)](#oh_pixelmapnative_applyscalewithantialiasing) | 根据指定的宽高缩放倍数和缩放算法对Pixelmap进行水平或垂直方向的缩放。<br>本接口不支持Y8格式的源Pixelmap。 |
 | [Image_ErrorCode OH_PixelmapNative_ScaleWithAntiAliasing(OH_PixelmapNative *pixelmap, float scaleX, float scaleY, OH_PixelmapNative_AntiAliasingLevel level)](#oh_pixelmapnative_scalewithantialiasing) | 根据指定的缩放算法和输入的缩放比例对图片进行缩放。<br>     从API版本26.0.0开始，建议使用[OH_PixelmapNative_ApplyScaleWithAntiAliasing](capi-pixelmap-native-h.md#oh_pixelmapnative_applyscalewithantialiasing)代替，以获得更完善的异常报错信息。 |
-| [Image_ErrorCode OH_PixelmapNative_CreateScaledPixelMap(OH_PixelmapNative *srcPixelmap, OH_PixelmapNative **dstPixelmap, float scaleX, float scaleY)](#oh_pixelmapnative_createscaledpixelmap) | 根据输入的宽高的缩放比例，创建一个新的缩放后的图像，生成的新Pixelmap不可编辑。该接口不会拷贝原图像的HDR元数据和EXIF信息。 |
-| [Image_ErrorCode OH_PixelmapNative_CreateScaledPixelMapWithAntiAliasing(OH_PixelmapNative *srcPixelmap, OH_PixelmapNative **dstPixelmap, float scaleX, float scaleY, OH_PixelmapNative_AntiAliasingLevel level)](#oh_pixelmapnative_createscaledpixelmapwithantialiasing) | 根据指定的缩放算法和输入的宽高的缩放比例，创建一个新的缩放后的图像，生成的新Pixelmap不可编辑。该接口不会拷贝原图像的HDR元数据和EXIF信息。 |
+| [Image_ErrorCode OH_PixelmapNative_CreateScaledPixelMap(OH_PixelmapNative *srcPixelmap, OH_PixelmapNative **dstPixelmap, float scaleX, float scaleY)](#oh_pixelmapnative_createscaledpixelmap) | 根据指定的宽高缩放倍数，创建一个新的缩放后的图像，生成的新Pixelmap不可编辑。该接口不会拷贝原图像的HDR元数据和EXIF信息。<br>本接口不支持YUV格式的源Pixelmap。 |
+| [Image_ErrorCode OH_PixelmapNative_CreateScaledPixelMapWithAntiAliasing(OH_PixelmapNative *srcPixelmap, OH_PixelmapNative **dstPixelmap, float scaleX, float scaleY, OH_PixelmapNative_AntiAliasingLevel level)](#oh_pixelmapnative_createscaledpixelmapwithantialiasing) | 根据指定的缩放算法和宽高缩放倍数，创建一个新的缩放后的图像，生成的新Pixelmap不可编辑。该接口不会拷贝原图像的HDR元数据和EXIF信息。<br>本接口不支持YUV格式的源Pixelmap。 |
 | [Image_ErrorCode OH_PixelmapNative_CreateAlphaPixelmap(OH_PixelmapNative *srcPixelmap, OH_PixelmapNative **dstPixelmap)](#oh_pixelmapnative_createalphapixelmap) | 从源Pixelmap创建一个仅包含Alpha通道的ALPHA_8格式的Pixelmap，生成的新Pixelmap不可编辑。<br>如果源Pixelmap的格式是ALPHA_F16，则新生成的Pixelmap将维持ALPHA_F16格式。 |
 | [Image_ErrorCode OH_PixelmapNative_Clone(OH_PixelmapNative *srcPixelmap, OH_PixelmapNative **dstPixelmap)](#oh_pixelmapnative_clone) | 对源Pixelmap进行拷贝，生成一个新的Pixelmap。该接口不会拷贝原图像的EXIF信息。 |
-| [Image_ErrorCode OH_PixelmapNative_CreateCroppedAndScaledPixelMap(OH_PixelmapNative *srcPixelmap, Image_Region *region, Image_Scale *scale, OH_PixelmapNative_AntiAliasingLevel level, OH_PixelmapNative **dstPixelmap)](#oh_pixelmapnative_createcroppedandscaledpixelmap) | 基于源Pixelmap创建一个裁剪并缩放的新Pixelmap。该接口不会拷贝原图像的EXIF信息。 |
-| [Image_ErrorCode OH_PixelmapNative_ApplyTranslate(OH_PixelmapNative *pixelmap, float x, float y)](#oh_pixelmapnative_applytranslate) | 根据指定的横向和纵向距离对Pixelmap进行水平或垂直方向的平移。<br>平移后的图像尺寸将变为：宽度 = 原宽度 + x，高度 = 原高度 + y。<br>如果平移造成图像尺寸扩大，新增的区域（原图范围之外）以空白填充：非[YUV](../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式填充为透明黑色（所有分量为0），YUV格式填充为白色（Y分量为255、UV分量为128）。 |
+| [Image_ErrorCode OH_PixelmapNative_CreateCroppedAndScaledPixelMap(OH_PixelmapNative *srcPixelmap, Image_Region *region, Image_Scale *scale, OH_PixelmapNative_AntiAliasingLevel level, OH_PixelmapNative **dstPixelmap)](#oh_pixelmapnative_createcroppedandscaledpixelmap) | 基于源Pixelmap创建一个裁剪并缩放的新Pixelmap。该接口不会拷贝原图像的EXIF信息。<br>本接口不支持YUV格式的源Pixelmap。 |
+| [Image_ErrorCode OH_PixelmapNative_ApplyTranslate(OH_PixelmapNative *pixelmap, float x, float y)](#oh_pixelmapnative_applytranslate) | 根据指定的横向和纵向距离对Pixelmap进行水平或垂直方向的平移。<br>平移后的图像尺寸将变为：宽度 = 原宽度 + x，高度 = 原高度 + y。<br>如果平移造成图像尺寸扩大，新增的区域（原图范围之外）以空白填充：非[YUV](../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式填充为透明黑色（所有分量为0），YUV格式填充为白色（Y分量为255、UV分量为128）。<br>本接口不支持Y8格式的源Pixelmap。 |
 | [Image_ErrorCode OH_PixelmapNative_Translate(OH_PixelmapNative *pixelmap, float x, float y)](#oh_pixelmapnative_translate) | 根据输入的平移距离对图片进行位置变换。<br>平移后的图像尺寸将变为：宽度 = 原宽度 + x，高度 = 原高度 + y。<br>如果平移造成图像尺寸扩大，新增的区域（原图范围之外）以空白填充：非[YUV](../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式填充为透明黑色（所有分量为0），YUV格式填充为白色（Y分量为255、UV分量为128）。<br>     从API版本26.0.0开始，建议使用[OH_PixelmapNative_ApplyTranslate](capi-pixelmap-native-h.md#oh_pixelmapnative_applytranslate)代替，以获得更完善的异常报错信息。 |
-| [Image_ErrorCode OH_PixelmapNative_ApplyRotate(OH_PixelmapNative *pixelmap, float angle)](#oh_pixelmapnative_applyrotate) | 根据指定的角度对Pixelmap进行旋转。<br>旋转角度入参无限制，超出[0, 360]时将根据圆周360°自动矫正（例如，-100°与260°效果相同）；[YUV](../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式仅支持90°倍数的旋转角。 |
-| [Image_ErrorCode OH_PixelmapNative_Rotate(OH_PixelmapNative *pixelmap, float angle)](#oh_pixelmapnative_rotate) | 根据输入的角度对图片进行旋转。<br>旋转角度入参无限制，超出[0, 360]时将根据圆周360°自动矫正（例如，-100°与260°效果相同）；[YUV](../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式仅支持90°倍数的旋转角。<br>     从API版本26.0.0开始，建议使用[OH_PixelmapNative_ApplyRotate](capi-pixelmap-native-h.md#oh_pixelmapnative_applyrotate)代替，以获得更完善的异常报错信息。 |
-| [Image_ErrorCode OH_PixelmapNative_ApplyFlip(OH_PixelmapNative *pixelmap, bool shouldFlipHorizontally, bool shouldFlipVertically)](#oh_pixelmapnative_applyflip) | 根据指定的水平或垂直翻转条件对Pixelmap进行翻转。 |
+| [Image_ErrorCode OH_PixelmapNative_ApplyRotate(OH_PixelmapNative *pixelmap, float angle)](#oh_pixelmapnative_applyrotate) | 根据指定的角度对Pixelmap进行旋转。<br>非[YUV](../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式下，旋转角度入参无限制，超出[0, 360]时将以360°为周期自动矫正。例如，-100°与260°效果相同。<br>YUV格式下，仅支持90°整数倍的旋转角，其他角度不做旋转且不返回错误。入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。例如，90.5°按90°旋转，89.9°不做旋转。入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。例如，-90°按270°旋转。入参大于等于360°时不做矫正，因此不会旋转。例如，450°不做旋转。<br>本接口不支持Y8格式的源Pixelmap。 |
+| [Image_ErrorCode OH_PixelmapNative_Rotate(OH_PixelmapNative *pixelmap, float angle)](#oh_pixelmapnative_rotate) | 根据输入的角度对图片进行旋转。<br>非[YUV](../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式下，旋转角度入参无限制，超出[0, 360]时将以360°为周期自动矫正。例如，-100°与260°效果相同。<br>YUV格式下，仅支持90°整数倍的旋转角，其他角度不做旋转且不返回错误。入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。例如，90.5°按90°旋转，89.9°不做旋转。入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。例如，-90°按270°旋转。入参大于等于360°时不做矫正，因此不会旋转。例如，450°不做旋转。<br>     从API版本26.0.0开始，建议使用[OH_PixelmapNative_ApplyRotate](capi-pixelmap-native-h.md#oh_pixelmapnative_applyrotate)代替，以获得更完善的异常报错信息。 |
+| [Image_ErrorCode OH_PixelmapNative_ApplyFlip(OH_PixelmapNative *pixelmap, bool shouldFlipHorizontally, bool shouldFlipVertically)](#oh_pixelmapnative_applyflip) | 根据指定的水平或垂直翻转条件对Pixelmap进行翻转。<br>本接口不支持Y8格式的源Pixelmap。 |
 | [Image_ErrorCode OH_PixelmapNative_Flip(OH_PixelmapNative *pixelmap, bool shouldFlipHorizontally, bool shouldFlipVertically)](#oh_pixelmapnative_flip) | 根据输入的条件对图片进行翻转。<br>     从API版本26.0.0开始，建议使用[OH_PixelmapNative_ApplyFlip](capi-pixelmap-native-h.md#oh_pixelmapnative_applyflip)代替，以获得更完善的异常报错信息。 |
-| [Image_ErrorCode OH_PixelmapNative_ApplyCrop(OH_PixelmapNative *pixelmap, Image_Region *region)](#oh_pixelmapnative_applycrop) | 根据指定的区域信息对Pixelmap进行裁剪。 |
+| [Image_ErrorCode OH_PixelmapNative_ApplyCrop(OH_PixelmapNative *pixelmap, Image_Region *region)](#oh_pixelmapnative_applycrop) | 根据指定的区域信息对Pixelmap进行裁剪。<br>本接口不支持Y8格式的源Pixelmap。 |
 | [Image_ErrorCode OH_PixelmapNative_Crop(OH_PixelmapNative *pixelmap, Image_Region *region)](#oh_pixelmapnative_crop) | 根据输入的区域信息对图片进行裁剪。<br>     从API版本26.0.0开始，建议使用[OH_PixelmapNative_ApplyCrop](capi-pixelmap-native-h.md#oh_pixelmapnative_applycrop)代替，以获得更完善的异常报错信息。 |
 | [Image_ErrorCode OH_PixelmapNative_Release(OH_PixelmapNative *pixelmap)](#oh_pixelmapnative_release) | 释放OH_PixelmapNative指针（当内存被[OH_PixelmapNative_AccessPixels](capi-pixelmap-native-h.md#oh_pixelmapnative_accesspixels)锁定时无法释放）。<br>推荐使用[OH_PixelmapNative_Destroy](capi-pixelmap-native-h.md#oh_pixelmapnative_destroy)。 |
 | [Image_ErrorCode OH_PixelmapNative_Destroy(OH_PixelmapNative **pixelmap)](#oh_pixelmapnative_destroy) | 释放OH_PixelmapNative指针，不受[OH_PixelmapNative_AccessPixels](capi-pixelmap-native-h.md#oh_pixelmapnative_accesspixels)锁定内存的影响。 |
@@ -880,16 +880,16 @@ Image_ErrorCode OH_PixelmapNative_CreatePixelmap(uint8_t *data, size_t dataLengt
 
 | 参数项 | 描述 |
 | -- | -- |
-| uint8_t *data | 像素数据的数组。<br>传入的像素数据默认按BGRA_8888格式解析，如果需要设置为其他格式，请参考[OH_PixelmapInitializationOptions_SetSrcPixelFormat](#oh_pixelmapinitializationoptions_setsrcpixelformat)。<br>如果像素数据中含有用于内存对齐的行末填充字节，则必须使用[OH_PixelmapInitializationOptions_SetRowStride](#oh_pixelmapinitializationoptions_setrowstride)设置行跨距。 |
-| size_t dataLength | 像素数组的长度。单位：字节（Byte）。 |
-| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) *options | 创建图像的初始化属性。 |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **pixelmap | 被创建的OH_PixelmapNative对象指针。 |
+| uint8_t *data | [in] 像素数据的数组。<br>传入的像素数据默认按BGRA_8888格式解析，如果需要设置为其他格式，请参考[OH_PixelmapInitializationOptions_SetSrcPixelFormat](#oh_pixelmapinitializationoptions_setsrcpixelformat)。<br>如果像素数据中含有用于内存对齐的行末填充字节，则必须使用[OH_PixelmapInitializationOptions_SetRowStride](#oh_pixelmapinitializationoptions_setrowstride)设置行跨距。 |
+| size_t dataLength | [in] 像素数组的长度。单位：字节（Byte）。 |
+| [OH_Pixelmap_InitializationOptions](capi-image-nativemodule-oh-pixelmap-initializationoptions.md) *options | [in] 创建图像的初始化属性。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **pixelmap | [out] 被创建的OH_PixelmapNative对象指针。 |
 
 **返回：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_BAD_PARAMETER：参数错误。<br>         IMAGE_UNSUPPORTED_OPERATION：操作不支持。 |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_BAD_PARAMETER：参数错误。可能的原因：1. 任一参数为空。2. 不支持所指定的像素格式。3. 宽高、行跨距或像素数据长度无效。 |
 
 ### OH_PixelmapNative_CreatePixelmapUsingAllocator()
 
@@ -917,7 +917,7 @@ Image_ErrorCode OH_PixelmapNative_CreatePixelmapUsingAllocator(uint8_t *data, si
 
 | 类型 | 说明 |
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_BAD_PARAMETER：参数错误。<br>         IMAGE_UNSUPPORTED_OPERATION：操作不支持。<br>         IMAGE_TOO_LARGE：图像过大，无法分配内存。<br>         IMAGE_DMA_OPERATION_FAILED：DMA内存操作失败。<br>         IMAGE_ALLOCATOR_MODE_UNSUPPORTED：不支持分配当前内存类型。例如，使用共享内存创建HDR图。 |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_BAD_PARAMETER：参数错误。<br>         IMAGE_UNSUPPORTED_OPERATION：操作不支持。<br>         IMAGE_ALLOCATOR_MODE_UNSUPPORTED：不支持分配当前内存类型。例如，使用共享内存创建HDR图。 |
 
 ### OH_PixelmapNative_ConvertPixelmapNativeToNapi()
 
@@ -1055,10 +1055,10 @@ Pixelmap宽度 × Pixelmap高度 × 每像素字节数
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [入参][出参] 待修改像素数据的Pixelmap指针，不能为空指针。 |
-| const uint8_t *source | [入参] 源像素数据的缓冲区指针，不能为空指针，其数据会被拷贝并覆盖写入整个Pixelmap。<br>数据按sourcePixelFormat格式紧密排列，不含行末填充字节。缓冲区大小必须大于等于上方公式的计算结果，超出部分不会被写入。 |
-| uint32_t bufferSize | [入参] 缓冲区大小。单位：字节（Byte）。所需的最小缓冲区大小请参考上方计算公式。 |
-| [PIXEL_FORMAT](#pixel_format) sourcePixelFormat | [入参] 源数据的像素格式。支持的值为PIXEL_FORMAT_BGRA_8888、PIXEL_FORMAT_RGBA_8888、PIXEL_FORMAT_RGB_888、PIXEL_FORMAT_RGB_565和PIXEL_FORMAT_RGBA_F16。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in,out] 待修改像素数据的Pixelmap指针，不能为空指针。 |
+| const uint8_t *source | [in] 源像素数据的缓冲区指针，不能为空指针，其数据会被拷贝并覆盖写入整个Pixelmap。<br>数据按sourcePixelFormat格式紧密排列，不含行末填充字节。缓冲区大小必须大于等于上方公式的计算结果，超出部分不会被写入。 |
+| uint32_t bufferSize | [in] 缓冲区大小。单位：字节（Byte）。所需的最小缓冲区大小请参考上方计算公式。 |
+| [PIXEL_FORMAT](#pixel_format) sourcePixelFormat | [in] 源数据的像素格式。支持的值为PIXEL_FORMAT_BGRA_8888、PIXEL_FORMAT_RGBA_8888、PIXEL_FORMAT_RGB_888、PIXEL_FORMAT_RGB_565和PIXEL_FORMAT_RGBA_F16。 |
 
 **返回：**
 
@@ -1181,9 +1181,9 @@ offset + (height - 1) × stride + width × 每像素字节数（其中stride ≥
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [入参][出参] 待修改像素数据的Pixelmap指针，不能为空指针。 |
-| const [Image_PositionArea](capi-image-nativemodule-image-positionarea.md) *area | [入参] 写入的区域数据。<br>数据将从area->pixels拷贝至area->region指定的区域。 |
-| [PIXEL_FORMAT](#pixel_format) sourcePixelFormat | [入参] 源数据的像素格式。支持的值为PIXEL_FORMAT_BGRA_8888、PIXEL_FORMAT_RGBA_8888、PIXEL_FORMAT_RGB_888、PIXEL_FORMAT_RGB_565和PIXEL_FORMAT_RGBA_F16。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in,out] 待修改像素数据的Pixelmap指针，不能为空指针。 |
+| const [Image_PositionArea](capi-image-nativemodule-image-positionarea.md) *area | [in] 写入的区域数据。<br>数据将从area->pixels拷贝至area->region指定的区域。 |
+| [PIXEL_FORMAT](#pixel_format) sourcePixelFormat | [in] 源数据的像素格式。支持的值为PIXEL_FORMAT_BGRA_8888、PIXEL_FORMAT_RGBA_8888、PIXEL_FORMAT_RGB_888、PIXEL_FORMAT_RGB_565和PIXEL_FORMAT_RGBA_F16。 |
 
 **返回：**
 
@@ -1324,7 +1324,7 @@ Image_ErrorCode OH_PixelmapNative_ApplyScale(OH_PixelmapNative *pixelmap, float 
 
 **描述**
 
-根据指定的宽高缩放倍数对Pixelmap进行水平或垂直方向的缩放。
+根据指定的宽高缩放倍数对Pixelmap进行水平或垂直方向的缩放。<br>本接口不支持Y8格式的源Pixelmap。
 
 **起始版本：** 26.0.0
 
@@ -1332,15 +1332,15 @@ Image_ErrorCode OH_PixelmapNative_ApplyScale(OH_PixelmapNative *pixelmap, float 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | 被缩放的OH_PixelmapNative的指针。 |
-| float scaleX | 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
-| float scaleY | 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in] 被缩放的OH_PixelmapNative的指针。 |
+| float scaleX | [in] 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
+| float scaleY | [in] 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
 
 **返回：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_GET_IMAGE_DATA_FAILED：获取图像数据失败。可能的原因：内部数据损坏。详情请检查日志。<br>         IMAGE_PIXELMAP_RELEASED：Pixelmap已被释放。<br>         IMAGE_UNSUPPORTED_OPERATION：Pixelmap被锁定，不支持该操作。<br>         IMAGE_INVALID_PARAMETER：无效参数。可能的原因：入参为空。<br>         IMAGE_ALLOC_FAILED：申请内存失败。可能的原因：1. 生成的Pixelmap尺寸过大。2. 系统内存不足。 |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_GET_IMAGE_DATA_FAILED：获取图像数据失败。可能的原因：1. 内部数据损坏，请查看日志了解详细信息。2. Pixelmap格式不支持。<br>         IMAGE_PIXELMAP_RELEASED：Pixelmap已被释放。<br>         IMAGE_UNSUPPORTED_OPERATION：Pixelmap被锁定，不支持该操作。<br>         IMAGE_INVALID_PARAMETER：无效参数。可能的原因：1. pixelmap为空指针。2. scaleX或scaleY为0。<br>         IMAGE_ALLOC_FAILED：申请内存失败。可能的原因：1. 生成的Pixelmap占用内存过大。2. 系统内存不足。3. scaleX或scaleY为NaN、无穷大等非有限数值。 |
 
 ### OH_PixelmapNative_Scale()
 
@@ -1376,7 +1376,7 @@ Image_ErrorCode OH_PixelmapNative_ApplyScaleWithAntiAliasing(OH_PixelmapNative *
 
 **描述**
 
-根据指定的宽高缩放倍数和缩放算法对Pixelmap进行水平或垂直方向的缩放。
+根据指定的宽高缩放倍数和缩放算法对Pixelmap进行水平或垂直方向的缩放。<br>本接口不支持Y8格式的源Pixelmap。
 
 **起始版本：** 26.0.0
 
@@ -1384,16 +1384,16 @@ Image_ErrorCode OH_PixelmapNative_ApplyScaleWithAntiAliasing(OH_PixelmapNative *
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | 被缩放的OH_PixelmapNative的指针。 |
-| float scaleX | 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
-| float scaleY | 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
-| [OH_PixelmapNative_AntiAliasingLevel](#oh_pixelmapnative_antialiasinglevel) level | 采用的缩放算法。该参数对于ASTC格式的Pixelmap不生效。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in] 被缩放的OH_PixelmapNative的指针。 |
+| float scaleX | [in] 宽度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
+| float scaleY | [in] 高度的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
+| [OH_PixelmapNative_AntiAliasingLevel](#oh_pixelmapnative_antialiasinglevel) level | [in] 采用的缩放算法。<br>对于ASTC格式的Pixelmap，无论传入何值，效果都与传入OH_PixelmapNative_AntiAliasing_NONE时相同。 |
 
 **返回：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_GET_IMAGE_DATA_FAILED：获取图像数据失败。可能的原因：内部数据损坏。详情请检查日志。<br>         IMAGE_PIXELMAP_RELEASED：Pixelmap已被释放。<br>         IMAGE_UNSUPPORTED_OPERATION：Pixelmap被锁定，不支持该操作。<br>         IMAGE_INVALID_PARAMETER：无效参数。可能的原因：入参为空。<br>         IMAGE_ALLOC_FAILED：申请内存失败。可能的原因：1. 生成的Pixelmap尺寸过大。2. 系统内存不足。 |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_GET_IMAGE_DATA_FAILED：获取图像数据失败。可能的原因：1. 内部数据损坏，请查看日志了解详细信息。2. Pixelmap格式不支持。<br>         IMAGE_PIXELMAP_RELEASED：Pixelmap已被释放。<br>         IMAGE_UNSUPPORTED_OPERATION：Pixelmap被锁定，不支持该操作。<br>         IMAGE_INVALID_PARAMETER：无效参数。可能的原因：1. pixelmap为空指针。2. scaleX或scaleY为0。<br>         IMAGE_ALLOC_FAILED：申请内存失败。可能的原因：1. 生成的Pixelmap占用内存过大。2. 系统内存不足。3. scaleX或scaleY为NaN、无穷大等非有限数值。 |
 
 ### OH_PixelmapNative_ScaleWithAntiAliasing()
 
@@ -1411,16 +1411,16 @@ Image_ErrorCode OH_PixelmapNative_ScaleWithAntiAliasing(OH_PixelmapNative *pixel
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | 被操作的OH_PixelmapNative指针。 |
-| float scaleX | 宽度的缩放比例。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
-| float scaleY | 高度的缩放比例。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
-| [OH_PixelmapNative_AntiAliasingLevel](#oh_pixelmapnative_antialiasinglevel) level | 缩放算法。该参数对于ASTC格式的Pixelmap不生效。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in] 被操作的OH_PixelmapNative指针。 |
+| float scaleX | [in] 宽度的缩放比例。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
+| float scaleY | [in] 高度的缩放比例。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
+| [OH_PixelmapNative_AntiAliasingLevel](#oh_pixelmapnative_antialiasinglevel) level | [in] 缩放算法。<br>对于ASTC格式的Pixelmap，无论传入何值，效果都与传入OH_PixelmapNative_AntiAliasing_NONE时相同。 |
 
 **返回：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_BAD_PARAMETER：参数错误。<br>         IMAGE_TOO_LARGE：图片过大。<br>         IMAGE_ALLOC_FAILED：内存申请失败。<br>         IMAGE_UNKNOWN_ERROR：pixelmap已经被释放。 |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_BAD_PARAMETER：参数错误。可能的原因：pixelmap为空指针或已释放。<br>         IMAGE_TOO_LARGE：图片过大。<br>         IMAGE_ALLOC_FAILED：内存申请失败。 |
 
 ### OH_PixelmapNative_CreateScaledPixelMap()
 
@@ -1430,7 +1430,7 @@ Image_ErrorCode OH_PixelmapNative_CreateScaledPixelMap(OH_PixelmapNative *srcPix
 
 **描述**
 
-根据输入的宽高的缩放比例，创建一个新的缩放后的图像，生成的新Pixelmap不可编辑。该接口不会拷贝原图像的HDR元数据和EXIF信息。
+根据指定的宽高缩放倍数，创建一个新的缩放后的图像，生成的新Pixelmap不可编辑。该接口不会拷贝原图像的HDR元数据和EXIF信息。<br>本接口不支持YUV格式的源Pixelmap。
 
 **起始版本：** 18
 
@@ -1438,16 +1438,16 @@ Image_ErrorCode OH_PixelmapNative_CreateScaledPixelMap(OH_PixelmapNative *srcPix
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *srcPixelmap | 被操作的OH_PixelmapNative指针，源Pixelmap对象指针。 |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **dstPixelmap | 被操作的OH_PixelmapNative指针，目标Pixelmap对象指针。 |
-| float scaleX | 宽度的缩放比例。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
-| float scaleY | 高度的缩放比例。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *srcPixelmap | [in] 被操作的OH_PixelmapNative指针，源Pixelmap对象指针。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **dstPixelmap | [out] 被操作的OH_PixelmapNative指针，目标Pixelmap对象指针。 |
+| float scaleX | [in] 宽度的缩放比例。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
+| float scaleY | [in] 高度的缩放比例。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
 
 **返回：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_BAD_PARAMETER：参数错误。 |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。缩放失败（包括缩放倍数无效、缩放后的尺寸过大或内存不足）时仍返回IMAGE_SUCCESS，此时通过dstPixelmap返回的Pixelmap未经缩放，其尺寸与源Pixelmap相同；其他错误码只在缩放之前的步骤失败时返回。<br>         IMAGE_BAD_PARAMETER：参数错误。可能的原因：1. srcPixelmap为空指针或已释放，或dstPixelmap为空指针。2. 源Pixelmap的像素格式不支持。|
 
 ### OH_PixelmapNative_CreateScaledPixelMapWithAntiAliasing()
 
@@ -1457,7 +1457,7 @@ Image_ErrorCode OH_PixelmapNative_CreateScaledPixelMapWithAntiAliasing(OH_Pixelm
 
 **描述**
 
-根据指定的缩放算法和输入的宽高的缩放比例，创建一个新的缩放后的图像，生成的新Pixelmap不可编辑。该接口不会拷贝原图像的HDR元数据和EXIF信息。
+根据指定的缩放算法和宽高缩放倍数，创建一个新的缩放后的图像，生成的新Pixelmap不可编辑。该接口不会拷贝原图像的HDR元数据和EXIF信息。<br>本接口不支持YUV格式的源Pixelmap。
 
 **起始版本：** 18
 
@@ -1465,17 +1465,17 @@ Image_ErrorCode OH_PixelmapNative_CreateScaledPixelMapWithAntiAliasing(OH_Pixelm
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *srcPixelmap | 被操作的OH_PixelmapNative指针，源Pixelmap对象指针。 |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **dstPixelmap | 被操作的OH_PixelmapNative指针，目标Pixelmap对象指针。 |
-| float scaleX | 宽度的缩放比例。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
-| float scaleY | 高度的缩放比例。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
-| [OH_PixelmapNative_AntiAliasingLevel](#oh_pixelmapnative_antialiasinglevel) level | 缩放算法。该参数对于ASTC格式的Pixelmap不生效。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *srcPixelmap | [in] 被操作的OH_PixelmapNative指针，源Pixelmap对象指针。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **dstPixelmap | [out] 被操作的OH_PixelmapNative指针，目标Pixelmap对象指针。 |
+| float scaleX | [in] 宽度的缩放比例。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
+| float scaleY | [in] 高度的缩放比例。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
+| [OH_PixelmapNative_AntiAliasingLevel](#oh_pixelmapnative_antialiasinglevel) level | [in] 缩放算法。<br>对于ASTC格式的Pixelmap，无论传入何值，效果都与传入OH_PixelmapNative_AntiAliasing_NONE时相同。 |
 
 **返回：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_BAD_PARAMETER：参数错误。<br>         IMAGE_TOO_LARGE：图片过大。<br>         IMAGE_ALLOC_FAILED：内存申请失败。 |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。缩放失败（包括缩放倍数无效、缩放后的尺寸过大或内存不足）时仍返回IMAGE_SUCCESS，此时通过dstPixelmap返回的Pixelmap未经缩放，其尺寸与源Pixelmap相同；其他错误码只在缩放之前的步骤失败时返回。<br>         IMAGE_BAD_PARAMETER：参数错误。可能的原因：1. srcPixelmap为空指针或已释放，或dstPixelmap为空指针。2. 源Pixelmap的像素格式不支持。|
 
 ### OH_PixelmapNative_CreateAlphaPixelmap()
 
@@ -1535,7 +1535,7 @@ Image_ErrorCode OH_PixelmapNative_CreateCroppedAndScaledPixelMap(OH_PixelmapNati
 
 **描述**
 
-基于源Pixelmap创建一个裁剪并缩放的新Pixelmap。该接口不会拷贝原图像的EXIF信息。
+基于源Pixelmap创建一个裁剪并缩放的新Pixelmap。该接口不会拷贝原图像的EXIF信息。<br>本接口不支持YUV格式的源Pixelmap。
 
 **起始版本：** 22
 
@@ -1543,17 +1543,17 @@ Image_ErrorCode OH_PixelmapNative_CreateCroppedAndScaledPixelMap(OH_PixelmapNati
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *srcPixelmap | 源Pixelmap。 |
-| [Image_Region](capi-image-nativemodule-image-region.md) *region | 裁剪区域。 |
-| [Image_Scale](capi-image-nativemodule-image-scale.md) *scale | 宽和高的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
-| [OH_PixelmapNative_AntiAliasingLevel](capi-pixelmap-native-h.md#oh_pixelmapnative_antialiasinglevel) level | 要使用的缩放插值算法。该参数对于ASTC格式的Pixelmap不生效。 |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **dstPixelmap | 被创建的目标Pixelmap。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *srcPixelmap | [in] 源Pixelmap。 |
+| [Image_Region](capi-image-nativemodule-image-region.md) *region | [in] 裁剪区域。裁剪区域必须完全位于源Pixelmap内。 |
+| [Image_Scale](capi-image-nativemodule-image-scale.md) *scale | [in] 宽和高的缩放倍数。<br>取值不能为0，建议取正数，否则会产生翻转效果。 |
+| [OH_PixelmapNative_AntiAliasingLevel](capi-pixelmap-native-h.md#oh_pixelmapnative_antialiasinglevel) level | [in] 要使用的缩放插值算法。<br>对于ASTC格式的Pixelmap，无论传入何值，效果都与传入OH_PixelmapNative_AntiAliasing_NONE时相同。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) **dstPixelmap | [out] 被创建的目标Pixelmap。 |
 
 **返回：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：操作成功。<br>         IMAGE_BAD_PARAMETER：参数无效，例如：srcPixelmap、region、scale或dstPixelmap有误。<br>         IMAGE_UNSUPPORTED_DATA_FORMAT：像素格式不支持。<br>         IMAGE_TOO_LARGE：源Pixelmap的尺寸过大。<br>         IMAGE_INIT_FAILED：目标Pixelmap初始化失败。<br>         IMAGE_ALLOC_FAILED：内存申请或数据复制失败。 |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：操作成功。缩放失败（包括缩放倍数无效、缩放后的尺寸过大或内存不足）时仍返回IMAGE_SUCCESS，此时通过dstPixelmap返回的Pixelmap已裁剪但未经缩放，其尺寸与region指定的裁剪区域相同；其他错误码只在缩放之前的步骤失败时返回。<br>         IMAGE_BAD_PARAMETER：参数无效。可能的原因：1. srcPixelmap、region、scale或dstPixelmap为空指针，或srcPixelmap已释放。2. region不是源Pixelmap内可裁剪的有效区域。3. 源Pixelmap被锁定。4. 裁剪操作失败，例如裁剪时申请内存失败或像素格式转换失败。<br>         IMAGE_UNSUPPORTED_DATA_FORMAT：像素格式不支持。<br>         IMAGE_TOO_LARGE：源Pixelmap的尺寸过大。<br>         IMAGE_INIT_FAILED：目标Pixelmap初始化失败。<br>         IMAGE_ALLOC_FAILED：创建源Pixelmap的副本时，内存申请或数据复制失败。 |
 
 ### OH_PixelmapNative_ApplyTranslate()
 
@@ -1563,7 +1563,7 @@ Image_ErrorCode OH_PixelmapNative_ApplyTranslate(OH_PixelmapNative *pixelmap, fl
 
 **描述**
 
-根据指定的横向和纵向距离对Pixelmap进行水平或垂直方向的平移。<br>平移后的图像尺寸将变为：宽度 = 原宽度 + x，高度 = 原高度 + y。<br>如果平移造成图像尺寸扩大，新增的区域（原图范围之外）以空白填充：非[YUV](../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式填充为透明黑色（所有分量为0），YUV格式填充为白色（Y分量为255、UV分量为128）。
+根据指定的横向和纵向距离对Pixelmap进行水平或垂直方向的平移。<br>平移后的图像尺寸将变为：宽度 = 原宽度 + x，高度 = 原高度 + y。<br>如果平移造成图像尺寸扩大，新增的区域（原图范围之外）以空白填充：非[YUV](../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式填充为透明黑色（所有分量为0），YUV格式填充为白色（Y分量为255、UV分量为128）。<br>本接口不支持Y8格式的源Pixelmap。
 
 **起始版本：** 26.0.0
 
@@ -1571,15 +1571,15 @@ Image_ErrorCode OH_PixelmapNative_ApplyTranslate(OH_PixelmapNative *pixelmap, fl
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | 被平移的OH_PixelmapNative的指针。 |
-| float x | 横向平移的距离。方向为正数向右，负数向左。取值范围是(-图像宽度, +∞)。单位：像素（px）。<br>取值为负数时，平移的效果等同于裁剪掉自图像左侧起的x列像素。 |
-| float y | 纵向平移的距离。方向为正数向下，负数向上。取值范围是(-图像高度, +∞)。单位：像素（px）。<br>取值为负数时，平移的效果等同于裁剪掉自图像上方起的y行像素。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in] 被平移的OH_PixelmapNative的指针。 |
+| float x | [in] 横向平移的距离。方向为正数向右，负数向左。取值范围是(-图像宽度, +∞)。单位：像素（px）。<br>取值为负数时，平移的效果等同于裁剪掉自图像左侧起的x列像素。 |
+| float y | [in] 纵向平移的距离。方向为正数向下，负数向上。取值范围是(-图像高度, +∞)。单位：像素（px）。<br>取值为负数时，平移的效果等同于裁剪掉自图像上方起的y行像素。 |
 
 **返回：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_GET_IMAGE_DATA_FAILED：获取图像数据失败。可能的原因：内部数据损坏。详情请检查日志。<br>         IMAGE_PIXELMAP_RELEASED：Pixelmap已被释放。<br>         IMAGE_UNSUPPORTED_OPERATION：Pixelmap被锁定，不支持该操作。<br>         IMAGE_INVALID_PARAMETER：无效参数。可能的原因：入参为空。<br>         IMAGE_ALLOC_FAILED：申请内存失败。可能的原因：1. 生成的Pixelmap尺寸过大。2. 系统内存不足。 |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_GET_IMAGE_DATA_FAILED：获取图像数据失败。可能的原因：1. 内部数据损坏，请查看日志了解详细信息。2. Pixelmap格式不支持。<br>         IMAGE_PIXELMAP_RELEASED：Pixelmap已被释放。<br>         IMAGE_UNSUPPORTED_OPERATION：Pixelmap被锁定，不支持该操作。<br>         IMAGE_INVALID_PARAMETER：无效参数。可能的原因：1. pixelmap为空指针。2. x或y为NaN、无穷大等非有限数值。3. YUV或ASTC格式下，入参导致平移后的Pixelmap宽或高小于等于0。4. ASTC格式下，入参导致平移后的Pixelmap宽或高超出int32取值范围。5. YUV格式下，x和y舍去小数部分后都为0，或者平移后的Pixelmap宽或高超过int32最大值的四分之一。<br>         IMAGE_ALLOC_FAILED：申请内存失败。可能的原因：1. 生成的Pixelmap占用内存过大。2. 系统内存不足。3. 非YUV、非ASTC格式下，入参导致平移后的Pixelmap宽或高小于等于0，或超出int32取值范围。 |
 
 ### OH_PixelmapNative_Translate()
 
@@ -1615,7 +1615,7 @@ Image_ErrorCode OH_PixelmapNative_ApplyRotate(OH_PixelmapNative *pixelmap, float
 
 **描述**
 
-根据指定的角度对Pixelmap进行旋转。<br>旋转角度入参无限制，超出[0, 360]时将根据圆周360°自动矫正（例如，-100°与260°效果相同）；[YUV](../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式仅支持90°倍数的旋转角。
+根据指定的角度对Pixelmap进行旋转。<br>非[YUV](../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式下，旋转角度入参无限制，超出[0, 360]时将以360°为周期自动矫正。例如，-100°与260°效果相同。<br>YUV格式下，仅支持90°整数倍的旋转角，其他角度不做旋转且不返回错误。入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。例如，90.5°按90°旋转，89.9°不做旋转。入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。例如，-90°按270°旋转。入参大于等于360°时不做矫正，因此不会旋转。例如，450°不做旋转。<br>本接口不支持Y8格式的源Pixelmap。
 
 **起始版本：** 26.0.0
 
@@ -1623,14 +1623,14 @@ Image_ErrorCode OH_PixelmapNative_ApplyRotate(OH_PixelmapNative *pixelmap, float
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | 被旋转的OH_PixelmapNative的指针。 |
-| float angle | 旋转的角度。方向为正数顺时针，负数逆时针。单位：角度（°）。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in] 被旋转的OH_PixelmapNative的指针。 |
+| float angle | [in] 旋转的角度。方向为正数顺时针，负数逆时针。单位：角度（°）。 |
 
 **返回：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_GET_IMAGE_DATA_FAILED：获取图像数据失败。可能的原因：内部数据损坏。详情请检查日志。<br>         IMAGE_PIXELMAP_RELEASED：Pixelmap已被释放。<br>         IMAGE_UNSUPPORTED_OPERATION：Pixelmap被锁定，不支持该操作。<br>         IMAGE_INVALID_PARAMETER：无效参数。可能的原因：入参为空。<br>         IMAGE_ALLOC_FAILED：申请内存失败。可能的原因：1. 生成的Pixelmap尺寸过大。2. 系统内存不足。 |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_GET_IMAGE_DATA_FAILED：获取图像数据失败。可能的原因：1. 内部数据损坏，请查看日志了解详细信息。2. Pixelmap格式不支持。<br>         IMAGE_PIXELMAP_RELEASED：Pixelmap已被释放。<br>         IMAGE_UNSUPPORTED_OPERATION：Pixelmap被锁定，不支持该操作。<br>         IMAGE_INVALID_PARAMETER：无效参数。可能的原因：1. pixelmap为空指针。2. angle为NaN、无穷大等非有限数值。<br>         IMAGE_ALLOC_FAILED：申请内存失败。可能的原因：1. 生成的Pixelmap占用内存过大。2. 系统内存不足。 |
 
 ### OH_PixelmapNative_Rotate()
 
@@ -1640,7 +1640,7 @@ Image_ErrorCode OH_PixelmapNative_Rotate(OH_PixelmapNative *pixelmap, float angl
 
 **描述**
 
-根据输入的角度对图片进行旋转。<br>旋转角度入参无限制，超出[0, 360]时将根据圆周360°自动矫正（例如，-100°与260°效果相同）；[YUV](../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式仅支持90°倍数的旋转角。<br>     从API版本26.0.0开始，建议使用[OH_PixelmapNative_ApplyRotate](#oh_pixelmapnative_applyrotate)代替，以获得更完善的异常报错信息。
+根据输入的角度对图片进行旋转。<br>非[YUV](../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式下，旋转角度入参无限制，超出[0, 360]时将以360°为周期自动矫正。例如，-100°与260°效果相同。<br>YUV格式下，仅支持90°整数倍的旋转角，其他角度不做旋转且不返回错误。入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。例如，90.5°按90°旋转，89.9°不做旋转。入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。例如，-90°按270°旋转。入参大于等于360°时不做矫正，因此不会旋转。例如，450°不做旋转。<br>     从API版本26.0.0开始，建议使用[OH_PixelmapNative_ApplyRotate](#oh_pixelmapnative_applyrotate)代替，以获得更完善的异常报错信息。
 
 **起始版本：** 12
 
@@ -1648,14 +1648,14 @@ Image_ErrorCode OH_PixelmapNative_Rotate(OH_PixelmapNative *pixelmap, float angl
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | 被操作的OH_PixelmapNative指针。 |
-| float angle | 图片旋转的角度。方向为正数顺时针，负数逆时针。单位：角度（°）。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in] 被操作的OH_PixelmapNative指针。 |
+| float angle | [in] 图片旋转的角度。方向为正数顺时针，负数逆时针。单位：角度（°）。 |
 
 **返回：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_BAD_PARAMETER：参数错误。 |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_BAD_PARAMETER：参数错误。可能的原因：pixelmap为空指针或已释放。 |
 
 ### OH_PixelmapNative_ApplyFlip()
 
@@ -1665,7 +1665,7 @@ Image_ErrorCode OH_PixelmapNative_ApplyFlip(OH_PixelmapNative *pixelmap, bool sh
 
 **描述**
 
-根据指定的水平或垂直翻转条件对Pixelmap进行翻转。
+根据指定的水平或垂直翻转条件对Pixelmap进行翻转。<br>本接口不支持Y8格式的源Pixelmap。
 
 **起始版本：** 26.0.0
 
@@ -1673,15 +1673,15 @@ Image_ErrorCode OH_PixelmapNative_ApplyFlip(OH_PixelmapNative *pixelmap, bool sh
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | 被翻转的OH_PixelmapNative的指针。 |
-| bool shouldFlipHorizontally | 是否进行水平翻转。true表示进行水平翻转，false表示不进行水平翻转。 |
-| bool shouldFlipVertically | 是否进行垂直翻转。true表示进行垂直翻转，false表示不进行垂直翻转。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in] 被翻转的OH_PixelmapNative的指针。 |
+| bool shouldFlipHorizontally | [in] 是否进行水平翻转。true表示进行水平翻转，false表示不进行水平翻转。 |
+| bool shouldFlipVertically | [in] 是否进行垂直翻转。true表示进行垂直翻转，false表示不进行垂直翻转。 |
 
 **返回：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_GET_IMAGE_DATA_FAILED：获取图像数据失败。可能的原因：内部数据损坏。详情请检查日志。<br>         IMAGE_PIXELMAP_RELEASED：Pixelmap已被释放。<br>         IMAGE_UNSUPPORTED_OPERATION：Pixelmap被锁定，不支持该操作。<br>         IMAGE_INVALID_PARAMETER：无效参数。可能的原因：入参为空。<br>         IMAGE_ALLOC_FAILED：申请内存失败。可能的原因：系统内存不足。 |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_GET_IMAGE_DATA_FAILED：获取图像数据失败。可能的原因：1. 内部数据损坏，请查看日志了解详细信息。2. Pixelmap格式不支持。<br>         IMAGE_PIXELMAP_RELEASED：Pixelmap已被释放。<br>         IMAGE_UNSUPPORTED_OPERATION：Pixelmap被锁定，不支持该操作。<br>         IMAGE_INVALID_PARAMETER：无效参数。可能的原因：pixelmap为空指针。<br>         IMAGE_ALLOC_FAILED：申请内存失败。可能的原因：系统内存不足。 |
 
 ### OH_PixelmapNative_Flip()
 
@@ -1717,7 +1717,7 @@ Image_ErrorCode OH_PixelmapNative_ApplyCrop(OH_PixelmapNative *pixelmap, Image_R
 
 **描述**
 
-根据指定的区域信息对Pixelmap进行裁剪。
+根据指定的区域信息对Pixelmap进行裁剪。<br>本接口不支持Y8格式的源Pixelmap。
 
 **起始版本：** 26.0.0
 
@@ -1725,14 +1725,14 @@ Image_ErrorCode OH_PixelmapNative_ApplyCrop(OH_PixelmapNative *pixelmap, Image_R
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | 被裁剪的OH_PixelmapNative的指针。 |
-| [Image_Region](capi-image-nativemodule-image-region.md) *region | 裁剪区域的指针。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in] 被裁剪的OH_PixelmapNative的指针。 |
+| [Image_Region](capi-image-nativemodule-image-region.md) *region | [in] 裁剪区域的指针。裁剪区域必须完全位于当前Pixelmap内。<br>YUV格式下，区域的宽高必须大于等于2×2。 |
 
 **返回：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_GET_IMAGE_DATA_FAILED：获取图像数据失败。可能的原因：内部数据损坏。详情请检查日志。<br>         IMAGE_PIXELMAP_RELEASED：Pixelmap已被释放。<br>         IMAGE_UNSUPPORTED_OPERATION：Pixelmap被锁定，不支持该操作。<br>         IMAGE_INVALID_REGION：指定的区域无效或超出范围。<br>         IMAGE_INVALID_PARAMETER：无效参数。可能的原因：任意入参为空。<br>         IMAGE_ALLOC_FAILED：申请内存失败。可能的原因：1. 处理像素数据失败。2. 系统内存不足。 |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_GET_IMAGE_DATA_FAILED：获取图像数据失败。可能的原因：1. 内部数据损坏，请查看日志了解详细信息。2. Pixelmap格式不支持。3. ASTC格式下，指定的区域无效或超出范围。<br>         IMAGE_PIXELMAP_RELEASED：Pixelmap已被释放。<br>         IMAGE_UNSUPPORTED_OPERATION：Pixelmap被锁定，不支持该操作。<br>         IMAGE_INVALID_REGION：非ASTC格式下，指定的区域无效或超出当前Pixelmap的范围。<br>         IMAGE_INVALID_PARAMETER：无效参数。可能的原因：pixelmap或region为空指针。<br>         IMAGE_ALLOC_FAILED：申请内存失败。可能的原因：1. 处理像素数据失败。2. 系统内存不足。 |
 
 ### OH_PixelmapNative_Crop()
 
@@ -1908,7 +1908,7 @@ Image_ErrorCode OH_PixelmapNative_CreateEmptyPixelmapUsingAllocator(OH_Pixelmap_
 
 | 类型 | 说明 |
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_BAD_PARAMETER：参数错误。<br>         IMAGE_UNSUPPORTED_OPERATION：操作不支持。<br>         IMAGE_TOO_LARGE：图像过大，无法分配内存。<br>         IMAGE_DMA_OPERATION_FAILED：DMA内存操作失败。<br>         IMAGE_ALLOCATOR_MODE_UNSUPPORTED：不支持分配当前内存类型。例如，使用共享内存创建HDR图。 |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_BAD_PARAMETER：参数错误。<br>         IMAGE_UNSUPPORTED_OPERATION：操作不支持。可能的原因：1. options中的像素格式无效。2. allocator指定的内存类型不支持options中的像素格式。<br>         IMAGE_ALLOCATOR_MODE_UNSUPPORTED：不支持分配当前内存类型。例如，使用共享内存创建HDR图。 |
 
 ### OH_PixelmapNative_CreatePixelmapFromSurface()
 
@@ -2039,15 +2039,15 @@ Image_ErrorCode OH_PixelmapNative_GetMetadata(OH_PixelmapNative *pixelmap, OH_Pi
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | 被操作的OH_PixelmapNative指针，Pixelmap的内存类型必须是DMA。 |
-| [OH_Pixelmap_HdrMetadataKey](capi-pixelmap-native-h.md#oh_pixelmap_hdrmetadatakey) key | 元数据的关键字。 |
-| [OH_Pixelmap_HdrMetadataValue](capi-image-nativemodule-oh-pixelmap-hdrmetadatavalue.md) **value | 元数据的值。<br>如果获取的是动态元数据（HDR_DYNAMIC_METADATA）且接口调用成功，使用完成后必须调用free(value->dynamicMetadata.data)释放内存。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in] 被操作的OH_PixelmapNative指针，Pixelmap的内存类型必须是DMA。 |
+| [OH_Pixelmap_HdrMetadataKey](capi-pixelmap-native-h.md#oh_pixelmap_hdrmetadatakey) key | [in] 元数据的关键字。 |
+| [OH_Pixelmap_HdrMetadataValue](capi-image-nativemodule-oh-pixelmap-hdrmetadatavalue.md) **value | [out] 元数据的值。<br>本接口不会为value指向的结构体分配内存，调用前需自行分配[OH_Pixelmap_HdrMetadataValue](capi-image-nativemodule-oh-pixelmap-hdrmetadatavalue.md)结构体，并通过value传入其指针，否则接口将返回错误。<br>如果获取的是动态元数据（HDR_DYNAMIC_METADATA）且接口调用成功，使用完成后必须调用free(value->dynamicMetadata.data)释放内存。 |
 
 **返回：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_BAD_PARAMETER：参数错误。<br>         IMAGE_DMA_NOT_EXIST：不存在DMA内存。<br>         IMAGE_COPY_FAILED：如果内存拷贝失败。 |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_BAD_PARAMETER：参数错误。可能的原因：pixelmap为空指针或已释放，或value、value指向的结构体为空指针。<br>         IMAGE_DMA_NOT_EXIST：不存在DMA内存。<br>         IMAGE_COPY_FAILED：如果内存拷贝失败。 |
 
 ### OH_PixelmapNative_SetMetadata()
 
@@ -2073,7 +2073,7 @@ Image_ErrorCode OH_PixelmapNative_SetMetadata(OH_PixelmapNative *pixelmap, OH_Pi
 
 | 类型 | 说明 |
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_BAD_PARAMETER：参数错误。<br>         IMAGE_DMA_NOT_EXIST：不存在DMA内存。<br>         IMAGE_COPY_FAILED：如果内存拷贝失败。 |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_BAD_PARAMETER：参数错误。可能的原因：pixelmap为空指针或已释放，或value为空指针。<br>         IMAGE_DMA_NOT_EXIST：不存在DMA内存。<br>         IMAGE_COPY_FAILED：如果内存拷贝失败。 |
 
 ### OH_PixelmapNative_SetColorSpaceNative()
 
@@ -2116,14 +2116,14 @@ Image_ErrorCode OH_PixelmapNative_GetColorSpaceNative(OH_PixelmapNative *pixelma
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | 获取到NativeColorSpaceManager的源Pixelmap。 |
-| [OH_NativeColorSpaceManager](capi-image-nativemodule-oh-nativecolorspacemanager.md) **colorSpaceNative | 获取到的NativeColorSpaceManager对象。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in] 获取到NativeColorSpaceManager的源Pixelmap。 |
+| [OH_NativeColorSpaceManager](capi-image-nativemodule-oh-nativecolorspacemanager.md) **colorSpaceNative | [out] 获取到的NativeColorSpaceManager对象，由本接口创建并返回，调用方无需预先分配，使用完毕后需调用[OH_NativeColorSpaceManager_Destroy()](../apis-arkgraphics2d/capi-native-color-space-manager-h.md#oh_nativecolorspacemanager_destroy)释放。 |
 
 **返回：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_BAD_PARAMETER：参数错误。 |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_BAD_PARAMETER：参数错误。可能的原因：1. pixelmap为空指针或已释放，或colorSpaceNative为空指针。2. Pixelmap未配置色彩空间。|
 
 ### OH_PixelmapNative_SetMemoryName()
 
@@ -2141,15 +2141,15 @@ Image_ErrorCode OH_PixelmapNative_SetMemoryName(OH_PixelmapNative *pixelmap, cha
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | 被操作的OH_PixelmapNative指针。 |
-| char *name | 需要设置的内存标识符。DMA内存标识符的字符串长度取值范围为[1, 255]字节，SHARE_MEMORY内存标识符的字符串长度取值范围为[1, 244]字节。 |
-| size_t *size | 需要设置的内存标识符的字符串长度。单位：字节（Byte）。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in] 被操作的OH_PixelmapNative指针。 |
+| char *name | [in] 指向要设置的内存标识符字符串的指针，不能为空指针。字符串编码为UTF-8，必须以'\0'结尾。<br>DMA内存标识符的字符串长度取值范围为[1, 255]字节，SHARE_MEMORY内存标识符的字符串长度取值范围为[1, 244]字节。 |
+| size_t *size | [in] 指向内存标识符字符串长度的指针，不能为空指针。长度不包括结束符'\0'，必须大于0。单位：字节（Byte）。<br>本接口不校验size与name指向的字符串的实际长度是否一致，建议二者保持一致。否则，size小于实际长度时，内存标识符会被截断为前size个字符；size大于实际长度时，会继续读取结束符'\0'之后的内容，可能读取到缓冲区之外的数据。 |
 
 **返回：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_BAD_PARAMETER：名字长度超过取值范围。DMA内存名字取值范围为[1, 255]，SHARE_MEMORY内存名字取值范围为[1, 244]。单位：字节（Byte）。<br>         IMAGE_UNSUPPORTED_MEMORY_FORMAT：既不是DMA内存也不是SHARE_MEMORY内存。 |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_BAD_PARAMETER：任一入参为空指针，或名字长度不在取值范围内。<br>         IMAGE_UNSUPPORTED_MEMORY_FORMAT：既不是DMA内存也不是SHARE_MEMORY内存。 |
 
 ### OH_PixelmapNative_GetByteCount()
 
@@ -2224,7 +2224,7 @@ Image_ErrorCode OH_PixelmapNative_AccessPixels(OH_PixelmapNative *pixelmap, void
 
 | 类型 | 说明 |
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_BAD_PARAMETER：pixelmap或addr参数无效。<br>         IMAGE_LOCK_UNLOCK_FAILED：内存锁定失败。 |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_BAD_PARAMETER：参数错误。可能的原因：1. pixelmap为空指针或已释放，或addr为空指针。2. 无法获取Pixelmap的可写像素地址。|
 
 ### OH_PixelmapNative_UnaccessPixels()
 
@@ -2248,7 +2248,7 @@ Image_ErrorCode OH_PixelmapNative_UnaccessPixels(OH_PixelmapNative *pixelmap)
 
 | 类型 | 说明 |
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_BAD_PARAMETER：pixelmap参数无效。<br>         IMAGE_LOCK_UNLOCK_FAILED：内存解锁失败。 |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_BAD_PARAMETER：参数错误。可能的原因：pixelmap为空指针或已释放。 |
 
 ### OH_PixelmapNative_PinPurgeableMemory()
 

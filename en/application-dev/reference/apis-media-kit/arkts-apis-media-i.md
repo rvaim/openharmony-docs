@@ -356,7 +356,7 @@ Defines the media stream data information.
 | ------- | ------ | ---- | ---- | ------------------------------------------------------------ |
 | url     | string | No  | No  | URL of the media resource. Only HTTP and HTTPS are supported.                                                |
 | width   | number | No  | No  | Video width of the media resource. If the video width is unknown, set it to **0**. In this case, [PlaybackStrategy](#playbackstrategy12) cannot be used for optimal matching.|
-| height  | number | No  | No  | Video height of the media resource. If the video width is unknown, set it to **0**. In this case, [PlaybackStrategy](#playbackstrategy12) cannot be used for optimal matching.|
+| height  | number | No  | No  | Video height of the media resource. If the video height is unknown, set it to **0**. In this case, [PlaybackStrategy](#playbackstrategy12) cannot be used for optimal matching.|
 | bitrate | number | No  | No  | Bit rate of media resources, in bit/s.                                       |
 
 ## MediaSourceLoader<sup>18+</sup>

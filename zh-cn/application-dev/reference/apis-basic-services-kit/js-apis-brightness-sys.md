@@ -134,3 +134,378 @@ try {
     console.error(`Failed to set brightness. Code: ${err.code}, message: ${err.message}`);
 }
 ```
+
+## brightness.isScreenFlashSupport
+
+isScreenFlashSupport(): boolean
+
+检查当前设备是否支持屏幕闪烁。
+
+**起始版本：** 26.0.1
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.PowerManager.DisplayPowerManager
+
+**返回值：**
+
+| 类型 | 说明 |
+| --- | --- |
+| boolean | 查询结果：如果支持屏幕闪烁，则为true；否则为false。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[屏幕亮度错误码](errorcode-brightness.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| --- | --- |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 4700101 | Failed to connect to the service. |
+
+**示例：**
+
+```js
+try {
+    let isSupport = brightness.isScreenFlashSupport();
+    console.info(`Screen flash support: ${isSupport}`);
+} catch (err) {
+    console.error(`Failed to check screen flash support. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## brightness.setAutoModeEnabled
+
+setAutoModeEnabled(enable: boolean): void
+
+设置屏幕ID为0的屏幕是否使能自动亮度调节模式。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.PowerManager.DisplayPowerManager
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| enable | boolean | 是 | 是否使能自动亮度调节模式。true表示使能自动亮度调节模式，false表示不使能。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[屏幕亮度错误码](errorcode-brightness.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| --- | --- |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 4700101 | Failed to connect to the service. |
+
+**示例：**
+
+```js
+try {
+    brightness.setAutoModeEnabled(true);
+} catch (err) {
+    console.error(`Failed to set auto mode enabled. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## brightness.setAutoModeEnabled
+
+setAutoModeEnabled(enable: boolean, displayId: number): void
+
+设置指定屏幕是否使能自动亮度调节模式。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.PowerManager.DisplayPowerManager
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| enable | boolean | 是 | 是否使能自动亮度调节模式。true表示使能自动亮度调节模式，false表示不使能。 |
+| displayId | number | 是 | 屏幕ID。取值范围：[0, 10000]。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[屏幕亮度错误码](errorcode-brightness.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| --- | --- |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 4700101 | Failed to connect to the service. |
+
+**示例：**
+
+```js
+try {
+    brightness.setAutoModeEnabled(true, 0);
+} catch (err) {
+    console.error(`Failed to set auto mode enabled. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## brightness.getAutoModeEnabled
+
+getAutoModeEnabled(): boolean
+
+查询屏幕ID为0的屏幕是否使能自动亮度调节模式。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.PowerManager.DisplayPowerManager
+
+**返回值：**
+
+| 类型 | 说明 |
+| --- | --- |
+| boolean | 查询结果：如果使能自动亮度调节模式，则为true；否则为false。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[屏幕亮度错误码](errorcode-brightness.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| --- | --- |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 4700101 | Failed to connect to the service. |
+
+**示例：**
+
+```js
+try {
+    let enabled = brightness.getAutoModeEnabled();
+    console.info(`Auto mode enabled: ${enabled}`);
+} catch (err) {
+    console.error(`Failed to get auto mode enabled. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## brightness.getAutoModeEnabled
+
+getAutoModeEnabled(displayId: number): boolean
+
+查询指定屏幕是否使能自动亮度调节模式。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.PowerManager.DisplayPowerManager
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| displayId | number | 是 | 屏幕ID。取值范围：[0, 10000]。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| --- | --- |
+| boolean | 查询结果：如果使能自动亮度调节模式，则为true；否则为false。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[屏幕亮度错误码](errorcode-brightness.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| --- | --- |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 4700101 | Failed to connect to the service. |
+
+**示例：**
+
+```js
+try {
+    let enabled = brightness.getAutoModeEnabled(0);
+    console.info(`Auto mode enabled: ${enabled}`);
+} catch (err) {
+    console.error(`Failed to get auto mode enabled. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## brightness.onAutoModeChange
+
+onAutoModeChange(callback: Callback&lt;boolean&gt;): void
+
+注册屏幕ID为0的屏幕自动亮度调节模式变化事件的监听器。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.PowerManager.DisplayPowerManager
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| callback | Callback&lt;boolean&gt; | 是 | 回调函数。返回true表示自动亮度调节模式已开启；返回false表示自动亮度调节模式已关闭。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[屏幕亮度错误码](errorcode-brightness.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| --- | --- |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 4700101 | Failed to connect to the service. |
+
+**示例：**
+
+```js
+let callback = (enabled: boolean) => {
+    console.info(`Auto mode changed: ${enabled}`);
+};
+try {
+    brightness.onAutoModeChange(callback);
+} catch (err) {
+    console.error(`Failed to register auto mode change callback. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## brightness.offAutoModeChange
+
+offAutoModeChange(callback?: Callback&lt;boolean&gt;): void
+
+注销自动亮度调节模式变化事件的监听器。如果该回调函数未注册，则不做任何操作。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.PowerManager.DisplayPowerManager
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| callback | Callback&lt;boolean&gt; | 否 | 需要取消事件注册的回调函数。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[屏幕亮度错误码](errorcode-brightness.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| --- | --- |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 4700101 | Failed to connect to the service. |
+
+**示例：**
+
+```js
+let callback = (enabled: boolean) => {
+    console.info(`Auto mode changed: ${enabled}`);
+};
+try {
+    brightness.offAutoModeChange(callback);
+} catch (err) {
+    console.error(`Failed to unregister auto mode change callback. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## brightness.onAutoModeChangeByDisplayId
+
+onAutoModeChangeByDisplayId(displayId: number, callback: Callback&lt;boolean&gt;): void
+
+注册指定屏幕自动亮度调节模式变化事件的监听器。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.PowerManager.DisplayPowerManager
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| displayId | number | 是 | 屏幕ID。取值范围：[0, 10000]。 |
+| callback | Callback&lt;boolean&gt; | 是 | 回调函数。返回true表示自动亮度调节模式已开启；返回false表示自动亮度调节模式已关闭。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[屏幕亮度错误码](errorcode-brightness.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| --- | --- |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 4700101 | Failed to connect to the service. |
+
+**示例：**
+
+```js
+let callback = (enabled: boolean) => {
+    console.info(`Auto mode changed: ${enabled}`);
+};
+try {
+    brightness.onAutoModeChangeByDisplayId(0, callback);
+} catch (err) {
+    console.error(`Failed to register auto mode change callback. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## brightness.offAutoModeChangeByDisplayId
+
+offAutoModeChangeByDisplayId(displayId: number, callback?: Callback&lt;boolean&gt;): void
+
+注销自动亮度调节模式变化事件的监听器。如果指定ID的监听器不存在，则不做任何操作。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.PowerManager.DisplayPowerManager
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| displayId | number | 是 | 屏幕ID。取值范围：[0, 10000]。 |
+| callback | Callback&lt;boolean&gt; | 否 | 需要取消事件注册的回调函数。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[屏幕亮度错误码](errorcode-brightness.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| --- | --- |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 4700101 | Failed to connect to the service. |
+
+**示例：**
+
+```js
+let callback = (enabled: boolean) => {
+    console.info(`Auto mode changed: ${enabled}`);
+};
+try {
+    brightness.offAutoModeChangeByDisplayId(0, callback);
+} catch (err) {
+    console.error(`Failed to unregister auto mode change callback. Code: ${err.code}, message: ${err.message}`);
+}
+```

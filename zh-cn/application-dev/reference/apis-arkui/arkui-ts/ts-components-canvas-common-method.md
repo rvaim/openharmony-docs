@@ -2494,8 +2494,8 @@ putImageData(imageData: ImageData, dx: number | string, dy: number | string): vo
 | 参数名          | 类型 | 必填 | 说明 |
 | ----------- | ---------------------------------------- | ---- | ----------------------------- |
 | imageData   | [ImageData](ts-components-canvas-imagedata.md) | 是 | 包含像素值的ImageData对象。<br>异常值undefined或null按无效值处理，不进行绘制。 |
-| dx          | number&nbsp;\|&nbsp;string<sup>10+</sup> | 是 | 填充区域在x轴方向的偏移量。<br>异常值undefined、null、NaN和Infinity按0处理。<br>默认单位：vp |
-| dy          | number&nbsp;\|&nbsp;string<sup>10+</sup> | 是   | 填充区域在y轴方向的偏移量。<br>异常值undefined、null、NaN和Infinity按0处理。<br>默认单位：vp |
+| dx          | number&nbsp;\|&nbsp;string<sup>10+</sup> | 是 | 填充区域在x轴方向的偏移量。<br>异常值undefined、null、NaN和Infinity按0处理。<br>number类型默认单位为vp；string类型支持'px'、'vp'单位（如'10px'、'10vp'），未指定单位时默认单位为px。 |
+| dy          | number&nbsp;\|&nbsp;string<sup>10+</sup> | 是   | 填充区域在y轴方向的偏移量。<br>异常值undefined、null、NaN和Infinity按0处理。<br>number类型默认单位为vp；string类型支持'px'、'vp'单位（如'10px'、'10vp'），未指定单位时默认单位为px。 |
 
  **示例：**
 
@@ -2554,12 +2554,12 @@ putImageData(imageData: ImageData, dx: number | string, dy: number | string, dir
 | 参数名          | 类型 | 必填 | 说明 |
 | ----------- | ---------------------------------------- | ---- | ----------------------------- |
 | imageData   | [ImageData](ts-components-canvas-imagedata.md) | 是 | 包含像素值的ImageData对象。<br>异常值undefined或null按无效值处理，不进行绘制。 |
-| dx          | number&nbsp;\|&nbsp;string<sup>10+</sup> | 是 | 填充区域在x轴方向的偏移量。<br>异常值undefined、null、NaN和Infinity按0处理。<br>默认单位：vp |
-| dy          | number&nbsp;\|&nbsp;string<sup>10+</sup> | 是   | 填充区域在y轴方向的偏移量。<br>异常值undefined、null、NaN和Infinity按0处理。<br>默认单位：vp |
-| dirtyX      | number&nbsp;\|&nbsp;string<sup>10+</sup> | 是  | 源图像数据矩形裁切范围左上角距离源图像左上角的x轴偏移量。<br>异常值undefined、null、NaN和Infinity按0处理。<br>默认单位：vp |
-| dirtyY      | number&nbsp;\|&nbsp;string<sup>10+</sup> | 是  | 源图像数据矩形裁切范围左上角距离源图像左上角的y轴偏移量。<br>异常值undefined、null、NaN和Infinity按0处理。<br>默认单位：vp |
-| dirtyWidth  | number&nbsp;\|&nbsp;string<sup>10+</sup> | 是 | 源图像数据矩形裁切范围的宽度。<br>异常值undefined、null、NaN和Infinity按0处理。<br>默认单位：vp |
-| dirtyHeight | number&nbsp;\|&nbsp;string<sup>10+</sup> | 是 | 源图像数据矩形裁切范围的高度。<br>异常值undefined、null、NaN和Infinity按0处理。<br>默认单位：vp |
+| dx          | number&nbsp;\|&nbsp;string<sup>10+</sup> | 是 | 填充区域在x轴方向的偏移量。<br>异常值undefined、null、NaN和Infinity按0处理。<br>number类型默认单位为vp；string类型支持'px'、'vp'单位（如'10px'、'10vp'），未指定单位时默认单位为px。 |
+| dy          | number&nbsp;\|&nbsp;string<sup>10+</sup> | 是   | 填充区域在y轴方向的偏移量。<br>异常值undefined、null、NaN和Infinity按0处理。<br>number类型默认单位为vp；string类型支持'px'、'vp'单位（如'10px'、'10vp'），未指定单位时默认单位为px。 |
+| dirtyX      | number&nbsp;\|&nbsp;string<sup>10+</sup> | 是  | 源图像数据矩形裁切范围左上角距离源图像左上角的x轴偏移量。<br>异常值undefined、null、NaN和Infinity按0处理。<br>number类型默认单位为vp；string类型支持'px'、'vp'单位（如'10px'、'10vp'），未指定单位时默认单位为px。 |
+| dirtyY      | number&nbsp;\|&nbsp;string<sup>10+</sup> | 是  | 源图像数据矩形裁切范围左上角距离源图像左上角的y轴偏移量。<br>异常值undefined、null、NaN和Infinity按0处理。<br>number类型默认单位为vp；string类型支持'px'、'vp'单位（如'10px'、'10vp'），未指定单位时默认单位为px。 |
+| dirtyWidth  | number&nbsp;\|&nbsp;string<sup>10+</sup> | 是 | 源图像数据矩形裁切范围的宽度。<br>异常值undefined、null、NaN和Infinity按0处理。<br>number类型默认单位为vp；string类型支持'px'、'vp'单位（如'10px'、'10vp'），未指定单位时默认单位为px。 |
+| dirtyHeight | number&nbsp;\|&nbsp;string<sup>10+</sup> | 是 | 源图像数据矩形裁切范围的高度。<br>异常值undefined、null、NaN和Infinity按0处理。<br>number类型默认单位为vp；string类型支持'px'、'vp'单位（如'10px'、'10vp'），未指定单位时默认单位为px。 |
 
  **示例：**
 
@@ -3132,16 +3132,16 @@ struct Index {
 <!--Table: 25%; 10%; 10%; 10%; 45%-->
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---------- | -------------- | ------ | ---------------- | ------------------------ |
-| width                    | number | 是 | 否 | 只读属性，文本方块的宽度。 |
-| height                   | number | 是 | 否 | 只读属性，文本方块的高度。 |
-| actualBoundingBoxAscent  | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到渲染文本的矩形边界顶部的距离。 |
-| actualBoundingBoxDescent | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到渲染文本的矩形边界底部的距离。 |
-| actualBoundingBoxLeft    | number | 是 | 否 | 只读属性，平行于基线，从[textAlign](./ts-components-canvas-common-property.md#canvastextalign)属性确定的对齐点到文本矩形边界左侧的距离。 |
-| actualBoundingBoxRight   | number | 是 | 否 | 只读属性，平行于基线，从[textAlign](./ts-components-canvas-common-property.md#canvastextalign)属性确定的对齐点到文本矩形边界右侧的距离。 |
-| alphabeticBaseline       | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到线框的 alphabetic 基线的距离。 |
-| emHeightAscent           | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到线框中 em 方块顶部的距离。 |
-| emHeightDescent          | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到线框中 em 方块底部的距离。 |
-| fontBoundingBoxAscent    | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到渲染文本的所有字体的矩形最高边界顶部的距离。 |
-| fontBoundingBoxDescent   | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到渲染文本的所有字体的矩形边界最底部的距离。 |
-| hangingBaseline          | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到线框的 hanging 基线的距离。 |
-| ideographicBaseline      | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到线框的 ideographic 基线的距离。 |
+| width                    | number | 是 | 否 | 只读属性，文本方块的宽度，单位为vp。 |
+| height                   | number | 是 | 否 | 只读属性，文本方块的高度，单位为vp。 |
+| actualBoundingBoxAscent  | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到渲染文本的矩形边界顶部的距离，单位为vp。 |
+| actualBoundingBoxDescent | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到渲染文本的矩形边界底部的距离，单位为vp。 |
+| actualBoundingBoxLeft    | number | 是 | 否 | 只读属性，平行于基线，从[textAlign](./ts-components-canvas-common-property.md#canvastextalign)属性确定的对齐点到文本矩形边界左侧的距离，单位为vp。 |
+| actualBoundingBoxRight   | number | 是 | 否 | 只读属性，平行于基线，从[textAlign](./ts-components-canvas-common-property.md#canvastextalign)属性确定的对齐点到文本矩形边界右侧的距离，单位为vp。 |
+| alphabeticBaseline       | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到线框的 alphabetic 基线的距离，单位为vp。 |
+| emHeightAscent           | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到线框中 em 方块顶部的距离，单位为vp。 |
+| emHeightDescent          | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到线框中 em 方块底部的距离，单位为vp。 |
+| fontBoundingBoxAscent    | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到渲染文本的所有字体的矩形最高边界顶部的距离，单位为vp。 |
+| fontBoundingBoxDescent   | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到渲染文本的所有字体的矩形边界最底部的距离，单位为vp。 |
+| hangingBaseline          | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到线框的 hanging 基线的距离，单位为vp。 |
+| ideographicBaseline      | number | 是 | 否 | 只读属性，从[textBaseline](./ts-components-canvas-common-property.md#canvastextbaseline)属性标明的水平线到线框的 ideographic 基线的距离，单位为vp。 |

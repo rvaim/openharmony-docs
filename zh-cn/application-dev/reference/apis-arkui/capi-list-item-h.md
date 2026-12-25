@@ -8,7 +8,7 @@
 
 ## 概述
 
-定义ListItem组件侧滑操作相关的枚举和接口，支持设置侧滑操作项内容、长距滑动删除距离阈值及滑动状态变化回调，可用于实现列表项侧滑显示操作菜单或长距滑动删除等交互场景。
+定义ListItem组件侧滑操作相关的枚举和接口，支持设置侧滑操作项内容、长距离滑动删除距离阈值及滑动状态变化回调，可用于实现列表项侧滑显示操作菜单或长距离滑动删除等交互场景。
 
 **引用文件：** <arkui/node_attributes/list_item.h>
 
@@ -46,18 +46,18 @@
 | [void OH_ArkUI_ListItemSwipeActionItem_SetContent(ArkUI_ListItemSwipeActionItem\* item, ArkUI_NodeHandle node)](#oh_arkui_listitemswipeactionitem_setcontent) | 设置ListItemSwipeActionItem的布局内容。 |
 | [void OH_ArkUI_ListItemSwipeActionItem_SetActionAreaDistance(ArkUI_ListItemSwipeActionItem\* item, float distance)](#oh_arkui_listitemswipeactionitem_setactionareadistance) | 设置组件长距离滑动删除距离阈值。 |
 | [float OH_ArkUI_ListItemSwipeActionItem_GetActionAreaDistance(ArkUI_ListItemSwipeActionItem\* item)](#oh_arkui_listitemswipeactionitem_getactionareadistance) | 获取组件长距离滑动删除距离阈值。 |
-| [void OH_ArkUI_ListItemSwipeActionItem_SetOnEnterActionArea(ArkUI_ListItemSwipeActionItem\* item, void (\*callback)())](#oh_arkui_listitemswipeactionitem_setonenteractionarea) | 设置滑动条目进入长距删除区时调用的事件。 |
-| [void OH_ArkUI_ListItemSwipeActionItem_SetOnEnterActionAreaWithUserData(ArkUI_ListItemSwipeActionItem\* item, void\* userData, void (\*callback)(void\* userData))](#oh_arkui_listitemswipeactionitem_setonenteractionareawithuserdata) | 设置滑动条目进入长距删除区时调用的事件，回调事件会传入用户自定义数据。 |
-| [void OH_ArkUI_ListItemSwipeActionItem_SetOnAction(ArkUI_ListItemSwipeActionItem\* item, void (\*callback)())](#oh_arkui_listitemswipeactionitem_setonaction) | 设置滑动条目进入长距删除区后抬手删除ListItem时调用的事件。 |
-| [void OH_ArkUI_ListItemSwipeActionItem_SetOnActionWithUserData(ArkUI_ListItemSwipeActionItem\* item, void\* userData, void (\*callback)(void\* userData))](#oh_arkui_listitemswipeactionitem_setonactionwithuserdata) | 设置滑动条目进入长距删除区后抬手删除ListItem时调用的事件，回调事件会传入用户自定义数据。 |
-| [void OH_ArkUI_ListItemSwipeActionItem_SetOnExitActionArea(ArkUI_ListItemSwipeActionItem\* item, void (\*callback)())](#oh_arkui_listitemswipeactionitem_setonexitactionarea) | 设置滑动条目退出长距删除区时调用的事件。 |
-| [void OH_ArkUI_ListItemSwipeActionItem_SetOnExitActionAreaWithUserData(ArkUI_ListItemSwipeActionItem\* item, void\* userData, void (\*callback)(void\* userData))](#oh_arkui_listitemswipeactionitem_setonexitactionareawithuserdata) | 设置滑动条目退出长距删除区时调用的事件，回调事件会传入用户自定义数据。 |
+| [void OH_ArkUI_ListItemSwipeActionItem_SetOnEnterActionArea(ArkUI_ListItemSwipeActionItem\* item, void (\*callback)())](#oh_arkui_listitemswipeactionitem_setonenteractionarea) | 设置滑动条目进入长距离滑动删除区时调用的事件。 |
+| [void OH_ArkUI_ListItemSwipeActionItem_SetOnEnterActionAreaWithUserData(ArkUI_ListItemSwipeActionItem\* item, void\* userData, void (\*callback)(void\* userData))](#oh_arkui_listitemswipeactionitem_setonenteractionareawithuserdata) | 设置滑动条目进入长距离滑动删除区时调用的事件，回调事件会传入用户自定义数据。 |
+| [void OH_ArkUI_ListItemSwipeActionItem_SetOnAction(ArkUI_ListItemSwipeActionItem\* item, void (\*callback)())](#oh_arkui_listitemswipeactionitem_setonaction) | 设置滑动条目进入长距离滑动删除区后抬手删除ListItem时调用的事件。 |
+| [void OH_ArkUI_ListItemSwipeActionItem_SetOnActionWithUserData(ArkUI_ListItemSwipeActionItem\* item, void\* userData, void (\*callback)(void\* userData))](#oh_arkui_listitemswipeactionitem_setonactionwithuserdata) | 设置滑动条目进入长距离滑动删除区后抬手删除ListItem时调用的事件，回调事件会传入用户自定义数据。 |
+| [void OH_ArkUI_ListItemSwipeActionItem_SetOnExitActionArea(ArkUI_ListItemSwipeActionItem\* item, void (\*callback)())](#oh_arkui_listitemswipeactionitem_setonexitactionarea) | 设置滑动条目退出长距离滑动删除区时调用的事件。 |
+| [void OH_ArkUI_ListItemSwipeActionItem_SetOnExitActionAreaWithUserData(ArkUI_ListItemSwipeActionItem\* item, void\* userData, void (\*callback)(void\* userData))](#oh_arkui_listitemswipeactionitem_setonexitactionareawithuserdata) | 设置滑动条目退出长距离滑动删除区时调用的事件，回调事件会传入用户自定义数据。 |
 | [void OH_ArkUI_ListItemSwipeActionItem_SetOnStateChange(ArkUI_ListItemSwipeActionItem\* item, void (\*callback)(ArkUI_ListItemSwipeActionState swipeActionState))](#oh_arkui_listitemswipeactionitem_setonstatechange) | 设置列表项滑动状态变化时触发的事件。 |
 | [void OH_ArkUI_ListItemSwipeActionItem_SetOnStateChangeWithUserData(ArkUI_ListItemSwipeActionItem\* item, void\* userData, void (\*callback)(ArkUI_ListItemSwipeActionState swipeActionState, void\* userData))](#oh_arkui_listitemswipeactionitem_setonstatechangewithuserdata) | 设置列表项滑动状态变化时触发的事件，回调事件会传入用户自定义数据。 |
 | [ArkUI_ListItemSwipeActionOption\* OH_ArkUI_ListItemSwipeActionOption_Create()](#oh_arkui_listitemswipeactionoption_create) | 创建ListItem组件swipeAction方法设置的配置项。 |
 | [void OH_ArkUI_ListItemSwipeActionOption_Dispose(ArkUI_ListItemSwipeActionOption\* option)](#oh_arkui_listitemswipeactionoption_dispose) | 销毁由OH_ArkUI_ListItemSwipeActionOption_Create创建的ListItemSwipeActionOption实例。 |
-| [void OH_ArkUI_ListItemSwipeActionOption_SetStart(ArkUI_ListItemSwipeActionOption\* option, ArkUI_ListItemSwipeActionItem\* item)](#oh_arkui_listitemswipeactionoption_setstart) | 设置ListItemSwipeActionItem的左侧（垂直布局）或上方（横向布局）布局内容。 |
-| [void OH_ArkUI_ListItemSwipeActionOption_SetEnd(ArkUI_ListItemSwipeActionOption\* option, ArkUI_ListItemSwipeActionItem\* item)](#oh_arkui_listitemswipeactionoption_setend) | 设置ListItemSwipeActionItem的右侧（垂直布局）或下方（横向布局）布局内容。 |
+| [void OH_ArkUI_ListItemSwipeActionOption_SetStart(ArkUI_ListItemSwipeActionOption\* option, ArkUI_ListItemSwipeActionItem\* item)](#oh_arkui_listitemswipeactionoption_setstart) | 设置ListItemSwipeActionItem的左侧（垂直布局）或上方（水平布局）布局内容。 |
+| [void OH_ArkUI_ListItemSwipeActionOption_SetEnd(ArkUI_ListItemSwipeActionOption\* option, ArkUI_ListItemSwipeActionItem\* item)](#oh_arkui_listitemswipeactionoption_setend) | 设置ListItemSwipeActionItem的右侧（垂直布局）或下方（水平布局）布局内容。 |
 | [void OH_ArkUI_ListItemSwipeActionOption_SetEdgeEffect(ArkUI_ListItemSwipeActionOption\* option, ArkUI_ListItemSwipeEdgeEffect edgeEffect)](#oh_arkui_listitemswipeactionoption_setedgeeffect) | 设置边缘滑动效果。 |
 | [int32_t OH_ArkUI_ListItemSwipeActionOption_GetEdgeEffect(ArkUI_ListItemSwipeActionOption\* option)](#oh_arkui_listitemswipeactionoption_getedgeeffect) | 获取边缘滑动效果。 |
 | [void OH_ArkUI_ListItemSwipeActionOption_SetOnOffsetChange(ArkUI_ListItemSwipeActionOption\* option, void (\*callback)(float offset))](#oh_arkui_listitemswipeactionoption_setonoffsetchange) | 滑动操作偏移量更改时调用的事件。 |
@@ -84,7 +84,7 @@ enum ArkUI_ListItemSwipeActionState
 | -- | -- |
 | ARKUI_LIST_ITEM_SWIPE_ACTION_STATE_COLLAPSED = 0 | 收起状态，操作项处于隐藏状态。 |
 | ARKUI_LIST_ITEM_SWIPE_ACTION_STATE_EXPANDED = 1 | 展开状态，操作项处于显示状态。 |
-| ARKUI_LIST_ITEM_SWIPE_ACTION_STATE_ACTIONING = 2 | 长距离状态，表示ListItem进入长距删除区后处于删除操作中的状态。 |
+| ARKUI_LIST_ITEM_SWIPE_ACTION_STATE_ACTIONING = 2 | 长距离状态，表示ListItem进入长距离滑动删除区后处于删除操作中的状态。 |
 
 ### ArkUI_ListItemSwipeEdgeEffect
 
@@ -140,7 +140,7 @@ ArkUI_ListItemSwipeActionItem* OH_ArkUI_ListItemSwipeActionItem_Create()
 
 | 类型                                 | 说明 |
 |------------------------------------| -- |
-| [ArkUI_ListItemSwipeActionItem](capi-arkui-nativemodule-arkui-listitemswipeactionitem.md)\* | ListItemSwipeActionItem配置项实例，用于设置侧滑操作项的布局内容、长距滑动删除距离阈值及滑动状态变化回调。 |
+| [ArkUI_ListItemSwipeActionItem](capi-arkui-nativemodule-arkui-listitemswipeactionitem.md)\* | ListItemSwipeActionItem配置项实例，用于设置侧滑操作项的布局内容、长距离滑动删除距离阈值及滑动状态变化回调。 |
 
 ### OH_ArkUI_ListItemSwipeActionItem_Dispose()
 
@@ -192,7 +192,7 @@ void OH_ArkUI_ListItemSwipeActionItem_SetActionAreaDistance(ArkUI_ListItemSwipeA
 **描述：**
 
 
-设置组件长距离滑动删除距离阈值，即列表项侧滑删除的触发距离。当划出组件被完全滑出后继续滑动，且该阈值取值大于0并小于ListItem在滑动方向上的尺寸减去划出组件在滑动方向上的尺寸时，继续滑动距离超过或等于该阈值后ListItem进入长距删除区。
+设置组件长距离滑动删除距离阈值，即列表项侧滑删除的触发距离。当划出组件被完全滑出后继续滑动，且该阈值取值大于0并小于ListItem在滑动方向上的尺寸减去划出组件在滑动方向上的尺寸时，继续滑动距离超过或等于该阈值后ListItem进入长距离滑动删除区。
 
 **起始版本：** 12
 
@@ -202,7 +202,7 @@ void OH_ArkUI_ListItemSwipeActionItem_SetActionAreaDistance(ArkUI_ListItemSwipeA
 | 参数项 | 描述 |
 | -- | -- |
 | [ArkUI_ListItemSwipeActionItem](capi-arkui-nativemodule-arkui-listitemswipeactionitem.md)\* item | ListItemSwipeActionItem实例。 |
-| float distance | 组件长距离滑动删除距离阈值，单位vp。默认值为56vp；取值小于等于0或大于等于ListItem在滑动方向上的尺寸减去划出组件在滑动方向上的尺寸时，不会形成长距删除区；进入长距删除区时会触发OH_ArkUI_ListItemSwipeActionItem_SetOnEnterActionArea或OH_ArkUI_ListItemSwipeActionItem_SetOnEnterActionAreaWithUserData设置的回调，退出长距删除区时会触发OH_ArkUI_ListItemSwipeActionItem_SetOnExitActionArea或OH_ArkUI_ListItemSwipeActionItem_SetOnExitActionAreaWithUserData设置的回调。建议配合OH_ArkUI_ListItemSwipeActionItem_SetOnAction或OH_ArkUI_ListItemSwipeActionItem_SetOnActionWithUserData回调使用。 |
+| float distance | 组件长距离滑动删除距离阈值，单位vp。默认值为56vp；取值小于等于0或大于等于ListItem在滑动方向上的尺寸减去划出组件在滑动方向上的尺寸时，不会形成长距离滑动删除区；进入长距离滑动删除区时会触发OH_ArkUI_ListItemSwipeActionItem_SetOnEnterActionArea或OH_ArkUI_ListItemSwipeActionItem_SetOnEnterActionAreaWithUserData设置的回调，退出长距离滑动删除区时会触发OH_ArkUI_ListItemSwipeActionItem_SetOnExitActionArea或OH_ArkUI_ListItemSwipeActionItem_SetOnExitActionAreaWithUserData设置的回调。建议配合OH_ArkUI_ListItemSwipeActionItem_SetOnAction或OH_ArkUI_ListItemSwipeActionItem_SetOnActionWithUserData回调使用。 |
 
 ### OH_ArkUI_ListItemSwipeActionItem_GetActionAreaDistance()
 
@@ -239,7 +239,7 @@ void OH_ArkUI_ListItemSwipeActionItem_SetOnEnterActionArea(ArkUI_ListItemSwipeAc
 **描述：**
 
 
-设置滑动条目进入长距删除区时调用的事件。仅当长距删除距离阈值有效并形成长距删除区时触发。
+设置滑动条目进入长距离滑动删除区时调用的事件。仅当长距离滑动删除距离阈值有效并形成长距离滑动删除区时触发。
 
 **起始版本：** 12
 
@@ -260,7 +260,7 @@ void OH_ArkUI_ListItemSwipeActionItem_SetOnEnterActionAreaWithUserData(ArkUI_Lis
 **描述：**
 
 
-设置滑动条目进入长距删除区时调用的事件，回调事件会传入用户自定义数据。仅当长距删除距离阈值有效并形成长距删除区时触发。
+设置滑动条目进入长距离滑动删除区时调用的事件，回调事件会传入用户自定义数据。仅当长距离滑动删除距离阈值有效并形成长距离滑动删除区时触发。
 
 **起始版本：** 12
 
@@ -282,7 +282,7 @@ void OH_ArkUI_ListItemSwipeActionItem_SetOnAction(ArkUI_ListItemSwipeActionItem*
 **描述：**
 
 
-设置滑动条目进入长距删除区后抬手删除[ListItem](./arkui-ts/ts-container-listitem.md)时调用的事件。仅在删除距离阈值处于有效取值范围（大于0且小于ListItem在滑动方向上的尺寸减去划出组件在滑动方向上的尺寸），且滑动后松手位置超过或等于该阈值时触发。
+设置滑动条目进入长距离滑动删除区后抬手删除[ListItem](./arkui-ts/ts-container-listitem.md)时调用的事件。仅在长距离滑动删除距离阈值处于有效取值范围（大于0且小于ListItem在滑动方向上的尺寸减去划出组件在滑动方向上的尺寸），且滑动后松手位置超过或等于该阈值时触发。
 
 **起始版本：** 12
 
@@ -303,7 +303,7 @@ void OH_ArkUI_ListItemSwipeActionItem_SetOnActionWithUserData(ArkUI_ListItemSwip
 **描述：**
 
 
-设置滑动条目进入长距删除区后抬手删除ListItem时调用的事件，回调事件会传入用户自定义数据。仅在删除距离阈值处于有效取值范围（大于0且小于ListItem在滑动方向上的尺寸减去划出组件在滑动方向上的尺寸），且滑动后松手位置超过或等于该阈值时触发。
+设置滑动条目进入长距离滑动删除区后抬手删除ListItem时调用的事件，回调事件会传入用户自定义数据。仅在长距离滑动删除距离阈值处于有效取值范围（大于0且小于ListItem在滑动方向上的尺寸减去划出组件在滑动方向上的尺寸），且滑动后松手位置超过或等于该阈值时触发。
 
 **起始版本：** 12
 
@@ -325,7 +325,7 @@ void OH_ArkUI_ListItemSwipeActionItem_SetOnExitActionArea(ArkUI_ListItemSwipeAct
 **描述：**
 
 
-设置滑动条目退出长距删除区时调用的事件。仅当长距删除距离阈值有效并形成长距删除区时触发。
+设置滑动条目退出长距离滑动删除区时调用的事件。仅当长距离滑动删除距离阈值有效并形成长距离滑动删除区时触发。
 
 **起始版本：** 12
 
@@ -346,7 +346,7 @@ void OH_ArkUI_ListItemSwipeActionItem_SetOnExitActionAreaWithUserData(ArkUI_List
 **描述：**
 
 
-设置滑动条目退出长距删除区时调用的事件，回调事件会传入用户自定义数据。仅当长距删除距离阈值有效并形成长距删除区时触发。
+设置滑动条目退出长距离滑动删除区时调用的事件，回调事件会传入用户自定义数据。仅当长距离滑动删除距离阈值有效并形成长距离滑动删除区时触发。
 
 **起始版本：** 12
 
@@ -450,7 +450,7 @@ void OH_ArkUI_ListItemSwipeActionOption_SetStart(ArkUI_ListItemSwipeActionOption
 **描述：**
 
 
-设置ListItemSwipeActionItem的左侧（垂直布局）或上方（横向布局）布局内容，该布局内容可通过OH_ArkUI_ListItemSwipeAction_Expand接口以编程方式展开。
+设置ListItemSwipeActionItem的左侧（垂直布局）或上方（水平布局）布局内容，该布局内容可通过OH_ArkUI_ListItemSwipeAction_Expand接口以编程方式展开。
 
 **起始版本：** 12
 
@@ -471,7 +471,7 @@ void OH_ArkUI_ListItemSwipeActionOption_SetEnd(ArkUI_ListItemSwipeActionOption* 
 **描述：**
 
 
-设置ListItemSwipeActionItem的右侧（垂直布局）或下方（横向布局）布局内容，该布局内容可通过OH_ArkUI_ListItemSwipeAction_Expand接口以编程方式展开。
+设置ListItemSwipeActionItem的右侧（垂直布局）或下方（水平布局）布局内容，该布局内容可通过OH_ArkUI_ListItemSwipeAction_Expand接口以编程方式展开。
 
 **起始版本：** 12
 
@@ -549,7 +549,7 @@ void OH_ArkUI_ListItemSwipeActionOption_SetOnOffsetChange(ArkUI_ListItemSwipeAct
 | 参数项 | 描述 |
 | -- | -- |
 | [ArkUI_ListItemSwipeActionOption](capi-arkui-nativemodule-arkui-listitemswipeactionoption.md)\* option | ListItemSwipeActionOption实例。 |
-| void (\*callback)(float offset) | 回调事件。offset为滑动偏移量，单位vp。该回调在滑动过程中可能频繁触发，建议避免执行耗时操作。 |
+| void (\*callback)(float offset) | 回调事件。offset为滑动操作偏移量，单位vp。该回调在滑动过程中可能频繁触发，建议避免执行耗时操作。 |
 
 ### OH_ArkUI_ListItemSwipeActionOption_SetOnOffsetChangeWithUserData()
 
@@ -571,7 +571,7 @@ void OH_ArkUI_ListItemSwipeActionOption_SetOnOffsetChangeWithUserData(ArkUI_List
 | -- | -- |
 | [ArkUI_ListItemSwipeActionOption](capi-arkui-nativemodule-arkui-listitemswipeactionoption.md)\* option | ListItemSwipeActionOption实例。 |
 | void\* userData | 用户自定义数据。 |
-| void (\*callback)(float offset, void\* userData) | 回调事件。offset为滑动偏移量，单位vp。该回调在滑动过程中可能频繁触发，建议避免执行耗时操作。 |
+| void (\*callback)(float offset, void\* userData) | 回调事件。offset为滑动操作偏移量，单位vp。该回调在滑动过程中可能频繁触发，建议避免执行耗时操作。 |
 
 ### OH_ArkUI_ListItemSwipeAction_Expand()
 

@@ -9,8 +9,8 @@ status: active
 # 使用Node-API实现多Worker/TaskPool共享NAPI模块
 <!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @shilei123; @liudachuan3-->
-<!--Designer: @shilei123-->
+<!--Owner: @liuhcunlin; @liudachuan3-->
+<!--Designer: @liuhcunlin-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
 
@@ -166,6 +166,14 @@ extern "C" __attribute__((constructor)) void RegisterModule()
 init回调必须通过`napi_create_sendable_object_with_properties`创建Sendable对象并返回。回调的第二个参数（`exports`）为`undefined`，不能像普通模块那样在其上挂载属性。
 
 ```cpp
+// Foo为示例属性回调，开发者可替换为实际业务逻辑
+static napi_value Foo(napi_env env, napi_callback_info info)
+{
+    napi_value result = nullptr;
+    napi_create_int32(env, 0, &result);
+    return result;
+}
+
 // 正确：返回 Sendable 对象
 static napi_value Init(napi_env env, napi_value /* unused */)
 {

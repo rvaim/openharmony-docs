@@ -188,7 +188,7 @@ AppFreeze事件（THREAD_BLOCK_6S、 APP_INPUT_BLOCK）都包含以下几部分�
 | 字段 | 说明 |
 | -------- | -------- |
 | DeviceDebuggable | 设备的系统版本是否可调试，和开发者选项无关。<br>**说明**：从API version 23开始支持。 |
-| ReleaseType | 应用的版本类型。release表示应用为[release版本应用](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)，debug表示应用为[debug版本应用](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)。<br>**说明**：从API version 23开始支持。 |
+| ReleaseType | 应用的版本类型。release表示应用为使用[release模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)构建的应用，debug表示应用为使用[debug模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)构建的应用。<br>**说明**：从API version 23开始支持。 |
 | CpuAbi | 二进制接口类型。<br>**说明**：从API version 23开始支持。 |
 | IsSystemApp | 应用是否为系统应用。<br>**说明**：从API version 23开始支持。 |
 | Reason | 应用无响应原因，与应用无响应检测能力点对应。 |
@@ -301,7 +301,7 @@ dump信息包含以下字段：
 >
 > EventHandler信息中，开发者只需重点关注EventHandler dump begin curTime，trigger time和completeTime time时间即可。
 >
-> EventHandler信息详细指导可参考：[查看eventHandler信息](https://developer.huawei.com/consumer/cn/doc/best-practices/bpta-stability-app-freeze-way#section190014865618)
+> EventHandler信息详细指导可参考：[查看eventHandler信息](https://developer.huawei.com/consumer/cn/doc/doccenter-app-quality/bpta-stability-app-freeze-way#%E6%9F%A5%E7%9C%8Beventhandler%E4%BF%A1%E6%81%AF)
 
 ### 堆栈信息
 

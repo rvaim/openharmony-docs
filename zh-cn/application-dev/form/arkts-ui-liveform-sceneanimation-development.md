@@ -312,10 +312,9 @@
         // ...
     ```
 
-    在main_pages.json文件中声明互动卡片页面。
+    在entry/src/main/resources/base/profile/中的main_pages.json文件中声明互动卡片页面。
 
     ```ts
-    // entry/src/main/resources/base/profile/main_pages.json
     {
       "src": [
         "pages/Index",

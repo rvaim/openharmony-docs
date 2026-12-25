@@ -6,6 +6,7 @@
 <!--Designer: @JiDong-CS1-->
 <!--Tester: @pan9f-->
 <!--Adviser: @zengyawen-->
+<!-- md-trans-meta sourceCommit=87d2e4aee53e699c8642edaa72bd3483051265c2 translatedAt=2026-12-15T02:51:16.176Z pushedAt=2026-12-16T09:22:12.663Z nl=1 -->
 
 The **osAccount** module provides basic capabilities for managing system (OS) accounts, including adding, deleting, querying, setting, subscribing to, and enabling an OS account.
 
@@ -49,7 +50,7 @@ Checks whether this domain account is supported. This API uses a promise to retu
 
 **System capability**: SystemCapability.Account.OsAccount
 
-**Model constraint**: This API can be used only in the stage model.
+**Model restriction**: This API can be used only in the stage model.
 
 **Return value**
 
@@ -114,11 +115,10 @@ Checks whether multiple OS accounts are supported. This API uses an asynchronous
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | The system service works abnormally. |
 
 **Example**
@@ -208,8 +208,7 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId.    |
 | 12300003 | Account not found. |
@@ -270,8 +269,7 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId.    |
 | 12300003 | Account not found. |
@@ -320,11 +318,10 @@ Checks whether a constraint is enabled for the current OS account. This API uses
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
 | 12300001 | The system service works abnormally. |
 
 **Example**
@@ -376,8 +373,7 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId or constraint.    |
 | 12300003 | Account not found. |
@@ -440,8 +436,7 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId or constraint.    |
 | 12300003 | Account not found. |
@@ -485,11 +480,10 @@ Checks whether the current OS account is a test account. This API uses an asynch
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | The system service works abnormally. |
 
 **Example**
@@ -709,8 +703,7 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId.    |
 | 12300003 | Account not found. |
@@ -769,8 +762,7 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId.    |
 | 12300003 | Account not found. |
@@ -817,8 +809,7 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
 | 12300001 | The system service works abnormally. |
 
 **Example**
@@ -863,7 +854,7 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
 | 12300001 | The system service works abnormally. |
 
 **Example**
@@ -900,11 +891,10 @@ Obtains the ID of the OS account to which the current process belongs. This API 
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
 | 12300001 | The system service works abnormally. |
 
 **Example**
@@ -984,11 +974,10 @@ Obtains the OS account ID based on the process UID. This API uses an asynchronou
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message        |
 | -------- | --------------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid uid.    |
 
@@ -1038,11 +1027,10 @@ Obtains the OS account ID based on the process UID. This API uses a promise to r
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message      |
 | -------- | ------------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid uid. |
 
@@ -1090,11 +1078,10 @@ Obtains the OS account ID based on the process UID. The API returns the result s
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message      |
 | -------- | ------------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
 | 12300002 | Invalid uid. |
 
 **Example**
@@ -1128,7 +1115,7 @@ Obtains the local IDs of all non-system-level OS accounts. Non-system-level OS a
 
 **System capability**: SystemCapability.Account.OsAccount
 
-**Model constraint**: This API can be used only in the stage model.
+**Model restriction**: This API can be used only in the stage model.
 
 **Return value**
 
@@ -1142,7 +1129,7 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
 | 12300001 | The system service works abnormally. |
 
 **Example**
@@ -1184,12 +1171,12 @@ Obtains the OS account ID based on the domain account information. This API uses
 
 For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
 
-| ID| Error Message      |
+| ID | Error Message       |
 | -------- | ------------- |
-| 201 | Permission denied.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid domainInfo. |
+| 12300003 | Domain account not found. |
 
 **Example**
 
@@ -1238,12 +1225,12 @@ Obtains the OS account ID based on the domain account information. This API uses
 
 For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
 
-| ID| Error Message      |
+| ID | Error Message       |
 | -------- | ------------- |
-| 201 | Permission denied.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid domainInfo. |
+| 12300003 | Domain account not found. |
 
 **Example**
 
@@ -1291,8 +1278,7 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId.    |
 | 12300003 | Account not found. |
@@ -1353,8 +1339,7 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId.    |
 | 12300003 | Account not found. |
@@ -1397,11 +1382,10 @@ Obtains information about all activated OS accounts. This API uses an asynchrono
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message      |
 | -------- | ------------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.|
 | 12300001 | The system service works abnormally. |
 
 **Example**
@@ -1493,8 +1477,7 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 12300001 | The system service works abnormally. |
 
 **Example**
@@ -1543,7 +1526,7 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 12300001 | The system service works abnormally. |
 
 **Example**
@@ -1580,11 +1563,10 @@ Obtains the type of the account to which the current process belongs. This API u
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | The system service works abnormally. |
 
 **Example**
@@ -1669,8 +1651,7 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
 | 12300001 | The system service works abnormally. |
 
 **Example**
@@ -1715,7 +1696,7 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 201 | Permission denied.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
 | 12300001 | The system service works abnormally. |
 
 **Example**
@@ -1753,11 +1734,10 @@ Obtains the OS account ID based on the SN. This API uses an asynchronous callbac
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message              |
 | -------- | ------------------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid serialNumber. |
 | 12300003 | The account indicated by serialNumber does not exist. |
@@ -1808,11 +1788,10 @@ Obtains the OS account ID based on the SN. This API uses a promise to return the
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message              |
 | -------- | ------------------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid serialNumber. |
 | 12300003 | The account indicated by serialNumber does not exist. |
@@ -1856,11 +1835,10 @@ Obtains the SN of an OS account based on the account ID. This API uses an asynch
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId.    |
 | 12300003 | Account not found. |
@@ -1911,11 +1889,10 @@ Obtains the SN of an OS account based on the account ID. This API uses a promise
 
 **Error codes**
 
-For details about the error codes, see [Account Management Error Codes](errorcode-account.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Account Management Error Codes](errorcode-account.md).
 
 | ID| Error Message            |
 | -------- | ------------------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId.    |
 | 12300003 | Account not found. |
@@ -3192,7 +3169,7 @@ Obtains the name of an OS account based on its local ID. This API uses a promise
 
 **Since**: 26.0.0
 
-**Model constraint**: This API can be used only in the stage model.
+**Model restriction**: This API can be used only in the stage model.
 
 **Required permission**: ohos.permission.GET_LOCAL_ACCOUNT_IDENTIFIERS
 
@@ -3216,7 +3193,7 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 12300001 | The system service works abnormally. |
 | 12300003 | Account not found. |
 | 12300008 | Restricted Account. |
@@ -3307,8 +3284,7 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message      |
 | -------- | ------------- |
-| 201 | Permission denied. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 12300001 | The system service works abnormally. |
 | 12300003 | OS account not found. |
 
@@ -3338,11 +3314,11 @@ Provides APIs for domain account management.
 
 ### updateAccountInfo<sup>18+</sup>
 
-updateAccountInfo(oldAccountInfo: DomainAccountInfo, newAccountInfo: DomainAccountInfo): Promise&lt;void&gt;
+static updateAccountInfo(oldAccountInfo: DomainAccountInfo, newAccountInfo: DomainAccountInfo): Promise&lt;void&gt;
 
 Updates information of a domain account. This API uses a promise to return the result.
 
-**Required permissions**: ohos.permission.MANAGE_LOCAL_ACCOUNTS or ohos.permission.MANAGE_DOMAIN_ACCOUNTS
+**Required permissions**: ohos.permission.MANAGE_LOCAL_ACCOUNTS (available only to system applications) or ohos.permission.MANAGE_DOMAIN_ACCOUNTS
 
 **System capability**: SystemCapability.Account.OsAccount
 
@@ -3365,8 +3341,8 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 201 | Permission denied.|
-| 801 | Capability not supported.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | The new account info is invalid. |
 | 12300003 | The old account not found. |
@@ -3425,10 +3401,10 @@ Represents the domain account information.
 
 | Name     | Type  | Read-Only | Optional| Description      |
 | ----------- | ------ | ---- | ---- | ---------- |
-| domain      | string | No| No | Domain name.    |
-| accountName | string | No| No | Domain account name.|
+| domain      | string | No | No  | Domain name. The maximum length is 128 bytes.|
+| accountName | string | No | No  | Domain account name. The maximum length is 256 bytes.|
 | serverConfigId<sup>18+</sup> | string | No| Yes | Domain account configuration ID, which is an empty string by default.|
-| additionalInfo | Record<string, Object> | No| Yes| Additional information about the domain account. By default, no value is passed in.<br>**Since**: 26.0.0<br>**Model constraint**: This API can be used only in the stage model.|
+| additionalInfo | Record<string, Object> | No| Yes| Additional information about the domain account. By default, no value is passed in.<br>**Since**: 26.0.0<br>**Model restriction**: This API can be used only in the stage model.|
 
 
 ## DomainServerConfig<sup>18+</sup>
@@ -3475,8 +3451,8 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 201 | Permission denied.|
-| 801 | Capability not supported.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid server config parameters. |
 | 12300211 | Server unreachable. |
@@ -3528,8 +3504,8 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 201 | Permission denied.|
-| 801 | Capability not supported.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.|
 | 12300001 | The system service works abnormally. |
 | 12300212 | Server config not found. |
 | 12300214 | Server config has been associated with an account. |
@@ -3582,8 +3558,8 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 201 | Permission denied.|
-| 801 | Capability not supported.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid server config parameters. |
 | 12300211 | Server unreachable. |
@@ -3641,8 +3617,8 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 201 | Permission denied.|
-| 801 | Capability not supported.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.|
 | 12300001 | The system service works abnormally. |
 | 12300212 | Server config not found. |
 
@@ -3690,8 +3666,8 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 201 | Permission denied.|
-| 801 | Capability not supported.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.|
 | 12300001 | The system service works abnormally. |
 
 **Example**
@@ -3744,8 +3720,8 @@ For details about the error codes, see [Account Management Error Codes](errorcod
 
 | ID| Error Message                    |
 | -------- | --------------------------- |
-| 201 | Permission denied.|
-| 801 | Capability not supported.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.|
 | 12300001 | The system service works abnormally. |
 | 12300003 | Domain account not found. |
 

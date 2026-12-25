@@ -176,7 +176,7 @@ ToolBarConfigs的构造函数。
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
 | draggable | boolean | 否 | 是 | 是否允许拖拽。true表示允许[FLOATING](#toolbarstate)和[MINIMIZED](#toolbarstate)状态的工具栏拖拽；false表示忽略拖拽手势，且不触发拖拽回调。<br/>默认值：true。<br/>当工具栏数量大于2时，仅拖拽手势不生效，停靠、避让等其余能力不受影响。<br/>**装饰器类型：** @Trace |
-| dockAreas | [DockArea](#dockarea)\[] | 否 | 是 | 拖拽释放时允许停靠的热区集合。该配置不影响[setDock](#setdock)命令。<br/>默认值：DockArea的全部边和角。<br/>**装饰器类型：** @Trace |
+| dockAreas | [DockArea](#dockarea)\[] | 否 | 是 | 拖拽释放时允许停靠的热区集合。该配置不影响[setDock()](#setdock)命令。<br/>默认值：DockArea的全部边和角。<br/>**装饰器类型：** @Trace |
 | minimizeConfigs | [ToolBarMinimizeConfigs](#toolbarminimizeconfigs) | 否 | 是 | 最小化配置。<br/>默认值：undefined，即使用默认最小化配置。<br/>**装饰器类型：** @Trace |
 | cornerMode | [DockCornerMode](#dockcornermode) | 否 | 是 | 角热区类型。<br/>默认值：DockCornerMode.MINIMIZE。<br/>**装饰器类型：** @Trace |
 
@@ -710,7 +710,7 @@ struct ToolBarScrollSample {
 | onDock | [ToolBarDockCallback](#toolbardockcallback) | 否 | 是 | 停靠位置或布局方向实际变化时触发。回弹、容器尺寸变化引起的位置重校准以及仅展开或最小化形态变化不触发该回调。<br/>默认值：undefined，即不注册该回调。 |
 | onDragStart | [ToolBarDragStateCallback](#toolbardragstatecallback) | 否 | 是 | 拖拽会话建立时触发一次，先于首次onDrag。<br/>默认值：undefined，即不注册该回调。 |
 | onDrag | [ToolBarDragOffsetCallback](#toolbardragoffsetcallback) | 否 | 是 | 拖拽过程中持续触发，用于报告悬浮球当前位置。<br/>默认值：undefined，即不注册该回调。 |
-| onDragEnd | [ToolBarDragStateCallback](#toolbardragstatecallback) | 否 | 是 | 拖拽会话结束时触发一次。该回调不提供释放坐标，最终停靠结果通过[getDockArea](#getdockarea)和[getDirection](#getdirection)查询。<br/>默认值：undefined，即不注册该回调。 |
+| onDragEnd | [ToolBarDragStateCallback](#toolbardragstatecallback) | 否 | 是 | 拖拽会话结束时触发一次。该回调不提供释放坐标，最终停靠结果通过[getDockArea()](#getdockarea)和[getDirection()](#getdirection)查询。<br/>默认值：undefined，即不注册该回调。 |
 | onStateChange | [ToolBarStateCallback](#toolbarstatecallback) | 否 | 是 | 工具栏逻辑状态成功切换时触发一次。非法或重复命令以及拖拽过程中的临时悬浮球形态不触发该回调。<br/>默认值：undefined，即不注册该回调。 |
 
 ## ToolBarDragStateCallback
@@ -928,7 +928,7 @@ ToolBarContainerConfigs的构造函数。
 
 | 名称 | 值 | 说明 |
 | ---- | -- | ---- |
-| FIXED | 0 | 工具栏固定在当前位置，不响应拖拽和跟手，可通过[setDock](#setdock)调整停靠位置。 |
+| FIXED | 0 | 工具栏固定在当前位置，不响应拖拽和跟手，可通过[setDock()](#setdock)调整停靠位置。 |
 | FLOATING | 1 | 工具栏处于浮动状态，可被拖拽。 |
 | MINIMIZED | 2 | 工具栏被最小化为悬浮球。 |
 
@@ -1008,7 +1008,7 @@ ToolBarContainerConfigs的构造函数。
 | ---- | -- | ---- |
 | NONE | 0 | 不进行避让，工具栏覆盖在业务内容上方。 |
 | PADDING | 1 | 通过内边距使业务内容和背景均避开工具栏区域。 |
-| SAFEAREA_PADDING | 2 | 通过安全区内边距使可交互内容避开工具栏区域，业务内容背景可通过对背景节点设置宽高[LayoutPolicy.matchParent](ts-universal-attributes-size.md#layoutpolicy15)及[ignoreLayoutSafeArea](ts-universal-attributes-expand-safe-area.md#ignorelayoutsafearea20)延伸至工具栏下方。 |
+| SAFEAREA_PADDING | 2 | 通过安全区内边距使可交互内容避开工具栏区域，业务内容背景可通过对背景节点设置宽高[LayoutPolicy.matchParent](ts-universal-attributes-size.md#layoutpolicy15)及[ignoreLayoutSafeArea()](ts-universal-attributes-expand-safe-area.md#ignorelayoutsafearea20)延伸至工具栏下方。 |
 
 
 ## 示例
@@ -1123,7 +1123,7 @@ struct ToolBarContainerExample {
 
 ### 示例2（ToolBarSafeAreaMode避让策略与背景延伸）
 
-该示例使用ToolBarContainer创建一个底部停靠的工具栏，通过[ToolBarSafeAreaOptions](#toolbarsafeareaoptions)设置四边避让策略，并支持点击按钮在[ToolBarSafeAreaMode](#toolbarsafeareamode)的NONE、PADDING、SAFEAREA_PADDING之间循环切换。容器内第一个子节点为Stack，Stack中的背景节点通过设置宽高[LayoutPolicy.matchParent](ts-universal-attributes-size.md#layoutpolicy15)及[ignoreLayoutSafeArea](ts-universal-attributes-expand-safe-area.md#ignorelayoutsafearea20)延伸至工具栏下方。
+该示例使用ToolBarContainer创建一个底部停靠的工具栏，通过[ToolBarSafeAreaOptions](#toolbarsafeareaoptions)设置四边避让策略，并支持点击按钮在[ToolBarSafeAreaMode](#toolbarsafeareamode)的NONE、PADDING、SAFEAREA_PADDING之间循环切换。容器内第一个子节点为Stack，Stack中的背景节点通过设置宽高[LayoutPolicy.matchParent](ts-universal-attributes-size.md#layoutpolicy15)及[ignoreLayoutSafeArea()](ts-universal-attributes-expand-safe-area.md#ignorelayoutsafearea20)延伸至工具栏下方。
 
 ```ts
 import {

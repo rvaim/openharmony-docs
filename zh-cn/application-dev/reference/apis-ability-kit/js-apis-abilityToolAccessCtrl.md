@@ -103,6 +103,8 @@ queryControlAppStatus(appInfo: AppInfo[]): Promise&lt;ControlAppStatusResult[]&g
 
 **系统能力：** SystemCapability.Security.Asset
 
+**设备行为差异：** 该接口仅在PC/2in1、Tablet设备中可正常调用，在其他设备中返回801错误码。
+
 **参数：**
 
 | 参数名 | 类型 | 必填 | 说明 |
@@ -122,7 +124,8 @@ queryControlAppStatus(appInfo: AppInfo[]): Promise&lt;ControlAppStatusResult[]&g
 | 错误码ID | 错误信息 |
 | -------- | -------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 24010000 | Invalid parameter. appInfo is empty, bundleName is invalid, etc. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability. 2. The chip does not support the capability. 3. A dependent service feature is not supported.|
+| 24010000 | Invalid parameter. AppInfo is empty, bundleName is invalid, etc. |
 | 24010001 | Service is abnormal. Possible cause: IPC failed. |
 | 24010002 | Common internal error. Possible cause: dependent service unavailable, resource access failure, etc. |
 
@@ -162,6 +165,8 @@ requestControlAppPermissionFromUser(context: Context, appInfo: AppInfo[]): Promi
 
 **系统能力：** SystemCapability.Security.Asset
 
+**设备行为差异：** 该接口仅在PC/2in1、Tablet设备中可正常调用，在其他设备中返回801错误码。
+
 **参数：**
 
 | 参数名 | 类型 | 必填 | 说明 |
@@ -182,7 +187,8 @@ requestControlAppPermissionFromUser(context: Context, appInfo: AppInfo[]): Promi
 | 错误码ID | 错误信息 |
 | -------- | -------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 24010000 | Invalid parameter. context is invalid, appInfo is empty, bundleName is invalid, etc. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability. 2. The chip does not support the capability. 3. A dependent service feature is not supported.|
+| 24010000 | Invalid parameter. Context is invalid, appInfo is empty, bundleName is invalid, etc. |
 | 24010001 | Service is abnormal. Possible cause: IPC failed. |
 | 24010002 | Common internal error. Possible cause: dependent service unavailable, resource access failure, etc. |
 
@@ -223,6 +229,8 @@ registerControlComponentResultCallback(callback: ResultCallback): void
 
 **系统能力：** SystemCapability.Security.Asset
 
+**设备行为差异：** 该接口仅在PC/2in1、Tablet设备中可正常调用，在其他设备中返回801错误码。
+
 **参数：**
 
 | 参数名 | 类型 | 必填 | 说明 |
@@ -236,7 +244,8 @@ registerControlComponentResultCallback(callback: ResultCallback): void
 | 错误码ID | 错误信息 |
 | -------- | -------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 24010000 | Invalid parameter. callback is invalid. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability. 2. The chip does not support the capability. 3. A dependent service feature is not supported.|
+| 24010000 | Invalid parameter. Callback is invalid. |
 | 24010001 | Service is abnormal. Possible cause: IPC failed. |
 | 24010002 | Common internal error. Possible cause: dependent service unavailable, resource access failure, etc. |
 
@@ -271,6 +280,8 @@ unregisterControlComponentResultCallback(): void
 
 **系统能力：** SystemCapability.Security.Asset
 
+**设备行为差异：** 该接口仅在PC/2in1、Tablet设备中可正常调用，在其他设备中返回801错误码。
+
 **错误码：**
 
 以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[安全访问围栏服务错误码](errorcode-abilityToolAccessCtrl.md)。
@@ -278,6 +289,7 @@ unregisterControlComponentResultCallback(): void
 | 错误码ID | 错误信息 |
 | -------- | -------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability. 2. The chip does not support the capability. 3. A dependent service feature is not supported.|
 | 24010001 | Service is abnormal. Possible cause: IPC failed. |
 | 24010002 | Common internal error. Possible cause: dependent service unavailable, resource access failure, etc. |
 
