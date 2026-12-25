@@ -1,4 +1,4 @@
-# Interfaces (其他)
+# Interfaces（其他）
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
 <!--Owner: @hwt00888022-->
@@ -8,13 +8,13 @@
 
 > **说明：**
 >
-> - 本模块首批接口从API version 9开始支持。后续版本如有新增内容，则采用上角标单独标记该内容的起始版本。
+> - 本模块首批接口从API version 9开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 >
 > - 示例效果请以真机运行为准。
 
-## 概述
+## ArkWeb Webview辅助接口与数据结构概述
 
-本页面汇总了ArkWeb Webview模块（`@kit.ArkWeb`）中的辅助接口与数据结构类型。这些类型主要作为Web组件各能力的方法入参、回调出参或状态枚举使用，配合[WebviewController](./arkts-apis-webview-WebviewController.md)、[WebCookieManager](./arkts-apis-webview-WebCookieManager.md)、[WebStorage](./arkts-apis-webview-WebStorage.md)等核心类共同完成Web网页的加载、渲染、交互、媒体接管及性能优化等控制能力。
+本页面汇总了ArkWeb（方舟Web）Webview模块（`@kit.ArkWeb`）中的辅助接口与数据结构类型。这些类型主要作为Web组件各能力的方法入参、回调出参或状态枚举使用，配合[WebviewController](./arkts-apis-webview-WebviewController.md)、[WebCookieManager](./arkts-apis-webview-WebCookieManager.md)、[WebStorage](./arkts-apis-webview-WebStorage.md)等核心类共同完成Web网页的加载、渲染、交互、媒体接管及性能优化等控制能力。借助这些统一的辅助接口与数据结构类型，开发者可减少重复的数据结构定义与适配工作，降低Web能力接入成本，并便于在各控制能力间复用与扩展。
 
 本模块提供Web控制能力，网页显示的能力请参考[组件描述](./arkts-basic-components-web.md)；Web控制能力的完整说明及核心控制器类请参考[模块描述](./arkts-apis-webview.md)。
 

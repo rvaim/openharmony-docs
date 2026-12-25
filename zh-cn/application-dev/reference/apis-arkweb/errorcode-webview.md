@@ -18,11 +18,11 @@ Init error. The WebviewController must be associated with a Web component.
 
 **错误描述**
 
-WebviewController尚未与具体Web组件关联，无法进行相应操作。
+WebviewController尚未与具体Web组件关联，无法调用需要关联Web组件后才能使用的WebviewController接口。
 
 **可能原因**
 
-WebviewController还没有和具体的Web组件关联。
+在WebviewController与Web组件关联完成之前（如onControllerAttached回调触发前）调用了相关接口，或Web组件未通过controller属性绑定该WebviewController。
 
 **处理步骤**
 
@@ -86,15 +86,15 @@ Function not enabled.
 
 **错误描述**
 
-功能开关未打开。
+在调用依赖特定功能开关的接口时，对应的功能开关未打开，或在不支持并发调用的接口上进行了并发调用。
 
 **可能原因**
 
-相关功能未设置、开关未打开或错误调用。
+所调用接口依赖的功能未设置、对应功能开关未打开，或以接口不支持的方式进行了调用（如并发调用）。
 
 **处理步骤**
 
-请检查相关功能开关是否已配置为true，或检测当前接口是否支持并发。
+请检查所调用接口依赖的功能开关是否已配置为true（具体开关名称及配置方法请参考所调用接口的API参考文档），并确认当前接口是否支持并发调用；不支持并发的接口请勿并发调用。
 
 
 ## 17100005 Cookie value格式错误
@@ -252,7 +252,7 @@ The type and value of the message do not match.
 
 **处理步骤**
 
-需要根据消息的类型调用相应的接口来获取消息的值。举例：如获取到的类型是BOOLEAN，则需要调用GetBoolean接口来获取布尔值。
+请根据消息的类型调用相应的接口来获取消息的值。举例：如获取到的类型是BOOLEAN，请调用getBoolean接口获取布尔值。
 
 
 ## 17100016 下载任务没有处于暂停状态
