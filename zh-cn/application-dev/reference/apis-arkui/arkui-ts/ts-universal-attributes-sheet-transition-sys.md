@@ -112,7 +112,8 @@ struct SheetTitleBarVibrancyExample {
   }
 }
 ```
-<!--RP1--><!--RP1End-->
+
+![zh-cn_sheet](figures/sheet13-vibrancy.gif)
 
 ## BlurSnapshotOptions
 
