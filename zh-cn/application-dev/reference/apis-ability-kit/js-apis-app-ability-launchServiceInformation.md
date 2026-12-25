@@ -7,7 +7,7 @@
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
 
-描述LaunchService的信息，包含服务描述符、注册及启用状态和进程pid。作为[getInformation](js-apis-app-ability-launchServiceManager.md#launchservicemanagergetinformation)接口的返回结果，以及[getAllRegisteredInformation](js-apis-app-ability-launchServiceManager-sys.md#launchservicemanagergetallregisteredinformation)接口（系统接口）返回数组中的元素。
+描述LaunchService的信息，包含服务描述符、注册及启用状态和进程pid。作为[getInformation](js-apis-app-ability-launchServiceManager.md#launchservicemanagergetinformation)接口的返回结果<!--Del-->，以及[getAllRegisteredInformation](js-apis-app-ability-launchServiceManager-sys.md#launchservicemanagergetallregisteredinformation)接口（系统接口）返回数组中的元素<!--DelEnd-->。
 
 **起始版本**：26.1.0
 
