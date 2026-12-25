@@ -59,7 +59,7 @@ class WebObj {
 
   webTest(): string {
     console.info('Web test');
-    return "Web test";
+    return 'Web test';
   }
 
   webString(): void {
@@ -130,7 +130,7 @@ struct WebComponent {
 
 static initializeWebEngine(): void
 
-在Web组件初始化之前，通过此接口加载Web引擎的动态库文件，以提高启动性能。自动预连接历史访问过的高频网站。
+在Web组件初始化之前，通过此接口加载Web引擎的动态库文件，以提高启动性能。该接口会自动预连接历史访问频率较高的网站。
 
 > **说明：**
 >
@@ -161,7 +161,7 @@ export default class EntryAbility extends UIAbility {
 
 static setHttpDns(secureDnsMode:SecureDnsMode, secureDnsConfig:string): void
 
-设置Web组件是否使用HTTPDNS解析DNS。
+配置Web组件的HTTPDNS域名解析模式和服务器。指定的HTTPDNS服务器不可用时，AUTO模式会自动回退到系统DNS，SECURE_ONLY模式下域名解析失败。选择OFF可关闭HTTPDNS。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -169,7 +169,7 @@ static setHttpDns(secureDnsMode:SecureDnsMode, secureDnsConfig:string): void
 
 | 参数名              | 类型    | 必填   |  说明 |
 | ------------------ | ------- | ---- | ------------- |
-| secureDnsMode         |   [SecureDnsMode](./arkts-apis-webview-e.md#securednsmode10)   | 是   | 使用HTTPDNS的模式。|
+| secureDnsMode         |   [SecureDnsMode](./arkts-apis-webview-e.md#securednsmode10)   | 是   | 使用HTTPDNS的模式。OFF表示不使用HTTPDNS；AUTO表示优先使用指定的HTTPDNS服务器，不可用时自动回退到系统DNS；SECURE_ONLY表示仅使用指定的HTTPDNS服务器，不可用时解析失败且不回退到系统DNS。 |
 | secureDnsConfig       | string | 是 | HTTPDNS server的配置，必须是https协议并且只允许配置一个server。 |
 
 **错误码：**
@@ -470,8 +470,8 @@ data数据必须使用base64编码或将内容中的任何#字符编码为%23。
 | ---------- | ------ | ---- | ------------------------------------------------------------ |
 | data       | string | 是   | 按照"base64"或者"URL"编码后的一段字符串。                    |
 | mimeType   | string | 是   | 媒体类型（MIME）。                                           |
-| encoding   | string | 是   | 编码类型，具体为"base64"或者"URL"编码。                       |
-| baseUrl | string | 否 | 指定的一个URL路径（"http"/"https"/"data"协议），并由Web组件赋值给`window.origin`。当加载大量html文件时，需设置为"data"。<br>传入undefined或null会抛出异常错误码401。 |
+| encoding   | string | 是   | 数据的编码方式。传入"base64"时，data应为Base64编码的字符串。baseUrl和historyUrl同时为空且encoding不为"base64"时，data需按上述URL编码规则处理。 |
+| baseUrl | string | 否 | 用于解析相对路径的基础URL，支持"http"、"https"、"data"和"file"协议。Web组件据此确定`window.origin`。加载大量HTML文件时，需将baseUrl设置为"data"。加载沙箱中的图片时，可将baseUrl设置为图片所在目录的"file"协议URL，并开启[fileAccess](./arkts-basic-components-web-attributes.md#fileaccess)。<br>传入undefined或null会抛出异常错误码401。 |
 | historyUrl | string | 否 | 用作历史记录所使用的URL。非空时，历史记录以此URL进行管理。当baseUrl为空时，此属性无效。<br>传入undefined或null会抛出异常错误码401。 |
 
 **错误码：**
@@ -1097,7 +1097,7 @@ struct WebComponent {
 
 clearHistory(): void
 
-删除所有前进后退记录，不建议在onErrorReceive与onPageBegin中调用clearHistory，会造成异常退出。
+删除所有前进后退记录。不建议在onErrorReceive与onPageBegin中调用clearHistory，否则会造成异常退出。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -1141,7 +1141,7 @@ struct WebComponent {
 
 registerJavaScriptProxy(jsObject: object, name: string, methodList: Array\<string>, asyncMethodList?: Array\<string>, permission?: string): void
 
-registerJavaScriptProxy提供了应用与Web组件加载的网页之间强大的交互能力。注入JavaScript对象到window对象中，并在window对象中调用该对象的方法。
+将应用侧的JavaScript对象注册到网页的`window`对象上。网页可以通过注册的对象名调用应用侧提供的方法。
 
 示例请参考[前端页面调用应用侧函数](../../web/web-in-page-app-function-invoking.md)。
 
@@ -1152,7 +1152,7 @@ registerJavaScriptProxy提供了应用与Web组件加载的网页之间强大的
 > - 在注册registerJavaScriptProxy后，应用会将JavaScript对象暴露给所有的页面frames。
 > - 同一方法在同步与异步列表中重复注册，将默认异步调用。
 > - 同步函数列表和异步函数列表不可同时为空，否则此次调用接口注册失败。
-> - 异步的作用在于：H5线程将异步JavaScript任务提交给ETS主线程后，无需等待任务执行完成并返回结果，H5线程即可继续执行后续任务。这在执行耗时较长的JavaScript任务或ETS线程较为拥堵的情况下，可以有效减少H5线程因JavaScript任务而被阻塞的情况。然而，异步JavaScript任务无法返回值，且任务执行的顺序无法保证，因此需要根据具体情境判断是否使用同步或异步方式。
+> - 调用异步方法时，网页线程将任务提交到应用主线程后即可继续执行，无需等待执行结果。异步方法无法返回结果，也不保证执行顺序。需要获取返回值或保证执行顺序时，请使用同步方法。
 > - 注入的对象在页面下一次（重新）加载前不会出现在JavaScript中。
 
 **系统能力：** SystemCapability.Web.Webview.Core
@@ -1164,7 +1164,7 @@ registerJavaScriptProxy提供了应用与Web组件加载的网页之间强大的
 | jsObject     | object         | 是   | 参与注册的应用侧JavaScript对象。可以单独声明方法和属性，但无法同时进行注册与使用。对象只包含属性时，H5可以访问对象中的属性。对象只包含方法时，H5可以访问对象中的方法。<br>1. 方法的参数和返回类型可以为string，number，boolean。<br>2. 方法的参数和返回类型支持Dictionary，Array，最多嵌套10层，每层1w个数据。<br>3. 方法的参数和返回类型支持Object，需要在Object里添加属性methodNameListForJsProxy:[fun1, fun2]，fun1和fun2为可被调用的方法。<br>4. 方法的参数支持Function，Promise，它们的Callback不能有返回值。<br>5. 方法的返回类型支持Promise，Promise的Callback不能有返回值。 |
 | name       | string         | 是   | 注册对象的名称，与window中调用的对象名一致。注册后window对象可以通过此名字访问应用侧JavaScript对象。 |
 | methodList | Array\<string> | 是   | 参与注册的应用侧JavaScript对象的同步方法。                       |
-| asyncMethodList<sup>12+</sup> | Array\<string> | 否   | 参与注册的应用侧JavaScript对象的异步方法，默认为空。异步方法无法获取返回值。<br>传入undefined或null会抛出异常错误码401。  |
+| asyncMethodList<sup>12+</sup> | Array\<string> | 否   | 异步方法名列表，默认为空。该列表与methodList不能同时为空，否则注册失败。网页无法获取异步方法的返回值。<br>传入undefined或null会抛出异常错误码401。  |
 | permission<sup>12+</sup> | string | 否   | JSON字符串，默认为空，通过该字符串配置JSBridge的权限管控，可以定义object和method级别的URL白名单。<br>1. scheme（协议）和host（域名）参数不可为空，且host不支持通配符，只能填写完整的host。<br>2. 可以仅配置object级别的白名单，该白名单对所有JSBridge方法生效。<br>3. 若JSBridge方法A设置了method级别的白名单，那么方法A最终的白名单是object级别白名单与method级别白名单的交集。<br>传入undefined或null会抛出异常错误码401。|
 
 **错误码：**
@@ -1212,7 +1212,7 @@ class WebObj {
 
   webTest(): string {
     console.info('Web test');
-    return "Web test";
+    return 'Web test';
   }
 
   webString(): void {
@@ -1321,7 +1321,7 @@ struct Index {
 
 runJavaScript(script: string, callback : AsyncCallback\<string>): void
 
-在当前显示页面的上下文中异步执行JavaScript脚本，脚本执行的结果将通过异步回调方式返回。此方法必须在用户界面（UI）线程上使用 ，并且回调也将在用户界面（UI）线程上调用。
+在当前页面中异步执行JavaScript脚本，通过回调返回执行结果。必须在用户界面（UI）线程上调用此方法，回调也在UI线程上执行。如果脚本依赖页面加载完成后才可用的元素，建议在[onPageEnd](./arkts-basic-components-web-events.md#onpageend)中调用。
 
 > **说明：**
 >
@@ -1476,7 +1476,7 @@ struct WebComponent {
                 console.info('result: ' + result);
               })
               .catch((error: BusinessError) => {
-                console.error("error: " + error);
+                console.error(`ErrorCode: ${error.code}, Message: ${error.message}`);
               })
             if (e) {
               console.info('url: ', e.url);
@@ -1514,7 +1514,7 @@ struct WebComponent {
 
 runJavaScriptExt(script: string | ArrayBuffer, callback : AsyncCallback\<JsMessageExt>): void
 
-异步执行JavaScript脚本，并通过回调方式返回脚本执行的结果。runJavaScriptExt需要在loadUrl完成后，比如onPageEnd中调用。
+异步执行JavaScript脚本，通过回调返回[JsMessageExt](./arkts-apis-webview-JsMessageExt.md)对象，可获取数组、布尔值等类型的执行结果。请在loadUrl加载完成后调用，建议在用户界面（UI）线程的[onPageEnd](./arkts-basic-components-web-events.md#onpageend)回调中调用。
 
 > **说明：**
 >
@@ -1527,7 +1527,7 @@ runJavaScriptExt(script: string | ArrayBuffer, callback : AsyncCallback\<JsMessa
 
 | 参数名   | 类型                 | 必填 | 说明                         |
 | -------- | -------------------- | ---- | ---------------------------- |
-| script   | string \| ArrayBuffer<sup>12+</sup>         | 是   | JavaScript脚本。 |
+| script   | string \| ArrayBuffer<sup>12+</sup>         | 是   | 要执行的JavaScript脚本。传入ArrayBuffer时，内容为脚本文本的字节数据，例如使用UTF-8编码的脚本文本。 |
 | callback | AsyncCallback\<[JsMessageExt](./arkts-apis-webview-JsMessageExt.md)\> | 是   | 回调执行JavaScript脚本结果。 |
 
 **错误码：**
@@ -1606,8 +1606,7 @@ struct WebComponent {
                         break;
                       }
                     }
-                  }
-                  catch (resError) {
+                  } catch (resError) {
                     console.error(`ErrorCode: ${(resError as BusinessError).code},  Message: ${(resError as BusinessError).message}`);
                   }
                 }
@@ -1703,8 +1702,7 @@ struct WebComponent {
                         break;
                       }
                     }
-                  }
-                  catch (resError) {
+                  } catch (resError) {
                     console.error(`ErrorCode: ${(resError as BusinessError).code},  Message: ${(resError as BusinessError).message}`);
                   }
                 }
@@ -1740,7 +1738,7 @@ function test() {
 
 runJavaScriptExt(script: string | ArrayBuffer): Promise\<JsMessageExt>
 
-异步执行JavaScript脚本，并通过Promise方式返回脚本执行的结果。runJavaScriptExt需要在loadUrl完成后，比如[onPageEnd](arkts-basic-components-web-events.md#onpageend)中调用。
+异步执行JavaScript脚本，通过Promise返回[JsMessageExt](./arkts-apis-webview-JsMessageExt.md)对象，可获取数组、布尔值等类型的执行结果。请在loadUrl加载完成后调用，建议在用户界面（UI）线程的[onPageEnd](./arkts-basic-components-web-events.md#onpageend)回调中调用。
 
 > **说明：**
 >
@@ -1753,7 +1751,7 @@ runJavaScriptExt(script: string | ArrayBuffer): Promise\<JsMessageExt>
 
 | 参数名 | 类型 | 必填 | 说明         |
 | ------ | -------- | ---- | ---------------- |
-| script | string \| ArrayBuffer<sup>12+</sup> | 是   | JavaScript脚本。 |
+| script | string \| ArrayBuffer<sup>12+</sup> | 是   | 要执行的JavaScript脚本。传入ArrayBuffer时，内容为脚本文本的字节数据，例如使用UTF-8编码的脚本文本。 |
 
 **返回值：**
 
@@ -1833,13 +1831,12 @@ struct WebComponent {
                     break;
                   }
                 }
-              }
-              catch (resError) {
+              } catch (resError) {
                 console.error(`ErrorCode: ${(resError as BusinessError).code},  Message: ${(resError as BusinessError).message}`);
               }
             }).catch((error: BusinessError) => {
-            console.error("error: " + error);
-          })
+              console.error(`ErrorCode: ${error.code}, Message: ${error.message}`);
+            });
         })
     }
   }
@@ -1925,7 +1922,7 @@ struct WebComponent {
                 }
               })
               .catch((error: BusinessError) => {
-                console.error("error: " + error);
+                console.error(`ErrorCode: ${error.code}, Message: ${error.message}`);
               })
           } catch (error) {
             console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
@@ -2291,7 +2288,7 @@ struct WebComponent {
 
 clearSslCache(): void
 
-清除Web组件记录的SSL证书错误事件对应的用户操作行为。
+清除Web组件记录的SSL证书错误处理决定。清除后，应用可在下次遇到相同证书错误时重新选择是否继续加载。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -2335,7 +2332,7 @@ struct WebComponent {
 
 clearClientAuthenticationCache(): void
 
-清除Web组件记录的客户端证书请求事件对应的用户操作行为。
+清除Web组件记录的客户端证书选择。例如，切换账号后可调用此接口，以便下次收到客户端证书请求时重新选择证书。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -2422,7 +2419,7 @@ postMessage(name: string, ports: Array\<WebMessagePort>, uri: string): void
 | ------ | ---------------------- | ---- | :------------------------------- |
 | name   | string                 | 是   | 要发送的消息名称。            |
 | ports  | Array\<[WebMessagePort](./arkts-apis-webview-WebMessagePort.md)> | 是   | 要发送的消息端口。            |
-| uri    | string                 | 是   | 接收该消息的URI。                |
+| uri    | string                 | 是   | 接收消息的网页来源，例如`https://www.example.com`。传入`*`表示不限制来源。为避免消息发送给非预期的页面，建议指定目标来源。 |
 
 **错误码：**
 
@@ -2520,7 +2517,7 @@ struct WebComponent {
   <body>
     <h1>WebView Message Port Demo</h1>
     <div>
-        <input type="button" value="SendToEts" onclick="PostMsgToEts(msgFromJS.value);"/><br/>
+        <input type="button" value="SendToEts" onclick="postMsgToEts(msgFromJS.value);"/><br/>
         <input id="msgFromJS" type="text" value="send this message from HTML to ets"/><br/>
     </div>
     <p class="output">display received message send from ets</p>
@@ -2534,11 +2531,11 @@ struct WebComponent {
 // xxx.js
 var h5Port;
 var output = document.querySelector('.output');
-window.addEventListener('message', function (event) {
+window.addEventListener('message', (event) => {
     if (event.data == '__init_port__') {
         if (event.ports[0] != null) {
             h5Port = event.ports[0]; // 1. 保存从ets侧发送过来的端口
-            h5Port.onmessage = function (event) {
+            h5Port.onmessage = (event) => {
               // 2. 接收ets侧发送过来的消息.
               var msg = 'Got message from ets:';
               var result = event.data;
@@ -2562,7 +2559,7 @@ window.addEventListener('message', function (event) {
 })
 
 // 3. 使用h5Port往ets侧发送消息.
-function PostMsgToEts(data) {
+function postMsgToEts(data) {
     if (h5Port) {
       h5Port.postMessage(data);
     } else {
@@ -2918,7 +2915,7 @@ getUserAgent(): string
 
 获取当前默认用户代理。
 
-默认User-Agent定义与使用场景请参考[User-Agent开发指导](../../web/web-default-userAgent.md)
+默认User-Agent定义与使用场景请参考[User-Agent开发指导](../../web/web-default-userAgent.md)。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -3337,7 +3334,7 @@ backOrForward(step: number): void
 
 | 参数名 | 类型 | 必填 | 说明               |
 | ------ | -------- | ---- | ---------------------- |
-| step   | number   | 是   | 需要前进或后退的步长。 |
+| step   | number   | 是   | 需要前进或后退的步长，正数代表前进，负数代表后退。 |
 
 **错误码：**
 
@@ -3715,7 +3712,7 @@ Scroll Test
 
 getOriginalUrl(): string
 
-获取当前页面的原始URL地址。
+获取当前页面最初请求的URL。发生重定向时，该接口返回重定向前的URL，[getUrl](#geturl)返回当前页面的URL。
 
 风险提示：如果想获取URL来做JavascriptProxy通信接口认证，请使用[getLastJavascriptProxyCallingFrameUrl<sup>12+</sup>](#getlastjavascriptproxycallingframeurl12)
 
@@ -3820,7 +3817,7 @@ struct WebComponent {
 
 setNetworkAvailable(enable: boolean): void
 
-设置JavaScript中的`window.navigator.onLine`属性。
+设置网页通过`window.navigator.onLine`读取的在线状态。应用可将自行检测的网络状态通知网页。该接口不会改变设备的实际网络连接。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -3875,13 +3872,13 @@ struct WebComponent {
 <body>
 <h1>online 属性</h1>
 <p id="demo"></p>
-<button onclick="func()">click</button>
+<button onclick="updateOnlineStatus()">click</button>
 <script>
     // 检测浏览器是否在线。
     var online1 = navigator.onLine;
     document.getElementById("demo").innerHTML = "浏览器在线：" + online1;
 
-    function func(){
+    function updateOnlineStatus(){
       var online2 = navigator.onLine;
       document.getElementById("demo").innerHTML = "浏览器在线：" + online2;
     }
@@ -3990,7 +3987,7 @@ struct WebComponent {
             this.controller.hasImage().then((data) => {
               console.info('hasImage: ' + data);
             }).catch((error: BusinessError) => {
-              console.error("error: " + error);
+              console.error(`ErrorCode: ${error.code}, Message: ${error.message}`);
             })
           } catch (error) {
             console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
@@ -4504,7 +4501,7 @@ static customizeSchemes(schemes: Array\<WebCustomScheme\>): void
 
 | 参数名   | 类型    | 必填 | 说明                      |
 | -------- | ------- | ---- | -------------------------------------- |
-| schemes | Array\<[WebCustomScheme](./arkts-apis-webview-i.md#webcustomscheme)\> | 是   | 自定义协议配置，最多支持同时配置10个自定义协议。 |
+| schemes | Array\<[WebCustomScheme](./arkts-apis-webview-i.md#webcustomscheme)\> | 是   | 自定义协议配置列表，最多支持10个协议。协议名长度不超过32个字符，仅支持小写字母、数字、点（.）、加号（+）和连字符（-）。 |
 
 **错误码：**
 
@@ -4569,7 +4566,7 @@ static customizeSchemes(schemes: Array\<WebCustomScheme\>, lazyInitWebEngine: bo
 
 | 参数名   | 类型    | 必填 | 说明                      |
 | -------- | ------- | ---- | -------------------------------------- |
-| schemes | Array\<[WebCustomScheme](./arkts-apis-webview-i.md#webcustomscheme)\> | 是   | 自定义协议配置，最多支持同时配置10个自定义协议。 |
+| schemes | Array\<[WebCustomScheme](./arkts-apis-webview-i.md#webcustomscheme)\> | 是   | 自定义协议配置列表，最多支持10个协议。协议名长度不超过32个字符，仅支持小写字母、数字、点（.）、加号（+）和连字符（-）。 |
 | lazyInitWebEngine | boolean | 是 | 表示接口内部是否跳过初始化WebEngine。<br>true表示接口内部跳过初始化WebEngine，并将注册的Schemes暂存，当它真正初始化时，这些Schemes将传递给WebEngine。false表示接口内部自动进行WebEngine初始化。 |
 
 **错误码：**
@@ -4643,7 +4640,7 @@ import { webview } from '@kit.ArkWeb';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { cert } from '@kit.DeviceCertificateKit';
 
-function Uint8ArrayToString(dataArray: Uint8Array) {
+function uint8ArrayToString(dataArray: Uint8Array) {
   let dataString = '';
   for (let i = 0; i < dataArray.length; i++) {
     dataString += String.fromCharCode(dataArray[i]);
@@ -4651,12 +4648,12 @@ function Uint8ArrayToString(dataArray: Uint8Array) {
   return dataString;
 }
 
-function ParseX509CertInfo(x509CertArray: Array<cert.X509Cert>) {
+function parseX509CertInfo(x509CertArray: Array<cert.X509Cert>) {
   let res: string = 'getCertificate success: len = ' + x509CertArray.length;
   for (let i = 0; i < x509CertArray.length; i++) {
     res += ', index = ' + i + ', issuer name = '
-      + Uint8ArrayToString(x509CertArray[i].getIssuerName().data) + ', subject name = '
-      + Uint8ArrayToString(x509CertArray[i].getSubjectName().data) + ', valid start = '
+      + uint8ArrayToString(x509CertArray[i].getIssuerName().data) + ', subject name = '
+      + uint8ArrayToString(x509CertArray[i].getSubjectName().data) + ', valid start = '
       + x509CertArray[i].getNotBeforeTime()
       + ', valid end = ' + x509CertArray[i].getNotAfterTime();
   }
@@ -4712,7 +4709,7 @@ struct Index {
             .onClick(() => {
               try {
                 this.webviewCtl.getCertificate().then((x509CertArray: Array<cert.X509Cert>) => {
-                  this.outputStr = ParseX509CertInfo(x509CertArray);
+                  this.outputStr = parseX509CertInfo(x509CertArray);
                 })
               } catch (error) {
                 this.outputStr = 'getCertificate failed: ' + (error as BusinessError).code + ", errMsg: " + (error as BusinessError).message;
@@ -4734,7 +4731,7 @@ struct Index {
                   if (error) {
                     this.outputStr = 'getCertificate failed: ' + error.code + ", errMsg: " + error.message;
                   } else {
-                    this.outputStr = ParseX509CertInfo(x509CertArray);
+                    this.outputStr = parseX509CertInfo(x509CertArray);
                   }
                 })
               } catch (error) {
@@ -4786,7 +4783,7 @@ getCertificate(callback: AsyncCallback<Array<cert.X509Cert>>): void
 
 | 参数名   | 类型                         | 必填 | 说明                                     |
 | -------- | ---------------------------- | ---- | ---------------------------------------- |
-| callback | AsyncCallback<Array<cert.X509Cert>> | 是   | 通过AsyncCallback异步返回当前网站的X509格式证书。 |
+| callback | AsyncCallback\<Array\<[cert.X509Cert](../apis-device-certificate-kit/js-apis-cert.md#x509cert)\>\> | 是   | 通过回调返回当前网站的X509格式证书数组。 |
 
 **错误码：**
 
@@ -4805,7 +4802,7 @@ import { webview } from '@kit.ArkWeb';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { cert } from '@kit.DeviceCertificateKit';
 
-function Uint8ArrayToString(dataArray: Uint8Array) {
+function uint8ArrayToString(dataArray: Uint8Array) {
   let dataString = '';
   for (let i = 0; i < dataArray.length; i++) {
     dataString += String.fromCharCode(dataArray[i]);
@@ -4813,12 +4810,12 @@ function Uint8ArrayToString(dataArray: Uint8Array) {
   return dataString;
 }
 
-function ParseX509CertInfo(x509CertArray: Array<cert.X509Cert>) {
+function parseX509CertInfo(x509CertArray: Array<cert.X509Cert>) {
   let res: string = 'getCertificate success: len = ' + x509CertArray.length;
   for (let i = 0; i < x509CertArray.length; i++) {
     res += ', index = ' + i + ', issuer name = '
-      + Uint8ArrayToString(x509CertArray[i].getIssuerName().data) + ', subject name = '
-      + Uint8ArrayToString(x509CertArray[i].getSubjectName().data) + ', valid start = '
+      + uint8ArrayToString(x509CertArray[i].getIssuerName().data) + ', subject name = '
+      + uint8ArrayToString(x509CertArray[i].getSubjectName().data) + ', valid start = '
       + x509CertArray[i].getNotBeforeTime()
       + ', valid end = ' + x509CertArray[i].getNotAfterTime();
   }
@@ -4874,7 +4871,7 @@ struct Index {
             .onClick(() => {
               try {
                 this.webviewCtl.getCertificate().then((x509CertArray: Array<cert.X509Cert>) => {
-                  this.outputStr = ParseX509CertInfo(x509CertArray);
+                  this.outputStr = parseX509CertInfo(x509CertArray);
                 })
               } catch (error) {
                 this.outputStr = 'getCertificate failed: ' + (error as BusinessError).code + ", errMsg: " + (error as BusinessError).message;
@@ -4896,7 +4893,7 @@ struct Index {
                   if (error) {
                     this.outputStr = 'getCertificate failed: ' + error.code + ", errMsg: " + error.message;
                   } else {
-                    this.outputStr = ParseX509CertInfo(x509CertArray);
+                    this.outputStr = parseX509CertInfo(x509CertArray);
                   }
                 })
               } catch (error) {
@@ -5008,7 +5005,7 @@ prefetchPage(url: string, additionalHeaders?: Array\<WebHeader>, prefetchOptions
 
 | 参数名             | 类型                             | 必填  | 说明                      |
 | ------------------| --------------------------------| ---- | ------------- |
-| url               | string                          | 是    | 预加载的URL。|
+| url               | string                          | 是    | 预加载的URL。API version 21，URL长度不能超过2048字节。从API version 22开始，URL长度不能超过2 × 1024 × 1024字节。 |
 | additionalHeaders | Array\<[WebHeader](./arkts-apis-webview-i.md#webheader)> | 否    | URL的附加HTTP请求头。<br>默认值： [] |
 | prefetchOptions | [PrefetchOptions](./arkts-apis-webview-PrefetchOptions.md) | 否    | 用来自定义预取行为的相关选项。 <br>两次预取间默认的最小时间间隔为500ms，默认不忽略响应头中的Cache-Control: no-store。|
 
@@ -5079,7 +5076,7 @@ prefetchPage(url: string, additionalHeaders?: Array\<WebHeader>): void
 
 | 参数名             | 类型                             | 必填  | 说明                      |
 | ------------------| --------------------------------| ---- | ------------- |
-| url               | string                          | 是    | 预加载的URL。|
+| url               | string                          | 是    | 预加载的URL。API version 21及以前，URL长度不能超过2048字节。从API version 22开始，URL长度不能超过2 × 1024 × 1024字节。 |
 | additionalHeaders | Array\<[WebHeader](./arkts-apis-webview-i.md#webheader)> | 否    | URL的附加HTTP请求头。<br>默认值： [] |
 
 **错误码：**
@@ -5137,7 +5134,7 @@ static prefetchResource(request: RequestInfo, additionalHeaders?: Array\<WebHead
 | 参数名             | 类型                             |  必填  | 说明                                                              |
 | ------------------| ------------------------------- | ---- | ------------------------------------------------------------------ |
 | request           | [RequestInfo](./arkts-apis-webview-i.md#requestinfo12)   | 是   | 预获取请求的信息。                                                      |
-| additionalHeaders | Array\<[WebHeader](./arkts-apis-webview-i.md#webheader)> | 否   | 预获取请求的附加HTTP请求头。 <br>传入undefined或null会抛出异常错误码401。         |
+| additionalHeaders | Array\<[WebHeader](./arkts-apis-webview-i.md#webheader)> | 否   | 预获取请求的附加HTTP请求头。省略时，不添加自定义请求头。<br>传入undefined或null会抛出异常错误码401。         |
 | cacheKey          | string                          | 否   | 用于后续查询预获取资源缓存的key。仅支持字母和数字，未传入或传入空则取默认值url作为key。<br>传入undefined或null会抛出异常错误码401。 |
 | cacheValidTime    | number                          | 否   | 预获取资源缓存的有效期。<br>取值范围：(0, 2147483647]。<br>默认值：300s。 <br>单位：s。    <br>传入undefined或null会抛出异常错误码401。     |
 
@@ -5192,7 +5189,7 @@ static clearPrefetchedResource(cacheKeyList: Array\<string>): void
 
 | 参数名             | 类型        | 必填  | 说明                                                                       |
 | ------------------| ----------- | ---- | ------------------------------------------------------------------------- |
-| cacheKeyList      | Array\<string>      | 是   | 用于后续查询预获取资源缓存的key。仅支持字母和数字，未传入或传入空则取默认值url作为key。 |
+| cacheKeyList      | Array\<string>      | 是   | 待清除的预获取资源的缓存键列表。每一项应为调用[prefetchResource](#prefetchresource12)时指定的cacheKey。如果当时未指定cacheKey或传入空字符串，请使用对应的请求URL。 |
 
 **示例：**
 
@@ -5243,7 +5240,7 @@ static prepareForPageLoad(url: string, preconnectable: boolean, numSockets: numb
 
 | 参数名          | 类型    |  必填  | 说明                                            |
 | ---------------| ------- | ---- | ------------- |
-| url            | string  | 是   | 预连接的URL。|
+| url            | string  | 是   | 预连接的URL。API version 21及以前，URL长度不能超过2048字节。从API version 22开始，URL长度不能超过2 × 1024 × 1024字节。 |
 | preconnectable | boolean | 是   | 是否进行预连接。如果preconnectable为true，则对URL进行DNS解析，socket建链预连接；如果preconnectable为false，则不做任何预连接操作。|
 | numSockets     | number  | 是   | 要预连接的socket数。socket数目连接需要大于0，最多允许6个连接。|
 
@@ -5290,7 +5287,7 @@ setCustomUserAgent(userAgent: string): void
 >
 > - 当Web组件src未设置URL时，建议先调用setCustomUserAgent方法设置User-Agent，再通过loadUrl加载具体页面。
 >
-> - 默认User-Agent定义与使用场景请参考[User-Agent开发指导](../../web/web-default-userAgent.md)
+> - 默认User-Agent定义与使用场景请参考[User-Agent开发指导](../../web/web-default-userAgent.md)。
 
 **系统能力：**  SystemCapability.Web.Webview.Core
 
@@ -5402,7 +5399,7 @@ startDownload(url: string): void
 
 | 参数名          | 类型    |  必填  | 说明                                            |
 | ---------------| ------- | ---- | ------------- |
-| url      | string  | 是   | 下载地址。 |
+| url      | string  | 是   | 下载地址。API version 21及以前，URL长度不能超过2048字节。从API version 22开始，URL长度不能超过2 × 1024 × 1024字节。 |
 
 **错误码：**
 
@@ -5457,7 +5454,7 @@ getCustomUserAgent(): string
 
 获取自定义用户代理。
 
-默认User-Agent定义与使用场景请参考[User-Agent开发指导](../../web/web-default-userAgent.md)
+默认User-Agent定义与使用场景请参考[User-Agent开发指导](../../web/web-default-userAgent.md)。
 
 **系统能力：**  SystemCapability.Web.Webview.Core
 
@@ -5615,7 +5612,7 @@ struct WebComponent {
 
 static setConnectionTimeout(timeout: number): void
 
-设置网络连接超时时间，使用者可通过Web组件中的onErrorReceive方法获取超时错误码。若未调用该接口则默认超时时间为30秒。
+设置网络连接超时时间，默认为30秒。连接超时时，应用可通过Web组件的[onErrorReceive](./arkts-basic-components-web-events.md#onerrorreceive)回调获取错误码。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -5680,7 +5677,7 @@ static warmupServiceWorker(url: string): void
 
 | 参数名          | 类型    |  必填  | 说明                                            |
 | ---------------| ------- | ---- | ------------- |
-| url            | string  | 是   | 需要预热ServiceWorker的URL。|
+| url            | string  | 是   | 需要预热ServiceWorker的URL。API version 21及以前，URL长度不能超过2048字节。从API version 22开始，URL长度不能超过2 × 1024 × 1024字节。 |
 
 **错误码：**
 
@@ -5696,8 +5693,6 @@ static warmupServiceWorker(url: string): void
 ```ts
 // EntryAbility.ets
 import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
-import { hilog } from '@kit.PerformanceAnalysisKit';
-import { window } from '@kit.ArkUI';
 import { webview } from '@kit.ArkWeb';
 
 export default class EntryAbility extends UIAbility {
@@ -5714,9 +5709,9 @@ export default class EntryAbility extends UIAbility {
 
 enableSafeBrowsing(enable: boolean): void
 
-启用检查网站安全风险的功能，非法和欺诈网站是强制启用的，不能通过此功能禁用。
+设置是否启用检查网站安全风险的功能。其中对非法和欺诈网站的检查是强制启用的，不能通过此功能禁用。当前该接口不生效，调用不会产生任何实际效果。
 
-本功能默认不生效，OpenHarmony只提供恶意网址拦截页WebUI，网址风险检测以及显示WebUI的功能由Vendor实现。推荐在WebContentsObserver中监听跳转[DidStartNavigation](https://gitcode.com/openharmony-tpc/chromium_src/blob/master/content/public/browser/web_contents_observer.h)、[DidRedirectNavigation](https://gitcode.com/openharmony-tpc/chromium_src/blob/master/content/public/browser/web_contents_observer.h)进行检测。
+本功能默认不生效。OpenHarmony只提供恶意网址拦截页WebUI，网址风险检测以及显示WebUI的功能由Vendor实现。推荐在WebContentsObserver中监听跳转[DidStartNavigation](https://gitcode.com/openharmony-tpc/chromium_src/blob/master/content/public/browser/web_contents_observer.h)、[DidRedirectNavigation](https://gitcode.com/openharmony-tpc/chromium_src/blob/master/content/public/browser/web_contents_observer.h)进行检测。
 
 > **说明：**
 > 
@@ -5771,7 +5766,7 @@ struct WebComponent {
 
 isSafeBrowsingEnabled(): boolean
 
-获取当前网页是否启用了检查网站安全风险。
+获取当前网页是否启用了检查网站安全风险。本功能默认不生效，[enableSafeBrowsing](#enablesafebrowsing11)调用不会产生实际效果。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -5809,7 +5804,7 @@ struct WebComponent {
 
 enableIntelligentTrackingPrevention(enable: boolean): void
 
-启用智能防跟踪功能。
+设置是否启用智能防跟踪功能。启用后，如需对特定域名停用智能防跟踪，可通过[addIntelligentTrackingPreventionBypassingList](#addintelligenttrackingpreventionbypassinglist12)添加例外域名。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -6071,7 +6066,7 @@ static getDefaultUserAgent(): string
 
 此接口只允许在UI线程调用。
 
-默认User-Agent定义与使用场景请参考[User-Agent开发指导](../../web/web-default-userAgent.md)
+默认User-Agent定义与使用场景请参考[User-Agent开发指导](../../web/web-default-userAgent.md)。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -6205,7 +6200,7 @@ struct WebComponent {
 
 isAdsBlockEnabled() : boolean
 
-查询广告过滤功能是否开启。
+查询广告过滤功能是否开启。广告过滤功能仅在release包中生效，使用debug包时不生效。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -6260,7 +6255,7 @@ struct WebComponent {
 
 isAdsBlockEnabledForCurPage() : boolean
 
-查询当前网页是否开启广告过滤功能。
+查询当前网页是否开启广告过滤功能。广告过滤功能仅在release包中生效，使用debug包时不生效。
 
 当Web组件使能广告过滤功能后，默认所有页面都是开启广告过滤的，支持通过[addAdsBlockDisallowedList](./arkts-apis-webview-AdsBlockManager.md#addadsblockdisallowedlist12)指定域名禁用广告过滤。
 
@@ -6640,7 +6635,7 @@ getSecurityLevel(): SecurityLevel
 
 | 类型                                | 说明                        |
 | ----------------------------------- | --------------------------- |
-| [SecurityLevel](./arkts-apis-webview-e.md#securitylevel11) | 当前网页的安全级别，具体值为NONE、SECURE、WARNING、DANGEROUS。 |
+| [SecurityLevel](./arkts-apis-webview-e.md#securitylevel11) | 当前网页的安全级别，具体值为NONE（中立）、SECURE（安全）、WARNING（不安全）、DANGEROUS（危险/严重安全问题），枚举值与数字的对应关系见[SecurityLevel](./arkts-apis-webview-e.md#securitylevel11)。 |
 
 **错误码：**
 
@@ -7754,7 +7749,7 @@ precompileJavaScript(url: string, script: string | Uint8Array, cacheOptions: Cac
 | 参数名  | 类型    | 必填 | 说明                  |
 | ------- | ------ | ---- | :-------------------- |
 | url | string | 是   | 本地JavaScript文件对应的网络地址，即业务网页请求该文件的服务器版本时使用的网络地址。网络地址仅支持http或https协议，长度不超过2048。如果该网络地址对应的缓存失效，则业务网页将通过网络请求对应的资源。      |
-| script | string \| Uint8Array | 是   | 本地JavaScript的文本内容。内容不能为空。      |
+| script | string \| Uint8Array | 是   | 待预编译的JavaScript脚本内容，不能为空。使用Uint8Array时，传入脚本文本的字节数据，例如使用UTF-8编码的脚本文本。 |
 | cacheOptions | [CacheOptions](./arkts-apis-webview-i.md#cacheoptions12) | 是   | 用于控制字节码缓存更新。      |
 
 **返回值：**
@@ -8322,7 +8317,7 @@ injectOfflineResources(resourceMaps: Array\<[OfflineResourceMap](./arkts-apis-we
 
 以此方式注入的资源，仅支持通过HTML中的标签加载。如果业务网页中的script标签使用了crossorigin属性，则必须在接口的responseHeaders参数中设置Cross-Origin响应头的值为anonymous或use-credentials。
 
-当调用`webview.WebviewController.SetRenderProcessMode(webview.RenderProcessMode.MULTIPLE)`接口后，应用会启动多渲染进程模式，此接口在此场景下不会生效。
+调用`webview.WebviewController.setRenderProcessMode(webview.RenderProcessMode.MULTIPLE)`接口后，应用会启动多渲染进程模式，此时injectOfflineResources不生效。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -8330,7 +8325,7 @@ injectOfflineResources(resourceMaps: Array\<[OfflineResourceMap](./arkts-apis-we
 
 | 参数名  | 类型    | 必填 | 说明                  |
 | ------- | ------ | ---- | :-------------------- |
-| resourceMaps | Array\<[OfflineResourceMap](./arkts-apis-webview-i.md#offlineresourcemap12)\> | 是   | 本地离线资源配置对象，单次调用最大支持注入30个资源，单个资源最大支持10Mb。      |
+| resourceMaps | Array\<[OfflineResourceMap](./arkts-apis-webview-i.md#offlineresourcemap12)\> | 是   | 本地离线资源配置对象，单次调用最大支持注入30个资源，单个资源的内容不能为空，大小不能超过10MB（10 × 1024 × 1024字节）。      |
 
 **错误码：**
 
@@ -8502,7 +8497,7 @@ injectOfflineResources(resourceMaps: Array\<[OfflineResourceMap](./arkts-apis-we
    export interface ResourceConfig {
      urlList: Array<string>,
      type: webview.OfflineResourceType,
-     responseHeaders: Array<Header>,
+     responseHeaders: Array<webview.WebHeader>,
      localPath: string, // 本地资源存放在rawfile目录下的路径
    }
 
@@ -8595,7 +8590,7 @@ injectOfflineResources(resourceMaps: Array\<[OfflineResourceMap](./arkts-apis-we
 
 static setHostIP(hostName: string, address: string, aliveTime: number): void
 
-设置主机域名解析后的IP地址。
+为指定域名添加DNS缓存记录。应用可在加载网页前调用此接口，指定该域名在缓存有效期内使用的IP地址。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -8605,7 +8600,7 @@ static setHostIP(hostName: string, address: string, aliveTime: number): void
 | --------- | -------- | ---- | ------------------------------------ |
 | hostName  | string   | 是   | 要添加DNS记录的主机域名。            |
 | address   | string   | 是   | 主机域名解析地址（支持IPv4，IPv6）。 |
-| aliveTime | number   | 是   | 缓存有效时间（秒）。                 |
+| aliveTime | number   | 是   | DNS缓存的有效时间，单位为秒，取值为正整数。 |
 
 **错误码：**
 
@@ -8753,7 +8748,7 @@ setUrlTrustList(urlTrustList: string): void
 | -------- | -------- | ---- | ------------------------- |
 | scheme | string   | 否 | 可选参数，不设置即不匹配该项，支持协议：http、https。 |
 | host | string | 是 | 必选参数，精准匹配，即URL的host字段和规则字段完全一致才会放行，可允许同一host多条规则同时生效。 |
-| port | number | 否 | 可选字段，不设置即不匹配该项。 |
+| port | number | 否 | 端口号，取值范围为0到65535。未设置时，不校验端口号。 |
 | path | string | 否 | 可选字段，不设置即不匹配该项，匹配方式为前缀匹配，以"pathA/pathB/pathC"为例：pathA/pathB/pathC三级目录下全部允许访问，其中pathC必须是完整的目录名或者文件名，不允许部分匹配。|
 
 **错误码：**
@@ -8927,7 +8922,7 @@ struct WebComponent {
         function getFile() {
             var file = "file:///data/storage/el1/bundle/entry/resources/resfile/js/script.js";
             var xmlHttpReq = new XMLHttpRequest();
-            xmlHttpReq.onreadystatechange = function(){
+            xmlHttpReq.onreadystatechange = () => {
                 console.info("readyState:" + xmlHttpReq.readyState);
                 console.info("status:" + xmlHttpReq.status);
                 if(xmlHttpReq.readyState == 4){
@@ -8989,8 +8984,6 @@ static enableBackForwardCache(features: BackForwardCacheSupportedFeatures): void
 ```ts
 // EntryAbility.ets
 import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
-import { hilog } from '@kit.PerformanceAnalysisKit';
-import { window } from '@kit.ArkUI';
 import { webview } from '@kit.ArkWeb';
 
 export default class EntryAbility extends UIAbility {
@@ -9011,7 +9004,7 @@ export default class EntryAbility extends UIAbility {
 
 setBackForwardCacheOptions(options: BackForwardCacheOptions): void
 
-可以设置Web组件中前进后退缓存的相关选项。
+可以设置Web组件中前进后退缓存的相关选项。配合[enableBackForwardCache](#enablebackforwardcache12)使用，需先在[initializeWebEngine()](#initializewebengine)之前调用enableBackForwardCache开启前进后退缓存功能，本接口设置的选项方可生效。
 
 **系统能力：**  SystemCapability.Web.Webview.Core
 
@@ -9709,7 +9702,7 @@ static setWebDebuggingAccess(webDebuggingAccess: boolean, port: number): void
 
 设置是否启用无线网页调试功能，默认不开启。
 
-- 当没有指定端口port时，该接口等同于[setWebDebuggingAccess](#setwebdebuggingaccess)接口，ArkWeb会启动一个本地domain socket监听。
+- 当没有指定端口port时（例如直接调用单参数重载[setWebDebuggingAccess](#setwebdebuggingaccess)接口），该接口等同于单参数重载接口，ArkWeb会启动一个本地domain socket监听。
 - 当指定了端口port时，ArkWeb会启动一个tcp socket监听。这时可以无线调试网页。详情请参考[无线调试](../../web/web-debugging-with-devtools.md#无线调试)。
 
 由于小于1024的端口号作为熟知或系统端口，在操作系统上需要特权才能开启，因此port的取值必须大于1024，否则该接口会抛出异常。
@@ -9723,7 +9716,7 @@ static setWebDebuggingAccess(webDebuggingAccess: boolean, port: number): void
 | 参数名              | 类型    | 必填   |  说明 |
 | ------------------ | ------- | ---- | ------------- |
 | webDebuggingAccess | boolean | 是   | 设置是否启用网页调试功能。<br/>true表示开启网页调试功能，false表示关闭网页调试功能。 |
-| port               | number  | 是   | 指定DevTools服务的tcp端口号。如果没有指定port，那么该接口等同于[setWebDebuggingAccess](#setwebdebuggingaccess)接口。<br/>取值范围: (1024, 65535]<br/>如果port的值在区间[0, 1024]内，则会抛出BusinessError异常，错误码为17100023。 |
+| port               | number  | 是   | 指定DevTools服务的tcp端口号。如果没有指定port，那么该接口等同于[setWebDebuggingAccess](#setwebdebuggingaccess)接口。<br/>取值范围：(1024, 65535]<br/>如果port的值在区间[0, 1024]内，则会抛出BusinessError异常，错误码为17100023。 |
 
 
 **错误码：**
@@ -11306,7 +11299,7 @@ getUserAgentMetadata(userAgent: string): UserAgentMetadata
 
 | 类型    | 说明                                     |
 | ------- | --------------------------------------- |
-| UserAgentMetadata | userAgent对应的[UserAgentMetadata](./arkts-apis-webview-UserAgentMetadata.md)。 |
+| [UserAgentMetadata](./arkts-apis-webview-UserAgentMetadata.md) | 指定userAgent的元数据，包括浏览器品牌、版本和操作系统等信息。 |
 
 **示例：**
 
@@ -11334,7 +11327,7 @@ setUrlTrustList(urlTrustList: string, allowOpaqueOrigin: boolean, supportWildcar
 | -------- | -------- | ---- | ------------------------- |
 | scheme | string | 否 | 可选参数，不设置即不匹配该项，支持协议：http、https。 |
 | host | string | 是 | 必选参数。<br/>当supportWildcard为false时，精准匹配，即URL的host字段和规则字段完全一致才会放行，可允许同一host多条规则同时生效。<br/>当supportWildcard为true时，允许使用通配符\*进行任意字符串匹配，匹配规则如下：<br/>1. host以“.”进行分段。<br/>2. 一个通配符\*只能匹配一个段。例如`www.*.com`只能匹配`www.example.com`，不能匹配`www.example1.example2.com`。<br/>3. 可以使用多个通配符匹配多个段。例如`www.*.*`，可以匹配`www.example.com`，不能匹配`www.example1.example2.com`。<br/>4. 通配符只能单独使用，不支持连续多个\*或者与其他的字符串一起使用，例如`**.example.com`，或者`*ww.example.com`是不支持的。<br/>5. 通配符不能用在IP地址的匹配上。例如`127.0.0.*`无法匹配`127.0.0.1`。<br/>6. 如果是非ASCII的host（例如中文域名等），需要提前进行IDN转换。 |
-| port | number | 否 | 可选字段，不设置即不匹配该项。 |
+| port | number | 否 | 端口号，取值范围为0到65535。未设置时，不校验端口号。 |
 | path | string | 否 | 可选字段，不设置即不匹配该项。<br/>当supportWildcard为false时，匹配方式为前缀匹配，以`pathA/pathB/pathC`为例：`pathA/pathB/pathC`三级目录下全部允许访问，其中pathC必须是完整的目录名或者文件名，不支持部分匹配。<br/>当supportWildcard为true时，允许使用通配符\*进行任意字符串匹配，匹配规则如下：<br/>1. path以“/”进行分段。<br/>2. 如果通配符\*不是最后一段，那只能匹配一个段。例如`pathA/*/pathD`，只能匹配`pathA/pathB/pathD`，不能匹配`pathA/pathB/pathC/pathD`。<br/>3. 如果通配符\*是最后一段，则可以匹配后续的多个段。例如`pathA/*`，可以匹配`pathA/pathB`，也可以匹配`pathA/pathB/pathC`；也可以匹配文件类例如`pathA/xxx.txt`。<br/>4. 通配符只能单独使用，不支持多个\*或者与其他的字符串一起使用，例如`**/pathA/pathB`，或者`path*/pathB/pathC`是不支持的。<br/>5. 规则中URL部分需要做URL-encoded转换。 |
 
 **错误码：**
@@ -12477,11 +12470,11 @@ struct WebComponent {
 <script>
 var h5Port;
 var output = document.querySelector('.output');
-window.addEventListener('message', function (event) {
+window.addEventListener('message', (event) => {
     if (event.data === '__init_port__') {
         if (event.ports[0] !== null) {
             h5Port = event.ports[0]; // 1. 保存从应用侧发送过来的端口。
-            h5Port.onmessage = function (event) {
+            h5Port.onmessage = (event) => {
               // 2. 接收ets侧发送过来的消息。
               var msg = 'Got message from ets:';
               var result = event.data;

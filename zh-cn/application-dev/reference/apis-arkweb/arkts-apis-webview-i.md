@@ -43,7 +43,7 @@ Web组件返回的请求/响应头对象。
 
 ## WebCustomScheme
 
-自定义协议配置。
+调用[customizeSchemes](./arkts-apis-webview-WebviewController.md#customizeschemes)注册自定义协议时，使用此对象指定协议名称、跨域请求和安全策略等配置。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -52,16 +52,16 @@ Web组件返回的请求/响应头对象。
 | schemeName     | string    | 否   | 否   | 自定义协议名称。最大长度为32，其字符仅支持小写字母、数字、'.'、'+'、'-'，同时需要以字母开头。不符合上述限制时，该自定义协议配置不生效。        |
 | isSupportCORS  | boolean   | 否   | 否   | 是否支持跨域请求。<br>true表示支持跨域请求，false表示不支持跨域请求。<br>默认值：true。    |
 | isSupportFetch | boolean   | 否   | 否   | 是否支持fetch请求。<br>true表示支持fetch请求，false表示不支持fetch请求。<br>默认值：true。           |
-| isStandard<sup>12+</sup> | boolean   | 否   | 是   | 设置了该选项的scheme是否将作为标准scheme进行处理。标准scheme需要符合RFC 1738第3.1节中定义的URL解析规则以及RFC 3986第6.2节中定义的URL规范化规则。<br>true表示设置了该选项的scheme将作为标准scheme进行处理，false表示设置了该选项的scheme不作为标准scheme进行处理。<br>默认值：true。           |
+| isStandard<sup>12+</sup> | boolean   | 否   | 是   | 设置了该选项的scheme是否将作为标准scheme进行处理。标准scheme需要符合RFC 1738第3.1节中定义的URL解析规则以及RFC 3986第6.2节中定义的URL规范化规则。<br>true表示设置了该选项的scheme将作为标准scheme进行处理，false表示设置了该选项的scheme不作为标准scheme进行处理。<br>默认值：true。<br>当isStandard为true时，不应将isCspBypassing设置为true，否则可能无法按预期绕过CSP检查。           |
 | isLocal<sup>12+</sup> | boolean   | 否   | 是   | 设置了该选项的scheme是否将使用与“file”协议相同的安全规则来处理。<br>true表示设置了该选项的scheme将使用与“file”协议相同的安全规则来处理，false表示设置了该选项的scheme不使用与“file”协议相同的安全规则来处理。<br>默认值：true。           |
 | isDisplayIsolated<sup>12+</sup> | boolean   | 否   | 是   | 设置了该选项的scheme的内容是否只能从相同scheme的其他内容中显示或访问。<br>true表示设置了该选项的scheme的内容只能从相同scheme的其他内容中显示或访问，false表示设置了该选项的scheme的内容允许从其他scheme的内容中显示或访问。<br>默认值：true。           |
-| isSecure<sup>12+</sup> | boolean   | 否   | 是   | 设置了该选项的scheme是否将使用与应用于“https”的安全规则相同的安全规则来处理。true表示设置了该选项的scheme将使用与应用于“https”的安全规则相同的安全规则来处理，false表示设置了该选项的scheme不使用与应用于“https”的安全规则相同的安全规则来处理。<br>默认值：true。           |
-| isCspBypassing<sup>12+</sup> | boolean   | 否   | 是   | 设置了该选项的scheme可以绕过内容安全策略（CSP）检查。<br>true表示设置了该选项的scheme可以绕过内容安全策略（CSP）检查，false表示设置了该选项的scheme不可以绕过内容安全策略（CSP）检查。<br>默认值：true。<br>当设置isStandard为true时，不应设置此值。若此时仍设置isCspBypassing为true，CSP检查绕过的行为可能不符合预期。         |
+| isSecure<sup>12+</sup> | boolean   | 否   | 是   | 是否对该自定义协议应用与HTTPS相同的安全规则。<br>true表示应用，false表示不应用。<br>默认值：true。 |
+| isCspBypassing<sup>12+</sup> | boolean   | 否   | 是   | 是否允许该自定义协议绕过内容安全策略（CSP）检查。<br>true表示允许，false表示不允许。<br>默认值：true。<br>当isStandard为true时，不应设置此项。若仍将isCspBypassing设置为true，可能无法按预期绕过CSP检查。 |
 | isCodeCacheSupported<sup>12+</sup> | boolean   | 否   | 是   | 设置了该选项的scheme的JavaScript资源是否支持生成code cache。<br>true表示设置了该选项的scheme的JavaScript资源支持生成code cache，false表示设置了该选项的scheme的JavaScript资源不支持生成code cache。<br>默认值：false。         |
 
 ## RequestInfo<sup>12+</sup>
 
-Web组件发送的资源请求信息。
+调用[prefetchResource](./arkts-apis-webview-WebviewController.md#prefetchresource12)预获取资源时，用于指定请求URL、请求方法和表单数据。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -69,7 +69,7 @@ Web组件发送的资源请求信息。
 | ---------| ------ | -----|------|--------  |
 | url      | string | 否 | 否 | 请求的链接。    |
 | method   | string | 否 | 否 | 请求的方法。    |
-| formData | string | 否 | 否 | 请求的表单数据。 |
+| formData | string | 否 | 否 | POST请求的表单数据，采用`application/x-www-form-urlencoded`格式，例如`key1=value1&key2=value2`。 |
 
 ## CacheOptions<sup>12+</sup>
 
@@ -107,7 +107,7 @@ Web组件预编译JavaScript生成字节码缓存的配置对象，用于控制�
 
 ## OfflineResourceMap<sup>12+</sup>
 
-本地离线资源配置对象，用于配置将被[injectOfflineResources](./arkts-apis-webview-WebviewController.md#injectofflineresources12)接口注入到内存缓存的本地离线资源的相关信息，内核会根据此信息生成资源缓存，并据此控制缓存的有效期。
+本地离线资源配置。调用[injectOfflineResources](./arkts-apis-webview-WebviewController.md#injectofflineresources12)时，内核根据该配置将资源写入内存缓存，并设置缓存有效期。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -115,8 +115,8 @@ Web组件预编译JavaScript生成字节码缓存的配置对象，用于控制�
 | ----------- | ------ | -----|------|------------------- |
 | urlList | Array\<string\> | 否   | 否   | 本地离线资源对应的网络地址列表，列表的第一项将作为资源的源（Origin），如果仅提供一个网络地址，则使用该地址作为这个资源的源。url仅支持HTTP或HTTPS协议，长度不超过2048。不符合上述限制时，该资源注入失败。      |
 | resource | Uint8Array | 否   | 否   | 本地离线资源的内容。      |
-| responseHeaders | Array\<[WebHeader](#webheader)\> | 否   | 否   | 资源对应的HTTP响应头。其中提供的Cache-Control或Expires响应头将被用于控制资源在内存缓存中的有效期。如果不提供，默认的有效期为86400秒，即1天。其中提供的Content-Type响应头将被用于定义资源的MIMEType，MODULE_JS必须提供有效的MIMEType，其他类型可不提供，无默认值，不符合标准的MIMEType会导致内存缓存失效。如果业务网页中的script标签使用了crossorigin属性，则必须在接口的responseHeaders参数中设置Cross-Origin响应头的值为anonymous或use-credentials，否则可能导致内存缓存失效。      |
-| type | [OfflineResourceType](./arkts-apis-webview-e.md#offlineresourcetype12) | 否   | 否   | 资源的类型，目前仅支持JavaScript、图片和CSS类型的资源。      |
+| responseHeaders | Array\<[WebHeader](#webheader)\> | 否   | 否   | 资源对应的HTTP响应头。<br>Cache-Control或Expires用于控制缓存有效期。两者均未提供时，默认有效期为86400秒（1天）。<br>Content-Type用于指定资源的MIME类型，无默认值。MODULE_JS资源必须提供有效的MIME类型，其他类型的资源可以省略。MIME类型不符合标准会导致内存缓存失效。<br>如果网页中的script标签使用了crossorigin属性，需将Cross-Origin响应头设置为anonymous或use-credentials，否则可能导致内存缓存失效。 |
+| type | [OfflineResourceType](./arkts-apis-webview-e.md#offlineresourcetype12) | 否   | 否   | 资源的类型，目前仅支持JavaScript、图片和CSS类型的资源。类型为MODULE_JS时，必须在responseHeaders中通过Content-Type指定有效的MIME类型。      |
 
 ##  PdfConfiguration<sup>14+</sup>
 
@@ -213,7 +213,7 @@ Web组件预编译JavaScript生成字节码缓存的配置对象，用于控制�
 | ------------- | -------------------------------------- | ---- | ---- | ---------------------------- |
 | icon          | [image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md) | 否   | 否   | 历史页面图标的PixelMap对象。 |
 | historyUrl    | string                                 | 否   | 否   | 历史记录项的url地址。        |
-| historyRawUrl | string                                 | 否   | 否   | 历史记录项的原始url地址。    |
+| historyRawUrl | string                                 | 否   | 否   | 历史记录项的原始URL地址，即导航初始请求的URL（若为空则回退为显示URL）。发生重定向时，historyRawUrl为重定向前的URL，historyUrl为重定向后的URL。 |
 | title         | string                                 | 否   | 否   | 历史记录项的标题。           |
 
 ## MediaInfo<sup>12+</sup>
@@ -251,7 +251,7 @@ Web组件预编译JavaScript生成字节码缓存的配置对象，用于控制�
 
 ## WebHttpCookie<sup>23+</sup>
 
-cookie的相关字段。
+[WebCookieManager.fetchAllCookies](./arkts-apis-webview-WebCookieManager.md#fetchallcookies23)返回的单条Cookie信息，包括名称、值、作用域和过期时间等。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -262,10 +262,10 @@ cookie的相关字段。
 | name | string | 否 | 否 | cookie的名称。 |
 | isSessionCookie | boolean | 否 | 否 | 标记该cookie是否是session cookie。<br>true表示是session cookie，false表示不是session cookie。 |
 | value | string | 否 | 否 | cookie的值。 |
-| path | string | 否 | 否 | cookie的路径。 |
+| path | string | 否 | 否 | Cookie适用的请求路径。例如，`/`表示该Cookie适用于对应域名下的所有路径。 |
 | isHttpOnly | boolean | 否 | 否 | 标记该cookie是否只能通过HTTP请求访问。<br>true表示仅能通过HTTP访问，不能通过JavaScript访问，false表示可以通过JavaScript访问。 |
 | isSecure | boolean | 否 | 否 | 标记该cookie是否只能通过HTTPS发送。<br>true表示仅能通过HTTPS发送，不能通过HTTP发送，false表示可以通过HTTP发送。 |
-| domain | string | 否 | 否 | 指定哪些域名可以访问该cookie。 |
+| domain | string | 否 | 否 | Cookie适用的域名。只有域名匹配的请求才会携带该Cookie。 |
 
 ## WebSiteConfigParams
 

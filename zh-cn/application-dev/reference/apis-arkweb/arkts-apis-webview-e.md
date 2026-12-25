@@ -40,8 +40,8 @@ Web组件使用HTTPDNS的模式。
 | 名称          | 值 | 说明                                      |
 | ------------- | -- |----------------------------------------- |
 | OFF                                  | 0 |不使用HTTPDNS，可以用于撤销之前使用的HTTPDNS配置。|
-| AUTO                                 | 1 |自动模式，用于解析的设定DNS服务器不可用时，可自动回落至系统DNS。|
-| SECURE_ONLY                          | 2 |强制使用设定的HTTPDNS服务器进行域名解析。|
+| AUTO                                 | 1 | 优先使用指定的HTTPDNS服务器解析域名。该服务器不可用时，自动回退到系统DNS。 |
+| SECURE_ONLY                          | 2 | 仅使用指定的HTTPDNS服务器解析域名。该服务器不可用时，域名解析失败，不会回退到系统DNS。 |
 
 ## SecurityLevel<sup>11+</sup>
 
@@ -51,7 +51,7 @@ Web组件使用HTTPDNS的模式。
 
 | 名称          | 值 | 说明                                      |
 | ------------- | -- |----------------------------------------- |
-| NONE          | 0 |页面既不绝对安全，也不是不安全，即是中立。例如，部分scheme非http/https的URL。|
+| NONE          | 0 |页面既非绝对安全，也非不安全，即处于中立状态。例如，部分scheme不是http或https的URL。|
 | SECURE        | 1 |页面安全，页面使用的是HTTPS协议，且使用了信任的证书。|
 | WARNING       | 2 |页面不安全。例如，使用HTTP协议或使用HTTPS协议但使用旧版TLS版本。|
 | DANGEROUS     | 3 |页面不安全。尝试HTTPS并失败、页面未通过身份验证、页面上包含不安全活动内容的HTTPS、恶意软件、网络钓鱼或任何其他可能危险的严重安全问题。 |
@@ -169,23 +169,23 @@ Scroll滚动类型，用于[setScrollable](./arkts-apis-webview-WebviewControlle
 
 | 名称          | 值 | 说明                                      |
 | ------------- | -- |----------------------------------------- |
-| ERROR_UNKNOWN                                  | 0 |未知的错误。|
-| FILE_FAILED | 1 |  常规文件操作失败。|
-| FILE_ACCESS_DENIED | 2 | 没有权限访问文件。|
+| ERROR_UNKNOWN                                  | 0 | 未知的下载错误。请检查下载任务的状态和失败时的日志。 |
+| FILE_FAILED | 1 | 文件操作失败。请检查下载路径是否有效，以及目标文件能否创建或写入。 |
+| FILE_ACCESS_DENIED | 2 | 没有权限访问文件。请选择应用有写入权限的下载目录。 |
 | FILE_NO_SPACE | 3 | 磁盘没有足够的空间。|
 | FILE_NAME_TOO_LONG | 5 | 文件名过长。|
 | FILE_TOO_LARGE | 6 | 文件太大。|
 | FILE_TRANSIENT_ERROR | 10 |  出现了一些临时问题，例如内存不足、文件正在使用以及同时打开的文件过多。|
 | FILE_BLOCKED | 11 |  由于某些本地策略，文件被阻止访问。|
 | FILE_TOO_SHORT | 13 |  当尝试恢复下载时，发现文件不够长，可能该文件已不存在。|
-| FILE_HASH_MISMATCH | 14 |  哈希不匹配。|
+| FILE_HASH_MISMATCH | 14 | 下载文件的哈希值与预期值不一致。请重新下载文件。 |
 | FILE_SAME_AS_SOURCE | 15 |  文件已存在。|
-| NETWORK_FAILED | 20 |  一般网络错误。|
+| NETWORK_FAILED | 20 | 网络请求失败。请检查网络连接和下载URL是否可访问。 |
 | NETWORK_TIMEOUT | 21 | 网络超时。|
 | NETWORK_DISCONNECTED | 22 | 网络断开连接。|
 | NETWORK_SERVER_DOWN | 23 |  服务器关闭。|
 | NETWORK_INVALID_REQUEST | 24 |  无效的网络请求，可能重定向到不支持的方案或无效的URL。|
-| SERVER_FAILED | 30 | 服务器返回了一个一般性错误。|
+| SERVER_FAILED | 30 | 服务器处理下载请求失败。请检查服务器返回的HTTP响应状态码和错误信息。 |
 | SERVER_NO_RANGE | 31 |  服务器不支持范围请求。|
 | SERVER_BAD_CONTENT | 33 |   服务器没有请求的数据。|
 | SERVER_UNAUTHORIZED | 34 |  服务器不允许下载该文件。|
@@ -442,13 +442,13 @@ Web软键盘自动控制模式。
 
 | 名称 | 值 | 说明 |
 | ---- | -- |----------------------------------------- |
-| NONE | 0 | 允许在跨站请求中携带cookie，但必须同时设置secure属性。 |
-| LAX | 1 | 允许特定的跨站请求携带cookie，如某些get请求的导航场景。 |
+| NONE | 0 | 允许在跨站请求中携带cookie，但必须同时设置secure属性；否则该cookie会被拒绝设置，且不会在请求中携带。 |
+| LAX | 1 | 允许在安全请求方法（如GET）的顶级导航跨站请求中携带cookie。 |
 | STRICT | 2 | 禁止在跨站请求中携带cookie。 |
 
 ## UserAgentFormFactor<sup>24+</sup>
 
-用户设备形态。
+用户设备形态，用于通过[UserAgentMetadata.setFormFactors](./arkts-apis-webview-UserAgentMetadata.md#setformfactors)设置请求头Sec-CH-UA-Form-Factor中的设备形态信息。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -513,7 +513,7 @@ WebviewController与Web组件的绑定状态。
 
 页面跳转类型。PageTransition值由两部分组成：
 
-**核心类型**（低字节，取值0-10）：表示导航的主要原因，如LINK、TYPED、AUTO_SUBFRAME、FORM_SUBMIT、RELOAD等。每次导航有且仅有一个核心类型。
+**核心类型**（低字节，本枚举已定义的取值为下表中的0、1、3、4、6、7、8；底层取值范围为0-10）：表示导航的主要原因，如LINK、TYPED、AUTO_SUBFRAME、FORM_SUBMIT、RELOAD等。每次导航有且仅有一个核心类型。
 
 **限定标志**（高位）：表示导航的其他特征，如FORWARD_BACK（前进/后退导航）、FROM_API（API触发）、CLIENT_REDIRECT（JavaScript/meta重定向）等。一次导航可以不携带或携带多个限定标志。
 
