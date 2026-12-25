@@ -176,7 +176,7 @@
 
 | 组件                                                             | 行为                                                                                                                                                         |
 | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [Swiper](../reference/apis-arkui/arkui-ts/ts-container-swiper.md) | forward和backward分别请求切换到下一项或上一项内容；启用[swipeByGroup()](../reference/apis-arkui/arkui-ts/ts-container-swiper.md#displaycount22)时按[displayCount()](../reference/apis-arkui/arkui-ts/ts-container-swiper.md#displaycount22)分组切换，否则按单项切换；`0 <= index < N`时请求切换到指定项。 |
+| [Swiper](../reference/apis-arkui/arkui-ts/ts-container-swiper.md) | forward和backward分别请求切换到下一项或上一项内容；启用[swipeByGroup](../reference/apis-arkui/arkui-ts/ts-container-swiper.md#displaycount22)时按[displayCount](../reference/apis-arkui/arkui-ts/ts-container-swiper.md#displaycount22)分组切换，否则按单项切换；`0 <= index < N`时请求切换到指定项。 |
 
 **参数**
 
