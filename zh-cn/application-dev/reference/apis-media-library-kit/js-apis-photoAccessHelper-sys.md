@@ -4888,7 +4888,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
     let capability : photoAccessHelper.LivePhoto4dCapability = await phAccessHelper.getLivePhoto4dCapability(bundleName);
     console.info(`getLivePhoto4dCapability isGlobalActive: ${capability.isGlobalActive}, supportedLivePhoto4d: ${capability.supportedLivePhoto4d}`);
   } catch (error) {
-    console.error(`failed to getLivePhoto4dCapability error: ${err.code}, ${err.message}`);
+    console.error(`failed to getLivePhoto4dCapability error: ${error.code}, ${error.message}`);
   }
 }
 ```
