@@ -244,13 +244,13 @@ factor各分量的含义与默认值如下表所示，各属性名与[MetallicRo
 | 属性名 | 分量含义 | 默认值 |
 | ---- | ---- | ---- |
 | baseColor | x、y、z为RGB颜色分量，w为透明度（alpha）分量，取值范围均为[0, 1]。 | (1, 1, 1, 1) |
-| normal | x为法线贴图的缩放系数。 | (1, 0, 0, 0) |
+| normal | x为法线贴图的缩放系数，y、z、w未使用。 | (1, 0, 0, 0) |
 | material | y为粗糙度，z为金属度，w为反射度，x未使用，取值范围均为[0, 1]。 | (0, 1, 1, 0.04) |
-| emissive | x、y、z为自发光颜色的RGB分量，w未使用。 | (0, 0, 0, 1) |
-| ambientOcclusion | x为环境光遮蔽强度。 | (1, 0, 0, 0) |
-| clearCoat | x为透明图层强度。 | (0, 0, 0, 0) |
-| clearCoatRoughness | y为透明图层粗糙度。 | (0, 0, 0, 0) |
-| clearCoatNormal | x为透明图层法线贴图的缩放系数。 | (1, 0, 0, 0) |
+| emissive | x、y、z为自发光颜色的RGB分量，w为自发光强度，最终自发光颜色为RGB分量乘以w。 | (0, 0, 0, 1) |
+| ambientOcclusion | x为环境光遮蔽强度，y、z、w未使用。 | (1, 0, 0, 0) |
+| clearCoat | x为透明图层强度，y、z、w未使用。 | (0, 0, 0, 0) |
+| clearCoatRoughness | y为透明图层粗糙度，x、z、w未使用。 | (0, 0, 0, 0) |
+| clearCoatNormal | x为透明图层法线贴图的缩放系数，y、z、w未使用。 | (1, 0, 0, 0) |
 | sheen | x、y、z为光泽颜色的RGB分量，w为光泽粗糙度。 | (0, 0, 0, 0) |
 | specular | x、y、z为高光颜色的RGB分量，w为高光强度。 | (1, 1, 1, 1) |
 
