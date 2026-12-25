@@ -1813,14 +1813,10 @@ let httpRequest = http.createHttp();
 httpRequest.request("EXAMPLE_URL").then(data => {
   const httpResponseCache = http.createHttpResponseCache();
   httpResponseCache.delete((err: BusinessError) => {
-    try {
-      if (err) {
-        console.error('fail: ' + err);
-      } else {
-        console.info('success');
-      }
-    } catch (err) {
-      console.error('error: ' + err);
+    if (err) {
+		 console.error('delete fail:' + JSON.stringify(err));
+	} else {
+		console.info('delete success');
     }
   });
   httpRequest.destroy();
