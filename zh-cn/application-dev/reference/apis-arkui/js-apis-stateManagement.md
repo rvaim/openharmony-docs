@@ -2479,7 +2479,7 @@ struct HeavyComponent {
       placeholder: {
         // id指向经PlaceholderRegister注册的占位模板
         id: 'heavyPlaceholder',
-        // 占位建议尺寸，数字单位为vp
+        // 布局建议尺寸，数字单位为vp
         size: { height: 120 }
       },
       // 3秒内未完成加载时，由框架在后续帧强制加载
