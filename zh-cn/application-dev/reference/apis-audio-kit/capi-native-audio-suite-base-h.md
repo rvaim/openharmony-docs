@@ -39,8 +39,6 @@
 | [OH_AudioSuitePipelineStruct](capi-ohaudiosuite-oh-audiosuitepipelinestruct.md) | OH_AudioSuitePipeline | 声明音频编创管线，用来管理音频编创节点。 |
 | [OH_AudioNodeStruct](capi-ohaudiosuite-oh-audionodestruct.md) | OH_AudioNode | 声明音频编创节点，用于描述音频编创节点实例。 |
 | [OH_AudioNodeBuilderStruct](capi-ohaudiosuite-oh-audionodebuilderstruct.md) | OH_AudioNodeBuilder | 声明音频编创节点的构造器。用于构建[OH_AudioNode](../apis-audio-kit/capi-ohaudiosuite-oh-audionodestruct.md)，配置输入/输出节点数据格式，配置输入节点回调接口。 |
-|<!--DelRow--> [OH_AudioSuite_MetronomeStyleNames](capi-ohaudiosuite-oh-audiosuite-metronomestylenames-sys.md) | OH_AudioSuite_MetronomeStyleNames | 定义节拍器风格名列表。风格名列表通过[OH_AudioSuite_GetSupportedMetronomeStyles()](capi-native-audio-suite-engine-h.md#oh_audiosuite_getsupportedmetronomestyles)获取。<br>**系统接口：** 此接口为系统接口。 |
-|<!--DelRow--> [OH_AudioSuite_ResourceFileInfo](capi-ohaudiosuite-oh-audiosuite-resourcefileinfo-sys.md) | OH_AudioSuite_ResourceFileInfo | 定义待安装的资源文件。<br>**系统接口：** 此接口为系统接口。 |
 
 ### 枚举
 
@@ -61,7 +59,6 @@
 | [OH_AudioSuite_PureVoiceChangeGenderOption](#oh_audiosuite_purevoicechangegenderoption) | OH_AudioSuite_PureVoiceChangeGenderOption | 定义音频编创传统变声效果节点的性别。 |
 | [OH_AudioSuite_PureVoiceChangeType](#oh_audiosuite_purevoicechangetype) | OH_AudioSuite_PureVoiceChangeType | 定义音频编创传统变声效果节点的变声类型。 |
 | [OH_AudioSuite_GeneralVoiceChangeType](#oh_audiosuite_generalvoicechangetype) | OH_AudioSuite_GeneralVoiceChangeType | 定义音频编创通用变声的节点类型。 |
-|<!--DelRow--> [OH_AudioSuite_ResourceType](#oh_audiosuite_resourcetype) | OH_AudioSuite_ResourceType | 定义音频编创节点可安装的资源类型。<br>**系统接口：** 此接口为系统接口。 |
 
 ### 宏定义
 
@@ -69,9 +66,6 @@
 | -- | -- |
 | EQUALIZER_BAND_NUM (10) | 定义均衡器频带数量为10个。<br>**起始版本：** 22 |
 | OH_PURE_VOICE_DEFAULT_PITCH (0.0f) | 使用系统推荐的音调。用于[OH_AudioSuite_PureVoiceChangeOption](capi-ohaudiosuite-oh-audiosuite-purevoicechangeoption.md)。<br>**起始版本：** 23 |
-|<!--DelRow--> OH_AUDIO_SUITE_METRONOME_STYLE_NAME_MAX_LEN 128 | 节拍器风格名的最大长度，包含结束符，单位为字节（Byte）。<br>**起始版本：** 26.1.0<br>**系统接口：** 此接口为系统接口。 |
-|<!--DelRow--> OH_AUDIO_SUITE_METRONOME_STYLE_MAX_COUNT 128 | 节拍器风格的最大数量。<br>**起始版本：** 26.1.0<br>**系统接口：** 此接口为系统接口。 |
-|<!--DelRow--> OH_AUDIO_SUITE_RESOURCE_FILE_NAME_MAX_LEN 256 | 资源文件名的最大长度，包含结束符，单位为字节（Byte）。<br>**起始版本：** 26.1.0<br>**系统接口：** 此接口为系统接口。 |
 
 ### 变量
 
@@ -405,28 +399,5 @@ enum OH_AudioSuite_GeneralVoiceChangeType
 | GENERAL_VOICE_CHANGE_TYPE_SYNTH = 8 | 通用变声效果节点为合成器类型。 |
 | GENERAL_VOICE_CHANGE_TYPE_TRILL = 9 | 通用变声效果节点为颤音类型。 |
 | GENERAL_VOICE_CHANGE_TYPE_WAR = 10 | 通用变声效果节点为战争类型。 |
-
-<!--Del-->
-### OH_AudioSuite_ResourceType
-
-```c
-enum OH_AudioSuite_ResourceType
-```
-
-**描述：**
-
-定义音频编创节点可安装的资源类型。
-
-**系统能力：** SystemCapability.Multimedia.Audio.SuiteEngine
-
-**起始版本：** 26.1.0
-
-**系统接口：** 此接口为系统接口。
-
-| 枚举项 | 描述 |
-| -- | -- |
-| OH_AUDIO_SUITE_RESOURCE_TYPE_METRONOME_DEFAULT = 0 | 节拍器默认风格资源。<br>**起始版本：** 26.1.0 |
-| OH_AUDIO_SUITE_RESOURCE_TYPE_METRONOME_CUSTOM = 1 | 节拍器自定义风格资源。<br>**起始版本：** 26.1.0 |
-<!--DelEnd-->
 
 

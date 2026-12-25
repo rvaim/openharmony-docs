@@ -12,7 +12,7 @@ typedef struct OH_AudioSuite_MetronomeStyleNames {...} OH_AudioSuite_MetronomeSt
 
 ## 概述
 
-定义节拍器风格名列表。风格名列表通过[OH_AudioSuite_GetSupportedMetronomeStyles()](capi-native-audio-suite-engine-h.md#oh_audiosuite_getsupportedmetronomestyles)获取。
+定义节拍器风格名列表。风格名列表通过[OH_AudioSuite_GetSupportedMetronomeStyles()](capi-native-audio-suite-engine-h-sys.md#oh_audiosuite_getsupportedmetronomestyles)获取。
 
 **系统能力：** SystemCapability.Multimedia.Audio.SuiteEngine
 
@@ -22,7 +22,7 @@ typedef struct OH_AudioSuite_MetronomeStyleNames {...} OH_AudioSuite_MetronomeSt
 
 **相关模块：** [OHAudioSuite](capi-ohaudiosuite.md)
 
-**所在头文件：** [native_audio_suite_base.h](capi-native-audio-suite-base-h.md)
+**所在头文件：** [native_audio_suite_base.h（系统接口）](capi-native-audio-suite-base-h-sys.md)
 
 ## 汇总
 

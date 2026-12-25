@@ -12,7 +12,7 @@ typedef struct OH_AudioSuite_ResourceFileInfo {...} OH_AudioSuite_ResourceFileIn
 
 ## 概述
 
-定义待安装的资源文件。
+定义待安装的资源文件信息。
 
 **系统能力：** SystemCapability.Multimedia.Audio.SuiteEngine
 
@@ -22,7 +22,7 @@ typedef struct OH_AudioSuite_ResourceFileInfo {...} OH_AudioSuite_ResourceFileIn
 
 **相关模块：** [OHAudioSuite](capi-ohaudiosuite.md)
 
-**所在头文件：** [native_audio_suite_base.h](capi-native-audio-suite-base-h.md)
+**所在头文件：** [native_audio_suite_base.h（系统接口）](capi-native-audio-suite-base-h-sys.md)
 
 ## 汇总
 
