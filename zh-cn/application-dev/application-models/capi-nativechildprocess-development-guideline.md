@@ -37,7 +37,7 @@ status: active
 
 ## 创建支持IPC通信的Native子进程
 
-从API version 20开始，支持通过[OH_Ability_CreateNativeChildProcessWithConfigs](../reference/apis-ability-kit/capi-native-child-process-h.md#oh_ability_createnativechildprocesswithconfigs)接口异步创建Native子进程，子进程需实现并导出NativeChildProcess_OnConnect和NativeChildProcess_MainProc两个函数。子进程启动后先调用NativeChildProcess_OnConnect获取IPC Stub对象，再调用NativeChildProcess_MainProc移交主线程控制权，该函数返回后子进程随即退出。该方式对[IPC Kit](../ipc/ipc-rpc-overview.md)存在依赖。
+从API版本20开始，支持通过[OH_Ability_CreateNativeChildProcessWithConfigs](../reference/apis-ability-kit/capi-native-child-process-h.md#oh_ability_createnativechildprocesswithconfigs)接口异步创建Native子进程，子进程需实现并导出NativeChildProcess_OnConnect和NativeChildProcess_MainProc两个函数。子进程启动后先调用NativeChildProcess_OnConnect获取IPC Stub对象，再调用NativeChildProcess_MainProc移交主线程控制权，该函数返回后子进程随即退出。该方式对[IPC Kit](../ipc/ipc-rpc-overview.md)存在依赖。
 
 
 1. 添加动态库文件和头文件引用。
@@ -235,7 +235,7 @@ status: active
 
 ## 创建支持参数传递的Native子进程
 
-从API version 20开始，支持通过[OH_Ability_StartNativeChildProcessWithConfigs](../reference/apis-ability-kit/capi-native-child-process-h.md#oh_ability_startnativechildprocesswithconfigs)接口同步创建Native子进程，子进程需实现以[NativeChildProcess_Args](../reference/apis-ability-kit/capi-nativechildprocess-args.md)为参数的入口函数。通过NativeChildProcess_Args传入entryParams字符串和fd列表，入口函数返回后子进程自动退出。
+从API版本20开始，支持通过[OH_Ability_StartNativeChildProcessWithConfigs](../reference/apis-ability-kit/capi-native-child-process-h.md#oh_ability_startnativechildprocesswithconfigs)接口同步创建Native子进程，子进程需实现以[NativeChildProcess_Args](../reference/apis-ability-kit/capi-nativechildprocess-args.md)为参数的入口函数。通过NativeChildProcess_Args传入entryParams字符串和fd列表，入口函数返回后子进程自动退出。
 
 
 1. 添加动态库文件和头文件引用。
@@ -384,7 +384,7 @@ status: active
 
 ## 子进程获取启动参数
 
-从API version 17开始，支持子进程获取启动参数。
+从API版本17开始，支持子进程获取启动参数。
 
 1. 添加动态库文件和头文件引用。
 
@@ -450,7 +450,7 @@ status: active
 
 ## 终止子进程
 
-从API version 22开始，支持根据传入的pid终止当前进程创建的[Native子进程](../application-models/ability-terminology.md#native子进程)或[ArkTS子进程](../application-models/ability-terminology.md#arkts子进程)。
+从API版本22开始，支持根据传入的pid终止当前进程创建的[Native子进程](../application-models/ability-terminology.md#native子进程)或[ArkTS子进程](../application-models/ability-terminology.md#arkts子进程)。
 
 1. 添加动态库文件和头文件引用。
 
@@ -489,7 +489,7 @@ status: active
 
 ## 获取Native子进程退出信息
 
-从API version 20开始，支持父进程通过注册回调函数监听子进程，获取子进程异常退出信息，以便父进程做后续优化处理。这里支持监听的子进程必须为[OH_Ability_StartNativeChildProcess](../reference/apis-ability-kit/capi-native-child-process-h.md#oh_ability_startnativechildprocess)、[OH_Ability_StartNativeChildProcessWithConfigs](../reference/apis-ability-kit/capi-native-child-process-h.md#oh_ability_startnativechildprocesswithconfigs)或[startNativeChildProcess](../reference/apis-ability-kit/js-apis-app-ability-childProcessManager.md#childprocessmanagerstartnativechildprocess13)接口创建的子进程。
+从API版本20开始，支持父进程通过注册回调函数监听子进程，获取子进程异常退出信息，以便父进程做后续优化处理。这里支持监听的子进程必须为[OH_Ability_StartNativeChildProcess](../reference/apis-ability-kit/capi-native-child-process-h.md#oh_ability_startnativechildprocess)、[OH_Ability_StartNativeChildProcessWithConfigs](../reference/apis-ability-kit/capi-native-child-process-h.md#oh_ability_startnativechildprocesswithconfigs)或[startNativeChildProcess](../reference/apis-ability-kit/js-apis-app-ability-childProcessManager.md#childprocessmanagerstartnativechildprocess13)接口创建的子进程。
 
 1. 添加动态库文件和头文件引用。
 
