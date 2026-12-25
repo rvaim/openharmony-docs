@@ -59,6 +59,7 @@ getAllSessionDescriptors(callback: AsyncCallback\<Array\<Readonly\<AVSessionDesc
 
 ```ts 
 import { avSession } from '@kit.AVSessionKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 @Entry 
 @Component 
@@ -69,7 +70,7 @@ struct Index {
     Column() { 
         Text(this.message) 
           .onClick(()=>{ 
-            avSession.getAllSessionDescriptors((descriptors: avSession.AVSessionDescriptor[]) => { 
+            avSession.getAllSessionDescriptors((error: BusinessError, descriptors: avSession.AVSessionDescriptor[]) => { 
                 console.info(`Succeeded in getting all session descriptors, length: ${descriptors.length}`); 
                 if (descriptors.length > 0 ) { 
                     console.info(`Succeeded in getting session descriptor, isActive: ${descriptors[0].isActive}`); 
@@ -269,7 +270,10 @@ getHistoricalSessionDescriptors(maxSize: number, callback: AsyncCallback\<Array\
 **示例：**
 
 ```ts
-avSession.getHistoricalSessionDescriptors(1, (descriptors: avSession.AVSessionDescriptor[]) => { 
+import { avSession } from '@kit.AVSessionKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+avSession.getHistoricalSessionDescriptors(1, (error: BusinessError, descriptors: avSession.AVSessionDescriptor[]) => {
     console.info(`Succeeded in getting historical session descriptors, length: ${descriptors.length}`); 
     if (descriptors.length > 0 ) { 
       console.info(`Succeeded in getting historical session descriptor, isActive: ${descriptors[0].isActive}`); 
@@ -357,7 +361,10 @@ getHistoricalAVQueueInfos(maxSize: number, maxAppSize: number, callback: AsyncCa
 **示例：**
 
 ```ts
-avSession.getHistoricalAVQueueInfos(3, 5, (avQueueInfos: avSession.AVQueueInfo[]) => { 
+import { avSession } from '@kit.AVSessionKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+ 
+avSession.getHistoricalAVQueueInfos(3, 5, (error: BusinessError, avQueueInfos: avSession.AVQueueInfo[]) => {
     console.info(`Succeeded in getting historical AV queue infos, length: ${avQueueInfos.length}`); 
 });
 ```
@@ -397,6 +404,7 @@ createController(sessionId: string, callback: AsyncCallback\<AVSessionController
 
 ```ts
 import { avSession } from '@kit.AVSessionKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 @Entry
 @Component
@@ -410,7 +418,7 @@ struct Index {
             avSession.getAllSessionDescriptors().then((descriptors: avSession.AVSessionDescriptor[]) => {
               console.info(`Succeeded in getting all session descriptors, length: ${descriptors.length}`);
               if (descriptors.length > 0) {
-                avSession.createController(descriptors[0]?.sessionId, (avSessionController: avSession.AVSessionController) => { 
+                avSession.createController(descriptors[0]?.sessionId, (error: BusinessError, avSessionController: avSession.AVSessionController) => { 
                   console.info('Succeeded in creating controller.'); 
                 });
               }
@@ -1235,10 +1243,11 @@ sendSystemAVKeyEvent(event: KeyEvent, callback: AsyncCallback\<void>): void
 **示例：**
 
 ```ts
-import { KeyEvent } from '@kit.InputKit';
+import { Key, KeyEvent } from '@kit.InputKit';
+import { avSession } from '@kit.AVSessionKit';
 
-let keyItem: KeyEvent.Key = {code:0x49, pressedTime:2, deviceId:0};
-let event: KeyEvent.KeyEvent = {id:1, deviceId:0, actionTime:1, screenId:1, windowId:1, action:2, key:keyItem, unicodeChar:0, keys:[keyItem], ctrlKey:false, altKey:false, shiftKey:false, logoKey:false, fnKey:false, capsLock:false, numLock:false, scrollLock:false};
+let keyItem: Key = {code:0x49, pressedTime:2, deviceId:0};
+let event: KeyEvent = {id:1, deviceId:0, actionTime:1, screenId:1, windowId:1, action:2, key:keyItem, unicodeChar:0, keys:[keyItem], ctrlKey:false, altKey:false, shiftKey:false, logoKey:false, fnKey:false, capsLock:false, numLock:false, scrollLock:false};
 
 avSession.sendSystemAVKeyEvent(event, () => {
     console.info('Succeeded in sending system AV key event.');
@@ -1285,10 +1294,11 @@ sendSystemAVKeyEvent(event: KeyEvent): Promise\<void>
 **示例：**
 
 ```ts
-import { KeyEvent } from '@kit.InputKit';
+import { Key, KeyEvent } from '@kit.InputKit';
+import { avSession } from '@kit.AVSessionKit';
 
-let keyItem: KeyEvent.Key = {code:0x49, pressedTime:2, deviceId:0};
-let event: KeyEvent.KeyEvent = {id:1, deviceId:0, actionTime:1, screenId:1, windowId:1, action:2, key:keyItem, unicodeChar:0, keys:[keyItem], ctrlKey:false, altKey:false, shiftKey:false, logoKey:false, fnKey:false, capsLock:false, numLock:false, scrollLock:false};
+let keyItem: Key = {code:0x49, pressedTime:2, deviceId:0};
+let event: KeyEvent = {id:1, deviceId:0, actionTime:1, screenId:1, windowId:1, action:2, key:keyItem, unicodeChar:0, keys:[keyItem], ctrlKey:false, altKey:false, shiftKey:false, logoKey:false, fnKey:false, capsLock:false, numLock:false, scrollLock:false};
 
 avSession.sendSystemAVKeyEvent(event).then(() => {
   console.info('Succeeded in sending system AV key event.');
@@ -1536,7 +1546,7 @@ startCastDeviceDiscovery(filter?: number, drmSchemes?: Array\<string>): Promise\
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------------------- |
 | 202 | Not System App. |
-| 401 |  parameter check failed. 1.Mandatory parameters are left unspecified. 2.Parameter verification failed. |
+| 401 |  parameter check failed. 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. 3.Parameter verification failed. |
 
 **示例：**
 
@@ -1863,6 +1873,7 @@ getAVCastController(sessionId: string, callback: AsyncCallback\<AVCastController
 
 ```ts
 import { avSession } from '@kit.AVSessionKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 @Entry
 @Component
@@ -1874,7 +1885,7 @@ struct Index {
       Text(this.message)
         .onClick(async () => {
           // 获取当前系统中所有session的描述符。
-          let descriptors = await AVSessionManager.getAllSessionDescriptors();
+          let descriptors = await avSession.getAllSessionDescriptors();
           if (descriptors.length === 0) {
             console.error(`No session in system, can not create controller.`);
             return;
@@ -1883,7 +1894,7 @@ struct Index {
           let sessionId = descriptors[0].sessionId;
 
           let avCastController: avSession.AVCastController;
-          avSession.getAVCastController(sessionId, (controller: avSession.AVCastController) => {
+          avSession.getAVCastController(sessionId, (error: BusinessError, controller: avSession.AVCastController) => {
             avCastController = controller;
             console.info('Succeeded in getting AV cast controller.');
           });
@@ -2115,8 +2126,8 @@ startCasting(session: SessionToken, device: OutputDeviceInfo, extraInfo?: ExtraI
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------------------- |
-| 201 | permission denied. |
-| 202 | Not System App. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 6600101  | Session service exception. |
 | 6600108 | Device connecting failed.       |
 
@@ -2503,16 +2514,31 @@ setDisplaySurface(surfaceId: string): Promise\<void>
 
 ```ts
 import { media } from '@kit.MediaKit';
-
+import { avSession } from '@kit.AVSessionKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+ 
 let surfaceID: string = '';
 media.createAVRecorder().then((avRecorder) => {
-  avRecorder.getInputSurface((surfaceId: string) => {
+  avRecorder.getInputSurface(async(error: BusinessError, surfaceId: string) => {
     console.info('Succeeded in getting input surface.');
     surfaceID = surfaceId;
     if (surfaceID) {
+      // 获取当前系统中所有session的描述符。
+      let descriptors = await avSession.getAllSessionDescriptors();
+      if (descriptors.length === 0) {
+        console.error(`No session in system, can not create controller.`);
+        return;
+      }
+      // 取目标session的sessionId创建controller。
+      let sessionId = descriptors[0].sessionId;
+      let avCastController: avSession.AVCastController;
       // 需先通过avSession.getAVCastController获取avCastController实例。
-      avCastController.setDisplaySurface(surfaceID).then(() => {
-        console.info('Succeeded in setting display surface.');
+      avSession.getAVCastController(sessionId, (error: BusinessError, controller: avSession.AVCastController) => {
+        avCastController = controller;
+        console.info('Succeeded in getting AV cast controller.');
+        avCastController.setDisplaySurface(surfaceID).then(() => {
+          console.info('Succeeded in setting display surface.');
+        });
       });
     }
   });
@@ -2550,16 +2576,31 @@ setDisplaySurface(surfaceId: string, callback: AsyncCallback\<void>): void
 
 ```ts
 import { media } from '@kit.MediaKit';
-
+import { avSession } from '@kit.AVSessionKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+ 
 let surfaceID: string = '';
 media.createAVRecorder().then((avRecorder) => {
-  avRecorder.getInputSurface((surfaceId: string) => {
+  avRecorder.getInputSurface(async(error: BusinessError, surfaceId: string) => {
     console.info('Succeeded in getting input surface.');
     surfaceID = surfaceId;
     if (surfaceID) {
+      // 获取当前系统中所有session的描述符。
+      let descriptors = await avSession.getAllSessionDescriptors();
+      if (descriptors.length === 0) {
+        console.error(`No session in system, can not create controller.`);
+        return;
+      }
+      // 取目标session的sessionId创建controller。
+      let sessionId = descriptors[0].sessionId;
+      let avCastController: avSession.AVCastController;
       // 需先通过avSession.getAVCastController获取avCastController实例。
-      avCastController.setDisplaySurface(surfaceID, () => {
+      avSession.getAVCastController(sessionId, (error: BusinessError, controller: avSession.AVCastController) => {
+        avCastController = controller;
+        console.info('Succeeded in getting AV cast controller.');
+        avCastController.setDisplaySurface(surfaceID, () => {
           console.info('Succeeded in setting display surface.');
+        });
       });
     }
   });
@@ -2839,7 +2880,7 @@ avSession.offSystemCommonEvent();
 |isLegacy<sup>13+</sup> | boolean | 否 | 是 | 表示当前设备是否为旧版设备。 true表示是，false表示不是。 <br/>**系统接口：** 此接口为系统接口。<br> **系统能力：** SystemCapability.Multimedia.AVSession.AVCast     |
 |mediumTypes<sup>13+</sup>| number | 否  | 是  |用于发现设备的介质类型。<br>1：蓝牙低功耗（BLE），用于蓝牙设备的发现和连接。 <br> 2：受限应用协议（COAP），用于局域网内的设备发现。<br/>**系统接口：** 此接口为系统接口。<br> **系统能力：**  SystemCapability.Multimedia.AVSession.AVCast        |
 | hiPlayDeviceInfo | [HiPlayDeviceInfo](#hiplaydeviceinfo24) | 否 | 是  | HiPlay设备类型定义。 <br/>**系统接口：** 此接口为系统接口。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统能力：** SystemCapability.Multimedia.AVSession.AVCast<br>**起始版本：** 24  |
-| brMacAddress | string | 否 | 是  | 分布式设备的蓝牙静态MAC地址。仅在分布式设备上报蓝牙MAC时可用。<br/>默认值为空。<br/>**需要权限：** `ohos.permission.USE_BLUETOOTH`<br>**系统接口：** 此接口为系统接口。<br> **系统能力：**  SystemCapability.Multimedia.AVSession.AVCast<br>**起始版本：** 26.1.0    |
+| brMacAddress | string | 否 | 是  | 分布式设备的蓝牙静态MAC地址。仅在分布式设备上报蓝牙MAC时可用。<br/>默认值为空。<br/>**需要权限：** `ohos.permission.USE_BLUETOOTH`<br>**系统接口：** 此接口为系统接口。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br> **系统能力：**  SystemCapability.Multimedia.AVSession.AVCast<br>**起始版本：** 26.1.0    |
 
 ## AVSessionDescriptor
 
@@ -2935,3 +2976,13 @@ HiPlay设备类型定义。
 | 名称                        | 值   | 说明         |
 | --------------------------- | ---- | ----------- |
 | LIVE_VIEW_HIDDEN_WHEN_KEYGUARD      | 'hw_live_view_hidden_when_keyguard'    | 作为[setExtras](arkts-apis-avsession-AVSession.md#setextras10)接口传入的键，值传入bool类型列表，用于通知系统在锁屏时是否隐藏实况窗卡片。 |
+
+## AVSessionController
+
+AVSessionController控制器可查看会话ID，并可完成对会话发送命令及事件，获取会话元数据，播放状态信息等操作。当前页面仅包含本Class的系统接口，其他公开接口参见[AVSessionController](arkts-apis-avsession-AVSessionController.md)。
+ 
+**系统能力：** SystemCapability.Multimedia.AVSession.Core
+ 
+| 名称          | 类型              | 只读 | 可选 | 说明  |
+| --------------| ---------------- | ---------------- | ---------------- |------|
+| userId | number | 是 | 是 | 对应会话所属的userId。取值限定为整数。<br/>**系统接口：** 该接口为系统接口。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br> **系统能力：** SystemCapability.Multimedia.AVSession.Core<br>**起始版本：** 26.0.1 |
