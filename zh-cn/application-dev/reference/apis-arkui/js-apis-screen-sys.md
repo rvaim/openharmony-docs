@@ -6,7 +6,7 @@
 <!--Tester: @LiTongguan2026-->
 <!--Adviser: @ge-yafang-->
 
-本模块提供管理屏幕的一些基础能力，包括获取屏幕对象，监听屏幕变化，创建和销毁虚拟屏幕等。适用于多屏显示管理、投屏应用等场景，可帮助开发者统一管理所有[物理屏](../../displaymanager/display-terminology.md#物理屏)，提升多屏协同体验和显示能力。
+本模块提供管理屏幕的一些基础能力，包括获取屏幕对象，监听屏幕变化，创建和销毁虚拟屏幕等。适用于多屏显示管理、投屏应用等场景，可帮助开发者统一管理所有[物理屏](../../displaymanager/display-terminology.md#physical-screen物理屏)，提升多屏协同体验和显示能力。
 
 > **说明：**
 >
@@ -1627,7 +1627,7 @@ screen.stopExpand(expandScreenIds).then(() => {
 
 ## Screen
 
-[物理屏](../../displaymanager/display-terminology.md#物理屏)屏幕实例。
+[物理屏](../../displaymanager/display-terminology.md#physical-screen物理屏)屏幕实例。
 
 下列API示例中都需先使用[getAllScreens()](#screengetallscreens)、[createVirtualScreen()](#screencreatevirtualscreen)中的任一方法获取到Screen实例，再通过此实例调用对应方法。
 
@@ -1823,7 +1823,7 @@ setOrientation(orientation: Orientation, orientationOptions?: OrientationOptions
 
 **设备行为差异：**
 
-仅支持有线连接的外接显示器作为[扩展屏](../../displaymanager/display-terminology.md#扩展屏)时设置屏幕方向。在其他屏幕上调用，或该外接显示器作为[镜像屏](../../displaymanager/display-terminology.md#镜像屏)时，返回1400001错误码。
+仅支持有线连接的外接显示器作为[扩展屏](../../displaymanager/display-terminology.md#extended-screen扩展屏)时设置屏幕方向。在其他屏幕上调用，或该外接显示器作为[镜像屏](../../displaymanager/display-terminology.md#mirrored-screen镜像屏)时，返回1400001错误码。
 
 **参数：**
 
