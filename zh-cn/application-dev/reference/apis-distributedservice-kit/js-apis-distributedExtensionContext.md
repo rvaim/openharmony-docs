@@ -113,12 +113,17 @@ export default class DistributedExtAbility extends DistributedExtensionAbility {
     let deviceId1: string = '';
     try {
       let dmInstance = distributedDeviceManager.createDeviceManager('ohos.samples.jsHelloWorld');
-      deviceId1 = dmInstance.getLocalDeviceId();
-      const message: string = 'local device id: ' + deviceId1;
+      let deviceInfoList: Array<distributedDeviceManager.DeviceBasicInfo> = dmInstance.getAvailableDeviceListSync();
+      if (deviceInfoList.length === 0) {
+        hilog.info(DOMAIN, TAG, 'no available device');
+        return;
+      }
+      deviceId1 = deviceInfoList[0].networkId;
+      const message: string = 'remote device id: ' + deviceId1;
       hilog.info(DOMAIN, TAG, message);
     } catch (err) {
       let e: BusinessError = err as BusinessError;
-      console.error('getLocalDeviceId errCode:' + e.code + ',errMessage:' + e.message);
+      console.error('getAvailableDeviceListSync errCode:' + e.code + ',errMessage:' + e.message);
     }
     const targetWant:Want = {
       deviceId: deviceId1,
