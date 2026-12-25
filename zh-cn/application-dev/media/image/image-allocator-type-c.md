@@ -252,7 +252,7 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libimage_source.so libimage
        size_t argCount = 1;
        if (napi_get_cb_info(env, info, &argCount, argValue, nullptr, nullptr) != napi_ok || argCount < 1 ||
            argValue[0] == nullptr) {
-           OH_LOG_ERROR(LOG_APP, "CreateImageSource napi_get_cb_info failed!");
+           OH_LOG_ERROR(LOG_APP, "TestStrideWithAllocatorType napi_get_cb_info failed!");
            return GetJsResult(env, IMAGE_BAD_PARAMETER);
        }
        

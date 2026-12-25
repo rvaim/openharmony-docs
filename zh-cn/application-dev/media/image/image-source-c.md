@@ -272,11 +272,11 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libimage_source.so libpixel
          getKey.data = key;
          getKey.size = keySize;
          Image_String getValue = {nullptr, 0};
-         OH_LOG_INFO(LOG_APP, "OH_ImageSourceNative_GetImageProperty key: %{public}s.", getKey.data);
+         OH_LOG_INFO(LOG_APP, "OH_ImageSourceNative_GetImagePropertyWithNull key: %{public}s.", getKey.data);
          Image_ErrorCode errCode = OH_ImageSourceNative_GetImagePropertyWithNull(g_thisImageSource->source,
                                                                                  &getKey, &getValue);
          if (errCode != IMAGE_SUCCESS) {
-             OH_LOG_ERROR(LOG_APP, "OH_ImageSourceNative_GetImageProperty failed, errCode: %{public}d.", errCode);
+             OH_LOG_ERROR(LOG_APP, "OH_ImageSourceNative_GetImagePropertyWithNull failed, errCode: %{public}d.", errCode);
              if (getValue.data != nullptr) {
                  free(getValue.data);
                  getValue.data = nullptr;
