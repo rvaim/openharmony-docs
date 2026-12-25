@@ -52,7 +52,7 @@
 | OH_VideoDecoder_GetInputBuffer<sup>20+</sup> | × | × | × | × | √ | × | × | × |
 | OH_VideoDecoder_QueryOutputBuffer<sup>20+</sup> | × | × | × | × | √ | × | × | × |
 | OH_VideoDecoder_GetOutputBuffer<sup>20+</sup> | × | × | × | × | √ | × | × | × |
-| OH_VideoDecoder_RegisterReclaimCallback(起始版本：26.1.0) | √ | √ | × | × | × | × | × | × |
+| OH_VideoDecoder_RegisterReclaimCallback（起始版本：26.1.0） | √ | √ | × | × | × | × | × | × |
 
 
 ## 汇总
