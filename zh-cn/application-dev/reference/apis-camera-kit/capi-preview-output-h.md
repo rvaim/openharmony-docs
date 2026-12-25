@@ -510,8 +510,8 @@ Camera_ErrorCode OH_PreviewOutput_EnableBandwidthCompression(Camera_PreviewOutpu
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Camera_PreviewOutput](capi-oh-camera-camera-previewoutput.md)* previewOutput | 传递当前要预览带宽压缩使能的预览输出实例。 |
-| bool enabled | 是否使能预览带宽压缩。true表示使能，false表示不使能。 |
+| [Camera_PreviewOutput](capi-oh-camera-camera-previewoutput.md)* previewOutput | 传递当前要启用预览带宽压缩的预览输出实例。 |
+| bool enabled | 是否启用预览带宽压缩。true表示启用，false表示不启用。 |
 
 **返回：**
 
@@ -585,8 +585,8 @@ Camera_ErrorCode OH_PreviewOutput_SetLogViewAssistEnable(Camera_PreviewOutput* p
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Camera_PreviewOutput](capi-oh-camera-camera-previewoutput.md)* previewOutput | 指向当前要使能辅助监看的预览输出实例的指针。 |
-| bool enable | 是否使能预览辅助监看。true表示使能，false表示不使能。 |
+| [Camera_PreviewOutput](capi-oh-camera-camera-previewoutput.md)* previewOutput | 指向当前要启用辅助监看的预览输出实例的指针。 |
+| bool enable | 是否启用预览辅助监看。true表示启用，false表示不启用。 |
 
 **返回：**
 

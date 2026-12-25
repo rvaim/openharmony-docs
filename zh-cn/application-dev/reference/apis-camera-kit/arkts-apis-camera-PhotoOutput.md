@@ -470,7 +470,7 @@ function isMovingPhotoSupported(photoOutput: camera.PhotoOutput): boolean {
 
 enableMovingPhoto(enabled: boolean): void
 
-使能动态照片拍照。
+启用动态照片拍照。
 
 启用动态照片拍照之前，通过[isMovingPhotoSupported](#ismovingphotosupported12)接口查询是否支持动态照片拍摄。
 
@@ -484,7 +484,7 @@ enableMovingPhoto(enabled: boolean): void
 
 | 参数名      | 类型                    | 必填 | 说明                                       |
 | -------- | ---------------------- | ---- | ------------------------------------------ |
-| enabled  | boolean                | 是   | 使能动态照片拍照。true为开启动态照片，false为关闭动态照片。     |
+| enabled  | boolean                | 是   | 是否启用动态照片拍照。true表示启用，false表示不启用。     |
 
 **错误码：**
 
