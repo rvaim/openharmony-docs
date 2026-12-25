@@ -16,8 +16,8 @@
 
 | 约束项 | 说明 |
 | --- | --- |
-| 线程要求 | 注册、注销和事件回调均须在UI主线程上执行，从非UI线程调用注册/注销接口会导致进程终止。 |
-| 数据所有权 | 回调中的json对象由框架创建和持有，仅在本次回调执行期间有效，回调返回后由框架自动销毁。因此，请勿在回调返回后继续使用该对象或其数据，也请勿对其调用[OH_ArkUI_NativeModule_UIJsonWrapperDestroy()](../reference/apis-arkui/capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrapperdestroy)（销毁由框架负责）；需要留存事件数据时，请在回调内完成拷贝。 |
+| 线程要求 | 注册、注销和事件回调均须在UI线程上执行，从非UI线程调用注册/注销接口会导致进程终止。 |
+| 数据所有权 | 回调中的JSON对象由框架创建和持有，仅在本次回调执行期间有效，回调返回后由框架自动销毁。因此，请勿在回调返回后继续使用该对象或其数据，也请勿对其调用[OH_ArkUI_NativeModule_UIJsonWrapperDestroy()](../reference/apis-arkui/capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrapperdestroy)（销毁由框架负责）；需要留存事件数据时，请在回调内完成拷贝。 |
 | eventMask | 仅TAP至TOUCH之间的标志位有效，范围外的位会被忽略；未包含任何有效标志位时接口同步返回[ARKUI_ERROR_CODE_PARAM_INVALID](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)。 |
 | 多观察者 | 同一UI实例可注册多个观察者；使用相同的callback和userData组合重复注册，会创建新的独立观察者并分配新的注册ID。 |
 | 注销纪律 | 观察者不再使用时必须注销；注销后回调不再触发。回调内可以安全注销观察者（包括自身），不会改变当前正在分发的这一批回调。 |
@@ -59,11 +59,11 @@ type取值及对应说明如下。
 | 统一拖拽（Drag） | OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_DRAG | 统一拖拽开始、结束 | 见下方说明 |
 | 原始触摸（Touch） | OH_ARKUI_NATIVEMODULE_UIINFOCOLLECTION_INTERACTION_EVENT_TOUCH | 任意手指按下或抬起 | action、fingerId、point；按下时还携带id |
 
-Tap与Click的区别：Tap对应开发者显式绑定的TapGesture，Click对应组件内置的onClick等点击事件；两者数据结构相同，一次“单击组件”通常只会触发其中一种。Tap、Click、Swipe、LongPress为完成型事件，在交互完成时各上报一次；其中LongPress的action固定为end，并在actualDuration中携带实际按压时长（ms）。Pan、Pinch、Rotation为连续型事件，携带action字段（start、end、cancel）区分交互阶段；Pinch的scale和Rotation的angle仅在end时携带。
-
-统一拖拽（Drag）在开始（action为start）时携带id（拖拽源节点）、point、hostName（所属应用包名）和actualDuration（从按下到开始拖拽的时长，单位为ms）；在结束（action为end）时携带point、dropResult（success或fail）和hostName，仅在拖拽成功时携带id（此次为放置目标节点ID）。
-
-原始触摸（Touch）在事件分发层感知，早于手势识别，且不要求命中任何可交互组件：按下（action为down）时携带命中节点的id，抬起（action为up）时不携带节点ID；触摸取消不会上报给观察者。
+> **说明：**
+>
+> - Tap与Click的区别：Tap对应开发者显式绑定的TapGesture，Click对应组件内置的onClick等点击事件；两者数据结构相同，一次“单击组件”通常只会触发其中一种。Tap、Click、Swipe、LongPress为完成型事件，在交互完成时各上报一次；其中LongPress的action固定为end，并在actualDuration中携带实际按压时长（ms）。Pan、Pinch、Rotation为连续型事件，携带action字段（start、end、cancel）区分交互阶段；Pinch的scale和Rotation的angle仅在end时携带。
+> - 统一拖拽（Drag）在开始（action为start）时携带id（拖拽源节点）、point、hostName（所属应用包名）和actualDuration（从按下到开始拖拽的时长，单位为ms）；在结束（action为end）时携带point、dropResult（success或fail）和hostName，仅在拖拽成功时携带id（此次为放置目标节点ID）。
+> - 原始触摸（Touch）在事件分发层感知，早于手势识别，且不要求命中任何可交互组件：按下（action为down）时携带命中节点的id，抬起（action为up）时不携带节点ID；触摸取消不会上报给观察者。
 
 各事件的JSON示例依次如下（坐标为屏幕物理像素）。
 
@@ -192,7 +192,7 @@ void UnregisterObserverCommand()
 
 注册与注销接口均通过同步返回值报告结果，各取值如下：
 
-- 注册返回值：[ARKUI_ERROR_CODE_NO_ERROR](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)、[ARKUI_ERROR_CODE_PARAM_INVALID](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)（必填指针为空或eventMask未包含任何受支持的标志位）、[ARKUI_ERROR_CODE_UI_CONTEXT_INVALID](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)（UI上下文为空或无效）、[ARKUI_ERROR_CODE_CAPI_INIT_ERROR](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)（Native实现不可用）
-- 注销返回值：[ARKUI_ERROR_CODE_NO_ERROR](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)、[ARKUI_ERROR_CODE_PARAM_INVALID](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)（注册ID无效）、[ARKUI_ERROR_CODE_CAPI_INIT_ERROR](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)
+- 注册返回值：[ARKUI_ERROR_CODE_NO_ERROR](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)、[ARKUI_ERROR_CODE_PARAM_INVALID](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)（必填指针为空或eventMask未包含任何受支持的标志位）、[ARKUI_ERROR_CODE_UI_CONTEXT_INVALID](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)（UI上下文为空或无效）、[ARKUI_ERROR_CODE_CAPI_INIT_ERROR](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)（Native实现不可用）。
+- 注销返回值：[ARKUI_ERROR_CODE_NO_ERROR](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)、[ARKUI_ERROR_CODE_PARAM_INVALID](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)（注册ID无效）、[ARKUI_ERROR_CODE_CAPI_INIT_ERROR](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)。
 
-注册失败时registerID被置为0。CAPI_INIT_ERROR通常意味着当前系统未包含该能力，可确认运行环境的API版本为26.1.0及以上。
+注册失败时registerID被置为0。[ARKUI_ERROR_CODE_CAPI_INIT_ERROR](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)表示当前系统未包含该能力，请确认运行环境的API版本为26.1.0及以上。
