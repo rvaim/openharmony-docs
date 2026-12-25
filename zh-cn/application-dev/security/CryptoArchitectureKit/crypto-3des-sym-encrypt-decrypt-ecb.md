@@ -50,7 +50,7 @@
 
 当前示例以ECB分组模式为例，不需要设置加解密参数IV。
 
-如果使用CBC、CTR、OFB、CFB分组模式，需设置加解密参数IV，请参考[设置加解密参数IV](#设置加解密参数iv)，并确保在生成和初始化Cipher实例时正确设置相关参数。
+如果使用CBC、OFB、CFB分组模式，需设置加解密参数IV，请参考[设置加解密参数IV](#设置加解密参数iv)，并确保在生成和初始化Cipher实例时正确设置相关参数。
 
 - 异步方法示例：
 
@@ -171,7 +171,7 @@
 
 下述示例为CBC分组模式，需要设置加解密参数IV。
 
-如果分组模式为CBC、CTR、OFB、CFB，需要参考如下设置加解密参数IV。ECB不需要设置加解密参数IV。
+如果分组模式为CBC、OFB、CFB，需要参考如下设置加解密参数IV。ECB不需要设置加解密参数IV。
 
   ```ts
   function generateRandom(len: number) {
@@ -181,7 +181,7 @@
   }
 
   function genIvParamsSpec() {
-    let ivBlob = generateRandom(8); // 3DES的 CBC、CFB、OFB、CTR的iv长度为8字节。
+    let ivBlob = generateRandom(8); // 3DES的 CBC、CFB、OFB的iv长度为8字节。
     let ivParamsSpec: cryptoFramework.IvParamsSpec = {
       algName: "IvParamsSpec",
       iv: ivBlob
@@ -191,5 +191,5 @@
   let iv = genIvParamsSpec();
   let cipher = cryptoFramework.createCipher('3DES192|CBC|PKCS7');
   cipher.initSync(cryptoFramework.CryptoMode.DECRYPT_MODE, symKey, iv);
-  // 本段代码只展示CBC、CTR、OFB、CFB分组模式的不同，其他流程请参考开发示例。
+  // 本段代码只展示CBC、OFB、CFB分组模式的不同，其他流程请参考开发示例。
   ```

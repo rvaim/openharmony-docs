@@ -242,7 +242,8 @@ end:
    - 已使用update传入数据，此处data传入null。
    - final输出结果可能为null，访问数据前需先判断结果是否为null。
    > **注意：**
-   > 在CCM模式下，final设置authTag作为解密时的初始化认证信息，需要保存。
+   >
+   > 在CCM模式下，final输出authTag作为解密时的初始化认证信息，需要保存。
 
 6. 使用[OH_CryptoSymCipherParams_Create()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipherparams_create)创建Params，使用[OH_CryptoSymCipherParams_SetParam()](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipherparams_setparam)设置authTag，作为解密的认证信息。
    
