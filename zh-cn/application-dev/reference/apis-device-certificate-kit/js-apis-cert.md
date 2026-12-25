@@ -453,7 +453,7 @@ X.509中定义的GeneralName类型的枚举，这些类型可出现在“使用�
 | ------------ | ------------------------------------------------- | ---- | ---- |--------------------------------------|
 | revocationFlags | Array\<[CertRevocationFlag](#certrevocationflag)> | 否   | 否   | 吊销检查标志。数量范围：[1, 4]。数组必须包含CERT_REVOCATION_CRL_CHECK或CERT_REVOCATION_OCSP_CHECK。|
 | crls | Array\<[X509CRL](#x509crl11)> | 否   | 是   | CRL列表。最大数量：100。 |
-| allowDownloadCrl | boolean | 否   | 是   | 是否允许下载CRL，默认值为false。true：尝试使用证书的CDP扩展下载CRL；false：不尝试下载CRL。 |
+| allowDownloadCrl | boolean | 否   | 是   | 是否允许下载CRL，默认值为false。true：尝试使用证书的CDP扩展下载CRL；false：不尝试下载CRL。<br>如果crls中存在匹配的CRL，则跳过下载。 |
 | ocspResponses | Array\<Uint8Array> | 否   | 是   | OCSP响应数据。预置的OCSP响应数据。最大数量：100。 |
 | allowOcspCheckOnline | boolean | 否   | 是   | 是否允许在线OCSP检查，默认值为false。<br>true：执行在线OCSP检查，即尝试从证书AIA扩展获取OCSP URL并发送请求获取响应；<br>false：不执行在线OCSP检查。 |
 | ocspDigest | [OcspDigest](#ocspdigest) | 否   | 是   | OCSP请求使用的摘要算法，默认值为SHA256。|
@@ -846,7 +846,7 @@ CMS解封装的配置。
 | -----------------------  | ----------------------------- | ---- | ---- |------------------------------------------------------ |
 | keyInfo                  |[PrivateKeyInfo](#privatekeyinfo18)             | 否   | 是   |私钥参数。默认为空。   |
 | cert                     |[X509Cert](#x509cert)                           | 否   | 是   |公钥证书。默认为空。  |
-| encryptedContentData     |Uint8Array                                       | 否   | 是   |加密的内容数据，如果CMS不包含指定数据。默认为空。   |
+| encryptedContentData     |Uint8Array                                       | 否   | 是   |加密的内容数据。如果CMS中不包含内容数据，可以指定该数据。默认为空。   |
 | contentDataFormat        |[CmsContentDataFormat](#cmscontentdataformat18)  | 否   | 是   |内容数据的格式。默认为CmsContentDataFormat.BINARY。   |
 
 ## cert.createX509Cert
@@ -2213,7 +2213,7 @@ cert.createX509Cert(encodingBlob, (error, x509Cert) => {
 
 getSignatureAlgOid() : string
 
-表示获取X.509证书签名算法的对象标识符OID（Object Identifier）。OID是由国际标准组织（ISO）的名称注册机构分配。
+表示获取X.509证书签名算法的对象标识符OID（Object Identifier）。OID是由国际标准化组织（ISO）的名称注册机构分配。
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 

@@ -402,8 +402,8 @@ import { networkSecurity } from '@kit.NetworkKit';
 
 try {
   let result: boolean = networkSecurity.isCleartextPermittedByHostName("xxx");
-  console.info(`isCleartextPermitted Result: ${JSON.stringify(result)}`);
+  console.info(`isCleartextPermittedByHostName Result: ${JSON.stringify(result)}`);
 } catch (error) {
-  console.error(`isCleartextPermitted Error: ${JSON.stringify(error)}`);
+  console.error(`isCleartextPermittedByHostName Error: ${JSON.stringify(error)}`);
 }
 ```

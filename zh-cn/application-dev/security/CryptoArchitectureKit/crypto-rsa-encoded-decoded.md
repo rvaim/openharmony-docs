@@ -47,7 +47,7 @@
       }
       let priPemKey = keyPair.priKey;
       let priString = priPemKey.getEncodedPem('PKCS1', options);
-      console.info('[sync]TestPriKeyPkcs1Encoded priString output: ' + priString);
+      console.info('[sync]getEncodedPem priString output: ' + priString);
     } catch (err) {
       let e: BusinessError = err as BusinessError;
       console.error(`prikeyEncoding failed: errCode: ${e.code}, errMsg: ${e.message}`);

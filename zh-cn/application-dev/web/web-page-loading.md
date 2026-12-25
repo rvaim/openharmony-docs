@@ -65,7 +65,7 @@ Web页面加载失败问题复杂多样，本文详细列举常见问题的排�
 
 ## 使用DevTools工具进行页面内容验证
 跨域错误、ServiceWorker请求失败一般会报ERR_FAILED，如果出现ERR_FAILED需要通过[使用DevTools工具调试前端页面](web-debugging-with-devtools.md)定位具体报错类型（跨域、资源404、JS异常）。
-1. 检查控制台，确认是否存在因MixedContent策略或CORS策略导致的异常，或JS错误等。可参考[解决Web组件本地资源跨域问题](web-cross-origin.md)。为了提高安全性，ArkWeb内核禁止file协议和resource协议访问跨域请求。因此，在使用Web组件加载本地离线资源的时候，Web组件会拦截file协议和resource协议的跨域访问。Web组件无法访问本地跨域资源时，DevTools控制台会显示报错信息：
+1. 检查控制台，确认是否存在因MixedContent策略或CORS策略导致的异常，或JS错误等。可参考[解决Web组件本地资源跨域问题](web-cross-origin.md)。为提高安全性，ArkWeb内核禁止file协议和resource协议的跨域请求，因此使用Web组件加载本地离线资源时，这类跨域访问会被拦截。本地资源因跨域无法访问时，DevTools控制台会显示如下报错信息：
     ```txt
     Access to script at 'xxx' from origin 'xxx' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes:   http, arkweb, data, chrome-extension, chrome, https, chrome-untrusted.
     ```
@@ -287,7 +287,7 @@ Web页面加载失败问题复杂多样，本文详细列举常见问题的排�
 
 | 名称   | 说明                                                       |                       
 | ----   |----------------------------------------------------------|
-| [onErrorReceive](../reference/apis-arkweb/arkts-basic-components-web-events.md#onerrorreceive) | 资源加载失败会上报该回调，比如访问内核不支持的scheme，会报302(UNKNOWN_URL_SCHEME)。 |
+| [onErrorReceive](../reference/apis-arkweb/arkts-basic-components-web-events.md#onerrorreceive) | 资源加载失败会上报该回调，比如访问内核不支持的scheme，会报-302(UNKNOWN_URL_SCHEME)。 |
 | [onHttpErrorReceive](../reference/apis-arkweb/arkts-basic-components-web-events.md#onhttperrorreceive) | 服务器返回HTTP错误码，这类问题通常需要与服务器进行联调。                           | 
 | [onHttpAuthRequest](../reference/apis-arkweb/arkts-basic-components-web-events.md#onhttpauthrequest9) | 服务器返回407需要端侧提供用户名密码认证，如果不正确处理，可能会导致加载异常、白屏。              | 
 | [onClientAuthenticationRequest](../reference/apis-arkweb/arkts-basic-components-web-events.md#onclientauthenticationrequest9) | 服务器向端侧请求证书，如果不正确处理，会导致页面加载异常。                            | 

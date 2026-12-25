@@ -36,8 +36,8 @@ mem-analyzer工具是OpenHarmony资源泄漏日志抓取与分析的命令行工
 certutil -hashfile mem-analyzer-{version}-win64.zip SHA256
 
 # macOS
-shasum -a 256 mem-analyzer-{version}-mac-arm64.tar.gz
-shasum -a 256 mem-analyzer-{version}-mac-x64.tar.gz
+shasum -a 256 mem-analyzer-{version}-mac-arm64.zip
+shasum -a 256 mem-analyzer-{version}-mac-x64.zip
 
 # linux
 shasum -a 256 mem-analyzer-{version}-linux.tar.gz
