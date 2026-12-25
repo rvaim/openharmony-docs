@@ -2617,8 +2617,8 @@ import { connection } from '@kit.NetworkKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 let protocol = connection.ProtocolType.PROTO_TYPE_TCP;
-let local: connection.NetAddress = { address: 'xxx.xxx.x.xxx', family: 1, port: 6666 };
-let remote: connection.NetAddress = { address: 'xxx.xxx.x.xxx', family: 1, port: 8888 };
+let local: connection.NetAddress = { address: '192.168.1.10', family: 1, port: 6666 };
+let remote: connection.NetAddress = { address: '10.0.0.5', family: 1, port: 8888 };
 connection.getConnectOwnerUid(protocol, local, remote).then((uid) => {
   console.info(`Succeeded to get uid: ${uid}`);
 }).catch((error: BusinessError) => {
@@ -2677,8 +2677,8 @@ import { connection } from '@kit.NetworkKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 let protocol = connection.ProtocolType.PROTO_TYPE_TCP;
-let local: connection.NetAddress = { address: 'xxx.xxx.x.xxx', family: 1, port: 6666 };
-let remote: connection.NetAddress = { address: 'xxx.xxx.x.xxx', family: 1, port: 8888 };
+let local: connection.NetAddress = { address: '192.168.1.10', family: 1, port: 6666 };
+let remote: connection.NetAddress = { address: '10.0.0.5', family: 1, port: 8888 };
 try {
   let uid = connection.getConnectOwnerUidSync(protocol, local, remote);
   console.info(`Succeeded to get uid: ${uid}`);
@@ -4031,15 +4031,19 @@ let config: wifiManager.WifiDeviceConfig = {
 };
 // 通过wifiManager.addCandidateConfig获取注册WLAN的networkId。
 wifiManager.addCandidateConfig(config,(error,networkId) => {
- let netConnectionWlan = connection.createNetConnection({
-   netCapabilities: {
-     bearerTypes: [connection.NetBearType.BEARER_WIFI]
-   },
-   bearerPrivateIdentifier: `${networkId}`
- });
- netConnectionWlan.register((error: BusinessError) => {
-   console.error(`Failed to register. Code:${error.code}, message:${error.message}`);
- });
+let wlanNetConnection = connection.createNetConnection({
+	netCapabilities: {
+		bearerTypes: [connection.NetBearType.BEARER_WIFI]
+	},
+	bearerPrivateIdentifier: `${networkId}`
+});
+wlanNetConnection.register((error: BusinessError) => {
+	if (error) {
+		console.error(`Failed to register. Code:${error.code}, message:${error.message}`);
+		return;
+	}
+	console.info('register success');
+	});
 });
 ```
 
