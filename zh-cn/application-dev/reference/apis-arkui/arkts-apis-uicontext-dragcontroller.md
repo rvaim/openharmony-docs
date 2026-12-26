@@ -255,6 +255,8 @@ createDragAction(customArray: Array&lt;CustomBuilder \| DragItemInfo&gt;, dragIn
 
 **示例：**
 
+通过this.getUIContext()获取UIContext，再获取DragController对象创建并启动多对象拖拽。
+
 ```ts
 import { dragController, UIContext } from '@kit.ArkUI';
 import { image } from '@kit.ImageKit';
