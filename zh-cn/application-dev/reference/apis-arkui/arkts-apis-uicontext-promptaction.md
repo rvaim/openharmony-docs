@@ -82,9 +82,7 @@ struct Index {
             this.promptAction.openCustomDialog(this.contentNode, this.baseDialogOptions)
               .then(() => {
                 let topOrder: LevelOrder = this.promptAction.getTopOrder();
-                if (topOrder !== undefined) {
-                  console.info('topOrder: ' + topOrder.getOrder());
-                }
+                console.info('topOrder: ' + topOrder.getOrder());
               })
               .catch((err: BusinessError) => {
                 console.error(`openCustomDialog error code is ${err.code}, message is ${err.message}`);
@@ -162,9 +160,7 @@ struct Index {
             this.promptAction.openCustomDialog(this.contentNode, this.baseDialogOptions)
               .then(() => {
                 let bottomOrder: LevelOrder = this.promptAction.getBottomOrder();
-                if (bottomOrder !== undefined) {
-                  console.info('bottomOrder: ' + bottomOrder.getOrder());
-                }
+                console.info('bottomOrder: ' + bottomOrder.getOrder());
               })
               .catch((err: BusinessError) => {
                 console.error(`openCustomDialog error code is ${err.code}, message is ${err.message}`);
@@ -249,7 +245,7 @@ struct Index {
             let message = (error as BusinessError).message;
             let code = (error as BusinessError).code;
             console.error(`CloseToast error code is ${code}, message is ${message}`);
-          };
+          }
         })
     }.height('100%').width('100%').justifyContent(FlexAlign.Center)
   }
@@ -351,7 +347,7 @@ struct Index {
             let message = (error as BusinessError).message;
             let code = (error as BusinessError).code;
             console.error(`showToast args error code is ${code}, message is ${message}`);
-          };
+          }
         })
     }
     .width('100%')
@@ -441,7 +437,7 @@ struct Index {
             let message = (error as BusinessError).message;
             let code = (error as BusinessError).code;
             console.error(`showDialog args error code is ${code}, message is ${message}`);
-          };
+          }
         })
     }.height('100%').width('100%').justifyContent(FlexAlign.Center)
   }
@@ -591,7 +587,7 @@ struct Index {
             let message = (error as BusinessError).message;
             let code = (error as BusinessError).code;
             console.error(`showActionMenu args error code is ${code}, message is ${message}`);
-          };
+          }
         })
     }.height('100%').width('100%').justifyContent(FlexAlign.Center)
   }
