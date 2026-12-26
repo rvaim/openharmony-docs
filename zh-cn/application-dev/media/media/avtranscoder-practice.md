@@ -230,7 +230,7 @@ status: active
 
 4. 监听转码的complete回调，在转码结束的时候向主线程发送消息。
 
-   <!-- @[transcoderCompleteCallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVTranscoder/AsyncTranscoder/entry/src/main/ets/workers/task.ets) -->
+   <!-- @[transcoderCompleteCallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVTranscoder/AsyncTranscoder/entry/src/main/ets/workers/task.ets) --> 
    ``` TypeScript
    // 转码完成回调函数。
    transcoder.on('complete', async () => {
