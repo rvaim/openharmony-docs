@@ -14,7 +14,7 @@ typedef struct CloudDisk_PathInfo CloudDisk_SyncFolderPath
 
 ## 概述
 
-文件路径信息，用于描述云盘管理接口中涉及的文件路径及其长度。
+文件路径信息，用于描述网盘管理接口中涉及的文件路径及其长度。
 
 **起始版本：** 21
 
