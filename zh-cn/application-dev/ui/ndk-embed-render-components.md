@@ -11,7 +11,7 @@
 
 从API版本26.0.1开始，ArkUI开发框架对基于渲染节点开发的滚动类型组件提供了性能优化方案，开发者可以开启Dvsync开关，提高渲染节点在抛滑场景的流畅度。
 
-从API版本26.1.0开始，ArkUI开发框架提供了接纳节点及补偿浮层位置的能力。当浮层锚点节点与承载它的组件分离，且两者之间存在纯渲染节点时，开发者可以接纳锚点节点，并补偿纯渲染节点树对浮层位置的影响。
+从API版本26.1.0开始，ArkUI开发框架提供了接纳节点并补偿浮层位置的能力。当浮层锚点节点与承载它的组件分离，且两者之间存在纯渲染节点时，开发者可以接纳锚点节点，并补偿纯渲染节点树对浮层位置的影响。
 
 
 - [渲染节点树操作相关的能力](#节点挂载与基础属性设置) ，例如[OH_ArkUI_RenderNodeUtils_AddRenderNode](../reference/apis-arkui/capi-native-render-h.md#oh_arkui_rendernodeutils_addrendernode)、[OH_ArkUI_RenderNodeUtils_AddChild](../reference/apis-arkui/capi-native-render-h.md#oh_arkui_rendernodeutils_addchild)等接口用于编辑渲染节点树的结构。仅类型为ARKUI_NODE_CUSTOM且无其他子节点的自定义节点能够挂载渲染节点，且最多挂载一个渲染节点。即渲染节点以子树形式挂载在类型为ARKUI_NODE_CUSTOM的叶子自定义节点上。
@@ -22,7 +22,7 @@
 
 - [使用Dvsync优化渲染节点性能](#使用dvsync优化渲染节点性能)，参考[OH_ArkUI_NodeUtils_SetUiDvsyncSwitch](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_setuidvsyncswitch)接口打开Dvsync开关，提高抛滑场景下渲染节点的滚动流畅度。Dvsync的原理、功能以及使用限制请参考下文。
 
-- [接纳节点及补偿浮层位置](#接纳节点及补偿浮层位置)，参考[OH_ArkUI_NativeModule_AdoptChildWithPolicy](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nativemodule_adoptchildwithpolicy)及[OH_ArkUI_NativeModule_SetAdoptedChildOverlayPositionCompensation](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nativemodule_setadoptedchildoverlaypositioncompensation)接口，接纳浮层锚点节点并补偿纯渲染节点树对浮层位置的影响。
+- [接纳节点并补偿浮层位置](#接纳节点并补偿浮层位置)，参考[OH_ArkUI_NativeModule_AdoptChildWithPolicy()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nativemodule_adoptchildwithpolicy)及[OH_ArkUI_NativeModule_SetAdoptedChildOverlayPositionCompensation()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nativemodule_setadoptedchildoverlaypositioncompensation)接口，接纳浮层锚点节点并补偿纯渲染节点树对浮层位置的影响。
 
 
 ## 节点挂载与基础属性设置
@@ -173,7 +173,7 @@
    
    ```
 
-## 接纳节点及补偿浮层位置
+## 接纳节点并补偿浮层位置
 
 从API版本26.1.0开始，当浮层锚点节点通过ArkUI节点树与承载它的组件分离，且两者之间存在纯渲染节点时，可以使用[OH_ArkUI_NativeModule_AdoptChildWithPolicy()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nativemodule_adoptchildwithpolicy)接纳锚点节点，并用[OH_ArkUI_NativeModule_SetAdoptedChildOverlayPositionCompensation()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nativemodule_setadoptedchildoverlaypositioncompensation)补偿纯渲染节点树对浮层位置的影响。被接纳节点不能已有父节点。位置补偿接口需要在接纳成功后调用，并且只能与[OH_ARKUI_NATIVE_MODULE_ADOPT_POLICY_OVERLAY_POSITION_FOLLOWS_ADOPT_PARENT_CHAIN](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_adoptpolicy)策略配合使用。
 
@@ -184,9 +184,11 @@ offsetX = Σ (x_i + t_i^x)
 offsetY = Σ (y_i + t_i^y)
 ```
 
-compensationTransform是这些节点完整变换矩阵按渲染节点树层级组合后的结果，包含bounds位置、translate、旋转、缩放、倾斜、透视及pivot对变换的影响。计算矩阵时需将节点位置纳入矩阵，不能只组合旋转和缩放部分。若使用列向量表示点，外层节点矩阵为M0、内层节点矩阵为M1，累计矩阵为M0 × M1 × ... × Mn，即先应用最内层节点矩阵，再向外依次应用各层矩阵。
+compensationTransform是这些节点完整变换矩阵按渲染节点树层级组合后的结果。它包含bounds位置、translate、旋转、缩放、倾斜、透视及pivot对变换的影响。计算矩阵时需将节点位置纳入矩阵，不能只组合旋转和缩放部分。若使用列向量表示点，外层节点矩阵为M0、内层节点矩阵为M1，累计矩阵为`M0 × M1 × ... × Mn`，即先应用最内层节点矩阵，再向外依次应用各层矩阵。
 
-以下示例以三层纯渲染节点为例。为便于演示，三层节点只设置位置和缩放，pivot均为(0, 0)，不设置旋转、倾斜和透视。最外层位置为(10, 20)、缩放为2；中间层位置为(30, 40)、缩放为0.5；最内层位置为(5, 6)、缩放为1。偏移量为三层的位置之和(45, 66)。每层矩阵按T(x, y) × S(sx, sy)构造，累计矩阵按M0 × M1 × M2计算。结果缩放为1，平移为(75, 106)。
+ArkUI_PointF的偏移量单位为px。节点的位置或变换发生变化时，需要重新计算并设置补偿。若接纳链上有多个接纳边界，应针对每个边界分别计算该边界之间纯渲染节点的累计补偿。
+
+以下示例以三层纯渲染节点为例。为便于演示，三层节点只设置位置和缩放，pivot均为(0, 0)，不设置旋转、倾斜和透视。最外层位置为(10, 20)、缩放为2；中间层位置为(30, 40)、缩放为0.5；最内层位置为(5, 6)、缩放为1。偏移量为三层的位置之和(45, 66)。每层矩阵按`T(x, y) × S(sx, sy)`构造，累计矩阵按`M0 × M1 × M2`计算。结果缩放为1，平移为(75, 106)。
 
 <!-- @[Adopt_With_Policy_Node](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NativeRenderNodeSample/entry/src/main/cpp/NativeEntry.cpp) -->
 
@@ -238,8 +240,6 @@ OH_ArkUI_Matrix4_Dispose(middle);
 OH_ArkUI_Matrix4ScaleOptions_Dispose(scale);
 OH_ArkUI_Matrix4TranslationOptions_Dispose(translation);
 ```
-
-ArkUI_PointF的偏移量单位为px。节点的位置或变换发生变化时，需要重新计算并设置补偿。若接纳链上有多个接纳边界，应针对每个边界分别计算该边界之间纯渲染节点的累计补偿。
 
 
 ## 自定义绘制及动画
