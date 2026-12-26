@@ -6,9 +6,7 @@
 <!--Tester: @xiong0104-->
 <!--Adviser: @Brilliantry_Rui-->
 
-## 概述
-
-SVG（Scalable Vector Graphics）是可缩放矢量图形，它是一种基于XML（可扩展标记语言）的图形格式，用于描述二维图形和图像。[Image](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md)组件支持的SVG范围，为SVG1.1规范的部分功能。本文介绍SVG支持的标签以及属性。
+SVG（Scalable Vector Graphics）是可缩放矢量图形，它是一种基于XML（可扩展标记语言）的图形格式，用于描述二维图形和图像。[Image](./ts-basic-components-image.md)组件支持的SVG范围，为SVG1.1规范的部分功能。支持的标签以及属性如下：
 
 ## 基础形状
 
@@ -16,9 +14,9 @@ SVG（Scalable Vector Graphics）是可缩放矢量图形，它是一种基于XM
 
 >  **说明：**
 >
->  基础标签支持[通用属性](../reference/apis-arkui/arkui-js/js-components-svg-common-attributes.md)：id、fill、fill-rule、fill-opacity、stroke、stroke-dasharray、stroke-dashoffset、stroke-opacity、stroke-width、stroke-linecap、stroke-linejoin、stroke-miterlimit、opacity、transform、clip-path、clip-rule，其中默认情况下transform属性仅支持平移。
+>  基础标签支持[通用属性](../arkui-js/js-components-svg-common-attributes.md)：id、fill、fill-rule、fill-opacity、stroke、stroke-dasharray、stroke-dashoffset、stroke-opacity、stroke-width、stroke-linecap、stroke-linejoin、stroke-miterlimit、opacity、transform、clip-path、clip-rule，其中默认情况下transform属性仅支持平移。
 >
->  从API version 21开始，当[Image](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md)组件的[supportSvg2](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md#supportsvg221)属性设置为true时，transform属性支持平移、旋转、缩放、倾斜、矩阵变换，详细请参考[SVG标签解析能力增强](arkts-svg2-capabilities.md)。
+>  从API version 21开始，当[Image](./ts-basic-components-image.md)组件的[supportSvg2](./ts-basic-components-image.md#supportsvg221)属性设置为true时，transform属性支持平移、旋转、缩放、倾斜、矩阵变换，详细请参考[SVG标签解析能力增强](ts-image-svg2-capabilities.md)。
 
 | 元素 | 说明 | 特有属性 |
 | :-------- | :-------- | :-------- |
@@ -123,7 +121,7 @@ struct Index {
 }
 ```
 
-![svg](../reference/apis-arkui/arkui-ts/figures/svg.png)
+![svg](figures/svg.png)
 
 ## 图形效果
 
@@ -133,11 +131,11 @@ struct Index {
 
 | 元素 | 说明 | 特有属性 |
 | :-------- | :-------- | :-------- |
-| \<filter\> | 定义滤镜 | x：滤镜区域x轴偏移分量，默认值为0； <br>y：滤镜区域y轴偏移分量，默认值为0； <br>width：滤镜区域宽； <br>height：滤镜区域高。 <br>**说明**：从API version 21开始，当Image组件的[supportSvg2](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md#supportsvg221)属性设置为true时，默认值参考[filter参数异常时默认效果变更](arkts-svg2-capabilities.md#filter参数异常时默认效果变更)。|
+| \<filter\> | 定义滤镜 | x：滤镜区域x轴偏移分量，默认值为0； <br>y：滤镜区域y轴偏移分量，默认值为0； <br>width：滤镜区域宽； <br>height：滤镜区域高。 <br>**说明**：从API version 21开始，当Image组件的[supportSvg2](./ts-basic-components-image.md#supportsvg221)属性设置为true时，默认值参考[filter参数异常时默认效果变更](ts-image-svg2-capabilities.md#filter参数异常时默认效果变更)。|
 | \<feOffset\> | 定义沿x、y方向偏移距离 | in：滤镜原始输入（仅支持SourceGraphic、SourceAlpha、其它滤镜效果的result）；<br> result：经过滤镜处理之后的输出，可以作为下一个滤镜的输入；<br>dx：x轴方向偏移距离；<br>dy：y轴方向偏移距离。 |
 | \<feGaussianBlur\> | 定义高斯模糊效果 | in：滤镜原始输入（仅支持SourceGraphic、SourceAlpha、其它滤镜效果的result）；<br> result：经过滤镜处理之后的输出，可以作为下一个滤镜的输入；<br>edgemode：边缘模式；<br>stddeviation：标准偏差，控制模糊程度，取值范围：大于等于0。 |
 | \<feBlend\> | 定义两张输入图像混合模式 | in：滤镜原始输入（仅支持SourceGraphic、SourceAlpha、其它滤镜效果的result）；<br> result：经过滤镜处理之后的输出，可以作为下一个滤镜的输入；<br>in2：第二图源（仅支持SourceGraphic、SourceAlpha、其它滤镜效果的result）；<br>mode：混合模式，指定两张图像的混合方式（normal、multiply、screen、darken、lighten）。 |
-| \<feComposite\> | 定义两张输入图像合成方式。当operator为arithmetic时，合成算法为：result = k1 * in * in2 + k2 * in + k3 * in2 + k4；当operator为其他值时，使用对应的[BlendMode](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#blendmode11枚举说明)合成方式。 | in：滤镜原始输入（仅支持SourceGraphic、SourceAlpha、其它滤镜效果的result）；<br>in2：第二图源（仅支持SourceGraphic、SourceAlpha、其它滤镜效果的result）；<br>operator( over \| in \| out \| atop \| xor \| lighter \| arithmetic )：定义两张输入图像的合成方式，非arithmetic值对应[BlendMode](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#blendmode11枚举说明)；<br>k1：arithmetic合成算法中in与in2乘积的系数；<br>k2：arithmetic合成算法中in的系数；<br>k3：arithmetic合成算法中in2的系数；<br>k4：arithmetic合成算法中的常量偏移。 |
+| \<feComposite\> | 定义两张输入图像合成方式。当operator为arithmetic时，合成算法为：result = k1 * in * in2 + k2 * in + k3 * in2 + k4；当operator为其他值时，使用对应的[BlendMode](./ts-universal-attributes-image-effect.md#blendmode11枚举说明)合成方式。 | in：滤镜原始输入（仅支持SourceGraphic、SourceAlpha、其它滤镜效果的result）；<br>in2：第二图源（仅支持SourceGraphic、SourceAlpha、其它滤镜效果的result）；<br>operator( over \| in \| out \| atop \| xor \| lighter \| arithmetic )：定义两张输入图像的合成方式，非arithmetic值对应[BlendMode](./ts-universal-attributes-image-effect.md#blendmode11枚举说明)；<br>k1：arithmetic合成算法中in与in2乘积的系数；<br>k2：arithmetic合成算法中in的系数；<br>k3：arithmetic合成算法中in2的系数；<br>k4：arithmetic合成算法中的常量偏移。 |
 | \<feColorMatrix\> | 基于转换矩阵对颜色进行变换 | in：滤镜原始输入（仅支持SourceGraphic、SourceAlpha、其它滤镜效果的result）；<br> result：经过滤镜处理之后的输出，可以作为下一个滤镜的输入；<br>type：变换类型，matrix表示使用4x5矩阵变换，saturate表示饱和度调整，hueRotate表示色相旋转；<br>values：变换值，随type不同格式不同。 |
 | \<feFlood\> | 定义填充颜色和透明度 | in：滤镜原始输入（仅支持SourceGraphic、SourceAlpha、其它滤镜效果的result）；<br> result：经过滤镜处理之后的输出，可以作为下一个滤镜的输入；<br>flood-color：填充颜色，支持颜色值格式（如#rgb、#rrggbb、rgb()、rgba()等）；<br>flood-opacity：填充透明度。 |
 
@@ -146,7 +144,7 @@ struct Index {
 遮罩标签：\<mask\>
 | 元素 | 说明 | 特有属性 |
 | :-------- | :-------- | :-------- |
-| \<mask\> | 定义遮罩 | x：遮罩区域x轴偏移分量； <br>y：遮罩区域y轴偏移分量； <br>width：遮罩区域宽； <br>height：遮罩区域高。 <br>**说明**：从API version 21开始，当Image组件的[supportSvg2](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md#supportsvg221)属性设置为true时，默认值参考[mask参数异常时默认效果变更](arkts-svg2-capabilities.md#mask参数异常时默认效果变更)。|
+| \<mask\> | 定义遮罩 | x：遮罩区域x轴偏移分量； <br>y：遮罩区域y轴偏移分量； <br>width：遮罩区域宽； <br>height：遮罩区域高。 <br>**说明**：从API version 21开始，当Image组件的[supportSvg2](./ts-basic-components-image.md#supportsvg221)属性设置为true时，默认值参考[mask参数异常时默认效果变更](ts-image-svg2-capabilities.md#mask参数异常时默认效果变更)。|
 
 ### 裁剪
 
@@ -203,7 +201,7 @@ struct Index {
 | 元素 | 说明 | 特有属性 | 通用属性 |
 | :-------- | :-------- | :-------- | :-------- |
 | \<svg\> | 容器，定义一个svg片段 | x：x轴偏移分量；<br> y：y轴偏移分量；<br> width：宽度； <br>height：高度；<br> viewBox：视口大小和位置（定义SVG的可见区域与坐标系比例）。| fill、fill-rule、fill-opacity、stroke、stroke-dasharray、stroke-dashoffset、stroke-opacity、stroke-width、stroke-linecap、stroke-linejoin、stroke-miterlimit、transform |
-| \<g\> | 分组 | width：宽度；<br> height：高度。<br>x：x轴偏移分量；<br>y：y轴偏移分量；可通过transform属性的translate(x, y)实现，参考[SVG标签解析能力增强](arkts-svg2-capabilities.md)。 | fill、fill-rule、fill-opacity、stroke、stroke-dasharray、stroke-dashoffset、stroke-opacity、stroke-width、stroke-linecap、stroke-linejoin、stroke-miterlimit、transform |
+| \<g\> | 分组 | width：宽度；<br> height：高度。<br>x：x轴偏移分量；<br>y：y轴偏移分量；可通过transform属性的translate(x, y)实现，参考[SVG标签解析能力增强](ts-image-svg2-capabilities.md)。 | fill、fill-rule、fill-opacity、stroke、stroke-dasharray、stroke-dashoffset、stroke-opacity、stroke-width、stroke-linecap、stroke-linejoin、stroke-miterlimit、transform |
 | \<use\> | 复用已有元素 | x：x轴偏移分量；<br> y：y轴偏移分量；<br> href：目标元素 | fill、fill-rule、fill-opacity、stroke、stroke-dasharray、stroke-dashoffset、stroke-opacity、stroke-width、stroke-linecap、stroke-linejoin、stroke-miterlimit、transform |
 | \<defs\> | 定义可复用对象 | 无特有属性 | fill、fill-rule、fill-opacity、stroke、stroke-dasharray、stroke-dashoffset、stroke-opacity、stroke-width、stroke-linecap、stroke-linejoin、stroke-miterlimit、transform |
 

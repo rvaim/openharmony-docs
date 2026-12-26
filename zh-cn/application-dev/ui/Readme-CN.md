@@ -166,8 +166,6 @@
     - [管理软键盘](arkts-manage-keyboard.md)<!--RP5--><!--RP5End-->
   - 媒体展示<!--arkts-media-display-->
     - [显示图片 (Image)](arkts-graphics-display.md)
-    - [SVG标签说明](arkts-svg-tags.md)
-    - [SVG标签解析能力增强](arkts-svg2-capabilities.md)
     - [视频播放 (Video)](arkts-common-components-video-player.md)
     - [创建轮播 (Swiper)](arkts-layout-development-create-looping.md)
     - [创建弧形轮播 (ArcSwiper)（圆形屏幕推荐使用）](arkts-layout-development-arcswiper.md)<!--RP14--><!--RP14End-->
