@@ -50,7 +50,7 @@
    @Entry
    @Component
    struct AuthorizeDialogPage {
-     private context: common.Context = getContext(this) as common.Context;
+     private context: common.Context = this.getUIContext().getHostContext() as common.Context;
 
      build() {
        Column() {
@@ -324,7 +324,7 @@
    @Entry
    @Component
    struct UkeyAuthDialogPage {
-     private context: common.Context = getContext(this) as common.Context;
+     private context: common.Context = this.getUIContext().getHostContext() as common.Context;
      /* keyUri为证书凭据的唯一标识符，在第一步中已记录了keyUri，此处仅为示例 */
      private keyUri: string = 'testKeyAlias';
 
