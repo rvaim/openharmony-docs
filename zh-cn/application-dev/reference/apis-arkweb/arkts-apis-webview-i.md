@@ -159,7 +159,7 @@ Web组件预编译JavaScript生成字节码缓存的配置对象，用于控制�
 | 名称 | 类型 | 只读 | 可选 | 说明|
 | ---- | ---- | ---- | ---- |---- |
 | type | [WebHitTestType](./arkts-apis-webview-e.md#webhittesttype) | 否 | 否 | 当前被点击区域的元素类型。|
-| extra | string        | 否 | 否 |点击区域的附加参数信息。若被点击区域为图片或链接，则附加参数信息为其url地址。 |
+| extra | string        | 否 | 否 |点击区域的附加参数信息。若被点击区域为图片或链接，则附加参数信息为其URL地址。 |
 
 ## BlanklessInfo<sup>20+</sup>
 

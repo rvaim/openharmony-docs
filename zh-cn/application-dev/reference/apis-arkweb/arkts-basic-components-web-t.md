@@ -78,7 +78,7 @@ type OnContextMenuHideCallback = () => void
 
 ## OnRenderProcessNotRespondingCallback<sup>12+</sup>
 
-type OnRenderProcessNotRespondingCallback = (data : RenderProcessNotRespondingData) => void
+type OnRenderProcessNotRespondingCallback = (data: RenderProcessNotRespondingData) => void
 
 渲染进程无响应时触发的回调。
 
@@ -495,13 +495,13 @@ AI会话操作结果回调函数类型。用于报告会话创建或执行的结
 
 ## OnInputmethodAttachedCallback
 
-type OnInputmethodAttachedCallback = () => void;
+type OnInputmethodAttachedCallback = () => void
 
 当检测到输入法绑定成功时，会触发此回调。
 
 **起始版本：** 26.0.0
 
-**模型约束：** 此接口仅可在Stage模型下使用
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 

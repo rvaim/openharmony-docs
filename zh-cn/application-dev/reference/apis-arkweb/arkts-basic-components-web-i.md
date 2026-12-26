@@ -463,7 +463,7 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 | -------------- | ---- | ---- | ---- | ---------------------------------------- |
 | isAlert       | boolean                                  | 否 | 否 | true代表请求创建对话框，false代表新标签页。    |
 | isUserTrigger | boolean                                  | 否 | 否 | true代表用户触发，false代表非用户触发。      |
-| targetUrl     | string                                   | 否 | 否 | 目标url。                        |
+| targetUrl     | string                                   | 否 | 否 | 目标URL。                        |
 | handler       | [ControllerHandler](./arkts-basic-components-web-ControllerHandler.md) | 否 | 否 | 用于设置新建窗口的WebviewController实例。 |
 
 ## WindowFeatures<sup>23+</sup>
@@ -489,7 +489,7 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 | -------------- | ---- | ---- | ---- | ---------------------------------------- |
 | isAlert       | boolean                                  | 否 | 否 | true代表请求创建对话框，false代表请求创建新标签页。    |
 | isUserTrigger | boolean                                  | 否 | 否 | true代表用户触发，false代表非用户触发。      |
-| targetUrl     | string                                   | 否 | 否 | 请求的新窗口中需要打开的url。                        |
+| targetUrl     | string                                   | 否 | 否 | 请求的新窗口中需要打开的URL。                        |
 | handler       | [ControllerHandler](./arkts-basic-components-web-ControllerHandler.md) | 否 | 否 | 用于设置新建窗口的WebviewController实例。 |
 | windowFeatures | [WindowFeatures](./arkts-basic-components-web-i.md#windowfeatures23)                                | 否 | 否 | 网页请求创建的新窗口特征信息。 |
 | navigationPolicy | [NavigationPolicy](./arkts-basic-components-web-e.md#navigationpolicy23)                            | 否 | 否 | 网页请求用户创建新窗口时的窗口打开方式。 |

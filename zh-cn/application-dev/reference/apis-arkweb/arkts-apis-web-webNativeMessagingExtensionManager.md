@@ -261,7 +261,7 @@ connectNative(context: UIAbilityContext, want: Want, callback: WebExtensionConne
 
 | 错误码ID | 错误信息 |
 |----------|----------|
-| 801 | Capability not supported. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 
 **示例:**
 ```ts
@@ -336,8 +336,8 @@ disconnectNative(connectionId: number): Promise&lt;void&gt;
 
 | 错误码ID | 错误信息 |
 |----------|----------|
-| 201 | Permission verification failed. |
-| 801 | Capability not supported. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 16000011 | The context does not exist. |
 | 16000050 | Internal error. Possible causes: 1. Failed to connect to the system service; 2. The system service failed to communicate with dependency module. |
 
