@@ -2347,7 +2347,6 @@ addPrinter(printerName: string, uri: string, ppdName?: string, options?: string)
 | 错误码ID | 错误信息                                    |
 | -------- | ------------------------------------------- |
 | 201 | the application does not have permission to call this function. |
-| 13100003 | Add the printer to system failed. |
 
 **示例：**
 
