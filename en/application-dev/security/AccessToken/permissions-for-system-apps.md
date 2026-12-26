@@ -9169,6 +9169,20 @@ Allows an application to mount the media library sandbox within appspawn.
 **Supported devices**: wearables | TVs | tablets | phones | PCs/2-in-1 devices | cars | lite wearables | smartlocks | routers
 
 **Since**: 26.0.1
+ 
+## ohos.permission.START_CALL_AI_SERVICE
+ 
+Allows a system application to start the CallAIService.
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: tablets | phones
+ 
+**Since**: 26.0.0
 
 ## ohos.permission.MUTE_VOIP_CAPTURE
 
