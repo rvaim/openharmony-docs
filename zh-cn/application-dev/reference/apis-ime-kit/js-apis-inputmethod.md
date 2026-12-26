@@ -3789,7 +3789,7 @@ controller.offSetPreviewTextWithStyle();
 
 on(type: 'setPreviewText', callback: SetPreviewTextCallback): void
 
-订阅输入法应用操作文本预览内容的事件。使用callback异步回调。
+订阅输入法应用操作文本预览内容的事件。使用callback异步回调。当输入法应用调用[setPreviewText()](#setpreviewtext12)或[setPreviewTextSync()](#setpreviewtextsync12)设置预上屏文本时触发回调。回调接收预上屏文本内容和范围，应用需在编辑框中显示该预上屏文本。
 
 > **说明：**
 > 
