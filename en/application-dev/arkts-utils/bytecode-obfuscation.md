@@ -386,7 +386,7 @@ If this option is configured, the console.* statements in the following scenario
     <!-- @[optionExample_removeLog2](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSCompilationToolchain/ArkGuardForBytecodeObfuscation/ArkGuardBytecodeObfuscation/entry/src/main/ets/bytecodeobfuscation/BytecodeObfuscation.ts) -->    
     
     ``` TypeScript
-    console.info("in tolevel");
+    console.info("in toplevel");
     ```
 
 2. Calls within a code block.
