@@ -197,7 +197,7 @@ constructor(buffer: ArrayBuffer, byteOffset?: number, length?: number)
 ```ts
 let uint8ClampedArray: collections.Uint8ClampedArray = collections.Uint8ClampedArray.from([1, 2, 3, 4, 5, 6]);
 console.info(`byteLength: ${uint8ClampedArray.buffer.byteLength}`); // byteLength: 6
-// 从uint8ClampedArray对应buffer第1个字节开始，长度为5，uint8ClampedArray1和uint8ClampedArray共享内存
+// 从uint8ClampedArray对应buffer第2个字节开始，长度为5，uint8ClampedArray1和uint8ClampedArray共享内存
 let uint8ClampedArray1: collections.Uint8ClampedArray = new collections.Uint8ClampedArray(uint8ClampedArray.buffer, 1, 5);
 console.info(`[${uint8ClampedArray1}]`); // [2, 3, 4, 5, 6]
 ```
@@ -401,7 +401,7 @@ toLocaleString(): string
 **示例：**
 
 ```ts
-// 当前应用所在系统为法国地区
+// 当前应用所在系统为美国地区
 let array = new collections.Uint8ClampedArray([100, 110, 120]);
 let stringArray = array.toLocaleString();
 console.info(stringArray); // 预期输出：100,110,120
@@ -756,7 +756,7 @@ array.indexOf(9, -2); // 2
 
 lastIndexOf(searchElement: number, fromIndex?: number): number
 
-返回ArkTS Uint8ClampedArray实例中最后一次出现searchElement的索引，如果对象不包含，则为-1。
+返回ArkTS Uint8ClampedArray实例中最后一次出现searchElement的索引，如果不存在，则返回-1。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 

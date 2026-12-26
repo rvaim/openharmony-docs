@@ -90,7 +90,7 @@ class SharedClass {
 }
 let sObj = new SharedClass();
 const myMap1: collections.Map<number, SharedClass> = new collections.Map<number, SharedClass>([[1, sObj]]);
-// Type arguments of generic "Sendable" type must be a "Sendable" data type (arkts-sendable-generic-types)
+// 编译报错：Type arguments of generic "Sendable" type must be a "Sendable" data type (arkts-sendable-generic-types)
 let obj = new Object();
 const myMap2: collections.Map<number, Object> = new collections.Map<number, Object>([[1, obj]]);
 ```
@@ -129,8 +129,8 @@ const mapper = new Map([
 ]);
 // 通过标准Map的entries()方法获取迭代器，构造ArkTS Map对象
 let newMap = new collections.Map<string, string>(mapper.entries());
-console.info(newMap.get("1")); // Expected output: a
-console.info(newMap.get("2")); // Expected output: b
+console.info(newMap.get("1")); // 预期输出： a
+console.info(newMap.get("2")); // 预期输出： b
 ```
 
 
@@ -169,9 +169,9 @@ const myMap = new collections.Map<number, string>([
 ]);
 // 调用entries()方法，返回包含Map中每个元素[key, value]对的迭代器
 const iterator = myMap.entries();
-// Expected output: 0, foo
+// 预期输出： 0, foo
 console.info(iterator.next().value);
-// Expected output: 1, bar
+// 预期输出： 1, bar
 console.info(iterator.next().value);
 ```
 
@@ -192,7 +192,7 @@ for (const entry of entriesIter) {
     myMap.delete(entry[0]);
   }
 }
-// Expected output: 2
+// 预期输出： 2
 console.info("size:" + myMap.size);
 ```
 
@@ -230,9 +230,9 @@ const myMap = new collections.Map<number, string>([
 ]);
 // 调用keys()方法，返回包含Map中所有键的迭代器
 const iterator = myMap.keys();
-// Expected output: 0
+// 预期输出： 0
 console.info(iterator.next().value);
-// Expected output: 1
+// 预期输出： 1
 console.info(iterator.next().value);
 ```
 
@@ -270,9 +270,9 @@ const myMap = new collections.Map<number, string>([
 ]);
 // 调用values()方法，返回包含Map中所有值的迭代器
 const iterator = myMap.values();
-// Expected output: "foo"
+// 预期输出： "foo"
 console.info(iterator.next().value);
-// Expected output: "bar"
+// 预期输出： "bar"
 console.info(iterator.next().value);
 ```
 
@@ -302,11 +302,11 @@ const myMap = new collections.Map<number, string>([
   [0, "foo"],
   [1, "bar"]
 ]);
-// Expected output: 2
+// 预期输出： 2
 console.info("size:" + myMap.size);
 // 调用clear()方法，删除Map中的所有元素
 myMap.clear();
-// Expected output: 0
+// 预期输出： 0
 console.info("size:" + myMap.size);
 ```
 
@@ -349,13 +349,13 @@ const myMap = new collections.Map<string, string>([
   ["hello", "world"]
 ]);
 // 删除Map中的指定键
-// Expected result: true
+// 预期输出： true
 console.info("result:" + myMap.delete("hello"));
 // 判断键是否仍存在
-// Expected result: false
+// 预期输出： false
 console.info("result:" + myMap.has("hello"));
 // 再次删除已删除的键
-// Expected result: false
+// 预期输出： false
 console.info("result:" + myMap.delete("hello"));
 ```
 
@@ -377,9 +377,9 @@ forEach(callbackFn: (value: V, key: K, map: Map<K, V>) => void): void
 callbackFn的参数说明：
 | 参数名 | 类型            | 必填 | 说明                         |
 | ------ | --------------- | ---- | ---------------------------- |
-| value  | V               | 否   | 当前遍历到的元素键值对的值。 |
-| key    | K               | 否   | 当前遍历到的元素键值对的键。 |
-| map    | Map&lt;K, V&gt; | 否   | 当前Map实例对象。            |
+| value  | V               | 是   | 当前遍历到的元素键值对的值。 |
+| key    | K               | 是   | 当前遍历到的元素键值对的键。 |
+| map    | Map&lt;K, V&gt; | 是   | 当前Map实例对象。            |
 
 **错误码：**
 
@@ -412,7 +412,7 @@ new collections.Map<string, number>([
   ["bar", 1],
   ["baz", 2],
 ]).forEach((value, key, map) => {
-  // Throw exception `Concurrent modification error.`
+  // 抛出异常：`Concurrent modification error.`（并发修改错误）
   map.delete(key);
 });
 ```
@@ -453,9 +453,9 @@ get(key: K): V | undefined
 const myMap = new collections.Map<string, string>([
   ["hello", "world"],
 ]);
-// Expected output: "world"
+// 预期输出： "world"
 console.info(myMap.get("hello"));
-// Expected output: undefined
+// 预期输出： undefined
 console.info(myMap.get("hel"));
 ```
 
@@ -497,9 +497,9 @@ const myMap = new collections.Map<string, string>([
   ["hello", "world"],
 ]);
 // 判断Map中是否存在指定键
-// Expected output: true
+// 预期输出： true
 console.info("result:" + myMap.has("hello"));
-// Expected output: false
+// 预期输出： false
 console.info("result:" + myMap.has("world"));
 ```
 
@@ -548,7 +548,7 @@ myMap.set("foo", "bar");
 // 反例：
 let obj = new Object();
 const myMap: collections.Map<string, Object> = new collections.Map<string, Object>();
-// Type arguments of generic "Sendable" type must be a "Sendable" data type (arkts-sendable-generic-types)
+// 编译报错：Type arguments of generic "Sendable" type must be a "Sendable" data type (arkts-sendable-generic-types)
 myMap.set("foo", obj);
 ```
 

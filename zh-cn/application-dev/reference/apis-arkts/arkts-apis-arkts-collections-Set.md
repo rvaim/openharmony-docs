@@ -84,7 +84,7 @@ class SharedClass {
 
 let sObj = new SharedClass();
 const mySet1: collections.Set<number|SharedClass> = new collections.Set<number|SharedClass>([1, sObj]);
-// Type arguments of generic "Sendable" type must be a "Sendable" data type (arkts-sendable-generic-types)
+// 编译报错：Type arguments of generic "Sendable" type must be a "Sendable" data type (arkts-sendable-generic-types)
 let obj = new Object();
 const mySet2: collections.Set<number|SharedClass> = new collections.Set<number|Object>([1, obj]);
 ```
@@ -122,8 +122,8 @@ const mapper = new Map([
 ]);
 // 通过标准Map的values()方法获取迭代器，构造ArkTS Set对象
 let newSet = new collections.Set<string>(mapper.values());
-console.info(`has a: ${newSet.has("a")}`); // Expected output: has a: true
-console.info(`has b: ${newSet.has("b")}`); // Expected output: has b: true
+console.info(`has a: ${newSet.has("a")}`); // 预期输出： has a: true
+console.info(`has b: ${newSet.has("b")}`); // 预期输出： has b: true
 ```
 
 ## entries
@@ -157,9 +157,9 @@ entries(): IterableIterator<[T, T]>
 const mySet = new collections.Set<number>([0, 1, 2, 3]);
 // 获取Set的entries迭代器
 const iterator = mySet.entries();
-// Expected output: entry: [0, 0]
+// 预期输出： entry: [0, 0]
 console.info(`entry: ${iterator.next().value}`);
-// Expected output: entry: [1, 1]
+// 预期输出： entry: [1, 1]
 console.info(`entry: ${iterator.next().value}`);
 ```
 
@@ -194,9 +194,9 @@ keys(): IterableIterator\<T>
 const mySet = new collections.Set<number>([0, 1, 2, 3]);
 // 获取Set的keys迭代器
 const iterator = mySet.keys();
-// Expected output: key: 0
+// 预期输出： key: 0
 console.info(`key: ${iterator.next().value}`);
-// Expected output: key: 1
+// 预期输出： key: 1
 console.info(`key: ${iterator.next().value}`);
 ```
 
@@ -232,9 +232,9 @@ values(): IterableIterator\<T>
 const mySet = new collections.Set<number>([0, 1, 2, 3]);
 // 获取values迭代器
 const iterator = mySet.values();
-// Expected output: value: 0
+// 预期输出： value: 0
 console.info(`value: ${iterator.next().value}`);
-// Expected output: value: 1
+// 预期输出： value: 1
 console.info(`value: ${iterator.next().value}`);
 ```
 
@@ -251,7 +251,7 @@ for (let value of valueIter) {
   }
 }
 
-// Expected output: size: 2
+// 预期输出： size: 2
 console.info(`size: ${mySet.size}`);
 ```
 
@@ -278,11 +278,11 @@ clear(): void
 ```ts
 // 创建Set对象
 const mySet = new collections.Set<number>([0, 1]);
-// Expected output: size: 2
+// 预期输出： size: 2
 console.info(`size: ${mySet.size}`);
 // 清除Set中的所有元素
 mySet.clear();
-// Expected output: size: 0
+// 预期输出： size: 0
 console.info(`size: ${mySet.size}`);
 ```
 
@@ -323,13 +323,13 @@ delete(value: T): boolean
 // 创建Set对象
 const mySet = new collections.Set<string>(["hello", "world"]);
 // 删除Set中的指定元素
-// Expected result: result: true
+// 预期输出： result: true
 console.info(`result: ${mySet.delete("hello")}`);
 // 判断元素是否仍存在
-// Expected result: result: false
+// 预期输出： result: false
 console.info(`result: ${mySet.has("hello")}`);
 // 再次删除已删除的元素
-// Expected result: result: false
+// 预期输出： result: false
 console.info(`result: ${mySet.delete("hello")}`);
 ```
 
@@ -351,9 +351,9 @@ forEach(callbackFn: (value: T, value2: T, set: Set\<T>) => void): void
 callbackFn的参数说明：
 | 参数名 | 类型         | 必填 | 说明                         |
 | ------ | ------------ | ---- | ---------------------------- |
-| value  | T            | 否   | 当前遍历到的元素键值对的值。 |
-| value2 | T            | 否   | 当前遍历到的元素键值对的键。 |
-| set    | Set&lt;T&gt; | 否   | 当前Set实例对象。            |
+| value  | T            | 是   | 当前遍历到的元素键值对的值。 |
+| value2 | T            | 是   | 当前遍历到的元素键值对的键。 |
+| set    | Set&lt;T&gt; | 是   | 当前Set实例对象。            |
 
 **错误码：**
 
@@ -378,7 +378,7 @@ new collections.Set<string>(["foo", "bar", "baz"]).forEach((value, value2, set) 
 ```ts
 // 反例：
 new collections.Set<string>(["foo", "bar", "baz"]).forEach((value, value2, set) => {
-  // Throw exception `Concurrent modification error.`
+  // 抛出异常：`Concurrent modification error.`（并发修改错误）
   set.delete(value);
 });
 ```
@@ -419,9 +419,9 @@ has(value: T): boolean
 // 创建Set对象
 const mySet = new collections.Set<string>(["hello", "world"]);
 // 判断Set中是否存在指定元素
-// Expected output: result: true
+// 预期输出： result: true
 console.info(`result: ${mySet.has("hello")}`);
-// Expected output: result: true
+// 预期输出： result: true
 console.info(`result: ${mySet.has("world")}`);
 ```
 
@@ -470,7 +470,7 @@ mySet.add("foo");
 // 反例：
 let obj = new Object();
 const mySet: collections.Set<Object> = new collections.Set<Object>();
-// Type arguments of generic "Sendable" type must be a "Sendable" data type (arkts-sendable-generic-types)
+// 编译报错：Type arguments of generic "Sendable" type must be a "Sendable" data type (arkts-sendable-generic-types)
 mySet.add(obj);
 ```
 
