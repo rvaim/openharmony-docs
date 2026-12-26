@@ -926,7 +926,7 @@ ws.off('dataEnd');
 
 on(type: 'headerReceive', callback: Callback\<ResponseHeaders\>): void
 
-Subscribes to the HTTP Response Header event. This API uses an asynchronous callback to return the result. The callback is invoked during the WebSocket handshake when the HTTP response header returned by the server is received, before the **open** event.
+Subscribes to the HTTP Response Header event. This API uses an asynchronous callback to return the result.
 
 **System capability**: SystemCapability.Communication.NetStack
 
@@ -935,7 +935,7 @@ Subscribes to the HTTP Response Header event. This API uses an asynchronous call
 | Name  |        Type      | Mandatory|                Description                   |
 | -------- | ---------------- | ---- | -------------------------------------- |
 | type     | string           | Yes  | Event type.<br/> Event type. The value is **headerReceive**.|
-| callback | Callback\<[ResponseHeaders](#responseheaders12)\> | Yes | Callback invoked to return the subscribed event. Invoked when the HTTP response header is received. |
+| callback | Callback\<[ResponseHeaders](#responseheaders12)\> | Yes | Callback invoked to return the subscribed event. |
 
 **Example**
 
