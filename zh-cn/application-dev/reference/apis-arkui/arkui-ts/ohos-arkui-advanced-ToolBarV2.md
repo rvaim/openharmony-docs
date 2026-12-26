@@ -1033,7 +1033,7 @@ crossAxisLength(value: LengthMetrics): AdvancedToolBarV2Modifier
 
 设置工具栏垂直于布局方向宽度的接口。
 
-水平方向：控制高度。垂直方向：控制宽度。未设置时交叉轴按内容自适应。
+水平方向：控制高度。垂直方向：控制宽度。未设置或为undefined时按56vp处理。
 
 **起始版本：** 26.1.0
 
