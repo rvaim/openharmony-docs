@@ -819,6 +819,7 @@ async function transBatchInsertWithReturningExample(trans: relationalStore.Trans
       const row = results.resultSet.getRow();
       console.info(`batchInsertWithReturning, name is ${row['NAME']}, age is ${row['AGE']}`);
     }
+    results.resultSet.close();
   } catch (e) {
     console.error(`batchInsertWithReturning failed. code is ${e.code}, message is ${e.message}`);
   }
@@ -900,6 +901,7 @@ function transBatchInsertWithReturningSyncExample(trans: relationalStore.Transac
       const row = results.resultSet.getRow();
       console.info(`batchInsertWithReturningSync, name is ${row['NAME']}, age is ${row['AGE']}`);
     }
+    results.resultSet.close();
   } catch (e) {
     console.error(`batchInsertWithReturningSync failed. code is ${e.code}, message is ${e.message}`);
   }
@@ -1145,6 +1147,7 @@ async function transUpdateWithReturningExample(trans: relationalStore.Transactio
       const row = results.resultSet.getRow();
       console.info(`updateWithReturning, name is ${row['NAME']}, age is ${row['AGE']}`);
     }
+    results.resultSet.close();
   } catch (e) {
     console.error(`updateWithReturning failed. code is ${e.code}, message is ${e.message}`);
   }
@@ -1224,6 +1227,7 @@ function transUpdateWithReturningSyncExample(trans: relationalStore.Transaction)
       const row = results.resultSet.getRow();
       console.info(`updateWithReturningSync, name is ${row['NAME']}, age is ${row['AGE']}`);
     }
+    results.resultSet.close();
   } catch (e) {
     console.error(`updateWithReturningSync failed. code is ${e.code}, message is ${e.message}`);
   }
@@ -1421,6 +1425,7 @@ async function transDeleteWithReturningExample(trans: relationalStore.Transactio
       const row = results.resultSet.getRow();
       console.info(`deleteWithReturning, name is ${row['NAME']}, age is ${row['AGE']}`);
     }
+    results.resultSet.close();
   } catch (e) {
     console.error(`deleteWithReturning failed. code is ${e.code}, message is ${e.message}`);
   }
@@ -1485,6 +1490,7 @@ function transDeleteWithReturningSyncExample(trans: relationalStore.Transaction)
       const row = results.resultSet.getRow();
       console.info(`deleteWithReturningSync, name is ${row['NAME']}, age is ${row['AGE']}`);
     }
+    results.resultSet.close();
   } catch (e) {
     console.error(`deleteWithReturningSync failed. code is ${e.code}, message is ${e.message}`);
   }
