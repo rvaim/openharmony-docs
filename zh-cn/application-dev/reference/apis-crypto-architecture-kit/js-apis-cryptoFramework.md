@@ -2096,7 +2096,7 @@ createSymKeyGenerator(algName: string): SymKeyGenerator
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -4963,7 +4963,7 @@ function aes128Test() {
       let aesKeyData = new Uint8Array([0x53, 0xD9, 0xE7, 0x4C, 0x1C, 0x71, 0x17, 0xDB, 0xFA, 0x47, 0xD1, 0xD2, 0xCD, 0x61, 0x20, 0x9F]);
       let symKey = cryptoFramework.createSymKeyGenerator('AES128').convertKeySync({data: aesKeyData});
       let iv = cryptoFramework.createRandom().generateRandomSync(12);
-      let aeadParams = genGcmAeadParamsSpec(iv, new Uint8Array(0), 16);
+      let aeadParams = genGcmAeadParamsSpec(iv.data, new Uint8Array(0), 16);
       
       let cipher = cryptoFramework.createCipher('AES128|GCM|NoPadding');
       cipher.init(cryptoFramework.CryptoMode.ENCRYPT_MODE, symKey, aeadParams, function (err) {
@@ -5337,7 +5337,7 @@ function aes128TestSync() {
       let aesKeyData = new Uint8Array([0x53, 0xD9, 0xE7, 0x4C, 0x1C, 0x71, 0x17, 0xDB, 0xFA, 0x47, 0xD1, 0xD2, 0xCD, 0x61, 0x20, 0x9F]);
       let symKey = cryptoFramework.createSymKeyGenerator('AES128').convertKeySync({data: aesKeyData});
       let iv = cryptoFramework.createRandom().generateRandomSync(12);
-      let aeadParams = genGcmAeadParamsSpec(iv, new Uint8Array(0), 16);
+      let aeadParams = genGcmAeadParamsSpec(iv.data, new Uint8Array(0), 16);
       let cipher = cryptoFramework.createCipher('AES128|GCM|NoPadding');
       let inData = stringToUint8Array('This is a test');
       cipher.initSync(cryptoFramework.CryptoMode.ENCRYPT_MODE, symKey, aeadParams);
