@@ -480,7 +480,7 @@ export function GetUIContextByAtomicInterface(): UIContext {
 
 ### 在封装的接口中获取UI上下文
 
-开发者通常在封装的接口中使用全局接口。对于这类场景，应优先考虑增加UIContext类型的入参。如果应用只有一个窗口，可以使用全局存储对象来保存UIContext。
+开发者在封装的接口中使用全局接口时，应优先考虑增加UIContext类型的入参。如果应用只有一个窗口，可以使用全局存储对象来保存UIContext。
 
 >**说明：**
 >1. 创建UI实例是异步过程，需要在回调中调用窗口对象的getUIContext来获取UIContext对象。
@@ -890,7 +890,7 @@ struct CalendarPickerDialogPage {
 
 ## 特殊全局接口替换示例
 
-部分全局接口在替换为UIContext接口时，需要考虑一些特殊的调用场景。
+像素单位转换、获取Ability的Context和LocalStorage等全局接口在替换为UIContext接口时，其行为依赖调用时机和所属UI实例，需要结合实际的调用场景处理。
 
 ### 像素单位转换接口替换为UIContext接口
 

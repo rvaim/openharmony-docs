@@ -6,7 +6,7 @@
 <!--Tester: @fredyuan0912-->
 <!--Adviser: @Brilliantry_Rui-->
 
-inspector用于检查页面布局，通过双向定位功能帮助开发者在DevEco Studio中快速定位组件、修改属性和调试组件，以提高开发效率。
+inspector用于检查页面布局，通过双向定位功能帮助开发者在DevEco Studio中快速定位组件、修改属性和调试组件，以提高开发效率。双向定位指在inspector组件树中选中节点，可以定位并高亮页面上对应的组件；在页面中选中组件，也可以定位到inspector组件树中的对应节点，便于在组件树与界面之间相互对照查看。
 
 ArkUI获取当前显示页面中所有组件的信息，包括组件树的父子结构、尺寸、位置、样式、属性和状态。获取组件树信息后，生成并展示为inspector组件树。DevEco Studio的使用具体可以参考[Inspector调试能力](ui-inspector-profiler.md#inspector调试能力)。
 
@@ -14,7 +14,7 @@ inspector针对UI组件的布局或绘制送显完成，还提供了注册与取
 
 ## 使用约束
 
-1. 不支持动效类组件的控件树实时刷新功能。
+1. 不支持动效类组件的组件树实时刷新功能。
 
 2. 支持获取组件的属性和样式，但不支持获取controller和Builder对象。
 
