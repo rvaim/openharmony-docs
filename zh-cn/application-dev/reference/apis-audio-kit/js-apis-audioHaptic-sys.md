@@ -51,7 +51,7 @@ isHapticsIntensityAdjustmentSupported(): boolean
 **示例：**
 
 ```ts
-const result: boolean = audioHapticPlayerInstance.isHapticsIntensityAdjustmentSupported();
+let result: boolean = audioHapticPlayerInstance.isHapticsIntensityAdjustmentSupported();
 ```
 
 ### isHapticsRampSupported<sup>20+</sup>
@@ -81,7 +81,7 @@ isHapticsRampSupported(): boolean
 **示例：**
 
 ```ts
-const result: boolean = audioHapticPlayerInstance.isHapticsRampSupported();
+let result: boolean = audioHapticPlayerInstance.isHapticsRampSupported();
 ```
 
 ### enableHapticsInSilentMode<sup>20+</sup>
@@ -213,9 +213,9 @@ setHapticsRamp(duration: number, startIntensity: number, endIntensity: number): 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-const duration = 10000;
-const startIntensity = 0.5;
-const endIntensity = 1;
+let duration = 10000;
+let startIntensity = 0.5;
+let endIntensity = 1;
 
 audioHapticPlayerInstance.setHapticsRamp(duration, startIntensity, endIntensity).then(() => {
   console.info('Promise returned to indicate that set haptics ramp successfully.');

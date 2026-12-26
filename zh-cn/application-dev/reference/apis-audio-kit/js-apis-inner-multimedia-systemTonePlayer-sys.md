@@ -159,7 +159,7 @@ class SystemToneOptions {
 }
 let systemToneOptions: SystemToneOptions = {muteAudio: true, muteHaptics: false};
 
-systemTonePlayer.start(systemToneOptions).then((value: number) => {
+systemTonePlayer.start(systemToneOptions).then((value) => {
   console.info('Succeeded in doing start.');
 }).catch((err: BusinessError) => {
   console.error(`Failed to start. Code: ${err.code}, message: ${err.message}`);
@@ -203,7 +203,7 @@ stop(id: number): Promise&lt;void&gt;
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-let streamID: number = 0; // streamID为start方法返回的streamID，此处只做初始化。
+let streamID = 0; // streamID为start方法返回的streamID，此处只做初始化。
 systemTonePlayer.stop(streamID).then(() => {
   console.info('Succeeded in doing stop.');
 }).catch((err: BusinessError) => {
@@ -279,7 +279,7 @@ setAudioVolumeScale(scale: number): void
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-let scale: number = 0.5;
+let scale = 0.5;
 try {
   systemTonePlayer.setAudioVolumeScale(scale);
   console.info('Succeeded in doing setAudioVolumeScale.');
@@ -319,7 +319,7 @@ getAudioVolumeScale(): number
 import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
-  let scale: number = systemTonePlayer.getAudioVolumeScale();
+  let scale = systemTonePlayer.getAudioVolumeScale();
   console.info('Succeeded in doing getAudioVolumeScale.');
 } catch (err) {
   let error = err as BusinessError;
@@ -481,13 +481,13 @@ on(type: 'playFinished', streamId: number, callback: Callback\<number>): void
 import { BusinessError } from '@kit.BasicServicesKit';
 
 // 监听所有音频流的结束事件。
-systemTonePlayer.on('playFinished', 0, (streamId: number) => {
+systemTonePlayer.on('playFinished', 0, (streamId) => {
   console.info(`Receive the callback of playFinished, streamId: ${streamId}.`);
 });
 
 // 监听指定音频流的结束事件。
-systemTonePlayer.start().then((value: number) => {
-  systemTonePlayer.on('playFinished', value, (streamId: number) => {
+systemTonePlayer.start().then((value) => {
+  systemTonePlayer.on('playFinished', value, (streamId) => {
     console.info(`Receive the callback of playFinished, streamId: ${streamId}.`);
   });
 }).catch((err: BusinessError) => {
@@ -528,7 +528,7 @@ off(type: 'playFinished', callback?: Callback\<number>): void
 systemTonePlayer.off('playFinished');
 
 // 同一监听事件中，on方法和off方法传入callback参数一致，off方法取消对应on方法订阅的监听。
-let playFinishedCallback = (streamId: number) => {
+let playFinishedCallback = (streamId) => {
   console.info(`Receive the callback of playFinished, streamId: ${streamId}.`);
 };
 

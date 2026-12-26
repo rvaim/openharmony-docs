@@ -201,6 +201,10 @@ getApplicationInfo(bundleName: string, appFlags: number, userId: number, callbac
 
 **需要权限：** ohos.permission.GET_BUNDLE_INFO_PRIVILEGED or ohos.permission.GET_BUNDLE_INFO
 
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+
 **系统能力：** SystemCapability.BundleManager.BundleFramework.Core
 
 **参数：**
@@ -323,6 +327,10 @@ getApplicationInfo(bundleName: string, appFlags: number, userId?: number): Promi
 
 **需要权限：** ohos.permission.GET_BUNDLE_INFO_PRIVILEGED or ohos.permission.GET_BUNDLE_INFO
 
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+
 **系统能力：** SystemCapability.BundleManager.BundleFramework.Core
 
 **参数：**
@@ -386,6 +394,10 @@ getAllBundleInfo(bundleFlags: number, userId: number, callback: AsyncCallback<Ar
 **系统接口：** 此接口为系统接口。
 
 **需要权限：** ohos.permission.GET_INSTALLED_BUNDLE_LIST
+
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
 
 **系统能力：** SystemCapability.BundleManager.BundleFramework.Core
 
@@ -494,6 +506,10 @@ getAllBundleInfo(bundleFlags: number, userId?: number): Promise<Array\<BundleInf
 **系统接口：** 此接口为系统接口。
 
 **需要权限：** ohos.permission.GET_INSTALLED_BUNDLE_LIST
+
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
 
 **系统能力：** SystemCapability.BundleManager.BundleFramework.Core
 
@@ -620,6 +636,10 @@ getAllApplicationInfo(appFlags: number, userId: number, callback: AsyncCallback<
 
 **需要权限：** ohos.permission.GET_INSTALLED_BUNDLE_LIST
 
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+
 **系统能力：** SystemCapability.BundleManager.BundleFramework.Core
 
 **参数：**
@@ -727,6 +747,10 @@ getAllApplicationInfo(appFlags: number, userId?: number): Promise<Array\<Applica
 **系统接口：** 此接口为系统接口。
 
 **需要权限：** ohos.permission.GET_INSTALLED_BUNDLE_LIST
+
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
 
 **系统能力：** SystemCapability.BundleManager.BundleFramework.Core
 
@@ -1174,6 +1198,10 @@ queryExtensionAbilityInfo(want: Want, extensionAbilityType: ExtensionAbilityType
 
 **需要权限：** ohos.permission.GET_BUNDLE_INFO_PRIVILEGED or ohos.permission.GET_BUNDLE_INFO
 
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+
 **系统能力：** SystemCapability.BundleManager.BundleFramework.Core
 
 **参数：**
@@ -1306,6 +1334,10 @@ queryExtensionAbilityInfo(want: Want, extensionAbilityType: ExtensionAbilityType
 
 **需要权限：** ohos.permission.GET_BUNDLE_INFO_PRIVILEGED or ohos.permission.GET_BUNDLE_INFO
 
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+
 **系统能力：** SystemCapability.BundleManager.BundleFramework.Core
 
 **参数：**
@@ -1401,6 +1433,10 @@ queryExtensionAbilityInfoSync(want: Want, extensionAbilityType: ExtensionAbility
 **系统接口：** 此接口为系统接口。
 
 **需要权限：** ohos.permission.GET_BUNDLE_INFO_PRIVILEGED or ohos.permission.GET_BUNDLE_INFO
+
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
 
 **系统能力：** SystemCapability.BundleManager.BundleFramework.Core
 
@@ -3552,6 +3588,10 @@ getApplicationInfoSync(bundleName: string, applicationFlags: number, userId: num
 
 **需要权限：** ohos.permission.GET_BUNDLE_INFO_PRIVILEGED or ohos.permission.GET_BUNDLE_INFO
 
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+
 **系统能力：** SystemCapability.BundleManager.BundleFramework.Core
 
 **参数：**
@@ -4079,6 +4119,10 @@ getAppProvisionInfo(bundleName: string, userId: number, callback: AsyncCallback\
 
 **需要权限：** ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
 
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+
 **系统能力：** SystemCapability.BundleManager.BundleFramework.Core
 
 **参数：**
@@ -4138,6 +4182,10 @@ getAppProvisionInfo(bundleName: string, userId?: number): Promise\<AppProvisionI
 **系统接口：** 此接口为系统接口。
 
 **需要权限：** ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
+
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
 
 **系统能力：** SystemCapability.BundleManager.BundleFramework.Core
 
@@ -4212,6 +4260,10 @@ getAppProvisionInfoSync(bundleName: string, userId?: number): AppProvisionInfo
 **系统接口：** 此接口为系统接口。
 
 **需要权限：** ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
+
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
 
 **系统能力：** SystemCapability.BundleManager.BundleFramework.Core
 
@@ -4659,6 +4711,10 @@ queryExtensionAbilityInfoSync(want: Want, extensionAbilityType: string, extensio
 
 **需要权限：** ohos.permission.GET_BUNDLE_INFO_PRIVILEGED or ohos.permission.GET_BUNDLE_INFO
 
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+
 **系统能力：** SystemCapability.BundleManager.BundleFramework.Core
 
 **参数：**
@@ -4749,6 +4805,10 @@ getJsonProfile(profileType: ProfileType, bundleName: string, moduleName?: string
 **系统接口：** 此接口为系统接口。
 
 **需要权限：** ohos.permission.GET_BUNDLE_INFO_PRIVILEGED or ohos.permission.GET_BUNDLE_INFO
+
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
 
 **系统能力：** SystemCapability.BundleManager.BundleFramework.Core
 
@@ -5109,6 +5169,10 @@ queryExtensionAbilityInfoSync(extensionAbilityType: string, extensionAbilityFlag
 
 **需要权限：** ohos.permission.GET_BUNDLE_INFO_PRIVILEGED or ohos.permission.GET_BUNDLE_INFO
 
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+
 **系统能力：** SystemCapability.BundleManager.BundleFramework.Core
 
 **参数：**
@@ -5337,6 +5401,10 @@ getAllPluginInfo(hostBundleName: string, userId?: number): Promise<Array\<Plugin
 **系统接口：** 此接口为系统接口。
 
 **需要权限：** ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
+
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
 
 **系统能力：** SystemCapability.BundleManager.BundleFramework.Core
 
@@ -5909,6 +5977,10 @@ getAppCloneBundleInfo(bundleName: string, appIndex: number, bundleFlags: number,
 
 **需要权限：** ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
 
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+
 **系统能力：** SystemCapability.BundleManager.BundleFramework.Core
 
 **参数：**
@@ -5975,6 +6047,10 @@ getAllAppCloneBundleInfo(bundleName: string, bundleFlags: number, userId?: numbe
 **系统接口：** 此接口为系统接口。
 
 **需要权限：** ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
+
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
 
 **系统能力：** SystemCapability.BundleManager.BundleFramework.Core
 
@@ -6574,6 +6650,10 @@ recoverBackupBundleData(bundleName: string, userId: number, appIndex: number): P
 
 **需要权限：** ohos.permission.RECOVER_BUNDLE
 
+> **说明：**
+>
+> 跨用户恢复备份数据时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+
 **系统能力：** SystemCapability.BundleManager.BundleFramework.Core
 
 **参数：**
@@ -6635,6 +6715,10 @@ removeBackupBundleData(bundleName: string, userId: number, appIndex: number): Pr
 **系统接口：** 此接口为系统接口。
 
 **需要权限：** ohos.permission.CLEAN_APPLICATION_DATA
+
+> **说明：**
+>
+> 跨用户删除备份数据时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
 
 **系统能力：** SystemCapability.BundleManager.BundleFramework.Core
 

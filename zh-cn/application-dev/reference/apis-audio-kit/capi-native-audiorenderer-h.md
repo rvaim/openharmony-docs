@@ -63,11 +63,13 @@
 | [typedef void (\*OH_AudioRenderer_OnErrorCallback)(OH_AudioRenderer* renderer, void* userData, OH_AudioStream_Result error)](#oh_audiorenderer_onerrorcallback) | OH_AudioRenderer_OnErrorCallback | 音频流错误事件回调函数。系统内部故障时触发，如音频服务异常退出，非应用调用导致。 |
 | [OH_AudioStream_Result OH_AudioRenderer_GetFastStatus(OH_AudioRenderer* renderer, OH_AudioStream_FastStatus* status)](#oh_audiorenderer_getfaststatus) | - | 获取音频播放过程中的运行状态，是否在低时延状态下工作。 |
 | [typedef void (\*OH_AudioRenderer_OnFastStatusChange)(OH_AudioRenderer* renderer, void* userData, OH_AudioStream_FastStatus status)](#oh_audiorenderer_onfaststatuschange) | OH_AudioRenderer_OnFastStatusChange | 音频播放过程中低时延状态改变事件的回调函数。 |
-| [OH_AudioStream_Result OH_AudioRenderer_SetLoudnessGain(OH_AudioRenderer* renderer, float loudnessGain)](#oh_audiorenderer_setloudnessgain) | - | 设置音频播放的响度值。默认的响度值是0.0dB。音频流播放类型必须是音乐[OH_AudioStream_Usage](capi-native-audiostream-base-h.md#oh_audiostream_usage).AUDIOSTREAM_USAGE_MUSIC，<br> 电影或视频[OH_AudioStream_Usage](capi-native-audiostream-base-h.md#oh_audiostream_usage).AUDIOSTREAM_USAGE_MOVIE，<br> 有声读物（包括听书、相声、评书）、听新闻、播客等[OH_AudioStream_Usage](capi-native-audiostream-base-h.md#oh_audiostream_usage).AUDIOSTREAM_USAGE_AUDIOBOOK。<br> 音频流的时延模式必须是普通时延[OH_AudioStream_LatencyMode](capi-native-audiostream-base-h.md#oh_audiostream_latencymode).AUDIOSTREAM_LATENCY_MODE_NORMAL。<br> 本接口不支持通过高清通路播放的音频流设置响度。<br> 由于音频框架与硬件之间存在缓冲区，响度调节实际生效存在延迟，时长取决于缓冲区长度。<br> 建议在不同音频开始播放前预先设置响度，以实现最佳均衡效果。 |
+| [OH_AudioStream_Result OH_AudioRenderer_SetLoudnessGain(OH_AudioRenderer* renderer, float loudnessGain)](#oh_audiorenderer_setloudnessgain) | - | 设置音频播放的响度值。默认的响度值是0.0dB。音频流播放类型必须是音乐[OH_AudioStream_Usage](capi-native-audiostream-base-h.md#oh_audiostream_usage).AUDIOSTREAM_USAGE_MUSIC，<br> 电影或视频[OH_AudioStream_Usage](capi-native-audiostream-base-h.md#oh_audiostream_usage).AUDIOSTREAM_USAGE_MOVIE，<br> 有声读物（包括听书、相声、评书）、听新闻、播客等[OH_AudioStream_Usage](capi-native-audiostream-base-h.md#oh_audiostream_usage).AUDIOSTREAM_USAGE_AUDIOBOOK。<br> 音频流的时延模式必须是普通时延[OH_AudioStream_LatencyMode](capi-native-audiostream-base-h.md#oh_audiostream_latencymode).AUDIOSTREAM_LATENCY_MODE_NORMAL。<br> 从API版本26.0.0开始，本接口支持对通过高清通路播放的音频流设置响度；低于该版本时高清通路音频流不支持设置响度。<br> 由于音频框架与硬件之间存在缓冲区，响度调节实际生效存在延迟，时长取决于缓冲区长度。<br> 建议在不同音频开始播放前预先设置响度，以实现最佳均衡效果。 |
 | [OH_AudioStream_Result OH_AudioRenderer_GetLoudnessGain(OH_AudioRenderer* renderer, float* loudnessGain)](#oh_audiorenderer_getloudnessgain) | - | 获取音频流的响度值。 |
 | [typedef int32_t (\*OH_AudioRenderer_OnWriteDataCallbackAdvanced)(OH_AudioRenderer* renderer, void* userData, void* audioData, int32_t audioDataSize)](#oh_audiorenderer_onwritedatacallbackadvanced) | OH_AudioRenderer_OnWriteDataCallbackAdvanced | 该函数指针将指向用于写入音频数据的回调函数。不同于OH_AudioRenderer_OnWriteDataCallback，此函数允许应用填充[0, audioDataSize]长度的数据。<br> 其中audioDataSize为回调buffer的长度。调用方通过返回值告知系统写入的数据长度。<br> 如果返回0，回调线程将会sleep一段时间。<br> 否则，系统可能会立刻进行下一次回调。 |
 | [OH_AudioStream_Result OH_AudioRenderer_GetLatency(OH_AudioRenderer* renderer, OH_AudioStream_LatencyType type, int32_t* latencyMs)](#oh_audiorenderer_getlatency) | - | 获取当前音频路由的估算时延（单位：毫秒）。无线连接的音频设备，时延估算可能存在误差，结果仅供参考。<br> 由于时延未计入实时缓冲区，建议仅在音频播放开始时获取，避免频繁调用，否则可能因路由切换而阻塞该接口调用。<br> 当音频数据输出到硬件后，建议使用[OH_AudioRenderer_GetAudioTimestampInfo](capi-native-audiorenderer-h.md#oh_audiorenderer_getaudiotimestampinfo)进行音视频同步。 |
 | [OH_AudioStream_Result OH_AudioRenderer_SetIndependentAudioSessionStrategy(OH_AudioRenderer* renderer, const OH_AudioSession_Strategy* strategy, uint32_t behavior)](#oh_audiorenderer_setindependentaudiosessionstrategy) | - | 设置独立的音频会话策略和行为参数。当音频渲染器在运行状态时调用此接口后，必须重新调用接口[OH_AudioRenderer_Start](capi-native-audiorenderer-h.md#oh_audiorenderer_start)使其生效。 |
+| [OH_AudioStream_Result OH_AudioRenderer_SetSystemFadeInEnabled(OH_AudioRenderer* renderer, bool enabled)](#oh_audiorenderer_setsystemfadeinenabled) | - | 用于在音频焦点恢复场景下启用或禁用系统淡入效果。在系统音频焦点被暂停后恢复播放场景下，用于启用或禁用应用的系统淡入效果，使音量从0渐变到目标音量。系统默认为启用。应用进程重启后，状态重置。 |
+| [OH_AudioStream_Result OH_AudioRenderer_SetSystemFadeOutEnabled(OH_AudioRenderer* renderer, bool enabled)](#oh_audiorenderer_setsystemfadeoutenabled) | - | 在系统音频焦点打断场景下，用于启用或禁用系统淡出效果。在系统音频焦点被打断、音频流暂停等场景下，用于启用或禁用应用的系统淡出效果，使音量从当前值渐变到0。系统默认为启用。应用进程重启后，状态重置。 |
 
 ## 函数说明
 
@@ -202,7 +204,7 @@ standby状态下也可以直接调用[OH_AudioRenderer_Pause](#oh_audiorenderer_
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | AUDIOSTREAM_SUCCESS：接口调用成功。<br>AUDIOSTREAM_ERROR_INVALID_PARAM：builder参数为空指针。<br>AUDIOSTREAM_ERROR_ILLEGAL_STATE：1.非running状态不能进入；2.非standby状态不能调用退出。 |
+| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | AUDIOSTREAM_SUCCESS：接口调用成功。<br>AUDIOSTREAM_ERROR_INVALID_PARAM：renderer参数为空指针。<br>AUDIOSTREAM_ERROR_ILLEGAL_STATE：1.非running状态不能进入；2.非standby状态不能调用退出。 |
 
 ### OH_AudioRenderer_Flush()
 
@@ -1145,4 +1147,72 @@ OH_AudioStream_Result OH_AudioRenderer_SetIndependentAudioSessionStrategy(OH_Aud
 | -- | -- |
 | [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | AUDIOSTREAM_SUCCESS：函数执行成功。<br>         AUDIOSTREAM_ERROR_INVALID_PARAM：参数为空指针或超出范围。<br>         AUDIOSTREAM_ERROR_ILLEGAL_STATE：执行状态异常。 |
 
+### OH_AudioRenderer_SetSystemFadeInEnabled()
 
+```c
+OH_AudioStream_Result OH_AudioRenderer_SetSystemFadeInEnabled(OH_AudioRenderer* renderer, bool enabled);
+```
+
+**描述**
+
+在系统音频焦点被暂停后恢复播放场景下，用于启用或禁用应用的系统淡入效果，使音量从0渐变到目标音量。
+
+系统默认为启用。应用进程重启后，状态重置。
+
+> **说明：**
+>
+> - 必须在[OH_AudioRenderer_Start()](capi-native-audiorenderer-h.md#oh_audiorenderer_start)之前调用此接口。
+> - 该接口仅在应用作为被打断方时调用才生效，用于控制应用自身的淡入效果。若禁用，应用恢复播放时不会产生淡入效果。
+> - 如果同时调用了本接口和[OH_AudioSessionManager_SetSystemFadeInEnabled()](capi-native-audio-session-manager-h.md#oh_audiosessionmanager_setsystemfadeinenabled)，则本接口的设置优先生效。
+> - 如果应用已调用[OH_AudioRenderer_SetVolumeWithRamp()](capi-native-audiorenderer-h.md#oh_audiorenderer_setvolumewithramp)，则无论此设置为何值，系统淡入效果均自动禁用。
+> - 是否支持淡入特性由系统决定。对于系统不支持的场景，即使将enabled设为true也无法启用该特性。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | 指向[OH_AudioStreamBuilder_GenerateRenderer](capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_generaterenderer)创建的音频流实例。 |
+| bool enabled | 是否启用系统淡入效果。true表示启用，false表示禁用，默认为true。 |
+
+**返回：**
+
+| 类型 | 说明 |
+| -- | -- |
+| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | AUDIOSTREAM_SUCCESS：接口调用成功。 <br> AUDIOSTREAM_ERROR_INVALID_PARAM：参数renderer为空指针。 <br> AUDIOSTREAM_ERROR_ILLEGAL_STATE：系统当前状态不允许设置。可能原因：1. 当前音频流正在运行中。2. 当前流类型不支持淡入效果。 |
+
+### OH_AudioRenderer_SetSystemFadeOutEnabled()
+
+```c
+OH_AudioStream_Result OH_AudioRenderer_SetSystemFadeOutEnabled(OH_AudioRenderer* renderer, bool enabled);
+```
+
+**描述**
+
+在系统音频焦点被打断、音频流暂停等场景下，用于启用或禁用应用的系统淡出效果，使音量从当前值渐变到0。
+
+系统默认为启用。应用进程重启后，状态重置。
+
+> **说明：**
+>
+> - 必须在[OH_AudioRenderer_Start()](capi-native-audiorenderer-h.md#oh_audiorenderer_start)之前调用此接口。
+> - 该接口仅在应用作为打断方时调用才生效，用于控制被打断方的淡出效果。即使被打断方自身未禁用淡出效果，打断方禁用后被打断方也不会产生淡出效果。
+> - 如果同时调用了本接口和[OH_AudioSessionManager_SetSystemFadeOutEnabled()](capi-native-audio-session-manager-h.md#oh_audiosessionmanager_setsystemfadeoutenabled)，则本接口的设置优先生效。
+> - 如果应用已调用[OH_AudioRenderer_SetVolumeWithRamp()](capi-native-audiorenderer-h.md#oh_audiorenderer_setvolumewithramp)，则无论此设置为何值，系统淡出效果均自动禁用。
+> - 是否支持淡出特性由系统决定。对于系统不支持的场景，即使将enabled设为true也无法启用该特性。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| [OH_AudioRenderer](capi-ohaudio-oh-audiorendererstruct.md)* renderer | 指向[OH_AudioStreamBuilder_GenerateRenderer](capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_generaterenderer)创建的音频流实例。 |
+| bool enabled | 是否启用系统淡出效果。true表示启用，false表示禁用，默认为true。 |
+
+**返回：**
+
+| 类型 | 说明 |
+| -- | -- |
+| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | AUDIOSTREAM_SUCCESS：接口调用成功。 <br> AUDIOSTREAM_ERROR_INVALID_PARAM：参数renderer为空指针。 <br> AUDIOSTREAM_ERROR_ILLEGAL_STATE：系统当前状态不允许设置。可能原因：1. 当前音频流正在运行中。2. 当前流类型不支持淡出效果。 |

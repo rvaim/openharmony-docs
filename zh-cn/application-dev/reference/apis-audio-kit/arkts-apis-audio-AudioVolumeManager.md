@@ -41,7 +41,7 @@ getVolumeGroupManager(groupId: number, callback: AsyncCallback<AudioVolumeGroupM
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-let groupId: number = audio.DEFAULT_VOLUME_GROUP_ID;
+let groupId = audio.DEFAULT_VOLUME_GROUP_ID;
 let audioVolumeGroupManager: audio.AudioVolumeGroupManager;
 
 audioVolumeManager.getVolumeGroupManager(groupId, (err: BusinessError, value: audio.AudioVolumeGroupManager) => {
@@ -79,7 +79,7 @@ getVolumeGroupManager(groupId: number\): Promise<AudioVolumeGroupManager\>
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-let groupId: number = audio.DEFAULT_VOLUME_GROUP_ID;
+let groupId = audio.DEFAULT_VOLUME_GROUP_ID;
 let audioVolumeGroupManager: audio.AudioVolumeGroupManager;
 
 audioVolumeManager.getVolumeGroupManager(groupId).then((value: audio.AudioVolumeGroupManager) => {
@@ -156,7 +156,7 @@ getAppVolumePercentage(): Promise<number\>
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-audioVolumeManager.getAppVolumePercentage().then((value: number) => {
+audioVolumeManager.getAppVolumePercentage().then((value) => {
   console.info(`Succeeded in obtaining the app volume percentage, appVolumePercentage: ${value}.`);
 }).catch((err: BusinessError) => {
   console.error(`Failed to obtain the app volume percentage. Code: ${err.code}, message: ${err.message}`);
@@ -393,7 +393,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 // 获取指定音频流的音量值。
 try {
-  let volume: number = audio.getAudioManager().getVolumeManager().getVolumeByStream(audio.StreamUsage.STREAM_USAGE_MUSIC);
+  let volume = audio.getAudioManager().getVolumeManager().getVolumeByStream(audio.StreamUsage.STREAM_USAGE_MUSIC);
   console.info(`Succeeded in obtaining the volume by stream, volume: ${volume}.`);
 } catch (err) {
   let error = err as BusinessError;
@@ -438,7 +438,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 // 获取指定音频流的最小音量。
 try {
-  let volume: number = audio.getAudioManager().getVolumeManager().getMinVolumeByStream(audio.StreamUsage.STREAM_USAGE_MUSIC);
+  let volume = audio.getAudioManager().getVolumeManager().getMinVolumeByStream(audio.StreamUsage.STREAM_USAGE_MUSIC);
   console.info(`Succeeded in obtaining the minimum volume by stream, minVolume: ${volume}.`);
 } catch (err) {
   let error = err as BusinessError;
@@ -483,7 +483,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 // 获取指定音频流的最大音量。
 try {
-  let volume: number = audio.getAudioManager().getVolumeManager().getMaxVolumeByStream(audio.StreamUsage.STREAM_USAGE_MUSIC);
+  let volume = audio.getAudioManager().getVolumeManager().getMaxVolumeByStream(audio.StreamUsage.STREAM_USAGE_MUSIC);
   console.info(`Succeeded in obtaining the maximum volume by stream, maxVolume: ${volume}.`);
 } catch (err) {
   let error = err as BusinessError;
@@ -570,7 +570,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 // 获取系统通过音频流、音量等级和设备类型计算出的音量dB值。
 try {
-  let volumeInDb: number = audio.getAudioManager().getVolumeManager().getVolumeInUnitOfDbByStream(audio.StreamUsage.STREAM_USAGE_MUSIC, 5, audio.DeviceType.SPEAKER);
+  let volumeInDb = audio.getAudioManager().getVolumeManager().getVolumeInUnitOfDbByStream(audio.StreamUsage.STREAM_USAGE_MUSIC, 5, audio.DeviceType.SPEAKER);
   console.info(`Succeeded in obtaining the volume in dB by stream, volumeInDb: ${volumeInDb}.`);
 } catch (err) {
   let error = err as BusinessError;
@@ -664,6 +664,6 @@ getAppVolumePercentageSetByUser(): number
 **示例：**
 
 ```ts
-let volumePercentage: number = audioVolumeManager.getAppVolumePercentageSetByUser();
+let volumePercentage = audioVolumeManager.getAppVolumePercentageSetByUser();
 console.info(`Succeeded in getting app volume percentage set by user, volumePercentage: ${volumePercentage}.`);
 ```

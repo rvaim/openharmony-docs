@@ -46,7 +46,7 @@ getVolume(volumeType: AudioVolumeType, callback: AsyncCallback&lt;number&gt;): v
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-audioVolumeGroupManager.getVolume(audio.AudioVolumeType.MEDIA, (err: BusinessError, volume: number) => {
+audioVolumeGroupManager.getVolume(audio.AudioVolumeType.MEDIA, (err: BusinessError, volume) => {
   if (err) {
     console.error(`Failed to obtain the volume. Code: ${err.code}, message: ${err.message}`);
     return;
@@ -84,7 +84,7 @@ getVolume(volumeType: AudioVolumeType): Promise&lt;number&gt;
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-audioVolumeGroupManager.getVolume(audio.AudioVolumeType.MEDIA).then((volume: number) => {
+audioVolumeGroupManager.getVolume(audio.AudioVolumeType.MEDIA).then((volume) => {
   console.info(`Succeeded in obtaining the volume, volume: ${volume}.`);
 }).catch((err: BusinessError) => {
   console.error(`Failed to obtain the volume. Code: ${err.code}, message: ${err.message}`);
@@ -130,7 +130,7 @@ getVolumeSync(volumeType: AudioVolumeType): number
 import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
-  let volume: number = audioVolumeGroupManager.getVolumeSync(audio.AudioVolumeType.MEDIA);
+  let volume = audioVolumeGroupManager.getVolumeSync(audio.AudioVolumeType.MEDIA);
   console.info(`Succeeded in obtaining the volume, volume: ${volume}.`);
 } catch (err) {
   let error = err as BusinessError;
@@ -162,7 +162,7 @@ getMinVolume(volumeType: AudioVolumeType, callback: AsyncCallback&lt;number&gt;)
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-audioVolumeGroupManager.getMinVolume(audio.AudioVolumeType.MEDIA, (err: BusinessError, minVolume: number) => {
+audioVolumeGroupManager.getMinVolume(audio.AudioVolumeType.MEDIA, (err: BusinessError, minVolume) => {
   if (err) {
     console.error(`Failed to obtain the minimum volume. Code: ${err.code}, message: ${err.message}`);
     return;
@@ -200,7 +200,7 @@ getMinVolume(volumeType: AudioVolumeType): Promise&lt;number&gt;
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-audioVolumeGroupManager.getMinVolume(audio.AudioVolumeType.MEDIA).then((minVolume: number) => {
+audioVolumeGroupManager.getMinVolume(audio.AudioVolumeType.MEDIA).then((minVolume) => {
   console.info(`Succeeded in obtaining the minimum volume, minVolume: ${minVolume}.`);
 }).catch((err: BusinessError) => {
   console.error(`Failed to obtain the minimum volume. Code: ${err.code}, message: ${err.message}`);
@@ -246,7 +246,7 @@ getMinVolumeSync(volumeType: AudioVolumeType): number
 import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
-  let minVolume: number = audioVolumeGroupManager.getMinVolumeSync(audio.AudioVolumeType.MEDIA);
+  let minVolume = audioVolumeGroupManager.getMinVolumeSync(audio.AudioVolumeType.MEDIA);
   console.info(`Succeeded in obtaining the minimum volume, minVolume: ${minVolume}.`);
 } catch (err) {
   let error = err as BusinessError;
@@ -278,7 +278,7 @@ getMaxVolume(volumeType: AudioVolumeType, callback: AsyncCallback&lt;number&gt;)
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-audioVolumeGroupManager.getMaxVolume(audio.AudioVolumeType.MEDIA, (err: BusinessError, maxVolume: number) => {
+audioVolumeGroupManager.getMaxVolume(audio.AudioVolumeType.MEDIA, (err: BusinessError, maxVolume) => {
   if (err) {
     console.error(`Failed to obtain the maximum volume. Code: ${err.code}, message: ${err.message}`);
     return;
@@ -316,7 +316,7 @@ getMaxVolume(volumeType: AudioVolumeType): Promise&lt;number&gt;
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-audioVolumeGroupManager.getMaxVolume(audio.AudioVolumeType.MEDIA).then((maxVolume: number) => {
+audioVolumeGroupManager.getMaxVolume(audio.AudioVolumeType.MEDIA).then((maxVolume) => {
   console.info(`Succeeded in obtaining the maximum volume, maxVolume: ${maxVolume}.`);
 }).catch((err: BusinessError) => {
   console.error(`Failed to obtain the maximum volume. Code: ${err.code}, message: ${err.message}`);
@@ -362,7 +362,7 @@ getMaxVolumeSync(volumeType: AudioVolumeType): number
 import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
-  let maxVolume: number = audioVolumeGroupManager.getMaxVolumeSync(audio.AudioVolumeType.MEDIA);
+  let maxVolume = audioVolumeGroupManager.getMaxVolumeSync(audio.AudioVolumeType.MEDIA);
   console.info(`Succeeded in obtaining the maximum volume, maxVolume: ${maxVolume}.`);
 } catch (err) {
   let error = err as BusinessError;
@@ -852,7 +852,7 @@ getSystemVolumeInDb(volumeType: AudioVolumeType, volumeLevel: number, device: De
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-audioVolumeGroupManager.getSystemVolumeInDb(audio.AudioVolumeType.MEDIA, 3, audio.DeviceType.SPEAKER, (err: BusinessError, volumeDb: number) => {
+audioVolumeGroupManager.getSystemVolumeInDb(audio.AudioVolumeType.MEDIA, 3, audio.DeviceType.SPEAKER, (err: BusinessError, volumeDb) => {
   if (err) {
     console.error(`Failed to obtain the system volume in dB. Code: ${err.code}, message: ${err.message}`);
     return;
@@ -902,7 +902,7 @@ getSystemVolumeInDb(volumeType: AudioVolumeType, volumeLevel: number, device: De
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-audioVolumeGroupManager.getSystemVolumeInDb(audio.AudioVolumeType.MEDIA, 3, audio.DeviceType.SPEAKER).then((volumeDb: number) => {
+audioVolumeGroupManager.getSystemVolumeInDb(audio.AudioVolumeType.MEDIA, 3, audio.DeviceType.SPEAKER).then((volumeDb) => {
   console.info(`Succeeded in obtaining the system volume in dB, volumeDb: ${volumeDb}.`);
 }).catch((err: BusinessError) => {
   console.error(`Failed to obtain the system volume in dB. Code: ${err.code}, message: ${err.message}`);
@@ -950,7 +950,7 @@ getSystemVolumeInDbSync(volumeType: AudioVolumeType, volumeLevel: number, device
 import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
-  let volumeDb: number = audioVolumeGroupManager.getSystemVolumeInDbSync(audio.AudioVolumeType.MEDIA, 3, audio.DeviceType.SPEAKER);
+  let volumeDb = audioVolumeGroupManager.getSystemVolumeInDbSync(audio.AudioVolumeType.MEDIA, 3, audio.DeviceType.SPEAKER);
   console.info(`Succeeded in obtaining the system volume in dB, volumeDb: ${volumeDb}.`);
 } catch (err) {
   let error = err as BusinessError;
@@ -970,7 +970,7 @@ getMaxAmplitudeForInputDevice(inputDevice: AudioDeviceDescriptor): Promise&lt;nu
 
 | 参数名     | 类型                                | 必填 | 说明                                                     |
 | ----------- | ------------------------------------- | ---- | --------------------------------------------------- |
-| inputDevice |[AudioDeviceDescriptor](arkts-apis-audio-i.md#audiodevicedescriptor) | 是   | 获取最大电平值的设备信息。                                 |
+| inputDevice |[AudioDeviceDescriptor](arkts-apis-audio-i.md#audiodevicedescriptor) | 是   | 获取最大电平值的设备信息。 |
 
 **返回值：**
 

@@ -9620,7 +9620,7 @@ Allows a system application to register an agent hook.
 
 **Certificate-based authorization**: true
 
-**Supported devices**: phones | PCs/2-in-1 devices | tablets
+**Supported devices**: phones | PCs/2-in-1 devices | tablets | cars | TVs | wearables
 
 **Since**: 26.0.1
 

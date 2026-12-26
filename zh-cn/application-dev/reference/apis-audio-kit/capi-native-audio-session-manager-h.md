@@ -77,6 +77,8 @@
 | [OH_AudioCommon_Result OH_AudioSessionManager_SetCaptureMuteHint(OH_AudioSessionManager *audioSessionManager, bool mute)](#oh_audiosessionmanager_setcapturemutehint) | - | 应用将当前音频会话内录音流的自身静音状态传递给系统音频模块。该接口用于向系统音频模块上报当前音频会话内录音流的静音状态，不会改变录音流的实际静音状态。当前仅在部分PC/2in1设备上，系统音频模块会基于设置的状态调整策略以降低功耗。该接口仅在当前音频会话存在运行中的录音流时允许调用，否则返回错误码AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE。若某条录音流同时调用了流级接口和本接口，流级接口设置优先级更高，以流级接口设置值为准。 |
 | [bool OH_AudioSessionManager_IsOtherMediaPlaying(OH_AudioSessionManager *audioSessionManager)](#oh_audiosessionmanager_isothermediaplaying) | - | 检查是否有其他应用正在播放MUSIC、MOVIE、AUDIOBOOK、GAME四种媒体类型的音频，已激活媒体类型的音频会话也将会被检查。 |
 | [OH_AudioCommon_Result OH_AudioSessionManager_SetBehavior(OH_AudioSessionManager *audioSessionManager, uint32_t behavior)](#oh_audiosessionmanager_setbehavior) | - | 设置音频会话行为参数（支持多种标志位的组合使用）。当音频会话在激活状态时调用此接口后，必须重新调用接口[OH_AudioSessionManager_ActivateAudioSession()](capi-native-audio-session-manager-h.md#oh_audiosessionmanager_activateaudiosession)使其生效。 |
+| [OH_AudioCommon_Result OH_AudioSessionManager_SetSystemFadeInEnabled(OH_AudioSessionManager *audioSessionManager, bool enabled)](#oh_audiosessionmanager_setsystemfadeinenabled) | - | 在系统音频焦点被打断、恢复播放场景下，用于启用或禁用系统淡入效果。在系统音频焦点被暂停后恢复播放场景下，用于启用或禁用应用的系统淡入效果，使音量从0渐变到目标音量。系统默认为启用。应用进程重启后，状态重置。 |
+| [OH_AudioCommon_Result OH_AudioSessionManager_SetSystemFadeOutEnabled(OH_AudioSessionManager *audioSessionManager, bool enabled)](#oh_audiosessionmanager_setsystemfadeoutenabled) | - | 在系统音频焦点被打断、暂停场景下，用于启用或禁用系统淡出效果。在系统音频焦点被打断、音频流暂停等场景下，用于启用或禁用应用的系统淡出效果，使音量从当前值渐变到0。系统默认为启用。应用进程重启后，状态重置。 |
 
 ## 枚举类型说明
 
@@ -982,4 +984,73 @@ OH_AudioCommon_Result OH_AudioSessionManager_SetBehavior(OH_AudioSessionManager 
 | -- | -- |
 | [OH_AudioCommon_Result](capi-native-audio-common-h.md#oh_audiocommon_result) | AUDIOCOMMON_RESULT_SUCCESS：函数执行成功。<br>         AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM：参数为空指针或超出范围。<br>         AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE：非法状态。 |
 
+### OH_AudioSessionManager_SetSystemFadeInEnabled()
+
+```c
+OH_AudioCommon_Result OH_AudioSessionManager_SetSystemFadeInEnabled(OH_AudioSessionManager *audioSessionManager, bool enabled);
+```
+
+**描述**
+
+在系统音频焦点被暂停后恢复播放场景下，用于启用或禁用应用的系统淡入效果，使音量从0渐变到目标音量。
+
+系统默认为启用。应用进程重启后，状态重置。
+
+> **说明：**
+>
+> - 必须在[OH_AudioSessionManager_ActivateAudioSession()](capi-native-audio-session-manager-h.md#oh_audiosessionmanager_activateaudiosession)之前调用此接口，激活后生效。
+> - 该接口仅在应用作为被打断方时调用才生效，用于控制应用自身的淡入效果。若禁用，应用恢复播放时不会产生淡入效果。
+> - 如果同时调用了[OH_AudioRenderer_SetSystemFadeInEnabled()](capi-native-audiorenderer-h.md#oh_audiorenderer_setsystemfadeinenabled)和本接口，则OH_AudioRenderer_SetSystemFadeInEnabled的设置优先生效。
+> - 如果应用已调用[OH_AudioRenderer_SetVolumeWithRamp()](capi-native-audiorenderer-h.md#oh_audiorenderer_setvolumewithramp)，则无论此设置为何值，系统淡入效果均自动禁用。
+> - 是否支持淡入特性由系统决定。对于系统不支持的场景，即使将enabled设为true也无法启用该特性。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| [OH_AudioSessionManager](capi-ohaudio-oh-audiosessionmanager.md) *audioSessionManager | 指向[OH_AudioManager_GetAudioSessionManager](capi-native-audio-session-manager-h.md#oh_audiomanager_getaudiosessionmanager)创建的音频会话管理实例。 |
+| bool enabled | 表示是否启用系统淡入效果。true表示启用，false表示禁用，默认为true。 |
+
+**返回：**
+
+| 类型 | 说明 |
+| -- | -- |
+| [OH_AudioCommon_Result](capi-native-audio-common-h.md#oh_audiocommon_result) | AUDIOCOMMON_RESULT_SUCCESS：函数执行成功。<br> AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM：参数audioSessionManager为空指针。<br> AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE：系统当前内部状态异常，例如内部AudioSession对象不存在。 |
+
+### OH_AudioSessionManager_SetSystemFadeOutEnabled()
+
+```c
+OH_AudioCommon_Result OH_AudioSessionManager_SetSystemFadeOutEnabled(OH_AudioSessionManager *audioSessionManager, bool enabled);
+```
+
+**描述**
+
+在系统音频焦点被打断、音频流暂停等场景下，用于启用或禁用应用的系统淡出效果，使音量从当前值渐变到0。
+
+系统默认为启用。应用进程重启后，状态重置。
+
+> **说明：**
+>
+> - 必须在[OH_AudioSessionManager_ActivateAudioSession()](capi-native-audio-session-manager-h.md#oh_audiosessionmanager_activateaudiosession)之前调用此接口，激活后生效。
+> - 该接口仅在应用作为打断方时调用才生效，用于控制被打断方的淡出效果。即使被打断方自身未禁用淡出效果，打断方禁用后被打断方也不会产生淡出效果。
+> - 如果同时调用了[OH_AudioRenderer_SetSystemFadeOutEnabled()](capi-native-audiorenderer-h.md#oh_audiorenderer_setsystemfadeoutenabled)和本接口，则OH_AudioRenderer_SetSystemFadeOutEnabled的设置优先生效。
+> - 如果应用已调用[OH_AudioRenderer_SetVolumeWithRamp()](capi-native-audiorenderer-h.md#oh_audiorenderer_setvolumewithramp)，则无论此设置为何值，系统淡出效果均自动禁用。
+> - 是否支持淡出特性由系统决定。对于系统不支持的场景，即使将enabled设为true也无法启用该特性。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| [OH_AudioSessionManager](capi-ohaudio-oh-audiosessionmanager.md) *audioSessionManager | 指向[OH_AudioManager_GetAudioSessionManager](capi-native-audio-session-manager-h.md#oh_audiomanager_getaudiosessionmanager)创建的音频会话管理实例。 |
+| bool enabled | 表示是否启用系统淡出效果。true表示启用，false表示禁用，默认为true。 |
+
+**返回：**
+
+| 类型 | 说明 |
+| -- | -- |
+| [OH_AudioCommon_Result](capi-native-audio-common-h.md#oh_audiocommon_result) | AUDIOCOMMON_RESULT_SUCCESS：函数执行成功。<br> AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM：参数audioSessionManager为空指针。<br>AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE：系统当前内部状态异常，例如内部AudioSession对象不存在。 |
 
