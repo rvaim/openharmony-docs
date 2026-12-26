@@ -95,7 +95,7 @@ status: active
 
    检查项如下：
 
-   - 注册`streamUsage`：确认on调用时传入的`streamUsage`值是否正确。例如监听媒体音量应使用`STREAM_USAGE_MUSIC`，监听铃声音量应使用`STREAM_USAGE_RINGTONE`。
+   - 注册`streamUsage`：确认on()调用时传入的`streamUsage`值是否正确。例如监听媒体音量应使用`STREAM_USAGE_MUSIC`，监听铃声音量应使用`STREAM_USAGE_RINGTONE`。
    - 实际变化场景：确认触发音量变化的操作（如按音量键、设置调节）实际影响的`streamUsage`与注册监听的`streamUsage`是否相同。两者不一致时，回调自然不会被触发。
 
 5. 确认`AudioVolumeManager`实例生命周期。
@@ -104,7 +104,7 @@ status: active
 
 6. 确认是否基于同一个`AudioVolumeManager`实例调用`on()`与`off()`。
 
-   如果调用off后回调仍继续触发，需要确认`on()`与`off()`是否基于同一个`AudioVolumeManager`实例调用。`on()`与`off()`必须基于同一实例，否则取消不会生效，回调仍会触发。
+   如果调用off()后回调仍继续触发，需要确认`on()`与`off()`是否基于同一个`AudioVolumeManager`实例调用。`on()`与`off()`必须基于同一实例，否则取消不会生效，回调仍会触发。
 
    检查项如下：
 

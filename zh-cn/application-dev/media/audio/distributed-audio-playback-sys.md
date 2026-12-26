@@ -42,7 +42,7 @@ status: active
 
 2. 创建AudioDeviceDescriptor对象，用于指定音频输出设备。
 
-3. 调用selectOutputDevice，将当前设备播放的所有音频投放到指定的远端设备。
+3. 调用selectOutputDevice()，将当前设备播放的所有音频投放到指定的远端设备。
 
 ```ts
 import { audio } from '@kit.AudioKit';
