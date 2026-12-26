@@ -23,7 +23,7 @@ JSVM-API provides APIs for converting data between C/C++ and JavaScript (JS) dat
 
 Before using JSVM to operate JS objects, you need to understand the following basic concepts:
 
-- Conversion between JS and C/C primitives: You can use JSVM-API to convert JS values to C/C++ data types, for example, convert a JS value into a C/C++ integer and convert a JS string into a C/C++ string array. You can also convert C/C++ data into a JS value and return the JS value to JS.
+- Conversion between JS and C/C++ primitives: You can use JSVM-API to convert JS values to C/C++ data types, for example, convert a JS value into a C/C++ integer and convert a JS string into a C/C++ string array. You can also convert C/C++ data into a JS value and return the JS value to JS.
 
 ## Available APIs
 

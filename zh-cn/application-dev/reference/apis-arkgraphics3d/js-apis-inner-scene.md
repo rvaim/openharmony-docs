@@ -1076,13 +1076,13 @@ getNodeByPath(path: string, type?: NodeType): Node | null
 | 参数名 | 类型 | 必填 | 说明 |
 | ---- | ---- | ---- | ---- |
 | path | string | 是 | 场景节点层次中的路径。每层之间使用'/'符号进行分割。|
-| type | [NodeType](js-apis-inner-scene-nodes.md#nodetype) | 否 | 预期返回的节点类型。当需要确保返回特定类型的节点时传入此参数，不传入时返回路径上找到的第一个节点（不限制类型）。默认值为空。|
+| type | [NodeType](js-apis-inner-scene-nodes.md#nodetype) | 否 | 预期返回的节点类型。当需要确保返回特定类型的节点时传入此参数，不传入时返回路径上找到的第一个节点（不限制类型）。默认值为undefined。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | ---- | ---- |
-| [Node](js-apis-inner-scene-nodes.md#node) \| null | 返回请求节点的实例，如果没有找到或者找到的节点类型与传入的参数不相符则返回空。 |
+| [Node](js-apis-inner-scene-nodes.md#node) \| null | 返回请求节点的实例，如果没有找到或者找到的节点类型与传入的参数不相符则返回null。 |
 
 **示例：**
 

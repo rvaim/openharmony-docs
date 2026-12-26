@@ -53,7 +53,7 @@ setDisposedStatus(appId: string, disposedWant: Want): Promise\<void>
 | ------ | -------------------------------------- |
 | 201 | Permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 801 | Capability not supported. |
 | 17700005 | The specified app ID is empty string. |
 
@@ -108,7 +108,7 @@ setDisposedStatus(appId: string, disposedWant: Want, callback: AsyncCallback\<vo
 | ------ | -------------------------------------- |
 | 201 | Permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 801 | Capability not supported. |
 | 17700005 | The specified app ID is empty string. |
 
@@ -164,7 +164,7 @@ setDisposedStatusSync(appId: string, disposedWant: Want): void;
 | ------ | -------------------------------------- |
 | 201 | Permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 801 | Capability not supported. |
 | 17700005 | The specified app ID is empty string. |
 
@@ -217,7 +217,7 @@ getDisposedStatus(appId: string): Promise\<Want>;
 | ------ | -------------------------------------- |
 | 201 | Permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 801 | Capability not supported. |
 | 17700005 | The specified app ID is empty string. |
 
@@ -270,7 +270,7 @@ getDisposedStatus(appId: string, callback: AsyncCallback\<Want>): void;
 | ------ | -------------------------------------- |
 | 201 | Permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 801 | Capability not supported. |
 | 17700005 | The specified app ID is empty string. |
 
@@ -329,7 +329,7 @@ getDisposedStatusSync(appId: string): Want;
 | ------ | -------------------------------------- |
 | 201 | Permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 801 | Capability not supported. |
 | 17700005 | The specified app ID is empty string. |
 
@@ -382,7 +382,7 @@ deleteDisposedStatus(appId: string): Promise\<void>
 | ------ | -------------------------------------- |
 | 201 | Permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 801 | Capability not supported. |
 | 17700005 | The specified app ID is empty string. |
 
@@ -435,7 +435,7 @@ deleteDisposedStatus(appId: string, callback: AsyncCallback\<void>) : void
 | ------ | -------------------------------------- |
 | 201 | Permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 801 | Capability not supported. |
 | 17700005 | The specified app ID is empty string. |
 
@@ -487,7 +487,7 @@ deleteDisposedStatusSync(appId: string, appIndex?: number) : void
 | ------ | -------------------------------------- |
 | 201 | Permission denied. |
 | 202 | Permission denied. A non-system application is not allowed to call a system API. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 801 | Capability not supported. |
 | 17700005 | The specified app ID is invalid. |
 | 17700061 | AppIndex is not in the valid range.<br>适用版本： 12+ |
@@ -542,7 +542,7 @@ getDisposedRule(appId: string, appIndex?: number): DisposedRule
 | ------ | -------------------------------------- |
 | 201 | Permission denied. |
 | 202 | Permission denied. A non-system application is not allowed to call a system API. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 801 | Capability not supported. |
 | 17700005 | The specified app ID is invalid. |
 | 17700061 | AppIndex is not in the valid range.<br>适用版本： 12+ |
@@ -688,7 +688,7 @@ setDisposedRule(appId: string, rule: DisposedRule, appIndex?: number): void
 | ------ | -------------------------------------- |
 | 201 | Permission denied. |
 | 202 | Permission denied. A non-system application is not allowed to call a system API. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 801 | Capability not supported. |
 | 17700005 | The specified app ID is invalid. |
 | 17700061 | AppIndex is not in the valid range.<br>适用版本： 12+ |
@@ -847,7 +847,7 @@ setUninstallDisposedRule(appIdentifier: string, rule: UninstallDisposedRule, app
 | ------ | -------------------------------------- |
 | 201 | Permission denied. |
 | 202 | Permission denied. A non-system application is not allowed to call a system API. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 801 | Capability not supported. |
 | 17700061 | AppIndex is not in the valid range. |
 | 17700074 | The specified appIdentifier is invalid. |
@@ -912,7 +912,7 @@ getUninstallDisposedRule(appIdentifier: string, appIndex?: number): UninstallDis
 | ------ | -------------------------------------- |
 | 201 | Permission denied. |
 | 202 | Permission denied. A non-system application is not allowed to call a system API. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 801 | Capability not supported. |
 | 17700061 | AppIndex is not in the valid range. |
 | 17700074 | The specified appIdentifier is invalid. |
@@ -961,7 +961,7 @@ deleteUninstallDisposedRule(appIdentifier: string, appIndex?: number): void
 | ------ | -------------------------------------- |
 | 201 | Permission denied. |
 | 202 | Permission denied. A non-system application is not allowed to call a system API. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 801 | Capability not supported. |
 | 17700061 | AppIndex is not in the valid range. |
 | 17700074 | The specified appIdentifier is invalid. |

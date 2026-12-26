@@ -28,6 +28,10 @@ getDefaultApplication(type: string, userId?: number): Promise\<BundleInfo>
 
 **需要权限：** ohos.permission.GET_DEFAULT_APPLICATION
 
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+
 **系统能力：** SystemCapability.BundleManager.BundleFramework.DefaultApp
 
 **系统接口：**  此接口为系统接口。
@@ -53,7 +57,7 @@ getDefaultApplication(type: string, userId?: number): Promise\<BundleInfo>
 | -------- | ----------------------------------------- |
 | 201 | Permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 801 | Capability not supported. |
 | 17700004 | The specified user ID is not found.       |
 | 17700023 | The specified default app does not exist. |
@@ -99,6 +103,10 @@ getDefaultApplication(type: string, userId: number, callback: AsyncCallback\<Bun
 
 **需要权限：** ohos.permission.GET_DEFAULT_APPLICATION
 
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+
 **系统能力：** SystemCapability.BundleManager.BundleFramework.DefaultApp
 
 **系统接口：**  此接口为系统接口。
@@ -119,7 +127,7 @@ getDefaultApplication(type: string, userId: number, callback: AsyncCallback\<Bun
 | -------- | ----------------------------------------- |
 | 201 | Permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 801 | Capability not supported. |
 | 17700004 | The specified user ID is not found.       |
 | 17700023 | The specified default app does not exist. |
@@ -185,7 +193,7 @@ getDefaultApplication(type: string, callback: AsyncCallback\<BundleInfo>) : void
 | -------- | ----------------------------------------- |
 | 201 | Permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 801 | Capability not supported. |
 | 17700023 | The specified default app does not exist. |
 | 17700025 | The specified type is invalid.            |
@@ -230,6 +238,10 @@ getDefaultApplicationSync(type: string, userId?: number): BundleInfo
 
 **需要权限：** ohos.permission.GET_DEFAULT_APPLICATION
 
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+
 **系统能力：** SystemCapability.BundleManager.BundleFramework.DefaultApp
 
 **系统接口：**  此接口为系统接口。
@@ -255,7 +267,7 @@ getDefaultApplicationSync(type: string, userId?: number): BundleInfo
 | -------- | ----------------------------------------- |
 | 201 | Permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 801 | Capability not supported. |
 | 17700004 | The specified user ID is not found.       |
 | 17700023 | The specified default app does not exist. |
@@ -299,6 +311,10 @@ setDefaultApplication(type: string, elementName: ElementName, userId?: number): 
 
 **需要权限：** ohos.permission.SET_DEFAULT_APPLICATION
 
+> **说明：**
+>
+> 跨用户设置默认应用时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+
 **系统能力：** SystemCapability.BundleManager.BundleFramework.DefaultApp
 
 **系统接口：**  此接口为系统接口。
@@ -325,7 +341,7 @@ setDefaultApplication(type: string, elementName: ElementName, userId?: number): 
 | -------- | ---------------------------------------------- |
 | 201 | Permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 801 | Capability not supported. |
 | 17700004 | The specified user ID is not found.            |
 | 17700025 | The specified type is invalid.                 |
@@ -391,6 +407,10 @@ setDefaultApplication(type: string, elementName: ElementName, userId: number, ca
 
 **需要权限：** ohos.permission.SET_DEFAULT_APPLICATION
 
+> **说明：**
+>
+> 跨用户设置默认应用时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+
 **系统能力：** SystemCapability.BundleManager.BundleFramework.DefaultApp
 
 **系统接口：**  此接口为系统接口。
@@ -412,7 +432,7 @@ setDefaultApplication(type: string, elementName: ElementName, userId: number, ca
 | -------- | ---------------------------------------------- |
 | 201 | Permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 801 | Capability not supported. |
 | 17700004 | The specified user ID is not found.            |
 | 17700025 | The specified type is invalid.                 |
@@ -494,7 +514,7 @@ setDefaultApplication(type: string, elementName: ElementName, callback: AsyncCal
 | -------- | ---------------------------------------------- |
 | 201 | Permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 801 | Capability not supported. |
 | 17700025 | The specified type is invalid.                 |
 | 17700028 | The specified ability does not match the type. |
@@ -554,6 +574,10 @@ setDefaultApplicationSync(type: string, elementName: ElementName, userId?: numbe
 
 **需要权限：** ohos.permission.SET_DEFAULT_APPLICATION
 
+> **说明：**
+>
+> 跨用户设置默认应用时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+
 **系统能力：** SystemCapability.BundleManager.BundleFramework.DefaultApp
 
 **系统接口：**  此接口为系统接口。
@@ -574,7 +598,7 @@ setDefaultApplicationSync(type: string, elementName: ElementName, userId?: numbe
 | -------- | ---------------------------------------------- |
 | 201 | Permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 801 | Capability not supported. |
 | 17700004 | The specified user ID is not found.            |
 | 17700025 | The specified type is invalid.                 |
@@ -641,6 +665,10 @@ resetDefaultApplication(type: string, userId?: number): Promise\<void>
 
 **需要权限：** ohos.permission.SET_DEFAULT_APPLICATION
 
+> **说明：**
+>
+> 跨用户重置默认应用时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+
 **系统能力：** SystemCapability.BundleManager.BundleFramework.DefaultApp
 
 **系统接口：**  此接口为系统接口。
@@ -666,7 +694,7 @@ resetDefaultApplication(type: string, userId?: number): Promise\<void>
 | -------- | ----------------------------------- |
 | 201 | Permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 801 | Capability not supported. |
 | 17700004 | The specified user ID is not found. |
 | 17700025 | The specified type is invalid.      |
@@ -712,6 +740,10 @@ resetDefaultApplication(type: string, userId: number, callback: AsyncCallback\<v
 
 **需要权限：** ohos.permission.SET_DEFAULT_APPLICATION
 
+> **说明：**
+>
+> 跨用户重置默认应用时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+
 **系统能力：** SystemCapability.BundleManager.BundleFramework.DefaultApp
 
 **系统接口：**  此接口为系统接口。
@@ -732,7 +764,7 @@ resetDefaultApplication(type: string, userId: number, callback: AsyncCallback\<v
 | -------- | ----------------------------------- |
 | 201 | Permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 801 | Capability not supported. |
 | 17700004 | The specified user ID is not found. |
 | 17700025 | The specified type is invalid.      |
@@ -799,7 +831,7 @@ resetDefaultApplication(type: string, callback: AsyncCallback\<void>) : void
 | -------- | ----------------------------------- |
 | 201 | Permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 801 | Capability not supported. |
 | 17700025 | The specified type is invalid.      |
 
@@ -843,6 +875,10 @@ resetDefaultApplicationSync(type: string, userId?: number): void
 
 **需要权限：** ohos.permission.SET_DEFAULT_APPLICATION
 
+> **说明：**
+>
+> 跨用户重置默认应用时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+
 **系统能力：** SystemCapability.BundleManager.BundleFramework.DefaultApp
 
 **系统接口：**  此接口为系统接口。
@@ -862,7 +898,7 @@ resetDefaultApplicationSync(type: string, userId?: number): void
 | -------- | ----------------------------------- |
 | 201 | Permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 801 | Capability not supported. |
 | 17700004 | The specified user ID is not found. |
 | 17700025 | The specified type is invalid.      |

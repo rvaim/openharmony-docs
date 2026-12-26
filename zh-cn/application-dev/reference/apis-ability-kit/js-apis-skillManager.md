@@ -165,7 +165,7 @@ getSkillInfo(bundleName: string, moduleName: string, skillName: string, flags: n
 
 > **说明：**
 >
-> 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -237,7 +237,7 @@ getSkillInfos(bundleName: string, flags: number, userId?: number): Promise\<Arra
 
 > **说明：**
 >
-> 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -303,7 +303,7 @@ getAllSkillInfos(flags: number, userId?: number): Promise\<Array\<[SkillInfo](js
 
 > **说明：**
 >
-> 跨用户查询时还需要 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 

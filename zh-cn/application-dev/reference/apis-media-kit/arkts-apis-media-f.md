@@ -614,7 +614,7 @@ async function test(context: Context){
 
 createMediaSourceWithStreamData(streams: Array\<MediaStream>): MediaSource
 
-创建流媒体多码率媒体来源实例方法，当前仅支持HTTP-FLV协议格式多码率。
+创建流媒体多码率媒体来源实例方法，当前仅对LAS（Live Adaptive Streaming，基于HTTP-FLV的直播自适应码率协议）直播流生效，通过传入多路不同码率的FLV直播流实现自适应码率切换。可使用[setBitrate](arkts-apis-media-AVPlayer.md#setbitrate9)接口手动切换码率。
 
 **原子化服务API：** 从API version 19开始，该接口支持在原子化服务中使用。
 
@@ -674,7 +674,7 @@ createMediaSourceWithFd(fdSrc: AVFileDescriptor): MediaSource | undefined
 import { common } from '@kit.AbilityKit';
 
 async test() {
-  let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
+  let context = this.getUIContext().getHostContext() as common.UIAbilityContext; // 请在组件内获取context。
   let fdSrc = await context.resourceManager.getRawFd('xxx.mp4');
   let mediaSource : media.MediaSource | undefined = media.createMediaSourceWithFd(fdSrc);
 }
@@ -713,7 +713,7 @@ import { common } from '@kit.AbilityKit';
 import { fileIo as fs, ReadOptions } from '@kit.CoreFileKit';
 
 async test() {
-  let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
+  let context = this.getUIContext().getHostContext() as common.UIAbilityContext; // 请在组件内获取context。
   let fileDescriptor = await context.resourceManager.getRawFd('xxx.mp4');
   let file = fs.openSync("xxx.mp4");
   let dataSrc: media.AVDataSrcDescriptor = {

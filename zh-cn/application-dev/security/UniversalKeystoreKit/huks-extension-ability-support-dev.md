@@ -72,15 +72,31 @@
 5. 在CryptoAbility.ets文件中导入依赖包，自定义类继承[CryptoExtensionAbility](../../reference/apis-universal-keystore-kit/js-apis-CryptoExtensionAbility.md)组件并按需实现其中的接口函数。此处给出实现参考，与底层驱动的调用对应关系参见下文。
 
    ``` TypeScript
-   import { huks, huksExternalCrypto, CryptoExtensionAbility, HuksCryptoExtensionCertInfo, HuksCryptoExtensionResult, HuksCryptoExtensionResultCode } from '@kit.UniversalKeystoreKit';
-   import { util } from '@kit.ArkTS';
+   import { huks, huksExternalCrypto, CryptoExtensionAbility, HuksCryptoExtensionResult, HuksCryptoExtensionParam, HuksCryptoExtensionParams } from '@kit.UniversalKeystoreKit';
    import { cryptoFramework } from '@kit.CryptoArchitectureKit';
-   import { deviceInfo } from '@kit.BasicServicesKit';
+
+   // 底层UKey句柄的实际结构。根据实际情况定义，此处仅做参考
+   interface DriverHandle {
+     ukeyHandle: number;
+   }
+
+   // 会话中间数据。根据实际情况定义，此处仅做参考
+   interface SessionState {
+     algorithm: string;
+     keySize: number;
+     purpose: number;
+   }
+
+   // 底层UKey返回的错误结构。根据实际情况定义，此处仅做参考
+   interface UKeyDriverError {
+     driverCode: number;
+     errorDesc?: string;
+   }
 
    export class CryptoExtension extends CryptoExtensionAbility {
      // 建议的状态管理机制，仅供参考
      // 1. 句柄映射表：key = "${uid}:${handle}"，value = 底层UKey句柄
-     private handleMap: Map<string, YourDriverHandle> = new Map();
+     private handleMap: Map<string, DriverHandle> = new Map();
 
      // 2. 会话状态表：key = "${uid}:${sessionHandle}"，value = 会话中间数据
      private sessionMap: Map<string, SessionState> = new Map();
@@ -100,18 +116,17 @@
      private extractUid(params: Array<huksExternalCrypto.HuksExternalCryptoParam> | HuksCryptoExtensionParam[]): string | undefined {
        const arr = params as Array<huksExternalCrypto.HuksExternalCryptoParam>;
        const param = arr.find(p =>
-         p.tag === huksExternalCrypto.HuksExternalCryptoTag.HUKS_EXT_CRYPTO_TAG_UID
+       p.tag === huksExternalCrypto.HuksExternalCryptoTag.HUKS_EXT_CRYPTO_TAG_UID
        );
        return param?.value?.toString();
      }
 
      // 从huks.HuksOptions/HuksCryptoExtensionParams类型params中提取UID
      private extractUidFromSessionParams(params: huks.HuksOptions | HuksCryptoExtensionParams): string | undefined {
-       const props = (params as huks.HuksOptions).properties as Array<huksExternalCrypto.HuksExternalCryptoParam> | undefined;
+       const props = (params as huks.HuksOptions).properties;
        if (!props) return undefined;
-       const param = props.find(p =>
-         p.tag === huksExternalCrypto.HuksExternalCryptoTag.HUKS_EXT_CRYPTO_TAG_UID
-       );
+       const uidTag = huksExternalCrypto.HuksExternalCryptoTag.HUKS_EXT_CRYPTO_TAG_UID as number;
+       const param = props.find(p => (p.tag as number) === uidTag);
        return param?.value?.toString();
      }
 
@@ -127,7 +142,7 @@
      }
 
      // 统一错误返回辅助
-     private failResult(result: HuksCryptoExtensionResult, code: number, error?: unknown): HuksCryptoExtensionResult {
+     private failResult(result: HuksCryptoExtensionResult, code: number, error?: UKeyDriverError): HuksCryptoExtensionResult {
        result.resultCode = code;
        if (error !== undefined) {
          result.errInfo = {
@@ -203,7 +218,7 @@
 
 ### 调用onCloseResource关闭资源
 
-从API版本22开始，onCloseResource用于关闭指定资源（如释放会话或连接）,handle为待关闭资源的句柄。当调用成功时，返回值中的resultCode成员需设置为0；调用失败时，resultCode携带错误码信息。
+从API版本22开始，onCloseResource用于关闭指定资源（如释放会话或连接），handle为待关闭资源的句柄。当调用成功时，返回值中的resultCode成员需设置为0；调用失败时，resultCode携带错误码信息。
 
    ``` TypeScript
    onCloseResource(handle: string, params: Array<huksExternalCrypto.HuksExternalCryptoParam> | HuksCryptoExtensionParam[]): Promise<HuksCryptoExtensionResult> {
@@ -267,7 +282,7 @@
        const keyPair = rsaGenerator.generateKeyPairSync();
        this.pinDecryptKey = keyPair.priKey;
        this.pinDecryptAlgo = `${encryptionAlgo}|${padding}`;
-       // 3. 将公钥导出，并转换为Json字符串
+       // 3. 将公钥导出，并转换为JSON字符串
        const pkData = Array.from(keyPair.pubKey.getEncoded().data);
        const encoder = new util.TextEncoder();
        const info = encoder.encodeInto(JSON.stringify({
@@ -797,7 +812,7 @@
 
 ### 调用onImportWrappedKeyItem导入密钥对
 
-从API版本26.0.0开始，onImportWrappedKeyItem用于导入加密封装的密钥对。params中的参数为可选参数，由密钥管理扩展应用实现方定义支持范围。如未传入相应参数，密钥管理扩展应用实现方需设置默认行为。wrappedHandle用于指定解封密钥的密钥资源句柄，wrappedKey为封装密钥数据。当调用成功时，返回值中的resultCode成员需设置为0；调用失败时，resultCode携带错误码信息。
+从API版本26.0.0开始，onImportWrappedKeyItem用于导入加密封装的密钥对。params中的参数为可选参数，由密钥管理扩展应用实现方定义支持范围。如未传入相应参数，密钥管理扩展应用实现方需设置默认行为。wrappingHandle用于指定解封密钥的密钥资源句柄，wrappedKey为封装密钥数据。当调用成功时，返回值中的resultCode成员需设置为0；调用失败时，resultCode携带错误码信息。
 
    ``` TypeScript
    onImportWrappedKeyItem(handle: string, wrappingHandle: string, params: HuksCryptoExtensionParam[], wrappedKey: Uint8Array): Promise<HuksCryptoExtensionResult> {

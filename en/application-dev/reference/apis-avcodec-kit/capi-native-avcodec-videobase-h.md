@@ -5,6 +5,7 @@
 <!--Designer: @dpy2650-->
 <!--Tester: @baotianhao-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=8f435aaead45722f2180b19b67786b5f4010a34f translatedAt=2026-12-23T09:08:37.733Z pushedAt=2026-12-23T09:35:59.068Z nl=1 -->
 
 ## Overview
 
@@ -40,12 +41,14 @@ The file declares the native APIs for basic video encoding and decoding function
 
 | Name| Description|
 | -- | -- |
-| const char * OH_MD_KEY_VIDEO_METADATA_ROI_TOP | Pointer to the key that describes the top coordinate (y) of a single ROI rectangle. The value type is int32_t. The origin of the coordinate system is at the upper-left corner of the video. The value range is [0, OH_MD_KEY_VIDEO_METADATA_ROI_BOTTOM). This key is mandatory for ROI configuration.<br>**Since:** 26.0.0<br>**System capability**: SystemCapability.Multimedia.Media.CodecBase|
+| const char * OH_MD_KEY_VIDEO_METADATA_ROI_TOP | Pointer to the key that describes the top coordinate (y) of a single Region of Interest (ROI) rectangle. The value type is int32_t. The origin of the coordinate system is at the top-left corner of the video. The value range is [0, OH_MD_KEY_VIDEO_METADATA_ROI_BOTTOM). This is a required key when configuring ROI parameters.<br>**Since:** 26.0.0 |
 | const char * OH_MD_KEY_VIDEO_METADATA_ROI_LEFT | Pointer to the key that describes the left coordinate (x) of a single ROI rectangle. The value type is int32_t. The origin of the coordinate system is at the upper-left corner of the video. The value range is [0, OH_MD_KEY_VIDEO_METADATA_ROI_RIGHT). This key is mandatory for ROI configuration.<br>**Since:** 26.0.0|
 | const char * OH_MD_KEY_VIDEO_METADATA_ROI_BOTTOM | Pointer to the key that describes the bottom coordinate (y) of a single ROI rectangle. The value type is int32_t. The origin of the coordinate system is at the upper-left corner of the video. The value range is (OH_MD_KEY_VIDEO_METADATA_ROI_TOP, OH_MD_KEY_VIDEO_HEIGHT]. This key is mandatory for ROI configuration.<br>**Since:** 26.0.0|
 | const char * OH_MD_KEY_VIDEO_METADATA_ROI_RIGHT | Pointer to the key that describes the right coordinate (x) of a single ROI rectangle. The value type is int32_t. The origin of the coordinate system is at the upper-left corner of the video. The value range is (OH_MD_KEY_VIDEO_METADATA_ROI_LEFT, OH_MD_KEY_VIDEO_WIDTH]. This key is mandatory for ROI configuration.<br>**Since:** 26.0.0|
 | const char * OH_MD_KEY_VIDEO_METADATA_ROI_DELTA_QP | Pointer to the key that describes the relative quantization parameter (QP) offset value of a single ROI. The value type is int32_t. The value range is [-51, 51]. This key is optional for ROI configuration. If this key is not set, the encoder will use its default quantization parameter strategy for this region.<br>**Since:** 26.0.0|
 | const char * OH_MD_KEY_VIDEO_METADATA_ROI_SEM_LABEL | Pointer to the key that describes the semantic label of a single ROI. The value type is int32_t. The value must correspond to [OH_VideoMetadataRoiSemanticLabel](capi-native-avcodec-videobase-h.md#oh_videometadataroisemanticlabel). This key is optional for ROI configuration. If this key is not set, the region will use the default semantic processing strategy.<br>**Since:** 26.0.0|
+| const char * OH_MD_KEY_VIDEO_ENCODER_WITH_LOWPOWER_CAMERA | Pointer to the key that defines the enablement of capture-encoding joint low-power optimization. This key is the configuration switch for capture-encoding joint low-power optimization.<br>Use [OH_AVFormat_SetIntValue](./capi-native-avformat-h.md#oh_avformat_setintvalue) to set the enable state: **1** indicates that capture-encoding joint low-power optimization is enabled, and **0** indicates that this capability is disabled (default).<br>Usage constraint: This key is valid only for the video encoder and is an optional parameter. It can be configured at initialization through [OH_VideoEncoder_Configure](./capi-native-avcodec-videoencoder-h.md#oh_videoencoder_configure), or enabled at runtime through [OH_VideoEncoder_SetParameter](./capi-native-avcodec-videoencoder-h.md#oh_videoencoder_setparameter). After it is enabled, the capture side adjusts the capture configuration policy according to the encoding information to reduce overall power consumption.<br>**Since:** 26.0.1 |
+| const char * OH_MD_KEY_VIDEO_ENCODER_ENABLE_OPEN_GOP | Pointer to the key for enabling Open Group of Pictures (Open GOP) encoding. This key is optional. The value type is int32_t, and the supported values are **0** or **1**, with a default value of **0**.<br>- **1** indicates that Open GOP is enabled, the key frame is allowed to be a CRA (H.265), and subsequent frames can reference across GOPs.<br>- **0** indicates Closed GOP, the key frame is an IDR, and subsequent frames cannot reference across GOPs.<br>This key takes effect only for H.265 encoding on platforms that support B-frame encoding, and is configured in the [OH_VideoEncoder_Configure](capi-native-avcodec-videoencoder-h.md#oh_videoencoder_configure) phase.<br>When the platform does not support the Open GOP capability, setting this parameter returns **AV_ERR_INVALID_VAL**. It is recommended that developers first query the platform capability through [OH_AVCapability_IsFeatureSupported](capi-native-avcapability-h.md#oh_avcapability_isfeaturesupported) with [OH_AVCapabilityFeature](capi-native-avcapability-h.md#oh_avcapabilityfeature)::VIDEO_ENCODER_OPEN_GOP, and configure the encoder only after confirming support.<br>**Since:** 26.1.0 |
 
 ## Enum Description
 
@@ -79,7 +82,7 @@ OH_AVErrCode OH_VideoMetadata_AppendRoiString(char **roiStrInOut, OH_AVFormat *f
 
 Converts the ROI configuration in the OH_AVFormat handle into a string and appends it to the target string. This function extracts ROI attributes (such as coordinates, quantization parameter offset, and semantic label) from the provided format handle, constructs a standard ROI string, and appends it to the end of the string pointed to by `roiStrInOut`. If `*roiStrInOut` is NULL, a new string is allocated. If it is not NULL, the existing string is reallocated to append the new configuration.
 
-> **NOTE**
+> **NOTE** 
 > 
 > The caller owns the memory allocated for `*roiStrInOut`.
 > The memory is allocated using the C standard library allocator (`malloc`/`realloc`).
@@ -98,7 +101,7 @@ Converts the ROI configuration in the OH_AVFormat handle into a string and appen
 
 | Type| Description|
 | -- | -- |
-| OH_AVErrCode | `AV_ERR_OK`: The string is successfully converted and appended.<br> `AV_ERR_INVALID_VAL`: The `roiStrInOut` pointer or `format` handle is NULL, or the format lacks the required ROI key.<br> `AV_ERR_NO_MEMORY`: Internal memory allocation or reallocation fails.|
+| OH_AVErrCode | AV_ERR_OK: The string is successfully formatted and appended.<br> AV_ERR_INVALID_VAL: The **roiStrInOut** pointer or the format handle is null, or the format lacks the required ROI key.<br> AV_ERR_NO_MEMORY: The internal memory allocation or reallocation fails. |
 
 ### OH_VideoMetadata_GetRoiCount()
 
@@ -135,8 +138,11 @@ OH_AVErrCode OH_VideoMetadata_ParseRoiString(const char *roiStr, OH_AVFormat **o
 
 Parses the ROI string and fills the OH_AVFormat array provided by the caller.
 
->**NOTE**
->The caller takes ownership of each successfully created OH_AVFormat handle. On return, the valid handles are stored in the first `outCount` elements of the `outOwnedFormats` array. - On complete or partial success (`outCount` > 0), the caller must destroy each valid handle using [OH_AVFormat_Destroy](./capi-native-avformat-h.md#oh_avformat_destroy) to prevent memory leaks. - On complete failure (`outCount` == 0), no handles are created, and no destruction is required.
+> **NOTE** 
+> 
+> The caller owns each successfully created **OH_AVFormat** handle. On return, valid handles are stored in the first *outCount elements of the **outOwnedFormats** array.
+> - On full or partial success (*outCount > 0), the caller must use [OH_AVFormat_Destroy](./capi-native-avformat-h.md#oh_avformat_destroy) to destroy each valid handle one by one to prevent memory leak.
+> - On complete failure (*outCount == 0), no handle is created, and no destruction is required.
 
 **Since:** 26.0.0
 
@@ -154,3 +160,5 @@ Parses the ROI string and fills the OH_AVFormat array provided by the caller.
 | Type| Description|
 | -- | -- |
 | OH_AVErrCode | `AV_ERR_OK`: The operation is successful.<br> `AV_ERR_INVALID_VAL`: `roiStr`, `outOwnedFormats`, or `outCount` is NULL.|
+
+

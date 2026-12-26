@@ -51,7 +51,7 @@
     - [Interface (NavigationInfo)](arkts-apis-webview-NavigationInfo.md)
     - [Interface (NavigationThrottle)](arkts-apis-webview-NavigationThrottle.md)
     - [Interface (WebMessagePort)](arkts-apis-webview-WebMessagePort.md)
-    - [Interfaces (其他)](arkts-apis-webview-i.md)
+    - [Interfaces（其他）](arkts-apis-webview-i.md)
     - [Enums](arkts-apis-webview-e.md)
     - [Types](arkts-apis-webview-t.md)
   - [@ohos.web.netErrorList (ArkWeb网络协议栈错误列表)](arkts-apis-netErrorList.md)

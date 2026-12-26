@@ -303,7 +303,7 @@ OH_AudioCommon_Result OH_AudioStreamManager_IsUltraFastPlaybackSupported(OH_Audi
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_AudioCommon_Result](capi-native-audio-common-h.md#oh_audiocommon_result) | AUDIOCOMMON_RESULT_SUCCESS：函数执行成功。<br>          AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM：<br>                                                    1.参数streamManager为nullptr；<br>                                                    2.参数streamInfo无效；<br>                                                    3.参数supported为nullptr。<br>AUDIOCOMMON_RESULT_ERROR_SERVICE_DIED：音频服务进程异常退出。 |
+| [OH_AudioCommon_Result](capi-native-audio-common-h.md#oh_audiocommon_result) | AUDIOCOMMON_RESULT_SUCCESS：函数执行成功。<br>          AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM：入参错误，可能原因为：<br>1.参数streamManager为nullptr；<br>2.参数streamInfo为nullptr；<br>3.参数supported为nullptr；<br>4.参数usage无效。<br>AUDIOCOMMON_RESULT_ERROR_SERVICE_DIED：音频服务进程异常退出。 |
 
 ### OH_AudioStreamManager_IsUltraFastRecordingSupported()
  
@@ -332,7 +332,7 @@ OH_AudioCommon_Result OH_AudioStreamManager_IsUltraFastRecordingSupported(
  
 | 类型 | 说明 |
 | -- | -- |
-| [OH_AudioCommon_Result](capi-native-audio-common-h.md#oh_audiocommon_result) | AUDIOCOMMON_RESULT_SUCCESS：函数执行成功。<br>          AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM：<br>                                                    1.参数streamManager为nullptr；<br>                                                    2.参数streamInfo无效；<br>                                                    3.参数supported为nullptr。<br>AUDIOCOMMON_RESULT_ERROR_SERVICE_DIED：音频服务进程异常退出。 |
+| [OH_AudioCommon_Result](capi-native-audio-common-h.md#oh_audiocommon_result) | AUDIOCOMMON_RESULT_SUCCESS：函数执行成功。<br>          AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM：入参错误，可能原因为：<br>1.参数streamManager为nullptr；<br>2.参数streamInfo为nullptr；<br>3.参数supported为nullptr；<br>4.参数usage无效。<br>AUDIOCOMMON_RESULT_ERROR_SERVICE_DIED：音频服务进程异常退出。 |
  
 
 

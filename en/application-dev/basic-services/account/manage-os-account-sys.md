@@ -46,7 +46,7 @@ For details about complete system account information, see [OsAccountInfo](../..
 
 ## Creating a System Account
 
-The default system account is created during the system initialization. The user cal also create multiple system accounts as required.
+The default system account is created during the system initialization. The user can also create multiple system accounts as required.
 
 **Procedure**
 

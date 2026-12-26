@@ -188,7 +188,7 @@ Call [OH_CryptoSymKeyGenerator_Create](../../reference/apis-crypto-architecture-
 
 2. Call [OH_CryptoSymCipherParams_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipherparams_create) to create a parameter object, and call [OH_CryptoSymCipherParams_SetParam](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipherparams_setparam) to set the corresponding encryption parameters.
 
-3. Call [OH_CryptoSymCipher_Init](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_init) to set the mode to encryption (CRYPTO_ENCRYPT_MODE), specify the encryption key (OH_CryptoSymKey) and the encryption parameters corresponding to the GCM mode (OH_CryptoSymCipherParams), and initialize the encryption Cipher instance.
+3. Call [OH_CryptoSymCipher_Init](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_init) to set the mode to encryption (CRYPTO_ENCRYPT_MODE), specify the encryption key (OH_CryptoSymKey) and the encryption parameters corresponding to the CCM mode (OH_CryptoSymCipherParams), and initialize the encryption Cipher instance.
 
 4. Call [OH_CryptoSymCipher_Update](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_update) to update the data (plaintext).
    
@@ -352,7 +352,7 @@ Call [OH_CryptoSymKeyGenerator_Create](../../reference/apis-crypto-architecture-
 
 **Encryption**
 
-1. Call [OH_CryptoSymCipher_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_create) and specify the string parameter `'AES128|CBC|PKCS7'` to create a Cipher instance with the symmetric key type AES128, block mode CBC, and padding mode PKCS7 for decryption.
+1. Call [OH_CryptoSymCipher_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_create) and specify the string parameter `'AES128|CBC|PKCS7'` to create a Cipher instance with the symmetric key type AES128, block mode CBC, and padding mode PKCS7 for encryption.
 
 2. Call [OH_CryptoSymCipherParams_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipherparams_create) to create a parameter object, and call [OH_CryptoSymCipherParams_SetParam](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipherparams_setparam) to set the encryption parameters.
 

@@ -30,7 +30,7 @@ load(soundType: systemSoundManager.SystemSoundType): Promise&lt;void&gt;
 
 加载系统音效。使用Promise异步回调。
 
-**模型约束**：此接口仅可在Stage模型下使用。
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.Multimedia.SystemSound.Core
 
@@ -74,7 +74,7 @@ play(soundType: systemSoundManager.SystemSoundType): Promise&lt;void&gt;
 
 播放系统音效。使用Promise异步回调。
 
-**模型约束**：此接口仅可在Stage模型下使用。
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.Multimedia.SystemSound.Core
 
@@ -118,7 +118,7 @@ unload(soundType: systemSoundManager.SystemSoundType): Promise&lt;void&gt;
 
 卸载之前已加载的系统音效。使用Promise异步回调。
 
-**模型约束**：此接口仅可在Stage模型下使用。
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.Multimedia.SystemSound.Core
 
@@ -161,7 +161,7 @@ release(): Promise&lt;void&gt;
 
 释放系统音效播放器。使用Promise异步回调。
 
-**模型约束**：此接口仅可在Stage模型下使用。
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.Multimedia.SystemSound.Core
 

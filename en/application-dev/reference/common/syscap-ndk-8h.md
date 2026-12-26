@@ -54,4 +54,4 @@ Queries whether a specified system capability is supported. A system capability 
 
 | Type | Description | 
 | -------- | -------- |
-| bool | Query result of the system capability. The value **true** indicates that the system has the capability, and **false** indicates that it does not. | 
+| bool | Returns whether the specified system capability is supported. The value **true** indicates that the system has the capability, and **false** indicates that it does not. | 

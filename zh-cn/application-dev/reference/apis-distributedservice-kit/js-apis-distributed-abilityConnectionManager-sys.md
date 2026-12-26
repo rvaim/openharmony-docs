@@ -62,7 +62,7 @@ on(type:&nbsp;'collaborateEvent',&nbsp;sessionId:&nbsp;number,&nbsp;callback:&nb
   let sessionId = 100;
   // 注册collaborateEvent事件监听
   abilityConnectionManager.on('collaborateEvent', sessionId, (callbackInfo) => {
-    hilog.info(0x0000, 'testTag', 'session collaborateEvent, eventType is', callbackInfo.eventType);
+    hilog.info(0x0000, 'testTag', 'session collaborateEvent, eventType is %{public}d', callbackInfo.eventType);
   });
   ```
 
@@ -107,7 +107,7 @@ on(type:&nbsp;'receiveImage',&nbsp;sessionId:&nbsp;number,&nbsp;callback:&nbsp;C
   let sessionId = 100;
   // 注册receiveImage事件监听
   abilityConnectionManager.on('receiveImage', sessionId, (callbackInfo) => {
-    hilog.info(0x0000, 'testTag', 'session receiveImage, sessionId is', callbackInfo.sessionId);
+    hilog.info(0x0000, 'testTag', 'session receiveImage, sessionId is %{public}d', callbackInfo.sessionId);
   });
   ```
 

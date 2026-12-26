@@ -189,7 +189,7 @@
   {
     "forms": [
       {
-        "name": "UpdateDuration",
+        "name": "conditionUpdate",
         "description": "$string:widget_updateduration_desc",
         "src": "./ets/updateduration/pages/UpdateDurationCard.ets",
         "uiSyntax": "arkts",

@@ -176,7 +176,7 @@ Enumerates the preferred device categories available for recording with Bluetoot
 | Enum Item| Description|
 | -- | -- |
 | PREFERRED_NONE = 0 | No specific device preference.|
-| PREFERRED_DEFAULT = 1 | Prefers using Bluetooth or Nearlink devices for recording; whether to use low-latency or high-quality recording depends on the system.|
+| PREFERRED_DEFAULT = 1 | Prefers using Bluetooth or NearLink devices for recording; whether to use low-latency or high-quality recording depends on the system.|
 | PREFERRED_LOW_LATENCY = 2 | Prefers using Bluetooth or NearLink devices in low-latency mode for recording.|
 | PREFERRED_HIGH_QUALITY = 3 | Prefers using Bluetooth or NearLink devices in high-quality mode for recording.|
 

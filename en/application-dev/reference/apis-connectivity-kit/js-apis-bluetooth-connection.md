@@ -6,7 +6,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=cc0fc565309f1feee1e8ea853938538a7ace0021 translatedAt=2026-09-15T02:36:10.385Z pushedAt=2026-09-17T00:59:29.265Z -->
+<!-- md-trans-meta sourceCommit=d6eaf8f697690f6656d49d8834b7f5978087aad2 translatedAt=2026-12-15T01:38:36.404Z pushedAt=2026-12-18T02:12:16.255Z nl=1 -->
 
 The **connection** module provides capabilities such as Bluetooth device pairing, connection, status query, device scanning and discovery, scanning mode setting, battery level information obtaining, and event subscription. It is applicable to scenarios where Bluetooth device discovery, pairing, connection, and information query need to be implemented in an app.
 
@@ -133,7 +133,7 @@ Initiates the pairing process with a peer Bluetooth device. This API uses an asy
 
 | Name     | Type    | Mandatory | Description                                  |
 | -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string | Yes   | Address of the peer Bluetooth device to be paired, for example, "XX:XX:XX:XX:XX:XX". |
+| deviceId | string | Yes | Address of the peer Bluetooth device to be paired, for example, **11:22:33:44:55:66**. |
 | callback | AsyncCallback&lt;void&gt;  | Yes   | Callback used to return the result. If pairing is successful, **err** is **undefined**. Otherwise, **err** is an error object. |
 
 **Error Code**
@@ -156,7 +156,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 // callback
 try {
     connection.pairDevice('11:22:33:44:55:66', (err: BusinessError) => {
-        console.info('pairDevice, device name err:' + JSON.stringify(err));
+        console.error('pairDevice, device name err:' + JSON.stringify(err));
     });
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -185,7 +185,7 @@ Initiates the pairing process with a peer Bluetooth device. This API uses a prom
 
 | Name      | Type     | Mandatory   | Description                                  |
 | -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string | Yes    | Address of the peer Bluetooth device to be paired, for example, "XX:XX:XX:XX:XX:XX". |
+| deviceId | string | Yes | Address of the peer Bluetooth device to be paired, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -284,6 +284,237 @@ try {
 ```
 
 
+## connection.cancelPairedDevice
+
+cancelPairedDevice(deviceId: string, callback: AsyncCallback&lt;void&gt;): void
+
+Cancels a paired peer device. This API uses an asynchronous callback to return the result.
+
+For API version 26.1.0 and later, when a third-party application calls this API, a system confirmation dialog box is displayed before the pairing is canceled. The pairing is removed only after the user confirms the dialog box.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Required permissions**: ohos.permission.ACCESS_BLUETOOTH
+
+**System capability**: SystemCapability.Communication.Bluetooth.Core
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | ------ | ---- | ------------------------------------- |
+| deviceId | string | Yes | MAC address of the paired peer device to delete, for example, **11:22:33:44:55:66**. |
+| callback | AsyncCallback&lt;void&gt; | Yes | Callback used to return the result. If the paired device is deleted successfully, **err** is **undefined**. Otherwise, **err** is an error object. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Bluetooth Error Codes](errorcode-bluetoothManager.md).
+
+| ID | Error Message |
+| -------- | ---------------------------- |
+|201 | Permission denied.                 |
+|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
+|801 | Capability not supported.          |
+|2900001 | Service stopped.                         |
+|2900003 | Bluetooth disabled.                 |
+|2900013 | The user did not respond. |
+|2900014 | The user refused the action. |
+|2900016 | Device unpaired. |
+|2900099 | Operation failed.                        |
+
+**Example**
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+// callback
+try {
+    connection.cancelPairedDevice('11:22:33:44:55:66', (err: BusinessError) => {
+        console.info(`cancelPairedDevice, device name err:${JSON.stringify(err)}`);
+    });
+} catch (err) {
+    console.error(`errCode: ${(err as BusinessError).code}, errMessage: ${(err as BusinessError).message}`);
+}
+```
+
+
+## connection.cancelPairedDevice
+
+cancelPairedDevice(deviceId: string): Promise&lt;void&gt;
+
+Cancels a paired peer device. This API uses a promise to return the result.
+
+For API version 26.1.0 and later, when a third-party application calls this API, a system confirmation dialog box is displayed before the pairing is canceled. The pairing is removed only after the user confirms the dialog box.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Required permissions**: ohos.permission.ACCESS_BLUETOOTH
+
+**System capability**: SystemCapability.Communication.Bluetooth.Core
+
+**Parameters**
+
+| Name      | Type     | Mandatory   | Description                                    |
+| -------- | ------ | ---- | ------------------------------------- |
+| deviceId | string | Yes    | MAC address of the peer device whose pairing is to be canceled, for example, "11:22:33:44:55:66". |
+
+**Return value**
+
+| Type                  | Description            |
+| ------------------- | ------------- |
+| Promise&lt;void&gt; | Promise that returns no value. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Bluetooth Error Codes](errorcode-bluetoothManager.md).
+
+| ID | Error Message |
+| -------- | ---------------------------- |
+|201 | Permission denied.                 |
+|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
+|801 | Capability not supported.          |
+|2900001 | Service stopped.                         |
+|2900003 | Bluetooth disabled.                 |
+|2900013 | The user did not respond. |
+|2900014 | The user refused the action. |
+|2900016 | Device unpaired. |
+|2900099 | Operation failed.                        |
+
+**Example**
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+try {
+    connection.cancelPairedDevice('11:22:33:44:55:66').then(() => {
+        console.info('cancelPairedDevice');
+    }, (error: BusinessError) => {
+        console.error(`cancelPairedDevice: errCode: ${error.code}, errMessage: ${error.message}`);
+    })
+} catch (err) {
+    console.error(`errCode: ${(err as BusinessError).code}, errMessage: ${err.message}`);
+}
+```
+
+
+## connection.cancelPairingDevice
+
+cancelPairingDevice(deviceId: string, callback: AsyncCallback&lt;void&gt;): void
+
+Cancels the pairing with the peer device initiated by the current application. This API uses an asynchronous callback to return the result.
+
+This API is used to cancel the ongoing pairing process. Calling this API when the peer device is not in pairing will fail.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Required permissions**: ohos.permission.ACCESS_BLUETOOTH
+
+**System capability**: SystemCapability.Communication.Bluetooth.Core
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | ------ | ---- | ------------------------------------- |
+| deviceId | string | Yes | MAC address of the peer device whose pairing is to be canceled. It consists of 12 hexadecimal characters and 5 colons (:), for example, **11:22:33:AA:BB:FF**. |
+| callback | AsyncCallback&lt;void&gt; | Yes | Callback used to return the result. If the pairing is canceled successfully, **err** is **undefined**. Otherwise, **err** is an error object. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Bluetooth Error Codes](errorcode-bluetoothManager.md).
+
+| ID | Error Message |
+| -------- | ---------------------------- |
+|201 | Permission denied.                 |
+|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
+|801 | Capability not supported.          |
+|2900001 | Service stopped.                         |
+|2900003 | Bluetooth disabled.                 |
+|2900018 | The pairing is initiated by another application and cannot be cancelled. |
+|2900019 | The device is not in the pairing state. |
+|2900099 | Operation failed.                        |
+
+**Example**
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+// callback
+try {
+    connection.cancelPairingDevice('11:22:33:44:55:66', (err: BusinessError) => {
+        if (err) {
+            console.error(`cancelPairingDevice: errCode: ${err.code}, errMessage: ${err.message}`);
+            return;
+        }
+        console.info('cancelPairingDevice');
+    });
+} catch (err) {
+    console.error(`errCode: ${(err as BusinessError).code}, errMessage: ${(err as BusinessError).message}`);
+}
+```
+
+
+## connection.cancelPairingDevice
+
+cancelPairingDevice(deviceId: string): Promise&lt;void&gt;
+
+Cancels the pairing with the peer device initiated by the current application. This API uses a Promise to return the result asynchronously.
+
+This API is used to cancel the ongoing pairing process. Calling this API when the peer device is not in pairing will fail.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Required permissions**: ohos.permission.ACCESS_BLUETOOTH
+
+**System capability**: SystemCapability.Communication.Bluetooth.Core
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | ------ | ---- | ------------------------------------- |
+| deviceId | string | Yes | MAC address of the peer device whose pairing is to be canceled. It consists of 12 hexadecimal characters and 5 colons (:), for example, "11:22:33:AA:BB:FF". |
+
+**Return value**
+
+| Type | Description |
+| ------------------- | ------------- |
+| Promise&lt;void&gt; | Promise that returns no value. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Bluetooth Error Codes](errorcode-bluetoothManager.md).
+
+| ID | Error Message |
+| -------- | ---------------------------- |
+|201 | Permission denied.                 |
+|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
+|801 | Capability not supported.          |
+|2900001 | Service stopped.                         |
+|2900003 | Bluetooth disabled.                 |
+|2900018 | The pairing is initiated by another application and cannot be cancelled. |
+|2900019 | The device is not in the pairing state. |
+|2900099 | Operation failed.                        |
+
+**Example**
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+// promise
+try {
+    connection.cancelPairingDevice('11:22:33:44:55:66').then(() => {
+        console.info('cancelPairingDevice');
+    }, (error: BusinessError) => {
+        console.error(`cancelPairingDevice: errCode: ${error.code}, errMessage: ${error.message}`);
+    });
+} catch (err) {
+    console.error(`errCode: ${(err as BusinessError).code}, errMessage: ${(err as BusinessError).message}`);
+}
+```
+
+
 ## connection.getRemoteDeviceName
 
 getRemoteDeviceName(deviceId: string): string
@@ -304,7 +535,7 @@ Obtains the name of the peer Bluetooth device.
 
 | Name | Type | Mandatory | Description |
 | -------- | ------ | ---- | --------------------------------- |
-| deviceId | string | Yes | Address of the peer device, for example, "XX:XX:XX:XX:XX:XX". |
+| deviceId | string | Yes | Address of the peer device, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -330,7 +561,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
-    let remoteDeviceName: string = connection.getRemoteDeviceName('XX:XX:XX:XX:XX:XX');
+    let remoteDeviceName: string = connection.getRemoteDeviceName('11:22:33:44:55:66');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }
@@ -357,7 +588,7 @@ Obtains the name of the peer Bluetooth device, where alias is an optional parame
 
 | Name      | Type     | Mandatory   | Description                                |
 | -------- | ------ | ---- | --------------------------------- |
-| deviceId | string | Yes    | Address of the peer device, for example, "XX:XX:XX:XX:XX:XX". |
+| deviceId | string | Yes | Address of the peer device, for example, **11:22:33:44:55:66**. |
 | alias | boolean | No    | Whether to obtain the alias of the peer Bluetooth device.<br>- If alias is carried, whether to obtain the alias of the peer Bluetooth device is determined by alias: true indicates obtaining the alias of the peer Bluetooth device, and false indicates obtaining the original name of the peer Bluetooth device.<br>- If alias is not carried, the default value is true, and the alias of the peer Bluetooth device is returned. |
 
 **Return value**
@@ -384,7 +615,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
-    let remoteDeviceName: string = connection.getRemoteDeviceName('XX:XX:XX:XX:XX:XX', true);
+    let remoteDeviceName: string = connection.getRemoteDeviceName('11:22:33:44:55:66', true);
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }
@@ -397,8 +628,11 @@ getRemoteDeviceClass(deviceId: string): DeviceClass
 
 Obtains the class of the peer Bluetooth device.
 
-- Starting from API version 18, this API no longer verifies the ohos.permission.ACCESS_BLUETOOTH permission.
-- Starting from API version 21, this API can be used to obtain the device class information by using the actual MAC address of the peer device.
+Starting from API version 21, this API can be used to obtain the device class information by using the actual MAC address of the peer device.
+
+**Required permissions**:
+- API versions 10 to 17: ohos.permission.ACCESS_BLUETOOTH
+- API version 18+: N/A
 
 **System capability**: SystemCapability.Communication.Bluetooth.Core
 
@@ -408,7 +642,7 @@ Obtains the class of the peer Bluetooth device.
 
 | Name | Type | Mandatory | Description |
 | -------- | ------ | ---- | --------------------------------- |
-| deviceId | string | Yes | Address of the peer device, for example, "XX:XX:XX:XX:XX:XX". |
+| deviceId | string | Yes | Address of the peer device, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -434,7 +668,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
-    let remoteDeviceClass: connection.DeviceClass = connection.getRemoteDeviceClass('XX:XX:XX:XX:XX:XX');
+    let remoteDeviceClass: connection.DeviceClass = connection.getRemoteDeviceClass('11:22:33:44:55:66');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }
@@ -456,7 +690,7 @@ Obtains the transport type of the peer Bluetooth device.
 
 | Name      | Type     | Mandatory   | Description                                |
 | -------- | ------ | ---- | --------------------------------- |
-| deviceId | string | Yes    | Address of the peer device, for example, "XX:XX:XX:XX:XX:XX". |
+| deviceId | string | Yes | Address of the peer device, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -480,7 +714,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
-    let transport: connection.BluetoothTransport = connection.getRemoteDeviceTransport('XX:XX:XX:XX:XX:XX');
+    let transport: connection.BluetoothTransport = connection.getRemoteDeviceTransport('11:22:33:44:55:66');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }
@@ -504,7 +738,7 @@ Obtains the profile protocol capabilities of the peer Bluetooth device, distingu
 
 | Name      | Type     | Mandatory   | Description                                  |
 | -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string | Yes    | Address of the peer device, for example, "XX:XX:XX:XX:XX:XX". |
+| deviceId | string | Yes | Peer device address, for example, **11:22:33:44:55:66**. |
 | callback | AsyncCallback&lt;Array&lt;[ProfileUuids](js-apis-bluetooth-constant.md#profileuuids12)&gt;&gt; | Yes    | Callback used to return the result. If the UUIDs are obtained successfully, **err** is **undefined** and the returned value is the set of profile protocol capabilities; otherwise, **err** is an error object. |
 
 **Error Codes**
@@ -525,7 +759,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
-    connection.getRemoteProfileUuids('XX:XX:XX:XX:XX:XX', (err: BusinessError, data: Array<connection.ProfileUuids>) => {
+    connection.getRemoteProfileUuids('11:22:33:44:55:66', (err: BusinessError, data: Array<connection.ProfileUuids>) => {
         console.info('getRemoteProfileUuids, err: ' + JSON.stringify(err) + ', data: ' + JSON.stringify(data));
     });
 } catch (err) {
@@ -553,7 +787,7 @@ Obtains the profile protocol capabilities of the peer Bluetooth device, which ar
 
 | Name     | Type   | Mandatory | Description                                  |
 | -------- | ------ | --------- | -------------------------------------------- |
-| deviceId | string | Yes       | Address of the peer device, for example, "XX:XX:XX:XX:XX:XX". |
+| deviceId | string | Yes | Peer device address, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -579,7 +813,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
-    connection.getRemoteProfileUuids('XX:XX:XX:XX:XX:XX').then(() => {
+    connection.getRemoteProfileUuids('11:22:33:44:55:66').then(() => {
         console.info('getRemoteProfileUuids');
     }, (err: BusinessError) => {
         console.error('getRemoteProfileUuids: errCode' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -637,9 +871,7 @@ getPairedDevices(): Array&lt;string&gt;
 
 Obtains the address set of paired Bluetooth devices.
 
-**Required permissions**:
-- API versions 26.0.0+: ohos.permission.ACCESS_BLUETOOTH or (ohos.permission.ACCESS_BLUETOOTH and ohos.permission.GET_BLUETOOTH_PEERS_MAC)
-- API version 10 to 24: ohos.permission.ACCESS_BLUETOOTH
+**Required permissions**: ohos.permission.ACCESS_BLUETOOTH
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -697,7 +929,7 @@ Obtains the pairing state of the peer Bluetooth device.
 
 | Name      | Type     | Mandatory   | Description                                |
 | -------- | ------ | ---- | --------------------------------- |
-| deviceId | string | Yes    | Address of the peer device, for example, "XX:XX:XX:XX:XX:XX". |
+| deviceId | string | Yes | Address of the peer device, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -723,7 +955,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
-    let res: connection.BondState = connection.getPairState("XX:XX:XX:XX:XX:XX");
+    let res: connection.BondState = connection.getPairState("11:22:33:44:55:66");
     console.info('getPairState: ' + res);
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -800,7 +1032,7 @@ Confirms the result of a pairing request after receiving the pairing request eve
 
 | Name | Type | Mandatory | Description |
 | ------ | ------- | ---- | -------------------------------- |
-| deviceId | string | Yes | Address of the peer device, for example, "XX:XX:XX:XX:XX:XX". |
+| deviceId | string | Yes | Peer device address, for example, **11:22:33:44:55:66**. |
 | accept | boolean | Yes | Whether to accept the pairing request from the peer device. The value true means to accept the request, and false means the opposite. |
 
 **Error code**:
@@ -849,7 +1081,7 @@ During Bluetooth pairing, a dialog box prompts the user to enter a personal iden
 
 | Name    | Type      | Mandatory   | Description                               |
 | ------ | ------- | ---- | -------------------------------- |
-| deviceId | string  | Yes    | MAC address of the peer device, for example, "XX:XX:XX:XX:XX:XX". |
+| deviceId | string  | Yes    | Peer device MAC address, for example, **11:22:33:44:55:66**. |
 | code   | string  | Yes    | PIN entered by the user. The number of characters ranges from (0, 16], for example, "12345".        |
 | callback   | AsyncCallback&lt;void&gt;  | Yes    | Callback used to return the result. If the PIN is set successfully, **err** is **undefined**. Otherwise, **err** is an error object.        |
 
@@ -897,7 +1129,7 @@ Sets the PIN used to complete Bluetooth pairing. This API uses a promise to retu
 
 | Name    | Type      | Mandatory   | Description                               |
 | ------ | ------- | ---- | -------------------------------- |
-| deviceId | string  | Yes    | MAC address of the peer device, for example, "XX:XX:XX:XX:XX:XX". |
+| deviceId | string  | Yes    | Peer device MAC address, for example, **11:22:33:44:55:66**. |
 | code   | string  | Yes    | PIN entered by the user. The number of characters ranges from (0, 16], for example, "12345".        |
 
 **Return value**
@@ -1219,7 +1451,7 @@ Sets the name of the peer Bluetooth device. The name cannot be an empty string; 
 
 | Name      | Type                                  | Mandatory   | Description                                     |
 | -------- | ----------------------------------- | ---- | -------------------------------------- |
-| deviceId     | string                              | Yes    | MAC address of the peer device, for example, "XX:XX:XX:XX:XX:XX". |
+| deviceId     | string                              | Yes    | Peer device MAC address, for example, **11:22:33:44:55:66**. |
 | name | string | Yes    | New name of the peer device. The name length ranges from (0, 64], in bytes.    |
 
 **Return value**
@@ -1274,7 +1506,7 @@ Obtains the battery information of the peer Bluetooth device. This API uses a pr
 
 | Name    | Type      | Mandatory   | Description                               |
 | ------ | ------- | ---- | -------------------------------- |
-| deviceId | string  | Yes    | MAC address of the peer Bluetooth device, for example, "XX:XX:XX:XX:XX:XX". |
+| deviceId | string  | Yes    | MAC address of the peer Bluetooth device, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -1299,7 +1531,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 import { BusinessError } from '@kit.BasicServicesKit';
 // promise
 try {
-    connection.getRemoteDeviceBatteryInfo('11:22:33:AA:BB:FF').then((data: connection.BatteryInfo) => {
+    connection.getRemoteDeviceBatteryInfo('11:22:33:44:55:66').then((data: connection.BatteryInfo) => {
         console.info('getRemoteDeviceBatteryInfo success, DeviceType:' + JSON.stringify(data));
     });
 } catch (err) {
@@ -1404,9 +1636,7 @@ Subscribes to the Bluetooth device scan result reporting event. This API uses an
 - This reporting method supports obtaining only the device address information.<br>
 - It is recommended that you use the [connection.on('discoveryResult')](#connectionondiscoveryresult18) scan reporting method supported since API version 18, which can obtain more device information, including the device address, device signal strength, device name, and device type.
 
-**Required permissions**:
-- API versions 26.0.0+: ohos.permission.ACCESS_BLUETOOTH or (ohos.permission.ACCESS_BLUETOOTH and ohos.permission.GET_BLUETOOTH_PEERS_MAC)
-- API version 10 to 24: ohos.permission.ACCESS_BLUETOOTH
+**Required permissions**: ohos.permission.ACCESS_BLUETOOTH
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -1500,9 +1730,7 @@ on(type: 'bondStateChange', callback: Callback&lt;BondStateParam&gt;): void
 
 Subscribes to Bluetooth pairing status change events. This API uses an asynchronous callback to return the result.
 
-**Required permissions**:
-- API versions 26.0.0+: ohos.permission.ACCESS_BLUETOOTH or (ohos.permission.ACCESS_BLUETOOTH and ohos.permission.GET_BLUETOOTH_PEERS_MAC)
-- API version 10 to 24: ohos.permission.ACCESS_BLUETOOTH
+**Required permissions**: ohos.permission.ACCESS_BLUETOOTH
 
 **System capability**: SystemCapability.Communication.Bluetooth.Core
 
@@ -1593,9 +1821,7 @@ on(type: 'pinRequired', callback: Callback&lt;PinRequiredParam&gt;): void
 
 Subscribes to the pairing request event. This API uses an asynchronous callback to return the result.
 
-**Required permissions**:
-- API versions 26.0.0+: ohos.permission.ACCESS_BLUETOOTH or (ohos.permission.ACCESS_BLUETOOTH and ohos.permission.GET_BLUETOOTH_PEERS_MAC)
-- API version 10 to 24: ohos.permission.ACCESS_BLUETOOTH
+**Required permissions**: ohos.permission.ACCESS_BLUETOOTH
 
 **System capability**: SystemCapability.Communication.Bluetooth.Core
 
@@ -1688,9 +1914,7 @@ Subscribes to the Bluetooth device scan result reporting event. This API uses an
 - The device types that can be scanned include classic Bluetooth devices and Bluetooth Low Energy devices.<br>
 - This reporting method supports obtaining the device address, device signal strength, device name, and device type.
 
-**Required permissions**:
-- API versions 26.0.0+: ohos.permission.ACCESS_BLUETOOTH or (ohos.permission.ACCESS_BLUETOOTH and ohos.permission.GET_BLUETOOTH_PEERS_MAC)
-- API version 18 to 24: ohos.permission.ACCESS_BLUETOOTH
+**Required permissions**: ohos.permission.ACCESS_BLUETOOTH
 
 **System capability**: SystemCapability.Communication.Bluetooth.Core
 
@@ -1874,7 +2098,7 @@ Obtains the time of the last connection to the peer Bluetooth device. This API u
 
 | Name    | Type      | Mandatory   | Description                               |
 | ------ | ------- | ---- | -------------------------------- |
-| deviceId | string  | Yes    | MAC address of the peer device, for example, "XX:XX:XX:XX:XX:XX". |
+| deviceId | string  | Yes    | Peer device MAC address. For example: "11:22:33:44:55:66". |
 
 **Return value**
 
@@ -1929,7 +2153,7 @@ Connects to the profiles (including A2DP, HFP, HID, and PAN) supported by the pe
 
 | Name     | Type    | Mandatory  | Description                                 |
 | -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string | Yes   | MAC address of the peer device to connect, for example, "XX:XX:XX:XX:XX:XX".|
+| deviceId | string | Yes | MAC address of the peer device to be connected, for example, **11:22:33:44:55:66**. |
 | callback | AsyncCallback&lt;void&gt; | Yes   | Callback used to return the result. If the connection is initiated successfully, **err** is **undefined**. Otherwise, **err** is an error object.  |
 
 **Error codes**:
@@ -1950,7 +2174,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
-  connection.connectAllowedProfiles('68:13:24:79:4C:8C', (err: BusinessError) => {
+  connection.connectAllowedProfiles('11:22:33:44:55:66', (err: BusinessError) => {
     if (err) {
       console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
       return;
@@ -1984,7 +2208,7 @@ Connects to the profiles (including A2DP, HFP, HID, and PAN) supported by the pe
 
 | Name     | Type    | Mandatory  | Description                                 |
 | -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string | Yes   | MAC address of the peer device to connect, for example, "XX:XX:XX:XX:XX:XX".|
+| deviceId | string | Yes | MAC address of the peer device to be connected, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -2010,7 +2234,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
-  connection.connectAllowedProfiles('68:13:24:79:4C:8C').then(() => {
+  connection.connectAllowedProfiles('11:22:33:44:55:66').then(() => {
       console.info('connectAllowedProfiles');
     }, (err: BusinessError) => {
       console.error('connectAllowedProfiles:errCode' + err.code + ', errMessage: ' + err.message);
@@ -2040,7 +2264,7 @@ Disconnects the profiles supported by the peer device. This API uses a promise t
 
 | Name     | Type    | Mandatory  | Description                                 |
 | -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string | Yes   | MAC address of the peer device to disconnect, for example, "XX:XX:XX:XX:XX:XX".|
+| deviceId | string | Yes | MAC address of the peer device to disconnect, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -2063,8 +2287,13 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```js
+import { BusinessError } from '@kit.BasicServicesKit';
 try {
-  await connection.disconnectAllowedProfiles('68:13:24:79:4C:8C');
+  connection.disconnectAllowedProfiles('11:22:33:44:55:66').then(() => {
+      console.info('disconnectAllowedProfiles success');
+    }, (err: BusinessError) => {
+      console.error('disconnectAllowedProfiles:errCode' + err.code + ', errMessage: ' + err.message);
+  });
 } catch (err) {
   console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
@@ -2076,7 +2305,7 @@ getVirtualAddressByHash(algorithmType: HashAlgorithmType, hashValue: string): st
 
 Obtains the corresponding [virtual MAC address](../../connectivity/bluetooth/bluetooth-overview.md#bluetooth-device-address-type) based on the hash value of the [actual MAC address](../../connectivity/bluetooth/bluetooth-overview.md#bluetooth-device-address-type) of a paired device.
 
-When [HashAlgorithmType](#hashalgorithmtype24) is HASH_ALGORITHM_SHA256, use the uppercase actual MAC address to generate the corresponding hash value (64 hexadecimal digits) through the SHA256 algorithm, take the last 32 digits as the input, and the letters in the hash value are case-insensitive.
+When [HashAlgorithmType](#hashalgorithmtype24) is **HASH_ALGORITHM_SHA256**, use the uppercase actual MAC address to generate the corresponding hash value (64 hexadecimal digits) through the SHA-256 algorithm, take the last 32 digits as the input, and the letters in the hash value are case-insensitive.
 
 **Required permissions**: ohos.permission.ACCESS_BLUETOOTH
 
@@ -2095,7 +2324,7 @@ When [HashAlgorithmType](#hashalgorithmtype24) is HASH_ALGORITHM_SHA256, use the
 
 | Type                                             | Description               |
 | ------------------------------------------------- | ------------------- |
-| string | Returns the virtual MAC address of the device corresponding to the hash value, for example, "XX:XX:XX:XX:XX:XX". The returned address is in uppercase.|
+| string | Virtual MAC address of the device corresponding to the hash value, for example, **11:22:33:44:55:66**. The returned address is in uppercase.|
 
 **Error codes**
 
@@ -2132,7 +2361,7 @@ Subscribes to the Bluetooth ACL link connection status change event. If this eve
 
 **Since**: 26.0.0
 
-**Required Permission:** ohos.permission.ACCESS_BLUETOOTH or (ohos.permission.ACCESS_BLUETOOTH and ohos.permission.GET_BLUETOOTH_PEERS_MAC)
+**Required permissions**: ohos.permission.ACCESS_BLUETOOTH
 
 **System capability**: SystemCapability.Communication.Bluetooth.Core
 
@@ -2175,7 +2404,7 @@ Unsubscribes from the Bluetooth ACL link connection state change event.
 
 **Since**: 26.0.0
 
-**Required Permission:** ohos.permission.ACCESS_BLUETOOTH or (ohos.permission.ACCESS_BLUETOOTH and ohos.permission.GET_BLUETOOTH_PEERS_MAC)
+**Required permissions**: ohos.permission.ACCESS_BLUETOOTH
 
 **System capability**: SystemCapability.Communication.Bluetooth.Core
 
@@ -2252,7 +2481,7 @@ Describes the type of a Bluetooth device.
 | Name            | Type                                | Read-only | Optional | Description               |
 | --------------- | ----------------------------------- | ---- | ---- | ---------------- |
 | majorClass      | [MajorClass](js-apis-bluetooth-constant.md#majorclass)           | No    | No    | Main class. This is a standard field in the Bluetooth protocol.   |
-| majorMinorClass | [MajorMinorClass](js-apis-bluetooth-constant.md#majorminorclass) | No    | No    | Subclass, which is further classified based on the major class. This is a standard field in the Bluetooth protocol. |
+| majorMinorClass | [MajorMinorClass](js-apis-bluetooth-constant.md#majorminorclass) | No    | No    | Child class, which is further classified based on the major class. This is a standard field in the Bluetooth protocol. |
 | classOfDevice   | number                              | No    | No    | Class of the Bluetooth device. This is a standard field in the Bluetooth protocol. It includes the [MajorClass](js-apis-bluetooth-constant.md#majorclass), [MajorMinorClass](js-apis-bluetooth-constant.md#majorminorclass), and supported major services.          |
 
 
@@ -2373,6 +2602,7 @@ Scan result reported after a device is discovered.
 | rssi     | number      | No    | No    | Signal strength of the discovered device, in dBm.|
 | deviceName     | string      | No    | No    | Name of the discovered device.|
 | deviceClass     | [DeviceClass](#deviceclass)      | No    | No    | Type of the discovered device.|
+| transport      | [BluetoothTransport](#bluetoothtransport)      | No    | Yes    | Transport type of the scanned device.<br>The default value is TRANSPORT_UNKNOWN.<br>**Since:** 26.1.0 |
 
 ## HashAlgorithmType<sup>24+</sup>
 
@@ -2401,7 +2631,7 @@ Describes the parameter structure of the ACL connection state.
 
 | Name     | Type   | Read-only | Optional | Description          |
 | -------- | ------ | ---- | ---- | ----------- |
-| deviceId | string      | No    | No    | Address of the peer device, for example, "XX:XX:XX:XX:XX:XX". |
+| deviceId | string      | No    | No    | Address of the peer device, for example, **11:22:33:44:55:66**. |
 | state    | [AclState](#aclstate)   | No    | No    | Connection status. |
 
 

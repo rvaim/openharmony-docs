@@ -12,8 +12,8 @@
 | ---- | ---- | ---- |
 | willStartRequest | url、isMainFrame、hasUserGesture、pageTransition、requestMethod、isRendererInitiated | 此前未赋值，取默认值：isRedirect为false、statusCode为0、mimeType为''、contentDisposition为''、errorCode为NET_OK、errorDescription为'' |
 | willRedirectRequest | url（重定向目标）、isMainFrame、hasUserGesture、isRedirect（true）、pageTransition、requestMethod、isRendererInitiated、statusCode（3xx值） | 沿用之前阶段的取值；此前未赋值的字段取默认值：mimeType为''、contentDisposition为''、errorCode为NET_OK、errorDescription为'' |
-| willProcessResponse | url、isMainFrame、statusCode、mimeType、contentDisposition | 沿用之前阶段的取值；此前未赋值的字段取默认值：hasUserGesture为false、isRedirect为false、pageTransition为0、requestMethod为''、isRendererInitiated为false、errorCode为NET_OK、errorDescription为'' |
-| willFailRequest | url、isMainFrame、errorCode、errorDescription | 沿用之前阶段的取值；此前未赋值的字段取默认值：hasUserGesture为false、isRedirect为false、pageTransition为0、requestMethod为''、isRendererInitiated为false、statusCode为0、mimeType为''、contentDisposition为'' |
+| willProcessResponse | url、isMainFrame、statusCode、mimeType、contentDisposition | 沿用之前阶段的取值；此前未赋值的字段取默认值：errorCode为NET_OK、errorDescription为'' |
+| willFailRequest | url、isMainFrame、errorCode、errorDescription | 沿用之前阶段的取值；此前未赋值的字段取默认值：statusCode为0、mimeType为''、contentDisposition为'' |
 
 ## 属性
 

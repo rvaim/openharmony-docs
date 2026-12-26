@@ -157,7 +157,7 @@ Field description:
 
 ### Disabling the Fusion of Specified Operators
 
-If you need to disable the fusion of specified operators, create a configuration file, for example, **converter.cfg**, and configure and file content as follows:
+If you need to disable the fusion of specified operators, create a configuration file, for example, **converter.cfg**, and configure the file content as follows:
 
 ```ini
 [registry]

@@ -204,7 +204,7 @@ The following walks you through how to implement the entire video decoding proce
    > **NOTE**
    >
    > 1. To enable video decoding in synchronous mode, **OH_MD_KEY_ENABLE_SYNC_MODE** must be set to **1**.
-   > 2. To use synchronous mode, do not call **OH_VideoDecoder_RegisterCallback** in prior to **OH_VideoDecoder_Configure**. Otherwise, the decoder will run in asynchronous mode instead.
+   > 2. To use synchronous mode, do not call **OH_VideoDecoder_RegisterCallback** prior to **OH_VideoDecoder_Configure**. Otherwise, the decoder will run in asynchronous mode instead.
 
 3. Set the surface.
 
@@ -669,7 +669,7 @@ The following walks you through how to implement the entire video decoding proce
    > **NOTE**
    >
    > 1. To enable video decoding in synchronous mode, **OH_MD_KEY_ENABLE_SYNC_MODE** must be set to **1**.
-   > 2. To use synchronous mode, do not call **OH_VideoDecoder_RegisterCallback** in prior to **OH_VideoDecoder_Configure**. Otherwise, the decoder will run in asynchronous mode instead.
+   > 2. To use synchronous mode, do not call **OH_VideoDecoder_RegisterCallback** prior to **OH_VideoDecoder_Configure**. Otherwise, the decoder will run in asynchronous mode instead.
 
 3. Call **OH_VideoDecoder_Prepare()** to prepare the decoder.
 

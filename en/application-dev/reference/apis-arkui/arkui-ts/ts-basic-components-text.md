@@ -5,7 +5,7 @@
 <!--Designer: @xiangyuan6-->
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=3d97dd8073b1f6a3b92e8063e67f69e9f2d6cfbb translatedAt=2026-12-09T11:23:53.026Z pushedAt=2026-12-11T02:09:46.489Z nl=1 -->
+<!-- md-trans-meta sourceCommit=67e764129906f383a49f4c09567aa9185416dac8 translatedAt=2026-12-21T02:02:12.076Z pushedAt=2026-12-21T02:57:46.634Z nl=1 -->
 
 The **Text** component is used to display text content. It supports the configuration of font styles, text alignment, line height, and decorative lines. It also supports mixed arrangement of images and text, text selection, and text recognition. This component is applicable to various application scenarios where text information needs to be displayed.
 
@@ -382,7 +382,7 @@ When [disableMenuItems](../arkts-apis-uicontext-textmenucontroller.md#disablemen
 
 | Name| Type                                         | Mandatory| Description                                         |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------- |
-| editMenu  | [EditMenuOptions](ts-text-common.md#editmenuoptions) | Yes   | Extended menu options, which are used to customize the extended items of the text selection menu. You can set the text content, icon, and callback method of the extended items, and add custom menu items. |
+| editMenu  | [EditMenuOptions](ts-text-common.md#editmenuoptions12) | Yes   | Extended menu options, which are used to customize the extended items of the text selection menu. You can set the text content, icon, and callback method of the extended items, and add custom menu items. |
 
 ### ellipsisMode<sup>11+</sup>
 
@@ -629,7 +629,7 @@ For example, the input format for monospaced clock fonts is "ss01" on.
 >
 > When multiple **Text** components are placed in the [Row](ts-container-row.md) container with no specific layout or space allocation settings configured, the components are laid out based on the maximum size of the container. To make sure the sum of the child components' main axis sizes does not exceed the main axis size of the **Row** container, you can set [layoutWeight](ts-universal-attributes-size.md#layoutweight) or use the [flex layout](ts-universal-attributes-flex-layout.md).
 >
-> The system's default font supports the following ligatures: Th, fb, ff, fb, ffb, ffh, ffi, ffk, ffl, fh, fi, fk, fl, rf, rt, rv, rx, ry. These ligatures may cause unexpected effects of spans and styled strings. Disabling the ligature feature can avoid this issue.
+> The system's default font supports the following ligatures: Th, fb, ff, ffb, ffh, ffi, ffk, ffl, fh, fi, fk, fl, rf, rt, rv, rx, ry. These ligatures may cause unexpected effects of spans and styled strings. Disabling the ligature feature can avoid this issue.
 >
 > Text rendering behavior is closely tied to the font file in use. For example, the 8-punctuation compression feature requires that the characters in the font file support the ss08 feature. Otherwise, the characters cannot be compressed. In the current default system font, the punctuation marks on the right, exclamation marks, commas, and question marks do not take effect.
 
@@ -1192,7 +1192,7 @@ includeFontPadding(include: Optional\<boolean>)
 
 Sets whether to add spacing to the first and last lines to avoid text truncation. If this attribute is not set, no spacing is added by default.
 
-Since API version 26.1.0, this API and [fallbackLineSpacing](#fallbacklinespacing23) can be enabled together by setting the [metadata](../../../../application-dev/quick-start/module-structure.md#internal-structure-of-the-metadata-attribute) field in **module.json5**. The two APIs take effect simultaneously and cannot be enabled separately. After configuration, text components such as [Text](ts-basic-components-text.md), [TextArea](ts-basic-components-textarea.md), [TextInput](ts-basic-components-textinput.md), [RichEditor](ts-basic-components-richeditor.md), and [Search](ts-basic-components-search.md) are processed as the value being set to **true** by default when the corresponding attribute is not explicitly set. The value explicitly set on a component takes precedence over the metadata switch. The behavior of applications without the metadata configured remains unchanged. The configuration is as follows:
+Since API version 26.1.0, this API and [fallbackLineSpacing](#fallbacklinespacing23) can be enabled together by setting the [metadata](../../../../application-dev/quick-start/module-structure.md#internal-structure-of-the-metadata-attribute) field in **module.json5**. The two APIs take effect simultaneously and cannot be enabled separately. When the application completes the configuration and the system language is a minor language, text components such as [Text](ts-basic-components-text.md), [TextArea](ts-basic-components-textarea.md), [TextInput](ts-basic-components-textinput.md), [RichEditor](ts-basic-components-richeditor.md), and [Search](ts-basic-components-search.md) are processed as the value being set to **true** by default when the corresponding attribute is not explicitly set. The value explicitly set on a component takes precedence over the metadata switch. The behavior of applications without the metadata configured remains unchanged. The configuration is as follows:
 ```json
 "metadata": [
   {
@@ -1220,7 +1220,7 @@ fallbackLineSpacing(enabled: Optional\<boolean>)
 
 Adapts the line height to the actual text height for overlapped multi-line text. This API takes effect only when the line height is less than the actual text height. If this API is not set, the line height does not adapt to the actual text height by default.
 
-Since API version 26.1.0, this API and [includeFontPadding](#includefontpadding23) can be enabled together by setting the [metadata](../../../../application-dev/quick-start/module-structure.md#internal-structure-of-the-metadata-attribute) field in **module.json5**. The two APIs take effect simultaneously and cannot be enabled separately. After configuration, text components such as [Text](ts-basic-components-text.md), [TextArea](ts-basic-components-textarea.md), [TextInput](ts-basic-components-textinput.md), [RichEditor](ts-basic-components-richeditor.md), and [Search](ts-basic-components-search.md) are processed as the value being set to **true** by default when the corresponding attribute is not explicitly set. The value explicitly set on a component takes precedence over the metadata switch. The behavior of applications without the metadata configured remains unchanged. The configuration is as follows:
+Since API version 26.1.0, this API and [includeFontPadding](#includefontpadding23) can be enabled together by setting the [metadata](../../../../application-dev/quick-start/module-structure.md#internal-structure-of-the-metadata-attribute) field in **module.json5**. The two APIs take effect simultaneously and cannot be enabled separately. When the application completes the configuration and the system language is a minor language, text components such as [Text](ts-basic-components-text.md), [TextArea](ts-basic-components-textarea.md), [TextInput](ts-basic-components-textinput.md), [RichEditor](ts-basic-components-richeditor.md), and [Search](ts-basic-components-search.md) are processed as the value being set to **true** by default when the corresponding attribute is not explicitly set. The value explicitly set on a component takes precedence over the metadata switch. The behavior of applications without the metadata configured remains unchanged. The configuration is as follows:
 ```json
 "metadata": [
   {
@@ -1409,6 +1409,8 @@ shaderStyle(shader: ShaderStyle)
 
 The text can be displayed in the [RadialGradientStyle](ts-text-common.md#radialgradientstyle20), [LinearGradientStyle](ts-text-common.md#lineargradientstyle20), or [ColorShaderStyle](ts-text-common.md#colorshaderstyle20) effect. The priority of **shaderStyle** is higher than that of [fontColor](#fontcolor) and AI recognition. You are advised to use [fontColor](#fontcolor) for solid colors.
 
+**Widget capability**: This API can be used in ArkTS widgets since API version 26.1.0.
+
 **Atomic service API**: This API can be used in atomic services since API version 20.
 
 **Model restriction**: This API can be used only in the stage model.
@@ -1484,7 +1486,7 @@ Sets the stroke width of the text. If this API is not used, the default value **
 
 | Name | Type                                                         | Mandatory | Description             |
 | ------ | ------------------------------------------------------------ | ---- | ---------------- |
-| width  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)> | Yes   | Stroke width of the text. The default value is **0**, indicating that no stroke is applied. If the unit of **LengthMetrics** is **PERCENT**, this setting does not take effect and the default value is used.<br>If the value is less than 0, solid text is displayed; if the value is greater than 0, hollow text is displayed. |
+| width  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)> | Yes   | Stroke width of the text. If the unit of **LengthMetrics** is **PERCENT**, this setting does not take effect and the default value is used.<br>If the value is less than 0, solid text is displayed; if the value is greater than 0, hollow text is displayed. |
 
 ### textAlign
 
@@ -2924,7 +2926,7 @@ struct TextExample10 {
 
 ### Example 11: Implementing Keyboard-based Text Selection
 
-This example implements keyboard-based text selection by setting the [textSelectable](#textselectable12) attribute to **TextSelectMode.SELECTABLE_FOCUSABLE**, available since API version 12.
+This example implements keyboard-based text selection by setting the [textSelectable()](#textselectable12) attribute to **TextSelectableMode.SELECTABLE_FOCUSABLE**, available since API version 12.
 
 ```ts
 // xxx.ets

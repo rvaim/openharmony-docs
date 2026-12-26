@@ -1414,6 +1414,87 @@ colorFilterEffect(filter: ColorFilter | undefined): T
 | -------- | -------- |
 | T | 返回当前组件，用于链式调用。 |
 
+**示例：**
+
+该示例通过[colorFilterEffect()](#colorfiltereffect)为包含插画和色卡的Column组件添加颜色滤镜。启动时默认应用滤镜，插画和色卡的蓝色分量降至原来的80%（左图）。点击“清除滤镜”按钮，传入undefined，蓝色分量恢复至100%（右图）。点击“应用滤镜”按钮可重新应用滤镜。切换滤镜时，下方文字和按钮的颜色保持不变。
+
+```ts
+// xxx.ets
+@Entry
+@Component
+struct ColorFilterExample {
+  // 默认开启滤镜。状态变化时，滤镜效果、蓝色分量百分比和按钮文字同步更新。
+  @State useFilter: boolean = true;
+  // 4×5颜色矩阵的四行分别计算红、绿、蓝和透明度分量。第三行将蓝色分量降至原来的80%，其余分量不变。
+  private blueFilter: ColorFilter = new ColorFilter([
+    1, 0, 0, 0, 0,
+    0, 1, 0, 0, 0,
+    0, 0, 0.8, 0, 0,
+    0, 0, 0, 1, 0
+  ]);
+
+  // 复用色块和文字标签，便于对比同一滤镜对不同颜色的影响。
+  @Builder
+  swatch(color: string, label: string) {
+    Column({ space: 10 }) {
+      Row().width('100%').height(48).backgroundColor(color).borderRadius(10)
+      Text(label).fontColor('#FFFFFF').fontSize(13)
+    }.layoutWeight(1)
+  }
+
+  build() {
+    Column({ space: 22 }) {
+      Column({ space: 6 }) {
+        Text('颜色滤镜').fontSize(30).fontWeight(FontWeight.Bold).fontColor('#152239')
+        Text('colorFilterEffect').fontSize(16).fontColor('#586B83')
+      }.width('100%').alignItems(HorizontalAlign.Start)
+
+      Column() {
+        // 在渐变背景上叠放圆形，利用父容器的裁剪效果绘制太阳和山丘。
+        Stack({ alignContent: Alignment.TopStart }) {
+          Circle().width(84).height(84).fill('#FFFCEB').position({ x: '57%', y: 38 })
+          Circle().width(366).height(366).fill('#6BA6FF').position({ x: '-54%', y: 105 })
+          Circle().width(400).height(400).fill('#3464D8').position({ x: '25%', y: 126 })
+          Circle().width(440).height(440).fill('#193E97').position({ x: '-59%', y: 193 })
+        }.width('100%').height(258).clip(true)
+        .linearGradient({ angle: 180, colors: [['#80C7FF', 0], ['#F0F9FF', 0.65]] })
+
+        Row({ space: 12 }) {
+          this.swatch('#FF5353', '红色')
+          this.swatch('#32D488', '绿色')
+          this.swatch('#437BFF', '蓝色')
+          this.swatch('#FFDA49', '黄色')
+        }.width('100%').padding(20).backgroundColor('#14213B')
+      }.width('100%').borderRadius(22).clip(true)
+      // 滤镜只作用于包含插画和色卡的Column。传入undefined可清除滤镜，外部文字和按钮始终保持原色。
+      .colorFilterEffect(this.useFilter ? this.blueFilter : undefined)
+
+      Row() {
+        Text('蓝色分量').fontSize(17).fontColor('#152239').fontWeight(FontWeight.Medium)
+        Blank()
+        Text(this.useFilter ? '80%' : '100%').fontSize(22).fontWeight(FontWeight.Bold).fontColor('#245CD4')
+      }.width('100%').padding({ left: 4, right: 4 })
+
+      Button(this.useFilter ? '清除滤镜' : '应用滤镜')
+        .width('100%')
+        .height(50)
+        .fontSize(17)
+        .backgroundColor('#245CD4')
+        .onClick(() => {
+          this.useFilter = !this.useFilter;
+        })
+    }
+    .width('100%')
+    .height('100%')
+    .padding({ left: 22, right: 22 })
+    .justifyContent(FlexAlign.Center)
+    .backgroundColor('#F4F7FC')
+  }
+}
+```
+
+![颜色滤镜效果对比](figures/colorFilterEffect.png)
+
 ## 示例
 
 ### 示例1（设置图片不同属性效果）

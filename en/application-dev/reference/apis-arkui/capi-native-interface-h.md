@@ -5,13 +5,13 @@
 <!--Designer: @wangyang2022-->
 <!--Tester: @sally__-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=37a41c7e4764d3e7f831e1f47fc28c3acf56e6c1 translatedAt=2026-11-09T12:01:28.204Z pushedAt=2026-11-11T01:51:11.922Z nl=1 -->
+<!-- md-trans-meta sourceCommit=bd770dd1ba039bef588b0877a4e4dc206fffd081 translatedAt=2026-12-16T08:47:48.049Z pushedAt=2026-12-18T01:56:55.776Z nl=1 -->
 
 ## Overview
 
 Provides a unified entry for the native module APIs, which are used to initialize the C API environment, obtain the API set of a native module of a specified type, and obtain the latest error information.
 
-**File to include**: <arkui/native_interface.h>
+**File to include**: \<arkui/native_interface.h\>
 
 **Library**: libace_ndk.z.so
 
@@ -136,27 +136,6 @@ Initializes the C API environment and obtains the native module API collection o
 | -- | -- |
 | void* | Pointer to the native API abstraction, which must be cast to the specific type for use.|
 
-### OH_ArkUI_GetModuleInterface()
-
-```c
-#define OH_ArkUI_GetModuleInterface(nativeAPIVariantKind, structType, structPtr)                     \
-do {                                                                                                 \
-        void* anyNativeAPI = OH_ArkUI_QueryModuleInterfaceByName(nativeAPIVariantKind, #structType); \
-        if (anyNativeAPI) {                                                                          \
-            structPtr = (structType*)(anyNativeAPI);                                                 \
-        }                                                                                            \
-    } while (0)                                                                      
-```
-
-**Description**
-
-
-Initializes the C API environment and obtains the corresponding struct pointer based on the struct type.
-
-It applies to the scenario where the native API set type and the API struct type have been determined, and a specific native API struct pointer needs to be obtained to call ArkUI native C APIs. This macro function receives the enumeration parameter **nativeAPIVariantKind** of the [ArkUI_NativeAPIVariantKind](#arkui_nativeapivariantkind) type, the struct type parameter **structType**, and the struct pointer variable **structPtr**. **structPtr** must match **structType**. This macro function calls [OH_ArkUI_QueryModuleInterfaceByName](#oh_arkui_querymoduleinterfacebyname) to initialize the C API environment and obtain the abstract pointer of the native API, converts it to the **structType\*** type, and assigns it to **structPtr**.
-
-**Since**: 12
-
 ### OH_ArkUI_NativeModule_GetErrorMessage()
 
 ```c
@@ -199,3 +178,26 @@ Sets the process-level runtime check mode of the ArkUI C API.<br>This API config
 | Type | Description |
 | -- | -- |
 | [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br>Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the setting is updated successfully.<br>Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if **checkType** or **mode** is invalid.<br>The previous settings are retained when an invalid parameter error is returned. |
+
+## Macro Description
+
+### OH_ArkUI_GetModuleInterface()
+
+```c
+#define OH_ArkUI_GetModuleInterface(nativeAPIVariantKind, structType, structPtr)                     \
+do {                                                                                                 \
+        void* anyNativeAPI = OH_ArkUI_QueryModuleInterfaceByName(nativeAPIVariantKind, #structType); \
+        if (anyNativeAPI) {                                                                          \
+            structPtr = (structType*)(anyNativeAPI);                                                 \
+        }                                                                                            \
+    } while (0)                                                                      
+```
+
+**Description**
+
+
+Initializes the C API environment and obtains the corresponding struct pointer based on the struct type.
+
+It applies to the scenario where the native API collection type and the API struct type have been determined, and a specific native API struct pointer needs to be obtained to call ArkUI native C APIs. This macro function receives the enumeration parameter **nativeAPIVariantKind** of the [ArkUI_NativeAPIVariantKind](#arkui_nativeapivariantkind) type, the struct type parameter **structType**, and the struct pointer variable **structPtr**. **structPtr** must match **structType**. This macro function calls [OH_ArkUI_QueryModuleInterfaceByName](#oh_arkui_querymoduleinterfacebyname) to initialize the C API environment and obtain the abstract pointer of the native API, converts it to the **structType\*** type, and assigns it to **structPtr**.
+
+**Since**: 12

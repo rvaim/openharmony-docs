@@ -101,7 +101,7 @@ Constructs a responsive spring animation curve object with trailing optimization
 
 trailOptimizedInterpolatingSpring(velocity: number, mass: number, stiffness: number, damping: number, trail?: TrailOptimization): ICurve
 
-Construct an interpolating spring curve object with trailing optimization by adding trailing optimization parameters based on [interpolatingSpring](js-apis-curve.md#curvesinterpolatingspring10), generating an animation curve from 0 to 1. Actual animation values are calculated through interpolation based on the curve. The animation duration is determined by the curve parameters and is not controlled by the duration parameter in the animation settings.
+Constructs an interpolating spring curve object with trailing optimization by adding trailing optimization parameters based on [interpolatingSpring](js-apis-curve.md#curvesinterpolatingspring10), generating an animation curve from 0 to 1. Actual animation values are calculated through interpolation based on the curve. The animation duration is determined by the curve parameters and is not controlled by the duration parameter in the animation settings.
 
 **System API**: This is a system API.
 

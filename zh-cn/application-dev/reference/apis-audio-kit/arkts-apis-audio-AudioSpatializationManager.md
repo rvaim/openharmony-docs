@@ -38,9 +38,9 @@ isSpatializationEnabledForCurrentDevice(): boolean
 **示例：**
 
 ```ts
-let isSpatializationEnabledForCurrentDevice: boolean = audioSpatializationManager.isSpatializationEnabledForCurrentDevice();
+let isSpatializationEnabled: boolean = audioSpatializationManager.isSpatializationEnabledForCurrentDevice();
 
-console.info(`Succeeded in checking whether spatialization is enabled for the current device, isSpatializationEnabledForCurrentDevice: ${isSpatializationEnabledForCurrentDevice}.`);
+console.info(`Succeeded in checking whether spatialization is enabled for the current device, isSpatializationEnabled: ${isSpatializationEnabled}.`);
 ```
 
 ## on('spatializationEnabledChangeForCurrentDevice')<sup>18+</sup>

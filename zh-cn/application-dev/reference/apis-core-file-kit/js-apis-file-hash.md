@@ -176,7 +176,7 @@ createHash(algorithm: string): HashStream
 
 ## HashStream<sup>12+</sup>
 
-HashStream类是用于创建数据的哈希摘要的实用工具。由[createHash](#hashcreatehash12)接口获得。该类采用增量式哈希计算设计，通过update方法多次添加数据块，最后通过digest方法计算最终哈希值，适用于处理大文件或持续产生的数据流。
+HashStream类是用于创建数据的哈希摘要的实用工具。由[createHash()](#hashcreatehash12)接口获得。该类采用增量式哈希计算设计，通过update方法多次添加数据块，最后通过digest方法计算最终哈希值，适用于处理大文件或持续产生的数据流。
 
 ### update<sup>12+</sup>
 

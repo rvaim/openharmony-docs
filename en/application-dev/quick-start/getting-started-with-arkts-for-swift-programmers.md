@@ -54,7 +54,7 @@ let version = 5.0;
 | `Character`    | `string`             | `let c: string = 'a';`            | ArkTS: **string**, instead of **Character**, is used to represent string type.  |
 | `String`       | `string`             | `let message: string = 'Hello';`  | They are defined similarly, but the **string** type of ArkTS supports template literals and more flexible operations. |
 
-### Complication Types
+### Complex Types
 | Swift               | ArkTS           | Sample Code in ArkTS                                                                | Key Difference                                                                |
 |-----------------------------|--------------------------|-------------------------------------------------------------------------|-----------------------------------------------------------------------------|
 | **Array**: `var arr: [Int] = [1, 2, 3]`| **Array**: `let arr: number[] = [1, 2, 3];`| `// Initialize an array at dynamic length. Syntactic sugar is used.`<br>`let dynamicArr = [4, 5, 6];`<br>| The length of a Swift array can be changed.<br>The length of an ArkTS array is dynamic. Operations such as **push** and **pop** are supported. You can use **[]** to simplify initialization. ArkTS array does not go out of bounds. If the array subscript exceeds the array length, **undefined** is returned.|

@@ -42,7 +42,7 @@ To enable your application to support the VPN functionality, you need to create 
 <!-- @[create_vpn_extension_ability](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/NetWork_Kit/NetWorkKit_NetManager/VPNControl_Case/entry/src/main/module.json5) -->
 
 ``` JSON5
-// Assume that the VNP application is named MyVpnExtAbility. Define it in module.json5.
+// Assume that the VPN application is named MyVpnExtAbility. Define it in module.json5.
 "extensionAbilities": [
   // ...
   {
@@ -197,7 +197,7 @@ struct StopVpn {
 }
 ```
 
-After the **VPNExtensionAbility** is stopped, call [onDestroy](../reference/apis-network-kit/js-apis-VpnExtensionAbility.md#vpnextensionabilityondestroy) to destroy the VPN connection and release related resources.
+After the **VpnExtensionAbility** is stopped, call [onDestroy](../reference/apis-network-kit/js-apis-VpnExtensionAbility.md#vpnextensionabilityondestroy) to destroy the VPN connection and release related resources.
 
 <!-- @[stop_vpn_extension_ability_on_destroy](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/NetWork_Kit/NetWorkKit_NetManager/VPNControl_Case/entry/src/main/ets/pages/StopVpn.ets) -->    
 
@@ -338,7 +338,7 @@ let vpnConfig: vpnExtension.VpnConfig = {
   }],
   // Configure the MTU.
   mtu: 1400,
-  // Configure IP addresses of DNS serves.
+  // Configure IP addresses of DNS servers.
   dnsAddresses: ['223.xxx.xxx.5', '223.xxx.xxx.6'],
   // Trusted app information list. When this item is configured, the blocked app information list must be empty.
   trustedApplications: ['com.test.browser'],

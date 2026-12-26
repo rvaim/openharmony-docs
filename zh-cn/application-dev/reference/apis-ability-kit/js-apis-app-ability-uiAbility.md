@@ -996,7 +996,7 @@ Caller UIAbility向Callee UIAbility发送双方约定好的序列化的数据。
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 16200001 | The caller has been released. |
 | 16200002 | The callee does not exist. |
 | 16000050 | Internal error. |
@@ -1088,7 +1088,7 @@ Caller UIAbility向Callee UIAbility发送消息，Callee UIAbility处理完成�
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 16200001 | The caller has been released. |
 | 16200002 | The callee does not exist. |
 | 16000050 | Internal error. |
@@ -1223,7 +1223,7 @@ Caller UIAbility可使用该接口注册与Callee UIAbility连接断开通知的
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401      | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 16200001 | The caller has been released. |
 
 **示例：**
@@ -1276,7 +1276,7 @@ onRemoteStateChange(callback: OnRemoteStateChangeCallback): void
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 16200001 | The caller has been released. |
 
 **示例：**
@@ -1333,7 +1333,7 @@ Caller UIAbility可使用该接口注册与Callee UIAbility连接断开通知的
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401      | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16200001 | The caller has been released. |
 
 **示例：**
@@ -1388,7 +1388,7 @@ off(type: 'release', callback: OnReleaseCallback): void
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401      | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 
 **示例：**
 
@@ -1442,7 +1442,7 @@ off(type: 'release'): void
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401      | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 
 **示例：**
 
@@ -1502,7 +1502,7 @@ on(method: string, callback: CalleeCallback): void
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401      | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16200004 | The method has been registered. |
 | 16000050 | Internal error. |
 
@@ -1580,7 +1580,7 @@ off(method: string): void
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401      | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16200005 | The method has not been registered. |
 | 16000050 | Internal error. |
 

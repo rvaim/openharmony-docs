@@ -191,7 +191,7 @@ When a **List** component is scrolled, **ListItem** components that enter the pr
 
 When a **List** component is created and **Repeat** is used with [virtualScroll](../reference/apis-arkui/arkui-ts/ts-rendering-control-repeat.md#virtualscroll) enabled to generate **ListItem** components: <br>Visible area: **ListItem** components are created and laid out immediately. Preload area: **ListItem** components are created and laid out during idle time of the rendering thread, and then mounted to the component tree. Outside the preload area: No **ListItem** components are created.
 
-During scrolling, for **ListItem** components entering the preload and visible areas, the system first attempts to reuse components from cache pool. If no components are unavailable in the cache pool, the system creates **ListItem** components and lays them out. **ListItem** components leaving the preload and visible areas are recycled into the cache pool.
+During scrolling, for **ListItem** components entering the preload and visible areas, the system first attempts to reuse components from cache pool. If no components are available in the cache pool, the system creates **ListItem** components and lays them out. **ListItem** components leaving the preload and visible areas are recycled into the cache pool.
 
 **Figure 9** Lifecycle of ListItem components created using Repeat with virtualScroll enabled
 ![](./figures/list_repeatv.png)

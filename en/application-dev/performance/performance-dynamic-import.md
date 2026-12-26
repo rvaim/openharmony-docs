@@ -1,172 +1,156 @@
 # Dynamic Import
+<!--Kit: Common-->
+<!--Subsystem: Demo&Sample-->
+<!--Owner: @mgy917-->
+<!--Designer: @jiangwensai-->
+<!--Tester: @Lyuxin-->
+<!--Adviser: @huipeizi-->
+<!-- md-trans-meta sourceCommit=0d60b879e4b48a90384ba4313f410f462acd83be translatedAt=2026-12-19T03:44:40.167Z nl=1 -->
 
 ## Overview
 
-When an application loads a page, importing statically all modules significantly slows the loading, and it is often the case that these modules are not all needed. For example, when the home page uses the **Navigation** component, loading the home page loads all subpages by default. As a result, the loading takes a long time, especially when there are a large number of subpages. In effect, the subpages are irrelevant to home page rendering. If they are loaded at a later time, the home page load time can be greatly reduced.
-This is where dynamic import comes into play. In this document, we will improve the performance of an application by dynamically importing modules.
+Importing modules before they are needed can slow page loading and consume memory unnecessarily. For example, when the main page uses the **Navigation** component, it loads subpage modules by default. If a subpage uses the **Web** component, its shared libraries are loaded before the user navigates to that subpage.
 
-## Example
-
-| Home page                                      | Subpage                                       |
-|------------------------------------------|--------------------------------------------|
-| ![Home](./figures/dynamic-import-home.png) | ![Subpage](./figures/dynamic-import-pages.png) |
-
-The following example compares static import and dynamic import of the **Navigation** component to describe how to trigger on-demand loading during redirection.
+Use dynamic import to load modules on demand rather than loading all of them when the user enters the main page. This makes the application more flexible and improves performance.
 
 ### Static Import
 
-When using the **Navigation** component, you may import subpage components to the home page and add methods to buttons to implement redirection. The following code shows a static import example.
+With static import, the main page imports the subpage component and uses a button to navigate to it. The following example uses a static `import` statement to load the subpage component.
 
-1. Subpage modules are imported. The **Navigation** component uses these modules to redirect the user to subpages. As the subpages are not immediately needed when the user accesses the home page, loading these subpages is redundant and slows down home page loading.
-    ```ts
-    import { pageOne, pageOneData } from './pageOne';
-    import { pageTwo, pagesTwoData } from './pageTwo';
-    ...
-    import router from '@ohos.router';
-    ```
-2. The home page uses the **Navigation** component to redirect the user to different subpages when they click a specific button.
-    ```ts
-    @Provide('pathInfos') pageInfos: NavPathStack = new NavPathStack();
-    
-    @Builder
-    PageMap(name: string) {
-      if (name === 'pageOne') {
-        pageOne(new pagesOneData(name, this.pageInfos));
-      } else if (name === 'pageTwo') {
-        pageTwo(new pagesTwoData(name, this.pageInfos));
-      }
-      ...
-    }
-    
-    build() {
-      Navigation(this.pageInfos) {
-        Button('Back', { stateEffect: true, type: ButtonType.Capsule })
-          .onClick(() => {
-             router.back();
-          })
-        Column() {
-          Button('pageOne', { stateEffect: true, type: ButtonType.Capsule })
-            .onClick(() => {
-               this.pageInfos.pushPath({ name: 'pageOne' }); // Push the navigation destination page specified by name to the navigation stack.
-            })
-          Button('pageTwo', { stateEffect: true, type: ButtonType.Capsule })
-            .onClick(() => {
-               this.pageInfos.pushPath({ name: 'pageTwo' });
-            })
-          ...
-        }
-      }.title('Home').navDestination(this.PageMap)
-    }
-    ```
+1. Create a subpage, add a **Web** component, and load an online HTML5 page.
+
+   ```ts
+   import { webview } from '@kit.ArkWeb';
+
+   @Builder
+   export function buildPage() {
+     WebViewPage()
+   }
+
+   @Component
+   export struct WebViewPage {
+     webController: WebviewController = new webview.WebviewController();
+     url: string = 'https://gitcode.com/harmonyos-cases/cases';
+
+     aboutToAppear(): void {
+       webview.WebviewController.initializeWebEngine();
+       webview.WebviewController.prepareForPageLoad(this.url, true, 2);
+     }
+
+     build() {
+       Column() {
+         Web({ src: this.url, controller: this.webController })
+       }
+     }
+   }
+   ```
+
+2. Add the **Web** component created in the previous step as a subpage of the **Navigation** component on the main page.
+
+   ```ts
+   import { WebViewPage } from './WebViewPage';
+
+   @Entry
+   @Component
+   export struct Page1 {
+     pageStack: NavPathStack = new NavPathStack();
+
+     @Builder
+     pageMap() {
+       NavDestination() {
+         WebViewPage()
+       }
+     }
+
+     build() {
+       Stack() {
+         Navigation(this.pageStack) {
+           Column() {
+             Button('Load Page')
+               .onClick(() => {
+                 this.pageStack.pushPath({ name: "" });
+               })
+               .margin({
+                 top:30
+               })
+           }
+           .height('100%')
+           .width('100%')
+         }.navDestination(this.pageMap)
+       }
+     }
+   }
+   ```
+
+After building and running the application, capture a trace using the [Profiler tool in DevEco Studio](application-performance-analysis.md), as shown in Figure 1. The main page takes **22.9 ms** to load, from **DispatchTouchEvent** (the user taps to open the page) to **sendCommands** (the system is notified to start rendering it). The **load page** event accounts for **19 ms**. Although the main page does not use a **Web** component, loading `libwebview_napi.z.so` takes about **12 ms**. If the user stays on the main page, initializing that library adds load time and uses memory without serving any immediate purpose.
+
+Figure 1. Main page trace with static import
+
+![Main page trace with static import](figures/dynamic_import_normal_1.PNG)
 
 ### Dynamic Import
 
-If the **Navigation** component loads all modules statically at a time, the loading of the home page can be slow, especially when there are a large number of complex child components. To reduce page load time, you can use dynamic import, so that child components are dynamically imported as needed during page redirection. To implement dynamic import, perform the following steps:
+Loading all subpage modules at once can slow down the main page. Use dynamic import to load a subpage component only when the user navigates to it. The following example implements the same navigation flow using `import()`.
 
-1. Encapsulate the **pageOne** component to be dynamically imported through the **PageOneLoader** function. This way, when the **PageOneLoader** function is called, the **pageOne** page is rendered.
-    ```ts
-    import { pageOne } from './pageOne';
-    
-    @Builder
-    export function PageOneLoader() {
-      pageOne();
-    }
-    ```
-2. Because the **navDestination** component in **PageMap** of the **Navigation** component cannot directly load components (**import** is a function and cannot be referenced in components), you need to declare the **@BuilderParam PageOneLoader** function and initialize it when the corresponding button is clicked. This way, **this.PageOneLoader()** can be called in the **navDestination** component to load the **pageOne** component.
-To dynamically load **pageOne** on the home page **DynamicHome**, perform the following steps: 
-   a. Define the **@BuilderParam PageOneLoader: () => void** function in the home page **DynamicHome** to receive the result of asynchronously importing **pageOneLoader** by **await import**.
-    ```ts
-    @BuilderParam PageOneLoader: () => void;
-    ```
-   b. Defines an asynchronous function so that when the button is clicked, **PageOneLoader** is initialized.
-    ```ts
-    async loadPageOne(key: string){
-      if (key === "pageOne") {
-        let PageObj: ESObject = await import("../pages/PageOneLoader");
-        this.PageOneLoader = PageObj.PageOneLoader;
-      }
-    }
-    ```
-   c. Click the button to trigger the click function and call **loadPageOne**. In this case, **@BuilderParam PageOneLoader** is initialized and **Navigation** is used to load the component.
-    ```ts
-    private onEntryClick(): void {
-      try {
-        this.loadPageOne('pageOne');
-        this.pageInfos.clear();
-        this.pageInfos.pushPathByName('pageOne', '');
-        logger.info('DynamicImport Success');
-      } catch (error) {
-        logger.info('DynamicImport Fail');
-      }
-    }
-    ```
-   d. Trigger the initialized **PageOneLoader** function in **PageMap** to dynamically load the **PageOne** component.
-    ```ts
-    @Builder
-    PageMap(name: string) {
-      if (name === 'pageOne') {
-        this.PageOneLoader();
-      }
-    }
-    ```
-The complete code of the **DynamicHome** home page is as follows:
 ```ts
-import router from '@ohos.router';
-import { logger } from '../../ets/utils/Logger';
-
 @Entry
 @Component
-struct DynamicHome {
-  @Provide('pathInfos') pageInfos: NavPathStack = new NavPathStack();
-  @State active: boolean = false;
-  @BuilderParam PageOneLoader: () => void;
+export struct Page2 {
+  pageStack: NavPathStack = new NavPathStack();
+  @BuilderParam page: ESObject;
 
   @Builder
-  PageMap(name: string) {
-    if (name === 'pageOne') {
-      this.PageOneLoader();
+  pageMap() {
+    NavDestination() {
+      this.page();
     }
   }
 
   build() {
-    Navigation(this.pageInfos) {
+    Navigation(this.pageStack) {
       Column() {
-        Button('Back', { stateEffect: true, type: ButtonType.Capsule })
-          .width('80%')
-          .height(40)
-          .margin(20)
-          .onClick(() => {
-            router.back();
+        Button('Load Page')
+          .onClick(async () => {
+            import('./WebViewPage').then((result: ESObject) => {
+              this.page = result.buildPage;
+              this.pageStack.pushPath({ name: '' });
+            })
           })
-        Button('PageOne-Dynamic', { stateEffect: true, type: ButtonType.Capsule })
-          .width('80%')
-          .height(40)
-          .margin(20)
-          .onClick(() => {
-            this.onEntryClick();
+          .margin({
+            top: 30
           })
       }
-    }.title('HOME').navDestination(this.PageMap)
-  }
-
-  async loadPageOne(key: String) {
-    if (key === "pageOne") {
-      let PageObj: ESObject = await import("../pages/PageOneLoader");
-      this.PageOneLoader = PageObj.PageOneLoader;
+      .height('100%')
+      .width('100%')
     }
-  }
-
-  // Trigger dynamic loading.
-  private onEntryClick(): void {
-    try {
-      this.loadPageOne('pageOne');
-      this.pageInfos.clear();
-      this.pageInfos.pushPathByName('pageOne', '');
-      logger.info('DynamicImport Success');
-    } catch (error) {
-      logger.info('DynamicImport Fail');
-    }
+    .navDestination(this.pageMap)
   }
 }
 ```
-In sum, when there are a large number of subpages in the **Navigation** component, using static import to load all subpages at once can significantly slow the loading of the home page. To reduce the page load time and overall resource consumption and prevent the main thread from being blocked, use dynamic import so subpages are loaded on demand.
+
+Instead of statically importing the subpage, the main page loads it from the button's click handler and navigates to it using `NavPathStack.pushPath()`. After building and running the application, capture a trace using DevEco Studio Profiler. As shown in red in Figure 2, the main page loads in **7.9 ms**, **15 ms** less than with static import. The **load page** event takes about **4.3 ms**.
+
+The trace also shows that loading `libwebview_napi.z.so` no longer takes time on the main page. Instead, the application immediately starts building the main page components, as indicated by **Build[page]**. The WebView library loads only when the user opens the subpage, as shown in white in Figure 3. This reduces unnecessary load time and memory usage on the main page.
+
+Figure 2. Main page trace with dynamic import
+
+![Main page trace with dynamic import](figures/dynamic_import_dynamic_1.PNG)
+
+Figure 3. Subpage trace with dynamic import
+
+![Subpage trace with dynamic import](figures/dynamic_import_dynamic_2.PNG)
+
+### Performance Comparison
+
+| Loading method | Main page load time | Shared library load time on the main page |
+| --- | ---: | ---: |
+| Static import | 22.9 ms | 12 ms |
+| Dynamic import | 7.9 ms | 0 ms |
+
+## Summary
+
+Dynamic import loads subpages on demand, reducing main page load time and improving application performance and responsiveness. Consider using dynamic import for subpages that users do not need immediately or that may use a large amount of memory.
+
+## References
+
+[Dynamic Import](../arkts-utils/arkts-dynamic-import.md)

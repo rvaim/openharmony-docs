@@ -54,7 +54,7 @@ Common APIs for adding, removing, modifying, and accessing elements in ArrayList
 
 ## List
 
-[List](../reference/apis-arkts/js-apis-list.md) is used to construct a singly linked list. To search for a specific element within the List, traversal must start from the head node. Defined by generics, the storage locations of elements in the Link can be non-contiguous in memory.
+[List](../reference/apis-arkts/js-apis-list.md) is used to construct a singly linked list. To search for a specific element within the List, traversal must start from the head node. Defined by generics, the storage locations of elements in the List can be non-contiguous in memory.
 
 Unlike [LinkedList](../reference/apis-arkts/js-apis-linkedlist.md), which is a doubly linked list and allows quick insertions and deletions at both ends, List is a singly linked list and does not support bidirectional operations.
 

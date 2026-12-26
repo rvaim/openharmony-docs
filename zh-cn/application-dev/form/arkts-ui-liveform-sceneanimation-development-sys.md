@@ -49,7 +49,7 @@
 |stopOverflow|退出动效。|
 |startSwipe|用户触发桌面水平滑动翻页手势。|
 |endSwipe|用户完成桌面水平滑动翻页手势。|
-|extensionready|卡片的激活态已切换完毕。|
+|extensionReady|卡片的激活态已切换完毕。|
 |longPress|用户触发卡片长按手势，系统即将弹出卡片长按菜单。|
 
 ### 约束与限制

@@ -27,7 +27,7 @@ target_link_libraries(entry PUBLIC libhuks_ndk.z.so)
 
 2. Initialize parameter set: Use [OH_Huks_InitParamSet](../../reference/apis-universal-keystore-kit/capi-native-huks-param-h.md#oh_huks_initparamset), [OH_Huks_AddParams](../../reference/apis-universal-keystore-kit/capi-native-huks-param-h.md#oh_huks_addparams), and [OH_Huks_BuildParamSet](../../reference/apis-universal-keystore-kit/capi-native-huks-param-h.md#oh_huks_buildparamset)to construct a paramSet. The paramSet must contain the [OH_Huks_KeyAlg](../../reference/apis-universal-keystore-kit/capi-native-huks-type-h.md#oh_huks_keyalg), [OH_Huks_KeySize](../../reference/apis-universal-keystore-kit/capi-native-huks-type-h.md#oh_huks_keysize), and [OH_Huks_KeyPurpose](../../reference/apis-universal-keystore-kit/capi-native-huks-type-h.md#oh_huks_keypurpose) attributes.
 
-3. Pass the key alias and parameter set to [OH_Huks_AnonAttestKeyItemOffline](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_anonattestkeyitemoffline) to perform offline anonymous key attestation.
+3. Pass the key alias and parameter set to [OH_Huks_AnonAttestKeyItemOffline](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md) to perform offline anonymous key attestation.
 
 ## Development Cases
 
@@ -156,4 +156,3 @@ static napi_value AnonAttestKeyOffline(napi_env env, napi_callback_info info)
     return ret;
 }
 ```
-<!--no_check-->

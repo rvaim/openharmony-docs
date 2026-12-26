@@ -2020,6 +2020,49 @@ currentAVSession.destroy((err: BusinessError) => {
 });
 ```
 
+## occupy
+
+occupy(moduleName?: string): Promise\<void>
+
+抢占媒体会话对象。使用Promise异步回调。<br>
+当一个进程已有媒体会话时，该进程无法再创建新的媒体会话。若此时需要为本进程已创建的媒体会话设置其他媒体信息，且无法通过进程内通信告知创建媒体会话的模块销毁媒体会话时，可以通过该接口获取媒体会话的所有权，进行媒体信息设置等操作。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.Multimedia.AVSession.Core
+
+**参数：**
+
+| 参数名 | 类型   | 必填 | 说明       |
+| ------ | ------ | ---- | ---------- |
+| moduleName | string | 否   | 抢占会话的模块名，用于向被抢占方告知抢占来源。默认为空。 |
+
+**返回值：**
+
+| 类型           | 说明                          |
+| -------------- | ----------------------------- |
+| Promise\<void> | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[媒体会话管理错误码](errorcode-avsession.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------|
+| 6600102  | The session does not exist. |
+
+**示例：**
+
+```ts
+currentAVSession.occupy('novel_module').then(() => {
+  console.info('Succeeded in occupying session.');
+});
+```
+
 ## on('play')<sup>10+</sup>
 
 on(type: 'play', callback: () => void): void
@@ -4097,4 +4140,74 @@ off(type: 'customDataChange', callback?: Callback\<Record\<string, Object>>): vo
 
 ```ts
 currentAVSession.off('customDataChange');
+```
+
+## onOccupiedLost
+
+onOccupiedLost(callback: Callback\<string>): void
+
+设置监听当前的媒体会话是否被抢占。在应用内多个模块复用一个媒体会话时需要注册该监听。使用callback异步回调。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.Multimedia.AVSession.Core
+
+**参数：**
+
+| 参数名   | 类型                 | 必填 | 说明     |
+| -------- | -------------------- | ---- | --------- |
+| callback | Callback\<string> | 是   | 会话抢占事件的回调。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[媒体会话管理错误码](errorcode-avsession.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------|
+| 6600102  | The session does not exist. |
+
+**示例：**
+
+```ts
+currentAVSession.onOccupiedLost((moduleName: string) => {
+  console.info(`Session is occupied by module: ${moduleName}`);
+});
+```
+
+## offOccupiedLost
+
+offOccupiedLost(callback?: Callback\<string>): void
+
+取消监听当前的媒体会话是否被抢占。在应用内多个模块复用一个会话时需要注册该监听。使用callback异步回调。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.Multimedia.AVSession.Core
+
+**参数：**
+
+| 参数名   | 类型                 | 必填 | 说明     |
+| -------- | -------------------- | ---- | --------- |
+| callback | Callback\<string> | 否   | 处理会话抢占事件的回调。当传入有效值时，取消对应抢占事件监听；当不传入参数时，取消当前进程所有抢占事件监听。|
+
+**错误码：**
+
+以下错误码的详细介绍请参见[媒体会话管理错误码](errorcode-avsession.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------|
+| 6600102  | The session does not exist. |
+
+**示例：**
+
+```ts
+currentAVSession.offOccupiedLost();
 ```

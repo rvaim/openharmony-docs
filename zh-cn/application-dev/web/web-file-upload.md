@@ -496,7 +496,7 @@ struct WebComponent {
 
 getAcceptType返回的是`accept`属性值全量转换为文件扩展名所组成的字符串数组，getMimeTypes返回的是`accept`属性值用逗号拆分后所组成的字符串数组。
 
-如若`accept`属性值为`video/mp4, .png`，则getAcceptType返回`.mp4, .m4v; .png`，getMimeTypes返回`video/mp4; .png`。
+如若`accept`属性值为`video/mp4, .png`，则getAcceptType返回`['.mp4', '.m4v', '.png']`，getMimeTypes返回`['video/mp4', '.png']`。
 
 ### ArkWeb默认弹窗的说明
 

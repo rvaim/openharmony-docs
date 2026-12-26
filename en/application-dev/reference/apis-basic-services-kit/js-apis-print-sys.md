@@ -2,11 +2,11 @@
 
 <!--Kit: Basic Services Kit-->
 <!--Subsystem: Print-->
-<!--Owner: @guoshengbang-->
+<!--Owner: @Zouhaifeng1-->
 <!--Designer: @gcw_4D6e0BBd-->
-<!--Tester: @guoshengbang-->
+<!--Tester: @baozewei-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=a077482f26289b96749dbeb1a0c6856695ebea0a translatedAt=2026-09-01T04:04:12.234Z pushedAt=2026-09-07T01:26:58.364Z -->
+<!-- md-trans-meta sourceCommit=a71d80cff222aca3e1e710f6cefb1a87a63dd5af translatedAt=2026-12-15T03:08:01.371Z pushedAt=2026-12-17T02:33:43.704Z nl=1 -->
 
 This module provides the system APIs for print management, including querying printer extension services, discovering and managing printers, setting printer preferences and the default printer, managing print jobs, and listening for state change events.
 
@@ -27,8 +27,6 @@ Defines the printer extension information.
 **System API**: This is a system API.
 
 **System capability**: SystemCapability.Print.PrintFramework
-
-**Attributes**
 
 | Name| Type| Read-Only| Optional| Description|
 | -------- | -------- | -------- | -------- | -------- |
@@ -68,8 +66,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 print.queryAllPrinterExtensionInfos((error: BusinessError, extensionInfos: print.PrinterExtensionInfo[]) => {
     if (error) {
@@ -110,8 +107,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 print.queryAllPrinterExtensionInfos().then((extensionInfos: print.PrinterExtensionInfo[]) => {
     console.info('queryAllPrinterExtensionInfos success ' + JSON.stringify(extensionInfos));
@@ -153,8 +149,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 let printerId: string = 'printerId_32';
 print.disconnectPrinter(printerId, (error: BusinessError) => {
@@ -188,7 +183,7 @@ Disconnects from the specified printer. This API uses a promise to return the re
 
 | Type| Description|
 | -------- | -------- |
-| Promise&lt;void&gt; | Promise that returns no value. If the printer is successfully disconnected, **resolve** returns a value. If the printer fails to be disconnected, **reject** return an error message.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -203,8 +198,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 let printerId: string = 'printerId_32';
 print.disconnectPrinter(printerId).then(() => {
@@ -218,7 +212,7 @@ print.disconnectPrinter(printerId).then(() => {
 
 queryPrinterCapability(printerId: string, callback: AsyncCallback&lt;void&gt;): void
 
-Queries the printer capability. This API uses an asynchronous callback to return the result. The query result can be obtained from **PrinterInfo.capability** in the [on('printerStateChange')](#printon) event callback.
+Queries printer capabilities. This API uses an asynchronous callback to return the result. The capability query result can be obtained from **PrinterInfo.capability** in the event callback of [print.on(type: 'printerStateChange', callback: (state: PrinterState, info: PrinterInfo) => void)](#printon).
 
 **Required permissions**: ohos.permission.MANAGE_PRINT_JOB
 
@@ -246,8 +240,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 let printerId: string = 'printerId_32';
 print.queryPrinterCapability(printerId, (error: BusinessError) => {
@@ -263,7 +256,7 @@ print.queryPrinterCapability(printerId, (error: BusinessError) => {
 
 queryPrinterCapability(printerId: string): Promise&lt;void&gt;
 
-Queries the printer capability. This API uses a promise to return the result. The query result can be obtained from **PrinterInfo.capability** in the [on('printerStateChange')](#printon) event callback.
+Queries printer capabilities. This API uses a promise to return the result. The capability query result can be obtained from **PrinterInfo.capability** in the event callback of [print.on(type: 'printerStateChange', callback: (state: PrinterState, info: PrinterInfo) => void)](#printon).
 
 **Required permissions**: ohos.permission.MANAGE_PRINT_JOB
 
@@ -281,7 +274,7 @@ Queries the printer capability. This API uses a promise to return the result. Th
 
 | Type| Description|
 | -------- | -------- |
-| Promise&lt;void&gt; | Promise that returns no value. If the printer capability is queried successfully, **resolve** returns a value. If it fails, **reject** returns an error message. |
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -296,8 +289,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 let printerId: string = 'printerId_32';
 print.queryPrinterCapability(printerId).then(() => {
@@ -311,7 +303,7 @@ print.queryPrinterCapability(printerId).then(() => {
 
 startPrintJob(jobInfo: PrintJob, callback: AsyncCallback&lt;void&gt;): void
 
-Starts a print job. This API uses an asynchronous callback to return the result. You can listen for the [on('jobStateChange')](#printon-1) event to obtain the print job state change.
+Starts a print job. This API uses an asynchronous callback to return the result. The print job status change can be obtained by listening for the [print.on(type: 'jobStateChange', callback: (state: PrintJobState, job: PrintJob) => void)](#printon-1) event.
 
 **Required permissions**: ohos.permission.MANAGE_PRINT_JOB
 
@@ -339,11 +331,10 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 let jobInfo : print.PrintJob = {
-    fdList : [44, 45], // fd in fdList can be obtained through file operations such as fs.open to get the file descriptor.
+    fdList : [44, 45], // fd in fdList can be obtained through file operations such as fs.open.
     jobId : 'jobId_12',
     printerId : 'printerId_32',
     jobState : print.PrintJobState.PRINT_JOB_COMPLETED,
@@ -372,7 +363,7 @@ print.startPrintJob(jobInfo, (error: BusinessError) => {
 
 startPrintJob(jobInfo: PrintJob): Promise&lt;void&gt;
 
-Starts a print job. This API uses a promise to return the result. You can listen for the [on('jobStateChange')](#printon-1) event to obtain the print job state change.
+Starts a print job. This API uses a promise to return the result. The print job status change can be obtained by listening for the [print.on(type: 'jobStateChange', callback: (state: PrintJobState, job: PrintJob) => void)](#printon-1) event.
 
 **Required permissions**: ohos.permission.MANAGE_PRINT_JOB
 
@@ -390,7 +381,7 @@ Starts a print job. This API uses a promise to return the result. You can listen
 
 | Type| Description|
 | -------- | -------- |
-| Promise&lt;void&gt; | Promise that returns no value. If the print job is started successfully, **resolve** returns a value. If it fails, **reject** returns an error message. |
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -405,8 +396,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 let jobInfo : print.PrintJob = {
     fdList : [44, 45], // fd in fdList can be obtained through file operations such as fs.open to get the file descriptor.
@@ -464,8 +454,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 let jobId : string = '121212';
 print.cancelPrintJob(jobId, (error: BusinessError) => {
@@ -499,7 +488,7 @@ Cancels a print job that has been sent to the printer. This API uses a promise t
 
 | Type| Description|
 | -------- | -------- |
-| Promise&lt;void&gt; | Promise that returns no value. If the print job is successfully canceled, **resolve** returns a value. If the print job fails to be canceled, **reject** returns an error message. |
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -514,8 +503,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 let jobId : string = '121212';
 print.cancelPrintJob(jobId).then(() => {
@@ -547,7 +535,7 @@ Restarts a failed print job. This API uses a promise to return the result.
 
 | Type| Description|
 | -------- | -------- |
-| Promise&lt;void&gt; | Promise that returns no value. If the print job is successfully re-executed, **resolve** returns a value. If the print job fails to be re-executed, **reject** returns an error message. |
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -561,8 +549,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 let jobId : string = '121212';
 print.restartPrintJob(jobId).then(() => {
@@ -666,8 +653,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 let jobInfo : print.PrintJob = {
     fdList : [44, 45], // fd in fdList can be obtained through file operations such as fs.open to get the file descriptor.
@@ -697,7 +683,7 @@ print.requestPrintPreview(jobInfo).then((num: number) => {
 
 on(type: 'printerStateChange', callback: (state: PrinterState, info: PrinterInfo) => void): void
 
-Registers a callback for the printer state change event. This API uses a callback to return the result. When the listener is no longer needed, call [print.off('printerStateChange')](#printoff) to unregister the callback. Otherwise, the callback may be continuously triggered, causing memory leak.
+Registers a callback for the printer status change event. This API uses a callback to return the result. When listening is not required, call [print.off(type: 'printerStateChange', callback?: Callback&lt;boolean&gt;)](#printoff) to unregister the callback. Otherwise, the callback may be triggered continuously and memory leaks may occur.
 
 **Required permissions**: ohos.permission.MANAGE_PRINT_JOB
 
@@ -781,7 +767,7 @@ print.off('printerStateChange', (data: boolean) => {
 
 on(type: 'jobStateChange', callback: (state: PrintJobState, job: PrintJob) => void): void
 
-Registers a callback for the print job state change event. This API uses a callback to return the result. When the listener is no longer needed, call [print.off('jobStateChange')](#printoff-1) to unregister the callback. Otherwise, the callback may be continuously triggered, causing memory leak.
+Registers a callback for the print job status change event. This API uses a callback to return the result. When listening is not required, call [print.off(type: 'jobStateChange', callback?: Callback&lt;boolean&gt;)](#printoff-1) to unregister the callback. Otherwise, the callback may be triggered continuously and memory leaks may occur.
 
 **Required permissions**: ohos.permission.MANAGE_PRINT_JOB
 
@@ -859,7 +845,7 @@ print.off('jobStateChange', (data: boolean) => {
 
 on(type: 'extInfoChange', callback: (extensionId: string, info: string) => void): void
 
-Registers a callback for the printer extension information change event. This API uses a callback to return the result. When the listener is no longer needed, call [print.off('extInfoChange')](#printoff-2) to unregister the callback. Otherwise, the callback may be continuously triggered, causing memory leak.
+Registers a callback for the printer extension information change event. This API uses a callback to return the result. When listening is not required, call [print.off(type: 'extInfoChange', callback?: Callback&lt;boolean&gt;)](#printoff-2) to unregister the callback. Otherwise, the callback may be triggered continuously and memory leaks may occur.
 
 **Required permissions**: ohos.permission.MANAGE_PRINT_JOB
 
@@ -965,8 +951,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 let printerInfo : print.PrinterInfo = {
     printerId : '3232',
@@ -1008,7 +993,7 @@ Adds printers. This API uses a promise to return the result.
 
 | Type| Description|
 | -------- | -------- |
-| Promise&lt;void&gt; | Promise that returns no value. If the printer is successfully added, **resolve** returns a value. If the printer fails to be added, **reject** returns an error message. |
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -1023,8 +1008,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 let printerInfo : print.PrinterInfo = {
     printerId : '3232',
@@ -1074,8 +1058,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 let printerId : string = '1212';
 print.removePrinters([printerId], (error: BusinessError) => {
@@ -1109,7 +1092,7 @@ Removes printers. This API uses a promise to return the result.
 
 | Type| Description|
 | -------- | -------- |
-| Promise&lt;void&gt; | Promise that returns no value. If the printer is successfully removed, **resolve** returns a value. If the printer fails to be removed, **reject** returns an error message. |
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -1124,8 +1107,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 let printerId : string = '1212';
 print.removePrinters([printerId]).then(() => {
@@ -1167,8 +1149,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 let printerInfo : print.PrinterInfo = {
     printerId : '3232',
@@ -1210,7 +1191,7 @@ Updates the information of the specified printers. This API uses a promise to re
 
 | Type| Description|
 | -------- | -------- |
-| Promise&lt;void&gt; | Promise that returns no value. If the printer information is successfully updated, **resolve** returns a value. If the printer information fails to be updated, **reject** returns an error message.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -1225,8 +1206,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 let printerInfo : print.PrinterInfo = {
     printerId : '3232',
@@ -1277,8 +1257,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 let printerId : string = '1212';
 let state : print.PrinterState = print.PrinterState.PRINTER_CONNECTED;
@@ -1314,7 +1293,7 @@ Updates the printer state. This API uses a promise to return the result.
 
 | Type| Description|
 | -------- | -------- |
-| Promise&lt;void&gt; | Promise that returns no value. If the printer state is successfully updated, **resolve** returns a value. If the printer state fails to be updated, **reject** returns an error message. |
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -1329,8 +1308,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 let printerId : string = '1212';
 let state : print.PrinterState = print.PrinterState.PRINTER_CONNECTED;
@@ -1373,8 +1351,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 let info : string = 'WIFI_INACTIVE';
 print.updateExtensionInfo(info, (error: BusinessError) => {
@@ -1408,7 +1385,7 @@ Updates the printer extension information. This API uses a promise to return the
 
 | Type| Description|
 | -------- | -------- |
-| Promise&lt;void&gt; | Promise that returns no value. If the printer extension information is updated successfully, **resolve** returns a value. If it fails, **reject** returns an error message. |
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -1423,8 +1400,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 let info : string = 'WIFI_INACTIVE';
 print.updateExtensionInfo(info).then(() => {
@@ -1466,8 +1442,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 print.queryAllPrintJobs((error: BusinessError) => {
     if (error) {
@@ -1496,7 +1471,7 @@ Queries all print jobs. This API uses a promise to return the result.
 
 | Type| Description|
 | -------- | -------- |
-| Promise&lt;void&gt; | Promise that returns no value. If all print jobs are queried successfully, **resolve** returns a value. If it fails, **reject** returns an error message. |
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -1510,8 +1485,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 print.queryAllPrintJobs().then(() => {
     console.info('queryAllPrintJobs success');
@@ -1550,8 +1524,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 print.queryAllActivePrintJobs().then((printJobs : print.PrintJob[]) => {
     console.info('queryAllActivePrintJobs success, data : ' + JSON.stringify(printJobs));
@@ -1590,8 +1563,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 print.queryPrintJobList((error: BusinessError, printJobs : print.PrintJob[]) => {
     if (error) {
@@ -1632,8 +1604,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 print.queryPrintJobList().then((printJobs : print.PrintJob[]) => {
     console.info('queryPrintJobList success, data : ' + JSON.stringify(printJobs));
@@ -1674,8 +1645,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 let jobId : string = '1';
 print.queryPrintJobById(jobId, (error: BusinessError, printJob : print.PrintJob) => {
@@ -1724,8 +1694,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 let jobId : string = '1';
 print.queryPrintJobById(jobId).then((printJob : print.PrintJob) => {
@@ -1821,7 +1790,7 @@ Notifies the print service that the print preview page is closed. This API uses 
 | -------- | -------- | -------- | -------- |
 | jobId | string | Yes | ID of the created print job. |
 | type | 'spooler_closed_for_cancelled' \| 'spooler_closed_for_started' | Yes | Type of information that causes closing of the print preview page. **'spooler_closed_for_cancelled'** indicates that the print preview page is closed because the current print job is canceled. **'spooler_closed_for_started'** indicates that the print preview page is closed because the print job is successfully delivered. |
-| callback | AsyncCallback&lt;void&gt; | Yes | Callback invoked when the information about closing the print preview page is asynchronously sent to the printing service. |
+| callback | AsyncCallback&lt;void&gt; | Yes | Callback used to return the result. When closing of the print preview page is successfully notified to the print service, **err** is **undefined**; otherwise, **err** is an error object. |
 
 **Error codes**
 
@@ -1829,15 +1798,14 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message                                   |
 | -------- | ------------------------------------------- |
-| 201 | the application does not have permission to call this function. |
-| 202 | not system application |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.<br>2. Incorrect parameter types.<br>3. Parameter verification failed. |
 
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 let jobId : string = '1';
 print.notifyPrintService(jobId, 'spooler_closed_for_started', (error: BusinessError) => {
@@ -1872,7 +1840,7 @@ Notifies the print service that the print preview page is closed. This API uses 
 
 | Type| Description|
 | -------- | -------- |
-| Promise&lt;void&gt; | Promise that returns no value. If the print preview interface closing information is successfully notified to the print service, **resolve** returns a value. If it fails, **reject** returns an error message. |
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -1880,15 +1848,14 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message                                   |
 | -------- | ------------------------------------------- |
-| 201 | the application does not have permission to call this function. |
-| 202 | not system application |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.<br>2. Incorrect parameter types.<br>3. Parameter verification failed. |
 
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 let jobId : string = '1';
 print.notifyPrintService(jobId, 'spooler_closed_for_started').then(() => {
@@ -1935,8 +1902,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 let printerId : string = '1';
 print.getPrinterInfoById(printerId).then((printerInfo : print.PrinterInfo) => {
@@ -1968,7 +1934,7 @@ Notifies the print service of the print app events. This API uses a promise to r
 
 | Type| Description|
 | -------- | -------- |
-| Promise&lt;void&gt; | Promise that returns no value. If the print app events are successfully notified to the print service, **resolve** returns a value. If it fails, **reject** returns an error message. |
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -1983,8 +1949,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 let event : print.ApplicationEvent = print.ApplicationEvent.APPLICATION_CREATED;
 print.notifyPrintServiceEvent(event).then(() => {
@@ -2017,7 +1982,7 @@ Sets the printer preferences. This API uses a promise to return the result.
 
 | Type| Description|
 | -------- | -------- |
-| Promise&lt;void&gt; | Promise that returns no value. If the printer preferences are set successfully, **resolve** returns a value. If it fails, **reject** returns an error message. |
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -2032,8 +1997,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 let printerId : string = 'testPrinterId';
 let preferences : print.PrinterPreferences = {
@@ -2076,8 +2040,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 print.discoverUsbPrinters().then((printers : print.PrinterInformation[]) => {
     console.info('discoverUsbPrinters data : ' + JSON.stringify(printers));
@@ -2109,7 +2072,7 @@ Sets the default printer. This API uses an asynchronous callback to return the r
 
 | Type| Description|
 | -------- | -------- |
-| Promise&lt;void&gt; | Promise that returns no value. If the default printer is set successfully, **resolve** returns a value. If it fails, **reject** returns an error message. |
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -2124,8 +2087,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 let printerId : string = '1';
 let type : print.DefaultPrinterType = print.DefaultPrinterType.DEFAULT_PRINTER_TYPE_SET_BY_USER;
@@ -2159,7 +2121,7 @@ Notifies the print service of the print app events. This API uses a promise to r
 
 | Type| Description|
 | -------- | -------- |
-| Promise&lt;void&gt; | Promise that returns no value. If the print app events are successfully notified to the print service, **resolve** returns a value. If it fails, **reject** returns an error message. |
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -2174,8 +2136,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 let event : print.ApplicationEvent = print.ApplicationEvent.APPLICATION_CREATED;
 let jobId : string = '1';
@@ -2226,10 +2187,9 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
-// Obtain printerUri from PrinterInformation returned by the discoverUsbPrinters API.
+// printerUri can be obtained from the PrinterInformation returned by the discoverUsbPrinters API.
 let printerUri : string = 'testPrinterUri';
 let printerId : string = 'testPrinterId';
 print.queryPrinterCapabilityByUri(printerUri, printerId).then((capabilities: print.PrinterCapabilities) => {
@@ -2280,10 +2240,9 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
-// Obtain printerUri from PrinterInformation returned by the discoverUsbPrinters API.
+// printerUri can be obtained from the PrinterInformation returned by the discoverUsbPrinters API.
 let printerUri : string = 'testPrinterUri';
 let printerName : string = 'testPrinterName';
 let printerMake : string = 'testPrinterMake';
@@ -2319,7 +2278,7 @@ Deletes a printer from CUPS. This API uses an asynchronous callback to return th
 
 | Type| Description|
 | -------- | -------- |
-| Promise&lt;void&gt; | Promise that returns no value. If the printer is successfully deleted from CUPS, **resolve** returns a value. If it fails, **reject** returns an error message. |
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -2333,8 +2292,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { print, BusinessError } from '@kit.BasicServicesKit';
 
 let printerName : string = 'testPrinterName';
 

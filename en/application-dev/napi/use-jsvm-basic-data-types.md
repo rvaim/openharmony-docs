@@ -84,7 +84,7 @@ static JSVM_CallbackStruct param[] = {
 };
 static JSVM_CallbackStruct *method = param;
 
-// Set a property descriptor named getValueUint and associate it with a callback. This allows the GetValueUint callback to be called from JS.
+// Set a property descriptor named getValueUint32 and associate it with a callback. This allows the GetValueUint32 callback to be called from JS.
 static JSVM_PropertyDescriptor descriptor[] = {
     {"getValueUint32", nullptr, method++, nullptr, nullptr, nullptr, JSVM_DEFAULT},
 };

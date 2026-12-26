@@ -7,7 +7,7 @@
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
 
-baseProfile模块提供了蓝牙基础[Profile](../../connectivity/bluetooth/terminology.md#profile)的通用方法，包括连接策略的设置与获取等能力，供各蓝牙Profile模块（如[A2DP](../../connectivity/bluetooth/terminology.md#a2dp)、[HFP](../../connectivity/bluetooth/terminology.md#hfp)等）继承使用，帮助开发者管理蓝牙设备的连接策略。
+baseProfile模块提供了蓝牙基础[Profile](../../connectivity/bluetooth/terminology.md#profile规范)的通用方法，包括连接策略的设置与获取等能力，供各蓝牙Profile模块（如[A2DP](../../connectivity/bluetooth/terminology.md#advanced-audio-distribution-profile-a2dp增强音频分发协议)、[HFP](../../connectivity/bluetooth/terminology.md#hands-free-profile-hfp免提协议)等）继承使用，帮助开发者管理蓝牙设备的连接策略。
 
 > **说明：**
 >
@@ -80,7 +80,7 @@ setConnectionStrategy(deviceId: string, strategy: ConnectionStrategy, callback: 
 **示例**：
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 import { a2dp } from '@kit.ConnectivityKit';
 try {
     let a2dpSrc = a2dp.createA2dpSrcProfile();
@@ -137,7 +137,7 @@ setConnectionStrategy(deviceId: string, strategy: ConnectionStrategy): Promise&l
 **示例**：
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 import { a2dp } from '@kit.ConnectivityKit';
 try {
     let a2dpSrc = a2dp.createA2dpSrcProfile();
@@ -190,7 +190,7 @@ getConnectionStrategy(deviceId: string, callback: AsyncCallback&lt;ConnectionStr
 **示例**：
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 import { a2dp } from '@kit.ConnectivityKit';
 try {
     let a2dpSrc = a2dp.createA2dpSrcProfile();
@@ -246,7 +246,7 @@ getConnectionStrategy(deviceId: string): Promise&lt;ConnectionStrategy&gt;
 **示例**：
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 import { a2dp } from '@kit.ConnectivityKit';
 try {
     let a2dpSrc = a2dp.createA2dpSrcProfile();

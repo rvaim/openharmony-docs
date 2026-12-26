@@ -68,7 +68,7 @@ You can use the following APIs to listen for lifecycle changes of the **WindowSt
 
 - (Recommended) Starting from API version 20, you can register a listener for **WindowStage** lifecycle changes by calling [on('windowStageLifecycleEvent')](../reference/apis-arkui/arkts-apis-window-WindowStage.md#onwindowstagelifecycleevent20), and unregister the listener by calling [off('windowStageLifecycleEvent')](../reference/apis-arkui/arkts-apis-window-WindowStage.md#offwindowstagelifecycleevent20).
 
-  - The lifecycle states returned at this point are [WindowStageLifeCycleEventType](../reference/apis-arkui/arkts-apis-window-e.md#windowstagelifecycleeventtype20), which includes four states: **SHOWN** (foreground state), **RESUMED** (foreground interactive state), **PAUSED** (foreground non-interactive state), and **HIDDEN** (background state).
+  - The lifecycle states returned at this point are [WindowStageLifecycleEventType](../reference/apis-arkui/arkts-apis-window-e.md#windowstagelifecycleeventtype20), which includes four states: **SHOWN** (foreground state), **RESUMED** (foreground interactive state), **PAUSED** (foreground non-interactive state), and **HIDDEN** (background state).
 
   - For the focused and unfocused states of **WindowStage**, it is recommended to use [on('windowEvent')](../reference/apis-arkui/arkts-apis-window-Window.md#onwindowevent10) for listening.
 

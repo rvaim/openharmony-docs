@@ -5,7 +5,7 @@
 <!--Designer: @chenjinxiang3-->
 <!--Tester: @liuhaonan2-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=fc89543b63033ae08c4e5fa5c634d240c5038709 translatedAt=2026-12-03T10:58:28.657Z pushedAt=2026-12-08T12:01:50.457Z nl=1 -->
+<!-- md-trans-meta sourceCommit=19912343f99c17cd31bf4bab599ed637b854e680 translatedAt=2026-12-15T02:43:01.435Z pushedAt=2026-12-16T09:22:02.436Z nl=1 -->
 
 ## Overview
 
@@ -275,7 +275,7 @@ Obtains the display version.
 
 | Type | Description |
 | -- | -- |
-| const char* | Product version of the device. The value is of the string type. |
+| const char* | Display version of the device. The value is of the string type. |
 
 ### OH_GetIncrementalVersion()
 
@@ -347,7 +347,7 @@ Obtains the SDK API version.
 
 | Type | Description |
 | -- | -- |
-| int | SDK API version. The value is an integer. Common values include **12**. |
+| int | SDK API version. The value must be an integer. Common values include **12**. |
 
 ### OH_GetSdkMinorApiVersion()
 
@@ -401,7 +401,7 @@ Obtains the first API version, which is the API version supported by the device 
 
 | Type | Description |
 | -- | -- |
-| int | First API version, which is the API version supported by the device when it was first released. The value is an integer. Common values include **3**.|
+| int | First API version, which is the API version supported by the device when it was first released. The value must be an integer. Common values include **3**.|
 
 ### OH_GetVersionId()
 
@@ -545,7 +545,7 @@ Obtains the ISV distribution OS version.
 
 | Type | Description                                                                         |
 | -- |----------------------------------------------------------------------------|
-| const char* | Returns an ISV distribution OS version.<br> If no ISV is specified, the value of [OH_GetOSFullName](#oh_getosfullname) is returned. |
+| const char* | ISV distribution OS version.<br> If no ISV is specified, the value of [OH_GetOSFullName()](#oh_getosfullname) is returned. |
 
 ### OH_GetDistributionOSApiVersion()
 
@@ -563,7 +563,7 @@ Obtains the ISV distribution API version.
 
 | Type | Description |
 | -- | -- |
-| int | ISV distribution OS API version. If no ISV is specified, the value of [OH_GetSdkApiVersion](#oh_getsdkapiversion) is returned. |
+| int | ISV distribution OS API version. If no ISV is specified, the value of [OH_GetSdkApiVersion()](#oh_getsdkapiversion) is returned. |
 
 ### OH_GetDistributionOSReleaseType()
 
@@ -581,7 +581,7 @@ Obtains the ISV distribution OS release type.
 
 | Type | Description                                                                              |
 | -- |---------------------------------------------------------------------------------|
-| const char* | ISV distribution OS release type. If no ISV is specified, the value of [OH_GetOsReleaseType](#oh_getosreleasetype) is returned. |
+| const char* | ISV distribution OS release type. If no ISV is specified, the value of [OH_GetOsReleaseType()](#oh_getosreleasetype) is returned. |
 
 ### OH_GetDiskSN()
 

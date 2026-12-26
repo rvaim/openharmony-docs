@@ -5,7 +5,7 @@
 <!--Designer: @ghxbob-->
 <!--Tester: @weitiantian-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=4f8760cdae422e4c4515ece5a32cd4a968efd09f translatedAt=2026-11-03T03:51:23.214Z pushedAt=2026-11-03T08:57:51.511Z nl=1 -->
+<!-- md-trans-meta sourceCommit=afba2dd81c973fdd40686eac2252ddd9d1a0c0ea translatedAt=2026-12-15T01:40:55.795Z pushedAt=2026-12-18T01:42:17.635Z nl=1 -->
 
 This module provides basic eSIM card management capabilities, including checking whether a specified card slot supports the eSIM function and, if supported, allowing users to add a single profile.
 
@@ -63,7 +63,7 @@ console.info(`the esim is Supported:` + isSupported);
 
 addProfile\(profile: DownloadableProfile\): Promise\<boolean\>
 
-When a user needs to activate a new eSIM (for example, when opening a new account or changing cards), call this API to guide the process of downloading and adding a profile.
+When a user needs to activate a new eSIM (for example, when opening a new account or switching cards), this API is called to guide the download and add process of the profile. This API uses a Promise to return the result asynchronously.
 
 **Required permissions**: ohos.permission.SET_TELEPHONY_ESIM_STATE_OPEN
 

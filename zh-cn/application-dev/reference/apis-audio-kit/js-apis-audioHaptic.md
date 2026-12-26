@@ -126,7 +126,7 @@ let audioUri = 'data/audioTest.wav'; // 需更改为目标音频资源的URI。
 let hapticUri = 'data/hapticTest.json'; // 需更改为目标振动资源的URI。
 let id = 0;
 // 单个应用最多支持同时注册128个资源，超过之后将会注册失败（返回注册的资源ID为负数）。推荐应用合理控制注册资源数量，对于不再需要使用的资源，建议及时取消注册。
-audioHapticManagerInstance.registerSource(audioUri, hapticUri).then((value: number) => {
+audioHapticManagerInstance.registerSource(audioUri, hapticUri).then((value) => {
   id = value;
   console.info(`Succeeded in registering the source, sourceId: ${value}.`);
 }).catch((err: BusinessError) => {
@@ -184,7 +184,7 @@ let hapticFd: audioHaptic.AudioHapticFileDescriptor = {
 };
 let id = 0;
 // 单个应用最多支持同时注册128个资源，超过之后将会注册失败（返回注册的资源ID为负数）。推荐应用合理控制注册资源数量，对于不再需要使用的资源，建议及时取消注册。
-audioHapticManagerInstance.registerSourceFromFd(audioFd, hapticFd).then((value: number) => {
+audioHapticManagerInstance.registerSourceFromFd(audioFd, hapticFd).then((value) => {
   id = value;
   console.info(`Succeeded in registering the source from fd, sourceId: ${value}.`);
 }).catch((err: BusinessError) => {
@@ -353,7 +353,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 let id = 0; // 需要通过registerSource或registerSourceFromFd方法获取。
 
 let options: audioHaptic.AudioHapticPlayerOptions = {muteAudio: false, muteHaptics: false};
-let audioHapticPlayerInstance: audioHaptic.AudioHapticPlayer | undefined = undefined;
+let audioHapticPlayerInstance: audioHaptic.AudioHapticPlayer;
 
 audioHapticManagerInstance.createPlayer(id, options).then((value: audioHaptic.AudioHapticPlayer) => {
   audioHapticPlayerInstance = value;

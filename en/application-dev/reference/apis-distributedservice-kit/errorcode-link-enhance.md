@@ -166,7 +166,7 @@ An internal error occurs.
 
 **Solution**
 
-View the error log to identify the error cause. Take appropriate based on the actual cause:
+View the error log to identify the error cause. Take appropriate actions based on the actual cause:
 
 1. Check whether the deviceId passed in is the same as that obtained from the Bluetooth system API, and check whether the peer device is broadcasting.
 

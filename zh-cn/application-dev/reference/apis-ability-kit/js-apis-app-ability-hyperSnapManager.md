@@ -107,6 +107,10 @@ setHyperSnapEnabled(enableFlag: boolean): void
 | ------- | -------- |
 | 16000150 | Failed to send request to system service. |
 
+> **说明：**
+>
+> 在部分不支持应用快启功能的设备上，接口返回16000150错误码。
+
 **示例：**
 
 ```ts

@@ -16,7 +16,7 @@ This topic describes the general development process for using MindSpore Lite fo
 
 
 ## Available APIs
-The following table list some APIs for using MindSpore Lite for model training. For details about the APIs, see [MindSpore](../../reference/apis-mindspore-lite-kit/capi-mindspore.md).
+The following table lists some APIs for using MindSpore Lite for model training. For details about the APIs, see [MindSpore](../../reference/apis-mindspore-lite-kit/capi-mindspore.md).
 
 | API       | Description       |
 | ------------------ | ----------------- |

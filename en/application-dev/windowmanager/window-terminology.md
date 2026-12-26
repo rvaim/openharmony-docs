@@ -39,7 +39,7 @@ Floating windows are divided into multi-window floating windows, global floating
 
 This mode is an interaction method that supports users in performing multitasking on mobile devices.
 
-In free windows mode, multiple app windows can be displayed simultaneously on a single screen. In this mode, app windows are [freefrom windows](#freeform-window).
+In free windows mode, multiple app windows can be displayed simultaneously on a single screen. In this mode, app windows are [freeform windows](#freeform-window).
 
 On some tablets, you can pull down Control Panel and tap the free windows button to enable the free windows mode.
 

@@ -33,7 +33,7 @@ Before diving in, you should understand the following basic concepts to effectiv
 
   AVPlayer is a powerful media player that can play various audio and video formats (such as mp4, mp3, mkv, mpeg-ts) end to end. You only need to provide the media source to start playback without worrying about complex demultiplexing and decoding processes.
 
-- AudioRenderer: For details, see [Using AudioRenderer for Audio Playback (ArkTs)](../audio/using-audiorenderer-for-playback.md).
+- AudioRenderer: For details, see [Using AudioRenderer for Audio Playback (ArkTS)](../audio/using-audiorenderer-for-playback.md).
 
   AudioRenderer is an audio renderer used to play Pulse Code Modulation (PCM) audio data. Compared with AVPlayer, AudioRenderer allows data preprocessing before input, making it more suitable for developers with audio development experience to achieve more flexible playback features.
 

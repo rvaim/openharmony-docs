@@ -5,9 +5,9 @@
 <!--Designer: @xiangyuan6-->
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=e38b2a480b3dbdcbc402faa9d088e519b22fb3b1 translatedAt=2026-12-09T11:16:21.780Z pushedAt=2026-12-10T08:20:37.628Z nl=1 -->
+<!-- md-trans-meta sourceCommit=67e764129906f383a49f4c09567aa9185416dac8 translatedAt=2026-12-23T03:15:30.328Z pushedAt=2026-12-23T08:07:18.059Z nl=1 -->
 
-The **TextArea** component allows multi-line text input, which supports extending input capabilities through system APIs such as the voice button. It is suitable for scenarios where users need to enter multiple lines of text, such as messaging in the comment section, form filling, and note editing, improving input efficiency and reducing manual input costs.
+The **TextArea** component allows multi-line text box, which supports extending input capabilities through system APIs such as the voice button. It is suitable for scenarios where users need to enter multiple lines of text, such as messaging in the comment section, form filling, and note editing, improving input efficiency and reducing manual input costs.
 
 > **NOTE**
 >
@@ -37,13 +37,11 @@ Sets the voice button options.
 
 | Name| Type| Mandatory| Description|
 | ----- | ----- | ---- | ---- |
-| options | [Optional](ts-universal-attributes-custom-property.md#optionalt)<[VoiceButtonOptions](./ts-text-common-sys.md#voicebuttonoptions23)> | Yes | Voice button options, used to configure the voice input button of the text box. This parameter is of the **Optional** type. If no specific option value is specified, the default voice button configuration is used. |
+| options | [Optional](ts-universal-attributes-custom-property.md#optionalt)<[VoiceButtonOptions](./ts-text-common-sys.md#voicebuttonoptions23)> | Yes | Voice button options, used to configure the voice button of the text box. This parameter is of the **Optional** type. If no specific option value is specified, the default voice button configuration is used. |
 
 **Example**
 
-This example demonstrates how to enable the voice input button for an input box by configuring the **voiceButton** API.
-
-The [voiceButton](#voicebutton23) API is added since API version 23.
+This example demonstrates how to enable the voice button for an input box by configuring the **voiceButton** API.
 
 ```ts
 // xxx.ets

@@ -54,7 +54,7 @@ stars(value: number)
 
 | 参数名 | 类型   | 必填 | 说明                         |
 | ------ | ------ | ---- | ---------------------------- |
-| value  | number | 是   | 设置评分总数。<br/>取值范围：大于0，小于等于0时按5显示。 |
+| value  | number | 是   | 设置评分总数。<br/>取值范围：大于0，小于等于0时按5显示。<br/>建议取值不超过10，设置过大可能导致组件渲染卡顿甚至崩溃。 |
 
 ### stars<sup>18+</sup>
 
@@ -74,7 +74,7 @@ stars(starCount: Optional\<number>)
 
 | 参数名    | 类型                                                         | 必填 | 说明                                                       |
 | --------- | ------------------------------------------------------------ | ---- | ---------------------------------------------------------- |
-| starCount | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<number> | 是   | 设置评分总数。<br/>取值范围：大于0，小于等于0或undefined时按5显示。 |
+| starCount | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<number> | 是   | 设置评分总数。<br/>取值范围：大于0，小于等于0或undefined时按5显示。<br/>建议取值不超过10，设置过大可能导致组件渲染卡顿甚至崩溃。 |
 
 ### stepSize
 

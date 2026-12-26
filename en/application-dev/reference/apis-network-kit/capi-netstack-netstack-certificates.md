@@ -13,7 +13,7 @@ typedef struct NetStack_Certificates {...} NetStack_Certificates
 
 ## Overview
 
-Define certificate information.
+Defines certificate information.
 
 **Since**: 12
 

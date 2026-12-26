@@ -4,7 +4,8 @@
 <!--Owner: @zgene94-->
 <!--Designer: @w00373942-->
 <!--Tester: @dong-dongzhen-->
-<!--Adviser: @hu-zhiqiang1-->
+<!--Adviser: @hu-zhiqiong-->
+<!-- md-trans-meta sourceCommit=bb0c3bddc2aea509c2ef84d51b23a1621b75e09e translatedAt=2026-12-22T07:45:38.975Z pushedAt=2026-12-22T08:29:00.261Z nl=1 -->
 
 ## Overview
 
@@ -28,7 +29,7 @@ Declares the SCSI Peripheral DDK APIs used by the host to access the SCSI device
 | -- | -- |
 | [int32_t OH_ScsiPeripheral_Init(void)](#oh_scsiperipheral_init) | Initializes the SCSI Peripheral DDK. This method must be called before all other SCSI Peripheral DDK methods. After using the method, you must call **OH_ScsiPeripheral_Release** to release resources. Otherwise, resource leaks may occur.|
 | [int32_t OH_ScsiPeripheral_Release(void)](#oh_scsiperipheral_release) | Releases the SCSI Peripheral DDK. You must call **OH_ScsiPeripheral_Init** to initialize the SCSI Peripheral DDK and call this method to release resources when it is no longer used to avoid resource leaks.|
-| [int32_t OH_ScsiPeripheral_Open(uint64_t deviceId, uint8_t interfaceIndex, ScsiPeripheral_Device **dev)](#oh_scsiperipheral_open) | Opens the SCSI device specified by **deviceId** and **interfaceIndex**. The **deviceId** can be obtained by shifting the bus number of the USB device left by 32 bits and then performing a bitwise OR operation with the device address. **interfaceIndex** refers to the index of the USB interface to be opened. After using the device, you must call **OH_ScsiPeripheral_Close** to close the device and release resources. Otherwise, resource leaks may occur.|
+| [int32_t OH_ScsiPeripheral_Open(uint64_t deviceId, uint8_t interfaceIndex, ScsiPeripheral_Device **dev)](#oh_scsiperipheral_open) | Opens the SCSI device specified by **deviceId** and **interfaceIndex**. **deviceId** can be obtained by shifting the bus number of the USB device left by 32 bits and then performing a bitwise OR operation on its device address. **interfaceIndex** is the index of the USB interface to be opened. After the device is used, or if the API call fails and the output parameter **dev** has been assigned with a value, **OH_ScsiPeripheral_Close** must be called to close the device and release resources. Otherwise, memory leaks may occur. |
 | [int32_t OH_ScsiPeripheral_Close(ScsiPeripheral_Device **dev)](#oh_scsiperipheral_close) | Closes the SCSI device, releases the device handle resources, and invalidates the handle. This API is used together with **OH_ScsiPeripheral_Open**. After using the device, you must call this API to close the device and release resources. Otherwise, resource leaks may occur.|
 | [int32_t OH_ScsiPeripheral_TestUnitReady(ScsiPeripheral_Device *dev, ScsiPeripheral_TestUnitReadyRequest *request, ScsiPeripheral_Response *response)](#oh_scsiperipheral_testunitready) | Checks whether the logical unit is ready. A logical unit is an I/O operation entity that can be independently addressed in a SCSI device.|
 | [int32_t OH_ScsiPeripheral_Inquiry(ScsiPeripheral_Device *dev, ScsiPeripheral_InquiryRequest *request, ScsiPeripheral_InquiryInfo *inquiryInfo, ScsiPeripheral_Response *response)](#oh_scsiperipheral_inquiry) | Queries basic information about the SCSI device.|
@@ -38,7 +39,7 @@ Declares the SCSI Peripheral DDK APIs used by the host to access the SCSI device
 | [int32_t OH_ScsiPeripheral_Write10(ScsiPeripheral_Device *dev, ScsiPeripheral_IORequest *request, ScsiPeripheral_Response *response)](#oh_scsiperipheral_write10) | Writes data to the specified logical block(s) of a device.|
 | [int32_t OH_ScsiPeripheral_Verify10(ScsiPeripheral_Device *dev, ScsiPeripheral_VerifyRequest *request, ScsiPeripheral_Response *response)](#oh_scsiperipheral_verify10) | Verifies the specified logical block(s).|
 | [int32_t OH_ScsiPeripheral_SendRequestByCdb(ScsiPeripheral_Device *dev, ScsiPeripheral_Request *request, ScsiPeripheral_Response *response)](#oh_scsiperipheral_sendrequestbycdb) | Sends SCSI commands in CDB mode.|
-| [int32_t OH_ScsiPeripheral_CreateDeviceMemMap(ScsiPeripheral_Device *dev, size_t size, ScsiPeripheral_DeviceMemMap **devMmap)](#oh_scsiperipheral_createdevicememmap) | Creates a buffer. To avoid memory leakage, use [OH_ScsiPeripheral_DestroyDeviceMemMap](#oh_scsiperipheral_destroydevicememmap) to destroy a buffer after use.|
+| [int32_t OH_ScsiPeripheral_CreateDeviceMemMap(ScsiPeripheral_Device *dev, size_t size, ScsiPeripheral_DeviceMemMap **devMmap)](#oh_scsiperipheral_createdevicememmap) | Creates a buffer. To avoid memory leakage, use [OH_ScsiPeripheral_DestroyDeviceMemMap()](#oh_scsiperipheral_destroydevicememmap) to destroy a buffer after use.|
 | [int32_t OH_ScsiPeripheral_DestroyDeviceMemMap(ScsiPeripheral_DeviceMemMap *devMmap)](#oh_scsiperipheral_destroydevicememmap) | Destroys a buffer. To prevent resource leakage, destroy a buffer in time after use.|
 | [int32_t OH_ScsiPeripheral_ParseBasicSenseInfo(uint8_t *senseData, uint8_t senseDataLen, ScsiPeripheral_BasicSenseInfo *senseInfo)](#oh_scsiperipheral_parsebasicsenseinfo) | Parses basic sense data, including the **Information**, **Command specific information**, and **Sense key specific** fields.|
 
@@ -92,7 +93,7 @@ int32_t OH_ScsiPeripheral_Open(uint64_t deviceId, uint8_t interfaceIndex, ScsiPe
 
 **Description**
 
-Opens the SCSI device specified by **deviceId** and **interfaceIndex**. The **deviceId** can be obtained by shifting the bus number of the USB device left by 32 bits and then performing a bitwise OR operation with the device address. **interfaceIndex** refers to the index of the USB interface to be opened. After using the device, you must call **OH_ScsiPeripheral_Close** to close the device and release resources. Otherwise, resource leaks may occur.
+Opens the SCSI device specified by **deviceId** and **interfaceIndex**. **deviceId** can be obtained by shifting the bus number of the USB device left by 32 bits and then performing a bitwise OR operation on its device address. **interfaceIndex** is the index of the USB interface to be opened. After the device is used, or if the API call fails and the output parameter **dev** has been assigned with a value, **OH_ScsiPeripheral_Close** must be called to close the device and release resources. Otherwise, memory leaks may occur.
 
 **Required permissions**: ohos.permission.ACCESS_DDK_SCSI_PERIPHERAL
 
@@ -452,3 +453,5 @@ Parses basic sense data, including the **Information**, **Command specific infor
 | Type| Description|
 | -- | -- |
 | int32_t | [SCSIPERIPHERAL_DDK_SUCCESS](capi-scsi-peripheral-types-h.md#scsiperipheral_ddkerrcode): The API call is successful.<br>         [SCSIPERIPHERAL_DDK_INVALID_PARAMETER](capi-scsi-peripheral-types-h.md#scsiperipheral_ddkerrcode): The input **senseData** is not a descriptor or is not of the fixed format, or **senseDataLen** is smaller than<br>         [SCSIPERIPHERAL_MIN_DESCRIPTOR_FORMAT_SENSE](capi-scsi-peripheral-types-h.md#macros) or **senseDataLen** is smaller than [SCSIPERIPHERAL_MIN_FIXED_FORMAT_SENSE](capi-scsi-peripheral-types-h.md#macros).|
+
+

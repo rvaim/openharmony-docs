@@ -365,22 +365,20 @@ subscribeSession(sessionId: string, callback: ToolEventCallback): Promise\<void\
 **示例：**
 
 ```ts
-import { cliManager, common } from '@kit.AbilityKit';
+import { cliManager } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 let sessionId = 'example_session_id';
-// 定义CLI工具会话事件回调
-let callback: common.ToolEventCallback = {
-  onEvent: (event: common.CliToolEvent) => {
-    hilog.info(0x0000, 'CliManager', 'subscribeSession event type: %{public}s, data: %{public}s',
-      event.toolEventType, event.data);
-  }
-};
 
 try {
   // 订阅指定会话的事件
-  cliManager.subscribeSession(sessionId, callback).then(() => {
+  cliManager.subscribeSession(sessionId, {
+    onEvent: (event) => {
+      hilog.info(0x0000, 'CliManager', 'subscribeSession event type: %{public}s, data: %{public}s',
+        event.toolEventType, event.data);
+    }
+  }).then(() => {
     hilog.info(0x0000, 'CliManager', 'subscribeSession success.');
   }).catch((error: BusinessError) => {
     hilog.error(0x0000, 'CliManager', 'subscribeSession failed, code: %{public}d, message: %{public}s',
