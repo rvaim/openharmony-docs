@@ -7653,7 +7653,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 
 ### getKeyFrameThumbnail<sup>18+</sup>
 
-getKeyFrameThumbnail(beginFrameTimeMs: number, type: ThumbnailType): Promise<image.PixelMap>
+getKeyFrameThumbnail(beginFrameTimeMs: number, type: ThumbnailType): Promise&lt;image.PixelMap&gt;
 
 获取视频中关键视频帧位置的指定类型缩略图。使用Promise异步回调。
 
@@ -8508,7 +8508,7 @@ async function example1(phAccessHelper: photoAccessHelper.PhotoAccessHelper) : P
 ```
 ### getAttribute
 
-getAttribute(attrs: AlbumAttribute[]): Promise<Record<AlbumAttribute, AlbumAttributeInfo>>
+getAttribute(attrs: AlbumAttribute[]): Promise&lt;Record&lt;AlbumAttribute, AlbumAttributeInfo&gt;&gt;
 
 获取相册属性信息。使用Promise异步回调。
 
@@ -11854,7 +11854,7 @@ setSubTitle(subTitle: string): Promise&lt;void&gt;
 
 | 类型                        | 说明           |
 | --------------------------- | -------------- |
-| Promise&lt;void&gt; | Promise<void>：Promise对象，无返回结果。|
+| Promise&lt;void&gt; | Promise&lt;void&gt;：Promise对象，无返回结果。|
 
 **错误码：**
 
@@ -12760,7 +12760,7 @@ AI增强会额外产生一张图片，该图片与原始图组成复合图。复
 
 | 类型                                    | 说明              |
 | --------------------------------------- | ----------------- |
-| Promise\<string> | Promise对象，返回请求ID，可用于[cancelRequest](#cancelrequest12)取消请求。 |
+| Promise\<string> | Promise对象，返回请求ID，可用于[cancelRequest](arkts-apis-photoAccessHelper-MediaAssetManager.md#cancelrequest12)取消请求。 |
 
 **错误码：**
 
@@ -15756,7 +15756,7 @@ try {
 | size<sup>23+</sup> | number  | 否 | 是 | 媒体资产（图片/视频）的文件大小（单位：字节）。动态照片的size包括图片和视频的总大小。<br>**系统接口**：此接口为系统接口。  |
 | albumChangeInfos<sup>23+</sup> | [AlbumChangeInfo](#albumchangeinfo20)[]  | 否 | 是 | 智慧相册的相册变更信息。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。  |
 | shareRiskStatus | [ShareAlbumRiskStatus](#sharealbumriskstatus) | 否 | 是 | 共享相册资产的风险状态。该值为整数。<br>**起始版本：** 26.0.1<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。  |
-| assetSourceType | [AssetSourceType](#assetSourceType26.0.0) | 否 | 是 | 资产来源类型。默认值：0。<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。  |
+| assetSourceType | [AssetSourceType](#assetsourcetype) | 否 | 是 | 资产来源类型。默认值：0。<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。  |
 | shareDateDay | number | 否 | 是 | 共享相册资产共享的日期。该值为整数。<br>**起始版本：** 26.0.1<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。  |
 | photoVisibility | number | 否 | 是 | 图片的可见性。该值为整数。<br>**起始版本：** 26.0.1<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。  |
 | shareGroup | number | 否 | 是 | 待共享的共享相册资产分组。该值为整数。<br>**起始版本：** 26.0.1<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。  |
@@ -15772,7 +15772,7 @@ try {
 | thumbnailChangeStatus | [ThumbnailChangeStatus](#thumbnailchangestatus20)  | 否 | 否 | 缩略图（图片/视频）更新的状态。<br>**系统接口**：此接口为系统接口。 |
 | version       |  number  | 否 | 否 | 媒体资产（图片/视频）信息通知的版本号，用于确定通知的顺序。<br>**系统接口**：此接口为系统接口。  |
 
-## AssetSourceType<sup>26.0.0+</sup>
+## AssetSourceType
 
 资产的来源类型。
 
