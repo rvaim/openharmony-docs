@@ -146,7 +146,10 @@
     - [栅格布局 (GridRow/GridCol)](arkts-layout-development-grid-layout.md)
     - [动态布局 (DynamicLayout)](arkts-layout-development-dynamiclayout.md)
     - [容器断点 (ContainerReader)](arkts-layout-development-container-reader.md)<!--RP1--><!--RP1End-->
-    - [安全区域延伸](arkts-layout-development-safearea-expand.md)
+  - 安全区域延伸<!--arkts-safearea-expand-->
+    - [安全区域延伸概述](arkts-safearea-expand-overview.md)
+    - [安全区域延伸开发指导](arkts-safearea-expand-guide.md)
+    - [安全区域延伸常见问题](arkts-safearea-expand-faq.md)
   - 列表与网格<!--arkts-list-and-grid-->
     - [列表与网格概述](arkts-list-grid-development-overview.md)
     - [创建列表 (List)](arkts-layout-development-create-list.md)
