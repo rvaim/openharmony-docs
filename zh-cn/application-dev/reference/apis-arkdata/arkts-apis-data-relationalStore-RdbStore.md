@@ -7131,7 +7131,7 @@ export default class EntryAbility extends UIAbility {
           console.info('rekey successful');
         } catch (err) {
           let e = err as BusinessError;
-          console.error(`rekey failed, code is ${err.code}, message is ${err.message}`);
+          console.error(`rekey failed, code is ${e.code}, message is ${e.message}`);
         }
       }
     }).catch((err: Error) => {
@@ -7184,7 +7184,7 @@ export default class EntryAbility extends UIAbility {
           console.info('rekey successful');
         } catch (err) {
           let e = err as BusinessError;
-          console.error(`rekey failed, code is ${err.code}, message is ${err.message}`);
+          console.error(`rekey failed, code is ${e.code}, message is ${e.message}`);
         }
       }
     }).catch((err: Error) => {
@@ -7228,7 +7228,7 @@ export default class EntryAbility extends UIAbility {
           console.info('rekey successful');
         } catch (err) {
           let e = err as BusinessError;
-          console.error(`rekey failed, code is ${err.code}, message is ${err.message}`);
+          console.error(`rekey failed, code is ${e.code}, message is ${e.message}`);
         }
       }
     }).catch((err: Error) => {
