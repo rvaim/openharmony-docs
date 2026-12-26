@@ -162,7 +162,7 @@ status: active
 
    执行转码逻辑：
 
-   <!-- @[performingTranscoding](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVTranscoder/AsyncTranscoder/entry/src/main/ets/workers/task.ets) -->
+   <!-- @[performingTranscoding](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVTranscoder/AsyncTranscoder/entry/src/main/ets/workers/task.ets) --> 
    ``` TypeScript
    import { fileIo } from '@kit.CoreFileKit';
    // ...
