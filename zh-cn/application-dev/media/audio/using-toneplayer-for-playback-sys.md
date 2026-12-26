@@ -101,7 +101,7 @@ TonePlayer<sup>9+</sup>提供播放和管理DTMF（Dual Tone Multi Frequency，�
    }
    ```
 
-若接口时序调用异常，将返回错误码6800301 NAPI_ERR_SYSTEM。
+若接口时序调用异常，将返回错误码6800301 ERR_SYSTEM。
 
 ## 完整示例
 
