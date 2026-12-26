@@ -194,7 +194,7 @@ type OnSafeBrowsingCheckResultCallback = (threatType: ThreatType) => void
 
 | 参数名    | 类型   | 必填   | 说明                  |
 | ------ | ------ | ---- | --------------------- |
-| threatType | [ThreatType](./arkts-basic-components-web-e.md#threattype11)  | 是 | 定义网站threat类型。  |
+| threatType | [ThreatType](./arkts-basic-components-web-e.md#threattype11)  | 是 | 网站本次安全风险检查返回的安全威胁类型。  |
 
 ## OnIntelligentTrackingPreventionCallback<sup>12+</sup>
 
@@ -222,7 +222,7 @@ type OnOverrideUrlLoadingCallback = (webResourceRequest: WebResourceRequest) => 
 
 | 参数名              | 类型    | 必填   |  说明 |
 | ------------------ | ------- | ---- | ------------- |
-| webResourceRequest   |   [WebResourceRequest](./arkts-basic-components-web-WebResourceRequest.md)   | 是   | url请求的相关信息。|
+| webResourceRequest   |   [WebResourceRequest](./arkts-basic-components-web-WebResourceRequest.md)   | 是   | URL请求的相关信息。|
 
 **返回值：**
 

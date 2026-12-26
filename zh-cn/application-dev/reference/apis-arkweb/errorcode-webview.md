@@ -166,7 +166,7 @@ Failed to post messages through the port.
 
 **可能原因**
 
-该端口已关闭，或者对端端口已关闭。
+该端口已关闭。
 
 **处理步骤**
 
@@ -193,7 +193,7 @@ Invalid origin.The origin format must follow defined in RFC 6454.
 
 **处理步骤**
 
-检查输入的参数。
+检查输入的origin参数是否为空、是否为符合RFC 6454中定义格式的合法origin。
 
 
 ## 17100012 无可获取的webstorage源
