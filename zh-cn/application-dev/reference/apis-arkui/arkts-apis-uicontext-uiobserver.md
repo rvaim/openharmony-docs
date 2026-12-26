@@ -2289,7 +2289,7 @@ struct Index {
                     } else {
                       this.notice = "RENDER_OUT";
                     }
-                    console.info("节点状态发生改变，当前状态：", state);
+                    console.info(`[UIObserver] nodeRenderState changed, state: ${state}`);
                   });
                 }
               })
