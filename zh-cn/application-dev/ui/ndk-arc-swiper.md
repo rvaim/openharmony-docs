@@ -1,8 +1,8 @@
 # 使用弧形滑块视图容器 (ArcSwiper)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @Hu_ZeQi-->
-<!--Designer: @Hu_ZeQi-->
+<!--Owner: @fangzhiyuan1-->
+<!--Designer: @fangzhiyuan1-->
 <!--Tester: @gouyuanyuan-->
 <!--Adviser: @Brilliantry_Rui-->
 
