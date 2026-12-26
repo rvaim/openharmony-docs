@@ -1,4 +1,4 @@
-# ArkGuard Principles and Capabilities for Source Code Obfuscation
+# ArkGuard Obfuscation Principles
 <!--Kit: ArkTS-->
 <!--Subsystem: ArkCompiler-->
 <!--Owner: @zju-wyx-->
