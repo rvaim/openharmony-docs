@@ -868,7 +868,7 @@ createX509Cert(inStream : EncodingBlob, callback : AsyncCallback\<X509Cert>) : v
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息      |
 | -------- | ------------- |
@@ -941,7 +941,7 @@ createX509Cert(inStream : EncodingBlob) : Promise\<X509Cert>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息      |
 | -------- | ------------- |
@@ -1012,7 +1012,7 @@ verify(key : cryptoFramework.PubKey, callback : AsyncCallback\<void>) : void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
@@ -1101,7 +1101,7 @@ verify(key : cryptoFramework.PubKey) : Promise\<void>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
@@ -1178,7 +1178,7 @@ getEncoded(callback : AsyncCallback\<EncodingBlob>) : void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                                          |
 | -------- | ------------------------------------------------- |
@@ -1252,7 +1252,7 @@ getEncoded() : Promise\<EncodingBlob>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                                          |
 | -------- | ------------------------------------------------- |
@@ -1395,7 +1395,7 @@ checkValidityWithDate(date: string) : void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                                          |
 | -------- | ------------------------------------------------- |
@@ -1849,7 +1849,7 @@ getSubjectName(encodingType?: EncodingType) : DataBlob
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                                          |
 | -------- | ------------------------------------------------- |
@@ -2301,7 +2301,7 @@ getSignatureAlgParams() : DataBlob
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                                          |
 | -------- | ------------------------------------------------- |
@@ -2799,7 +2799,7 @@ getItem(itemType: CertItemType) : DataBlob
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -2881,7 +2881,7 @@ match(param: X509CertMatchParameters): boolean
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息      |
 | -------- | ------------- |
@@ -3572,7 +3572,7 @@ createCertExtension(inStream : EncodingBlob, callback : AsyncCallback\<CertExten
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息      |
 | -------- | ------------- |
@@ -3638,7 +3638,7 @@ createCertExtension(inStream : EncodingBlob) : Promise\<CertExtension>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息      |
 | -------- | ------------- |
@@ -3774,7 +3774,7 @@ getOidList(valueType : ExtensionOidType) : DataArray
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -3849,7 +3849,7 @@ getEntry(valueType: ExtensionEntryType, oid : DataBlob) : DataBlob
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -4048,7 +4048,7 @@ createX509Crl(inStream : EncodingBlob, callback : AsyncCallback\<X509Crl>) : voi
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息      |
 | -------- | ------------- |
@@ -4121,7 +4121,7 @@ createX509Crl(inStream : EncodingBlob) : Promise\<X509Crl>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息      |
 | -------- | ------------- |
@@ -4186,7 +4186,7 @@ createX509CRL(inStream : EncodingBlob, callback : AsyncCallback\<X509CRL>) : voi
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息      |
 | -------- | ------------- |
@@ -4257,7 +4257,7 @@ createX509CRL(inStream : EncodingBlob) : Promise\<X509CRL>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息      |
 | -------- | ------------- |
@@ -4337,7 +4337,7 @@ isRevoked(cert : X509Cert) : boolean
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息      |
 | -------- | ------------- |
@@ -4492,7 +4492,7 @@ getEncoded(callback : AsyncCallback\<EncodingBlob>) : void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -4567,7 +4567,7 @@ getEncoded() : Promise\<EncodingBlob>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -4640,7 +4640,7 @@ verify(key : cryptoFramework.PubKey, callback : AsyncCallback\<void>) : void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -4798,7 +4798,7 @@ verify(key : cryptoFramework.PubKey) : Promise\<void>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -5236,7 +5236,7 @@ getRevokedCert(serialNumber : number) : X509CrlEntry
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -5317,7 +5317,7 @@ getRevokedCertWithCert(cert : X509Cert) : X509CrlEntry
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -5428,7 +5428,7 @@ getRevokedCerts(callback : AsyncCallback<Array\<X509CrlEntry>>) : void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -5502,7 +5502,7 @@ getRevokedCerts() : Promise<Array\<X509CrlEntry>>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -5873,7 +5873,7 @@ getSignatureAlgParams() : DataBlob
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -5956,7 +5956,7 @@ isRevoked(cert : X509Cert) : boolean
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -6107,7 +6107,7 @@ getEncoded(callback : AsyncCallback\<EncodingBlob>) : void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -6180,7 +6180,7 @@ getEncoded() : Promise\<EncodingBlob>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -6251,7 +6251,7 @@ verify(key : cryptoFramework.PubKey, callback : AsyncCallback\<void>) : void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -6407,7 +6407,7 @@ verify(key : cryptoFramework.PubKey) : Promise\<void>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -6922,7 +6922,7 @@ getRevokedCert(serialNumber : bigint) : X509CRLEntry
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -7001,7 +7001,7 @@ getRevokedCertWithCert(cert : X509Cert) : X509CRLEntry
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -7110,7 +7110,7 @@ getRevokedCerts(callback : AsyncCallback<Array\<X509CRLEntry>>) : void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -7182,7 +7182,7 @@ getRevokedCerts() : Promise<Array\<X509CRLEntry>>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -7470,7 +7470,7 @@ getSignatureAlgParams() : DataBlob
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -7699,7 +7699,7 @@ match(param: X509CRLMatchParameters): boolean
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息       |
 | -------- | -------------- |
@@ -8186,7 +8186,7 @@ createCertChainValidator(algorithm :string) : CertChainValidator
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -8245,7 +8245,7 @@ validate(certChain : CertChainData, callback : AsyncCallback\<void>) : void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                                          |
 | -------- | ------------------------------------------------- |
@@ -8379,7 +8379,7 @@ validate(certChain : CertChainData) : Promise\<void>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                                          |
 | -------- | ------------------------------------------------- |
@@ -8696,7 +8696,7 @@ getEncoded(callback : AsyncCallback\<EncodingBlob>) : void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -8779,7 +8779,7 @@ getEncoded() : Promise\<EncodingBlob>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -8927,7 +8927,7 @@ getCertIssuer() : DataBlob
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息       |
 | -------- | -------------- |
@@ -9083,7 +9083,7 @@ getEncoded(callback : AsyncCallback\<EncodingBlob>) : void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -9164,7 +9164,7 @@ getEncoded() : Promise\<EncodingBlob>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -9322,7 +9322,7 @@ getCertIssuer(): DataBlob
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -9404,7 +9404,7 @@ getCertIssuer(encodingType: EncodingType): string
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                                          |
 | -------- | ------------------------------------------------- |
@@ -10060,7 +10060,7 @@ createCertCRLCollection(certs: Array\<X509Cert>, crls?: Array\<X509CRL>): CertCR
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -10176,7 +10176,7 @@ selectCerts(param: X509CertMatchParameters): Promise\<Array\<X509Cert>>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -10268,7 +10268,7 @@ selectCerts(param: X509CertMatchParameters, callback: AsyncCallback\<Array\<X509
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -10365,7 +10365,7 @@ selectCRLs(param: X509CRLMatchParameters): Promise\<Array\<X509CRL>>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -10491,7 +10491,7 @@ selectCRLs(param: X509CRLMatchParameters, callback: AsyncCallback\<Array\<X509CR
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -10622,7 +10622,7 @@ createX509CertChain(inStream: EncodingBlob): Promise\<X509CertChain>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息      |
 | -------- | ------------- |
@@ -10739,7 +10739,7 @@ createX509CertChain(inStream: EncodingBlob, callback: AsyncCallback\<X509CertCha
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息      |
 | -------- | ------------- |
@@ -10856,7 +10856,7 @@ createX509CertChain(certs: Array\<X509Cert>): X509CertChain
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息      |
 | -------- | ------------- |
@@ -10946,7 +10946,7 @@ buildX509CertChain(param: CertChainBuildParameters): Promise\<CertChainBuildResu
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                                          |
 | -------- | ------------------------------------------------- |
@@ -11087,7 +11087,7 @@ parsePkcs12(data: Uint8Array, config: Pkcs12ParsingConfig): Pkcs12Data
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                                          |
 | -------- | ------------------------------------------------- |
@@ -11881,7 +11881,7 @@ createTrustAnchorsWithKeyStore(keystore: Uint8Array, pwd: string): Promise<Array
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                                          |
 | -------- | ------------------------------------------------- |
@@ -12038,7 +12038,7 @@ getCertList(): Array\<X509Cert>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -12162,7 +12162,7 @@ validate(param: CertChainValidationParameters): Promise\<CertChainValidationResu
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -12312,7 +12312,7 @@ validate(param: CertChainValidationParameters, callback: AsyncCallback\<CertChai
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -12715,7 +12715,7 @@ generateCsr(keyInfo: PrivateKeyInfo, config: CsrGenerationConfig): string | Uint
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息      |
 | -------- | ------------- |
@@ -12814,7 +12814,7 @@ createX500DistinguishedName(nameStr: string): Promise\<X500DistinguishedName>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息      |
 | -------- | ------------- |
@@ -12876,7 +12876,7 @@ createX500DistinguishedName(nameDer: Uint8Array): Promise\<X500DistinguishedName
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息      |
 | -------- | ------------- |
@@ -12997,7 +12997,7 @@ getName(type: string): Array\<string>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息      |
 | -------- | ------------- |
@@ -13224,7 +13224,7 @@ createCmsGenerator(contentType: CmsContentType): CmsGenerator
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息      |
 | -------- | ------------- |
@@ -13320,7 +13320,7 @@ addSigner(cert: X509Cert, keyInfo: PrivateKeyInfo, config: CmsSignerConfig): voi
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息      |
 | -------- | ------------- |
@@ -13436,7 +13436,7 @@ addCert(cert: X509Cert): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息      |
 | -------- | ------------- |
@@ -13697,7 +13697,7 @@ doFinal(data: Uint8Array, options?: CmsGeneratorOptions): Promise<Uint8Array | s
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息      |
 | -------- | ------------- |
@@ -13830,7 +13830,7 @@ doFinalSync(data: Uint8Array, options?: CmsGeneratorOptions): Uint8Array | strin
 
 **错误码：**
 
-以下错误码的详细介绍请参见[证书错误码](errorcode-cert.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[证书错误码](errorcode-cert.md)。
 
 | 错误码ID | 错误信息      |
 | -------- | ------------- |
