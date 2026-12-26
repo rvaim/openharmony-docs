@@ -8,7 +8,7 @@
 
 ## 概述
 
-ArkUI开发框架支持在NDK接口使用弧形滑块视图容器ArcSwiper，提供子组件滑动轮播显示的能力，适用于可穿戴设备等圆形屏幕场景。本文介绍NDK接口的开发指导，ArkTS指南请参考[创建弧形轮播 (ArcSwiper)](arkts-layout-development-arcswiper.md)。
+从API版本26.0.1开始，ArkUI开发框架支持在NDK接口使用弧形滑块视图容器ArcSwiper，提供子组件滑动轮播显示的能力，适用于可穿戴设备等圆形屏幕场景。本文介绍NDK接口的开发指导，ArkTS指南请参考[创建弧形轮播 (ArcSwiper)](arkts-layout-development-arcswiper.md)。
 
 使用NDK接口构建UI界面以及NDK基本使用，可以参考[接入ArkTS页面](ndk-access-the-arkts-page.md)。页面构建完成[创建ArcSwiper](#创建arcswiper)后，可以通过[设置常用属性](#设置常用属性)和[设置弧形导航点指示器](#设置弧形导航点指示器)优化页面显示效果，页面切换时可以通过[监听事件](#监听事件)获取页面切换信息。
 
