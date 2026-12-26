@@ -6911,7 +6911,7 @@ getProxyKeyboardDelegate(): ProxyKeyboardDelegate | null
 
 | 类型 | 说明 |
 | --- | --- |
-| [ProxyKeyboardDelegate](#proxykeyboarddelegate) \| null | ProxyKeyboardDelegate对象；未获取到对象时为null。 |
+| [ProxyKeyboardDelegate](#proxykeyboarddelegate) \| null | ProxyKeyboardDelegate对象。如果未通过[registerInAppProxyIme()](#inputmethodengineregisterinappproxyime)注册代理输入法，或已通过[unregisterInAppProxyIme()](#inputmethodengineunregisterinappproxyime)取消注册，则返回null。 |
 
 **错误码：**
 
