@@ -42,7 +42,7 @@ type UIContext = import('../api/@ohos.arkui.UIContext').UIContext
 
 | 类型                                                      | 说明                    |
 | --------------------------------------------------------- | ----------------------- |
-| import('../api/@ohos.arkui.UIContext').[UIContext](../arkts-apis-uicontext-uicontext.md) | 返回UIContext实例对象。 |
+| import('../api/@ohos.arkui.UIContext').[UIContext](../arkts-apis-uicontext-uicontext.md) | 表示对象类型为UIContext实例对象。 |
 
 **示例：**
 
@@ -281,7 +281,7 @@ NavDestinationInfo实例对象。
 
 | 类型     | 说明       |
 | ------ | ---------- |
-| import('../api/@ohos.arkui.observer').default.[NavDestinationInfo](../js-apis-arkui-observer.md#navdestinationinfo) | 返回NavDestinationInfo实例对象。 |
+| import('../api/@ohos.arkui.observer').default.[NavDestinationInfo](../js-apis-arkui-observer.md#navdestinationinfo) | 表示对象类型为NavDestinationInfo实例对象。 |
 
 
 ## queryNavigationInfo<sup>12+</sup>
@@ -352,7 +352,7 @@ NavigationInfo实例对象。
 
 | 类型     | 说明       |
 | ------ | ---------- |
-| import('../api/@ohos.arkui.observer').default.[NavigationInfo](../js-apis-arkui-observer.md#navigationinfo12) | 返回NavigationInfo实例对象。 |
+| import('../api/@ohos.arkui.observer').default.[NavigationInfo](../js-apis-arkui-observer.md#navigationinfo12) | 表示对象类型为NavigationInfo实例对象。 |
 
 ## queryRouterPageInfo<sup>12+</sup>
 
@@ -400,7 +400,7 @@ RouterPageInfo实例对象。
 
 | 类型     | 说明       |
 | ------ | ---------- |
-| import('../api/@ohos.arkui.observer').default.[RouterPageInfo](../js-apis-arkui-observer.md#routerpageinfo) | 返回RouterPageInfo实例对象。 |
+| import('../api/@ohos.arkui.observer').default.[RouterPageInfo](../js-apis-arkui-observer.md#routerpageinfo) | 表示对象类型为RouterPageInfo实例对象。 |
 
 ## getDialogController<sup>18+</sup>
 
