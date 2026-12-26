@@ -2457,7 +2457,7 @@ HTTP错误码映射关系：2300000 + curl错误码。更多常用错误码可�
 | 错误码ID    | 错误信息                                               |
 | ------      | --------------------------------------                |
 | 2300801 | Parameter type not supported by the interceptor.          |
-| 2300802 | Duplicated interceptor type in the chain.<br>Chain size exceeds maximum limit. |
+| 2300802 | Duplicated interceptor type in the chain.|
 | 2300999 | Internal error.                                           |
 
 **示例：**
