@@ -360,3 +360,44 @@ OH_AudioSession_Strategy strategy = {CONCURRENCY_PAUSE_OTHERS};
 // 设置音频并发模式并激活音频会话。
 OH_AudioSessionManager_ActivateAudioSession(audioSessionManager, &strategy);
 ```
+
+## 设置音频淡入淡出效果
+
+从API版本26.1.0开始，系统在音频焦点被打断及恢复播放的场景下，默认提供音频淡入淡出效果，使音量平滑过渡，避免音量突变带来的听感不适。应用可以根据业务需求，启用或禁用淡入淡出效果。
+
+音频淡入淡出效果包含以下两种：
+
+- **淡入效果（Fade In）**：当本应用作为被打断方，音频流因焦点被抢占而暂停、焦点恢复后继续播放时，音量从0渐变至目标音量。该效果由被打断方自身控制。
+
+- **淡出效果（Fade Out）**：当本应用作为打断方打断其他应用音频时，被打断方的音量从当前值渐变至0，然后再暂停或停止音频流。该效果由打断方控制，即使被打断方自身未禁用淡出效果，打断方禁用后被打断方也不会产生淡出效果。
+
+系统提供会话级和流级两种设置方式：
+
+| 设置方式 | 接口 | 作用范围 | 调用时机 |
+| -------- | -------- | -------- | -------- |
+| 会话级淡入 | [OH_AudioSessionManager_SetSystemFadeInEnabled()](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_setsystemfadeinenabled) | 本应用作为被打断方时，控制本应用自身的淡入效果 | 激活AudioSession之前 |
+| 会话级淡出 | [OH_AudioSessionManager_SetSystemFadeOutEnabled()](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_setsystemfadeoutenabled) | 本应用作为打断方时，控制被打断方的淡出效果 | 激活AudioSession之前 |
+| 流级淡入 | [OH_AudioRenderer_SetSystemFadeInEnabled()](../../reference/apis-audio-kit/capi-native-audiorenderer-h.md#oh_audiorenderer_setsystemfadeinenabled) | 单条音频流作为被打断方时的淡入效果 | 调用OH_AudioRenderer_Start之前 |
+| 流级淡出 | [OH_AudioRenderer_SetSystemFadeOutEnabled()](../../reference/apis-audio-kit/capi-native-audiorenderer-h.md#oh_audiorenderer_setsystemfadeoutenabled) | 单条音频流作为打断方时，控制被打断方的淡出效果 | 调用OH_AudioRenderer_Start之前 |
+
+> **注意：**
+>
+> - 淡入淡出效果默认为启用状态（true）。应用进程重启后，状态重置为默认值。
+> - 流级设置优先级高于会话级设置。如果同时调用了流级和会话级接口，以流级设置值为准。
+> - 如果应用已调用[OH_AudioRenderer_SetVolumeWithRamp()](../../reference/apis-audio-kit/capi-native-audiorenderer-h.md#oh_audiorenderer_setvolumewithramp)，则无论淡入淡出设置为何值，系统淡入淡出效果均自动禁用。
+> - 是否支持淡入淡出特性由系统决定。对于系统不支持的场景，即使将enabled设为true也无法启用该特性。
+
+<!-- @[cset_system_fade](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioSessionSampleC/entry/src/main/cpp/audiosession.cpp) -->
+
+``` C++
+// 会话级设置：必须在激活AudioSession之前调用。
+// 禁用本应用作为被打断方恢复播放时的淡入效果。
+OH_AudioSessionManager_SetSystemFadeInEnabled(audioSessionManager, false);
+// 禁用本应用作为打断方时被打断方的淡出效果。
+OH_AudioSessionManager_SetSystemFadeOutEnabled(audioSessionManager, false);
+
+// CONCURRENCY_PAUSE_OTHERS 是示例，实际使用时请根据情况修改。
+OH_AudioSession_Strategy strategy = {CONCURRENCY_PAUSE_OTHERS};
+// 设置音频并发模式并激活音频会话。
+OH_AudioSessionManager_ActivateAudioSession(audioSessionManager, &strategy);
+```

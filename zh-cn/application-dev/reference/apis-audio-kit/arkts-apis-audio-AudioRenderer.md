@@ -2855,3 +2855,89 @@ audioRenderer.standby(false).then(() => {
   console.error(`Failed to exit standby. Code: ${err.code}, message: ${err.message}`);
 });
 ```
+
+## setSystemFadeInEnabled
+
+setSystemFadeInEnabled(enabled: boolean): void
+
+在系统音频焦点被暂停后恢复播放场景下，用于启用或禁用应用的系统淡入效果，使音量从0渐变到目标音量。
+
+系统默认为启用。应用进程重启后，状态重置。
+
+> **说明：**
+>
+> - 必须在[AudioRenderer.start()](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#start8)之前调用此接口。
+> - 该接口仅在应用作为被打断方时调用才生效，用于控制应用自身的淡入效果。若禁用，应用恢复播放时不会产生淡入效果。
+> - 如果同时调用了本接口和[AudioSessionManager.setSystemFadeInEnabled()](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setsystemfadeinenabled)，则本接口的设置优先生效。
+> - 如果应用已调用[AudioRenderer.setVolumeWithRamp()](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#setvolumewithramp11)，则无论此设置为何值，系统淡入效果均自动禁用。
+> - 是否支持淡入特性由系统决定。对于系统不支持的场景，即使将enabled设为true也无法启用该特性。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Renderer
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| enabled | boolean | 是 | 表示是否启用系统淡入效果。true表示启用，false表示禁用，默认为true。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 6800103 | State error. Operation is not permitted at current state. Possible causes: <br> 1. The current audio stream is running; <br> 2. The current stream type does not support the fade-in effect.|
+
+**示例：**
+
+```ts
+// 禁用被中断恢复时的淡入效果
+audioRenderer.setSystemFadeInEnabled(false);
+```
+
+## setSystemFadeOutEnabled
+
+setSystemFadeOutEnabled(enabled: boolean): void
+
+在系统音频焦点被打断、音频流暂停等场景下，用于启用或禁用应用的系统淡出效果，使音量从当前值渐变到0。
+
+系统默认为启用。应用进程重启后，状态重置。
+
+> **说明：**
+>
+> - 必须在[AudioRenderer.start()](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#start8)之前调用此接口。
+> - 该接口仅在应用作为打断方时调用才生效，用于控制被打断方的淡出效果。即使被打断方自身未禁用淡出效果，打断方禁用后被打断方也不会产生淡出效果。
+> - 如果同时调用了本接口和[AudioSessionManager.setSystemFadeOutEnabled()](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setsystemfadeoutenabled)，则本接口的设置优先生效。
+> - 如果应用已调用[AudioRenderer.setVolumeWithRamp()](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#setvolumewithramp11)，则无论此设置为何值，系统淡出效果均自动禁用。
+> - 是否支持淡出特性由系统决定。对于系统不支持的场景，即使将enabled设为true也无法启用该特性。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Renderer
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| enabled | boolean | 是 | 表示是否启用系统淡出效果。true表示启用，false表示禁用，默认为true |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 6800103 | State error. Operation is not permitted at current state. Possible causes: <br> 1. The current audio stream is running; <br> 2. The current stream type does not support the fade-out effect.|
+
+**示例：**
+
+```ts
+// 禁用被打断时的淡出效果
+audioRenderer.setSystemFadeOutEnabled(false);
+```
