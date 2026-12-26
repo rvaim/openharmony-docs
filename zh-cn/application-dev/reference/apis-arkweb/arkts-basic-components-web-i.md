@@ -113,7 +113,7 @@
 | 名称        | 类型             | 只读 | 可选   | 说明                 |
 | ---------- | -----------------|---- | ----- | -------------------- |
 | url        | string           | 否  |  否    | 发生广告过滤的页面url。 |
-| adsBlocked | Array\<string\>  | 否  |  否    | 被过滤的资源的url或dompath标识，被过滤的多个对象url相同则可能出现重复元素。 |
+| adsBlocked | Array\<string\>  | 否  |  否    | 被过滤的资源的url或dompath（DOM元素路径，用于标识被过滤的页面内元素）标识，被过滤的多个对象url相同则可能出现重复元素。 |
 
 ## SelectionMenuOptionsExt<sup>13+</sup>
 
@@ -259,7 +259,7 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 | -------------- | ---- | ---- | ------------|---------------------------- |
 | url         | string  | 否 | 否 | 访问的url。                                  |
 | isRefreshed | boolean | 否 | 否 | true表示该页面是被重新加载的（调用[refresh<sup>9+</sup>](./arkts-apis-webview-WebviewController.md#refresh)接口），false表示该页面是新加载的。 |
-| isMainFrame<sup>22+</sup> | boolean | 否 | 是 | 是否是主文档触发。<br>true表示是主文档触发，false表示不是主文档触发。|
+| isMainFrame<sup>22+</sup> | boolean | 否 | 是 | 是否是主文档触发。<br>true表示是主文档触发，false表示不是主文档触发。缺省时为undefined。|
 
 ## OnRenderExitedEvent<sup>12+</sup>
 
@@ -409,7 +409,7 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 | -------------- | ---- | ---- | ------------|---------------------------- |
 | handler | [SslErrorHandler](./arkts-basic-components-web-SslErrorHandler.md) | 否 | 否 | 通知Web组件用户操作行为。 |
 | error   | [SslError](./arkts-basic-components-web-e.md#sslerror9)           | 否 | 否 | 错误原因。           |
-| certChainData<sup>15+</sup>   | Array<Uint8Array\>           | 否 | 是 | 证书链数据。           |
+| certChainData<sup>15+</sup>   | Array<Uint8Array\>           | 否 | 是 | SSL错误对应的证书链数据。数组中的每个元素为一张采用DER编码的完整证书，数组长度表示证书数量。           |
 
 ## SslErrorEvent<sup>12+</sup>
 
@@ -426,7 +426,7 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 | referrer   | string                            | 否 | 否    | referrer url地址。           |
 | isFatalError   | boolean                       | 否 | 否    | 是否是致命错误。致命错误会导致页面无法正常加载和渲染（如证书验证失败、协议错误），非致命错误只影响部分资源的加载（如图片加载失败）。<br>true表示致命错误，false表示非致命错误。           |
 | isMainFrame   | boolean                        | 否 | 否    | 是否是主frame。<br>true表示主frame，false表示非主frame。           |
-| certChainData<sup>20+</sup>   | Array<Uint8Array\>         | 否 | 是 | 证书链数据。           |
+| certChainData<sup>20+</sup>   | Array<Uint8Array\>         | 否 | 是 | SSL错误对应的证书链数据。数组中的每个元素为一张采用DER编码的完整证书，数组长度表示证书数量。           |
 
 ## OnClientAuthenticationEvent<sup>12+</sup>
 
@@ -439,8 +439,8 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 | handler  | [ClientAuthenticationHandler](./arkts-basic-components-web-ClientAuthenticationHandler.md) | 否 | 否 | 通知Web组件用户操作行为。  |
 | host     | string                                   | 否 | 否 | 请求证书服务器的主机名。    |
 | port     | number                                   | 否 | 否 | 请求证书服务器的端口号。有效范围为0-65535，超出范围时抛出异常。    |
-| keyTypes | Array<string\>                           | 否 | 否 | 可接受的非对称密钥类型。    |
-| issuers  | Array<string\>                           | 否 | 否 | 与私钥匹配的证书可接受颁发者。 |
+| keyTypes | Array<string\>                           | 否 | 否 | 服务端可接受的客户端证书非对称密钥类型列表（字符串数组）。元素通常为密钥算法标识（示例：["RSA", "ECDSA"]）。    |
+| issuers  | Array<string\>                           | 否 | 否 | 服务端可接受的客户端证书颁发者列表（字符串数组）。元素通常为 X.509 DN 格式字符串（示例：["CN=Root CA, O=Org, C=CN"]）。 |
 
 
 ## VerifyPinEvent<sup>22+</sup>
@@ -588,8 +588,8 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 | object     | object                                   | 否 | 否    | 参与注册的对象。只能声明方法，不能声明属性。方法必须是函数类型。                   |
 | name       | string                                   | 否 | 否    | 注册对象的名称，与window中调用的对象名一致。                |
 | methodList | Array\<string\>                          | 否 | 否    | 参与注册的应用侧JavaScript对象的同步方法。                 |
-| controller | [WebController](./arkts-basic-components-web-WebController.md) \| [WebviewController](./arkts-apis-webview-WebviewController.md) | 否 | 否    |  控制器。从API version 9开始，WebController不再维护，建议使用WebviewController替代。 |
-| asyncMethodList<sup>12+</sup>  | Array\<string\>      | 否 | 是    | 参与注册的应用侧JavaScript对象的异步方法。异步方法无法获取返回值。   |
+| controller | [WebController](./arkts-basic-components-web-WebController.md) \| [WebviewController](./arkts-apis-webview-WebviewController.md) | 否 | 否    | 控制器，通过controller可以控制Web组件的各种行为，包括页面导航、生命周期状态、JavaScript交互等。从API version 9开始，WebController不再维护，建议使用WebviewController替代。 |
+| asyncMethodList<sup>12+</sup>  | Array\<string\>      | 否 | 是    | 参与注册的应用侧JavaScript对象的异步方法。异步方法无法获取返回值。未配置时不注册异步方法。 |
 | permission<sup>12+</sup>  | string  | 否 | 是    | json字符串，默认为空，通过该字符串配置JSBridge的权限管控，可以定义object、method一级的url白名单。<br>JavaScriptProxy的permission参数支持resource/http/https协议，不支持file协议。<br>示例请参考[前端页面调用应用侧函数](../../web/web-in-page-app-function-invoking.md)。 |
 
 ## OnPageEndEvent<sup>12+</sup>

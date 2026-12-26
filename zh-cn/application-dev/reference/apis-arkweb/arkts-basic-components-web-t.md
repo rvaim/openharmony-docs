@@ -170,7 +170,7 @@ type OnLargestContentfulPaintCallback = (largestContentfulPaint: [LargestContent
 
 ## OnNavigationEntryCommittedCallback<sup>11+</sup>
 
-type OnNavigationEntryCommittedCallback = (loadCommittedDetails: [LoadCommittedDetails](./arkts-basic-components-web-i.md#loadcommitteddetails11)) => void
+type OnNavigationEntryCommittedCallback = (loadCommittedDetails: LoadCommittedDetails) => void
 
 导航条目提交时触发的回调。
 
@@ -194,7 +194,7 @@ type OnSafeBrowsingCheckResultCallback = (threatType: ThreatType) => void
 
 | 参数名    | 类型   | 必填   | 说明                  |
 | ------ | ------ | ---- | --------------------- |
-| threatType | [ThreatType](./arkts-basic-components-web-e.md#threattype11)  | 是 | 网站本次安全风险检查返回的安全威胁类型。  |
+| threatType | [ThreatType](./arkts-basic-components-web-e.md#threattype11)  | 是 | 网站安全风险检查所检测到的威胁类型。 |
 
 ## OnIntelligentTrackingPreventionCallback<sup>12+</sup>
 
@@ -268,7 +268,7 @@ onOverrideErrorPage的回调函数，网页加载失败时触发。
 
 | 类型      | 说明                       |
 | ------- | ------------------------ |
-| string | 返回以Base64编码的HTML文本内容。 |
+| string | 返回以Base64编码的HTML文本内容，作为网页加载失败时显示的自定义错误页面。 |
 
 ## MouseInfoCallback<sup>20+</sup>
 
