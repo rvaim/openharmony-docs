@@ -2448,7 +2448,7 @@ The HTTP error code mapping is in the format of 2300000 + Curl error code. For m
 | ID   | Error Message                                              |
 | ------      | --------------------------------------                |
 | 2300801 | Parameter type not supported by the interceptor.          |
-| 2300802 | Duplicated interceptor type in the chain.|
+| 2300802 | Duplicated interceptor type in the chain.                 |
 | 2300999 | Internal error.                                           |
 
 **Example**
