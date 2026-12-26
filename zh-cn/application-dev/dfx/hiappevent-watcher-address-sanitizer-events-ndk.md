@@ -117,7 +117,7 @@ API接口的具体使用说明（参数使用限制、具体取值范围等）�
       
       static napi_value RegisterWatcher(napi_env env, napi_callback_info info) {
           // 开发者自定义观察者名称，系统根据不同的名称来识别不同的观察者。
-          systemEventWatcher = OH_HiAppEvent_CreateWatcher("onReceiverWatcher");
+          systemEventWatcher = OH_HiAppEvent_CreateWatcher("onReceiveWatcher");
           // 设置订阅的事件为EVENT_ADDRESS_SANITIZER。
           const char *names[] = {EVENT_ADDRESS_SANITIZER};
           // 开发者订阅感兴趣的事件，此处订阅了系统事件。

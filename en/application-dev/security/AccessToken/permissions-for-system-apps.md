@@ -6734,20 +6734,6 @@ Allows an application to call the accessibility service extension APIs to query 
 
 **Valid since**: 20
 
-## ohos.permission.READ_SOUND_RECORD_IN_FILE_MANAGER
-
-Allows an application to read recording files from the file manager directory.
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-**Certificate-based authorization**: true
-
-**Supported devices**: phones | PCs/2-in-1 devices | tablets
-
-**Valid since**: 20
-
 ## ohos.permission.vehicle.ACCESS_HUD_SERVICE
 
 Allows a system application to access the head-up display(HUD) management service.
@@ -6791,20 +6777,6 @@ Allows a system application to integrate with driver safety and vehicle control 
 **Supported devices**: cars
 
 **Valid since**: 26.0.0
-
-## ohos.permission.WRITE_SOUND_RECORD_IN_FILE_MANAGER
-
-Allows an application to write recording files to the file manager directory.
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-**Certificate-based authorization**: true
-
-**Supported devices**: phones | PCs/2-in-1 devices | tablets
-
-**Valid since**: 20
 
 ## ohos.permission.SANDBOX_ACCESS_MANAGER
 
@@ -8812,6 +8784,20 @@ Allows a system application to send HUAP messages.
 
 **Valid since**: 26.0.0
 
+## ohos.permission.automotive.huap.FAS_BASIC_ACCESS
+
+Allows a system application to receive Head Unit Access Proxy (HUAP) data.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Valid since**: 26.1.0
+
 ## ohos.permission.ENTERPRISE_SPACE_FILE_TRANSFER_DATA_ACCESS
 
 Allows a system application to access the file cache path of the file transfer service.
@@ -9169,6 +9155,20 @@ Allows an application to mount the media library sandbox within appspawn.
 **Supported devices**: wearables | TVs | tablets | phones | PCs/2-in-1 devices | cars | lite wearables | smartlocks | routers
 
 **Since**: 26.0.1
+ 
+## ohos.permission.START_CALL_AI_SERVICE
+ 
+Allows a system application to start the CallAIService.
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: tablets | phones
+ 
+**Since**: 26.0.0
 
 ## ohos.permission.MUTE_VOIP_CAPTURE
 

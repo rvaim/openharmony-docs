@@ -142,7 +142,7 @@ Use the **RunningLockType.BACKGROUND_USER_IDLE** running lock. The following is 
      public static recordLock: runningLock.RunningLock | undefined;
    
      public static holdRunningLock(): void {
-       // Use the isSupport API to check whether the current device supports the specified lock type.
+       // Use the isSupported API to check whether the current device supports the specified lock type.
        if (!runningLock.isSupported(runningLock.RunningLockType.BACKGROUND_USER_IDLE)) {
          console.error('type BACKGROUND_USER_IDLE is not support in the device.');
          return;

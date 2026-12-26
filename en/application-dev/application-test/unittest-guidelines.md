@@ -648,7 +648,7 @@ Since@ohos/hypium 1.0.1, JSUnit supports the mock capability. For details about 
 >Only custom objects in application projects can be mocked. System API objects cannot be mocked. For details about how to mock system APIs, see [Mocking System Modules or External Dependency Modules](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/ide-test-mock#section8353132513310).
 >
 
-**Mockit**
+**MockKit**
 
 MockKit is used to specify the instances and functions to be mocked.
 

@@ -490,6 +490,7 @@ closeFormEditAbility(isMainPage?: boolean): void
 
 ```ts
 import { formProvider } from '@kit.FormKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 const TAG: string = 'FormEditDemo-Page] -->';
 
@@ -518,7 +519,7 @@ struct Page {
             formProvider.closeFormEditAbility();
             console.info(`${TAG} close FormEditAbility success.`);
           } catch (error) {
-            console.error(`${TAG} close FormEditAbility failed, code: ${error.code}, message: ${error.message}`);
+            console.error(`${TAG} close FormEditAbility failed, code: ${(error as BusinessError).code}, message: ${(error as BusinessError).message}`);
           }
         })
     }

@@ -309,12 +309,11 @@ Tabs({ barPosition: BarPosition.End, index: this.currentIndex, controller: this.
 <!--RP2-->
 ![适老化弹窗](figures/tabs11.png)
 
-<!-- @[age_friendly_tab](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ScrollableComponent/entry/src/main/ets/pages/tabs/AgeFriendlyTabs.ets) -->
+<!-- @[age_friendly_tab](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ScrollableComponent/entry/src/main/ets/pages/tabs/AgeFriendlyTabs.ets) --> 
 
 ``` TypeScript
-import { abilityManager, Configuration } from '@kit.AbilityKit';
+import { ConfigurationConstant } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
-import { uiAppearance } from '@kit.ArkUI';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
 const DOMAIN = 0x0000;
@@ -330,48 +329,44 @@ export struct AgeFriendlyTabs {
   @State currentFontSizeScale: string = '';
   @State showBuilderTab: boolean = false;
   @State fontSize: number = 15;
-  private darkModeKey: string[] = Object.keys(uiAppearance.DarkMode).filter(
-    key => typeof uiAppearance.DarkMode[key] === 'number');
 
-  async setFontScale(scale: number): Promise<void> {
-    let configInit: Configuration = {
-      fontSizeScale: scale,
-    };
-    abilityManager.updateConfiguration(configInit, (err: BusinessError) => {
-      if (err) {
-        hilog.error(DOMAIN, TAG, 'updateConfiguration fail, err: %{public}s', JSON.stringify(err));
-        this.getUIContext().getPromptAction().showToast({ message: `scale:${scale}, err:${JSON.stringify(err)}` });
+  showToast(message: string): void {
+    try {
+      this.getUIContext().getPromptAction().showToast({ message: message });
+    } catch (err) {
+      hilog.error(DOMAIN, TAG, `showToast fail, message is ${(err as BusinessError).message}`);
+    }
+  }
+
+  setFontScale(scale: number): void {
+    try {
+      this.getUIContext().getHostContext()?.getApplicationContext().setFontSizeScale(scale);
+      this.currentFontSizeScale = String(scale);
+      if (scale > 1) {
+        this.fontSize = 8;
       } else {
-        this.currentFontSizeScale = String(scale);
-        if (scale > 1) {
-          this.fontSize = 8;
-        } else {
-          this.fontSize = 15;
-        }
-        hilog.info(DOMAIN, TAG, 'updateConfiguration success.');
-        this.getUIContext().getPromptAction().showToast({ message: `scale:${scale}, updateConfiguration success.` });
+        this.fontSize = 15;
       }
-    });
+      hilog.info(DOMAIN, TAG, 'setFontSizeScale success.');
+      this.showToast(`scale:${scale}, setFontSizeScale success.`);
+    } catch (err) {
+      let message = (err as BusinessError).message;
+      hilog.error(DOMAIN, TAG, `setFontSizeScale fail, message is ${message}`);
+      this.showToast(`scale:${scale}, err:${message}`);
+    }
   }
 
   darkMode(isDarkMode: boolean): void {
-    let mode: uiAppearance.DarkMode = uiAppearance.DarkMode.ALWAYS_LIGHT;
-    if (isDarkMode) {
-      mode = uiAppearance.DarkMode.ALWAYS_DARK;
-    }
-    if (mode == uiAppearance.getDarkMode()) {
-      hilog.info(DOMAIN, TAG, `TitleDarkMode Set ${this.darkModeKey[mode]} successfully.`);
-      return;
-    }
     try {
-      uiAppearance.setDarkMode(mode).then(() => {
-        hilog.info(DOMAIN, TAG, `TitleDarkMode Set ${this.darkModeKey[mode]} successfully.`);
-      }).catch((error: Error) => {
-        hilog.error(DOMAIN, TAG, `TitleDarkMode Set ${this.darkModeKey[mode]} failed, ${error.message}`);
-      });
-    } catch (error) {
-      let message = (error as BusinessError).message;
-      hilog.error(DOMAIN, TAG, `TitleDarkMode Set dark-mode failed, ${message}`);
+      let colorMode: ConfigurationConstant.ColorMode = ConfigurationConstant.ColorMode.COLOR_MODE_LIGHT;
+      if (isDarkMode) {
+        colorMode = ConfigurationConstant.ColorMode.COLOR_MODE_DARK;
+      }
+      this.getUIContext().getHostContext()?.getApplicationContext().setColorMode(colorMode);
+      hilog.info(DOMAIN, TAG, 'setColorMode success.');
+    } catch (err) {
+      let message = (err as BusinessError).message;
+      hilog.error(DOMAIN, TAG, `setColorMode fail, message is ${message}`);
     }
   }
 
@@ -390,15 +385,15 @@ export struct AgeFriendlyTabs {
               .margin({ top: 5, bottom: 5 })
               .fontSize(this.fontSize)
               .width('40%')
-              .onClick(async () => {
-                await this.setFontScale(1.75);
+              .onClick(() => {
+                this.setFontScale(1.75);
               })
             Button('2')
               .margin({ top: 5, bottom: 5 })
               .fontSize(this.fontSize)
               .width('40%')
-              .onClick(async () => {
-                await this.setFontScale(2);
+              .onClick(() => {
+                this.setFontScale(2);
               })
           }.margin({ top: 25 })
 
@@ -407,15 +402,15 @@ export struct AgeFriendlyTabs {
               .margin({ top: 5, bottom: 5 })
               .fontSize(this.fontSize)
               .width('40%')
-              .onClick(async () => {
-                await this.setFontScale(3.2);
+              .onClick(() => {
+                this.setFontScale(3.2);
               })
             Button('1')
               .margin({ top: 5, bottom: 5 })
               .fontSize(this.fontSize)
               .width('40%')
-              .onClick(async () => {
-                await this.setFontScale(1);
+              .onClick(() => {
+                this.setFontScale(1);
               })
           }
 
@@ -425,7 +420,7 @@ export struct AgeFriendlyTabs {
               .margin({ top: 5, bottom: 5 })
               .fontSize(this.fontSize)
               .width('40%')
-              .onClick(async () => {
+              .onClick(() => {
                 this.darkMode(true);
               })
             // app.string.Light_mode资源文件中的value值为“浅色模式”
@@ -433,7 +428,7 @@ export struct AgeFriendlyTabs {
               .margin({ top: 5, bottom: 5 })
               .fontSize(this.fontSize)
               .width('40%')
-              .onClick(async () => {
+              .onClick(() => {
                 this.darkMode(false);
               })
           }
