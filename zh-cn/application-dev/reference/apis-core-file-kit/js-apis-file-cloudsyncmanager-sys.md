@@ -1164,7 +1164,7 @@ try {
 
 ## cloudSyncManager.offCheckTrigger
 
-offCheckTrigger(): void
+offCheckTrigger(callback?: Callback&lt;CheckTriggerInfo&gt;): void
 
 取消订阅云盘校验完成事件。
 
@@ -1177,6 +1177,12 @@ offCheckTrigger(): void
 **系统接口**：此接口为系统接口。
 
 **系统能力**：SystemCapability.FileManagement.DistributedFileService.CloudSyncManager
+
+**参数：**
+
+| 参数名   | 类型                                                  | 必填 | 说明                                                         |
+| -------- | ----------------------------------------------------- | ---- | ------------------------------------------------------------ |
+| callback | Callback&lt;[CheckTriggerInfo](#checktriggerinfo)&gt; | 否   | 回调函数。传入时取消订阅该回调；不传入时取消订阅所有已注册回调。 |
 
 **错误码：**
 
@@ -1193,7 +1199,13 @@ offCheckTrigger(): void
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
+let callback = (info: cloudSyncManager.CheckTriggerInfo) => {
+  console.info(`Cloud check finished. bundleName: ${info.bundleName}, triggerBundleName: ${info.triggerBundleName}, reason: ${info.reason}`);
+};
 try {
+  // 传入callback时，取消订阅该回调。
+  cloudSyncManager.offCheckTrigger(callback);
+  // 不传入callback时，取消订阅所有已注册的回调。
   cloudSyncManager.offCheckTrigger();
 } catch (err) {
   let e = err as BusinessError;
@@ -1203,7 +1215,7 @@ try {
 
 ## cloudSyncManager.triggerCloudCheck
 
-triggerCloudCheck(userId: number, bundleName: string): Promise&lt;number&gt;
+triggerCloudCheck(userId: number, bundleName: string): Promise&lt;void&gt;
 
 触发指定应用的云文件校验。使用Promise异步回调。
 
@@ -1221,14 +1233,14 @@ triggerCloudCheck(userId: number, bundleName: string): Promise&lt;number&gt;
 
 | 参数名     | 类型   | 必填 | 说明           |
 | ---------- | ------ | ---- | -------------- |
-| userId     | number | 是   | 用户ID。<br>取值限定为整数，取值范围大于等于100，小于等于2147483647。 |
+| userId     | number | 是   | 用户ID。<br>取值需与当前用户ID一致。 |
 | bundleName | string | 是   | 应用包名。长度小于255字节。 |
 
 **返回值：**
 
-| 类型                  | 说明                                                                 |
-| --------------------- | -------------------------------------------------------------------- |
-| Promise&lt;number&gt; | Promise对象，返回API调用状态。值为**0**表示请求已接受；其他值为错误码，错误码对应信息见下方。 |
+| 类型                  | 说明                     |
+| --------------------- | ------------------------ |
+| Promise&lt;void&gt;   | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -1252,8 +1264,8 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 let userId: number = 100;
 let bundleName: string = "com.example.bundle";
-cloudSyncManager.triggerCloudCheck(userId, bundleName).then((result: number) => {
-  console.info(`triggerCloudCheck successfully, result: ${result}`);
+cloudSyncManager.triggerCloudCheck(userId, bundleName).then(() => {
+  console.info('triggerCloudCheck successfully');
 }).catch((err: BusinessError) => {
   console.error(`triggerCloudCheck failed with error message: ${err.message}, error code: ${err.code}`);
 });
