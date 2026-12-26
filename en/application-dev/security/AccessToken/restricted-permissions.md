@@ -411,6 +411,8 @@ Allows an application to obtain the disk hardware information.
 
 **Authorization mode**: system_grant
 
+**Supported devices**: PCs/2-in-1 devices
+
 **Since**: 15
 
 ## ohos.permission.PRELOAD_FILE
