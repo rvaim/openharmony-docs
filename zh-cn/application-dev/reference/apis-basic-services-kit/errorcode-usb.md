@@ -93,6 +93,12 @@ Database operation exception.
 
 数据库操作异常，可能由于数据库读写冲突或资源未正确释放导致。
 
+**可能原因**
+
+1. 数据库读写冲突或数据库资源未正确释放。
+
+2. 权限记录的添加、更新或删除操作失败。
+
 **处理步骤**
 
 尝试重新调用接口。
@@ -125,6 +131,12 @@ The target USBAccessory not matched.
 
 目标USB配件未匹配。
 
+**可能原因**
+
+1. 当前未检测到已连接的USB配件。
+
+2. 传入的配件信息与当前连接的配件不匹配，或配件信息不是从当前配件列表中获取的。
+
 **处理步骤**
 
 通过getAccessoryList获得配件列表，使用匹配的USBAccessory重新操作。
@@ -139,6 +151,10 @@ Failed to open the native accessory node.
 
 打开配件节点失败。
 
+**可能原因**
+
+配件已断开连接，或配件设备节点不存在、无法打开。
+
 **处理步骤**
 
 尝试重新调用接口。
@@ -152,6 +168,10 @@ Cannot reopen the accessory.
 **错误描述**
 
 不能重复打开配件。
+
+**可能原因**
+
+配件已被打开且未关闭，再次打开配件时触发此错误。
 
 **处理步骤**
 
@@ -187,6 +207,10 @@ No such device (it may have been disconnected).
 
 未识别到正确设备信息。
 
+**可能原因**
+
+USB设备已断开连接，或传入的设备信息无效。
+
 **处理步骤**
 
 检查设备类型是否正确，检查设备是否已成功连接。
@@ -219,6 +243,12 @@ Other USB error. Possible causes: Unrecognized discard error code.
 
 系统无法识别的错误。
 
+**可能原因**
+
+1. 底层USB驱动返回了未识别的错误码。
+
+2. 设备未连接成功，或USB设备状态异常。
+
 **处理步骤**
 
 查阅USB设备及API参考文档，重新执行触发错误的操作。
@@ -232,6 +262,10 @@ The transfer is not in progress, or is already complete or cancelled.
 **错误描述**
 
 此次传输已被取消或已经传输完成。
+
+**可能原因**
+
+取消传输时，指定端点上不存在正在进行的传输任务（传输未提交、已完成或已被取消）。
 
 **处理步骤**
 
@@ -247,6 +281,10 @@ Transmission I/O error.
 
 I/O通道异常，实际读/写操作失败。
 
+**可能原因**
+
+USB设备连接状态异常、I/O通道异常或底层驱动读写失败。
+
 **处理步骤**
 
 检查USB设备连接状态和I/O通道是否正常，确认无误后重新执行读/写操作；如持续出现I/O错误，请检查传输参数配置是否正确。
@@ -261,7 +299,7 @@ The USBDevicePipe validity check failed. Possible causes: 1. The input parameter
 
 参数合法性检查失败。
 
- **可能原因**
+**可能原因**
 
 1. 输入参数合法性检查失败。
 
