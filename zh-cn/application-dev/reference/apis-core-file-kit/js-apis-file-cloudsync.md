@@ -318,6 +318,7 @@ stop(): Promise&lt;void&gt;
 | ---------------------------- | ---------- |
 | 401 | The input parameter is invalid. Possible causes: Incorrect parameter types. |
 | 13600001  | IPC error. |
+| 22400001 | Cloud status not ready. |
 
 **示例：**
 
@@ -356,6 +357,7 @@ stop(callback: AsyncCallback&lt;void&gt;): void
 | 错误码ID                     | 错误信息        |
 | ---------------------------- | ---------- |
 | 401 | The input parameter is invalid. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 22400001 | Cloud status not ready. |
 | 13600001  | IPC error. |
 
 **示例：**
@@ -544,6 +546,7 @@ on(event: 'batchDownload', callback: Callback&lt;MultiDownloadProgress&gt;): voi
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
+| 13600001 | IPC error |
 | 13900020 | Invalid argument. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.                                                                     |
 | 22400005 | Inner error. Possible causes: 1. Failed to access the database or execute the SQL statement. 2. System error, such as a null pointer, insufficient memory or a JS engine exception. |
 
@@ -1495,6 +1498,7 @@ getHistoryVersionList(uri: string, versionNumLimit: number): Promise&lt;Array&lt
 | 13900012 | Permission denied by the file system. |
 | 13900020 | Invalid argument. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 14000002 | Invalid uri. |
+| 22400001 | Cloud status not ready. |
 | 22400002 | Network unavailable. |
 | 22400005 | Inner error. Possible causes: 1. Failed to access the database or execute the SQL statement. 2. System error, such as a null pointer, insufficient memory or a JS engine exception. |
 
@@ -1620,6 +1624,7 @@ replaceFileWithHistoryVersion(originalUri: string, versionUri: string): Promise&
 | 13900012 | Permission denied by the file system. |
 | 13900020 | Invalid argument. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 14000002 | Invalid uri. |
+| 22400001 | Cloud status not ready. |
 | 22400005 | Inner error. Possible causes: 1. Failed to access the database or execute the SQL statement. 2. System error, such as a null pointer, insufficient memory or a JS engine exception. |
 | 22400007 | The version file specified to replace the original file does not exist. |
 
@@ -1692,6 +1697,7 @@ isFileConflict(uri: string): Promise&lt;boolean&gt;
 | 13900010 | Try again. |
 | 13900012 | Permission denied by the file system. |
 | 13900020 | Invalid argument. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 22400001 | Cloud status not ready. |
 | 14000002 | Invalid uri. |
 | 22400005 | Inner error. Possible causes: 1. Failed to access the database or execute the SQL statement. 2. System error, such as a null pointer, insufficient memory or a JS engine exception. |
 
@@ -1744,6 +1750,7 @@ clearFileConflict(uri: string): Promise&lt;void&gt;
 | 13900010 | Try again. |
 | 13900012 | Permission denied by the file system. |
 | 13900020 | Invalid argument. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 22400001 | Cloud status not ready. |
 | 14000002 | Invalid uri. |
 | 22400005 | Inner error. Possible causes: 1. Failed to access the database or execute the SQL statement. 2. System error, such as a null pointer, insufficient memory or a JS engine exception. |
 
