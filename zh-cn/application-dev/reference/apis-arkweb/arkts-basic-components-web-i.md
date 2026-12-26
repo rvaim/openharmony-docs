@@ -49,7 +49,7 @@
 | ----------- | -------------- | --- | ------|--------------- |
 | script      | string         | 否  |  否    | 需要注入、执行的JavaScript脚本。 |
 | scriptRules | Array\<string> | 否  |  否    | 一组允许来源的匹配规则。<br>1.如果需要允许所有来源的网址，使用通配符“\*”。<br>2.如果需要精确匹配，则描述网站地址，如"https:\//www\.example.com"。<br>3.如果模糊匹配网址，可以使用“ * ”通配符替代，如"https://*.example.com"。不允许使用"x. * .y.com"、" * foobar.com"等。<br>4.如果来源是IP地址，则使用规则2。<br>5.对于http/https以外的协议（自定义协议），不支持使用精确匹配和模糊匹配，且必须以`://`结尾，例如"resource://"。<br>6.一组scriptRules中，如果其中一条不满足以上规则，则整组scriptRules都不生效。 |
-| urlRegexRules<sup>23+</sup>  | Array\<[UrlRegexRule](#urlregexrule23)\> | 否  |  是    | 一组允许来源的正则匹配规则。 当scriptRules设置为[]时，才使用urlRegexRules进行匹配。<br> **模型约束：** 此接口仅可在Stage模型下使用。 |
+| urlRegexRules<sup>23+</sup>  | Array\<[UrlRegexRule](#urlregexrule23)\> | 否  |  是    | 一组允许来源的正则匹配规则。 当scriptRules设置为[]时，才使用urlRegexRules进行匹配。<br>未设置时默认为空。当scriptRules为[]且未设置urlRegexRules时，脚本不会执行。<br> **模型约束：** 此接口仅可在Stage模型下使用。 |
 
 ## UrlRegexRule<sup>23+</sup>
 
@@ -113,7 +113,7 @@
 | 名称        | 类型             | 只读 | 可选   | 说明                 |
 | ---------- | -----------------|---- | ----- | -------------------- |
 | url        | string           | 否  |  否    | 发生广告过滤的页面url。 |
-| adsBlocked | Array\<string\>  | 否  |  否    | 被过滤的资源的url或dompath（DOM元素路径，用于标识被过滤的页面内元素）标识，被过滤的多个对象url相同则可能出现重复元素。 |
+| adsBlocked | Array\<string\>  | 否  |  否    | 被过滤资源的 URL 或 DOM 路径（dompath），被过滤的多个对象 url 相同时可能出现重复元素。 |
 
 ## SelectionMenuOptionsExt<sup>13+</sup>
 
@@ -259,7 +259,7 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 | -------------- | ---- | ---- | ------------|---------------------------- |
 | url         | string  | 否 | 否 | 访问的url。                                  |
 | isRefreshed | boolean | 否 | 否 | true表示该页面是被重新加载的（调用[refresh<sup>9+</sup>](./arkts-apis-webview-WebviewController.md#refresh)接口），false表示该页面是新加载的。 |
-| isMainFrame<sup>22+</sup> | boolean | 否 | 是 | 是否是主文档触发。<br>true表示是主文档触发，false表示不是主文档触发。缺省时为undefined。|
+| isMainFrame<sup>22+</sup> | boolean | 否 | 是 | 是否是主文档触发。<br>true表示是主文档触发，false表示不是主文档触发。|
 
 ## OnRenderExitedEvent<sup>12+</sup>
 
@@ -438,13 +438,13 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 | -------------- | ---- | ---- | ------------|---------------------------- |
 | handler  | [ClientAuthenticationHandler](./arkts-basic-components-web-ClientAuthenticationHandler.md) | 否 | 否 | 通知Web组件用户操作行为。  |
 | host     | string                                   | 否 | 否 | 请求证书服务器的主机名。    |
-| port     | number                                   | 否 | 否 | 请求证书服务器的端口号。有效范围为0-65535，超出范围时抛出异常。    |
+| port     | number                                   | 否 | 否 | 请求证书服务器的端口号。有效范围为0-65535。    |
 | keyTypes | Array<string\>                           | 否 | 否 | 服务端可接受的客户端证书非对称密钥类型列表（字符串数组）。元素通常为密钥算法标识（示例：["RSA", "ECDSA"]）。    |
-| issuers  | Array<string\>                           | 否 | 否 | 服务端可接受的客户端证书颁发者列表（字符串数组）。元素通常为 X.509 DN 格式字符串（示例：["CN=Root CA, O=Org, C=CN"]）。 |
+| issuers  | Array<string\>                           | 否 | 否 | 服务端可接受的客户端证书颁发者名称，DER 编码，应用需自行解析后才能得到 DN 文本。 |
 
 
 ## VerifyPinEvent<sup>22+</sup>
-定义当需要用户进行PIN码认证时触发回调。
+定义当需要用户进行PIN码认证时触发的回调信息。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -588,7 +588,7 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 | object     | object                                   | 否 | 否    | 参与注册的对象。只能声明方法，不能声明属性。方法必须是函数类型。                   |
 | name       | string                                   | 否 | 否    | 注册对象的名称，与window中调用的对象名一致。                |
 | methodList | Array\<string\>                          | 否 | 否    | 参与注册的应用侧JavaScript对象的同步方法。                 |
-| controller | [WebController](./arkts-basic-components-web-WebController.md) \| [WebviewController](./arkts-apis-webview-WebviewController.md) | 否 | 否    | 控制器，通过controller可以控制Web组件的各种行为，包括页面导航、生命周期状态、JavaScript交互等。从API version 9开始，WebController不再维护，建议使用WebviewController替代。 |
+| controller | [WebController](./arkts-basic-components-web-WebController.md) \| [WebviewController](./arkts-apis-webview-WebviewController.md) | 否 | 否    | 控制器，通过controller可以控制Web组件的各种行为，包括页面导航、生命周期状态、JavaScript交互等。从API version 9开始，WebController不再维护，建议使用[WebviewController](./arkts-basic-components-web-t.md#webviewcontroller9)替代。 |
 | asyncMethodList<sup>12+</sup>  | Array\<string\>      | 否 | 是    | 参与注册的应用侧JavaScript对象的异步方法。异步方法无法获取返回值。未配置时不注册异步方法。 |
 | permission<sup>12+</sup>  | string  | 否 | 是    | json字符串，默认为空，通过该字符串配置JSBridge的权限管控，可以定义object、method一级的url白名单。<br>JavaScriptProxy的permission参数支持resource/http/https协议，不支持file协议。<br>示例请参考[前端页面调用应用侧函数](../../web/web-in-page-app-function-invoking.md)。 |
 
@@ -689,7 +689,7 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 | -----------     | ------------------------------------ | ---- | -------|-------------- |
 | isMainFrame     | boolean                              | 否 | 否   | 是否是主frame。<br>true表示主frame，false表示非主frame。 |
 | isSameDocument  | boolean                              | 否 | 否    | 是否在不更改文档的情况下进行的网页跳转。<br>true表示在不更改文档的情况下进行的网页跳转，false表示在更改文档的情况下进行的网页跳转。<br>同文档跳转示例：1.参考片段跳转；2.pushState或replaceState触发的跳转；3.同一页面历史跳转。  |
-| didReplaceEntry | boolean                              | 否 | 否    | 是否提交的新节点替换了已有的节点。<br>true表示提交的新节点替换了已有的节点，false表示提交的新节点未替换已有的节点。<br>另外在一些子文档跳转的场景，虽然没有实际替换已有节点，但是有一些属性发生了变更。  |
+| didReplaceEntry | boolean                              | 否 | 否    | 是否提交的新节点替换了已有的节点。<br>true表示提交的新节点替换了已有的节点，false表示提交的新节点未替换已有的节点。<br>另外，在子frame历史跳转的场景中，不会替换已有节点，而是复用已有节点，并更新其中该子frame的URL、referrer等信息。  |
 | navigationType  | [WebNavigationType](./arkts-basic-components-web-e.md#webnavigationtype11)  | 否 | 否   | 网页跳转的类型。       |
 | url             | string                               | 否 | 否    | 跳转到的网页的URL。          |
 
