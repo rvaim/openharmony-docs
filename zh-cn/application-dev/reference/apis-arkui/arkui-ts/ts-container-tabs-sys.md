@@ -1,8 +1,8 @@
 # Tabs (系统接口)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @Hu_ZeQi-->
-<!--Designer: @Hu_ZeQi-->
+<!--Owner: @fangzhiyuan1-->
+<!--Designer: @fangzhiyuan1-->
 <!--Tester: @gouyuanyuan-->
 <!--Adviser: @Brilliantry_Rui-->
 
@@ -132,7 +132,7 @@ struct TabsVibrancyExample {
             lightEffect: { color: Color.White }
           }
         ),
-        // Vibrancy mode is dynamically switched by button
+        // 提亮压暗模式通过按钮动态切换
         vibrancyMode: this.vibrancyMode
       })
       .barOverlap(true)
