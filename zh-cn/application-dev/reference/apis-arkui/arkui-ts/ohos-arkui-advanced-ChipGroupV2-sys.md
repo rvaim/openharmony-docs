@@ -6,9 +6,9 @@
 <!--Tester: @weixin_45530366-->
 <!--Adviser: @Brilliantry_Rui-->
 
-ChipGroupV2组件提供操作块群组容器，支持单选或多选、自定义样式和间距、以及尾部自定义内容。该组件适用于文件或资源内容的分类、标签选择、筛选等场景，可帮助开发者快速构建美观且交互丰富的标签组界面。
+ChipGroupV2组件提供操作块群组容器，支持单选或多选、自定义样式和间距以及尾部自定义内容。该组件适用于文件或资源内容的分类、标签选择、筛选等场景，可帮助开发者快速构建美观且交互丰富的标签组界面。
 
-该组件基于[状态管理（V2）](../../../ui/state-management/arkts-state-management-overview.md#状态管理v2)实现，相较于[状态管理（V1）](../../../ui/state-management/arkts-state-management-overview.md#状态管理v1)，状态管理（V2）增强了对数据对象的深度观察与管理能力，不再局限于组件层级。借助状态管理（V2），开发者可以更灵活地控制组件的数据和状态，实现更高效的用户界面刷新。
+该组件基于[状态管理（V2）](../../../ui/state-management/arkts-state-management-overview.md#状态管理v2)实现。相较于[状态管理（V1）](../../../ui/state-management/arkts-state-management-overview.md#状态管理v1)，状态管理（V2）增强了对数据对象的深度观察与管理能力，不再局限于组件层级。借助该能力，开发者可以更灵活地控制组件的数据和状态，实现更高效的用户界面刷新。
 
 > **说明：**
 >
@@ -20,7 +20,7 @@ ChipGroupV2组件提供操作块群组容器，支持单选或多选、自定义
 
 ## ChipGroupV2ItemStyleConfig
 
-ChipGroupV2ItemStyleConfig定义了ChipV2的共通属性配置。
+ChipGroupV2ItemStyleConfig定义了ChipV2的共通属性配置，用于统一配置ChipGroupV2群组内各ChipV2子组件的样式。
 
 **起始版本：** 26.0.0
 
@@ -32,11 +32,11 @@ ChipGroupV2ItemStyleConfig定义了ChipV2的共通属性配置。
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| activatedVibrancyMode | [VibrancyMode](ts-appendix-enums-sys.md#vibrancymode) | 否 | 是 | 设置组件激活状态下提亮压暗模式。设置后前景图标、文本做提亮或压暗，以提升通透材质背景下可读性。<br>仅在中高算力设备上生效，可通过[uiMaterial.getGlobalMaterialLevel](../arkts-apis-uimaterial.md#uimaterialgetglobalmateriallevel)接口获取设备算力等级。<br>默认值：VibrancyMode.DISABLED。当值为undefined时使用默认值。<br>**起始版本：** 26.1.0<br>**系统接口：** 此接口为系统接口。 |
+| activatedVibrancyMode | [VibrancyMode](ts-appendix-enums-sys.md#vibrancymode) | 否 | 是 | 设置组件激活状态下提亮压暗模式。设置后，前景图标和文本会被提亮或压暗，以提升通透材质（半透明的系统背景材质）背景下的可读性。<br>该效果在高算力和中算力设备上生效，低算力设备上不生效。可通过[uiMaterial.getGlobalMaterialLevel](../arkts-apis-uimaterial.md#uimaterialgetglobalmateriallevel)接口获取设备算力等级，高算力和中算力设备分别对应[MaterialLevel](../arkts-apis-uimaterial.md#materiallevel)的EXQUISITE和GENTLE。<br>默认值：VibrancyMode.DISABLED。当值为undefined时使用默认值。<br>**起始版本：** 26.1.0<br>**系统接口：** 此接口为系统接口。 |
 
 ## ChipGroupV2ItemStyle
 
-ChipGroupV2ItemStyle定义了ChipV2的共通属性类。
+ChipGroupV2ItemStyle定义了ChipV2的共通属性类，通过@ObservedV2装饰，支持观察并动态修改群组内ChipV2的共通属性，实现更高效的用户界面刷新。
 
 **起始版本：** 26.0.0
 
@@ -50,4 +50,4 @@ ChipGroupV2ItemStyle定义了ChipV2的共通属性类。
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| activatedVibrancyMode | [VibrancyMode](ts-appendix-enums-sys.md#vibrancymode) | 否 | 是 | 设置组件激活状态下提亮压暗模式。设置后前景图标、文本做提亮或压暗，以提升通透材质背景下可读性。<br>仅在中高算力设备上生效，可通过[uiMaterial.getGlobalMaterialLevel](../arkts-apis-uimaterial.md#uimaterialgetglobalmateriallevel)接口获取设备算力等级。<br>默认值：VibrancyMode.DISABLED。当值为undefined时使用默认值。<br>**装饰器类型：** @Trace<br>**起始版本：** 26.1.0<br>**系统接口：** 此接口为系统接口。 |
+| activatedVibrancyMode | [VibrancyMode](ts-appendix-enums-sys.md#vibrancymode) | 否 | 是 | 设置组件激活状态下提亮压暗模式。设置后，前景图标和文本会被提亮或压暗，以提升通透材质（半透明的系统背景材质）背景下的可读性。<br>该效果在高算力和中算力设备上生效，低算力设备上不生效。可通过[uiMaterial.getGlobalMaterialLevel](../arkts-apis-uimaterial.md#uimaterialgetglobalmateriallevel)接口获取设备算力等级，高算力和中算力设备分别对应[MaterialLevel](../arkts-apis-uimaterial.md#materiallevel)的EXQUISITE和GENTLE。<br>默认值：VibrancyMode.DISABLED。当值为undefined时使用默认值。<br>**装饰器类型：** @Trace<br>**起始版本：** 26.1.0<br>**系统接口：** 此接口为系统接口。 |
