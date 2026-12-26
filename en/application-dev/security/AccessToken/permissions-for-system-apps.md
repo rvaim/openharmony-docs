@@ -6734,20 +6734,6 @@ Allows an application to call the accessibility service extension APIs to query 
 
 **Valid since**: 20
 
-## ohos.permission.READ_SOUND_RECORD_IN_FILE_MANAGER
-
-Allows an application to read recording files from the file manager directory.
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-**Certificate-based authorization**: true
-
-**Supported devices**: phones | PCs/2-in-1 devices | tablets
-
-**Valid since**: 20
-
 ## ohos.permission.vehicle.ACCESS_HUD_SERVICE
 
 Allows a system application to access the head-up display(HUD) management service.
@@ -6791,20 +6777,6 @@ Allows a system application to integrate with driver safety and vehicle control 
 **Supported devices**: cars
 
 **Valid since**: 26.0.0
-
-## ohos.permission.WRITE_SOUND_RECORD_IN_FILE_MANAGER
-
-Allows an application to write recording files to the file manager directory.
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-**Certificate-based authorization**: true
-
-**Supported devices**: phones | PCs/2-in-1 devices | tablets
-
-**Valid since**: 20
 
 ## ohos.permission.SANDBOX_ACCESS_MANAGER
 
