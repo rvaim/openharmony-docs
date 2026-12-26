@@ -548,8 +548,8 @@ getDLPSupportedFileTypes(callback: AsyncCallback&lt;Array&lt;string&gt;&gt;): vo
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 801 | Capability not supported because car not support DLP feature. <br>适用版本：26.0.1+ |
 | 401 | Parameter error. Possible causes: 1. Incorrect parameter types. |
+| 801 | Capability not supported because car not support DLP feature. <br>适用版本：26.0.1+ |
 | 19100001 | Invalid parameter value. |
 | 19100011 | The system ability works abnormally. |
 
@@ -1764,7 +1764,7 @@ dlpPermission.queryDlpPolicy(dlpFd).then((policy) => {
 | authAccountType | [AccountType](#accounttype21) | 否 | 否 | 表示被授权用户账号类型。 |
 | dlpFileAccess | [DLPFileAccess](#dlpfileaccess) | 否 | 否 | 表示被授予的权限。 |
 | permExpiryTime | number | 否 | 否 | 表示授权到期时间戳。取值范围大于等于0，超出此范围将被强转为无符号整数。单位：s。 |
-| atomicDlpFileAccess | number | 否 | 是 | DLP文件的原子权限控制位掩码。值是由DlpAtomicPermissionType标志的按位或运算符（\|）形成的掩码，来控制读取、编辑、复制、截图、打印和应用级权限。<br>**起始版本：** 26.1.0 <br>**模型约束：** 此接口仅可在Stage模型下使用。|
+| atomicDlpFileAccess | number | 否 | 是 | DLP文件的原子权限控制位掩码。值是由DlpAtomicPermissionType标志的按位或运算符（\|）形成的掩码，来控制读取、编辑、复制、截图、打印和应用级权限。默认值为0。<br>**起始版本：** 26.1.0 <br>**模型约束：** 此接口仅可在Stage模型下使用。|
 
 ## DlpConnPlugin<sup>21+</sup>
 
