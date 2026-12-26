@@ -7,6 +7,7 @@
 <!--Adviser: @HelloShuo-->
 
 ## Web组件属性概述
+
 Web组件属性用于在ArkUI声明式语法下以链式调用的方式配置Web组件的网页加载行为、安全策略、运行环境与交互能力，是定制Web组件行为的主要入口，适用于需要在应用内嵌入网页并按业务需求定制网页加载行为、安全策略与交互体验的场景，使开发者无需修改前端页面即可控制Web组件的运行行为。其中通用的样式与布局类属性（如尺寸、边距、背景、可见性等）请参考[尺寸设置](../apis-arkui/arkui-ts/ts-universal-attributes-size.md)，本章仅描述Web组件特有的属性；运行期动态控制类能力（如加载URL、前进后退、注册/反注册JS对象、运行JavaScript、注入CSS等）请配合[WebviewController](./arkts-apis-webview-WebviewController.md)使用。
 
 > **说明：**
