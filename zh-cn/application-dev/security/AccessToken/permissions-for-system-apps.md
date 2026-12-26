@@ -7354,7 +7354,7 @@
 
 **是否支持证书授权**：true
 
-**支持设备**： Phone | Tablet | TV | Wearable
+**支持设备**：Phone | Tablet | TV | Wearable | Car | PC/2in1
 
 **起始版本**：23
 
