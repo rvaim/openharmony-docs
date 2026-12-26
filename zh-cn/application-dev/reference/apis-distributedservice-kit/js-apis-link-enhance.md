@@ -48,7 +48,7 @@ createServer(name:&nbsp;string):&nbsp;Server
 
 **错误码：**
 
-以下错误码的详细介绍请参考[增强连接错误码](errorcode-link-enhance.md)。
+以下错误码的详细介绍请参考[通用错误码](../errorcode-universal.md)和[增强连接错误码](errorcode-link-enhance.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
@@ -106,7 +106,7 @@ createConnection(deviceId:&nbsp;string,&nbsp;name:&nbsp;string):&nbsp;Connection
 
 **错误码：**
 
-以下错误码的详细介绍请参考[增强连接错误码](errorcode-link-enhance.md)。
+以下错误码的详细介绍请参考[通用错误码](../errorcode-universal.md)和[增强连接错误码](errorcode-link-enhance.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
@@ -160,7 +160,7 @@ start():&nbsp;void
 
 **错误码：**
 
-以下错误码的详细介绍请参考[增强连接错误码](errorcode-link-enhance.md)。
+以下错误码的详细介绍请参考[通用错误码](../errorcode-universal.md)和[增强连接错误码](errorcode-link-enhance.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
@@ -203,7 +203,7 @@ stop():&nbsp;void
 
 **错误码：**
 
-以下错误码的详细介绍请参考[增强连接错误码](errorcode-link-enhance.md)。
+以下错误码的详细介绍请参考[通用错误码](../errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
@@ -246,7 +246,7 @@ close():&nbsp;void
 
 **错误码：**
 
-以下错误码的详细介绍请参考[增强连接错误码](errorcode-link-enhance.md)。
+以下错误码的详细介绍请参考[通用错误码](../errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
@@ -294,7 +294,7 @@ on(type: 'connectionAccepted', callback: Callback&lt;Connection&gt;): void
 
 **错误码：**
 
-以下错误码的详细介绍请参考[增强连接错误码](errorcode-link-enhance.md)。
+以下错误码的详细介绍请参考[通用错误码](../errorcode-universal.md)和[增强连接错误码](errorcode-link-enhance.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
@@ -350,7 +350,7 @@ off(type: 'connectionAccepted', callback?: Callback&lt;Connection&gt;): void
 
 **错误码：**
 
-以下错误码的详细介绍请参考[增强连接错误码](errorcode-link-enhance.md)。
+以下错误码的详细介绍请参考[通用错误码](../errorcode-universal.md)和[增强连接错误码](errorcode-link-enhance.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
@@ -407,7 +407,7 @@ on(type: 'serverStopped', callback: Callback&lt;number&gt;): void
 
 **错误码：**
 
-以下错误码的详细介绍请参考[增强连接错误码](errorcode-link-enhance.md)。
+以下错误码的详细介绍请参考[通用错误码](../errorcode-universal.md)和[增强连接错误码](errorcode-link-enhance.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
@@ -464,7 +464,7 @@ off(type: 'serverStopped', callback?: Callback&lt;number&gt;): void
 
 **错误码：**
 
-以下错误码的详细介绍请参考[增强连接错误码](errorcode-link-enhance.md)。
+以下错误码的详细介绍请参考[通用错误码](../errorcode-universal.md)和[增强连接错误码](errorcode-link-enhance.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
@@ -537,7 +537,7 @@ connect():&nbsp;void
 
 **错误码：**
 
-以下错误码的详细介绍请参考[增强连接错误码](errorcode-link-enhance.md)。
+以下错误码的详细介绍请参考[通用错误码](../errorcode-universal.md)和[增强连接错误码](errorcode-link-enhance.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
@@ -588,7 +588,7 @@ disconnect():&nbsp;void
 
 **错误码：**
 
-以下错误码的详细介绍请参考[增强连接错误码](errorcode-link-enhance.md)。
+以下错误码的详细介绍请参考[通用错误码](../errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
@@ -636,7 +636,7 @@ close():&nbsp;void
 
 **错误码：**
 
-以下错误码的详细介绍请参考[增强连接错误码](errorcode-link-enhance.md)。
+以下错误码的详细介绍请参考[通用错误码](../errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
@@ -691,7 +691,7 @@ getPeerDeviceId():&nbsp;string
 
 **错误码：**
 
-以下错误码的详细介绍请参考[增强连接错误码](errorcode-link-enhance.md)。
+以下错误码的详细介绍请参考[通用错误码](../errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
@@ -739,7 +739,7 @@ sendData(data:&nbsp;ArrayBuffer):&nbsp;void
 
 **错误码：**
 
-以下错误码的详细介绍请参考[增强连接错误码](errorcode-link-enhance.md)。
+以下错误码的详细介绍请参考[通用错误码](../errorcode-universal.md)和[增强连接错误码](errorcode-link-enhance.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
@@ -801,7 +801,7 @@ on(type: 'connectResult', callback: Callback&lt;ConnectResult&gt;): void
 
 **错误码：**
 
-以下错误码的详细介绍请参考[增强连接错误码](errorcode-link-enhance.md)。
+以下错误码的详细介绍请参考[通用错误码](../errorcode-universal.md)和[增强连接错误码](errorcode-link-enhance.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
@@ -857,7 +857,7 @@ off(type: 'connectResult', callback?: Callback&lt;ConnectResult&gt;): void
 
 **错误码：**
 
-以下错误码的详细介绍请参考[增强连接错误码](errorcode-link-enhance.md)。
+以下错误码的详细介绍请参考[通用错误码](../errorcode-universal.md)和[增强连接错误码](errorcode-link-enhance.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
@@ -913,7 +913,7 @@ on(type: 'disconnected', callback: Callback&lt;number&gt;): void
 
 **错误码：**
 
-以下错误码的详细介绍请参考[增强连接错误码](errorcode-link-enhance.md)。
+以下错误码的详细介绍请参考[通用错误码](../errorcode-universal.md)和[增强连接错误码](errorcode-link-enhance.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
@@ -966,7 +966,7 @@ off(type: 'disconnected', callback?: Callback&lt;number&gt;): void
 
 **错误码：**
 
-以下错误码的详细介绍请参考[增强连接错误码](errorcode-link-enhance.md)。
+以下错误码的详细介绍请参考[通用错误码](../errorcode-universal.md)和[增强连接错误码](errorcode-link-enhance.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
@@ -1022,7 +1022,7 @@ on(type: 'dataReceived', callback: Callback&lt;ArrayBuffer&gt;): void
 
 **错误码：**
 
-以下错误码的详细介绍请参考[增强连接错误码](errorcode-link-enhance.md)。
+以下错误码的详细介绍请参考[通用错误码](../errorcode-universal.md)和[增强连接错误码](errorcode-link-enhance.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
@@ -1076,7 +1076,7 @@ off(type: 'dataReceived', callback?: Callback&lt;ArrayBuffer&gt;): void
 
 **错误码：**
 
-以下错误码的详细介绍请参考[增强连接错误码](errorcode-link-enhance.md)。
+以下错误码的详细介绍请参考[通用错误码](../errorcode-universal.md)和[增强连接错误码](errorcode-link-enhance.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
