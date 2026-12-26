@@ -298,6 +298,46 @@ export class AVScreenCaptureDemo {
       };
   }
 
+  setConfigHDR(context: Context): void {
+    this.openFile(context);
+    if (!this.captureFile) {
+      console.error(`处理异常情况`)
+      return;
+    }
+    let displayClass: display.Display | undefined = undefined;
+    try {
+      displayClass = display.getDefaultDisplaySync();
+      console.info(`The display info is: ${JSON.stringify(displayClass)}`);
+    } catch (exception) {
+      console.error(`Failed to get default display. Code: ${exception.code}, message: ${exception.message}`);
+    }
+    if (!displayClass) {
+      console.error(`Failed to get displayClass.`);
+      return;
+    }
+    this.captureConfig = {
+        // 开发者可根据屏幕宽高设置相应尺寸。
+        // 屏幕宽度应设置为64的倍数。
+        frameWidth: displayClass.width,
+        // 根据屏幕的高设置高度。
+        frameHeight: displayClass.height,
+        // 参考应用文件访问与管理开发示例新建并读写一个文件fd。
+        fd: this.captureFile.fd,
+        // 可选参数及其默认值。
+        videoBitrate: 10000000,
+        audioSampleRate: 48000,
+        audioChannelCount: 2,
+        audioBitrate: 96000,
+        displayId: 0,
+        // HDR录屏必须使用H265编码preset，即H265+AAC+MP4。
+        preset: media.AVScreenCaptureRecordPreset.SCREEN_RECORD_PRESET_H265_AAC_MP4,
+        // 录屏以HDR格式输出图像需在strategy中设置enableHDR为true（API 26.1.0）。
+        strategy: {
+          enableHDR: true,
+        },
+      };
+  }
+
   registerScreenCaptureCallback(): void {
     this.screenCapture?.on('stateChange', async (infoType: media.AVScreenCaptureStateCode) => {
       switch (infoType) {
