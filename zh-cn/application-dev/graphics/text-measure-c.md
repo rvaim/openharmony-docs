@@ -43,7 +43,7 @@ status: active
 | double OH_Drawing_TypographyGetLongestLine(OH_Drawing_Typography\* typography) | 获取最长行的宽度，建议实际使用时将返回值向上取整。 | 
 | double OH_Drawing_TypographyGetLongestLineWithIndent(OH_Drawing_Typography\* typography) | 获取最长行的宽度（该宽度包含当前行缩进的宽度），建议实际使用时将返回值向上取整。 | 
 | size_t OH_Drawing_TypographyGetLineCount(OH_Drawing_Typography\* typography) | 获取文本行数。 | 
-| OH_Drawing_LineMetrics\* OH_Drawing_TypographyGetLineMetrics(OH_Drawing_Typography\* typography) | 获取段落行的度量信息。包含行的高度、宽度、起始坐标等信息。 | 
+| OH_Drawing_LineMetrics\* OH_Drawing_TypographyGetLineMetrics(OH_Drawing_Typography\* typography) | 获取排版对象的行位置信息（行度量信息），包含行的高度、宽度、起始坐标等信息。 |
 | double OH_Drawing_TextStyleGetLetterSpacing(OH_Drawing_TextStyle\* style) | 获取文本的字符间距。 | 
 
 
@@ -64,7 +64,7 @@ status: active
    #include <native_drawing/drawing_text_declaration.h>
    ```
 
-3. 创建段落生成器ParagraphBuilder，并设置段落样式。
+3. 创建段落生成器OH_Drawing_TypographyCreate，并设置段落样式。
 
    <!-- @[c_text_metrics_create_paragraph](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/NDKTextMeasurement/entry/src/main/cpp/samples/sample_bitmap.cpp) --> 
    
