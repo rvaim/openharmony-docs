@@ -28,6 +28,10 @@ getDefaultApplication(type: string, userId?: number): Promise\<BundleInfo>
 
 **需要权限：** ohos.permission.GET_DEFAULT_APPLICATION
 
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+
 **系统能力：** SystemCapability.BundleManager.BundleFramework.DefaultApp
 
 **系统接口：**  此接口为系统接口。
@@ -98,6 +102,10 @@ getDefaultApplication(type: string, userId: number, callback: AsyncCallback\<Bun
 根据系统已定义的应用类型或者符合媒体类型格式（type/subtype）的文件类型或者[UniformDataType](../apis-arkdata/js-apis-data-uniformTypeDescriptor.md#uniformdatatype)类型获取默认应用信息。使用callback异步回调。
 
 **需要权限：** ohos.permission.GET_DEFAULT_APPLICATION
+
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
 
 **系统能力：** SystemCapability.BundleManager.BundleFramework.DefaultApp
 
@@ -230,6 +238,10 @@ getDefaultApplicationSync(type: string, userId?: number): BundleInfo
 
 **需要权限：** ohos.permission.GET_DEFAULT_APPLICATION
 
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+
 **系统能力：** SystemCapability.BundleManager.BundleFramework.DefaultApp
 
 **系统接口：**  此接口为系统接口。
@@ -298,6 +310,10 @@ setDefaultApplication(type: string, elementName: ElementName, userId?: number): 
 将应用设置为默认浏览器时，目标应用必须已被授予ohos.permission.DEFAULT_WEB_BROWSER权限，否则返回错误码18000001。
 
 **需要权限：** ohos.permission.SET_DEFAULT_APPLICATION
+
+> **说明：**
+>
+> 跨用户设置默认应用时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
 
 **系统能力：** SystemCapability.BundleManager.BundleFramework.DefaultApp
 
@@ -390,6 +406,10 @@ setDefaultApplication(type: string, elementName: ElementName, userId: number, ca
 将应用设置为默认浏览器时，目标应用必须已被授予ohos.permission.DEFAULT_WEB_BROWSER权限，否则返回错误码18000001。
 
 **需要权限：** ohos.permission.SET_DEFAULT_APPLICATION
+
+> **说明：**
+>
+> 跨用户设置默认应用时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
 
 **系统能力：** SystemCapability.BundleManager.BundleFramework.DefaultApp
 
@@ -554,6 +574,10 @@ setDefaultApplicationSync(type: string, elementName: ElementName, userId?: numbe
 
 **需要权限：** ohos.permission.SET_DEFAULT_APPLICATION
 
+> **说明：**
+>
+> 跨用户设置默认应用时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+
 **系统能力：** SystemCapability.BundleManager.BundleFramework.DefaultApp
 
 **系统接口：**  此接口为系统接口。
@@ -641,6 +665,10 @@ resetDefaultApplication(type: string, userId?: number): Promise\<void>
 
 **需要权限：** ohos.permission.SET_DEFAULT_APPLICATION
 
+> **说明：**
+>
+> 跨用户重置默认应用时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+
 **系统能力：** SystemCapability.BundleManager.BundleFramework.DefaultApp
 
 **系统接口：**  此接口为系统接口。
@@ -711,6 +739,10 @@ resetDefaultApplication(type: string, userId: number, callback: AsyncCallback\<v
 根据系统已定义的应用类型或者符合媒体类型格式（type/subtype）的文件类型或者[UniformDataType](../apis-arkdata/js-apis-data-uniformTypeDescriptor.md#uniformdatatype)类型重置默认应用。使用callback异步回调。
 
 **需要权限：** ohos.permission.SET_DEFAULT_APPLICATION
+
+> **说明：**
+>
+> 跨用户重置默认应用时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
 
 **系统能力：** SystemCapability.BundleManager.BundleFramework.DefaultApp
 
@@ -842,6 +874,10 @@ resetDefaultApplicationSync(type: string, userId?: number): void
 以同步方法根据系统已定义的应用类型或者符合媒体类型格式（type/subtype）的文件类型或者[UniformDataType](../apis-arkdata/js-apis-data-uniformTypeDescriptor.md#uniformdatatype)类型重置默认应用。
 
 **需要权限：** ohos.permission.SET_DEFAULT_APPLICATION
+
+> **说明：**
+>
+> 跨用户重置默认应用时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
 
 **系统能力：** SystemCapability.BundleManager.BundleFramework.DefaultApp
 
