@@ -2089,6 +2089,8 @@ let params: huks.HuksParam[] = [{
   value: huks.HuksKeyPurpose.HUKS_KEY_PURPOSE_UNWRAP,
 }];
 
+// encapData为ML_KEM封装密文，应取自huks.encapsulate成功返回的outData。
+// 下面1088字节数组仅做占位演示，实际调用必须替换为encapsulate的返回值，否则会因参数无效报错。
 let encapData = new Uint8Array(1088);
 
 try {
@@ -4421,7 +4423,7 @@ function makeRandomArr(size: number) {
 };
 
 /* 1. 生成密钥 */
-let plainTextSize32 = makeRandomArr(32);
+let plainTextSize32 = makeRandomArr(16);
 let keyAlias = 'keyAlias';
 let properties: Array<huks.HuksParam> = [
   {
@@ -4925,8 +4927,13 @@ function huksFinish() {
 async function huksAbort() {
   new Promise<huks.HuksResult>((resolve, reject) => {
     huks.abort(handle, options, (err, data) => {
-      console.info(`huksAbort data ${JSON.stringify(data)}`);
-      console.error(`huksAbort err ${JSON.stringify(err)}`);
+      if (err) {
+        console.error(`huksAbort err ${JSON.stringify(err)}`);
+        reject(err);
+      } else {
+        console.info(`huksAbort data ${JSON.stringify(data)}`);
+        resolve(data);
+      }
     });
   });
 }
