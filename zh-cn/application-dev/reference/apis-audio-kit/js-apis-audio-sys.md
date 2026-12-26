@@ -1096,9 +1096,9 @@ getAppVolumePercentageForUid(uid: number\): Promise<number\>
 **示例：**
 
 ```ts
-let uid: number = 20010041; // 应用ID。
+let uid = 20010041; // 应用ID。
 
-audioVolumeManager.getAppVolumePercentageForUid(20010041).then((value: number) => {
+audioVolumeManager.getAppVolumePercentageForUid(uid).then((value) => {
   console.info(`app volume is ${value}.`);
 });
 ```
@@ -1142,8 +1142,8 @@ setAppVolumePercentageForUid(uid: number, volume: number\): Promise<void\>
 **示例：**
 
 ```ts
-let uid: number = 20010041; // 应用ID。
-let volume: number = 20;    // 要设置的音量值。
+let uid = 20010041; // 应用ID。
+let volume = 20;    // 要设置的音量值。
 
 audioVolumeManager.setAppVolumePercentageForUid(uid, volume).then(() => {
   console.info(`set app volume success.`);
@@ -1379,7 +1379,7 @@ isAppVolumeMutedForUid(uid: number, owned: boolean\): Promise<boolean\>
 **示例：**
 
 ```ts
-let uid: number = 20010041; // 应用ID。
+let uid = 20010041; // 应用ID。
 
 audioVolumeManager.isAppVolumeMutedForUid(uid, true).then((value: boolean) => {
   console.info(`app muted state is ${value}.`);
@@ -1425,7 +1425,7 @@ setAppVolumeMutedForUid(uid: number, muted: boolean\): Promise<void\>
 **示例：**
 
 ```ts
-let uid: number = 20010041; // 应用ID。
+let uid = 20010041; // 应用ID。
 
 audioVolumeManager.setAppVolumeMutedForUid(uid, true).then(() => {
   console.info(`set app mute state success.`);
@@ -1587,7 +1587,7 @@ on(type: 'appVolumeChangeForUid', uid: number, callback: Callback\<VolumeEvent>)
 **示例：**
 
 ```ts
-let uid: number = 20010041; // 应用ID。
+let uid = 20010041; // 应用ID。
 
 audioVolumeManager.on('appVolumeChangeForUid', uid, (volumeEvent: audio.VolumeEvent) => {
   console.info(`VolumeType of stream: ${volumeEvent.volumeType} `);
@@ -2199,7 +2199,7 @@ getActiveVolumeTypeSync(uid: number): AudioVolumeType
 **示例：**
 
 ```ts
-let uid: number = 20010041; // 应用ID。
+let uid = 20010041; // 应用ID。
 
 let value = audioVolumeGroupManager.getActiveVolumeTypeSync(uid);
 ```
@@ -4654,6 +4654,8 @@ unexcludeOutputDevices(usage: DeviceUsage, devices: AudioDeviceDescriptors): Pro
 **需要权限：** 
 - API版本23+：N/A
 - API版本18-22：ohos.permission.MANAGE_AUDIO_CONFIG
+
+从API version 23开始，使用该功能时不需要申请ohos.permission.MANAGE_AUDIO_CONFIG权限，同时不会抛出错误码201。
 
 **系统接口：** 此接口为系统接口。
 
@@ -8018,7 +8020,7 @@ let audioCapturerMicInConfig: audio.AudioCapturerMicInConfig = {
 // ecData表示回声参考音频数据；如果未配置ecStreamInfo，该字段可能为空。
 let readMicInDataCallback: Callback<audio.AudioCapturerMicInData> =
   (data: audio.AudioCapturerMicInData): void => {
-    let ecDataLength: number = data.ecData ? data.ecData.byteLength : 0;
+    let ecDataLength = data.ecData ? data.ecData.byteLength : 0;
     console.info(`processed data length: ${data.data.byteLength}`);
     console.info(`mic-in data length: ${data.micInData.byteLength}`);
     console.info(`echo reference data length: ${ecDataLength}`);

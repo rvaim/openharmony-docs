@@ -25,7 +25,7 @@ import { systemSoundManager } from '@kit.AudioKit';
 
 铃声参数选项。
 
-**系统接口：** 该接口为系统接口
+**系统接口：** 此接口为系统接口。
 
 **系统能力：** SystemCapability.Multimedia.SystemSound.Core
 
@@ -40,7 +40,7 @@ import { systemSoundManager } from '@kit.AudioKit';
 
 ### 属性
 
-**系统接口：** 该接口为系统接口
+**系统接口：** 此接口为系统接口。
 
 **系统能力：** SystemCapability.Multimedia.SystemSound.Core
 
@@ -61,7 +61,7 @@ getTitle(callback: AsyncCallback&lt;string&gt;): void
 
 获取铃声标题。使用callback异步回调。
 
-**系统接口：** 该接口为系统接口
+**系统接口：** 此接口为系统接口。
 
 **系统能力：** SystemCapability.Multimedia.SystemSound.Core
 
@@ -91,7 +91,7 @@ getTitle(): Promise&lt;string&gt;
 
 获取铃声标题。使用Promise异步回调。
 
-**系统接口：** 该接口为系统接口
+**系统接口：** 此接口为系统接口。
 
 **系统能力：** SystemCapability.Multimedia.SystemSound.Core
 
@@ -119,7 +119,7 @@ getAudioRendererInfo(callback: AsyncCallback&lt;audio.AudioRendererInfo&gt;): vo
 
 获取铃声使用的AudioRendererInfo。使用callback异步回调。
 
-**系统接口：** 该接口为系统接口
+**系统接口：** 此接口为系统接口。
 
 **系统能力：** SystemCapability.Multimedia.SystemSound.Core
 
@@ -153,7 +153,7 @@ getAudioRendererInfo(): Promise&lt;audio.AudioRendererInfo&gt;
 
 获取铃声使用的AudioRendererInfo。使用Promise异步回调。
 
-**系统接口：** 该接口为系统接口
+**系统接口：** 此接口为系统接口。
 
 **系统能力：** SystemCapability.Multimedia.SystemSound.Core
 
@@ -185,7 +185,7 @@ configure(options: RingtoneOptions, callback: AsyncCallback&lt;void&gt;): void
 
 配置铃声播放参数。使用callback异步回调。
 
-**系统接口：** 该接口为系统接口
+**系统接口：** 此接口为系统接口。
 
 **系统能力：** SystemCapability.Multimedia.SystemSound.Core
 
@@ -222,7 +222,7 @@ configure(options: RingtoneOptions): Promise&lt;void&gt;
 
 配置铃声播放参数。使用Promise异步回调。
 
-**系统接口：** 该接口为系统接口
+**系统接口：** 此接口为系统接口。
 
 **系统能力：** SystemCapability.Multimedia.SystemSound.Core
 
@@ -262,7 +262,7 @@ start(callback: AsyncCallback&lt;void&gt;): void
 
 开始播放铃声。使用callback异步回调。
 
-**系统接口：** 该接口为系统接口
+**系统接口：** 此接口为系统接口。
 
 **系统能力：** SystemCapability.Multimedia.SystemSound.Core
 
@@ -292,7 +292,7 @@ start(): Promise&lt;void&gt;
 
 开始播放铃声。使用Promise异步回调。
 
-**系统接口：** 该接口为系统接口
+**系统接口：** 此接口为系统接口。
 
 **系统能力：** SystemCapability.Multimedia.SystemSound.Core
 
@@ -320,7 +320,7 @@ stop(callback: AsyncCallback&lt;void&gt;): void
 
 停止播放铃声。使用callback异步回调。
 
-**系统接口：** 该接口为系统接口
+**系统接口：** 此接口为系统接口。
 
 **系统能力：** SystemCapability.Multimedia.SystemSound.Core
 
@@ -350,7 +350,7 @@ stop(): Promise&lt;void&gt;
 
 停止播放铃声。使用Promise异步回调。
 
-**系统接口：** 该接口为系统接口
+**系统接口：** 此接口为系统接口。
 
 **系统能力：** SystemCapability.Multimedia.SystemSound.Core
 
@@ -378,7 +378,7 @@ release(callback: AsyncCallback&lt;void&gt;): void
 
 释放铃声播放器。使用callback异步回调。
 
-**系统接口：** 该接口为系统接口
+**系统接口：** 此接口为系统接口。
 
 **系统能力：** SystemCapability.Multimedia.SystemSound.Core
 
@@ -408,7 +408,7 @@ release(): Promise&lt;void&gt;
 
 释放铃声播放器。使用Promise异步回调。
 
-**系统接口：** 该接口为系统接口
+**系统接口：** 此接口为系统接口。
 
 **系统能力：** SystemCapability.Multimedia.SystemSound.Core
 
@@ -436,7 +436,7 @@ on(type: 'audioInterrupt', callback: Callback&lt;audio.InterruptEvent&gt;): void
 
 监听音频中断事件（当音频焦点发生变化时触发）。使用callback异步回调。
 
-**系统接口：** 该接口为系统接口
+**系统接口：** 此接口为系统接口。
 
 **系统能力：** SystemCapability.Multimedia.SystemSound.Core
 
@@ -464,7 +464,7 @@ import { audio } from '@kit.AudioKit';
 let isPlaying: boolean = false; // 标识符，表示是否正在渲染。
 let isDucked: boolean = false; // 标识符，表示是否被降低音量。
 
-systemRingtonePlayer.on('audioInterrupt', async(interruptEvent: audio.InterruptEvent) => {
+systemRingtonePlayer.on('audioInterrupt', (interruptEvent: audio.InterruptEvent) => {
   if (interruptEvent.forceType == audio.InterruptForceType.INTERRUPT_FORCE) {
     // 由系统进行操作，强制打断音频渲染，应用需更新自身状态及显示内容等。
     switch (interruptEvent.hintType) {
@@ -512,7 +512,7 @@ off(type: 'audioInterrupt'): void
 
 取消监听音频中断事件。
 
-**系统接口：** 该接口为系统接口
+**系统接口：** 此接口为系统接口。
 
 **系统能力：** SystemCapability.Multimedia.SystemSound.Core
 
