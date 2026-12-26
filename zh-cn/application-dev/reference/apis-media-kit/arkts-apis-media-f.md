@@ -614,7 +614,7 @@ async function test(context: Context){
 
 createMediaSourceWithStreamData(streams: Array\<MediaStream>): MediaSource
 
-创建流媒体多码率媒体来源实例方法，当前仅对LAS（Live Adaptive Streaming，基于 HTTP-FLV 的直播自适应码率协议）直播流生效，通过传入多路不同码率的FLV直播流实现自适应码率切换。可使用[setBitrate](arkts-apis-media-AVPlayer.md#setbitrate9)接口手动切换码率。
+创建流媒体多码率媒体来源实例方法，当前仅对LAS（Live Adaptive Streaming，基于HTTP-FLV的直播自适应码率协议）直播流生效，通过传入多路不同码率的FLV直播流实现自适应码率切换。可使用[setBitrate](arkts-apis-media-AVPlayer.md#setbitrate9)接口手动切换码率。
 
 **原子化服务API：** 从API version 19开始，该接口支持在原子化服务中使用。
 
