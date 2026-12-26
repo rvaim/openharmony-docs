@@ -93,14 +93,14 @@ let requests: HashMap<number, media.MediaSourceLoadingRequest> = new HashMap();
 let uuid = 1;
 
 // 应用根据情况填充。
-let header:Record<string, string> = {
-  'Transfer-Encoding':'xxx',
-  'Location' : 'xxx',
-  'Content-Type' : 'xxx',
-  'Content-Range' : 'xxx',
-  'Content-Encode' : 'xxx',
-  'Accept-Ranges' : 'xxx',
-  'content-length' : 'xxx'
+let header: Record<string, string> = {
+  'Transfer-Encoding': 'chunked',
+  'Location': 'http://example.com/video1.mp4',
+  'Content-Type': 'video/mp4',
+  'Content-Range': 'bytes 0-1023/5000',
+  'Content-Encode': 'identity',
+  'Accept-Ranges': 'bytes',
+  'content-length': '5000'
 };
 let request = requests.get(uuid);
 request?.respondHeader(uuid, header);
