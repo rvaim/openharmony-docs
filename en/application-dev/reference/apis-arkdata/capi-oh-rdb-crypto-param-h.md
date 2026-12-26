@@ -5,7 +5,7 @@
 <!--Designer: @htt1997-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=17e4b320c8985512791b8b37fea849963e9ff387 translatedAt=2026-09-04T02:51:25.897Z pushedAt=2026-09-09T09:11:03.648Z -->
+<!-- md-trans-meta sourceCommit=41a9dd3a6b60c25fa7d467f06465b564199b891b translatedAt=2026-12-15T12:35:36.034Z pushedAt=2026-12-16T07:52:36.441Z nl=1 -->
 
 ## Overview
 
@@ -126,6 +126,10 @@ Creates an [OH_Rdb_CryptoParam](capi-rdb-oh-rdb-cryptoparam.md) instance.
 | Type                                            | Description                                                        |
 | ------------------------------------------------ | ------------------------------------------------------------ |
 | [OH_Rdb_CryptoParam](capi-rdb-oh-rdb-cryptoparam.md) * | Pointer to the [OH_Rdb_CryptoParam](capi-rdb-oh-rdb-cryptoparam.md) instance on success.<br>Otherwise, **nullptr** is returned. After use, the memory must be released through the [OH_Rdb_DestroyCryptoParam](capi-oh-rdb-crypto-param-h.md#oh_rdb_destroycryptoparam) API. |
+
+**See also**
+
+[OH_Rdb_DestroyCryptoParam](capi-oh-rdb-crypto-param-h.md#oh_rdb_destroycryptoparam)
 
 ### OH_Rdb_DestroyCryptoParam()
 

@@ -12,7 +12,7 @@ UIPickerComponent容器是用于实现用户选择操作的组件。它支持从
 >
 > - 本模块首批接口从API version 22开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 >
-> - UIPickerComponent容器默认选项行高为40vp，默认显示7个选项。可通过[itemHeight](#itemheight)和[displayedItemCount](#displayeditemcount)属性进行配置。由于显示效果为立体滚轮样式，因此除选中项外的其他选项会进行不同角度的旋转，实际的可视高度会小于选项行高。
+> - UIPickerComponent容器默认选项高度为40vp，默认显示7个选项。可通过[itemHeight](#itemheight)和[displayedItemCount](#displayeditemcount)属性进行配置。由于显示效果为立体滚轮样式，因此除选中项外的其他选项会进行不同角度的旋转，实际的可视高度会小于选项高度。
 >
 > - UIPickerComponent容器的[height](./ts-universal-attributes-size.md#height)建议设置为200vp。当设置的高度大于等于该建议值时，可完整显示默认的7个选项；若通过[displayedItemCount](#displayeditemcount)或[itemHeight](#itemheight)配置了更多可见项或更大选项高度，建议相应增大组件高度。设置高度小于建议值时，显示范围会从上下边缘向中间裁剪，可显示的选项数量也会相应减少，始终保持选中项垂直居中。
 >
@@ -42,7 +42,7 @@ UIPickerComponent容器是用于实现用户选择操作的组件。它支持从
 >
 > - 子组件为Row容器时，Row容器的[height](./ts-universal-attributes-size.md#height)属性不生效，实际高度由[itemHeight](#itemheight)属性决定（默认40vp）。Row容器内的子组件[height](./ts-universal-attributes-size.md#height)属性能正常生效，最终显示效果由Row容器决定。
 >
-> - 图文组合类型选项需要使用Row容器包含图片和文本组件。使用图文组合类型选项时，建议将图片的[height](./ts-universal-attributes-size.md#height)设置为40vp及以下，避免图片较大时被裁剪。
+> - 图文组合类型选项需要使用Row容器包含图片或符号图标与文本组件。使用图文组合类型选项时，建议将图片或符号图标的[height](./ts-universal-attributes-size.md#height)设置为40vp及以下，避免图片或符号图标较大时被裁剪。
 >
 > - UIPickerComponent容器内所有文本组件（包括Row容器内的文本组件）的fontSize属性默认为20fp。用户设置将覆盖默认值，设置异常值时以文本组件[fontSize](./ts-basic-components-text.md#fontsize)处理的结果为准。建议统一设置或不设置fontSize以保证良好的显示效果。
 

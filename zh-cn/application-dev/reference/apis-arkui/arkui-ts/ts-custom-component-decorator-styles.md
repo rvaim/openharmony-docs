@@ -18,7 +18,7 @@
 
 ## @Styles
 
-declare const Styles: MethodDecorator & StylesVersionDecorator
+const Styles: MethodDecorator & StylesVersionDecorator
 
 **卡片能力：** 从API version 9开始，该接口支持在ArkTS卡片中使用。
 

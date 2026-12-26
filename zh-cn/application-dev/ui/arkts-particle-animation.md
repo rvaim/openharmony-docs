@@ -82,7 +82,7 @@ color: {
 
 ## 粒子的生命周期
 
-粒子的生命周期（Lifecycle）是粒子从生成至消亡的整个过程，用于确定粒子的存活时间长度。粒子的生命周期可通过设置[EmitterParticleOptions](../reference/apis-arkui/arkui-ts/ts-particle-animation.md#emitterparticleoptions18)的lifetime和lifetimeRange属性来指定。
+从API版本18开始，支持设置粒子的生命周期。粒子的生命周期（Lifecycle）是粒子从生成至消亡的整个过程，用于确定粒子的存活时间长度。粒子的生命周期可通过设置[EmitterParticleOptions](../reference/apis-arkui/arkui-ts/ts-particle-animation.md#emitterparticleoptions18)的lifetime和lifetimeRange属性来指定。
 
 ```ts
 // ...

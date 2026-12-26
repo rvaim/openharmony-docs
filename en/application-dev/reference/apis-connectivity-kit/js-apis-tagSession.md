@@ -6,17 +6,15 @@
 <!--Designer: @wenxiaolin-->
 <!--Tester: @zs_111-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=37e87e28b1f57566fffb557016c871f107cbe03a translatedAt=2026-09-08T07:26:43.345Z pushedAt=2026-09-08T11:29:56.615Z -->
+<!-- md-trans-meta sourceCommit=b5faa334ad4cc49814ebf91d0b4eaa50b63b0de8 translatedAt=2026-12-15T02:33:42.907Z pushedAt=2026-12-18T02:35:42.564Z nl=1 -->
 
 The **tagSession** module provides common APIs for establishing connections and transferring data.
 
 > **NOTE**
 >
-> The initial APIs of this module are supported since API version 7. Newly added APIs will be marked with a superscript to indicate their earliest API version.
-
-> **NOTE**
+>- The initial APIs of this module are supported since API version 7. Newly added APIs will be marked with a superscript to indicate their earliest version.
 >
-> If an error is reported while importing the tag module editor, the capabilities of a specific device model may exceed the capability set defined for the default device. To use these capabilities, configure a custom SysCap by following instructions in [SystemCapability](https://developer.huawei.com/consumer/en/doc/harmonyos-references/syscap).
+>- If an error is reported by the editor when importing the tag module, the capability on a specific device model may exceed the capability set defined by the project's default device. To use this capability, a custom syscap must be configured additionally. For details, see [syscap Development Guide](https://developer.huawei.com/consumer/en/doc/harmonyos-references/syscap).
 
 ## **Modules to Import**
 
@@ -56,7 +54,7 @@ Obtains the **tagInfo** object provided by the NFC service when the tag is dispa
 ```js
 import { tag } from '@kit.ConnectivityKit';
 
-// tagInfo is the object provided by the NFC service when allocating a tag. For details, see tag.TagInfo in @ohos.nfc.tag. 
+// tagInfo is the object provided by the NFC service when allocating a tag. For details, see tag.TagInfo in @ohos.nfc.tag.
 // getter API, which can be getIsoDep, getNdef, getMifareClassic, and so on.
 
 let tagInfo : TagInfo = tag.getIsoDep(tagInfo).getTagInfo();
@@ -87,7 +85,7 @@ Connects to this tag. Call this API to set up a connection before reading data f
 ```js
 import { tag } from '@kit.ConnectivityKit';
 
-// tagInfo is the object provided by the NFC service when allocating a tag. For details, see tag.TagInfo in @ohos.nfc.tag. 
+// tagInfo is the object provided by the NFC service when allocating a tag. For details, see tag.TagInfo in @ohos.nfc.tag.
 // getter API, which can be getIsoDep, getNdef, getMifareClassic, and so on.
 
 let connectStatus : boolean = tag.getIsoDep(tagInfo).connectTag();
@@ -121,10 +119,11 @@ For details about the error codes, see [NFC Error Codes](errorcode-nfc.md).
 ```js
 import { tag } from '@kit.ConnectivityKit';
 
-// tagInfo is the object provided by the NFC service when allocating a tag. For details, see tag.TagInfo in @ohos.nfc.tag. 
+// tagInfo is the object provided by the NFC service when allocating a tag. For details, see tag.TagInfo in @ohos.nfc.tag.
 // getter API, which can be getIsoDep, getNdef, getMifareClassic, and so on.
 
 try {
+    // connect is a synchronous API that takes time. Handle as needed in actual calls.
     tag.getIsoDep(tagInfo).connect(); 
     console.info("tag connect success");
 } catch (businessError) {
@@ -150,7 +149,7 @@ Resets the connection to this tag.
 ```js
 import { tag } from '@kit.ConnectivityKit';
 
-// tagInfo is the object provided by the NFC service when allocating a tag. For details, see tag.TagInfo in @ohos.nfc.tag. 
+// tagInfo is the object provided by the NFC service when allocating a tag. For details, see tag.TagInfo in @ohos.nfc.tag.
 // getter API, which can be getIsoDep, getNdef, getMifareClassic, and so on.
 
 tag.getIsoDep(tagInfo).reset(); 
@@ -183,7 +182,7 @@ For details about the error codes, see [NFC Error Codes](errorcode-nfc.md).
 ```js
 import { tag } from '@kit.ConnectivityKit';
 
-// tagInfo is the object provided by the NFC service when allocating a tag. For details, see tag.TagInfo in @ohos.nfc.tag. 
+// tagInfo is the object provided by the NFC service when allocating a tag. For details, see tag.TagInfo in @ohos.nfc.tag.
 // getter API, which can be getIsoDep, getNdef, getMifareClassic, and so on.
 
 try {
@@ -216,7 +215,7 @@ Checks whether the tag is connected.
 ```js
 import { tag } from '@kit.ConnectivityKit';
 
-// tagInfo is the object provided by the NFC service when allocating a tag. For details, see tag.TagInfo in @ohos.nfc.tag. 
+// tagInfo is the object provided by the NFC service when allocating a tag. For details, see tag.TagInfo in @ohos.nfc.tag.
 // getter API, which can be getIsoDep, getNdef, getMifareClassic, and so on.
 
 let isTagConnected = tag.getIsoDep(tagInfo).isTagConnected(); 
@@ -253,7 +252,7 @@ For details about the error codes, see [NFC Error Codes](errorcode-nfc.md).
 ```js
 import { tag } from '@kit.ConnectivityKit';
 
-// tagInfo is the object provided by the NFC service when allocating a tag. For details, see tag.TagInfo in @ohos.nfc.tag. 
+// tagInfo is the object provided by the NFC service when allocating a tag. For details, see tag.TagInfo in @ohos.nfc.tag.
 // getter API, which can be getIsoDep, getNdef, getMifareClassic, and so on.
 
 try {
@@ -287,7 +286,7 @@ Obtains the maximum length of the data that can be sent to this tag.
 ```js
 import { tag } from '@kit.ConnectivityKit';
 
-// tagInfo is the object provided by the NFC service when allocating a tag. For details, see tag.TagInfo in @ohos.nfc.tag. 
+// tagInfo is the object provided by the NFC service when allocating a tag. For details, see tag.TagInfo in @ohos.nfc.tag.
 // getter API, which can be getIsoDep, getNdef, getMifareClassic, and so on.
 
 let maxSendLen = tag.getIsoDep(tagInfo).getMaxSendLength(); 
@@ -326,7 +325,7 @@ For details about the error codes, see [NFC Error Codes](errorcode-nfc.md).
 ```js
 import { tag } from '@kit.ConnectivityKit';
 
-// tagInfo is the object provided by the NFC service when allocating a tag. For details, see tag.TagInfo in @ohos.nfc.tag. 
+// tagInfo is the object provided by the NFC service when allocating a tag. For details, see tag.TagInfo in @ohos.nfc.tag.
 // getter API, which can be getIsoDep, getNdef, getMifareClassic, and so on.
 
 try {
@@ -361,7 +360,7 @@ Obtains the timeout period for sending data to this tag, in milliseconds.
 ```js
 import { tag } from '@kit.ConnectivityKit';
 
-// tagInfo is the object provided by the NFC service when allocating a tag. For details, see tag.TagInfo in @ohos.nfc.tag. 
+// tagInfo is the object provided by the NFC service when allocating a tag. For details, see tag.TagInfo in @ohos.nfc.tag.
 // getter API, which can be getIsoDep, getNdef, getMifareClassic, and so on.
 
 let sendDataTimeout = tag.getIsoDep(tagInfo).getSendDataTimeout(); 
@@ -401,7 +400,7 @@ For details about the error codes, see [NFC Error Codes](errorcode-nfc.md).
 ```js
 import { tag } from '@kit.ConnectivityKit';
 
-// tagInfo is the object provided by the NFC service when allocating a tag. For details, see tag.TagInfo in @ohos.nfc.tag. 
+// tagInfo is the object provided by the NFC service when allocating a tag. For details, see tag.TagInfo in @ohos.nfc.tag.
 // getter API, which can be getIsoDep, getNdef, getMifareClassic, and so on.
 
 try {
@@ -442,7 +441,7 @@ Sets the maximum time allowed for sending data to this tag, in ms.
 ```js
 import { tag } from '@kit.ConnectivityKit';
 
-// tagInfo is the object provided by the NFC service when allocating a tag. For details, see tag.TagInfo in @ohos.nfc.tag. 
+// tagInfo is the object provided by the NFC service when allocating a tag. For details, see tag.TagInfo in @ohos.nfc.tag.
 // getter API, which can be getIsoDep, getNdef, getMifareClassic, and so on.
 
 let timeoutMs = 700; // Set the expected timeout interval.
@@ -484,7 +483,7 @@ For details about the error codes, see [NFC Error Codes](errorcode-nfc.md).
 ```js
 import { tag } from '@kit.ConnectivityKit';
 
-// tagInfo is the object provided by the NFC service when allocating a tag. For details, see tag.TagInfo in @ohos.nfc.tag. 
+// tagInfo is the object provided by the NFC service when allocating a tag. For details, see tag.TagInfo in @ohos.nfc.tag.
 // getter API, which can be getIsoDep, getNdef, getMifareClassic, and so on.
 
 let timeoutMs = 700; // Set the expected timeout interval.
@@ -527,7 +526,7 @@ Sends data to the tag. This API uses a promise to return the result.
 import { tag } from '@kit.ConnectivityKit';
 import { BusinessError } from '@ohos.base';
 
-// tagInfo is the object provided by the NFC service when allocating a tag. For details, see tag.TagInfo in @ohos.nfc.tag. 
+// tagInfo is the object provided by the NFC service when allocating a tag. For details, see tag.TagInfo in @ohos.nfc.tag.
 // getter API, which can be getIsoDep, getNdef, getMifareClassic, and so on.
 
 function tagSessionDemo() {
@@ -537,7 +536,7 @@ function tagSessionDemo() {
             console.error("tagSession connectTag failed.");
             return;
         }
-    }  
+    }
 
     let cmdData = [0x01, 0x02, 0x03, 0x04]; // Set command data correctly.
     tag.getIsoDep(tagInfo).sendData(cmdData).then((response) => {
@@ -573,7 +572,7 @@ Sends data to the tag. This API uses an asynchronous callback to return the resu
 ```js
 import { tag } from '@kit.ConnectivityKit';
 
-// tagInfo is the object provided by the NFC service when allocating a tag. For details, see tag.TagInfo in @ohos.nfc.tag. 
+// tagInfo is the object provided by the NFC service when allocating a tag. For details, see tag.TagInfo in @ohos.nfc.tag.
 // getter API, which can be getIsoDep, getNdef, getMifareClassic, and so on.
 
 function tagSessionDemo() {
@@ -630,7 +629,7 @@ For details about the error codes, see [NFC Error Codes](errorcode-nfc.md).
 |401 | The parameter check failed. Possible causes: <br>1. Mandatory parameters are left unspecified.<br>2. Incorrect parameters types.<br>3. Parameter verification failed. |
 |801 | Capability not supported.          |
 | 3100201 | The tag running state is abnormal in the service. |
-| 3100204 | The tag I/O operation failed. |
+| 3100204 | The tag I/O operation failed.<br>Applicable versions: 12+ |
 
 **Example**
 
@@ -638,13 +637,14 @@ For details about the error codes, see [NFC Error Codes](errorcode-nfc.md).
 import { tag } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-// tagInfo is the object provided by the NFC service when allocating a tag. For details, see tag.TagInfo in @ohos.nfc.tag. 
+// tagInfo is the object provided by the NFC service when allocating a tag. For details, see tag.TagInfo in @ohos.nfc.tag.
 // getter API, which can be getIsoDep, getNdef, getMifareClassic, and so on.
 
 function tagSessionDemo() {
     // Connect the tag if it has not been connected.
     try {
         if (!tag.getIsoDep(tagInfo).isConnected()) {
+            // connect is a synchronous API that takes time; handle as needed in actual calls.
             tag.getIsoDep(tagInfo).connect();
         }
     } catch (businessError) {
@@ -695,20 +695,21 @@ For details about the error codes, see [NFC Error Codes](errorcode-nfc.md).
 |401 | The parameter check failed. Possible causes: <br>1. Mandatory parameters are left unspecified.<br>2. Incorrect parameters types.<br>3. Parameter verification failed. |
 |801 | Capability not supported.          |
 | 3100201 | The tag running state is abnormal in the service. |
-| 3100204 | The tag I/O operation failed. |
+| 3100204 | The tag I/O operation failed.<br>Applicable versions: 12+ |
 
 **Example**
 
 ```js
 import { tag } from '@kit.ConnectivityKit';
 
-// tagInfo is the object provided by the NFC service when allocating a tag. For details, see tag.TagInfo in @ohos.nfc.tag. 
+// tagInfo is the object provided by the NFC service when allocating a tag. For details, see tag.TagInfo in @ohos.nfc.tag.
 // getter API, which can be getIsoDep, getNdef, getMifareClassic, and so on.
 
 function tagSessionDemo() {
     // Connect the tag if it has not been connected.
     try {
         if (!tag.getIsoDep(tagInfo).isConnected()) {
+            // connect is a synchronous API that takes time. Handle as needed in actual calls.
             tag.getIsoDep(tagInfo).connect();
         }
     } catch (businessError) {

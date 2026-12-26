@@ -5,13 +5,13 @@
 <!--Designer: @lvcong_oh-->
 <!--Tester: @chenwan188; @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=8e675d02f7cde989c62a4b53c022680d74743c54 translatedAt=2026-11-16T01:55:58.165Z pushedAt=2026-11-20T07:27:42.867Z nl=1 -->
+<!-- md-trans-meta sourceCommit=0961c9565eda278285fca37f99362ffca0f9a8e2 translatedAt=2026-12-15T12:55:05.503Z pushedAt=2026-12-16T07:52:36.515Z nl=1 -->
 
 The **DataShare** module allows an app to manage its own data and share data with other apps on the same device.
 
 > **NOTE** 
 >
-> - The initial APIs of this module are supported since <!--RP1-->API version 9<!--RP1End-->. Newly added APIs will be marked with a superscript to indicate their earliest API version.
+> - The initial APIs of this module are supported since API version 9. Newly added APIs will be marked with a superscript to indicate their earliest API version.
 >
 > - The APIs of this module can be used only in the stage model.
 
@@ -156,7 +156,7 @@ Defines a struct for the data proxy configuration.
 
 | Name      | Type                                                         | Read-Only| Optional| Description          |
 | ---------- | ----------------------------------------------------------- | ---- | ---- | -------------- |
-| type      | [DataProxyType](#dataproxytype20)                            | No| No  | Type of the data proxy.|
+| type      | [DataProxyType](#dataproxytype20)                            | No | No   | Type of the data proxy operation. The value of this field does not take effect. |
 | maxValueLength  | [DataProxyMaxValueLength](#dataproxymaxvaluelength)  | No | Yes   | Sets the maximum allowed length of the value of the shared configuration. If not filled, the default value is MAX_LENGTH_4K, that is, the maximum allowed length of the value of the shared configuration is 4096 bytes.<br>**Since:** 26.0.0 |
 
 ## DataProxyMaxValueLength

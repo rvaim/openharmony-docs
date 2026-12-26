@@ -42,8 +42,6 @@ voiceButton(options: Optional\<VoiceButtonOptions\>)
 
 该示例通过配置voiceButton接口，为输入框启用语音输入按钮。
 
-从API version 23开始，新增[voiceButton](#voicebutton23)接口。
-
 ```ts
 // xxx.ets
 @Entry

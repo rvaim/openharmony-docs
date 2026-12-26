@@ -5,6 +5,7 @@
 <!--Designer: @htt1997-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
+<!-- md-trans-meta sourceCommit=b6715765dd19c5aed575e91a73ea5329668a6bcd translatedAt=2026-12-15T12:29:44.748Z pushedAt=2026-12-16T07:52:36.428Z nl=1 -->
 
 ## Overview
 
@@ -110,6 +111,10 @@ Sets the name of an asset.
 | -- | -- |
 | int | Returns an error code. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).<br>**RDB_OK** indicates the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified.|
 
+**See also**
+
+[Data_Asset](capi-rdb-data-asset.md)
+
 ### OH_Data_Asset_SetUri()
 
 ```c
@@ -135,6 +140,10 @@ Sets the absolute path (URI) of an asset in the system.
 | Type| Description                                                                                                                                         |
 | -- |---------------------------------------------------------------------------------------------------------------------------------------------|
 | int | Returns an error code. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).<br>**RDB_OK** indicates the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified.|
+
+**See also**
+
+[Data_Asset](capi-rdb-data-asset.md)
 
 ### OH_Data_Asset_SetPath()
 
@@ -162,6 +171,10 @@ Sets the relative path of an asset in the application sandbox directory.
 | -- | -- |
 | int | Returns an error code. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).<br>**RDB_OK** indicates the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified.|
 
+**See also**
+
+[Data_Asset](capi-rdb-data-asset.md)
+
 ### OH_Data_Asset_SetCreateTime()
 
 ```c
@@ -187,6 +200,10 @@ Sets the creation time for an asset.
 | Type| Description|
 | -- | -- |
 | int | Returns an error code. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).<br>**RDB_OK** indicates the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified.|
+
+**See also**
+
+[Data_Asset](capi-rdb-data-asset.md)
 
 ### OH_Data_Asset_SetModifyTime()
 
@@ -214,6 +231,10 @@ Sets the last modification time for a data asset.
 | -- | -- |
 | int | Returns an error code. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).<br>**RDB_OK** indicates the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified.|
 
+**See also**
+
+[Data_Asset](capi-rdb-data-asset.md)
+
 ### OH_Data_Asset_SetSize()
 
 ```c
@@ -240,6 +261,10 @@ Sets the size of an asset.
 | -- | -- |
 | int | Returns an error code. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).<br>**RDB_OK** indicates the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified.|
 
+**See also**
+
+[Data_Asset](capi-rdb-data-asset.md)
+
 ### OH_Data_Asset_SetStatus()
 
 ```c
@@ -265,6 +290,12 @@ Sets the status of an asset.
 | Type| Description|
 | -- | -- |
 | int | Returns an error code. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).<br>**RDB_OK** indicates the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified.|
+
+**See also**
+
+[Data_Asset](capi-rdb-data-asset.md)
+
+[Data_AssetStatus](capi-data-asset-h.md#data_assetstatus)
 
 ### OH_Data_Asset_GetName()
 
@@ -293,6 +324,10 @@ Obtains the name of a data asset.
 | -- | -- |
 | int | Returns an error code. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).<br>**RDB_ERR** indicates that the operation fails.<br>**RDB_OK** indicates the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified.|
 
+**See also**
+
+[Data_Asset](capi-rdb-data-asset.md)
+
 ### OH_Data_Asset_GetUri()
 
 ```c
@@ -319,6 +354,10 @@ Obtains the absolute path (URI) of a data asset.
 | Type| Description|
 | -- | -- |
 | int | Returns an error code. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).<br>**RDB_ERR** indicates that the operation fails.<br>**RDB_OK** indicates the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified.|
+
+**See also**
+
+[Data_Asset](capi-rdb-data-asset.md)
 
 ### OH_Data_Asset_GetPath()
 
@@ -347,6 +386,10 @@ Obtains the relative path of a data asset.
 | -- | -- |
 | int | Returns an error code. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).<br>**RDB_ERR** indicates that the operation fails.<br>**RDB_OK** indicates the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified.|
 
+**See also**
+
+[Data_Asset](capi-rdb-data-asset.md)
+
 ### OH_Data_Asset_GetCreateTime()
 
 ```c
@@ -373,9 +416,9 @@ Obtains the creation time of a data asset.
 | -- | -- |
 | int | Returns an error code. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).<br>**RDB_ERR** indicates that the operation fails.<br>**RDB_OK** indicates the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified.|
 
-**See**
+**See also**
 
-Data_Asset
+[Data_Asset](capi-rdb-data-asset.md)
 
 ### OH_Data_Asset_GetModifyTime()
 
@@ -403,6 +446,10 @@ Obtains the last modification time of an asset.
 | -- | -- |
 | int | Returns an error code. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).<br>**RDB_ERR** indicates that the operation fails.<br>**RDB_OK** indicates the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified.|
 
+**See also**
+
+[Data_Asset](capi-rdb-data-asset.md)
+
 ### OH_Data_Asset_GetSize()
 
 ```c
@@ -428,6 +475,10 @@ Obtains the space occupied by an asset.
 | Type| Description|
 | -- | -- |
 | int | Returns an error code. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).<br>**RDB_ERR** indicates that the operation fails.<br>**RDB_OK** indicates the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified.|
+
+**See also**
+
+[Data_Asset](capi-rdb-data-asset.md)
 
 ### OH_Data_Asset_GetStatus()
 
@@ -455,6 +506,12 @@ Obtains the status of a data asset.
 | -- | -- |
 | int | Returns an error code. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).<br>**RDB_OK** indicates the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified.|
 
+**See also**
+
+[Data_Asset](capi-rdb-data-asset.md)
+
+[Data_AssetStatus](capi-data-asset-h.md#data_assetstatus)
+
 ### OH_Data_Asset_CreateOne()
 
 ```c
@@ -472,6 +529,10 @@ Creates a [Data_Asset](capi-rdb-data-asset.md) instance.
 | Type| Description|
 | -- | -- |
 | [Data_Asset](capi-rdb-data-asset.md) * | Returns the pointer to the [Data_Asset](capi-rdb-data-asset.md) instance created if the operation is successful; returns null otherwise.<br>After the instance is used, call the [OH_Data_Asset_DestroyOne](#oh_data_asset_destroyone) API to release the memory.|
+
+**See also**
+
+[Data_Asset](capi-rdb-data-asset.md)
 
 ### OH_Data_Asset_DestroyOne()
 
@@ -496,6 +557,12 @@ Destroys a [Data_Asset](capi-rdb-data-asset.md) object and reclaims the memory o
 | Type| Description|
 | -- | -- |
 | int | Returns **RDB_OK** if the operation is successful; returns an error code otherwise. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).|
+
+**See also**
+
+[Data_Asset](capi-rdb-data-asset.md)
+
+[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)
 
 ### OH_Data_Asset_CreateMultiple()
 
@@ -522,6 +589,10 @@ Creates a specified number of [Data_Asset](capi-rdb-data-asset.md) instances.
 | -- | -- |
 | [Data_Asset](capi-rdb-data-asset.md) ** | Returns the pointer to the [Data_Asset](capi-rdb-data-asset.md) struct pointer array created if the operation is successful; returns **NULL** otherwise.<br>After the instance is used, call the [OH_Data_Asset_DestroyMultiple](#oh_data_asset_destroymultiple) API to release the memory.|
 
+**See also**
+
+[Data_Asset](capi-rdb-data-asset.md)
+
 ### OH_Data_Asset_DestroyMultiple()
 
 ```c
@@ -547,3 +618,9 @@ Destroys multiple [Data_Asset](capi-rdb-data-asset.md) objects and reclaims the 
 | Type| Description|
 | -- | -- |
 | int | Returns **RDB_OK** if the operation is successful; returns an error code otherwise. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).|
+
+**See also**
+
+[Data_Asset](capi-rdb-data-asset.md)
+
+[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)

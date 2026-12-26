@@ -9,8 +9,8 @@ status: active
 # 使用Node-API接口关联数据，使其生命周期与当前环境的生命周期相关联
 <!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @shilei123; @liudachuan3-->
-<!--Designer: @shilei123-->
+<!--Owner: @liuhcunlin; @liudachuan3-->
+<!--Designer: @liuhcunlin-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
 

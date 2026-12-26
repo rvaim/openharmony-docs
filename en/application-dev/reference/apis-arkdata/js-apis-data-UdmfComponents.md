@@ -2,10 +2,10 @@
 <!--Kit: ArkData-->
 <!--Subsystem: DistributedDataManager-->
 <!--Owner: @jcwen-->
-<!--Designer: @junathuawei1; @zph000-->
+<!--Designer: @xuexuexuehc-->
 <!--Tester: @lj_liujing; @yippo; @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=82685951231dfbdc9c0904715262b4dcaa8040a6 translatedAt=2026-11-16T02:14:02.889Z pushedAt=2026-11-20T07:28:06.995Z nl=1 -->
+<!-- md-trans-meta sourceCommit=4b27ee99b60018ae756ae4a85f575ae90a5dbf4a translatedAt=2026-12-15T12:57:42.737Z pushedAt=2026-12-16T07:52:36.524Z nl=1 -->
 
 A content card designed in the [ContentForm](js-apis-data-uniformDataStruct.md#contentform14) struct. You can set the title (mandatory), description, application icon, application name, redirection link, and content image for the content card. When a user taps the card, a callback of the pass event is triggered to redirect the user to the specified page if the target link is set.
 

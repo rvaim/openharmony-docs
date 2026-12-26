@@ -5,7 +5,7 @@
 <!--Designer: @CynthiaYeh-->
 <!--Tester: @logic42; @zhaofangyuan-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=ff6d38bff1cc1ee04f51c4ef988c8da9e125c9c4 translatedAt=2026-11-03T04:21:22.370Z pushedAt=2026-11-03T12:08:25.481Z nl=1 -->
+<!-- md-trans-meta sourceCommit=2fe3aaf79f2439acdd418fc03c17136ed372b18f translatedAt=2026-12-15T12:54:29.568Z pushedAt=2026-12-16T07:52:36.514Z nl=1 -->
 
 Address Data Donation provides the capabilities of subscribing to and unsubscribing from address data. An application subscribes to the address data donation service by configuring the business scenario type, reference coordinate points, and their location label information, and receives the data processing result through a callback when the location data is updated.
 
@@ -13,11 +13,13 @@ Address Data Donation provides the capabilities of subscribing to and unsubscrib
 >
 > - The initial APIs of this module are supported since API version 26.1.0.
 >
+> - The APIs of this module can be used only on phones with memory greater than 8 GB. When called on other devices, the error code [801](../errorcode-universal.md#801-api-not-supported-on-some-devices) is returned.
+>
 > - The APIs of this module are system APIs.
 >
 > - The APIs of this module can be used only in the stage model.
 >
-> - Before using this module, ensure that the location switch of the device is enabled and that the [ohos.permission.LOCATION](../../security/AccessToken/permissions-for-all-user.md#ohospermissionlocation), [ohos.permission.APPROXIMATELY_LOCATION](../../security/AccessToken/permissions-for-all-user.md#ohospermissionapproximately_location), and [ohos.permission.LOCATION_IN_BACKGROUND](../../security/AccessToken/permissions-for-all-user.md#ohospermissionlocation_in_background) permissions have been applied for.
+> - Before using this module, ensure that the location switch of the device is enabled and that the [ohos.permission.LOCATION](../../security/AccessToken/permissions-for-all-user.md#ohospermissionlocation), [ohos.permission.APPROXIMATELY_LOCATION](../../security/AccessToken/permissions-for-all-user.md#ohospermissionapproximately_location), and [ohos.permission.LOCATION_IN_BACKGROUND](../../security/AccessToken/permissions-for-all-user.md#ohospermissionlocation_in_background) permissions are requested.
 
 ## Module to Import
 
@@ -180,7 +182,14 @@ Data processing result.
 
 **result field description**
 
-Data processing result in the commute navigation scenario. The content is a JSON string in the following format:
+Data processing result in the commute navigation scenario. The content is a JSON format string.
+
+After navigation data is collected, the navigation data must meet all the following conditions at the same time. Otherwise, the data is considered invalid and is not returned through the callback:
+
+- The distance between the navigation start point and the navigation destination is greater than 500 meters.
+- The distance between the navigation destination and the home reference point or company reference point passed during subscription is less than or equal to 2000 meters.
+
+The format is as follows:
 
 ```json
 {
@@ -213,7 +222,7 @@ Data processing result in the commute navigation scenario. The content is a JSON
 | startLongitude | number | Longitude of the navigation start point. Value range: -180 degrees to 180 degrees. |
 | endLatitude | number | Latitude of the navigation end point. Value range: -90 degrees to 90 degrees. |
 | endLongitude | number | Longitude of the navigation end point. Value range: -180 degrees to 180 degrees. |
-| bundleName | string | Bundle name of the application that performs navigation. The currently supported values are as follows:<br>com.amap.hmapp<br>com.baidu.hmap<br>com.tencent.mapohos<br>com.huawei.hmos.maps.app<br>The supported bundle names can be modified later through cloud push configuration. |
+| bundleName | string | Bundle name of the application that performs navigation. The currently supported values are as follows:<br>com.amap.hmapp<br>com.baidu.hmap<br>com.tencent.mapohos<br>com.huawei.hmos.maps.app |
 
 **waypoints attribute description**
 

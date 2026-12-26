@@ -31,6 +31,7 @@
 | [OH_AudioAccessoryManager](capi-ohaudio-oh-audioaccessorymanager.md) | OH_AudioAccessoryManager | 声明音频配件管理器。 |
 | [OH_AudioAccessory](capi-ohaudio-oh-audioaccessory.md) | OH_AudioAccessory | 声明音频配件。 |
 | [OH_AudioAccessoryInputStream](capi-ohaudio-oh-audioaccessoryinputstream.md) | OH_AudioAccessoryInputStream | 声明音频配件输入流。 |
+| [OH_Audio_AccessoryOutputStream](capi-ohaudio-oh-audioaccessoryoutputstream.md) | OH_Audio_AccessoryOutputStream | 声明音频配件输出流。 |
 | [OH_AudioAccessoryInfo](capi-ohaudio-oh-audioaccessoryinfo.md) | OH_AudioAccessoryInfo | 定义音频配件的基本信息。 |
 | [OH_AudioAccessoryNoiseReductionCapability](capi-ohaudio-oh-audioaccessorynoisereductioncapability.md) | OH_AudioAccessoryNoiseReductionCapability | 定义音频配件的降噪能力。 |
 | [OH_AudioAccessoryCapabilities](capi-ohaudio-oh-audioaccessorycapabilities.md) | OH_AudioAccessoryCapabilities | 定义音频配件的能力。 |
@@ -40,6 +41,7 @@
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
 | [OH_AudioAccessoryType](#oh_audioaccessorytype) | OH_AudioAccessoryType | 枚举音频配件连接类型。 |
+| [OH_Audio_AccessoryDmDeviceType](#oh_audio_accessorydmdevicetype) | OH_Audio_AccessoryDmDeviceType | 枚举音频配件的分布式设备管理（DM）设备类型。 |
 
 ## 枚举类型说明
 
@@ -58,3 +60,23 @@ enum OH_AudioAccessoryType
 | 枚举项 | 描述 |
 | -- | -- |
 | AUDIO_ACCESSORY_TYPE_BT_SPP = 1 | 蓝牙串行端口配置文件（Serial Port Profile，SPP）连接。 |
+| AUDIO_ACCESSORY_TYPE_WLAN = 2 | WLAN（Wi-Fi）连接。<br>**起始版本：** 26.1.0 |
+
+### OH_Audio_AccessoryDmDeviceType
+
+```c
+enum OH_Audio_AccessoryDmDeviceType
+```
+
+**描述**
+
+枚举音频配件的分布式设备管理（DM）设备类型。
+
+当配件关联到分布式设备管理（DM）设备时使用此类型，帮助框架在分布式场景下进行音频路由和配件管理。
+
+**起始版本：** 26.1.0
+
+| 枚举项 | 描述 |
+| -- | -- |
+| OH_AUDIO_ACCESSORY_DM_DEVICE_TYPE_INVALID = 0 | 无效设备类型。配件未关联任何分布式设备。 |
+| OH_AUDIO_ACCESSORY_DM_DEVICE_TYPE_SMART_DISPLAY = 1 | 智慧屏设备，如用于显示输出的电视或平板。 |

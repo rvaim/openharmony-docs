@@ -46,7 +46,7 @@ import { cliManager } from '@kit.AbilityKit';
 
 执行CLI命令字符串或Shell命令的可选参数。在公开接口[ExecCmdOptions](js-apis-app-cli-cliManager.md#execcmdoptions)的基础上，新增以下系统接口字段。
 
-**起始版本：** 26.0.1
+**起始版本：** 26.0.0
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
@@ -120,7 +120,7 @@ execTool(toolName: string, subCommand: string, args: Record\<string, Object\>, c
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
 | 35600030 | No tool with the specified name exists. |
-| 35600031 | Maximum number of processes has been reached. |
+| 35600031 | The maximum number of concurrent tool processes has been reached. |
 | 35600050  | System Error. 1. Connect to system service failed; 2. The system service failed to communicate with the dependent module. |
 
 **示例：**
@@ -218,7 +218,7 @@ cancelSession(sessionId: string, signal?: CancellationSignal): Promise\<void\>
 | 35600037 | The tool does not support cancellation. |
 | 35600038 | Failed to send the signal to the tool process. |
 | 35600039 | The caller is not the session owner. |
-| 35600050 | System Error. 1. Connect to system service failed; 2. The system service failed to communicate with the dependent module. |
+| 35600050 | System Error. 1. Failed to connect to the system service; 2. The system service failed to communicate with the dependent module. |
 
 **示例：**
 

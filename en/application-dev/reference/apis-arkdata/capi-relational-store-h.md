@@ -5,7 +5,7 @@
 <!--Designer: @htt1997-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=afa62f6f9caeee46dcb7c32ed6802f4a27c8b15e translatedAt=2026-11-16T01:39:45.803Z pushedAt=2026-11-20T07:27:11.012Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b6715765dd19c5aed575e91a73ea5329668a6bcd translatedAt=2026-12-15T12:41:27.259Z pushedAt=2026-12-16T07:52:36.465Z nl=1 -->
 
 ## Overview
 
@@ -378,9 +378,9 @@ Creates an [OH_Rdb_ConfigV2](capi-rdb-oh-rdb-configv2.md) instance.
 | -- | -- |
 | [OH_Rdb_ConfigV2](capi-rdb-oh-rdb-configv2.md) * | Pointer to the [OH_Rdb_ConfigV2](capi-rdb-oh-rdb-configv2.md) instance.<br>After use, release the memory by calling the [OH_Rdb_DestroyConfig](#oh_rdb_destroyconfig) API.|
 
-**See**
+**See also**
 
-OH_Rdb_ConfigV2
+[OH_Rdb_ConfigV2](capi-rdb-oh-rdb-configv2.md)
 
 ### OH_Rdb_DestroyConfig()
 
@@ -845,9 +845,9 @@ Creates an [OH_VObject](capi-rdb-oh-vobject.md) instance.
 | -- | -- |
 | [OH_VObject](capi-rdb-oh-vobject.md) * | Returns the pointer to the [OH_VObject](capi-rdb-oh-vobject.md) instance created if the operation is successful; returns NULL otherwise.|
 
-**See**
+**See also**
 
-OH_VObject
+[OH_VObject](capi-rdb-oh-vobject.md)
 
 ### OH_Rdb_CreateValuesBucket()
 
@@ -867,9 +867,9 @@ Creates an [OH_VBucket](capi-rdb-oh-vbucket.md) instance.
 | -- | -- |
 | [OH_VBucket](capi-rdb-oh-vbucket.md) * | Returns the pointer to the [OH_VBucket](capi-rdb-oh-vbucket.md) instance created if the operation is successful; returns NULL otherwise.|
 
-**See**
+**See also**
 
-OH_VBucket
+[OH_VBucket](capi-rdb-oh-vbucket.md)
 
 ### OH_Rdb_CreatePredicates()
 
@@ -896,9 +896,9 @@ Creates an [OH_Predicates](capi-rdb-oh-predicates.md) instance.
 | -- | -- |
 | [OH_Predicates](capi-rdb-oh-predicates.md) * | Returns the pointer to the [OH_Predicates](capi-rdb-oh-predicates.md) instance created if the operation is successful; returns NULL otherwise.|
 
-**See**
+**See also**
 
-OH_Predicates
+[OH_Predicates](capi-rdb-oh-predicates.md)
 
 ### OH_Rdb_GetOrOpen()
 
@@ -926,6 +926,12 @@ Obtains a related [OH_Rdb_Store](capi-rdb-oh-rdb-store.md) instance to operate t
 | -- | -- |
 | [OH_Rdb_Store](capi-rdb-oh-rdb-store.md) * | Returns the pointer to the [OH_Rdb_Store](capi-rdb-oh-rdb-store.md) instance created if the operation is successful; returns NULL otherwise.<br>**RDB_OK** indicates that the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified.|
 
+**See also**
+
+[OH_Rdb_Config](capi-rdb-oh-rdb-config.md)
+
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
+
 ### OH_Rdb_CreateOrOpen()
 
 ```c
@@ -952,6 +958,12 @@ Creates or opens an [OH_Rdb_Store](capi-rdb-oh-rdb-store.md) instance based on t
 | -- | -- |
 | [OH_Rdb_Store](capi-rdb-oh-rdb-store.md) * | Returns the pointer to the [OH_Rdb_Store](capi-rdb-oh-rdb-store.md) instance created if the operation is successful; returns NULL otherwise.<br>**RDB_OK** indicates that the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified.|
 
+**See also**
+
+[OH_Rdb_ConfigV2](capi-rdb-oh-rdb-configv2.md)
+
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
+
 ### OH_Rdb_CloseStore()
 
 ```c
@@ -976,6 +988,12 @@ Closes an [OH_Rdb_Store](capi-rdb-oh-rdb-store.md) object and reclaims the memor
 | Type| Description|
 | -- | -- |
 | int | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.<br>**RDB_OK** indicates that the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).|
+
+**See also**
+
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
+
+[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)
 
 ### OH_Rdb_DeleteStore()
 
@@ -1002,6 +1020,10 @@ Deletes an RDB store with the specified configuration.
 | -- | -- |
 | int | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.<br>**RDB_OK** indicates that the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).|
 
+**See also**
+
+[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)
+
 ### OH_Rdb_DeleteStoreV2()
 
 ```c
@@ -1026,6 +1048,10 @@ Deletes an RDB store based on the given [OH_Rdb_ConfigV2](capi-rdb-oh-rdb-config
 | Type| Description|
 | -- | -- |
 | int | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.<br>**RDB_OK** indicates that the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).|
+
+**See also**
+
+[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)
 
 ### OH_Rdb_Insert()
 
@@ -1053,6 +1079,14 @@ Inserts a row of data into a table.
 | Type| Description|
 | -- | -- |
 | int | Returns **rowID** if the operation is successful; returns a number less than **0** otherwise.<br>**RDB_ERR** indicates that the operation fails.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified.|
+
+**See also**
+
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
+
+[OH_VBucket](capi-rdb-oh-vbucket.md)
+
+[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)
 
 ### OH_Rdb_InsertWithConflictResolution()
 
@@ -1145,6 +1179,16 @@ Updates data in an RDB store based on specified conditions.
 | -- | -- |
 | int | Returns the number of updated rows if the operation is successful; returns a number less than **0** otherwise.<br>**RDB_ERR** indicates that the operation fails.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified.|
 
+**See also**
+
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
+
+[OH_VBucket](capi-rdb-oh-vbucket.md)
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
+
+[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)
+
 ### OH_Rdb_UpdateWithConflictResolution()
 
 ```c
@@ -1200,6 +1244,14 @@ Deletes data from an RDB store based on specified conditions.
 | -- | -- |
 | int | Returns the number of deleted rows if the operation is successful; returns a number less than **0** otherwise.<br>**RDB_ERR** indicates that the operation fails.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified.|
 
+**See also**
+
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
+
+[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)
+
 ### OH_Rdb_Query()
 
 ```c
@@ -1228,6 +1280,14 @@ Queries data in an RDB store based on specified conditions.
 |----------------------------------| -- |
 | [OH_Cursor](capi-rdb-oh-cursor.md) * | Returns the pointer to the [OH_Cursor](capi-rdb-oh-cursor.md) instance if the operation is successful; returns NULL otherwise.|
 
+**See also**
+
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
+
+[OH_Cursor](capi-rdb-oh-cursor.md)
+
 ### OH_Rdb_Execute()
 
 ```c
@@ -1254,9 +1314,9 @@ Executes an SQL statement that returns no value.
 | -- | -- |
 | int | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.<br>**RDB_OK** indicates that the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).|
 
-**See**
+**See also**
 
-OH_Rdb_Store
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
 
 ### OH_Rdb_ExecuteV2()
 
@@ -1288,9 +1348,9 @@ Statements starting with comments are not supported.
 | -- | -- |
 | int | Returns the operation result.<br>**RDB_OK** indicates that the operation is successful.<br>**RDB_E_ERROR** indicates a common database error.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified.<br>**RDB_E_ALREADY_CLOSED** indicates that the database is already closed.<br>**RDB_E_WAL_SIZE_OVER_LIMIT** indicates that the size of the WAL log file exceeds the default value.<br>**RDB_E_SQLITE_FULL** indicates an SQLite error: the database is full.<br>**RDB_E_SQLITE_CORRUPT** indicates that the database is corrupted.<br>**RDB_E_SQLITE_PERM** indicates an SQLite error: access denied.<br>**RDB_E_SQLITE_BUSY** indicates an SQLite error: database file locked.<br>**RDB_E_SQLITE_LOCKED** indicates an SQLite error: database table locked.<br>**RDB_E_SQLITE_NOMEM** indicates an SQLite: insufficient database memory.<br>**RDB_E_SQLITE_READONLY** indicates an SQLite error: attempt to write a read-only database.<br>**RDB_E_SQLITE_IOERR** indicates an SQLite: disk I/O error.<br>**RDB_E_SQLITE_TOO_BIG** indicates an SQLite error: TEXT or BLOB exceeds the limit.<br>**RDB_E_SQLITE_MISMATCH** indicates an SQLite error: data types mismatch.|
 
-**See**
+**See also**
 
-OH_Value_Destroy
+[OH_Value_Destroy](capi-oh-data-value-h.md#oh_value_destroy)
 
 ### OH_Rdb_ExecuteByTrxId()
 
@@ -1321,9 +1381,9 @@ Statements starting with comments are not supported.
 | -- | -- |
 | int | Returns whether the operation is successful; returns the corresponding error code on failure.<br>RDB_OK indicates success.<br>RDB_E_INVALID_ARGS indicates invalid parameters. The possible causes are as follows:<br>The input parameter is a null pointer.<br>The current transaction ID is not obtained by calling [OH_Rdb_BeginTransWithTrxId()](#oh_rdb_begintranswithtrxid).<br>The current transaction ID has been submitted by calling [OH_Rdb_CommitByTrxId()](#oh_rdb_commitbytrxid).<br>The current transaction ID has been rolled back by calling [OH_Rdb_RollBackByTrxId()](#oh_rdb_rollbackbytrxid).<br>**store** or **sql** is **NULL**.<br>RDB_E_NOT_SUPPORTED indicates that the current operation is not supported. |
 
-**See**
+**See also**
 
-OH_Rdb_Store
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
 
 ### OH_Rdb_ExecuteQuery()
 
@@ -1351,9 +1411,9 @@ Queries data in the database using the specified SQL statement. This API support
 | -- | -- |
 | [OH_Cursor](capi-rdb-oh-cursor.md) * | Returns the pointer to the [OH_Cursor](capi-rdb-oh-cursor.md) instance if the operation is successful; returns NULL otherwise.|
 
-**See**
+**See also**
 
-OH_Rdb_Store
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
 
 ### OH_Rdb_ExecuteQueryV2()
 
@@ -1382,9 +1442,9 @@ Queries data in the database using the specified SQL statement. This API support
 | -------------------------------- | ------------------------------------------------------------ |
 | [OH_Cursor](capi-rdb-oh-cursor.md) * | Returns a pointer to the [OH_Cursor](capi-rdb-oh-cursor.md) instance if the operation is successful. The [OH_Cursor](capi-rdb-oh-cursor.md) instance is released if it is no longer required in time.<br>Returns **NULL** if the SQL statement is invalid or the memory allocation fails.|
 
-**See**
+**See also**
 
-OH_Rdb_Store
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
 
 ### OH_Rdb_BeginTransaction()
 
@@ -1411,6 +1471,10 @@ Begins the transaction before executing SQL statements.
 | -- | -- |
 | int | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.<br>**RDB_OK** indicates that the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).|
 
+**See also**
+
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
+
 ### OH_Rdb_RollBack()
 
 ```c
@@ -1436,6 +1500,10 @@ Rolls back the SQL statements executed.
 | -- | -- |
 | int | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.<br>**RDB_OK** indicates that the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).|
 
+**See also**
+
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
+
 ### OH_Rdb_Commit()
 
 ```c
@@ -1460,6 +1528,10 @@ Commits the executed SQL statements.
 | Type| Description|
 | -- | -- |
 | int | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.<br>**RDB_OK** indicates that the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).|
+
+**See also**
+
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
 
 ### OH_Rdb_BeginTransWithTrxId()
 
@@ -1487,6 +1559,10 @@ Begins a transaction. This API returns a transaction ID and supports only vector
 | -- | -- |
 | int | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.<br>**RDB_OK** indicates that the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified.<br>**RDB_E_NOT_SUPPORTED** indicates that the current operation is not supported. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).|
 
+**See also**
+
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
+
 ### OH_Rdb_RollBackByTrxId()
 
 ```c
@@ -1512,6 +1588,10 @@ Rolls back the executed SQL statements based on the specified transaction ID. Th
 | Type| Description|
 | -- | -- |
 | int | Returns whether the operation is successful; returns the corresponding error code on failure.<br>**RDB_OK** indicates success.<br>**RDB_E_INVALID_ARGS** indicates an invalid parameter. The possible causes are as follows:<br>The input parameter is a null pointer.<br>The current transaction ID is not obtained by calling [OH_Rdb_BeginTransWithTrxId()](#oh_rdb_begintranswithtrxid).<br>The current transaction ID has been submitted by calling [OH_Rdb_CommitByTrxId()](#oh_rdb_commitbytrxid).<br>The current transaction ID has been rolled back by calling [OH_Rdb_RollBackByTrxId()](#oh_rdb_rollbackbytrxid).<br>**RDB_E_NOT_SUPPORTED** indicates that the current operation is not supported. |
+
+**See also**
+
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
 
 ### OH_Rdb_CommitByTrxId()
 
@@ -1539,9 +1619,9 @@ Commits the executed SQL statements based on the specified transaction ID. This 
 | -- | -- |
 | int | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.<br>**RDB_OK** indicates that the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates invalid parameters. The possible causes are as follows:<br>The input parameter is a null pointer.<br>The current transaction ID is not obtained by calling [OH_Rdb_BeginTransWithTrxId()](#oh_rdb_begintranswithtrxid).<br>The current transaction ID has been submitted by calling [OH_Rdb_CommitByTrxId()](#oh_rdb_commitbytrxid).<br>The current transaction ID has been rolled back by calling [OH_Rdb_RollBackByTrxId()](#oh_rdb_rollbackbytrxid).<br>**RDB_E_NOT_SUPPORTED** indicates that the current operation is not supported. |
 
-**See**
+**See also**
 
-OH_Rdb_Store
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
 
 ### OH_Rdb_Backup()
 
@@ -1569,9 +1649,9 @@ Backs up an RDB store using the backup file of the specified path. This API supp
 | -- | -- |
 | int | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.<br>**RDB_OK** indicates that the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).|
 
-**See**
+**See also**
 
-OH_Rdb_Store
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
 
 ### OH_Rdb_Restore()
 
@@ -1599,6 +1679,10 @@ Restores a database from a specified database backup file. This API supports vec
 | -- | -- |
 | int | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.<br>**RDB_OK** indicates that the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).|
 
+**See also**
+
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
+
 ### OH_Rdb_GetVersion()
 
 ```c
@@ -1624,6 +1708,10 @@ Obtains the RDB store version.
 | Type| Description|
 | -- | -- |
 | int | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.<br>**RDB_OK** indicates that the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).|
+
+**See also**
+
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
 
 ### OH_Rdb_SetVersion()
 
@@ -1651,9 +1739,9 @@ Sets the RDB store version.
 | -- | -- |
 | int | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.<br>**RDB_OK** indicates that the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).|
 
-**See**
+**See also**
 
-OH_Rdb_Store
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
 
 ### OH_Rdb_SetDistributedTables()
 
@@ -1684,9 +1772,11 @@ Sets distributed database tables.
 | -- | -- |
 | int | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.<br>**RDB_OK** indicates that the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).|
 
-**See**
+**See also**
 
-OH_Rdb_Store
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
+
+[Rdb_DistributedConfig](capi-rdb-rdb-distributedconfig.md)
 
 ### OH_Rdb_FindModifyTime()
 
@@ -1715,6 +1805,14 @@ Obtains the last modification time of a table in an RDB store.
 | Type| Description|
 | -- | -- |
 | [OH_Cursor](capi-rdb-oh-cursor.md) * | Returns the pointer to the [OH_Cursor](capi-rdb-oh-cursor.md) instance if the operation is successful; returns NULL otherwise.|
+
+**See also**
+
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
+
+[OH_VObject](capi-rdb-oh-vobject.md)
+
+[OH_Cursor](capi-rdb-oh-cursor.md)
 
 ### Rdb_BriefObserver()
 
@@ -1758,6 +1856,10 @@ Callback used to return the details about the device-cloud data change.
 |  const [Rdb_ChangeInfo](capi-rdb-rdb-changeinfo.md) **changeInfo | Information about the changed table ([Rdb_ChangeInfo](capi-rdb-rdb-changeinfo.md)).|
 |  uint32_t count | Number of changed tables.|
 
+**See also**
+
+[Rdb_ChangeInfo](capi-rdb-rdb-changeinfo.md)
+
 ### OH_Rdb_Subscribe()
 
 ```c
@@ -1784,6 +1886,12 @@ Registers an observer for an RDB store. The registered callback will be invoked 
 | Type| Description|
 | -- | -- |
 | int | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.<br>**RDB_OK** indicates that the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).|
+
+**See also**
+
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
+
+[Rdb_DataObserver](capi-rdb-rdb-dataobserver.md)
 
 ### OH_Rdb_Unsubscribe()
 
@@ -1812,6 +1920,12 @@ Unregisters the observer of the specified type.
 | -- | -- |
 | int | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.<br>**RDB_OK** indicates that the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).|
 
+**See also**
+
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
+
+[Rdb_DataObserver](capi-rdb-rdb-dataobserver.md)
+
 ### OH_Rdb_GetTableDetails()
 
 ```c
@@ -1838,9 +1952,11 @@ Obtains the device-cloud sync statistics of a table.
 | -- | -- |
 | [Rdb_TableDetails](capi-rdb-rdb-tabledetails.md) * | Returns a pointer to [Rdb_TableDetails](capi-rdb-rdb-tabledetails.md) if the operation is successful; returns NULL otherwise. |
 
-**See**
+**See also**
 
-Rdb_TableDetails
+[Rdb_ProgressDetails](capi-rdb-rdb-progressdetails.md)
+
+[Rdb_TableDetails](capi-rdb-rdb-tabledetails.md)
 
 ### Rdb_ProgressCallback()
 
@@ -1862,6 +1978,10 @@ Defines a callback used to return the device-cloud sync progress.
 | void *context     | Pointer to the context of the callback data.|
 | [Rdb_ProgressDetails](capi-rdb-rdb-progressdetails.md) *progressDetails | Details about the device-cloud sync progress.|
 
+**See also**
+
+[Rdb_ProgressDetails](capi-rdb-rdb-progressdetails.md)
+
 ### Rdb_SyncCallback()
 
 ```c
@@ -1880,6 +2000,10 @@ Defines a callback for device-cloud sync.
 | Parameter| Description|
 | -- | -- |
 | [Rdb_ProgressDetails](capi-rdb-rdb-progressdetails.md) *progressDetails | Statistics of device-cloud sync.|
+
+**See also**
+
+[Rdb_ProgressDetails](capi-rdb-rdb-progressdetails.md)
 
 ### OH_Rdb_CloudSync()
 
@@ -1910,6 +2034,12 @@ Performs device-cloud sync.
 | -- | -- |
 | int | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.<br>**RDB_OK** indicates that the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).|
 
+**See also**
+
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
+
+[Rdb_ProgressObserver](capi-rdb-rdb-progressobserver.md)
+
 ### OH_Rdb_SubscribeAutoSyncProgress()
 
 ```c
@@ -1935,6 +2065,12 @@ Subscribes to the auto sync progress of an RDB store.<br>The registered callback
 | Type| Description|
 | -- | -- |
 | int | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.<br>**RDB_OK** indicates that the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).|
+
+**See also**
+
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
+
+[Rdb_ProgressObserver](capi-rdb-rdb-progressobserver.md)
 
 ### OH_Rdb_UnsubscribeAutoSyncProgress()
 
@@ -1962,6 +2098,12 @@ Unsubscribes from the automatic sync progress of an RDB store.
 | -- | -- |
 | int | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.<br>**RDB_OK** indicates that the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).|
 
+**See also**
+
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
+
+[Rdb_ProgressObserver](capi-rdb-rdb-progressobserver.md)
+
 ### OH_Rdb_LockRow()
 
 ```c
@@ -1988,6 +2130,14 @@ Locks data in an RDB store based on specified conditions. The locked data will b
 | -- | -- |
 | int | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.<br>**RDB_OK** indicates that the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).|
 
+**See also**
+
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
+
+[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)
+
 ### OH_Rdb_UnlockRow()
 
 ```c
@@ -2013,6 +2163,14 @@ Unlocks data in an RDB store based on specified conditions.
 | Type| Description|
 | -- | -- |
 | int | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.<br>**RDB_OK** indicates that the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).|
+
+**See also**
+
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
+
+[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)
 
 ### OH_Rdb_QueryLockedRow()
 
@@ -2042,6 +2200,14 @@ Queries the locked data in an RDB store.
 | -- | -- |
 | [OH_Cursor](capi-rdb-oh-cursor.md) * | Returns the pointer to the [OH_Cursor](capi-rdb-oh-cursor.md) instance if the operation is successful; returns NULL otherwise.|
 
+**See also**
+
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
+
+[OH_Cursor](capi-rdb-oh-cursor.md)
+
 ### OH_Rdb_CreateTransaction()
 
 ```c
@@ -2068,6 +2234,10 @@ Creates a transaction object.
 | Type| Description|
 | -- | -- |
 | int | Returns the operation result.<br>**RDB_OK** indicates that the operation is successful.<br>**RDB_E_ERROR** indicates a common database error.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified.<br>**RDB_E_ALREADY_CLOSED** indicates that the database is already closed.<br>**RDB_E_DATABASE_BUSY** indicates that the database does not respond.<br>**RDB_E_SQLITE_FULL** indicates an SQLite error: the database is full.<br>**RDB_E_SQLITE_CORRUPT** indicates that the database is corrupted.<br>**RDB_E_SQLITE_PERM** indicates an SQLite error: access denied.<br>**RDB_E_SQLITE_BUSY** indicates an SQLite error: database file locked.<br>**RDB_E_SQLITE_NOMEM** indicates an SQLite: insufficient database memory.<br>**RDB_E_SQLITE_IOERR** indicates an SQLite: disk I/O error.<br>**RDB_E_SQLITE_CANT_OPEN** indicates an SQLite error: unable to open the database file.|
+
+**See also**
+
+[OH_RdbTrans_Destroy](capi-oh-rdb-transaction-h.md#oh_rdbtrans_destroy)
 
 ### OH_Rdb_Attach()
 
@@ -2126,6 +2296,12 @@ Detaches a specified store from the current database.
 | -- | -- |
 | int | Returns the operation result.<br>**RDB_OK** indicates that the operation is successful.<br>**RDB_E_ERROR** indicates a common database error.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified.<br>**RDB_E_ALREADY_CLOSED** indicates that the database is already closed.<br>**RDB_E_NOT_SUPPORTED** indicates that the operation is not supported.<br>**RDB_E_DATABASE_BUSY** indicates that the database does not respond.<br>**RDB_E_SQLITE_FULL** indicates an SQLite error: the database is full.<br>**RDB_E_SQLITE_CORRUPT** indicates that the database is corrupted.<br>**RDB_E_SQLITE_PERM** indicates an SQLite error: access denied.<br>**RDB_E_SQLITE_BUSY** indicates an SQLite error: database file locked.<br>**RDB_E_SQLITE_LOCKED** indicates an SQLite error: database table locked.<br>**RDB_E_SQLITE_NOMEM** indicates an SQLite: insufficient database memory.<br>**RDB_E_SQLITE_READONLY** indicates an SQLite error: attempt to write a read-only database.<br>**RDB_E_SQLITE_IOERR** indicates an SQLite: disk I/O error.<br>**RDB_E_SQLITE_TOO_BIG** indicates an SQLite error: TEXT or BLOB exceeds the limit.<br>**RDB_E_SQLITE_MISMATCH** indicates an SQLite error: data types mismatch.<br>**RDB_E_SQLITE_CONSTRAINT** indicates an SQLite error code: SQLite constraint.|
 
+**See also**
+
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
+
+[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)
+
 ### OH_Rdb_SetLocale()
 
 ```c
@@ -2151,6 +2327,10 @@ Sets locale.
 | Type| Description|
 | -- | -- |
 | int | Returns the operation result.<br>**RDB_OK** indicates that the operation is successful.<br>**RDB_ERR** indicates that the operation fails.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified.<br>**RDB_E_ALREADY_CLOSED** indicates that the database is already closed.<br>**RDB_E_SQLITE_BUSY** indicates an SQLite error: database file locked.<br>**RDB_E_SQLITE_NOMEM** indicates an SQLite: insufficient database memory.|
+
+**See also**
+
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
 
 ### OH_Rdb_RekeyEx()
 
@@ -2237,6 +2417,10 @@ Only one handler can be registered for each path.
 | -- | -- |
 | int | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.<br>**RDB_OK** indicates that the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified.<br>**RDB_E_SUB_LIMIT_REACHED** indicates that the number of registration exceeds the upper limit. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).|
 
+**See also**
+
+[OH_Rdb_RegisterCorruptedHandler](capi-relational-store-h.md#oh_rdb_registercorruptedhandler)
+
 ### OH_Rdb_UnregisterCorruptedHandler()
 
 ```c
@@ -2265,6 +2449,10 @@ The handler and context must be the same as those during registration. Otherwise
 | -- | -- |
 | int | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.<br>**RDB_OK** indicates that the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).|
 
+**See also**
+
+[OH_Rdb_UnregisterCorruptedHandler](capi-relational-store-h.md#oh_rdb_unregistercorruptedhandler)
+
 ### OH_Rdb_QueryWithoutRowCount()
 
 ```c
@@ -2292,6 +2480,14 @@ Queries data from the database based on specified conditions without calculating
 | -- | -- |
 | [OH_Cursor](capi-rdb-oh-cursor.md) * | Returns a pointer to the [OH_Cursor](capi-rdb-oh-cursor.md) instance if the operation is successful; returns **nullptr** if the **store** acquisition fails or the result set is empty.|
 
+**See also**
+
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
+
+[OH_Cursor](capi-rdb-oh-cursor.md)
+
 
 ### OH_Rdb_QuerySqlWithoutRowCount()
 
@@ -2318,6 +2514,10 @@ Executes an SQL statement with a return value. This function does not calculate 
 | Type| Description|
 | -- | -- |
 | [OH_Cursor](capi-rdb-oh-cursor.md) * | Returns a pointer to the [OH_Cursor](capi-rdb-oh-cursor.md) instance if the operation is successful; returns **nullptr** if the SQL statement is invalid or the memory allocation fails.|
+
+**See also**
+
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
 
 ### OH_Rdb_BatchInsertWithReturning()
 
@@ -2355,6 +2555,16 @@ Ensure that you comply with this constraint when calling this API to avoid error
 | -- | -- |
 | int | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.<br>**RDB_OK** indicates that the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified.<br>**RDB_E_WAL_SIZE_OVER_LIMIT** indicates that the size of the WAL log file exceeds the default value.<br>**RDB_E_NOT_SUPPORTED** indicates that the operation is not supported.<br>**RDB_E_DATABASE_BUSY** indicates that the database is busy.<br>**RDB_E_SQLITE_FULL** indicates an SQLite error: the database is full.<br>**RDB_E_SQLITE_CORRUPT** indicates that the database is corrupted.<br>**RDB_E_SQLITE_BUSY** indicates an SQLite error: database file locked.<br>**RDB_E_SQLITE_LOCKED** indicates an SQLite error: database table locked.<br>**RDB_E_SQLITE_READONLY** indicates an SQLite error: attempt to write a read-only database.<br>**RDB_E_SQLITE_IOERR** indicates an SQLite error: disk I/O error occurs.<br>**RDB_E_SQLITE_TOO_BIG** indicates an SQLite error: TEXT or BLOB exceeds the limit.<br>**RDB_E_SQLITE_MISMATCH** indicates an SQLite error: data types mismatch.<br>**RDB_E_SQLITE_CONSTRAINT** indicates an SQLite error: aborted due to constraint violation.<br>**RDB_E_SQLITE_ERROR** indicates an SQLite error. Possible causes include syntax errors. For example, the specified table or column does not exist. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).|
 
+**See also**
+
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
+
+[OH_Data_VBuckets](capi-rdb-oh-data-vbuckets.md)
+
+[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)
+
+[OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md)
+
 
 ### OH_Rdb_UpdateWithReturning()
 
@@ -2384,6 +2594,18 @@ Updates data in the database based on specified conditions and outputs the chang
 | -- | -- |
 | int | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.<br>**RDB_OK** indicates that the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified.<br>**RDB_E_WAL_SIZE_OVER_LIMIT** indicates that the size of the WAL log file exceeds the default value.<br>**RDB_E_NOT_SUPPORTED** indicates that the operation is not supported.<br>**RDB_E_EMPTY_VALUES_BUCKET** indicates that the value bucket is empty.<br>**RDB_E_DATABASE_BUSY** indicates that the database is busy.<br>**RDB_E_SQLITE_FULL** indicates an SQLite error: the database is full.<br>**RDB_E_SQLITE_CORRUPT** indicates that the database is corrupted.<br>**RDB_E_SQLITE_BUSY** indicates an SQLite error: database file locked.<br>**RDB_E_SQLITE_LOCKED** indicates an SQLite error: database table locked.<br>**RDB_E_SQLITE_READONLY** indicates an SQLite error: attempt to write a read-only database.<br>**RDB_E_SQLITE_IOERR** indicates an SQLite error: disk I/O error occurs.<br>**RDB_E_SQLITE_TOO_BIG** indicates an SQLite error: TEXT or BLOB exceeds the limit.<br>**RDB_E_SQLITE_MISMATCH** indicates an SQLite error: data types mismatch.<br>**RDB_E_SQLITE_CONSTRAINT** indicates an SQLite error: aborted due to constraint violation.<br>**RDB_E_SQLITE_ERROR** indicates an SQLite error. Possible causes include syntax errors. For example, the specified table or column does not exist. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).|
 
+**See also**
+
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
+
+[OH_Data_VBuckets](capi-rdb-oh-data-vbuckets.md)
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
+
+[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)
+
+[OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md)
+
 ### OH_Rdb_DeleteWithReturning()
 
 ```c
@@ -2409,3 +2631,13 @@ Deletes data from the database based on specified conditions and outputs the cha
 | Type| Description|
 | -- | -- |
 | int | Returns **RDB_OK** if the operation is successful; returns an error code otherwise.<br>**RDB_OK** indicates that the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified.<br>**RDB_E_WAL_SIZE_OVER_LIMIT** indicates that the size of the WAL log file exceeds the default value.<br>**RDB_E_NOT_SUPPORTED** indicates that the operation is not supported.<br>**RDB_E_DATABASE_BUSY** indicates that the database is busy.<br>**RDB_E_SQLITE_FULL** indicates an SQLite error: the database is full.<br>**RDB_E_SQLITE_CORRUPT** indicates that the database is corrupted.<br>**RDB_E_SQLITE_BUSY** indicates an SQLite error: database file locked.<br>**RDB_E_SQLITE_LOCKED** indicates an SQLite error: database table locked.<br>**RDB_E_SQLITE_READONLY** indicates an SQLite error: attempt to write a read-only database.<br>**RDB_E_SQLITE_IOERR** indicates an SQLite error: disk I/O error occurs.<br>**RDB_E_SQLITE_TOO_BIG** indicates an SQLite error: TEXT or BLOB exceeds the limit.<br>**RDB_E_SQLITE_MISMATCH** indicates an SQLite error: data types mismatch.<br>**RDB_E_SQLITE_ERROR** indicates an SQLite error. Possible causes include syntax errors. For example, the specified table or column does not exist. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).|
+
+**See also**
+
+[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
+
+[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)
+
+[OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md)

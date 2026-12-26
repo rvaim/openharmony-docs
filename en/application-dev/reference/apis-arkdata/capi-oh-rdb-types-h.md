@@ -5,7 +5,7 @@
 <!--Designer: @htt1997-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=1a10f2e882133e3dde32de5f81cde43a3d4de71a translatedAt=2026-09-04T02:53:47.138Z pushedAt=2026-09-09T09:11:03.654Z -->
+<!-- md-trans-meta sourceCommit=41a9dd3a6b60c25fa7d467f06465b564199b891b translatedAt=2026-12-15T12:36:24.371Z pushedAt=2026-12-16T07:52:36.444Z nl=1 -->
 
 ## Overview
 
@@ -88,6 +88,10 @@ Creates an [OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md) instan
 | Type| Description|
 | -- | -- |
 | [OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md) * | Returns a pointer to the [OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md) instance if the operation is successful;<br>returns **nullptr** otherwise. Use [OH_RDB_DestroyReturningContext](#oh_rdb_destroyreturningcontext) to release the memory in time.|
+
+**See also**
+
+[OH_RDB_DestroyReturningContext](capi-oh-rdb-types-h.md#oh_rdb_destroyreturningcontext)
 
 ### OH_RDB_DestroyReturningContext()
 

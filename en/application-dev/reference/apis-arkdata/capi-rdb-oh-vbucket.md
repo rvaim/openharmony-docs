@@ -5,10 +5,10 @@
 <!--Designer: @htt1997-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=17e4b320c8985512791b8b37fea849963e9ff387 translatedAt=2026-09-04T03:04:54.309Z pushedAt=2026-09-09T09:11:03.681Z -->
+<!-- md-trans-meta sourceCommit=11e8b44c3c723edcb84a6d3f9752e72c01755a10 translatedAt=2026-12-15T12:39:19.724Z pushedAt=2026-12-16T07:52:36.453Z nl=1 -->
 
 ```c
-typedef struct {...} OH_VBucket
+typedef struct OH_VBucket {...} OH_VBucket
 ```
 
 ## Overview
@@ -70,6 +70,10 @@ Puts a char* value into the **OH_VBucket** object in the given column.
 | ---- | ------------------------------------------ |
 | int  | Result code.<br>Returns **RDB_OK** if the operation is successful.<br>Returns **RDB_E_INVALID_ARGS** if the parameter is invalid. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode). |
 
+**See also**
+
+[OH_VBucket](capi-rdb-oh-vbucket.md)
+
 ### putInt64()
 
 ```c
@@ -96,6 +100,10 @@ Puts an int64_t value into the **OH_VBucket** object in the given column.
 | ---- | ------------------------------------------ |
 | int  | Result code.<br>Returns **RDB_OK** if the operation is successful.<br>Returns **RDB_E_INVALID_ARGS** if the parameter is invalid. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode). |
 
+**See also**
+
+[OH_VBucket](capi-rdb-oh-vbucket.md)
+
 ### putReal()
 
 ```c
@@ -121,6 +129,10 @@ Puts a double value into the **OH_VBucket** object in the given column.
 | Type| Description                                      |
 | ---- | ------------------------------------------ |
 | int  | Result code.<br>Returns **RDB_OK** if the operation is successful.<br>Returns **RDB_E_INVALID_ARGS** if the parameter is invalid. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode). |
+
+**See also**
+
+[OH_VBucket](capi-rdb-oh-vbucket.md)
 
 ### putBlob()
 
@@ -149,6 +161,10 @@ Puts a const uint8_t * value into the **OH_VBucket** object in the given column.
 | ---- | ------------------------------------------ |
 | int  | Result code.<br>**RDB_OK**: success.<br>**RDB_E_INVALID_ARGS**: invalid parameter. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode). |
 
+**See also**
+
+[OH_VBucket](capi-rdb-oh-vbucket.md)
+
 ### putNull()
 
 ```c
@@ -174,6 +190,10 @@ Puts a null value into the **OH_VBucket** object in the given column.
 | ---- | ------------------------------------------ |
 | int  | Result code.<br>**RDB_OK** indicates success.<br>**RDB_E_INVALID_ARGS** indicates invalid parameters. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode). |
 
+**See also**
+
+[OH_VBucket](capi-rdb-oh-vbucket.md)
+
 ### clear()
 
 ```c
@@ -198,6 +218,10 @@ Clears the OH_VBucket object.
 | ---- | ------------------------------------------ |
 | int  | Result code.<br>**RDB_OK**: success.<br>**RDB_E_INVALID_ARGS**: invalid parameter. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode). |
 
+**See also**
+
+[OH_VBucket](capi-rdb-oh-vbucket.md)
+
 ### destroy()
 
 ```c
@@ -221,4 +245,8 @@ Destroys the **OH_VBucket** object and reclaims the memory occupied by the objec
 | Type| Description                                      |
 | ---- | ------------------------------------------ |
 | int  | Whether the operation is successful. If an error occurs, returns the corresponding error code.<br>**RDB_OK** indicates success.<br>**RDB_E_INVALID_ARGS** indicates invalid parameters. For details, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode). |
+
+**See also**
+
+[OH_VBucket](capi-rdb-oh-vbucket.md)
 

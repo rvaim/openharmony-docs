@@ -1133,7 +1133,7 @@ struct Parent {
 
   build() {
     Column() {
-      // @Provider prohibits localization from the parent component. To work around this, you can use @Param to receive the initial value and then assign it to @Provider.
+      // @Provider prohibits initialization from the parent component. To work around this, you can use @Param to receive the initial value and then assign it to @Provider.
       Child({ initialValue: this.parentValue })
     }
     .width('100%')

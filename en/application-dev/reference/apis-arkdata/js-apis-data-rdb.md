@@ -5,7 +5,7 @@
 <!--Designer: @htt1997-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=029faf77717c006c0930e3ea79aaa82a0e15bd61 translatedAt=2026-11-16T02:10:51.491Z pushedAt=2026-11-20T07:27:53.963Z nl=1 -->
+<!-- md-trans-meta sourceCommit=0487c26175affbbc05fa61d13c8d73199c9b2e3a translatedAt=2026-12-15T12:56:10.123Z pushedAt=2026-12-16T07:52:36.517Z nl=1 -->
 
 The relational database (RDB) manages data based on relational models. With the underlying SQLite database, the RDB provides a complete mechanism for managing local databases. To satisfy different needs in complicated scenarios, the RDB offers a series of methods for performing operations such as adding, deleting, modifying, and querying data, and supports direct execution of SQL statements. The worker threads are not supported.
 
@@ -347,9 +347,9 @@ inDevices(devices: Array&lt;string&gt;): RdbPredicates
 
 Creates an **RdbPredicates** object to specify the remote devices to connect on the network during distributed database sync.
 
-> **NOTE**<br/>
+> **NOTE**
 >
-> The value of **devices** can be obtained by using <!--RP2-->[deviceManager.getTrustedDeviceListSync](../apis-distributedservice-kit/js-apis-device-manager-sys.md#gettrusteddevicelistsync). <!--RP2End-->The APIs of the **deviceManager** module are system interfaces and available only to system applications.
+> The devices are obtained by calling the **deviceManager.getTrustedDeviceListSync** method. The APIs of the **deviceManager** module are all system APIs and are available only to system applications.
 
 **System capability**: SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -381,9 +381,9 @@ deviceManager.createDeviceManager("com.example.appdatamgrverify", (err: Business
   }
   dmInstance = manager;
   devices = dmInstance.getTrustedDeviceListSync();
-  for (let i = 0; i < devices.length; i++) {
-    deviceIds[i] = devices[i].deviceId;
-  }
+  devices.forEach((item) => {
+    deviceIds.push(item.deviceId);
+  });
 })
 
 let predicates = new data_rdb.RdbPredicates("EMPLOYEE");
@@ -1948,9 +1948,9 @@ obtainDistributedTableName(device: string, table: string, callback: AsyncCallbac
 
 Obtains the distributed table name of a remote device based on the local table name of the device. The distributed table name is required when the RDB store of a remote device is queried. This API uses an asynchronous callback to return the result.
 
-> **NOTE**<br/>
+> **NOTE**
 >
-> The value of **device** can be obtained by <!--RP1-->[deviceManager.getTrustedDeviceListSync](../apis-distributedservice-kit/js-apis-device-manager-sys.md#gettrusteddevicelistsync). <!--RP1End-->The APIs of the **deviceManager** module are system interfaces and available only to system applications.
+> The **device** is obtained by calling the **deviceManager.getTrustedDeviceListSync** method. The APIs of the **deviceManager** module are all system APIs and are available only to system applications.
 
 **Required permissions**: ohos.permission.DISTRIBUTED_DATASYNC
 
@@ -1996,9 +1996,9 @@ rdbStore.obtainDistributedTableName(deviceId, "EMPLOYEE", (err: BusinessError, t
 
 Obtains the distributed table name of a remote device based on the local table name of the device. The distributed table name is required when the RDB store of a remote device is queried. This API uses a promise to return the result.
 
-> **NOTE**<br/>
+> **NOTE**
 >
-> The value of **device** can be obtained by <!--RP1-->[deviceManager.getTrustedDeviceListSync](../apis-distributedservice-kit/js-apis-device-manager-sys.md#gettrusteddevicelistsync). <!--RP1End-->The APIs of the **deviceManager** module are system interfaces and available only to system applications.
+> The **device** is obtained by calling the **deviceManager.getTrustedDeviceListSync** method. The APIs of the **deviceManager** module are all system APIs and are available only to system applications.
 
 **Required permissions**: ohos.permission.DISTRIBUTED_DATASYNC
 
@@ -2074,9 +2074,9 @@ deviceManager.createDeviceManager("com.example.appdatamgrverify", (err: Business
   }
   dmInstance = manager;
   let devices: Array<string> = dmInstance.getTrustedDeviceListSync();
-  for (let i = 0; i < devices.length; i++) {
-    let deviceIds: Array<string> = devices[i].deviceId;
-  }
+  devices.forEach((item) => {
+    let deviceIds: Array<string> = item.deviceId;
+  });
 })
 
 let predicates = new data_rdb.RdbPredicates('EMPLOYEE')
@@ -2087,9 +2087,9 @@ rdbStore.sync(data_rdb.SyncMode.SYNC_MODE_PUSH, predicates, (err: BusinessError,
     return
   }
   console.info('Sync done.')
-  for (let i = 0; i < result.length; i++) {
-    console.info('device=' + result[i][0] + ' status=' + result[i][1])
-  }
+  result.forEach((item) => {
+    console.info('device=' + item[0] + ' status=' + item[1])
+  })
 })
 ```
 
@@ -2130,9 +2130,9 @@ deviceManager.createDeviceManager("com.example.appdatamgrverify", (err: Business
   }
   dmInstance = manager;
   let devices: Array<string> = dmInstance.getTrustedDeviceListSync();
-  for (let i = 0; i < devices.length; i++) {
-    let deviceIds: Array<string> = devices[i].deviceId;
-  }
+  devices.forEach((item) => {
+    let deviceIds: Array<string> = item.deviceId;
+  });
 })
 
 let predicates = new data_rdb.RdbPredicates('EMPLOYEE')
@@ -2140,9 +2140,9 @@ predicates.inDevices(deviceIds)
 let promise: void = rdbStore.sync(data_rdb.SyncMode.SYNC_MODE_PUSH, predicates)
 promise.then((result: void) =>{
   console.info('Sync done.')
-  for (let i = 0; i < result.length; i++) {
-    console.info('device=' + result[i][0] + ' status=' + result[i][1])
-  }
+  result.forEach((item) => {
+    console.info('device=' + item[0] + ' status=' + item[1])
+  })
 }).catch((err: BusinessError) => {
   console.error('Sync failed')
 })
@@ -2171,9 +2171,9 @@ let devices: Array<string>;
 
 try {
   rdbStore.on('dataChange', data_rdb.SubscribeType.SUBSCRIBE_TYPE_REMOTE, (storeObserver: Array<string>) => {
-    for (let i = 0; i < devices.length; i++) {
-      console.info('device=' + devices[i] + ' data changed')
-    }
+    devices.forEach((device) => {
+      console.info('device=' + device + ' data changed')
+    })
   })
 } catch (err) {
   console.error('Register observer failed')
@@ -2203,9 +2203,9 @@ let devices: Array<string>;
 
 try {
   rdbStore.off('dataChange', data_rdb.SubscribeType.SUBSCRIBE_TYPE_REMOTE, (storeObserver: Array<string>) => {
-    for (let i = 0; i < devices.length; i++) {
-      console.info('device=' + devices[i] + ' data changed')
-    }
+    devices.forEach((device) => {
+      console.info('device=' + device + ' data changed')
+    })
   })
 } catch (err) {
   console.error('Unregister observer failed')

@@ -5,7 +5,7 @@
 <!--Designer: @dutie123-->
 <!--Tester: @fredyuan0912-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=e2e8608c64e606248f00eb66f3b2d4805fae44da translatedAt=2026-08-29T09:32:48.237Z pushedAt=2026-08-31T12:25:33.368Z -->
+<!-- md-trans-meta sourceCommit=27399daffad9cc618af8a7ae1576a7b6ebf3b163 translatedAt=2026-12-21T09:44:05.775Z pushedAt=2026-12-22T07:10:59.183Z nl=1 -->
 
 The **Inspector** module provides APIs for registering the component layout and drawing completion callbacks. By registering callbacks, you can receive notifications in a timely manner after component layout or drawing is complete. It is suitable for scenarios where custom logic needs to be executed after component layout or drawing is complete, helping you precisely control the component rendering timing.
 
@@ -26,10 +26,10 @@ import { inspector } from '@kit.ArkUI';
 
 createComponentObserver(id: string): ComponentObserver
 
-Binds to the specified component and returns the corresponding observation handle.
+Binds to the specified component and returns the corresponding observer handle.
 
 > **NOTE**
->
+> 
 > - This API is supported since API version 10 and deprecated since API version 18. You are advised to use [getUIInspector](arkts-apis-uicontext-uicontext.md#getuiinspector) in [UIContext](arkts-apis-uicontext-uicontext.md) to obtain a [UIInspector](arkts-apis-uicontext-uiinspector.md) instance, and then call the replacement method [createComponentObserver](arkts-apis-uicontext-uiinspector.md#createcomponentobserver) through this instance.
 >
 > - Since API version 10, you can use [getUIInspector](arkts-apis-uicontext-uicontext.md#getuiinspector) in [UIContext](arkts-apis-uicontext-uicontext.md) to obtain the [UIInspector](arkts-apis-uicontext-uiinspector.md) object associated with the current UI context.
@@ -40,19 +40,19 @@ Binds to the specified component and returns the corresponding observation handl
 
 **Model restriction**: This API can be used only in the stage model.
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description      |
 | ------ | ------ | ---- | ---------- |
 | id     | string | Yes  | ID of the target component, set using the universal attributes [id](./arkui-ts/ts-universal-attributes-component-id.md#id) or [key](./arkui-ts/ts-universal-attributes-component-id.md#key12).|
 
-**Return value**
+**Return value** 
 
 | Type             | Description                                            |
 | ----------------- | ------------------------------------------------ |
 |[ComponentObserver](#componentobserver)| Component observer handle, which is used to register and unregister callbacks.|
 
-**Example**
+**Example** 
 
 ```ts
 let listener: inspector.ComponentObserver = inspector.createComponentObserver('COMPONENT_ID'); // Listen for callback events for the component whose ID is COMPONENT_ID.
@@ -93,7 +93,7 @@ Unregisters the layout completion callback through this handle. This callback wi
 
 **Model restriction**: This API can be used only in the stage model.
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type  | Mandatory| Description|
 | -------- | ------ | ---- | -------------------------------------------- |
@@ -112,7 +112,7 @@ Registers a drawing completion callback through this handle. This callback is tr
 
 **Model restriction**: This API can be used only in the stage model.
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type  | Mandatory| Description                                                        |
 | -------- | ------ | ---- | ------------------------------------------------------------ |
@@ -131,7 +131,7 @@ Unregisters the drawing completion callback through this handle. This callback w
 
 **Model restriction**: This API can be used only in the stage model.
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type  | Mandatory| Description                                                        |
 | -------- | ------ | ---- | ------------------------------------------------------------ |
@@ -150,7 +150,7 @@ Registers a child component drawing completion callback through [ComponentObserv
 
 **Model restriction**: This API can be used only in the stage model.
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type  | Mandatory| Description                                                        |
 | -------- | ------ | ---- | ------------------------------------------------------------ |
@@ -169,7 +169,7 @@ Unregisters the child component drawing completion callback through this handle.
 
 **Model restriction**: This API can be used only in the stage model.
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type  | Mandatory| Description                                                        |
 | -------- | ------ | ---- | ------------------------------------------------------------ |
@@ -190,7 +190,7 @@ With the node where the event callback is currently registered being used as the
 
 **Model restriction**: This API can be used only in the stage model.
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type  | Mandatory| Description                                                        |
 | -------- | ------ | ---- | ------------------------------------------------------------ |
@@ -210,7 +210,7 @@ To stop triggering a specific callback after the child component layout is compl
 
 **Model restriction**: This API can be used only in the stage model.
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type  | Mandatory| Description                                                        |
 | -------- | ------ | ---- | ------------------------------------------------------------ |
@@ -360,7 +360,7 @@ To stop triggering a specific callback after the child component drawing is comp
 
 | Name  | Type  | Mandatory| Description                                                        |
 | -------- | ------ | ---- | ------------------------------------------------------------ |
-| callback | [Callback](./arkui-ts/ts-types.md#callback12)\<number[]\> | No | Callback to unregister. If this parameter is not specified, all callbacks under this handle are unregistered. The callback must be the same object as the one registered with the [onDrawChildren](#ondrawchildren24) API to successfully unregister. |
+| callback | [Callback](./arkui-ts/ts-types.md#callback12)\<number[]\>   | No   | Callback to unregister. If this parameter is not specified, all callbacks under this handle are unregistered. The callback must be the same object as the one registered with the [onDrawChildren()](#ondrawchildren24) API to successfully unregister. |
 
 **Example**
 

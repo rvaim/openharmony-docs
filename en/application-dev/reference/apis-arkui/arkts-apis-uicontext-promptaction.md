@@ -1,11 +1,11 @@
 # Class (PromptAction)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @houguobiao-->
-<!--Designer: @houguobiao-->
+<!--Owner: @sun-xinyan-->
+<!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=e4d286174e939daeb23eeb0e650aade57c2fa085 translatedAt=2026-11-02T12:49:24.665Z pushedAt=2026-11-06T10:48:30.150Z nl=1 -->
+<!-- md-trans-meta sourceCommit=88b8494e0f7ba14695eced810785ed30a3a76d32 translatedAt=2026-12-15T01:19:48.789Z pushedAt=2026-12-15T08:49:39.380Z nl=1 -->
 
 Provides APIs to create and display toasts, dialog boxes, action menus, and custom popups.
 

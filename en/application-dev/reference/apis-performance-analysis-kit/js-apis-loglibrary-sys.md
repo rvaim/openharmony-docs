@@ -39,7 +39,7 @@ Defines a **LogEntry** object.
 
 list(logType: string): LogEntry[]
 
-Obtains the list of log files of the specified type in synchronous mode. This API accepts objects of the string type as input parameters and returns a list log files of the specified type.
+Obtains the list of log files of the specified type in synchronous mode. This API accepts objects of the string type as input parameters and returns a list of log files of the specified type.
 
 Usage scenario: The application needs to obtain the list of log files of a specific type during problem locating or log analysis. After the list is obtained, it can be used with APIs such as copy, move, and remove to perform log operations, such as log archiving and cleanup.
 

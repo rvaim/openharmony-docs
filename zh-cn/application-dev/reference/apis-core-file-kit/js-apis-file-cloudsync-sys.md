@@ -1536,7 +1536,7 @@ startOptimizeSpace的使用和stopOptimizeSpace方法调用一一对应，重复
 | ---------------------------- | ---------- |
 | 201 | Permission verification failed, usually the result returned by VerifyAccessToken. |
 | 202 | Permission verification failed, application which is not a system application uses system API. |
-| 401 | The input parameter is invalid. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 13600001  | IPC error. |
 | 22400005  | Inner error. |
 | 22400006  | The same task is already in progress. |
@@ -1699,3 +1699,17 @@ cloudSync.stopOptimizeSpace();   // 停止空间优化
 | ----- |  ---- |  ---- |
 | RESPONSE_TIME_OUT |  9 | 云服务超时。<br>**起始版本**：26.0.0 |
 | UNKNOWN_ERROR |  10 | 未知错误。<br>**起始版本**：26.0.0 |
+
+## State<sup>11+</sup>
+
+云文件下载状态，为枚举类型。
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.FileManagement.DistributedFileService.CloudSync.Core
+
+**系统接口**：此接口为系统接口。
+
+| 名称 |  值 |  说明 |
+| ----- |  ---- |  ---- |
+| MISSING |  4 | 云文件下载任务缺失。<br>**起始版本**：26.0.0 |

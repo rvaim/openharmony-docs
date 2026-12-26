@@ -258,7 +258,7 @@ Related instructions in the bytecode:
 
 **Shared Lexical Environments**
 
-Shared lexical environments are a special type of lexical environment Unlike regular lexical environments, each lexical variable in a shared lexical environment is a [Sendable object](arkts-sendable.md). The ArkCompiler uses shared lexical environments to enable sharing of lexical variables across multiple threads.
+Shared lexical environments are a special type of lexical environment. Unlike regular lexical environments, each lexical variable in a shared lexical environment is a [Sendable object](arkts-sendable.md). The ArkCompiler uses shared lexical environments to enable sharing of lexical variables across multiple threads.
 
 Example:
 <!-- @[shared_Lexical](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSCompilationToolchain/ArkBytecode/FundamentalsAndNamingConventions/entry/src/main/ets/pages/Index.ets) -->
@@ -704,10 +704,10 @@ For example, consider the instruction *defineclasswithbuffer RR, @AAAA, @BBBB, +
 |  0x11fd   |  PREF_IMM16   |  wide.ldexternalmodulevar +AAAA   |  A: slot number   |  Stores the external module variable of slot A in the acc.|
 |  0x12fb   |  PREF_IMM16_IMM16 |  callruntime.wideldsendablevar +AAAA +BBBB    |  A: shared lexical environment level<br>B: slot number|  Stores the value of slot B in the shared lexical environment beyond A levels in the acc.  |
 |  0x12fc   |  (deprecated)  | - | - | Deprecated operation code.|
-|  0x12fd   |  PREF_IMM16   |  wide.ldpatchvar +AAAA    |  A: slot number of the patch variable   |  Loads the patch variable of slot A to the acc.<br>This instruction is used only build scenarios under the patch mode.|
+|  0x12fd   |  PREF_IMM16   |  wide.ldpatchvar +AAAA    |  A: slot number of the patch variable   |  Loads the patch variable of slot A to the acc.<br>This instruction is used only in build scenarios under the patch mode.|
 |  0x13fb   |  PREF_IMM8    |  callruntime.istrue +RR   |   Default input parameter: acc: operand<br>R: 8-bit reserved number used in Ark runtime|  Calculates `acc == true` and stores the result in the acc.  |
 |  0x13fc   |  (deprecated)  | - | - | Deprecated operation code.|
-|  0x13fd   |  PREF_IMM16   |  wide.stpatchvar +AAAA    |  Default input parameter: acc: value<br>A: slot number of the patch variable  |  Stores the value in the acc to the patch variable of slot A.<br>This instruction is used only build scenarios under the patch mode.|
+|  0x13fd   |  PREF_IMM16   |  wide.stpatchvar +AAAA    |  Default input parameter: acc: value<br>A: slot number of the patch variable  |  Stores the value in the acc to the patch variable of slot A.<br>This instruction is used only in build scenarios under the patch mode.|
 |  0x14fb   |  PREF_IMM8    |  callruntime.isfalse +RR  |   Default input parameter: acc: operand<br>R: 8-bit reserved number used in Ark runtime|  Calculates `acc == false` and stores the result in the acc.  |
 |  0x15fb   |  PREF_IMM8    |  callruntime.ldlazymodulevar +AA  |  A: slot number   |   Stores the external module variable of slot A in the acc. This instruction applies only to module variables imported using [lazy import](arkts-lazy-import.md).  |
 |  0x16fb   |  PREF_IMM16   |  callruntime.wideldlazymodulevar +AAAA    |  A: slot number   |   Stores the external module variable of slot A in the acc. This instruction applies only to module variables imported using lazy import.  |

@@ -113,7 +113,7 @@ struct BuilderSample {
 >
 > 从API版本26.1.0开始，\@Builder支持传入[BuilderDecoratorConfig](../../reference/apis-arkui/arkui-ts/ts-universal-builder-dynamic.md#builderdecoratorconfig)配置项。
 
-传入配置项的\@Builder可以将\@Builder函数声明为占位构建函数，用于在可滚动组件（如[Grid](../../reference/apis-arkui/arkui-ts/ts-container-grid.md)、[List](../../reference/apis-arkui/arkui-ts/ts-container-list.md)、[WaterFlow](../../reference/apis-arkui/arkui-ts/ts-container-waterflow.md)）创建真实列表项期间展示占位内容：可滚动组件先渲染占位内容，真实列表项创建完成后再替换占位内容。占位构建函数需经[wrapBuilder](../../reference/apis-arkui/arkui-ts/ts-universal-wrapBuilder.md#wrapbuilder)包装后，通过`placeholderRegister`的`register`方法注册，并通过可滚动组件的`scrollPlaceholder`属性引用。
+传入配置项的\@Builder可以将\@Builder函数声明为占位构建函数，用于在可滚动组件（如[Grid](../../reference/apis-arkui/arkui-ts/ts-container-grid.md)、[List](../../reference/apis-arkui/arkui-ts/ts-container-list.md)、[WaterFlow](../../reference/apis-arkui/arkui-ts/ts-container-waterflow.md)）创建真实列表项期间展示占位内容：可滚动组件先渲染占位内容，真实列表项创建完成后再替换占位内容。占位构建函数需经[wrapBuilder()](../../reference/apis-arkui/arkui-ts/ts-universal-wrapBuilder.md#wrapbuilder)包装后，通过`placeholderRegister`的`register()`方法注册，并通过可滚动组件的`scrollPlaceholder()`属性引用。
 
 示例：
 
@@ -218,7 +218,7 @@ struct BuilderPlaceholderList {
 
 - 按回调传递和按引用传递时，支持\@Builder函数内UI组件刷新。按引用传递只在传入一个参数且该参数直接传入对象字面量时生效，有多个参数时不支持@Builder函数内UI组件刷新。
 
-- 按引用传递时，在@Builder函数中不能修改参数的属性，但使用`UIUtils.makeBinding`并传入写回调时，开发者可以在@Builder函数内修改属性，并同步到调用@Builder的组件中。
+- 按引用传递时，在@Builder函数中不能修改参数的属性，但使用`UIUtils.makeBinding()`并传入写回调时，开发者可以在@Builder函数内修改属性，并同步到调用@Builder的组件中。
 
 ### 按回调传递参数
 
@@ -350,7 +350,7 @@ struct ParameterValue {
 
 ### 自定义组件内使用自定义构建函数
 
-创建私有的`@Builder`函数，在`Column`中使用`this.builder()`调用。通过[`aboutToAppear`](../../reference/apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttoappear)生命周期函数和按钮的点击事件更新`builderValue`，实现UI的动态渲染。
+创建私有的`@Builder`函数，在`Column`中使用`this.builder()`调用。通过[`aboutToAppear()`](../../reference/apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttoappear)生命周期函数和按钮的点击事件更新`builderValue`，实现UI的动态渲染。
 
 <!-- @[using_custom_builder_function_in_custom_component](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/BuilderComponent/entry/src/main/ets/pages/InCustomComponent.ets) --> 
 

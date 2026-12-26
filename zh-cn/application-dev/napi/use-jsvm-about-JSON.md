@@ -33,7 +33,7 @@ status: active
 
 JSVM-API接口开发流程参考[使用JSVM-API实现JS与C/C++语言交互开发流程](use-jsvm-process.md)，本文仅展示接口对应的C++相关代码。
 
-### OH_JSVM_JsonParse & OH_JSVM_JsonStringify
+### OH_JSVM_JsonParse() & OH_JSVM_JsonStringify()
 
 解析JSON对象，并输出有效的解析结果。
 
@@ -52,7 +52,7 @@ static JSVM_Value JsonParseNumber(JSVM_Env env, JSVM_CallbackInfo info)
     JSVM_Value jsonObject = nullptr;
     // 调用OH_JSVM_JsonParse函数解析JSON数字，并将结果存储在JSON对象中
     JSVM_CALL(OH_JSVM_JsonParse(env, jsonString, &jsonObject));
-    double number = 0.0f;
+    double number = 0.0;
     JSVM_CALL(OH_JSVM_GetValueDouble(env, jsonObject, &number));
     OH_LOG_INFO(LOG_APP, "Test JSVM jsonParseNumber: %{public}f", number);
     return nullptr;
@@ -99,7 +99,7 @@ static const char *STR_TASK = R"JS(jsonParseNumber();jsonParseObject();)JS";
 ```
 
 ### 预期结果：
-``` C++
+```txt
 Test JSVM jsonParseNumber: 10.555000
 
 Test JSVM jsonParseObject: {"first":"one","second":"two","third":"three"}

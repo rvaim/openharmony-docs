@@ -28,7 +28,7 @@ MDNS管理的典型场景有：
 ## 管理本地服务
 
 1. 设备连接Wi-Fi。
-2. 从@kit.NetworkKit里导入mdns、错误码、以及[common](../reference/apis-ability-kit/js-apis-app-ability-common.md)命名空间。
+2. 导入mdns、错误码、以及[common](../reference/apis-ability-kit/js-apis-app-ability-common.md)命名空间。
 
    <!-- @[MDNS_case_module_import](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/NetWork_Kit/NetWorkKit_Datatransmission/MDNS_case/entry/src/main/ets/pages/Index.ets) -->
    
@@ -39,7 +39,7 @@ MDNS管理的典型场景有：
    import { common } from '@kit.AbilityKit';
    import { hilog } from '@kit.PerformanceAnalysisKit';
    ```
-3. 调用[addLocalService](../reference/apis-network-kit/js-apis-net-mdns.md#mdnsaddlocalservice-1)方法，添加本地服务。
+3. 调用[addLocalService()](../reference/apis-network-kit/js-apis-net-mdns.md#mdnsaddlocalservice-1)方法，添加本地服务。
 
    <!-- @[MDNS_add_local_service](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/NetWork_Kit/NetWorkKit_Datatransmission/MDNS_case/entry/src/main/ets/pages/Index.ets) -->
    
@@ -64,7 +64,7 @@ MDNS管理的典型场景有：
      // ...
    ```
 
-4. 通过[resolveLocalService](../reference/apis-network-kit/js-apis-net-mdns.md#mdnsresolvelocalservice-1)方法，解析本地网络的IP地址（非必要，根据需求使用）。
+4. 通过[resolveLocalService()](../reference/apis-network-kit/js-apis-net-mdns.md#mdnsresolvelocalservice-1)方法，解析本地网络的IP地址（非必要，根据需求使用）。
    
    <!-- @[MDNS_resolve_local_service](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/NetWork_Kit/NetWorkKit_Datatransmission/MDNS_case/entry/src/main/ets/pages/Index.ets) -->
    
@@ -76,7 +76,7 @@ MDNS管理的典型场景有：
    })
    ```
 
-5. 通过[removeLocalService](../reference/apis-network-kit/js-apis-net-mdns.md#mdnsremovelocalservice-1)方法，移除本地服务。
+5. 通过[removeLocalService()](../reference/apis-network-kit/js-apis-net-mdns.md#mdnsremovelocalservice-1)方法，移除本地服务。
 
    <!-- @[MDNS_remove_local_service](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/NetWork_Kit/NetWorkKit_Datatransmission/MDNS_case/entry/src/main/ets/pages/Index.ets) -->
    

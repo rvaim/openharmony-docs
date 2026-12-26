@@ -80,7 +80,7 @@ on(type: BundleChangedEvent, callback: Callback\<BundleChangedInfo>): void
 | -------- | --------------------------------------|
 | 201 | Verify permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 
 **示例：**
 
@@ -127,7 +127,7 @@ off(type: BundleChangedEvent, callback?: Callback\<BundleChangedInfo>): void
 | -------- | --------------------------------------|
 | 201 | Verify permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 
 **示例：**
 

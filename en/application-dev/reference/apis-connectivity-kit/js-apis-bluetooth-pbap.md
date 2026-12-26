@@ -6,7 +6,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=bc6d6174dfafa4e39d4ca888b49ecfb5d9f28c3a translatedAt=2026-09-15T02:53:09.562Z pushedAt=2026-09-16T09:14:13.930Z -->
+<!-- md-trans-meta sourceCommit=ea78c82024f7639bbbf160dc2e6fc09ba1843b7e translatedAt=2026-12-15T01:47:46.654Z pushedAt=2026-12-18T02:16:48.027Z nl=1 -->
 
 This module implements phone book access capabilities based on the [Phone Book Access Profile (PBAP)](../../connectivity/bluetooth/terminology.md#pbap). It allows you to create a [PSE](../../connectivity/bluetooth/terminology.md#pse) server instance and obtain the connection status of the Bluetooth phonebook service between devices. This module is applicable to scenarios where the local device functions as a PSE to provide phonebook access services for external devices. It helps you quickly implement Bluetooth phonebook sharing and connection management.
 
@@ -28,9 +28,9 @@ type BaseProfile = baseProfile.BaseProfile
 
 **System capability**: SystemCapability.Communication.Bluetooth.Core
 
-| Type                           | Description        |
+| Type                            | Description         |
 | ----------------------------- | ---------- |
-| [baseProfile.BaseProfile](js-apis-bluetooth-baseProfile.md#baseprofile) | **BaseProfile** API definition.|
+| [baseProfile.BaseProfile](js-apis-bluetooth-baseProfile.md#baseprofile) | **BaseProfile** API definition. |
 
 ## pbap.createPbapServerProfile
 
@@ -42,15 +42,15 @@ Creates a [PSE](../../connectivity/bluetooth/terminology.md#pse) instance. Throu
 
 **Return value**
 
-| Type                           | Description        |
+| Type                            | Description         |
 | ----------------------------- | ---------- |
-|PbapServerProfile | PSE instance.<br>- The class is inherited from [BaseProfile](#baseprofile). Therefore, you can use the APIs in its parent class.<br>- The counterpart of the PSE role is the [PCE](../../connectivity/bluetooth/terminology.md#pce) role. |
+|PbapServerProfile | PSE instance.<br>- The **PbapServerProfile** class is inherited from [BaseProfile](#baseprofile). Therefore, you can use the APIs in its parent class.<br>- The counterpart of the PSE role is the [PCE](../../connectivity/bluetooth/terminology.md#pce) role. |
 
 **Error codes**
 
-For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoothManager.md).
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | ---------------------------- |
 |401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
 |801 | Capability not supported.          |
@@ -73,28 +73,27 @@ try {
 
 createPbapClientProfile(): PbapClientProfile
 
-Creates a [PCE](../../connectivity/bluetooth/terminology.md#pce) instance. Through this instance, you can use the local device as the PCE and implement functions such as obtaining the phone book synchronization state and subscribing to phone book synchronization state change events. Typical use scenarios include the Bluetooth car kit accessing the phone book of a mobile phone as the PCE and cross-device contacts synchronization.
+Creates a [PCE](../../connectivity/bluetooth/terminology.md#pce) instance in the Phone Book Access Protocol. Through this instance, the local device can act as a PCE device and use the APIs provided, such as obtaining the phone book synchronization status and subscribing to phone book synchronization status change events. Typical use scenarios include an in-vehicle Bluetooth system acting as a PCE to access the phone book on a mobile device, cross-device contact synchronization, etc.
 
 **Since:** 26.0.1
 
 **System capability**: SystemCapability.Communication.Bluetooth.Core
 
-**Model restriction:** This API can be used only in the stage model.
+**Model restriction**: This API can be used only in the stage model.
 
 **Return value**
 
-| Type                           | Description        |
+| Type                            | Description         |
 | ----------------------------- | ---------- |
-|PbapClientProfile | PCE instance.<br>- The class is inherited from [BaseProfile](#baseprofile). Therefore, you can use the APIs in its parent class.<br>- The counterpart of the PCE role is the [PSE](../../connectivity/bluetooth/terminology.md#pse) role. |
+|PbapClientProfile | PCE instance.<br>- This class inherits from [BaseProfile](#baseprofile). Therefore, methods from its parent class can be used.<br>- The counterpart of the PCE role is the [PSE](../../connectivity/bluetooth/terminology.md#pse) role. |
 
 **Error codes**
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | ---------------------------- |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.        |
 
 **Example**
 

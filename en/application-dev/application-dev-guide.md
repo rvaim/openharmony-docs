@@ -12,7 +12,7 @@ In this part, you will learn the application package structure, resource file us
 
 ## Development
 
-You can refer to development guidances of key features in the application framework, application service, system, multimedia, and graphics fields.
+You can refer to development guidance of key features in the application framework, application service, system, multimedia, and graphics fields.
 
 
 - Open kit capabilities related to the application framework: Ability Kit, ArkUI, and more

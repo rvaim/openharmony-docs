@@ -5,7 +5,7 @@
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=3b17ae247298f1cf952b1cbdcb60f1ff0e80beac translatedAt=2026-11-02T12:35:26.958Z pushedAt=2026-11-05T02:55:42.722Z nl=1 -->
+<!-- md-trans-meta sourceCommit=0bd31f970e01071c145da3999973e5a7342949bd translatedAt=2026-12-15T01:16:17.237Z pushedAt=2026-12-15T08:18:30.292Z nl=1 -->
 
 Smart gesture back action handling. Inherits from [BaseGestureHandlingProposal](arkts-apis-uicontext-basegesturehandlingproposal.md). When dynamically customizing smart gesture behavior through the [registerMonitor](./arkts-apis-uicontext-smartgesturecontroller.md#registermonitor) API, setting **selectedProposal** of the return value [Class (GestureHandlingResolution)](./arkts-apis-uicontext-gesturehandlingresolution.md) to an object of this type navigates back to the previous page.
 
@@ -33,8 +33,7 @@ This example implements customizing the smart gesture action handling as smart g
 import {
   BackPressActionProposal,
   BaseGestureHandlingProposal,
-  GestureHandlingResolution,
-  GestureShortcut,
+  GestureHandlingResolution
 } from '@kit.ArkUI';
 
 @Entry

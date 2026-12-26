@@ -126,10 +126,10 @@ export struct SpringCurve {
     // Replace $r('app.string.springCurve_text2') with the actual resource file. In this example, the value in the resource file is "Responsive spring curve."
     new Spring('responsive' + '\n' + 'SpringMotion', $r('app.string.springCurve_text2'),
       curves.responsiveSpringMotion(1, 0.25)),
-    // Replace $r('app.string.springCurve_text3') with the actual resource file. In this example, the value in the resource file is "Initial velocity: 10; quality: 1; stiffness: 228; damping: 30."
+    // Replace $r('app.string.springCurve_text3') with the actual resource file. In this example, the value in the resource file is "Initial velocity: 10; mass: 1; stiffness: 228; damping: 30."
     new Spring('interpolating' + '\n' + 'Spring', $r('app.string.springCurve_text3'),
       curves.interpolatingSpring(10, 1, 228, 30)),
-    // Replace $r('app.string.springCurve_text3') with the actual resource file. In this example, the value in the resource file is "Initial velocity: 10; quality: 1; stiffness: 228; damping: 30."
+    // Replace $r('app.string.springCurve_text3') with the actual resource file. In this example, the value in the resource file is "Initial velocity: 10; mass: 1; stiffness: 228; damping: 30."
     new Spring('springCurve', $r('app.string.springCurve_text3'),
       curves.springCurve(10, 1, 228, 30))
   ];

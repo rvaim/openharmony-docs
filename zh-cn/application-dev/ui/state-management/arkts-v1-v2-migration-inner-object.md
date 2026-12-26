@@ -11,8 +11,8 @@
 
 | V1装饰器名称/场景 | V2装饰器名称 |
 | -------- | -------- |
-| 滚动组件场景 | [makeObserved](./arkts-new-makeObserved.md) |
-| [Modifier](../arkts-user-defined-modifier.md) | [makeObserved](./arkts-new-makeObserved.md)、[\@ObservedV2](./arkts-new-observedV2-and-trace.md)、[\@Trace](./arkts-new-observedV2-and-trace.md) |
+| 滚动组件场景 | [makeObserved()](./arkts-new-makeObserved.md) |
+| [Modifier](../arkts-user-defined-modifier.md) | [makeObserved()](./arkts-new-makeObserved.md)、[\@ObservedV2](./arkts-new-observedV2-and-trace.md)、[\@Trace](./arkts-new-observedV2-and-trace.md) |
 
 
 ## 滚动组件
@@ -67,7 +67,7 @@ struct ListExample {
 
 V2：
 
-在状态管理V2中，[@Local](./arkts-new-local.md)只能观察本身的变化，无法观察第一层的变化，而由于ChildrenMainSize定义在List组件框架中，开发者无法使用[@Trace](./arkts-new-observedV2-and-trace.md)来标注ChildrenMainSize属性。可以使用[makeObserved](./arkts-new-makeObserved.md)替代。从API version 22开始，可以无需使用makeObserved，直接使用\@Local标注的ChildrenMainSize设置List的子组件在主轴方向的大小信息。
+在状态管理V2中，[@Local](./arkts-new-local.md)只能观察本身的变化，无法观察第一层的变化，而由于ChildrenMainSize定义在List组件框架中，开发者无法使用[@Trace](./arkts-new-observedV2-and-trace.md)来标注ChildrenMainSize属性。可以使用[makeObserved()](./arkts-new-makeObserved.md)替代。从API version 22开始，可以无需使用makeObserved()，直接使用\@Local标注的ChildrenMainSize设置List的子组件在主轴方向的大小信息。
 
 具体示例如下：
 
@@ -207,7 +207,7 @@ struct WaterFlowSample {
 
 V2：
 
-在状态管理V2中，[@Local](./arkts-new-local.md)只能观察本身的变化，无法观察第一层的变化，由于WaterFlowSections定义在框架中，开发者无法使用[@Trace](./arkts-new-observedV2-and-trace.md)标注其属性，此时可以使用[makeObserved](./arkts-new-makeObserved.md)替代。
+在状态管理V2中，[@Local](./arkts-new-local.md)只能观察本身的变化，无法观察第一层的变化，由于WaterFlowSections定义在框架中，开发者无法使用[@Trace](./arkts-new-observedV2-and-trace.md)标注其属性，此时可以使用[makeObserved()](./arkts-new-makeObserved.md)替代。
 
 具体示例如下：
 
@@ -297,7 +297,7 @@ struct WaterFlowSample {
 
 ### attributeModifier
 
-开发者可以通过[attributeModifier](../../reference/apis-arkui/arkui-ts/ts-universal-attributes-attribute-modifier.md#attributemodifier)动态设置组件的属性方法。
+开发者可以通过[attributeModifier()](../../reference/apis-arkui/arkui-ts/ts-universal-attributes-attribute-modifier.md#attributemodifier)动态设置组件的属性方法。
 
 V1：
 
@@ -344,7 +344,7 @@ struct AttributeDemo {
 
 V2：
 
-在状态管理V2中，[@Local](./arkts-new-local.md)只能观察本身的变化，无法观察第一层的变化，如果要观察attributeModifier的属性变化，可以使用[makeObserved](./arkts-new-makeObserved.md)替代。
+在状态管理V2中，[@Local](./arkts-new-local.md)只能观察本身的变化，无法观察第一层的变化，如果要观察attributeModifier的属性变化，可以使用[makeObserved()](./arkts-new-makeObserved.md)替代。
 
 具体示例如下：
 
@@ -464,7 +464,7 @@ struct Index {
 
 V2：
 
-在状态管理V2中，[@Local](./arkts-new-local.md)只能观察本身的变化，无法观察第一层的变化，又因为[自定义Modifier](../../reference/apis-arkui/arkui-ts/ts-universal-attributes-attribute-modifier.md#自定义modifier)在框架内是通过其属性触发刷新，此时可以使用[makeObserved](./arkts-new-makeObserved.md)替代。
+在状态管理V2中，[@Local](./arkts-new-local.md)只能观察本身的变化，无法观察第一层的变化，又因为[自定义Modifier](../../reference/apis-arkui/arkui-ts/ts-universal-attributes-attribute-modifier.md#自定义modifier)在框架内是通过其属性触发刷新，此时可以使用[makeObserved()](./arkts-new-makeObserved.md)替代。
 
 具体示例如下：
 
@@ -619,7 +619,7 @@ struct Index {
 
 V2：
 
-但在状态管理V2中，[@Local](./arkts-new-local.md)只能观察本身的变化，无法观察第一层的变化，此时可以使用[makeObserved](./arkts-new-makeObserved.md)替代。
+但在状态管理V2中，[@Local](./arkts-new-local.md)只能观察本身的变化，无法观察第一层的变化，此时可以使用[makeObserved()](./arkts-new-makeObserved.md)替代。
 
 具体示例如下：
 

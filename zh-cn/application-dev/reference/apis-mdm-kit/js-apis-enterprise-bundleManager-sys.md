@@ -14,7 +14,7 @@
 >
 > 本模块接口仅可在Stage模型下使用。
 >
-> 本模块接口仅对[MDM应用](../../mdm/mdm-kit-term.md#mdm应用)开放，需通过[enableAdmin](js-apis-enterprise-adminManager-sys.md#adminmanagerenableadmin-2)接口将设备管理应用激活后调用。
+> 本模块接口仅对[MDM应用](../../mdm/mdm-kit-term.md#mdm应用)开放，需通过[enableAdmin()](js-apis-enterprise-adminManager-sys.md#adminmanagerenableadmin-2)接口将设备管理应用激活后调用。
 > 
 > 当前页面仅包含本模块的系统接口，其他公开接口参见[@ohos.enterprise.bundleManager](js-apis-enterprise-bundleManager.md)。
 
@@ -32,7 +32,7 @@ addAllowedInstallBundles(admin: Want, appIds: Array\<string>, callback: AsyncCal
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [addAllowedInstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanageraddallowedinstallbundlessync)
+**替代接口：** [addAllowedInstallBundlesSync()](./js-apis-enterprise-bundleManager.md#bundlemanageraddallowedinstallbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
@@ -93,7 +93,7 @@ addAllowedInstallBundles(admin: Want, appIds: Array\<string>, userId: number, ca
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [addAllowedInstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanageraddallowedinstallbundlessync)
+**替代接口：** [addAllowedInstallBundlesSync()](./js-apis-enterprise-bundleManager.md#bundlemanageraddallowedinstallbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
@@ -155,7 +155,7 @@ addAllowedInstallBundles(admin: Want, appIds: Array\<string>, userId?: number): 
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [addAllowedInstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanageraddallowedinstallbundlessync)
+**替代接口：** [addAllowedInstallBundlesSync()](./js-apis-enterprise-bundleManager.md#bundlemanageraddallowedinstallbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
@@ -221,7 +221,7 @@ removeAllowedInstallBundles(admin: Want, appIds: Array\<string>, callback: Async
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [removeAllowedInstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanagerremoveallowedinstallbundlessync)
+**替代接口：** [removeAllowedInstallBundlesSync()](./js-apis-enterprise-bundleManager.md#bundlemanagerremoveallowedinstallbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
@@ -282,7 +282,7 @@ removeAllowedInstallBundles(admin: Want, appIds: Array\<string>, userId: number,
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [removeAllowedInstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanagerremoveallowedinstallbundlessync)
+**替代接口：** [removeAllowedInstallBundlesSync()](./js-apis-enterprise-bundleManager.md#bundlemanagerremoveallowedinstallbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
@@ -344,7 +344,7 @@ removeAllowedInstallBundles(admin: Want, appIds: Array\<string>, userId?: number
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [removeAllowedInstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanagerremoveallowedinstallbundlessync)
+**替代接口：** [removeAllowedInstallBundlesSync()](./js-apis-enterprise-bundleManager.md#bundlemanagerremoveallowedinstallbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
@@ -410,7 +410,7 @@ getAllowedInstallBundles(admin: Want, callback: AsyncCallback&lt;Array&lt;string
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getAllowedInstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanagergetallowedinstallbundlessync)
+**替代接口：** [getAllowedInstallBundlesSync()](./js-apis-enterprise-bundleManager.md#bundlemanagergetallowedinstallbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
@@ -468,7 +468,7 @@ getAllowedInstallBundles(admin: Want, userId: number, callback: AsyncCallback&lt
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getAllowedInstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanagergetallowedinstallbundlessync)
+**替代接口：** [getAllowedInstallBundlesSync()](./js-apis-enterprise-bundleManager.md#bundlemanagergetallowedinstallbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
@@ -527,7 +527,7 @@ getAllowedInstallBundles(admin: Want, userId?: number): Promise&lt;Array&lt;stri
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getAllowedInstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanagergetallowedinstallbundlessync)
+**替代接口：** [getAllowedInstallBundlesSync()](./js-apis-enterprise-bundleManager.md#bundlemanagergetallowedinstallbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
@@ -590,7 +590,7 @@ addDisallowedInstallBundles(admin: Want, appIds: Array\<string>, callback: Async
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [addDisallowedInstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanageradddisallowedinstallbundlessync)
+**替代接口：** [addDisallowedInstallBundlesSync()](./js-apis-enterprise-bundleManager.md#bundlemanageradddisallowedinstallbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
@@ -651,7 +651,7 @@ addDisallowedInstallBundles(admin: Want, appIds: Array\<string>, userId: number,
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [addDisallowedInstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanageradddisallowedinstallbundlessync)
+**替代接口：** [addDisallowedInstallBundlesSync()](./js-apis-enterprise-bundleManager.md#bundlemanageradddisallowedinstallbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
@@ -713,7 +713,7 @@ addDisallowedInstallBundles(admin: Want, appIds: Array\<string>, userId?: number
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [addDisallowedInstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanageradddisallowedinstallbundlessync)
+**替代接口：** [addDisallowedInstallBundlesSync()](./js-apis-enterprise-bundleManager.md#bundlemanageradddisallowedinstallbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
@@ -779,7 +779,7 @@ removeDisallowedInstallBundles(admin: Want, appIds: Array\<string>, callback: As
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [removeDisallowedInstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanagerremovedisallowedinstallbundlessync)
+**替代接口：** [removeDisallowedInstallBundlesSync()](./js-apis-enterprise-bundleManager.md#bundlemanagerremovedisallowedinstallbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
@@ -840,7 +840,7 @@ removeDisallowedInstallBundles(admin: Want, appIds: Array\<string>, userId: numb
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [removeDisallowedInstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanagerremovedisallowedinstallbundlessync)
+**替代接口：** [removeDisallowedInstallBundlesSync()](./js-apis-enterprise-bundleManager.md#bundlemanagerremovedisallowedinstallbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
@@ -902,7 +902,7 @@ removeDisallowedInstallBundles(admin: Want, appIds: Array\<string>, userId?: num
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [removeDisallowedInstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanagerremovedisallowedinstallbundlessync)
+**替代接口：** [removeDisallowedInstallBundlesSync()](./js-apis-enterprise-bundleManager.md#bundlemanagerremovedisallowedinstallbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
@@ -968,7 +968,7 @@ getDisallowedInstallBundles(admin: Want, callback: AsyncCallback&lt;Array&lt;str
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getDisallowedInstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanagergetdisallowedinstallbundlessync)
+**替代接口：** [getDisallowedInstallBundlesSync()](./js-apis-enterprise-bundleManager.md#bundlemanagergetdisallowedinstallbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
@@ -1026,7 +1026,7 @@ getDisallowedInstallBundles(admin: Want, userId: number, callback: AsyncCallback
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getDisallowedInstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanagergetdisallowedinstallbundlessync)
+**替代接口：** [getDisallowedInstallBundlesSync()](./js-apis-enterprise-bundleManager.md#bundlemanagergetdisallowedinstallbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
@@ -1085,7 +1085,7 @@ getDisallowedInstallBundles(admin: Want, userId?: number): Promise&lt;Array&lt;s
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getDisallowedInstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanagergetdisallowedinstallbundlessync)
+**替代接口：** [getDisallowedInstallBundlesSync()](./js-apis-enterprise-bundleManager.md#bundlemanagergetdisallowedinstallbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
@@ -1148,7 +1148,7 @@ addDisallowedUninstallBundles(admin: Want, appIds: Array\<string>, callback: Asy
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [addDisallowedUninstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanageradddisalloweduninstallbundlessync)
+**替代接口：** [addDisallowedUninstallBundlesSync()](./js-apis-enterprise-bundleManager.md#bundlemanageradddisalloweduninstallbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
@@ -1209,7 +1209,7 @@ addDisallowedUninstallBundles(admin: Want, appIds: Array\<string>, userId: numbe
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [addDisallowedUninstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanageradddisalloweduninstallbundlessync)
+**替代接口：** [addDisallowedUninstallBundlesSync()](./js-apis-enterprise-bundleManager.md#bundlemanageradddisalloweduninstallbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
@@ -1271,7 +1271,7 @@ addDisallowedUninstallBundles(admin: Want, appIds: Array\<string>, userId?: numb
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [addDisallowedUninstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanageradddisalloweduninstallbundlessync)
+**替代接口：** [addDisallowedUninstallBundlesSync()](./js-apis-enterprise-bundleManager.md#bundlemanageradddisalloweduninstallbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
@@ -1337,7 +1337,7 @@ removeDisallowedUninstallBundles(admin: Want, appIds: Array\<string>, callback: 
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [removeDisallowedUninstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanagerremovedisalloweduninstallbundlessync)
+**替代接口：** [removeDisallowedUninstallBundlesSync()](./js-apis-enterprise-bundleManager.md#bundlemanagerremovedisalloweduninstallbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
@@ -1398,7 +1398,7 @@ removeDisallowedUninstallBundles(admin: Want, appIds: Array\<string>, userId: nu
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [removeDisallowedUninstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanagerremovedisalloweduninstallbundlessync)
+**替代接口：** [removeDisallowedUninstallBundlesSync()](./js-apis-enterprise-bundleManager.md#bundlemanagerremovedisalloweduninstallbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
@@ -1460,7 +1460,7 @@ removeDisallowedUninstallBundles(admin: Want, appIds: Array\<string>, userId?: n
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [removeDisallowedUninstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanagerremovedisalloweduninstallbundlessync)
+**替代接口：** [removeDisallowedUninstallBundlesSync()](./js-apis-enterprise-bundleManager.md#bundlemanagerremovedisalloweduninstallbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
@@ -1526,7 +1526,7 @@ getDisallowedUninstallBundles(admin: Want, callback: AsyncCallback&lt;Array&lt;s
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getDisallowedUninstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanagergetdisalloweduninstallbundlessync)
+**替代接口：** [getDisallowedUninstallBundlesSync()](./js-apis-enterprise-bundleManager.md#bundlemanagergetdisalloweduninstallbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
@@ -1584,7 +1584,7 @@ getDisallowedUninstallBundles(admin: Want, userId: number, callback: AsyncCallba
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getDisallowedUninstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanagergetdisalloweduninstallbundlessync)
+**替代接口：** [getDisallowedUninstallBundlesSync()](./js-apis-enterprise-bundleManager.md#bundlemanagergetdisalloweduninstallbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
@@ -1643,7 +1643,7 @@ getDisallowedUninstallBundles(admin: Want, userId?: number): Promise&lt;Array&lt
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getDisallowedUninstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanagergetdisalloweduninstallbundlessync)
+**替代接口：** [getDisallowedUninstallBundlesSync()](./js-apis-enterprise-bundleManager.md#bundlemanagergetdisalloweduninstallbundlessync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_BUNDLE_INSTALL_POLICY
 
@@ -1706,11 +1706,11 @@ uninstall(admin: Want, bundleName: string, callback: AsyncCallback&lt;void&gt;):
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [uninstall](./js-apis-enterprise-bundleManager.md#bundlemanageruninstall)
+**替代接口：** [uninstall()](./js-apis-enterprise-bundleManager.md#bundlemanageruninstall)
 
 > **说明：**
 >
-> 当应用为不可卸载的预置应用或者通过[addDisallowedUninstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanageradddisalloweduninstallbundlessync)接口设置了不允许卸载时，调用此接口卸载应用会返回401错误码。
+> 当应用为不可卸载的预置应用或者通过[addDisallowedUninstallBundlesSync()](./js-apis-enterprise-bundleManager.md#bundlemanageradddisalloweduninstallbundlessync)接口设置了不允许卸载时，调用此接口卸载应用会返回401错误码。
 
 **需要权限：** ohos.permission.ENTERPRISE_INSTALL_BUNDLE
 
@@ -1769,11 +1769,11 @@ uninstall(admin: Want, bundleName: string, userId: number, callback: AsyncCallba
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [uninstall](./js-apis-enterprise-bundleManager.md#bundlemanageruninstall)
+**替代接口：** [uninstall()](./js-apis-enterprise-bundleManager.md#bundlemanageruninstall)
 
 > **说明：**
 >
-> 当应用为不可卸载的预置应用或者通过[addDisallowedUninstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanageradddisalloweduninstallbundlessync)接口设置了不允许卸载时，调用此接口卸载应用会返回401错误码。
+> 当应用为不可卸载的预置应用或者通过[addDisallowedUninstallBundlesSync()](./js-apis-enterprise-bundleManager.md#bundlemanageradddisalloweduninstallbundlessync)接口设置了不允许卸载时，调用此接口卸载应用会返回401错误码。
 
 **需要权限：** ohos.permission.ENTERPRISE_INSTALL_BUNDLE
 
@@ -1833,11 +1833,11 @@ uninstall(admin: Want, bundleName: string, isKeepData: boolean, callback: AsyncC
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [uninstall](./js-apis-enterprise-bundleManager.md#bundlemanageruninstall)
+**替代接口：** [uninstall()](./js-apis-enterprise-bundleManager.md#bundlemanageruninstall)
 
 > **说明：**
 >
-> 当应用为不可卸载的预置应用或者通过[addDisallowedUninstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanageradddisalloweduninstallbundlessync)接口设置了不允许卸载时，调用此接口卸载应用会返回401错误码。
+> 当应用为不可卸载的预置应用或者通过[addDisallowedUninstallBundlesSync()](./js-apis-enterprise-bundleManager.md#bundlemanageradddisalloweduninstallbundlessync)接口设置了不允许卸载时，调用此接口卸载应用会返回401错误码。
 
 **需要权限：** ohos.permission.ENTERPRISE_INSTALL_BUNDLE
 
@@ -1897,11 +1897,11 @@ uninstall(admin: Want, bundleName: string, userId: number, isKeepData: boolean, 
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [uninstall](./js-apis-enterprise-bundleManager.md#bundlemanageruninstall)
+**替代接口：** [uninstall()](./js-apis-enterprise-bundleManager.md#bundlemanageruninstall)
 
 > **说明：**
 >
-> 当应用为不可卸载的预置应用或者通过[addDisallowedUninstallBundlesSync](./js-apis-enterprise-bundleManager.md#bundlemanageradddisalloweduninstallbundlessync)接口设置了不允许卸载时，调用此接口卸载应用会返回401错误码。
+> 当应用为不可卸载的预置应用或者通过[addDisallowedUninstallBundlesSync()](./js-apis-enterprise-bundleManager.md#bundlemanageradddisalloweduninstallbundlessync)接口设置了不允许卸载时，调用此接口卸载应用会返回401错误码。
 
 **需要权限：** ohos.permission.ENTERPRISE_INSTALL_BUNDLE
 
@@ -1962,7 +1962,7 @@ install(admin: Want, hapFilePaths: Array\<string>, callback: AsyncCallback\<void
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [install](./js-apis-enterprise-bundleManager.md#bundlemanagerinstall)
+**替代接口：** [install()](./js-apis-enterprise-bundleManager.md#bundlemanagerinstall)
 
 **需要权限：** ohos.permission.ENTERPRISE_INSTALL_BUNDLE
 
@@ -2024,7 +2024,7 @@ install(admin: Want, hapFilePaths: Array\<string>, installParam: InstallParam, c
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [install](./js-apis-enterprise-bundleManager.md#bundlemanagerinstall)
+**替代接口：** [install()](./js-apis-enterprise-bundleManager.md#bundlemanagerinstall)
 
 **需要权限：** ohos.permission.ENTERPRISE_INSTALL_BUNDLE
 

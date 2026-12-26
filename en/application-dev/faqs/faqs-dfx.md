@@ -88,11 +88,11 @@ Yes.
 To print the log information marked with the \{private\} tag, run the command to disable the privacy mode: hdc shell hilog -p off
 
 
-## What are the cash log collection and performance troubleshooting functions provided by the HiLog system? (API 9)
+## What are the crash log collection and performance troubleshooting functions provided by the HiLog system? (API 9)
 
 **Symptom**
 
-How do I use the cash log collection and performance troubleshooting functions provided by the HiLog system?
+How do I use the crash log collection and performance troubleshooting functions provided by the HiLog system?
 
 **Solution**
 

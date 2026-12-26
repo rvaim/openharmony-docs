@@ -62,7 +62,7 @@ import { screenshot } from '@kit.ArkUI';
 
 pick(): Promise&lt;PickInfo&gt;
 
-获取屏幕截图，当前仅支持获取displayId为0的屏幕截图（如果需要对扩展屏截图，可以通过[capture](#screenshotcapture14)接口实现），使用Promise异步回调。
+获取屏幕截图，当前仅支持获取displayId为0的屏幕截图（如果需要对扩展屏截图，可以通过[capture()](#screenshotcapture14)接口实现），使用Promise异步回调。
 
 返回的PickInfo中的PixelMap对象需要手动释放，使用完毕后必须调用[release()](../apis-image-kit/arkts-apis-image-PixelMap.md#release7)方法释放内存，否则可能导致内存泄漏。
 
@@ -72,9 +72,9 @@ pick(): Promise&lt;PickInfo&gt;
 
 **设备行为差异：** 该接口在PC/2in1设备中可正常调用，在其他设备中返回801错误码。
 
-**接口对比：** [pick](#screenshotpick)接口支持区域截屏，仅支持主屏幕（displayId为0），无需权限；[capture](#screenshotcapture14)接口支持全屏截屏，支持主屏幕和扩展屏（通过displayId参数指定），需要权限。
+**接口对比：** [pick()](#screenshotpick)接口支持区域截屏，仅支持主屏幕（displayId为0），无需权限；[capture()](#screenshotcapture14)接口支持全屏截屏，支持主屏幕和扩展屏（通过displayId参数指定），需要权限。
 
-**选取建议：** 需要区域截屏时使用[pick](#screenshotpick)接口；需要全屏截屏或扩展屏截屏时使用[capture](#screenshotcapture14)接口。
+**选取建议：** 需要区域截屏时使用[pick()](#screenshotpick)接口；需要全屏截屏或扩展屏截屏时使用[capture()](#screenshotcapture14)接口。
 
 **返回值：**
 
@@ -117,7 +117,7 @@ capture(options?: CaptureOption): Promise&lt;image.PixelMap&gt;
 
 获取屏幕全屏截图，使用Promise异步回调。
 
-此接口可以通过设置不同的displayId截取不同屏幕的截图，且只能截取全屏；[pick](#screenshotpick)接口可实现区域截屏。
+此接口可以通过设置不同的displayId截取不同屏幕的截图，且只能截取全屏；[pick()](#screenshotpick)接口可实现区域截屏。
 
 返回的PixelMap对象需要手动释放，使用完毕后必须调用[release()](../apis-image-kit/arkts-apis-image-PixelMap.md#release7)方法释放内存，否则可能导致内存泄漏。
 

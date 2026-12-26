@@ -29,7 +29,7 @@ target_link_libraries(entry PUBLIC libhuks_ndk.z.so)
 <!-- @[query_key_alias_set_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/UniversalKeystoreKit/OtherOperations/QueryKeyAliasSet/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
-/* 以下查询密钥别名集为例 */
+/* 以下以查询密钥别名集为例 */
 #include "huks/native_huks_api.h"
 #include "huks/native_huks_param.h"
 #include "napi/native_api.h"

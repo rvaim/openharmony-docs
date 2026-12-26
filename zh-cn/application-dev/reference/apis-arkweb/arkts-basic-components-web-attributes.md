@@ -6,16 +6,17 @@
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
 
-通用属性仅支持[aspectRatio](../apis-arkui/arkui-ts/ts-universal-attributes-layout-constraints.md#aspectratio)、[backdropBlur](../apis-arkui/arkui-ts/ts-universal-attributes-background.md#backdropblur)、[backgroundColor](../apis-arkui/arkui-ts/ts-universal-attributes-background.md#backgroundcolor)、[bindContentCover](../apis-arkui/arkui-ts/ts-universal-attributes-modal-transition.md#bindcontentcover)、[bindContextMenu](../apis-arkui/arkui-ts/ts-universal-attributes-menu.md#bindcontextmenu8)、[bindMenu](../apis-arkui/arkui-ts/ts-universal-attributes-menu.md#bindmenu)、[bindSheet](../apis-arkui/arkui-ts/ts-universal-attributes-sheet-transition.md#bindsheet)、[borderColor](../apis-arkui/arkui-ts/ts-universal-attributes-border.md#bordercolor)、[borderRadius](../apis-arkui/arkui-ts/ts-universal-attributes-border.md#borderradius)、[borderStyle](../apis-arkui/arkui-ts/ts-universal-attributes-border.md#borderstyle)、[borderWidth](../apis-arkui/arkui-ts/ts-universal-attributes-border.md#borderwidth)、[clip](../apis-arkui/arkui-ts/ts-universal-attributes-sharp-clipping.md#clip12)、[constraintSize](../apis-arkui/arkui-ts/ts-universal-attributes-size.md#constraintsize)、[defaultFocus](../apis-arkui/arkui-ts/ts-universal-attributes-focus.md#defaultfocus9)、[focusable](../apis-arkui/arkui-ts/ts-universal-attributes-focus.md#focusable)、[tabIndex](../apis-arkui/arkui-ts/ts-universal-attributes-focus.md#tabindex9)、[groupDefaultFocus](../apis-arkui/arkui-ts/ts-universal-attributes-focus.md#groupdefaultfocus9)、[displayPriority](../apis-arkui/arkui-ts/ts-universal-attributes-layout-constraints.md#displaypriority)、[enabled](../apis-arkui/arkui-ts/ts-universal-attributes-enable.md#enabled)、[flexBasis](../apis-arkui/arkui-ts/ts-universal-attributes-flex-layout.md#flexbasis)、[flexShrink](../apis-arkui/arkui-ts/ts-universal-attributes-flex-layout.md#flexshrink)、[layoutWeight](../apis-arkui/arkui-ts/ts-universal-attributes-size.md#layoutweight)、[id](../apis-arkui/arkui-ts/ts-universal-attributes-component-id.md#id)、[gridOffset](../apis-arkui/arkui-ts/ts-universal-attributes-grid.md#属性)、[gridSpan](../apis-arkui/arkui-ts/ts-universal-attributes-grid.md#属性)、[useSizeType](../apis-arkui/arkui-ts/ts-universal-attributes-grid.md#属性)、[height](../apis-arkui/arkui-ts/ts-universal-attributes-size.md#height)、[touchable](../apis-arkui/arkui-ts/ts-universal-attributes-click.md#touchabledeprecated)、[margin](../apis-arkui/arkui-ts/ts-universal-attributes-size.md#margin)、[markAnchor](../apis-arkui/arkui-ts/ts-universal-attributes-location.md#markanchor)、[offset](../apis-arkui/arkui-ts/ts-universal-attributes-location.md#offset)、[width](../apis-arkui/arkui-ts/ts-universal-attributes-size.md#width)、[zIndex](../apis-arkui/arkui-ts/ts-universal-attributes-z-order.md#zindex)、[visibility](../apis-arkui/arkui-ts/ts-universal-attributes-visibility.md#visibility)、[scale](../apis-arkui/arkui-ts/ts-universal-attributes-transformation.md#scale)、[translate](../apis-arkui/arkui-ts/ts-universal-attributes-transformation.md#translate)、[responseRegion](../apis-arkui/arkui-ts/ts-universal-attributes-touch-target.md#responseregion)、[size](../apis-arkui/arkui-ts/ts-universal-attributes-size.md#size)、[opacity](../apis-arkui/arkui-ts/ts-universal-attributes-opacity.md#opacity)、[shadow](../apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#shadow)、[sharedTransition](../apis-arkui/arkui-ts/ts-transition-animation-shared-elements.md)、[transition](../apis-arkui/arkui-ts/ts-transition-animation-component.md)、[position](../apis-arkui/arkui-ts/ts-universal-attributes-location.md#position)、[direction](../apis-arkui/arkui-ts/ts-universal-attributes-location.md#direction)。
+## Web组件属性概述
+
+Web组件属性用于在ArkUI声明式语法下以链式调用的方式配置Web组件的网页加载行为、安全策略、运行环境与交互能力，是定制Web组件行为的主要入口，适用于需要在应用内嵌入网页并按业务需求定制网页加载行为、安全策略与交互体验的场景，使开发者无需修改前端页面即可控制Web组件的运行行为。其中通用的样式与布局类属性（如尺寸、边距、背景、可见性等）请参考[尺寸设置](../apis-arkui/arkui-ts/ts-universal-attributes-size.md)，本章仅描述Web组件特有的属性；运行期动态控制类能力（如加载URL、前进后退、注册/反注册JS对象、运行JavaScript、注入CSS等）请配合[WebviewController](./arkts-apis-webview-WebviewController.md)使用。
 
 > **说明：**
 >
-> - 该组件从API version 8开始支持。后续版本如有新增内容，则采用上角标单独标记该内容的起始版本。
+> - 该组件从API version 8开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 >
 > - 示例效果请以真机运行为准。
 
-## 概述
-Web组件属性用于在ArkUI声明式语法下以链式调用的方式配置Web组件的网页加载行为、安全策略、运行环境与交互能力，是定制Web组件行为的主要入口。其中通用的样式与布局类属性（如尺寸、边距、背景、可见性等）请参考[尺寸设置](../apis-arkui/arkui-ts/ts-universal-attributes-size.md)，本章仅描述Web组件特有的属性；运行期动态控制类能力（如加载URL、前进后退、注册/反注册JS对象、运行JavaScript、注入CSS等）请配合[WebviewController](./arkts-apis-webview-WebviewController.md)使用。
+通用属性仅支持[aspectRatio](../apis-arkui/arkui-ts/ts-universal-attributes-layout-constraints.md#aspectratio)、[backdropBlur](../apis-arkui/arkui-ts/ts-universal-attributes-background.md#backdropblur)、[backgroundColor](../apis-arkui/arkui-ts/ts-universal-attributes-background.md#backgroundcolor)、[bindContentCover](../apis-arkui/arkui-ts/ts-universal-attributes-modal-transition.md#bindcontentcover)、[bindContextMenu](../apis-arkui/arkui-ts/ts-universal-attributes-menu.md#bindcontextmenu8)、[bindMenu](../apis-arkui/arkui-ts/ts-universal-attributes-menu.md#bindmenu)、[bindSheet](../apis-arkui/arkui-ts/ts-universal-attributes-sheet-transition.md#bindsheet)、[borderColor](../apis-arkui/arkui-ts/ts-universal-attributes-border.md#bordercolor)、[borderRadius](../apis-arkui/arkui-ts/ts-universal-attributes-border.md#borderradius)、[borderStyle](../apis-arkui/arkui-ts/ts-universal-attributes-border.md#borderstyle)、[borderWidth](../apis-arkui/arkui-ts/ts-universal-attributes-border.md#borderwidth)、[clip](../apis-arkui/arkui-ts/ts-universal-attributes-sharp-clipping.md#clip12)、[constraintSize](../apis-arkui/arkui-ts/ts-universal-attributes-size.md#constraintsize)、[defaultFocus](../apis-arkui/arkui-ts/ts-universal-attributes-focus.md#defaultfocus9)、[focusable](../apis-arkui/arkui-ts/ts-universal-attributes-focus.md#focusable)、[tabIndex](../apis-arkui/arkui-ts/ts-universal-attributes-focus.md#tabindex9)、[groupDefaultFocus](../apis-arkui/arkui-ts/ts-universal-attributes-focus.md#groupdefaultfocus9)、[displayPriority](../apis-arkui/arkui-ts/ts-universal-attributes-layout-constraints.md#displaypriority)、[enabled](../apis-arkui/arkui-ts/ts-universal-attributes-enable.md#enabled)、[flexBasis](../apis-arkui/arkui-ts/ts-universal-attributes-flex-layout.md#flexbasis)、[flexShrink](../apis-arkui/arkui-ts/ts-universal-attributes-flex-layout.md#flexshrink)、[layoutWeight](../apis-arkui/arkui-ts/ts-universal-attributes-size.md#layoutweight)、[id](../apis-arkui/arkui-ts/ts-universal-attributes-component-id.md#id)、[gridOffset](../apis-arkui/arkui-ts/ts-universal-attributes-grid.md#属性)、[gridSpan](../apis-arkui/arkui-ts/ts-universal-attributes-grid.md#属性)、[useSizeType](../apis-arkui/arkui-ts/ts-universal-attributes-grid.md#属性)、[height](../apis-arkui/arkui-ts/ts-universal-attributes-size.md#height)、[touchable](../apis-arkui/arkui-ts/ts-universal-attributes-click.md#touchabledeprecated)、[margin](../apis-arkui/arkui-ts/ts-universal-attributes-size.md#margin)、[markAnchor](../apis-arkui/arkui-ts/ts-universal-attributes-location.md#markanchor)、[offset](../apis-arkui/arkui-ts/ts-universal-attributes-location.md#offset)、[width](../apis-arkui/arkui-ts/ts-universal-attributes-size.md#width)、[zIndex](../apis-arkui/arkui-ts/ts-universal-attributes-z-order.md#zindex)、[visibility](../apis-arkui/arkui-ts/ts-universal-attributes-visibility.md#visibility)、[scale](../apis-arkui/arkui-ts/ts-universal-attributes-transformation.md#scale)、[translate](../apis-arkui/arkui-ts/ts-universal-attributes-transformation.md#translate)、[responseRegion](../apis-arkui/arkui-ts/ts-universal-attributes-touch-target.md#responseregion)、[size](../apis-arkui/arkui-ts/ts-universal-attributes-size.md#size)、[opacity](../apis-arkui/arkui-ts/ts-universal-attributes-opacity.md#opacity)、[shadow](../apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#shadow)、[sharedTransition](../apis-arkui/arkui-ts/ts-transition-animation-shared-elements.md)、[transition](../apis-arkui/arkui-ts/ts-transition-animation-component.md)、[position](../apis-arkui/arkui-ts/ts-universal-attributes-location.md#position)、[direction](../apis-arkui/arkui-ts/ts-universal-attributes-location.md#direction)。
 
 ## domStorageAccess
 
@@ -522,8 +523,7 @@ mediaPlayGestureAccess(access: boolean)
   <body>
   <h1>视频播放</h1>
   <video id="testVideo" controls autoplay>
-      // 需要在video标签中配置autoplay属性，允许视频自动播放
-      // 在resources的rawfile目录放置任意一个mp4媒体文件，并将其命名为example.mp4
+      <!-- 需要在video标签中配置autoplay属性，允许视频自动播放；在resources的rawfile目录放置任意一个mp4媒体文件，并将其命名为example.mp4 -->
       <source src="example.mp4" type="video/mp4">
   </video>
   </body>
@@ -981,9 +981,9 @@ blockNetwork(block: boolean)
 defaultFixedFontSize(size: number)
 
 
-设置网页的默认等宽字体大小。对于html前端使用monospace字体且未指定font-size样式的元素，将按此值渲染字体大小。
+设置网页的默认等宽字体大小。对于HTML前端使用monospace字体且未指定font-size样式的元素，将按此值渲染字体大小。
 
-当属性没有显式调用时，默认等宽字体大小为13。
+当属性没有显式调用时，默认等宽字体大小为13px。
 
 
 **系统能力：** SystemCapability.Web.Webview.Core
@@ -1020,9 +1020,9 @@ defaultFixedFontSize(size: number)
 defaultFontSize(size: number)
 
 
-设置网页的默认字体大小。对于html前端使用非monospace字体且未指定font-size样式的元素，将按此值渲染字体大小。
+设置网页的默认字体大小。对于HTML前端使用非monospace字体且未指定font-size样式的元素，将按此值渲染字体大小。
 
-当属性没有显式调用时，网页的默认字体大小为16。
+当属性没有显式调用时，网页的默认字体大小为16px。
 
 
 **系统能力：** SystemCapability.Web.Webview.Core
@@ -1059,9 +1059,9 @@ defaultFontSize(size: number)
 minFontSize(size: number)
 
 
-设置网页字体大小最小值。对于html前端元素，若元素字体大小低于该接口设置值，将采用接口设置值渲染字体大小。
+设置网页字体大小最小值。对于HTML前端元素，若元素字体大小低于该接口设置值，将采用接口设置值渲染字体大小。
 
-当属性没有显式调用时，默认网页字体大小最小值为8。
+当属性没有显式调用时，默认网页字体大小最小值为8px。
 
 
 **系统能力：** SystemCapability.Web.Webview.Core
@@ -1100,12 +1100,12 @@ minLogicalFontSize(size: number)
 
 设置网页逻辑字体大小最小值。
 
-对于html前端未指定font-size样式的元素：
+对于HTML前端未指定font-size样式的元素：
 1. 若元素字体大小低于该接口设置值，将采用接口设置值渲染字体大小。
 2. 若minLogicalFontSize和minFontSize同时设置时，对于未指定font-size样式元素，将采用两者中的较大值。
 
 
-当属性没有显式调用时，默认网页逻辑字体大小最小值为8。
+当属性没有显式调用时，默认网页逻辑字体大小最小值为8px。
 
 
 **系统能力：** SystemCapability.Web.Webview.Core
@@ -1142,7 +1142,7 @@ minLogicalFontSize(size: number)
 webFixedFont(family: string)
 
 
-设置网页的fixed font字体库，用于渲染html前端使用monospace字体的元素。
+设置网页的fixed font字体库，用于渲染HTML前端使用monospace字体的元素。
 
 当属性没有显式调用时，默认网页的fixed font字体库为monospace。
 
@@ -1376,7 +1376,9 @@ darkMode(mode: WebDarkMode)
 
 设置Web深色模式。当属性没有显式调用时，默认关闭。
 
-当深色模式开启时，Web将启用媒体查询prefers-color-scheme中网页所定义的深色样式，若网页未定义深色样式，则保持原状。如需开启强制深色模式，建议配合[forceDarkAccess](#forcedarkaccess9)使用。深色模式具体用法可参考[Web深色模式适配](../../web/web-set-dark-mode.md)。
+>**说明：**
+>
+>当深色模式开启时，Web将启用媒体查询prefers-color-scheme中网页所定义的深色样式，若网页未定义深色样式，则保持原状。如需开启强制深色模式，建议配合[forceDarkAccess](#forcedarkaccess9)使用。深色模式具体用法可参考[Web深色模式适配](../../web/web-set-dark-mode.md)。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -2010,7 +2012,7 @@ layoutMode(mode: WebLayoutMode)
 > - 当layoutMode设置为WebLayoutMode.FIT_CONTENT
 >    - [forceDisplayScrollBar](#forcedisplayscrollbar14)不支持常驻
 >    - [blankScreenDetectionConfig](#blankscreendetectionconfig22)不生效
-> - 如果Web组件宽或长度超过7680px，请在Web组件创建的时候指定`RenderMode.SYNC_RENDER`模式，否则会整个白屏。
+> - 如果Web组件宽度或长度超过7680px，请在Web组件创建的时候指定`RenderMode.SYNC_RENDER`模式，否则会整个白屏。
 > - Web组件创建后不支持动态切换layoutMode模式。
 > - Web组件宽高规格：指定`RenderMode.ASYNC_RENDER`模式时，分别不超过7680px。
 > - 频繁更改页面宽高会触发Web组件重新布局，影响体验。
@@ -2235,6 +2237,7 @@ bypassVsyncCondition(condition: WebBypassVsyncCondition)
   ```ts
   // xxx.ets
   import { webview } from '@kit.ArkWeb';
+  import { BusinessError } from '@kit.BasicServicesKit';
 
   @Entry
   @Component
@@ -2246,7 +2249,11 @@ bypassVsyncCondition(condition: WebBypassVsyncCondition)
       Column() {
         Button('scrollBy')
           .onClick(() => {
-            this.controller.scrollBy(0, 5);
+            try {
+              this.controller.scrollBy(0, 5);
+            } catch (error) {
+              console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
+            }
           })
         Web({ src: 'www.example.com', controller: this.controller })
           .bypassVsyncCondition(this.condition)
@@ -2628,7 +2635,7 @@ textAutosizing(textAutosizing: boolean)
 
 | 参数名  | 类型   | 必填   | 说明                                     |
 | ---- | ------ | ---- | ---------------------------------------- |
-| textAutosizing | boolean | 是    | 文本自动调整大小。<br>true表示文本自动调整大小，false表示文本不自动调整大小。<br>传入undefined或null时为true。 |
+| textAutosizing | boolean | 是    | 文本字体大小自动调整。<br>true表示文本字体大小自动调整，false表示文本字体大小不自动调整。<br>传入undefined或null时为true。 |
 
   **示例：**
 
@@ -4433,7 +4440,7 @@ wideViewModeAccess(wideViewModeAccess: boolean)
 
 | 参数名              | 类型                                                         | 必填   | 说明          |
 | ------------------- | ----------------------------------------------------------    | ---- | ------------- |
-| wideViewModeAccess | boolean | 是    | 设置Web是否支持html中meta标签的viewport属性。<br/>true表示支持html中meta标签的viewport属性，false表示不支持html中meta标签的viewport属性。|
+| wideViewModeAccess | boolean | 是    | 设置Web是否支持html中meta标签的viewport属性。<br>true表示支持html中meta标签的viewport属性，false表示不支持html中meta标签的viewport属性。|
 
 ## selectionMenuOptions<sup>(deprecated)</sup>
 
@@ -4776,12 +4783,15 @@ keyboardAppearance(mode: WebKeyboardAppearanceMode)
 
 enableFullscreenVideoOverlay(enabled: boolean)
 
-设置 Web 组件是否开启覆盖式全屏播放功能。当属性没有显式调用时，默认不开启该能力。
+设置Web组件是否开启覆盖式全屏播放功能。当属性没有显式调用时，默认不开启该能力。
 
 > **说明：**
 >
 > - 当前只支持H264、H265解码格式的视频。
+>
 > - 只有视频元素发出的全屏请求才会响应。
+>
+> - 该接口在PC/2in1设备中无效果，在其他设备中可正常调用。
 
 **起始版本：** 26.0.0
 
@@ -4789,13 +4799,11 @@ enableFullscreenVideoOverlay(enabled: boolean)
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-**设备行为差异：** 该接口在PC/2in1设备中无效果，在其他设备中可正常调用。
-
 **参数：**
 
 | 参数名 | 类型 | 必填 | 说明                         |
 | ------ | -------- | ---- | -------------------------------- |
-| enabled | boolean  | 是   | 设置 Web 组件是否开启覆盖式全屏播放功能。<br>true 表示开启该功能。<br>false 表示不开启。<br>传入 undefined 或 null 时为 false。 |
+| enabled | boolean  | 是   | 设置Web组件是否开启覆盖式全屏播放功能。<br>true 表示开启该功能。<br>false 表示不开启。<br>传入 undefined 或 null 时为 false。 |
 
 **示例：**
 
@@ -4902,7 +4910,7 @@ flingSpeedLimit(speedLimit: number)
 
 ## visitedLinkPersistEnabled
 
-visitedLinkPersistEnabled(enabled: boolean): WebAttribute
+visitedLinkPersistEnabled(enabled: boolean)
 
 设置是否开启Web组件已访问链接的持久化保留。当属性没有显式调用时，默认不开启。
 
@@ -4931,12 +4939,6 @@ visitedLinkPersistEnabled(enabled: boolean): WebAttribute
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
 | enabled | boolean | 是 | 是否开启已访问链接持久化。`true`表示开启，`false`表示关闭。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| ---- | ---- |
-| WebAttribute | 当前Web组件的属性对象。 |
 
 **示例：**
 
@@ -4981,12 +4983,6 @@ adaptToHandedness(mode: WebHandednessFollowMode)
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
 | mode | [WebHandednessFollowMode](./arkts-basic-components-web-e.md#webhandednessfollowmode) | 是 | 握持指向性适配模式。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| ---- | ---- |
-| WebAttribute | 当前Web组件的属性对象。 |
 
 **示例：**
 

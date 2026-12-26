@@ -61,7 +61,7 @@ hilog模块日志接口定义，通过这些接口实现日志打印相关功能
 >
 > 如果设置的日志级别低于[全局日志级别](../../dfx/hilog.md#查看和设置日志级别)，OH_LOG_SetMinLogLevel()设置不生效。
 >
-> debug版本应用下，OH_LOG_SetMinLogLevel()和OH_LOG_SetLogLevel()函数均不生效。
+> 使用[debug模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)构建的应用中，OH_LOG_SetMinLogLevel()和OH_LOG_SetLogLevel()函数均不生效。
 
 ## 枚举类型说明
 
@@ -230,7 +230,7 @@ int OH_LOG_VPrint(LogType type, LogLevel level, unsigned int domain, const char 
 | [LogLevel](capi-log-h.md#loglevel) level | 日志级别，日志级别包括LOG_DEBUG、LOG_INFO、LOG_WARN、LOG_ERROR、LOG_FATAL。 |
 | unsigned int domain | 日志业务领域，16进制整数，范围为0x0~0xFFFF，超出范围则日志无法打印。 |
 | const char *tag | 日志TAG，字符串，标识调用所在的类或者业务。建议tag长度最多不超过31字节，不建议使用中文字符，可能出现乱码或者对齐问题。 |
-| const char *fmt | 格式化字符串，基于类printf格式的增强，支持隐私参数标识，即在格式字符串每个参数中符号后类型前增加{public}、{private}标识。 |
+| const char *fmt | 格式化字符串，基于类printf格式的增强，支持隐私参数标识，即在格式字符串每个参数中'%'符号后类型前增加{public}、{private}标识。 |
 | va_list ap | va_list类型，与格式字符串里参数类型对应的参数列表，参数数目、参数类型必须与格式字符串中的标识一一对应。 |
 
 **返回：**
@@ -444,7 +444,7 @@ void OH_LOG_SetMinLogLevel(LogLevel level)
 
 1. 如果设置的日志级别低于[全局日志级别](../../dfx/hilog.md#查看和设置日志级别)，设置不生效。
 
-2. debug版本应用下，此函数不生效。
+2. 使用[debug模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)构建的应用中，此函数不生效。
 
 **起始版本：** 15
 
@@ -466,7 +466,7 @@ void OH_LOG_SetLogLevel(LogLevel level, PreferStrategy prefer)
 
 可通过prefer参数配置不同的偏好策略。如果选择策略PREFER_CLOSE_LOG，等同于调用OH_LOG_SetMinLogLevel。
 
-注意：debug版本应用下，此函数不生效。
+注意：使用[debug模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)构建的应用中，此函数不生效。
 
 **起始版本：** 21
 

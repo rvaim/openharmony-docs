@@ -30,7 +30,7 @@
 
    告警示例如下：
 
-   ```ts
+   ```txt
    The type of property 'required_value' decorated with '@Require' is expected to be 'number', but is actually 'undefined' in the component constructor.
    ```
 

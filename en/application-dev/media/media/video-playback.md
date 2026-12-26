@@ -44,7 +44,7 @@ This topic describes only how to implement the playback of a media asset. In pra
 
 For details about the APIs, see [AVPlayer](../../reference/apis-media-kit/arkts-apis-media-AVPlayer.md).
 
-1. Call **createAVPlayer()** to create an AVPlayer instance. The AVPlayer is the idle state.
+1. Call **createAVPlayer()** to create an AVPlayer instance. The AVPlayer is in the idle state.
 
    <!-- @[createAVPlayer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVPlayer/AVPlayerArkTSVideo/entry/src/main/ets/pages/Index.ets) -->
    

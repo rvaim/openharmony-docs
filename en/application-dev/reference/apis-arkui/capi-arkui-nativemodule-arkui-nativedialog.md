@@ -1,12 +1,12 @@
 # ArkUI_NativeDialog
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @houguobiao-->
-<!--Designer: @houguobiao-->
+<!--Owner: @sun-xinyan-->
+<!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=f8ecdb82f3ec053eb7dde21e27a6f047d194898a translatedAt=2026-07-17T09:25:37.768Z pushedAt=2026-07-17T12:43:00.097Z -->
+<!-- md-trans-meta sourceCommit=88b8494e0f7ba14695eced810785ed30a3a76d32 translatedAt=2026-12-15T01:36:36.585Z pushedAt=2026-12-16T02:41:07.504Z nl=1 -->
+
 
 ```c
 struct ArkUI_NativeDialog

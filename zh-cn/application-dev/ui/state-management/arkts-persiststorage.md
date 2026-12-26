@@ -28,9 +28,9 @@ PersistentStorage允许的类型和值有：
 
 - `number`，`string`，`boolean`，`enum` 等简单类型。
 - 可以被`JSON.stringify()`和`JSON.parse()`重构的对象（但是对象中的成员方法不支持持久化）。
-- API version 12及以上支持Map类型，可以观察到Map整体的赋值，同时可通过调用Map的接口`set`、`clear`、`delete` 更新Map的值，且更新的值被持久化存储。详见[持久化Map类型变量](#持久化map类型变量)。
-- API version 12及以上支持Set类型，可以观察到Set整体的赋值，同时可通过调用Set的接口`add`、`clear`、`delete` 更新Set的值，且更新的值被持久化存储。详见[持久化Set类型变量](#持久化set类型变量)。
-- API version 12及以上支持Date类型，可以观察到Date整体的赋值，同时可通过调用Date的接口`setFullYear`、`setMonth`、`setDate`、`setHours`、`setMinutes`、`setSeconds`、`setMilliseconds`、`setTime`、`setUTCFullYear`、`setUTCMonth`、`setUTCDate`、`setUTCHours`、`setUTCMinutes`、`setUTCSeconds`、`setUTCMilliseconds` 更新Date的属性，且更新的值被持久化存储。详见[持久化Date类型变量](#持久化date类型变量)。
+- API version 12及以上支持Map类型，可以观察到Map整体的赋值，同时可通过调用Map的接口`set()`、`clear()`、`delete()` 更新Map的值，且更新的值被持久化存储。详见[持久化Map类型变量](#持久化map类型变量)。
+- API version 12及以上支持Set类型，可以观察到Set整体的赋值，同时可通过调用Set的接口`add()`、`clear()`、`delete()` 更新Set的值，且更新的值被持久化存储。详见[持久化Set类型变量](#持久化set类型变量)。
+- API version 12及以上支持Date类型，可以观察到Date整体的赋值，同时可通过调用Date的接口`setFullYear()`、`setMonth()`、`setDate()`、`setHours()`、`setMinutes()`、`setSeconds()`、`setMilliseconds()`、`setTime()`、`setUTCFullYear()`、`setUTCMonth()`、`setUTCDate()`、`setUTCHours()`、`setUTCMinutes()`、`setUTCSeconds()`、`setUTCMilliseconds()` 更新Date的属性，且更新的值被持久化存储。详见[持久化Date类型变量](#持久化date类型变量)。
 - API version 12及以上支持`undefined` 和 `null`。
 - API version 12及以上[支持联合类型](#持久化联合类型变量)。
 
@@ -46,7 +46,7 @@ PersistentStorage不允许的类型和值有：
 
 PersistentStorage的持久化变量最好是小于2kb的数据，不要大量的数据持久化，因为PersistentStorage写入磁盘是在UI线程同步执行的，大量数据本地读写会影响UI渲染性能。如果开发者需要存储大量的数据，建议使用[@ohos.data.relationalStore (关系型数据库)](../../reference/apis-arkdata/arkts-apis-data-relationalStore.md)相关接口。
 
-PersistentStorage和UI实例相关联，持久化操作需要在UI实例初始化成功后（即[loadContent](../../reference/apis-arkui/arkts-apis-window-WindowStage.md#loadcontent9)传入的回调被调用时）才可以被调用，早于该时机调用会导致持久化失败。
+PersistentStorage和UI实例相关联，持久化操作需要在UI实例初始化成功后（即[loadContent()](../../reference/apis-arkui/arkts-apis-window-WindowStage.md#loadcontent9)传入的回调被调用时）才可以被调用，早于该时机调用会导致持久化失败。
 
 ```ts
 // EntryAbility.ets

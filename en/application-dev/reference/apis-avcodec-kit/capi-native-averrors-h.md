@@ -1,10 +1,11 @@
 # native_averrors.h
 <!--Kit: AVCodec Kit-->
 <!--Subsystem: Multimedia-->
-<!--Owner: @xushubo; @chennotfound-->
-<!--Designer: @dongyu_dy-->
+<!--Owner: @chennotfound-->
+<!--Designer: @chennotfound-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=1211f68ec764ebe55b9983a38ab1f25f88f4bcc4 translatedAt=2026-12-17T11:46:43.644Z pushedAt=2026-12-18T03:32:29.067Z nl=1 -->
 
 ## Overview
 
@@ -58,6 +59,7 @@ Enumerates the error codes used by the media framework.
 | AV_ERR_UNSUPPORT = 9 | Unsupported API.|
 | AV_ERR_INPUT_DATA_ERROR = 10 |  Incorrect input data.<br>**Since**: 12|
 | AV_ERR_UNSUPPORTED_FORMAT = 11 |  Unsupported format.<br>**Since**: 18|
+| AV_ERR_RECLAIM = 13 | The instance has been reclaimed by the system.<br>**Since:** 26.1.0 |
 | AV_ERR_EXTEND_START = 100 | Initial value for extended error codes.|
 | AV_ERR_DRM_BASE = 200 |  DRM start error code.<br>**Since**: 12|
 | AV_ERR_DRM_DECRYPT_FAILED = 201 |  DRM decryption fails.<br>**Since**: 12|
@@ -75,7 +77,9 @@ Enumerates the error codes used by the media framework.
 | AV_ERR_IO_SSL_SERVER_CERT_UNTRUSTED = 5411010 |  The SSL server certificate is untrusted.<br>**Since**: 14|
 | AV_ERR_IO_UNSUPPORTED_REQUEST = 5411011 |  The network protocol does not support the request.<br>**Since**: 14|
 | AV_ERR_IO_CLEARTEXT_NOT_PERMITTED = 5411012 |  HTTP plaintext access is not allowed.<br>**Since**: 23|
-| AV_ERR_STREAM_CHANGED = 5410005 | The stream format changes in synchronous mode. You can call [OH_VideoEncoder_GetOutputDescription](capi-native-avcodec-videoencoder-h.md#oh_videoencoder_getoutputdescription) (video encoding), [OH_VideoDecoder_GetOutputDescription](capi-native-avcodec-videodecoder-h.md#oh_videodecoder_getoutputdescription) (video decoding), or [OH_AudioCodec_GetOutputDescription](capi-native-avcodec-audiocodec-h.md#oh_audiocodec_getoutputdescription) (audio encoding and decoding) to obtain the new stream configuration.<br>**Since**: 20|
+| AV_ERR_STREAM_CHANGED = 5410005 | The stream format is changed in synchronous mode. The updated stream configuration information can be obtained by calling [OH_VideoEncoder_GetOutputDescription](capi-native-avcodec-videoencoder-h.md#oh_videoencoder_getoutputdescription) (video encoding), [OH_VideoDecoder_GetOutputDescription](capi-native-avcodec-videodecoder-h.md#oh_videodecoder_getoutputdescription) (video decoding), or [OH_AudioCodec_GetOutputDescription](capi-native-avcodec-audiocodec-h.md#oh_audiocodec_getoutputdescription) (audio encoding and decoding).<br>**Since:** 20 |
 | AV_ERR_TRY_AGAIN_LATER = 5410006 |  The temporary buffer query fails in synchronous mode. You are advised to wait for a short period of time and try again.<br>**Since**: 20|
 | AV_ERR_SUPER_RESOLUTION_UNSUPPORTED = 5410003 |  The media source or current device does not support super resolution.<br>**Since**: 23|
 | AV_ERR_SUPER_RESOLUTION_NOT_ENABLED = 5410004 |  Super resolution is not enabled.<br>**Since**: 23|
+
+

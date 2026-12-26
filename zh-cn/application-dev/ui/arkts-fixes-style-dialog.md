@@ -453,7 +453,7 @@ export struct TextPickerCNDialogExample {
 ``` TypeScript
 @Entry
 @Component
-export struct showActionSheetExample {
+export struct ShowActionSheetExample {
 
   build() {
     NavDestination() {
@@ -544,7 +544,7 @@ export struct showActionSheetExample {
 
 @Entry
 @Component
-export struct showAlertDialogExample {
+export struct ShowAlertDialogExample {
   build() {
     NavDestination() {
       Column({ space: 12 }) {

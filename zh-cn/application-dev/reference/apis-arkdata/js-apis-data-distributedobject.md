@@ -126,7 +126,7 @@ let sessionId: string = distributedDataObject.genSessionId();
 
 ## SaveSuccessResponse<sup>9+</sup>
 
-[save](#save9)接口回调信息。
+[save()](#save9)回调信息。
 
 **系统能力：** SystemCapability.DistributedDataManager.DataObject.DistributedObject
 
@@ -138,7 +138,7 @@ let sessionId: string = distributedDataObject.genSessionId();
 
 ## RevokeSaveSuccessResponse<sup>9+</sup>
 
-[revokeSave](#revokesave9)接口回调信息。
+[revokeSave()](#revokesave9)回调信息。
 
 **系统能力：** SystemCapability.DistributedDataManager.DataObject.DistributedObject
 
@@ -1092,7 +1092,7 @@ try {
 
 setAsset(assetKey: string, uri: string): Promise&lt;void&gt;
 
-设置分布式数据对象中的单个资产的属性信息，该接口必须在[setSessionId](#setsessionid9-2)接口调用前使用。使用Promise异步回调。
+设置分布式数据对象中的单个资产的属性信息，该接口必须在[setSessionId()](#setsessionid9-2)调用前使用。使用Promise异步回调。
 
 > **注意：**
 >
@@ -1104,7 +1104,7 @@ setAsset(assetKey: string, uri: string): Promise&lt;void&gt;
 
   | 触发条件  | 操作结果 |
   | -------- | -------- |
-  | 调用[setSessionId](#setsessionid9-2)接口设置sessionId后再调用[setAsset](#setasset20)接口设置资产。   | 设置资产失败，抛出15400003异常。 |
+  | 调用[setSessionId()](#setsessionid9-2)设置sessionId后再调用[setAsset()](#setasset20)设置资产。   | 设置资产失败，抛出15400003异常。 |
   | assetKey为无效值，例如：null（不存在）、undefined（未定义）或''（空字符串）。            | 设置资产失败，抛出15400002异常。 |
   | assetKey存在、对应文件为非资产类型。 | 系统会强制修改该字段对应的文件类型为资产类型且设置资产字段，可能出现真实资产无法同步至对端设备。 |
   | uri为无效值，例如：null（不存在）、undefined（未定义）或''（空字符串）。                  | 设置资产失败，抛出15400002异常。 |
@@ -1182,7 +1182,7 @@ class EntryAbility extends UIAbility {
 
 setAssets(assetsKey: string, uris: Array&lt;string&gt;): Promise&lt;void&gt;
 
-设置分布式数据对象中的多个资产的属性信息，该接口必须在[setSessionId](#setsessionid9-2)接口调用前使用。使用Promise异步回调。
+设置分布式数据对象中的多个资产的属性信息，该接口必须在[setSessionId()](#setsessionid9-2)调用前使用。使用Promise异步回调。
 
 > **注意：**
 >
@@ -1194,7 +1194,7 @@ setAssets(assetsKey: string, uris: Array&lt;string&gt;): Promise&lt;void&gt;
 
   | 触发条件  | 操作结果 |
   | -------- | -------- |
-  | 调用[setSessionId](#setsessionid9-2)接口设置sessionId后再调用[setAssets](#setassets20)接口设置资产。   | 设置资产失败，抛出15400003异常。 |
+  | 调用[setSessionId()](#setsessionid9-2)设置sessionId后再调用[setAssets()](#setassets20)设置资产。   | 设置资产失败，抛出15400003异常。 |
   | assetsKey为无效值，例如：null（不存在）、undefined（未定义）或''（空字符串）。            | 设置资产失败，抛出15400002异常。 |
   | assetsKey存在、对应文件为非资产类型。 | 系统会强制修改该字段对应的文件类型为资产类型且设置资产字段，可能出现真实资产无法同步至对端设备。 |
   | assetsKey存在、且对应文件为资产类型。 | 设置资产成功、更新uri信息。 |
@@ -1278,7 +1278,7 @@ createDistributedObject(source: object): DistributedObject
 
 > **说明：**
 >
-> 从API version 8开始支持，从API version 9开始废弃，建议使用[distributedDataObject.create](#distributeddataobjectcreate9)替代。
+> 从API version 8开始支持，从API version 9开始废弃，建议使用[distributedDataObject.create()](#distributeddataobjectcreate9)替代。
 
 **系统能力：** SystemCapability.DistributedDataManager.DataObject.DistributedObject
 
@@ -1329,7 +1329,7 @@ setSessionId(sessionId?: string): boolean
 
 > **说明：**
 >
-> 从API version 8开始支持，从API version 9开始废弃，建议使用[setSessionId](#setsessionid9)替代。
+> 从API version 8开始支持，从API version 9开始废弃，建议使用[setSessionId()](#setsessionid9)替代。
 
 **需要权限：** ohos.permission.DISTRIBUTED_DATASYNC
 

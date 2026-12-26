@@ -122,7 +122,7 @@ OH_UdsPlainText_Destroy(plainText2);
 ## fileUri类型的数据结构的使用
 
 1. 创建fileUri类型的数据结构。
-2. 设置fileUri中的URL和描述信息。
+2. 设置fileUri中的URL和文件类型信息。
 3. 创建OH_UdmfRecord对象，并向OH_UdmfRecord中添加fileUri类型数据。
 4. 获取fileUri数据。
 5. 使用完成后销毁指针。

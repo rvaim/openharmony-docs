@@ -27,7 +27,7 @@ The font does not exist.
  
 **处理步骤**
 
-检查并确保传入的文件格式为.ttf或.ttc，且路径准确。
+检查并确保传入的文件路径准确，且文件格式为.ttf、.ttc或.otf。
 
 ## 31100102 字体文件不支持安装
 
@@ -41,12 +41,12 @@ The font is not supported.
 
 **可能原因**
 
-1. 传入的文件，不是.ttf或.ttc字体文件类型。
+1. 传入的文件不是.ttf、.ttc或.otf格式的字体文件。
 2. 文件内容不符合字体文件格式规范。
  
 **处理步骤**
 
-检查并确保传入.ttf或.ttc格式的文件。
+检查并确保传入.ttf、.ttc或.otf格式的字体文件。
 
 ## 31100103 字体文件拷贝失败
 
@@ -186,7 +186,7 @@ Call failed due to system error.
 
 **可能原因**
 
-在启动数据迁移任务时，系统出现异常。
+调用字体管理接口时，字体服务不可用、服务通信失败或服务内部执行异常。
  
 **处理步骤**
 
@@ -228,7 +228,7 @@ The scope font is not found.
 
 请检查应用是否安装此字体，以及检查字体路径（url）是否正确。
 
-## 31100113 字体服务状态监听器已注册
+## 31100113 字体服务状态变化监听器已注册
 
 **错误信息**
 
@@ -236,17 +236,17 @@ The font observer is already registered.
 
 **错误描述**
 
-字体服务状态监听器已注册，不可重复注册。
+字体服务状态变化监听器已注册，不可重复注册。
 
 **可能原因**
 
-同一应用重复调用[fontManager.onFontObserver](js-apis-font-manager.md#fontmanageronfontobserver)注册字体服务状态监听器。
+同一应用重复调用[fontManager.onFontObserver](js-apis-font-manager.md#fontmanageronfontobserver)注册字体服务状态变化监听器。
 
 **处理步骤**
 
-无需重复注册，如需更新字体服务状态监听器，请先调用[fontManager.offFontObserver](js-apis-font-manager.md#fontmanagerofffontobserver)注销后再重新注册。
+无需重复注册，如需更新字体服务状态变化监听器，请先调用[fontManager.offFontObserver](js-apis-font-manager.md#fontmanagerofffontobserver)注销后再重新注册。
 
-## 31100114 超过字体服务状态监听器最大数量
+## 31100114 超过字体服务状态变化监听器最大数量
 
 **错误信息**
 

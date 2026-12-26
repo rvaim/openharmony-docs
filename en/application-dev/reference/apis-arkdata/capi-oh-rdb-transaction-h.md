@@ -5,7 +5,7 @@
 <!--Designer: @htt1997-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=c582e9253511363cd58a70d18424a8ab03511aae translatedAt=2026-11-16T01:25:51.546Z pushedAt=2026-11-20T07:26:58.145Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b6715765dd19c5aed575e91a73ea5329668a6bcd translatedAt=2026-12-15T12:36:39.604Z pushedAt=2026-12-16T07:52:36.447Z nl=1 -->
 
 ## Overview
 
@@ -102,6 +102,10 @@ Creates a transaction configuration object.
 | Type                                              | Description                                                        |
 | -------------------------------------------------- | ------------------------------------------------------------ |
 | [OH_RDB_TransOptions](capi-rdb-oh-rdb-transoptions.md) * | Pointer to the [OH_RDB_TransOptions](capi-rdb-oh-rdb-transoptions.md) instance when the operation is successful. **NULL** otherwise.<br>After use, you must release the memory through the [OH_RdbTrans_DestroyOptions](#oh_rdbtrans_destroyoptions) API. |
+
+**See also**
+
+[OH_RdbTrans_DestroyOptions](capi-oh-rdb-transaction-h.md#oh_rdbtrans_destroyoptions)
 
 ### OH_RdbTrans_DestroyOptions()
 
@@ -465,6 +469,10 @@ Statements starting with comments are not supported.
 | ---- | ------------------------------------------------------------ |
 | int  | Returns the execution result.<br>**RDB_OK** indicates the operation is successful.<br>**RDB_E_ERROR** indicates a common database error.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified.<br>**RDB_E_ALREADY_CLOSED** indicates that the database is already closed.<br>**RDB_E_WAL_SIZE_OVER_LIMIT** indicates that the size of the WAL log file exceeds the default limit.<br>**RDB_E_SQLITE_FULL** indicates an SQLite error: the database is full.<br>**RDB_E_SQLITE_CORRUPT** indicates that the database is corrupted.<br>**RDB_E_SQLITE_PERM** indicates an SQLite error: access denied.<br>**RDB_E_SQLITE_BUSY** indicates an SQLite error: database file locked.<br>**RDB_E_SQLITE_LOCKED** indicates an SQLite error: database table locked.<br>**RDB_E_SQLITE_NOMEM** indicates an SQLite: insufficient database memory.<br>**RDB_E_SQLITE_READONLY** indicates an SQLite error: attempt to write a read-only database.<br>**RDB_E_SQLITE_IOERR** indicates an SQLite: disk I/O error.<br>**RDB_E_SQLITE_TOO_BIG** indicates an SQLite error: TEXT or BLOB exceeds the size limit.<br>**RDB_E_SQLITE_MISMATCH** indicates an SQLite error: data types mismatch.|
 
+**See also**
+
+[OH_Value_Destroy](capi-oh-data-value-h.md#oh_value_destroy)
+
 ### OH_RdbTrans_Destroy()
 
 ```c
@@ -580,6 +588,16 @@ Ensure that you comply with this constraint when calling this API to avoid error
 | -- | -- |
 | int | Returns the execution result.<br>**RDB_OK** indicates the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified.<br>**RDB_E_WAL_SIZE_OVER_LIMIT** indicates that the size of the WAL log file exceeds the default limit.<br>**RDB_E_NOT_SUPPORTED** indicates that the operation is not supported.<br>**RDB_E_DATABASE_BUSY** indicates that the database is busy.<br>**RDB_E_ALREADY_CLOSED** indicates that the database is already closed.<br>**RDB_E_SQLITE_FULL** indicates an SQLite error: the database is full.<br>**RDB_E_SQLITE_CORRUPT** indicates that the database is corrupted.<br>**RDB_E_SQLITE_BUSY** indicates an SQLite error: database file locked.<br>**RDB_E_SQLITE_LOCKED** indicates an SQLite error: database table locked.<br>**RDB_E_SQLITE_IOERR** indicates an SQLite error: disk I/O error occurs.<br>**RDB_E_SQLITE_TOO_BIG** indicates an SQLite error: TEXT or BLOB exceeds the size limit.<br>**RDB_E_SQLITE_MISMATCH** indicates an SQLite error: data types mismatch.<br>**RDB_E_SQLITE_CONSTRAINT** indicates an SQLite error: aborted due to constraint violation.<br>**RDB_E_SQLITE_ERROR** indicates an SQLite error. Possible causes include syntax errors. For example, the specified table or column does not exist.<br>For details about the error codes, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).|
 
+**See also**
+
+[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)
+
+[OH_Data_VBuckets](capi-rdb-oh-data-vbuckets.md)
+
+[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)
+
+[OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md)
+
 ### OH_RdbTrans_UpdateWithReturning()
 
 ```c
@@ -608,6 +626,18 @@ Updates data in the database based on specified conditions and outputs the chang
 | -- | -- |
 | int | Returns the execution result.<br>**RDB_OK** indicates the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified.<br>**RDB_E_WAL_SIZE_OVER_LIMIT** indicates that the size of the WAL log file exceeds the default limit.<br>**RDB_E_NOT_SUPPORTED** indicates that the operation is not supported.<br>**RDB_E_EMPTY_VALUES_BUCKET** indicates that the value bucket is empty.<br>**RDB_E_DATABASE_BUSY** indicates that the database is busy.<br>**RDB_E_ALREADY_CLOSED** indicates that the database is already closed.<br>**RDB_E_SQLITE_FULL** indicates an SQLite error: the database is full.<br>**RDB_E_SQLITE_CORRUPT** indicates that the database is corrupted.<br>**RDB_E_SQLITE_BUSY** indicates an SQLite error: database file locked.<br>**RDB_E_SQLITE_LOCKED** indicates an SQLite error: database table locked.<br>**RDB_E_SQLITE_IOERR** indicates an SQLite error: disk I/O error occurs.<br>**RDB_E_SQLITE_TOO_BIG** indicates an SQLite error: TEXT or BLOB exceeds the size limit.<br>**RDB_E_SQLITE_MISMATCH** indicates an SQLite error: data types mismatch.<br>**RDB_E_SQLITE_CONSTRAINT** indicates an SQLite error: aborted due to constraint violation.<br>**RDB_E_SQLITE_ERROR** indicates an SQLite error. Possible causes include syntax errors. For example, the specified table or column does not exist.<br>For details about the error codes, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).|
 
+**See also**
+
+[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)
+
+[OH_Data_VBuckets](capi-rdb-oh-data-vbuckets.md)
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
+
+[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)
+
+[OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md)
+
 
 ### OH_RdbTrans_DeleteWithReturning()
 
@@ -634,3 +664,13 @@ Deletes data from the database based on specified conditions and outputs the cha
 | Type| Description|
 | -- | -- |
 | int | Returns the execution result.<br>**RDB_OK** indicates the operation is successful.<br>**RDB_E_INVALID_ARGS** indicates that invalid parameters are specified.<br>**RDB_E_WAL_SIZE_OVER_LIMIT** indicates that the size of the WAL log file exceeds the default limit.<br>**RDB_E_NOT_SUPPORTED** indicates that the operation is not supported.<br>**RDB_E_DATABASE_BUSY** indicates that the database is busy.<br>**RDB_E_ALREADY_CLOSED** indicates that the database is already closed.<br>**RDB_E_SQLITE_FULL** indicates an SQLite error: the database is full.<br>**RDB_E_SQLITE_CORRUPT** indicates that the database is corrupted.<br>**RDB_E_SQLITE_BUSY** indicates an SQLite error: database file locked.<br>**RDB_E_SQLITE_LOCKED** indicates an SQLite error: database table locked.<br>**RDB_E_SQLITE_IOERR** indicates an SQLite error: disk I/O error occurs.<br>**RDB_E_SQLITE_TOO_BIG** indicates an SQLite error: TEXT or BLOB exceeds the size limit.<br>**RDB_E_SQLITE_MISMATCH** indicates an SQLite error: data types mismatch.<br>**RDB_E_SQLITE_ERROR** indicates an SQLite error. Possible causes include syntax errors. For example, the specified table or column does not exist.<br>For details about the error codes, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode).|
+
+**See also**
+
+[OH_Rdb_Transaction](capi-rdb-oh-rdb-transaction.md)
+
+[OH_Predicates](capi-rdb-oh-predicates.md)
+
+[OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode)
+
+[OH_RDB_ReturningContext](capi-rdb-oh-rdb-returningcontext.md)

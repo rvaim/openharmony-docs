@@ -129,5 +129,9 @@
   - [使用ModularObjectExtensionAbility实现模块化对象 (C/C++)](modular-object-extension-development.md)
   - [使用Taihe实现ModularObjectExtensionAbility的IPC通信 (C/C++)](modular-object-extension-ability-taihe.md)
   - [使用ModularObjectDispatcher实现动态接口调用 (C/C++)](modular-object-dispatcher-development.md)
+- 基于LaunchService的启动服务开发指导<!--launch-service-->
+  - [基于LaunchService的启动服务概述](launch-service-overview.md)
+  - [使用LaunchService实现开机自启动服务](launch-service-development.md)
+  - [实现应用与LaunchService的IPC通信](launch-service-ipc.md)
 - [Ability Kit管理类概览](manager-overview.md)
 - [Ability Kit术语](ability-terminology.md)

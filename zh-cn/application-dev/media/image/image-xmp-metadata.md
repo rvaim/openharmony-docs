@@ -63,7 +63,7 @@ XMP（Extensible Metadata Platform，可扩展元数据平台）是一种用于�
            console.info('Succeeded in reading XMP metadata from image.');
            return xmpMetadata;
          }
-         console.info('Failed to read XMP metadata from image.');
+         console.error('Failed to read XMP metadata from image.');
          return undefined;
        } catch (error) {
          console.error(`Failed to read XMP metadata. code is ${(error as BusinessError).code}, message is ${(error as BusinessError).message}`);
@@ -319,7 +319,7 @@ async setLanguageQualifier(xmpMetadata: image.XMPMetadata): Promise<void> {
 ``` TypeScript
 async enumerateNamespaceTags(xmpMetadata: image.XMPMetadata): Promise<void> {
   try {
-    // 遍历Dublin Core命名空间下的全部字段。
+    // 遍历Dublin Core命名空间下的全部标签。
     xmpMetadata.enumerateTags((path: string, tag: image.XMPTag): boolean => {
       console.info(`path: ${path}, name: ${tag.name}, value: ${tag.value}`);
       return true;  // 返回true继续遍历。

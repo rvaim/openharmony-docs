@@ -38,4 +38,4 @@ A component with fixed ratio can be scaled up and down while retaining its aspec
 
 | Name | Type| Description|
 | -------- | -------- | -------- |
-| aspect-ratio | number | Aspect ratio of the component. The value is a floating-point value greater than 0.<br>The value is subjective to the upper and lower limits of the component size.<br>In a flex layout, the main axis size is adjusted first, based on which the cross axis size is adjusted.|
+| aspect-ratio | number | Aspect ratio of the component. The value is a floating-point value greater than 0.<br>The value is subject to the upper and lower limits of the component size.<br>In a flex layout, the main axis size is adjusted first, based on which the cross axis size is adjusted.|

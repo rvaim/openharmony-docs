@@ -5,7 +5,7 @@
 <!--Designer: @htt1997-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=8087a084987721492cec6ad5680b2770c7c9e8c6 translatedAt=2026-11-16T01:20:22.175Z pushedAt=2026-11-20T07:24:30.607Z nl=1 -->
+<!-- md-trans-meta sourceCommit=36d125c8e08131160b9c7143b74f124563b93fc8 translatedAt=2026-12-15T12:25:26.390Z pushedAt=2026-12-16T07:52:36.415Z nl=1 -->
 
 Provides APIs to access the result set obtained by querying the RDB store. This result set is the collection of results returned with the **query()** method called.
 
@@ -909,8 +909,10 @@ async function getRowsExample(store : relationalStore.RdbStore) {
       let maxCount: number = 50;
       // Obtain data from the current row of the result set. By default, the first fetch starts from the first row of the current result set. Subsequent fetches start from the row following the last row retrieved.
       // getRows automatically moves the current row of the result set to the next position after the end of the last getRows retrieval. There is no need to use APIs such as goToFirstRow and goToNextRow to move it.
-      while ((rows = await resultSet.getRows(maxCount)).length != 0) {
+      rows = await resultSet.getRows(maxCount);
+      while (rows.length != 0) {
         console.info(JSON.stringify(rows[0]));
+        rows = await resultSet.getRows(maxCount);
       }
     }
   
@@ -919,9 +921,11 @@ async function getRowsExample(store : relationalStore.RdbStore) {
       let rows: Array<relationalStore.ValuesBucket>;
       let maxCount: number = 50;
       let position: number = 50;
-      while ((rows = await resultSet.getRows(maxCount, position)).length != 0) {
+      rows = await resultSet.getRows(maxCount, position);
+      while (rows.length != 0) {
         console.info(JSON.stringify(rows[0]));
         position += rows.length;
+        rows = await resultSet.getRows(maxCount, position);
       }
       resultSet!.close();
     }
@@ -987,12 +991,14 @@ async function getRowsDataExample(store : relationalStore.RdbStore) {
       // getRowsData automatically moves the current row of the result set to the next row after the end position of the last retrieval by getRowsData. You do not need to use the goToNextRow API to move the row.
       let maxCount: number = 50;
       let rowCount: number = 0;
-      while ((rowsData = await resultSet.getRowsData(maxCount)).length != 0) {
+      rowsData = await resultSet.getRowsData(maxCount);
+      while (rowsData.length != 0) {
         rowsData.forEach((rowData, index) => {
           // Query result of the row specified by rowCount + index + 1
           console.info(`${rowCount + index + 1}: ${rowData}`);
         });
         rowCount += rowsData.length;
+        rowsData = await resultSet.getRowsData(maxCount);
       }
     }
   
@@ -1001,12 +1007,14 @@ async function getRowsDataExample(store : relationalStore.RdbStore) {
       let rowsData: relationalStore.RowsData;
       let maxCount: number = 50;
       let position: number = 50;
-      while ((rowsData = await resultSet.getRowsData(maxCount, position)).length != 0) {
+      rowsData = await resultSet.getRowsData(maxCount, position);
+      while (rowsData.length != 0) {
         rowsData.forEach((rowData, index) => {
           // Query result of the row specified by position + index + 1
           console.info(`${position + index + 1}: ${rowData}`);
         });
         position += rowsData.length;
+        rowsData = await resultSet.getRowsData(maxCount, position);
       }
       resultSet!.close();
     }

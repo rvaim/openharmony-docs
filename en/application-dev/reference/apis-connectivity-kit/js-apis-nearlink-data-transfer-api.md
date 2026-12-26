@@ -5,13 +5,13 @@
 <!--Designer: @lilong32; @CCCZKing-->
 <!--Tester: @zhangjiaji111-->
 <!--Adviser: @zhang_yixin13-->
+<!-- md-trans-meta sourceCommit=1096fd91ebbd9eb81df1df1aaf9f5377cd5883b1 translatedAt=2026-12-15T02:10:41.730Z pushedAt=2026-12-18T02:24:20.035Z nl=1 -->
 
 
 This module provides the NearLink data transfer capability, including port channel management, connection management, data sending and receiving, and connection status query and subscription.
 
 
 **Since:** 26.0.0
-
 
 ## Modules to Import
 
@@ -30,6 +30,8 @@ Enumerates the connection states with a remote device.
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
 | Type| Description|
@@ -43,15 +45,19 @@ createPort(uuid: string): void
 
 Registers a port channel. A port channel can be used to connect to a remote device only after being registered. If the port channel is no longer needed after use, call [dataTransfer.destroyPort](#datatransferdestroyport) to destroy it.
 
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **Required permissions:** ohos.permission.ACCESS_NEARLINK
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
@@ -63,8 +69,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 801 | Capability not supported because the chip does not support it. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 36100003 | NearLink disabled. |
 | 36100020 | The UUID is already registered. |
 | 36100021 | Port exceeds the upper limit. |
@@ -72,7 +78,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | 36100044 | NearLink standard UUID not allowed. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { dataTransfer } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -93,15 +99,19 @@ destroyPort(uuid: string): void
 
 Destroys the port channel.
 
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **Required permissions:** ohos.permission.ACCESS_NEARLINK
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
@@ -113,15 +123,15 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 801 | Capability not supported because the chip does not support it. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 36100003 | NearLink disabled. |
 | 36100022 | The UUID is not registered. |
 | 36100043 | Invalid UUID. |
 | 36100044 | NearLink standard UUID not allowed. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { dataTransfer } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -142,21 +152,25 @@ connect(params: ConnectionParams): Promise&lt;void&gt;
 
 Connects to a remote device. This API uses a promise to return the result.
 
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **Required permissions:** ohos.permission.ACCESS_NEARLINK
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | params | [ConnectionParams](#connectionparams) | Yes| Connection parameters of the port.|
 
-**Return value**
+**Return value** 
 
 | Type| Description|
 | -------- | -------- |
@@ -168,15 +182,15 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 801 | Capability not supported because the chip does not support it. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 36100003 | NearLink disabled. |
 | 36100041 | Invalid address. |
 | 36100043 | Invalid UUID. |
 | 36100044 | NearLink standard UUID not allowed. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { dataTransfer } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -204,21 +218,25 @@ disconnect(params: ConnectionParams): Promise&lt;void&gt;
 
 Disconnects from the remote device. This method is called to disconnect from the remote device after it is successfully connected using [dataTransfer.connect](#datatransferconnect). This API uses a promise to return the result.
 
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **Required permissions:** ohos.permission.ACCESS_NEARLINK
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | params | [ConnectionParams](#connectionparams) | Yes| Connection parameters of the port.|
 
-**Return value**
+**Return value** 
 
 | Type| Description|
 | -------- | -------- |
@@ -230,15 +248,15 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 801 | Capability not supported because the chip does not support it. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 36100003 | NearLink disabled. |
 | 36100041 | Invalid address. |
 | 36100043 | Invalid UUID. |
 | 36100044 | NearLink standard UUID not allowed. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { dataTransfer } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -268,13 +286,17 @@ Subscribes to the connection state change event of the port channel. This API us
 
 The app must have the **ohos.permission.ACCESS_NEARLINK** permission to receive this event.
 
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
@@ -286,10 +308,10 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 801 | Capability not supported because the chip does not support it. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { dataTransfer } from '@kit.ConnectivityKit';
 import { BusinessError, Callback } from '@kit.BasicServicesKit';
@@ -311,13 +333,17 @@ offConnectionStateChanged(callback?: Callback&lt;ConnectionResult&gt;): void
 
 Unsubscribes from the connection state change event of the port channel. This API uses an asynchronous callback to return the result.
 
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
@@ -329,10 +355,10 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 801 | Capability not supported because the chip does not support it. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { dataTransfer } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -351,21 +377,25 @@ getConnectionState(params: ConnectionStateParams): ConnectionState
 
 Obtains the port channel connection state with a remote device.
 
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **Required permissions:** ohos.permission.ACCESS_NEARLINK
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | params | [ConnectionStateParams](#connectionstateparams) | Yes| Connection parameters of the port.|
 
-**Return value**
+**Return value** 
 
 | Type| Description|
 | -------- | -------- |
@@ -377,15 +407,15 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 801 | Capability not supported because the chip does not support it. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 36100003 | NearLink disabled. |
 | 36100041 | Invalid address. |
 | 36100043 | Invalid UUID in connection parameters. |
 | 36100044 | NearLink standard UUID not allowed. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { dataTransfer } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -409,21 +439,25 @@ writeData(params: DataParams): Promise&lt;void&gt;
 
 Sends data to a remote device using the device address and UUID. This API uses a promise to return the result.
 
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **Required permissions:** ohos.permission.ACCESS_NEARLINK
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | params | [DataParams](#dataparams) | Yes| Parameters for data sending, including the remote device address, service UUID, and data packet to send.|
 
-**Return value**
+**Return value** 
 
 | Type| Description|
 | -------- | -------- |
@@ -435,16 +469,16 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
-| 801 | Capability not supported because the chip does not support it. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 36100003 | NearLink disabled. |
-| 36100023 | Write data congestion. |
+| 36100023 | Data transmission congested. |
 | 36100041 | Invalid address. |
 | 36100043 | Invalid UUID. |
 | 36100044 | NearLink standard UUID not allowed. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { dataTransfer } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -480,13 +514,17 @@ Subscribes to the port channel data receiving event. This API uses an asynchrono
 
 The app must have the **ohos.permission.ACCESS_NEARLINK** permission to receive this event.
 
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
@@ -498,10 +536,10 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 801 | Capability not supported because the chip does not support it. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { dataTransfer } from '@kit.ConnectivityKit';
 import { BusinessError, Callback } from '@kit.BasicServicesKit';
@@ -523,13 +561,17 @@ offReadData(callback?: Callback&lt;DataParams&gt;): void
 
 Unsubscribes from the port channel data receiving event. This API uses an asynchronous callback to return the result.
 
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
@@ -541,10 +583,10 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 801 | Capability not supported because the chip does not support it. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { dataTransfer } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -565,6 +607,8 @@ Defines the parameters for initiating a port connection.
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
 | Name| Type| Read-Only| Optional| Description|
@@ -572,6 +616,7 @@ Defines the parameters for initiating a port connection.
 | address | string | No| No| NearLink address of a remote device. The address format is **11:22:33:AA:BB:FF**.|
 | uuid | string | No| No| NearLink service UUID, which is a string of 36 characters. The value consists of 32 hexadecimal digits and four hyphens (-), for example, **FFFFFFFF-1234-5678-ABCD-000000001234**, which indicates a 128-bit ID. The value cannot be set to a standard NearLink UUID.|
 | transferMode | [TransferMode](#transfermode) | No| Yes| Data transfer mode with a remote device. The default value is **BASIC**.|
+| frameType | [nearlinkConstant.FrameType](js-apis-nearlink-constant.md#frametype) | No | Yes | Wireless frame type. The default value is FRAME_TYPE_1.<br>**Starting version:** 26.1.0 |
 
 
 ## DataParams
@@ -581,6 +626,8 @@ Defines the parameters for port data sending and receiving.
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 
@@ -598,6 +645,8 @@ Represents the result of port connection parameter negotiation with a remote dev
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 
@@ -617,6 +666,8 @@ Defines the parameters for obtaining the port channel connection state.
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
 | Name| Type| Read-Only| Optional| Description|
@@ -632,6 +683,8 @@ Enumerates the data transfer modes with a remote device.
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 

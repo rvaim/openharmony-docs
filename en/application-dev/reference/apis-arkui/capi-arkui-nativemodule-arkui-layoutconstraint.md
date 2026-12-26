@@ -1,12 +1,11 @@
 # ArkUI_LayoutConstraint
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @fenglinbailu-->
 <!--Designer: @fenglinbailu-->
 <!--Tester: @liuli0427-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=75a7d62c0702c21a06ca0119552a942305a023cc translatedAt=2026-08-19T08:24:03.835Z pushedAt=2026-08-20T02:11:23.673Z -->
+<!-- md-trans-meta sourceCommit=87223b0549de24deb19a4e19737d7898a66470fc translatedAt=2026-12-15T01:36:23.078Z pushedAt=2026-12-16T02:40:59.742Z nl=1 -->
 
 ```c
 typedef struct ArkUI_LayoutConstraint ArkUI_LayoutConstraint
@@ -20,4 +19,5 @@ Defines the layout constraint for limiting the size range during component layou
 
 **Related module**: [ArkUI_NativeModule](capi-arkui-nativemodule.md)
 
-**Header file**: [native_type.h](capi-native-type-h.md)
+**Header file**: [common_type.h](capi-common-type-h.md)
+

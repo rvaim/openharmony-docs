@@ -66,6 +66,8 @@ Allows an application to add, remove, and modify **Contacts**.
 
 **Authorization mode**: user_grant
 
+**Supported devices**: phones | TVs | wearables | PCs/2-in-1 devices | tablets | cars | smarthomehosts
+
 **Since**: 8
 
 ## ohos.permission.READ_AUDIO
@@ -176,7 +178,9 @@ Allows extended peripheral drivers to access the USB DDK interfaces to implement
 
 **Authorization mode**: system_grant
 
-**Since**: 11
+**Supported devices**: PCs/2-in-1 devices | tablets
+
+**Since**: 10
 
 ## ohos.permission.ACCESS_DDK_HID
 
@@ -187,6 +191,8 @@ Allows extended peripheral drivers to access the HID DDK interfaces to implement
 **Permission level**: system_basic
 
 **Authorization mode**: system_grant
+
+**Supported devices**: PCs/2-in-1 devices | tablets
 
 **Since**: 11
 
@@ -296,6 +302,8 @@ Currently, this permission is available only to 2-in-1 device applications.
 **Permission level**: system_basic
 
 **Authorization mode**: system_grant
+
+**Supported devices**: PCs/2-in-1 devices | tablets
 
 **Since**: 13
 
@@ -614,6 +622,8 @@ This permission can be requested successfully only when:
 
 **Extra data**: Yes. For details about the configuration method, see [UI-based Driver Development](../../device/driver/externaldevice-guidelines.md#application-signing).
 
+**Supported devices**: PCs/2-in-1 devices | tablets
+
 **Since**: 18
 
 ## ohos.permission.ACCESS_DDK_SCSI_PERIPHERAL
@@ -632,6 +642,8 @@ Peripherals connected to the host via a USB bus and:
 **Permission level**: system_basic
 
 **Authorization mode**: system_grant
+
+**Supported devices**: PCs/2-in-1 devices | tablets
 
 **Since**: 18
 
@@ -652,7 +664,7 @@ Peripherals connected to the host via a USB bus and:
 
 **Authorization mode**: system_grant
 
-**Supported devices: ** PCs/2-in-1 devices | tablets
+**Supported devices**: PCs/2-in-1 devices | tablets
 
 **Since**: 18
 
@@ -1830,22 +1842,6 @@ After obtaining this permission, an application can start the HiShell command-li
 
 **Since**: 26.1.0
 
-## ohos.permission.CONTROL_COMPONENT
-
-Allows an application to manage whether specified components can be controlled via simulated control.
-
-With this permission, the application can mark specified components as restricted from simulated control, preventing other applications (such as AI agent applications) from operating these components via simulated control.
-
-<!--RP119--><!--RP119End-->
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-**Supported devices**: phones | PCs/2-in-1 devices | tablets
-
-**Since**: 26.1.0
-
 ## ohos.permission.HOOK_INPUT_EVENT
 
 Allows an application to intercept input events.
@@ -1903,3 +1899,33 @@ Allows an application to mount hdc debugging paths.
 **Valid since**: 20
 
 **Changelog**: This permission is available to system applications in API versions 20 to 26.0.0, and available to normal applications since API version 26.0.1.
+
+## ohos.permission.KEEP_BACKGROUND_RUNNING_WHEN_IDLE
+
+Allows an application to keep running in the background when the system is idle.
+
+With this permission, an application is exempt from background power consumption restrictions when the system is idle and can continue running in the background, ensuring that long-running tasks such as audio playback or location reporting are not interrupted by the system. 
+
+<!--RP134--><!--RP134End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Supported devices**: phones | tablets
+
+**Since**: 26.1.0
+
+## ohos.permission.KEEP_BLUETOOTH_ALIVE
+
+Allows an application to maintain a Bluetooth connection while running in the background.
+
+<!--RP135--><!--RP135End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Supported devices**: phones | tablets
+
+**Since**: 26.1.0

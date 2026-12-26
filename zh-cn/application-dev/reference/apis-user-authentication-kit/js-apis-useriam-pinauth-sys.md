@@ -29,23 +29,24 @@
 
 ### 核心函数类型
 
-- **[pinAuth.setPinValidityPeriod](#pinauthsetpinvalidityperiod)**：设置PIN码有效期。
-- **[pinAuth.getPinValidityPeriod](#pinauthgetpinvalidityperiod)**：查询PIN码有效期。
-- **[pinAuth.clearPinValidityPeriod](#pinauthclearpinvalidityperiod)**：清除PIN码有效期策略。
-- **[pinAuth.setPinDeletionDisabledState](#pinauthsetpindeletiondisabledstate)**：设置PIN码删除功能的禁用状态。
-- **[pinAuth.getPinDeletionDisabledState](#pinauthgetpindeletiondisabledstate)**：查询PIN码删除功能的禁用状态。
-- **[pinAuth.clearPinDeletionDisabledState](#pinauthclearpindeletiondisabledstate)**：清除PIN码删除功能的禁用状态。
-- **[pinAuth.setPinHistoryCheckRange](#pinauthsetpinhistorycheckrange)**：设置PIN码历史检查范围。
-- **[pinAuth.getPinHistoryCheckRange](#pinauthgetpinhistorycheckrange)**：查询PIN码历史检查范围。
-- **[pinAuth.clearPinHistoryCheckRange](#pinauthclearpinhistorycheckrange)**：清除PIN码历史检查范围策略。
-- **[pinAuth.setPinComplexityPolicy](#pinauthsetpincomplexitypolicy)**：设置PIN码复杂度检查策略。
-- **[pinAuth.getPinComplexityPolicy](#pinauthgetpincomplexitypolicy)**：查询PIN码复杂度检查策略。
-- **[pinAuth.clearPinComplexityPolicy](#pinauthclearpincomplexitypolicy)**：清除PIN码复杂度检查策略。
+- **[pinAuth.setPinValidityPeriod()](#pinauthsetpinvalidityperiod)**：设置PIN码有效期。
+- **[pinAuth.getPinValidityPeriod()](#pinauthgetpinvalidityperiod)**：查询PIN码有效期。
+- **[pinAuth.clearPinValidityPeriod()](#pinauthclearpinvalidityperiod)**：清除PIN码有效期策略。
+- **[pinAuth.setPinDeletionDisabledState()](#pinauthsetpindeletiondisabledstate)**：设置PIN码删除功能的禁用状态。
+- **[pinAuth.getPinDeletionDisabledState()](#pinauthgetpindeletiondisabledstate)**：查询PIN码删除功能的禁用状态。
+- **[pinAuth.clearPinDeletionDisabledState()](#pinauthclearpindeletiondisabledstate)**：清除PIN码删除功能的禁用状态。
+- **[pinAuth.setPinHistoryCheckRange()](#pinauthsetpinhistorycheckrange)**：设置PIN码历史检查范围。
+- **[pinAuth.getPinHistoryCheckRange()](#pinauthgetpinhistorycheckrange)**：查询PIN码历史检查范围。
+- **[pinAuth.clearPinHistoryCheckRange()](#pinauthclearpinhistorycheckrange)**：清除PIN码历史检查范围策略。
+- **[pinAuth.setPinComplexityPolicy()](#pinauthsetpincomplexitypolicy)**：设置PIN码复杂度检查策略。
+- **[pinAuth.getPinComplexityPolicy()](#pinauthgetpincomplexitypolicy)**：查询PIN码复杂度检查策略。
+- **[pinAuth.clearPinComplexityPolicy()](#pinauthclearpincomplexitypolicy)**：清除PIN码复杂度检查策略。
 
 ## API组合使用关系说明
 
 使用pinAuth模块的典型流程如下：
 
+<!--no-check-->
 ```ts
 // 以下为阐述调用逻辑的伪代码，仅提供步骤说明，不提供详细的可执行代码。
 // 1. 设置PIN码有效期（例如7天）。

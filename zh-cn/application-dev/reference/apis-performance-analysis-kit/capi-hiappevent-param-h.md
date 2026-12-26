@@ -45,3 +45,4 @@
 | OH_APP_CRASH_PARAM_MERGE_CPPCRASH_APP_LOG "merge_cppcrash_app_log" | 用于设置APP_CRASH事件中的CPP_CRASH类型的日志规格，是否在CPP_CRASH场景拼接应用沙箱中指定文件的日志。<br>**起始版本：** 24 |
 | OH_APP_CRASH_PARAM_COLLECT_MINIDUMP "collect_minidump" | <!--RP1-->用于APP_CRASH事件，是否使能minidump。<!--RP1End--><br>**起始版本：** 26.0.0 |
 | OH_APP_CRASH_PARAM_PUBLISH_ON_NEXT_LAUNCH "publish_on_next_launch" | 用于APP_CRASH事件，是否使能固定在重启后收到事件回调。<br>**起始版本：** 26.1.0 |
+| OH_SCROLL_JANK_PARAM_THRESHOLD "scroll_jank_threshold" | 用于SCROLL_JANK事件，是否触发滑动丢帧的时间阈值。<br>**起始版本：** 26.1.0 |

@@ -1,4 +1,4 @@
-# ChipGroupV2 (system API)
+# ChipGroupV2 (System API)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @song-song-song-->

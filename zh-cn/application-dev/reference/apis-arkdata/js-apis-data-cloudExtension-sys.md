@@ -717,7 +717,7 @@ heartbeat(lockId: number): Promise&lt;Result&lt;LockInfo&gt;&gt;
 
 | 参数名 | 类型   | 必填 | 说明                  |
 | ------ | ------ | ---- | --------------------- |
-| lockId | number | 是   | 表示需要延时的锁ID，取值为[lock](#lock)方法返回的LockInfo中的lockId。 |
+| lockId | number | 是   | 表示需要延时的锁ID，取值为[lock()](#lock)返回的LockInfo中的lockId。 |
 
 **返回值：**
 
@@ -763,7 +763,7 @@ unlock(lockId: number): Promise&lt;Result&lt;boolean&gt;&gt;
 
 | 参数名 | 类型   | 必填 | 说明          |
 | ------ | ------ | ---- | ------------- |
-| lockId | number | 是   | 表示锁的ID，取值为[lock](#lock)方法返回的LockInfo中的lockId。 |
+| lockId | number | 是   | 表示锁的ID，取值为[lock()](#lock)返回的LockInfo中的lockId。 |
 
 **返回值：**
 
@@ -1005,7 +1005,7 @@ class MyCloudService implements cloudExtension.CloudService {
 
 connectDB(bundleName: string, database: Database): Promise&lt;rpc.RemoteObject&gt;
 
-系统内部通过该接口获取[CloudDB](#clouddb)的[RemoteObject](../apis-ipc-kit/js-apis-rpc.md#remoteobject)对象，可以通过[createCloudDBStub](#cloudextensioncreateclouddbstub)接口进行创建，使用Promise异步回调。
+系统内部通过该接口获取[CloudDB](#clouddb)的[RemoteObject](../apis-ipc-kit/js-apis-rpc.md#remoteobject)对象，可以通过[createCloudDBStub()](#cloudextensioncreateclouddbstub)进行创建，使用Promise异步回调。
 
 **系统接口：** 此接口为系统接口。
 
@@ -1047,7 +1047,7 @@ class MyCloudService implements cloudExtension.CloudService {
 
 connectAssetLoader(bundleName: string, database: Database): Promise&lt;rpc.RemoteObject&gt;
 
-系统内部通过该接口获取[AssetLoader](#assetloader)的[RemoteObject](../apis-ipc-kit/js-apis-rpc.md#remoteobject)对象，可以通过[createAssetLoaderStub](#cloudextensioncreateassetloaderstub)接口进行创建，使用Promise异步回调。
+系统内部通过该接口获取[AssetLoader](#assetloader)的[RemoteObject](../apis-ipc-kit/js-apis-rpc.md#remoteobject)对象，可以通过[createAssetLoaderStub()](#cloudextensioncreateassetloaderstub)进行创建，使用Promise异步回调。
 
 **系统接口：** 此接口为系统接口。
 
@@ -1089,7 +1089,7 @@ class MyCloudService implements cloudExtension.CloudService {
 
 connectShareCenter(userId: number, bundleName: string): Promise&lt;rpc.RemoteObject&gt;
 
-系统内部通过该接口获取[ShareCenter](#sharecenter)的[RemoteObject](../apis-ipc-kit/js-apis-rpc.md#remoteobject)对象，可以通过[createShareServiceStub](#cloudextensioncreateshareservicestub)接口进行创建，使用Promise异步回调。
+系统内部通过该接口获取[ShareCenter](#sharecenter)的[RemoteObject](../apis-ipc-kit/js-apis-rpc.md#remoteobject)对象，可以通过[createShareServiceStub()](#cloudextensioncreateshareservicestub)进行创建，使用Promise异步回调。
 
 **系统接口：** 此接口为系统接口。
 

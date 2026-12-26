@@ -28,4 +28,4 @@ Defines the string type parameter used by the component callback event, which is
 
 | Name| Description|
 | -- | -- |
-| const char* pStr | String data passed in the component callback event. |
+| const char* pStr | Pointer to the string data passed in the component callback event. |

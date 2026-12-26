@@ -1105,7 +1105,7 @@ async function testSignVerify() {
 
 ### ML-DSA Signature Mode
 
-ML-DSA (44/65/87) supports three signature modes, which are specified by `HUKS_TAG_PQC_SIG_MODE`. For the values, see [HuksPQCSigMode](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukspqcsigmode):
+ML-DSA (44/65/87) supports three signature modes, which are specified by `HUKS_TAG_PQC_SIG_MODE`. For the values, see [HuksPQCSigMode](../../reference/apis-universal-keystore-kit/js-apis-huks.md):
 
 | Mode | inData | Additional Parameter | Description |
 | ---- | ------ | -------- | ---- |

@@ -135,3 +135,378 @@ try {
     console.error(`Failed to set brightness. Code: ${err.code}, message: ${err.message}`);
 }
 ```
+
+## brightness.isScreenFlashSupport
+
+isScreenFlashSupport(): boolean
+
+Checks whether the current device supports screen flash.
+
+**Since:** 26.0.1
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API:** This is a system API.
+
+**System capability:** SystemCapability.PowerManager.DisplayPowerManager
+
+**Return value**
+
+| Type | Description |
+| --- | --- |
+| boolean | Result of the query. The value **true** indicates that screen flash is supported, and **false** indicates the opposite. |
+
+**Error codes**
+
+For details about the error codes, see [Brightness Error Codes](errorcode-brightness.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message |
+| --- | --- |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 4700101 | Failed to connect to the service. |
+
+**Example**
+
+```js
+try {
+    let isSupport = brightness.isScreenFlashSupport();
+    console.info(`Screen flash support: ${isSupport}`);
+} catch (err) {
+    console.error(`Failed to check screen flash support. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## brightness.setAutoModeEnabled
+
+setAutoModeEnabled(enable: boolean): void
+
+Sets whether to enable the automatic brightness adjustment mode for the screen with ID 0.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API:** This is a system API.
+
+**System capability:** SystemCapability.PowerManager.DisplayPowerManager
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| enable | boolean | Yes | Whether to enable the automatic brightness adjustment mode. The value **true** indicates that the automatic brightness adjustment mode is enabled, and **false** indicates the opposite. |
+
+**Error codes**
+
+For details about the error codes, see [Brightness Error Codes](errorcode-brightness.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message |
+| --- | --- |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 4700101 | Failed to connect to the service. |
+
+**Example**
+
+```js
+try {
+    brightness.setAutoModeEnabled(true);
+} catch (err) {
+    console.error(`Failed to set auto mode enabled. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## brightness.setAutoModeEnabled
+
+setAutoModeEnabled(enable: boolean, displayId: number): void
+
+Sets whether to enable the automatic brightness adjustment mode for the specified screen.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API:** This is a system API.
+
+**System capability:** SystemCapability.PowerManager.DisplayPowerManager
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| enable | boolean | Yes | Whether to enable the automatic brightness adjustment mode. The value **true** indicates that the automatic brightness adjustment mode is enabled, and **false** indicates the opposite. |
+| displayId | number | Yes | Screen ID. The value range is [0, 10000]. |
+
+**Error codes**
+
+For details about the error codes, see [Brightness Error Codes](errorcode-brightness.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message |
+| --- | --- |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 4700101 | Failed to connect to the service. |
+
+**Example**
+
+```js
+try {
+    brightness.setAutoModeEnabled(true, 0);
+} catch (err) {
+    console.error(`Failed to set auto mode enabled. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## brightness.getAutoModeEnabled
+
+getAutoModeEnabled(): boolean
+
+Checks whether the automatic brightness adjustment mode is enabled for the screen with ID 0.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API:** This is a system API.
+
+**System capability:** SystemCapability.PowerManager.DisplayPowerManager
+
+**Return value**
+
+| Type | Description |
+| --- | --- |
+| boolean | Result of the query. The value **true** indicates that the automatic brightness adjustment mode is enabled, and **false** indicates the opposite. |
+
+**Error codes**
+
+For details about the error codes, see [Brightness Error Codes](errorcode-brightness.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message |
+| --- | --- |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 4700101 | Failed to connect to the service. |
+
+**Example**
+
+```js
+try {
+    let enabled = brightness.getAutoModeEnabled();
+    console.info(`Auto mode enabled: ${enabled}`);
+} catch (err) {
+    console.error(`Failed to get auto mode enabled. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## brightness.getAutoModeEnabled
+
+getAutoModeEnabled(displayId: number): boolean
+
+Checks whether the automatic brightness adjustment mode is enabled for the specified screen.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API:** This is a system API.
+
+**System capability:** SystemCapability.PowerManager.DisplayPowerManager
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| displayId | number | Yes | Screen ID. The value range is [0, 10000]. |
+
+**Return value**
+
+| Type | Description |
+| --- | --- |
+| boolean | Result of the query. The value **true** indicates that the automatic brightness adjustment mode is enabled, and **false** indicates the opposite. |
+
+**Error codes**
+
+For details about the error codes, see [Brightness Error Codes](errorcode-brightness.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message |
+| --- | --- |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 4700101 | Failed to connect to the service. |
+
+**Example**
+
+```js
+try {
+    let enabled = brightness.getAutoModeEnabled(0);
+    console.info(`Auto mode enabled: ${enabled}`);
+} catch (err) {
+    console.error(`Failed to get auto mode enabled. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## brightness.onAutoModeChange
+
+onAutoModeChange(callback: Callback&lt;boolean&gt;): void
+
+Subscribes to automatic brightness adjustment mode change events of the screen with ID 0.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API:** This is a system API.
+
+**System capability:** SystemCapability.PowerManager.DisplayPowerManager
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| callback | Callback&lt;boolean&gt; | Yes | Callback function. The value **true** indicates that the automatic brightness adjustment mode is enabled, and **false** indicates the opposite. |
+
+**Error codes**
+
+For details about the error codes, see [Brightness Error Codes](errorcode-brightness.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message |
+| --- | --- |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 4700101 | Failed to connect to the service. |
+
+**Example**
+
+```js
+let callback = (enabled: boolean) => {
+    console.info(`Auto mode changed: ${enabled}`);
+};
+try {
+    brightness.onAutoModeChange(callback);
+} catch (err) {
+    console.error(`Failed to register auto mode change callback. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## brightness.offAutoModeChange
+
+offAutoModeChange(callback?: Callback&lt;boolean&gt;): void
+
+Unsubscribes from automatic brightness adjustment mode change events. If the callback is not registered, no operation is performed.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API:** This is a system API.
+
+**System capability:** SystemCapability.PowerManager.DisplayPowerManager
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| callback | Callback&lt;boolean&gt; | No | Callback function to unregister. |
+
+**Error codes**
+
+For details about the error codes, see [Brightness Error Codes](errorcode-brightness.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message |
+| --- | --- |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 4700101 | Failed to connect to the service. |
+
+**Example**
+
+```js
+let callback = (enabled: boolean) => {
+    console.info(`Auto mode changed: ${enabled}`);
+};
+try {
+    brightness.offAutoModeChange(callback);
+} catch (err) {
+    console.error(`Failed to unregister auto mode change callback. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## brightness.onAutoModeChangeByDisplayId
+
+onAutoModeChangeByDisplayId(displayId: number, callback: Callback&lt;boolean&gt;): void
+
+Subscribes to automatic brightness adjustment mode change events of the specified screen.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API:** This is a system API.
+
+**System capability:** SystemCapability.PowerManager.DisplayPowerManager
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| displayId | number | Yes | Screen ID. The value range is [0, 10000]. |
+| callback | Callback&lt;boolean&gt; | Yes | Callback function. The value **true** indicates that the automatic brightness adjustment mode is enabled, and **false** indicates the opposite. |
+
+**Error codes**
+
+For details about the error codes, see [Brightness Error Codes](errorcode-brightness.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message |
+| --- | --- |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 4700101 | Failed to connect to the service. |
+
+**Example**
+
+```js
+let callback = (enabled: boolean) => {
+    console.info(`Auto mode changed: ${enabled}`);
+};
+try {
+    brightness.onAutoModeChangeByDisplayId(0, callback);
+} catch (err) {
+    console.error(`Failed to register auto mode change callback. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## brightness.offAutoModeChangeByDisplayId
+
+offAutoModeChangeByDisplayId(displayId: number, callback?: Callback&lt;boolean&gt;): void
+
+Unsubscribes from automatic brightness adjustment mode change events. If the listener with the specified ID does not exist, no operation is performed.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API:** This is a system API.
+
+**System capability:** SystemCapability.PowerManager.DisplayPowerManager
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| displayId | number | Yes | Screen ID. The value range is [0, 10000]. |
+| callback | Callback&lt;boolean&gt; | No | Callback function to unregister. |
+
+**Error codes**
+
+For details about the error codes, see [Brightness Error Codes](errorcode-brightness.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message |
+| --- | --- |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 4700101 | Failed to connect to the service. |
+
+**Example**
+
+```js
+let callback = (enabled: boolean) => {
+    console.info(`Auto mode changed: ${enabled}`);
+};
+try {
+    brightness.offAutoModeChangeByDisplayId(0, callback);
+} catch (err) {
+    console.error(`Failed to unregister auto mode change callback. Code: ${err.code}, message: ${err.message}`);
+}
+```

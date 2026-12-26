@@ -30,8 +30,8 @@
 
 | 接口 | 说明 |
 | ---- | ---- |
-| createDeferredPreviewOutput(profile: Profile): Promise\<PreviewOutput> | 创建延迟预览输出对象，在配流时替代普通的预览输出对象加入数据流。 |
-| addDeferredSurface(surfaceId: string): Promise\<void> | 配置延迟预览的Surface，可以在[session.commitConfig](../../reference/apis-camera-kit/arkts-apis-camera-Session.md#commitconfig11)配流和[session.start](../../reference/apis-camera-kit/arkts-apis-camera-Session.md#start11)启流之后运行。 |
+| createDeferredPreviewOutput(profile: Profile): PreviewOutput | 创建延迟预览输出对象，在配流时替代普通的预览输出对象加入数据流。 |
+| addDeferredSurface(surfaceId: string): void | 配置延迟预览的Surface，可以在[session.commitConfig](../../reference/apis-camera-kit/arkts-apis-camera-Session.md#commitconfig11)配流和[session.start](../../reference/apis-camera-kit/arkts-apis-camera-Session.md#start11)启流之后运行。 |
 
 ### 开发示例
 

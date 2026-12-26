@@ -282,7 +282,7 @@ static JSVM_CpuProfiler ProfilingBegin(JSVM_VM vm) {
     // The output data will be saved to /data/app/el2/100/base/com.example.helloworld/files/heap-snapshot-begin.heapsnapshot.
     ofstream heapSnapshot("/data/storage/el2/base/files/heap-snapshot-begin.heapsnapshot",
                           ios::out | ios::binary | ios::trunc);
-    // Task a heap snapshot before the JS code is executed.
+    // Take a heap snapshot before the JS code is executed.
     OH_JSVM_TakeHeapSnapshot(vm, OutputStream, &heapSnapshot);
     JSVM_CpuProfiler cpuProfiler;
     // Start the CPU Profiler.

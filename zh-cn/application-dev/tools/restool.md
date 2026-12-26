@@ -21,7 +21,7 @@ restool工具存放在SDK安装目录下的toolchains文件夹中。
 | -------- | -------- | -------- | -------- |
 | -i/--inputPath | 不可缺省 | 带参数 | 指定需要构建的资源目录或者资源中间件。<br>在资源目录中支持指定一个编译好的HAP/HSP资源目录（解压态），在此HAP/HSP的基础上完成叠加编译。<br>具体可参考如下[编译资源命令](#编译资源)。 |
 | -j/--json | 不可缺省 | 带参数 | 指定config.json或者module.json文件路径。 |
-| -o/--outputPath | 不可缺省 | 带参数 | 指定已编译资源的输出路径。 |
+| -o/--outputPath | 不可缺省 | 带参数 | 指定已编译资源的输出路径，输出目录必须已存在。 |
 | -p/--packageName | 不可缺省 | 带参数 | 指定编译资源的bundle名称。 |
 | -r/--resHeader | 不可缺省 | 带参数 | 指定资源的头文件生成路径，文件内容为资源名称与资源ID的映射表，支持4种格式：“.txt”、“.js”、“.h”、“.ts”。<br>**说明：**<br>- “.txt”、“.js”、“.h”格式的文件包含-i指定的所有资源目录下的资源映射表。<br>- 从API version 23开始，支持“.ts”格式，文件内容仅包含-i指定的HAR编译产物的资源目录下的资源映射表。|
 | -e/--startId | 可缺省 | 带参数 | 指定生成资源的起始ID值，例如：0x01000000，范围[0x01000000, 0x06FFFFFF) 或 [0x08000000, 0xFFFFFFFF)。 |
@@ -32,8 +32,9 @@ restool工具存放在SDK安装目录下的toolchains文件夹中。
 | -z/--combine | 可缺省 | 不带参数 | 针对资源中间文件目录，生成编译结果。 |
 | -l/--fileList | 可缺省 | 带参数 | 指定命令选项的集合json文件，例如：resConfig.json。详细格式请查看下方-l/--fileList参数说明。 |
 | -v/--version | 可缺省 | 不带参数 | 查看工具版本号。 |
-| --ids | 可缺省 | 带参数 | 指定生成id_defined.json的输出目录。 |
+| --ids | 可缺省 | 带参数 | 指定生成id_defined.json的输出目录，输出目录必须已存在。 |
 | --defined-ids | 可缺省 | 带参数 | 指定id_defined.json文件路径，一般都是通过--ids生成。<br>id_defined.json包含资源类型、名称及其ID的列表。<br>开发者可以自定义id_defined.json中的资源ID。 |
+| --defined-sysids | 可缺省 | 带参数 | 指定系统资源的id_defined.json文件路径。同一个命令可以多次指定。 |
 | --dependEntry | 可缺省 | 带参数 | FA模型下单独编译feature时，指定entry模块的编译结果目录。 |
 | --icon-check | 可缺省 | 不带参数 | 开启icon和startWindowIcon的PNG图片校验功能。 |
 | --compressed-config | 可缺省 | 带参数 | 指定需要进行纹理压缩的json配置文件。例如：opt-compression.json，json配置文件的详细格式请查看下方--compressed-config参数说明。|
@@ -64,13 +65,15 @@ Locale匹配规则：Locale匹配需满足以下三条规则。
 
 用于指定命令选项集合的json文件，json文件包含的字段与命令选项的对应关系如下。
 
+使用-l/--fileList时，工具会自动启用-f/--forceWrite。
+
 | 字段名称 | 类型 | 命令选项 | 描述 |
 | -- | -- | -- | -- |
 | configPath | string | -j/--json | 请参考-j/--json的说明。 |
 | packageName | string | -p/--packageName | 请参考-p/--packageName的说明。 |
 | output | string | -o/--outputPath | 请参考-o/--outputPath的说明。 |
 | startId | string | -e/--startId | 请参考-e/--startId的说明。 |
-| moduleNames | string | -m/--modules | 请参考-o/--outputPath的说明。 |
+| moduleNames | string \| string[] | -m/--modules | 请参考-m/--modules的说明。 |
 | ResourceTable | string[] | -r/--resHeader | 可以包含多个路径，相当于多次指定-r/--resHeader。 |
 | applicationResource | string | -i/--inputPath | 指定AppScope的资源目录。 |
 | moduleResources | string[] | -i/--inputPath | 指定当前模块的资源目录，可以包含多个目录，相当于多次指定-i/--inputPath。 |
@@ -79,6 +82,7 @@ Locale匹配规则：Locale匹配需满足以下三条规则。
 | iconCheck | boolean | --icon-check | 是否启用icon和startWindowIcon的PNG图片校验功能。<br> - true：启用。<br>- false（缺省默认值）：不启用。|
 | ids | string | --ids | 请参考--ids的说明。 |
 | definedIds | string | --defined-ids | 请参考--defined-ids的说明。 |
+| definedSysIds | string | --defined-sysids | 指定系统资源的id_defined.json文件路径。 |
 | compression | string | --compressed-config | 请参考--compressed-config的说明。 |
 | thread | integer | --thread | 请参考--thread的说明。 |
 | ignoreResourcePattern | string[] | --ignored-file | 请参考--ignored-file的说明。 |
@@ -104,7 +108,7 @@ Locale匹配规则：Locale匹配需满足以下三条规则。
     "filters": [
       {
         // 纹理压缩的方式，type为转换类型，支持"astc"、"sut"
-        // block为转换扩展参数，决定画质和压缩率，当前仅支持"4x4"
+        // blocks为转换扩展参数，决定画质和压缩率，当前仅支持"4x4"
         "method": {
           "blocks": "4x4",
           "type": "astc"
@@ -200,7 +204,7 @@ restool dump config entry.hap
 例如，entry目录结构如下：
 ```text
 entry/src/main
-|    |----resource
+|    |----resources
 |    |    |----base
 |    |    |    |----element
 |    |    |    |----media
@@ -209,6 +213,10 @@ entry/src/main
 |    |    |----resfile
 |    |----config.json/module.json
 ```
+
+> **说明：**
+>
+> 执行前需根据命令自行创建`out`、`out1`或`out2`等输出目录，`-f/--forceWrite`不会自动创建不存在的目录。
 
 ### 编译资源
 
@@ -222,10 +230,11 @@ entry/src/main
 
 2. 增量资源编译，具体步骤如下：
 
-   步骤一：生成资源中间件，命令如下:
+   步骤一：分别对不同的资源目录执行以下命令，生成资源中间件：
 
    ```sh
-   restool -x entry/src/main/resource -o out
+   restool -x entry/src/main/resources/base/element -o out1
+   restool -x entry/src/main/resources/base/media -o out2
    ```
    步骤二：编译资源中间件，命令如下:
 
@@ -252,22 +261,22 @@ entry/src/main
 restool -i entry/src/main -j entry/src/main/module.json -p com.ohos.demo -o out -r out/ResourceTable.txt --ids out -f
 ```
 
-+ 方式二：自定义文件，文件名必须是id_defined.json，文件内容如下：
++ 方式二：自定义文件，文件名必须是id_defined.json，文件内容如下。其中，`id`表示资源需要固定的ID值，`name`表示资源名称，`type`表示资源类型。
 
-```json5
+```json
 {
     "record" :
     [
         {
-            "id" : "0x01000000", // 资源需要固定的ID值
-            "name" : "app_name", // 资源名称
-            "type" : "string" // 资源类型
+            "id" : "0x01000000",
+            "name" : "app_name",
+            "type" : "string"
         }
     ]
 }
 ```
 
-步骤二：完成资源ID固定。完成固定的方式有两种，通过命令一完成固定或者将自定义的id_defined.json放在resource/base/element/目录下后通过命令二完成固定。
+步骤二：完成资源ID固定。完成固定的方式有两种，通过命令一完成固定或者将自定义的id_defined.json放在resources/base/element/目录下后通过命令二完成固定。
 
 + 命令一：
 ```sh

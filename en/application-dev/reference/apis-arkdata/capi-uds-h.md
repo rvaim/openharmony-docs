@@ -2,10 +2,10 @@
 <!--Kit: ArkData-->
 <!--Subsystem: DistributedDataManager-->
 <!--Owner: @jcwen-->
-<!--Designer: @junathuawei1; @zph000-->
+<!--Designer: @xuexuexuehc-->
 <!--Tester: @lj_liujing; @yippo; @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=15496fed0cae2d3de7549779264807cf5940b7af translatedAt=2026-09-04T03:13:24.950Z pushedAt=2026-09-09T09:11:03.692Z -->
+<!-- md-trans-meta sourceCommit=d28de476d7eb5ff5fa780190bef1432970b6caba translatedAt=2026-12-15T12:49:49.276Z pushedAt=2026-12-16T07:52:36.509Z nl=1 -->
 
 ## Overview
 
@@ -36,6 +36,9 @@ Defines the APIs and structs related to the uniform data structs. If the paramet
 | [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md) | OH_UdsArrayBuffer | Defines a struct for the unified data of the ArrayBuffer type.   |
 | [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) | OH_UdsContentForm | Defines a struct for the unified data of the content card type.      |
 | [OH_UdsDetails](capi-udmf-oh-udsdetails.md) | OH_UdsDetails | Defines a struct for the unified data of the dictionary type.|
+| [OH_UDMF_VirtualFileCallbacks](capi-udmf-oh-udmf-virtualfilecallbacks.md)| OH_UDMF_VirtualFileCallbacks | Defines the callbacks used to provide virtual file metadata and content. |
+| [OH_UDMF_VirtualItem](capi-udmf-oh-udmf-virtualitem.md)| OH_UDMF_VirtualItem | Defines a virtual file or virtual directory node. |
+| [OH_UDMF_VirtualFileInfo](capi-udmf-oh-udmf-virtualfileinfo.md)| OH_UDMF_VirtualFileInfo | Defines a virtual file entry and its data callbacks. |
 
 ### Enums
 
@@ -45,97 +48,110 @@ Defines the APIs and structs related to the uniform data structs. If the paramet
 
 ### Functions
 
-| Name                                                        | Description                                                        |
+| Name                                                         | Description                                                         |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| [OH_UdsPlainText* OH_UdsPlainText_Create()](#oh_udsplaintext_create) | Creates an [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md) instance and a pointer to it. If this pointer is no longer required, use [OH_UdsPlainText_Destroy](capi-uds-h.md#oh_udsplaintext_destroy) to destroy it. Otherwise, memory leaks may occur.|
-| [void OH_UdsPlainText_Destroy(OH_UdsPlainText* pThis)](#oh_udsplaintext_destroy) | Destroys an [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md) instance.|
-| [const char* OH_UdsPlainText_GetType(OH_UdsPlainText* pThis)](#oh_udsplaintext_gettype) | Obtains the type ID from an [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md) instance.|
-| [const char* OH_UdsPlainText_GetContent(OH_UdsPlainText* pThis)](#oh_udsplaintext_getcontent) | Obtains the plaintext from an [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md) instance.|
-| [const char* OH_UdsPlainText_GetAbstract(OH_UdsPlainText* pThis)](#oh_udsplaintext_getabstract) | Obtains the abstract from an [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md) instance.|
-| [int OH_UdsPlainText_SetContent(OH_UdsPlainText* pThis, const char* content)](#oh_udsplaintext_setcontent) | Sets the plaintext content for an [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md) instance.|
-| [int OH_UdsPlainText_SetAbstract(OH_UdsPlainText* pThis, const char* abstract)](#oh_udsplaintext_setabstract) | Sets the abstract for an [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md) instance.|
-| [OH_UdsHyperlink* OH_UdsHyperlink_Create()](#oh_udshyperlink_create) | Creates an [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md) instance and a pointer to it. If this pointer is no longer required, use [OH_UdsHyperlink_Destroy](capi-uds-h.md#oh_udshyperlink_destroy) to destroy it. Otherwise, memory leaks may occur.|
-| [void OH_UdsHyperlink_Destroy(OH_UdsHyperlink* pThis)](#oh_udshyperlink_destroy) | Destroys an [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md) instance.|
-| [const char* OH_UdsHyperlink_GetType(OH_UdsHyperlink* pThis)](#oh_udshyperlink_gettype) | Obtains the type ID from an [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md) instance.|
-| [const char* OH_UdsHyperlink_GetUrl(OH_UdsHyperlink* pThis)](#oh_udshyperlink_geturl) | Obtains the URL from an [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md) instance.|
-| [const char* OH_UdsHyperlink_GetDescription(OH_UdsHyperlink* pThis)](#oh_udshyperlink_getdescription) | Obtains the description from an [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md) instance.|
-| [int OH_UdsHyperlink_SetUrl(OH_UdsHyperlink* pThis, const char* url)](#oh_udshyperlink_seturl) | Sets the URL for an [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md) instance.|
-| [int OH_UdsHyperlink_SetDescription(OH_UdsHyperlink* pThis, const char* description)](#oh_udshyperlink_setdescription) | Sets the description for an [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md) instance.|
-| [OH_UdsHtml* OH_UdsHtml_Create()](#oh_udshtml_create)        | Creates an [OH_UdsHtml](capi-udmf-oh-udshtml.md) instance and a pointer to it. If this pointer is no longer required, use [OH_UdsHtml_Destroy](capi-uds-h.md#oh_udshtml_destroy) to destroy it. Otherwise, memory leaks may occur.|
-| [void OH_UdsHtml_Destroy(OH_UdsHtml* pThis)](#oh_udshtml_destroy) | Destroys an [OH_UdsHtml](capi-udmf-oh-udshtml.md) instance.|
-| [const char* OH_UdsHtml_GetType(OH_UdsHtml* pThis)](#oh_udshtml_gettype) | Obtains the type ID from an [OH_UdsHtml](capi-udmf-oh-udshtml.md) instance.|
-| [const char* OH_UdsHtml_GetContent(OH_UdsHtml* pThis)](#oh_udshtml_getcontent) | Obtains the HTML content from an [OH_UdsHtml](capi-udmf-oh-udshtml.md) instance.|
-| [const char* OH_UdsHtml_GetPlainContent(OH_UdsHtml* pThis)](#oh_udshtml_getplaincontent) | Obtains the plaintext content from an [OH_UdsHtml](capi-udmf-oh-udshtml.md) instance.|
-| [int OH_UdsHtml_SetContent(OH_UdsHtml* pThis, const char* content)](#oh_udshtml_setcontent) | Sets the HTML content for an [OH_UdsHtml](capi-udmf-oh-udshtml.md) instance.|
-| [int OH_UdsHtml_SetPlainContent(OH_UdsHtml* pThis, const char* plainContent)](#oh_udshtml_setplaincontent) | Sets the plaintext content for an [OH_UdsHtml](capi-udmf-oh-udshtml.md) instance.|
-| [OH_UdsAppItem* OH_UdsAppItem_Create()](#oh_udsappitem_create) | Creates an [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) instance and a pointer to it. If this pointer is no longer required, use [OH_UdsAppItem_Destroy](capi-uds-h.md#oh_udsappitem_destroy) to destroy it. Otherwise, memory leaks may occur.|
-| [void OH_UdsAppItem_Destroy(OH_UdsAppItem* pThis)](#oh_udsappitem_destroy) | Destroys an [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) instance.|
-| [const char* OH_UdsAppItem_GetType(OH_UdsAppItem* pThis)](#oh_udsappitem_gettype) | Obtains the type ID from an [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) instance.|
-| [const char* OH_UdsAppItem_GetId(OH_UdsAppItem* pThis)](#oh_udsappitem_getid) | Obtains the application ID from an [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) instance.|
-| [const char* OH_UdsAppItem_GetName(OH_UdsAppItem* pThis)](#oh_udsappitem_getname) | Obtains the application name from an [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) instance.|
-| [const char* OH_UdsAppItem_GetIconId(OH_UdsAppItem* pThis)](#oh_udsappitem_geticonid) | Obtains the image ID from an [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) instance.|
-| [const char* OH_UdsAppItem_GetLabelId(OH_UdsAppItem* pThis)](#oh_udsappitem_getlabelid) | Obtains the label ID from an [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) instance.|
-| [const char* OH_UdsAppItem_GetBundleName(OH_UdsAppItem* pThis)](#oh_udsappitem_getbundlename) | Obtains the bundle name from an [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) instance.|
-| [const char* OH_UdsAppItem_GetAbilityName(OH_UdsAppItem* pThis)](#oh_udsappitem_getabilityname) | Obtains the ability name from an [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) instance.|
-| [int OH_UdsAppItem_SetId(OH_UdsAppItem* pThis, const char* appId)](#oh_udsappitem_setid) | Sets the application ID for an [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) instance.|
-| [int OH_UdsAppItem_SetName(OH_UdsAppItem* pThis, const char* appName)](#oh_udsappitem_setname) | Sets the application name for an [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) instance.|
-| [int OH_UdsAppItem_SetIconId(OH_UdsAppItem* pThis, const char* appIconId)](#oh_udsappitem_seticonid) | Sets the image ID for an [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) instance.|
-| [int OH_UdsAppItem_SetLabelId(OH_UdsAppItem* pThis, const char* appLabelId)](#oh_udsappitem_setlabelid) | Sets the label ID for an [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) instance.|
-| [int OH_UdsAppItem_SetBundleName(OH_UdsAppItem* pThis, const char* bundleName)](#oh_udsappitem_setbundlename) | Sets the bundle name for an [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) instance.|
-| [int OH_UdsAppItem_SetAbilityName(OH_UdsAppItem* pThis, const char* abilityName)](#oh_udsappitem_setabilityname) | Sets the ability name for an [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) instance.|
-| [OH_UdsFileUri* OH_UdsFileUri_Create()](#oh_udsfileuri_create) | Creates an [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md) instance and a pointer to it. If this pointer is no longer required, use [OH_UdsFileUri_Destroy](capi-uds-h.md#oh_udsfileuri_destroy) to destroy it. Otherwise, memory leaks may occur.|
-| [void OH_UdsFileUri_Destroy(OH_UdsFileUri* pThis)](#oh_udsfileuri_destroy) | Destroys an [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md) instance.|
-| [const char* OH_UdsFileUri_GetType(OH_UdsFileUri* pThis)](#oh_udsfileuri_gettype) | Obtains the type ID from an [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md) instance.|
-| [const char* OH_UdsFileUri_GetFileUri(OH_UdsFileUri* pThis)](#oh_udsfileuri_getfileuri) | Obtains the file URI from an [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md) instance.|
-| [const char* OH_UdsFileUri_GetFileType(OH_UdsFileUri* pThis)](#oh_udsfileuri_getfiletype) | Obtains the file type from an [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md) instance.|
-| [int OH_UdsFileUri_SetFileUri(OH_UdsFileUri* pThis, const char* fileUri)](#oh_udsfileuri_setfileuri) | Sets the URI information for an [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md) instance.|
-| [int OH_UdsFileUri_SetFileType(OH_UdsFileUri* pThis, const char* fileType)](#oh_udsfileuri_setfiletype) | Sets the file type for an [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md) instance.|
-| [OH_UdsPixelMap* OH_UdsPixelMap_Create()](#oh_udspixelmap_create) | Creates an [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md) instance and a pointer to it. If this pointer is no longer required, use [OH_UdsPixelMap_Destroy](capi-uds-h.md#oh_udspixelmap_destroy) to destroy it. Otherwise, memory leaks may occur.|
-| [void OH_UdsPixelMap_Destroy(OH_UdsPixelMap* pThis)](#oh_udspixelmap_destroy) | Destroys an [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md) instance.|
-| [const char* OH_UdsPixelMap_GetType(OH_UdsPixelMap* pThis)](#oh_udspixelmap_gettype) | Obtains the type ID from an [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md) instance.|
-| [void OH_UdsPixelMap_GetPixelMap(OH_UdsPixelMap* pThis, OH_PixelmapNative* pixelmapNative)](#oh_udspixelmap_getpixelmap) | Obtains the pointer to the [OH_PixelmapNative](../apis-image-kit/capi-pixelmap-native-h.md#oh_pixelmapnative_antialiasinglevel) instance from an [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md) instance.|
-| [int OH_UdsPixelMap_SetPixelMap(OH_UdsPixelMap* pThis, OH_PixelmapNative* pixelmapNative)](#oh_udspixelmap_setpixelmap) | Sets the pixel image content for an [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md) instance.|
-| [OH_UdsArrayBuffer* OH_UdsArrayBuffer_Create()](#oh_udsarraybuffer_create) | Creates an [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md) instance and a pointer to it. If this pointer is no longer required, use [OH_UdsArrayBuffer_Destroy](capi-uds-h.md#oh_udsarraybuffer_destroy) to destroy it. Otherwise, memory leaks may occur.|
-| [int OH_UdsArrayBuffer_Destroy(OH_UdsArrayBuffer* buffer)](#oh_udsarraybuffer_destroy) | Destroys an [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md) instance.|
-| [int OH_UdsArrayBuffer_SetData(OH_UdsArrayBuffer* buffer, unsigned char* data, unsigned int len)](#oh_udsarraybuffer_setdata) | Sets the data content for an [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md) instance.|
-| [int OH_UdsArrayBuffer_GetData(OH_UdsArrayBuffer* buffer, unsigned char** data, unsigned int* len)](#oh_udsarraybuffer_getdata) | Obtains the custom ArrayBuffer data from an [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md) instance.|
-| [OH_UdsContentForm* OH_UdsContentForm_Create()](#oh_udscontentform_create) | Creates an [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance and a pointer to it. If this pointer is no longer required, use [OH_UdsContentForm_Destroy](capi-uds-h.md#oh_udscontentform_destroy) to destroy it. Otherwise, memory leaks may occur.|
-| [void OH_UdsContentForm_Destroy(OH_UdsContentForm* pThis)](#oh_udscontentform_destroy) | Destroys an [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance.|
-| [const char* OH_UdsContentForm_GetType(OH_UdsContentForm* pThis)](#oh_udscontentform_gettype) | Obtains the type ID from an [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance.|
-| [int OH_UdsContentForm_GetThumbData(OH_UdsContentForm* pThis, unsigned char** thumbData, unsigned int* len)](#oh_udscontentform_getthumbdata) | Obtains the image data from an [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance.|
-| [const char* OH_UdsContentForm_GetDescription(OH_UdsContentForm* pThis)](#oh_udscontentform_getdescription) | Obtains the description from an [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance.|
-| [const char* OH_UdsContentForm_GetTitle(OH_UdsContentForm* pThis)](#oh_udscontentform_gettitle) | Obtains the title from an [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance.|
-| [int OH_UdsContentForm_GetAppIcon(OH_UdsContentForm* pThis, unsigned char** appIcon, unsigned int* len)](#oh_udscontentform_getappicon) | Obtains the application icon data from an [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance.|
-| [const char* OH_UdsContentForm_GetAppName(OH_UdsContentForm* pThis)](#oh_udscontentform_getappname) | Obtains the application name from an [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance.|
-| [const char* OH_UdsContentForm_GetLinkUri(OH_UdsContentForm* pThis)](#oh_udscontentform_getlinkuri) | Obtains the hyperlink from an [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance.|
-| [int OH_UdsContentForm_SetThumbData(OH_UdsContentForm* pThis, const unsigned char* thumbData, unsigned int len)](#oh_udscontentform_setthumbdata) | Sets the image data for an [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance.|
-| [int OH_UdsContentForm_SetDescription(OH_UdsContentForm* pThis, const char* description)](#oh_udscontentform_setdescription) | Sets the description for an [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance.|
-| [int OH_UdsContentForm_SetTitle(OH_UdsContentForm* pThis, const char* title)](#oh_udscontentform_settitle) | Sets the title for an [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance.|
-| [int OH_UdsContentForm_SetAppIcon(OH_UdsContentForm* pThis, const unsigned char* appIcon, unsigned int len)](#oh_udscontentform_setappicon) | Sets the application icon data for an [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance.|
-| [int OH_UdsContentForm_SetAppName(OH_UdsContentForm* pThis, const char* appName)](#oh_udscontentform_setappname) | Sets the application name for an [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance.|
-| [int OH_UdsContentForm_SetLinkUri(OH_UdsContentForm* pThis, const char* linkUri)](#oh_udscontentform_setlinkuri) | Sets the hyperlink for an [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance.|
-| [int OH_UdsPlainText_GetDetails(OH_UdsPlainText* pThis, OH_UdsDetails* details)](#oh_udsplaintext_getdetails) | Obtains the pointer to the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) instance from an [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md) instance.|
-| [int OH_UdsPlainText_SetDetails(OH_UdsPlainText* pThis, const OH_UdsDetails* details)](#oh_udsplaintext_setdetails) | Sets the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) parameter for an [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md) instance.|
-| [int OH_UdsHyperlink_GetDetails(OH_UdsHyperlink* pThis, OH_UdsDetails* details)](#oh_udshyperlink_getdetails) | Obtains the pointer to the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) instance from an [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md) instance.|
-| [int OH_UdsHyperlink_SetDetails(OH_UdsHyperlink* pThis, const OH_UdsDetails* details)](#oh_udshyperlink_setdetails) | Sets the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) parameter for an [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md) instance.|
-| [int OH_UdsHtml_GetDetails(OH_UdsHtml* pThis, OH_UdsDetails* details)](#oh_udshtml_getdetails) | Obtains the pointer to the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) instance from an [OH_UdsHtml](capi-udmf-oh-udshtml.md) instance.|
-| [int OH_UdsHtml_SetDetails(OH_UdsHtml* pThis, const OH_UdsDetails* details)](#oh_udshtml_setdetails) | Sets the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) parameter for an [OH_UdsHtml](capi-udmf-oh-udshtml.md) instance.|
-| [int OH_UdsAppItem_GetDetails(OH_UdsAppItem* pThis, OH_UdsDetails* details)](#oh_udsappitem_getdetails) | Obtains the pointer to the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) instance from an [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) object.|
-| [int OH_UdsAppItem_SetDetails(OH_UdsAppItem* pThis, const OH_UdsDetails* details)](#oh_udsappitem_setdetails) | Sets the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) parameter for an [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) instance.|
-| [int OH_UdsFileUri_GetDetails(OH_UdsFileUri* pThis, OH_UdsDetails* details)](#oh_udsfileuri_getdetails) | Obtains the pointer to the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) instance from an [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md) instance.|
-| [int OH_UdsFileUri_SetDetails(OH_UdsFileUri* pThis, const OH_UdsDetails* details)](#oh_udsfileuri_setdetails) | Sets the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) parameter for an [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md) instance.|
-| [int OH_UdsPixelMap_GetDetails(OH_UdsPixelMap* pThis, OH_UdsDetails* details)](#oh_udspixelmap_getdetails) | Obtains the pointer to the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) instance from an [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md) instance.|
-| [int OH_UdsPixelMap_SetDetails(OH_UdsPixelMap* pThis, const OH_UdsDetails* details)](#oh_udspixelmap_setdetails) | Sets the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) parameter for an [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md) instance.|
-| [OH_UdsDetails* OH_UdsDetails_Create()](#oh_udsdetails_create) | Creates an [OH_UdsDetails](capi-udmf-oh-udsdetails.md) instance and a pointer to it.<br>If this pointer is no longer required, use [OH_UdsDetails_Destroy](capi-uds-h.md#oh_udsdetails_destroy) to destroy it. Otherwise, memory leaks may occur.|
-| [void OH_UdsDetails_Destroy(OH_UdsDetails* pThis)](#oh_udsdetails_destroy) | Destroys an [OH_UdsDetails](capi-udmf-oh-udsdetails.md) instance.|
-| [bool OH_UdsDetails_HasKey(const OH_UdsDetails* pThis, const char* key)](#oh_udsdetails_haskey) | Checks whether the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) instance contains the specified key.|
-| [int OH_UdsDetails_Remove(OH_UdsDetails* pThis, const char* key)](#oh_udsdetails_remove) | Deletes the specified KV pair from the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) instance.|
-| [int OH_UdsDetails_Clear(OH_UdsDetails* pThis)](#oh_udsdetails_clear) | Clears all data from the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) instance.|
-| [int OH_UdsDetails_SetValue(OH_UdsDetails* pThis, const char* key, const char* value)](#oh_udsdetails_setvalue) | Adds a KV pair to an [OH_UdsDetails](capi-udmf-oh-udsdetails.md) instance.|
-| [const char* OH_UdsDetails_GetValue(const OH_UdsDetails* pThis, const char* key)](#oh_udsdetails_getvalue) | Obtains the value of a specified key from an [OH_UdsDetails](capi-udmf-oh-udsdetails.md) instance.|
-| [char** OH_UdsDetails_GetAllKeys(OH_UdsDetails* pThis, unsigned int* count)](#oh_udsdetails_getallkeys) | Obtains the result set of all keys from an [OH_UdsDetails](capi-udmf-oh-udsdetails.md) instance.|
-| [int OH_UdsHtml_SetAuthPolicy(OH_UdsHtml* pThis, uint32_t authPolicy)](#oh_udshtml_setauthpolicy) | Sets an authorization policy for an [OH_UdsHtml](capi-udmf-oh-udshtml.md) instance.<br>Note: This authorization policy takes effect only in drag scenarios.|
-| [int OH_UdsFileUri_SetAuthPolicy(OH_UdsFileUri* pThis, uint32_t authPolicy)](#oh_udsfileuri_setauthpolicy) | Sets an authorization policy for an [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md) instance.<br>Note: This authorization policy takes effect only in drag scenarios.|
+| [OH_UdsPlainText* OH_UdsPlainText_Create()](#oh_udsplaintext_create)| Creates an [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md) instance and a pointer to it. If this pointer is no longer required, use [OH_UdsPlainText_Destroy](capi-uds-h.md#oh_udsplaintext_destroy) to destroy it. Otherwise, memory leaks may occur. |
+| [void OH_UdsPlainText_Destroy(OH_UdsPlainText* pThis)](#oh_udsplaintext_destroy)| Destroys an [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md) instance. |
+| [const char* OH_UdsPlainText_GetType(OH_UdsPlainText* pThis)](#oh_udsplaintext_gettype)| Obtains the type ID from an [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md) instance. |
+| [const char* OH_UdsPlainText_GetContent(OH_UdsPlainText* pThis)](#oh_udsplaintext_getcontent)| Obtains the plaintext from an [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md) instance. |
+| [const char* OH_UdsPlainText_GetAbstract(OH_UdsPlainText* pThis)](#oh_udsplaintext_getabstract)| Obtains the abstract from an [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md) instance. |
+| [int OH_UdsPlainText_SetContent(OH_UdsPlainText* pThis, const char* content)](#oh_udsplaintext_setcontent)| Sets the plaintext content for an [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md) instance. |
+| [int OH_UdsPlainText_SetAbstract(OH_UdsPlainText* pThis, const char* abstract)](#oh_udsplaintext_setabstract)| Sets the abstract for an [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md) instance. |
+| [OH_UdsHyperlink* OH_UdsHyperlink_Create()](#oh_udshyperlink_create)| Creates an [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md) instance and a pointer to it. If this pointer is no longer required, use [OH_UdsHyperlink_Destroy](capi-uds-h.md#oh_udshyperlink_destroy) to destroy it. Otherwise, memory leaks may occur. |
+| [void OH_UdsHyperlink_Destroy(OH_UdsHyperlink* pThis)](#oh_udshyperlink_destroy)| Destroys an [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md) instance. |
+| [const char* OH_UdsHyperlink_GetType(OH_UdsHyperlink* pThis)](#oh_udshyperlink_gettype)| Obtains the type ID from an [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md) instance. |
+| [const char* OH_UdsHyperlink_GetUrl(OH_UdsHyperlink* pThis)](#oh_udshyperlink_geturl)| Obtains the URL from an [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md) instance. |
+| [const char* OH_UdsHyperlink_GetDescription(OH_UdsHyperlink* pThis)](#oh_udshyperlink_getdescription)| Obtains the description from an [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md) instance. |
+| [int OH_UdsHyperlink_SetUrl(OH_UdsHyperlink* pThis, const char* url)](#oh_udshyperlink_seturl)| Sets the URL for an [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md) instance. |
+| [int OH_UdsHyperlink_SetDescription(OH_UdsHyperlink* pThis, const char* description)](#oh_udshyperlink_setdescription)| Sets the description for an [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md) instance. |
+| [OH_UdsHtml* OH_UdsHtml_Create()](#oh_udshtml_create)       | Creates an [OH_UdsHtml](capi-udmf-oh-udshtml.md) instance and a pointer to it. If this pointer is no longer required, use [OH_UdsHtml_Destroy](capi-uds-h.md#oh_udshtml_destroy) to destroy it. Otherwise, memory leaks may occur. |
+| [void OH_UdsHtml_Destroy(OH_UdsHtml* pThis)](#oh_udshtml_destroy)| Destroys an [OH_UdsHtml](capi-udmf-oh-udshtml.md) instance. |
+| [const char* OH_UdsHtml_GetType(OH_UdsHtml* pThis)](#oh_udshtml_gettype)| Obtains the type ID from an [OH_UdsHtml](capi-udmf-oh-udshtml.md) instance. |
+| [const char* OH_UdsHtml_GetContent(OH_UdsHtml* pThis)](#oh_udshtml_getcontent)| Obtains the HTML content from an [OH_UdsHtml](capi-udmf-oh-udshtml.md) instance. |
+| [const char* OH_UdsHtml_GetPlainContent(OH_UdsHtml* pThis)](#oh_udshtml_getplaincontent)| Obtains the plaintext content from an [OH_UdsHtml](capi-udmf-oh-udshtml.md) instance. |
+| [int OH_UdsHtml_SetContent(OH_UdsHtml* pThis, const char* content)](#oh_udshtml_setcontent)| Sets the HTML content for an [OH_UdsHtml](capi-udmf-oh-udshtml.md) instance. |
+| [int OH_UdsHtml_SetPlainContent(OH_UdsHtml* pThis, const char* plainContent)](#oh_udshtml_setplaincontent)| Sets the plaintext content for an [OH_UdsHtml](capi-udmf-oh-udshtml.md) instance. |
+| [OH_UdsAppItem* OH_UdsAppItem_Create()](#oh_udsappitem_create)| Creates an [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) instance and a pointer to it. If this pointer is no longer required, use [OH_UdsAppItem_Destroy](capi-uds-h.md#oh_udsappitem_destroy) to destroy it. Otherwise, memory leaks may occur. |
+| [void OH_UdsAppItem_Destroy(OH_UdsAppItem* pThis)](#oh_udsappitem_destroy)| Destroys an [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) instance. |
+| [const char* OH_UdsAppItem_GetType(OH_UdsAppItem* pThis)](#oh_udsappitem_gettype)| Obtains the type ID from an [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) instance. |
+| [const char* OH_UdsAppItem_GetId(OH_UdsAppItem* pThis)](#oh_udsappitem_getid)| Obtains the application ID from an [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) instance. |
+| [const char* OH_UdsAppItem_GetName(OH_UdsAppItem* pThis)](#oh_udsappitem_getname)| Obtains the application name from an [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) instance. |
+| [const char* OH_UdsAppItem_GetIconId(OH_UdsAppItem* pThis)](#oh_udsappitem_geticonid)| Obtains the image ID from an [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) instance. |
+| [const char* OH_UdsAppItem_GetLabelId(OH_UdsAppItem* pThis)](#oh_udsappitem_getlabelid)| Obtains the label ID from an [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) instance. |
+| [const char* OH_UdsAppItem_GetBundleName(OH_UdsAppItem* pThis)](#oh_udsappitem_getbundlename)| Obtains the bundle name from an [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) instance. |
+| [const char* OH_UdsAppItem_GetAbilityName(OH_UdsAppItem* pThis)](#oh_udsappitem_getabilityname)| Obtains the ability name from an [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) instance. |
+| [int OH_UdsAppItem_SetId(OH_UdsAppItem* pThis, const char* appId)](#oh_udsappitem_setid)| Sets the application ID for an [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) instance. |
+| [int OH_UdsAppItem_SetName(OH_UdsAppItem* pThis, const char* appName)](#oh_udsappitem_setname)| Sets the application name for an [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) instance. |
+| [int OH_UdsAppItem_SetIconId(OH_UdsAppItem* pThis, const char* appIconId)](#oh_udsappitem_seticonid)| Sets the image ID for an [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) instance. |
+| [int OH_UdsAppItem_SetLabelId(OH_UdsAppItem* pThis, const char* appLabelId)](#oh_udsappitem_setlabelid)| Sets the label ID for an [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) instance. |
+| [int OH_UdsAppItem_SetBundleName(OH_UdsAppItem* pThis, const char* bundleName)](#oh_udsappitem_setbundlename)| Sets the bundle name for an [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) instance. |
+| [int OH_UdsAppItem_SetAbilityName(OH_UdsAppItem* pThis, const char* abilityName)](#oh_udsappitem_setabilityname)| Sets the ability name for an [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) instance. |
+| [OH_UdsFileUri* OH_UdsFileUri_Create()](#oh_udsfileuri_create)| Creates an [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md) instance and a pointer to it. If this pointer is no longer required, use [OH_UdsFileUri_Destroy](capi-uds-h.md#oh_udsfileuri_destroy) to destroy it. Otherwise, memory leaks may occur. |
+| [void OH_UdsFileUri_Destroy(OH_UdsFileUri* pThis)](#oh_udsfileuri_destroy)| Destroys an [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md) instance. |
+| [const char* OH_UdsFileUri_GetType(OH_UdsFileUri* pThis)](#oh_udsfileuri_gettype)| Obtains the type ID from an [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md) instance. |
+| [const char* OH_UdsFileUri_GetFileUri(OH_UdsFileUri* pThis)](#oh_udsfileuri_getfileuri)| Obtains the file URI from an [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md) instance. |
+| [const char* OH_UdsFileUri_GetFileType(OH_UdsFileUri* pThis)](#oh_udsfileuri_getfiletype)| Obtains the file type from an [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md) instance. |
+| [int OH_UdsFileUri_SetFileUri(OH_UdsFileUri* pThis, const char* fileUri)](#oh_udsfileuri_setfileuri)| Sets the URI information for an [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md) instance. |
+| [int OH_UdsFileUri_SetFileType(OH_UdsFileUri* pThis, const char* fileType)](#oh_udsfileuri_setfiletype)| Sets the file type for an [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md) instance. |
+| [OH_UdsPixelMap* OH_UdsPixelMap_Create()](#oh_udspixelmap_create)| Creates an [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md) instance and a pointer to it. If this pointer is no longer required, use [OH_UdsPixelMap_Destroy](capi-uds-h.md#oh_udspixelmap_destroy) to destroy it. Otherwise, memory leaks may occur. |
+| [void OH_UdsPixelMap_Destroy(OH_UdsPixelMap* pThis)](#oh_udspixelmap_destroy)| Destroys an [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md) instance. |
+| [const char* OH_UdsPixelMap_GetType(OH_UdsPixelMap* pThis)](#oh_udspixelmap_gettype)| Obtains the type ID from an [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md) instance. |
+| [void OH_UdsPixelMap_GetPixelMap(OH_UdsPixelMap* pThis, OH_PixelmapNative* pixelmapNative)](#oh_udspixelmap_getpixelmap)| Obtains the pointer to the [OH_PixelmapNative](../apis-image-kit/capi-pixelmap-native-h.md#oh_pixelmapnative_antialiasinglevel) instance from an [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md) instance. |
+| [int OH_UdsPixelMap_SetPixelMap(OH_UdsPixelMap* pThis, OH_PixelmapNative* pixelmapNative)](#oh_udspixelmap_setpixelmap)| Sets the pixel image content for an [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md) instance. |
+| [OH_UdsArrayBuffer* OH_UdsArrayBuffer_Create()](#oh_udsarraybuffer_create)| Creates an [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md) instance and a pointer to it. If this pointer is no longer required, use [OH_UdsArrayBuffer_Destroy](capi-uds-h.md#oh_udsarraybuffer_destroy) to destroy it. Otherwise, memory leaks may occur. |
+| [int OH_UdsArrayBuffer_Destroy(OH_UdsArrayBuffer* buffer)](#oh_udsarraybuffer_destroy)| Destroys an [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md) instance. |
+| [int OH_UdsArrayBuffer_SetData(OH_UdsArrayBuffer* buffer, unsigned char* data, unsigned int len)](#oh_udsarraybuffer_setdata)| Sets the data content for an [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md) instance. |
+| [int OH_UdsArrayBuffer_GetData(OH_UdsArrayBuffer* buffer, unsigned char** data, unsigned int* len)](#oh_udsarraybuffer_getdata)| Obtains the custom ArrayBuffer data from an [OH_UdsArrayBuffer](capi-udmf-oh-udsarraybuffer.md) instance. |
+| [OH_UdsContentForm* OH_UdsContentForm_Create()](#oh_udscontentform_create)| Creates an [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance and a pointer to it. If this pointer is no longer required, use [OH_UdsContentForm_Destroy](capi-uds-h.md#oh_udscontentform_destroy) to destroy it. Otherwise, memory leaks may occur. |
+| [void OH_UdsContentForm_Destroy(OH_UdsContentForm* pThis)](#oh_udscontentform_destroy)| Destroys an [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance. |
+| [const char* OH_UdsContentForm_GetType(OH_UdsContentForm* pThis)](#oh_udscontentform_gettype)| Obtains the type ID from an [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance. |
+| [int OH_UdsContentForm_GetThumbData(OH_UdsContentForm* pThis, unsigned char** thumbData, unsigned int* len)](#oh_udscontentform_getthumbdata)| Obtains the image data from an [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance. |
+| [const char* OH_UdsContentForm_GetDescription(OH_UdsContentForm* pThis)](#oh_udscontentform_getdescription)| Obtains the description from an [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance. |
+| [const char* OH_UdsContentForm_GetTitle(OH_UdsContentForm* pThis)](#oh_udscontentform_gettitle)| Obtains the title from an [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance. |
+| [int OH_UdsContentForm_GetAppIcon(OH_UdsContentForm* pThis, unsigned char** appIcon, unsigned int* len)](#oh_udscontentform_getappicon)| Obtains the application icon data from an [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance. |
+| [const char* OH_UdsContentForm_GetAppName(OH_UdsContentForm* pThis)](#oh_udscontentform_getappname)| Obtains the application name from an [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance. |
+| [const char* OH_UdsContentForm_GetLinkUri(OH_UdsContentForm* pThis)](#oh_udscontentform_getlinkuri)| Obtains the hyperlink from an [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance. |
+| [int OH_UdsContentForm_SetThumbData(OH_UdsContentForm* pThis, const unsigned char* thumbData, unsigned int len)](#oh_udscontentform_setthumbdata)| Sets the image data for an [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance. |
+| [int OH_UdsContentForm_SetDescription(OH_UdsContentForm* pThis, const char* description)](#oh_udscontentform_setdescription)| Sets the description for an [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance. |
+| [int OH_UdsContentForm_SetTitle(OH_UdsContentForm* pThis, const char* title)](#oh_udscontentform_settitle)| Sets the title for an [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance. |
+| [int OH_UdsContentForm_SetAppIcon(OH_UdsContentForm* pThis, const unsigned char* appIcon, unsigned int len)](#oh_udscontentform_setappicon)| Sets the application icon data for an [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance. |
+| [int OH_UdsContentForm_SetAppName(OH_UdsContentForm* pThis, const char* appName)](#oh_udscontentform_setappname)| Sets the application name for an [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance. |
+| [int OH_UdsContentForm_SetLinkUri(OH_UdsContentForm* pThis, const char* linkUri)](#oh_udscontentform_setlinkuri)| Sets the hyperlink for an [OH_UdsContentForm](capi-udmf-oh-udscontentform.md) instance. |
+| [int OH_UdsPlainText_GetDetails(OH_UdsPlainText* pThis, OH_UdsDetails* details)](#oh_udsplaintext_getdetails)| Obtains the pointer to the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) instance from an [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md) instance. |
+| [int OH_UdsPlainText_SetDetails(OH_UdsPlainText* pThis, const OH_UdsDetails* details)](#oh_udsplaintext_setdetails)| Sets the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) parameter for an [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md) instance. |
+| [int OH_UdsHyperlink_GetDetails(OH_UdsHyperlink* pThis, OH_UdsDetails* details)](#oh_udshyperlink_getdetails)| Obtains the pointer to the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) instance from an [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md) instance. |
+| [int OH_UdsHyperlink_SetDetails(OH_UdsHyperlink* pThis, const OH_UdsDetails* details)](#oh_udshyperlink_setdetails)| Sets the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) parameter for an [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md) instance. |
+| [int OH_UdsHtml_GetDetails(OH_UdsHtml* pThis, OH_UdsDetails* details)](#oh_udshtml_getdetails)| Obtains the pointer to the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) instance from an [OH_UdsHtml](capi-udmf-oh-udshtml.md) instance. |
+| [int OH_UdsHtml_SetDetails(OH_UdsHtml* pThis, const OH_UdsDetails* details)](#oh_udshtml_setdetails)| Sets the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) parameter for an [OH_UdsHtml](capi-udmf-oh-udshtml.md) instance. |
+| [int OH_UdsAppItem_GetDetails(OH_UdsAppItem* pThis, OH_UdsDetails* details)](#oh_udsappitem_getdetails)| Obtains the pointer to the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) instance from an [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) object. |
+| [int OH_UdsAppItem_SetDetails(OH_UdsAppItem* pThis, const OH_UdsDetails* details)](#oh_udsappitem_setdetails)| Sets the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) parameter for an [OH_UdsAppItem](capi-udmf-oh-udsappitem.md) instance. |
+| [int OH_UdsFileUri_GetDetails(OH_UdsFileUri* pThis, OH_UdsDetails* details)](#oh_udsfileuri_getdetails)| Obtains the pointer to the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) instance from an [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md) instance. |
+| [int OH_UdsFileUri_SetDetails(OH_UdsFileUri* pThis, const OH_UdsDetails* details)](#oh_udsfileuri_setdetails)| Sets the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) parameter for an [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md) instance. |
+| [int OH_UdsPixelMap_GetDetails(OH_UdsPixelMap* pThis, OH_UdsDetails* details)](#oh_udspixelmap_getdetails)| Obtains the pointer to the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) instance from an [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md) instance. |
+| [int OH_UdsPixelMap_SetDetails(OH_UdsPixelMap* pThis, const OH_UdsDetails* details)](#oh_udspixelmap_setdetails)| Sets the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) parameter for an [OH_UdsPixelMap](capi-udmf-oh-udspixelmap.md) instance. |
+| [OH_UdsDetails* OH_UdsDetails_Create()](#oh_udsdetails_create)| Creates an [OH_UdsDetails](capi-udmf-oh-udsdetails.md) instance and a pointer to it.<br>If this pointer is no longer required, use [OH_UdsDetails_Destroy](capi-uds-h.md#oh_udsdetails_destroy) to destroy it. Otherwise, memory leaks may occur. |
+| [void OH_UdsDetails_Destroy(OH_UdsDetails* pThis)](#oh_udsdetails_destroy)| Destroys an [OH_UdsDetails](capi-udmf-oh-udsdetails.md) instance. |
+| [bool OH_UdsDetails_HasKey(const OH_UdsDetails* pThis, const char* key)](#oh_udsdetails_haskey)| Checks whether the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) instance contains the specified key. |
+| [int OH_UdsDetails_Remove(OH_UdsDetails* pThis, const char* key)](#oh_udsdetails_remove)| Deletes the specified KV pair from the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) instance. |
+| [int OH_UdsDetails_Clear(OH_UdsDetails* pThis)](#oh_udsdetails_clear)| Clears all data from the [OH_UdsDetails](capi-udmf-oh-udsdetails.md) instance. |
+| [int OH_UdsDetails_SetValue(OH_UdsDetails* pThis, const char* key, const char* value)](#oh_udsdetails_setvalue)| Adds a KV pair to an [OH_UdsDetails](capi-udmf-oh-udsdetails.md) instance. |
+| [const char* OH_UdsDetails_GetValue(const OH_UdsDetails* pThis, const char* key)](#oh_udsdetails_getvalue)| Obtains the value of a specified key from an [OH_UdsDetails](capi-udmf-oh-udsdetails.md) instance. |
+| [char** OH_UdsDetails_GetAllKeys(OH_UdsDetails* pThis, unsigned int* count)](#oh_udsdetails_getallkeys)| Obtains the result set of all keys from an [OH_UdsDetails](capi-udmf-oh-udsdetails.md) instance. |
+| [int OH_UdsHtml_SetAuthPolicy(OH_UdsHtml* pThis, uint32_t authPolicy)](#oh_udshtml_setauthpolicy)| Sets an authorization policy for an [OH_UdsHtml](capi-udmf-oh-udshtml.md) instance.<br>Note: This authorization policy takes effect only in drag scenarios. |
+| [int OH_UdsFileUri_SetAuthPolicy(OH_UdsFileUri* pThis, uint32_t authPolicy)](#oh_udsfileuri_setauthpolicy)| Sets an authorization policy for an [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md) instance.<br>Note: This authorization policy takes effect only in drag scenarios. |
+| [OH_UDMF_VirtualItem* OH_UDMF_CreateVirtualFileItem(const char* name, const char* id, int64_t modifyTime)](#oh_udmf_createvirtualfileitem)| Creates a virtual file node based on the file name, file ID, and modification time. |
+| [OH_UDMF_VirtualItem* OH_UDMF_CreateVirtualDirectoryItem(const char* name, int64_t modifyTime)](#oh_udmf_createvirtualdirectoryitem)| Creates a virtual directory node. |
+| [void OH_UDMF_DestroyVirtualItem(OH_UDMF_VirtualItem* item)](#oh_udmf_destroyvirtualitem)| Destroys a virtual node. |
+| [int OH_UDMF_SetVirtualFileSize(OH_UDMF_VirtualItem* item, int64_t size)](#oh_udmf_setvirtualfilesize) | Sets the file size of the virtual file node, in bytes. |
+| [int OH_UDMF_AddVirtualItemChild(OH_UDMF_VirtualItem* directory, const OH_UDMF_VirtualItem* child)](#oh_udmf_addvirtualitemchild)| Adds a child node to the virtual directory. |
+| [typedef OH_UDMF_VirtualItem* (\*OH_UDMF_VirtualFileOnStat)(void* context, const char* id)](#oh_udmf_virtualfileonstat) | Returns the information of the corresponding virtual file, such as the file name, size, and modification time, based on the file ID. |
+| [typedef int (\*OH_UDMF_VirtualFileOnRead)(void* context, const char* id, int64_t offset, uint32_t length, uint8_t* data, uint32_t* bytesRead)](#oh_udmf_virtualfileonread)  | Writes the file content into the provided buffer based on the file ID, read start position, and request length, and returns the number of bytes actually read and the processing result. |
+| [typedef int (\*OH_UDMF_VirtualFileOnCancel)(void* context, const char* const *idList, uint32_t count)](#oh_udmf_virtualfileoncancel) | Cancels the pending tasks of the corresponding files based on the file identifier list. |
+| [typedef void (\*OH_UDMF_VirtualFileFinalize)(void* context)](#oh_udmf_virtualfilefinalize) | Releases the user context held by UDMF. |
+| [OH_UDMF_VirtualFileInfo* OH_UDMF_CreateVirtualFileInfo(const OH_UDMF_VirtualItem* itemInfo, const OH_UDMF_VirtualFileCallbacks* callbacks, void* context, OH_UDMF_VirtualFileFinalize finalize)](#oh_udmf_createvirtualfileinfo)| Creates virtual file information. |
+| [void OH_UDMF_DestroyVirtualFileInfo(OH_UDMF_VirtualFileInfo* info)](#oh_udmf_destroyvirtualfileinfo)| Destroys virtual file information. |
+| [int OH_UDMF_SetFileUriVirtualEntry(OH_UdsFileUri* fileUri, const OH_UDMF_VirtualFileInfo* info)](#oh_udmf_setfileurivirtualentry)| Attaches the virtual file information to an [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md) instance. |
+| [int OH_UDMF_ClearFileUriVirtualEntry(OH_UdsFileUri* fileUri)](#oh_udmf_clearfileurivirtualentry)| Removes the virtual file information from an [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md) instance. |
 
 
 ## Enum Description
@@ -1173,7 +1189,7 @@ int OH_UdsFileUri_SetFileUri(OH_UdsFileUri* pThis, const char* fileUri)
 
 **Description**
 
-Sets the URI information for an [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md) instance.
+Sets the Uri information of the file Uri type [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md) object. If the virtual file information is set by using the [OH_UDMF_SetFileUriVirtualEntry](capi-uds-h.md#oh_udmf_setfileurivirtualentry) function, `fileUri` can be a non-empty placeholder file URI, and the corresponding real file is not required to exist.
 
 **Since**: 13
 
@@ -1216,6 +1232,375 @@ Sets the file type for an [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md) instance.
 | Type| Description                                                        |
 | ---- | ------------------------------------------------------------ |
 | int  | Result code.<br>Returns **UDMF_E_OK** if the operation is successful.<br>Returns **UDMF_E_INVALID_PARAM** if an invalid parameter is passed in. For details, see [Udmf_ErrCode](capi-udmf-err-code-h.md#udmf_errcode).|
+
+### OH_UDMF_VirtualFileOnStat()
+
+```c
+typedef OH_UDMF_VirtualItem* (*OH_UDMF_VirtualFileOnStat)(void* context, const char* id)
+```
+
+**Description**
+
+Returns the information of the corresponding virtual file based on the file ID, such as the file name, size, and modification time.
+
+<!--Device-typedef OH_UDMF_VirtualItem* (*OH_UDMF_VirtualFileOnStat)(void* context, const char* id)--><!--Device-typedef OH_UDMF_VirtualItem* (*OH_UDMF_VirtualFileOnStat)(void* context, const char* id)-End-->
+
+**System capability**: SystemCapability.DistributedDataManager.UDMF.Core
+
+**Since:** 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| void* context | [in] Pointer to the user context passed in through [OH_UDMF_CreateVirtualFileInfo](capi-uds-h.md#oh_udmf_createvirtualfileinfo). |
+| const char* id | [in] Pointer to the requested virtual file ID. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [OH_UDMF_VirtualItem*](capi-udmf-oh-udmf-virtualitem.md)| Pointer to the virtual file node returned on success; nullptr is returned on failure. |
+
+### OH_UDMF_VirtualFileOnRead()
+
+```c
+typedef int (*OH_UDMF_VirtualFileOnRead)(void* context, const char* id, int64_t offset, uint32_t length, uint8_t* data, uint32_t* bytesRead)
+```
+
+**Description**
+
+Writes the file content into the provided buffer based on the file ID, read start position, and request length, and returns the actual number of bytes read and the processing result.
+
+<!--Device-typedef int (*OH_UDMF_VirtualFileOnRead)(void* context, const char* id, int64_t offset, uint32_t length, uint8_t* data, uint32_t* bytesRead)--><!--Device-typedef int (*OH_UDMF_VirtualFileOnRead)(void* context, const char* id, int64_t offset, uint32_t length, uint8_t* data, uint32_t* bytesRead)-End-->
+
+**System capability**: SystemCapability.DistributedDataManager.UDMF.Core
+
+**Since:** 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| void* context | [in] User context passed in through [OH_UDMF_CreateVirtualFileInfo](capi-uds-h.md#oh_udmf_createvirtualfileinfo). |
+| const char* id | [in] ID of the requested virtual file. |
+| int64_t offset | [in] Read offset, in bytes. |
+| uint32_t length | [in] Maximum number of bytes to provide this time. In a normal FUSE callback, the value ranges from 1 to 5242880 (5 MiB) and does not exceed the remaining file size. |
+| uint8_t* data | [out] Target buffer provided by UDMF. It is valid only during callback execution. |
+| uint32_t* bytesRead | [out] Used to return the number of bytes actually written to `data`. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| int | Returns the execution status code. For details, see [Udmf_ErrCode](capi-udmf-err-code-h.md#udmf_errcode).<ul> <li>[UDMF_E_OK](capi-udmf-err-code-h.md#udmf_errcode) indicates that the callback is executed successfully, including the case where the end of the file is reached and no data is returned. The actual number of bytes is returned through `*bytesRead`.</li> <li>[UDMF_E_INVALID_PARAM](capi-udmf-err-code-h.md#udmf_errcode) indicates that an invalid parameter was passed in.</li> <li>[UDMF_ERR](capi-udmf-err-code-h.md#udmf_errcode) indicates that an internal error occurs and data cannot be provided.</li> </ul> |
+
+### OH_UDMF_VirtualFileOnCancel()
+
+```c
+typedef int (*OH_UDMF_VirtualFileOnCancel)(void* context, const char* const *idList, uint32_t count)
+```
+
+**Description**
+
+Cancels the pending tasks of the corresponding files based on the file identifier list.
+
+<!--Device-typedef int (*OH_UDMF_VirtualFileOnCancel)(void* context, const char* const *idList, uint32_t count)--><!--Device-typedef int (*OH_UDMF_VirtualFileOnCancel)(void* context, const char* const *idList, uint32_t count)-End-->
+
+**System capability**: SystemCapability.DistributedDataManager.UDMF.Core
+
+**Since:** 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| void* context | [in] Incoming user context passed in through [OH_UDMF_CreateVirtualFileInfo](capi-uds-h.md#oh_udmf_createvirtualfileinfo). |
+| const char* const *idList | [in] Virtual file ID list of the pending tasks that need to be canceled. The list may contain duplicate IDs. The array and the strings in it are valid only during callback execution. |
+| uint32_t count | [in] Number of file IDs in `idList`. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| int | Returns the execution status code. For details, see [Udmf_ErrCode](capi-udmf-err-code-h.md#udmf_errcode).<ul> <li>[UDMF_E_OK](capi-udmf-err-code-h.md#udmf_errcode) indicates that the cancellation is successful.</li> <li>[UDMF_E_INVALID_PARAM](capi-udmf-err-code-h.md#udmf_errcode) indicates that an invalid parameter was passed in.</li> <li>[UDMF_ERR](capi-udmf-err-code-h.md#udmf_errcode) indicates that an internal error occurred and the cancellation failed.</li> </ul> |
+
+### OH_UDMF_VirtualFileFinalize()
+
+```c
+typedef void (*OH_UDMF_VirtualFileFinalize)(void* context)
+```
+
+**Description**
+
+Releases the user context held by UDMF.
+
+<!--Device-typedef void (*OH_UDMF_VirtualFileFinalize)(void* context)--><!--Device-typedef void (*OH_UDMF_VirtualFileFinalize)(void* context)-End-->
+
+**System capability**: SystemCapability.DistributedDataManager.UDMF.Core
+
+**Since:** 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| void* context | [in] User context to be released. |
+
+### OH_UDMF_CreateVirtualFileItem()
+
+```c
+OH_UDMF_VirtualItem* OH_UDMF_CreateVirtualFileItem(const char* name, const char* id, int64_t modifyTime)
+```
+
+**Description**
+
+Creates a virtual file node based on the file name, file identifier, and modification time.
+
+<!--Device-OH_UDMF_VirtualItem* OH_UDMF_CreateVirtualFileItem(const char* name, const char* id, int64_t modifyTime)--><!--Device-OH_UDMF_VirtualItem* OH_UDMF_CreateVirtualFileItem(const char* name, const char* id, int64_t modifyTime)-End-->
+
+**System capability**: SystemCapability.DistributedDataManager.UDMF.Core
+
+**Since:** 26.1.0
+
+**Resource release:** [OH_UDMF_DestroyVirtualItem()](#oh_udmf_destroyvirtualitem)
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| const char* name | [in] File name, with a maximum of 255 bytes. It cannot be empty, `.`, or `..`, and cannot contain slashes, backslashes, or null characters. The names of child nodes under the same directory must not be duplicated. |
+| const char* id | [in] File identifier passed to the virtual file callback, with a maximum of 1024 bytes. Different files should use different IDs. |
+| int64_t modifyTime | [in] File modification time, expressed as a Unix timestamp in units of ms. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [OH_UDMF_VirtualItem*](capi-udmf-oh-udmf-virtualitem.md)| Returns the created virtual node on success; returns **nullptr** when the parameter is invalid or memory allocation fails. |
+
+### OH_UDMF_CreateVirtualDirectoryItem()
+
+```c
+OH_UDMF_VirtualItem* OH_UDMF_CreateVirtualDirectoryItem(const char* name, int64_t modifyTime)
+```
+
+**Description**
+
+Creates a virtual directory node.
+
+<!--Device-OH_UDMF_VirtualItem* OH_UDMF_CreateVirtualDirectoryItem(const char* name, int64_t modifyTime)--><!--Device-OH_UDMF_VirtualItem* OH_UDMF_CreateVirtualDirectoryItem(const char* name, int64_t modifyTime)-End-->
+
+**System capability**: SystemCapability.DistributedDataManager.UDMF.Core
+
+**Since:** 26.1.0
+
+**Resource release:** [OH_UDMF_DestroyVirtualItem()](#oh_udmf_destroyvirtualitem)
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| const char* name | [in] Directory name, with a maximum of 255 bytes. It cannot be empty, `.`, or `..`, and cannot contain slashes, backslashes, or null characters. The names of child nodes under the same directory must not be duplicated. |
+| int64_t modifyTime | [in] Directory modification time, expressed as a Unix timestamp in units of ms. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [OH_UDMF_VirtualItem*](capi-udmf-oh-udmf-virtualitem.md)| Returns the created virtual node on success; returns nullptr when the parameter is invalid or memory allocation fails. |
+
+### OH_UDMF_DestroyVirtualItem()
+
+```c
+void OH_UDMF_DestroyVirtualItem(OH_UDMF_VirtualItem* item)
+```
+
+**Description**
+
+Destroys a virtual node.
+
+<!--Device-void OH_UDMF_DestroyVirtualItem(OH_UDMF_VirtualItem* item)--><!--Device-void OH_UDMF_DestroyVirtualItem(OH_UDMF_VirtualItem* item)-End-->
+
+**System capability**: SystemCapability.DistributedDataManager.UDMF.Core
+
+**Since:** 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [OH_UDMF_VirtualItem](capi-udmf-oh-udmf-virtualitem.md)* item | [in] Pointer to the virtual node to destroy. |
+
+### OH_UDMF_SetVirtualFileSize()
+
+```c
+int OH_UDMF_SetVirtualFileSize(OH_UDMF_VirtualItem* item, int64_t size)
+```
+
+**Description**
+
+Sets the file size of the virtual file node, in bytes.
+
+<!--Device-int OH_UDMF_SetVirtualFileSize(OH_UDMF_VirtualItem* item, int64_t size)--><!--Device-int OH_UDMF_SetVirtualFileSize(OH_UDMF_VirtualItem* item, int64_t size)-End-->
+
+**System capability**: SystemCapability.DistributedDataManager.UDMF.Core
+
+**Since:** 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [OH_UDMF_VirtualItem](capi-udmf-oh-udmf-virtualitem.md)* item | [in] Pointer to the valid virtual file node whose file size is to be set. |
+| int64_t size | [in] File size, in bytes. The value ranges from 0 to INT64_MAX, where 0 indicates an empty file. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| int | Returns the execution status code. For details, see [Udmf_ErrCode](capi-udmf-err-code-h.md#udmf_errcode).<ul> <li>[UDMF_E_OK](capi-udmf-err-code-h.md#udmf_errcode) indicates that the setting is successful.</li> <li>[UDMF_E_INVALID_PARAM](capi-udmf-err-code-h.md#udmf_errcode) indicates that `item` is invalid, is not a file node, or `size` is negative.</li> </ul> |
+
+### OH_UDMF_AddVirtualItemChild()
+
+```c
+int OH_UDMF_AddVirtualItemChild(OH_UDMF_VirtualItem* directory, const OH_UDMF_VirtualItem* child)
+```
+
+**Description**
+
+Adds a child node to the virtual directory.
+
+<!--Device-int OH_UDMF_AddVirtualItemChild(OH_UDMF_VirtualItem* directory, const OH_UDMF_VirtualItem* child)--><!--Device-int OH_UDMF_AddVirtualItemChild(OH_UDMF_VirtualItem* directory, const OH_UDMF_VirtualItem* child)-End-->
+
+**System capability**: SystemCapability.DistributedDataManager.UDMF.Core
+
+**Since:** 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [OH_UDMF_VirtualItem](capi-udmf-oh-udmf-virtualitem.md)* directory | [in] Virtual directory node. |
+| [const OH_UDMF_VirtualItem](capi-udmf-oh-udmf-virtualitem.md)* child | [in] Child node to add. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| int | Returns the execution status code. For details, see [Udmf_ErrCode](capi-udmf-err-code-h.md#udmf_errcode).<ul> <li>[UDMF_E_OK](capi-udmf-err-code-h.md#udmf_errcode) indicates that the child node is added successfully.</li> <li>[UDMF_E_INVALID_PARAM](capi-udmf-err-code-h.md#udmf_errcode) indicates that the node is invalid, `directory` is not a directory, or the result violates the virtual file tree constraint.</li> </ul> |
+
+### OH_UDMF_CreateVirtualFileInfo()
+
+```c
+OH_UDMF_VirtualFileInfo* OH_UDMF_CreateVirtualFileInfo(const OH_UDMF_VirtualItem* itemInfo, const OH_UDMF_VirtualFileCallbacks* callbacks, void* context, OH_UDMF_VirtualFileFinalize finalize)
+```
+
+**Description**
+
+Creates virtual file information.
+
+<!--Device-OH_UDMF_VirtualFileInfo* OH_UDMF_CreateVirtualFileInfo(const OH_UDMF_VirtualItem* itemInfo, const OH_UDMF_VirtualFileCallbacks* callbacks, void* context, OH_UDMF_VirtualFileFinalize finalize)--><!--Device-OH_UDMF_VirtualFileInfo* OH_UDMF_CreateVirtualFileInfo(const OH_UDMF_VirtualItem* itemInfo, const OH_UDMF_VirtualFileCallbacks* callbacks, void* context, OH_UDMF_VirtualFileFinalize finalize)-End-->
+
+**System capability**: SystemCapability.DistributedDataManager.UDMF.Core
+
+**Since:** 26.1.0
+
+**Resource release:** [OH_UDMF_DestroyVirtualFileInfo()](#oh_udmf_destroyvirtualfileinfo)
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [const OH_UDMF_VirtualItem](capi-udmf-oh-udmf-virtualitem.md)* itemInfo | [in] Virtual root node. |
+| [const OH_UDMF_VirtualFileCallbacks](capi-udmf-oh-udmf-virtualfilecallbacks.md)* callbacks | [in] Virtual file callbacks. |
+| void* context | [in] User context passed to each callback. It can be nullptr. When it is not nullptr, the responsibility for releasing it is transferred to UDMF only after the API successfully returns a non-null object. When nullptr is returned, the caller releases it. |
+| [OH_UDMF_VirtualFileFinalize](capi-uds-h.md#oh_udmf_virtualfilefinalize)finalize | [in] Callback used to release `context` and its associated resources. It must be provided when `context` is not nullptr. It can be passed in when `context` is nullptr, but UDMF will not invoke it. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [OH_UDMF_VirtualFileInfo*](capi-udmf-oh-udmf-virtualfileinfo.md)| The created virtual file information is returned on success; nullptr is returned when the node or callback is invalid or when memory allocation fails. |
+
+### OH_UDMF_DestroyVirtualFileInfo()
+
+```c
+void OH_UDMF_DestroyVirtualFileInfo(OH_UDMF_VirtualFileInfo* info)
+```
+
+**Description**
+
+Destroys virtual file information.
+
+<!--Device-void OH_UDMF_DestroyVirtualFileInfo(OH_UDMF_VirtualFileInfo* info)--><!--Device-void OH_UDMF_DestroyVirtualFileInfo(OH_UDMF_VirtualFileInfo* info)-End-->
+
+**System capability**: SystemCapability.DistributedDataManager.UDMF.Core
+
+**Since:** 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [OH_UDMF_VirtualFileInfo](capi-udmf-oh-udmf-virtualfileinfo.md)* info | [in] Virtual file information to be destroyed. |
+
+### OH_UDMF_SetFileUriVirtualEntry()
+
+```c
+int OH_UDMF_SetFileUriVirtualEntry(OH_UdsFileUri* fileUri, const OH_UDMF_VirtualFileInfo* info)
+```
+
+**Description**
+
+Attaches virtual file information to a file URI type [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md).
+
+<!--Device-int OH_UDMF_SetFileUriVirtualEntry(OH_UdsFileUri* fileUri, const OH_UDMF_VirtualFileInfo* info)--><!--Device-int OH_UDMF_SetFileUriVirtualEntry(OH_UdsFileUri* fileUri, const OH_UDMF_VirtualFileInfo* info)-End-->
+
+**System capability**: SystemCapability.DistributedDataManager.UDMF.Core
+
+**Since:** 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)* fileUri | [in] Pointer to the file URI instance to update. |
+| [const OH_UDMF_VirtualFileInfo](capi-udmf-oh-udmf-virtualfileinfo.md)* info | [in] Pointer to the virtual file information to attach. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| int | Returns the execution status code. For details, see [Udmf_ErrCode](capi-udmf-err-code-h.md#udmf_errcode).<ul> <li>[UDMF_E_OK](capi-udmf-err-code-h.md#udmf_errcode) indicates that the attachment is successful.</li> <li>[UDMF_E_INVALID_PARAM](capi-udmf-err-code-h.md#udmf_errcode) indicates that `fileUri` or `info` is invalid.</li> </ul> |
+
+### OH_UDMF_ClearFileUriVirtualEntry()
+
+```c
+int OH_UDMF_ClearFileUriVirtualEntry(OH_UdsFileUri* fileUri)
+```
+
+**Description**
+
+Removes the virtual file information from an [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md) instance.
+
+<!--Device-int OH_UDMF_ClearFileUriVirtualEntry(OH_UdsFileUri* fileUri)--><!--Device-int OH_UDMF_ClearFileUriVirtualEntry(OH_UdsFileUri* fileUri)-End-->
+
+**System capability**: SystemCapability.DistributedDataManager.UDMF.Core
+
+**Since:** 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [OH_UdsFileUri](capi-udmf-oh-udsfileuri.md)* fileUri | [in] File URI instance to update. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| int | Returns the execution status code. For details, see [Udmf_ErrCode](capi-udmf-err-code-h.md#udmf_errcode).<ul> <li>[UDMF_E_OK](capi-udmf-err-code-h.md#udmf_errcode) indicates that the removal is successful.</li> <li>[UDMF_E_INVALID_PARAM](capi-udmf-err-code-h.md#udmf_errcode) indicates that `fileUri` is invalid.</li> </ul> |
 
 ### OH_UdsPixelMap_Create()
 
@@ -2295,7 +2680,7 @@ int OH_UdsHtml_SetAuthPolicy(OH_UdsHtml* pThis, uint32_t authPolicy)
 
 Sets an authorization policy for an [OH_UdsHtml](capi-udmf-oh-udshtml.md) instance.
 
-> **NOTE**
+> **NOTE** 
 >
 > This authorization policy takes effect only in drag scenarios.
 

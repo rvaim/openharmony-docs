@@ -10,7 +10,7 @@ status: active
 <!--Kit: ArkTS-->
 <!--Subsystem: ArkCompiler-->
 <!--Owner: @oatuwwutao; @Graceunderpressure-->
-<!--Designer: @oatuwwutao-->
+<!--Designer: @Graceunderpressure-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
 

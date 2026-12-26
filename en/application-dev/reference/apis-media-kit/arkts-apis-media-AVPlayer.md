@@ -2090,7 +2090,7 @@ async function test(){
 
 on(type: 'speedDone', callback: Callback\<number>): void
 
-Subscribes to the event to check whether the [setSpeed](#setspeed9) operation takes effect. After the **setSpeed** method is called, this event is used to check whether the seek operation takes effect.
+Subscribes to the event to check whether the [setSpeed](#setspeed9) operation takes effect. After the **setSpeed** method is called, this event is used to check whether the speed setting takes effect.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -2210,7 +2210,7 @@ async function test(){
 
 on(type: 'playbackRateDone', callback: OnPlaybackRateDone): void
 
-Subscribes to the event to check whether the [setPlaybackRate](#setplaybackrate20) operation takes effect. After the **setPlaybackRate** method is called, this event is used to check whether the seek operation takes effect.
+Subscribes to the event to check whether the [setPlaybackRate](#setplaybackrate20) operation takes effect. After the **setPlaybackRate** method is called, this event is used to check whether the playback rate setting takes effect.
 
 **Atomic service API**: This API can be used in atomic services since API version 20.
 
@@ -2652,7 +2652,7 @@ async function test(){
 
 on(type: 'volumeChange', callback: Callback\<number>): void
 
-Subscribes to the event to check whether the [setVolume](#setvolume9) operation takes effect. After the **setVolume** method is called, this event is used to check whether the seek operation takes effect.
+Subscribes to the event to check whether the [setVolume](#setvolume9) operation takes effect. After the **setVolume** method is called, this event is used to check whether the volume adjustment takes effect.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -3691,7 +3691,7 @@ Sets the resolution of the output video after super resolution. This API can be 
 | Name| Type  | Mandatory| Description                                                        |
 | ------ | ------ | ---- | ------------------------------------------------------------ |
 | width    | number | Yes  | Target width of the output video after super resolution. The value range is [320-1920], in px.|
-| height    | number | Yes  | Target width of the output video after super resolution. The value range is [320-1920], in px.|
+| height    | number | Yes  | Target height of the output video after super resolution. The value range is [320-1920], in px.|
 
 **Return value**
 

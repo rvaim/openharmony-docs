@@ -10,7 +10,7 @@ status: active
 <!--Kit: ArkTS-->
 <!--Subsystem: ArkCompiler-->
 <!--Owner: @oatuwwutao; @Graceunderpressure-->
-<!--Designer: @oatuwwutao-->
+<!--Designer: @Graceunderpressure-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
 
@@ -446,7 +446,7 @@ if (flag) {
 
 > **注意：**
 >
-> 每次全量构建工程时都会生成新的namecache.json文件，因此开发者每次发布新版本时都要注意保存一个该文件的副本。
+> 每次全量构建工程时都会生成新的nameCache.json文件，因此开发者每次发布新版本时都要注意保存一个该文件的副本。
 
 ### -apply-namecache
 

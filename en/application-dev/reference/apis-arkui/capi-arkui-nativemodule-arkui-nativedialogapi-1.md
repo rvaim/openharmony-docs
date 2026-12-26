@@ -1,12 +1,11 @@
 # ArkUI_NativeDialogAPI_1
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @houguobiao-->
+<!--Owner: @sun-xinyan-->
 <!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=8e22c68cdd7ecb0668db21c4312cda839c2cdaa0 translatedAt=2026-08-19T08:25:21.834Z pushedAt=2026-08-20T03:18:36.661Z -->
+<!-- md-trans-meta sourceCommit=88b8494e0f7ba14695eced810785ed30a3a76d32 translatedAt=2026-12-15T01:37:23.649Z pushedAt=2026-12-16T02:46:30.294Z nl=1 -->
 
 ```c
 typedef struct {...} ArkUI_NativeDialogAPI_1
@@ -59,7 +58,7 @@ ArkUI_NativeDialogHandle (*create)()
 
 Creates a custom dialog box and returns the pointer to the created dialog box.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](#show) API is invoked.
 
@@ -77,6 +76,7 @@ void (*dispose)(ArkUI_NativeDialogHandle handle)
 
 **Description**
 
+
 Disposes of a custom dialog box. This API is used in pair with [create](#create) to release the dialog box resources created by **create**. After calling this API, the handle will be released and can no longer be used. To use the dialog box again, call [create](#create) to create a new one.
 
 | Name                                                                               | Description|
@@ -93,7 +93,7 @@ int32_t (*setContent)(ArkUI_NativeDialogHandle handle, ArkUI_NodeHandle content)
 
 Sets the content for a custom dialog box.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](#show) API is invoked.
 
@@ -120,7 +120,7 @@ int32_t (*removeContent)(ArkUI_NativeDialogHandle handle)
 
 Removes the content of a custom dialog box.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](#show) API is invoked.
 
@@ -146,7 +146,7 @@ int32_t (*setContentAlignment)(ArkUI_NativeDialogHandle handle, int32_t alignmen
 
 Sets the alignment mode of a custom dialog box.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](#show) API is invoked.
 
@@ -175,7 +175,7 @@ int32_t (*resetContentAlignment)(ArkUI_NativeDialogHandle handle)
 
 Resets the alignment mode of a custom dialog box to its default settings. The default value is **ARKUI_ALIGNMENT_TOP_START**. For details, see [ArkUI_Alignment](capi-layout-h.md#arkui_alignment).
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](#show) API is invoked.
 
@@ -201,7 +201,7 @@ int32_t (*setModalMode)(ArkUI_NativeDialogHandle handle, bool isModal)
 
 Sets whether to enable the modal mode for a custom dialog box.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](#show) API is invoked.
 
@@ -228,7 +228,7 @@ int32_t (*setAutoCancel)(ArkUI_NativeDialogHandle handle, bool autoCancel)
 
 Specifies whether to allow users to touch the mask to dismiss a custom dialog box.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](#show) API is invoked.
 
@@ -255,7 +255,7 @@ int32_t (*setMask)(ArkUI_NativeDialogHandle handle, uint32_t maskColor, const Ar
 
 Sets the mask for a custom dialog box.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](#show) API is invoked.
 
@@ -283,7 +283,7 @@ int32_t (*setBackgroundColor)(ArkUI_NativeDialogHandle handle, uint32_t backgrou
 
 Sets the background color for a custom dialog box.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](#show) API is invoked.
 
@@ -310,7 +310,7 @@ int32_t (*setCornerRadius)(ArkUI_NativeDialogHandle handle, float topLeft, float
 
 Sets the background corner radius for a custom dialog box.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](#show) API is invoked.
 
@@ -340,7 +340,7 @@ int32_t (*setGridColumnCount)(ArkUI_NativeDialogHandle handle, int32_t gridCount
 
 Sets the number of grid columns occupied by a custom dialog box.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](#show) API is invoked.
 
@@ -367,7 +367,7 @@ int32_t (*enableCustomStyle)(ArkUI_NativeDialogHandle handle, bool enableCustomS
 
 Specifies whether to use a custom style for the custom dialog box.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](#show) API is invoked.
 
@@ -394,7 +394,7 @@ int32_t (*enableCustomAnimation)(ArkUI_NativeDialogHandle handle, bool enableCus
 
 Specifies whether to use a custom animation for a custom dialog box.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](#show) API is invoked.
 
@@ -421,7 +421,7 @@ int32_t (*registerOnWillDismiss)(ArkUI_NativeDialogHandle handle, ArkUI_OnWillDi
 
 Registers a callback for a custom dialog box so that the user can decide whether to close the dialog box after they touch the back button or press the Esc key.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](#show) API is invoked.
 
@@ -469,6 +469,7 @@ int32_t (*close)(ArkUI_NativeDialogHandle handle)
 
 **Description**
 
+
 Closes a custom dialog box. This API is executed asynchronously in the background, and the dialog box node is removed from the tree only after the dismissal animation is complete. If the dialog box is already closed, calling this API will not execute the close operation again. To reopen the dialog box after closing, wait for 300 ms before doing so.
 
 **Parameters**
@@ -491,6 +492,7 @@ int32_t (*registerOnWillDismissWithUserData)(ArkUI_NativeDialogHandle handle, vo
 
 **Description**
 
+
 Registers a callback for the dismissal event of a custom dialog box. Difference from [registerOnWillDismiss](#registeronwilldismiss), this API uses **void* userData** and a callback function pointer (with **ArkUI_DialogDismissEvent** as the callback input parameter, and whether to block the dismissal can be set through **OH_ArkUI_DialogDismissEvent_SetShouldBlockDismiss**), suitable for scenarios where a custom data pointer needs to be carried. **registerOnWillDismiss** uses an event handler of the **ArkUI_OnWillDismissEvent** type and determines whether to block the dismissal through the callback return value.
 
 **Parameters**
@@ -499,10 +501,12 @@ Registers a callback for the dismissal event of a custom dialog box. Difference 
 | -- | -- |
 | [ArkUI_NativeDialogHandle](capi-arkui-nativemodule-arkui-nativedialog8h.md) handle | Pointer to the custom dialog box controller.|
 | void* userData | Pointer to user data.|
-| void (*callback)(ArkUI_DialogDismissEvent* event) | Callback invoked when the custom dialog box is closed.<br> - **event**: input parameter of the callback, used to capture the reason for closure. |
+| void (\*callback)(ArkUI_DialogDismissEvent* event) | Pointer to the callback for the dismissal event of the custom dialog box.<br> - **event**: input parameter of the callback, which captures the reason for dismissal. |
 
 **Returns**
 
 | Type| Description|
 | -- | -- |
 | int32_t | Result code.<br>             Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>             Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if a parameter error occurs.|
+
+

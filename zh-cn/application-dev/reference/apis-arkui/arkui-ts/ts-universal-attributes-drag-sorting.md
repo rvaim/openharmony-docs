@@ -2,7 +2,7 @@
 
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @rongShao-Z; @wind_-->
+<!--Owner: @shengu_lancer; @wind_-->
 <!--Designer: @yangcan18-->
 <!--Tester: @leiyuqian-->
 <!--Adviser: @Brilliantry_Rui-->
@@ -412,6 +412,7 @@ struct GridOnMoveExample {
 
 从API版本26.0.0开始，以下示例展示了LazyForEach在Grid组件设置拖拽效果后触发的回调事件，Grid里存在不规则的GridItem。应用可通过irregularIndexes设置哪些索引是不规则节点，通过修改对应索引的rectSize调整该GridItem所占的行列数。
 
+<!--code_no_check-->
 ```ts
 // RectGridDataSource.ets
 export class Rects {
@@ -480,6 +481,7 @@ export class RectGridDataSource implements IDataSource {
 }
 ```
 
+<!--code_no_check-->
 ```ts
 // xxx.ets
 import { RectGridDataSource, Rects } from './RectGridDataSource';

@@ -7,7 +7,7 @@
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
 
-本模块提供以太网连接管理能力，包括有线网络能力、获取有线网络的IP地址等信息。
+本模块提供以太网连接管理能力，包括查询有线网络配置信息、获取MAC地址、监听网卡状态变化以及查询以太网设备信息等能力。
 
 > **说明：**
 > 本模块首批接口从API version 9开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
@@ -49,7 +49,7 @@ getIfaceConfig(iface: string, callback: AsyncCallback\<InterfaceConfiguration>):
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| iface | string | 是 | 以太网网卡名称，如"eth0"，可通过[getMacAddress](#ethernetgetmacaddress14)获取。非以太网网卡或名称不存在时返回2201005。 |
+| iface | string | 是 | 以太网网卡名称，如"eth0"，可通过[getMacAddress()](#ethernetgetmacaddress14)获取。非以太网网卡或名称不存在时返回2201005。 |
 | callback | AsyncCallback\<[InterfaceConfiguration](#interfaceconfiguration)> | 是 | 回调函数。返回指定网络接口的配置信息。 |
 
 **错误码：**
@@ -102,7 +102,7 @@ getIfaceConfig(iface: string): Promise\<InterfaceConfiguration>
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| iface | string | 是 | 以太网网卡名称，如"eth0"，可通过[getMacAddress](#ethernetgetmacaddress14)获取。非以太网网卡或名称不存在时返回2201005。 |
+| iface | string | 是 | 以太网网卡名称，如"eth0"，可通过[getMacAddress()](#ethernetgetmacaddress14)获取。非以太网网卡或名称不存在时返回2201005。 |
 
 **返回值：**
 
@@ -270,7 +270,7 @@ ethernet.getMacAddress().then((data: Array<ethernet.MacAddressInfo>) => {
 
 | 名称   | 类型                                           | 只读 | 可选 |说明                    |
 | -------- | ---------------------------------------------- | ---- | --- | ---------------------- |
-| iface        | string                  |  否   | 否 | 以太网网卡名称，如"eth0"。可通过[getMacAddress](#ethernetgetmacaddress14)获取。                                        |
+| iface        | string                  |  否   | 否 | 以太网网卡名称，如"eth0"。可通过[getMacAddress()](#ethernetgetmacaddress14)获取。                                        |
 | macAddress       | string                |  否   | 否 | 以太网网卡MAC地址信息，格式为"XX:XX:XX:XX:XX:XX"。 |
 
 ## ethernet.getEthernetDeviceInfos

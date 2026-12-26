@@ -5,7 +5,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=108aa11c2ceb50c68f8417aa3c60f1dcb55dabdd translatedAt=2026-09-23T01:17:41.248Z pushedAt=2026-09-24T06:00:14.099Z -->
+<!-- md-trans-meta sourceCommit=5805acac3c2838b5932f6417888cb3e1f4ce9e60 translatedAt=2026-12-15T11:45:56.483Z pushedAt=2026-12-16T07:52:36.348Z nl=2 -->
 
 ## Overview
 
@@ -272,7 +272,7 @@ Callback invoked when an HTTP response is received.
 | Name| Description|
 | -- | -- |
 | [struct Http_Response](capi-netstack-http-response.md) *response | Pointer to the HTTP response. For details, see [Http_Response](capi-netstack-http-response.md).|
-|  uint32_t errCode | Response code.|
+|  uint32_t errCode | HTTP request error code. Refer to [Http_ErrCode](#http_errcode). |
 
 ### Http_OnDataReceiveCallback()
 

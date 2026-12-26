@@ -317,8 +317,8 @@ OH_AVErrCode OH_AVTranscoderConfig_SetDstVideoResolution(OH_AVTranscoder_Config 
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_AVTranscoder_Config](capi-avtranscoder-oh-avtranscoder-config.md) *config | 指向OH_AVTranscoder_Config实例的指针。传入的config指针必须为[OH_AVTranscoderConfig_Create](#oh_avtranscoderconfig_create)创建的实例。 |
-| int32_t width | 输出视频帧的宽，支持范围[240, 3840]，默认设置为源视频帧的宽。 |
-| int32_t height | 输出视频帧的高，支持范围[240, 2160]，默认设置为源视频帧的高。 |
+| int32_t width | 输出视频帧的宽。<br> 在API版本26.0.1之前，取值范围为[240, 3840]。<br> 在API版本26.0.1及之后，取值范围为[240, 设备最大编码宽度]。<br>默认设置为源视频帧的宽。|
+| int32_t height | 输出视频帧的高。<br> 在API版本26.0.1之前，取值范围为[240, 2160]。<br> 在API版本26.0.1及之后，取值范围为[240, 设备最大编码高度]。<br>默认设置为源视频帧的高。 |
 
 **返回：**
 

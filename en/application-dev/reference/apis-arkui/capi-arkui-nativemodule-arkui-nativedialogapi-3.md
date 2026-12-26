@@ -1,12 +1,11 @@
 # ArkUI_NativeDialogAPI_3
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @houguobiao-->
+<!--Owner: @sun-xinyan-->
 <!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=8b4c98fc05574e8ac66ee3675c179b839e11ec9d translatedAt=2026-08-19T08:25:44.449Z pushedAt=2026-08-20T03:25:00.439Z -->
+<!-- md-trans-meta sourceCommit=88b8494e0f7ba14695eced810785ed30a3a76d32 translatedAt=2026-12-15T01:37:29.899Z pushedAt=2026-12-16T03:01:19.853Z nl=1 -->
 
 ```c
 typedef struct {...} ArkUI_NativeDialogAPI_3
@@ -30,6 +29,7 @@ Provides a collection of native-side custom dialog box APIs provided by ArkUI, w
 |------------------------------------------------------------------------------------------------| -- |
 | [ArkUI_NativeDialogAPI_1](capi-arkui-nativemodule-arkui-nativedialogapi-1.md) nativeDialogAPI1 | Collection of native-side custom dialog box APIs provided by ArkUI, covering the scope of [ArkUI_NativeDialogAPI_1](capi-arkui-nativemodule-arkui-nativedialogapi-1.md).<br>**Since**: 19|
 | [ArkUI_NativeDialogAPI_2](capi-arkui-nativemodule-arkui-nativedialogapi-2.md) nativeDialogAPI2                                                   | Collection of native-side custom dialog box APIs provided by ArkUI, covering the scope of [ArkUI_NativeDialogAPI_2](capi-arkui-nativemodule-arkui-nativedialogapi-2.md).<br>**Since**: 19|
+
 
 ### Member Functions
 
@@ -65,9 +65,10 @@ int32_t (*setLevelOrder)(ArkUI_NativeDialogHandle handle, double levelOrder)
 
 **Description**
 
+
 Sets the display order of the custom dialog box.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](capi-arkui-nativemodule-arkui-nativedialogapi-1.md#show) API is invoked.
 
@@ -94,9 +95,10 @@ int32_t (*registerOnWillAppear)(ArkUI_NativeDialogHandle handle, void* userData,
 
 **Description**
 
+
 Registers a callback function that is triggered before the custom dialog box appears.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](capi-arkui-nativemodule-arkui-nativedialogapi-1.md#show) API is invoked.
 
@@ -107,8 +109,8 @@ Registers a callback function that is triggered before the custom dialog box app
 | Name                                | Description|
 |-------------------------------------| -- |
 | [ArkUI_NativeDialogHandle](capi-arkui-nativemodule-arkui-nativedialog8h.md) handle | Pointer to the custom dialog box controller.|
-| void* userData                      | Custom data.|
-| void (*callback)(void* userData)                            | Callback invoked before the custom dialog box appears. |
+| void* userData                      | Pointer to the custom data.|
+| void (\*callback)(void* userData)                            | Pointer to the callback invoked before the custom dialog box appears. |
 
 **Returns**
 
@@ -124,9 +126,10 @@ int32_t (*registerOnDidAppear)(ArkUI_NativeDialogHandle handle, void* userData, 
 
 **Description**
 
+
 Registers a callback function that is triggered after the custom dialog box appears.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](capi-arkui-nativemodule-arkui-nativedialogapi-1.md#show) API is invoked.
 
@@ -137,8 +140,8 @@ Registers a callback function that is triggered after the custom dialog box appe
 | Name| Description|
 | -- | -- |
 | [ArkUI_NativeDialogHandle](capi-arkui-nativemodule-arkui-nativedialog8h.md) handle | Pointer to the custom dialog box controller.|
-| void* userData | Custom data.|
-| void (*callback)(void* userData) | Callback invoked after the custom dialog box appears. |
+| void* userData | Pointer to the custom data.|
+| void (\*callback)(void* userData) | Pointer to the callback invoked after the custom dialog box appears. |
 
 **Returns**
 
@@ -154,9 +157,10 @@ int32_t (*registerOnWillDisappear)(ArkUI_NativeDialogHandle handle, void* userDa
 
 **Description**
 
+
 Registers a callback function that is triggered before the custom dialog box disappears.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](capi-arkui-nativemodule-arkui-nativedialogapi-1.md#show) API is invoked.
 
@@ -167,8 +171,8 @@ Registers a callback function that is triggered before the custom dialog box dis
 | Name| Description|
 | -- | -- |
 | [ArkUI_NativeDialogHandle](capi-arkui-nativemodule-arkui-nativedialog8h.md) handle | Pointer to the custom dialog box controller.|
-| void* userData | Custom data.|
-| void (*callback)(void* userData) | Callback invoked before the custom dialog box disappears. |
+| void* userData | Pointer to the custom data.|
+| void (\*callback)(void* userData) | Pointer to the callback invoked before the custom dialog box disappears. |
 
 **Returns**
 
@@ -184,9 +188,10 @@ int32_t (*registerOnDidDisappear)(ArkUI_NativeDialogHandle handle, void* userDat
 
 **Description**
 
+
 Registers a callback function that is triggered after the custom dialog box disappears.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](capi-arkui-nativemodule-arkui-nativedialogapi-1.md#show) API is invoked.
 
@@ -197,8 +202,8 @@ Registers a callback function that is triggered after the custom dialog box disa
 | Name| Description|
 | -- | -- |
 | [ArkUI_NativeDialogHandle](capi-arkui-nativemodule-arkui-nativedialog8h.md) handle | Pointer to the custom dialog box controller.|
-| void* userData | Custom data.|
-| void (*callback)(void* userData) | Callback invoked after the custom dialog box disappears. |
+| void* userData | Pointer to the custom data.|
+| void (\*callback)(void* userData) | Pointer to the callback invoked after the custom dialog box disappears. |
 
 **Returns**
 
@@ -214,9 +219,10 @@ int32_t (*setBorderWidth)(ArkUI_NativeDialogHandle handle, float top, float righ
 
 **Description**
 
+
 Sets the border width of the custom dialog box.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](capi-arkui-nativemodule-arkui-nativedialogapi-1.md#show) API is invoked.
 
@@ -247,9 +253,10 @@ int32_t (*setBorderColor)(ArkUI_NativeDialogHandle handle, uint32_t top, uint32_
 
 **Description**
 
+
 Sets the border color of the custom dialog box.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](capi-arkui-nativemodule-arkui-nativedialogapi-1.md#show) API is invoked.
 
@@ -279,9 +286,10 @@ int32_t (*setBorderStyle)(ArkUI_NativeDialogHandle handle, int32_t top, int32_t 
 
 **Description**
 
+
 Sets the border style of the custom dialog box.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](capi-arkui-nativemodule-arkui-nativedialogapi-1.md#show) API is invoked.
 
@@ -311,9 +319,10 @@ int32_t (*setWidth)(ArkUI_NativeDialogHandle handle, float width, ArkUI_LengthMe
 
 **Description**
 
+
 Sets the backdrop width of the custom dialog box.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](capi-arkui-nativemodule-arkui-nativedialogapi-1.md#show) API is invoked.
 
@@ -341,9 +350,10 @@ int32_t (*setHeight)(ArkUI_NativeDialogHandle handle, float height, ArkUI_Length
 
 **Description**
 
+
 Sets the backdrop height of the custom dialog box.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](capi-arkui-nativemodule-arkui-nativedialogapi-1.md#show) API is invoked.
 
@@ -371,9 +381,10 @@ int32_t (*setShadow)(ArkUI_NativeDialogHandle handle, ArkUI_ShadowStyle shadow)
 
 **Description**
 
+
 Sets the shadow of the custom dialog box's backdrop.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](capi-arkui-nativemodule-arkui-nativedialogapi-1.md#show) API is invoked.
 
@@ -400,9 +411,10 @@ int32_t (*setCustomShadow)(ArkUI_NativeDialogHandle handle, const ArkUI_Attribut
 
 **Description**
 
+
 Sets the custom shadow of the custom dialog box's backdrop.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](capi-arkui-nativemodule-arkui-nativedialogapi-1.md#show) API is invoked.
 
@@ -413,7 +425,7 @@ Sets the custom shadow of the custom dialog box's backdrop.
 | Name                                                                               | Description|
 |------------------------------------------------------------------------------------| -- |
 | [ArkUI_NativeDialogHandle](capi-arkui-nativemodule-arkui-nativedialog8h.md) handle | Pointer to the custom dialog box controller.|
-| const [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)* customShadow                                        | Custom shadow parameters. The format is consistent with the **NODE_SHADOW** property in [ArkUI_NodeAttributeType](./capi-native-node-h.md#arkui_nodeattributetype).|
+| const [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)* customShadow                                        | Pointer to the custom shadow parameter. The format is consistent with the **NODE_SHADOW** property in [ArkUI_NodeAttributeType](./capi-native-node-h.md#arkui_nodeattributetype).|
 
 **Returns**
 
@@ -429,9 +441,10 @@ int32_t (*setBackgroundBlurStyle)(ArkUI_NativeDialogHandle handle, ArkUI_BlurSty
 
 **Description**
 
+
 Sets the background blur style of the custom dialog box.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](capi-arkui-nativemodule-arkui-nativedialogapi-1.md#show) API is invoked.
 
@@ -442,7 +455,7 @@ Sets the background blur style of the custom dialog box.
 | Name                                                                               | Description|
 |------------------------------------------------------------------------------------| -- |
 | [ArkUI_NativeDialogHandle](capi-arkui-nativemodule-arkui-nativedialog8h.md) handle | Pointer to the custom dialog box controller.|
-| [ArkUI_BlurStyle](capi-native-type-visual-h.md#arkui_blurstyle) blurStyle                 | Background blur style, which is an enumerated value. This parameter is used to set the blur effect of the dialog box backboard. Different enumerated values provide material textures of varying depth. |
+| [ArkUI_BlurStyle](capi-native-type-visual-h.md#arkui_blurstyle) blurStyle                 | Background blur style, which is an enumerated value. This parameter is used to set the blur effect of the dialog box background. Different enumerated values provide material textures of varying depth. |
 
 **Returns**
 
@@ -458,9 +471,10 @@ int32_t (*setKeyboardAvoidMode)(ArkUI_NativeDialogHandle handle, ArkUI_KeyboardA
 
 **Description**
 
+
 Sets the keyboard avoidance mode of the custom dialog box.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](capi-arkui-nativemodule-arkui-nativedialogapi-1.md#show) API is invoked.
 
@@ -487,9 +501,10 @@ int32_t (*enableHoverMode)(ArkUI_NativeDialogHandle handle, bool enableHoverMode
 
 **Description**
 
+
 Sets whether the custom dialog box responds when the device is in hover mode.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](capi-arkui-nativemodule-arkui-nativedialogapi-1.md#show) API is invoked.
 
@@ -516,9 +531,10 @@ int32_t (*setHoverModeArea)(ArkUI_NativeDialogHandle handle, ArkUI_HoverModeArea
 
 **Description**
 
+
 Sets the default display area of the custom dialog box in hover mode.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](capi-arkui-nativemodule-arkui-nativedialogapi-1.md#show) API is invoked.
 
@@ -545,9 +561,10 @@ int32_t (*setFocusable)(ArkUI_NativeDialogHandle handle, bool focusable)
 
 **Description**
 
+
 Sets whether the custom dialog box can gain focus.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](capi-arkui-nativemodule-arkui-nativedialogapi-1.md#show) API is invoked.
 
@@ -574,9 +591,10 @@ int32_t (*setBackgroundBlurStyleOptions)(ArkUI_NativeDialogHandle handle, const 
 
 **Description**
 
+
 Sets the background blur effect of the custom dialog box.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](capi-arkui-nativemodule-arkui-nativedialogapi-1.md#show) API is invoked.
 
@@ -587,7 +605,7 @@ Sets the background blur effect of the custom dialog box.
 | Name| Description|
 | -- | -- |
 | [ArkUI_NativeDialogHandle](capi-arkui-nativemodule-arkui-nativedialog8h.md) handle | Pointer to the custom dialog box controller.|
-| const [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)* backgroundBlurStyleOptions | Background blur effect. The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md) parameter is as follows:<br>        .value[0].i32: color mode, specified by an enumerated value of [ArkUI_ColorMode](capi-native-type-h.md#arkui_colormode).<br>        .value[1]?.i32: adaptive color mode, specified by an enumerated value of [ArkUI_AdaptiveColor](capi-native-type-h.md#arkui_adaptivecolor).<br>        .value[2]?.f32: blur degree. The value range is [0.0, 1.0]. If the value is out of the valid range, the boundary value is used.<br>        .value[3]?.u32: brightness of black in the grayscale blur. The value range is [0, 127]. If the value is out of the valid range, **0** is used.<br>        .value[4]?.u32: darkening degree of white in the grayscale blur. The value range is [0, 127]. If the value is out of the valid range, **0** is used.<br>        .value[5]?.i32: blur activation policy, specified by an enumerated value of [ArkUI_BlurStyleActivePolicy](capi-native-type-visual-h.md#arkui_blurstyleactivepolicy).<br>        .value[6]?.u32: background color, in 0xARGB format, of the components within the window after the window loses focus (in which case, the blur effect on the components within the window is removed). |
+| const [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)* backgroundBlurStyleOptions | Pointer to the background blur effect. The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md) parameter is as follows:<br>        .value[0].i32: color mode, specified by an enumerated value of [ArkUI_ColorMode](capi-native-type-h.md#arkui_colormode).<br>        .value[1]?.i32: adaptive color mode, specified by an enumerated value of [ArkUI_AdaptiveColor](capi-native-type-h.md#arkui_adaptivecolor).<br>        .value[2]?.f32: blur degree. The value range is [0.0, 1.0]. If the value is out of the valid range, the boundary value is used.<br>        .value[3]?.u32: brightness of black in the grayscale blur. The value range is [0, 127]. If the value is out of the valid range, **0** is used.<br>        .value[4]?.u32: darkening degree of white in the grayscale blur. The value range is [0, 127]. If the value is out of the valid range, **0** is used.<br>        .value[5]?.i32: blur activation policy, specified by an enumerated value of [ArkUI_BlurStyleActivePolicy](capi-native-type-visual-h.md#arkui_blurstyleactivepolicy).<br>        .value[6]?.u32: background color, in 0xARGB format, of the components within the window after the window loses focus (in which case, the blur effect on the components within the window is removed). |
 
 **Returns**
 
@@ -603,9 +621,10 @@ int32_t (*setBackgroundEffect)(ArkUI_NativeDialogHandle handle, const ArkUI_Attr
 
 **Description**
 
+
 Sets the background effect parameters of the custom dialog box.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API must be called before the [show](capi-arkui-nativemodule-arkui-nativedialogapi-1.md#show) API is invoked.
 
@@ -616,10 +635,12 @@ Sets the background effect parameters of the custom dialog box.
 | Name| Description|
 | -- | -- |
 | [ArkUI_NativeDialogHandle](capi-arkui-nativemodule-arkui-nativedialog8h.md) handle | Pointer to the custom dialog box controller.|
-|  const [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)* backgroundEffect | Background effect parameters. The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md) parameter is as follows:<br>        .value[0].f32: blur radius, in vp.<br>        .value[1]?.f32: saturation. The value range is [0.0, 1.0].<br>        .value[2]?.f32: brightness. The value range is [0.0, 1.0].<br>        .value[3]?.u32: color, in 0xARGB format.<br>        .value[4]?.i32: adaptive color mode, specified by an enumerated value of [ArkUI_AdaptiveColor](capi-native-type-h.md#arkui_adaptivecolor).<br>        .value[5]?.u32: brightness of black in the grayscale blur. The value range is [0, 127]. If the value is out of the valid range, **0** is used.<br>        .value[6]?.u32: darkening degree of white in the grayscale blur. The value range is [0, 127]. If the value is out of the valid range, **0** is used.<br>        .value[7]?.i32: blur activation policy, specified by an enumerated value of [ArkUI_BlurStyleActivePolicy](capi-native-type-visual-h.md#arkui_blurstyleactivepolicy).<br>        .value[8]?.u32: background color, in 0xARGB format, of the components within the window after the window loses focus (in which case, the blur effect on the components within the window is removed). |
+|  const [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)* backgroundEffect | Pointer to the background effect parameter. The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md) parameter is as follows:<br>        .value[0].f32: blur radius, in vp.<br>        .value[1]?.f32: saturation. The value range is [0.0, 1.0].<br>        .value[2]?.f32: brightness. The value range is [0.0, 1.0].<br>        .value[3]?.u32: color, in 0xARGB format.<br>        .value[4]?.i32: adaptive color mode, specified by an enumerated value of [ArkUI_AdaptiveColor](capi-native-type-h.md#arkui_adaptivecolor).<br>        .value[5]?.u32: brightness of black in the grayscale blur. The value range is [0, 127]. If the value is out of the valid range, **0** is used.<br>        .value[6]?.u32: darkening degree of white in the grayscale blur. The value range is [0, 127]. If the value is out of the valid range, **0** is used.<br>        .value[7]?.i32: blur activation policy, specified by an enumerated value of [ArkUI_BlurStyleActivePolicy](capi-native-type-visual-h.md#arkui_blurstyleactivepolicy).<br>        .value[8]?.u32: background color, in 0xARGB format, of the components within the window after the window loses focus (in which case, the blur effect on the components within the window is removed). |
 
 **Returns**
 
 | Type| Description|
 | -- | -- |
 | int32_t | Result code.<br>             Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>             Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if a parameter error occurs.|
+
+

@@ -5,7 +5,7 @@
 <!--Designer: @gcw_sPCsris4-->
 <!--Tester: @jingbotao-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=d86d3409398513e68b5a93740a4a718df4be983b translatedAt=2026-10-30T11:38:26.830Z pushedAt=2026-11-02T09:23:52.643Z nl=1 -->
+<!-- md-trans-meta sourceCommit=04629f6ea8dc6b7d6a50e82ca613eb5ae796ee4e translatedAt=2026-12-15T01:27:41.747Z pushedAt=2026-12-16T02:35:47.188Z nl=1 -->
 
 > **NOTE**
 >
@@ -1128,7 +1128,7 @@ export default class EntryAbility extends UIAbility {
 
   onWindowStageCreate(windowStage: window.WindowStage) {
     console.info('onWindowStageCreate');
-    windowStage.loadContent('page/Index', (err) => {
+    windowStage.loadContent('pages/Index', (err) => {
       if (err.code) {
         console.error(`Failed to load the content. Cause code: ${err.code}, message: ${err.message}`);
         return;
@@ -1720,7 +1720,7 @@ When the auto-save feature is enabled, within the same UIAbility, the size of th
 The following table describes the memory rules:
 |Last Window State|Memorizing Rule|
 |-------------|-------|
-|Free-form window|Retains the size/position of the freeform window, rebound if exceeding the workspace.|
+|Freeform window|Retains the size/position of the freeform window, rebound if exceeding the workspace.|
 |Split-screen window|Retains the size and position of the freeform window before screen splitting.|
 |Maximized window|Retains the maximized state.|
 |Immersive window|Retains the size and position of the freeform window before immersive mode.|
@@ -1801,7 +1801,7 @@ When the auto-save feature is enabled, the size of the main window when it is cl
 The following table describes the memory rules:
 |Last Window State|Memorizing Rule|
 |-------------|-------|
-|Free-form window|Retains the size/position of the freeform window, rebound if exceeding the workspace.|
+|Freeform window|Retains the size/position of the freeform window, rebound if exceeding the workspace.|
 |Split-screen window|Retains the size and position of the freeform window before screen splitting.|
 |Maximized window|Retains the maximized state.|
 |Immersive window|Retains the size and position of the freeform window before immersive mode.|
@@ -1987,7 +1987,7 @@ export default class EntryAbility extends UIAbility {
   onWindowStageCreate(windowStage: window.WindowStage) {
     windowStage.loadContent('pages/Index', (err) => {
       if (err.code) {
-        console.error('Failed to load the content. Cause: %{public}s', JSON.stringify(err));
+        console.error(`Failed to load the content. Cause code: ${err.code}, message: ${err.message}`);
         return;
       }
       console.info('Succeeded in loading the content.');
@@ -2106,7 +2106,7 @@ Sets the supported window modes of the main window. This API uses a promise to r
 
 Before <!--RP3-->OpenHarmony 6.1<!--RP3End-->, this API can be properly called on a device that supports [freeform windows](../../windowmanager/window-terminology.md#freeform-window) and is in the freeform state. On a device that supports freeform windows but is not in the freeform window state, or on a device that does not support freeform windows, this API returns error code 801.
 
-Since <!--RP3-->OpenHarmony 6.1<!--RP3End-->, this API can be properly called on a device that supports freeform windows and is in the freeform window state, and the call takes effect immediately. If the device supports freeform windows but is not in the freeform window state, this API can be property called, and the call takes effect when the device switches to the freeform window state. If the device does not support freeform windows, error code 801 is returned.
+Since <!--RP3-->OpenHarmony 6.1<!--RP3End-->, this API can be properly called on a device that supports freeform windows and is in the freeform window state, and the call takes effect immediately. If the device supports freeform windows but is not in the freeform window state, this API can be properly called, and the call takes effect when the device switches to the freeform window state. If the device does not support freeform windows, error code 801 is returned.
 
 **Parameters**
 
@@ -2174,7 +2174,7 @@ Sets the supported window modes for the main window and optionally disables the 
 
 Before <!--RP3-->OpenHarmony 6.1<!--RP3End-->, this API can be properly called on a device that supports [freeform windows](../../windowmanager/window-terminology.md#freeform-window) and is in the freeform window state. On a device that supports freeform windows but is not in the freeform window state, or on a device that does not support freeform windows, this API returns error code 801.
 
-Since <!--RP3-->OpenHarmony 6.1<!--RP3End-->, this API can be properly called on a device that supports freeform windows and is in the freeform window state, and the call takes effect immediately. If the device supports freeform windows but is not in the freeform window state, this API can be property called, and the call takes effect when the device switches to the freeform window state. If the device does not support freeform windows, error code 801 is returned.
+Since <!--RP3-->OpenHarmony 6.1<!--RP3End-->, this API can be properly called on a device that supports freeform windows and is in the freeform window state, and the call takes effect immediately. If the device supports freeform windows but is not in the freeform window state, this API can be properly called, and the call takes effect when the device switches to the freeform window state. If the device does not support freeform windows, error code 801 is returned.
 
 **Parameters**
 

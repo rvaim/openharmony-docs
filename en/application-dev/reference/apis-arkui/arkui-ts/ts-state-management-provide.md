@@ -6,7 +6,7 @@
 <!--Designer: @zhangboren-->
 <!--Tester: @TerryTsao-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=79e4597a11fe0470e85a7a6ec526decbb0cbcff4 translatedAt=2026-07-15T07:37:41.239Z pushedAt=2026-07-15T09:48:36.035Z -->
+<!-- md-trans-meta sourceCommit=5ac6b39f48118dd66b381f14d1bcd4688c361092 translatedAt=2026-12-23T03:22:38.424Z pushedAt=2026-12-23T08:52:11.113Z nl=1 -->
 
 **\@Provide** and [@Consume](./ts-state-management-consume.md) are used together for [state management V1](../../../ui/state-management/arkts-state-management-overview.md#state-management-v1) to implement two-way synchronization across component levels. This is applicable to scenarios where state data needs to be transferred across multiple component levels to avoid layer-by-layer transfer. It can solve the problem of complex state transfer when there are many component levels. Variables decorated with **\@Provide** are used as data sources. Bidirectional binding relationships are established between the data sources and variables decorated with **\@Consume** through aliases or variable names. When a variable decorated with **\@Provide** or **\@Consume** changes, the change is automatically synchronized to the other party.
 
@@ -40,7 +40,7 @@ const Provide: PropertyDecorator & ((value: string | ProvideOptions) => Property
 
 ## ProvideOptions<sup>11+</sup>
 
-Options of the **\@Provide** decorator. You can use **allowOverride** to override the alias of an @Provide decorated variable with the same name in the same component tree. It is suitable for scenarios where a child component needs to override the alias of the **\@Provide** decorated variable with the same name in the parent component, improving the flexibility of cross-level state management. For details, see [Support for the allowOverride Parameter](../../../ui/state-management/arkts-provide-and-consume.md#support-for-the-allowoverride-parameter).
+Options of the **\@Provide** decorator. You can use **allowOverride** to override the alias of an **\@Provide** decorated variable with the same name in the same component tree. It is suitable for scenarios where a child component needs to override the alias of the **\@Provide** decorated variable with the same name in the parent component, improving the flexibility of cross-level state management. For details, see [Support for the allowOverride Parameter](../../../ui/state-management/arkts-provide-and-consume.md#support-for-the-allowoverride-parameter).
 
 **Widget capability:** This API can be used in ArkTS widgets since API version 11.
 
@@ -83,3 +83,4 @@ struct Child {
   }
 }
 ```
+

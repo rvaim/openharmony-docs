@@ -52,7 +52,7 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [OH_ArkUI_RenderNodeAttachPolicy](#oh_arkui_rendernodeattachpolicy) | 定义子渲染节点的挂载策略，用于指定子节点及其完整渲染节点子树是否继承父渲染节点的实例。 |
+| [OH_ArkUI_RenderNodeAttachPolicy](#oh_arkui_rendernodeattachpolicy) | 定义子渲染节点的挂载策略，用于指定被添加的子节点及其完整渲染节点子树是否继承父渲染节点的实例。 |
 
 ### 函数
 
@@ -224,7 +224,7 @@ enum OH_ArkUI_RenderNodeAttachPolicy
 
 **描述：**
 
-定义子渲染节点的挂载策略，用于指定子节点及其完整渲染节点子树是否继承父渲染节点的实例。
+定义子渲染节点的挂载策略，用于指定被添加的子节点及其完整渲染节点子树是否继承父渲染节点的实例。
 
 **起始版本：** 26.1.0
 
@@ -621,7 +621,7 @@ int32_t OH_ArkUI_RenderNodeUtils_GetChildren(ArkUI_RenderNodeHandle node, ArkUI_
 **描述：**
 获取父渲染节点的所有子渲染节点。
 
-调用者负责释放返回的子节点数组。
+调用方负责释放返回的子节点数组。
 
 **起始版本：** 20
 

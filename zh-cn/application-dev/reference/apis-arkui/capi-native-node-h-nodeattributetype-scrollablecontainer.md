@@ -1,7 +1,7 @@
 # ArkUI_NodeAttributeType（滚动容器类组件相关属性）
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @shengu_lancer; @yangcan18; @rongShao-Z-->
+<!--Owner: @shengu_lancer; @yangcan18-->
 <!--Designer: @yangcan18-->
 <!--Tester: @leiyuqian-->
 <!--Adviser: @Brilliantry_Rui-->
@@ -950,13 +950,13 @@ NODE_LIST_ALIGN_LIST_ITEM = 1003006
 
 | 参数项 | 描述 |
 | -- | -- |
-| .value[0].i32 | 交叉轴方向的布局方式。参数类型[ArkUI_ListItemAlign](capi-list-h.md#arkui_listitemalignment)。默认值：ARKUI_LIST_ITEM_ALIGNMENT_START。 |
+| .value[0].i32 | 交叉轴方向的布局方式。参数类型[ArkUI_ListItemAlignment](capi-list-h.md#arkui_listitemalignment)。默认值：ARKUI_LIST_ITEM_ALIGNMENT_START。 |
 
 **返回：**
 
 | 类型 | 说明 |
 | -- | -- |
-| .value[0].i32 | 交叉轴方向的布局方式。参数类型[ArkUI_ListItemAlign](capi-list-h.md#arkui_listitemalignment)。 |
+| .value[0].i32 | 交叉轴方向的布局方式。参数类型[ArkUI_ListItemAlignment](capi-list-h.md#arkui_listitemalignment)。 |
 
 ## NODE_LIST_CHILDREN_MAIN_SIZE
 

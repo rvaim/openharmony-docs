@@ -27,7 +27,7 @@ Data Protection Kit为应用提供了将明文文件生成DLP文件的能力和�
 
     2.2 需要获取明文文件和加密文件的文件描述符。设置DLP文件通用策略[DLPProperty](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlpproperty21)和企业定制策略[CustomProperty](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#customproperty21)。
 
-    2.3 调用[dlpPermission.generateDlpFileForEnterprise](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissiongeneratedlpfileforenterprise21)将明文文件加密生成企业账号DLP文件。
+    2.3 调用[dlpPermission.generateDlpFileForEnterprise()](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissiongeneratedlpfileforenterprise21)将明文文件加密生成企业账号DLP文件。
 
     <!-- @[dlp_generateDlpFileForEnterprise](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DataProtectionKit/DLP/entry/src/main/ets/pages/Index.ets) -->
     
@@ -64,6 +64,8 @@ Data Protection Kit为应用提供了将明文文件生成DLP文件的能力和�
           let ciphertextFd =
             fileIo.openSync(fileDir + '/' + fileName + '.dlp', fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.CREATE).fd;
           await dlpPermission.generateDlpFileForEnterprise(plaintextFd, ciphertextFd, property, customProperty);
+          fileIo.closeSync(plaintextFd);
+          fileIo.closeSync(ciphertextFd);
           this.result = 'generate DLP file for enterprise successful'
           console.info('generate DLP file for enterprise successful');
           hilog.info(HILOG_DLP_DOMAIN, HILOG_TAG, 'generate DLP file for enterprise successful');
@@ -76,13 +78,13 @@ Data Protection Kit为应用提供了将明文文件生成DLP文件的能力和�
     }
     ```
 
-3. 恢复原始文件。
+3. 还原原始文件。
 
     3.1 申请权限：ohos.permission.ENTERPRISE_ACCESS_DLP_FILE。
 
     3.2 需要获取明文文件和加密文件的文件描述符。
 
-    3.3 调用[dlpPermission.decryptDlpFile](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissiondecryptdlpfile21)恢复原始文件。
+    3.3 调用[dlpPermission.decryptDlpFile()](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissiondecryptdlpfile21)还原原始文件。
 
     <!-- @[dlp_decryptDlpFile](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DataProtectionKit/DLP/entry/src/main/ets/pages/Index.ets) -->
     
@@ -99,10 +101,12 @@ Data Protection Kit为应用提供了将明文文件生成DLP文件的能力和�
             fileIo.openSync(fileDir + '/' + oriFileName, fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.CREATE).fd;
           let ciphertextFd = fileIo.openSync(fileDir + '/' + fileName, fileIo.OpenMode.READ_ONLY).fd;
           await dlpPermission.decryptDlpFile(ciphertextFd, plaintextFd);
+          fileIo.closeSync(plaintextFd);
+          fileIo.closeSync(ciphertextFd);
+          this.result = 'decrypt DLP file for enterprise successful'
+          console.info('decrypt DLP file for enterprise successful');
+          hilog.info(HILOG_DLP_DOMAIN, HILOG_TAG, 'decrypt DLP file for enterprise successful');
         }
-        this.result = 'decrypt DLP file for enterprise successful'
-        console.info('decrypt DLP file for enterprise successful');
-        hilog.info(HILOG_DLP_DOMAIN, HILOG_TAG, 'decrypt DLP file for enterprise successful');
       } catch (err) {
         console.error('error message', err.message);
         this.result = 'error message' + err.message;

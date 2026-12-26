@@ -99,7 +99,7 @@ Sets the border color.
 
 > **NOTE**
 >
-> When using border for unified setting of the border and the color parameteris omitted, borderColor must be called after border to take effect.
+> When using border for unified setting of the border and the color parameter is omitted, borderColor must be called after border to take effect.
 
 **Widget capability**: This API can be used in ArkTS widgets since API version 9.
 
@@ -127,7 +127,7 @@ Sets the border radius.
 
 > **NOTE**
 >
-> When using border for unified setting of the border and the radius parameteris omitted, borderRadius must be called after border to take effect.
+> When using border for unified setting of the border and the radius parameter is omitted, borderRadius must be called after border to take effect.
 
 **Widget capability**: This API can be used in ArkTS widgets since API version 9.
 
@@ -155,7 +155,7 @@ Sets the border corner radius and the rendering strategy for rounded corners.
 
 > **NOTE**
 >
-> When using border for unified setting of the border and the radius parameteris omitted, borderRadius must be called after border to take effect.
+> When using border for unified setting of the border and the radius parameter is omitted, borderRadius must be called after border to take effect.
 
 **Widget capability**: This API can be used in ArkTS widgets since API version 22.
 

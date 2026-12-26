@@ -5,7 +5,7 @@
 <!--Designer: @chenjinxiang3-->
 <!--Tester: @liuhaonan2-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=3fb903e230d84c8848fc4a441b3681d3ae3be5de translatedAt=2026-12-03T11:17:18.318Z pushedAt=2026-12-09T03:42:38.448Z nl=1 -->
+<!-- md-trans-meta sourceCommit=7d840aff132acef50b5cb0e96930c00711fd3cef translatedAt=2026-12-17T02:04:16.941Z pushedAt=2026-12-17T02:37:54.159Z nl=1 -->
 
 This module provides APIs for querying terminal device information, including the device type, brand, model, system version, security patch tag, and unique device ID. It is applicable to scenarios such as device adaptation, version compatibility check, device identification, and statistical analysis, helping you quickly obtain device information for application adaptation and optimization. You cannot configure this information.
 
@@ -80,9 +80,11 @@ import { deviceInfo } from '@kit.BasicServicesKit';
 
 **Example**
 
-```ts
-import { deviceInfo } from '@kit.BasicServicesKit';
+<!-- @[JSApiInitDeviceInfo](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/StartUp/Init/deviceinfoExample/entry/src/main/ets/pages/Index.ets) -->   
 
+``` TypeScript
+import { deviceInfo, BusinessError } from '@kit.BasicServicesKit';
+// ...
 let deviceTypeInfo: string = deviceInfo.deviceType;
 // Output: the value of the deviceType is :wearable
 console.info('the value of the deviceType is :' + deviceTypeInfo);
@@ -108,6 +110,7 @@ let productModelInfo: string = deviceInfo.productModel;
 console.info('the value of the deviceInfo productModel is :' + productModelInfo);
 
 let productModelAliasInfo: string = deviceInfo.productModelAlias;
+// Output: the value of the deviceInfo productModelAlias is :TAS-AL00
 console.info('the value of the deviceInfo productModelAlias is :' + productModelAliasInfo);
 
 let softwareModelInfo: string = deviceInfo.softwareModel;
@@ -118,9 +121,14 @@ let hardwareModelInfo: string = deviceInfo.hardwareModel;
 // Output: the value of the hardwareModel is :TASA00CVN1
 console.info('the value of the deviceInfo hardwareModel is :' + hardwareModelInfo);
 
-let serialInfo: string = deviceInfo.serial;
-// Output: the value of the serial is :The SN varies with the device.
-console.info('the value of the deviceInfo serial is :' + serialInfo);
+try {
+  let serialInfo: string = deviceInfo.serial;
+  // Output: the value of the serial is :serial number varies by device
+  console.info('the value of the deviceInfo serial is :' + serialInfo);
+} catch (error) {
+  const err = error as BusinessError;
+  console.info('get serial failed, code: ' + err.code + ', message: ' + err.message);
+}
 
 let bootloaderVersionInfo: string = deviceInfo.bootloaderVersion;
 // Output: the value of the bootloaderVersion is :bootloader
@@ -183,7 +191,7 @@ let firstApiVersionInfo: number = deviceInfo.firstApiVersion;
 console.info('the value of the deviceInfo firstApiVersion is :' + firstApiVersionInfo);
 
 let versionIdInfo: string = deviceInfo.versionId;
-// Output: the value of the versionId is :wearable/XXXX/XXXX/TAS/OpenHarmony-5.0.0.1/TAS-AL00/TAS-AL00/12/default/release:nolog
+// Output: the value of the versionId is :wearable/XXXX/XXXX/TAS/OpenHarmony-5.0.0.1/XXXX/XXXX/12/default/release:nolog
 console.info('the value of the deviceInfo versionId is :' + versionIdInfo);
 
 let buildTypeInfo: string = deviceInfo.buildType;
@@ -206,9 +214,14 @@ let buildRootHashInfo: string = deviceInfo.buildRootHash;
 // Output: the value of the buildRootHash is :default
 console.info('the value of the deviceInfo buildRootHash is :' + buildRootHashInfo);
 
-let udid: string = deviceInfo.udid;
-// Output: the value of the udid is :9D6AABD147XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXE5536412
-console.info('the value of the deviceInfo udid is :' + udid);
+try {
+  let udid: string = deviceInfo.udid;
+  // Output: the value of the udid is :9D6AABD147XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXE5536412
+  console.info('the value of the deviceInfo udid is :' + udid);
+} catch (error) {
+  const err = error as BusinessError;
+  console.info('get udid failed, code: ' + err.code + ', message: ' + err.message);
+}
 
 let distributionOSName: string = deviceInfo.distributionOSName
 // Output: the value of the distributionOSName is :OpenHarmony
@@ -234,11 +247,16 @@ let odid: string = deviceInfo.ODID;
 // Output: the value of the deviceInfo odid is :1234a567-XXXX-XXXX-XXXX-XXXXXXXXXXXX
 console.info('the value of the deviceInfo odid is :' + odid);
 
-let diskSN: string = deviceInfo.diskSN;
-// Output: the value of the deviceInfo diskSN is :2502EM400567
-console.info('the value of the deviceInfo diskSN is :' + diskSN);
+try {
+  let diskSN: string = deviceInfo.diskSN;
+  // Output: the value of the deviceInfo diskSN is :2502EM400567
+  console.info('the value of the deviceInfo diskSN is :' + diskSN);
+} catch (error) {
+  const err = error as BusinessError;
+  console.info('get diskSN failed, code: ' + err.code + ', message: ' + err.message);
+}
 
-let performanceClass = deviceInfo.performanceClass;
+let performanceClass: deviceInfo.PerformanceClassLevel = deviceInfo.performanceClass;
 // Output: the value of the deviceInfo performanceClass is :0
 console.info('the value of the deviceInfo performanceClass is :' + performanceClass);
 
@@ -257,10 +275,15 @@ console.info('the value of the deviceColor is :' + deviceColor);
 let kernelVersion: string = deviceInfo.kernelVersion;
 // Output: the value of the kernelVersion is :HongMeng Kernel 1.0.0
 console.info('the value of the kernelVersion is :' + kernelVersion);
- 
-let installTime: string = deviceInfo.installTime;
-// Output: the value of the installTime is :1790784000000
-console.info('the value of the installTime is :' + installTime);
+
+try {
+  let installTime: string = deviceInfo.installTime;
+  // Output: the value of the installTime is :1790784000000
+  console.info('the value of the installTime is :' + installTime);
+} catch (error) {
+  const err = error as BusinessError;
+  console.info('get installTime failed, code: ' + err.code + ', message: ' + err.message);
+}
 ```
 
 ## PerformanceClassLevel<sup>19+</sup>
@@ -295,7 +318,9 @@ Enumerates device types, which can be used to verify the return value of **devic
 
 **Example**
 
-```ts
+<!-- @[JSApiInitDeviceTypes](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/StartUp/Init/deviceinfoExample/entry/src/main/ets/pages/Index.ets) -->   
+
+``` TypeScript
 let deviceTypesInfoDefault: string = deviceInfo.DeviceTypes.TYPE_DEFAULT;
 // Output: the value of the DeviceTypes is :default
 console.info('the value of the DeviceTypes is :' + deviceTypesInfoDefault);

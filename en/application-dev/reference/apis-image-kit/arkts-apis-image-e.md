@@ -140,7 +140,7 @@ Enumerates the exchangeable image file format (Exif) image information.
 | MAKE<sup>10+</sup>                        | "Make"                      | Manufacturer.<br>**Read/Write capability**: readable and writable.<br>| **How to modify the parameter**: Use a string.<br>**Example of modification**: `imageSource.modifyImageProperty(key,'Make');`<br>**Example of read result**: "Make"|
 | MODEL<sup>10+</sup>                       | "Model"                     | Device model.<br>**Read/Write capability**: readable and writable.<br>| **How to modify the parameter**: Use a string.<br>**Example of modification**: `imageSource.modifyImageProperty(key,'Model');`<br>**Example of read result**: "Model"|
 | STRIP_OFFSETS<sup>12+</sup>              | "StripOffsets"              | Byte offset of each strip.<br>**Read/Write capability**: readable and writable.<br>| **How to modify the parameter**: Use a non-negative integer string.<br>**Example of modification**: `imageSource.modifyImageProperty(key,'100');`<br>**Example of read result**: "100"|
-| ORIENTATION                               | "Orientation"               | Image orientation.<br> 1: "Top-left" (Image not rotated)<br> 2: "Top-right" (Image flipped horizontally)<br> 3: "Bottom-right" (Image rotated by 180°)<br>4: "Bottom-left" (Image flipped vertically)<br> 5: "Left-top" (Image flipped horizontally and then rotated clockwise by 270°)<br> 6: "Right-top" (Image rotated clockwise by 90°)<br> 7: "Right-bottom" (Image flipped vertically and then rotated clockwise by 90°)<br>8: "Left-bottom" (Image rotated clockwise by 270°)<br> If an undefined value *x* is read, **Unknown Value x** is returned. The value of the property obtained is returned as a string. When modifying the property, you can specify the property either in the form of a number or a string.<br> For details about the image rotation angle, see [Obtaining the Rotation Angle of an Image](../../media/image/image-faqs/image-rotate-faq.md).<br>**Read/Write capability**: readable and writable.<br>| **How to modify the parameter**: Use numbers or strings.<br>**Example of modification**: `imageSource.modifyImageProperty(key,'1');`<br>or `imageSource.modifyImageProperty(key,'Top-left');`<br>**Example of read result**: "Top-left"|
+| ORIENTATION                               | "Orientation"               | Image orientation.<br> 1: "Top-left" (Image not rotated)<br> 2: "Top-right" (Image flipped horizontally)<br> 3: "Bottom-right" (Image rotated by 180°)<br>4: "Bottom-left" (Image flipped vertically)<br> 5: "Left-top" (Image flipped horizontally and then rotated clockwise by 270°)<br> 6: "Right-top" (Image rotated clockwise by 90°)<br> 7: "Right-bottom" (Image flipped horizontally and then rotated clockwise by 90°)<br>8: "Left-bottom" (Image rotated clockwise by 270°)<br> If an undefined value *x* is read, **Unknown Value x** is returned. The value of the property obtained is returned as a string. When modifying the property, you can specify the property either in the form of a number or a string.<br> For details about the image rotation angle, see [Obtaining the Rotation Angle of an Image](../../media/image/image-faqs/image-rotate-faq.md).<br>**Read/Write capability**: readable and writable.<br>| **How to modify the parameter**: Use numbers or strings.<br>**Example of modification**: `imageSource.modifyImageProperty(key,'1');`<br>or `imageSource.modifyImageProperty(key,'Top-left');`<br>**Example of read result**: "Top-left"|
 | SAMPLES_PER_PIXEL<sup>12+</sup>          | "SamplesPerPixel"           | Number of components per pixel. The value is **3** for RGB and YCbCr images. The **JPEG** key is used in JPEG compressed data.<br>**Read/Write capability**: readable and writable.<br>| **How to modify the parameter**: Use a non-negative integer string.<br>**Example of modification**: `imageSource.modifyImageProperty(key,'3');`<br>**Example of read result**: "3"|
 | ROWS_PER_STRIP<sup>12+</sup>             | "RowsPerStrip"              | Number of rows per strip.<br>**Read/Write capability**: readable and writable.<br>| **How to modify the parameter**: Use a non-negative integer string.<br>**Example of modification**: `imageSource.modifyImageProperty(key,'10');`<br>**Example of read result**: "10"|
 | STRIP_BYTE_COUNTS<sup>12+</sup>          | "StripByteCounts"           | Number of bytes in each strip after compression.<br>**Read/Write capability**: readable and writable.<br>| **How to modify the parameter**: Use a non-negative integer string.<br>**Example of modification**: `imageSource.modifyImageProperty(key,'1024');`<br>**Example of read result**: "1024"|
@@ -456,7 +456,7 @@ Enumerates the DNG image information.
 | PREVIEW_DATE_TIME | 'PreviewDateTime' | Preview image generation time.|
 | RAW_IMAGE_DIGEST | 'RawImageDigest' | MD5 digest of the raw image data.|
 | ORIGINAL_RAW_FILE_DIGEST | 'OriginalRawFileDigest' | MD5 digest of the original raw file data.|
-| SUB_TILE_BLOCK_SIZE | 'SubTileBlockSize' | Block length and width for image titled storage.|
+| SUB_TILE_BLOCK_SIZE | 'SubTileBlockSize' | Block length and width for image tiled storage.|
 | ROW_INTERLEAVE_FACTOR | 'RowInterleaveFactor' | Row interleaving factor.|
 | PROFILE_LOOK_TABLE_DIMS | 'ProfileLookTableDims' | **ProfileLookTableData** dimensions.|
 | PROFILE_LOOK_TABLE_DATA | 'ProfileLookTableData' | Color table data.|
@@ -471,7 +471,7 @@ Enumerates the DNG image information.
 | PROFILE_LOOK_TABLE_ENCODING | 'ProfileLookTableEncoding' | Color table encoding mode.|
 | BASELINE_EXPOSURE_OFFSET | 'BaselineExposureOffset' | Baseline exposure offset, in EV.|
 | DEFAULT_BLACK_RENDER | 'DefaultBlackRender' | Default black field rendering mode.|
-| NEW_RAW_IMAGE_DIGEST | 'NewRawImageDigest' | New MD5 digest of the update raw image data.|
+| NEW_RAW_IMAGE_DIGEST | 'NewRawImageDigest' | New MD5 digest of the updated raw image data.|
 | RAW_TO_PREVIEW_GAIN | 'RawToPreviewGain' | Gain ratio of the main raw image to the preview image.|
 | DEFAULT_USER_CROP | 'DefaultUserCrop' | Default user crop area.|
 
@@ -630,7 +630,7 @@ Enumerates the desired dynamic range of an image during encoding.
 | Name         | Value      | Description        |
 | ------------- | ----------| ------------ |
 | AUTO          | 0    | Adaptive. The [pixelmap](arkts-apis-image-PixelMap.md) is encoded based on the format. If the PixelMap is in HDR format, it is encoded based on the HDR content; otherwise, it is encoded based on the SDR content. |
-| SDR           | 1    | The image is decoded according to the standard dynamic range.  |
+| SDR           | 1    | The image is encoded according to the standard dynamic range.  |
 
 ## CropAndScaleStrategy<sup>18+</sup>
 
@@ -770,7 +770,7 @@ Enumerates the XMP tag types.
 | UNKNOWN         | 0    | Unknown.                                                          |
 | STRING          | 1    | String.                                                        |
 | UNORDERED_ARRAY | 2    | Unordered array. During serialization, the format of this type in XMP metadata is \<rdf:Bag>.         |
-| ORDERED_ARRAY   | 3    | Unordered array. During serialization, the format of this type in XMP metadata is \<rdf:Seq>.         |
+| ORDERED_ARRAY   | 3    | Ordered array. During serialization, the format of this type in XMP metadata is \<rdf:Seq>.         |
 | ALTERNATE_ARRAY | 4    | Alternative array. During serialization, the format of this type in XMP metadata is \<rdf:Alt>.         |
 | ALTERNATE_TEXT  | 5    | Multi-language text. During serialization, this type is an alternative array of **xml:lang** qualifiers in XMP format.|
 | STRUCTURE       | 6    | Struct. Unlike array elements, fields in the struct can belong to different namespaces.           |

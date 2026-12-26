@@ -5,7 +5,7 @@
 <!--Designer: @butterls-->
 <!--Tester: @zhaofangyuan-->
 <!--Adviser: @hu-zhiqiang1-->
-<!-- md-trans-meta sourceCommit=cc1ac1a8be74b658ceeb5fd670db6be81ba34f15 translatedAt=2026-12-04T10:22:01.630Z pushedAt=2026-12-07T01:01:01.063Z nl=1 -->
+<!-- md-trans-meta sourceCommit=8c75259d212592fcf009846edc623807b82243fd translatedAt=2026-12-15T02:02:26.643Z pushedAt=2026-12-17T12:32:17.713Z nl=1 -->
 
 ## Overview
 
@@ -212,7 +212,7 @@ Obtains the sensor name. After the sensor name is obtained, the **sensorName** p
 | Name| Description|
 | -- | -- |
 | [Sensor_Info](capi-sensor-sensor-info.md)* sensor | Pointer to the sensor information.|
-| char *sensorName | Pointer to the sensor data.|
+| char *sensorName | Pointer to the sensor name.|
 | uint32_t *length | Pointer to the length, in bytes. Before the call, set this parameter to the buffer size. After the call, the actual name length is returned.|
 
 **Returns**

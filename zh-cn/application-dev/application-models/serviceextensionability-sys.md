@@ -144,10 +144,10 @@ export default class ServiceExtImpl extends IdlServiceExtStub {
     ```txt
     ├── ets
     │ ├── IdlServiceExt
-    │ │   ├── i_idl_service_ext.ets      # 生成文件
-    │ │   ├── idl_service_ext_proxy.ets  # 生成文件
-    │ │   ├── idl_service_ext_stub.ets   # 生成文件
-    │ │   ├── idl_service_ext_impl.ets   # 开发者自定义文件，对idl接口的具体实现
+    │ │   ├── i_idl_service_ext.ts      # 生成文件
+    │ │   ├── idl_service_ext_proxy.ts  # 生成文件
+    │ │   ├── idl_service_ext_stub.ts   # 生成文件
+    │ │   ├── idl_service_ext_impl.ts   # 开发者自定义文件，对idl接口的具体实现
     │ ├── ServiceExtAbility
     │ │   ├── ServiceExtAbility.ets
     └
@@ -409,7 +409,7 @@ ServiceExtensionAbility服务组件在onConnect()中返回[IRemoteObject](../ref
       hilog.info(DOMAIN_NUMBER, TAG, 'onDisconnect callback');
     },
     onFailed(code: number): void {
-      hilog.error(DOMAIN_NUMBER, TAG, 'onFailed callback', JSON.stringify(code));
+      hilog.error(DOMAIN_NUMBER, TAG, 'onFailed callback, code: %{public}s', JSON.stringify(code));
     }
   };
   @Entry
@@ -525,7 +525,7 @@ ServiceExtensionAbility服务组件在onConnect()中返回[IRemoteObject](../ref
       hilog.info(DOMAIN_NUMBER, TAG, 'onDisconnect callback');
     },
     onFailed(code: number): void {
-      hilog.error(DOMAIN_NUMBER, TAG, 'onFailed callback', JSON.stringify(code));
+      hilog.error(DOMAIN_NUMBER, TAG, 'onFailed callback, code: %{public}s', JSON.stringify(code));
     }
   };
   ```
