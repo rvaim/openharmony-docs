@@ -149,7 +149,7 @@ export default new C()
 | ------------------- | -------------- | ---- | ---------------------------------------- |
 | message             | string         | 是    | 显示的文本信息。                                 |
 | duration            | number         | 否    | 默认值1500ms，建议区间：1500ms-10000ms。若小于1500ms则取默认值，最大取值为10000ms。 |
-| bottom<sup>5+</sup> | string\|number | 否    | 设置弹窗边框距离屏幕底部的位置。string类型支持设置vp、px等长度单位，默认单位为vp；number类型默认单位为vp。                         |
+| bottom<sup>5+</sup> | string\|number | 否    | 设置弹窗边框距离屏幕底部的位置，默认值：80vp。string类型支持设置vp、px等长度单位，默认单位为vp；number类型默认单位为vp。                         |
 
 ## Button
 
