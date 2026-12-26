@@ -659,9 +659,9 @@ status: active
 
 9.  多模块会话抢占（可选）<br>
 
-    (1). 模块A创建AVSession对象后，注册[onOccupiedLost](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#onoccupiedlost)监听，以响应被抢占事件。
+    (1). 模块A创建AVSession对象后，注册[onOccupiedLost()](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#onoccupiedlost)监听，以响应被抢占事件。
 
-    (2). 模块B通过[getAVSession](../../reference/apis-avsession-kit/arkts-apis-avsession-f.md#avsessiongetavsession22)获取已存在的会话对象，调用[occupy](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#occupy)抢占会话。
+    (2). 模块B通过[getAVSession()](../../reference/apis-avsession-kit/arkts-apis-avsession-f.md#avsessiongetavsession22)获取已存在的会话对象，调用[occupy()](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#occupy)抢占会话。
 
     (3). 抢占成功后，模块A的onOccupiedLost回调会被触发，参数为抢占来源的模块名。模块A收到被抢占回调后，需要停止对媒体会话的相关操作，且取消对该媒体会话注册的其他回调接口，避免因回调处理函数引起媒体会话功能异常。
 

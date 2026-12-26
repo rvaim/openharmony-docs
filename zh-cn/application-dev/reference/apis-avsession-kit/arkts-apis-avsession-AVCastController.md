@@ -6,7 +6,7 @@
 <!--Tester: @chenmingxi1_huawei-->
 <!--Adviser: @w_Machine_cc-->
 
-在投播建立后，调用[avSession.getAVCastController](arkts-apis-avsession-AVSession.md#getavcastcontroller10)后，返回会话控制器实例。控制器可查看会话ID，并可完成对会话发送命令及事件，获取会话元数据，播放状态信息等操作。
+在投播建立后，调用[avSession.getAVCastController()](arkts-apis-avsession-AVSession.md#getavcastcontroller10)后，返回会话控制器实例。控制器可查看会话ID，并可完成对会话发送命令及事件，获取会话元数据，播放状态信息等操作。
 
 > **说明：**
 >
@@ -490,7 +490,7 @@ start(item: AVQueueItem, callback: AsyncCallback\<void>): void
 
 > **说明：**
 >
-> 在音视频投播场景下，当应用程序顺序调用[prepare](#prepare10)和start接口，且assetId不变时，如果prepare已经传入有效的mediaUri或fdSrc，则start接口将复用prepare阶段的完整的AVMediaDescription对象信息。
+> 在音视频投播场景下，当应用程序顺序调用[prepare()](#prepare10)和start接口，且assetId不变时，如果prepare已经传入有效的mediaUri或fdSrc，则start接口将复用prepare阶段的完整的AVMediaDescription对象信息。
 
 **系统能力：** SystemCapability.Multimedia.AVSession.AVCast
 
@@ -550,7 +550,7 @@ start(item: AVQueueItem): Promise\<void>
 
 > **说明：**
 >
-> 在音视频投播场景下，当应用程序顺序调用[prepare](#prepare10)和start接口，且assetId不变时，如果prepare已经传入有效的mediaUri或fdSrc，则start接口将复用prepare阶段的完整的AVMediaDescription对象信息。
+> 在音视频投播场景下，当应用程序顺序调用[prepare()](#prepare10)和start接口，且assetId不变时，如果prepare已经传入有效的mediaUri或fdSrc，则start接口将复用prepare阶段的完整的AVMediaDescription对象信息。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -624,9 +624,9 @@ update(item: AVQueueItem): Promise\<void>
 >
 > - **可更新字段**：title（标题）、mediaImage（媒体图片）、albumCoverUri（专辑封面URI）、albumTitle（专辑标题）、artist（艺术家）、lyricContent（歌词内容）、lyricUri（歌词URI）、launchClientData（自定义数据）。
 > 
-> - **不可更新字段**：mediaUri（媒体URI）、fdSrc（本地文件句柄）、dataSrc（数据源描述）、pcmSrc（PCM数据源）、startPosition（起始播放位置）、description（播放列表媒体描述的文本）、extras（播放列表媒体额外字段）、mediaType（播放列表媒体类型）、mediaSize（播放列表媒体的大小）、drmScheme（播放列表媒体支持的DRM方案，由uuid表示）、duration（播放列表媒体播放时长）、creditsPosition（播放列表媒体的片尾播放位置）、appName（播放列表提供的应用的名字）、displayTags（媒体资源的金标类型，取值参考[DisplayTag](arkts-apis-avsession-e.md#displaytag11)）、subtitle（播放列表媒体子标题）。如需刷新上述字段，请使用[prepare](#prepare10)和[start](#start10)接口。
+> - **不可更新字段**：mediaUri（媒体URI）、fdSrc（本地文件句柄）、dataSrc（数据源描述）、pcmSrc（PCM数据源）、startPosition（起始播放位置）、description（播放列表媒体描述的文本）、extras（播放列表媒体额外字段）、mediaType（播放列表媒体类型）、mediaSize（播放列表媒体的大小）、drmScheme（播放列表媒体支持的DRM方案，由uuid表示）、duration（播放列表媒体播放时长）、creditsPosition（播放列表媒体的片尾播放位置）、appName（播放列表提供的应用的名字）、displayTags（媒体资源的金标类型，取值参考[DisplayTag](arkts-apis-avsession-e.md#displaytag11)）、subtitle（播放列表媒体子标题）。如需刷新上述字段，请使用[prepare()](#prepare10)和[start()](#start10)接口。
 > 
-> - assetId（播放列表媒体ID）是媒体信息的唯一标识，由应用自定义。调用本接口时传入的assetId应与调用[prepare](#prepare10)和[start](#start10)接口时传入的assetId保持一致。
+> - assetId（播放列表媒体ID）是媒体信息的唯一标识，由应用自定义。调用本接口时传入的assetId应与调用[prepare()](#prepare10)和[start()](#start10)接口时传入的assetId保持一致。
 >
 > 完整字段说明请参见[AVMediaDescription](arkts-apis-avsession-i.md#avmediadescription10)。
 
