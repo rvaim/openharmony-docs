@@ -122,7 +122,7 @@ getImageAnalyzerSupportTypes(): ImageAnalyzerType[]
 
 ### 属性
 
-**原子化服务API：** 从API version 21开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API版本21开始，该接口支持在原子化服务中使用。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
