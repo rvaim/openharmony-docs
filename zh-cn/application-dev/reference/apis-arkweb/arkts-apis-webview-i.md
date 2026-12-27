@@ -107,7 +107,7 @@ Web组件预编译JavaScript生成字节码缓存的配置对象，用于控制�
 
 ## OfflineResourceMap<sup>12+</sup>
 
-本地离线资源配置。调用[injectOfflineResources](./arkts-apis-webview-WebviewController.md#injectofflineresources12)时，内核根据该配置将资源写入内存缓存，并设置缓存有效期。
+本地离线资源配置对象，用于配置将被[injectOfflineResources](./arkts-apis-webview-WebviewController.md#injectofflineresources12)接口注入到内存缓存的本地离线资源的相关信息，内核会根据此信息生成资源缓存，并据此控制缓存的有效期。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -262,10 +262,10 @@ cookie的相关字段。
 | name | string | 否 | 否 | cookie的名称。 |
 | isSessionCookie | boolean | 否 | 否 | 标记该cookie是否是session cookie。<br>true表示是session cookie，false表示不是session cookie。 |
 | value | string | 否 | 否 | cookie的值。 |
-| path | string | 否 | 否 | Cookie适用的请求路径。例如，`/`表示该Cookie适用于对应域名下的所有路径。 |
+| path | string | 否 | 否 | cookie的路径。 |
 | isHttpOnly | boolean | 否 | 否 | 标记该cookie是否只能通过HTTP请求访问。<br>true表示仅能通过HTTP访问，不能通过JavaScript访问，false表示可以通过JavaScript访问。 |
 | isSecure | boolean | 否 | 否 | 标记该cookie是否只能通过HTTPS发送。<br>true表示仅能通过HTTPS发送，不能通过HTTP发送，false表示可以通过HTTP发送。 |
-| domain | string | 否 | 否 | Cookie适用的域名。只有域名匹配的请求才会携带该Cookie。 |
+| domain | string | 否 | 否 | 指定哪些域名可以访问该cookie。 |
 
 ## WebSiteConfigParams
 

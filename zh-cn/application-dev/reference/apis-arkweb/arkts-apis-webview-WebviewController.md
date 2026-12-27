@@ -5612,7 +5612,7 @@ struct WebComponent {
 
 static setConnectionTimeout(timeout: number): void
 
-设置网络连接超时时间，默认为30秒。连接超时时，应用可通过Web组件的[onErrorReceive](./arkts-basic-components-web-events.md#onerrorreceive)回调获取错误码。
+设置网络连接超时时间，使用者可通过Web组件中的onErrorReceive方法获取超时错误码。若未调用该接口则默认超时时间为30秒。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -8590,7 +8590,7 @@ injectOfflineResources(resourceMaps: Array\<[OfflineResourceMap](./arkts-apis-we
 
 static setHostIP(hostName: string, address: string, aliveTime: number): void
 
-为指定域名添加DNS缓存记录。应用可在加载网页前调用此接口，指定该域名在缓存有效期内使用的IP地址。
+设置主机域名解析后的IP地址。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
