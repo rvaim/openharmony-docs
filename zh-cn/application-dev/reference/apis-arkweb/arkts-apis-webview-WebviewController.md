@@ -1514,7 +1514,7 @@ struct WebComponent {
 
 runJavaScriptExt(script: string | ArrayBuffer, callback : AsyncCallback\<JsMessageExt>): void
 
-异步执行JavaScript脚本，通过回调返回[JsMessageExt](./arkts-apis-webview-JsMessageExt.md)对象，可获取数组、布尔值等类型的执行结果。请在loadUrl加载完成后调用，建议在用户界面（UI）线程的[onPageEnd](./arkts-basic-components-web-events.md#onpageend)回调中调用。
+异步执行JavaScript脚本，并通过回调方式返回脚本执行的结果。runJavaScriptExt需要在loadUrl完成后，比如[onPageEnd](./arkts-basic-components-web-events.md#onpageend)中调用。
 
 > **说明：**
 >
@@ -1738,7 +1738,7 @@ function test() {
 
 runJavaScriptExt(script: string | ArrayBuffer): Promise\<JsMessageExt>
 
-异步执行JavaScript脚本，通过Promise返回[JsMessageExt](./arkts-apis-webview-JsMessageExt.md)对象，可获取数组、布尔值等类型的执行结果。请在loadUrl加载完成后调用，建议在用户界面（UI）线程的[onPageEnd](./arkts-basic-components-web-events.md#onpageend)回调中调用。
+异步执行JavaScript脚本，并通过Promise方式返回脚本执行的结果。runJavaScriptExt需要在loadUrl完成后，比如[onPageEnd](./arkts-basic-components-web-events.md#onpageend)中调用。
 
 > **说明：**
 >
