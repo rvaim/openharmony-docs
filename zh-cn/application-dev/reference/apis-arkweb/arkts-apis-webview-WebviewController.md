@@ -9702,7 +9702,7 @@ static setWebDebuggingAccess(webDebuggingAccess: boolean, port: number): void
 
 设置是否启用无线网页调试功能，默认不开启。
 
-- 当没有指定端口port时（请使用单参数重载[setWebDebuggingAccess](#setwebdebuggingaccess)），ArkWeb会启动一个本地domain socket监听。
+- 当没有指定端口port时，该接口等同于[setWebDebuggingAccess](#setwebdebuggingaccess)接口，ArkWeb会启动一个本地domain socket监听。
 - 当指定了端口port时，ArkWeb会启动一个tcp socket监听。这时可以无线调试网页。详情请参考[无线调试](../../web/web-debugging-with-devtools.md#无线调试)。
 
 由于小于1024的端口号作为熟知或系统端口，在操作系统上需要特权才能开启，因此port的取值必须大于1024，否则该接口会抛出异常。
