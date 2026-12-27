@@ -11299,7 +11299,7 @@ getUserAgentMetadata(userAgent: string): UserAgentMetadata
 
 | 类型    | 说明                                     |
 | ------- | --------------------------------------- |
-| [UserAgentMetadata](./arkts-apis-webview-UserAgentMetadata.md) | 指定userAgent的元数据，包括浏览器品牌、版本和操作系统等信息。 |
+| [UserAgentMetadata](./arkts-apis-webview-UserAgentMetadata.md) | 指定userAgent对应的元数据信息。 |
 
 **示例：**
 
