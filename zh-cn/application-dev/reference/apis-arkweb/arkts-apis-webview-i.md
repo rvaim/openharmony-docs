@@ -116,7 +116,7 @@ Web组件预编译JavaScript生成字节码缓存的配置对象，用于控制�
 | urlList | Array\<string\> | 否   | 否   | 本地离线资源对应的网络地址列表，列表的第一项将作为资源的源（Origin），如果仅提供一个网络地址，则使用该地址作为这个资源的源。url仅支持HTTP或HTTPS协议，长度不超过2048。不符合上述限制时，该资源注入失败。      |
 | resource | Uint8Array | 否   | 否   | 本地离线资源的内容。      |
 | responseHeaders | Array\<[WebHeader](#webheader)\> | 否   | 否   | 资源对应的HTTP响应头。<br>Cache-Control或Expires用于控制缓存有效期。两者均未提供时，默认有效期为86400秒（1天）。<br>Content-Type用于指定资源的MIME类型，无默认值。MODULE_JS资源必须提供有效的MIME类型，其他类型的资源可以省略。MIME类型不符合标准会导致内存缓存失效。<br>如果网页中的script标签使用了crossorigin属性，需将Cross-Origin响应头设置为anonymous或use-credentials，否则可能导致内存缓存失效。 |
-| type | [OfflineResourceType](./arkts-apis-webview-e.md#offlineresourcetype12) | 否   | 否   | 资源的类型，目前仅支持JavaScript、图片和CSS类型的资源。类型为MODULE_JS时，必须在responseHeaders中通过Content-Type指定有效的MIME类型。      |
+| type | [OfflineResourceType](./arkts-apis-webview-e.md#offlineresourcetype12) | 否   | 否   | 资源的类型，目前仅支持JavaScript、图片和CSS类型的资源。      |
 
 ##  PdfConfiguration<sup>14+</sup>
 

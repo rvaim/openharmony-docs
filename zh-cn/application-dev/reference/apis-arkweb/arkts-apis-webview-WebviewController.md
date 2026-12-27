@@ -470,7 +470,7 @@ data数据必须使用base64编码或将内容中的任何#字符编码为%23。
 | ---------- | ------ | ---- | ------------------------------------------------------------ |
 | data       | string | 是   | 按照"base64"或者"URL"编码后的一段字符串。                    |
 | mimeType   | string | 是   | 媒体类型（MIME）。                                           |
-| encoding   | string | 是   | 数据的编码方式。传入"base64"时，data应为Base64编码的字符串。baseUrl和historyUrl同时为空且encoding不为"base64"时，data需按上述URL编码规则处理。 |
+| encoding   | string | 是   | 数据的编码方式，支持"base64"或"UTF-8"等字符集编码。 |
 | baseUrl | string | 否 | 用于解析相对路径的基础URL，支持"http"、"https"、"data"和"file"协议。Web组件据此确定`window.origin`。加载大量HTML文件时，需将baseUrl设置为"data"。加载沙箱中的图片时，可将baseUrl设置为图片所在目录的"file"协议URL，并开启[fileAccess](./arkts-basic-components-web-attributes.md#fileaccess)。<br>传入undefined或null会抛出异常错误码401。 |
 | historyUrl | string | 否 | 用作历史记录所使用的URL。非空时，历史记录以此URL进行管理。当baseUrl为空时，此属性无效。<br>传入undefined或null会抛出异常错误码401。 |
 
@@ -1164,7 +1164,7 @@ registerJavaScriptProxy(jsObject: object, name: string, methodList: Array\<strin
 | jsObject     | object         | 是   | 参与注册的应用侧JavaScript对象。可以单独声明方法和属性，但无法同时进行注册与使用。对象只包含属性时，H5可以访问对象中的属性。对象只包含方法时，H5可以访问对象中的方法。<br>1. 方法的参数和返回类型可以为string，number，boolean。<br>2. 方法的参数和返回类型支持Dictionary，Array，最多嵌套10层，每层1w个数据。<br>3. 方法的参数和返回类型支持Object，需要在Object里添加属性methodNameListForJsProxy:[fun1, fun2]，fun1和fun2为可被调用的方法。<br>4. 方法的参数支持Function，Promise，它们的Callback不能有返回值。<br>5. 方法的返回类型支持Promise，Promise的Callback不能有返回值。 |
 | name       | string         | 是   | 注册对象的名称，与window中调用的对象名一致。注册后window对象可以通过此名字访问应用侧JavaScript对象。 |
 | methodList | Array\<string> | 是   | 参与注册的应用侧JavaScript对象的同步方法。                       |
-| asyncMethodList<sup>12+</sup> | Array\<string> | 否   | 异步方法名列表，默认为空。该列表与methodList不能同时为空，否则注册失败。网页无法获取异步方法的返回值。<br>传入undefined或null会抛出异常错误码401。  |
+| asyncMethodList<sup>12+</sup> | Array\<string> | 否   | 异步方法名列表，默认为空。网页无法获取异步方法的返回值。<br>传入undefined或null会抛出异常错误码401。  |
 | permission<sup>12+</sup> | string | 否   | JSON字符串，默认为空，通过该字符串配置JSBridge的权限管控，可以定义object和method级别的URL白名单。<br>1. scheme（协议）和host（域名）参数不可为空，且host不支持通配符，只能填写完整的host。<br>2. 可以仅配置object级别的白名单，该白名单对所有JSBridge方法生效。<br>3. 若JSBridge方法A设置了method级别的白名单，那么方法A最终的白名单是object级别白名单与method级别白名单的交集。<br>传入undefined或null会抛出异常错误码401。|
 
 **错误码：**
@@ -5709,7 +5709,7 @@ export default class EntryAbility extends UIAbility {
 
 enableSafeBrowsing(enable: boolean): void
 
-设置是否启用检查网站安全风险的功能。其中对非法和欺诈网站的检查是强制启用的，不能通过此功能禁用。当前该接口不生效，调用不会产生任何实际效果。
+设置是否启用检查网站安全风险的功能。其中对非法和欺诈网站的检查是强制启用的，不能通过此功能禁用。
 
 本功能默认不生效。OpenHarmony只提供恶意网址拦截页WebUI，网址风险检测以及显示WebUI的功能由Vendor实现。推荐在WebContentsObserver中监听跳转[DidStartNavigation](https://gitcode.com/openharmony-tpc/chromium_src/blob/master/content/public/browser/web_contents_observer.h)、[DidRedirectNavigation](https://gitcode.com/openharmony-tpc/chromium_src/blob/master/content/public/browser/web_contents_observer.h)进行检测。
 
@@ -9702,7 +9702,7 @@ static setWebDebuggingAccess(webDebuggingAccess: boolean, port: number): void
 
 设置是否启用无线网页调试功能，默认不开启。
 
-- 当没有指定端口port时（例如直接调用单参数重载[setWebDebuggingAccess](#setwebdebuggingaccess)接口），该接口等同于单参数重载接口，ArkWeb会启动一个本地domain socket监听。
+- 当没有指定端口port时（请使用单参数重载[setWebDebuggingAccess](#setwebdebuggingaccess)），ArkWeb会启动一个本地domain socket监听。
 - 当指定了端口port时，ArkWeb会启动一个tcp socket监听。这时可以无线调试网页。详情请参考[无线调试](../../web/web-debugging-with-devtools.md#无线调试)。
 
 由于小于1024的端口号作为熟知或系统端口，在操作系统上需要特权才能开启，因此port的取值必须大于1024，否则该接口会抛出异常。
