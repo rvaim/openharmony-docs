@@ -161,7 +161,7 @@ export default class EntryAbility extends UIAbility {
 
 static setHttpDns(secureDnsMode:SecureDnsMode, secureDnsConfig:string): void
 
-配置Web组件的HTTPDNS域名解析模式和服务器。指定的HTTPDNS服务器不可用时，AUTO模式会自动回退到系统DNS，SECURE_ONLY模式下域名解析失败。选择OFF可关闭HTTPDNS。
+设置Web组件是否使用HTTPDNS解析DNS。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -169,7 +169,7 @@ static setHttpDns(secureDnsMode:SecureDnsMode, secureDnsConfig:string): void
 
 | 参数名              | 类型    | 必填   |  说明 |
 | ------------------ | ------- | ---- | ------------- |
-| secureDnsMode         |   [SecureDnsMode](./arkts-apis-webview-e.md#securednsmode10)   | 是   | 使用HTTPDNS的模式。OFF表示不使用HTTPDNS；AUTO表示优先使用指定的HTTPDNS服务器，不可用时自动回退到系统DNS；SECURE_ONLY表示仅使用指定的HTTPDNS服务器，不可用时解析失败且不回退到系统DNS。 |
+| secureDnsMode         |   [SecureDnsMode](./arkts-apis-webview-e.md#securednsmode10)   | 是   | 使用HTTPDNS的模式。|
 | secureDnsConfig       | string | 是 | HTTPDNS server的配置，必须是https协议并且只允许配置一个server。 |
 
 **错误码：**
@@ -4501,7 +4501,7 @@ static customizeSchemes(schemes: Array\<WebCustomScheme\>): void
 
 | 参数名   | 类型    | 必填 | 说明                      |
 | -------- | ------- | ---- | -------------------------------------- |
-| schemes | Array\<[WebCustomScheme](./arkts-apis-webview-i.md#webcustomscheme)\> | 是   | 自定义协议配置列表，最多支持10个协议。协议名长度不超过32个字符，仅支持小写字母、数字、点（.）、加号（+）和连字符（-）。 |
+| schemes | Array\<[WebCustomScheme](./arkts-apis-webview-i.md#webcustomscheme)\> | 是   | 自定义协议配置，最多支持同时配置10个自定义协议。 |
 
 **错误码：**
 
@@ -4566,7 +4566,7 @@ static customizeSchemes(schemes: Array\<WebCustomScheme\>, lazyInitWebEngine: bo
 
 | 参数名   | 类型    | 必填 | 说明                      |
 | -------- | ------- | ---- | -------------------------------------- |
-| schemes | Array\<[WebCustomScheme](./arkts-apis-webview-i.md#webcustomscheme)\> | 是   | 自定义协议配置列表，最多支持10个协议。协议名长度不超过32个字符，仅支持小写字母、数字、点（.）、加号（+）和连字符（-）。 |
+| schemes | Array\<[WebCustomScheme](./arkts-apis-webview-i.md#webcustomscheme)\> | 是   | 自定义协议配置，最多支持同时配置10个自定义协议。 |
 | lazyInitWebEngine | boolean | 是 | 表示接口内部是否跳过初始化WebEngine。<br>true表示接口内部跳过初始化WebEngine，并将注册的Schemes暂存，当它真正初始化时，这些Schemes将传递给WebEngine。false表示接口内部自动进行WebEngine初始化。 |
 
 **错误码：**
@@ -6635,7 +6635,7 @@ getSecurityLevel(): SecurityLevel
 
 | 类型                                | 说明                        |
 | ----------------------------------- | --------------------------- |
-| [SecurityLevel](./arkts-apis-webview-e.md#securitylevel11) | 当前网页的安全级别，具体值为NONE（中立）、SECURE（安全）、WARNING（不安全）、DANGEROUS（危险/严重安全问题），枚举值与数字的对应关系见[SecurityLevel](./arkts-apis-webview-e.md#securitylevel11)。 |
+| [SecurityLevel](./arkts-apis-webview-e.md#securitylevel11) | 当前网页的安全级别，具体值为NONE、SECURE、WARNING、DANGEROUS。 |
 
 **错误码：**
 
