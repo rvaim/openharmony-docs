@@ -1321,7 +1321,7 @@ struct Index {
 
 runJavaScript(script: string, callback : AsyncCallback\<string>): void
 
-在当前页面中异步执行JavaScript脚本，通过回调返回执行结果。必须在用户界面（UI）线程上调用此方法，回调也在UI线程上执行。如果脚本依赖页面加载完成后才可用的元素，建议在[onPageEnd](./arkts-basic-components-web-events.md#onpageend)中调用。
+在当前显示页面的上下文中异步执行JavaScript脚本，脚本执行的结果将通过异步回调方式返回。此方法必须在用户界面（UI）线程上使用 ，并且回调也将在用户界面（UI）线程上调用。
 
 > **说明：**
 >
@@ -5766,7 +5766,7 @@ struct WebComponent {
 
 isSafeBrowsingEnabled(): boolean
 
-获取当前网页是否启用了检查网站安全风险。本功能默认不生效，[enableSafeBrowsing](#enablesafebrowsing11)调用不会产生实际效果。
+获取当前网页是否启用了检查网站安全风险。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -5804,7 +5804,7 @@ struct WebComponent {
 
 enableIntelligentTrackingPrevention(enable: boolean): void
 
-设置是否启用智能防跟踪功能。启用后，如需对特定域名停用智能防跟踪，可通过[addIntelligentTrackingPreventionBypassingList](#addintelligenttrackingpreventionbypassinglist12)添加例外域名。
+启用智能防跟踪功能。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -6200,7 +6200,7 @@ struct WebComponent {
 
 isAdsBlockEnabled() : boolean
 
-查询广告过滤功能是否开启。广告过滤功能仅在release包中生效，使用debug包时不生效。
+查询广告过滤功能是否开启。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -6255,7 +6255,7 @@ struct WebComponent {
 
 isAdsBlockEnabledForCurPage() : boolean
 
-查询当前网页是否开启广告过滤功能。广告过滤功能仅在release包中生效，使用debug包时不生效。
+查询当前网页是否开启广告过滤功能。
 
 当Web组件使能广告过滤功能后，默认所有页面都是开启广告过滤的，支持通过[addAdsBlockDisallowedList](./arkts-apis-webview-AdsBlockManager.md#addadsblockdisallowedlist12)指定域名禁用广告过滤。
 
@@ -9004,7 +9004,7 @@ export default class EntryAbility extends UIAbility {
 
 setBackForwardCacheOptions(options: BackForwardCacheOptions): void
 
-可以设置Web组件中前进后退缓存的相关选项。配合[enableBackForwardCache](#enablebackforwardcache12)使用，需先在[initializeWebEngine()](#initializewebengine)之前调用enableBackForwardCache开启前进后退缓存功能，本接口设置的选项方可生效。
+可以设置Web组件中前进后退缓存的相关选项。
 
 **系统能力：**  SystemCapability.Web.Webview.Core
 
