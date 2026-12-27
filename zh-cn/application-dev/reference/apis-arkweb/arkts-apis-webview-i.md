@@ -251,7 +251,7 @@ Web组件预编译JavaScript生成字节码缓存的配置对象，用于控制�
 
 ## WebHttpCookie<sup>23+</sup>
 
-单条Cookie的相关字段。
+cookie的相关字段。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
