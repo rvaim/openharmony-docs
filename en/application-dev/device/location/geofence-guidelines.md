@@ -26,9 +26,9 @@ The following table lists the APIs used in geofencing. For details, see [@ohos.g
 
 ## How to Develop
 
-1. Declare the **ohos.permission.APPROXIMATELY_LOCATION** permission. For details, see [Applying for Location Permissions](location-permission-guidelines.md).
+1. To add a geofence using **addGnssGeofence**, request and obtain both the **ohos.permission.LOCATION** and **ohos.permission.APPROXIMATELY_LOCATION** permissions. For details, see [Applying for Location Permissions](location-permission-guidelines.md).
 
-2. Import the **geoLocationManager**, **wantAgent**, and **BusinessError** modules.
+2. Import the **geoLocationManager**, **notificationManager**, and **BusinessError** modules.
 
    <!-- @[geofence_import_module](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/LocationKit/entry/src/main/ets/location/pages/GeofencePage.ets) -->
 
@@ -43,8 +43,8 @@ The following table lists the APIs used in geofencing. For details, see [@ohos.g
    <!-- @[is_gnss_geofence_support](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/LocationKit/entry/src/main/ets/location/pages/GeofencePage.ets) -->
 
    ``` TypeScript
-   let isGnssGeoFeceSupported = geoLocationManager.isGnssFenceServiceSupported();
-   if (!isGnssGeoFeceSupported) {
+   let isGnssGeofenceSupported = geoLocationManager.isGnssFenceServiceSupported();
+   if (!isGnssGeofenceSupported) {
      console.error('Current Device Do not Support GnssGeofence');
    }
    ```

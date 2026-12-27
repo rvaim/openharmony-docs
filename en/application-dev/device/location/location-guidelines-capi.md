@@ -18,7 +18,7 @@ You can call location-related APIs to listen for device location changes.
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | OH_Location_IsLocatingEnabled(bool* enabled)     | Checks whether the location switch is enabled.                                |
 | OH_Location_StartLocating(const Location_RequestConfig* requestConfig) | Starts locating and subscribes to location changes.|
-| Location_ResultCode OH_Location_StopLocating(const Location_RequestConfig* requestConfig) | Stops locating and unsubscribes from location changes.|
+| OH_Location_StopLocating(const Location_RequestConfig* requestConfig) | Stops locating and unsubscribes from location changes.|
 | OH_LocationInfo_GetBasicInfo(Location_Info* location)   | Obtains basic information from the location result, such as the longitude, latitude, altitude, and speed.|
 | OH_LocationInfo_GetAdditionalInfo(Location_Info* location, char* additionalInfo, uint32_t length) | Obtains additional information from the location result. The additional information is a string in JSON format.|
 | OH_Location_CreateRequestConfig(void) | Creates a **Location_RequestConfig** instance.   |
@@ -74,10 +74,10 @@ You can call location-related APIs to listen for device location changes.
             return "Permission verification failed. The application does not have the permission"
                " required to call the API.";
          case LOCATION_INVALID_PARAM:
-            return "Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; "
-               "2. Incorrect parameter types; 3. Parameter verification failed.";
+            return "Parameter error. Possible reasons: 1. The input parameter is a null pointer; "
+               "2. Parameter values exceed the defined range.";
          case LOCATION_NOT_SUPPORTED:
-            return "Capability not supported. Failed to call this API due to limited device capabilities.";
+            return "Capability not supported. Failed to call function due to limited device capabilities.";
          case LOCATION_SERVICE_UNAVAILABLE:
             return "The location service is unavailable.";
          case LOCATION_SWITCH_OFF:
