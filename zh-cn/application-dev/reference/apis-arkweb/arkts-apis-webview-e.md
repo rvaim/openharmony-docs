@@ -171,21 +171,21 @@ Scroll滚动类型，用于[setScrollable](./arkts-apis-webview-WebviewControlle
 | ------------- | -- |----------------------------------------- |
 | ERROR_UNKNOWN                                  | 0 | 未知的下载错误。请检查下载任务的状态和失败时的日志。 |
 | FILE_FAILED | 1 | 文件操作失败。请检查下载路径是否有效，以及目标文件能否创建或写入。 |
-| FILE_ACCESS_DENIED | 2 | 没有权限访问文件。请选择应用有写入权限的下载目录。 |
+| FILE_ACCESS_DENIED | 2 | 没有权限访问文件（受安全限制）。请检查目标文件或目录的访问权限及安全限制。 |
 | FILE_NO_SPACE | 3 | 磁盘没有足够的空间。|
 | FILE_NAME_TOO_LONG | 5 | 文件名过长。|
 | FILE_TOO_LARGE | 6 | 文件太大。|
 | FILE_TRANSIENT_ERROR | 10 |  出现了一些临时问题，例如内存不足、文件正在使用以及同时打开的文件过多。|
 | FILE_BLOCKED | 11 |  由于某些本地策略，文件被阻止访问。|
 | FILE_TOO_SHORT | 13 |  当尝试恢复下载时，发现文件不够长，可能该文件已不存在。|
-| FILE_HASH_MISMATCH | 14 | 下载文件的哈希值与预期值不一致。请重新下载文件。 |
+| FILE_HASH_MISMATCH | 14 | 断点续传时，已下载的部分文件哈希值与预期值不一致。请删除已有部分文件后重新下载。 |
 | FILE_SAME_AS_SOURCE | 15 |  文件已存在。|
-| NETWORK_FAILED | 20 | 网络请求失败。请检查网络连接和下载URL是否可访问。 |
+| NETWORK_FAILED | 20 | 一般网络错误。请检查网络连接状态后重试下载。 |
 | NETWORK_TIMEOUT | 21 | 网络超时。|
 | NETWORK_DISCONNECTED | 22 | 网络断开连接。|
 | NETWORK_SERVER_DOWN | 23 |  服务器关闭。|
 | NETWORK_INVALID_REQUEST | 24 |  无效的网络请求，可能重定向到不支持的方案或无效的URL。|
-| SERVER_FAILED | 30 | 服务器处理下载请求失败。请检查服务器返回的HTTP响应状态码和错误信息。 |
+| SERVER_FAILED | 30 | 服务器返回了一般性错误，表示下载操作失败。请检查服务器返回的HTTP响应状态码和错误信息。 |
 | SERVER_NO_RANGE | 31 |  服务器不支持范围请求。|
 | SERVER_BAD_CONTENT | 33 |   服务器没有请求的数据。|
 | SERVER_UNAUTHORIZED | 34 |  服务器不允许下载该文件。|
