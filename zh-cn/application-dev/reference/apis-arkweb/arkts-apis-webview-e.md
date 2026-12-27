@@ -448,7 +448,7 @@ Web软键盘自动控制模式。
 
 ## UserAgentFormFactor<sup>24+</sup>
 
-用户设备形态，用于通过[UserAgentMetadata.setFormFactors](./arkts-apis-webview-UserAgentMetadata.md#setformfactors)设置请求头Sec-CH-UA-Form-Factor中的设备形态信息。
+用户设备形态。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 

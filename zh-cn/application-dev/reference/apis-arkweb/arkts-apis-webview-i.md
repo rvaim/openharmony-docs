@@ -43,7 +43,7 @@ Web组件返回的请求/响应头对象。
 
 ## WebCustomScheme
 
-调用[customizeSchemes](./arkts-apis-webview-WebviewController.md#customizeschemes)注册自定义协议时，使用此对象指定协议名称、跨域请求和安全策略等配置。
+自定义协议配置。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -61,7 +61,7 @@ Web组件返回的请求/响应头对象。
 
 ## RequestInfo<sup>12+</sup>
 
-调用[prefetchResource](./arkts-apis-webview-WebviewController.md#prefetchresource12)预获取资源时，用于指定请求URL、请求方法和表单数据。
+Web组件发送的资源请求信息。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
