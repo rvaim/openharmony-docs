@@ -5005,7 +5005,7 @@ prefetchPage(url: string, additionalHeaders?: Array\<WebHeader>, prefetchOptions
 
 | 参数名             | 类型                             | 必填  | 说明                      |
 | ------------------| --------------------------------| ---- | ------------- |
-| url               | string                          | 是    | 预加载的URL。API version 21，URL长度不能超过2048字节。从API version 22开始，URL长度不能超过2 × 1024 × 1024字节。 |
+| url               | string                          | 是    | 预加载的URL。|
 | additionalHeaders | Array\<[WebHeader](./arkts-apis-webview-i.md#webheader)> | 否    | URL的附加HTTP请求头。<br>默认值： [] |
 | prefetchOptions | [PrefetchOptions](./arkts-apis-webview-PrefetchOptions.md) | 否    | 用来自定义预取行为的相关选项。 <br>两次预取间默认的最小时间间隔为500ms，默认不忽略响应头中的Cache-Control: no-store。|
 
@@ -5076,7 +5076,7 @@ prefetchPage(url: string, additionalHeaders?: Array\<WebHeader>): void
 
 | 参数名             | 类型                             | 必填  | 说明                      |
 | ------------------| --------------------------------| ---- | ------------- |
-| url               | string                          | 是    | 预加载的URL。API version 21及以前，URL长度不能超过2048字节。从API version 22开始，URL长度不能超过2 × 1024 × 1024字节。 |
+| url               | string                          | 是    | 预加载的URL。|
 | additionalHeaders | Array\<[WebHeader](./arkts-apis-webview-i.md#webheader)> | 否    | URL的附加HTTP请求头。<br>默认值： [] |
 
 **错误码：**
@@ -5240,7 +5240,7 @@ static prepareForPageLoad(url: string, preconnectable: boolean, numSockets: numb
 
 | 参数名          | 类型    |  必填  | 说明                                            |
 | ---------------| ------- | ---- | ------------- |
-| url            | string  | 是   | 预连接的URL。API version 21及以前，URL长度不能超过2048字节。从API version 22开始，URL长度不能超过2 × 1024 × 1024字节。 |
+| url            | string  | 是   | 预连接的URL。|
 | preconnectable | boolean | 是   | 是否进行预连接。如果preconnectable为true，则对URL进行DNS解析，socket建链预连接；如果preconnectable为false，则不做任何预连接操作。|
 | numSockets     | number  | 是   | 要预连接的socket数。socket数目连接需要大于0，最多允许6个连接。|
 
@@ -5399,7 +5399,7 @@ startDownload(url: string): void
 
 | 参数名          | 类型    |  必填  | 说明                                            |
 | ---------------| ------- | ---- | ------------- |
-| url      | string  | 是   | 下载地址。API version 21及以前，URL长度不能超过2048字节。从API version 22开始，URL长度不能超过2 × 1024 × 1024字节。 |
+| url      | string  | 是   | 下载地址。 |
 
 **错误码：**
 
@@ -5677,7 +5677,7 @@ static warmupServiceWorker(url: string): void
 
 | 参数名          | 类型    |  必填  | 说明                                            |
 | ---------------| ------- | ---- | ------------- |
-| url            | string  | 是   | 需要预热ServiceWorker的URL。API version 21及以前，URL长度不能超过2048字节。从API version 22开始，URL长度不能超过2 × 1024 × 1024字节。 |
+| url            | string  | 是   | 需要预热ServiceWorker的URL。|
 
 **错误码：**
 
@@ -11327,7 +11327,7 @@ setUrlTrustList(urlTrustList: string, allowOpaqueOrigin: boolean, supportWildcar
 | -------- | -------- | ---- | ------------------------- |
 | scheme | string | 否 | 可选参数，不设置即不匹配该项，支持协议：http、https。 |
 | host | string | 是 | 必选参数。<br/>当supportWildcard为false时，精准匹配，即URL的host字段和规则字段完全一致才会放行，可允许同一host多条规则同时生效。<br/>当supportWildcard为true时，允许使用通配符\*进行任意字符串匹配，匹配规则如下：<br/>1. host以“.”进行分段。<br/>2. 一个通配符\*只能匹配一个段。例如`www.*.com`只能匹配`www.example.com`，不能匹配`www.example1.example2.com`。<br/>3. 可以使用多个通配符匹配多个段。例如`www.*.*`，可以匹配`www.example.com`，不能匹配`www.example1.example2.com`。<br/>4. 通配符只能单独使用，不支持连续多个\*或者与其他的字符串一起使用，例如`**.example.com`，或者`*ww.example.com`是不支持的。<br/>5. 通配符不能用在IP地址的匹配上。例如`127.0.0.*`无法匹配`127.0.0.1`。<br/>6. 如果是非ASCII的host（例如中文域名等），需要提前进行IDN转换。 |
-| port | number | 否 | 端口号，取值范围为0到65535。未设置时，不校验端口号。 |
+| port | number | 否 | 可选字段，不设置即不匹配该项。 |
 | path | string | 否 | 可选字段，不设置即不匹配该项。<br/>当supportWildcard为false时，匹配方式为前缀匹配，以`pathA/pathB/pathC`为例：`pathA/pathB/pathC`三级目录下全部允许访问，其中pathC必须是完整的目录名或者文件名，不支持部分匹配。<br/>当supportWildcard为true时，允许使用通配符\*进行任意字符串匹配，匹配规则如下：<br/>1. path以“/”进行分段。<br/>2. 如果通配符\*不是最后一段，那只能匹配一个段。例如`pathA/*/pathD`，只能匹配`pathA/pathB/pathD`，不能匹配`pathA/pathB/pathC/pathD`。<br/>3. 如果通配符\*是最后一段，则可以匹配后续的多个段。例如`pathA/*`，可以匹配`pathA/pathB`，也可以匹配`pathA/pathB/pathC`；也可以匹配文件类例如`pathA/xxx.txt`。<br/>4. 通配符只能单独使用，不支持多个\*或者与其他的字符串一起使用，例如`**/pathA/pathB`，或者`path*/pathB/pathC`是不支持的。<br/>5. 规则中URL部分需要做URL-encoded转换。 |
 
 **错误码：**
