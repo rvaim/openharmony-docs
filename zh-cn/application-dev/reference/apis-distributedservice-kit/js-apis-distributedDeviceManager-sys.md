@@ -963,8 +963,7 @@ restoreLocalDeivceName(): void
   }
   ```
 
-### getOsTypeByNetworkId<sup>26.0.1+</sup>
-
+### getOsTypeByNetworkId
 getOsTypeByNetworkId(networkId: string): number
 
 根据设备网络ID查询设备操作系统类型。
