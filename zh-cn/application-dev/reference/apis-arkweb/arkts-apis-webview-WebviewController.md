@@ -470,7 +470,7 @@ data数据必须使用base64编码或将内容中的任何#字符编码为%23。
 | ---------- | ------ | ---- | ------------------------------------------------------------ |
 | data       | string | 是   | 按照"base64"或者"URL"编码后的一段字符串。                    |
 | mimeType   | string | 是   | 媒体类型（MIME）。                                           |
-| encoding   | string | 是   | 数据的编码方式，支持"base64"或"UTF-8"等字符集编码。 |
+| encoding   | string | 是   | 数据的编码方式。baseUrl和historyUrl同时为空时，传入"base64"按Base64编码处理，其他取值按URL编码处理；baseUrl或historyUrl非空时，encoding作为charset值使用（如"UTF-8"），且数据按Base64编码方式加载。 |
 | baseUrl | string | 否 | 用于解析相对路径的基础URL，支持"http"、"https"、"data"和"file"协议。Web组件据此确定`window.origin`。加载大量HTML文件时，需将baseUrl设置为"data"。加载沙箱中的图片时，可将baseUrl设置为图片所在目录的"file"协议URL，并开启[fileAccess](./arkts-basic-components-web-attributes.md#fileaccess)。<br>传入undefined或null会抛出异常错误码401。 |
 | historyUrl | string | 否 | 用作历史记录所使用的URL。非空时，历史记录以此URL进行管理。当baseUrl为空时，此属性无效。<br>传入undefined或null会抛出异常错误码401。 |
 
@@ -5134,7 +5134,7 @@ static prefetchResource(request: RequestInfo, additionalHeaders?: Array\<WebHead
 | 参数名             | 类型                             |  必填  | 说明                                                              |
 | ------------------| ------------------------------- | ---- | ------------------------------------------------------------------ |
 | request           | [RequestInfo](./arkts-apis-webview-i.md#requestinfo12)   | 是   | 预获取请求的信息。                                                      |
-| additionalHeaders | Array\<[WebHeader](./arkts-apis-webview-i.md#webheader)> | 否   | 预获取请求的附加HTTP请求头。省略时，不添加自定义请求头。<br>传入undefined或null会抛出异常错误码401。         |
+| additionalHeaders | Array\<[WebHeader](./arkts-apis-webview-i.md#webheader)> | 否   | 预获取请求的附加HTTP请求头。需包含值为`application/x-www-form-urlencoded`的`Content-Type`请求头，否则本次预获取不生效。<br>传入undefined或null会抛出异常错误码401。         |
 | cacheKey          | string                          | 否   | 用于后续查询预获取资源缓存的key。仅支持字母和数字，未传入或传入空则取默认值url作为key。<br>传入undefined或null会抛出异常错误码401。 |
 | cacheValidTime    | number                          | 否   | 预获取资源缓存的有效期。<br>取值范围：(0, 2147483647]。<br>默认值：300s。 <br>单位：s。    <br>传入undefined或null会抛出异常错误码401。     |
 
@@ -5189,7 +5189,7 @@ static clearPrefetchedResource(cacheKeyList: Array\<string>): void
 
 | 参数名             | 类型        | 必填  | 说明                                                                       |
 | ------------------| ----------- | ---- | ------------------------------------------------------------------------- |
-| cacheKeyList      | Array\<string>      | 是   | 待清除的预获取资源的缓存键列表。每一项应为调用[prefetchResource](#prefetchresource12)时指定的cacheKey。如果当时未指定cacheKey或传入空字符串，请使用对应的请求URL。 |
+| cacheKeyList      | Array\<string>      | 是   | 待清除的预获取资源的缓存键列表。每一项须为非空且仅包含字母和数字的字符串（对应调用[prefetchResource](#prefetchresource12)时指定的cacheKey）。 |
 
 **示例：**
 
