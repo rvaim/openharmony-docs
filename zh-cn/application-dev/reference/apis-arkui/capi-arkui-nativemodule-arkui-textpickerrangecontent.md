@@ -26,14 +26,14 @@ typedef struct {...} ARKUI_TextPickerRangeContent
 
 | 名称 | 描述 |
 | -- | -- |
-| const char* icon | 图标路径。以`\0`结尾的C字符串。可为NULL。未通过API设置时，字段保持默认值`nullptr`；通过[OH_ArkUI_TextPickerRangeContentArray_SetIconAtIndex](capi-picker-h.md#oh_arkui_textpickerrangecontentarray_seticonatindex)设置为`nullptr`时不生效（API会忽略此设置）。空字符串`""`合法，表示不显示图标。具体路径用于显示自定义图标（当需要图标提示时选择），空字符串用于明确不显示图标（当仅显示文本时选择），NULL为默认值（应通过Set方法设置为具体值或空字符串，不建议保留NULL）。路径格式为应用内资源路径，例如`"/common/hello.png"`，与ArkTS [TextPickerRangeContent](arkui-ts/ts-basic-components-textpicker.md#textpickerrangecontent10对象说明)一致；亦支持URI。图片格式未做专门限制，通过ImageSourceInfo加载，与[Image](arkui-ts/ts-basic-components-image.md)组件支持的格式一致（如png、jpg、webp等）。显示尺寸固定为24vp × 24vp，不可通过本结构体配置。源码中未规定文件大小上限。 |
-| const char* text | 文本内容。以`\0`结尾的C字符串。可为NULL，默认为`nullptr`；通过[OH_ArkUI_TextPickerRangeContentArray_SetTextAtIndex](capi-picker-h.md#oh_arkui_textpickerrangecontentarray_settextatindex)传入`nullptr`时不生效。空字符串`""`合法，表示不显示文本。具体文本内容用于显示提示信息（当需要文本说明时选择），空字符串用于明确不显示文本（当仅显示图标时选择），NULL为默认值（应通过Set方法设置为具体值或空字符串，不建议保留NULL）。若未通过Set方法设置，则默认显示为空字符串，与ArkTS文档一致。 |
+| const char* icon | 图标路径。以`\0`结尾的C字符串。可为NULL。未通过API设置时，字段保持默认值`nullptr`；通过[OH_ArkUI_TextPickerRangeContentArray_SetIconAtIndex()](capi-picker-h.md#oh_arkui_textpickerrangecontentarray_seticonatindex)设置为`nullptr`时不生效（API会忽略此设置）。空字符串`""`合法，表示不显示图标。具体路径用于显示自定义图标（当需要图标提示时选择），空字符串用于明确不显示图标（当仅显示文本时选择），NULL为默认值（应通过Set方法设置为具体值或空字符串，不建议保留NULL）。路径格式为应用内资源路径，例如`"/common/hello.png"`，与ArkTS [TextPickerRangeContent](arkui-ts/ts-basic-components-textpicker.md#textpickerrangecontent10对象说明)一致；亦支持URI。图片格式未做专门限制，通过ImageSourceInfo加载，与[Image](arkui-ts/ts-basic-components-image.md)组件支持的格式一致（如png、jpg、webp等）。显示尺寸固定为24vp × 24vp，不可通过本结构体配置。源码中未规定文件大小上限。 |
+| const char* text | 文本内容。以`\0`结尾的C字符串。可为NULL，默认为`nullptr`；通过[OH_ArkUI_TextPickerRangeContentArray_SetTextAtIndex()](capi-picker-h.md#oh_arkui_textpickerrangecontentarray_settextatindex)传入`nullptr`时不生效。空字符串`""`合法，表示不显示文本。具体文本内容用于显示提示信息（当需要文本说明时选择），空字符串用于明确不显示文本（当仅显示图标时选择），NULL为默认值（应通过Set方法设置为具体值或空字符串，不建议保留NULL）。若未通过Set方法设置，则默认显示为空字符串，与ArkTS文档一致。 |
 
 > **说明：**
 >
 > - 每项可仅设置icon、仅设置text或同时设置两者；两者均为空时，该项无可显示的图文内容。
 > - 当文本长度大于列宽时，text内容会被截断显示。
-> - 从API version 19开始，可使用[OH_ArkUI_TextPickerRangeContentArray_Create](capi-picker-h.md#oh_arkui_textpickerrangecontentarray_create)创建数组句柄，通过[OH_ArkUI_TextPickerRangeContentArray_SetIconAtIndex](capi-picker-h.md#oh_arkui_textpickerrangecontentarray_seticonatindex)和[OH_ArkUI_TextPickerRangeContentArray_SetTextAtIndex](capi-picker-h.md#oh_arkui_textpickerrangecontentarray_settextatindex)设置各位置数据，使用完毕后调用[OH_ArkUI_TextPickerRangeContentArray_Destroy](capi-picker-h.md#oh_arkui_textpickerrangecontentarray_destroy)释放。
+> - 从API版本19开始，可使用[OH_ArkUI_TextPickerRangeContentArray_Create()](capi-picker-h.md#oh_arkui_textpickerrangecontentarray_create)创建数组句柄，通过[OH_ArkUI_TextPickerRangeContentArray_SetIconAtIndex()](capi-picker-h.md#oh_arkui_textpickerrangecontentarray_seticonatindex)和[OH_ArkUI_TextPickerRangeContentArray_SetTextAtIndex()](capi-picker-h.md#oh_arkui_textpickerrangecontentarray_settextatindex)设置各位置数据，使用完毕后调用[OH_ArkUI_TextPickerRangeContentArray_Destroy()](capi-picker-h.md#oh_arkui_textpickerrangecontentarray_destroy)释放。请使用上述Create()/Set()/Destroy()接口构造和释放数组，不建议手动拼装原始结构体，否则可能导致数组对象未正确初始化、内存管理异常或类型不匹配等问题。
 > - 在[NODE_TEXT_PICKER_OPTION_RANGE](capi-native-node-h-nodeattributetype-informationselection.md#node_text_picker_option_range)中配合rangeType为`ARKUI_TEXTPICKER_RANGETYPE_RANGE_CONTENT`（取值为2）时，object参数应传入数组句柄，不能直接传入本结构体的指针。
 
 

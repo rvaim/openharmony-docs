@@ -26,7 +26,7 @@ static getInfo(): AppResponse
 
 获取当前应用配置文件中声明的信息。在Stage模型下接口返回值为null。
 
-从API version9开始，推荐使用[bundleManager.getBundleInfoForSelf](../apis-ability-kit/js-apis-bundleManager.md#bundlemanagergetbundleinfoforself)。
+从API version9开始，推荐使用[bundleManager.getBundleInfoForSelf()](../apis-ability-kit/js-apis-bundleManager.md#bundlemanagergetbundleinfoforself)。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -244,9 +244,9 @@ static setImageCacheCount(value: number): void
 
 设置内存中缓存解码后图片的数量上限，提升再次加载同源图片的加载速度。如果不设置则默认为0，不进行缓存。缓存采用内置的LRU策略，新图片加载后，如果超过缓存上限，会删除最久未再次加载的缓存。建议根据应用内存需求，设置合理缓存数量，数字过大可能导致内存使用过高。
 
-setImageCacheCount方法需要在已建立UI上下文的阶段调用，例如@Entry页面的[onPageShow](../apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#onpageshow)或[aboutToAppear](../apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttoappear)。
+setImageCacheCount()方法需要在已建立UI上下文的阶段调用，例如@Entry页面的[onPageShow()](../apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#onpageshow)或[aboutToAppear()](../apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttoappear)。
 
-setImageCacheCount、setImageRawDataCacheSize、和setImageFileCacheSize并不灵活，后续不继续演进，对于复杂情况，更推荐使用[ImageKnife](https://gitcode.com/CPF-ApplicationTPC/ImageKnife)。
+setImageCacheCount()、setImageRawDataCacheSize()、和setImageFileCacheSize()并不灵活，后续不继续演进，对于复杂情况，更推荐使用[ImageKnife](https://gitcode.com/CPF-ApplicationTPC/ImageKnife)。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -293,7 +293,7 @@ static setImageRawDataCacheSize(value: number): void
 
 设置内存中缓存解码前图片数据的大小上限，单位为字节，提升再次加载同源图片的加载速度。如果不设置则默认为0，不进行缓存。缓存采用内置的LRU策略，新图片加载后，如果解码前数据超过缓存上限，会删除最久未再次加载的图片数据缓存。建议根据应用内存需求，设置合理缓存上限，过大可能导致应用内存使用过高。
 
-setImageRawDataCacheSize方法需要在已建立UI上下文的阶段调用，例如@Entry页面的[onPageShow](../apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#onpageshow)或[aboutToAppear](../apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttoappear)。
+setImageRawDataCacheSize()方法需要在已建立UI上下文的阶段调用，例如@Entry页面的[onPageShow()](../apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#onpageshow)或[aboutToAppear()](../apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttoappear)。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
