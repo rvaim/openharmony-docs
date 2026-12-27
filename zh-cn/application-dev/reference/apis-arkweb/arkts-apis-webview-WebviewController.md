@@ -1916,8 +1916,7 @@ struct WebComponent {
                       break;
                     }
                   }
-                }
-                catch (resError) {
+                } catch (resError) {
                   console.error(`ErrorCode: ${(resError as BusinessError).code},  Message: ${(resError as BusinessError).message}`);
                 }
               })
@@ -12462,7 +12461,7 @@ struct WebComponent {
 <body>
     <h1>WebView Message Port Demo</h1>
     <div>
-        <input type="button" value="SendToEts" onclick="PostMsgToEts(msgFromJS.value);"/><br/>
+        <input type="button" value="SendToEts" onclick="postMsgToEts(msgFromJS.value);"/><br/>
         <input id="msgFromJS" type="text" value="send this message from HTML to ets"/><br/>
     </div>
     <p class="output">display received message send from ets</p>
@@ -12497,7 +12496,7 @@ window.addEventListener('message', (event) => {
     }
 })
 // 3. 使用h5Port向应用侧发送消息。
-function PostMsgToEts(data) {
+function postMsgToEts(data) {
     if (h5Port) {
       h5Port.postMessage(data);
     } else {
