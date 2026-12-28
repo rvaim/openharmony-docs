@@ -1811,17 +1811,17 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 let httpRequest = http.createHttp();
 httpRequest.request("EXAMPLE_URL").then(data => {
-    const httpResponseCache = http.createHttpResponseCache();
-    httpResponseCache.delete((err: BusinessError) => {
-        if (err) {
-            console.error('delete fail:' + JSON.stringify(err));
-        } else {
-            console.info('delete success');
-        }
-    });
-    httpRequest.destroy();
+  const httpResponseCache = http.createHttpResponseCache();
+  httpResponseCache.delete((err: BusinessError) => {
+    if (err) {
+      console.error('delete fail:' + JSON.stringify(err));
+    } else {
+      console.info('delete success');
+    }
+  });
+  httpRequest.destroy();
 }).catch((error: BusinessError) => {
-    console.error("errcode" + JSON.stringify(error));
+  console.error("errcode" + JSON.stringify(error));
 });
 ```
 
