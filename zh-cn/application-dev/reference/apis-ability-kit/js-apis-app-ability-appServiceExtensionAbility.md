@@ -63,7 +63,7 @@ AppServiceExtensionAbility模块提供后台服务相关扩展能力，包括后
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
-**设备行为差异**：该属性支持PC/2in1设备；从API版本 26.1.0开始，支持Phone和Tablet设备，具体支持情况由产品配置决定。
+**设备行为差异**：该属性支持PC/2in1设备；从API版本26.1.0开始，支持Phone和Tablet设备，具体支持情况由产品配置决定。
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
@@ -82,7 +82,7 @@ onCreate(want: Want): void
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
-**设备行为差异**：该接口支持PC/2in1设备；从API version 26.1.0开始，支持手机和平板设备，具体支持情况由产品配置决定。在不支持该能力的设备上不执行回调。
+**设备行为差异**：该接口支持PC/2in1设备；从API版本26.1.0开始，支持手机和平板设备，具体支持情况由产品配置决定。在不支持该能力的设备上不执行回调。
 
 **参数：**
 
@@ -113,7 +113,7 @@ onDestroy(): void
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
-**设备行为差异**：该接口支持PC/2in1设备；从API version 26.1.0开始，支持手机和平板设备，具体支持情况由产品配置决定。在不支持该能力的设备上不执行回调。
+**设备行为差异**：该接口支持PC/2in1设备；从API版本26.1.0开始，支持手机和平板设备，具体支持情况由产品配置决定。在不支持该能力的设备上不执行回调。
 
 **示例：**
 
@@ -138,7 +138,7 @@ onRequest(want: Want, startId: number): void
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
-**设备行为差异**：该接口支持PC/2in1设备；从API version 26.1.0开始，支持手机和平板设备，具体支持情况由产品配置决定。在不支持该能力的设备上不执行回调。
+**设备行为差异**：该接口支持PC/2in1设备；从API版本26.1.0开始，支持手机和平板设备，具体支持情况由产品配置决定。在不支持该能力的设备上不执行回调。
 
 **参数：**
 
@@ -172,7 +172,7 @@ onConnect(want: Want): rpc.RemoteObject
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
-**设备行为差异**：该接口支持PC/2in1设备；从API version 26.1.0开始，支持手机和平板设备，具体支持情况由产品配置决定。在不支持该能力的设备上不执行回调。
+**设备行为差异**：该接口支持PC/2in1设备；从API版本26.1.0开始，支持手机和平板设备，具体支持情况由产品配置决定。在不支持该能力的设备上不执行回调。
 
 **参数：**
 
@@ -221,7 +221,7 @@ onDisconnect(want: Want): void
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
-**设备行为差异**：该接口支持PC/2in1设备；从API version 26.1.0开始，支持手机和平板设备，具体支持情况由产品配置决定。在不支持该能力的设备上不执行回调。
+**设备行为差异**：该接口支持PC/2in1设备；从API版本26.1.0开始，支持手机和平板设备，具体支持情况由产品配置决定。在不支持该能力的设备上不执行回调。
 
 **参数：**
 
