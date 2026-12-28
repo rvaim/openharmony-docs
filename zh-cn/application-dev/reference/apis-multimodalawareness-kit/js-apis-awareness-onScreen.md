@@ -77,7 +77,7 @@ import { onScreen } from '@kit.MultimodalAwarenessKit';
 | ---- | ---- | ---- | ---- | ---- |
 | itemName | [OnscreenPageItemName](#onscreenpageitemname) | 否 | 否 | 数据项名称。 |
 | itemType | [OnscreenPageItemType](#onscreenpageitemtype) | 否 | 否 | 数据项类型。 |
-| liveStatus | [OnscreenLiveStatus](#onscreenlivestatus) | 否 | 否 | 直播状态。 |
+| liveStatus | [OnscreenLiveStatus](#onscreenlivestatus) | 否 | 是 | 直播状态。 |
 
 ## OnscreenPageItem
 
@@ -194,16 +194,18 @@ stateDiagram-v2
 
 **示例：**
 
-```js
-import { onScreen } from '@kit.MultimodalAwarenessKit';
+```ts
+import onScreen from '@ohos.multimodalAwareness.onScreen';
 
-const OWN_BUNDLE_NAME: string = 'com.example.myapplication'; // 调用方自身应用包名，需替换为实际包名
+const OWN_BUNDLE_NAME: string = 'com.example.livedemo';
 
-class LivePageController {
-  private pageKey: string = '';
-  private sessionId: string = '123456';
-  private appName: string = '直播示例';
-  private resultMsg: string = '';
+@Entry
+@Component
+struct Index {
+  @State appName: string = 'LiveAssistant';
+  @State sessionId: string = '20261221001';
+  @State pageKey: string = '';
+  @State resultMsg: string = '尚未调用';
 
   private buildPageInfo(liveStatus: onScreen.OnscreenLiveStatus): onScreen.OnscreenPageInfo | undefined {
     const sessionId: number = Number(this.sessionId);
@@ -220,7 +222,7 @@ class LivePageController {
           itemInfo: {
             itemName: onScreen.OnscreenPageItemName.LIVE,
             itemType: onScreen.OnscreenPageItemType.ONSCREEN_SCENARIO,
-            liveStatus: liveStatus // 必填
+            liveStatus: liveStatus // 可选
           }
         }
       ]
@@ -239,7 +241,7 @@ class LivePageController {
       this.pageKey = key;
       this.resultMsg = `declare success, key: ${key}`;
     } catch (err) {
-      this.resultMsg = `declare failed. Code: ${err.code}, message: ${err.message}`;
+      this.resultMsg = `declare failed, ${JSON.stringify(err)}`;
     }
   }
 }
@@ -301,16 +303,18 @@ flowchart TD
 
 **示例：**
 
-```js
-import { onScreen } from '@kit.MultimodalAwarenessKit';
+```ts
+import onScreen from '@ohos.multimodalAwareness.onScreen';
 
-const OWN_BUNDLE_NAME: string = 'com.example.myapplication'; // 调用方自身应用包名，需替换为实际包名
+const OWN_BUNDLE_NAME: string = 'com.example.livedemo';
 
-class LivePageController {
-  private pageKey: string = '';
-  private sessionId: string = '123456';
-  private appName: string = '直播示例';
-  private resultMsg: string = '';
+@Entry
+@Component
+struct Index {
+  @State appName: string = 'LiveAssistant';
+  @State sessionId: string = '20261221001';
+  @State pageKey: string = '';
+  @State resultMsg: string = '尚未调用';
 
   private buildPageInfo(liveStatus: onScreen.OnscreenLiveStatus): onScreen.OnscreenPageInfo | undefined {
     const sessionId: number = Number(this.sessionId);
@@ -327,7 +331,7 @@ class LivePageController {
           itemInfo: {
             itemName: onScreen.OnscreenPageItemName.LIVE,
             itemType: onScreen.OnscreenPageItemType.ONSCREEN_SCENARIO,
-            liveStatus: liveStatus // 必填
+            liveStatus: liveStatus // 可选
           }
         }
       ]
@@ -352,7 +356,7 @@ class LivePageController {
       await onScreen.updatePageInfo([entry]);
       this.resultMsg = `update success, liveStatus: ${liveStatus}`;
     } catch (err) {
-      this.resultMsg = `update failed. Code: ${err.code}, message: ${err.message}`;
+      this.resultMsg = `update failed, ${JSON.stringify(err)}`;
     }
   }
 }
