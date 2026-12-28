@@ -4,7 +4,7 @@
 <!--Owner: @gcw_gyH0B0hP-->
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chen-gong1-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 开发者调用[avMusicTemplate.createAVMusicTemplate()](arkts-apis-avMusicTemplate-f.md#avmusictemplatecreateavmusictemplate)获取实例后，可获取其ID，启动音频模板界面，并配置数据获取方法。随后，同步数据给模板控制方，以完成数据交互和界面更新等操作。
 

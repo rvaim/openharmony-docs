@@ -11,7 +11,7 @@ status: active
 <!--Owner: @hanzhengshi-->
 <!--Designer: @yangde_dy-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 在开发过程中，应用经常会创建异步线程执行视频转码任务以满足不同诉求，主要包括：
 
@@ -147,7 +147,6 @@ status: active
    worker线程接收参数：
 
    <!-- @[ExecuteTranscodingLogic](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVTranscoder/AsyncTranscoder/entry/src/main/ets/workers/task.ets) -->
-   
    ``` TypeScript
    // worker线程接收参数。
    const sendableObject: SendableObject = event.data;
@@ -163,9 +162,10 @@ status: active
 
    执行转码逻辑：
 
-   <!-- @[performingTranscoding](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVTranscoder/AsyncTranscoder/entry/src/main/ets/workers/task.ets) -->
-   
+   <!-- @[performingTranscoding](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVTranscoder/AsyncTranscoder/entry/src/main/ets/workers/task.ets) --> 
    ``` TypeScript
+   import { fileIo } from '@kit.CoreFileKit';
+   // ...
    async function doSome(context: common.Context) {
      console.info(`doSome in`);
      try {
@@ -176,23 +176,23 @@ status: active
          console.info(`transcode complete`);
          await transcoder?.release()
          if (transcoder.fdDst != undefined) {
-           fs.closeSync(transcoder.fdDst);
+           fileIo.closeSync(transcoder.fdDst);
          }
          if (transcoder.fdSrc != undefined) {
-           fs.closeSync(transcoder.fdSrc.fd);
+           fileIo.closeSync(transcoder.fdSrc.fd);
          }
          // 向主线程发送转码结束的消息。
          workerPort.postMessage('complete');
        })
-   
+
        // 转码错误回调函数。
        transcoder.on('error', async (err: BusinessError) => {
          await transcoder?.release();
          if (transcoder.fdDst != undefined) {
-           fs.closeSync(transcoder.fdDst);
+           fileIo.closeSync(transcoder.fdDst);
          }
          if (transcoder.fdSrc != undefined) {
-           fs.closeSync(transcoder.fdSrc.fd);
+           fileIo.closeSync(transcoder.fdSrc.fd);
          }
        })
        // 转码进度更新回调函数。
@@ -200,7 +200,7 @@ status: active
          console.info(`AVTranscoder progressUpdate = ${progress}`);
          workerPort.postMessage(progress);
        })
-   
+
        try {
          // 获取输入文件fd，H264_AAC.mp4为rawfile目录下的预置资源，需要开发者根据实际情况进行替换。
          let fileDescriptor = await context.resourceManager.getRawFd('H264_AAC.mp4');
@@ -209,11 +209,11 @@ status: active
          console.error('Failed to get the file descriptor, please check the resource and path.');
        }
        let fdPath = context.filesDir + '/' + 'VID_' + Date.parse(new Date().toString()) + '.mp4';
-       let file = fs.openSync(fdPath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+       let file = fileIo.openSync(fdPath, fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.CREATE);
        let fd = file.fd;
        console.info(`file fd ${fd}`);
        transcoder.fdDst = file.fd;
-   
+
        let config: media.AVTranscoderConfig = {
          fileFormat: media.ContainerFormatType.CFT_MPEG_4, // 封装格式。
          audioCodec: media.CodecMimeType.AUDIO_AAC, // 音频编码格式。
@@ -230,18 +230,17 @@ status: active
 
 4. 监听转码的complete回调，在转码结束的时候向主线程发送消息。
 
-   <!-- @[transcoderCompleteCallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVTranscoder/AsyncTranscoder/entry/src/main/ets/workers/task.ets) -->
-   
+   <!-- @[transcoderCompleteCallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVTranscoder/AsyncTranscoder/entry/src/main/ets/workers/task.ets) --> 
    ``` TypeScript
    // 转码完成回调函数。
    transcoder.on('complete', async () => {
      console.info(`transcode complete`);
      await transcoder?.release()
      if (transcoder.fdDst != undefined) {
-       fs.closeSync(transcoder.fdDst);
+       fileIo.closeSync(transcoder.fdDst);
      }
      if (transcoder.fdSrc != undefined) {
-       fs.closeSync(transcoder.fdSrc.fd);
+       fileIo.closeSync(transcoder.fdSrc.fd);
      }
      // 向主线程发送转码结束的消息。
      workerPort.postMessage('complete');

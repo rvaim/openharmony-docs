@@ -43,7 +43,7 @@ XComponentNode的构造函数。
 
 | 参数名      | 类型                                                         | 必填 | 说明                                                         |
 | ----------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| uiContext   | [UIContext](./arkts-apis-uicontext-uicontext.md)                      | 是   | UI上下文，获取方式可参考[UIContext获取方法](./js-apis-arkui-node.md#uicontext获取方法)。 |
+| uiContext   | [UIContext](./arkts-apis-uicontext-uicontext.md)                      | 是   | UI上下文，获取方式可参考[获取UIContext实例](../../ui/arkts-global-interface.md#获取uicontext实例)。 |
 | options     | [RenderOptions](./js-apis-arkui-builderNode.md#renderoptions) | 是   | XComponentNode的渲染配置选项，用于设置节点渲染相关参数，如理想尺寸（selfIdealSize）等。 |
 | id          | string                                                       | 是   | XComponent的唯一标识，最大支持字符串长度128，超出长度时无效。详见[XComponent](arkui-ts/ts-basic-components-xcomponent.md)组件。 |
 | type        | [XComponentType](arkui-ts/ts-appendix-enums.md#xcomponenttype10) | 是   | 用于指定XComponent组件类型，取值为[XComponentType](arkui-ts/ts-appendix-enums.md#xcomponenttype10)枚举定义的值。详见[XComponent](arkui-ts/ts-basic-components-xcomponent.md)组件。 |

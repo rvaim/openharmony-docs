@@ -12,7 +12,7 @@ status: active
 <!--Owner: @gcw_7KSyM10J; @devil_red-->
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 本文汇总音视频应用在本地媒体会话接入[AVSession Kit简介](avsession-overview.md)过程中遇到的典型问题及其定位与解决方法。开发者可结合[媒体会话管理错误码](../../reference/apis-avsession-kit/errorcode-avsession.md)和HiLog日志进一步定位问题。
 

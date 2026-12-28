@@ -217,7 +217,7 @@ struct Index {
 }
 ```
 
-<!--Del--> <!--DelEnd-->
+![ExceptionPromptV2-01](figures/image-exceptionpromptv2-01.png)
 
 ### Example 2 Setting an Exception Prompt of the Dialog Box Type
 
@@ -384,4 +384,4 @@ struct Index {
 }
 ```
 
-<!--Del--> <!--DelEnd-->
+![ExceptionPromptV2_03](figures/image-exceptionpromptv2-03.png)

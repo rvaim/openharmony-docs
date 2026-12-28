@@ -82,4 +82,4 @@ struct Index {
 }
 ```
 
-<!--Del--> <!--DelEnd-->
+![example01](figures/image-swiperefresherv2-01.gif)

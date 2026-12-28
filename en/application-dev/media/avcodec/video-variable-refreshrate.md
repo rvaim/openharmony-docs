@@ -13,7 +13,7 @@ status: active
 <!--Owner: @tianjian97861-->
 <!--Designer: @dpy2650--->
 <!--Tester: @cyakee-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=1ec35f9f89fb554e694d4fa7f6282b515d9a4bdb translatedAt=2026-12-07T06:23:44.094Z nl=1 -->
 
 Starting from API version 15, variable refresh rate (VRR) is supported for video playback. VRR dynamically adjusts the screen refresh rate based on the video content to reduce display power consumption while maintaining smooth playback.

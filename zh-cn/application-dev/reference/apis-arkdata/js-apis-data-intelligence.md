@@ -228,7 +228,7 @@ intelligence.splitText(textToSplit, splitConfig)
 | version    | [ModelVersion](#modelversion)           | 否 | 否   | 模型的版本。 |
 | isNpuAvailable | boolean                | 否 | 否   | 指示是否使用NPU加速向量化过程，true表示使用，false表示不使用。如果设备不支持NPU，调用加载模型会失败，并抛出错误码31300000。 |
 | cachePath | string                | 否  | 是  | 如果使用NPU进行加速，则需要本地路径进行模型缓存。格式为/xxx/xxx/xxx，xxx为路径地址，例如"/data"。长度上限为512个字符。默认值为""。超出长度时抛出异常。 |
-| modelInfo    | [CloudModelInfo](#cloudmodelinfo)           | 否 | 是   |云侧模型类型和版本信息，在使用文本向量模型时配置，通过[getSupportedCloudModel](#intelligencegetsupportedcloudmodel)接口获取支持的模型信息，默认值为空。<br/>**起始版本：** 26.0.0<br/>**模型约束：** 此接口仅可在Stage模型下使用。 |
+| modelInfo    | [CloudModelInfo](#cloudmodelinfo)           | 否 | 是   |云侧模型类型和版本信息，在使用文本向量模型时配置，通过[getSupportedCloudModel()](#intelligencegetsupportedcloudmodel)接口获取支持的模型信息，默认值为空。<br/>**起始版本：** 26.0.0<br/>**模型约束：** 此接口仅可在Stage模型下使用。 |
 | networkPolicy | [NetworkPolicy](#networkpolicy) | 否 | 是 |下载云侧模型时使用的网络策略，默认值为WIFI_ONLY。此参数仅在使用文本嵌入模型时生效，在使用图像嵌入模型场景此参数不生效。<br/>**起始版本：** 26.0.0<br/>**模型约束：** 此接口仅可在Stage模型下使用。 |
 
 ## ModelVersion
@@ -243,7 +243,7 @@ intelligence.splitText(textToSplit, splitConfig)
 
 ## CloudModelInfo
 
-云侧模型的配置信息，在使用云侧文本向量模型时配置，可通过[getSupportedCloudModel](#intelligencegetsupportedcloudmodel)接口获取当前设备支持的云侧模型信息。
+云侧模型的配置信息，在使用云侧文本向量模型时配置，可通过[getSupportedCloudModel()](#intelligencegetsupportedcloudmodel)接口获取当前设备支持的云侧模型信息。
 
 **起始版本：** 26.0.0
 
@@ -299,7 +299,7 @@ type Image = string
 
 描述文本嵌入模型的文本嵌入函数。
 
-下列接口都需先使用[intelligence.getTextEmbeddingModel](#intelligencegettextembeddingmodel)获取到TextEmbedding实例，再通过此实例调用对应接口。
+下列接口都需先使用[intelligence.getTextEmbeddingModel()](#intelligencegettextembeddingmodel)获取到TextEmbedding实例，再通过此实例调用对应接口。
 
 **系统能力：** SystemCapability.DistributedDataManager.DataIntelligence.Core
 
@@ -396,7 +396,7 @@ getEmbedding(text: string): Promise&lt;Array&lt;number&gt;&gt;
 
 获取给定文本的嵌入向量。使用Promise异步回调。
 
-该接口需先调用[loadModel](#loadmodel)加载嵌入模型，加载成功后调用getEmbedding。
+该接口需先调用[loadModel()](#loadmodel)加载嵌入模型，加载成功后调用getEmbedding()。
 
 **系统能力：** SystemCapability.DistributedDataManager.DataIntelligence.Core
 
@@ -450,7 +450,7 @@ getEmbedding(batchTexts: Array&lt;string&gt;): Promise&lt;Array&lt;Array&lt;numb
 
 获取给定批次文本的嵌入向量。批量处理可以提高性能，适用于需要同时处理多个文本的场景。使用Promise异步回调。
 
-该接口需先调用[loadModel](#loadmodel)加载嵌入模型，加载成功后调用getEmbedding。
+该接口需先调用[loadModel()](#loadmodel)加载嵌入模型，加载成功后调用getEmbedding()。
 
 **系统能力：** SystemCapability.DistributedDataManager.DataIntelligence.Core
 
@@ -502,7 +502,7 @@ textEmbedding.loadModel()
 
 描述多模态嵌入模型的图像嵌入函数。
 
-下列接口都需先使用[intelligence.getImageEmbeddingModel](#intelligencegetimageembeddingmodel)获取到ImageEmbedding实例，再通过此实例调用对应接口。
+下列接口都需先使用[intelligence.getImageEmbeddingModel()](#intelligencegetimageembeddingmodel)获取到ImageEmbedding实例，再通过此实例调用对应接口。
 
 **系统能力：** SystemCapability.DistributedDataManager.DataIntelligence.Core
 
@@ -597,7 +597,7 @@ getEmbedding(image: Image): Promise&lt;Array&lt;number&gt;&gt;
 
 获取给定图像的嵌入向量。使用Promise异步回调。
 
-该接口需先调用[loadModel](#loadmodel)加载嵌入模型，加载成功后调用getEmbedding。
+该接口需先调用[loadModel()](#loadmodel)加载嵌入模型，加载成功后调用getEmbedding()。
 
 **系统能力：** SystemCapability.DistributedDataManager.DataIntelligence.Core
 

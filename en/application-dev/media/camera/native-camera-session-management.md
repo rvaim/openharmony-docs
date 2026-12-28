@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=0345bffb305d035253a5d06d55639bfb7832fd3e translatedAt=2026-12-08T02:45:57.498Z nl=1 -->
 
 Before using the camera application for preview, photo capture, video recording, and metadata management, you must create a camera session.

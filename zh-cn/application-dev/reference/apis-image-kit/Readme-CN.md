@@ -4,7 +4,7 @@
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 - ArkTS API<!--image-arkts-->
   - @ohos.multimedia.image (图片处理)<!--js-apis-image-->

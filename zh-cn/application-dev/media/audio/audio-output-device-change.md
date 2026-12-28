@@ -11,7 +11,7 @@ status: active
 <!--Owner: @songshenke-->
 <!--Designer: @zhanganxiang1-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 开发者可以了解音频流输出设备变更信息，并完成相应适配，比如：应用在播放音乐时发现输出设备下线，为避免打扰用户，应该立即暂停音乐。
 
@@ -50,7 +50,7 @@ status: active
 
   > **说明：**
   > 
-  > 若应用已激活音频会话，建议暂停音频播放后调用[deactivateAudioSession](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#deactivateaudiosession12)停用音频会话，否则可能影响其他应用播放。
+  > 若应用已激活音频会话，建议暂停音频播放后调用[deactivateAudioSession()](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#deactivateaudiosession12)停用音频会话，否则可能影响其他应用播放。
 
 - **REASON_OVERRODE**：用户强制选择设备。
 
@@ -145,7 +145,7 @@ status: active
 
 > **说明：**
 >
-> 下方使用AudioRenderer演示实际执行暂停的播放对象，AudioSessionManager负责设备变化通知，不会代替播放器执行暂停。应用应在暂停成功后更新界面，收到推荐继续播放的通知时维持原有播放状态。若需取消本业务的监听，`off`需传入与`on`注册时绑定的同一回调函数。
+> 下方使用AudioRenderer演示实际执行暂停的播放对象，AudioSessionManager负责设备变化通知，不会代替播放器执行暂停。应用应在暂停成功后更新界面，收到推荐继续播放的通知时维持原有播放状态。若需取消本业务的监听，`off()`需传入与`on()`注册时绑定的同一回调函数。
 
   <!-- @[onCurrentOutputDeviceChanged](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRoutingAndVolumeSample/entry/src/main/ets/pages/AudioOutputDeviceChange.ets) -->  
   

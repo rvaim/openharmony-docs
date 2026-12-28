@@ -4,7 +4,7 @@
 <!--Owner: @LauJianghu-->
 <!--Designer: @hao-liangfei-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 AudioSessionManager是音频系统中的会话管理模块。本模块提供音频会话管理能力，包括音频会话的激活和停用、音频焦点控制、音频设备选择和切换、音频场景设置等。当开发者需要协调多个应用的音频播放行为、解决音频焦点冲突问题时，使用本模块接口完成相关操作。适用于媒体播放、VoIP通话、游戏等需要精细化音频管理的场景。
 
@@ -1064,4 +1064,90 @@ setAudioSessionBehavior(behavior: number): void
 // 设置音频会话行为为被打断时静音，当音频被其他应用打断时自动静音。
 let behavior: number = audio.AudioSessionBehaviorFlags.MUTE_WHEN_INTERRUPTED;
 audioSessionManager.setAudioSessionBehavior(behavior);
+```
+
+## setSystemFadeInEnabled
+
+setSystemFadeInEnabled(enabled: boolean): void
+
+在系统音频焦点被暂停后恢复播放场景下，用于启用或禁用应用的系统淡入效果，使音量从0渐变到目标音量。
+
+系统默认为启用。应用进程重启后，状态重置。
+
+> **说明：**
+>
+> - 必须在[AudioSessionManager.activateAudioSession()](#activateaudiosession12)之前调用此接口，激活后生效，且仅对激活AudioSession之后起的音频流生效。
+> - 该接口仅在应用作为被打断方时调用才生效，用于控制应用自身的淡入效果。若禁用，应用恢复播放时不会产生淡入效果。
+> - 如果同时调用了[AudioRenderer.setSystemFadeInEnabled()](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#setsystemfadeinenabled)和本接口，则[AudioRenderer.setSystemFadeInEnabled()](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#setsystemfadeinenabled)的设置优先生效。
+> - 如果应用已调用[AudioRenderer.setVolumeWithRamp()](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#setvolumewithramp11)，则无论此设置为何值，系统淡入效果均自动禁用。
+> - 是否支持淡入特性由系统决定。对于系统不支持的场景，即使将enabled设为true也无法启用该特性。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Core
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| enabled | boolean | 是 | 表示是否启用系统淡入效果。true表示启用，false表示禁用，默认为true。|
+
+**错误码：**
+
+以下错误码的详细介绍请参见[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 6800103 | State error. Operation is not permitted at current state. Possible causes: The internal AudioSession object does not exist. |
+
+**示例：**
+
+```ts
+// 禁止被暂停后恢复播放场景下的淡入效果
+audioSessionManager.setSystemFadeInEnabled(false);
+```
+
+## setSystemFadeOutEnabled
+
+setSystemFadeOutEnabled(enabled: boolean): void
+
+在系统音频焦点被打断、音频流暂停等场景下，用于启用或禁用应用的系统淡出效果，使音量从当前值渐变到0。
+
+系统默认为启用。应用进程重启后，状态重置。
+
+> **说明：**
+>
+> - 必须在[AudioSessionManager.activateAudioSession()](#activateaudiosession12)之前调用此接口，激活后生效，且仅对激活AudioSession之后起的音频流生效。
+> - 该接口仅在应用作为打断方时调用才生效，用于控制被打断方的淡出效果。即使被打断方自身未禁用淡出效果，打断方禁用后被打断方也不会产生淡出效果。
+> - 如果同时调用了[AudioRenderer.setSystemFadeOutEnabled()](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#setsystemfadeoutenabled)和本接口，则[AudioRenderer.setSystemFadeOutEnabled()](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#setsystemfadeoutenabled)的设置优先生效。
+> - 如果应用已调用[AudioRenderer.setVolumeWithRamp()](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#setvolumewithramp11)，则无论此设置为何值，系统淡出效果均自动禁用。
+> - 是否支持淡出特性由系统决定。对于系统不支持的场景，即使将enabled设为true也无法启用该特性。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Core
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| enabled | boolean | 是 | 表示是否启用系统淡出效果。true表示启用，false表示禁用，默认为true。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 6800103 | State error. Operation is not permitted at current state. Possible causes: The internal AudioSession object does not exist. |
+
+**示例：**
+
+```ts
+// 禁用被打断方的淡出效果
+audioSessionManager.setSystemFadeOutEnabled(false);
 ```

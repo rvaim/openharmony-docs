@@ -11,7 +11,7 @@
 
 ## 接口介绍
 
-开发者可以查阅API文档，获取密钥封装接口的详细说明：[huks.encapsulate](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksencapsulate)、[huks.decapsulate](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksdecapsulate)。
+开发者可以查阅API文档，获取密钥封装接口的详细说明：[huks.encapsulate()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksencapsulate)、[huks.decapsulate()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksdecapsulate)。
 
 ### 封装接口参数
 
@@ -21,7 +21,7 @@
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| keyAlias | string | 是 | ML-KEM公钥密钥别名，密钥需预先通过generateKeyItem生成并存储在HUKS。 |
+| keyAlias | string | 是 | ML-KEM公钥密钥别名，密钥需预先通过generateKeyItem()生成并存储在HUKS。 |
 | params | [HuksParam[]](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksparam) | 是 | 密钥封装操作参数集，详见下方params参数集。 |
 | sharedKeyAlias | string | 否 | 共享密钥存储别名。为空表示不存储，共享密钥返回给调用方；非空表示存储到HUKS。 |
 | sharedKeyParams | [HuksParam[]](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksparam) | 否（sharedKeyAlias非空时必填） | 共享密钥的属性参数集，详见下方sharedKeyParams参数集。 |
@@ -57,7 +57,7 @@
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| keyAlias | string | 是 | ML-KEM私钥密钥别名，密钥需预先通过generateKeyItem生成并存储在HUKS。 |
+| keyAlias | string | 是 | ML-KEM私钥密钥别名，密钥需预先通过generateKeyItem()生成并存储在HUKS。 |
 | params | [HuksParam[]](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksparam) | 是 | 密钥解封装操作参数集，详见下方params参数集。 |
 | encapData | Uint8Array | 是 | 封装密文数据，由封装接口的返回结果[HuksReturnResult](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksreturnresult9)中的outData字段提供。 |
 | sharedKeyAlias | string | 否 | 共享密钥存储别名。为空表示不存储，共享密钥返回给调用方；非空表示存储到HUKS。 |

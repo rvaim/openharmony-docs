@@ -4,7 +4,7 @@
 <!--Owner: @xuchangda-->
 <!--Designer: @guxinggang-->
 <!--Tester: @wangbeibei-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=7714e75928f3cb7dd2680055b10ed6834406a97c translatedAt=2026-11-03T07:26:43.495Z pushedAt=2026-11-04T03:11:19.999Z nl=1 -->
 
 **RecentPhotoComponent** is a UI component that allows an application to access the latest photo/video in the user directory without the required permission. This component grants the application only the read permission. This component is applicable to scenarios where the latest photos or videos need to be quickly displayed or selected, such as sending photos in a chat app or quickly sharing photos in a social app.

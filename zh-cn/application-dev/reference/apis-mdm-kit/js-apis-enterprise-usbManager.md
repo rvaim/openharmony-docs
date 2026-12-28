@@ -1536,6 +1536,7 @@ setUsbInterceptEnable(enable: boolean): void
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 9200001  | The application is not an administrator application of the device. |
 | 9200002  | The administrator application does not have permission to manage the device. |
+| 9200010  | A conflict policy has been configured.                       |
 | 9200016  | Service timeout.                                             |
 
 **示例：**
@@ -1628,6 +1629,7 @@ setUsbDeviceStates(usbDeviceConfigInfo: common.USBDeviceConfigInfo, isEnable: bo
 | 9200012  | Parameter verification failed.                               |
 | 9200016  | Service timeout.                                             |
 | 9201059  | Failed to set the state because dynamic USB control is not enabled. |
+| 9201090  | The specified USB device does not exist.                     |
 
 **示例：**
 

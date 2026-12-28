@@ -256,7 +256,6 @@ import { connection } from '@kit.NetworkKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { http } from '@kit.NetworkKit';
 
-// 将exclusionStr以逗号分隔为数组。
 let exclusionStr = "192.168,test.com";
 // exclusionArray将exclusionStr以逗号分隔为数组。
 let exclusionArray = exclusionStr.split(',');
@@ -2515,7 +2514,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 let netHandle = connection.getDefaultNetSync();
 if (netHandle.netId != 0) {
   let netExtAttribute: string = connection.getNetExtAttributeSync(netHandle);
-  console.info("Succeeded to getNetExtAttribute: " + netExtAttribute);
+  console.info("Succeeded to getNetExtAttributeSync: " + netExtAttribute);
 }
 ```
 
@@ -2898,7 +2897,7 @@ let options: connection.TraceRouteOptions = {
 };
 
 connection.queryTraceRoute(dest, options).then((data: connection.TraceRouteInfo[]) => {
-           console.info('Succeeded to getDefaultHttpProxy:' + JSON.stringify(data));
+           console.info('Succeeded to queryTraceRoute:' + JSON.stringify(data));
 }).catch((err: BusinessError) => {
     console.error(`Failed to get request. Code:${err.code}, message:${err.message}`);
 });
@@ -3492,7 +3491,7 @@ interface Data {
           console.error(`Failed to bind socket. Code:${error.code}, message:${error.message}`);
           return;
         } else {
-          console.info('Succeeded to getdefaultHttpProxy:' + JSON.stringify(data));
+          console.info('Succeeded to bindSocket:' + JSON.stringify(data));
         }
       });
     });
@@ -3515,7 +3514,7 @@ interface Data {
           console.error(`Failed to bind socket. Code:${error.code}, message:${error.message}`);
           return;
         } else {
-          console.info('Succeeded to get defaultHttpProxy: ' + JSON.stringify(data));
+          console.info('Succeeded to bindSocket: ' + JSON.stringify(data));
         }
       });
     });
@@ -4168,7 +4167,7 @@ type HttpRequest = http.HttpRequest
 
 |       类型       |            说明             |
 | ---------------- | --------------------------- |
-| http.HttpRequest | 定义HTTP请求任务。在调用HttpRequest提供的API之前。 |
+| http.HttpRequest | HTTP请求任务。在调用HttpRequest的方法前，需要先通过[createHttp()](js-apis-http.md#httpcreatehttp)创建一个任务。 |
 
 ## TCPSocket
 

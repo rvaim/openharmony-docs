@@ -4,7 +4,7 @@
 <!--Owner: @chennotfound-->
 <!--Designer: @chennotfound-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 视频播放管理类，用于管理和播放视频媒体。在调用VideoPlayer的方法前，需要先通过[createVideoPlayer()](arkts-apis-media-f.md#mediacreatevideoplayerdeprecated)构建一个VideoPlayer实例。
 
@@ -62,7 +62,7 @@ setDisplaySurface(surfaceId: string, callback: AsyncCallback\<void>): void
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-let surfaceId: string = '';
+let surfaceId: string = '012345678ABC'; // 此处仅为示意，请修改为真实surfaceId。
 videoPlayer.setDisplaySurface(surfaceId, (err: BusinessError) => {
   if (err) {
     console.error('Failed to set DisplaySurface!');
@@ -105,7 +105,7 @@ setDisplaySurface(surfaceId: string): Promise\<void>
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-let surfaceId: string = '';
+let surfaceId: string = '012345678ABC'; // 此处仅为示意，请修改为真实surfaceId。
 videoPlayer.setDisplaySurface(surfaceId).then(() => {
   console.info('Succeeded in setting DisplaySurface');
 }).catch((error: BusinessError) => {
@@ -725,10 +725,10 @@ getTrackDescription(callback: AsyncCallback\<Array\<MediaDescription>>): void
 import { BusinessError } from '@kit.BasicServicesKit';
 
 videoPlayer.getTrackDescription((error: BusinessError, arrList: Array<media.MediaDescription>) => {
-  if ((arrList) != null) {
-    console.info('Succeeded in getting TrackDescription');
+  if (error) {
+    console.error(`Failed to getTrackDescription. Code: ${error.code}, message: ${error.message}`);
   } else {
-    console.error(`Failed to get TrackDescription, error:${error}`);
+    console.info('Succeeded in getting getTrackDescription');
   }
 });
 ```

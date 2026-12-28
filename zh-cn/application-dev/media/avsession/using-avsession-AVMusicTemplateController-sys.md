@@ -12,7 +12,7 @@ status: active
 <!--Owner: @gcw_gyH0B0hP-->
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chen-gong1-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 从API版本23开始，支持通过创建音频模板控制器，实现对接入音频模板的其他媒体应用提供统一的UI界面管理（播放列表、收藏列表、媒体详情等）以及媒体播控操作（播放、暂停、搜索、收藏等）的功能。该文档介绍音频模板系统接口能力及开发基本流程，包括监听媒体应用接入音频模板、查询媒体应用业务数据、给媒体应用下发操作指令等，媒体应用接入请参考文档[使用音频模板](using-avsession-AVMusicTemplate.md)。
 

@@ -4,7 +4,7 @@
 <!--Owner: @boxwall-->
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=b5fe0cac2b0db55ec3b49d3a0cb6550f91c97849 translatedAt=2026-11-03T04:45:16.009Z pushedAt=2026-11-04T03:11:47.075Z nl=1 -->
 
 This module provides system sound management capabilities, including the definition of system sound effect types and the acquisition of system sound effect players. When you need to play system sound effects in an application to unify the use of system preset sound effects and deliver a consistent user experience, use the APIs of this module to complete the related operations.
