@@ -180,7 +180,7 @@
 
 当前沉浸光感存在生效约束，具体约束参考[沉浸光感功耗优化](./arkts-immersive-light-sense-constraints.md)。针对内容区滑动且内容区存在多层标题的场景，当内容区的标题滑动到标题栏区域时，可将对应的内容嵌入标题栏中显示，实现内容区标题在NavDestination标题栏区域的展示，从而提升用户交互体验。
 
-   1. 提取内容区标题为独立组件。
+1. 提取内容区标题为独立组件。
    <!-- @[classify_component](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ImmersiveLightSense/entry/src/main/ets/pages/immersiveLightSense/Utils.ets) -->
 
    ``` TypeScript
@@ -222,6 +222,7 @@
      }
    }
    ```
+
 2. 滑动内容区，当内容区标题滑动到标题栏区域时，将其切换到标题栏中显示。
 
    <!-- @[game_page](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ImmersiveLightSense/entry/src/main/ets/pages/immersiveLightSense/GamePage.ets) -->
