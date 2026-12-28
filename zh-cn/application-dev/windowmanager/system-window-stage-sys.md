@@ -116,7 +116,7 @@ export default class ServiceExtensionAbility1 extends ServiceExtensionAbility {
           console.error('windowClass is null');
           return;
         }
-        // 3.显示音量条窗口。
+        // 4.显示音量条窗口。
         windowClass.showWindow((err: BusinessError) => {
           let errCode: number = err.code;
           if (errCode) {
@@ -126,7 +126,7 @@ export default class ServiceExtensionAbility1 extends ServiceExtensionAbility {
           console.info('Succeeded in showing the window.');
         });
       });
-      // 4.隐藏/销毁音量条窗口。当不再需要音量条时，可根据具体实现逻辑，对其进行隐藏或销毁。
+      // 5.隐藏/销毁音量条窗口。当不再需要音量条时，可根据具体实现逻辑，对其进行隐藏或销毁。
       // 此处以监听音量条区域外的点击事件为例实现音量条窗口的隐藏。
       windowClass.on('touchOutside', () => {
         console.info('touch outside');
@@ -178,7 +178,7 @@ export class AnimationConfig {
   private animationForShownCallFunc_: ((context: window.TransitionContext) => void) | undefined = undefined;
   private animationForHiddenCallFunc_: ((context: window.TransitionContext) => void) | undefined = undefined;
 
-  ShowWindowWithCustomAnimation(windowClass: window.Window, callback: (context: window.TransitionContext) => void) {
+  showWindowWithCustomAnimation(windowClass: window.Window, callback: (context: window.TransitionContext) => void) {
     if (!windowClass) {
       console.error('LOCAL-TEST windowClass is undefined');
       return false;
@@ -196,7 +196,7 @@ export class AnimationConfig {
     return true;
   }
 
-  HideWindowWithCustomAnimation(windowClass: window.Window, callback: (context: window.TransitionContext) => void) {
+  hideWindowWithCustomAnimation(windowClass: window.Window, callback: (context: window.TransitionContext) => void) {
     if (!windowClass) {
       console.error('LOCAL-TEST window is undefined');
       return false;
@@ -311,9 +311,9 @@ struct Index {
     }
   }
 
-  private CreateTransferSubWindow(){
+  private createTransferSubWindow(){
     let context = AppStorage.get<common.UIAbilityContext>("currentContext");
-    console.info('LOCAL-TEST try to CreateTransferSubWindow');
+    console.info('LOCAL-TEST try to createTransferSubWindow');
     let windowConfig:window.Configuration = {
       name : "systemTypeWindow",
       windowType : window.WindowType.TYPE_FLOAT,
@@ -327,18 +327,18 @@ struct Index {
       await subWin.moveWindowTo(100,100);
       await subWin.resize(200,200);
     }).catch((err:Error)=>{
-      console.error('LOCAL-TEST createSubWindow err:' + JSON.stringify(err));
+      console.error('LOCAL-TEST createWindow err:' + JSON.stringify(err));
     })
   }
-  private ShowSUBWindow(){
+  private showSubWindow(){
     if(!this.subWindow_){
       console.info('LOCAL-TEST this.subWindow_is null');
       return ;
     }
     let animationConfig = new AnimationConfig();
     let systemTypeWindow = window.findWindow("systemTypeWindow");
-    console.info("LOCAL-TEST try to ShowWindowWithCustomAnimation");
-    animationConfig.ShowWindowWithCustomAnimation(systemTypeWindow, (context:window.TransitionContext) => {
+    console.info("LOCAL-TEST try to showWindowWithCustomAnimation");
+    animationConfig.showWindowWithCustomAnimation(systemTypeWindow, (context:window.TransitionContext) => {
       console.info('LOCAL-TEST start show window animation');
       let toWindow = context.toWindow;
       this.getUIContext()?.animateTo({
@@ -368,15 +368,15 @@ struct Index {
     });
   }
 
-  private HideSUBWindow(){
+  private hideSubWindow(){
     if(!this.subWindow_){
       console.info('LOCAL-TEST this.subWindow_is null');
       return ;
     }
     let animationConfig = new AnimationConfig();
     let systemTypeWindow = window.findWindow("systemTypeWindow");
-    console.info("LOCAL-TEST try to HideWindowWithCustomAnimation");
-    animationConfig.HideWindowWithCustomAnimation(systemTypeWindow, (context:window.TransitionContext) => {
+    console.info("LOCAL-TEST try to hideWindowWithCustomAnimation");
+    animationConfig.hideWindowWithCustomAnimation(systemTypeWindow, (context:window.TransitionContext) => {
       console.info('LOCAL-TEST start hide window animation');
       let toWindow = context.toWindow;
       this.getUIContext()?.animateTo({
@@ -420,7 +420,7 @@ struct Index {
       }.width(220).height(68)
       .margin({left: 10, top: 10})
       .onClick(() => {
-        this.CreateTransferSubWindow();
+        this.createTransferSubWindow();
       })
 
       Button(){
@@ -430,7 +430,7 @@ struct Index {
       }.width(220).height(68)
       .margin({left: 10, top: 10})
       .onClick(() => {
-        this.ShowSUBWindow();
+        this.showSubWindow();
       })
 
       Button(){
@@ -440,7 +440,7 @@ struct Index {
       }.width(220).height(68)
       .margin({left: 10, top: 10})
       .onClick(() => {
-        this.HideSUBWindow();
+        this.hideSubWindow();
       })
     }.width('100%').height('100%')
   }

@@ -202,8 +202,9 @@ export default class EntryAbility extends UIAbility {
       }
       console.info('Succeeded in loading the content.');
       try {
-        let windowClass = windowStage.getMainWindowSync();
-      } catch (exception) {
+        const windowClass: window.Window = windowStage.getMainWindowSync();
+        console.info(`Succeeded in obtaining the main window. Data: ${JSON.stringify(windowClass.getWindowProperties())}`)
+      } catch (exception: BusinessError) {
         console.error(`Failed to obtain the main window. Cause code: ${exception.code}, message: ${exception.message}`);
       }
     });
@@ -403,7 +404,7 @@ export default class EntryAbility extends UIAbility {
         title: 'title',
         decorEnabled: true
       };
-      let promise = windowStage.createSubWindowWithOptions('mySubWindow', options);
+      let promise = windowStage.createSubWindowWithOptions('settingSubWindow', options);
       promise.then((data) => {
         windowClass = data;
         console.info(`Succeeded in creating the subwindow. Data: ${JSON.stringify(data)}`);
@@ -1351,7 +1352,7 @@ export default class EntryAbility extends UIAbility {
     try {
       windowStage.on('windowStageClose', () => {
         console.info('Succeeded in enabling the listener for window stage close event.');
-        // Return true, indicating that the current main window will not be closed.
+        // 返回 true，表示当前主窗口将不会被关闭。
         return true;
       });
     } catch (exception) {

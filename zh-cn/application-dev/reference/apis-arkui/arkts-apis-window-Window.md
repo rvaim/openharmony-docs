@@ -12497,8 +12497,8 @@ import { BusinessError } from '@kit.BasicServicesKit';
 // windowClass为已创建/获取的Window实例
 windowClass.destroy((err: BusinessError) => {
   const errCode: number = err.code;
-  if (err.code) {
-    console.error(`Failed to destroy the window. Cause code: ${err.code}, message: ${err.message}`);
+  if (errCode) {
+    console.error(`Failed to destroy the window. Cause code: ${errCode}, message: ${err.message}`);
     return;
   }
   console.info('Succeeded in destroying the window.');
