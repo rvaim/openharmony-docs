@@ -828,7 +828,7 @@ packBinaryImageToTiffData(bufferInfo: BinaryBufferInfo, options?: PackingOptions
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 7800202 | Invalid parameter. Possible causes:  Compression algorithm mismatch. |
+| 7800202 | Invalid parameter. Possible cause:  Compression algorithm mismatch. |
 | 7800301 | Encode failed. |
 
 **示例：**
