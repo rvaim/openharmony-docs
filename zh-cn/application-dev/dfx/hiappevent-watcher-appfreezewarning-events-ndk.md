@@ -90,7 +90,7 @@
 5. 订阅系统事件。
 
    - OnReceive类型观察者：
- 
+
       编辑工程中的“entry > src > main > cpp > napi_init.cpp”文件，定义OnReceive类型观察者相关方法：
 
       <!-- @[AppFreezeWarning_OnReceive](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/napi_init.cpp) -->
@@ -187,7 +187,7 @@
       ```
 
    - OnTrigger类型观察者：
- 
+
       编辑工程中的“entry > src > main > cpp > napi_init.cpp”文件，定义OnTrigger类型观察者相关方法：
 
       <!-- @[AppFreezeWarning_OnTrigger](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/napi_init.cpp) -->
