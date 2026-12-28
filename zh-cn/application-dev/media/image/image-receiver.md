@@ -84,7 +84,20 @@ ImageReceiver可以接收相机预览流中的图片，实现[双路预览](../c
              console.debug(`getComponent with width:${width} height:${height} stride:${stride}`);
              // stride与width一致。
              if (stride == width) {
-               pixelMap = await image.createPixelMap(imgComponent.byteBuffer, {
+<!-- @[adjust_width](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/ReceiverUtility.ets) -->     
+
+``` TypeScript
+// 创建pixelMap，width传入行距（stride）的值。
+let pixelMap = await image.createPixelMap(imgComponent.byteBuffer, {
+  size: { height: height, width: stride }, srcPixelFormat: image.PixelMapFormat.NV21
+});
+// 裁剪多余的像素。
+try {
+  pixelMap.cropSync({ size: { width: width, height: height }, x: 0, y: 0 });
+} catch (err) {
+  hilog.error(0x00000, TAG, 'adjust bufferSize failed: %{public}s!', `${err}`);
+}
+```
                  size: { height: height, width: width },
                  srcPixelFormat: image.PixelMapFormat.NV21,
                });
