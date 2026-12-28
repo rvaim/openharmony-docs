@@ -35,7 +35,7 @@ status: active
 | 接口                       | 功能说明                       |
 |----------------------------|--------------------------------|
 | OH_JSVM_CreateError、OH_JSVM_CreateTypeError、OH_JSVM_CreateRangeError、OH_JSVM_CreateSyntaxError | 在C/C++中需要创建一个错误对象时，可以使用这些函数。|
-| OH_JSVM_Throw | 当在C/C++中出现了错误或异常情况时，通过使用OH_JSVM_CreateError()或OH_JSVM_GetLastErrorInfo()方法创建或获取JavaScript Error对象，使用该方法抛出已有的JavaScript Error对象。 |
+| OH_JSVM_Throw | 当在C/C++中出现了错误或异常情况时，通过使用OH_JSVM_CreateError()等方法创建JavaScript Error对象，使用该方法抛出已有的JavaScript Error对象。 |
 | OH_JSVM_ThrowError、OH_JSVM_ThrowTypeError、OH_JSVM_ThrowRangeError、OH_JSVM_ThrowSyntaxError | 当在C/C++中出现了错误或异常情况时，可以使用这些函数来抛出JavaScript中的异常。 |
 | OH_JSVM_IsError              | 查询JSVM_Value以检查它是否表示错误对象。|
 | OH_JSVM_GetAndClearLastException    | 清理并返回最后一个JS异常。|
@@ -168,7 +168,7 @@ JSVM error message: self defined error message, error code: self defined error c
 
 ### OH_JSVM_ThrowTypeError()
 
-创建并获取一个带文本信息的JavaScript TypeError。
+抛出一个带文本信息的JavaScript TypeError。
 
 cpp部分代码：
 
@@ -219,7 +219,7 @@ JSVM error message: self defined error message, error code: self defined error c
 
 ### OH_JSVM_ThrowRangeError()
 
-创建并获取一个带文本信息的JavaScript RangeError。
+抛出一个带文本信息的JavaScript RangeError。
 
 cpp部分代码：
 
@@ -265,7 +265,7 @@ JSVM error message: Expected two numbers as arguments, error code: OH_JSVM_Throw
 
 ### OH_JSVM_ThrowSyntaxError()
 
-创建并获取一个带文本信息的JavaScript SyntaxError。
+抛出一个带文本信息的JavaScript SyntaxError。
 
 cpp部分代码：
 

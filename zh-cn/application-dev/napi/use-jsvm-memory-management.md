@@ -58,7 +58,7 @@ static JSVM_Value AdjustExternalMemory(JSVM_Env env, JSVM_CallbackInfo info)
         OH_LOG_ERROR(LOG_APP, "JSVM OH_JSVM_AdjustExternalMemory: failed");
     } else {
         OH_LOG_INFO(LOG_APP, "JSVM OH_JSVM_AdjustExternalMemory: success");
-        OH_LOG_INFO(LOG_APP, "JSVM Allocate memory size: %{public}d", adjustedValue);
+        OH_LOG_INFO(LOG_APP, "JSVM Allocate memory size: %{public}lld", static_cast<long long>(adjustedValue));
     }
     JSVM_Value checked;
     OH_JSVM_GetBoolean(env, true, &checked);

@@ -418,7 +418,7 @@ JSVM InstanceOf：1
 
 ### OH_JSVM_TypeTagObject()
 
-使用类型标签type_tag来标记JavaScript对象，这样在后续操作中可以更精确地识别JavaScript对象。
+使用类型标签type_tag来标记JavaScript对象，这样在后续操作中可以更精确地识别JavaScript对象。示例参考[OH_JSVM_CheckObjectTypeTag()](#oh_jsvm_checkobjecttypetag)。
 
 ### OH_JSVM_CheckObjectTypeTag()
 

@@ -101,7 +101,7 @@ static int g_aa = 0;
 #define JSVM_CALL(theCall) JSVM_CALL_BASE(env, theCall, nullptr)
 
 static const int MAX_BUFFER_SIZE = 128;
-// CreateHelloString()函数需绑定到JSVM虚拟机, 用于OH_JSVM_CreateSnapshot虚拟机快照的正常创建
+// CreateHelloString()函数需绑定到JSVM虚拟机, 用于OH_JSVM_CreateSnapshot启动快照的正常创建
 static JSVM_Value CreateHelloString(JSVM_Env env, JSVM_CallbackInfo info)
 {
     JSVM_Value outPut;
@@ -218,8 +218,8 @@ static void RunVMSnapshot()
 
 static JSVM_Value AdjustExternalMemory(JSVM_Env env, JSVM_CallbackInfo info)
 {
-    // 在创建虚拟机快照时，如果存在对外部的依赖，需要在OH_JSVM_Init时，将外部依赖注册到initOptions.externalReferences中
-    // 创建虚拟机快照并将快照保存到文件中
+    // 在创建启动快照时，如果存在对外部的依赖，需要在OH_JSVM_Init时，将外部依赖注册到initOptions.externalReferences中
+    // 创建启动快照并将快照保存到文件中
     CreateVMSnapshot();
     // snapshot可以记录下特定的js执行环境，可以跨进程通过snapshot快速还原出js执行上下文环境
     RunVMSnapshot();
