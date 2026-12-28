@@ -1411,7 +1411,7 @@ export default class EntryAbility extends UIAbility {
     console.info('onWindowStageCreate');
     const callback = () => {
       // ...
-      // Return true, indicating that the current main window will not be closed.
+      // 返回 true，表示当前主窗口将不会被关闭。
       return true;
     }
     try {
