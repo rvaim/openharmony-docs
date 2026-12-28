@@ -10486,7 +10486,7 @@ Allows an application to query whether the hotspot is supported or shared on the
 
 **Supported devices**: phones | TVs | wearables | PCs/2-in-1 devices | tablets | cars | lite wearables
 
-**Valid since**: 26.0.0 
+**Valid since**: 26.0.0
 
 ## ohos.permission.SEND_MEETIME_MESSAGE
  
