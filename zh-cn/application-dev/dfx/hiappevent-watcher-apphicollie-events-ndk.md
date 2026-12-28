@@ -90,9 +90,9 @@
 
 5. 订阅系统事件：
 
-   - onReceive类型观察者：
-
-      编辑工程中的“entry > src > main > cpp > napi_init.cpp”文件，定义onReceive类型观察者相关函数：
+   - OnReceive类型观察者：
+ 
+      编辑工程中的“entry > src > main > cpp > napi_init.cpp”文件，定义OnReceive类型观察者相关函数：
       <!-- @[App_Hicollie_Watcher_R_ptr](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/napi_init.cpp) -->
       
       ``` C++
@@ -180,7 +180,7 @@
       }
       ```
 
-   - onTrigger类型观察者：
+   - OnTrigger类型观察者：
 
       编辑工程中的“entry > src > main > cpp > napi_init.cpp”文件，定义OnTrigger类型观察者相关函数：
       <!-- @[App_Hicollie_Watcher_T_ptr](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/napi_init.cpp) -->
