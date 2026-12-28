@@ -552,7 +552,7 @@
 | SOURCE_TYPE_CAMCORDER<sup>13+</sup>          | 13     | 录像的音频源。<br/>**系统能力：** SystemCapability.Multimedia.Audio.Core <br/>**原子化服务API：** 从API版本26.1.0开始，支持在原子化服务中使用。 |
 | SOURCE_TYPE_UNPROCESSED<sup>14+</sup>     | 14 |  麦克风纯净录音的音频源（系统不做任何算法处理）。<br/>**系统能力：** SystemCapability.Multimedia.Audio.Core <br/>**原子化服务API：** 从API版本26.1.0开始，支持在原子化服务中使用。 |
 | SOURCE_TYPE_LIVE<sup>20+</sup>     | 17 |  直播场景的音频源，在支持的设备上会提供系统回声消除能力。<br/>**系统能力：** SystemCapability.Multimedia.Audio.Core <br/>**原子化服务API：** 从API版本26.1.0开始，支持在原子化服务中使用。 |
-| SOURCE_TYPE_AI_CONVERSATION<sup>26.1.0+</sup>     | 23 |  AI连续语音对话的音频源。录音策略优先保障语音交互体验，录音设备优先跟随输出设备选择，以保证回声消除效果。推荐用于AI语音助手等全双工连续对话场景。<br/>**系统能力：** SystemCapability.Multimedia.Audio.Core <br/>**原子化服务API：** 从API版本26.1.0开始，支持在原子化服务中使用。 |
+| SOURCE_TYPE_AI_CONVERSATION     | 23 |  AI连续语音对话的音频源。录音策略优先保障语音交互体验，录音设备优先跟随输出设备选择，以保证回声消除效果。推荐用于AI语音助手等全双工连续对话场景。<br/>**系统能力：** SystemCapability.Multimedia.Audio.Core <br/>**原子化服务API：** 从API版本26.1.0开始，支持在原子化服务中使用。 |
 
 ## AudioPlaybackCaptureMode
 
