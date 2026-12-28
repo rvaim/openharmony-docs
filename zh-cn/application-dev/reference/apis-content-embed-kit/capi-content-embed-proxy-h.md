@@ -116,7 +116,7 @@ ContentEmbed_ErrorCode OH_ContentEmbed_DestroyContentEmbedInfo(ContentEmbed_Info
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ContentEmbed_Info](capi-contentembed-contentembed-info.md) *info | 指向[ContentEmbed_Info](capi-contentembed-contentembed-info.md)对象指针。 |
+| [ContentEmbed_Info](capi-contentembed-contentembed-info.md) *info | 指向[ContentEmbed_Info](capi-contentembed-contentembed-info.md)对象的指针。 |
 
 **返回：**
 
@@ -167,7 +167,7 @@ ContentEmbed_ErrorCode OH_ContentEmbed_GetFormatCountFromInfo(const ContentEmbed
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ContentEmbed_Info](capi-contentembed-contentembed-info.md) *info | 指向[ContentEmbed_Info](capi-contentembed-contentembed-info.md)对象指针。 |
+| [const ContentEmbed_Info](capi-contentembed-contentembed-info.md) *info | 指向[ContentEmbed_Info](capi-contentembed-contentembed-info.md)对象的指针。 |
 | uint32_t *count | 输出参数。存储[ContentEmbed_Format](capi-contentembed-contentembed-format.md)实例的数量。 |
 
 **返回：**
@@ -192,7 +192,7 @@ ContentEmbed_ErrorCode OH_ContentEmbed_GetFormatFromInfo(const ContentEmbed_Info
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ContentEmbed_Info](capi-contentembed-contentembed-info.md) *info | 指向[ContentEmbed_Info](capi-contentembed-contentembed-info.md)对象指针。 |
+| [const ContentEmbed_Info](capi-contentembed-contentembed-info.md) *info | 指向[ContentEmbed_Info](capi-contentembed-contentembed-info.md)对象的指针。 |
 | uint32_t index | 要获取的元素的索引位置，从0开始计数，取值范围[0, count-1]，其中count可通过[OH_ContentEmbed_GetFormatCountFromInfo()](capi-content-embed-proxy-h.md#oh_contentembed_getformatcountfrominfo)获取。 |
 | [ContentEmbed_Format](capi-contentembed-contentembed-format.md) **format | 输出参数。获取成功后，返回指向info索引为index的[ContentEmbed_Format](capi-contentembed-contentembed-format.md)实例的指针。通过该方法获取的format实例不需要调用[OH_ContentEmbed_DestroyContentEmbedFormat()](capi-content-embed-proxy-h.md#oh_contentembed_destroycontentembedformat)进行销毁。 |
 
@@ -242,7 +242,7 @@ ContentEmbed_ErrorCode OH_ContentEmbed_DestroyContentEmbedFormat(ContentEmbed_Fo
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ContentEmbed_Format](capi-contentembed-contentembed-format.md) *format | 指向[ContentEmbed_Format](capi-contentembed-contentembed-format.md)对象指针。 |
+| [ContentEmbed_Format](capi-contentembed-contentembed-format.md) *format | 指向[ContentEmbed_Format](capi-contentembed-contentembed-format.md)对象的指针。 |
 
 **返回：**
 
@@ -294,7 +294,7 @@ ContentEmbed_ErrorCode OH_ContentEmbed_GetOEidFromFormat(const ContentEmbed_Form
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ContentEmbed_Format](capi-contentembed-contentembed-format.md) *format | 指向[ContentEmbed_Format](capi-contentembed-contentembed-format.md)对象指针。 |
+| [const ContentEmbed_Format](capi-contentembed-contentembed-format.md) *format | 指向[ContentEmbed_Format](capi-contentembed-contentembed-format.md)对象的指针。 |
 | char *oeid | 输出参数。用于存储标识符OEID字符串的字符数组。建议数组长度为[MAX_OEID_LENGTH](capi-content-embed-common-h.md#宏定义)。 |
 
 **返回：**
@@ -319,7 +319,7 @@ ContentEmbed_ErrorCode OH_ContentEmbed_GetNameAndDescriptionFromFormat(const Con
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ContentEmbed_Format](capi-contentembed-contentembed-format.md) *format | 指向[ContentEmbed_Format](capi-contentembed-contentembed-format.md)对象指针。 |
+| [const ContentEmbed_Format](capi-contentembed-contentembed-format.md) *format | 指向[ContentEmbed_Format](capi-contentembed-contentembed-format.md)对象的指针。 |
 | char *name | 输出参数。用于存储名称的字符数组。建议数组长度为[MAX_NAME_LENGTH](#宏定义)。 |
 | char *description | 输出参数。用于存储描述信息的字符数组。建议数组长度为[MAX_DESCRIPTION_LENGTH](#宏定义)。 |
 
@@ -345,7 +345,7 @@ ContentEmbed_ErrorCode OH_ContentEmbed_GetIconFromFormat(const ContentEmbed_Form
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ContentEmbed_Format](capi-contentembed-contentembed-format.md) *format | 指向[ContentEmbed_Format](capi-contentembed-contentembed-format.md)对象指针。 |
+| [const ContentEmbed_Format](capi-contentembed-contentembed-format.md) *format | 指向[ContentEmbed_Format](capi-contentembed-contentembed-format.md)对象的指针。 |
 | [OH_PixelmapNative](../apis-arkgraphics2d/capi-drawing-oh-pixelmapnative.md) **icon | 输出参数。用于存储图标的[OH_PixelmapNative](../apis-arkgraphics2d/capi-drawing-oh-pixelmapnative.md)实例指针。<br>             开发者需要调用[OH_PixelmapNative_Destroy()](../apis-image-kit/capi-pixelmap-native-h.md#oh_pixelmapnative_destroy)销毁，以避免内存泄漏。 |
 
 **返回：**
@@ -370,7 +370,7 @@ char** OH_ContentEmbed_GetFileNameExtensionsFromFormat(const ContentEmbed_Format
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ContentEmbed_Format](capi-contentembed-contentembed-format.md) *format | 指向[ContentEmbed_Format](capi-contentembed-contentembed-format.md)对象指针。 |
+| [const ContentEmbed_Format](capi-contentembed-contentembed-format.md) *format | 指向[ContentEmbed_Format](capi-contentembed-contentembed-format.md)对象的指针。 |
 | unsigned int *count | 输出参数。存储返回的文件扩展名数量。 |
 
 **返回：**
