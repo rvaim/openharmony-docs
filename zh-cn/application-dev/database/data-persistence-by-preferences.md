@@ -39,7 +39,7 @@ GSKV是从API version 18起提供的一种存储模式，数据以二进制的�
 
 - 如果Value值为string类型，请使用UTF-8编码格式，可以为空，不为空时长度不超过16MB。
 
-- 当调用[removePreferencesFromCache()](../reference/apis-arkdata/js-apis-data-preferences.md#preferencesremovepreferencesfromcache)或者[deletePreferences()](../reference/apis-arkdata/js-apis-data-preferences.md#preferencesdeletepreferences)后，订阅的数据变更会主动取消订阅，重新[getPreferences()](../reference/apis-arkdata/js-apis-data-preferences.md#preferencesgetpreferences)后需要重新订阅数据变更。
+- 当调用[removePreferencesFromCache()](../reference/apis-arkdata/js-apis-data-preferences.md#preferencesremovepreferencesfromcache)或者[deletePreferences()](../reference/apis-arkdata/js-apis-data-preferences.md#preferencesdeletepreferences)后，订阅的数据变更会主动取消订阅，重新[getPreferences()](../reference/apis-arkdata/js-apis-data-preferences.md#preferencesgetpreferencessync10)后需要重新订阅数据变更。
 
 - 不允许[deletePreferences()](../reference/apis-arkdata/js-apis-data-preferences.md#preferencesdeletepreferences)与其他接口多线程、多进程并发调用，否则可能会发生不可预期行为。
 
@@ -93,7 +93,7 @@ GSKV是从API version 18起提供的一种存储模式，数据以二进制的�
    const context = EntryAbility.getContext();
    ```
 
-   针对默认的XML存储模式，使用[getPreferencesSync()](../reference/apis-arkdata/js-apis-data-preferences.md#preferencesgetpreferences)接口获取Preferences实例。
+   针对默认的XML存储模式，使用[getPreferencesSync()](../reference/apis-arkdata/js-apis-data-preferences.md#preferencesgetpreferencessync10)接口获取Preferences实例。
 
    <!--Del-->Stage模型示例：<!--DelEnd-->
    <!--@[GetPreferencesSync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/Preferences/PreferencesSamples/entry/src/main/ets/pages/PreferencesInterface.ets)-->
@@ -141,7 +141,7 @@ GSKV是从API version 18起提供的一种存储模式，数据以二进制的�
 
 4. 写入数据。
 
-   使用[putSync()](../reference/apis-arkdata/js-apis-data-preferences.md#put)接口将数据写入Preferences实例中。
+   使用[putSync()](../reference/apis-arkdata/js-apis-data-preferences.md#putsync10)接口将数据写入Preferences实例中。
 
    针对默认存储模式（XML存储模式），在写入数据后，如有需要，可使用[flush()](../reference/apis-arkdata/js-apis-data-preferences.md#flush)接口将Preferences实例的数据存储到持久化文件。
 
@@ -149,7 +149,7 @@ GSKV是从API version 18起提供的一种存储模式，数据以二进制的�
 
    > **说明：**
    >
-   > 当对应的键已经存在时，[putSync()](../reference/apis-arkdata/js-apis-data-preferences.md#put)接口会覆盖其值。可以使用[hasSync()](../reference/apis-arkdata/js-apis-data-preferences.md#has)接口检查是否存在对应键值对。
+   > 当对应的键已经存在时，[putSync()](../reference/apis-arkdata/js-apis-data-preferences.md#putsync10)接口会覆盖其值。可以使用[hasSync()](../reference/apis-arkdata/js-apis-data-preferences.md#hassync10)接口检查是否存在对应键值对。
 
    示例代码如下所示：
    
@@ -170,7 +170,7 @@ GSKV是从API version 18起提供的一种存储模式，数据以二进制的�
 
 5. 读取数据。
 
-   使用[getSync()](../reference/apis-arkdata/js-apis-data-preferences.md#get)接口获取数据，即指定键对应的值。如果值为null或非默认值类型，则返回默认数据。
+   使用[getSync()](../reference/apis-arkdata/js-apis-data-preferences.md#getsync10)接口获取数据，即指定键对应的值。如果值为null或非默认值类型，则返回默认数据。
 
    示例代码如下所示：
 
@@ -188,7 +188,7 @@ GSKV是从API version 18起提供的一种存储模式，数据以二进制的�
    ```
 6. 删除数据。
 
-   使用[deleteSync()](../reference/apis-arkdata/js-apis-data-preferences.md#delete)接口删除指定键值对，示例代码如下所示：
+   使用[deleteSync()](../reference/apis-arkdata/js-apis-data-preferences.md#deletesync10)接口删除指定键值对，示例代码如下所示：
 
    <!--@[DeleteSync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/Preferences/PreferencesSamples/entry/src/main/ets/pages/PreferencesInterface.ets)-->
    
