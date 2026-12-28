@@ -10404,20 +10404,6 @@ Allows an application to control the upgrade and installation of the application
 
 **Since**: 26.1.0
 
-## ohos.permission.DELETE_MODEL_FILE
-
-Allows a system application to delete model files of the model management service.
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-**Certificate-based authorization**: true
-
-**Supported devices**: phones | PCs/2-in-1 devices | tablets
-
-**Valid since**: 26.1.0
-
 ## ohos.permission.vehicle.ACCESS_PIXEL_SERVICE
 
 Allows an application to use the smart pixel light module capability.
@@ -10431,6 +10417,20 @@ Allows an application to use the smart pixel light module capability.
 **Supported devices**: cars
 
 **Since**: 26.0.1
+
+## ohos.permission.DELETE_MODEL_FILE
+
+Allows a system application to delete model files of the model management service.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Valid since**: 26.1.0
 
 ## ohos.permission.ACCESS_MODEL_FILE
 
