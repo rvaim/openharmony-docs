@@ -88,6 +88,8 @@ setMainPixelmap(pixelmap: PixelMap): void
 **示例：**
 
 ```ts
+// EntryAbility.ets
+import { image } from '@kit.ImageKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 async function setMainPixelmap(picture : image.Picture, pixelmap : image.PixelMap) {
