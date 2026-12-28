@@ -199,7 +199,7 @@
      }
      ```
 
-   - **分段式拍照（photoAvailable）开发流程**：
+   - **分段式拍照（photoAssetAvailable）开发流程**：
 
      - 在会话[commitConfig](../../reference/apis-camera-kit/arkts-apis-camera-Session.md#commitconfig11-1)前注册分段式拍照回调。
      - 在分段式拍照回调函数中获取图片信息，解析出pixelMap数据，做自定义业务处理。
