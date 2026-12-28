@@ -5,7 +5,7 @@
 <!--Owner: @fanzexuan-->
 <!--Designer: @z7o-->
 <!--Tester: @A_qqq-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=b3705e4afba37476aadaf9a1df5606a3fb890cb1 translatedAt=2026-11-06T08:11:22.323Z pushedAt=2026-11-09T12:46:15.733Z nl=1 -->
 
 GesturePoint represents a gesture touch point and is the basic unit that constitutes a gesture path (GesturePath).

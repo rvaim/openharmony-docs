@@ -4,7 +4,7 @@
 <!--Owner: @chennotfound-->
 <!--Designer: @chennotfound-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 播放管理接口，用于管理和播放媒体资源。支持音视频播放、播放控制（播放、暂停、停止、跳转、倍速等）、状态管理和事件监听。适用于本地音视频播放、网络流媒体播放、直播等多种场景。使用AVPlayer可以快速实现播放功能，简化开发流程，提升应用性能和用户体验。在调用AVPlayer的方法前，需要先通过[createAVPlayer()](arkts-apis-media-f.md#mediacreateavplayer9)构建一个AVPlayer实例。AVPlayer采用状态机管理播放流程，包含idle、initialized、prepared、playing、paused、completed、stopped、released、error等状态，状态转换由用户操作和系统事件共同触发。
 

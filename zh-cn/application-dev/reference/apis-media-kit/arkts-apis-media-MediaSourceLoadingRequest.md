@@ -4,7 +4,7 @@
 <!--Owner: @wang-haizhou6-->
 <!--Designer: @HmQQQ-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 用于定义加载请求的对象。应用程序通过该对象来获取请求的资源位置，通过该对象和播放器进行数据交互。
 
@@ -71,7 +71,7 @@ let num = request?.respondData(uuid, offset, buf);
 
 respondHeader(uuid: number, header?: Record<string, string>, redirectUrl?: string): void
 
-用于应用程序向播放器发送响应头信息，应在第一次调用[respondData](#responddata18)方法之前调用。
+用于应用程序向播放器发送响应头信息，应在第一次调用[respondData()](#responddata18)方法之前调用。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 

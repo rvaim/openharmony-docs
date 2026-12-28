@@ -5,7 +5,7 @@
 <!--Owner: @xuchangda-->
 <!--Designer: @guxinggang-->
 <!--Tester: @wangbeibei-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=7714e75928f3cb7dd2680055b10ed6834406a97c translatedAt=2026-11-03T07:01:52.477Z pushedAt=2026-11-04T03:11:19.950Z nl=1 -->
 
 > **NOTE**

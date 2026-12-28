@@ -4,7 +4,7 @@
 <!--Owner: @xuchangda-->
 <!--Designer: @guxinggang-->
 <!--Tester: @wangbeibei-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 PhotoViewPicker是图片选择器对象，用于拉起系统图库选择界面，支持选择一个或多个图片、视频等媒体文件。用户可以自定义选择媒体类型和数量限制，适用于社交应用上传头像、电商平台上传商品图片、内容创作应用选择媒体素材等需要从图库中选择图片或视频的应用场景。使用前需先创建PhotoViewPicker实例。
 

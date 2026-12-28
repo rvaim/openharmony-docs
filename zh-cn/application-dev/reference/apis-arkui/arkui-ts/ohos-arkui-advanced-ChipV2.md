@@ -217,7 +217,7 @@ ChipV2Label定义文本属性类。
 | fontFamily | string | 否 | 是 | 文字字体。<br>默认值："HarmonyOS Sans"<br>值为undefined时，按默认值处理。<br>**装饰器类型：** @Trace |
 | labelMargin | [ChipV2LabelMarginConfig](#chipv2labelmarginconfig) | 否 | 是 | 文本与左右侧图标之间间距。<br>默认值：<br>size为ChipV2Size.SMALL时，默认值：{ left: 4, right: 4 }。<br>size为ChipV2Size.NORMAL时，默认值：{ left: 6, right: 6 }。<br>值为undefined时，按默认值处理。<br>**装饰器类型：** @Trace |
 | localizedLabelMargin | [ChipV2LocalizedLabelMarginConfig](#chipv2localizedlabelmarginconfig) | 否 | 是 | 本地化文本与左右侧图标之间间距。<br>默认值：<br>size为ChipV2Size.SMALL时，默认值：<br>`{  start: LengthMetrics.resource($r('sys.float.chip_small_text_margin')),  end: LengthMetrics.resource($r('sys.float.chip_small_text_margin')) }`。<br>size为ChipV2Size.NORMAL时，默认值：<br>`{  start: LengthMetrics.resource($r('sys.float.chip_normal_text_margin')),  end: LengthMetrics.resource($r('sys.float.chip_normal_text_margin')) }`。<br>值为undefined时，按默认值处理。<br>**装饰器类型：** @Trace |
-| modifier | [TextModifier](ts-universal-attributes-attribute-modifier.md#自定义modifier) | 否 | 是 | 文本修饰器，用于设置文本的通用属性。当需要通过modifier动态修改文本属性（如fontWeight、fontStyle等）时传入此参数。不传入或传入undefined时，不应用修饰器，文本使用默认属性设置。<br>默认值：undefined，不应用修饰器。<br>**装饰器类型：** @Trace |
+| modifier | [TextModifier](../../../ui/arkts-user-defined-extension-attributeModifier.md#自定义modifier) | 否 | 是 | 文本修饰器，用于设置文本的通用属性。当需要通过modifier动态修改文本属性（如fontWeight、fontStyle等）时传入此参数。不传入或传入undefined时，不应用修饰器，文本使用默认属性设置。<br>默认值：undefined，不应用修饰器。<br>**装饰器类型：** @Trace |
 
 ### constructor
 
@@ -264,7 +264,7 @@ ChipV2LabelConfig定义文本属性配置。
 | fontFamily  | string                                     | 否  | 是  | 文字字体。<br>默认值："HarmonyOS Sans"<br>值为undefined时，按默认值处理。 |
 | labelMargin | [ChipV2LabelMarginConfig](#chipv2labelmarginconfig)  | 否  | 是  | 文本与左右侧图标之间间距。<br>默认值：<br>size为ChipV2Size.SMALL时，默认值：{ left: 4, right: 4 }。<br>size为ChipV2Size.NORMAL时，默认值：{ left: 6, right: 6 }。<br>值为undefined时，按默认值处理。 |
 | localizedLabelMargin | [ChipV2LocalizedLabelMarginConfig](#chipv2localizedlabelmarginconfig) | 否 | 是 | 本地化文本与左右侧图标之间间距。<br>默认值：<br>size为ChipV2Size.SMALL时，默认值：<br>`{  start: LengthMetrics.resource($r('sys.float.chip_small_text_margin')),  end: LengthMetrics.resource($r('sys.float.chip_small_text_margin')) }`。<br>size为ChipV2Size.NORMAL时，默认值：<br>`{  start: LengthMetrics.resource($r('sys.float.chip_normal_text_margin')),  end: LengthMetrics.resource($r('sys.float.chip_normal_text_margin')) }`。<br>值为undefined时，按默认值处理。 |
-| modifier | [TextModifier](ts-universal-attributes-attribute-modifier.md#自定义modifier) | 否 | 是 | 文本修饰器，用于设置文本的通用属性。当需要通过modifier动态修改文本属性（如fontWeight、fontStyle等）时传入此参数。不传入或传入undefined时，不应用修饰器，文本使用默认属性设置。<br>默认值：undefined，不应用修饰器。 |
+| modifier | [TextModifier](../../../ui/arkts-user-defined-extension-attributeModifier.md#自定义modifier) | 否 | 是 | 文本修饰器，用于设置文本的通用属性。当需要通过modifier动态修改文本属性（如fontWeight、fontStyle等）时传入此参数。不传入或传入undefined时，不应用修饰器，文本使用默认属性设置。<br>默认值：undefined，不应用修饰器。 |
 
 ## ChipV2LabelMarginConfig
 
@@ -584,7 +584,7 @@ ChipV2ImageIcon定义图标图片的基类。
 | size | [SizeT](../js-apis-arkui-graphics.md#sizett12)\<[LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)> | 否 | 是 | 图标大小，不支持百分比。传入百分比时按默认值处理。<br>默认值：<br>- 当ChipV2Options.size为ChipV2Size.SMALL时，默认值为：{width: $r('sys.float.chip_small_icon_size'), height: $r('sys.float.chip_small_icon_size')}。<br>- 当ChipV2Options.size为ChipV2Size.NORMAL时，默认值为：{width: $r('sys.float.chip_normal_icon_size'), height: $r('sys.float.chip_normal_icon_size')}。<br>单位：vp<br>值为undefined时，按默认值处理。<br>**装饰器类型：** @Trace |
 | fillColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否 | 是 | 图标填充颜色。<br>默认值：$r('sys.color.chip_usually_icon_color')，非SVG图片不应用默认值。<br>值为undefined时，按默认值处理。<br>仅在图片格式为SVG时，fillColor属性才生效。<br>**装饰器类型：** @Trace |
 | activatedFillColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否 | 是 | ChipV2激活时图标填充颜色。<br>默认值：$r('sys.color.chip_active_icon_color')，非SVG图片不应用默认值。<br>值为undefined时，按默认值处理。<br>仅在图片格式为SVG时，activatedFillColor属性才生效。<br>**装饰器类型：** @Trace |
-| modifier | [ImageModifier](ts-universal-attributes-attribute-modifier.md#自定义modifier) | 否 | 是 | 图标修饰器，用于设置图标的通用属性。当需要通过modifier动态修改图标属性（如opacity、objectFit等）时传入此参数。不传入或传入undefined时，不应用修饰器，图标使用默认属性设置。<br>默认值：undefined，不应用修饰器。<br>**装饰器类型：** @Trace |
+| modifier | [ImageModifier](../../../ui/arkts-user-defined-extension-attributeModifier.md#自定义modifier) | 否 | 是 | 图标修饰器，用于设置图标的通用属性。当需要通过modifier动态修改图标属性（如opacity、objectFit等）时传入此参数。不传入或传入undefined时，不应用修饰器，图标使用默认属性设置。<br>默认值：undefined，不应用修饰器。<br>**装饰器类型：** @Trace |
 
 ### constructor
 
@@ -628,7 +628,7 @@ ChipV2ImageIconConfig定义图标的通用属性配置。
 | size      | [SizeT](../js-apis-arkui-graphics.md#sizett12)\<[LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)>     | 否  | 是  | 图标大小，不支持百分比。传入百分比时按默认值处理。<br>默认值：<br>- 当ChipV2Options.size为ChipV2Size.SMALL时，默认值为：{width: $r('sys.float.chip_small_icon_size'), height: $r('sys.float.chip_small_icon_size')}。<br>- 当ChipV2Options.size为ChipV2Size.NORMAL时，默认值为：{width: $r('sys.float.chip_normal_icon_size'), height: $r('sys.float.chip_normal_icon_size')}。<br>单位：vp<br>值为undefined时，按默认值处理。 |
 | fillColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否  | 是  | 图标填充颜色。<br>默认值：$r('sys.color.chip_usually_icon_color')，非SVG图片不应用默认值。<br>值为undefined时，按默认值处理。<br>仅在图片格式为SVG时，fillColor属性才生效。 |
 | activatedFillColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否  | 是  | ChipV2激活时图标填充颜色。<br>默认值：$r('sys.color.chip_active_icon_color')，非SVG图片不应用默认值。<br>值为undefined时，按默认值处理。<br>仅在图片格式为SVG时，activatedFillColor属性才生效。 |
-| modifier | [ImageModifier](ts-universal-attributes-attribute-modifier.md#自定义modifier) | 否 | 是 | 图标修饰器，用于设置图标的通用属性。当需要通过modifier动态修改图标属性（如opacity、objectFit等）时传入此参数。不传入或传入undefined时，不应用修饰器，图标使用默认属性设置。<br>默认值：undefined，不应用修饰器。 |
+| modifier | [ImageModifier](../../../ui/arkts-user-defined-extension-attributeModifier.md#自定义modifier) | 否 | 是 | 图标修饰器，用于设置图标的通用属性。当需要通过modifier动态修改图标属性（如opacity、objectFit等）时传入此参数。不传入或传入undefined时，不应用修饰器，图标使用默认属性设置。<br>默认值：undefined，不应用修饰器。 |
 
 ## ChipV2PrefixImageIcon
 

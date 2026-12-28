@@ -4,7 +4,7 @@
 <!--Owner: @tangye123456-->
 <!--Designer: @YanSanzo-->
 <!--Tester: @tinygreyy-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 The **MovingPhotoView** component is used to play moving photos and control the playback status.
 

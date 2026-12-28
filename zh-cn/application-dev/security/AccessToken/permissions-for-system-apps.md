@@ -6310,6 +6310,8 @@
 
 **是否支持证书授权**：true
 
+**支持设备**：Phone | PC/2in1
+
 **起始版本**：18
 
 ## ohos.permission.GET_ANIM_POLICY
@@ -6532,6 +6534,8 @@
 
 **是否支持证书授权**：true
 
+**支持设备**：Phone | PC/2in1
+
 **起始版本**：18
 
 ## ohos.permission.WRITE_DLP_HIDE_SWITCH
@@ -6543,6 +6547,8 @@
 **授权方式**：系统授权（system_grant）
 
 **是否支持证书授权**：true
+
+**支持设备**：Phone | PC/2in1
 
 **起始版本**：18
 
@@ -7656,6 +7662,20 @@
 
 **支持设备**：General
 
+**起始版本**：24
+
+## ohos.permission.DATACLONE_ACCESS_FILE_MANAGER
+ 
+允许系统应用编辑文件属性。
+
+**权限级别**：system_basic
+ 
+**授权方式**：系统授权（system_grant）
+ 
+**是否支持证书授权**：true
+ 
+**支持设备**：PC/2in1
+ 
 **起始版本**：24
 
 ## ohos.permission.READ_SPAM_SHIELD_SETTING

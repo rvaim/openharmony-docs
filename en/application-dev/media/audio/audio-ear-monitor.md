@@ -11,7 +11,7 @@ status: active
 <!--Owner: @tom_guo-->
 <!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=47702f825b10108fbdd5ec552679e381b13b9867 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 Audio loopback enables real-time transmission of audio to headphones, allowing users to hear themselves or other relevant sounds in real time.

@@ -149,20 +149,20 @@ constructor(array: ArrayLike\<number> | ArrayBuffer)
 ```ts
 // 例1 从一个ArrayLike构造对象
 let arrayLike = [1, 3, 5];
-let uint8Array: collections.Uint8Array = new collections.Uint8Array(arrayLike);
+let uint8ArrayFromArrayLike: collections.Uint8Array = new collections.Uint8Array(arrayLike);
 ```
 
 ```ts
 // 例2 从一个ArrayBuffer构造对象
 let arrayBuffer: collections.ArrayBuffer = new collections.ArrayBuffer(10);
-let uint8Array: collections.Uint8Array = new collections.Uint8Array(arrayBuffer);
+let uint8ArrayFromBuffer: collections.Uint8Array = new collections.Uint8Array(arrayBuffer);
 ```
 
 ```ts
 // 例3 从另一ArkTS Uint8Array构造对象
-let arrayLike = [1, 3, 5];
+let arrayLike2 = [1, 3, 5];
 // uint8Array1 [1, 3, 5]
-let uint8Array1: collections.Uint8Array = new collections.Uint8Array(arrayLike);
+let uint8Array1: collections.Uint8Array = new collections.Uint8Array(arrayLike2);
 // uint8Array2 [1, 3, 5]
 let uint8Array2: collections.Uint8Array = new collections.Uint8Array(uint8Array1);
 ```
@@ -254,21 +254,21 @@ static from\<T>(arrayLike: ArrayLike\<T>, mapFn: TypedArrayFromMapFn\<T, number>
 
 ```ts
 // 例1 从一个对象创建
-let uint8Array: collections.Uint8Array = collections.Uint8Array.from<number>(
+let uint8ArrayByLength: collections.Uint8Array = collections.Uint8Array.from<number>(
   { length: 5 }, (v: Object, k: number) => k);
 // Uint8Array [0, 1, 2, 3, 4]
 ```
 
 ```ts
 // 例2 从一个字符数组创建
-let uint8Array: collections.Uint8Array = collections.Uint8Array.from<string>(
+let uint8ArrayFromStrings: collections.Uint8Array = collections.Uint8Array.from<string>(
   ["1", "3", "5"], (v: string, k: number) => parseInt(v));
 // Uint8Array [1, 3, 5]
 ```
 
 ```ts
 // 例3 从一个字符串创建
-let uint8Array: collections.Uint8Array = collections.Uint8Array.from<string>(
+let uint8ArrayFromText: collections.Uint8Array = collections.Uint8Array.from<string>(
   "12345", (v: string, k: number) => parseInt(v));
 // Uint8Array [1, 2, 3, 4, 5]
 ```
@@ -298,16 +298,16 @@ static from(arrayLike: Iterable\<number>, mapFn?: TypedArrayFromMapFn\<number, n
 
 ```ts
 // 例1 不指定映射函数
-let set: Set<number> = new Set<number>([1, 2, 3]);
-let uint8Array: collections.Uint8Array = collections.Uint8Array.from(set);
+let set1: Set<number> = new Set<number>([1, 2, 3]);
+let uint8ArrayNoMapFn: collections.Uint8Array = collections.Uint8Array.from(set1);
 // Uint8Array [1, 2, 3]
 ```
 
 ```ts
 // 例2 指定映射函数
-let set: Set<number> = new Set<number>([1, 2, 3]);
-let uint8Array: collections.Uint8Array = collections.Uint8Array.from(
-  set, (v: number, k: number) => v + k);
+let set2: Set<number> = new Set<number>([1, 2, 3]);
+let uint8ArrayWithMapFn: collections.Uint8Array = collections.Uint8Array.from(
+  set2, (v: number, k: number) => v + k);
 // Uint8Array [1, 3, 5]
 ```
 

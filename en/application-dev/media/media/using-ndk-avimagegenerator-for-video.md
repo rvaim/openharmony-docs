@@ -11,7 +11,7 @@ status: active
 <!--Owner: @hanzhengshi-->
 <!--Designer: @chris2981-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=4f0ee026b2e2f03c13c35c791f3de93b54d7dd0b translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 You can use the AVImageGenerator to obtain the video frame at the specified time from the raw media asset.

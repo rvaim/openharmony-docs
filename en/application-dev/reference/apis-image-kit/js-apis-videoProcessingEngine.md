@@ -5,7 +5,7 @@
 <!--Owner: @zy_194-->
 <!--Designer: @gongzheng92-->
 <!--Tester: @gongzheng92-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=eaddc7f7d47dc349f012544f133498ba4435e7f1 translatedAt=2026-11-06T02:25:27.179Z pushedAt=2026-11-12T08:49:59.761Z nl=1 -->
 
 The module provides the capabilities for enhancing the clarity and scaling of image content.

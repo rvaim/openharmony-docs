@@ -618,10 +618,10 @@ class TestObj {
 }
 let registerObj = new TestObj();
 workerInstance.registerGlobalCallObject("myObj", registerObj);
-// 取消对象注册
+// 注销指定键的对象注册
 workerInstance.unregisterGlobalCallObject("myObj");
-// 取消ThreadWorker实例上的所有对象注册
-workerInstance.postMessage("start worker");
+// 不传instanceName，取消ThreadWorker实例上的所有对象注册
+workerInstance.unregisterGlobalCallObject();
 ```
 
 ### terminate<sup>9+</sup>

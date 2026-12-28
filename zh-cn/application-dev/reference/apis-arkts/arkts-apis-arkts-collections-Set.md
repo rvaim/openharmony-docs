@@ -64,13 +64,13 @@ constructor(values?: readonly T[] | null)
 ```ts
 // 正例1：
 // 创建空的Set对象
-const mySet = new collections.Set<number>();
+const emptySet = new collections.Set<number>();
 ```
 
 ```ts
 // 正例2：
 // 使用数组初始值创建Set
-const mySet = new collections.Set<number>([1, 2, 3, 4, 5]);
+const numSet = new collections.Set<number>([1, 2, 3, 4, 5]);
 ```
 
 <!--code_no_check-->
@@ -241,13 +241,13 @@ console.info(`value: ${iterator.next().value}`);
 ```ts
 // 例2：
 // 创建Set对象
-const mySet = new collections.Set<number>([0, 1, 2, 3]);
+const evenSet = new collections.Set<number>([0, 1, 2, 3]);
 // 获取values迭代器
-const valueIter = mySet.values();
+const valueIter = evenSet.values();
 // 遍历Set并删除偶数元素
 for (let value of valueIter) {
   if (value % 2 == 0) {
-    mySet.delete(value);
+    evenSet.delete(value);
   }
 }
 

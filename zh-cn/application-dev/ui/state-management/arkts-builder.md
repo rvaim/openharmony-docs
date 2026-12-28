@@ -220,6 +220,16 @@ struct BuilderPlaceholderList {
 
 - 按引用传递时，在@Builder函数中不能修改参数的属性，但使用`UIUtils.makeBinding()`并传入写回调时，开发者可以在@Builder函数内修改属性，并同步到调用@Builder的组件中。
 
+三种参数传递规则的对比：
+
+| 对比项 | [按回调传递参数](#按回调传递参数) | [按引用传递参数](#按引用传递参数) | [按值传递参数](#按值传递参数) |
+| -------- | -------- | -------- | -------- |
+| 起始版本 | API version 20 | API version 7 | API version 7 |
+| 传参方式 | 使用`UIUtils.makeBinding()`将读回调包装为`Binding`，或将读回调与写回调包装为`MutableBinding`，再作为参数传入。 | 直接传入单个对象字面量。 | 直接传入任意表达式，为默认传参方式。 |
+| 是否支持UI刷新 | 支持 | 支持，但仅在传入一个参数且该参数为直接传入的对象字面量时生效（多参数场景不具备该刷新语义）。 | 默认不支持。例外：在\@ComponentV2装饰的组件中调用\@Builder函数时，若传入的是被\@ObservedV2和\@Trace装饰的类实例，修改被\@Trace装饰的属性可以触发UI刷新，详见[\@Builder函数联合V2装饰器](#builder函数联合v2装饰器)。 |
+| 是否支持修改参数 | 支持，仅`MutableBinding`类型的参数支持修改，修改结果会同步回调用该\@Builder的组件；若构造绑定时未传入写回调（set访问器），执行修改操作会造成运行时错误，详见[在\@Builder函数中使用MutableBinding未传递set访问器](#在builder方法中使用mutablebinding未传递set访问器)。 | 不支持，修改参数的属性在API version 23之前会抛出运行时错误，自API version 23起返回错误码[140109](../../reference/apis-arkui/errorcode-stateManagement.md#140109-builder非法触发参数属性赋值)，详见[在\@Builder装饰的函数内部修改入参内容](#在builder装饰的函数内部修改入参内容)。 | 默认不支持，修改不会生效、也不会触发UI刷新，且可能造成运行时错误（V2例外场景见上格），详见[在\@Builder装饰的函数内部修改入参内容](#在builder装饰的函数内部修改入参内容)。 |
+| 参数数量限制 | 无 | 按引用刷新语义仅作用于一个参数 | 无 |
+
 ### 按回调传递参数
 
 从API version 20开始，开发者可以通过使用`UIUtils.makeBinding()`函数、`Binding`类和`MutableBinding`类实现\@Builder函数中状态变量的刷新。详细用例见[\@Builder支持状态变量刷新](#builder支持状态变量刷新)。

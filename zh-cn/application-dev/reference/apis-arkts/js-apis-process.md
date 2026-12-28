@@ -432,9 +432,9 @@ isAppUid(v: number): boolean
 // 创建ProcessManager实例
 let processManager = new process.ProcessManager();
 // uid通过process.uid获取
-let pres = process.uid;
+let uid = process.uid;
 // 判断uid是否属于当前应用程序
-let result = processManager.isAppUid(pres);
+let result = processManager.isAppUid(uid);
 console.info("result:", result); // result: true
 ```
 
@@ -466,8 +466,9 @@ getUidForName(v: string): number
 ```js
 // 创建ProcessManager实例
 let processManager = new process.ProcessManager();
-// 根据用户名获取uid
-let pres = processManager.getUidForName("tool");
+// 根据用户名获取uid，用户不存在时返回-1
+let uid = processManager.getUidForName("tool");
+console.info("uid:", uid);
 ```
 
 
@@ -501,7 +502,8 @@ let processManager = new process.ProcessManager();
 // 获取当前线程tid
 let tid = process.tid;
 // 根据tid获取线程优先级
-let pres = processManager.getThreadPriority(tid);
+let priority = processManager.getThreadPriority(tid);
+console.info("thread priority:", priority);
 ```
 
 
@@ -532,10 +534,11 @@ getSystemConfig(name: number): number
 ```js
 // 创建ProcessManager实例
 let processManager = new process.ProcessManager();
-// 定义系统配置参数
-let _SC_ARG_MAX = 0;
-// 获取系统配置信息
-let pres = processManager.getSystemConfig(_SC_ARG_MAX);
+// 定义系统配置参数名SC_ARG_MAX为0
+const SC_ARG_MAX = 0;
+// 获取系统配置信息，配置不存在时返回-1
+let argMax = processManager.getSystemConfig(SC_ARG_MAX);
+console.info("SC_ARG_MAX:", argMax);
 ```
 
 
@@ -566,8 +569,13 @@ getEnvironmentVar(name: string): string
 ```js
 // 创建ProcessManager实例
 let processManager = new process.ProcessManager();
-// 获取PATH环境变量的值
-let pres = processManager.getEnvironmentVar("PATH");
+// 获取PATH环境变量的值，不存在时返回undefined
+let pathValue: string | undefined = processManager.getEnvironmentVar("PATH");
+if (pathValue === undefined) {
+  console.error("PATH environment variable not found");
+} else {
+  console.info("PATH:", pathValue);
+}
 ```
 
 
@@ -626,7 +634,8 @@ kill(signal: number, pid: number): boolean
 // 创建ProcessManager实例
 let processManager = new process.ProcessManager();
 // 获取当前进程pid
-let pres = process.pid;
-// 发送信号28结束当前进程
-let result = processManager.kill(28, pres);
+let pid = process.pid;
+// 发送信号28结束当前进程（signal取值范围1~64）
+let result = processManager.kill(28, pid);
+console.info("kill result:", result);
 ```

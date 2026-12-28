@@ -13,7 +13,7 @@ status: active
 <!--Owner: @rchdlee-->
 <!--Designer: @dpy2650--->
 <!--Tester: @cyakee-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=ae1e982fd6cbace2266160aad3806dbc44dbc662 translatedAt=2026-12-07T07:40:04.951Z nl=1 -->
 
 ## Basic Concepts
