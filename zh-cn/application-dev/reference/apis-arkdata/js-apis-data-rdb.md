@@ -105,7 +105,6 @@ getRdbStore(context: Context, config: StoreConfig, version: number): Promise&lt;
 | ------------------------------------ | ------------------------------- |
 | Promise&lt;[RdbStore](#rdbstore)&gt; | Promise对象。返回RdbStore对象。 |
 
-
 ## data_rdb.deleteRdbStore
 
 deleteRdbStore(context: Context, name: string, callback: AsyncCallback&lt;void&gt;): void
@@ -1731,7 +1730,6 @@ rollBack():void
 回滚已经执行的SQL语句。
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
-
 
 ### setDistributedTables<sup>8+</sup>
 
