@@ -66,7 +66,7 @@ status: active
            .onClick(async () => {
              console.info(`DesktopLyric set start`);
              let context = this.getUIContext().getHostContext() as Context;
-             // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+             // 创建AVSession会话
              let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', 'audio');
    
              // 系统是否支持歌词组件

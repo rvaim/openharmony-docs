@@ -134,7 +134,7 @@ AVSession的接入开发请参考指南[应用接入AVSession场景介绍](avses
            let currentAVSession: avSession.AVSession | undefined = undefined;
            let tag = 'createNewSession';
            let context: Context = this.getUIContext().getHostContext() as Context;
-           // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+           // 创建AVSession会话
            avSession.createAVSession(context, tag, 'audio', (err: BusinessError, data: avSession.AVSession) => {
              if (err) {
                console.error(`CreateAVSession BusinessError: code: ${err.code}, message: ${err.message}`);

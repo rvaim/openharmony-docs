@@ -121,7 +121,7 @@ status: active
          Text(this.message)
            .onClick(async () => {
              let context = this.getUIContext().getHostContext() as Context;
-             // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+             // 创建AVSession会话
              let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', 'audio');
              // 播放器逻辑··· 引发媒体信息与播放状态的变更。
              // 设置必要的媒体信息。
@@ -182,7 +182,7 @@ status: active
                console.info(`SetAVQueueItems successfully`);
                // ...
              }).catch((err: BusinessError) => {
-               console.error(`Failed to set AVQueueItem, error code: ${err.code}, error message: ${err.message}`);
+               console.error(`Failed to set AVQueueItems, error code: ${err.code}, error message: ${err.message}`);
                // ...
              });
              // 设置媒体播放列表名称。
@@ -226,7 +226,7 @@ status: active
            .onClick(async () => {
              let context = this.getUIContext().getHostContext() as Context;
              let type: AVSessionManager.AVSessionType = 'audio';
-             // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+             // 创建AVSession会话
              let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
              let wantAgentInfo: wantAgent.WantAgentInfo = {
                wants: [
@@ -278,7 +278,7 @@ status: active
          Text(this.message)
            .onClick(async () => {
              let context = this.getUIContext().getHostContext() as Context;
-             // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+             // 创建AVSession会话
              let type: AVSessionManager.AVSessionType = 'audio';
              let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
              let eventName = 'dynamic_lyric';
@@ -322,7 +322,7 @@ status: active
          Text(this.message)
            .onClick(async () => {
              let context = this.getUIContext().getHostContext() as Context;
-             // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+             // 创建AVSession会话
              let type: AVSessionManager.AVSessionType = 'audio';
              let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
              await session.setExtras({ extra: 'This is my custom media packet' }).then(() => {
@@ -372,7 +372,7 @@ status: active
          Text(this.message)
            .onClick(async () => {
              let context = this.getUIContext().getHostContext() as Context;
-             // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+             // 创建AVSession会话
              let type: AVSessionManager.AVSessionType = 'audio';
              let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
              // ...
@@ -480,7 +480,7 @@ status: active
            .onClick(async () => {
              try {
                let context = this.getUIContext().getHostContext() as Context;
-               // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+               // 创建AVSession会话
                let type: AVSessionManager.AVSessionType = 'audio';
                let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
                // ...
@@ -542,7 +542,7 @@ status: active
            .onClick(async () => {
              try {
                let context = this.getUIContext().getHostContext() as Context;
-               // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+               // 创建AVSession会话
                let type: AVSessionManager.AVSessionType = 'audio';
                let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
    
@@ -593,7 +593,7 @@ status: active
          Text(this.message)
            .onClick(async () => {
              let context = this.getUIContext().getHostContext() as Context;
-             // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+             // 创建AVSession会话
              let type: AVSessionManager.AVSessionType = 'audio';
              let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
    
@@ -636,7 +636,7 @@ status: active
          Text(this.message)
            .onClick(async () => {
              let context = this.getUIContext().getHostContext() as Context;
-             // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+             // 创建AVSession会话
              let type: AVSessionManager.AVSessionType = 'audio';
              let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
              // 主动销毁已创建的session。

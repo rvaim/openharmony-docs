@@ -126,7 +126,7 @@ struct Index {
         .onClick(async () => {
           try {
             let context = this.getUIContext().getHostContext() as Context;
-            // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+            // 创建AVSession会话
             let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', 'audio');
             // 设置必要的媒体信息。
             let metadata: AVSessionManager.AVMetadata = {
@@ -189,7 +189,7 @@ struct Index {
       Text(this.message)
         .onClick(async () => {
           let context = this.getUIContext().getHostContext() as Context;
-          // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+          // 创建AVSession会话
           let type: AVSessionManager.AVSessionType = 'audio';
           let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
 
@@ -244,7 +244,7 @@ struct Index {
       Text(this.message)
         .onClick(async () => {
           let context = this.getUIContext().getHostContext() as Context;
-          // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+          // 创建AVSession会话
           let type: AVSessionManager.AVSessionType = 'audio';
           let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
 
@@ -338,7 +338,7 @@ struct Index {
       Text(this.message)
         .onClick(async () => {
           let context = this.getUIContext().getHostContext() as Context;
-          // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+          // 创建AVSession会话
           let type: AVSessionManager.AVSessionType = 'audio';
           let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
 
@@ -393,7 +393,7 @@ struct Index {
       Text(this.message)
         .onClick(async () => {
           let context = this.getUIContext().getHostContext() as Context;
-          // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+          // 创建AVSession会话
           let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', 'audio');
 
           // 播放器逻辑··· 引发媒体信息与播放状态的变更。
@@ -478,7 +478,7 @@ struct Index {
       Text(this.message)
         .onClick(async () => {
           let context = this.getUIContext().getHostContext() as Context;
-          // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+          // 创建AVSession会话
           let type: AVSessionManager.AVSessionType = 'audio';
           let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
 
@@ -542,7 +542,7 @@ struct Index {
         Text(this.message)
           .onClick(async () => {
             let context = this.getUIContext().getHostContext() as Context;
-            // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+            // 创建AVSession会话
             let type: AVSessionManager.AVSessionType = 'audio';
             let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
             // ...
@@ -604,7 +604,7 @@ struct Index {
       Text(this.message)
         .onClick(async () => {
           let context = this.getUIContext().getHostContext() as Context;
-          // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+          // 创建AVSession会话
           let type: AVSessionManager.AVSessionType = 'audio';
           let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
           // ...
@@ -663,7 +663,7 @@ struct Index {
       Text(this.message)
         .onClick(async () => {
           let context = this.getUIContext().getHostContext() as Context;
-          // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+          // 创建AVSession会话
           let type: AVSessionManager.AVSessionType = 'audio';
           let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
           // ...
@@ -727,7 +727,7 @@ struct Index {
       Text(this.message)
         .onClick(async () => {
           let context = this.getUIContext().getHostContext() as Context;
-          // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+          // 创建AVSession会话
           let type: AVSessionManager.AVSessionType = 'audio';
           let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
           // ...
