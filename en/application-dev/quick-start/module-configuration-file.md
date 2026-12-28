@@ -1018,7 +1018,7 @@ Example of the **dependencies** structure:
 
 ## proxyData
 
-The **proxyDatas** tag provides the list of data proxies provided by the module. It can be configured only for entry and feature modules.
+The **proxyData** tag provides the list of data proxies provided by the module. It can be configured only for entry and feature modules.
 
 **Table 21** proxyData
 | Name   | Description                          | Data Type| Optional|

@@ -4,7 +4,7 @@
 <!--Owner: @yixiaoff-->
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 该模块提供相册管理模块能力，包括创建相册以及访问、修改相册中的媒体数据信息等。
 
@@ -4888,7 +4888,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
     let capability : photoAccessHelper.LivePhoto4dCapability = await phAccessHelper.getLivePhoto4dCapability(bundleName);
     console.info(`getLivePhoto4dCapability isGlobalActive: ${capability.isGlobalActive}, supportedLivePhoto4d: ${capability.supportedLivePhoto4d}`);
   } catch (error) {
-    console.error(`failed to getLivePhoto4dCapability error: ${err.code}, ${err.message}`);
+    console.error(`failed to getLivePhoto4dCapability error: ${error.code}, ${error.message}`);
   }
 }
 ```

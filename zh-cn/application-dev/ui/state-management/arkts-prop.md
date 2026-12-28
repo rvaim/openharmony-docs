@@ -135,11 +135,11 @@
 - 除了\@State，数据源也可以用\@Link或\@Prop装饰，对\@Prop的同步机制是相同的。
 - 数据源和\@Prop装饰的变量的类型需要相同。
 
-- 当装饰的对象是Date时，可以观察到Date整体的赋值，同时可通过调用Date的接口`setFullYear`, `setMonth`, `setDate`, `setHours`, `setMinutes`, `setSeconds`, `setMilliseconds`, `setTime`, `setUTCFullYear`, `setUTCMonth`, `setUTCDate`, `setUTCHours`, `setUTCMinutes`, `setUTCSeconds`, `setUTCMilliseconds` 更新Date的属性，详见[装饰Date类型变量](#装饰date类型变量)。
+- 当装饰的对象是Date时，可以观察到Date整体的赋值，同时可通过调用Date的接口`setFullYear()`, `setMonth()`, `setDate()`, `setHours()`, `setMinutes()`, `setSeconds()`, `setMilliseconds()`, `setTime()`, `setUTCFullYear()`, `setUTCMonth()`, `setUTCDate()`, `setUTCHours()`, `setUTCMinutes()`, `setUTCSeconds()`, `setUTCMilliseconds()` 更新Date的属性，详见[装饰Date类型变量](#装饰date类型变量)。
 
-- 当装饰的变量是Map时，可以观察到Map整体的赋值，同时可通过调用Map的接口`set`, `clear`, `delete` 更新Map的值。详见[装饰Map类型变量](#装饰map类型变量)。
+- 当装饰的变量是Map时，可以观察到Map整体的赋值，同时可通过调用Map的接口`set()`, `clear()`, `delete()` 更新Map的值。详见[装饰Map类型变量](#装饰map类型变量)。
 
-- 当装饰的变量是Set时，可以观察到Set整体的赋值，同时可通过调用Set的接口`add`, `clear`, `delete` 更新Set的值。详见[装饰Set类型变量](#装饰set类型变量)。
+- 当装饰的变量是Set时，可以观察到Set整体的赋值，同时可通过调用Set的接口`add()`, `clear()`, `delete()` 更新Set的值。详见[装饰Set类型变量](#装饰set类型变量)。
 
 ### 框架行为
 
@@ -382,7 +382,7 @@ struct Index {
 
 如果点击界面上的“1”六次，“2”五次、“3”四次，将所有变量的本地取值都变为“7”。
 
-```
+```txt
 7
 7
 7
@@ -394,7 +394,7 @@ struct Index {
 
 点击replace entire arr后，屏幕将显示以下信息。
 
-```
+```txt
 3
 4
 5

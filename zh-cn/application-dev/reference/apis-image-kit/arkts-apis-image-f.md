@@ -4,7 +4,7 @@
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 本模块提供图像处理相关功能，包括创建PixelMap、Picture、ImageSource、ImagePacker、ImageReceiver等图像对象，支持图像解码、编码、像素数据操作、图像变换等能力，适用于图像编辑、图像处理、相机预览截帧等场景。
 
@@ -523,10 +523,6 @@ function createPixelMapSync() {
   };
   try {
     let pixelMap: image.PixelMap = image.createPixelMapSync(color, opts);
-    if (pixelMap == undefined) {
-      console.error(`Failed to create the PixelMap.`);
-      return;
-    }
     console.info('Succeeded in creating the PixelMap.');
   } catch (error) {
     const err = error as BusinessError;
@@ -577,10 +573,6 @@ function createPixelMapSync() {
   let opts: image.InitializationOptions = { editable: true, pixelFormat: image.PixelMapFormat.RGBA_1010102, size: { height: 4, width: 6 } };
   try {
     let pixelMap: image.PixelMap = image.createPixelMapSync(opts);
-    if (pixelMap == undefined) {
-      console.error(`Failed to create the PixelMap.`);
-      return;
-    }
     console.info('Succeeded in creating the PixelMap.');
   } catch (error) {
     const err = error as BusinessError;
@@ -623,8 +615,6 @@ createPixelMapUsingAllocator(colors: ArrayBuffer, param: InitializationOptions, 
 | 错误码ID | 错误信息 |
 | ------- | --------------------------------------------|
 |  7600201    | Unsupported operation. |
-|  7600301    | Memory alloc failed. |
-|  7600302    | Memory copy failed. |
 
 **示例：**
 
@@ -681,8 +671,6 @@ createPixelMapUsingAllocatorSync(colors: ArrayBuffer, param: InitializationOptio
 | 错误码ID | 错误信息 |
 | ------- | --------------------------------------------|
 |  7600201    | Unsupported operation. |
-|  7600301    | Memory alloc failed. |
-|  7600302    | Memory copy failed. |
 
 **示例：**
 
@@ -699,10 +687,6 @@ function createPixelMapUsingAllocatorSync() {
   };
   try {
     let pixelMap: image.PixelMap = image.createPixelMapUsingAllocatorSync(color, opts, image.AllocatorType.DMA);
-    if (pixelMap == undefined) {
-      console.error(`Failed to create the PixelMap.`);
-      return;
-    }
     console.info('Succeeded in creating the PixelMap.');
   } catch (error) {
     const err = error as BusinessError;
@@ -744,7 +728,6 @@ createPixelMapUsingAllocatorSync(param: InitializationOptions, allocatorType?: A
 | 错误码ID | 错误信息 |
 | -------- | --------------------------------------------|
 | 7600201  | Unsupported operation. |
-| 7600301  | Memory alloc failed. |
 
 **示例：**
 
@@ -755,10 +738,6 @@ function createPixelMapUsingAllocatorSync() {
   let opts: image.InitializationOptions = { editable: true, pixelFormat: image.PixelMapFormat.BGRA_8888, size: { height: 4, width: 6 } };
   try {
     let pixelMap: image.PixelMap = image.createPixelMapUsingAllocatorSync(opts, image.AllocatorType.DMA);
-    if (pixelMap == undefined) {
-      console.error(`Failed to create the PixelMap.`);
-      return;
-    }
     console.info('Succeeded in creating the PixelMap.');
   } catch (error) {
     const err = error as BusinessError;
@@ -1811,7 +1790,7 @@ getImageSourceSupportedFormats(): string[]
 **示例：**
 
 ```ts
-async function GetImageSourceSupportedFormats() {
+async function getImageSourceSupportedFormats() {
     let formats = image.getImageSourceSupportedFormats();
     console.info('formats:', formats);
 }

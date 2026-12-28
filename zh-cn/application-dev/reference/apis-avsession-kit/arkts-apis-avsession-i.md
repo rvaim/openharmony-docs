@@ -4,7 +4,7 @@
 <!--Owner: @gcw_7KSyM10J; @devil_red-->
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 > **说明：**
 >
@@ -233,6 +233,23 @@
 | sessionType         | [AVSessionType](arkts-apis-avsession-t.md#avsessiontype10)  | 否 | 是  | 会话类型，默认值为audio。<br>当前仅支持的会话类型有audio和video。如果传入voice_call或video_call，将默认按照传入audio处理。<br>**原子化服务API：** 从API version 14开始，该接口支持在原子化服务中使用。            |
 | pickerStyle<sup>22+</sup> |[AVCastPickerStyle](js-apis-avCastPickerParam.md#avcastpickerstyle12) | 否 | 是 | 设置组件样式。<br>Wearable设备上无需配置该属性，拉起的设备列表以全屏显示。|
 | menuPosition<sup>22+</sup>  |[MenuPosition](#menuposition22) | 否 | 是  | 当pickerStyle设置为STYLE_MENU时，可以设置弹出菜单的位置。|
+
+## AVCastPickerStateWithId
+
+AVCastPicker状态变化相关属性。此处的AVCastPicker指通过[AVCastPickerHelper](arkts-apis-avsession-AVCastPickerHelper.md)创建的投播半模态窗口。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.AVSession.AVCast
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+| 名称   | 类型   | 只读 | 可选 | 说明               |
+| ------ | ------ | ---- | ---- | ------------------ |
+| id     | number | 否   | 否   | AVCastPicker的唯一标识。 |
+| state  | [AVCastPickerState](js-apis-avCastPickerParam.md#avcastpickerstate) | 否 | 否 | AVCastPicker半模态窗口状态。 |
 
 ## AudioCapabilities<sup>20+</sup>
 

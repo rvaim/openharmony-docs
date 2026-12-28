@@ -123,6 +123,7 @@ ohos-window move-window [options]
 | ERR_NO_PERMISSION | 权限校验失败。 | 检查是否配置[ohos.permission.CONTROL_DEVICE](../security/AccessToken/restricted-permissions.md#ohospermissioncontrol_device)权限。 |
 | ERR_DEVICE_NOT_SUPPORT | 设备不支持。 | 检查当前设备类型。 |
 | ERR_IPC_FAILED | IPC通信或服务连接失败。 | 请重试。 |
+| ERR_WINDOW_NOT_FOUND | 指定windowId的窗口不存在或已销毁。 | 可通过[list-windows](#list-windows)命令查询可用窗口的windowId。 |
 
 ### 示例代码
 
@@ -188,6 +189,7 @@ ohos-window resize-window [options]
 | ERR_NO_PERMISSION | 权限校验失败。 | 检查是否配置[ohos.permission.CONTROL_DEVICE](../security/AccessToken/restricted-permissions.md#ohospermissioncontrol_device)权限。 |
 | ERR_DEVICE_NOT_SUPPORT | 设备不支持。 | 检查当前设备类型。 |
 | ERR_IPC_FAILED | IPC通信或服务连接失败。 | 请重试。 |
+| ERR_WINDOW_NOT_FOUND | 指定windowId的窗口不存在或已销毁。 | 可通过[list-windows](#list-windows)命令查询可用窗口的windowId。 |
 
 ### 示例代码
 

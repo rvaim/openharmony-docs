@@ -162,7 +162,7 @@ nodeAPI->unregisterNodeEventReceiver();
            }
            nativeModule_->removeNodeEventReceiver(handle_, ArkUINode::NodeEventReceiver);
        }
-       // Set the node brightness.
+       // Set the node width.
        void SetWidth(float width)
        {
            if (!handle_) {

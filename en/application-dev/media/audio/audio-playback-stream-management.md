@@ -11,7 +11,7 @@ status: active
 <!--Owner: @boxwall-->
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=0ba61e5962f465306755fdc6d3a71e48b7261a23 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 An audio playback application must notice audio stream state changes and perform corresponding operations. For example, when detecting that an audio stream is being played or paused, the application must change the UI display of the **Play** button.

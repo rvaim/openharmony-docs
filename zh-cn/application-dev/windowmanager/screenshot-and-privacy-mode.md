@@ -27,7 +27,7 @@
 
 - 当未调用相关接口设置隐私模式时，窗口默认不开启隐私模式，可以被截屏或录屏。
 
-- 当隐私窗口处于前台时，此时在投屏、录屏等[虚拟屏](../displaymanager/display-terminology.md#虚拟屏)显示场景下，系统会对隐私内容进行保护，隐私窗口显示黑色或隐私窗口所在屏幕显示黑色； 当主窗或子窗为隐私窗口时，退后台在多任务卡片中显示为白色蒙层或模糊蒙层。针对隐私窗口进行截图（屏幕截图和窗口截图）的表现如下：
+- 当隐私窗口处于前台时，此时在投屏、录屏等[虚拟屏](../displaymanager/display-terminology.md#virtual-screen虚拟屏)显示场景下，系统会对隐私内容进行保护，隐私窗口显示黑色或隐私窗口所在屏幕显示黑色； 当主窗或子窗为隐私窗口时，退后台在多任务卡片中显示为白色蒙层或模糊蒙层。针对隐私窗口进行截图（屏幕截图和窗口截图）的表现如下：
 
   - 通过[snapshot()](../reference/apis-arkui/arkts-apis-window-Window.md#snapshot9-1)/[snapshotSync()](../reference/apis-arkui/arkts-apis-window-Window.md#snapshotsync20)接口获取到的窗口截图结果为白屏。
 
@@ -41,7 +41,7 @@
 
 ### 设置隐私模式
 
-可以使用[setWindowPrivacyMode()](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowprivacymode9-1)接口设置窗口是否隐私模式。
+可以使用[setWindowPrivacyMode()](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowprivacymode9-1)接口设置窗口是否为隐私模式。
 
 对于需要防截屏/录屏/投屏的页面，通常是在进入到该页面时就调用[setWindowPrivacyMode()](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowprivacymode9-1)接口传入true设置为隐私模式；当页面隐藏、销毁，或切换到其他非隐私页面时，应该在对应生命周期中调用[setWindowPrivacyMode()](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowprivacymode9-1)接口传入false取消隐私模式。
 

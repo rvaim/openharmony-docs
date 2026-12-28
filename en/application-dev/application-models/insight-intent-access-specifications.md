@@ -509,11 +509,11 @@ Provides mobile phone top-up services. It supports recharge operations via phone
 | code   | number | Yes  | Result code. The value **0** indicates success while other values indicate failure. Customization is supported.| 0 |
 | result | object | Yes  | Result list object. If the result list is empty, an empty value is returned.| -       |
 
-### Obtaining Dinning Numbers
+### Obtaining Dining Numbers
 
 Retrieves available table numbers from a restaurant's reservation or queuing system. Table numbers can be filtered by party size and table type, helping users quickly find suitable dining spots.
 
-**Intent name**: GetDinningNumber
+**Intent name**: GetDiningNumber
 
 **Since**: 1.0.1
 
@@ -531,11 +531,11 @@ Retrieves available table numbers from a restaurant's reservation or queuing sys
 | code | number | Yes | Result code. The value **0** indicates success while other values indicate failure. Customization is supported.          | 0 |
 | result | object | Yes | Result list object. If the result list is empty, an empty value is returned.| {"items": [{"tableNumber": "A12", "tableType": 3, "capacity": 6}]} |
 
-### Reserving Dinning Tables
+### Reserving Dining Tables
 
 Reserves a dining table in a restaurant system for a specified date and time. Tables can be filtered by party size, table type, date, and time slot to meet personalized dining needs.
 
-**Intent name**: ReserveDinningTable
+**Intent name**: ReserveDiningTable
 
 **Since**: 1.0.1
 

@@ -1807,7 +1807,7 @@ Bundle manager service exception.
 
 **错误信息**
 
-The cache cleaning task is in progress, Please try again later.
+The cache cleaning task is in progress. Please try again later.
 
 **错误描述**
 

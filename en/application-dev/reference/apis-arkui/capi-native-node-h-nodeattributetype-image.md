@@ -5,7 +5,7 @@
 <!--Designer: @weixin_52725220-->
 <!--Tester: @xiong0104-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=4eb2d29a5d3b0d7fc081ea957fadbb3dc1266fcc translatedAt=2026-11-18T08:46:47.608Z pushedAt=2026-11-19T02:16:22.781Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b8785affc0a2ce58da178c9830861ca2385026fe translatedAt=2026-12-16T08:53:52.257Z pushedAt=2026-12-18T02:56:52.113Z nl=1 -->
 
 ```c
 enum ArkUI_NodeAttributeType
@@ -431,7 +431,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 NODE_IMAGE_COPY_OPTION = 4016
 ```
 
-Image copy mode. This attribute can be set, reset, and obtained as required through APIs.<br>
+Whether the image can be copied. When this attribute is set to a value other than **ARKUI_COPY_OPTIONS_NONE**, the image can be copied by long press, right-click, or the shortcut key combination 'CTRL+C'. SVG images do not support copying. When the parameter type of the component is [AnimatedDrawableDescriptor()](js-apis-arkui-drawableDescriptor.md#animateddrawabledescriptor12), setting this attribute does not take effect. This attribute can be set, reset, and obtained as required through APIs.<br>
 The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md) parameter for setting the attribute and the format of the return value **ArkUI_AttributeItem** are as follows.<br>
 
 **Since**: 21
@@ -441,13 +441,13 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 
 | Name| Description|
 | -- | -- |
-| .value[0].i32 | Image copy mode, specified using the [ArkUI_CopyOptions](capi-native-type-h.md#arkui_copyoptions) enum. The default value is **ARKUI_COPY_OPTIONS_NONE**.|
+| .value[0].i32 | Whether the image can be copied, specified using the [ArkUI_CopyOptions](capi-native-type-h.md#arkui_copyoptions) enum. The default value is **ARKUI_COPY_OPTIONS_NONE**. |
 
 **Returns**
 
 | Type| Description|
 | -- | -- |
-| .value[0].i32 | Image copy mode, specified using the [ArkUI_CopyOptions](capi-native-type-h.md#arkui_copyoptions) enum.|
+| .value[0].i32 | Whether the image can be copied. For details, see [ArkUI_CopyOptions](capi-native-type-h.md#arkui_copyoptions). |
 
 ## NODE_IMAGE_ENABLE_ANALYZER
 

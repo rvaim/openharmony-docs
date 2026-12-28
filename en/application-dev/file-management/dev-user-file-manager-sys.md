@@ -85,9 +85,9 @@ For details about the APIs for developing the user file manager, see [User File 
 
 4. View directories.
 
-   In the user file access framework, **FileInfo** indicates basic information about a file or folder. You can use **listfile()** to obtain a **FileIterator** object that traverses all files (folders) of the next level or use **scanfile()** to obtain a **FileIterator** object that meets the specified conditions.
+   In the user file access framework, **FileInfo** indicates basic information about a file or folder. You can use **listFile()** to obtain a **FileIterator** object that traverses all files (folders) of the next level or use **scanFile()** to obtain a **FileIterator** object that meets the specified conditions.
 
-    Currently, **listfile()** and **scanfile()** can be called by the **RootInfo** object to traverse the next-level files or filter the entire directory tree. In addition, **listfile()** and **scanfile()** can be called by the **FileInfo** object to traverse the next-level files or filter the specified directories.
+    Currently, **listFile()** and **scanFile()** can be called by the **RootInfo** object to traverse the next-level files or filter the entire directory tree. In addition, **listFile()** and **scanFile()** can be called by the **FileInfo** object to traverse the next-level files or filter the specified directories.
 
    ```ts
    import { BusinessError } from '@kit.BasicServicesKit';

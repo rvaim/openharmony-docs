@@ -105,7 +105,7 @@ This document provides API sample code. For details about how to create a projec
 
 2. Support opening the selected DLP file in-app.
 
-    Prerequisites for using This API: The DLP credential server has been connected.
+    Prerequisites for using this API: The DLP credential server has been connected.
 
     The application can support selecting a DLP file from the recently opened list or the file picker and opening it. Adapt the application as follows:
 

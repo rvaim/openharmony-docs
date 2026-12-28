@@ -5,7 +5,7 @@
 <!--Designer: @hehongyang3-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=b62162dbe464b6928edba760a9e4ada3c72925db translatedAt=2026-12-14T03:19:00.065Z pushedAt=2026-12-14T06:52:47.820Z nl=1 -->
+<!-- md-trans-meta sourceCommit=ae6414ce167b0444c1c3c956fa30f15d4ff3e19b translatedAt=2026-12-21T09:46:31.142Z pushedAt=2026-12-22T07:27:53.492Z nl=1 -->
 
 The **Shape** module provides multiple shape definitions such as **CircleShape**, **EllipseShape**, **PathShape**, **RectShape**, and **AnimatableRectShape**, which can be passed to the [clipShape](arkui-ts/ts-universal-attributes-sharp-clipping.md#clipshape12) and [maskShape](arkui-ts/ts-universal-attributes-sharp-clipping.md#maskshape12) APIs to clip and mask components. It is suitable for scenarios where components need to be clipped into specific shapes such as circles, ellipses, or rectangles, or where visual effects are achieved through shape masking, such as avatar clipping and icon masking. Among them, **AnimatableRectShape** supports animating its width, height, and corner radius through [animateTo](arkts-apis-uicontext-uicontext.md#animateto) or [animation](arkui-ts/ts-animatorproperty.md#animation).
 
@@ -264,7 +264,7 @@ constructor(options?: RectShapeOptions \| RoundRectShapeOptions)
 Creates an **AnimatableRectShape** object.
 
 > **NOTE**
-> - In the constructor parameters, **RectShapeOptions.radius**, **RoundRectShapeOptions.radiusWidth**, and **RoundRectShapeOptions.radiusHeight** correspond to the same properties set by the [radius()](#radius), [radiusWidth()](#radiuswidth), and [radiusHeight()](#radiusheight) APIs, respectively. The values set by the **radius()**, **radiusWidth()**, and **radiusHeight()** APIs take precedence and override the corresponding property values set in the constructor.
+> - In the constructor parameters, **RectShapeOptions.radius**, **RoundRectShapeOptions.radiusWidth**, and **RoundRectShapeOptions.radiusHeight** correspond to the same properties set by the [radius()](#radius-1), [radiusWidth()](#radiuswidth-1), and [radiusHeight()](#radiusheight-1) APIs, respectively. The values set by the **radius()**, **radiusWidth()**, and **radiusHeight()** APIs take precedence and override the corresponding property values set in the constructor.
 
 **Since**: 26.1.0
 
@@ -377,7 +377,7 @@ Sets the radius height of the rectangle border corners.
 
 radius(radius: number | string | Array\<number &nbsp;\|&nbsp; string\>): AnimatableRectShape
 
-Sets the corner radius of the rectangle shape. After the setting, the arc width and height of each corner are equal (circular arc). Unlike [radiusWidth()](#radiuswidth)/[radiusHeight()](#radiusheight), which set the arc width and height separately (allowing elliptical arcs), **radius()** can specify the corner radius values of the four corners separately through an array. Use **radius()** when circular corners are required, and use [radiusWidth()](#radiuswidth) and [radiusHeight()](#radiusheight) when elliptical corners are required.
+Sets the corner radius of the rectangle shape. After the setting, the arc width and height of each corner are equal (circular arc). Unlike [radiusWidth()](#radiuswidth-1)/[radiusHeight()](#radiusheight-1), which set the arc width and height separately (allowing elliptical arcs), **radius()** can specify the corner radius values of the four corners separately through an array. Use **radius()** when circular corners are required, and use [radiusWidth()](#radiuswidth-1) and [radiusHeight()](#radiusheight-1) when elliptical corners are required.
 
 **Since**: 26.1.0
 

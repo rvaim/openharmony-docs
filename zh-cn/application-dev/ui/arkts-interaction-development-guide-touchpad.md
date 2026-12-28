@@ -45,7 +45,7 @@
 
 触点阶段遵循BEGIN → MOVE → END/CANCEL的生命周期：手指接触触控板时上报BEGIN，移动时持续上报MOVE，抬起时上报END，事件被打断（如被系统手势接管）时上报CANCEL。通过判断changedContact.phase可区分手势的按下、移动、抬起阶段。
 
-如果需要拦截触控板事件的命中测试，可通过[onTouchPadEventIntercept](../reference/apis-arkui/arkui-ts/ts-universal-events-touchpad.md#ontouchpadeventintercept)接口设置自定义拦截回调，通过返回的[HitTestMode](../reference/apis-arkui/arkui-ts/ts-appendix-enums.md#hittestmode9)，判断组件在触控板事件链中的命中测试行为。
+如果需要拦截触控板事件的命中测试，可通过[onTouchPadEventIntercept](../reference/apis-arkui/arkui-ts/ts-universal-events-touchpad.md#ontouchpadeventintercept)接口设置自定义拦截回调，通过返回的[HitTestMode](../reference/apis-arkui/arkui-ts/ts-appendix-enums.md#hittestmode9)，决定组件在触控板事件链中的命中测试行为。
 
 以下示例演示了启用触控板原始事件上报，并基于双指触点数据实现自定义手势跟随：双指滑动驱动组件平移、双指张开/捏合驱动组件缩放，抬手后动画还原至原位。
 
@@ -62,7 +62,7 @@ import { UIContext, display } from '@kit.ArkUI';
 @Component
 struct TouchPadEventActualApplication {
   @State info: string = '操作提示\n' +
-    '1. 点击Enable后，触控板双指悬于粉色区域操作\n' +
+    '1. 点击Enable后，将光标移到粉色区域，在触控板上双指操作\n' +
     '2. 双指滑动：组件跟随平移\n' +
     '3. 双指张开/捏合：组件放大/缩小\n' +
     '4. 抬手：组件动画还原至原位';
@@ -259,7 +259,7 @@ struct TouchPadEventActualApplication {
 
 上面的示例中，点击Enable按钮调用UIContext.enableTouchPadEvent(true)启用上报，在childStack组件上绑定onTouchPadEvent接收事件。回调处理流程如下：
 
-1. 阶段判断：通过event.changedContact.phase区分手势阶段。当阶段为END或CANCEL（抬手）时，通过[animateTo](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#animateto)动画将组件还原至原位与初始缩放。
+1. 阶段判断：通过event.changedContact.phase区分手势阶段。当阶段为END或CANCEL（结束或取消）时，通过[animateTo](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#animateto)动画将组件还原至原位与初始缩放。
 2. 双指识别：通过event.contacts获取全部触点，当触点数大于等于2时，取前两个触点计算手势。`positionX/positionY`为触控板百分比坐标，取值范围[0, 1]，示例中按屏幕实际尺寸换算为vp位移。
 3. 平移跟随：计算两指中点相对上一帧的位移（`midX/midY`差值），乘以屏幕增益后累加到组件的translate偏移量上，实现双指滑动驱动组件平移。
 4. 缩放跟随：计算两指间距相对上一帧的比例（ratio），累乘到组件的scale上，实现双指张开放大、捏合缩小，并限制缩放范围在[0.3, 3.0]。

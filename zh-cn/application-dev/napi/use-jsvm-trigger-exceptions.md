@@ -17,7 +17,7 @@ status: active
 
 ## 简介
 
-从API版本18开始，支持通过[OH_JSVM_SetHandlerForOOMError](../reference/common/capi-jsvm-h.md#oh_jsvm_sethandlerforoomerror)、[OH_JSVM_SetHandlerForFatalError](../reference/common/capi-jsvm-h.md#oh_jsvm_sethandlerforfatalerror)、[OH_JSVM_SetHandlerForPromiseReject](../reference/common/capi-jsvm-h.md#oh_jsvm_sethandlerforpromisereject)为虚拟机设置内存溢出（Out of Memory，OOM）、致命错误与未捕获Promise拒绝的定制化处理函数，帮助开发者管理运行时错误和异常。
+从API版本18开始，支持通过[OH_JSVM_SetHandlerForOOMError()](../reference/common/capi-jsvm-h.md#oh_jsvm_sethandlerforoomerror)、[OH_JSVM_SetHandlerForFatalError()](../reference/common/capi-jsvm-h.md#oh_jsvm_sethandlerforfatalerror)、[OH_JSVM_SetHandlerForPromiseReject()](../reference/common/capi-jsvm-h.md#oh_jsvm_sethandlerforpromisereject)为虚拟机设置内存溢出（Out of Memory，OOM）、致命错误与未捕获Promise拒绝的定制化处理函数，帮助开发者管理运行时错误和异常。
 
 ## 基本概念
 
@@ -39,52 +39,52 @@ status: active
 
 JSVM-API接口开发流程参考[使用JSVM-API实现JS与C/C++语言交互开发流程](use-jsvm-process.md)，本文仅对接口对应C++相关代码进行展示。
 
-### OH_JSVM_SetHandlerForOOMError
+### OH_JSVM_SetHandlerForOOMError()
 
-通过OH_JSVM_SetHandlerForOOMError，用户可以设置处理OOM Error的函数。当多次调用这个API进行函数设置时，仅最后一次设置会生效。当用户传入的设置函数为NULL时，则表示取消之前设置的处理函数。
+通过OH_JSVM_SetHandlerForOOMError()，用户可以设置处理OOM Error的函数。当多次调用这个API进行函数设置时，仅最后一次设置会生效。当用户传入的设置函数为NULL时，则表示取消之前设置的处理函数。
 
 **cpp部分代码：**
 
-```cpp
+<!-- @[oh_jsvm_set_handler_for_oom_error](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/UsageInstructionsTwo/oomerror/src/main/cpp/hello.cpp) -->
+
+``` C++
 #include <csetjmp>
 #include <vector>
 
-static jmp_buf buf;
-static bool oomHandlerFinished = false;
+static constexpr int OOM_LOOP_COUNT = 1000;
+static constexpr size_t LARGE_ARRAY_LEN = 0xffffff;
+static jmp_buf g_buf;
+static bool g_oomHandlerFinished = false;
 
-void OnOOMError(const char *location, const char *detail, bool isHeapOOM)
+static void OnOOMError(const char *location, const char *detail, bool isHeapOOM)
 {
-    oomHandlerFinished = true;
-    longjmp(buf, 1);
+    g_oomHandlerFinished = true;
+    longjmp(g_buf, 1);
 }
 
 static JSVM_Value TriggerOOMError(JSVM_Env env, JSVM_CallbackInfo info)
 {
-    oomHandlerFinished = false;
+    g_oomHandlerFinished = false;
     JSVM_VM vm;
     JSVM_CALL(OH_JSVM_GetVM(env, &vm));
-    // 设置OOM Error处理函数
     JSVM_CALL(OH_JSVM_SetHandlerForOOMError(vm, OnOOMError));
     bool oomed = false;
-    setjmp(buf);
+    setjmp(g_buf);
     if (!oomed) {
         oomed = true;
-        // 触发OOM
         std::vector<JSVM_Value> arrayVec;
-        int loopCount = 1000;
-        for (int i = 0; i < loopCount; i++) {
+        for (int i = 0; i < OOM_LOOP_COUNT; i++) {
             JSVM_Value array;
-            JSVM_CALL(OH_JSVM_CreateArrayWithLength(env, 0xffffff, &array));
+            JSVM_CALL(OH_JSVM_CreateArrayWithLength(env, LARGE_ARRAY_LEN, &array));
             arrayVec.push_back(array);
         }
     }
-    if (oomHandlerFinished) {
+    if (g_oomHandlerFinished) {
         OH_LOG_INFO(LOG_APP, "JSVM Trigger OOM Error: success");
     } else {
         OH_LOG_ERROR(LOG_APP, "JSVM Trigger OOM Error: failed");
     }
-    // 取消对OOM Error处理函数的设置
-    JSVM_CALL(OH_JSVM_SetHandlerForOOMError(vm, NULL));
+    JSVM_CALL(OH_JSVM_SetHandlerForOOMError(vm, nullptr));
     JSVM_Value checked;
     OH_JSVM_GetBoolean(env, true, &checked);
     return checked;
@@ -93,11 +93,10 @@ static JSVM_Value TriggerOOMError(JSVM_Env env, JSVM_CallbackInfo info)
 static JSVM_CallbackStruct param[] = {
     {.data = nullptr, .callback = TriggerOOMError},
 };
-static JSVM_CallbackStruct *method = param;
-
 static JSVM_PropertyDescriptor descriptor[] = {
-    {"triggerOOMError", nullptr, method++, nullptr, nullptr, nullptr, JSVM_DEFAULT},
+    {"triggerOOMError", nullptr, &param[0], nullptr, nullptr, nullptr, JSVM_DEFAULT},
 };
+const char *SRC_CALL_NATIVE = R"JS(triggerOOMError();)JS";
 ```
 
 **样例测试JS**
@@ -114,51 +113,53 @@ const char *srcCallNative = R"JS(triggerOOMError();)JS";
 JSVM Trigger OOM Error: success
 ```
 
-### OH_JSVM_SetHandlerForFatalError
+### OH_JSVM_SetHandlerForFatalError()
 
-通过OH_JSVM_SetHandlerForFatalError，用户可以设置处理Fatal Error的函数。当多次调用这个API进行函数设置时，仅最后一次设置会生效。当用户传入的设置函数为NULL时，则表示取消之前设置的处理函数。
+通过OH_JSVM_SetHandlerForFatalError()，用户可以设置处理Fatal Error的函数。当多次调用这个API进行函数设置时，仅最后一次设置会生效。当用户传入的设置函数为NULL时，则表示取消之前设置的处理函数。
 
 **cpp部分代码：**
 
-```cpp
+<!-- @[oh_jsvm_set_handler_for_fatal_error](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/UsageInstructionsTwo/fatalerror/src/main/cpp/hello.cpp) -->
+
+``` C++
 #include <csetjmp>
 #include <vector>
 
-static jmp_buf buf;
-static bool fatalHandlerFinished = false;
-void OnFatalError(const char *location, const char *message)
+static constexpr int FATAL_LOOP_COUNT = 1000;
+static constexpr size_t LARGE_ARRAY_LEN = 0xffffff;
+static jmp_buf g_buf;
+static bool g_fatalHandlerFinished = false;
+
+static void OnFatalError(const char *location, const char *message)
 {
-    fatalHandlerFinished = true;
-    OH_LOG_INFO(LOG_APP, "Run in 106");
-    longjmp(buf, 1);
+    g_fatalHandlerFinished = true;
+    OH_LOG_INFO(LOG_APP, "Run in OnFatalError");
+    longjmp(g_buf, 1);
 }
 
 static JSVM_Value TriggerFatalError(JSVM_Env env, JSVM_CallbackInfo info)
 {
-    fatalHandlerFinished = false;
+    g_fatalHandlerFinished = false;
     JSVM_VM vm;
     JSVM_CALL(OH_JSVM_GetVM(env, &vm));
-    // 设置Fatal Error处理函数
     JSVM_CALL(OH_JSVM_SetHandlerForFatalError(vm, OnFatalError));
     bool fataled = false;
-    setjmp(buf);
+    setjmp(g_buf);
     if (!fataled) {
         fataled = true;
         std::vector<JSVM_Value> arrayVec;
-        int loopCount = 1000;
-        for (int i = 0; i < loopCount; i++) {
+        for (int i = 0; i < FATAL_LOOP_COUNT; i++) {
             JSVM_Value array;
-            JSVM_CALL(OH_JSVM_CreateArrayWithLength(env, 0xffffff, &array));
+            JSVM_CALL(OH_JSVM_CreateArrayWithLength(env, LARGE_ARRAY_LEN, &array));
             arrayVec.push_back(array);
         }
     }
-    if (fatalHandlerFinished) {
+    if (g_fatalHandlerFinished) {
         OH_LOG_INFO(LOG_APP, "JSVM Trigger Fatal Error: success");
     } else {
         OH_LOG_ERROR(LOG_APP, "JSVM Trigger Fatal Error: failed");
     }
-    // 取消对Fatal Error处理函数的设置
-    JSVM_CALL(OH_JSVM_SetHandlerForFatalError(vm, NULL));
+    JSVM_CALL(OH_JSVM_SetHandlerForFatalError(vm, nullptr));
     JSVM_Value checked;
     OH_JSVM_GetBoolean(env, true, &checked);
     return checked;
@@ -167,11 +168,10 @@ static JSVM_Value TriggerFatalError(JSVM_Env env, JSVM_CallbackInfo info)
 static JSVM_CallbackStruct param[] = {
     {.data = nullptr, .callback = TriggerFatalError},
 };
-static JSVM_CallbackStruct *method = param;
-
 static JSVM_PropertyDescriptor descriptor[] = {
-    {"triggerFatalError", nullptr, method++, nullptr, nullptr, nullptr, JSVM_DEFAULT},
+    {"triggerFatalError", nullptr, &param[0], nullptr, nullptr, nullptr, JSVM_DEFAULT},
 };
+const char *SRC_CALL_NATIVE = R"JS(triggerFatalError())JS";
 ```
 
 **样例测试JS**
@@ -188,16 +188,19 @@ const char* srcCallNative = R"JS(triggerFatalError())JS";
 JSVM Trigger Fatal Error: success
 ```
 
-### OH_JSVM_SetHandlerForPromiseReject
+### OH_JSVM_SetHandlerForPromiseReject()
 
-通过OH_JSVM_SetHandlerForPromiseReject，用户可以设置处理Promise Reject的函数。当多次调用这个API进行函数设置时，仅最后一次设置会生效。当用户传入的设置函数为NULL时，则表示取消之前设置的处理函数。
+通过OH_JSVM_SetHandlerForPromiseReject()，用户可以设置处理Promise Reject的函数。当多次调用这个API进行函数设置时，仅最后一次设置会生效。当用户传入的设置函数为NULL时，则表示取消之前设置的处理函数。
 
 **cpp部分代码：**
 
-```cpp
-static bool promiseRejectHandlerFinished = false;
+<!-- @[oh_jsvm_set_handler_for_promise_reject](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/UsageInstructionsTwo/promisereject/src/main/cpp/hello.cpp) -->
 
-void OnPromiseReject(JSVM_Env env, JSVM_PromiseRejectEvent rejectEvent, JSVM_Value rejectInfo)
+``` C++
+static constexpr double EXPECTED_REJECT_VALUE = 42;
+static bool g_promiseRejectHandlerFinished = false;
+
+static void OnPromiseReject(JSVM_Env env, JSVM_PromiseRejectEvent rejectEvent, JSVM_Value rejectInfo)
 {
     bool result = false;
     OH_JSVM_IsObject(env, rejectInfo, &result);
@@ -211,21 +214,20 @@ void OnPromiseReject(JSVM_Env env, JSVM_PromiseRejectEvent rejectEvent, JSVM_Val
     JSVM_Value key2;
     OH_JSVM_CreateStringUtf8(env, "value", JSVM_AUTO_LENGTH, &key2);
     OH_JSVM_GetProperty(env, rejectInfo, key2, &value);
-    JSVM_Value js_number;
-    OH_JSVM_CoerceToNumber(env, value, &js_number);
+    JSVM_Value jsNumber;
+    OH_JSVM_CoerceToNumber(env, value, &jsNumber);
     double res = 0;
-    OH_JSVM_GetValueDouble(env, js_number, &res);
-    if (res == 42 && isPromise) {
-        promiseRejectHandlerFinished = true;
+    OH_JSVM_GetValueDouble(env, jsNumber, &res);
+    if (res == EXPECTED_REJECT_VALUE && isPromise) {
+        g_promiseRejectHandlerFinished = true;
     }
 }
 
 static JSVM_Value TriggerPromiseReject(JSVM_Env env, JSVM_CallbackInfo info)
 {
-    promiseRejectHandlerFinished = false;
+    g_promiseRejectHandlerFinished = false;
     JSVM_VM vm;
     JSVM_CALL(OH_JSVM_GetVM(env, &vm));
-    // 设置Promise Reject处理函数
     JSVM_CALL(OH_JSVM_SetHandlerForPromiseReject(vm, OnPromiseReject));
     JSVM_Value strVal;
     const char *str = "new Promise((resolve, reject) => { reject(42); })";
@@ -233,15 +235,14 @@ static JSVM_Value TriggerPromiseReject(JSVM_Env env, JSVM_CallbackInfo info)
     JSVM_Script script;
     OH_JSVM_CompileScript(env, strVal, nullptr, 0, false, nullptr, &script);
     JSVM_Value result;
-    JSVM_Status status = OH_JSVM_RunScript(env, script, &result);
+    OH_JSVM_RunScript(env, script, &result);
 
-    if (promiseRejectHandlerFinished) {
+    if (g_promiseRejectHandlerFinished) {
         OH_LOG_INFO(LOG_APP, "JSVM Trigger Promise Reject: success");
     } else {
         OH_LOG_ERROR(LOG_APP, "JSVM Trigger Promise Reject: failed");
     }
-    // 取消对Promise Reject处理函数的设置
-    JSVM_CALL(OH_JSVM_SetHandlerForPromiseReject(vm, NULL));
+    JSVM_CALL(OH_JSVM_SetHandlerForPromiseReject(vm, nullptr));
     JSVM_Value checked;
     OH_JSVM_GetBoolean(env, true, &checked);
     return checked;
@@ -250,11 +251,10 @@ static JSVM_Value TriggerPromiseReject(JSVM_Env env, JSVM_CallbackInfo info)
 static JSVM_CallbackStruct param[] = {
     {.data = nullptr, .callback = TriggerPromiseReject},
 };
-static JSVM_CallbackStruct *method = param;
-
 static JSVM_PropertyDescriptor descriptor[] = {
-    {"triggerPromiseReject", nullptr, method++, nullptr, nullptr, nullptr, JSVM_DEFAULT},
+    {"triggerPromiseReject", nullptr, &param[0], nullptr, nullptr, nullptr, JSVM_DEFAULT},
 };
+const char *SRC_CALL_NATIVE = R"JS(triggerPromiseReject())JS";
 ```
 
 **样例测试JS**

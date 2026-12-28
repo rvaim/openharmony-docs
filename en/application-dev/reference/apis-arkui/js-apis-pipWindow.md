@@ -830,7 +830,7 @@ this.pipController.setPiPControlEnabled(controlType, enabled); // Set the enable
 ### getPiPWindowInfo<sup>15+</sup>
 getPiPWindowInfo(): Promise&lt;PiPWindowInfo&gt;
 
-Obtains the PIP window information. This API uses a promise to return the result.
+Obtains the PiP window information. This API uses a promise to return the result.
 
 **Atomic service API**: This API can be used in atomic services since API version 15.
 
@@ -840,7 +840,7 @@ Obtains the PIP window information. This API uses a promise to return the result
 
 | Type                  | Description                 |
 |----------------------|---------------------|
-| Promise&lt;[PiPWindowInfo](#pipwindowinfo15)&gt;  | Promise used to return the information about the current PIP window.|
+| Promise&lt;[PiPWindowInfo](#pipwindowinfo15)&gt;  | Promise used to return the information about the current PiP window.|
 
 **Error codes**
 

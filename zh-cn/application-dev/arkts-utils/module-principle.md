@@ -9,8 +9,8 @@ status: active
 # 模块化运行简介
 <!--Kit: ArkTS-->
 <!--Subsystem: ArkCompiler-->
-<!--Owner: @shilei123-->
-<!--Designer: @shilei123-->
+<!--Owner: @liuhcunlin-->
+<!--Designer: @liuhcunlin-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
 

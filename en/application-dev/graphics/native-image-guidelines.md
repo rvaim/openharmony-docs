@@ -41,7 +41,7 @@ For details about the APIs, see [OH_NativeImage](../reference/apis-arkgraphics2d
 
 ## How to Develop
 
-The following steps describe how to use the NativeImage APIs to create an **OH_NativeImage** instance as the consumer and update the data to a OpenGL external texture.
+The following steps describe how to use the NativeImage APIs to create an **OH_NativeImage** instance as the consumer and update the data to an OpenGL external texture.
 
 **Adding Dynamic Link Libraries**
 

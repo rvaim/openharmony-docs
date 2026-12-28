@@ -65,7 +65,7 @@ In addition to the [universal methods](js-components-common-methods.md), the fol
 
 | Name                 | Parameter                                      | Description                                      |
 | ------------------- | ---------------------------------------- | ---------------------------------------- |
-| setNextButtonStatus | { status: string, label: label } | Sets the text and status of the next button in the step navigator. **label** indicates the button text, and **status** indicates the button status. Available **status** values are as follows:<br>- **normal**: The next button is displayed normally and can navigate users to the next step when it is clicked.<br>- **disabled**: The next button is grayed out and unavailable.<br>- **waiting**: The next button is not displayed, and a process bar is displayed instead.<br>- **skip**: The skip button is displayed to allow users to skip all remaining steps.|
+| setNextButtonStatus | { status: string, label: label } | Sets the text and status of the next button in the step navigator. **label** indicates the button text, and **status** indicates the button status. Available **status** values are as follows:<br>- **normal**: The next button is displayed normally and can navigate users to the next step when it is clicked.<br>- **disabled**: The next button is grayed out and unavailable.<br>- **waiting**: The next button is not displayed, and a progress bar is displayed instead.<br>- **skip**: The skip button is displayed to allow users to skip all remaining steps.|
 
 
 ## Example

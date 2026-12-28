@@ -4,7 +4,7 @@
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=74febd75f3a8ada5f76e4f78791dddfc21d8b56a translatedAt=2026-11-06T01:52:15.989Z pushedAt=2026-11-12T11:44:15.862Z nl=1 -->
 
 This module provides image processing capabilities, including creating image objects such as PixelMap, Picture, ImageSource, ImagePacker, and ImageReceiver. It supports image decoding, encoding, pixel data manipulation, and image transformation. These capabilities are suitable for scenarios such as image editing, image processing, and camera preview frame capturing.
@@ -1198,7 +1198,7 @@ Converts the alpha type of the pixel data in the PixelMap from non-premultiplied
 | -------- | ------------------------------------------------ | ---- | -------------------------- |
 | src | [PixelMap](arkts-apis-image-PixelMap.md) | Yes  | Source PixelMap object. The alpha type must be non-premultiplied (AlphaType.UNPREMUL), and the pixel format must contain an alpha channel (except RGBA_F16 and ASTC_4x4).|
 | dst | [PixelMap](arkts-apis-image-PixelMap.md) | Yes  | Target PixelMap object. The alpha type must be premultiplied (AlphaType.PREMUL) and the object must be editable. Other attributes (such as width, height, and pixel format) must be identical to those of the source PixelMap. The converted pixel data will be written to this object.|
-| callback | AsyncCallback\<void> | Yes  | Callback used to return the result. If the operation is successful successfully, **err** is **undefined**. Otherwise, **err** is an error object.|
+| callback | AsyncCallback\<void> | Yes  | Callback used to return the result. If the operation is successful, **err** is **undefined**. Otherwise, **err** is an error object.|
 
 **Error codes**
 
@@ -1321,7 +1321,7 @@ Converts the alpha type of the PixelMap pixel data from premultiplied mode to no
 | -------- | ------------------------------------------------ | ---- | -------------------------- |
 | src | [PixelMap](arkts-apis-image-PixelMap.md) | Yes  | Source PixelMap object. The alpha type must be premultiplied (AlphaType.PREMUL), and the pixel format must contain an alpha channel (except RGBA_F16 and ASTC_4x4).|
 | dst | [PixelMap](arkts-apis-image-PixelMap.md) | Yes  | Target PixelMap object. The alpha type must be non-premultiplied (AlphaType.UNPREMUL) and the object must be editable. Other attributes (such as width, height, and pixel format) must be identical to those of the source PixelMap. The converted pixel data will be written to this object.|
-|callback | AsyncCallback\<void> | Yes  | Callback used to return the result. If the operation is successful successfully, **err** is **undefined**. Otherwise, **err** is an error object.|
+|callback | AsyncCallback\<void> | Yes  | Callback used to return the result. If the operation is successful, **err** is **undefined**. Otherwise, **err** is an error object.|
 
 **Error codes**
 

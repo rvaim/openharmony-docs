@@ -79,7 +79,7 @@ startAbility(want: Want, callback: AsyncCallback&lt;void&gt;): void
 | 16000012 | The application is controlled. <br>适用版本：10+ |
 | 16000013 | The application is controlled by EDM. <br>适用版本：10+ |
 | 16000018 | Redirection to a third-party application is not allowed in API version greater than 11. <br>适用版本：12+ |
-| 16000019 | No matching ability is found. <br>适用版本：12+ |
+| 16000019 | No matching ability is found. Check whether the target application is installed and whether the Want parameters or App Linking domain/path match the target ability's skills. <br>适用版本：12+ |
 | 16000050 | Internal error. |
 | 16000053 | The ability is not on the top of the UI. |
 | 16000055 | Installation-free timed out. |
@@ -172,7 +172,7 @@ startAbility(want: Want, options: StartOptions, callback: AsyncCallback&lt;void&
 | 16000012 | The application is controlled. <br>适用版本：10+ |
 | 16000013 | The application is controlled by EDM. <br>适用版本：10+ |
 | 16000018 | Redirection to a third-party application is not allowed in API version greater than 11. <br>适用版本：12+|
-| 16000019 | No matching ability is found. <br>适用版本：12+ |
+| 16000019 | No matching ability is found. Check whether the target application is installed and whether the Want parameters or App Linking domain/path match the target ability's skills. <br>适用版本：12+ |
 | 16000050 | Internal error. |
 | 16000053 | The ability is not on the top of the UI. |
 | 16000055 | Installation-free timed out. |
@@ -277,7 +277,7 @@ startAbility(want: Want, options?: StartOptions): Promise&lt;void&gt;
 | 16000012 | The application is controlled. <br>适用版本：10+ |
 | 16000013 | The application is controlled by EDM. <br>适用版本：10+ |
 | 16000018 | Redirection to a third-party application is not allowed in API version greater than 11. <br>适用版本：12+ |
-| 16000019 | No matching ability is found. <br>适用版本：12+ |
+| 16000019 | No matching ability is found. Check whether the target application is installed and whether the Want parameters or App Linking domain/path match the target ability's skills. <br>适用版本：12+ |
 | 16000050 | Internal error. |
 | 16000053 | The ability is not on the top of the UI. |
 | 16000055 | Installation-free timed out. |
@@ -379,7 +379,7 @@ UIAbility被启动后，有如下情况：
 | 16000012 | The application is controlled. <br>适用版本：10+ |
 | 16000013 | The application is controlled by EDM. <br>适用版本：10+ |
 | 16000018 | Redirection to a third-party application is not allowed in API version greater than 11. <br>适用版本：12+|
-| 16000019 | No matching ability is found. <br>适用版本：12+ |
+| 16000019 | No matching ability is found. Check whether the target application is installed and whether the Want parameters or App Linking domain/path match the target ability's skills. <br>适用版本：12+ |
 | 16000050 | Internal error. |
 | 16000053 | The ability is not on the top of the UI. |
 | 16000055 | Installation-free timed out. |
@@ -477,7 +477,7 @@ UIAbility被启动后，有如下情况：
 | 16000012 | The application is controlled. <br>适用版本：10+ |
 | 16000013 | The application is controlled by EDM. <br>适用版本：10+ |
 | 16000018 | Redirection to a third-party application is not allowed in API version greater than 11. <br>适用版本：12+|
-| 16000019 | No matching ability is found. <br>适用版本：12+ |
+| 16000019 | No matching ability is found. Check whether the target application is installed and whether the Want parameters or App Linking domain/path match the target ability's skills. <br>适用版本：12+ |
 | 16000050 | Internal error. |
 | 16000053 | The ability is not on the top of the UI. |
 | 16000055 | Installation-free timed out. |
@@ -585,7 +585,7 @@ UIAbility被启动后，有如下情况：
 | 16000012 | The application is controlled. <br>适用版本：10+ |
 | 16000013 | The application is controlled by EDM. <br>适用版本：10+ |
 | 16000018 | Redirection to a third-party application is not allowed in API version greater than 11. <br>适用版本：12+ |
-| 16000019 | No matching ability is found. <br>适用版本：12+ |
+| 16000019 | No matching ability is found. Check whether the target application is installed and whether the Want parameters or App Linking domain/path match the target ability's skills. <br>适用版本：12+ |
 | 16000050 | Internal error. |
 | 16000053 | The ability is not on the top of the UI. |
 | 16000055 | Installation-free timed out. |
@@ -2035,7 +2035,8 @@ showAbility(): Promise\<void>
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
 | 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
-| 16000050 | Internal error. |
+| 16000011 | The context does not exist. |
+| 16000050 | Internal error. Possible causes: 1. Connect to system service failed; 2. System service failed to communicate with dependency module. |
 | 16000067 | The StartOptions check failed. |
 
 **示例：**
@@ -2145,7 +2146,8 @@ showAbility(params: ShowParams): Promise\<void>
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
 | 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
-| 16000050 | Internal error. |
+| 16000011 | The context does not exist. |
+| 16000050 | Internal error. Possible causes: 1. Connect to system service failed; 2. System service failed to communicate with dependency module. |
 | 16000067 | The StartOptions check failed. |
 
 **示例：**
@@ -2217,7 +2219,8 @@ hideAbility(): Promise\<void>
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
 | 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
-| 16000050 | Internal error. |
+| 16000011 | The context does not exist. |
+| 16000050 | Internal error. Possible causes: 1. Connect to system service failed; 2. System service failed to communicate with dependency module. |
 | 16000067 | The StartOptions check failed. |
 
 **示例：**
@@ -2302,12 +2305,6 @@ moveAbilityToBackground(): Promise\<void>
 **原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
-
-**设备行为差异**：
-- 从API version 12开始，该接口仅在Phone设备中可正常调用，在其他设备上返回16000061错误码。
-- 从API version 13开始，该接口仅在Phone和Tablet设备中可正常调用，在其他设备上返回16000061错误码。
-- 从API version 18开始，该接口仅在Phone、Tablet和Wearable设备中可正常调用，在其他设备上返回16000061错误码。
-- 从API version 19开始，该接口仅在Phone、Tablet、Wearable和TV设备中可正常调用，在其他设备上返回16000061错误码。
 
 **返回值：**
 
@@ -2504,7 +2501,7 @@ openLink(link: string, options?: OpenLinkOptions, callback?: AsyncCallback&lt;Ab
 | 16000011 | The context does not exist.        |
 | 16000012 | The application is controlled.        |
 | 16000013 | The application is controlled by EDM.       |
-| 16000019 | No matching ability is found. |
+| 16000019 | No matching ability is found. Check whether the target application is installed and whether the Want parameters or App Linking domain/path match the target ability's skills. |
 | 16200001 | The caller has been released. |
 | 16000053 | The ability is not on the top of the UI. |
 | 16000136 | The UIAbility is prohibited from launching itself via App Linking. <br>适用版本：23+ |
@@ -2810,7 +2807,7 @@ startUIServiceExtensionAbility(want: Want): Promise&lt;void&gt;
 | 16000011 | The context does not exist.                                                                                 |
 | 16000012 | The application is controlled.                                                                              |
 | 16000013 | The application is controlled by EDM.                                                                       |
-| 16000019 | No matching ability is found.                                                                               |
+| 16000019 | No matching ability is found. Check whether the target application is installed and whether the Want parameters or App Linking domain/path match the target ability's skills.                                                                               |
 | 16000050 | Internal error.                                                                                             |
 | 16200001 | The caller has been released.                                                                               |
 
@@ -3424,7 +3421,7 @@ startAppServiceExtensionAbility(want: Want): Promise\<void>
 | 16000011 | The context does not exist. |
 | 16000012 | The application is controlled.        |
 | 16000013 | The application is controlled by EDM.       |
-| 16000019 | No matching ability is found. |
+| 16000019 | No matching ability is found. Check whether the target application is installed and whether the Want parameters or App Linking domain/path match the target ability's skills. |
 | 16000050 | Internal error. |
 | 16000200 | The caller is not in the appIdentifierAllowList of the target application. |
 

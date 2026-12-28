@@ -98,6 +98,8 @@ function getNumBetter(num: number): number {
 }
 ```
 
+<!--RP1--><!--RP1End-->
+
 ## 函数
 
 ### 建议使用参数传递函数外的变量
@@ -221,6 +223,8 @@ let arrInt: number[] = [1, 2, 3];
 let arrDouble: number[] = [0.1, 0.2, 0.3];
 let arrString: string[] = ['hello', 'world'];
 ```
+
+<!--RP2--><!--RP2End-->
 
 ## 异常
 

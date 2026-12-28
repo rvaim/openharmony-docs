@@ -41,7 +41,7 @@ function testSm2SignDataRsToDer() {
 }
 ```
 
-**Converting DER Ciphertext to the R and S Parameters**
+**Converting DER-Format Signature Data to the R and S Parameters**
 1. Specify the SM2 signature parameters in DER format.
 
 2. Call [genEccSignatureSpec()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#geneccsignaturespec20) and pass in the DER-format data to convert it to SM2 signature data in (r, s) format.

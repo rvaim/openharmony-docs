@@ -7,7 +7,7 @@
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
 
-本模块提供了蓝牙[Profile](../../connectivity/bluetooth/terminology.md#profile)、设备类型相关的常量定义。开发者可使用这些常量进行蓝牙Profile连接状态判断、设备类型识别等操作，适用于蓝牙设备配对、连接管理、设备分类筛选等场景，便于在应用中统一引用标准协议与设备类型的常量值，提升代码可读性与可维护性。
+本模块提供了蓝牙[Profile](../../connectivity/bluetooth/terminology.md#profile规范)、设备类型相关的常量定义。开发者可使用这些常量进行蓝牙Profile连接状态判断、设备类型识别等操作，适用于蓝牙设备配对、连接管理、设备分类筛选等场景，便于在应用中统一引用标准协议与设备类型的常量值，提升代码可读性与可维护性。
 
 > **说明：**
 >
@@ -27,10 +27,10 @@ import { constant } from '@kit.ConnectivityKit';
 
 | 名称                               | 值    | 说明              |
 | -------------------------------- | ------ | --------------- |
-| PROFILE_A2DP_SOURCE              | 1 | [A2DP Source](../../connectivity/bluetooth/terminology.md#a2dp-source) Profile，负责发送音频数据端使用的协议。 |
-| PROFILE_HANDSFREE_AUDIO_GATEWAY | 4 | [HFP Ag](../../connectivity/bluetooth/terminology.md#hfp-ag) Profile，负责通话音频网关使用的协议。  |
-| PROFILE_HID_HOST | 6 | [HID Host](../../connectivity/bluetooth/terminology.md#hid-host) Profile，负责与[HID Device](../../connectivity/bluetooth/terminology.md#hid-device)建立通信并处理数据交互的协议。  |
-| PROFILE_PAN_NETWORK | 7 | [NAP](../../connectivity/bluetooth/terminology.md#nap) Profile，负责提供网络共享端使用的协议。  |
+| PROFILE_A2DP_SOURCE              | 1 | [A2DP Source](../../connectivity/bluetooth/terminology.md#a2dp-source音频源端) Profile，负责发送音频数据端使用的协议。 |
+| PROFILE_HANDSFREE_AUDIO_GATEWAY | 4 | [HFP Ag](../../connectivity/bluetooth/terminology.md#hands-free-audio-gateway-hfp-ag音频网关) Profile，负责通话音频网关使用的协议。  |
+| PROFILE_HID_HOST | 6 | [HID Host](../../connectivity/bluetooth/terminology.md#hid-host人机接口主机) Profile，负责与[HID Device](../../connectivity/bluetooth/terminology.md#hid-device人机接口设备)建立通信并处理数据交互的协议。  |
+| PROFILE_PAN_NETWORK | 7 | [NAP](../../connectivity/bluetooth/terminology.md#network-access-point-nap网络接入点) Profile，负责提供网络共享端使用的协议。  |
 
 ## ProfileConnectionState
 
@@ -165,7 +165,7 @@ import { constant } from '@kit.ConnectivityKit';
 
 ## ProfileUuids<sup>12+</sup>
 
-枚举，由蓝牙技术联盟（[Bluetooth Special Interest Group](../../connectivity/bluetooth/terminology.md#bluetooth-sig)）定义，使用通用唯一标识（Universally Unique Identifier，[UUID](../../connectivity/bluetooth/terminology.md#uuid)）表示不同的蓝牙协议Profile。
+枚举，由蓝牙技术联盟（[Bluetooth Special Interest Group](../../connectivity/bluetooth/terminology.md#bluetooth-special-interest-group-sig蓝牙技术联盟)）定义，使用通用唯一标识（Universally Unique Identifier，[UUID](../../connectivity/bluetooth/terminology.md#universally-unique-identifier-uuid通用唯一标识符)）表示不同的蓝牙协议Profile。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 

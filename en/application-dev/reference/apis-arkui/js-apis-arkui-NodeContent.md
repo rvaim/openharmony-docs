@@ -5,7 +5,7 @@
 <!--Designer: @wangyang2022-->
 <!--Tester: @sally__-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=033859cddd4818ba4c62bad26b6ee850b2b31a63 translatedAt=2026-08-29T09:35:37.491Z pushedAt=2026-08-31T11:36:14.710Z -->
+<!-- md-trans-meta sourceCommit=8d9897026a8c164564afc799a85e751b256ab23b translatedAt=2026-12-18T11:44:33.824Z pushedAt=2026-12-21T08:14:33.986Z nl=1 -->
 
 **NodeContent** is a manager for [ContentSlot](./arkui-ts/ts-components-contentSlot.md) provided by ArkUI. It manages the FrameNode node content mounted on **ContentSlot**, and supports dynamic addition and removal of FrameNodes. It is applicable to scenarios where FrameNode node content needs to be dynamically managed through **ContentSlot**, for example, dynamically adding or removing custom FrameNodes such as text and images based on user interactions.
 
@@ -41,21 +41,22 @@ A constructor used to create a **NodeContent** object.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Example**
+**Example** 
 
 <!--code_no_check-->
 
 ```ts
-import { nativeNode } from 'libNativeNode.so'; // Developer-implemented .so file.
+import nativeNode from 'libentry.so'; // Developer-implemented .so file.
 import { NodeContent } from '@kit.ArkUI';
 
+@Entry
 @Component
-struct Parent {
+struct Index {
   private nodeContent: NodeContent = new NodeContent();
 
   aboutToAppear() {
     // Create a node through the C API and add it to the nodeContent manager.
-    nativeNode.createNativeNode(this.nodeContent);
+    nativeNode.createNativeRoot(this.nodeContent);
   }
 
   build() {
@@ -67,7 +68,7 @@ struct Parent {
 }
 ```
 
-For details about the implementation of the .so file in the preceding code, see <!--RP1-->[Native XComponent](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkUISample/NativeXComponent)<!--RP1End-->.
+For the implementation of the .so file in the preceding code, see the [example](../../ui/ndk-access-the-arkts-page.md#example) of building a UI using NDK APIs.
 
 ### addFrameNode
 

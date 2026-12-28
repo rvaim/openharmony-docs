@@ -208,3 +208,166 @@ UIExtensionComponent组件（使用方）可以访问调用集成了UIExtensionA
 
 如果消减后效果不能完全满足应用交互诉求，由于跨进程的能力约束，建议应用优先考虑其他方案。
 
+## 设置DPI跟随策略
+
+本示例展示使用[UIExtensionComponent](../reference/apis-arkui/arkui-ts/ts-container-ui-extension-component-sys.md)嵌入UIExtensionAbility提供的页面，并通过[UIExtensionOptions](../reference/apis-arkui/arkui-ts/ts-container-ui-extension-component-sys.md#uiextensionoptions11)中的dpiFollowStrategy参数设置DPI跟随策略的方法。
+
+本示例将dpiFollowStrategy设置为[DpiFollowStrategy](../reference/apis-arkui/arkui-ts/ts-container-ui-extension-component-sys.md#dpifollowstrategy12).FOLLOW_HOST_DPI，即DPI跟随宿主。页面顶部的文本用于显示当前设置的DPI跟随策略。
+
+- 使用方入口页面
+
+  示例应用中的EntryAbility(UIAbility)加载首页文件ets/pages/Index.ets，其中内容如下：
+
+  ``` TypeScript
+  @Entry
+  @Component
+  struct Index {
+    @State dpiStrategy: DpiFollowStrategy = DpiFollowStrategy.FOLLOW_HOST_DPI;
+
+    // 获取当前DPI策略的可读字符串
+    getDpiStrategyText(): string {
+      if (this.dpiStrategy === DpiFollowStrategy.FOLLOW_HOST_DPI) {
+        return '0(FOLLOW_HOST_DPI)'
+      } else if (this.dpiStrategy === DpiFollowStrategy.FOLLOW_UI_EXTENSION_ABILITY_DPI) {
+        return '1(FOLLOW_UI_EXTENSION_ABILITY_DPI)'
+      } else {
+        return '2(FOLLOW_HOST_DPI_ALL)'
+      }
+    }
+
+    build() {
+      Row() {
+        Column() {
+          Text('当前DPI策略: ' + this.getDpiStrategyText())
+            .fontSize(18)
+            .fontColor(Color.Red)
+            .margin({ top: 10, bottom: 10 })
+          UIExtensionComponent({
+            bundleName: "com.example.dpisample",
+            abilityName: "UIExtensionProvider",
+            parameters: {
+              "ability.want.params.uiExtensionType": "sys/commonUI",
+            }},
+            {
+              dpiFollowStrategy: this.dpiStrategy
+            })
+            .width(300)
+            .height(400)
+            .border({ width: 5, color: Color.Blue })
+        }
+        .width('100%')
+        .height('100%')
+      }
+    }
+  }
+  ```
+
+- 提供方UIExtensionAbility
+
+  UIExtensionComponent拉起的UIExtensionProvider(UIExtensionAbility)在ets/entryability/UIExtProvider1.ets文件中实现，内容如下：
+
+  ``` TypeScript
+  import { UIExtensionAbility, UIExtensionContentSession, Want } from '@kit.AbilityKit';
+
+  const TAG: string = '[UIExtProvider1]'
+  export default class UIExtProvider1 extends UIExtensionAbility {
+
+    onCreate() {
+      console.info(TAG, `UIExtProvider1 onCreate`);
+    }
+
+    onForeground() {
+      console.info(TAG, `UIExtProvider1 onForeground`);
+    }
+
+    onBackground() {
+      console.info(TAG, `UIExtProvider1 onBackground`);
+    }
+
+    onDestroy() {
+      console.info(TAG, `UIExtProvider1 onDestroy`);
+    }
+
+    onSessionCreate(want: Want, session: UIExtensionContentSession) {
+      console.info(TAG, `UIExtProvider1 onSessionCreate, want: ${JSON.stringify(want)}`);
+      let param: Record<string, UIExtensionContentSession> = {
+        'session': session
+      };
+      let storage: LocalStorage = new LocalStorage(param);
+      session.loadContent('pages/extension1', storage);
+    }
+
+    onSessionDestroy(session: UIExtensionContentSession) {
+      console.info(TAG, `UIExtProvider1 onSessionDestroy`);
+    }
+  }
+  ```
+
+- 提供方入口页面
+
+  UIExtensionProvider(UIExtensionAbility)的入口页面文件ets/pages/extension1.ets内容如下，同时需要在entry模块的resources/base/profile/main_pages.json文件中注册该页面路径：
+
+  ``` TypeScript
+  @Entry
+  @Component
+  struct Extension {
+    build() {
+      Row() {
+        Column() {
+          Text('这里是UEA页面内容')
+            .fontSize(20)
+            .fontColor(Color.Red)
+            .textAlign(TextAlign.Center)
+            .margin({ top: 10, bottom: 10})
+        }
+        .width('100%')
+        .height('100%')
+      }
+    }
+  }
+  ```
+
+  在entry模块的resources/base/profile/main_pages.json文件中注册页面路径。使用方入口页面pages/Index和提供方入口页面pages/extension1均需在该文件中注册，具体内容如下：
+
+  ``` JSON
+  {
+    "src": [
+      "pages/Index",
+      "pages/extension1"
+    ]
+  }
+  ```
+
+- 添加配置项
+
+  在module.json5配置文件的"extensionAbilities"标签下增加UIExtensionProvider配置，其type类型为sys/commonUI，具体内容如下：
+
+  ``` JSON5
+  {
+    "name": "UIExtensionProvider",
+    "srcEntry": "./ets/entryability/UIExtProvider1.ets",
+    "description": "sample1",
+    "label": "$string:EntryAbility_label",
+    "type": "sys/commonUI",
+    "exported": true
+  }
+  ```
+
+- 文件目录结构
+
+  ``` shell
+  .
+  └── main
+      ├── ets
+      │   ├── entryability
+      │   │   ├── EntryAbility.ets
+      │   │   └── UIExtProvider1.ets
+      │   └── pages
+      │       ├── extension1.ets
+      │       └── Index.ets
+      ├── resources
+      │   └── base
+      │       └── profile
+      │           └── main_pages.json
+      └── module.json5
+  ```

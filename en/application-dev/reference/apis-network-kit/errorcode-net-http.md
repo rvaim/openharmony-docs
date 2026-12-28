@@ -373,7 +373,7 @@ This error code is reported if no content is returned by the server.
 
 **Cause**
 
-This problem is probable due to server implementation.
+This problem is probably due to server implementation.
 
 **Solution**
 
@@ -391,7 +391,7 @@ This error code is reported if an error occurs while sending network data to the
 
 **Cause**
 
-This problem is probable due to a network fault.
+This problem is probably due to a network fault.
 
 **Solution**
 

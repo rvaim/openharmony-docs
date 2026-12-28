@@ -50,6 +50,7 @@
 | RSA/SHA256/PSS | - | 12+ |
 | RSA/SHA1/ISO_IEC_9796_2 | 数据最小长度=密钥长度-21字节 | 12+ |
 | RSA/NoDigest/NoPadding | NoDigest需要指定TAG HuksKeyDigest.HUKS_DIGEST_NONE。明文长度必须等于密钥长度。 | 20+ |
+| ECC/SHA256 | 签名是ASN1格式。<br/>ECC算法支持的椭圆曲线函数包括：P-256。 | 26.1.0+ |
 
 <!--RP1--><!--RP1End-->
 

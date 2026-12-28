@@ -4,7 +4,7 @@
 <!--Owner: @boxwall-->
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 ## 概述
 
@@ -532,6 +532,10 @@ OH_AudioStream_Result OH_AudioStreamBuilder_GenerateCapturer(OH_AudioStreamBuild
 
 创建输入音频流实例。
 
+系统在创建音频流时校验音频参数和相关权限。使用麦克风录音时，应用需在调用本接口前获得ohos.permission.MICROPHONE权限。
+
+从API版本26.1.0开始，创建超低时延音频流还需获得ohos.permission.USE_ULTRA_FAST_AUDIO_STREAM权限。
+
 **起始版本：** 10
 
 
@@ -546,7 +550,7 @@ OH_AudioStream_Result OH_AudioStreamBuilder_GenerateCapturer(OH_AudioStreamBuild
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | AUDIOSTREAM_SUCCESS：函数执行成功。<br>        AUDIOSTREAM_ERROR_INVALID_PARAM：<br>                                                1. 参数builder为nullptr；<br>                                                2. StreamType无效；<br>                                                3. 创建OHAudioCapturer失败。<br>AUDIOSTREAM_RESULT_ERROR_PERMISSION_DENIED：权限缺失。<br>适用版本：26.1.0+<br>AUDIOSTREAM_ERROR_UNSUPPORTED_ABILITY：当前硬件不支持超低时延。<br>适用版本：26.1.0+ |
+| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | AUDIOSTREAM_SUCCESS：函数执行成功。<br>AUDIOSTREAM_ERROR_INVALID_PARAM：<br>1. 参数builder或audioCapturer为nullptr。<br>2. builder不是录制流类型。<br>3. 创建OHAudioCapturer失败，可能是权限不足（例如缺少麦克风权限）、音频服务异常或系统资源不足。<br>AUDIOSTREAM_RESULT_ERROR_PERMISSION_DENIED：创建超低时延音频流时，应用缺少ohos.permission.USE_ULTRA_FAST_AUDIO_STREAM权限。<br>适用版本：26.1.0+<br>AUDIOSTREAM_ERROR_UNSUPPORTED_ABILITY：当前硬件不支持超低时延。<br>适用版本：26.1.0+ |
 
 ### OH_AudioStreamBuilder_SetFrameSizeInCallback()
 
@@ -938,7 +942,7 @@ OH_AudioStream_Result OH_AudioStreamBuilder_SetOffloadAllowed(OH_AudioStreamBuil
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_AudioStreamBuilder](capi-ohaudio-oh-audiostreambuilderstruct.md)* builder | 指向[OH_AudioStreamBuilder_Create](capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_create)创建的构造器实例。 |
-| bool allowed | 输入参数，是否允许使用低功耗模式。true表示允许，false表示不允许。默认值是true。 |
+| bool allowed | 是否允许使用低功耗模式。true表示允许，false表示不允许。系统默认允许使用低功耗模式（即默认行为等同于传入true）。 |
 
 **返回值：**
 

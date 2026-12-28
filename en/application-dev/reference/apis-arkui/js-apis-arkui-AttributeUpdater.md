@@ -5,7 +5,7 @@
 <!--Designer: @sunbees-->
 <!--Tester: @khq-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=a27c956231184294eea0c5b016465c01db7db248 translatedAt=2026-11-18T09:29:48.818Z pushedAt=2026-11-20T06:58:38.170Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b10c92fb503e0e193b0a75761af92398ab1083b1 translatedAt=2026-12-21T09:44:16.218Z pushedAt=2026-12-22T07:09:58.436Z nl=1 -->
 
 Sets attributes directly to a component to trigger UI re-renders, without marking them as state variables. This is applicable to scenarios where component attributes need to be dynamically updated without defining state variables, such as dynamically modifying component constructor parameters or avoiding defining state variables for one-time attribute updates.
 
@@ -14,6 +14,20 @@ Sets attributes directly to a component to trigger UI re-renders, without markin
 > - The initial APIs of this module are supported since API version 12. Updates will be marked with a superscript to indicate their earliest API version.
 >
 > - The APIs of this module can be used only in the stage model.
+>
+> - When **AttributeUpdater** is used together with an attribute method, or when methods such as **applyNormalAttribute** are implemented in **AttributeUpdater**, **AttributeUpdater** and the state management update mechanism take effect simultaneously, which can easily cause confusion. Therefore, it is not recommended to use both the attribute method (state management mechanism) and **AttributeUpdater** to set the same attribute on the same component.
+>  
+> - When **AttributeUpdater** is used together with an attribute method, the one that is used later takes effect. Specifically: If use of **AttributeUpdater** is followed by an attribute method call, the attribute method takes effect under the state management mechanism. If use of **AttributeUpdater** follows an attribute method call, it takes effect.
+>  
+> - An **AttributeUpdater** object can only be associated with one component at a time; otherwise, the set attributes may only take effect on one component.
+>  
+> - You need to ensure the type matching of **T** and **C** in **AttributeUpdater** yourself. For example, if **T** is **ImageAttribute**, **C** should be **ImageInterface**; otherwise, it may cause functionality issues when **updateConstructorParams** is used.
+>  
+> - Currently, **updateConstructorParams** supports only the following components: **Button**, **Image**, **Text**, **Span**, **SymbolSpan**, and **ImageSpan**.
+>  
+> - **AttributeUpdater** does not support operations related to state management, such as switching between light and dark modes.
+>
+> - When the API of the [AttributeUpdater](#attributeupdatert-c--initializert) object is invoked in a scenario of [ambiguous UI context](../../ui/arkts-global-interface.md#ambiguous-ui-context), you are advised to use the [runScopedTask](./arkts-apis-uicontext-uicontext.md#runscopedtask) API of [UIContext](./arkts-apis-uicontext-uicontext.md) to specify the UI context. For details, see the example of [Executing the Closure Bound to a UI Instance](../../ui/arkts-global-interface.md#executing-the-closure-bound-to-a-ui-instance).
 
 
 ## Modules to Import
@@ -21,24 +35,6 @@ Sets attributes directly to a component to trigger UI re-renders, without markin
 ```ts
 import { AttributeUpdater } from '@kit.ArkUI';
 ```
-
-> **Instructions**
->  
-> 1. When **AttributeUpdater** is used together with an attribute method, or when methods such as **applyNormalAttribute** are implemented in **AttributeUpdater**, **AttributeUpdater** and the state management update mechanism take effect simultaneously, which can easily cause confusion. Therefore, it is not recommended to use both the attribute method (state management mechanism) and **AttributeUpdater** to set the same attribute on the same component.
->  
-> 2. When **AttributeUpdater** is used together with an attribute method, the one that is used later takes effect. Specifically:
-> If use of **AttributeUpdater** is followed by an attribute method call, the attribute method takes effect under the state management mechanism.
-> If use of **AttributeUpdater** follows an attribute method call, it takes effect.
->  
-> 3. An **AttributeUpdater** object can only be associated with one component at a time; otherwise, the set attributes may only take effect on one component.
->  
-> 4. You need to ensure the type matching of **T** and **C** in **AttributeUpdater** yourself. For example, if **T** is **ImageAttribute**, **C** should be **ImageInterface**; otherwise, it may cause functionality issues when **updateConstructorParams** is used.
->
-> 5. Currently, **updateConstructorParams** supports only the following components: **Button**, **Image**, **Text**, **Span**, **SymbolSpan**, and **ImageSpan**.  
->
-> 6. **AttributeUpdater** does not support operations related to state management, such as switching between light and dark modes.  
->
-> 7. When the API of the [AttributeUpdater](#attributeupdatert-c--initializert) object is invoked in the scenario of [ambiguous UI context](../../ui/arkts-global-interface.md#ambiguous-ui-context), you are advised to use the [runScopedTask](./arkts-apis-uicontext-uicontext.md#runscopedtask) API of [UIContext](./arkts-apis-uicontext-uicontext.md) to specify the UI context. For details, see [Executing the Closure Bound to a UI Instance](../../ui/arkts-global-interface.md#executing-the-closure-bound-to-a-ui-instance).
 
 ## Initializer\<T>
 type Initializer\<T> = () => T

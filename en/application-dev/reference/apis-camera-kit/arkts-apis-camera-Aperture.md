@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leoqsl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=e4c9e80c217af10a171415a8ab7e6913b7cf1df0 translatedAt=2026-12-03T10:57:45.558Z pushedAt=2026-12-03T12:25:57.842Z nl=1 -->
 
 **Aperture** inherits from [ApertureQuery](arkts-apis-camera-ApertureQuery.md).

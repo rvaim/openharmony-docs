@@ -549,7 +549,7 @@ The process of signing an app package is as follows:
 
      (1) The certificate subject is in incorrect sequence, or the **-issuerKeyAlias** parameter set to generate the app signing certificate is incorrect.
 
-     (2) The value of **type** in **profile.json** does not match the value of **key** in **bundle_info**. The typ **debug** corresponds to **development-certificate**, and **release** to **distribution-certificate**.
+     (2) The value of **type** in **profile.json** does not match the value of **key** in **bundle_info**. The type **debug** corresponds to **development-certificate**, and **release** to **distribution-certificate**.
 
    - **Solution**
 

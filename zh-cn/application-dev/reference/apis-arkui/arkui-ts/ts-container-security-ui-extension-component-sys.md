@@ -15,6 +15,8 @@ SecurityUIExtensionComponent用于支持在本页面内嵌入其他应用提供�
 > - 本模块接口为系统接口。
 >
 > - 本模块接口仅可在Stage模型下使用。
+>
+> - SecurityUIExtensionComponent不支持在UIExtensionAbility中嵌套拉起使用。
 
 **起始版本：** 26.0.0
 

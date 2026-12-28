@@ -655,7 +655,7 @@ generateRandomUUID底层使用Node.js crypto.randomUUID()接口，传递参数�
 
 **参考链接**
 
-参考文档：[util.generateRandomUUID](../reference/apis-arkts/js-apis-util.md#utilgeneraterandomuuid9)
+参考文档：[util.generateRandomUUID()](../reference/apis-arkts/js-apis-util.md#utilgeneraterandomuuid9)
 
 
 ## worker线程与主线程是否运行在相同的全局上下文中(API 9)

@@ -52,6 +52,8 @@ libnet_trafficfilter.so
 
 **头文件**
 
+在C++源文件中引入以下头文件：
+
 <!-- @[header_file](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/NetWork_Kit/NetWorkKit_NetManager/TrafficFilter_Packet_case/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
@@ -66,8 +68,6 @@ libnet_trafficfilter.so
 #include "hilog/log.h"
 #include "network/netmanager_ext/net_trafficfilter.h"
 ```
-
-在C++源文件中引入以下头文件：
 
 ### 实现报文过滤
 
@@ -169,6 +169,9 @@ libnet_trafficfilter.so
        }
        if (argc > PACKET_CTRL_ARG_IDX_NFQUEUE_MAXLEN) {
            napi_get_value_uint32(env, args[PACKET_CTRL_ARG_IDX_NFQUEUE_MAXLEN], &nfqueueMaxlen);
+       }
+       if (argc > PACKET_CTRL_ARG_IDX_NFQUEUE_FLAGS) {
+           napi_get_value_uint32(env, args[PACKET_CTRL_ARG_IDX_NFQUEUE_FLAGS], &nfqueueFlags);
        }
        if (argc > PACKET_CTRL_ARG_IDX_PACKET_COPY_MODE) {
            napi_get_value_uint32(env, args[PACKET_CTRL_ARG_IDX_PACKET_COPY_MODE], &packetCopyMode);

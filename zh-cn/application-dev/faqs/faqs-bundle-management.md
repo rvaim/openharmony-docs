@@ -57,8 +57,9 @@ try {
 
 ```ts
 import common from '@ohos.app.ability.common';
-const context = getContext(this) as common.UIAbilityContext
-console.info(`bundleName: ${context.abilityInfo.bundleName}`)
+// ...
+const context = this.getUIContext()?.getHostContext() as common.UIAbilityContext;
+console.info(`bundleName: ${context?.abilityInfo.bundleName}`);
 ```
 
 **参考链接**
@@ -90,7 +91,7 @@ console.info(`bundleName: ${context.abilityInfo.bundleName}`)
    ```ts
    import common from '@ohos.app.ability.common';
    // ...
-   let context = getContext(this) as common.UIAbilityContext;
+   let context = this.getUIContext()?.getHostContext() as common.UIAbilityContext;
    let screenDensity = context.config.screenDensity;
    ```
 

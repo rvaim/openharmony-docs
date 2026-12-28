@@ -1262,6 +1262,22 @@ Wi-Fi状态变化。
 
 **取值：** "usual.event.data.VOLUME_EJECT"
 
+### COMMON_EVENT_EXTERNAL_STORAGE_STATE_CHANGE
+
+表示外置存储设备状态变更的公共事件。
+
+当外置存储设备状态变更（插入、移除、挂载、卸载等）时，会发送此公共事件。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Notification.CommonEvent
+
+**订阅者所需权限：** ohos.permission.GET_STORAGE_VOLUME_INFO
+
+**取值：** "usual.event.data.EXTERNAL_STORAGE_STATE_CHANGE"
+
 ## MDM Kit
 
 ### COMMON_EVENT_MANAGED_BROWSER_POLICY_CHANGED
@@ -2467,7 +2483,7 @@ Multimodalinput Kit面向应用发布如下[系统公共事件](../../../basic-s
 
 **系统能力：** SystemCapability.Notification.CommonEvent
 
-**订阅者所需权限：** ohos.permission.GET_APP_ACCOUNTS（该权限仅系统应用可申请）
+**订阅者所需权限：** 无
 
 **取值：** "usual.event.data.VISIBLE_ACCOUNTS_UPDATED"
 

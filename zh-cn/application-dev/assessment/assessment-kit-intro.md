@@ -39,7 +39,7 @@ Phone、PC/2in1、Tablet
 
 请参见版本说明中[各设备支持的国家/地区](https://developer.huawei.com/consumer/cn/doc/harmonyos-releases/sdk-supported-regions)。
 
-## 模拟器限制
+## 模拟器支持情况
 
 本Kit支持模拟器。
 

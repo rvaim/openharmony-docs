@@ -13,7 +13,7 @@ status: active
 <!--Owner: @rchdlee-->
 <!--Designer: @dpy2650--->
 <!--Tester: @cyakee-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=708cc01c75fd26ae88f27fb1ee3bcf490cbc86b6 translatedAt=2026-12-07T07:46:13.150Z nl=1 -->
 
 Video encoding is an important process in multimedia processing. It compresses uncompressed video data into video bitstreams to reduce the size of raw video data for storage or transmission. Video encoding supports synchronous mode and asynchronous mode. The main difference between the two modes lies in whether buffers are obtained synchronously or asynchronously. You can choose the API calling mode that best suits your service requirements.
@@ -579,7 +579,7 @@ The following walks you through how to implement the entire video encoding proce
 
 14. (Optional) Call **OH_VideoEncoder_Flush()** to refresh the encoder.
 
-    After **OH_VideoEncoder_Flush** is called, the encoder remains in the Running state, but the input and output data and parameter set (such as the H.264 PPS/SPS) buffered in the encoder are cleared.
+    After **OH_VideoEncoder_Flush** is called, the encoder enters the Flushed substate of the Executing state. This clears the input and output data and parameter sets (such as H.264 PPS/SPS) buffered in the encoder.
 
     To continue encoding, you must call **OH_VideoEncoder_Start** again.
 

@@ -228,4 +228,4 @@ struct GetCurrentLocalPositionExample {
 }
 ```
 
-<!--Del--> <!--DelEnd-->
+![onAxisEvent](figures/localPosition1.gif)

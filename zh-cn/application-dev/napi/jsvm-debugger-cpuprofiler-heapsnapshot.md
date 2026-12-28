@@ -1,6 +1,6 @@
 ---
 kits: ["ArkTS Kit / 方舟编程语言"]
-description: "总览JSVM调试调优能力与接口清单，详解OH_JSVM_OpenInspector连接Chrome DevTools断点调试、websocket调试，以及CPU Profiler与堆快照的采集分析方法。"
+description: "总览JSVM调试调优能力与接口清单，详解OH_JSVM_OpenInspector()连接Chrome DevTools断点调试、websocket调试，以及CPU Profiler与堆快照的采集分析方法。"
 keywords: [JSVM调试, inspector, Chrome DevTools, 断点调试, CPU Profiler, 堆快照, OH_JSVM_OpenInspector, OH_JSVM_StartCpuProfiler, OH_JSVM_TakeHeapSnapshot]
 doctype: guide
 status: active
@@ -34,7 +34,7 @@ JSVM，即标准JS引擎，是严格遵守ECMAScript规范的JavaScript代码执
 
 ## 调试能力使用方法
 
-### 使用 OH_JSVM_OpenInspector
+### 使用 OH_JSVM_OpenInspector()
 
 1. 在应用工程配置文件module.json中配置网络权限：
 
@@ -61,13 +61,13 @@ JSVM，即标准JS引擎，是严格遵守ECMAScript规范的JavaScript代码执
        return  nullptr;
    }
    ```
-3. 在执行JS代码之前，调用OH_JSVM_OpenInspector在指定的主机和端口上激活inspector，创建socket。例如OH_JSVM_OpenInspector(env, "localhost", 9225)，在端侧本机端口9225创建socket。
-4. 调用OH_JSVM_WaitForDebugger，等待建立socket连接。
+3. 在执行JS代码之前，调用OH_JSVM_OpenInspector()在指定的主机和端口上激活inspector，创建socket。例如OH_JSVM_OpenInspector(env, "localhost", 9225)，在端侧本机端口9225创建socket。
+4. 调用OH_JSVM_WaitForDebugger()，等待建立socket连接。
 5. 检查端侧端口是否打开成功。hdc shell "netstat -anp | grep 9225"。结果为9225端口状态为"LISTEN"即可。
 6. 转发端口。hdc fport tcp:9229 tcp:9225。转发开发者个人计算机侧端口9229到端侧端口9225。结果为"Forwardport result:OK"即可。
-7. 推荐使用[Chrome inspect 页面](#使用-chrome-inspect-页面进行调试)进行调试。也可以获取"devtoolsFrontendUrl"字段进行调试，但该方式依赖Chrome DevTools Protocol及其WebSocket连接，不保证稳定连接，暂不支持Chrome 14x及以上版本。devtoolsFrontendUrl方式操作方法如下：在Chrome浏览器地址栏输入"localhost:9229/json"，回车获取端口连接信息；拷贝"devtoolsFrontendUrl"字段对应的url到地址栏，回车进入DevTools源码页。此时可以看到应用中通过OH_JSVM_RunScript执行的JS源码，并暂停在第一行JS源码处。(注："devtoolsFrontendUrl"字段对应的url只支持使用Chrome、Edge浏览器打开，不支持使用Firefox、Safari等浏览器打开。)
+7. 推荐使用[Chrome inspect 页面](#使用-chrome-inspect-页面进行调试)进行调试。也可以获取"devtoolsFrontendUrl"字段进行调试，但该方式依赖Chrome DevTools Protocol及其WebSocket连接，不保证稳定连接，暂不支持Chrome 14x及以上版本。devtoolsFrontendUrl方式操作方法如下：在Chrome浏览器地址栏输入"localhost:9229/json"，回车获取端口连接信息；拷贝"devtoolsFrontendUrl"字段对应的url到地址栏，回车进入DevTools源码页。此时可以看到应用中通过OH_JSVM_RunScript()执行的JS源码，并暂停在第一行JS源码处。(注："devtoolsFrontendUrl"字段对应的url只支持使用Chrome、Edge浏览器打开，不支持使用Firefox、Safari等浏览器打开。)
 8. 用户可在源码页打断点，通过按钮发出各种调试命令控制JS代码执行，并查看变量。
-9. 调用OH_JSVM_CloseInspector关闭inspector，结束socket连接。
+9. 调用OH_JSVM_CloseInspector()关闭inspector，结束socket连接。
 
 **示例代码**
 JSVM-API接口开发流程参考[使用JSVM-API实现JS与C/C++语言交互开发流程](use-jsvm-process.md)，本文仅对接口对应C++相关代码进行展示。
@@ -144,7 +144,7 @@ void TestJSVM() {
 
 ```
 
-### 使用 OH_JSVM_OpenInspectorWithName
+### 使用 OH_JSVM_OpenInspectorWithName()
 
 1. 在应用工程配置文件module.json中配置网络权限：
 
@@ -162,24 +162,94 @@ void TestJSVM() {
    ```
 
 2. 为避免debugger过程中的暂停被误报为无响应异常，可以[开启DevEco Studio的Debug模式](https://developer.huawei.com/consumer/cn/doc/doccenter-deveco-studio/ide-debug-arkts-debug)（无需设置断点），或者可以在非主线程的其他线程中运行JSVM。
-3. 打开 inspector 端口，连接 devtools 用于调试，其流程如下：在执行JS代码之前，调用OH_JSVM_OpenInspectorWithName在指定的主机和端口上激活inspector，创建socket。例如OH_JSVM_OpenInspectorWithName(env, 123, "test")，创建 tcp socket 及其对应的 unix domain 端口。
-4. 调用OH_JSVM_WaitForDebugger，等待建立socket连接。
+3. 打开 inspector 端口，连接 devtools 用于调试，其流程如下：在执行JS代码之前，调用OH_JSVM_OpenInspectorWithName()在指定的主机和端口上激活inspector，创建socket。例如OH_JSVM_OpenInspectorWithName(env, 123, "test")，创建 tcp socket 及其对应的 unix domain 端口。
+4. 调用OH_JSVM_WaitForDebugger()，等待建立socket连接。
 5. 检查端侧端口是否打开成功。hdc shell "cat /proc/net/unix | grep jsvm"。结果出现可用的 unix 端口即可，如：jsvm_devtools_remote_9229_123，其中 9229 为 tcp 端口号，123 为对应的 pid。
 6. 转发端口。hdc fport tcp:9229 tcp:9229。转发开发者个人计算机侧端口9229到端侧端口9229。结果为"Forwardport result:OK"即可。
-7. 推荐使用[Chrome inspect 页面](#使用-chrome-inspect-页面进行调试)进行调试。也可以获取“devtoolsFrontendUrl”字段进行调试，但该方式依赖Chrome DevTools Protocol及其WebSocket连接，不保证稳定连接，暂不支持Chrome 14x及以上版本。devtoolsFrontendUrl操作方法如下：在Chrome浏览器地址栏输入"localhost:9229/json"，回车获取端口连接信息；打开Chrome开发者工具，拷贝"devtoolsFrontendUrl"字段对应的url到地址栏，回车进入DevTools源码页。此时可以看到应用中通过OH_JSVM_RunScript执行的JS源码，并暂停在第一行JS源码处。(注："devtoolsFrontendUrl"字段对应的url只支持使用Chrome、Edge浏览器打开，不支持使用Firefox、Safari等浏览器打开。)
+7. 推荐使用[Chrome inspect 页面](#使用-chrome-inspect-页面进行调试)进行调试。也可以获取“devtoolsFrontendUrl”字段进行调试，但该方式依赖Chrome DevTools Protocol及其WebSocket连接，不保证稳定连接，暂不支持Chrome 14x及以上版本。devtoolsFrontendUrl操作方法如下：在Chrome浏览器地址栏输入"localhost:9229/json"，回车获取端口连接信息；打开Chrome开发者工具，拷贝"devtoolsFrontendUrl"字段对应的url到地址栏，回车进入DevTools源码页。此时可以看到应用中通过OH_JSVM_RunScript()执行的JS源码，并暂停在第一行JS源码处。(注："devtoolsFrontendUrl"字段对应的url只支持使用Chrome、Edge浏览器打开，不支持使用Firefox、Safari等浏览器打开。)
 8. 用户可在源码页打断点，通过按钮发出各种调试命令控制JS代码执行，并查看变量。
-9. 调用OH_JSVM_CloseInspector关闭inspector，结束socket连接。
+9. 调用OH_JSVM_CloseInspector()关闭inspector，结束socket连接。
 
 **代码示例**
 
 对应的 EnableInspector 替换为下面的即可
-```cpp
+
+<!-- @[oh_jsvm_open_inspector](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmDebug/openinspector/src/main/cpp/hello.cpp) -->
+
+``` C++
+#include "napi/native_api.h"
+#include "hilog/log.h"
+#include "ark_runtime/jsvm.h"
+#include <string>
+// ...
+
+// 待调试的JS源码
+static std::string g_srcDebugger = R"JS(
+const concat = (...args) => args.reduce((a, b) => a + b);
+var dialogue = concat('"What ', 'is ', 'your ', 'name ', '?"');
+dialogue = concat(dialogue, ' --', '"My ', 'name ', 'is ', 'Bob ', '."');
+)JS";
+
 // 开启debugger
-static void EnableInspector(JSVM_Env env) {
+static const int INSPECTOR_PORT = 9225;
+static void EnableInspector(JSVM_Env env)
+{
     // 在指定的主机和端口上激活inspector，创建socket。
-    OH_JSVM_OpenInspectorWithName(env, 123, "test");
+    OH_JSVM_OpenInspector(env, "localhost", INSPECTOR_PORT);
     // 等待建立socket连接。
     OH_JSVM_WaitForDebugger(env, true);
+}
+
+// 关闭debugger
+static void CloseInspector(JSVM_Env env)
+{
+    // 关闭inspector，结束socket连接。
+    OH_JSVM_CloseInspector(env);
+}
+
+static void RunScript(JSVM_Env env)
+{
+    JSVM_HandleScope handleScope;
+    OH_JSVM_OpenHandleScope(env, &handleScope);
+
+    JSVM_Value jsSrc;
+    OH_JSVM_CreateStringUtf8(env, g_srcDebugger.c_str(), g_srcDebugger.size(), &jsSrc);
+
+    JSVM_Script script;
+    OH_JSVM_CompileScript(env, jsSrc, nullptr, 0, true, nullptr, &script);
+
+    JSVM_Value result;
+    OH_JSVM_RunScript(env, script, &result);
+
+    OH_JSVM_CloseHandleScope(env, handleScope);
+}
+
+void TestJSVM()
+{
+    JSVM_InitOptions initOptions{};
+    OH_JSVM_Init(&initOptions);
+
+    JSVM_VM vm;
+    OH_JSVM_CreateVM(nullptr, &vm);
+    JSVM_VMScope vmScope;
+    OH_JSVM_OpenVMScope(vm, &vmScope);
+
+    JSVM_Env env;
+    OH_JSVM_CreateEnv(vm, 0, nullptr, &env);
+    // 执行JS代码之前打开debugger。
+    EnableInspector(env);
+    JSVM_EnvScope envScope;
+    OH_JSVM_OpenEnvScope(env, &envScope);
+
+    // 执行JS代码。
+    RunScript(env);
+
+    OH_JSVM_CloseEnvScope(env, envScope);
+    // 执行JS代码之后关闭debugger。
+    CloseInspector(env);
+    OH_JSVM_DestroyEnv(env);
+    OH_JSVM_CloseVMScope(vm, vmScope);
+    OH_JSVM_DestroyVM(vm);
 }
 ```
 
@@ -219,28 +289,31 @@ CDP 协议可以参考 chrome 的[官方文档](https://chromedevtools.github.io
 
 ### CPU Profiler接口使用方法
 
-1. 在执行JS代码之前，调用OH_JSVM_StartCpuProfiler开始采样并返回JSVM_CpuProfiler。
-2. 在执行JS代码后，调用OH_JSVM_StopCpuProfiler，传入1中返回的JSVM_CpuProfiler，传入输出流回调及输出流指针。数据将会写入指定的输出流中。
+1. 在执行JS代码之前，调用OH_JSVM_StartCpuProfiler()开始采样并返回JSVM_CpuProfiler。
+2. 在执行JS代码后，调用OH_JSVM_StopCpuProfiler()，传入1中返回的JSVM_CpuProfiler，传入输出流回调及输出流指针。数据将会写入指定的输出流中。
 3. 输出数据为JSON字符串。可存入.cpuprofile文件中。该文件类型可导入Chrome浏览器-DevTools-JavaScript Profiler工具中解析成性能分析视图。
 
 ### Heap Snapshot接口使用方法
 
-1. 为分析某段JS代码的堆对象创建情况，可在执行JS代码前后，分别调用一次OH_JSVM_TakeHeapSnapshot。传入输出流回调及输出流指针。数据将会写入指定的输出流中。
+1. 为分析某段JS代码的堆对象创建情况，可在执行JS代码前后，分别调用一次OH_JSVM_TakeHeapSnapshot()。传入输出流回调及输出流指针。数据将会写入指定的输出流中。
 2. 输出数据可存入.heapsnapshot文件中。该文件类型可导入Chrome浏览器-DevTools-Memory工具中解析成内存分析视图。
 
 ### 示例代码
 JSVM-API接口开发流程参考[使用JSVM-API实现JS与C/C++语言交互开发流程](use-jsvm-process.md)，本文仅对接口对应C++相关代码进行展示。
 
-```cpp
-#include "ark_runtime/jsvm.h"
+<!-- @[heap_snapshot](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmDebug/snapshot/src/main/cpp/hello.cpp) -->
 
+``` C++
+#include "napi/native_api.h"
+#include "hilog/log.h"
+#include "ark_runtime/jsvm.h"
 #include <fstream>
-#include <iostream>
+// ...
 
 using namespace std;
 
 // 待调优的JS代码。
-static string srcProf = R"JS(
+static string g_srcProf = R"JS(
 function sleep(delay) {
     var start = (new Date()).getTime();
     while ((new Date()).getTime() - start < delay) {
@@ -266,7 +339,8 @@ work1();
 )JS";
 
 // 数据输出流回调，用户自定义，处理返回的调优数据，此处以写入文件为例。
-static bool OutputStream(const char *data, int size, void *streamData) {
+static bool OutputStream(const char *data, int size, void *streamData)
+{
     auto &os = *reinterpret_cast<ofstream *>(streamData);
     if (data) {
         os.write(data, size);
@@ -276,7 +350,8 @@ static bool OutputStream(const char *data, int size, void *streamData) {
     return true;
 }
 
-static JSVM_CpuProfiler ProfilingBegin(JSVM_VM vm) {
+static JSVM_CpuProfiler ProfilingBegin(JSVM_VM vm)
+{
     // 文件输出流，保存调优数据，/data/storage/el2/base/files为沙箱路径。以包名为com.example.helloworld为例。
     // 实际文件会保存到/data/app/el2/100/base/com.example.helloworld/files/heap-snapshot-begin.heapsnapshot。
     ofstream heapSnapshot("/data/storage/el2/base/files/heap-snapshot-begin.heapsnapshot",
@@ -290,7 +365,8 @@ static JSVM_CpuProfiler ProfilingBegin(JSVM_VM vm) {
 }
 
 // 关闭调优数据采集工具
-static void ProfilingEnd(JSVM_VM vm, JSVM_CpuProfiler cpuProfiler) {
+static void ProfilingEnd(JSVM_VM vm, JSVM_CpuProfiler cpuProfiler)
+{
     // 文件输出流，保存调优数据，/data/storage/el2/base/files为沙箱路径。以包名为com.example.helloworld为例。
     // 实际文件会保存到/data/app/el2/100/base/com.example.helloworld/files/cpu-profile.cpuprofile。
     ofstream cpuProfile("/data/storage/el2/base/files/cpu-profile.cpuprofile",
@@ -303,7 +379,8 @@ static void ProfilingEnd(JSVM_VM vm, JSVM_CpuProfiler cpuProfiler) {
     OH_JSVM_TakeHeapSnapshot(vm, OutputStream, &heapSnapshot);
 }
 
-static JSVM_Value RunScriptWithStatistics(JSVM_Env env, JSVM_CallbackInfo info) {
+static JSVM_Value RunScriptWithStatistics(JSVM_Env env, JSVM_CallbackInfo info)
+{
     JSVM_VM vm;
     OH_JSVM_GetVM(env, &vm);
 
@@ -314,7 +391,7 @@ static JSVM_Value RunScriptWithStatistics(JSVM_Env env, JSVM_CallbackInfo info) 
     OH_JSVM_OpenHandleScope(env, &handleScope);
 
     JSVM_Value jsSrc;
-    OH_JSVM_CreateStringUtf8(env, srcProf.c_str(), srcProf.size(), &jsSrc);
+    OH_JSVM_CreateStringUtf8(env, g_srcProf.c_str(), g_srcProf.size(), &jsSrc);
 
     JSVM_Script script;
     OH_JSVM_CompileScript(env, jsSrc, nullptr, 0, true, nullptr, &script);
@@ -337,6 +414,45 @@ static JSVM_CallbackStruct *method = param;
 static JSVM_PropertyDescriptor descriptor[] = {
     {"runScriptWithStatistics", nullptr, method++, nullptr, nullptr, nullptr, JSVM_DEFAULT},
 };
+
+const char *SRC_CALL_NATIVE = R"JS(runScriptWithStatistics();)JS";
+
+static int32_t TestJSVM()
+{
+    JSVM_InitOptions initOptions = {0};
+    JSVM_VM vm;
+    JSVM_Env env = nullptr;
+    JSVM_VMScope vmScope;
+    JSVM_EnvScope envScope;
+    JSVM_HandleScope handleScope;
+    JSVM_Value result;
+    // 初始化JavaScript引擎实例
+    if (g_aa == 0) {
+        g_aa++;
+        CHECK(OH_JSVM_Init(&initOptions));
+    }
+    // 创建JSVM环境
+    CHECK(OH_JSVM_CreateVM(nullptr, &vm));
+    CHECK(OH_JSVM_OpenVMScope(vm, &vmScope));
+    CHECK(OH_JSVM_CreateEnv(vm, sizeof(descriptor) / sizeof(descriptor[0]), descriptor, &env));
+    CHECK_RET(OH_JSVM_OpenEnvScope(env, &envScope));
+    CHECK_RET(OH_JSVM_OpenHandleScope(env, &handleScope));
+
+    // 通过script调用测试函数
+    JSVM_Script script;
+    JSVM_Value jsSrc;
+    CHECK_RET(OH_JSVM_CreateStringUtf8(env, SRC_CALL_NATIVE, JSVM_AUTO_LENGTH, &jsSrc));
+    CHECK_RET(OH_JSVM_CompileScript(env, jsSrc, nullptr, 0, true, nullptr, &script));
+    CHECK_RET(OH_JSVM_RunScript(env, script, &result));
+
+    // 销毁JSVM环境
+    CHECK_RET(OH_JSVM_CloseHandleScope(env, handleScope));
+    CHECK_RET(OH_JSVM_CloseEnvScope(env, envScope));
+    CHECK(OH_JSVM_DestroyEnv(env));
+    CHECK(OH_JSVM_CloseVMScope(vm, vmScope));
+    CHECK(OH_JSVM_DestroyVM(vm));
+    return 0;
+}
 ```
 样例测试JS
 ```cpp

@@ -88,7 +88,7 @@ status: active
 
 ### 应用图标（桌面图标）
 
-应用图标是应用最常见的启动入口，通常显示在系统桌面上。用户点击桌面图标后，系统会根据[module.json5配置文件](../quick-start/module-configuration-file.md)中声明的入口UIAbility（通常为entry类型HAP中`startWindowIcon`与`label`所对应的UIAbility）发起启动。
+应用图标是应用最常见的启动入口，通常显示在系统桌面上。用户点击桌面图标后，系统会根据[module.json5配置文件](../quick-start/module-configuration-file.md)中声明的入口UIAbility（通常为entry类型HAP中`icon`与`label`所对应的UIAbility）发起启动。
 
 ### 快捷方式
 

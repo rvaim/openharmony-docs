@@ -496,6 +496,10 @@ getBundleInfos(bundleFlag: BundleFlag, userId?: number): Promise\<Array\<BundleI
 
 **需要权限：** ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
 
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+
 **系统能力：** SystemCapability.BundleManager.BundleFramework
 
 **系统接口：** 此接口为系统接口。
@@ -581,6 +585,10 @@ getBundleInfos(bundleFlag: BundleFlag, userId: number, callback: AsyncCallback\<
 
 **需要权限：** ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
 
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+
 **系统能力：** SystemCapability.BundleManager.BundleFramework
 
 **系统接口：** 此接口为系统接口。
@@ -621,6 +629,10 @@ getApplicationInfos(bundleFlags: number, userId?: number): Promise\<Array\<Appli
 > 从API version 7开始支持，从API version 8开始废弃。建议使用[bundleManager.getAllApplicationInfo](js-apis-bundleManager-sys.md#bundlemanagergetallapplicationinfo-2)替代。
 
 **需要权限：** ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
+
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
 
 **系统能力：** SystemCapability.BundleManager.BundleFramework
 
@@ -667,6 +679,10 @@ getApplicationInfos(bundleFlags: number, userId: number, callback: AsyncCallback
 > 从API version 7开始支持，从API version 8开始废弃。建议使用[bundleManager.getAllApplicationInfo](js-apis-bundleManager-sys.md#bundlemanagergetallapplicationinfo)替代。
 
 **需要权限：** ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
+
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
 
 **系统能力：** SystemCapability.BundleManager.BundleFramework
 

@@ -1015,7 +1015,7 @@ struct Index {
 }
 ```
 
-<!--Del--> <!--DelEnd-->
+![](figures/chipv2_1.png)
 
 ### Example 2: Setting the Active State of ChipV2
 
@@ -1080,7 +1080,7 @@ struct Index {
 }
 ```
 
-<!--Del--> <!--DelEnd-->
+![](figures/chipv2_2.gif)
 
 ### Example 3: Setting a Symbol Icon
 
@@ -1139,7 +1139,7 @@ struct Index {
 }
 ```
 
-<!--Del--> <!--DelEnd-->
+![](figures/chipv2_3.gif)
 
 ### Example 4: Listening for Internal Attribute Changes of Object-Type Attributes in ChipV2Options
 
@@ -1182,7 +1182,7 @@ struct Index {
 }
 ```
 
-<!--Del--> <!--DelEnd-->
+![chipv2-sample4](figures/chipv2-make-observed.gif)
 
 ### Example 5: Setting System Material Style
 
@@ -1241,4 +1241,4 @@ struct Index {
 
 The illustration for this example shows the high-performance effect on a high-computing-power device.
 
-<!--Del--> <!--DelEnd-->
+![](figures/chipv2-5.png)

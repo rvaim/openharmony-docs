@@ -5,7 +5,7 @@
 <!--Designer: @cx983299475-->
 <!--Tester: @mahailong123456-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=77d10753cb609dd08a9f7c8592e405d0e1da9343 translatedAt=2026-12-07T11:50:48.182Z pushedAt=2026-12-08T03:27:38.526Z nl=1 -->
+<!-- md-trans-meta sourceCommit=7615c380d2b9f62be73f94a8be88a70cb162db11 translatedAt=2026-12-23T03:11:06.106Z pushedAt=2026-12-23T06:47:54.832Z nl=1 -->
 
 The **FormComponent** is used to display widgets.
 
@@ -53,7 +53,7 @@ Creates a widget component and loads the widget content and layout for display.
 >
 > - This component can be used to create a widget instance, which is identified by **formId**. For a widget instance that is no longer used, call [formHost.deleteForm](../../apis-form-kit/js-apis-app-form-formHost-sys.md#formhostdeleteform) to delete it proactively. Otherwise, it will remain in memory.
 
-## FormInfo<sup>12+</sup>
+### FormInfo<sup>12+</sup>
 
 Provides the widget information.
 
@@ -79,7 +79,7 @@ Provides the widget information.
 | shape  | [FormShape](#formshape12)      | No    | Yes    | Widget shape. |
 | exemptAppLock<sup>20+</sup> |boolean        |  No   | Yes   | Whether the widget is exempt from application lock. **true**: The widget is exempt from application lock management. No application lock overlay is displayed when an application lock is applied to the host application. **false**: The widget is managed by application lock. The application lock overlay is displayed when an application lock is applied to the host application.<br/>Default value: **false**. |
 
-## FormCallbackInfo<sup>12+</sup>
+### FormCallbackInfo<sup>12+</sup>
 
 Represents the parameters for obtaining a widget ID (**formId**) when querying or uninstalling a widget.
 
@@ -93,7 +93,7 @@ Represents the parameters for obtaining a widget ID (**formId**) when querying o
 | idString      | string            |   No   |  No   | Widget ID of the string type.                             |
 | isLocked<sup>22+</sup>      | boolean             |   No   |   No   | Whether the widget is locked. The value **true** indicates that the widget is locked, and **false** indicates that the widget is not locked.|
 
-## FormSize<sup>18+</sup>
+### FormSize<sup>18+</sup>
 
 Provides the widget size information.
 
@@ -106,7 +106,7 @@ Provides the widget size information.
 | width        | number                 | No   | No   | Width of the widget, in vp.<br/>**NOTE**<br>The value range is greater than 0 and less than 2^53. If the value is out of range, the widget is not displayed. |
 | height      | number            | No   | No   | Height of the widget, in vp.<br/>**NOTE**<br>The value range is greater than 0 and less than 2^53. If the value is out of range, the widget is not displayed. |
 
-## ErrorInformation<sup>18+</sup>
+### ErrorInformation<sup>18+</sup>
 
 Provides the widget error information.
 
@@ -119,7 +119,7 @@ Provides the widget error information.
 | errcode        | number                 | No  | No   | [Error code](../../apis-form-kit/errorcode-form.md).                                        |
 | msg      | string            | No       | No   | Error message.                             |
 
-## FormDimension
+### FormDimension
 
 Enumerates the widget sizes.
 
@@ -138,8 +138,10 @@ Enumerates the widget sizes.
 | DIMENSION_6_4<sup>12+</sup> | 7 | 6 x 4 widget. |
 | DIMENSION_2_3<sup>18+</sup> | 8 | 2 x 3 widget. Available for wearable devices. |
 | DIMENSION_3_3<sup>18+</sup> | 9 | 3 x 3 widget. Available for wearable devices. |
+| DIMENSION_2_1 | 10 | 2 x 1 widget.<br>**Since:** 26.1.0 |
+| DIMENSION_4_2 | 11 | 4 x 2 widget.<br>**Since:** 26.1.0 |
 
-## FormRenderingMode<sup>11+</sup>
+### FormRenderingMode<sup>11+</sup>
 
 Enumerates the widget rendering modes.
 
@@ -152,7 +154,7 @@ Enumerates the widget rendering modes.
 | FULL_COLOR                 | 0 | Full color mode. |
 | SINGLE_COLOR               | 1 | Single color mode. |
 
-## FormColorMode<sup>23+</sup>
+### FormColorMode<sup>23+</sup>
 
 Enumerates the widget color modes.
 
@@ -168,7 +170,7 @@ Enumerates the widget color modes.
 | MODE_DARK                  | 0 | Dark.|
 | MODE_LIGHT                 | 1 | Light.|
 
-## FormShape<sup>12+</sup>
+### FormShape<sup>12+</sup>
 
 Enumerates the widget shapes.
 
@@ -181,7 +183,7 @@ Enumerates the widget shapes.
 | RECT                  | 1 | Rectangular widget.|
 | CIRCLE                  | 2 | Circular widget.|
 
-## FormColorInfo
+### FormColorInfo
 
 Describes the color information for widget coloring.
 
@@ -298,6 +300,26 @@ Sets the color mode for the widget.
 | ------ | --------------------------------------------- | ---- | -------------------------------------- |
 | value  | [FormColorMode](#formcolormode23) | Yes   | Color mode of the widget. |
 
+### tintColor
+
+tintColor(colorInfo: Array&lt;FormColorInfo&gt;)
+
+Sets the color information for widget coloring. Widget coloring is configured when the widget is created.
+
+**Since**: 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**System API**: This is a system API.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ---- | ---- | ---- |
+| colorInfo | Array&lt;[FormColorInfo](#formcolorinfo)&gt; | Yes | Color information for widget coloring. An array of length 0 indicates that widget coloring is canceled. |
+
 ## Events
 
 ### onAcquired
@@ -404,26 +426,6 @@ Triggered when the widget is updated.
 | Name      | Type                                | Mandatory | Description       |
 |----------| ----------------------------------- | ---- | ---------- |
 | callback | Callback<[FormCallbackInfo](#formcallbackinfo12)> | Yes   | Callback used to obtain the **FormCallbackInfo** object. |
-
-### tintColor
-
-tintColor(colorInfo: Array&lt;FormColorInfo&gt;)
-
-Sets the color information for widget coloring. Widget coloring is configured when the widget is created.
-
-**Since**: 26.1.0
-
-**Model restriction**: This API can be used only in the stage model.
-
-**System capability**: SystemCapability.ArkUI.ArkUI.Full
-
-**System API**: This is a system API.
-
-**Parameters**
-
-| Name | Type | Mandatory | Description |
-| ------ | ---- | ---- | ---- |
-| colorInfo | Array&lt;[FormColorInfo](#formcolorinfo)&gt; | Yes | Color information for widget coloring. An array of length 0 indicates that widget coloring is canceled. |
 
 ## Example
 

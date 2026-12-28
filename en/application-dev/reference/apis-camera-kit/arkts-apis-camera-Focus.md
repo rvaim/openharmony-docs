@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=b95fc010642edb77cca2b209cee158ddc1bd5b89 translatedAt=2026-12-03T11:06:04.109Z pushedAt=2026-12-04T07:00:58.248Z nl=1 -->
 
 **Focus** inherits from [FocusQuery](arkts-apis-camera-FocusQuery.md).

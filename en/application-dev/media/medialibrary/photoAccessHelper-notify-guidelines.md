@@ -12,7 +12,7 @@ status: active
 <!--Owner: @yixiaoff-->
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=6ce2d36b3098492133b63f4da789a5d2634f0737 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 The photoAccessHelper module provides APIs to listen for changes of specified media assets.
@@ -155,7 +155,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 
 ### Listening for All PhotoAssets
 
-Register a listener for all PhotoAsset instance. When a PhotoAsset instance changes, the registered callback will be invoked.
+Register a listener for all PhotoAsset instances. When a PhotoAsset instance changes, the registered callback will be invoked.
 
 **Prerequisites**
 

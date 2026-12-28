@@ -86,7 +86,7 @@ OH_QoS_GewuCreateSessionResult OH_QoS_GewuCreateSession(const char* attributes);
 
 `OH_QoS_GewuDestroySession`接口用于销毁会话。
 
-建议用户应当等待至所有请求都已完成或中止，然后再调用该接口来销毁会话。如果调用该接口时还有正在进行的请求，那些请求将会被中止，且用户不会再收到回复。注意，在调用完该接口后，会话对象无法再被使用。
+用户应当等待至所有请求都已完成或中止，然后再调用该接口来销毁会话。如果调用该接口时还有正在进行的请求，那些请求将会被中止，且用户不会再收到回复。注意，在调用完该接口后，会话对象无法再被使用。
 
 **声明**
 
@@ -259,15 +259,15 @@ void OnChatResponse(void *context, const char *response)
         chatContext->responseContent += responseJson.at("message").at("content").get<std::string>();
         json finishReasonJson = responseJson.at("finish_reason");
         if (!finishReasonJson.is_null()) {
-            /* finish */
+            /* 结束 */
             std::string finishReasonStr = finishReasonJson.get<std::string>();
             chatContext->Complete(finishReasonStr);
         } else if (chatContext->responseContent.find("\n") != std::string::npos) {
-            /* customized stop */
+            /* 自定义停止 */
             chatContext->Complete("customized");
             chatContext->earlyAbort = true;
         } else {
-            /* continue */
+            /* 继续 */
             ;
         }
     } catch (json::exception &e) {
