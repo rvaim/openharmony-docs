@@ -53,7 +53,7 @@ import { distributedDeviceManager } from '@kit.DistributedServiceKit';
 
 | 名称         | 类型  | 只读 | 可选             |  说明    |
 | ----------- | ---- | -- | --- |--------------- | 
-| isCloud      | boolean    |  否 | 否           | 表示是否需要实时从云端获取设备列表。<br />- false：表示从设备获取。<br />- true：表示从云端获取。       |
+| isCloud      | boolean    |  否 | 否           | 表示是否需要实时从云端获取设备列表。<br /> - false：表示从设备获取。<br /> - true：表示从云端获取。       |
 | deviceIdList  | Array&lt;string&gt;  | 否 | 是    | 表示获取指定deviceId的设备信息，deviceId一般为设备的UDID，如设备无UDID，则取其MAC或SN作为deviceId。默认为空。       |
 
 
@@ -109,13 +109,13 @@ import { distributedDeviceManager } from '@kit.DistributedServiceKit';
 |  registerTime    | string |  否   | 否  |  注册时间。          |
 |  modifyTime      | string |  否   | 否  |  修改时间。          |
 |  shareTime       | string |  否   | 否  |  分享时间。          |
-|  isLocalDevice   | boolean | 否   | 否 |  是否为本地设备。<br />- false：表示非本地设备，即被查询的其他设备。<br />- true：表示本地设备，即当前正在使用该接口的设备。     |
+|  isLocalDevice   | boolean | 否   | 否 |  是否为本地设备。<br /> - false：表示非本地设备，即被查询的其他设备。<br /> - true：表示本地设备，即当前正在使用该接口的设备。     |
 |  services        | Array&lt;[ServiceProfileInfo](#serviceprofileinfo15)&gt; | 否  | 是  | 服务配置信息列表。默认为空。 |
 |  productName<sup>18+</sup>     | string  | 否   | 是 |  设备所属的产品名称。默认为空。    |
 |  internalModel<sup>18+</sup>   | string  | 否   | 是 |  设备所属产品的内部型号。默认为空。 |
 
 
-## DeviceIconInfoFilterOptions<sup>18+</sup> 
+## DeviceIconInfoFilterOptions<sup>18+</sup>
 
 设备图标信息过滤选项。
 
@@ -130,7 +130,7 @@ import { distributedDeviceManager } from '@kit.DistributedServiceKit';
 |  productId      | string  | 否 | 否   |  设备所属产品ID。          |
 |  subProductId   | string  | 否 | 是   |  设备所属产品子ID。默认为空。      |
 |  imageType      | string  | 否 | 否   |  图片类型。固定值为"ID"，表示产品实物图。 |
-|  specName       | string  | 否 | 否   |  图片规格名称。取值范围：<br />- lg：大图（尺寸：1008×1008像素）。<br />- sm：小图（尺寸：256×256像素）。         |
+|  specName       | string  | 否 | 否   |  图片规格名称。取值范围：<br /> - lg：大图（尺寸：1008×1008像素）。<br /> - sm：小图（尺寸：256×256像素）。         |
 |  internalModel  | string  | 否 | 是   |  设备所属产品的内部型号。默认为空。        |
 
 ## DeviceIconInfo<sup>18+</sup>
@@ -148,7 +148,7 @@ import { distributedDeviceManager } from '@kit.DistributedServiceKit';
 |  productId      | string  | 否 | 否   |  设备所属产品ID。          |
 |  subProductId   | string  | 否 | 是   |  设备所属产品子ID。默认为空字符。     |
 |  imageType      | string  | 否 | 否   |  图片类型。固定值为"ID"，表示产品实物图。        |
-|  specName       | string  | 否 | 否   |  图片规格名称。取值范围：<br />- lg：大图（尺寸：1008×1008像素）。<br />- sm：小图（尺寸：256×256像素）。         |
+|  specName       | string  | 否 | 否   |  图片规格名称。取值范围：<br /> - lg：大图（尺寸：1008×1008像素）。<br /> - sm：小图（尺寸：256×256像素）。         |
 |  url            | string  | 否 | 否   |  URL。          |
 |  icon           | ArrayBuffer | 否| 否 | 图标。         |
 |  internalModel  | string  | 否 | 是   |  设备所属产品的内部型号。默认为空。         |
@@ -166,7 +166,7 @@ import { distributedDeviceManager } from '@kit.DistributedServiceKit';
 | 名称           | 类型  | 只读 | 可选              |  说明    |
 | -------------- | ---- | ------ | --------- | --------|
 |  wiseDeviceId       | string  | 否 | 否   |  已注册设备标识。          |
-|  onlineStatus    | number  | 否 | 否   |  设备在线状态，包括<br />- 0：表示设备处于离线状态。<br />- 1：表示设备处于在线状态。      |
+|  onlineStatus    | number  | 否 | 否   |  设备在线状态，包括<br /> - 0：表示设备处于离线状态。<br /> - 1：表示设备处于在线状态。      |
 
 ## DeviceIdentification<sup>24+</sup>
 
@@ -207,7 +207,7 @@ replyUiAction(action: number, actionResult: string): void
 
   | 参数名       | 类型            | 必填  | 说明                |
   | ------------- | --------------- | ---- | ------------------- |
-  | action        | number          | 是    | 用户操作动作。<br />- 0：允许授权。<br />- 1：取消授权。<br />- 2：授权框用户操作超时。<br />- 3：取消pin码框展示。<br />- 4：取消pin码输入框展示。<br />- 5：pin码输入框确定操作。     |
+  | action        | number          | 是    | 用户操作动作。<br /> - 0：允许授权。<br /> - 1：取消授权。<br /> - 2：授权框用户操作超时。<br /> - 3：取消pin码框展示。<br /> - 4：取消pin码输入框展示。<br /> - 5：pin码输入框确定操作。     |
   | actionResult        | string          | 是    | 表示用户操作结果，长度范围1~255字符。 |
 
 **错误码：**
@@ -224,7 +224,6 @@ replyUiAction(action: number, actionResult: string): void
 
 <!--code_no_check-->
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   try {
@@ -241,7 +240,7 @@ replyUiAction(action: number, actionResult: string): void
     dmInstance.replyUiAction(operation, 'extra');
   } catch (err) {
     let e: BusinessError = err as BusinessError;
-    console.error('replyUiAction errCode:' + e.code + ',errMessage:' + e.message);
+    console.error(`replyUiAction errCode: ${e.code}, errMessage: ${e.message}`);
   }
   ```
 
@@ -272,7 +271,7 @@ on(type: 'replyResult', callback: Callback&lt;{ param: string;}&gt;): void
 
 | 错误码ID | 错误信息                                                        |
 | -------- | --------------------------------------------------------------- |
-| 201 | Permission verification failed. The application does not have the permission required to call the API.    |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.  |
 | 202 | Permission verification failed. A non-system application calls a system API.                            |
 | 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter type; 3. Parameter verification failed; 4. The size of specified type is greater than 255. |
 
@@ -280,7 +279,6 @@ on(type: 'replyResult', callback: Callback&lt;{ param: string;}&gt;): void
 
 <!--code_no_check-->
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   class Data {
@@ -301,7 +299,7 @@ on(type: 'replyResult', callback: Callback&lt;{ param: string;}&gt;): void
     });
   } catch (err) {
     let e: BusinessError = err as BusinessError;
-    console.error('replyResult errCode:' + e.code + ',errMessage:' + e.message);
+    console.error(`replyResult errCode: ${e.code}, errMessage: ${e.message}`);
   }
   ```
 
@@ -340,7 +338,6 @@ off(type: 'replyResult', callback?: Callback&lt;{ param: string;}&gt;): void
 
 <!--code_no_check-->
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   try {
@@ -348,7 +345,7 @@ off(type: 'replyResult', callback?: Callback&lt;{ param: string;}&gt;): void
     dmInstance.off('replyResult');
   } catch (err) {
     let e: BusinessError = err as BusinessError;
-    console.error('replyResult errCode:' + e.code + ',errMessage:' + e.message);
+    console.error(`replyResult errCode: ${e.code}, errMessage: ${e.message}`);
   }
   ```
 
@@ -388,7 +385,6 @@ setHeartbeatPolicy(policy: StrategyForHeartbeat, delayTime: number): void
 
 <!--code_no_check-->
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   try {
@@ -398,7 +394,7 @@ setHeartbeatPolicy(policy: StrategyForHeartbeat, delayTime: number): void
     dmInstance.setHeartbeatPolicy(policy, delayTime);
   } catch (err) {
     let e: BusinessError = err as BusinessError;
-    console.error('setHeartbeatPolicy errCode:' + e.code + ',errMessage:' + e.message);
+    console.error(`setHeartbeatPolicy errCode: ${e.code}, errMessage: ${e.message}`);
   }
   ```
 
@@ -444,19 +440,18 @@ getDeviceProfileInfoList(filterOptions: DeviceProfileInfoFilterOptions): Promise
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   try {
     let dmInstance = distributedDeviceManager.createDeviceManager('ohos.samples.jsHelloWorld');
     dmInstance.getDeviceProfileInfoList({"isCloud": false}).then((data: Array<distributedDeviceManager.DeviceProfileInfo>) => {
       console.info('getDeviceProfileInfoList' + JSON.stringify(data));
-    }).catch((e: BusinessError) => {
-      console.error('getDeviceProfileInfoList errCode:' + e.code + ',errMessage:' + e.message);
+    }).catch((err: BusinessError) => {
+      let e: BusinessError = err as BusinessError;
     });
   } catch (err) {
     let e: BusinessError = err as BusinessError;
-    console.error('getDeviceProfileInfoList errCode:' + e.code + ',errMessage:' + e.message);
+    console.error(`getDeviceProfileInfoList errCode: ${e.code}, errMessage: ${e.message}`);
   }
   ```
 
@@ -500,7 +495,6 @@ putDeviceProfileInfoList(deviceProfileInfoList: Array&lt;DeviceProfileInfo&gt;):
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   try {
@@ -509,11 +503,11 @@ putDeviceProfileInfoList(deviceProfileInfoList: Array&lt;DeviceProfileInfo&gt;):
     dmInstance.putDeviceProfileInfoList(deviceProfileInfoList).then((data:number) => {
       console.info('put device profile info:' + JSON.stringify(data));
     }).catch((e: BusinessError) => {
-      console.error('putDeviceProfileInfoList errCode:' + e.code + ',errMessage:' + e.message);
+      console.error(`putDeviceProfileInfoList errCode: ${e.code}, errMessage: ${e.message}`);
     });
   } catch (err) {
     let e: BusinessError = err as BusinessError;
-    console.error('putDeviceProfileInfoList errCode:' + e.code + ',errMessage:' + e.message);
+    console.error(`putDeviceProfileInfoList errCode: ${e.code}, errMessage: ${e.message}`);
   }
   ```
 
@@ -559,9 +553,8 @@ getDeviceIconInfo(filterOptions: DeviceIconInfoFilterOptions): Promise&lt;Device
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
+
   try {
     let dmInstance = distributedDeviceManager.createDeviceManager('ohos.samples.jsHelloWorld');
     let productIds:Array<string> = ['M0D2', 'M0D3', 'M0D5', 'M0AB', 'M0BD', 'M0E9', 'M0BC', 'M0EA'];
@@ -577,12 +570,12 @@ getDeviceIconInfo(filterOptions: DeviceIconInfoFilterOptions): Promise&lt;Device
     }
     dmInstance.getDeviceIconInfo(options).then((data: distributedDeviceManager.DeviceIconInfo) => {
       console.info('getDeviceIconInfo' + JSON.stringify(data));
-    }).catch((e : BusinessError) => {
-      console.error('getDeviceIconInfo errCode:' + e.code + ',errMessage:' + e.message);
+    }).catch((err: BusinessError) => {
+      let e: BusinessError = err as BusinessError;
     });
   } catch (err) {
     let e: BusinessError = err as BusinessError;
-    console.error('getDeviceIconInfo errCode:' + e.code + ',errMessage:' + e.message);
+    console.error(`getDeviceIconInfo errCode: ${e.code}, errMessage: ${e.message}`);
   }
   ```
 
@@ -626,7 +619,6 @@ getLocalDisplayDeviceName(maxNameLength: number): Promise&lt;string&gt;
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   try {
@@ -635,11 +627,11 @@ getLocalDisplayDeviceName(maxNameLength: number): Promise&lt;string&gt;
     dmInstance.getLocalDisplayDeviceName(maxNameLength).then((data:string)=>{
       console.info('getLocalDisplayDeviceName name:' + JSON.stringify(data));
     }).catch((e: BusinessError)=>{
-      console.error('getLocalDisplayDeviceName errCode:' + e.code + ',errMessage:' + e.message);
+      console.error(`getLocalDisplayDeviceName errCode: ${e.code}, errMessage: ${e.message}`);
     });
   } catch (err) {
     let e: BusinessError = err as BusinessError;
-    console.error('getLocalDisplayDeviceName errCode:' + e.code + ',errMessage:' + e.message);
+    console.error(`getLocalDisplayDeviceName errCode: ${e.code}, errMessage: ${e.message}`);
   }
   ```
 
@@ -686,7 +678,6 @@ setLocalDeviceName(deviceName: string): Promise&lt;number&gt;
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   try {
@@ -695,11 +686,11 @@ setLocalDeviceName(deviceName: string): Promise&lt;number&gt;
     dmInstance.setLocalDeviceName(deviceName).then((data:number)=>{
       console.info('setLocalDeviceName name:' + JSON.stringify(data));
     }).catch((e: BusinessError)=>{
-      console.error('setLocalDeviceName errCode:' + e.code + ',errMessage:' + e.message);
+      console.error(`setLocalDeviceName errCode: ${e.code}, errMessage: ${e.message}`);
     });
   } catch (err) {
     let e: BusinessError = err as BusinessError;
-    console.error('setLocalDeviceName errCode:' + e.code + ',errMessage:' + e.message);
+    console.error(`setLocalDeviceName errCode: ${e.code}, errMessage: ${e.message}`);
   }
   ```
 
@@ -707,7 +698,7 @@ setLocalDeviceName(deviceName: string): Promise&lt;number&gt;
 
 setRemoteDeviceName(deviceId: string, deviceName: string): Promise&lt;number&gt;
 
-设置配件设备名称，使用Promise异步回调。
+设置远端设备名称，使用Promise异步回调。
 
 **需要权限**：ohos.permission.ACCESS_SERVICE_DM
 
@@ -721,7 +712,7 @@ setRemoteDeviceName(deviceId: string, deviceName: string): Promise&lt;number&gt;
 
   | 参数名       | 类型            | 必填  | 说明                |
   | ------------- | --------------- | ---- | ------------------- |
-  |  deviceId       | string         | 是    | 配件设备的UDID，没有UDID的设备取MAC或SN，优先取SN。     |
+  |  deviceId       | string         | 是    | 远端设备的UDID，没有UDID的设备取MAC或SN，优先取SN。     |
   |  deviceName       | string         | 是    | 自定义设备名称。字符串长度范围1~255。    |
 
 **返回值：**
@@ -748,7 +739,6 @@ setRemoteDeviceName(deviceId: string, deviceName: string): Promise&lt;number&gt;
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   try {
@@ -758,11 +748,11 @@ setRemoteDeviceName(deviceId: string, deviceName: string): Promise&lt;number&gt;
     dmInstance.setRemoteDeviceName(deviceId, deviceName).then((data:number)=>{
       console.info('setRemoteDeviceName name:' + JSON.stringify(data));
     }).catch((e: BusinessError)=>{
-      console.error('setRemoteDeviceName errCode:' + e.code + ',errMessage:' + e.message);
+      console.error(`setRemoteDeviceName errCode: ${e.code}, errMessage: ${e.message}`);
     });
   } catch (err) {
     let e: BusinessError = err as BusinessError;
-    console.error('setRemoteDeviceName errCode:' + e.code + ',errMessage:' + e.message);
+    console.error(`setRemoteDeviceName errCode: ${e.code}, errMessage: ${e.message}`);
   }
   ```
 
@@ -807,7 +797,6 @@ getDeviceNetworkIdList(filterOptions: NetworkIdQueryFilter): Promise&lt;Array&lt
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   try {
@@ -818,12 +807,12 @@ getDeviceNetworkIdList(filterOptions: NetworkIdQueryFilter): Promise&lt;Array&lt
     let dmInstance = distributedDeviceManager.createDeviceManager('ohos.samples.jsHelloWorld');
     dmInstance.getDeviceNetworkIdList(queryFiler).then((data:Array<string>) => {
       console.info('getDeviceNetworkIdList name:' + JSON.stringify(data));
-    }).catch((e: BusinessError) => {
-      console.error('getDeviceNetworkIdList errCode:' + e.code + ',errMessage:' + e.message);
+    }).catch((err: BusinessError) => {
+      let e: BusinessError = err as BusinessError;
     })
   } catch (err) {
     let e: BusinessError = err as BusinessError;
-    console.error('getDeviceNetworkIdList errCode:' + e.code + ',errMessage:' + e.message);
+    console.error(`getDeviceNetworkIdList errCode: ${e.code}, errMessage: ${e.message}`);
   }
   ```
 ### getIdentificationByDeviceIds<sup>24+</sup>
@@ -910,7 +899,6 @@ restoreLocalDeviceName(): void
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   try {
@@ -918,7 +906,7 @@ restoreLocalDeviceName(): void
     dmInstance.restoreLocalDeviceName();
   } catch (err) {
     let e: BusinessError = err as BusinessError;
-    console.error('restoreLocalDeviceName errCode:' + e.code + ',errMessage:' + e.message);
+    console.error(`restoreLocalDeviceName errCode: ${e.code}, errMessage: ${e.message}`);
   }
   ```
 
@@ -953,7 +941,6 @@ restoreLocalDeivceName(): void
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   try {
@@ -961,11 +948,12 @@ restoreLocalDeivceName(): void
     dmInstance.restoreLocalDeivceName();
   } catch (err) {
     let e: BusinessError = err as BusinessError;
-    console.error('restoreLocalDeivceName errCode:' + e.code + ',errMessage:' + e.message);
+    console.error(`restoreLocalDeivceName errCode: ${e.code}, errMessage: ${e.message}`);
   }
   ```
 
 ### getOsTypeByNetworkId
+
 getOsTypeByNetworkId(networkId: string): number
 
 根据设备网络ID查询设备操作系统类型。
@@ -1008,16 +996,15 @@ getOsTypeByNetworkId(networkId: string): number
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   try {
     let dmInstance = distributedDeviceManager.createDeviceManager('ohos.samples.jsHelloWorld');
     let networkId: string = 'test_network_id';
     let osType: number = dmInstance.getOsTypeByNetworkId(networkId);
-    console.info('getOsTypeByNetworkId result: ' + osType);
+    console.info(`getOsTypeByNetworkId result: ${osType}`);
   } catch (err) {
     let e: BusinessError = err as BusinessError;
-    console.error('getOsTypeByNetworkId errCode:' + e.code + ',errMessage:' + e.message);
+    console.error(`getOsTypeByNetworkId errCode: ${e.code}, errMessage: ${e.message}`);
   }
   ```

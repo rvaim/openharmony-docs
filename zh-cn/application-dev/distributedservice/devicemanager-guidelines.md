@@ -287,6 +287,8 @@ getAvailableDeviceListSync(): Array&lt;DeviceBasicInfo&gt;;
 
 设备信息查询。详细信息参见：[getAvailableDeviceListSync](../reference/apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)。
 
+除查询在线可信设备列表外，还可通过[getLocalDeviceNetworkId](../reference/apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getlocaldevicenetworkid)、[getLocalDeviceName](../reference/apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getlocaldevicename)、[getLocalDeviceType](../reference/apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getlocaldevicetype)、[getLocalDeviceId](../reference/apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getlocaldeviceid)、[getDeviceName](../reference/apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getdevicename)和[getDeviceType](../reference/apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getdevicetype)查询本机设备或指定可信设备的详细信息。
+
 ### 开发步骤
 
 1. 申请分布式数据同步权限。

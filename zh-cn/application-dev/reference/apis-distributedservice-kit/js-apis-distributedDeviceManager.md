@@ -59,7 +59,6 @@ createDeviceManager(bundleName: string): DeviceManager
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   try {
@@ -97,7 +96,6 @@ releaseDeviceManager(deviceManager: DeviceManager): void
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   try {
@@ -178,7 +176,6 @@ getAvailableDeviceListSync(): Array&lt;DeviceBasicInfo&gt;
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   try {
@@ -222,7 +219,6 @@ getAvailableDeviceList(callback: AsyncCallback&lt;Array&lt;DeviceBasicInfo&gt;&g
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   try {
@@ -272,7 +268,6 @@ getAvailableDeviceList(): Promise&lt;Array&lt;DeviceBasicInfo&gt;&gt;
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   try {
@@ -320,7 +315,6 @@ getLocalDeviceNetworkId(): string
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   try {
@@ -365,7 +359,6 @@ getLocalDeviceName(): string
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   try {
@@ -410,7 +403,6 @@ getLocalDeviceType(): number
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   try {
@@ -418,7 +410,7 @@ getLocalDeviceType(): number
     let dmInstance = distributedDeviceManager.createDeviceManager('ohos.samples.jsHelloWorld');
     // 获取本地设备类型
     let deviceType: number = dmInstance.getLocalDeviceType();
-    console.info('local device type: ' + JSON.stringify(deviceType));
+    console.info(`local device type: ${deviceType}`);
   } catch (err) {
     let error: BusinessError = err as BusinessError;
     console.error(`Failed to get local device type. Code: ${error.code}, message: ${error.message}`);
@@ -455,7 +447,6 @@ getLocalDeviceId(): string
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   try {
@@ -507,7 +498,6 @@ getDeviceName(networkId: string): string
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   try {
@@ -517,7 +507,7 @@ getDeviceName(networkId: string): string
     let dmInstance = distributedDeviceManager.createDeviceManager('ohos.samples.jsHelloWorld');
     // 通过设备网络标识获取设备名称
     let deviceName: string = dmInstance.getDeviceName(networkId);
-    console.info('device name: ' + JSON.stringify(deviceName)); 
+    console.info('device name: ' + JSON.stringify(deviceName));
   } catch (err) {
     let error: BusinessError = err as BusinessError;
     console.error(`Failed to get device name. Code: ${error.code}, message: ${error.message}`);
@@ -561,7 +551,6 @@ getDeviceType(networkId: string): number
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   try {
@@ -571,7 +560,7 @@ getDeviceType(networkId: string): number
     let dmInstance = distributedDeviceManager.createDeviceManager('ohos.samples.jsHelloWorld');
     // 通过设备网络标识获取设备类型
     let deviceType: number = dmInstance.getDeviceType(networkId);
-    console.info('device type: ' + JSON.stringify(deviceType)); 
+    console.info('device type: ' + JSON.stringify(deviceType));
   } catch (err) {
     let error: BusinessError = err as BusinessError;
     console.error(`Failed to get device type. Code: ${error.code}, message: ${error.message}`);
@@ -627,7 +616,6 @@ sequenceDiagram
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   // 发现标识，discoverTargetType为1表示发现目标为设备
@@ -673,7 +661,6 @@ stopDiscovering(): void
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   try {
@@ -689,7 +676,7 @@ stopDiscovering(): void
 
 ### bindTarget
 
-bindTarget(deviceId: string, bindParam: {[key:&nbsp;string]:&nbsp;Object;} , callback: AsyncCallback&lt;{deviceId: string;}>): void
+bindTarget(deviceId: string, bindParam: {[key:&nbsp;string]:&nbsp;Object;} , callback: AsyncCallback&lt;{deviceId: string;}&gt;): void
 
 认证设备，将发现的不可信设备通过认证流程绑定为可信设备<!--RP3--><!--RP3End-->。认证过程中，系统会根据bindParam中指定的认证类型发起认证请求，认证成功后设备将加入可信设备列表，可通过getAvailableDeviceListSync查询。当不再需要与目标设备进行分布式业务时，可调用unbindTarget解除绑定。使用callback异步回调。
 
@@ -721,7 +708,6 @@ bindTarget(deviceId: string, bindParam: {[key:&nbsp;string]:&nbsp;Object;} , cal
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   class BindResultData {
@@ -786,7 +772,6 @@ unbindTarget(deviceId: string): void
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   try {
@@ -833,7 +818,6 @@ on(type: 'deviceStateChange', callback: Callback&lt;{ action: DeviceStateChange;
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   class DeviceStateChangeData {
@@ -890,7 +874,6 @@ off(type: 'deviceStateChange', callback?: Callback&lt;{ action: DeviceStateChang
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   class DeviceStateChangeData {
@@ -947,7 +930,6 @@ on(type: 'discoverSuccess', callback: Callback&lt;{ device: DeviceBasicInfo; }&g
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   class DiscoverSuccessData {
@@ -958,7 +940,7 @@ on(type: 'discoverSuccess', callback: Callback&lt;{ device: DeviceBasicInfo; }&g
       networkId: ''
     };
   }
-  
+
   try {
     // 创建设备管理实例
     let dmInstance = distributedDeviceManager.createDeviceManager('ohos.samples.jsHelloWorld');
@@ -1003,7 +985,6 @@ off(type: 'discoverSuccess', callback?: Callback&lt;{ device: DeviceBasicInfo; }
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   class DiscoverSuccessData {
@@ -1045,7 +1026,7 @@ on(type: 'deviceNameChange', callback: Callback&lt;{ deviceName: string; }&gt;):
   | 参数名       | 类型                                     | 必填   | 说明                             |
   | -------- | ---------------------------------------- | ---- | ------------------------------ |
   | type     | string                                   | 是    | 注册设备名称改变回调，以便在设备名称改变时通知应用，固定为deviceNameChange。 |
-  | callback | Callback&lt;{&nbsp;deviceName:&nbsp;string;}&gt; | 是    | 注册设备名称改变的回调方法，返回变更后的设备名称。                |
+  | callback | Callback&lt;{&nbsp;deviceName:&nbsp;string;}&gt; | 是    | 注册设备名称改变的回调方法，返回变更后的设备名称。                 |
 
 **错误码：**
 
@@ -1059,7 +1040,6 @@ on(type: 'deviceNameChange', callback: Callback&lt;{ deviceName: string; }&gt;):
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   class DeviceNameChangeData {
@@ -1110,7 +1090,6 @@ off(type: 'deviceNameChange', callback?: Callback&lt;{ deviceName: string; }&gt;
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   class DeviceNameChangeData {
@@ -1161,7 +1140,6 @@ on(type: 'discoverFailure', callback: Callback&lt;{ reason: number; }&gt;): void
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   class DiscoverFailureData {
@@ -1212,7 +1190,6 @@ off(type: 'discoverFailure', callback?: Callback&lt;{ reason: number; }&gt;): vo
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   class DiscoverFailureData {
@@ -1263,7 +1240,6 @@ on(type: 'serviceDie', callback?: Callback&lt;{}&gt;): void
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   try {
@@ -1296,7 +1272,7 @@ off(type: 'serviceDie', callback?: Callback&lt;{}&gt;): void
   | 参数名       | 类型                    | 必填   | 说明                                       |
   | -------- | ----------------------- | ---- | ---------------------------------------- |
   | type     | string                  | 是    | 取消注册serviceDie回调，固定为serviceDie。 |
-  | callback | Callback&lt;{}&gt; | 否    | 指示要取消注册的serviceDie回调。如果指定该参数则取消对应callback，否则取消所有已注册的serviceDie回调。                  |
+  | callback | Callback&lt;{}&gt; | 否    | 指示要取消注册的serviceDie回调。如果指定该参数则取消对应callback，否则取消所有已注册的serviceDie回调。                     |
 
 **错误码：**
 
@@ -1310,7 +1286,6 @@ off(type: 'serviceDie', callback?: Callback&lt;{}&gt;): void
 **示例：**
 
   ```ts
-  import { distributedDeviceManager } from '@kit.DistributedServiceKit';
   import { BusinessError } from '@kit.BasicServicesKit';
 
   try {
