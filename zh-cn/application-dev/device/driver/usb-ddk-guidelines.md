@@ -71,7 +71,7 @@ USB DDK（USB Driver Development Kit）是为开发者提供的USB驱动程序�
 | int32_t OH_Usb_GetNonRootHubs(struct Usb_NonRootHubArray *nonRootHub) | 查询并返回非根集线器列表。请保证传入的指针参数是有效的，申请的非根集线器ID数组的大小建议不超过128，以避免过度占用内存。在使用完结构体之后，需释放成员内存，否则会造成资源泄漏。 |
 | UsbDdkErrCode OH_Usb_CreateDeviceMemBuffer(uint64_t deviceId, uint32_t size, uint8_t \*\*buffer) | 创建设备内存缓冲区。为避免资源泄漏，请在缓冲区使用完成后调用[OH_Usb_DestroyDeviceMemBuffer](#oh_usb_destroydevicemembuffer)销毁缓冲区。 |
 | UsbDdkErrCode OH_Usb_DestroyDeviceMemBuffer(uint8_t \*\*buffer) | 销毁通过[OH_Usb_CreateDeviceMemBuffer](#oh_usb_createdevicemembuffer)创建的设备内存缓冲区。为防止资源泄漏，请在缓冲区使用完毕后及时销毁。 |
-| UsbDdkErrCode OH_Usb_WritePipe(const struct UsbRequestPipe *pipe, uint8_t *buffer, uint32_t bufferSize, uint32_t offset, uint32_t writeLength, uint32_t *transferredLength) | 发送管道写请求。该接口为同步接口，适用于中断传输和批量传输。 |
+| UsbDdkErrCode OH_Usb_WritePipe(const struct UsbRequestPipe \*pipe, uint8_t \*buffer, uint32_t bufferSize, uint32_t offset, uint32_t writeLength, uint32_t \*transferredLength) | 发送管道写请求。该接口为同步接口，适用于中断传输和批量传输。 |
 | UsbDdkErrCode OH_Usb_ReadPipe(const struct UsbRequestPipe \*pipe, uint8_t \*buffer, uint32_t bufferSize, uint32_t offset, uint32_t readLength, uint32_t \*transferredLength) | 发送管道读请求。该接口为同步接口，适用于中断传输和批量传输。 |
 
 **版本变更说明：**
