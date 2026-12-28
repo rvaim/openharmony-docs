@@ -36,7 +36,7 @@
 
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
-| [ArkUI_SwiperArrow](#arkui_swiperarrow) | ArkUI_SwiperArrow | Swiper导航点箭头枚举值。 |
+| [ArkUI_SwiperArrow](#arkui_swiperarrow) | ArkUI_SwiperArrow | Swiper导航箭头枚举值。 |
 | [ArkUI_SwiperNestedScrollMode](#arkui_swipernestedscrollmode) | ArkUI_SwiperNestedScrollMode | Swiper组件和父组件的嵌套滚动模式。 |
 | [ArkUI_PageFlipMode](#arkui_pageflipmode) | ArkUI_PageFlipMode | Swiper组件鼠标滚轮翻页模式。 |
 | [ArkUI_SwiperAnimationMode](#arkui_swiperanimationmode) | ArkUI_SwiperAnimationMode | Swiper组件跳转到目标index的动画模式。 |
@@ -82,7 +82,7 @@
 | [float OH_ArkUI_SwiperDigitIndicator_GetTopPosition(ArkUI_SwiperDigitIndicator* indicator)](#oh_arkui_swiperdigitindicator_gettopposition) | 获取数字导航指示器距离Swiper组件顶部的距离。 |
 | [void OH_ArkUI_SwiperDigitIndicator_SetEndPosition(ArkUI_SwiperDigitIndicator* indicator, float value)](#oh_arkui_swiperdigitindicator_setendposition) | 设置数字导航指示器距离Swiper组件右边的距离，在从右至左显示的语言模式下，设置其距离Swiper组件左边的距离。 |
 | [float OH_ArkUI_SwiperDigitIndicator_GetEndPosition(ArkUI_SwiperDigitIndicator* indicator)](#oh_arkui_swiperdigitindicator_getendposition) | 获取数字导航指示器距离Swiper组件右边的距离，在从右至左显示的语言模式下，获取其距离Swiper组件左边的距离。 |
-| [void OH_ArkUI_SwiperDigitIndicator_SetBottomPosition(ArkUI_SwiperDigitIndicator* indicator, float value)](#oh_arkui_swiperdigitindicator_setbottomposition) | 设置数字导航指示器距离Swiper组件底部的距离。可通过[OH_ArkUI_SwiperDigitIndicator_SetIgnoreSizeOfBottom](#oh_arkui_swiperdigitindicator_setignoresizeofbottom)设置是否忽略导航点大小。 |
+| [void OH_ArkUI_SwiperDigitIndicator_SetBottomPosition(ArkUI_SwiperDigitIndicator* indicator, float value)](#oh_arkui_swiperdigitindicator_setbottomposition) | 设置数字导航指示器距离Swiper组件底部的距离。可通过[OH_ArkUI_SwiperDigitIndicator_SetIgnoreSizeOfBottom()](#oh_arkui_swiperdigitindicator_setignoresizeofbottom)设置是否忽略数字导航指示器大小。 |
 | [float OH_ArkUI_SwiperDigitIndicator_GetBottomPosition(ArkUI_SwiperDigitIndicator* indicator)](#oh_arkui_swiperdigitindicator_getbottomposition) | 获取数字导航指示器距离Swiper组件底部的距离。 |
 | [void OH_ArkUI_SwiperDigitIndicator_SetFontColor(ArkUI_SwiperDigitIndicator* indicator, uint32_t color)](#oh_arkui_swiperdigitindicator_setfontcolor) | 设置Swiper组件数字导航指示器字体颜色。 |
 | [uint32_t OH_ArkUI_SwiperDigitIndicator_GetFontColor(ArkUI_SwiperDigitIndicator* indicator)](#oh_arkui_swiperdigitindicator_getfontcolor) | 获取Swiper组件数字导航指示器字体颜色。 |
@@ -108,8 +108,8 @@
 | [uint32_t OH_ArkUI_SwiperArrowStyle_GetArrowColor(ArkUI_SwiperArrowStyle* arrowStyle)](#oh_arkui_swiperarrowstyle_getarrowcolor) | 获取Swiper组件导航箭头颜色。 |
 | [void OH_ArkUI_SwiperIndicator_SetSpace(ArkUI_SwiperIndicator* indicator, float space)](#oh_arkui_swiperindicator_setspace) | 设置导航点间距。 |
 | [float OH_ArkUI_SwiperIndicator_GetSpace(ArkUI_SwiperIndicator* indicator)](#oh_arkui_swiperindicator_getspace) | 获取导航点间距。 |
-| [void OH_ArkUI_SwiperDigitIndicator_SetIgnoreSizeOfBottom(ArkUI_SwiperDigitIndicator* indicator, int32_t ignoreSize)](#oh_arkui_swiperdigitindicator_setignoresizeofbottom) | 设置OH_ArkUI_SwiperDigitIndicator_SetBottomPosition是否忽略导航点大小。 |
-| [int32_t OH_ArkUI_SwiperDigitIndicator_GetIgnoreSizeOfBottom(ArkUI_SwiperDigitIndicator* indicator)](#oh_arkui_swiperdigitindicator_getignoresizeofbottom) | 获取OH_ArkUI_SwiperDigitIndicator_SetBottomPosition是否忽略导航点大小。 |
+| [void OH_ArkUI_SwiperDigitIndicator_SetIgnoreSizeOfBottom(ArkUI_SwiperDigitIndicator* indicator, int32_t ignoreSize)](#oh_arkui_swiperdigitindicator_setignoresizeofbottom) | 设置OH_ArkUI_SwiperDigitIndicator_SetBottomPosition是否忽略数字导航指示器大小。 |
+| [int32_t OH_ArkUI_SwiperDigitIndicator_GetIgnoreSizeOfBottom(ArkUI_SwiperDigitIndicator* indicator)](#oh_arkui_swiperdigitindicator_getignoresizeofbottom) | 获取OH_ArkUI_SwiperDigitIndicator_SetBottomPosition是否忽略数字导航指示器大小。 |
 
 ## 枚举类型说明
 
@@ -121,15 +121,15 @@ enum ArkUI_SwiperArrow
 
 **描述**
 
-Swiper导航点箭头枚举值。
+Swiper导航箭头枚举值。
 
 **起始版本：** 12
 
 | 枚举项 | 描述 |
 | -- | -- |
-| ARKUI_SWIPER_ARROW_HIDE = 0 | 不显示Swiper中导航点箭头。 |
-| ARKUI_SWIPER_ARROW_SHOW | 显示Swiper中导航点箭头。 |
-| ARKUI_SWIPER_ARROW_SHOW_ON_HOVER | 在hover状态下显示Swiper中导航点箭头。 |
+| ARKUI_SWIPER_ARROW_HIDE = 0 | 不显示Swiper中导航箭头。 |
+| ARKUI_SWIPER_ARROW_SHOW | 显示Swiper中导航箭头。 |
+| ARKUI_SWIPER_ARROW_SHOW_ON_HOVER | 在hover状态下显示Swiper中导航箭头。 |
 
 ### ArkUI_SwiperNestedScrollMode
 
@@ -145,8 +145,8 @@ Swiper组件和父组件的嵌套滚动模式。
 
 | 枚举项 | 描述 |
 | -- | -- |
-| ARKUI_SWIPER_NESTED_SRCOLL_SELF_ONLY = 0 | Swiper只自身滚动，不与父组件联动。 |
-| ARKUI_SWIPER_NESTED_SRCOLL_SELF_FIRST | Swiper自身先滚动，自身滚动到边缘以后父组件滚动。父组件滚动到边缘以后，如果父组件有边缘效果，则父组件触发边缘效果，否则Swiper触发边缘效果。 |
+| ARKUI_SWIPER_NESTED_SCROLL_SELF_ONLY = 0 | Swiper只自身滚动，不与父组件联动。 |
+| ARKUI_SWIPER_NESTED_SCROLL_SELF_FIRST | Swiper自身先滚动，自身滚动到边缘以后父组件滚动。父组件滚动到边缘以后，如果父组件有边缘效果，则父组件触发边缘效果，否则Swiper触发边缘效果。 |
 
 ### ArkUI_PageFlipMode
 
@@ -197,8 +197,8 @@ enum ArkUI_SwiperIndicatorType
 
 | 枚举项 | 描述 |
 | -- | -- |
-| ARKUI_SWIPER_INDICATOR_TYPE_DOT | 圆点指示器类型。 |
-| ARKUI_SWIPER_INDICATOR_TYPE_DIGIT | 数字指示器类型。 |
+| ARKUI_SWIPER_INDICATOR_TYPE_DOT | 圆点导航指示器类型。 |
+| ARKUI_SWIPER_INDICATOR_TYPE_DIGIT | 数字导航指示器类型。 |
 
 
 ## 函数说明
@@ -219,7 +219,7 @@ ArkUI_SwiperIndicator* OH_ArkUI_SwiperIndicator_Create(ArkUI_SwiperIndicatorType
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_SwiperIndicatorType](#arkui_swiperindicatortype) type | 导航指示器的类型。[ARKUI_SWIPER_INDICATOR_TYPE_DOT](#arkui_swiperindicatortype)为圆点指示器，适用于一般轮播场景；[ARKUI_SWIPER_INDICATOR_TYPE_DIGIT](#arkui_swiperindicatortype)为数字指示器，适用于需要精确显示当前页码和总页数的导航场景（如内容导航、步骤指引）。 |
+| [ArkUI_SwiperIndicatorType](#arkui_swiperindicatortype) type | 导航指示器的类型。[ARKUI_SWIPER_INDICATOR_TYPE_DOT](#arkui_swiperindicatortype)为圆点导航指示器，适用于一般轮播场景；[ARKUI_SWIPER_INDICATOR_TYPE_DIGIT](#arkui_swiperindicatortype)为数字导航指示器，适用于需要精确显示当前页码和总页数的导航场景（如内容导航、步骤指引）。 |
 
 **返回：**
 
@@ -286,7 +286,7 @@ float OH_ArkUI_SwiperIndicator_GetStartPosition(ArkUI_SwiperIndicator* indicator
 
 | 类型 | 说明 |
 | -- | -- |
-| float | 导航点距离Swiper组件左边的距离。单位：vp。 |
+| float | 导航点距离Swiper组件左边的距离，在从右至左显示的语言模式下，表示距离Swiper组件右边的距离。单位：vp。 |
 
 ### OH_ArkUI_SwiperIndicator_SetTopPosition()
 
@@ -372,7 +372,7 @@ float OH_ArkUI_SwiperIndicator_GetEndPosition(ArkUI_SwiperIndicator* indicator)
 
 | 类型 | 说明 |
 | -- | -- |
-| float | 导航点距离Swiper组件右边的距离。单位：vp。 |
+| float | 导航点距离Swiper组件右边的距离，在从右至左显示的语言模式下，表示距离Swiper组件左边的距离。单位：vp。 |
 
 ### OH_ArkUI_SwiperIndicator_SetBottomPosition()
 
@@ -563,7 +563,7 @@ void OH_ArkUI_SwiperIndicator_SetSelectedItemWidth(ArkUI_SwiperIndicator* indica
 | 参数项 | 描述 |
 | -- | -- |
 | [ArkUI_SwiperIndicator](capi-arkui-nativemodule-arkui-swiperindicator.md)* indicator | 导航指示器对象指针。 |
-| float value | 圆点导航指示器的宽。默认值：12，单位：vp。 |
+| float value | 被选中圆点导航指示器的宽。默认值：12，单位：vp。 |
 
 ### OH_ArkUI_SwiperIndicator_GetSelectedItemWidth()
 
@@ -606,7 +606,7 @@ void OH_ArkUI_SwiperIndicator_SetSelectedItemHeight(ArkUI_SwiperIndicator* indic
 | 参数项 | 描述 |
 | -- | -- |
 | [ArkUI_SwiperIndicator](capi-arkui-nativemodule-arkui-swiperindicator.md)* indicator | 导航指示器对象指针。 |
-| float value | 圆点导航指示器的高。默认值：6，单位：vp。 |
+| float value | 被选中圆点导航指示器的高。默认值：6，单位：vp。 |
 
 ### OH_ArkUI_SwiperIndicator_GetSelectedItemHeight()
 
@@ -818,7 +818,7 @@ ArkUI_SwiperDigitIndicator *OH_ArkUI_SwiperDigitIndicator_Create()
 
 **描述**
 
-创建Swiper组件的数字导航指示器。
+创建Swiper组件的数字导航指示器。调用此方法后，必须在使用完毕后调用OH_ArkUI_SwiperDigitIndicator_Destroy销毁数字导航指示器对象指针以释放资源，避免内存泄漏。
 
 **起始版本：** 19
 
@@ -983,7 +983,7 @@ void OH_ArkUI_SwiperDigitIndicator_SetBottomPosition(ArkUI_SwiperDigitIndicator*
 
 **描述**
 
-设置数字导航指示器距离Swiper组件底部的距离。可通过[OH_ArkUI_SwiperDigitIndicator_SetIgnoreSizeOfBottom](#oh_arkui_swiperdigitindicator_setignoresizeofbottom)设置是否忽略导航点大小。
+设置数字导航指示器距离Swiper组件底部的距离。可通过[OH_ArkUI_SwiperDigitIndicator_SetIgnoreSizeOfBottom()](#oh_arkui_swiperdigitindicator_setignoresizeofbottom)设置是否忽略数字导航指示器大小。
 
 **起始版本：** 19
 
@@ -992,7 +992,7 @@ void OH_ArkUI_SwiperDigitIndicator_SetBottomPosition(ArkUI_SwiperDigitIndicator*
 | 参数项 | 描述 |
 | -- | -- |
 | [ArkUI_SwiperDigitIndicator](capi-arkui-nativemodule-arkui-swiperdigitindicator.md)* indicator | 数字导航指示器对象指针。 |
-| float value | 数字导航指示器距离Swiper组件底部的距离。默认值：0，单位：vp。当[OH_ArkUI_SwiperDigitIndicator_SetIgnoreSizeOfBottom](#oh_arkui_swiperdigitindicator_setignoresizeofbottom)设置为1时，底部距离计算忽略导航点大小。 |
+| float value | 数字导航指示器距离Swiper组件底部的距离。默认值：0，单位：vp。当[OH_ArkUI_SwiperDigitIndicator_SetIgnoreSizeOfBottom()](#oh_arkui_swiperdigitindicator_setignoresizeofbottom)设置为1时，底部距离计算忽略数字导航指示器大小。 |
 
 ### OH_ArkUI_SwiperDigitIndicator_GetBottomPosition()
 
@@ -1535,7 +1535,7 @@ void OH_ArkUI_SwiperDigitIndicator_SetIgnoreSizeOfBottom(ArkUI_SwiperDigitIndica
 
 **描述**
 
-设置OH_ArkUI_SwiperDigitIndicator_SetBottomPosition是否忽略导航点大小。
+设置OH_ArkUI_SwiperDigitIndicator_SetBottomPosition是否忽略数字导航指示器大小。
 
 **起始版本：** 19
 
@@ -1543,8 +1543,8 @@ void OH_ArkUI_SwiperDigitIndicator_SetIgnoreSizeOfBottom(ArkUI_SwiperDigitIndica
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_SwiperDigitIndicator](capi-arkui-nativemodule-arkui-swiperdigitindicator.md)* indicator | 导航指示器对象指针。 |
-| int32_t ignoreSize | 是否忽略导航点大小。1表示忽略导航点大小，此时[OH_ArkUI_SwiperDigitIndicator_SetBottomPosition](#oh_arkui_swiperdigitindicator_setbottomposition)的底部距离计算将忽略导航点大小；0表示不忽略，默认值0。 |
+| [ArkUI_SwiperDigitIndicator](capi-arkui-nativemodule-arkui-swiperdigitindicator.md)* indicator | 数字导航指示器对象指针。 |
+| int32_t ignoreSize | 是否忽略数字导航指示器大小。1表示忽略数字导航指示器大小，此时[OH_ArkUI_SwiperDigitIndicator_SetBottomPosition()](#oh_arkui_swiperdigitindicator_setbottomposition)的底部距离计算将忽略数字导航指示器大小；0表示不忽略，默认值0。 |
 
 ### OH_ArkUI_SwiperDigitIndicator_GetIgnoreSizeOfBottom()
 
@@ -1554,7 +1554,7 @@ int32_t OH_ArkUI_SwiperDigitIndicator_GetIgnoreSizeOfBottom(ArkUI_SwiperDigitInd
 
 **描述**
 
-获取OH_ArkUI_SwiperDigitIndicator_SetBottomPosition是否忽略导航点大小。
+获取OH_ArkUI_SwiperDigitIndicator_SetBottomPosition是否忽略数字导航指示器大小。
 
 **起始版本：** 19
 
@@ -1568,4 +1568,4 @@ int32_t OH_ArkUI_SwiperDigitIndicator_GetIgnoreSizeOfBottom(ArkUI_SwiperDigitInd
 
 | 类型 | 说明 |
 | -- | -- |
-| int32_t | 是否忽略导航点大小。1表示忽略导航点大小，0表示不忽略。 |
+| int32_t | 是否忽略数字导航指示器大小。1表示忽略数字导航指示器大小，0表示不忽略。 |

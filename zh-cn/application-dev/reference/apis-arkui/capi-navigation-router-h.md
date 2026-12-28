@@ -76,7 +76,7 @@ enum ArkUI_RouterPageState
 | 枚举项 | 描述 |
 | -- | -- |
 | ARKUI_ROUTER_PAGE_STATE_ABOUT_TO_APPEAR = 0 | Router Page即将显示。 |
-| ARKUI_ROUTER_PAGE_STATE_ABOUT_TO_DISAPPEAR = 1 | Router Page即将隐藏。 |
+| ARKUI_ROUTER_PAGE_STATE_ABOUT_TO_DISAPPEAR = 1 | Router Page即将销毁。 |
 | ARKUI_ROUTER_PAGE_STATE_ON_SHOW = 2 | Router Page显示。 |
 | ARKUI_ROUTER_PAGE_STATE_ON_HIDE = 3 | Router Page隐藏。 |
 | ARKUI_ROUTER_PAGE_STATE_ON_BACK_PRESS = 4 | Router Page接收到返回操作时触发，例如用户点击返回键或调用返回导航接口。 |

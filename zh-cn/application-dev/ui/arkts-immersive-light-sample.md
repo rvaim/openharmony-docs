@@ -16,7 +16,7 @@
 
 在信息浏览类应用（如新闻、贴吧、小说阅读等应用）的场景中，用户上滑首页内容区后，标题栏显示范围可随之缩小，同时通过沉浸光感提升标题栏的交互体验。
 
-1. 设置底部Tabs悬浮并为Tabs组件开启沉浸光感，同时使用[ignoreLayoutSafeArea](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#ignorelayoutsafearea20)将显示内容延伸至底部状态栏区域，使应用整体体验更加一致。
+1. 设置底部Tabs悬浮并为Tabs组件开启沉浸光感，同时使用[ignoreLayoutSafeArea()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#ignorelayoutsafearea20)将显示内容延伸至底部导航条区域，使应用整体体验更加一致。
    <!-- @[immersive_tabs](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ImmersiveLightSense/entry/src/main/ets/pages/immersiveLightSense/BestPractice.ets) -->
    ```TypeScript
    @Entry
@@ -180,7 +180,7 @@
 
 当前沉浸光感存在生效约束，具体约束参考[沉浸光感功耗优化](./arkts-immersive-light-sense-constraints.md)。针对内容区滑动且内容区存在多层标题的场景，当内容区的标题滑动到标题栏区域时，可将对应的内容嵌入标题栏中显示，实现内容区标题在NavDestination标题栏区域的展示，从而提升用户交互体验。
 
-1. 提取内容区中小标题为独立组件。
+   1. 提取内容区标题为独立组件。
    <!-- @[classify_component](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ImmersiveLightSense/entry/src/main/ets/pages/immersiveLightSense/Utils.ets) -->
 
    ``` TypeScript
@@ -326,7 +326,7 @@
              this.listVisible = Visibility.Visible
              return
            }
-           this.titleHeight = (curOffset - this.titleEnd) / (this.titleHeight - this.titleEnd)
+           this.titleHeight = (curOffset - this.titleEnd) / (this.titleStart - this.titleEnd)
          })
        }.onShown(() => {
          let titleInfo = this.getUIContext().getComponentUtils().getRectangleById('text')

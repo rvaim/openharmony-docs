@@ -123,7 +123,7 @@ bindSheet半模态转场仅支持通过组件级开启方式开启沉浸光感�
 
 - 本组件沉浸光感效果仅在Navigation/NavDestination标题栏或横向Tabs中barPosition为BarPosition.End的底部TabBar中生效。在其他区域中设置沉浸光感效果不生效。
 - 材质样式为THIN或ULTRA_THIN时，[fontColor](../reference/apis-arkui/arkui-ts/ts-basic-components-button.md#fontcolor)使用系统预定义的可反色颜色资源，可随材质自动反色。
-- 当沉浸光感启用了光感交互反馈效果（[lightEffect](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)）时，按钮默认的点击态和悬浮态视觉反馈不再展示，由材质的光感交互反馈效果替代。
+- 当沉浸光感启用了光感交互反馈效果（[lightEffect](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)）时，按钮默认的按压态和悬浮态视觉反馈不再展示，由材质的光感交互反馈效果替代。
 - 配置沉浸光感但未设置[buttonStyle](../reference/apis-arkui/arkui-ts/ts-basic-components-button.md#buttonstyle11)、[backgroundColor](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#backgroundcolor)等颜色相关属性且未设置材质颜色时，默认生效Button主题色的材质样式。
 
 组件开启沉浸光感的效果请参见[示例9（设置按钮的沉浸光感效果）](../reference/apis-arkui/arkui-ts/ts-basic-components-button.md#示例9设置按钮的沉浸光感效果)。
@@ -193,7 +193,7 @@ bindSheet半模态转场仅支持通过组件级开启方式开启沉浸光感�
 - 本组件沉浸光感效果仅在Navigation/NavDestination标题栏或横向Tabs中barPosition为BarPosition.End的底部TabBar中生效。在其他区域中设置沉浸光感效果不生效。
 - SegmentButton的胶囊类多选分段按钮（[SegmentButtonOptions](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-SegmentButton.md#segmentbuttonoptions)的type为“capsule”且[SegmentButtonOptions](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-SegmentButton.md#segmentbuttonoptions)的multiply为true）不支持backgroundSystemMaterial，设置后不生效。MultiCapsuleSegmentButtonV2不支持沉浸光感。
 - 分段按钮开启沉浸光感后，支持选中项背景跟随手指拖拽，否则不支持跟随手指拖拽。
-- 设置自动反色时，即colorInvert为true，如果SegmentButton中的fontColor、selectedFontColor，或SegmentButtonV2中的itemFontColor、itemSelectedFontColor、itemIconFillColor、itemSelectedIconFillColor等使用支持反色的系统资源，颜色自动适配到材质背景色的反色。
+- 设置自动反色时，即colorInvert为true，如果SegmentButton中的fontColor、selectedFontColor，或SegmentButtonV2中的itemFontColor、itemSelectedFontColor、itemIconFillColor、itemSelectedIconFillColor等使用系统预定义的可反色颜色资源，颜色自动适配到材质背景色的反色。
  
 组件开启沉浸光感的效果请参见如下示例：使用SegmentButton时，请参考[示例8（设置背景板材质）](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-SegmentButton.md#示例8设置背景板材质)；使用SegmentButtonV2时，请参考[示例6（设置背景板材质）](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-SegmentButtonV2.md#示例6设置背景板材质)。
 

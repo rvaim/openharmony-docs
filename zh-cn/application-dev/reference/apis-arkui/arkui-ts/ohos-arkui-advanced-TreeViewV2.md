@@ -52,7 +52,7 @@ TreeViewV2({ treeControllerV2: TreeControllerV2 })
 
 | 名称 | 类型 | 必填 | 装饰器类型 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
-| treeControllerV2 | [TreeControllerV2](#treecontrollerv2) | 是 | @Param | 树视图节点控制器，用于控制树的节点信息，绑定至树视图组件后可通过该控制器对节点进行新增、删除、修改等操作。同一个控制器不可以控制多个树视图组件。 |
+| treeControllerV2 | [TreeControllerV2](#treecontrollerv2) | 是 | @Param | 树视图组件的控制器，用于控制树的节点信息，绑定至树视图组件后可通过该控制器对节点进行新增、删除、修改等操作。同一个控制器不可以控制多个树视图组件。 |
 
 
 ## TreeControllerV2
@@ -187,11 +187,11 @@ refreshNode(parentId: number, parentSubTitle: ResourceStr, currentSubtitle: Reso
 | symbolEditIconStyle | [SymbolGlyphModifier](ts-universal-attributes-attribute-symbolglyphmodifier.md#symbolglyphmodifier) | 否 | 是 | Symbol编辑图标样式，用于设置节点编辑态的系统Symbol图标。当需要使用系统Symbol图标作为编辑图标（如需要与系统风格一致、支持动态颜色等场景）时传入此参数，不传入时节点编辑态显示与非编辑态相同的图标。优先级大于editIcon，同时设置symbolEditIconStyle和editIcon时，只显示Symbol编辑图标。<br/>默认值：undefined   |
 | primaryTitle | [ResourceStr](ts-types.md#resourcestr) | 否 | 是 | 主标题。<br/>默认值：空字符串，表示不显示主标题。                           |
 | secondaryTitle | [ResourceStr](ts-types.md#resourcestr) | 否 | 是 | 副标题。<br/>默认值：空字符串，表示不显示副标题。                         |
-| container | [OnContainerCallback](#oncontainercallback) | 否 | 是 | 绑定在节点上的右键子组件容器，子组件由@Builder修饰。当需要为节点提供右键菜单或自定义右键操作时传入此参数，不传入时节点不显示右键菜单。<br/>默认值：() => void，表示不绑定右键子组件容器。 |
+| container | [OnContainerCallback](#oncontainercallback) | 否 | 是 | 绑定在节点上的右键子组件容器，子组件由@Builder修饰。当需要为节点提供右键菜单或自定义右键操作时传入此参数，不传入时节点不显示右键菜单。<br/>默认值：undefined，表示不绑定右键子组件容器。 |
 
 ## TreeListenerManagerV2
 
-树视图组件的监听管理器，用于管理树视图监听器的变化。将此对象绑定至树视图组件后使用，同一个监听管理器不可以控制多个树视图组件。该管理器采用单例模式设计，通过getInstance获取全局唯一实例，再通过getTreeListener获取监听器实例。
+树视图组件的监听管理器，用于管理树视图监听器。将此对象绑定至树视图组件后使用，同一个监听管理器不可以控制多个树视图组件。该管理器采用单例模式设计，通过getInstance获取全局唯一实例，再通过getTreeListener获取监听器实例。
 
 ### getInstance
 
@@ -241,7 +241,7 @@ getTreeListener(): TreeListenerV2
 
 ## TreeListenerV2
 
-树视图组件的监听器，用于监听树视图节点的变化。将此对象绑定至树视图组件后使用，同一个树视图监听器不可以控制多个树视图组件。该监听器提供on和once两种事件注册方式：on方法持续监听事件直至取消，once方法监听一次后自动销毁。使用完毕后，需在组件销毁时调用offNodeClick、offNodeAdd等方法取消监听，避免内存泄漏。
+树视图组件的监听器，用于监听树视图节点的变化。将此对象绑定至树视图组件后使用，同一个树视图监听器不可以控制多个树视图组件。该监听器提供两类事件注册方式：以on开头的方法（如onNodeClick）持续监听事件直至取消，以once开头的方法（如onceNodeClick）监听一次后自动销毁。使用完毕后，需在组件销毁时调用offNodeClick、offNodeAdd等方法取消监听，避免内存泄漏。
 
 ### onNodeClick
 
@@ -626,7 +626,7 @@ type OnChangedCallback = (callbackParam: CallbackParamV2) => void
 | -------- | -------- |---|---|------------------------------------------|
 | currentNodeId | number | 否 | 否 | 返回当前节点Id。<br />取值范围：大于等于0。              |
 | parentNodeId | number | 否 | 是 | 返回当前父节点Id。<br />取值范围：大于等于-1。<br />默认值：-1 |
-| childIndex | number | 否 | 是 | 返回子索引。<br />取值范围：大于等于-1。<br />默认值：-1<br />仅在节点移动事件中有效，表示移动后的位置索引。   |
+| childIndex | number | 否 | 是 | 返回子节点索引。<br />取值范围：大于等于-1。<br />默认值：-1<br />仅在节点移动事件中有效，表示移动后的位置索引。   |
 
 ## OnContainerCallback
 
@@ -666,9 +666,9 @@ import {
 @Entry
 @ComponentV2
 struct TreeViewV2Demo {
-  // 新建树形视图控制器
+  // 新建树视图控制器
   private treeControllerV2: TreeControllerV2 = new TreeControllerV2();
-  // 新建树形视图监听器
+  // 新建树视图监听器
   private treeListenerV2: TreeListenerV2 = TreeListenerManagerV2.getInstance().getTreeListener();
   // 记录当前点击的节点Id
   @Local clickNodeId: number = 0;
@@ -696,7 +696,7 @@ struct TreeViewV2Demo {
     this.treeListenerV2.onNodeDelete((callbackParam: CallbackParamV2) => {
       this.clickNodeId = callbackParam.currentNodeId;
     })
-    // 注册节点移动监听器
+    // 注册节点移动监听器（监听一次后自动销毁）
     this.treeListenerV2.onceNodeMove((callbackParam: CallbackParamV2) => {
       this.clickNodeId = callbackParam.currentNodeId;
       console.info(`Node moved to index: ${callbackParam.childIndex}`);
@@ -807,7 +807,7 @@ struct TreeViewV2Demo {
   build(): void {
     Column() {
       SideBarContainer(SideBarContainerType.Embed) {
-        // 树形视图组件
+        // 树视图组件
         TreeViewV2({ treeControllerV2: this.treeControllerV2 })
         Row() {
           Divider().vertical(true).strokeWidth(2).color(0x000000).lineCap(LineCapStyle.Round)
@@ -859,9 +859,9 @@ import {
 @Entry
 @ComponentV2
 struct TreeViewV2Demo {
-  // 新建树形视图控制器
+  // 新建树视图控制器
   private treeControllerV2: TreeControllerV2 = new TreeControllerV2();
-  // 新建树形视图监听器
+  // 新建树视图监听器
   private treeListenerV2: TreeListenerV2 = TreeListenerManagerV2.getInstance().getTreeListener();
   // 记录当前点击的节点Id
   @Local clickNodeId: number = 0;
@@ -1022,7 +1022,7 @@ struct TreeViewV2Demo {
   build(): void {
     Column() {
       SideBarContainer(SideBarContainerType.Embed) {
-        // 树形视图组件
+        // 树视图组件
         TreeViewV2({ treeControllerV2: this.treeControllerV2 })
         Row() {
           Divider().vertical(true).strokeWidth(2).color(0x000000).lineCap(LineCapStyle.Round)

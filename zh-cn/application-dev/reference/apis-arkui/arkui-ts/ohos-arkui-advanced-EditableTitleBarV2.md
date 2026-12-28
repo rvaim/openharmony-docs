@@ -58,7 +58,7 @@ EditableTitleBarV2({leftIcon?: EditableLeftIconV2, title: ResourceStr \| Editabl
 | title | [ResourceStr](ts-types.md#resourcestr) \| [EditableTitleV2](#editabletitlev2) | 是 | \@Param | 标题内容，支持字符串或对象形式配置。传入字符串时仅显示主标题，传入EditableTitleV2对象时可同时配置主标题和副标题。<br/>默认值：new EditableTitleV2()，表示标题内容为空。 |
 | imageItem | [EditableTitleBarItemV2](#editabletitlebaritemv2) | 否 | \@Param | 左侧头像菜单项。需要在标题栏左侧显示头像时传入此参数，不传入时取默认值，不显示头像。<br/>默认值：undefined。<br/>**说明：** 左侧头像不支持配置无障碍属性。 |
 | menuItems | Array&lt;[EditableTitleBarMenuItemV2](#editabletitlebarmenuitemv2)&gt; | 否 | \@Param | 右侧菜单项列表。需要在标题栏右侧显示自定义操作按钮时传入此参数，不传入时取默认值，不显示右侧菜单项列表。<br/>**说明：** 最多支持配置3个菜单项，如果同时配置保存按钮，则最多支持2个菜单项。超出数量限制的菜单项不显示。<br/>默认值：undefined。 |
-| saveButton | [EditableSaveButtonV2](#editablesavebuttonv2) | 否 | \@Param | 保存按钮配置。需要对标题栏右侧保存按钮的控制显示或隐藏状态、设置默认焦点、或者设置保存回调函数时传入此参数，不传入时取默认值，显示保存按钮。如果同时配置menuItems，则menuItems最多支持2个菜单项。<br/>默认值：undefined，显示保存按钮。 |
+| saveButton | [EditableSaveButtonV2](#editablesavebuttonv2) | 否 | \@Param | 保存按钮配置。需要控制标题栏右侧保存按钮的显示或隐藏状态、设置默认焦点、或者设置保存回调函数时传入此参数，不传入时取默认值，显示保存按钮。如果同时配置menuItems，则menuItems最多支持2个菜单项。<br/>默认值：undefined，显示保存按钮。 |
 | options | [EditableTitleBarStyleV2](#editabletitlebarstylev2) | 是 | \@Param | 标题栏样式和布局配置。需要自定义标题栏背景、安全区域、边距等样式时传入此参数。不传入时取默认值，使用默认标题栏样式。<br/>默认值：new EditableTitleBarStyleV2()。 |
 
 
@@ -279,7 +279,7 @@ EditableTitleV2的构造函数。
 | accessibilityLevel | string | 否 | 否 | 可访问性级别，用于控制当前项是否可被无障碍辅助服务所识别。<br/>支持的值为：<br/>"auto"：当前组件会根据情况转换成"yes"或"no"。<br/>"yes"：当前组件可被无障碍辅助服务所识别。<br/>"no"：当前组件不可被无障碍辅助服务所识别。<br/>"no-hide-descendants"：当前组件及其所有子组件不可被无障碍辅助服务所识别。<br/>传入不在上述范围内的值时，按"auto"处理。<br/>默认值："auto"。<br/>**装饰器类型：** @Trace  |
 | accessibilityText | [ResourceStr](ts-types.md#resourcestr) | 否 | 是 | 屏幕阅读器的可访问性文本。当组件不包含文本属性时，设置此属性可使屏幕朗读选中此组件时播报无障碍文本内容。<br/>默认值：有label时默认值为当前项label属性内容，没有设置label时，默认值为" "。<br/>**装饰器类型：** @Trace |
 | accessibilityDescription | [ResourceStr](ts-types.md#resourcestr) | 否 | 是 | 可访问性描述。此描述用于向用户详细解释当前组件的操作及可能产生的后果。若组件同时具备文本属性和无障碍说明属性，被选中时系统将先播报文本属性，再播报无障碍说明属性。<br/>默认值："单指双击即可执行"。<br/>**装饰器类型：** @Trace |
-| defaultFocus | boolean | 否 | 否 | 是否设置为默认获焦。<br/>true：获焦。<br/>false：不获焦。<br/>默认值：false。<br/>如果标题栏同时设置了多个可操作区域为默认焦点，则设置过默认焦点的可操作区域中显示顺序的第一个为默认焦点。<br/>使用defaultFocus属性时，需提前将isEnabled属性设置为true，否则defaultFocus值会被识别为false。<br/>**装饰器类型：** @Trace |
+| defaultFocus | boolean | 否 | 否 | 是否默认获取焦点。<br/>true：获焦。<br/>false：不获焦。<br/>默认值：false。<br/>如果标题栏同时设置了多个可操作区域为默认焦点，则设置过默认焦点的可操作区域中显示顺序的第一个为默认焦点。<br/>使用defaultFocus属性时，需提前将isEnabled属性设置为true，否则defaultFocus值会被识别为false。<br/>**装饰器类型：** @Trace |
 
 ### constructor
 
@@ -557,7 +557,7 @@ struct EditableTitleBarV2Demo01 {
 
 ### 示例2（头像与背景模糊标题栏）
 
-本示例通过EditableTitleBarV2接口leftIcon、title、saveButton等，实现了编辑型标题栏设置背景模糊、头像、取消右侧保存图标及自定义标题栏外边距的功能。
+本示例通过EditableTitleBarV2接口leftIcon、title、saveButton等，实现了编辑型标题栏设置背景模糊、头像、取消右侧保存按钮及自定义标题栏外边距的功能。
 
 从API版本26.0.0开始，支持EditableTitleBarV2。
 
@@ -744,7 +744,7 @@ struct EditableTitleBarV2Demo03 {
         })
         Divider().height(2).color(0xCCCCCC)
         EditableTitleBarV2({
-          // 头像、自定义按钮不可用
+          // 头像可用，自定义按钮不可用
           leftIcon: new EditableLeftIconV2({
             iconType: EditableLeftIconTypeV2.Back,
             onAction: () => {
