@@ -38,7 +38,7 @@ createDeviceManager(bundleName: string, callback: AsyncCallback&lt;DeviceManager
 
 创建一个设备管理器实例。
 
-> 从API version 11 开始废弃。建议使用[distributedDeviceManager.createDeviceManager](js-apis-distributedDeviceManager.md#distributeddevicemanagercreatedevicemanager)替代。
+> 从API version 11 开始废弃。建议使用[distributedDeviceManager.createDeviceManager()](js-apis-distributedDeviceManager.md#distributeddevicemanagercreatedevicemanager)替代。
 
 **系统能力**：SystemCapability.DistributedHardware.DeviceManager
 
@@ -274,7 +274,7 @@ release(): void
 
 设备管理实例不再使用后，通过该方法释放DeviceManager实例。
 
-> 从API version 11 开始废弃。建议使用[distributedDeviceManager.releaseDeviceManager](js-apis-distributedDeviceManager.md#distributeddevicemanagerreleasedevicemanager)替代。
+> 从API version 11 开始废弃。建议使用[distributedDeviceManager.releaseDeviceManager()](js-apis-distributedDeviceManager.md#distributeddevicemanagerreleasedevicemanager)替代。
 
 **需要权限**：ohos.permission.ACCESS_SERVICE_DM
 
@@ -292,7 +292,7 @@ release(): void
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import { BusinessError } from '@ohos.base';
 
@@ -310,7 +310,7 @@ getTrustedDeviceListSync(): Array&lt;DeviceInfo&gt;
 
 同步获取所有可信设备列表。
 
-> 从API version 11 开始废弃。建议使用[getAvailableDeviceListSync](js-apis-distributedDeviceManager.md#getavailabledevicelistsync)替代。
+> 从API version 11 开始废弃。建议使用[getAvailableDeviceListSync()](js-apis-distributedDeviceManager.md#getavailabledevicelistsync)替代。
 
 **需要权限**：ohos.permission.ACCESS_SERVICE_DM
 
@@ -334,7 +334,7 @@ getTrustedDeviceListSync(): Array&lt;DeviceInfo&gt;
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import deviceManager from '@ohos.distributedHardware.deviceManager';
   import { BusinessError } from '@ohos.base';
@@ -384,7 +384,7 @@ getTrustedDeviceListSync(isRefresh: boolean): Array&lt;DeviceInfo&gt;
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import deviceManager from '@ohos.distributedHardware.deviceManager';
   import { BusinessError } from '@ohos.base';
@@ -403,7 +403,7 @@ getTrustedDeviceList(callback:AsyncCallback&lt;Array&lt;DeviceInfo&gt;&gt;): voi
 
 获取所有可信设备列表。使用callback异步回调。
 
-> 从API version 11 开始废弃。建议使用[getAvailableDeviceList](js-apis-distributedDeviceManager.md#getavailabledevicelist)替代。
+> 从API version 11 开始废弃。建议使用[getAvailableDeviceList()](js-apis-distributedDeviceManager.md#getavailabledevicelist)替代。
 
 **需要权限**：ohos.permission.ACCESS_SERVICE_DM
 
@@ -426,7 +426,7 @@ getTrustedDeviceList(callback:AsyncCallback&lt;Array&lt;DeviceInfo&gt;&gt;): voi
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import deviceManager from '@ohos.distributedHardware.deviceManager';
   import { BusinessError } from '@ohos.base';
@@ -451,7 +451,7 @@ getTrustedDeviceList(): Promise&lt;Array&lt;DeviceInfo&gt;&gt;
 
 获取所有可信设备列表。使用Promise异步回调。
 
-> 从API version 11 开始废弃。建议使用[getAvailableDeviceList](js-apis-distributedDeviceManager.md#getavailabledevicelist-1)替代。
+> 从API version 11 开始废弃。建议使用[getAvailableDeviceList()](js-apis-distributedDeviceManager.md#getavailabledevicelist-1)替代。
 
 **需要权限**：ohos.permission.ACCESS_SERVICE_DM
 
@@ -473,7 +473,7 @@ getTrustedDeviceList(): Promise&lt;Array&lt;DeviceInfo&gt;&gt;
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import deviceManager from '@ohos.distributedHardware.deviceManager';
   import { BusinessError } from '@ohos.base';
@@ -491,7 +491,7 @@ getLocalDeviceInfoSync(): DeviceInfo
 
 同步获取本地设备信息。
 
-> 从API version 11 开始废弃。建议使用[getLocalDeviceNetworkId](js-apis-distributedDeviceManager.md#getlocaldevicenetworkid),[getLocalDeviceName](js-apis-distributedDeviceManager.md#getlocaldevicename),[getLocalDeviceType](js-apis-distributedDeviceManager.md#getlocaldevicetype),[getLocalDeviceId](js-apis-distributedDeviceManager.md#getlocaldeviceid)替代。
+> 从API version 11 开始废弃。建议使用[getLocalDeviceNetworkId()](js-apis-distributedDeviceManager.md#getlocaldevicenetworkid),[getLocalDeviceName()](js-apis-distributedDeviceManager.md#getlocaldevicename),[getLocalDeviceType()](js-apis-distributedDeviceManager.md#getlocaldevicetype),[getLocalDeviceId()](js-apis-distributedDeviceManager.md#getlocaldeviceid)替代。
 
 **需要权限**：ohos.permission.ACCESS_SERVICE_DM
 
@@ -515,7 +515,7 @@ getLocalDeviceInfoSync(): DeviceInfo
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import deviceManager from '@ohos.distributedHardware.deviceManager';
   import { BusinessError } from '@ohos.base';
@@ -534,7 +534,7 @@ getLocalDeviceInfo(callback:AsyncCallback&lt;DeviceInfo&gt;): void
 
 获取本地设备信息。使用callback异步回调。
 
-> 从API version 11 开始废弃。建议使用[getLocalDeviceNetworkId](js-apis-distributedDeviceManager.md#getlocaldevicenetworkid),[getLocalDeviceName](js-apis-distributedDeviceManager.md#getlocaldevicename),[getLocalDeviceType](js-apis-distributedDeviceManager.md#getlocaldevicetype),[getLocalDeviceId](js-apis-distributedDeviceManager.md#getlocaldeviceid)替代。
+> 从API version 11 开始废弃。建议使用[getLocalDeviceNetworkId()](js-apis-distributedDeviceManager.md#getlocaldevicenetworkid),[getLocalDeviceName()](js-apis-distributedDeviceManager.md#getlocaldevicename),[getLocalDeviceType()](js-apis-distributedDeviceManager.md#getlocaldevicetype),[getLocalDeviceId()](js-apis-distributedDeviceManager.md#getlocaldeviceid)替代。
 
 **需要权限**：ohos.permission.ACCESS_SERVICE_DM
 
@@ -557,7 +557,7 @@ getLocalDeviceInfo(callback:AsyncCallback&lt;DeviceInfo&gt;): void
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import deviceManager from '@ohos.distributedHardware.deviceManager';
   import { BusinessError } from '@ohos.base';
@@ -583,7 +583,7 @@ getLocalDeviceInfo(): Promise&lt;DeviceInfo&gt;
 
 获取本地设备信息。使用Promise异步回调。
 
-> 从API version 11 开始废弃。建议使用[getLocalDeviceNetworkId](js-apis-distributedDeviceManager.md#getlocaldevicenetworkid),[getLocalDeviceName](js-apis-distributedDeviceManager.md#getlocaldevicename),[getLocalDeviceType](js-apis-distributedDeviceManager.md#getlocaldevicetype),[getLocalDeviceId](js-apis-distributedDeviceManager.md#getlocaldeviceid)替代。
+> 从API version 11 开始废弃。建议使用[getLocalDeviceNetworkId()](js-apis-distributedDeviceManager.md#getlocaldevicenetworkid),[getLocalDeviceName()](js-apis-distributedDeviceManager.md#getlocaldevicename),[getLocalDeviceType()](js-apis-distributedDeviceManager.md#getlocaldevicetype),[getLocalDeviceId()](js-apis-distributedDeviceManager.md#getlocaldeviceid)替代。
 
 **需要权限**：ohos.permission.ACCESS_SERVICE_DM
 
@@ -605,7 +605,7 @@ getLocalDeviceInfo(): Promise&lt;DeviceInfo&gt;
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import deviceManager from '@ohos.distributedHardware.deviceManager';
   import { BusinessError } from '@ohos.base';
@@ -623,7 +623,7 @@ getDeviceInfo(networkId: string, callback:AsyncCallback&lt;DeviceInfo&gt;): void
 
 通过指定设备的网络标识获取该设备的信息。使用callback异步回调。
 
-> 从API version 11 开始废弃。建议使用[getDeviceName](js-apis-distributedDeviceManager.md#getdevicename),[getDeviceType](js-apis-distributedDeviceManager.md#getdevicetype)替代。
+> 从API version 11 开始废弃。建议使用[getDeviceName()](js-apis-distributedDeviceManager.md#getdevicename),[getDeviceType()](js-apis-distributedDeviceManager.md#getdevicetype)替代。
 
 **需要权限**：ohos.permission.ACCESS_SERVICE_DM
 
@@ -647,7 +647,7 @@ getDeviceInfo(networkId: string, callback:AsyncCallback&lt;DeviceInfo&gt;): void
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import deviceManager from '@ohos.distributedHardware.deviceManager';
   import { BusinessError } from '@ohos.base';
@@ -674,7 +674,7 @@ getDeviceInfo(networkId: string): Promise&lt;DeviceInfo&gt;
 
 通过指定设备的网络标识获取该设备的信息。使用Promise异步回调。
 
-> 从API version 11 开始废弃。建议使用[getDeviceName](js-apis-distributedDeviceManager.md#getdevicename),[getDeviceType](js-apis-distributedDeviceManager.md#getdevicetype)替代。
+> 从API version 11 开始废弃。建议使用[getDeviceName()](js-apis-distributedDeviceManager.md#getdevicename),[getDeviceType()](js-apis-distributedDeviceManager.md#getdevicetype)替代。
 
 **需要权限**：ohos.permission.ACCESS_SERVICE_DM
 
@@ -703,7 +703,7 @@ getDeviceInfo(networkId: string): Promise&lt;DeviceInfo&gt;
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import deviceManager from '@ohos.distributedHardware.deviceManager';
   import { BusinessError } from '@ohos.base';
@@ -723,7 +723,7 @@ startDeviceDiscovery(subscribeInfo: SubscribeInfo): void
 
 发现周边设备。发现状态持续两分钟，超过两分钟，会停止发现，最大发现数量99个。
 
-> 从API version 11 开始废弃。建议使用[startDiscovering](js-apis-distributedDeviceManager.md#startdiscovering)替代。
+> 从API version 11 开始废弃。建议使用[startDiscovering()](js-apis-distributedDeviceManager.md#startdiscovering)替代。
 
 **需要权限**：ohos.permission.ACCESS_SERVICE_DM
 
@@ -749,7 +749,7 @@ startDeviceDiscovery(subscribeInfo: SubscribeInfo): void
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import { BusinessError } from '@ohos.base';
 
@@ -788,7 +788,7 @@ startDeviceDiscovery(subscribeInfo: SubscribeInfo, filterOptions?: string): void
 
 发现周边设备。发现状态持续两分钟，超过两分钟，会停止发现，最大发现数量99个。
 
-> 从API version 11 开始废弃。建议使用[startDiscovering](js-apis-distributedDeviceManager.md#startdiscovering)替代。
+> 从API version 11 开始废弃。建议使用[startDiscovering()](js-apis-distributedDeviceManager.md#startdiscovering)替代。
 
 **需要权限**：ohos.permission.ACCESS_SERVICE_DM
 
@@ -815,7 +815,7 @@ startDeviceDiscovery(subscribeInfo: SubscribeInfo, filterOptions?: string): void
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import { BusinessError } from '@ohos.base';
 
@@ -876,7 +876,7 @@ stopDeviceDiscovery(subscribeId: number): void
 
 停止发现周边设备。
 
-> 从API version 11 开始废弃。建议使用[stopDiscovering](js-apis-distributedDeviceManager.md#stopdiscovering)替代。
+> 从API version 11 开始废弃。建议使用[stopDiscovering()](js-apis-distributedDeviceManager.md#stopdiscovering)替代。
 
 **需要权限**：ohos.permission.ACCESS_SERVICE_DM
 
@@ -901,7 +901,7 @@ stopDeviceDiscovery(subscribeId: number): void
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import { BusinessError } from '@ohos.base';
 
@@ -947,7 +947,7 @@ publishDeviceDiscovery(publishInfo: PublishInfo): void
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import { BusinessError } from '@ohos.base';
 
@@ -1006,7 +1006,7 @@ unPublishDeviceDiscovery(publishId: number): void
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import { BusinessError } from '@ohos.base';
 
@@ -1026,7 +1026,7 @@ authenticateDevice(deviceInfo: DeviceInfo, authParam: AuthParam, callback: Async
 
 认证设备。
 
-> 从API version 11 开始废弃。建议使用[bindTarget](js-apis-distributedDeviceManager.md#bindtarget)替代。
+> 从API version 11 开始废弃。建议使用[bindTarget()](js-apis-distributedDeviceManager.md#bindtarget)替代。
 
 **需要权限**：ohos.permission.ACCESS_SERVICE_DM
 
@@ -1051,7 +1051,7 @@ authenticateDevice(deviceInfo: DeviceInfo, authParam: AuthParam, callback: Async
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import { BusinessError } from '@ohos.base';
 
@@ -1121,7 +1121,7 @@ unAuthenticateDevice(deviceInfo: DeviceInfo): void
 
 解除认证设备。
 
-> 从API version 11 开始废弃。建议使用[unbindTarget](js-apis-distributedDeviceManager.md#unbindtarget)替代。
+> 从API version 11 开始废弃。建议使用[unbindTarget()](js-apis-distributedDeviceManager.md#unbindtarget)替代。
 
 **需要权限**：ohos.permission.ACCESS_SERVICE_DM
 
@@ -1146,7 +1146,7 @@ unAuthenticateDevice(deviceInfo: DeviceInfo): void
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import { BusinessError } from '@ohos.base';
 
@@ -1204,7 +1204,7 @@ verifyAuthInfo(authInfo: AuthInfo, callback: AsyncCallback&lt;{deviceId: string,
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import { BusinessError } from '@ohos.base';
 
@@ -1254,7 +1254,7 @@ setUserOperation(operateAction: number, params: string): void
 
 设置用户ui操作行为。
 
-> 从API version 11 开始废弃。建议使用[replyUiAction](js-apis-distributedDeviceManager-sys.md#replyuiaction)替代。
+> 从API version 11 开始废弃。建议使用[replyUiAction()](js-apis-distributedDeviceManager-sys.md#replyuiaction)替代。
 
 **需要权限**：ohos.permission.ACCESS_SERVICE_DM
 
@@ -1279,7 +1279,7 @@ setUserOperation(operateAction: number, params: string): void
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import { BusinessError } from '@ohos.base';
 
@@ -1330,7 +1330,7 @@ requestCredentialRegisterInfo(requestInfo: string, callback: AsyncCallback<{regi
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import { BusinessError } from '@ohos.base';
 
@@ -1392,7 +1392,7 @@ importCredential(credentialInfo: string, callback: AsyncCallback<{resultInfo: st
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
 <!--code_no_check-->
   ```ts
   import { BusinessError } from '@ohos.base';
@@ -1487,7 +1487,7 @@ deleteCredential(queryInfo: string, callback: AsyncCallback<{resultInfo: string}
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import { BusinessError } from '@ohos.base';
 
@@ -1552,7 +1552,7 @@ ui状态变更回调。
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import { BusinessError } from '@ohos.base';
 
@@ -1607,7 +1607,7 @@ off(type: 'uiStateChange', callback?: Callback&lt;{ param: string}&gt;): void
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import { BusinessError } from '@ohos.base';
 
@@ -1649,7 +1649,7 @@ on(type: 'deviceStateChange',  callback: Callback&lt;{ action: DeviceStateChange
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import deviceManager from '@ohos.distributedHardware.deviceManager';
   import { BusinessError } from '@ohos.base';
@@ -1706,7 +1706,7 @@ off(type: 'deviceStateChange', callback?: Callback&lt;{ action: DeviceStateChang
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import deviceManager from '@ohos.distributedHardware.deviceManager';
   import { BusinessError } from '@ohos.base';
@@ -1763,7 +1763,7 @@ on(type: 'deviceFound', callback: Callback&lt;{ subscribeId: number, device: Dev
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import deviceManager from '@ohos.distributedHardware.deviceManager';
   import { BusinessError } from '@ohos.base';
@@ -1820,7 +1820,7 @@ off(type: 'deviceFound', callback?: Callback&lt;{ subscribeId: number, device: D
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import deviceManager from '@ohos.distributedHardware.deviceManager';
   import { BusinessError } from '@ohos.base';
@@ -1877,7 +1877,7 @@ on(type: 'discoverFail', callback: Callback&lt;{ subscribeId: number, reason: nu
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import { BusinessError } from '@ohos.base';
 
@@ -1926,7 +1926,7 @@ off(type: 'discoverFail', callback?: Callback&lt;{ subscribeId: number, reason: 
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import { BusinessError } from '@ohos.base';
 
@@ -1975,7 +1975,7 @@ on(type: 'publishSuccess', callback: Callback&lt;{ publishId: number }&gt;): voi
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import { BusinessError } from '@ohos.base';
 
@@ -2023,7 +2023,7 @@ off(type: 'publishSuccess', callback?: Callback&lt;{ publishId: number }&gt;): v
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import { BusinessError } from '@ohos.base';
 
@@ -2071,7 +2071,7 @@ on(type: 'publishFail', callback: Callback&lt;{ publishId: number, reason: numbe
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import { BusinessError } from '@ohos.base';
 
@@ -2120,7 +2120,7 @@ off(type: 'publishFail', callback?: Callback&lt;{ publishId: number, reason: num
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import { BusinessError } from '@ohos.base';
 
@@ -2169,7 +2169,7 @@ on(type: 'serviceDie', callback: () =&gt; void): void
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import { BusinessError } from '@ohos.base';
 
@@ -2213,7 +2213,7 @@ off(type: 'serviceDie', callback?: () =&gt; void): void
 
 **示例：**
 
-示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager](#devicemanagercreatedevicemanager)。
+示例中`dmInstance`的初始化请参见[deviceManager.createDeviceManager()](#devicemanagercreatedevicemanager)。
   ```ts
   import { BusinessError } from '@ohos.base';
 

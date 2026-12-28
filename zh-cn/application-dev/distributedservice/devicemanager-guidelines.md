@@ -106,7 +106,7 @@ ohos.permission.DISTRIBUTED_DATASYNC：分布式数据同步权限
 
 startDiscovering(discoverParam: {[key:&nbsp;string]:&nbsp;Object;} , filterOptions?: {[key:&nbsp;string]:&nbsp;Object;} ): void;
 
-发现周边同局域网或者开启蓝牙的设备。详细信息参见：[startDiscovering](../reference/apis-distributedservice-kit/js-apis-distributedDeviceManager.md#startdiscovering)。
+发现周边同局域网或者开启蓝牙的设备。详细信息参见：[startDiscovering()](../reference/apis-distributedservice-kit/js-apis-distributedDeviceManager.md#startdiscovering)。
 
 
 ### 开发步骤
@@ -225,7 +225,7 @@ startDiscovering(discoverParam: {[key:&nbsp;string]:&nbsp;Object;} , filterOptio
 
 bindTarget(deviceId: string, bindParam: {[key:&nbsp;string]:&nbsp;Object;} , callback: AsyncCallback&lt;{deviceId: string;}>): void;
 
-设备绑定。详细信息参见：[bindTarget](../reference/apis-distributedservice-kit/js-apis-distributedDeviceManager.md#bindtarget)。
+设备绑定。详细信息参见：[bindTarget()](../reference/apis-distributedservice-kit/js-apis-distributedDeviceManager.md#bindtarget)。
 
 ### 开发步骤
 
@@ -285,9 +285,9 @@ bindTarget(deviceId: string, bindParam: {[key:&nbsp;string]:&nbsp;Object;} , cal
 
 getAvailableDeviceListSync(): Array&lt;DeviceBasicInfo&gt;;
 
-设备信息查询。详细信息参见：[getAvailableDeviceListSync](../reference/apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)。
+设备信息查询。详细信息参见：[getAvailableDeviceListSync()](../reference/apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)。
 
-除查询在线可信设备列表外，还可通过[getLocalDeviceNetworkId](../reference/apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getlocaldevicenetworkid)、[getLocalDeviceName](../reference/apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getlocaldevicename)、[getLocalDeviceType](../reference/apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getlocaldevicetype)、[getLocalDeviceId](../reference/apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getlocaldeviceid)、[getDeviceName](../reference/apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getdevicename)和[getDeviceType](../reference/apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getdevicetype)查询本机设备或指定可信设备的详细信息。
+除查询在线可信设备列表外，还可通过[getLocalDeviceNetworkId()](../reference/apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getlocaldevicenetworkid)、[getLocalDeviceName()](../reference/apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getlocaldevicename)、[getLocalDeviceType()](../reference/apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getlocaldevicetype)、[getLocalDeviceId()](../reference/apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getlocaldeviceid)、[getDeviceName()](../reference/apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getdevicename)和[getDeviceType()](../reference/apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getdevicetype)查询本机设备或指定可信设备的详细信息。
 
 ### 开发步骤
 

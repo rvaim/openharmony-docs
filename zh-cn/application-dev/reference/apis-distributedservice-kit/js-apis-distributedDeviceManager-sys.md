@@ -918,7 +918,7 @@ restoreLocalDeivceName(): void
 
 > **说明：**
 >
-> 从API version 18开始支持，从API version 24开始废弃，建议使用[restoreLocalDeviceName](#restorelocaldevicename24)替代。
+> 从API version 18开始支持，从API version 24开始废弃，建议使用[restoreLocalDeviceName()](#restorelocaldevicename24)替代。
 
 **需要权限**：ohos.permission.ACCESS_SERVICE_DM
 
