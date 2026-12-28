@@ -48,8 +48,8 @@ TimePicker(options?: TimePickerOptions)
 | -------------------- | ----------------------------------------------- | ---- | ---- | ------------------------------------------------------------ |
 | selected             | Date                                            | 否   | 是   | 设置选中项的时间。<br>默认值：当前系统时间<br>从API version 10开始，该参数支持[$$](../../../ui/state-management/arkts-two-way-sync.md)双向绑定变量。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
 | format<sup>11+</sup> | [TimePickerFormat](#timepickerformat11枚举说明) | 否   | 是   | 指定需要显示的TimePicker的格式。<br>默认值：TimePickerFormat.HOUR_MINUTE <br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
-| start<sup>18+</sup>  | Date                                            | 否   | 是   | 指定时间选择组件的起始时间。<br>默认值：起始时间为00:00:00（小时=0，分钟=0）<br>**说明：**<br>1. 仅设置的小时和分钟生效。<br>2. 设置了start或end且为非默认值的场景下，API版本26.1.0之前loop()不生效，从API版本26.1.0开始，loop()对非边界列生效，对边界列不生效。 <br>**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
-| end<sup>18+</sup>    | Date                                            | 否   | 是   | 指定时间选择组件的结束时间。<br>默认值：结束时间为23:59:59（小时=23，分钟=59）<br>**说明：**<br>1. 仅设置的小时和分钟生效。<br>2. 设置了start或end且为非默认值的场景下，API版本26.1.0之前loop()不生效，从API版本26.1.0开始，loop()对非边界列生效，对边界列不生效。 <br>**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
+| start<sup>18+</sup>  | Date                                            | 否   | 是   | 指定时间选择组件的起始时间。<br>默认值：起始时间为00:00:00（小时=0，分钟=0）<br>**说明：**<br>1. 仅设置的小时和分钟生效。<br>2. 设置了start或end且为非默认值的场景下，API版本26.1.0之前loop不生效，从API版本26.1.0开始，loop对非边界列生效，对边界列不生效。 <br>**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
+| end<sup>18+</sup>    | Date                                            | 否   | 是   | 指定时间选择组件的结束时间。<br>默认值：结束时间为23:59:59（小时=23，分钟=59）<br>**说明：**<br>1. 仅设置的小时和分钟生效。<br>2. 设置了start或end且为非默认值的场景下，API版本26.1.0之前loop不生效，从API版本26.1.0开始，loop对非边界列生效，对边界列不生效。 <br>**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 
 在TimePicker组件滑动过程中修改TimePickerOptions中的属性，会导致这些属性无法生效。
 
@@ -127,7 +127,7 @@ useMilitaryTime(value: boolean)
 
 useMilitaryTime(isMilitaryTime: Optional\<boolean>)
 
-设置展示时间是否为24小时制，未通过该接口设置时，默认跟随系统设置展示。与[useMilitaryTime()](#usemilitarytime)相比，isMilitaryTime参数新增了对undefined类型的支持。
+设置展示时间是否为24小时制，未通过该接口设置时，默认跟随系统设置展示。与[useMilitaryTime](#usemilitarytime)相比，isMilitaryTime参数新增了对undefined类型的支持。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
@@ -167,7 +167,7 @@ disappearTextStyle(value: PickerTextStyle)
 
 disappearTextStyle(style: Optional\<PickerTextStyle>)
 
-设置边缘项（以选中项为基准向上或向下的第二项）的文本颜色、字号、字体粗细。与[disappearTextStyle()<sup>10+</sup>](#disappeartextstyle10)相比，style参数新增了对undefined类型的支持。
+设置边缘项（以选中项为基准向上或向下的第二项）的文本颜色、字号、字体粗细。与[disappearTextStyle<sup>10+</sup>](#disappeartextstyle10)相比，style参数新增了对undefined类型的支持。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
@@ -211,7 +211,7 @@ textStyle(value: PickerTextStyle)
 
 textStyle(style: Optional\<PickerTextStyle>)
 
-设置待选项（以选中项为基准向上或向下的第一项）的文本颜色、字号、字体粗细。与[textStyle()<sup>10+</sup>](#textstyle10)相比，style参数新增了对undefined类型的支持。
+设置待选项（以选中项为基准向上或向下的第一项）的文本颜色、字号、字体粗细。与[textStyle<sup>10+</sup>](#textstyle10)相比，style参数新增了对undefined类型的支持。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
@@ -251,7 +251,7 @@ selectedTextStyle(value: PickerTextStyle)
 
 selectedTextStyle(style: Optional\<PickerTextStyle>)
 
-设置选中项的文本颜色、字号及字体粗细。与[selectedTextStyle()<sup>10+</sup>](#selectedtextstyle10)相比，style参数新增了对undefined类型的支持。
+设置选中项的文本颜色、字号及字体粗细。与[selectedTextStyle<sup>10+</sup>](#selectedtextstyle10)相比，style参数新增了对undefined类型的支持。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
@@ -287,11 +287,11 @@ loop(value: boolean)
 
 loop(isLoop: Optional\<boolean>)
 
-设置是否启用循环模式。与[loop()<sup>11+</sup>](#loop11)相比，isLoop参数新增了对undefined类型的支持。
+设置是否启用循环模式。与[loop<sup>11+</sup>](#loop11)相比，isLoop参数新增了对undefined类型的支持。
 
 > **说明：**
 >
-> 设置了start或end且为非默认值的场景下，loop()不生效。
+> 设置了start或end且为非默认值的场景下，loop不生效。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
@@ -327,7 +327,7 @@ dateTimeOptions(value: DateTimeOptions)
 
 dateTimeOptions(timeFormat: Optional\<DateTimeOptions>)
 
-设置时分秒是否显示前导0。与[dateTimeOptions()<sup>12+</sup>](#datetimeoptions12)相比，timeFormat参数新增了对undefined类型的支持。
+设置时分秒是否显示前导0。与[dateTimeOptions<sup>12+</sup>](#datetimeoptions12)相比，timeFormat参数新增了对undefined类型的支持。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
@@ -359,7 +359,7 @@ enableHapticFeedback(enable: boolean)
 
 >**说明：**
 >
-> 从API version 18开始，该接口支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 从API version 18开始，该接口支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -377,7 +377,7 @@ enableHapticFeedback(enable: boolean)
 
 enableHapticFeedback(enable: Optional\<boolean>)
 
-设置是否开启触控反馈。与[enableHapticFeedback()<sup>12+</sup>](#enablehapticfeedback12)相比，enable参数新增了对undefined类型的支持。
+设置是否开启触控反馈。与[enableHapticFeedback<sup>12+</sup>](#enablehapticfeedback12)相比，enable参数新增了对undefined类型的支持。
 
 开启触控反馈时，需要在工程的src/main/module.json5文件的"module"内配置requestPermissions字段开启振动权限，配置如下：
 
@@ -405,7 +405,7 @@ enableHapticFeedback(enable: Optional\<boolean>)
 
 enableCascade(enabled: boolean)
 
-设置上午和下午的标识是否根据小时数自动切换，仅在[useMilitaryTime()](#usemilitarytime)设置为false时生效。自动切换适用于闹钟、日程等注重操作效率和流畅体验的日常消费场景，手动切换适用于医疗、法律等对时间精确性要求严苛、不容歧义的场景。
+设置上午和下午的标识是否根据小时数自动切换，仅在[useMilitaryTime](#usemilitarytime)设置为false时生效。自动切换适用于闹钟、日程等注重操作效率和流畅体验的日常消费场景，手动切换适用于医疗、法律等对时间精确性要求严苛、不容歧义的场景。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
@@ -417,16 +417,16 @@ enableCascade(enabled: boolean)
 
 | 参数名 | 类型                                          | 必填  | 说明                                                                                  |
 | ------ | --------------------------------------------- |-----|-------------------------------------------------------------------------------------|
-| enabled | boolean | 是   | 上午和下午的标识是否根据小时数自动切换，仅在useMilitaryTime()设置为false时生效。<br>- true：自动切换。当enabled设置为true时，仅在loop()参数同时为true时生效。<br>- false：不自动切换。上午/下午标识需手动选择，不会根据小时数自动调整。<br>默认值：false |
+| enabled | boolean | 是   | 上午和下午的标识是否根据小时数自动切换，仅在useMilitaryTime设置为false时生效。<br>- true：自动切换。当enabled设置为true时，仅在loop参数同时为true时生效。<br>- false：不自动切换。上午/下午标识需手动选择，不会根据小时数自动调整。<br>默认值：false |
 
 >**说明：**
 >
 > **制约关系：**
 >
-> - 若loop()为false，enableCascade(true)将不生效，上午/下午标识不会自动切换。
-> - loop()默认为true，未设置loop()时也可启用自动切换功能，无需显式调用loop(true)。
-> - 设置了非默认start/end时，enableCascade()的自动切换也不生效。
-> - 与useMilitaryTime()存在依赖：仅当useMilitaryTime()为false（12小时制）时，enableCascade()才生效。
+> - 若loop为false，enableCascade(true)将不生效，上午/下午标识不会自动切换。
+> - loop默认为true，未设置loop时也可启用自动切换功能，无需显式调用loop(true)。
+> - 设置了非默认start/end时，enableCascade的自动切换也不生效。
+> - 与useMilitaryTime存在依赖：仅当useMilitaryTime为false（12小时制）时，enableCascade才生效。
 
 ### digitalCrownSensitivity<sup>18+</sup>
 digitalCrownSensitivity(sensitivity: Optional\<CrownSensitivity>)
@@ -459,7 +459,7 @@ onChange(callback:&nbsp;(value:&nbsp;TimePickerResult )&nbsp;=&gt;&nbsp;void)
 
 滑动TimePicker后，时间选项归位至选中项位置时，触发该回调。不能通过双向绑定的状态变量触发。适用于需要在用户确认时间选择后执行保存、更新UI等操作的场景。
 
-回调会在滑动动画结束后触发，如果需要快速获取索引值变化，建议使用[onEnterSelectedArea()](#onenterselectedarea18)接口。需要注意的是，当[enableCascade()](#enablecascade18)设置为true时，由于上午/下午列与小时列存在联动关系，该回调的行为可能不符合预期，不建议在此场景下使用。
+回调会在滑动动画结束后触发，如果需要快速获取索引值变化，建议使用[onEnterSelectedArea](#onenterselectedarea18)接口。需要注意的是，当[enableCascade](#enablecascade18)设置为true时，由于上午/下午列与小时列存在联动关系，该回调的行为可能不符合预期，不建议在此场景下使用。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -475,9 +475,9 @@ onChange(callback:&nbsp;(value:&nbsp;TimePickerResult )&nbsp;=&gt;&nbsp;void)
 
 onChange(callback: Optional\<OnTimePickerChangeCallback>)
 
-滑动TimePicker后，时间选项归位至选中项位置时，触发该回调。不能通过双向绑定的状态变量触发。与[onChange()](#onchange)相比，callback参数新增了对undefined类型的支持。
+滑动TimePicker后，时间选项归位至选中项位置时，触发该回调。不能通过双向绑定的状态变量触发。与[onChange](#onchange)相比，callback参数新增了对undefined类型的支持。
 
-回调会在滑动动画结束后触发，如果需要快速获取索引值变化，建议使用[onEnterSelectedArea()](#onenterselectedarea18)接口。需要注意的是，当[enableCascade()](#enablecascade18)设置为true时，由于上午/下午列与小时列存在联动关系，该回调的行为可能不符合预期，不建议在此场景下使用。
+回调会在滑动动画结束后触发，如果需要快速获取索引值变化，建议使用[onEnterSelectedArea](#onenterselectedarea18)接口。需要注意的是，当[enableCascade](#enablecascade18)设置为true时，由于上午/下午列与小时列存在联动关系，该回调的行为可能不符合预期，不建议在此场景下使用。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
@@ -495,13 +495,13 @@ onChange(callback: Optional\<OnTimePickerChangeCallback>)
 
 onEnterSelectedArea(callback: Callback\<TimePickerResult>)
 
-滑动TimePicker过程中，选项进入分割线区域内，触发该回调。适用于需要在滑动过程中实时更新UI、实时验证时间范围等需要快速响应的场景。与onChange()相比，该回调触发时机更早，适合需要即时反馈的场景。
+滑动TimePicker过程中，选项进入分割线区域内，触发该回调。适用于需要在滑动过程中实时更新UI、实时验证时间范围等需要快速响应的场景。与onChange相比，该回调触发时机更早，适合需要即时反馈的场景。
 
-与[onChange()](#onchange)事件的差别在于，该事件的触发时机早于[onChange()](#onchange)事件，当滑动列的滑动距离超过选中项高度的一半时，选项已经进入分割线区域内，会触发该事件。当[enableCascade()](#enablecascade18)设置为true时，由于上午/下午列与小时列存在联动关系（即上午/下午标识会根据小时数自动调整），不建议使用该回调。该回调标识的是滑动过程中选项进入分割线区域内的节点，而联动变化的选项并不涉及滑动，因此，回调的返回值中，仅当前滑动列的值会正常变化，其余未滑动列的值保持不变。
+与[onChange](#onchange)事件的差别在于，该事件的触发时机早于[onChange](#onchange)事件，当滑动列的滑动距离超过选中项高度的一半时，选项已经进入分割线区域内，会触发该事件。当[enableCascade](#enablecascade18)设置为true时，由于上午/下午列与小时列存在联动关系（即上午/下午标识会根据小时数自动调整），不建议使用该回调。该回调标识的是滑动过程中选项进入分割线区域内的节点，而联动变化的选项并不涉及滑动，因此，回调的返回值中，仅当前滑动列的值会正常变化，其余未滑动列的值保持不变。
 
 > **说明：**
 >
-> 该接口不支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 该接口不支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
@@ -567,7 +567,7 @@ type OnTimePickerChangeCallback = (result: TimePickerResult) => void
 
 ### 示例1（设置文本样式）
 
-该示例通过配置[disappearTextStyle()](#disappeartextstyle10)、[textStyle()](#textstyle10)和[selectedTextStyle()](#selectedtextstyle10)实现文本选择器中的文本样式。
+该示例通过配置[disappearTextStyle](#disappeartextstyle10)、[textStyle](#textstyle10)和[selectedTextStyle](#selectedtextstyle10)实现文本选择器中的文本样式。
 
 ```ts
 // xxx.ets
@@ -597,7 +597,7 @@ struct TimePickerExample {
 
 ### 示例2（切换小时制）
 
-该示例通过配置useMilitaryTime()实现12小时制、24小时制的切换。
+该示例通过配置useMilitaryTime实现12小时制、24小时制的切换。
 
 ```ts
 // xxx.ets
@@ -637,7 +637,7 @@ struct TimePickerExample {
 
 ### 示例3（设置时间格式）
 
-该示例使用format和dateTimeOptions()设置TimePicker时间格式。
+该示例使用format和dateTimeOptions设置TimePicker时间格式。
 
 ```ts
 // xxx.ets
@@ -668,7 +668,7 @@ struct TimePickerExample {
 
 ### 示例4（设置循环滚动）
 
-该示例通过配置[loop()](#loop11)设置TimePicker是否循环滚动。
+该示例通过配置[loop](#loop11)设置TimePicker是否循环滚动。
 
 ```ts
 // xxx.ets
@@ -775,9 +775,9 @@ struct TimePickerExample {
 
 ### 示例7（设置上午/下午跟随时间联动）
 
-该示例通过配置[enableCascade()](#enablecascade18)、[loop()](#loop11)实现12小时制时上午/下午跟随时间联动。
+该示例通过配置[enableCascade](#enablecascade18)、[loop](#loop11)实现12小时制时上午/下午跟随时间联动。
 
-从API version 18开始，新增enableCascade()接口。
+从API version 18开始，新增enableCascade接口。
 
 ```ts
 // xxx.ets
