@@ -400,10 +400,10 @@ toLocaleString(): string
 **示例：**
 
 ```ts
-// 当前应用所在系统为法国地区
+// 当前应用所在系统为美国地区
 let array = new collections.Int32Array([1000, 2000, 3000]);
 let stringArray = array.toLocaleString();
-console.info(stringArray); // 预期输出：1 000,2 000,3 000
+console.info(stringArray); // 预期输出：1,000,2,000,3,000
 ```
 
 ## copyWithin
@@ -770,7 +770,7 @@ lastIndexOf(searchElement: number, fromIndex?: number): number
 
 | 参数名           | 类型     | 必填  | 说明                                                                                |
 | ------------- | ------ | --- | --------------------------------------------------------------------------------- |
-| searchElement | number | 是   | 待查找的元素值。                                                                     |
+| searchElement | number | 是   | 待索引的值。 |
 | fromIndex     | number | 否   | 搜索的起始索引，从该位置开始往前查找。默认值为ArkTS Int32Array长度减1（即从末尾开始）。如果索引大于等于ArkTS Int32Array的长度，则从末尾开始往前查找。如果提供的索引值是负数，则被当作距离数组尾部的偏移，从后到前搜索。 |
 
 **返回值：**

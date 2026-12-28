@@ -814,7 +814,7 @@ lineHeight(value: number | string | Resource)
 
 | 参数名 | 类型                                                         | 必填 | 说明             |
 | ------ | ------------------------------------------------------------ | ---- | ---------------- |
-| value  | number&nbsp;\|&nbsp;string&nbsp;\|&nbsp;[Resource](ts-types.md#resource) | 是   | 文本行高。<br>number类型时单位为fp。 |
+| value  | number&nbsp;\|&nbsp;string&nbsp;\|&nbsp;[Resource](ts-types.md#resource) | 是   | 文本行高。<br>默认单位为fp。string类型支持number类型取值的字符串形式，可以附带单位，例如“10”、“10fp”。 |
 
 ### decoration<sup>12+</sup>
 

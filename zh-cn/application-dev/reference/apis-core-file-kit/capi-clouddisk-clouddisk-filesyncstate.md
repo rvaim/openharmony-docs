@@ -12,7 +12,7 @@ typedef struct CloudDisk_FileSyncState {...} CloudDisk_FileSyncState
 
 ## 概述
 
-文件的同步状态信息，用于描述指定文件路径对应的云盘同步状态。
+文件的同步状态信息，用于描述指定文件路径对应的网盘同步状态。
 
 **起始版本：** 21
 

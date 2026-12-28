@@ -73,7 +73,7 @@
          try {
            backgroundTaskManager.cancelSuspendDelay(id);
          } catch (error) {
-           console.error(`Operation requestSuspendDelay failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
+           console.error(`Operation cancelSuspendDelay failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
          }
        })
        id = delayInfo.requestId;

@@ -44,7 +44,7 @@ target_link_libraries(sample PUBLIC libohaudio.so)
 
 ## 获取音频会话管理器
 
-创建[OH_AudioSessionManager](../../reference/apis-audio-kit/capi-ohaudio-oh-audiosessionmanager.md)实例。在使用音频会话管理功能前，需要先通过[OH_AudioManager_GetAudioSessionManager](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiomanager_getaudiosessionmanager)创建音频会话管理实例。
+创建[OH_AudioSessionManager](../../reference/apis-audio-kit/capi-ohaudio-oh-audiosessionmanager.md)实例。在使用音频会话管理功能前，需要先通过[OH_AudioManager_GetAudioSessionManager()](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiomanager_getaudiosessionmanager)创建音频会话管理实例。
 
 <!-- @[cget_sessionmanager](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioSessionSampleC/entry/src/main/cpp/audiosession.cpp) -->
 
@@ -62,7 +62,7 @@ OH_AudioSessionManager *audioSessionManager;
 
 ## 激活音频会话
 
-应用可以通过[OH_AudioSessionManager_ActivateAudioSession](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_activateaudiosession)接口激活当前应用的音频会话。
+应用可以通过[OH_AudioSessionManager_ActivateAudioSession()](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_activateaudiosession)接口激活当前应用的音频会话。
 
 应用在[激活音频会话](#激活音频会话)时，需指定[音频会话策略（OH_AudioSession_Strategy）](../../reference/apis-audio-kit/capi-ohaudio-oh-audiosession-strategy.md)，其中包含[音频并发模式（OH_AudioSession_ConcurrencyMode）](../../reference/apis-audio-kit/capi-native-audio-session-base-h.md#oh_audiosession_concurrencymode)参数，用于声明不同的音频并发策略。
 
@@ -78,7 +78,7 @@ OH_AudioSessionManager_ActivateAudioSession(audioSessionManager, &strategy);
 
 ## 查询音频会话是否已激活
 
-应用可以通过[OH_AudioSessionManager_IsAudioSessionActivated](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_isaudiosessionactivated)接口检查当前应用的音频会话是否已激活。
+应用可以通过[OH_AudioSessionManager_IsAudioSessionActivated()](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_isaudiosessionactivated)接口检查当前应用的音频会话是否已激活。
 
 <!-- @[ccheck_isactivated](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioSessionSampleC/entry/src/main/cpp/audiosession.cpp) -->
 
@@ -88,9 +88,9 @@ bool isActivated = OH_AudioSessionManager_IsAudioSessionActivated(audioSessionMa
 
 ## 设置会话级录音流静音提示
 
-从API version 24开始，当应用已在业务侧将当前音频会话内的录音流静音时，可以调用[OH_AudioSessionManager_SetCaptureMuteHint](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_setcapturemutehint)接口将该状态上报给系统音频模块，系统音频模块会基于上报的状态调整策略以降低功耗。注意，此功能当前仅在部分PC/2in1设备上生效。该接口不会实际触发静音，也不会对录音数据做静音处理。它只是告知系统音频模块，应用已将当前音频会话内的录音流静音。应用仍需自行处理录音数据，例如不发送采集数据或发送静音数据。
+从API version 24开始，当应用已在业务侧将当前音频会话内的录音流静音时，可以调用[OH_AudioSessionManager_SetCaptureMuteHint()](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_setcapturemutehint)接口将该状态上报给系统音频模块，系统音频模块会基于上报的状态调整策略以降低功耗。注意，此功能当前仅在部分PC/2in1设备上生效。该接口不会实际触发静音，也不会对录音数据做静音处理。它只是告知系统音频模块，应用已将当前音频会话内的录音流静音。应用仍需自行处理录音数据，例如不发送采集数据或发送静音数据。
 
-该接口仅允许在当前音频会话存在运行中的录音流时调用，否则会返回`AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE`。若某条录音流同时调用了流级静音提示接口[OH_AudioCapturer_SetMuteHint](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_setmutehint)和会话级静音提示接口，流级设置优先级更高，以流级设置值为准。因此，当应用内多条录音流的静音状态一致时，可以使用会话级接口统一上报；当不同录音流静音状态不一致时，建议对具体录音流使用流级接口。若为了调用会话级接口而创建Mic音频源录音流，需要申请麦克风权限`ohos.permission.MICROPHONE`。
+该接口仅允许在当前音频会话存在运行中的录音流时调用，否则会返回`AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE`。若某条录音流同时调用了流级静音提示接口[OH_AudioCapturer_SetMuteHint()](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_setmutehint)和会话级静音提示接口，流级设置优先级更高，以流级设置值为准。因此，当应用内多条录音流的静音状态一致时，可以使用会话级接口统一上报；当不同录音流静音状态不一致时，建议对具体录音流使用流级接口。若为了调用会话级接口而创建Mic音频源录音流，需要申请麦克风权限`ohos.permission.MICROPHONE`。
 
 <!-- @[cset_capturer_mute_hint](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioSessionSampleC/entry/src/main/cpp/audiosession.cpp) --> 
 
@@ -107,7 +107,7 @@ OH_AudioCommon_Result unsetResult = OH_AudioSessionManager_SetCaptureMuteHint(au
 
 ## 停用音频会话
 
-应用可以通过[OH_AudioSessionManager_DeactivateAudioSession](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_deactivateaudiosession)接口停用当前应用的音频会话。
+应用可以通过[OH_AudioSessionManager_DeactivateAudioSession()](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_deactivateaudiosession)接口停用当前应用的音频会话。
 
 <!-- @[cdeactive_audiosession](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioSessionSampleC/entry/src/main/cpp/audiosession.cpp) -->
 
@@ -147,7 +147,7 @@ OH_AudioSessionManager *audioSessionManager;
 
 ### 注册音频会话停用事件回调
 
-应用可以通过[OH_AudioSessionManager_RegisterSessionDeactivatedCallback](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_registersessiondeactivatedcallback)接口监听音频会话停用事件。
+应用可以通过[OH_AudioSessionManager_RegisterSessionDeactivatedCallback()](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_registersessiondeactivatedcallback)接口监听音频会话停用事件。
 
 <!-- @[cregist_deacticatedcallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioSessionSampleC/entry/src/main/cpp/audiosession.cpp) -->
 
@@ -158,7 +158,7 @@ OH_AudioCommon_Result resultRegister = OH_AudioSessionManager_RegisterSessionDea
 
 ### 取消注册音频会话停用事件回调
 
-应用可以通过[OH_AudioSessionManager_UnregisterSessionDeactivatedCallback](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_unregistersessiondeactivatedcallback)接口取消监听音频会话停用事件。
+应用可以通过[OH_AudioSessionManager_UnregisterSessionDeactivatedCallback()](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_unregistersessiondeactivatedcallback)接口取消监听音频会话停用事件。
 
 <!-- @[cunregist_deacticatedcallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioSessionSampleC/entry/src/main/cpp/audiosession.cpp) -->
 
@@ -216,7 +216,7 @@ OH_AudioSessionManager *audioSessionManager;
 ```
 
 ## 通过设置AudioSession场景参数申请焦点
-从API版本20开始，应用可以通过AudioSession申请焦点。首先要调用接口[OH_AudioSessionManager_SetScene](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_setscene)设置场景参数，然后调用[OH_AudioSessionManager_ActivateAudioSession](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_activateaudiosession)接口激活AudioSession。
+从API版本20开始，应用可以通过AudioSession申请焦点。首先要调用接口[OH_AudioSessionManager_SetScene()](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_setscene)设置场景参数，然后调用[OH_AudioSessionManager_ActivateAudioSession()](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_activateaudiosession)接口激活AudioSession。
 
 <!-- @[cset_audioscene](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioSessionSampleC/entry/src/main/cpp/audiosession.cpp) -->
 
@@ -236,7 +236,7 @@ OH_AudioSessionManager_ActivateAudioSession(audioSessionManager, &strategy);
 
 启用静音建议通知后，本应用播放音频的同时，其他应用播放了不可与本应用并发播放的音频，本应用会收到静音建议通知，此时本应用可以选择不做处理，让本应用和其他应用进行并发播放；也可以选择将自身静音播放，让其他应用单独播放音频。
 
-启用混音播放下静音建议通知，需要先调用接口[OH_AudioSessionManager_SetScene](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_setscene)设置场景参数，并调用[OH_AudioSessionManager_EnableMuteSuggestionWhenMixWithOthers](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_enablemutesuggestionwhenmixwithothers)开启功能，同时订阅音频会话状态更改事件[OH_AudioSession_StateChangeHint](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosession_statechangehint)，最后调用[OH_AudioSessionManager_ActivateAudioSession](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_activateaudiosession)接口激活AudioSession。启用静音建议通知的前提是[OH_AudioSession_ConcurrencyMode](../../reference/apis-audio-kit/capi-native-audio-session-base-h.md#oh_audiosession_concurrencymode)模式必须为CONCURRENCY_MIX_WITH_OTHERS。
+启用混音播放下静音建议通知，需要先调用接口[OH_AudioSessionManager_SetScene()](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_setscene)设置场景参数，并调用[OH_AudioSessionManager_EnableMuteSuggestionWhenMixWithOthers()](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_enablemutesuggestionwhenmixwithothers)开启功能，同时订阅音频会话状态更改事件[OH_AudioSession_StateChangeHint](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosession_statechangehint)，最后调用[OH_AudioSessionManager_ActivateAudioSession()](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_activateaudiosession)接口激活AudioSession。启用静音建议通知的前提是[OH_AudioSession_ConcurrencyMode](../../reference/apis-audio-kit/capi-native-audio-session-base-h.md#oh_audiosession_concurrencymode)模式必须为CONCURRENCY_MIX_WITH_OTHERS。
 
 <!-- @[cenable_muteSuggestion](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioSessionSampleC/entry/src/main/cpp/audiosession.cpp) -->
 
@@ -325,7 +325,7 @@ void AudioSessionStateChangedCallback(OH_AudioSession_StateChangedEvent event)
 
 ## 设置音频会话行为
 
-从API version 24开始，应用可以通过[OH_AudioSessionManager_SetBehavior](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_setbehavior)接口设置音频会话行为参数，在特定场景下获得更优的音频焦点体验。
+从API version 24开始，应用可以通过[OH_AudioSessionManager_SetBehavior()](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_setbehavior)接口设置音频会话行为参数，在特定场景下获得更优的音频焦点体验。
 
 | 枚举值 | API版本 | 推荐使用场景 |
 | -------- | -------- | -------- |
@@ -339,10 +339,10 @@ void AudioSessionStateChangedCallback(OH_AudioSession_StateChangedEvent event)
 > **注意：**
 >
 > - PAUSE_WHEN_INTERRUPTED不能与MUTE_WHEN_INTERRUPTED共存，若同时设置，仅PAUSE_WHEN_INTERRUPTED生效。
-> - 调用[OH_AudioSessionManager_SetBehavior](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_setbehavior)接口配置该行为时，必须同步调用[OH_AudioSessionManager_SetScene](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_setscene)接口，否则配置将无法生效。
-> - 当音频会话在激活状态时调用[OH_AudioSessionManager_SetBehavior](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_setbehavior)接口后，必须重新调用接口[OH_AudioSessionManager_ActivateAudioSession](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_activateaudiosession)使其生效。
+> - 调用[OH_AudioSessionManager_SetBehavior()](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_setbehavior)接口配置该行为时，必须同步调用[OH_AudioSessionManager_SetScene()](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_setscene)接口，否则配置将无法生效。
+> - 当音频会话在激活状态时调用[OH_AudioSessionManager_SetBehavior()](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_setbehavior)接口后，必须重新调用接口[OH_AudioSessionManager_ActivateAudioSession()](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_activateaudiosession)使其生效。
 
-如果本应用未使用音频会话管理，也可以针对单条音频流设置独立的音频会话行为。对于播放流，详情请参考[OH_AudioRenderer_SetIndependentAudioSessionStrategy](../../reference/apis-audio-kit/capi-native-audiorenderer-h.md#oh_audiorenderer_setindependentaudiosessionstrategy)。对于录音流，详情请参考[OH_AudioCapturer_SetIndependentAudioSessionStrategy](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_setindependentaudiosessionstrategy)。
+如果本应用未使用音频会话管理，也可以针对单条音频流设置独立的音频会话行为。对于播放流，详情请参考[OH_AudioRenderer_SetIndependentAudioSessionStrategy()](../../reference/apis-audio-kit/capi-native-audiorenderer-h.md#oh_audiorenderer_setindependentaudiosessionstrategy)。对于录音流，详情请参考[OH_AudioCapturer_SetIndependentAudioSessionStrategy()](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_setindependentaudiosessionstrategy)。
 
 <!-- @[cset_session_behavior](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioSessionSampleC/entry/src/main/cpp/audiosession.cpp) -->
 
@@ -357,6 +357,47 @@ OH_AudioSessionManager_SetBehavior(audioSessionManager, behavior);
     
 OH_AudioSession_Strategy strategy = {CONCURRENCY_PAUSE_OTHERS};
     
+// 设置音频并发模式并激活音频会话。
+OH_AudioSessionManager_ActivateAudioSession(audioSessionManager, &strategy);
+```
+
+## 设置音频淡入淡出效果
+
+从API版本26.1.0开始，系统在音频焦点被打断及恢复播放的场景下，默认提供音频淡入淡出效果，使音量平滑过渡，避免音量突变带来的听感不适。应用可以根据业务需求，启用或禁用淡入淡出效果。
+
+音频淡入淡出效果包含以下两种：
+
+- **淡入效果（Fade In）**：当本应用作为被打断方，音频流因焦点被抢占而暂停、焦点恢复后继续播放时，音量从0渐变至目标音量。该效果由被打断方自身控制。
+
+- **淡出效果（Fade Out）**：当本应用作为打断方打断其他应用音频时，被打断方的音量从当前值渐变至0，然后再暂停或停止音频流。该效果由打断方控制，即使被打断方自身未禁用淡出效果，打断方禁用后被打断方也不会产生淡出效果。
+
+系统提供会话级和流级两种设置方式：
+
+| 设置方式 | 接口 | 作用范围 | 调用时机 |
+| -------- | -------- | -------- | -------- |
+| 会话级淡入 | [OH_AudioSessionManager_SetSystemFadeInEnabled()](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_setsystemfadeinenabled) | 本应用作为被打断方时，控制本应用自身的淡入效果 | 激活AudioSession之前 |
+| 会话级淡出 | [OH_AudioSessionManager_SetSystemFadeOutEnabled()](../../reference/apis-audio-kit/capi-native-audio-session-manager-h.md#oh_audiosessionmanager_setsystemfadeoutenabled) | 本应用作为打断方时，控制被打断方的淡出效果 | 激活AudioSession之前 |
+| 流级淡入 | [OH_AudioRenderer_SetSystemFadeInEnabled()](../../reference/apis-audio-kit/capi-native-audiorenderer-h.md#oh_audiorenderer_setsystemfadeinenabled) | 单条音频流作为被打断方时的淡入效果 | 调用OH_AudioRenderer_Start之前 |
+| 流级淡出 | [OH_AudioRenderer_SetSystemFadeOutEnabled()](../../reference/apis-audio-kit/capi-native-audiorenderer-h.md#oh_audiorenderer_setsystemfadeoutenabled) | 单条音频流作为打断方时，控制被打断方的淡出效果 | 调用OH_AudioRenderer_Start之前 |
+
+> **注意：**
+>
+> - 淡入淡出效果默认为启用状态（true）。应用进程重启后，状态重置为默认值。
+> - 流级设置优先级高于会话级设置。如果同时调用了流级和会话级接口，以流级设置值为准。
+> - 如果应用已调用[OH_AudioRenderer_SetVolumeWithRamp()](../../reference/apis-audio-kit/capi-native-audiorenderer-h.md#oh_audiorenderer_setvolumewithramp)，则无论淡入淡出设置为何值，系统淡入淡出效果均自动禁用。
+> - 是否支持淡入淡出特性由系统决定。对于系统不支持的场景，即使将enabled设为true也无法启用该特性。
+
+<!-- @[cset_system_fade](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioSessionSampleC/entry/src/main/cpp/audiosession.cpp) -->
+
+``` C++
+// 会话级设置：必须在激活AudioSession之前调用。
+// 禁用本应用作为被打断方恢复播放时的淡入效果。
+OH_AudioSessionManager_SetSystemFadeInEnabled(audioSessionManager, false);
+// 禁用本应用作为打断方时被打断方的淡出效果。
+OH_AudioSessionManager_SetSystemFadeOutEnabled(audioSessionManager, false);
+
+// CONCURRENCY_PAUSE_OTHERS 是示例，实际使用时请根据情况修改。
+OH_AudioSession_Strategy strategy = {CONCURRENCY_PAUSE_OTHERS};
 // 设置音频并发模式并激活音频会话。
 OH_AudioSessionManager_ActivateAudioSession(audioSessionManager, &strategy);
 ```

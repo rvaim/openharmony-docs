@@ -36,7 +36,7 @@ import { uri } from '@kit.ArkTS';
 | scheme | string | 否 | 否 | 获取和设置URI的方案部分，若无此部分则返回null对象。方案名以字母开头，只能包含字母、数字、加号(+)、减号(-)和点号(.)。 <br/>此属性在API version 19之前为只读属性，不可写，修改此属性会报错。 <br/>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。|
 | userInfo | string | 否 | 否 | 获取和设置URI的用户信息部分，若无此部分则返回null对象。 <br/>此属性在API version 19之前为只读属性，不可写，修改此属性会报错。 <br/>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
 | host | string | 是 | 否 | 获取URI的主机名部分（不带端口），若无此部分则返回null对象。 <br/>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。|
-| port | string | 是 | 否 | 获取URI的端口部分，若无此部分则返回-1。 <br/>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
+| port | string | 是 | 否 | 获取URI的端口部分，若无此部分则返回字符串"-1"。 <br/>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
 | path | string | 否 | 否 | 获取和设置URI的路径部分，若无此部分则返回null对象。 <br/>此属性在API version 19之前为只读属性，不可写，修改此属性会报错。 <br/>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
 | query | string | 否 | 否 | 获取和设置URI的查询部分，若无此部分则返回null对象。 <br/>此属性在API version 19之前为只读属性，不可写，修改此属性会报错。 <br/>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
 | fragment | string | 否 | 否 | 获取和设置URI的片段部分，若无此部分则返回null对象。 <br/>此属性在API version 19之前为只读属性，不可写，修改此属性会报错。 <br/>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
@@ -64,7 +64,7 @@ import { uri } from '@kit.ArkTS';
     - authority: URI的解码授权组件部分。由[userinfo@]host[:port]组成，根据需要填写。
         - userinfo: 用户信息，与host通过@进行分隔，根据需要填写。
         - host: 服务器的主机名部分，当authority存在时，此项必填。
-        - port: 服务器端口，默认值为-1。根据需要填写。
+        - port: 服务器端口，默认值为字符串"-1"。根据需要填写。
     - path: 路径信息，位于authority之后或host之后（authority不存在时），以/开头，在query之前，根据需要填写。
     - query: 查询部分，位于path和fragment之间，以 ? 开头的键值对格式，以&分隔键值对，以=分隔键值，根据需要填写。
 - fragment: 片段部分，以#与scheme-specific-part进行分隔，根据需要填写。

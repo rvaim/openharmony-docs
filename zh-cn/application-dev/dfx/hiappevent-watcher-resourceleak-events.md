@@ -92,8 +92,8 @@ let policy: hiAppEvent.EventPolicy = {
     resourceOverlimitPolicy: {
         pageSwitchLogEnable: true, // 启用页面切换日志。从API version 24开始支持该参数
         useRefinedLogFileName: true, // 启用事件日志文件名精细化开关。从API版本26.0.0开始支持该参数
-        js_heap_logtype: "event", // 仅获取事件。从API版本26.0.0开始支持该参数
-        // js_heap_logtype: "event_rawheap", // 同时获取堆快照。从API版本26.0.0开始支持该参数
+        // js_heap_logtype: "event_rawheap", // 获取事件和堆快照。从API版本26.0.0开始支持该参数
+        js_heap_logtype: "event" // 仅获取事件。从API版本26.0.0开始支持该参数
     }
 };
 hiAppEvent.configEventPolicy(policy).then(() => {

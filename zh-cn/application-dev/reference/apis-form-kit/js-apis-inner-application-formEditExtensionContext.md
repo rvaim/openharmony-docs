@@ -65,6 +65,7 @@ startSecondPage(want: Want): Promise&lt;AbilityResult&gt;
 ```ts
 import { FormEditExtensionAbility } from '@kit.FormKit';
 import { UIExtensionContentSession, Want } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 const TAG: string = '[testTag] ExampleFormEditExtensionAbility'
 
@@ -83,7 +84,7 @@ export default class ExampleFormEditAbility extends FormEditExtensionAbility {
         console.info(TAG, `startSecondPage result want: ${data.resultCode}`)
       });
     } catch (e) {
-      console.error(TAG, `startSecondPage failed, code: ${e.code}, message: ${e.message}`)
+      console.error(TAG, `startSecondPage failed, code: ${(e as BusinessError).code}, message: ${(e as BusinessError).message}`)
       return
     }
   }
@@ -129,6 +130,7 @@ startUIAbility(want: Want): Promise&lt;void&gt;
 ```ts
 import { FormEditExtensionAbility } from '@kit.FormKit'
 import { Want, UIExtensionContentSession } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 const TAG: string = '[testTag] ExampleFormEditExtensionAbility'
 
@@ -143,7 +145,7 @@ export default class ExampleFormEditAbility extends FormEditExtensionAbility {
         console.info(TAG, `startUIAbility success`);
       });
     } catch (e) {
-      console.error(TAG, `startUIAbility failed, code: ${e.code}, message: ${e.message}`);
+      console.error(TAG, `startUIAbility failed, code: ${(e as BusinessError).code}, message: ${(e as BusinessError).message}`);
       return
     }
   }
@@ -188,6 +190,7 @@ setWindowBackgroundColor(color: string): Promise&lt;void&gt;
 ```ts
 import { FormEditExtensionAbility } from '@kit.FormKit';
 import { UIExtensionContentSession, Want } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 const TAG: string = '[testTag] ExampleFormEditExtensionAbility'
 
@@ -198,11 +201,11 @@ export default class ExampleFormEditAbility extends FormEditExtensionAbility {
         .then(() => {
           console.info('Background color set successfully');
         })
-        .catch((e) => {
+        .catch((e: BusinessError) => {
           console.error(`Failed to set background color: ${e.code} ${e.message}`);
         })
     } catch (e) {
-      console.error(`${TAG} Failed to set background color:, Code: ${e.code}, Message: ${e.message}`);
+      console.error(`${TAG} Failed to set background color:, Code: ${(e as BusinessError).code}, Message: ${(e as BusinessError).message}`);
     }
   }
 }

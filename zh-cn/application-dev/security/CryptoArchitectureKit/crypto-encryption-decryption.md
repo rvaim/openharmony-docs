@@ -163,9 +163,9 @@
 
 | 算法名称 | 字符串参数 | API版本 | 
 | -------- | -------- | -------- |
-| AES128_WRAP | AES128-WRAP | 22+ | 
-| AES192_WRAP | AES192-WRAP | 22+ | 
-| AES256_WRAP | AES256-WRAP | 22+ | 
+| AES128-WRAP | AES128-WRAP | 22+ | 
+| AES192-WRAP | AES192-WRAP | 22+ | 
+| AES256-WRAP | AES256-WRAP | 22+ | 
 
 ### 填充模式
 

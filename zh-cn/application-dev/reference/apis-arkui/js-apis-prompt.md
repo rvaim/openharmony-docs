@@ -99,7 +99,7 @@ prompt.showDialog({
     console.info('showDialog success, click button: ' + data.index);
   })
   .catch((err:Error) => {
-    console.info('showDialog error: ' + err);
+    console.error(`showDialog error code is ${err.code}, message is ${err.message}`);
   })
 ```
 
@@ -204,7 +204,7 @@ prompt.showActionMenu({
   ]
 }, (err, data) => {
   if (err) {
-    console.info('showActionMenu err: ' + err);
+    console.error(`showActionMenu error code is ${err.code}, message is ${err.message}`);
     return;
   }
   console.info('showActionMenu success callback, click button: ' + data.index);
@@ -254,7 +254,7 @@ prompt.showActionMenu({
     console.info('showActionMenu success, click button: ' + data.index);
   })
   .catch((err:Error) => {
-    console.info('showActionMenu error: ' + err);
+    console.error(`showActionMenu error code is ${err.code}, message is ${err.message}`);
   })
 ```
 ![zh-cn_image_0006](figures/showActionMenu-example02.gif)
