@@ -4,7 +4,7 @@
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 本模块提供图像处理相关功能，包括创建PixelMap、Picture、ImageSource、ImagePacker、ImageReceiver等图像对象，支持图像解码、编码、像素数据操作、图像变换等能力，适用于图像编辑、图像处理、相机预览截帧等场景。
 
@@ -1790,7 +1790,7 @@ getImageSourceSupportedFormats(): string[]
 **示例：**
 
 ```ts
-async function GetImageSourceSupportedFormats() {
+async function getImageSourceSupportedFormats() {
     let formats = image.getImageSourceSupportedFormats();
     console.info('formats:', formats);
 }

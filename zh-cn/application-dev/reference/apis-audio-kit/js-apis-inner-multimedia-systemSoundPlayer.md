@@ -4,7 +4,7 @@
 <!--Owner: @boxwall-->
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 本模块提供系统音效播放能力，包括系统声音的加载、卸载和播放等，支持拍照、录制视频等系统音效的播放。当需要在应用中集成标准的系统提示音以提升用户体验一致性时，使用本模块接口完成相关操作。
 

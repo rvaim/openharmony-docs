@@ -4,7 +4,7 @@
 <!--Owner: @yixiaoff-->
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=358f46a9ee56379a0defbeaab709d12a0da3122a translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 | Category | Sample | Language | Scenario |

@@ -5,7 +5,7 @@
 <!--Owner: @zhuyicheng666-->
 <!--Designer: @gongzheng92-->
 <!--Tester: @gongzheng92-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=46898fe75e69d6c18ef2983a6c3ccb1d0d6ab522 translatedAt=2026-11-09T06:25:18.770Z pushedAt=2026-11-09T08:29:03.447Z nl=1 -->
 
 This module provides APIs for video quality processing. Currently, video AI-HDR enhancement is supported.

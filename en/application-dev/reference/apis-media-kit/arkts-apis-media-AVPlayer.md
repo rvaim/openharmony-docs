@@ -4,7 +4,7 @@
 <!--Owner: @chennotfound-->
 <!--Designer: @chennotfound-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=3d9f03d1199ee939c370fe00ebac462ca6b3b973 translatedAt=2026-11-13T05:02:12.720Z pushedAt=2026-11-13T06:53:22.956Z nl=1 -->
 
 Provides APIs to manage and play media assets. It supports audio and video playback, playback control (play, pause, stop, jump, playback speed, and more), state management, and event listening. It is applicable to various scenarios such as local audio and video playback, network stream media playback, and live streaming. AVPlayer can be used to quickly implement playback, simplify the development process, and improve application performance and user experience. Before calling the methods of AVPlayer, an AVPlayer instance must be created through [createAVPlayer()](arkts-apis-media-f.md#mediacreateavplayer9). AVPlayer uses a state machine to manage the playback process, including the idle, initialized, prepared, playing, paused, completed, stopped, released, and error states. State transitions are triggered by both user operations and system events.

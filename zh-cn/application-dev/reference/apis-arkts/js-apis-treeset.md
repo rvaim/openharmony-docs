@@ -77,7 +77,7 @@ comparator的参数说明：
 
 ```ts
 // 默认构造
-let treeSet = new TreeSet<string | number | boolean | Object>();
+let defaultTreeSet = new TreeSet<string | number | boolean | Object>();
 ```
 
 ```ts
@@ -91,7 +91,7 @@ treeSet.add('d');
 treeSet.add('b');
 for (let value of treeSet) {
   console.info('value:', value);
-};
+}
 // value: a
 // value: b
 // value: c

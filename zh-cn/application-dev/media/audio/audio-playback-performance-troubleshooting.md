@@ -11,7 +11,7 @@ status: active
  <!--Owner: @boxwell-->
  <!--Designer: @magekkkk-->
  <!--Tester: @Filger-->
- <!--Adviser: @w_Machine_cc-->
+ <!--Adviser: @ningningW-->
 
 开发者在实现音频播放功能时，可能会遇到播放声音卡顿、杂音、破音等问题。本文将介绍播放卡顿、杂音现象的常见问题以及定位方法，并给出可直接对照的示例代码和定位流程。 
 

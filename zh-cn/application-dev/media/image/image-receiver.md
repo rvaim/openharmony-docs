@@ -12,7 +12,7 @@ status: active
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 图片接收类ImageReceiver用于获取组件SurfaceId，接收最新的图片和读取下一张图片，以及释放ImageReceiver实例。
 
@@ -116,6 +116,7 @@ ImageReceiver可以接收相机预览流中的图片，实现[双路预览](../c
      })
    }
    ```
+   
 
 通过[image.Component()](../../reference/apis-image-kit/arkts-apis-image-i.md#component9)解析图片的buffer数据。
 

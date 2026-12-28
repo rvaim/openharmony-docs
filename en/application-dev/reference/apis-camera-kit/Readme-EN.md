@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=b84c225afc28abeb1f74cf1193c06e4cd93ea0a1 translatedAt=2026-12-03T11:26:56.595Z pushedAt=2026-12-04T09:28:39.856Z nl=1 -->
 
 - ArkTS APIs<!--camera-arkts-->

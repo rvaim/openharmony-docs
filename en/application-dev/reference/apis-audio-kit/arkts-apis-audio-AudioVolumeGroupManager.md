@@ -4,7 +4,7 @@
 <!--Owner: @songshenke-->
 <!--Designer: @hao-liangfei-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=24d41a0bca6541c58a989fa09a384d3cf0eeb920 translatedAt=2026-11-03T03:40:52.204Z pushedAt=2026-11-04T03:11:46.929Z nl=1 -->
 
 AudioVolumeGroupManager is the audio volume group management module in the audio system. This module provides audio volume group management capabilities, including obtaining and setting the volume level of different volume types, mute state management, ringtone mode listening and obtaining, microphone state management and listening, fixed volume mode control, volume gain in dB query, and input/output device amplitude level obtaining. When fine-grained volume control is required, use the APIs of this module to complete the related operations. It is applicable to scenarios such as multimedia playback, audio/video calls, games, and audio recording.

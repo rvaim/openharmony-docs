@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=22f58f104d98bb6b9528d8f4da83cd1a02ce46ab translatedAt=2026-12-03T11:13:35.389Z pushedAt=2026-12-04T07:31:52.618Z nl=1 -->
 
 **Stabilization** inherits from [StabilizationQuery](arkts-apis-camera-StabilizationQuery.md).

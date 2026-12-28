@@ -149,22 +149,19 @@ constructor(array: ArrayLike\<number> | ArrayBuffer)
 ```ts
 // 例1 从一个ArrayLike构造对象
 let arrayLike = [1, 3, 5];
-let array: collections.Uint8ClampedArray = new collections.Uint8ClampedArray(arrayLike);
+let arrayFromArrayLike: collections.Uint8ClampedArray = new collections.Uint8ClampedArray(arrayLike);
 ```
 
 ```ts
 // 例2 从一个ArrayBuffer构造对象
 let arrayBuffer: collections.ArrayBuffer = new collections.ArrayBuffer(10);
-let array: collections.Uint8ClampedArray = new collections.Uint8ClampedArray(arrayBuffer);
+let arrayFromBuffer: collections.Uint8ClampedArray = new collections.Uint8ClampedArray(arrayBuffer);
 ```
 
 ```ts
 // 例3 从另一ArkTS Uint8ClampedArray构造对象
-let arrayLike = [1, 3, 5];
-// uint8ClampedArray1 [1, 3, 5]
-let uint8ClampedArray1: collections.Uint8ClampedArray = new collections.Uint8ClampedArray(arrayLike);
-// uint8ClampedArray2 [1, 3, 5]
-let uint8ClampedArray2: collections.Uint8ClampedArray = new collections.Uint8ClampedArray(uint8ClampedArray1);
+let src = new collections.Uint8ClampedArray([1, 3, 5]);
+let copy = new collections.Uint8ClampedArray(src);
 ```
 
 ## constructor
@@ -254,21 +251,21 @@ static from\<T>(arrayLike: ArrayLike\<T>, mapFn: TypedArrayFromMapFn\<T, number>
 
 ```ts
 // 例1 从一个对象创建
-let array: collections.Uint8ClampedArray = collections.Uint8ClampedArray.from<number>(
-  { length: 5 }, (v: Object, k: number) => k);
+let fromLength: collections.Uint8ClampedArray = collections.Uint8ClampedArray.from<number>(
+  { length: 5 }, (v: number, k: number) => k);
 // Uint8ClampedArray [0, 1, 2, 3, 4]
 ```
 
 ```ts
 // 例2 从一个字符数组创建
-let array: collections.Uint8ClampedArray = collections.Uint8ClampedArray.from<string>(
+let fromStrings: collections.Uint8ClampedArray = collections.Uint8ClampedArray.from<string>(
   ["1", "3", "5"], (v: string, k: number) => parseInt(v));
 // Uint8ClampedArray [1, 3, 5]
 ```
 
 ```ts
 // 例3 从一个字符串创建
-let array: collections.Uint8ClampedArray = collections.Uint8ClampedArray.from<string>(
+let fromString: collections.Uint8ClampedArray = collections.Uint8ClampedArray.from<string>(
   "12345", (v: string, k: number) => parseInt(v));
 // Uint8ClampedArray [1, 2, 3, 4, 5]
 ```
@@ -298,16 +295,14 @@ static from(arrayLike: Iterable\<number>, mapFn?: TypedArrayFromMapFn\<number, n
 
 ```ts
 // 例1 不指定映射函数
-let set: Set<number> = new Set<number>([1, 2, 3]);
-let array: collections.Uint8ClampedArray = collections.Uint8ClampedArray.from(set);
+let noMapFn: collections.Uint8ClampedArray = collections.Uint8ClampedArray.from(new Set<number>([1, 2, 3]));
 // Uint8ClampedArray [1, 2, 3]
 ```
 
 ```ts
 // 例2 指定映射函数
-let set: Set<number> = new Set<number>([1, 2, 3]);
-let array: collections.Uint8ClampedArray = collections.Uint8ClampedArray.from(
-  set, (v: number, k: number) => v + k);
+let withMapFn: collections.Uint8ClampedArray = collections.Uint8ClampedArray.from(
+  new Set<number>([1, 2, 3]), (v: number, k: number) => v + k);
 // Uint8ClampedArray [1, 3, 5]
 ```
 

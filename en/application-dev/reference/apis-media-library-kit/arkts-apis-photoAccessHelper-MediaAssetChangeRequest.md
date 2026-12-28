@@ -4,7 +4,7 @@
 <!--Owner: @yixiaoff-->
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=fda0fa436e15505c6249f76469c60d8d0e63445d translatedAt=2026-12-09T07:32:27.235Z pushedAt=2026-12-09T08:09:29.955Z nl=1 -->
 
 The MediaAssetChangeRequest class implements the [MediaChangeRequest](arkts-apis-photoAccessHelper-i.md#mediachangerequest11) interface.

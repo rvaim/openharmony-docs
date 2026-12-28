@@ -4,7 +4,7 @@
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=aa2ddcec33423acec3cf2b7a23360512f37ba57f translatedAt=2026-11-06T01:50:58.044Z pushedAt=2026-11-12T01:34:22.143Z nl=1 -->
 
 Describes the enumeration types provided by Image Kit, covering image pixel formats, image formats, alpha types, image metadata, image property information (Exif and format-specific image properties), auxiliary picture types, scaling modes, cropping and scaling strategies, dynamic range, HDR metadata, memory allocation, interpolation algorithms, image orientation, focus modes, color modes, and XMP tag types. These enumeration types can be used to specify configuration parameters in image encoding/decoding, processing, and display scenarios.

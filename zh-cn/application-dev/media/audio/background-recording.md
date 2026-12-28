@@ -12,7 +12,7 @@ status: active
 <!--Owner: @ZhengYong21-->
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 从API version 9开始，支持后台长时任务开发功能。应用配置后台长时任务可以支持应用后台录音。
 

@@ -13,7 +13,7 @@ status: active
 <!--Owner: @rchdlee-->
 <!--Designer: @dpy2650--->
 <!--Tester: @cyakee-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=362a79e90b642fb3879e4d8ee043f5c75f131ab2 translatedAt=2026-12-07T07:46:13.150Z nl=1 -->
 
 This topic describes synchronous video decoding. In synchronous mode, you poll for input and output buffers. Use this mode when your application needs to request buffers explicitly to submit frames. Prefer [Asynchronous Video Decoding](video-decoding.md).
