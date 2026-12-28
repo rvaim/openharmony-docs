@@ -96,7 +96,7 @@ status: active
      ```
    
    - imageSource编码到ArrayBuffer。
-     <!-- @[packToData_imageSource](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/CodecUtility.ets) -->    
+     <!-- @[packToData_imageSource](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/CodecUtility.ets) -->  
      
      ``` TypeScript
      async function packToDataFromImageSource(imageSource : image.ImageSource) {
