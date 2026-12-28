@@ -4,7 +4,7 @@
 <!--Owner: @yixiaoff-->
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=7f671e9825e6dbc16ac688047c441469f58ed514 translatedAt=2026-12-09T07:29:49.503Z pushedAt=2026-12-09T08:05:21.166Z nl=1 -->
 
 FetchResult provides APIs to manage the file retrieval result.

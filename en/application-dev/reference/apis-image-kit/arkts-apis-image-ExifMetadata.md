@@ -4,7 +4,7 @@
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=b59b61fd2f62203257450ac8b01cc7e71e0aa5d2 translatedAt=2026-11-06T01:49:01.246Z pushedAt=2026-11-12T01:39:44.950Z nl=1 -->
 
 ExifMetadata implements Metadata

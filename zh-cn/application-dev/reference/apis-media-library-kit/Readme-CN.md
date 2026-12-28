@@ -4,7 +4,7 @@
 <!--Owner: @yixiaoff-->
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 - ArkTS API<!--media-library-arkts-->
   - @ohos.file.photoAccessHelper (相册管理模块)<!--js-apis-photoaccesshelper-->

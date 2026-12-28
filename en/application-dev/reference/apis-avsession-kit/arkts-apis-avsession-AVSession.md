@@ -4,7 +4,7 @@
 <!--Owner: @gcw_7KSyM10J; @devil_red-->
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 After a session is created by calling [avSession.createAVSession](arkts-apis-avsession-f.md#avsessioncreateavsession10), the application can obtain the session instance, and use the instance to obtain the session ID, set metadata, and set the playback state.
 

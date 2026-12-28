@@ -13,7 +13,7 @@ status: active
 <!--Owner: @rchdlee-->
 <!--Designer: @dpy2650-->
 <!--Tester: @cyakee; @baotianhao-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=8f09bcfcb83da4ab24fcfc9bbafb72dac4ca67e3 translatedAt=2026-12-07T06:25:45.244Z nl=1 -->
 
 | Category | Sample | Language | Scenario |

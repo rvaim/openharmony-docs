@@ -4,7 +4,7 @@
 <!--Owner: @gcw_7KSyM10J; @devil_red-->
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=a7527b1bdb02bfea835e9bc50c20bb3d2f59d798 translatedAt=2026-11-30T12:58:38.597Z pushedAt=2026-12-03T08:59:50.658Z nl=1 -->
 
 Creates an **AVCastPickerHelper** object, which is displayed in semi-modal style but is actually bound to a full-modal page. It can be used to select local and projection devices. Before using the APIs of this class, you need to create an **AVCastPickerHelper** instance.

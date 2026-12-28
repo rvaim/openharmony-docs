@@ -11,7 +11,7 @@ status: active
  <!--Owner: @boxwell-->
  <!--Designer: @magekkkk-->
  <!--Tester: @Filger-->
- <!--Adviser: @w_Machine_cc-->
+ <!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=1420c0f22062747b55dcf8f41f45f880c97c9846 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 When implementing audio playback functionality, you may encounter issues such as stuttering, noise, and audio distortion. This topic describes common causes of playback stuttering and noise, along with troubleshooting methods, and provides reference code examples and a troubleshooting process. 

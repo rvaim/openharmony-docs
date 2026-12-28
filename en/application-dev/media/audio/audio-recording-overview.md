@@ -12,7 +12,7 @@ status: active
 <!--Owner: @zyy0412-->
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=c65b1c23356cb0ceaf4b0eec5ef322f696dd4756 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 ## Selecting an Audio Recording Development Mode

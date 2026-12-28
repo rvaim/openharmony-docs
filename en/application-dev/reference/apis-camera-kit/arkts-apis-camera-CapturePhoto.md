@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=98ac4ec825e5fdb65c6f8fccdb10990336c9addb translatedAt=2026-12-03T11:00:23.924Z pushedAt=2026-12-04T04:42:35.123Z nl=1 -->
 
 **CapturePhoto** provides APIs for obtaining the objects of the full-quality image and the uncompressed image.

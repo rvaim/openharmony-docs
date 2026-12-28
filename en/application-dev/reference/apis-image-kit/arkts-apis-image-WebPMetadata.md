@@ -5,7 +5,7 @@
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=9684f4c91c960456589583b38b0c172c143553da translatedAt=2026-08-03T03:56:56.745Z pushedAt=2026-08-04T03:14:31.311Z -->
 
 WebPMetadata
