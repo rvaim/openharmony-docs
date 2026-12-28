@@ -814,14 +814,14 @@ async function transBatchInsertWithReturningExample(trans: relationalStore.Trans
   const valueBuckets = new Array<relationalStore.ValuesBucket>(valueBucket1, valueBucket2);
   try {
     let results = await trans.batchInsertWithReturning("EMPLOYEE", valueBuckets, config);
-    console.info(`batchInsertWithReturning is successful, changed is ${results.changed}`);
+    console.info(`transBatchInsertWithReturningExample is successful, changed is ${results.changed}`);
     while(results.resultSet.goToNextRow()) {
       const row = results.resultSet.getRow();
-      console.info(`batchInsertWithReturning, name is ${row['NAME']}, age is ${row['AGE']}`);
+      console.info(`transBatchInsertWithReturningExample, name is ${row['NAME']}, age is ${row['AGE']}`);
     }
     results.resultSet.close();
   } catch (e) {
-    console.error(`batchInsertWithReturning failed. code is ${e.code}, message is ${e.message}`);
+    console.error(`transBatchInsertWithReturningExample failed. code is ${e.code}, message is ${e.message}`);
   }
 }
 ```
@@ -896,14 +896,14 @@ function transBatchInsertWithReturningSyncExample(trans: relationalStore.Transac
   const valueBuckets = new Array<relationalStore.ValuesBucket>(valueBucket1, valueBucket2);
   try {
     let results = trans.batchInsertWithReturningSync("EMPLOYEE", valueBuckets, config);
-    console.info(`batchInsertWithReturningSync is successful, changed is ${results.changed}`);
+    console.info(`transBatchInsertWithReturningSyncExample is successful, changed is ${results.changed}`);
     while(results.resultSet.goToNextRow()) {
       const row = results.resultSet.getRow();
-      console.info(`batchInsertWithReturningSync, name is ${row['NAME']}, age is ${row['AGE']}`);
+      console.info(`transBatchInsertWithReturningSyncExample, name is ${row['NAME']}, age is ${row['AGE']}`);
     }
     results.resultSet.close();
   } catch (e) {
-    console.error(`batchInsertWithReturningSync failed. code is ${e.code}, message is ${e.message}`);
+    console.error(`transBatchInsertWithReturningSyncExample failed. code is ${e.code}, message is ${e.message}`);
   }
 }
 ```
@@ -1142,14 +1142,14 @@ async function transUpdateWithReturningExample(trans: relationalStore.Transactio
     valueBucket1['NAME'] = "zhangsan";
     valueBucket1['AGE'] = 18;
     let results = await trans.updateWithReturning(valueBucket1, predicates, config);
-    console.info(`updateWithReturning is successful, changed is ${results.changed}`);
+    console.info(`transUpdateWithReturningExample is successful, changed is ${results.changed}`);
     while(results.resultSet.goToNextRow()) {
       const row = results.resultSet.getRow();
-      console.info(`updateWithReturning, name is ${row['NAME']}, age is ${row['AGE']}`);
+      console.info(`transUpdateWithReturningExample, name is ${row['NAME']}, age is ${row['AGE']}`);
     }
     results.resultSet.close();
   } catch (e) {
-    console.error(`updateWithReturning failed. code is ${e.code}, message is ${e.message}`);
+    console.error(`transUpdateWithReturningExample failed. code is ${e.code}, message is ${e.message}`);
   }
 }
 ```
@@ -1222,14 +1222,14 @@ function transUpdateWithReturningSyncExample(trans: relationalStore.Transaction)
     valueBucket1['NAME'] = "zhangsan";
     valueBucket1['AGE'] = 18;
     let results = trans.updateWithReturningSync(valueBucket1, predicates, config);
-    console.info(`updateWithReturningSync is successful, changed is ${results.changed}`);
+    console.info(`transUpdateWithReturningSyncExample is successful, changed is ${results.changed}`);
     while(results.resultSet.goToNextRow()) {
       const row = results.resultSet.getRow();
-      console.info(`updateWithReturningSync, name is ${row['NAME']}, age is ${row['AGE']}`);
+      console.info(`transUpdateWithReturningSyncExample, name is ${row['NAME']}, age is ${row['AGE']}`);
     }
     results.resultSet.close();
   } catch (e) {
-    console.error(`updateWithReturningSync failed. code is ${e.code}, message is ${e.message}`);
+    console.error(`transUpdateWithReturningSyncExample failed. code is ${e.code}, message is ${e.message}`);
   }
 }
 ```
@@ -1420,14 +1420,14 @@ async function transDeleteWithReturningExample(trans: relationalStore.Transactio
   try {
     trans.batchInsertWithReturningSync("EMPLOYEE", [valueBucket1, valueBucket2], config);
     let results = await trans.deleteWithReturning(predicates, config);
-    console.info(`deleteWithReturning is successful, changed is ${results.changed}`);
+    console.info(`transDeleteWithReturningExample is successful, changed is ${results.changed}`);
     while(results.resultSet.goToNextRow()) {
       const row = results.resultSet.getRow();
-      console.info(`deleteWithReturning, name is ${row['NAME']}, age is ${row['AGE']}`);
+      console.info(`transDeleteWithReturningExample, name is ${row['NAME']}, age is ${row['AGE']}`);
     }
     results.resultSet.close();
   } catch (e) {
-    console.error(`deleteWithReturning failed. code is ${e.code}, message is ${e.message}`);
+    console.error(`transDeleteWithReturningExample failed. code is ${e.code}, message is ${e.message}`);
   }
 }
 ```
@@ -1485,14 +1485,14 @@ function transDeleteWithReturningSyncExample(trans: relationalStore.Transaction)
   try {
     trans.batchInsertWithReturningSync("EMPLOYEE", [valueBucket1, valueBucket2], config);
     let results = trans.deleteWithReturningSync(predicates, config);
-    console.info(`deleteWithReturningSync is successful, changed is ${results.changed}`);
+    console.info(`transDeleteWithReturningSyncExample is successful, changed is ${results.changed}`);
     while(results.resultSet.goToNextRow()) {
       const row = results.resultSet.getRow();
-      console.info(`deleteWithReturningSync, name is ${row['NAME']}, age is ${row['AGE']}`);
+      console.info(`transDeleteWithReturningSyncExample, name is ${row['NAME']}, age is ${row['AGE']}`);
     }
     results.resultSet.close();
   } catch (e) {
-    console.error(`deleteWithReturningSync failed. code is ${e.code}, message is ${e.message}`);
+    console.error(`transDeleteWithReturningSyncExample failed. code is ${e.code}, message is ${e.message}`);
   }
 }
 ```

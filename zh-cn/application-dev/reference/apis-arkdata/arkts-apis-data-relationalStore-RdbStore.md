@@ -1275,14 +1275,14 @@ async function batchInsertWithReturningExample(rdbStore: relationalStore.RdbStor
   const valueBuckets = new Array<relationalStore.ValuesBucket>(valueBucket1, valueBucket2);
   try {
     let results = await rdbStore.batchInsertWithReturning("EMPLOYEE", valueBuckets, config);
-    console.info(`batchInsertWithReturning is successful, changed is ${results.changed}`);
+    console.info(`batchInsertWithReturningExample is successful, changed is ${results.changed}`);
     while(results.resultSet.goToNextRow()) {
       const row = results.resultSet.getRow();
-      console.info(`batchInsertWithReturning, name is ${row['NAME']}, age is ${row['AGE']}`);
+      console.info(`batchInsertWithReturningExample, name is ${row['NAME']}, age is ${row['AGE']}`);
     }
     results.resultSet.close();
   } catch (e) {
-    console.error(`batchInsertWithReturning failed. code is ${e.code}, message is ${e.message}`);
+    console.error(`batchInsertWithReturningExample failed. code is ${e.code}, message is ${e.message}`);
   }
 }
 ```
@@ -1358,14 +1358,14 @@ function batchInsertWithReturningSyncExample(rdbStore: relationalStore.RdbStore)
   const valueBuckets = new Array<relationalStore.ValuesBucket>(valueBucket1, valueBucket2);
   try {
     let results = rdbStore.batchInsertWithReturningSync("EMPLOYEE", valueBuckets, config);
-    console.info(`batchInsertWithReturningSync is successful, changed is ${results.changed}`);
+    console.info(`batchInsertWithReturningSyncExample is successful, changed is ${results.changed}`);
     while(results.resultSet.goToNextRow()) {
       const row = results.resultSet.getRow();
-      console.info(`batchInsertWithReturningSync, name is ${row['NAME']}, age is ${row['AGE']}`);
+      console.info(`batchInsertWithReturningSyncExample, name is ${row['NAME']}, age is ${row['AGE']}`);
     }
     results.resultSet.close();
   } catch (e) {
-    console.error(`batchInsertWithReturningSync failed. code is ${e.code}, message is ${e.message}`);
+    console.error(`batchInsertWithReturningSyncExample failed. code is ${e.code}, message is ${e.message}`);
   }
 }
 ```
@@ -1910,14 +1910,14 @@ async function updateWithReturningExample(rdbStore: relationalStore.RdbStore)
     valueBucket1['NAME'] = "zhangsan";
     valueBucket1['AGE'] = 18;
     let results = await rdbStore.updateWithReturning(valueBucket1, predicates, config);
-    console.info(`updateWithReturning is successful, changed is ${results.changed}`);
+    console.info(`updateWithReturningExample is successful, changed is ${results.changed}`);
     while(results.resultSet.goToNextRow()) {
       const row = results.resultSet.getRow();
-      console.info(`updateWithReturning, name is ${row['NAME']}, age is ${row['AGE']}`);
+      console.info(`updateWithReturningExample, name is ${row['NAME']}, age is ${row['AGE']}`);
     }
     results.resultSet.close();
   } catch (e) {
-    console.error(`updateWithReturning failed. code is ${e.code}, message is ${e.message}`);
+    console.error(`updateWithReturningExample failed. code is ${e.code}, message is ${e.message}`);
   }
 }
 ```
@@ -1985,14 +1985,14 @@ function updateWithReturningSyncExample(rdbStore: relationalStore.RdbStore)
     valueBucket1['NAME'] = "zhangsan";
     valueBucket1['AGE'] = 18;
     let results = rdbStore.updateWithReturningSync(valueBucket1, predicates, config);
-    console.info(`updateWithReturningSync is successful, changed is ${results.changed}`);
+    console.info(`updateWithReturningSyncExample is successful, changed is ${results.changed}`);
     while(results.resultSet.goToNextRow()) {
       const row = results.resultSet.getRow();
-      console.info(`updateWithReturningSync, name is ${row['NAME']}, age is ${row['AGE']}`);
+      console.info(`updateWithReturningSyncExample, name is ${row['NAME']}, age is ${row['AGE']}`);
     }
     results.resultSet.close();
   } catch (e) {
-    console.error(`updateWithReturningSync failed. code is ${e.code}, message is ${e.message}`);
+    console.error(`updateWithReturningSyncExample failed. code is ${e.code}, message is ${e.message}`);
   }
 }
 ```
@@ -2234,14 +2234,14 @@ async function deleteWithReturningExample(rdbStore: relationalStore.RdbStore)
   try {
     rdbStore.batchInsertWithReturningSync("EMPLOYEE", [valueBucket1, valueBucket2], config);
     let results = await rdbStore.deleteWithReturning(predicates, config);
-    console.info(`deleteWithReturning is successful, changed is ${results.changed}`);
+    console.info(`deleteWithReturningExample is successful, changed is ${results.changed}`);
     while(results.resultSet.goToNextRow()) {
       const row = results.resultSet.getRow();
-      console.info(`deleteWithReturning, name is ${row['NAME']}, age is ${row['AGE']}`);
+      console.info(`deleteWithReturningExample, name is ${row['NAME']}, age is ${row['AGE']}`);
     }
     results.resultSet.close();
   } catch (e) {
-    console.error(`deleteWithReturning failed. code is ${e.code}, message is ${e.message}`);
+    console.error(`deleteWithReturningExample failed. code is ${e.code}, message is ${e.message}`);
   }
 }
 ```
@@ -2300,14 +2300,14 @@ function deleteWithReturningSyncExample(rdbStore: relationalStore.RdbStore)
   try {
     rdbStore.batchInsertWithReturningSync("EMPLOYEE", [valueBucket1, valueBucket2], config);
     let results = rdbStore.deleteWithReturningSync(predicates, config);
-    console.info(`deleteWithReturningSync is successful, changed is ${results.changed}`);
+    console.info(`deleteWithReturningSyncExample is successful, changed is ${results.changed}`);
     while(results.resultSet.goToNextRow()) {
       const row = results.resultSet.getRow();
-      console.info(`deleteWithReturningSync, name is ${row['NAME']}, age is ${row['AGE']}`);
+      console.info(`deleteWithReturningSyncExample, name is ${row['NAME']}, age is ${row['AGE']}`);
     }
     results.resultSet.close();
   } catch (e) {
-    console.error(`deleteWithReturningSync failed. code is ${e.code}, message is ${e.message}`);
+    console.error(`deleteWithReturningSyncExample failed. code is ${e.code}, message is ${e.message}`);
   }
 }
 ```
