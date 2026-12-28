@@ -9,7 +9,7 @@
 
 ## 简介
 
-ohos-notificationManager是OpenHarmony提供的通知管理CLI（Command Line Interface，命令行界面）工具，支持发布通知、取消或移除通知、设置应用的通知开关和渠道标志，以及查询活跃通知。该工具不支持通知订阅和交互式UI操作。命令执行结果以JSON格式输出，并提供错误码、错误原因和处理建议。ohos-notificationManager的安装路径为`/system/bin/cli_tool/executable/ohos-notificationManager`。
+ohos-notificationManager是OpenHarmony提供的通知管理CLI（Command Line Interface，命令行界面）工具，支持发布通知<!--Del-->、取消或移除通知、设置应用的通知开关和渠道标志，以及查询活跃通知<!--DelEnd-->。该工具不支持通知订阅和交互式UI操作。命令执行结果以JSON格式输出，并提供错误码、错误原因和处理建议。ohos-notificationManager的安装路径为`/system/bin/cli_tool/executable/ohos-notificationManager`。
 
 命令的基本格式如下：
 
@@ -19,22 +19,8 @@ ohos-notificationManager <subcommand> [options]
 
 ## 环境要求
 
-- **权限要求**：除help和publish外，执行各子命令所需的权限不同，详见[命令列表](#命令列表)及各命令的约束限制。涉及的权限包括ohos.permission.NOTIFICATION_CONTROLLER和ohos.permission.NOTIFICATION_AGENT_CONTROLLER，两者的权限级别均为system_core，授权方式均为system_grant。
 - **系统服务**：需要通知服务正常运行。
 - **调用方式**：Agent需在应用内通过Native（C/C++）代码以POSIX子进程执行方式调用，详情请参见[实现CLI调用](cli-invocation-guide.md)。
-
-## 命令列表
-
-| 子命令 | 说明 | 所需权限 |
-| -------- | -------- | -------- |
-| help | 显示帮助信息。 | 无 |
-| publish | 发布通知。 | 无 |
-| cancelById | 取消指定应用下指定ID的通知。 | ohos.permission.NOTIFICATION_CONTROLLER、ohos.permission.NOTIFICATION_AGENT_CONTROLLER |
-| cancelByBundle | 取消指定应用的所有通知。 | ohos.permission.NOTIFICATION_CONTROLLER |
-| batchCancel | 按哈希码批量取消通知。 | ohos.permission.NOTIFICATION_CONTROLLER |
-| enableNotification | 设置指定应用的通知开关。 | ohos.permission.NOTIFICATION_CONTROLLER |
-| setSlotFlags | 设置指定应用的渠道标志。 | ohos.permission.NOTIFICATION_CONTROLLER |
-| listAllNotification | 查询活跃通知。 | ohos.permission.NOTIFICATION_CONTROLLER |
 
 ## 查看帮助命令（help）
 
@@ -182,6 +168,7 @@ notificationFlags的字段要求如下。对象中所有字段的取值都必须
     }
     ```
 
+<!--Del-->
 ## 取消指定通知命令（cancelById）
 
 ### 命令格式
@@ -194,7 +181,7 @@ ohos-notificationManager cancelById --bundleOption <json> --notificationId <id>
 
 ### 约束限制
 
-- **权限要求**：本命令需要ohos.permission.NOTIFICATION_CONTROLLER和ohos.permission.NOTIFICATION_AGENT_CONTROLLER权限。
+- **权限要求**：本命令需要[ohos.permission.NOTIFICATION_CONTROLLER](../security/AccessToken/permissions-for-system-apps.md#ohospermissionnotification_controller)和[ohos.permission.NOTIFICATION_AGENT_CONTROLLER](../security/AccessToken/permissions-for-system-apps.md#ohospermissionnotification_agent_controller)权限。
 - **目标应用约束**：必须通过`--bundleOption`指定目标应用，不支持取消未指定应用的通知。
 
 ### 参数说明
@@ -216,7 +203,7 @@ ohos-notificationManager cancelById --bundleOption <json> --notificationId <id>
 | ERR_ARG_MISSING | 缺少`--notificationId`参数，或`--bundleOption`中缺少`bundleName`或`uid`。 | 按参数说明传入目标应用信息和通知ID。 |
 | ERR_ARG_INVALID | 参数值无效，例如`--bundleOption`不是JSON对象，或`--notificationId`不是整数。 | 检查参数格式。 |
 | ERR_UNKNOWN_OPTION | 传入了cancelById命令不支持的选项。 | 使用`ohos-notificationManager cancelById --help`查看可用选项。 |
-| ERR_PERMISSION_DENIED | 权限不足。 | 申请ohos.permission.NOTIFICATION_CONTROLLER和ohos.permission.NOTIFICATION_AGENT_CONTROLLER权限。 |
+| ERR_PERMISSION_DENIED | 权限不足。 | 申请[ohos.permission.NOTIFICATION_CONTROLLER](../security/AccessToken/permissions-for-system-apps.md#ohospermissionnotification_controller)和[ohos.permission.NOTIFICATION_AGENT_CONTROLLER](../security/AccessToken/permissions-for-system-apps.md#ohospermissionnotification_agent_controller)权限。 |
 | ERR_NOTIFICATION_NOT_EXIST | 指定的通知不存在。 | 确认通知ID和目标应用信息与已发布的通知一致。 |
 | ERR_NOTIFICATION_UNREMOVABLE | 通知不可删除。 | 该通知已被标记为不可删除，无法通过本命令取消。 |
 | ERR_INIT_FAILED | 通知服务初始化失败。 | 检查通知服务是否正常运行。 |
@@ -266,7 +253,7 @@ ohos-notificationManager cancelByBundle --bundleOption <json>
 
 ### 约束限制
 
-- **权限要求**：本命令需要ohos.permission.NOTIFICATION_CONTROLLER权限。
+- **权限要求**：本命令需要[ohos.permission.NOTIFICATION_CONTROLLER](../security/AccessToken/permissions-for-system-apps.md#ohospermissionnotification_controller)权限。
 - **目标应用约束**：必须通过`--bundleOption`指定目标应用，不支持取消未指定应用的通知。
 
 ### 参数说明
@@ -285,7 +272,7 @@ ohos-notificationManager cancelByBundle --bundleOption <json>
 | ERR_ARG_MISSING | 未传入`--bundleOption`参数，或其中缺少`bundleName`或`uid`。 | 按参数说明传入目标应用信息。 |
 | ERR_ARG_INVALID | 参数值无效，例如`--bundleOption`不是JSON对象。 | 检查参数格式。 |
 | ERR_UNKNOWN_OPTION | 传入了cancelByBundle命令不支持的选项。 | 使用`ohos-notificationManager cancelByBundle --help`查看可用选项。 |
-| ERR_PERMISSION_DENIED | 权限不足。 | 申请ohos.permission.NOTIFICATION_CONTROLLER权限。 |
+| ERR_PERMISSION_DENIED | 权限不足。 | 申请[ohos.permission.NOTIFICATION_CONTROLLER](../security/AccessToken/permissions-for-system-apps.md#ohospermissionnotification_controller)权限。 |
 | ERR_INIT_FAILED | 通知服务初始化失败。 | 检查通知服务是否正常运行。 |
 | ERR_SERVICE_CONNECT_ERROR | 连接通知服务失败。 | 检查通知服务是否正常运行。 |
 | ERR_IPC_ERROR | IPC通信错误。 | 重试，或检查系统服务状态。 |
@@ -333,7 +320,7 @@ ohos-notificationManager batchCancel --hashcodes <json>
 
 ### 约束限制
 
-- **权限要求**：本命令需要ohos.permission.NOTIFICATION_CONTROLLER权限。
+- **权限要求**：本命令需要[ohos.permission.NOTIFICATION_CONTROLLER](../security/AccessToken/permissions-for-system-apps.md#ohospermissionnotification_controller)权限。
 
 ### 参数说明
 
@@ -351,7 +338,7 @@ ohos-notificationManager batchCancel --hashcodes <json>
 | ERR_ARG_MISSING | 未传入`--hashcodes`参数，或其值不是JSON数组、数组为空、数组中不含字符串元素。 | 按参数说明传入通知哈希码数组。 |
 | ERR_ARG_INVALID | 参数值无效，例如`--hashcodes`不是合法的JSON字符串。 | 检查参数是否为合法的JSON。 |
 | ERR_UNKNOWN_OPTION | 传入了batchCancel命令不支持的选项。 | 使用`ohos-notificationManager batchCancel --help`查看可用选项。 |
-| ERR_PERMISSION_DENIED | 权限不足。 | 申请ohos.permission.NOTIFICATION_CONTROLLER权限。 |
+| ERR_PERMISSION_DENIED | 权限不足。 | 申请[ohos.permission.NOTIFICATION_CONTROLLER](../security/AccessToken/permissions-for-system-apps.md#ohospermissionnotification_controller)权限。 |
 | ERR_INIT_FAILED | 通知服务初始化失败。 | 检查通知服务是否正常运行。 |
 | ERR_SERVICE_CONNECT_ERROR | 连接通知服务失败。 | 检查通知服务是否正常运行。 |
 | ERR_IPC_ERROR | IPC通信错误。 | 重试，或检查系统服务状态。 |
@@ -399,7 +386,7 @@ ohos-notificationManager enableNotification --bundleOption <json> [--enabled]
 
 ### 约束限制
 
-- **权限要求**：本命令需要ohos.permission.NOTIFICATION_CONTROLLER权限。
+- **权限要求**：本命令需要[ohos.permission.NOTIFICATION_CONTROLLER](../security/AccessToken/permissions-for-system-apps.md#ohospermissionnotification_controller)权限。
 - **目标应用约束**：必须通过`--bundleOption`指定目标应用，不支持设置未指定应用的通知开关。
 
 ### 参数说明
@@ -419,7 +406,7 @@ ohos-notificationManager enableNotification --bundleOption <json> [--enabled]
 | ERR_ARG_MISSING | 未传入`--bundleOption`参数，或其中缺少`bundleName`或`uid`。 | 按参数说明传入目标应用信息。 |
 | ERR_ARG_INVALID | 参数值无效，例如`--bundleOption`不是JSON对象。 | 检查参数格式。 |
 | ERR_UNKNOWN_OPTION | 传入了enableNotification命令不支持的选项。 | 使用`ohos-notificationManager enableNotification --help`查看可用选项。 |
-| ERR_PERMISSION_DENIED | 权限不足。 | 申请ohos.permission.NOTIFICATION_CONTROLLER权限。 |
+| ERR_PERMISSION_DENIED | 权限不足。 | 申请[ohos.permission.NOTIFICATION_CONTROLLER](../security/AccessToken/permissions-for-system-apps.md#ohospermissionnotification_controller)权限。 |
 | ERR_INIT_FAILED | 通知服务初始化失败。 | 检查通知服务是否正常运行。 |
 | ERR_SERVICE_CONNECT_ERROR | 连接通知服务失败。 | 检查通知服务是否正常运行。 |
 | ERR_IPC_ERROR | IPC通信错误。 | 重试，或检查系统服务状态。 |
@@ -482,7 +469,7 @@ ohos-notificationManager setSlotFlags --bundleOption <json> --flags <flags>
 
 ### 约束限制
 
-- **权限要求**：本命令需要ohos.permission.NOTIFICATION_CONTROLLER权限。
+- **权限要求**：本命令需要[ohos.permission.NOTIFICATION_CONTROLLER](../security/AccessToken/permissions-for-system-apps.md#ohospermissionnotification_controller)权限。
 - **目标应用约束**：必须通过`--bundleOption`指定目标应用，不支持设置未指定应用的渠道标志。
 - **标志位约束**：仅bit0~bit5有效，`--flags`的取值范围为0~63。亮屏（bit3）和状态栏图标（bit5）不支持关闭，系统会强制保持开启。
 
@@ -503,7 +490,7 @@ ohos-notificationManager setSlotFlags --bundleOption <json> --flags <flags>
 | ERR_ARG_MISSING | 未传入`--flags`参数，或未传入`--bundleOption`参数、其中缺少`bundleName`或`uid`。 | 按参数说明传入目标应用信息和渠道标志。 |
 | ERR_ARG_INVALID | 参数值无效，例如`--bundleOption`不是JSON对象，或`--flags`的取值大于63。 | 检查参数格式和取值。 |
 | ERR_UNKNOWN_OPTION | 传入了setSlotFlags命令不支持的选项。 | 使用`ohos-notificationManager setSlotFlags --help`查看可用选项。 |
-| ERR_PERMISSION_DENIED | 权限不足。 | 申请ohos.permission.NOTIFICATION_CONTROLLER权限。 |
+| ERR_PERMISSION_DENIED | 权限不足。 | 申请[ohos.permission.NOTIFICATION_CONTROLLER](../security/AccessToken/permissions-for-system-apps.md#ohospermissionnotification_controller)权限。 |
 | ERR_INIT_FAILED | 通知服务初始化失败。 | 检查通知服务是否正常运行。 |
 | ERR_SERVICE_CONNECT_ERROR | 连接通知服务失败。 | 检查通知服务是否正常运行。 |
 | ERR_IPC_ERROR | IPC通信错误。 | 重试，或检查系统服务状态。 |
@@ -557,7 +544,7 @@ ohos-notificationManager listAllNotification
 
 ### 约束限制
 
-- **权限要求**：本命令需要ohos.permission.NOTIFICATION_CONTROLLER权限。
+- **权限要求**：本命令需要[ohos.permission.NOTIFICATION_CONTROLLER](../security/AccessToken/permissions-for-system-apps.md#ohospermissionnotification_controller)权限。
 - **查询范围约束**：不支持查询其他用户的通知。
 
 ### 参数说明
@@ -605,7 +592,7 @@ notificationContent的所有类型都包含`type`、`title`和`text`字段，设
 | 错误码 | 说明 | 处理建议 |
 | -------- | -------- | -------- |
 | ERR_UNKNOWN_OPTION | 传入了listAllNotification命令不支持的选项。 | 使用`ohos-notificationManager listAllNotification --help`查看可用选项。 |
-| ERR_PERMISSION_DENIED | 权限不足。 | 申请ohos.permission.NOTIFICATION_CONTROLLER权限。 |
+| ERR_PERMISSION_DENIED | 权限不足。 | 申请[ohos.permission.NOTIFICATION_CONTROLLER](../security/AccessToken/permissions-for-system-apps.md#ohospermissionnotification_controller)权限。 |
 | ERR_INIT_FAILED | 通知服务初始化失败。 | 检查通知服务是否正常运行。 |
 | ERR_SERVICE_CONNECT_ERROR | 连接通知服务失败。 | 检查通知服务是否正常运行。 |
 | ERR_IPC_ERROR | IPC通信错误。 | 重试，或检查系统服务状态。 |
@@ -682,3 +669,4 @@ notificationContent的所有类型都包含`type`、`title`和`text`字段，设
       "type": "result"
     }
     ```
+<!--DelEnd-->
