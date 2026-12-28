@@ -145,6 +145,7 @@ libohpreferences.so
    }
    ```
    调用[OH_Preferences_RegisterDataObserver()](../reference/apis-arkdata/capi-oh-preferences-h.md#oh_preferences_registerdataobserver)注册3个Key的数据变更订阅。
+
    多进程场景下，通过[OH_Preferences_RegisterMultiProcessDataObserver()](../reference/apis-arkdata/capi-oh-preferences-h.md#oh_preferences_registermultiprocessdataobserver)注册订阅，通过[OH_Preferences_UnregisterMultiProcessDataObserver()](../reference/apis-arkdata/capi-oh-preferences-h.md#oh_preferences_unregistermultiprocessdataobserver)取消订阅。
    <!--@[RegisterDataObserver](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/Preferences/PreferencesNDKSample/entry/src/main/cpp/napi_init.cpp)-->
    
