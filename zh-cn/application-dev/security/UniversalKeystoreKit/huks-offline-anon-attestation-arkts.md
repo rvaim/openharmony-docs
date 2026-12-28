@@ -24,7 +24,7 @@
 
 3. 生成非对称密钥，具体请参考[密钥生成](huks-key-generation-overview.md)。
 
-4. 将密钥别名与参数集作为参数传入[anonAttestKeyItemOffline](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksanonattestkeyitemoffline)方法中，即可进行离线匿名密钥证明。
+4. 将密钥别名与参数集作为参数传入[anonAttestKeyItemOffline()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksanonattestkeyitemoffline)方法中，即可进行离线匿名密钥证明。
 
 ## 开发案例
 

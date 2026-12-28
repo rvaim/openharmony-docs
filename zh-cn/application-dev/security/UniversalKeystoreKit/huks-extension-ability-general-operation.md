@@ -7,17 +7,17 @@
 <!--Tester: @wxy1234564846-->
 <!--Adviser: @zengyawen-->
 
-HUKS在密钥管理扩展场景下提供一组“通用操作”接口，覆盖资源标识、资源打开/关闭、查询、属性设置、错误信息获取等场景。除getResourceId和getErrorInfo外，其他操作（getProperty、setProperty等）均要求资源已打开。
+HUKS在密钥管理扩展场景下提供一组“通用操作”接口，覆盖资源标识、资源打开/关闭、查询、属性设置、错误信息获取等场景。除getResourceId()和getErrorInfo()外，其他操作（getProperty()、setProperty()等）均要求资源已打开。
 
 ## 整体关系
 
 | 类别 | 涉及接口 | 调用阶段 | 是否需要资源已打开 | 详细文档 |
 |------|---------|---------|-------------------|---------|
-| 资源生命周期 | openResource/closeResource | 密钥管理扩展操作前/后 | — | [打开/关闭资源](#打开关闭资源) |
-| 资源标识 | getResourceId | 任何操作之前 | 否 | [获取资源ID](#获取资源id) |
-| 查询 | getProperty | 资源打开后 | 是 | [查询](#查询) |
-| 属性设置 | setProperty | 资源打开后 | 是 | [属性设置](#属性设置) |
-| 错误信息 | getErrorInfo | 任意操作失败后 | 否 | [获取错误信息](#获取错误信息) |
+| 资源生命周期 | openResource()/closeResource() | 密钥管理扩展操作前/后 | — | [打开/关闭资源](#打开关闭资源) |
+| 资源标识 | getResourceId() | 任何操作之前 | 否 | [获取资源ID](#获取资源id) |
+| 查询 | getProperty() | 资源打开后 | 是 | [查询](#查询) |
+| 属性设置 | setProperty() | 资源打开后 | 是 | [属性设置](#属性设置) |
+| 错误信息 | getErrorInfo() | 任意操作失败后 | 否 | [获取错误信息](#获取错误信息) |
 
 > **说明**：
 >
@@ -219,13 +219,13 @@ static napi_value CloseResource(napi_env env, napi_callback_info info)
 
 通过[openAuthorizeDialog()](../../reference/apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenauthorizedialog22)（由证书管理能力提供）展示证书列表，由用户选择证书。返回的[keyUri](../../reference/apis-device-certificate-kit/js-apis-certManagerDialog.md#certreference22)即为resourceId，每个证书链对应1个resourceId。
 
-**通过getResourceId接口获取**
+**通过getResourceId()接口获取**
 
-从API版本26.0.0开始支持通过getResourceId接口获取resourceId的方式，适用于密钥生成、密钥导入等不需要证书选择的场景。
+从API版本26.0.0开始支持通过getResourceId()接口获取resourceId的方式，适用于密钥生成、密钥导入等不需要证书选择的场景。
 
 ### 开发步骤
 
-本文提供通过getResourceId接口获取resourceId的开发指导。
+本文提供通过getResourceId()接口获取resourceId的开发指导。
 
 1. 传入提供者名称（providerName），建议包含厂商信息，全局唯一，长度最大为128字节。
 
@@ -482,7 +482,7 @@ async function setProperty(resourceId: string, propertyId: string): Promise<void
 
 ### 规格说明
 
-getErrorInfo接口返回值类型为[HuksExternalErrorInfo](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalerrorinfo)，其中errno字段为密钥管理扩展写入的详细错误码，errorDesc为密钥管理扩展写入的详细错误信息，最大长度为256字节，超出部分截断后返回。
+getErrorInfo()接口返回值类型为[HuksExternalErrorInfo](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalerrorinfo)，其中errno字段为密钥管理扩展写入的详细错误码，errorDesc为密钥管理扩展写入的详细错误信息，最大长度为256字节，超出部分截断后返回。
 
 **错误信息更新规则：**
 
@@ -495,12 +495,12 @@ getErrorInfo接口返回值类型为[HuksExternalErrorInfo](../../reference/apis
 > 
 > 1. 此接口仅返回密钥管理扩展的详细错误信息，HUKS内部错误通过接口异常抛出。
 > 2. 当密钥管理扩展未返回详细错误信息时（errno为0），errorDesc为空字符串，开发者应通过接口异常的错误码判断错误原因。
-> 3. 建议在操作失败后立即调用getErrorInfo获取详细错误信息。errno非0时，表示扩展返回了错误信息，开发者应优先使用errno定位问题。
-> 4. 错误信息覆盖范围：authUkeyPin、getUkeyPinAuthState、getProperty、setProperty、openResource、closeResource、clearUkeyPinAuthState、getResourceId等接口。
+> 3. 建议在操作失败后立即调用getErrorInfo()获取详细错误信息。errno非0时，表示扩展返回了错误信息，开发者应优先使用errno定位问题。
+> 4. 错误信息覆盖范围：authUkeyPin()、getUkeyPinAuthState()、getProperty()、setProperty()、openResource()、closeResource()、clearUkeyPinAuthState()、getResourceId()等接口。
 
 ### 开发步骤
 
-1. 调用密钥管理扩展接口（如authUkeyPin、getProperty等）。
+1. 调用密钥管理扩展接口（如authUkeyPin()、getProperty()等）。
 
 2. 操作失败后，调用[getErrorInfo()](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptogeterrorinfo)获取密钥管理扩展错误信息。
 

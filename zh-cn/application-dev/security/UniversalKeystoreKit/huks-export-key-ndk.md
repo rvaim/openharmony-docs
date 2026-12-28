@@ -27,7 +27,7 @@ target_link_libraries(entry PUBLIC libhuks_ndk.z.so)
    - paramSetIn：预留参数，暂不需要处理，传空即可。
    - key：用于存放导出的公钥，为[OH_Huks_Blob](../../reference/apis-universal-keystore-kit/capi-hukstypeapi-oh-huks-blob.md)类型的结构体，需要业务提前申请好内存，申请的内存大小应足够容纳导出的公钥。
 
-2. 调用接口[OH_Huks_ExportPublicKeyItem](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_exportpublickeyitem)，传入上述参数。
+2. 调用接口[OH_Huks_ExportPublicKeyItem()](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_exportpublickeyitem)，传入上述参数。
 
 3. 返回值为成功码/错误码，导出公钥以标准的X.509规范的DER格式封装在参数key中，具体请参考[公钥材料格式](huks-concepts.md#公钥材料格式)。
 
