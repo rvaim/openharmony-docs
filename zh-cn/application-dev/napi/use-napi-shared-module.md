@@ -93,8 +93,6 @@ add_library(entry SHARED napi_init.cpp)
 target_link_libraries(entry PUBLIC libace_napi.z.so libhilog_ndk.z.so)
 ```
 
-在`build-profile.json5`中确保`nativeLibPath`配置正确，使`libentry.so`能被ArkTS侧`import`识别。
-
 ## 开发步骤
 
 ### 注册共享模块

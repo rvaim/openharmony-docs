@@ -342,7 +342,7 @@ cpp部分代码
 <!-- @[napi_create_external_arraybuffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/NodeAPI/NodeAPIUse/NodeAPIBuffer/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
-static constexpr int INT_ARG_5 = 5; // 入参索引
+static constexpr int INT_ARG_5 = 5; // 数组长度
 
 typedef struct {
     uint8_t *data;

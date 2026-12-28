@@ -18,6 +18,16 @@ status: active
 
 若无特殊说明，本章节描述的维测手段会在启用ArkTS运行时多线程检测开关的情况下，立即中断进程。
 
+本文cpp部分示例代码所需引用的头文件如下：
+
+```cpp
+#include "napi/native_api.h"
+#include "hilog/log.h"
+#include <thread>
+#include <cstring>
+#include <cstdlib>
+```
+
 ## 数据在使用时，与创建该数据时所使用的env不一致
 
 ### 各问题场景的关键日志
