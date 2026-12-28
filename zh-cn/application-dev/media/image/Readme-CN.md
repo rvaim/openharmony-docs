@@ -4,7 +4,7 @@
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 - [Image Kit简介](image-overview.md)
 - [Image Kit指南配套示例代码](image-kit-samples.md)

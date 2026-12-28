@@ -4,7 +4,7 @@
 <!--Owner: @songshenke-->
 <!--Designer: @zhanganxiang1-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 AudioRecordingManager是音频系统中的录音策略管理模块。本模块提供录音策略管理能力，包括协同录音和录音控制能力。当需要配置录音策略或管理系统录音控制面板时，使用本模块接口完成相关操作。
 

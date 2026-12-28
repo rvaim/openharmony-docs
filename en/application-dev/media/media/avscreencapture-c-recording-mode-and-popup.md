@@ -13,7 +13,7 @@ status: active
 <!--Owner: @chenkun613227-->
 <!--Designer: @yxc2-->
 <!--Tester: @xdlinc-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=54bd742f89f6a67be05174ea0e363b73dfb2b18f translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 Since API version 10, you can use [OH_CaptureMode](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_capturemode) to select a screen recording mode. The system offers three modes: [Recording a Specific Display](#recording-a-specific-display), [Recording the Main Display](#recording-the-main-display), and [Recording Specific Windows](#recording-specific-windows). It also provides two types of dialog: the screen capture picker and the privacy protection dialog. Use the screen capture picker when possible so that the user can select what to record. Call [OH_AVScreenCapture_StrategyForPickerPopUp()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforpickerpopup) to control whether the picker is displayed. For details, see [Dialog Modes](#dialog-modes).

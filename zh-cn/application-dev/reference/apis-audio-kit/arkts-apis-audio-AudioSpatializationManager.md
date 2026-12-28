@@ -4,7 +4,7 @@
 <!--Owner: @tom_guo-->
 <!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 AudioSpatializationManager是音频系统中的空间音频管理模块。本模块提供空间音频渲染能力，包括开启或关闭当前设备的空间音频渲染、监听空间音频渲染开关状态变化等。当开发者需要使用空间音频技术增强音频体验时，使用本模块接口完成相关操作，适用于音视频播放、游戏等场景。
 

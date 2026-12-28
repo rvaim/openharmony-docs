@@ -12,7 +12,7 @@ status: active
 <!--Owner: @boxwall-->
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=bb2a7b8e1f088f1467b041ec041d0636bf196778 translatedAt=2026-12-03T08:47:25.495Z nl=1 -->
 
 Starting from API version 10, low-latency audio recording is available.

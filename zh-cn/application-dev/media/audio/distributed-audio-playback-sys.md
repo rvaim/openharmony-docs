@@ -12,7 +12,7 @@ status: active
 <!--Owner: @songshenke-->
 <!--Designer: @zhanganxiang1-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 通过分布式音频播放的能力，用户可以将音频投播到远端设备，实现音频在组网中不同设备之间流转。
 

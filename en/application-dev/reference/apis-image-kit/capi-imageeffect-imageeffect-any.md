@@ -4,7 +4,7 @@
 <!--Owner: @zyj208-->
 <!--Designer: @wangshoucheng-->
 <!--Tester: @gengfei-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 ```c
 typedef struct ImageEffect_Any {...} ImageEffect_Any

@@ -12,7 +12,7 @@ status: active
 <!--Owner: @songshenke-->
 <!--Designer: @hao-liangfei-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=74b37b41124dbd82e9c2e47ad96a788c47e487f2 translatedAt=2026-12-03T08:40:27.355Z nl=2 -->
 
 The microphone is used to record audio data. To deliver an optimal recording effect, you are advised to query the microphone state before starting recording and listen for state changes during recording.

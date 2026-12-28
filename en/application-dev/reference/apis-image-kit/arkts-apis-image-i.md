@@ -4,7 +4,7 @@
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=7ede882c0a94b26c72c703e66553529436b49f4b translatedAt=2026-10-29T08:52:34.643Z pushedAt=2026-11-02T06:35:39.365Z nl=1 -->
 
 This module provides multiple APIs for image processing, including image area data access, image information query, image decoding and encoding configuration, metadata management, and HDR synthesis. It is applicable to scenarios such as image decoding, encoding, metadata query, and HDR image processing.

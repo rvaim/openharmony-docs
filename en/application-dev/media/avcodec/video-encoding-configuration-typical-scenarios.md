@@ -13,7 +13,7 @@ status: active
 <!--Owner: @fanghuameng-->
 <!--Designer: @dpy2650--->
 <!--Tester: @cyakee-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=5b829e28a8bd3f4fa425ae45ec6bbc0d4b38a023 translatedAt=2026-12-07T07:44:47.104Z nl=1 -->
 
 This topic provides recommended configuration parameters for AVCodec video encoding in various scenarios. It aims to help you configure video encoders according to your specific needs.

@@ -12,7 +12,7 @@ status: active
 <!--Owner: @xxngwang-->
 <!--Designer: @jay-liusong-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=acba465a1edfe3b3f89cbbf89da00c5c23b49038 translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 Since API version 22, [OHAudioSuite](../../reference/apis-audio-kit/capi-ohaudiosuite.md) provides various audio effect nodes. You can select appropriate effect nodes to process audio based on your service requirements.

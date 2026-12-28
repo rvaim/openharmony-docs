@@ -5,7 +5,7 @@
 <!--Owner: @zhanghongran-->
 <!--Designer: @dpy2650--->
 <!--Tester: @cyakee-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=604a8dc842a12def692ac58e3e04542721ec7378 translatedAt=2026-08-01T07:27:14.215Z pushedAt=2026-08-01T09:09:28.283Z -->
 
 ## Overview

@@ -4,7 +4,7 @@
 <!--Owner: @boxwall-->
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=fda8b356100ee979180a8b59209046cd3008e3cf translatedAt=2026-11-03T04:34:49.164Z pushedAt=2026-11-04T03:11:47.062Z nl=1 -->
 
 Audio-haptic enables users to get rhythmic auditory and haptic feedback while having incoming calls or messages.
