@@ -1066,7 +1066,7 @@ enableDesktopLyric(enable: boolean): Promise\<void>
 
 当前会话是否启用桌面歌词功能。使用Promise异步回调。
 
-启用桌面歌词功能后，才能使用setDesktopLyricVisible、setDesktopLyricState、isDesktopLyricVisible、getDesktopLyricState等方法设置或查询桌面歌词状态。
+启用桌面歌词功能后，才能使用setDesktopLyricVisible()、setDesktopLyricState()、isDesktopLyricVisible()、getDesktopLyricState()等方法设置或查询桌面歌词状态。
 
 **系统能力：** SystemCapability.Multimedia.AVSession.Core
 
@@ -2769,7 +2769,7 @@ on(type: 'skipToQueueItem', callback: (itemId: number) => void): void
 | 参数名   | 类型                      | 必填 | 说明                                   |
 | -------- | ------------------------ | ---- | ------------------------------------- |
 | type     | string                   | 是   | 事件回调类型，支持事件'skipToQueueItem'：当播放列表选中单项的命令被发送到会话时，触发该事件。 |
-| callback | (itemId: number) => void | 是   | 回调函数。参数itemId是选中的播放列表项的ID，与setAVQueueItems设置的itemId对应。                                                |
+| callback | (itemId: number) => void | 是   | 回调函数。参数itemId是选中的播放列表项的ID，与setAVQueueItems()设置的itemId对应。                                                |
 
 **错误码：**
 

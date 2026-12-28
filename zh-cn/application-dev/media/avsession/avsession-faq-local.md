@@ -25,10 +25,10 @@ status: active
 **可能原因**
 
 - 重复创建AVSession会话对象。一个进程只能存在一个AVSession会话对象。
-- 存在频繁创建和销毁AVSession的场景时，旧会话尚未销毁完成。destroy调用是异步过程，如果应用在调用destroy后立即创建新的AVSession，可能因前一个会话尚未完成销毁，导致新会话创建失败。
-- context入参无效。createAVSession的context需要使用应用的合法上下文。
+- 存在频繁创建和销毁AVSession的场景时，旧会话尚未销毁完成。destroy()调用是异步过程，如果应用在调用destroy()后立即创建新的AVSession，可能因前一个会话尚未完成销毁，导致新会话创建失败。
+- context入参无效。createAVSession()的context需要使用应用的合法上下文。
 - type参数取值非法。type必须为[AVSessionType](../../reference/apis-avsession-kit/arkts-apis-avsession-t.md#avsessiontype10)定义的值（`audio`/`video`/`voice_call`/`video_call`/`photo`），传入其他字符串会导致校验失败。
-- 其他必填参数传入非法值。createAVSession的context、tag、type均为必填参数，任一缺失或非法都会抛出异常。
+- 其他必填参数传入非法值。createAVSession()的context、tag、type均为必填参数，任一缺失或非法都会抛出异常。
 
 **解决措施**
 

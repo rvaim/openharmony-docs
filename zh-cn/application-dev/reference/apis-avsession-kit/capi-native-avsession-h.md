@@ -216,7 +216,7 @@ typedef AVSessionCallback_Result (*OH_AVSessionCallback_OutputDeviceChange)(OH_A
 | -- | -- |
 | [OH_AVSession](capi-ohavsession-oh-avsession.md)* session | OH_AVSession实例指针。 |
 | [AVSession_ConnectionState](capi-native-avsession-base-h.md#avsession_connectionstate) state | 输出设备的连接状态。 |
-| [AVSession_OutputDeviceInfo](capi-ohavsession-avsession-outputdeviceinfo.md)* outputDeviceInfo | 输出设备信息。请勿单独释放outputDeviceInfo指针。当不再需要时，应通过调用OH_AVSession_ReleaseOutputDevice来统一释放。 |
+| [AVSession_OutputDeviceInfo](capi-ohavsession-avsession-outputdeviceinfo.md)* outputDeviceInfo | 输出设备信息。请勿单独释放outputDeviceInfo指针。当不再需要时，应通过调用OH_AVSession_ReleaseOutputDevice()来统一释放。 |
 
 ### OH_AVSessionCallback_SessionOccupiedLost()
 

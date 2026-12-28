@@ -911,7 +911,7 @@ sendControlCommand(command: AVControlCommand): Promise\<void>
 
 > **说明：**
 >
-> 媒体控制方在使用sendControlCommand命令前，需要确保控制对应的媒体会话注册了对应的监听，注册媒体会话相关监听的方法请参见接口[on('play')](arkts-apis-avsession-AVSession.md#onplay10)、[on('pause')](arkts-apis-avsession-AVSession.md#onpause10)等。
+> 媒体控制方在使用sendControlCommand()命令前，需要确保控制对应的媒体会话注册了对应的监听，注册媒体会话相关监听的方法请参见接口[on('play')](arkts-apis-avsession-AVSession.md#onplay10)、[on('pause')](arkts-apis-avsession-AVSession.md#onpause10)等。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -960,7 +960,7 @@ sendControlCommand(command: AVControlCommand, callback: AsyncCallback\<void>): v
 
 > **说明：**
 >
-> 媒体控制方在使用sendControlCommand命令前，需要确保控制对应的媒体会话注册了对应的监听，注册媒体会话相关监听的方法请参见接口[on('play')](arkts-apis-avsession-AVSession.md#onplay10)、[on('pause')](arkts-apis-avsession-AVSession.md#onpause10)等。
+> 媒体控制方在使用sendControlCommand()命令前，需要确保控制对应的媒体会话注册了对应的监听，注册媒体会话相关监听的方法请参见接口[on('play')](arkts-apis-avsession-AVSession.md#onplay10)、[on('pause')](arkts-apis-avsession-AVSession.md#onpause10)等。
 
 **系统能力：** SystemCapability.Multimedia.AVSession.Core
 
@@ -1181,7 +1181,7 @@ getExtras(): Promise\<{[key: string]: Object}>
 
 | 类型                                | 说明                          |
 | ----------------------------------- | ----------------------------- |
-| Promise\<{[key: string]: Object}> | Promise对象，返回媒体提供方设置的自定义媒体数据包，数据包的内容与setExtras设置的内容完全一致。|
+| Promise\<{[key: string]: Object}> | Promise对象，返回媒体提供方设置的自定义媒体数据包，数据包的内容与setExtras()设置的内容完全一致。|
 
 **错误码：**
 
@@ -1249,7 +1249,7 @@ getExtras(callback: AsyncCallback\<{[key: string]: Object}>): void
 
 | 参数名   | 类型                                      | 必填 | 说明                       |
 | -------- | ----------------------------------------- | ---- | -------------------------- |
-| callback | AsyncCallback\<{[key: string]: Object}> | 是   | 回调函数，返回媒体提供方设置的自定义媒体数据包，数据包的内容与setExtras设置的内容完全一致。 |
+| callback | AsyncCallback\<{[key: string]: Object}> | 是   | 回调函数，返回媒体提供方设置的自定义媒体数据包，数据包的内容与setExtras()设置的内容完全一致。 |
 
 **错误码：**
 
@@ -2513,7 +2513,7 @@ on(type: 'extrasChange', callback: (extras: {[key: string]: Object}) => void): v
 | 参数名   | 类型                                                         | 必填 | 说明                                                         |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
 | type     | string                                                       | 是   | 事件回调类型，支持事件'extrasChange'：当媒体提供方设置自定义媒体数据包时，触发该事件。 |
-| callback |  (extras: {[key: string]: Object}) => void   | 是   | 回调函数，extras为媒体提供方新设置的自定义媒体数据包，该自定义媒体数据包与dispatchSessionEvent方法设置的数据包完全一致。|
+| callback |  (extras: {[key: string]: Object}) => void   | 是   | 回调函数，extras为媒体提供方新设置的自定义媒体数据包，该自定义媒体数据包与dispatchSessionEvent()方法设置的数据包完全一致。|
 
 **错误码：**
 
