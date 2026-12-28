@@ -141,7 +141,11 @@ HMAC使用的对称密钥可以是任何长度。
 | HMAC | SHA256 | 256 | HMAC\|SHA256 | 11+ | 
 | HMAC | SHA384 | 384 | HMAC\|SHA384 | 11+ | 
 | HMAC | SHA512 | 512 | HMAC\|SHA512 | 11+ | 
+| HMAC | SHA3-256 | 256 | HMAC\|SHA3-256 | 26.0.0+ | 
+| HMAC | SHA3-384 | 384 | HMAC\|SHA3-384 | 26.0.0+ | 
+| HMAC | SHA3-512 | 512 | HMAC\|SHA3-512 | 26.0.0+ | 
 | HMAC | SM3 | 256 | HMAC\|SM3 | 11+ | 
+| HMAC | MD5 | 128 | HMAC\|MD5 | 12+ | 
 | HMAC | - | [1, 32768] | HMAC | 11+ | 
 
 ### ChaCha20

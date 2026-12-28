@@ -152,14 +152,14 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libimage_source.so libimage
    {
        Image_ErrorCode errCode = OH_ImagePackerNative_Release(testPacker);
        if (errCode != IMAGE_SUCCESS) {
-           OH_LOG_ERROR(LOG_APP, "packToFileFromImageSourceTest OH_ImagePackerNative_Release failed,"
+           OH_LOG_ERROR(LOG_APP, "ReleaseImageSourcePackingResources OH_ImagePackerNative_Release failed,"
                         "errCode: %{public}d.", errCode);
            OH_PackingOptions_Release(option);
            return errCode;
        }
        errCode = OH_PackingOptions_Release(option);
        if (errCode != IMAGE_SUCCESS) {
-           OH_LOG_ERROR(LOG_APP, "packToFileFromImageSourceTest OH_PackingOptions_Release failed,"
+           OH_LOG_ERROR(LOG_APP, "ReleaseImageSourcePackingResources OH_PackingOptions_Release failed,"
                         "errCode: %{public}d.", errCode);
        }
        return errCode;
@@ -287,7 +287,7 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libimage_source.so libimage
        
        Image_ErrorCode errCode = packToFileFromImageSourceTest(fd, g_thisImageSource->source);
        if (errCode == IMAGE_SUCCESS) {
-           OH_LOG_INFO(LOG_APP, "ImagePackerNativeCTest PackToFileFromImageSourceTestJs successfully.");
+           OH_LOG_INFO(LOG_APP, "PackToFileFromImageSourceTestJs packToFileFromImageSourceTest successfully.");
        }
        return GetJsResult(env, errCode);
    }

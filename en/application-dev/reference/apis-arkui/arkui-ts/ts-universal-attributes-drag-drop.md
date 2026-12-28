@@ -1384,4 +1384,4 @@ struct DragPreviewMaterialDemo {
   }
 }
 ```
-<!--Del--> <!--DelEnd-->
+![material_drag.gif](figures/material_drag.gif)

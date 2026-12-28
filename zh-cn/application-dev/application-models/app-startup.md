@@ -527,7 +527,7 @@ export default class StartupTask_001 extends StartupTask {
 
 AppStartup分别提供了自动和手动两种方式来执行启动任务，entry模块中默认采用自动模式，开发者可以根据需要修改为手动模式，HSP与HAR只能配置为手动模式。
 
-- 自动模式：当AbilityStage完成创建后，自动执行启动任务。
+- 自动模式：无需开发者手动调用，启动框架会在构造AbilityStage时自动调度启动任务。系统在创建AbilityStage实例后触发调度，默认在AbilityStage模块加载完成、[AbilityStage.onCreate](../reference/apis-ability-kit/js-apis-app-ability-abilityStage.md#oncreate)回调执行前运行。从API版本21开始，支持通过schedulerPhase字段将任务提前至AbilityStage模块加载前执行，详见设置启动任务调度阶段。
 - 手动模式：在AbilityStage创建完成后，开发者可根据实际需求自行选择时机调用[startupManager.run](../reference/apis-ability-kit/js-apis-app-appstartup-startupManager.md#startupmanagerrun)，来执行启动任务与so预加载任务，例如在UIAbility的onCreate生命周期中，或在页面加载完成后调用。对于使用频率较低、无需在应用启动初期初始化的模块，开发者可将其启动任务设为手动模式，在应用启动完成后再调用startupManager.run()来执行启动任务与so预加载任务。
 
 下面以UIAbility的onCreate生命周期中为例，介绍如何采用手动模式来启动任务，示例代码如下。

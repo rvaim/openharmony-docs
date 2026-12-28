@@ -28,7 +28,7 @@
 | 采集流程 | 触发条件 | 采集日志格式 | 前提条件与限制 |
 | -------- | -------- | -------- | -------- |
 | 堆栈采集 | 150ms &lt; 主线程处理时长 &lt; 450ms | 文件名格式：MAIN_THREAD_JANK_秒级时间_进程PID.txt。<br/>例如：MAIN_THREAD_JANK_20240613211739_40986.txt。| - **应用启动10s内不进行检测。** <br/> - **关闭[开发者选项](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-developer-mode#section0736139111917)：应用在一个生命周期内，一天最多触发一次主线程超时事件堆栈采集流程。** <br/> - **启用[开发者选项](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-developer-mode#section530763213432)：应用在一个生命周期内，一小时最多触发一次主线程超时事件采集堆栈采集流程。** |
-| trace采集 | 主线程处理时长 > 450ms | 文件名格式：MAIN_THREAD_JANK_unix时间戳_进程PID.trace。<br/>例如：MAIN_THREAD_JANK_1762064185461_40986.trace。| - 触发trace采集的前提：**开发者使用[nolog](performance-analysis-kit-terminology.md#nolog版本)版本，并且关闭[开发者选项](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-developer-mode#section530763213432)**。<br/> - **应用一天内，最多触发一次主线程超时事件trace采集流程。** |
+| trace采集 | 主线程处理时长 > 450ms | 文件名格式：MAIN_THREAD_JANK_unix时间戳_进程PID.trace。<br/>例如：MAIN_THREAD_JANK_1762064185461_40986.trace。| - 触发trace采集的前提：**开发者使用[nolog](performance-analysis-kit-terminology.md#nolog-versionnolog版本)版本，并且关闭[开发者选项](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-developer-mode#section530763213432)**。<br/> - **应用一天内，最多触发一次主线程超时事件trace采集流程。** |
 
 > **注意：**
 >

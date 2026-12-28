@@ -188,7 +188,7 @@ HiAppEvent给开发者提供了故障订阅接口，详见[HiAppEvent介绍](hia
 | Fingerprint | 故障特征，聚类同类问题的哈希值，哈希值相同即判定为同一故障原因。 | 8 | 是 | - |
 | Enabled app log configs | 使能的配置参数列表 | 20 | 否 | 仅用户配置时打印，详见[应用通过HiAppEvent设置崩溃日志配置参数场景日志规格](#应用通过hiappevent设置崩溃日志配置参数场景日志规格)。 |
 | Module name | 模块名 | 8 | 是 | - |
-| ReleaseType | 应用的版本类型 | 23 | 否 | 仅在应用进程提供，release表示应用为[release版本应用](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)，debug表示应用为[debug版本应用](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)。 |
+| ReleaseType | 应用的版本类型 | 23 | 否 | 仅在应用进程提供，release表示应用为使用[release模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)构建的应用，debug表示应用为使用[debug模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)构建的应用。 |
 | CpuAbi | 二进制接口类型 | 23 | 否 | 仅在应用进程提供。 |
 | Version | 应用版本号（点分格式） | 8 | 否 | 仅在应用进程提供。 |
 | VersionCode | 应用版本号（整数格式） | 8 | 否 | 仅在应用进程提供。 |
@@ -1059,7 +1059,7 @@ at onPageShow (sample|sample|1.0.0|src/main/ets/pages/Index.ts:381:36)
 
 > **注意：**
 >
-> 此功能只能在[debug版本应用](performance-analysis-kit-terminology.md#debug版本应用)开启。
+> 此功能只能在使用[debug模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)构建的应用中开启。
 
 SIGPIPE异常退出时关键日志如下所示：
 ```text
@@ -1142,7 +1142,7 @@ SIGPIPE异常退出时关键日志如下所示：
 
 ### 应用主动退出缺失崩溃日志
 
-为解决应用调用`exit()`、`_exit()`等函数主动退出时因缺失调用栈而难以定位的问题，从API版本26.1.0开始，系统支持“退出捕获”功能。该功能默认关闭且仅限于[debug版本应用](performance-analysis-kit-terminology.md#debug版本应用)的开发调试，开启后会将符合条件的主动退出转换为`SIGABRT`信号，从而生成包含调用栈的CppCrash日志。
+为解决应用调用`exit()`、`_exit()`等函数主动退出时因缺失调用栈而难以定位的问题，从API版本26.1.0开始，系统支持“退出捕获”功能。该功能默认关闭且仅限于使用[debug模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)构建的应用的开发调试，开启后会将符合条件的主动退出转换为`SIGABRT`信号，从而生成包含调用栈的CppCrash日志。
 
 开发者可通过hdc工具设置系统参数`hilog.exit.catch.abort`，该参数控制退出捕获功能的开启和关闭。由于该参数在应用进程启动时读取，修改后必须重启目标应用进程才能生效。
 

@@ -316,9 +316,9 @@ extern "C" __attribute__((constructor)) void RegisterEntryModule(void) { napi_mo
 
 ArkTS侧示例代码：
 
-```ts
-import napitest from 'libentry.so';
+<!-- @[create_snapshot_call_native](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/UsageInstructionsOne/createsnapshot/src/main/ets/pages/Index.ets) -->
 
+``` TypeScript
 @Entry
 @Component
 struct Index {
@@ -331,8 +331,13 @@ struct Index {
           .fontSize(50)
           .fontWeight(FontWeight.Bold)
           .onClick(() => {
-            // runtest
-            napitest.runTest();
+            try {
+              napitest.runTest();
+              this.message = 'success';
+            } catch (error) {
+              console.error('An error occurred: ', error);
+              this.message = 'fail';
+            }
           })
       }
       .width('100%')
@@ -344,11 +349,11 @@ struct Index {
 执行结果
 
 在LOG中输出：
-```ts
+```txt
 Test JSVM RunVMSnapshot read file blobSize = : 300064
 ```
 多次点击屏幕，LOG中输出：
-```ts
+```txt
 Test JSVM RunVMSnapshot read file blobSize = : 300176
 Test JSVM RunVMSnapshot read file blobSize = : 300064
 Test JSVM RunVMSnapshot read file blobSize = : 300160

@@ -27,7 +27,7 @@
 ## D
 
 ### Digital Certificate；数字证书
-简称Certificate（证书）。经数字证书认证机构（Certificate Authority，CA）进行数字签名的、包含公钥拥有者信息以及公钥信息。当前Device Certificate Kit只支持X.509规范的数字证书。
+简称Certificate（证书）。数字证书是经数字证书认证机构（Certificate Authority，CA）进行数字签名的、包含公钥拥有者信息以及公钥信息的电子文件。当前Device Certificate Kit只支持X.509规范的数字证书。
 
 ## E
 

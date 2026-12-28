@@ -277,6 +277,7 @@ enum OH_AudioStream_SourceType
 | AUDIOSTREAM_SOURCE_TYPE_UNPROCESSED = 14 | 麦克风纯净录音（系统不做任何算法处理）。<br>**起始版本：** 14 |
 | AUDIOSTREAM_SOURCE_TYPE_LIVE = 17 | 直播。<br>**起始版本：** 20 |
 | AUDIOSTREAM_SOURCE_TYPE_VOICE_DOWNLINK = 22 | 蜂窝通话下行录音（通话中对方声音）。使用此输入流的音频采集器应在蜂窝通话开始后创建。使用[OH_AudioStreamBuilder_GenerateCapturer](capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_generatecapturer)创建采集流时需要ohos.permission.CAPTURE_PLAYBACK_DOWNLINK权限，否则函数将返回错误。<br>**起始版本：** 26.0.0 |
+| AUDIOSTREAM_SOURCE_TYPE_AI_CONVERSATION = 23 | AI连续语音对话。录音策略优先保障语音交互体验，录音设备优先跟随输出设备选择，以保证回声消除效果。推荐用于AI语音助手等全双工连续对话场景。<br>**起始版本：** 26.1.0 |
 
 ### OH_AudioStream_Event
 
@@ -427,7 +428,7 @@ enum OH_AudioStream_PrivacyType
 | -- | -- |
 | AUDIO_STREAM_PRIVACY_TYPE_PUBLIC = 0 | 表示音频流可以被其他应用录制或屏幕投射，不包含隐私类型的流，为默认值。媒体类音频（如[AUDIOSTREAM_USAGE_MUSIC](#oh_audiostream_usage)、[AUDIOSTREAM_USAGE_MOVIE](#oh_audiostream_usage)、[AUDIOSTREAM_USAGE_GAME](#oh_audiostream_usage)、[AUDIOSTREAM_USAGE_AUDIOBOOK](#oh_audiostream_usage)）可以被其他应用录制，也可以被屏幕投射；出于隐私安全考虑，当前不允许应用录制其他应用的VoIP类音频流（如[AUDIOSTREAM_USAGE_VOICE_COMMUNICATION](#oh_audiostream_usage)、[AUDIOSTREAM_USAGE_VIDEO_COMMUNICATION](#oh_audiostream_usage)），这些VoIP类音频流也不会被屏幕投射。 |
 | AUDIO_STREAM_PRIVACY_TYPE_PRIVATE = 1 | 表示音频流不可以被其他应用录制或屏幕投射。 |
-| AUDIO_STREAM_PRIVACY_TYPE_SHARED<sup>21+</sup> = 2 | 表示音频流可以被屏幕投射，包含隐私类型的流。仅在屏幕投射的游戏直播场景中生效。媒体类音频可以被其他应用录制，也可以被屏幕投射；VoIP类音频（如[AUDIOSTREAM_USAGE_VOICE_COMMUNICATION](#oh_audiostream_usage)、[AUDIOSTREAM_USAGE_VIDEO_COMMUNICATION](#oh_audiostream_usage)）可以被屏幕投射，但不可以被其他应用录制。 |
+| AUDIO_STREAM_PRIVACY_TYPE_SHARED = 2 | 表示音频流可以被屏幕投射，包含隐私类型的流。仅在屏幕投射的游戏直播场景中生效。媒体类音频可以被其他应用录制，也可以被屏幕投射；VoIP类音频（如[AUDIOSTREAM_USAGE_VOICE_COMMUNICATION](#oh_audiostream_usage)、[AUDIOSTREAM_USAGE_VIDEO_COMMUNICATION](#oh_audiostream_usage)）可以被屏幕投射，但不可以被其他应用录制。<br>**起始版本：** 21 |
 
 ### OH_AudioData_Callback_Result
 

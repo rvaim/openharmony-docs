@@ -16,7 +16,7 @@ status: active
 
 ## 场景介绍
 
-[扩展屏](display-terminology.md#扩展屏)是作为[主屏](display-terminology.md#主屏)延伸的逻辑屏，用于增加屏幕的使用空间。PC/2in1设备外接显示器进入多屏模式后，鼠标、窗口可以在主屏与扩展屏之间移动。
+[扩展屏](display-terminology.md#extended-screen扩展屏)是作为[主屏](display-terminology.md#main-screen主屏)延伸的逻辑屏，用于增加屏幕的使用空间。PC/2in1设备外接显示器进入多屏模式后，鼠标、窗口可以在主屏与扩展屏之间移动。
 
 多屏场景下，系统与应用描述位置的参照不同：系统以主屏左上角为原点的[全局坐标系](../windowmanager/window-terminology.md#global-coordinate-system全局坐标系)描述整个多屏空间；应用的UI布局、触摸与鼠标事件坐标则以所在屏幕左上角为原点，即[相对坐标系](../windowmanager/window-terminology.md#relative-coordinate-system相对坐标系)。同一个位置在两套坐标系中取值不同，因此应用在跨屏业务中需要进行以下适配：
 

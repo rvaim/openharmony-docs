@@ -338,7 +338,6 @@ struct EccParams {
     uint8_t a[256];
     uint8_t b[256];
     uint8_t n[256];
-    uint8_t h[4];
 };
 
 static void PrepareEccParams(EccParams *params)

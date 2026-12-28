@@ -5,7 +5,7 @@
 <!--Designer: @w00373942-->
 <!--Tester: @dong-dongzhen-->
 <!--Adviser: @hu-zhiqiang1-->
-<!-- md-trans-meta sourceCommit=f407beb6a0d69c2cfebf045463efead7e20c4825 translatedAt=2026-10-14T05:00:46.932Z pushedAt=2026-10-22T04:59:56.364Z nl=2 -->
+<!-- md-trans-meta sourceCommit=f319a1f5f4fb3dc589c0619d1ee8f7eaf4bd8837 translatedAt=2026-12-25T03:32:03.941Z pushedAt=2026-12-25T06:16:30.833Z nl=1 -->
 
 ```c
 typedef struct UsbDeviceMemMap {...} UsbDeviceMemMap

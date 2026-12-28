@@ -178,6 +178,8 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 
 **授权方式**：系统授权（system_grant）
 
+**支持设备：** PC/2in1 | Tablet
+
 **起始版本**：10
 
 ## ohos.permission.ACCESS_DDK_HID
@@ -189,6 +191,8 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 **权限级别**：system_basic
 
 **授权方式**：系统授权（system_grant）
+
+**支持设备：** PC/2in1 | Tablet
 
 **起始版本**：11
 
@@ -298,6 +302,8 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 **权限级别**：system_basic
 
 **授权方式**：系统授权（system_grant）
+
+**支持设备：** PC/2in1
 
 **起始版本**：13
 
@@ -620,6 +626,8 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 
 **携带额外数据**：是，配置方法请见[Driver Development Kit开发指导](../../device/driver/externaldevice-guidelines.md#应用签名)。
 
+**支持设备**：PC/2in1 | Tablet
+
 **起始版本**：18
 
 ## ohos.permission.ACCESS_DDK_SCSI_PERIPHERAL
@@ -638,6 +646,8 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 **权限级别**：system_basic
 
 **授权方式**：系统授权（system_grant）
+
+**支持设备**：PC/2in1 | Tablet
 
 **起始版本**：18
 
@@ -658,7 +668,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 **授权方式**：系统授权（system_grant）
 
-**支持设备：** PC/2in1 | Tablet
+**支持设备**：PC/2in1 | Tablet
 
 **起始版本**：18
 

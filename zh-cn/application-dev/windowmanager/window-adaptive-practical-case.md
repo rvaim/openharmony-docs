@@ -41,7 +41,7 @@
 
    > **说明：**
    >
-   > [on('windowSizeChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onwindowsizechange7)返回单位是px，当与vp阈值比较前，需先通过[px2vp](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#px2vp12)转换单位。
+   > [on('windowSizeChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onwindowsizechange7)返回单位是px，与vp阈值比较前，需先通过[px2vp](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#px2vp12)将单位转换为vp。
 
    <!-- @[getLastWindow](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/WindowAdaptive/entry/src/main/ets/pages/Index.ets) -->
    
@@ -213,7 +213,7 @@
 
    监听避让区变化：[on('avoidAreaChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareachange9)回调直接返回最新避让区数据，页面销毁时用[off('avoidAreaChange')](../reference/apis-arkui/arkts-apis-window-Window.md#offavoidareachange9)注销避免内存泄漏。
 
-   <!-- @[avoidAreaListener](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/WindowAdaptive/entry/src/main/ets/pages/Index.ets) -->
+   <!-- @[avoidAreaListener](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/WindowAdaptive/entry/src/main/ets/pages/Index.ets) --> 
    
    ``` TypeScript
    aboutToAppear(): void {
@@ -228,9 +228,7 @@
        } catch (err) {
          console.error('avoidAreaChange subscription failed:', JSON.stringify(err));
        }
-     }).catch((err: BusinessError) => {
-       console.error(`getLastWindow failed: ${err.code} ${err.message}`);
-     });
+       // ...
    }
    
    aboutToDisappear(): void {

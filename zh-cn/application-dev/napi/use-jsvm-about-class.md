@@ -110,12 +110,14 @@ const char *srcCallNative = R"JS(
 **执行结果**
 
 在LOG中输出下面的结果：
-``` C++
+```txt
 NewInstance:{"name":"apple"}
 ```
 ### OH_JSVM_GetNewTarget()
 
 用于获取函数的元属性new.target值。在JavaScript中，new.target是一个特殊的元属性，用于检测函数或构造函数是否是通过 'new' 运算符被调用的。
+
+示例代码与OH_JSVM_DefineClass()合并展示，请参考下文[OH_JSVM_DefineClass()](#oh_jsvm_defineclass)中的`CreateInstance()`方法。
 
 ### OH_JSVM_DefineClass()
 
@@ -212,7 +214,7 @@ const char *srcCallNative = R"JS(
 **执行结果**
 
 在LOG中输出下面的结果：
-``` C++
+```txt
 Create Instance
 
 NAPI MyObject::New newTarget != nullptr
@@ -229,9 +231,13 @@ NewInstance:{"name":"lilei"}
 
 在JavaScript对象中封装原生实例。稍后可以使用OH_JSVM_Unwrap()解包原生实例。
 
+示例代码与OH_JSVM_RemoveWrap()合并展示，请参考下文[OH_JSVM_RemoveWrap()](#oh_jsvm_removewrap)中的`WrapObject()`方法。
+
 ### OH_JSVM_Unwrap()
 
-解包JavaScript对象中先前封装的原生实例
+解包JavaScript对象中先前封装的原生实例。
+
+示例代码与OH_JSVM_RemoveWrap()合并展示，请参考下文[OH_JSVM_RemoveWrap()](#oh_jsvm_removewrap)中的`WrapObject()`和`RemoveWrap()`方法。
 
 ### OH_JSVM_RemoveWrap()
 
@@ -244,7 +250,7 @@ cpp部分代码
 ``` C++
 #include <string>
 // ...
-// OH_JSVM_GetNewTarget、OH_JSVM_DefineClass、OH_JSVM_Wrap、OH_JSVM_Unwrap、OH_JSVM_RemoveWrap的样例方法
+// OH_JSVM_Wrap、OH_JSVM_Unwrap、OH_JSVM_RemoveWrap的样例方法
 
 // 自定义类结构体Object
 struct Object {
@@ -332,7 +338,7 @@ const char *srcCallNative = R"JS(
 **执行结果**
 
 在LOG中输出下面的结果：
-``` C++
+```txt
 JSVM wrap
 
 JSVM name: lilei
@@ -356,30 +362,39 @@ JSVM deref_item
 
 cpp部分代码
 
-```c++
+<!-- @[oh_jsvm_define_class_with_options](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/JsvmAboutClass/defineclasswithoptions/src/main/cpp/hello.cpp) -->
+
+``` C++
 #include <string>
 #include <memory>
-static JSVM_PropertyHandlerConfigurationStruct propertyCfg{
-  nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr
+
+static constexpr uint32_t PARENT_INTERNAL_FIELD_COUNT = 3;
+static constexpr uint32_t SUB_INTERNAL_FIELD_COUNT = 4;
+static constexpr size_t PARENT_PROPERTY_COUNT = 2;
+static constexpr size_t SUB_OPTION_COUNT = 2;
+
+static JSVM_PropertyHandlerConfigurationStruct g_propertyCfg {
+    nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr
 };
 
-static bool g_call_as_function_flag = false;
-static bool g_set_named_property_flag = false;
-static bool g_call_as_constructor_flag = false;
-static bool g_properties_flag = false;
+static bool g_callAsFunctionFlag = false;
+static bool g_setNamedPropertyFlag = false;
+static bool g_callAsConstructorFlag = false;
+static bool g_propertiesFlag = false;
 
 static JSVM_Value SetNamedPropertyCbInfo2(JSVM_Env env, JSVM_Value name, JSVM_Value property, JSVM_Value thisArg,
     JSVM_Value data)
 {
-    g_set_named_property_flag = true;
+    g_setNamedPropertyFlag = true;
     return property;
 }
 
-static JSVM_Value Add(JSVM_Env env, JSVM_CallbackInfo info) {
-    g_properties_flag = true;
+static JSVM_Value Add(JSVM_Env env, JSVM_CallbackInfo info)
+{
+    g_propertiesFlag = true;
     size_t argc = 2;
     JSVM_Value args[2];
-    OH_JSVM_GetCbInfo(env, info, &argc, args, NULL, NULL);
+    OH_JSVM_GetCbInfo(env, info, &argc, args, nullptr, nullptr);
     double num1 = 0;
     double num2 = 0;
     OH_JSVM_GetValueDouble(env, args[0], &num1);
@@ -389,43 +404,35 @@ static JSVM_Value Add(JSVM_Env env, JSVM_CallbackInfo info) {
     return sum;
 }
 
-std::string ToString(JSVM_Env jsvm_env, JSVM_Value val)
+static std::string ToString(JSVM_Env jsvmEnv, JSVM_Value val)
 {
-    JSVM_Value js_string;
-    OH_JSVM_CoerceToString(jsvm_env, val, &js_string);
+    JSVM_Value jsString;
+    OH_JSVM_CoerceToString(jsvmEnv, val, &jsString);
     size_t length = 0;
-    OH_JSVM_GetValueStringUtf8(jsvm_env, js_string, NULL, 0, &length);
+    OH_JSVM_GetValueStringUtf8(jsvmEnv, jsString, nullptr, 0, &length);
     size_t capacity = length + 1;
     auto buffer = std::make_unique<char[]>(capacity);
-    size_t copy_length = 0;
-    OH_JSVM_GetValueStringUtf8(jsvm_env, js_string, buffer.get(), capacity, &copy_length);
+    size_t copyLength = 0;
+    OH_JSVM_GetValueStringUtf8(jsvmEnv, jsString, buffer.get(), capacity, &copyLength);
     std::string str(buffer.get());
     return str;
 }
 
-JSVM_Value Run(JSVM_Env env, const char *s)
+static JSVM_Value Run(JSVM_Env env, const char *s)
 {
-    // 1. 将const char*转换成JS_String。
     JSVM_Value str;
     JSVM_CALL(OH_JSVM_CreateStringUtf8(env, s, JSVM_AUTO_LENGTH, &str));
-    // 2. 将JS_String转换成JS_Script。
     JSVM_Script script;
-    OH_JSVM_CompileScript(env, str, nullptr, JSVM_AUTO_LENGTH,   false, nullptr, &script);
-    // 3. 执行JS_Script。
+    OH_JSVM_CompileScript(env, str, nullptr, JSVM_AUTO_LENGTH, false, nullptr, &script);
     JSVM_Value result = nullptr;
     OH_JSVM_RunScript(env, script, &result);
     return result;
 }
 
-static JSVM_Value TestDefineClassWithOptions(JSVM_Env env, JSVM_CallbackInfo info)
+static JSVM_Value DefineParentClass(JSVM_Env env)
 {
-    g_call_as_function_flag = false;
-    g_set_named_property_flag = false;
-    g_call_as_constructor_flag = false;
-    g_properties_flag = false;
-    // 1. Define parent-class.
     JSVM_Value parentClass = nullptr;
-    JSVM_CallbackStruct parentClassConstructor;
+    static JSVM_CallbackStruct parentClassConstructor;
     parentClassConstructor.data = nullptr;
     parentClassConstructor.callback = [](JSVM_Env env, JSVM_CallbackInfo info) -> JSVM_Value {
         JSVM_Value thisVar = nullptr;
@@ -434,77 +441,78 @@ static JSVM_Value TestDefineClassWithOptions(JSVM_Env env, JSVM_CallbackInfo inf
     };
     JSVM_Value fooVal;
     OH_JSVM_CreateStringUtf8(env, "bar", JSVM_AUTO_LENGTH, &fooVal);
-    JSVM_PropertyDescriptor des[2];
-    des[0] = {
-        .utf8name = "foo",
-        .value = fooVal,
-    };
-    JSVM_CallbackStruct parentProperties[] = {
+    static JSVM_CallbackStruct parentProperties[] = {
         {.callback = Add, .data = nullptr},
     };
-    des[1] = {
-        .utf8name = "add",
-        .method = &parentProperties[0],
-    };
+    JSVM_PropertyDescriptor des[PARENT_PROPERTY_COUNT];
+    des[0] = {.utf8name = "foo", .value = fooVal};
+    des[1] = {.utf8name = "add", .method = &parentProperties[0]};
     JSVM_DefineClassOptions options[1];
     options[0].id = JSVM_DEFINE_CLASS_WITH_COUNT;
-    options[0].content.num = 3;
-    JSVM_CALL(OH_JSVM_DefineClassWithOptions(env, "parentClass", JSVM_AUTO_LENGTH, &parentClassConstructor, 2, des,
-        nullptr, 1, options, &parentClass));
-  
-    // 2. Define sub-class.
+    options[0].content.num = PARENT_INTERNAL_FIELD_COUNT;
+    JSVM_CALL(OH_JSVM_DefineClassWithOptions(env, "parentClass", JSVM_AUTO_LENGTH, &parentClassConstructor,
+        PARENT_PROPERTY_COUNT, des, nullptr, 1, options, &parentClass));
+    return parentClass;
+}
+
+static JSVM_Value DefineSubClass(JSVM_Env env, JSVM_Value parentClass)
+{
     JSVM_Value subClass = nullptr;
-    JSVM_CallbackStruct subClassConstructor;
+    static JSVM_CallbackStruct subClassConstructor;
     subClassConstructor.data = nullptr;
     subClassConstructor.callback = [](JSVM_Env env, JSVM_CallbackInfo info) -> JSVM_Value {
         JSVM_Value thisVar = nullptr;
-        g_call_as_constructor_flag = true;
+        g_callAsConstructorFlag = true;
         OH_JSVM_GetCbInfo(env, info, nullptr, nullptr, &thisVar, nullptr);
         return thisVar;
     };
-    JSVM_DefineClassOptions subOptions[2];
-    JSVM_CallbackStruct callAsFuncParam;
+    static JSVM_CallbackStruct callAsFuncParam;
     callAsFuncParam.data = nullptr;
     callAsFuncParam.callback = [](JSVM_Env env, JSVM_CallbackInfo info) -> JSVM_Value {
         JSVM_Value thisVar = nullptr;
-        g_call_as_function_flag = true;
+        g_callAsFunctionFlag = true;
         OH_JSVM_GetCbInfo(env, info, nullptr, nullptr, &thisVar, nullptr);
         return thisVar;
     };
-    propertyCfg.genericNamedPropertySetterCallback = SetNamedPropertyCbInfo2;
+    g_propertyCfg.genericNamedPropertySetterCallback = SetNamedPropertyCbInfo2;
     JSVM_PropertyHandler propertyHandler = {
-        .propertyHandlerCfg = &propertyCfg,
+        .propertyHandlerCfg = &g_propertyCfg,
         .callAsFunctionCallback = &callAsFuncParam,
     };
+    JSVM_DefineClassOptions subOptions[SUB_OPTION_COUNT];
     subOptions[0].id = JSVM_DEFINE_CLASS_WITH_COUNT;
-    subOptions[0].content.num = 4;
+    subOptions[0].content.num = SUB_INTERNAL_FIELD_COUNT;
     subOptions[1].id = JSVM_DEFINE_CLASS_WITH_PROPERTY_HANDLER;
     subOptions[1].content.ptr = &propertyHandler;
     JSVM_CALL(OH_JSVM_DefineClassWithOptions(env, "subClass", JSVM_AUTO_LENGTH, &subClassConstructor, 0, nullptr,
-        parentClass, 2, subOptions, &subClass));
-    // 3. Verify the validity of 'constructor'.
+        parentClass, SUB_OPTION_COUNT, subOptions, &subClass));
+    return subClass;
+}
+
+static JSVM_Value TestDefineClassWithOptions(JSVM_Env env, JSVM_CallbackInfo info)
+{
+    g_callAsFunctionFlag = false;
+    g_setNamedPropertyFlag = false;
+    g_callAsConstructorFlag = false;
+    g_propertiesFlag = false;
+    JSVM_Value parentClass = DefineParentClass(env);
+    JSVM_Value subClass = DefineSubClass(env, parentClass);
+
     JSVM_Value subInstance;
     JSVM_CALL(OH_JSVM_NewInstance(env, subClass, 0, nullptr, &subInstance));
-
     JSVM_Value globalVal;
     OH_JSVM_GetGlobal(env, &globalVal);
     OH_JSVM_SetNamedProperty(env, globalVal, "obj", subInstance);
 
-    // 4. Verify the validity of 'parentClass'.
     JSVM_Value subRes = nullptr;
     JSVM_CALL(OH_JSVM_GetNamedProperty(env, subInstance, "foo", &subRes));
     if (ToString(env, subRes).compare("bar") != 0) {
         OH_LOG_ERROR(LOG_APP, "Run OH_JSVM_DefineClassWithOptions: Failed");
     }
-    // 5. Verify the validity of 'properties'.
     Run(env, "obj.add(3, 4);");
-    // 6. Verify the validity of 'options'.
     Run(env, "obj()");
     Run(env, "obj.x = 123;");
-    if (g_call_as_function_flag &&
-    g_set_named_property_flag &&
-    g_call_as_constructor_flag &&
-    g_properties_flag) {
+    if (g_callAsFunctionFlag && g_setNamedPropertyFlag && g_callAsConstructorFlag && g_propertiesFlag) {
         OH_LOG_INFO(LOG_APP, "Run OH_JSVM_DefineClassWithOptions: Success");
     } else {
         OH_LOG_ERROR(LOG_APP, "Run OH_JSVM_DefineClassWithOptions: Failed");
@@ -517,12 +525,10 @@ static JSVM_Value TestDefineClassWithOptions(JSVM_Env env, JSVM_CallbackInfo inf
 static JSVM_CallbackStruct param[] = {
     {.data = nullptr, .callback = TestDefineClassWithOptions},
 };
-static JSVM_CallbackStruct *method = param;
-
 static JSVM_PropertyDescriptor descriptor[] = {
-    {"testDefineClassWithOptions", nullptr, method++, nullptr, nullptr, nullptr, JSVM_DEFAULT},
+    {"testDefineClassWithOptions", nullptr, &param[0], nullptr, nullptr, nullptr, JSVM_DEFAULT},
 };
-
+const char *SRC_CALL_NATIVE = R"JS(testDefineClassWithOptions();)JS";
 ```
 **样例JS**
 ``` C++
@@ -531,6 +537,6 @@ const char *srcCallNative = R"JS(testDefineClassWithOptions();)JS";
 **执行结果**
 
 在LOG中输出下面的结果：
-``` C++
+```txt
 Run OH_JSVM_DefineClassWithOptions: Success
 ```

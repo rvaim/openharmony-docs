@@ -34,7 +34,9 @@
 
 ### 窗口尺寸限制
 
-[WindowLimits](../reference/apis-arkui/arkts-apis-window-i.md#windowlimits11)表示窗口的最小和最大尺寸限制，包含窗口的最小高度（minWindowHeight）、最大高度（maxWindowHeight）、最小宽度（minWindowWidth）、最大宽度（maxWindowWidth）。使用[getWindowLimits()](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowlimits11)、[getWindowLimitsVP()](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowlimitsvp22)接口可以查询当前窗口的尺寸限制。
+从API版本11开始，支持通过[getWindowLimits()](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowlimits11)接口查询当前窗口的尺寸限制。[WindowLimits](../reference/apis-arkui/arkts-apis-window-i.md#windowlimits11)表示窗口尺寸限制参数，主要包含窗口的最小高度（minHeight）、最大高度（maxHeight）、最小宽度（minWidth）、最大宽度（maxWidth）。
+
+从API版本22开始，支持通过[getWindowLimitsVP()](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowlimitsvp22)接口获取当前应用窗口的尺寸限制，单位为虚拟像素vp。
 
 系统提供了多种配置窗口尺寸限制的方式，窗口尺寸限制的最终生效结果由以下配置取交集得到，优先级从高到低：
 
@@ -78,7 +80,7 @@ const TAG = 'IndexPage';
 
 // ...
   /**
-   步骤2：为主窗口设置指定宽高比例
+   * 为主窗口设置指定宽高比例
    */
   private setWindowAspectRatioEnabled(enabled: boolean): void {
     const mainWindow = this.getMainWindow();

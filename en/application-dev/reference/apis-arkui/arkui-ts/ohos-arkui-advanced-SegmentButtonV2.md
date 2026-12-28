@@ -1068,7 +1068,7 @@ export struct VCard {
 }
 ```
 
-<!--Del--> <!--DelEnd-->
+![segmentbuttonv2-sample83](figures/segmentbuttonv2-sample83.gif)
 
 ### Example 6: Setting the Background Material
 The following example uses the **backgroundSystemMaterial** attribute to set a transparent background material for the segment button, enable automatic color inversion and interactive deformation effects, and customize the color of the feedback light effect.
@@ -1187,7 +1187,7 @@ export struct VCard {
 
 The illustration in this example shows the strong effect on a high-computing-power device.
 
-<!--Del--> <!--DelEnd-->
+![SegmentButtonV2NewMaterial](figures/segment-button-v2-material.gif)
 
 ### Example 7: Listening to Changes in Inner Properties of Object-Type Properties
 
@@ -1234,4 +1234,4 @@ struct Index {
 }
 ```
 
-<!--Del--> <!--DelEnd-->
+![segmentbuttonv2-sample7](figures/segmentbuttonv2-make-observed.gif)

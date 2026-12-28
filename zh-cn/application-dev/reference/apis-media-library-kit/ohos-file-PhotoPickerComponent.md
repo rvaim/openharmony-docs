@@ -28,6 +28,7 @@ import {
   ItemsDeletedCallback, ExceedMaxSelectedCallback, CurrentAlbumDeletedCallback, SingleLineConfig,
   BadgeConfig, PreselectedInfo, SaveMode, BadgeType, VideoPlayerState, ItemDisplayRatio
 } from '@kit.MediaLibraryKit';
+import type { image } from '@kit.ImageKit';
 ```
 
 ## 属性
@@ -75,6 +76,8 @@ PhotoPickerComponent({ pickerOptions?: PickerOptions, onSelect?: (uri: string) =
 | onError<sup>23+</sup> | [ErrorCallback](#errorcallback23) | 否 | - | 使用图片选择器组件发生错误时产生的回调。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API version 23开始，该接口支持在原子化服务中使用。 |
 | onPhotoBrowserZoom| [PhotoBrowserZoomCallback](#photobrowserzoomcallback) | 否 | - | 图片选择器组件进入大图后，双指放大缩小时的回调。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。<br>**起始版本：** 26.0.0 |
 | onUnselectableItemClicked| [UnselectableItemClickedCallback](#unselectableitemclickedcallback) | 否 | - | 在picker宫格或大图预览界面，当不可选中的图片被点击时产生的回调。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。<br>**起始版本：** 26.0.1 |
+| onPickerStateChanged| [PickerStateChangedCallback](#pickerstatechangedcallback) | 否 | - |  图片选择器组件在默认状态与搜索状态之间切换时产生的回调事件。<br> - 触发时机：进入或退出搜索状态后触发。图片选择器组件初始状态为[PickerState.DEFAULT](#pickerstate)。<br> - 进入搜索状态时，回调参数为[PickerState.SEARCH](#pickerstate)。<br> - 返回首页宫格界面时，回调参数为[PickerState.DEFAULT](#pickerstate)。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。<br>**起始版本：** 26.1.0 |
+| onRecommendedLabelClicked| [RecommendedLabelClickedCallback](#recommendedlabelclickedcallback) | 否 | - |     用户在搜索推荐页面点击推荐标签时产生的回调事件。<br>点击后，可通过回调参数中的[RecommendedLabel.smartEntity](#recommendedlabel)获取推荐的智能实体，在调用[search](#search)时通过传入智能实体[SmartEntity.id](#smartentity)执行关联搜索。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。<br>**起始版本：** 26.1.0 |
 | onItemLongPressed | [ItemLongPressedCallback](#itemlongpressedcallback) | 否 | - | 用户在宫格界面长按图片时触发的回调。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 
 ## PickerOptions
@@ -85,10 +88,10 @@ Picker配置选项，继承自[photoAccessHelper.BaseSelectOptions](arkts-apis-p
 
 | 名称                              | 类型                                      | 只读 | 可选  | 说明                                                                       |
 |---------------------------------|-----------------------------------------|-----|-----|--------------------------------------------------------------------------|
-| checkBoxColor                   | string                                  | 否  | 是 | 勾选框的背景色。<br>格式为8位十六进制颜色代码（#AARRGGBB）。前2位表示透明度，后6位表示RGB颜色值。<br>**注意：** 此格式与CSS标准的#RRGGBBAA格式不同，CSS标准中alpha在最后两位。<br>示例：'#FFFFFFFF'表示白色不透明背景；'#80FF0000'表示半透明红色背景。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。                                                   |
-| backgroundColor                 | string                                  | 否  | 是 | picker宫格页面背景色。<br>格式为8位十六进制颜色代码（#AARRGGBB）。前2位表示透明度，后6位表示RGB颜色值。<br>**注意：** 此格式与CSS标准的#RRGGBBAA格式不同，CSS标准中alpha在最后两位。<br>示例：'#FFFFFFFF'表示白色不透明背景；'#80FF0000'表示半透明红色背景。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。                                             |
+| checkBoxColor                   | string                                  | 否  | 是 | 勾选框的背景色。<br>格式为8位十六进制颜色代码（#AARRGGBB）。前2位表示透明度，后6位表示RGB颜色值。<br>**注意：** 此格式与CSS标准的#RRGGBBAA格式不同，CSS标准中alpha在最后两位。<br>示例：“#FFFFFFFF”表示白色不透明背景；“#80FF0000”表示半透明红色背景。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。                                                   |
+| backgroundColor                 | string                                  | 否  | 是 | picker宫格页面背景色。<br>格式为8位十六进制颜色代码（#AARRGGBB）。前2位表示透明度，后6位表示RGB颜色值。<br>**注意：** 此格式与CSS标准的#RRGGBBAA格式不同，CSS标准中alpha在最后两位。<br>示例：“#FFFFFFFF”表示白色不透明背景；“#80FF0000”表示半透明红色背景。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。                                             |
 | isRepeatSelectSupported         | boolean                                 | 否  | 是 | 是否支持单张图片重复选择。true表示支持，false表示不支持。默认值为false。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。                                                   |
-| checkboxTextColor               | string                                  | 否  | 是 | 勾选框内文本颜色。<br>格式为8位十六进制颜色代码（#AARRGGBB）。前2位表示透明度，后6位表示RGB颜色值。<br>**注意：** 此格式与CSS标准的#RRGGBBAA格式不同，CSS标准中alpha在最后两位。<br>示例：'#FFFFFFFF'表示白色不透明背景；'#80FF0000'表示半透明红色背景。（该能力从API version 19开始支持，API version 19之前系统默认为白色）。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。                                        |
+| checkboxTextColor               | string                                  | 否  | 是 | 勾选框内文本颜色。<br>格式为8位十六进制颜色代码（#AARRGGBB）。前2位表示透明度，后6位表示RGB颜色值。<br>**注意：** 此格式与CSS标准的#RRGGBBAA格式不同，CSS标准中alpha在最后两位。<br>示例：“#FFFFFFFF”表示白色不透明背景；“#80FF0000”表示半透明红色背景。（该能力从API version 19开始支持，API version 19之前系统默认为白色）。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。                                        |
 | photoBrowserBackgroundColorMode | [PickerColorMode](#pickercolormode)     | 否  | 是 | 大图背景颜色。包括跟随系统、浅色模式以及深色模式。当不设置该参数时，默认为跟随系统。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。                                        |
 | maxSelectedReminderMode         | [ReminderMode](#remindermode)           | 否  | 是 | 选择数量达到最大时的提示方式。包括弹toast提示、不提示以及蒙层提示。当不设置该参数时，默认为弹toast提示。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。                         |
 | orientation                     | [PickerOrientation](#pickerorientation) | 否  | 是 | 宫格页面滑动预览方向，包括水平和竖直两个方向。<br>当不设置该参数时，默认为竖直方向。<br>当需要横向滑动浏览媒体文件时应设置为HORIZONTAL（水平方向）。<br>当需要纵向滑动浏览时使用VERTICAL（竖直方向）或不填写此参数。<br>该能力从API version 20开始支持，API version 20之前系统默认为竖直方向。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。 | 
@@ -492,6 +495,46 @@ type UnselectableItemClickedCallback = (unselectableItemInfo: UnselectableItemIn
 | ----- |-------------------------------| ----- |----------------------------------------------|
 | unselectableItemInfo  | [UnselectableItemInfo](#unselectableiteminfo) | 是 | 被点击的不可选中的图片详情。 |
 
+## PickerStateChangedCallback 
+ 
+type PickerStateChangedCallback = (pickerState: PickerState) => void
+ 
+图片选择器组件状态变化事件的回调。
+ 
+**起始版本：** 26.1.0
+ 
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
+**系统能力**：SystemCapability.FileManagement.PhotoAccessHelper.Core
+ 
+**参数：**
+ 
+| 参数名 | 类型                            | 必填 | 说明 |
+| ----- |-------------------------------| ----- |----------------------------------------------|
+| pickerState  | [PickerState](#pickerstate) | 是 | 切换后的图片选择器组件状态。 |
+
+## RecommendedLabelClickedCallback 
+ 
+type RecommendedLabelClickedCallback = (recommendedLabel: RecommendedLabel) => void
+ 
+推荐标签点击事件的回调。
+ 
+**起始版本：** 26.1.0
+ 
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
+**系统能力**：SystemCapability.FileManagement.PhotoAccessHelper.Core
+ 
+**参数：**
+ 
+| 参数名 | 类型                            | 必填 | 说明 |
+| ----- |-------------------------------| ----- |----------------------------------------------|
+| recommendedLabel  | [RecommendedLabel](#recommendedlabel) | 是 | 用户点击的推荐标签。 |
+
 ## PickerController
 
 应用可通过PickerController向picker组件发送数据。
@@ -773,6 +816,153 @@ completed(): Promise\<CompletedResult>
 | ------ | ------------------------ |
 | Promise\<[CompletedResult](#completedresult)> | Promise对象，返回恢复现场的信息。 |
 
+### enterSearchPage
+
+enterSearchPage(): Promise\<void>
+
+进入图片选择器组件搜索推荐页面。
+
+> **说明：**
+>
+> - 图片选择器组件已完成初始化，即[onPickerControllerReady](#photopickercomponent)回调已被触发。
+>
+> - 图片选择器组件选项isSearchSupported设置为false，即搜索框由应用自绘。
+>
+> - 调用成功后，图片选择器组件进入搜索状态并显示搜索推荐页面，同时触发[onPickerStateChanged](#photopickercomponent)回调，参数为[PickerState.SEARCH](#pickerstate)。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**返回值：**
+
+| 类型   | 说明                     |
+| ------ | ------------------------ |
+| Promise\<void> | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[媒体库错误码](errorcode-medialibrary.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------------------------------------- |
+| 23800202 | Invalid call context. Possible causes:<br> 1. The picker is not ready (onPickerControllerReady has not been invoked).<br> 2. The search UI is rendered by the picker itself (that is, `isSearchSupported` is set to `true`).<br> 3. The picker is in the photo browsing view.    |   
+| 801 |  Capability not supported. Possible causes:<br>1. The hardware does not support the capability.<br>2. The chip does not support the capability.<br>3. A dependent service feature is not supported. | 
+
+### exitSearchPage
+
+exitSearchPage(): Promise\<void>
+
+退出搜索页面，图片选择器组件返回首页宫格界面。
+
+> **说明：** 
+>
+> - 图片选择器组件当前处于搜索状态，即[PickerState.SEARCH](#pickerstate)。
+>
+> - 调用成功后，图片选择器组件返回首页宫格界面，同时触发[onPickerStateChanged](#photopickercomponent)回调，参数为[PickerState.DEFAULT](#pickerstate)。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**返回值：**
+
+| 类型   | 说明                     |
+| ------ | ------------------------ |
+| Promise\<void> | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[媒体库错误码](errorcode-medialibrary.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------------------------------------- |
+| 23800202 | Invalid call context: the picker is not in the search state.     |   
+| 801 |  Capability not supported. Possible causes:<br>1. The hardware does not support the capability.<br>2. The chip does not support the capability.<br>3. A dependent service feature is not supported. | 
+
+### navigateBackInSearchPage
+
+navigateBackInSearchPage(): Promise\<void>
+
+在搜索页面中返回上一级。等同于返回操作。
+
+> **说明：** 
+>
+> 图片选择器组件当前处于搜索状态，即[PickerState.SEARCH](#pickerstate)。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**返回值：**
+
+| 类型   | 说明                     |
+| ------ | ------------------------ |
+| Promise\<void> | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[媒体库错误码](errorcode-medialibrary.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------------------------------------- |
+| 23800202 | Invalid call context: the picker is not in the search state.     |   
+| 801 |  Capability not supported. Possible causes:<br>1. The hardware does not support the capability.<br>2. The chip does not support the capability.<br>3. A dependent service feature is not supported. | 
+
+### search
+
+search(searchInfo: SearchInfo): Promise\<void>
+
+根据给定搜索信息触发图片选择器组件搜索，Picker内显示搜索结果页面。
+
+> **说明：**
+>
+> - 图片选择器组件当前处于搜索状态，即[PickerState.SEARCH](#pickerstate)。若图片选择器组件处于默认状态，需先调用[enterSearchPage](#entersearchpage)进入搜索状态。
+>
+> - 搜索信息[searchInfo](#searchinfo)不为空。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**参数：**
+
+| 参数名         | 类型                                                             | 必填  | 说明                |
+|-------------|----------------------------------------------------------------| ----- |-------------------|
+|searchInfo|[SearchInfo](#searchinfo) | 是 | 搜索信息，包含搜索文本与智能实体ID列表。 |
+
+**返回值：**
+
+| 类型   | 说明                     |
+| ------ | ------------------------ |
+| Promise\<void> | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[媒体库错误码](errorcode-medialibrary.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------------------------------------- |
+| 23800151 | Scene parameter check failed: empty search info or invalid entity id.     |   
+| 23800202 | Invalid call context: the picker is not in the search state.     |   
+| 801 |  Capability not supported. Possible causes: <br>1. The hardware does not support the capability.<br>2. The chip does not support the capability.<br>3. A dependent service feature is not supported. | 
+
 ## BaseItemInfo
 
 图片、视频相关信息。
@@ -917,7 +1107,7 @@ completed(): Promise\<CompletedResult>
 | isRepeatSelectSupported         | boolean                         | 否   | 是 | 是否支持单张图片重复选择。<br>true表示支持，false表示不支持。当不设置该参数时，默认为false。<br>**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
 | preselectedUris | Array&lt;string&gt;                             | 否   | 是 | 预选择图片的URI列表。数组长度受[BaseSelectOptions](arkts-apis-photoAccessHelper-class.md#baseselectoptions).maxSelectNumber、[BaseSelectOptions](arkts-apis-photoAccessHelper-class.md#photoselectoptions).maxPhotoSelectNumber和[BaseSelectOptions](arkts-apis-photoAccessHelper-class.md#photoselectoptions).maxVideoSelectNumber共同限制，取值范围[0, 500]，默认50，否则超出部分不生效。若不配置，则默认不预选择任何图片。<br>**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
 | checkBoxColor                   | string                          | 否  | 是 | 勾选框的背景色。<br>格式为8位十六进制颜色代码。 <br>**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。                                                  |
-| backgroundColor                 | string                          | 否  | 是 | 图片选择器组件宫格页面背景色。格式为8位十六进制颜色代码。前2位表示透明度，后6位表示RGB颜色值。<br>示例：'#FFFFFFFF'表示白色不透明背景。<br>**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。                                           |
+| backgroundColor                 | string                          | 否  | 是 | 图片选择器组件宫格页面背景色。格式为8位十六进制颜色代码。前2位表示透明度，后6位表示RGB颜色值。<br>示例：“#FFFFFFFF”表示白色不透明背景。<br>**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。                                           |
 | checkboxTextColor               | string                          | 否  | 是 | 勾选框内文本颜色。<br>格式为8位十六进制颜色代码。<br>**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
 | photoBrowserBackgroundColorMode | [PickerColorMode](#pickercolormode) | 否  | 是 | 大图背景颜色。<br>包括跟随系统、浅色模式以及深色模式，默认为跟随系统。<br>**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。                                      |
 | uiComponentColorMode            | [PickerColorMode](#pickercolormode) | 否  | 是 | Picker UI组件的颜色模式。<br>图片选择器组件宫格界面除背景色之外其他组件的深浅色风格，包括搜索框、相机入口、安全使用图库提示组件、推荐气泡等组件，一般与backgroundColor配合使用。默认为PickerColorMode.AUTO，跟随系统深浅色切换。<br>该属性设置为PickerColorMode.LIGHT时，一般不与深颜色的backgroundColor搭配；设置为PickerColorMode.DARK时，不与浅颜色的backgroundColor搭配，避免出现组件背景或文字无法看清楚的问题。<br>**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。  |
@@ -979,6 +1169,57 @@ Picker上次退出时现场的信息。
 | ---- | ------------------------------------------------ | ---- | ---- |---------|
 | mimeType | string | 否   | 是 | 媒体文件类型。 |
 | photoSubType | [photoAccessHelper.PhotoSubtype](arkts-apis-photoAccessHelper-e.md#photosubtype12)  | 否   | 是 | 图片资源的子类型。|
+
+## SearchInfo
+ 
+搜索信息，用于调用[search](#search)接口执行图片选择器组件搜索。
+ 
+**起始版本：** 26.1.0
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+ 
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+ 
+| 名称 | 类型                                             | 只读 | 可选 | 说明      |
+| ---- | ------------------------------------------------ | ---- | ---- |---------|
+| text | string | 否   | 是 | 搜索文本。 |
+| smartEntityIds | Array&lt;number&gt;  | 否   | 是 | 智能实体ID列表，ID来源于推荐标签回调[onRecommendedLabelClicked](#photopickercomponent)返回的[id](#smartentity)。每个ID仅在当前图片选择器组件会话生命周期内有效。|
+
+## SmartEntity
+ 
+推荐标签关联的智能实体。
+ 
+**起始版本：** 26.1.0
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+ 
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+ 
+| 名称 | 类型                                             | 只读 | 可选 | 说明      |
+| ---- | ------------------------------------------------ | ---- | ---- |---------|
+| id | number | 否   | 否 | 推荐的智能实体唯一ID，仅在当前图片选择器组件会话生命周期内有效。 |
+| name | string  | 否   | 是 | 智能实体名称。|
+| thumbnail | [image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md)  | 否   | 是 | 智能实体对应的缩略图，例如人物头像。|
+
+## RecommendedLabel
+ 
+搜索推荐页面展示的推荐标签，用户点击后通过[onRecommendedLabelClicked](#photopickercomponent)回调返回给应用。
+ 
+**起始版本：** 26.1.0
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+ 
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+ 
+| 名称 | 类型                                             | 只读 | 可选 | 说明      |
+| ---- | ------------------------------------------------ | ---- | ---- |---------|
+| smartEntity | [SmartEntity](#smartentity) | 否   | 是 | 标签关联的智能实体。<br>可通过智能实体[id](#smartentity)执行关联搜索。 |
 
 ## DataType
 
@@ -1169,6 +1410,23 @@ Picker的颜色模式。
 | ------------------- | --- | -------------- |
 | SQUARE_RATIO        | 0   | 1:1比例显示。    |
 | ORIGINAL_SIZE_RATIO | 1   | 原图宽高比显示。 |
+
+## PickerState
+
+表示图片选择器组件页面状态的枚举。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+| 名称          | 值   | 说明       |
+|-------------|-----|----------|
+| DEFAULT     | 0   | 默认的相册浏览状态。  |
+| SEARCH     | 1   | 搜索状态，包括搜索推荐页面和搜索结果页面。  |
 
 ## 示例一（PhotoPickerComponent组件的使用）
 

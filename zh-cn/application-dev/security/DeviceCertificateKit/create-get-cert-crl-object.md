@@ -109,6 +109,7 @@ async function sample() {
   }
   try {
     let certs: cert.X509Cert[] = await collection.selectCerts(certParam);
+    console.info('selectCerts result: success.');
   } catch (err) {
     let e: BusinessError = err as BusinessError;
     console.error(`selectCerts failed: errCode: ${e.code}, message: ${e.message}`);

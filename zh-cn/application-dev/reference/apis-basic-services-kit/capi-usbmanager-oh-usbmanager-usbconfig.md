@@ -13,7 +13,7 @@ typedef struct OH_UsbManager_UsbConfig {...} OH_UsbManager_UsbConfig
 
 ## 概述
 
-定义USB配置。一个[OH_UsbManager_UsbDevice](capi-usbmanager-oh-usbmanager-usbdevice.md)可以包含多个<br>**OH_UsbManager_UsbConfig**实例。
+定义USB配置。一个[OH_UsbManager_UsbDevice](capi-usbmanager-oh-usbmanager-usbdevice.md)可以包含多个<br>**OH_UsbManager_UsbConfig**实例，每个USB配置描述了一组接口和电源属性。
 
 **起始版本：** 26.0.1
 
