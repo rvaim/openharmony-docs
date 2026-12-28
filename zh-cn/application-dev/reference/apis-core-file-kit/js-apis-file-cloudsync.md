@@ -318,7 +318,7 @@ stop(): Promise&lt;void&gt;
 | ---------------------------- | ---------- |
 | 401 | The input parameter is invalid. Possible causes: Incorrect parameter types. |
 | 13600001  | IPC error. |
-| 22400001 | Cloud status not ready. |
+| 22400001  | Cloud status not ready. |
 
 **示例：**
 
