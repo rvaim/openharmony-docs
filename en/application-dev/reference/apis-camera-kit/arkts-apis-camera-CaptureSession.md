@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=33d94c458573d697c28b12610103d776c9ec7d5b translatedAt=2026-12-03T11:01:23.319Z pushedAt=2026-12-04T04:43:49.262Z nl=1 -->
 
 **CaptureSession** implements a capture session, which saves all [CameraInput](arkts-apis-camera-CameraInput.md) and [CameraOutput](arkts-apis-camera-CameraOutput.md) instances required to run the camera and requests the camera to complete shooting or video recording.

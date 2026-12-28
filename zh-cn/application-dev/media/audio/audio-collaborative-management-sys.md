@@ -12,7 +12,7 @@ status: active
 <!--Owner: @tom_guo-->
 <!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 从API version 20开始，支持开放移动全景声管理功能给系统级应用。主要包括移动全景声相关状态的查询和设置（例如，移动全景声渲染的开启与关闭），以及移动全景声能力的查询等功能。
 

@@ -4,7 +4,7 @@
 <!--Owner: @songshenke-->
 <!--Designer: @zhanganxiang1-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 音频设备增强管理功能，用于应用级音频设备选择及流维度音频设备选择。
 

@@ -299,7 +299,7 @@ Redirection to a third-party application is not allowed in API version greater t
 
 **错误信息**
 
-No matching ability is found.
+No matching ability is found. Check whether the target application is installed and whether the Want parameters or App Linking domain/path match the target ability's skills.
 
 **错误描述**
 

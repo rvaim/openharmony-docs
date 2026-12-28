@@ -12,7 +12,7 @@ status: active
 <!--Owner: @chenkun613227-->
 <!--Designer: @yxc2-->
 <!--Tester: @xdlinc-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 屏幕录制（Screen Capture）是Media Kit提供的核心能力之一，用于采集设备屏幕、窗口等视频源数据以及设备内录、麦克风等音频源数据，并将采集到的音视频以**文件**或**原始码流**的形式输出，满足屏幕录制分享、会议共享、在线教育等多样化场景需求。
 

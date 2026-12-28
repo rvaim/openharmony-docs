@@ -4,7 +4,7 @@
 <!--Owner: @chennotfound-->
 <!--Designer: @chennotfound-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 ```c
 typedef struct OH_AVPlayer OH_AVPlayer

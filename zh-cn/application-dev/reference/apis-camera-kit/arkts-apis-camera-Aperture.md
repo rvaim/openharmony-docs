@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leoqsl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 Aperture继承自[ApertureQuery](arkts-apis-camera-ApertureQuery.md)。
 

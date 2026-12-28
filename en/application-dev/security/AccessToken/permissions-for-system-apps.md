@@ -7660,6 +7660,20 @@ Allows a system application to connect to the Agent.
 
 **Valid since**: 24
 
+## ohos.permission.DATACLONE_ACCESS_FILE_MANAGER
+ 
+Allows a system application to edit the file properties.
+
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: PCs/2-in-1 devices
+ 
+**Valid since**: 24
+
 ## ohos.permission.READ_SPAM_SHIELD_SETTING
 
 Allows a system application to read the spam shield settings.
@@ -9620,7 +9634,7 @@ Allows a system application to register an agent hook.
 
 **Certificate-based authorization**: true
 
-**Supported devices**: phones | PCs/2-in-1 devices | tablets
+**Supported devices**: phones | PCs/2-in-1 devices | tablets | cars | TVs | wearables
 
 **Since**: 26.0.1
 

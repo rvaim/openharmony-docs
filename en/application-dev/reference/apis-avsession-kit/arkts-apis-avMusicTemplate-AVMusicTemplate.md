@@ -4,7 +4,7 @@
 <!--Owner: @gcw_gyH0B0hP-->
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chen-gong1-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 After calling [avMusicTemplate.createAVMusicTemplate](arkts-apis-avMusicTemplate-f.md#avmusictemplatecreateavmusictemplate) to obtain an instance, you can obtain the instance ID, start the audio template page, and configure the data obtaining method. Then, you can synchronize the data to the template controller to complete operations such as data interaction and UI update.
 

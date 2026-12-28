@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=e4c9e80c217af10a171415a8ab7e6913b7cf1df0 translatedAt=2026-12-03T10:59:07.952Z pushedAt=2026-12-03T12:26:18.461Z nl=1 -->
 
 **AutoExposure** inherits from [AutoExposureQuery](arkts-apis-camera-AutoExposureQuery.md).

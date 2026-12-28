@@ -11,7 +11,7 @@ status: active
 <!--Owner: @hanzhengshi-->
 <!--Designer: @yangde_dy-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=b0755e70f5fe6cf03940c8056152b19a1f4ce998 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 During development, applications often create asynchronous threads to perform video transcoding tasks to meet various requirements, including:

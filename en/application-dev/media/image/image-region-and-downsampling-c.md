@@ -12,7 +12,7 @@ status: active
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=2b59e2cbb03fb8fe62624662bcd8c86a709c64b7 translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 When processing large images, directly decoding the entire image may cause excessive memory usage and long decoding time for an app. Region decoding and downsampling can effectively optimize these scenarios:

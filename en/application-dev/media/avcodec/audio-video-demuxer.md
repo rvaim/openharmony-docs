@@ -13,7 +13,7 @@ status: active
 <!--Owner: @yangjunhui10; @hanzhengshi-->
 <!--Designer: @dpy2650--->
 <!--Tester: @cyakee-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=150d7e33cd8e7bb108a0b188751c21df7401fcea translatedAt=2026-12-07T07:44:47.104Z nl=1 -->
 
 You can call native APIs to demultiplex media data. The demultiplexing involves extracting media samples such as audio, video, and subtitles from bit stream data, and obtaining information related to Digital Rights Management (DRM).

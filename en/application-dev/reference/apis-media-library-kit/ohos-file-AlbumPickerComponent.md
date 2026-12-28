@@ -4,7 +4,7 @@
 <!--Owner: @xuchangda-->
 <!--Designer: @guxinggang-->
 <!--Tester: @wangbeibei-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=d6145bea4a142c09a826c29ca9c2965691c35544 translatedAt=2026-10-08T03:13:25.987Z pushedAt=2026-10-15T06:24:23.648Z -->
 
 The **AlbumPickerComponent** displays a list of albums in an app for users to select an album to browse images or videos. For example, in a social media app, users can select an album to upload photos. With this component, apps can access the album list in the public directory without requesting the album access permission. This simplifies the permission request process, reduces development costs, and improves user experience.

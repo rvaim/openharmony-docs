@@ -710,7 +710,7 @@ struct ChipExample2 {
 ```
 
 
-<!--Del--> <!--DelEnd-->
+![](figures/chip7.png)
 
 ### Example 8: Implementing Accessibility for a Symbol-Type Suffix Icon
 
@@ -841,7 +841,7 @@ struct ChipExample2 {
 ```
 
 
-<!--Del--> <!--DelEnd-->
+![](figures/chip8.png)
 
 ### Example 9: Implementing Chip Accessibility
 
@@ -944,7 +944,7 @@ struct ChipAccessibilityExample {
 ```
 
 
-<!--Del--> <!--DelEnd-->
+![](figures/chip9.png)
 
 ### Example 10: Setting the System Material Style
 
@@ -1013,4 +1013,4 @@ struct ChipMaterialExample {
 
 The figure in this example shows the effect on a high-performance device in the strong mode.
 
-<!--Del--> <!--DelEnd-->
+![](figures/chip-material.png)

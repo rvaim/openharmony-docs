@@ -299,7 +299,7 @@ struct DatePickerExample {
 
 ```
 
-<!--Del--> <!--DelEnd-->
+![date](figures/DatePickerComponent1.gif)
 
 ### Example 2: Time Picker
 
@@ -383,7 +383,7 @@ struct DateTimePickerExample {
 }
 ```
 
-<!--Del--> <!--DelEnd-->
+![datetime](figures/DatePickerComponent3.gif)
 
 ### Example 4: Disabling Loop Mode
 
@@ -419,7 +419,7 @@ struct NoLoopPickerExample {
 }
 ```
 
-<!--Del--> <!--DelEnd-->
+![loop](figures/DatePickerComponent4.gif)
 
 ### Example 5 Hiding the Year Option and Returning the Result
 
@@ -465,7 +465,7 @@ struct HideYearAndExtendSelectedExample {
 }
 ```
 
-<!--Del--> <!--DelEnd-->
+![hideyear](figures/datepickercomponenthideyear.gif)
 
 ### Example 6: Setting the Text Style of Options
 

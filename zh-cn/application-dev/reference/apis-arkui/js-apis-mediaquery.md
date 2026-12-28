@@ -96,7 +96,7 @@ on(type: 'change', callback: Callback&lt;MediaQueryResult&gt;): void
 
 | 参数名   | 类型                                                  | 必填 | 说明                     |
 | -------- | ----------------------------------------------------- | ---- | ------------------------ |
-| type     | string                                                | 是   | 必须填写字符串'change'。 |
+| type     | 'change'                                              | 是   | 必须填写字符串'change'。 |
 | callback | Callback&lt;[MediaQueryResult](#mediaqueryresult)&gt; | 是   | 向媒体查询注册的回调。     |
 
 **示例：** 
@@ -119,7 +119,7 @@ off(type: 'change', callback?: Callback&lt;MediaQueryResult&gt;): void
 
 | 参数名   | 类型                             | 必填 | 说明                                                       |
 | -------- | -------------------------------- | ---- | ---------------------------------------------------------- |
-| type     | string                           | 是   | 必须填写字符串'change'。                                   |
+| type     | 'change'                         | 是   | 必须填写字符串'change'。                                   |
 | callback | Callback&lt;[MediaQueryResult](#mediaqueryresult)&gt; | 否   | 需要取消注册的回调，如果参数缺省则注销该句柄下所有的回调。 |
 
 **示例：**

@@ -4,7 +4,7 @@
 <!--Owner: @yixiaoff-->
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 MediaAlbumChangeRequest类实现了[MediaChangeRequest](arkts-apis-photoAccessHelper-i.md#mediachangerequest11)接口。
 

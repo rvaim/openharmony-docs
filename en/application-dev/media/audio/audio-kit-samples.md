@@ -11,7 +11,7 @@ status: active
 <!--Owner: @boxwall-->
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=2a78e4e290f146b098b5d8a778c00eb801443c3d translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 | Scenario | Sample Name | Language | Description |

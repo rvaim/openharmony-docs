@@ -1,4 +1,4 @@
-# 系统账号管理工具（ohos-acm）
+# 系统账号管理命令（ohos-acm）
 
 <!--Kit: Basic Services Kit-->
 <!--Subsystem: Account-->
@@ -9,7 +9,7 @@
 
 ## 简介
 
-ohos-acm是OpenHarmony系统账号管理的CLI（Command Line Interface，命令行界面）工具，提供OS Account相关信息的查询功能。ohos-acm的安装路径为`/system/bin/cli_tool/executable/ohos-acm`。
+ohos-acm是OpenHarmony系统账号管理的CLI（Command Line Interface，命令行界面）命令，提供OS Account相关信息的查询功能。ohos-acm的安装路径为`/system/bin/cli_tool/executable/ohos-acm`。
 
 ## help
 
