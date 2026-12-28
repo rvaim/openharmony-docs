@@ -278,7 +278,7 @@ export struct CustomPopupExample {
 
 显示大小：气泡大小由内部的builder大小或者message的长度决定的。
 
-显示位置：气泡默认显示在宿主组件的下方，可以通过[PopupOptions](../reference/apis-arkui/arkui-ts/ts-universal-attributes-popup.md#popupoptions类型说明)中的Placement属性来配置其显示位置以及对齐方向。
+显示位置：气泡默认显示在宿主组件的下方，可以通过[PopupOptions](../reference/apis-arkui/arkui-ts/ts-universal-attributes-popup.md#popupoptions类型说明)中的placement属性来配置其显示位置以及对齐方向。
 
 以下示例通过设置[PopupOptions](../reference/apis-arkui/arkui-ts/ts-universal-attributes-popup.md#popupoptions类型说明)中的popupColor（背景颜色）、mask（蒙层样式）、width（气泡宽度）、placement（显示位置）实现气泡的样式。
 
