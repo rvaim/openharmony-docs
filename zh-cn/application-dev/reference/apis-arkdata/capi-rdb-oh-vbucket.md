@@ -71,7 +71,7 @@ int (*putText)(OH_VBucket *bucket, const char *field, const char *value)
 
 **参考：**
 
-[OH_VBucket](#oh_vbucket)
+OH_VBucket
 
 ### putInt64()
 
@@ -101,7 +101,7 @@ int (*putInt64)(OH_VBucket *bucket, const char *field, int64_t value)
 
 **参考：**
 
-[OH_VBucket](#oh_vbucket)
+OH_VBucket
 
 ### putReal()
 
@@ -131,7 +131,7 @@ int (*putReal)(OH_VBucket *bucket, const char *field, double value)
 
 **参考：**
 
-[OH_VBucket](#oh_vbucket)
+OH_VBucket
 
 ### putBlob()
 
@@ -162,7 +162,7 @@ int (*putBlob)(OH_VBucket *bucket, const char *field, const uint8_t *value, uint
 
 **参考：**
 
-[OH_VBucket](#oh_vbucket)
+OH_VBucket
 
 ### putNull()
 
@@ -191,7 +191,7 @@ int (*putNull)(OH_VBucket *bucket, const char *field)
 
 **参考：**
 
-[OH_VBucket](#oh_vbucket)
+OH_VBucket
 
 ### clear()
 
@@ -219,7 +219,7 @@ int (*clear)(OH_VBucket *bucket)
 
 **参考：**
 
-[OH_VBucket](#oh_vbucket)
+OH_VBucket
 
 ### destroy()
 
@@ -247,5 +247,5 @@ int (*destroy)(OH_VBucket *bucket)
 
 **参考：**
 
-[OH_VBucket](#oh_vbucket)
+OH_VBucket
 
