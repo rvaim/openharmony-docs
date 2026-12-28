@@ -7,7 +7,7 @@
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
 
-描述LaunchService的信息，包含服务描述符、注册及启用状态和进程pid。作为[getInformation](js-apis-app-ability-launchServiceManager.md#launchservicemanagergetinformation)接口的返回结果，以及getAllRegisteredInformation接口返回数组中的元素。
+描述LaunchService的信息，包含服务描述符、注册及启用状态和进程pid。作为[getInformation](js-apis-app-ability-launchServiceManager.md#launchservicemanagergetinformation)接口的返回结果<!--Del-->，以及[getAllRegisteredInformation](js-apis-app-ability-launchServiceManager-sys.md#launchservicemanagergetallregisteredinformation)接口（系统接口）返回数组中的元素<!--DelEnd-->。
 
 **起始版本**：26.1.0
 
@@ -31,4 +31,4 @@ import { launchServiceManager } from '@kit.AbilityKit';
 | -------- | -------- | -------- | -------- | -------- |
 | descriptor | [LaunchServiceDescriptor](js-apis-app-ability-launchServiceDescriptor.md) | 否 | 否 | LaunchService的描述符。 |
 | state | [LaunchServiceState](js-apis-app-ability-launchServiceManager.md#launchservicestate) | 否 | 否 | LaunchService的状态。 |
-| pid | number | 否 | 否 | LaunchService进程的pid。0表示进程未启动，大于0时表示正在运行的进程的pid。<br>取值限定为正整数。 |
+| pid | number | 否 | 否 | LaunchService进程的pid。0表示进程未启动，大于0时表示正在运行的进程的pid。<br>取值限定为非负整数。 |
