@@ -135,6 +135,46 @@ OH_AudioStreamBuilder_SetRendererInfo(builder, AUDIOSTREAM_USAGE_MUSIC);
 
 <!-- @[Set_AudioCallbackFunction](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCapturerSampleC/entry/src/main/cpp/AudioCapture.cpp) -->
 
+``` C++
+void MyOnReadData(
+    OH_AudioCapturer* capturer,
+    void* userData,
+    void* audioData,
+    int32_t audioDataSize)
+{
+    // 从audioData中取出audioDataSize字节的录音数据。
+}
+
+void MyOnInterruptEvent_NewAPI(
+    OH_AudioCapturer* capturer,
+    void* userData,
+    OH_AudioInterrupt_ForceType type,
+    OH_AudioInterrupt_Hint hint)
+{
+    // 根据type和hint表示的音频中断信息，更新录制器状态和界面。
+}
+
+void MyOnError_NewAPI(
+    OH_AudioCapturer* capturer,
+    void* userData,
+    OH_AudioStream_Result error)
+{
+    // 根据error表示的音频异常信息，做出相应的处理。
+}
+// ...
+    // 配置音频中断事件回调函数。
+    OH_AudioCapturer_OnInterruptCallback OnInterruptCb = MyOnInterruptEvent_NewAPI;
+    OH_AudioStreamBuilder_SetCapturerInterruptCallback(builder, OnInterruptCb, nullptr);
+
+    // 配置音频异常回调函数。
+    OH_AudioCapturer_OnErrorCallback OnErrorCb = MyOnError_NewAPI;
+    OH_AudioStreamBuilder_SetCapturerErrorCallback(builder, OnErrorCb, nullptr);
+
+    // 配置音频输入流的回调。
+    OH_AudioCapturer_OnReadDataCallback OnReadDataCb = MyOnReadData;
+    OH_AudioStreamBuilder_SetCapturerReadDataCallback(builder, OnReadDataCb, nullptr);
+```
+
 ### 设置播放回调函数
 
 <!-- @[SetRendererCallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCapturerSampleC/entry/src/main/cpp/AudioCapture.cpp) -->  
