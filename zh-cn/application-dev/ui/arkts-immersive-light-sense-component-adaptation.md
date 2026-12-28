@@ -24,6 +24,8 @@ Navigation标题栏支持通过应用级开启、组件级开启方式开启沉�
 - 沉浸光感针对标题栏生效的范围是：返回键、非自定义Menu。
 - 建议设置沉浸光感时，使用[barStyle](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#navigationtitleoptions11)为STACK样式，以便Navigation内容区延伸至标题栏区域，获得沉浸光感的最佳体验。
  
+无论通过应用级开启还是组件级开启，Navigation标题栏的沉浸光感均受规格约束：高算力、中算力设备沉浸式系统材质样式为ULTRA_THIN，低算力设备不显示沉浸光感效果，显示为白色背景。组件级开启显式指定其他材质样式时，高算力、中算力设备按指定样式显示，低算力设备仍显示为白色背景。
+
 组件开启沉浸光感的效果请参见[示例20（设置systemMaterial开启标题栏材质效果）](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#示例20设置systemmaterial开启标题栏材质效果)。
  
 ### 底部页签（Tabs）
@@ -38,6 +40,8 @@ Navigation标题栏支持通过应用级开启、组件级开启方式开启沉�
 - 设置悬浮材质后，不建议再通过[barBackgroundColor](../reference/apis-arkui/arkui-ts/ts-container-tabs.md#barbackgroundcolor10)、[barBackgroundBlurStyle](../reference/apis-arkui/arkui-ts/ts-container-tabs.md#barbackgroundblurstyle11)为TabBar设置背景色或背景模糊，避免遮挡材质效果。
 - TabContent不支持设置沉浸光感。
  
+无论通过应用级开启还是组件级开启，底部页签的沉浸光感均受规格约束：高算力、中算力设备沉浸式系统材质样式为THIN，低算力设备不显示沉浸光感效果，显示为白色背景。组件级开启显式指定其他材质样式时，高算力、中算力设备按指定样式显示，低算力设备仍显示为白色背景。
+
 组件开启沉浸光感的效果请参见[示例24（TabBar悬浮样式）](../reference/apis-arkui/arkui-ts/ts-container-tabs.md#示例24tabbar悬浮样式)。
 
 ### 索引条（AlphabetIndexer）
@@ -48,9 +52,7 @@ Navigation标题栏支持通过应用级开启、组件级开启方式开启沉�
  
 组件级开启：索引条的[popupBackground](../reference/apis-arkui/arkui-ts/ts-container-alphabet-indexer.md#popupbackground)、[popupBackgroundBlurStyle](../reference/apis-arkui/arkui-ts/ts-container-alphabet-indexer.md#popupbackgroundblurstyle12)属性与沉浸光感能力互斥，均未主动设置（或参数value传入undefined）时，提示弹窗默认开启沉浸光感；主动设置任一属性后，提示弹窗无沉浸光感效果。
  
-无论通过应用级开启还是组件级开启，索引条提示弹窗的沉浸光感均受以下规格约束：
-
-- 高算力、中算力设备默认显示为沉浸光感THICK样式，低算力设备不显示沉浸光感效果，显示为白色背景。
+无论通过应用级开启还是组件级开启，索引条提示弹窗的沉浸光感均受规格约束：高算力、中算力设备沉浸式系统材质样式为THICK，低算力设备不显示沉浸光感效果，显示为白色背景。
 
 组件开启沉浸光感的效果请参见[示例4（设置提示弹窗的沉浸光感效果）](../reference/apis-arkui/arkui-ts/ts-container-alphabet-indexer.md#示例4设置提示弹窗的沉浸光感效果)。
 
@@ -65,6 +67,8 @@ Toast支持通过应用级开启、组件级开启方式开启沉浸光感。
 应用级开启：应用级开关处于[ENABLE](../reference/apis-arkui/arkts-apis-uimaterial.md#materialstate)模式下，Toast默认开启沉浸光感，沉浸式系统材质样式默认取值为THICK。
 
 组件级开启：Toast支持通过[ShowToastOptions](../reference/apis-arkui/js-apis-promptAction.md#showtoastoptions)中的systemMaterial字段设置沉浸光感效果；未设置systemMaterial字段时，Toast的沉浸式系统材质样式默认取值为THICK。
+
+无论通过应用级开启还是组件级开启，Toast的沉浸光感均受规格约束：高算力、中算力设备沉浸式系统材质样式为THICK，低算力设备不显示沉浸光感效果，显示为白色背景。组件级开启显式指定其他材质样式时，高算力、中算力设备按指定样式显示，低算力设备仍显示为白色背景。
 
 组件开启沉浸光感的效果请参见[showToast()](../reference/apis-arkui/arkts-apis-uicontext-promptaction.md#showtoast)。
 
@@ -84,6 +88,8 @@ Popup和Tips仅支持通过组件级开启方式开启沉浸光感。
 
 组件级开启：菜单支持通过[ContextMenuOptions](../reference/apis-arkui/arkui-ts/ts-universal-attributes-menu.md#contextmenuoptions10)中的systemMaterial字段设置沉浸光感效果。
 
+无论通过应用级开启还是组件级开启，菜单的沉浸光感均受规格约束：高算力、中算力设备沉浸式系统材质样式为THICK，低算力设备不显示沉浸光感效果，显示为白色背景。组件级开启显式指定其他材质样式时，高算力、中算力设备按指定样式显示，低算力设备仍显示为白色背景。
+
 组件开启沉浸光感的效果请参见[示例24（设置菜单的沉浸光感）](../reference/apis-arkui/arkui-ts/ts-universal-attributes-menu.md#示例24设置菜单的沉浸光感)。
 
 ### 弹出框（Dialog）
@@ -96,6 +102,8 @@ Popup和Tips仅支持通过组件级开启方式开启沉浸光感。
 
 - 大面积的弹出框开启沉浸光感效果，会带来更多的动效绘制开销，不建议开启。详见[控制弹窗尺寸](arkts-immersive-light-sense-constraints.md#控制弹窗尺寸)中的尺寸建议。
 - [CalendarPicker](../reference/apis-arkui/arkui-ts/ts-basic-components-calendarpicker.md)组件拉起的弹出框目前暂不支持开启沉浸光感效果，通过通用属性设置的沉浸光感效果会体现在CalendarPicker组件本身。
+
+无论通过应用级开启还是组件级开启，弹出框的沉浸光感均受规格约束：高算力、中算力设备沉浸式系统材质样式为ULTRA_THICK，低算力设备不显示沉浸光感效果，显示为白色背景。组件级开启显式指定其他材质样式时，高算力、中算力设备按指定样式显示，低算力设备仍显示为白色背景。
 
 组件开启沉浸光感的效果请参见如下示例：使用AlertDialog时，请参考[示例8（设置弹窗的沉浸光感效果）](../reference/apis-arkui/arkui-ts/ts-methods-alert-dialog-box.md#示例8设置弹窗的沉浸光感效果)；使用CustomDialog时，请参考[示例13（设置弹窗的沉浸光感效果）](../reference/apis-arkui/arkui-ts/ts-methods-custom-dialog-box.md#示例13设置弹窗的沉浸光感效果)；使用ActionSheet时，请参考[示例8（设置弹窗的沉浸光感效果）](../reference/apis-arkui/arkui-ts/ts-methods-action-sheet.md#示例8设置弹窗的沉浸光感效果)；使用各类选择器弹窗时，效果与CustomDialog相同，可参考CustomDialog的示例。
 
@@ -139,6 +147,8 @@ bindSheet半模态转场仅支持通过组件级开启方式开启沉浸光感�
 - 下拉按钮与下拉菜单的沉浸光感相互独立，可分别开启或关闭。如需单独关闭：关闭下拉按钮的沉浸光感时，应将[systemMaterial](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#systemmaterial)属性设置为[uiMaterial.Material.empty](../reference/apis-arkui/arkts-apis-uimaterial.md#empty)；关闭下拉菜单的沉浸光感时，应将[menuSystemMaterial](../reference/apis-arkui/arkui-ts/ts-basic-components-select.md#menusystemmaterial)接口设置为uiMaterial.Material.empty。而非将上述属性或接口设置为undefined，undefined仅恢复为组件默认的沉浸光感效果，不会关闭沉浸光感。
 - 当下拉按钮的沉浸光感启用了光感交互反馈效果（[lightEffect](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)）时，下拉按钮默认的按压态和悬浮态视觉反馈不再展示，由材质的光感交互反馈效果替代。
 
+无论通过应用级开启还是组件级开启，下拉按钮与下拉菜单的沉浸光感均受规格约束：高算力、中算力设备下拉按钮沉浸式系统材质样式为ULTRA_THIN、下拉菜单沉浸式系统材质样式为THICK，低算力设备不显示沉浸光感效果，显示为白色背景。组件级开启显式指定其他材质样式时，高算力、中算力设备按指定样式显示，低算力设备仍显示为白色背景。
+
 组件开启沉浸光感的效果请参见[示例11（设置Select和下拉菜单沉浸光感效果）](../reference/apis-arkui/arkui-ts/ts-basic-components-select.md#示例11设置select和下拉菜单沉浸光感效果)。
 
 ### 开关（Toggle）
@@ -180,6 +190,8 @@ bindSheet半模态转场仅支持通过组件级开启方式开启沉浸光感�
 - 本组件沉浸光感效果仅在Navigation/NavDestination标题栏或横向Tabs中barPosition为BarPosition.End的底部TabBar中生效。在其他区域中设置沉浸光感效果不生效。
 - 需要文字、图标颜色随材质自动反色时，颜色应使用系统预定义的可反色颜色资源（如`$r('sys.color.font_primary')`），硬编码颜色值不会触发自动反色，详见[设置沉浸式系统材质反色](arkts-immersive-light-sense-common-capability.md#设置沉浸式系统材质反色)。
  
+无论通过应用级开启还是组件级开启，子页签的沉浸光感均受规格约束：高算力、中算力设备沉浸式系统材质样式为ULTRA_THIN，低算力设备不显示沉浸光感效果，显示为白色背景。组件级开启显式指定其他材质样式时，高算力、中算力设备按指定样式显示，低算力设备仍显示为白色背景。
+
 组件开启沉浸光感的效果请参见如下示例：设置子页签常规状态的材质样式（backgroundSystemMaterial）时，请参考[示例6（设置系统材质样式）](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-ChipGroup.md#示例6设置系统材质样式)；设置子页签选中状态的材质样式（selectedBackgroundSystemMaterial）时，请参考[示例7（设置组件选中状态的系统材质样式）](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-ChipGroup.md#示例7设置组件选中状态的系统材质样式)。
  
 ### 分段按钮（SegmentButton/SegmentButtonV2）
@@ -195,6 +207,8 @@ bindSheet半模态转场仅支持通过组件级开启方式开启沉浸光感�
 - 分段按钮开启沉浸光感后，支持选中项背景跟随手指拖拽，否则不支持跟随手指拖拽。
 - 设置自动反色时，即colorInvert为true，如果SegmentButton中的fontColor、selectedFontColor，或SegmentButtonV2中的itemFontColor、itemSelectedFontColor、itemIconFillColor、itemSelectedIconFillColor等使用支持反色的系统资源，颜色自动适配到材质背景色的反色。
  
+无论通过应用级开启还是组件级开启，分段按钮的沉浸光感均受规格约束：高算力、中算力设备沉浸式系统材质样式为THIN，低算力设备不显示沉浸光感效果，显示为白色背景。组件级开启显式指定其他材质样式时，高算力、中算力设备按指定样式显示，低算力设备仍显示为白色背景。
+
 组件开启沉浸光感的效果请参见如下示例：使用SegmentButton时，请参考[示例8（设置背景板材质）](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-SegmentButton.md#示例8设置背景板材质)；使用SegmentButtonV2时，请参考[示例6（设置背景板材质）](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-SegmentButtonV2.md#示例6设置背景板材质)。
 
 ## 其余组件
