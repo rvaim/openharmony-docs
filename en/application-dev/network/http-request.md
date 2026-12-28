@@ -43,7 +43,7 @@ The following table lists the functions supported by the HTTP request. The optio
 | DNS setting    | Specifies whether to use the specified DNS server for DNS resolution.<br>        | Specifies whether to use the specified DNS server for DNS resolution.<br> - You can set a maximum of three DNS servers. If there are more than three DNS servers, only the first three DNS servers are used.<br> The DNS servers must be expressed as IPv4 or IPv6 addresses.|  API version 11   |
 | Basic    | Setting the maximum number of bytes in a response message           | Specifies the maximum number of bytes in a response message. The unit is byte. The default value is 5 x 1024 x 1024, and the maximum value is 100 x 1024 x 1024.|   API version 11  |
 | Certificate verification    | Setting the certificate pinning configuration            | Specifies the certificate pinning configuration. One or more certificate PINs can be specified.|   API version 12  |
-| Certificate verification    | Setting the IP address family       | Specifies the IP address family for resolving the target domain name. The address type can be set to follow the system network configuration, forcibly use only IPv4 addresses for resolution, or forcibly use only IPv6 addresses for resolution.|  API version 15   |
+| DNS setting     | Setting the IP address family       | Specifies the IP address family for resolving the target domain name. The address type can be set to follow the system network configuration, forcibly use only IPv4 addresses for resolution, or forcibly use only IPv6 addresses for resolution.|  API version 15   |
 | Certificate verification    | Setting whether to skip SSL certificate verification                    | Specifies whether to skip SSL certificate verification.| API version 18    |
 | Certificate verification    | Setting the certificate verification version and cipher suite            | Customizes the certificate verification version and cipher suite.|  API version 18  |
 | Certificate verification    | Setting server authentication for secure connections       | Specifies server authentication for secure connections.|  API version 18   |
@@ -261,7 +261,7 @@ Complete sample code: [Http_case](https://gitcode.com/openharmony/applications_a
    
    // Subscribe to events indicating progress of sending HTTP streaming responses. When uploading data from the server, you can obtain the data upload progress through this callback.
    httpRequest.on('dataSendProgress', (data: http.DataSendProgressInfo) => {
-     hilog.info(0x0000, 'testTag', 'dataSendProgress receiveSize:' + data.sendSize + ', totalSize:' + data.totalSize);
+     hilog.info(0x0000, 'testTag', 'dataSendProgress sendSize:' + data.sendSize + ', totalSize:' + data.totalSize);
    });
    ```
 
@@ -887,7 +887,7 @@ This configuration controls whether HTTP requests are allowed to be transmitted 
 |base-config                     | object          | No| Indicates the application-wide cleartext configuration. It has the lowest priority. |
 |cleartextTrafficPermitted<sup>18+</sup>  | boolean          |No| Whether cleartext HTTP is allowed. The value **true** indicates that cleartext HTTP is allowed, and the value **false** indicates the opposite.|
 |domain-config                     | array          | No|  Indicates the cleartext configuration of each domain. The value can contain any number of items. Each item must contain one **domains**. If rules conflict in the same domain, the first matched rule is used. The priority is lower than that of **component-config**.|
-|include-subdomains         | boolean         | No| Indicates whether the rule applies to subdomains. The value **true** indicates that it applies to subdomains, and **false** indicates that it does not. It defaults to **true**. Note: For every additional 1000 domain configurations, the latency of regular expression matching increases by approximately 10 to 15 milliseconds. When the number of domain configurations exceeds 10000, regular expression matching incurs high latency. It defaults to **true**. |
+|include-subdomains         | boolean         | No| Indicates whether the rule applies to subdomains. The value **true** indicates that it applies to subdomains, and **false** indicates that it does not. It defaults to **true**. Note: For every additional 1000 domain configurations, the latency of regular expression matching increases by approximately 10 to 15 milliseconds. When the number of domain configurations exceeds 10000, regular expression matching incurs high latency. |
 |name         | string         | No| Main domain name.|
 |component-config<sup>20+</sup>                    | object         |  No| Indicates the cleartext configuration of each component. It has the highest priority.|
 |Request                    | boolean          |No| [Request](../reference/apis-basic-services-kit/js-apis-request.md) supports cleartext HTTP by default since API version 18, and this cannot be configured. Since API version 20, you can enable or disable cleartext HTTP. The value **true** indicates that it is supported, and **false** indicates that it is not supported. It defaults to **true**.|
