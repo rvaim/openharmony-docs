@@ -1,4 +1,4 @@
-# Connecting NNRt to an AI Inference Framework
+# Connecting the Neural Network Runtime to an AI Inference Framework
 
 <!--Kit: Neural Network Runtime Kit-->
 <!--Subsystem: AI-->
