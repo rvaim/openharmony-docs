@@ -651,3 +651,77 @@ function getDeviceDegree(): Promise<number> {
 }
 ```
 
+## isAutoVideoFrameRateSupported
+
+isAutoVideoFrameRateSupported(): boolean
+
+查询设备是否支持录像自动帧率。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.Multimedia.Camera.Core
+
+**返回值：**
+
+| 类型    | 说明                                                       |
+| ------- | ---------------------------------------------------------- |
+| boolean | 表示设备是否支持录像自动帧率。true表示设备支持录像自动帧率，false表示设备不支持录像自动帧率。 |
+
+**示例：**
+
+```ts
+function isAutoVideoFrameRateSupported(videoOutput: camera.VideoOutput): boolean {
+  let isSupported: boolean = videoOutput.isAutoVideoFrameRateSupported();
+  return isSupported;
+}
+```
+
+## setAutoVideoFrameRateEnabled
+
+setAutoVideoFrameRateEnabled(enabled: boolean): void
+
+启用或关闭视频动态帧率。 关闭时按配置的固定帧率输出；启用后，视频帧率会随环境动态调整：视频帧率配置为60fps时，取值范围为 [24, 60] fps；配置为30 fp 时，取值范围为 [24, 30] fps。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.Multimedia.Camera.Core
+
+**参数：**
+
+| 参数名  | 类型    | 必填 | 说明                                         |
+| ------- | ------- | ---- | -------------------------------------------- |
+| enabled | boolean | 是   | 表示是否开启录像自动帧率。true表示开启录像自动帧率，false表示关闭录像自动帧率。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Camera错误码](errorcode-camera.md)。
+
+| 错误码ID | 错误信息                                       |
+| -------- | ---------------------------------------------- |
+| 801      | Capability not supported. Possible causes:<br>1. The hardware does not support the capability.<br>2. The chip does not support the capability.<br>3. A dependent service feature is not supported. |
+| 7400103  | Session not config.                            |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+function setAutoVideoFrameRateEnabled(videoOutput: camera.VideoOutput): void {
+  if (!videoOutput.isAutoVideoFrameRateSupported()) {
+    return;
+  }
+  try {
+    videoOutput.setAutoVideoFrameRateEnabled(true);
+  } catch (error) {
+    let err = error as BusinessError;
+    console.error(`The setAutoVideoFrameRateEnabled call failed. error code: ${err.code}`);
+  }
+}
+```
+

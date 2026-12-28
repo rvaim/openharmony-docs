@@ -43,6 +43,8 @@
     - [Interface (PhotoOutput)](arkts-apis-camera-PhotoOutput.md)
     - [Interface (PhotoSession)](arkts-apis-camera-PhotoSession.md)
     - [Interface (PreviewOutput)](arkts-apis-camera-PreviewOutput.md)
+    - [Interface (SceneDetection)](arkts-apis-camera-SceneDetection.md)
+    - [Interface (SceneDetectionQuery)](arkts-apis-camera-SceneDetectionQuery.md)
     - [Interface (SecureSession)](arkts-apis-camera-SecureSession.md)
     - [Interface (Session)](arkts-apis-camera-Session.md)
     - [Interface (Stabilization)](arkts-apis-camera-Stabilization.md)
