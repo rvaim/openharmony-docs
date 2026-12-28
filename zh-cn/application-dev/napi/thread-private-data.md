@@ -92,7 +92,9 @@ status: active
 
    以下是迁移前的实现：整个模块通过`pthread_once()`只创建一个key；当前线程首次访问时分配对象，线程退出时由登记的析构回调释放。
 
-   ```cpp
+   <!-- @[thread_local_before](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/ThreadPrivateData/entry/src/main/cpp/cmake/thread_local_before.cpp) -->
+
+   ``` C++
    #include <cerrno>
    #include <new>
    #include <pthread.h>
@@ -154,7 +156,9 @@ status: active
 
    以下完整示例使用主线程和两个工作线程验证状态访问，可保存为`thread_local_after.cpp`并构建为独立Native可执行程序。迁移业务模块时，将访问函数及上下文定义放入模块实现文件，验证用的`main()`放入独立测试程序。
 
-   ```cpp
+   <!-- @[thread_local_after](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/ThreadPrivateData/entry/src/main/cpp/cmake/thread_local_after.cpp) -->
+
+   ``` C++
    #include <cerrno>
    #include <iostream>
    #include <thread>
@@ -217,7 +221,9 @@ status: active
 
    如果需要按需创建和提前释放，可以使用智能指针。以下为独立的资源管理示例，使用时根据业务需要调整`ThreadContext`定义：
 
-   ```cpp
+   <!-- @[thread_local_unique_ptr](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/ThreadPrivateData/entry/src/main/cpp/cmake/thread_local_unique_ptr.cpp) -->
+
+   ``` C++
    #include <memory>
    #include <new>
 
@@ -228,18 +234,18 @@ status: active
    static std::unique_ptr<ThreadContext>& CurrentContext()
    {
        // 每个线程独立持有一份，按需创建，线程退出时自动释放。
-       static thread_local std::unique_ptr<ThreadContext> context;
-       return context;
+       static thread_local std::unique_ptr<ThreadContext> tlsContext;
+       return tlsContext;
    }
 
    ThreadContext *GetOrCreateContext()
    {
-       auto& context = CurrentContext();
-       if (!context) {
+       auto& ctx = CurrentContext();
+       if (!ctx) {
            // 首次调用时创建实例；分配失败返回空指针，由调用方检查。
-           context.reset(new (std::nothrow) ThreadContext);
+           ctx.reset(new (std::nothrow) ThreadContext);
        }
-       return context.get();
+       return ctx.get();
    }
 
    void ResetCurrentContext()

@@ -153,31 +153,35 @@ TARGET_LINK_LIBRARIES(Hello PUBLIC sum)
 
 hello.cpp源码
 
-```c++
+<!-- @[cmake_hello_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/BuildWithNdkCmake/entry/src/main/cpp/cmake/src/hello.cpp) -->
+
+``` C++
 #include <iostream>
 #include "sum.h"
 
-int main(int argc,const char **argv)
+int main(int, const char **)
 {
-    std::cout<< "hello world!" <<std::endl;
-    int total = sum(1, 100);
-    std::cout<< "Sum 1 + 100=" << total << std::endl;
+    std::cout << "hello world!" << std::endl;
+    int total = Sum(1, 100);
+    std::cout << "Sum 1 + 100=" << total << std::endl;
     return 0;
 }
 ```
 
 sum.h源码
 
-```c++
-int sum(int a, int b);
+<!-- @[cmake_sum_h](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/BuildWithNdkCmake/entry/src/main/cpp/cmake/include/sum.h) -->
+
+``` C++
+int Sum(int a, int b);
 ```
 
 sum.cpp源码
 
-```c++
-#include <iostream>
-    
-int sum(int a, int b)
+<!-- @[cmake_sum_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/BuildWithNdkCmake/entry/src/main/cpp/cmake/src/sum.cpp) -->
+
+``` C++
+int Sum(int a, int b)
 {
     return a + b;
 }

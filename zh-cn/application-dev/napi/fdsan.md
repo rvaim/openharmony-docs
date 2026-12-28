@@ -175,38 +175,50 @@ uint64_t fdsan_get_tag_value(uint64_t tag);
 
 如何使用fdsan？这是一个简单的double-close问题：
 
-```c++
+<!-- @[fdsan_double_close_demo](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/Fdsan/entry/src/main/cpp/cmake/fdsan_double_close_demo.cpp) -->
+
+``` C++
 #include <unistd.h>
 #include <fcntl.h>
 #include <hilog/log.h>
 #include <vector>
 #include <thread>
+#include <cerrno>
 
-void good_write()
+#define SLEEP_TIME_SHORT 1
+#define SLEEP_TIME_MEDIUM 2
+#define SLEEP_TIME_LONG 3
+#define BUFFER_SIZE 11
+
+void GoodWrite()
 {
-    sleep(1);
+    sleep(SLEEP_TIME_SHORT);
     int fd = open("log", O_WRONLY | O_APPEND);
-    sleep(3);
-    ssize_t ret = write(fd, "fdsan test", 11);
+    if (fd == -1) {
+        OH_LOG_ERROR(LOG_APP, "open failed errno=%d", errno);
+        return;
+    }
+    sleep(SLEEP_TIME_LONG);
+    ssize_t ret = write(fd, "fdsan test\n", BUFFER_SIZE);
     if (ret == -1) {
-        OH_LOG_ERROR(LOG_APP, "good write but failed?!");
+        OH_LOG_ERROR(LOG_APP, "GoodWrite but failed?!");
     }
     close(fd);
 }
 
-void bad_close()
+void BadClose()
 {
     int fd = open("/dev/null", O_RDONLY);
     close(fd);
-    sleep(2);
+    sleep(SLEEP_TIME_MEDIUM);
     // 预期此处close会被fdsan检测到
     close(fd);
 }
 
-void functional_test()
+void FunctionalTest()
 {
     std::vector<std::thread> threads;
-    for (auto function : { good_write, bad_close }) {
+    for (auto function : { GoodWrite, BadClose }) {
         threads.emplace_back(function);
     }
     for (auto& thread : threads) {
@@ -216,15 +228,15 @@ void functional_test()
 
 int main()
 {
-    functional_test();
+    FunctionalTest();
     return 0;
 }
 ```
-上述代码中的`good_write`函数会打开一个文件并写入一些字符串，而`bad_close`函数中也会打开一个文件同时包含double-close问题，这两个线程同时运行执行情况如下图。
+上述代码中的`GoodWrite()`函数会打开一个文件并写入一些字符串，而`BadClose()`函数中也会打开一个文件同时包含double-close问题，这两个线程同时运行执行情况如下图。
 
 ![](./figures/fdsan-error-2.png)
 
-由于每次open返回的文件描述符（fd）是顺序分配的，进入主函数后第一个可用的fd是43。在`bad_close` 函数中，第一次open返回的fd也是43。关闭之后，43变成可用的fd。在`good_write`函数中，open返回了第一个可用的fd，即43。然而，由于`bad_close`函数中存在重复关闭问题，错误地关闭了另一个线程中打开的文件，导致写入失败。
+由于每次open返回的文件描述符（fd）是顺序分配的，进入主函数后第一个可用的fd是43。在`BadClose()` 函数中，第一次open返回的fd也是43。关闭之后，43变成可用的fd。在`GoodWrite()`函数中，open返回了第一个可用的fd，即43。然而，由于`BadClose()`函数中存在重复关闭问题，错误地关闭了另一个线程中打开的文件，导致写入失败。
 
 引入fdsan后，有两种检测方法：使用标准库接口或实现带有fdsan的函数接口。
 
@@ -232,27 +244,28 @@ int main()
 
 标准库接口中，fopen、fdopen、opendir、fdopendir已集成fdsan。使用这些接口而非直接使用open有助于检测问题。例如，可以使用fopen替代open。
 
-```c
-#include <stdio.h>
-#include <errno.h>
+<!-- @[fdsan_fopen_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/Fdsan/entry/src/main/cpp/cmake/fdsan_fopen_example.cpp) -->
+
+``` C++
+#include <cstdio>
+#include <cerrno>
+#include <hilog/log.h>
 #define TEMP_FILE "/data/local/tmp/test.txt"
 
-void good_write()
+void GoodWriteFopen()
 {
-    // fopen受fdsan保护，使用fopen替代open
-    // int fd = open(TEMP_FILE, O_RDWR);
     FILE *f = fopen(TEMP_FILE, "w+");
-    if (f == NULL) {
-        printf("fopen failed errno=%d\n", errno);
+    if (f == nullptr) {
+        OH_LOG_ERROR(LOG_APP, "fopen failed errno=%d", errno);
         return;
     }
-    // ssize_t ret = write(fd, "fdsan test\n", 11);
     int ret = fprintf(f, "fdsan test %d\n", 11);
     if (ret < 0) {
-        printf("fprintf failed errno=%d\n", errno);
+        OH_LOG_ERROR(LOG_APP, "fprintf failed errno=%d", errno);
     }
-    // close(fd);
-    fclose(f);
+    if (fclose(f) != 0) {
+        OH_LOG_ERROR(LOG_APP, "fclose failed errno=%d", errno);
+    }
 }
 ```
 ### 日志信息
@@ -280,7 +293,7 @@ Tid:15312, Name:e.myapplication
 #02 pc 0009de4c /system/lib/ld-musl-arm.so.1(fdsan_error+116)(3de40c79448a2bbced06997e583ef614)
 #03 pc 0009e2e8 /system/lib/ld-musl-arm.so.1(fdsan_close_with_tag+836)(3de40c79448a2bbced06997e583ef614)
 #04 pc 0009e56c /system/lib/ld-musl-arm.so.1(close+20)(3de40c79448a2bbced06997e583ef614)
-#05 pc 000055d8 /data/storage/el1/bundle/libs/arm/libentry.so(bad_close()+96)(f3339aac824c099f449153e92718e1b56f80b2ba)
+#05 pc 000055d8 /data/storage/el1/bundle/libs/arm/libentry.so(BadClose()+96)(f3339aac824c099f449153e92718e1b56f80b2ba)
 #06 pc 00006cf4 /data/storage/el1/bundle/libs/arm/libentry.so(decltype(std::declval<void (*)()>()()) std::__n1::__invoke[abi:v15004]<void (*)()>(void (*&&)())+24)(f3339aac824c099f449153e92718e1b56f80b2ba)
 #07 pc 00006c94 /data/storage/el1/bundle/libs/arm/libentry.so(f3339aac824c099f449153e92718e1b56f80b2ba)
 #08 pc 000067b8 /data/storage/el1/bundle/libs/arm/libentry.so(void* std::__n1::__thread_proxy[abi:v15004]<std::__n1::tuple<std::__n1::unique_ptr<std::__n1::__thread_struct, std::__n1::default_delete<std::__n1::__thread_struct>>, void (*)()>>(void*)+100)(f3339aac824c099f449153e92718e1b56f80b2ba)
@@ -288,7 +301,7 @@ Tid:15312, Name:e.myapplication
 #10 pc 000700b0 /system/lib/ld-musl-arm.so.1(3de40c79448a2bbced06997e583ef614)
 ```
 
-此时，从crash信息中可以看到bad_close存在问题，同时crash信息中包含所有打开的文件，协助定位问题，提升效率。
+此时，从crash信息中可以看到`BadClose()`存在问题，同时crash信息中包含所有打开的文件，协助定位问题，提升效率。
 
 **方式二：使用默认的error_level**
 
@@ -393,88 +406,88 @@ OpenFiles:
 
 下面是一个实现具有fdsan功能的函数接口的示例：
 
-```cpp
-#include <errno.h>
-#include <stdio.h>
+<!-- @[fdsan_fd_struct](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/Fdsan/entry/src/main/cpp/cmake/fdsan_fd_struct.cpp) -->
+
+``` C++
+#include <cerrno>
+#include <cstdio>
 #include <fcntl.h>
 #include <unistd.h>
 
 #include <utility>
 
-struct fdsan_fd {
-    fdsan_fd() = default;
+struct FdsanFd {
+    FdsanFd() = default;
 
-    explicit fdsan_fd(int fd)
+    explicit FdsanFd(int fd)
     {
-        reset(fd);
+        Reset(fd);
     }
 
-    fdsan_fd(const fdsan_fd& copy) = delete;
-    fdsan_fd(fdsan_fd&& move)
+    FdsanFd(const FdsanFd& copy) = delete;
+    FdsanFd(FdsanFd&& move)
     {
         *this = std::move(move);
     }
 
-    ~fdsan_fd()
+    ~FdsanFd()
     {
-        reset();
+        Reset();
     }
 
-    fdsan_fd& operator=(const fdsan_fd& copy) = delete;
-    fdsan_fd& operator=(fdsan_fd&& move)
+    FdsanFd& operator=(const FdsanFd& copy) = delete;
+    FdsanFd& operator=(FdsanFd&& move)
     {
         if (this == &move) {
             return *this;
         }
-        reset();
-        if (move.fd_ != -1) {
-            fd_ = move.fd_;
-            move.fd_ = -1;
-            // 从被移动的对象处获取所有权。
-            exchange_tag(fd_, move.tag(), tag());
+        Reset();
+        if (move.fd != -1) {
+            fd = move.fd;
+            move.fd = -1;
+            ExchangeTag(fd, move.Tag(), Tag());
         }
         return *this;
     }
 
-    int get()
+    int Get() const
     {
-        return fd_;
+        return fd;
     }
 
-    void reset(int new_fd = -1)
+    void Reset(int newFd = -1)
     {
-        if (fd_ != -1) {
-            close(fd_, tag());
-            fd_ = -1;
+        if (fd != -1) {
+            Close(fd, Tag());
+            fd = -1;
         }
-        if (new_fd != -1) {
-            fd_ = new_fd;
-            // 获取假定无属主的fd的所有权。
-            exchange_tag(fd_, 0, tag());
+        if (newFd != -1) {
+            fd = newFd;
+            ExchangeTag(fd, 0, Tag());
         }
     }
 
   private:
-    int fd_ = -1;
+    int fd = -1;
 
-    // 使用对象地址作为文件tag
-    uint64_t tag()
+    uint64_t Tag() const
     {
         return reinterpret_cast<uint64_t>(this);
     }
 
-    static void exchange_tag(int fd, uint64_t old_tag, uint64_t new_tag)
+    static void ExchangeTag(int fdHandle, uint64_t oldTag, uint64_t newTag)
     {
         if (&fdsan_exchange_owner_tag) {
-            fdsan_exchange_owner_tag(fd, old_tag, new_tag);
+            fdsan_exchange_owner_tag(fdHandle, oldTag, newTag);
         }
     }
 
-    static int close(int fd, uint64_t tag)
+    static int Close(int fdHandle, uint64_t tag)
     {
         if (&fdsan_close_with_tag) {
-            return fdsan_close_with_tag(fd, tag);
+            return fdsan_close_with_tag(fdHandle, tag);
         }
+        return -1;
     }
 };
 ```
@@ -483,22 +496,22 @@ struct fdsan_fd {
 
 在实现具有fdsan的函数接口后，可以使用该接口包装fd。
 
-```cpp
-#define TEMP_FILE "/data/local/tmp/test.txt"
+<!-- @[fdsan_fd_usage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/Fdsan/entry/src/main/cpp/cmake/fdsan_fd_usage.cpp) -->
 
-void good_write()
+``` C++
+
+void GoodWriteFdsanFd()
 {
-    // int fd = open(DEV_NULL_FILE, O_RDWR);
-    fdsan_fd fd(open(TEMP_FILE, O_CREAT | O_RDWR));
-    if (fd.get() == -1) {
-        printf("open failed errno=%d\n", errno);
+    FdsanFd fd(open("/dev/null", O_WRONLY));
+    if (fd.Get() == -1) {
+        OH_LOG_ERROR(LOG_APP, "open failed errno=%d", errno);
         return;
     }
-    ssize_t ret = write(fd.get(), "fdsan test\n", 11);
+    ssize_t ret = write(fd.Get(), "fdsan test\n", 11);
     if (ret == -1) {
-        printf("write failed errno=%d\n", errno);
+        OH_LOG_ERROR(LOG_APP, "write failed errno=%d", errno);
     }
-    fd.reset();
+    fd.Reset();
 }
 ```
 

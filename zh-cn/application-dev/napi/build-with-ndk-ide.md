@@ -54,23 +54,30 @@ target_link_libraries(entry PUBLIC libace_napi.z.so)
 ## externalNativeOptions
 
 模块级build-profile.json5中externalNativeOptions参数是NDK工程C/C++文件编译配置的入口，可以通过path指定CMake脚本路径、arguments配置CMake参数、cppFlags配置C++编译器参数、abiFilters配置编译架构等。
-```json
-{
-  "apiType": "stageMode",
-  "buildOption": {
-    "arkOptions": {
+
+<!-- @[ide_build_profile](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/BuildWithNdkIde/entry/build-profile.json5) -->
+
+``` JSON5
+  {
+    "apiType": "stageMode",
+    "buildOption": {
+      "arkOptions": {
+      },
+      "externalNativeOptions": {
+        "path": "./src/main/cpp/CMakeLists.txt",
+        "arguments": "",
+        "cppFlags": "",
+        "abiFilters": [
+          "arm64-v8a",
+          "x86_64"
+        ]
+      }
     },
-    "externalNativeOptions": {
-      "path": "./src/main/cpp/CMakeLists.txt",
-      "arguments": "",
-      "cppFlags": "",
-      "abiFilters": [
-         "arm64-v8a",
-         "x86_64"
-      ]
-    }
+    "targets": [
+      { "name": "default" },
+      { "name": "ohosTest" }
+    ]
   }
-}
 ```
 
 externalNativeOptions具体参数说明如下表所示。

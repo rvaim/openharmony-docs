@@ -70,43 +70,55 @@ ARMv8a架构CPU默认集成Neon扩展，在AArch64与AArch32两种状态下都�
 
 1. 使用Neon intrinsics需要在源码包含arm_neon.h头文件，由于该特性与CPU架构强相关，在包含该头文件时，推荐用cpu features等宏括起来。
 
-   ```c++
+   <!-- @[neon_call_intrinsics](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/Neon/entry/src/main/cpp/napi_init.cpp) -->
+
+   ``` C++
    #include "cpu_features_macros.h"
-   void call_neon_intrinsics(short *output, const short* input, const short* kernel, int width, int kernelSize)
+   #define KERNEL_GROUP_SIZE 4
+   #define KERNEL_HALF_SIZE 2
+   void CallNeonIntrinsics(short *output, const short *input, const short *kernel, int width, int kernelSize)
    {
-      int nn, offset = -kernelSize/2;
-      for (nn = 0; nn < width; nn++)
-      {
-           int mm, sum = 0;
+       if (kernelSize <= 0) {
+           return;
+       }
+       int offset = -kernelSize / KERNEL_HALF_SIZE;
+       for (int nn = 0; nn < width; nn++) {
            int32x4_t sum_vec = vdupq_n_s32(0); // Neon指令函数
-           for(mm = 0; mm < kernelSize/4; mm++)
-           {
-               int16x4_t  kernel_vec = vld1_s16(kernel + mm*4);
-               int16x4_t  input_vec = vld1_s16(input + (nn+offset+mm*4));
+           for (int mm = 0; mm < kernelSize / KERNEL_GROUP_SIZE; mm++) {
+               int16x4_t kernel_vec = vld1_s16(kernel + mm * KERNEL_GROUP_SIZE);
+               // input 指针前需预留 |offset| 个元素的填充区，保证 input + offset 不越界
+               int16x4_t input_vec = vld1_s16(input + (nn + offset + mm * KERNEL_GROUP_SIZE));
                sum_vec = vmlal_s16(sum_vec, kernel_vec, input_vec);
            }
            // ...
-      }
-      // ...
+       }
+       // ...
    }
    ```
 
 2. 在函数实现处，根据CPU特性调用对应的实现函数。
-   ```c++
-   void Compute(void) {
+
+   <!-- @[neon_cpu_features_check](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/Neon/entry/src/main/cpp/napi_init.cpp) -->
+
+   ``` C++
+   void Compute(void)
+   {
    #if defined (CPU_FEATURES_ARCH_ARM)
-     static const ArmFeatures features = GetArmInfo().features;
-     // 根据features的字段进行支持cpu features的特性判断
-     if (features.neon) {
-       // 运行优化后的代码
-     } else {
-       // 调用C语言编写的普通函数
-     }
+       static const ArmFeatures features = GetArmInfo().features;
+       // 根据features的字段进行支持cpu features的特性判断
+       if (features.neon) {
+           // Run optimized code.
+       } else {
+           // call normal function written in c
+       }
    #endif
    }
    ```
 
 3. 在CMakeLists.txt文件中添加对应选项。
+
+   <!-- @[neon_cmake_arch_flags](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/Neon/entry/src/main/cpp/CMakeLists.txt) -->
+
    ```makefile
    if (${OHOS_ARCH} STREQUAL "armeabi-v7a")
        set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -mfpu=neon -mfloat-abi=softfp")

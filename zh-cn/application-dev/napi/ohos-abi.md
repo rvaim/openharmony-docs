@@ -78,18 +78,24 @@ OpenHarmony系统采用ELF文件格式作为全系统的二进制文件格式，
 
 在OpenHarmony的C++工程中，找到C++代码所在项目build-profile.json5文件buildOption/externalNativeOptions字段，添加abiFilters字段：
 
-```json
+<!-- @[ohos_abi_build_profile](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/OhosAbi/entry/build-profile.json5) -->
+
+``` JSON5
 {
-    "apiType": "stageMode",
-    "buildOption": {
-        "externalNativeOptions": {
-            "path": "./src/main/cpp/CMakeLists.txt",
-            "arguments": "",
-            "abiFilters": [
-                "arm64-v8a"
-            ]
-        }
+  "apiType": "stageMode",
+  "buildOption": {
+    "externalNativeOptions": {
+      "path": "./src/main/cpp/CMakeLists.txt",
+      "arguments": "",
+      "abiFilters": [
+        "arm64-v8a"
+      ]
     }
+  },
+  "targets": [
+    { "name": "default" },
+    { "name": "ohosTest" }
+  ]
 }
 ```
 > **注意：**

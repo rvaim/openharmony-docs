@@ -40,8 +40,10 @@ target_link_libraries(entry PUBLIC libomp.a libace_napi.z.so libhilog_ndk.z.so)
 
 （2）打开entry/build-profile.json5，在buildOption->externalNativeOptions->cppFlags下添加编译参数"-static-openmp -fopenmp"。
 
+<!-- @[openmp_build_profile_static](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/OpenMPStatic/entry/build-profile.json5) -->
+
 ```JSON
-"buildOption": {
+  "buildOption": {
     "externalNativeOptions": {
       "path": "./src/main/cpp/CMakeLists.txt",
       "arguments": "",
@@ -60,8 +62,10 @@ target_link_libraries(entry PUBLIC libomp.so libace_napi.z.so libhilog_ndk.z.so)
 
 （2）打开entry/build-profile.json5，在buildOption->externalNativeOptions->cppFlags下添加编译参数"-fopenmp"。
 
+<!-- @[openmp_build_profile_dynamic](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/OpenMPDynamic/entry/build-profile.json5) -->
+
 ```JSON
-"buildOption": {
+  "buildOption": {
     "externalNativeOptions": {
       "path": "./src/main/cpp/CMakeLists.txt",
       "arguments": "",
@@ -76,19 +80,20 @@ target_link_libraries(entry PUBLIC libomp.so libace_napi.z.so libhilog_ndk.z.so)
 
 （1）修改entry/src/main/cpp/napi_init.cpp，引入omp.h头文件，并添加OmpTest函数。
 
-```cpp
-#include "napi/native_api.h"
-#include "omp.h"
-#include "hilog/log.h" 
+<!-- @[openmp_omp_test](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/OpenMPStatic/entry/src/main/cpp/napi_init.cpp) -->
 
-#undef LOG_DOMAIN 
-#undef LOG_TAG 
-#define LOG_DOMAIN 0x3200 // 全局domain宏，标识业务领域 
-#define LOG_TAG "MY_TAG"  // 全局tag宏，标识模块日志tag
+``` C++
+#include "napi/native_api.h"
+#include <omp.h>
+#include "hilog/log.h"
+
+#undef LOG_DOMAIN
+#undef LOG_TAG
+#define LOG_DOMAIN 0x3200 // 全局domain宏，标识业务领域
+#define LOG_TAG "MY_TAG" // 全局tag宏，标识模块日志tag
 
 static napi_value OmpTest(napi_env env, napi_callback_info info)
 {
-
     OH_LOG_INFO(LOG_APP, "=================Hello OpenMP test.====================");
     #pragma omp parallel
     {
@@ -114,7 +119,7 @@ static napi_module demoModule = {
     .nm_filename = nullptr,
     .nm_register_func = Init,
     .nm_modname = "entry",
-    .nm_priv = ((void*)0),
+    .nm_priv = nullptr,
     .reserved = { 0 },
 };
 
@@ -122,7 +127,6 @@ extern "C" __attribute__((constructor)) void RegisterEntryModule(void)
 {
     napi_module_register(&demoModule);
 }
-
 ```
 
 （2）修改entry/src/main/cpp/types/libentry/Index.d.ts，导出ompTest函数。
@@ -133,7 +137,9 @@ export const ompTest: () => null;
 
 （3）Ts侧调用，修改entry/src/main/ets/pages/Index.ets，调用ompTest函数。
 
-```TS
+<!-- @[ark_openmp_omp_test](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/OpenMPStatic/entry/src/main/ets/pages/Index.ets) -->
+
+``` TypeScript
 import testNapi from 'libentry.so';
 
 @Entry
