@@ -113,7 +113,7 @@
 | 名称        | 类型             | 只读 | 可选   | 说明                 |
 | ---------- | -----------------|---- | ----- | -------------------- |
 | url        | string           | 否  |  否    | 发生广告过滤的页面url。 |
-| adsBlocked | Array\<string\>  | 否  |  否    | 被过滤资源的 URL 或 DOM 路径（dompath），被过滤的多个对象 url 相同时可能出现重复元素。 |
+| adsBlocked | Array\<string\>  | 否  |  否    | 被过滤资源的 URL 或 DOM 路径（dompath），被过滤的多个对象 URL 相同时可能出现重复元素。 |
 
 ## SelectionMenuOptionsExt<sup>13+</sup>
 
