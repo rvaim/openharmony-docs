@@ -70,12 +70,12 @@ URL错误，可能原因：
 
 **可能原因**
 
-1. 资源路径下文件不存在或无法访问。
-2. 通过runJavaScript调用H5侧的方法，这个方法返回了空的ArrayBuffer。
+1. 资源路径下的文件不存在、无法访问，或文件类型不符合所调用接口的要求。
+2. 通过runJavaScript调用H5侧的方法，该方法返回了空的ArrayBuffer。
 
 **处理步骤**
 
-1. 请检查输入的resource路径是否正确。
+1. 请检查资源路径是否正确、文件是否存在且可访问，并按所调用接口的要求核对文件类型。
 2. 使用runJavaScriptExt接口替代runJavaScript接口。
 
 ## 17100004 功能开关未打开
@@ -193,7 +193,7 @@ Invalid origin.The origin format must follow defined in RFC 6454.
 
 **处理步骤**
 
-请检查传入的origin参数是否为空，格式是否符合RFC 6454的要求，以及长度是否符合所调用接口的限制。
+请检查传入的origin参数是否为空，格式是否符合RFC 6454的要求，以及是否符合所调用接口的限制。
 
 
 ## 17100012 无可获取的webstorage源
@@ -383,7 +383,7 @@ The port number is not within the allowed range.
 
 **处理步骤**
 
-检查使用的端口号是否在允许的取值范围内（即非熟知或系统端口等需要特权才能开启的端口号）。
+检查使用的端口号是否在允许的取值范围 (1024, 65535] 内。
 
 ## 17100024 AIPageCommand格式错误
 

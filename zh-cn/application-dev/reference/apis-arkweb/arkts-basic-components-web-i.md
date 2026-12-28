@@ -689,7 +689,7 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 | -----------     | ------------------------------------ | ---- | -------|-------------- |
 | isMainFrame     | boolean                              | 否 | 否   | 是否是主frame。<br>true表示主frame，false表示非主frame。 |
 | isSameDocument  | boolean                              | 否 | 否    | 是否在不更改文档的情况下进行的网页跳转。<br>true表示在不更改文档的情况下进行的网页跳转，false表示在更改文档的情况下进行的网页跳转。<br>同文档跳转示例：1.参考片段跳转；2.pushState或replaceState触发的跳转；3.同一页面历史跳转。  |
-| didReplaceEntry | boolean                              | 否 | 否    | 是否提交的新节点替换了已有的节点。<br>true表示提交的新节点替换了已有的节点，false表示提交的新节点未替换已有的节点。<br>另外，在子frame历史跳转的场景中，不会替换已有节点，而是复用已有节点，并更新其中该子frame的URL、referrer等信息。  |
+| didReplaceEntry | boolean                              | 否 | 否    | 是否提交的新节点替换了已有的节点。<br>true表示提交的新节点替换了已有的节点，false表示提交的新节点未替换已有的节点。<br>另外在一些子文档跳转的场景，虽然没有实际替换已有节点，但是有一些属性发生了变更。  |
 | navigationType  | [WebNavigationType](./arkts-basic-components-web-e.md#webnavigationtype11)  | 否 | 否   | 网页跳转的类型。       |
 | url             | string                               | 否 | 否    | 跳转到的网页的URL。          |
 
