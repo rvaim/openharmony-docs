@@ -6756,6 +6756,351 @@ try {
 }
 ```
 
+### isPersonalizedSpatializationSupported<sup>26+</sup>
+
+isPersonalizedSpatializationSupported(): boolean
+
+获取系统是否支持个性化空间音频，同步返回结果。
+
+**系统接口：** 该接口为系统接口。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Spatialization
+
+**返回值：**
+
+| 类型                   | 说明                                                         |
+| ---------------------- | ------------------------------------------------------------ |
+| boolean | 返回系统是否支持个性化空间音频，true为支持，false为不支持。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 202     | Caller is not a system application.          |
+
+**示例：**
+
+```ts
+import { audio } from '@kit.AudioKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  let isPersonalizedSupported: boolean = audioSpatializationManager.isPersonalizedSpatializationSupported();
+  console.info(`AudioSpatializationManager isPersonalizedSpatializationSupported: ${isPersonalizedSupported}`);
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`ERROR: ${error}`);
+}
+```
+
+### isPersonalizedSpatializationEnabled<sup>26+</sup>
+
+isPersonalizedSpatializationEnabled(selectedAudioDevice: AudioDeviceDescriptor): boolean
+
+获取指定设备的个性化空间音频是否开启，同步返回结果。
+
+**系统接口：** 该接口为系统接口。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Spatialization
+
+**参数：**
+
+| 参数名     | 类型                                                         | 必填 | 说明                 |
+| ---------- | ------------------------------------------------------------ | ---- | -------------------- |
+| selectedAudioDevice | [AudioDeviceDescriptor](arkts-apis-audio-i.md#audiodevicedescriptor)         | 是   | 指定设备的描述。     |
+
+**返回值：**
+
+| 类型                   | 说明                                                         |
+| ---------------------- | ------------------------------------------------------------ |
+| boolean | 返回指定设备的个性化空间音频是否开启，true为开启，false为未开启。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 202     | Not system App.                             |
+| 6800101 | Parameter verification failed.              |
+
+**示例：**
+
+```ts
+import { audio } from '@kit.AudioKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let selectedAudioDevice: audio.AudioDeviceDescriptor = {
+  deviceRole : audio.DeviceRole.OUTPUT_DEVICE,
+  deviceType : audio.DeviceType.BLUETOOTH_A2DP,
+  id : 1,
+  name : "",
+  address : "123",
+  sampleRates : [44100],
+  channelCounts : [2],
+  channelMasks : [0],
+  networkId : audio.LOCAL_NETWORK_ID,
+  interruptGroupId : 1,
+  volumeGroupId : 1,
+  displayName : ""
+};
+
+try {
+  let isPersonalizedEnabled: boolean = audioSpatializationManager.isPersonalizedSpatializationEnabled(selectedAudioDevice);
+  console.info(`AudioSpatializationManager isPersonalizedSpatializationEnabled: ${isPersonalizedEnabled}`);
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`ERROR: ${error}`);
+}
+```
+
+### setPersonalizedSpatializationEnabled<sup>26+</sup>
+
+setPersonalizedSpatializationEnabled(selectedAudioDevice: AudioDeviceDescriptor, enable: boolean): Promise&lt;void&gt;
+
+根据输入指令，开启/关闭指定设备的个性化空间音频效果。使用Promise异步回调。
+
+**需要权限：** ohos.permission.MANAGE_SYSTEM_AUDIO_EFFECTS
+
+**系统接口：** 该接口为系统接口。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Spatialization
+
+**参数：**
+
+| 参数名                 | 类型                                                         | 必填 | 说明                      |
+| ----------------------| ------------------------------------------------------------ | ---- | ------------------------- |
+| selectedAudioDevice | [AudioDeviceDescriptor](arkts-apis-audio-i.md#audiodevicedescriptor)         | 是   | 指定设备的描述。     |
+| enable               | boolean                                                      | 是   | 表示开启/关闭个性化空间音频。true为开启，false为关闭。  |
+
+**返回值：**
+
+| 类型                  | 说明                         |
+| --------------------- | --------------------------- |
+| Promise&lt;void&gt;   | Promise对象。无返回结果的Promise对象。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 201     | Permission denied. Return by promise.       |
+| 202     | Not system App.                             |
+| 801     | Capability not supported.                   |
+
+**示例：**
+
+```ts
+import { audio } from '@kit.AudioKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let selectedAudioDevice: audio.AudioDeviceDescriptor = {
+  deviceRole : audio.DeviceRole.OUTPUT_DEVICE,
+  deviceType : audio.DeviceType.BLUETOOTH_A2DP,
+  id : 1,
+  name : "",
+  address : "123",
+  sampleRates : [44100],
+  channelCounts : [2],
+  channelMasks : [0],
+  networkId : audio.LOCAL_NETWORK_ID,
+  interruptGroupId : 1,
+  volumeGroupId : 1,
+  displayName : ""
+};
+let enable: boolean = true;
+
+audioSpatializationManager.setPersonalizedSpatializationEnabled(selectedAudioDevice, enable).then(() => {
+  console.info(`setPersonalizedSpatializationEnabled success`);
+}).catch((err: BusinessError) => {
+  console.error(`Result ERROR: ${err}`);
+});
+```
+
+### onPersonalizedSpatializationEnabledChangeForAnyDevice<sup>26+</sup>
+
+onPersonalizedSpatializationEnabledChangeForAnyDevice(callback: Callback\<AudioPersonalizedSpatialEnabledChangeForAnyDevice\>): void
+
+监听个性化空间音频开关状态变化事件（当个性化空间音频开关状态发生变化时触发）。使用callback异步回调。
+
+**系统接口：** 该接口为系统接口。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Spatialization
+
+**参数：**
+
+| 参数名   | 类型                                                 | 必填 | 说明                                           |
+| :------- | :--------------------------------------------------- | :--- |:---------------------------------------------|
+| callback | Callback\<[AudioPersonalizedSpatialEnabledChangeForAnyDevice](#audiopersonalizedspatialenabledchangeforanydevice26)\> | 是   | 回调函数，返回设备信息和个性化空间音频开关状态。    |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 202     | Caller is not a system application.          |
+
+**示例：**
+
+```ts
+import { audio } from '@kit.AudioKit';
+
+audioSpatializationManager.onPersonalizedSpatializationEnabledChangeForAnyDevice((audioPersonalizedSpatialEnabledChangeForAnyDevice: audio.AudioPersonalizedSpatialEnabledChangeForAnyDevice) => {
+  console.info(`deviceDescriptor: ${audioPersonalizedSpatialEnabledChangeForAnyDevice.deviceDescriptor}`);
+  console.info(`isPersonalizedSpatializationEnabled: ${audioPersonalizedSpatialEnabledChangeForAnyDevice.enabled}`);
+});
+```
+
+### offPersonalizedSpatializationEnabledChangeForAnyDevice<sup>26+</sup>
+
+offPersonalizedSpatializationEnabledChangeForAnyDevice(callback?: Callback\<AudioPersonalizedSpatialEnabledChangeForAnyDevice\>): void
+
+取消监听个性化空间音频开关状态变化事件。
+
+**系统接口：** 该接口为系统接口。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Spatialization
+
+**参数：**
+
+| 参数名   | 类型                                                | 必填 | 说明                                       |
+| -------- | --------------------------------------------------- | ---- | ------------------------------------------ |
+| callback | Callback\<[AudioPersonalizedSpatialEnabledChangeForAnyDevice](#audiopersonalizedspatialenabledchangeforanydevice26)\> | 否   | 回调函数，返回设备信息和个性化空间音频开关状态。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 202     | Not system App.                             |
+
+**示例：**
+
+```ts
+import { audio } from '@kit.AudioKit';
+
+// 取消该事件的所有监听。
+audioSpatializationManager.offPersonalizedSpatializationEnabledChangeForAnyDevice();
+
+// 同一监听事件中，on方法和off方法传入callback参数一致，off方法取消对应on方法订阅的监听。
+let personalizedSpatializationEnabledChangeCallback = (audioPersonalizedSpatialEnabledChangeForAnyDevice: audio.AudioPersonalizedSpatialEnabledChangeForAnyDevice) => {
+  console.info(`deviceDescriptor: ${audioPersonalizedSpatialEnabledChangeForAnyDevice.deviceDescriptor}`);
+  console.info(`isPersonalizedSpatializationEnabled: ${audioPersonalizedSpatialEnabledChangeForAnyDevice.enabled}`);
+};
+
+audioSpatializationManager.onPersonalizedSpatializationEnabledChangeForAnyDevice(personalizedSpatializationEnabledChangeCallback);
+
+audioSpatializationManager.offPersonalizedSpatializationEnabledChangeForAnyDevice(personalizedSpatializationEnabledChangeCallback);
+```
+
+### downloadPersonalizedHRTF<sup>26+</sup>
+
+downloadPersonalizedHRTF(hrtfDescriptor: AudioHRTFAnonymousDescriptor): Promise&lt;void&gt;
+
+下发个性化头部相关传递函数（HRTF）参数文件。使用Promise异步回调。
+
+**需要权限：** ohos.permission.MANAGE_SYSTEM_AUDIO_EFFECTS
+
+**系统接口：** 该接口为系统接口。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Spatialization
+
+**参数：**
+
+| 参数名     | 类型                                                         | 必填 | 说明                 |
+| ---------- | ------------------------------------------------------------ | ---- | -------------------- |
+| hrtfDescriptor | [AudioHRTFAnonymousDescriptor](#audiohrtfanonymousdescriptor26)         | 是   | 个性化HRTF参数文件描述符。     |
+
+**返回值：**
+
+| 类型                  | 说明                         |
+| --------------------- | --------------------------- |
+| Promise&lt;void&gt;   | Promise对象。无返回结果的Promise对象。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 201     | Permission denied.                          |
+| 202     | Not system App.                             |
+| 801     | Capability not supported.                   |
+| 6800101 | Parameter verification failed, fd or length wrong. |
+| 6800105 | Time out when saving HRTF on disk.          |
+| 6800301 | System error, fail to save HRTF on disk.    |
+
+**示例：**
+
+```ts
+import { audio } from '@kit.AudioKit';
+import { fileIo } from '@kit.CoreFileKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let filePath: string = '/data/storage/el2/base/haps/entry/files/personalized_hrtf.bin';
+let file = fileIo.openSync(filePath, fileIo.OpenMode.READ_ONLY);
+let hrtfDescriptor: audio.AudioHRTFAnonymousDescriptor = {
+  fd: file.fd,
+  length: fileIo.statSync(filePath).size
+};
+
+audioSpatializationManager.downloadPersonalizedHRTF(hrtfDescriptor).then(() => {
+  console.info(`downloadPersonalizedHRTF success`);
+}).catch((err: BusinessError) => {
+  console.error(`Result ERROR: ${err}`);
+}).finally(() => {
+  fileIo.closeSync(file);
+});
+```
+
+## AudioPersonalizedSpatialEnabledChangeForAnyDevice<sup>26+</sup>
+
+个性化空间音频开关状态变化事件回调对象。
+
+**系统接口：** 此接口为系统接口。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Spatialization
+
+| 名称                          | 类型                       | 只读 | 可选 | 说明       |
+| ----------------------------- | -------------------------- | ---- | ---- | ---------- |
+| deviceDescriptor | [AudioDeviceDescriptor](arkts-apis-audio-i.md#audiodevicedescriptor)         | 否 | 否 | 音频设备描述信息。|
+| enabled | boolean        | 否 | 否 | 个性化空间音频是否开启。true为开启，false为关闭。|
+
+## AudioHRTFAnonymousDescriptor<sup>26+</sup>
+
+匿名个性化HRTF参数文件描述符，用于跨进程传递。
+
+**系统接口：** 此接口为系统接口。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Spatialization
+
+| 名称                          | 类型                       | 只读 | 可选 | 说明       |
+| ----------------------------- | -------------------------- | ---- | ---- | ---------- |
+| fd | number         | 否 | 否 | 个性化HRTF参数文件的文件描述符。|
+| length | number        | 否 | 否 | 个性化HRTF参数文件的数据总长度（单位：字节）。|
+
+
 ## AudioSpatialDeviceState<sup>11+</sup>
 
 空间化设备状态。

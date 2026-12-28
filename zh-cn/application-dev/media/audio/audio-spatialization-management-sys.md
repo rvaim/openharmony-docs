@@ -16,13 +16,13 @@ status: active
 
 空间音频管理主要包含空间音频相关状态和能力的查询、设置与监听。
 
-空间音频管理仅开放给系统级应用，主要包括空间音频相关状态（空间音频渲染的开启与关闭、自适应空间音频渲染的开启与关闭、头动跟踪的开启与关闭）的查询、设置与监听，空间音频相关能力（空间音频渲染能力、头动跟踪能力）的查询，空间化设备状态的更新，以及空间音频渲染场景类型的查询与设置。
+空间音频管理仅开放给系统级应用，主要包括空间音频相关状态（空间音频渲染的开启与关闭、自适应空间音频渲染的开启与关闭、头动跟踪的开启与关闭、个性化空间音频渲染的开启与关闭）的查询、设置与监听，空间音频相关能力（空间音频渲染能力、头动跟踪能力、个性化空间音频渲染能力）的查询，空间化设备状态的更新，空间音频渲染场景类型的查询与设置，以及个性化HRTF参数文件下发。
 
 其中，自适应空间音频渲染是由系统根据音频内容自动判断是否进行空间音频渲染的能力。开启后，空间音频渲染需要多声道内容才能生效，对单声道、双声道（立体声）内容不生效；关闭后，不影响空间音频渲染。
 
-对于播放音频类的系统级应用，开发者可以查询空间音频渲染与头动跟踪的开关状态，系统/指定设备是否支持空间音频渲染与头动跟踪能力，以及当前使用的空间音频渲染场景类型。
+对于播放音频类的系统级应用，开发者可以查询空间音频渲染、头动跟踪与个性化空间音频渲染的开关状态，系统/指定设备是否支持空间音频渲染、头动跟踪与个性化空间音频渲染能力，以及当前使用的空间音频渲染场景类型。
 
-对于空间音频控制类的系统级应用（比如空间音频UX等），开发者在查询上述状态和能力之外，还可以对空间音频渲染开关、自适应空间音频渲染开关、头动跟踪开关以及空间音频渲染场景类型进行设置，以及更新空间化设备的状态，指明特定空间化设备是否支持空间音频渲染和头动跟踪能力。
+对于空间音频控制类的系统级应用（比如空间音频UX等），开发者在查询上述状态和能力之外，还可以对空间音频渲染开关、自适应空间音频渲染开关、头动跟踪开关、个性化空间音频渲染开关以及空间音频渲染场景类型进行设置，以及更新空间化设备的状态，指明特定空间化设备是否支持空间音频渲染和头动跟踪能力。
 
 在使用此功能前，应用需要先申请权限`ohos.permission.MANAGE_SYSTEM_AUDIO_EFFECTS`，申请方式请参考：[system_basic等级应用申请权限的方式](../../security/AccessToken/determine-application-mode.md#system_basic等级应用申请权限的方式)。
 
@@ -384,6 +384,146 @@ enabled：布尔值类型，用于控制指定设备的头动跟踪开关。入�
     let error = err as BusinessError;
     console.error(`ERROR: ${error}`);
   }
+  ```
+
+## 查询系统是否支持个性化空间音频渲染能力
+
+系统应用开发者可以通过[isPersonalizedSpatializationSupported](../../reference/apis-audio-kit/js-apis-audio-sys.md#isPersonalizedSpatializationSupported26)接口查询当前系统是否支持个性化空间音频渲染。
+
+  ```ts
+  import { BusinessError } from '@kit.BasicServicesKit';
+
+  try {
+    let isPersonalizedSupported: boolean = audioSpatializationManager.isPersonalizedSpatializationSupported();
+    console.info(`AudioSpatializationManager isPersonalizedSpatializationSupported: ${isPersonalizedSupported}`);
+  } catch (err) {
+    let error = err as BusinessError;
+    console.error(`ERROR: ${error.code} ${error.message}`);
+  }
+  ```
+
+## 查询指定设备的个性化空间音频开关状态
+
+系统应用开发者可以通过[isPersonalizedSpatializationEnabled](../../reference/apis-audio-kit/js-apis-audio-sys.md#isPersonalizedSpatializationEnabled26)接口查询指定设备的个性化空间音频开关状态。该接口需要传入AudioDeviceDescriptor指定音频设备，返回值为true表示个性化空间音频已开启，false表示关闭。该状态仅为开关状态，实际生效还需依赖空间音频渲染开关的打开以及设备是否支持个性化空间音频。
+
+  ```ts
+  import { audio } from '@kit.AudioKit';
+  import { BusinessError } from '@kit.BasicServicesKit';
+
+  let deviceDescriptor: audio.AudioDeviceDescriptor = {
+    deviceRole : audio.DeviceRole.OUTPUT_DEVICE,
+    deviceType : audio.DeviceType.BLUETOOTH_A2DP,
+    id : 1,
+    name : "",
+    address : "123",
+    sampleRates : [44100],
+    channelCounts : [2],
+    channelMasks : [0],
+    networkId : audio.LOCAL_NETWORK_ID,
+    interruptGroupId : 1,
+    volumeGroupId : 1,
+    displayName : ""
+  };
+
+  try {
+    let isPersonalizedEnabled: boolean = audioSpatializationManager.isPersonalizedSpatializationEnabled(deviceDescriptor);
+    console.info(`AudioSpatializationManager isPersonalizedSpatializationEnabled: ${isPersonalizedEnabled}`);
+  } catch (err) {
+    let error = err as BusinessError;
+    console.error(`ERROR: ${error.code} ${error.message}`);
+  }
+  ```
+
+
+## 开启/关闭指定设备的个性化空间音频
+
+系统应用开发者可以通过[setPersonalizedSpatializationEnabled](../../reference/apis-audio-kit/js-apis-audio-sys.md#setPersonalizedSpatializationEnabled26)接口开启或关闭指定设备的个性化空间音频效果。
+
+在使用此功能前，应用需要先申请权限ohos.permission.MANAGE_SYSTEM_AUDIO_EFFECTS，申请方式请参考：[申请应用权限](../../security/AccessToken/determine-application-mode.md#system_basic等级应用申请权限的方式)。
+
+参数selectedAudioDevice用于指定音频设备，建议通过音频框架接口获取当前发声设备或已连接设备的AudioDeviceDescriptor。
+
+参数enable为true表示开启个性化空间音频，false表示关闭。开启个性化空间音频前，需确保系统和该设备都支持个性化空间音频，且设备的空间音频渲染开关已打开，个性化HRTF文件已下发。
+
+  ```ts
+  import { audio } from '@kit.AudioKit';
+  import { BusinessError } from '@kit.BasicServicesKit';
+
+  let deviceDescriptor: audio.AudioDeviceDescriptor = {
+    deviceRole : audio.DeviceRole.OUTPUT_DEVICE,
+    deviceType : audio.DeviceType.BLUETOOTH_A2DP,
+    id : 1,
+    name : "",
+    address : "123",
+    sampleRates : [44100],
+    channelCounts : [2],
+    channelMasks : [0],
+    networkId : audio.LOCAL_NETWORK_ID,
+    interruptGroupId : 1,
+    volumeGroupId : 1,
+    displayName : ""
+  };
+  let enable: boolean = true;
+
+  audioSpatializationManager.setPersonalizedSpatializationEnabled(deviceDescriptor, enable).then(() => {
+    console.info(`setPersonalizedSpatializationEnabled success`);
+  }).catch((err: BusinessError) => {
+    console.error(`Result ERROR: ${err.code} ${err.message}`);
+  });
+  ```
+
+## 订阅个性化空间音频开关状态变化事件
+
+系统应用开发者可以通过[onPersonalizedSpatializationEnabledChangeForAnyDevice](../../reference/apis-audio-kit/js-apis-audio-sys.md#onPersonalizedSpatializationEnabledChangeForAnyDevice26)接口订阅个性化空间音频开关状态变化事件。当通过setPersonalizedSpatializationEnabled成功改变任一设备的个性化空间音频开关时，回调会被触发。回调参数为AudioPersonalizedSpatialEnabledChangeForAnyDevice，其中包含deviceDescriptor和enabled属性，其中deviceDescriptor为被改变设备的描述信息，enabled为true表示个性化空间音频被开启，false表示个性化空间音频被关闭。
+
+  ```ts
+  import { audio } from '@kit.AudioKit';
+
+  audioSpatializationManager.onPersonalizedSpatializationEnabledChangeForAnyDevice(
+    (changeInfo: audio.AudioPersonalizedSpatialEnabledChangeForAnyDevice) => {
+      console.info(`deviceDescriptor: ${changeInfo.deviceDescriptor}`);
+      console.info(`isPersonalizedSpatializationEnabled: ${changeInfo.enabled}`);
+    }
+  );
+  ```
+
+## 取消订阅个性化空间音频开关状态变化事件
+
+系统应用开发者可以通过[offPersonalizedSpatializationEnabledChangeForAnyDevice](../../reference/apis-audio-kit/js-apis-audio-sys.md#offPersonalizedSpatializationEnabledChangeForAnyDevice26)接口取消订阅个性化空间音频开关状态变化事件。传入与订阅时相同的回调函数可取消特定回调。
+
+  ```ts
+  import { audio } from '@kit.AudioKit';
+
+  audioSpatializationManager.offPersonalizedSpatializationEnabledChangeForAnyDevice(callback);
+  ```
+
+## 下发个性化HRTF参数文件
+
+系统应用开发者可以通过[downloadPersonalizedHRTF](../../reference/apis-audio-kit/js-apis-audio-sys.md#downloadPersonalizedHRTF26)接口下发个性化头部相关传递函数（HRTF）参数文件，该文件用于提升个性化空间音频的渲染效果。
+
+在使用此功能前，应用需要先申请权限ohos.permission.MANAGE_SYSTEM_AUDIO_EFFECTS，申请方式请参考：[申请应用权限](../../security/AccessToken/determine-application-mode.md#system_basic等级应用申请权限的方式)。
+
+接口参数[AudioHRTFAnonymousDescriptor](../../reference/apis-audio-kit/js-apis-audio-sys.md#AudioHRTFAnonymousDescriptor26)需包含待下发文件的匿名文件描述符（fd）和文件字节长度（length）。
+
+  ```ts
+  import { audio } from '@kit.AudioKit';
+  import { fileIo } from '@kit.CoreFileKit';
+  import { BusinessError } from '@kit.BasicServicesKit';
+
+  let filePath: string = '/data/storage/el2/base/haps/entry/files/personalized_hrtf.bin';
+  let file = fileIo.openSync(filePath, fileIo.OpenMode.READ_ONLY);
+  let hrtfDescriptor: audio.AudioHRTFAnonymousDescriptor = {
+    fd: file.fd,
+    length: fileIo.statSync(filePath).size
+  };
+
+  audioSpatializationManager.downloadPersonalizedHRTF(hrtfDescriptor).then(() => {
+    console.info(`downloadPersonalizedHRTF success`);
+  }).catch((err: BusinessError) => {
+    console.error(`Result ERROR: ${err.code} ${err.message}`);
+  }).finally(() => {
+    fileIo.closeSync(file);
+  });
   ```
 
 ## 查询指定设备的自适应空间音频渲染效果开关状态
