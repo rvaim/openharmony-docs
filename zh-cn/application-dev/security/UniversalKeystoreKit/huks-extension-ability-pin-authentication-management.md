@@ -208,7 +208,7 @@ async function clearUkeyPinAuthState(resourceId: string): Promise<void> {
 <!--Del-->
 ## PIN码认证
 
-从API版本22开始，应用在用户输入PIN码后，可调用对应接口完成PIN码认证。在发起PIN码认证流程前，调用方需要先获取密钥管理扩展中的公钥用于加密用户输入的PIN码。调用[getProperty()](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptogetproperty)接口并传入SKF_ExportPublicKey作为propertyId。
+从API版本22开始，应用在用户输入PIN码后，可调用对应接口完成PIN码认证。在发起PIN码认证流程前，调用方需要先获取密钥管理扩展中的公钥用于加密用户输入的PIN码。调用[getProperty()](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptogetproperty)接口并传入SKF_ExportPublicKey作为propertyId。SKF_ExportPublicKey是密钥管理扩展需实现的属性，用于导出PIN码加密公钥，返回格式及实现要求参见[调用onGetProperty获取资源信息](huks-extension-ability-support-dev.md#调用ongetproperty获取资源信息)。
 
 ### 开发步骤
 
@@ -261,7 +261,7 @@ async function authUkeyPin(): Promise<void> {
         console.error(`promise: getProperty failed, errCode: ${error.code}, errMsg: ${error.message}`);
       });
 
-    /* 3.使用公钥加密PIN码，构造参数 */
+    /* 3.构造PIN码参数（示例中仅将PIN码转换为Uint8Array，实际使用时需使用公钥加密） */
     const pin = '123456';
     const encryptedPin = stringToUint8Array(pin);
     const extProperties: Array<huksExternalCrypto.HuksExternalCryptoParam> = [

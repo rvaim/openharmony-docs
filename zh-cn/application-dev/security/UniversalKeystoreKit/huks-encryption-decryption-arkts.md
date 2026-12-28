@@ -609,7 +609,7 @@ async function generateAesKey() {
 async function encryptData() {
   /*
    * 模拟加密场景
-   * 1. 获取密钥别名
+   * 1. 确定密钥别名
    */
   /*
    * 2. 获取待加密的数据
@@ -646,7 +646,7 @@ async function encryptData() {
 async function decryptData() {
   /*
    * 模拟解密场景
-   * 1. 获取密钥别名
+   * 1. 确定密钥别名
    */
   /*
    * 2. 获取待解密的密文
@@ -682,7 +682,7 @@ async function decryptData() {
 async function deleteKey() {
   /*
    * 模拟删除密钥场景
-   * 1. 获取密钥别名
+   * 1. 确定密钥别名
    */
   let emptyOptions: huks.HuksOptions = {
     properties: []

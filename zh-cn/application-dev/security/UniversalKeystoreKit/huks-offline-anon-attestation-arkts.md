@@ -7,7 +7,7 @@
 <!--Tester: @wxy1234564846-->
 <!--Adviser: @zengyawen-->
 
-从API版本26.0.0开始，HUKS支持离线匿名密钥证明。该接口用于在无网络环境下证明密钥的合法性，与在线匿名密钥证明相比，在离线证书有效期内不需要网络连接，推荐优先使用离线匿名密钥证明。离线证书由三级CA颁发，有效期为1个月。
+从API版本26.0.0开始，HUKS支持离线匿名密钥证明。与在线匿名密钥证明相比，在离线证书有效期内不需要网络连接，推荐优先使用离线匿名密钥证明。离线证书由三级CA颁发，有效期为1个月，过期后需要联网调用该接口更新离线证书。
 
 > **说明：**
 >
@@ -68,7 +68,7 @@ let gKeyParam: Array<huks.HuksParam> = [
   {
     tag: huks.HuksTag.HUKS_TAG_DIGEST,
     value: huks.HuksKeyDigest.HUKS_DIGEST_SHA256
-  }
+  },
 ]
 
 let gKeyOption: huks.HuksOptions = { properties: gKeyParam };

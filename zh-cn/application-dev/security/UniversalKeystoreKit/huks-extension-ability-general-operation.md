@@ -495,8 +495,8 @@ getErrorInfo()接口返回值类型为[HuksExternalErrorInfo](../../reference/ap
 > 
 > 1. 此接口仅返回密钥管理扩展的详细错误信息，HUKS内部错误通过接口异常抛出。
 > 2. 当密钥管理扩展未返回详细错误信息时（errno为0），errorDesc为空字符串，开发者应通过接口异常的错误码判断错误原因。
-> 3. 建议在操作失败后立即调用getErrorInfo()获取详细错误信息。errno非0时，表示扩展返回了错误信息，开发者应优先使用errno定位问题。
-> 4. 错误信息覆盖范围：authUkeyPin()、getUkeyPinAuthState()、getProperty()、setProperty()、openResource()、closeResource()、clearUkeyPinAuthState()、getResourceId()等接口。
+> 3. 建议在操作失败后立即调用getErrorInfo获取详细错误信息。errno非0时，表示扩展返回了错误信息，开发者应优先使用errno定位问题。
+> 4. 错误信息覆盖范围：<!--Del-->authUkeyPin、<!--DelEnd-->getUkeyPinAuthState、getProperty、setProperty、openResource、closeResource、clearUkeyPinAuthState、getResourceId等接口。
 
 ### 开发步骤
 
