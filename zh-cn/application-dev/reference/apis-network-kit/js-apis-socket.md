@@ -185,30 +185,30 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 let udp: socket.UDPSocket = socket.constructUDPSocketInstance();
 let bindAddr: socket.NetAddress = {
-    address: '192.168.xx.xxx',  // 本端地址
-    port: 1234
+  address: '192.168.xx.xxx',  // 本端地址
+  port: 1234
 }
 udp.bind(bindAddr, (err: BusinessError) => {
+  if (err) {
+    console.error('bind fail');
+    return;
+  }
+  console.info('bind success');
+  let netAddress: socket.NetAddress = {
+    address: '192.168.xx.xxx',  // 对端地址
+    port: 8080
+  }
+  let sendOptions: socket.UDPSendOptions = {
+    data: 'Hello, server!',
+    address: netAddress
+  }
+  udp.send(sendOptions, (err: BusinessError) => {
     if (err) {
-        console.error('bind fail');
-        return;
+      console.error('send fail');
+      return;
     }
-    console.info('bind success');
-    let netAddress: socket.NetAddress = {
-        address: '192.168.xx.xxx',  // 对端地址
-        port: 8080
-    }
-    let sendOptions: socket.UDPSendOptions = {
-        data: 'Hello, server!',
-        address: netAddress
-    }
-    udp.send(sendOptions, (err: BusinessError) => {
-        if (err) {
-            console.error('send fail');
-            return;
-        }
-        console.info('send success');
-    });
+    console.info('send success');
+  });
 });
 ```
 
@@ -1421,23 +1421,23 @@ import { socket } from '@kit.NetworkKit';
 
 let multicast: socket.MulticastSocket = socket.constructMulticastSocketInstance();
 let addr: socket.NetAddress = {
-    address: '239.255.0.1',
-    port: 8080
+  address: '239.255.0.1',
+  port: 8080
 };
 multicast.addMembership(addr, (err: Object) => {
+  if (err) {
+    console.error('addMembership fail, err: ' + JSON.stringify(err));
+    return;
+  }
+  console.info('addMembership success');
+  let ttl = 8;
+  multicast.setMulticastTTL(ttl, (err: Object) => {
     if (err) {
-        console.error('addMembership fail, err: ' + JSON.stringify(err));
-        return;
+      console.error('set ttl fail, err: ' + JSON.stringify(err));
+      return;
     }
-    console.info('addMembership success');
-    let ttl = 8;
-    multicast.setMulticastTTL(ttl, (err: Object) => {
-        if (err) {
-            console.error('set ttl fail, err: ' + JSON.stringify(err));
-            return;
-        }
-        console.info('set ttl success');
-    });
+    console.info('set ttl success');
+  });
 });
 ```
 
@@ -1484,16 +1484,16 @@ import { socket } from '@kit.NetworkKit';
 
 let multicast: socket.MulticastSocket = socket.constructMulticastSocketInstance();
 let addr: socket.NetAddress = {
-    address: '239.255.0.1',
-    port: 8080
+  address: '239.255.0.1',
+  port: 8080
 };
 multicast.addMembership(addr).then(() => {
-    console.info('addMembership success');
-    return multicast.setMulticastTTL(8);
+  console.info('addMembership success');
+  return multicast.setMulticastTTL(8);
 }).then(() => {
-    console.info('set ttl success');
+  console.info('set ttl success');
 }).catch((err: Object) => {
-    console.error('setMulticastTTL fail, err: ' + JSON.stringify(err));
+  console.error('setMulticastTTL fail, err: ' + JSON.stringify(err));
 });
 ```
 
@@ -1533,22 +1533,22 @@ import { socket } from '@kit.NetworkKit';
 
 let multicast: socket.MulticastSocket = socket.constructMulticastSocketInstance();
 let addr: socket.NetAddress = {
-    address: '239.255.0.1',
-    port: 8080
+  address: '239.255.0.1',
+  port: 8080
 };
 multicast.addMembership(addr, (err: Object) => {
+  if (err) {
+    console.error('addMembership fail, err: ' + JSON.stringify(err));
+    return;
+  }
+  console.info('addMembership success');
+  multicast.getMulticastTTL((err: Object, value: Number) => {
     if (err) {
-        console.error('addMembership fail, err: ' + JSON.stringify(err));
-        return;
+      console.error('get ttl fail, err: ' + JSON.stringify(err));
+      return;
     }
-    console.info('addMembership success');
-    multicast.getMulticastTTL((err: Object, value: Number) => {
-        if (err) {
-            console.error('get ttl fail, err: ' + JSON.stringify(err));
-            return;
-        }
-        console.info('get ttl success, value: ' + JSON.stringify(value));
-    });
+    console.info('get ttl success, value: ' + JSON.stringify(value));
+  });
 });
 ```
 
@@ -1588,16 +1588,16 @@ import { socket } from '@kit.NetworkKit';
 
 let multicast: socket.MulticastSocket = socket.constructMulticastSocketInstance();
 let addr: socket.NetAddress = {
-    address: '239.255.0.1',
-    port: 8080
+  address: '239.255.0.1',
+  port: 8080
 };
 multicast.addMembership(addr).then(() => {
-    console.info('addMembership success');
-    return multicast.setMulticastTTL(8);
+  console.info('addMembership success');
+  return multicast.setMulticastTTL(8);
 }).then((value: Number) => {
-    console.info('ttl: ', JSON.stringify(value));
+  console.info('ttl: ', JSON.stringify(value));
 }).catch((err: Object) => {
-    console.error('setMulticastTTL fail, err: ' + JSON.stringify(err));
+  console.error('setMulticastTTL fail, err: ' + JSON.stringify(err));
 });
 ```
 
@@ -1637,22 +1637,22 @@ import { socket } from '@kit.NetworkKit';
 
 let multicast: socket.MulticastSocket = socket.constructMulticastSocketInstance();
 let addr: socket.NetAddress = {
-    address: '239.255.0.1',
-    port: 8080
+  address: '239.255.0.1',
+  port: 8080
 };
 multicast.addMembership(addr, (err: Object) => {
+  if (err) {
+    console.error('addMembership fail, err: ' + JSON.stringify(err));
+    return;
+  }
+  console.info('addMembership success');
+  multicast.setLoopbackMode(false, (err: Object) => {
     if (err) {
-        console.error('addMembership fail, err: ' + JSON.stringify(err));
-        return;
+      console.error('set loopback mode fail, err: ' + JSON.stringify(err));
+      return;
     }
-    console.info('addMembership success');
-    multicast.setLoopbackMode(false, (err: Object) => {
-        if (err) {
-            console.error('set loopback mode fail, err: ' + JSON.stringify(err));
-            return;
-        }
-        console.info('set loopback mode success');
-    });
+    console.info('set loopback mode success');
+  });
 });
 ```
 
@@ -1697,16 +1697,16 @@ import { socket } from '@kit.NetworkKit';
 
 let multicast: socket.MulticastSocket = socket.constructMulticastSocketInstance();
 let addr: socket.NetAddress = {
-    address: '239.255.0.1',
-    port: 8080
+  address: '239.255.0.1',
+  port: 8080
 };
 multicast.addMembership(addr).then(() => {
-    console.info('addMembership success');
-    return multicast.setLoopbackMode(false);
+  console.info('addMembership success');
+  return multicast.setLoopbackMode(false);
 }).then(() => {
-    console.info('set loopback mode success');
+  console.info('set loopback mode success');
 }).catch((err: Object) => {
-    console.error('setLoopbackMode fail, err: ' + JSON.stringify(err));
+  console.error('setLoopbackMode fail, err: ' + JSON.stringify(err));
 });
 ```
 
@@ -1745,22 +1745,22 @@ import { socket } from '@kit.NetworkKit';
 
 let multicast: socket.MulticastSocket = socket.constructMulticastSocketInstance();
 let addr: socket.NetAddress = {
-    address: '239.255.0.1',
-    port: 8080
+  address: '239.255.0.1',
+  port: 8080
 };
 multicast.addMembership(addr, (err: Object) => {
+  if (err) {
+    console.error('addMembership fail, err: ' + JSON.stringify(err));
+    return;
+  }
+  console.info('addMembership success');
+  multicast.getLoopbackMode((err: Object, value: Boolean) => {
     if (err) {
-        console.error('addMembership fail, err: ' + JSON.stringify(err));
-        return;
+      console.error('get loopback mode fail, err: ' + JSON.stringify(err));
+      return;
     }
-    console.info('addMembership success');
-    multicast.getLoopbackMode((err: Object, value: Boolean) => {
-        if (err) {
-            console.error('get loopback mode fail, err: ' + JSON.stringify(err));
-            return;
-        }
-        console.info('get loopback mode success, value: ' + JSON.stringify(value));
-    });
+    console.info('get loopback mode success, value: ' + JSON.stringify(value));
+  });
 });
 ```
 
@@ -1799,16 +1799,16 @@ import { socket } from '@kit.NetworkKit';
 
 let multicast: socket.MulticastSocket = socket.constructMulticastSocketInstance();
 let addr: socket.NetAddress = {
-    address: '239.255.0.1',
-    port: 8080
+  address: '239.255.0.1',
+  port: 8080
 };
 multicast.addMembership(addr).then(() => {
-    console.info('addMembership success');
-    return multicast.getLoopbackMode();
+  console.info('addMembership success');
+  return multicast.getLoopbackMode();
 }).then((value: Boolean) => {
-    console.info('loopback mode: ', JSON.stringify(value));
+  console.info('loopback mode: ', JSON.stringify(value));
 }).catch((err: Object) => {
-    console.error('getLoopbackMode fail, err: ' + JSON.stringify(err));
+  console.error('getLoopbackMode fail, err: ' + JSON.stringify(err));
 });
 ```
 
@@ -2637,25 +2637,25 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 let tcp: socket.TCPSocket = socket.constructTCPSocketInstance();
 let bindAddr: socket.NetAddress = {
-    address: '192.168.xx.xxx',
-    // 绑定指定网络接口
+  address: '192.168.xx.xxx',
+  // 绑定指定网络接口
 }
 tcp.bind(bindAddr)
 let netAddress: socket.NetAddress = {
-    address: '192.168.xx.xxx',
-    port: 8080
+  address: '192.168.xx.xxx',
+  port: 8080
 }
 let tcpconnectoptions: socket.TCPConnectOptions = {
-    address: netAddress,
-    timeout: 6000
+  address: netAddress,
+  timeout: 6000
 }
 tcp.connect(tcpconnectoptions)
 tcp.getSocketFd((err: BusinessError, data: number) => {
-    if (err) {
-        console.error("getSocketFd failed: " + err);
-        return;
-    }
-    console.info("socketFd: " + data);
+  if (err) {
+    console.error("getSocketFd failed: " + err);
+    return;
+  }
+  console.info("socketFd: " + data);
 })
 ```
 ### getSocketFd<sup>10+</sup>
@@ -3635,18 +3635,18 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 let tcpServer: socket.TCPSocketServer = socket.constructTCPSocketServerInstance();
 let listenAddr: socket.NetAddress = {
-    address: '192.168.xx.xxx',
-    port: 8080,
-    family: 1
+  address: '192.168.xx.xxx',
+  port: 8080,
+  family: 1
 }
 tcpServer.listen(listenAddr).then(() => {
-    tcpServer.getLocalAddress().then((localAddress: socket.NetAddress) => {
-        console.info("SUCCESS! Address:" + JSON.stringify(localAddress));
-    }).catch((err: BusinessError) => {
-        console.error("FAILED! Error:" + JSON.stringify(err));
-    })
+  tcpServer.getLocalAddress().then((localAddress: socket.NetAddress) => {
+    console.info("SUCCESS! Address:" + JSON.stringify(localAddress));
+  }).catch((err: BusinessError) => {
+    console.error("FAILED! Error:" + JSON.stringify(err));
+  })
 }).catch((err: BusinessError) => {
-    console.error('listen fail');
+  console.error('listen fail');
 });
 ```
 
@@ -5106,17 +5106,17 @@ let client: socket.LocalSocket = socket.constructLocalSocketInstance();
 let context: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
 let sandboxPath: string = context.filesDir + '/testSocket';
 let address: socket.LocalAddress = {
-    address: sandboxPath
+  address: sandboxPath
 }
 client.bind(address).then(() => {
-    console.info('bind success');
-    client.getLocalAddress().then((localPath: string) => {
-        console.info("SUCCESS " + JSON.stringify(localPath));
-    }).catch((err: BusinessError) => {
-        console.error("FAIL " + JSON.stringify(err));
-    })
+  console.info('bind success');
+  client.getLocalAddress().then((localPath: string) => {
+    console.info("SUCCESS " + JSON.stringify(localPath));
+  }).catch((err: BusinessError) => {
+    console.error("FAIL " + JSON.stringify(err));
+  })
 }).catch((err: Object) => {
-    console.error('failed to bind: ' + JSON.stringify(err));
+  console.error('failed to bind: ' + JSON.stringify(err));
 })
 ```
 
@@ -6032,18 +6032,18 @@ let server: socket.LocalSocketServer = socket.constructLocalSocketServerInstance
 let context: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
 let sandboxPath: string = context.filesDir + '/testSocket';
 let addr: socket.LocalAddress = {
-    address: sandboxPath
+  address: sandboxPath
 }
 server.on('connect', (connection: socket.LocalSocketConnection) => {
-    console.info("connection clientId: " + connection.clientId);
-    // 逻辑处理
-    server.close(); // 停止监听
-    connection.close(); // 关闭当前连接
+  console.info("connection clientId: " + connection.clientId);
+  // 逻辑处理
+  server.close(); // 停止监听
+  connection.close(); // 关闭当前连接
 });
 server.listen(addr).then(() => {
-    console.info('listen success');
+  console.info('listen success');
 }).catch((err: BusinessError) => {
-    console.error('listen fail: ' + err.code);
+  console.error('listen fail: ' + err.code);
 });
 ```
 
