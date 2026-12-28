@@ -357,8 +357,8 @@ stop(callback: AsyncCallback&lt;void&gt;): void
 | 错误码ID                     | 错误信息        |
 | ---------------------------- | ---------- |
 | 401 | The input parameter is invalid. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
-| 22400001 | Cloud status not ready. |
 | 13600001  | IPC error. |
+| 22400001 | Cloud status not ready. |
 
 **示例：**
 
