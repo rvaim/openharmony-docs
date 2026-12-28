@@ -1790,7 +1790,7 @@ getImageSourceSupportedFormats(): string[]
 **示例：**
 
 ```ts
-async function GetImageSourceSupportedFormats() {
+async function getImageSourceSupportedFormats() {
     let formats = image.getImageSourceSupportedFormats();
     console.info('formats:', formats);
 }
