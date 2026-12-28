@@ -941,7 +941,7 @@ predicates.lessThanOrEqualTo("AGE", 20)
 
 orderByAsc(field: string): RdbPredicates
 
-配置谓词以匹配其值按升序排序的列。该方法等同于SQL语句中的"ORDER BY"。
+配置谓词，使查询结果按指定列升序排序。该方法等同于SQL语句中的"ORDER BY"。
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -968,7 +968,7 @@ predicates.orderByAsc("NAME")
 
 orderByDesc(field: string): RdbPredicates
 
-配置谓词以匹配其值按降序排序的列。该方法等同于SQL语句中的"ORDER BY"。
+配置谓词，使查询结果按指定列降序排序。该方法等同于SQL语句中的"ORDER BY"。
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -1867,7 +1867,6 @@ const valueBucket: ValuesBucket = {
   key4: value4,
 };
 
-const STORE_CONFIG = { name: "RdbTest.db"}
 data_rdb.getRdbStore(this,context, "RdbTest.db", 1, async (err: BusinessError, rdbStore) => {
   try {
     rdbStore.beginTransaction()
@@ -1959,7 +1958,7 @@ obtainDistributedTableName(device: string, table: string, callback: AsyncCallbac
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| device | string | 是 | 远程设备ID 。 |
+| device | string | 是 | 远程设备ID。 |
 | table | string | 是 | 远程设备的本地表名。 |
 | callback | AsyncCallback&lt;string&gt; | 是 | 回调函数。当操作成功，err为undefined，data为远程设备的分布式表名；否则为错误对象。 |
 

@@ -28,7 +28,7 @@ import { sendableRelationalStore } from '@kit.ArkData';
 
 toSendableValuesBucket(valuesBucket: NonSendableBucket): ValuesBucket
 
-将不能用于跨线程传递的键值对数据，转换为可用于跨线程传递的键值对数据。
+将不可跨线程传递的键值对数据，转换为可跨线程传递的键值对数据。
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -75,12 +75,12 @@ const asset2: sendableRelationalStore.NonSendableAsset = {
 const u8 = new Uint8Array([1, 2, 3]);
 const valuesBucket: sendableRelationalStore.NonSendableBucket = {
   age: 18,
-  name: "hangman",
+  name: 'hangman',
   salary: 100.5,
   passed: true,
   data1: asset1,
   blobType: u8,
-  bigValue: BigInt("15822401018187971961171"),
+  bigValue: BigInt('15822401018187971961171'),
   data2: [asset1, asset2]
 };
 
@@ -139,12 +139,12 @@ const u8 = new Uint8Array([1, 2, 3]);
 
 const sendableValuesBucket = sendableRelationalStore.toSendableValuesBucket({
   age: 18,
-  name: "hangman",
+  name: 'hangman',
   salary: 100.5,
   passed: true,
   data1: asset1,
   blobType: u8,
-  bigValue: BigInt("15822401018187971961171"),
+  bigValue: BigInt('15822401018187971961171'),
   data2: [asset1, asset2]
 });
 const nonSendableBucket = sendableRelationalStore.fromSendableValuesBucket(sendableValuesBucket);
@@ -271,8 +271,8 @@ fromSendableValues(values: collections.Array\<ValueType>): NonSendableValues
 import { sendableRelationalStore } from '@kit.ArkData';
 import { collections } from '@kit.ArkTS';
 const array = new collections.Array<sendableRelationalStore.ValueType>();
-array.push("a");
-array.push("b");
+array.push('a');
+array.push('b');
 array.push(1);
 array.push(2);
 const values = sendableRelationalStore.fromSendableValues(array);
@@ -313,7 +313,7 @@ import { relationalStore, sendableRelationalStore } from '@kit.ArkData';
 const array: relationalStore.ValueType[] = [];
 array.push(1);
 array.push(2);
-array.push("aaaaaa")
+array.push('aaaaaa');
 const values = sendableRelationalStore.toSendableValues(array);
 ```
 
@@ -328,7 +328,7 @@ const values = sendableRelationalStore.toSendableValues(array);
 | name       | string | 否   | 否   | 资产的名称。                       |
 | uri        | string | 否   | 否   | 资产的uri，在系统里的绝对路径。    |
 | path       | string | 否   | 否   | 资产在应用沙箱里的路径。           |
-| createTime | string | 否   | 否   | 资产被创建出来的时间。             |
+| createTime | string | 否   | 否   | 资产的创建时间。                   |
 | modifyTime | string | 否   | 否   | 资产最后一次被修改的时间。         |
 | size       | string | 否   | 否   | 资产占用空间的大小。               |
 | status     | number | 否   | 是   | 资产的状态，取值与[relationalStore.AssetStatus](arkts-apis-data-relationalStore-e.md#assetstatus10)枚举值保持一致，默认值为relationalStore.AssetStatus.ASSET_NORMAL。|
@@ -364,7 +364,7 @@ type ValueType = null | number | string | boolean | collections.Uint8Array | Ass
 | [Asset](#asset)  | 表示值类型为附件Asset。<br/>当字段类型是Asset时，在创建表的SQL语句中，类型应当为：ASSET。             |
 | [Assets](#assets) | 表示值类型为附件数据集合Assets。<br/>当字段类型是Assets时，在创建表的SQL语句中，类型应当为：ASSETS。 |
 | [collections.Float32Array](../apis-arkts/arkts-apis-arkts-collections-Float32Array.md) | 表示值类型为浮点数组。<br/>当字段类型是collections.Float32Array时，在创建表的SQL语句中，类型应当为：floatvector(128)。 |
-| bigint | 表示值类型为任意长度的整数。<br/>当字段类型是bigint时，在创建表的SQL语句中，类型应当为：UNLIMITED INT，详见[通过关系型数据库实现数据持久化](../../database/data-persistence-by-rdb-store.md)。<br/>**说明：** <br>bigint类型字段不能比较大小，不适用以下谓词操作：between、notBetween、greaterThan、lessThan、greaterThanOrEqualTo、lessThanOrEqualTo、orderByAsc、orderByDesc。<br/>bigint类型字段的数据写入时，需通过BigInt()方法或在数据尾部添加'n'的方式明确为bigint类型，如'let data = BigInt(1234)'或'let data = 1234n'。<br/>bigint字段如果写入number类型的数据，则查询该数据的返回类型为number，而非bigint。 |
+| bigint | 表示值类型为任意长度的整数。<br/>当字段类型是bigint时，在创建表的SQL语句中，类型应当为：UNLIMITED INT，详见[通过关系型数据库实现数据持久化](../../database/data-persistence-by-rdb-store.md)。<br/>**说明：** <br/>bigint类型字段不能比较大小，不适用以下谓词操作：between、notBetween、greaterThan、lessThan、greaterThanOrEqualTo、lessThanOrEqualTo、orderByAsc、orderByDesc。<br/>bigint类型字段的数据写入时，需通过BigInt()方法或在数据尾部添加'n'的方式明确为bigint类型，如'let data = BigInt(1234)'或'let data = 1234n'。<br/>bigint字段如果写入number类型的数据，则查询该数据的返回类型为number，而非bigint。 |
 
 ## ValuesBucket
 
@@ -428,24 +428,24 @@ import { taskpool } from '@kit.ArkTS';
 @Concurrent
 async function insert(context: Context, dataItem: sendableRelationalStore.ValuesBucket) {
   const CONFIG: relationalStore.StoreConfig = {
-    name: "Store.db",
+    name: 'Store.db',
     securityLevel: relationalStore.SecurityLevel.S3,
   };
 
   let store = await relationalStore.getRdbStore(context, CONFIG);
   console.info(`Get store successfully!`);
 
-  const CREATE_TABLE_SQL = "CREATE TABLE IF NOT EXISTS test (" +
-    "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
-    "name TEXT NOT NULL, " +
-    "age INTEGER, " +
-    "salary REAL, " +
-    "blobType BLOB)";
+  const CREATE_TABLE_SQL = 'CREATE TABLE IF NOT EXISTS test (' +
+    'id INTEGER PRIMARY KEY AUTOINCREMENT, ' +
+    'name TEXT NOT NULL, ' +
+    'age INTEGER, ' +
+    'salary REAL, ' +
+    'blobType BLOB)';
   await store.executeSql(CREATE_TABLE_SQL);
   console.info(`Create table test successfully!`);
 
   // 数据插入
-  const rowId = store.insertSync("test", dataItem);
+  const rowId = store.insertSync('test', dataItem);
   await store.close();
   return rowId;
 }
@@ -453,7 +453,7 @@ async function insert(context: Context, dataItem: sendableRelationalStore.Values
 @Concurrent
 async function queryByName(context: Context, name: string) {
   const CONFIG: relationalStore.StoreConfig = {
-    name: "Store.db",
+    name: 'Store.db',
     securityLevel: relationalStore.SecurityLevel.S3,
   };
 
@@ -461,8 +461,8 @@ async function queryByName(context: Context, name: string) {
   let store = await relationalStore.getRdbStore(context, CONFIG);
   console.info(`Get store successfully!`);
 
-  const predicates = new relationalStore.RdbPredicates("test");
-  predicates.equalTo("name", name);
+  const predicates = new relationalStore.RdbPredicates('test');
+  predicates.equalTo('name', name);
 
   const resultSet = await store.query(predicates);
   if (resultSet.rowCount > 0 && resultSet.goToFirstRow()) {
@@ -494,22 +494,22 @@ struct Index {
           let context: Context = this.getUIContext().getHostContext() as Context;
 
           const item: relationalStore.ValuesBucket = {
-            name: "zhangsan",
+            name: 'zhangsan',
             age: 20,
             salary: 5000
-          }
+          };
           // 调用toSendableValuesBucket转换数据，用于跨线程传递。
           const sendableItem = sendableRelationalStore.toSendableValuesBucket(item);
           const insertRowId = await taskpool.execute(insert, context, sendableItem) as number;
           console.info(`Insert data success, row id is: ${insertRowId}`);
 
-          const rowData = await taskpool.execute(queryByName, context, "zhangsan");
+          const rowData = await taskpool.execute(queryByName, context, 'zhangsan');
           if (rowData) {
             const row =
               sendableRelationalStore.fromSendableValuesBucket(rowData as sendableRelationalStore.ValuesBucket);
             console.info(`Query success, name is ${row['name']}, age is ${row['age']}.`);
           } else {
-            console.error(`Query failed.`)
+            console.error(`Query failed.`);
           }
         })
     }

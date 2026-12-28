@@ -24,12 +24,12 @@
 
 ```ts
 import dataRdb from '@ohos.data.rdb';
-let predicates = new dataRdb.RdbPredicates("EMPLOYEE");
+let predicates = new dataRdb.RdbPredicates('EMPLOYEE');
 predicates.equalTo("AGE", 18);
 let promise = rdbStore.query(predicates, ["ID", "NAME", "AGE", "SALARY", "CODES"]);
 promise.then((resultSet) => {
-  console.info("resultSet columnNames:" + resultSet.columnNames);
-  console.info("resultSet columnCount:" + resultSet.columnCount);
+  console.info('resultSet columnNames:' + resultSet.columnNames);
+  console.info('resultSet columnCount:' + resultSet.columnCount);
   resultSet.close();
 });
 ```
@@ -68,7 +68,7 @@ getColumnIndex(columnName: string): number
 
   | 类型 | 说明 |
   | -------- | -------- |
-  | number | 返回指定列的索引。 |
+  | number | 返回指定列的索引，若指定的列名不存在则返回 -1。 |
 
 **示例：**
 
@@ -94,7 +94,7 @@ getColumnName(columnIndex: number): string
 
   | 参数名 | 类型 | 必填 | 说明 |
   | -------- | -------- | -------- | -------- |
-  | columnIndex | number | 是 | 表示结果集中指定列的索引。 |
+  | columnIndex | number | 是 | 表示结果集中指定列的索引，从0开始。 |
 
 **返回值：**
 
@@ -112,7 +112,7 @@ const age = resultSet.getColumnName(2);
 
 ### goTo
 
-goTo(offset:number): boolean
+goTo(offset: number): boolean
 
 向前或向后移至结果集的指定行，相对于其当前位置偏移。
 
@@ -128,14 +128,14 @@ goTo(offset:number): boolean
 
   | 类型 | 说明 |
   | -------- | -------- |
-  | boolean | 如果成功移动结果集，则为true；否则返回false。 |
+  | boolean | 如果成功移动结果集，则为true；否则为false。 |
 
 **示例：**
 
 ```ts
-let predicatesgoto = new dataRdb.RdbPredicates("EMPLOYEE");
-let promisequerygoto = rdbStore.query(predicatesgoto, ["ID", "NAME", "AGE", "SALARY", "CODES"]);
-promisequerygoto.then((resultSet) => {
+let predicatesGoTo = new dataRdb.RdbPredicates("EMPLOYEE");
+let promiseQueryGoTo = rdbStore.query(predicatesGoTo, ["ID", "NAME", "AGE", "SALARY", "CODES"]);
+promiseQueryGoTo.then((resultSet) => {
   resultSet.goTo(1);
   resultSet.close();
 }).catch((err) => {
@@ -155,20 +155,20 @@ goToRow(position: number): boolean
 
   | 参数名 | 类型 | 必填 | 说明 |
   | -------- | -------- | -------- | -------- |
-  | position | number | 是 | 表示要移动到的指定位置。 |
+  | position | number | 是 | 表示要移动到的行索引，从0开始。 |
 
 **返回值：**
 
   | 类型 | 说明 |
   | -------- | -------- |
-  | boolean | 如果成功移动结果集，则为true；否则返回false。 |
+  | boolean | 如果成功移动结果集，则为true；否则为false。 |
 
 **示例：**
 
 ```ts
-let predicatesgotorow = new dataRdb.RdbPredicates("EMPLOYEE");
-let promisequerygotorow = rdbStore.query(predicatesgotorow, ["ID", "NAME", "AGE", "SALARY", "CODES"]);
-promisequerygotorow.then((resultSet) => {
+let predicatesGoToRow = new dataRdb.RdbPredicates("EMPLOYEE");
+let promiseQueryGoToRow = rdbStore.query(predicatesGoToRow, ["ID", "NAME", "AGE", "SALARY", "CODES"]);
+promiseQueryGoToRow.then((resultSet) => {
   resultSet.goToRow(5);
   resultSet.close();
 }).catch((err) => {
@@ -193,9 +193,9 @@ goToFirstRow(): boolean
 **示例：**
 
 ```ts
-let predicatesgoFirst = new dataRdb.RdbPredicates("EMPLOYEE");
-let promisequerygoFirst = rdbStore.query(predicatesgoFirst, ["ID", "NAME", "AGE", "SALARY", "CODES"]);
-promisequerygoFirst.then((resultSet) => {
+let predicatesGoFirst = new dataRdb.RdbPredicates("EMPLOYEE");
+let promiseQueryGoFirst = rdbStore.query(predicatesGoFirst, ["ID", "NAME", "AGE", "SALARY", "CODES"]);
+promiseQueryGoFirst.then((resultSet) => {
   resultSet.goToFirstRow();
   resultSet.close();
 }).catch((err) => {
@@ -220,9 +220,9 @@ goToLastRow(): boolean
 **示例：**
 
 ```ts
-let predicatesgoLast = new dataRdb.RdbPredicates("EMPLOYEE");
-let promisequerygoLast = rdbStore.query(predicatesgoLast, ["ID", "NAME", "AGE", "SALARY", "CODES"]);
-promisequerygoLast.then((resultSet) => {
+let predicatesGoLast = new dataRdb.RdbPredicates("EMPLOYEE");
+let promiseQueryGoLast = rdbStore.query(predicatesGoLast, ["ID", "NAME", "AGE", "SALARY", "CODES"]);
+promiseQueryGoLast.then((resultSet) => {
   resultSet.goToLastRow();
   resultSet.close();
 }).catch((err) => {
@@ -247,9 +247,9 @@ goToNextRow(): boolean
 **示例：**
 
 ```ts
-let predicatesgoNext = new dataRdb.RdbPredicates("EMPLOYEE");
-let promisequerygoNext = rdbStore.query(predicatesgoNext, ["ID", "NAME", "AGE", "SALARY", "CODES"]);
-promisequerygoNext.then((resultSet) => {
+let predicatesGoNext = new dataRdb.RdbPredicates("EMPLOYEE");
+let promiseQueryGoNext = rdbStore.query(predicatesGoNext, ["ID", "NAME", "AGE", "SALARY", "CODES"]);
+promiseQueryGoNext.then((resultSet) => {
   resultSet.goToNextRow();
   resultSet.close();
 }).catch((err) => {
@@ -274,9 +274,9 @@ goToPreviousRow(): boolean
 **示例：**
 
 ```ts
-let predicatesgoPrev = new dataRdb.RdbPredicates("EMPLOYEE");
-let promisequerygoPrev = rdbStore.query(predicatesgoPrev, ["ID", "NAME", "AGE", "SALARY", "CODES"]);
-promisequerygoPrev.then((resultSet) => {
+let predicatesGoPrev = new dataRdb.RdbPredicates("EMPLOYEE");
+let promiseQueryGoPrev = rdbStore.query(predicatesGoPrev, ["ID", "NAME", "AGE", "SALARY", "CODES"]);
+promiseQueryGoPrev.then((resultSet) => {
   resultSet.goToPreviousRow();
   resultSet.close();
 }).catch((err) => {
