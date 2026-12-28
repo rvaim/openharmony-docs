@@ -552,6 +552,7 @@ getDeviceIconInfo(filterOptions: DeviceIconInfoFilterOptions): Promise&lt;Device
 | 201 | Permission verification failed. The application does not have the permission required to call the API.                                            |
 | 202 | Permission verification failed. A non-system application calls a system API.                              |
 | 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter type; 3. Parameter verification failed; |
+| 11600101 | Failed to execute the function. |
 | 11600102 | Failed to obtain service.                                 |
 | 11600106 | Get data from cloud fail. |
 
@@ -738,6 +739,7 @@ setRemoteDeviceName(deviceId: string, deviceName: string): Promise&lt;number&gt;
 | 201 | Permission verification failed. The application does not have the permission required to call the API.                                            |
 | 202 | Permission verification failed. A non-system application calls a system API.                              |
 | 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter type; 3. Parameter verification failed; |
+| 11600101 | Failed to execute the function. |
 | 11600102 | Failed to obtain service.                                 |
 | 11600106 | Failed to get data from the cloud. |
 | 11600107 | A login account is required.  |
