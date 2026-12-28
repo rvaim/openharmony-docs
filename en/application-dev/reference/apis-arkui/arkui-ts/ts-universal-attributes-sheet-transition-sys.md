@@ -387,4 +387,4 @@ struct SheetTitleBarBlurExample {
 }
 ```
 
-<!--Del--> <!--DelEnd-->
+![zh-cn_sheet](figures/sheet12-blur.gif)

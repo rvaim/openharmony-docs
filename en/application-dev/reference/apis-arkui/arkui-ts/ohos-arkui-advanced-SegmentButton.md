@@ -1229,7 +1229,7 @@ struct Index {
 }
 ```
 
-<!--Del--> <!--DelEnd-->
+![](figures/segmentbutton-sample5.png)
 
 ### Example 6: Setting Custom Border Radius
 
@@ -1421,7 +1421,7 @@ struct Index {
 
 The illustration for this example shows the strong-gear effect on a high-computing-power device.
 
-<!--Del--> <!--DelEnd-->
+![segmentbutton-sample7](figures/segment-button-material.gif)
 
 ### Example 9: Listening for Changes to Properties in SegmentButtonOptions
 
@@ -1485,4 +1485,4 @@ struct Index {
 }
 ```
 
-<!--Del--> <!--DelEnd-->
+![segmentbutton-sample9](figures/segmentbutton-make-observed.gif)
