@@ -527,10 +527,6 @@ The local socket connection process on the server is as follows:
    // Subscribe to connect events of the LocalSocketServer object.
    server.on('connect', (connection: socket.LocalSocketConnection) => {
      // Subscribe to events of the LocalSocketConnection object.
-     connection.on('error', (err: Object) => {
-       hilog.error(0x0000, 'testTag', 'on error received');
-     });
-   
      connection.on('message', (value: socket.LocalSocketMessageInfo) => {
        const uintArray = new Uint8Array(value.message);
        let messageView = '';
@@ -858,7 +854,6 @@ The following uses two-way authentication as an example to describe how to upgra
    tlsSecureOption.cipherSuite = "AES256-SHA256";
 
    let tlsTwoWayConnectOption: socket.TLSConnectOptions = {} as socket.TLSConnectOptions;
-   tlsSecureOption.key = "xxxx";
    tlsTwoWayConnectOption.address = serverAddress;
    tlsTwoWayConnectOption.secureOptions = tlsSecureOption;
    tlsTwoWayConnectOption.ALPNProtocols = ["spdy/1", "http/1.1"];
