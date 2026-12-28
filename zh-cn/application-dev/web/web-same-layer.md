@@ -1415,7 +1415,7 @@ ArkWeb同层渲染场景下的私有属性`arkwebnativestyle`，仅在开启同�
 | object-fit:none | 纹理不拉伸，左顶角对齐。|
 
 - 应用侧代码：
-  <!-- @[texture_map_alignment](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/UseSameLayerRender/entry/src/main/ets/pages/TextureMapAlignment.ets) --> 
+  <!-- @[texture_map_alignment](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/UseSameLayerRender/entry/src/main/ets/pages/TextureMapAlignment.ets) -->  
   
   ``` TypeScript
   import { webview } from '@kit.ArkWeb';
@@ -1494,7 +1494,7 @@ ArkWeb同层渲染场景下的私有属性`arkwebnativestyle`，仅在开启同�
   @Component
   struct ImageComponent {
     @Prop params: Params;
-    private imageOne: Resource = $rawfile('demo.png');
+    private imageOne: Resource = $rawfile('demo.PNG');
     @State src: Resource = this.imageOne
     build() {
       Column(){
