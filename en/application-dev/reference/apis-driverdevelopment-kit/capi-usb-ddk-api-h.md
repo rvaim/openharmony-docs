@@ -404,7 +404,7 @@ Sends a pipe request based on the shared memory. This API returns the result syn
 
 | Name                                                         | Description |
 |-------------------------------------------------------------| -- |
-| const struct [UsbRequestPipe](capi-usbddk-usbrequestpipe.md) *pipe | Pipe information of the activation to be transferred. |
+| const struct [UsbRequestPipe](capi-usbddk-usbrequestpipe.md) *pipe | Pipe information of the data to be transferred. |
 | [DDK_Ashmem](capi-baseddk-ddk-ashmem.md) *ashmem            | Shared buffer, which can be obtained through [OH_DDK_CreateAshmem](capi-ddk-api-h.md#oh_ddk_createashmem). |
 
 **Returns:**
@@ -565,7 +565,7 @@ Creates a device buffer. To prevent resource leaks, call [OH_Usb_DestroyDeviceMe
 | -- | -- |
 | uint64_t deviceId | ID of the peripheral device. |
 | uint32_t size | Buffer size, in bytes. |
-| uint8_t **buffer | Activation buffer. The created buffer is returned to the caller through this parameter. |
+| uint8_t **buffer | Data buffer. The created buffer is returned to the caller through this parameter. |
  
 **Returns:**
  
@@ -616,18 +616,18 @@ Sends a pipe write request. This API works synchronously and is applicable to in
  
 | Name | Description |
 | -- | -- |
-| [struct UsbRequestPipe](capi-usbddk-usbrequestpipe.md) *pipe | Pipe used to transfer the activation. |
-| uint8_t *buffer | Activation buffer, that is, the device memory-mapped buffer. |
+| [struct UsbRequestPipe](capi-usbddk-usbrequestpipe.md) *pipe | Pipe used to transfer the data. |
+| uint8_t *buffer | Data buffer, that is, the device memory-mapped buffer. |
 | uint32_t bufferSize | Buffer size, in bytes. |
-| uint32_t offset | Start position of the activation in the buffer, in bytes. |
-| uint32_t writeLength | Length of the buffer to be used, indicating the length of the activation written from the **offset** position, in bytes. |
-| uint32_t *transferredLength | Output parameter, indicating the length of the activation actually transferred, in bytes. It is valid only when the function returns 0. |
+| uint32_t offset | Start position of the data in the buffer, in bytes. |
+| uint32_t writeLength | Length of the buffer to be used, indicating the length of the data written from the **offset** position, in bytes. |
+| uint32_t *transferredLength | Output parameter, indicating the length of the data actually transferred, in bytes. It is valid only when the function returns 0. |
  
 **Returns:**
  
 | Type | Description |
 | -- | -- |
-| [UsbDdkErrCode](capi-usb-ddk-types-h.md#usbddkerrcode) | [USB_DDK_SUCCESS](capi-usb-ddk-types-h.md#usbddkerrcode): The operation is successful.<br>         [USB_DDK_NO_PERM](capi-usb-ddk-types-h.md#usbddkerrcode): The permission check fails. Check whether the app has obtained the **ohos.permission.ACCESS_DDK_USB** permission.<br>         [USB_DDK_INVALID_OPERATION](capi-usb-ddk-types-h.md#usbddkerrcode): The USB DDK service connection fails. Call [OH_Usb_Init](#oh_usb_init) to complete initialization first.<br>         [USB_DDK_INVALID_PARAMETER](capi-usb-ddk-types-h.md#usbddkerrcode): Parameter verification fails. Check the parameter validity. Possible causes: 1. **pipe**, **buffer**, or **transferredLength** is a null pointer;<br>2. **offset** is greater than **bufferSize**, or the sum of **offset** and **writeLength** is greater than **bufferSize**; 3. The endpoint direction in **pipe** is incorrect.<br>         [USB_DDK_MEMORY_ERROR](capi-usb-ddk-types-h.md#usbddkerrcode): The buffer for copying the written activation to storage fails. Check the buffer size and validity.<br>         [USB_DDK_IO_FAILED](capi-usb-ddk-types-h.md#usbddkerrcode): Data I/O exception. Check the parameters and device specifications.<br>         [USB_DDK_TIMEOUT](capi-usb-ddk-types-h.md#usbddkerrcode): Operation timeout. Check the transfer parameters and device status. |
+| [UsbDdkErrCode](capi-usb-ddk-types-h.md#usbddkerrcode) | [USB_DDK_SUCCESS](capi-usb-ddk-types-h.md#usbddkerrcode): The operation is successful.<br>         [USB_DDK_NO_PERM](capi-usb-ddk-types-h.md#usbddkerrcode): The permission check fails. Check whether the app has obtained the **ohos.permission.ACCESS_DDK_USB** permission.<br>         [USB_DDK_INVALID_OPERATION](capi-usb-ddk-types-h.md#usbddkerrcode): The USB DDK service connection fails. Call [OH_Usb_Init](#oh_usb_init) to complete initialization first.<br>         [USB_DDK_INVALID_PARAMETER](capi-usb-ddk-types-h.md#usbddkerrcode): Parameter verification fails. Check the parameter validity. Possible causes: 1. **pipe**, **buffer**, or **transferredLength** is a null pointer;<br>2. **offset** is greater than **bufferSize**, or the sum of **offset** and **writeLength** is greater than **bufferSize**; 3. The endpoint direction in **pipe** is incorrect.<br>         [USB_DDK_MEMORY_ERROR](capi-usb-ddk-types-h.md#usbddkerrcode): The buffer for copying the written data to storage fails. Check the buffer size and validity.<br>         [USB_DDK_IO_FAILED](capi-usb-ddk-types-h.md#usbddkerrcode): Data I/O exception. Check the parameters and device specifications.<br>         [USB_DDK_TIMEOUT](capi-usb-ddk-types-h.md#usbddkerrcode): Operation timeout. Check the transfer parameters and device status. |
  
 ### OH_Usb_ReadPipe()
  
@@ -648,16 +648,16 @@ Sends a pipe read request. This API works synchronously and is applicable to int
  
 | Name | Description |
 | -- | -- |
-| [struct UsbRequestPipe](capi-usbddk-usbrequestpipe.md) *pipe | Pipe used to transfer the activation. |
-| uint8_t *buffer | Activation buffer, that is, the device memory-mapped buffer. |
+| [struct UsbRequestPipe](capi-usbddk-usbrequestpipe.md) *pipe | Pipe used to transfer the data. |
+| uint8_t *buffer | Data buffer, that is, the device memory-mapped buffer. |
 | uint32_t bufferSize | Buffer size, in bytes. |
-| uint32_t offset | Start position of the activation in the buffer, in bytes. |
-| uint32_t readLength | Length of the buffer to be used, indicating the length of the activation read from the **offset** position, in bytes. |
-| uint32_t *transferredLength | Output parameter, indicating the length of the activation actually transferred, in bytes. It is valid only when the function returns 0. |
+| uint32_t offset | Start position of the data in the buffer, in bytes. |
+| uint32_t readLength | Length of the buffer to be used, indicating the length of the data read from the **offset** position, in bytes. |
+| uint32_t *transferredLength | Output parameter, indicating the length of the data actually transferred, in bytes. It is valid only when the function returns 0. |
  
 **Returns:**
  
 | Type | Description |
 | -- | -- |
-| [UsbDdkErrCode](capi-usb-ddk-types-h.md#usbddkerrcode) | [USB_DDK_SUCCESS](capi-usb-ddk-types-h.md#usbddkerrcode): The operation is successful.<br>         [USB_DDK_NO_PERM](capi-usb-ddk-types-h.md#usbddkerrcode): The permission check fails. Check whether the app has obtained the **ohos.permission.ACCESS_DDK_USB** permission.<br>         [USB_DDK_INVALID_OPERATION](capi-usb-ddk-types-h.md#usbddkerrcode): The USB DDK service connection fails. Call [OH_Usb_Init](#oh_usb_init) to complete initialization first.<br>         [USB_DDK_INVALID_PARAMETER](capi-usb-ddk-types-h.md#usbddkerrcode): Parameter verification fails. Check the parameter validity. Possible causes: 1. **pipe**, **buffer**, or **transferredLength** is a null pointer;<br>2. **offset** is greater than **bufferSize**, or the sum of **offset** and **readLength** is greater than **bufferSize**; 3. The endpoint direction in **pipe** is incorrect.<br>         [USB_DDK_MEMORY_ERROR](capi-usb-ddk-types-h.md#usbddkerrcode): The buffer for copying the read activation to storage fails. Check the buffer size and validity.<br>         [USB_DDK_IO_FAILED](capi-usb-ddk-types-h.md#usbddkerrcode): Data I/O exception. Check the parameters and device specifications.<br>         [USB_DDK_TIMEOUT](capi-usb-ddk-types-h.md#usbddkerrcode): Operation timeout. Check the transfer parameters and device status. |
+| [UsbDdkErrCode](capi-usb-ddk-types-h.md#usbddkerrcode) | [USB_DDK_SUCCESS](capi-usb-ddk-types-h.md#usbddkerrcode): The operation is successful.<br>         [USB_DDK_NO_PERM](capi-usb-ddk-types-h.md#usbddkerrcode): The permission check fails. Check whether the app has obtained the **ohos.permission.ACCESS_DDK_USB** permission.<br>         [USB_DDK_INVALID_OPERATION](capi-usb-ddk-types-h.md#usbddkerrcode): The USB DDK service connection fails. Call [OH_Usb_Init](#oh_usb_init) to complete initialization first.<br>         [USB_DDK_INVALID_PARAMETER](capi-usb-ddk-types-h.md#usbddkerrcode): Parameter verification fails. Check the parameter validity. Possible causes: 1. **pipe**, **buffer**, or **transferredLength** is a null pointer;<br>2. **offset** is greater than **bufferSize**, or the sum of **offset** and **readLength** is greater than **bufferSize**; 3. The endpoint direction in **pipe** is incorrect.<br>         [USB_DDK_MEMORY_ERROR](capi-usb-ddk-types-h.md#usbddkerrcode): The buffer for copying the read data to storage fails. Check the buffer size and validity.<br>         [USB_DDK_IO_FAILED](capi-usb-ddk-types-h.md#usbddkerrcode): Data I/O exception. Check the parameters and device specifications.<br>         [USB_DDK_TIMEOUT](capi-usb-ddk-types-h.md#usbddkerrcode): Operation timeout. Check the transfer parameters and device status. |
 
