@@ -384,7 +384,7 @@ struct WebComponent {
 ### 非Function等复杂类型使用
 
   非Function等复杂类型作为注册对象方法的参数或返回值，在应用侧和前端页面之间传递。
-  <!-- @[the_base_type_is_passed_between_the_app_side_and_front_end_pages](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/UseFrontendJSApp/entry2/src/main/ets/pages/UsageOfComplexTypes_two.ets) -->  
+  <!-- @[the_base_type_is_passed_between_the_app_side_and_front_end_pages](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/UseFrontendJSApp/entry2/src/main/ets/pages/UsageOfComplexTypes_two.ets) -->    
   
   ``` TypeScript
   import { webview } from '@kit.ArkWeb';
@@ -399,7 +399,7 @@ struct WebComponent {
     constructor() {
     }
   
-    // 传递的基础类型name:'jeck', age:'12'。
+    // 传递的Student对象（非Function等复杂类型）：name: 'jeck', age: '12'。
     test(): Student {
       let st: Student = { name: 'jeck', age: '12' };
       return st;
@@ -756,7 +756,7 @@ struct WebComponent {
 ### Promise场景
 
   第一种使用方法，在应用侧new Promise，将Promise作为对象方法的参数或返回值，向前端页面传递。
-  <!-- @[on_the_application_side_of_new_promise](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/UseFrontendJSApp/entry2/src/main/ets/pages/Promise_one.ets) -->  
+  <!-- @[on_the_application_side_of_new_promise](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/UseFrontendJSApp/entry2/src/main/ets/pages/Promise_one.ets) -->    
   
   ``` TypeScript
   import { webview } from '@kit.ArkWeb';
@@ -778,7 +778,7 @@ struct WebComponent {
     }
   
     toString(param: string): void {
-      console.info(' ' + param);
+      console.info(param);
     }
   }
   
@@ -841,7 +841,7 @@ struct WebComponent {
   </html>
   ```
   第二种使用方法，在前端页面new Promise，将Promise作为对象方法的参数或返回值，向应用侧传递。
-  <!-- @[on_the_front_end_page_new_promise](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/UseFrontendJSApp/entry2/src/main/ets/pages/Promise_two.ets) -->  
+  <!-- @[on_the_front_end_page_new_promise](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/UseFrontendJSApp/entry2/src/main/ets/pages/Promise_two.ets) -->    
   
   ``` TypeScript
   import { webview } from '@kit.ArkWeb';
@@ -857,7 +857,7 @@ struct WebComponent {
     }
   
     toString(param:string): void {
-      console.info(' ' + param);
+      console.info(param);
     }
   }
   
@@ -928,7 +928,7 @@ struct WebComponent {
 
    开启web调试请参考[使用DevTools工具调试前端页面](web-debugging-with-devtools.md)。
 
-2. 举例说明通道是否建立成功。
+2. 举例说明如何验证通道是否建立成功。
 
    使用[复杂类型使用方法](#复杂类型使用方法)中应用侧和前端页面之间传递Array作为示例，调试结果如下图所示：
 

@@ -197,7 +197,8 @@ Chrome浏览器无法直接访问到设备上的domain socket， 因此需要将
    ```
    > **说明：**
    >
-   > "webview_devtools_remote_" 后面的数字，代表ArkWeb所在应用的进程号， 该数字不是固定的。请将”webview_devtools_remote_“后面的数字改为自己查询到的值。  
+   > "webview_devtools_remote_" 后面的数字，代表ArkWeb所在应用的进程号，该数字不是固定的。请将"webview_devtools_remote_"后面的数字改为自己查询到的值。
+   >
    > 如果应用的进程号发生变化，例如，应用重新启动，则需要重新配置端口转发。
 
    命令执行成功示意图：<br>
