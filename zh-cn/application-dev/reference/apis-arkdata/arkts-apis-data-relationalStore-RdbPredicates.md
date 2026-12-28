@@ -1122,7 +1122,7 @@ notContains(field: string, value: string): RdbPredicates
 **示例：**
 
 ```ts
-// 匹配数据表的"NAME"列中不包含"os"的字段，如列表中的"Lisa"
+// 匹配数据表的"NAME"列中不包含"os"的字段，如"Lisa"
 let predicates = new relationalStore.RdbPredicates("EMPLOYEE");
 predicates.notContains("NAME", "os");
 ```

@@ -1,7 +1,7 @@
 ---
 kits: ["Image Kit / 图片处理服务"]
-description: "介绍ArkTS图片解码的内存分配类型（SHARE_MEMORY和DMA_ALLOC）及像素格式选择策略，通过DMA零拷贝降低纹理上传耗时和内存占用，优化大图显示性能。"
-keywords: [内存分配类型, DMA_ALLOC, SHARE_MEMORY, 内存优化, 零拷贝, stride, 像素格式, YUV, 纹理上传]
+description: "介绍ArkTS图片解码的内存分配类型（SHARE_MEMORY和DMA）及像素格式选择策略，通过DMA零拷贝降低纹理上传耗时和内存占用，优化大图显示性能。"
+keywords: [内存分配类型, DMA, SHARE_MEMORY, 内存优化, 零拷贝, stride, 像素格式, YUV, 纹理上传]
 doctype: guide
 status: active
 ---
@@ -25,13 +25,13 @@ status: active
 当前PixelMap的内存类型包括以下两种。
 
 - SHARE_MEMORY：共享内存。需要进行纹理上传。
-- DMA_ALLOC：DMA内存。无需纹理上传。
+- DMA：DMA内存。无需纹理上传。
 
 系统提供了[createPixelMapUsingAllocator](../../reference/apis-image-kit/arkts-apis-image-ImageSource.md#createpixelmapusingallocator15)接口，以便用户能够自定义内存分配类型进行解码。接口定义及使用示例详见图片解码接口说明[Interface (ImageSource)](../../reference/apis-image-kit/arkts-apis-image-ImageSource.md)。
 
-### SHARE_MEMORY和DMA_ALLOC的区别
+### SHARE_MEMORY和DMA的区别
 
-| 名称               | SHARE_MEMORY                                | DMA_ALLOC              |
+| 名称               | SHARE_MEMORY                                | DMA              |
 | ------------------ | --------------------- | ----------------------------------------- |
 | 定义               | 操作系统提供的共享内存（如ashmem/匿名共享），便于在同一物理页上读写。 | 使用可被外设/GPU/显示管线直接DMA访问的缓冲区（常见形态是dmabuf/SurfaceBuffer），用于零拷贝链路。 |
 | 工作原理           | 进程共享同一段内存，通过CPU进行读写。若要给GPU/显示使用，通常需进行拷贝。 | 解码器通过DMA将数据写入dmabuf；GPU/显示直接使用该dmabuf，无需拷贝。 |
@@ -42,35 +42,35 @@ status: active
 | 优势               | 灵活性强。支持多线程或多进程同时共享数据，便于图像后处理和协作。 | 高效、低延迟；适合大数据量、连续数据块的传输。 |
 | 缺点               | 共享内存操作需要额外的同步机制，增加编程复杂度和CPU负担。 | 需要硬件支持，数据传输范围受DMA地址空间限制（通常需要连续物理内存）。 |
 
-### 使用DMA_ALLOC的优势
+### 使用DMA的优势
 
 - **减少纹理上传时间**
 
-   当使用SHARE_MEMORY时，图片数据需通过CPU复制到GPU显存，增加了纹理上传的时间。而采用DMA_ALLOC后，数据直接保存在GPU可访问的内存中，避免了耗时的复制过程。
+   当使用SHARE_MEMORY时，图片数据需通过CPU复制到GPU显存，增加了纹理上传的时间。而采用DMA后，数据直接保存在GPU可访问的内存中，避免了耗时的复制过程。
    - SHARE_MEMORY耗时：4K图片单帧渲染耗时约为20ms。
-   - DMA_ALLOC耗时：4K图片单帧渲染时间可降至约4ms。此项优化在大尺寸图片显示和高频动态图片加载场景中效果尤为显著。
+   - DMA耗时：4K图片单帧渲染时间可降至约4ms。此项优化在大尺寸图片显示和高频动态图片加载场景中效果尤为显著。
 
 - **减轻CPU负载**
 
-  DMA_ALLOC允许GPU直接访问解码后数据，减少了内存复制带来的负载。
+  DMA允许GPU直接访问解码后数据，减少了内存复制带来的负载。
 
 > **说明：**
 >
-> 开发者在使用DMA_ALLOC时，必须关注stride（步幅）与图片宽度的差异，并在数据读取、解析、送显前进行对齐处理。
+> 开发者在使用DMA时，必须关注stride（步幅）与图片宽度的差异，并在数据读取、解析、送显前进行对齐处理。
 
 ### 使用限制
 
 当前图片解码功能针对内存分配模式有如下限制。
 
-- HDR图片解码仅支持DMA_ALLOC的内存模式。
-- 硬件解码仅支持DMA_ALLOC的内存模式。
+- HDR图片解码仅支持DMA的内存模式。
+- 硬件解码仅支持DMA的内存模式。
 - SVG格式图片解码仅支持SHARE_MEMORY的内存模式。
 
 使用接口[createPixelMapUsingAllocator](../../reference/apis-image-kit/arkts-apis-image-ImageSource.md#createpixelmapusingallocator15)进行解码时，若设置的内存分配模式，与图片格式或解码方式不匹配，则会抛出内存分配失败的异常。
 
-如果用户选择的分配类型为AUTO，系统将根据解码和渲染的时间综合评估，以决定使用DMA_ALLOC还是SHARE_MEMORY分配机制。
+如果用户选择的分配类型为AUTO，系统将根据解码和渲染的时间综合评估，以决定使用DMA还是SHARE_MEMORY分配机制。
 
-不同的内存分配策略会导致图片的stride（步幅）有所差异。对于通过DMA_ALLOC申请的内存，在对PixelMap执行编辑等操作时，必须使用stride。接下来将介绍如何获取stride。
+不同的内存分配策略会导致图片的stride（步幅）有所差异。对于通过DMA申请的内存，在对PixelMap执行编辑等操作时，必须使用stride。接下来将介绍如何获取stride。
 
 ### 获取stride
 
@@ -81,9 +81,9 @@ stride（步幅）描述了图片在内存中每一行像素数据的存储宽�
 - stride值需为硬件平台要求字节数的整数倍。
 - 当stride值大于等于图片宽度时，系统会自动补齐填充数据（padding）。
 
-stride的值可以通过[getImageInfo()](../../reference/apis-image-kit/arkts-apis-image-ImageSource.md#getimageinfo-1)接口获取。
+stride的值可以通过[getImageInfo()](../../reference/apis-image-kit/arkts-apis-image-PixelMap.md#getimageinfo7)接口获取。
 
-1. 调用[getImageInfo()](../../reference/apis-image-kit/arkts-apis-image-ImageSource.md#getimageinfo-1)方法，获取ImageInfo对象。
+1. 调用[getImageInfo()](../../reference/apis-image-kit/arkts-apis-image-PixelMap.md#getimageinfo7)方法，获取ImageInfo对象。
 
 2. 从ImageInfo对象中访问stride值：info.stride。
 
@@ -95,7 +95,7 @@ stride的值可以通过[getImageInfo()](../../reference/apis-image-kit/arkts-ap
    import { common } from '@kit.AbilityKit';
    ```
 
-   <!-- @[allocator_called](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/CodecUtility.ets) -->   
+   <!-- @[allocator_called](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/CodecUtility.ets) -->      
    
    ``` TypeScript
    async CreatePixelMapUsingAllocator(context: Context, type: image.AllocatorType): Promise<image.PixelMap | undefined> {
@@ -107,7 +107,7 @@ stride的值可以通过[getImageInfo()](../../reference/apis-image-kit/arkts-ap
        let pixelmap = await imageSource.createPixelMapUsingAllocator(options, type);
        if (pixelmap != undefined) {
          let info = await pixelmap.getImageInfo();
-         // 用DMA_ALLOC内存申请出的pixelmap的stride与SHARE_MEMORY内存申请出的pixelmap的stride不同。
+         // 用DMA内存申请出的pixelmap的stride与SHARE_MEMORY内存申请出的pixelmap的stride不同。
          console.info('stride = ' + info.stride);
        }
        return pixelmap;
@@ -119,6 +119,7 @@ stride的值可以通过[getImageInfo()](../../reference/apis-image-kit/arkts-ap
    }
    ```
    
+
 ## 像素格式介绍
 
 图片解码后的像素格式直接影响内存占用大小。当前支持的主要像素格式如下。

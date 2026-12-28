@@ -79,11 +79,15 @@ static createInstance(): MakerNoteHuaweiMetadata
 **示例：**
 
 ```ts
-async function makerNoteHuaweiCreateInstance(context: Context) {
-  let makerNoteHuaweiMetadata = image.MakerNoteHuaweiMetadata.createInstance();
-  if (makerNoteHuaweiMetadata != undefined) {
-    console.info("Succeeded in creating a MakerNoteHuaweiMetadata instance.");
-  }
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  const makerNoteHuaweiMetadata: image.MakerNoteHuaweiMetadata =
+    image.MakerNoteHuaweiMetadata.createInstance();
+  console.info('Succeeded in creating a MakerNoteHuaweiMetadata instance.');
+} catch (err) {
+  const error = err as BusinessError;
+  console.error(`Failed to create MakerNoteHuaweiMetadata instance, code is ${error.code}, message is ${error.message}`);
 }
 ```
 

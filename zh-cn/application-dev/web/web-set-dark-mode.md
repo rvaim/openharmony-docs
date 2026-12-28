@@ -19,7 +19,7 @@ status: active
 ArkWeb提供灵活控制Web组件深色模式的能力，支持独立于系统进行设置。此外，ArkWeb还可以强制不同网页适配深色模式，以兼容不同的系统主题。
 
 ## 网页深色模式适配
-在网页开发过程中，可以使用color-scheme和prefers-color-scheme属性进行深色模式适配。
+在网页开发过程中，可以使用color-scheme属性和prefers-color-scheme媒体查询功能进行深色模式适配。
 
 - color-scheme是一个CSS属性，用于表示网页支持的配色方案，可以影响表单、滚动条和CSS系统颜色。CSS系统颜色指Web组件内置的颜色，是部分元素未定义样式时应用的默认颜色。
 

@@ -43,7 +43,7 @@ showAd(ad: Advertisement, options: AdDisplayOptions, context?: common.UIAbilityC
 
 **错误码：**
 
-以下错误码的详细介绍请参见[广告服务框架错误码参考](errorcode-ads.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[广告服务框架错误码参考](errorcode-ads.md)。
 
 | 错误码ID | 错误信息 | 
 | -------- | -------- |
@@ -97,7 +97,7 @@ getAdRequestBody(adParams: AdRequestParams[], adOptions: AdOptions): Promise&lt;
 
 **错误码：**
 
-以下错误码的详细介绍请参见[广告服务框架错误码参考](errorcode-ads.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[广告服务框架错误码参考](errorcode-ads.md)。
 
 | 错误码ID | 错误信息 | 
 | -------- | -------- |
@@ -142,7 +142,7 @@ parseAdResponse(adResponse: string, listener: MultiSlotsAdLoadListener, context:
 
 **错误码：**
 
-以下错误码的详细介绍请参见[广告服务框架错误码参考](errorcode-ads.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[广告服务框架错误码参考](errorcode-ads.md)。
 
 | 错误码ID | 错误信息 | 
 | -------- | -------- |
@@ -198,7 +198,7 @@ registerWebAdInterface(controller: web_webview.WebviewController, context: commo
 
 **错误码：**
 
-以下错误码的详细介绍请参见[广告服务框架错误码参考](errorcode-ads.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[广告服务框架错误码参考](errorcode-ads.md)。
 
 | 错误码ID | 错误信息 | 
 | -------- | -------- |
@@ -255,7 +255,7 @@ registerWebAdInterface(controller: web_webview.WebviewController, context: commo
 
 **错误码：**
 
-以下错误码的详细介绍请参见[广告服务框架错误码参考](errorcode-ads.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[广告服务框架错误码参考](errorcode-ads.md)。
 
 | 错误码ID | 错误信息 | 
 | -------- | -------- |
@@ -311,7 +311,7 @@ deleteWebAdInterface(controller: web_webview.WebviewController, needRefresh: boo
 
 **错误码：**
 
-以下错误码的详细介绍请参见[广告服务框架错误码参考](errorcode-ads.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[广告服务框架错误码参考](errorcode-ads.md)。
 
 | 错误码ID | 错误信息 | 
 | -------- | -------- |
@@ -405,7 +405,7 @@ loadAd(adParam: AdRequestParams, adOptions: AdOptions, listener: AdLoadListener)
 
 **错误码：**
 
-以下错误码的详细介绍请参见[广告服务框架错误码参考](errorcode-ads.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[广告服务框架错误码参考](errorcode-ads.md)。
 
 | 错误码ID | 错误信息 | 
 | -------- | -------- |
@@ -466,7 +466,7 @@ loadAdWithMultiSlots(adParams: AdRequestParams[], adOptions: AdOptions, listener
 
 **错误码：**
 
-以下错误码的详细介绍请参见[广告服务框架错误码参考](errorcode-ads.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[广告服务框架错误码参考](errorcode-ads.md)。
 
 | 错误码ID | 错误信息 | 
 | -------- | -------- |

@@ -50,7 +50,7 @@ status: active
    };
    ```
 
-3. 封装函数，传入picture，使用[packing](../../reference/apis-image-kit/arkts-apis-image-ImagePacker.md#packing13)接口编码到ArrayBuffer，或使用[packToFile](../../reference/apis-image-kit/arkts-apis-image-ImagePacker.md#packtofile11-2)接口编码到文件。
+3. 封装函数，传入picture，使用[packing](../../reference/apis-image-kit/arkts-apis-image-ImagePacker.md#packing13)接口编码到ArrayBuffer，或使用[packToFile](../../reference/apis-image-kit/arkts-apis-image-ImagePacker.md#packtofile13)接口编码到文件。
    
    > **说明：**
    >

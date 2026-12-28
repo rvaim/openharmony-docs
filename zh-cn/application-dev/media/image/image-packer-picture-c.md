@@ -231,7 +231,7 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libimage_source.so libimage
        SetPackOptions(g_thisPicture->packerOptions, format, quality, needsPackProperties, desiredDynamicRange);
        // 确保picture对象已被创建。
        g_thisPicture->errorCode = OH_ImagePackerNative_PackToFileFromPicture(
-           g_thisPicture->imagePacker, g_thisPicture->packerOptions, g_thisPicture->picture, fd);
+           g_thisPicture->imagePacker, g_thisPicture->packerOptions, g_thisPicture->picture, static_cast<int32_t>(fd));
        
        // 释放imagePacker和packerOptions。
        OH_PackingOptions_Release(g_thisPicture->packerOptions);
