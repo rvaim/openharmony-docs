@@ -95,9 +95,9 @@ stride的值可以通过[getImageInfo()](../../reference/apis-image-kit/arkts-ap
    import { common } from '@kit.AbilityKit';
    ```
 
-   <!-- @[allocator_called](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/CodecUtility.ets) -->   
+   <!-- @[allocator_called](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/CodecUtility.ets) -->      
    
-   
+
 ## 像素格式介绍
 
 图片解码后的像素格式直接影响内存占用大小。当前支持的主要像素格式如下。
