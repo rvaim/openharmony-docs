@@ -1455,9 +1455,7 @@ OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_StrategyForPause(OH_AVScreenCaptu
 
 > **说明：**
 >
-> - enablePause表示允许用户通过实况窗暂停录屏，value设置为true时，录屏过程中用户可以通过实况窗上的暂停操作暂停录屏。
->
-> - 从API版本26.1.0开始，调用[OH_AVScreenCapture_PauseScreenCapture()](#oh_avscreencapture_pausescreencapture)和[OH_AVScreenCapture_ResumeScreenCapture()](#oh_avscreencapture_resumescreencapture)接口暂停、恢复录屏时，无需设置本策略。
+> - 从API版本26.1.0开始，调用[OH_AVScreenCapture_PauseScreenCapture()](#oh_avscreencapture_pausescreencapture)和[OH_AVScreenCapture_ResumeScreenCapture()](#oh_avscreencapture_resumescreencapture)接口暂停、恢复录屏时，无需设置本策略。enablePause表示是否允许用户通过实况窗暂停录屏，value设置为true时，用户在录屏过程中可以通过实况窗上的暂停操作暂停录屏。
 
 **起始版本：** 26.0.0
 
@@ -1488,9 +1486,7 @@ OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_PauseScreenCapture(struct OH_AVSc
 
 > **说明：**
 >
-> - 从API版本26.1.0开始，调用此接口不再需要设置enablePause。
->
-> - enablePause表示允许用户通过实况窗暂停录屏，设置为true时，录屏过程中用户可以通过实况窗上的暂停操作暂停录屏。
+> - 从API版本26.1.0开始，调用此接口不再需要设置enablePause。enablePause表示是否允许用户通过实况窗暂停录屏，设置为true时，用户在录屏过程中可以通过实况窗上的暂停操作暂停录屏。
 
 **起始版本：** 26.0.0
 
@@ -1520,9 +1516,7 @@ OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_ResumeScreenCapture(struct OH_AVS
 
 > **说明：**
 >
-> - 从API版本26.1.0开始，调用此接口不再需要设置enablePause。
->
-> - enablePause表示允许用户通过实况窗暂停录屏，设置为true时，录屏过程中用户可以通过实况窗上的暂停操作暂停录屏。
+> - 从API版本26.1.0开始，调用此接口不再需要设置enablePause。enablePause表示是否允许用户通过实况窗暂停录屏，设置为true时，用户在录屏过程中可以通过实况窗上的暂停操作暂停录屏。
 
 **起始版本：** 26.0.0
 
