@@ -5738,7 +5738,7 @@ try {
 
 on(event: 'autoSyncProgress', progress: Callback&lt;ProgressDetails&gt;): void
 
-在已打开端云同步，并且网络状态正常的条件下，注册自动同步进度通知，自动同步进行时调用回调。一次同步过程中可能多次回调，[ProgressDetails](arkts-apis-data-relationalStore-i.md#progressdetails10)的schedule字段表示同步处于开始、进行中还是结束阶段。
+在已打开端云同步，并且网络状态正常的条件下，注册自动同步进度通知，自动同步进行时调用回调。一次同步可能会触发多次回调，[ProgressDetails](arkts-apis-data-relationalStore-i.md#progressdetails10)的schedule字段表示同步处于开始、进行中还是结束阶段。
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
