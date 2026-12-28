@@ -1077,6 +1077,10 @@ onGetSimActiveState\(slotId: number, callback: Callback\<boolean\>\): void
 
 **需要权限**：ohos.permission.GET_TELEPHONY_STATE
 
+> **说明：**
+>
+> 获取ICCID和号码信息时需要GET_TELEPHONY_STATE权限，ICCID和号码信息为敏感数据，不向三方应用开放。调用接口时，获取到的ICCID和号码信息为空。
+
 **系统能力**：SystemCapability.Telephony.StateRegistry
 
 **参数：**
@@ -1118,6 +1122,10 @@ offGetSimActiveState\(callback?: Callback\<boolean\>\): void
 取消SIM卡激活状态变化的监听，使用callback方式作为异步方法。
 
 **需要权限**：ohos.permission.GET_TELEPHONY_STATE
+
+> **说明：**
+>
+> 获取ICCID和号码信息时需要GET_TELEPHONY_STATE权限，ICCID和号码信息为敏感数据，不向三方应用开放。调用接口时，获取到的ICCID和号码信息为空。
 
 **系统能力**：SystemCapability.Telephony.StateRegistry
 
