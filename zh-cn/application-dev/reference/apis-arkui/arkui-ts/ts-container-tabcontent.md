@@ -143,7 +143,7 @@ tabBarVisibility(visibility: TabVisibility, displayMode?: TabBarDisplayMode)
 
 | 参数名  | 类型 | 必填 | 说明 |
 | ------- | ---------- | ---- | ----- |
-| visibility | [TabVisibility](#tabvisibility) | 是   | Tab页签可见性。 |
+| visibility | [TabVisibility](#tabvisibility) | 是   | Tab页签可见性。<br/>默认值：TabVisibility.VISIBLE。 |
 | displayMode | [TabBarDisplayMode](./ts-container-tabs.md#tabbardisplaymode) | 否   | 可见性对应的显示模式。<br/>不设置时，visibility同时作用于侧边栏和底部TabBar。<br/>设置为TabBarDisplayMode.SIDEBAR时，visibility仅作用于侧边栏。设置为TabBarDisplayMode.BOTTOM_TABBAR时，visibility仅作用于底部TabBar。 |
 
 ### sidebarSection
