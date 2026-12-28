@@ -115,7 +115,7 @@ ImageReceiver可以接收相机预览流中的图片，实现[双路预览](../c
        })
      })
    }
-   ```    
+   ```
 
 通过[image.Component()](../../reference/apis-image-kit/arkts-apis-image-i.md#component9)解析图片的buffer数据。
 
