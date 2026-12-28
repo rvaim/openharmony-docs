@@ -1487,15 +1487,14 @@ let addr: socket.NetAddress = {
     address: '239.255.0.1',
     port: 8080
 };
-multicast.addMembership(addr, (err: Object) => {
-    if (err) {
-        console.error('addMembership fail, err: ' + JSON.stringify(err));
-        return multicast.setMulticastTTL(8);
-    }).then((value: Number) => {
-        console.info('ttl: ', JSON.stringify(value));
-    }).catch((err: Object) => {
-        console.error('setMulticastTTL fail, err: ' + JSON.stringify(err));
-    });
+multicast.addMembership(addr).then(() => {
+    console.info('addMembership success');
+    return multicast.setMulticastTTL(8);
+}).then(() => {
+    console.info('set ttl success');
+}).catch((err: Object) => {
+    console.error('setMulticastTTL fail, err: ' + JSON.stringify(err));
+});
 ```
 
 ### getMulticastTTL<sup>11+</sup>
