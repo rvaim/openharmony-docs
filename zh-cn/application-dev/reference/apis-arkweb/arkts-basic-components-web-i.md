@@ -438,7 +438,7 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 | -------------- | ---- | ---- | ------------|---------------------------- |
 | handler  | [ClientAuthenticationHandler](./arkts-basic-components-web-ClientAuthenticationHandler.md) | 否 | 否 | 通知Web组件用户操作行为。  |
 | host     | string                                   | 否 | 否 | 请求证书服务器的主机名。    |
-| port     | number                                   | 否 | 否 | 请求证书服务器的端口号。有效范围为0-65535，超出范围时抛出异常。    |
+| port     | number                                   | 否 | 否 | 请求证书服务器的端口号。有效范围为0-65535。    |
 | keyTypes | Array<string\>                           | 否 | 否 | 服务端可接受的客户端证书非对称密钥类型列表（字符串数组）。元素通常为密钥算法标识（示例：["RSA", "ECDSA"]）。    |
 | issuers  | Array<string\>                           | 否 | 否 | 服务端可接受的客户端证书颁发者名称，DER 编码，应用需自行解析后才能得到 DN 文本。 |
 
