@@ -5,7 +5,7 @@
 <!--Owner: @fanzexuan-->
 <!--Designer: @z7o-->
 <!--Tester: @A_qqq-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=37a41c7e4764d3e7f831e1f47fc28c3acf56e6c1 translatedAt=2026-11-06T08:14:45.696Z pushedAt=2026-11-09T09:19:44.881Z nl=1 -->
 
 AccessibilityExtensionAbility provides the accessibility extension service capability based on the ExtensionAbility framework.

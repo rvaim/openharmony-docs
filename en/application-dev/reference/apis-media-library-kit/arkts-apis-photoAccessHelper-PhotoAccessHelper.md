@@ -5,7 +5,7 @@
 <!--Owner: @xuchangda; @yixiaoff-->
 <!--Designer: @guxinggang; @liweilu1-->
 <!--Tester: @wangbeibei; @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=b0d0d56013f4ec0c7a57bdd1787f25e7f6703a87 translatedAt=2026-11-03T07:09:23.730Z pushedAt=2026-11-04T03:11:19.969Z nl=1 -->
 
 The **PhotoAccessHelper** interface provides access management capabilities for image and video resources. It allows you to obtain, create, and delete media assets, manage albums, and listen for asset changes.

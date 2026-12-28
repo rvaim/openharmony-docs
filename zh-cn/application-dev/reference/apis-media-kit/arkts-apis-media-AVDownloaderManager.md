@@ -82,7 +82,7 @@ addAVDownloadTask(source: MediaSource): string
 
 > **说明：**
 >
-> 下载任务的缓存路径由系统自动分配，不支持开发者指定。如需获取缓存路径，请在任务创建后调用[getTaskCacheDirectory](#gettaskcachedirectory)。
+> 下载任务的缓存路径由系统自动分配，不支持开发者指定。如需获取缓存路径，请在任务创建后调用[getTaskCacheDirectory()](#gettaskcachedirectory)。
 
 **起始版本：** 26.0.0
 

@@ -4,7 +4,7 @@
 <!--Owner: @boxwall-->
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 本模块提供音振协同能力，包括音频和振动资源的精确同步播放、普通时延和低时延两种播放模式、音频/振动静音控制和音量调节等。当开发者需要在来电通知、消息提醒、游戏音效等场景下增强用户感知体验时，使用本模块接口完成音振协同播放，可有效提升用户对通知和提醒的感知效果。
 
@@ -126,7 +126,7 @@ let audioUri = 'data/audioTest.wav'; // 需更改为目标音频资源的URI。
 let hapticUri = 'data/hapticTest.json'; // 需更改为目标振动资源的URI。
 let id = 0;
 // 单个应用最多支持同时注册128个资源，超过之后将会注册失败（返回注册的资源ID为负数）。推荐应用合理控制注册资源数量，对于不再需要使用的资源，建议及时取消注册。
-audioHapticManagerInstance.registerSource(audioUri, hapticUri).then((value: number) => {
+audioHapticManagerInstance.registerSource(audioUri, hapticUri).then((value) => {
   id = value;
   console.info(`Succeeded in registering the source, sourceId: ${value}.`);
 }).catch((err: BusinessError) => {
@@ -184,7 +184,7 @@ let hapticFd: audioHaptic.AudioHapticFileDescriptor = {
 };
 let id = 0;
 // 单个应用最多支持同时注册128个资源，超过之后将会注册失败（返回注册的资源ID为负数）。推荐应用合理控制注册资源数量，对于不再需要使用的资源，建议及时取消注册。
-audioHapticManagerInstance.registerSourceFromFd(audioFd, hapticFd).then((value: number) => {
+audioHapticManagerInstance.registerSourceFromFd(audioFd, hapticFd).then((value) => {
   id = value;
   console.info(`Succeeded in registering the source from fd, sourceId: ${value}.`);
 }).catch((err: BusinessError) => {
@@ -353,7 +353,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 let id = 0; // 需要通过registerSource或registerSourceFromFd方法获取。
 
 let options: audioHaptic.AudioHapticPlayerOptions = {muteAudio: false, muteHaptics: false};
-let audioHapticPlayerInstance: audioHaptic.AudioHapticPlayer | undefined = undefined;
+let audioHapticPlayerInstance: audioHaptic.AudioHapticPlayer;
 
 audioHapticManagerInstance.createPlayer(id, options).then((value: audioHaptic.AudioHapticPlayer) => {
   audioHapticPlayerInstance = value;

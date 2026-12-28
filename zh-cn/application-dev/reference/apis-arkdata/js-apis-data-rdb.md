@@ -105,45 +105,6 @@ getRdbStore(context: Context, config: StoreConfig, version: number): Promise&lt;
 | ------------------------------------ | ------------------------------- |
 | Promise&lt;[RdbStore](#rdbstore)&gt; | Promise对象。返回RdbStore对象。 |
 
-**示例：**
-
-FA模型示例：
-
-```js
-import featureAbility from '@ohos.ability.featureAbility';
-
-const STORE_CONFIG: data_rdb.StoreConfig = { name: "RdbTest.db"}
-let promise = data_rdb.getRdbStore(this.context, STORE_CONFIG, 1);
-promise.then(async (rdbStore) => {
-  console.info("Get RdbStore successfully.")
-}).catch((err: BusinessError) => {
-  console.error("Get RdbStore failed, err: " + err)
-})
-```
-
-Stage模型示例：
-
-```ts
-import UIAbility from '@ohos.app.ability.UIAbility';
-import { BusinessError } from "@ohos.base";
-import window from '@ohos.window';
-
-const STORE_CONFIG: data_rdb.StoreConfig = { name: "RdbTest.db"}
-class EntryAbility extends UIAbility {
-  onWindowStageCreate(windowStage: window.WindowStage){
-    context = this.context
-  }
-}
-
-// 获取context后调用getRdbStore
-let promise = data_rdb.getRdbStore(this.context, STORE_CONFIG, 1);
-promise.then(async (rdbStore: data_rdb.RdbStore) => {
-  console.info("Get RdbStore successfully.")
-}).catch((err: BusinessError) => {
-  console.error("Get RdbStore failed, err: " + err)
-})
-```
-
 ## data_rdb.deleteRdbStore
 
 deleteRdbStore(context: Context, name: string, callback: AsyncCallback&lt;void&gt;): void
@@ -159,44 +120,6 @@ deleteRdbStore(context: Context, name: string, callback: AsyncCallback&lt;void&g
 | context  | Context                   | 是   | 应用的上下文。<br>FA模型的应用Context定义见[Context](../apis-ability-kit/js-apis-inner-app-context.md)。<br>Stage模型的应用Context定义见[Context](../apis-ability-kit/js-apis-inner-application-context.md)。 |
 | name     | string                    | 是   | 数据库名称，不能为空字符串且不能包含路径分隔符/。                                                 |
 | callback | AsyncCallback&lt;void&gt; | 是   | 回调函数。当操作成功，err为undefined；否则为错误对象。                                       |
-
-**示例：**
-
-FA模型示例：
-
-```js
-import featureAbility from '@ohos.ability.featureAbility';
-
-data_rdb.deleteRdbStore(this.context, "RdbTest.db", (err) => {
-  if (err) {
-    console.error("Delete RdbStore failed, err: " + err)
-    return
-  }
-  console.info("Delete RdbStore successfully.")
-})
-```
-
-Stage模型示例：
-
-```ts
-import UIAbility from '@ohos.app.ability.UIAbility';
-import window from '@ohos.window';
-
-class EntryAbility extends UIAbility {
-  onWindowStageCreate(windowStage: window.WindowStage){
-    context = this.context
-  }
-}
-
-// 获取context后调用deleteRdbStore
-data_rdb.deleteRdbStore(this.context, "RdbTest.db", (err) => {
-  if (err) {
-    console.error("Delete RdbStore failed, err: " + err)
-    return
-  }
-  console.info("Delete RdbStore successfully.")
-})
-```
 
 ## data_rdb.deleteRdbStore
 
@@ -218,43 +141,6 @@ deleteRdbStore(context: Context, name: string): Promise&lt;void&gt;
 | 类型                | 说明                      |
 | ------------------- | ------------------------- |
 | Promise&lt;void&gt; | Promise对象，无返回结果。 |
-
-**示例：**
-
-FA模型示例：
-
-```js
-import featureAbility from '@ohos.ability.featureAbility';
-
-let promise = data_rdb.deleteRdbStore(this.context, "RdbTest.db")
-promise.then(() => {
-  console.info("Delete RdbStore successfully.")
-}).catch((err: BusinessError) => {
-  console.error("Delete RdbStore failed, err: " + err)
-})
-```
-
-Stage模型示例：
-
-```ts
-import UIAbility from '@ohos.app.ability.UIAbility';
-import { BusinessError } from "@ohos.base";
-import window from '@ohos.window';
-
-class EntryAbility extends UIAbility {
-  onWindowStageCreate(windowStage: window.WindowStage){
-    context = this.context
-  }
-}
-
-// 获取context后调用deleteRdbStore
-let promise = data_rdb.deleteRdbStore(this.context, "RdbTest.db")
-promise.then(()=>{
-  console.info("Delete RdbStore successfully.")
-}).catch((err: BusinessError) => {
-  console.error("Delete RdbStore failed, err: " + err)
-})
-```
 
 ## ValueType
 
@@ -1845,39 +1731,6 @@ rollBack():void
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
-**示例：**
-
-```ts
-import { ValuesBucket } from '@ohos.data.ValuesBucket';
-import featureAbility from '@ohos.ability.featureAbility';
-
-let key1 = "NAME";
-let key2 = "AGE";
-let key3 = "SALARY";
-let key4 = "blobType";
-let value1 = "Lisa";
-let value2 = 18;
-let value3 = 100.5;
-let value4 = new Uint8Array([1, 2, 3]);
-
-const valueBucket: ValuesBucket = {
-  key1: value1,
-  key2: value2,
-  key3: value3,
-  key4: value4,
-};
-
-data_rdb.getRdbStore(this,context, "RdbTest.db", 1, async (err: BusinessError, rdbStore) => {
-  try {
-    rdbStore.beginTransaction()
-    await rdbStore.insert("test", valueBucket)
-    rdbStore.commit()
-  } catch (e) {
-    rdbStore.rollBack()
-  }
-})
-```
-
 ### setDistributedTables<sup>8+</sup>
 
 setDistributedTables(tables: Array&lt;string&gt;, callback: AsyncCallback&lt;void&gt;): void
@@ -1962,32 +1815,6 @@ obtainDistributedTableName(device: string, table: string, callback: AsyncCallbac
 | table | string | 是 | 远程设备的本地表名。 |
 | callback | AsyncCallback&lt;string&gt; | 是 | 回调函数。当操作成功，err为undefined，data为远程设备的分布式表名；否则为错误对象。 |
 
-**示例：**
-
-```ts
-import deviceManager from '@ohos.distributedHardware.deviceManager';
-
-let dmInstance: Array<string>;
-
-deviceManager.createDeviceManager("com.example.appdatamgrverify", (err: BusinessError, manager: void) => {
-  if (err) {
-    console.error("create device manager failed, err=" + err);
-    return;
-  }
-  dmInstance = manager;
-  let devices: Array<string> = dmInstance.getTrustedDeviceListSync();
-  let deviceId: Array<string> = devices[0].deviceId;
-})
-
-rdbStore.obtainDistributedTableName(deviceId, "EMPLOYEE", (err: BusinessError, tableName: String) {
-  if (err) {
-    console.error('ObtainDistributedTableName failed, err: ' + err)
-    return
-  }
-  console.info('ObtainDistributedTableName successfully, tableName=.' + tableName)
-})
-```
-
 ### obtainDistributedTableName<sup>8+</sup>
 
  obtainDistributedTableName(device: string, table: string): Promise&lt;string&gt;
@@ -2058,39 +1885,6 @@ sync(mode: SyncMode, predicates: RdbPredicates, callback: AsyncCallback&lt;Array
 | predicates | [RdbPredicates](#rdbpredicates) | 是 | 约束同步数据和设备。 |
 | callback | AsyncCallback&lt;Array&lt;[string, number]&gt;&gt; | 是 | 回调函数。当操作成功，err为undefined，data为同步结果，其中string为设备ID，number为每个设备同步状态，0表示成功，其他值表示失败；否则为错误对象。|
 
-**示例：**
-
-```ts
-import deviceManager from '@ohos.distributedHardware.deviceManager';
-
-let dmInstance: Array<string>;
-
-deviceManager.createDeviceManager("com.example.appdatamgrverify", (err: BusinessError, manager: void) => {
-  if (err) {
-    console.error("create device manager failed, err=" + err);
-    return;
-  }
-  dmInstance = manager;
-  let devices: Array<string> = dmInstance.getTrustedDeviceListSync();
-  devices.forEach((item) => {
-    let deviceIds: Array<string> = item.deviceId;
-  });
-})
-
-let predicates = new data_rdb.RdbPredicates('EMPLOYEE')
-predicates.inDevices(deviceIds)
-rdbStore.sync(data_rdb.SyncMode.SYNC_MODE_PUSH, predicates, (err: BusinessError, result: void) {
-  if (err) {
-    console.error('Sync failed, err: ' + err)
-    return
-  }
-  console.info('Sync done.')
-  result.forEach((item) => {
-    console.info('device=' + item[0] + ' status=' + item[1])
-  })
-})
-```
-
 ### sync<sup>8+</sup>
 
  sync(mode: SyncMode, predicates: RdbPredicates): Promise&lt;Array&lt;[string, number]&gt;&gt;
@@ -2114,38 +1908,6 @@ rdbStore.sync(data_rdb.SyncMode.SYNC_MODE_PUSH, predicates, (err: BusinessError,
 | -------- | -------- |
 | Promise&lt;Array&lt;[string, number]&gt;&gt; | Promise对象，用于向调用者发送同步结果。string：设备ID；number：每个设备同步状态，0表示成功，其他值表示失败。 |
 
-**示例：**
-
-```ts
-import deviceManager from '@ohos.distributedHardware.deviceManager';
-
-let dmInstance: Array<string>;
-
-deviceManager.createDeviceManager("com.example.appdatamgrverify", (err: BusinessError, manager: void) => {
-  if (err) {
-    console.error("create device manager failed, err=" + err);
-    return;
-  }
-  dmInstance = manager;
-  let devices: Array<string> = dmInstance.getTrustedDeviceListSync();
-  devices.forEach((item) => {
-    let deviceIds: Array<string> = item.deviceId;
-  });
-})
-
-let predicates = new data_rdb.RdbPredicates('EMPLOYEE')
-predicates.inDevices(deviceIds)
-let promise: void = rdbStore.sync(data_rdb.SyncMode.SYNC_MODE_PUSH, predicates)
-promise.then((result: void) =>{
-  console.info('Sync done.')
-  result.forEach((item) => {
-    console.info('device=' + item[0] + ' status=' + item[1])
-  })
-}).catch((err: BusinessError) => {
-  console.error('Sync failed')
-})
-```
-
 ### on('dataChange')<sup>8+</sup>
 
 on(event: 'dataChange', type: SubscribeType, observer: Callback&lt;Array&lt;string&gt;&gt;): void
@@ -2162,22 +1924,6 @@ on(event: 'dataChange', type: SubscribeType, observer: Callback&lt;Array&lt;stri
 | type | [SubscribeType](#subscribetype8) | 是 | 订阅类型。 |
 | observer | Callback&lt;Array&lt;string&gt;&gt; | 是 | 指分布式数据库中数据更改事件的观察者。Array&lt;string>为数据库中的数据发生改变的对端设备ID。 |
 
-**示例：**
-
-```ts
-let devices: Array<string>;
-
-try {
-  rdbStore.on('dataChange', data_rdb.SubscribeType.SUBSCRIBE_TYPE_REMOTE, (storeObserver: Array<string>) => {
-    devices.forEach((device) => {
-      console.info('device=' + device + ' data changed')
-    })
-  })
-} catch (err) {
-  console.error('Register observer failed')
-}
-```
-
 ### off('dataChange')<sup>8+</sup>
 
 off(event:'dataChange', type: SubscribeType, observer: Callback&lt;Array&lt;string&gt;&gt;): void
@@ -2193,19 +1939,3 @@ off(event:'dataChange', type: SubscribeType, observer: Callback&lt;Array&lt;stri
 | event | string | 是 | 取值为'dataChange'，表示数据更改。 |
 | type | [SubscribeType](#subscribetype8)    | 是 | 订阅类型。 |
 | observer | Callback&lt;Array&lt;string&gt;&gt; | 是 | 指已注册的数据更改观察者。Array&lt;string>为数据库中的数据发生改变的对端设备ID。 |
-
-**示例：**
-
-```ts
-let devices: Array<string>;
-
-try {
-  rdbStore.off('dataChange', data_rdb.SubscribeType.SUBSCRIBE_TYPE_REMOTE, (storeObserver: Array<string>) => {
-    devices.forEach((device) => {
-      console.info('device=' + device + ' data changed')
-    })
-  })
-} catch (err) {
-  console.error('Unregister observer failed')
-}
-```

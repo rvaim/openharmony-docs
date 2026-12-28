@@ -4,7 +4,7 @@
 <!--Owner: @gcw_7KSyM10J; @devil_red-->
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=bfa7b06f51711f609e34fec6399c10b909c2ba85 translatedAt=2026-12-03T10:48:31.673Z pushedAt=2026-12-04T02:11:19.059Z nl=1 -->
 
 The module provides the **AVCastPicker** component, which offers a unified entry for device discovery and connection.

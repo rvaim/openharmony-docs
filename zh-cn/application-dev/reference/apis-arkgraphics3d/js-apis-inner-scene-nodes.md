@@ -347,7 +347,7 @@ function count(): void {
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
 | position | [Position3](js-apis-inner-scene-types.md#position3) | 否 | 否 | 节点位置，单位为世界坐标系下的场景单位（比如cm、m、km等）。 |
-| rotation | [Quaternion](js-apis-inner-scene-types.md#quaternion) | 否 | 否 | 节点旋转角度。 |
+| rotation | [Quaternion](js-apis-inner-scene-types.md#quaternion) | 否 | 否 | 节点旋转，使用归一化后的四元数表示，默认值为(0, 0, 0, 1)，表示无旋转。 |
 | scale | [Scale3](js-apis-inner-scene-types.md#scale3) | 否 | 否 | 节点缩放。 |
 | visible | boolean | 否 | 否 | 节点是否可见。true表示该节点可见，false表示不可见。 |
 | nodeType | [NodeType](#nodetype) | 是 | 否 | 节点类型。 |

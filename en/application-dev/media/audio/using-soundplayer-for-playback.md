@@ -11,7 +11,7 @@ status: active
 <!--Owner: @boxwall-->
 <!--Designer: @huyue57-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=4d2fd13ae25d5c3e7eb7b7d529e6252c6b6db7cf translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
 
 Starting from API version 23, system sound effect playback is supported.

@@ -1167,7 +1167,7 @@ napi_status napi_load_module_with_info(napi_env env,
 
 - [in] path: 要加载的模块的路径。
 
-- [in] module_info: 模块信息。这是一个包含模块信息字符串。模块信息可以用于指定模块的版本、作者、描述等详细信息。
+- [in] module_info: 模块信息。这是一个包含模块信息的字符串。模块信息可以用于指定模块的版本、作者、描述等详细信息。
 
 - [out] result: 指向napi_value的指针，用于接收模块的结果。
 
@@ -1446,7 +1446,7 @@ napi_status napi_create_sendable_arraybuffer(napi_env env, size_t byte_length, v
 
 - [in] byte_length：要创建的ArrayBuffer的大小。
 
-- [in] data：指向底层字节缓冲区的指针。
+- [out] data：指向底层字节缓冲区的指针。
 
 - [out] result：一个napi_value类型的指针，用于存储创建的ArrayBuffer。
 

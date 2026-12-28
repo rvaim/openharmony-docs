@@ -5,7 +5,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=f77bcdbb4a211b5eca20e17030f1064cfd136d1b translatedAt=2026-12-03T11:16:36.293Z pushedAt=2026-12-04T04:54:01.791Z nl=1 -->
 
 ## Overview

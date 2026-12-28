@@ -217,19 +217,6 @@ goToLastRow(): boolean
   | -------- | -------- |
   | boolean | 如果成功移动结果集到最后一行，则为true；否则为false。 |
 
-**示例：**
-
-```ts
-let predicatesGoLast = new dataRdb.RdbPredicates("EMPLOYEE");
-let promiseQueryGoLast = rdbStore.query(predicatesGoLast, ["ID", "NAME", "AGE", "SALARY", "CODES"]);
-promiseQueryGoLast.then((resultSet) => {
-  resultSet.goToLastRow();
-  resultSet.close();
-}).catch((err) => {
-  console.error('query failed');
-});
-```
-
 ### goToNextRow
 
 goToNextRow(): boolean
@@ -244,19 +231,6 @@ goToNextRow(): boolean
   | -------- | -------- |
   | boolean | 如果成功移动结果集到下一行，则为true；否则为false。 |
 
-**示例：**
-
-```ts
-let predicatesGoNext = new dataRdb.RdbPredicates("EMPLOYEE");
-let promiseQueryGoNext = rdbStore.query(predicatesGoNext, ["ID", "NAME", "AGE", "SALARY", "CODES"]);
-promiseQueryGoNext.then((resultSet) => {
-  resultSet.goToNextRow();
-  resultSet.close();
-}).catch((err) => {
-  console.error('query failed');
-});
-```
-
 ### goToPreviousRow
 
 goToPreviousRow(): boolean
@@ -270,19 +244,6 @@ goToPreviousRow(): boolean
   | 类型 | 说明 |
   | -------- | -------- |
   | boolean | 如果成功移动结果集到上一行，则为true；否则为false。 |
-
-**示例：**
-
-```ts
-let predicatesGoPrev = new dataRdb.RdbPredicates("EMPLOYEE");
-let promiseQueryGoPrev = rdbStore.query(predicatesGoPrev, ["ID", "NAME", "AGE", "SALARY", "CODES"]);
-promiseQueryGoPrev.then((resultSet) => {
-  resultSet.goToPreviousRow();
-  resultSet.close();
-}).catch((err) => {
-  console.error('query failed');
-});
-```
 
 ### getBlob
 
@@ -421,16 +382,3 @@ close(): void
 关闭结果集。
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
-
-**示例：**
-
-```ts
-let predicatesClose = new dataRdb.RdbPredicates("EMPLOYEE");
-let promiseClose = rdbStore.query(predicatesClose, ["ID", "NAME", "AGE", "SALARY", "CODES"]);
-promiseClose.then((resultSet) => {
-  resultSet.close();
-}).catch((err) => {
-  console.error('resultset close failed');
-});
-```
-

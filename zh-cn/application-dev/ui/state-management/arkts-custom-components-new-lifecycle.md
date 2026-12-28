@@ -165,7 +165,6 @@ struct Child {
 <!-- @[ComponentActiveLazyCreate](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomLifecycleNew/entry/src/main/ets/pages/ComponentActiveLazyCreate.ets) -->
 
 ``` TypeScript
-// Index.ets
 @Entry
 @Component
 struct Index {
@@ -1020,7 +1019,7 @@ struct Child {
 }
 
 export class MyObserver implements CustomComponentLifecycleObserver {
-  // 重写CustomComponentLifecycleObserver中的生命周期事件，CustomComponentLifecycleObserver无法监听父组件的aboutToInit
+  // 重写CustomComponentLifecycleObserver中的生命周期事件
   aboutToAppear() {
     hilog.info(0x0000, 'testTag', 'MyObserver aboutToAppear');
   }
@@ -1034,7 +1033,6 @@ export class MyObserver implements CustomComponentLifecycleObserver {
   aboutToRecycle() {
     hilog.info(0x0000, 'testTag', 'MyObserver aboutToRecycle');
   }
-  // 在父组件的aboutToDelete函数中解除注册监听，则无法监听父组件的aboutToDisappear
   aboutToDisappear() {
     hilog.info(0x0000, 'testTag', 'MyObserver aboutToDisappear');
   }
@@ -1093,7 +1091,6 @@ aboutToAppear是自定义组件build之前执行，aboutToDisappear是自定义�
 <!-- @[LifecycleDifference](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomLifecycleNew/entry/src/main/ets/pages/LifecycleDifference.ets) -->
 
 ``` TypeScript
-// Index.ets
 import { SwiperExample } from './SwiperPage';
 
 @Entry

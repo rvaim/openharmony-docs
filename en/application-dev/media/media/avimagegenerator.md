@@ -11,7 +11,7 @@ status: active
 <!--Owner: @hanzhengshi-->
 <!--Designer: @chris2981-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=a3055b805563aa4fb1f518a5e1cb626249f5f59a translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 You can use the [AVImageGenerator](media-kit-intro.md#avimagegenerator) to obtain a thumbnail at a specified time from a local video resource. This topic describes the AVImageGenerator features using thumbnail extraction from a video resource as an example.

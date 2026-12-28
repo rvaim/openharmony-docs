@@ -4,7 +4,7 @@
 <!--Owner: @songshenke-->
 <!--Designer: @zhanganxiang1-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=24d41a0bca6541c58a989fa09a384d3cf0eeb920 translatedAt=2026-11-03T03:35:00.305Z pushedAt=2026-11-04T03:11:46.914Z nl=1 -->
 
 AudioRecordingManager is the recording policy management module in the audio system. This module provides recording policy management capabilities, including collaborative recording and recording control. When you need to configure recording policies or manage the system recording control panel, use the APIs of this module to perform related operations.

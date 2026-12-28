@@ -327,6 +327,111 @@ AttributeModifier可以分离UI与样式，支持参数传递及业务逻辑编�
   
   ![AttributeModifier](figures/AttributeModifier02.gif) 
 
+## 自定义Modifier
+
+从API version 12开始，开发者可使用自定义Modifier构建组件并配置属性，通过此自定义的Modifier可调用所封装组件的属性和样式接口。适用于需要封装和复用组件属性配置的场景，可简化组件样式管理并提高代码复用性。
+
+**自定义Modifier支持范围：**  
+
+| 名称 | 说明 |
+| ----------------- | --------------- |
+| CommonModifier | 通用属性对应的Modifier |
+| ColumnModifier | - |
+| ColumnSplitModifier | - |
+| RowModifier | - |
+| RowSplitModifier | - |
+| SideBarContainerModifier | - |
+| BlankModifier | - |
+| DividerModifier | - |
+| GridColModifier | - |
+| GridRowModifier | - |
+| NavDestinationModifier | - |
+| NavigatorModifier | - |
+| StackModifier | - |
+| NavigationModifier | - |
+| NavRouterModifier | - |
+| StepperItemModifier | - |
+| StepperModifier<sup>20+</sup> | - |
+| TabsModifier | - |
+| GridModifier | - |
+| GridItemModifier | - |
+| ListModifier | - |
+| ListItemModifier | - |
+| ListItemGroupModifier | - |
+| ScrollModifier | - |
+| SwiperModifier | - |
+| WaterFlowModifier | - |
+| ButtonModifier | - |
+| CounterModifier | - |
+| TextPickerModifier | - |
+| TimePickerModifier | - |
+| ToggleModifier | - |
+| CalendarPickerModifier | - |
+| CheckboxModifier | - |
+| CheckboxGroupModifier | - |
+| DatePickerModifier | - |
+| RadioModifier | - |
+| RatingModifier | - |
+| SelectModifier | - |
+| SliderModifier | - |
+| PatternLockModifier | - |
+| SpanModifier | - |
+| SymbolSpanModifier | - |
+| ContainerSpanModifier | - |
+| RichEditorModifier | - |
+| RefreshModifier | - |
+| SearchModifier | - |
+| TextAreaModifier | - |
+| TextModifier | - |
+| TextInputModifier | - |
+| ImageSpanModifier | - |
+| ImageAnimatorModifier | - |
+| ImageModifier | - |
+| VideoModifier | - |
+| DataPanelModifier | - |
+| GaugeModifier | - |
+| LoadingProgressModifier | - |
+| MarqueeModifier | - |
+| ProgressModifier | - |
+| QRCodeModifier | - |
+| TextClockModifier | - |
+| TextTimerModifier | - |
+| LineModifier | - |
+| PathModifier | - |
+| PolygonModifier | - |
+| PolylineModifier | - |
+| RectModifier | - |
+| ShapeModifier | - |
+| AlphabetIndexerModifier | - |
+| FormComponentModifier | - |
+| HyperlinkModifier | - |
+| MenuModifier | - |
+| MenuItemModifier | - |
+| PanelModifier | - |
+| SymbolGlyphModifier | - |
+| ParticleModifier | - |
+| UIPickerComponentModifier<sup>22+</sup> | - |
+| ContainerReaderModifier | **起始版本：** 26.0.0 |
+
+未暴露的组件Modifier可以使用CommonModifier。
+
+> **说明：**
+>
+> - StepperModifier从API version 20开始支持，从API version 22开始废弃。建议使用[SwiperModifier](#自定义modifier)替代。
+> - StepperItemModifier从API version 12开始支持，从API version 22开始废弃。建议使用[SwiperModifier](#自定义modifier)替代。
+> - NavigatorModifier从API version 12开始支持，从API version 20开始废弃。建议使用[NavigationModifier](#自定义modifier)替代。
+> - NavRouterModifier从API version 12开始支持，从API version 20开始废弃。建议使用[NavigationModifier](#自定义modifier)替代。
+> - PanelModifier从API version 12开始支持，从API version 20开始废弃。建议使用通用属性[bindSheet()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sheet-transition.md#bindsheet)替代。
+>
+> 自定义Modifier使用注意事项：
+>
+> 1. 设置自定义Modifier给一个组件，该组件对应属性生效。
+> 2. 自定义Modifier属性值变化，组件对应属性也会变化。自定义Modifier类型为基类，构造的对象为子类对象，使用时要通过as进行类型断言为子类。
+> 3. 一个自定义Modifier设置给两个组件，Modifier属性变化的时候对两个组件同时生效。
+> 4. 一个Modifier设置了属性A和属性B，再设置属性C和属性D，4个属性同时在组件上生效。
+> 5. 自定义Modifier不支持@State装饰的状态数据的变化感知，见[示例3（自定义Modifier不支持感知@State装饰的状态数据变化）](../reference/apis-arkui/arkui-ts/ts-universal-attributes-attribute-modifier.md#示例3自定义modifier不支持感知state装饰的状态数据变化)。
+> 6. 多次通过attributeModifier()设置属性时，生效的属性为所有属性的并集，相同属性以最后设置的值为准。
+
   ## 属性或事件对attributeModifier的支持情况
   
   通过attributeModifier动态设置属性或事件的能力从API version 11开始支持。
