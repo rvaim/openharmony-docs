@@ -154,13 +154,13 @@ Defines an enum for blend modes. In blend mode, each operation generates a new c
 | BLEND_MODE_SCREEN | Screen mode. r = s + d - s * d.|
 | BLEND_MODE_OVERLAY | Overlay mode. Selectively applies the MULTIPLY or SCREEN mode based on the brightness of the target pixel to enhance contrast. |
 | BLEND_MODE_DARKEN | Darken mode. rc = s + d - max(s * da, d * sa), ra = s + (1 - sa) * d.|
-| BLEND_MODE_LIGHTEN | Lighten mode. rc = rc = s + d - min(s * da, d * sa), ra = s + (1 - sa) * d.|
+| BLEND_MODE_LIGHTEN | Lighten mode. rc = s + d - min(s * da, d * sa), ra = s + (1 - sa) * d.|
 | BLEND_MODE_COLOR_DODGE | Color dodge mode. Brightens the target pixel to reflect the source pixel by reducing contrast. |
 | BLEND_MODE_COLOR_BURN | Color burn mode. Darkens the target pixel to reflect the source pixel by increasing contrast. |
 | BLEND_MODE_HARD_LIGHT | Hard light mode. Selectively applies the MULTIPLY or SCREEN mode based on the brightness of the source pixel. |
 | BLEND_MODE_SOFT_LIGHT | Soft light mode. Softly brightens or darkens the target pixel based on the brightness of the source pixel. |
 | BLEND_MODE_DIFFERENCE | Difference mode. rc = s + d - 2 * (min(s * da, d * sa)), ra = s + (1 - sa) * d.|
-| BLEND_MODE_EXCLUSION | Exclusion mode. rc = s + d - two(s * d), ra = s + (1 - sa) * d.|
+| BLEND_MODE_EXCLUSION | Exclusion mode. rc = s + d - 2 * (s * d), ra = s + (1 - sa) * d.|
 | BLEND_MODE_MULTIPLY | Multiply mode. r = s * (1 - da) + d * (1 - sa) + s * d.|
 | BLEND_MODE_HUE | Hue mode. Uses the hue of the source pixel and the saturation and brightness of the target pixel. |
 | BLEND_MODE_SATURATION | Saturation mode. Uses the saturation of the source pixel and the hue and brightness of the target pixel. |

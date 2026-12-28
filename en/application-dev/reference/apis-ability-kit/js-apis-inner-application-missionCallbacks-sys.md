@@ -39,7 +39,7 @@ notifyMissionsChanged is a callback function for mission listening, used to noti
 
 **Parameters**
 
-| Name| Template| Mandatory| Description|
+| Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | deviceId | string | Yes | Device ID, indicating the remote device where the mission change occurred. |
 
@@ -90,7 +90,7 @@ notifySnapshot is a callback function for mission listening, used to notify miss
 
 **Parameters**
 
-| Name| Template| Mandatory| Description|
+| Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | deviceId |  string | Yes | Device ID of the remote device whose snapshot changes. |
 | mission |  number | Yes | Mission ID of the mission whose snapshot changes. |
@@ -141,7 +141,7 @@ notifyNetDisconnect is a callback function for mission listening, used to notify
 
 **Parameters**
 
-| Name| Template| Mandatory| Description|
+| Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | deviceId |  string | Yes | Device ID of the remote device whose network is disconnected. |
 | state |  number | Yes | Network connection status. The value is fixed at 0, indicating that the network connection is disconnected. |

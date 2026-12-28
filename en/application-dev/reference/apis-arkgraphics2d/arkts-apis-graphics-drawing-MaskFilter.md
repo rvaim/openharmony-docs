@@ -45,7 +45,7 @@ Creates a mask filter with a blur effect.
 
 | Type                     | Description               |
 | ------------------------- | ------------------ |
-| [MaskFilter](arkts-apis-graphics-drawing-MaskFilter.md) | **Maskfilter** object created.|
+| [MaskFilter](arkts-apis-graphics-drawing-MaskFilter.md) | **MaskFilter** object created.|
 
 **Error codes** 
 

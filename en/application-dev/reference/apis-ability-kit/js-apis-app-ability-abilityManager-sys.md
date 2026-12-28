@@ -1349,7 +1349,7 @@ try {
 
 offPreloadedUIExtensionAbilityDestroyed(callback?: PreloadedUIExtensionAbilityDestroyedFn): void
 
-Unsubscribes from loaded events of a preloaded [UIExtensionAbility](./js-apis-app-ability-uiExtensionAbility.md) instance in the current process.
+Unsubscribes from destroyed events of a preloaded [UIExtensionAbility](./js-apis-app-ability-uiExtensionAbility.md) instance in the current process.
 
 **Model restriction:** This API can be used only in the stage model.
 
