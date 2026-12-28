@@ -115,9 +115,7 @@ ImageReceiver可以接收相机预览流中的图片，实现[双路预览](../c
        })
      })
    }
-   ```
-
-<!-- @[adjust_width](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/ReceiverUtility.ets) -->       
+   ```    
 
 通过[image.Component()](../../reference/apis-image-kit/arkts-apis-image-i.md#component9)解析图片的buffer数据。
 
