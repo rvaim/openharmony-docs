@@ -1324,9 +1324,9 @@ try {
 
 ## usbManager.addAllowedOpticalDiscDriveBurnUsbDevicesForAccount
 
-addAllowedOpticalDiscDriveBurnUsbDevicesForAccount(usbDevices: Array\<UsbDevice>, accountId: number): void
+addAllowedOpticalDiscDriveBurnUsbDevicesForAccount(usbDevices: Array\<UsbDevice>, accountId: number): Promise\<void>
 
-为指定用户添加外置USB光驱刻录设备可用名单，单次最多添加10000条可用名单数据。添加时不影响正在进行光驱刻录的设备。策略热生效，无需重新插拔光驱设备即可对光驱刻录进行管控。可用名单添加完成后，仅允许可用名单中的设备进行刻录。当光驱刻录设备可用名单为空时，不对光驱刻录进行管控。
+为指定用户添加外置USB光驱刻录设备可用名单，单次最多添加10000条可用名单数据。添加时不影响正在进行光驱刻录的设备。策略热生效，无需重新插拔光驱设备即可对光驱刻录进行管控。可用名单添加完成后，仅允许可用名单中的设备进行刻录。当光驱刻录设备可用名单为空时，不对光驱刻录进行管控。使用Promise异步回调。
 
 **起始版本：** 26.1.0
 
@@ -1345,6 +1345,12 @@ addAllowedOpticalDiscDriveBurnUsbDevicesForAccount(usbDevices: Array\<UsbDevice>
 | usbDevices | Array\<[UsbDevice](#usbdevice)>   | 是   | 待添加的指定用户的外置USB光驱刻录设备数组。数组长度上限为10000，且不能为空。 |
 | accountId  | number                            | 是   | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
 
+**返回值：**
+
+| 类型           | 说明                         |
+| -------------- | ---------------------------- |
+| Promise\<void> | Promise对象，无返回结果。    |
+
 **错误码：**
 
 以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
@@ -1364,6 +1370,7 @@ addAllowedOpticalDiscDriveBurnUsbDevicesForAccount(usbDevices: Array\<UsbDevice>
 
 ```ts
 import { usbManager } from '@kit.MDMKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 // 需根据实际情况进行替换
 let accountId: number = 100;
@@ -1372,19 +1379,18 @@ let usbDevices: Array<usbManager.UsbDevice> = [{
   productId: 5678,
   serial: 'SN123456789'
 }];
-try {
-  usbManager.addAllowedOpticalDiscDriveBurnUsbDevicesForAccount(usbDevices, accountId);
+usbManager.addAllowedOpticalDiscDriveBurnUsbDevicesForAccount(usbDevices, accountId).then(() => {
   console.info('Succeeded in adding allowed optical disc drive burn USB devices for account.');
-} catch (err) {
-  console.error(`Failed to add allowed optical disc drive burn USB devices for account. Code: ${err.code}, message: ${err.message}`);
-}
+}).catch((err: BusinessError) => {
+  console.error(`Failed to add allowed optical disc drive burn USB devices for account. Code is ${err.code}, message is ${err.message}`);
+});
 ```
 
 ## usbManager.removeAllowedOpticalDiscDriveBurnUsbDevicesForAccount
 
-removeAllowedOpticalDiscDriveBurnUsbDevicesForAccount(usbDevices: Array\<UsbDevice>, accountId: number): void
+removeAllowedOpticalDiscDriveBurnUsbDevicesForAccount(usbDevices: Array\<UsbDevice>, accountId: number): Promise\<void>
 
-为指定用户移除外置USB光驱刻录设备可用名单，单次最多移除10000条可用名单数据。移除时不影响正在进行光驱刻录的设备。策略热生效，无需重新插拔光驱设备即可对光驱刻录进行管控。移除后，仅允许可用名单中剩余的设备进行刻录。当光驱刻录设备可用名单为空时，不对光驱刻录进行管控。
+为指定用户移除外置USB光驱刻录设备可用名单，单次最多移除10000条可用名单数据。移除时不影响正在进行光驱刻录的设备。策略热生效，无需重新插拔光驱设备即可对光驱刻录进行管控。移除后，仅允许可用名单中剩余的设备进行刻录。当光驱刻录设备可用名单为空时，不对光驱刻录进行管控。使用Promise异步回调。
 
 **起始版本：** 26.1.0
 
@@ -1403,6 +1409,12 @@ removeAllowedOpticalDiscDriveBurnUsbDevicesForAccount(usbDevices: Array\<UsbDevi
 | usbDevices | Array\<[UsbDevice](#usbdevice)>   | 是   | 待移除的指定用户的外置USB光驱刻录设备数组。数组长度上限为10000，且不能为空。 |
 | accountId  | number                            | 是   | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
 
+**返回值：**
+
+| 类型           | 说明                         |
+| -------------- | ---------------------------- |
+| Promise\<void> | Promise对象，无返回结果。    |
+
 **错误码：**
 
 以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
@@ -1422,6 +1434,7 @@ removeAllowedOpticalDiscDriveBurnUsbDevicesForAccount(usbDevices: Array\<UsbDevi
 
 ```ts
 import { usbManager } from '@kit.MDMKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 // 需根据实际情况进行替换
 let accountId: number = 100;
@@ -1430,19 +1443,18 @@ let usbDevices: Array<usbManager.UsbDevice> = [{
   productId: 5678,
   serial: 'SN123456789'
 }];
-try {
-  usbManager.removeAllowedOpticalDiscDriveBurnUsbDevicesForAccount(usbDevices, accountId);
+usbManager.removeAllowedOpticalDiscDriveBurnUsbDevicesForAccount(usbDevices, accountId).then(() => {
   console.info('Succeeded in removing allowed optical disc drive burn USB devices for account.');
-} catch (err) {
-  console.error(`Failed to remove allowed optical disc drive burn USB devices for account. Code: ${err.code}, message: ${err.message}`);
-}
+}).catch((err: BusinessError) => {
+  console.error(`Failed to remove allowed optical disc drive burn USB devices for account. Code is ${err.code}, message is ${err.message}`);
+});
 ```
 
 ## usbManager.getAllowedOpticalDiscDriveBurnUsbDevicesForAccount
 
-getAllowedOpticalDiscDriveBurnUsbDevicesForAccount(accountId: number, policyType?: common.QueryPolicy): Array\<UsbDevice>
+getAllowedOpticalDiscDriveBurnUsbDevicesForAccount(accountId: number, policyType?: common.QueryPolicy): Promise\<Array\<UsbDevice>>
 
-获取指定用户的外置USB光驱刻录设备可用名单。可在修改策略前获取指定用户的现有可用名单进行评估，或在管理界面展示指定用户的可用名单状态。
+获取指定用户的外置USB光驱刻录设备可用名单。可在修改策略前获取指定用户的现有可用名单进行评估，或在管理界面展示指定用户的可用名单状态。使用Promise异步回调。
 
 **起始版本：** 26.1.0
 
@@ -1463,7 +1475,7 @@ getAllowedOpticalDiscDriveBurnUsbDevicesForAccount(accountId: number, policyType
 
 | 类型                                       | 说明                                       |
 | ------------------------------------------ | ------------------------------------------ |
-| Array\<[UsbDevice](#usbdevice)> | 指定用户的外置USB光驱刻录设备可用名单数组。 |
+| Promise\<Array\<[UsbDevice](#usbdevice)>> | Promise对象，返回指定用户的外置USB光驱刻录设备可用名单数组。 |
 
 **错误码：**
 
@@ -1481,15 +1493,15 @@ getAllowedOpticalDiscDriveBurnUsbDevicesForAccount(accountId: number, policyType
 
 ```ts
 import { usbManager, common } from '@kit.MDMKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 
-try {
-  // 参数需根据实际情况进行替换
-  let accountId: number = 100;
-  let result: Array<usbManager.UsbDevice> = usbManager.getAllowedOpticalDiscDriveBurnUsbDevicesForAccount(accountId, common.QueryPolicy.SELF);
+// 参数需根据实际情况进行替换
+let accountId: number = 100;
+usbManager.getAllowedOpticalDiscDriveBurnUsbDevicesForAccount(accountId, common.QueryPolicy.SELF).then((result: Array<usbManager.UsbDevice>) => {
   console.info(`Succeeded in getting allowed optical disc drive burn USB devices for account. Result: ${JSON.stringify(result)}`);
-} catch (err) {
-  console.error(`Failed to get allowed optical disc drive burn USB devices for account. Code: ${err.code}, message: ${err.message}`);
-}
+}).catch((err: BusinessError) => {
+  console.error(`Failed to get allowed optical disc drive burn USB devices for account. Code is ${err.code}, message is ${err.message}`);
+});
 ```
 
 ## usbManager.setUsbInterceptEnable
