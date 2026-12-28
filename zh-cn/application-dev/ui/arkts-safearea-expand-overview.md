@@ -6,9 +6,9 @@
 <!--Tester: @Brilliantry_Rui-->
 <!--Adviser: @Brilliantry_Rui-->
 
-开发应用页面时，ArkUI默认将正文、图标和交互控件布局在安全区域内，自动避让状态栏、底部导航区域等避让区域，防止内容被遮挡或交互受到干扰。当页面背景、标题栏与底栏背景、视频画面或滚动内容需要铺满窗口边缘、避免四周留白时，就可以让这些元素从安全区域向外延伸至避让区域。
+开发应用页面时，在全屏主窗等常规场景下，ArkUI默认将正文、图标和交互控件布局在安全区域内，自动避让状态栏、底部导航区域等避让区域，防止内容被遮挡或交互受到干扰。当页面背景、标题栏与底栏背景、视频画面或滚动内容需要铺满窗口边缘、避免四周留白时，就可以让这些元素从安全区域向外延伸至避让区域。
 
-针对该场景，ArkUI提供了安全区域延伸的组件级沉浸式方案：按需对组件声明即可生效，无需监听避让区域并在回调中手动计算和调整样式。典型场景的开发步骤与示例请参见[安全区域延伸开发指导](arkts-safearea-expand-guide.md)，配置与生效类问题排查请参见[安全区域延伸常见问题](arkts-safearea-expand-faq.md)。与窗口沉浸式的使用场景差异如下：
+针对该场景，ArkUI提供了安全区域延伸的组件级沉浸式方案：按需对组件声明即可生效，无需监听避让区域并在回调中手动计算和调整样式。不同设备与窗口形态的默认避让差异请参见[不同设备与窗口形态的避让行为](#不同设备与窗口形态的避让行为)，典型场景的开发步骤与示例请参见[安全区域延伸开发指导](arkts-safearea-expand-guide.md)，配置与生效类问题排查请参见[安全区域延伸常见问题](arkts-safearea-expand-faq.md)。与窗口沉浸式的使用场景差异如下：
 
 | 方案 | 适用场景 | 实现效果与特点 |
 | --- | --- | --- |
@@ -111,11 +111,11 @@ ArkUI在不同设备形态与窗口状态下的默认避让行为存在差异，
 
 | 窗口或显示形态 | 适用设备 | 涉及的系统避让与硬件遮挡区域 | 默认是否避让 | 手动启用或关闭方式 |
 | --- | --- | --- | --- | --- |
-| 全屏主窗 | 手机、平板、折叠屏 | 状态栏、底部导航区域、固定态软键盘；挖孔屏还包含摄像头挖孔或刘海区域。 | 默认避让状态栏、底部导航区域与软键盘（横竖屏旋转、换边或折叠开合时自动重算）；默认不避让挖孔；部分设备的三键导航栏需单独启用避让。 | 关闭整窗避让：调用[setWindowLayoutFullScreen()](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowlayoutfullscreen9)传入true进入沉浸式布局。<br/>启用挖孔避让：按[安全区域](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md)配置avoid_cutout，或配置[ImmersiveStrategy.AVOID_CUTOUT](../reference/apis-arkui/arkui-ts/ts-appendix-enums.md#immersivestrategy)（后者优先级低于module.json5中的avoid_cutout配置）。<br/>启用三键导航栏避让：从API版本26.1.0开始，配置[ImmersiveStrategy.AVOID_FLOAT_NAV](../reference/apis-arkui/arkui-ts/ts-appendix-enums.md#immersivestrategy)。<br/>改变软键盘避让模式：调用[setKeyboardAvoidMode()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#setkeyboardavoidmode11)切换避让模式，或设为KeyboardAvoidMode.NONE关闭避让。 |
-| 分屏、悬浮窗 | 手机、平板、折叠屏 | 窗口顶部控制条、固定态软键盘，以及与窗口边缘重叠的系统避让区域。 | 仅默认避让与窗口边缘重叠的边，随窗口位置实时更新。 | 关闭整窗避让：与全屏主窗相同。 |
+| 全屏主窗 | 手机、平板、折叠屏 | 状态栏、底部导航区域、固定态软键盘；挖孔屏还包含摄像头挖孔或刘海区域。 | 默认避让状态栏、底部导航区域与软键盘（横竖屏旋转、换边或折叠开合时自动重算）；默认不避让挖孔；当三键导航栏作为独立避让区域（[TYPE_FLOAT_NAVIGATION](../reference/apis-arkui/arkts-apis-window-e.md#avoidareatype7)）提供时，需单独启用避让。 | 关闭整窗避让：调用[setWindowLayoutFullScreen()](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowlayoutfullscreen9)传入true进入沉浸式布局。<br/>启用挖孔避让：按[安全区域](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md)配置avoid_cutout，或配置[ImmersiveStrategy.AVOID_CUTOUT](../reference/apis-arkui/arkui-ts/ts-appendix-enums.md#immersivestrategy)（后者优先级低于module.json5中的avoid_cutout配置）。<br/>启用三键导航栏避让：从API版本26.1.0开始，配置[ImmersiveStrategy.AVOID_FLOAT_NAV](../reference/apis-arkui/arkui-ts/ts-appendix-enums.md#immersivestrategy)。<br/>改变软键盘避让模式：调用[setKeyboardAvoidMode()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#setkeyboardavoidmode11)切换避让模式，或设为KeyboardAvoidMode.NONE关闭避让。 |
+| 分屏、悬浮窗 | 手机、平板、折叠屏 | 窗口顶部控制条、固定态软键盘，以及与窗口边缘重叠的系统避让区域。 | 仅默认避让与窗口边缘重叠的边，随窗口位置实时更新。 | 关闭整窗避让：调用[setWindowLayoutFullScreen()](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowlayoutfullscreen9)传入true进入沉浸式布局。 |
 | [自由窗口](../windowmanager/freeform-window-overview.md)主窗 | PC/2in1、平板、手机 | 窗口标题栏（隐藏标题栏后，右上角保留最小化、最大化、关闭等窗口控制按钮）；输入时包含固定态软键盘。 | 显示标题栏时，标题栏位于页面外，不遮挡内容；隐藏标题栏后，右上角控制按钮默认不避让。 | 隐藏标题栏：调用[setWindowDecorVisible()](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowdecorvisible11)传入false。<br/>启用控制按钮避让：从API版本26.1.0开始，配置[ImmersiveStrategy.AVOID_WINDOW_CONTROLS](../reference/apis-arkui/arkui-ts/ts-appendix-enums.md#immersivestrategy)。 |
-| 半折叠悬停 | 折叠屏 | 除常规系统栏外，还包含屏内折痕区域。 | 折痕区域不属于常规四边安全区，页面布局默认不自动避让。 | 悬停布局：使用[FolderStack](../reference/apis-arkui/arkui-ts/ts-container-folderstack.md)或[FoldSplitContainer](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-FoldSplitContainer.md)避开折痕。<br/>弹窗与标题栏：[CustomDialog](../reference/apis-arkui/arkui-ts/ts-methods-custom-dialog-box.md#customdialogcontrolleroptions对象说明)等弹出框、[bindSheet](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sheet-transition.md#bindsheet)、[bindPopup](../reference/apis-arkui/arkui-ts/ts-universal-attributes-popup.md#bindpopup)、[bindMenu](../reference/apis-arkui/arkui-ts/ts-universal-attributes-menu.md#bindmenu)及[Navigation](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#navigationtitleoptions11)标题栏，均可通过enableHoverMode响应悬停态（部分支持hoverModeArea）。<br/>自定义避让：调用[display.getCurrentFoldCreaseRegion()](../reference/apis-arkui/js-apis-display.md#displaygetcurrentfoldcreaseregion10)获取折痕区域自行排版。 |
-| 圆形屏幕 | 穿戴设备 | 圆形屏幕的弧形边角裁切区域。 | 圆形边角裁切不属于常规四边安全区，默认不自动内缩避让。 | 识别屏幕形状：通过[ScreenShape](../reference/apis-arkui/js-apis-display.md#screenshape18)判断是否为ScreenShape.ROUND。<br/>界面适配：可选用[ArcList](../reference/apis-arkui/arkui-ts/ts-container-arclist.md)、[ArcSwiper](../reference/apis-arkui/arkui-ts/ts-container-arcswiper.md)、[ArcButton](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-ArcButton.md)等弧形组件顺应弧边；普通内容布局需自行预留边角内边距。 |
+| 半折叠悬停 | 折叠屏 | 除常规系统栏外，还包含屏内折痕区域。 | 折痕区域不属于常规四边安全区域，页面布局默认不自动避让。 | 悬停布局：使用[FolderStack](../reference/apis-arkui/arkui-ts/ts-container-folderstack.md)或[FoldSplitContainer](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-FoldSplitContainer.md)避开折痕。<br/>弹窗与标题栏：[CustomDialog](../reference/apis-arkui/arkui-ts/ts-methods-custom-dialog-box.md#customdialogcontrolleroptions对象说明)等弹出框与[bindSheet](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sheet-transition.md#bindsheet)可通过enableHoverMode和hoverModeArea响应悬停态，[bindPopup](../reference/apis-arkui/arkui-ts/ts-universal-attributes-popup.md#bindpopup)、[bindMenu](../reference/apis-arkui/arkui-ts/ts-universal-attributes-menu.md#bindmenu)及[Navigation](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#navigationtitleoptions11)标题栏可通过enableHoverMode响应悬停态。<br/>自定义避让：调用[display.getCurrentFoldCreaseRegion()](../reference/apis-arkui/js-apis-display.md#displaygetcurrentfoldcreaseregion10)获取折痕区域自行排版。 |
+| 圆形屏幕 | 穿戴设备 | 圆形屏幕的弧形边角裁切区域。 | 圆形边角裁切不属于常规四边安全区域，默认不自动内缩避让。 | 识别屏幕形状：通过[ScreenShape](../reference/apis-arkui/js-apis-display.md#screenshape18)判断是否为ScreenShape.ROUND。<br/>界面适配：可选用[ArcList](../reference/apis-arkui/arkui-ts/ts-container-arclist.md)、[ArcSwiper](../reference/apis-arkui/arkui-ts/ts-container-arcswiper.md)、[ArcButton](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-ArcButton.md)等弧形组件顺应弧边；普通内容布局需自行预留边角内边距。 |
 | 全屏主窗 | 智慧屏、车机 | 车机包含系统导航栏或工具栏；智慧屏按系统配置显示状态栏等区域。 | 按系统实际下发的避让区域默认避让。 | 关闭整窗避让：调用[setWindowLayoutFullScreen()](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowlayoutfullscreen9)传入true进入沉浸式布局；焦点与边缘内容需保留安全边距。 |
 | [应用子窗](../windowmanager/subwindow-guide.md) | 各设备通用 | 子窗与屏幕边缘重叠的系统避让区域。 | 创建后默认进入沉浸式布局，不自动避让。 | 启用默认避让：调用[setWindowLayoutFullScreen()](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowlayoutfullscreen9)传入false退出沉浸式布局。 |
 | [全局悬浮窗](../windowmanager/global-floating-window-guide.md) | PC/2in1 | 悬浮窗与屏幕边缘重叠的系统避让区域。 | 默认不自动避让，且默认无法获取避让区域。 | 启用避让区获取：调用[setSystemAvoidAreaEnabled()](../reference/apis-arkui/arkts-apis-window-Window.md#setsystemavoidareaenabled18)传入true，再按[窗口沉浸式](../windowmanager/immersive-window-feature.md)自行适配。 |
@@ -126,7 +126,7 @@ ArkUI在不同设备形态与窗口状态下的默认避让行为存在差异，
 >
 > - 固定态软键盘默认避让，可通过[setKeyboardAvoidMode()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#setkeyboardavoidmode11)切换避让方式，或设为KeyboardAvoidMode.NONE关闭避让；悬浮态软键盘不产生底部避让区域。
 >
-> - ArkUI默认避让会将挖孔、右上角控制按钮等局部区域合并为整条边的安全区留白；如需按局部矩形精细排版，可参见[窗口沉浸式](../windowmanager/immersive-window-feature.md)读取原始避让矩形。
+> - ArkUI默认避让会将挖孔、右上角控制按钮等局部区域合并为整条边的安全区域留白；如需按局部矩形精细排版，可参见[窗口沉浸式](../windowmanager/immersive-window-feature.md)读取原始避让矩形。
 
 ### 接口说明
 
@@ -135,11 +135,11 @@ ArkUI在不同设备形态与窗口状态下的默认避让行为存在差异，
 | 接口名 | 说明 |
 | --- | --- |
 | [background()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#background10) | 设置组件背景。用于在不改变宿主布局的前提下，让纯色或自定义背景绘制延伸至邻接避让区域。 |
-| [ignoresLayoutSafeAreaEdges](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#backgroundoptions20对象说明) | BackgroundOptions配置项，配置背景要扩展到的安全区边缘。用于指定自定义背景或纯色背景需要延伸的避让边，从API version 20开始支持。 |
+| [ignoresLayoutSafeAreaEdges](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#backgroundoptions20对象说明) | BackgroundOptions配置项，配置背景要扩展到的安全区域边缘。用于指定自定义背景或纯色背景需要延伸的避让边，从API version 20开始支持。 |
 | [ignoreLayoutSafeArea()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#ignorelayoutsafearea20) | 忽略指定类型的布局安全区域。用于将邻接且可延伸的避让区域纳入组件布局约束，从API version 20开始支持。 |
-| [safeAreaPadding()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-size.md#safeareapadding14) | 设置组件的安全区内边距。用于为容器子内容预留组件级避让区域。 |
+| [safeAreaPadding()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-size.md#safeareapadding14) | 设置组件的安全区域内边距。用于为容器子内容预留组件级避让区域。 |
 | [clipContent()](../reference/apis-arkui/arkui-ts/ts-container-scrollable-common.md#clipcontent14) | 设置滚动容器的内容裁剪区域。用于配合[ContentClipMode.SAFE_AREA](../reference/apis-arkui/arkui-ts/ts-container-scrollable-common.md#contentclipmode14枚举说明)放宽单个滚动容器子项的可见裁剪范围至邻接避让区域。 |
-| [UIContext.applyDefaultImmersiveStrategy()](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#applydefaultimmersivestrategy) | 配置应用默认的安全区域沉浸式策略。用于传入[ImmersiveStrategy](../reference/apis-arkui/arkui-ts/ts-appendix-enums.md#immersivestrategy)数组，在应用首次布局前统一配置全局避让与默认延伸策略，从API版本26.1.0开始支持。 |
+| [UIContext.applyDefaultImmersiveStrategy()](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#applydefaultimmersivestrategy) | 配置应用默认的安全区域沉浸式策略。用于传入一个或多个[ImmersiveStrategy](../reference/apis-arkui/arkui-ts/ts-appendix-enums.md#immersivestrategy)策略值（可变参数），在应用首次布局前统一配置全局避让与默认延伸策略，从API版本26.1.0开始支持。 |
 | [expandSafeArea()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#expandsafearea) | 扩展组件绘制区域至系统避让区域。用于维护存量工程的系统避让区域绘制延伸，新开发页面优先选用上述接口。 |
 | [setKeyboardAvoidMode()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#setkeyboardavoidmode11) | 设置软键盘弹出时页面的避让模式。用于控制页面上抬、压缩或不避让。<!--Del--> |
 | [safeAreaInset()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area-sys.md#safeareainset)（系统接口） | 在容器边缘放置操作区并预留组件级避让区域。用于按操作区实际占用尺寸动态预留避让空间，从API版本26.1.0开始支持，仅系统应用可用。<!--DelEnd--> |

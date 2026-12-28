@@ -47,12 +47,6 @@ export default class EntryAbility extends UIAbility {
 }
 ```
 
-**参考链接**
-
-- [UIContext.applyDefaultImmersiveStrategy()](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#applydefaultimmersivestrategy)
-- [ImmersiveStrategy](../reference/apis-arkui/arkui-ts/ts-appendix-enums.md#immersivestrategy)
-- [为多个List统一设置默认裁剪策略](arkts-safearea-expand-guide.md#为多个list统一设置默认裁剪策略)
-
 ## 带挖孔屏幕的设备中应用页面未避让摄像头挖孔
 
 **问题现象**
@@ -61,13 +55,13 @@ export default class EntryAbility extends UIAbility {
 
 **可能原因**
 
-ArkUI全屏主窗默认仅避让状态栏、底部导航区域与固定态软键盘，默认不避让摄像头挖孔区域，需要开发者显式启用。
+ArkUI全屏主窗默认避让状态栏、底部导航区域与固定态软键盘，默认不避让摄像头挖孔区域，需通过UIContext.applyDefaultImmersiveStrategy()传入ImmersiveStrategy.AVOID_CUTOUT，或在module.json5的metadata中配置avoid_cutout启用挖孔避让。
 
 **解决措施**
 
-根据应用形态任选以下方式启用挖孔避让：
+可按以下任一方式启用挖孔避让（方式一从API版本26.1.0开始支持）：
 
-- 方式一：从API版本26.1.0开始，可在应用首次布局前调用[UIContext.applyDefaultImmersiveStrategy()](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#applydefaultimmersivestrategy)传入[ImmersiveStrategy.AVOID_CUTOUT](../reference/apis-arkui/arkui-ts/ts-appendix-enums.md#immersivestrategy)（调用时机参见[调用UIContext.applyDefaultImmersiveStrategy()设置全局策略后不生效](#调用uicontextapplydefaultimmersivestrategy设置全局策略后不生效)）。该策略的优先级低于module.json5中的avoid_cutout配置，两者同时配置时以module.json5为准。
+- 方式一：在应用首次布局前调用[UIContext.applyDefaultImmersiveStrategy()](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#applydefaultimmersivestrategy)传入[ImmersiveStrategy.AVOID_CUTOUT](../reference/apis-arkui/arkui-ts/ts-appendix-enums.md#immersivestrategy)（调用时机参见[调用UIContext.applyDefaultImmersiveStrategy()设置全局策略后不生效](#调用uicontextapplydefaultimmersivestrategy设置全局策略后不生效)）。该策略的优先级低于module.json5中的avoid_cutout配置，两者同时配置时以module.json5为准。
 
 - 方式二：在[module.json5配置文件](../quick-start/module-configuration-file.md)的[metadata标签](../quick-start/module-configuration-file.md#metadata标签)中添加avoid_cutout配置项，将value设为"true"。
 
@@ -84,12 +78,6 @@ ArkUI全屏主窗默认仅避让状态栏、底部导航区域与固定态软键
     }
   }
   ```
-
-**参考链接**
-
-- [安全区域](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md)
-- [ImmersiveStrategy](../reference/apis-arkui/arkui-ts/ts-appendix-enums.md#immersivestrategy)
-- [屏幕旋转时的延伸与挖孔避让](arkts-safearea-expand-guide.md#屏幕旋转时的延伸与挖孔避让)
 
 ## 设备横竖屏切换时应用页面不跟随旋转
 
@@ -121,9 +109,3 @@ ArkUI全屏主窗默认仅避让状态栏、底部导航区域与固定态软键
    ```
 
 2. 若需要在运行期间按不同页面动态切换旋转策略，可调用窗口的[setPreferredOrientation()](../reference/apis-arkui/arkts-apis-window-Window.md#setpreferredorientation9)接口设置首选方向。
-
-**参考链接**
-
-- [abilities标签](../quick-start/module-configuration-file.md#abilities标签)
-- [窗口旋转](../windowmanager/window-rotation.md)
-- [屏幕旋转时的延伸与挖孔避让](arkts-safearea-expand-guide.md#屏幕旋转时的延伸与挖孔避让)
