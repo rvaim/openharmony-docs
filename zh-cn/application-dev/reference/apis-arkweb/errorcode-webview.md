@@ -166,7 +166,7 @@ Failed to post messages through the port.
 
 **可能原因**
 
-发送消息时，本端端口已关闭。
+发送消息时，本端端口已关闭，或未设置 onMessageEvent 回调。
 
 **处理步骤**
 
