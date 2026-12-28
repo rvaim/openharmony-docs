@@ -11967,7 +11967,7 @@ setSubTitle(subTitle: string): Promise&lt;void&gt;
 
 | 参数名        | 类型      | 必填   | 说明                                 |
 | ---------- | ------- | ---- | ---------------------------------- |
-| title       | string | 是    | 需要设置的时刻副标题内容。 |
+| subTitle       | string | 是    | 需要设置的时刻副标题内容。 |
 
 **返回值：**
 
@@ -15906,7 +15906,7 @@ try {
 | dateModifiedMs| number  | 否 | 是 | 文件修改时的Unix时间戳。单位为毫秒。<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。  |
 | hiddenTime | number  | 否 | 是 | 媒体资产（图片/视频）的隐藏时间。单位为毫秒。<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。  |
 | position<sup>23+</sup> | [PositionType](arkts-apis-photoAccessHelper-e.md#positiontype16)  | 否 | 是 | 媒体资产（图片/视频）的所在位置。<br>**系统接口**：此接口为系统接口。  |
-| displayName | string  | 否 | 是 | 媒体资产（图片/视频）的显示名称。<br>**起始版本：** 23<br>**系统接口**：此接口为系统接口。  |
+| displayName<sup>23+</sup> | string  | 否 | 是 | 媒体资产（图片/视频）的显示名称。**系统接口**：此接口为系统接口。  |
 | size<sup>23+</sup> | number  | 否 | 是 | 媒体资产（图片/视频）的文件大小（单位：字节）。动态照片的size包括图片和视频的总大小。<br>**系统接口**：此接口为系统接口。  |
 | albumChangeInfos<sup>23+</sup> | [AlbumChangeInfo](#albumchangeinfo20)[]  | 否 | 是 | 智慧相册的相册变更信息。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。  |
 | shareRiskStatus | [ShareAlbumRiskStatus](#sharealbumriskstatus) | 否 | 是 | 共享相册资产的风险状态。该值为整数。<br>**起始版本：** 26.0.1<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。  |
@@ -15930,7 +15930,7 @@ try {
 
 资产的来源类型。
 
-**起始版本**： 26.0.0。
+**起始版本：** 26.0.0
 
 **模型约束**： 此接口仅可在Stage模型下使用。
 
