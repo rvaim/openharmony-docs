@@ -255,7 +255,7 @@ async createStructAndOperateMembers(xmpMetadata: image.XMPMetadata): Promise<voi
 
 以下示例假设已注册自定义命名空间`book`。如果尚未注册，请先调用[registerXMPNamespace](../../reference/apis-image-kit/arkts-apis-image-XMPMetadata.md#registerxmpnamespace)完成注册。
 
-<!-- @[set_and_get_qualifier](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/XMPUtility.ets) -->
+<!-- @[set_and_get_qualifier](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/XMPUtility.ets) -->  
 
 ``` TypeScript
 async setAndGetQualifierValue(xmpMetadata: image.XMPMetadata): Promise<void> {

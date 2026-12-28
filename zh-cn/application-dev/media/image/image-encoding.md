@@ -75,7 +75,7 @@ status: active
      ```
    
    - pixelMap编码到ArrayBuffer。
-     <!-- @[packToData_pixelMap](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/CodecUtility.ets) -->   
+     <!-- @[packToData_pixelMap](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/CodecUtility.ets) -->     
      
      ``` TypeScript
      async function packToDataFromPixelMap(pixelMap : image.PixelMap) {
