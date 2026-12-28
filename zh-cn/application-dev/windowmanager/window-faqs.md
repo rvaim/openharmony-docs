@@ -10,7 +10,7 @@
 
 **解决措施**
 
-应用A调用[on('windowStageEvent')](../reference/apis-arkui/arkts-apis-window-WindowStage.md#onwindowstageevent9)接口监听[WindowStageEvent.ACTIVE](../reference/apis-arkui/arkts-apis-window-e.md#windowstageeventtype9)事件后调用[startAbility](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#startability)接口拉起应用B。
+应用A调用[on('windowStageEvent')](../reference/apis-arkui/arkts-apis-window-WindowStage.md#onwindowstageevent9)接口监听[WindowStageEventType.ACTIVE](../reference/apis-arkui/arkts-apis-window-e.md#windowstageeventtype9)事件后调用[startAbility](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#startability)接口拉起应用B。
 
 **代码示例**
 
