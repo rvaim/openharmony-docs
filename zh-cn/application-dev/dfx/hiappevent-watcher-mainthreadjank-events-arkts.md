@@ -82,7 +82,7 @@
    
            // 开发者可以获取到主线程超时事件发生时的故障日志文件
            hilog.info(0x0000, 'testTag', `HiAppEvent eventInfo.params.external_log=${JSON.stringify(eventInfo.params['external_log'])}`);
-           // 开发者可以通过以下方式移动文件到新的目录
+           // 开发者可以通过以下方式拷贝external_log中的日志文件内容到新的日志文件
            let path: string = String(eventInfo.params['external_log']);
            // 自定义的新的存储路径
            let targetPath: string = "";
