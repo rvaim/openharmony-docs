@@ -800,9 +800,9 @@ measureText(text: string): TextMetrics
       const el = this.$refs.canvas;
       const ctx = el.getContext('2d');
       ctx.font = '20px sans-serif';
-      var txt = 'Hello World';
-      ctx.fillText("width:" + ctx.measureText(txt).width, 20, 60);
-      ctx.fillText(txt, 20, 110);
+      const text = 'Hello World';
+      ctx.fillText('width:' + ctx.measureText(text).width, 20, 60);
+      ctx.fillText(text, 20, 110);
     }
   }
   ```
@@ -1023,11 +1023,11 @@ createPattern(image: Image, repetition: string): Object
     onShow() {
       const el = this.$refs.canvas;
       const ctx = el.getContext('2d');
-      var img = new Image();
+      const image = new Image();
       // 'common/images/example.jpg'需要替换为开发者所需的图像资源文件
-      img.src = 'common/images/example.jpg';
-      var pat = ctx.createPattern(img, 'repeat');
-      ctx.fillStyle = pat;
+      image.src = 'common/images/example.jpg';
+      const pattern = ctx.createPattern(image, 'repeat');
+      ctx.fillStyle = pattern;
       ctx.fillRect(0, 0, 500, 500);
     }
   }

@@ -4266,7 +4266,6 @@ import { NodeController, FrameNode, typeNode } from '@kit.ArkUI';
 class MyColumnController extends NodeController {
   makeNode(uiContext: UIContext): FrameNode | null {
     let node = new FrameNode(uiContext);
-    node.commonAttribute
     // 创建Column
     let col = typeNode.createNode(uiContext, 'Column')
     col.initialize({ space: 5 })
@@ -4407,7 +4406,6 @@ import { NodeController, FrameNode, typeNode } from '@kit.ArkUI';
 class MyRowController extends NodeController {
   makeNode(uiContext: UIContext): FrameNode | null {
     let node = new FrameNode(uiContext)
-    node.commonAttribute
     // 创建row
     let row = typeNode.createNode(uiContext, 'Row')
     row.initialize({ space: 5 })
@@ -4548,7 +4546,6 @@ import { NodeController, FrameNode, typeNode } from '@kit.ArkUI';
 class MyStackController extends NodeController {
   makeNode(uiContext: UIContext): FrameNode | null {
     let node = new FrameNode(uiContext)
-    node.commonAttribute
     // 创建Stack
     let stack = typeNode.createNode(uiContext, 'Stack')
     stack.initialize({ alignContent: Alignment.Top })
@@ -4636,7 +4633,7 @@ struct FrameNodeTypeTest {
 
   build() {
     Column({ space: 5 }) {
-      Text('Row sample');
+      Text('Stack sample');
       NodeContainer(this.myNodeController);
     }
   }
@@ -4693,7 +4690,6 @@ import { NodeController, FrameNode, typeNode } from '@kit.ArkUI';
 class MyGridRowController extends NodeController {
   makeNode(uiContext: UIContext): FrameNode | null {
     let node = new FrameNode(uiContext)
-    node.commonAttribute
     // 创建GridRow
     let gridRow = typeNode.createNode(uiContext, 'GridRow')
     gridRow.initialize({ columns: 12 })
@@ -4772,11 +4768,10 @@ createNode(context: UIContext, nodeType: 'GridCol'): GridCol
 ```ts
 import { NodeController, FrameNode, typeNode } from '@kit.ArkUI';
 
-// 继承NodeController实现自定义GridRow控制器
-class MyGridRowController extends NodeController {
+// 继承NodeController实现自定义GridCol控制器
+class MyGridColController extends NodeController {
   makeNode(uiContext: UIContext): FrameNode | null {
     let node = new FrameNode(uiContext)
-    node.commonAttribute
     // 创建GridRow
     let gridRow = typeNode.createNode(uiContext, 'GridRow')
     gridRow.initialize({ columns: 12 })
@@ -4798,12 +4793,12 @@ class MyGridRowController extends NodeController {
 @Entry
 @Component
 struct FrameNodeTypeTest {
-  private myGridRowController: MyGridRowController = new MyGridRowController();
+  private myGridColController: MyGridColController = new MyGridColController();
 
   build() {
     Column({ space: 5 }) {
       Text('GridColSample')
-      NodeContainer(this.myGridRowController);
+      NodeContainer(this.myGridColController);
     }.width('100%')
   }
 }
@@ -4859,7 +4854,6 @@ import { NodeController, FrameNode, typeNode } from '@kit.ArkUI';
 class MyFlexController extends NodeController {
   makeNode(uiContext: UIContext): FrameNode | null {
     let node = new FrameNode(uiContext)
-    node.commonAttribute
     // 创建Flex
     let flex = typeNode.createNode(uiContext, 'Flex')
     flex.initialize()
@@ -5490,7 +5484,6 @@ import { NodeController, FrameNode, typeNode } from '@kit.ArkUI';
 class MyRelativeController extends NodeController {
   makeNode(uiContext: UIContext): FrameNode | null {
     let node = new FrameNode(uiContext)
-    node.commonAttribute
     // 创建RelativeContainer
     let relative = typeNode.createNode(uiContext, 'RelativeContainer')
     relative.initialize()
@@ -5929,7 +5922,6 @@ import { NodeController, FrameNode, typeNode } from '@kit.ArkUI';
 class MyBlankController extends NodeController {
   makeNode(uiContext: UIContext): FrameNode | null {
     let node = new FrameNode(uiContext)
-    node.commonAttribute
     let col = typeNode.createNode(uiContext, 'Column')
     col.initialize({ space: 5 })
       .width('100%')
