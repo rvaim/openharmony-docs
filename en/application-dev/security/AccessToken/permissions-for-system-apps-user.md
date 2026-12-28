@@ -358,3 +358,17 @@ Allows an application to enable or disable the hotspot via CLI commands.
 **Supported devices**: phones | TVs | wearables | PCs/2-in-1 devices | tablets | cars | lite wearables
 
 **Since**: 26.0.0
+
+## ohos.permission.cli.MANAGE_NFC_SWITCH
+
+Allows an application to enable/disable NFC using CLI commands.
+
+**Permission level**: system_basic
+
+**Authorization mode**: user_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | wearables
+
+**Since**: 26.0.0

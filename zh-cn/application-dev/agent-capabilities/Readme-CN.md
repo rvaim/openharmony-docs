@@ -31,6 +31,7 @@
     - [电池管理命令（ohos-batteryManager）](cli-command-battery-manager.md)
     - [显示状态管理命令（ohos-displayManager）](cli-command-display-manager.md)
     <!--Del-->
+    - [NFC管理命令（ohos-nfcManager）（仅对系统应用开放）](cli-command-nfcmanager-sys.md)
     - [网络共享管理工具（ohos-networkShare）](cli-command-networkshare.md)
     - [字体管理命令（ohos-fontManager）（仅对系统应用开放）](cli-command-font-manager-sys.md)
     <!--DelEnd-->

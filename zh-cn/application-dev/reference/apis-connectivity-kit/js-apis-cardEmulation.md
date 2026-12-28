@@ -209,7 +209,7 @@ import cardEmulation from '@ohos.nfc.cardEmulation';
 
 let isHceSupported = cardEmulation.isSupported(cardEmulation.FeatureType.HCE);
 if (!isHceSupported) {
-    console.error('this device is not supported for HCE, ignore it.');
+    console.info('this device is not supported for HCE, ignore it.');
 }
 ```
 
@@ -818,12 +818,12 @@ export default  {
         var hceService = new cardEmulation.HceService();
         hceService.on("hceCmd", (err, res) => {
             if(err.data === 0) {
-                console.info('callback => Operation hceCmd succeeded. Data: ${JSON.stringify(res)}');
+                console.info(`callback => Operation hceCmd succeeded. Data: ${JSON.stringify(res)}`);
                 hceService.sendResponse([0x00,0xa4,0x04,0x00,
                     0x0e,0x32,0x50,0x41,0x59,0x2e,0x53,0x59,0x53,0x2e,0x44,0x44,
                     0x46,0x30,0x31,0x00]);
             } else {
-                console.info('callback => Operation hceCmd failed. Cause: ${JSON.stringify(err.data)}');
+                console.info(`callback => Operation hceCmd failed. Cause: ${JSON.stringify(err.data)}`);
             }
         });
     }
@@ -968,7 +968,7 @@ let hceService = new cardEmulation.HceService();
 // 应用程序实际想要发送的数据， 此处仅作为示例
 let responseData = [0x1, 0x2];
 hceService.transmit(responseData, () => {
-  console.info("transmit Promise success.");
+  console.info("transmit AsyncCallback success.");
 });
-console.info("transmit Promise end.");
+console.info("transmit AsyncCallback end.");
 ```
