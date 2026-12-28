@@ -94,7 +94,7 @@ libnet_websocket.so
    static void onError(struct WebSocket *wsClient, WebSocket_ErrorResult errorResult)
    {
        (void)wsClient;
-       OH_LOG_ERROR(LOG_APP, "onError: code: %{public}u, message: %{public}s", errorResult.errorCode,
+       OH_LOG_INFO(LOG_APP, "onError: code: %{public}u, message: %{public}s", errorResult.errorCode,
                    errorResult.errorMessage);
    }
    
