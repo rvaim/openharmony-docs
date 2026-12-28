@@ -67,7 +67,7 @@ Initializes the USB DDK. This method must be called before all other USB DDK met
 
 **Since**: 10
 
-**Returns:**
+**Returns**
 
 | Type | Description |
 | -- | -- |
@@ -101,7 +101,7 @@ Releases the USB DDK. This method is used to correctly release resources when th
 
 **Since**: 18
 
-**Returns:**
+**Returns**
 
 | Type | Description |
 | -- | -- |
@@ -129,7 +129,7 @@ Obtains the device descriptor. Ensure that the input pointer parameter is valid.
 | uint64_t deviceId | Device ID, which can be obtained through [OH_Usb_GetDevices](#oh_usb_getdevices). It represents the device whose descriptor is to be obtained. |
 | [struct UsbDeviceDescriptor](capi-usbddk-usbdevicedescriptor.md) *desc | Output parameter used to receive the obtained device descriptor. For details, see [UsbDeviceDescriptor](capi-usbddk-usbdevicedescriptor.md). |
 
-**Returns:**
+**Returns**
 
 | Type | Description |
 | -- | -- |
@@ -158,7 +158,7 @@ Obtains the configuration descriptor. To prevent memory leak, use [OH_Usb_FreeCo
 | uint8_t configIndex                               | Configuration index, corresponding to the **bConfigurationValue** field in the USB protocol configuration descriptor. |
 | struct [UsbDdkConfigDescriptor](capi-usbddk-usbddkconfigdescriptor.md) ** const config | Output parameter used to receive the obtained configuration descriptor, including the standard configuration descriptor defined in the USB protocol, as well as the associated interface descriptors and endpoint descriptors. |
 
-**Returns:**
+**Returns**
 
 | Type | Description |
 | -- | -- |
@@ -206,7 +206,7 @@ Claims a USB interface exclusively. After calling this method, you must call [OH
 | uint8_t interfaceIndex | Interface index, which corresponds to **bInterfaceNumber** in the USB protocol. |
 | uint64_t *interfaceHandle | Output parameter used to receive the claimed interface operation handle. After the interface is successfully claimed, this parameter is assigned a value. |
 
-**Returns:**
+**Returns**
 
 | Type | Description |
 | -- | -- |
@@ -233,7 +233,7 @@ Releases the USB interface that is claimed exclusively. Before calling this meth
 | -- | -- |
 | uint64_t interfaceHandle | Interface operation handle, representing the interface to release. It must be obtained through [OH_Usb_ClaimInterface](#oh_usb_claiminterface). |
 
-**Returns:**
+**Returns**
 
 | Type | Description |
 | -- | -- |
@@ -261,7 +261,7 @@ Activates the alternate setting of a USB interface. Call this method when the in
 | uint64_t interfaceHandle | Interface operation handle, representing the interface to operate. It must be obtained through [OH_Usb_ClaimInterface](#oh_usb_claiminterface). |
 | uint8_t settingIndex | Alternate setting index, corresponding to the bAlternateSetting field in the USB protocol interface descriptor. |
 
-**Returns:**
+**Returns**
 
 | Type | Description |
 | -- | -- |
@@ -289,7 +289,7 @@ Obtains the activated alternate setting of a USB interface.
 | uint64_t interfaceHandle | Interface operation handle, representing the interface to operate. It must be obtained through [OH_Usb_ClaimInterface](#oh_usb_claiminterface). |
 | uint8_t *settingIndex | Output parameter used to receive the obtained alternate setting index, corresponding to the bAlternateSetting field in the USB protocol interface descriptor. |
 
-**Returns:**
+**Returns**
 
 | Type | Description |
 | -- | -- |
@@ -320,7 +320,7 @@ Sends a control read transfer request. This API works in a synchronous manner.
 | uint8_t *data | Data buffer to read, used to store the data read from the device. |
 | uint32_t *dataLen | Indicates the data length of **data**. The value must not be less than the data length specified by the wLength field in the setup packet. After the function returns, it indicates the length of the data actually read. |
 
-**Returns:**
+**Returns**
 
 | Type | Description |
 | -- | -- |
@@ -351,7 +351,7 @@ Sends a control write transfer request. This API works in a synchronous manner.
 | const uint8_t *data | Data buffer to write, pointing to the data to be sent to the device. |
 | uint32_t dataLen | Indicates the data length of **data**. The value must be consistent with the wLength field in the setup packet and must not exceed 1024. |
 
-**Returns:**
+**Returns**
 
 | Type | Description |
 | -- | -- |
@@ -379,7 +379,7 @@ Sends a pipe request. This API works in a synchronous manner. It applies to inte
 | const struct [UsbRequestPipe](capi-usbddk-usbrequestpipe.md) *pipe | Pipe information of the data to be transferred. |
 | [UsbDeviceMemMap](capi-usbddk-usbdevicememmap.md) *devMmap | Data buffer, which can be obtained through [OH_Usb_CreateDeviceMemMap](#oh_usb_createdevicememmap). |
 
-**Returns:**
+**Returns**
 
 | Type | Description |
 | -- | -- |
@@ -407,7 +407,7 @@ Sends a pipe request based on the shared memory. This API returns the result syn
 | const struct [UsbRequestPipe](capi-usbddk-usbrequestpipe.md) *pipe | Pipe information of the data to be transferred. |
 | [DDK_Ashmem](capi-baseddk-ddk-ashmem.md) *ashmem            | Shared buffer, which can be obtained through [OH_DDK_CreateAshmem](capi-ddk-api-h.md#oh_ddk_createashmem). |
 
-**Returns:**
+**Returns**
 
 | Type | Description |
 | -- | -- |
@@ -436,7 +436,7 @@ Creates a buffer. To prevent memory leak, use [OH_Usb_DestroyDeviceMemMap](#oh_u
 | size_t size | Size of the buffer, in bytes. |
 | [UsbDeviceMemMap](capi-usbddk-usbdevicememmap.md) **devMmap | Output parameter. The pointer to the created buffer is returned to the caller through this parameter. |
 
-**Returns:**
+**Returns**
 
 | Type | Description |
 | -- | -- |
@@ -482,7 +482,7 @@ Obtains the USB device ID list. Ensure that the pointer parameters passed in are
 | -- | -- |
 | [struct Usb_DeviceArray](capi-usbddk-usb-devicearray.md) *devices | Already requested device buffer address, used to store the obtained device ID list and count. After use, release the member buffer. Otherwise, resource leaks occur. |
 
-**Returns:**
+**Returns**
 
 | Type | Description |
 | -- | -- |
@@ -512,7 +512,7 @@ Performs USB control transfer. This API returns the result synchronously.
 | uint8_t *data | Requested buffer for storing input or output data. The buffer size must be the same as the value of the **wLength** field in the setup packet and cannot exceed 1,024 bytes. Otherwise, the data will be truncated. |
 | uint32_t timeout | Timeout period, in milliseconds. It is the maximum time to wait when no response is received. Setting it to 0 indicates an unlimited wait. |
 
-**Returns:**
+**Returns**
 
 | Type | Description |
 | -- | -- |
@@ -539,7 +539,7 @@ Queries and returns the non-root hub list. Ensure that the input pointer is vali
 | -- | -- |
 | [struct Usb_NonRootHubArray](capi-usbddk-usb-nonroothubarray.md) *nonRootHub | Already requested non-root hub buffer address, used to store the queried non-root hub ID list and count. After use, release the member buffer. Otherwise, resource leaks occur. |
 
-**Returns:**
+**Returns**
 
 | Type | Description |
 | -- | -- |
@@ -567,7 +567,7 @@ Creates a device buffer. To prevent resource leaks, call [OH_Usb_DestroyDeviceMe
 | uint32_t size | Buffer size, in bytes. |
 | uint8_t **buffer | Data buffer. The created buffer is returned to the caller through this parameter. |
  
-**Returns:**
+**Returns**
  
 | Type | Description |
 | -- | -- |
@@ -591,7 +591,7 @@ Destroys a device buffer. To prevent resource leaks, destroy the buffer promptly
 | -- | -- |
 | uint8_t **buffer | Destroys the buffer created by [OH_Usb_CreateDeviceMemBuffer](#oh_usb_createdevicemembuffer). |
  
-**Returns:**
+**Returns**
  
 | Type | Description |
 | -- | -- |
@@ -623,7 +623,7 @@ Sends a pipe write request. This API works synchronously and is applicable to in
 | uint32_t writeLength | Length of the buffer to be used, indicating the length of the data written from the **offset** position, in bytes. |
 | uint32_t *transferredLength | Output parameter, indicating the length of the data actually transferred, in bytes. It is valid only when the function returns 0. |
  
-**Returns:**
+**Returns**
  
 | Type | Description |
 | -- | -- |
@@ -655,7 +655,7 @@ Sends a pipe read request. This API works synchronously and is applicable to int
 | uint32_t readLength | Length of the buffer to be used, indicating the length of the data read from the **offset** position, in bytes. |
 | uint32_t *transferredLength | Output parameter, indicating the length of the data actually transferred, in bytes. It is valid only when the function returns 0. |
  
-**Returns:**
+**Returns**
  
 | Type | Description |
 | -- | -- |
