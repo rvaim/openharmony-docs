@@ -526,10 +526,6 @@ UDP与TCP流程大体类似，下面以TCP为例：
    // 订阅LocalSocketServer的connect事件。
    server.on('connect', (connection: socket.LocalSocketConnection) => {
      // 订阅LocalSocketConnection相关的事件。
-     connection.on('error', (err: Object) => {
-       hilog.error(0x0000, 'testTag', 'on error received');
-     });
-   
      connection.on('message', (value: socket.LocalSocketMessageInfo) => {
        const uintArray = new Uint8Array(value.message);
        let messageView = '';
@@ -857,7 +853,6 @@ UDP与TCP流程大体类似，下面以TCP为例：
    tlsSecureOption.cipherSuite = "AES256-SHA256";
 
    let tlsTwoWayConnectOption: socket.TLSConnectOptions = {} as socket.TLSConnectOptions;
-   tlsSecureOption.key = "xxxx";
    tlsTwoWayConnectOption.address = serverAddress;
    tlsTwoWayConnectOption.secureOptions = tlsSecureOption;
    tlsTwoWayConnectOption.ALPNProtocols = ["spdy/1", "http/1.1"];
