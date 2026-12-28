@@ -443,6 +443,46 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libohimage.so libimage_rece
 
      <!-- @[start_cameraSession](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageNativeSample/entry/src/main/cpp/loadReceiver.cpp) -->        
      
+     ``` C++
+     Camera_ErrorCode StartTakePhoto(char* str)
+     {
+         char* photoSurfaceId = str;
+         Camera_Manager* cameraManager = nullptr;
+         Camera_Device* cameras = nullptr;
+         uint32_t size = 0;
+         Camera_Input* cameraInput = nullptr;
+         Camera_ErrorCode ret = InitCameraManagerAndInput(cameraManager, cameras, size, cameraInput);
+         if (ret != CAMERA_OK) return ret;
+     
+         Camera_OutputCapability* cameraOutputCapability = nullptr;
+         ret = GetCameraOutputCapability(cameraManager, cameras, 0, cameraOutputCapability);
+         if (ret != CAMERA_OK) return ret;
+         
+         const Camera_Profile* photoProfile = cameraOutputCapability->previewProfiles[0];
+         Camera_PreviewOutput* previewOutput = nullptr;
+         ret = OH_CameraManager_CreatePreviewOutput(cameraManager, photoProfile, photoSurfaceId, &previewOutput);
+         if (photoProfile == nullptr || previewOutput == nullptr || ret != CAMERA_OK) {
+             OH_LOG_ERROR(LOG_APP, "OH_CameraManager_CreatePreviewOutput failed.");
+             return ret;
+         }
+     
+         ret = OH_CameraInput_Open(cameraInput);
+         if (ret != CAMERA_OK) {
+             OH_LOG_ERROR(LOG_APP, "OH_CameraInput_Open failed.");
+             return ret;
+         }
+     
+         Camera_CaptureSession* captureSession = nullptr;
+         ret = StartCaptureSession(cameraManager, cameraInput, previewOutput, &captureSession);
+         if (ret != CAMERA_OK) {
+             OH_LOG_ERROR(LOG_APP, "StartCaptureSession failed.");
+             return ret;
+         }
+         
+         return CAMERA_OK;
+     }
+     ```
+     
 
    - 调用相机拍照的整体流程。
 
