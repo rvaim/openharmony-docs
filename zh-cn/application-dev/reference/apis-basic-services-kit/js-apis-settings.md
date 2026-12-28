@@ -317,7 +317,7 @@ setValue(context: Context, name: string, value: string, domainName: string): Pro
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 
 **示例**：
 
@@ -605,7 +605,7 @@ setValueSync(context: Context, name: string, value: string, domainName: string):
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 
 **示例**：
 
