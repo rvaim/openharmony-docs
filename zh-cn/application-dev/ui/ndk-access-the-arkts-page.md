@@ -29,7 +29,7 @@
   
   ``` TypeScript
   import nativeNode from 'libentry.so';
-  import { NodeContent, router } from '@kit.ArkUI';
+  import { NodeContent } from '@kit.ArkUI';
   
   @Entry
   @Component
@@ -62,7 +62,7 @@
             if (this.showNative) {
               this.showNative = false;
             }
-            router.pushUrl({ url: 'pages/CrossLanguage' });
+            this.getUIContext().getRouter().pushUrl({ url: 'pages/CrossLanguage' });
           })
           .id('crossLanguageBtn')
         Row() {
@@ -185,7 +185,7 @@ OH_ArkUI_GetModuleInterface(ARKUI_NATIVE_NODE, ArkUI_NativeNodeAPI_1, arkUINativ
     
     ``` TypeScript
     import nativeNode from 'libentry.so';
-    import { NodeContent, router } from '@kit.ArkUI';
+    import { NodeContent } from '@kit.ArkUI';
     
     @Entry
     @Component
@@ -218,7 +218,7 @@ OH_ArkUI_GetModuleInterface(ARKUI_NATIVE_NODE, ArkUI_NativeNodeAPI_1, arkUINativ
               if (this.showNative) {
                 this.showNative = false;
               }
-              router.pushUrl({ url: 'pages/CrossLanguage' });
+              this.getUIContext().getRouter().pushUrl({ url: 'pages/CrossLanguage' });
             })
             .id('crossLanguageBtn')
           Row() {
