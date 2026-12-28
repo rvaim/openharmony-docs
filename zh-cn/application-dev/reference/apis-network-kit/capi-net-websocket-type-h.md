@@ -35,6 +35,12 @@
 | [WebSocket_RequestOptions](capi-netstack-websocket-requestoptions.md) | WebSocket客户端和服务端建立连接的参数。 |
 | [WebSocket](capi-netstack-websocket.md) | WebSocket客户端结构体。 |
 
+### 枚举
+
+| 名称 | typedef关键字 | 描述 |
+| -- | -- | -- |
+| [WebSocket_ErrCode](#WebSocket_ErrCode) | WebSocket_ErrCode | 定义WebSocket请求的错误码。。 |
+
 ### 函数
 
 | 名称 | typedef关键字 | 描述 |
