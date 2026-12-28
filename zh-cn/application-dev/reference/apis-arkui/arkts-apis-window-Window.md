@@ -10994,7 +10994,7 @@ try {
   let isSeparationTouchEnabled = windowClass.isSeparationTouchEnabled();
   console.info(`Succeeded in getting the window separationTouchEnabled status: ${isSeparationTouchEnabled}`);
 } catch (exception) {
-  console.error(`Failed to get the window separationTouchEnabled status.. Cause code: ${exception.code}, message: ${exception.message}`);
+  console.error(`Failed to get the window separationTouchEnabled status. Cause code: ${exception.code}, message: ${exception.message}`);
 }
 ```
 
