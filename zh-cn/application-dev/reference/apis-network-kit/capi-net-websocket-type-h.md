@@ -39,7 +39,7 @@
 
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
-| [WebSocket_ErrCode](#WebSocket_ErrCode) | WebSocket_ErrCode | 定义WebSocket请求的错误码。|
+| [WebSocket_ErrCode](#websocket_errcode) | WebSocket_ErrCode | 定义WebSocket请求的错误码。|
 
 ### 函数
 
