@@ -52,7 +52,7 @@ You can use the [forceEnableZoom](../reference/apis-arkweb/arkts-basic-component
 
 ### Setting Keyboard and Mouse Wheel Zoom
 
-By default, ArkWeb supports zooming by pressing the **Ctrl**+**'-'/'+'** keys or using the mouse wheel/touchpad with the **Ctrl** key. An application can intercept keyboard events to disable keyboard zoom, or use the [zoomControlAccess](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#zoomcontrolaccess22) attribute to disable zooming with combination keys.
+By default, ArkWeb supports zooming by pressing the **Ctrl**+**'-'/'+'** keys or using the mouse wheel with the **Ctrl** key. An application can intercept keyboard events to disable keyboard zoom.
 
 Example of intercepting keyboard events to disable keyboard zoom:
 
@@ -88,9 +88,8 @@ struct WebComponent {
 
 You can also use the [zoomControlAccess](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#zoomcontrolaccess22) attribute to set whether to allow zooming by using the combination keys (**Ctrl** + '**-**/**+**' or **Ctrl** + mouse wheel/touchpad).
 
-<!-- @[ControlZoomControlAccess](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/WebManagementZooming/entry/src/main/ets/pages/ControlZoomControlAccess.ets) -->
-
-``` TypeScript
+```ts
+// xxx.ets
 import { webview } from '@kit.ArkWeb';
 
 @Entry
@@ -222,7 +221,11 @@ struct WebComponent {
 
 ### Zooming to Target Scale
 
-You can call the **onScaleChange** API to obtain the current page zoom scale, and then call the **zoom** API to zoom in or out the page to the specified scale. You can calculate the input parameter of **zoom** based on **pageFactor** and **targetFactor** as follows: `factor = 100 * targetFactor / pageFactor`.
+You can call the **onScaleChange** API to obtain the current page zoom scale, and then call the **zoom** API to zoom in or out the page to the specified scale. You can calculate the input parameter of **zoom** based on **pageFactor** and **targetFactor** as follows:
+
+```TypeScript
+factor = 100 * targetFactor / pageFactor
+```
 
 <!-- @[ControlZoomToFixedRatio](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/WebManagementZooming/entry/src/main/ets/pages/ControlZoomToFixedRatio.ets) --> 
 

@@ -140,17 +140,12 @@ struct NestedScroll {
 1. 如何禁用Web组件滚动手势。
 
     (1) 首先调用Web组件滚动控制器方法，设置Web禁用触摸（[setScrollable](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#setscrollable12)）的滚动。
-    <!-- @[nested_scrolling_set_scrollable](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageInteracts/entry/src/main/ets/pages/WebNestedScroll.ets) -->
-
     ```ts
     this.webController.setScrollable(false, webview.ScrollType.EVENT);
     ```
     (2) 再使用[onGestureRecognizerJudgeBegin](../reference/apis-arkui/arkui-ts/ts-gesture-blocking-enhancement.md#ongesturerecognizerjudgebegin13)方法，禁止Web组件自带的滚动手势触发。
-    <!-- @[nested_scrolling_on_gesture_judge](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageInteracts/entry/src/main/ets/pages/WebNestedScroll.ets) -->
-
     ```ts
-    .onGestureRecognizerJudgeBegin((event: BaseGestureEvent, current: GestureRecognizer,
-      others: Array<GestureRecognizer>) => {
+    .onGestureRecognizerJudgeBegin((event: BaseGestureEvent, current: GestureRecognizer, others: Array<GestureRecognizer>) => {
       if (current.isBuiltIn() && current.getType() == GestureControl.GestureType.PAN_GESTURE) {
         return GestureJudgeResult.REJECT;
       }

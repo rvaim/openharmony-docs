@@ -59,7 +59,7 @@ struct WebComponent {
 
 ### 启用/禁用网页键盘鼠标缩放
 
-ArkWeb默认支持通过`Ctrl`+按键`'-'/'+'` 或者 `Ctrl`+鼠标滚轮/触摸板进行缩放。应用可以通过拦截键盘事件来阻止按键缩放，也可以通过[zoomControlAccess](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#zoomcontrolaccess22)属性禁用组合按键缩放。
+ArkWeb默认支持通过`Ctrl`+按键`'-'/'+'` 或者 `Ctrl`+鼠标滚轮进行缩放。应用可以通过拦截键盘事件来阻止按键缩放。
 
 通过拦截键盘事件来阻止按键缩放：
 

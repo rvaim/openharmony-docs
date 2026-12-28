@@ -61,11 +61,8 @@ struct WebComponent {
 
 PDF预览页面会根据用户操作使用`window.localStorage`记录侧导航栏的展开状态，因此需要开启文档对象模型存储[domStorageAccess](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#domstorageaccess)权限:
 
-  <!-- @[web_module_pdf_domstorage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ProcessWebPageCont/entry/src/main/ets/pages/PreviewPDF.ets) -->
-
   ```ts
-  Web({ src: 'https://www.example.com/test.pdf', controller: this.controller })
-    .domStorageAccess(true)
+  Web().domStorageAccess(true)
   ```
 
 在创建[Web](../reference/apis-arkweb/arkts-basic-components-web.md)组件时，指定默认加载的PDF文档。默认PDF文档加载完成后，若需变更Web组件显示的PDF文档，通过调用[loadUrl()](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#loadurl)接口加载指定的PDF文档。[WebOptions](../reference/apis-arkweb/arkts-basic-components-web-i.md#weboptions)的第一个参数变量src不能通过状态变量（例如：[@State](../ui/state-management/arkts-state.md)）动态更改地址，如需更改，请通过[loadUrl()](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#loadurl)重新加载。
