@@ -327,10 +327,10 @@ if (store != undefined) {
         relationalStore.ConflictResolution.ON_CONFLICT_REPLACE
       );
       await transaction.commit();
-      console.info(`Insert is successful, rowId = ${rowId}`);
+      console.info(`insertSync is successful, rowId = ${rowId}`);
     } catch (e) {
       await transaction.rollback();
-      console.error(`Insert is failed, code is ${e.code},message is ${e.message}`);
+      console.error(`insertSync is failed, code is ${e.code},message is ${e.message}`);
     }
   } catch (error) {
     const err = error as BusinessError;
