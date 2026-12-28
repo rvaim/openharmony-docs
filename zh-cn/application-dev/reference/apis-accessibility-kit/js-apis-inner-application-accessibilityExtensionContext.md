@@ -1090,7 +1090,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 let rootElement: AccessibilityElement = getFocusElement();
 
-// rootElement是AccessibilityElement的实例，通过getFocusElement()或getWindowRootElement()获取
+// rootElement是AccessibilityElement的实例，通过getFocusElement()或getWindowRootElement()获取。
 // Action描述中无明确要求的，均为无参数Action。
 
 // 无参数Action。
