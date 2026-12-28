@@ -1202,7 +1202,7 @@ retainDeviceData(retainDevices?: Record\<string, Array\<string>>): Promise\<void
 ```ts
 import { distributedDeviceManager } from '@kit.DistributedServiceKit';
 
-async function retainDeviceData(store : relationalStore.RdbStore){
+async function retainDeviceData(store : relationalStore.RdbStore) {
   const deviceManager = distributedDeviceManager.createDeviceManager('com.example.myapplication4');
   const deviceList = deviceManager.getAvailableDeviceListSync();
   const devices: string[] = [];
@@ -1277,7 +1277,7 @@ updateDistributedInfo(info: DistributedInfo, predicates: RdbPredicates): Promise
 
 ```ts
 import { distributedDeviceManager } from '@kit.DistributedServiceKit';
-async function updateDistributedInfoInsert(store : relationalStore.RdbStore){
+async function updateDistributedInfoInsert(store : relationalStore.RdbStore) {
   const deviceManager = distributedDeviceManager.createDeviceManager('com.example.myapplication4');
   const deviceList = deviceManager.getAvailableDeviceListSync();
   const devices: string[] = [];
@@ -1304,7 +1304,7 @@ async function updateDistributedInfoInsert(store : relationalStore.RdbStore){
   }
 }
 
-async function updateDistributedInfoUpdate(store : relationalStore.RdbStore){
+async function updateDistributedInfoUpdate(store : relationalStore.RdbStore) {
   if (store != undefined) {
     try {
       const DISTRIBUTEDINFOUPDATE:relationalStore.DistributedInfo = {

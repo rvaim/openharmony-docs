@@ -813,7 +813,7 @@ async function transBatchInsertWithReturningExample(trans: relationalStore.Trans
   const config: relationalStore.ReturningConfig = { columns: ['NAME', 'AGE'] };
   const valueBuckets = new Array(valueBucket1, valueBucket2);
   try {
-    let results = await trans.batchInsertWithReturning("EMPLOYEE", valueBuckets, config);
+    let results = await trans.batchInsertWithReturning('EMPLOYEE', valueBuckets, config);
     console.info(`transBatchInsertWithReturningExample is successful, changed is ${results.changed}`);
     while(results.resultSet.goToNextRow()) {
       const row = results.resultSet.getRow();
@@ -894,7 +894,7 @@ function transBatchInsertWithReturningSyncExample(trans: relationalStore.Transac
   const config: relationalStore.ReturningConfig = { columns: ['NAME', 'AGE'] };
   const valueBuckets = new Array(valueBucket1, valueBucket2);
   try {
-    let results = trans.batchInsertWithReturningSync("EMPLOYEE", valueBuckets, config);
+    let results = trans.batchInsertWithReturningSync('EMPLOYEE', valueBuckets, config);
     console.info(`transBatchInsertWithReturningSyncExample is successful, changed is ${results.changed}`);
     while(results.resultSet.goToNextRow()) {
       const row = results.resultSet.getRow();
@@ -1132,12 +1132,12 @@ async function transUpdateWithReturningExample(trans: relationalStore.Transactio
 {
   const valueBucket1: relationalStore.ValuesBucket = { 'NAME': 'lisi', 'AGE': 21 };
   const valueBucket2: relationalStore.ValuesBucket = { 'NAME': 'lisi', 'AGE': 18 };
-  let predicates = new relationalStore.RdbPredicates("EMPLOYEE");
+  let predicates = new relationalStore.RdbPredicates('EMPLOYEE');
   predicates.equalTo('NAME', 'lisi');
   const config: relationalStore.ReturningConfig = { columns: ['NAME', 'AGE'] };
   try {
-    trans.batchInsertWithReturningSync("EMPLOYEE", [valueBucket1, valueBucket2], config);
-    valueBucket1['NAME'] = "zhangsan";
+    trans.batchInsertWithReturningSync('EMPLOYEE', [valueBucket1, valueBucket2], config);
+    valueBucket1['NAME'] = 'zhangsan';
     valueBucket1['AGE'] = 18;
     let results = await trans.updateWithReturning(valueBucket1, predicates, config);
     console.info(`transUpdateWithReturningExample is successful, changed is ${results.changed}`);
@@ -1569,7 +1569,7 @@ if (store != undefined) {
 
 querySync(predicates: RdbPredicates, columns?: Array&lt;string&gt;): ResultSet
 
-根据指定条件查询数据库中的数据。对query同步接口获得的resultSet进行操作时，若逻辑复杂且循环次数过多，可能造成freeze问题，建议将此步骤放到[taskpool](../apis-arkts/js-apis-taskpool.md)线程中执行。
+根据指定条件查询数据库中的数据。对query同步接口获得的ResultSet进行操作时，若逻辑复杂且循环次数过多，可能造成freeze问题，建议将此步骤放到[taskpool](../apis-arkts/js-apis-taskpool.md)线程中执行。
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -1714,7 +1714,7 @@ if (store != undefined) {
 
 querySqlSync(sql: string, args?: Array&lt;ValueType&gt;): ResultSet
 
-根据指定SQL语句查询数据库中的数据，SQL语句中的各种表达式和操作符之间的关系操作符号不超过1000个。对query同步接口获得的resultSet进行操作时，若逻辑复杂且循环次数过多，可能造成freeze问题，建议将此步骤放到[taskpool](../apis-arkts/js-apis-taskpool.md)线程中执行。
+根据指定SQL语句查询数据库中的数据，SQL语句中的各种表达式和操作符之间的关系操作符号不超过1000个。对query同步接口获得的ResultSet进行操作时，若逻辑复杂且循环次数过多，可能造成freeze问题，建议将此步骤放到[taskpool](../apis-arkts/js-apis-taskpool.md)线程中执行。
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
