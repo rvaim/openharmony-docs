@@ -26,11 +26,11 @@ MDM（Mobile Device Management，移动设备管理）应用支持为账号添�
 | [getUserExtendCredential()](../reference/apis-mdm-kit/js-apis-enterprise-securityManager.md#securitymanagergetuserextendcredential) | @kit.MDMKit | 查询已添加的三方自定义身份认证凭据列表。 |
 | [setUnlockPolicy()](../reference/apis-mdm-kit/js-apis-enterprise-securityManager.md#securitymanagersetunlockpolicy) | @kit.MDMKit | 配置设备解锁策略。 |
 | [getUnlockPolicy()](../reference/apis-mdm-kit/js-apis-enterprise-securityManager.md#securitymanagergetunlockpolicy) | @kit.MDMKit | 查询当前设备解锁策略。 |
-| [getUserAuthInstance()](../reference/apis-user-authentication-kit/js-apis-useriam-userauth.md#userauthgetuserauthinstance10) | @kit.UserAuthenticationKit | 发起用户身份认证，获取认证通过凭证authToken。 |
+| [getUserAuthInstance()](../reference/apis-user-authentication-kit/js-apis-useriam-userauth.md#userauthgetuserauthinstance10) | @kit.UserAuthenticationKit | 获取用户认证实例对象，用于发起用户身份认证，认证通过后可在回调中获取authToken。 |
 
 ## 约束与限制
 
-- 三方自定义身份认证功能仅支持PC和2in1设备。
+- 三方自定义身份认证功能仅支持PC/2in1设备。
 - 应用必须已激活为设备管理员应用（超级管理员）。
 - 所有接口仅可在Stage模型下使用。
 - 每次调用openSession后，需在操作完成后及时调用closeSession关闭会话，避免会话资源占用。
@@ -78,7 +78,7 @@ MDM（Mobile Device Management，移动设备管理）应用支持为账号添�
 
 5. （可选）调用[UserAuthInstance.on('result')](../reference/apis-user-authentication-kit/js-apis-useriam-userauth.md#onresult10-1)订阅认证结果，调用[UserAuthInstance.start()](../reference/apis-user-authentication-kit/js-apis-useriam-userauth.md#start10)发起认证，在回调中获取认证通过凭证authToken。
 
-6. 根据业务场景调用[addUserExtendCredential()](../reference/apis-mdm-kit/js-apis-enterprise-securityManager.md#securitymanageradduserextendcredential)（添加凭据）或[removeUserExtendCredential()](../reference/apis-mdm-kit/js-apis-enterprise-securityManager.md#securitymanagerremoveuserextendcredential)（删除凭据），传入authToken。添加凭据时需同时传入`pluginInfo`，该值为三方自定义认证器的标识名称，由认证器提供方提供。
+6. 根据业务场景调用[addUserExtendCredential()](../reference/apis-mdm-kit/js-apis-enterprise-securityManager.md#securitymanageradduserextendcredential)（添加凭据）或[removeUserExtendCredential()](../reference/apis-mdm-kit/js-apis-enterprise-securityManager.md#securitymanagerremoveuserextendcredential)（删除凭据），传入authToken。添加凭据时需同时传入`pluginInfo`，该值为三方自定义认证器的标识名称，由认证器提供方提供；删除凭据时需同时传入`credentialId`，用于指定待删除的凭据。
 
 7. 调用[closeSession()](../reference/apis-mdm-kit/js-apis-enterprise-securityManager.md#securitymanagerclosesession)关闭用户身份认证凭据变更会话。
 
