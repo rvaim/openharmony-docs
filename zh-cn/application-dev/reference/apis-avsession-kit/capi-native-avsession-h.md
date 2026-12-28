@@ -920,7 +920,7 @@ AVSession_ErrCode OH_AVSession_AcquireSession(const char* sessionTag, const char
 
 | 类型 | 说明 |
 | -- | -- |
-| [AVSession_ErrCode](capi-native-avsession-errors-h.md#avsession_errcode) | AV_SESSION_ERR_SUCCESS：函数执行成功。<br>         AV_SESSION_ERR_CODE_SESSION_NOT_EXIST：会话不存在。<br>         AV_SESSION_ERR_INVALID_PARAMETER：<br>                                         1. 参数sessionTag无效。<br>                                         2. 参数bundleName无效。<br>                                         3. 参数abilityName无效。<br>                                         4. 参数avsession为nullptr。 |
+| [AVSession_ErrCode](capi-native-avsession-errors-h.md#avsession_errcode) | AV_SESSION_ERR_SUCCESS：函数执行成功。<br>         AV_SESSION_ERR_CODE_SESSION_NOT_EXIST：会话不存在。<br>         AV_SESSION_ERR_INVALID_PARAMETER：<br>                                         1. 参数sessionTag为nullptr。<br>                                         2. 参数bundleName为nullptr。<br>                                         3. 参数abilityName为nullptr。<br>                                         4. 参数avsession为nullptr。 |
 
 ### OH_AVSession_CreateAVCastController()
 

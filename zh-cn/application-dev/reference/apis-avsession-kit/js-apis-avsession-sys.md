@@ -1959,7 +1959,7 @@ struct Index {
       Text(this.message)
         .onClick(async () => {
           // 获取当前系统中所有session的描述符。
-          let descriptors = await AVSessionManager.getAllSessionDescriptors();
+          let descriptors = await avSession.getAllSessionDescriptors();
           if (descriptors.length === 0) {
             console.error(`No session in system, can not create controller.`);
             return;
