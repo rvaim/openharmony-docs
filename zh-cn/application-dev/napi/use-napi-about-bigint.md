@@ -337,7 +337,7 @@ static napi_value GetValueBigintWords(napi_env env, napi_callback_info info)
     size_t wordCount = 0;
     // 调用napi_get_value_bigint_words接口获取wordCount
     napi_status status = napi_get_value_bigint_words(env, args[0], nullptr, &wordCount, nullptr);
-    OH_LOG_INFO(LOG_APP, "Node-API , wordCount:%{public}d.", wordCount);
+    OH_LOG_INFO(LOG_APP, "Node-API , wordCount:%{public}zu.", wordCount);
     if (status != napi_ok) {
         OH_LOG_ERROR(LOG_APP, "Node-API , get wordCount fail, status:%{public}d.", status);
         napi_throw_error(env, nullptr, "napi_get_value_bigint_words call failed");

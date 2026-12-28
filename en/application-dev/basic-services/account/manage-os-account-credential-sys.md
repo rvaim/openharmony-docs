@@ -305,7 +305,7 @@ The enrolled credentials need to be displayed on the credential management page,
 
 Before a credential is deleted, [PIN Authentication](#authenticating-a-pin) is required and the ID of the credential to be deleted needs to be [obtained](#obtaining-credential-information).
 
-For example, delete a fingerprint, do as follows:
+For example, to delete a fingerprint, do as follows:
 
 1. Obtain the fingerprint information.
 

@@ -334,7 +334,7 @@ const char *SRC_CALL_NATIVE = R"JS(RunDemo();)JS";
 ```
 
 预期结果：
-```ts
+```txt
 JSVM: finalizer added.
 JSVM: before call gc.
 JSVM: finalizer called.

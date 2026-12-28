@@ -820,9 +820,9 @@ setAppResourceLimit(type: string, value: number, enableDebugLog: boolean): void
 
 | 参数名   | 类型   | 必填 | 说明                                                                                                                                                                      |
 | -------- | ------ | ---- |-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| type | string |  是  | 泄漏资源类型，共四种：<br/>- pss_memory（native内存）<br/>- js_heap（js堆内存）<br/>- fd（文件描述符）<br/>- thread（线程）                                                                            |
-| value | number |  是  | 对应泄漏资源类型的最大值，范围：<br/>- pss_memory类型：`[1024, 4 * 1024 * 1024]`（单位：KB）<br/>- js_heap类型：`[85, 95]`（分配给JS堆内存上限的85%~95%）<br/>- fd类型：`[10, 10000]`<br/>- thread类型：`[1, 1000]`。超出范围会导致功能失效。 |
-| enableDebugLog | boolean |  是  | 是否启用外部调试日志。外部调试日志请仅在灰度版本（正式版本发布之前，先向一小部分用户推出的测试版本）中启用，因为收集调试日志会占用大量的cpu资源和内存资源，可能会引起应用流畅性问题。<br/>true：启用外部调试日志。<br/>false：禁用外部调试日志。                                     |
+| type | string |  是  | 泄漏资源类型，共四种：<br>- pss_memory（native内存）<br>- js_heap（js堆内存）<br>- fd（文件描述符）<br>- thread（线程）                                                                            |
+| value | number |  是  | 对应泄漏资源类型的最大值，范围：<br>- pss_memory类型：`[1024, 4 * 1024 * 1024]`（单位：KB）<br>- js_heap类型：`[85, 95]`（分配给JS堆内存上限的85%~95%）<br>- fd类型：`[10, 10000]`<br>- thread类型：`[1, 1000]`。超出范围会导致功能失效。 |
+| enableDebugLog | boolean |  是  | 是否启用外部调试日志。外部调试日志请仅在灰度版本（正式版本发布之前，先向一小部分用户推出的测试版本）中启用，因为收集调试日志会占用大量的cpu资源和内存资源，可能会引起应用流畅性问题。<br>true：启用外部调试日志。<br>false：禁用外部调试日志。                                     |
 
 **错误码**：
 
@@ -1001,7 +1001,7 @@ getVMRuntimeStat(item: string): number
 
 | 参数名   | 类型   | 必填 | 说明          |
 | -------- | ------ | ---- |-------------|
-| item | string | 是   | 所需统计信息的类型。可获取的统计信息类型如下：<br/>"ark.gc.gc-count"：当前线程的GC次数。<br/>"ark.gc.gc-time"：当前线程触发的GC总耗时，以ms为单位。<br/>"ark.gc.gc-bytes-allocated"：当前线程Ark虚拟机已分配的内存大小，以B为单位。<br/>"ark.gc.gc-bytes-freed"：当前线程GC成功回收的内存，以B为单位。<br/> "ark.gc.fullgc-longtime-count "：当前线程超长fullGC次数。 |
+| item | string | 是   | 所需统计信息的类型。可获取的统计信息类型如下：<br>"ark.gc.gc-count"：当前线程的GC次数。<br>"ark.gc.gc-time"：当前线程触发的GC总耗时，以ms为单位。<br>"ark.gc.gc-bytes-allocated"：当前线程Ark虚拟机已分配的内存大小，以B为单位。<br>"ark.gc.gc-bytes-freed"：当前线程GC成功回收的内存，以B为单位。<br> "ark.gc.fullgc-longtime-count "：当前线程超长fullGC次数。 |
 
 **返回值**：
 
@@ -1167,7 +1167,7 @@ type GcStats = Record&lt;string, number&gt;
 
 | 类型      | 说明                          |
 | -----------| ---------------------------- |
-| Record&lt;string, number&gt;     | 用于存储GC统计信息的键值对。包含以下键值信息：<br/>"ark.gc.gc-count"：当前线程的GC次数。<br/>"ark.gc.gc-time"：当前线程触发的GC总耗时，以ms为单位。<br/>"ark.gc.gc-bytes-allocated"：当前线程Ark虚拟机已分配的内存大小，以B为单位。<br/>"ark.gc.gc-bytes-freed"：当前线程GC成功回收的内存，以B为单位。<br/> "ark.gc.fullgc-longtime-count "：当前线程超长fullGC次数。    |
+| Record&lt;string, number&gt;     | 用于存储GC统计信息的键值对。包含以下键值信息：<br>"ark.gc.gc-count"：当前线程的GC次数。<br>"ark.gc.gc-time"：当前线程触发的GC总耗时，以ms为单位。<br>"ark.gc.gc-bytes-allocated"：当前线程Ark虚拟机已分配的内存大小，以B为单位。<br>"ark.gc.gc-bytes-freed"：当前线程GC成功回收的内存，以B为单位。<br> "ark.gc.fullgc-longtime-count "：当前线程超长fullGC次数。    |
 
 ## JsRawHeapTrimLevel<sup>20+</sup>
 
@@ -1328,7 +1328,7 @@ getGraphicsMemorySummary(interval?: number): Promise&lt;GraphicsMemorySummary&gt
 
 | 参数名 | 类型        | 必填 | 说明                                                                                                          |
 | ------ | --------- |---|-------------------------------------------------------------------------------------------------------------|
-| interval  | number | 否 | 显存数据缓存值有效时间，单位为秒。默认值：300。取值范围为[2-3600]。若传入值超出取值范围时，将使用默认值。<br/>当显存数据缓存值存在时间超过该值时，获取最新显存数据并更新缓存值；否则，直接获取缓存值。 |
+| interval  | number | 否 | 显存数据缓存值有效时间，单位为秒。默认值：300。取值范围为[2-3600]。若传入值超出取值范围时，将使用默认值。<br>当显存数据缓存值存在时间超过该值时，获取最新显存数据并更新缓存值；否则，直接获取缓存值。 |
 
 **返回值**：
 
@@ -1597,10 +1597,10 @@ GWP-ASan配置项。可用于配置是否使能、采样频率，以及最大分
 
 | 名称         | 类型  | 只读  | 可选 | 说明 |
 |--------------|------|-------|-------|-----|
-|alwaysEnabled | boolean | 否  | 是 | true：100%使能GWP-ASan。<br/>false：1/128概率使能GWP-ASan。<br/> 默认值：false。|
-|sampleRate    |number| 否  |是|GWP-ASan采样频率，默认值为2500，需要传入大于0的正整数，若传入小数则向上取整。<br/> 1/sampleRate的概率对分配的内存进行采样。<br/> 建议值：>=1000，过小会显著影响性能。|
-|maxSimutaneousAllocations|number|否|是|最大分配的插槽数，默认值为1000，需要传入大于0的正整数，若传入小数则向上取整。<br/>当插槽用尽时，新分配的内存将不再受监控。<br/>释放已使用的内存后，其占用的插槽将自动复用，以便于后续内存的监控。<br/> 建议值：<=20000，过大会可能导致VMA超限崩溃。|
-|isRecover<sup>24+</sup>|boolean|否|是|用于控制应用以100%概率开启GWP-ASan时，是否以可恢复模式运行。<br/>true：当GWP-ASan以100%概率开启时，应用以可恢复模式运行。在该模式下，系统检测到地址越界故障后，避免因检测机制本身导致进程崩溃；但对于已造成非法内存访问的错误，应用仍可能发生崩溃。<br/>false：当GWP-ASan以100%概率开启时，应用以不可恢复模式运行。<br/>默认值：false。<br/>注意：该参数只在“以100%概率开启GWP-ASan”场景下生效；1/128概率开启场景下默认为可恢复，不受isRecover控制。<br>**模型约束**：此接口仅可在Stage模型下使用。|
+|alwaysEnabled | boolean | 否  | 是 | true：100%使能GWP-ASan。<br>false：1/128概率使能GWP-ASan。<br> 默认值：false。|
+|sampleRate    |number| 否  |是|GWP-ASan采样频率，默认值为2500，需要传入大于0的正整数，若传入小数则向上取整。<br> 1/sampleRate的概率对分配的内存进行采样。<br> 建议值：>=1000，过小会显著影响性能。|
+|maxSimutaneousAllocations|number|否|是|最大分配的插槽数，默认值为1000，需要传入大于0的正整数，若传入小数则向上取整。<br>当插槽用尽时，新分配的内存将不再受监控。<br>释放已使用的内存后，其占用的插槽将自动复用，以便于后续内存的监控。<br> 建议值：<=20000，过大会可能导致VMA超限崩溃。|
+|isRecover<sup>24+</sup>|boolean|否|是|用于控制应用以100%概率开启GWP-ASan时，是否以可恢复模式运行。<br>true：当GWP-ASan以100%概率开启时，应用以可恢复模式运行。在该模式下，系统检测到地址越界故障后，避免因检测机制本身导致进程崩溃；但对于已造成非法内存访问的错误，应用仍可能发生崩溃。<br>false：当GWP-ASan以100%概率开启时，应用以不可恢复模式运行。<br>默认值：false。<br>注意：该参数只在“以100%概率开启GWP-ASan”场景下生效；1/128概率开启场景下默认为可恢复，不受isRecover控制。<br>**模型约束**：此接口仅可在Stage模型下使用。|
 
 ## hidebug.disableGwpAsanGrayscale<sup>20+</sup>
 disableGwpAsanGrayscale(): void
@@ -1725,7 +1725,7 @@ setProcDumpInSharedOOM(enable: boolean): void
 
 | 参数名         | 类型  | 必填 | 说明 |
 |--------------|------|------|------|
-| enable | boolean | 是 | 当进程发生SharedHeap OOM时，系统将依据该进程在其生命周期中最后一次调用该接口所记录的信息，转储相应级别的堆快照。<br/>true：进程级。<br/>false：线程级。<br/> 默认值：false。 |
+| enable | boolean | 是 | 当进程发生SharedHeap OOM时，系统将依据该进程在其生命周期中最后一次调用该接口所记录的信息，转储相应级别的堆快照。<br>true：进程级。<br>false：线程级。<br> 默认值：false。 |
 
 **示例**：
 
@@ -1824,4 +1824,176 @@ import { hidebug } from '@kit.PerformanceAnalysisKit';
 
 let sharedHeap = hidebug.getAppSharedHeapObjectUsedSize();
 console.info(`sharedHeap: ${sharedHeap}`);
+```
+
+## ProfilerResourceType
+
+枚举Profiler资源类型。
+
+**起始版本**：26.1.0
+
+**系统能力**：SystemCapability.HiviewDFX.HiProfiler.HiDebug
+
+| 名称 | 值 | 说明 |
+| -------- | -------- | -------- |
+| FD | 0 | 文件描述符。 |
+| THREAD | 1 | 线程。 |
+| NATIVE | 2 | Native内存。 |
+| GPU | 3 | GPU内存。 |
+| GLOBAL_HANDLE | 4 | 全局句柄。 |
+| DMA | 5 | DMA内存。 |
+| ASHMEM | 6 | 匿名共享内存。 |
+| COMPOSITE_HEAP | 7 | 复合堆，即[三合一维测日志](../../dfx/hiprofiler.md#抓取指定进程三合一维测日志)，包含调用栈trace、堆快照rawheap、地址映射文件。可使用[tshandle](../../dfx/mem-analyzer-tshandle.md#分析模式html格式)分析跨语言内存日志定位ArkTS句柄内存泄漏。 |
+
+## ProfilerConfig
+
+Profiler配置。
+
+**起始版本**：26.1.0
+
+**系统能力**：SystemCapability.HiviewDFX.HiProfiler.HiDebug
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| -------- | -------- | -------- | -------- | -------- |
+| maxDurationSec | number | 否 | 是 | 最大持续时间，单位为秒。<br>取值应为[1, 3600]内的整数。默认值：900。 |
+| filterSize | number | 否 | 是 | 过滤器大小，单位为字节，用于过滤内存分配事件：单次分配大小小于该值的记录不纳入采集。<br>取值应为[1, 4294967295]内的整数。默认值：1024。采集大对象内存泄漏时建议调大该值，采集细粒度小对象分配时建议调小。 |
+| maxStackDepth | number | 否 | 是 | 最大堆栈深度，用于限制采集时调用栈的最大回溯层数。<br>取值范围：[1, 30]。默认值：30。 |
+| maxAsyncNestingDepth | number | 否 | 是 | 最大异步嵌套深度。<br>取值范围：[0, 16]。默认值：1。 |
+| maxAsyncTaskStackDepth | number | 否 | 是 | 异步任务最大栈深度。<br>取值应为[1, 256]内的整数。默认值：16。 |
+| statisticsIntervalSec | number | 否 | 是 | 统计时间间隔，单位为秒。<br>取值应为[1, 3600]内的整数。默认值：10。 |
+| sampleIntervalBytes | number | 否 | 是 | 采样间隔，单位为字节。<br>取值范围：[384, 4294967295]。默认值：384。 |
+| discardDestroyed | boolean | 否 | 是 | 丢弃已释放的记录。<br>true：丢弃已释放的调用栈追踪；false：保留所有调用栈追踪，包括已释放的。默认值：true。 |
+
+## ProfilerResult
+
+Profiler结果。
+
+**起始版本**：26.1.0
+
+**系统能力**：SystemCapability.HiviewDFX.HiProfiler.HiDebug
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| -------- | -------- | -------- | -------- | -------- |
+| type | [ProfilerResourceType](#profilerresourcetype) | 否 | 否 | Profiler资源类型。 |
+| filePath | string | 否 | 否 | 详见[应用沙箱路径和真实物理路径的对应关系](../../file-management/app-sandbox-directory.md#应用沙箱路径和真实物理路径的对应关系)，保存在/data/storage/el2/base/files/目录下，文件名规则为'资源采集类型-进程名-进程号-时间戳.htrace'。如果没有采集到文件，则为空字符串。|
+
+## ProfilerCallback
+
+type ProfilerCallback = (result: ProfilerResult) => void
+
+Profiler回调函数类型。
+
+**起始版本**：26.1.0
+
+**系统能力**：SystemCapability.HiviewDFX.HiProfiler.HiDebug
+
+**参数**：
+
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | -------- | -------- | -------- |
+| result | [ProfilerResult](#profilerresult) | 是 | Profiler结果。 |
+
+## hidebug.startProfiler
+
+startProfiler(type: ProfilerResourceType, callback: ProfilerCallback, config?: ProfilerConfig): Promise&lt;void&gt;
+
+启动Profiler采集数据。使用Promise异步回调：Promise在采集成功启动后resolve，采集结束（达到最大持续时间或调用[stopProfiler()](#hidebugstopprofiler)）时通过回调函数返回ProfilerResult，此时Promise已resolve，采集结果需从回调中获取。
+
+**起始版本**：26.1.0
+
+**系统能力**：SystemCapability.HiviewDFX.HiProfiler.HiDebug
+
+**参数**：
+
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | -------- | -------- | -------- |
+| type | [ProfilerResourceType](#profilerresourcetype) | 是 | 目标Profiler资源类型。 |
+| callback | [ProfilerCallback](#profilercallback) | 是 | 回调函数。 |
+| config | [ProfilerConfig](#profilerconfig) | 否 | Profiler配置。<br>默认值：所有配置参数使用默认值。 |
+
+**返回值**：
+
+| 类型 | 说明 |
+| -------- | -------- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[HiDebug Profiler错误码](errorcode-hiviewdfx-hidebug-profiler.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 11400411 | Invalid maximum duration. |
+| 11400412 | Invalid filter size. |
+| 11400413 | Invalid stack depth. |
+| 11400414 | Invalid statistics interval. |
+| 11400415 | Invalid sample interval bytes. |
+| 11400416 | Invalid resource type. |
+| 11400421 | Resource profiler already started. |
+| 11400423 | The number of resource profiling processes exceeds. |
+| 11400424 | Resource profiling conflicts with CLI tools or system profiling tasks. |
+| 11400426 | The daily quota for resource collection has been exhausted. |
+| 11400427 | The system CPU is overloaded. |
+| 11400428 | The available memory space is insufficient. |
+| 11400429 | The available storage space is insufficient. |
+| 11400430 | Other profiling errors. |
+| 11400431 | Invalid nesting depth. |
+| 11400432 | Invalid async-stack depth. |
+
+**示例**：
+
+```ts
+import { hidebug } from '@kit.PerformanceAnalysisKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let config: hidebug.ProfilerConfig = {
+  maxDurationSec: 60,
+  maxStackDepth: 20
+};
+let callback: hidebug.ProfilerCallback = (result: hidebug.ProfilerResult) => {
+  console.info(`profiler result type: ${result.type}, filePath: ${result.filePath}`);
+};
+hidebug.startProfiler(hidebug.ProfilerResourceType.NATIVE, callback, config).then(() => {
+  console.info('startProfiler success');
+}).catch((error: BusinessError) => {
+  console.error(`error code: ${error.code}, error msg: ${error.message}`);
+});
+```
+
+## hidebug.stopProfiler
+
+stopProfiler(): Promise&lt;void&gt;
+
+停止已经启动的Profiler。手动调用本接口停止后，系统通过[startProfiler()](#hidebugstartprofiler)注册时的回调函数返回最终采集结果；若未采集到文件，filePath为空字符串。使用Promise异步回调。
+
+**起始版本**：26.1.0
+
+**系统能力**：SystemCapability.HiviewDFX.HiProfiler.HiDebug
+
+**返回值**：
+
+| 类型 | 说明 |
+| -------- | -------- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[HiDebug Profiler错误码](errorcode-hiviewdfx-hidebug-profiler.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 11400422 | Failed to stop resource profiling because it is not started. |
+| 11400430 | Other profiling errors. |
+
+**示例**：
+
+```ts
+import { hidebug } from '@kit.PerformanceAnalysisKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+hidebug.stopProfiler().then(() => {
+  console.info('stopProfiler success');
+}).catch((error: BusinessError) => {
+  console.error(`error code: ${error.code}, error msg: ${error.message}`);
+});
 ```

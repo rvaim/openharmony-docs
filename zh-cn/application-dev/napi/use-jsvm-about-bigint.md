@@ -104,7 +104,7 @@ const char* SRC_CALL_NATIVE = R"JS(getValueBigintWords(BigInt(5555555555555555))
 ```
 
 预期的输出结果
-```ts
+```txt
 OH_JSVM_GetValueBigintWords wordCount:1.
 OH_JSVM_GetValueBigintWords signBit: 0.
 ```
@@ -154,7 +154,7 @@ const char* SRC_CALL_NATIVE = R"JS(createBigintWords())JS";
 ```
 
 预期的输出结果
-```ts
+```txt
 JSVM OH_JSVM_CreateBigintWords success
 ```
 
@@ -201,7 +201,7 @@ const char *SRC_CALL_NATIVE = R"JS(createBigintUint64())JS";
 ```
 
 预期的输出结果
-```ts
+```txt
 JSVM OH_JSVM_CreateBigintUint64 success
 
 ```
@@ -255,7 +255,7 @@ const char* SRC_CALL_NATIVE = R"JS(getValueBigintUint64(BigInt(5555555555555555)
 ```
 
 预期的输出结果
-```ts
+```txt
 JSVM GetValueBigintUint64 success
 ```
 
@@ -301,7 +301,7 @@ const char* SRC_CALL_NATIVE = R"JS(createBigintInt64())JS";
 ```
 
 预期的输出结果
-```ts
+```txt
 JSVM OH_JSVM_CreateBigintInt64 success
 ```
 
@@ -354,6 +354,6 @@ const char* SRC_CALL_NATIVE = R"JS(getBigintInt64(BigInt(-5555555555555555)))JS"
 ```
 
 预期的输出结果
-```ts
+```txt
 JSVM GetBigintInt64 success:1
 ```

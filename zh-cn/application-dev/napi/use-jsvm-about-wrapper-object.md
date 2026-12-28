@@ -40,10 +40,13 @@ JSVM-API接口开发流程参考[使用JSVM-API实现JS与C/C++语言交互开�
 
 cpp部分代码：
 
-```cpp
+<!-- @[oh_jsvm_is_number_object](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/UsageInstructionsTwo/wrapperobject/src/main/cpp/hello.cpp) -->
+
+``` C++
 #include <string>
 
-static JSVM_Value WrapperObject(JSVM_Env env, JSVM_CallbackInfo info) {
+static JSVM_Value WrapperObject(JSVM_Env env, JSVM_CallbackInfo info)
+{
     JSVM_VM vm;
     OH_JSVM_GetVM(env, &vm);
 
@@ -59,7 +62,7 @@ static JSVM_Value WrapperObject(JSVM_Env env, JSVM_CallbackInfo info) {
     OH_JSVM_RunScript(env, script, &result);
     bool isNumberObject = false;
     OH_JSVM_IsNumberObject(env, result, &isNumberObject);
-    OH_LOG_INFO(LOG_APP, "JSVM OH_JSVM_IsNumberObject: %{public}d\n", isNumberObject);
+    OH_LOG_INFO(LOG_APP, "JSVM OH_JSVM_IsNumberObject: %{public}d", isNumberObject);
     OH_JSVM_CloseHandleScope(env, handleScope);
 
     return nullptr;
@@ -68,17 +71,10 @@ static JSVM_Value WrapperObject(JSVM_Env env, JSVM_CallbackInfo info) {
 static JSVM_CallbackStruct param[] = {
     {.data = nullptr, .callback = WrapperObject},
 };
-
-static JSVM_CallbackStruct *method = param;
-
-// wrapperObject方法别名，供JS调用
 static JSVM_PropertyDescriptor descriptor[] = {
-    {"wrapperObject", nullptr, method++, nullptr, nullptr, nullptr, JSVM_DEFAULT},
+    {"wrapperObject", nullptr, &param[0], nullptr, nullptr, nullptr, JSVM_DEFAULT},
 };
-
-// 样例测试JS
-const char *srcCallNative = R"JS(wrapperObject();)JS";
-
+const char *SRC_CALL_NATIVE = R"JS(wrapperObject();)JS";
 ```
 
 预期输出：

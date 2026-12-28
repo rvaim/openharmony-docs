@@ -109,7 +109,7 @@ ohos_executable("testserver") {
 
 ### Write the header file server_process.h.
 
-The file server_process.h declares the interfaces of the Sample Service.
+The file server_process.h declares the interfaces of the Sample Server.
 
 ```c++
 #ifndef __SERVER_PROCESS_H__

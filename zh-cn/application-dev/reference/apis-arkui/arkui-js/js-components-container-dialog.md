@@ -31,7 +31,7 @@
 
 >  **说明：**
 >
->  弹窗类组件不支持focusable、click-effect属性。
+>  弹窗类组件不支持click-effect属性。
 
 
 ## 样式

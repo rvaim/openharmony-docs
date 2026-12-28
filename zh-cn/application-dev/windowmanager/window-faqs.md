@@ -479,7 +479,7 @@ module.json5配置示例如下：
 > 
 > 自由多窗下的可支持窗口模式可以采用多种方法进行配置，配置优先级为：
 >
-> 通过[setSupportedWindowModes](../reference/apis-arkui/arkts-apis-window-WindowStage.md#setsupportedwindowmodes15)接口配置 &gt; 通过StartAbility配置[StartOption](../reference/apis-ability-kit/js-apis-app-ability-startOptions.md#startoptions)中的SupportWindowMode &gt; 使用metadata配置 &gt; 配置module.json5中[abilities](../quick-start/module-configuration-file.md#abilities标签)标签下的SupportWindowMode属性。
+> 通过[setSupportedWindowModes](../reference/apis-arkui/arkts-apis-window-WindowStage.md#setsupportedwindowmodes15)接口配置 &gt; 通过StartAbility配置[StartOption](../reference/apis-ability-kit/js-apis-app-ability-startOptions.md#startoptions)中的supportWindowModes &gt; 使用metadata配置 &gt; 配置module.json5中[abilities](../quick-start/module-configuration-file.md#abilities标签)标签下的supportWindowMode属性。
 
 ## 如何判断当前窗口是否为自由悬浮窗口模式
 
@@ -563,7 +563,7 @@ module.json5配置示例如下：
 
 ## 如何判断设备是否开启了自由多窗
 
-可通过[isInFreeWindowMode()](../reference/apis-arkui/arkts-apis-window-Window.md#isinfreewindowmode22)接口查询是否处于自由窗口状态。返回值为true时，表示当前窗口在自由窗口模式，返回值为false时，表示在非自由窗口模式。
+从API版本22开始，支持通过[isInFreeWindowMode()](../reference/apis-arkui/arkts-apis-window-Window.md#isinfreewindowmode22)接口查询是否处于自由窗口状态。返回值为true时，表示当前窗口在自由窗口模式，返回值为false时，表示在非自由窗口模式。
 
 可通过[on('freeWindowModeChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onfreewindowmodechange22)接口监听自由窗口模式变化。
 

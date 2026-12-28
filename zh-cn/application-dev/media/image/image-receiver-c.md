@@ -468,7 +468,7 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libohimage.so libimage_rece
      
          ret = OH_CameraInput_Open(cameraInput);
          if (ret != CAMERA_OK) {
-             OH_LOG_ERROR(LOG_APP, "OH_CameraInput_open failed.");
+             OH_LOG_ERROR(LOG_APP, "OH_CameraInput_Open failed.");
              return ret;
          }
      
@@ -598,10 +598,10 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libohimage.so libimage_rece
          if (componentTypeSize > 0) {
              uint32_t* components = new uint32_t[componentTypeSize];
              Image_ErrorCode errCode = OH_ImageNative_GetComponentTypes(image, &components, &componentTypeSize);
-             OH_LOG_INFO(LOG_APP, "GetImageInfoObject: GetComponentTypes (get types) errCode=%{public}d,"
+             OH_LOG_INFO(LOG_APP, "GetComponentInfo: GetComponentTypes (get types) errCode=%{public}d,"
                          "firstComponent=%{public}u", errCode, componentTypeSize > 0 ? components[0] : 0);
              if (errCode != IMAGE_SUCCESS) {
-                 OH_LOG_ERROR(LOG_APP, "GetImageInfoObject: GetComponentTypes (get types) failed");
+                 OH_LOG_ERROR(LOG_APP, "GetComponentInfo: GetComponentTypes (get types) failed");
                  delete [] components;
                  return resultObj;
              }
@@ -614,7 +614,7 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libohimage.so libimage_rece
          
              size_t nativeBufferSize = 0;
              errCode = OH_ImageNative_GetBufferSize(image, components[0], &nativeBufferSize);
-             OH_LOG_INFO(LOG_APP, "GetImageInfoObject: GetBufferSize errCode=%{public}d, nativeBufferSize=%{public}zu",
+             OH_LOG_INFO(LOG_APP, "GetComponentInfo: GetBufferSize errCode=%{public}d, nativeBufferSize=%{public}zu",
                          errCode, nativeBufferSize);
              if (errCode == IMAGE_SUCCESS) {
                  napi_value bufSize;
@@ -624,7 +624,7 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libohimage.so libimage_rece
          
              int32_t rowStride = 0;
              errCode = OH_ImageNative_GetRowStride(image, components[0], &rowStride);
-             OH_LOG_INFO(LOG_APP, "GetImageInfoObject: GetRowStride errCode=%{public}d,"
+             OH_LOG_INFO(LOG_APP, "GetComponentInfo: GetRowStride errCode=%{public}d,"
                          "rowStride=%{public}d", errCode, rowStride);
              if (errCode == IMAGE_SUCCESS) {
                  napi_value jsRowStride;
@@ -634,7 +634,7 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libohimage.so libimage_rece
          
              int32_t pixelStride = 0;
              errCode = OH_ImageNative_GetPixelStride(image, components[0], &pixelStride);
-             OH_LOG_INFO(LOG_APP, "GetImageInfoObject: GetPixelStride errCode=%{public}d, pixelStride=%{public}d",
+             OH_LOG_INFO(LOG_APP, "GetComponentInfo: GetPixelStride errCode=%{public}d, pixelStride=%{public}d",
                          errCode, pixelStride);
              if (errCode == IMAGE_SUCCESS) {
                  napi_value jsPixelStride;

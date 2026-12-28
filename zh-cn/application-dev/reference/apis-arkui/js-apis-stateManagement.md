@@ -2230,7 +2230,7 @@ struct CompV2 {
 
 ## CustomComponentContext
 
-`CustomComponentContext`类提供对组件级服务的访问，包括复用池。通过[UIUtils.getCustomComponentContext()](#getcustomcomponentcontext)获取实例，开发者请勿自行实现或重写该接口。
+`CustomComponentContext`类提供对组件级服务的访问，包括复用池和自定义组件异步加载。通过[UIUtils.getCustomComponentContext()](#getcustomcomponentcontext)获取实例，开发者请勿自行实现或重写该接口。
 
 **起始版本：** 26.0.0
 
@@ -2389,11 +2389,15 @@ struct Index {
 
 enableAsyncLoad(options?: CustomComponentAsyncLoadOptions): void
 
-将当前自定义组件置为异步加载。组件创建（实例化）仍为同步，其内容构建（[build()](arkui-ts/ts-custom-component-lifecycle.md#build)函数执行）由框架推迟到异步任务中完成，不再阻塞当前帧的构建和渲染。
+将当前自定义组件置为异步加载。组件创建（实例化）仍为同步，其内容构建（[build()](./arkui-ts/ts-custom-component-lifecycle.md#build)函数执行）由框架推迟到异步任务中完成，不再阻塞当前帧的构建和渲染。
 
-调用成功后，该自定义组件进入由组件上下文管理的异步加载状态。
+调用成功后，该自定义组件进入异步加载状态。
 
-加载未完成期间，显示已注册的占位组件（经[PlaceholderRegister](./arkts-apis-placeholderregister.md)注册的占位模板，已配置且可找到时）或不显示内容；加载完成后，占位组件自动替换为实际内容，并由框架自动触发渲染更新。
+加载未完成期间，若已配置占位组件（经[PlaceholderRegister](./arkts-apis-placeholderregister.md)注册的占位模板）且可找到，则显示该占位组件，否则不显示内容；加载完成后，占位组件自动替换为实际内容，并由框架自动触发UI刷新。
+
+异步加载过程中的状态变化如下图所示：
+
+![AsyncLoadStateDiagram](figures/AsyncLoadStateDiagram.png)
 
 具体使用方式和限制，详见[自定义组件异步加载](../../ui/state-management/arkts-custom-components-async-load.md)。
 
@@ -2413,7 +2417,7 @@ enableAsyncLoad(options?: CustomComponentAsyncLoadOptions): void
 
 **示例：**
 
-以下示例在\@ComponentInit装饰的函数内调用enableAsyncLoad，将当前组件置为异步加载：
+以下示例在@ComponentInit装饰的函数内调用enableAsyncLoad，将当前组件置为异步加载：
 
 ```ts
 import { UIUtils, ComponentInit } from '@kit.ArkUI';
@@ -2436,8 +2440,6 @@ struct HeavyComponent {
 
 描述自定义组件异步加载的配置选项，作为[enableAsyncLoad()](#enableasyncload)的入参。
 
-### 属性
-
 **起始版本：** 26.1.0
 
 **原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
@@ -2448,12 +2450,12 @@ struct HeavyComponent {
 
 | 名称        | 类型                                                                         | 只读 | 可选 | 说明 |
 | ----------- | ---------------------------------------------------------------------------- | ---- | ---- | ---- |
-| placeholder | [PlaceholderOptions](./arkts-apis-placeholderregister.md#placeholderoptions) | 否   | 是   | 异步加载期间显示的占位组件。**id**指向经[getPlaceholderRegister()](./arkts-apis-uicontext-uicontext.md#getplaceholderregister)注册的模板，**size**为[SizeOptions](arkui-ts/ts-types.md#sizeoptions)类型的布局建议。若配置，该尺寸作为占位根节点的理想尺寸参与测量：数字单位为vp，带单位字符串保留其单位，Resource类型视为未设置。**size**未配置，或其中某一维未设置或非法时，占位组件按占位模板自身的设置布局。<br/>未配置**placeholder**，或其**id**为空或未注册时，异步加载完成前不显示占位组件。<br/>默认值：undefined |
-| timeout     | number                                                                       | 否   | 是   | 异步加载的超时阈值，单位ms，自异步加载生效起计算。<br/>取值可为任意数值：**NaN**按默认值处理，正/负无穷大按负值处理，正小数值向上取整到整毫秒。若组件在该阈值内未完成加载，框架会在后续帧中强制加载该组件，且单帧强制加载的组件数量不超过系统定义的上限。取值**0**表示不等待：组件在后续帧中被强制加载。取值为负数（含正/负无穷大）表示永不超时：组件持续等待直至异步加载完成。<br/>默认值：1000 |
+| placeholder | [PlaceholderOptions](./arkts-apis-placeholderregister.md#placeholderoptions) | 否   | 是   | 异步加载期间显示的占位组件。**id**指向经[getPlaceholderRegister()](./arkts-apis-uicontext-uicontext.md#getplaceholderregister)注册的模板，**size**为[SizeOptions](./arkui-ts/ts-types.md#sizeoptions)类型的布局建议。若配置，该尺寸作为占位根节点的理想尺寸参与测量：数字单位为vp，带单位字符串保留其单位，Resource类型视为未设置。**size**未配置，或其中某一维未设置或非法时，占位组件按占位模板自身的设置布局。<br>未配置**placeholder**，或其**id**为空或未注册时，异步加载完成前不显示占位组件。<br>默认值：undefined |
+| timeout     | number                                                                       | 否   | 是   | 异步加载的超时阈值，单位ms，自异步加载生效起计算。<br>取值可为任意数值：**NaN**按默认值处理，正/负无穷大按负值处理，正小数值向上取整到整毫秒。若组件在该阈值内未完成加载，框架会在后续帧中强制加载该组件，且单帧强制加载的组件数量不超过系统定义的上限。取值**0**表示不等待：组件在后续帧中被强制加载。取值为负数或正/负无穷大表示永不超时：组件持续等待直至异步加载完成。<br>默认值：1000 |
 
 **示例：**
 
-以下示例配置占位组件与超时阈值。占位模板的注册方式与滚动占位注册一致，详见[\@ohos.arkui.placeholderRegister](./arkts-apis-placeholderregister.md)。
+以下示例配置占位组件与超时阈值。占位模板的注册方式与滚动占位注册一致，详见[@ohos.arkui.placeholderRegister](./arkts-apis-placeholderregister.md)。
 
 ```ts
 import { UIUtils, ComponentInit } from '@kit.ArkUI';
@@ -2466,7 +2468,7 @@ struct HeavyComponent {
       placeholder: {
         // id指向经PlaceholderRegister注册的占位模板
         id: 'heavyPlaceholder',
-        // 占位建议尺寸，数字单位为vp
+        // 布局建议尺寸，数字单位为vp
         size: { height: 120 }
       },
       // 3秒内未完成加载时，由框架在后续帧强制加载
@@ -2931,11 +2933,11 @@ type ReusableComponentConstructor = Function
 >
 >可恢复场景包括：
 >
->- 资源管控终止（如低内存）场景：恢复应用退后台时保存的值。前提是应用已调用[setRestoreEnabled](../apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#setrestoreenabled14)(true)开启恢复能力。
+>- 资源管控终止（如低内存）场景：恢复应用切入后台时保存的值。前提是应用已调用[setRestoreEnabled](../apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#setrestoreenabled14)(true)开启恢复能力。
 >
->- JS_ERROR与APP_FREEZE异常退出场景：异常发生时刻的值被保存，并在系统自动重启后恢复。前提是应用已在AbilityStage的onCreate中调用[enableAppRecovery()](../apis-ability-kit/js-apis-app-ability-appRecovery.md#apprecoveryenableapprecovery)（默认参数即可满足）、在UIAbility的onCreate中调用[restoreWindowStage()](../apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#restorewindowstage)，已在module.json5的[abilities标签](../../quick-start/module-configuration-file.md#abilities标签)中为该UIAbility配置`recoverable()`为true，且未注册错误观察者。
+>- JS_ERROR与APP_FREEZE异常退出场景：异常发生时刻的值被保存，并在系统自动重启后恢复。前提是应用已在AbilityStage的onCreate中调用[enableAppRecovery()](../apis-ability-kit/js-apis-app-ability-appRecovery.md#apprecoveryenableapprecovery)（默认参数即可满足）、在UIAbility的onCreate中调用[restoreWindowStage()](../apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#restorewindowstage)、已在module.json5的[abilities标签](../../quick-start/module-configuration-file.md#abilities标签)中为该UIAbility配置`recoverable()`为true，且未注册错误观察者。
 >
->仅系统携带恢复重启参数拉起的启动会执行恢复。用户手动启动应用始终为冷启动，[connect()](#connect-1)返回默认值。
+>仅系统携带恢复重启参数启动应用时会执行恢复。用户手动启动应用始终为冷启动，[connect()](#connect-1)返回默认值。
 
 **起始版本：** 26.1.0
 
@@ -2951,7 +2953,7 @@ static&nbsp;connect\<T&nbsp;extends&nbsp;object,&nbsp;S&nbsp;extends&nbsp;object
 &nbsp;&nbsp;&nbsp;&nbsp;params:&nbsp;RecoverableConnectOptions\<T,&nbsp;S\> <br>
 ):&nbsp;T
 
-声明一个可恢复的状态变量。若该变量已存在（内存或快照中），返回已存的值；否则通过[defaultCreator](#recoverableconnectoptionst-s)构造默认值并返回。
+声明一个可恢复的状态变量。若该变量已存在（内存或快照中），返回已存的值；否则通过[defaultCreator](#recoverableconnectoptionst-s)构造默认值并返回。自动保存与恢复仅在应用已开启恢复能力时生效，前提条件见[RecoverableStorage](#recoverablestorage)；仅系统携带恢复重启参数启动应用时执行恢复，用户手动启动应用时返回默认值。
 
 >**说明：**
 >
@@ -3021,7 +3023,7 @@ struct DraftPage {
   build() {
     Column() {
       TextInput({ text: this.draft.text })
-        .onChange((v: string) => { this.draft.text = v; })
+        .onChange((value: string) => { this.draft.text = value; })
     }
   }
 }
@@ -3166,9 +3168,9 @@ struct MyPage {
 |--------|------| ---- | ---- | ---------------------- |
 | component | [BaseCustomComponent](../../ui/state-management/arkts-create-custom-components.md) | 否 | 否 | 自定义组件实例，在自定义组件中使用时，直接传入**this**。 |
 | type | [TypeConstructorWithArgs\<T\>](#typeconstructorwithargst) | 否 | 否 | 可恢复状态变量的类型。<br>仅支持对象类型。 |
-| key | string | 否 | 是 | 可恢复状态变量的key。<br>不指定时使用类型名作为key。 |
+| key | string | 否 | 是 | 可恢复状态变量的key。<br>不指定时使用类型名作为key。<br>不能为空字符串，且长度需小于1024字节，否则会抛出错误码。建议由字母、数字、下划线组成。<br>同一实例的同一key需以相同类型连接，类型不匹配会抛出错误码；变量按component对应的窗口级实例ID隔离，不同窗口实例的同名key互不影响。 |
 | defaultCreator | [StorageDefaultCreator\<T\>](#storagedefaultcreatort) | 否 | 否 | 默认值构造器。<br>首次连接时使用，恢复失败时作为回退。 |
-| defaultSubCreator | StorageDefaultCreator\<S\> | 否 | 是 | 容器元素构造器，恢复时用于重建容器中的嵌套对象。<br>仅对容器类型（Array/Map/Set）顶层生效。 |
+| defaultSubCreator | StorageDefaultCreator\<S\> | 否 | 是 | 容器元素构造器，恢复时用于重建容器中的嵌套对象。<br>仅对容器类型（Array/Map/Set）顶层生效。<br>连接容器类数据且需要将容器中的元素恢复为类实例时，应传入该参数；不传入时，容器中的元素按普通对象恢复，会丢失类信息。 |
 | notifyOnError | [NotifyOnErrorCallback](#notifyonerrorcallback) | 否 | 是 | 序列化/反序列化错误回调，用于在保存/恢复失败时获取原因与受影响的key。<br>不指定时错误在内部处理，不会导致应用崩溃。 |
 
 ## RecoverableStorageError

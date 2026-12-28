@@ -2,7 +2,7 @@
 <!--Kit: Distributed Service Kit-->
 <!--Subsystem: DistributedSched-->
 <!--Owner: @jzy_123-->
-<!--Designer: @yangjun044-->
+<!--Designer: @zianed-->
 <!--Tester: @Ytt-test-->
 <!--Adviser: @hu-zhiqiang1-->
 

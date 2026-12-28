@@ -176,11 +176,11 @@ export struct PageOne {
 {
   "routerMap": [
     {
-      "name": "PageOne",
-      "pageSourceFile": "src/main/ets/pages/PageOne.ets",
+      "name": "navigation_PageOne",
+      "pageSourceFile": "src/main/ets/pages/routerToNavigation/navigation/PageOne.ets",
       "buildFunction": "PageOneBuilder",
       "data": {
-        "description": "this is PageOne"
+        "description": "this is pageOne"
       }
     }
   ]
@@ -839,7 +839,7 @@ Navigation作为路由组件，默认支持跨包跳转。
 
 ## 动态路由
 
-动态路由设计的目的是解决多个产品（Hap）之间可以复用相同的业务模块，各个业务模块之间解耦（模块之间跳转通过路由表跳转，不需要互相依赖）和路由功能扩展整合。
+动态路由设计的目的是解决多个产品（HAP）之间可以复用相同的业务模块，各个业务模块之间解耦（模块之间跳转通过路由表跳转，不需要互相依赖）和路由功能扩展整合。
 
 业务特性模块对外暴露的就是模块内支持完成具体业务场景的多个页面的集合；路由管理就是将每个模块支持的页面都用统一的路由表结构管理起来。 当产品需要某个业务模块时，就会注册对应的模块的路由表。
 

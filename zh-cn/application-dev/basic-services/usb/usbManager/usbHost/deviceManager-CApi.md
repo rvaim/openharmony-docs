@@ -8,7 +8,7 @@
 
 ## 概述
 
-OH_UsbManager是OpenHarmony提供的USB设备管理C接口模块，从API版本26开始支持，支持开发者在C/C++层完成USB Host侧的设备枚举、权限管理、设备连接和底层通信等操作。该接口与ArkTS层的@ohos.usbManager接口功能对应，适用于需要使用C/C++进行原生USB设备管理的开发场景。
+OH_UsbManager是OpenHarmony提供的USB设备管理C API模块，从API版本26开始支持，支持开发者在C/C++层完成USB Host侧的设备枚举、权限管理、设备连接和底层通信等操作。该接口与ArkTS层的@ohos.usbManager接口功能对应，适用于需要使用C/C++进行原生USB设备管理的开发场景。
 
 **系统能力**：SystemCapability.USB.USBManager
 
@@ -25,7 +25,7 @@ OH_UsbManager C API主要提供以下能力：
 
 - **Host/Device**
 
-  USB设备分为主机（Host）和从机（Device）。主机负责数据传输以及端口管理，从机为被管理的对象。OH_UsbManager C接口在当前设备作为主机时使用，用于管理所连接的从设备。
+  USB设备分为主机（Host）和从机（Device）。主机负责数据传输以及端口管理，从机为被管理的对象。OH_UsbManager C API在当前设备作为主机时使用，用于管理所连接的从设备。
 
 - **UsbPipe**
 
@@ -53,11 +53,11 @@ USB服务系统包含USB API、USB Service、USB HAL三层架构。
 
 ![USB-service](../../figures/USB-service.png)
 
-- **USB API层**：提供USB基础API，包含查询USB设备列表、权限控制、设备连接等接口。OH_UsbManager C接口属于该层，通过`libohusb_manager.so`动态链接库提供。
+- **USB API层**：提供USB基础API，包含查询USB设备列表、权限控制、设备连接等接口。OH_UsbManager C API属于该层，通过`libohusb_manager.so`动态链接库提供。
 - **USB Service层**：实现HAL层数据的接收、解析、分发以及对设备的管理。
 - **USB HAL层**：提供用户态可直接调用的驱动能力接口。
 
-在Host模式下，当前设备作为主机负责数据传输及端口管理，连接的USB设备为被管理的从设备。应用程序通过OH_UsbManager C接口枚举设备、获取权限、建立UsbPipe通信通道，并通过文件描述符进行底层I/O操作。
+在Host模式下，当前设备作为主机负责数据传输及端口管理，连接的USB设备为被管理的从设备。应用程序通过OH_UsbManager C API枚举设备、获取权限、建立UsbPipe通信通道，并通过文件描述符进行底层I/O操作。当应用调用OH_UsbManager C API时，请求从USB API层流转至USB Service层进行解析和设备管理，再传递至USB HAL层执行底层驱动操作。例如，调用OH_UsbManager_RequestPermission时，请求经USB Service层触发系统授权弹窗，用户交互后授权结果通过回调异步返回；调用OH_UsbManager_ConnectDevice时，经USB HAL层打开设备并返回UsbPipe，通过该管道获取文件描述符进行底层I/O操作。
 
 ## 开发前准备
 
@@ -69,7 +69,7 @@ DevEco Studio是进行USB设备驱动开发的必备工具，开发者可以使�
 
 **SDK版本配置**
 
-OH_UsbManager提供的C接口，所需SDK版本为API 26.0.1及以上才可使用。
+OH_UsbManager提供的C API，所需SDK版本为API 26.0.1及以上才可使用。
 
 **HDC配置**
 
@@ -92,15 +92,15 @@ HDC（HarmonyOS Device Connector）是为开发人员提供的用于调试的命
 
 ### 权限配置
 
-调用`OH_UsbManager_RequestPermission`请求设备权限时，系统会弹窗请求用户授权。该接口本身不需要在`module.json5`中声明特定权限，但需要用户在弹窗中确认。
+调用`OH_UsbManager_RequestPermission`请求设备权限时，系统会弹窗请求用户授权（若已授权过，则不会重复弹窗）。该接口本身不需要在`module.json5`中声明特定权限，但需要用户在弹窗中确认。
 
 ### 约束与限制
 
-- OH_UsbManager C接口所需SDK版本为API 26.0.1及以上。
+- OH_UsbManager C API所需SDK版本为API 26.0.1及以上。
 
 - 当前设备必须作为USB Host模式，所连接的设备为Device模式，方可通过`OH_UsbManager_GetUsbDeviceList`获取到设备列表。
 
-- 调用`OH_UsbManager_RequestPermission`请求设备权限时，可能触发系统弹窗请求用户授权。
+- 调用`OH_UsbManager_RequestPermission`请求设备权限时，系统会弹窗请求用户授权（若已授权过，则不会重复弹窗）。
 
 - `OH_UsbManager_GetUsbDeviceList`返回的设备数组必须通过`OH_UsbManager_FreeUsbDeviceList`释放，否则会造成内存泄漏。
 
@@ -117,7 +117,7 @@ HDC（HarmonyOS Device Connector）是为开发人员提供的用于调试的命
 | OH_UsbManager_ErrorCode OH_UsbManager_GetUsbDeviceList(OH_UsbManager_UsbDevice \*\*devices, uint32_t \*deviceCount) | 获取已连接的所有USB设备列表。函数会分配设备数组及内部字符串缓冲区，调用者必须通过OH_UsbManager_FreeUsbDeviceList释放，不能单独释放各字段。 |
 | void OH_UsbManager_FreeUsbDeviceList(OH_UsbManager_UsbDevice \*devices, uint32_t deviceCount) | 释放由OH_UsbManager_GetUsbDeviceList返回的设备数组。调用后指针失效，传入null或count为0时为安全空操作。 |
 | OH_UsbManager_ErrorCode OH_UsbManager_HasPermission(const char \*deviceName, bool \*result) | 检查应用是否有权限访问指定设备。设备名称格式为`<总线号>-<设备地址>`。 |
-| OH_UsbManager_ErrorCode OH_UsbManager_RequestPermission(const char \*deviceName, OH_UsbManager_PermissionCallback callback, void \*userContext) | 异步请求访问指定USB设备的权限。可能触发系统弹窗请求用户授权，函数立即返回，结果通过回调返回。 |
+| OH_UsbManager_ErrorCode OH_UsbManager_RequestPermission(const char \*deviceName, OH_UsbManager_PermissionCallback callback, void \*userContext) | 异步请求访问指定USB设备的权限。系统会弹窗请求用户授权（若已授权过，则不会重复弹窗），函数立即返回，结果通过回调返回。 |
 | OH_UsbManager_ErrorCode OH_UsbManager_ConnectDevice(const OH_UsbManager_UsbDevice \*device, OH_UsbManager_UsbPipe \*pipe) | 连接USB设备并打开设备管道。仅需device中的busNum和devAddress字段，其他字段被忽略。返回的管道必须通过OH_UsbManager_ClosePipe关闭。 |
 | OH_UsbManager_ErrorCode OH_UsbManager_GetFileDescriptor(const OH_UsbManager_UsbPipe \*pipe, int32_t \*fd) | 获取已打开USB设备管道的文件描述符。该fd可用于基于ioctl的底层USB传输。 |
 | OH_UsbManager_ErrorCode OH_UsbManager_ClosePipe(const OH_UsbManager_UsbPipe \*pipe) | 关闭USB设备管道并释放底层资源。管道必须由OH_UsbManager_ConnectDevice获取。 |
@@ -138,7 +138,7 @@ HDC（HarmonyOS Device Connector）是为开发人员提供的用于调试的命
 
 ### 错误码
 
-OH_UsbManager C接口通过`OH_UsbManager_ErrorCode`枚举返回错误码，具体如下：
+OH_UsbManager C API通过`OH_UsbManager_ErrorCode`枚举返回错误码，具体如下：
 
 | 错误码 | 值 | 说明 |
 | -------- | -------- | -------- |

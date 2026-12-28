@@ -5898,7 +5898,7 @@
 
 **是否支持证书授权**：true
 
-**支持设备**：General
+**支持设备**：Phone | TV | Wearable | PC/2in1 | Tablet | Car | SmartHomeHost
 
 **起始版本**：12
 
@@ -6773,34 +6773,6 @@
 **支持设备**：General
 
 **是否支持证书授权**：true
-
-**起始版本**：20
-
-## ohos.permission.READ_SOUND_RECORD_IN_FILE_MANAGER
-
-允许应用从文件管理目录读取录音文件。
-
-**权限级别**：system_basic
-
-**授权方式**：系统授权（system_grant）
-
-**是否支持证书授权**：true
-
-**支持设备**：Phone | PC/2in1 | Tablet
-
-**起始版本**：20
-
-## ohos.permission.WRITE_SOUND_RECORD_IN_FILE_MANAGER
-
-允许应用向文件管理目录写入录音文件。
-
-**权限级别**：system_basic
-
-**授权方式**：系统授权（system_grant）
-
-**是否支持证书授权**：true
-
-**支持设备**：Phone | PC/2in1 | Tablet
 
 **起始版本**：20
 
@@ -8751,6 +8723,20 @@
 **支持设备**：Car
 
 **起始版本**：26.0.0
+
+## ohos.permission.automotive.huap.FAS_BASIC_ACCESS
+
+允许系统应用接收车机代理服务数据。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Car
+
+**起始版本**：26.1.0
  
 ## ohos.permission.CROSS_OS_INTERCONNECT
  
@@ -9193,6 +9179,20 @@
 **支持设备**：Wearable | TV | Tablet | Phone | PC/2in1 | Car | LiteWearable | Smartlock | Router
 
 **起始版本**：26.0.1
+ 
+## ohos.permission.START_CALL_AI_SERVICE
+ 
+允许系统应用拉起通信智能化服务。
+ 
+**权限级别**：system_basic
+ 
+**授权方式**：系统授权（system_grant）
+ 
+**是否支持证书授权**：true
+ 
+**支持设备**：Tablet | Phone
+ 
+**起始版本**：26.0.0
 
 ## ohos.permission.MUTE_VOIP_CAPTURE
 
@@ -9644,7 +9644,7 @@
 
 **是否支持证书授权**：true
 
-**支持设备**：Phone | PC/2in1 | Tablet
+**支持设备**：Phone | PC/2in1 | Tablet | Car | TV | Wearable
 
 **起始版本**：26.0.1
 
@@ -9814,7 +9814,7 @@
 
 **支持设备**：PC/2in1 | Tablet
 
-**起始版本**：26.1.0
+**起始版本**：26.0.1
 
 ## ohos.permission.vehicle.INNER_NETWORK
 

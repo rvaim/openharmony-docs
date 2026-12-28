@@ -34,7 +34,7 @@ status: active
 - 在C/C++环境中，可以使用OH_Drawing_SetTextUndefinedGlyphDisplay接口开启开关，找不到字形的字符会强制显示为豆腐块。
 
   ```c
-  #include "drawing/drawing_text_global.h"
+  #include <native_drawing/drawing_text_global.h>
 
   OH_Drawing_SetTextUndefinedGlyphDisplay(TEXT_NO_GLYPH_USE_TOFU);
   ```
