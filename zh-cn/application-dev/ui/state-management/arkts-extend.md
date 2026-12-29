@@ -20,7 +20,7 @@
 >
 > 从API版本26.1.0开始，该装饰器支持传入可选的版本条件参数（VersionCondition）作为第二个参数。
 >
-> 从API版本26.1.0开始，该装饰器支持同类嵌套，即\@Extend装饰的方法中可以调用其他\@Extend装饰的方法，且嵌套时支持[版本条件参数（VersionCondition）](#版本条件参数versioncondition)。
+> 从API版本26.1.0开始，该装饰器支持同类嵌套，即\@Extend装饰的函数中可以调用其他\@Extend装饰的函数，且嵌套时支持[版本条件参数（VersionCondition）](#版本条件参数versioncondition)。
 
 ## 装饰器使用说明
 
@@ -69,7 +69,7 @@
   }
   ```
 
-- 和\@Styles不同，\@Extend装饰的方法支持传入参数，调用遵循TS方法传值调用规则。
+- 和\@Styles不同，\@Extend装饰的函数支持传入参数，调用遵循TS方法传值调用规则。
   <!-- @[Extend_private_property_fancy_two](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ParadigmStateManagement/entry/src/main/ets/pages/extend/ExtendParameterUsage.ets) -->
   
   ``` TypeScript
@@ -94,11 +94,11 @@
   }
   ```
 
-- \@Extend装饰的方法的参数可以为function，作为Event事件的句柄。
+- \@Extend装饰的函数的参数可以为function，作为Event事件的句柄。
   <!-- @[Extend_Function_handle_three](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ParadigmStateManagement/entry/src/main/ets/pages/extend/ExtendFunctionHandle.ets) --> 
   
   ``` TypeScript
-  // @Extend装饰的方法支持function参数
+  // @Extend装饰的函数支持function参数
   @Extend(Text)
   function makeMeClick(onClick: () => void) {
     .backgroundColor(Color.Blue)
@@ -156,7 +156,7 @@
   
   ![](figures/arkts-extend-1.gif)
 
-- 从API版本26.1.0开始，\@Extend支持同类嵌套，即\@Extend装饰的方法中可以调用其他\@Extend装饰的方法。嵌套时支持[版本条件参数（VersionCondition）](#版本条件参数versioncondition)，携带版本条件的\@Extend方法，其扩展样式仅在声明的系统版本区间内生效。请参考用例[\@Extend同类嵌套的用法](#extend同类嵌套的用法)。
+- 从API版本26.1.0开始，\@Extend支持同类嵌套，即\@Extend装饰的函数中可以调用其他\@Extend装饰的函数。嵌套时支持[版本条件参数（VersionCondition）](#版本条件参数versioncondition)，携带版本条件的\@Extend函数，其扩展样式仅在声明的系统版本区间内生效。请参考用例[\@Extend同类嵌套的用法](#extend同类嵌套的用法)。
 
 ### 版本条件参数（VersionCondition）
 
@@ -264,7 +264,7 @@ function fancy() {
           Text('this is TextUse')
 
           Button()
-            .ButtonUse()  // 会有编译告警提示: Property 'ButtonUse' does not exist on type 'ButtonAttribute'.
+            .ButtonUse()  // 会有编译告警提示 Property 'ButtonUse' does not exist on type 'ButtonAttribute'.
             .height(50)
         }
       }
@@ -428,17 +428,17 @@ struct VersionConditionUseDemo {
 }
 ```
 
-**在系统版本小于API版本26.0.0的设备上表现如：**
+**在API版本低于26.0.0的设备上表现如下：**
 
 ![](figures/arkts-extend-versionCondition-low.png)
 
-**在系统版本大于等于API版本26.0.0的设备上表现如：**
+**在API版本大于等于26.0.0的设备上表现如下：**
 
 ![](figures/arkts-extend-versionCondition-high.png)
 
 ### \@Extend同类嵌套的用法
 
-从API版本26.1.0开始，\@Extend支持同类嵌套，即\@Extend装饰的方法中可以调用其他\@Extend装饰的方法，将扩展样式逐层组合复用。被嵌套调用的\@Extend方法支持携带[版本条件参数](#版本条件参数versioncondition)，其扩展样式仅在声明的系统版本区间内生效，位于区间外时该部分样式不产生任何效果。下例中，嵌套样式同时调用公共样式、低版本样式与高版本样式，设备系统版本位于对应区间时自动呈现相应样式：
+从API版本26.1.0开始，\@Extend支持同类嵌套，即\@Extend装饰的函数中可以调用其他\@Extend装饰的函数，将扩展样式逐层组合复用。被嵌套调用的\@Extend函数支持携带[版本条件参数](#版本条件参数versioncondition)，其扩展样式仅在声明的系统版本区间内生效；位于区间外时该部分样式不产生任何效果。下例中，嵌套样式同时调用公共样式、低版本样式与高版本样式，设备系统版本位于对应区间时自动呈现相应样式：
 <!-- @[Extend_Nested](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ParadigmStateManagement/entry/src/main/ets/pages/extend/ExtendNested.ets) -->
 
 ``` TypeScript
@@ -485,10 +485,10 @@ struct NestedExtendUseDemo {
 }
 ```
 
-**在系统版本小于API版本26.0.0的设备上表现如：**
+**在API版本低于26.0.0的设备上表现如下：**
 
 ![](figures/arkts-extend-nested-low.png)
 
-**在系统版本大于等于API版本26.0.0的设备上表现如：**
+**在API版本大于等于26.0.0的设备上表现如下：**
 
 ![](figures/arkts-extend-nested-high.png)
