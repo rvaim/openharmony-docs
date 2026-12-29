@@ -127,7 +127,7 @@ hdc shell hilog -L &lt;D/I/W/E/F&gt;
 整个tag的长度是32。
 
 
-## 日志里面的appfreeze文件的怎么查看，要看哪些内容(API 9)
+## 日志里面的appfreeze文件怎么查看，要看哪些内容(API 9)
 
 主要查看方向：
 
