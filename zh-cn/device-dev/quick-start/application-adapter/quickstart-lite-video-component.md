@@ -2,13 +2,13 @@
 <!--Kit:ArkUI-->
 <!--Subsystem:ArkUI-->
 
-视频播放组件（ArkUI-Lite / ACE Lite 小型系统实现）。
+
 
 > **说明：**
 
 > 该组件从API version 26.1.0开始支持。后续版本如有新增内容，则采用上角标单独标记该内容的起始版本。
 
-> 本文档描述**小型系统（ACE Lite）**的 video 组件实现
+视频播放组件（ArkUI-Lite / ACE Lite 小型系统实现）。
 ## 子组件
 
 不支持。
