@@ -6,7 +6,7 @@ doctype: guide
 status: active
 ---
 
-# Web组件支持视频播放
+# Web组件支持视频沉浸式全屏播放
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
 <!--Owner: @zhangyao75477-->
@@ -14,7 +14,6 @@ status: active
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
 
-<!--RP1-->
 Web组件提供了视频进入全屏和退出全屏的事件功能，应用可通过监听这些事件实现进入和退出沉浸式全屏模式。
 
 Web组件引用第三方H5页面加载的视频，当单击视频全屏时，视频仅扩展至整个Web组件区域，无法实现系统全屏显示（如图2所示）。若要达到系统全屏的沉浸式视频播放效果（如图3所示），则需应用监听进入全屏的事件并调整界面其他组件的属性。
@@ -205,5 +204,3 @@ struct WebVideo {
   }
 }
 ```
-
-<!--RP1End-->

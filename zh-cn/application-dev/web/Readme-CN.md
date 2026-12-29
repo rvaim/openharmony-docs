@@ -58,7 +58,8 @@
   - [在Web中打开摄像头和麦克风](web-rtc.md)
   - [托管网页中的媒体播放](app-takeovers-web-media.md)
   - [Web组件支持画中画](web-picture-in-picture.md)
-  - [Web组件支持视频播放](web-full-screen.md)
+  - [Web组件支持视频沉浸式全屏播放](web-full-screen.md)
+  - [Web组件视频播放适配](web-video-playback-adaptation.md)
 - 处理网页内容<!--web-process-page-content-->
   - [使用Web组件打印前端页面](web-print.md)
   - [使用Web组件保存前端页面为PDF](web-createpdf.md)
