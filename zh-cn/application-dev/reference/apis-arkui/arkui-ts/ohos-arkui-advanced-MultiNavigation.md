@@ -497,7 +497,7 @@ getParamByIndex(index: number): Object | undefined
 
 |  参数名   |             类型                | 必填 | 说明           |
 |:-------:|:--------:|:------:| ---------------------- |
-|  index  |  number  |   是    | NavDestination页面的位置索引。<br/>取值范围：[0, +∞)。超出范围时操作不生效。 |
+|  index  |  number  |   是    | NavDestination页面的位置索引。<br/>取值范围：[0, +∞) |
 
 **返回值：**
 
