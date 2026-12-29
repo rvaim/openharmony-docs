@@ -153,7 +153,7 @@ hilog中定义了DEBUG、INFO、WARN、ERROR、FATAL五种日志级别，并提�
                hilog.error(0xFF00, 'testTag', 'this is an error level log');
                // 设置应用日志PREFER_OPEN_LOG策略的最低打印级别，设置完成后，不低于INFO级别的日志都可打印
                hilog.setLogLevel(hilog.LogLevel.INFO, hilog.PreferStrategy.PREFER_OPEN_LOG);
-               hilog.info(0xFF00, 'testTag', 'this is an another info level log');
+               hilog.info(0xFF00, 'testTag', 'this is another info level log');
                hilog.error(0xFF00, 'testTag', 'this is another error level log');
              })
            // 添加沙箱日志按钮，以响应用户点击
