@@ -2536,11 +2536,11 @@ struct WebComponent {
 // xxx.js
 var h5Port;
 var output = document.querySelector('.output');
-window.addEventListener('message', (event) => {
+window.addEventListener('message', function (event) {
     if (event.data == '__init_port__') {
         if (event.ports[0] != null) {
             h5Port = event.ports[0]; // 1. 保存从ets侧发送过来的端口
-            h5Port.onmessage = (event) => {
+            h5Port.onmessage = function (event) {
               // 2. 接收ets侧发送过来的消息.
               var msg = 'Got message from ets:';
               var result = event.data;
@@ -8927,7 +8927,7 @@ struct WebComponent {
         function getFile() {
             var file = "file:///data/storage/el1/bundle/entry/resources/resfile/js/script.js";
             var xmlHttpReq = new XMLHttpRequest();
-            xmlHttpReq.onreadystatechange = () => {
+            xmlHttpReq.onreadystatechange = function(){
                 console.info("readyState:" + xmlHttpReq.readyState);
                 console.info("status:" + xmlHttpReq.status);
                 if(xmlHttpReq.readyState == 4){
@@ -12475,11 +12475,11 @@ struct WebComponent {
 <script>
 var h5Port;
 var output = document.querySelector('.output');
-window.addEventListener('message', (event) => {
+window.addEventListener('message', function (event) {
     if (event.data === '__init_port__') {
         if (event.ports[0] !== null) {
             h5Port = event.ports[0]; // 1. 保存从应用侧发送过来的端口。
-            h5Port.onmessage = (event) => {
+            h5Port.onmessage = function (event) {
               // 2. 接收ets侧发送过来的消息。
               var msg = 'Got message from ets:';
               var result = event.data;

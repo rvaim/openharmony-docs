@@ -113,7 +113,7 @@ Web组件预编译JavaScript生成字节码缓存的配置对象，用于控制�
 
 | 名称        | 类型   | 只读 | 可选 |说明                 |
 | ----------- | ------ | -----|------|------------------- |
-| urlList | Array\<string\> | 否   | 否   | 本地离线资源对应的网络地址列表，列表的第一项将作为资源的源（Origin），如果仅提供一个网络地址，则使用该地址作为这个资源的源。url仅支持HTTP或HTTPS协议，长度不超过2048。不符合上述限制时，该资源注入失败。      |
+| urlList | Array\<string\> | 否   | 否   | 本地离线资源对应的网络地址列表，列表的第一项将作为资源的源（Origin），如果仅提供一个网络地址，则使用该地址作为这个资源的源。URL仅支持HTTP或HTTPS协议，长度不超过2048。不符合上述限制时，该资源注入失败。      |
 | resource | Uint8Array | 否   | 否   | 本地离线资源的内容。      |
 | responseHeaders | Array\<[WebHeader](#webheader)\> | 否   | 否   | 资源对应的HTTP响应头。<br>Cache-Control或Expires用于控制缓存有效期。两者均未提供时，默认有效期为86400秒（1天）。<br>Content-Type用于指定资源的MIME类型，无默认值。MODULE_JS资源必须提供有效的MIME类型，其他类型的资源可以省略。MIME类型不符合标准会导致内存缓存失效。<br>如果网页中的script标签使用了crossorigin属性，需将Cross-Origin响应头设置为anonymous或use-credentials，否则可能导致内存缓存失效。 |
 | type | [OfflineResourceType](./arkts-apis-webview-e.md#offlineresourcetype12) | 否   | 否   | 资源的类型，目前仅支持JavaScript、图片和CSS类型的资源。      |
@@ -212,7 +212,7 @@ Web组件预编译JavaScript生成字节码缓存的配置对象，用于控制�
 | 名称          | 类型                                   | 只读 | 可选 | 说明                         |
 | ------------- | -------------------------------------- | ---- | ---- | ---------------------------- |
 | icon          | [image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md) | 否   | 否   | 历史页面图标的PixelMap对象。 |
-| historyUrl    | string                                 | 否   | 否   | 历史记录项的url地址。        |
+| historyUrl    | string                                 | 否   | 否   | 历史记录项的URL地址。        |
 | historyRawUrl | string                                 | 否   | 否   | 历史记录项的原始URL地址，即导航初始请求的URL（若为空则回退为显示URL）。发生重定向时，historyRawUrl为重定向前的URL，historyUrl为重定向后的URL。 |
 | title         | string                                 | 否   | 否   | 历史记录项的标题。           |
 
@@ -269,7 +269,7 @@ cookie的相关字段。
 
 ## WebSiteConfigParams
 
-[OnQueryWebSiteConfigCallback](./arkts-apis-webview-t.md#onquerywebsiteconfigcallback)回调的入参，包含触发站点配置查询的请求信息。url和source字段总是存在；可选字段仅在Web组件级回调触发时填充，全局站点配置查询回调触发时不提供。
+[OnQueryWebSiteConfigCallback](./arkts-apis-webview-t.md#onquerywebsiteconfigcallback)回调的入参，包含触发站点配置查询的请求信息。URL和source字段总是存在；可选字段仅在Web组件级回调触发时填充，全局站点配置查询回调触发时不提供。
 
 **起始版本：** 26.1.0
 
@@ -282,7 +282,7 @@ cookie的相关字段。
 | url | string | 否 | 否 | 完整的请求URL。 |
 | source | [WebSiteSource](./arkts-apis-webview-e.md#websitesource) | 否 | 否 | 触发站点配置查询的来源。 |
 | isMainFrame | boolean | 否 | 是 | 是否为主frame导航。<br>true表示主frame导航，false表示子frame导航。仅在Web组件级回调触发时提供。 |
-| topFrameUrl | string | 否 | 是 | 顶层frame的URL。主frame导航时与url相同；子frame导航时为包含该子frame的顶层页面URL。仅在Web组件级回调触发时提供。 |
+| topFrameUrl | string | 否 | 是 | 顶层frame的URL。主frame导航时与URL相同；子frame导航时为包含该子frame的顶层页面URL。仅在Web组件级回调触发时提供。 |
 | redirectChain | Array\<string\> | 否 | 是 | 重定向链，每个元素为一个URL字符串。仅在Web组件级回调触发时提供。 |
 | referrer | string | 否 | 是 | 来源页面URL。仅在Web组件级回调触发时提供。 |
 | pageTransition | number | 否 | 是 | 页面跳转值，由[PageTransition](./arkts-apis-webview-e.md#pagetransition)中的核心类型与限定标志按位或组成，可使用CORE_MASK、QUALIFIER_MASK掩码常量拆解。仅在Web组件级回调触发时提供。 |
