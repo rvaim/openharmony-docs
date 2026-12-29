@@ -64,7 +64,7 @@ status: active
    #include <native_drawing/drawing_text_declaration.h>
    ```
 
-3. 使用[OH_Drawing_CreateTypographyHandler()](../reference/apis-arkgraphics2d/capi-drawing-text-typography-h.md#oh_drawing_createtypographyhandler)创建段落生成器（传入段落样式变量 `typographyStyle`），并使用[OH_Drawing_TypographyHandlerPushTextStyle()](../reference/apis-arkgraphics2d/capi-drawing-text-typography-h.md#oh_drawing_typographyhandlerpushtextstyle)设置文本样式。
+3. 使用[OH_Drawing_CreateTypographyHandler()](../reference/apis-arkgraphics2d/capi-drawing-text-typography-h.md#oh_drawing_createtypographyhandler)创建段落生成器（传入段落样式typographyStyle），并使用[OH_Drawing_TypographyHandlerPushTextStyle()](../reference/apis-arkgraphics2d/capi-drawing-text-typography-h.md#oh_drawing_typographyhandlerpushtextstyle)设置文本样式。
 
    <!-- @[c_text_metrics_create_paragraph](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/NDKTextMeasurement/entry/src/main/cpp/samples/sample_bitmap.cpp) --> 
    
