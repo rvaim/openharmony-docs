@@ -4,7 +4,7 @@
 <!--Owner: @boxwall-->
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 - ArkTS API<!--audio-arkts-->
   - @ohos.multimedia.audio (音频管理)<!--js-apis-audio-->
@@ -59,6 +59,7 @@
     - [native_audio_accessory_common.h](capi-native-audio-accessory-common-h.md)
     - [native_audio_accessory_manager.h](capi-native-audio-accessory-manager-h.md)
     - [native_audio_accessory_input_stream_manager.h](capi-native-audio-accessory-input-stream-manager-h.md)
+    - [native_audio_accessory_output_stream_manager.h](capi-native-audio-accessory-output-stream-manager-h.md)
     - [native_audio_converter.h](capi-native-audio-converter-h.md)
     - [native_audio_device_base.h](capi-native-audio-device-base-h.md)
     - [native_audio_debugging_manager.h](capi-native-audio-debugging-manager-h.md)
@@ -68,9 +69,13 @@
     - [native_audiostreambuilder.h](capi-native-audiostreambuilder-h.md)
     - [native_audio_suite_base.h](capi-native-audio-suite-base-h.md)
     <!--Del-->
+    - [native_audio_suite_base.h（系统接口）](capi-native-audio-suite-base-h-sys.md)
     - [native_audio_suite_download_manager.h（系统接口）](capi-native-audio-suite-download-manager-h-sys.md)
     <!--DelEnd-->
     - [native_audio_suite_engine.h](capi-native-audio-suite-engine-h.md)
+    <!--Del-->
+    - [native_audio_suite_engine.h（系统接口）](capi-native-audio-suite-engine-h-sys.md)
+    <!--DelEnd-->
     - [native_audio_session_base.h](capi-native-audio-session-base-h.md)
     - [native_midi_base.h](capi-native-midi-base-h.md)
     - [native_midi.h](capi-native-midi-h.md)
@@ -92,6 +97,7 @@
     - [OH_AudioAccessoryManager](capi-ohaudio-oh-audioaccessorymanager.md)
     - [OH_AudioAccessory](capi-ohaudio-oh-audioaccessory.md)
     - [OH_AudioAccessoryInputStream](capi-ohaudio-oh-audioaccessoryinputstream.md)
+    - [OH_Audio_AccessoryOutputStream](capi-ohaudio-oh-audioaccessoryoutputstream.md)
     - [OH_AudioAccessoryInfo](capi-ohaudio-oh-audioaccessoryinfo.md)
     - [OH_AudioAccessoryNoiseReductionCapability](capi-ohaudio-oh-audioaccessorynoisereductioncapability.md)
     - [OH_Audio_NoiseReductionModeChangeInfo](capi-ohaudio-oh-audio-noisereductionmodechangeinfo.md)
@@ -131,6 +137,8 @@
     - [OH_AudioSuite_ConverterFormatEx](capi-ohaudiosuite-oh-audiosuite-converterformatex-sys.md)
     - [OH_AudioSuite_ConverterInputInfo](capi-ohaudiosuite-oh-audiosuite-converterinputinfo-sys.md)
     - [OH_AudioSuite_ConverterOutputInfo](capi-ohaudiosuite-oh-audiosuite-converteroutputinfo-sys.md)
+    - [OH_AudioSuite_MetronomeStyleNames（系统接口）](capi-ohaudiosuite-oh-audiosuite-metronomestylenames-sys.md)
+    - [OH_AudioSuite_ResourceFileInfo（系统接口）](capi-ohaudiosuite-oh-audiosuite-resourcefileinfo-sys.md)
     <!--DelEnd-->
     - [OH_MIDIEvent](capi-ohmidi-oh-midievent.md)
     - [OH_MIDIDeviceInformation](capi-ohmidi-oh-midideviceinformation.md)

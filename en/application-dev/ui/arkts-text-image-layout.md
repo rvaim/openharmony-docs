@@ -112,7 +112,7 @@ struct styled_string_demo {
         styledValue: this.lineHeightStyle1
       }
     ]);
-  // Replace $r('app.string.limited_time_discount') with the actual resource file. In this example, the value in the resource file is "\nCYN5.15 off Limited offer."
+  // Replace $r('app.string.limited_time_discount') with the actual resource file. In this example, the value in the resource file is "\nCNY5.15 off Limited offer."
   paragraphStyledString2: MutableStyledString = new MutableStyledString(resourceGetString.resourceToString($r('app.string.limited_time_discount')), [
     {
       start: 0,

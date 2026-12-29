@@ -25,6 +25,8 @@ import { pbap } from '@kit.ConnectivityKit';
 
 使用PbapServerProfile方法之前需要创建该类的实例进行操作，通过createPbapServerProfile()方法构造此实例。
 
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
 ### disconnect
 
 disconnect(deviceId: string): void
@@ -49,10 +51,10 @@ disconnect(deviceId: string): void
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API.                 |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900004 | Profile not supported.                |
@@ -96,10 +98,10 @@ setShareType(deviceId: string, type: ShareType, callback: AsyncCallback&lt;void&
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API.                 |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900004 | Profile not supported.                |
@@ -151,10 +153,10 @@ setShareType(deviceId: string, type: ShareType): Promise&lt;void&gt;
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API.                 |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900004 | Profile not supported.                |
@@ -199,10 +201,10 @@ getShareType(deviceId: string, callback: AsyncCallback&lt;ShareType&gt;): void
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API.                 |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900004 | Profile not supported.                |
@@ -252,10 +254,10 @@ getShareType(deviceId: string): Promise&lt;ShareType&gt;
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API.                 |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900004 | Profile not supported.                |
@@ -301,10 +303,10 @@ setPhoneBookAccessAuthorization(deviceId: string, authorization: AccessAuthoriza
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API.                 |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900004 | Profile not supported.                |
@@ -356,10 +358,10 @@ setPhoneBookAccessAuthorization(deviceId: string, authorization: AccessAuthoriza
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API.                 |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900004 | Profile not supported.                |
@@ -404,10 +406,10 @@ getPhoneBookAccessAuthorization(deviceId: string, callback: AsyncCallback&lt;Acc
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API.                 |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900004 | Profile not supported.                |
@@ -457,10 +459,10 @@ getPhoneBookAccessAuthorization(deviceId: string): Promise&lt;AccessAuthorizatio
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API.                 |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900004 | Profile not supported.                |
@@ -499,7 +501,7 @@ try {
 
 管理PBAP客户端配置文件。
 
-**起始版本**： 26.0.1
+**起始版本**：26.0.1
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
@@ -512,7 +514,7 @@ connect(deviceId: string): void
 
 连接PBAP客户端与远端设备。
 
-**起始版本**： 26.0.1
+**起始版本**：26.0.1
 
 **系统接口**：此接口为系统接口。
 
@@ -560,7 +562,7 @@ disconnect(deviceId: string): void
 
 断开PBAP客户端与远端设备的连接。
 
-**起始版本**： 26.0.1
+**起始版本**：26.0.1
 
 **系统接口**：此接口为系统接口。
 
@@ -608,7 +610,7 @@ getSyncState(deviceId: string): SyncStateType
 
 获取PBAP电话簿同步状态，只上报同步子状态。
 
-**起始版本**： 26.0.1
+**起始版本**：26.0.1
 
 **系统接口**：此接口为系统接口。
 
@@ -638,7 +640,7 @@ getSyncState(deviceId: string): SyncStateType
 | -------- | ---------------------------- |
 |201 | Permission verification failed. The application does not have the permission required to call the API. |
 |202 | Permission verification failed. A non-system application calls a system API. |
-|801 | Capability not supported. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900003 | Bluetooth disabled. |
 |2900004 | Profile not supported. |
 |2900099 | Internal system error. For example, IPC error. Detailed error messages can be used to assist in locating the problem. |
@@ -662,7 +664,7 @@ onSyncStateChange(callback: Callback&lt;SyncStateChangeParam&gt;): void
 
 订阅电话簿同步状态变化事件。只上报同步子状态。
 
-**起始版本**： 26.0.1
+**起始版本**：26.0.1
 
 **系统接口**：此接口为系统接口。
 
@@ -708,7 +710,7 @@ offSyncStateChange(callback?: Callback&lt;SyncStateChangeParam&gt;): void
 
 取消订阅电话簿同步状态变化事件。
 
-**起始版本**： 26.0.1
+**起始版本**：26.0.1
 
 **系统接口**：此接口为系统接口。
 
@@ -752,7 +754,7 @@ try {
 
 电话簿同步状态变化信息。
 
-**起始版本**： 26.0.1
+**起始版本**：26.0.1
 
 **系统接口**：此接口为系统接口。
 
@@ -770,7 +772,7 @@ try {
 
 电话簿同步状态类型的枚举。
 
-**起始版本**： 26.0.1
+**起始版本**：26.0.1
 
 **系统接口**：此接口为系统接口。
 

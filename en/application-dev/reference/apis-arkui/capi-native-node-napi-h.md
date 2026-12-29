@@ -1,16 +1,15 @@
 # native_node_napi.h
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @piggyguy; @wangyang2022-->
 <!--Designer: @piggyguy; @wangyang2022-->
 <!--Tester: @fredyuan912-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=7d33cb479397e5894866e9f123be5fbf84704702 translatedAt=2026-08-25T02:28:00.488Z pushedAt=2026-08-27T02:26:24.381Z -->
+<!-- md-trans-meta sourceCommit=6c0164994a10a14b136207cb5de4395e12d7718e translatedAt=2026-12-16T08:58:14.002Z pushedAt=2026-12-18T06:18:11.200Z nl=1 -->
 
 ## Overview
 
-Provides the APIs used to convert objects such as [FrameNode](js-apis-arkui-frameNode.md), [UIContext](arkts-apis-uicontext-uicontext.md), **NodeContent**, and **DrawableDescriptor** on the ArkTS side to objects on the native side, as well as capabilities such as querying **Navigation** and **Router** page information, registering frame callbacks and idle callbacks, and enabling or disabling event passthrough. These APIs apply to scenarios where ArkUI nodes, context, resources, and page states need to be linked between the ArkTS side and the native side.
+Provides the APIs used to convert objects such as [FrameNode](js-apis-arkui-frameNode.md), [UIContext](arkts-apis-uicontext-uicontext.md), **NodeContent**, and **DrawableDescriptor** on the ArkTS side to objects on the native side, as well as capabilities such as querying **Navigation** and **Router** page information, registering frame callbacks and idle callbacks, enabling or disabling event passthrough, and enabling or disabling touchpad event reporting. These APIs apply to scenarios where ArkUI nodes, context, resources, and page states need to be linked between the ArkTS side and the native side.
 
 **File to include**: `<arkui/native_node_napi.h>`
 
@@ -53,6 +52,7 @@ Provides the APIs used to convert objects such as [FrameNode](js-apis-arkui-fram
 | [int32_t OH_ArkUI_PostFrameCallback(ArkUI_ContextHandle uiContext, void* userData, void (\*callback)(uint64_t nanoTimestamp, uint32_t frameCount, void* userData))](#oh_arkui_postframecallback) | Registers a callback to be executed when the next frame is rendered. This is applicable to scenarios where the native side performs UI refresh or rendering-related tasks in the next frame. This API must not be called on a non-UI thread; otherwise, the program will actively abort. |
 | [int32_t OH_ArkUI_PostIdleCallback(ArkUI_ContextHandle uiContext, void* userData, void (\*callback)(uint64_t nanoTimeLeft, uint32_t frameCount, void* userData))](#oh_arkui_postidlecallback) | Registers a callback. This is applicable to scenarios where the native side needs to use the idle time between frames to process non-urgent tasks. After the next frame is rendered, if the remaining time before the next VSync signal following that frame is greater than 1 ms, the callback will be executed; if the remaining time is less than 1 ms, the callback will be postponed until the remaining time after a subsequent frame is rendered is greater than 1 ms. If there is no next frame currently, the next frame will be requested automatically. This API must not be called on a non-UI thread; otherwise, the program will actively abort. |
 | [ArkUI_ErrorCode OH_ArkUI_EnableEventPassthrough(ArkUI_ContextHandle uiContext, bool enabled, ArkUI_RawInputEventType type)](#oh_arkui_enableeventpassthrough) | Enables or disables event passthrough. Event passthrough indicates that an event is directly delivered to a component without [resampling](../../ui/arkts-interaction-development-guide-touch-screen.md#resampling-and-historical-points) during event distribution. |
+| [ArkUI_ErrorCode OH_ArkUI_EnableTouchPadEvent(bool enabled)](#oh_arkui_enabletouchpadevent) | Sets whether the application reports raw touchpad events. After this feature is enabled, the application can receive raw touchpad events by registering the [NODE_ON_TOUCH_PAD_EVENT](capi-native-node-h.md#arkui_nodeeventtype) event. |
 
 ## Function Description
 
@@ -64,9 +64,11 @@ int32_t OH_ArkUI_GetNodeHandleFromNapiValue(napi_env env, napi_value frameNode, 
 
 **Description**
 
+
 Obtains an **ArkUI_NodeHandle** object on the native side mapped from the **FrameNode** object created on the ArkTS side. This is applicable to scenarios where the native side needs to operate on or manage a FrameNode on the ArkTS side.
 
 **Since**: 12
+
 
 **Parameters**
 
@@ -90,9 +92,11 @@ int32_t OH_ArkUI_GetContextFromNapiValue(napi_env env, napi_value value, ArkUI_C
 
 **Description**
 
+
 Obtains an **ArkUI_ContextHandle** object on the native side mapped from the [UIContext](arkts-apis-uicontext-uicontext.md) object created on the ArkTS side. This is applicable to scenarios where the native side needs to invoke ArkUI capabilities based on **UIContext**.
 
 **Since**: 12
+
 
 **Parameters**
 
@@ -116,9 +120,11 @@ int32_t OH_ArkUI_GetNodeContentFromNapiValue(napi_env env, napi_value value, Ark
 
 **Description**
 
+
 Obtains an **ArkUI_NodeContentHandle** object on the native side mapped from the **NodeContent** object created on the ArkTS side. This is applicable to scenarios where the native side needs to operate on or mount the **NodeContent** content on the ArkTS side.
 
 **Since**: 12
+
 
 **Parameters**
 
@@ -142,9 +148,11 @@ int32_t OH_ArkUI_GetDrawableDescriptorFromNapiValue(napi_env env, napi_value val
 
 **Description**
 
+
 Obtains an [ArkUI_DrawableDescriptor](capi-arkui-nativemodule-arkui-drawabledescriptor.md) object on the native side mapped from the [DrawableDescriptor](arkui-ts/ts-basic-components-image.md#drawabledescriptor10) object created on the ArkTS side. This is applicable to scenarios where the native side needs to use an image resource description object on the ArkTS side.
 
 **Since**: 12
+
 
 **Parameters**
 
@@ -168,9 +176,11 @@ int32_t OH_ArkUI_GetDrawableDescriptorFromResourceNapiValue(napi_env env, napi_v
 
 **Description**
 
+
 Converts a resource object obtained through **$r()** on the ArkTS side into an [ArkUI_DrawableDescriptor](capi-arkui-nativemodule-arkui-drawabledescriptor.md) object usable on the native side. This is applicable to scenarios where the native side needs to use an ArkTS resource object as an image resource descriptor.
 
 **Since**: 12
+
 
 **Parameters**
 
@@ -194,9 +204,11 @@ ArkUI_ErrorCode OH_ArkUI_GetNavigationId(ArkUI_NodeHandle node, char* buffer, in
 
 **Description**
 
+
 Obtains the ID of the [Navigation](arkui-ts/ts-basic-components-navigation.md) component where the specified node is located.
 
 **Since**: 12
+
 
 **Parameters**
 
@@ -221,9 +233,11 @@ ArkUI_ErrorCode OH_ArkUI_GetNavDestinationName(ArkUI_NodeHandle node, char* buff
 
 **Description**
 
+
 Obtains the name of the [NavDestination](arkui-ts/ts-basic-components-navdestination.md) component where the specified node is located.
 
 **Since**: 12
+
 
 **Parameters**
 
@@ -248,9 +262,11 @@ ArkUI_ErrorCode OH_ArkUI_GetNavStackLength(ArkUI_NodeHandle node, int32_t* lengt
 
 **Description**
 
+
 Obtains the length of the **Navigation** stack where the specified node is located.
 
 **Since**: 12
+
 
 **Parameters**
 
@@ -273,9 +289,11 @@ ArkUI_ErrorCode OH_ArkUI_GetNavDestinationNameByIndex(ArkUI_NodeHandle node, int
 
 **Description**
 
+
 Obtains the name of the page in the navigation stack where the specified node is located based on the given index. The index starts from 0, which indicates the bottom of the stack.
 
 **Since**: 12
+
 
 **Parameters**
 
@@ -301,9 +319,11 @@ ArkUI_ErrorCode OH_ArkUI_GetNavDestinationId(ArkUI_NodeHandle node, char* buffer
 
 **Description**
 
+
 Obtains the ID of the **NavDestination** component where the specified node is located.
 
 **Since**: 12
+
 
 **Parameters**
 
@@ -328,9 +348,11 @@ ArkUI_ErrorCode OH_ArkUI_GetNavDestinationState(ArkUI_NodeHandle node, ArkUI_Nav
 
 **Description**
 
+
 Obtains the state of the **NavDestination** component where the specified node is located.
 
 **Since**: 12
+
 
 **Parameters**
 
@@ -353,9 +375,11 @@ ArkUI_ErrorCode OH_ArkUI_GetNavDestinationIndex(ArkUI_NodeHandle node, int32_t* 
 
 **Description**
 
+
 Obtains the index of the **NavDestination** component where the current node is located in the page stack.
 
 **Since**: 12
+
 
 **Parameters**
 
@@ -378,9 +402,11 @@ napi_value OH_ArkUI_GetNavDestinationParam(ArkUI_NodeHandle node)
 
 **Description**
 
+
 Obtains the parameter of the **NavDestination** component where the specified node is located.
 
 **Since**: 12
+
 
 **Parameters**
 
@@ -402,9 +428,11 @@ ArkUI_ErrorCode OH_ArkUI_GetRouterPageIndex(ArkUI_NodeHandle node, int32_t* inde
 
 **Description**
 
+
 Obtains the index of the [Router](arkts-apis-uicontext-router.md) page stack where the specified node is located.
 
 **Since**: 12
+
 
 **Parameters**
 
@@ -427,9 +455,11 @@ ArkUI_ErrorCode OH_ArkUI_GetRouterPageName(ArkUI_NodeHandle node, char* buffer, 
 
 **Description**
 
+
 Obtains the name of the **Router** page where the specified node is located.
 
 **Since**: 12
+
 
 **Parameters**
 
@@ -454,9 +484,11 @@ ArkUI_ErrorCode OH_ArkUI_GetRouterPagePath(ArkUI_NodeHandle node, char* buffer, 
 
 **Description**
 
+
 Obtains the path of the **Router** page where the specified node is located.
 
 **Since**: 12
+
 
 **Parameters**
 
@@ -481,9 +513,11 @@ ArkUI_ErrorCode OH_ArkUI_GetRouterPageState(ArkUI_NodeHandle node, ArkUI_RouterP
 
 **Description**
 
+
 Obtains the status of the **Router** page where the specified node is located.
 
 **Since**: 12
+
 
 **Parameters**
 
@@ -506,9 +540,11 @@ ArkUI_ErrorCode OH_ArkUI_GetRouterPageId(ArkUI_NodeHandle node, char* buffer, in
 
 **Description**
 
+
 Obtains the ID of the **Router** page where the specified node is located.
 
 **Since**: 12
+
 
 **Parameters**
 
@@ -533,9 +569,11 @@ ArkUI_ErrorCode OH_ArkUI_InitModuleForArkTSEnv(napi_env env)
 
 **Description**
 
+
 Initializes ArkUI-related APIs for the specified context environment. This is applicable to scenarios where the context environment needs to be initialized before the native side uses ArkUI-related APIs. This API must not be called on a non-UI thread; otherwise, the program will actively abort. After the specified context environment is initialized using this API, call [OH_ArkUI_NotifyArkTSEnvDestroy()](#oh_arkui_notifyarktsenvdestroy) to notify that the environment has been destroyed when the corresponding environment is destroyed.
 
 **Since**: 20
+
 
 **Parameters**
 
@@ -557,9 +595,11 @@ void OH_ArkUI_NotifyArkTSEnvDestroy(napi_env env)
 
 **Description**
 
+
 Notifies that the specified context environment has been destroyed. This is applicable to scenarios where the native side synchronously cleans up related states when the ArkTS context environment is destroyed. After the context environment is initialized using [OH_ArkUI_InitModuleForArkTSEnv()](#oh_arkui_initmoduleforarktsenv), this API should be called when the environment is destroyed. This API must not be called on a non-UI thread; otherwise, the program will actively abort.
 
 **Since**: 20
+
 
 **Parameters**
 
@@ -575,9 +615,11 @@ int32_t OH_ArkUI_PostFrameCallback(ArkUI_ContextHandle uiContext, void* userData
 
 **Description**
 
+
 Registers a callback to be executed when the next frame is rendered. This is applicable to scenarios where the native side performs UI refresh or rendering-related tasks in the next frame. This API must not be called on a non-UI thread; otherwise, the program will actively abort.
 
 **Since**: 18
+
 
 **Parameters**
 
@@ -601,9 +643,11 @@ int32_t OH_ArkUI_PostIdleCallback(ArkUI_ContextHandle uiContext, void* userData,
 
 **Description**
 
+
 Registers a callback. This is applicable to scenarios where the native side needs to use the idle time between frames to process non-urgent tasks. After the next frame is rendered, if the remaining time before the next VSync signal following that frame is greater than 1 ms, the callback will be executed; if the remaining time is less than 1 ms, the callback will be postponed until the remaining time after a subsequent frame is rendered is greater than 1 ms. If there is no next frame currently, the next frame will be requested automatically. This API must not be called on a non-UI thread; otherwise, the program will actively abort.
 
 **Since**: 20
+
 
 **Parameters**
 
@@ -631,6 +675,7 @@ Enables or disables event passthrough. Event passthrough indicates that an event
 
 **Since**: 26.0.0
 
+
 **Parameters**
 
 | Name| Description|
@@ -644,3 +689,27 @@ Enables or disables event passthrough. Event passthrough indicates that an event
 | Type| Description|
 | -- | -- |
 | [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br>         Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>         Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the UIContext object is invalid.|
+
+### OH_ArkUI_EnableTouchPadEvent()
+
+```c
+ArkUI_ErrorCode OH_ArkUI_EnableTouchPadEvent(bool enabled)
+```
+
+**Description**
+
+Sets whether the application reports raw touchpad events. After this feature is enabled, the application can receive raw touchpad events by registering the [NODE_ON_TOUCH_PAD_EVENT](capi-native-node-h.md#arkui_nodeeventtype) event.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| bool enabled | [Input parameter] Whether to enable application-level touchpad event reporting. The value **true** means to enable, and **false** means to disable. The default value is **false**. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br>         Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>         Returns [ARKUI_ERROR_CODE_CAPI_INIT_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the C API is not initialized. |

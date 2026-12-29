@@ -401,7 +401,7 @@ toLocaleString(): string
 **示例：**
 
 ```ts
-// 当前应用所在系统为法国地区
+// 当前应用所在系统为美国地区
 let array = new collections.Uint32Array([1000, 2000, 3000]);
 let stringArray = array.toLocaleString();
 console.info(stringArray); // 预期输出：1,000,2,000,3,000
@@ -756,7 +756,7 @@ array.indexOf(9, -2); // 2
 
 lastIndexOf(searchElement: number, fromIndex?: number): number
 
-返回ArkTS Uint32Array实例中最后一次出现searchElement的索引，如果不包含该元素，则返回-1。
+返回ArkTS Uint32Array实例中最后一次出现searchElement的索引，如果不存在，则返回-1。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
@@ -1253,7 +1253,7 @@ at(index: number): number | undefined
 **参数：**
 | 参数名 | 类型   | 必填 | 说明                                                         |
 | ------ | ------ | ---- | ------------------------------------------------------------ |
-| index  | number | 是   | 要返回的元素的索引（从0开始），取值为整数。如果`index < 0`，则会访问`index + Uint32Array.length`位置的元素。|
+| index  | number | 是   | 要返回的ArkTS Uint32Array元素的索引（从零开始），取值为整数。如果`index < 0`，则会访问`index + Uint32Array.length`位置的元素。|
 
 **返回值：**
 

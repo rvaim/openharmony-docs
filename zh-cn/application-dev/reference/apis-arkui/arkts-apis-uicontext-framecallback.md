@@ -44,15 +44,15 @@ onFrame(frameTimeInNano: number): void
 import { FrameCallback } from '@kit.ArkUI';
 
 class MyFrameCallback extends FrameCallback {
-  private tag: string;
+  private callbackName: string;
 
-  constructor(tag: string) {
+  constructor(callbackName: string) {
     super();
-    this.tag = tag;
+    this.callbackName = callbackName;
   }
 
-  onFrame(frameTimeInNano: number) {
-    console.info('MyFrameCallback ' + this.tag + ' ' + frameTimeInNano.toString());
+  onFrame(frameTimeInNano: number): void {
+    console.info(`MyFrameCallback ${this.callbackName}, frameTime: ${frameTimeInNano}ns`);
   }
 }
 
@@ -64,11 +64,11 @@ struct Index {
       Column() {
         Button('点击触发postFrameCallback')
           .onClick(() => {
-            this.getUIContext().postFrameCallback(new MyFrameCallback('normTask'));
+            this.getUIContext().postFrameCallback(new MyFrameCallback('postFrameCallback'));
           })
         Button('点击触发postDelayedFrameCallback')
           .onClick(() => {
-            this.getUIContext().postDelayedFrameCallback(new MyFrameCallback('delayTask'), 5);
+            this.getUIContext().postDelayedFrameCallback(new MyFrameCallback('postDelayedFrameCallback'), 5);
           })
       }
       .width('100%')
@@ -104,15 +104,15 @@ onIdle(timeLeftInNano: number): void
 import { FrameCallback } from '@kit.ArkUI';
 
 class MyIdleCallback extends FrameCallback {
-  private tag: string;
+  private callbackName: string;
 
-  constructor(tag: string) {
+  constructor(callbackName: string) {
     super();
-    this.tag = tag;
+    this.callbackName = callbackName;
   }
 
-  onIdle(timeLeftInNano: number) {
-    console.info('MyIdleCallback ' + this.tag + ' ' + timeLeftInNano.toString());
+  onIdle(timeLeftInNano: number): void {
+    console.info(`MyIdleCallback ${this.callbackName}, timeLeft: ${timeLeftInNano}ns`);
   }
 }
 
@@ -124,11 +124,11 @@ struct Index {
       Column() {
         Button('点击触发postFrameCallback')
           .onClick(() => {
-            this.getUIContext().postFrameCallback(new MyIdleCallback('normTask'));
+            this.getUIContext().postFrameCallback(new MyIdleCallback('postFrameCallback'));
           })
         Button('点击触发postDelayedFrameCallback')
           .onClick(() => {
-            this.getUIContext().postDelayedFrameCallback(new MyIdleCallback('delayTask'), 5);
+            this.getUIContext().postDelayedFrameCallback(new MyIdleCallback('postDelayedFrameCallback'), 5);
           })
       }
       .width('100%')

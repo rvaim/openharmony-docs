@@ -237,7 +237,7 @@ onCreate(): void {
 
 - Recommended
 
-  Use the AbilityStage listener callback [onConfigurationUpdate](../reference/apis-ability-kit/js-apis-app-ability-abilityStage.md#onconfigurationupdate) or Ability listener callback [onConfigurationUpdate](../reference/apis-ability-kit/js-apis-app-ability-ability.md#abilityonconfigurationupdate) to proactively listen for system code mode changes. Execute specific service logic by binding state variables when color mode changes.
+  Use the AbilityStage listener callback [onConfigurationUpdate](../reference/apis-ability-kit/js-apis-app-ability-abilityStage.md#onconfigurationupdate) or Ability listener callback [onConfigurationUpdate](../reference/apis-ability-kit/js-apis-app-ability-ability.md#abilityonconfigurationupdate) to proactively listen for system color mode changes. Execute specific service logic by binding state variables when color mode changes.
 
 - Not recommended
 
@@ -333,7 +333,7 @@ Starting from API version 20, the system provides an optimized color mode switch
 
   - Returning different resource values based on a custom theme mode
 
-    fter enabling the optimization, you need to bind both the text content and the text color of the **Text** component to state variables. When a color mode switch event occurs, update the component attributes through those state variables. Example:
+    After enabling the optimization, you need to bind both the text content and the text color of the **Text** component to state variables. When a color mode switch event occurs, update the component attributes through those state variables. Example:
 
       ```ts
       // ResourceTheme.ets

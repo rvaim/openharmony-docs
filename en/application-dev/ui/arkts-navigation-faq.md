@@ -1,4 +1,4 @@
-# Navigation FAQs
+# Component Navigation and Page Routing FAQs
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @huangxiaolinabc-->

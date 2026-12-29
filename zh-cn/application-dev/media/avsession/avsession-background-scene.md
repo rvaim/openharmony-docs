@@ -12,7 +12,7 @@ status: active
 <!--Owner: @gcw_7KSyM10J; @devil_red-->
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 在实际应用场景中，大多数音视频应用都有后台播放的需求，本指南将详细介绍如何实现后台长时间播放。
 
@@ -163,8 +163,7 @@ AVSession的接入开发请参考指南[应用接入AVSession场景介绍](avses
  
  <!--RP1--><!--RP1End-->
 
-## 相关主题推荐
+## 相关资源
 
 - [应用接入AVSession场景介绍](avsession-access-scene.md)
 - [AVSession Kit简介](avsession-overview.md)
-- [AVSession Kit指南配套示例代码](avsession-kit-samples.md)

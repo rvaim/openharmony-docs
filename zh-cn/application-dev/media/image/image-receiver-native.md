@@ -12,7 +12,7 @@ status: not_recommended
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 > **说明：**
 >
@@ -120,7 +120,7 @@ EXTERN_C_END
          })
          .catch((error: BusinessError) => {
          // 申请处理权限被拒绝。
-         console.error('Failed to request permission: code=${error.code}, msg=${error.msg}');
+         console.error(`Failed to request permission: code=${error.code}, msg=${error.msg}`);
          });
       }
 

@@ -1,4 +1,4 @@
-# 术语<!--kernel-enhance-kit-->
+# Kernel Enhance Kit术语
 <!--Kit: Kernel Enhance Kit-->
 <!--Subsystem: Kernel-->
 <!--Owner: @yzl-kongzhenhua; @Leibobo-->
@@ -29,11 +29,11 @@ OpenHarmony为开发者提供的内核增强能力开发套件，包含QoS调度
 
 ### Purgeable Memory；可丢弃内存
 
-    一种可随时丢弃的内存管理机制，用于存放容易通过重新计算构建的数据。在系统内存压力较大时，优先以drop方式（而非压缩）直接回收这类匿名页内存；用户再次访问时需通过重建函数自行恢复数据内容。适用于管理大块（至少4KiB）且恢复代价较小的数据。
+一种可随时丢弃的内存管理机制，用于存放容易通过重新计算构建的数据。在系统内存压力较大时，优先以drop方式（而非压缩）直接回收这类匿名页内存；用户再次访问时需通过重建函数自行恢复数据内容。适用于管理大块（至少4KiB）且恢复代价较小的数据。
 
 ## Q
 
-### QoS (Quality of Service)；服务质量
+### Quality of Service (QoS)；服务质量
 
 OpenHarmony中任务的优先调度属性。开发者按任务与用户交互的关联程度对其进行分类，系统据此安排各任务的CPU时间分配和调度次序，以优化应用响应速度和资源利用率。
 

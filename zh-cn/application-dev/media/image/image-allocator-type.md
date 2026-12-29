@@ -12,7 +12,7 @@ status: active
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 应用在进行图片解码操作时，需要申请对应内存。内存占用的大小与内存分配类型和像素格式密切相关。当前指导将介绍不同的内存类型、像素格式，以及如何组合使用以达到最优的解码性能。
 
@@ -95,7 +95,7 @@ stride的值可以通过[getImageInfo()](../../reference/apis-image-kit/arkts-ap
    import { common } from '@kit.AbilityKit';
    ```
 
-   <!-- @[allocator_called](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/CodecUtility.ets) -->   
+   <!-- @[allocator_called](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/CodecUtility.ets) -->      
    
    ``` TypeScript
    async CreatePixelMapUsingAllocator(context: Context, type: image.AllocatorType): Promise<image.PixelMap | undefined> {
@@ -107,7 +107,7 @@ stride的值可以通过[getImageInfo()](../../reference/apis-image-kit/arkts-ap
        let pixelmap = await imageSource.createPixelMapUsingAllocator(options, type);
        if (pixelmap != undefined) {
          let info = await pixelmap.getImageInfo();
-         // 用DMA_ALLOC内存申请出的pixelmap的stride与SHARE_MEMORY内存申请出的pixelmap的stride不同。
+         // 用DMA内存申请出的pixelmap的stride与SHARE_MEMORY内存申请出的pixelmap的stride不同。
          console.info('stride = ' + info.stride);
        }
        return pixelmap;
@@ -119,6 +119,7 @@ stride的值可以通过[getImageInfo()](../../reference/apis-image-kit/arkts-ap
    }
    ```
    
+
 ## 像素格式介绍
 
 图片解码后的像素格式直接影响内存占用大小。当前支持的主要像素格式如下。

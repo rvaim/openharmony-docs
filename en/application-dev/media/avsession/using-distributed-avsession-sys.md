@@ -12,7 +12,7 @@ status: active
 <!--Owner: @gcw_7KSyM10J; @devil_red-->
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=cd76e5c48902ac8bda4a7834827f77698e18972a translatedAt=2026-12-07T08:21:25.090Z nl=1 -->
 
 ## Basic Concepts

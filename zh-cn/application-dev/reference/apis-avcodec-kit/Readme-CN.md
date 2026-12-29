@@ -5,7 +5,7 @@
 <!--Owner: @mr-chencxy; @rchdlee; @yang-xiaoyu5-->
 <!--Designer: @dpy2650--->
 <!--Tester: @baotianhao; @cyakee-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 - C API<!--avcodec-c-->
   - 模块<!--avcodec-module-->

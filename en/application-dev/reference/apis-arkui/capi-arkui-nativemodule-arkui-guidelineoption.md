@@ -14,7 +14,7 @@ typedef struct ArkUI_GuidelineOption ArkUI_GuidelineOption
 
 ## Overview
 
-Defines guide line options, including the ID, direction, and position of a guideline (an auxiliary line in a **RelativeContainer**).
+Defines guideline options, including the ID, direction, and position of a guideline (an auxiliary line in a **RelativeContainer**).
 
 **Since**: 12
 

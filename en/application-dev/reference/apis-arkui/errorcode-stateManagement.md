@@ -5,7 +5,7 @@
 <!--Designer: @s10021109-->
 <!--Tester: @TerryTsao-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=524a652d7ab7fb267fa8caaf4db75f5acc5401b5 translatedAt=2026-08-29T09:25:52.303Z pushedAt=2026-09-01T03:58:21.500Z -->
+<!-- md-trans-meta sourceCommit=ffc46ac87c68e37f20f04e1c8a7faac1b65e6d80 translatedAt=2026-12-18T11:35:23.102Z pushedAt=2026-12-21T07:42:17.428Z nl=1 -->
 
 > **NOTE**
 >
@@ -15,7 +15,7 @@
 
 **Error Message**
 
-The target is not a custom component instance or V2 class instance.
+addMonitor/clearMonitor failed because the target is illegal. The target must be an instance of @ObservedV2 (with at least one @Trace inside) or @ComponentV2.
 
 **Description**
 
@@ -31,7 +31,7 @@ The target object does not meet the following requirements:
 
 Ensure that the target object for **addMonitor** or **clearMonitor** is valid. For details, see [addMonitor and clearMonitor APIs: Dynamically Adding or Removing Listeners](../../ui/state-management/arkts-new-addMonitor-clearMonitor.md#constraints).
 
-## 130001 Invalid Path for addMonitor/clearMonitor
+## 130001 Invalid Path for addMonitor/clearMonitor/@SyncMonitor
 
 **Error Message**
 
@@ -39,7 +39,7 @@ The path is invalid.
 
 **Description**
 
-This error code is reported when the path parameter for **addMonitor** or **clearMonitor** is invalid.
+This error code is reported when the path parameter for **addMonitor**, **clearMonitor**, or **@SyncMonitor** is invalid.
 
 **Possible Causes**
 
@@ -47,7 +47,7 @@ The path is neither of the string type nor of the array type.
 
 **Solution**
 
-Ensure that the path for **addMonitor** or **clearMonitor** is valid. For details, see the [addMonitor/clearMonitor development guide](../../ui/state-management/arkts-new-addMonitor-clearMonitor.md#constraints).
+Ensure that the path for **addMonitor**, **clearMonitor**, or **@SyncMonitor** is valid. For details, see [addMonitor and clearMonitor APIs: Dynamically Adding and Removing Listeners](../../ui/state-management/arkts-new-addMonitor-clearMonitor.md#constraints) and [@SyncMonitor Decorator: Synchronous Listening for Value Changes of the State Variables](../../ui/state-management/arkts-new-syncmonitor.md).
 
 ## 130002 Invalid Callback for addMonitor/clearMonitor
 
@@ -359,3 +359,29 @@ When the parent component initializes the @Link decorated variable of the child 
 **Solution**
 
 When the parent component initializes the @Link decorated variable of the child component, directly pass the state variable of the parent component. For details, see [@Link variable transfer/access rules](../../ui/state-management/arkts-link.md#variable-transferaccess-rules).
+
+## 140124 Unsupported Type or Parameters Used by RecoverableStorage
+
+**Error Message**
+
+Unsupported type or parameters.
+
+**Description**
+
+This error code is reported when an unsupported type (such as a primitive type like number, string, or boolean) or an invalid parameter (such as a null/undefined component instance, a non-constructor type, or an invalid key) is passed when **RecoverableStorage.connect** is called.
+
+**Possible Causes**
+
+1. A primitive type (number, string, or boolean) or an unsupported data type (such as **PixelMap**, **NativePointer**, or **ArrayList**) is passed to the **type** parameter.
+2. Null, undefined, or a non-custom component instance is passed to the **component** parameter.
+3. The key is an empty string or is 1024 bytes or longer.
+4. The same key is connected to data of different types.
+5. The value returned by **defaultCreator** is not an instance of the specified type.
+
+**Solution**
+
+1. Ensure that the **type** parameter is an object type (such as a class or an API) and satisfies the **T extends object** constraint.
+2. Ensure that the **component** parameter is an instance of a custom component.
+3. Ensure that the key is not empty and is less than 1024 bytes in length. It is recommended that the key consist of letters, digits, and underscores (_).
+4. Ensure that the same key is connected using the same type. If the type needs to be changed, call **remove** to unregister the original key first.
+5. Ensure that **defaultCreator** returns an instance of the specified type, rather than another type.

@@ -254,6 +254,6 @@ struct Index {
 }
 ```
 预期输出结果
-```ts
+```txt
 JSVM OH_JSVM_StrictEquals: success: 0
 ```

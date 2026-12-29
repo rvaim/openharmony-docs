@@ -82,15 +82,86 @@ target_link_libraries(entry PUBLIC libohgame_controller.z.so)
 
 | 物理轴 | 轴值获取接口 | 
 | -------- | -------- |
-| LeftThumbstick | 通过[OH_GamePad_AxisEvent_GetXAxisValue](../reference/apis-game-controller-kit/capi-game-pad-event-h.md#oh_gamepad_axisevent_getxaxisvalue)获取X轴的轴值。<br/>通过[OH_GamePad_AxisEvent_GetYAxisValue](../reference/apis-game-controller-kit/capi-game-pad-event-h.md#oh_gamepad_axisevent_getyaxisvalue)获取Y轴的轴值。 | 
-| RightThumbstick | 通过[OH_GamePad_AxisEvent_GetZAxisValue](../reference/apis-game-controller-kit/capi-game-pad-event-h.md#oh_gamepad_axisevent_getzaxisvalue)获取Z轴的轴值。<br/>通过[OH_GamePad_AxisEvent_GetRZAxisValue](../reference/apis-game-controller-kit/capi-game-pad-event-h.md#oh_gamepad_axisevent_getrzaxisvalue)获取RZ轴的轴值。 | 
-| DPAD | 通过[OH_GamePad_AxisEvent_GetHatXAxisValue](../reference/apis-game-controller-kit/capi-game-pad-event-h.md#oh_gamepad_axisevent_gethatxaxisvalue)获取HatX轴的轴值。<br/>通过[OH_GamePad_AxisEvent_GetHatYAxisValue](../reference/apis-game-controller-kit/capi-game-pad-event-h.md#oh_gamepad_axisevent_gethatyaxisvalue)获取HatY轴的轴值。 | 
-| LeftTrigger | 通过[OH_GamePad_AxisEvent_GetBrakeAxisValue](../reference/apis-game-controller-kit/capi-game-pad-event-h.md#oh_gamepad_axisevent_getbrakeaxisvalue)获取Brake轴的轴值。 | 
-| RightTrigger | 通过[OH_GamePad_AxisEvent_GetGasAxisValue](../reference/apis-game-controller-kit/capi-game-pad-event-h.md#oh_gamepad_axisevent_getgasaxisvalue)获取Gas轴的轴值。 | 
+| LeftThumbstick | 通过[OH_GamePad_AxisEvent_GetXAxisValue()](../reference/apis-game-controller-kit/capi-game-pad-event-h.md#oh_gamepad_axisevent_getxaxisvalue)获取X轴的轴值。<br/>通过[OH_GamePad_AxisEvent_GetYAxisValue()](../reference/apis-game-controller-kit/capi-game-pad-event-h.md#oh_gamepad_axisevent_getyaxisvalue)获取Y轴的轴值。 | 
+| RightThumbstick | 通过[OH_GamePad_AxisEvent_GetZAxisValue()](../reference/apis-game-controller-kit/capi-game-pad-event-h.md#oh_gamepad_axisevent_getzaxisvalue)获取Z轴的轴值。<br/>通过[OH_GamePad_AxisEvent_GetRZAxisValue()](../reference/apis-game-controller-kit/capi-game-pad-event-h.md#oh_gamepad_axisevent_getrzaxisvalue)获取RZ轴的轴值。 | 
+| DPAD | 通过[OH_GamePad_AxisEvent_GetHatXAxisValue()](../reference/apis-game-controller-kit/capi-game-pad-event-h.md#oh_gamepad_axisevent_gethatxaxisvalue)获取HatX轴的轴值。<br/>通过[OH_GamePad_AxisEvent_GetHatYAxisValue()](../reference/apis-game-controller-kit/capi-game-pad-event-h.md#oh_gamepad_axisevent_gethatyaxisvalue)获取HatY轴的轴值。 | 
+| LeftTrigger | 通过[OH_GamePad_AxisEvent_GetBrakeAxisValue()](../reference/apis-game-controller-kit/capi-game-pad-event-h.md#oh_gamepad_axisevent_getbrakeaxisvalue)获取Brake轴的轴值。 | 
+| RightTrigger | 通过[OH_GamePad_AxisEvent_GetGasAxisValue()](../reference/apis-game-controller-kit/capi-game-pad-event-h.md#oh_gamepad_axisevent_getgasaxisvalue)获取Gas轴的轴值。 | 
 
 以LeftThumbstick轴事件为例。
 
-<!-- @[button_input_monitor](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/GameControllerKit/NdkGameControllerDemo/entry/src/main/cpp/game_pad_api.cpp) -->
+<!-- @[axis_input_monitor](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/GameControllerKit/NdkGameControllerDemo/entry/src/main/cpp/game_pad_api.cpp) -->  
+
+``` C++
+int32_t GamePad::LeftThumbstickRegisterAxisInputMonitor()
+{
+    GameController_ErrorCode errorCode =
+        OH_GamePad_LeftThumbstick_RegisterAxisInputMonitor(GamePad::LeftThumbstickOnAxisEvent);
+    if (errorCode != GameController_ErrorCode::GAME_CONTROLLER_SUCCESS) {
+        OH_LOG_ERROR(LOG_APP, "LeftThumbstick_RegisterAxisInputMonitor Failed, %{public}d", errorCode);
+        return static_cast<int32_t>(errorCode);
+    }
+    OH_LOG_INFO(LOG_APP, "LeftThumbstick_RegisterAxisInputMonitor Success");
+    return 0;
+}
+
+int32_t GamePad::LeftThumbstickUnregisterAxisInputMonitor()
+{
+    GameController_ErrorCode errorCode = OH_GamePad_LeftThumbstick_UnregisterAxisInputMonitor();
+    if (errorCode != GameController_ErrorCode::GAME_CONTROLLER_SUCCESS) {
+        OH_LOG_ERROR(LOG_APP, "LeftThumbstick_UnregisterAxisInputMonitor Failed, %{public}d", errorCode);
+        return static_cast<int32_t>(errorCode);
+    }
+    OH_LOG_INFO(LOG_APP, "LeftThumbstick_UnregisterAxisInputMonitor Success");
+    return 0;
+}
+
+void GamePad::LeftThumbstickOnAxisEvent(const struct GamePad_AxisEvent *axisEvent)
+{
+    std::string val = "X";
+    double xAxisValue;
+    OH_GamePad_AxisEvent_GetXAxisValue(axisEvent, &xAxisValue);
+    val.append(std::to_string(xAxisValue)).append("_Y");
+    double yAxisValue;
+    OH_GamePad_AxisEvent_GetYAxisValue(axisEvent, &yAxisValue);
+    val.append(std::to_string(yAxisValue));
+    OnAxisEvent(axisEvent, "LeftThumbstick_OnAxisEvent", val);
+}
+```
+
+
+### 注册按键事件的监听和取消注册
+
+调用相应接口注册或取消注册按键事件回调，从回调函数中获取按键值。
+
+以下是按键名称与对应按键值：
+
+| 按键名称 | 按键值 | 
+| -------- | -------- |
+| LeftShoulder | 2307 | 
+| RightShoulder | 2308 | 
+| LeftTrigger | 2309 | 
+| RightTrigger | 2310 | 
+| LeftThumbstick | 2314 | 
+| RightThumbstick | 2315 | 
+| ButtonHome | 2311 | 
+| ButtonMenu | 2312 | 
+| ButtonA | 2301 | 
+| ButtonB | 2302 | 
+| ButtonC | 2303 | 
+| ButtonX | 2304 | 
+| ButtonY | 2305 | 
+| Dpad_UpButton | 2012 | 
+| Dpad_DownButton | 2013 | 
+| Dpad_LeftButton | 2014 | 
+| Dpad_RightButton | 2015 | 
+
+> **说明：**<br/>
+> 非标准按键的按键值请参见[KeyCode](../reference/apis-input-kit/js-apis-keycode.md#keycode)。
+
+以LeftShoulder按键事件为例。
+
+<!-- @[button_input_monitor](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/GameControllerKit/NdkGameControllerDemo/entry/src/main/cpp/game_pad_api.cpp) -->  
 
 ``` C++
 int32_t GamePad::LeftShoulderRegisterButtonInputMonitor()
@@ -163,76 +234,5 @@ void GamePad::OnButtonEvent(const struct GamePad_ButtonEvent *buttonEvent, const
     temp.append(" ,pressedButtonCodes:").append(pressedButtonCodes);
     OH_LOG_INFO(LOG_APP, "%{public}s", temp.c_str());
     Log::GetInstance()->PrintLog(temp);
-}
-```
-
-
-### 注册按键事件的监听和取消注册
-
-调用相应接口注册或取消注册按键事件回调，从回调函数中获取按键值。
-
-以下是按键名称与对应按键值：
-
-| 按键名称 | 按键值 | 
-| -------- | -------- |
-| LeftShoulder | 2307 | 
-| RightShoulder | 2308 | 
-| LeftTrigger | 2309 | 
-| RightTrigger | 2310 | 
-| LeftThumbstick | 2314 | 
-| RightThumbstick | 2315 | 
-| ButtonHome | 2311 | 
-| ButtonMenu | 2312 | 
-| ButtonA | 2301 | 
-| ButtonB | 2302 | 
-| ButtonC | 2303 | 
-| ButtonX | 2304 | 
-| ButtonY | 2305 | 
-| Dpad_UpButton | 2012 | 
-| Dpad_DownButton | 2013 | 
-| Dpad_LeftButton | 2014 | 
-| Dpad_RightButton | 2015 | 
-
-> **说明：**<br/>
-> 非标准按键的按键值请参见[KeyCode](../reference/apis-input-kit/js-apis-keycode.md#keycode)。
-
-以LeftShoulder按键事件为例。
-
-<!-- @[axis_input_monitor](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/GameControllerKit/NdkGameControllerDemo/entry/src/main/cpp/game_pad_api.cpp) -->
-
-``` C++
-int32_t GamePad::LeftThumbstickRegisterAxisInputMonitor()
-{
-    GameController_ErrorCode errorCode =
-        OH_GamePad_LeftThumbstick_RegisterAxisInputMonitor(GamePad::LeftThumbstickOnAxisEvent);
-    if (errorCode != GameController_ErrorCode::GAME_CONTROLLER_SUCCESS) {
-        OH_LOG_ERROR(LOG_APP, "LeftThumbstick_RegisterAxisInputMonitor Failed, %{public}d", errorCode);
-        return static_cast<int32_t>(errorCode);
-    }
-    OH_LOG_INFO(LOG_APP, "LeftThumbstick_RegisterAxisInputMonitor Success");
-    return 0;
-}
-
-int32_t GamePad::LeftThumbstickUnregisterAxisInputMonitor()
-{
-    GameController_ErrorCode errorCode = OH_GamePad_LeftThumbstick_UnregisterAxisInputMonitor();
-    if (errorCode != GameController_ErrorCode::GAME_CONTROLLER_SUCCESS) {
-        OH_LOG_ERROR(LOG_APP, "LeftThumbstick_UnregisterAxisInputMonitor Failed, %{public}d", errorCode);
-        return static_cast<int32_t>(errorCode);
-    }
-    OH_LOG_INFO(LOG_APP, "LeftThumbstick_UnregisterAxisInputMonitor Success");
-    return 0;
-}
-
-void GamePad::LeftThumbstickOnAxisEvent(const struct GamePad_AxisEvent *axisEvent)
-{
-    std::string val = "X";
-    double xAxisValue;
-    OH_GamePad_AxisEvent_GetXAxisValue(axisEvent, &xAxisValue);
-    val.append(std::to_string(xAxisValue)).append("_Y");
-    double yAxisValue;
-    OH_GamePad_AxisEvent_GetYAxisValue(axisEvent, &yAxisValue);
-    val.append(std::to_string(yAxisValue));
-    OnAxisEvent(axisEvent, "LeftThumbstick_OnAxisEvent", val);
 }
 ```

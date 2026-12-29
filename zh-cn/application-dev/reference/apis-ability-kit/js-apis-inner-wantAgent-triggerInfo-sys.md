@@ -7,7 +7,7 @@
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
 
-作为[trigger](js-apis-app-ability-wantAgent.md#wantagenttrigger)的入参定义触发wantAgent执行所需要的信息。
+作为[trigger()](js-apis-app-ability-wantAgent.md#wantagenttrigger)的入参定义触发wantAgent执行所需要的信息。
 
 > **说明：**
 > 

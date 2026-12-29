@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leoqsl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 ManualIso继承自[ManualIsoQuery](arkts-apis-camera-ManualIsoQuery.md)。
 

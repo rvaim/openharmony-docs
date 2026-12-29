@@ -6,7 +6,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=cc0fc565309f1feee1e8ea853938538a7ace0021 translatedAt=2026-09-15T02:54:06.221Z pushedAt=2026-09-16T09:42:14.492Z -->
+<!-- md-trans-meta sourceCommit=d8ade8a1bf6997e046fa12b246312a0a6ac17ea5 translatedAt=2026-12-15T01:49:54.895Z pushedAt=2026-12-18T02:17:16.465Z nl=1 -->
 
 The **socket** module provides the Bluetooth socket function, which can be used to implement inter-device connection and data transmission. When two devices communicate via Bluetooth sockets, they can be distinguished as client and server based on their respective functions.
 
@@ -119,7 +119,6 @@ Obtains the (Protocol/Service Multiplexer [PSM](../../connectivity/bluetooth/ter
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
 
-// The server obtains the address of the client.
 let serverNumber = 1; // Set serverNumber to the value of serverNumber returned by the sppListen callback.
 try {
     let l2capPsm: number = socket.getL2capPsm(serverNumber);
@@ -202,7 +201,7 @@ Creates a client socket and sends a connection request to the specific service o
 
 | Name     | Type                         | Mandatory  | Description                            |
 | -------- | --------------------------- | ---- | ------------------------------ |
-| deviceId | string                      | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string                      | Yes    | Peer device address, for example, **11:22:33:44:55:66**. |
 | options   | [SppOptions](#sppoptions)     | Yes   | Socket configuration parameters.                 |
 | callback | AsyncCallback&lt;number&gt; | Yes   | Callback used to return the result. If the connection is successfully initiated by the client, **err** is **undefined**, and data is the ID (a non-negative number) of the current client socket. Otherwise, **err** is an error object.       |
 
@@ -238,7 +237,7 @@ let clientSocket = (code: BusinessError, number: number) => {
 // Use the RFCOMM socket as an example.
 let sppOption:socket.SppOptions = {uuid: '00001810-0000-1000-8000-00805F9B34FB', secure: false, type: socket.SppType.SPP_RFCOMM};
 try {
-    socket.sppConnect('XX:XX:XX:XX:XX:XX', sppOption, clientSocket);
+    socket.sppConnect('11:22:33:44:55:66', sppOption, clientSocket);
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }
@@ -625,7 +624,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 async function readAsync(clientNumber: number) {
   let flag = 1;
   try {
-    while (flag) { // Call the API cyclically to read data. This example is for reference only. You need to change the implementation based on the service requirements. 
+    while (flag) { // Call the API cyclically to read data. This example is for reference only. You need to change the implementation based on the service requirements.
       let buffer = await socket.sppReadAsync(clientNumber); // Use await to ensure sequential reading.
       let data = new Uint8Array(buffer);
       if (data) {
@@ -671,7 +670,7 @@ Obtains the maximum size of data that can be received on the current socket link
 import { BusinessError } from '@kit.BasicServicesKit';
 
 // clientNumber is obtained via sppAccept or sppConnect.
-let clientSocket = 1; 
+let clientSocket = 1;
 try {
     let result: number = socket.getMaxReceiveDataSize(clientSocket);
 } catch (err) {
@@ -709,7 +708,7 @@ Obtains the maximum size of data that can be sent on the current socket link typ
 import { BusinessError } from '@kit.BasicServicesKit';
 
 // clientNumber is obtained via sppAccept or sppConnect.
-let clientSocket = 1; 
+let clientSocket = 1;
 try {
     let result: number = socket.getMaxTransmitDataSize(clientSocket);
 } catch (err) {
@@ -743,7 +742,7 @@ Checks whether the current link is connected. This API can be used by both the c
 import { BusinessError } from '@kit.BasicServicesKit';
 
 // clientNumber is obtained via sppAccept or sppConnect.
-let clientSocket = 1; 
+let clientSocket = 1;
 try {
     let result: boolean = socket.isConnected(clientSocket);
 } catch (err) {

@@ -7,7 +7,7 @@
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
 
-本模块提供HTTP数据请求能力。应用可以通过HTTP发起一个数据请求，支持常见的GET、POST、OPTIONS、HEAD、PUT、DELETE、PATCH、TRACE、CONNECT方法。
+本模块提供HTTP数据请求能力。应用可以通过本模块发起HTTP数据请求并获取服务器响应，支持GET、POST、OPTIONS、HEAD、PUT、DELETE、PATCH、TRACE、CONNECT等请求方法，并提供代理、响应缓存、TLS与证书配置、拦截器等能力。
 
 > **说明：**
 >
@@ -45,9 +45,9 @@ httpRequest.request(// 填写HTTP请求的URL地址，可以带参数也可以�
   {
     method: http.RequestMethod.POST, // 可选，默认为http.RequestMethod.GET。
     // 推荐使用body字段传递请求体内容，具体格式与服务端协商确定。
-    body: 'data to send', // 自API 26开始支持。
+    body: 'data to send', // 自API 26.0.0开始支持。
     // 推荐使用queryParams字段传递URL参数。可传string或对象。
-    queryParams: { scene: 'demo', tag: ['a', 'b'] }, // 自API 26开始支持。
+    queryParams: { scene: 'demo', tag: ['a', 'b'] }, // 自API 26.0.0开始支持。
     expectDataType: http.HttpDataType.STRING, // 可选，指定返回数据的类型。
     usingCache: true, // 可选，默认为true。
     priority: 1, // 可选，默认为1。
@@ -113,7 +113,7 @@ httpRequest.request(// 填写HTTP请求的URL地址，可以带参数也可以�
     maxRedirects: 30, // 可选，默认值是30次，自API 23开始支持该属性。
     sniHostName: "www.example.com", // 可选，自API 23开始支持该属性。
     reuseConnections: true, // 可选，默认为true，自API 26.0.0开始支持该属性。
-    inactivityMs: 0, // 可选，默认为0表示不限制，自API 26.0.0开始支持该属性。
+    inactivityMs: 0, // 可选，默认值为118秒，传入小于等于0的值时使用默认值118秒，自API 26.0.0开始支持该属性。
     usingSocks5Proxy: { // 可选，默认不使用SOCKS5代理，自API 26.0.0开始支持该属性。如果指定了此属性，usingProxy属性不生效。
       host: 'host', // SOCKS5代理服务器主机名，自API 26.0.0开始支持该属性。
       port: 1080, // SOCKS5代理服务器端口，自API 26.0.0开始支持该属性。
@@ -362,9 +362,9 @@ let httpRequest = http.createHttp();
 let options: http.HttpRequestOptions = {
     method: http.RequestMethod.POST, // 可选，默认为http.RequestMethod.GET。
   // 推荐使用body字段传递请求体内容，具体格式与服务端协商确定。
-  body: 'data to send', // 自API 26开始支持。
+  body: 'data to send', // 自API 26.0.0开始支持。
   // 推荐使用queryParams字段传递URL参数。可传string或对象。
-  queryParams: { scene: 'request-demo', page: 1 }, // 自API 26开始支持。
+  queryParams: { scene: 'request-demo', page: 1 }, // 自API 26.0.0开始支持。
     expectDataType: http.HttpDataType.STRING, // 可选，指定返回数据的类型。
     usingCache: true, // 可选，默认为true。
     priority: 1, // 可选，默认为1。
@@ -1590,7 +1590,7 @@ HTTP请求交互的详细信息。
 | remoteAddress       | string                        | 否   | 否   | request请求过程中的服务端IP地址。                            |
 | localPort           | number                        | 否   | 否   | request请求过程中的客户端端口，取值范围[1, 65535]。           |
 | remotePort          | number                        | 否   | 否   | request请求过程中的服务端端口，取值范围[1, 65535]。           |
-| isReusedConnection  | boolean                       | 否   | 否   | request请求过程中是否复用连接。true表示新建连接，false表示复用连接。 |
+| isReusedConnection  | boolean                       | 否   | 否   | request请求过程中是否复用连接。true表示复用连接，false表示新建连接。 |
 | isProxyConnection   | boolean                       | 否   | 否   | request请求过程中是否使用代理。true表示使用代理，false表示未使用代理。 |
 | isCacheHit          | boolean                       | 否   | 否   | request请求过程中是否命中本地缓存。true表示命中本地缓存，false表示未命中本地缓存。 |
 | redirectCount       | number                        | 否   | 否   | request请求过程中的重定向次数。                              |

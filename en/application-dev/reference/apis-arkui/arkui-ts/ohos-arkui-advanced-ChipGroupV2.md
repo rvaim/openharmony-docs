@@ -995,4 +995,4 @@ struct Index {
 
 The illustration for this example shows the strong effect on a high-computing-power device.
 
-<!--Del--> <!--DelEnd-->
+![](figures/chipgroupv2-5.png)

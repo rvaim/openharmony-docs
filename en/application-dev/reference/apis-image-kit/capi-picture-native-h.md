@@ -4,7 +4,7 @@
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=b6010258b176a9b8b14d351931adaa2bb27bf1e5 translatedAt=2026-11-06T02:19:52.485Z pushedAt=2026-11-12T08:40:52.238Z nl=1 -->
 
 ## Overview
@@ -560,7 +560,7 @@ Obtains the metadata type in a Picture object.
 
 | Type| Description|
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | <ul><br>         <li>**IMAGE_SUCCESS**: The operation is successful.</li><br>         <li>**IMAGE_INVALID_PARAMETER**: **picture**, **metadataTypes**, or **count** is a non pointer, the picture fails to be obtained, or **count** is less than the required value.</li><br>         </ul> |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | <ul><br>         <li>**IMAGE_SUCCESS**: The operation is successful.</li><br>         <li>**IMAGE_INVALID_PARAMETER**: **picture**, **metadataTypes**, or **count** is a null pointer, the picture fails to be obtained, or **count** is less than the required value.</li><br>         </ul> |
 
 ### OH_PictureNative_RemoveAuxiliaryPicture()
 

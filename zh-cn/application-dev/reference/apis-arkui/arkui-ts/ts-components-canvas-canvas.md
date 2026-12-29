@@ -30,7 +30,7 @@ Canvas(params: CanvasParams)
 >
 > - 使用本接口创建的Canvas组件在组件不可见时将不响应绘制指令。
 >
-> - 不可见场景主要包括组件所在的页面进入后台、组件滑到窗口外、设置[visibility](ts-universal-attributes-visibility.md#visibility)属性为隐藏等，不包括组件被其他组件或是其他窗口遮挡导致不可见的场景。
+> - 不可见场景主要包括组件所在的页面进入后台、组件滑到窗口外、设置[visibility()](ts-universal-attributes-visibility.md#visibility)属性为隐藏等，不包括组件被其他组件或是其他窗口遮挡导致不可见的场景。
 
 **原子化服务API：** 从API version 23开始，该接口支持在原子化服务中使用。
 
@@ -50,7 +50,7 @@ Canvas(context?: CanvasRenderingContext2D | DrawingRenderingContext)
 
 创建Canvas组件时，最大面积不超过10000px*10000px，超过最大面积则无法正常创建。
 
-使用本接口创建的Canvas组件在组件不可见时将不响应绘制指令。不可见场景主要包括组件所在的页面进入后台、组件滑到窗口外、设置[visibility](ts-universal-attributes-visibility.md#visibility)属性为隐藏等，不包括组件被其他组件或是其他窗口遮挡导致不可见的场景。
+使用本接口创建的Canvas组件在组件不可见时将不响应绘制指令。不可见场景主要包括组件所在的页面进入后台、组件滑到窗口外、设置[visibility()](ts-universal-attributes-visibility.md#visibility)属性为隐藏等，不包括组件被其他组件或是其他窗口遮挡导致不可见的场景。
 
 **卡片能力：** 从API version 9开始，该接口支持在ArkTS卡片中使用。
 
@@ -70,7 +70,7 @@ Canvas(context: CanvasRenderingContext2D | DrawingRenderingContext, imageAIOptio
 
 创建Canvas组件时，最大面积不超过10000px*10000px，超过最大面积则无法正常创建。支持设置CanvasRenderingContext2D对象或DrawingRenderingContext对象，支持设置AI分析选项。
 
-使用本接口创建的Canvas组件在组件不可见时将不响应绘制指令。不可见场景主要包括组件所在的页面进入后台、组件滑到窗口外、设置[visibility](ts-universal-attributes-visibility.md#visibility)属性为隐藏等，不包括组件被其他组件或是其他窗口遮挡导致不可见的场景。
+使用本接口创建的Canvas组件在组件不可见时将不响应绘制指令。不可见场景主要包括组件所在的页面进入后台、组件滑到窗口外、设置[visibility()](ts-universal-attributes-visibility.md#visibility)属性为隐藏等，不包括组件被其他组件或是其他窗口遮挡导致不可见的场景。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -110,9 +110,9 @@ enableAnalyzer(enable: boolean)
 
 设置组件支持AI分析，当前支持主体识别、文字识别和对象查找等功能，支持[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)动态设置属性方法。
 
-需要搭配[CanvasRenderingContext2D](ts-canvasrenderingcontext2d.md)中的[startImageAnalyzer](ts-canvasrenderingcontext2d.md#startimageanalyzer12)和[stopImageAnalyzer](ts-canvasrenderingcontext2d.md#stopimageanalyzer12)一起使用。
+需要搭配[CanvasRenderingContext2D](ts-canvasrenderingcontext2d.md)中的[startImageAnalyzer()](ts-canvasrenderingcontext2d.md#startimageanalyzer12)和[stopImageAnalyzer()](ts-canvasrenderingcontext2d.md#stopimageanalyzer12)一起使用。
 
-不能和[overlay](ts-universal-attributes-overlay.md#overlay)属性同时使用，两者同时设置时overlay中CustomBuilder属性将失效。该特性依赖设备能力，可通过[ImageAnalyzerController.getImageAnalyzerSupportTypes](ts-image-common.md#getimageanalyzersupporttypes12)接口查询设备支持的分析类型。
+不能和[overlay()](ts-universal-attributes-overlay.md#overlay)属性同时使用，两者同时设置时overlay中CustomBuilder属性将失效。该特性依赖设备能力，可通过[ImageAnalyzerController.getImageAnalyzerSupportTypes()](ts-image-common.md#getimageanalyzersupporttypes12)接口查询设备支持的分析类型。
 
 >**说明：**
 >
@@ -238,7 +238,7 @@ struct CanvasExample {
 
 ### 示例3（使用attributeModifier动态设置Canvas组件的属性及方法）
 
-该示例展示了如何使用[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)动态设置Canvas组件的[enableAnalyzer](#enableanalyzer12)属性和[onReady](#onready)方法。
+该示例展示了如何使用[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)动态设置Canvas组件的[enableAnalyzer()](#enableanalyzer12)属性和[onReady](#onready)方法。
 
 > **说明：**
 >

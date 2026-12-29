@@ -42,7 +42,7 @@ Enumerates the device-cloud sync states.
 Enumerates the device-cloud sync errors.
 
 - In the current phase, **NETWORK_UNAVAILABLE** is returned only when the mobile data network and Wi-Fi are unavailable. If the mobile data network is available, the synchronization can be performed normally.
-- During the sync process, if the battery level is lower than 10% in non-charging scenarios, **BATTERY_LEVEL_LOW** will be return when the current upload is complete.
+- During the sync process, if the battery level is lower than 10% in non-charging scenarios, **BATTERY_LEVEL_LOW** will be returned when the current upload is complete.
 - When sync is being triggered, if the battery level is lower than 10% in non-charging scenarios, sync is not allowed.
 - If the cloud space is insufficient when a file is uploaded, the upload will fail and there is no such a file in the cloud.
 

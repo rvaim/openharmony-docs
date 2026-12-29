@@ -21,7 +21,7 @@ To deliver a better user experience, the system restricts the following behavior
 
 - A background application randomly displays a dialog box, such as an ad pop-up.
 
-- Background applications wake up each other. This type of behavior occupies system resources and increases power consumption, or even causes system frozen.
+- Background applications wake up each other. This type of behavior occupies system resources and increases power consumption, or even causes system lag.
 
 - A foreground application randomly redirects to another application, for example, redirecting to the payment page of another application. This type of behavior poses security risks.
 

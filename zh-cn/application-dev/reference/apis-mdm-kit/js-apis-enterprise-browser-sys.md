@@ -14,7 +14,7 @@
 >
 > 本模块接口仅可在Stage模型下使用。
 >
-> 本模块接口仅对[MDM应用](../../mdm/mdm-kit-term.md#mdm应用)开放，需通过[enableAdmin](js-apis-enterprise-adminManager-sys.md#adminmanagerenableadmin-2)接口将设备管理应用激活后调用。
+> 本模块接口仅对[MDM应用](../../mdm/mdm-kit-term.md#mdm应用)开放，需通过[enableAdmin()](js-apis-enterprise-adminManager-sys.md#adminmanagerenableadmin-2)接口将设备管理应用激活后调用。
 > 
 > 当前页面仅包含本模块的系统接口，其他公开接口参见[@ohos.enterprise.browser](js-apis-enterprise-browser.md)。
 
@@ -32,7 +32,7 @@ setPolicies(admin: Want, appId: string, policies: string, callback: AsyncCallbac
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [setPolicySync](./js-apis-enterprise-browser.md#browsersetpolicysync)
+**替代接口：** [setPolicySync()](./js-apis-enterprise-browser.md#browsersetpolicysync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_BROWSER_POLICY
 
@@ -94,7 +94,7 @@ setPolicies(admin: Want, appId: string, policies: string): Promise&lt;void&gt;
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [setPolicySync](./js-apis-enterprise-browser.md#browsersetpolicysync)
+**替代接口：** [setPolicySync()](./js-apis-enterprise-browser.md#browsersetpolicysync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_BROWSER_POLICY
 
@@ -160,7 +160,7 @@ getPolicies(admin: Want, appId: string, callback: AsyncCallback&lt;string&gt;): 
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getPoliciesSync](./js-apis-enterprise-browser.md#browsergetpoliciessync)
+**替代接口：** [getPoliciesSync()](./js-apis-enterprise-browser.md#browsergetpoliciessync)
 
 **系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
 
@@ -216,7 +216,7 @@ getPolicies(admin: Want, appId: string): Promise&lt;string&gt;
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getPoliciesSync](./js-apis-enterprise-browser.md#browsergetpoliciessync)
+**替代接口：** [getPoliciesSync()](./js-apis-enterprise-browser.md#browsergetpoliciessync)
 
 **系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
 

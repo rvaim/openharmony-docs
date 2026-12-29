@@ -1,11 +1,11 @@
 # Radio
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @houguobiao-->
-<!--Designer: @houguobiao-->
+<!--Owner: @sun-xinyan-->
+<!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=0f4c8eaf8a84b06aa836773a61b889cfa832cf61 translatedAt=2026-09-03T11:50:39.714Z pushedAt=2026-09-10T09:07:45.183Z -->
+<!-- md-trans-meta sourceCommit=88b8494e0f7ba14695eced810785ed30a3a76d32 translatedAt=2026-12-23T03:12:47.743Z pushedAt=2026-12-23T07:36:27.880Z nl=1 -->
 
 The **Radio** component allows users to select from a set of mutually exclusive options.
 
@@ -35,7 +35,7 @@ Creates a radio button.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name | Type                                 | Mandatory| Description              |
 | ------- | ------------------------------------- | ---- | ------------------ |
@@ -92,7 +92,7 @@ Since API version 18, this attribute supports two-way binding through [!!](../..
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description                                                        |
 | ------ | ------- | ---- | ------------------------------------------------------------ |
@@ -124,7 +124,7 @@ This attribute supports two-way binding through [$$](../../../ui/state-managemen
 
 radioStyle(value?: RadioStyle)
 
-Sets the style of the radio button in checked or unchecked state.
+Sets the style of the radio button in checked or unchecked state. 
 
 Since API version 10, this API can be used in ArkTS widgets.
 
@@ -134,7 +134,7 @@ Since API version 10, this API can be used in ArkTS widgets.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                               | Mandatory| Description                              |
 | ------ | ----------------------------------- | ---- | ---------------------------------- |
@@ -192,7 +192,7 @@ Triggered when the checked state of the radio button changes.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name   | Type   | Mandatory| Description                            |
 | --------- | ------- | ---- | -------------------------------- |
@@ -212,7 +212,7 @@ Triggered when the checked state of the radio button changes. Compared with [onC
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name   | Type                                                         | Mandatory | Description                                                         |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -230,7 +230,7 @@ Defines the callback type for radio button checked state changes.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name   | Type   | Mandatory| Description                                                        |
 | --------- | ------- | ---- | ------------------------------------------------------------ |

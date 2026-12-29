@@ -121,7 +121,7 @@ The number of widgets has reached the upper limit.
 
 Delete unnecessary widgets and then add the required widgets.
 
-## 16501003 Widget Not Operatable
+## 16501003 Widget Not Operable
 
 **Error Message**
 

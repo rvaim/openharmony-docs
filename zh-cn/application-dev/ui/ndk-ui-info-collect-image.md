@@ -11,9 +11,30 @@
 
 从API版本26.1.0开始，应用可以通过[OH_ArkUI_NativeModule_GetImagesByNodeIdAsync](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_getimagesbynodeidasync)接口按节点ID采集目标节点的图片。
 
-[Image](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md)节点能取到源图时返回完整源图，其他情况按节点边界截取该节点范围内的渲染内容。
-
 采集通常与其他UI信息能力配合使用。应用可以先通过[采集控件树信息](ndk-ui-info-collect-tree.md)获取目标节点的整数节点ID，再按节点ID采集图片，从而避免自行维护节点标识与节点ID的对应关系。
+
+## 采集范围
+
+应用可以单独采集Image、Text、Button等组件的图片，也可以采集Row、Column等容器组件的整体截图。目标组件不必处于可见状态。单次请求可以传入1到20个互不重复的节点ID；结果集合中每个ID对应一个结果项。
+
+框架默认截取目标节点边界内的渲染内容。对于Image和ImageSpan，框架优先获取源图。下表列出常见组件的采集内容和典型采集场景。
+
+| 目标组件 | 采集内容 | 典型采集场景 |
+| --- | --- | --- |
+| [Image](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md)、[ImageSpan](../reference/apis-arkui/arkui-ts/ts-basic-components-imagespan.md) | 返回完整的源PixelMap。无法获取源PixelMap时，改为截取节点边界内的渲染内容。 | 单独获取商品主图（Image）或正文中的行内图标（ImageSpan）。 |
+| [Text](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md)、[Button](../reference/apis-arkui/arkui-ts/ts-basic-components-button.md)、[Canvas](../reference/apis-arkui/arkui-ts/ts-components-canvas-canvas.md)等 | 截取节点边界内的渲染内容。 | 检查标题是否被截断，查看按钮禁用时的样式，或保存Canvas绘制的图表。 |
+| [ImageAnimator](../reference/apis-arkui/arkui-ts/ts-basic-components-imageanimator.md) | 仅返回采集时的节点截图，不会逐帧返回图片。 | 在动画播放过程中截取一张图片作为预览图。 |
+| [Row](../reference/apis-arkui/arkui-ts/ts-container-row.md)、[Column](../reference/apis-arkui/arkui-ts/ts-container-column.md)等容器组件 | 截取容器边界内的整体渲染内容，包括在该范围内绘制的子组件。不会为子组件单独生成结果项。 | 截取整张商品卡片，保留商品主图、名称和价格的相对位置。 |
+| [Web](../reference/apis-arkweb/arkts-basic-components-web.md)、[Video](../reference/apis-arkui/arkui-ts/ts-media-components-video.md)、[XComponent](../reference/apis-arkui/arkui-ts/ts-basic-components-xcomponent.md)等 | 对ArkUI组件节点进行截图。自渲染内容可能无法完整截取，详见[自渲染场景截图](arkts-uicontext-component-snapshot.md#使用其他能力对自渲染场景实现截图)。Web组件不支持按网页内部元素的ID采集图片。 | 截取内嵌网页或视频播放区域时，传入对应的Web或Video组件的节点ID。 |
+
+常见采集场景如下：
+- 当Column中包含一个Text和两个Image时，要获取图文组合的整体截图，请传入Column的节点ID。要分别获取两张图片，请传入两个Image的节点ID。
+- 当Text中包含多个[Span](../reference/apis-arkui/arkui-ts/ts-basic-components-span.md)时，要获取整段文字的截图，请传入Text的节点ID。
+- 使用[ForEach](../reference/apis-arkui/arkui-ts/ts-rendering-control-foreach.md)生成列表项时，要截取列表当前显示的内容，请传入列表容器的节点ID。要单独截取某一项，请传入该列表项的节点ID。
+
+> **说明：**
+>
+> Span和ForEach不支持单独采集。传入这类节点的ID或已失效的节点ID时，对应结果项返回[ARKUI_ERROR_CODE_NODE_NOT_FOUND](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)。
 
 ## 接口说明
 
@@ -106,7 +127,7 @@ ArkUI_ContextHandle GetImageContext(napi_env env)
 }
 ```
 
-也可以由页面把[UIContext](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md)作为参数传给Native侧，通过[OH_ArkUI_GetContextFromNapiValue](../reference/apis-arkui/capi-native-node-napi-h.md#oh_arkui_getcontextfromnapivalue)转换为[ArkUI_ContextHandle](../reference/apis-arkui/capi-arkui-nativemodule-arkui-context8h.md)。这条路径不需要挂载锚点节点，两条路径得到的是同一UI实例的句柄，按工程需要选择其一。示例对取得的句柄做了缓存，避免每次调用重复获取。
+也可以由页面把[UIContext](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md)作为参数传给Native侧，通过[OH_ArkUI_GetContextFromNapiValue](../reference/apis-arkui/capi-native-node-napi-h.md#oh_arkui_getcontextfromnapivalue)转换为[ArkUI_ContextHandle](../reference/apis-arkui/capi-arkui-nativemodule-arkui-context8h.md)。这条路径不需要挂载锚点节点，两条路径得到的是同一UI实例的句柄，按工程需要选择其一。下方GetContext只缓存首次获取的句柄，仅适用于单个UI实例。多窗口场景请参考[按UI实例缓存和清理句柄](ndk-ui-info-collect-tree.md#管理上下文生命周期)。
 
 <!-- @[ui_change_event_context_cache](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -139,11 +160,15 @@ ArkUI_ContextHandle GetContext(napi_env env, napi_value value)
 
 ## 开发步骤
 
-本节提供从获取节点ID到结果展示的完整流程。各接口返回值的判断与处理以接口声明及[ArkUI_ErrorCode](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)为准。
+以ArkTS页面发起采集为例，按节点ID异步采集图片的流程如下图所示。Native侧从已挂载的锚点节点获取上下文句柄，提交节点ID数组和回调函数。请求受理后，ArkUI框架在目标UI实例的UI线程上回调一次。
+
+![按节点ID异步采集图片的流程](figures/ndk-ui-info-collect-image-arch.png)
+
+部分节点采集失败时，回调仍会收到结果集合。示例按节点ID逐项检查采集结果，将取出的PixelMap转换为ArkTS对象后释放对应的Native对象，最后销毁集合。各接口返回值的判断与处理以接口声明及[ArkUI_ErrorCode](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)为准。
 
 1. 获取目标节点ID。
 
-   目标节点ID从页面的[UIContext](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md)获取：先通过[getFrameNodeById](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#getframenodebyid12)按组件id()设置的字符串标识得到FrameNode，再调用[getUniqueId](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuniqueid12)获取整数节点ID。
+   先调用页面[UIContext](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md)的[getFrameNodeById](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#getframenodebyid12)方法，根据组件id()设置的字符串标识查找目标组件，再调用该组件节点的[getUniqueId](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuniqueid12)方法获取整数节点ID。
 
    节点ID只在节点存在期间有效，示例在每次采集前重新读取，不缓存。[getFrameNodeById](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#getframenodebyid12)返回空表示该标识当前没有对应节点，此时应放弃本次采集，不要用无效值提交请求。
 
@@ -359,7 +384,7 @@ Image节点采集到的图片尺寸远大于页面显示尺寸，或其他节点
 
 **可能原因**
 
-Image节点能取到源图时，采集结果是组件的完整源图，像素尺寸由源图决定，与页面显示尺寸无关（示例源图为640×480，页面显示为96vp）；取不到源图时按节点边界截取。其他节点统一按节点边界截取，尺寸随显示尺寸变化。
+采集Image或ImageSpan时，如果能获取源PixelMap，采集结果的像素尺寸由源PixelMap决定，与页面显示尺寸无关（示例源图为640×480，页面显示为96vp）。采用组件截图时，图片尺寸由实际截取的节点边界决定，详见[采集范围](#采集范围)。
 
 **解决措施**
 

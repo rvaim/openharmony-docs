@@ -213,6 +213,81 @@ adminManager.enableAdmin(wantTemp, enterpriseInfo, adminManager.AdminType.ADMIN_
   });
 ```
 
+## adminManager.enableAdmin
+
+enableAdmin(admin: Want, enterpriseInfo: EnterpriseInfo, type: AdminType, accountId?: number, parameters?: Record\<string, string>): Promise\<void>
+
+激活当前/指定账号下指定的设备管理应用，可传入自定义参数。使用Promise异步回调。
+
+> **说明：**
+>
+> 超级设备管理应用仅能在首用户（u100）下激活，普通设备管理应用可在指定账号下激活。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.MANAGE_ENTERPRISE_DEVICE_ADMIN
+
+**系统能力**：SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**参数**：
+
+| 参数名            | 类型                                  | 必填   | 说明                           |
+| -------------- | ----------------------------------- | ---- | ---------------------------- |
+| admin          | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是    | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。                |
+| enterpriseInfo | [EnterpriseInfo](#enterpriseinfo)   | 是    | 设备管理应用的企业信息。                 |
+| type           | [AdminType](#admintype)             | 是    | 激活的设备管理应用类型。                   |
+| accountId      | number                              | 否    | 账号ID，取值范围：大于等于0。<br> - 调用接口时，若传入accountId，表示指定账号。<br> - 调用接口时，若未传入accountId，表示当前账号。<br>accountId可以通过[getOsAccountLocalId()](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+| parameters     | Record\<string, string>             | 否    | 自定义参数信息，当前支持如下键：<br/>- byodKeepAlive：是否允许BYOD（Bring Your Own Device，员工自带设备）设备管理应用进程保活、自启动和防冻结。<br/>取值为"true"且type为ADMIN_TYPE_BYOD时，管理员激活后授予上述能力，设备重启后能力仍然生效；未传入该键、取值非"true"或type非ADMIN_TYPE_BYOD时，不授予上述能力。<br/>该能力仅在Phone和Tablet设备中生效，在其他设备中传入该键无效果。<br/>典型场景下，该参数由[startAdminProvision()](./js-apis-enterprise-adminManager.md#adminmanagerstartadminprovision15)的parameters经AdminProvisioning应用透传。 |
+
+**返回值：**
+
+| 类型                | 说明                |
+| ----------------- | ----------------- |
+| Promise\<void>    | Promise对象，无返回结果。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                         |
+| ------- | --------------------------------------------------------------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 9200003 | The administrator ability component is invalid.                 |
+| 9200004 | Failed to activate the administrator application of the device.   |
+| 9200016 | Service timeout. |
+
+**示例**：
+
+```ts
+import { adminManager } from '@kit.MDMKit';
+import { Want } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let wantTemp: Want = {
+  // 需根据实际情况进行替换
+  bundleName: 'com.example.myapplication',
+  abilityName: 'EnterpriseAdminAbility'
+};
+let enterpriseInfo: adminManager.EnterpriseInfo = {
+  // 需根据实际情况进行替换
+  name: 'enterprise name',
+  description: 'enterprise description'
+};
+let parameters: Record<string, string> = {
+  "byodKeepAlive": "true"
+};
+
+adminManager.enableAdmin(wantTemp, enterpriseInfo, adminManager.AdminType.ADMIN_TYPE_BYOD, 100, parameters).catch(
+  (err: BusinessError) => {
+    console.error(`Failed to enable admin. Code: ${err.code}, message: ${err.message}`);
+  });
+```
+
 ## adminManager.disableAdmin
 
 disableAdmin(admin: Want, callback: AsyncCallback\<void>): void
@@ -944,7 +1019,7 @@ subscribeManagedEvent(admin: Want, managedEvents: Array\<ManagedEvent>, callback
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [subscribeManagedEventSync](./js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)
+**替代接口：** [subscribeManagedEventSync()](./js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SUBSCRIBE_MANAGED_EVENT
 
@@ -1004,7 +1079,7 @@ subscribeManagedEvent(admin: Want, managedEvents: Array\<ManagedEvent>): Promise
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [subscribeManagedEventSync](./js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)
+**替代接口：** [subscribeManagedEventSync()](./js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SUBSCRIBE_MANAGED_EVENT
 
@@ -1067,7 +1142,7 @@ unsubscribeManagedEvent(admin: Want, managedEvents: Array\<ManagedEvent>, callba
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [unsubscribeManagedEventSync](./js-apis-enterprise-adminManager.md#adminmanagerunsubscribemanagedeventsync)
+**替代接口：** [unsubscribeManagedEventSync()](./js-apis-enterprise-adminManager.md#adminmanagerunsubscribemanagedeventsync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SUBSCRIBE_MANAGED_EVENT
 
@@ -1127,7 +1202,7 @@ unsubscribeManagedEvent(admin: Want, managedEvents: Array\<ManagedEvent>): Promi
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [unsubscribeManagedEventSync](./js-apis-enterprise-adminManager.md#adminmanagerunsubscribemanagedeventsync)
+**替代接口：** [unsubscribeManagedEventSync()](./js-apis-enterprise-adminManager.md#adminmanagerunsubscribemanagedeventsync)
 
 **需要权限：** ohos.permission.ENTERPRISE_SUBSCRIBE_MANAGED_EVENT
 
@@ -1469,8 +1544,8 @@ setDelegatedPolicies(bundleName: string, accountId: number, policies: Array&lt;s
 
 | 参数名   | 类型                                  | 必填   | 说明      |
 | ----- | ----------------------------------- | ---- | ------- |
-| bundleName | string                  | 是    | 将要被委托的管理应用的包名。被委托应用的分发类型需为enterprise_normal和enterprise_mdm，可以通过[bundleManager.getBundleInfoForSelf](../apis-ability-kit/js-apis-bundleManager.md#bundlemanagergetbundleinfoforself)接口查询应用自身的BundleInfo，其中BundleInfo.appInfo.appDistributionType为应用的分发类型。        |
-| accountId         | number                              | 是    | 用户ID，指定具体用户，取值范围：大于等于0。可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1) |
+| bundleName | string                  | 是    | 将要被委托的管理应用的包名。被委托应用的分发类型需为enterprise_normal和enterprise_mdm，可以通过[bundleManager.getBundleInfoForSelf()](../apis-ability-kit/js-apis-bundleManager.md#bundlemanagergetbundleinfoforself)接口查询应用自身的BundleInfo，其中BundleInfo.appInfo.appDistributionType为应用的分发类型。        |
+| accountId         | number                              | 是    | 用户ID，指定具体用户，取值范围：大于等于0。可以通过[getOsAccountLocalId()](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1) |
 | policies |  Array&lt;string&gt;                   | 是   | [委托策略列表](../../mdm/mdm-kit-appendix.md#可委托策略列表)。 |
 
 **错误码**：

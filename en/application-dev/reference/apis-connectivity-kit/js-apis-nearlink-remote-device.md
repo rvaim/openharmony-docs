@@ -5,6 +5,7 @@
 <!--Designer: @lilong32; @CCCZKing-->
 <!--Tester: @zhangjiaji111-->
 <!--Adviser: @zhang_yixin13-->
+<!-- md-trans-meta sourceCommit=18d7d1fd16fa9f09d2f0b451128c71ce8c227513 translatedAt=2026-12-15T02:16:09.486Z pushedAt=2026-12-18T02:28:21.531Z nl=1 -->
 
 
 This module provides the capability of managing remote NearLink devices, including creating remote device instances, initiating pairing, querying remote device information, and subscribing to device status change events.
@@ -33,6 +34,8 @@ Enumerates the pairing states with a remote device.
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
 | Type| Description|
@@ -49,6 +52,8 @@ Enumerates the connection states with a remote device.
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 
@@ -67,6 +72,8 @@ Enumerates the device types.
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
 | Type| Description|
@@ -84,6 +91,8 @@ Enumerates the logical link connection states with a remote device.
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
 | Type| Description|
@@ -97,19 +106,23 @@ createRemoteDevice(address: string): RemoteDevice
 
 Creates a **RemoteDevice** instance.
 
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | address | string | Yes| Address of a remote device. The address format is **11:22:33:AA:BB:FF**.|
 
-**Return value**
+**Return value** 
 
 | Type| Description|
 | -------- | -------- |
@@ -121,10 +134,10 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 801 | Capability not supported because the chip does not support it. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 36100041 | Invalid address. |
 
-**Example**
+**Example** 
 ```typescript
 import { remoteDevice } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -147,13 +160,17 @@ Subscribes to pairing status change events. This API uses an asynchronous callba
 
 The app must have the **ohos.permission.ACCESS_NEARLINK** permission to receive this event.
 
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
@@ -165,16 +182,16 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 801 | Capability not supported because the chip does not support it. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { remoteDevice } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 let onPairingStateEvent:(data: remoteDevice.PairingStateParam) => void = (data: remoteDevice.PairingStateParam) => {
-  console.info('onPairingStateChange addr: ' + data.address + 'state:' + data.state);
+  console.info('onPairingStateChange addr: ' + data.address + ',state: ' + data.state);
 };
 try {
   remoteDevice.onPairingStateChange(onPairingStateEvent);
@@ -189,13 +206,17 @@ offPairingStateChange(callback?: Callback&lt;PairingStateParam&gt;): void
 
 Unsubscribes from pairing status change events. This API uses an asynchronous callback to return the result.
 
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
@@ -207,10 +228,10 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 801 | Capability not supported because the chip does not support it. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { remoteDevice } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -230,13 +251,17 @@ Subscribes to the connection status change event. This API uses an asynchronous 
 
 The app must have the **ohos.permission.ACCESS_NEARLINK** permission to receive this event.
 
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
@@ -248,10 +273,10 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 801 | Capability not supported because the chip does not support it. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { remoteDevice } from '@kit.ConnectivityKit';
 import { BusinessError, Callback } from '@kit.BasicServicesKit';
@@ -272,13 +297,17 @@ offConnectionStateChange(callback?: Callback&lt;ConnectionStateParam&gt;): void
 
 Unsubscribes from the connection status change event. This API uses an asynchronous callback to return the result.
 
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
@@ -290,10 +319,10 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 801 | Capability not supported because the chip does not support it. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { remoteDevice } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -313,13 +342,17 @@ Subscribes to the logical link connection status change event. This API uses an 
 
 The app must have the **ohos.permission.ACCESS_NEARLINK** permission to receive this event.
 
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
@@ -331,10 +364,10 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 801 | Capability not supported because the chip does not support it. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { remoteDevice } from '@kit.ConnectivityKit';
 import { BusinessError, Callback } from '@kit.BasicServicesKit';
@@ -355,13 +388,17 @@ offAcbStateChange(callback?: Callback&lt;AcbStateParam&gt;): void
 
 Unsubscribes from the logical link connection status change event. This API uses an asynchronous callback to return the result.
 
+Before calling this API, you can call [isNearLinkSupported](js-apis-nearlink-manager.md#managerisnearlinksupported) to check whether the device supports NearLink.
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
@@ -373,10 +410,10 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 801 | Capability not supported because the chip does not support it. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { remoteDevice } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -412,6 +449,8 @@ Initiates pairing with a remote device. This API uses a promise to return the re
 
 **Required permissions:** ohos.permission.ACCESS_NEARLINK
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
 **Return value**
@@ -426,11 +465,11 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 36100003 | NearLink disabled. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { remoteDevice } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -462,9 +501,11 @@ Obtains the pairing status with a remote device.
 
 **Required permissions:** ohos.permission.ACCESS_NEARLINK
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Return value**
+**Return value** 
 
 | Type| Description|
 | -------- | -------- |
@@ -476,11 +517,11 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 36100003 | NearLink disabled. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { remoteDevice } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -509,9 +550,11 @@ Obtains the name of a remote device.
 
 **Required permissions:** ohos.permission.ACCESS_NEARLINK
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Return value**
+**Return value** 
 
 | Type| Description|
 | -------- | -------- |
@@ -523,11 +566,11 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 36100003 | NearLink disabled. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { remoteDevice } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -556,9 +599,11 @@ Obtains the type of a remote device.
 
 **Required permissions:** ohos.permission.ACCESS_NEARLINK
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Return value**
+**Return value** 
 
 | Type| Description|
 | -------- | -------- |
@@ -570,11 +615,11 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 36100003 | NearLink disabled. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { remoteDevice } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -603,9 +648,11 @@ Obtains the connection status between the local and remote devices. Unlike [getA
 
 **Required permissions:** ohos.permission.ACCESS_NEARLINK
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Return value**
+**Return value** 
 
 | Type| Description|
 | -------- | -------- |
@@ -617,11 +664,11 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 36100003 | NearLink disabled. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { remoteDevice } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -650,9 +697,11 @@ Obtains the logical link connection status with a remote device. This method is 
 
 **Required permissions:** ohos.permission.ACCESS_NEARLINK
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Return value**
+**Return value** 
 
 | Type| Description|
 | -------- | -------- |
@@ -664,11 +713,11 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 36100003 | NearLink disabled. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { remoteDevice } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -695,11 +744,13 @@ Obtains the information of a remote device.
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **Required permissions:** ohos.permission.ACCESS_NEARLINK
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 
-**Return value**
+**Return value** 
 
 | Type| Description|
 | -------- | -------- |
@@ -711,11 +762,11 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 36100003 | NearLink disabled. |
 | 36100099 | Operation failed. |
 
-**Example**
+**Example** 
 ```typescript
 import { remoteDevice } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -734,13 +785,15 @@ try {
 ```
 
 
-### DeviceInformation
+## DeviceInformation
 
 Represents the remote device information.
 
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 
@@ -749,13 +802,15 @@ Represents the remote device information.
 | manufacturerData | string | No| No| Manufacturer information. The value is in binary format and can be parsed using methods such as **buffer.from(manufacturerData, 'binary')**.|
 | modelData | string | No| No| Device model. The value is in binary format and can be parsed using methods such as **buffer.from(modelData, 'binary')**.|
 
-### ConnectionStateParam
+## ConnectionStateParam
 
 Represents the result of the connection status change event.
 
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 
@@ -767,13 +822,15 @@ Represents the result of the connection status change event.
 | connectionReason | [ConnectionReason](#connectionreason) | No| No| Reason value.|
 | reasonMsg | string | No| Yes| Reason details. This field is used only for log information and is not used for logic processing. If no reason details are available, this field is an empty string by default.|
 
-### ConnectionReason
+## ConnectionReason
 
 Enumerates the reason values of the NearLink connection status change result.
 
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 
@@ -785,17 +842,19 @@ Enumerates the reason values of the NearLink connection status change result.
 | CONNECTION_REMOTE_DISCONNECT | 3 | The remote device proactively disconnects.|
 | CONNECTION_FAIL_ACB_CONNECTION | 4 | ACB connection failed. The possible cause is the remote device is powered off or the device is too far away.|
 | CONNECTION_FAIL_SERVICE_DISCOVERY | 5 | Service discovery failed (possibly due to a timeout).|
-| CONNECTION_FAIL_NO_AVAILABLE_SERVICE | 6 | No connectable/available profile.|
+| CONNECTION_FAIL_NO_AVAILABLE_SERVICE | 6 | No connectable/available service available. |
 | CONNECTION_FAIL_CONNECTION_NUM_LIMITED | 7 | The number of connections exceeds the limit.|
 
 
-### PairingStateParam
+## PairingStateParam
 
 Represents the result of the pairing status change event.
 
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 
@@ -808,13 +867,15 @@ Represents the result of the pairing status change event.
 | reasonMsg | string | No| Yes| Reason details. This field is used only for log information and is not used for logic processing. If no reason details are available, this field is an empty string by default.|
 
 
-### PairingRequestParam
+## PairingRequestParam
 
 Represents the result of the pairing request event.
 
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 
@@ -825,13 +886,15 @@ Represents the result of the pairing request event.
 | pairingType | [PairingType](#pairingtype) | No| No| Pairing type.|
 
 
-### PairingReason
+## PairingReason
 
 Enumerates the reason values of the NearLink pairing status change result.
 
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 
@@ -854,6 +917,8 @@ Enumerates the NearLink pairing types.
 
 **Model restriction:** This API can be used only in the stage model.
 
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
 **System capability:** SystemCapability.Communication.NearLink.Base
 
 | Name| Value| Description|
@@ -870,6 +935,8 @@ Represents the result of the logical link connection status change event.
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
 **System capability:** SystemCapability.Communication.NearLink.Base
 

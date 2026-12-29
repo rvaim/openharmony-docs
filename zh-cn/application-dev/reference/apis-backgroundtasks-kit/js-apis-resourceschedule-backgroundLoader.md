@@ -26,8 +26,6 @@ import { backgroundLoader } from '@kit.BackgroundTasksKit';
 
 **系统能力：** SystemCapability.ResourceSchedule.WorkScheduler
 
-**系统接口：** 此接口为系统接口。
-
 | 名称 | 类型 | 值 | 说明 |
 | -------- | -------- | -------- | -------- |
 | ON_START | string | 'onStart' | 应用需要实现后台加载任务onStart的回调方法，在这个回调方法中实现后台处理应用页面数据的加载逻辑。应用需要使用ON_START作为方法名，将回调方法通过Callee注册给系统。系统会通过Caller调用该回调。Callee/Caller回调机制的介绍请参考[Callee](../apis-ability-kit/js-apis-app-ability-uiAbility.md#callee)。代码示例参考[finishTask](#backgroundloaderfinishtask)函数的完整实例。 |
@@ -74,7 +72,7 @@ import { backgroundLoader } from '@kit.BackgroundTasksKit';
 import { rpc } from '@kit.IPCKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-// 定义ReplyParcelable返回类型
+// 定义ReplyParcelable类，实现rpc.Parcelable接口
 class ReplyParcelable implements rpc.Parcelable {
   marshalling(dataOut: rpc.MessageSequence): boolean {
     return true;
@@ -155,7 +153,7 @@ import { backgroundLoader } from '@kit.BackgroundTasksKit';
 import { rpc } from '@kit.IPCKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-// 定义ReplyParcelable返回类型
+// 定义ReplyParcelable类，实现rpc.Parcelable接口
 class ReplyParcelable implements rpc.Parcelable {
   marshalling(dataOut: rpc.MessageSequence): boolean {
     return true;
@@ -246,7 +244,7 @@ getTaskInfo(taskId: number): Promise\<TaskInfo>
 
 | 参数名    | 类型     | 必填   | 说明       |
 | ------ | ------ | ---- | -------- |
-| taskId | number   | 是    | 需要查询的后台加载任务ID，取值类型为整数。 |
+| taskId | number   | 是    | 需要查询的后台加载任务ID，取值类型为整数。传入非整数时抛出异常。 |
 
 **返回值：** 
 
@@ -323,7 +321,7 @@ import { backgroundLoader } from '@kit.BackgroundTasksKit';
 import { rpc } from '@kit.IPCKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-// 定义ReplyParcelable返回类型
+// 定义ReplyParcelable类，实现rpc.Parcelable接口
 class ReplyParcelable implements rpc.Parcelable {
   marshalling(dataOut: rpc.MessageSequence): boolean {
     return true;
@@ -350,6 +348,8 @@ export default class TestAppMainUIAbility extends UIAbility {
     try {
       // 执行应用后台加载的业务逻辑
       this.loadLogic();
+      // 03.后台加载任务完成后，通知系统任务完成
+      backgroundLoader.finishTask(taskInfo);
     } catch (error) {
       console.error(`Load task catch error, code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
       // 如果是应用后台处理逻辑抛出异常且是严重错误，先通告系统加载任务完成
@@ -362,8 +362,17 @@ export default class TestAppMainUIAbility extends UIAbility {
       return new ReplyParcelable();
     }
 
-    // 03.后台加载任务完成后，通知系统任务完成
-    backgroundLoader.finishTask(taskInfo);
+    return new ReplyParcelable();
+  }
+
+  private handleOnStop(pdata: rpc.MessageSequence): rpc.Parcelable {
+    console.info(`background loader Task OnStop`);
+    const taskId: number = pdata.readInt();
+    const abilityName: string = pdata.readString();
+    const stopCode: number = pdata.readInt();
+    const message: string = pdata.readString();
+    console.info(`onStopCallBack: taskId=${taskId}, abilityName=${abilityName}, ` +
+      `stopCode=${stopCode}, message=${message}`);
     return new ReplyParcelable();
   }
 
@@ -375,7 +384,7 @@ export default class TestAppMainUIAbility extends UIAbility {
         return this.handleOnStart(data);
       });
       this.callee.on(backgroundLoader.ON_STOP, (data: rpc.MessageSequence): rpc.Parcelable => {
-        return new ReplyParcelable();
+        return this.handleOnStop(data);
       });
 
       let taskInfo: backgroundLoader.TaskInfo = {
@@ -408,7 +417,7 @@ export default class TestAppMainUIAbility extends UIAbility {
 
 | 名称             | 类型                                | 只读   | 可选   | 说明               |
 | --------------- | --------------------------------- | ---- | ---- | ---------------- |
-| taskId          | number                            | 否    | 否    |应用指定的标识任务ID，取值类型为整数。          |
+| taskId          | number                            | 否    | 否    |应用指定的标识任务ID，取值类型为整数。传入非整数时抛出异常。          |
 | abilityName     | string                            | 否    | 否    |应用需要指定的后台加载主UIAbility名称，当前每个应用仅支持自身的主UIAbility。 |
 
 
@@ -424,7 +433,7 @@ export default class TestAppMainUIAbility extends UIAbility {
 
 | 名称             | 类型                                | 只读   | 可选   | 说明               |
 | --------------- | --------------------------------- | ---- | ---- | ---------------- |
-| taskId          | number                            | 否    | 否    |应用指定标识任务ID，取值类型为整数。          |
+| taskId          | number                            | 否    | 否    |应用指定的标识任务ID，取值类型为整数。传入非整数时抛出异常。          |
 | abilityName     | string                            | 否    | 否    |应用需要指定的后台加载主UIAbility名称，当前每个应用仅支持自身的主UIAbility。 |
 | stopCode        | [StopCode](#stopcode)                            | 否    | 否    |任务停止的错误码。          |
 | stopMessage     | string                            | 否    | 否    |任务停止的错误码描述。 |

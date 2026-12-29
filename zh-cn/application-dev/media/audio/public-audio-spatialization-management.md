@@ -12,7 +12,7 @@ status: active
 <!--Owner: @tom_guo-->
 <!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 从API version 18开始，支持空间音频能力查询和状态订阅。
 
@@ -77,7 +77,7 @@ import { audio } from '@kit.AudioKit';
 
 应用开发者可以通过[on('spatializationEnabledChangeForCurrentDevice')](../../reference/apis-audio-kit/arkts-apis-audio-AudioSpatializationManager.md#onspatializationenabledchangeforcurrentdevice18)接口订阅当前空间音频渲染效果的开关状态变化事件。
 
-该接口返回true表示空间音频渲染被开启，返回false表示空间音频渲染被关闭。
+监听当前设备空间音频渲染开关状态的变化。使用callback异步回调。每次开关状态发生变化时都会触发；返回true表示当前空间音频渲染已开启，返回false表示已关闭。
 
 <!-- @[regist_spacesoundcallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRendererSampleJS/entry/src/main/ets/pages/renderer.ets) -->
 

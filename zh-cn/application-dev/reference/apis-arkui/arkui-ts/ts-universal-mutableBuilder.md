@@ -6,7 +6,7 @@
 <!--Tester: @zhangwenhan-->
 <!--Adviser: @zhang_yixin13-->
 
-使用`mutableBuilder`封装全局[`@Builder`](./ts-universal-builder-dynamic.md#builder)，以支持在运行时根据不同条件动态切换全局`@Builder`内容（如根据状态切换不同的UI构建逻辑）。开发指南参考：[mutableBuilder：实现全局`@Builder`动态更新](../../../ui/state-management/arkts-mutableBuilder.md)。
+使用`mutableBuilder()`封装全局[`@Builder`](./ts-universal-builder-dynamic.md#builder)，以支持在运行时根据不同条件动态切换全局`@Builder`内容（如根据状态切换不同的UI构建逻辑）。开发指南参考：[mutableBuilder()：实现全局`@Builder`动态更新](../../../ui/state-management/arkts-mutableBuilder.md)。
 
 > **说明：**
 >
@@ -20,9 +20,9 @@
 
 mutableBuilder&lt;Args extends Object[]&gt;(builder: BuilderCallback): MutableBuilder&lt;Args&gt;
 
-`mutableBuilder`是一个泛型函数，它返回一个`MutableBuilder`对象，只接受一个全局的`@Builder`函数作为其参数。
+`mutableBuilder()`是一个泛型函数，它返回一个`MutableBuilder`对象，只接受一个全局的`@Builder`函数作为其参数。
 
-`mutableBuilder`函数返回的[MutableBuilder](#mutablebuilder-1)对象，其`builder`属性方法只能在自定义组件的`build`函数或`@Builder`装饰的函数内部被调用。
+`mutableBuilder()`函数返回的[MutableBuilder](#mutablebuilder-1)对象，其`builder`属性方法只能在自定义组件的`build`函数或`@Builder`装饰的函数内部被调用。
 
 **原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。
 
@@ -38,7 +38,7 @@ mutableBuilder&lt;Args extends Object[]&gt;(builder: BuilderCallback): MutableBu
 
 | 类型                      | 说明                                                         |
 | ------------------------- | ------------------------------------------------------------ |
-| [MutableBuilder&lt;Args&gt;](#mutablebuilder-1) | `MutableBuilder&lt;Args&gt;`的实例，用于封装全局`@Builder`函数，并支持在运行时动态切换构建逻辑。该实例持有对全局`@Builder`函数的引用，可通过其`builder`属性调用被封装的构建函数，或通过重新赋值`mutableBuilder`函数返回的新实例动态切换构建逻辑。其`builder`属性方法只能在自定义组件的`build`函数或`@Builder`装饰的函数内部被调用。 |
+| [MutableBuilder&lt;Args&gt;](#mutablebuilder-1) | `MutableBuilder&lt;Args&gt;`的实例，用于封装全局`@Builder`函数，并支持在运行时动态切换构建逻辑。该实例持有对全局`@Builder`函数的引用，可通过其`builder`属性调用被封装的构建函数，或通过重新赋值`mutableBuilder()`函数返回的新实例动态切换构建逻辑。其`builder`属性方法只能在自定义组件的`build`函数或`@Builder`装饰的函数内部被调用。 |
 
 **示例：**
 
@@ -89,7 +89,7 @@ struct MyApp {
 
 class MutableBuilder&lt;Args extends Object[]&gt; extends WrappedBuilder&lt;Args&gt; { }
 
-`MutableBuilder`继承自[WrappedBuilder](./ts-universal-wrapBuilder.md#wrappedbuilder)，用于封装[全局`@Builder`](../../../ui/state-management/arkts-builder.md#全局自定义构建函数)，并支持在运行时切换构建函数。需要根据状态或条件动态替换全局`@Builder`内容时，建议使用[mutableBuilder](../../../ui/state-management/arkts-mutableBuilder.md)函数创建`MutableBuilder`对象。其`builder`属性方法只能在自定义组件的`build`函数或`@Builder`装饰的函数内部被调用。
+`MutableBuilder`继承自[WrappedBuilder](./ts-universal-wrapBuilder.md#wrappedbuilder)，用于封装[全局`@Builder`](../../../ui/state-management/arkts-builder.md#全局自定义构建函数)，并支持在运行时切换构建函数。需要根据状态或条件动态替换全局`@Builder`内容时，建议使用[mutableBuilder()](../../../ui/state-management/arkts-mutableBuilder.md)函数创建`MutableBuilder`对象。其`builder`属性方法只能在自定义组件的`build`函数或`@Builder`装饰的函数内部被调用。
 
 **原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。
 
@@ -99,7 +99,7 @@ class MutableBuilder&lt;Args extends Object[]&gt; extends WrappedBuilder&lt;Args
 
 type BuilderCallback\<Args extends Object[] = any[]\> = (...args: Args) => void
 
-`BuilderCallback`是全局`@Builder`函数的类型别名，作为`mutableBuilder`函数的入参类型，用于指定待封装的全局`@Builder`函数。
+`BuilderCallback`是全局`@Builder`函数的类型别名，作为`mutableBuilder()`函数的入参类型，用于指定待封装的全局`@Builder`函数。
 
 **原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。
 

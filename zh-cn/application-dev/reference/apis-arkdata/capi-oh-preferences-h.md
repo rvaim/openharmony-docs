@@ -33,7 +33,7 @@
 | 名称                                                         | typedef关键字              | 描述                                                         |
 | ------------------------------------------------------------ | -------------------------- | ------------------------------------------------------------ |
 | [typedef void (\*OH_PreferencesDataObserver)(void *context, const OH_PreferencesPair *pairs, uint32_t count)](#oh_preferencesdataobserver) | OH_PreferencesDataObserver | 定义数据变更触发的回调函数类型。                             |
-| [OH_Preferences *OH_Preferences_Open(OH_PreferencesOption *option, int *errCode)](#oh_preferences_open) | -                          | 打开一个Preferences实例对象并创建指向它的指针。<br>当不再需要使用指针时，请使用[OH_Preferences_Close](capi-oh-preferences-h.md#oh_preferences_close)关闭实例对象。 |
+| [OH_Preferences *OH_Preferences_Open(OH_PreferencesOption *option, int *errCode)](#oh_preferences_open) | -                          | 打开一个Preferences实例对象并创建指向它的指针。<br>当不再需要使用指针时，请使用[OH_Preferences_Close()](capi-oh-preferences-h.md#oh_preferences_close)关闭实例对象。 |
 | [int OH_Preferences_Close(OH_Preferences *preference)](#oh_preferences_close) | -                          | 关闭一个Preferences实例对象。                                |
 | [int OH_Preferences_GetInt(OH_Preferences *preference, const char *key, int *value)](#oh_preferences_getint) | -                          | 获取Preferences实例对象中Key对应的整型值。                   |
 | [int OH_Preferences_GetBool(OH_Preferences *preference, const char *key, bool *value)](#oh_preferences_getbool) | -                          | 获取Preferences实例对象中Key对应的布尔值。                   |
@@ -87,7 +87,7 @@ OH_Preferences *OH_Preferences_Open(OH_PreferencesOption *option, int *errCode)
 
 **描述**
 
-打开一个Preferences实例对象并创建指向它的指针。<br>当不再需要使用指针时，请使用[OH_Preferences_Close](capi-oh-preferences-h.md#oh_preferences_close)关闭实例对象。
+打开一个Preferences实例对象并创建指向它的指针。<br>当不再需要使用指针时，请使用[OH_Preferences_Close()](capi-oh-preferences-h.md#oh_preferences_close)关闭实例对象。
 
 **起始版本：** 13
 
@@ -203,7 +203,7 @@ int OH_Preferences_GetString(OH_Preferences *preference, const char *key, char *
 | ---------------------------------------------------- | ------------------------------------------------------------ |
 | [OH_Preferences](capi-preferences-oh-preferences.md) *preference | 指向目标[OH_Preferences](capi-preferences-oh-preferences.md)实例对象的指针。 |
 | const char *key                                      | 需要获取的Key的指针。                                        |
-| char **value                                         | 该参数作为出参使用，表示指向获取到的字符串的二级指针，使用完毕后需要调用释放函数[OH_Preferences_FreeString](capi-oh-preferences-h.md#oh_preferences_freestring)释放内存。 |
+| char **value                                         | 该参数作为出参使用，表示指向获取到的字符串的二级指针，使用完毕后需要调用释放函数[OH_Preferences_FreeString()](capi-oh-preferences-h.md#oh_preferences_freestring)释放内存。 |
 | uint32_t *valueLen                                   | 该参数作为出参使用，表示获取到的字符串长度的指针。           |
 
 **返回：**
@@ -357,7 +357,7 @@ int OH_Preferences_RegisterDataObserver(OH_Preferences *preference, void *contex
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | [OH_Preferences](capi-preferences-oh-preferences.md) *preference         | 指向目标[OH_Preferences](capi-preferences-oh-preferences.md)实例对象的指针。 |
 | void *context                                                | 应用上下文的指针。                                           |
-| [OH_PreferencesDataObserver](#oh_preferencesdataobserver) observer | 订阅数据变更关联的回调函数[OH_PreferencesDataObserver](capi-oh-preferences-h.md#oh_preferencesdataobserver)。 |
+| [OH_PreferencesDataObserver](#oh_preferencesdataobserver) observer | 订阅数据变更关联的回调函数[OH_PreferencesDataObserver()](capi-oh-preferences-h.md#oh_preferencesdataobserver)。 |
 | const char *keys[]                                           | 需要订阅的Key数组。                                          |
 | uint32_t keyCount                                            | 需要订阅的Key的数量。取值范围大于等于1，必须与keys数组的实际长度一致。                                        |
 
@@ -386,7 +386,7 @@ int OH_Preferences_UnregisterDataObserver(OH_Preferences *preference, void *cont
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | [OH_Preferences](capi-preferences-oh-preferences.md) *preference         | 指向目标[OH_Preferences](capi-preferences-oh-preferences.md)实例对象的指针。 |
 | void *context                                                | 应用上下文的指针。                                           |
-| [OH_PreferencesDataObserver](#oh_preferencesdataobserver) observer | 订阅数据变更关联的回调函数[OH_PreferencesDataObserver](capi-oh-preferences-h.md#oh_preferencesdataobserver)。 |
+| [OH_PreferencesDataObserver](#oh_preferencesdataobserver) observer | 订阅数据变更关联的回调函数[OH_PreferencesDataObserver()](capi-oh-preferences-h.md#oh_preferencesdataobserver)。 |
 | const char *keys[]                                           | 需要取消订阅的Key数组。                                      |
 | uint32_t keyCount                                            | 需要取消订阅的Key的数量。取值范围大于等于1，必须与keys数组的实际长度一致。                                    |
 
@@ -515,7 +515,7 @@ int OH_Preferences_GetAll(OH_Preferences *preference, OH_PreferencesPair **pairs
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_Preferences](capi-preferences-oh-preferences.md) *preference | 指向目标[OH_Preferences](capi-preferences-oh-preferences.md)实例的指针。 |
-| [OH_PreferencesPair](capi-preferences-oh-preferencespair.md) **pairs | 指向要获取的KV数据的指针。当不再需要此KV数据时，用户需要调用[OH_Preferences_FreeString](capi-oh-preferences-h.md#oh_preferences_freestring)释放内存。 |
+| [OH_PreferencesPair](capi-preferences-oh-preferencespair.md) **pairs | 指向要获取的KV数据的指针。当不再需要此KV数据时，用户需要调用[OH_Preferences_FreeString()](capi-oh-preferences-h.md#oh_preferences_freestring)释放内存。 |
 | uint32_t *count | 指向获取到的所有值的数量的指针。 |
 
 **返回：**
@@ -615,7 +615,7 @@ int OH_Preferences_RegisterMultiProcessDataObserver(OH_Preferences *preference, 
 | -- | -- |
 | [OH_Preferences](capi-preferences-oh-preferences.md) *preference | 指向目标[OH_Preferences](capi-preferences-oh-preferences.md)实例的指针。 |
 | void *context | 指向数据观察者上下文的指针。 |
-| [OH_PreferencesDataObserver](capi-oh-preferences-h.md#oh_preferencesdataobserver) observer | 要注册的[OH_PreferencesDataObserver](capi-oh-preferences-h.md#oh_preferencesdataobserver)回调函数。 |
+| [OH_PreferencesDataObserver](capi-oh-preferences-h.md#oh_preferencesdataobserver) observer | 要注册的[OH_PreferencesDataObserver()](capi-oh-preferences-h.md#oh_preferencesdataobserver)回调函数。 |
 
 **返回：**
 
@@ -641,7 +641,7 @@ int OH_Preferences_UnregisterMultiProcessDataObserver(OH_Preferences *preference
 | -- | -- |
 | [OH_Preferences](capi-preferences-oh-preferences.md) *preference | 指向目标[OH_Preferences](capi-preferences-oh-preferences.md)实例的指针。 |
 | void *context | 指向数据观察者上下文的指针。 |
-| [OH_PreferencesDataObserver](capi-oh-preferences-h.md#oh_preferencesdataobserver) observer | 要取消注册的[OH_PreferencesDataObserver](capi-oh-preferences-h.md#oh_preferencesdataobserver)回调函数。 |
+| [OH_PreferencesDataObserver](capi-oh-preferences-h.md#oh_preferencesdataobserver) observer | 要取消注册的[OH_PreferencesDataObserver()](capi-oh-preferences-h.md#oh_preferencesdataobserver)回调函数。 |
 
 **返回：**
 

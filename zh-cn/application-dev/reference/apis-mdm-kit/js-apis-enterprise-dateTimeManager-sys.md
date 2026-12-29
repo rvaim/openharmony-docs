@@ -14,7 +14,7 @@
 >
 > 本模块接口仅可在Stage模型下使用。
 >
-> 本模块接口仅对[MDM应用](../../mdm/mdm-kit-term.md#mdm应用)开放，需通过[enableAdmin](js-apis-enterprise-adminManager-sys.md#adminmanagerenableadmin-2)接口将设备管理应用激活后调用。
+> 本模块接口仅对[MDM应用](../../mdm/mdm-kit-term.md#mdm应用)开放，需通过[enableAdmin()](js-apis-enterprise-adminManager-sys.md#adminmanagerenableadmin-2)接口将设备管理应用激活后调用。
 > 
 > 本模块接口均为系统接口。
 
@@ -32,7 +32,7 @@ setDateTime(admin: Want, time: number, callback: AsyncCallback\<void>): void
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [setValue](./js-apis-enterprise-deviceSettings.md#devicesettingssetvalue)
+**替代接口：** [setValue()](./js-apis-enterprise-deviceSettings.md#devicesettingssetvalue)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_DATETIME
 
@@ -90,7 +90,7 @@ setDateTime(admin: Want, time: number): Promise\<void>
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [setValue](./js-apis-enterprise-deviceSettings.md#devicesettingssetvalue)
+**替代接口：** [setValue()](./js-apis-enterprise-deviceSettings.md#devicesettingssetvalue)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_DATETIME
 
@@ -154,7 +154,7 @@ disallowModifyDateTime(admin: Want, disallow: boolean, callback: AsyncCallback\<
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [setDisallowedPolicy](./js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24)
+**替代接口：** [setDisallowedPolicy()](./js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_DATETIME
 
@@ -213,7 +213,7 @@ disallowModifyDateTime(admin: Want, disallow: boolean): Promise\<void>
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [setDisallowedPolicy](./js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24)
+**替代接口：** [setDisallowedPolicy()](./js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_DATETIME
 
@@ -276,7 +276,7 @@ isModifyDateTimeDisallowed(admin: Want, callback: AsyncCallback\<boolean>): void
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getDisallowedPolicy](./js-apis-enterprise-restrictions.md#restrictionsgetdisallowedpolicy24)
+**替代接口：** [getDisallowedPolicy()](./js-apis-enterprise-restrictions.md#restrictionsgetdisallowedpolicy24)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_DATETIME
 
@@ -334,7 +334,7 @@ isModifyDateTimeDisallowed(admin: Want): Promise\<boolean>
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getDisallowedPolicy](./js-apis-enterprise-restrictions.md#restrictionsgetdisallowedpolicy24)
+**替代接口：** [getDisallowedPolicy()](./js-apis-enterprise-restrictions.md#restrictionsgetdisallowedpolicy24)
 
 **需要权限：** ohos.permission.ENTERPRISE_SET_DATETIME
 

@@ -55,7 +55,7 @@ Not supported.
 | min      | number        | 0        | No    | Minimum value of the axis.<br/>Negative numbers are not supported.                 |
 | max      | number        | 100      | No    | Maximum value of the axis.<br/>Negative numbers are not supported.                 |
 | axisTick | number        | 10       | No   | Number of scales displayed on the axis.<br>**NOTE**<br>The value ranges from 1 to 20. The display effect depends on the calculation result of Number of pixels occupied by the image width/(**max**-**min**).<br>Lite wearables support integer calculation, and an error may occur in the case of inexhaustible division. Specifically, a segment of space may be left at the end of the x-axis.<br>In the bar chart, the number of bars in each group of data is the same as the number of scales, and the bars are displayed at the scales.|
-| display  | boolean       | false    | No   | Whether to display the axis.<br>The default value **false**, indicating that the axis is not displayed.                                  |
+| display  | boolean       | false    | No   | Whether to display the axis.<br>The default value is **false**, indicating that the axis is not displayed.                                  |
 | color    | &lt;color&gt; | \#c0c0c0 | No   | Axis color.                                    |
 
   **Table 4** ChartSeries
@@ -73,7 +73,7 @@ Not supported.
 | Name    | Type            | Default Value  | Mandatory  | Description   |
 | ------ | -------------- | ----- | ---- | ----- |
 | width  | &lt;length&gt; | 1px   | No   | Line width.|
-| smooth | boolean        | false | No   | Whether the line is smooth.<br>The default value **false** means that smooth processing is not performed.|
+| smooth | boolean        | false | No   | Whether the line is smooth.<br>The default value is **false** means that smooth processing is not performed.|
 
   **Table 6** PointStyle
 

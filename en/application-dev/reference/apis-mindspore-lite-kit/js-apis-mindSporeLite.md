@@ -684,7 +684,7 @@ if (allDevices == null || allDevices.length === 0) {
 
 deviceType() : NNRTDeviceType
 
-Obtains the device model.
+Obtains the device type.
 
 **System capability**: SystemCapability.AI.MindSporeLite
 
@@ -795,7 +795,7 @@ Enumerates quantization types.
 
 | Name        | Value  | Description      |
 | ------------ | ---- | ---------- |
-| NO_QUANT     | 0    | No quantification.|
+| NO_QUANT     | 0    | No quantization.|
 | WEIGHT_QUANT | 1    | Weight quantization.|
 | FULL_QUANT   | 2    | Full quantization.  |
 

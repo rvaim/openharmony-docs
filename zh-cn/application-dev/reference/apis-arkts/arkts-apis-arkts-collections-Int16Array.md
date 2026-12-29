@@ -149,21 +149,21 @@ constructor(array: ArrayLike\<number> | ArrayBuffer)
 
 ```ts
 // 例1 从一个ArrayLike构造对象
-let arrayLike = [1, 3, 5];
-let int16Array: collections.Int16Array = new collections.Int16Array(arrayLike);
+let arrayLike: ArrayLike<number> = [1, 3, 5];
+let int16ArrayFromArrayLike: collections.Int16Array = new collections.Int16Array(arrayLike);
 ```
 
 ```ts
 // 例2 从一个ArrayBuffer构造对象
 let arrayBuffer: collections.ArrayBuffer = new collections.ArrayBuffer(12);
-let int16Array: collections.Int16Array = new collections.Int16Array(arrayBuffer);
+let int16ArrayFromBuffer: collections.Int16Array = new collections.Int16Array(arrayBuffer);
 ```
 
 ```ts
 // 例3 从另一ArkTS Int16Array构造对象
-let arrayLike = [1, 3, 5];
+let arrayLike2: ArrayLike<number> = [1, 3, 5];
 // int16Array1 [1, 3, 5]
-let int16Array1: collections.Int16Array = new collections.Int16Array(arrayLike);
+let int16Array1: collections.Int16Array = new collections.Int16Array(arrayLike2);
 // int16Array2 [1, 3, 5]
 let int16Array2: collections.Int16Array = new collections.Int16Array(int16Array1);
 ```
@@ -198,7 +198,7 @@ constructor(buffer: ArrayBuffer, byteOffset?: number, length?: number)
 ```ts
 let int16Array: collections.Int16Array = collections.Int16Array.from([1, 2, 3, 4, 5, 6]);
 console.info("byteLength: " + int16Array.buffer.byteLength); // byteLength: 12
-// 从int16Array对应buffer第2个字节开始，长度为5
+// 从int16Array对应buffer第3个字节开始，长度为5
 let int16Array1: collections.Int16Array = new collections.Int16Array(int16Array.buffer, 2, 5);
 console.info("[" + int16Array1 + "]"); // [2, 3, 4, 5, 6]
 ```
@@ -255,19 +255,19 @@ static from\<T>(arrayLike: ArrayLike\<T>, mapFn: TypedArrayFromMapFn\<T, number>
 
 ```ts
 // 例1 从一个对象创建，Int16Array [0, 1, 2, 3, 4]
-let array: collections.Int16Array = collections.Int16Array.from<number>(
+let arrayFromLength: collections.Int16Array = collections.Int16Array.from<number>(
   { length: 5 }, (v: Object, k: number) => k);
 ```
 
 ```ts
 // 例2 从一个字符数组创建，Int16Array [1, 3, 5]
-let array: collections.Int16Array = collections.Int16Array.from<string>(
+let arrayFromStrings: collections.Int16Array = collections.Int16Array.from<string>(
   ["1", "3", "5"], (v: string, k: number) => parseInt(v));
 ```
 
 ```ts
 // 例3 从一个字符串创建，Int16Array [1, 2, 3, 4, 5]
-let array: collections.Int16Array = collections.Int16Array.from<string>(
+let arrayFromString: collections.Int16Array = collections.Int16Array.from<string>(
   "12345", (v: string, k: number) => parseInt(v));
 ```
 
@@ -296,17 +296,17 @@ static from(arrayLike: Iterable\<number>, mapFn?: TypedArrayFromMapFn\<number, n
 
 ```ts
 // 例1 不指定映射函数
-let set: Set<number> = new Set<number>([1, 2, 3]);
+let set1: Set<number> = new Set<number>([1, 2, 3]);
 // Int16Array [1, 2, 3]
-let array: collections.Int16Array = collections.Int16Array.from(set);
+let array1: collections.Int16Array = collections.Int16Array.from(set1);
 ```
 
 ```ts
 // 例2 指定映射函数
-let set: Set<number> = new Set<number>([1, 2, 3]);
+let set2: Set<number> = new Set<number>([1, 2, 3]);
 // Int16Array [1, 3, 5]
-let array: collections.Int16Array = collections.Int16Array.from(
-  set, (v: number, k: number) => v + k);
+let array2: collections.Int16Array = collections.Int16Array.from(
+  set2, (v: number, k: number) => v + k);
 ```
 
 ## of<sup>18+</sup>
@@ -400,10 +400,10 @@ toLocaleString(): string
 **示例：**
 
 ```ts
-// 当前应用所在系统为法国地区
+// 当前应用所在系统为美国地区
 let array = new collections.Int16Array([1000, 2000, 3000]);
 let stringArray = array.toLocaleString();
-console.info(stringArray); // 预期输出：1 000,2 000,3 000
+console.info(stringArray); // 预期输出：1,000,2,000,3,000
 ```
 
 ## copyWithin
@@ -771,7 +771,7 @@ lastIndexOf(searchElement: number, fromIndex?: number): number
 
 | 参数名           | 类型     | 必填  | 说明                                                                                |
 | ------------- | ------ | --- | --------------------------------------------------------------------------------- |
-| searchElement | number | 是   | 待查找的元素值。                                                                       |
+| searchElement | number | 是   | 待索引的值。 |
 | fromIndex     | number | 否   | 搜索的起始索引，从该位置开始往前查找。默认值为ArkTS Int16Array长度减1（即从末尾开始）。如果索引大于等于ArkTS Int16Array的长度，则从末尾开始往前查找。如果提供的索引值是负数，则被当作距离数组尾部的偏移，从后到前搜索。 |
 
 **返回值：**
@@ -1061,7 +1061,7 @@ reduce\<U>(callbackFn: TypedArrayReduceCallback\<U, number, Int16Array>, initial
 
 ```ts
 let array: collections.Int16Array = collections.Int16Array.from([1, 2, 3, 4, 5]);
-// reducedValue == initialValue12345
+// reducedValue == "initialValue12345"
 let reducedValue: string = array.reduce<string>((accumulator: string, value: number) => accumulator + value, "initialValue");
 ```
 
@@ -1246,7 +1246,7 @@ subarray(begin?: number, end?: number): Int16Array
 ```ts
 let array: collections.Int16Array = collections.Int16Array.from([1, 2, 3, 4, 5]);
 let subArray: collections.Int16Array = array.subarray(); // Int16Array [1, 2, 3, 4, 5]
-subArray.set([10, 20, 30]); // Int16Array [10, 20, 30, 4, 5]
+subArray.set([10, 20, 30]); // subArray 与 array 同时变为 Int16Array [10, 20, 30, 4, 5]
 ```
 
 ## at

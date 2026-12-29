@@ -761,7 +761,7 @@ struct Page9 {
 
 ## 常见问题
 ### getTarget后的数据可以正常赋值，但是无法触发UI刷新
-[getTarget](./arkts-new-getTarget.md)可以获取状态管理框架代理前的原始对象。
+[getTarget()](./arkts-new-getTarget.md)可以获取状态管理框架代理前的原始对象。
 
 makeObserved封装的观察对象，可以通过getTarget获取到其原始对象，对原始对象的赋值不会触发UI刷新。
 

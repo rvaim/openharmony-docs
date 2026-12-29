@@ -12,7 +12,7 @@ status: active
 <!--Owner: @gcw_7KSyM10J@devil_red-->
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 从API版本23开始，系统提供歌词组件功能。歌词组件以悬浮窗形式显示于系统桌面，支持歌词内容展示、组件隐藏、组件锁定等操作。暂不支持应用对组件进行自定义样式设置。本文将说明应用接入歌词组件的开发步骤。
 
@@ -128,8 +128,7 @@ status: active
    }
    ```
 
-## 相关主题推荐
+## 相关资源
 
 - [媒体会话提供方(ArkTS)](using-avsession-developer.md)
 - [应用接入AVSession场景介绍](avsession-access-scene.md)
-- [AVSession Kit指南配套示例代码](avsession-kit-samples.md)

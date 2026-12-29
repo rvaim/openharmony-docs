@@ -6,11 +6,11 @@
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
 
-本文档提供 ArkWeb 组件中使用的类型定义，包括 Web 控制器及各类事件回调函数类型。其中，WebviewController 用于控制 Web 组件的行为；各类回调函数类型为开发者提供 Web 组件运行过程中多种事件场景的事件监听和处理能力。
+本文档提供ArkWeb（方舟Web）组件中使用的类型定义，包括Web控制器及各类事件回调函数类型。其中，WebviewController用于控制Web组件的行为；各类回调函数类型为开发者提供Web组件运行过程中多种事件场景的监听和处理能力，适用于自定义网页加载与渲染行为、拦截URL或错误页面、监听输入法及摄像头等设备状态变化、监控网页加载性能等场景，帮助开发者灵活扩展Web组件的事件处理能力，实现更细粒度的Web组件控制与交互定制。
 
 > **说明：**
 >
-> - 该组件从API version 8开始支持。后续版本如有新增内容，则采用上角标单独标记该内容的起始版本。
+> - 该组件从API version 8开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 >
 > - 示例效果请以真机运行为准。
 
@@ -158,7 +158,7 @@ type OnFirstMeaningfulPaintCallback = (firstMeaningfulPaint: [FirstMeaningfulPai
 
 type OnLargestContentfulPaintCallback = (largestContentfulPaint: [LargestContentfulPaint](./arkts-basic-components-web-i.md#largestcontentfulpaint12)) => void
 
-当网页绘制最大内容区域时触发的回调，用于获取最大内容绘制的性能度量信息。适用于需要监控网页加载性能、优化页面渲染速度等场景。与OnFirstMeaningfulPaintCallback关注主要内容加载完成、OnFirstScreenPaintCallback关注首屏可见内容渲染完成相比，本回调关注最大内容元素的绘制时间，适合评估页面渲染完成度和性能瓶颈。
+当网页绘制最大内容元素时触发的回调，用于获取最大内容绘制的性能度量信息。适用于需要监控网页加载性能、优化页面渲染速度等场景。与OnFirstMeaningfulPaintCallback关注主要内容加载完成、OnFirstScreenPaintCallback关注首屏可见内容渲染完成相比，本回调关注最大内容元素的绘制时间，适合评估页面渲染完成度和性能瓶颈。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -350,7 +350,7 @@ type OnMonitorBlankScreenCallback = (event: MonitoredBlankScreenEventInfo) => vo
 
 type OnCameraCaptureStateChangeCallback = (event: CameraCaptureStateChangeInfo) => void
 
-当页面摄像设备状态发生改变时触发此回调。
+当网页摄像头状态发生改变时触发此回调。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -364,7 +364,7 @@ type OnCameraCaptureStateChangeCallback = (event: CameraCaptureStateChangeInfo) 
 
 type OnMicrophoneCaptureStateChangeCallback = (event: MicrophoneCaptureStateChangeInfo) => void
 
-当页面麦克风状态发生改变时触发此回调。
+当网页麦克风状态发生改变时触发此回调。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 

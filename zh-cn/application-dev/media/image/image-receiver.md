@@ -12,7 +12,7 @@ status: active
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 图片接收类ImageReceiver用于获取组件SurfaceId，接收最新的图片和读取下一张图片，以及释放ImageReceiver实例。
 
@@ -57,7 +57,7 @@ ImageReceiver可以接收相机预览流中的图片，实现[双路预览](../c
 
 3. 注册监听处理预览流每帧图像数据：通过ImageReceiver中imageArrival事件监听获取底层返回的图像数据。详细的API说明请参考[ImageReceiver](../../reference/apis-image-kit/arkts-apis-image-ImageReceiver.md)。
 
-   <!-- @[On_imageArrival](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/ReceiverUtility.ets) -->   
+   <!-- @[On_imageArrival](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/ReceiverUtility.ets) -->      
    
    ``` TypeScript
    function onImageArrival(receiver: image.ImageReceiver) {
@@ -81,13 +81,14 @@ ImageReceiver可以接收相机预览流中的图片，实现[双路预览](../c
              let width = nextImage.size.width; // 获取图片的宽。
              let height = nextImage.size.height; // 获取图片的高。
              let stride = imgComponent.rowStride; // 获取图片的stride。
+             let pixelMap: image.PixelMap;
              console.debug(`getComponent with width:${width} height:${height} stride:${stride}`);
              // stride与width一致。
              if (stride == width) {
-               let pixelMap = await image.createPixelMap(imgComponent.byteBuffer, {
+               pixelMap = await image.createPixelMap(imgComponent.byteBuffer, {
                  size: { height: height, width: width },
                  srcPixelFormat: image.PixelMapFormat.NV21,
-               })
+               });
              } else {
                // stride与width不一致。
                const dstBufferSize = width * height * 1.5;
@@ -97,11 +98,13 @@ ImageReceiver可以接收相机预览流中的图片，实现[双路预览](../c
                  const srcBuf = new Uint8Array(imgComponent.byteBuffer, j * stride, width);
                  dstArr.set(srcBuf, j * width);
                }
-               let pixelMap = await image.createPixelMap(dstArr.buffer, {
+               pixelMap = await image.createPixelMap(dstArr.buffer, {
                  size: { height: height, width: width },
                  srcPixelFormat: image.PixelMapFormat.NV21,
-               })
+               });
              }
+             const info = pixelMap.getImageInfoSync();
+             console.info(`createPixelMap successfully, size: ${info.size.width}x${info.size.height}`);
            } catch (error) {
              console.error('getComponent failed');
            } finally {
@@ -114,6 +117,7 @@ ImageReceiver可以接收相机预览流中的图片，实现[双路预览](../c
      })
    }
    ```
+   
 
 通过[image.Component](../../reference/apis-image-kit/arkts-apis-image-i.md#component9)解析图片的buffer数据。
 
@@ -140,16 +144,18 @@ let pixelMap = await image.createPixelMap(dstArr.buffer, {
 
 方式二：根据stride * height创建pixelMap，然后调用pixelMap的cropSync方法裁剪掉多余的像素。
 
-<!-- @[adjust_width](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/ReceiverUtility.ets) -->   
+<!-- @[adjust_width](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/ReceiverUtility.ets) -->    
 
 ``` TypeScript
 // 创建pixelMap，width传入行距（stride）的值。
 let pixelMap = await image.createPixelMap(imgComponent.byteBuffer, {
-  size:{height: height, width: stride}, srcPixelFormat: image.PixelMapFormat.NV21});
+  size: { height: height, width: stride }, srcPixelFormat: image.PixelMapFormat.NV21
+});
 // 裁剪多余的像素。
 try {
-  pixelMap.cropSync({size:{width:width, height:height}, x:0, y:0});
+  pixelMap.cropSync({ size: { width: width, height: height }, x: 0, y: 0 });
 } catch (err) {
-  hilog.error(0x00000, TAG, `adjust bufferSize failed: ${err}!`);
+  hilog.error(0x00000, TAG, 'adjust bufferSize failed: %{public}s!', `${err}`);
 }
 ```
+

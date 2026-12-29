@@ -4,7 +4,7 @@
 <!--Owner: @boxwall-->
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=15dded7574e2b3de1c7f8f1209cdd7be1bb0b8f2 translatedAt=2026-12-03T08:47:25.495Z nl=1 -->
 
 During audio and video playback, you need audio playback latency and precise playback position information to synchronize audio and video and align the progress bar with playback. A timestamp identifies the time associated with a frame of audio data. It lets you determine the current audio playback position precisely and synchronize it with the video.

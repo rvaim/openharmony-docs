@@ -12,6 +12,7 @@
 
 - [点击事件](ts-universal-events-click.md)
 - [触摸事件](ts-universal-events-touch.md)
+- [触控板原始事件](ts-universal-events-touchpad.md)
 - [挂载卸载事件](ts-universal-events-show-hide.md)
 - [拖拽事件](ts-universal-events-drag-drop.md)
 - [按键事件](ts-universal-events-key.md)

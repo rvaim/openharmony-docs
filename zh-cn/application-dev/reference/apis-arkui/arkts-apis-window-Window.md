@@ -1498,6 +1498,9 @@ getAvoidAreaInsets(): AvoidAreaInsets
 try {
   // windowClass为已创建/获取的Window实例
   let avoidAreaInsets = windowClass.getAvoidAreaInsets();
+  console.info('onAvoidAreaInsetsChange triggered. top: ' + avoidAreaInsets.top +
+  ', left: ' + avoidAreaInsets.left + ', right: ' + avoidAreaInsets.right +
+  ', bottom: ' + avoidAreaInsets.bottom);
 } catch (exception) {
   console.error(`Failed to obtain the avoid area insets. Cause code: ${exception.code}, message: ${exception.message}`);
 }
@@ -3664,13 +3667,10 @@ onAvoidAreaInsetsChange(callback: Callback&lt;void&gt;): void
 
 ```ts
 const callback = () => {
-  // windowClass为已创建/获取的Window实例
-  let avoidAreaInsets = windowClass.getAvoidAreaInsets();
-  console.info('onAvoidAreaInsetsChange triggered. top: ' + avoidAreaInsets.top +
-  ', left: ' + avoidAreaInsets.left + ', right: ' + avoidAreaInsets.right +
-  ', bottom: ' + avoidAreaInsets.bottom);
+  // ...
 }
 try {
+  // windowClass为已创建/获取的Window实例
   windowClass.onAvoidAreaInsetsChange(callback);
 } catch (exception) {
   console.error(`Failed to enable the listener for avoid area insets changes. Cause code: ${exception.code}, message: ${exception.message}`);
@@ -6604,7 +6604,7 @@ setWindowBrightness(brightness: number, callback: AsyncCallback&lt;void&gt;): vo
 
 设置主窗口亮度。当窗口处于前台且获焦时，窗口亮度生效。使用callback异步回调。
 
-设置主窗口亮度只会影响当前设备内置屏的屏幕亮度，无法修改外接屏、[虚拟屏](../../displaymanager/display-terminology.md#虚拟屏)（如投屏所在的屏幕）的屏幕亮度（内置屏和外接屏具体请见[实体屏](../../displaymanager/display-terminology.md#实体屏)）。
+设置主窗口亮度只会影响当前设备内置屏的屏幕亮度，无法修改外接屏、[虚拟屏](../../displaymanager/display-terminology.md#virtual-screen虚拟屏)（如投屏所在的屏幕）的屏幕亮度（内置屏和外接屏具体请见[实体屏](../../displaymanager/display-terminology.md#physical-hardware-screen实体屏)）。
 
 不建议连续调用或窗口退至后台时调用此接口，否则可能产生时序问题。
 
@@ -6690,7 +6690,7 @@ setWindowBrightness(brightness: number): Promise&lt;void&gt;
 
 设置主窗口亮度。当窗口处于前台且获焦时，窗口亮度生效。使用Promise异步回调。
 
-设置主窗口亮度只会影响当前设备内置屏的屏幕亮度，无法修改外接屏、[虚拟屏](../../displaymanager/display-terminology.md#虚拟屏)（如投屏所在的屏幕）的屏幕亮度（内置屏和外接屏具体请见[实体屏](../../displaymanager/display-terminology.md#实体屏)）。
+设置主窗口亮度只会影响当前设备内置屏的屏幕亮度，无法修改外接屏、[虚拟屏](../../displaymanager/display-terminology.md#virtual-screen虚拟屏)（如投屏所在的屏幕）的屏幕亮度（内置屏和外接屏具体请见[实体屏](../../displaymanager/display-terminology.md#physical-hardware-screen实体屏)）。
 
 不建议连续调用或窗口退至后台时调用此接口，否则可能产生时序问题。
 
@@ -9858,6 +9858,8 @@ getParentWindow(): Window
 
 获取子窗口的父窗口。
 
+子窗通过[bindWindowCrossProcess()](#bindwindowcrossprocess)绑定跨进程父窗（即[伴随式子窗](../../windowmanager/window-type-overview.md#辅助窗口)）后，调用本接口将返回1300009错误码。
+
 **系统能力：** SystemCapability.Window.SessionManager
 
 **设备行为差异：**
@@ -9895,6 +9897,68 @@ try {
   console.info(`Succeeded in obtaining parent window properties. Property: ${JSON.stringify(properties)}`);
 } catch (exception) {
   console.error(`Failed to get the parent window. Cause code: ${exception.code}, message: ${exception.message}`);
+}
+```
+
+## bindWindowCrossProcess
+
+bindWindowCrossProcess(parentWindowId: number): Promise&lt;void&gt;
+
+将当前子窗口绑定到同一应用不同进程的主窗口下。绑定后，子窗口跟随主窗口的生命周期（显示、隐藏和销毁）。
+
+独立子窗口、由UIExtension创建的子窗口，不支持调用此接口。
+
+如果该子窗口处于获焦状态，且新的父窗口处于前台，则会抬升父窗口的层级。
+
+如果该子窗口处于获焦状态，且新的父窗口的子窗口存在层级更高的模态子窗口，则焦点会转移给该模态子窗口。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Window.SessionManager
+
+**参数：**
+
+| 参数名 | 类型   | 必填 | 说明           |
+| ------ | ------ | ---- | -------------- |
+| parentWindowId  | number | 是   | 父窗口ID，必须为同应用其他进程创建的主窗。|
+
+**返回值：**
+
+| 类型                | 说明                     |
+| ------------------- | ------------------------|
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[窗口错误码](errorcode-window.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | ------------------------------ |
+| 801     | Capability not supported. Possible cause: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
+| 1300002 | This window state is abnormal. Possible cause: 1. The window is not created or destroyed; 2. Internal task error.    |
+| 1300003 | This window manager service works abnormally. |
+| 1300004 | Unauthorized operation. Possible cause: The caller is not a subwindow, or the subwindow is an independent subwindow or a UIExtension subwindow. |
+| 1300009 | The parent window is invalid. Possible cause: 1. The parent window does not exist or has been destroyed; 2. The parent window is in the same process as the subwindow; 3. The parent window is not a main window, or does not belong to the same application as the subwindow; 4. The previous parent window of the subwindow has been destroyed. |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  // 父窗口ID，必须为同应用其他进程创建的主窗
+  let newParentWindowId: number = 100;
+  let windowClass: window.Window = window.findWindow("subWindow");
+  let promise = windowClass.bindWindowCrossProcess(newParentWindowId);
+  promise.then(() => {
+    console.info('Succeeded in binding the cross-process parent window.');
+  }).catch((err: BusinessError) => {
+    console.error(`Failed to bind the cross-process parent window. Cause code: ${err.code}, message: ${err.message}`);
+  });
+} catch (exception) {
+  console.error(`Failed to bind the cross-process parent window. Cause code: ${exception.code}, message: ${exception.message}`);
 }
 ```
 

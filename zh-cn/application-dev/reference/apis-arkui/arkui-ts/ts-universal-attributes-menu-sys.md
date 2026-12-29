@@ -32,7 +32,7 @@
 
 ### 示例1（菜单设置沉浸式材质、非线性形变与流光）
 
-该示例通过[bindContextMenu](./ts-universal-attributes-menu.md#bindcontextmenu8)为组件绑定菜单（长按或右键触发），并通过[ContextMenuOptions](#contextmenuoptions10)设置系统材质[systemMaterial](./ts-universal-attributes-menu.md#contextmenuoptions10)，以及非线性形变[distortionMode](#contextmenuoptions10)和流光[edgeLightMode](#contextmenuoptions10)，两者均设置为AUTO模式（依据设备算力档位和系统设置中的沉浸光感配置自适应生效）。
+该示例通过[bindMenu](./ts-universal-attributes-menu.md#bindmenu)为组件绑定菜单（点击触发），并通过[ContextMenuOptions](#contextmenuoptions10)设置系统材质[systemMaterial](./ts-universal-attributes-menu.md#contextmenuoptions10)，以及非线性形变[distortionMode](#contextmenuoptions10)和流光[edgeLightMode](#contextmenuoptions10)，两者均设置为AUTO模式（依据设备算力档位和系统设置中的沉浸光感配置自适应生效）。
 
 从API版本26.0.0开始，[ContextMenuOptions](#contextmenuoptions10)新增distortionMode和edgeLightMode属性。
 

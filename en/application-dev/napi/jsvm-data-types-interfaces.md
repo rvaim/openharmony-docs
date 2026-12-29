@@ -2084,7 +2084,7 @@ Perform memory management.
 **Available APIs**
 | API                                         | Description                                                                                                  |
 | ------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| OH_JSVM_AdjustExternalMemory                | Adjusts the amount of registered external memory used to give the JSVM an indication of the amount of externally allocated memory that is kept alive by JS objects. The JSVM then determines whether to perform global GC. Increasing the externally allocated memory will increase the probability of triggering global.|
+| OH_JSVM_AdjustExternalMemory                | Adjusts the amount of registered external memory used to give the JSVM an indication of the amount of externally allocated memory that is kept alive by JS objects. The JSVM then determines whether to perform global GC. Increasing the externally allocated memory will increase the probability of triggering global GC.|
 | OH_JSVM_MemoryPressureNotification          | Notifies the VM of the memory pressure level and selectively triggers GC.                                                                            |
 | OH_JSVM_AllocateArrayBufferBackingStoreData | Allocates memory for a backing store.|
 | OH_JSVM_FreeArrayBufferBackingStoreData | Releases the backing store memory.|

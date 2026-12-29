@@ -88,7 +88,7 @@ Obtains the free size of the specified file system, in bytes. This API uses an a
 
 getTotalBytes(path: string): Promise&lt;number&gt;
 
-Obtains the total size of the specified file system, in byte. This API uses a promise to return the result.
+Obtains the total size of the specified file system, in bytes. This API uses a promise to return the result.
 
 **System capability**: SystemCapability.FileManagement.File.FileIO
 

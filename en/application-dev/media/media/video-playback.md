@@ -12,7 +12,7 @@ status: active
 <!--Owner: @chennotfound-->
 <!--Designer: @chennotfound-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=01ccfa353881757f7149d24efda43a17875373d1 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 The system provides two solutions for video playback development:
@@ -44,7 +44,7 @@ This topic describes only how to implement the playback of a media asset. In pra
 
 For details about the APIs, see [AVPlayer](../../reference/apis-media-kit/arkts-apis-media-AVPlayer.md).
 
-1. Call **createAVPlayer()** to create an AVPlayer instance. The AVPlayer is the idle state.
+1. Call **createAVPlayer()** to create an AVPlayer instance. The AVPlayer is in the idle state.
 
    <!-- @[createAVPlayer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVPlayer/AVPlayerArkTSVideo/entry/src/main/ets/pages/Index.ets) -->
    

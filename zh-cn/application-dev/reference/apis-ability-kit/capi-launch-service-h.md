@@ -43,30 +43,6 @@
 
 ## 函数说明
 
-### OH_AbilityRuntime_LaunchService
-
-```c
-typedef struct OH_AbilityRuntime_LaunchService OH_AbilityRuntime_LaunchService
-```
-
-**描述**
-
-定义LaunchService结构体，表示一个可发布至系统的服务端实例。
-
-**起始版本：** 26.1.0
-
-### OH_AbilityRuntime_LaunchServiceHandle
-
-```c
-typedef OH_AbilityRuntime_LaunchService* OH_AbilityRuntime_LaunchServiceHandle
-```
-
-**描述**
-
-定义指向[OH_AbilityRuntime_LaunchService](capi-abilityruntime-oh-abilityruntime-launchservice.md)的句柄指针类型。
-
-**起始版本：** 26.1.0
-
 ### OH_AbilityRuntime_LaunchService_OnConnectFunc()
 
 ```c

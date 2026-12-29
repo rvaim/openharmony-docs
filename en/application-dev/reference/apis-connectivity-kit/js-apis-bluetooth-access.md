@@ -6,7 +6,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=ea78c82024f7639bbbf160dc2e6fc09ba1843b7e translatedAt=2026-11-13T04:59:27.713Z pushedAt=2026-11-13T05:51:31.715Z nl=1 -->
+<!-- md-trans-meta sourceCommit=8b681e99164dad8c628cf747150cb98724f64f25 translatedAt=2026-12-15T01:25:48.724Z pushedAt=2026-12-18T02:02:18.244Z nl=1 -->
 
 The **access** module provides APIs for enabling and disabling Bluetooth and obtaining the Bluetooth status.
 
@@ -89,8 +89,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | 201      | Permission denied.         |
 | 801      | Capability not supported.  |
 | 2900001  | Service stopped.           |
-| 2900013  | The user does not respond. |
-| 2900014  | User refuse the action.    |
+| 2900013  | The user did not respond. |
+| 2900014  | The user refused the action.    |
 | 2900099  | Operation failed.          |
 
 **Example**
@@ -177,8 +177,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | 201      | Permission denied.         |
 | 801      | Capability not supported.  |
 | 2900001  | Service stopped.           |
-| 2900013  | The user does not respond. |
-| 2900014  | User refuse the action.    |
+| 2900013  | The user did not respond. |
+| 2900014  | The user refused the action.    |
 | 2900099  | Operation failed.          |
 
 **Example**
@@ -262,8 +262,9 @@ Enables listening for Bluetooth status change events of the local device. This A
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Bluetooth Error Codes](errorcode-bluetoothManager.md).
 
-|ID  | Error Message          |
+|ID   | Error Message           |
 | -------- | ------------------ |
+|201 | Permission denied.<br>Applicable versions: 10-17 |
 |401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
 |801 | Capability not supported.          |
 |2900099   | Operation failed.  |
@@ -307,8 +308,9 @@ Disables listening for Bluetooth status change events of the local device. Since
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Bluetooth Error Codes](errorcode-bluetoothManager.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | ---------------------------- |
+|201 | Permission denied.<br>Applicable versions: 10-17 |
 |401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
 |801 | Capability not supported.          |
 |2900099 | Operation failed.                        |
@@ -349,7 +351,7 @@ Stores the virtual MAC address of a Bluetooth device persistently. This API uses
 
 | Name     | Type                                      | Mandatory  | Description                                      |
 | -------- | ---------------------------------------- | ---- | ---------------------------------------- |
-| deviceId     | string                                   | Yes   | Virtual MAC address of the peer device, for example, XX:XX:XX:XX:XX:XX.<br>This address is typically obtained from Bluetooth scan results, which can be retrieved, for example, by calling [startScan](js-apis-bluetooth-ble.md#startscan15) or [connection.startBluetoothDiscovery](js-apis-bluetooth-connection.md#connectionstartbluetoothdiscovery). |
+| deviceId     | string                                   | Yes    | Virtual MAC address of the peer device, for example, **11:22:33:44:55:66**.<br>This address is typically obtained from Bluetooth scan results, which can be retrieved, for example, by calling [startScan](js-apis-bluetooth-ble.md#startscan15) or [connection.startBluetoothDiscovery](js-apis-bluetooth-connection.md#connectionstartbluetoothdiscovery).  |
 
 **Return value**
 
@@ -400,7 +402,7 @@ Deletes the persistently stored virtual MAC address of a Bluetooth device. This 
 
 | Name     | Type                                      | Mandatory  | Description                                      |
 | -------- | ---------------------------------------- | ---- | ---------------------------------------- |
-| deviceId     | string                                   | Yes   | Virtual MAC address of the peer device, for example, XX:XX:XX:XX:XX:XX.<br>This address is typically obtained from Bluetooth scan results, which can be retrieved, for example, by calling [startScan](js-apis-bluetooth-ble.md#startscan15) or [connection.startBluetoothDiscovery](js-apis-bluetooth-connection.md#connectionstartbluetoothdiscovery).          |
+| deviceId     | string                                   | Yes    | Virtual MAC address of the peer device, for example, **11:22:33:44:55:66**.<br>This address is typically obtained from Bluetooth scan results, which can be retrieved, for example, by calling [startScan](js-apis-bluetooth-ble.md#startscan15) or [connection.startBluetoothDiscovery](js-apis-bluetooth-connection.md#connectionstartbluetoothdiscovery).           |
 
 **Return value**
 
@@ -491,7 +493,7 @@ Checks whether the virtual MAC address of the peer device is valid.
 
 | Name     | Type                                      | Mandatory  | Description                                      |
 | -------- | ---------------------------------------- | ---- | ---------------------------------------- |
-| deviceId     | string                                   | Yes   | Virtual MAC address of the peer device, for example, XX:XX:XX:XX:XX:XX.          |
+| deviceId     | string                                   | Yes    | Virtual MAC address of the peer device, for example, **11:22:33:44:55:66**.           |
 
 **Return value**
 

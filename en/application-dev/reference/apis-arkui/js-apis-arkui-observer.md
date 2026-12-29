@@ -800,7 +800,7 @@ Listens for drawing instruction dispatch in each frame.
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| type     | string                                                       | Yes  | Event event. The value **'willDraw'** indicates whether drawing is about to occur.|
+| type     | string                                                       | Yes  | Event type. The value **'willDraw'** indicates whether drawing is about to occur.|
 | context  | [UIContext](./arkts-apis-uicontext-uicontext.md) | Yes  | Context information, which is used to specify the target page scope.|
 | callback | Callback\<void\>        | Yes  | Callback used to return the result.                |
 
@@ -840,7 +840,7 @@ Unregisters the listener for drawing instruction dispatch in each frame.
 
 | Name  | Type                                     | Mandatory| Description                                                 |
 | -------- | ----------------------------------------- | ---- | ----------------------------------------------------- |
-| type     | string                                    | Yes  | Event event. The value **'willDraw'** indicates whether drawing is about to occur.|
+| type     | string                                    | Yes  | Event type. The value **'willDraw'** indicates whether drawing is about to occur.|
 | context  | [UIContext](./arkts-apis-uicontext-uicontext.md) | Yes  | Context information, which is used to specify the target page scope.                   |
 | callback | Callback\<void\>   | No  | Target listener to unregister.                               |
 
