@@ -2349,7 +2349,7 @@ struct TestComponent {
   }
 }
 
-// 自定义挂载事件的自定义组件，作为TestComponent1的子组件与TestComponent3、TestComponent4的父组件
+// 自定义挂载事件的自定义组件，作为TestComponent的子组件，同时是TestComponent3、TestComponent4的父组件
 @Component
 struct TestComponent2 {
   private myNodeController: MyNodeController = new MyNodeController(wrapBuilder(buildComponent3));

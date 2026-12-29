@@ -1837,13 +1837,14 @@ class GeneratedObjectLiteralInterface1 {
   @Trace age: number = 0; // 使用@Trace装饰器追踪属性变化
 }
 
-// 使用普通类（V1装饰器风格），需要手动触发更新
+// 使用@Observed装饰的类实例，数据变更后需要手动调用flushState
+@Observed
 class GeneratedObjectLiteralInterface2 {
   constructor(age: number) {
     this.age = age;
   }
 
-  age: number = 0; // 普通属性，无自动追踪
+  age: number = 0;
 }
 
 @Entry
