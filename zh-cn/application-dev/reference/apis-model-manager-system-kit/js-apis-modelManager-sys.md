@@ -58,7 +58,7 @@ import { modelManager } from '@kit.ModelManagerSystemKit';
 | status    | [ModelStatus](#modelstatus) | 否   | 否   | 模型当前状态。 |
 | progress  | number                      | 否   | 否   | 下载模型的进度，取值为整数，显示为百分比，取值范围为[0,100]。取值限定为整数。 |
 | isEnabled | boolean                     | 否   | 否   | 模型是否启用。true表示模型已启用；false表示模型未启用。 |
-| errorCode | number                      | 否   | 是   | 随状态下发的错误码，仅在事件回调中有效。<br>等待用户授权时为[37004001](errorcode-modelManager.md#37004001-等待用户下载授权)，用户拒绝下载授权时为[37004002](errorcode-modelManager.md#37004002-用户拒绝下载授权)，用户同意下载授权时为[37004003](errorcode-modelManager.md#37004003-用户同意下载授权)；模型文件解压过程中设备磁盘空间不足时为[37003005](errorcode-modelManager.md#37003005-磁盘空间不足)；模型下载、拷贝或安装因其他原因失败时为[37001002](errorcode-modelManager.md#37001002-模型处理失败)。<br>取值限定为整数。默认值：undefined。 |
+| errorCode | number                      | 否   | 是   | 随状态下发的错误码，仅在事件回调中有效。<br>等待用户授权时为[37004001](errorcode-modelManager.md#37004001-等待用户下载授权)，用户拒绝下载授权时为[37004002](errorcode-modelManager.md#37004002-用户拒绝下载授权)，用户同意下载授权时为[37004003](errorcode-modelManager.md#37004003-用户同意下载授权)；模型文件解压过程中设备磁盘空间不足时为[37003005](errorcode-modelManager.md#37003005-磁盘空间不足)；因网络原因导致下载暂停时为[37003004](errorcode-modelManager.md#37003004-网络不可用)；模型下载、拷贝或安装因其他原因失败时为[37001002](errorcode-modelManager.md#37001002-模型处理失败)；模型下载过程中内部服务出错时为[37001001](errorcode-modelManager.md#37001001-内部服务错误)。<br>取值限定为整数。默认值：undefined。 |
 
 ## ModelStatus
 
@@ -116,7 +116,7 @@ checkModelUpdate(modelInfo: ModelInfo): Promise&lt;boolean&gt;
 
 **系统接口**：此接口为系统接口。
 
-**需要权限**：ohos.permission.DCAS_OTA_PERMISSION
+**需要权限**：ohos.permission.AUTH_MODEL_DOWNLOAD
 
 **系统能力**：SystemCapability.DistributedDataManager.ModelManager
 
@@ -183,7 +183,7 @@ getInstallModelInfo(modelName: string): Promise&lt;ModelStatusInfo&gt;
 
 **系统接口**：此接口为系统接口。
 
-**需要权限**：ohos.permission.DCAS_OTA_PERMISSION
+**需要权限**：ohos.permission.AUTH_MODEL_DOWNLOAD
 
 **系统能力**：SystemCapability.DistributedDataManager.ModelManager
 
@@ -251,7 +251,7 @@ downloadModel(modelInfo: ModelInfo): Promise&lt;void&gt;
 
 **系统接口**：此接口为系统接口。
 
-**需要权限**：ohos.permission.DCAS_OTA_PERMISSION
+**需要权限**：ohos.permission.AUTH_MODEL_DOWNLOAD
 
 **系统能力**：SystemCapability.DistributedDataManager.ModelManager
 
@@ -318,7 +318,7 @@ pauseDownload(modelInfo: ModelInfo): Promise&lt;void&gt;
 
 **系统接口**：此接口为系统接口。
 
-**需要权限**：ohos.permission.DCAS_OTA_PERMISSION
+**需要权限**：ohos.permission.AUTH_MODEL_DOWNLOAD
 
 **系统能力**：SystemCapability.DistributedDataManager.ModelManager
 
@@ -380,7 +380,7 @@ resumeDownload(modelInfo: ModelInfo): Promise&lt;void&gt;
 
 **系统接口**：此接口为系统接口。
 
-**需要权限**：ohos.permission.DCAS_OTA_PERMISSION
+**需要权限**：ohos.permission.AUTH_MODEL_DOWNLOAD
 
 **系统能力**：SystemCapability.DistributedDataManager.ModelManager
 
@@ -410,6 +410,8 @@ resumeDownload(modelInfo: ModelInfo): Promise&lt;void&gt;
 | 37002003 | Model not supported. |
 | 37003001 | Operation not allowed in current state. |
 | 37003002 | Download task not found. |
+| 37003004 | Network unavailable. |
+| 37003006 | WLAN unavailable. |
 
 **示例：**
 
@@ -448,7 +450,7 @@ cancelDownload(modelInfo: ModelInfo): Promise&lt;void&gt;
 
 **系统接口**：此接口为系统接口。
 
-**需要权限**：ohos.permission.DCAS_OTA_PERMISSION
+**需要权限**：ohos.permission.AUTH_MODEL_DOWNLOAD
 
 **系统能力**：SystemCapability.DistributedDataManager.ModelManager
 
@@ -510,7 +512,7 @@ onModelStatusChange(modelName: string, callback: Callback&lt;ModelStatusInfo&gt;
 
 **系统接口**：此接口为系统接口。
 
-**需要权限**：ohos.permission.DCAS_OTA_PERMISSION
+**需要权限**：ohos.permission.AUTH_MODEL_DOWNLOAD
 
 **系统能力**：SystemCapability.DistributedDataManager.ModelManager
 
@@ -564,7 +566,7 @@ offModelStatusChange(modelName?: string, callback?: Callback&lt;ModelStatusInfo&
 
 **系统接口**：此接口为系统接口。
 
-**需要权限**：ohos.permission.DCAS_OTA_PERMISSION
+**需要权限**：ohos.permission.AUTH_MODEL_DOWNLOAD
 
 **系统能力**：SystemCapability.DistributedDataManager.ModelManager
 
@@ -585,6 +587,7 @@ offModelStatusChange(modelName?: string, callback?: Callback&lt;ModelStatusInfo&
 | 202      | Permission verification failed. A non-system application calls a system API. |
 | 801      | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
 | 37001001 | Internal service error. |
+| 37002001 | Model not found. |
 
 **示例：**
 
@@ -645,6 +648,10 @@ downloadWithAuthorization(modelInfo: ModelInfo, authResult: DownloadAuthResult):
 | 202      | Permission verification failed. A non-system application calls a system API. |
 | 801      | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
 | 37001001 | Internal service error. |
+| 37002003 | Model not supported. |
+| 37003004 | Network unavailable. |
+| 37003005 | Insufficient disk space. |
+| 37003006 | WLAN unavailable. |
 
 **示例：**
 
@@ -678,7 +685,7 @@ reportModelUsage(modelName: string): Promise&lt;void&gt;
 
 **系统接口**：此接口为系统接口。
 
-**需要权限**：ohos.permission.DCAS_OTA_PERMISSION
+**需要权限**：ohos.permission.AUTH_MODEL_DOWNLOAD
 
 **系统能力**：SystemCapability.DistributedDataManager.ModelManager
 
