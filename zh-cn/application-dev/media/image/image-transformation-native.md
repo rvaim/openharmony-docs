@@ -121,6 +121,14 @@ EXTERN_C_END
 
    <!-- @[ndk_pixelmap_js_export_image_transformation_api](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/NdkPixelMap_js/entry/src/main/cpp/types/libentry/Index.d.ts) -->      
    
+   ``` TypeScript
+   export const testGetImageInfo: (a: image.PixelMap) => image.PixelMap;
+   
+   export const testAccessPixels: (a: image.PixelMap) => image.PixelMap;
+   
+   export const testUnAccessPixels: (a: image.PixelMap) => image.PixelMap;
+   ```
+   
 
 2. 打开src\main\ets\pages\index.ets，导入"libentry.so"（根据工程名生成）；调用Native接口，传入JS的资源对象。示例如下：
 
