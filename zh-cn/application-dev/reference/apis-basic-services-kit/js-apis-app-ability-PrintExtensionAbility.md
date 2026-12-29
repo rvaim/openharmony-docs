@@ -251,11 +251,14 @@ import { print, PrintExtensionAbility } from '@kit.BasicServicesKit';
 export default class CustomPrintExtension extends PrintExtensionAbility {
     onRequestPrinterCapability(printerId: number): print.PrinterCapability {
         console.info('onRequestPrinterCapability enter');
-        // ...
+        // 根据printerId返回对应打印机的能力信息，能力值须与该打印机真实支持的情况一致。
+        // 能力的具体获取由扩展内部实现，此处以支持彩色、长边双面、A4纸张的打印机为例。
         const printerCapability: print.PrinterCapability = {
-            colorMode: 1,
-            duplexMode: 1,
-            pageSize: []
+            colorMode: print.PrintColorMode.COLOR_MODE_COLOR,
+            duplexMode: print.PrintDuplexMode.DUPLEX_MODE_LONG_EDGE,
+            pageSize: [
+                { id: 'ISO_A4', name: 'iso_a4_210x297mm', width: 8268, height: 11692 }
+            ]
         };
         return printerCapability;
     }
