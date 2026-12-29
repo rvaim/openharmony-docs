@@ -1,3 +1,11 @@
+---
+kits: ["Network Kit / 网络服务"]
+description: "介绍如何在C/C++中使用Native网络连接能力，涵盖默认网络与网络列表查询、网络能力与连接信息获取、域名解析、代理信息获取、网络探测与跟踪路由。"
+keywords: [网络连接, 默认网络, 域名解析, 代理, 网络探测, 跟踪路由, C/C++]
+doctype: guide
+status: active
+---
+
 # 管理网络连接(C/C++)
 <!--Kit: Network Kit-->
 <!--Subsystem: Communication-->

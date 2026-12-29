@@ -1,3 +1,11 @@
+---
+kits: ["Network Kit / 网络服务"]
+description: "介绍eth网口的定制化802.1X认证能力，开发者可注册自定义EAP认证处理流程并对网口发起或去认证，从API version 20开始支持。"
+keywords: [EAP, 802.1X, eth网口, 定制认证, regCustomEapHandler, startEthEap]
+doctype: guide
+status: active
+---
+
 # 扩展认证
 
 <!--Kit: Network Kit-->

@@ -1,3 +1,11 @@
+---
+kits: ["Network Kit / 网络服务"]
+description: "概述Network Kit（网络服务）的能力范围，介绍HTTP数据请求、WebSocket连接、Socket连接、网络连接管理与MDNS等能力，并说明使用网络能力需申请的权限。"
+keywords: [Network Kit, 网络服务, HTTP数据请求, WebSocket, Socket连接, 网络连接管理, MDNS, 权限]
+doctype: guide
+status: active
+---
+
 # Network Kit简介
 <!--Kit: Network Kit-->
 <!--Subsystem: Communication-->

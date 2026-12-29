@@ -1,3 +1,11 @@
+---
+kits: ["Network Kit / 网络服务"]
+description: "面向系统应用介绍系统VPN的管理能力，涵盖VPN的创建、保护与销毁流程，并提供C++实现UDP隧道转发的开发示例。"
+keywords: [系统VPN, VPN管理, VPN创建, UDP隧道]
+doctype: guide
+status: active
+---
+
 # VPN管理（仅对系统应用开放）
 <!--Kit: Network Kit-->
 <!--Subsystem: Communication-->
