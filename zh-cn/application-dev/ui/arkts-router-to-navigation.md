@@ -572,7 +572,7 @@ Router通过UIObserver的[on('routerPageUpdate')](../reference/apis-arkui/arkts-
 ``` TypeScript
 import { UIContext, uiObserver } from '@kit.ArkUI';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Context } from '@kit.AbilityKit';
+import { common } from '@kit.AbilityKit';
 const DOMAIN = 0xF811;
 const TAG = '[Sample_ArkTSRouter]';
 
@@ -581,7 +581,7 @@ export function callbackFunc(info: uiObserver.RouterPageInfo) {
 }
 
 // 在abilityContext中使用
-export function registerRouterPageUpdateWithAbility(context: Context): void {
+export function registerRouterPageUpdateWithAbility(context: common.UIAbilityContext): void {
   uiObserver.on('routerPageUpdate', context, callbackFunc);
 }
 
