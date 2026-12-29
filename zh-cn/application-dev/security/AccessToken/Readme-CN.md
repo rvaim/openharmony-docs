@@ -20,6 +20,7 @@
   - [应用权限列表](app-permissions.md)
     - [开放权限（系统授权）](permissions-for-all.md)
     - [开放权限（用户授权）](permissions-for-all-user.md)
+    - [开放权限（手动设置授权）](permissions-for-all-manual-settings.md)
     - [受限开放权限](restricted-permissions.md)
     <!--Del-->
     - [可使用ACL申请的系统应用可用权限（系统授权）](permissions-for-system-apps.md)

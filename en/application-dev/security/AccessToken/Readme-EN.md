@@ -20,6 +20,7 @@
   - [Application Permissions](app-permissions.md)
     - [Open system_grant Permissions](permissions-for-all.md)
     - [Open user_grant Permissions](permissions-for-all-user.md)
+    - [Open manual_settings Permissions](permissions-for-all-manual-settings.md)
     - [Restricted Permissions](restricted-permissions.md)
     <!--Del-->
     - [system_grant Permissions Available for System Applications via ACL](permissions-for-system-apps.md)
