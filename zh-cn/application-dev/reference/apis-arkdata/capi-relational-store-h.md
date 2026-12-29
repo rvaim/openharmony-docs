@@ -1141,9 +1141,9 @@ int OH_Rdb_BatchInsert(OH_Rdb_Store *store, const char *table, const OH_Data_VBu
 |------------------------------------------------------------------------------------| -- |
 | [OH_Rdb_Store](capi-rdb-oh-rdb-store.md) *store                                        | 指向[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)实例的指针。 |
 | const char *table                                                                 |  表示要插入数据的目标表名。 |
-| const [OH_Data_VBuckets](capi-rdb-oh-data-vbuckets.md) *rows                           | 表示要插入到表中的一组数据。行数据的生命周期由调用者管理，详见[OH_VBuckets_PutRow()](capi-oh-data-values-buckets-h.md#oh_vbuckets_putrow)。 |
+| const [OH_Data_VBuckets](capi-rdb-oh-data-vbuckets.md) *rows                           | 表示要插入到表中的一组数据。 |
 | [Rdb_ConflictResolution](capi-oh-rdb-types-h.md#rdb_conflictresolution) resolution | 表示发生冲突时的解决策略。 |
-| int64_t *changes                                                                   | 输出参数，表示插入成功的次数；执行失败时置为-1，调用者须检查该值是否小于0。 |
+| int64_t *changes                                                                   | 输出参数，表示插入成功的次数。 |
 
 **返回：**
 
