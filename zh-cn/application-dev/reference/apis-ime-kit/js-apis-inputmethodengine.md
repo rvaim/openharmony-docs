@@ -7138,7 +7138,6 @@ deleteBackward(length: number): Promise&lt;void&gt;
 | --- | --- |
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to the proxy input method. 3.ipc failed due to the large amount of data transferred or other reasons. |
 | 12800016 | input method client is not editable. |
-| 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 
 **示例：**
 
@@ -7191,7 +7190,6 @@ insertText(text: string): Promise&lt;void&gt;
 | --- | --- |
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to the proxy input method. 3.ipc failed due to the large amount of data transferred or other reasons. |
 | 12800016 | input method client is not editable. |
-| 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 
 **示例：**
 
@@ -7243,7 +7241,6 @@ getForward(length: number): Promise&lt;string&gt;
 | --- | --- |
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to the proxy input method. 3.ipc failed due to the large amount of data transferred or other reasons. |
 | 12800016 | input method client is not editable. |
-| 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 
 **示例：**
 
@@ -7296,7 +7293,6 @@ getBackward(length: number): Promise&lt;string&gt;
 | --- | --- |
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to the proxy input method. 3.ipc failed due to the large amount of data transferred or other reasons. |
 | 12800016 | input method client is not editable. |
-| 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 
 **示例：**
 
@@ -7342,7 +7338,6 @@ getEditorAttribute(): Promise&lt;EditorAttribute&gt;
 | 错误码ID | 错误信息 |
 | --- | --- |
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to the proxy input method. 3.ipc failed due to the large amount of data transferred or other reasons. |
-| 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 
 **示例：**
 
@@ -7395,7 +7390,6 @@ moveCursor(direction: Direction): Promise&lt;void&gt;
 | --- | --- |
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to the proxy input method. 3.ipc failed due to the large amount of data transferred or other reasons. |
 | 12800016 | input method client is not editable. |
-| 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 
 **示例：**
 
@@ -7446,7 +7440,6 @@ selectByRange(range: Range): Promise&lt;void&gt;
 | 错误码ID | 错误信息 |
 | --- | --- |
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to the proxy input method. 3.ipc failed due to the large amount of data transferred or other reasons. |
-| 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 
 **示例：**
 
@@ -7498,7 +7491,6 @@ selectByMovement(movement: Movement): Promise&lt;void&gt;
 | 错误码ID | 错误信息 |
 | --- | --- |
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to the proxy input method. 3.ipc failed due to the large amount of data transferred or other reasons. |
-| 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 
 **示例：**
 
@@ -7545,7 +7537,6 @@ getTextIndexAtCursor(): Promise&lt;number&gt;
 | --- | --- |
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to the proxy input method. 3.ipc failed due to the large amount of data transferred or other reasons. |
 | 12800016 | input method client is not editable. |
-| 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 
 **示例：**
 
@@ -7597,7 +7588,6 @@ sendExtendAction(action: ExtendAction): Promise&lt;void&gt;
 | --- | --- |
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to the proxy input method. 3.ipc failed due to the large amount of data transferred or other reasons. |
 | 12800016 | input method client is not editable. |
-| 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 
 **示例：**
 
