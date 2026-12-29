@@ -101,7 +101,7 @@ OpenHarmony预置了FileManager文件管理器。系统应用开发者也可以�
    let filter: Filter = {suffix : [".txt", ".jpg", ".xlsx"]}; // 设定过滤条件
    try {  
      let fileIterator = rootInfo.listFile();          // 遍历设备rootinfos[0]的根目录，返回迭代器对象
-     // let fileIterator = rootInfo.scanFile(filter); // 过滤设备rootinfos[0]满足指定条件的文件信息，返回迭代对象
+     // let fileIterator = rootInfo.scanFile(filter); // 过滤设备rootinfos[0]满足指定条件的文件信息，返回迭代器对象
      if (!fileIterator) {
        console.error("listFile interface returns an undefined object");
      }
