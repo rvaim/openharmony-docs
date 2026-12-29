@@ -1452,7 +1452,7 @@ VoIP呼叫状态信息。
 
 | 名称 | 类型                                   |  只读 | 可选 | 说明 |
 | ----- |--------------------------------------| ----- | ---- | -----|
-|  appName  | string |  否  |  否  | VoIP应用程序名称。 |
+|  appName  | string |  否  |  否  | VoIP应用程序包名。 |
 | contactName | string  |  否  |  否  | VoIP呼叫的联系人姓名。 |
 | callType | [VoIPCallType](#voipcalltype)  |  否  |  否  | VoIP呼叫类型。 |
 | callState | [VoIPCallState](#voipcallstate)  |  否  |  否  | VoIP呼叫状态。 |
