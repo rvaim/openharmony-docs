@@ -958,7 +958,7 @@ pushDestination(info: NavPathInfo, animated?: boolean): Promise&lt;void&gt;
 
 | 类型                | 说明        |
 | ------------------- | --------- |
-| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+| Promise&lt;void&gt; | 异步返回结果。 |
 
 **错误码：**
 
@@ -2150,7 +2150,7 @@ Navigation分割线颜色及上下边距。
 
 ## ScrollEffectType
 
-标题栏滚动模糊效果类型。
+滑动模糊效果类型。
 
 **起始版本：** 26.0.0
 

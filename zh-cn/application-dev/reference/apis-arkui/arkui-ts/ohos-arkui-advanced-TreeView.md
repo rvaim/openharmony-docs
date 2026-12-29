@@ -148,6 +148,8 @@ refreshNode(parentId: number, parentSubTitle: ResourceStr, currentSubtitle: Reso
 
 ## NodeParam
 
+声明NodeParam类型。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **设备行为差异：** 该接口在Wearable设备上使用时，应用程序运行异常，异常信息中提示接口未定义，在其他设备中可正常调用。
@@ -296,6 +298,8 @@ off(type: TreeListenType, callback?: (callbackParam: CallbackParam) =&gt; void):
 | NODE_MOVE | "NodeMove" | 监听节点移动事件。在节点位置发生变化后触发。 |
 
 ## CallbackParam
+
+声明CallbackParam类型。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 

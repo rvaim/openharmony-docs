@@ -83,6 +83,8 @@ SubHeader({icon?: ResourceStr, iconSymbolOptions?: SymbolOptions, endIcon?: Reso
 
 ## SelectOptions
 
+声明SelectOptions类型。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **设备行为差异：** 该接口在Wearable设备上使用时，应用程序运行异常，异常信息中提示接口未定义，在其他设备中可正常调用。
@@ -97,6 +99,8 @@ SubHeader({icon?: ResourceStr, iconSymbolOptions?: SymbolOptions, endIcon?: Reso
 | id<sup>24+</sup> | string | 否 | 是 | 下拉按钮id。需要为下拉按钮设置id的时候设置此参数，缺省时不设置此参数。<br/>默认值：undefined，表示不设置下拉按钮id。 <br/>**原子化服务API：** 从API version 24开始，该接口支持在原子化服务中使用。      |
 
 ## OperationOption
+
+声明OperationOption类型。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -113,6 +117,8 @@ SubHeader({icon?: ResourceStr, iconSymbolOptions?: SymbolOptions, endIcon?: Reso
 | id<sup>24+</sup> | string | 否 | 是 | 子标题尾部按钮id。需要为子标题尾部按钮设置id的时候设置此参数，缺省时不设置此参数。<br/>默认值：undefined，表示不设置子标题尾部按钮id。 <br/>**原子化服务API：** 从API version 24开始，该接口支持在原子化服务中使用。      |
 
 ## SymbolOptions<sup>12+</sup>
+
+声明SymbolOptions类型。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
