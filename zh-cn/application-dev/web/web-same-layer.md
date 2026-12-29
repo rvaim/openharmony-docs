@@ -1495,7 +1495,7 @@ ArkWeb同层渲染场景下的私有属性`arkwebnativestyle`，仅在开启同�
   struct ImageComponent {
     @Prop params: Params;
     private imageOne: Resource = $rawfile('demo.PNG');
-    @State src: Resource = this.imageOne
+    @State src: Resource = this.imageOne;
     build() {
       Column(){
         Image(this.src)
