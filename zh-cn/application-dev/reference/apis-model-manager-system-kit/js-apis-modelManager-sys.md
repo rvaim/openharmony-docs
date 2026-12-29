@@ -39,6 +39,7 @@ import { modelManager } from '@kit.ModelManagerSystemKit';
 | modelVersion | string | 否   | 是   | 模型版本。<br>最大长度为64字节，无固定格式要求。默认值：""。 |
 | modelPath    | string | 否   | 是   | 模型安装目录的绝对路径，由服务端在模型安装完成后写入，仅用于查询结果返回；调用更新检查、下载、暂停、恢复、取消接口时服务端不解析该参数。<br>最大长度为1024字节。默认值：""。 |
 | modelSize    | number | 否   | 是   | 模型大小。<br>取值范围为[0,2^63-1]。单位为字节。取值限定为整数。默认值：0。 |
+| modelId      | string | 否   | 是   | 模型ID。仅用于查询结果返回，作为接口入参时服务端不解析其含义。<br>最大长度为256字节。默认值：""。 |
 | extParam     | string | 否   | 是   | 模型扩展参数，内容由开发者自定义，无固定格式要求，服务端不解析其含义，并在状态回调中原样回传。<br>最大长度为4096字节。默认值：""。 |
 
 ## ModelStatusInfo
@@ -86,6 +87,8 @@ import { modelManager } from '@kit.ModelManagerSystemKit';
 | INSTALLING      | 9  | 模型正在安装。 |
 | INSTALL_FAILED  | 10 | 模型安装失败。 |
 | WAITING_AUTH    | 11 | 模型下载等待用户授权。 |
+| DELETING        | 12 | 模型正在删除。 |
+| DELETE_FAILED   | 13 | 模型删除失败。 |
 
 ## DownloadAuthResult
 
@@ -99,10 +102,11 @@ import { modelManager } from '@kit.ModelManagerSystemKit';
 
 **系统能力**：SystemCapability.DistributedDataManager.ModelManager
 
-| 名称       | 值 | 说明 |
-| ---------- | -- | ---- |
-| DENIED     | 0  | 用户拒绝下载授权。 |
-| AUTHORIZED | 1  | 用户同意下载授权。 |
+| 名称              | 值 | 说明 |
+| ----------------- | -- | ---- |
+| DENIED            | 0  | 用户拒绝下载授权。 |
+| AUTHORIZED        | 1  | 用户同意流量下载授权。 |
+| AUTHORIZED_WLAN   | 2  | 用户同意WLAN下载授权。 |
 
 ## modelManager.checkModelUpdate
 
@@ -225,6 +229,59 @@ try {
     console.info(`Model name: ${info.modelName}, version: ${info.modelVersion}, status: ${info.status}`);
   }).catch((err: BusinessError) => {
     console.error(`Failed to get install model info. Code: ${err.code}, message: ${err.message}`);
+  });
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`An unexpected error occurred. Code: ${error.code}, message: ${error.message}`);
+}
+```
+
+## modelManager.getModelList
+
+getModelList(): Promise&lt;ModelStatusInfo[]&gt;
+
+查询全量模型状态信息。使用Promise异步回调。
+
+**起始版本：** 26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统接口**：此接口为系统接口。
+
+**需要权限**：ohos.permission.AUTH_MODEL_DOWNLOAD
+
+**系统能力**：SystemCapability.DistributedDataManager.ModelManager
+
+**返回值：**
+
+| 类型                                          | 说明 |
+| --------------------------------------------- | ---- |
+| Promise&lt;[ModelStatusInfo](#modelstatusinfo)[]&gt; | Promise对象，返回模型状态信息数组。无符合条件的模型时返回空数组。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[模型管理错误码](errorcode-modelManager.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 202      | Permission verification failed. A non-system application calls a system API. |
+| 801      | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
+| 37001001 | Internal service error. |
+
+**示例：**
+
+```ts
+import { modelManager } from '@kit.ModelManagerSystemKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  modelManager.getModelList().then((modelList: modelManager.ModelStatusInfo[]) => {
+    for (let i = 0; i < modelList.length; i++) {
+      console.info(`Model name: ${modelList[i].modelName}, version: ${modelList[i].modelVersion}, status: ${modelList[i].status}`);
+    }
+  }).catch((err: BusinessError) => {
+    console.error(`Failed to get model list. Code: ${err.code}, message: ${err.message}`);
   });
 } catch (err) {
   let error = err as BusinessError;
@@ -726,6 +783,72 @@ try {
     console.info('Succeeded in reporting model usage.');
   }).catch((err: BusinessError) => {
     console.error(`Failed to report model usage. Code: ${err.code}, message: ${err.message}`);
+  });
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`An unexpected error occurred. Code: ${error.code}, message: ${error.message}`);
+}
+```
+
+## modelManager.cleanModel
+
+cleanModel(modelInfo: ModelInfo): Promise&lt;void&gt;
+
+清理指定模型。使用Promise异步回调。
+
+> **说明：**
+>
+> - 删除指定模型文件，同时会更新模型的状态信息。
+> - 模型正在被使用时，调用该接口将返回错误码37003007。
+
+**起始版本：** 26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统接口**：此接口为系统接口。
+
+**需要权限**：ohos.permission.DELETE_MODEL_FILE
+
+**系统能力**：SystemCapability.DistributedDataManager.ModelManager
+
+**参数：**
+
+| 参数名    | 类型                    | 必填 | 说明 |
+| --------- | ----------------------- | ---- | ---- |
+| modelInfo | [ModelInfo](#modelinfo) | 是   | 表示模型信息。 |
+
+**返回值：**
+
+| 类型                | 说明 |
+| ------------------- | ---- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[模型管理错误码](errorcode-modelManager.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 202      | Permission verification failed. A non-system application calls a system API. |
+| 801      | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
+| 37001001 | Internal service error. |
+| 37002001 | Model not found. |
+| 37003001 | Operation not allowed in current state. |
+| 37003007 | The model is in use. |
+
+**示例：**
+
+```ts
+import { modelManager } from '@kit.ModelManagerSystemKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let modelInfo: modelManager.ModelInfo = { modelName: 'sample_model' };
+try {
+  modelManager.cleanModel(modelInfo).then(() => {
+    console.info('Succeeded in cleaning model.');
+  }).catch((err: BusinessError) => {
+    console.error(`Failed to clean model. Code: ${err.code}, message: ${err.message}`);
   });
 } catch (err) {
   let error = err as BusinessError;
