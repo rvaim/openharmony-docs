@@ -105,7 +105,7 @@ Status error. The specific scenario varies by interface and context.
   **可能原因**：触点尚未处于按下状态，或触点ID不在有效范围[0, 9]内。
 
   **处理步骤**：调用touchMove或touchUp前，请先调用touchDown使对应触点接触屏幕，并确保触点ID在有效范围[0, 9]内。
-## 4300002 显示器不存在
+## 4300002 屏幕不存在
 
 **错误信息**
 
@@ -113,12 +113,12 @@ The display does not exist.
 
 **错误描述**
 
-当调用鼠标控制器的moveTo接口或触控控制器的touchDown接口时，如果指定的显示器不存在，会产生此错误码。
+当调用鼠标控制器的moveTo接口或触控控制器的touchDown接口时，如果指定的屏幕不存在，会产生此错误码。
 
 **可能原因**
 
-指定的displayId对应的显示器不存在。
+指定的displayId对应的屏幕不存在。
 
 **处理步骤**
 
-使用有效的显示器ID，可以通过显示管理接口查询可用的显示器列表。
+使用有效的屏幕ID，可以通过显示管理接口查询可用的屏幕列表。

@@ -260,11 +260,10 @@ struct Index {
         .onClick(() => {
           inputEventClient.createKeyboardController()
             .then((keyboardController: inputEventClient.KeyboardController) => {
-              keyboardController.pressKey(KeyCode.KEYCODE_A);
-              return keyboardController;
+              return keyboardController.pressKey(KeyCode.KEYCODE_A).then(() => keyboardController);
             })
             .then((keyboardController: inputEventClient.KeyboardController) => {
-              keyboardController.releaseKey(KeyCode.KEYCODE_A);
+              return keyboardController.releaseKey(KeyCode.KEYCODE_A);
             })
             .then(() => {
               console.info('Succeeded in releasing key');
@@ -335,7 +334,7 @@ releaseKey(keyCode: KeyCode): Promise&lt;void&gt;
 
 moveTo(displayId: number, displayX: number, displayY: number): Promise&lt;void&gt;
 
-将鼠标光标移动到指定的显示器坐标。使用Promise异步回调。
+将鼠标光标移动到指定的屏幕坐标。使用Promise异步回调。
 
 **起始版本：** 26.0.0
 
@@ -353,9 +352,9 @@ moveTo(displayId: number, displayX: number, displayY: number): Promise&lt;void&g
 
 | 参数名      | 类型                   | 必填  | 说明       |
 | -------- | --------------------- | ---- | --------- |
-| displayId | number | 是   | 目标显示器ID。|
-| displayX | number | 是   | 目标位置相对于显示器左边缘的X坐标，单位为像素（px）。若超出显示器有效范围，则实际坐标值会规约到有效范围[0, 显示器宽度-1]。|
-| displayY | number | 是   | 目标位置相对于显示器上边缘的Y坐标，单位为像素（px）。若超出显示器有效范围，则实际坐标值会规约到有效范围[0, 显示器高度-1]。|
+| displayId | number | 是   | 目标屏幕ID。|
+| displayX | number | 是   | 目标位置相对于屏幕左边缘的X坐标，单位为像素（px）。若超出屏幕有效范围，则实际坐标值会规约到有效范围[0, 屏幕宽度-1]。|
+| displayY | number | 是   | 目标位置相对于屏幕上边缘的Y坐标，单位为像素（px）。若超出屏幕有效范围，则实际坐标值会规约到有效范围[0, 屏幕高度-1]。|
 
 **返回值：**
 
@@ -457,11 +456,10 @@ struct Index {
         .onClick(() => {
           inputEventClient.createMouseController()
             .then((mouseController: inputEventClient.MouseController) => {
-              mouseController.pressButton(Button.LEFT);
-              return mouseController;
+              return mouseController.pressButton(Button.LEFT).then(() => mouseController);
             })
             .then((mouseController: inputEventClient.MouseController) => {
-              mouseController.releaseButton(Button.LEFT);
+              return mouseController.releaseButton(Button.LEFT);
             })
             .then(() => {
               console.info('Succeeded in releasing mouse button');
@@ -575,15 +573,13 @@ struct Index {
         .onClick(() => {
           inputEventClient.createMouseController()
             .then((mouseController: inputEventClient.MouseController) => {
-              mouseController.beginAxis(Axis.SCROLL_VERTICAL, 10);
-              return mouseController;
+              return mouseController.beginAxis(Axis.SCROLL_VERTICAL, 10).then(() => mouseController);
             })
             .then((mouseController: inputEventClient.MouseController) => {
-              mouseController.updateAxis(Axis.SCROLL_VERTICAL, 20);
-              return mouseController;
+              return mouseController.updateAxis(Axis.SCROLL_VERTICAL, 20).then(() => mouseController);
             })
             .then((mouseController: inputEventClient.MouseController) => {
-              mouseController.endAxis(Axis.SCROLL_VERTICAL);
+              return mouseController.endAxis(Axis.SCROLL_VERTICAL);
             })
             .then(() => {
               console.info('Succeeded in ending axis event');
@@ -772,20 +768,18 @@ struct Index {
                 displayX: 600,
                 displayY: 1200
               };
-              touchController.touchDown(touchPoint);
-              return touchController;
+              return touchController.touchDown(touchPoint).then(() => touchController);
             })
             .then((touchController: inputEventClient.TouchController) => {
-              touchController.touchMove({
+              return touchController.touchMove({
                 id: 0,
                 displayId: 0,
                 displayX: 720,
                 displayY: 1200
-              });
-              return touchController;
+              }).then(() => touchController);
             })
             .then((touchController: inputEventClient.TouchController) => {
-              touchController.touchUp({
+              return touchController.touchUp({
                 id: 0,
                 displayId: 0,
                 displayX: 720,
