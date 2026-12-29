@@ -1,4 +1,4 @@
-# @ohos.multimodalAwareness.deviceStatus (Device Status Awareness)
+# @ohos.multimodalAwareness.deviceStatus(Device Status Awareness)
 <!--Kit: Multimodal Awareness Kit-->
 <!--Subsystem: MultimodalAwareness-->
 <!--Owner: @dilligencer-->
