@@ -108,7 +108,7 @@ try {
 
 ## HandsFreeAudioGatewayProfile
 
-该实例表示蓝牙通话音频中的[HFP AG](../../connectivity/bluetooth/terminology.md#hands-free-audio-gateway-hfp-ag音频网关)角色‌。
+该实例表示蓝牙通话音频中的[HFP AG](../../connectivity/bluetooth/terminology.md#hands-free-audio-gateway-hfp-ag音频网关)角色。
 - 该类继承于[BaseProfile](#baseprofile)，因此可以使用其父类中的方法。
 - 使用该类的接口前，需通过[createHfpAgProfile](#hfpcreatehfpagprofile)接口构造该类的实例。
 - 和该实例角色相对应的是[HF](../../connectivity/bluetooth/terminology.md#hands-free-unit-hf免提设备)角色。
@@ -118,7 +118,7 @@ try {
 
 ## HandsFreeHfProfile
 
-该实例表示蓝牙通话音频中的[HF](../../connectivity/bluetooth/terminology.md#hands-free-unit-hf免提设备)角色‌。
+该实例表示蓝牙通话音频中的[HF](../../connectivity/bluetooth/terminology.md#hands-free-unit-hf免提设备)角色。
 - 该类继承于[BaseProfile](#baseprofile)，因此可以使用其父类中的方法。
 - 使用该类的接口前，需通过[createHfpHfProfile](#hfpcreatehfphfprofile)接口构造该类的实例。
 - 和该实例角色相对应的是[HFP AG](../../connectivity/bluetooth/terminology.md#hands-free-audio-gateway-hfp-ag音频网关)角色。
