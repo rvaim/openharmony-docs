@@ -20,19 +20,19 @@ status: active
 
 **问题现象**
 
-调用[createAVSession](../../reference/apis-avsession-kit/arkts-apis-avsession-f.md#avsessioncreateavsession10)抛出异常，会话未创建成功。
+调用[createAVSession()](../../reference/apis-avsession-kit/arkts-apis-avsession-f.md#avsessioncreateavsession10)抛出异常，会话未创建成功。
 
 **可能原因**
 
 - 重复创建AVSession会话对象。一个进程只能存在一个AVSession会话对象。
-- 存在频繁创建和销毁AVSession的场景时，旧会话尚未销毁完成。destroy调用是异步过程，如果应用在调用destroy后立即创建新的AVSession，可能因前一个会话尚未完成销毁，导致新会话创建失败。
-- context入参无效。createAVSession的context需要使用应用的合法上下文。
+- 存在频繁创建和销毁AVSession的场景时，旧会话尚未销毁完成。destroy()调用是异步过程，如果应用在调用destroy()后立即创建新的AVSession，可能因前一个会话尚未完成销毁，导致新会话创建失败。
+- context入参无效。createAVSession()的context需要使用应用的合法上下文。
 - type参数取值非法。type必须为[AVSessionType](../../reference/apis-avsession-kit/arkts-apis-avsession-t.md#avsessiontype10)定义的值（`audio`/`video`/`voice_call`/`video_call`/`photo`），传入其他字符串会导致校验失败。
-- 其他必填参数传入非法值。createAVSession的context、tag、type均为必填参数，任一缺失或非法都会抛出异常。
+- 其他必填参数传入非法值。createAVSession()的context、tag、type均为必填参数，任一缺失或非法都会抛出异常。
 
 **解决措施**
 
-1. 确认是否已经存在存活的AVSession，必要时先调用[destroy](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#destroy10)释放旧会话后再创建。在创建前还可以通过[getAVSession](../../reference/apis-avsession-kit/arkts-apis-avsession-f.md#avsessiongetavsession22)接口判断当前应用是否已经创建过会话对象，再决定是否销毁旧会话或直接复用已有会话。
+1. 确认是否已经存在存活的AVSession，必要时先调用[destroy()](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#destroy10)释放旧会话后再创建。在创建前还可以通过[getAVSession()](../../reference/apis-avsession-kit/arkts-apis-avsession-f.md#avsessiongetavsession22)接口判断当前应用是否已经创建过会话对象，再决定是否销毁旧会话或直接复用已有会话。
 2. 频繁创建和销毁场景下，通过媒体会话控制器监听[on('sessionDestroy')](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSessionController.md#onsessiondestroy10)事件，待收到旧会话销毁回调后再创建新的AVSession对象。
 
     ```TypeScript
@@ -86,7 +86,7 @@ status: active
 2. 申请AUDIO_PLAYBACK类型[长时任务(ArkTS)](../../task-management/continuous-task.md)。
 3. 使用类成员变量保存AVSession实例，并在应用进程结束或退出播放业务时再释放。
 4. 参考[创建AVSession失败](#创建avsession失败)中的相关原因逐一排查，确保应用持有有效会话。
-5. 应用退至后台前通过[setBackgroundPlayMode](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#setbackgroundplaymode24)设置后台播放模式（[BackgroundPlayMode](../../reference/apis-avsession-kit/arkts-apis-avsession-e.md#backgroundplaymode24)），告知系统应用退至后台时是否继续播放：
+5. 应用退至后台前通过[setBackgroundPlayMode()](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#setbackgroundplaymode24)设置后台播放模式（[BackgroundPlayMode](../../reference/apis-avsession-kit/arkts-apis-avsession-e.md#backgroundplaymode24)），告知系统应用退至后台时是否继续播放：
 
      - `ENABLE_BACKGROUND_PLAY`（支持后台播放）：应用退至后台时仍继续播放。
      - `DISABLE_BACKGROUND_PLAY`（不支持后台播放）：应用退至后台时不再继续播放。

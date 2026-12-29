@@ -47,18 +47,18 @@
 
 | 名称            | 类型                      | 只读 | 可选 | 说明               |
 | --------------- |-------------------------| ---- | ---- |---------------------------------------------------------------------|
-| assetId         | string                  | 否   | 否   | 媒体ID。媒体信息的唯一标识，由应用自定义。<br>- 该属性发生变化则其他元数据属性都将被刷新。<br>- 若该属性维持不变，且不设置其他媒体元数据信息，那么将不会更新对应的媒体元数据信息。<br>- 当该属性设为空值时，调用[setAVMetadata](../apis-avsession-kit/arkts-apis-avsession-AVSession.md#setavmetadata10)方法将失败，返回错误码6600101。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。                                     |
+| assetId         | string                  | 否   | 否   | 媒体ID。媒体信息的唯一标识，由应用自定义。<br>- 该属性发生变化则其他元数据属性都将被刷新。<br>- 若该属性维持不变，且不设置其他媒体元数据信息，那么将不会更新对应的媒体元数据信息。<br>- 当该属性设为空值时，调用[setAVMetadata()](../apis-avsession-kit/arkts-apis-avsession-AVSession.md#setavmetadata10)方法将失败，返回错误码6600101。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。                                     |
 | title           | string                  | 否   | 是   | 标题。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。              |
 | artist          | string                  | 否   | 是   | 艺术家。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。             |
 | author          | string                  | 否   | 是   | 专辑作者。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。            |
 | avQueueName<sup>12+</sup>       | string                  | 否   | 是   | 歌单（歌曲列表）名称。            |
 | avQueueId<sup>11+</sup>       | string                  | 否   | 是   | 歌单（歌曲列表）唯一标识Id。            |
-| avQueueImage<sup>11+</sup>    | [image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md) &#124; string | 否   | 是   | 歌单（歌曲列表）封面图。<br>图片的像素数据或者图片路径地址（本地路径或网络路径）。应用通过setAVMetadata设置图片数据。<br>- 设置的数据类型为PixelMap时，通过getAVMetadata获取的将为PixelMap。<br>- 设置为url图片路径，获取的为url图片路径。  |
+| avQueueImage<sup>11+</sup>    | [image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md) &#124; string | 否   | 是   | 歌单（歌曲列表）封面图。<br>图片的像素数据或者图片路径地址（本地路径或网络路径）。应用通过setAVMetadata()设置图片数据。<br>- 设置的数据类型为PixelMap时，通过getAVMetadata()获取的将为PixelMap。<br>- 设置为url图片路径，获取的为url图片路径。  |
 | album           | string                  | 否   | 是   | 专辑名称。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。            |
 | writer          | string                  | 否   | 是   | 词作者。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。             |
 | composer        | string                  | 否   | 是   | 作曲者。             |
 | duration        | number                  | 否   | 是   | 媒体时长，单位为毫秒（ms）。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。                                                  |
-| mediaImage      | [image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md) &#124; string | 否   | 是   | 图片的像素数据或者图片路径地址（仅支持网络路径）。应用通过setAVMetadata设置图片数据。<br>- 设置的数据类型为PixelMap时，通过getAVMetadata获取的将为PixelMap。<br>- 设置为URL图片路径，获取的为URL图片路径。  <br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。                             |
+| mediaImage      | [image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md) &#124; string | 否   | 是   | 图片的像素数据或者图片路径地址（仅支持网络路径）。应用通过setAVMetadata()设置图片数据。<br>- 设置的数据类型为PixelMap时，通过getAVMetadata()获取的将为PixelMap。<br>- 设置为URL图片路径，获取的为URL图片路径。  <br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。                             |
 | bundleIcon<sup>18+</sup>      | [image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md) | 是   | 是   | 应用图标图片的像素数据。只读类型，不从应用侧设置。|
 | publishDate     | Date                    | 否   | 是   | 发行日期。          |
 | subtitle        | string                  | 否   | 是   | 子标题。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。             |
