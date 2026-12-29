@@ -2274,7 +2274,7 @@ Image_ErrorCode OH_PixelmapNative_PinPurgeableMemory(OH_PixelmapNative *pixelmap
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in] 输入参数，指向有效且未释放的PixelMap，不能为NULL。本接口不接管或释放该对象。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | 指向有效且未释放的PixelMap，不能为NULL。本接口不接管或释放该对象。 |
 
 **返回：**
 
@@ -2306,7 +2306,7 @@ Image_ErrorCode OH_PixelmapNative_UnpinPurgeableMemory(OH_PixelmapNative *pixelm
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in] 输入参数，指向有效且未释放的PixelMap，不能为NULL。本接口不接管或释放该对象。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | 指向有效且未释放的PixelMap，不能为NULL。本接口不接管或释放该对象。 |
 
 **返回：**
 
@@ -2336,8 +2336,8 @@ Image_ErrorCode OH_PixelmapNative_IsPurgeable(OH_PixelmapNative *pixelmap, bool 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in] 输入参数，指向有效且未释放的PixelMap，不能为NULL。本接口不接管或释放该对象。 |
-| bool *isPurgeable | [out] 输出参数，指向调用方提供的可写bool变量，不能为NULL。仅在返回IMAGE_SUCCESS时读取输出值：已关联可回收内存时为true；PixelMap未关联可回收内存或功能未启用时为false。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | 指向有效且未释放的PixelMap，不能为NULL。本接口不接管或释放该对象。 |
+| bool *isPurgeable | 指向调用方提供的可写bool变量，不能为NULL。仅在返回IMAGE_SUCCESS时读取输出值：已关联可回收内存时为true；PixelMap未关联可回收内存或功能未启用时为false。 |
 
 **返回：**
 
@@ -2369,7 +2369,7 @@ Image_ErrorCode OH_PixelmapNative_DisablePurgeable(OH_PixelmapNative *pixelmap)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in] 输入参数，指向有效且未释放的PixelMap，不能为NULL。本接口不接管或释放该对象。 |
+| [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | 指向有效且未释放的PixelMap，不能为NULL。本接口不接管或释放该对象。 |
 
 **返回：**
 
