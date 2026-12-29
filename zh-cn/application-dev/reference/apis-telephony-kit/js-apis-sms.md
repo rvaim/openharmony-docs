@@ -171,6 +171,7 @@ let deliveryCallback: AsyncCallback<sms.IDeliveryShortMessageCallback> = (err: B
         return;
     }
     console.info(`deliveryCallback: data->${JSON.stringify(data)}`);
+};
 let options: sms.SendMessageOptions = {
     slotId: 0,
     content: '短信内容',

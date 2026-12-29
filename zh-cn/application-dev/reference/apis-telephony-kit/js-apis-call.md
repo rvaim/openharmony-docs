@@ -48,7 +48,11 @@ dial\(phoneNumber: string, callback: AsyncCallback\<boolean\>\): void
 import { BusinessError } from '@kit.BasicServicesKit';
 
 call.dial("138xxxxxxxx", (err: BusinessError, data: boolean) => {
-    console.info(`callback: err->${JSON.stringify(err)}, data->${JSON.stringify(data)}`);
+    if (err) {
+        console.error(`dail fail, err->Code${err.code}, message:$(err.message)`);
+    } else {
+        console.info(`dail success, data->${JSON.stringify(data)}`);
+    }
 });
 ```
 
@@ -84,7 +88,11 @@ let dialOptions: call.DialOptions = {
     extras: false
 };
 call.dial("138xxxxxxxx", dialOptions, (err: BusinessError, data: boolean) => {
-    console.info(`callback: err->${JSON.stringify(err)}, data->${JSON.stringify(data)}`);
+    if (err) {
+        console.error(`dail fail, err->Code${err.code}, message:$(err.message)`);
+    } else {
+        console.info(`dail success, data->${JSON.stringify(data)}`);
+    }
 });
 ```
 
