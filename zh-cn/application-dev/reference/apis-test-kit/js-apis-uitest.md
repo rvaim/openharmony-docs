@@ -6435,15 +6435,6 @@ isActived(): Promise\<boolean>
 | ----------------- | ------------------------------------------------------------ |
 | Promise\<boolean> | Promise对象，返回窗口对象是否为用户正在交互窗口。true表示是交互窗口。false表示非交互窗口。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[UiTest错误码](errorcode-uitest.md)。
-
-| 错误码ID | 错误信息                               |
-| -------- | ---------------------------------------- |
-| 17000002 | The API does not support concurrent calls. |
-| 17000004 | The window or component is invisible or destroyed.           |
-
 **示例：**
 
 ```ts
@@ -8112,16 +8103,6 @@ assertComponentExist(by: By): Promise\<void>
 | 类型             | 说明              |
 |----------------|-----------------|
 | Promise\<void> | Promise对象，无返回结果。 |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[UiTest错误码](errorcode-uitest.md)。
-
-| 错误码ID | 错误信息                                         |
-| -------- | ------------------------------------------------ |
-| 401      | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.|
-| 17000002 | The API does not support concurrent calls. |
-| 17000003 | if the assertion failed.                         |
 
 **示例：**
 
