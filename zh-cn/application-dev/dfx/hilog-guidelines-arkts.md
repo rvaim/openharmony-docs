@@ -153,8 +153,8 @@ hilog中定义了DEBUG、INFO、WARN、ERROR、FATAL五种日志级别，并提�
                hilog.error(0xFF00, 'testTag', 'this is an error level log');
                // 设置应用日志PREFER_OPEN_LOG策略的最低打印级别，设置完成后，不低于INFO级别的日志都可打印
                hilog.setLogLevel(hilog.LogLevel.INFO, hilog.PreferStrategy.PREFER_OPEN_LOG);
-               hilog.info(0xFF00, 'testTag', 'this is another info level log');
-               hilog.error(0xFF00, 'testTag', 'this is an another error level log');
+               hilog.info(0xFF00, 'testTag', 'this is an another info level log');
+               hilog.error(0xFF00, 'testTag', 'this is another error level log');
              })
            // 添加沙箱日志按钮，以响应用户点击
            Button($r('app.string.SandboxLogArkTS_Button'))
@@ -225,8 +225,8 @@ hilog中定义了DEBUG、INFO、WARN、ERROR、FATAL五种日志级别，并提�
    08-05 06:32:35.928   10753-10753   A0ff00/testTag                  com.samples.hilog     I     hello World 3
    08-05 06:32:35.928   10753-10753   A0ff00/testTag                  com.samples.hilog     I     peter is {"name":"peter","age":15}
    08-05 06:32:35.928   10753-10753   A0ff00/testTag                  com.samples.hilog     E     this is an error level log
-   08-05 06:32:35.928   10753-10753   A0ff00/testTag                  com.samples.hilog     I     this is an another info level log
-   08-05 06:32:35.928   10753-10753   A0ff00/testTag                  com.samples.hilog     E     this is an another error level log
+   08-05 06:32:35.928   10753-10753   A0ff00/testTag                  com.samples.hilog     I     this is another info level log
+   08-05 06:32:35.928   10753-10753   A0ff00/testTag                  com.samples.hilog     E     this is another error level log
    ```
    <!--RP3End-->
 
