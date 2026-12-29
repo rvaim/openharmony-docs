@@ -74,7 +74,7 @@
 | [uint32_t OH_ArkUI_SwiperIndicator_GetSelectedColor(ArkUI_SwiperIndicator* indicator)](#oh_arkui_swiperindicator_getselectedcolor) | 获取被选中Swiper组件圆点导航指示器的颜色。 |
 | [int32_t OH_ArkUI_SwiperIndicator_SetMaxDisplayCount(ArkUI_SwiperIndicator* indicator, int32_t maxDisplayCount)](#oh_arkui_swiperindicator_setmaxdisplaycount) | 设置圆点导航指示器样式下，导航点显示个数的最大值。 |
 | [int32_t OH_ArkUI_SwiperIndicator_GetMaxDisplayCount(ArkUI_SwiperIndicator* indicator)](#oh_arkui_swiperindicator_getmaxdisplaycount) | 获取圆点导航指示器样式下，导航点显示个数的最大值。 |
-| [ArkUI_SwiperDigitIndicator *OH_ArkUI_SwiperDigitIndicator_Create()](#oh_arkui_swiperdigitindicator_create) | 创建Swiper组件的数字导航指示器。调用此方法后，必须在使用完毕后调用OH_ArkUI_SwiperDigitIndicator_Destroy销毁数字导航指示器对象指针以释放资源，避免内存泄漏。 |
+| [ArkUI_SwiperDigitIndicator *OH_ArkUI_SwiperDigitIndicator_Create()](#oh_arkui_swiperdigitindicator_create) | 创建Swiper组件的数字导航指示器。调用此方法后，必须在使用完毕后调用[OH_ArkUI_SwiperDigitIndicator_Destroy()](#oh_arkui_swiperdigitindicator_destroy)销毁数字导航指示器对象指针以释放资源，避免内存泄漏。 |
 | [void OH_ArkUI_SwiperDigitIndicator_Destroy(ArkUI_SwiperDigitIndicator* indicator)](#oh_arkui_swiperdigitindicator_destroy) | 销毁Swiper组件的数字导航指示器指针。 |
 | [void OH_ArkUI_SwiperDigitIndicator_SetStartPosition(ArkUI_SwiperDigitIndicator* indicator, float value)](#oh_arkui_swiperdigitindicator_setstartposition) | 设置数字导航指示器距离Swiper组件左边的距离，在从右至左显示的语言模式下，设置其距离Swiper组件右边的距离。 |
 | [float OH_ArkUI_SwiperDigitIndicator_GetStartPosition(ArkUI_SwiperDigitIndicator* indicator)](#oh_arkui_swiperdigitindicator_getstartposition) | 获取数字导航指示器距离Swiper组件左边的距离，在从右至左显示的语言模式下，获取其距离Swiper组件右边的距离。 |
@@ -818,7 +818,7 @@ ArkUI_SwiperDigitIndicator *OH_ArkUI_SwiperDigitIndicator_Create()
 
 **描述**
 
-创建Swiper组件的数字导航指示器。调用此方法后，必须在使用完毕后调用OH_ArkUI_SwiperDigitIndicator_Destroy销毁数字导航指示器对象指针以释放资源，避免内存泄漏。
+创建Swiper组件的数字导航指示器。调用此方法后，必须在使用完毕后调用[OH_ArkUI_SwiperDigitIndicator_Destroy()](#oh_arkui_swiperdigitindicator_destroy)销毁数字导航指示器对象指针以释放资源，避免内存泄漏。
 
 **起始版本：** 19
 

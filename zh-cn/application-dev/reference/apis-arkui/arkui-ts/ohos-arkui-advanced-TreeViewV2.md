@@ -241,7 +241,7 @@ getTreeListener(): TreeListenerV2
 
 ## TreeListenerV2
 
-树视图组件的监听器，用于监听树视图节点的变化。将此对象绑定至树视图组件后使用，同一个树视图监听器不可以控制多个树视图组件。该监听器提供两类事件注册方式：以on开头的方法（如onNodeClick）持续监听事件直至取消，以once开头的方法（如onceNodeClick）监听一次后自动销毁。使用完毕后，需在组件销毁时调用offNodeClick、offNodeAdd等方法取消监听，避免内存泄漏。
+树视图组件的监听器，用于监听树视图节点的变化。将此对象绑定至树视图组件后使用，同一个树视图监听器不可以控制多个树视图组件。该监听器提供两类事件注册方式：以on开头的方法（如onNodeClick()）持续监听事件直至取消，以once开头的方法（如onceNodeClick()）监听一次后自动销毁。使用完毕后，需在组件销毁时调用offNodeClick()、offNodeAdd()等方法取消监听，避免内存泄漏。
 
 ### onNodeClick
 
