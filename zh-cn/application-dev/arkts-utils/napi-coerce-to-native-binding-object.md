@@ -231,7 +231,7 @@ Native Transferable对象有两种模式：共享模式和转移模式。本示�
        // 加锁保护 isDetached_ 的读取，与 SetTransferDetached 的写入互斥
        bool isDetached = false;
        {
-           std::lock_guard<std::mutex> lock(obj->numberSetMutex_); // 需要std::mutex numberSetMutex_{};改为public
+           std::lock_guard<std::mutex> lock(obj->numberSetMutex_);
            isDetached = obj->isDetached_;
        }
        if (isDetached) {
@@ -427,7 +427,6 @@ Native Transferable对象有两种模式：共享模式和转移模式。本示�
    <!-- @[load_share](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/ApplicationMultithreadingDevelopment/PracticalCaseTransferable/entry/src/main/ets/pages/ShareCase.ets) -->  
    
    ``` TypeScript
-   // Index.ets
    import testNapi from 'libentry.so';
    import { taskpool } from '@kit.ArkTS';
    

@@ -1975,7 +1975,7 @@ Worker线程通过转移对象所有权的方式向宿主线程发送消息。
 
 ```ts
 // Index.ets
-import { worker } from '@kit.ArkTS';
+import { worker, MessageEvents } from '@kit.ArkTS';
 
 const workerInstance = new worker.Worker("entry/ets/workers/worker.ets");
 workerInstance.postMessage("hello world");

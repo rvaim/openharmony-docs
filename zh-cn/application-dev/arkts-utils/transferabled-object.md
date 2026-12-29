@@ -57,26 +57,29 @@ struct Index {
     const resourceMgr = this.uiContext?.getHostContext()?.resourceManager;
     // 此处的‘startIcon.png’需要开发者自行从resources/base/media下复制到工程中的resources/rawfile文件夹中，
     // 否则imageSource创建失败会导致后续无法正常执行（日志中会打印Failed to get RawFd）。
-    await resourceMgr?.getRawFd('startIcon.png').then(async rawFileDescriptor => {
-      await taskpool.execute(loadPixelMap, rawFileDescriptor).then(pixelMap => {
-        if (pixelMap) {
-          this.pixelMap = pixelMap as PixelMap;
-          this.message = 'success';
-          console.info('Succeeded in creating pixelMap.');
-          // 主线程释放pixelMap。由于子线程返回pixelMap时已调用setTransferDetached，所以此处能够立即释放pixelMap。
-          this.pixelMap.release();
-        } else {
-          this.message = 'failed';
-          console.error('Failed to create pixelMap.');
-        }
-      }).catch((e: BusinessError) => {
+    try {
+      const rawFileDescriptor = await resourceMgr?.getRawFd('startIcon.png');
+      if (rawFileDescriptor === undefined) {
         this.message = 'failed';
-        console.error(`taskpool execute loadPixelMap failed. Code: ${e.code}, message: ${e.message}`);
-      });
-    }).catch(() => {
+        console.error('Failed to get RawFd');
+        return;
+      }
+      let pixelMap = await taskpool.execute(loadPixelMap, rawFileDescriptor) as PixelMap | undefined;
+      if (pixelMap) {
+        this.pixelMap = pixelMap;
+        this.message = 'success';
+        console.info('Succeeded in creating pixelMap.');
+        // 主线程释放pixelMap。由于子线程返回pixelMap时已调用setTransferDetached，所以此处能够立即释放pixelMap。
+        this.pixelMap.release();
+      } else {
+        this.message = 'failed';
+        console.error('Failed to create pixelMap.');
+      }
+    } catch (e) {
       this.message = 'failed';
-      console.error(`Failed to get RawFd`);
-    });
+      let error = e as BusinessError;
+      console.error(`Failed to load image from thread. Code: ${error.code}, message: ${error.message}`);
+    }
   }
 
   build() {
@@ -99,7 +102,7 @@ struct Index {
 }
 ```
 
-<!-- @[example_pass_obj](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/ConcurrentThreadCommunication/CommunicationObjects/entry/src/main/ets/managers/pixelMapTest.ets) -->
+<!-- @[load_pixel_map_concurrent](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/ConcurrentThreadCommunication/CommunicationObjects/entry/src/main/ets/managers/pixelMapTest.ets) -->
 
 ``` TypeScript
 import { image } from '@kit.ImageKit';

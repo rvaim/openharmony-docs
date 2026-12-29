@@ -20,7 +20,7 @@ status: active
 
 1. 实现子线程需要执行的任务。
 
-   <!-- @[implement_child_thread_task](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/ConcurrentThreadCommunication/InterThreadCommunicationScenario/entry/src/main/ets/managers/IconItemSource.ets) -->
+   <!-- @[define_icon_item_source](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/ConcurrentThreadCommunication/InterThreadCommunicationScenario/entry/src/main/ets/managers/IconItemSource.ets) -->
    
    ``` TypeScript
    export class IconItemSource {
@@ -47,12 +47,12 @@ status: active
      for (let index = 0; index < count; index++) {
        const numStart: number = index * 6;
        // 此处循环使用6张图片资源
-       iconItemSourceList.push(new IconItemSource('$media:startIcon', `item${numStart + 1}`));
-       iconItemSourceList.push(new IconItemSource('$media:background', `item${numStart + 2}`));
-       iconItemSourceList.push(new IconItemSource('$media:foreground', `item${numStart + 3}`));
-       iconItemSourceList.push(new IconItemSource('$media:startIcon', `item${numStart + 4}`));
-       iconItemSourceList.push(new IconItemSource('$media:background', `item${numStart + 5}`));
-       iconItemSourceList.push(new IconItemSource('$media:foreground', `item${numStart + 6}`));
+       iconItemSourceList.push(new IconItemSource($r('app.media.startIcon'), `item${numStart + 1}`));
+       iconItemSourceList.push(new IconItemSource($r('app.media.background'), `item${numStart + 2}`));
+       iconItemSourceList.push(new IconItemSource($r('app.media.foreground'), `item${numStart + 3}`));
+       iconItemSourceList.push(new IconItemSource($r('app.media.startIcon'), `item${numStart + 4}`));
+       iconItemSourceList.push(new IconItemSource($r('app.media.background'), `item${numStart + 5}`));
+       iconItemSourceList.push(new IconItemSource($r('app.media.foreground'), `item${numStart + 6}`));
      }
      return iconItemSourceList;
    }
@@ -64,6 +64,7 @@ status: active
    
    ``` TypeScript
    import { taskpool } from '@kit.ArkTS';
+   import { BusinessError } from '@kit.BasicServicesKit';
    import { IconItemSource } from './IconItemSource';
    import { loadPicture } from './IndependentTask';
    
@@ -87,8 +88,8 @@ status: active
                  // loadPicture方法的执行结果
                  iconItemSourceList = res as IconItemSource[];
                  this.message = 'success';
-               }).catch(() => {
-                 console.error(`Failed to execute taskpool.`);
+               }).catch((e: BusinessError) => {
+                 console.error(`Failed to execute taskpool, code: ${e.code}, message: ${e.message}`);
                  this.message = 'fail';
                })
              })
