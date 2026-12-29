@@ -162,7 +162,7 @@ status: active
    使用[getGlyphPositionAtCoordinate()](../reference/apis-arkgraphics2d/js-apis-graphics-text.md#getglyphpositionatcoordinate)获取与给定坐标最接近的字形位置。返回的PositionWithAffinity包含字形位置索引和亲和度信息。
 
    <!-- @[ts_text_metrics_get_glyph_position](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/TextMetrics/entry/src/main/ets/pages/Index.ets) -->
-
+   
    ``` TypeScript
    // case7: 根据坐标获取字形位置
    let glyphPos: text.PositionWithAffinity = paragraph.getGlyphPositionAtCoordinate(100, 50);
