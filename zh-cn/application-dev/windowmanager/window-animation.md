@@ -200,7 +200,9 @@
 
 从API版本20开始，支持在启动同一应用内的其他UIAbility组件时设置淡入淡出动效。
 
-调用[startAbility()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#startability-2)接口时，可通过[StartOptions](../reference/apis-ability-kit/js-apis-app-ability-startOptions.md)中的[windowCreateParams](../reference/apis-arkui/arkts-apis-window-i.md#windowcreateparams20)配置窗口启动动画。目前仅支持淡入淡出动效[FADE_IN_OUT](../reference/apis-arkui/arkts-apis-window-e.md#animationtype20)。
+在使用[startAbility()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#startability-2)接口拉起同一应用内其他UIAbility组件时，可以通过[StartOptions](../reference/apis-ability-kit/js-apis-app-ability-startOptions.md)中[WindowCreateParams](../reference/apis-arkui/arkts-apis-window-i.md#windowcreateparams20)配置窗口的启动动画。
+
+目前支持将窗口启动动画配置为淡入淡出动效[FADE_IN_OUT](../reference/apis-arkui/arkts-apis-window-e.md#animationtype20)。
 
 示例代码如下：
 
@@ -267,7 +269,7 @@ struct Index {
 
 从API版本20开始，支持在[自由窗口](window-terminology.md#freeform-window自由窗口)状态下设置主窗口销毁时的转场动画。
 
-应用可调用[getWindowTransitionAnimation()](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowtransitionanimation20)接口获取主窗口的转场动画配置。如果当前配置不满足业务需求，可调用[setWindowTransitionAnimation()](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowtransitionanimation20)接口进行调整。目前仅支持配置窗口销毁时的转场动画。
+在[自由窗口](window-terminology.md#freeform-window自由窗口)状态下，应用使用[getWindowTransitionAnimation()](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowtransitionanimation20)获取主窗口转场的动画配置，当前转场动画配置不符合业务诉求时，可以使用[setWindowTransitionAnimation()](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowtransitionanimation20)接口配置窗口转场时的动画，当前仅支持配置窗口销毁时的转场动画。
 
 示例代码如下：
 
