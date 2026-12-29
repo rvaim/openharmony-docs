@@ -12,7 +12,7 @@ status: active
 <!--Owner: @tom_guo-->
 <!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 乐器数字接口（Musical Instrument Digital Interface）是一种用于电子乐器、计算机和其他设备之间进行通信的国际标准协议。同时定义了音符、控制信号等音乐数据的传输方式，广泛应用于音乐制作、舞台演出和游戏开发等领域。
 

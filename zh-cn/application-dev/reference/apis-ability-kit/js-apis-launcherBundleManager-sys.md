@@ -29,6 +29,10 @@ getLauncherAbilityInfo(bundleName: string, userId: number, callback: AsyncCallba
 
 **需要权限：** ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
 
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+
 **系统接口：** 此接口为系统接口。
 
 **系统能力：** SystemCapability.BundleManager.BundleFramework.Launcher
@@ -83,6 +87,10 @@ getLauncherAbilityInfo(bundleName: string, userId: number) : Promise\<Array\<Lau
 查询指定bundleName及用户的[LauncherAbilityInfo](js-apis-bundleManager-launcherAbilityInfo.md)。使用Promise异步回调。
 
 **需要权限：** ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
+
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
 
 **系统接口：** 此接口为系统接口。
 
@@ -142,6 +150,10 @@ getAllLauncherAbilityInfo(userId: number, callback: AsyncCallback\<Array\<Launch
 
 **需要权限：** ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
 
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+
 **系统接口：** 此接口为系统接口。
 
 **系统能力：** SystemCapability.BundleManager.BundleFramework.Launcher
@@ -193,6 +205,10 @@ getAllLauncherAbilityInfo(userId: number) : Promise\<Array\<LauncherAbilityInfo\
 查询指定用户下所有应用的[LauncherAbilityInfo](js-apis-bundleManager-launcherAbilityInfo.md)。使用Promise异步回调。
 
 **需要权限：** ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
+
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
 
 **系统接口：** 此接口为系统接口。
 
@@ -421,6 +437,10 @@ getShortcutInfoSync(bundleName: string, userId: number) : Array\<ShortcutInfo\>
 获取调用方自身的信息时不需要权限。
 
 **需要权限：** ohos.permission.GET_BUNDLE_INFO_PRIVILEGED or ohos.permission.GET_BUNDLE_INFO
+
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
 
 **系统接口：** 此接口为系统接口。
 

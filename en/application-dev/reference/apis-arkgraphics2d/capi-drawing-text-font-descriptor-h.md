@@ -488,7 +488,7 @@ Obtains the font descriptor attribute of the bool type.
 | -- | -- |
 | const [OH_Drawing_FontFullDescriptor](capi-drawing-oh-drawing-fontfulldescriptor.md)* descriptor | Pointer to the font descriptor object [OH_Drawing_FontFullDescriptor](capi-drawing-oh-drawing-fontfulldescriptor.md).|
 | [OH_Drawing_FontFullDescriptorAttributeId](capi-drawing-text-font-descriptor-h.md#oh_drawing_fontfulldescriptorattributeid) id | Font descriptor attribute ID. You can obtain the font descriptor attribute from [OH_Drawing_FontFullDescriptorAttributeId](capi-drawing-text-font-descriptor-h.md#oh_drawing_fontfulldescriptorattributeid).|
-| bool* value | Pointer to the bool attribute It is used as an output parameter.|
+| bool* value | Pointer to the bool attribute. It is used as an output parameter.|
 
 **Returns**
 

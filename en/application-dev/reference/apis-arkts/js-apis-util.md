@@ -636,7 +636,7 @@ Provides APIs that support Aspect Oriented Programming (AOP). These APIs can be 
 
 static addBefore(targetClass: Object, methodName: string, isStatic: boolean, before: Function): void
 
-Inserts a function before a method of a class object. The inserted function is executed in prior to the original method of the class object.
+Inserts a function before a method of a class object. The inserted function is executed prior to the original method of the class object.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -824,7 +824,7 @@ Replaces a method of a class object with another function. After the replacement
 | targetClass  | Object   | Yes  | Target class object.                   |
 | methodName   | string   | Yes  | Name of the method. Read-only methods are not supported.                 |
 | isStatic     | boolean  | Yes  | Whether the method is a static method. The value **true** means a static method, and **false** means an instance method.      |
-| instead      | Function | Yes  | Function to be used replacement. If the function carries parameters, then the first parameter is the **this** object, which is the target class object (specified by **targetClass**) if **isStatic** is **true** or the instance object of the method if **isStatic** is **false**; other parameters are the parameters carried in the original method. If the function does not carry any parameter, no processing is performed.  |
+| instead      | Function | Yes  | Function to be used for replacement. If the function carries parameters, then the first parameter is the **this** object, which is the target class object (specified by **targetClass**) if **isStatic** is **true** or the instance object of the method if **isStatic** is **false**; other parameters are the parameters carried in the original method. If the function does not carry any parameter, no processing is performed.  |
 
 **Error codes**
 
@@ -1138,7 +1138,7 @@ console.info("retStr = " + retStr);
 
 ## EncodeIntoUint8ArrayInfo<sup>11+</sup>
 
-Encrypted information, including the number of read characters and the number of written bytes.
+Encoded information, including the number of read characters and the number of written bytes.
 
 ### Properties
 
@@ -1376,7 +1376,7 @@ console.info("uint8 = " + uint8);
 
 encode(input?: string): Uint8Array
 
-Encodes the input content in to a Uint8Array object.
+Encodes the input content into a Uint8Array object.
 
 > **NOTE**
 >
@@ -1941,7 +1941,7 @@ Obtains the greatest common divisor of two specified integers.
 
 ## LRUCache<sup>9+</sup>
 
-Provides APIs to discard the least recently used data to make rooms for new elements when the cache is full. This class uses the Least Recently Used (LRU) algorithm, which believes that the recently used data may be accessed again in the near future and the least accessed data is the least valuable data and should be removed from the cache.
+Provides APIs to discard the least recently used data to make room for new elements when the cache is full. This class uses the Least Recently Used (LRU) algorithm, which believes that the recently used data may be accessed again in the near future and the least accessed data is the least valuable data and should be removed from the cache.
 
 ### Properties
 

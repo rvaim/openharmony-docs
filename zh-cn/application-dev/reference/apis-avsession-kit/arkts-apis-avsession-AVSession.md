@@ -4,7 +4,7 @@
 <!--Owner: @gcw_7KSyM10J; @devil_red-->
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 应用调用[avSession.createAVSession](arkts-apis-avsession-f.md#avsessioncreateavsession10)创建会话。会话创建成功后，应用可获得会话实例，并通过该实例获取会话ID、设置元数据和播放状态等信息。
 

@@ -364,7 +364,7 @@ struct Index {
 
 stopVpnExtensionAbility(want: Want): Promise\<void>
 
-停止同一应用程序中的服务。使用Promise异步回调。
+停止VPN扩展能力。使用Promise异步回调。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 

@@ -2054,3 +2054,23 @@ screenId对应的屏幕不存在或已断开连接。
 
 1. 通过[getAllDisplays()](../apis-arkui/js-apis-display.md#displaygetalldisplays9)获取当前有效的屏幕ID。
 2. 使用有效的扩展屏ID重试。
+
+## 9201090 指定的USB设备不存在
+
+**错误信息**
+
+The specified USB device does not exist.
+
+**错误描述**
+
+设置USB设备状态时，传入的busNum和devAddress所标识的USB设备当前不存在，会产生此错误码。
+
+**可能原因**
+
+1. 传入的busNum或devAddress有误。
+2. 目标USB设备已拔出或未连接。
+
+**处理步骤**
+
+1. 通过[usbManager.getUsbDeviceInfos](./js-apis-enterprise-usbManager.md#usbmanagergetusbdeviceinfos)查询当前已连接的USB设备，或在[EnterpriseAdminExtensionAbility.onUsbDeviceAdded](./js-apis-EnterpriseAdminExtensionAbility.md#onusbdeviceadded)回调中获取新插入设备的信息，确认busNum和devAddress。
+2. 确认目标USB设备已连接后，使用正确的busNum和devAddress重试。

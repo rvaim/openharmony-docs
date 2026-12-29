@@ -773,7 +773,7 @@ Creates an effect object based on the effect parameters. This API uses a promise
 
 | Type| Description|
 | ---- | ---- |
-| Promise\<[Effect](./js-apis-inner-scene-resources.md#effect21)> | Promise used to return the Environment object created.|
+| Promise\<[Effect](./js-apis-inner-scene-resources.md#effect21)> | Promise used to return the Effect object created.|
 
 **Example**
 

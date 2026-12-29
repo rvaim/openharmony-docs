@@ -6,9 +6,10 @@
 <!--Designer: @KejiePeng; @wanyanglan-->
 <!--Tester: @LiTongguan2026; @nobuggers; @yhl0101-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=ba1b6704bf7552d9b6a8a06ca0cf38b43a773032 translatedAt=2026-11-03T04:30:46.252Z pushedAt=2026-11-03T04:30:46.252Z nl=1 -->
+<!-- md-trans-meta sourceCommit=8330a2d0c169bb12f8a99446afdee4ae7aa8bae4 translatedAt=2026-12-29T01:56:40.595Z nl=1 -->
 
 - [About This Kit](arkgraphics2D-introduction.md)
+- [ArkGraphics 2D Kit Samples](arkgraphics-2d-kit-samples.md)
 - Using Variable Frame Rates<!--displaysync-->
   - [Introduction to Variable Frame Rates](displaysync-overview.md)
   - [Requesting Frame Rates for Animations](displaysync-animation.md)
@@ -61,6 +62,7 @@
     - [Drawing and Displaying Custom Text (C/C++)](text-custom-c.md)
   - [Text Development FAQs](text-faqs.md)
 - Offline Image Processing<!--offline-image-processing-->
+  - [Adding Image Effects (ArkTS)](effectkit-filter-arkts.md)
   - [Adding Image Effects (C/C++)](effectkit-filter-c.md)
 - [NativeVSync Development (C/C++)](native-vsync-guidelines.md)
 - Graphics Buffer<!--native-surface-->

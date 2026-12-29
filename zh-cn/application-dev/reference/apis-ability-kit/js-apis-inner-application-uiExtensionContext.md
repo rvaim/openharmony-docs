@@ -62,7 +62,7 @@ startAbility(want: Want, callback: AsyncCallback&lt;void&gt;): void
 | 16000012 | The application is controlled.        |
 | 16000013 | The application is controlled by EDM.       |
 | 16000018 | Redirection to a third-party application is not allowed in API version greater than 11. <br>适用版本：12+ |
-| 16000019 | No matching ability is found. <br>适用版本：12+ |
+| 16000019 | No matching ability is found. Check whether the target application is installed and whether the Want parameters or App Linking domain/path match the target ability's skills. <br>适用版本：12+ |
 | 16000050 | Internal error. |
 | 16000053 | The ability is not on the top of the UI. |
 | 16000055 | Installation-free timed out. |
@@ -151,7 +151,7 @@ startAbility(want: Want, options: StartOptions, callback: AsyncCallback&lt;void&
 | 16000012 | The application is controlled.        |
 | 16000013 | The application is controlled by EDM.       |
 | 16000018 | Redirection to a third-party application is not allowed in API version greater than 11. <br>适用版本：12+ |
-| 16000019 | No matching ability is found. <br>适用版本：12+ |
+| 16000019 | No matching ability is found. Check whether the target application is installed and whether the Want parameters or App Linking domain/path match the target ability's skills. <br>适用版本：12+ |
 | 16000050 | Internal error. |
 | 16000053 | The ability is not on the top of the UI. |
 | 16000055 | Installation-free timed out. |
@@ -250,7 +250,7 @@ startAbility(want: Want, options?: StartOptions): Promise&lt;void&gt;
 | 16000012 | The application is controlled.        |
 | 16000013 | The application is controlled by EDM.       |
 | 16000018 | Redirection to a third-party application is not allowed in API version greater than 11. <br>适用版本：12+ |
-| 16000019 | No matching ability is found. <br>适用版本：12+ |
+| 16000019 | No matching ability is found. Check whether the target application is installed and whether the Want parameters or App Linking domain/path match the target ability's skills. <br>适用版本：12+ |
 | 16000050 | Internal error. |
 | 16000053 | The ability is not on the top of the UI. |
 | 16000055 | Installation-free timed out. |
@@ -345,7 +345,7 @@ startAbilityForResult(want: Want, callback: AsyncCallback&lt;AbilityResult&gt;):
 | 16000012 | The application is controlled.        |
 | 16000013 | The application is controlled by EDM.       |
 | 16000018 | Redirection to a third-party application is not allowed in API version greater than 11. <br>适用版本：12+ |
-| 16000019 | No matching ability is found. <br>适用版本：12+ |
+| 16000019 | No matching ability is found. Check whether the target application is installed and whether the Want parameters or App Linking domain/path match the target ability's skills. <br>适用版本：12+ |
 | 16000050 | Internal error. |
 | 16000053 | The ability is not on the top of the UI. |
 | 16000055 | Installation-free timed out. |
@@ -436,7 +436,7 @@ startAbilityForResult(want: Want, options: StartOptions, callback: AsyncCallback
 | 16000012 | The application is controlled.        |
 | 16000013 | The application is controlled by EDM.       |
 | 16000018 | Redirection to a third-party application is not allowed in API version greater than 11. <br>适用版本：12+ |
-| 16000019 | No matching ability is found. <br>适用版本：12+ |
+| 16000019 | No matching ability is found. Check whether the target application is installed and whether the Want parameters or App Linking domain/path match the target ability's skills. <br>适用版本：12+ |
 | 16000050 | Internal error. |
 | 16000053 | The ability is not on the top of the UI. |
 | 16000055 | Installation-free timed out. |
@@ -539,7 +539,7 @@ startAbilityForResult(want: Want, options?: StartOptions): Promise&lt;AbilityRes
 | 16000012 | The application is controlled.        |
 | 16000013 | The application is controlled by EDM.       |
 | 16000018 | Redirection to a third-party application is not allowed in API version greater than 11. <br>适用版本：12+ |
-| 16000019 | No matching ability is found. <br>适用版本：12+ |
+| 16000019 | No matching ability is found. Check whether the target application is installed and whether the Want parameters or App Linking domain/path match the target ability's skills. <br>适用版本：12+ |
 | 16000050 | Internal error. |
 | 16000053 | The ability is not on the top of the UI. |
 | 16000055 | Installation-free timed out. |
@@ -1076,17 +1076,17 @@ export default class ShareExtAbility extends ShareExtensionAbility {
       this.context.reportDrawnCompleted((err) => {
         if (err.code) {
           // 处理业务逻辑错误
-          console.error(`reportDrawnCompleted failed, code is ${err.code}, message is ${err.message}`);
+          console.error(TAG, `reportDrawnCompleted failed, code is ${err.code}, message is ${err.message}`);
           return;
         }
         // 执行正常业务
-        console.info('reportDrawnCompleted succeed');
+        console.info(TAG, 'reportDrawnCompleted succeed');
       });
     } catch (err) {
       // 捕获同步的参数错误
       let code = (err as BusinessError).code;
       let message = (err as BusinessError).message;
-      console.error(`reportDrawnCompleted failed, code is ${code}, message is ${message}`);
+      console.error(TAG, `reportDrawnCompleted failed, code is ${code}, message is ${message}`);
     }
   }
 }
@@ -1228,7 +1228,7 @@ openLink(link: string, options?: OpenLinkOptions, callback?: AsyncCallback&lt;Ab
 | 16000011 | The context does not exist.        |
 | 16000012 | The application is controlled.        |
 | 16000013 | The application is controlled by EDM.       |
-| 16000019 | No matching ability is found. |
+| 16000019 | No matching ability is found. Check whether the target application is installed and whether the Want parameters or App Linking domain/path match the target ability's skills. |
 | 16000069 | The extension cannot start the third party application. |
 | 16200001 | The caller has been released. |
 | 16000053 | The ability is not on the top of the UI. |
@@ -1345,7 +1345,7 @@ startUIServiceExtensionAbility(want: Want): Promise&lt;void&gt;
 | 16000011 | The context does not exist.                                                                                 |
 | 16000012 | The application is controlled.                                                                              |
 | 16000013 | The application is controlled by EDM.                                                                       |
-| 16000019 | No matching ability is found.                                                                               |
+| 16000019 | No matching ability is found. Check whether the target application is installed and whether the Want parameters or App Linking domain/path match the target ability's skills.                                                                               |
 | 16000050 | Internal error.                                                                                             |
 | 16200001 | The caller has been released.                                                                               |
 

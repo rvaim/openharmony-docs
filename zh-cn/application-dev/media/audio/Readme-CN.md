@@ -4,7 +4,7 @@
 <!--Owner: @boxwall-->
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 - [Audio Kit简介](audio-kit-intro.md)
 - [Audio Kit指南配套示例代码](audio-kit-samples.md)

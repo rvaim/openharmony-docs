@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 分段式拍照是相机的重要功能之一，即应用下发拍照任务后，系统将分多阶段上报不同质量的图片。
 
@@ -22,6 +22,7 @@
 > 
 > - 分段式拍照能力由**设备**和**模式**决定，不同的设备支持的模式各异，对应分段式能力也有所差异，因此应用在切换设备或模式后分段式能力可能会发生变化。
 > - 应用无需主动使能分段式拍照能力，相机框架会在配流期间判断设备和模式是否支持分段式，如果支持会使能该功能。
+> - 相机拍照功能必须创建预览和拍照两路输出流。
 
 在开发相机应用时，需要先[申请相关权限](camera-preparation.md)。
 
@@ -54,18 +55,14 @@
    <!-- @[camera_getSupportedSceneMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
    
    ``` TypeScript
-   getSupportedSceneMode(cameraDevice: camera.CameraDevice,
-     cameraManager: camera.CameraManager): camera.SceneMode[] {
-     // 获取相机设备支持的模式列表。
-     let sceneModeArray: camera.SceneMode[] = cameraManager.getSupportedSceneModes(cameraDevice);
-     if (sceneModeArray != undefined && sceneModeArray.length > 0) {
-       for (let index = 0; index < sceneModeArray.length; index++) {
-         console.info(`Camera SceneMode : ${sceneModeArray[index]}`);
-       }
-       return sceneModeArray;
-     } else {
-       console.error(`getSupportedSceneModes error`);
-       return [];
+   isCaptureModeSupported(cameraManager: camera.CameraManager, cameraDevice: camera.CameraDevice): boolean {
+     try {
+       let modeArray = cameraManager.getSupportedSceneModes(cameraDevice);
+       return modeArray.includes(camera.SceneMode.NORMAL_PHOTO);
+     } catch (error) {
+       let err = error as BusinessError;
+       console.error(`failed to getSupportedSceneModes, err code: ${err.code}`);
+       return false;
      }
    }
    ```

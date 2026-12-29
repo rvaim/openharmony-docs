@@ -31,7 +31,7 @@ MindSpore Lite AI模型部署流程是：
 >
 > - 模型中有transpose与convolution[算子融合](mindspore-lite-term.md#operator-fusion算子融合)，需要通过源码编译方式获取。否则可能会发生类似警告：node infer shape failed, node is Default/Conv2DFusion-xxx。
 >
-> - 当指定[NPU](mindspore-lite-term.md#npu)后端进行推理时，需要自定义[关闭clip算子融合](#关闭指定算子融合)，模型转换工具需要通过源码编译方式获取。否则可能会发生类似报错：BuildKirinNPUModel# Create full model kernel failed。
+> - 当指定[NPU](mindspore-lite-term.md#npu神经网络处理器)后端进行推理时，需要自定义[关闭clip算子融合](#关闭指定算子融合)，模型转换工具需要通过源码编译方式获取。否则可能会发生类似报错：BuildKirinNPUModel# Create full model kernel failed。
 
 1. 编译环境要求如下：
 

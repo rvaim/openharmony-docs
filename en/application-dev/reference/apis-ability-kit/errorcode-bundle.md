@@ -285,7 +285,7 @@ Insufficient system space.
 
 Confirm whether the system has sufficient space.
 
-## 17700017 Bundle Installation Failure Because the Version to Install is Too Earlier
+## 17700017 Bundle Installation Failure Because the Version to Install is Too Early
 
 **Error Message**
 
@@ -674,7 +674,7 @@ When a version of a shared library is uninstalled, the specified version of the 
 **Possible Causes**
 
 1. The version specified during the uninstall is the latest version of the shared library, and the shared library is depended on by other applications.
-2. No version is not specified during the uninstall, meaning that all versions of the shared library will be uninstalled, and the shared library is depended on by other applications.
+2. No version is specified during the uninstall, meaning that all versions of the shared library will be uninstalled, and the shared library is depended on by other applications.
 
 **Procedure**
 
@@ -732,7 +732,7 @@ During application uninstallation, the bundle name passed in is that of a shared
 **Possible Causes**
 
 1. When [Bundle Manager](../../tools/bm-tool.md) is used to uninstall an application, the **-n** parameter is set to the bundle name of an inter-application shared library.
-2. hen the [uninstall](../apis-ability-kit/js-apis-installer-sys.md#bundleinstalleruninstall) API is called to uninstall a bundle, the **bundleName** parameter is set to the bundle name of an inter-bundle shared library.
+2. When the [uninstall](../apis-ability-kit/js-apis-installer-sys.md#bundleinstalleruninstall) API is called to uninstall a bundle, the **bundleName** parameter is set to the bundle name of an inter-application shared library.
 
 **Procedure**
 
@@ -1112,7 +1112,7 @@ When an API related to application clone is called, the specified application cl
 3. Check whether createAppClone is called and whether the application clone at this index already exists. <!--DelEnd-->
 
 <!--Del-->
-## 17700062 Failed to Uninstall an Application Configured with an Uninstallation Disposed Rule
+## 17700062 Failed to Uninstall an Application Configured with an Uninstallation Disposal Rule
 
 **Error Message**
 
@@ -1436,7 +1436,7 @@ The user completes identity authentication within the waiting time.
 
 **Error Message**
 
-There are inaccessible path in the source paths.
+There are inaccessible paths in the source paths.
 
 **Description**
 

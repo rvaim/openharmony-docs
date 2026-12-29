@@ -22,9 +22,9 @@ API接口使用说明，包括参数使用限制和具体取值范围。请参�
 
 > **说明**
 >
-> addWatcher接口涉及I/O操作。在对性能敏感的业务场景中，开发者应根据实际需要确定该接口是在主线程还是在子线程中调用。
+> addWatcher()接口涉及I/O操作。在对性能敏感的业务场景中，开发者应根据实际需要确定该接口是在主线程还是在子线程中调用。
 >
-> 如果选择在子线程中调用addWatcher，需要确保该子线程在整个接口使用周期内不会被销毁，以免影响接口的正常工作。
+> 如果选择在子线程中调用addWatcher()，需要确保该子线程在整个接口使用周期内不会被销毁，以免影响接口的正常工作。
 >
 > 可参考[多线程并发概述](../arkts-utils/multi-thread-concurrency-overview.md)，以实现在子线程中调用接口。
 
@@ -37,7 +37,7 @@ API接口使用说明，包括参数使用限制和具体取值范围。请参�
 
 > **说明**
 >
-> write接口涉及I/O操作，执行时间通常在毫秒级别。因此，开发者应根据实际业务需求，确定该接口是在主线程还是在子线程中调用。
+> write()接口涉及I/O操作，执行时间通常在毫秒级别。因此，开发者应根据实际业务需求，确定该接口是在主线程还是在子线程中调用。
 >
 > 可参考[多线程并发概述](../arkts-utils/multi-thread-concurrency-overview.md)，以实现在子线程中调用接口。
 
@@ -53,9 +53,9 @@ API接口使用说明，包括参数使用限制和具体取值范围。请参�
    import { hiAppEvent, hilog } from '@kit.PerformanceAnalysisKit';
    ```
 
-2. 编辑工程中的“entry > src > main > ets  > entryability > EntryAbility.ets” 文件，在onCreate函数中添加对崩溃事件、按钮点击事件的订阅。
+2. 编辑工程中的“entry > src > main > ets  > entryability > EntryAbility.ets” 文件，在onCreate()函数中添加对崩溃事件、按钮点击事件的订阅。
 
-   订阅崩溃事件，采用OnReceive类型观察者的订阅方式，观察者接收到事件后会立即触发OnReceive()回调。编辑“EntryAbility.ets”文件，定义OnReceive类型观察者相关方法：
+   订阅崩溃事件，采用OnReceive类型观察者的订阅方式，观察者接收到事件后会立即触发OnReceive回调。编辑“EntryAbility.ets”文件，定义OnReceive类型观察者相关方法：
 
    <!-- @[AppEvent_Crash_ArkTS_Add_Watcher](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/entryability/EntryAbility.ets) -->    
    
@@ -89,7 +89,7 @@ API接口使用说明，包括参数使用限制和具体取值范围。请参�
    });
    ```
 
-   订阅按钮点击事件，采用OnTrigger类型观察者的订阅方式。需满足triggerCondition设置的条件，才能触发OnTrigger()回调。编辑“EntryAbility.ets”文件，定义OnTrigger类型观察者相关方法：
+   订阅按钮点击事件，采用OnTrigger类型观察者的订阅方式。需满足triggerCondition设置的条件，才能触发OnTrigger回调。编辑“EntryAbility.ets”文件，定义OnTrigger类型观察者相关方法：
 
    <!-- @[AppEvent_Click_ArkTS_Add_Watcher](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/entryability/EntryAbility.ets) -->    
    

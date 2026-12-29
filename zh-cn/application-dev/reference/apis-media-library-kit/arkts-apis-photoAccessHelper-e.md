@@ -4,7 +4,7 @@
 <!--Owner: @zhaochang14-->
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 > **说明：**
 >
@@ -329,9 +329,9 @@ async function example() {
 
 | 名称  |  值 |  说明 |
 | ----- | ---- | ---- |
-| TEXT_DONE<sup>14+</sup> |  0 |  显示“完成”。不填写时默认显示此文本。 |
-| TEXT_SEND<sup>14+</sup>    |  1 |  显示“发送”。 |
-| TEXT_ADD<sup>14+</sup> |  2 |  显示“添加”。  |
+| TEXT_DONE |  0 |  显示“完成”。不填写时默认显示此文本。 |
+| TEXT_SEND    |  1 |  显示“发送”。 |
+| TEXT_ADD |  2 |  显示“添加”。  |
 
 ## NotifyChangeType<sup>20+</sup>
 

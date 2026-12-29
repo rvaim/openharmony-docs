@@ -720,7 +720,7 @@ off(type: 'freeze', observer?: FreezeObserver): void
 
 仅在主线程中使用。使用线程出错时，将抛出错误码，因此建议使用try-catch逻辑进行处理。
 
-如果传入的回调与通过on方法注册回调不一致，将抛出16300004错误码，因此建议使用try-catch逻辑进行处理。
+如果传入的回调与通过on方法注册的回调不一致，将抛出16300004错误码，因此建议使用try-catch逻辑进行处理。
 
 配对调用：与[errorManager.on('freeze')](#errormanageronfreeze18)方法配合使用。
 

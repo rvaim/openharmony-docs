@@ -36,7 +36,7 @@ lacks mandatory '.each' attribute function, i.e. has no default item builder. Ap
 
 **错误描述**
 
-缺少[each](./arkui-ts/ts-rendering-control-repeat.md#each)属性。
+缺少[each()](./arkui-ts/ts-rendering-control-repeat.md#each)属性。
 
 **可能原因**
 

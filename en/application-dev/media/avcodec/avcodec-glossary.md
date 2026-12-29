@@ -13,7 +13,7 @@ status: active
 <!--Owner: @rchdlee; @mr-chencxy-->
 <!--Designer: @dpy2650-->
 <!--Tester: @cyakee; @baotianhao-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=2ad293edae36fdd9e0da20f8f6b6d2798fbf3d07 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
 
 ## A

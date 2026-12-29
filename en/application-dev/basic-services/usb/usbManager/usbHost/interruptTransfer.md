@@ -313,7 +313,7 @@ Connect a host to a device and use the **usbSubmitTransfer** API to transfer dat
    ```
 
 
-7. Cancel the data transfer, releases the interface, and closes the USB device pipe.
+7. Cancel the data transfer, release the interface, and close the USB device pipe.
 
    <!-- @[interruptTransfer_release](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/USB/USBManagerSample/entry/src/main/ets/pages/Index.ets) --> 
    

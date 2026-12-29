@@ -3254,7 +3254,7 @@ Stops an [AppServiceExtensionAbility](js-apis-app-ability-appServiceExtensionAbi
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
-| want | [Want](js-apis-app-ability-want.md) | Yes| Want information for stoping the [AppServiceExtensionAbility](js-apis-app-ability-appServiceExtensionAbility.md).|
+| want | [Want](js-apis-app-ability-want.md) | Yes| Want information for stopping the [AppServiceExtensionAbility](js-apis-app-ability-appServiceExtensionAbility.md).|
 
 **Return value**
 

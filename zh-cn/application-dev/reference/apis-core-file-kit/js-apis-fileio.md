@@ -2291,7 +2291,7 @@ mkdtemp(prefix: string): Promise&lt;string&gt;
 
   | 参数名    | 类型     | 必填   | 说明                          |
   | ------ | ------ | ---- | --------------------------- |
-  | prefix | string | 是    | 用随机产生的字符串替换以“XXXXXX”结尾目录路径。 |
+  | prefix | string | 是    | 用随机产生的字符串替换以“XXXXXX”结尾的目录路径。 |
 
 **返回值：**
 
@@ -2327,7 +2327,7 @@ mkdtemp(prefix: string, callback: AsyncCallback&lt;string&gt;): void
 
   | 参数名      | 类型                          | 必填   | 说明                          |
   | -------- | --------------------------- | ---- | --------------------------- |
-  | prefix   | string                      | 是    | 用随机产生的字符串替换以“XXXXXX”结尾目录路径。 |
+  | prefix   | string                      | 是    | 用随机产生的字符串替换以“XXXXXX”结尾的目录路径。 |
   | callback | AsyncCallback&lt;string&gt; | 是    | 异步创建临时目录之后的回调。              |
 
 **示例：**
@@ -2356,7 +2356,7 @@ mkdtempSync(prefix: string): string
 
   | 参数名    | 类型     | 必填   | 说明                          |
   | ------ | ------ | ---- | --------------------------- |
-  | prefix | string | 是    | 用随机产生的字符串替换以“XXXXXX”结尾目录路径。 |
+  | prefix | string | 是    | 用随机产生的字符串替换以“XXXXXX”结尾的目录路径。 |
 
 **返回值：**
 
@@ -2927,7 +2927,7 @@ createWatcher(filename: string, events: number, callback: AsyncCallback&lt;numbe
   ```
 
 
-## Readout
+## ReadOut
 
 仅用于read方法，获取文件的读取结果。
 

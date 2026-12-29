@@ -1,7 +1,7 @@
 # 沉浸光感典型场景
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @tsj_20201-->
+<!--Owner: @hehongyang3-->
 <!--Designer: @zhanghaibo0-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
@@ -21,7 +21,7 @@
    ```TypeScript
    @Entry
    @ComponentV2
-   struct BestPractise {
+   struct BestPractice {
      @Local currentTab: number = 0
      exploreStack: NavPathStack = new NavPathStack()
      gameStack: NavPathStack = new NavPathStack()

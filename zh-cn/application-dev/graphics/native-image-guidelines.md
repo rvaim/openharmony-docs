@@ -174,12 +174,12 @@ libnative_buffer.so
     
     bool ImageRender::CompileAndLinkShaders()
     {
-        GLuint vertexShader = CompileShader(GL_VERTEX_SHADER, g_vertexShaderSource);
+        GLuint vertexShader = CompileShader(GL_VERTEX_SHADER, VERTEX_SHADER_SOURCE);
         if (vertexShader == 0) {
             return false;
         }
     
-        GLuint fragmentShader = CompileShader(GL_FRAGMENT_SHADER, g_fragmentShaderSource);
+        GLuint fragmentShader = CompileShader(GL_FRAGMENT_SHADER, FRAGMENT_SHADER_SOURCE);
         if (fragmentShader == 0) {
             glDeleteShader(vertexShader);
             return false;

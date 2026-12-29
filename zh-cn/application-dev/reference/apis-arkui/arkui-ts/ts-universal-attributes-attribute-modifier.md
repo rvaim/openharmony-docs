@@ -267,120 +267,15 @@ applyHoveredAttribute?(instance: T): void
 **属性支持范围：**
 
 1. 不支持入参或者返回值为[CustomBuilder](ts-types.md#custombuilder8)的属性。
-2. 不支持入参为[modifier](../../../ui/arkts-user-defined-modifier.md)类型的属性，具体为以下属性方法：[attributeModifier](#attributemodifier)、[drawModifier](./ts-universal-attributes-draw-modifier.md#drawmodifier)和[gestureModifier](./ts-universal-attributes-gesture-modifier.md#gesturemodifier)。
-3. 不支持[animation](./ts-animatorproperty.md)属性。
-4. 不支持[gesture](../../../ui/arkts-gesture-events-binding.md)类型的属性。
-5. 不支持[stateStyles](./ts-universal-attributes-polymorphic-style.md#statestyles)属性。
+2. 不支持入参为[modifier](../../../ui/arkts-user-defined-modifier.md)类型的属性，具体为以下属性方法：[attributeModifier()](#attributemodifier)、[drawModifier()](./ts-universal-attributes-draw-modifier.md#drawmodifier)和[gestureModifier()](./ts-universal-attributes-gesture-modifier.md#gesturemodifier)。
+3. 不支持[animation()](./ts-animatorproperty.md#animation)属性。
+4. 不支持[gesture()](../../../ui/arkts-gesture-events-binding.md)类型的属性。
+5. 不支持[stateStyles()](./ts-universal-attributes-polymorphic-style.md#statestyles)属性。
 6. 不支持已废弃属性。
    <!--Del-->
 7. 不支持系统组件属性。<!--DelEnd-->
 
 不支持或者未实现的属性在使用时会抛出"Method not implemented."、"is not callable"、"Builder is not supported."等异常信息。具体Modifier支持范围可参考[属性或事件对attributeModifier的支持情况](../../../ui/arkts-user-defined-extension-attributeModifier.md#属性或事件对attributemodifier的支持情况)。
-
-## 自定义Modifier
-
-从API version 12开始，开发者可使用自定义Modifier构建组件并配置属性，通过此自定义的Modifier可调用所封装组件的属性和样式接口。适用于需要封装和复用组件属性配置的场景，可简化组件样式管理并提高代码复用性。
-
-**自定义Modifier支持范围：**  
-
-| 名称 | 说明 |
-| ----------------- | --------------- |
-| CommonModifier | 通用属性对应的Modifier |
-| ColumnModifier | - |
-| ColumnSplitModifier | - |
-| RowModifier | - |
-| RowSplitModifier | - |
-| SideBarContainerModifier | - |
-| BlankModifier | - |
-| DividerModifier | - |
-| GridColModifier | - |
-| GridRowModifier | - |
-| NavDestinationModifier | - |
-| NavigatorModifier | - |
-| StackModifier | - |
-| NavigationModifier | - |
-| NavRouterModifier | - |
-| StepperItemModifier | - |
-| StepperModifier<sup>20+</sup> | - |
-| TabsModifier | - |
-| GridModifier | - |
-| GridItemModifier | - |
-| ListModifier | - |
-| ListItemModifier | - |
-| ListItemGroupModifier | - |
-| ScrollModifier | - |
-| SwiperModifier | - |
-| WaterFlowModifier | - |
-| ButtonModifier | - |
-| CounterModifier | - |
-| TextPickerModifier | - |
-| TimePickerModifier | - |
-| ToggleModifier | - |
-| CalendarPickerModifier | - |
-| CheckboxModifier | - |
-| CheckboxGroupModifier | - |
-| DatePickerModifier | - |
-| RadioModifier | - |
-| RatingModifier | - |
-| SelectModifier | - |
-| SliderModifier | - |
-| PatternLockModifier | - |
-| SpanModifier | - |
-| SymbolSpanModifier | - |
-| ContainerSpanModifier | - |
-| RichEditorModifier | - |
-| RefreshModifier | - |
-| SearchModifier | - |
-| TextAreaModifier | - |
-| TextModifier | - |
-| TextInputModifier | - |
-| ImageSpanModifier | - |
-| ImageAnimatorModifier | - |
-| ImageModifier | - |
-| VideoModifier | - |
-| DataPanelModifier | - |
-| GaugeModifier | - |
-| LoadingProgressModifier | - |
-| MarqueeModifier | - |
-| ProgressModifier | - |
-| QRCodeModifier | - |
-| TextClockModifier | - |
-| TextTimerModifier | - |
-| LineModifier | - |
-| PathModifier | - |
-| PolygonModifier | - |
-| PolylineModifier | - |
-| RectModifier | - |
-| ShapeModifier | - |
-| AlphabetIndexerModifier | - |
-| FormComponentModifier | - |
-| HyperlinkModifier | - |
-| MenuModifier | - |
-| MenuItemModifier | - |
-| PanelModifier | - |
-| SymbolGlyphModifier | - |
-| ParticleModifier | - |
-| UIPickerComponentModifier<sup>22+</sup> | - |
-| ContainerReaderModifier| **起始版本：** 26.0.0 |
-
-未暴露的组件Modifier可以使用CommonModifier。
-
-> **说明：**
->
-> - StepperModifier从API version 20开始支持，从API version 22开始废弃。建议使用[SwiperModifier](#自定义modifier)替代。
-> - StepperItemModifier从API version 12开始支持，从API version 22开始废弃。建议使用[SwiperModifier](#自定义modifier)替代。
-> - NavigatorModifier从API version 12开始支持，从API version 20开始废弃。建议使用[NavigationModifier](#自定义modifier)替代。
-> - NavRouterModifier从API version 12开始支持，从API version 20开始废弃。建议使用[NavigationModifier](#自定义modifier)替代。
-> - PanelModifier从API version 12开始支持，从API version 20开始废弃。建议使用通用属性bindSheet替代。
-
-**注意事项**
-
-1. 设置自定义Modifier给一个组件，该组件对应属性生效。  
-2. 自定义Modifier属性值变化，组件对应属性也会变化。自定义Modifier类型为基类，构造的对象为子类对象，使用时要通过as进行类型断言为子类。  
-3. 一个自定义Modifier设置给两个组件，Modifier属性变化的时候对两个组件同时生效。  
-4. 一个Modifier设置了属性A和属性B，再设置属性C和属性D，4个属性同时在组件上生效。  
-5. 自定义Modifier不支持@State装饰的状态数据的变化感知，见[示例3（自定义Modifier不支持感知@State装饰的状态数据变化）](#示例3自定义modifier不支持感知state装饰的状态数据变化)。  
-6. 多次通过attributeModifier设置属性时，生效的属性为所有属性的并集，相同属性以最后设置的值为准。
 
 ## 示例
 
@@ -523,7 +418,7 @@ struct Index {
 
 ### 示例4（Modifier和自定义Modifier的属性同时生效）
 
-该示例通过自定义Modifier设置了width、height和margin，点击按钮时设置[borderStyle](ts-appendix-enums.md#borderstyle)和[borderWidth](ts-universal-attributes-border.md#borderwidth)，点击后5个属性同时生效。
+该示例通过自定义Modifier设置了width、height和margin，点击按钮时设置[borderStyle](ts-appendix-enums.md#borderstyle)和[borderWidth()](ts-universal-attributes-border.md#borderwidth)，点击后5个属性同时生效。
 
 ```ts
 import { CommonModifier } from '@kit.ArkUI';
@@ -768,9 +663,9 @@ struct ChildComponent {
 
 ### 示例9（组件绑定Modifier实现鼠标悬浮态效果）
 
-该示例通过Button绑定Modifier实现了鼠标悬浮态的效果。当鼠标移动到Button上时，Button的背景颜色变为红色，此时为悬浮态效果；当鼠标离开Button时，Button的背景颜色变为黑色，此时为普通态效果；同时通过[applyHoveredAttribute](#applyhoveredattribute)接口设置悬浮态样式。
+该示例通过Button绑定Modifier实现了鼠标悬浮态的效果。当鼠标移动到Button上时，Button的背景颜色变为红色，此时为悬浮态效果；当鼠标离开Button时，Button的背景颜色变为黑色，此时为普通态效果；同时通过[applyHoveredAttribute()](#applyhoveredattribute)接口设置悬浮态样式。
 
-从API版本26.0.0开始，新增[applyHoveredAttribute](#applyhoveredattribute)接口。
+从API版本26.0.0开始，新增[applyHoveredAttribute()](#applyhoveredattribute)接口。
 ```ts
 // xxx.ets
 // 设置Button组件属性的自定义AttributeModifier

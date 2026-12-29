@@ -133,11 +133,11 @@ createAbilityConnectionSession(serviceName:&nbsp;string,&nbsp;context:&nbsp;Cont
        let context = this.getUIContext().getHostContext();
        try {
          let sessionId = abilityConnectionManager.createAbilityConnectionSession("collabTest", context, peerInfo, connectOptions);
-         hilog.info(0x0000, 'testTag', 'createSession sessionId is', sessionId);
-       } catch (error) {
-         hilog.error(0x0000, 'testTag', error);
-       }
-     }
+          hilog.info(0x0000, 'testTag', 'createSession sessionId is ' + sessionId);
+        } catch (error) {
+          hilog.error(0x0000, 'testTag', 'createSession err: ' + JSON.stringify(error));
+        }
+      }
    
      build() {
      }
@@ -178,11 +178,11 @@ createAbilityConnectionSession(serviceName:&nbsp;string,&nbsp;context:&nbsp;Cont
        try {
          sessionId = abilityConnectionManager.createAbilityConnectionSession("collabTest", this.context, peerInfo, options);
          AppStorage.setOrCreate('sessionId', sessionId);
-         hilog.info(0x0000, 'testTag', 'createSession sessionId is ' + sessionId);
-       } catch (error) {
-         hilog.error(0x0000, 'testTag', error);
-       }
-       return sessionId;
+          hilog.info(0x0000, 'testTag', 'createSession sessionId is ' + sessionId);
+        } catch (error) {
+          hilog.error(0x0000, 'testTag', 'createSession err: ' + JSON.stringify(error));
+        }
+        return sessionId;
      }
    }
    
@@ -205,6 +205,14 @@ destroyAbilityConnectionSession(sessionId:&nbsp;number):&nbsp;void
 | 参数名       | 类型                                       | 必填   | 说明                              |
 | --------- | ---------------------------------------- | ---- |---------------------------------|
 | sessionId | number | 是 | 待销毁的协同会话ID。<br />取值范围是不小于100的整数。传入小于100的值或不存在的协同会话ID时返回错误码401。|
+
+**错误码：**
+
+以下错误码详细介绍请参考[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | -------------------------------- |
+| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 
 **示例：**
 
@@ -394,7 +402,7 @@ acceptConnect(sessionId:&nbsp;number,&nbsp;token:&nbsp;string):&nbsp;Promise&lt;
         AppStorage.setOrCreate('sessionId', sessionId);
         hilog.info(0x0000, 'testTag', 'createSession sessionId is ' + sessionId);
       } catch (error) {
-        hilog.error(0x0000, 'testTag', error);
+        hilog.error(0x0000, 'testTag', 'createSession err: ' + JSON.stringify(error));
       }
       return sessionId;
     }
@@ -515,7 +523,7 @@ on(type:&nbsp;'connect',&nbsp;sessionId:&nbsp;number,&nbsp;callback:&nbsp;Callba
   // sessionId需通过createAbilityConnectionSession接口创建并获取，此处仅为示例
   let sessionId = 100;
   abilityConnectionManager.on("connect", sessionId,(callbackInfo) => {
-    hilog.info(0x0000, 'testTag', 'session connect, sessionId is', callbackInfo.sessionId);
+    hilog.info(0x0000, 'testTag', 'session connect, sessionId is %{public}d', callbackInfo.sessionId);
   });
 
   ```
@@ -596,7 +604,7 @@ on(type:&nbsp;'disconnect',&nbsp;sessionId:&nbsp;number,&nbsp;callback:&nbsp;Cal
   // sessionId需通过createAbilityConnectionSession接口创建并获取，此处仅为示例
   let sessionId = 100;
   abilityConnectionManager.on("disconnect", sessionId,(callbackInfo) => {
-    hilog.info(0x0000, 'testTag', 'session disconnect, sessionId is', callbackInfo.sessionId);
+    hilog.info(0x0000, 'testTag', 'session disconnect, sessionId is %{public}d', callbackInfo.sessionId);
   });
 
   ```
@@ -678,7 +686,7 @@ on(type:&nbsp;'receiveMessage',&nbsp;sessionId:&nbsp;number,&nbsp;callback:&nbsp
   // sessionId需通过createAbilityConnectionSession接口创建并获取，此处仅为示例
   let sessionId = 100;
   abilityConnectionManager.on("receiveMessage", sessionId,(callbackInfo) => {
-    hilog.info(0x0000, 'testTag', 'receiveMessage, sessionId is', callbackInfo.sessionId);
+    hilog.info(0x0000, 'testTag', 'receiveMessage, sessionId is %{public}d', callbackInfo.sessionId);
   });
 
   ```
@@ -760,7 +768,7 @@ on(type:&nbsp;'receiveData',&nbsp;sessionId:&nbsp;number,&nbsp;callback:&nbsp;Ca
   // sessionId需通过createAbilityConnectionSession接口创建并获取，此处仅为示例
   let sessionId = 100;
   abilityConnectionManager.on("receiveData", sessionId,(callbackInfo) => {
-    hilog.info(0x0000, 'testTag', 'receiveData, sessionId is', callbackInfo.sessionId);
+    hilog.info(0x0000, 'testTag', 'receiveData, sessionId is %{public}d', callbackInfo.sessionId);
   });
 
   ```

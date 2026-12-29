@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 在开发相机应用时，需要先[申请相关权限](camera-preparation.md)。
 
@@ -190,7 +190,7 @@ function showOrSavePicture(pixelMap: image.PixelMap): void {
 
 ## 预热启动
 
-普通情况下相机应用的启动是用户通过点击桌面相机图标触发的。桌面应用感知用户点击相机图标，然后通知应用管理器启动对应的相机应用（进程），这个过程是耗时较长。进入相机应用后，开始进入相机启动流程。经典的相机启动过程会经过，“相机设备打开”，“配置数据流”，“启动数据流等”，这个过程也较为耗时。
+普通情况下相机应用的启动是用户通过点击桌面相机图标触发的。桌面应用感知用户点击相机图标，然后通知应用管理器启动对应的相机应用（进程），这个过程耗时较长。进入相机应用后，开始进入相机启动流程。经典的相机启动过程会经过“相机设备打开”、“配置数据流”、“启动数据流”等，这个过程也较为耗时。
 
 ​相机启动方案是把“相机设备打开”这个动作提前到相机应用启动之前，即在用户点击相机图标，还没等相机应用启动的时候，触发相机设备打开的动作，从而缩短相机应用内启动相机的流程，加速相机启动。
 
@@ -228,7 +228,7 @@ Context获取方式请参考：[获取UIAbility的上下文信息](../../applica
     try {
       cameraManager = camera.getCameraManager(baseContext);
     } catch (error) {
-      console.error(`enableQuickThumbnail call failed. error: ${JSON.stringify(error)}`);
+      console.error(`getCameraManager call failed. error: ${JSON.stringify(error)}`);
     }
     if (!cameraManager) {
       return;
@@ -258,7 +258,7 @@ Context获取方式请参考：[获取UIAbility的上下文信息](../../applica
     try {
       cameraManager = camera.getCameraManager(baseContext);
     } catch (error) {
-      console.error(`enableQuickThumbnail call failed. error: ${JSON.stringify(error)}`);
+      console.error(`getCameraManager call failed. error: ${JSON.stringify(error)}`);
     }
     if (!cameraManager) {
       return;

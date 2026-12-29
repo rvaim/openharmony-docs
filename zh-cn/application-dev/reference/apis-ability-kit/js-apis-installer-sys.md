@@ -1448,6 +1448,10 @@ destroyAppClone(bundleName: string, appIndex: number, userId?: number): Promise\
 
 **需要权限：** ohos.permission.UNINSTALL_CLONE_BUNDLE
 
+> **说明：**
+>
+> 跨用户删除分身应用或CLI沙箱应用时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+
 **系统能力：** SystemCapability.BundleManager.BundleFramework.Core
 
 **参数：**
@@ -1582,6 +1586,7 @@ try {
 installPreexistingApp(bundleName: string, userId?: number): Promise\<void\>;
 
 在指定用户下安装指定bundleName的应用。使用Promise异步回调。
+
 > **说明：**
 >
 > 该接口不支持安装[appDistributionType](js-apis-bundleManager-applicationInfo.md#applicationinfo-1)为enterprise，enterprise_mdm和enterprise_normal的应用。
@@ -1589,6 +1594,10 @@ installPreexistingApp(bundleName: string, userId?: number): Promise\<void\>;
 **系统接口：** 此接口为系统接口。
 
 **需要权限：** ohos.permission.INSTALL_BUNDLE
+
+> **说明：**
+>
+> 跨用户安装应用时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
 
 **系统能力：** SystemCapability.BundleManager.BundleFramework.Core
 

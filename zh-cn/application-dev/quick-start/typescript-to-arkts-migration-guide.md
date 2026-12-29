@@ -974,7 +974,7 @@ function f(x: number): number {
 }
 
 // 可以省略返回类型，返回类型可以从f的类型标注推导得到
-function g(x: number): number {
+function g(x: number) {
   return f(x - 1);
 }
 

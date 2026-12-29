@@ -34,5 +34,5 @@ import { launchServiceManager } from '@kit.AbilityKit';
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
 | descriptor | [LaunchServiceDescriptor](js-apis-app-ability-launchServiceDescriptor.md) | 否 | 否 | 启动服务的描述符。 |
-| pid | number | 否 | 否 | LaunchService进程的pid。0表示进程未在运行，大于0表示正在运行进程的pid。<br>取值限定为正整数。 |
+| pid | number | 否 | 否 | LaunchService进程的pid。0表示进程未在运行，大于0表示正在运行进程的pid。<br>取值限定为非负整数。 |
 | state | [LaunchServiceProcessState](js-apis-app-ability-launchServiceManager-sys.md#launchserviceprocessstate) | 否 | 否 | LaunchService进程状态。<br>0：LaunchService进程启动。<br>1：LaunchService进程停止。<br>取值限定为0或1。 |

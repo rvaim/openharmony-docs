@@ -26,6 +26,6 @@ typedef struct OH_CloudDisk_PlaceholderCustomInfo OH_CloudDisk_PlaceholderCustom
 
 | 名称 | 描述 |
 | -- | -- |
-| size_t dataLength | 自定义信息的长度，单位为字节。<br>**起始版本：** 26.0.1 |
+| size_t dataLength | 自定义信息的长度，以字节为单位。<br>**起始版本：** 26.0.1 |
 | const uint8_t *data | 指向自定义信息的指针。<br>**起始版本：** 26.0.1 |
 
