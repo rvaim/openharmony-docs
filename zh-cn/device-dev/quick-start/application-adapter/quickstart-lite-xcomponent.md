@@ -20,7 +20,8 @@
 
 | 名称 | 类型 | 必填 | 描述 |
 | :---------- | :----- | :---- | :-------------------------------------------------- |
-| id | string | 是 | 组件的唯一标识，用于通过 \$element/\$refs 获取组件实例。 |
+| id | string | 否 | 组件的唯一标识。 |
+| ref | string | 否 | 用来指定指向子元素的引用信息，该引用将注册到父组件的 \$refs 属性对象上，可通过 \$refs.&lt;ref&gt; 调用组件方法。 |
 | type | string | 是 | 用于指定xcomponent组件类型，仅支持： - surface：组件内容单独送显，直接合成到屏幕，适用于相机预览、视频播放等场景。 |
 
 ## 样式
@@ -50,7 +51,7 @@
 <!-- xxx.hml -->
 <div class="container">
     <text class="title">camera_display</text>
-    <xcomponent id="xcomponent" type="surface" onload="onload" ondestroy="ondestroy"></xcomponent>
+    <xcomponent ref="xcomponent" type="surface" onload="onload" ondestroy="ondestroy"></xcomponent>
 </div>
 ```
 
@@ -58,7 +59,7 @@
 // xxx.js
 export default {
     onload() {
-        var surfaceId = this.$element('xcomponent').getXComponentSurfaceId();
+        var surfaceId = this.$refs.xcomponent.getXComponentSurfaceId();
         // 将surfaceId传递给Native模块，由Native侧启动生产者（相机/播放器/自绘等）
         // Native通过SurfaceUtils::GetInstance()->GetSurface(surfaceId)获取Surface后写入帧数据
     },
