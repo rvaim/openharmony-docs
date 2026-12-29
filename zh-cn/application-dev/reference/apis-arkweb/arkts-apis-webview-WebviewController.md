@@ -468,11 +468,11 @@ data数据必须使用base64编码或将内容中的任何#字符编码为%23。
 
 | 参数名     | 类型   | 必填 | 说明                                                         |
 | ---------- | ------ | ---- | ------------------------------------------------------------ |
-| data       | string | 是   | 待加载的数据。baseUrl和historyUrl同时为空时，传入按照"base64"或URL编码后的字符串；baseUrl或historyUrl非空时，可直接传入原始HTML字符串。 |
+| data       | string | 是   | 待加载的数据。baseUrl和historyUrl同时为空时，可传入原始HTML或按"base64"/URL编码后的字符串；baseUrl或historyUrl非空时，可直接传入原始HTML字符串。 |
 | mimeType   | string | 是   | 媒体类型（MIME）。                                           |
-| encoding   | string | 是   | 数据的编码方式。baseUrl和historyUrl同时为空时，传入"base64"按Base64编码处理，其他取值按URL编码处理；baseUrl或historyUrl非空时，encoding作为charset值使用（如"UTF-8"），data可直接传入原始HTML，由Web组件转换为Base64格式的data URL后加载。 |
-| baseUrl | string | 否 | 用于解析相对路径的基础URL，支持"http"、"https"、"data"和"file"协议。Web组件据此确定`window.origin`。加载大量HTML文件时，需将baseUrl设置为"data"。加载沙箱中的图片时，可将baseUrl设置为图片所在目录的"file"协议URL，并开启[fileAccess](./arkts-basic-components-web-attributes.md#fileaccess)。<br>传入undefined或null会抛出异常错误码401。 |
-| historyUrl | string | 否 | 用作历史记录所使用的URL。非空时，历史记录以此URL进行管理。当baseUrl为空时，此属性无效。<br>传入undefined或null会抛出异常错误码401。 |
+| encoding   | string | 是   | 数据的编码方式。baseUrl和historyUrl同时为空时，传入"base64"按Base64编码处理，其他取值不作为charset生效（data按原样拼接为data URL加载）；baseUrl或historyUrl非空时，encoding作为charset值使用（如"UTF-8"），data可直接传入原始HTML，由Web组件转换为Base64格式的data URL后加载。 |
+| baseUrl | string | 否 | 用于解析相对路径的基础URL，支持"http"、"https"、"data"和"file"协议。当baseUrl不以"data:"开头时，Web组件据此确定`window.origin`（传入"data:"协议时`window.origin`为"null"）。加载大量HTML文件时，需将baseUrl设置为"data"。加载沙箱中的图片时，可将baseUrl设置为图片所在目录的"file"协议URL，并开启[fileAccess](./arkts-basic-components-web-attributes.md#fileaccess)。<br>传入undefined或null会抛出异常错误码401。 |
+| historyUrl | string | 否 | 用作历史记录显示或跳转的URL。当baseUrl不以"data:"开头时（含baseUrl为空且historyUrl非空的场景），[getUrl](#geturl)返回该URL；但[getBackForwardEntries](#getbackforwardentries)历史记录项中的historyUrl和historyRawUrl仍为data URL。<br>传入undefined或null会抛出异常错误码401。 |
 
 **错误码：**
 
@@ -505,7 +505,7 @@ struct WebComponent {
             this.controller.loadData(
               "<html><body bgcolor=\"white\">Source:<pre>source</pre></body></html>",
               "text/html",
-              // baseUrl与historyUrl同时为空时，非"base64"取值按URL编码处理，encoding不会作为charset生效。
+              // baseUrl与historyUrl同时为空时，非"base64"取值不会作为charset生效，此处直接传入原始HTML即可渲染。
               "UTF-8"
             );
           } catch (error) {
@@ -2484,6 +2484,7 @@ struct WebComponent {
               this.receivedFromHtml = msg;
             })
             // 3、将另一个消息端口(如端口0)发送到HTML侧，由HTML侧保存并使用。
+            // 示例中'*'仅用于演示（不限制目标来源）；生产环境建议指定具体目标来源，例如'https://www.example.com'。
             this.controller.postMessage('__init_port__', [this.ports[0]], '*');
           } catch (error) {
             console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
@@ -5172,6 +5173,9 @@ export default class EntryAbility extends UIAbility {
         formData: "a=x&b=y",
       },
       [{
+        headerKey: "Content-Type",
+        headerValue: "application/x-www-form-urlencoded",
+      }, {
         headerKey: "c",
         headerValue: "z",
       },],
@@ -5219,6 +5223,9 @@ struct WebComponent {
               formData: "a=x&b=y",
             },
             [{
+              headerKey: "Content-Type",
+              headerValue: "application/x-www-form-urlencoded",
+            }, {
               headerKey: "c",
               headerValue: "z",
             },],
@@ -7754,7 +7761,7 @@ precompileJavaScript(url: string, script: string | Uint8Array, cacheOptions: Cac
 | 参数名  | 类型    | 必填 | 说明                  |
 | ------- | ------ | ---- | :-------------------- |
 | url | string | 是   | 本地JavaScript文件对应的网络地址，即业务网页请求该文件的服务器版本时使用的网络地址。网络地址仅支持http或https协议，长度不超过2048。如果该网络地址对应的缓存失效，则业务网页将通过网络请求对应的资源。      |
-| script | string \| Uint8Array | 是   | 待预编译的JavaScript脚本内容，不能为空。使用Uint8Array时，传入脚本文本的字节数据，例如使用UTF-8编码的脚本文本。 |
+| script | string \| Uint8Array | 是   | 待预编译的JavaScript脚本内容。传入Uint8Array时不能为空，内容为脚本文本的字节数据（例如使用UTF-8编码）；传入string时不校验是否为空。 |
 | cacheOptions | [CacheOptions](./arkts-apis-webview-i.md#cacheoptions12) | 是   | 用于控制字节码缓存更新。      |
 
 **返回值：**
@@ -12409,6 +12416,7 @@ struct WebComponent {
                 console.info('Url of the sender frame is: ' + this.controller.getLastPostMessageUrl());
               })
               // 3、将另一个消息端口(如端口0)发送到HTML侧，由HTML侧保存并使用。
+              // 示例中'*'仅用于演示（不限制目标来源）；生产环境建议指定具体目标来源，例如'https://www.example.com'。
               this.controller.postMessage('__init_port__', [this.ports[0]], '*');
             } else {
               console.error(`ports is null, Please initialize first`);
