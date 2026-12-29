@@ -32,6 +32,15 @@ status: active
    
    <!-- @[encodingPixelMap_import](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/pages/EncodingPixelMap.ets) -->      
    
+   ``` TypeScript
+   // 导入相关模块。
+   import { image } from '@kit.ImageKit';
+   import { BusinessError } from '@kit.BasicServicesKit';
+   import { common } from '@kit.AbilityKit';
+   import { fileIo } from '@kit.CoreFileKit';
+   import { resourceManager } from '@kit.LocalizationKit';
+   ```
+   
 
 2. 设置编码选项[PackingOption](../../reference/apis-image-kit/arkts-apis-image-i.md#packingoption)。
    
