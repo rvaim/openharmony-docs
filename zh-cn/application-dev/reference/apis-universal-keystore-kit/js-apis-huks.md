@@ -4423,7 +4423,7 @@ function makeRandomArr(size: number) {
 };
 
 /* 1. 生成密钥 */
-let plainTextSize32 = makeRandomArr(16);
+let plainTextSize16 = makeRandomArr(16);
 let keyAlias = 'keyAlias';
 let properties: Array<huks.HuksParam> = [
   {
