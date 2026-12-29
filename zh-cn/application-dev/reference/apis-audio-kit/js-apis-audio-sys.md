@@ -7070,6 +7070,66 @@ audioSpatializationManager.downloadPersonalizedHRTF(hrtfDescriptor).then(() => {
 });
 ```
 
+### downloadAudioEffectFile<sup>26+</sup>
+
+downloadAudioEffectFile(fd: number, length: number, fileType: AudioEffectFileType): Promise&lt;void&gt;
+
+通过文件描述符下发音效文件到系统内。使用Promise异步回调。
+
+**需要权限：** ohos.permission.MANAGE_SYSTEM_AUDIO_EFFECTS
+
+**系统接口：** 该接口为系统接口。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Spatialization
+
+**参数：**
+
+| 参数名   | 类型                | 必填 | 说明                                        |
+| -------- | ------------------- | ---- | ------------------------------------------- |
+| fd       | number              | 是   | 音效文件描述符。                            |
+| length   | number              | 是   | 整个音效文件大小，单位为字节，最大允许10MB的文件。 |
+| fileType | [AudioEffectFileType](#audioeffectfiletype26) | 是   | 音效文件类型。                              |
+
+**返回值：**
+
+| 类型                  | 说明                         |
+| --------------------- | --------------------------- |
+| Promise&lt;void&gt;   | Promise对象。无返回结果的Promise对象。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 201     | Permission denied.                          |
+| 202     | Not system App.                             |
+| 801     | Capability not supported.                   |
+| 6800101 | Parameter verification failed, The parameter value is invalid. |
+| 6800105 | Processing timeout. Task takes too long.          |
+| 6800301 | System error. An unexpected error occurred in audio system.    |
+
+**示例：**
+
+```ts
+import { audio } from '@kit.AudioKit';
+import { fileIo } from '@kit.CoreFileKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let filePath: string = '/data/storage/el2/base/haps/entry/files/customization_hrtf.bin';
+let file = fileIo.openSync(filePath, fileIo.OpenMode.READ_ONLY);
+
+audioSpatializationManager.downloadAudioEffectFile(file.fd, fileIo.statSync(filePath).size, audio.AudioEffectFileType.CUSTOMIZATION_HRTF_FILE).then(() => {
+  console.info(`downloadAudioEffectFile success`);
+}).catch((err: BusinessError) => {
+  console.error(`Result ERROR: ${err}`);
+}).finally(() => {
+  fileIo.closeSync(file);
+});
+```
+
 ## AudioPersonalizedSpatialEnabledChangeForAnyDevice<sup>26+</sup>
 
 个性化空间音频开关状态变化事件回调对象。
@@ -7099,6 +7159,20 @@ audioSpatializationManager.downloadPersonalizedHRTF(hrtfDescriptor).then(() => {
 | ----------------------------- | -------------------------- | ---- | ---- | ---------- |
 | fd | number         | 否 | 否 | 个性化HRTF参数文件的文件描述符。|
 | length | number        | 否 | 否 | 个性化HRTF参数文件的数据总长度（单位：字节）。|
+
+
+## AudioEffectFileType<sup>26+</sup>
+
+枚举，音效文件类型。
+
+**系统接口：** 该接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.Audio.Core
+
+| 名称                    | 值      | 说明                   |
+| ----------------------- | ------- | ---------------------- |
+| CUSTOMIZATION_HRTF_FILE | 0       | 定制化HRTF文件类型。   |
+| CUSTOMIZATION_XML_FILE  | 1       | 定制化XML文件类型。    |
 
 
 ## AudioSpatialDeviceState<sup>11+</sup>
