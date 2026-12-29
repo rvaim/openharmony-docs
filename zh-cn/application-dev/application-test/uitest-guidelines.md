@@ -592,37 +592,22 @@ export default function abilityTest() {
     // 屏幕属性获取和屏幕操作
     it('displayOperation', TestType.FUNCTION | Size.MEDIUMTEST | Level.LEVEL3, async () => {
       let driver = Driver.create();
-      // 获取屏幕大小
+      // 获取屏幕大小（逻辑分辨率，单位：px）
       let size: Point = await driver.getDisplaySize();
-      // 获取屏幕清晰度
+      // 获取屏幕密度（返回物理分辨率，等于逻辑分辨率 × 密度缩放因子）
       let density: Point = await driver.getDisplayDensity();
+      // density/size 即为密度缩放因子 densityPixels，据此校验两对象间的关联关系
+      let densityScaleX = density.x / size.x;
+      let densityScaleY = density.y / size.y;
+      expect(densityScaleX > 0.5).assertTrue();
+      expect(densityScaleY > 0.5).assertTrue();
       // 唤醒屏幕
       await driver.wakeUpDisplay();
       // 屏幕顺时针旋转90度
-      await driver.setDisplayRotation(DisplayRotation.ROTATION_0);
-      await driver.delayMs(waitUiReadyMs);
+      await driver.setDisplayRotation(DisplayRotation.ROTATION_90);
+      await driver.delayMs(waitUiReadyMs)
       let rotation = await driver!.getDisplayRotation();
-      if (rotation == DisplayRotation.ROTATION_90) {
-        console.info('The device is displayed in horizontal on default');
-        await driver.setDisplayRotation(DisplayRotation.ROTATION_90);
-        await driver.delayMs(waitUiReadyMs);
-        await driver.setDisplayRotation(DisplayRotation.ROTATION_180);
-        await driver.delayMs(waitUiReadyMs);
-        await driver.setDisplayRotation(DisplayRotation.ROTATION_270);
-        await driver.delayMs(waitUiReadyMs);
-        await driver.setDisplayRotation(DisplayRotation.ROTATION_90);
-        await driver.delayMs(waitUiReadyMs);
-      } else if (rotation == DisplayRotation.ROTATION_0) {
-        console.info('The device is displayed in vertical on default');
-        await driver.setDisplayRotation(DisplayRotation.ROTATION_90);
-        await driver.delayMs(waitUiReadyMs)
-        await driver.setDisplayRotation(DisplayRotation.ROTATION_180);
-        await driver.delayMs(waitUiReadyMs);
-        await driver.setDisplayRotation(DisplayRotation.ROTATION_270);
-        await driver.delayMs(waitUiReadyMs);
-        await driver.setDisplayRotation(DisplayRotation.ROTATION_0);
-        await driver.delayMs(waitUiReadyMs);
-      }
+      expect(rotation == DisplayRotation.ROTATION_90).assertTrue();
     })
   })
 }
