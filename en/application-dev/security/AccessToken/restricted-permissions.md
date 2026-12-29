@@ -259,6 +259,8 @@ Allows an application to listen for input events.
 
 **Authorization mode**: system_grant
 
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
 **Since**: 7
 
 **Changelog**: The permission level is system_core in API versions 7 to 11, and is changed to system_basic since API version 12.
@@ -1849,20 +1851,6 @@ After obtaining this permission, an application can start the HiShell command-li
 Allows an application to intercept input events.
 
 <!--RP122--><!--RP122End-->
-
-**Permission level**: system_basic
-
-**Authorization mode**: manual_settings
-
-**Supported devices**: PCs/2-in-1 devices
-
-**Since**: 26.1.0
-
-## ohos.permission.OPERATE_TEXT_ACROSS_APPLICATION
-
-Allows an application to manipulate text in focused input boxes of other applications.
-
-<!--RP124--><!--RP124End-->
 
 **Permission level**: system_basic
 

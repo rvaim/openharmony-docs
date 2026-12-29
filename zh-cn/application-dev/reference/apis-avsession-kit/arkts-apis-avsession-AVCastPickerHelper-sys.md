@@ -16,7 +16,7 @@
 >
 > - 当前页面仅包含本Class的系统接口，其他公开接口参见[Class (AVCastPickerHelper)](arkts-apis-avsession-AVCastPickerHelper.md)。
 >
-> - AVCastPickerHelper样式显示为半模态，实际会绑定[全模态页面（bindContentCover）](../apis-arkui/arkui-ts/ts-universal-attributes-modal-transition.md#bindcontentcover)。
+> - AVCastPickerHelper样式显示为半模态，实际会绑定[全模态页面（bindContentCover()）](../apis-arkui/arkui-ts/ts-universal-attributes-modal-transition.md#bindcontentcover)。
 >
 > - 本模块从API版本26.0.0开始支持Wearable设备。
 
@@ -30,7 +30,7 @@ import { avSession } from '@kit.AVSessionKit';
 
 static closeAll(): Promise\<void>
 
-关闭本进程下所有由PickerHelper创建的AVCastPicker。如果需要再次显示AVCastPicker，若开发者需要获取组件ID，则通过[selectForId](arkts-apis-avsession-AVCastPickerHelper.md#selectforid)拉起；否则使用[select](arkts-apis-avsession-AVCastPickerHelper.md#select14)拉起。使用Promise异步回调。
+关闭本进程下所有由PickerHelper创建的AVCastPicker。如果需要再次显示AVCastPicker，若开发者需要获取组件ID，则通过[selectForId()](arkts-apis-avsession-AVCastPickerHelper.md#selectforid)拉起；否则使用[select()](arkts-apis-avsession-AVCastPickerHelper.md#select14)拉起。使用Promise异步回调。
 
 **起始版本：** 26.1.0
 

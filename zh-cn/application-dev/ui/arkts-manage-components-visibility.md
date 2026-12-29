@@ -32,6 +32,8 @@
 > 
 > 该能力从API version 17开始支持。
 
+<!-- @[visibility_exposure_tracking](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/LayoutSample/entry/src/main/ets/pages/visibility/ExposureTracking.ets) -->
+
 ```typescript
 class ListDataSource implements IDataSource {
   private list: number[] = [];
@@ -96,55 +98,55 @@ class ExposureTrackingData {
 
   notifyAdvertisingSlotIsAppearing(slot: string): void {
     // 广告位开始展示，记录起始时间戳
-    let startTimestamp = Date.now()
-    this.visibleAdvertisingInfos.set(slot, startTimestamp)
+    let startTimestamp = Date.now();
+    this.visibleAdvertisingInfos.set(slot, startTimestamp);
   }
 
   notifyAdvertisingSlotIsDisappearing(slot: string): void {
     // 广告位开始消失，计算本次展示时长，并累加到总时长数据中
-    let endTimestamp: number = Date.now()
-    let advertisingInfo = this.visibleAdvertisingInfos.get(slot)
-    let duration: number = 0
+    let endTimestamp: number = Date.now();
+    let advertisingInfo = this.visibleAdvertisingInfos.get(slot);
+    let duration: number = 0;
     if (advertisingInfo) {
-      duration = endTimestamp - advertisingInfo.valueOf()
+      duration = endTimestamp - advertisingInfo.valueOf();
     }
     // 刷新展示总时长
-    this.updateExposureData(slot, duration)
+    this.updateExposureData(slot, duration);
     // 从当前可见的map中删除这个广告位信息
-    this.visibleAdvertisingInfos.delete(slot)
+    this.visibleAdvertisingInfos.delete(slot);
   }
 
   notifyPageHiding(): void {
     // 页面正在退出，上报统计数据
-    this.reportData()
+    this.reportData();
   }
 
   updateExposureData(slot: string, duration: number) {
     if (duration <= 0) {
-      return
+      return;
     }
-    let oldDuration = 0
-    let dataItem = this.exposureData.get(slot)
+    let oldDuration = 0;
+    let dataItem = this.exposureData.get(slot);
     if (dataItem) {
-      oldDuration = dataItem.valueOf()
+      oldDuration = dataItem.valueOf();
     }
-    this.exposureData.set(slot, oldDuration + duration)
+    this.exposureData.set(slot, oldDuration + duration);
   }
 
   consumeAllCurrentVisibleSlots(): void {
     this.visibleAdvertisingInfos.forEach((value: number, key: string) => {
-      this.notifyAdvertisingSlotIsDisappearing(key)
+      this.notifyAdvertisingSlotIsDisappearing(key);
     });
-    this.visibleAdvertisingInfos.clear()
+    this.visibleAdvertisingInfos.clear();
   }
 
   reportData(): void {
     // 上报之前先将当前正在展示的广告位统计信息刷新到总时长
-    this.consumeAllCurrentVisibleSlots()
+    this.consumeAllCurrentVisibleSlots();
     // 发送数据到分析平台
-    console.info(`曝光数据上报: ` + Array.from(this.exposureData))
+    console.info(`曝光数据上报: ` + Array.from(this.exposureData));
     // 上报后清空
-    this.exposureData.clear()
+    this.exposureData.clear();
   }
 }
 
@@ -153,11 +155,11 @@ class ExposureTrackingData {
 struct ExposureTrackingPage {
   private data: ListDataSource =
     new ListDataSource([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]);
-  private exposureData = new ExposureTrackingData()
+  private exposureData = new ExposureTrackingData();
 
   onPageHide(): void {
     // 在页面退出时，上报统计数据到分析平台
-    this.exposureData.notifyPageHiding()
+    this.exposureData.notifyPageHiding();
   }
 
   build() {
@@ -178,7 +180,7 @@ struct ExposureTrackingPage {
           // 尽管这里代码只写了一行，但实际会为每个显示出来的列表项都绑定一个回调，因此这里我们使用可控制计算频率的回调接口。
           .onVisibleAreaApproximateChange({ ratios: [0.5], expectedUpdateInterval: 500 },
             (isExpanding: boolean, currentRatio: number) => {
-              this.handleExposureTracking(item, isExpanding, currentRatio)
+              this.handleExposureTracking(item, isExpanding, currentRatio);
             })
         }, (item: number) => item.toString())
       }
@@ -196,45 +198,45 @@ struct ExposureTrackingPage {
 
   private isAdvertisingSlot(index: number): boolean {
     // 假设每隔5个组件就是一个广告位
-    return (index % 5 == 0)
+    return (index % 5 == 0);
   }
 
   private calculateAdvertisingSlot(index: number): number | null {
     if (this.isAdvertisingSlot(index)) {
-      return (index / 5)
+      return (index / 5);
     }
-    return null
+    return null;
   }
 
   private calculateItemBackgroundColor(index: number): Color {
     if (this.isAdvertisingSlot(index)) {
-      return Color.Green
+      return Color.Green;
     }
 
-    return Color.Gray
+    return Color.Gray;
   }
 
   private getAdvertisingSlotInfo(index: number): string {
-    let advertisingSlot = this.calculateAdvertisingSlot(index)
-    if (advertisingSlot) {
-      return advertisingSlot + " 号广告位"
+    let advertisingSlot = this.calculateAdvertisingSlot(index);
+    if (advertisingSlot !== null) {
+      return advertisingSlot + ' 号广告位';
     }
-    return '普通内容 ' + index
+    return '普通内容 ' + index;
   }
 
   private handleExposureTracking(index: number, isExpanding: boolean, currentRatio: number): void {
     if (!this.isAdvertisingSlot(index)) {
       // 不处理非广告位
-      return
+      return;
     }
-    let slot = this.getAdvertisingSlotInfo(index)
+    let slot = this.getAdvertisingSlotInfo(index);
     if (isExpanding) {
       // 可见比例正在增大，说明组件正在出现
-      this.exposureData.notifyAdvertisingSlotIsAppearing(slot)
-      return
+      this.exposureData.notifyAdvertisingSlotIsAppearing(slot);
+      return;
     }
     // 可见比例正在减小，说明组件正在消失
-    this.exposureData.notifyAdvertisingSlotIsDisappearing(slot)
+    this.exposureData.notifyAdvertisingSlotIsDisappearing(slot);
   }
 }
 ```
@@ -250,10 +252,13 @@ struct ExposureTrackingPage {
 > - 由于存在浮点数比较，系统会在计算结果接近所设置的阈值时触发回调；
 > - 为确保可见性变化通知的及时性，系统在每帧进行计算可见比例的变化检测，为了减小系统负载，应尽可能少地使用这个接口。
 
+<!-- @[visibility_resource_on_demand](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/LayoutSample/entry/src/main/ets/pages/visibility/ImageVisibility.ets) -->
+
 ```typescript
+import { BusinessError } from '@kit.BasicServicesKit';
 import { image } from '@kit.ImageKit';
 
-class ListDataSource implements IDataSource {
+class ImageListDataSource implements IDataSource {
   private list: number[] = [];
   private listeners: DataChangeListener[] = [];
 
@@ -307,10 +312,10 @@ class ListDataSource implements IDataSource {
 
 @Entry
 @ComponentV2
-struct Index {
-  @Local headerImage: PixelMap | null = null
-  private data: ListDataSource =
-    new ListDataSource([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]);
+struct ImageVisibilityExample {
+  @Local headerImage: PixelMap | null = null;
+  private data: ImageListDataSource =
+    new ImageListDataSource([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]);
 
   build() {
     Column() {
@@ -321,7 +326,7 @@ struct Index {
             .height(300)
             // 整个页面上只有这一个组件需要监听可见性，并且需要及时感知状态进行资源的及时加载
             .onVisibleAreaChange([0.1], (isExpanding: boolean, currentRatio: number) => {
-              this.loadOrReleaseHeaderImage(isExpanding)
+              this.loadOrReleaseHeaderImage(isExpanding);
             })
         }
 
@@ -353,14 +358,18 @@ struct Index {
   private loadOrReleaseHeaderImage(isExpanding: boolean): void {
     if (!isExpanding) {
       // 马上就不可见了，释放掉图片
-      this.headerImage = null
-      console.info('图片释放完成')
-      return
+      this.headerImage = null;
+      console.info('图片释放完成');
+      return;
     }
 
     try {
       this.getUIContext().getHostContext()!.resourceManager.getMediaContent($r('app.media.startIcon').id,
         (error, value: Uint8Array) => {
+          if (error) {
+            console.error(`getMediaContent failed, code: ${error.code}, message: ${error.message}`);
+            return;
+          }
           let opts: image.InitializationOptions = {
             editable: true,
             pixelFormat: 3,
@@ -370,12 +379,14 @@ struct Index {
           let buffer: ArrayBuffer = uint8Array.buffer.slice(0);
 
           image.createPixelMap(buffer, opts).then((pixelMap) => {
-            this.headerImage = pixelMap
-            console.info('图片加载完成')
-          })
+            this.headerImage = pixelMap;
+            console.info('图片加载完成');
+          }).catch((err: BusinessError) => {
+            console.error(`createPixelMap failed, code: ${err.code}, message: ${err.message}`);
+          });
         });
     } catch (error) {
-      console.error(`callback getMediaContent failed, error code: ${error.code}, message: ${error.message}.`)
+      console.error(`callback getMediaContent failed, error code: ${error.code}, message: ${error.message}.`);
     }
   }
 }
@@ -401,13 +412,14 @@ struct Index {
 > 鉴于on('nodeRenderState')接口的特点，不建议将其用于列表项这种划出屏幕区域外节点就会被回收下树的场景。
 
 
+<!-- @[visibility_node_render_state](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/LayoutSample/entry/src/main/ets/pages/visibility/NodeRenderState.ets) -->
+
 ```typescript
-// Index.ets
 import { NodeRenderState } from '@kit.ArkUI';
 
 @Entry
 @ComponentV2
-struct Index {
+struct NodeRenderStateExample {
   private childNavStack: NavPathStack = new NavPathStack();
   private tabController: TabsController = new TabsController();
 
@@ -432,23 +444,20 @@ struct Index {
                 .backgroundColor(Color.Blue)
                 .id('component_to_be_monitor')
                 .onAttach(() => {
-                  // 10ms后再注册监听回调，避免挂载还未完全完成
-                  setTimeout(()=>{
-                    // 在被监听的组件挂载的时候开启对该组件的状态监听
-                    this.getUIContext()
-                      .getUIObserver()
-                      .on('nodeRenderState', 'component_to_be_monitor', (state: NodeRenderState, node?: FrameNode) => {
-                        if (state == NodeRenderState.ABOUT_TO_RENDER_IN) {
-                          console.info('组件将显示')
-                        } else {
-                          console.info('组件将消失')
-                        }
-                      })
-                  }, 10)
+                  // 在被监听的组件挂载的时候开启对该组件的状态监听
+                  this.getUIContext()
+                    .getUIObserver()
+                    .on('nodeRenderState', 'component_to_be_monitor', (state: NodeRenderState, node?: FrameNode) => {
+                      if (state == NodeRenderState.ABOUT_TO_RENDER_IN) {
+                        console.info('组件将显示');
+                      } else {
+                        console.info('组件将消失');
+                      }
+                    });
                 })
                 .onDetach(() => {
                   // 在被监听的组件从组件树上下树时取消监听
-                  this.getUIContext().getUIObserver().off('nodeRenderState', 'component_to_be_monitor')
+                  this.getUIContext().getUIObserver().off('nodeRenderState', 'component_to_be_monitor');
                 })
 
                 Button('跳转下一页', { stateEffect: true, type: ButtonType.Capsule })
@@ -457,7 +466,7 @@ struct Index {
                   .margin(20)
                   .onClick(() => {
                     let parentStack = this.childNavStack.getParent();
-                    parentStack?.pushPath({ name: "pageTwo" });
+                    parentStack?.pushPath({ name: 'pageTwo' });
                   })
               }
               .clip(true)
@@ -519,12 +528,14 @@ struct Index {
 }
 ```
 
+<!-- @[visibility_page_two](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/LayoutSample/entry/src/main/ets/pages/visibility/PageTwo.ets) -->
+
 ```typescript
 // PageTwo.ets
 @Builder
 export function PageTwoBuilder(name: string) {
   NavDestination() {
-    Text("this is " + name)
+    Text('this is ' + name)
       .width('100%')
       .height('100%')
       .textAlign(TextAlign.Center)
@@ -543,7 +554,7 @@ export function PageTwoBuilder(name: string) {
   "routerMap": [
     {
       "name": "pageTwo",
-      "pageSourceFile": "src/main/ets/pages/PageTwo.ets",
+      "pageSourceFile": "src/main/ets/pages/visibility/PageTwo.ets",
       "buildFunction": "PageTwoBuilder",
       "data": {
         "description": "this is pageTwo"

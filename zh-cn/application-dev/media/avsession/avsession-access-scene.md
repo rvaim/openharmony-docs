@@ -100,7 +100,7 @@ struct Index {
 
 ## 设置元数据信息
 
-应用通过[setAVMetadata](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#setavmetadata10)将当前媒体会话的元数据信息设置给系统，系统播控中心会根据应用设置的元数据信息进行展示。
+应用通过[setAVMetadata()](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#setavmetadata10)将当前媒体会话的元数据信息设置给系统，系统播控中心会根据应用设置的元数据信息进行展示。
 
 ### 元数据信息
 
@@ -368,7 +368,7 @@ struct Index {
 
 ## 设置播放状态
 
-应用通过[setAVPlaybackState](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#setavplaybackstate10)将当前的播放状态信息设置给系统，系统播控中心界面会严格根据应用传递的播放状态信息进行同步显示。
+应用通过[setAVPlaybackState()](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#setavplaybackstate10)将当前的播放状态信息设置给系统，系统播控中心界面会严格根据应用传递的播放状态信息进行同步显示。
 
 ### 播放状态信息
 

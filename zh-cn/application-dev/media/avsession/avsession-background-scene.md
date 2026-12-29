@@ -87,11 +87,11 @@ AVSession的接入开发请参考指南[应用接入AVSession场景介绍](avses
 
 ### 监听前后台状态
 
-如果应用本身没有后台播放业务，可以通过监听生命周期函数[onBackground](../../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#onbackground)来判断应用是否已进入后台并主动停止播放。否则会受到AVSession与长时任务模块管控，对应用正常的播放业务造成影响。如需在应用回到前台时重启播放，可以通过监听生命周期函数[onForeground](../../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#onforeground)来判断应用是否回到前台。
+如果应用本身没有后台播放业务，可以通过监听生命周期函数[onBackground()](../../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#onbackground)来判断应用是否已进入后台并主动停止播放。否则会受到AVSession与长时任务模块管控，对应用正常的播放业务造成影响。如需在应用回到前台时重启播放，可以通过监听生命周期函数[onForeground()](../../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#onforeground)来判断应用是否回到前台。
 
 ## 设置后台播放模式
 
-从API版本24开始，应用在退至后台前，可以通过[setBackgroundPlayMode](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#setbackgroundplaymode24)设置后台播放模式，告知系统当应用退至后台时是否具有播放行为。针对音视频类型应用设置后台播放模式，系统会根据应用设置的值来决定应用退后台时是否展示系统实况窗。从API版本26.0.1开始支持Car设备设置后台播放模式。
+从API版本24开始，应用在退至后台前，可以通过[setBackgroundPlayMode()](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#setbackgroundplaymode24)设置后台播放模式，告知系统当应用退至后台时是否具有播放行为。针对音视频类型应用设置后台播放模式，系统会根据应用设置的值来决定应用退后台时是否展示系统实况窗。从API版本26.0.1开始支持Car设备设置后台播放模式。
 
 ### 播放模式说明
 
@@ -111,7 +111,7 @@ AVSession的接入开发请参考指南[应用接入AVSession场景介绍](avses
 
 1. 设置后台播放模式之前，需要先创建AVSession会话。建议在应用启动或开始播放业务时创建会话，具体操作请参考[接入AVSession](#接入avsession)。
 
-2. 创建AVSession后，应用在退至后台前应调用[setBackgroundPlayMode](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#setbackgroundplaymode24)接口设置准确的后台播放模式。
+2. 创建AVSession后，应用在退至后台前应调用[setBackgroundPlayMode()](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#setbackgroundplaymode24)接口设置准确的后台播放模式。
 
  <!-- @[setBackgroundPlayMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVSession/LocalAVSession/AccessingAVSession/entry/src/main/ets/pages/SetBackgroundPlayMode.ets) -->
  

@@ -257,7 +257,7 @@ status: active
 4. 发送一个即时的自定义会话事件，以供媒体控制方接收到事件后进行相应的操作。
 
    > **说明：**<br>
-   > 通过dispatchSessionEvent方法发送的数据不会保存在会话对象或AVSession服务中。
+   > 通过dispatchSessionEvent()方法发送的数据不会保存在会话对象或AVSession服务中。
 
    <!-- @[dispatchSessionEvent](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVSession/LocalAVSession/AVSessionProvider/entry/src/main/ets/pages/DispatchSessionEvent.ets) -->
    
@@ -301,7 +301,7 @@ status: active
 5. 设置与当前会话相关的自定义媒体数据包，以供媒体控制方接收到事件后进行相应的操作。
 
    > **说明：**<br>
-   > 通过setExtras方法设置的数据包会被存储在AVSession服务中，数据的生命周期与会话一致；会话对应的Controller可以使用getExtras来获取该数据。
+   > 通过setExtras()方法设置的数据包会被存储在AVSession服务中，数据的生命周期与会话一致；会话对应的Controller可以使用getExtras()来获取该数据。
 
    <!-- @[setExtras](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVSession/LocalAVSession/AVSessionProvider/entry/src/main/ets/pages/SetExtras.ets) -->
    
@@ -659,11 +659,11 @@ status: active
 
 9.  多模块会话抢占（可选）<br>
 
-    (1). 模块A创建AVSession对象后，注册[onOccupiedLost](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#onoccupiedlost)监听，以响应被抢占事件。
+    (1). 模块A创建AVSession对象后，注册[onOccupiedLost()](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#onoccupiedlost)监听，以响应被抢占事件。
 
-    (2). 模块B通过[getAVSession](../../reference/apis-avsession-kit/arkts-apis-avsession-f.md#avsessiongetavsession22)获取已存在的会话对象，调用[occupy](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#occupy)抢占会话。
+    (2). 模块B通过[getAVSession()](../../reference/apis-avsession-kit/arkts-apis-avsession-f.md#avsessiongetavsession22)获取已存在的会话对象，调用[occupy()](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#occupy)抢占会话。
 
-    (3). 抢占成功后，模块A的onOccupiedLost回调会被触发，参数为抢占来源的模块名。模块A收到被抢占回调后，需要停止对媒体会话的相关操作，且取消对该媒体会话注册的其他回调接口，避免因回调处理函数引起媒体会话功能异常。
+    (3). 抢占成功后，模块A的onOccupiedLost()回调会被触发，参数为抢占来源的模块名。模块A收到被抢占回调后，需要停止对媒体会话的相关操作，且取消对该媒体会话注册的其他回调接口，避免因回调处理函数引起媒体会话功能异常。
 
     (4). 模块B随后可设置新的元数据和播放状态。
 

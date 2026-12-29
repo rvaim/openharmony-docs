@@ -12539,7 +12539,7 @@ setDevicePermissionDelegate(delegate: WebDevicePermissionDelegate): void
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 17100001 | Init error. The WebviewController must be associated with a web component. |
+| 17100001 | Init error. The WebviewController must be associated with a Web component. |
 
 **示例：**
 
@@ -12606,7 +12606,7 @@ revokeDevicePermissions(hardwareType: WebHardwareType, incognito?: boolean): voi
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 17100001 | Init error. The WebviewController must be associated with a web component. |
+| 17100001 | Init error. The WebviewController must be associated with a Web component. |
 | 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 
 **示例：**
@@ -12665,7 +12665,7 @@ revokeDevicePermissions(hardwareType: WebHardwareType, origin: string, incognito
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 17100001 | Init error. The WebviewController must be associated with a web component. |
+| 17100001 | Init error. The WebviewController must be associated with a Web component. |
 | 17100011 | Invalid origin. |
 | 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 
@@ -12726,7 +12726,7 @@ revokeDevicePermissions(hardwareType: WebHardwareType, origin: string, device: W
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 17100001 | Init error. The WebviewController must be associated with a web component. |
+| 17100001 | Init error. The WebviewController must be associated with a Web component. |
 | 17100011 | Invalid origin. |
 | 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 
@@ -12793,7 +12793,7 @@ setDeviceGuardPolicy(hardwareType: WebHardwareType, policy: WebDeviceGuardPolicy
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 17100001 | Init error. The WebviewController must be associated with a web component. |
+| 17100001 | Init error. The WebviewController must be associated with a Web component. |
 | 17100011 | Invalid origin. |
 | 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 
@@ -12882,7 +12882,7 @@ getDeviceGuardPolicy(hardwareType: WebHardwareType, origin?: string, incognito?:
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 17100001 | Init error. The WebviewController must be associated with a web component. |
+| 17100001 | Init error. The WebviewController must be associated with a Web component. |
 | 17100011 | Invalid origin. |
 | 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 
