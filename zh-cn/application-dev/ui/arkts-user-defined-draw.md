@@ -52,21 +52,21 @@
    <!-- @[userdata_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NativeType/NativeDrawPageSample/entry/src/main/cpp/Drawing.h) -->
    
    ``` C
-   // UserData
-   struct A {
-       int32_t a = 6;
-       bool flag = true;
-       ArkUI_NodeHandle node;
-   };
-   A *a = new A;
-   a->node = customNode;
-   // ...
-   nodeAPI->registerNodeCustomEvent(customNode, ARKUI_NODE_CUSTOM_EVENT_ON_DRAW, 1, a);
-   // 事件回调函数的编写
-   nodeAPI->registerNodeCustomEventReceiver([](ArkUI_NodeCustomEvent *event) {
-       // 事件回调函数逻辑
-       // ...
-   });
+    // UserData
+    struct A {
+        int32_t a = 6;
+        bool flag = true;
+        ArkUI_NodeHandle node;
+    };
+    A *a = new A;
+    a->node = customNode;
+    // ...
+    nodeAPI->registerNodeCustomEvent(customNode, ARKUI_NODE_CUSTOM_EVENT_ON_DRAW, 1, a);
+    // 事件回调函数的编写
+    nodeAPI->registerNodeCustomEventReceiver([](ArkUI_NodeCustomEvent *event) {
+        // 事件回调函数逻辑
+        // ...
+    });
    ```
     
 3. 在回调函数中，通过[OH_ArkUI_NodeCustomEvent_GetEventType()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodecustomevent_geteventtype)获取自定义事件的事件类型，通过[OH_ArkUI_NodeCustomEvent_GetEventTargetId()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodecustomevent_geteventtargetid)获取事件ID，通过[OH_ArkUI_NodeCustomEvent_GetUserData()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodecustomevent_getuserdata)获取UserData，再根据事件类型和事件ID判断当前触发的是哪个绘制事件，从而执行对应的逻辑。
