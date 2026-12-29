@@ -169,7 +169,7 @@ libohpreferences.so
        // 错误处理
    }
    ```
-4. 写入并持久化键值数据。
+4. 写入并持久化基本类型键值数据。
 
    使用[OH_Preferences_SetInt()](../reference/apis-arkdata/capi-oh-preferences-h.md#oh_preferences_setint)、[OH_Preferences_SetBool()](../reference/apis-arkdata/capi-oh-preferences-h.md#oh_preferences_setbool)和[OH_Preferences_SetString()](../reference/apis-arkdata/capi-oh-preferences-h.md#oh_preferences_setstring)分别设置整型、布尔和字符串键值，并通过[OH_Preferences_Flush()](../reference/apis-arkdata/capi-oh-preferences-h.md#oh_preferences_flush)将数据持久化。
 
@@ -215,7 +215,7 @@ libohpreferences.so
        // 错误处理
    }
    ```
-5. 读取并检查键值数据。
+5. 读取并检查基本类型键值数据。
 
    使用[OH_Preferences_GetInt()](../reference/apis-arkdata/capi-oh-preferences-h.md#oh_preferences_getint)、[OH_Preferences_GetBool()](../reference/apis-arkdata/capi-oh-preferences-h.md#oh_preferences_getbool)和[OH_Preferences_GetString()](../reference/apis-arkdata/capi-oh-preferences-h.md#oh_preferences_getstring)分别读取整型、布尔和字符串键值；通过[OH_Preferences_GetValue()](../reference/apis-arkdata/capi-oh-preferences-h.md#oh_preferences_getvalue)获取OH_PreferencesValue对象，使用[OH_Preferences_GetAll()](../reference/apis-arkdata/capi-oh-preferences-h.md#oh_preferences_getall)获取全部键值对。
 
@@ -278,7 +278,7 @@ libohpreferences.so
    // 清理缓存数据
    ret = OH_Preferences_ClearCache(preference);
    ```
-6. 写入并读取OH_PreferencesValue数据。
+6. 写入并读取数组类型OH_PreferencesValue数据。
 
    使用[OH_PreferencesValue_Create()](../reference/apis-arkdata/capi-oh-preferences-value-h.md#oh_preferencesvalue_create)创建对象，分别通过[OH_PreferencesValue_SetBoolArray()](../reference/apis-arkdata/capi-oh-preferences-value-h.md#oh_preferencesvalue_setboolarray)、[OH_PreferencesValue_SetStringArray()](../reference/apis-arkdata/capi-oh-preferences-value-h.md#oh_preferencesvalue_setstringarray)、[OH_PreferencesValue_SetInt64Array()](../reference/apis-arkdata/capi-oh-preferences-value-h.md#oh_preferencesvalue_setint64array)、[OH_PreferencesValue_SetDoubleArray()](../reference/apis-arkdata/capi-oh-preferences-value-h.md#oh_preferencesvalue_setdoublearray)和[OH_PreferencesValue_SetBlob()](../reference/apis-arkdata/capi-oh-preferences-value-h.md#oh_preferencesvalue_setblob)写入对应类型的数据。
 
