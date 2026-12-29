@@ -310,9 +310,9 @@ at onPageShow har1 (har1/src/main/ets/pages/Index.ets:7:13)
 
 从API version 22起，在ARM 64位系统下，HybridStack中支持打印CPP和JS之间跨语言的代码调用栈。
 
-CPP代码调用栈详细说明[CPP异常代码调用栈格式规范](cppcrash-guidelines.md#一般故障场景日志规格)。
+CPP代码调用栈详细说明请参见[CPP异常代码调用栈格式规范](cppcrash-guidelines.md#一般故障场景日志规格)。
 
-JS代码调用栈详细说明[JS异常代码调用栈格式规范](#异常代码调用栈格式)。
+JS代码调用栈详细说明请参见[JS异常代码调用栈格式规范](#异常代码调用栈格式)。
 
 ### Promise异步栈
 
