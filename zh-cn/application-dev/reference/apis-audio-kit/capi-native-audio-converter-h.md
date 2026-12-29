@@ -283,6 +283,10 @@ OH_AudioConverter_Result OH_AudioSuite_ConverterCreateEx(const OH_AudioSuite_Con
 | -- | -- |
 | [OH_AudioConverter_Result](#oh_audioconverter_result) | • [AUDIOCONVERTER_SUCCESS](#oh_audioconverter_result) 执行成功。<br>• [AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP](#oh_audioconverter_result) 权限校验失败，非系统应用使用了系统API。<br>• [AUDIOCONVERTER_ERROR_INVALID_PARAM](#oh_audioconverter_result) 参数无效，可能原因如下：<br>&nbsp;&nbsp;1. inputFormat为NULL。<br>&nbsp;&nbsp;2. outputFormat为NULL。<br>&nbsp;&nbsp;3. outOwnedConverter为NULL。<br>• [AUDIOCONVERTER_ERROR_UNSUPPORTED_FORMAT](#oh_audioconverter_result) inputFormat/outputFormat中的音频格式不支持。<br>• [AUDIOCONVERTER_ERROR_MEMORY_ALLOC_FAILED](#oh_audioconverter_result) 内存分配失败。 |
 
+| 类型 | 说明 |
+| -- | -- |
+| [OH_AudioConverter_Result](#oh_audioconverter_result) | <ul> <li>[AUDIOCONVERTER_SUCCESS](#oh_audioconverter_result) 执行成功。</li> <li>[AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP](#oh_audioconverter_result) 权限校验失败，非系统应用使用了系统API。</li> <li>[AUDIOCONVERTER_ERROR_INVALID_PARAM](#oh_audioconverter_result) 参数无效，可能原因如下：<ol><li>inputFormat为NULL。</li><li>outputFormat为NULL。</li><li>outOwnedConverter为NULL。</li></ol></li> <li>[AUDIOCONVERTER_ERROR_UNSUPPORTED_FORMAT](#oh_audioconverter_result) inputFormat/outputFormat中的音频格式不支持。</li> <li>[AUDIOCONVERTER_ERROR_MEMORY_ALLOC_FAILED](#oh_audioconverter_result) 内存分配失败。</li> </ul> |
+
 ### OH_AudioSuite_ConverterGetMinInOutSizes()
 
 ```c
@@ -310,6 +314,10 @@ OH_AudioConverter_Result OH_AudioSuite_ConverterGetMinInOutSizes(OH_AudioConvert
 | 类型 | 说明 |
 | -- | -- |
 | [OH_AudioConverter_Result](#oh_audioconverter_result) | • [AUDIOCONVERTER_SUCCESS](#oh_audioconverter_result) 执行成功。<br>• [AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP](#oh_audioconverter_result) 权限校验失败，非系统应用使用了系统API。<br>• [AUDIOCONVERTER_ERROR_INVALID_PARAM](#oh_audioconverter_result) 参数无效，可能原因如下：<br>&nbsp;&nbsp;1. converter为NULL。<br>&nbsp;&nbsp;2. inputMinSize为NULL。<br>&nbsp;&nbsp;3. outputMinSize为NULL。 |
+
+| 类型 | 说明 |
+| -- | -- |
+| [OH_AudioConverter_Result](#oh_audioconverter_result) | <ul> <li>[AUDIOCONVERTER_SUCCESS](#oh_audioconverter_result) 执行成功。</li> <li>[AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP](#oh_audioconverter_result) 权限校验失败，非系统应用使用了系统API。</li> <li>[AUDIOCONVERTER_ERROR_INVALID_PARAM](#oh_audioconverter_result) 参数无效，可能原因如下：<ol><li>converter为NULL。</li><li>inputMinSize为NULL。</li><li>outputMinSize为NULL。</li></ol></li> </ul> |
 
 ### OH_AudioSuite_ConverterDirectProcess()
 
@@ -339,6 +347,10 @@ OH_AudioConverter_Result OH_AudioSuite_ConverterDirectProcess(OH_AudioConverter 
 | -- | -- |
 | [OH_AudioConverter_Result](#oh_audioconverter_result) | • [AUDIOCONVERTER_SUCCESS](#oh_audioconverter_result) 执行成功。<br>• [AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP](#oh_audioconverter_result) 权限校验失败，非系统应用使用了系统API。<br>• [AUDIOCONVERTER_ERROR_INVALID_PARAM](#oh_audioconverter_result) 参数无效，可能原因如下：<br>&nbsp;&nbsp;1. converter为NULL。<br>&nbsp;&nbsp;2. inData为NULL。<br>&nbsp;&nbsp;3. inData->data为NULL。<br>&nbsp;&nbsp;4. inData->size为0。<br>&nbsp;&nbsp;5. inData->size不是[OH_AudioSuite_ConverterGetMinInOutSizes()](#oh_audiosuite_convertergetmininoutsizes)返回的最小输入字节数的整数倍。<br>&nbsp;&nbsp;6. inData->size对应的音频时长超过1000毫秒。<br>&nbsp;&nbsp;7. outData为NULL。<br>&nbsp;&nbsp;8. outData->data为NULL。<br>• [AUDIOCONVERTER_ERROR_UNSUPPORTED_OPERATION](#oh_audioconverter_result) 已通过[OH_AudioConverter_SetInputCallback()](#oh_audioconverter_setinputcallback)设置回调。<br>• [AUDIOCONVERTER_ERROR_BUFFER_TOO_SMALL](#oh_audioconverter_result) 输出缓冲区不足。<br>• [AUDIOCONVERTER_ERROR_SYSTEM](#oh_audioconverter_result) 系统内部错误。 |
 
+| 类型 | 说明 |
+| -- | -- |
+| [OH_AudioConverter_Result](#oh_audioconverter_result) | <ul> <li>[AUDIOCONVERTER_SUCCESS](#oh_audioconverter_result) 执行成功。</li> <li>[AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP](#oh_audioconverter_result) 权限校验失败，非系统应用使用了系统API。</li> <li>[AUDIOCONVERTER_ERROR_INVALID_PARAM](#oh_audioconverter_result) 参数无效，可能原因如下：<ol><li>converter为NULL。</li><li>inData为NULL。</li><li>inData->data为NULL。</li><li>inData->size为0。</li><li>inData->size不是[OH_AudioSuite_ConverterGetMinInOutSizes](#oh_audiosuite_convertergetmininoutsizes)返回的最小输入字节数的整数倍。</li><li>inData->size对应的音频时长超过1000毫秒。</li><li>outData为NULL。</li><li>outData->data为NULL。</li></ol></li> <li>[AUDIOCONVERTER_ERROR_UNSUPPORTED_OPERATION](#oh_audioconverter_result) 已通过[OH_AudioConverter_SetInputCallback](#oh_audioconverter_setinputcallback)设置回调。</li> <li>[AUDIOCONVERTER_ERROR_BUFFER_TOO_SMALL](#oh_audioconverter_result) 输出缓冲区不足。</li> <li>[AUDIOCONVERTER_ERROR_SYSTEM](#oh_audioconverter_result) 系统内部错误。</li> </ul> |
+
 ### OH_AudioSuite_ConverterGetDelaySize()
 
 ```c
@@ -366,6 +378,10 @@ OH_AudioConverter_Result OH_AudioSuite_ConverterGetDelaySize(OH_AudioConverter *
 | -- | -- |
 | [OH_AudioConverter_Result](#oh_audioconverter_result) | • [AUDIOCONVERTER_SUCCESS](#oh_audioconverter_result) 执行成功。<br>• [AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP](#oh_audioconverter_result) 权限校验失败，非系统应用使用了系统API。<br>• [AUDIOCONVERTER_ERROR_INVALID_PARAM](#oh_audioconverter_result) 参数无效，可能原因如下：<br>&nbsp;&nbsp;1. converter为NULL。<br>&nbsp;&nbsp;2. delaySize为NULL。 |
 
+| 类型 | 说明 |
+| -- | -- |
+| [OH_AudioConverter_Result](#oh_audioconverter_result) | <ul> <li>[AUDIOCONVERTER_SUCCESS](#oh_audioconverter_result) 执行成功。</li> <li>[AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP](#oh_audioconverter_result) 权限校验失败，非系统应用使用了系统API。</li> <li>[AUDIOCONVERTER_ERROR_INVALID_PARAM](#oh_audioconverter_result) 参数无效，可能原因如下：<ol><li>converter为NULL。</li><li>delaySize为NULL。</li></ol></li> </ul> |
+
 ### OH_AudioSuite_ConverterFlush()
 
 ```c
@@ -391,4 +407,8 @@ OH_AudioConverter_Result OH_AudioSuite_ConverterFlush(OH_AudioConverter *convert
 | 类型 | 说明 |
 | -- | -- |
 | [OH_AudioConverter_Result](#oh_audioconverter_result) | • [AUDIOCONVERTER_SUCCESS](#oh_audioconverter_result) 执行成功。<br>• [AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP](#oh_audioconverter_result) 权限校验失败，非系统应用使用了系统API。<br>• [AUDIOCONVERTER_ERROR_INVALID_PARAM](#oh_audioconverter_result) 参数无效，converter为NULL。 |
+
+| 类型 | 说明 |
+| -- | -- |
+| [OH_AudioConverter_Result](#oh_audioconverter_result) | <ul> <li>[AUDIOCONVERTER_SUCCESS](#oh_audioconverter_result) 执行成功。</li> <li>[AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP](#oh_audioconverter_result) 权限校验失败，非系统应用使用了系统API。</li> <li>[AUDIOCONVERTER_ERROR_INVALID_PARAM](#oh_audioconverter_result) 参数无效，converter为NULL。</li> </ul> |
 <!--DelEnd-->
