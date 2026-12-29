@@ -1575,7 +1575,7 @@ if (store != undefined) {
 
 querySync(predicates: RdbPredicates, columns?: Array&lt;string&gt;): ResultSet
 
-根据指定条件查询数据库中的数据。对querySync()获得的[ResultSet](arkts-apis-data-relationalStore-ResultSet.md)进行操作时，若逻辑复杂且循环次数过多，可能造成freeze问题，建议将此步骤放到[taskpool](../apis-arkts/js-apis-taskpool.md)线程中执行。
+根据指定条件查询数据库中的数据。针对本接口获得的[ResultSet](arkts-apis-data-relationalStore-ResultSet.md)进行操作时，若逻辑复杂且循环次数过多，可能造成freeze问题，建议将此步骤放到[taskpool](../apis-arkts/js-apis-taskpool.md)线程中执行。
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -1720,7 +1720,7 @@ if (store != undefined) {
 
 querySqlSync(sql: string, args?: Array&lt;ValueType&gt;): ResultSet
 
-根据指定SQL语句查询数据库中的数据，SQL语句中的各种表达式和操作符之间的关系操作符号不超过1000个。对querySqlSync()获得的[ResultSet](arkts-apis-data-relationalStore-ResultSet.md)进行操作时，若逻辑复杂且循环次数过多，可能造成freeze问题，建议将此步骤放到[taskpool](../apis-arkts/js-apis-taskpool.md)线程中执行。
+根据指定SQL语句查询数据库中的数据，SQL语句中的各种表达式和操作符之间的关系操作符号不超过1000个。针对本接口获得的[ResultSet](arkts-apis-data-relationalStore-ResultSet.md)进行操作时，若逻辑复杂且循环次数过多，可能造成freeze问题，建议将此步骤放到[taskpool](../apis-arkts/js-apis-taskpool.md)线程中执行。
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -1862,7 +1862,7 @@ async function queryWithoutRowCountExample(store : relationalStore.RdbStore) {
 
 queryWithoutRowCountSync(predicates: RdbPredicates, columns?: Array&lt;string&gt;): LiteResultSet
 
-根据指定条件查询数据库中的数据，查询时不计算行数。对queryWithoutRowCountSync同步接口获得的LiteResultSet进行操作时，若逻辑复杂且循环次数过多，可能造成freeze问题，建议将此步骤放到[taskpool](../apis-arkts/js-apis-taskpool.md)线程中执行。
+根据指定条件查询数据库中的数据，查询时不计算行数。针对本接口获得的[LiteResultSet](arkts-apis-data-relationalStore-LiteResultSet.md)进行操作时，若逻辑复杂且循环次数过多，可能造成freeze问题，建议将此步骤放到[taskpool](../apis-arkts/js-apis-taskpool.md)线程中执行。
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -2003,7 +2003,7 @@ async function querySqlWithoutRowCountExample(store : relationalStore.RdbStore) 
 
 querySqlWithoutRowCountSync(sql: string, bindArgs?: Array&lt;ValueType&gt;):LiteResultSet
 
-根据指定SQL语句查询数据库中的数据，查询时不计算行数。SQL语句中的各种表达式和操作符之间的关系操作符号不超过1000个。对querySqlWithoutRowCountSync同步接口获得的LiteResultSet进行操作时，若逻辑复杂且循环次数过多，可能造成freeze问题，建议将此步骤放到[taskpool](../apis-arkts/js-apis-taskpool.md)线程中执行。
+根据指定SQL语句查询数据库中的数据，查询时不计算行数。SQL语句中的各种表达式和操作符之间的关系操作符号不超过1000个。针对本接口获得的[LiteResultSet](arkts-apis-data-relationalStore-LiteResultSet.md)进行操作时，若逻辑复杂且循环次数过多，可能造成freeze问题，建议将此步骤放到[taskpool](../apis-arkts/js-apis-taskpool.md)线程中执行。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
