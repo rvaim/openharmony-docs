@@ -116,7 +116,7 @@ export default class ServiceExtensionAbility1 extends ServiceExtensionAbility {
           console.error('windowClass is null');
           return;
         }
-        // 4.显示音量条窗口。
+        // 显示音量条窗口。
         windowClass.showWindow((err: BusinessError) => {
           let errCode: number = err.code;
           if (errCode) {
@@ -126,7 +126,7 @@ export default class ServiceExtensionAbility1 extends ServiceExtensionAbility {
           console.info('Succeeded in showing the window.');
         });
       });
-      // 5.隐藏/销毁音量条窗口。当不再需要音量条时，可根据具体实现逻辑，对其进行隐藏或销毁。
+      // 4.隐藏/销毁音量条窗口。当不再需要音量条时，可根据具体实现逻辑，对其进行隐藏或销毁。
       // 此处以监听音量条区域外的点击事件为例实现音量条窗口的隐藏。
       windowClass.on('touchOutside', () => {
         console.info('touch outside');
