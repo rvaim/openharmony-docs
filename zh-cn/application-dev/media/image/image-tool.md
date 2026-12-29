@@ -64,7 +64,7 @@ Exif信息的读取与编辑相关的API如下，详细介绍请参考[ImageSour
 
 2. 获取指定属性键的Exif信息。
 
-   <!-- @[get_exif](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/ExifUtility.ets) -->   
+   <!-- @[get_exif](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/ExifUtility.ets) -->     
    
    ``` TypeScript
    // 获取指定key的Exif信息接口示例。
@@ -88,14 +88,14 @@ Exif信息的读取与编辑相关的API如下，详细介绍请参考[ImageSour
      } else {
        info = 'getExif: The imageSourceApi is undefined.';
        console.info(info);
-       return info; // 如果 imageSourceApi 是 undefined，则直接返回信息。
+       return info; // 如果imageSourceApi是undefined，则直接返回信息。
      }
    }
    ```
 
 3. 修改指定属性键的Exif信息。
 
-   <!-- @[modify_exif](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/ExifUtility.ets) -->   
+   <!-- @[modify_exif](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/ExifUtility.ets) -->     
    
    ``` TypeScript
    // 修改指定key的Exif信息的接口示例。
@@ -124,7 +124,7 @@ Exif信息的读取与编辑相关的API如下，详细介绍请参考[ImageSour
      } else {
        info = 'modifyExif: The imageSourceApi is undefined.';
        console.info(info);
-       return info; // 如果 imageSourceApi 是 undefined，直接返回信息。
+       return info; // 如果imageSourceApi是undefined，直接返回信息。
      }
    }
    ```
