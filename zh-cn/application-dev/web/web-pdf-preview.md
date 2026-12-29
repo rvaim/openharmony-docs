@@ -137,8 +137,8 @@ URL示例：
 - 加载成功/失败回调。
 
   <!-- @[web_module_pdf_load_event](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ProcessWebPageCont/entry/src/main/ets/pages/PreviewPDF.ets) -->
-
-  ```ts
+  
+  ``` TypeScript
   Web({ 
     src: 'https://www.example.com/test.pdf',
     controller: this.controller 
