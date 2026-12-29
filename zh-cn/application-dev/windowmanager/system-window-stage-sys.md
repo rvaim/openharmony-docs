@@ -266,7 +266,7 @@ import { window } from '@kit.ArkUI';
 
 @Entry
 @Component
-struct transferCtrlSubWindow {
+struct TransferCtrlSubWindow {
   @State message: string = 'transferCtrlSubWindow'
 
   build() {
