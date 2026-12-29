@@ -269,7 +269,7 @@ cookie的相关字段。
 
 ## WebSiteConfigParams
 
-[OnQueryWebSiteConfigCallback](./arkts-apis-webview-t.md#onquerywebsiteconfigcallback)回调的入参，包含触发站点配置查询的请求信息。URL和source字段总是存在；可选字段仅在Web组件级回调触发时填充，全局站点配置查询回调触发时不提供。
+[OnQueryWebSiteConfigCallback](./arkts-apis-webview-t.md#onquerywebsiteconfigcallback)回调的入参，包含触发站点配置查询的请求信息。url和source字段总是存在；可选字段仅在Web组件级回调触发时填充，全局站点配置查询回调触发时不提供。
 
 **起始版本：** 26.1.0
 
@@ -282,7 +282,7 @@ cookie的相关字段。
 | url | string | 否 | 否 | 完整的请求URL。 |
 | source | [WebSiteSource](./arkts-apis-webview-e.md#websitesource) | 否 | 否 | 触发站点配置查询的来源。 |
 | isMainFrame | boolean | 否 | 是 | 是否为主frame导航。<br>true表示主frame导航，false表示子frame导航。仅在Web组件级回调触发时提供。 |
-| topFrameUrl | string | 否 | 是 | 顶层frame的URL。主frame导航时与URL相同；子frame导航时为包含该子frame的顶层页面URL。仅在Web组件级回调触发时提供。 |
+| topFrameUrl | string | 否 | 是 | 顶层frame的URL。主frame导航时与url相同；子frame导航时为包含该子frame的顶层页面URL。仅在Web组件级回调触发时提供。 |
 | redirectChain | Array\<string\> | 否 | 是 | 重定向链，每个元素为一个URL字符串。仅在Web组件级回调触发时提供。 |
 | referrer | string | 否 | 是 | 来源页面URL。仅在Web组件级回调触发时提供。 |
 | pageTransition | number | 否 | 是 | 页面跳转值，由[PageTransition](./arkts-apis-webview-e.md#pagetransition)中的核心类型与限定标志按位或组成，可使用CORE_MASK、QUALIFIER_MASK掩码常量拆解。仅在Web组件级回调触发时提供。 |
