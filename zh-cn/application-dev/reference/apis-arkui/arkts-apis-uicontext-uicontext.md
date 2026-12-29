@@ -866,7 +866,15 @@ struct AnimateToImmediatelyExample {
   @State heightSize: number = 100
   @State opacitySize: number = 0
   private flag: boolean = true
-  uiContext: UIContext | null | undefined = this.getUIContext();
+  uiContext: UIContext | undefined = undefined;
+
+  aboutToAppear() {
+    this.uiContext = this.getUIContext();
+    if (!this.uiContext) {
+      console.error('no uiContext');
+      return;
+    }
+  }
 
   build() {
     Column() {
@@ -878,9 +886,10 @@ struct AnimateToImmediatelyExample {
       Button('change size')
         .margin(30)
         .onClick(() => {
+          // 通过if/else分支对比演示：animateToImmediately立即下发动画与animateTo延迟下发动画的效果差异
+          // flag切换演示场景：true时透明度立即下发、尺寸延迟下发；false时尺寸立即下发、透明度延迟下发
           if (this.flag) {
             this.uiContext?.animateToImmediately({
-              delay: 0,
               duration: 1000
             }, () => {
               this.opacitySize = 1
@@ -894,7 +903,6 @@ struct AnimateToImmediatelyExample {
             })
           } else {
             this.uiContext?.animateToImmediately({
-              delay: 0,
               duration: 1000
             }, () => {
               this.widthSize = 250

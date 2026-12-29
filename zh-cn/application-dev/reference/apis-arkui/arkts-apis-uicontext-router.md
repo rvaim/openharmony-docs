@@ -291,13 +291,6 @@ pushUrl(options: router.RouterOptions, mode: router.RouterMode): Promise&lt;void
 import { router } from '@kit.ArkUI';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-// 定义路由模式类
-class RouterTmp {
-  Standard: router.RouterMode = router.RouterMode.Standard;  // 标准路由模式
-}
-
-let rtm: RouterTmp = new RouterTmp();
-
 @Entry
 @Component
 struct Index {
@@ -310,7 +303,7 @@ struct Index {
             data3: [123, 456, 789]
           }
         }
-      }, rtm.Standard)  // 使用标准路由模式
+      }, router.RouterMode.Standard)  // 使用标准路由模式
       .then(() => {
         console.info('succeeded');
       })
@@ -373,12 +366,6 @@ pushUrl(options: router.RouterOptions, mode: router.RouterMode, callback: AsyncC
 import { router } from '@kit.ArkUI';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-class RouterTmp {
-  Standard: router.RouterMode = router.RouterMode.Standard;
-}
-
-let rtm: RouterTmp = new RouterTmp();
-
 @Entry
 @Component
 struct Index {
@@ -391,7 +378,7 @@ struct Index {
           data3: [123, 456, 789]
         }
       }
-    }, rtm.Standard, (err) => {
+    }, router.RouterMode.Standard, (err) => {
       if (err) {
         let message = (err as BusinessError).message;
         let code = (err as BusinessError).code;
@@ -610,12 +597,6 @@ replaceUrl(options: router.RouterOptions, mode: router.RouterMode): Promise&lt;v
 import { router } from '@kit.ArkUI';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-class RouterTmp {
-  Standard: router.RouterMode = router.RouterMode.Standard;
-}
-
-let rtm: RouterTmp = new RouterTmp();
-
 @Entry
 @Component
 struct Index {
@@ -625,7 +606,7 @@ struct Index {
         params: {
           data1: 'message'
         }
-      }, rtm.Standard)
+      }, router.RouterMode.Standard)
       .then(() => {
         console.info('succeeded');
       })
@@ -687,12 +668,6 @@ replaceUrl(options: router.RouterOptions, mode: router.RouterMode, callback: Asy
 import { router } from '@kit.ArkUI';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-class RouterTmp {
-  Standard: router.RouterMode = router.RouterMode.Standard;
-}
-
-let rtm: RouterTmp = new RouterTmp();
-
 @Entry
 @Component
 struct Index {
@@ -702,7 +677,7 @@ struct Index {
       params: {
         data1: 'message'
       }
-    }, rtm.Standard, (err: Error) => {
+    }, router.RouterMode.Standard, (err: Error) => {
       if (err) {
         let message = (err as BusinessError).message;
         let code = (err as BusinessError).code;
@@ -925,11 +900,6 @@ pushNamedRoute(options: router.NamedRouterOptions, mode: router.RouterMode): Pro
 import { router } from '@kit.ArkUI';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-class RouterTmp{
-  Standard:router.RouterMode = router.RouterMode.Standard;
-}
-let rtm:RouterTmp = new RouterTmp();
-
 @Entry
 @Component
 struct Index {
@@ -942,7 +912,7 @@ struct Index {
           data3: [123, 456, 789]
           }
         }
-      }, rtm.Standard)
+      }, router.RouterMode.Standard)
       .then(() => {
         console.info('succeeded');
       })
@@ -1005,12 +975,6 @@ pushNamedRoute(options: router.NamedRouterOptions, mode: router.RouterMode, call
 import { router } from '@kit.ArkUI';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-class RouterTmp {
-  Standard: router.RouterMode = router.RouterMode.Standard;
-}
-
-let rtm: RouterTmp = new RouterTmp();
-
 @Entry
 @Component
 struct Index {
@@ -1023,7 +987,7 @@ struct Index {
           data3: [123, 456, 789]
         }
       }
-    }, rtm.Standard, (err: Error) => {
+    }, router.RouterMode.Standard, (err: Error) => {
       if (err) {
         let message = (err as BusinessError).message;
         let code = (err as BusinessError).code;
@@ -1239,12 +1203,6 @@ replaceNamedRoute(options: router.NamedRouterOptions, mode: router.RouterMode): 
 import { router } from '@kit.ArkUI';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-class RouterTmp {
-  Standard: router.RouterMode = router.RouterMode.Standard;
-}
-
-let rtm: RouterTmp = new RouterTmp();
-
 @Entry
 @Component
 struct Index {
@@ -1254,7 +1212,7 @@ struct Index {
         params: {
           data1: 'message'
         }
-      }, rtm.Standard)
+      }, router.RouterMode.Standard)
       .then(() => {
         console.info('succeeded');
       })
@@ -1316,12 +1274,6 @@ replaceNamedRoute(options: router.NamedRouterOptions, mode: router.RouterMode, c
 import { router } from '@kit.ArkUI';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-class RouterTmp {
-  Standard: router.RouterMode = router.RouterMode.Standard;
-}
-
-let rtm: RouterTmp = new RouterTmp();
-
 @Entry
 @Component
 struct Index {
@@ -1331,7 +1283,7 @@ struct Index {
       params: {
         data1: 'message'
       }
-    }, rtm.Standard, (err: Error) => {
+    }, router.RouterMode.Standard, (err: Error) => {
       if (err) {
         let message = (err as BusinessError).message;
         let code = (err as BusinessError).code;
