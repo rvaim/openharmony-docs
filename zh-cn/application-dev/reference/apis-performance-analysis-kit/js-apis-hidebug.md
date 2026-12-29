@@ -253,7 +253,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 let fileFd = -1;
 try {
-  // 请在组件内获取context，确保this.getUiContext().getHostContext()返回结果为UIAbilityContext。
+  // 请在组件内获取context，确保this.getUIContext().getHostContext()返回结果为UIAbilityContext。
   let path: string = this.getUIContext().getHostContext()!.filesDir + "/serviceInfo.txt";
   console.info("output path: " + path);
   fileFd = fileIo.openSync(path, fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.CREATE).fd;
@@ -579,7 +579,7 @@ startAppTraceCapture(tags: number[], flag: TraceFlag, limitSize: number): string
 
 `startAppTraceCapture()`方法的调用需要与'[stopAppTraceCapture()](#hidebugstopapptracecapture12)'方法的调用一一对应，重复开启trace采集将导致接口调用异常，由于trace采集过程中会消耗较多性能，开发者应在完成采集后及时关闭。
 
-应用调用startAppTraceCapture接口启动采集trace，当采集的trace大小超过了limitSize，系统将自动调用stopAppTraceCapture接口停止采集。因此limitSize大小设置不当，将导致生成trace数据不足，无法满足故障分析。所以要求开发者根据实际情况，评估limitSize大小。
+应用调用startAppTraceCapture接口启动采集trace，当采集的trace大小超过了limitSize时，系统将自动调用stopAppTraceCapture接口停止采集。因此limitSize大小设置不当，将导致生成trace数据不足，无法满足故障分析需求。所以要求开发者根据实际情况，评估limitSize大小。
 
 评估方法：limitSize = 预期trace采集时长 * trace单位流量。
 
@@ -920,7 +920,7 @@ getAppNativeMemInfoWithCache(forceRefresh?: boolean): NativeMemInfo
 
 | 参数名                     | 类型      | 必填 | 说明                                                                                                     |
 |-------------------------|---------|----|--------------------------------------------------------------------------------------------------------|
-| forceRefresh         | boolean | 否  | 是否需要无视缓存有效性，强制更新缓存值。默认值：false。</br>true：直接获取当前内存数据并更新缓存值。</br>false：缓存有效时，直接返回缓存值，缓存失效时获取当前内存数据并更新缓存值。 |
+| forceRefresh         | boolean | 否  | 是否需要无视缓存有效性，强制更新缓存值。默认值：false。<br/>true：直接获取当前内存数据并更新缓存值。<br/>false：缓存有效时，直接返回缓存值，缓存失效时获取当前内存数据并更新缓存值。 |
 
 **返回值**：
 
@@ -1361,7 +1361,7 @@ hidebug.getGraphicsMemorySummary().then((ret: hidebug.GraphicsMemorySummary) => 
 
 dumpJsRawHeapData(needGC?: boolean): Promise&lt;string&gt;
 
-为当前线程转储虚拟机的原始堆快照，并生成的rawheap格式文件，使用Promise异步回调完成。该文件可通过[rawheap-translator工具](../../tools/rawheap-translator.md)转化为heapsnapshot格式文件进行解析。
+为当前线程转储虚拟机的原始堆快照，并生成rawheap格式文件，使用Promise异步回调完成。该文件可通过[rawheap-translator工具](../../tools/rawheap-translator.md)转化为heapsnapshot格式文件进行解析。
 
 > **注意**：
 >
@@ -1643,7 +1643,7 @@ getGwpAsanGrayscaleState(): number
 
 | 类型 | 说明 |
 |-----------|-------------|
-| number    |获取当前GWP-ASan剩余使能天数。若当前未使能，返回值0。|
+| number    |获取当前GWP-ASan剩余使能天数。若当前未使能，返回值为0。|
 
 **示例**：
 
