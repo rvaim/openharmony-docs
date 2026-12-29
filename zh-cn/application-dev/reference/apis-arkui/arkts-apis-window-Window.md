@@ -6051,8 +6051,8 @@ import { UIAbility } from '@kit.AbilityKit';
 import { window } from '@kit.ArkUI';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-function calculateRect(info: window.RotationChangeInfo): window.Rect {
-  // calculate result with info
+const calculateWindowRect = (rotationInfo: window.RotationChangeInfo): window.Rect => {
+  // calculate result with rotationInfo
   let rect: window.Rect = {
     left: 0,
     top: 0,
@@ -6062,7 +6062,7 @@ function calculateRect(info: window.RotationChangeInfo): window.Rect {
   return rect;
 }
 
-function callback(info: window.RotationChangeInfo): window.RotationChangeResult | void {
+const onRotationChange = (rotationInfo: window.RotationChangeInfo): window.RotationChangeResult | void => {
   let result: window.RotationChangeResult = {
     rectType: window.RectType.RELATIVE_TO_SCREEN,
     windowRect: {
@@ -6073,9 +6073,9 @@ function callback(info: window.RotationChangeInfo): window.RotationChangeResult 
     }
   };
 
-  if (info.type === window.RotationChangeType.WINDOW_WILL_ROTATE) {
+  if (rotationInfo.type === window.RotationChangeType.WINDOW_WILL_ROTATE) {
     result.rectType = window.RectType.RELATIVE_TO_SCREEN;
-    result.windowRect = calculateRect(info);
+    result.windowRect = calculateWindowRect(rotationInfo);
     return result;
   } else {
     // do something after rotate
@@ -6102,7 +6102,7 @@ export default class EntryAbility extends UIAbility {
         }
         windowClass = data;
         try {
-          windowClass.on('rotationChange', callback);
+          windowClass.on('rotationChange', onRotationChange);
         } catch (exception) {
           console.error(`Failed to register callback. Cause code: ${exception.code}, message: ${exception.message}`);
         }
@@ -6155,13 +6155,13 @@ off(type: 'rotationChange', callback?: RotationChangeCallback&lt;RotationChangeI
 **示例：**
 
 ```ts
-const callback = (info: window.RotationChangeInfo): window.RotationChangeResult | void => {
+const onRotationChange = (rotationInfo: window.RotationChangeInfo): window.RotationChangeResult | void => {
   // ...
   return;
 }
 try {
   // windowClass为已创建/获取的Window实例
-  windowClass.off('rotationChange', callback);
+  windowClass.off('rotationChange', onRotationChange);
   // 如果通过on开启多个callback进行监听，同时关闭所有监听。
   windowClass.off('rotationChange');
 } catch (exception) {
