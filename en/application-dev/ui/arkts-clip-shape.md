@@ -1,14 +1,15 @@
-# Clipping Shapes (clipShape)
+# Shape Clipping (clipShape)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @CCFFWW-->
 <!--Designer: @CCFFWW-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=ef96c9da405fbc3ff088f05abb773834f97feda0 translatedAt=2026-12-23T01:23:00.957Z pushedAt=2026-12-23T01:49:19.015Z nl=1 -->
 
 You can use the [clipShape](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sharp-clipping.md#clipshape12) API to clip components into desired shapes. After this API is called, only the portion of the component covered by the shape will remain, while the rest will be removed. The clipping shape itself is invisible.
 
-> **NOTE** 
+> **NOTE**  
 >
 > Different shapes support different ranges of attributes. A path is one type of shape, along with others like ellipses and rectangles.
 >

@@ -147,6 +147,8 @@ InputMethod_ErrorCode OH_TextConfig_SetEnterKeyType(InputMethod_TextConfig *conf
 
 设置文本配置信息中的回车键功能类型。输入法框架将据此调整回车键的显示标签和功能。
 
+前置条件：config须为有效的InputMethod_TextConfig实例指针。
+
 使用场景：在GetTextConfigFunc回调内设置编辑框的回车键类型。
 
 使用后效果：设置成功后，输入法键盘上的回车键将显示对应的标签（如"搜索"、"完成"等）并执行对应功能。
@@ -176,6 +178,8 @@ InputMethod_ErrorCode OH_TextConfig_SetPreviewTextSupport(InputMethod_TextConfig
 
 将预上屏支持情况设置到文本配置信息中。预上屏是输入法的候选文本展示功能，设置supported为true后输入法将启用预上屏功能。
 
+前置条件：config须为有效的InputMethod_TextConfig实例指针。
+
 使用场景：在GetTextConfigFunc回调内设置编辑框是否支持预上屏功能。
 
 使用后效果：设置为true后，输入法将启用预上屏功能，通过SetPreviewTextFunc回调向编辑框发送预上屏文本；设置为false后，输入法不使用预上屏功能。
@@ -204,6 +208,8 @@ InputMethod_ErrorCode OH_TextConfig_SetSelection(InputMethod_TextConfig *config,
 **描述**
 
 设置文本配置信息中的选中文本范围。用于告知输入法当前编辑框的文本选区状态。
+
+前置条件：config须为有效的InputMethod_TextConfig实例指针。
 
 使用场景：在GetTextConfigFunc回调内设置当前编辑框的选区范围。
 
@@ -235,6 +241,8 @@ InputMethod_ErrorCode OH_TextConfig_SetWindowId(InputMethod_TextConfig *config, 
 
 设置文本配置信息中所属窗口的窗口id。用于标识编辑框所属的应用窗口，输入法据此确定避让区域和候选词窗口定位。
 
+前置条件：config须为有效的InputMethod_TextConfig实例指针。
+
 使用场景：在GetTextConfigFunc回调内设置编辑框所属窗口的窗口ID。
 
 使用后效果：设置成功后，输入法将据此确定候选词窗口的定位和避让策略。
@@ -264,6 +272,8 @@ InputMethod_ErrorCode OH_TextConfig_SetPlaceholder(InputMethod_TextConfig *confi
 
 设置文本配置信息中的占位符文本信息。占位符文本是编辑框中当无用户输入时显示的提示文本，输入法据此感知编辑框的提示内容。
 
+前置条件：config须为有效的InputMethod_TextConfig实例指针。
+
 使用场景：在GetTextConfigFunc回调内设置编辑框的占位符提示文本。
 
 使用后效果：设置成功后，输入法将据此感知编辑框的占位提示内容，可用于上下文分析。
@@ -276,7 +286,7 @@ InputMethod_ErrorCode OH_TextConfig_SetPlaceholder(InputMethod_TextConfig *confi
 | -- | -- |
 | [InputMethod_TextConfig](capi-inputmethod-inputmethod-textconfig.md) *config | 输入指针，指向即将被设置值的TextConfig实例的指针。不可为NULL，若传入NULL将返回IME_ERR_NULL_POINTER。 |
 | const char16_t *placeholder | 输入指针，指向UTF-16编码的双字节字符串。若传NULL指针，则会将占位文本信息设置为空字符串。函数仅读取该数据，不会修改或释放。 |
-| size_t length | 输入参数，placeholder指针指向的内存中的UTF-16字符个数（包含结尾符）。取值范围：0到255。1. 如果长度为0，占位文本信息会被设置为空字符串。2. UTF-16编码的最大长度为255个字符（不包含结尾符），超过255个字符会被截断。 |
+| size_t length | 输入参数，placeholder指针指向的内存中的UTF-16字符个数（不包含结尾符）。取值范围：0到255。1. 如果长度为0，占位文本信息会被设置为空字符串。2. UTF-16编码的最大长度为255个字符（不包含结尾符），超过255个字符会被截断。 |
 
 **返回：**
 
@@ -294,6 +304,8 @@ InputMethod_ErrorCode OH_TextConfig_SetAbilityName(InputMethod_TextConfig *confi
 
 设置文本配置信息中的abilityName信息。abilityName用于标识编辑框所属的Ability，输入法据此感知编辑框的业务场景。
 
+前置条件：config须为有效的InputMethod_TextConfig实例指针。
+
 使用场景：在GetTextConfigFunc回调内设置编辑框所属Ability的名称。
 
 使用后效果：设置成功后，输入法将据此感知编辑框的业务场景。
@@ -306,7 +318,7 @@ InputMethod_ErrorCode OH_TextConfig_SetAbilityName(InputMethod_TextConfig *confi
 | -- | -- |
 | [InputMethod_TextConfig](capi-inputmethod-inputmethod-textconfig.md) *config | 输入指针，指向即将被设置值的TextConfig实例的指针。不可为NULL。 |
 | const char16_t *abilityName | 输入指针，指向UTF-16编码的双字节字符串。若传NULL指针，则会将abilityName设置为空字符串。函数仅读取该数据。 |
-| size_t length | 输入参数，abilityName指针指向的内存中的UTF-16字符个数（包含结尾符）。取值范围：0到127。1. 如果长度为0，abilityName会被设置为空字符串。2. UTF-16编码的最大长度为127个字符（不包含结尾符），超过127个字符会被截断。 |
+| size_t length | 输入参数，abilityName指针指向的内存中的UTF-16字符个数（不包含结尾符）。取值范围：0到127。1. 如果长度为0，abilityName会被设置为空字符串。2. UTF-16编码的最大长度为127个字符（不包含结尾符），超过127个字符会被截断。 |
 
 **返回：**
 
@@ -601,7 +613,7 @@ InputMethod_ErrorCode OH_TextConfig_GetAbilityName(InputMethod_TextConfig *confi
 
 | 类型 | 说明 |
 | -- | -- |
-| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode)：<br>     IME_ERR_OK = 0：表示成功。<br>     IME_ERR_PARAMCHECK = 401：参数检查失败，或对象句柄未注册或已失效。<br>     IME_ERR_NULL_POINTER = 12802000：非预期的空指针。 |
+| [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) | [InputMethod_ErrorCode](capi-inputmethod-types-capi-h.md#inputmethod_errorcode)：<br>     IME_ERR_OK = 0：表示成功。<br>     IME_ERR_PARAMCHECK = 401：参数检查失败，可能是abilityName为NULL或length不足，此时length会被设置为实际长度；或对象句柄未注册或已失效。<br>     IME_ERR_NULL_POINTER = 12802000：非预期的空指针。 |
 
 ### OH_TextConfig_GetConsumeKeyEvents()
 

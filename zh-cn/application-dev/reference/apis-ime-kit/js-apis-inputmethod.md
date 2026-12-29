@@ -10,7 +10,7 @@
 
 本模块是输入法框架的客户端接口，为编辑框应用提供与输入法服务的交互能力，包括输入法绑定/解绑、软键盘显示/隐藏、输入法切换、输入法列表查询、编辑框属性与光标更新、文本选择与操作事件监听、自定义消息通信等。
 
-本模块提供两大核心能力集：1）通过`InputMethodController`实现编辑框应用与输入法之间的绑定、交互和事件监听——编辑框应用绑定输入法后可控制键盘显隐、更新光标和编辑属性、监听输入法发出的文本操作事件（插入、删除、选中文本、移动光标、发送功能键和扩展动作等），以及通过自定义消息通道与输入法应用双向通信；2）通过`InputMethodSetting`实现输入法管理——获取输入法列表、查询当前输入法及子类型、订阅输入法切换事件、切换输入法及子类型、查询面板显示状态等。
+本模块提供两大核心能力集：1）通过`InputMethodController`实现编辑框应用与输入法之间的绑定、交互和事件监听——编辑框应用绑定输入法后可控制键盘显隐、更新光标和编辑属性、监听输入法发出的文本操作事件（插入、删除、选中文本、移动光标、发送功能键和扩展动作等），以及通过自定义消息通道与输入法应用双向通信；2）通过`InputMethodSetting`实现输入法管理——获取输入法列表、查询当前输入法及子类型、订阅输入法切换事件、查询面板显示状态等。切换输入法及子类型通过模块级函数（switchInputMethod/switchCurrentInputMethodSubtype/switchCurrentInputMethodAndSubtype）实现。
 
 当开发带有文本编辑框的应用（需要与输入法交互）或系统应用（需要管理输入法）时使用本模块。典型场景包括：应用中编辑框获取焦点时绑定输入法并显示键盘、编辑框失去焦点时解绑输入法并隐藏键盘、系统设置应用中切换和配置输入法等。
 
@@ -601,7 +601,7 @@ switchCurrentInputMethodAndSubtype(inputMethodProperty: InputMethodProperty, inp
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-|inputMethodProperty |  [InputMethodProperty](#inputmethodproperty8)| 是 | 目标输入法。 |
+|inputMethodProperty |  [InputMethodProperty](#inputmethodproperty8)| 是 | 目标输入法。<br>**说明：** 只需填写name和id字段即可唯一指定一个输入法，无需填写label、icon等可选字段。 |
 |inputMethodSubtype |  [InputMethodSubtype](./js-apis-inputmethod-subtype.md#inputmethodsubtype)| 是 | 目标输入法子类型。 |
 | callback | AsyncCallback&lt;boolean&gt; | 是 | 回调函数。当输入法和子类型切换成功，err为undefined，data为获取到的切换子类型结果true；否则为错误对象。 |
 
@@ -657,7 +657,7 @@ switchCurrentInputMethodAndSubtype(inputMethodProperty: InputMethodProperty, inp
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-|inputMethodProperty |  [InputMethodProperty](#inputmethodproperty8)| 是 | 目标输入法。 |
+|inputMethodProperty |  [InputMethodProperty](#inputmethodproperty8)| 是 | 目标输入法。<br>**说明：** 只需填写name和id字段即可唯一指定一个输入法，无需填写label、icon等可选字段。 |
 |inputMethodSubtype |  [InputMethodSubtype](./js-apis-inputmethod-subtype.md#inputmethodsubtype)| 是 | 目标输入法子类型。 |
 
 **返回值：**
@@ -765,8 +765,8 @@ setSimpleKeyboardEnabled(enable: boolean): void
 **示例：**
 
 ```ts
-  let enable: boolean = false;
-  inputMethod.setSimpleKeyboardEnabled(enable);
+let simpleKeyboardEnabled: boolean = false;
+inputMethod.setSimpleKeyboardEnabled(simpleKeyboardEnabled);
 ```
 
 ## inputMethod.onAttachmentDidFail<sup>22+</sup>
@@ -1625,6 +1625,8 @@ attachWithUIContext(uiContext: UIContext, textConfig: TextConfig, attachOptions?
 > **说明：**
 >
 > 需要先调用此接口，完成自绘控件与输入法的绑定，才能使用以下功能：显示/隐藏键盘、更新光标信息、更改编辑框选中范围、保存配置信息、监听处理由输入法应用发送的信息或命令等。
+>
+> 当自绘控件所在窗口通过[setWindowFocusable](../apis-arkui/arkts-apis-window-Window.md#setwindowfocusable9)设置为不可获焦窗口时，系统将无法保证自绘输入控件与输入法正常交互。若开发者希望在不可获焦窗口中绘制输入框，建议参考[不可获焦窗口中输入框与输入法交互指南](../../inputmethod/use-inputmethod-in-not-focusable-window.md)。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -1660,7 +1662,7 @@ attachWithUIContext(uiContext: UIContext, textConfig: TextConfig, attachOptions?
 import { BusinessError } from '@kit.BasicServicesKit';
 import { UIContext } from '@kit.ArkUI';
 
-let uiContext: UIContext | undefined = UIContext.getCallingScopeUIContext();
+let uiContext: UIContext = UIContext.getCallingScopeUIContext()!;
 let inputAttribute: inputMethod.InputAttribute = {
   textInputType: inputMethod.TextInputType.TEXT,
   enterKeyType: inputMethod.EnterKeyType.GO
@@ -2118,7 +2120,7 @@ setCallingWindow(windowId: number, callback: AsyncCallback&lt;void&gt;): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| windowId | number | 是 | 绑定输入法应用的应用程序所在的窗口Id。该参数应为整数。|
+| windowId | number | 是 | 绑定输入法应用的应用程序所在的窗口ID。该参数应为整数。推荐使用[getWindowProperties](../apis-arkui/arkts-apis-window-Window.md#getwindowproperties9)方法获取窗口ID属性。|
 | callback | AsyncCallback&lt;void&gt; | 是 | 回调函数。当设置成功时，err为undefined；否则为错误对象。 |
 
 **错误码：**
@@ -2138,6 +2140,7 @@ setCallingWindow(windowId: number, callback: AsyncCallback&lt;void&gt;): void
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
+// 推荐使用getWindowProperties方法获取窗口id属性，2000为示例值
 let windowId: number = 2000;
 inputMethod.getController().setCallingWindow(windowId, (err: BusinessError) => {
   if (err) {
@@ -2156,7 +2159,7 @@ setCallingWindow(windowId: number): Promise&lt;void&gt;
 
 > **说明：**
 >
-> 将绑定到输入法的应用程序所在的窗口Id传入，此窗口可以避让输入法窗口。
+> 编辑框与输入法绑定成功后，才可调用该接口设置避让软键盘的窗口。将绑定到输入法的应用程序所在的窗口Id传入，此窗口可以避让输入法窗口。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -2164,7 +2167,7 @@ setCallingWindow(windowId: number): Promise&lt;void&gt;
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| windowId | number | 是 | 绑定输入法应用的应用程序所在的窗口Id。该参数应为整数。 |
+| windowId | number | 是 | 绑定输入法应用的应用程序所在的窗口ID。该参数应为整数。推荐使用[getWindowProperties](../apis-arkui/arkts-apis-window-Window.md#getwindowproperties9)方法获取窗口ID属性。 |
 
 **返回值：**
 
@@ -2189,6 +2192,7 @@ setCallingWindow(windowId: number): Promise&lt;void&gt;
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
+// 推荐使用getWindowProperties方法获取窗口id属性，2000为示例值
 let windowId: number = 2000;
 inputMethod.getController().setCallingWindow(windowId).then(() => {
   console.info('Succeeded in setting callingWindow.');

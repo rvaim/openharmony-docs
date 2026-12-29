@@ -1,11 +1,11 @@
 # @ohos.arkui.dialog (Dialog Box)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @houguobiao-->
-<!--Designer: @houguobiao-->
+<!--Owner: @sun-xinyan-->
+<!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=1cc1bea4b7793b55d622c5d49bbefcbbf9eaf124 translatedAt=2026-12-04T11:17:56.449Z pushedAt=2026-12-07T03:27:53.607Z nl=1 -->
+<!-- md-trans-meta sourceCommit=9d0a245b1a066904289822b3bc1958c8c8d94eb5 translatedAt=2026-12-18T11:48:11.064Z pushedAt=2026-12-21T08:26:09.475Z nl=1 -->
 
 To meet the requirements of flexibly configuring and managing dialog boxes in applications, this module provides unified **Dialog** type declarations, including dialog box options, button configuration, worksheet items, and enums such as the dialog box controller, alignment, and state. To call specific APIs, use the [DialogPresenter](arkts-apis-uicontext-dialogpresenter.md) object in **UIContext**.
 
@@ -87,7 +87,7 @@ Provides basic options shared by all dialog boxes, defining common attributes su
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
-| Name                    | Type                                                         | Read-only | Optional | Description                                                         |
+| Name                    | Type                                                         | Read-Only | Optional | Description                                                         |
 | ----------------------- | ------------------------------------------------------------ | ---- | ---- | ------------------------------------------------------------ |
 | controller              | [DialogBaseController](#dialogbasecontroller)                | No   | Yes   | Dialog controller.<br/>**Atomic service API**: This API can be used in atomic services since API version 26.0.1. |
 | width                   | [Dimension](arkui-ts/ts-types.md#dimension10)                | No   | Yes   | Width of the dialog box.<br/>Default value: adaptive to the content.<br/>**Atomic service API**: This API can be used in atomic services since API version 26.0.1. |
@@ -126,12 +126,12 @@ Provides basic options shared by all dialog boxes, defining common attributes su
 | immersiveMode           | [ImmersiveMode](js-apis-promptAction.md#immersivemode15) | No   | Yes   | Mask effect of the page-level dialog box.<br/>Default value: **ImmersiveMode.DEFAULT**<br/>**Note:** This parameter takes effect only when **levelMode** is set to **LevelMode.EMBEDDED**.<br/>**Atomic service API**: This API can be used in atomic services since API version 26.0.1. |
 | levelOrder              | [LevelOrder](js-apis-promptAction.md#levelorder18)           | No   | Yes   | Display order of the dialog box.<br/>Default value: the value returned by `LevelOrder.clamp(0)`.<br/>**Atomic service API**: This API can be used in atomic services since API version 26.0.1. |
 | systemMaterial          | [SystemUiMaterial](arkui-ts/ts-universal-attributes-image-effect.md#systemuimaterial) | No   | Yes   | System material for the dialog box. Different materials have different effects and affect the background color, border, shadow, and other visual attributes of the dialog box.<br/>**NOTE**<br/>- Default value: the [ImmersiveMaterial](arkts-apis-uimaterial.md#immersivematerial) object whose **style** of [ImmersiveOptions](arkts-apis-uimaterial.md#immersiveoptions) is set to **ImmersiveStyle.ULTRA_THICK**. When this parameter is set to **undefined**, it has the same effect as the default value.<br/>- This parameter affects the [backgroundColor](arkui-ts/ts-universal-attributes-background.md#backgroundcolor), [backgroundBlurStyle](arkui-ts/ts-universal-attributes-background.md#backgroundblurstyle9), [backgroundEffect](arkui-ts/ts-universal-attributes-background.md#backgroundeffect11), [borderColor](arkui-ts/ts-universal-attributes-border.md#bordercolor), [borderWidth](arkui-ts/ts-universal-attributes-border.md#borderwidth), and [shadow](arkui-ts/ts-universal-attributes-image-effect.md#shadow) attributes. When the system material is set, the preceding attributes do not take effect.<br/>**Atomic service API**: This API can be used in atomic services since API version 26.0.1. |
-| adaptToHandedness | [HandednessFollowMode](#handednessfollowmode) | No | Yes | Whether and how the dialog box adapts to the handedness.<br>Default value: **HandednessFollowMode.NONE**<br>**Note:**<br>This parameter does not take effect when [customStyle](#dialogcustomoptions) is set to **true**, when **alignment** is not set to **DialogBaseAlignment.DEFAULT**, or when **offset** is not set to **0**.<br>**Since**: 26.1.0<br>**Atomic service API**: This API can be used in atomic services since API version 26.1.0. |
+| adaptToHandedness | [HandednessFollowMode](#handednessfollowmode) | No | Yes | Handedness follow mode of the dialog box, determining whether and how the dialog box is offset toward the trigger component or the gripping hand when it is displayed.<br>Default value: **HandednessFollowMode.NONE**<br>**NOTE**<br>This parameter does not take effect when [customStyle](#dialogcustomoptions) is set to **true**, when **alignment** is not set to **DialogBaseAlignment.DEFAULT**, or when **offset** is not set to **0**.<br>**Since**: 26.1.0<br>**Atomic service API**: This API can be used in atomic services since API version 26.1.0. |
 | colorFilterEffect | [ColorFilter](arkui-ts/ts-types.md#colorfilter9) | No | Yes | Color filter effect added for the dialog box. The color filter applies color transformation to component pixels through a 4 x 5 color matrix, which can be used to implement visual effects such as eye protection mode and color temperature adjustment.<br>**NOTE**<br>When not set or set to undefined, it does not take effect.<br>**Since**: 26.1.0<br>**Atomic service API**: This API can be used in atomic services since API version 26.1.0.<br>**Model restriction**: This API can be used only in the stage model. |
 
 **Example**
 
-This example shows how to set the dialog box to adapt to the handedness using the **adaptToHandedness** attribute in [DialogBaseOptions](#dialogbaseoptions), so that the dialog box follows the position offset of the component that triggers it.
+This example shows how to set the dialog box to follow the handedness using the **adaptToHandedness** attribute in [DialogBaseOptions](#dialogbaseoptions), so that the dialog box follows the position offset of the component that triggers it.
 
 Since API version 26.1.0, the **adaptToHandedness** attribute is added to [DialogBaseOptions](#dialogbaseoptions).
 
@@ -181,7 +181,7 @@ struct Index {
 }
 ```
 
-![Setting the dialog box to adapt to handedness](arkui-ts/figures/presentdialoghandedness.gif)
+![Setting the dialog box to follow the handedness](arkui-ts/figures/presentdialoghandedness.gif)
 
 ## DialogMessage
 
@@ -454,7 +454,7 @@ Enumerates the states of a dialog box.
 
 ## HandednessFollowMode
 
-Enumerates the modes in which a dialog box adapts to handedness.
+Enumerates the handedness follow modes of the dialog box.
 
 **Since:** 26.1.0
 
@@ -466,6 +466,6 @@ Enumerates the modes in which a dialog box adapts to handedness.
 
 | Name | Value | Description |
 | -------- | -------- | -------- |
-| NONE | 0 | Not adapted. The dialog box keeps the current layout. |
-| FOLLOW_ANCHOR | 1 | The dialog box follows the position of the component that triggers it (the most recently interacted component). |
-| FOLLOW_GRIP_HAND | 2 | The dialog box follows the handedness (the hand holding the device, as opposed to the operating hand interacting with the screen). |
+| NONE | 0 | Not follow. The dialog box keeps the current layout. |
+| FOLLOW_ANCHOR | 1 | Directional follow. The dialog box follows the position offset of the component that triggers it (the most recently interacted component). |
+| FOLLOW_GRIP_HAND | 2 | Follow by grip hand. The offset direction is determined by combining the grip hand state and the operating hand state: when holding with one hand (the operating hand is the same-side hand or is not identified), the dialog box shifts toward the grip hand side; when holding with both hands, it shifts toward the operating hand side; in other cases (operating with the opposite hand, operating hand not identified, grip hand not identified, or not holding), the default layout is kept. |

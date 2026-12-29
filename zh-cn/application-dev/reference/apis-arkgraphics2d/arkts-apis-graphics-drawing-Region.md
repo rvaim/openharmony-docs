@@ -184,9 +184,8 @@ class DrawingRenderNode extends RenderNode {
     let other = new drawing.Region();
     region.setRect(100, 100, 400, 400);
     other.setRect(150, 150, 250, 250);
-    let flag: boolean = false;
-    flag = region.isEqual(other);
-    console.info('flag: ', flag);
+    let isRegionEqual: boolean = region.isEqual(other);
+    console.info('isRegionEqual: ', isRegionEqual);
     canvas.drawRegion(region);
     canvas.drawRegion(other);
     canvas.detachPen();
@@ -229,9 +228,8 @@ class DrawingRenderNode extends RenderNode {
     let region = new drawing.Region();
     region.setRect(100, 100, 200, 200);
     region.op(new drawing.Region(220, 200, 280, 280), drawing.RegionOp.UNION);
-    let flag: boolean = false;
-    flag = region.isComplex();
-    console.info('flag :', flag);
+    let isRegionComplex: boolean = region.isComplex();
+    console.info('isRegionComplex: ', isRegionComplex);
     canvas.drawRegion(region);
     canvas.detachPen();
   }
@@ -271,11 +269,11 @@ class DrawingRenderNode extends RenderNode {
     pen.setStrokeWidth(10);
     canvas.attachPen(pen);
     let region = new drawing.Region();
-    let flag: boolean = region.isEmpty();
-    console.info('flag: ', flag);
+    let isEmptyBeforeSetRect: boolean = region.isEmpty();
+    console.info('isEmptyBeforeSetRect: ', isEmptyBeforeSetRect);
     region.setRect(100, 100, 400, 400);
-    flag = region.isEmpty();
-    console.info('flag: ', flag);
+    let isEmptyAfterSetRect: boolean = region.isEmpty();
+    console.info('isEmptyAfterSetRect: ', isEmptyAfterSetRect);
     canvas.drawRegion(region);
     canvas.detachPen();
   }
@@ -377,9 +375,8 @@ class DrawingRenderNode extends RenderNode {
     canvas.attachPen(pen);
     let region = new drawing.Region();
     region.setRect(100, 100, 400, 400);
-    let flag: boolean = false;
-    flag = region.isPointContained(200, 200);
-    console.info("region isPointContained : " + flag);
+    let isPointInRegion: boolean = region.isPointContained(200, 200);
+    console.info('isPointInRegion: ' + isPointInRegion);
     canvas.drawPoint(200, 200);
     canvas.drawRegion(region);
     canvas.detachPen();
@@ -480,9 +477,8 @@ class DrawingRenderNode extends RenderNode {
     let other = new drawing.Region();
     region.setRect(100, 100, 400, 400);
     other.setRect(150, 150, 250, 250);
-    let flag: boolean = false;
-    flag = region.isRegionContained(other);
-    console.info("region isRegionContained : " + flag);
+    let isOtherInRegion: boolean = region.isRegionContained(other);
+    console.info('isOtherInRegion: ' + isOtherInRegion);
     canvas.drawRegion(region);
     canvas.drawRegion(other);
     canvas.detachPen();
@@ -539,11 +535,10 @@ class DrawingRenderNode extends RenderNode {
     canvas.attachPen(pen);
     let region = new drawing.Region();
     region.setRect(200, 200, 400, 400);
-    let othregion = new drawing.Region();
-    othregion.setRect(110, 110, 240, 240);
-    let flag: boolean = false;
-    flag = region.op(othregion, drawing.RegionOp.REPLACE);
-    console.info("region op : " + flag);
+    let otherRegion = new drawing.Region();
+    otherRegion.setRect(110, 110, 240, 240);
+    let isOpSucceed: boolean = region.op(otherRegion, drawing.RegionOp.REPLACE);
+    console.info('isOpSucceed: ' + isOpSucceed);
     canvas.drawRegion(region);
     canvas.detachPen();
   }
@@ -601,9 +596,8 @@ class DrawingRenderNode extends RenderNode {
     canvas.attachPen(pen);
     let region = new drawing.Region();
     region.setRect(100, 100, 400, 400);
-    let flag: boolean = false;
-    flag = region.quickReject(50, 50, 70, 70);
-    console.info("region quickReject : " + flag);
+    let isRejected: boolean = region.quickReject(50, 50, 70, 70);
+    console.info('isRejected: ' + isRejected);
     canvas.drawRegion(region);
     canvas.detachPen();
   }
@@ -649,11 +643,11 @@ class DrawingRenderNode extends RenderNode {
     pen.setStrokeWidth(10);
     canvas.attachPen(pen);
     let region = new drawing.Region();
+    region.setRect(100, 100, 400, 400);
     let region2 = new drawing.Region();
-    region2.setRect(100, 100, 400, 400);
-    let flag: boolean = false;
-    flag = region.quickRejectRegion(region2);
-    console.info("region quickRejectRegion: " + flag);
+    region2.setRect(500, 500, 600, 600);
+    let isRejected: boolean = region.quickRejectRegion(region2);
+    console.info('isRejected: ' + isRejected);
     canvas.drawRegion(region);
     canvas.detachPen();
   }
@@ -883,16 +877,15 @@ class DrawingRenderNode extends RenderNode {
     pen.setStrokeWidth(10);
     canvas.attachPen(pen);
     let region = new drawing.Region();
-    let flag: boolean = false;
-    flag = region.isRect();
-    console.info('flag :', flag);
+    let isSingleRectAfterInit: boolean = region.isRect();
+    console.info('isSingleRectAfterInit :', isSingleRectAfterInit);
     region.setRect(100, 100, 200, 200);
-    flag = region.isRect();
-    console.info('flag :', flag);
+    let isSingleRectAfterSetRect: boolean = region.isRect();
+    console.info('isSingleRectAfterSetRect :', isSingleRectAfterSetRect);
     let other = new drawing.Region(220, 200, 280, 280);
     region.op(other, drawing.RegionOp.UNION);
-    flag = region.isRect();
-    console.info('flag :', flag);
+    let isSingleRectAfterUnion: boolean = region.isRect();
+    console.info('isSingleRectAfterUnion :', isSingleRectAfterUnion);
     canvas.drawRegion(region);
     canvas.detachPen();
   }
@@ -943,13 +936,12 @@ class DrawingRenderNode extends RenderNode {
     pen.setStrokeWidth(10);
     canvas.attachPen(pen);
     let region = new drawing.Region();
-    let flag: boolean = false;
-    flag = region.quickContains(10, 10, 100, 100);
-    console.info('flag :', flag);
+    let isEmptyRegionContainsRect: boolean = region.quickContains(10, 10, 100, 100);
+    console.info('isEmptyRegionContainsRect :', isEmptyRegionContainsRect);
     let other = new drawing.Region();
-    other.setRect(100, 100, 200, 200);
-    flag = other.quickContains(10, 10, 100, 100);
-    console.info('flag :', flag);
+    other.setRect(0, 0, 200, 200);
+    let isOtherContainsRect: boolean = other.quickContains(10, 10, 100, 100);
+    console.info('isOtherContainsRect :', isOtherContainsRect);
     canvas.drawRegion(region);
     canvas.drawRegion(other);
     canvas.detachPen();

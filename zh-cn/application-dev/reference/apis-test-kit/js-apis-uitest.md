@@ -3175,7 +3175,7 @@ import { Driver } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  // 注入Ctrl+Alt+Delete组合键。
+  // 注入Ctrl+Alt+Enter组合键。
   await driver.triggerCombineKeys(2072, 2047, 2035);
 }
 ```
@@ -6435,15 +6435,6 @@ isActived(): Promise\<boolean>
 | ----------------- | ------------------------------------------------------------ |
 | Promise\<boolean> | Promise对象，返回窗口对象是否为用户正在交互窗口。true表示是交互窗口。false表示非交互窗口。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[UiTest错误码](errorcode-uitest.md)。
-
-| 错误码ID | 错误信息                               |
-| -------- | ---------------------------------------- |
-| 17000002 | The API does not support concurrent calls. |
-| 17000004 | The window or component is invisible or destroyed.           |
-
 **示例：**
 
 ```ts
@@ -6914,10 +6905,10 @@ async function demo() {
   // 创建UI事件监听器。
   let observer: UIEventObserver = driver.createUIEventObserver();
   // 定义回调函数，输出toast控件的属性信息。
-  let callback = (UIElementInfo: UIElementInfo) => {
-    console.info(UIElementInfo.bundleName);
-    console.info(UIElementInfo.text);
-    console.info(UIElementInfo.type);
+  let callback = (uiElementInfo: UIElementInfo) => {
+    console.info(uiElementInfo.bundleName);
+    console.info(uiElementInfo.text);
+    console.info(uiElementInfo.type);
   }
   // 订阅toast控件出现事件。
   observer.once('toastShow', callback);
@@ -6958,10 +6949,10 @@ import { Driver, UIElementInfo, UIEventObserver } from '@kit.TestKit';
 async function demo() {
   let driver: Driver = Driver.create();
   let observer: UIEventObserver = driver.createUIEventObserver();
-  let callback = (UIElementInfo: UIElementInfo) => {
-    console.info(UIElementInfo.bundleName);
-    console.info(UIElementInfo.text);
-    console.info(UIElementInfo.type);
+  let callback = (uiElementInfo: UIElementInfo) => {
+    console.info(uiElementInfo.bundleName);
+    console.info(uiElementInfo.text);
+    console.info(uiElementInfo.type);
   }
   observer.once('dialogShow', callback);
 }
@@ -7008,12 +6999,12 @@ async function demo() {
     timeout: 20000,
     bundleName: 'com.example.myapplication'  // 请开发者替换为实际包名。
   }
-  let callback = (UIElementInfo: UIElementInfo) => {
-    console.info(UIElementInfo.bundleName);
-    console.info(UIElementInfo.text);
-    console.info(UIElementInfo.type);
-    console.info(UIElementInfo.windowChangeType?.toString());
-    console.info(UIElementInfo.windowId?.toString());
+  let callback = (uiElementInfo: UIElementInfo) => {
+    console.info(uiElementInfo.bundleName);
+    console.info(uiElementInfo.text);
+    console.info(uiElementInfo.type);
+    console.info(uiElementInfo.windowChangeType?.toString());
+    console.info(uiElementInfo.windowId?.toString());
   }
   observer.once('windowChange', WindowChangeType.WINDOW_ADDED, options, callback);
 }
@@ -7060,17 +7051,17 @@ async function demo() {
     timeout: 20000,
     on: ON.id('123')  // 请开发者替换为实际存在的控件id值。
   };
-  let callback = (UIElementInfo: UIElementInfo) => {
-    console.info(UIElementInfo.bundleName);
-    console.info(UIElementInfo.text);
-    console.info(UIElementInfo.type);
-    console.info(UIElementInfo.componentEventType?.toString());
-    console.info(UIElementInfo.windowId?.toString());
-    console.info(UIElementInfo.componentId);
-    console.info(UIElementInfo.componentRect?.left.toString());
-    console.info(UIElementInfo.componentRect?.top.toString());
-    console.info(UIElementInfo.componentRect?.right.toString());
-    console.info(UIElementInfo.componentRect?.bottom.toString());
+  let callback = (uiElementInfo: UIElementInfo) => {
+    console.info(uiElementInfo.bundleName);
+    console.info(uiElementInfo.text);
+    console.info(uiElementInfo.type);
+    console.info(uiElementInfo.componentEventType?.toString());
+    console.info(uiElementInfo.windowId?.toString());
+    console.info(uiElementInfo.componentId);
+    console.info(uiElementInfo.componentRect?.left.toString());
+    console.info(uiElementInfo.componentRect?.top.toString());
+    console.info(uiElementInfo.componentRect?.right.toString());
+    console.info(uiElementInfo.componentRect?.bottom.toString());
   };
   observer.once('componentEventOccur', ComponentEventType.COMPONENT_CLICKED, option, callback);
 }
@@ -7259,7 +7250,7 @@ clickable(b?: boolean): By
 // xxx.test.ets
 import { By, BY } from '@kit.TestKit';
 
-let by: By = BY.clickable(true); // 使用静态构造器BY创建By对象，指定目标控件的可点击状态属性。
+let by: By = BY.clickable(); // 使用静态构造器BY创建By对象，指定目标控件的可点击状态属性。
 ```
 
 
@@ -7625,7 +7616,7 @@ import { UiDriver, BY, UiComponent } from '@kit.TestKit';
 async function demo() {
   let driver: UiDriver = UiDriver.create();
   let button: UiComponent = await driver.findComponent(BY.type('Button'));
-  let str_key = await button.getKey();
+  let key = await button.getKey();
 }
 ```
 
@@ -8112,16 +8103,6 @@ assertComponentExist(by: By): Promise\<void>
 | 类型             | 说明              |
 |----------------|-----------------|
 | Promise\<void> | Promise对象，无返回结果。 |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[UiTest错误码](errorcode-uitest.md)。
-
-| 错误码ID | 错误信息                                         |
-| -------- | ------------------------------------------------ |
-| 401      | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.|
-| 17000002 | The API does not support concurrent calls. |
-| 17000003 | if the assertion failed.                         |
 
 **示例：**
 

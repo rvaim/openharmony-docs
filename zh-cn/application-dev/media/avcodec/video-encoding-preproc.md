@@ -13,7 +13,7 @@ status: active
 <!--Owner: @rchdlee-->
 <!--Designer: @dpy2650-->
 <!--Tester: @cyakee-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 从API版本26.0.0开始，支持编码前处理功能，包含降采样、裁剪和丢帧能力。
 

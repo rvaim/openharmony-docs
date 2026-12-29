@@ -21,7 +21,7 @@ target_link_libraries(entry PUBLIC libhuks_ndk.z.so)
 
 2. 初始化密钥属性集。
 
-3. 调用[OH_Huks_GenerateKeyItem](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_generatekeyitem)生成密钥，具体请参考[密钥生成](huks-key-generation-overview.md)。
+3. 调用[OH_Huks_GenerateKeyItem()](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_generatekeyitem)生成密钥，具体请参考[密钥生成](huks-key-generation-overview.md)。
 
 除此之外，开发者也可以参考[密钥导入](huks-key-import-overview.md)，导入已有的密钥。
 
@@ -31,7 +31,7 @@ target_link_libraries(entry PUBLIC libhuks_ndk.z.so)
 
 2. 获取待加密的数据。
 
-3. 调用[OH_Huks_InitParamSet](../../reference/apis-universal-keystore-kit/capi-native-huks-param-h.md#oh_huks_initparamset)指定算法参数配置。
+3. 调用[OH_Huks_InitParamSet()](../../reference/apis-universal-keystore-kit/capi-native-huks-param-h.md#oh_huks_initparamset)指定算法参数配置。
     
    文档中提供多个示例，当使用不同算法时，请注意配置对应参数。
    - 使用AES算法加密，选取的分组模式为CBC时，参数IV必选，请见开发案例：[AES/CBC/NoPadding](#aescbcnopadding)。
@@ -45,9 +45,9 @@ target_link_libraries(entry PUBLIC libhuks_ndk.z.so)
    
    详细规格请参考[加密/解密介绍及算法规格](huks-encryption-decryption-overview.md)。
 
-4. 调用[OH_Huks_InitSession](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_initsession)初始化密钥会话，并获取会话的句柄handle。
+4. 调用[OH_Huks_InitSession()](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_initsession)初始化密钥会话，并获取会话的句柄handle。
 
-5. 调用[OH_Huks_FinishSession](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_finishsession)结束密钥会话，获取加密后的密文。
+5. 调用[OH_Huks_FinishSession()](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_finishsession)结束密钥会话，获取加密后的密文。
 
 **解密**
 
@@ -55,7 +55,7 @@ target_link_libraries(entry PUBLIC libhuks_ndk.z.so)
 
 2. 获取待解密的密文。
 
-3. 调用[OH_Huks_InitParamSet](../../reference/apis-universal-keystore-kit/capi-native-huks-param-h.md#oh_huks_initparamset)指定算法参数配置。
+3. 调用[OH_Huks_InitParamSet()](../../reference/apis-universal-keystore-kit/capi-native-huks-param-h.md#oh_huks_initparamset)指定算法参数配置。
 
    文档中提供多个示例，当使用不同算法时，请注意配置对应参数。
    - 使用AES算法解密，用例中选取的分组模式为GCM时，必须要填参数NONCE和参数AEAD，AAD可选，请见开发案例：[AES/GCM/NoPadding](#aesgcmnopadding)。
@@ -63,13 +63,13 @@ target_link_libraries(entry PUBLIC libhuks_ndk.z.so)
    
    详细规格请参考[加密/解密介绍及算法规格](huks-encryption-decryption-overview.md)。
 
-4. 调用[OH_Huks_InitSession](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_initsession)初始化密钥会话，并获取会话的句柄handle。
+4. 调用[OH_Huks_InitSession()](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_initsession)初始化密钥会话，并获取会话的句柄handle。
 
-5. 调用[OH_Huks_FinishSession](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_finishsession)结束密钥会话，获取解密后的数据。
+5. 调用[OH_Huks_FinishSession()](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_finishsession)结束密钥会话，获取解密后的数据。
 
 **删除密钥**
 
-当密钥废弃不用时，需要调用OH_Huks_DeleteKeyItem删除密钥，具体请参考[密钥删除](huks-delete-key-ndk.md)。
+当密钥废弃不用时，需要调用OH_Huks_DeleteKeyItem()删除密钥，具体请参考[密钥删除](huks-delete-key-ndk.md)。
 
 ## 开发案例
 
@@ -656,7 +656,7 @@ static napi_value EncDecKey(napi_env env, napi_callback_info info)
             break;
         }
         /*
-         * 1.3. 调用generateKeyItem
+         * 1.3. 调用generateKeyItem()
          */
         ohResult = OH_Huks_GenerateKeyItem(&keyAlias, genParamSet, nullptr);
         if (ohResult.errorCode != OH_HUKS_SUCCESS) {
@@ -683,10 +683,10 @@ static napi_value EncDecKey(napi_env env, napi_callback_info info)
         uint8_t cipher[AES_COMMON_SIZE] = {0};
         struct OH_Huks_Blob cipherText = {AES_COMMON_SIZE, cipher};
         /*
-         * 2.4. 调用initSession获取handle
+         * 2.4. 调用initSession()获取handle
          */
         /*
-         * 2.5. 调用finishSession获取加密后的密文
+         * 2.5. 调用finishSession()获取加密后的密文
          */
         ohResult = HksAesCipherTestEncrypt(&keyAlias, encryptParamSet, &inData, &cipherText);
         if (ohResult.errorCode != OH_HUKS_SUCCESS) {
@@ -713,10 +713,10 @@ static napi_value EncDecKey(napi_env env, napi_callback_info info)
         uint8_t plain[AES_COMMON_SIZE] = {0};
         struct OH_Huks_Blob plainText = {AES_COMMON_SIZE, plain};
         /*
-         * 3.4. 调用initSession获取handle
+         * 3.4. 调用initSession()获取handle
          */
         /*
-         * 3.5. 调用finishSession获取解密后的数据
+         * 3.5. 调用finishSession()获取解密后的数据
          */
         ohResult = HksAesCipherTestDecrypt(&keyAlias, decryptParamSet, &cipherText, &plainText);
     } while (0);
@@ -726,7 +726,7 @@ static napi_value EncDecKey(napi_env env, napi_callback_info info)
      * 4.1. 获取密钥别名
      */
     /*
-     * 4.2. 调用deleteKeyItem删除密钥    
+     * 4.2. 调用deleteKeyItem()删除密钥    
      */
     (void)OH_Huks_DeleteKeyItem(&keyAlias, genParamSet);
         

@@ -6,7 +6,7 @@
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
 
-沉浸光感效果由材质滤镜、折射、高光、阴影等多层效果叠加而成，渲染时需要消耗GPU资源，不合理使用会显著增加功耗。
+从API版本26.0.0开始，ArkUI新增沉浸光感。沉浸光感效果由材质滤镜、折射、高光、阴影等多层效果叠加而成，渲染时需要消耗GPU资源，不合理使用会显著增加功耗。
 
 总体优化原则：沉浸光感效果作为一种"稀缺"视觉资源使用，需控制面积与层数、不应固定显示在视频动图动画等变化的内容之上。建议遵循以下功耗优化，获得沉浸光感体验的同时降低性能与功耗的影响。
 
@@ -190,6 +190,7 @@ Column() {
 
 // 反例：在包含大量子项的列表外层开启反色，所有子项颜色都参与计算
 Column() {
+  // this.largeList为开发者自行定义的大量列表数据（如包含大量文本项的数组），需自行实现
   ForEach(this.largeList, (item: string) => {
     Text(item).fontColor($r('app.color.text'))
   })
@@ -212,6 +213,7 @@ new uiMaterial.ImmersiveMaterial({
 })
 
 // 反例：在定时器中频繁修改材质颜色，反复触发材质重算
+// this.materialColor为开发者自行定义的材质颜色变量，this.nextColor()为开发者自行定义的取色方法，均需自行实现
 setInterval(() => {
   this.materialColor = this.nextColor()
 }, 100)

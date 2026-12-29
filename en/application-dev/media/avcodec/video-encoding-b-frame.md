@@ -13,7 +13,7 @@ status: active
 <!--Owner: @jiangfan56-->
 <!--Designer: @dpy2650--->
 <!--Tester: @cyakee-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=20dd16e4c8bf8122ab82f5fb31fbfc205cf490e8 translatedAt=2026-12-07T07:40:04.951Z nl=1 -->
 
 B-frame video encoding is supported from API version 20.

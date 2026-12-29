@@ -1232,7 +1232,7 @@ When this attribute is not explicitly called, the default serif font family of t
 
 | Name   | Type  | Mandatory  | Description                    |
 | ------ | ------ | ---- | ------------------------ |
-| family | string | Yes   | Serif font family to set.<br>When **null** or **undefined** is passed in, the sans-serif font family is **serif**.|
+| family | string | Yes   | Serif font family to set.<br>When **null** or **undefined** is passed in, the serif font family is **serif**.|
 
 **Example**
 
@@ -1271,7 +1271,7 @@ When this attribute is not explicitly called, the default standard font family o
 
 | Name   | Type  | Mandatory  | Description                  |
 | ------ | ------ | ---- | ---------------------- |
-| family | string | Yes   | Standard font family to set.<br>When **null** or **undefined** is passed in, the sans-serif font family is **sans-serif**.|
+| family | string | Yes   | Standard font family to set.<br>When **null** or **undefined** is passed in, the standard font family is **sans-serif**.|
 
 **Example**
 
@@ -2805,7 +2805,7 @@ If this method is used together with [selectionMenuOptions<sup>(deprecated)</sup
 
 | Name             | Type                             | Mandatory  | Description         |
 | ------------------- | ------------------------------   | ------ | ------------- |
-| editMenu | [EditMenuOptions](../apis-arkui/arkui-ts/ts-text-common.md#editmenuoptions) | Yes | Custom text menu options for the Web component.<br>The number of menu items, the content size, and the icon size are consistent with those of the ArkUI [Menu](../apis-arkui/arkui-ts/ts-basic-components-menu.md) component.<br>Among the system-provided ID enum values ([TextMenuItemId](../apis-arkui/arkui-ts/ts-text-common.md#textmenuitemid12)) in the menu, only CUT, COPY, PASTE, SELECT_ALL, TRANSLATE, SEARCH, and AI_WRITER are supported in the Web component.<br>In the onMenuItemClick function, the textRange parameter is meaningless in the Web component, and the value passed in is -1.|
+| editMenu | [EditMenuOptions](../apis-arkui/arkui-ts/ts-text-common.md) | Yes | Custom text menu options for the Web component.<br>The number of menu items, the content size, and the icon size are consistent with those of the ArkUI [Menu](../apis-arkui/arkui-ts/ts-basic-components-menu.md) component.<br>Among the system-provided ID enum values ([TextMenuItemId](../apis-arkui/arkui-ts/ts-text-common.md#textmenuitemid12)) in the menu, only CUT, COPY, PASTE, SELECT_ALL, TRANSLATE, SEARCH, and AI_WRITER are supported in the Web component.<br>In the onMenuItemClick function, the textRange parameter is meaningless in the Web component, and the value passed in is -1.|
 
 **Example**
 

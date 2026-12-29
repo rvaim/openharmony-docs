@@ -117,7 +117,7 @@ Defines the visual types for the native module.
 | [ArkUI_ErrorCode OH_ArkUI_Matrix4_TransformPoint(const ArkUI_Matrix4* matrix, const ArkUI_PointF* oriPoint, ArkUI_PointF* result)](#oh_arkui_matrix4_transformpoint) | - | Calculates the new coordinates of a point after matrix transformation.|
 | [ArkUI_ErrorCode OH_ArkUI_Matrix4_SetPolyToPoly(ArkUI_Matrix4* matrix, const ArkUI_PointF* src, const ArkUI_PointF* dst, const uint32_t pointCount)](#oh_arkui_matrix4_setpolytopoly) | - | Maps the vertex coordinates of a polygon to those of another polygon and calculates the required matrix. The value of **pointCount** determines the type of transformation to be calculated: The value **0** indicates an identity matrix transformation, **1** indicates translation, **2** indicates rotation or scaling, **3** indicates an affine transformation, and **4** indicates a perspective transformation. If any other value is passed, [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) is returned.|
 | [ArkUI_ErrorCode OH_ArkUI_Matrix4_GetElements(const ArkUI_Matrix4* matrix, float* result)](#oh_arkui_matrix4_getelements) | - | Obtains the 16 elements of a fourth-order matrix. The array is stored in row-major order. The length must be greater than or equal to 16. Otherwise, undefined behavior occurs.|
-| [ArkUI_MotionPathOptions* OH_ArkUI_MotionPathOptions_Create()](#oh_arkui_motionpathoptions_create) | - | Creates a motion path option for path animation. When the object is no longer used, call [OH_ArkUI_MotionPathOptions_Dispose](#oh_arkui_motionpathoptions_dispose) to dispose of it.|
+| [ArkUI_MotionPathOptions* OH_ArkUI_MotionPathOptions_Create()](#oh_arkui_motionpathoptions_create) | - | Creates motion path options for path animation. When the object is no longer used, call [OH_ArkUI_MotionPathOptions_Dispose](#oh_arkui_motionpathoptions_dispose) to dispose of it.|
 | [void OH_ArkUI_MotionPathOptions_Dispose(ArkUI_MotionPathOptions* options)](#oh_arkui_motionpathoptions_dispose) | - | Disposes of a motion path option of path animation.|
 | [ArkUI_ErrorCode OH_ArkUI_MotionPathOptions_SetPath(ArkUI_MotionPathOptions* options, const char* svgPath)](#oh_arkui_motionpathoptions_setpath) | - | Sets the motion path of path animation.|
 | [ArkUI_ErrorCode OH_ArkUI_MotionPathOptions_GetPath(const ArkUI_MotionPathOptions* options, char* svgPathBuffer, const int32_t bufferSize, int32_t* writeLength)](#oh_arkui_motionpathoptions_getpath) | - | Obtains the motion path string stored in the motion path configuration item of the path animation.|
@@ -1793,7 +1793,7 @@ ArkUI_MotionPathOptions* OH_ArkUI_MotionPathOptions_Create()
 
 **Description**
 
-Creates a motion path option for path animation. When the object is no longer used, call [OH_ArkUI_MotionPathOptions_Dispose](#oh_arkui_motionpathoptions_dispose) to dispose of it.
+Creates motion path options for path animation. When the object is no longer used, call [OH_ArkUI_MotionPathOptions_Dispose](#oh_arkui_motionpathoptions_dispose) to dispose of it.
 
 **Since**: 23
 

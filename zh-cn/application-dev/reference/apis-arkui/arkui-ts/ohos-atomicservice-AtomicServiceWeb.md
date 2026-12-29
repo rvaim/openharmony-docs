@@ -166,7 +166,7 @@ setCustomUserAgent(userAgent: string): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[错误码](../../apis-arkweb/errorcode-webview.md)。
+以下错误码的详细介绍请参见[通用错误码](../../errorcode-universal.md)和[Webview错误码](../../apis-arkweb/errorcode-webview.md)。
 
 | 错误码ID    | 错误信息                                                                                             |
 |----------|--------------------------------------------------------------------------------------------------|
@@ -299,7 +299,7 @@ accessStep(step: number): boolean
 
 **错误码：**
 
-以下错误码的详细介绍请参见[错误码](../../apis-arkweb/errorcode-webview.md)。
+以下错误码的详细介绍请参见[通用错误码](../../errorcode-universal.md)和[Webview错误码](../../apis-arkweb/errorcode-webview.md)。
 
 | 错误码ID    | 错误信息                                                                                             |
 |----------|--------------------------------------------------------------------------------------------------|
@@ -325,7 +325,7 @@ loadUrl(url: string | Resource, headers?: Array\<WebHeader>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[错误码](../../apis-arkweb/errorcode-webview.md)。
+以下错误码的详细介绍请参见[通用错误码](../../errorcode-universal.md)和[Webview错误码](../../apis-arkweb/errorcode-webview.md)。
 
 | 错误码ID    | 错误信息                                                                                             |
 |----------|--------------------------------------------------------------------------------------------------|

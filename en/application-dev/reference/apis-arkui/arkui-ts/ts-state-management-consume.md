@@ -6,7 +6,7 @@
 <!--Designer: @zhangboren-->
 <!--Tester: @TerryTsao-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=79e4597a11fe0470e85a7a6ec526decbb0cbcff4 translatedAt=2026-07-15T07:36:41.417Z pushedAt=2026-07-15T08:01:38.939Z -->
+<!-- md-trans-meta sourceCommit=5ac6b39f48118dd66b381f14d1bcd4688c361092 translatedAt=2026-12-23T03:22:11.666Z pushedAt=2026-12-23T08:44:44.906Z nl=1 -->
 
 [@Provide](./ts-state-management-provide.md) and **\@Consume** are used together for [state management V1](../../../ui/state-management/arkts-state-management-overview.md#state-management-v1) to implement two-way synchronization across component levels. This is applicable to scenarios where states need to be shared among multiple layers of nested components. It simplifies the communication logic between components by avoiding the complexity of layer-by-layer data transfer. As a data consumer, the variable decorated with **\@Consume** establishes a bidirectional binding relationship with the variable decorated with **\@Provide** through an alias or variable name. When a variable decorated with **\@Provide** or **\@Consume** changes, the change is automatically synchronized to the other party. An alias is preferred for matching. If no alias is set, a variable name is used for matching.
 
@@ -16,9 +16,9 @@ For details, see [@Provide and @Consume Decorators: Two-Way Synchronization with
 >
 > This decorator is supported since API version 7.
 >
-> Since API version 20, **\@Consume** decorated variables support default value assignment. If no matching variable decorated with **\@Provide** is found, the **\@Consume** decorated variable initializes with its default value. When a matching variable decorated with **\@Provide** is found, the **\@Consume** decorated variable uses the value of the @Provide decorated variable, and the default value is ignored.
+> Since API version 20, **@Consume** decorated variables support default value assignment. If no matching variable decorated with **@Provide** is found, the **@Consume** decorated variable initializes with its default value. When a matching variable decorated with **@Provide** is found, the **@Consume** decorated variable uses the value of the **@Provide** decorated variable, and the default value is ignored.
 >
-> Since API version 20, cross-BuilderNode pairing of **\@Provide**/**\@Consume** decorated variables is supported. In the BuilderNode scenario, a BuilderNode constructs nodes before being mounted to the tree. Therefore, the **\@Consume** decorated variable defined inside the BuilderNode must be assigned a default value. After the BuilderNode is mounted to the tree, the framework retrieves the **\@Provide** decorated variable closest to the BuilderNode again and establishes a two-way synchronization relationship with the variable.
+> Since API version 20, cross-BuilderNode pairing of **@Provide**/**@Consume** decorated variables is supported. In the BuilderNode scenario, a BuilderNode constructs nodes before being mounted to the tree. Therefore, the **@Consume** decorated variable defined inside the BuilderNode must be assigned a default value. After the BuilderNode is mounted to the tree, the framework retrieves the **@Provide** decorated variable closest to the BuilderNode again and establishes a two-way synchronization relationship with the variable.
 
 ## @Consume
 
@@ -69,3 +69,4 @@ struct Child {
   }
 }
 ```
+

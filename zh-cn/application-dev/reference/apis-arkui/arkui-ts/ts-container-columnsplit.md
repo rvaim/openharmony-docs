@@ -17,7 +17,7 @@
 
 ColumnSplit通过分割线限制子组件的高度。初始化时，分割线位置根据子组件的高度来计算。初始化后，动态修改子组件的高度不生效，分割线位置保持不变。设置resizeable(true)后，可通过拖动相邻分割线改变子组件高度。
 
-初始化后，当动态修改[margin](ts-universal-attributes-size.md#margin)、[border](ts-universal-attributes-border.md#border)、[padding](ts-universal-attributes-size.md#padding)通用属性导致子组件尺寸大于相邻分割线间距时，不支持拖动分割线改变子组件的高度。
+初始化后，当动态修改[margin()](ts-universal-attributes-size.md#margin)、[border()](ts-universal-attributes-border.md#border)、[padding()](ts-universal-attributes-size.md#padding)通用属性导致子组件尺寸大于相邻分割线间距时，不支持拖动分割线改变子组件的高度。
 ## 接口
 
 ColumnSplit()
@@ -44,7 +44,7 @@ resizeable(value: boolean)
 
 >  **说明：**
 >
-> 初始化后，当动态修改[margin](ts-universal-attributes-size.md#margin)、[border](ts-universal-attributes-border.md#border)、[padding](ts-universal-attributes-size.md#padding)通用属性导致子组件尺寸大于相邻分割线间距时，不支持拖动分割线改变子组件的高度。
+> 初始化后，当动态修改[margin()](ts-universal-attributes-size.md#margin)、[border()](ts-universal-attributes-border.md#border)、[padding()](ts-universal-attributes-size.md#padding)通用属性导致子组件尺寸大于相邻分割线间距时，不支持拖动分割线改变子组件的高度。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -93,7 +93,7 @@ divider(value: ColumnSplitDividerStyle | null)
 >
 > 与[RowSplit](ts-container-rowsplit.md)相同，ColumnSplit的分割线可调整上下两侧子组件的高度，子组件的高度调整范围受其最大最小高度限制。
 >
-> 支持[clip](ts-universal-attributes-sharp-clipping.md#clip12)、[margin](ts-universal-attributes-size.md#margin)等通用属性，未设置clip属性时，其默认值为true。
+> 支持[clip()](ts-universal-attributes-sharp-clipping.md#clip12)、[margin()](ts-universal-attributes-size.md#margin)等通用属性，未设置clip属性时，其默认值为true。
 
 ## 事件
 

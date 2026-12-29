@@ -4,7 +4,7 @@
 <!--Owner: @boxwall-->
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=24d41a0bca6541c58a989fa09a384d3cf0eeb920 translatedAt=2026-11-03T04:38:19.376Z pushedAt=2026-11-04T03:11:47.066Z nl=1 -->
 
 This module provides the system sound effect playback capability, including loading and unloading of system sounds, and supports the playback of system sound effects such as photo capture and video recording. When standard system notification sounds need to be integrated into an application to improve user experience consistency, use the APIs of this module to complete the related operations.

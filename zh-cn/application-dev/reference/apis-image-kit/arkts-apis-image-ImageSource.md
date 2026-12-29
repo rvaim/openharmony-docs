@@ -4,7 +4,7 @@
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 ImageSource类，用于获取图片相关信息。
 
@@ -1485,6 +1485,8 @@ createPixelMapUsingAllocatorSync(options?: DecodingOptions, allocatorType?: Allo
 **示例：**
 
 ```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
 async function CreatePixelMapUsingAllocatorSync(context : Context) {
   // 此处'test.jpg'仅作示例，请开发者自行替换，否则imageSource创建失败会导致后续无法正常执行。
   let filePath: string = context.filesDir + "/test.jpg";
@@ -1499,11 +1501,15 @@ async function CreatePixelMapUsingAllocatorSync(context : Context) {
     cropAndScaleStrategy: image.CropAndScaleStrategy.CROP_FIRST,
     index: 0
   };
-  let pixelmap = imageSource.createPixelMapUsingAllocatorSync(decodingOptions, image.AllocatorType.AUTO);
-  if (pixelmap != undefined) {
+  try {
+    const pixelmap: image.PixelMap =
+      imageSource.createPixelMapUsingAllocatorSync(decodingOptions, image.AllocatorType.AUTO);
     console.info('Succeeded in creating pixelMap object.');
-  } else {
-    console.error('Failed to create pixelMap.');
+    // 使用完成后及时释放。
+    pixelmap.release();
+  } catch (err) {
+    const error = err as BusinessError;
+    console.error(`Failed to create pixelMap, code is ${error.code}, message is ${error.message}`);
   }
 }
 ```

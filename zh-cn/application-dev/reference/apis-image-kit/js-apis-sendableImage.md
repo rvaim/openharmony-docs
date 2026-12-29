@@ -4,7 +4,7 @@
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 本模块基于[Sendable](../../arkts-utils/arkts-sendable.md)对象，提供图片处理效果，包括通过属性创建PixelMap、读取图像像素数据、读取区域内的图片数据等。
 
@@ -1379,7 +1379,8 @@ rotate(angle: number): Promise\<void>
 
 > **说明：**
 >
-> - 旋转角度入参无限制，超出[0, 360]时将根据圆周360°自动矫正（例如，-100°与260°效果相同）；[YUV](../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式仅支持90°倍数的旋转角。
+> - 非[YUV](../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：旋转角度入参无限制，超出[0, 360]时将以360°为周期自动矫正。例如，-100°与260°效果相同。
+> - YUV格式：仅支持90°整数倍的旋转角，其他角度不做旋转且不返回错误。入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。例如，90.5°按90°旋转，89.9°不做旋转。入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。例如，-90°按270°旋转。入参大于等于360°时不做矫正，因此不会旋转。例如，450°不做旋转。
 > - 如果图片旋转的角度不是90的整数倍，旋转后图片的尺寸会发生改变。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
@@ -1421,7 +1422,8 @@ rotateSync(angle: number): void
 
 > **说明：**
 >
-> - 旋转角度入参无限制，超出[0, 360]时将根据圆周360°自动矫正（例如，-100°与260°效果相同）；[YUV](../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式仅支持90°倍数的旋转角。
+> - 非[YUV](../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：旋转角度入参无限制，超出[0, 360]时将以360°为周期自动矫正。例如，-100°与260°效果相同。
+> - YUV格式：仅支持90°整数倍的旋转角，其他角度不做旋转且不抛出异常。入参在0°到360°之间时，舍弃小数部分后，等于90°、180°或270°则旋转。例如，90.5°按90°旋转，89.9°不做旋转。入参小于0°时，先加上360°的整数倍矫正到0°到360°之间，再按上述规则处理。例如，-90°按270°旋转。入参大于等于360°时不做矫正，因此不会旋转。例如，450°不做旋转。
 > - 如果图片旋转的角度不是90的整数倍，旋转后图片的尺寸会发生改变。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
@@ -2104,7 +2106,7 @@ createImageSource(buf: ArrayBuffer): ImageSource
 import { sendableImage } from '@kit.ImageKit';
 
 async function CreateImageSource() {
-  const buf: ArrayBuffer = new ArrayBuffer(96); // 96为需要创建的像素buffer大小，取值为：height * width *4。
+  const buf: ArrayBuffer = new ArrayBuffer(96); // 96为示例buffer大小，实际应传入未解码的图片数据（如JPEG、PNG等格式），不可传入RGBA、YUV等像素buffer数据。
   const sendableImageSourceObj: sendableImage.ImageSource = sendableImage.createImageSource(buf);
 }
 ```

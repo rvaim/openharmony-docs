@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=e382f2015833e7594e93c98a00f9ebb3ed2a8d09 translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 Preview is the image you see after you start the camera application but before you take photos or record videos.

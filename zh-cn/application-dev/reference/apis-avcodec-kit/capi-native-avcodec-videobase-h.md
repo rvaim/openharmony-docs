@@ -4,7 +4,7 @@
 <!--Owner: @mr-chencxy-->
 <!--Designer: @dpy2650-->
 <!--Tester: @baotianhao-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 ## 概述
 
@@ -33,7 +33,7 @@
 | 名称 | 描述 |
 | -- | -- |
 | [OH_AVErrCode OH_VideoMetadata_AppendRoiString(char **roiStrInOut, OH_AVFormat *format)](#oh_videometadata_appendroistring) | 将OH_AVFormat句柄中的感兴趣区域（ROI）配置转化为字符串，并将其追加到目标字符串中。此函数从提供的格式句柄中提取ROI属性（如坐标、量化参数偏移量和语义标签），构建标准的ROI字符串表示，并将其追加到roiStrInOut指向的字符串末尾。如果*roiStrInOut为NULL，则会分配一个新字符串，如果不为NULL，则会重新分配现有字符串的内存以追加新配置。 |
-| [OH_AVErrCode OH_VideoMetadata_GetRoiCount(const char *roiStr, uint32_t *outCount)](#oh_videometadata_getroicount) | 获取ROI字符串，以获取其中包含的有效ROI区域数量。此接口不受具体后端容量限制影响，并根据语法规则识别ROI字符串中满足规则要求的ROI区域数量。 |
+| [OH_AVErrCode OH_VideoMetadata_GetRoiCount(const char *roiStr, uint32_t *outCount)](#oh_videometadata_getroicount) | 预解析ROI字符串，以获取其中包含的有效ROI区域数量。此接口不受具体后端容量限制影响，并根据语法规则识别ROI字符串中满足规则要求的ROI区域数量。 |
 | [OH_AVErrCode OH_VideoMetadata_ParseRoiString(const char *roiStr, OH_AVFormat **outOwnedFormats, uint32_t maxCapacity, uint32_t *outCount)](#oh_videometadata_parseroistring) | 解析ROI字符串并填充调用者提供的OH_AVFormat数组。 |
 
 ### 变量
@@ -48,6 +48,7 @@
 | const char * OH_MD_KEY_VIDEO_METADATA_ROI_SEM_LABEL | 用于描述单个ROI语义标签的键，值类型为int32_t。该变量值必须与[OH_VideoMetadataRoiSemanticLabel](capi-native-avcodec-videobase-h.md#oh_videometadataroisemanticlabel)对应。这是配置ROI参数时的可选键。如果未设置此键，该区域将采用默认的语义处理策略。<br>**起始版本：** 26.0.0 |
 | const char * OH_MD_KEY_VIDEO_ENCODER_WITH_LOWPOWER_CAMERA | 定义采编联合低功耗优化的使能的键。该键是采编联合低功耗优化的配置开关。<br>使用[OH_AVFormat_SetIntValue](./capi-native-avformat-h.md#oh_avformat_setintvalue)设置启用状态：1表示开启采编联合低功耗优化，0表示关闭此能力（默认）。<br>使用约束：该键仅对视频编码器有效，为可选参数。可通过[OH_VideoEncoder_Configure](./capi-native-avcodec-videoencoder-h.md#oh_videoencoder_configure)初始化时配置，或在运行时通过[OH_VideoEncoder_SetParameter](./capi-native-avcodec-videoencoder-h.md#oh_videoencoder_setparameter)启用。启用后，采集侧会根据编码信息调整采集配置策略，以降低整体功耗。<br>**起始版本：** 26.0.1 |
 | const char * OH_MD_KEY_VIDEO_ENCODER_ENABLE_OPEN_GOP | 开启Open GOP（Open Group of Pictures，开放图像组）编码的键，该键是可选的。值类型为int32_t，支持的取值为0或1，默认值为0。<br>- 1表示开启Open GOP，关键帧允许为CRA（H.265），后续帧可跨GOP引用。<br>- 0表示Closed GOP，关键帧为IDR，后续帧不可跨GOP引用。<br>该键仅对H.265编码，且支持B帧编码的平台生效，在[OH_VideoEncoder_Configure](capi-native-avcodec-videoencoder-h.md#oh_videoencoder_configure)阶段配置。<br>平台不支持Open GOP能力时，设置该参数会返回AV_ERR_INVALID_VAL，建议开发者先通过[OH_AVCapability_IsFeatureSupported](capi-native-avcapability-h.md#oh_avcapability_isfeaturesupported)配合[OH_AVCapabilityFeature](capi-native-avcapability-h.md#oh_avcapabilityfeature)::VIDEO_ENCODER_OPEN_GOP查询平台能力，确认支持后再配置编码器。<br>**起始版本：** 26.1.0 |
+| const char * OH_MD_KEY_VIDEO_DECODER_ONLY_I_FRAME | 配置视频解码器仅解码I帧的键，该键是可选的。值类型为int32_t，支持的取值为0或1，默认值为0。<br>- 1表示视频解码器仅解码I帧。<br>- 0表示视频解码器解码所有帧。<br>该键仅对视频解码器生效，在[OH_VideoDecoder_Configure](capi-native-avcodec-videodecoder-h.md#oh_videodecoder_configure)阶段配置。<br>平台不支持仅解码I帧能力时，设置该参数会返回[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode)，建议开发者先通过[OH_AVCapability_IsFeatureSupported](capi-native-avcapability-h.md#oh_avcapability_isfeaturesupported)配合[OH_AVCapabilityFeature](capi-native-avcapability-h.md#oh_avcapabilityfeature)::VIDEO_DECODER_ONLY_I_FRAME查询平台能力，确认支持后再配置解码器。<br>**起始版本：** 26.1.0 |
 
 ## 枚举类型说明
 

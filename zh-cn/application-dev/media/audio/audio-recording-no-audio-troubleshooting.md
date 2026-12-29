@@ -12,7 +12,7 @@ status: active
 <!--Owner: @zyy0412-->
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 开发者在实现音频录制功能时，可能会遇到录音启动失败、没有录音数据回调、录音文件无声等问题。本文将介绍录音无声场景的常见现象、相关背景知识以及定位方法，并给出可直接对照的示例代码和定位流程。
 

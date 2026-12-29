@@ -18,7 +18,7 @@ This module provides the [enterprise device management extension ability](../../
 
 **Use cases:** Enterprise device administrator application development, enterprise application lifecycle management, device security control, account management, and device O&M monitoring.
 
-To have the capabilities provided by this module, for example, to receive a notification when a device administrator application is enabled or disabled, you need to create an **EnterpriseAdminExtensionAbility** instance for the device administrator application and overload related APIs.
+To have the capabilities provided by this module, for example, to receive a notification when a device administrator application is enabled or disabled, you need to create an **EnterpriseAdminExtensionAbility** instance for the device administrator application and override related APIs.
 
 > **NOTE**
 > 
@@ -370,7 +370,7 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
 
 onSystemUpdate(systemUpdateInfo: systemManager.SystemUpdateInfo): void
 
-Called to report a system update event. You should register the **MANAGED_EVENT_SYSTEM_UPDATE** event through [adminManager.subscribeManagedEventSync](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync). The enterprise administrator application can subscribe to application update events. When an application is updated on an enterprise device, the device administrator application reports the event in this callback to notify the enterprise administrator.
+Called to report a system update event. You should register the **MANAGED_EVENT_SYSTEM_UPDATE** event through [adminManager.subscribeManagedEventSync](js-apis-enterprise-adminManager.md#adminmanagersubscribemanagedeventsync). The enterprise administrator application can subscribe to system update events. When a system update event occurs on an enterprise device, the device administrator application reports the event in this callback to notify the enterprise administrator.
 
 **System capability**: SystemCapability.Customization.EnterpriseDeviceManager
 
@@ -1039,7 +1039,7 @@ Callback for application update events. The callback contains the application bu
 
 | Name  | Type                                 | Mandatory  | Description     |
 | ----- | ----------------------------------- | ---- | ------- |
-| bundleName | string | Yes   | Bundle name of the updated application belongs.|
+| bundleName | string | Yes   | Bundle name of the updated application.|
 | accountId | number | Yes   | ID of the user to which the updated application belongs.|
 
 **Example**

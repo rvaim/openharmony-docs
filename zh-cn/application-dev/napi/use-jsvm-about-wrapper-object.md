@@ -1,6 +1,6 @@
 ---
 kits: ["ArkTS Kit / 方舟编程语言"]
-description: "介绍如何使用OH_JSVM_IsNumberObject等JSVM-API接口快速判断JavaScript对象是否属于Number、Boolean、BigInt、String、Symbol五种装箱类型（Wrapper object），适用于Native侧进行对象装箱类型识别的开发场景。"
+description: "介绍如何使用OH_JSVM_IsNumberObject()等JSVM-API接口快速判断JavaScript对象是否属于Number、Boolean、BigInt、String、Symbol五种装箱类型（Wrapper object），适用于Native侧进行对象装箱类型识别的开发场景。"
 keywords: [OH_JSVM_IsNumberObject, OH_JSVM_IsBooleanObject, OH_JSVM_IsBigIntObject, OH_JSVM_IsStringObject, OH_JSVM_IsSymbolObject, 装箱类型, Wrapper object, 类型判断]
 doctype: guide
 status: active
@@ -40,10 +40,13 @@ JSVM-API接口开发流程参考[使用JSVM-API实现JS与C/C++语言交互开�
 
 cpp部分代码：
 
-```cpp
+<!-- @[oh_jsvm_is_number_object](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/UsageInstructionsTwo/wrapperobject/src/main/cpp/hello.cpp) -->
+
+``` C++
 #include <string>
 
-static JSVM_Value WrapperObject(JSVM_Env env, JSVM_CallbackInfo info) {
+static JSVM_Value WrapperObject(JSVM_Env env, JSVM_CallbackInfo info)
+{
     JSVM_VM vm;
     OH_JSVM_GetVM(env, &vm);
 
@@ -59,7 +62,7 @@ static JSVM_Value WrapperObject(JSVM_Env env, JSVM_CallbackInfo info) {
     OH_JSVM_RunScript(env, script, &result);
     bool isNumberObject = false;
     OH_JSVM_IsNumberObject(env, result, &isNumberObject);
-    OH_LOG_INFO(LOG_APP, "JSVM OH_JSVM_IsNumberObject: %{public}d\n", isNumberObject);
+    OH_LOG_INFO(LOG_APP, "JSVM OH_JSVM_IsNumberObject: %{public}d", isNumberObject);
     OH_JSVM_CloseHandleScope(env, handleScope);
 
     return nullptr;
@@ -68,17 +71,10 @@ static JSVM_Value WrapperObject(JSVM_Env env, JSVM_CallbackInfo info) {
 static JSVM_CallbackStruct param[] = {
     {.data = nullptr, .callback = WrapperObject},
 };
-
-static JSVM_CallbackStruct *method = param;
-
-// wrapperObject方法别名，供JS调用
 static JSVM_PropertyDescriptor descriptor[] = {
-    {"wrapperObject", nullptr, method++, nullptr, nullptr, nullptr, JSVM_DEFAULT},
+    {"wrapperObject", nullptr, &param[0], nullptr, nullptr, nullptr, JSVM_DEFAULT},
 };
-
-// 样例测试JS
-const char *srcCallNative = R"JS(wrapperObject();)JS";
-
+const char *SRC_CALL_NATIVE = R"JS(wrapperObject();)JS";
 ```
 
 预期输出：

@@ -137,7 +137,7 @@ int32_t OH_NetConn_IsDefaultNetMetered(int32_t *isMetered)
 
 | 参数项 | 描述 |
 | -- | -- |
-| int32_t *isMetered | 是否激活。 |
+| int32_t *isMetered | 是否按流量计费。 |
 
 **返回：**
 
@@ -673,7 +673,7 @@ int32_t OH_NetConn_RegisterDefaultNetConnCallback(NetConn_NetConnCallback *netCo
 
 | 参数项 | 描述 |
 | -- | -- |
-| [NetConn_NetConnCallback](capi-netconnection-netconn-netconncallback.md) *callback | 注册的回调函数集合。 |
+| [NetConn_NetConnCallback](capi-netconnection-netconn-netconncallback.md) *netConnCallback | 注册的回调函数集合。 |
 | uint32_t *callbackId | 出参，对应本次注册成功的回调。 |
 
 **返回：**

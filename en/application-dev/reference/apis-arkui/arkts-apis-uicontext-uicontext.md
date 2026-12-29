@@ -5,7 +5,7 @@
 <!--Designer: @wangyang2022-->
 <!--Tester: @sally__-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=9f5795cccbab90a925863bdd263db4486dc734cf translatedAt=2026-12-16T08:40:16.818Z pushedAt=2026-12-17T01:57:56.799Z nl=1 -->
+<!-- md-trans-meta sourceCommit=9b015470f3dc6f14654d99f2319ba1815de0e3b2 translatedAt=2026-12-21T09:32:22.519Z pushedAt=2026-12-22T01:44:40.074Z nl=1 -->
 
 The UIContext instance provides contextual capabilities associated with the current UI instance. It supports obtaining UI-related controllers, managing dialogs and animations, querying node and window information, and converting pixel units. This is suitable for scenarios where you need to manage pages, components, and interactions within a specified UI instance.
 
@@ -4768,6 +4768,7 @@ import { UIContext } from '@kit.ArkUI';
 struct Index {
   build() {
     Column() {
+      Button('Enable TouchPad Event')
         .onClick(() => {
           UIContext.enableTouchPadEvent(true);
         })

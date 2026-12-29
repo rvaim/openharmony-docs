@@ -15,24 +15,11 @@ status: active
 <!--Adviser: @ge-yafang-->
 ## 场景介绍
 
-NativeVSync模块用于获取系统VSync信号，提供OH_NativeVSync实例的创建、销毁及设置VSync回调函数的功能。VSync信号触发时，将调用已设置的回调函数。
-
-## 接口说明
-
-| 接口名 | 描述 | 
-| -------- | -------- |
-| OH_NativeVSync_Create(const char\* name, unsigned int length) | 创建一个OH_NativeVSync实例，每次调用都会产生一个新的实例并创建一个vsync线程接收处理回调。本接口需要与OH_NativeVSync_Destroy接口配合使用，否则会存在内存泄漏。 |
-| OH_NativeVSync_Destroy(OH_NativeVSync\* nativeVsync) | 销毁OH_NativeVSync实例。 | 
-| OH_NativeVSync_FrameCallback(long long timestamp, void \*data) | 回调函数的形式，timestamp表示时间戳，data为回调函数入参。回调的处理在vsync初始化时创建的线程内。 | 
-| OH_NativeVSync_RequestFrame(OH_NativeVSync\* nativeVsync, OH_NativeVSync_FrameCallback callback, void\* data) | 请求下一次VSync信号，当信号到来时，调用回调函数callback。 | 
-| OH_NativeVSync_GetPeriod(OH_NativeVSync\* nativeVsync, long long\* period) | 获取当前Vsync信号周期。 | 
-| OH_NativeVSync_SetExpectedFrameRateRange(OH_NativeVSync\* nativeVsync, OH_NativeVSync_ExpectedRateRange\* range) | 设置VSync期望帧率及其范围。实际帧率可能因系统功耗、性能和硬件规格等限制而与设置的期望值不一致。 | 
-
-详细的接口说明请参考[NativeVsync](../reference/apis-arkgraphics2d/capi-nativevsync.md)。
+NativeVSync模块用于获取系统VSync信号，提供OH_NativeVSync实例的创建、销毁及设置VSync回调函数的功能。NativeVSync模块的优势包括：直接获取系统底层VSync信号，使渲染节奏与屏幕刷新对齐，减少画面撕裂；提供Native C/C++接口，性能开销低，适合对帧率敏感的图形渲染场景。该模块适用于需要与系统显示刷新率同步的场景，例如自定义动画渲染、游戏画面同步、UI帧率调度等，开发者可基于VSync信号实现精准的帧调度。
 
 ## 开发步骤
 
-以下步骤描述如何使用NativeVSync提供的Native API接口创建和销毁OH_NativeVSync实例，以及如何设置VSync回调函数。
+以下步骤描述如何使用NativeVSync提供的Native API接口创建和销毁OH_NativeVSync实例，以及如何设置VSync回调函数。详细的接口说明请参考[NativeVsync](../reference/apis-arkgraphics2d/capi-nativevsync.md)。
 
 **添加动态链接库**
 
@@ -41,12 +28,14 @@ CMakeLists.txt中添加以下库文件。
 libnative_vsync.so
 ```
 
-**头文件**
+**引入头文件**
 ```c++
 #include <native_vsync/native_vsync.h>
 ```
 
-1. **首先需要定义一个VSync回调函数**。
+1. **定义VSync回调函数**。
+
+    通过[OH_NativeVSync_FrameCallback()](../reference/apis-arkgraphics2d/capi-native-vsync-h.md#oh_nativevsync_framecallback)定义回调函数，其中timestamp表示VSync信号的时间戳，data为回调函数入参。回调在vsync线程中执行，回调函数中访问共享数据时需注意线程安全，否则可能导致数据竞争。示例代码如下所示：
     <!-- @[vsync_callback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/NdkNativeImage/entry/src/main/cpp/render/render_engine.cpp) -->
     
     ``` C++
@@ -64,6 +53,8 @@ libnative_vsync.so
     ```
 
 2. **创建OH_NativeVSync实例**。
+
+    调用[OH_NativeVSync_Create()](../reference/apis-arkgraphics2d/capi-native-vsync-h.md#oh_nativevsync_create)接口创建OH_NativeVSync实例，每次调用都会产生一个新的实例并创建一个独立的vsync线程接收处理回调。本接口需要与[OH_NativeVSync_Destroy()](../reference/apis-arkgraphics2d/capi-native-vsync-h.md#oh_nativevsync_destroy)接口配合使用，否则会存在内存泄漏。示例代码如下所示：
     <!-- @[create_vsync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/NdkNativeImage/entry/src/main/cpp/render/render_engine.cpp) -->
     
     ``` C++
@@ -71,7 +62,9 @@ libnative_vsync.so
     nativeVsync_ = OH_NativeVSync_Create(demoName, strlen(demoName));
     ```
 
-3. **从API版本20开始，支持使用[OH_NativeVSync_SetExpectedFrameRateRange()](../reference/apis-arkgraphics2d/capi-native-vsync-h.md#oh_nativevsync_setexpectedframeraterange)设置期望帧率范围**。
+3. **设置期望帧率范围**。
+
+    从API版本20开始，支持使用[OH_NativeVSync_SetExpectedFrameRateRange()](../reference/apis-arkgraphics2d/capi-native-vsync-h.md#oh_nativevsync_setexpectedframeraterange)设置期望帧率范围。实际帧率可能因系统功耗、性能和硬件规格等限制而与设置的期望值不一致。示例代码如下所示：
     <!-- @[set_expected_frame_rate_range](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/NdkNativeImage/entry/src/main/cpp/render/render_engine.cpp) -->  
     
     ``` C++
@@ -90,7 +83,9 @@ libnative_vsync.so
     }
     ```
 
-4. **通过OH_NativeVSync实例设置VSync回调函数**。
+4. **请求下一次VSync信号并设置回调函数**。
+
+    调用[OH_NativeVSync_RequestFrame()](../reference/apis-arkgraphics2d/capi-native-vsync-h.md#oh_nativevsync_requestframe)接口请求下一次VSync信号，当信号到来时，调用回调函数callback。该接口为一次性请求，如需持续接收需再次请求。可通过[OH_NativeVSync_GetPeriod()](../reference/apis-arkgraphics2d/capi-native-vsync-h.md#oh_nativevsync_getperiod)接口获取当前VSync信号周期。示例代码如下所示：
     <!-- @[request_vsync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/NdkNativeImage/entry/src/main/cpp/render/render_engine.cpp) -->
     
     ``` C++
@@ -105,6 +100,8 @@ libnative_vsync.so
 
 
 5. **销毁OH_NativeVSync实例**。
+
+   调用[OH_NativeVSync_Destroy()](../reference/apis-arkgraphics2d/capi-native-vsync-h.md#oh_nativevsync_destroy)接口销毁OH_NativeVSync实例。调用此接口销毁实例后，该实例将不可再用，后续对该实例的任何操作都将导致野指针或未定义行为，请确保在销毁前已完成所有必要的VSync请求处理，且销毁后不要再使用该实例。示例代码如下所示：
     <!-- @[destroy_vsync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/NdkNativeImage/entry/src/main/cpp/render/render_engine.cpp) -->
     
     ``` C++

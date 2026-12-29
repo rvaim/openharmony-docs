@@ -7,7 +7,7 @@
 <!--Tester: @alien0208-->
 <!--Adviser: @fang-jinxu-->
 
-该模块主要提供查询屏幕状态、查询电源模式、检测待机模式等接口，还提供电源键过滤策略的配置能力。开发者可以使用该模块的接口获取设备的活动状态、电源模式、亮灭屏状态、待机低功耗状态等，适用于需要根据设备电源状态进行业务逻辑调整的场景，例如在低功耗模式下限制后台活动、在待机模式下优化续航策略等。
+该模块主要提供查询屏幕状态、查询电源模式、检测待机模式等接口，还提供电源键过滤策略的配置能力。开发者可以使用该模块的接口获取设备的活动状态、电源模式、亮灭屏状态、待机低功耗状态等，适用于需要根据设备电源状态进行业务逻辑调整的场景，例如在低功耗模式下限制后台活动、在待机模式下优化续航策略、通过配置电源键过滤策略自定义电源键长按事件的处理行为等。
 
 > **说明：**
 >
@@ -23,7 +23,7 @@ import { power } from '@kit.BasicServicesKit';
 
 isActive(): boolean
 
-检测当前设备是否处于活动状态。可用于应用根据设备活动状态调整行为，例如在设备非活动状态下暂停后台任务等。
+应用可根据设备活动状态调整行为，例如在设备非活动状态下暂停后台任务等。
 - 有屏的设备亮屏时为活动状态，灭屏时为非活动状态。
 - 无屏的设备非休眠时为活动状态，休眠时为非活动状态。
 
@@ -50,7 +50,7 @@ rebootDevice(reason: string): void
 
 > **说明：**
 >
-> 从 API version 7开始支持，从 API version 9开始废弃<!--Del-->。建议使用[power.reboot](js-apis-power-sys.md#powerreboot9)替代<!--DelEnd-->，替代接口能力仅对系统应用开放。
+从 API version 7开始支持，从 API version 9开始废弃<!--Del-->，建议使用[power.reboot](js-apis-power-sys.md#powerreboot9)替代<!--DelEnd-->，替代接口能力仅对系统应用开放。
 
 **需要权限：** ohos.permission.REBOOT，该权限仅系统应用可申请。
 
@@ -75,6 +75,8 @@ getPowerMode(): DevicePowerMode
 
 获取当前设备的电源模式。不同电源模式对应不同的设备行为策略，开发者可根据返回的模式值调整应用行为以适配当前模式。各模式定义及说明请参见[DevicePowerMode](#devicepowermode9)。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 如需获取当前设备的电源模式子模式，请使用[power.getPowerSubMode](#powergetpowersubmode)。
 
 **系统能力：** SystemCapability.PowerManager.PowerManager.Core
@@ -83,7 +85,7 @@ getPowerMode(): DevicePowerMode
 
 | 类型                                 | 说明       |
 | ------------------------------------ | ---------- |
-| [DevicePowerMode](#devicepowermode9) | 当前设备的电源模式，取值包括标准模式、省电模式、性能模式、超级省电模式等。当获取当前设备的电源模式失败时返回0，该值不在[DevicePowerMode](#devicepowermode9)枚举定义范围内。开发者应检查返回值是否为有效枚举值（600及以上）。 |
+| [DevicePowerMode](#devicepowermode9) | 当前设备的电源模式，取值包括标准模式、省电模式、性能模式、扩展省电模式等。当获取当前设备的电源模式失败时返回0，该值不在[DevicePowerMode](#devicepowermode9)枚举定义范围内。开发者应检查返回值是否为有效枚举值（600及以上）。 |
 
 **示例：**
 
@@ -202,7 +204,7 @@ power.isScreenOn()
 
 getPowerSubMode(): DevicePowerSubMode
 
-获取当前设备的电源模式子模式。各子模式定义及说明请参见[DevicePowerSubMode](#devicepowersubmode)。
+获取当前设备的电源模式子模式。开发者可根据返回的子模式值调整应用行为以适配当前省电场景。各子模式定义及说明请参见[DevicePowerSubMode](#devicepowersubmode)。
 
 当前电源模式不支持子模式时返回 SUB_MODE_INVALID。
 
@@ -231,8 +233,12 @@ getPowerSubMode(): DevicePowerSubMode
 **示例：**
 
 ```js
-let subMode = power.getPowerSubMode();
-console.info('power sub mode: ' + subMode);
+try {
+    let subMode = power.getPowerSubMode();
+    console.info('power sub mode: ' + subMode);
+} catch (err) {
+    console.error(`Failed to get power sub mode. Code: ${err.code}, message: ${err.message}`);
+}
 ```
 
 ## DevicePowerSubMode
@@ -240,6 +246,8 @@ console.info('power sub mode: ' + subMode);
 表示电源模式子模式的枚举值，用于区分同一电源模式下的不同省电子场景。SUB_MODE_SUPER_POWER_SAVE 和 SUB_MODE_EMERGENCY 仅在电源模式为 MODE_EXTREME_POWER_SAVE（603）时有效；SUB_MODE_INVALID(-1) 表示当前电源模式不支持子模式。
 
 **起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.PowerManager.PowerManager.Core
 
@@ -251,7 +259,7 @@ console.info('power sub mode: ' + subMode);
 
 ## PowerKeyFilteringStrategy<sup>21+</sup>
 
-表示电源键过滤策略。
+表示电源键过滤策略，用于控制电源键长按事件是否被系统过滤处理。开发者可根据业务需求选择是否过滤电源键长按事件，默认为不过滤。
 
 **系统能力：** SystemCapability.PowerManager.PowerManager.Core
 

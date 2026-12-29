@@ -13,7 +13,7 @@ status: active
 <!--Owner: @jiangfan56-->
 <!--Designer: @dpy2650--->
 <!--Tester: @cyakee-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 从API version 20开始，支持B帧视频编码。
 

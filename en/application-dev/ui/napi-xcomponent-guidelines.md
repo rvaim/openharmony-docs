@@ -26,7 +26,7 @@ If your custom drawn content includes transparent elements, they will blend with
 
 ## XComponent Rendering and Display Principles
 
-The **XComponent** components holds a **Surface**. You can call APIs such as [NativeWindow](../graphics/native-window-guidelines.md) to apply for and submit buffer to the graphics queue, and then transfer self-rendered content to the surface. The main process is as follows:
+The **XComponent** component holds a **Surface**. You can call APIs such as [NativeWindow](../graphics/native-window-guidelines.md) to apply for and submit buffer to the graphics queue, and then transfer self-rendered content to the surface. The main process is as follows:
 
 The application obtains an idle frame by calling **RequestBuffer** → The application produces frame data → The application calls **FlushBuffer** to submit it to **BufferQueue** → The system rendering side acquires the frame via **AcquireBuffer** → The system renders it to the screen → The system rendering side releases the frame by calling **ReleaseBuffer**.
 
@@ -487,7 +487,7 @@ Starting from API version 8, you can use the APIs related to the [OH_NativeXComp
 - The lifecycle of an **OH_NativeXComponent** instance is closely related to the **XComponent** component. If you still operate this instance after the **XComponent** is destroyed, the application may crash due to stability issues.
 - The interaction event APIs provided by **OH_NativeXComponent** are limited, offering only basic touch, mouse, and keyboard interaction APIs. To recognize advanced gestures such as long press or drag, you must implement your own recognition logic.
 
-Given the above issues, you are advised to use the **OHArkUI_SurfaceHolder**-related APIs as a replacement for the **OH_NativeXComponent**-related APIs. The following uses the creation of a component via ArkTS declarative UI description as an example to explain how to switch from managing the surface lifecycle with **OH_NativeXComponent** to managing it with **OH_ArkUI_SurfaceHolder**.
+Given the above issues, you are advised to use the **OH_ArkUI_SurfaceHolder**-related APIs as a replacement for the **OH_NativeXComponent**-related APIs. The following uses the creation of a component via ArkTS declarative UI description as an example to explain how to switch from managing the surface lifecycle with **OH_NativeXComponent** to managing it with **OH_ArkUI_SurfaceHolder**.
 
 ### Creating a Component
 

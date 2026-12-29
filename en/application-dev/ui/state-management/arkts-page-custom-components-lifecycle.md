@@ -43,7 +43,7 @@ Based on the preceding flowchart, this document describes the initial creation, 
 
 ## Custom Component Re-rendering
 
-Re-rending of a custom component is triggered when its state variable is changed by an event (for example, click) or by an update to the associated attribute in [LocalStorage](./arkts-localstorage.md) or [AppStorage](./arkts-appstorage.md).
+Re-rendering of a custom component is triggered when its state variable is changed by an event (for example, click) or by an update to the associated attribute in [LocalStorage](./arkts-localstorage.md) or [AppStorage](./arkts-appstorage.md).
 
 1. The framework detects the change and starts re-rendering.
 

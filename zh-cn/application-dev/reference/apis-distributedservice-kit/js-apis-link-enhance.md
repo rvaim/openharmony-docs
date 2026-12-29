@@ -542,7 +542,7 @@ connect():&nbsp;void
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
 | 201      | Permission verification failed. The application does not have the permission required to call the API.|
-| 32390204 | The number of connection exceeds the limit. |
+| 32390204 | The number of connections exceeds the limit. |
 | 32390300 | Internal error. |
 
 **示例：**

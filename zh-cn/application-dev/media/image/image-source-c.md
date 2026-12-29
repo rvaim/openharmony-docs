@@ -12,7 +12,7 @@ status: active
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 创建ImageSource，获取位图的宽、高信息，以及释放ImageSource实例。
 
@@ -217,7 +217,7 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libimage_source.so libpixel
          Image_ErrorCode errCode = OH_ImageSourceNative_GetImageInfo(g_thisImageSource->source,
                                                                      0, g_thisImageSource->imageInfo);
          if (errCode != IMAGE_SUCCESS) {
-             OH_LOG_ERROR(LOG_APP, "OH_ImageSourceInfo_Create failed, errCode: %{public}d.", errCode);
+             OH_LOG_ERROR(LOG_APP, "OH_ImageSourceNative_GetImageInfo failed, errCode: %{public}d.", errCode);
              return GetJsResult(env, errCode);
          }
          
@@ -272,11 +272,11 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libimage_source.so libpixel
          getKey.data = key;
          getKey.size = keySize;
          Image_String getValue = {nullptr, 0};
-         OH_LOG_INFO(LOG_APP, "OH_ImageSourceNative_GetImageProperty key: %{public}s.", getKey.data);
+         OH_LOG_INFO(LOG_APP, "OH_ImageSourceNative_GetImagePropertyWithNull key: %{public}s.", getKey.data);
          Image_ErrorCode errCode = OH_ImageSourceNative_GetImagePropertyWithNull(g_thisImageSource->source,
                                                                                  &getKey, &getValue);
          if (errCode != IMAGE_SUCCESS) {
-             OH_LOG_ERROR(LOG_APP, "OH_ImageSourceNative_GetImageProperty failed, errCode: %{public}d.", errCode);
+             OH_LOG_ERROR(LOG_APP, "OH_ImageSourceNative_GetImagePropertyWithNull failed, errCode: %{public}d.", errCode);
              if (getValue.data != nullptr) {
                  free(getValue.data);
                  getValue.data = nullptr;

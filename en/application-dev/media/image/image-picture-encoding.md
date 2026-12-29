@@ -12,7 +12,7 @@ status: active
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=dbdb2f6bafda295ad00c61acc3a71c8eeba0839c translatedAt=2026-12-08T03:24:28.100Z nl=1 -->
 
 Image encoding refers to the process of encoding a [Picture](../../reference/apis-image-kit/arkts-apis-image-Picture.md) object into image files of different formats (currently only JPEG and HEIF formats are supported) for subsequent processing, such as saving and transmission.

@@ -128,7 +128,7 @@ Declares the unified data types.
 | UDMF_META_XBITMAP_IMAGE "general.xbitmap-image"              | X BitMAP (XBM) used in the X Window system (X11).<br>This type belongs to **IMAGE**.<br>**Since**: 12|
 | UDMF_META_TGA_IMAGE "com.truevision.tga-image"               | Tagged Graphics (TGA) format.<br>This type belongs to **IMAGE**.<br>**Since**: 12|
 | UDMF_META_SGI_IMAGE "com.sgi.sgi-image"                      | Silicon Graphics image (SGI) format.<br>This type belongs to **IMAGE**.<br>**Since**: 12|
-| UDMF_META_OPENEXR_IMAGE "com.ilm.openexr-image"              | OpenXR image format.<br>This type belongs to **IMAGE**.<br>**Since**: 12|
+| UDMF_META_OPENEXR_IMAGE "com.ilm.openexr-image"              | OpenEXR image format.<br>This type belongs to **IMAGE**.<br>**Since**: 12|
 | UDMF_META_FLASHPIX_IMAGE "com.kodak.flashpix.image"          | FlashPix image format.<br>This type belongs to **IMAGE**.<br>**Since**: 12|
 | UDMF_META_REALMEDIA "com.real.realmedia"                     | RealMedia format.<br>This type belongs to **VIDEO**.<br>**Since**: 12      |
 | UDMF_META_AU_AUDIO "general.au-audio"                        | AU format.<br>This type belongs to **AUDIO**.<br>**Since**: 12          |

@@ -275,7 +275,7 @@ Obtains the display version.
 
 | Type | Description |
 | -- | -- |
-| const char* | Product version of the device. The value is of the string type. |
+| const char* | Display version of the device. The value is of the string type. |
 
 ### OH_GetIncrementalVersion()
 
@@ -347,7 +347,7 @@ Obtains the SDK API version.
 
 | Type | Description |
 | -- | -- |
-| int | SDK API version. The value is an integer. Common values include **12**. |
+| int | SDK API version. The value must be an integer. Common values include **12**. |
 
 ### OH_GetSdkMinorApiVersion()
 
@@ -401,7 +401,7 @@ Obtains the first API version, which is the API version supported by the device 
 
 | Type | Description |
 | -- | -- |
-| int | First API version, which is the API version supported by the device when it was first released. The value is an integer. Common values include **3**.|
+| int | First API version, which is the API version supported by the device when it was first released. The value must be an integer. Common values include **3**.|
 
 ### OH_GetVersionId()
 

@@ -438,7 +438,7 @@ createLocalWantAgent(info: LocalWantAgentInfo): WantAgent
 > 
 > - 本接口创建的本地WantAgent实例仅存储于WantAgent客户端，不受WantAgent服务端管理。使用该本地实例时，需要校验实例的有效性和来源，以保证安全性。  
 >
-> - 本地WantAgent实例创建后，触发方法参见[wantAgent.triggerAsync](#wantagenttriggerasync20)接口说明。
+> - 本地WantAgent实例创建后，触发方法参见[wantAgent.triggerAsync()](#wantagenttriggerasync20)接口说明。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 

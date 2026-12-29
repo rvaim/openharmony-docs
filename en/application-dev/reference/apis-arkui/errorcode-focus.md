@@ -5,7 +5,7 @@
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=3b17ae247298f1cf952b1cbdcb60f1ff0e80beac translatedAt=2026-11-18T09:26:39.409Z pushedAt=2026-11-20T06:15:01.460Z nl=1 -->
+<!-- md-trans-meta sourceCommit=01107e8157c5159c89ee889aa692d6492cc91dc7 translatedAt=2026-12-21T09:41:29.131Z pushedAt=2026-12-22T06:44:41.353Z nl=1 -->
 
 > **NOTE**
 >
@@ -55,7 +55,7 @@ the component is not on tree or does not exist.
 
 **Description**
 
-The ID passed in points to a component that does not exist or is not mounted to the component tree. This error code is of the string type.
+This error code is reported when the ID passed in points to a component that does not exist or is not mounted to the component tree. This error code is of the string type.
 
 **Possible Causes**
 

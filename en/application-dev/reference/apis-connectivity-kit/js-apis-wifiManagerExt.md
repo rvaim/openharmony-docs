@@ -95,7 +95,7 @@ For details about the error codes, see [Wi-Fi Error Codes](errorcode-wifi.md).
 
 getSupportedPowerMode(): Promise&lt;Array&lt;PowerMode&gt;&gt;
 
-Obtains the supported power models. This API uses a promise to return the result.
+Obtains the supported power modes. This API uses a promise to return the result.
 
 **Required permissions**: ohos.permission.GET_WIFI_INFO
 
@@ -133,7 +133,7 @@ Enumerates the power modes.
 
 getSupportedPowerMode(callback: AsyncCallback&lt;Array&lt;PowerMode&gt;&gt;): void
 
-Obtains the supported power models. This API uses an asynchronous callback to return the result.
+Obtains the supported power modes. This API uses an asynchronous callback to return the result.
 
 **Required permissions**: ohos.permission.GET_WIFI_INFO
 

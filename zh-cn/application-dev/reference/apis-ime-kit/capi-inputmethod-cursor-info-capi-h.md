@@ -118,7 +118,7 @@ InputMethod_ErrorCode OH_CursorInfo_SetRect(InputMethod_CursorInfo *cursorInfo, 
 
 设置光标信息内容，更新光标的位置和尺寸。适用于在已有的CursorInfo实例上修改光标信息，无需重新创建实例。
 
-前置条件：cursorInfo必须是通过[OH_CursorInfo_Create()](#oh_cursorinfo_create)创建的有效实例。
+前置条件：cursorInfo必须是通过[OH_CursorInfo_Create()](#oh_cursorinfo_create)创建的有效实例，或由TextConfig返回的有效借用视图。
 
 **起始版本：** 12
 
@@ -127,7 +127,7 @@ InputMethod_ErrorCode OH_CursorInfo_SetRect(InputMethod_CursorInfo *cursorInfo, 
 | 参数项 | 描述 |
 | -- | -- |
 | [InputMethod_CursorInfo](capi-inputmethod-inputmethod-cursorinfo.md) *cursorInfo | 输入指针，表示指向InputMethod_CursorInfo实例的指针。<br>NULL指针处理：不可为NULL，传入NULL将返回IME_ERR_NULL_POINTER。<br>前提条件：必须通过OH_CursorInfo_Create()创建的有效实例。 |
-| double left | 输入参数，光标靠左点与物理屏幕左侧距离的绝对值。<br>参数单位：px（物理像素）。<br>取值范围：≥0。<br>取值原则：必须为物理屏幕的绝对坐标值，不可使用相对坐标。<br>生效机制：设置后覆盖原有的left值，下次GetRect将返回新值。 |
+| double left | 输入参数，光标靠左点与物理屏幕左侧距离的绝对值。<br>参数单位：px（物理像素）。<br>取值范围：≥0。<br>取值原则：必须为物理屏幕的绝对坐标值，不可使用相对坐标（如相对于父组件或窗口的坐标）。在多窗口场景下，仍需使用物理屏幕绝对坐标。<br>生效机制：设置后覆盖原有的left值，下次GetRect将返回新值。 |
 | double top | 输入参数，光标顶点与物理屏幕上侧距离的绝对值。<br>参数单位：px（物理像素）。<br>取值范围：≥0。<br>取值原则：必须为物理屏幕的绝对坐标值，不可使用相对坐标。 |
 | double width | 输入参数，光标的宽度。<br>使用场景：描述光标的水平尺寸，输入法据此判断光标区域大小。<br>使用后效果：输入法根据光标宽度调整候选词区域的定位。<br>参数单位：px（物理像素）。<br>取值范围：≥0。<br>取值原则：通常设置为光标的实际显示宽度，单字符光标宽度通常为1-2px，选区光标宽度为选区文本的宽度。 |
 | double height | 输入参数，光标的高度。<br>使用场景：描述光标的垂直尺寸，输入法据此判断光标区域大小和计算避让区域。<br>使用后效果：输入法根据光标高度调整键盘面板的避让区域。<br>参数单位：px（物理像素）。<br>取值范围：≥0。<br>取值原则：通常设置为光标的实际显示高度，与文本行高一致。 |

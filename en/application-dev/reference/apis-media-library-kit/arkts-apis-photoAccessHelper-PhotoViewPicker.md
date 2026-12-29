@@ -4,7 +4,7 @@
 <!--Owner: @xuchangda-->
 <!--Designer: @guxinggang-->
 <!--Tester: @wangbeibei-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 The **PhotoViewPicker** class is a photo picker object used to start the system gallery selection screen, where users can select one or more media files such as images and videos. Users can customize the media type and quantity limit. This class is applicable to scenarios where images or videos need to be selected from the gallery, such as uploading profile pictures in social apps, uploading product images in e-commerce platforms, and selecting media materials in content creation apps. Before using the APIs of **PhotoViewPicker**, you need to create a **PhotoViewPicker** instance.
 

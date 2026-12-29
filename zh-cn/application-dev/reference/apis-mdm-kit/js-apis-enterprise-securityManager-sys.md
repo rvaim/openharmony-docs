@@ -14,7 +14,7 @@
 >
 > 本模块接口仅可在Stage模型下使用。
 >
-> 本模块接口仅对[MDM应用](../../mdm/mdm-kit-term.md#mdm应用)开放，需通过[enableAdmin](js-apis-enterprise-adminManager-sys.md#adminmanagerenableadmin-2)接口将设备管理应用激活后调用。
+> 本模块接口仅对[MDM应用](../../mdm/mdm-kit-term.md#mdm应用)开放，需通过[enableAdmin()](js-apis-enterprise-adminManager-sys.md#adminmanagerenableadmin-2)接口将设备管理应用激活后调用。
 >
 > 当前页面仅包含本模块的系统接口，其他公开接口参见[@ohos.enterprise.securityManager](js-apis-enterprise-securityManager.md)。
 
@@ -32,7 +32,7 @@ getSecurityPatchTag(admin: Want): string
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getSecurityStatus](./js-apis-enterprise-securityManager.md#securitymanagergetsecuritystatus)
+**替代接口：** [getSecurityStatus()](./js-apis-enterprise-securityManager.md#securitymanagergetsecuritystatus)
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_SECURITY
 
@@ -93,7 +93,7 @@ getDeviceEncryptionStatus(admin: Want): DeviceEncryptionStatus
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getSecurityStatus](./js-apis-enterprise-securityManager.md#securitymanagergetsecuritystatus)
+**替代接口：** [getSecurityStatus()](./js-apis-enterprise-securityManager.md#securitymanagergetsecuritystatus)
 
 **需要权限：** ohos.permission.ENTERPRISE_MANAGE_SECURITY
 

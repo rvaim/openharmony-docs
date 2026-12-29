@@ -5,7 +5,7 @@
 <!--Designer: @wangyang2022-->
 <!--Tester: @sally__-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=118323ca1005f04b0609425ef7383ad5219d134c translatedAt=2026-12-15T01:36:06.129Z pushedAt=2026-12-16T02:46:00.048Z nl=1 -->
+<!-- md-trans-meta sourceCommit=cfcd5c5b0019732a2de4d4f9df04d1048018c8b0 translatedAt=2026-12-21T09:33:16.172Z pushedAt=2026-12-22T02:31:09.554Z nl=1 -->
 
 ## Overview
 
@@ -95,7 +95,7 @@ Enumerates error codes of ArkUI native APIs, which are used to indicate the resu
 | ARKUI_ERROR_CODE_COLLECTION_ITEM_NOT_FOUND = 106415 | The collection item is not found.<br>**Since:** 26.1.0 |
 | ARKUI_ERROR_CODE_COLLECTION_ITEM_ALREADY_TAKEN = 106416 | The collection item has been taken for use.<br>**Since:** 26.1.0 |
 | ARKUI_ERROR_CODE_FOCUS_NON_FOCUSABLE = 150001 | The current node is not focusable. For details about the error code, see [150001 Component Not Focusable](errorcode-focus.md#150001-component-not-focusable).<br>**Since:** 15|
-| ARKUI_ERROR_CODE_FOCUS_NON_FOCUSABLE_ANCESTOR = 150002 | An ancestor of the current node is not focusable. For details about the error code, see [150002 Ancestor Component Not Focusable](errorcode-focus.md#150002-ancestor-component-not-focusable).<br>**Since:** 15|
+| ARKUI_ERROR_CODE_FOCUS_NON_FOCUSABLE_ANCESTOR = 150002 |  An ancestor of the current node is not focusable. For details about the error code, see [150002 Ancestor Component Not Focusable](errorcode-focus.md#150002-ancestor-component-not-focusable).<br>**Since:** 15 |
 | ARKUI_ERROR_CODE_FOCUS_NON_EXISTENT = 150003 | The current node does not exist. For details about the error code, see [150003 Component Does Not Exist](errorcode-focus.md#150003-component-does-not-exist).<br>**Since:** 15|
 | ARKUI_ERROR_CODE_COMPONENT_SNAPSHOT_TIMEOUT = 160002 | Snapshot timed out. For details, see [Snapshot Error Codes](errorcode-snapshot.md).<br>**Since:** 15|
 | ARKUI_ERROR_CODE_COMPONENT_SNAPSHOT_MODE_NOT_SUPPORTED = 160003 | The color space or dynamic range mode set in the screenshot options is not supported. For details about the error code, see [Snapshot Error Codes](errorcode-snapshot.md).<br>**Since:** 23 |

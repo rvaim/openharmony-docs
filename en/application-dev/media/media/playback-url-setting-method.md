@@ -12,7 +12,7 @@ status: active
 <!--Owner: @chennotfound-->
 <!--Designer: @chennotfound-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=78e4b6275dbe16d04cb1ea9b1463caaee001ef74 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 This topic describes how to use the AVPlayer to set URLs in different playback scenarios.

@@ -2016,10 +2016,11 @@ struct PanExample {
     let observer = this.getUIContext().getUIObserver();
     // 取消监听
     observer.off('beforePanStart', callbackFunc);
-    observer.off('beforePanStart');
+    observer.off('beforePanStart', panGestureCallBack);
+    observer.off('beforePanStart', beforeStartCallBack);
     observer.off('afterPanStart', afterPanCallBack);
-    observer.off('beforePanEnd');
-    observer.off('afterPanEnd');
+    observer.off('beforePanEnd', beforeEndCallBack);
+    observer.off('afterPanEnd', afterEndCallBack);
   }
 
   build() {
@@ -2049,8 +2050,9 @@ struct PanExample {
             this.positionX = this.offsetX;
             this.positionY = this.offsetY;
             console.info('Pan end');
-            }))
-          }
+          })
+      )
+    }
   }
 }
 ```
@@ -2289,7 +2291,7 @@ struct Index {
                     } else {
                       this.notice = "RENDER_OUT";
                     }
-                    console.info("节点状态发生改变，当前状态：", state);
+                    console.info(`[UIObserver] nodeRenderState changed, state: ${state}`);
                   });
                 }
               })

@@ -80,19 +80,17 @@ registerTypeDescriptors(typeDescriptors: Array\<TypeDescriptor>): Promise\<void>
 import { uniformTypeDescriptor } from '@kit.ArkData';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-try {
-  const typeDescriptor = new uniformTypeDescriptor.TypeDescriptor();
-  typeDescriptor.typeId = 'com.example.myHap.image';
-  typeDescriptor.belongingToTypes = ['general.image'];
-  typeDescriptor.filenameExtensions = ['.myImage'];
-  typeDescriptor.mimeTypes = ['application/myImage'];
-  typeDescriptor.description = 'myHap defined image type';
-  await uniformTypeDescriptor.registerTypeDescriptors([typeDescriptor]);
+const typeDescriptor = new uniformTypeDescriptor.TypeDescriptor();
+typeDescriptor.typeId = 'com.example.myHap.image';
+typeDescriptor.belongingToTypes = ['general.image'];
+typeDescriptor.filenameExtensions = ['.myImage'];
+typeDescriptor.mimeTypes = ['application/myImage'];
+typeDescriptor.description = 'myHap defined image type';
+uniformTypeDescriptor.registerTypeDescriptors([typeDescriptor]).then(() => {
   console.info('Type descriptors registered successfully.');
-} catch (e) {
-  let error: BusinessError = e as BusinessError;
-  console.error(`registerTypeDescriptors throws an exception. code is ${error.code}, message is ${error.message} `);
-}
+}).catch((e: BusinessError) => {
+  console.error(`registerTypeDescriptors throws an exception. code is ${e.code}, message is ${e.message} `);
+});
 ```
 
 ## uniformTypeDescriptor.unregisterTypeDescriptors<sup>22+</sup>
@@ -117,7 +115,7 @@ unregisterTypeDescriptors(typeIds: Array\<string>): Promise\<void>
 
 | 参数名  | 类型 | 必填  | 说明 |
 | -------- | ------ | ---- | ---- |
-| typeIds | Array\<string> | 是 | 待注销的typeId列表。列表不可为空，其中元素个数不超过50。每项长度不超过127。<br>**typeId约束限制：**<br>1.typeId对应的标准化数据类型必须在系统中已注册；<br>2.typeId必须以当前应用的包名开头；<br>3.typeId对应的标准化数据类型必须已通过[registerTypeDescriptors](#uniformtypedescriptorregistertypedescriptors22)接口注册。 |
+| typeIds | Array\<string> | 是 | 待注销的typeId列表。列表不可为空，其中元素个数不超过50。每项长度不超过127。<br>**typeId约束限制：**<br>1.typeId对应的标准化数据类型必须在系统中已注册；<br>2.typeId必须以当前应用的包名开头；<br>3.typeId对应的标准化数据类型必须已通过[registerTypeDescriptors()](#uniformtypedescriptorregistertypedescriptors22)接口注册。 |
 
 **返回值：**
 
@@ -140,12 +138,10 @@ unregisterTypeDescriptors(typeIds: Array\<string>): Promise\<void>
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-try {
-  const typeIds = ['com.example.myHap.image'];
-  await uniformTypeDescriptor.unregisterTypeDescriptors(typeIds);
+const typeIds = ['com.example.myHap.image'];
+uniformTypeDescriptor.unregisterTypeDescriptors(typeIds).then(() => {
   console.info('Type descriptors unregistered successfully.');
-} catch (e) {
-  const error: BusinessError = e as BusinessError;
-  console.error(`unregisterTypeDescriptors throws an exception. code is ${error.code}, message is ${error.message}`);
-}
+}).catch((e: BusinessError) => {
+  console.error(`unregisterTypeDescriptors throws an exception. code is ${e.code}, message is ${e.message}`);
+});
 ```

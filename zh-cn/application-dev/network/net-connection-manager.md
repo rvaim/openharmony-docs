@@ -120,7 +120,7 @@
    // 订阅连接状态变化
    conn.register((err: BusinessError, data: void) => {
      // ...
-       hilog.error(0x0000, 'testTag', 'Error occurred during connection:', JSON.stringify(err));
+       hilog.error(0x0000, 'testTag', 'Error occurred during connection: %{public}s', JSON.stringify(err));
        // ...
    });
    ```
@@ -133,7 +133,7 @@
    // 当不使用该网络时，可以调用该对象的unregister()方法，取消订阅。
    conn.unregister((err: BusinessError, data: void) => {
      if (err) {
-       hilog.error(0x0000, 'testTag', 'Error occurred during unsubscription:', JSON.stringify(err));
+       hilog.error(0x0000, 'testTag', 'Error occurred during unsubscription: %{public}s', JSON.stringify(err));
      } else {
        // ...
        hilog.info(0x0000, 'testTag', 'Network connection disconnected.');
