@@ -532,7 +532,7 @@ stateEffect(stateEffect: boolean): ToolBarV2Modifier
 
 定义高级工具栏子项，继承自[ToolBarV2Item](#toolbarv2item)，在其基础上扩展了高级布局能力，支持自定义构造器、放置位置、显示优先级、激活背景色、子项尺寸、分割线、文本可见性、标题配置、溢出菜单按钮、子项分组等。
 
-具有相同非空[groupID](#advancedtoolbarv2itemparams)的子项构成一个分组。分组级别的配置（位置、间距、容器样式）从数组中携带该groupID的第一个子项读取。
+具有相同非空[groupID](#advancedtoolbarv2itemparams)的子项构成一个分组。分组级别的配置（放置位置）从数组中携带该groupID的第一个子项读取。
 
 **起始版本：** 26.1.0
 
@@ -1033,7 +1033,7 @@ crossAxisLength(value: LengthMetrics): AdvancedToolBarV2Modifier
 
 设置工具栏垂直于布局方向宽度的接口。
 
-水平方向：控制高度。垂直方向：控制宽度。未设置或为undefined时按56vp处理。
+水平方向：控制高度。垂直方向：控制宽度。未设置时交叉轴按内容自适应。
 
 **起始版本：** 26.1.0
 
