@@ -119,9 +119,9 @@ DynamicComponent运行过程中发生异常时触发该回调。使用callback�
 
 ### 示例1（加载独立Abc页面并监听运行异常）
 
-本示例展示了DynamicComponent的基本用法，通过配置[DynamicOptions](#dynamicoptions)加载指定Worker线程中运行的Abc页面，并通过[onError](#onerror)回调处理运行异常。
+本示例展示了DynamicComponent的基本用法，通过配置[DynamicOptions](#dynamicoptions)加载指定Worker线程中运行的Abc页面，并通过[onError()](#onerror)回调处理运行异常。
 
-从API版本26.0.0开始，新增[onError](#onerror)事件。
+从API版本26.0.0开始，新增[onError()](#onerror)事件。
 
 ``` TypeScript
 import { worker } from '@kit.ArkTS';

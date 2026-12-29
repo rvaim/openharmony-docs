@@ -13,7 +13,7 @@
 ## 约束与限制
 
 1. 仅支持对触摸、鼠标和按键事件的管控与监听，其中按键事件仅支持对Enter键进行管控。
-2. 使用组件管控能力需申请[ohos.permission.CONTROL_COMPONENT](../security/AccessToken/restricted-permissions.md#ohospermissioncontrol_component)权限。该权限为system_basic级别的系统授权权限，需按[声明权限](../security/AccessToken/declare-permissions.md)的要求完成配置；当应用权限等级低于所申请权限时，还需按[申请受限权限](../security/AccessToken/declare-permissions-in-acl.md)完成相应配置和授权。
+2. 使用组件管控能力需申请ohos.permission.CONTROL_COMPONENT权限。该权限为system_basic级别的系统授权权限，需按[声明权限](../security/AccessToken/declare-permissions.md)的要求完成配置；当应用权限等级低于所申请权限时，还需按[申请受限权限](../security/AccessToken/declare-permissions-in-acl.md)完成相应配置和授权。
 
 ## 接口说明
 
@@ -21,9 +21,9 @@
 
 | 接口 | 说明 |
 | --- | --- |
-| [agentControlMode](../reference/apis-arkui/arkui-ts/ts-universal-attributes-agent-control-mode.md#agentcontrolmode) | 设置组件对Agent输入事件的管控级别。 |
-| [onNodeSensitiveInput](../reference/apis-arkui/arkts-apis-uicontext-uiobserver.md#onnodesensitiveinput) | 注册节点输入监听，在事件分发前触发回调。 |
-| [offNodeSensitiveInput](../reference/apis-arkui/arkts-apis-uicontext-uiobserver.md#offnodesensitiveinput) | 注销节点输入监听。 |
+| [agentControlMode()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-agent-control-mode.md#agentcontrolmode) | 设置组件对Agent输入事件的管控级别。 |
+| [onNodeSensitiveInput()](../reference/apis-arkui/arkts-apis-uicontext-uiobserver.md#onnodesensitiveinput) | 注册节点输入监听，在事件分发前触发回调。 |
+| [offNodeSensitiveInput()](../reference/apis-arkui/arkts-apis-uicontext-uiobserver.md#offnodesensitiveinput) | 注销节点输入监听。 |
 
 ## 与相关Kit的关系
 
@@ -31,7 +31,7 @@ Agent生成的事件包括系统Agent生成的事件，以及具有ohos.permissi
 
 ## 设置Agent输入管控
 
-使用Agent输入管控前，需要在entry模块的module.json5中声明[ohos.permission.CONTROL_COMPONENT](../security/AccessToken/restricted-permissions.md#ohospermissioncontrol_component)权限，以下仅展示相关字段。
+使用Agent输入管控前，需要在entry模块的module.json5中声明ohos.permission.CONTROL_COMPONENT权限，以下仅展示相关字段。
 
 <!-- @[agent_input_control_permission](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/AgentInputControl/entry/src/main/module.json5) -->
 
@@ -47,7 +47,7 @@ Agent生成的事件包括系统Agent生成的事件，以及具有ohos.permissi
 }
 ```
 
-声明权限后，可以在目标组件上通过[agentControlMode](../reference/apis-arkui/arkui-ts/ts-universal-attributes-agent-control-mode.md#agentcontrolmode)接口，设置允许或阻止Agent输入事件。
+声明权限后，可以在目标组件上通过[agentControlMode()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-agent-control-mode.md#agentcontrolmode)接口，设置允许或阻止Agent输入事件。
 
 以下示例通过三个按钮切换目标组件的Agent输入管控级别。使用用户输入操作目标组件时，仍可触发其点击回调。
 
@@ -89,10 +89,10 @@ struct AgentControlModeExample {
 
 监听主要分为如下几步：
 
-1. 为目标组件设置[id](../reference/apis-arkui/arkui-ts/ts-universal-attributes-component-id.md#id)标识。
-2. 节点创建后，通过UIContext的[getUIObserver()](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#getuiobserver11)获取UIObserver，调用[onNodeSensitiveInput](../reference/apis-arkui/arkts-apis-uicontext-uiobserver.md#onnodesensitiveinput)注册监听，并保存回调函数引用。
+1. 为目标组件设置[id()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-component-id.md#id)标识。
+2. 节点创建后，通过UIContext的[getUIObserver()](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#getuiobserver11)获取UIObserver，调用[onNodeSensitiveInput()](../reference/apis-arkui/arkts-apis-uicontext-uiobserver.md#onnodesensitiveinput)注册监听，并保存回调函数引用。
 3. 在回调中读取[NodeSensitiveInputInfo](../reference/apis-arkui/arkts-apis-uicontext-i.md#nodesensitiveinputinfo)，根据type读取对应的touchEvent、mouseEvent或keyEvent，并通过isAgent判断是否为Agent输入。
-4. 不再需要监听时，调用[offNodeSensitiveInput](../reference/apis-arkui/arkts-apis-uicontext-uiobserver.md#offnodesensitiveinput)并传入原回调注销。不传回调时，注销该节点的全部敏感输入监听。页面退出时也应清理监听。
+4. 不再需要监听时，调用[offNodeSensitiveInput()](../reference/apis-arkui/arkts-apis-uicontext-uiobserver.md#offnodesensitiveinput)并传入原回调注销。不传回调时，注销该节点的全部敏感输入监听。页面退出时也应清理监听。
 
 以下示例点击“注册监听”后，可操作“被监听节点”查看输入日志。即使Agent输入被DENY阻止，监听仍可获取该次输入通知；点击注销按钮后，不再接收对应监听通知。
 

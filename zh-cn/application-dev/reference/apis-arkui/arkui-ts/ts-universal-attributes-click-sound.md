@@ -45,7 +45,7 @@ enableClickSoundEffect(enabled: boolean | undefined): T
 
 该示例通过配置enableClickSoundEffect属性，实现组件禁用默认点击音效，开发者可以在onClick回调中调用音频相关接口自定义播放音效。自定义播放音效可参考[SoundPool播放短音频指南](../../../media/media/using-soundpool-for-playback.md)。
 
-从API version 24开始，新增[enableClickSoundEffect](#enableclicksoundeffect)接口。
+从API version 24开始，新增[enableClickSoundEffect()](#enableclicksoundeffect)接口。
 ```ts
 @Entry
 @Component

@@ -24,7 +24,7 @@
 
 ## 组件曝光统计与分析
 
-使用[onVisibleAreaApproximateChange](../reference/apis-arkui/arkui-ts/ts-universal-component-visible-area-change-event.md#onvisibleareaapproximatechange17)监控关键组件（如广告、商品卡片）的曝光时长，用于用户行为分析和运营统计。
+使用[onVisibleAreaApproximateChange()](../reference/apis-arkui/arkui-ts/ts-universal-component-visible-area-change-event.md#onvisibleareaapproximatechange17)监控关键组件（如广告、商品卡片）的曝光时长，用于用户行为分析和运营统计。
 
 该接口比onVisibleAreaChange性能更优，支持通过设置计算周期减少检测频率，适用于组件数量多、层级深的场景，可显著降低性能消耗。
 
@@ -241,7 +241,7 @@ struct ExposureTrackingPage {
 
 ## 资源按需加载与释放
 
-使用[onVisibleAreaChange](../reference/apis-arkui/arkui-ts/ts-universal-component-visible-area-change-event.md#onvisibleareachange)监听组件可见面积占比的精细变化，当可见比例接近预设阈值时触发回调，根据可见比例的变化加载或释放资源。
+使用[onVisibleAreaChange()](../reference/apis-arkui/arkui-ts/ts-universal-component-visible-area-change-event.md#onvisibleareachange)监听组件可见面积占比的精细变化，当可见比例接近预设阈值时触发回调，根据可见比例的变化加载或释放资源。
 
 > **说明：**
 > 

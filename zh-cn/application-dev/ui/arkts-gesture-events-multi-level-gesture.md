@@ -110,7 +110,7 @@ Column()
 
 ### 触摸热区对手势和事件的控制
 
-通过[responseRegion](../reference/apis-arkui/arkui-ts/ts-universal-attributes-touch-target.md#responseregion)和[mouseResponseRegion](../reference/apis-arkui/arkui-ts/ts-universal-attributes-touch-target.md#mouseresponseregion10)属性可以设置组件的触摸热区。从API version 22开始，支持通过[responseRegionList](../reference/apis-arkui/arkui-ts/ts-universal-attributes-touch-target.md#responseregionlist22)设置组件的触摸热区。触摸热区范围可以超出或者小于组件的布局范围。
+通过[responseRegion()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-touch-target.md#responseregion)和[mouseResponseRegion()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-touch-target.md#mouseresponseregion10)属性可以设置组件的触摸热区。从API version 22开始，支持通过[responseRegionList()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-touch-target.md#responseregionlist22)设置组件的触摸热区。触摸热区范围可以超出或者小于组件的布局范围。
 
 <!-- @[response_region](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/MultilevelGestureEvents/entry/src/main/ets/pages/CustomEvent.ets) -->
 
@@ -137,7 +137,7 @@ Column() {
 
 ### 触摸测试对手势和事件的控制
 
-[hitTestBehavior](../reference/apis-arkui/arkui-ts/ts-universal-attributes-hit-test-behavior.md#hittestbehavior)属性可以实现在复杂的多层级场景下，一些组件能够响应手势和事件，而一些组件不能响应手势和事件。
+[hitTestBehavior()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-hit-test-behavior.md#hittestbehavior)属性可以实现在复杂的多层级场景下，一些组件能够响应手势和事件，而一些组件不能响应手势和事件。
 
 <!-- @[hittestbehavior_first](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/MultilevelGestureEvents/entry/src/main/ets/pages/CustomEvent.ets) -->
 
@@ -268,9 +268,9 @@ Stack() {
 ```
 从API version 20开始，[HitTestMode](../reference/apis-arkui/arkui-ts/ts-appendix-enums.md#hittestmode9).BLOCK_DESCENDANTS自身不响应触摸测试，并且所有的后代（孩子，孙子等）也不响应触摸测试，不会影响祖先节点的触摸测试。
 
-若组件C未设置[hitTestBehavior](../reference/apis-arkui/arkui-ts/ts-universal-attributes-hit-test-behavior.md#hittestbehavior)，点击组件B和组件D的重叠区域时，组件A、组件C和组件D都会触发[onTouch](../reference/apis-arkui/arkui-ts/ts-universal-events-touch.md#ontouch)事件，同时组件D的点击手势也会被触发。
+若组件C未设置[hitTestBehavior()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-hit-test-behavior.md#hittestbehavior)，点击组件B和组件D的重叠区域时，组件A、组件C和组件D都会触发[onTouch()](../reference/apis-arkui/arkui-ts/ts-universal-events-touch.md#ontouch)事件，同时组件D的点击手势也会被触发。
 
-当组件C设置[hitTestBehavior](../reference/apis-arkui/arkui-ts/ts-universal-attributes-hit-test-behavior.md#hittestbehavior)为HitTestMode.BLOCK_DESCENDANTS时，点击组件B和组件D的重叠区域时，组件A和组件B的[onTouch](../reference/apis-arkui/arkui-ts/ts-universal-events-touch.md#ontouch)事件触发，组件C和组件D的[onTouch](../reference/apis-arkui/arkui-ts/ts-universal-events-touch.md#ontouch)事件无法触发，组件B的点击手势会触发。
+当组件C设置[hitTestBehavior()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-hit-test-behavior.md#hittestbehavior)为HitTestMode.BLOCK_DESCENDANTS时，点击组件B和组件D的重叠区域时，组件A和组件B的[onTouch()](../reference/apis-arkui/arkui-ts/ts-universal-events-touch.md#ontouch)事件触发，组件C和组件D的[onTouch()](../reference/apis-arkui/arkui-ts/ts-universal-events-touch.md#ontouch)事件无法触发，组件B的点击手势会触发。
 
 针对简单的场景，建议在单个组件上绑定hitTestBehavior。
 
@@ -279,7 +279,7 @@ Stack() {
 ### 绑定手势方法对手势的控制
 设置绑定手势的方法可以实现在多层级场景下，当父组件与子组件绑定了相同的手势时，设置不同的绑定手势方法有不同的响应优先级。
 
-当父组件使用.[gesture](../reference/apis-arkui/arkui-ts/ts-gesture-settings.md#gesture)绑定手势，父子组件所绑定手势类型相同时，子组件优先于父组件响应。
+当父组件使用.[gesture()](../reference/apis-arkui/arkui-ts/ts-gesture-settings.md#gesture)绑定手势，父子组件所绑定手势类型相同时，子组件优先于父组件响应。
 
 <!-- @[bindingfirst_gesture](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/MultilevelGestureEvents/entry/src/main/ets/pages/CustomEvent.ets) -->
 
@@ -311,7 +311,7 @@ Column() {
 .priorityGesture(TapGesture({count: 1}))
 ```
 
-当父组件以.[priorityGesture](../reference/apis-arkui/arkui-ts/ts-gesture-settings.md#prioritygesture)的形式绑定手势时，父组件所绑定的手势优先级高于子组件。
+当父组件以.[priorityGesture()](../reference/apis-arkui/arkui-ts/ts-gesture-settings.md#prioritygesture)的形式绑定手势时，父组件所绑定的手势优先级高于子组件。
 
 此时，单击组件B区域范围，组件A的点击手势会触发，组件B的点击手势不会触发。
 
@@ -329,7 +329,7 @@ Column() {
 .parallelGesture(TapGesture({count: 1}))
 ```
 
-当父组件以.[parallelGesture](../reference/apis-arkui/arkui-ts/ts-gesture-settings.md#parallelgesture)的形式绑定手势时，父组件和子组件所绑定的手势均可触发。
+当父组件以.[parallelGesture()](../reference/apis-arkui/arkui-ts/ts-gesture-settings.md#parallelgesture)的形式绑定手势时，父组件和子组件所绑定的手势均可触发。
 
 此时，单击组件B区域范围，组件A和组件B的点击手势均会触发。
 

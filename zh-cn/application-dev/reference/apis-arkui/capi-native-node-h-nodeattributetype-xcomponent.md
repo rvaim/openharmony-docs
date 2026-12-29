@@ -51,7 +51,7 @@ NODE_XCOMPONENT_TYPE = 12001
 
 XComponent组件的类型，仅支持属性获取接口。<br>
 XComponent组件的类型需要在组件创建时通过[ArkUI_NodeType](capi-native-node-h.md#arkui_nodetype)中的`ARKUI_NODE_XCOMPONENT`或者`ARKUI_NODE_XCOMPONENT_TEXTURE`明确，不允许后续修改。<br>
-使用[setAttribute](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#setattribute)接口尝试修改XComponent组件的类型时会发生绘制内容异常。<br>
+使用[setAttribute()](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#setattribute)接口尝试修改XComponent组件的类型时会发生绘制内容异常。<br>
 作为属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br>
 
 **起始版本：** 12
@@ -69,7 +69,7 @@ NODE_XCOMPONENT_SURFACE_SIZE = 12002
 ```
 
 XComponent组件所持有的Surface的宽高，仅支持属性获取接口。<br>
-使用[setAttribute](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#setattribute)接口尝试修改Surface的宽高时，该设置不会生效。<br>
+使用[setAttribute()](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#setattribute)接口尝试修改Surface的宽高时，该设置不会生效。<br>
 作为属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br>
 
 **起始版本：** 12

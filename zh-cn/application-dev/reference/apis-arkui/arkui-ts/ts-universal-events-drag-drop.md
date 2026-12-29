@@ -16,16 +16,16 @@
 
 ArkUI框架对以下组件实现了默认的拖拽能力，支持对数据的拖出或拖入响应。开发者也可以通过实现通用拖拽事件来自定义拖拽能力。
 
-- 默认支持拖出能力的组件（可从组件上拖出数据）：[Search](ts-basic-components-search.md)、[TextInput](ts-basic-components-textinput.md)、[TextArea](ts-basic-components-textarea.md)、[RichEditor](ts-basic-components-richeditor.md)、[Text](ts-basic-components-text.md)、[Image](ts-basic-components-image.md)、[Hyperlink](ts-container-hyperlink.md)，开发者可通过设置这些组件的[draggable](ts-universal-attributes-drag-drop.md#draggable)属性来控制对默认拖拽能力的使用。
+- 默认支持拖出能力的组件（可从组件上拖出数据）：[Search](ts-basic-components-search.md)、[TextInput](ts-basic-components-textinput.md)、[TextArea](ts-basic-components-textarea.md)、[RichEditor](ts-basic-components-richeditor.md)、[Text](ts-basic-components-text.md)、[Image](ts-basic-components-image.md)、[Hyperlink](ts-container-hyperlink.md)，开发者可通过设置这些组件的[draggable()](ts-universal-attributes-drag-drop.md#draggable)属性来控制对默认拖拽能力的使用。
 
-- 默认支持拖入能力的组件（目标组件可响应拖入数据）：[Search](ts-basic-components-search.md)、[TextInput](ts-basic-components-textinput.md)、[TextArea](ts-basic-components-textarea.md)、[RichEditor](ts-basic-components-richeditor.md)，开发者可通过设置这些组件的[allowDrop](ts-universal-attributes-drag-drop.md#allowdrop)属性为null来禁用对默认拖入能力的支持。
+- 默认支持拖入能力的组件（目标组件可响应拖入数据）：[Search](ts-basic-components-search.md)、[TextInput](ts-basic-components-textinput.md)、[TextArea](ts-basic-components-textarea.md)、[RichEditor](ts-basic-components-richeditor.md)，开发者可通过设置这些组件的[allowDrop()](ts-universal-attributes-drag-drop.md#allowdrop)属性为null来禁用对默认拖入能力的支持。
 
-其他支持拖出能力的组件需要开发者将[draggable](ts-universal-attributes-drag-drop.md#draggable)属性设置为true，并在[onDragStart](#ondragstart)等接口中实现数据传输相关内容，才能正确处理拖拽能力。
+其他支持拖出能力的组件需要开发者将[draggable()](ts-universal-attributes-drag-drop.md#draggable)属性设置为true，并在[onDragStart()](#ondragstart)等接口中实现数据传输相关内容，才能正确处理拖拽能力。
 <!--RP1--><!--RP1End-->
 
 > **说明：**
 >
-> Text组件需配合[copyOption](ts-basic-components-text.md#copyoption9)一起使用，设置copyOption为CopyOptions.InApp或者CopyOptions.LocalDevice。
+> Text组件需配合[copyOption()](ts-basic-components-text.md#copyoption9)一起使用，设置copyOption为CopyOptions.InApp或者CopyOptions.LocalDevice。
 
 ## onDragStart
 
@@ -41,7 +41,7 @@ onDragStart(event: (event: DragEvent, extraParams?: string) => CustomBuilder | D
 
 > **说明：**
 >
-> 从API version 13开始，该接口支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 从API version 13开始，该接口支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -65,7 +65,7 @@ onDragStart(event: (event: DragEvent, extraParams?: string) => CustomBuilder | D
 
 onDragEnter(event: (event: DragEvent, extraParams?: string) => void): T
 
-拖拽进入组件范围内时，触发回调，当监听了[onDrop](#ondrop)事件时，此事件才有效。
+拖拽进入组件范围内时，触发回调，当监听了[onDrop()](#ondrop)事件时，此事件才有效。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -87,7 +87,7 @@ onDragEnter(event: (event: DragEvent, extraParams?: string) => void): T
 
 onDragMove(event: (event: DragEvent, extraParams?: string) => void): T
 
-拖拽在组件范围内移动时，触发回调，当监听了[onDrop](#ondrop)事件时，此事件才有效。
+拖拽在组件范围内移动时，触发回调，当监听了[onDrop()](#ondrop)事件时，此事件才有效。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -109,7 +109,7 @@ onDragMove(event: (event: DragEvent, extraParams?: string) => void): T
 
 onDragLeave(event: (event: DragEvent, extraParams?: string) => void): T
 
-拖拽离开组件范围内时，触发回调，当监听了[onDrop](#ondrop)事件时，此事件才有效。
+拖拽离开组件范围内时，触发回调，当监听了[onDrop()](#ondrop)事件时，此事件才有效。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -206,7 +206,7 @@ onPreDrag(callback: Callback\<PreDragStatus>): T
 
 > **说明：**
 >
-> 从API version 20开始，该接口支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 从API version 20开始，该接口支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -264,7 +264,7 @@ onDragSpringLoading(callback: Callback\<SpringLoadingContext\> | null, configura
 | 名称      | 类型                  | 只读| 可选   | 说明                               |
 | --------- | ---------------------------------------- | ---- | ---- | --------------------------------- |
 | pixelMap  | [PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md) | 否    |  是   |设置拖拽过程中显示的图片。未设置时不使用图片作为拖拽预览。 |
-| builder   | [CustomBuilder](ts-types.md#custombuilder8) | 否    |  是   |拖拽过程中显示自定义组件，未设置时不使用自定义组件作为拖拽预览。如果设置了pixelMap，则忽略此值。<br> **说明：** <br>不支持全局builder。如果builder中使用了[Image](ts-basic-components-image.md)组件，建议配置Image的[syncLoad](ts-basic-components-image.md#syncload8)为true以开启同步加载。该builder只用于生成当次拖拽中显示的图片，builder的修改不会同步到当前正在拖拽的图片，对builder的修改需要在下一次拖拽时生效。<br>builder传参时，建议传参格式为builder: ()=>{this.customBuilder()}，用以保证this指向的正确性。具体请参考[将@Builder装饰的函数当作CustomBuilder类型使用](../../../ui/state-management/arkts-builder.md#将builder装饰的函数当作custombuilder类型使用)。|
+| builder   | [CustomBuilder](ts-types.md#custombuilder8) | 否    |  是   |拖拽过程中显示自定义组件，未设置时不使用自定义组件作为拖拽预览。如果设置了pixelMap，则忽略此值。<br> **说明：** <br>不支持全局builder。如果builder中使用了[Image](ts-basic-components-image.md)组件，建议配置Image的[syncLoad()](ts-basic-components-image.md#syncload8)为true以开启同步加载。该builder只用于生成当次拖拽中显示的图片，builder的修改不会同步到当前正在拖拽的图片，对builder的修改需要在下一次拖拽时生效。<br>builder传参时，建议传参格式为builder: ()=>{this.customBuilder()}，用以保证this指向的正确性。具体请参考[将@Builder装饰的函数当作CustomBuilder类型使用](../../../ui/state-management/arkts-builder.md#将builder装饰的函数当作custombuilder类型使用)。|
 | extraInfo | string                                   | 否    |  是   |拖拽项的附加信息，用于描述拖拽项。未设置时无附加信息。                    |
 
 ## PreviewConfiguration<sup>15+</sup>
@@ -279,7 +279,7 @@ onDragSpringLoading(callback: Callback\<SpringLoadingContext\> | null, configura
 
 | 名称       | 类型 | 只读 | 可选 | 说明                                                         |
 | ---------- | ---- | ---- | ---- | ------------------------------------------------------------ |
-| onlyForLifting | boolean | 否    | 是    | 自定义配置的预览图是否仅用于浮起。<br> **说明：** <br>默认值为false。true表示自定义预览图仅用于浮起，false表示可用于浮起和拖拽。设置为true时，如果发起长按拖拽，浮起时的预览图为自定义配置的预览图，拖拽时的预览图不使用[dragPreview](ts-universal-attributes-drag-drop.md#dragpreview11)属性，优先使用开发者在[onDragStart](#ondragstart)中返回的预览图，如果[onDragStart](#ondragstart)中没有返回预览图则使用组件自截图。|
+| onlyForLifting | boolean | 否    | 是    | 自定义配置的预览图是否仅用于浮起。<br> **说明：** <br>默认值为false。true表示自定义预览图仅用于浮起，false表示可用于浮起和拖拽。设置为true时，如果发起长按拖拽，浮起时的预览图为自定义配置的预览图，拖拽时的预览图不使用[dragPreview()](ts-universal-attributes-drag-drop.md#dragpreview11)属性，优先使用开发者在[onDragStart()](#ondragstart)中返回的预览图，如果[onDragStart()](#ondragstart)中没有返回预览图则使用组件自截图。|
 | delayCreating  | boolean | 否    | 是    | 组件预览builder是否延时创建。<br>默认值为false。true表示组件预览builder延迟到需要生成拖拽预览图时创建，false表示组件预览builder在设置时创建。|
 
 ## extraParams说明
@@ -305,15 +305,15 @@ onDragSpringLoading(callback: Callback\<SpringLoadingContext\> | null, configura
 
 | 名称     | 类型  | 只读 | 可选 | 说明             |
 | ------ | ------ | ----- | ---- | ------- |
-| useCustomDropAnimation<sup>10+</sup> | boolean | 否 | 否 |当拖拽结束时，是否禁用系统默认落位动效。<br>应用可将该值设定为true来禁用系统默认落位动效，并实现自定义落位动效。<br>当不配置或设置为false时，系统默认落位动效生效，当[setResult](#setresult10)设置为DRAG_SUCCESSFUL时，落位为缩小消失动效，不为DRAG_SUCCESSFUL时，则为放大消失动效。<br>当未禁用系统默认落位动效时，应用不应再实现自定义动效，以避免动效上的冲突。<br>默认值：false<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
-| autoHideComponentUniqueIds | number \| number[] | 否 | 是 |设置拖拽过程中需要自动隐藏的组件uniqueId，支持传入单个uniqueId或数组。<br>仅在[onDragStart](#ondragstart)回调中设置生效。拖拽成功发起后，系统会在显示拖拽预览窗口前隐藏目标组件。<br>若拖拽源本身也需要隐藏，需要同时传入拖拽源组件的uniqueId。<br>组件的uniqueId可通过[UIContext.getFrameNodeById()](../arkts-apis-uicontext-uicontext.md#getframenodebyid12)配合[FrameNode.getUniqueId()](../js-apis-arkui-frameNode.md#getuniqueid12)获取。<br>开发者应在[onDragEnd](#ondragend10)或[onDrop](#ondrop)中恢复组件显示状态。<br>**起始版本：** 26.0.0<br>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。 |
+| useCustomDropAnimation<sup>10+</sup> | boolean | 否 | 否 |当拖拽结束时，是否禁用系统默认落位动效。<br>应用可将该值设定为true来禁用系统默认落位动效，并实现自定义落位动效。<br>当不配置或设置为false时，系统默认落位动效生效，当[setResult()](#setresult10)设置为DRAG_SUCCESSFUL时，落位为缩小消失动效，不为DRAG_SUCCESSFUL时，则为放大消失动效。<br>当未禁用系统默认落位动效时，应用不应再实现自定义动效，以避免动效上的冲突。<br>默认值：false<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
+| autoHideComponentUniqueIds | number \| number[] | 否 | 是 |设置拖拽过程中需要自动隐藏的组件uniqueId，支持传入单个uniqueId或数组。<br>仅在[onDragStart()](#ondragstart)回调中设置生效。拖拽成功发起后，系统会在显示拖拽预览窗口前隐藏目标组件。<br>若拖拽源本身也需要隐藏，需要同时传入拖拽源组件的uniqueId。<br>组件的uniqueId可通过[UIContext.getFrameNodeById()](../arkts-apis-uicontext-uicontext.md#getframenodebyid12)配合[FrameNode.getUniqueId()](../js-apis-arkui-frameNode.md#getuniqueid12)获取。<br>开发者应在[onDragEnd()](#ondragend10)或[onDrop()](#ondrop)中恢复组件显示状态。<br>**起始版本：** 26.0.0<br>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。 |
 |dragBehavior<sup>10+</sup> | [DragBehavior](#dragbehavior10) | 否 | 否 |切换复制和剪切模式的角标显示状态。<br>默认值：DragBehavior.COPY。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
 
 ### setData<sup>10+</sup>
 
 setData(unifiedData: UnifiedData): void
 
-向DragEvent中设置用于拖拽的数据。与[setDataLoadParams](#setdataloadparams20)方法同时使用时，以最后调用的方法为准。
+向DragEvent中设置用于拖拽的数据。与[setDataLoadParams()](#setdataloadparams20)方法同时使用时，以最后调用的方法为准。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -600,7 +600,7 @@ startDataLoading(options: DataSyncOptions): string
 
 | 参数名  | 类型                                  | 必填 | 说明                                                         |
 | ------- | ------------------------------------- | ---- | ------------------------------------------------------------ |
-| options | [DataSyncOptions](#datasyncoptions15) | 是 | 获取拖拽数据时的参数，包含目标路径、文件冲突选项、进度条类型等。数据传输过程中可使用[cancelDataLoading](../arkts-apis-uicontext-dragcontroller.md#canceldataloading15)接口取消数据加载。 |
+| options | [DataSyncOptions](#datasyncoptions15) | 是 | 获取拖拽数据时的参数，包含目标路径、文件冲突选项、进度条类型等。数据传输过程中可使用[cancelDataLoading()](../arkts-apis-uicontext-dragcontroller.md#canceldataloading15)接口取消数据加载。 |
 
 **错误码：**
 
@@ -639,7 +639,7 @@ executeDropAnimation(customDropAnimation: Callback\<void\>): void
 
 getDisplayId(): number
 
-获取当前拖拽事件发生时所在的屏幕ID，可用于多屏设备拖拽场景中识别拖拽发生的屏幕并适配目标屏幕处理逻辑，不支持在[onDragEnd](#ondragend10)阶段使用。
+获取当前拖拽事件发生时所在的屏幕ID，可用于多屏设备拖拽场景中识别拖拽发生的屏幕并适配目标屏幕处理逻辑，不支持在[onDragEnd()](#ondragend10)阶段使用。
 
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
@@ -693,7 +693,7 @@ isRemote(): boolean
 
 setDataLoadParams(dataLoadParams: DataLoadParams): void
 
-设置起拖方延迟提供数据。使用此方法向系统提供数据加载参数，而不是直接提供完整的数据对象。当用户在目标应用上落入时，系统将使用此参数从起拖方请求实际数据。与[setData](#setdata10)方法同时使用，以最后调用的方法为准。该接口仅在[onDragStart](#ondragstart)回调中生效。
+设置起拖方延迟提供数据。使用此方法向系统提供数据加载参数，而不是直接提供完整的数据对象。当用户在目标应用上落入时，系统将使用此参数从起拖方请求实际数据。与[setData()](#setdata10)方法同时使用，以最后调用的方法为准。该接口仅在[onDragStart()](#ondragstart)回调中生效。
 
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
@@ -715,7 +715,7 @@ getX(): number
 
 > **说明：**
 >
-> 从API version 7开始支持，从API version 10开始废弃，建议使用[getWindowX](#getwindowx10)替代。
+> 从API version 7开始支持，从API version 10开始废弃，建议使用[getWindowX()](#getwindowx10)替代。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -733,7 +733,7 @@ getY(): number
 
 > **说明：**
 >
-> 从API version 7开始支持，从API version 10开始废弃，建议使用[getWindowY](#getwindowy10)替代。
+> 从API version 7开始支持，从API version 10开始废弃，建议使用[getWindowY()](#getwindowy10)替代。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -813,12 +813,12 @@ setDragWindowVisible(visible: boolean): void
 
 | 名称   | 值 | 说明 |
 | ----- | -- | --------------- |
-| UNKNOWN<sup>24+</sup> | -1 |拖拽结果尚未设置，在[onDragStart](#ondragstart)，[onDragEnter](#ondragenter)，[onDragMove](#ondragmove)，[onDragLeave](#ondragleave)，[onDrop](#ondrop)中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API version 24开始，该接口支持在原子化服务中使用。 |
-| DRAG_SUCCESSFUL | 0 |拖拽成功，在[onDrop](#ondrop)中使用。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
-| DRAG_FAILED | 1 |拖拽失败，在[onDrop](#ondrop)中使用。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
-| DRAG_CANCELED | 2 |拖拽取消，在[onDrop](#ondrop)中使用。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
-| DROP_ENABLED | 3 |组件允许落入，在[onDragEnter](#ondragenter)，[onDragMove](#ondragmove)，[onDragLeave](#ondragleave)中使用。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
-| DROP_DISABLED | 4 |组件不允许落入，在[onDragEnter](#ondragenter)，[onDragMove](#ondragmove)，[onDragLeave](#ondragleave)中使用。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
+| UNKNOWN<sup>24+</sup> | -1 |拖拽结果尚未设置，在[onDragStart()](#ondragstart)，[onDragEnter()](#ondragenter)，[onDragMove()](#ondragmove)，[onDragLeave()](#ondragleave)，[onDrop()](#ondrop)中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API version 24开始，该接口支持在原子化服务中使用。 |
+| DRAG_SUCCESSFUL | 0 |拖拽成功，在[onDrop()](#ondrop)中使用。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
+| DRAG_FAILED | 1 |拖拽失败，在[onDrop()](#ondrop)中使用。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
+| DRAG_CANCELED | 2 |拖拽取消，在[onDrop()](#ondrop)中使用。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
+| DROP_ENABLED | 3 |组件允许落入，在[onDragEnter()](#ondragenter)，[onDragMove()](#ondragmove)，[onDragLeave()](#ondragleave)中使用。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
+| DROP_DISABLED | 4 |组件不允许落入，在[onDragEnter()](#ondragenter)，[onDragMove()](#ondragmove)，[onDragLeave()](#ondragleave)中使用。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
 
 ## DragBehavior<sup>10+</sup>
 
@@ -949,7 +949,7 @@ type OnDragEventCallback = (event: DragEvent, extraParams?: string) => void
 
 | 名称     | 类型  | 只读 | 可选 | 说明           |
 | ------ | ------ | ---------------- | ------ | ------ |
-| disableDataPrefetch | boolean  | 否  | 是  | 设置拖拽是否提前获取数据。true表示不提前获取数据，false表示提前获取数据，默认值为false。<br>**说明：**<br> 当使用[startDataLoading](#startdataloading15)获取数据时需设置该参数为true，防止拖拽提前获取数据。 |
+| disableDataPrefetch | boolean  | 否  | 是  | 设置拖拽是否提前获取数据。true表示不提前获取数据，false表示提前获取数据，默认值为false。<br>**说明：**<br> 当使用[startDataLoading()](#startdataloading15)获取数据时需设置该参数为true，防止拖拽提前获取数据。 |
 
 ## DragSpringLoadingConfiguration<sup>20+</sup>
 
@@ -1178,7 +1178,7 @@ struct Index {
 
 ### 示例2（自定义落位动效）
 
-从API version 18开始，示例2展示了通过[executeDropAnimation](#executedropanimation18)接口，实现自定义落位动效。
+从API version 18开始，示例2展示了通过[executeDropAnimation()](#executedropanimation18)接口，实现自定义落位动效。
 ```ts
 import { unifiedDataChannel, uniformTypeDescriptor } from '@kit.ArkData';
 
@@ -1261,7 +1261,7 @@ struct DropAnimationExample {
 
 ### 示例3（拖拽异步获取数据）
 
-从API version 15开始，示例3展示了通过[startDataLoading](#startdataloading15)实现拖拽异步获取数据。
+从API version 15开始，示例3展示了通过[startDataLoading()](#startdataloading15)实现拖拽异步获取数据。
 
 ```ts
 import { unifiedDataChannel, uniformTypeDescriptor } from '@kit.ArkData';
@@ -1390,7 +1390,7 @@ struct ImageExample {
 ```
 ### 示例4（获取当前拖拽的屏幕ID）
 
-从API version 20开始，示例4展示了通过onDragXXX（不支持onDragEnd）接口获取拖拽事件，并调用拖拽事件的[getDisplayId](#getdisplayid20)接口获取屏幕ID。
+从API version 20开始，示例4展示了通过onDragXXX（不支持onDragEnd）接口获取拖拽事件，并调用拖拽事件的[getDisplayId()](#getdisplayid20)接口获取屏幕ID。
 
 ```ts
 import { unifiedDataChannel, uniformTypeDescriptor } from '@kit.ArkData';
@@ -1557,7 +1557,7 @@ struct Index {
 
 ### 示例5（获取包名和是否是跨设备）
 
-从API version 20开始，示例5展示了通过onDragXXX接口获取拖拽事件，调用拖拽事件的[getDragSource](#getdragsource20)接口获取包名，调用isRemote接口判断是否为跨设备拖拽。
+从API version 20开始，示例5展示了通过onDragXXX接口获取拖拽事件，调用拖拽事件的[getDragSource()](#getdragsource20)接口获取包名，调用isRemote接口判断是否为跨设备拖拽。
 
 ```ts
 @Entry
@@ -1639,7 +1639,7 @@ struct Index {
 
 ### 示例6（拖拽支持悬停检测）
 
-从API version 20开始，示例6展示了通过[onDragSpringLoading](#ondragspringloading20)接口注册回调，并通过回调中的[SpringLoadingContext](#springloadingcontext20)获取上下文信息（当前状态、通知序列）。
+从API version 20开始，示例6展示了通过[onDragSpringLoading()](#ondragspringloading20)接口注册回调，并通过回调中的[SpringLoadingContext](#springloadingcontext20)获取上下文信息（当前状态、通知序列）。
 
 ```ts
 // xxx.ets
@@ -1722,7 +1722,7 @@ struct Index {
 
 ### 示例7（拖起方延迟提供数据）
 
-从API version 20开始，示例7展示了在[onDragStart](#ondragstart)中调用[setDataLoadParams](#setdataloadparams20)延迟提供数据接口，并在[onDrop](#ondrop)中调用[startDataLoading](#startdataloading15)异步获取数据接口。
+从API version 20开始，示例7展示了在[onDragStart()](#ondragstart)中调用[setDataLoadParams()](#setdataloadparams20)延迟提供数据接口，并在[onDrop()](#ondrop)中调用[startDataLoading()](#startdataloading15)异步获取数据接口。
 
 ```ts
 import { unifiedDataChannel, uniformDataStruct, uniformTypeDescriptor } from '@kit.ArkData';

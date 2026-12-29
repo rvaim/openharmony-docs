@@ -16,13 +16,13 @@ typedef struct ArkUI_DragAction ArkUI_DragAction
 
 ArkUI_DragAction的使用流程如下：
 
-1. 通过[OH_ArkUI_CreateDragActionWithNode](capi-drag-and-drop-h.md#oh_arkui_createdragactionwithnode)或[OH_ArkUI_CreateDragActionWithContext](capi-drag-and-drop-h.md#oh_arkui_createdragactionwithcontext)创建对象。
+1. 通过[OH_ArkUI_CreateDragActionWithNode()](capi-drag-and-drop-h.md#oh_arkui_createdragactionwithnode)或[OH_ArkUI_CreateDragActionWithContext()](capi-drag-and-drop-h.md#oh_arkui_createdragactionwithcontext)创建对象。
 
 2. 调用OH_ArkUI_DragAction_SetData等接口配置拖拽参数。
 
-3. 调用[OH_ArkUI_StartDrag](capi-drag-and-drop-h.md#oh_arkui_startdrag)发起拖拽。
+3. 调用[OH_ArkUI_StartDrag()](capi-drag-and-drop-h.md#oh_arkui_startdrag)发起拖拽。
 
-4. 不再使用时，调用[OH_ArkUI_DragAction_Dispose](capi-drag-and-drop-h.md#oh_arkui_dragaction_dispose)销毁对象并释放资源。
+4. 不再使用时，调用[OH_ArkUI_DragAction_Dispose()](capi-drag-and-drop-h.md#oh_arkui_dragaction_dispose)销毁对象并释放资源。
 
 关于创建、配置和执行机制的详细说明，请参见[绑定拖拽事件](../../ui/ndk-drag-event.md)。
 

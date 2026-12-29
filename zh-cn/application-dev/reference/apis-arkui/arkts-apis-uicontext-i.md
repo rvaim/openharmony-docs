@@ -109,7 +109,7 @@ Swiper子组件的信息，包含子组件的唯一标识符和索引，可通�
 
 ## NodeSensitiveInputInfo
 
-定义输入事件分发到[onNodeSensitiveInput](arkts-apis-uicontext-uiobserver.md#onnodesensitiveinput)接口中nodeIdentity指定节点时上报的信息。
+定义输入事件分发到[onNodeSensitiveInput()](arkts-apis-uicontext-uiobserver.md#onnodesensitiveinput)接口中nodeIdentity指定节点时上报的信息。
 
 **起始版本：** 26.1.0
 
