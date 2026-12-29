@@ -43,7 +43,7 @@ prepare(config: AudioRecorderConfig): void
 
 | 错误码ID | 错误信息              |
 | -------- | --------------------- |
-| 201      | Permission verification failed. The application does not have the permission required to call the API. <br>适用版本：12+     |
+| 201      | permission denied. <br>适用版本：12+     |
 
 **示例：**
 
