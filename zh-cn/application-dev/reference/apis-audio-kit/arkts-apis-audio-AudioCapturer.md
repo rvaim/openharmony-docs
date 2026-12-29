@@ -1821,6 +1821,16 @@ onNoiseReductionModeChanged(callback: Callback&lt;NoiseReductionModeChangeInfo&g
 | :--- | :--- | :--- | :--- |
 | callback | Callback&lt;[NoiseReductionModeChangeInfo](#noisereductionmodechangeinfo)&gt; | 是 | 降噪模式变更事件回调，返回变更信息和变更原因。 |
 
+**错误码：**
+
+以下错误码的详细介绍请参见[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 6800102 | Memory allocation failed. |
+| 6800103 | Operation not permit at current state. |
+| 6800301 | System error. An unexpected error occurred in audio system. |
+
 **示例：**
 
 ```ts
@@ -1877,6 +1887,15 @@ offNoiseReductionModeChanged(callback?: Callback&lt;NoiseReductionModeChangeInfo
 | 参数名 | 类型 | 必填 | 说明 |
 | :--- | :--- | :--- | :--- |
 | callback | Callback&lt;[NoiseReductionModeChangeInfo](#noisereductionmodechangeinfo)&gt; | 否 | 待取消订阅的回调。若不设置，则取消所有已注册的回调。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 6800103 | Operation not permit at current state. |
+| 6800301 | System error. An unexpected error occurred in audio system. |
 
 **示例：**
 
