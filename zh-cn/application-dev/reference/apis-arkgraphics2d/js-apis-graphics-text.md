@@ -2358,7 +2358,7 @@ let didExceed = paragraph.didExceedMaxLines();
 
 getTextLines(): Array\<TextLine>
 
-返回所有的文本行。
+获取所有的文本行。
 
 **系统能力**：SystemCapability.Graphics.Drawing
 
