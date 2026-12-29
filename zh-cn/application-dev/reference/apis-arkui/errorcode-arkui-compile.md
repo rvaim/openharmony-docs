@@ -647,15 +647,15 @@ Unknown resource source \'xxx\'.
 **处理步骤**<br>
 需要使用正确的资源来源。
 
-## 10905332 资源范式使用校验异常
+## 10905332 资源格式使用校验异常
 **错误信息**<br>
 Invalid resource file parameter. Enter a value in the format of \'xxx.yyy.zzz\'.
 
 **错误描述**<br>
-错误引用资源范式的报错。
+错误引用资源格式的报错。
 
 **可能原因**<br>
-开发者未正确引用资源范式导致报错。
+开发者未正确引用资源格式导致报错。
 
 **处理步骤**<br>
 按照文档规范正确使用资源格式。
@@ -1211,13 +1211,13 @@ The member property or method can not be decorated by multiple decorators.
 The module name \'xxx\' can not be the same as the inner component name.
 
 **错误描述**<br>
-自定义组件不能使用内部组件的名称。
+自定义组件不能使用内置组件的名称。
 
 **可能原因**<br>
-开发者给自定义组件命名与内部组件名称重复导致报错。
+开发者给自定义组件命名与内置组件名称重复导致报错。
 
 **处理步骤**<br>
-修改自定义组件名称为不同于内部组件名称的合法组件名。
+修改自定义组件名称为不同于内置组件名称的合法组件名。
 
 ## 10905236 组件使用校验异常
 **错误信息**<br>

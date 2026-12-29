@@ -28,7 +28,7 @@
 新旧接口在属性和使用方式两个维度存在差异，其中：
 
 - **属性差异**：按弹出框类型逐一定义旧接口与新接口的属性映射，以及高级动画参数差异。每类弹出框提供属性对照表（含编程模型、内容构建、对齐、偏移、蒙层、边框、阴影、动画回调、键盘避让、悬浮模式、层级模式、系统材质等属性）和迁移前后的代码示例。
-- **使用方式差异**：聚焦旧接口不支持、仅新接口支持的能力，包括弹出后动态修改弹出框位置（对齐、偏移、蒙层颜色等）而无需关闭重开、自定义弹出框场景支持系统材质，并配有代码示例。
+- **使用方式差异**：聚焦旧接口不支持、仅新接口支持的能力，包括自定义弹出框场景支持系统材质，并配有代码示例。
 
 ### 属性差异
 
@@ -240,7 +240,7 @@
   | 层级模式 | [levelMode](../reference/apis-arkui/arkui-ts/ts-methods-alert-dialog-box.md#alertdialogparam对象说明) + [levelUniqueId](../reference/apis-arkui/arkui-ts/ts-methods-alert-dialog-box.md#alertdialogparam对象说明) + [immersiveMode](../reference/apis-arkui/arkui-ts/ts-methods-alert-dialog-box.md#alertdialogparam对象说明) + [levelOrder](../reference/apis-arkui/arkui-ts/ts-methods-alert-dialog-box.md#alertdialogparam对象说明) | [levelMode](../reference/apis-arkui/js-apis-dialog.md#dialogbaseoptions) + [levelUniqueId](../reference/apis-arkui/js-apis-dialog.md#dialogbaseoptions) + [immersiveMode](../reference/apis-arkui/js-apis-dialog.md#dialogbaseoptions) + [levelOrder](../reference/apis-arkui/js-apis-dialog.md#dialogbaseoptions) |
   | 系统材质 | [systemMaterial](../reference/apis-arkui/arkui-ts/ts-methods-alert-dialog-box.md#alertdialogparam对象说明): [SystemUiMaterial](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#systemuimaterial) | [systemMaterial](../reference/apis-arkui/js-apis-dialog.md#dialogbaseoptions): [SystemUiMaterial](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#systemuimaterial) |
 
-  **迁移前示例（旧接口）：** 使用[showAlertDialog](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#showalertdialog)弹出告警框，包含标题、消息和按钮。
+  **迁移前示例（旧接口）：** 使用[showAlertDialog](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#showalertdialog)弹出告警弹出框，包含标题、消息和按钮。
 
   <!-- @[alert_dialog_before_migrate](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkuiDialogMigrationSample/entry/src/main/ets/pages/opencustomdialog/AlertDialogBeforeMigrate.ets) -->
   
@@ -293,7 +293,7 @@
   
   ![迁移前示例图](figures/AlertDialogBeforeMigrate.png)
   
-  **迁移后示例（新接口）：** 使用[DialogPresenter.present](../reference/apis-arkui/arkts-apis-uicontext-dialogpresenter.md#present)弹出告警框，通过[Promise](../arkts-utils/async-concurrency-overview.md#promise)获取按钮点击结果。
+  **迁移后示例（新接口）：** 使用[DialogPresenter.present](../reference/apis-arkui/arkts-apis-uicontext-dialogpresenter.md#present)弹出告警弹出框，通过按钮的action回调获取点击结果，并通过[Promise](../arkts-utils/async-concurrency-overview.md#promise)获取返回结果。
   
   <!-- @[alert_dialog_after_migrate](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkuiDialogMigrationSample/entry/src/main/ets/pages/opencustomdialog/AlertDialogAfterMigrate.ets) -->
   
@@ -461,7 +461,7 @@
   
   ![迁移前示例图](figures/ActionSheetBeforeMigrate.png)
   
-  **迁移后示例（新接口）：** 使用[DialogPresenter.present](../reference/apis-arkui/arkts-apis-uicontext-dialogpresenter.md#present)弹出列表选择弹出框，通过[Promise](../arkts-utils/async-concurrency-overview.md#promise)获取选择结果。
+  **迁移后示例（新接口）：** 使用[DialogPresenter.present](../reference/apis-arkui/arkts-apis-uicontext-dialogpresenter.md#present)弹出列表选择弹出框，通过选项的action回调获取选择结果，并通过[Promise](../arkts-utils/async-concurrency-overview.md#promise)获取返回结果。
   
   <!-- @[action_sheet_after_migrate](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkuiDialogMigrationSample/entry/src/main/ets/pages/opencustomdialog/ActionSheetAfterMigrate.ets) --> 
   
@@ -620,7 +620,7 @@
   
   ![迁移前示例图](figures/ShowDialogBeforeMigrate.png)
   
-  **迁移后示例（新接口）：** 使用[DialogPresenter.present](../reference/apis-arkui/arkts-apis-uicontext-dialogpresenter.md#present)弹出对话框，通过[Promise](../arkts-utils/async-concurrency-overview.md#promise)获取按钮点击结果。
+  **迁移后示例（新接口）：** 使用[DialogPresenter.present](../reference/apis-arkui/arkts-apis-uicontext-dialogpresenter.md#present)弹出对话框，通过按钮的action回调获取点击结果，并通过[Promise](../arkts-utils/async-concurrency-overview.md#promise)获取返回结果。
   
   <!-- @[show_dialog_after_migrate](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkuiDialogMigrationSample/entry/src/main/ets/pages/opencustomdialog/ShowDialogAfterMigrate.ets) -->
   
@@ -774,7 +774,7 @@
   
   ![迁移前示例图](figures/ActionMenuBeforeMigrate.png)
   
-  **迁移后示例（新接口）：** 使用[DialogPresenter.present](../reference/apis-arkui/arkts-apis-uicontext-dialogpresenter.md#present)弹出操作菜单，通过[Promise](../arkts-utils/async-concurrency-overview.md#promise)获取选择结果。
+  **迁移后示例（新接口）：** 使用[DialogPresenter.present](../reference/apis-arkui/arkts-apis-uicontext-dialogpresenter.md#present)弹出操作菜单，通过菜单项的action回调获取选择结果，并通过[Promise](../arkts-utils/async-concurrency-overview.md#promise)获取返回结果。
   
   <!-- @[action_menu_after_migrate](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkuiDialogMigrationSample/entry/src/main/ets/pages/opencustomdialog/ActionMenuAfterMigrate.ets) --> 
   
@@ -1212,9 +1212,8 @@
 
 ### 使用方式差异
 
-新旧接口在以下两种使用方式上存在差异：
+新旧接口在以下使用方式上存在差异：
 
-- **弹出后动态修改弹出框位置**：旧接口不支持弹出后动态修改弹出框位置（对齐、偏移、蒙层颜色等），需要先关闭再重新打开；新接口支持弹出后直接更新，无需关闭重开。
 - **自定义弹出框场景的系统材质**：旧接口在自定义弹出框场景不支持系统材质；新接口支持。
 
 下面以自定义弹出框为例，对比旧接口与新接口的实现方式。
@@ -1599,7 +1598,7 @@ export struct OpenDialogAndUpdate {
 
 ### 页面级弹出框迁移
 
-本示例将页面级弹出框从旧接口迁移到新接口，分别给出基于Router路由模式和Navigation导航模式两种场景下的实现。页面级弹出框跟随所在页面的生命周期，弹窗内可进行路由跳转。
+本示例将页面级弹出框从旧接口迁移到新接口，分别给出基于Router路由模式和Navigation导航模式两种场景下的实现。页面级弹出框跟随所在页面的生命周期，弹出框内可进行路由跳转。
 
 **迁移前示例（旧接口）：**
 
@@ -1670,7 +1669,7 @@ export struct OpenDialogAndUpdate {
   }
   ```
   
-  下方Next.ets为弹窗内点击"Next"按钮路由跳转的目标页面，点击"Back"按钮返回上一页。
+  下方Next.ets为弹出框内点击"Next"按钮路由跳转的目标页面，点击"Back"按钮返回上一页。
   
   <!-- @[next](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkuiDialogMigrationSample/entry/src/main/ets/pages/customdialog/pageleveldialogbox/Next.ets) -->
   
