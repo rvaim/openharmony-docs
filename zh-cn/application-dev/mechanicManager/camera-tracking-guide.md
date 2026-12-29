@@ -6,13 +6,13 @@
 <!--Tester: @Aullar-->
 <!--Adviser: @hu-zhiqiang1-->
 
-从API version 20开始，支持使用机械体设备控制器，提供更丰富的拍摄体验，如目标跟踪和自动构图等专业功能，支持第三方应用。
+从API version 20开始，支持使用Mechanic Kit，提供更丰富的拍摄体验，如目标跟踪和自动构图等专业功能，支持第三方应用。
 
 目标拍摄跟踪功能通过机械体设备实现人脸和物体的自动化跟踪，提升拍摄质量和用户体验，助力开发者构建更自动化、高效的拍摄解决方案。
 
 ## 接口介绍
 
-机械体设备控制器API的接口使用指导请参见[@ohos.distributedHardware.mechanicManager (机械体控制模块)](../reference/apis-mechanic-kit/js-apis-mechanicManager.md)。
+Mechanic Kit的API接口使用指导请参见[@ohos.distributedHardware.mechanicManager (机械体控制模块)](../reference/apis-mechanic-kit/js-apis-mechanicManager.md)。
 
 | 接口名                                                               | 描述                       |
 | -------------------------------------------------------------------- | -------------------------- |
