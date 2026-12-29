@@ -530,7 +530,7 @@ struct ArticleCardChangeChild {
 2. `ArticleChangeChild`实例是`@ObjectLink`装饰的状态变量，其属性值变化，会触发`ArticleCardChangeChild`组件渲染，此时读取的`isLiked`和`likesCount`为修改后的新值。
 
 ### 拖拽排序
-在List组件下使用ForEach，并设置[onMove](../../reference/apis-arkui/arkui-ts/ts-universal-attributes-drag-sorting.md#onmove)事件，每次迭代生成一个ListItem时，可以使能拖拽排序。拖拽排序离手后，如果组件位置发生变化，将触发onMove事件，上报组件移动原始索引号和目标索引号。在onMove事件中，需要根据上报的起始索引号和目标索引号修改数据源。数据源修改前后，要保持每个数据的键值不变，只是顺序发生变化，才能保证落位动画正常执行。
+在List组件下使用ForEach并设置[onMove()](../../reference/apis-arkui/arkui-ts/ts-universal-attributes-drag-sorting.md#onmove)事件后，每次迭代生成ListItem时可以启用拖拽排序。拖拽排序离手后，如果组件位置发生变化，将触发onMove事件，上报组件移动前后的索引号。在onMove事件中，需要根据上报的起始索引号和目标索引号修改数据源。数据源修改前后，要保持每个数据的键值不变，仅顺序发生变化，才能保证落位动画正常执行。
 
 <!-- @[foreach_sort](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/RenderingControl/entry/src/main/ets/pages/RenderingForeach/ForEachSort.ets) -->
 
@@ -585,7 +585,7 @@ struct ForEachSort {
 **图8** ForEach拖拽排序效果图  
 ![ForEach-Drag-Sort](figures/ForEach-Drag-Sort.gif)  
 
-注释掉`onMove`事件调用中的两行代码，点击`Add one item`触发渲染后的效果如下图所示。  
+注释掉`onMove()`事件调用中的两行代码，点击`Add one item`触发渲染后的效果如下图所示。  
 
 **图9** ForEach拖拽排序效果在重新渲染后没有保留  
 ![ForEach-Drag-Sort](figures/ForEach-Drag-Sort2.PNG)
@@ -976,11 +976,11 @@ struct GenerationKeyChildItem {
 
 开发者定义`keyGenerator`函数，应用正常启动：
 
-**图16** 键值生成失败  
+**图16** 应用正常启动  
 ![ForEach-StateVarNoRender](figures/ForEach-defined-keyGenerator2.PNG)  
 
 使用默认的键值生成函数，应用发生jscrash： 
-``` js
+```text
 Error message:@Component 'Parent'[4]: ForEach id 7: use of default id generator function not possible on provided data structure. Need to specify id generator function (ForEach 3rd parameter). Application Error!
 Stacktrace:
     ...

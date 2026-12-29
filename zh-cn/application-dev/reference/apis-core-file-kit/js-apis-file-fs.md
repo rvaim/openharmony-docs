@@ -6241,7 +6241,7 @@ lock(exclusive: boolean, callback: AsyncCallback\<void>): void
 
 tryLock(exclusive?: boolean): void
 
-文件非阻塞式施加共享锁或独占锁。
+对文件非阻塞式施加共享锁或独占锁。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -6981,7 +6981,7 @@ fileIo.closeSync(file);
 
 ## DfsListeners<sup>12+</sup>
 
-事件监听类。创建DFSListener对象，用于监听分布式文件系统状态。
+事件监听类。创建DfsListeners对象，用于监听分布式文件系统状态。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 

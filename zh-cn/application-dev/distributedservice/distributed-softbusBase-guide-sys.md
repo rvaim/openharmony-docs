@@ -35,7 +35,7 @@
 ### 搭建环境
 
 1. 在开发 PC 上安装 [DevEco Studio](https://developer.huawei.com/consumer/cn/download/deveco-studio)，版本要求在 26.0.0 及以上。
-2. 将 full-SDK 更新到 API 版本 26.0.1 或以上，具体操作参见[更新指南](../tools/openharmony-sdk-upgrade-assistant.md)。
+2. 将 full-SDK 更新到 API 版本 26.0.1 或以上。
 3. 用 USB 线缆将调测设备连接到开发 PC。
 4. 确保设备已开启蓝牙。
 

@@ -126,8 +126,8 @@ function createPair<T, U>(first: T, second: U): [T, U] {
   return [first, second];
 }
 
-let pair1: [string, number] = createPair<string, number>('Age', 25);
-let pair2: [string, number] = createPair('Height', 180); // 自动推断为 [string, number]
+let pair1: [string, number] = createPair<string, number>('Age', 25); // 显式指定类型参数
+let pair2: [string, number] = createPair('Height', 180); // 省略类型参数，由编译器根据实参推断 T=string、U=number
 
 console.info(`${pair1[0]}: ${pair1[1]}`); // 'Age: 25'
 console.info(`${pair2[0]}: ${pair2[1]}`); // 'Height: 180'

@@ -117,7 +117,7 @@ getData(index:&nbsp;number): any
 
 > **说明：** 
 >
-> 应避免在`getData`函数中执行耗时操作，以减少应用滑动时的卡顿丢帧，最佳实践请参考[主线程耗时操作优化-循环渲染](https://developer.huawei.com/consumer/cn/doc/doccenter-app-quality/bpta-time-optimization-of-the-main-thread#%E5%BE%AA%E7%8E%AF%E6%B8%B2%E6%9F%93)。
+> 应避免在`getData()`函数中执行耗时操作，以减少应用滑动时的卡顿丢帧，最佳实践请参考[主线程耗时操作优化-循环渲染](https://developer.huawei.com/consumer/cn/doc/doccenter-app-quality/bpta-time-optimization-of-the-main-thread#%E5%BE%AA%E7%8E%AF%E6%B8%B2%E6%9F%93)。
 
 ### registerDataChangeListener
 
@@ -211,7 +211,7 @@ onDataAdded(index: number): void
 
 > **说明：**
 >
-> 从API version 7开始支持，从API version 8开始废弃。建议使用[onDataAdd](#ondataadd8)替代。
+> 从API version 7开始支持，从API version 8开始废弃。建议使用[onDataAdd()](#ondataadd8)替代。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -229,7 +229,7 @@ onDataMoved(from: number, to: number): void
 
 > **说明：** 
 >
-> - 从API version 7开始支持，从API version 8开始废弃。建议使用[onDataMove](#ondatamove8)替代。
+> - 从API version 7开始支持，从API version 8开始废弃。建议使用[onDataMove()](#ondatamove8)替代。
 >
 > - 数据移动前后键值要保持不变，如果键值有变化，应使用删除数据和新增数据接口。数据移动起始位置与数据移动目标位置交换完成后调用。
 
@@ -250,7 +250,7 @@ onDataDeleted(index: number): void
 
 > **说明：**
 >
-> - 从API version 7开始支持，从API version 8开始废弃。建议使用[onDataDelete](#ondatadelete8)替代。
+> - 从API version 7开始支持，从API version 8开始废弃。建议使用[onDataDelete()](#ondatadelete8)替代。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -268,7 +268,7 @@ onDataChanged(index: number): void
 
 > **说明：**
 >
-> 从API version 7开始支持，从API version 8开始废弃。建议使用[onDataChange](#ondatachange8)替代。
+> 从API version 7开始支持，从API version 8开始废弃。建议使用[onDataChange()](#ondatachange8)替代。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -591,7 +591,7 @@ type DataOperation = DataAddOperation | DataDeleteOperation | DataChangeOperatio
 | customComponentFreezeMode   | [LazyForEachCustomComponentFreezeMode](#lazyforeachcustomcomponentfreezemode) | 否 | 是   | 选择是否使能自定义组件冻结。仅在LazyForEach下直接使用自定义组件时生效，其他情况不适用。<br>默认为[AUTO](#lazyforeachcustomcomponentfreezemode)。        |
 | releaseStrategy  | [LazyForEachReleaseStrategy](#lazyforeachreleasestrategy)   | 否 | 是   | 为LazyForEach配置资源释放策略。<br>默认使用[BATCH](#lazyforeachreleasestrategy)，批量释放节点。           |
 | memoryOptimizationStrategy   | [LazyForEachMemOptStrategy](#lazyforeachmemoptstrategy) | 否 | 是   | LazyForEach的内存优化策略。该参数在创建LazyForEach时设定，不支持动态修改。<br>默认值：[DEFAULT](#lazyforeachmemoptstrategy) |
-| controller   | [LazyForEachController](#lazyforeachcontroller) | 否 | 是   | 绑定到LazyForEach组件上的控制器。绑定后，需要清理缓存时可调用[clearCache](#clearcache)清理LazyForEach组件预加载的子组件。该控制器仅在创建LazyForEach时绑定，不支持动态修改。<br>默认值：undefined，即不绑定控制器。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
+| controller   | [LazyForEachController](#lazyforeachcontroller) | 否 | 是   | 绑定到LazyForEach组件上的控制器。绑定后，需要清理缓存时可调用[clearCache()](#clearcache)清理LazyForEach组件预加载的子组件。该控制器仅在创建LazyForEach时绑定，不支持动态修改。<br>默认值：undefined，即不绑定控制器。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 
 ## LazyForEachCustomComponentFreezeMode
 
@@ -648,11 +648,11 @@ LazyForEach内存优化策略枚举。
 | 名称 | 值 | 说明 |
 | --- | --- | --- |
 | DEFAULT | 0 | 无内存优化策略。 |
-| ENABLE_AUTO_CACHE_OPTIMIZATION | 1 << 0 | 自动内存优化策略，当LazyForEach承载的列表项数量较多（例如达到数百项以上）或单项子组件结构复杂（例如包含多层嵌套或数十个子节点），导致内存占用偏高（可通过性能分析工具检测内存占用情况）时，建议使用此策略以降低内存使用量。<br>当应用退后台时、LazyForEach所在组件不可见时（[visibility](./ts-universal-attributes-visibility.md#visibility)属性设置为[Visible](./ts-appendix-enums.md#visibility)以外的值，或组件面积为0，不考虑遮挡）、整机低内存时（[MemoryLevel](../../apis-ability-kit/js-apis-app-ability-abilityConstant.md#memorylevel)达到MEMORY_LEVEL_LOW或MEMORY_LEVEL_CRITICAL），对于内存大于6G的设备，释放[预加载区域](../../../ui/rendering-control/arkts-rendering-control-overview.md#基本概念)内的部分节点，直至上下预加载区域内的节点数量均不超过2；对于内存小于等于6G的设备，释放预加载区域内的全部节点。<br>当应用恢复前台时、LazyForEach所在组件恢复显示时，LazyForEach发生滑动时，恢复预加载区域内的节点。<br>在释放和恢复节点时，会触发[自定义组件生命周期](../../../ui/state-management/arkts-page-custom-components-lifecycle.md)。 |
+| ENABLE_AUTO_CACHE_OPTIMIZATION | 1 << 0 | 自动内存优化策略，当LazyForEach承载的列表项数量较多（例如达到数百项以上）或单项子组件结构复杂（例如包含多层嵌套或数十个子节点），导致内存占用偏高（可通过性能分析工具检测内存占用情况）时，建议使用此策略以降低内存使用量。<br>当应用退后台时、LazyForEach所在组件不可见时（[visibility()](./ts-universal-attributes-visibility.md#visibility)属性设置为[Visible](./ts-appendix-enums.md#visibility)以外的值，或组件面积为0，不考虑遮挡）、整机低内存时（[MemoryLevel](../../apis-ability-kit/js-apis-app-ability-abilityConstant.md#memorylevel)达到MEMORY_LEVEL_LOW或MEMORY_LEVEL_CRITICAL），对于内存大于6G的设备，释放[预加载区域](../../../ui/rendering-control/arkts-rendering-control-overview.md#基本概念)内的部分节点，直至上下预加载区域内的节点数量均不超过2；对于内存小于等于6G的设备，释放预加载区域内的全部节点。<br>当应用恢复前台时、LazyForEach所在组件恢复显示时，LazyForEach发生滑动时，恢复预加载区域内的节点。<br>在释放和恢复节点时，会触发[自定义组件生命周期](../../../ui/state-management/arkts-page-custom-components-lifecycle.md)。 |
 
 ## LazyForEachController
 
-LazyForEach组件的控制器。通过[LazyForEachOptions](#lazyforeachoptions)中的controller字段将控制器绑定到LazyForEach组件上，需要清理缓存时调用[clearCache](#clearcache)清理LazyForEach组件预加载的子组件。
+LazyForEach组件的控制器。通过[LazyForEachOptions](#lazyforeachoptions)中的controller字段将控制器绑定到LazyForEach组件上，需要清理缓存时调用[clearCache()](#clearcache)清理LazyForEach组件预加载的子组件。
 
 > **说明：**
 >

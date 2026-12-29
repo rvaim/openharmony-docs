@@ -20,7 +20,7 @@ status: active
 
 在需要执行的Task中，添加sendData()接口将消息发送给宿主线程。在宿主线程通过onReceiveData()接口接收消息。这样宿主线程就可以通过notice()方法接收到Task发送的数据。
 
-   <!-- @[implement_child_thread_task](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/ConcurrentThreadCommunication/InterThreadCommunicationScenario/entry/src/main/ets/managers/IconItemSource.ets) -->
+   <!-- @[define_icon_item_source](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/ConcurrentThreadCommunication/InterThreadCommunicationScenario/entry/src/main/ets/managers/IconItemSource.ets) -->
    
    ``` TypeScript
    export class IconItemSource {
@@ -53,12 +53,12 @@ status: active
      for (let index = 0; index < count; index++) {
        const numStart: number = index * 6;
        // 此处循环使用6张图片资源
-       iconItemSourceList.push(new IconItemSource('$media:startIcon', `item${numStart + 1}`));
-       iconItemSourceList.push(new IconItemSource('$media:background', `item${numStart + 2}`));
-       iconItemSourceList.push(new IconItemSource('$media:foreground', `item${numStart + 3}`));
-       iconItemSourceList.push(new IconItemSource('$media:startIcon', `item${numStart + 4}`));
-       iconItemSourceList.push(new IconItemSource('$media:background', `item${numStart + 5}`));
-       iconItemSourceList.push(new IconItemSource('$media:foreground', `item${numStart + 6}`));
+       iconItemSourceList.push(new IconItemSource($r('app.media.startIcon'), `item${numStart + 1}`));
+       iconItemSourceList.push(new IconItemSource($r('app.media.background'), `item${numStart + 2}`));
+       iconItemSourceList.push(new IconItemSource($r('app.media.foreground'), `item${numStart + 3}`));
+       iconItemSourceList.push(new IconItemSource($r('app.media.startIcon'), `item${numStart + 4}`));
+       iconItemSourceList.push(new IconItemSource($r('app.media.background'), `item${numStart + 5}`));
+       iconItemSourceList.push(new IconItemSource($r('app.media.foreground'), `item${numStart + 6}`));
    
        taskpool.Task.sendData(iconItemSourceList.length);
      }

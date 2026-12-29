@@ -44,7 +44,7 @@ onGestureJudgeBegin(callback: (gestureInfo: GestureInfo, event: BaseGestureEvent
 
 ### 示例1（自定义手势判定）
 
-该示例通过配置[onGestureJudgeBegin](#ongesturejudgebegin)读取长按、快滑、滑动和捏合手势的事件信息，并拒绝拖动手势。从API version 21开始，支持通过[BaseEvent](ts-universal-events-click.md#baseevent8)的axisPinch属性获取双指缩放比例。
+该示例通过配置[onGestureJudgeBegin()](#ongesturejudgebegin)读取长按、快滑、滑动和捏合手势的事件信息，并拒绝拖动手势。从API version 21开始，支持通过[BaseEvent](ts-universal-events-click.md#baseevent8)的axisPinch属性获取双指缩放比例。
 
 ```ts
 // xxx.ets

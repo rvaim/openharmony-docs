@@ -213,7 +213,7 @@ showWindow(options: ShowWindowOptions): Promise&lt;void&gt;
 
 **错误码：**
 
-以下错误码的详细介绍请参见[窗口错误码](errorcode-window.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[窗口错误码](errorcode-window.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | ------------------------------ |
@@ -1887,7 +1887,7 @@ getImmersiveModeEnabledState(): boolean
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[窗口错误码](errorcode-window.md)。
+以下错误码的详细介绍请参见[窗口错误码](errorcode-window.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------------------------------------------- |
@@ -2532,7 +2532,7 @@ getStatusBarProperty(): StatusBarProperty
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[窗口错误码](errorcode-window.md)。
+以下错误码的详细介绍请参见[窗口错误码](errorcode-window.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | ------------------------------ |
@@ -5217,7 +5217,7 @@ on(type: 'windowStatusDidChange', callback: Callback&lt;WindowStatusType&gt;): v
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[窗口错误码](errorcode-window.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | ------------------------------ |
@@ -5254,7 +5254,7 @@ off(type: 'windowStatusDidChange', callback?: Callback&lt;WindowStatusType&gt;):
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[窗口错误码](errorcode-window.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | ------------------------------ |
@@ -10147,7 +10147,7 @@ raiseToAppTop(): Promise&lt;void&gt;
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[窗口错误码](errorcode-window.md)。
+以下错误码的详细介绍请参见[窗口错误码](errorcode-window.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | ------------------------------ |
@@ -10994,7 +10994,7 @@ try {
   let isSeparationTouchEnabled = windowClass.isSeparationTouchEnabled();
   console.info(`Succeeded in getting the window separationTouchEnabled status: ${isSeparationTouchEnabled}`);
 } catch (exception) {
-  console.error(`Failed to get the window separationTouchEnabled status.. Cause code: ${exception.code}, message: ${exception.message}`);
+  console.error(`Failed to get the window separationTouchEnabled status. Cause code: ${exception.code}, message: ${exception.message}`);
 }
 ```
 
@@ -11336,7 +11336,7 @@ try {
   let isHighlighted = windowClass.isWindowHighlighted();
   console.info(`Succeeded in getting the window highlight status: ${isHighlighted}`);
 } catch (exception) {
-  console.error(`Failed to get the window highlight status.. Cause code: ${exception.code}, message: ${exception.message}`);
+  console.error(`Failed to get the window highlight status. Cause code: ${exception.code}, message: ${exception.message}`);
 }
 ```
 

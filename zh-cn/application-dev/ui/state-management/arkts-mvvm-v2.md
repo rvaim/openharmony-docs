@@ -16,7 +16,7 @@
 
 ## 通过状态管理V2版本实现ViewModel
 
-在MVVM模式中，ViewModel负责管理数据状态，并在数据变化时自动更新视图。ArkUI的状态管理V2版本提供了丰富的装饰器和工具，帮助开发者在自定义组件之间共享数据，确保数据变化自动同步到UI。常用的状态管理装饰器包括[\@Local](./arkts-new-local.md)、[\@Param](./arkts-new-param.md)、[\@Event](./arkts-new-event.md)、[\@ObservedV2、\@Trace](./arkts-new-observedV2-and-trace.md)等等。此外，V2还提供了[AppStorageV2](./arkts-new-appstoragev2.md)和[PersistenceV2](./arkts-new-persistencev2.md)作为全局状态存储工具，用于应用内的状态共享和持久化存储。
+在MVVM模式中，ViewModel负责管理数据状态，并在数据变化时自动更新视图。ArkUI的状态管理V2版本提供了丰富的装饰器和工具，帮助开发者在自定义组件之间共享数据，确保数据变化自动同步到UI。常用的状态管理装饰器包括[\@Local](./arkts-new-local.md)、[\@Param](./arkts-new-param.md)、[\@Event](./arkts-new-event.md)、[\@ObservedV2、\@Trace](./arkts-new-observedV2-and-trace.md)等。此外，V2还提供了[AppStorageV2](./arkts-new-appstoragev2.md)和[PersistenceV2](./arkts-new-persistencev2.md)作为全局状态存储工具，用于应用内的状态共享和持久化存储。
 
 本节将通过一个简单的todolist示例，逐步引入和使用状态管理V2的装饰器及工具，从基础的静态任务列表开始，逐步扩展功能。每个步骤都基于上一步扩展，帮助开发者循序渐进地理解并掌握各个装饰器的使用方法。
 

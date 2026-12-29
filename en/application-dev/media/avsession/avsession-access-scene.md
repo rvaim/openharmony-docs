@@ -938,4 +938,3 @@ After an application correctly accesses AVSession, it can listen for Bluetooth a
 - [Background Playback](avsession-background-scene.md)
 - [AVSession Provider (ArkTS)](using-avsession-developer.md)
 - [Integrating the Lyrics Component](avsession-desktop-lyrics.md)
-- [Samples for AVSession Kit Guides](avsession-kit-samples.md)

@@ -16,7 +16,7 @@ AtomicServiceBar提供对原子化服务menuBar的属性设置能力，支持设
 >
 > - 本模块接口仅可在Stage模型下使用。
 >
-> - 以下接口需要先使用UIContext中的[getAtomicServiceBar](arkts-apis-uicontext-uicontext.md#getatomicservicebar11)方法获取到AtomicServiceBar对象，再通过该对象调用对应方法。
+> - 以下接口需要先使用UIContext中的[getAtomicServiceBar()](arkts-apis-uicontext-uicontext.md#getatomicservicebar11)方法获取到AtomicServiceBar对象，再通过该对象调用对应方法。
 >
 > - 从API version 12开始原子化服务menuBar样式变更，setVisible、setBackgroundColor、setTitleContent、setTitleFontStyle、setIconColor接口的设置参数将被忽略，具体说明见各接口。
 

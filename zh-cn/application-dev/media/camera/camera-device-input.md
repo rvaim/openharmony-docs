@@ -64,23 +64,19 @@
    }
    ```
 
-3. 通过[getSupportedSceneModes](../../reference/apis-camera-kit/arkts-apis-camera-CameraManager.md#getsupportedscenemodes11)方法，获取当前相机设备支持的模式列表，列表中存储了相机设备支持的所有模式[SceneMode](../../reference/apis-camera-kit/arkts-apis-camera-e.md#scenemode11)。
+3. 通过[getSupportedSceneModes](../../reference/apis-camera-kit/arkts-apis-camera-CameraManager.md#getsupportedscenemodes11)方法，获取当前相机设备支持的模式列表，判断是否支持拍照模式[SceneMode](../../reference/apis-camera-kit/arkts-apis-camera-e.md#scenemode11)。
 
    <!-- @[camera_getSupportedSceneMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
 
    ``` TypeScript
-   getSupportedSceneMode(cameraDevice: camera.CameraDevice,
-     cameraManager: camera.CameraManager): camera.SceneMode[] {
-     // 获取相机设备支持的模式列表。
-     let sceneModeArray: camera.SceneMode[] = cameraManager.getSupportedSceneModes(cameraDevice);
-     if (sceneModeArray != undefined && sceneModeArray.length > 0) {
-       for (let index = 0; index < sceneModeArray.length; index++) {
-         console.info(`Camera SceneMode : ${sceneModeArray[index]}`);
-       }
-       return sceneModeArray;
-     } else {
-       console.error(`getSupportedSceneModes error`);
-       return [];
+   isCaptureModeSupported(cameraManager: camera.CameraManager, cameraDevice: camera.CameraDevice): boolean {
+     try {
+       let modeArray = cameraManager.getSupportedSceneModes(cameraDevice);
+       return modeArray.includes(camera.SceneMode.NORMAL_PHOTO);
+     } catch (error) {
+       let err = error as BusinessError;
+       console.error(`failed to getSupportedSceneModes, err code: ${err.code}`);
+       return false;
      }
    }
    ```

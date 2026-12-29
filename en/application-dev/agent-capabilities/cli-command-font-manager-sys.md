@@ -1,4 +1,4 @@
-# Font Management Commands (ohos-fontManager)
+# Font Management Commands (ohos-fontManager) (for System Applications Only)
 
 <!--Kit: Localization Kit-->
 <!--Subsystem: Global-->
@@ -6,7 +6,7 @@
 <!--Designer: @buda_wy-->
 <!--Tester: @lpw_work-->
 <!--Adviser: @ningningW-->
-<!-- md-trans-meta sourceCommit=176d950c3437d8d7d19c719a3ed276a0e6038c56 translatedAt=2026-12-10T08:46:40.355Z nl=1 -->
+<!-- md-trans-meta sourceCommit=357e2d92c22b11452607740c2e84925cc5e10888 translatedAt=2026-12-29T01:52:17.784Z nl=1 -->
 
 ## Overview
 

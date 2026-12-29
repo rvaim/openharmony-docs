@@ -18,7 +18,7 @@ FrameNode表示组件树的实体节点，支持节点树操作、自定义绘�
 >
 > - FrameNode对象不支持使用JSON序列化。
 >
-> - 在[UI上下文不明确](../../ui/arkts-global-interface.md#ui上下文不明确)的场景中调用[FrameNode](#framenode-1)对象的接口时，建议使用[UIContext](./arkts-apis-uicontext-uicontext.md)的[runScopedTask](./arkts-apis-uicontext-uicontext.md#runscopedtask)接口明确UI上下文，参考[执行绑定UI实例的闭包](../../ui/arkts-global-interface.md#执行绑定ui实例的闭包)示例。
+> - 在[UI上下文不明确](../../ui/arkts-global-interface.md#ui上下文不明确)的场景中调用[FrameNode](#framenode-1)对象的接口时，建议使用[UIContext](./arkts-apis-uicontext-uicontext.md)的[runScopedTask()](./arkts-apis-uicontext-uicontext.md#runscopedtask)接口明确UI上下文，参考[执行绑定UI实例的闭包](../../ui/arkts-global-interface.md#执行绑定ui实例的闭包)示例。
 >
 > - FrameNode的接口中，仅[Optional](./arkui-ts/ts-universal-attributes-custom-property.md#optionalt)类型的必选参数支持传入null或undefined。
 
@@ -57,7 +57,7 @@ import { FrameNode, LayoutConstraint, ExpandMode, ChildrenCountMode, typeNode, N
 | 名称   | 类型   | 只读 | 可选 | 说明                   |
 | ------ | ------ | ---- | ---- | ---------------------- |
 | attributeSetting  | boolean | 否   | 是   | FrameNode是否支持跨ArkTS语言进行属性设置。<br/>true表示支持跨ArkTS语言进行属性设置，false表示不支持跨ArkTS语言进行属性设置。<br/>默认值为false。<br/>**原子化服务API：** 从API version 15开始，该接口支持在原子化服务中使用。|
-| treeOperating  | boolean | 否   | 是   | FrameNode是否支持跨ArkTS语言进行组件树操作。<br/>true表示支持跨ArkTS语言进行组件树操作，false表示不支持跨ArkTS语言进行组件树操作。<br/>默认值为false。<br/>**起始版本：** 26.0.0 <br/>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。<br/>**说明：** 当FrameNode启用了跨ArkTS语言进行组件树操作的选项后，支持该FrameNode跨ArkTS语言调用[addChild](./capi-arkui-nativemodule-arkui-nativenodeapi-1.md#addchild)、[insertChildAfter](./capi-arkui-nativemodule-arkui-nativenodeapi-1.md#insertchildafter)、[insertChildAt](./capi-arkui-nativemodule-arkui-nativenodeapi-1.md#insertchildat)、[insertChildBefore](./capi-arkui-nativemodule-arkui-nativenodeapi-1.md#insertchildbefore)和[removeChild](./capi-arkui-nativemodule-arkui-nativenodeapi-1.md#removechild)。|
+| treeOperating  | boolean | 否   | 是   | FrameNode是否支持跨ArkTS语言进行组件树操作。<br/>true表示支持跨ArkTS语言进行组件树操作，false表示不支持跨ArkTS语言进行组件树操作。<br/>默认值为false。<br/>**起始版本：** 26.0.0 <br/>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。<br/>**说明：** 当FrameNode启用了跨ArkTS语言进行组件树操作的选项后，支持该FrameNode跨ArkTS语言调用[addChild()](./capi-arkui-nativemodule-arkui-nativenodeapi-1.md#addchild)、[insertChildAfter()](./capi-arkui-nativemodule-arkui-nativenodeapi-1.md#insertchildafter)、[insertChildAt()](./capi-arkui-nativemodule-arkui-nativenodeapi-1.md#insertchildat)、[insertChildBefore()](./capi-arkui-nativemodule-arkui-nativenodeapi-1.md#insertchildbefore)和[removeChild()](./capi-arkui-nativemodule-arkui-nativenodeapi-1.md#removechild)。|
 
 ## ExpandMode<sup>15+</sup>
 
@@ -106,8 +106,8 @@ import { FrameNode, LayoutConstraint, ExpandMode, ChildrenCountMode, typeNode, N
 | 名称   | 类型   | 只读 | 可选 | 说明                   |
 | ------ | ------ | ---- | ---- | ---------------------- |
 | baseEventRegistered  | boolean |  否   | 否   | 是否以声明方式绑定事件。<br/>true表示以声明方式绑定事件，false表示没有以声明方式绑定事件。 |
-| nodeEventRegistered  | boolean | 否   | 否   | 是否以自定义组件节点的方式绑定事件，请参考[基础事件示例](#基础事件示例)。<br/>true表示以自定义组件节点的方式绑定事件，false表示没有以自定义组件节点的方式绑定事件。 |
-| nativeEventRegistered  | boolean | 否   | 否   | 是否以注册节点事件（[registerNodeEvent](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#registernodeevent)）的方式绑定事件。<br/>true表示以注册节点事件的方式绑定事件，false表示没有以注册节点事件的方式绑定事件。|
+| nodeEventRegistered  | boolean | 否   | 否   | 是否以自定义组件节点的方式绑定事件，请参考[commonEvent()](#commonevent12)的示例。<br/>true表示以自定义组件节点的方式绑定事件，false表示没有以自定义组件节点的方式绑定事件。 |
+| nativeEventRegistered  | boolean | 否   | 否   | 是否以注册节点事件（[registerNodeEvent()](capi-arkui-nativemodule-arkui-nativenodeapi-1.md#registernodeevent)）的方式绑定事件。<br/>true表示以注册节点事件的方式绑定事件，false表示没有以注册节点事件的方式绑定事件。|
 | builtInEventRegistered  | boolean | 否   | 否   | 组件是否绑定内置事件（组件内部定义的事件，无需开发者手动绑定）。<br/>true表示组件绑定内置事件，false表示组件没有绑定内置事件。 |
 
 ## UIState<sup>20+</sup>
@@ -158,7 +158,7 @@ FrameNode表示组件树的实体节点，支持节点树操作、自定义绘�
 >
 > - FrameNode对象不支持使用JSON序列化。
 >
-> - 在[UI上下文不明确](../../ui/arkts-global-interface.md#ui上下文不明确)的场景中调用[FrameNode](#framenode-1)对象的接口时，建议使用[UIContext](./arkts-apis-uicontext-uicontext.md)的[runScopedTask](./arkts-apis-uicontext-uicontext.md#runscopedtask)接口明确UI上下文，参考[执行绑定UI实例的闭包](../../ui/arkts-global-interface.md#执行绑定ui实例的闭包)示例。
+> - 在[UI上下文不明确](../../ui/arkts-global-interface.md#ui上下文不明确)的场景中调用[FrameNode](#framenode-1)对象的接口时，建议使用[UIContext](./arkts-apis-uicontext-uicontext.md)的[runScopedTask()](./arkts-apis-uicontext-uicontext.md#runscopedtask)接口明确UI上下文，参考[执行绑定UI实例的闭包](../../ui/arkts-global-interface.md#执行绑定ui实例的闭包)示例。
 >
 > - FrameNode的接口中，仅[Optional](./arkui-ts/ts-universal-attributes-custom-property.md#optionalt)类型的必选参数支持传入null或undefined。
 
@@ -249,21 +249,21 @@ isModifiable(): boolean
 
 | 类型    | 说明                                                                                                                                  |
 | ------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| boolean | 判断当前节点是否可修改。<br/>true表示当前节点可修改，false表示当前节点不可修改。<br/>当节点为[自定义组件节点](../../ui/arkts-user-defined-node.md#自定义组件节点-framenode)中的系统组件代理节点或节点已经[dispose](#dispose12)时返回false。<br/>当返回false时，当前FrameNode不支持[appendChild](#appendchild12)、[insertChildAfter](#insertchildafter12)、[removeChild](#removechild12)、[clearChildren](#clearchildren12)、[createAnimation](#createanimation20)、[cancelAnimations](#cancelanimations20)、[moveTo](#moveto18)、[addComponentContent](#addcomponentcontent12)、[adoptChild](#adoptchild22)、[removeAdoptedChild](#removeadoptedchild22)的操作。 |
+| boolean | 判断当前节点是否可修改。<br/>true表示当前节点可修改，false表示当前节点不可修改。<br/>当节点为[自定义组件节点](../../ui/arkts-user-defined-node.md#自定义组件节点-framenode)中的系统组件代理节点或节点已经[dispose()](#dispose12)时返回false。<br/>当返回false时，当前FrameNode不支持[appendChild()](#appendchild12)、[insertChildAfter()](#insertchildafter12)、[removeChild()](#removechild12)、[clearChildren()](#clearchildren12)、[createAnimation()](#createanimation20)、[cancelAnimations()](#cancelanimations20)、[moveTo()](#moveto18)、[addComponentContent()](#addcomponentcontent12)、[adoptChild()](#adoptchild22)、[removeAdoptedChild()](#removeadoptedchild22)的操作。 |
 
 **示例：**
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 ### dispatchInputEvent
 
 dispatchInputEvent(event: InputEventType, competitionStrategy?: CompetitionStrategy): boolean
 
-向当前FrameNode派发输入事件，并可指定竞争策略。支持[TouchEvent](arkui-ts/ts-universal-events-touch.md#touchevent对象说明)、[MouseEvent](arkui-ts/ts-universal-mouse-key.md#mouseevent对象说明)和[AxisEvent](arkui-ts/ts-universal-events-axis.md#axisevent)。KeyEvent请使用[dispatchKeyEvent](#dispatchkeyevent)派发。
+向当前FrameNode派发输入事件，并可指定竞争策略。支持[TouchEvent](arkui-ts/ts-universal-events-touch.md#touchevent对象说明)、[MouseEvent](arkui-ts/ts-universal-mouse-key.md#mouseevent对象说明)和[AxisEvent](arkui-ts/ts-universal-events-axis.md#axisevent)。KeyEvent请使用[dispatchKeyEvent()](#dispatchkeyevent)派发。
 
 > **说明：**
 >
-> - 当组件的[hitTestBehavior](arkui-ts/ts-universal-attributes-hit-test-behavior.md#hittestbehavior)设置HitTestMode.Transparent时，请勿继续使用dispatchInputEvent，会导致事件序列异常。
+> - 当组件的[hitTestBehavior()](arkui-ts/ts-universal-attributes-hit-test-behavior.md#hittestbehavior)设置HitTestMode.Transparent时，请勿继续使用dispatchInputEvent，会导致事件序列异常。
 
 **起始版本：** 26.1.0
 
@@ -288,13 +288,13 @@ dispatchInputEvent(event: InputEventType, competitionStrategy?: CompetitionStrat
 
 **示例：**
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 ### dispatchKeyEvent
 
 dispatchKeyEvent(event: KeyEvent): boolean
 
-向当前FrameNode派发按键事件。[onKeyPreIme](./arkui-ts/ts-universal-events-key.md#onkeypreime12)不会触发该事件。
+向当前FrameNode派发按键事件。[onKeyPreIme()](./arkui-ts/ts-universal-events-key.md#onkeypreime12)不会触发该事件。
 
 **起始版本：** 26.1.0
 
@@ -318,7 +318,7 @@ dispatchKeyEvent(event: KeyEvent): boolean
 
 **示例：**
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 ### appendChild<sup>12+</sup> 
 
@@ -349,7 +349,7 @@ appendChild(node: FrameNode): void
 
 **示例：**
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 ### insertChildAfter<sup>12+</sup> 
 
@@ -381,7 +381,7 @@ insertChildAfter(child: FrameNode, sibling: FrameNode | null): void
 
 **示例：**
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 ### removeChild<sup>12+</sup> 
 
@@ -411,7 +411,7 @@ removeChild(node: FrameNode): void
 
 **示例：**
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 ### clearChildren<sup>12+</sup> 
 
@@ -435,7 +435,7 @@ clearChildren(): void
 
 **示例：**
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 ### getChild<sup>12+</sup> 
 
@@ -463,7 +463,7 @@ getChild(index: number): FrameNode | null
 
 **示例：**
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 ### getChild<sup>15+</sup> 
 
@@ -492,7 +492,7 @@ getChild(index: number, expandMode?: ExpandMode): FrameNode | null
 
 **示例：**
 
-请参考[LazyForEach场景节点操作示例](#lazyforeach场景节点操作示例)。
+请参考[示例2（LazyForEach场景下获取FrameNode子节点）](#示例2lazyforeach场景下获取framenode子节点)。
 
 ### getFirstChildIndexWithoutExpand<sup>15+</sup> 
 
@@ -514,7 +514,7 @@ getFirstChildIndexWithoutExpand(): number
 
 **示例：**
 
-请参考[LazyForEach场景节点操作示例](#lazyforeach场景节点操作示例)。
+请参考[示例2（LazyForEach场景下获取FrameNode子节点）](#示例2lazyforeach场景下获取framenode子节点)。
 
 ### getLastChildIndexWithoutExpand<sup>15+</sup> 
 
@@ -536,7 +536,7 @@ getLastChildIndexWithoutExpand(): number
 
 **示例：**
 
-请参考[LazyForEach场景节点操作示例](#lazyforeach场景节点操作示例)。
+请参考[示例2（LazyForEach场景下获取FrameNode子节点）](#示例2lazyforeach场景下获取framenode子节点)。
 
 ### getFirstChild<sup>12+</sup> 
 
@@ -558,7 +558,7 @@ getFirstChild(): FrameNode | null
 
 **示例：**
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 ### getNextSibling<sup>12+</sup> 
 
@@ -580,7 +580,7 @@ getNextSibling(): FrameNode | null
 
 **示例：**
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 ### getPreviousSibling<sup>12+</sup> 
 
@@ -602,7 +602,7 @@ getPreviousSibling(): FrameNode | null
 
 **示例：**
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 ### getParent<sup>12+</sup> 
 
@@ -624,8 +624,55 @@ getParent(): FrameNode | null
 
 **示例：**
 
-请参考[节点操作示例](#节点操作示例)和[获取根节点示例](#获取根节点示例)。
+该示例演示了如何通过FrameNode的[getParent()](#getparent12)接口获取当前页面根节点。更多示例请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
+```ts
+@Component
+struct ChildView {
+  @State message: string = 'Hello World';
+
+  build() {
+    RelativeContainer() {
+      Text(this.message)
+        .id('HelloWorld')
+        .fontSize($r('app.float.page_text_font_size'))
+        .fontWeight(FontWeight.Bold)
+        .alignRules({
+          center: { anchor: '__container__', align: VerticalAlign.Center },
+          middle: { anchor: '__container__', align: HorizontalAlign.Center }
+        })
+        .onClick(() => {
+          // 通过id查询获得Text节点的FrameNode对象。不建议设置多个相同的id的节点
+          let node = this.getUIContext().getFrameNodeById('HelloWorld');
+          console.info(`Find HelloWorld Tag:${node!.getNodeType()} id:${node!.getUniqueId()}`);
+          // 通过while循环遍历查询页面的根节点。如果当前节点为自定义组件，则会继续遍历其父节点
+          while (node && node.getParent() && node.getParent()!.getUniqueId() > 0) {
+            node = node.getParent();
+            console.info(`Find FrameNode Tag:${node!.getNodeType()} id:${node!.getUniqueId()}`);
+          }
+        })
+    }
+    .height('100%')
+    .width('100%')
+  }
+}
+
+@Entry
+@Component
+struct Index {
+  @State message: string = 'Hello World';
+
+  build() {
+    RelativeContainer() {
+      ChildView({ message: this.message })
+        .height('100%')
+        .width('100%')
+    }
+    .height('100%')
+    .width('100%')
+  }
+}
+```
 
 ### getChildrenCount<sup>12+</sup> 
 
@@ -647,7 +694,7 @@ getChildrenCount(): number
 
 **示例：**
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 ### getChildrenCount
 
@@ -934,7 +981,7 @@ moveTo(targetParent: FrameNode, index?: number): void
 
 **示例：**
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 ### getPositionToWindow<sup>12+</sup> 
 
@@ -1018,7 +1065,7 @@ struct Index {
 
 ```
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 
 ### getPositionToParent<sup>12+</sup>
@@ -1104,7 +1151,7 @@ struct Index {
 
 ```
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 ### getPositionToScreen<sup>12+</sup> 
 
@@ -1189,14 +1236,14 @@ struct Index {
 
 ```
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 
 ### getGlobalPositionOnDisplay<sup>20+</sup> 
 
 getGlobalPositionOnDisplay(): Position
 
-获取FrameNode相对于全局屏幕的位置偏移，单位为VP。与[getPositionToScreen](#getpositiontoscreen12)的坐标系参考不同，请根据实际场景选择使用。
+获取FrameNode相对于全局屏幕的位置偏移，单位为VP。与[getPositionToScreen()](#getpositiontoscreen12)的坐标系参考不同，请根据实际场景选择使用。
 
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
@@ -1212,14 +1259,14 @@ getGlobalPositionOnDisplay(): Position
 
 **示例：**
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 
 ### getPositionToParentWithTransform<sup>12+</sup>
 
 getPositionToParentWithTransform(): Position
 
-获取FrameNode相对于父组件带有绘制属性的位置偏移，单位为VP，绘制属性比如[transform](./arkui-ts/ts-universal-attributes-transformation.md#transform)、[translate](./arkui-ts/ts-universal-attributes-transformation.md#translate)等，返回的坐标是组件布局时左上角变换后的坐标。
+获取FrameNode相对于父组件带有绘制属性的位置偏移，单位为VP，绘制属性比如[transform()](./arkui-ts/ts-universal-attributes-transformation.md#transform)、[translate()](./arkui-ts/ts-universal-attributes-transformation.md#translate)等，返回的坐标是组件布局时左上角变换后的坐标。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -1297,13 +1344,13 @@ struct Index {
 }
 ```
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 ### getPositionToWindowWithTransform<sup>12+</sup>
 
 getPositionToWindowWithTransform(): Position
 
-获取FrameNode相对于窗口带有绘制属性的位置偏移，单位为VP，绘制属性比如[transform](./arkui-ts/ts-universal-attributes-transformation.md#transform)、[translate](./arkui-ts/ts-universal-attributes-transformation.md#translate)等，返回的坐标是组件布局时左上角变换后的坐标。
+获取FrameNode相对于窗口带有绘制属性的位置偏移，单位为VP，绘制属性比如[transform()](./arkui-ts/ts-universal-attributes-transformation.md#transform)、[translate()](./arkui-ts/ts-universal-attributes-transformation.md#translate)等，返回的坐标是组件布局时左上角变换后的坐标。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -1380,13 +1427,13 @@ struct Index {
 }
 ```
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 ### getPositionToScreenWithTransform<sup>12+</sup>
 
 getPositionToScreenWithTransform(): Position
 
-获取FrameNode相对于屏幕带有绘制属性的位置偏移，单位为VP，绘制属性比如[transform](./arkui-ts/ts-universal-attributes-transformation.md#transform)、[translate](./arkui-ts/ts-universal-attributes-transformation.md#translate)等，返回的坐标是组件布局时左上角变换后的坐标。
+获取FrameNode相对于屏幕带有绘制属性的位置偏移，单位为VP，绘制属性比如[transform()](./arkui-ts/ts-universal-attributes-transformation.md#transform)、[translate()](./arkui-ts/ts-universal-attributes-transformation.md#translate)等，返回的坐标是组件布局时左上角变换后的坐标。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -1464,7 +1511,7 @@ struct Index {
 }
 ```
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 
 ### getMeasuredSize<sup>12+</sup>
@@ -1487,7 +1534,7 @@ getMeasuredSize(): Size
 
 **示例：**
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 
 ### getLayoutPosition<sup>12+</sup>
@@ -1510,7 +1557,7 @@ getLayoutPosition(): Position
 
 **示例：**
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 ### getUserConfigBorderWidth<sup>12+</sup>
 
@@ -1532,7 +1579,7 @@ getUserConfigBorderWidth(): Edges\<LengthMetrics\>
 
 **示例：**
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 ### getUserConfigPadding<sup>12+</sup>
 
@@ -1554,7 +1601,7 @@ getUserConfigPadding(): Edges\<LengthMetrics\>
 
 **示例：**
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 ### getUserConfigMargin<sup>12+</sup>
 
@@ -1576,7 +1623,7 @@ getUserConfigMargin(): Edges\<LengthMetrics\>
 
 **示例：**
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 ### getUserConfigSize<sup>12+</sup>
 
@@ -1598,7 +1645,7 @@ getUserConfigSize(): SizeT\<LengthMetrics\>
 
 **示例：**
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 ### getId<sup>12+</sup>
 
@@ -1620,7 +1667,7 @@ getId(): string
 
 **示例：**
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 ### getUniqueId<sup>12+</sup>
 
@@ -1642,7 +1689,7 @@ getUniqueId(): number
 
 **示例：**
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 ### getNodeType<sup>12+</sup>
 
@@ -1664,7 +1711,7 @@ getNodeType(): string
 
 **示例：**
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 ### getOpacity<sup>12+</sup>
 
@@ -1686,7 +1733,7 @@ getOpacity(): number
 
 **示例：**
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 ### isVisible<sup>12+</sup>
 
@@ -1712,13 +1759,13 @@ isVisible(): boolean
 
 **示例：**
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 ### isClipToFrame<sup>12+</sup>
 
 isClipToFrame(): boolean
 
-获取节点是否剪裁到组件区域。当调用[dispose](#dispose12)解除对实体FrameNode节点的引用关系之后，返回值为true。
+获取节点是否剪裁到组件区域。当调用[dispose()](#dispose12)解除对实体FrameNode节点的引用关系之后，返回值为true。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -1734,7 +1781,7 @@ isClipToFrame(): boolean
 
 **示例：**
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 ### isAttached<sup>12+</sup>
 
@@ -1756,7 +1803,7 @@ isAttached(): boolean
 
 **示例：**
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 ### isDisposed<sup>20+</sup>
 
@@ -1778,7 +1825,118 @@ isDisposed(): boolean
 
 **示例：**
 
-请参考[检验FrameNode是否有效示例](#检验framenode是否有效示例)。
+该示例演示了FrameNode释放节点前后分别使用[isDisposed()](#isdisposed20)接口验证节点的状态，释放节点前节点调用isDisposed接口返回false，释放节点后节点调用isDisposed接口返回true。
+
+```ts
+import { NodeController, FrameNode, BuilderNode } from '@kit.ArkUI';
+
+@Component
+struct TestComponent {
+  build() {
+    Column() {
+      Text('This is a BuilderNode.')
+        .fontSize(25)
+        .fontWeight(FontWeight.Bold)
+    }
+    .width('100%')
+    .height(30)
+    .backgroundColor(Color.Gray)
+  }
+
+  aboutToAppear() {
+    console.info('aboutToAppear');
+  }
+
+  aboutToDisappear() {
+    console.info('aboutToDisappear');
+  }
+}
+
+@Builder
+function buildComponent() {
+  TestComponent()
+}
+
+// 继承NodeController实现自定义UI控制器
+class MyNodeController extends NodeController {
+  private rootNode: FrameNode | null = null;
+  private builderNode: BuilderNode<[]> | null = null;
+
+  makeNode(uiContext: UIContext): FrameNode | null {
+    this.rootNode = new FrameNode(uiContext);
+    this.builderNode = new BuilderNode(uiContext, { selfIdealSize: { width: 200, height: 100 } });
+    this.builderNode.build(new WrappedBuilder(buildComponent));
+
+    const rootRenderNode = this.rootNode.getRenderNode();
+    if (rootRenderNode !== null) {
+      rootRenderNode.size = { width: 300, height: 300 };
+      rootRenderNode.backgroundColor = 0xffd5d5d5;
+      rootRenderNode.appendChild(this.builderNode!.getFrameNode()!.getRenderNode());
+    }
+
+    return this.rootNode;
+  }
+
+  disposeFrameNode() {
+    if (this.rootNode !== null && this.builderNode !== null) {
+      this.rootNode.removeChild(this.builderNode.getFrameNode());
+      this.builderNode.dispose();
+
+      this.rootNode.dispose();
+    }
+  }
+
+  isDisposed(): string {
+    if (this.rootNode !== null) {
+      if (this.rootNode.isDisposed()) {
+        return 'frameNode isDisposed is true';
+      } else {
+        return 'frameNode isDisposed is false';
+      }
+    }
+    return 'frameNode is null';
+  }
+
+  removeBuilderNode() {
+    const rootRenderNode = this.rootNode!.getRenderNode();
+    if (rootRenderNode !== null && this.builderNode !== null && this.builderNode.getFrameNode() !== null) {
+      rootRenderNode.removeChild(this.builderNode!.getFrameNode()!.getRenderNode());
+    }
+  }
+}
+
+@Entry
+@Component
+struct Index {
+  @State text: string = ''
+  private myNodeController: MyNodeController = new MyNodeController();
+
+  build() {
+    Column({ space: 4 }) {
+      NodeContainer(this.myNodeController)
+      Button('FrameNode dispose')
+        .onClick(() => {
+          this.myNodeController.disposeFrameNode();
+          this.text = '';
+        })
+        .width(200)
+        .height(50)
+      Button('FrameNode isDisposed')
+        .onClick(() => {
+          this.text = this.myNodeController.isDisposed();
+        })
+        .width(200)
+        .height(50)
+      Text(this.text)
+        .fontSize(25)
+    }
+    .width('100%')
+    .height('100%')
+  }
+}
+```
+
+![](figures/framenode_isDisposed.gif)
 
 ### getInspectorInfo<sup>12+</sup>
 
@@ -1829,7 +1987,7 @@ getInspectorInfo(): Object
 
 **示例：**
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 ### getCustomProperty<sup>12+</sup>
 
@@ -1857,7 +2015,7 @@ getCustomProperty(name: string): Object | undefined
 
 **示例：**
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 ### dispose<sup>12+</sup>
 
@@ -1873,9 +2031,9 @@ dispose(): void
 
 > **说明：**
 >
-> - FrameNode对象调用dispose后，由于不对应任何实体FrameNode节点，在调用部分查询接口([getMeasuredSize](#getmeasuredsize12)、[getLayoutPosition](#getlayoutposition12))的时候会导致应用出现jscrash。
+> - FrameNode对象调用dispose后，由于不对应任何实体FrameNode节点，在调用部分查询接口([getMeasuredSize()](#getmeasuredsize12)、[getLayoutPosition()](#getlayoutposition12))的时候会导致应用出现jscrash。
 >
-> - 通过[getUniqueId](#getuniqueid12)可以判断当前FrameNode是否对应一个实体FrameNode节点。当UniqueID大于0时表示该对象对应一个实体FrameNode节点。
+> - 通过[getUniqueId()](#getuniqueid12)可以判断当前FrameNode是否对应一个实体FrameNode节点。当UniqueID大于0时表示该对象对应一个实体FrameNode节点。
 
 **示例：**
 
@@ -1996,7 +2154,9 @@ get commonAttribute(): CommonAttribute
 
 **示例：**
 
-请参考[基础事件示例](#基础事件示例)。
+LazyForEach场景示例请参考[示例3（LazyForEach场景下监听FrameNode节点可见性）](#示例3lazyforeach场景下监听framenode节点可见性)。
+
+请参考[commonEvent<sup>12+</sup>示例](#commonevent12)。
 
 ### commonEvent<sup>12+</sup>
 
@@ -2020,7 +2180,137 @@ LazyForEach场景下，由于存在节点的销毁重建，对于重建的节点
 
 **示例：**
 
-请参考[基础事件示例](#基础事件示例)和[LazyForEach场景基础事件使用示例](#lazyforeach场景基础事件使用示例)。
+该示例演示了如何通过FrameNode的`commonEvent`对象为节点设置基础事件回调。
+
+LazyForEach场景示例请参考[示例3（LazyForEach场景下监听FrameNode节点可见性）](#示例3lazyforeach场景下监听framenode节点可见性)。
+
+```ts
+import { NodeController, FrameNode } from '@kit.ArkUI';
+
+// 继承NodeController实现自定义UI控制器
+class MyNodeController extends NodeController {
+  public rootNode: FrameNode | null = null;
+
+  makeNode(uiContext: UIContext): FrameNode | null {
+    this.rootNode = new FrameNode(uiContext);
+    this.rootNode.commonAttribute.width(100)
+      .height(100)
+      .backgroundColor(Color.Pink);
+    this.addCommonEvent(this.rootNode);
+    return this.rootNode;
+  }
+
+  // 为FrameNode绑定交互事件
+  addCommonEvent(frameNode: FrameNode) {
+
+    // 悬浮事件
+    frameNode.commonEvent.setOnHover(((isHover: boolean, event: HoverEvent): void => {
+      console.info(`isHover FrameNode: ${isHover}`);
+      console.info(`isHover FrameNode: ${JSON.stringify(event)}`);
+      event.stopPropagation();
+    }))
+
+    // 点击事件
+    frameNode.commonEvent.setOnClick((event: ClickEvent) => {
+      console.info(`Click FrameNode: ${JSON.stringify(event)}`)
+    })
+
+    // 触摸事件
+    frameNode.commonEvent.setOnTouch((event: TouchEvent) => {
+      console.info(`touch FrameNode: ${JSON.stringify(event)}`)
+    })
+
+    // 显示事件
+    frameNode.commonEvent.setOnAppear(() => {
+      console.info(`on Appear FrameNode`)
+    })
+
+    // 消失事件
+    frameNode.commonEvent.setOnDisappear(() => {
+      console.info(`onDisAppear FrameNode`)
+    })
+
+    // 获焦事件
+    frameNode.commonEvent.setOnFocus(() => {
+      console.info(`onFocus FrameNode`)
+    })
+
+    // 失焦事件
+    frameNode.commonEvent.setOnBlur(() => {
+      console.info(`onBlur FrameNode`)
+    })
+
+    // 键盘事件
+    frameNode.commonEvent.setOnKeyEvent((event: KeyEvent) => {
+      console.info(`Key FrameNode: ${JSON.stringify(event)}`)
+    })
+
+    // 鼠标事件
+    frameNode.commonEvent.setOnMouse((event: MouseEvent) => {
+      console.info(`Mouse FrameNode: ${JSON.stringify(event)}`)
+    })
+
+    // 组件区域变化事件
+    frameNode.commonEvent.setOnSizeChange((oldValue: SizeOptions, newValue: SizeOptions) => {
+      console.info(`onSizeChange FrameNode: oldValue is ${JSON.stringify(oldValue)} value is ${JSON.stringify(newValue)}`)
+    })
+  }
+}
+
+@Entry
+@Component
+struct Index {
+  private myNodeController: MyNodeController = new MyNodeController();
+
+  build() {
+    Column() {
+      Button('add CommonEvent to Text')
+        .onClick(() => {
+          this.myNodeController!.addCommonEvent(this.myNodeController!.rootNode!.getParent()!.getPreviousSibling()!)
+        })
+      Text('this is a Text')
+        .fontSize(16)
+        .borderWidth(1)
+        .onHover(((isHover: boolean, event: HoverEvent): void => {
+          console.info(`isHover Text: ${isHover}`);
+          console.info(`isHover Text: ${JSON.stringify(event)}`);
+          event.stopPropagation();  // 阻止事件冒泡
+        }))
+        .onClick((event: ClickEvent) => {
+          console.info(`Click Text    : ${JSON.stringify(event)}`)
+        })
+        .onTouch((event: TouchEvent) => {
+          console.info(`touch Text    : ${JSON.stringify(event)}`)
+        })
+        .onAppear(() => {
+          console.info(`on Appear Text`)
+        })
+        .onDisAppear(() => {
+          console.info(`onDisAppear Text`)
+        })
+        .onFocus(() => {
+          console.info(`onFocus Text`)
+        })
+        .onBlur(() => {
+          console.info(`onBlur Text`)
+        })
+        .onKeyEvent((event: KeyEvent) => {
+          console.info(`Key Text    : ${JSON.stringify(event)}`)
+        })
+        .onMouse((event: MouseEvent) => {
+          console.info(`Mouse Text : ${JSON.stringify(event)}`)
+        })
+        .onSizeChange((oldValue: SizeOptions, newValue: SizeOptions) => {
+          console.info(`onSizeChange Text: oldValue is ${JSON.stringify(oldValue)} value is ${JSON.stringify(newValue)}`)
+        })
+      NodeContainer(this.myNodeController)
+        .borderWidth(1)
+        .width(300)
+        .height(100)
+    }.width('100%')
+  }
+}
+```
 
 ### gestureEvent<sup>14+</sup>
 
@@ -2044,7 +2334,73 @@ LazyForEach场景下，由于存在节点的销毁重建，对于重建的节点
 
 **示例：**
 
-请参考[手势事件示例](#手势事件示例)。
+```ts
+import { NodeController, FrameNode } from '@kit.ArkUI';
+
+// 继承NodeController实现自定义UI控制器
+class MyNodeController extends NodeController {
+  public rootNode: FrameNode | null = null;
+
+  makeNode(uiContext: UIContext): FrameNode | null {
+    this.rootNode = new FrameNode(uiContext);
+    this.rootNode.commonAttribute
+      .overlay('This is a FrameNode')
+      .backgroundColor(Color.Pink)
+      .width('100%')
+      .height('100%');
+    this.addGestureEvent(this.rootNode);
+    return this.rootNode;
+  }
+
+  addGestureEvent(frameNode: FrameNode) {
+    frameNode.gestureEvent.addGesture(new PanGestureHandler()
+        .onActionStart((event: GestureEvent) => {
+            console.info(`Pan start: ${JSON.stringify(event)}`);
+        })
+        .onActionUpdate((event: GestureEvent) => {
+            console.info(`Pan update: ${JSON.stringify(event)}`);
+        })
+        .onActionEnd((event: GestureEvent) => {
+            console.info(`Pan end: ${JSON.stringify(event)}`);
+        })
+        .onActionCancel(() => {
+            console.info('Pan cancel');
+        })
+    )
+    frameNode.gestureEvent.addGesture(new LongPressGestureHandler()
+        .onAction((event: GestureEvent) => {
+            console.info(`Long press action: ${JSON.stringify(event)}`);
+        })
+        .onActionEnd((event: GestureEvent) => {
+            console.info(`Long press action end: ${JSON.stringify(event)}`);
+        })
+        .onActionCancel(() => {
+            console.info('Long press cancel');
+        })
+    )
+    frameNode.gestureEvent.addGesture(new TapGestureHandler()
+        .onAction((event: GestureEvent) => {
+            console.info(`Tap action: ${JSON.stringify(event)}`);
+        })
+    )
+  }
+}
+
+@Entry
+@Component
+struct Index {
+  private myNodeController: MyNodeController = new MyNodeController();
+
+  build() {
+    Column() {
+      NodeContainer(this.myNodeController)
+        .borderWidth(1)
+        .width(300)
+        .height(300)
+    }.width('100%')
+  }
+}
+```
 
 ### onDraw<sup>12+</sup>
 
@@ -2068,7 +2424,7 @@ FrameNode的自绘制方法，该方法会重写默认绘制方法，在FrameNod
 
 **示例：**
 
-请参考[节点自定义示例](#节点自定义示例)。
+请参考[示例4（自定义FrameNode的测量布局与绘制）](#示例4自定义framenode的测量布局与绘制)。
 
 ### onMeasure<sup>12+</sup>
 
@@ -2090,7 +2446,7 @@ FrameNode的自定义测量方法，该方法会重写默认测量方法，在Fr
 
 **示例：**
 
-请参考[节点自定义示例](#节点自定义示例)。
+请参考[示例4（自定义FrameNode的测量布局与绘制）](#示例4自定义framenode的测量布局与绘制)。
 
 ### onLayout<sup>12+</sup>
 
@@ -2112,13 +2468,13 @@ FrameNode的自定义布局方法，该方法会重写默认布局方法，在Fr
 
 **示例：**
 
-请参考[节点自定义示例](#节点自定义示例)。
+请参考[示例4（自定义FrameNode的测量布局与绘制）](#示例4自定义framenode的测量布局与绘制)。
 
 ### setMeasuredSize<sup>12+</sup>
 
 setMeasuredSize(size: Size): void
 
-设置FrameNode的测量后的尺寸，默认单位PX。若设置的宽高为负数，自动取零。建议在[onMeasure](#onmeasure12)方法中调用，用于设置自定义测量的结果。
+设置FrameNode的测量后的尺寸，默认单位PX。若设置的宽高为负数，自动取零。建议在[onMeasure()](#onmeasure12)方法中调用，用于设置自定义测量的结果。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -2134,13 +2490,13 @@ setMeasuredSize(size: Size): void
 
 **示例：**
 
-请参考[节点自定义示例](#节点自定义示例)。
+请参考[示例4（自定义FrameNode的测量布局与绘制）](#示例4自定义framenode的测量布局与绘制)。
 
 ### setLayoutPosition<sup>12+</sup>
 
 setLayoutPosition(position: Position): void
 
-设置FrameNode的布局后的位置，默认单位PX。建议在[onLayout](#onlayout12)方法中调用，用于设置自定义布局的结果。
+设置FrameNode的布局后的位置，默认单位PX。建议在[onLayout()](#onlayout12)方法中调用，用于设置自定义布局的结果。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -2156,13 +2512,13 @@ setLayoutPosition(position: Position): void
 
 **示例：**
 
-请参考[节点自定义示例](#节点自定义示例)。
+请参考[示例4（自定义FrameNode的测量布局与绘制）](#示例4自定义framenode的测量布局与绘制)。
 
 ### measure<sup>12+</sup>
 
 measure(constraint: LayoutConstraint): void
 
-调用FrameNode的测量方法，根据父容器的布局约束，对FrameNode进行测量，计算出尺寸，如果测量方法被重写，则调用重写的方法。建议在[onMeasure](#onmeasure12)方法中调用。
+调用FrameNode的测量方法，根据父容器的布局约束，对FrameNode进行测量，计算出尺寸，如果测量方法被重写，则调用重写的方法。建议在[onMeasure()](#onmeasure12)方法中调用。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -2178,13 +2534,13 @@ measure(constraint: LayoutConstraint): void
 
 **示例：**
 
-请参考[节点自定义示例](#节点自定义示例)。
+请参考[示例4（自定义FrameNode的测量布局与绘制）](#示例4自定义framenode的测量布局与绘制)。
 
 ### layout<sup>12+</sup>
 
 layout(position: Position): void
 
-调用FrameNode的布局方法，为FrameNode及其子节点指定布局位置，如果布局方法被重写，则调用重写的方法。建议在[onLayout](#onlayout12)方法中调用。
+调用FrameNode的布局方法，为FrameNode及其子节点指定布局位置，如果布局方法被重写，则调用重写的方法。建议在[onLayout()](#onlayout12)方法中调用。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -2200,13 +2556,13 @@ layout(position: Position): void
 
 **示例：**
 
-请参考[节点自定义示例](#节点自定义示例)。
+请参考[示例4（自定义FrameNode的测量布局与绘制）](#示例4自定义framenode的测量布局与绘制)。
 
 ### setNeedsLayout<sup>12+</sup>
 
 setNeedsLayout(): void
 
-该方法会将FrameNode标记为需要布局的状态，下一帧将会进行重新布局，触发[onMeasure](#onmeasure12)和[onLayout](#onlayout12)方法的调用。
+该方法会将FrameNode标记为需要布局的状态，下一帧将会进行重新布局，触发[onMeasure()](#onmeasure12)和[onLayout()](#onlayout12)方法的调用。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -2216,13 +2572,13 @@ setNeedsLayout(): void
 
 **示例：**
 
-请参考[节点自定义示例](#节点自定义示例)。
+请参考[示例4（自定义FrameNode的测量布局与绘制）](#示例4自定义framenode的测量布局与绘制)。
 
 ### invalidate<sup>12+</sup>
 
 invalidate(): void
 
-该方法会触发FrameNode自绘制内容的重新渲染，即重新调用[onDraw](#ondraw12)方法进行自绘制。
+该方法会触发FrameNode自绘制内容的重新渲染，即重新调用[onDraw()](#ondraw12)方法进行自绘制。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -2234,7 +2590,7 @@ invalidate(): void
 
 addComponentContent\<T>(content: ComponentContent\<T> | ReactiveComponentContent\<T>): void
 
-支持添加ComponentContent类型的组件内容。要求当前节点是一个可修改的节点，即[isModifiable](#ismodifiable12)的返回值为true，否则抛出异常信息。
+支持添加ComponentContent类型的组件内容。要求当前节点是一个可修改的节点，即[isModifiable()](#ismodifiable12)的返回值为true，否则抛出异常信息。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -2532,7 +2888,7 @@ setCrossLanguageOptions(options: CrossLanguageOptions): void
 
 **示例：**
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 ### getCrossLanguageOptions<sup>15+</sup>
 
@@ -2554,7 +2910,7 @@ getCrossLanguageOptions(): CrossLanguageOptions
 
 **示例：**
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 ### getInteractionEventBindingInfo<sup>19+</sup>
 
@@ -2582,13 +2938,13 @@ getInteractionEventBindingInfo(eventType: EventQueryType): InteractionEventBindi
 
 **示例：**
 
-请参考[节点操作示例](#节点操作示例)。
+请参考[示例1（使用FrameNode操作节点树并派发输入事件）](#示例1使用framenode操作节点树并派发输入事件)。
 
 ### recycle<sup>18+</sup>
 
 recycle(): void
 
-全局复用场景下，触发子组件回收，彻底释放FrameNode后端资源，以便于通过[reuse](#reuse18)方法实现资源的重新复用，确保后端资源能够被有效回收并再次使用。
+全局复用场景下，触发子组件回收，彻底释放FrameNode后端资源，以便于通过[reuse()](#reuse18)方法实现资源的重新复用，确保后端资源能够被有效回收并再次使用。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
@@ -2598,7 +2954,104 @@ recycle(): void
 
 **示例：**
 
-请参考[节点复用回收使用示例](#节点复用回收使用示例)。
+```ts
+import { NodeController, BuilderNode, FrameNode, UIContext } from '@kit.ArkUI';
+
+class Params {
+  text: string = 'this is a text'
+}
+
+@Builder
+function buttonBuilder(params: Params) {
+  Column() {
+    Button(params.text)
+      .fontSize(20)
+      .borderRadius(8)
+      .borderWidth(2)
+      .backgroundColor(Color.Grey)
+  }
+}
+
+// 继承NodeController实现自定义UI控制器
+class MyNodeController extends NodeController {
+  private buttonNode: BuilderNode<[Params]> | null = null;
+  private rootNode: FrameNode | null = null;
+  private wrapBuilder: WrappedBuilder<[Params]> = wrapBuilder(buttonBuilder);
+
+  makeNode(uiContext: UIContext): FrameNode {
+    if (this.rootNode == null) {
+      this.rootNode = new FrameNode(uiContext);
+      this.buttonNode = new BuilderNode(uiContext);
+      this.buttonNode.build(this.wrapBuilder, { text: 'This is a Button' });
+      this.rootNode.appendChild(this.buttonNode.getFrameNode());
+    }
+    return this.rootNode;
+  }
+
+  onAttach(): void {
+    console.info('myButton on attach');
+  }
+
+  onDetach(): void {
+    console.info('myButton on detach');
+  }
+
+  // onBind时，子节点已经重新上树，此时调用reuse，保证子组件能重新被复用
+  onBind(containerId: number): void {
+    // 该方法触发子组件复用，全局复用场景下，复用FrameNode后端资源
+    this.rootNode?.reuse();
+    console.info('myButton reuse');
+  }
+
+  // onUnbind时，子节点已经完全下树，此时调用recycle，保证子组件能完全被回收
+  onUnbind(containerId: number): void {
+    // 该方法触发子组件的回收，全局复用场景下，回收FrameNode后端资源用于重新利用
+    this.rootNode?.recycle();
+    console.info('myButton recycle');
+  }
+
+  getButtonNode(): BuilderNode<[Params]> | null {
+    return this.buttonNode;
+  }
+
+  getFrameNode(): FrameNode | null {
+    return this.rootNode;
+  }
+}
+
+@Entry
+@Component
+struct Index {
+  @State buttonShow: boolean = true
+  @State buttonIndex: number = 0
+  public buttonController: MyNodeController = new MyNodeController();
+  private buttonNull: null = null;
+  private buttonControllerArray: Array<MyNodeController | null> = [this.buttonController, this.buttonNull]
+
+  build() {
+    Column() {
+      Row() {
+        Button('Bind/Unbind')
+          .onClick(() => {
+            this.buttonIndex++;
+          }).margin(5)
+        Button('onAttach/onDetach')
+          .onClick(() => {
+            this.buttonShow = !this.buttonShow
+          }).margin(5)
+      }
+
+      if (this.buttonShow) {
+        NodeContainer(this.buttonControllerArray[this.buttonIndex % this.buttonControllerArray.length])
+      }
+    }
+    .padding({ left: 35, right: 35 })
+    .width('100%')
+    .height('100%')
+  }
+}
+
+```
 
 ### reuse<sup>18+</sup>
 
@@ -2614,7 +3067,7 @@ reuse(): void
 
 **示例：**
 
-请参考[节点复用回收使用示例](#节点复用回收使用示例)。
+请参考[recycle<sup>18+</sup>示例](#recycle18)。
 
 ### addSupportedUIStates<sup>20+</sup>
 
@@ -2638,7 +3091,128 @@ addSupportedUIStates(uiStates: number, statesChangeHandler: UIStatesChangeHandle
 
 **示例：**
 
-请参考[组件设置和删除多态样式状态示例](#组件设置和删除多态样式状态示例)。
+该示例演示了如何通过`addSupportedUIStates()`和`removeSupportedUIStates()`接口为Text节点设置和移除多态样式状态，其中包含从API版本26.0.0开始新增的[UIState](#uistate20).HOVERED状态。
+
+```ts
+import { NodeController, FrameNode, typeNode, UIState } from '@kit.ArkUI';
+
+// 继承NodeController实现自定义UI控制器
+class MyNodeController extends NodeController {
+  private isEnable: boolean = true;
+  private theStatesToBeSupported =
+    UIState.NORMAL | UIState.PRESSED | UIState.FOCUSED | UIState.DISABLED | UIState.SELECTED | UIState.HOVERED;
+
+  makeNode(uiContext: UIContext): FrameNode | null {
+    // 创建并组织节点关系
+    let node = new FrameNode(uiContext);
+    node.commonAttribute.width('100%')
+      .height('100%')
+      .borderColor(Color.Gray)
+      .borderWidth(1)
+      .margin({ left: 10 })
+
+    let column = typeNode.createNode(uiContext, 'Column');
+    column.initialize({ space: 20 })
+      .width('100%')
+      .height('100%')
+    node.appendChild(column);
+
+    let styleText = typeNode.createNode(uiContext, 'Text');
+    styleText.initialize('StyleTarget')
+      .width('50%')
+      .height('5%')
+      .margin({ top: 5, bottom: 5 })
+      .fontSize(14)
+      .fontColor(Color.White)
+      .textAlign(TextAlign.Center)
+      .backgroundColor(Color.Green)
+      .borderWidth(2)
+      .borderColor(Color.Black)
+      .focusable(true)
+
+    // 为Text组件添加多态样式处理能力
+    styleText.addSupportedUIStates(this.theStatesToBeSupported, (node: FrameNode, currentState: number) => {
+      if (currentState == UIState.NORMAL) { // NORMAL值为0，判断是否处于NORMAL状态需使用相等比较
+        // normal状态，刷新普通状态的UI效果
+        console.info('Callback UIState.NORMAL')
+        node.commonAttribute.backgroundColor(Color.Green)
+        node.commonAttribute.borderWidth(2)
+        node.commonAttribute.borderColor(Color.Black)
+      }
+      if ((currentState & UIState.HOVERED) == UIState.HOVERED) {
+        // hovered状态，刷新悬浮状态的UI效果
+        console.info('Callback UIState.HOVERED')
+        node.commonAttribute.backgroundColor(Color.Blue)
+      }
+      if ((currentState & UIState.PRESSED) == UIState.PRESSED) {
+        // pressed状态，刷新按压状态的UI效果
+        console.info('Callback UIState.PRESSED')
+        node.commonAttribute.backgroundColor(Color.Brown)
+      }
+      if ((currentState & UIState.FOCUSED) == UIState.FOCUSED) {
+        // focused状态，刷新获焦状态的UI效果
+        console.info('Callback UIState.FOCUSED')
+        node.commonAttribute.borderWidth(5)
+        node.commonAttribute.borderColor(Color.Yellow)
+      }
+      if ((currentState & UIState.DISABLED) == UIState.DISABLED) {
+        // disabled状态，刷新禁用状态的UI效果
+        console.info('Callback UIState.DISABLED')
+        node.commonAttribute.backgroundColor(Color.Gray)
+        node.commonAttribute.borderWidth(0)
+      }
+      if ((currentState & UIState.SELECTED) == UIState.SELECTED) {
+        // selected状态，刷新选中状态的UI效果
+        console.info('Callback UIState.SELECTED')
+        node.commonAttribute.backgroundColor(Color.Pink)
+      }
+    }, false)
+
+    column.appendChild(styleText);
+
+    // 为Text组件删除多态样式处理能力
+    let buttonRemove = typeNode.createNode(uiContext, 'Button');
+    buttonRemove.initialize('RemoveUIStatus')
+      .width('50%')
+      .height('5%')
+      .fontSize(14)
+      .margin({ top: 5, bottom: 5 })
+      .onClick(() => {
+        styleText.removeSupportedUIStates(this.theStatesToBeSupported);
+      });
+    column.appendChild(buttonRemove);
+
+    // 改变多态样式目标节点的使能状态
+    let buttonEnable = typeNode.createNode(uiContext, 'Button');
+    buttonEnable.initialize('DisableText')
+      .width('50%')
+      .height('5%')
+      .fontSize(14)
+      .margin({ top: 5, bottom: 5 })
+      .onClick(() => {
+        this.isEnable = !this.isEnable;
+        buttonEnable.initialize(this.isEnable ? 'DisableText' : 'EnableText');
+        styleText.attribute.enabled(this.isEnable)
+      });
+    column.appendChild(buttonEnable);
+    return node;
+  }
+}
+
+@Entry
+@Component
+struct FrameNodeTypeTest {
+  private myNodeController: MyNodeController = new MyNodeController();
+
+  build() {
+    Row() {
+      NodeContainer(this.myNodeController);
+    }
+  }
+}
+```
+
+![frameNode_stateStyles](./figures/frameNode_stateStyles.gif)
 
 ### removeSupportedUIStates<sup>20+</sup>
 
@@ -2660,7 +3234,7 @@ removeSupportedUIStates(uiStates: number): void
 
 **示例：**
 
-请参考[组件设置和删除多态样式状态示例](#组件设置和删除多态样式状态示例)。
+请参考[addSupportedUIStates<sup>20+</sup>示例](#addsupporteduistates20)。
 
 ### createAnimation<sup>20+</sup>
 
@@ -2689,11 +3263,11 @@ createAnimation(property: AnimationPropertyType, startValue: Optional\<number[]>
 <!--Table: 10%; 90%-->
 | 类型               | 说明               |
 | ------------------ | ------------------ |
-| boolean | 表示动画是否创建成功。<br/>返回值为true：动画创建成功，如果动画参数中设置结束回调，动画结束后会调用结束回调。<br/>返回值为false：动画创建失败，即使动画参数中设置结束回调，结束回调也不会被调用。<br/>可能导致动画创建失败的原因：<br/>&nbsp;1. 节点已经释放，调用过[dispose](#dispose12)方法。<br/>&nbsp;2. 对于系统组件的代理节点，即对于[isModifiable](#ismodifiable12)为false的节点，调用该接口会失败。<br/>&nbsp;3. 属性枚举非法，或属性枚举需要的长度与startValue或endValue的长度不匹配。<br/>&nbsp;4. 该属性在第一次创建动画时没有显式指定startValue导致没有动画起点值，或设置的动画终值和动画起始值（当startValue为undefined时动画起始值为上一次的终值）相同，此时无动画产生。 |
+| boolean | 表示动画是否创建成功。<br/>返回值为true：动画创建成功，如果动画参数中设置结束回调，动画结束后会调用结束回调。<br/>返回值为false：动画创建失败，即使动画参数中设置结束回调，结束回调也不会被调用。<br/>可能导致动画创建失败的原因：<br/>&nbsp;1. 节点已经释放，调用过[dispose()](#dispose12)方法。<br/>&nbsp;2. 对于系统组件的代理节点，即对于[isModifiable()](#ismodifiable12)为false的节点，调用该接口会失败。<br/>&nbsp;3. 属性枚举非法，或属性枚举需要的长度与startValue或endValue的长度不匹配。<br/>&nbsp;4. 该属性在第一次创建动画时没有显式指定startValue导致没有动画起点值，或设置的动画终值和动画起始值（当startValue为undefined时动画起始值为上一次的终值）相同，此时无动画产生。 |
 
 **示例：**
 
-请参考[动画创建与取消示例](#动画创建与取消示例)。
+请参考[示例6（使用FrameNode创建与取消动画）](#示例6使用framenode创建与取消动画)。
 
 ### cancelAnimations<sup>20+</sup>
 
@@ -2717,11 +3291,11 @@ cancelAnimations(properties: AnimationPropertyType[]): boolean
 
 | 类型               | 说明               |
 | ------------------ | ------------------ |
-| boolean | 表示动画是否取消成功。<br/>返回值为true：动画取消成功。<br/>返回值为false：动画取消失败。<br/>可能导致动画取消失败的原因：<br/>&nbsp;1. 节点已经释放，调用过[dispose](#dispose12)方法。<br/>&nbsp;2. 对于系统组件的代理节点，即对于[isModifiable](#ismodifiable12)为false的节点，调用该接口会失败。<br/>&nbsp;3. 属性枚举数组存在非法枚举值。<br/>&nbsp;4. 系统异常。如发生ipc异常导致动画取消失败。<br/>补充说明：<br/>&nbsp;1. 即使属性上没有动画，尝试取消该属性的动画，在无系统异常情况下调用取消接口也会返回true。<br/>&nbsp;2. 如果开发者保证传入参数合法且节点正常，返回false时表明发生了系统异常。此时开发者可隔一段时间后再次尝试取消，或通过调用duration为0的[createAnimation](#createanimation20)接口停止属性上的动画。|
+| boolean | 表示动画是否取消成功。<br/>返回值为true：动画取消成功。<br/>返回值为false：动画取消失败。<br/>可能导致动画取消失败的原因：<br/>&nbsp;1. 节点已经释放，调用过[dispose()](#dispose12)方法。<br/>&nbsp;2. 对于系统组件的代理节点，即对于[isModifiable()](#ismodifiable12)为false的节点，调用该接口会失败。<br/>&nbsp;3. 属性枚举数组存在非法枚举值。<br/>&nbsp;4. 系统异常。如发生ipc异常导致动画取消失败。<br/>补充说明：<br/>&nbsp;1. 即使属性上没有动画，尝试取消该属性的动画，在无系统异常情况下调用取消接口也会返回true。<br/>&nbsp;2. 如果开发者保证传入参数合法且节点正常，返回false时表明发生了系统异常。此时开发者可隔一段时间后再次尝试取消，或通过调用duration为0的[createAnimation()](#createanimation20)接口停止属性上的动画。|
 
 **示例：**
 
-请参考[动画创建与取消示例](#动画创建与取消示例)。
+请参考[示例6（使用FrameNode创建与取消动画）](#示例6使用framenode创建与取消动画)。
 
 ### getNodePropertyValue<sup>20+</sup>
 
@@ -2745,11 +3319,11 @@ getNodePropertyValue(property: AnimationPropertyType): number[]
 
 | 类型               | 说明               |
 | ------------------ | ------------------ |
-| number[] | 表示FrameNode上的属性值，返回的数组长度与属性枚举相关，异常时返回空数组。<br/>对不同属性枚举的返回值格式：<br/>- 当节点已经释放，调用过[dispose](#dispose12)方法，或者属性枚举非法时，返回长度为0的空数组。<br/>- 对于AnimationPropertyType.ROTATION，返回值为[rotationX, rotationY, rotationZ]，单位为度（°），表示绕x、y、z轴的旋转角。<br/>- 对于AnimationPropertyType.TRANSLATION，返回值为[translateX, translateY]，单位为px，表示沿x、y轴的平移量。<br/>- 对于AnimationPropertyType.SCALE，返回值为[scaleX, scaleY]，表示x、y方向的缩放比例。<br/>- 对于AnimationPropertyType.OPACITY，返回值为[opacity]，表示不透明度。<br/>1. 动画正常取消后，节点上的属性值被恢复为取消时的值，通过该接口可以获取取消后的显示值。<br/>2. 动画期间该接口的返回值为该属性的终值，而不是动画过程的实时值。<br/>|
+| number[] | 表示FrameNode上的属性值，返回的数组长度与属性枚举相关，异常时返回空数组。<br/>对不同属性枚举的返回值格式：<br/>- 当节点已经释放，调用过[dispose()](#dispose12)方法，或者属性枚举非法时，返回长度为0的空数组。<br/>- 对于AnimationPropertyType.ROTATION，返回值为[rotationX, rotationY, rotationZ]，单位为度（°），表示绕x、y、z轴的旋转角。<br/>- 对于AnimationPropertyType.TRANSLATION，返回值为[translateX, translateY]，单位为px，表示沿x、y轴的平移量。<br/>- 对于AnimationPropertyType.SCALE，返回值为[scaleX, scaleY]，表示x、y方向的缩放比例。<br/>- 对于AnimationPropertyType.OPACITY，返回值为[opacity]，表示不透明度。<br/>1. 动画正常取消后，节点上的属性值被恢复为取消时的值，通过该接口可以获取取消后的显示值。<br/>2. 动画期间该接口的返回值为该属性的终值，而不是动画过程的实时值。<br/>|
 
 **示例：**
 
-请参考[动画创建与取消示例](#动画创建与取消示例)。
+请参考[示例6（使用FrameNode创建与取消动画）](#示例6使用framenode创建与取消动画)。
 
 ### invalidateAttributes<sup>21+</sup>
 
@@ -2899,7 +3473,84 @@ adoptChild(child: FrameNode): void
 
 **示例：**
 
-完整示例请参考[接纳为附属节点示例](#接纳为附属节点示例)。
+该示例演示了如何通过FrameNode的[adoptChild()](#adoptchild22)和[removeAdoptedChild()](#removeadoptedchild22)接口进行接纳为附属节点的相关操作。
+
+```ts
+import { NodeController, FrameNode, UIContext } from '@kit.ArkUI';
+
+const TEST_TAG: string = 'FrameNode '
+
+// 继承NodeController实现自定义UI控制器
+class MyNodeController extends NodeController {
+  public frameNode: FrameNode | null = null;
+  public rootNode: FrameNode | null = null;
+
+  makeNode(uiContext: UIContext): FrameNode | null {
+    this.rootNode = new FrameNode(uiContext);
+    this.frameNode = new FrameNode(uiContext);
+    this.addCommonEvent(this.frameNode);
+    return this.rootNode;
+  }
+
+  addCommonEvent(frameNode: FrameNode) {
+    frameNode.commonEvent.setOnClick((event: ClickEvent) => {
+      console.info(`${TEST_TAG} Click FrameNode: ${JSON.stringify(event)}`);
+    })
+  }
+
+  adoptChild() {
+    try {
+      this.rootNode?.adoptChild(this.frameNode);
+      console.info(`${TEST_TAG} adoptChild success`);
+    } catch (e) {
+      console.error(`${TEST_TAG} adoptChild fail. Code: ${(e as BusinessError).code}, message: ${(e as BusinessError).message}`);
+    }
+  }
+
+  removeAdoptedChild() {
+    try {
+      this.rootNode?.removeAdoptedChild(this.frameNode);
+      console.info(`${TEST_TAG} removeAdoptedChild success`);
+    } catch (e) {
+      console.error(`${TEST_TAG} removeAdoptedChild fail. Code: ${(e as BusinessError).code}, message: ${(e as BusinessError).message}`);
+    }
+  }
+}
+
+@Entry
+@Component
+struct Index {
+  private myNodeController: MyNodeController = new MyNodeController();
+
+  build() {
+    Column({ space: 8 }) {
+      Column() {
+        Text(`This is a NodeContainer.`)
+          .textAlign(TextAlign.Center)
+          .borderRadius(10)
+          .backgroundColor(0xFFFFFF)
+          .width(`100%`)
+          .fontSize(16)
+        NodeContainer(this.myNodeController)
+          .borderWidth(1)
+          .width(300)
+          .height(100)
+      }
+
+      Button(`adoptChild`)
+        .width(300)
+        .onClick(() => {
+          this.myNodeController.adoptChild();
+        })
+      Button(`removeAdoptedChild`)
+        .width(300)
+        .onClick(() => {
+          this.myNodeController.removeAdoptedChild();
+        })
+    }
+  }
+}
+```
 
 ### removeAdoptedChild<sup>22+</sup>
 
@@ -2929,7 +3580,7 @@ removeAdoptedChild(child: FrameNode): void
 
 **示例：**
 
-完整示例请参考[接纳为附属节点示例](#接纳为附属节点示例)。
+请参考[adoptChild<sup>22+</sup>示例](#adoptchild22)。
 
 ### convertPosition<sup>22+</sup>
 
@@ -3125,7 +3776,7 @@ struct Index {
 
 isOnMainTree(): boolean
 
-查询节点是否被挂载到主节点树上。与[isAttached](#isattached12)均用于判断节点是否挂载到主节点树上，区别在于本接口在节点已调用[dispose](#dispose12)解除引用时会抛出错误码100026，开发者可根据是否需要节点dispose时的错误码校验（即抛出错误码100026）来选择使用本接口或[isAttached](#isattached12)接口。
+查询节点是否被挂载到主节点树上。与[isAttached()](#isattached12)均用于判断节点是否挂载到主节点树上，区别在于本接口在节点已调用[dispose()](#dispose12)解除引用时会抛出错误码100026，开发者可根据是否需要节点dispose时的错误码校验（即抛出错误码100026）来选择使用本接口或[isAttached()](#isattached12)接口。
 
 **原子化服务API：** 从API version 23开始，该接口支持在原子化服务中使用。
 
@@ -3703,7 +4354,64 @@ convertPositionToWindow(positionByLocal: Position): Position
 
 **示例：**
 
-请参考[局部与窗口坐标转换示例](#局部与窗口坐标转换示例)。
+该示例演示了如何通过FrameNode的[convertPositionToWindow()](#convertpositiontowindow23)和[convertPositionFromWindow()](#convertpositionfromwindow23)接口进行局部与窗口坐标转换。
+
+```ts
+import { Position } from '@kit.ArkUI';
+
+@Entry
+@Component
+struct ConvertPositionWithWindow {
+  private uiContext: UIContext = this.getUIContext();
+  @State message: string = 'Hello World';
+
+  build() {
+    Column() {
+      Text(this.message)
+        .id('testNodeA')
+        .fontSize($r('app.float.page_text_font_size')) // 请开发者替换为实际的资源文件
+        .fontWeight(FontWeight.Bold)
+      Button('运行convertPositionToWindow和convertPositionFromWindow测试')
+        .onClick(() => {
+          this.runBasicTest();
+        })
+        .margin(20)
+    }
+    .width('100%')
+    .height('100%')
+  }
+
+  private runBasicTest() {
+    // 等待UI渲染完成
+    if (!this.uiContext) {
+      return;
+    }
+    const nodeA = this.uiContext.getAttachedFrameNodeById('testNodeA');
+
+    if (!nodeA) {
+      console.info('无法获取测试节点');
+      return;
+    }
+
+    const testPoint: Position = { x: 10, y: 10 };
+    try {
+      const result: Position = nodeA.convertPositionToWindow(testPoint);
+      console.info(`相对于节点的(10, 10)坐标转换到相对于窗口的坐标为(${result.x}, ${result.y})`);
+    } catch (e) {
+      const exception = e as BusinessError<void>;
+      console.error(`convertPositionToWindow throw error! code: ${exception.code}, message: ${exception.message}`);
+    }
+
+    try {
+      const result: Position = nodeA.convertPositionFromWindow(testPoint);
+      console.info(`相对于窗口的(10, 10)坐标转换到相对于该节点的坐标为(${result.x}, ${result.y})`);
+    } catch (e) {
+      const exception = e as BusinessError<void>;
+      console.error(`convertPositionFromWindow throw error! code: ${exception.code}, message: ${exception.message}`);
+    }
+  }
+}
+```
 
 ### convertPositionFromWindow<sup>23+</sup>
 
@@ -3740,7 +4448,7 @@ convertPositionFromWindow(positionByWindow: Position): Position
 
 **示例：**
 
-请参考[局部与窗口坐标转换示例](#局部与窗口坐标转换示例)。
+请参考[convertPositionToWindow()](#convertpositiontowindow23)中的示例。
 
 ### createFrameNodes
 
@@ -3890,7 +4598,7 @@ struct Index {
 
 getFrameNodeByUniqueId(id: number): FrameNode | null
 
-以当前节点为根节点，查找并返回指定UniqueID（系统分配的节点唯一标识，该标识可通过[getUniqueId](#getuniqueid12)接口获取）的子节点。
+以当前节点为根节点，查找并返回指定UniqueID（系统分配的节点唯一标识，该标识可通过[getUniqueId()](#getuniqueid12)接口获取）的子节点。
 
 **起始版本：** 26.0.0
 
@@ -3995,7 +4703,45 @@ typeNode提供创建具体类型的FrameNode能力，可通过FrameNode的基础
 
 **示例：**
 
-请参考[自定义具体类型节点示例](#自定义具体类型节点示例)。
+以Text节点为例，创建Text类型节点。
+
+```ts
+import { NodeController, FrameNode, typeNode } from '@kit.ArkUI';
+
+// 继承NodeController实现自定义UI控制器
+class MyNodeController extends NodeController {
+  makeNode(uiContext: UIContext): FrameNode | null {
+    let node = new FrameNode(uiContext);
+    node.commonAttribute.width(100)
+      .height(50)
+      .borderColor(Color.Gray)
+      .borderWidth(1)
+      .margin({ left: 10 });
+    let col = typeNode.createNode(uiContext, 'Column');
+    col.initialize({ space: 5 })
+      .width('100%').height('100%').margin({ top: 5 });
+    node.appendChild(col);
+    let text = typeNode.createNode(uiContext, 'Text');
+    text.initialize('Hello').fontColor(Color.Blue).fontSize(14);
+    col.appendChild(text);
+    return node;
+  }
+}
+
+@Entry
+@Component
+struct FrameNodeTypeTest {
+  private myNodeController: MyNodeController = new MyNodeController();
+
+  build() {
+    Row() {
+      NodeContainer(this.myNodeController);
+    }
+  }
+}
+```
+
+![FrameNodeTextTest](figures/FrameNodeTextTest.png)
 
 ### Text<sup>12+</sup>
 
@@ -5401,7 +6147,7 @@ getEvent(node: FrameNode, nodeType: 'Scroll'): UIScrollEvent | undefined
 
 **示例：**
 
-完整示例请参考[滚动事件示例](#滚动事件示例)。
+完整示例请参考[示例7（使用UIGridEvent为FrameNode设置Grid滚动事件）](#示例7使用uigridevent为framenode设置grid滚动事件)。
 
 ### bindController('Scroll')<sup>15+</sup>
 
@@ -5434,10 +6180,45 @@ bindController(node: FrameNode, controller: Scroller, nodeType: 'Scroll'): void
 
 **示例：**
 
-<!--code_no_check-->
-
 ```ts
-typeNode.bindController(node, scroller, 'Scroll');
+import { NodeController, FrameNode, typeNode } from '@kit.ArkUI';
+
+// 继承NodeController实现自定义Scroll控制器
+class MyScrollController extends NodeController {
+  makeNode(uiContext: UIContext): FrameNode | null {
+    let root = new FrameNode(uiContext);
+    // 创建滚动控制器和Scroll节点
+    let scroller: Scroller = new Scroller();
+    let node = typeNode.createNode(uiContext, 'Scroll');
+    node.initialize().size({ width: '100%', height: '50%' });
+    // Scroll有且仅有一个子组件，这里添加Column及其Text子节点
+    let column = typeNode.createNode(uiContext, 'Column');
+    for (let i = 0; i < 20; i++) {
+      let text = typeNode.createNode(uiContext, 'Text');
+      text.initialize('ScrollItem' + i).width('100%').height(50).textAlign(TextAlign.Center);
+      column.appendChild(text);
+    }
+    node.appendChild(column);
+    // 将滚动控制器绑定到Scroll节点
+    typeNode.bindController(node, scroller, 'Scroll');
+    root.appendChild(node);
+    return root;
+  }
+}
+
+@Entry
+@Component
+struct FrameNodeTypeTest {
+  private myScrollController: MyScrollController = new MyScrollController();
+
+  build() {
+    Column({ space: 5 }) {
+      Text('ScrollSample')
+      NodeContainer(this.myScrollController);
+
+    }.width('100%')
+  }
+}
 ```
 
 ### RelativeContainer<sup>12+</sup>
@@ -6181,6 +6962,8 @@ class MyListController extends NodeController {
     // 在list下创建ListItemGroup节点
     let listItemGroupNode = typeNode.createNode(uiContext, 'ListItemGroup');
     listItemGroupNode.initialize({ space: 3 });
+    // 获取ListItemGroup属性并设置
+    typeNode.getAttribute(listItemGroupNode, 'ListItemGroup')?.backgroundColor(Color.Gray);
     listNode.appendChild(listItemGroupNode);
 
     // 在ListItemGroup中放入ListItem节点
@@ -6247,7 +7030,7 @@ getEvent(node: FrameNode, nodeType: 'List'): UIListEvent | undefined
 
 **示例：**
 
-完整示例请参考[滚动事件示例](#滚动事件示例)。
+完整示例请参考[示例7（使用UIGridEvent为FrameNode设置Grid滚动事件）](#示例7使用uigridevent为framenode设置grid滚动事件)。
 
 ### getAttribute('List')<sup>20+</sup>
 
@@ -6309,10 +7092,45 @@ bindController(node: FrameNode, controller: Scroller, nodeType: 'List'): void
 
 **示例：**
 
-<!--code_no_check-->
-
 ```ts
-typeNode.bindController(node, scroller, 'List');
+import { NodeController, FrameNode, typeNode } from '@kit.ArkUI';
+
+// 继承NodeController实现自定义List控制器
+class MyListBindController extends NodeController {
+  makeNode(uiContext: UIContext): FrameNode | null {
+    let root = new FrameNode(uiContext);
+    // 创建滚动控制器和List节点
+    let scroller: Scroller = new Scroller();
+    let node = typeNode.createNode(uiContext, 'List');
+    node.initialize().size({ width: '100%', height: '50%' });
+    // 添加ListItem子节点
+    for (let i = 0; i < 20; i++) {
+      let listItem = typeNode.createNode(uiContext, 'ListItem');
+      let text = typeNode.createNode(uiContext, 'Text');
+      text.initialize('ListItem' + i).width('100%').height(50).textAlign(TextAlign.Center);
+      listItem.appendChild(text);
+      node.appendChild(listItem);
+    }
+    // 将滚动控制器绑定到List节点
+    typeNode.bindController(node, scroller, 'List');
+    root.appendChild(node);
+    return root;
+  }
+}
+
+@Entry
+@Component
+struct FrameNodeTypeTest {
+  private myListBindController: MyListBindController = new MyListBindController();
+
+  build() {
+    Column({ space: 5 }) {
+      Text('ListSample')
+      NodeContainer(this.myListBindController);
+
+    }.width('100%')
+  }
+}
 ```
 
 ### ListItem<sup>12+</sup>
@@ -6815,11 +7633,7 @@ getAttribute(node: FrameNode, nodeType: 'ListItemGroup'): ListItemGroupAttribute
 
 **示例：**
 
-<!--code_no_check-->
-
-```ts
-typeNode.getAttribute(node, 'ListItemGroup');
-```
+参考[createNode('List')](#createnodelist12)示例。
 
 ### WaterFlow<sup>12+</sup>
 
@@ -6952,7 +7766,7 @@ getEvent(node: FrameNode, nodeType: 'WaterFlow'): UIWaterFlowEvent | undefined
 
 **示例：**
 
-完整示例请参考[滚动事件示例](#滚动事件示例)。
+完整示例请参考[示例7（使用UIGridEvent为FrameNode设置Grid滚动事件）](#示例7使用uigridevent为framenode设置grid滚动事件)。
 
 ### getAttribute('WaterFlow')<sup>20+</sup>
 
@@ -7014,10 +7828,45 @@ bindController(node: FrameNode, controller: Scroller, nodeType: 'WaterFlow'): vo
 
 **示例：** 
 
-<!--code_no_check-->
-
 ```ts
-typeNode.bindController(node, scroller, 'WaterFlow');
+import { NodeController, FrameNode, typeNode } from '@kit.ArkUI';
+
+// 继承NodeController实现自定义WaterFlow控制器
+class MyWaterFlowBindController extends NodeController {
+  makeNode(uiContext: UIContext): FrameNode | null {
+    let root = new FrameNode(uiContext);
+    // 创建滚动控制器和WaterFlow节点
+    let scroller: Scroller = new Scroller();
+    let node = typeNode.createNode(uiContext, 'WaterFlow');
+    node.initialize().size({ width: '100%', height: '50%' }).columnsTemplate('1fr 1fr');
+    // 添加FlowItem子节点
+    for (let i = 0; i < 20; i++) {
+      let flowItem = typeNode.createNode(uiContext, 'FlowItem');
+      let text = typeNode.createNode(uiContext, 'Text');
+      text.initialize('FlowItem' + i).width('50%').height(100).textAlign(TextAlign.Center);
+      flowItem.appendChild(text);
+      node.appendChild(flowItem);
+    }
+    // 将滚动控制器绑定到WaterFlow节点
+    typeNode.bindController(node, scroller, 'WaterFlow');
+    root.appendChild(node);
+    return root;
+  }
+}
+
+@Entry
+@Component
+struct FrameNodeTypeTest {
+  private myWaterFlowBindController: MyWaterFlowBindController = new MyWaterFlowBindController();
+
+  build() {
+    Column({ space: 5 }) {
+      Text('WaterFlowSample')
+      NodeContainer(this.myWaterFlowBindController);
+
+    }.width('100%')
+  }
+}
 ```
 
 ### FlowItem<sup>12+</sup>
@@ -7567,7 +8416,7 @@ getEvent(node: FrameNode, nodeType: 'Grid'): UIGridEvent | undefined
 
 **示例：** 
 
-完整示例请参考[滚动事件示例](#滚动事件示例)。
+完整示例请参考[示例7（使用UIGridEvent为FrameNode设置Grid滚动事件）](#示例7使用uigridevent为framenode设置grid滚动事件)。
 
 ### getAttribute('Grid')<sup>20+</sup>
 
@@ -7629,10 +8478,45 @@ bindController(node: FrameNode, controller: Scroller, nodeType: 'Grid'): void
 
 **示例：** 
 
-<!--code_no_check-->
-
 ```ts
-typeNode.bindController(node, scroller, 'Grid');
+import { NodeController, FrameNode, typeNode } from '@kit.ArkUI';
+
+// 继承NodeController实现自定义Grid控制器
+class MyGridBindController extends NodeController {
+  makeNode(uiContext: UIContext): FrameNode | null {
+    let root = new FrameNode(uiContext);
+    // 创建滚动控制器和Grid节点
+    let scroller: Scroller = new Scroller();
+    let node = typeNode.createNode(uiContext, 'Grid');
+    node.initialize().size({ width: '100%', height: '50%' }).columnsTemplate('1fr 1fr 1fr');
+    // 添加GridItem子节点
+    for (let i = 0; i < 20; i++) {
+      let gridItem = typeNode.createNode(uiContext, 'GridItem');
+      let text = typeNode.createNode(uiContext, 'Text');
+      text.initialize('GridItem' + i).width('100%').height(50).textAlign(TextAlign.Center);
+      gridItem.appendChild(text);
+      node.appendChild(gridItem);
+    }
+    // 将滚动控制器绑定到Grid节点
+    typeNode.bindController(node, scroller, 'Grid');
+    root.appendChild(node);
+    return root;
+  }
+}
+
+@Entry
+@Component
+struct FrameNodeTypeTest {
+  private myGridBindController: MyGridBindController = new MyGridBindController();
+
+  build() {
+    Column({ space: 5 }) {
+      Text('GridSample')
+      NodeContainer(this.myGridBindController);
+
+    }.width('100%')
+  }
+}
 ```
 
 ### GridItem<sup>14+</sup>
@@ -9018,7 +9902,7 @@ NodeAdapter提供FrameNode的数据懒加载能力，通过[LazyForEach](./arkui
 
 **示例：**
 
-请参考[NodeAdapter使用示例](#nodeadapter使用示例)。
+请参考[示例5（使用NodeAdapter管理FrameNode节点）](#示例5使用nodeadapter管理framenode节点)。
 
 ### constructor<sup>12+</sup>
 
@@ -9082,7 +9966,7 @@ get totalNodeCount(): number
 
 reloadAllItems(): void
 
-重新加载全部数据操作。实际调用了LazyForEach中的[onDataReloaded](./arkui-ts/ts-rendering-control-lazyforeach.md#ondatareloaded)接口通知组件重新加载所有数据。
+重新加载全部数据操作。实际调用了LazyForEach中的[onDataReloaded()](./arkui-ts/ts-rendering-control-lazyforeach.md#ondatareloaded)接口通知组件重新加载所有数据。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -9192,9 +10076,9 @@ FrameNode绑定NodeAdapter时回调。
 
 > **说明：**
 >
-> 在API版本26.0.0之前，该回调在宿主节点挂载到主树时触发。如果通过动态赋值方式设置该回调，开发者可以在调用[attachNodeAdapter](#attachnodeadapter12)后、宿主节点挂载到主树前完成设置，并在宿主节点挂载到主树时收到该回调。
+> 在API版本26.0.0之前，该回调在宿主节点挂载到主树时触发。如果通过动态赋值方式设置该回调，开发者可以在调用[attachNodeAdapter()](#attachnodeadapter12)后、宿主节点挂载到主树前完成设置，并在宿主节点挂载到主树时收到该回调。
 >
-> 从API版本26.0.0开始，该回调会在NodeAdapter绑定到宿主节点时立即触发，而不是在宿主节点挂载到主节点树时触发。此时宿主节点可能尚未挂载到主节点树。如果回调逻辑依赖节点已挂载（例如访问布局信息或执行动画），建议在该回调中注册[onAppear](./arkui-ts/ts-universal-events-show-hide.md#onappear)，并将相关逻辑放入onAppear中执行。如果通过动态赋值方式设置该回调，请在调用[attachNodeAdapter](#attachnodeadapter12)前完成设置，否则回调可能无法触发。
+> 从API版本26.0.0开始，该回调会在NodeAdapter绑定到宿主节点时立即触发，而不是在宿主节点挂载到主节点树时触发。此时宿主节点可能尚未挂载到主节点树。如果回调逻辑依赖节点已挂载（例如访问布局信息或执行动画），建议在该回调中注册[onAppear()](./arkui-ts/ts-universal-events-show-hide.md#onappear)，并将相关逻辑放入onAppear中执行。如果通过动态赋值方式设置该回调，请在调用[attachNodeAdapter()](#attachnodeadapter12)前完成设置，否则回调可能无法触发。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -9373,55 +10257,130 @@ isDisposed(): boolean
 
 **示例：**
 
-请参考[检验NodeAdapter是否有效示例](#检验nodeadapter是否有效示例)。
-
-## 自定义具体类型节点示例
-
-以Text节点为例，创建Text类型节点。
+该示例演示了[NodeAdapter](#nodeadapter12)释放节点前后分别使用[isDisposed()](#isdisposed20-1)接口验证节点的状态，释放节点前节点调用isDisposed接口返回false，释放节点后节点调用isDisposed接口返回true。
 
 ```ts
-import { NodeController, FrameNode, typeNode } from '@kit.ArkUI';
+import { FrameNode, NodeController, NodeAdapter, typeNode } from '@kit.ArkUI';
 
-// 继承NodeController实现自定义UI控制器
-class MyNodeController extends NodeController {
+// 自定义NodeAdapter管理数据
+class MyNodeAdapter extends NodeAdapter {
+  uiContext: UIContext
+  cachePool: Array<FrameNode> = new Array();
+  changed: boolean = false
+  reloadTimes: number = 0;
+  data: Array<string> = new Array();
+  hostNode?: FrameNode
+
+  constructor(uiContext: UIContext, count: number) {
+    super();
+    this.uiContext = uiContext;
+    this.totalNodeCount = count;
+    this.loadData();
+  }
+
+  loadData(): void {
+    for (let i = 0; i < this.totalNodeCount; i++) {
+      this.data[i] = 'Adapter ListItem ' + i + ' r:' + this.reloadTimes;
+    }
+  }
+
+  onCreateChild(index: number): FrameNode {
+    console.info(`UINodeAdapter onCreateChild:${index}`);
+    if (this.cachePool.length > 0) {
+      let cacheNode = this.cachePool.pop();
+      if (cacheNode !== undefined) {
+        console.info(`UINodeAdapter onCreateChild reused id:${cacheNode.getUniqueId()}`);
+        let text = cacheNode?.getFirstChild();
+        let textNode = text as typeNode.Text;
+        textNode?.initialize(this.data[index]).fontSize(20);
+        return cacheNode;
+      }
+    }
+    console.info('UINodeAdapter onCreateChild createNew');
+    let itemNode = typeNode.createNode(this.uiContext, 'ListItem');
+    let textNode = typeNode.createNode(this.uiContext, 'Text');
+    textNode.initialize(this.data[index]).fontSize(20);
+    itemNode.appendChild(textNode);
+    return itemNode;
+  }
+}
+
+// 继承NodeController实现自定义NodeAdapter控制器
+class MyNodeAdapterController extends NodeController {
+  rootNode: FrameNode | null = null;
+  nodeAdapter: MyNodeAdapter | null = null;
+
   makeNode(uiContext: UIContext): FrameNode | null {
-    let node = new FrameNode(uiContext);
-    node.commonAttribute.width(100)
-      .height(50)
-      .borderColor(Color.Gray)
-      .borderWidth(1)
-      .margin({ left: 10 });
-    let col = typeNode.createNode(uiContext, 'Column');
-    col.initialize({ space: 5 })
-      .width('100%').height('100%').margin({ top: 5 });
-    node.appendChild(col);
-    let text = typeNode.createNode(uiContext, 'Text');
-    text.initialize('Hello').fontColor(Color.Blue).fontSize(14);
-    col.appendChild(text);
-    return node;
+    this.rootNode = new FrameNode(uiContext);
+    let listNode = typeNode.createNode(uiContext, 'List');
+    listNode.initialize({ space: 3 }).borderColor(Color.Black);
+    this.rootNode.appendChild(listNode);
+    this.nodeAdapter = new MyNodeAdapter(uiContext, 20);
+    NodeAdapter.attachNodeAdapter(this.nodeAdapter, listNode);
+    return this.rootNode;
+  }
+
+  dispose() {
+    if (this.nodeAdapter !== null) {
+      this.nodeAdapter.dispose();
+    }
+  }
+
+  isDisposed(): string {
+    if (this.nodeAdapter !== null) {
+      if (this.nodeAdapter.isDisposed()) {
+        return 'nodeAdapter isDisposed is true';
+      } else {
+        return 'nodeAdapter isDisposed is false';
+      }
+    }
+    return 'nodeAdapter is null';
   }
 }
 
 @Entry
 @Component
-struct FrameNodeTypeTest {
-  private myNodeController: MyNodeController = new MyNodeController();
+struct ListNodeTest {
+  @State text: string = ''
+  adapterController: MyNodeAdapterController = new MyNodeAdapterController();
 
   build() {
-    Row() {
-      NodeContainer(this.myNodeController);
+    Column() {
+      Text('ListNode Adapter');
+      NodeContainer(this.adapterController)
+        .width(300).height(300)
+        .borderWidth(1).borderColor(Color.Black);
+      Button('NodeAdapter dispose')
+        .onClick(() => {
+          this.adapterController.dispose();
+          this.text = '';
+        })
+        .width(200)
+        .height(50)
+        .margin({ top: 10, bottom: 10 })
+      Button('NodeAdapter isDisposed')
+        .onClick(() => {
+          this.text = this.adapterController.isDisposed();
+        })
+        .width(200)
+        .height(50)
+      Text(this.text)
+        .fontSize(25)
     }
+    .width('100%')
   }
 }
 ```
 
-![FrameNodeTextTest](figures/FrameNodeTextTest.png)
+![](figures/NodeAdapter_isDisposed.gif)
 
-## 节点操作示例
+## 示例
 
-该示例通过[dispatchInputEvent](#dispatchinputevent)接口向子节点派发触摸事件，通过[dispatchKeyEvent](#dispatchkeyevent)接口向子节点派发按键事件。
+### 示例1（使用FrameNode操作节点树并派发输入事件）
 
-从API版本26.1.0开始，新增[dispatchInputEvent](#dispatchinputevent)、[dispatchKeyEvent](#dispatchkeyevent)接口。
+该示例演示了如何通过FrameNode进行节点树操作、节点属性和位置信息查询，并通过[dispatchInputEvent()](#dispatchinputevent)接口向子节点派发触摸事件，通过[dispatchKeyEvent()](#dispatchkeyevent)接口向子节点派发按键事件。
+
+从API版本26.1.0开始，新增[dispatchInputEvent()](#dispatchinputevent)、[dispatchKeyEvent()](#dispatchkeyevent)接口。
 
 ```ts
 import { NodeController, FrameNode, UIContext, typeNode } from '@kit.ArkUI';
@@ -9983,7 +10942,9 @@ struct Index {
 }
 ```
 
-## LazyForEach场景节点操作示例
+### 示例2（LazyForEach场景下获取FrameNode子节点）
+
+该示例演示了在LazyForEach场景下，通过FrameNode的[getChild()](#getchild15)接口（配合ExpandMode.EXPAND、ExpandMode.NOT_EXPAND和ExpandMode.LAZY_EXPAND）、[getFirstChildIndexWithoutExpand()](#getfirstchildindexwithoutexpand15)和[getLastChildIndexWithoutExpand()](#getlastchildindexwithoutexpand15)接口获取子节点及子节点索引。
 
 ```ts
 import { NodeController, FrameNode, UIContext, BuilderNode, ExpandMode, LengthUnit } from '@kit.ArkUI';
@@ -10245,136 +11206,9 @@ struct Index {
 }
 ```
 
-## 基础事件示例
-```ts
-import { NodeController, FrameNode } from '@kit.ArkUI';
+### 示例3（LazyForEach场景下监听FrameNode节点可见性）
 
-// 继承NodeController实现自定义UI控制器
-class MyNodeController extends NodeController {
-  public rootNode: FrameNode | null = null;
-
-  makeNode(uiContext: UIContext): FrameNode | null {
-    this.rootNode = new FrameNode(uiContext);
-    this.rootNode.commonAttribute.width(100)
-      .height(100)
-      .backgroundColor(Color.Pink);
-    this.addCommonEvent(this.rootNode);
-    return this.rootNode;
-  }
-
-  // 为FrameNode绑定交互事件
-  addCommonEvent(frameNode: FrameNode) {
-
-    // 悬浮事件
-    frameNode.commonEvent.setOnHover(((isHover: boolean, event: HoverEvent): void => {
-      console.info(`isHover FrameNode: ${isHover}`);
-      console.info(`isHover FrameNode: ${JSON.stringify(event)}`);
-      event.stopPropagation();
-    }))
-
-    // 点击事件
-    frameNode.commonEvent.setOnClick((event: ClickEvent) => {
-      console.info(`Click FrameNode: ${JSON.stringify(event)}`)
-    })
-
-    // 触摸事件
-    frameNode.commonEvent.setOnTouch((event: TouchEvent) => {
-      console.info(`touch FrameNode: ${JSON.stringify(event)}`)
-    })
-
-    // 显示事件
-    frameNode.commonEvent.setOnAppear(() => {
-      console.info(`on Appear FrameNode`)
-    })
-
-    // 消失事件
-    frameNode.commonEvent.setOnDisappear(() => {
-      console.info(`onDisAppear FrameNode`)
-    })
-
-    // 获焦事件
-    frameNode.commonEvent.setOnFocus(() => {
-      console.info(`onFocus FrameNode`)
-    })
-
-    // 失焦事件
-    frameNode.commonEvent.setOnBlur(() => {
-      console.info(`onBlur FrameNode`)
-    })
-
-    // 键盘事件
-    frameNode.commonEvent.setOnKeyEvent((event: KeyEvent) => {
-      console.info(`Key FrameNode: ${JSON.stringify(event)}`)
-    })
-
-    // 鼠标事件
-    frameNode.commonEvent.setOnMouse((event: MouseEvent) => {
-      console.info(`Mouse FrameNode: ${JSON.stringify(event)}`)
-    })
-
-    // 组件区域变化事件
-    frameNode.commonEvent.setOnSizeChange((oldValue: SizeOptions, newValue: SizeOptions) => {
-      console.info(`onSizeChange FrameNode: oldValue is ${JSON.stringify(oldValue)} value is ${JSON.stringify(newValue)}`)
-    })
-  }
-}
-
-@Entry
-@Component
-struct Index {
-  private myNodeController: MyNodeController = new MyNodeController();
-
-  build() {
-    Column() {
-      Button('add CommonEvent to Text')
-        .onClick(() => {
-          this.myNodeController!.addCommonEvent(this.myNodeController!.rootNode!.getParent()!.getPreviousSibling()!)
-        })
-      Text('this is a Text')
-        .fontSize(16)
-        .borderWidth(1)
-        .onHover(((isHover: boolean, event: HoverEvent): void => {
-          console.info(`isHover Text: ${isHover}`);
-          console.info(`isHover Text: ${JSON.stringify(event)}`);
-          event.stopPropagation();  // 阻止事件冒泡
-        }))
-        .onClick((event: ClickEvent) => {
-          console.info(`Click Text    : ${JSON.stringify(event)}`)
-        })
-        .onTouch((event: TouchEvent) => {
-          console.info(`touch Text    : ${JSON.stringify(event)}`)
-        })
-        .onAppear(() => {
-          console.info(`on Appear Text`)
-        })
-        .onDisAppear(() => {
-          console.info(`onDisAppear Text`)
-        })
-        .onFocus(() => {
-          console.info(`onFocus Text`)
-        })
-        .onBlur(() => {
-          console.info(`onBlur Text`)
-        })
-        .onKeyEvent((event: KeyEvent) => {
-          console.info(`Key Text    : ${JSON.stringify(event)}`)
-        })
-        .onMouse((event: MouseEvent) => {
-          console.info(`Mouse Text : ${JSON.stringify(event)}`)
-        })
-        .onSizeChange((oldValue: SizeOptions, newValue: SizeOptions) => {
-          console.info(`onSizeChange Text: oldValue is ${JSON.stringify(oldValue)} value is ${JSON.stringify(newValue)}`)
-        })
-      NodeContainer(this.myNodeController)
-        .borderWidth(1)
-        .width(300)
-        .height(100)
-    }.width('100%')
-  }
-}
-```
-
-## LazyForEach场景基础事件使用示例
+该示例演示了在LazyForEach场景下，通过FrameNode的commonEvent对象监听节点可见区域变化和节点显示事件，并结合getFrameNodeByUniqueId()和[getParent()](#getparent12)接口维护埋点节点的父子关系。
 
 <!--code_no_check-->
 
@@ -10701,75 +11535,10 @@ export class TrackManager {
   }
 }
 ```
-## 手势事件示例
-```ts
-import { NodeController, FrameNode } from '@kit.ArkUI';
 
-// 继承NodeController实现自定义UI控制器
-class MyNodeController extends NodeController {
-  public rootNode: FrameNode | null = null;
+### 示例4（自定义FrameNode的测量布局与绘制）
 
-  makeNode(uiContext: UIContext): FrameNode | null {
-    this.rootNode = new FrameNode(uiContext);
-    this.rootNode.commonAttribute
-      .overlay('This is a FrameNode')
-      .backgroundColor(Color.Pink)
-      .width('100%')
-      .height('100%');
-    this.addGestureEvent(this.rootNode);
-    return this.rootNode;
-  }
-
-  addGestureEvent(frameNode: FrameNode) {
-    frameNode.gestureEvent.addGesture(new PanGestureHandler()
-        .onActionStart((event: GestureEvent) => {
-            console.info(`Pan start: ${JSON.stringify(event)}`);
-        })
-        .onActionUpdate((event: GestureEvent) => {
-            console.info(`Pan update: ${JSON.stringify(event)}`);
-        })
-        .onActionEnd((event: GestureEvent) => {
-            console.info(`Pan end: ${JSON.stringify(event)}`);
-        })
-        .onActionCancel(() => {
-            console.info('Pan cancel');
-        })
-    )
-    frameNode.gestureEvent.addGesture(new LongPressGestureHandler()
-        .onAction((event: GestureEvent) => {
-            console.info(`Long press action: ${JSON.stringify(event)}`);
-        })
-        .onActionEnd((event: GestureEvent) => {
-            console.info(`Long press action end: ${JSON.stringify(event)}`);
-        })
-        .onActionCancel(() => {
-            console.info('Long press cancel');
-        })
-    )
-    frameNode.gestureEvent.addGesture(new TapGestureHandler()
-        .onAction((event: GestureEvent) => {
-            console.info(`Tap action: ${JSON.stringify(event)}`);
-        })
-    )
-  }
-}
-
-@Entry
-@Component
-struct Index {
-  private myNodeController: MyNodeController = new MyNodeController();
-
-  build() {
-    Column() {
-      NodeContainer(this.myNodeController)
-        .borderWidth(1)
-        .width(300)
-        .height(300)
-    }.width('100%')
-  }
-}
-```
-## 节点自定义示例
+该示例演示了如何自定义FrameNode并重写[onMeasure()](#onmeasure12)、[onLayout()](#onlayout12)和[onDraw()](#ondraw12)方法，实现节点的自定义测量、布局和绘制。
 
 ```ts
 import { UIContext, DrawContext, FrameNode, NodeController, LayoutConstraint, Size, Position } from '@kit.ArkUI';
@@ -10895,7 +11664,10 @@ struct Index {
   }
 }
 ```
-## NodeAdapter使用示例
+
+### 示例5（使用NodeAdapter管理FrameNode节点）
+
+该示例演示了如何通过NodeAdapter管理FrameNode节点，实现节点的按需创建、复用、更新和销毁。
 
 ```ts
 import { FrameNode, NodeController, NodeAdapter, typeNode } from '@kit.ArkUI';
@@ -11094,235 +11866,9 @@ struct ListNodeTest {
 
 ```
 
-## 节点复用回收使用示例
+### 示例6（使用FrameNode创建与取消动画）
 
-```ts
-import { NodeController, BuilderNode, FrameNode, UIContext } from '@kit.ArkUI';
-
-class Params {
-  text: string = 'this is a text'
-}
-
-@Builder
-function buttonBuilder(params: Params) {
-  Column() {
-    Button(params.text)
-      .fontSize(20)
-      .borderRadius(8)
-      .borderWidth(2)
-      .backgroundColor(Color.Grey)
-  }
-}
-
-// 继承NodeController实现自定义UI控制器
-class MyNodeController extends NodeController {
-  private buttonNode: BuilderNode<[Params]> | null = null;
-  private rootNode: FrameNode | null = null;
-  private wrapBuilder: WrappedBuilder<[Params]> = wrapBuilder(buttonBuilder);
-
-  makeNode(uiContext: UIContext): FrameNode {
-    if (this.rootNode == null) {
-      this.rootNode = new FrameNode(uiContext);
-      this.buttonNode = new BuilderNode(uiContext);
-      this.buttonNode.build(this.wrapBuilder, { text: 'This is a Button' });
-      this.rootNode.appendChild(this.buttonNode.getFrameNode());
-    }
-    return this.rootNode;
-  }
-
-  onAttach(): void {
-    console.info('myButton on attach');
-  }
-
-  onDetach(): void {
-    console.info('myButton on detach');
-  }
-
-  // onBind时，子节点已经重新上树，此时调用reuse，保证子组件能重新被复用
-  onBind(containerId: number): void {
-    // 该方法触发子组件复用，全局复用场景下，复用FrameNode后端资源
-    this.rootNode?.reuse();
-    console.info('myButton reuse');
-  }
-
-  // onUnbind时，子节点已经完全下树，此时调用recycle，保证子组件能完全被回收
-  onUnbind(containerId: number): void {
-    // 该方法触发子组件的回收，全局复用场景下，回收FrameNode后端资源用于重新利用
-    this.rootNode?.recycle();
-    console.info('myButton recycle');
-  }
-
-  getButtonNode(): BuilderNode<[Params]> | null {
-    return this.buttonNode;
-  }
-
-  getFrameNode(): FrameNode | null {
-    return this.rootNode;
-  }
-}
-
-@Entry
-@Component
-struct Index {
-  @State buttonShow: boolean = true
-  @State buttonIndex: number = 0
-  public buttonController: MyNodeController = new MyNodeController();
-  private buttonNull: null = null;
-  private buttonControllerArray: Array<MyNodeController | null> = [this.buttonController, this.buttonNull]
-
-  build() {
-    Column() {
-      Row() {
-        Button('Bind/Unbind')
-          .onClick(() => {
-            this.buttonIndex++;
-          }).margin(5)
-        Button('onAttach/onDetach')
-          .onClick(() => {
-            this.buttonShow = !this.buttonShow
-          }).margin(5)
-      }
-
-      if (this.buttonShow) {
-        NodeContainer(this.buttonControllerArray[this.buttonIndex % this.buttonControllerArray.length])
-      }
-    }
-    .padding({ left: 35, right: 35 })
-    .width('100%')
-    .height('100%')
-  }
-}
-
-```
-
-## 组件设置和删除多态样式状态示例
-
-从API版本26.0.0开始，[UIState](#uistate20)新增HOVERED枚举。
-
-```ts
-import { NodeController, FrameNode, typeNode, UIState } from '@kit.ArkUI';
-
-// 继承NodeController实现自定义UI控制器
-class MyNodeController extends NodeController {
-  private isEnable: boolean = true;
-  private theStatesToBeSupported =
-    UIState.NORMAL | UIState.PRESSED | UIState.FOCUSED | UIState.DISABLED | UIState.SELECTED | UIState.HOVERED;
-
-  makeNode(uiContext: UIContext): FrameNode | null {
-    // 创建并组织节点关系
-    let node = new FrameNode(uiContext);
-    node.commonAttribute.width('100%')
-      .height('100%')
-      .borderColor(Color.Gray)
-      .borderWidth(1)
-      .margin({ left: 10 })
-
-    let column = typeNode.createNode(uiContext, 'Column');
-    column.initialize({ space: 20 })
-      .width('100%')
-      .height('100%')
-    node.appendChild(column);
-
-    let styleText = typeNode.createNode(uiContext, 'Text');
-    styleText.initialize('StyleTarget')
-      .width('50%')
-      .height('5%')
-      .margin({ top: 5, bottom: 5 })
-      .fontSize(14)
-      .fontColor(Color.White)
-      .textAlign(TextAlign.Center)
-      .backgroundColor(Color.Green)
-      .borderWidth(2)
-      .borderColor(Color.Black)
-      .focusable(true)
-
-    // 为Text组件添加多态样式处理能力
-    styleText.addSupportedUIStates(this.theStatesToBeSupported, (node: FrameNode, currentState: number) => {
-      if (currentState == UIState.NORMAL) { // 判断是否normal要使用等于
-        // normal状态，刷新普通状态的UI效果
-        console.info('Callback UIState.NORMAL')
-        node.commonAttribute.backgroundColor(Color.Green)
-        node.commonAttribute.borderWidth(2)
-        node.commonAttribute.borderColor(Color.Black)
-      }
-      if ((currentState & UIState.HOVERED) == UIState.HOVERED) {
-        // hovered状态，刷新悬浮状态的UI效果
-        console.info('Callback UIState.HOVERED')
-        node.commonAttribute.backgroundColor(Color.Blue)
-      }
-      if ((currentState & UIState.PRESSED) == UIState.PRESSED) {
-        // pressed状态，刷新按压状态的UI效果
-        console.info('Callback UIState.PRESSED')
-        node.commonAttribute.backgroundColor(Color.Brown)
-      }
-      if ((currentState & UIState.FOCUSED) == UIState.FOCUSED) {
-        // focused状态，刷新获焦状态的UI效果
-        console.info('Callback UIState.FOCUSED')
-        node.commonAttribute.borderWidth(5)
-        node.commonAttribute.borderColor(Color.Yellow)
-      }
-      if ((currentState & UIState.DISABLED) == UIState.DISABLED) {
-        // disabled状态，刷新禁用状态的UI效果
-        console.info('Callback UIState.DISABLED')
-        node.commonAttribute.backgroundColor(Color.Gray)
-        node.commonAttribute.borderWidth(0)
-      }
-      if ((currentState & UIState.SELECTED) == UIState.SELECTED) {
-        // selected状态，刷新选中状态的UI效果
-        console.info('Callback UIState.SELECTED')
-        node.commonAttribute.backgroundColor(Color.Pink)
-      }
-    }, false)
-
-    column.appendChild(styleText);
-
-    // 为Text组件删除多态样式处理能力
-    let buttonRemove = typeNode.createNode(uiContext, 'Button');
-    buttonRemove.initialize('RemoveUIStatus')
-      .width('50%')
-      .height('5%')
-      .fontSize(14)
-      .margin({ top: 5, bottom: 5 })
-      .onClick(() => {
-        styleText.removeSupportedUIStates(this.theStatesToBeSupported);
-      });
-    column.appendChild(buttonRemove);
-
-    // 改变多态样式目标节点的使能状态
-    let buttonEnable = typeNode.createNode(uiContext, 'Button');
-    buttonEnable.initialize('DisableText')
-      .width('50%')
-      .height('5%')
-      .fontSize(14)
-      .margin({ top: 5, bottom: 5 })
-      .onClick(() => {
-        this.isEnable = !this.isEnable;
-        buttonEnable.initialize(this.isEnable ? 'DisableText' : 'EnableText');
-        styleText.attribute.enabled(this.isEnable)
-      });
-    column.appendChild(buttonEnable);
-    return node;
-  }
-}
-
-@Entry
-@Component
-struct FrameNodeTypeTest {
-  private myNodeController: MyNodeController = new MyNodeController();
-
-  build() {
-    Row() {
-      NodeContainer(this.myNodeController);
-    }
-  }
-}
-```
-
-![frameNode_stateStyles](./figures/frameNode_stateStyles.gif)
-
-## 动画创建与取消示例
-
-该示例说明在FrameNode上[createAnimation](#createanimation20)、[cancelAnimations](#cancelanimations20)、[getNodePropertyValue](#getnodepropertyvalue20)接口的用法。
+该示例演示了如何通过FrameNode的[createAnimation()](#createanimation20)、[cancelAnimations()](#cancelanimations20)和[getNodePropertyValue()](#getnodepropertyvalue20)接口创建、取消和继续动画。
 
 ``` ts
 import { FrameNode, NodeController, UIContext } from '@kit.ArkUI';
@@ -11423,7 +11969,9 @@ struct CreateAnimationExample {
 
 ![cancelAnimation](./figures/frameNode_cancelAnimation.gif)
 
-## 滚动事件示例
+### 示例7（使用UIGridEvent为FrameNode设置Grid滚动事件）
+
+该示例演示了如何通过`typeNode`的[getEvent('Grid')](#geteventgrid19)获取Grid节点的[UIGridEvent](./arkui-ts/ts-container-grid.md#uigridevent19)，并为该Grid节点的FrameNode设置滚动事件回调。
 
 ```ts
 import { NodeController, FrameNode, typeNode } from '@kit.ArkUI';
@@ -11514,432 +12062,3 @@ struct Index {
 }
 ```
 
-## 检验FrameNode是否有效示例
-
-该示例演示了FrameNode释放节点前后分别使用[isDisposed](#isdisposed20)接口验证节点的状态，释放节点前节点调用isDisposed接口返回false，释放节点后节点调用isDisposed接口返回true。
-
-```ts
-import { NodeController, FrameNode, BuilderNode } from '@kit.ArkUI';
-
-@Component
-struct TestComponent {
-  build() {
-    Column() {
-      Text('This is a BuilderNode.')
-        .fontSize(25)
-        .fontWeight(FontWeight.Bold)
-    }
-    .width('100%')
-    .height(30)
-    .backgroundColor(Color.Gray)
-  }
-
-  aboutToAppear() {
-    console.info('aboutToAppear');
-  }
-
-  aboutToDisappear() {
-    console.info('aboutToDisappear');
-  }
-}
-
-@Builder
-function buildComponent() {
-  TestComponent()
-}
-
-// 继承NodeController实现自定义UI控制器
-class MyNodeController extends NodeController {
-  private rootNode: FrameNode | null = null;
-  private builderNode: BuilderNode<[]> | null = null;
-
-  makeNode(uiContext: UIContext): FrameNode | null {
-    this.rootNode = new FrameNode(uiContext);
-    this.builderNode = new BuilderNode(uiContext, { selfIdealSize: { width: 200, height: 100 } });
-    this.builderNode.build(new WrappedBuilder(buildComponent));
-
-    const rootRenderNode = this.rootNode.getRenderNode();
-    if (rootRenderNode !== null) {
-      rootRenderNode.size = { width: 300, height: 300 };
-      rootRenderNode.backgroundColor = 0xffd5d5d5;
-      rootRenderNode.appendChild(this.builderNode!.getFrameNode()!.getRenderNode());
-    }
-
-    return this.rootNode;
-  }
-
-  disposeFrameNode() {
-    if (this.rootNode !== null && this.builderNode !== null) {
-      this.rootNode.removeChild(this.builderNode.getFrameNode());
-      this.builderNode.dispose();
-
-      this.rootNode.dispose();
-    }
-  }
-
-  isDisposed(): string {
-    if (this.rootNode !== null) {
-      if (this.rootNode.isDisposed()) {
-        return 'frameNode isDisposed is true';
-      } else {
-        return 'frameNode isDisposed is false';
-      }
-    }
-    return 'frameNode is null';
-  }
-
-  removeBuilderNode() {
-    const rootRenderNode = this.rootNode!.getRenderNode();
-    if (rootRenderNode !== null && this.builderNode !== null && this.builderNode.getFrameNode() !== null) {
-      rootRenderNode.removeChild(this.builderNode!.getFrameNode()!.getRenderNode());
-    }
-  }
-}
-
-@Entry
-@Component
-struct Index {
-  @State text: string = ''
-  private myNodeController: MyNodeController = new MyNodeController();
-
-  build() {
-    Column({ space: 4 }) {
-      NodeContainer(this.myNodeController)
-      Button('FrameNode dispose')
-        .onClick(() => {
-          this.myNodeController.disposeFrameNode();
-          this.text = '';
-        })
-        .width(200)
-        .height(50)
-      Button('FrameNode isDisposed')
-        .onClick(() => {
-          this.text = this.myNodeController.isDisposed();
-        })
-        .width(200)
-        .height(50)
-      Text(this.text)
-        .fontSize(25)
-    }
-    .width('100%')
-    .height('100%')
-  }
-}
-```
-
-![](figures/framenode_isDisposed.gif)
-
-## 检验NodeAdapter是否有效示例
-
-该示例演示了[NodeAdapter](#nodeadapter12)释放节点前后分别使用[isDisposed](#isdisposed20)接口验证节点的状态，释放节点前节点调用isDisposed接口返回false，释放节点后节点调用isDisposed接口返回true。
-
-```ts
-import { FrameNode, NodeController, NodeAdapter, typeNode } from '@kit.ArkUI';
-
-// 自定义NodeAdapter管理数据
-class MyNodeAdapter extends NodeAdapter {
-  uiContext: UIContext
-  cachePool: Array<FrameNode> = new Array();
-  changed: boolean = false
-  reloadTimes: number = 0;
-  data: Array<string> = new Array();
-  hostNode?: FrameNode
-
-  constructor(uiContext: UIContext, count: number) {
-    super();
-    this.uiContext = uiContext;
-    this.totalNodeCount = count;
-    this.loadData();
-  }
-
-  loadData(): void {
-    for (let i = 0; i < this.totalNodeCount; i++) {
-      this.data[i] = 'Adapter ListItem ' + i + ' r:' + this.reloadTimes;
-    }
-  }
-
-  onCreateChild(index: number): FrameNode {
-    console.info(`UINodeAdapter onCreateChild:${index}`);
-    if (this.cachePool.length > 0) {
-      let cacheNode = this.cachePool.pop();
-      if (cacheNode !== undefined) {
-        console.info(`UINodeAdapter onCreateChild reused id:${cacheNode.getUniqueId()}`);
-        let text = cacheNode?.getFirstChild();
-        let textNode = text as typeNode.Text;
-        textNode?.initialize(this.data[index]).fontSize(20);
-        return cacheNode;
-      }
-    }
-    console.info('UINodeAdapter onCreateChild createNew');
-    let itemNode = typeNode.createNode(this.uiContext, 'ListItem');
-    let textNode = typeNode.createNode(this.uiContext, 'Text');
-    textNode.initialize(this.data[index]).fontSize(20);
-    itemNode.appendChild(textNode);
-    return itemNode;
-  }
-}
-
-// 继承NodeController实现自定义NodeAdapter控制器
-class MyNodeAdapterController extends NodeController {
-  rootNode: FrameNode | null = null;
-  nodeAdapter: MyNodeAdapter | null = null;
-
-  makeNode(uiContext: UIContext): FrameNode | null {
-    this.rootNode = new FrameNode(uiContext);
-    let listNode = typeNode.createNode(uiContext, 'List');
-    listNode.initialize({ space: 3 }).borderColor(Color.Black);
-    this.rootNode.appendChild(listNode);
-    this.nodeAdapter = new MyNodeAdapter(uiContext, 20);
-    NodeAdapter.attachNodeAdapter(this.nodeAdapter, listNode);
-    return this.rootNode;
-  }
-
-  dispose() {
-    if (this.nodeAdapter !== null) {
-      this.nodeAdapter.dispose();
-    }
-  }
-
-  isDisposed(): string {
-    if (this.nodeAdapter !== null) {
-      if (this.nodeAdapter.isDisposed()) {
-        return 'nodeAdapter isDisposed is true';
-      } else {
-        return 'nodeAdapter isDisposed is false';
-      }
-    }
-    return 'nodeAdapter is null';
-  }
-}
-
-@Entry
-@Component
-struct ListNodeTest {
-  @State text: string = ''
-  adapterController: MyNodeAdapterController = new MyNodeAdapterController();
-
-  build() {
-    Column() {
-      Text('ListNode Adapter');
-      NodeContainer(this.adapterController)
-        .width(300).height(300)
-        .borderWidth(1).borderColor(Color.Black);
-      Button('NodeAdapter dispose')
-        .onClick(() => {
-          this.adapterController.dispose();
-          this.text = '';
-        })
-        .width(200)
-        .height(50)
-        .margin({ top: 10, bottom: 10 })
-      Button('NodeAdapter isDisposed')
-        .onClick(() => {
-          this.text = this.adapterController.isDisposed();
-        })
-        .width(200)
-        .height(50)
-      Text(this.text)
-        .fontSize(25)
-    }
-    .width('100%')
-  }
-}
-```
-
-![](figures/NodeAdapter_isDisposed.gif)
-
-## 获取根节点示例
-
-该示例演示了如何通过FrameNode的[getParent](#getparent12)接口获取当前页面根节点。
-
-```ts
-@Component
-struct ChildView {
-  @State message: string = 'Hello World';
-
-  build() {
-    RelativeContainer() {
-      Text(this.message)
-        .id('HelloWorld')
-        .fontSize($r('app.float.page_text_font_size'))
-        .fontWeight(FontWeight.Bold)
-        .alignRules({
-          center: { anchor: '__container__', align: VerticalAlign.Center },
-          middle: { anchor: '__container__', align: HorizontalAlign.Center }
-        })
-        .onClick(() => {
-          // 通过id查询获得Text节点的FrameNode对象。不建议设置多个相同的id的节点
-          let node = this.getUIContext().getFrameNodeById('HelloWorld');
-          console.info(`Find HelloWorld Tag:${node!.getNodeType()} id:${node!.getUniqueId()}`);
-          // 通过while循环遍历查询页面的根节点。如果当前节点为自定义组件，则会继续遍历其父节点
-          while (node && node.getParent() && node.getParent()!.getUniqueId() > 0) {
-            node = node.getParent();
-            console.info(`Find FrameNode Tag:${node!.getNodeType()} id:${node!.getUniqueId()}`);
-          }
-        })
-    }
-    .height('100%')
-    .width('100%')
-  }
-}
-
-@Entry
-@Component
-struct Index {
-  @State message: string = 'Hello World';
-
-  build() {
-    RelativeContainer() {
-      ChildView({ message: this.message })
-        .height('100%')
-        .width('100%')
-    }
-    .height('100%')
-    .width('100%')
-  }
-}
-```
-
-## 接纳为附属节点示例
-
-从API version 22开始，该示例演示了如何通过FrameNode的[adoptChild](#adoptchild22)和[removeAdoptedChild](#removeadoptedchild22)接口进行接纳为附属节点的相关操作。
-
-```ts
-import { NodeController, FrameNode, UIContext } from '@kit.ArkUI';
-
-const TEST_TAG: string = 'FrameNode '
-
-// 继承NodeController实现自定义UI控制器
-class MyNodeController extends NodeController {
-  public frameNode: FrameNode | null = null;
-  public rootNode: FrameNode | null = null;
-
-  makeNode(uiContext: UIContext): FrameNode | null {
-    this.rootNode = new FrameNode(uiContext);
-    this.frameNode = new FrameNode(uiContext);
-    this.addCommonEvent(this.frameNode);
-    return this.rootNode;
-  }
-
-  addCommonEvent(frameNode: FrameNode) {
-    frameNode.commonEvent.setOnClick((event: ClickEvent) => {
-      console.info(`${TEST_TAG} Click FrameNode: ${JSON.stringify(event)}`);
-    })
-  }
-
-  adoptChild() {
-    try {
-      this.rootNode?.adoptChild(this.frameNode);
-      console.info(`${TEST_TAG} adoptChild success`);
-    } catch (e) {
-      console.error(`${TEST_TAG} adoptChild fail. Code: ${(e as BusinessError).code}, message: ${(e as BusinessError).message}`);
-    }
-  }
-
-  removeAdoptedChild() {
-    try {
-      this.rootNode?.removeAdoptedChild(this.frameNode);
-      console.info(`${TEST_TAG} removeAdoptedChild success`);
-    } catch (e) {
-      console.error(`${TEST_TAG} removeAdoptedChild fail. Code: ${(e as BusinessError).code}, message: ${(e as BusinessError).message}`);
-    }
-  }
-}
-
-@Entry
-@Component
-struct Index {
-  private myNodeController: MyNodeController = new MyNodeController();
-
-  build() {
-    Column({ space: 8 }) {
-      Column() {
-        Text(`This is a NodeContainer.`)
-          .textAlign(TextAlign.Center)
-          .borderRadius(10)
-          .backgroundColor(0xFFFFFF)
-          .width(`100%`)
-          .fontSize(16)
-        NodeContainer(this.myNodeController)
-          .borderWidth(1)
-          .width(300)
-          .height(100)
-      }
-
-      Button(`adoptChild`)
-        .width(300)
-        .onClick(() => {
-          this.myNodeController.adoptChild();
-        })
-      Button(`removeAdoptedChild`)
-        .width(300)
-        .onClick(() => {
-          this.myNodeController.removeAdoptedChild();
-        })
-    }
-  }
-}
-```
-
-## 局部与窗口坐标转换示例
-
-该示例演示了如何通过FrameNode的[convertPositionToWindow](#convertpositiontowindow23)和[convertPositionFromWindow](#convertpositionfromwindow23)接口进行局部与窗口坐标转换。
-
-从API version 23开始，新增convertPositionToWindow和convertPositionFromWindow接口。
-
-```ts
-import { Position } from '@kit.ArkUI';
-
-@Entry
-@Component
-struct ConvertPositionWithWindow {
-  private uiContext: UIContext = this.getUIContext();
-  @State message: string = 'Hello World';
-
-  build() {
-    Column() {
-      Text(this.message)
-        .id('testNodeA')
-        .fontSize($r('app.float.page_text_font_size')) // 请开发者替换为实际的资源文件
-        .fontWeight(FontWeight.Bold)
-      Button('运行convertPositionToWindow和convertPositionFromWindow测试')
-        .onClick(() => {
-          this.runBasicTest();
-        })
-        .margin(20)
-    }
-    .width('100%')
-    .height('100%')
-  }
-
-  private runBasicTest() {
-    // 等待UI渲染完成
-    if (!this.uiContext) {
-      return;
-    }
-    const nodeA = this.uiContext.getAttachedFrameNodeById('testNodeA');
-
-    if (!nodeA) {
-      console.info('无法获取测试节点');
-      return;
-    }
-
-    const testPoint: Position = { x: 10, y: 10 };
-    try {
-      const result: Position = nodeA.convertPositionToWindow(testPoint);
-      console.info(`相对于节点的(10, 10)坐标转换到相对于窗口的坐标为(${result.x}, ${result.y})`);
-    } catch (e) {
-      const exception = e as BusinessError<void>;
-      console.error(`convertPositionToWindow throw error! code: ${exception.code}, message: ${exception.message}`);
-    }
-
-    try {
-      const result: Position = nodeA.convertPositionFromWindow(testPoint);
-      console.info(`相对于窗口的(10, 10)坐标转换到相对于该节点的坐标为(${result.x}, ${result.y})`);
-    } catch (e) {
-      const exception = e as BusinessError<void>;
-      console.error(`convertPositionFromWindow throw error! code: ${exception.code}, message: ${exception.message}`);
-    }
-  }
-}
-```

@@ -126,7 +126,7 @@ onActionCancel(event: () => void)
 
 onActionCancel(event: Callback\<GestureEvent\>)
 
-捏合手势识别成功并接收到触摸取消事件的回调。与[onActionCancel](#onactioncancel)相比，该回调返回手势事件信息。
+捏合手势识别成功并接收到触摸取消事件的回调。与[onActionCancel()](#onactioncancel)相比，该回调返回手势事件信息。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 

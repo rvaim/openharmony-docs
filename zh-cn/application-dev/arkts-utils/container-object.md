@@ -53,7 +53,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 @Sendable
 function sendableCompareFunc(firstValue: number, secondValue: number): boolean {
-    return firstValue > secondValue;
+  return firstValue > secondValue;
 }
 
 @Concurrent

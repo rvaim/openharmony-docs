@@ -38,7 +38,7 @@ parse(text: string, reviver?: Transformer, options?: ParseOptions): Object | nul
 
 解析JSON字符串，支持BigInt模式。
 
-**与原生的区别：**
+**与原生方式的区别：**
 
 | 特性 | 原生parse | 本库parse |
 | -------- | -------- | -------- |
@@ -54,7 +54,7 @@ stringify(value: Object, replacer?: Transformer, space?: string | number): strin
 
 将对象转换为JSON字符串，支持BigInt模式。
 
-**与原生的区别：**
+**与原生方式的区别：**
 
 | 特性 | 原生stringify | 本库stringify |
 | -------- | -------- | -------- |
@@ -69,7 +69,7 @@ has(obj: object, property: string): boolean
 
 检查对象是否包含指定的属性，确保传入的值是一个对象，并且属性键是有效的字符串。
 
-**与原生的区别：**
+**与原生方式的区别：**
 
 | 特性| 原生方式（obj.hasOwnProperty） | 本库has |
 | -------- | -------- | -------- |
@@ -82,7 +82,7 @@ remove(obj: object, property: string): void
 
 从对象中删除指定的属性。
 
-**与原生的区别：**
+**与原生方式的区别：**
 
 | 特性 | 原生方式（delete obj.key） | 本库remove |
 | -------- | -------- | -------- | 

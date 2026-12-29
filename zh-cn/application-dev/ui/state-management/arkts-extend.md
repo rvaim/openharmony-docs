@@ -180,12 +180,6 @@ function fancy() {
 
 - 和\@Styles不同，\@Extend仅支持在全局定义，不支持在组件内部定义。
 
-  > **说明：**
-  >
-  > 仅限在当前文件内使用，不支持导出。
-  >
-  > 如果要实现export功能，推荐使用[AttributeModifier](../arkts-user-defined-extension-attributeModifier.md)。
-  
   【反例】
   
   ```ts
@@ -228,7 +222,7 @@ function fancy() {
   }
   ```
 
-- @Extend装饰的函数仅限当前文件使用，不支持导出，不支持在其他文件调用。
+- @Extend装饰的函数仅限当前文件使用，不支持导出，不支持在其他文件调用。如需实现导出复用，推荐使用[AttributeModifier](../arkts-user-defined-extension-attributeModifier.md)。
 
   【反例】
 
@@ -320,7 +314,7 @@ function fancy() {
 
 ## 使用场景
 
-以下示例声明了3个Text组件，每个Text组件均设置了[fontStyle](../../reference/apis-arkui/arkui-ts/ts-basic-components-text.md#fontstyle)、[fontWeight](../../reference/apis-arkui/arkui-ts/ts-basic-components-text.md#fontweight) 和[backgroundColor](../../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#backgroundcolor)样式。
+以下示例声明了3个Text组件，每个Text组件均设置了[fontStyle()](../../reference/apis-arkui/arkui-ts/ts-basic-components-text.md#fontstyle)、[fontWeight()](../../reference/apis-arkui/arkui-ts/ts-basic-components-text.md#fontweight)和[backgroundColor()](../../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#backgroundcolor)样式。
 <!-- @[Extend_Usage_Scenario_one](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ParadigmStateManagement/entry/src/main/ets/pages/extend/ExtendUsageScenario.ets) --> 
 
 ``` TypeScript

@@ -89,8 +89,8 @@ import { BusinessError } from '@kit.BasicServicesKit';
 import { colorSpaceManager } from '@kit.ArkGraphics2D';
 
 function setColorSpace(session: camera.PhotoSession, colorSpace: colorSpaceManager.ColorSpace): void {
-  let colors = session.getSupportedColorSpaces();
-  if (!colors.includes(colorSpace)) {
+  let supportedColorSpaces = session.getSupportedColorSpaces();
+  if (!supportedColorSpaces.includes(colorSpace)) {
     console.error(`invalid colorSpaces.`);
     return;
   }

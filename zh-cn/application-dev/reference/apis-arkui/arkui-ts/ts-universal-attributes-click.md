@@ -21,7 +21,7 @@ touchable(value: boolean): T
 
 > **说明：**
 >
-> 从API version 7开始支持，从API version 9开始废弃，建议使用[hitTestBehavior](ts-universal-attributes-hit-test-behavior.md#hittestbehavior)替代。
+> 从API version 7开始支持，从API version 9开始废弃，建议使用[hitTestBehavior()](ts-universal-attributes-hit-test-behavior.md#hittestbehavior)替代。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

@@ -828,7 +828,7 @@ nativeModule_->registerNodeEvent(handle_, NODE_ON_KEY_EVENT, 0, this);
    #endif // MYAPPLICATION_NORMALTEXTLISTEXAMPLE_H
    ```
 
-   由于使用了日志打印接口[OH_LOG_Print](../reference/apis-performance-analysis-kit/capi-log-h.md#oh_log_print)，需要在CMakeLists.txt中添加对libhilog_ndk.z.so的引用。
+   由于使用了日志打印接口[OH_LOG_Print()](../reference/apis-performance-analysis-kit/capi-log-h.md#oh_log_print)，需要在CMakeLists.txt中添加对libhilog_ndk.z.so的引用。
 
    ```text
    add_library(entry SHARED napi_init.cpp NativeEntry.cpp)

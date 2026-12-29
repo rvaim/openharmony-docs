@@ -110,7 +110,7 @@
 
 ## 状态监听
 
-在相机应用开发过程中，可以随时监听动态照片拍照输出流状态。通过注册photoAsset的回调函数获取监听结果，photoOutput创建成功时即可监听。
+在相机应用开发过程中，可以随时监听动态照片拍照输出流状态。通过注册photoAssetAvailable的回调函数获取监听结果，photoOutput创建成功时即可监听。
 
 <!-- @[photo_asset_available](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
 

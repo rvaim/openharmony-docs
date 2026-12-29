@@ -771,8 +771,8 @@ end time: 2021-01-01 20:06:00:888  <- 计算CPU使用率结束时间
 #ThreadInfos Tid: 2204, Name: com.example.freeze  <- 故障线程号，线程名
 SnapshotTime:2021-01-01-20-05-58.292875  <- 获取主线程的时间
 #00 pc 00000000000015b8 [shmm](__kernel_gettimeofday+72) <- 主线程调用栈
-#01 pc 00000000001d7e44 /system/lib64/ld-musl-aarck64.so.1(clock_gettime+48)(f8a0616c89b184992d0e8883cc78f638)
-#02 pc 00000000001d9f20 /system/lib64/ld-musl-aarck64.so.1(time+32)(f8a0616c89b184992d0e8883cc78f638)
+#01 pc 00000000001d7e44 /system/lib64/ld-musl-aarch64.so.1(clock_gettime+48)(f8a0616c89b184992d0e8883cc78f638)
+#02 pc 00000000001d9f20 /system/lib64/ld-musl-aarch64.so.1(time+32)(f8a0616c89b184992d0e8883cc78f638)
 #03 pc 0000000000007e2c /data/storage/el1/bundle/libs/arm64/libsample.so(WaitSomeTime()+76)(8b74cdc906ea6b2eba95d891bc91c72a)
 #04 pc 0000000000009b2c /data/storage/el1/bundle/libs/arm64/libsample.so(8b74cdc906ea6b2eba95d891bc91c72a)
 #05 pc 00000000000a0500 /system/lib64/platformsdk/libruntime.z.so(c2f75213ee12fdf08da323fe546923ff)
@@ -792,8 +792,8 @@ SnapshotTime:2021-01-01-20-05-58.292875  <- 获取主线程的时间
 
 SnapshotTime: 2021-01-01-20-05-58.549685
 #00 pc 00000000000015b8 [shmm](__kernel_gettimeofday+72)
-#01 pc 00000000001d7e44 /system/lib64/ld-musl-aarck64.so.1(clock_gettime+48)(f8a0616c89b184992d0e8883cc78f638)
-#02 pc 00000000001d9f20 /system/lib64/ld-musl-aarck64.so.1(time+32)(f8a0616c89b184992d0e8883cc78f638)
+#01 pc 00000000001d7e44 /system/lib64/ld-musl-aarch64.so.1(clock_gettime+48)(f8a0616c89b184992d0e8883cc78f638)
+#02 pc 00000000001d9f20 /system/lib64/ld-musl-aarch64.so.1(time+32)(f8a0616c89b184992d0e8883cc78f638)
 #03 pc 0000000000007e2c /data/storage/el1/bundle/libs/arm64/libsample.so(WaitSomeTime()+76)(8b74cdc906ea6b2eba95d891bc91c72a)
 #04 pc 0000000000009b2c /data/storage/el1/bundle/libs/arm64/libsample.so(8b74cdc906ea6b2eba95d891bc91c72a)
 #05 pc 00000000000a0500 /system/lib64/platformsdk/libruntime.z.so(c2f75213ee12fdf08da323fe546923ff)

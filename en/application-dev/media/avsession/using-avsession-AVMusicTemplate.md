@@ -333,4 +333,3 @@ The basic steps for a media application to access the audio template are as foll
 ## Related Topics
 
 - [About This Kit](avsession-overview.md)
-- [Samples for AVSession Kit Guides](avsession-kit-samples.md)

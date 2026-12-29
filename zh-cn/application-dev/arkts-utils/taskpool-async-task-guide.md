@@ -77,7 +77,7 @@ TaskPool支持使用异步队列来控制任务的并发度，能有效避免资
                  let p: Promise<void> = asyncRunner.execute(task).then(() => {
                    console.info('the current task name is ' + task.name);
                  }).catch((e: BusinessError) => {
-                   console.error('async: error is ' + e);
+                   console.error(`Failed to execute async task. Code: ${e.code}, message: ${e.message}`);
                  });
                  promises.push(p);
                }

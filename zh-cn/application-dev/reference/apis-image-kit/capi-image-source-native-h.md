@@ -219,7 +219,7 @@ enum OH_ImageSource_PurgeableMode
 | 枚举项 | 描述 |
 | -- | -- |
 | OH_IMAGESOURCE_PURGEABLE_MODE_NONE = 0 | 不请求关联可回收内存。 |
-| OH_IMAGESOURCE_PURGEABLE_MODE_REBUILD = 1 | 请求关联可回收内存，内存回收后可重建。关联失败不影响解码成功，仍返回普通PixelMap对象。成功关联时为调用方提供一次内存驻留计数。 |
+| OH_IMAGESOURCE_PURGEABLE_MODE_REBUILD = 1 | 请求关联可回收内存，内存回收后可重建。关联失败不影响解码成功，仍返回未关联可回收内存的PixelMap。成功关联时为调用方提供一次内存驻留计数。 |
 
 
 ## 函数说明

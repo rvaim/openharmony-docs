@@ -417,7 +417,7 @@ FFRT任务的调度和执行过程中，利用了OH系统的Trace打点能力，
 - 无全局数据访问。
 - 无内部状态保留。
 - 通过`ffrt_submit_base()`或`ffrt_submit_f()`接口以异步任务方式提交函数执行。
-- 将函数访问的数据对象以及访问方式在`ffrt_submit_base()`接口中的`in_deps`和`out_deps`参数表达。
+- 将函数访问的数据对象以及访问方式通过`ffrt_submit_base()`接口中的`in_deps`和`out_deps`参数表达。
 - 程序员通过`in_deps`和`out_deps`参数表达任务间依赖关系以保证程序执行的正确性。
 
 > 做到纯函数的好处在于：1. 能够最大化挖掘并行度，2.避免DataRace和锁的问题。

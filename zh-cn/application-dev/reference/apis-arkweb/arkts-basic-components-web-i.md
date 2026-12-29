@@ -51,7 +51,7 @@
 | ----------- | -------------- | --- | ------|--------------- |
 | script      | string         | 否  |  否    | 需要注入、执行的JavaScript脚本。 |
 | scriptRules | Array\<string> | 否  |  否    | 一组允许来源的匹配规则。<br>1.如果需要允许所有来源的网址，使用通配符“\*”。<br>2.如果需要精确匹配，则描述网站地址，如"https:\//www\.example.com"。<br>3.如果模糊匹配网址，可以使用“ * ”通配符替代，如"https://*.example.com"。不允许使用"x. * .y.com"、" * foobar.com"等。<br>4.如果来源是IP地址，则使用规则2。<br>5.对于http/https以外的协议（自定义协议），不支持使用精确匹配和模糊匹配，且必须以`://`结尾，例如"resource://"。<br>6.一组scriptRules中，如果其中一条不满足以上规则，则整组scriptRules都不生效。 |
-| urlRegexRules<sup>23+</sup>  | Array\<[UrlRegexRule](./arkts-basic-components-web-i.md#urlregexrule23)\> | 否  |  是    | 一组允许来源的正则匹配规则。 当scriptRules设置为[]时，才使用urlRegexRules进行匹配。<br> **模型约束：** 此接口仅可在Stage模型下使用。 |
+| urlRegexRules<sup>23+</sup>  | Array\<[UrlRegexRule](#urlregexrule23)\> | 否  |  是    | 一组允许来源的正则匹配规则。 当scriptRules设置为[]时，才使用urlRegexRules进行匹配。<br>未设置时默认为空。当scriptRules为[]且未设置urlRegexRules时，脚本不会执行。<br> **模型约束：** 此接口仅可在Stage模型下使用。 |
 
 ## UrlRegexRule<sup>23+</sup>
 
@@ -115,7 +115,7 @@
 | 名称        | 类型             | 只读 | 可选   | 说明                 |
 | ---------- | -----------------|---- | ----- | -------------------- |
 | url        | string           | 否  |  否    | 发生广告过滤的页面url。 |
-| adsBlocked | Array\<string\>  | 否  |  否    | 被过滤的资源的url或dompath标识，被过滤的多个对象url相同则可能出现重复元素。 |
+| adsBlocked | Array\<string\>  | 否  |  否    | 被过滤资源的 URL 或 DOM 路径（dompath），被过滤的多个对象 URL 相同时可能出现重复元素。 |
 
 ## SelectionMenuOptionsExt<sup>13+</sup>
 
@@ -207,7 +207,7 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 
 ## OnConsoleEvent<sup>12+</sup>
 
-定义通知宿主应用JavaScript console消息。
+定义通知宿主应用JavaScript console消息的回调信息。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -239,7 +239,7 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 
 ## OnDownloadStartEvent<sup>12+</sup>
 
-定义通知主应用开始下载文件的回调信息，包括URL、用户代理和文件详情。适用于需要监控和管理文件下载的场景，提升下载流程的可控性和用户体验。
+定义通知宿主应用开始下载文件的回调信息，包括URL、用户代理和文件详情。适用于需要监控和管理文件下载的场景，提升下载流程的可控性和用户体验。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -411,7 +411,7 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 | -------------- | ---- | ---- | ------------|---------------------------- |
 | handler | [SslErrorHandler](./arkts-basic-components-web-SslErrorHandler.md) | 否 | 否 | 通知Web组件用户操作行为。 |
 | error   | [SslError](./arkts-basic-components-web-e.md#sslerror9)           | 否 | 否 | 错误原因。           |
-| certChainData<sup>15+</sup>   | Array<Uint8Array\>           | 否 | 是 | 证书链数据。           |
+| certChainData<sup>15+</sup>   | Array<Uint8Array\>           | 否 | 是 | SSL错误对应的证书链数据。数组中的每个元素为一张采用DER编码的完整证书，数组长度表示证书数量。           |
 
 ## SslErrorEvent<sup>12+</sup>
 
@@ -428,7 +428,7 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 | referrer   | string                            | 否 | 否    | referrer url地址。           |
 | isFatalError   | boolean                       | 否 | 否    | 是否是致命错误。致命错误会导致页面无法正常加载和渲染（如证书验证失败、协议错误），非致命错误只影响部分资源的加载（如图片加载失败）。<br>true表示致命错误，false表示非致命错误。           |
 | isMainFrame   | boolean                        | 否 | 否    | 是否是主frame。<br>true表示主frame，false表示非主frame。           |
-| certChainData<sup>20+</sup>   | Array<Uint8Array\>         | 否 | 是 | 证书链数据。           |
+| certChainData<sup>20+</sup>   | Array<Uint8Array\>         | 否 | 是 | SSL错误对应的证书链数据。数组中的每个元素为一张采用DER编码的完整证书，数组长度表示证书数量。           |
 
 ## OnClientAuthenticationEvent<sup>12+</sup>
 
@@ -440,13 +440,13 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 | -------------- | ---- | ---- | ------------|---------------------------- |
 | handler  | [ClientAuthenticationHandler](./arkts-basic-components-web-ClientAuthenticationHandler.md) | 否 | 否 | 通知Web组件用户操作行为。  |
 | host     | string                                   | 否 | 否 | 请求证书服务器的主机名。    |
-| port     | number                                   | 否 | 否 | 请求证书服务器的端口号。有效范围为0-65535，超出范围时抛出异常。    |
-| keyTypes | Array<string\>                           | 否 | 否 | 可接受的非对称密钥类型。    |
-| issuers  | Array<string\>                           | 否 | 否 | 与私钥匹配的证书可接受颁发者。 |
+| port     | number                                   | 否 | 否 | 请求证书服务器的端口号。有效范围为0-65535。    |
+| keyTypes | Array<string\>                           | 否 | 否 | 服务端可接受的客户端证书非对称密钥类型列表（字符串数组）。元素通常为密钥算法标识（示例：["RSA", "ECDSA"]）。    |
+| issuers  | Array<string\>                           | 否 | 否 | 服务端可接受的客户端证书颁发者名称，DER 编码，应用需自行解析后才能得到 DN 文本。 |
 
 
 ## VerifyPinEvent<sup>22+</sup>
-定义当需要用户进行PIN码认证时触发回调。
+定义当需要用户进行PIN码认证时触发的回调信息。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -590,8 +590,8 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 | object     | object                                   | 否 | 否    | 参与注册的对象。只能声明方法，不能声明属性。方法必须是函数类型。                   |
 | name       | string                                   | 否 | 否    | 注册对象的名称，与window中调用的对象名一致。                |
 | methodList | Array\<string\>                          | 否 | 否    | 参与注册的应用侧JavaScript对象的同步方法。                 |
-| controller | [WebController](./arkts-basic-components-web-WebController.md) \| [WebviewController](./arkts-apis-webview-WebviewController.md) | 否 | 否    |  控制器。从API version 9开始，WebController不再维护，建议使用WebviewController替代。 |
-| asyncMethodList<sup>12+</sup>  | Array\<string\>      | 否 | 是    | 参与注册的应用侧JavaScript对象的异步方法。异步方法无法获取返回值。   |
+| controller | [WebController](./arkts-basic-components-web-WebController.md) \| [WebviewController](./arkts-apis-webview-WebviewController.md) | 否 | 否    | 控制器，通过controller可以控制Web组件的各种行为，包括页面导航、生命周期状态、JavaScript交互等。从API version 9开始，WebController不再维护，建议使用[WebviewController](./arkts-basic-components-web-t.md#webviewcontroller9)替代。 |
+| asyncMethodList<sup>12+</sup>  | Array\<string\>      | 否 | 是    | 参与注册的应用侧JavaScript对象的异步方法。异步方法无法获取返回值。未配置时不注册异步方法。 |
 | permission<sup>12+</sup>  | string  | 否 | 是    | json字符串，默认为空，通过该字符串配置JSBridge的权限管控，可以定义object、method一级的url白名单。<br>JavaScriptProxy的permission参数支持resource/http/https协议，不支持file协议。<br>示例请参考[前端页面调用应用侧函数](../../web/web-in-page-app-function-invoking.md)。 |
 
 ## OnPageEndEvent<sup>12+</sup>

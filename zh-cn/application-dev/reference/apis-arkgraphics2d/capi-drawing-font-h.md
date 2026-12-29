@@ -711,7 +711,7 @@ int OH_Drawing_FontCountText(OH_Drawing_Font* font, const void* text, size_t byt
 
 | 类型 | 说明 |
 | -- | -- |
-| int | 返回文本所表示的字符数量，整数。 |
+| int | 返回文本所表示的字符数量，非负整数。 |
 
 ### OH_Drawing_FontTextToGlyphs()
 

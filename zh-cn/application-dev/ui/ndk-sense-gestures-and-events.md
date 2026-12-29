@@ -8,7 +8,7 @@
 
 ## 概述
 
-从API版本26.1.0开始，可以通过[OH_ArkUI_NativeModule_UIInfoCollectionRegisterInteractionObserver](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiinfocollectionregisterinteractionobserver)接口为指定的UI实例注册交互事件观察者，全局感知点击手势、点击事件、长按、拖动、捏合、旋转、快滑、统一拖拽和原始触摸共9类交互事件。事件触发时，框架通过回调向观察者交付一段JSON数据，其中包含交互命中的节点信息。
+从API版本26.1.0开始，可以通过[OH_ArkUI_NativeModule_UIInfoCollectionRegisterInteractionObserver()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiinfocollectionregisterinteractionobserver)接口为指定的UI实例注册交互事件观察者，全局感知点击手势、点击事件、长按、拖动、捏合、旋转、快滑、统一拖拽和原始触摸共9类交互事件。事件触发时，框架通过回调向观察者交付一段JSON数据，其中包含交互命中的节点信息。
 
 与[绑定手势事件](ndk-bind-gesture-events.md)（由开发者处理某个节点上的交互）不同，观察者一次注册即可感知整个UI实例的交互事件，无需逐节点绑定，也不会改变任何手势识别、命中测试和事件分发行为。该能力适合应用内智能体（基于用户操作提供上下文建议）、自动化测试（验证交互逻辑）、UI状态监控等需要在本进程内实时获取完整交互事件流的场景。
 
