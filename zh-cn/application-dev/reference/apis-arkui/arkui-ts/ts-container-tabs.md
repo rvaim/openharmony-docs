@@ -185,7 +185,7 @@ barMode(value: BarMode.Scrollable, options: ScrollableBarModeOptions)
 
 barWidth(value: Length)
 
-设置TabBar的宽度值。设置为小于0或大于Tabs宽度值时，按默认值显示。设置为负值或undefined时按默认值处理。
+设置TabBar的宽度值。设置为小于0或大于Tabs宽度值时，按默认值显示。该接口也可以设置Tabs侧边页签栏的宽度，具体情况请参考[sidebarWidth](#sidebarwidth)接口的说明。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -314,7 +314,7 @@ barPosition(value: BarPosition)
 
 | 参数名 | 类型                               | 必填 | 说明                  |
 | ----- | ---------------------------------- | ---- | -------------------- |
-| value | [BarPosition](#barposition枚举说明)| 是  | 设置Tabs的页签位置。页签的具体位置受vertical属性影响：vertical为true时Start位于左侧、End位于右侧；vertical为false时Start位于顶部、End位于底部。<br/>默认值：垂直Tabs为BarPosition.End，非垂直Tabs为BarPosition.Start   |
+| value | [BarPosition](#barposition枚举说明)| 是  | 设置Tabs的页签位置。页签的具体位置受vertical属性影响：vertical为true时Start位于左侧、End位于右侧；vertical为false时Start位于顶部、End位于底部。<br/>默认值：BarPosition.Start   |
 
 ### divider<sup>10+</sup>
 
@@ -634,9 +634,7 @@ barStyle(style: Optional\<TabBarStyle\>)
 
 sidebarPosition(position: Optional\<BarPosition\>)
 
-设置侧边栏标签栏的位置。
-侧边栏标签栏的位置不受**垂直***属性的影响。
-它始终位于Tabs容器的开始或结束一侧，无论**垂直**设置如何。
+设置侧边页签栏的位置，未通过该接口设置时，侧边页签栏的位置默认为BarPosition.Start。
 
 > **说明：**
 >
@@ -654,7 +652,7 @@ sidebarPosition(position: Optional\<BarPosition\>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | -------- | ---- | --------- |
-| position   | Optional<[BarPosition](#barposition枚举说明)> | 是 | 侧边栏标签栏的位置。开始**。 |
+| position   | Optional<[BarPosition](#barposition枚举说明)> | 是 | 侧边页签栏的显示位置。<br/>设置undefined时，恢复默认显示位置。 |
 
 ### sidebarHeader
 
