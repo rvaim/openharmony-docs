@@ -124,6 +124,8 @@ struct Index {
 
 ## 实现屏幕方向和窗口的orientation的相互转换
 
+从API版本23开始，支持通过[convertOrientationAndRotation()](../reference/apis-arkui/arkts-apis-window-Window.md#convertorientationandrotation23)接口实现屏幕方向、屏幕角度和窗口方向之间的相互转换。
+
 目前存在屏幕[orientation](../reference/apis-arkui/js-apis-display.md#属性)、屏幕[rotation](../reference/apis-arkui/js-apis-display.md#属性)和窗口[orientation](../reference/apis-arkui/arkts-apis-window-i.md#rotationchangeinfo19)概念，它们之间存在关联，但并不相同，可以参考[display.Orientation与display.rotation的关系](https://developer.huawei.com/consumer/cn/doc/best-practices/bpta-multi-device-window-direction#displayorientation与displayrotation的关系)。
 
 在多设备、多形态的场景下（例如折叠屏手机、平板、外接显示器），屏幕的[rotation](../reference/apis-arkui/js-apis-display.md#属性)（物理角度）和屏幕的[orientation](../reference/apis-arkui/js-apis-display.md#属性)（逻辑横竖状态）并不总是一一对应。
