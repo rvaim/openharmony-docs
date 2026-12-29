@@ -10,7 +10,7 @@
 
 onScreen（屏上感知）模块提供对屏上内容的感知能力。直播类应用可通过本模块向系统声明和更新直播页面的信息（包括应用信息、会话信息、直播状态等），系统基于声明的信息发布对应的直播状态广播，供屏上感知业务使用。
 
-详细的接口介绍请参考[@ohos.multimodalAwareness.onScreen (屏上感知)](../../reference/apis-multimodalawareness-kit/js-apis-awareness-onScreen.md)。
+详细的接口介绍请参考[@ohos.multimodalAwareness.onScreen (屏上感知)](../../reference/apis-multimodalawareness-kit/js-apis-awareness-onscreen.md)。
 
 ## 直播页面信息声明与更新开发指导
 
