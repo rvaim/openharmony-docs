@@ -10,6 +10,16 @@ NDK接口提供了监听和处理基础输入事件的能力，可绑定点击�
 
 以下示例均需基于[接入ArkTS页面](ndk-access-the-arkts-page.md)章节，详细代码请参考[完整示例](#完整示例)。
 
+> **说明：**
+>
+> - 在组件销毁前，应调用[unregisterNodeEvent](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativenodeapi-1.md#unregisternodeevent)反注册不再需要的节点事件。
+> - 不再需要接收事件时，应调用[unregisterNodeEventReceiver](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativenodeapi-1.md#unregisternodeeventreceiver)反注册全局事件回调，避免资源泄漏。
+
+``` C
+// 反注册节点事件
+nativeModule_->unregisterNodeEvent(handle_, NODE_ON_CLICK_EVENT);
+```
+
 ## 点击事件
 
 点击事件在用户点击组件时触发，可获取点击位置、触摸点数量、指针ID、压力值等信息。可对节点绑定如下处理函数。

@@ -14,15 +14,15 @@
 
 ### 触摸事件
 
-[触摸事件](../reference/apis-arkui/arkui-ts/ts-universal-events-touch.md)（onTouch事件）是所有手势组成的基础，包括Down、Move、Up、Cancel四种类型。手势均由触摸事件组成，例如，点击为Down和Up，滑动为Down和一系列Move及Up。触摸事件具有以下特殊性：
+[触摸事件](../reference/apis-arkui/arkui-ts/ts-universal-events-touch.md)（onTouch）是所有手势组成的基础，包括Down、Move、Up、Cancel四种类型。手势均由触摸事件组成，例如，点击为Down和Up，滑动为Down和一系列Move及Up。触摸事件具有以下特殊性：
 
-1. 监听了onTouch事件的组件，在手指落下被触摸时均会收到onTouch事件的回调，被触摸受到触摸热区和触摸控制影响。
+1. 监听了触摸事件的组件，在手指落下时是否被触摸受触摸热区和触摸测试控制，被触摸的组件均会收到触摸事件的回调。
 
-2. onTouch事件的回调是闭环的。若一个组件收到了手指Id为0的Down事件，后续也会收到手指Id为0的Move事件和Up事件。
+2. 触摸事件的回调是闭环的。若一个组件收到了手指Id为0的Down事件，后续也会收到手指Id为0的Move事件和Up事件。
 
-3. onTouch事件的回调是一致的。若一个组件收到了手指Id为0的Down事件，但未收到手指Id为1的Down事件，则后续只会收到手指Id为0的touch事件，不会收到手指Id为1的后续touch事件。
+3. 触摸事件的回调是一致的。若一个组件收到了手指Id为0的Down事件，但未收到手指Id为1的Down事件，则后续只会收到手指Id为0的触摸事件，不会收到手指Id为1的后续触摸事件。
 
-4. onTouch事件在以下场景会触发Cancel类型事件：
+4. 触摸事件在以下场景会触发Cancel类型事件：
 
    - 手指按住屏幕同时点击Home键返回桌面，此时触发Cancel事件。
 
@@ -30,7 +30,7 @@
 
    - 手指触摸过程中存在手写笔操作，手指的触摸操作会收到Cancel事件。
 
-对于一般的容器组件（例如：Column），父子组件之间onTouch事件能够同时触发，兄弟组件之间onTouch事件根据布局进行触发。
+对于一般的容器组件（例如：Column），父子组件之间触摸事件能够同时触发，兄弟组件之间触摸事件根据布局进行触发。
 
 <!-- @[column_touch](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/MultilevelGestureEvents/entry/src/main/ets/pages/TouchEvent.ets) -->
 
@@ -40,13 +40,13 @@ Column() {
   Column().id('ComponentC').onTouch(() => {})
 }.id('ComponentA').onTouch(() => {})
 ```
-组件B和组件C作为组件A的子组件，当触摸到组件B或者组件C时，组件A也会被触摸到。onTouch事件允许多个组件同时触发，因此，当触摸组件B时，会触发组件A和组件B的onTouch回调，不会触发组件C的onTouch回调。
+组件B和组件C作为组件A的子组件，当触摸到组件B或者组件C时，组件A也会被触摸到。触摸事件允许多个组件同时触发，因此，当触摸组件B时，会触发组件A和组件B的onTouch回调，不会触发组件C的onTouch回调。
 
 当触摸组件C时，会触发组件A和组件C的onTouch回调，不触发组件B的回调。
 
 特殊的容器组件，如Stack等组件，由于子组件之间存在着堆叠关系，子组件的布局也存在相互遮盖关系。
 
-所以，父子组件之间onTouch事件能够同时触发，兄弟组件之间onTouch事件会存在遮盖关系。
+所以，父子组件之间触摸事件能够同时触发，兄弟组件之间触摸事件会存在遮盖关系。
 
 <!-- @[stack_touch](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/MultilevelGestureEvents/entry/src/main/ets/pages/TouchEvent.ets) -->
 
@@ -56,11 +56,11 @@ Stack() {
   Column().id('ComponentC').onTouch(() => {})
 }.id('Stack A').onTouch(() => {})
 ```
-组件B和组件C作为Stack A的子组件，组件C覆盖在组件B上。当触摸到组件B或者组件C时，Stack A也会被触摸到。onTouch事件允许多个组件同时触发，因此，当触摸组件B和组件C的重叠区域时，会触发Stack A和组件C的onTouch回调，不会触发组件B的onTouch回调（组件B被组件C遮盖）。
+组件B和组件C作为Stack A的子组件，组件C覆盖在组件B上。当触摸到组件B或者组件C时，Stack A也会被触摸到。触摸事件允许多个组件同时触发，因此，当触摸组件B和组件C的重叠区域时，会触发Stack A和组件C的onTouch回调，不会触发组件B的onTouch回调（组件B被组件C遮盖）。
 
 ### 手势与事件
 
-除了触摸事件（onTouch事件）外的所有手势与事件，均是通过基础手势或者组合手势实现的。例如，拖拽事件是由长按手势和滑动手势组成的一个顺序手势。
+除了触摸事件（onTouch）外的所有手势与事件，均是通过基础手势或者组合手势实现的。例如，拖拽事件是由长按手势和滑动手势组成的一个顺序手势。
 
 在未显式声明的情况下，同一时间，一根手指对应的手势组中只会有一个手势获得成功从而触发所设置的回调。
 
@@ -106,7 +106,7 @@ Column()
 
 可以通过设置属性，控制默认的多层级手势事件竞争流程，更好地实现手势事件。
 
-目前，通过设置[触摸热区](../reference/apis-arkui/arkui-ts/ts-universal-attributes-touch-target.md)和[触摸测试](../reference/apis-arkui/arkui-ts/ts-universal-attributes-hit-test-behavior.md)可以控制Touch事件的分发，从而可以影响到onTouch事件和手势的响应。而绑定手势方法属性可以控制手势的竞争从而影响手势的响应，但不能影响到onTouch事件。
+目前，通过设置[触摸热区](../reference/apis-arkui/arkui-ts/ts-universal-attributes-touch-target.md)和[触摸测试](../reference/apis-arkui/arkui-ts/ts-universal-attributes-hit-test-behavior.md)可以控制触摸事件的分发，从而可以影响到触摸事件和手势的响应。而绑定手势方法属性可以控制手势的竞争从而影响手势的响应，但不能影响到触摸事件。
 
 ### 触摸热区对手势和事件的控制
 
@@ -137,7 +137,7 @@ Column() {
 
 ### 触摸测试对手势和事件的控制
 
-[hitTestBehavior()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-hit-test-behavior.md#hittestbehavior)属性可以实现在复杂的多层级场景下，一些组件能够响应手势和事件，而一些组件不能响应手势和事件。
+[hitTestBehavior()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-hit-test-behavior.md#hittestbehavior)属性可以实现在复杂的多层级场景下，通过设置触摸测试模式，控制组件自身、子节点和兄弟节点是否响应手势和事件。
 
 <!-- @[hittestbehavior_first](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/MultilevelGestureEvents/entry/src/main/ets/pages/CustomEvent.ets) -->
 
@@ -163,11 +163,11 @@ Column() {
 .onTouch(() => {})
 .gesture(TapGesture({count: 1}))
 ```
-HitTestMode.Block自身会响应触摸测试，阻塞子节点和兄弟节点的触摸测试，从而导致子节点和兄弟节点的onTouch事件和手势均无法触发。
+HitTestMode.Block自身会响应触摸测试，阻塞子节点和兄弟节点的触摸测试，从而导致子节点和兄弟节点的触摸事件和手势均无法触发。
     
-当组件C未设置hitTestBehavior时，点击组件D区域，组件A、组件C和组件D的onTouch事件会触发，组件D的点击手势会触发。
+当组件C未设置hitTestBehavior时，点击组件D区域，组件A、组件C和组件D的触摸事件会触发，组件D的点击手势会触发。
 
-当组件C设置了hitTestBehavior为HitTestMode.Block时，点击组件D区域，组件A和组件C的onTouch事件会触发，组件D的onTouch事件未触发。同时，由于组件D的点击手势因为被阻塞而无法触发，组件C的点击手势会触发。
+当组件C设置了hitTestBehavior为HitTestMode.Block时，点击组件D区域，组件A和组件C的触摸事件会触发，组件D的触摸事件未触发。同时，由于组件D的点击手势因为被阻塞而无法触发，组件C的点击手势会触发。
 
 <!-- @[responseregion_second](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/MultilevelGestureEvents/entry/src/main/ets/pages/CustomEvent.ets) -->
 
@@ -190,9 +190,9 @@ Stack() {
 ```
 HitTestMode.Transparent自身响应触摸测试，不会阻塞兄弟节点的触摸测试。
 
-当组件C未设置hitTestBehavior时，点击组件B和组件C的重叠区域时，Stack A和组件C的onTouch事件会触发，组件C的点击事件会触发，组件B的onTouch事件和点击手势均不触发。
+当组件C未设置hitTestBehavior时，点击组件B和组件C的重叠区域时，Stack A和组件C的触摸事件会触发，组件C的点击手势会触发，组件B的触摸事件和点击手势均不触发。
 
-而当组件C设置hitTestBehavior为HitTestMode.Transparent时，点击组件B和组件C的重叠区域，组件A和组件C的响应与之前一致，两者的onTouch事件会触发，组件C的点击手势会触发；而组件B也收到了Touch事件，其onTouch事件也触发。
+而当组件C设置hitTestBehavior为HitTestMode.Transparent时，点击组件B和组件C的重叠区域，Stack A和组件C的响应与之前一致，两者的触摸事件会触发，组件C的点击手势会触发；而组件B也收到了触摸事件，其触摸事件也触发。
 
 <!-- @[responseregion_thirdly](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/MultilevelGestureEvents/entry/src/main/ets/pages/CustomEvent.ets) -->
 
@@ -210,9 +210,9 @@ Column() {
 ```
 HitTestMode.None自身不响应触摸测试，不会阻塞子节点和兄弟节点的触摸测试。
 
-当组件A未设置hitTestBehavior时，点击组件B区域时，组件A和组件B的onTouch事件均会触发，组件B的点击手势会触发。
+当组件A未设置hitTestBehavior时，点击组件B区域时，组件A和组件B的触摸事件均会触发，组件B的点击手势会触发。
 
-当组件A设置hitTestBehavior为HitTestMode.None时，点击组件B区域时，组件B的onTouch事件触发，而组件A的onTouch事件无法触发，组件B的点击手势触发。
+当组件A设置hitTestBehavior为HitTestMode.None时，点击组件B区域时，组件B的触摸事件触发，而组件A的触摸事件无法触发，组件B的点击手势触发。
 
 <!-- @[responseregion_fourth](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/MultilevelGestureEvents/entry/src/main/ets/pages/CustomEvent.ets) -->
 
@@ -239,9 +239,9 @@ Stack() {
 ```
 从API version 20开始，HitTestMode.BLOCK_HIERARCHY自身和子节点响应触摸测试，阻止所有优先级较低的兄弟节点和父节点参与触摸测试。
 
-当组件C未设置hitTestBehavior时，点击组件B和组件D的重叠区域时，组件A，组件C和组件D的onTouch事件均会触发，组件D的点击手势会触发。
+当组件C未设置hitTestBehavior时，点击组件B和组件D的重叠区域时，Stack A，组件C和组件D的触摸事件均会触发，组件D的点击手势会触发。
 
-当组件C设置hitTestBehavior为HitTestMode.BLOCK_HIERARCHY时，点击组件B和组件D的重叠区域时，组件C和组件D的onTouch事件触发，组件A和组件B的onTouch事件无法触发，组件D的点击手势会触发。
+当组件C设置hitTestBehavior为HitTestMode.BLOCK_HIERARCHY时，点击组件B和组件D的重叠区域时，组件C和组件D的触摸事件触发，Stack A和组件B的触摸事件无法触发，组件D的点击手势会触发。
 
 <!-- @[responseregion_fifth](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/MultilevelGestureEvents/entry/src/main/ets/pages/CustomEvent.ets) -->
 
@@ -268,13 +268,13 @@ Stack() {
 ```
 从API version 20开始，[HitTestMode](../reference/apis-arkui/arkui-ts/ts-appendix-enums.md#hittestmode9).BLOCK_DESCENDANTS自身不响应触摸测试，并且所有的后代（孩子，孙子等）也不响应触摸测试，不会影响祖先节点的触摸测试。
 
-若组件C未设置[hitTestBehavior()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-hit-test-behavior.md#hittestbehavior)，点击组件B和组件D的重叠区域时，组件A、组件C和组件D都会触发[onTouch()](../reference/apis-arkui/arkui-ts/ts-universal-events-touch.md#ontouch)事件，同时组件D的点击手势也会被触发。
+若组件C未设置[hitTestBehavior()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-hit-test-behavior.md#hittestbehavior)，点击组件B和组件D的重叠区域时，Stack A、组件C和组件D都会触发[onTouch()](../reference/apis-arkui/arkui-ts/ts-universal-events-touch.md#ontouch)事件，同时组件D的点击手势也会被触发。
 
-当组件C设置[hitTestBehavior()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-hit-test-behavior.md#hittestbehavior)为HitTestMode.BLOCK_DESCENDANTS时，点击组件B和组件D的重叠区域时，组件A和组件B的[onTouch()](../reference/apis-arkui/arkui-ts/ts-universal-events-touch.md#ontouch)事件触发，组件C和组件D的[onTouch()](../reference/apis-arkui/arkui-ts/ts-universal-events-touch.md#ontouch)事件无法触发，组件B的点击手势会触发。
+当组件C设置[hitTestBehavior()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-hit-test-behavior.md#hittestbehavior)为HitTestMode.BLOCK_DESCENDANTS时，点击组件B和组件D的重叠区域时，Stack A和组件B的[onTouch()](../reference/apis-arkui/arkui-ts/ts-universal-events-touch.md#ontouch)事件触发，组件C和组件D的[onTouch()](../reference/apis-arkui/arkui-ts/ts-universal-events-touch.md#ontouch)事件无法触发，组件B的点击手势会触发。
 
 针对简单的场景，建议在单个组件上绑定hitTestBehavior。
 
-针对复杂场景，建议在多个组件上绑定不同的hitTestBehavior来控制Touch事件的分发。
+针对复杂场景，建议在多个组件上绑定不同的hitTestBehavior来控制触摸事件的分发。
 
 ### 绑定手势方法对手势的控制
 设置绑定手势的方法可以实现在多层级场景下，当父组件与子组件绑定了相同的手势时，设置不同的绑定手势方法有不同的响应优先级。

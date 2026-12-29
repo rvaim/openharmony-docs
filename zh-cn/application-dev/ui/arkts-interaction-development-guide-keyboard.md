@@ -10,7 +10,7 @@
 
 > **说明：**
 >
-> 一些系统按键产生的事件并不会传递给UI组件，如电源键。
+> 电源键等部分系统按键产生的事件并不会传递给UI组件。
 
 ## 按键事件数据流
 
@@ -38,7 +38,7 @@ onKeyPreIme(event: Callback<KeyEvent, boolean>): T
 onKeyEventDispatch(event: Callback<KeyEvent, boolean>): T
 ```
 
-上述四种方法的区别仅在于触发的时机（见[按键事件数据流](#按键事件数据流)）。其中onKeyPreIme的返回值决定了该按键事件后续是否会被继续分发给页面快捷键、输入法、onKeyEventDispatch和onKeyEvent。
+上述三种接口的触发时机不同（见[按键事件数据流](#按键事件数据流)）。其中onKeyEvent存在两个重载，二者触发时机相同，区别在于返回值：使用Callback\<KeyEvent, boolean\>类型的重载时，回调返回true表示按键事件已被消费并阻止事件冒泡，效果等同于调用stopPropagation；返回false表示事件未被消费，将继续冒泡。onKeyPreIme的返回值决定了该按键事件后续是否会被继续分发给页面快捷键、输入法、onKeyEventDispatch和onKeyEvent。
 
 
 当绑定方法的组件处于获焦状态下，外设键盘的按键事件会触发该方法，回调参数为[KeyEvent](../reference/apis-arkui/arkui-ts/ts-universal-events-key.md#keyevent对象说明)，可由该参数获得当前按键事件的按键行为（[KeyType](../reference/apis-arkui/arkui-ts/ts-appendix-enums.md#keytype)）、键码（[KeyCode](../reference/apis-input-kit/js-apis-keycode.md#keycode)）、按键英文名称（keyText）、事件来源设备类型（[KeySource](../reference/apis-arkui/arkui-ts/ts-appendix-enums.md#keysource)）、事件来源设备id（deviceId）、元键按压状态（metaKey）、时间戳（timestamp）、阻止冒泡设置（stopPropagation）。

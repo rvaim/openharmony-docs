@@ -27,7 +27,7 @@
 
 发生jscrash问题后，系统的FaultLogger模块会收集问题有关的各种故障信息，可参考[日志获取](../dfx/jscrash-guidelines.md#日志获取)了解如何获取日志。
 
-以下是一些关于jscrash问题的参考帮助：
+以下是关于jscrash问题的参考帮助：
 
 - [JS Crash（进程崩溃）检测](../dfx/jscrash-guidelines.md)
 
@@ -35,7 +35,7 @@
 
 发生cppcrash问题后，系统的FaultLogger模块会收集问题有关的各种故障信息，可参考[日志获取](../dfx/cppcrash-guidelines.md#日志获取)了解如何获取日志。
 
-以下是一些关于cppcrash问题的参考帮助：
+以下是关于cppcrash问题的参考帮助：
 
 - [Cpp Crash（进程崩溃）检测](../dfx/cppcrash-guidelines.md)
 - [AddrSanitizer（地址越界）检测](../dfx/address-sanitizer-guidelines.md)
@@ -44,7 +44,7 @@
 
 ## 应用无响应
 
-应用无响应问题也被称为AppFreeze问题，以下是一些关于AppFreeze问题的参考帮助：
+应用无响应问题也被称为AppFreeze问题，以下是关于AppFreeze问题的参考帮助：
 
 - [AppFreeze（应用冻屏）检测](../dfx/appfreeze-guidelines.md)
 - [任务超时检测](../dfx/apptask-timeout-guidelines.md)
@@ -53,7 +53,7 @@
 
 ## 应用资源泄漏
 
-以下是一些关于应用资源泄漏问题的参考帮助：
+以下是关于应用资源泄漏问题的参考帮助：
 
 - [资源泄漏事件介绍](../dfx/hiappevent-watcher-resourceleak-events.md)
 - [订阅资源泄漏事件（ArkTS）](../dfx/hiappevent-watcher-resourceleak-events-arkts.md)

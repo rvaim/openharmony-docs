@@ -63,9 +63,6 @@
                 }
               }
               hilog.info(DOMAIN, TAG, 'LongPress onAction');
-            })
-            .onActionEnd(() => {
-              hilog.info(DOMAIN, TAG, 'LongPress end');
             }),
           // 当长按之后进行拖动，PanGesture手势被触发
           PanGesture()
