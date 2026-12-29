@@ -104,7 +104,7 @@ minApiVersion与maxApiVersion支持以下两种取值形态：
 
 - 版本条件参数必须为对象字面量（不支持传入变量、函数调用、数组等），且需满足以下约束，违反约束会产生编译错误：
   - 版本条件参数至少包含minApiVersion和maxApiVersion其中一个，不支持空对象`{}`。
-  - 属性必须以“属性名: 属性值”的形式传入，不支持属性简写。
+  - 属性必须以`属性名: 属性值`的形式传入，不支持属性简写。
   - 属性值必须为数字字面量或字符串字面量，不支持变量、表达式等。
   - 属性取值必须在版本映射表范围内，不支持括号形态（如`'5.0.0(12)'`）。
   - minApiVersion对应的系统版本必须小于maxApiVersion对应的系统版本。
@@ -305,17 +305,17 @@ struct VersionConditionUseDemo {
   }
 }
 ```
-**在系统版本小于API Version 26.0.0的设备上表现如：**
+**在API版本低于26.0.0的设备上表现如下：**
 
 ![](figures/arkts-styles-versionCondition-low.png)
 
-**在系统版本大于等于API Version 26.0.0的设备上表现如：**
+**在API版本大于等于26.0.0的设备上表现如下：**
 
 ![](figures/arkts-styles-versionCondition-high.png)
 
 ### \@Styles同类嵌套的用法
 
-从API版本26.1.0开始，\@Styles支持同类嵌套，即\@Styles装饰的方法中可以调用其他\@Styles装饰的方法，将样式逐层组合复用。被嵌套调用的\@Styles方法支持携带[版本条件参数](#版本条件参数versioncondition)，其样式仅在声明的系统版本区间内生效，位于区间外时该部分样式不产生任何效果。下例中，嵌套样式同时调用公共样式、低版本样式与高版本样式，设备系统版本位于对应区间时自动呈现相应样式：
+从API版本26.1.0开始，\@Styles支持同类嵌套，即\@Styles装饰的方法中可以调用其他\@Styles装饰的方法，将样式逐层组合复用。被嵌套调用的\@Styles方法支持携带[版本条件参数](#版本条件参数versioncondition)，其样式仅在声明的系统版本区间内生效；位于区间外时该部分样式不产生任何效果。下例中，嵌套样式同时调用公共样式、低版本样式与高版本样式，设备系统版本位于对应区间时自动呈现相应样式：
 <!-- @[Styles_Nested](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ComponentExtension/entry/src/main/ets/pages/StylesDecorator/StylesNested.ets) -->
 
 ``` TypeScript
