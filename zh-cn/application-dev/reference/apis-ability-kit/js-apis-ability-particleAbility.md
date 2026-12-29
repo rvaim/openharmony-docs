@@ -210,8 +210,9 @@ acquireDataAbilityHelper(uri: string): DataAbilityHelper
 ```ts
 import { particleAbility } from '@kit.AbilityKit';
 
-let uri = '';
-particleAbility.acquireDataAbilityHelper(uri);
+let uri = 'dataability:///com.example.DataAbility';
+let dataAbilityHelper = particleAbility.acquireDataAbilityHelper(uri);
+// 后续通过 dataAbilityHelper 访问 DataAbility，例如 dataAbilityHelper.query(...)
 ```
 
 
