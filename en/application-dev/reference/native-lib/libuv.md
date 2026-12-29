@@ -1325,7 +1325,7 @@ Initializes a work request which will run the given **work_cb** in a thread from
 
 > **NOTE**
 >
-> **after work_cb** is called after **work_cb** is complete. It is triggered by an FD event triggered by **uv_async_send(loop->wq_async)** and executed in the next iteration of the loop thread. The **uv_work_t** lifecycle ends only when **after_work_cb** is executed.
+> **after_work_cb** is called after **work_cb** is complete. It is triggered by an FD event triggered by **uv_async_send(loop->wq_async)** and executed in the next iteration of the loop thread. The **uv_work_t** lifecycle ends only when **after_work_cb** is executed.
 
 **Submitting Asynchronous Tasks**
 

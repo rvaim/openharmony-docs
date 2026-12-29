@@ -104,7 +104,7 @@ Enumerates the error codes of the ArkWeb network protocol stack.
 | ARKWEB_ERR_SSL_NO_RENEGOTIATION = -123 | The peer sent an **SSL no_renegotiation** alert message.|
 | ARKWEB_ERR_WINSOCK_UNEXPECTED_WRITTEN_BYTES = -124 | Winsock sometimes reports unexpected written bytes. This may be caused by LSP damage.|
 | ARKWEB_ERR_SSL_DECOMPRESSION_FAILURE_ALERT = -125 | The SSL peer sent us a fatal **decompression_failure** alert. This usually occurs when the peer falsely considers that it supports **DEFLATE** and selects it.|
-| ARKWEB_ERR_SSL_BAD_RECORD_MAC_ALERT = -126 | The SSL peer sent us a fatal **BAD_RECORD_MAC** alert. This usually occurs on the server cannot support **DEFLATE** normally.|
+| ARKWEB_ERR_SSL_BAD_RECORD_MAC_ALERT = -126 | The SSL peer sent us a fatal **BAD_RECORD_MAC** alert. This usually occurs when the server cannot support **DEFLATE** normally.|
 | ARKWEB_ERR_PROXY_AUTH_REQUESTED = -127 | The proxy requests authentication for establishing a tunnel.|
 | ARKWEB_ERR_PROXY_CONNECTION_FAILED = -130 | The connection to the proxy server fails. This is because an error occurs when the host resolves the name or connects its socket to the proxy server. Note that this does not include errors during the **HTTP CONNECT**.|
 | ARKWEB_ERR_MANDATORY_PROXY_CONFIGURATION_FAILED = -131 | The mandatory proxy configuration failed. Currently, this means that a mandatory PAC script cannot be obtained, parsed, or executed.|
@@ -137,7 +137,7 @@ Enumerates the error codes of the ArkWeb network protocol stack.
 | ARKWEB_ERR_SSL_SERVER_CERT_BAD_FORMAT = -167 | The SSL server provides a certificate that cannot be decoded. This is not a certificate error code because no **X509Certificate** object is available. This error is fatal.|
 | ARKWEB_ERR_CT_STH_PARSING_FAILED = -168 | Certificate Transparency: The received **Signed Tree Head** cannot be parsed.|
 | ARKWEB_ERR_CT_STH_INCOMPLETE = -169 | Certificate transparency: The received **Signed Tree Head** can be successfully parsed into JSON, but some fields are missing.|
-| ARKWEB_ERR_UNABLE_TO_REUSE_CONNECTION_FOR_PROXY_AUTH = -170 | The connection to send proxy authentication credentials cannot be reused before **AuthController** is start. The caller should reconnect the **AuthController**. This error is only used internally in the network stack.|
+| ARKWEB_ERR_UNABLE_TO_REUSE_CONNECTION_FOR_PROXY_AUTH = -170 | The connection to send proxy authentication credentials cannot be reused before **AuthController** is started. The caller should reconnect the **AuthController**. This error is only used internally in the network stack.|
 | ARKWEB_ERR_CT_CONSISTENCY_PROOF_PARSING_FAILED = -171 | Certificate transparency: The received consistency proof cannot be parsed.|
 | ARKWEB_ERR_SSL_OBSOLETE_CIPHER = -172 | The SSL server requires an obsolete cipher suite. In one or two version updates after this cipher suite is removed, as a rollback policy, this error is temporarily signaled and then the rollback policy is removed.|
 | ARKWEB_ERR_WS_UPGRADE = -173 | This error code is used to cancel the **URLRequest** when the WebSocket handshake is successful and the connection has been upgraded.|
@@ -180,7 +180,7 @@ Enumerates the error codes of the ArkWeb network protocol stack.
 | ARKWEB_ERR_INVALID_CHUNKED_ENCODING = -321 | The chunked encoding is invalid.|
 | ARKWEB_ERR_METHOD_UNSUPPORTED = -322 | The server does not support the request method.|
 | ARKWEB_ERR_UNEXPECTED_PROXY_AUTH = -323 | The response value is **407**, indicating proxy authentication is required, but the host does not send the request to the proxy.|
-| ARKWEB_ERR_EMPTY_RESPONSE = -324 | The server closes the connection and does not response.|
+| ARKWEB_ERR_EMPTY_RESPONSE = -324 | The server closes the connection and does not respond.|
 | ARKWEB_ERR_RESPONSE_HEADERS_TOO_BIG = -325 | The response headers are too big.|
 | ARKWEB_ERR_PAC_SCRIPT_FAILED = -327 | The PAC script failed.|
 | ARKWEB_ERR_REQUEST_RANGE_NOT_SATISFIABLE = -328 | The response code is 416, indicating the server cannot meet the request range.|
