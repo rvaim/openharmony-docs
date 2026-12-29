@@ -8,7 +8,7 @@
 <!-- md-trans-meta sourceCommit=f71a85ffa110140b2d301b0df49d47f80cfb7684 translatedAt=2026-12-10T08:11:05.898Z nl=1 -->
 
 - [About This Kit](ndk-development-overview.md)
-- [Samples for NDK Development](napi-samples.md)
+- [Native Development Kit Samples](napi-samples.md)
 - [Creating an NDK Project](create-with-ndk.md)
 - Building an NDK Project<!--build-with-ndk-->
   - [Overview](build-with-ndk-overview.md)

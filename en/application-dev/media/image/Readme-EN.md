@@ -8,7 +8,7 @@
 <!-- md-trans-meta sourceCommit=dbdb2f6bafda295ad00c61acc3a71c8eeba0839c translatedAt=2026-12-08T03:24:28.100Z nl=1 -->
 
 - [About This Kit](image-overview.md)
-- [Samples for Image Kit Guides](image-kit-samples.md)
+- [Image Kit Samples](image-kit-samples.md)
 - Image Development (ArkTS)<!--image-arkts-dev-->
   - Image Decoding<!--image-decoding-arts-->
     - [Using ImageSource to Decode Images](image-decoding.md)

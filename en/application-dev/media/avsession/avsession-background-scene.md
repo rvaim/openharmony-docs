@@ -167,6 +167,5 @@ The development steps for background playback of an audio and video application 
 
 - [Accessing AVSession](avsession-access-scene.md)
 - [About This Kit](avsession-overview.md)
-- [Samples for AVSession Kit Guides](avsession-kit-samples.md)
 
 <!--no_check-->

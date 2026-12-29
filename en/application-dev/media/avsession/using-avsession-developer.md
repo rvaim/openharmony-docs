@@ -668,4 +668,3 @@ The following sample is provided to help you better understand how to develop th
 - [AVSession Provider (C/C++)](using-ohavsession-developer.md)
 - [Local AVSession Overview](local-avsession-overview.md)
 - [Accessing AVSession](avsession-access-scene.md)
-- [Samples for AVSession Kit Guides](avsession-kit-samples.md)
