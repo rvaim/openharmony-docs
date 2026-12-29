@@ -1,4 +1,4 @@
-# ArkUI_LightEffectOptionsHandle
+# ArkUI_LightEffectOptions*
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @hehongyang3-->
