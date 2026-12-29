@@ -223,7 +223,7 @@ type SubHeaderV2SelectOnSelect = (selectedIndex: number, selectedContent?: strin
 
 type SubHeaderV2OperationItemType = ResourceStr | SymbolGlyphModifier
 
-SubHeaderV2OperationItemType
+操作区元素内容的联合类型。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
