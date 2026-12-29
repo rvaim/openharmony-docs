@@ -1,4 +1,4 @@
-# 剪贴板工具（ohos-pasteboard）
+# 剪贴板命令（ohos-pasteboard）
 
 <!--Kit: Basic Services Kit-->
 <!--Subsystem: MiscServices-->

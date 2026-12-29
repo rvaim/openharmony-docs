@@ -173,7 +173,7 @@ static int32_t TestJSVM() {
 ```
 
 预期的输出：
-``` ts
+```txt
 JSVM API TEST: {"42":0,"x":1,"_y":2,"$z":3,"foo":"foo"}
 JSVM API TEST: {"42":0,"x":1,"foo":"foo"}
 JSVM API TEST: {"42":100,"x":1}
@@ -214,7 +214,7 @@ static const char *STR_TASK = R"JS(
     return obj;
   }
 
-  // 使用Longque JSVM API之后的代码
+  // 使用Longque JS API之后的代码
   function opt(underlying) {
     var delegate = __Longque__.createDelegate(
       underlying,
@@ -255,7 +255,7 @@ static const char *STR_TASK = R"JS(
     const n = 10000;
     // 测试原js代码的运行时间
     doTest('base', base, underlying, n);
-    // 测试使用Longque JSVM API之后的运行时间
+    // 测试使用Longque JS API之后的运行时间
     doTest('opt', opt, underlying, n);
   }
 
@@ -323,7 +323,7 @@ static int32_t TestJSVM() {
 ```
 
 某次测试的输出：
-``` ts
+```txt
 JSVM API TEST: [base] Time cost: 414 ms
 JSVM API TEST: [opt] Time cost: 148 ms
 ```

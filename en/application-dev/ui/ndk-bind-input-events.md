@@ -9,7 +9,7 @@
 
 NDK APIs provide the capability of listening to and processing basic input events. You can bind click events ([NODE_ON_CLICK_EVENT](../reference/apis-arkui/capi-native-node-h.md#arkui_nodeeventtype)), touch events ([NODE_TOUCH_EVENT](../reference/apis-arkui/capi-native-node-h.md#arkui_nodeeventtype)), mouse events ([NODE_ON_MOUSE](../reference/apis-arkui/capi-native-node-h.md#arkui_nodeeventtype)), hover events ([NODE_ON_HOVER_EVENT](../reference/apis-arkui/capi-native-node-h.md#arkui_nodeeventtype)), axis events ([NODE_ON_AXIS](../reference/apis-arkui/capi-native-node-h.md#arkui_nodeeventtype)), and key events ([NODE_ON_KEY_EVENT](../reference/apis-arkui/capi-native-node-h.md#arkui_nodeeventtype)), and then obtain event details through the callback in the event receiver.
 
-The following examples are based on [Integrating with ArkTS Pages](ndk-access-the-arkts-page.md). For detals, see [Full Example](#full-example).
+The following examples are based on [Integrating with ArkTS Pages](ndk-access-the-arkts-page.md). For details, see [Full Example](#full-example).
 
 ## Click Event
 

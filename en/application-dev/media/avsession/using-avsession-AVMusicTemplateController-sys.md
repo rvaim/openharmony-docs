@@ -12,7 +12,7 @@ status: active
 <!--Owner: @gcw_gyH0B0hP-->
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chen-gong1-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=a0c5e2e8fc9718e9d7d2d85df31fb6385336f1aa translatedAt=2026-12-07T08:21:25.090Z nl=1 -->
 
 Starting from API version 23, the audio template capability is supported, which enables a system application to create an audio template controller for unified management of media applications that integrate with the audio template. The controller provides a unified user interface for features such as playlists, favorites, and media details, and supports media playback controls such as play, pause, search, and favorite. This section describes the system APIs for the audio template capability and the basic development workflow, including listening for media applications that integrate with the audio template, querying media data, and sending playback control commands to media applications. For details about media application integration, see [Using the Audio Template](using-avsession-AVMusicTemplate.md).

@@ -194,7 +194,7 @@ It is assumed that the application has six startup tasks. The dependencies betwe
 | dependencies | Array holding the class names of other startup tasks on which this task depends.| Object array| Optional, defaults to an empty array|
 | excludeFromAutoStart | Whether to exclude automatic mode. For details, see [Changing Startup Mode](#changing-startup-mode).<br>- **true**: manual mode.<br>- **false**: automatic mode.<br>**NOTE**<br> This field must be set to **true** for the HSP and HAR.| Boolean| Optional, defaults to **false**|
 | runOnThread | Thread where the startup task is executed.<br>- **mainThread**: executed in the main thread.<br>- **taskPool**: executed in an asynchronous thread.| String| Optional, defaults to **mainThread**|
-| waitOnMainThread | Whether the main thread needs to wait until the startup task finishes execution. This parameter is valid only when **runOnThread** is set to **taskPool**.<br>- **true**: The main thread loads the application home page only the startup task finishes execution.<br>- **false**: The main thread does not wait for the startup task to finish execution.| Boolean| Optional, defaults to **true**|
+| waitOnMainThread | Whether the main thread needs to wait until the startup task finishes execution. This parameter is valid only when **runOnThread** is set to **taskPool**.<br>- **true**: The main thread loads the application home page only after the startup task finishes execution.<br>- **false**: The main thread does not wait for the startup task to finish execution.| Boolean| Optional, defaults to **true**|
 | matchRules | Used to filter startup tasks that should be initiated in automatic mode to expedite the application launch process. It is ideal for scenarios where you need to quickly pull up a particular page, such as transitions triggered by home screen widgets, notifications, or intent calls, to provide a seamless one-step experience for accessing functional services. For details, see [Adding Task Matching Rules](#adding-task-matching-rules).<br>**NOTE**<br>- This field is supported since API version 20 and can be configured only in HAPs.<br>- This field takes precedence over **excludeFromAutoStart**. If none of the startup tasks match, the tasks are processed according to their **excludeFromAutoStart** settings.| Object| Optional|
 | schedulerPhase | Scheduling phase for startup tasks. For details about the setting procedure, see [Setting the Startup Task Scheduling Phase](#setting-the-startup-task-scheduling-phase).<br>- **preAbilityStageLoad**: The startup task and its dependent tasks are scheduled and executed before the AbilityStage module is loaded.<br>- **postAbilityStageLoad**: The startup task and its dependent tasks are scheduled and executed after the AbilityStage module is loaded.<br> **NOTE**<br>- This field is supported since API version 21 and can be configured only in HAPs.<br>- "AbilityStage module loading" here refers to the loading of the **AbilityStage.ets** file and its dependent modules. For details, see [Loading Process of Modular Operation](../arkts-utils/module-principle.md#loading-process-of-modular-operation).| String| Optional, defaults to **postAbilityStageLoad**|
 
@@ -206,7 +206,7 @@ It is assumed that AppStartup has six .so file preloading tasks. The dependencie
 
 ![app-startup-so-task](figures/app-startup-so-task.png)
 
-1. Create.so files by referring to [Node-API](../napi/use-napi-process.md). In this example, the six files are named from **libentry_001.so** to **libentry_006.so**.
+1. Create .so files by referring to [Node-API](../napi/use-napi-process.md). In this example, the six files are named from **libentry_001.so** to **libentry_006.so**.
 2. Add the configuration information of the .so file preloading tasks to the **startup_config.json** file.
 
    The following is an example of the **startup_config.json** file:
@@ -548,7 +548,7 @@ To achieve a one-step direct experience for functional services when launching a
 You can add match rules in either of the following ways:
 
 * Using **uris**, **actions**, and **insightIntents** fields in **matchRules**: Match different startup tasks and .so file preloading tasks based on the URI, action, or intent name when the UIAbility is launched.
-* Using **customization** in **matchRules**: If the above methods do not meet your needs, you can define custom matching rule.
+* Using **customization** in **matchRules**: If the above methods do not meet your needs, you can define custom matching rules.
 
   **Table 5** Description of matchRules fields
 

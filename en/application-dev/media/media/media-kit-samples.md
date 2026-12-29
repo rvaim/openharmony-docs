@@ -12,7 +12,7 @@ status: active
 <!--Owner: @chennotfound-->
 <!--Designer: @chennotfound-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=cf8899e4dd47284af677834de5ce2e275f700a8a translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 | Category | Sample | Language | Scenario |

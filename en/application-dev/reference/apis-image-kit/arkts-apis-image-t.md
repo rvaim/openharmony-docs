@@ -5,7 +5,7 @@
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=62f43af624b3dd8e087aab6967d3e43810260062 translatedAt=2026-08-03T03:57:18.253Z pushedAt=2026-08-04T03:49:34.427Z -->
 
 This module defines type aliases related to image processing, primarily including value types for PixelMap HDR metadata. These aliases are used in conjunction with the HdrMetadataKey keys to standardize the expression and transmission of metadata in HDR image processing.

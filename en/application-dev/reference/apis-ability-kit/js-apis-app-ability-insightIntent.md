@@ -61,7 +61,7 @@ You can define intent entities by inheriting this class. The child class must be
 
 ## IntentResult\<T><sup>20+</sup>
 
-Return result of intent execution, which supports [generic types](../../quick-start/arkts-language-guide-generics.md#generic-classes).
+Return result of intent execution, which supports [generic types](../../quick-start/arkts-language-guide-generics.md#generic-classes-and-generic-interfaces).
 
 **System capability**: SystemCapability.Ability.AbilityRuntime.Core
 

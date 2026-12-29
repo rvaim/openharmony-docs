@@ -1098,7 +1098,7 @@ Closes the USB device pipe.
 
 1. Call [usbManager.getDevices](#usbmanagergetdevices) to obtain the device list;
 2. Call [usbManager.requestRight](#usbmanagerrequestright) to request the device access permission.
-3. Call [usbManager.connectDevice](#usbmanagerconnectdevice) to obtain **devicepipe** as an input parameter.
+3. Call [usbManager.connectDevice](#usbmanagerconnectdevice) to obtain **USBDevicePipe** as an input parameter.
 
 **System capability**: SystemCapability.USB.USBManager
 
@@ -1441,7 +1441,7 @@ Resets the USB device. This API is applicable to scenarios where the USB device 
 
 1. Call [usbManager.getDevices](#usbmanagergetdevices) to obtain the USB device list.
 2. Call [usbManager.requestRight](#usbmanagerrequestright) to request the device access permission.
-3. Call [usbManager.connectDevice](#usbmanagerconnectdevice) to obtain **devicepipe** as an input parameter.
+3. Call [usbManager.connectDevice](#usbmanagerconnectdevice) to obtain **USBDevicePipe** as an input parameter.
 
 **System capability**: SystemCapability.USB.USBManager
 
@@ -1618,7 +1618,7 @@ Represents a USB interface. One [USBConfiguration](#usbconfiguration) object can
 
 ## USBConfiguration
 
-Represents the USB configuration. One [USBDevice](#usbdevice) can contain multiple **USBConfig** instances.
+Represents the USB configuration. One [USBDevice](#usbdevice) can contain multiple **USBConfiguration** instances.
 
 **System capability**: SystemCapability.USB.USBManager
 

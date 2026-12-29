@@ -698,7 +698,7 @@ Instantiates the **ColorMetrics** class using colors in RGB or RGBA format.
 
 static colorWithSpace(colorSpace: ColorSpace, red: number, green: number, blue: number, alpha?: number): ColorMetrics
 
-Instantiates the **ColorMetrics** class using [ColorSpace](./arkui-ts/ts-appendix-enums.md#colorspace20) and RGBA colorS. Only the red, green, and blue attributes support color configuration in the display-p3 color space, and the alpha attribute is not affected by the color space.
+Instantiates the **ColorMetrics** class using [ColorSpace](./arkui-ts/ts-appendix-enums.md#colorspace20) and RGBA colors. Only the red, green, and blue attributes support color configuration in the display-p3 color space, and the alpha attribute is not affected by the color space.
 
 **Atomic service API**: This API can be used in atomic services since API version 20.
 
@@ -2108,7 +2108,7 @@ Sets the content blur effect. The blur radius can be used to control the blur de
 
 | Name    | Type    | Read-Only| Optional| Description                                    |
 | -------- | -------- | ---- | ---- | ---------------------------------------- |
-| radius   | number   | No   | No   | Blur radius.<br>Unit: px<br>Value range: [0, +∞). Default value: **0**. A negative value, **NaN**, and **Infinity** are invalid and treated as the default value. A larger value indicates a more obvious background blur effect. If the value is **0**, the background is not blurred. |
+| radius   | number   | No   | No   | Blur radius.<br>Unit: px<br>Value range: [0, +∞). Default value: **0**. A negative value, **NaN**, and **Infinity** are invalid and treated as the default value. A larger value indicates a more obvious content blur effect. If the value is **0**, the content is not blurred. |
 | grayscale | [number, number] | No   | Yes   | Grayscale blur, with two parameters in the value range of [0, 127]. The default value is [0, 0].  A value out of range is treated as the default value. The levels of black and white in the image are adjusted to make them tend toward gray for a softer and more pleasing appearance. It has no effect on the adjustment of colors in the image. The first parameter indicates the degree of brightening the black color, and the second parameter indicates the degree of darkening the white color. A larger value indicates a more obvious adjustment (black and white become more gray). For example, if the value specified is (20, 20), the RGB value [0, 0, 0] (black) is adjusted to [20, 20, 20] (0+20), RGB value [255, 255, 255] (white) is adjusted to [235, 235, 235] (255-20), and the color pixels remain unchanged in the image.      |
 
 ## ForegroundBlur
@@ -2125,4 +2125,4 @@ Sets the foreground blur effect. The blur radius can be used to control the blur
 
 | Name  | Type  | Read-Only| Optional| Description                               |
 | ------ | ------ | ---- | ---- | ----------------------------------- |
-| radius | number | No | No | Blur radius.<br>Unit: px<br>Value range: [0, +∞). Default value: **0**. A negative value, **NaN**, and **Infinity** are invalid and treated as the default value. A larger value indicates a more obvious background blur effect. If the value is **0**, the background is not blurred. |
+| radius | number | No | No | Blur radius.<br>Unit: px<br>Value range: [0, +∞). Default value: **0**. A negative value, **NaN**, and **Infinity** are invalid and treated as the default value. A larger value indicates a more obvious foreground blur effect. If the value is **0**, the foreground is not blurred. |

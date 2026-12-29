@@ -253,7 +253,7 @@ let service: AccountUserService = new AccountUserService();
 
 使用`import Name from 'path'`导入模块的默认导出，名称无需与导出时一致。
 
-<!-- @[default_import_usage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/DefaultImport.ets) -->
+<!-- @[default_import_usage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/DefaultImportUsage.ets) -->
 
 ``` TypeScript
 import Logger from '../common/Logger';
@@ -408,10 +408,10 @@ async function loadByName(name: string): Promise<string> {
 
 ``` TypeScript
 // main.ts
-import lazy { a } from './mod1';  // 冷启动时不执行mod1.ts的顶层代码
+import lazy { a } from './mod1'; // 冷启动时不执行mod1.ts的顶层代码
 
 export function loadOnDemand(): string {
-  return a;  // a首次被使用时，才触发mod1.ts的加载与执行
+  return a; // a首次被使用时，才触发mod1.ts的加载与执行
 }
 ```
 

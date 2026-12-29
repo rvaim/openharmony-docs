@@ -277,7 +277,7 @@ struct TimePickerDialogExample {
 }
 ```
 
-<!--Del--> <!--DelEnd-->
+![TimePickerDialog](figures/TimePickerDialog_HoverMode.gif)
 
 ### Example 4: Setting the Dialog Box Position
 

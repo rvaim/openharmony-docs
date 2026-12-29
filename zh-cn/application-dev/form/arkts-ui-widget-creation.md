@@ -35,7 +35,7 @@ ArkTS卡片创建完成，在开发卡片过程中，支持对卡片进行[实�
 - 在选择卡片的开发语言类型（Language）时，选择ArkTS选项。选择卡片支持的外观规格（Support dimension）时，选择期望的卡片尺寸，然后选择默认的外观规格（Default dimension），最后点击"Finish"，即可完成ArkTS卡片创建。详细的卡片外观规格可参考[form_config.json](arkts-ui-widget-configuration.md#配置文件字段说明)配置文件，后续也可以在form_config.json配置文件中修改卡片规格。<br>
    ![WidgetProjectCreate3](figures/创建共hap包卡片_3.png)
 
-   建议根据实际使用场景命名卡片名称，ArkTS卡片创建完成后，工程中会新增如下卡片相关文件：卡片生命周期管理文件（EntryFormAbility.ets）、卡片页面文件（WidgetCard.ets）和卡片配置文件（form_config.json）。填写卡片配置之后点击【Finish】。<br>
+   建议根据实际使用场景命名卡片，ArkTS卡片创建完成后，工程中会新增如下卡片相关文件：卡片生命周期管理文件（EntryFormAbility.ets）、卡片页面文件（WidgetCard.ets）和卡片配置文件（form_config.json）。填写卡片配置之后点击【Finish】。<br>
    ![WidgetProjectView](figures/共hap包卡片目录结构.png)
 ## 方式二：独立包方式创建卡片
 **1. 新建工程**<br>

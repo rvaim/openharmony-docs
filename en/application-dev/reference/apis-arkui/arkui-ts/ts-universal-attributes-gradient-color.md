@@ -135,7 +135,7 @@ Sets the sweep gradient effect of a component, applying a color gradient that ro
 
 | Name | Type                                                        | Mandatory| Description                                                        |
 | ------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| options | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[SweepGradientOptions](#sweepgradientoptions18) | Yes | Configuration options of the sweep gradient. Only draws angles within the range of 0 to 360 degrees. When the angle exceeds the range of 0 to 360 degrees, no gradient transition effect is drawn, and only the color corresponding to the gradient boundary is used for filling.<br>When the value of options is undefined, the effect without an sweep gradient is restored. |
+| options | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[SweepGradientOptions](#sweepgradientoptions18) | Yes | Configuration options of the sweep gradient. Only draws angles within the range of 0 to 360 degrees. When the angle exceeds the range of 0 to 360 degrees, no gradient transition effect is drawn, and only the color corresponding to the gradient boundary is used for filling.<br>When the value of options is undefined, the effect without a sweep gradient is restored. |
 
 **Return value**
 

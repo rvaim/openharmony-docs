@@ -376,7 +376,7 @@ HiDebug C/C++接口功能独立，需要获取调试信息时直接调用。具�
 
 > **注意：**
 >
-> 该功能仅支持ARM64架构，且仅可在debug版本应用中使用，需配合[hiprofiler](hiprofiler.md#async_type参数介绍)调优组件并参考[步骤二运行工程](#步骤二运行工程)中使能配置参数才能追踪完整的异步调用栈。
+> 该功能仅支持ARM64架构，且仅可在使用[debug模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)构建的应用中使用，需配合[hiprofiler](hiprofiler.md#async_type参数介绍)调优组件并参考[步骤二运行工程](#步骤二运行工程)中使能配置参数才能追踪完整的异步调用栈。
 
 ### 步骤一：新增异步上下文管理接口示例代码
 

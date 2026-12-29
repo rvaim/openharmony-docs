@@ -13,7 +13,7 @@ status: active
 <!--Owner: @rchdlee-->
 <!--Designer: @dpy2650--->
 <!--Tester: @cyakee-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=da1f41734b7712dc6f8b46b5a6e8490d1cb396d1 translatedAt=2026-12-07T07:46:13.150Z nl=1 -->
 
 This topic describes synchronous video encoding. In synchronous mode, you poll for input and output buffers. Use this mode when your application needs to request buffers explicitly to submit frames. Prefer [Asynchronous Video Encoding](video-encoding.md).
@@ -379,7 +379,7 @@ The following walks you through how to implement the entire video encoding proce
 
 8. (Optional) Call **OH_VideoEncoder_Flush()** to flush the encoder.
 
-   After **OH_VideoEncoder_Flush** is called, the encoder remains in the Running state, but the input and output data and parameter set (such as the H.264 PPS/SPS) buffered in the encoder are cleared. To continue encoding, you must call **OH_VideoEncoder_Start** again.
+   After **OH_VideoEncoder_Flush** is called, the encoder enters the Flushed substate of the Executing state. This clears the input and output data and parameter sets (such as H.264 PPS/SPS) buffered in the encoder. To continue encoding, you must call **OH_VideoEncoder_Start** again.
 
    <!-- @[encoder_flush](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_encoder.cpp) -->
 

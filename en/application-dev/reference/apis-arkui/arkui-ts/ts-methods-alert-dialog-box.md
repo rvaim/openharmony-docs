@@ -877,4 +877,4 @@ struct AlertDialogExample {
 }
 ```
 
-<!--Del--> <!--DelEnd-->
+![Setting the dialog to adapt to handedness](figures/alertdialoghandedness.gif)

@@ -5,7 +5,7 @@
 <!--Designer: @hehongyang3-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=37a41c7e4764d3e7f831e1f47fc28c3acf56e6c1 translatedAt=2026-11-03T08:46:47.771Z pushedAt=2026-11-04T01:49:56.497Z nl=1 -->
+<!-- md-trans-meta sourceCommit=bb6527f6537df3a4fce2081ed94eecc836053042 translatedAt=2026-12-16T08:51:23.873Z pushedAt=2026-12-18T02:39:56.636Z nl=1 -->
 
 ```c
 enum ArkUI_NodeAttributeType
@@ -1394,7 +1394,7 @@ NODE_SYSTEM_MATERIAL = 127
 
 System material attribute, which can be set, reset, and obtained as required through APIs.
 
-This attribute is available only for devices that support system materials. Otherwise, the error code [ARKUI_ERROR_CODE_ATTRIBUTE_OR_EVENT_NOT_SUPPORTED](./capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) will be returned when this attribute is set. You can call [OH_ArkUI_NativeModule_GetSystemMaterialSupported](./capi-native-material-h.md#oh_arkui_nativemodule_getsystemmaterialsupported) to check whether the device supports system materials. When this error code is encountered, it is recommended to first check whether the device supports system materials. If not, this attribute should not be used.
+This attribute can be used only on devices that support system materials. Otherwise, when this attribute is set, the error code [ARKUI_ERROR_CODE_ATTRIBUTE_OR_EVENT_NOT_SUPPORTED](./capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) is returned. When this error code is encountered, you are advised to first check whether the device supports system materials. If not, do not use this attribute. Whether a device supports system materials can be obtained by calling [OH_ArkUI_NativeModule_GetSystemMaterialSupported](capi-native-material-h.md#oh_arkui_nativemodule_getsystemmaterialsupported).
 
 The material effect varies depending on device computing power. A material level corresponding to a computing power level is defined by [ArkUI_MaterialLevel](./capi-native-material-h.md#arkui_materiallevel) and can be obtained through [OH_ArkUI_NativeModule_GetGlobalMaterialLevel](./capi-native-material-h.md#oh_arkui_nativemodule_getglobalmateriallevel). On devices related to the material level [ARKUI_MATERIAL_LEVEL_SMOOTH](./capi-native-material-h.md#arkui_materiallevel), setting **NODE_SYSTEM_MATERIAL** overrides the shadow effect of **NODE_SHADOW**/**NODE_CUSTOM_SHADOW**, the outline color of **NODE_OUTLINE_COLOR**, and the outline width of **NODE_OUTLINE_WIDTH**, and changes the component background color. On devices related to the material level [ARKUI_MATERIAL_LEVEL_EXQUISITE](./capi-native-material-h.md#arkui_materiallevel) or [ARKUI_MATERIAL_LEVEL_GENTLE](./capi-native-material-h.md#arkui_materiallevel), the shadow attribute is affected and a filter effect is added to the system material layer, generating a glass-like effect.
 
@@ -1462,5 +1462,3 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | Type | Description |
 | -- | -- |
 | .object | Linear gradient blur option object. The parameter type is [OH_ArkUI_LinearGradientBlurOptions](capi-arkui-nativemodule-oh-arkui-lineargradientbluroptions.md)*. The **OH_ArkUI_LinearGradientBlurOptions** object in the return value is a pointer to a static member. Therefore, do not call [OH_ArkUI_NativeModule_LinearGradientBlurOptions_Destroy](capi-native-type-visual-h.md#oh_arkui_nativemodule_lineargradientbluroptions_destroy) to release the returned object. When the attribute is not set or has been reset, the returned object contains the default values (**blurRadius** = **0**, **fractionStops** = **{0.0, 0.0, 0.0, 1.0}**, **direction** = [OH_ARKUI_LINEAR_GRADIENT_BLUR_DIRECTION_BOTTOM](capi-native-type-visual-h.md#oh_arkui_lineargradientblurdirection)). |
-
-<!--no_check-->

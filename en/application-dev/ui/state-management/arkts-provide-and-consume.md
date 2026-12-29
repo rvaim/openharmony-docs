@@ -1113,7 +1113,7 @@ class TextNodeController extends NodeController {
 
   removeBuilderNode(): void {
     if (this.rootNode && this.builderNode) {
-      // Remove from the BuildNode node under the rootNode node.
+      // Remove from the BuilderNode node under the rootNode node.
       try {
         this.rootNode.removeChild(this.builderNode.getFrameNode());
       } catch (e) {

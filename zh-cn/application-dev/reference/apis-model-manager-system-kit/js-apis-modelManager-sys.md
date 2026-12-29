@@ -6,7 +6,7 @@
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
 
-为系统应用提供模型管理能力，如管理系统AI模型。模型接入模型管理后可实现更新检查、下载、暂停、恢复、取消、状态信息查询、下载授权结果上报与模型状态订阅。
+为系统应用提供模型管理能力，如管理系统AI模型。模型接入模型管理后可实现更新检查、下载、暂停、恢复、取消、状态信息查询、下载授权结果上报、模型使用行为上报与模型状态订阅，适用于系统应用需要统一管理AI模型生命周期的场景。
 
 > **说明：**
 >
@@ -43,7 +43,7 @@ import { modelManager } from '@kit.ModelManagerSystemKit';
 
 ## ModelStatusInfo
 
-模型的状态信息，继承自[ModelInfo](#modelinfo)，可通过[getInstallModelInfo](#modelmanagergetinstallmodelinfo)查询获取，也可通过[onModelStatusChange](#modelmanageronmodelstatuschange)回调上报。
+模型的状态信息，继承自[ModelInfo](#modelinfo)，可通过[getInstallModelInfo()](#modelmanagergetinstallmodelinfo)查询获取，也可通过[onModelStatusChange()](#modelmanageronmodelstatuschange)回调上报。
 
 **起始版本：** 26.1.0
 
@@ -243,7 +243,7 @@ downloadModel(modelInfo: ModelInfo): Promise&lt;void&gt;
 > - 必须存在可下载的版本；若模型已是最新版本，将返回错误码[37002004](errorcode-modelManager.md#37002004-无可用新版本)。
 > - 对于允许蜂窝网络下载的模型，该接口可能在未获得用户授权时触发系统授权弹窗。服务端在授权通过时自行启动下载任务。
 > - 若该模型已有下载任务，本接口仅入队请求，Promise立即解析。
-> - 若未通过[onModelStatusChange](#modelmanageronmodelstatuschange)注册回调，状态变化及下载进度不会送达。
+> - 若未通过[onModelStatusChange()](#modelmanageronmodelstatuschange)注册回调，状态变化及下载进度不会送达。
 
 **起始版本：** 26.1.0
 
@@ -440,7 +440,7 @@ cancelDownload(modelInfo: ModelInfo): Promise&lt;void&gt;
 >
 > - 若存在已安装版本，调用该接口取消成功后模型状态变为READY。
 > - 若不存在已安装的版本，调用本接口取消成功后状态变为UNDOWNLOADED。
-> - 已取消的任务不能恢复，如需重新下载请调用[downloadModel](#modelmanagerdownloadmodel)。
+> - 已取消的任务不能恢复，如需重新下载请调用[downloadModel()](#modelmanagerdownloadmodel)。
 
 **起始版本：** 26.1.0
 
@@ -502,7 +502,7 @@ try {
 
 onModelStatusChange(modelName: string, callback: Callback&lt;ModelStatusInfo&gt;): void
 
-订阅指定模型的状态变化的监听事件。
+订阅指定模型的状态变化事件。若需接收[downloadModel()](#modelmanagerdownloadmodel)等接口触发的状态变化及下载进度，需先通过本接口注册回调。
 
 **起始版本：** 26.1.0
 

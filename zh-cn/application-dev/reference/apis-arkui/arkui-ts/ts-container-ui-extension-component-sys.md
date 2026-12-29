@@ -232,6 +232,59 @@ type ReceiveCallback = [Callback](../../apis-basic-services-kit/js-apis-base.md#
 | areaChangePlaceholder<sup>14+</sup> | Record<string, [ComponentContent](../js-apis-arkui-ComponentContent.md)>      | 否 | 是   | 设置尺寸变化占位符，在UIExtensionComponent尺寸发生变化并且UIExtensionAbility内部渲染未完成时显示，key值仅支持"FOLD_TO_EXPAND"(折叠展开尺寸变化)、"UNDEFINED"(默认尺寸变化)，传入其他key值时不生效。不设置时默认不显示尺寸变化占位内容。 |
 | windowModeFollowStrategy<sup>18+</sup> | [WindowModeFollowStrategy](#windowmodefollowstrategy18)   | 否 | 是   | 提供接口以支持设置窗口Mode，使其能够跟随宿主或UIExtensionAbility。<br> 默认值：FOLLOW_UI_EXTENSION_ABILITY_WINDOW_MODE |
 
+**示例：**
+
+本示例展示通过UIExtensionOptions中的dpiFollowStrategy参数设置DPI跟随策略的方法。
+
+本示例将dpiFollowStrategy设置为[DpiFollowStrategy](#dpifollowstrategy12).FOLLOW_HOST_DPI，即DPI跟随宿主。页面顶部的文本用于显示当前设置的DPI跟随策略。
+
+使用方入口界面Index.ets内容如下：
+```ts
+@Entry
+@Component
+struct Index {
+  @State dpiStrategy: DpiFollowStrategy = DpiFollowStrategy.FOLLOW_HOST_DPI;
+
+  // 获取当前DPI策略的可读字符串
+  getDpiStrategyText(): string {
+    if (this.dpiStrategy === DpiFollowStrategy.FOLLOW_HOST_DPI) {
+      return '0(FOLLOW_HOST_DPI)'
+    } else if (this.dpiStrategy === DpiFollowStrategy.FOLLOW_UI_EXTENSION_ABILITY_DPI) {
+      return '1(FOLLOW_UI_EXTENSION_ABILITY_DPI)'
+    } else {
+      return '2(FOLLOW_HOST_DPI_ALL)'
+    }
+  }
+
+  build() {
+    Row() {
+      Column() {
+        Text('当前DPI策略: ' + this.getDpiStrategyText())
+          .fontSize(18)
+          .fontColor(Color.Red)
+          .margin({ top: 10, bottom: 10 })
+        UIExtensionComponent({
+          bundleName: "com.example.dpisample",
+          abilityName: "UIExtensionProvider",
+          parameters: {
+            "ability.want.params.uiExtensionType": "sys/commonUI",
+          }},
+          {
+            dpiFollowStrategy: this.dpiStrategy
+          })
+          .width(300)
+          .height(400)
+          .border({ width: 5, color: Color.Blue })
+      }
+      .width('100%')
+      .height('100%')
+    }
+  }
+}
+```
+
+完整示例请参见[设置DPI跟随策略](../../../ui/arkts-ui-extension-components-sys.md#设置dpi跟随策略)。
+
 ## DpiFollowStrategy<sup>12+</sup>
 
 **模型约束：** 此接口仅可在Stage模型下使用。

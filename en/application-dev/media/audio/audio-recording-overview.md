@@ -12,7 +12,7 @@ status: active
 <!--Owner: @zyy0412-->
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=c65b1c23356cb0ceaf4b0eec5ef322f696dd4756 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 ## Selecting an Audio Recording Development Mode
@@ -39,4 +39,4 @@ In addition to the preceding classes, you can also use **AVRecorder** in Media K
 - The application must start recording when it runs in the foreground. It can switch to the background after the recording is started. Recording cannot be started in the background.
 - When recording audio, the app must use an appropriate recording stream type. For details, refer to [Choosing the Right Recording Stream Type](using-right-sourcetype-for-recording.md).
 - To check whether the microphone is occupied, refer to [Determining Whether the Microphone Is Occupied](audio-recording-stream-management.md#determining-whether-the-microphone-is-occupied).
-- If the application is required to record the screen, refer to [Using AVScreenCaptureRecorder to Record Screens and Write Them to Files (ArkTS)](../media/using-avscreencapture-ArkTs.md) and [Basic AVScreenCapture Recording Workflow (C/C++)](../media/using-avscreencapture-for-file.md).
+- If the application is required to record the screen, refer to [Using AVScreenCaptureRecorder to Record Screens and Write Them to Files (ArkTS)](../media/using-avscreencapture-ArkTs.md) and [Basic AVScreenCapture Recording Workflow (C/C++)](../media/avscreencapture-c-basic-process.md).

@@ -474,7 +474,7 @@ try {
 
 getKVStore&lt;T&gt;(storeId: string, options: Options): Promise&lt;T&gt;
 
-指定options和storeId，创建并获取分布式键值数据库，使用Promise回调。获取数据库后，在使用完毕时需调用[closeKVStore()](#closekvstore)关闭数据库释放资源。
+指定options和storeId，创建并获取分布式键值数据库，使用Promise异步回调。获取数据库后，在使用完毕时需调用[closeKVStore()](#closekvstore)关闭数据库释放资源。
 
 > **注意：**
 >
@@ -520,7 +520,7 @@ try {
     kvStoreType: distributedKVStore.KVStoreType.SINGLE_VERSION,
     securityLevel: distributedKVStore.SecurityLevel.S3,
     // 从API version 24开始，可使用rootDir指定数据库存储路径
-    rootDir: "/data/storage/el2/database/entry"
+    rootDir: '/data/storage/el2/database/entry'
   };
   kvManager.getKVStore<distributedKVStore.SingleKVStore>('storeId', options).then((store: distributedKVStore.SingleKVStore) => {
     console.info('Succeeded in getting KVStore');
@@ -646,7 +646,7 @@ const options: distributedKVStore.Options = {
   schema: undefined,
   securityLevel: distributedKVStore.SecurityLevel.S3,
   // 从API version 24开始，可使用rootDir指定数据库存储路径
-  rootDir: "/data/storage/el2/database/entry"
+  rootDir: '/data/storage/el2/database/entry'
 }
 try {
   kvManager.getKVStore<distributedKVStore.SingleKVStore>('storeId', options).then(async (store: distributedKVStore.SingleKVStore | null) => {
@@ -786,7 +786,7 @@ const options: distributedKVStore.Options = {
   schema: undefined,
   securityLevel: distributedKVStore.SecurityLevel.S3,
   // 从API version 24开始，可使用rootDir指定数据库存储路径
-  rootDir: "/data/storage/el2/database/entry"
+  rootDir: '/data/storage/el2/database/entry'
 }
 try {
   kvManager.getKVStore<distributedKVStore.SingleKVStore>('storeId', options).then(async (store: distributedKVStore.SingleKVStore | null) => {
@@ -1527,7 +1527,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
   let query: distributedKVStore.Query | null = new distributedKVStore.Query();
   if (query != null) {
-    query.equalTo('key', 'value');
+    query.equalTo('name', 'zhangsan');
     console.info('query is ' + query.getSqlLike());
     query.reset();
     console.info('query is ' + query.getSqlLike());
@@ -1582,7 +1582,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
   let query: distributedKVStore.Query | null = new distributedKVStore.Query();
   if (query != null) {
-    query.equalTo('field', 'value');
+    query.equalTo('name', 'zhangsan');
     console.info(`query is ${query.getSqlLike()}`);
   }
   query = null;
@@ -1635,7 +1635,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
   let query: distributedKVStore.Query | null = new distributedKVStore.Query();
   if (query != null) {
-    query.notEqualTo('field', 'value');
+    query.notEqualTo('name', 'zhangsan');
     console.info(`query is ${query.getSqlLike()}`);
   }
   query = null;
@@ -1687,7 +1687,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
-      query.greaterThan('field', 'value');
+      query.greaterThan('age', 18);
       console.info(`query is ${query.getSqlLike()}`);
     }
     query = null;
@@ -1741,7 +1741,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
-      query.lessThan('field', 'value');
+      query.lessThan('age', 18);
       console.info(`query is ${query.getSqlLike()}`);
     }
     query = null;
@@ -1795,7 +1795,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
-      query.greaterThanOrEqualTo('field', 'value');
+      query.greaterThanOrEqualTo('age', 18);
       console.info(`query is ${query.getSqlLike()}`);
     }
     query = null;
@@ -1849,7 +1849,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
-      query.lessThanOrEqualTo('field', 'value');
+      query.lessThanOrEqualTo('age', 18);
       console.info(`query is ${query.getSqlLike()}`);
     }
     query = null;
@@ -1901,7 +1901,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
-      query.isNull('field');
+      query.isNull('name');
       console.info(`query is ${query.getSqlLike()}`);
     }
     query = null;
@@ -1954,7 +1954,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
-      query.inNumber('field', [0, 1]);
+      query.inNumber('age', [18, 20]);
       console.info(`query is ${query.getSqlLike()}`);
     }
     query = null;
@@ -2007,7 +2007,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
-      query.inString('field', ['test1', 'test2']);
+      query.inString('name', ['zhangsan', 'lisi']);
       console.info(`query is ${query.getSqlLike()}`);
     }
     query = null;
@@ -2060,7 +2060,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
-      query.notInNumber('field', [0, 1]);
+      query.notInNumber('age', [18, 20]);
       console.info(`query is ${query.getSqlLike()}`);
     }
     query = null;
@@ -2113,7 +2113,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
-      query.notInString('field', ['test1', 'test2']);
+      query.notInString('name', ['zhangsan', 'lisi']);
       console.info(`query is ${query.getSqlLike()}`);
     }
     query = null;
@@ -2166,7 +2166,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
-      query.like('field', 'value');
+      query.like('name', 'zhangsan');
       console.info(`query is ${query.getSqlLike()}`);
     }
     query = null;
@@ -2219,7 +2219,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
-      query.unlike('field', 'value');
+      query.unlike('name', 'zhangsan');
       console.info(`query is ${query.getSqlLike()}`);
     }
     query = null;
@@ -2251,9 +2251,9 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
-      query.notEqualTo('field', 'value1');
+      query.greaterThan('age', 18);
       query.and();
-      query.notEqualTo('field', 'value2');
+      query.equalTo('name', 'zhangsan');
       console.info('query is ' + query.getSqlLike());
     }
     query = null;
@@ -2285,9 +2285,9 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
-      query.notEqualTo('field', 'value1');
+      query.equalTo('name', 'zhangsan');
       query.or();
-      query.notEqualTo('field', 'value2');
+      query.equalTo('name', 'lisi');
       console.info('query is ' + query.getSqlLike());
     }
     query = null;
@@ -2339,8 +2339,8 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
-      query.notEqualTo('field', 'value');
-      query.orderByAsc('field');
+      query.notEqualTo('name', 'zhangsan');
+      query.orderByAsc('age');
       console.info(`query is ${query.getSqlLike()}`);
     }
     query = null;
@@ -2392,8 +2392,8 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
-      query.notEqualTo('field', 'value');
-      query.orderByDesc('field');
+      query.notEqualTo('name', 'zhangsan');
+      query.orderByDesc('age');
       console.info(`query is ${query.getSqlLike()}`);
     }
     query = null;
@@ -2442,7 +2442,7 @@ let offset = 1;
 try {
   let query: distributedKVStore.Query | null = new distributedKVStore.Query();
   if (query != null) {
-    query.notEqualTo('field', 'value');
+    query.notEqualTo('name', 'zhangsan');
     query.limit(total, offset);
     console.info(`query is ${query.getSqlLike()}`);
   }
@@ -2495,7 +2495,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
   let query: distributedKVStore.Query | null = new distributedKVStore.Query();
   if (query != null) {
-    query.isNotNull('field');
+    query.isNotNull('name');
     console.info(`query is ${query.getSqlLike()}`);
   }
   query = null;
@@ -2528,7 +2528,7 @@ try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
       query.beginGroup();
-      query.isNotNull('field');
+      query.isNotNull('name');
       query.endGroup();
       console.info('query is ' + query.getSqlLike());
     }
@@ -2562,7 +2562,7 @@ try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
       query.beginGroup();
-      query.isNotNull('field');
+      query.isNotNull('name');
       query.endGroup();
       console.info('query is ' + query.getSqlLike());
     }
@@ -2671,7 +2671,7 @@ try {
 
 deviceId(deviceId:string):Query
 
-添加设备ID作为Key的前缀。
+添加设备ID作为键的前缀。
 > **说明：**
 >
 > 其中deviceId为[DeviceBasicInfo](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#devicebasicinfo)中的networkId，通过调用[deviceManager.getAvailableDeviceListSync()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
@@ -2707,7 +2707,9 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let query: distributedKVStore.Query | null = new distributedKVStore.Query();
     if (query != null) {
-      query.deviceId('deviceId');
+      // deviceId可从getAvailableDeviceListSync()返回的DeviceBasicInfo.networkId获取
+      const deviceId = 'A1B2C3D4E5F60718293A4B5C6D7E8F901A2B3C4D5E6F708192A3B4C5D6E78F90';
+      query.deviceId(deviceId);
       console.info(`query is ${query.getSqlLike()}`);
     }
 } catch (err) {
@@ -3324,7 +3326,8 @@ try {
       return;
     }
     console.info('Succeeded in putting data');
-    const deviceId = 'no_exist_device_id';
+    // deviceId可从getAvailableDeviceListSync()返回的DeviceBasicInfo.networkId获取
+    const deviceId = 'A1B2C3D4E5F60718293A4B5C6D7E8F901A2B3C4D5E6F708192A3B4C5D6E78F90';
     if (kvStore) {
       kvStore.removeDeviceData(deviceId, async (err: BusinessError) => {
         if (err) {
@@ -3393,7 +3396,8 @@ const VALUE_TEST_STRING_ELEMENT = 'value-string-001';
 try {
   kvStore!.put(KEY_TEST_STRING_ELEMENT, VALUE_TEST_STRING_ELEMENT).then(() => {
     console.info('Succeeded in putting data');
-    const deviceId = 'no_exist_device_id';
+    // deviceId可从getAvailableDeviceListSync()返回的DeviceBasicInfo.networkId获取
+    const deviceId = 'A1B2C3D4E5F60718293A4B5C6D7E8F901A2B3C4D5E6F708192A3B4C5D6E78F90';
     kvStore!.removeDeviceData(deviceId).then(() => {
       console.info('succeeded in removing device data');
       kvStore!.get(KEY_TEST_STRING_ELEMENT).then((data: boolean | string | number | Uint8Array) => {
@@ -3800,7 +3804,6 @@ try {
   }).catch((err: BusinessError) => {
     console.error(`Failed to get Entries. Code: ${err.code}, message: ${err.message}`);
   });
-  console.info('Succeeded in getting Entries');
 } catch (err) {
   let error = err as BusinessError;
   console.error(`Failed to get Entries. Code: ${error.code}, message: ${error.message}`);
@@ -3811,7 +3814,7 @@ try {
 
 getResultSet(keyPrefix: string, callback: AsyncCallback&lt;KVStoreResultSet&gt;): void
 
-从SingleKVStore数据库中获取具有指定前缀的结果集，使用callback异步回调。获取结果集后，在使用完毕时需调用[closeResultSet()](#closeresultset)关闭结果集释放资源。
+从SingleKVStore数据库中获取具有指定前缀的结果集，使用callback异步回调。使用完结果集后，需调用[closeResultSet()](#closeresultset)关闭结果集并释放资源。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -3868,7 +3871,7 @@ try {
         console.info('Succeeded in getting result set');
         resultSet = result;
         if (kvStore != null) {
-          kvStore.closeResultSet(resultSet, (err :BusinessError) => {
+          kvStore.closeResultSet(resultSet, (err: BusinessError) => {
             if (err) {
               console.error(`Failed to close resultset. Code: ${err.code}, message: ${err.message}`);
               return;
@@ -3889,7 +3892,7 @@ try {
 
 getResultSet(keyPrefix: string): Promise&lt;KVStoreResultSet&gt;
 
-从SingleKVStore数据库中获取具有指定前缀的结果集，使用Promise异步回调。获取结果集后，在使用完毕时需调用[closeResultSet()](#closeresultset)关闭结果集释放资源。
+从SingleKVStore数据库中获取具有指定前缀的结果集，使用Promise异步回调。使用完结果集后，需调用[closeResultSet()](#closeresultset)关闭结果集并释放资源。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -3963,7 +3966,7 @@ try {
 
 getResultSet(query: Query, callback: AsyncCallback&lt;KVStoreResultSet&gt;): void
 
-获取与指定Query对象匹配的KVStoreResultSet对象，使用callback异步回调。获取结果集后，在使用完毕时需调用[closeResultSet()](#closeresultset)关闭结果集释放资源。
+获取与指定Query对象匹配的KVStoreResultSet对象，使用callback异步回调。使用完结果集后，需调用[closeResultSet()](#closeresultset)关闭结果集并释放资源。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -4032,7 +4035,7 @@ try {
 
 getResultSet(query: Query): Promise&lt;KVStoreResultSet&gt;
 
-获取与指定Query对象匹配的KVStoreResultSet对象，使用Promise异步回调。获取结果集后，在使用完毕时需调用[closeResultSet()](#closeresultset)关闭结果集释放资源。
+获取与指定Query对象匹配的KVStoreResultSet对象，使用Promise异步回调。使用完结果集后，需调用[closeResultSet()](#closeresultset)关闭结果集并释放资源。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -4323,15 +4326,15 @@ try {
   }
   kvStore.putBatch(entries).then(async () => {
     console.info('Succeeded in putting batch');
+    const query = new distributedKVStore.Query();
+    query.prefixKey('batch_test');
+    kvStore.getResultSize(query).then((resultSize: number) => {
+      console.info('Succeeded in getting result set size');
+    }).catch((err: BusinessError) => {
+      console.error(`Failed to get result size. Code: ${err.code}, message: ${err.message}`);
+    });
   }).catch((err: BusinessError) => {
     console.error(`Failed to put batch. Code: ${err.code}, message: ${err.message}`);
-  });
-  const query = new distributedKVStore.Query();
-  query.prefixKey('batch_test');
-  kvStore.getResultSize(query).then((resultSize: number) => {
-    console.info('Succeeded in getting result set size');
-  }).catch((err: BusinessError) => {
-    console.error(`Failed to get result size. Code: ${err.code}, message: ${err.message}`);
   });
 } catch (err) {
   let error = err as BusinessError;
@@ -5674,25 +5677,25 @@ class KvstoreModel {
     console.info(`syncComplete : ${data}`);
   }
 
-  subscribeDataChange() {
+  subscribeSyncComplete() {
     try {
       if (kvStore != null) {
         kvStore.on('syncComplete', this.call);
       }
     } catch (err) {
       let error = err as BusinessError;
-      console.error(`Failed to subscribeDataChange. Code: ${error.code}, message: ${error.message}`);
+      console.error(`Failed to subscribeSyncComplete. Code: ${error.code}, message: ${error.message}`);
     }
   }
 
-  unsubscribeDataChange() {
+  unsubscribeSyncComplete() {
     try {
       if (kvStore != null) {
         kvStore.off('syncComplete', this.call);
       }
     } catch (err) {
       let error = err as BusinessError;
-      console.error(`Failed to unsubscribeDataChange. Code: ${error.code}, message: ${error.message}`);
+      console.error(`Failed to unsubscribeSyncComplete. Code: ${error.code}, message: ${error.message}`);
     }
   } 
 }
@@ -5817,6 +5820,8 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
   kvStore.rekey().then(() => {
     console.info('Success');
+  }).catch((err: BusinessError) => {
+    console.error(`Failed to rekey. Code: ${err.code}, message: ${err.message}`);
   });
 } catch (err) {
   let error = err as BusinessError;
@@ -5993,7 +5998,9 @@ try {
     }
     console.info('Succeeded in putting');
     if (kvStore != null) {
-      kvStore.get('localDeviceId', KEY_TEST_STRING_ELEMENT, (err: BusinessError, data: boolean | string | number | Uint8Array) => {
+      // deviceId可从getAvailableDeviceListSync()返回的DeviceBasicInfo.networkId获取
+      const deviceId = 'A1B2C3D4E5F60718293A4B5C6D7E8F901A2B3C4D5E6F708192A3B4C5D6E78F90';
+      kvStore.get(deviceId, KEY_TEST_STRING_ELEMENT, (err: BusinessError, data: boolean | string | number | Uint8Array) => {
         if (err) {
           console.error(`Failed to get. Code: ${err.code}, message: ${err.message}`);
           return;
@@ -6025,7 +6032,7 @@ get(deviceId: string, key: string): Promise&lt;boolean | string | number | Uint8
 | 参数名   | 类型 | 必填 | 说明                     |
 | -------- | -------- | ---- | ------------------------ |
 | deviceId | string   | 是   | 设备的networkId，标识要查询其数据的设备，不能为空。 |
-| key      | string   | 是   | 表示要查询Key值的键，不能为空且长度范围为1-[MAX_KEY_LENGTH](#constants)。    |
+| key      | string   | 是   | 表示要查询数据的键，不能为空且长度范围为1-[MAX_KEY_LENGTH](#constants)。    |
 
 **返回值：**
 
@@ -6055,7 +6062,9 @@ try {
   kvStore.put(KEY_TEST_STRING_ELEMENT, VALUE_TEST_STRING_ELEMENT).then(async () => {
     console.info('Succeeded in putting');
     if (kvStore != null) {
-      kvStore.get('localDeviceId', KEY_TEST_STRING_ELEMENT).then((data: boolean | string | number | Uint8Array) => {
+      // deviceId可从getAvailableDeviceListSync()返回的DeviceBasicInfo.networkId获取
+      const deviceId = 'A1B2C3D4E5F60718293A4B5C6D7E8F901A2B3C4D5E6F708192A3B4C5D6E78F90';
+      kvStore.get(deviceId, KEY_TEST_STRING_ELEMENT).then((data: boolean | string | number | Uint8Array) => {
         console.info('Succeeded in getting');
       }).catch((err: BusinessError) => {
         console.error(`Failed to get. Code: ${err.code}, message: ${err.message}`);
@@ -6262,7 +6271,9 @@ try {
     }
     console.info('Succeeded in putting batch');
     if (kvStore != null) {
-      kvStore.getEntries('localDeviceId', 'batch_test_string_key', (err: BusinessError, entries: distributedKVStore.Entry[]) => {
+      // deviceId可从getAvailableDeviceListSync()返回的DeviceBasicInfo.networkId获取
+      const deviceId = 'A1B2C3D4E5F60718293A4B5C6D7E8F901A2B3C4D5E6F708192A3B4C5D6E78F90';
+      kvStore.getEntries(deviceId, 'batch_test_string_key', (err: BusinessError, entries: distributedKVStore.Entry[]) => {
         if (err) {
           console.error(`Failed to get entries. Code: ${err.code}, message: ${err.message}`);
           return;
@@ -6337,7 +6348,9 @@ try {
   kvStore.putBatch(entries).then(async () => {
     console.info('Succeeded in putting batch');
     if (kvStore != null) {
-      kvStore.getEntries('localDeviceId', 'batch_test_string_key').then((entries: distributedKVStore.Entry[]) => {
+      // deviceId可从getAvailableDeviceListSync()返回的DeviceBasicInfo.networkId获取
+      const deviceId = 'A1B2C3D4E5F60718293A4B5C6D7E8F901A2B3C4D5E6F708192A3B4C5D6E78F90';
+      kvStore.getEntries(deviceId, 'batch_test_string_key').then((entries: distributedKVStore.Entry[]) => {
         console.info('Succeeded in getting entries');
         console.info(`entries.length: ${entries.length}`);
         console.info(`entries[0]: ${entries[0]}`);
@@ -6491,7 +6504,6 @@ try {
   }).catch((err: BusinessError) => {
     console.error(`Failed to get Entries. Code: ${err.code}, message: ${err.message}`);
   });
-  console.info('Succeeded in getting Entries');
 } catch (err) {
   let error = err as BusinessError;
   console.error(`Failed to get Entries. Code: ${error.code}, message: ${error.message}`);
@@ -6555,10 +6567,12 @@ try {
     }
     console.info('Succeeded in putting batch');
     let query = new distributedKVStore.Query();
-    query.deviceId('localDeviceId');
+    // deviceId可从getAvailableDeviceListSync()返回的DeviceBasicInfo.networkId获取
+    const deviceId = 'A1B2C3D4E5F60718293A4B5C6D7E8F901A2B3C4D5E6F708192A3B4C5D6E78F90';
+    query.deviceId(deviceId);
     query.prefixKey('batch_test');
     if (kvStore != null) {
-      kvStore.getEntries('localDeviceId', query, (err: BusinessError, entries: distributedKVStore.Entry[]) => {
+      kvStore.getEntries(deviceId, query, (err: BusinessError, entries: distributedKVStore.Entry[]) => {
         if (err) {
           console.error(`Failed to get entries. Code: ${err.code}, message: ${err.message}`);
           return;
@@ -6569,7 +6583,6 @@ try {
       })
     }
   });
-  console.info('Succeeded in getting entries');
 } catch (err) {
   let error = err as BusinessError;
   console.error(`Failed to get entries. Code: ${error.code}, message: ${error.message}`);
@@ -6635,10 +6648,12 @@ try {
   kvStore.putBatch(entries).then(async () => {
     console.info('Succeeded in putting batch');
     let query = new distributedKVStore.Query();
-    query.deviceId('localDeviceId');
+    // deviceId可从getAvailableDeviceListSync()返回的DeviceBasicInfo.networkId获取
+    const deviceId = 'A1B2C3D4E5F60718293A4B5C6D7E8F901A2B3C4D5E6F708192A3B4C5D6E78F90';
+    query.deviceId(deviceId);
     query.prefixKey('batch_test');
     if (kvStore != null) {
-      kvStore.getEntries('localDeviceId', query).then((entries: distributedKVStore.Entry[]) => {
+      kvStore.getEntries(deviceId, query).then((entries: distributedKVStore.Entry[]) => {
         console.info('Succeeded in getting entries');
       }).catch((err: BusinessError) => {
         console.error(`Failed to get entries. Code: ${err.code}, message: ${err.message}`);
@@ -6647,7 +6662,6 @@ try {
   }).catch((err: BusinessError) => {
     console.error(`Failed to put batch. Code: ${err.code}, message: ${err.message}`);
   });
-  console.info('Succeeded in getting entries');
 } catch (err) {
   let error = err as BusinessError;
   console.error(`Failed to get entries. Code: ${error.code}, message: ${error.message}`);
@@ -6658,7 +6672,7 @@ try {
 
 getResultSet(keyPrefix: string, callback: AsyncCallback&lt;KVStoreResultSet&gt;): void
 
-从DeviceKVStore数据库中获取本设备具有指定前缀的结果集，使用callback异步回调。获取结果集后，在使用完毕时需调用[closeResultSet()](#closeresultset)关闭结果集释放资源。
+从DeviceKVStore数据库中获取本设备具有指定前缀的结果集，使用callback异步回调。使用完结果集后，需调用[closeResultSet()](#closeresultset)关闭结果集并释放资源。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -6735,7 +6749,7 @@ try {
 
 getResultSet(keyPrefix: string): Promise&lt;KVStoreResultSet&gt;
 
-从DeviceKVStore数据库中获取本设备具有指定前缀的结果集，使用Promise异步回调。获取结果集后，在使用完毕时需调用[closeResultSet()](#closeresultset)关闭结果集释放资源。
+从DeviceKVStore数据库中获取本设备具有指定前缀的结果集，使用Promise异步回调。使用完结果集后，需调用[closeResultSet()](#closeresultset)关闭结果集并释放资源。
 
 **系统能力：** SystemCapability.DistributedDataManager.KVStore.Core
 
@@ -6843,7 +6857,9 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
   let resultSet: distributedKVStore.KVStoreResultSet;
-  kvStore.getResultSet('localDeviceId', 'batch_test_string_key', async (err: BusinessError, result: distributedKVStore.KVStoreResultSet) => {
+  // deviceId可从getAvailableDeviceListSync()返回的DeviceBasicInfo.networkId获取
+  const deviceId = 'A1B2C3D4E5F60718293A4B5C6D7E8F901A2B3C4D5E6F708192A3B4C5D6E78F90';
+  kvStore.getResultSet(deviceId, 'batch_test_string_key', async (err: BusinessError, result: distributedKVStore.KVStoreResultSet) => {
     if (err) {
       console.error(`Failed to get resultSet. Code: ${err.code}, message: ${err.message}`);
       return;
@@ -6910,7 +6926,9 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
   let resultSet: distributedKVStore.KVStoreResultSet;
-  kvStore.getResultSet('localDeviceId', 'batch_test_string_key').then((result: distributedKVStore.KVStoreResultSet) => {
+  // deviceId可从getAvailableDeviceListSync()返回的DeviceBasicInfo.networkId获取
+  const deviceId = 'A1B2C3D4E5F60718293A4B5C6D7E8F901A2B3C4D5E6F708192A3B4C5D6E78F90';
+  kvStore.getResultSet(deviceId, 'batch_test_string_key').then((result: distributedKVStore.KVStoreResultSet) => {
     console.info('Succeeded in getting resultSet');
     resultSet = result;
     if (kvStore != null) {
@@ -6933,7 +6951,7 @@ try {
 
 getResultSet(deviceId: string, query: Query, callback: AsyncCallback&lt;KVStoreResultSet&gt;): void
 
-获取与指定设备ID和Query对象匹配的KVStoreResultSet对象，使用callback异步回调。获取结果集后，在使用完毕时需调用[closeResultSet()](#closeresultset)关闭结果集释放资源。
+获取与指定设备ID和Query对象匹配的KVStoreResultSet对象，使用callback异步回调。使用完结果集后，需调用[closeResultSet()](#closeresultset)关闭结果集并释放资源。
 > **说明：**
 >
 > 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
@@ -6988,7 +7006,9 @@ try {
     const query = new distributedKVStore.Query();
     query.prefixKey('batch_test');
     if (kvStore != null) {
-      kvStore.getResultSet('localDeviceId', query, async (err: BusinessError, result: distributedKVStore.KVStoreResultSet) => {
+      // deviceId可从getAvailableDeviceListSync()返回的DeviceBasicInfo.networkId获取
+      const deviceId = 'A1B2C3D4E5F60718293A4B5C6D7E8F901A2B3C4D5E6F708192A3B4C5D6E78F90';
+      kvStore.getResultSet(deviceId, query, async (err: BusinessError, result: distributedKVStore.KVStoreResultSet) => {
         if (err) {
           console.error(`Failed to get resultSet. Code: ${err.code}, message: ${err.message}`);
           return;
@@ -7017,7 +7037,7 @@ try {
 
 getResultSet(deviceId: string, query: Query): Promise&lt;KVStoreResultSet&gt;
 
-获取与指定设备ID和Query对象匹配的KVStoreResultSet对象，使用Promise异步回调。获取结果集后，在使用完毕时需调用[closeResultSet()](#closeresultset)关闭结果集释放资源。
+获取与指定设备ID和Query对象匹配的KVStoreResultSet对象，使用Promise异步回调。使用完结果集后，需调用[closeResultSet()](#closeresultset)关闭结果集并释放资源。
 > **说明：**
 >
 > 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
@@ -7071,29 +7091,29 @@ try {
   }
   kvStore.putBatch(entries).then(async () => {
     console.info('Succeeded in putting batch');
+    const query = new distributedKVStore.Query();
+    // deviceId可从getAvailableDeviceListSync()返回的DeviceBasicInfo.networkId获取
+    const deviceId = 'A1B2C3D4E5F60718293A4B5C6D7E8F901A2B3C4D5E6F708192A3B4C5D6E78F90';
+    query.deviceId(deviceId);
+    query.prefixKey('batch_test');
+    if (kvStore != null) {
+      kvStore.getResultSet(deviceId, query).then((result: distributedKVStore.KVStoreResultSet) => {
+        console.info('Succeeded in getting resultSet');
+        resultSet = result;
+        if (kvStore != null) {
+          kvStore.closeResultSet(resultSet).then(() => {
+            console.info('Succeeded in closing resultSet');
+          }).catch((err: BusinessError) => {
+            console.error(`Failed to close resultSet. Code: ${err.code}, message: ${err.message}`);
+          });
+        }
+      }).catch((err: BusinessError) => {
+        console.error(`Failed to get resultSet. Code: ${err.code}, message: ${err.message}`);
+      });
+    }
   }).catch((err: BusinessError) => {
     console.error(`Failed to put batch. Code: ${err.code}, message: ${err.message}`);
   });
-  const query = new distributedKVStore.Query();
-  query.prefixKey('batch_test');
-  if (kvStore != null) {
-    kvStore.getResultSet('localDeviceId', query).then((result: distributedKVStore.KVStoreResultSet) => {
-      console.info('Succeeded in getting resultSet');
-      resultSet = result;
-      if (kvStore != null) {
-        kvStore.closeResultSet(resultSet).then(() => {
-          console.info('Succeeded in closing resultSet');
-        }).catch((err: BusinessError) => {
-          console.error(`Failed to close resultSet. Code: ${err.code}, message: ${err.message}`);
-        });
-      }
-    }).catch((err: BusinessError) => {
-      console.error(`Failed to get resultSet. Code: ${err.code}, message: ${err.message}`);
-    });
-  }
-  query.deviceId('localDeviceId');
-  console.info('GetResultSet ' + query.getSqlLike());
-
 } catch (err) {
   let error = err as BusinessError;
   console.error(`Failed to get resultSet. Code: ${error.code}, message: ${error.message}`);
@@ -7152,16 +7172,16 @@ try {
   }
   kvStore.putBatch(entries).then(async () => {
     console.info('Succeeded in putting batch');
+    const query = new distributedKVStore.Query();
+    query.prefixKey('batch_test');
+    kvStore.getResultSet(query).then((result: distributedKVStore.KVStoreResultSet) => {
+      console.info('Succeeded in getting result set');
+      resultSet = result;
+    }).catch((err: BusinessError) => {
+      console.error(`Failed to get resultset. Code: ${err.code}, message: ${err.message}`);
+    });
   }).catch((err: BusinessError) => {
     console.error(`Failed to put batch. Code: ${err.code}, message: ${err.message}`);
-  });
-  const query = new distributedKVStore.Query();
-  query.prefixKey('batch_test');
-  kvStore.getResultSet(query).then((result: distributedKVStore.KVStoreResultSet) => {
-    console.info('Succeeded in getting result set');
-    resultSet = result;
-  }).catch((err: BusinessError) => {
-    console.error(`Failed to get resultset. Code: ${err.code}, message: ${err.message}`);
   });
 } catch (err) {
   let error = err as BusinessError;
@@ -7368,15 +7388,15 @@ try {
   }
   kvStore.putBatch(entries).then(async () => {
     console.info('Succeeded in putting batch');
+    const query = new distributedKVStore.Query();
+    query.prefixKey('batch_test');
+    kvStore.getResultSize(query).then((resultSize: number) => {
+      console.info('Succeeded in getting result set size');
+    }).catch((err: BusinessError) => {
+      console.error(`Failed to get result size. Code: ${err.code}, message: ${err.message}`);
+    });
   }).catch((err: BusinessError) => {
     console.error(`Failed to put batch. Code: ${err.code}, message: ${err.message}`);
-  });
-  const query = new distributedKVStore.Query();
-  query.prefixKey('batch_test');
-  kvStore.getResultSize(query).then((resultSize: number) => {
-    console.info('Succeeded in getting result set size');
-  }).catch((err: BusinessError) => {
-    console.error(`Failed to get result size. Code: ${err.code}, message: ${err.message}`);
   });
 } catch (err) {
   let error = err as BusinessError;
@@ -7442,7 +7462,9 @@ try {
     const query = new distributedKVStore.Query();
     query.prefixKey('batch_test');
     if (kvStore != null) {
-      kvStore.getResultSize('localDeviceId', query, (err: BusinessError, resultSize: number) => {
+      // deviceId可从getAvailableDeviceListSync()返回的DeviceBasicInfo.networkId获取
+      const deviceId = 'A1B2C3D4E5F60718293A4B5C6D7E8F901A2B3C4D5E6F708192A3B4C5D6E78F90';
+      kvStore.getResultSize(deviceId, query, (err: BusinessError, resultSize: number) => {
         if (err) {
           console.error(`Failed to get resultSize. Code: ${err.code}, message: ${err.message}`);
           return;
@@ -7513,15 +7535,17 @@ try {
   }
   kvStore.putBatch(entries).then(async () => {
     console.info('Succeeded in putting batch');
+    let query = new distributedKVStore.Query();
+    query.prefixKey('batch_test');
+    // deviceId可从getAvailableDeviceListSync()返回的DeviceBasicInfo.networkId获取
+    const deviceId = 'A1B2C3D4E5F60718293A4B5C6D7E8F901A2B3C4D5E6F708192A3B4C5D6E78F90';
+    kvStore.getResultSize(deviceId, query).then((resultSize: number) => {
+      console.info('Succeeded in getting resultSize');
+    }).catch((err: BusinessError) => {
+      console.error(`Failed to get resultSize. Code: ${err.code}, message: ${err.message}`);
+    });
   }).catch((err: BusinessError) => {
     console.error(`Failed to put batch. Code: ${err.code}, message: ${err.message}`);
-  });
-  let query = new distributedKVStore.Query();
-  query.prefixKey('batch_test');
-  kvStore.getResultSize('localDeviceId', query).then((resultSize: number) => {
-    console.info('Succeeded in getting resultSize');
-  }).catch((err: BusinessError) => {
-    console.error(`Failed to get resultSize. Code: ${err.code}, message: ${err.message}`);
   });
 } catch (err) {
   let error = err as BusinessError;

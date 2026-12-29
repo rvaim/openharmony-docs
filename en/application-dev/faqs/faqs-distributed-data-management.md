@@ -32,7 +32,7 @@ Applicable to the stage model.
 An RDB store supports data of the number, string, and Boolean types. The number type supports data of the Double, Long, Float, Int, or Int64 type, with a maximum precision of 17 decimal digits.
 
 
-## How do I persistent application data? (API version 9)
+## How do I persist application data? (API version 9)
 
 **Solution**
 
@@ -160,6 +160,6 @@ The RDB store uses the WAL mode. Before querying the database size, you can exec
 
 **Solution**
 
-1. If you has the root permission, run the **find /data -name database_name** command.
+1. If you have the root permission, run the **find /data -name database_name** command.
 
 2. You can use File Browser of DevEco Studio to obtain the database file path.

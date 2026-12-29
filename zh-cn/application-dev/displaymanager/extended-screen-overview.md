@@ -16,7 +16,7 @@ status: active
 
 ## 场景介绍
 
-设备外接扩展屏后，鼠标和窗口可以在[主屏](display-terminology.md#主屏)与[扩展屏](display-terminology.md#扩展屏)之间移动，应用可以同时利用多块屏幕显示内容。多屏环境对应用的显示模式识别、跨屏坐标转换、显示大小缩放系数（Density）适配提出了新的要求。
+设备外接扩展屏后，鼠标和窗口可以在[主屏](display-terminology.md#main-screen主屏)与[扩展屏](display-terminology.md#extended-screen扩展屏)之间移动，应用可以同时利用多块屏幕显示内容。多屏环境对应用的显示模式识别、跨屏坐标转换、显示大小缩放系数（Density）适配提出了新的要求。
 
 扩展屏开发主要涉及以下几方面内容：
 

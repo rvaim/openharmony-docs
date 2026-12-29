@@ -358,5 +358,5 @@ To ensure proper functioning of Mechanic Manager, perform the following steps fo
 
 **Test Result Description**
 
-- If a list containing all mechanic device is returned after `getAttachedMechDevices` is called, the device identification is normal.
+- If a list containing all mechanic devices is returned after `getAttachedMechDevices` is called, the device identification is normal.
 - If the device starts to rotate as expected after `rotate` or `rotateBySpeed` is called, the device rotation is normal.

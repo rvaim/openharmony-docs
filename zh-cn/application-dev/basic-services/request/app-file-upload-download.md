@@ -10,7 +10,7 @@
 
 > **说明：**
 >
-> - 使用上传下载模块，优先推荐使用[request.agent.create](../../reference/apis-basic-services-kit/js-apis-request.md#requestagentcreate10)创建上传下载任务。
+> - 使用上传下载模块，优先推荐使用[request.agent.create()](../../reference/apis-basic-services-kit/js-apis-request.md#requestagentcreate10)创建上传下载任务。
 >
 > - 使用上传下载模块，需[声明权限](../../security/AccessToken/declare-permissions.md)：ohos.permission.INTERNET。
 >
@@ -22,7 +22,7 @@
 
 ## 上传应用文件
 
-开发者可以使用上传下载模块（[ohos.request](../../reference/apis-basic-services-kit/js-apis-request.md)）的上传接口将本地文件上传。文件上传过程通过系统服务代理完成。在API version 12中，`request.agent.create`接口增加了设置代理地址的参数，支持设置自定义代理地址。
+开发者可以使用上传下载模块（[ohos.request](../../reference/apis-basic-services-kit/js-apis-request.md)）的上传接口将本地文件上传。文件上传过程通过系统服务代理完成。在API version 12中，[request.agent.create()](../../reference/apis-basic-services-kit/js-apis-request.md#requestagentcreate10)接口增加了设置代理地址的参数，支持设置自定义代理地址。
 
 > **说明：**
 >
@@ -237,7 +237,7 @@ async requestAgentDownload(url: string, fileName: string, callback: (progress: n
 ```
 
 ## 下载网络资源文件至用户文件
-开发者可以使用[ohos.request](../../reference/apis-basic-services-kit/js-apis-request.md)的[request.agent.create](../../reference/apis-basic-services-kit/js-apis-request.md#requestagentcreate10)接口下载网络资源文件到指定的用户文件目录。
+开发者可以使用[ohos.request](../../reference/apis-basic-services-kit/js-apis-request.md)的[request.agent.create()](../../reference/apis-basic-services-kit/js-apis-request.md#requestagentcreate10)接口下载网络资源文件到指定的用户文件目录。
 
 > **说明：**
 >
@@ -490,7 +490,7 @@ async mediaFileAgentTask(url: string, callback: (progress: number, isSuccess: bo
 
 ## 添加任务速度限制与超时限制
 
-开发者可以使用[ohos.request (上传下载)](../../reference/apis-basic-services-kit/js-apis-request.md)模块中的接口上传本地文件或下载网络资源文件。为方便对任务速度及时长进行限制，分别在API version 18中增加了[setMaxSpeed](../../reference/apis-basic-services-kit/js-apis-request.md#setmaxspeed18)接口，支持用户设置任务的最高速度限制；在API version 20的[request.agent.create](../../reference/apis-basic-services-kit/js-apis-request.md#requestagentcreate10-1)接口中增加了最低限速及超时参数，支持用户自定义最低速度限制以及超时时间。
+开发者可以使用[ohos.request (上传下载)](../../reference/apis-basic-services-kit/js-apis-request.md)模块中的接口上传本地文件或下载网络资源文件。为方便对任务速度及时长进行限制，分别在API version 18中增加了[setMaxSpeed()](../../reference/apis-basic-services-kit/js-apis-request.md#setmaxspeed18)接口，支持用户设置任务的最高速度限制；在API version 20的[request.agent.create()](../../reference/apis-basic-services-kit/js-apis-request.md#requestagentcreate10-1)接口中增加了最低限速及超时参数，支持用户自定义最低速度限制以及超时时间。
 
 以下是对下载任务进行速度限制与超时限制的方式的示例代码演示：
 

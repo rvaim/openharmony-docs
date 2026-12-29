@@ -1,8 +1,8 @@
 #  弹出框 (Dialog)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @wangrunsen-->
-<!--Designer: @YanSanzo-->
+<!--Owner: @liyi0309-->
+<!--Designer: @liyi0309-->
 <!--Tester: @ybhou1993-->
 <!--Adviser: @Brilliantry_Rui-->
 
@@ -206,13 +206,13 @@ PopoverDialog({visible: boolean, popover: PopoverOptions, targetBuilder: Callbac
 | fontColor                 | [ResourceColor](ts-types.md#resourcecolor)                   | 否 | 是 | 按钮的字体颜色。<br/>默认值跟随buttonStyle。<br/>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。                                               |
 | buttonStyle<sup>12+</sup> | [ButtonStyleMode](ts-basic-components-button.md#buttonstylemode11枚举说明) | 否 | 是 | 按钮的样式。<br/>默认值：2in1设备为ButtonStyleMode.NORMAL，其他设备为ButtonStyleMode.TEXTUAL。<br/>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。 |
 | role<sup>12+</sup>        | [ButtonRole](ts-basic-components-button.md#buttonrole12枚举说明) | 否 | 是 | 按钮的角色。<br/>默认值：ButtonRole.NORMAL<br/>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。                                          |
-| defaultFocus<sup>18+</sup> | boolean | 否 | 是 | 按钮是否设置默认焦点。<br/>true：按钮是默认焦点。<br/>false：按钮不是默认焦点。<br/>默认值：false <br/>**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。          |
+| defaultFocus<sup>18+</sup> | boolean | 否 | 是 | 按钮是否设置默认焦点。按钮的实际获焦效果与弹窗内所有按钮的defaultFocus设置情况相关：<br/>- true：该按钮是默认焦点，弹窗弹出后焦点默认落在该按钮上。<br/>- false：该按钮不是默认焦点。若弹窗内所有按钮的defaultFocus均显式设置为false，则所有按钮均不默认获焦，焦点停留在弹窗根容器上。<br/>- undefined（未设置）：若弹窗内所有按钮均未设置defaultFocus，或仅有部分按钮设置为false且没有任何按钮设置为true，则默认焦点为显示顺序的第一个按钮，此时按钮上显式设置的false不生效。<br/>缺省时与取值为undefined表现一致。 <br/>**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。          |
 | textAlign<sup>24+</sup> | [TextAlign](ts-appendix-enums.md#textalign) | 否 | 是 | 按钮文本的对齐方式。<br/>默认值：TextAlign.Start <br/>**原子化服务API：** 从API version 24开始，该接口支持在原子化服务中使用。          |
 
 >  **说明：**
 >
 >  buttonStyle和role优先级高于fontColor和background。当buttonStyle和role设置的是默认值时，fontColor和background生效。
-> 若同时给多个按钮设置defaultFocus，则默认焦点为设置defaultFocus按钮中显示顺序的第一个按钮。
+> 若同时给多个按钮设置defaultFocus为true，则默认焦点为这些按钮中显示顺序的第一个按钮。
 
 ## PopoverOptions<sup>14+</sup>
 

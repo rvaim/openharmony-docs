@@ -6,7 +6,7 @@
 <!--Designer: @piggyguy; @liyi0903; @fangzhiyuan1-->
 <!--Tester: @fredyuan912-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=56c22e8f76017724a80c2ee8d7160ce21d5603c7 translatedAt=2026-12-14T06:55:35.508Z pushedAt=2026-12-14T07:06:00.006Z nl=1 -->
+<!-- md-trans-meta sourceCommit=7dfd5e73ad64987e222f3b90166777e2d728c0c3 translatedAt=2026-12-21T09:32:06.815Z pushedAt=2026-12-22T01:41:00.360Z nl=1 -->
 
 This section summarizes other ArkUI UIContext-related interfaces, which are used to describe component target nodes, page information, OverlayManager initialization parameters, gesture trigger information, Swiper content area information, and more.
 
@@ -143,4 +143,4 @@ Callback information when an application-level shortcut key is triggered.
 
 | Name | Type | Read-Only | Optional | Description |
 | -------- | -------- | -------- | -------- | -------- |
-| uiContext | [UIContext](./arkts-apis-uicontext-uicontext.md) | Yes | No | UIContext of the UI instance that triggers the application-level shortcut key. |
+| uiContext | [UIContext](./arkts-apis-uicontext-uicontext.md) | No | No | UIContext of the UI instance that triggers the application-level shortcut key. |

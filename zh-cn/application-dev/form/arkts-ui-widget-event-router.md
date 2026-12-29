@@ -168,7 +168,7 @@
 
 4. 创建跳转后的UIAbility页面，新建FunA.ets和FunB.ets，构建页面布局。
 
-   <!-- @[fun_a](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ApplicationModels/StageServiceWidgetCards/entry/src/main/ets/funpages/FunA.ets) --> 
+   <!-- @[fun_a](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ApplicationModels/StageServiceWidgetCards/entry/src/main/ets/funpages/FunA.ets) -->
    
    ``` TypeScript
    // src/main/ets/funpages/FunA.ets
@@ -179,7 +179,7 @@
        Column() {
          Row() {
            // $r('app.string.ButtonA_label')需要替换为开发者所需的资源文件
-           Text(($r('app.string.ButtonA_label')))
+           Text($r('app.string.ButtonA_label'))
              .fontSize(24)
              .fontWeight(FontWeight.Bold)
              .textAlign(TextAlign.Start)
@@ -272,7 +272,6 @@
 
 5. 在resources/base/profile下的main_pages.json文件中配置FunA.ets和FunB.ets页面。
    ```json
-   // src/main/resources/base/profile/main_pages.json
    {
        "src": [
          "pages/Index",
@@ -281,9 +280,8 @@
        ]
    }
    ```
-6. 资源文件如下，请开发者替换为实际使用的资源。
+6. 在src/main/resources/zh_CN/element/下的string.json文件中配置资源，请开发者替换为实际使用的资源。
    ```json5
-   // src/main/resources/zh_CN/element/string.json
    {
      "string": [
        // ...

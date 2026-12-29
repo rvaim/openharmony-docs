@@ -48,7 +48,7 @@ init(config: AVScreenCaptureRecordConfig): Promise\<void>
 
 | 错误码ID | 错误信息                                       |
 | -------- | ---------------------------------------------- |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed. Return by promise. |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed. Return by promise. |
 | 5400103  | IO error. Return by promise. |
 | 5400105  | Service died. Return by promise. |
 
@@ -89,7 +89,7 @@ async function testInit() {
 
 startRecording(): Promise\<void>
 
-开始录屏，在使用前需要先调用[init](#init12)接口。使用Promise异步回调。
+开始录屏，在使用前需要先调用[init()](#init12)接口。使用Promise异步回调。
 
 **系统能力：** SystemCapability.Multimedia.Media.AVScreenCapture
 
@@ -183,7 +183,7 @@ pauseRecording(): Promise\<void>
 
 暂停录屏。使用Promise异步回调。在录制过程中需要临时中断录制时调用此接口，例如用户临时离开或需要切换应用时。
 
-在使用前需要先调用[startRecording](#startrecording12)接口且录屏需处于录制状态。
+在使用前需要先调用[startRecording()](#startrecording12)接口且录屏需处于录制状态。
 
 **起始版本：** 26.0.0
 
@@ -236,7 +236,7 @@ resumeRecording(): Promise\<void>
 
 恢复录屏。使用Promise异步回调。
 
-在使用前需要先调用[pauseRecording](arkts-apis-media-AVScreenCaptureRecorder.md#pauserecording)接口且录屏需处于暂停状态。
+在使用前需要先调用[pauseRecording()](arkts-apis-media-AVScreenCaptureRecorder.md#pauserecording)接口且录屏需处于暂停状态。
 
 **起始版本：** 26.0.0
 
@@ -293,7 +293,7 @@ addWatermark(watermark: image.PixelMap, config: WatermarkConfiguration): Promise
 >
 > - 应用最多可添加5个水印。
 >
-> - 需在[startRecording](#startrecording12)接口调用前调用addWatermark接口。
+> - 需在[startRecording()](#startrecording12)接口调用前调用addWatermark接口。
 
 **起始版本：** 26.0.0
 
@@ -368,7 +368,7 @@ skipPrivacyMode(windowIDs: Array\<number>): Promise\<void>
 
 | 参数名 | 类型    | 必填 | 说明                                                      |
 | ------ | ------- | ---- | --------------------------------------------------------- |
-| windowIDs | Array\<number> | 是   | 需要豁免隐私的窗口列表，包括主窗口id和子窗口id，窗口属性获取方法可以参考[getWindowProperties](../apis-arkui/arkts-apis-window-Window.md#getwindowproperties9)。 |
+| windowIDs | Array\<number> | 是   | 需要豁免隐私的窗口列表，包括主窗口id和子窗口id，窗口属性获取方法可以参考[getWindowProperties()](../apis-arkui/arkts-apis-window-Window.md#getwindowproperties9)。 |
 
 **返回值：**
 
@@ -534,7 +534,7 @@ excludePickerWindows(excludedWindows: Array\<number>): Promise\<void>
 
 | 参数名 | 类型    | 必填 | 说明                                                      |
 | ------ | ------- | ---- | --------------------------------------------------------- |
-| excludedWindows | Array\<number> | 是   | 需要在Picker中隐藏的窗口列表，窗口属性获取方法可以参考[getWindowProperties](../apis-arkui/arkts-apis-window-Window.md#getwindowproperties9)。 |
+| excludedWindows | Array\<number> | 是   | 需要在Picker中隐藏的窗口列表，窗口属性获取方法可以参考[getWindowProperties()](../apis-arkui/arkts-apis-window-Window.md#getwindowproperties9)。 |
 
 **返回值：**
 
@@ -583,7 +583,7 @@ presentPicker(): Promise\<void>
 
 录屏开始后，调用该接口再次弹出Picker，可动态更新录制源（窗口、屏幕）。使用Promise异步回调。
 
-使用前需要先调用[startRecording](#startrecording12)接口。
+使用前需要先调用[startRecording()](#startrecording12)接口。
 
 > **说明：**
 >
@@ -638,7 +638,7 @@ setContentAutoRotation(enable: boolean): Promise\<void>
 
 > **说明：**
 >
-> 需在[startRecording](#startrecording12)接口调用前调用此接口。
+> 需在[startRecording()](#startrecording12)接口调用前调用此接口。
 
 **起始版本：** 26.0.0
 

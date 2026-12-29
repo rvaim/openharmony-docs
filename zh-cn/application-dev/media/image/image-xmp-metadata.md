@@ -12,7 +12,7 @@ status: active
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 XMP（Extensible Metadata Platform，可扩展元数据平台）是一种用于描述数字资源（如图片、文档、音频等）元数据的标准格式。以XML为基础，允许为资源添加丰富的描述性信息，支持自定义命名空间和扩展。XMP元数据通常内嵌在JPEG、PNG、GIF、DNG、TIFF等格式图片中。
 
@@ -63,7 +63,7 @@ XMP（Extensible Metadata Platform，可扩展元数据平台）是一种用于�
            console.info('Succeeded in reading XMP metadata from image.');
            return xmpMetadata;
          }
-         console.info('Failed to read XMP metadata from image.');
+         console.error('Failed to read XMP metadata from image.');
          return undefined;
        } catch (error) {
          console.error(`Failed to read XMP metadata. code is ${(error as BusinessError).code}, message is ${(error as BusinessError).message}`);

@@ -3,7 +3,7 @@
 <!--Kit: Basic Services Kit-->
 <!--Subsystem: AI-->
 <!--Owner: @y00416036-->
-<!--Designer: @jinjunwen-->
+<!--Designer: @anspires2018-->
 <!--Tester: @gx1016-->
 <!--Adviser: @fang-jinxu-->
 
@@ -82,7 +82,7 @@ getWakeupManager(): WakeupManager
 
 | 类型                          | 说明         |
 | ----------------------------- | ------------ |
-| [WakeupManager](#wakeupmanager12) | 智能语音管理类。 |
+| [WakeupManager](#wakeupmanager12) | 唤醒管理类。 |
 
 **错误码：**
 
@@ -1233,6 +1233,8 @@ stop(callback: AsyncCallback&lt;void&gt;): void
 
 **系统能力：** SystemCapability.AI.IntelligentVoice.Core
 
+**参数：**
+
 | 参数名     | 类型                              | 必填 | 说明                                          |
 | -------- | -------------------------------- | --- | ------------------------------------------- |
 | callback     |  AsyncCallback&lt;void&gt;                           | 是   | 返回停止结果。 |
@@ -1901,6 +1903,8 @@ getSupportedRegions(callback: AsyncCallback&lt;Array&lt;string&gt;&gt;): void
 **需要权限：** ohos.permission.MANAGE_INTELLIGENT_VOICE
 
 **系统能力：** SystemCapability.AI.IntelligentVoice.Core
+
+**参数：**
 
 | 参数名     | 类型                              | 必填 | 说明                                          |
 | -------- | -------------------------------- | --- | ------------------------------------------- |

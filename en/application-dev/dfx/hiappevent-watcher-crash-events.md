@@ -15,7 +15,7 @@ A crash is an unexpected exit of an application process. Specifically, crash eve
 
 2. **JsError** events are generated when ArkTS/JS code does not process exceptions.
 
-This topic describes the crash event detection principles, field meanings, and specifications. For details about how to use the ArkTs and C/C++ APIs provided by HiAppEvent to subscribe to system crash events, see the following documents: Currently, ArkTS and C/C++ APIs are provided. You can select the APIs as required.
+This topic describes the crash event detection principles, field meanings, and specifications. For details about how to use the ArkTS and C/C++ APIs provided by HiAppEvent to subscribe to system crash events, see the following documents: Currently, ArkTS and C/C++ APIs are provided. You can select the APIs as required.
 
 - [Subscribing to Crash Events (ArkTS)](hiappevent-watcher-crash-events-arkts.md)
 

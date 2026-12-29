@@ -24,7 +24,7 @@ The router class manages page navigation based on the page stack mechanism, whic
 >
 > - Router provides the following two routing modes:
 >
->   - **Standard routing** ([pushUrl](#pushurl)/[replaceUrl](#replaceurl)): Identifies the target oage by a URL path. This mode is suitable for simple page navigation scenarios.
+>   - **Standard routing** ([pushUrl](#pushurl)/[replaceUrl](#replaceurl)): Identifies the target page by a URL path. This mode is suitable for simple page navigation scenarios.
 >
 >   - **Named routing** ([pushNamedRoute](#pushnamedroute)/[replaceNamedRoute](#replacenamedroute)): Identifies the target page by a name. Before navigation, the target page must be loaded through import. This mode is suitable for cross-package navigation scenarios.
 >

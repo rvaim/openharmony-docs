@@ -5,7 +5,7 @@
 <!--Owner: @fanzexuan-->
 <!--Designer: @z7o-->
 <!--Tester: @A_qqq-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 本模块提供辅助功能相关能力，包括获取辅助应用列表、获取辅助应用启用状态、获取无障碍字幕配置、发送无障碍事件、监听辅助应用状态变化等。
 
@@ -2932,10 +2932,10 @@ getFocusedUIAccessibilityElement(): Promise&lt;UIAccessibilityElement | undefine
 **示例：**
 
 ```ts
-import { accessibility } from '@kit.AccessibilityKit';
+import { accessibility, UIAccessibilityElement } from '@kit.AccessibilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-accessibility.getFocusedUIAccessibilityElement().then((data: UIAccessibilityElement) => {
+accessibility.getFocusedUIAccessibilityElement().then((data: UIAccessibilityElement | undefined) => {
   console.info(`succeeded in getting focused accessibility elementInfo, ${JSON.stringify(data)}`);
 }).catch((err: BusinessError) => {
   console.error(`Failed to call getFocusedUIAccessibilityElement. Code: ${err.code}, message: ${err.message}`);

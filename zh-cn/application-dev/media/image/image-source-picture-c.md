@@ -12,7 +12,7 @@ status: active
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 创建ImageSource实例，将所支持格式的图片文件解码成Picture多图对象，以便在应用或系统中进行HDR图片显示、辅助图处理等操作。当前支持的图片文件格式包括JPEG、HEIF。
 
@@ -288,11 +288,11 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libimage_source.so)
        }
        
        if (g_thisPicture->errorCode != IMAGE_SUCCESS) {
-           OH_LOG_ERROR(LOG_APP, "ImageSourceNative_CreatePicture failed, errCode: %{public}d.",
+           OH_LOG_ERROR(LOG_APP, "OH_ImageSourceNative_CreatePicture failed, errCode: %{public}d.",
                         g_thisPicture->errorCode);
            return GetJsResult(env, g_thisPicture->errorCode);
        } else {
-           OH_LOG_DEBUG(LOG_APP, "ImageSourceNative_CreatePicture success !");
+           OH_LOG_DEBUG(LOG_APP, "OH_ImageSourceNative_CreatePicture success !");
        }
        
        return GetJsResult(env, g_thisPicture->errorCode);

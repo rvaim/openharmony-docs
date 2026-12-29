@@ -14,7 +14,7 @@
 >
 > 本模块接口仅可在Stage模型下使用。
 >
-> 本模块接口仅对[MDM应用](../../mdm/mdm-kit-term.md#mdm应用)开放，需通过[enableAdmin](js-apis-enterprise-adminManager-sys.md#adminmanagerenableadmin-2)接口将设备管理应用激活后调用。
+> 本模块接口仅对[MDM应用](../../mdm/mdm-kit-term.md#mdm应用)开放，需通过[enableAdmin()](js-apis-enterprise-adminManager-sys.md#adminmanagerenableadmin-2)接口将设备管理应用激活后调用。
 > 
 > 当前页面仅包含本模块的系统接口，其他公开接口参见[@ohos.enterprise.deviceInfo](js-apis-enterprise-deviceInfo.md)。
 
@@ -32,7 +32,7 @@ getDeviceSerial(admin: Want, callback: AsyncCallback&lt;string&gt;): void
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getDeviceInfo](./js-apis-enterprise-deviceInfo.md#deviceinfogetdeviceinfo)
+**替代接口：** [getDeviceInfo()](./js-apis-enterprise-deviceInfo.md#deviceinfogetdeviceinfo)
 
 **需要权限：** ohos.permission.ENTERPRISE_GET_DEVICE_INFO
 
@@ -90,7 +90,7 @@ getDeviceSerial(admin: Want): Promise&lt;string&gt;
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getDeviceInfo](./js-apis-enterprise-deviceInfo.md#deviceinfogetdeviceinfo)
+**替代接口：** [getDeviceInfo()](./js-apis-enterprise-deviceInfo.md#deviceinfogetdeviceinfo)
 
 **需要权限：** ohos.permission.ENTERPRISE_GET_DEVICE_INFO
 
@@ -152,7 +152,7 @@ getDisplayVersion(admin: Want, callback: AsyncCallback&lt;string&gt;): void
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getDeviceInfo](./js-apis-enterprise-deviceInfo.md#deviceinfogetdeviceinfo)
+**替代接口：** [getDeviceInfo()](./js-apis-enterprise-deviceInfo.md#deviceinfogetdeviceinfo)
 
 **需要权限：** ohos.permission.ENTERPRISE_GET_DEVICE_INFO
 
@@ -210,7 +210,7 @@ getDisplayVersion(admin: Want): Promise&lt;string&gt;
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getDeviceInfo](./js-apis-enterprise-deviceInfo.md#deviceinfogetdeviceinfo)
+**替代接口：** [getDeviceInfo()](./js-apis-enterprise-deviceInfo.md#deviceinfogetdeviceinfo)
 
 **需要权限：** ohos.permission.ENTERPRISE_GET_DEVICE_INFO
 
@@ -272,7 +272,7 @@ getDeviceName(admin: Want, callback: AsyncCallback&lt;string&gt;): void
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getDeviceInfo](./js-apis-enterprise-deviceInfo.md#deviceinfogetdeviceinfo)
+**替代接口：** [getDeviceInfo()](./js-apis-enterprise-deviceInfo.md#deviceinfogetdeviceinfo)
 
 **需要权限：** ohos.permission.ENTERPRISE_GET_DEVICE_INFO
 
@@ -330,7 +330,7 @@ getDeviceName(admin: Want): Promise&lt;string&gt;
 
 **废弃版本：** 26.0.0
 
-**替代接口：** [getDeviceInfo](./js-apis-enterprise-deviceInfo.md#deviceinfogetdeviceinfo)
+**替代接口：** [getDeviceInfo()](./js-apis-enterprise-deviceInfo.md#deviceinfogetdeviceinfo)
 
 **需要权限：** ohos.permission.ENTERPRISE_GET_DEVICE_INFO
 

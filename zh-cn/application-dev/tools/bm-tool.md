@@ -2846,6 +2846,10 @@ error: os_integration Bundle is not allowed to install for shell.
 
 error: install version code not same.
 
+**错误描述**
+ 
+安装包的版本号不一致。
+
 **可能原因**
 1. 设备上安装的应用和安装报错的应用包版本号（versionCode）不一致。
 2. 安装多个包中存在版本号（versionCode）不一致。
@@ -3518,3 +3522,5 @@ error: install failed due to dedup so link failed.
 
 根据报错信息和错误码进行处理。
 <!--DelEnd-->
+
+<!--RP14--><!--RP14End-->

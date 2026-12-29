@@ -7,6 +7,7 @@
 <!--Adviser: @zhang_yixin13-->
 
 - ArkTS API<!--mdm-arkts-->
+  - [@ohos.enterprise.EnterpriseAdminExtensionAbility (企业设备管理扩展能力)](js-apis-EnterpriseAdminExtensionAbility.md)
   - [@ohos.enterprise.accountManager (账号管理)](js-apis-enterprise-accountManager.md)
   - [@ohos.enterprise.adminManager (admin权限管理)](js-apis-enterprise-adminManager.md)
   - [@ohos.enterprise.applicationManager (应用管理)](js-apis-enterprise-applicationManager.md)
@@ -26,7 +27,6 @@
   - [@ohos.enterprise.usbManager (USB管理)](js-apis-enterprise-usbManager.md)
   - [@ohos.enterprise.virtualManager (虚拟服务管理)](js-apis-enterprise-virtualManager.md)
   - [@ohos.enterprise.wifiManager (Wi-Fi管理)](js-apis-enterprise-wifiManager.md)
-  - [@ohos.enterprise.EnterpriseAdminExtensionAbility (企业设备管理扩展能力)](js-apis-EnterpriseAdminExtensionAbility.md)
   <!--Del-->
   - [@ohos.enterprise.accountManager (账号管理)(系统接口)](js-apis-enterprise-accountManager-sys.md)
   - [@ohos.enterprise.adminManager (admin权限管理)(系统接口)](js-apis-enterprise-adminManager-sys.md)

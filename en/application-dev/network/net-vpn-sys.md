@@ -409,6 +409,6 @@ extern "C" __attribute__((constructor)) void RegisterEntryModule(void) { napi_mo
 
 ## Samples
 
-The following samples are provided to help you better better understand how to develop VPN management:
+The following samples are provided to help you better understand how to develop VPN management:
 
 - [VPN Application](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/NetWork_Kit/NetWorkKit_NetManager/VPNControl_Case)

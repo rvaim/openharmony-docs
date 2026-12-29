@@ -12,7 +12,7 @@ status: active
 <!--Owner: @tom_guo-->
 <!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=06480aef798dfc436dfd11c0d7c9298fec86aca4 translatedAt=2026-12-03T08:40:27.355Z nl=2 -->
 
 Starting from API version 18, you can query the spatial audio capabilities and  subscribe to their status changes.
@@ -63,7 +63,7 @@ let audioRoutingManager = audioManager.getRoutingManager();
 Call [isSpatializationEnabledForCurrentDevice](../../reference/apis-audio-kit/arkts-apis-audio-AudioSpatializationManager.md#isspatializationenabledforcurrentdevice18) to check whether spatial audio rendering is enabled for the current device.
 
 - If **true** is returned, spatial audio rendering is enabled for the current device. If **false** is returned, it is disabled.
-- Spatial audio rendering takes effect only when the current device support spatial audio rendering.
+- Spatial audio rendering takes effect only when the current device supports spatial audio rendering.
 
 <!-- @[check_isspacesoundon](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRendererSampleJS/entry/src/main/ets/pages/renderer.ets) -->
 

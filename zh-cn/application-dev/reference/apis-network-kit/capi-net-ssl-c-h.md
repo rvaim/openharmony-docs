@@ -9,7 +9,7 @@
 
 ## 概述
 
-定义SSL/TLS证书链校验模块C接口数据结构。
+定义SSL/TLS证书链校验模块C接口。
 
 **引用文件：** <network/netstack/net_ssl/net_ssl_c.h>
 

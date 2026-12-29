@@ -1,7 +1,7 @@
 # @ohos.arkui.placeholderRegister (滚动占位注册)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @rongShao-Z; @wind_-->
+<!--Owner: @shengu_lancer; @wind_-->
 <!--Designer: @yangcan18-->
 <!--Tester: @leiyuqian-->
 <!--Adviser: @Brilliantry_Rui-->
@@ -134,7 +134,7 @@ isRegistered(id: string): boolean
 
 ## PlaceholderOptions
 
-描述滚动组件单个列表项的占位信息。真实列表项需要分帧创建时，可滚动组件会先显示该项的占位组件。
+描述可滚动组件单个列表项的占位信息。真实列表项需要分帧创建时，可滚动组件会先显示该项的占位组件。
 
 **起始版本：** 26.1.0
 

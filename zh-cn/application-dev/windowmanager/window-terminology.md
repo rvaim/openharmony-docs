@@ -70,7 +70,7 @@
 
 ### Global Coordinate System；全局坐标系
 
-全局坐标系是指在设备连接[扩展屏](../displaymanager/display-terminology.md#扩展屏)（多物理屏幕）的场景下，以主屏幕左上角为原点(0, 0)，屏幕右侧为x轴正方向，屏幕下侧为y轴正方向，对窗口、指针等对象的位置进行统一描述的坐标体系。
+全局坐标系是指在设备连接[扩展屏](../displaymanager/display-terminology.md#extended-screen扩展屏)（多物理屏幕）的场景下，以主屏幕左上角为原点(0, 0)，屏幕右侧为x轴正方向，屏幕下侧为y轴正方向，对窗口、指针等对象的位置进行统一描述的坐标体系。
 
 在该坐标系中，所有物理屏幕被映射到同一连续的虚拟坐标空间内，各类窗口操作、坐标转换及窗口矩形变化事件均基于该坐标空间进行计算和回调。
 
@@ -138,6 +138,12 @@
   桌面模式适用于折叠屏设备半折叠状态下，窗口铺满整个屏幕并在上下半屏之间适配不同布局的场景，例如视频播放、阅读等。
 
   ![window-desktop-mode](figures/window-desktop-mode.jpg)
+
+- 帐篷模式（TENT_MODE）：
+
+  帐篷模式适用于折叠屏设备折叠成倒V（"Λ"）形态放置时，窗口铺满屏幕并处于前台显示的场景，例如音乐播放、视频播放等。
+
+  ![window-tent-mode](figures/window-tent-mode.png)
 
 ### Window Privacy Mode；隐私模式
 

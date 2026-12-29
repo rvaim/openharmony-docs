@@ -43,5 +43,5 @@ HarmonyOS Device Connector (hdc) is a command-line debugging tool. It enables in
 ## Development Device
 <!--RP1-->
 - This section uses RK3568 as the device for development, debugging, and verification. For compiling and burning the RK3568, refer to [Burning an Image](../../../device-dev/quick-start/quickstart-pkg-3568-burn.md).<!--RP1End-->
-- When developing an peripheral driver client or peripheral driver, you need an external USB device for debugging. Currently, **only external devices connected over the USB bus are supported**.
+- When developing a peripheral driver client or peripheral driver, you need an external USB device for debugging. Currently, **only external devices connected over the USB bus are supported**.
 - The product ID and vendor ID of the USB device are required for defining drivers and implementing IPC.

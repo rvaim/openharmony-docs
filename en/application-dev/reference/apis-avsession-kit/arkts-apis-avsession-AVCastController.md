@@ -4,7 +4,7 @@
 <!--Owner: @gcw_7KSyM10J; @devil_red-->
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=95558613106cfbd5a34fa866bf28998feb530d71 translatedAt=2026-11-30T12:59:00.278Z pushedAt=2026-12-03T08:59:38.205Z nl=1 -->
 
 After a casting connection is set up, you can call [avSession.getAVCastController](arkts-apis-avsession-AVSession.md#getavcastcontroller10) to obtain the cast controller. Through the controller, you can query the session ID, send commands and events to a session, and obtain session metadata and playback state information.
@@ -1152,7 +1152,7 @@ Multiple callbacks can be registered for this event. To ensure only the latest c
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| type     | string                                                       | Yes  | Event type. The event **'playPrevious'** is triggered when the command for playing the previous event is received.|
+| type     | string                                                       | Yes  | Event type. The event **'playPrevious'** is triggered when the command for playing the previous item is received.|
 | callback | Callback\<void\>         | Yes  | Callback used to return the result.                     |
 
 **Error codes**
@@ -1743,7 +1743,7 @@ Unsubscribes from generic error events during cast control. If a callback is spe
 
 | Name  | Type    | Mandatory| Description                                                        |
 | -------- | -------- | ---- | ------------------------------------------------------------ |
-| type     | string   | Yes  |  Type of the event to be unsubscribed from. Currently, only the **'keyRequest'** event is supported.|
+| type     | string   | Yes  |  Type of the event to be unsubscribed from. Currently, only the **'castControlGenericError'** event is supported.|
 | callback | ErrorCallback | No  | Callback used to return the result. The **callback** parameter is optional. If it is not specified, all the subscriptions to the specified event are canceled for this session.|
 
 **Error codes**

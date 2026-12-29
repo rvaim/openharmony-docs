@@ -12,7 +12,7 @@ status: active
 <!--Owner: @gcw_7KSyM10J; @devil_red-->
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 从API版本23开始，支持应用通过AVSession Kit获取媒体会话的播放信息和控制媒体会话的播放暂停等，实现对系统中的音视频应用进行统一的播放控制。该文档介绍媒体会话控制方接口能力及开发基本流程，包括获取媒体会话提供方的元数据，播放状态信息等，也可向媒体会话提供方发送命令及事件，控制媒体会话提供方的播放、暂停等。
 
@@ -286,8 +286,7 @@ status: active
    }
    ```
 
-## 相关主题推荐
+## 相关资源
 
 - [本地媒体会话概述](local-avsession-overview.md)
 - [媒体会话提供方(ArkTS)](using-avsession-developer.md)
-- [AVSession Kit指南配套示例代码](avsession-kit-samples.md)

@@ -82,13 +82,13 @@ You can implement nested scrolling in a scrollable component with the **nestedSc
 
 **Solution**
 
-Configure the navigation bar as the second child component, that is, the content area, of the **SideBarContainer** component. In this way, the sidebar takes up only its own width and does not block other part of the navigation bar.
+Configure the navigation bar as the second child component, that is, the content area, of the **SideBarContainer** component. In this way, the sidebar takes up only its own width and does not block other parts of the navigation bar.
 
 **Reference**
 
 [SideBarContainer](../reference/apis-arkui/arkui-ts/ts-container-sidebarcontainer.md)
 
-## What should I if the UI is not re-rendered with ForEach and LazyForEach when the data source is changed? (API version 10)
+## What should I do if the UI is not re-rendered with ForEach and LazyForEach when the data source is changed? (API version 10)
 
 **Solution**
 
@@ -102,7 +102,7 @@ If the default key generator is used, the framework automatically generates a ke
 
 **Solution**
 
-A dialog box must be bound a component and triggered by events. Its content can be defined with a global builder. It only needs to be defined once.
+A dialog box must be bound to a component and triggered by events. Its content can be defined with a global builder. It only needs to be defined once.
 
 Global builder:
 

@@ -174,7 +174,7 @@ Use **display.on** to listen for the orientation status changes.
 
 **Solution**
 
-- Abilty-level configuration: Set **EntryAbility** to **orientation** in the **module.json5** file. 
+- Ability-level configuration: Set **EntryAbility** to **orientation** in the **module.json5** file. 
 - Dynamic setting: Use **window.setPreferredOrientation** to set the window orientation.
 
 **Example**

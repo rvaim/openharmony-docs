@@ -198,7 +198,7 @@ type AbilityResult = _AbilityResult
 
 type AbilityStartCallback = _AbilityStartCallback
 
-定义了拉起UIExtensionAbility的回调结果，通常作为[UIAbilityContext.startAbilityByType](js-apis-inner-application-uiAbilityContext.md#startabilitybytype11)/[UIExtensionContext.startAbilityByType](js-apis-app-ability-uiExtensionContentSession.md#startabilitybytype11)的入参传入。
+定义了拉起UIExtensionAbility的回调结果，通常作为[UIAbilityContext.startAbilityByType()](js-apis-inner-application-uiAbilityContext.md#startabilitybytype11)/[UIExtensionContext.startAbilityByType()](js-apis-app-ability-uiExtensionContentSession.md#startabilitybytype11)的入参传入。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 

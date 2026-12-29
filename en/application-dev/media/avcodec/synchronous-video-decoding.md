@@ -13,7 +13,7 @@ status: active
 <!--Owner: @rchdlee-->
 <!--Designer: @dpy2650--->
 <!--Tester: @cyakee-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=362a79e90b642fb3879e4d8ee043f5c75f131ab2 translatedAt=2026-12-07T07:46:13.150Z nl=1 -->
 
 This topic describes synchronous video decoding. In synchronous mode, you poll for input and output buffers. Use this mode when your application needs to request buffers explicitly to submit frames. Prefer [Asynchronous Video Decoding](video-decoding.md).
@@ -204,7 +204,7 @@ The following walks you through how to implement the entire video decoding proce
    > **NOTE**
    >
    > 1. To enable video decoding in synchronous mode, **OH_MD_KEY_ENABLE_SYNC_MODE** must be set to **1**.
-   > 2. To use synchronous mode, do not call **OH_VideoDecoder_RegisterCallback** in prior to **OH_VideoDecoder_Configure**. Otherwise, the decoder will run in asynchronous mode instead.
+   > 2. To use synchronous mode, do not call **OH_VideoDecoder_RegisterCallback** prior to **OH_VideoDecoder_Configure**. Otherwise, the decoder will run in asynchronous mode instead.
 
 3. Set the surface.
 
@@ -669,7 +669,7 @@ The following walks you through how to implement the entire video decoding proce
    > **NOTE**
    >
    > 1. To enable video decoding in synchronous mode, **OH_MD_KEY_ENABLE_SYNC_MODE** must be set to **1**.
-   > 2. To use synchronous mode, do not call **OH_VideoDecoder_RegisterCallback** in prior to **OH_VideoDecoder_Configure**. Otherwise, the decoder will run in asynchronous mode instead.
+   > 2. To use synchronous mode, do not call **OH_VideoDecoder_RegisterCallback** prior to **OH_VideoDecoder_Configure**. Otherwise, the decoder will run in asynchronous mode instead.
 
 3. Call **OH_VideoDecoder_Prepare()** to prepare the decoder.
 
