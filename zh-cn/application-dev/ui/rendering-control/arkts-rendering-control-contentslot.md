@@ -8,7 +8,7 @@
 
 用于渲染并管理Native层使用C-API创建的组件。
 
-支持[混合模式](../../graphics/complex-drawing-effect-c.md#混合模式)开发。当容器为ArkTS组件，且子组件在Native侧创建时，推荐使用ContentSlot占位组件。
+支持混合模式开发。当容器为ArkTS组件，且子组件在Native侧创建时，推荐使用ContentSlot占位组件。
 
 > **说明：**
 >
