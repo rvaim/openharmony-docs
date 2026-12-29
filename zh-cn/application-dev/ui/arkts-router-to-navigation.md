@@ -794,9 +794,6 @@ Navigation作为路由组件，默认支持跨包跳转。
    <!-- @[router_hsp22](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/Navigation/entry/src/main/ets/pages/routerToNavigation/router/Hsp22.ets) -->
    
    ``` TypeScript
-   // 在HSP共享包的Index.ets（入口文件）中导出页面：
-   // export { PageInHSP } from './src/main/ets/pages/PageInHSP';
-   // 在entry模块中，通过相对路径直接引用同目录下的PageInHSP：
    export { PageInHSP } from './Hsp21';
    ```
 
