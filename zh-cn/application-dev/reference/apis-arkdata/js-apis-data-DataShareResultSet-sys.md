@@ -24,7 +24,7 @@ import { DataShareResultSet } from '@kit.ArkData';
 
 ## 使用说明
 
-需要通过调用[query](js-apis-data-dataShare-sys.md#query)接口获取DataShareResultSet对象。
+需要通过调用[query()](js-apis-data-dataShare-sys.md#query)接口获取DataShareResultSet对象。
 
 ```ts
 import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
