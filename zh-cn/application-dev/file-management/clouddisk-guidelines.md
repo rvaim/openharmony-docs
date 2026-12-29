@@ -716,6 +716,10 @@ static napi_value GetFileSyncStates(napi_env env, napi_callback_info info)
 
 创建时可通过customInfo参数可选写入自定义信息（如文件在云侧的唯一标识符）。不写入时传NULL，写入后可通过OH_CloudDisk_GetPlaceholderCustomInfo()读回。创建占位符文件时应按云侧文件实际大小设置logicalSize（即占位符预设大小），避免预设大小与实际大小不一致导致水合后文件体积异常，详见[占位符元数据一致性](#占位符元数据一致性)。
 
+> **说明：**
+>
+> atimeMs为云侧文件创建时间，mtimeMs为云侧文件修改时间，logicalSize为占位符预设大小。应用可通过stat()读取文件的st_atim、st_mtim、st_size验证上述写入值（时间需换算为毫秒）。
+
 > **注意：**
 >
 > relativePathInfo为占位符文件在同步根内的相对路径，不能为空，不能以"/"开头或结尾，且不能包含"./"、"../"路径段。
