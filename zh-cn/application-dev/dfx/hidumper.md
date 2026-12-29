@@ -1900,7 +1900,7 @@ hdc shell "hidumper -s WindowManagerService -a '-w 5 -inspector'"
 | checkable | 组件是否支持选中。1表示支持（如单选框、多选框、开关等），0表示不支持。 |
 | scrollable | 组件是否可滚动。1表示支持（如Scroll、List等滚动容器），0表示不支持。 |
 | checked | 组件是否被选中。1表示选中，0表示未选中，参见[accessibilityChecked](../reference/apis-arkui/arkui-ts/ts-universal-attributes-accessibility.md#accessibilitychecked13)属性。 |
-| hint | 组件的提示文本，如输入框的placeholder文本，无为空。 |
+| hint | 组件的提示文本，如输入框的placeholder文本，未设置时为空。 |
 | childTree | 子无障碍树ID，Web、XComponent、卡片等内部使用独立无障碍树的组件为其树ID，无子树时为-1。 |
 | accessibilitySelected | 组件是否被单选选中。1表示选中，0表示未选中，对应[accessibilitySelected](../reference/apis-arkui/arkui-ts/ts-universal-attributes-accessibility.md#accessibilityselected13)属性。<br>**说明**：从API版本26.0.1开始，输出此字段。 |
 | accessibilityRole | 组件的无障碍角色，通过C API属性[NODE_ACCESSIBILITY_ROLE](../reference/apis-arkui/capi-native-node-h-nodeattributetype-accessibility.md#node_accessibility_role)设置，未设置时为空。<br>**说明**：从API版本26.0.1开始，输出此字段。 |
@@ -1968,7 +1968,7 @@ Navigation number: 4
 ## 常见问题
 
 
-### hidumper 查询到的内存使用情况与Hidebug接口获取到的内存使用情况之间的关系
+### hidumper 查询到的内存使用情况与HiDebug接口获取到的内存使用情况之间的关系
 
 **现象描述**
 
@@ -1987,7 +1987,7 @@ hidumper --mem命令与HiDebug接口内存获取功能详细对比参考下表�
 | hidumper --mem-smaps [pid] | 命令行获取**单个进程**的详细内存使用情况 | 系统节点：/proc/pid/smaps_rollup | 否 |
 | [hidebug.getAppNativeMemInfo](../reference/apis-performance-analysis-kit/js-apis-hidebug.md#hidebuggetappnativememinfo12) | 获取**应用自身**的内存使用情况 | 系统节点：/proc/pid/smaps_rollup | 否 |
 
-若想通过Hidebug获取图形内存，请参考[HiDebug能力概述](hidebug-guidelines.md)中的相关说明。
+若想通过HiDebug获取图形内存，请参考[HiDebug能力概述](hidebug-guidelines.md)中的相关说明。
 
 
 ### hidumper获取进程虚拟机内存和泄漏对象信息为空
