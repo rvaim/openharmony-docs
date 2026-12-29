@@ -4,7 +4,7 @@
 <!--Owner: @hobbycao-->
 <!--Designer: @gsxiaowen-->
 <!--Tester: @hanjiawei-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 continuationManager模块提供了流转/协同入口管理服务能力，包括连接/取消流转管理服务，注册/解注册设备连接变化监听，拉起设备选择模块，更新连接状态。
 
@@ -170,7 +170,7 @@ registerContinuation(callback: AsyncCallback\<number>): void
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------------------- |
 | 201      | Permission verification failed. The application does not have the permission required to call the API.|
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16600001 | The system ability works abnormally. |
 | 16600003 | The number of token registration times has reached the upper limit. |
 
@@ -226,7 +226,7 @@ registerContinuation(options: ContinuationExtraParams, callback: AsyncCallback\<
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------------------- |
 | 201      | Permission verification failed. The application does not have the permission required to call the API.|
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16600001 | The system ability works abnormally. |
 | 16600003 | The number of token registration times has reached the upper limit. |
 
@@ -291,7 +291,7 @@ registerContinuation(options?: ContinuationExtraParams): Promise\<number>
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------------------- |
 | 201      | Permission verification failed. The application does not have the permission required to call the API.|
-| 401      | Parameter error. Possible causes: 1. Incorrect parameter types; 2. Parameter verification failed. |
+| 401      | [Async] Parameter error. Possible causes: 1. Incorrect parameter types; 2. Parameter verification failed. |
 | 16600001 | The system ability works abnormally. |
 | 16600003 | The number of token registration times has reached the upper limit. |
 
@@ -479,7 +479,7 @@ on(type: 'deviceSelected', token: number, callback: Callback\<Array\<Continuatio
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------------------- |
 | 201      | Permission verification failed. The application does not have the permission required to call the API.|
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16600001 | The system ability works abnormally. |
 | 16600002 | The specified token or callback is not registered. |
 | 16600004 | The specified callback has been registered. |
@@ -537,7 +537,7 @@ on(type: 'deviceUnselected', token: number, callback: Callback\<Array\<Continuat
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------------------- |
 | 201      | Permission verification failed. The application does not have the permission required to call the API.|
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16600001 | The system ability works abnormally. |
 | 16600002 | The specified token or callback is not registered. |
 | 16600004 | The specified callback has been registered. |
@@ -595,7 +595,7 @@ off(type: 'deviceSelected', token: number): void
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------------------- |
 | 201      | Permission verification failed. The application does not have the permission required to call the API.|
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401      | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16600001 | The system ability works abnormally. |
 | 16600002 | The specified token or callback is not registered. |
 | 16600004 | The specified callback has been registered. |
@@ -645,7 +645,7 @@ off(type: 'deviceUnselected', token: number): void
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------------------- |
 | 201      | Permission verification failed. The application does not have the permission required to call the API.|
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401      | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16600001 | The system ability works abnormally. |
 | 16600002 | The specified token or callback is not registered. |
 | 16600004 | The specified callback has been registered. |
@@ -671,7 +671,7 @@ startDeviceManager(token: number, callback: AsyncCallback\<void>): void
 
 > **说明：**
 > 
-> 从API version 9开始废弃，建议使用[startDiscovering](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#startdiscovering)替代。
+> 从API version 9开始废弃，建议使用[startDiscovering()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#startdiscovering)替代。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
@@ -707,7 +707,7 @@ startDeviceManager(token: number, options: ContinuationExtraParams, callback: As
 
 > **说明：**
 > 
-> 从API version 9开始废弃，建议使用[startDiscovering](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#startdiscovering)替代。
+> 从API version 9开始废弃，建议使用[startDiscovering()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#startdiscovering)替代。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
@@ -749,7 +749,7 @@ startDeviceManager(token: number, options?: ContinuationExtraParams): Promise\<v
 
 > **说明：**
 > 
-> 从API version 9开始废弃，建议使用[startDiscovering](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#startdiscovering)替代。
+> 从API version 9开始废弃，建议使用[startDiscovering()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#startdiscovering)替代。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
@@ -794,7 +794,7 @@ startContinuationDeviceManager(token: number, callback: AsyncCallback\<void>): v
 
 > **说明：**
 > 
-> 从API version 9开始支持，从API version 22开始废弃，建议使用[startDiscovering](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#startdiscovering)替代。
+> 从API version 9开始支持，从API version 22开始废弃，建议使用[startDiscovering()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#startdiscovering)替代。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -818,7 +818,7 @@ startContinuationDeviceManager(token: number, callback: AsyncCallback\<void>): v
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------------------- |
 | 201      | Permission verification failed. The application does not have the permission required to call the API.|
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16600001 | The system ability works abnormally. |
 | 16600002 | The specified token or callback is not registered. |
 
@@ -849,7 +849,7 @@ startContinuationDeviceManager(token: number, options: ContinuationExtraParams, 
 
 > **说明：**
 > 
-> 从API version 9开始支持，从API version 22开始废弃，建议使用[startDiscovering](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#startdiscovering)替代。
+> 从API version 9开始支持，从API version 22开始废弃，建议使用[startDiscovering()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#startdiscovering)替代。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -874,7 +874,7 @@ startContinuationDeviceManager(token: number, options: ContinuationExtraParams, 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------------------- |
 | 201      | Permission verification failed. The application does not have the permission required to call the API.|
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16600001 | The system ability works abnormally. |
 | 16600002 | The specified token or callback is not registered. |
 
@@ -910,7 +910,7 @@ startContinuationDeviceManager(token: number, options?: ContinuationExtraParams)
 
 > **说明：**
 > 
-> 从API version 9开始支持，从API version 22开始废弃，建议使用[startDiscovering](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#startdiscovering)替代。
+> 从API version 9开始支持，从API version 22开始废弃，建议使用[startDiscovering()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#startdiscovering)替代。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -940,7 +940,7 @@ startContinuationDeviceManager(token: number, options?: ContinuationExtraParams)
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------------------- |
 | 201      | Permission verification failed. The application does not have the permission required to call the API.|
-| 401      | Parameter error. Possible causes: 1. Incorrect parameter types; 2. Parameter verification failed. |
+| 401      | [Async] Parameter error. Possible causes: 1. Incorrect parameter types; 2. Parameter verification failed. |
 | 16600001 | The system ability works abnormally. |
 | 16600002 | The specified token or callback is not registered. |
 
@@ -974,7 +974,7 @@ updateConnectStatus(token: number, deviceId: string, status: DeviceConnectState,
 
 > **说明：**
 > 
-> 从API version 9开始废弃，建议使用[getAvailableDeviceListSync](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)替代。
+> 从API version 9开始废弃，建议使用[getAvailableDeviceListSync()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)替代。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
@@ -988,22 +988,6 @@ updateConnectStatus(token: number, deviceId: string, status: DeviceConnectState,
   | deviceId | string | 是 | 设备ID。 |
   | status | [DeviceConnectState](#deviceconnectstatedeprecated) | 是 | 设备连接状态。 |
   | callback | AsyncCallback\<void> | 是 | 回调函数。当通知设备成功，err为undefined，否则返回错误对象。 |
-
-**示例：**
-
-  ```ts
-  import { continuationManager } from '@kit.AbilityKit';
-
-  let token: number = -1;
-  let deviceId: string = "test deviceId";
-  continuationManager.updateConnectStatus(token, deviceId, continuationManager.DeviceConnectState.CONNECTED, (err) => {
-    if (err.code != 0) {
-      console.error('updateConnectStatus failed, cause: ' + JSON.stringify(err));
-      return;
-    }
-    console.info('updateConnectStatus finished. ');
-  });
-  ```
 
 ## continuationManager.updateConnectStatus<sup>(deprecated)</sup>
 
@@ -1013,7 +997,7 @@ updateConnectStatus(token: number, deviceId: string, status: DeviceConnectState)
 
 > **说明：**
 > 
-> 从API version 9开始废弃，建议使用[getAvailableDeviceListSync](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)替代。
+> 从API version 9开始废弃，建议使用[getAvailableDeviceListSync()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)替代。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
@@ -1033,23 +1017,6 @@ updateConnectStatus(token: number, deviceId: string, status: DeviceConnectState)
 | ------------------------- | ------------------ |
 | Promise\<void> | Promise形式返回接口调用结果。 |
 
-**示例：**
-
-  ```ts
-  import { continuationManager } from '@kit.AbilityKit';
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let token: number = 1;
-  let deviceId: string = "test deviceId";
-  continuationManager.updateConnectStatus(token, deviceId, continuationManager.DeviceConnectState.CONNECTED)
-    .then(() => {
-      console.info('updateConnectStatus finished. ');
-    })
-    .catch((err: BusinessError) => {
-      console.error('updateConnectStatus failed, cause: ' + JSON.stringify(err));
-  });
-  ```
-
 ## continuationManager.updateContinuationState<sup>(deprecated)</sup>
 
 updateContinuationState(token: number, deviceId: string, status: DeviceConnectState, callback: AsyncCallback\<void>): void
@@ -1058,7 +1025,7 @@ updateContinuationState(token: number, deviceId: string, status: DeviceConnectSt
 
 > **说明：**
 > 
-> 从API version 9开始支持，从API version 22开始废弃，建议使用[getAvailableDeviceListSync](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)替代。
+> 从API version 9开始支持，从API version 22开始废弃，建议使用[getAvailableDeviceListSync()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)替代。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1084,29 +1051,9 @@ updateContinuationState(token: number, deviceId: string, status: DeviceConnectSt
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------------------- |
 | 201      | Permission verification failed. The application does not have the permission required to call the API.|
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16600001 | The system ability works abnormally. |
 | 16600002 | The specified token or callback is not registered. |
-
-**示例：**
-
-  ```ts
-  import { continuationManager } from '@kit.AbilityKit';
-
-  let token: number = 1;
-  let deviceId: string = "test deviceId";
-  try {
-    continuationManager.updateContinuationState(token, deviceId, continuationManager.DeviceConnectState.CONNECTED, (err) => {
-      if (err.code != 0) {
-        console.error('updateContinuationState failed, cause: ' + JSON.stringify(err));
-        return;
-      }
-      console.info('updateContinuationState finished. ');
-    });
-  } catch (err) {
-    console.error('updateContinuationState failed, cause: ' + JSON.stringify(err));
-  }
-  ```
 
 ## continuationManager.updateContinuationState<sup>(deprecated)</sup>
 
@@ -1116,7 +1063,7 @@ updateContinuationState(token: number, deviceId: string, status: DeviceConnectSt
 
 > **说明：**
 > 
-> 从API version 9开始支持，从API version 22开始废弃，建议使用[getAvailableDeviceListSync](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)替代。
+> 从API version 9开始支持，从API version 22开始废弃，建议使用[getAvailableDeviceListSync()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)替代。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1147,30 +1094,9 @@ updateContinuationState(token: number, deviceId: string, status: DeviceConnectSt
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------------------- |
 | 201      | Permission verification failed. The application does not have the permission required to call the API.|
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16600001 | The system ability works abnormally. |
 | 16600002 | The specified token or callback is not registered. |
-
-**示例：**
-
-  ```ts
-  import { continuationManager } from '@kit.AbilityKit';
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  let token: number = 1;
-  let deviceId: string = "test deviceId";
-  try {
-    continuationManager.updateContinuationState(token, deviceId, continuationManager.DeviceConnectState.CONNECTED)
-      .then(() => {
-        console.info('updateContinuationState finished. ');
-      })
-      .catch((err: BusinessError) => {
-        console.error('updateContinuationState failed, cause: ' + JSON.stringify(err));
-      });
-  } catch (err) {
-    console.error('updateContinuationState failed, cause: ' + JSON.stringify(err));
-  }
-  ```
 
 
 ## continuationManager.unregister<sup>(deprecated)</sup>
@@ -1282,7 +1208,7 @@ unregisterContinuation(token: number, callback: AsyncCallback\<void>): void
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------------------- |
 | 201      | Permission verification failed. The application does not have the permission required to call the API.|
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16600001 | The system ability works abnormally. |
 | 16600002 | The specified token or callback is not registered. |
 
@@ -1342,7 +1268,7 @@ unregisterContinuation(token: number): Promise\<void>
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------------------- |
 | 201      | Permission verification failed. The application does not have the permission required to call the API.|
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16600001 | The system ability works abnormally. |
 | 16600002 | The specified token or callback is not registered. |
 

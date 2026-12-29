@@ -17,7 +17,7 @@ MultiAppMode用于定义应用是否支持多开模式，包括不支持多开�
 
 ## 使用说明
 
-调用appManager的[getRunningMultiAppInfo](js-apis-app-ability-appManager-sys.md#appmanagergetrunningmultiappinfo12)方法获取MultiAppMode属性。
+调用appManager的[getRunningMultiAppInfo()](js-apis-app-ability-appManager-sys.md#appmanagergetrunningmultiappinfo12)方法获取MultiAppMode属性。
 
 ## MultiAppMode
 

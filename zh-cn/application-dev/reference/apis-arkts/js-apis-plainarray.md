@@ -19,9 +19,9 @@ PlainArray和[LightWeightMap](js-apis-lightweightmap.md)都是用来存储键值
 
 > **说明：**
 >
-> 本模块首批接口从API version 8开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
+> - 本模块首批接口从API version 8开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 >
-> 容器类使用静态语言实现，限制了存储位置和属性，不支持自定义属性和方法。
+> - 容器类使用静态语言实现，限制了存储位置和属性，不支持自定义属性和方法。
 
 
 ## 导入模块
@@ -101,7 +101,6 @@ let result = plainArray.isEmpty();
 console.info("result:", result); // result: true
 ```
 
-
 ### has
 
 has(key: number): boolean
@@ -140,7 +139,6 @@ plainArray.add(1, "squirrel");
 let result = plainArray.has(1);
 console.info("result:", result); // result: true
 ```
-
 
 ### get
 
@@ -223,7 +221,6 @@ let result = plainArray.getIndexOfKey(2);
 console.info("result:", result); // result: 1
 ```
 
-
 ### getIndexOfValue
 
 getIndexOfValue(value: T): number
@@ -263,7 +260,6 @@ plainArray.add(2, "sparrow");
 let result = plainArray.getIndexOfValue("squirrel");
 console.info("result:", result);  // result: 0
 ```
-
 
 ### getKeyAt
 
@@ -380,7 +376,6 @@ let newPlainArray = plainArray.clone();
 console.info("result:", newPlainArray.get(1));  // result: squirrel
 ```
 
-
 ### add
 
 add(key: number, value: T): void
@@ -413,7 +408,6 @@ let plainArray = new PlainArray<string>();
 plainArray.add(1, "squirrel");
 console.info("result:", plainArray.get(1));  // result: squirrel
 ```
-
 
 ### remove
 
@@ -454,7 +448,6 @@ plainArray.add(2, "sparrow");
 let result = plainArray.remove(2);
 console.info("result:", result);  // result: sparrow
 ```
-
 
 ### removeAt
 
@@ -540,7 +533,6 @@ let result = plainArray.removeRangeFrom(1, 3);
 console.info("result:", result);  // result: 1
 ```
 
-
 ### setValueAt
 
 setValueAt(index: number, value: T): void
@@ -580,7 +572,6 @@ let result = plainArray.getValueAt(1);
 console.info("result:", result);  // result: 3546
 ```
 
-
 ### toString
 
 toString(): String
@@ -615,7 +606,6 @@ let result = plainArray.toString();
 console.info("result:", result);  // result: 1:squirrel,2:sparrow
 ```
 
-
 ### clear
 
 clear(): void
@@ -644,7 +634,6 @@ plainArray.clear();
 let result = plainArray.isEmpty();
 console.info("result:", result);  // result: true
 ```
-
 
 ### forEach
 
@@ -693,14 +682,15 @@ plainArray.forEach((value: string, index: number) => {
 
 ```ts
 // 不建议在forEach中使用add、remove、removeAt方法，因其可能导致迭代过程中的状态异常，建议使用for循环来进行安全的插入与删除操作。
-let plainArray = new PlainArray<string>();
+let safeArray = new PlainArray<string>();
 for (let i = 0; i < 10; i++) {
-  plainArray.add(i, "123");
+  safeArray.add(i, "123");
 }
 
 for (let i = 0; i < 10; i++) {
-  plainArray.remove(i);
+  safeArray.remove(i);
 }
+console.info("length after remove:", safeArray.length); // length after remove: 0
 ```
 
 ### [Symbol.iterator]

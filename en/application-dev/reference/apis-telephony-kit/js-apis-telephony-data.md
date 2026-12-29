@@ -6,7 +6,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=b3d483b49d1071ea35ea7373cd3db3058b2f8c7a translatedAt=2026-11-03T04:09:55.269Z pushedAt=2026-11-03T10:41:27.377Z nl=1 -->
+<!-- md-trans-meta sourceCommit=195072f5ca3b73af04a534aff559c555a48f58ae translatedAt=2026-12-15T01:58:09.155Z pushedAt=2026-12-18T01:47:25.777Z nl=1 -->
 
 The **data** module provides basic mobile data management functions. With the APIs provided by this module, you can obtain the default slot of the SIM card used for mobile data, obtain the cellular data flow type and connection status, and check whether cellular data and roaming are enabled.
 
@@ -146,7 +146,9 @@ getCellularDataFlowType(): Promise\<DataFlowType\>
 
 Obtains the data flow type of the cellular network (corresponding to the uplink and downlink arrows next to the signal bar). This API uses a promise to return the result.
 
-**Required permission**: ohos.permission.GET_NETWORK_INFO
+**Required permissions**:
+- Before API version 22: N/A
+- API versions 22+:** ohos.permission.GET_NETWORK_INFO**
 
 **System capability**: SystemCapability.Telephony.CellularData
 

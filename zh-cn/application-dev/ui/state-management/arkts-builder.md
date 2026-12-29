@@ -113,7 +113,7 @@ struct BuilderSample {
 >
 > 从API版本26.1.0开始，\@Builder支持传入[BuilderDecoratorConfig](../../reference/apis-arkui/arkui-ts/ts-universal-builder-dynamic.md#builderdecoratorconfig)配置项。
 
-传入配置项的\@Builder可以将\@Builder函数声明为占位构建函数，用于在可滚动组件（如[Grid](../../reference/apis-arkui/arkui-ts/ts-container-grid.md)、[List](../../reference/apis-arkui/arkui-ts/ts-container-list.md)、[WaterFlow](../../reference/apis-arkui/arkui-ts/ts-container-waterflow.md)）创建真实列表项期间展示占位内容：可滚动组件先渲染占位内容，真实列表项创建完成后再替换占位内容。占位构建函数需经[wrapBuilder](../../reference/apis-arkui/arkui-ts/ts-universal-wrapBuilder.md#wrapbuilder)包装后，通过`placeholderRegister`的`register`方法注册，并通过可滚动组件的`scrollPlaceholder`属性引用。
+传入配置项的\@Builder可以将\@Builder函数声明为占位构建函数，用于在可滚动组件（如[Grid](../../reference/apis-arkui/arkui-ts/ts-container-grid.md)、[List](../../reference/apis-arkui/arkui-ts/ts-container-list.md)、[WaterFlow](../../reference/apis-arkui/arkui-ts/ts-container-waterflow.md)）创建真实列表项期间展示占位内容：可滚动组件先渲染占位内容，真实列表项创建完成后再替换占位内容。占位构建函数需经[wrapBuilder()](../../reference/apis-arkui/arkui-ts/ts-universal-wrapBuilder.md#wrapbuilder)包装后，通过`placeholderRegister`的`register()`方法注册，并通过可滚动组件的`scrollPlaceholder()`属性引用。
 
 示例：
 
@@ -218,7 +218,17 @@ struct BuilderPlaceholderList {
 
 - 按回调传递和按引用传递时，支持\@Builder函数内UI组件刷新。按引用传递只在传入一个参数且该参数直接传入对象字面量时生效，有多个参数时不支持@Builder函数内UI组件刷新。
 
-- 按引用传递时，在@Builder函数中不能修改参数的属性，但使用`UIUtils.makeBinding`并传入写回调时，开发者可以在@Builder函数内修改属性，并同步到调用@Builder的组件中。
+- 按引用传递时，在@Builder函数中不能修改参数的属性，但使用`UIUtils.makeBinding()`并传入写回调时，开发者可以在@Builder函数内修改属性，并同步到调用@Builder的组件中。
+
+三种参数传递规则的对比：
+
+| 对比项 | [按回调传递参数](#按回调传递参数) | [按引用传递参数](#按引用传递参数) | [按值传递参数](#按值传递参数) |
+| -------- | -------- | -------- | -------- |
+| 起始版本 | API version 20 | API version 7 | API version 7 |
+| 传参方式 | 使用`UIUtils.makeBinding()`将读回调包装为`Binding`，或将读回调与写回调包装为`MutableBinding`，再作为参数传入。 | 直接传入单个对象字面量。 | 直接传入任意表达式，为默认传参方式。 |
+| 是否支持UI刷新 | 支持 | 支持，但仅在传入一个参数且该参数为直接传入的对象字面量时生效（多参数场景不具备该刷新语义）。 | 默认不支持。例外：在\@ComponentV2装饰的组件中调用\@Builder函数时，若传入的是被\@ObservedV2和\@Trace装饰的类实例，修改被\@Trace装饰的属性可以触发UI刷新，详见[\@Builder函数联合V2装饰器](#builder函数联合v2装饰器)。 |
+| 是否支持修改参数 | 支持，仅`MutableBinding`类型的参数支持修改，修改结果会同步回调用该\@Builder的组件；若构造绑定时未传入写回调（set访问器），执行修改操作会造成运行时错误，详见[在\@Builder函数中使用MutableBinding未传递set访问器](#在builder方法中使用mutablebinding未传递set访问器)。 | 不支持，修改参数的属性在API version 23之前会抛出运行时错误，自API version 23起返回错误码[140109](../../reference/apis-arkui/errorcode-stateManagement.md#140109-builder非法触发参数属性赋值)，详见[在\@Builder装饰的函数内部修改入参内容](#在builder装饰的函数内部修改入参内容)。 | 默认不支持，修改不会生效、也不会触发UI刷新，且可能造成运行时错误（V2例外场景见上格），详见[在\@Builder装饰的函数内部修改入参内容](#在builder装饰的函数内部修改入参内容)。 |
+| 参数数量限制 | 无 | 按引用刷新语义仅作用于一个参数 | 无 |
 
 ### 按回调传递参数
 
@@ -350,7 +360,7 @@ struct ParameterValue {
 
 ### 自定义组件内使用自定义构建函数
 
-创建私有的`@Builder`函数，在`Column`中使用`this.builder()`调用。通过[`aboutToAppear`](../../reference/apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttoappear)生命周期函数和按钮的点击事件更新`builderValue`，实现UI的动态渲染。
+创建私有的`@Builder`函数，在`Column`中使用`this.builder()`调用。通过[`aboutToAppear()`](../../reference/apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttoappear)生命周期函数和按钮的点击事件更新`builderValue`，实现UI的动态渲染。
 
 <!-- @[using_custom_builder_function_in_custom_component](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/BuilderComponent/entry/src/main/ets/pages/InCustomComponent.ets) --> 
 
@@ -407,7 +417,7 @@ struct PrivateBuilder {
 
 ### 使用全局自定义构建函数
 
-创建全局的`@Builder`函数，并在`Column`中通过`overBuilder()`方式调用。传递参数时，可以使用对象字面量形式，无论是简单类型还是复杂类型，值的任何变化都会触发UI界面的刷新。
+创建全局的`@Builder`函数，并在`Column`中通过`overBuilder()`方式调用。传递参数时，可以使用对象字面量形式，被字面量引用的状态变量的变化会触发`@Builder`函数内UI界面的刷新。
 
 <!-- @[global_custom_builder_function](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/BuilderComponent/entry/src/main/ets/pages/GlobalCustomBuilder.ets) -->  
 

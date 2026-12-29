@@ -67,16 +67,16 @@ This function is prohibited by enterprise management policies.
 
 **处理步骤**
 
-请使用[getDisallowedPolicy](./apis-mdm-kit/js-apis-enterprise-restrictions.md#restrictionsgetdisallowedpolicydeprecated)接口检查该系统功能是否被禁用，并使用[setDisallowedPolicy](./apis-mdm-kit/js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated)接口解除禁用状态。
+请使用[getDisallowedPolicy()](./apis-mdm-kit/js-apis-enterprise-restrictions.md#restrictionsgetdisallowedpolicy24)接口检查该系统功能是否被禁用，并使用[setDisallowedPolicy()](./apis-mdm-kit/js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24)接口解除禁用状态。
 
 <!--Del-->
 ## 204 用户访问控制策略拦截，访问被拒绝
 
 **错误信息**
 
-Access denied due to user access control policy. Possible causes:
-1. The operation is prohibited by OS-account constraints.
-2. The required privilege for the operation has expired or has not been granted.
+Access denied due to the user access control policy. Possible causes:
+1. The required privilege for the operation has not been granted.
+2. The operation is restricted by the OS-account constraint.
 
 **错误描述**
 
@@ -84,14 +84,14 @@ Access denied due to user access control policy. Possible causes:
 
 **可能原因**
 
-1. 系统账号约束禁止此操作。
-2. 执行此操作所需的特权已过期或未被授予。
+1. 用户约束策略禁止执行此操作。
+2. 调用方无执行此操作的特权。
 
 **处理步骤**
 
 1. 确认目标操作涉及的用户约束和用户特权。
-2. 若目标操作受约束管控，则通过[isOsAccountConstraintEnabled](./apis-basic-services-kit/js-apis-osAccount.md#isosaccountconstraintenabled11)接口判断目标操作涉及的约束是否使能，若已使能，则停止操作。
-3. 若目标操作受特权管控，则通过[acquireAuthorization](./apis-basic-services-kit/js-apis-osAccount-sys.md#acquireauthorization24)接口申请目标特权，若申请成功则继续执行目标操作，否则停止操作。
+2. 若目标操作受用户约束管控，则通过[isOsAccountConstraintEnabled()](./apis-basic-services-kit/js-apis-osAccount.md#isosaccountconstraintenabled11)接口判断目标操作涉及的约束是否使能，若已使能，则停止操作。
+3. 若目标操作受用户特权管控，则通过[acquireAuthorization()](./apis-basic-services-kit/js-apis-osAccount-sys.md#acquireauthorization24)接口申请目标特权，若申请成功则继续执行目标操作，否则停止操作。
 <!--DelEnd-->
 
 ## 401 函数参数数量或参数类型不匹配
@@ -156,7 +156,7 @@ Capability not supported. Possible causes: 1. The hardware does not support the 
 
 **可能原因**
 
-可能出现该错误码的场景为：硬件不支持或依赖的业务特性不支持。
+可能出现该错误码的场景为：硬件不支持，芯片不支持，依赖的业务特性不支持。
 
 **处理步骤**
 

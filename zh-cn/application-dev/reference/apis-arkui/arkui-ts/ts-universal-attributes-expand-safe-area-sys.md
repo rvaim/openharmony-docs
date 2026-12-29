@@ -371,18 +371,20 @@ struct SafeAreaInsetScrollExample {
   BottomContent() {
     Row() {
       Text('Floating actions')
-        .fontColor('#FFFFFF')
+        .fontColor('#000000')
     }
     .width('100%')
     .height(40)
     .justifyContent(FlexAlign.Center)
     // 半透明背景便于观察滚动内容经过操作区下方；边缘内容保持固定。
-    .backgroundColor('#990078D4')
+    .backgroundColor('#662787D9')
   }
 
   build() {
     Column({ space: 12 }) {
       Button(this.extendClip ? 'SAFE_AREA' : 'CONTENT_ONLY')
+        .fontColor('#FFFFFF')
+        .backgroundColor('#004AAF')
         .onClick(() => {
           this.extendClip = !this.extendClip;
         })
@@ -393,7 +395,7 @@ struct SafeAreaInsetScrollExample {
               Text('Item ' + item)
                 .width('100%')
                 .height(48)
-                .backgroundColor('#D1C4E9')
+                .backgroundColor('#D5D5D5')
             }, (item: number) => item.toString())
           }
           .width('100%')
@@ -407,7 +409,7 @@ struct SafeAreaInsetScrollExample {
       .width(300)
       .height(280)
       .padding(12)
-      .backgroundColor('#F5F5F5')
+      .backgroundColor('#F7F7F7')
       .safeAreaInset({
         bottom: {
           content: () => { this.BottomContent(); },
@@ -425,7 +427,7 @@ struct SafeAreaInsetScrollExample {
 
 | CONTENT_ONLY | SAFE_AREA |
 | --- | --- |
-| ![按内容区裁剪](figures/safe-area-inset-scroll-content.png) | ![延伸到组件级安全区域](figures/safe-area-inset-scroll-safe-area.png) |
+| ![按内容区裁剪](figures/safe-area-inset-scroll-content.gif) | ![延伸到组件级安全区域](figures/safe-area-inset-scroll-safe-area.gif) |
 
 ### 示例5（根据主体内容和边缘操作区自适应高度）
 

@@ -852,7 +852,7 @@ setDragWindowVisible(visible: boolean): void
 | PREVIEW_LANDING_STARTED | 4 | 拖拽落回动效发起阶段。（落回动效发起时触发）<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。 |
 | PREVIEW_LANDING_FINISHED | 5 | 拖拽落回动效结束阶段。（落回动效结束时触发）<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。 |
 | ACTION_CANCELED_BEFORE_DRAG | 6 | 拖拽浮起落位动效中断。（已满足READY_TO_TRIGGER_DRAG_ACTION状态后，未达到动效阶段，手指抬手时触发）<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。 |
-| PREPARING_FOR_DRAG_DETECTION<sup>18+</sup>  | 7 | 拖拽准备完成，可发起拖拽阶段。（按下350ms时触发）<br>**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。 |
+| PREPARING_FOR_DRAG_DETECTION<sup>18+</sup>  | 7 | 拖拽准备阶段，该阶段正在为拖拽检测做准备。（按下350ms时触发）<br>**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。 |
 
 ## UnifiedData<sup>10+</sup>
 
@@ -1279,7 +1279,6 @@ struct ImageExample {
   build() {
     Column() {
       Text('Image拖拽')
-        .fontSize('30dp')
       Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Center, justifyContent: FlexAlign.SpaceAround }) {
         // $r('app.media.startIcon')需要替换为开发者所需的图像资源文件
         Image($r('app.media.startIcon'))
@@ -1313,7 +1312,6 @@ struct ImageExample {
       Row() {
         Column() {
           Text('可释放区域')
-            .fontSize('15dp')
             .height('10%')
           List() {
             ForEach(this.blockArr, (item: string, index) => {
@@ -1742,7 +1740,6 @@ struct VideoExample {
   build() {
     Column() {
       Text('video拖拽')
-        .fontSize('30dp')
       Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Center, justifyContent: FlexAlign.SpaceAround }) {
         // $rawfile('test1.mp4')需要替换为开发者所需的资源文件
         Video({ src: $rawfile('test1.mp4'), controller: new VideoController() })
@@ -1802,7 +1799,6 @@ struct VideoExample {
       Row() {
         Column() {
           Text('可释放区域')
-            .fontSize('15dp')
             .height('10%')
           List() {
             ForEach(this.blockArr, (item: string, index) => {

@@ -4,7 +4,7 @@
 <!--Owner: @dilligencer-->
 <!--Designer: @saga2025-->
 <!--Tester: @judan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=b6e5aee706258315d9808fa5605c66fc1e23c7b9 translatedAt=2026-11-03T06:04:50.083Z pushedAt=2026-11-03T12:08:25.587Z nl=1 -->
 
 This module provides the capability of apperceiving on-screen content, including obtaining page content, links, screenshots, and other information, identifying application scenarios such as reading and short video, providing entity information such as article titles and body text, as well as interaction information such as clicks and scrolling.

@@ -6,7 +6,7 @@
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=3b17ae247298f1cf952b1cbdcb60f1ff0e80beac translatedAt=2026-11-02T12:51:38.023Z pushedAt=2026-11-06T10:52:32.606Z nl=1 -->
+<!-- md-trans-meta sourceCommit=c19c76b24f04efd74f06c69da5eea5e1edc07571 translatedAt=2026-12-14T06:55:31.434Z pushedAt=2026-12-14T07:05:39.122Z nl=1 -->
 
 This section introduces ArkUI UIContext-related types, including custom component building, UIObserver event listening callbacks, node identifier, cursor style, and context.
 
@@ -111,7 +111,7 @@ Defines the component ID.
 
 type NodeRenderStateChangeCallback = (state: NodeRenderState, node?: FrameNode) => void
 
-Defines the callback type for listening for the rendering state of a specific node in **UIObserver**.
+Defines the callback type for listening for the render state of a specific node in **UIObserver**.
 
 **Atomic service API**: This API can be used in atomic services since API version 20.
 
@@ -193,3 +193,24 @@ Defines the callback type for intercepting the overlay swipe-back event.
 | Type | Description |
 | -------- | -------- |
 | boolean | Whether to intercept the back event.<br/>The value **true** indicates that the back event is intercepted and will not be passed to lower-level components; the value **false** indicates that the event is not intercepted and will be passed through to lower-level components. |
+
+## NodeSensitiveInputCallback
+
+type NodeSensitiveInputCallback = (info: NodeSensitiveInputInfo, node?: FrameNode) => void
+
+Defines the callback type for listening to input events of a specified node, used by the [onNodeSensitiveInput](arkts-apis-uicontext-uiobserver.md#onnodesensitiveinput) and [offNodeSensitiveInput](arkts-apis-uicontext-uiobserver.md#offnodesensitiveinput) APIs.
+
+**Since**: 26.1.0
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | -------- | -------- | -------- |
+| info | [NodeSensitiveInputInfo](arkts-apis-uicontext-i.md#nodesensitiveinputinfo) | Yes | Input event information distributed to the node. |
+| node | [FrameNode](js-apis-arkui-frameNode.md#framenode-1) | No | Component that receives the input event. If the component has been released, **null** is returned. If this parameter is not set, the default value is **undefined**, indicating that no component is specified to receive the input event. |

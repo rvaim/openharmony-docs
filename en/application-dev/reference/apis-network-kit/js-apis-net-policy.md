@@ -6,7 +6,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=108aa11c2ceb50c68f8417aa3c60f1dcb55dabdd translatedAt=2026-09-23T02:11:56.974Z pushedAt=2026-09-24T06:00:14.202Z -->
+<!-- md-trans-meta sourceCommit=ededcdbe6cfe24bf986a081e3232ed6ff3f72bd7 translatedAt=2026-12-15T12:07:29.337Z pushedAt=2026-12-16T07:52:36.388Z nl=1 -->
 
 The **policy** module provides APIs for managing network policies, which allow you to use firewall technology to control and manage the data traffic used.
 
@@ -60,7 +60,7 @@ Sets whether the current application can connect to the Wi-Fi or cellular networ
 
 **Example:**
 
->**NOTE**
+>**NOTE** 
 >
 >In the sample code provided in this topic, **this.context** is used to obtain **UIAbilityContext**, where **this** indicates a UIAbility instance inherited from **UIAbility**. To use **UIAbilityContext** APIs on pages, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -118,6 +118,101 @@ policy.getNetAccessPolicy().then((policyInfo: policy.NetAccessPolicy) => {
 });
 ```
 
+## policy.setAppNetAccessPolicy
+
+setAppNetAccessPolicy(policy: NetAccessPolicy): Promise\<void>
+
+Sets the network access policy of this application (whether to allow the use of Wi-Fi and cellular network access). This API uses a promise to return the result asynchronously.
+
+> **NOTE**
+>
+> - This policy takes effect in superposition with user settings: if the user has forbidden this application from using the network of the corresponding type in the settings, this application cannot use this network regardless of the setting of this API.
+> - This policy is stored only in the memory and does not modify the network access policy in the user settings. It becomes invalid after the application process exits.
+> - A successful call to this API does not mean that the policy actually takes effect. The actually effective policy can be queried through [getAppNetAccessPolicy](#policygetappnetaccesspolicy).
+
+**Since:** 26.1.0
+
+**System capability**: SystemCapability.Communication.NetManager.Core
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ---- | ---- | ------------------------- |
+| policy | [NetAccessPolicy](#netaccesspolicy) | Yes | Network access policy to set. |
+
+**Return value**
+
+| Type | Description |
+| ------------------------------------------------------- | ----------------------------- |
+| Promise\<void>  |Promise that returns no value.|
+
+**Error codes**
+
+For details about the error codes, see [Network Policy Management Error Codes](errorcode-net-policy.md).
+
+| ID | Error Message                                     |
+| --------- | -------------------------------------------- |
+| 2100002   | Failed to connect to the service.            |
+| 2100003   | System internal error.                       |
+
+**Example**
+```ts
+import { policy } from '@kit.NetworkKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let policyInfo: policy.NetAccessPolicy = { allowWiFi: true, allowCellular: false };
+policy.setAppNetAccessPolicy(policyInfo).then(() => {
+  console.info("setAppNetAccessPolicy success");
+}).catch((err: BusinessError) => {
+  console.error(`setAppNetAccessPolicy fail. error info: ${err.code} - ${err.message}`);
+});
+```
+
+## policy.getAppNetAccessPolicy
+
+getAppNetAccessPolicy(): Promise\<NetAccessPolicy>
+
+Queries the actually effective network access policy of this application (the superposition of user settings and the application's own settings). This API uses a promise to return the result.
+
+> **NOTE**
+>
+> - The actually effective policy is the superposition of user settings and the application's own settings: this application can use the network of the corresponding type only when both allow it.
+> - If the user has not configured any settings and this application has not called [setAppNetAccessPolicy](#policysetappnetaccesspolicy), the network of the corresponding type is allowed to be used by default.
+
+**Since:** 26.1.0
+
+**System capability**: SystemCapability.Communication.NetManager.Core
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Return value**
+
+| Type | Description |
+| ------------------------------------------------------- | ----------------------------- |
+| Promise\<[NetAccessPolicy](#netaccesspolicy)>  |Promise object, which returns the actually effective network access policy of this application.|
+
+**Error codes**
+
+For details about the error codes, see [Network Policy Management Error Codes](errorcode-net-policy.md).
+
+| ID | Error Message                                     |
+| --------- | -------------------------------------------- |
+| 2100002   | Failed to connect to the service.            |
+| 2100003   | System internal error.                       |
+
+**Example**
+```ts
+import { policy } from '@kit.NetworkKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+policy.getAppNetAccessPolicy().then((policyInfo: policy.NetAccessPolicy) => {
+  console.info(`getAppNetAccessPolicy success. WiFi: ${policyInfo.allowWiFi}, Cellular: ${policyInfo.allowCellular}`);
+}).catch((err: BusinessError) => {
+  console.error(`getAppNetAccessPolicy fail. error info: ${err.code} - ${err.message}`);
+});
+```
 
 ## NetAccessPolicy
 

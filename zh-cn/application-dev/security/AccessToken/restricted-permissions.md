@@ -66,6 +66,8 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 
 **授权方式**：用户授权（user_grant）
 
+**支持设备**：Phone | TV | Wearable | PC/2in1 | Tablet | Car | SmartHomeHost
+
 **起始版本**：8
 
 ## ohos.permission.READ_AUDIO
@@ -176,7 +178,9 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 
 **授权方式**：系统授权（system_grant）
 
-**起始版本**：11
+**支持设备：** PC/2in1 | Tablet
+
+**起始版本**：10
 
 ## ohos.permission.ACCESS_DDK_HID
 
@@ -187,6 +191,8 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 **权限级别**：system_basic
 
 **授权方式**：系统授权（system_grant）
+
+**支持设备：** PC/2in1 | Tablet
 
 **起始版本**：11
 
@@ -296,6 +302,8 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 **权限级别**：system_basic
 
 **授权方式**：系统授权（system_grant）
+
+**支持设备：** PC/2in1
 
 **起始版本**：13
 
@@ -411,6 +419,8 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 
 **授权方式**：系统授权（system_grant）
 
+**支持设备**：PC/2in1
+
 **起始版本**：15
 
 ## ohos.permission.PRELOAD_FILE
@@ -499,7 +509,7 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 
 允许应用固化对端蓝牙设备MAC对应的虚拟地址。
 
-通过BLE扫描、BR扫描或连接监听获取到对端蓝牙设备MAC对应的虚拟地址，申请该权限且调用[access.addPersistentDeviceId](../../reference/apis-connectivity-kit/js-apis-bluetooth-access.md#accessaddpersistentdeviceid16)方法后，可保持该虚拟地址长时间存储，即使是开/关/重启蓝牙也不发生变化。
+通过BLE扫描、BR扫描或连接监听获取到对端蓝牙设备MAC对应的虚拟地址，申请该权限且调用[access.addPersistentDeviceId()](../../reference/apis-connectivity-kit/js-apis-bluetooth-access.md#accessaddpersistentdeviceid16)方法后，可保持该虚拟地址长时间存储，即使是开/关/重启蓝牙也不发生变化。
 
 <!--RP36--><!--RP36End-->
 
@@ -513,7 +523,7 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 
 允许应用管控虚拟屏。
 
-获得该权限的应用可以调用虚拟屏相关接口管理虚拟屏，包括创建虚拟屏，使虚拟屏，销毁虚拟屏等。
+获得该权限的应用可以调用虚拟屏相关接口管理虚拟屏，包括创建虚拟屏，使用虚拟屏，销毁虚拟屏等。
 
 <!--RP37--><!--RP37End-->
 
@@ -618,6 +628,8 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 
 **携带额外数据**：是，配置方法请见[Driver Development Kit开发指导](../../device/driver/externaldevice-guidelines.md#应用签名)。
 
+**支持设备**：PC/2in1 | Tablet
+
 **起始版本**：18
 
 ## ohos.permission.ACCESS_DDK_SCSI_PERIPHERAL
@@ -636,6 +648,8 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 **权限级别**：system_basic
 
 **授权方式**：系统授权（system_grant）
+
+**支持设备**：PC/2in1 | Tablet
 
 **起始版本**：18
 
@@ -656,7 +670,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 **授权方式**：系统授权（system_grant）
 
-**支持设备：** PC/2in1 | Tablet
+**支持设备**：PC/2in1 | Tablet
 
 **起始版本**：18
 
@@ -730,7 +744,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 ## ohos.permission.GET_ABILITY_INFO
 
-允许应用根据URI或者FileType查询Ability信息。
+允许应用根据URI（统一资源标识符）或者FileType（文件类型）查询系统中匹配的Ability组件信息，获取对应组件的名称、所属包名、权限配置等元数据。
 
 <!--RP42--><!--RP42End-->
 
@@ -774,7 +788,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 ## ohos.permission.AUTO_RESTORE_MAIN_WINDOW
 
-允许创建闪控球的应用在后台时，不通过用户点击闪控球的方式，直接调用[restoreMainWindow](../../reference/apis-arkui/js-apis-floatingBall.md#restoremainwindow)接口将应用自身恢复到前台。
+允许创建闪控球的应用在后台时，不通过用户点击闪控球的方式，直接调用[restoreMainWindow()](../../reference/apis-arkui/js-apis-floatingBall.md#restoremainwindow)接口将应用自身恢复到前台。
 
 **申请条件**：需要与闪控球权限[ohos.permission.USE_FLOAT_BALL](#ohospermissionuse_float_ball)一起使用，才能实现相关功能。
 
@@ -1166,7 +1180,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 **授权方式**: 系统授权（system_grant）
 
-**支持设备**: Phone | PC/2in1 | Tablet | TV | Car
+**支持设备**: Phone | PC/2in1 | Tablet | TV | Wearable | Car
 
 **起始版本**: 23
 
@@ -1470,6 +1484,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 **起始版本**：24
 
+<!--Del-->
 ## ohos.permission.vehicle.MDCS_SEAMLESS_SHOW
 
 允许应用访问多屏贯穿显示的能力。
@@ -1485,6 +1500,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 **支持设备**：Car
 
 **起始版本**：26.0.1
+<!--DelEnd-->
 
 ## ohos.permission.kernel.SUPPORT_LOCAL_PLUGIN
 
@@ -1516,7 +1532,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 ## ohos.permission.ALLOW_USE_BM
 
-允许应用在开发者模式下调用BM工具。
+允许应用通过Bundle Manager工具执行应用安装、卸载、更新等基础调试操作，以及清理缓存数据、执行快速修复等功能。
 
 <!--RP94--><!--RP94End-->
 
@@ -1834,22 +1850,6 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 **起始版本**：26.1.0
 
-## ohos.permission.CONTROL_COMPONENT
-
-允许应用管理指定组件是否支持被模拟操控。
-
-获取该权限后，应用可将指定组件标记为禁止模拟操控，使其他应用（如智能体应用）无法通过模拟操控操作该组件。
-
-<!--RP119--><!--RP119End-->
-
-**权限级别**：system_basic
-
-**授权方式**：系统授权（system_grant）
-
-**支持设备**：Phone | PC/2in1 | Tablet
-
-**起始版本**：26.1.0
-
 ## ohos.permission.HOOK_INPUT_EVENT
 
 允许应用拦截输入事件。
@@ -1889,5 +1889,51 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 **授权方式**：系统授权（system_grant）
 
 **支持设备**：PC/2in1
+
+**起始版本**：26.1.0
+
+## ohos.permission.MOUNT_HDCDEBUG_PATH
+
+允许应用挂载hdc调试路径。
+
+<!--RP133--><!--RP133End-->
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**支持设备**：PC/2in1
+
+**起始版本**：20
+
+**变更信息**：对于API版本20-26.0.0，权限的开放范围为系统应用；从API版本26.0.1开始，开放范围变更为普通应用。
+
+## ohos.permission.KEEP_BACKGROUND_RUNNING_WHEN_IDLE
+
+允许应用在系统闲置时持续在后台运行。
+
+获取该权限后，应用在闲置状态下可豁免后台功耗管控，持续在后台运行，保证音频播放或定位上报等长时任务不被系统中断。 
+
+<!--RP134--><!--RP134End-->
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**支持设备**：Phone | Tablet
+
+**起始版本**：26.1.0
+
+## ohos.permission.KEEP_BLUETOOTH_ALIVE
+
+允许应用在后台运行时保持蓝牙连接。
+
+<!--RP135--><!--RP135End-->
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**支持设备**：Phone | Tablet
 
 **起始版本**：26.1.0

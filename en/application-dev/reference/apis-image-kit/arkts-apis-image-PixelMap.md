@@ -4,7 +4,7 @@
 <!--Owner: @yaozhupeng-->
 <!--Designer: @yaozhupeng-->
 <!--Tester: @yhl0101-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=807e721339ed144081839184aa135b31dd8fcba5 translatedAt=2026-11-06T02:03:01.475Z pushedAt=2026-11-12T03:41:35.650Z nl=1 -->
 
 The PixelMap class is used for reading or writing image data and retrieving image information. It also supports image transformations (scaling, translation, rotation, flipping, and cropping), opacity setting, alpha channel extraction, and color space configuration. It is suitable for scenarios such as image processing, image editing, and image display that require pixel-level data operations. Before calling the methods of PixelMap, you need to create a PixelMap object via [image.createPixelMapFromPixels](arkts-apis-image-f.md#imagecreatepixelmapfrompixels) or [image.createPixelMapUsingAllocator](arkts-apis-image-f.md#imagecreatepixelmapusingallocator20) by passing pixel data. Alternatively, you can decode an image using [ImageSource](arkts-apis-image-ImageSource.md) to create a PixelMap object. The maximum serialized size of a PixelMap is currently 128 MiB. Exceeding this limit may cause rendering failures. The size of a PixelMap is calculated as: width × height × bytes per pixel (for details, see [PixelMapFormat](arkts-apis-image-e.md#pixelmapformat7)).

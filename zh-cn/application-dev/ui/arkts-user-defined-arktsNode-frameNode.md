@@ -22,7 +22,7 @@
 
 ## 创建和删除节点
 
-FrameNode提供了节点创建和删除的能力。可以通过FrameNode的构造函数创建自定义FrameNode节点，通过构造函数创建的节点对应一个实体的节点。同时，可以通过FrameNode中的[dispose](../reference/apis-arkui/js-apis-arkui-frameNode.md#dispose12)接口来实现与实体节点的绑定关系的解除。
+FrameNode提供了节点创建和删除的能力。可以通过FrameNode的构造函数创建自定义FrameNode节点，通过构造函数创建的节点对应一个实体的节点。同时，可以通过FrameNode中的[dispose()](../reference/apis-arkui/js-apis-arkui-frameNode.md#dispose12)接口来实现与实体节点的绑定关系的解除。
 
 > **说明：**
 >
@@ -34,17 +34,17 @@ FrameNode提供了节点创建和删除的能力。可以通过FrameNode的构�
 
 ## 判断节点是否可修改
 
-[isModifiable](../reference/apis-arkui/js-apis-arkui-frameNode.md#ismodifiable12)用于查询当前节点类型是否为系统组件的代理节点。当FrameNode节点作为系统组件的代理节点的时候，该节点不可修改。即无法修改代理节点的自身属性以及其子节点的结构。
+[isModifiable()](../reference/apis-arkui/js-apis-arkui-frameNode.md#ismodifiable12)用于查询当前节点类型是否为系统组件的代理节点。当FrameNode节点作为系统组件的代理节点的时候，该节点不可修改。即无法修改代理节点的自身属性以及其子节点的结构。
 
 ## 获取对应的RenderNode节点
 
-FrameNode提供了[getRenderNode](../reference/apis-arkui/js-apis-arkui-frameNode.md#getrendernode)接口，用于获取FrameNode中的RenderNode。可以通过对获取到的RenderNode对象进行操作，动态修改FrameNode上绘制相关的属性，具体可修改的属性参考[RenderNode](../reference/apis-arkui/js-apis-arkui-renderNode.md)的接口。
+FrameNode提供了[getRenderNode()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getrendernode)接口，用于获取FrameNode中的RenderNode。可以通过对获取到的RenderNode对象进行操作，动态修改FrameNode上绘制相关的属性，具体可修改的属性参考[RenderNode](../reference/apis-arkui/js-apis-arkui-renderNode.md)的接口。
 
 > **说明：**
 >
 > - 无法获取系统组件代理FrameNode的RenderNode对象。
 > 
-> - BuilderNode中调用[getFrameNode](../reference/apis-arkui/js-apis-arkui-builderNode.md#getframenode)获取得到的FrameNode节点对象中，可以通过getRenderNode获取对应的根节点的RenderNode对象。
+> - BuilderNode中调用[getFrameNode()](../reference/apis-arkui/js-apis-arkui-builderNode.md#getframenode)获取得到的FrameNode节点对象中，可以通过getRenderNode获取对应的根节点的RenderNode对象。
 
 ## 操作节点树
 
@@ -129,9 +129,8 @@ class MyNodeController extends NodeController {
 
   operationFrameNodeWithFrameNode(frameNode: FrameNode | undefined | null) {
     if (frameNode) {
-      hilog.info(0x0000, `${TEST_TAG} get ArkTSNode success.`, 'success')
-      hilog.info(0x0000, `${TEST_TAG} check rootNode whether is modifiable ${frameNode.isModifiable()}`,
-        'isModifiable');
+      hilog.info(0x0000, TEST_TAG, 'get ArkTSNode success.')
+      hilog.info(0x0000, TEST_TAG, `check rootNode whether is modifiable ${frameNode.isModifiable()}`);
     }
     if (this.uiContext) {
       let frameNode1 = new FrameNode(this.uiContext);
@@ -144,34 +143,30 @@ class MyNodeController extends NodeController {
         .position({ x: 120, y: 60 })
       try {
         frameNode?.appendChild(frameNode1);
-        hilog.info(0x0000, `${TEST_TAG} appendChild success`, 'success');
+        hilog.info(0x0000, TEST_TAG, 'appendChild success');
       } catch (err) {
-        hilog.error(0x0000, `${TEST_TAG} appendChild fail :${(err as BusinessError).code}:
-        ${(err as BusinessError).message}`, 'appendChild error');
+        hilog.error(0x0000, TEST_TAG, `appendChild fail: ${(err as BusinessError).code}: ${(err as BusinessError).message}`);
       }
       try {
         frameNode?.insertChildAfter(frameNode2, null);
-        hilog.info(0x0000, `${TEST_TAG} insertChildAfter success `, 'success');
+        hilog.info(0x0000, TEST_TAG, 'insertChildAfter success');
       } catch (err) {
-        hilog.error(0x0000, `${TEST_TAG} insertChildAfter fail :${(err as BusinessError).code}:
-        ${(err as BusinessError).message}`, 'insertChildAfter error');
+        hilog.error(0x0000, TEST_TAG, `insertChildAfter fail: ${(err as BusinessError).code}: ${(err as BusinessError).message}`);
       }
       setTimeout(() => {
         try {
           frameNode?.removeChild(frameNode?.getChild(0))
-          hilog.info(0x0000, `${TEST_TAG} removeChild success`, 'success');
+          hilog.info(0x0000, TEST_TAG, 'removeChild success');
         } catch (err) {
-          hilog.error(0x0000, `${TEST_TAG} removeChild fail :${(err as BusinessError).code} :
-          ${(err as BusinessError).message}`, 'removeChild error');
+          hilog.error(0x0000, TEST_TAG, `removeChild fail: ${(err as BusinessError).code}: ${(err as BusinessError).message}`);
         }
       }, 2000)
       setTimeout(() => {
         try {
           frameNode?.clearChildren();
-          hilog.info(0x0000, `${TEST_TAG} clearChildren success `, 'success');
+          hilog.info(0x0000, TEST_TAG, 'clearChildren success');
         } catch (err) {
-          hilog.error(0x0000, `${TEST_TAG} clearChildren fail: ${(err as BusinessError).code}:
-          ${(err as BusinessError).message}`, 'clearChildren error');
+          hilog.error(0x0000, TEST_TAG, `clearChildren fail: ${(err as BusinessError).code}: ${(err as BusinessError).message}`);
         }
       }, 4000)
     }
@@ -195,7 +190,7 @@ class MyNodeController extends NodeController {
     try {
       if (parent && child) {
         parent.appendChild(child);
-        hilog.info(0x0000, `${TEST_TAG} appendChild success`, 'success');
+        hilog.info(0x0000, TEST_TAG, 'appendChild success');
       }
     } catch (err) {
       console.error(`${TEST_TAG} appendChild fail : ${(err as BusinessError).code} : ${(err as BusinessError).message}`);
@@ -230,13 +225,13 @@ struct Index {
               })
             /**
              * 请将$r('app.string.Operate_On_Proxy_Nodes_In_BuilderNode')替换为实际资源文件，
-             * 在本示例中该资源文件的value值为"对BuilderNode中的代理节点进行操作"
+             * 在本示例中该资源文件的value值为"对BuilderNode的根节点进行操作"
              */
             Button($r('app.string.Operate_On_Proxy_Nodes_In_BuilderNode'))
               .fontSize(16)
               .width(400)
               .onClick(() => {
-                // 对BuilderNode代理节点进行增、删、改操作，捕获异常信息。
+                // 对BuilderNode的根节点进行增、删、改操作，捕获异常信息。
                 this.myNodeController.operationFrameNodeWithFrameNode
                 (this.myNodeController?.buttonNode?.getFrameNode());
               })
@@ -261,7 +256,7 @@ struct Index {
              * 在本示例中该资源文件的value值为"验证FrameNode添加子节点的特殊场景"
              */
             Text($r('app.string.Verify_Special_Scenarios_Of_FrameNode_Adding_Child_Nodes'))
-            // 请将$r('app.string.Add_Proxy_Nodes_Of_BuilderNode')替换为实际资源文件，在本示例中该资源文件的value值为"新增BuilderNode的代理节点"
+            // 请将$r('app.string.Add_Proxy_Nodes_Of_BuilderNode')替换为实际资源文件，在本示例中该资源文件的value值为"新增BuilderNode的根节点"
             Button($r('app.string.Add_Proxy_Nodes_Of_BuilderNode'))
               .fontSize(16)
               .width(400)
@@ -307,13 +302,13 @@ struct Index {
               })
             /**
              * 请将$r('app.string.Operate_On_Proxy_Nodes_In_BuilderNode_Again')替换为实际资源文件，
-             * 在本示例中该资源文件的value值为"对BuilderNode中的代理节点进行操作"
+             * 在本示例中该资源文件的value值为"对BuilderNode的根节点进行操作"
              */
             Button($r('app.string.Operate_On_Proxy_Nodes_In_BuilderNode_Again'))
               .fontSize(16)
               .width(400)
               .onClick(() => {
-                // 对BuilderNode代理节点进行查询。当前节点为BuilderNode中的Column节点。
+                // 对BuilderNode的根节点进行查询。当前节点为BuilderNode中的Column节点。
                 this.result =
                   this.myNodeController.testInterfaceAboutSearch(this.myNodeController?.buttonNode?.getFrameNode());
               })
@@ -362,10 +357,11 @@ struct Index {
     .height('100%')
   }
 }
+
 ```
 ## 使用moveTo移动命令式节点
 
-从API版本18开始，支持使用[moveTo](../reference/apis-arkui/js-apis-arkui-frameNode.md#moveto18)接口将FrameNode节点移动到新的父节点下，从而按需改变节点树结构。
+从API版本18开始，支持使用[moveTo()](../reference/apis-arkui/js-apis-arkui-frameNode.md#moveto18)接口将FrameNode节点移动到新的父节点下，从而按需改变节点树结构。
 
 > **说明：**
 >
@@ -468,7 +464,7 @@ function buttonBuilder(params: Params) {
     .borderWidth(2)
     .backgroundColor(Color.Orange)
     .onClick((event: ClickEvent) => {
-      hilog.info(0x0000, `Button ${JSON.stringify(event)}`, 'isClicked');
+      hilog.info(0x0000, 'testTag', `Button ${JSON.stringify(event)}`);
     })
 }
 
@@ -537,8 +533,8 @@ struct Index {
         Button('modify ArkTS-FrameNode')
           .onClick(() => {
             // 获取到的是当前页面中的开发者创建的FrameNode对象，该节点可修改。即节点大小与位置。
-            hilog.info(0x0000, `Check the whether the node can be modified ${this.myNodeController?.frameNode
-            ?.isModifiable()}`, 'isClicked');
+            hilog.info(0x0000, 'testTag',
+              `Check the whether the node can be modified ${this.myNodeController?.frameNode?.isModifiable()}`);
             this.myNodeController.modifyNode(this.myNodeController?.frameNode, { width: 150, height: 100 }, {
               x: 100,
               y: 0
@@ -547,9 +543,8 @@ struct Index {
         Button('modify FrameNode get by BuilderNode')
           .onClick(() => {
             // 获取到的是当前页面中的BuilderNode的根节点，该节点不可修改。即节点大小与位置未发生改变。
-            hilog.info(0x0000, `Check the whether the node can be modified
-            ${this.myNodeController?.buttonNode?.getFrameNode()
-            ?.isModifiable()}`, 'isClicked');
+            hilog.info(0x0000, 'testTag',
+              `Check the whether the node can be modified ${this.myNodeController?.buttonNode?.getFrameNode()?.isModifiable()}`);
             this.myNodeController.modifyNode(this.myNodeController?.buttonNode?.getFrameNode(), {
               width: 100,
               height: 100
@@ -558,9 +553,8 @@ struct Index {
         Button('modify proxyFrameNode get by search')
           .onClick(() => {
             // rootNode调用getParent()获取到的是当前页面中的NodeContainer节点，该节点不可修改。即节点大小与位置未发生改变。
-            hilog.info(0x0000,
-              `Check the whether the node can be modified ${this.myNodeController?.rootNode?.getParent()
-              ?.isModifiable()}`, 'isClicked');
+            hilog.info(0x0000, 'testTag',
+              `Check the whether the node can be modified ${this.myNodeController?.rootNode?.getParent()?.isModifiable()}`);
             this.myNodeController.modifyNode(this.myNodeController?.rootNode?.getParent(), {
               width: 500,
               height: 500
@@ -584,26 +578,23 @@ struct Index {
           .onClick(() => {
             // 获取到的是当前页面中的开发者创建的FrameNode对象，该节点可增加点击事件。
             // 增加的点击事件参与事件竞争，即点击事件会在该节点被消费且不再向父组件冒泡。
-            hilog.info(0x0000,
-              `Check the whether the node can be modified ${this.myNodeController?.rootNode?.getParent()
-              ?.isModifiable()}`, 'isClicked');
+            hilog.info(0x0000, 'testTag',
+              `Check the whether the node can be modified ${this.myNodeController?.rootNode?.getParent()?.isModifiable()}`);
             this.myNodeController.addClickEvent(this.myNodeController?.frameNode);
           })
         Button('add click event to FrameNode get by BuilderNode')
           .onClick(() => {
             // 获取到的是当前页面中的BuilderNode的根节点，该类节点可增加点击事件。
             // 点击的时候优先回调通过系统组件接口设置的click事件回调，然后回调通过commonEvent增加的click监听。
-            hilog.info(0x0000, `Check the whether the node can be modified
-            ${this.myNodeController?.buttonNode?.getFrameNode()
-            ?.isModifiable()}`, 'isClicked');
+            hilog.info(0x0000, 'testTag',
+              `Check the whether the node can be modified ${this.myNodeController?.buttonNode?.getFrameNode()?.isModifiable()}`);
             this.myNodeController.addClickEvent(this.myNodeController?.buttonNode?.getFrameNode());
           })
         Button('add click event to proxyFrameNode get by search')
           .onClick(() => {
             // rootNode调用getParent()获取到的是当前页面中的NodeContainer节点，该类节点可增加点击事件。
-            hilog.info(0x0000,
-              `Check the whether the node can be modified ${this.myNodeController?.rootNode?.getParent()
-              ?.isModifiable()}`, 'isClicked');
+            hilog.info(0x0000, 'testTag',
+              `Check the whether the node can be modified ${this.myNodeController?.rootNode?.getParent()?.isModifiable()}`);
             this.myNodeController.addClickEvent(this.myNodeController?.rootNode?.getParent());
           })
       }
@@ -619,7 +610,7 @@ struct Index {
         .width('100%')
         .height(100)
         .onClick((event: ClickEvent) => {
-          hilog.info(0x0000, `NodeContainer ${JSON.stringify(event)}`, 'isClicked');
+          hilog.info(0x0000, 'testTag', `NodeContainer ${JSON.stringify(event)}`);
         })
     }
     .padding({
@@ -807,9 +798,9 @@ FrameNode提供了查询接口用于返回实体节点的基础信息。具体�
 
 查找获得FrameNode的方式包括三种：
 
-1. 使用[getFrameNodeById](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#getframenodebyid12)获取。
+1. 使用[getFrameNodeById()](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#getframenodebyid12)获取。
 
-2. 使用[getFrameNodeByUniqueId](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#getframenodebyuniqueid12)获取。
+2. 使用[getFrameNodeByUniqueId()](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#getframenodebyuniqueid12)获取。
 
 3. 通过[无感监听](../reference/apis-arkui/js-apis-arkui-observer.md)获取。
 
@@ -817,21 +808,21 @@ FrameNode提供了查询接口用于返回实体节点的基础信息。具体�
 >
 > 1. 当前接口提供的可查询的信息包括：
 >
->    - 节点大小：[getMeasuredSize](../reference/apis-arkui/js-apis-arkui-frameNode.md#getmeasuredsize12)，[getUserConfigSize](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuserconfigsize12)
+>    - 节点大小：[getMeasuredSize()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getmeasuredsize12)，[getUserConfigSize()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuserconfigsize12)
 > 
->    - 布局信息：[getPositionToWindow](../reference/apis-arkui/js-apis-arkui-frameNode.md#getpositiontowindow12)，[getPositionToParent](../reference/apis-arkui/js-apis-arkui-frameNode.md#getpositiontoparent12)，[getLayoutPosition](../reference/apis-arkui/js-apis-arkui-frameNode.md#getlayoutposition12)，[getUserConfigBorderWidth](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuserconfigborderwidth12)，[getUserConfigPadding](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuserconfigpadding12)，[getUserConfigMargin](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuserconfigmargin12)
+>    - 布局信息：[getPositionToWindow()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getpositiontowindow12)，[getPositionToParent()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getpositiontoparent12)，[getLayoutPosition()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getlayoutposition12)，[getUserConfigBorderWidth()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuserconfigborderwidth12)，[getUserConfigPadding()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuserconfigpadding12)，[getUserConfigMargin()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuserconfigmargin12)
 > 
->    - 节点信息：[getId](../reference/apis-arkui/js-apis-arkui-frameNode.md#getid12)，[getUniqueId](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuniqueid12)，[getNodeType](../reference/apis-arkui/js-apis-arkui-frameNode.md#getnodetype12)，[getOpacity](../reference/apis-arkui/js-apis-arkui-frameNode.md#getopacity12)，[isVisible](../reference/apis-arkui/js-apis-arkui-frameNode.md#isvisible12)，[isClipToFrame](../reference/apis-arkui/js-apis-arkui-frameNode.md#iscliptoframe12)，[isAttached](../reference/apis-arkui/js-apis-arkui-frameNode.md#isattached12)，[getInspectorInfo](../reference/apis-arkui/js-apis-arkui-frameNode.md#getinspectorinfo12)，[getCustomProperty](../reference/apis-arkui/js-apis-arkui-frameNode.md#getcustomproperty12)
+>    - 节点信息：[getId()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getid12)，[getUniqueId()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuniqueid12)，[getNodeType()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getnodetype12)，[getOpacity()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getopacity12)，[isVisible()](../reference/apis-arkui/js-apis-arkui-frameNode.md#isvisible12)，[isClipToFrame()](../reference/apis-arkui/js-apis-arkui-frameNode.md#iscliptoframe12)，[isAttached()](../reference/apis-arkui/js-apis-arkui-frameNode.md#isattached12)，[getInspectorInfo()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getinspectorinfo12)，[getCustomProperty()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getcustomproperty12)
 >
 > 2. 无法获取UINode类型节点，例如：JsView节点、[Span](../../application-dev/reference/apis-arkui/arkui-ts/ts-basic-components-span.md)、[ContainerSpan](../../application-dev/reference/apis-arkui/arkui-ts/ts-basic-components-containerspan.md)、[ContentSlot](../../application-dev/reference/apis-arkui/arkui-ts/ts-components-contentSlot.md)、[ForEach](../../application-dev/reference/apis-arkui/arkui-ts/ts-rendering-control-foreach.md)、[LazyForEach](../../application-dev/reference/apis-arkui/arkui-ts/ts-rendering-control-lazyforeach.md)、if/else组件等。
 
 ## 获取节点位置偏移信息
 
-FrameNode提供了查询节点相对窗口、父组件以及屏幕位置偏移的信息接口（[getPositionToWindow](../reference/apis-arkui/js-apis-arkui-frameNode.md#getpositiontowindow12)，[getPositionToParent](../reference/apis-arkui/js-apis-arkui-frameNode.md#getpositiontoparent12)，[getPositionToScreen](../reference/apis-arkui/js-apis-arkui-frameNode.md#getpositiontoscreen12)，[getPositionToWindowWithTransform](../reference/apis-arkui/js-apis-arkui-frameNode.md#getpositiontowindowwithtransform12)，[getPositionToParentWithTransform](../reference/apis-arkui/js-apis-arkui-frameNode.md#getpositiontoparentwithtransform12)，[getPositionToScreenWithTransform](../reference/apis-arkui/js-apis-arkui-frameNode.md#getpositiontoscreenwithtransform12)，[getLayoutPosition](../reference/apis-arkui/js-apis-arkui-frameNode.md#getlayoutposition12)，[getUserConfigBorderWidth](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuserconfigborderwidth12)，[getUserConfigPadding](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuserconfigpadding12)，[getUserConfigMargin](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuserconfigmargin12)）。
+FrameNode提供了查询节点相对窗口、父组件以及屏幕位置偏移的信息接口（[getPositionToWindow()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getpositiontowindow12)，[getPositionToParent()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getpositiontoparent12)，[getPositionToScreen()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getpositiontoscreen12)，[getPositionToWindowWithTransform()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getpositiontowindowwithtransform12)，[getPositionToParentWithTransform()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getpositiontoparentwithtransform12)，[getPositionToScreenWithTransform()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getpositiontoscreenwithtransform12)，[getLayoutPosition()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getlayoutposition12)，[getUserConfigBorderWidth()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuserconfigborderwidth12)，[getUserConfigPadding()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuserconfigpadding12)，[getUserConfigMargin()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuserconfigmargin12)）。
 
 从API版本20开始，支持使用[getGlobalPositionOnDisplay](../reference/apis-arkui/js-apis-arkui-frameNode.md#getglobalpositionondisplay20)接口获取FrameNode相对于全局屏幕的位置偏移。
 
-[getPositionToWindow](../reference/apis-arkui/js-apis-arkui-frameNode.md#getpositiontowindow12)，[getPositionToParent](../reference/apis-arkui/js-apis-arkui-frameNode.md#getpositiontoparent12)，[getPositionToScreen](../reference/apis-arkui/js-apis-arkui-frameNode.md#getpositiontoscreen12)三个接口获取到的位置信息关系如下图所示：
+[getPositionToWindow()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getpositiontowindow12)，[getPositionToParent()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getpositiontoparent12)，[getPositionToScreen()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getpositiontoscreen12)三个接口获取到的位置信息关系如下图所示：
 
 ![FrameNode-Position-Relation](./figures/frameNode-position-relation.png)
 
@@ -856,40 +847,40 @@ class MyNodeController extends NodeController {
 
   getPositionToWindow() {
     let positionToWindow = this.rootNode?.getPositionToWindow(); // 获取FrameNode相对于窗口的位置偏移
-    hilog.info(0x0000, `${TEST_TAG} ${JSON.stringify(positionToWindow)}`, 'positionToWindow');
+    hilog.info(0x0000, TEST_TAG, `positionToWindow: ${JSON.stringify(positionToWindow)}`);
   }
 
   getPositionToParent() {
     let positionToParent = this.rootNode?.getPositionToParent(); // 获取FrameNode相对于父组件的位置偏移
-    hilog.info(0x0000, `${TEST_TAG} ${JSON.stringify(positionToParent)}`, 'positionToParent');
+    hilog.info(0x0000, TEST_TAG, `positionToParent: ${JSON.stringify(positionToParent)}`);
   }
 
   getPositionToScreen() {
     let positionToScreen = this.rootNode?.getPositionToScreen(); // 获取FrameNode相对于屏幕的位置偏移
-    hilog.info(0x0000, `${TEST_TAG} ${JSON.stringify(positionToScreen)}`, 'positionToScreen');
+    hilog.info(0x0000, TEST_TAG, `positionToScreen: ${JSON.stringify(positionToScreen)}`);
   }
 
   getGlobalPositionOnDisplay() {
     let positionOnGlobalDisplay = this.rootNode?.getGlobalPositionOnDisplay(); // 获取FrameNode相对于全局屏幕的位置偏移
-    hilog.info(0x0000, `${TEST_TAG} ${JSON.stringify(positionOnGlobalDisplay)}`, 'positionOnGlobalDisplay');
+    hilog.info(0x0000, TEST_TAG, `positionOnGlobalDisplay: ${JSON.stringify(positionOnGlobalDisplay)}`);
   }
 
   getPositionToWindowWithTransform() {
     let positionToWindowWithTransform =
       this.rootNode?.getPositionToWindowWithTransform(); // 获取FrameNode相对于窗口带有绘制属性的位置偏移
-    hilog.info(0x0000, `${TEST_TAG} ${JSON.stringify(positionToWindowWithTransform)}`, 'positionToWindowWithTransform');
+    hilog.info(0x0000, TEST_TAG, `positionToWindowWithTransform: ${JSON.stringify(positionToWindowWithTransform)}`);
   }
 
   getPositionToParentWithTransform() {
     let positionToParentWithTransform =
       this.rootNode?.getPositionToParentWithTransform(); // 获取FrameNode相对于父组件带有绘制属性的位置偏移
-    hilog.info(0x0000, `${TEST_TAG} ${JSON.stringify(positionToParentWithTransform)}`, 'positionToParentWithTransform');
+    hilog.info(0x0000, TEST_TAG, `positionToParentWithTransform: ${JSON.stringify(positionToParentWithTransform)}`);
   }
 
   getPositionToScreenWithTransform() {
     let positionToScreenWithTransform =
       this.rootNode?.getPositionToScreenWithTransform(); // 获取FrameNode相对于屏幕带有绘制属性的位置偏移
-    hilog.info(0x0000, `${TEST_TAG} ${JSON.stringify(positionToScreenWithTransform)}`, 'positionToScreenWithTransform');
+    hilog.info(0x0000, TEST_TAG, `positionToScreenWithTransform: ${JSON.stringify(positionToScreenWithTransform)}`);
   }
 }
 
@@ -1034,62 +1025,62 @@ class MyNodeController extends NodeController {
 
   getUserConfigBorderWidth(frameNode: FrameNode) {
     let userConfigBorderWidth = frameNode?.getUserConfigBorderWidth(); // 获取用户设置的边框宽度
-    hilog.info(0x0000, `${TEST_TAG} ${JSON.stringify(userConfigBorderWidth)}`, 'userConfigBorderWidth');
+    hilog.info(0x0000, TEST_TAG, `userConfigBorderWidth: ${JSON.stringify(userConfigBorderWidth)}`);
   }
 
   getUserConfigPadding(frameNode: FrameNode) {
     let userConfigPadding = frameNode?.getUserConfigPadding(); // 获取用户设置的内边距
-    hilog.info(0x0000, `${TEST_TAG} ${JSON.stringify(userConfigPadding)}`, 'userConfigPadding');
+    hilog.info(0x0000, TEST_TAG, `userConfigPadding: ${JSON.stringify(userConfigPadding)}`);
   }
 
   getUserConfigMargin(frameNode: FrameNode) {
     let userConfigMargin = frameNode?.getUserConfigMargin(); // 获取用户设置的外边距
-    hilog.info(0x0000, `${TEST_TAG} ${JSON.stringify(userConfigMargin)}`, 'userConfigMargin');
+    hilog.info(0x0000, TEST_TAG, `userConfigMargin: ${JSON.stringify(userConfigMargin)}`);
   }
 
   getUserConfigSize(frameNode: FrameNode) {
     let userConfigSize = frameNode?.getUserConfigSize(); // 获取用户设置的宽高
-    hilog.info(0x0000, `${TEST_TAG} ${JSON.stringify(userConfigSize)}`, 'userConfigSize');
+    hilog.info(0x0000, TEST_TAG, `userConfigSize: ${JSON.stringify(userConfigSize)}`);
   }
 
   getId(frameNode: FrameNode) {
     let id = frameNode?.getId(); // 获取用户设置的节点ID
-    hilog.info(0x0000, `${TEST_TAG} ${id}`, 'getId');
+    hilog.info(0x0000, TEST_TAG, `id: ${id}`);
   }
 
   getUniqueId(frameNode: FrameNode) {
     let uniqueId = frameNode?.getUniqueId(); // 获取系统分配的唯一标识的节点UniqueID
-    hilog.info(0x0000, `${TEST_TAG} ${uniqueId}`, 'uniqueId');
+    hilog.info(0x0000, TEST_TAG, `uniqueId: ${uniqueId}`);
   }
 
   getNodeType(frameNode: FrameNode) {
     let nodeType = frameNode?.getNodeType(); // 获取节点的类型
-    hilog.info(0x0000, `${TEST_TAG} ${nodeType}`, 'nodeType');
+    hilog.info(0x0000, TEST_TAG, `nodeType: ${nodeType}`);
   }
 
   getOpacity(frameNode: FrameNode) {
     let opacity = frameNode?.getOpacity(); // 获取节点的不透明度
-    hilog.info(0x0000, `${TEST_TAG} ${JSON.stringify(opacity)}`, 'opacity');
+    hilog.info(0x0000, TEST_TAG, `opacity: ${JSON.stringify(opacity)}`);
   }
 
   isVisible(frameNode: FrameNode) {
     let visible = frameNode?.isVisible(); // 获取节点是否可见
-    hilog.info(0x0000, `${TEST_TAG} ${JSON.stringify(visible)}`, 'visible');
+    hilog.info(0x0000, TEST_TAG, `visible: ${JSON.stringify(visible)}`);
   }
 
   isClipToFrame(frameNode: FrameNode) {
     let clipToFrame = frameNode?.isClipToFrame(); // 获取节点是否是剪裁到组件区域
-    hilog.info(0x0000, `${TEST_TAG} ${JSON.stringify(clipToFrame)}`, 'clipToFrame');
+    hilog.info(0x0000, TEST_TAG, `clipToFrame: ${JSON.stringify(clipToFrame)}`);
   }
 
   isAttached(frameNode: FrameNode) {
     let attached = frameNode?.isAttached(); // 获取节点是否被挂载到主节点树上
-    hilog.info(0x0000, `${TEST_TAG} ${JSON.stringify(attached)}`, 'attached');
+    hilog.info(0x0000, TEST_TAG, `attached: ${JSON.stringify(attached)}`);
   }
 
   getInspectorInfo(frameNode: FrameNode) {
     let inspectorInfo = frameNode?.getInspectorInfo(); // 获取节点的结构信息
-    hilog.info(0x0000, `${TEST_TAG} ${JSON.stringify(inspectorInfo)}`, 'inspectorInfo');
+    hilog.info(0x0000, TEST_TAG, `inspectorInfo: ${JSON.stringify(inspectorInfo)}`);
   }
 }
 
@@ -1288,13 +1279,13 @@ struct Index {
 ```
 ## 解除当前FrameNode对象对实体FrameNode节点的引用关系
 
-使用[dispose](../reference/apis-arkui/js-apis-arkui-frameNode.md#dispose12)接口可以立即解除当前FrameNode对象对实体FrameNode节点的引用关系。
+使用[dispose()](../reference/apis-arkui/js-apis-arkui-frameNode.md#dispose12)接口可以立即解除当前FrameNode对象对实体FrameNode节点的引用关系。
 
 > **说明：**
 >
-> 在调用dispose方法后，FrameNode对象不再对应任何实际的FrameNode节点。此时，若尝试调用以下查询接口：[getMeasuredSize](../reference/apis-arkui/js-apis-arkui-frameNode.md#getmeasuredsize12)、[getLayoutPosition](../reference/apis-arkui/js-apis-arkui-frameNode.md#getlayoutposition12)、[getUserConfigBorderWidth](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuserconfigborderwidth12)、[getUserConfigPadding](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuserconfigpadding12)、[getUserConfigMargin](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuserconfigmargin12)、[getUserConfigSize](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuserconfigsize12)，将导致应用程序触发[jscrash](../ui/arkts-stability-guide.md#jscrash)。
+> 在调用dispose方法后，FrameNode对象不再对应任何实际的FrameNode节点。此时，若尝试调用以下查询接口：[getMeasuredSize()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getmeasuredsize12)、[getLayoutPosition()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getlayoutposition12)、[getUserConfigBorderWidth()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuserconfigborderwidth12)、[getUserConfigPadding()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuserconfigpadding12)、[getUserConfigMargin()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuserconfigmargin12)、[getUserConfigSize()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuserconfigsize12)，将导致应用程序触发[jscrash](../ui/arkts-stability-guide.md#jscrash)。
 >
-> 通过[getUniqueId](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuniqueid12)可以判断当前FrameNode是否对应一个实体FrameNode节点。当UniqueId大于0时表示该对象对应一个实体FrameNode节点。
+> 通过[getUniqueId()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuniqueid12)可以判断当前FrameNode是否对应一个实体FrameNode节点。当UniqueId大于0时表示该对象对应一个实体FrameNode节点。
 
 <!-- @[frameNodeDisposed_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/FrameNode/entry/src/main/ets/pages/framenode/FrameNodeDisposed.ets) --> 
 
@@ -1353,13 +1344,12 @@ class MyNodeController extends NodeController {
   // 打印节点的唯一ID
   printUniqueId(): void {
     if (this.rootNode !== null && this.builderNode !== null) {
-      hilog.info(0x0000, `${TEST_TAG} rootNode's uniqueId: ${this.rootNode.getUniqueId()}`, 'isClicked');
+      hilog.info(0x0000, TEST_TAG, `rootNode's uniqueId: ${this.rootNode.getUniqueId()}`);
       const frameNode = this.builderNode.getFrameNode();
       if (frameNode) {
-        hilog.info(0x0000, `${TEST_TAG} the uniqueId of builderNode's framenode: ${frameNode.getUniqueId()}`,
-          'isClicked');
+        hilog.info(0x0000, TEST_TAG, `the uniqueId of builderNode's framenode: ${frameNode.getUniqueId()}`);
       } else {
-        hilog.info(0x0000, `${TEST_TAG} builderNode's framenode is undefined`, 'isClicked');
+        hilog.info(0x0000, TEST_TAG, `builderNode's framenode is undefined`);
       }
     }
   }
@@ -1367,7 +1357,7 @@ class MyNodeController extends NodeController {
   // 销毁所有自定义节点
   disposeFrameNode(): void {
     if (this.rootNode !== null && this.builderNode !== null) {
-      hilog.info(0x0000, `${TEST_TAG} disposeFrameNode`, 'isClicked');
+      hilog.info(0x0000, TEST_TAG, 'disposeFrameNode');
       this.rootNode.removeChild(this.builderNode.getFrameNode());
       this.builderNode.dispose();
 
@@ -1402,12 +1392,13 @@ struct Index {
     }
   }
 }
+
 ```
 ## 查询当前FrameNode是否解除引用
 
 前端节点均绑定有相应的后端实体节点，当节点调用dispose接口解除绑定后，再次调用接口可能会出现crash、返回默认值的情况。
 
-从API version 20开始，使用[isDisposed](../reference/apis-arkui/js-apis-arkui-frameNode.md#isdisposed20)接口查询当前FrameNode对象是否已解除与后端实体节点的引用关系，从而可以在操作节点前检查其有效性，避免潜在风险。
+从API version 20开始，使用[isDisposed()](../reference/apis-arkui/js-apis-arkui-frameNode.md#isdisposed20)接口查询当前FrameNode对象是否已解除与后端实体节点的引用关系，从而可以在操作节点前检查其有效性，避免潜在风险。
 
 <!-- @[frameNodeDisposed_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/FrameNode/entry/src/main/ets/pages/framenode/FrameNodeIsDisposed.ets) --> 
 
@@ -1480,7 +1471,7 @@ struct Index {
 
 > **说明：**
 >
-> 入参不能为负数，入参为负数时不做处理。
+> [NodeAdapter](../reference/apis-arkui/js-apis-arkui-frameNode.md#nodeadapter12)各方法中的数值入参（如[totalNodeCount](../reference/apis-arkui/js-apis-arkui-frameNode.md#totalnodecount12)的count，[reloadItem()](../reference/apis-arkui/js-apis-arkui-frameNode.md#reloaditem12)、[removeItem()](../reference/apis-arkui/js-apis-arkui-frameNode.md#removeitem12)、[insertItem()](../reference/apis-arkui/js-apis-arkui-frameNode.md#insertitem12)的start和count，[moveItem()](../reference/apis-arkui/js-apis-arkui-frameNode.md#moveitem12)的from和to）不能为负数，入参为负数时不做处理。
 
 <!-- @[frameNodeLazyForEach_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/FrameNode/entry/src/main/ets/pages/framenode/FrameNodeLazyForEach.ets) -->   
 
@@ -1517,7 +1508,7 @@ class MyNodeAdapter extends NodeAdapter {
   // 刷新数据
   refreshData(): void {
     let items = this.getAllAvailableItems()
-    hilog.info(0x0000, `${TEST_TAG} get All items: ${items.length}`, 'isClicked');
+    hilog.info(0x0000, TEST_TAG, `get All items: ${items.length}`);
     this.totalNodeCount -= 1;
     this.reloadAllItems();
   }
@@ -1553,7 +1544,7 @@ class MyNodeAdapter extends NodeAdapter {
     }
     this.insertItem(from, count); // 通知列表插入对应节点
     this.totalNodeCount += count;
-    hilog.info(0x0000, `TEST_TAG after insert count ${this.totalNodeCount}`, 'insertData');
+    hilog.info(0x0000, TEST_TAG, `after insert count: ${this.totalNodeCount}`);
   }
 
   // 从指定位置删除数据
@@ -1561,7 +1552,7 @@ class MyNodeAdapter extends NodeAdapter {
     let arr = this.data.splice(from, count);
     this.removeItem(from, count);
     this.totalNodeCount -= arr.length;
-    hilog.info(0x0000, `TEST_TAG after remove count: ${this.totalNodeCount}`, 'removeData');
+    hilog.info(0x0000, TEST_TAG, `after remove count: ${this.totalNodeCount}`);
   }
 
   moveData(from: number, to: number): void {
@@ -1571,28 +1562,28 @@ class MyNodeAdapter extends NodeAdapter {
   }
 
   onAttachToNode(target: FrameNode): void {
-    hilog.info(0x0000, `TEST_TAG onAttachToNode id: ${target.getUniqueId()}`, 'onAttachToNode');
+    hilog.info(0x0000, TEST_TAG, `onAttachToNode id: ${target.getUniqueId()}`);
     this.hostNode = target;
   }
 
   // 适配器从宿主节点解绑时触发
   onDetachFromNode(): void {
-    hilog.info(0x0000, 'TEST_TAG onDetachFromNode', 'onDetachFromNode');
+    hilog.info(0x0000, TEST_TAG, 'onDetachFromNode');
   }
 
   // 获取指定索引的子节点ID
   onGetChildId(index: number): number {
-    hilog.info(0x0000, `TEST_TAG onGetChildId: ${index}`, 'onGetChildId');
+    hilog.info(0x0000, TEST_TAG, `onGetChildId: ${index}`);
     return index;
   }
 
   onCreateChild(index: number): FrameNode {
-    hilog.info(0x0000, `${TEST_TAG} onCreateChild: ${index}`, 'onCreateChild');
+    hilog.info(0x0000, TEST_TAG, `onCreateChild: ${index}`);
     // 缓存池有可用节点时，优先复用
     if (this.cachePool.length > 0) {
       let cacheNode = this.cachePool.pop();
       if (cacheNode !== undefined) {
-        hilog.info(0x0000, `TEST_TAG onCreateChild reused id: ${cacheNode.getUniqueId()}`, 'getUniqueId');
+        hilog.info(0x0000, TEST_TAG, `onCreateChild reused id: ${cacheNode.getUniqueId()}`);
         let text = cacheNode?.getFirstChild();
         let textNode = text as typeNode.Text;
         textNode?.initialize(this.data[index]).fontSize(20);
@@ -1600,7 +1591,7 @@ class MyNodeAdapter extends NodeAdapter {
       }
     }
     // 无缓存时创建新节点
-    hilog.info(0x0000, 'TEST_TAG onCreateChild createNew', 'createNew');
+    hilog.info(0x0000, TEST_TAG, 'onCreateChild createNew');
     let itemNode = typeNode.createNode(this.uiContext, 'ListItem');
     let textNode = typeNode.createNode(this.uiContext, 'Text');
     textNode.initialize(this.data[index]).fontSize(20);
@@ -1609,10 +1600,10 @@ class MyNodeAdapter extends NodeAdapter {
   }
 
   onDisposeChild(id: number, node: FrameNode): void {
-    hilog.info(0x0000, `TEST_TAG onDisposeChild: ${id}`, 'onDisposeChild');
+    hilog.info(0x0000, TEST_TAG, `onDisposeChild: ${id}`);
     if (this.cachePool.length < 10) {
       if (!this.cachePool.includes(node)) {
-        hilog.info(0x0000, `TEST_TAG caching node id: ${node.getUniqueId()}`, 'getUniqueId');
+        hilog.info(0x0000, TEST_TAG, `caching node id: ${node.getUniqueId()}`);
         this.cachePool.push(node);
       }
     } else {
@@ -1698,7 +1689,7 @@ struct Index {
 ```
 ## 查询LazyForEach中的FrameNode节点信息
 
-如果FrameNode子节点中包含[LazyForEach](../reference/apis-arkui/arkui-ts/ts-rendering-control-lazyforeach.md)节点，[getChild](../reference/apis-arkui/js-apis-arkui-frameNode.md#getchild15)接口支持指定子节点展开模式[ExpandMode](../reference/apis-arkui/js-apis-arkui-frameNode.md#expandmode15)，以不同展开模式获取子节点。
+如果FrameNode子节点中包含[LazyForEach](../reference/apis-arkui/arkui-ts/ts-rendering-control-lazyforeach.md)节点，[getChild()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getchild15)接口支持指定子节点展开模式[ExpandMode](../reference/apis-arkui/js-apis-arkui-frameNode.md#expandmode15)，以不同展开模式获取子节点。
 
 当前支持如下子节点展开模式：
 
@@ -1706,7 +1697,7 @@ struct Index {
 - ExpandMode.EXPAND：表示展开当前FrameNode的子节点。如果FrameNode子节点中包含LazyForEach节点，获取任何子节点时，展开当前FrameNode的子节点。子节点序列号按所有子节点计算。
 - ExpandMode.LAZY_EXPAND：表示按需展开当前FrameNode的子节点。如果FrameNode子节点中包含LazyForEach节点，获取在主节点树上的子节点时，不展开当前FrameNode的子节点；获取不在主节点树上的子节点时，展开当前FrameNode的子节点。子节点序列号按所有子节点计算。
 
-可以使用[getFirstChildIndexWithoutExpand](../reference/apis-arkui/js-apis-arkui-frameNode.md#getfirstchildindexwithoutexpand15)和[getLastChildIndexWithoutExpand](../reference/apis-arkui/js-apis-arkui-frameNode.md#getlastchildindexwithoutexpand15)获取当前节点第一个和最后一个在主节点树上的子节点的序列号，其中子节点序列号按所有子节点计算。
+可以使用[getFirstChildIndexWithoutExpand()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getfirstchildindexwithoutexpand15)和[getLastChildIndexWithoutExpand()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getlastchildindexwithoutexpand15)获取当前节点第一个和最后一个在主节点树上的子节点的序列号，其中子节点序列号按所有子节点计算。
 
 <!-- @[frameNodeLazyForEachSelect_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/FrameNode/entry/src/main/ets/pages/framenode/FrameNodeLazyForEachSelect.ets) --> 
 
@@ -1732,7 +1723,7 @@ class BasicDataSource implements IDataSource {
   // 该方法为框架侧调用，为LazyForEach组件向其数据源处添加listener监听
   registerDataChangeListener(listener: DataChangeListener): void {
     if (this.listeners.indexOf(listener) < 0) {
-      hilog.info(0x0000, 'add listener', 'registerDataChangeListener');
+      hilog.info(0x0000, TEST_TAG, 'add listener');
       this.listeners.push(listener);
     }
   }
@@ -1741,7 +1732,7 @@ class BasicDataSource implements IDataSource {
   unregisterDataChangeListener(listener: DataChangeListener): void {
     const pos = this.listeners.indexOf(listener);
     if (pos >= 0) {
-      hilog.info(0x0000, 'remove listener', 'unregisterDataChangeListener');
+      hilog.info(0x0000, TEST_TAG, 'remove listener');
       this.listeners.splice(pos, 1);
     }
   }
@@ -1833,7 +1824,7 @@ function buildData(params: Params) {
           Text(item)
             .fontSize(20)
             .onAppear(() => {
-              hilog.info(0x0000, `TEST_TAG node appear: ${item}`, 'item');
+              hilog.info(0x0000, TEST_TAG, `node appear: ${item}`);
             })
             .backgroundColor(Color.Pink)
             .margin({
@@ -1876,44 +1867,42 @@ class MyNodeController extends NodeController {
   }
 
   getFirstChildIndexWithoutExpand() {
-    hilog.info(0x0000,
-      `${TEST_TAG} getFirstChildIndexWithoutExpand: ${this.rootNode!.getFirstChildIndexWithoutExpand()}`,
-      'getFirstChildIndexWithoutExpand');
+    hilog.info(0x0000, TEST_TAG,
+      `getFirstChildIndexWithoutExpand: ${this.rootNode!.getFirstChildIndexWithoutExpand()}`);
   }
 
   getLastChildIndexWithoutExpand() {
-    hilog.info(0x0000,
-      `${TEST_TAG} getLastChildIndexWithoutExpand: ${this.rootNode!.getLastChildIndexWithoutExpand()}`,
-      'getLastChildIndexWithoutExpand');
+    hilog.info(0x0000, TEST_TAG,
+      `getLastChildIndexWithoutExpand: ${this.rootNode!.getLastChildIndexWithoutExpand()}`);
   }
 
   getChildWithNotExpand() {
     const childNode = this.rootNode!.getChild(3, ExpandMode.NOT_EXPAND);
-    hilog.info(0x0000, `${TEST_TAG} getChild(3, ExpandMode.NOT_EXPAND): ${childNode!.getId()}`, 'getId');
+    hilog.info(0x0000, TEST_TAG, `getChild(3, ExpandMode.NOT_EXPAND): ${childNode!.getId()}`);
     if (childNode!.getId() === 'N9') {
-      hilog.info(0x0000, `${TEST_TAG} getChild(3, ExpandMode.NOT_EXPAND) result: success.`, 'success');
+      hilog.info(0x0000, TEST_TAG, 'getChild(3, ExpandMode.NOT_EXPAND) result: success.');
     } else {
-      hilog.info(0x0000, `${TEST_TAG} getChild(3, ExpandMode.NOT_EXPAND)  result: fail.`, 'fail');
+      hilog.info(0x0000, TEST_TAG, 'getChild(3, ExpandMode.NOT_EXPAND) result: fail.');
     }
   }
 
   getChildWithExpand() {
     const childNode = this.rootNode!.getChild(3, ExpandMode.EXPAND);
-    hilog.info(0x0000, `${TEST_TAG} getChild(3, ExpandMode.EXPAND): ${childNode!.getId()}`, 'getId');
+    hilog.info(0x0000, TEST_TAG, `getChild(3, ExpandMode.EXPAND): ${childNode!.getId()}`);
     if (childNode!.getId() === 'N3') {
-      hilog.info(0x0000, `${TEST_TAG} getChild(3, ExpandMode.EXPAND)  result: success.`, 'success');
+      hilog.info(0x0000, TEST_TAG, 'getChild(3, ExpandMode.EXPAND) result: success.');
     } else {
-      hilog.info(0x0000, `${TEST_TAG} getChild(3, ExpandMode.EXPAND)  result: fail.`, 'fail');
+      hilog.info(0x0000, TEST_TAG, 'getChild(3, ExpandMode.EXPAND) result: fail.');
     }
   }
 
   getChildWithLazyExpand() {
     const childNode = this.rootNode!.getChild(3, ExpandMode.LAZY_EXPAND);
-    hilog.info(0x0000, `${TEST_TAG} getChild(3, ExpandMode.LAZY_EXPAND): ${childNode!.getId()}`, 'getId');
+    hilog.info(0x0000, TEST_TAG, `getChild(3, ExpandMode.LAZY_EXPAND): ${childNode!.getId()}`);
     if (childNode!.getId() === 'N3') {
-      hilog.info(0x0000, `${TEST_TAG} getChild(3, ExpandMode.LAZY_EXPAND) result: success.`, 'success');
+      hilog.info(0x0000, TEST_TAG, 'getChild(3, ExpandMode.LAZY_EXPAND) result: success.');
     } else {
-      hilog.info(0x0000, `${TEST_TAG} getChild(3, ExpandMode.LAZY_EXPAND)  result: fail.`, 'fail');
+      hilog.info(0x0000, TEST_TAG, 'getChild(3, ExpandMode.LAZY_EXPAND) result: fail.');
     }
   }
 }
@@ -1976,13 +1965,13 @@ struct Index {
 
 从API version 12开始，通过重写FrameNode的[onDraw()](../reference/apis-arkui/js-apis-arkui-frameNode.md#ondraw12)方法，可以重写默认绘制方法。
 
-通过[concatMatrix](../../application-dev/reference/apis-arkgraphics2d/arkts-apis-graphics-drawing-Canvas.md#concatmatrix12)可以调整自定义绘制画布的变换矩阵。
+通过[concatMatrix()](../../application-dev/reference/apis-arkgraphics2d/arkts-apis-graphics-drawing-Canvas.md#concatmatrix12)可以调整自定义绘制画布的变换矩阵。
 
 > **说明：**
 > 
-> - [getTotalMatrix](../../application-dev/reference/apis-arkgraphics2d/arkts-apis-graphics-drawing-Canvas.md#gettotalmatrix12)获取的是用来记录绘制指令的临时canvas的变换矩阵。
+> - [getTotalMatrix()](../../application-dev/reference/apis-arkgraphics2d/arkts-apis-graphics-drawing-Canvas.md#gettotalmatrix12)获取的是用来记录绘制指令的临时canvas的变换矩阵。
 > 
-> - 如果开发者希望对画布进行预期的变换，应使用[concatMatrix](../../application-dev/reference/apis-arkgraphics2d/arkts-apis-graphics-drawing-Canvas.md#concatmatrix12)而不是[setMatrix](../../application-dev/reference/apis-arkgraphics2d/arkts-apis-graphics-drawing-Canvas.md#setmatrix12)，因为setMatrix会覆盖原本真实canvas上存在的变换矩阵。
+> - 如果开发者希望对画布进行预期的变换，应使用[concatMatrix()](../../application-dev/reference/apis-arkgraphics2d/arkts-apis-graphics-drawing-Canvas.md#concatmatrix12)而不是[setMatrix()](../../application-dev/reference/apis-arkgraphics2d/arkts-apis-graphics-drawing-Canvas.md#setmatrix12)，因为setMatrix会覆盖原本真实canvas上存在的变换矩阵。
 
 **ArkTS接口调用示例：**
 
@@ -2125,7 +2114,7 @@ struct Index {
 
 ## 更新当前帧节点
 
-从API version 21开始，通过使用FrameNode的[invalidateAttributes](../reference/apis-arkui/js-apis-arkui-frameNode.md#invalidateattributes21)方法，可以在当前帧触发节点更新，避免组件切换过程中出现闪烁。
+从API version 21开始，通过使用FrameNode的[invalidateAttributes()](../reference/apis-arkui/js-apis-arkui-frameNode.md#invalidateattributes21)方法，可以在当前帧触发节点更新，避免组件切换过程中出现闪烁。
 
 <!-- @[frameNodeInvalidateAttributes_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/FrameNode/entry/src/main/ets/pages/framenode/FrameNodeInvalidateAttributes.ets) --> 
 
@@ -2227,7 +2216,7 @@ struct ListNodeTest {
 
  ## 判断节点是否处于渲染状态
 
-从API version 23开始，通过使用FrameNode的[isInRenderState](../reference/apis-arkui/js-apis-arkui-frameNode.md#isinrenderstate23)方法，判断FrameNode节点是否处于渲染状态。
+从API version 23开始，通过使用FrameNode的[isInRenderState()](../reference/apis-arkui/js-apis-arkui-frameNode.md#isinrenderstate23)方法，判断FrameNode节点是否处于渲染状态。
 
 <!-- @[frameNodeIsInRenderState_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/FrameNode/entry/src/main/ets/pages/framenode/FrameNodeIsInRenderState.ets) -->  
 

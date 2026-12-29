@@ -4,7 +4,7 @@
 <!--Owner: @codexu62-->
 <!--Designer: @yuxiaoyang-->
 <!--Tester: @zhaodengqi-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 本模块提供元数据绑定能力调用，用于向图片加入和解析元数据信息，实现信息传递。适用于需要在图片中存储和传递元数据的场景，可用于防伪、版权保护等场景，为开发者提供灵活的信息嵌入和解析机制。
 

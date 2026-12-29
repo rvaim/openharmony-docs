@@ -5,7 +5,7 @@
 <!--Owner: @hobbycao-->
 <!--Designer: @gsxiaowen-->
 <!--Tester: @hanjiawei-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=9197609ec1776b6b3ebd6130e77c90d43ce956ee translatedAt=2026-08-04T03:14:02.555Z pushedAt=2026-08-06T11:21:57.663Z -->
 
 The DistributedExtensionContext module is the context environment of DistributedExtensionAbility and inherits from ExtensionContext.

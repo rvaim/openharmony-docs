@@ -1,3 +1,11 @@
+---
+kits: ["Connectivity Kit / 短距通信服务"]
+description: "介绍Wi-Fi扫描的使用与管控规则，涵盖获取扫描结果、PNO低功耗扫描、周期扫描的触发条件以及扫描频次、设备温度等管控限制。"
+keywords: [Wi-Fi扫描, getScanInfoList, wifiScanStateChange, PNO扫描, 周期扫描, 扫描管控, 扫描权限, 扫描结果]
+doctype: guide
+status: active
+---
+
 # Wi-Fi扫描开发指南
 
 <!--Kit: Connectivity Kit-->
@@ -38,9 +46,6 @@ Wi-Fi扫描是指设备（如手机、电脑、路由器等）搜索周围可用
 3. 需要权限ohos.permission.GET_WIFI_INFO。
 4. 开启设备的Wi-Fi，开启之前您可以调用[wifiManager.isWlanSupported](../../reference/apis-connectivity-kit/js-apis-wifiManager.md#wifimanageriswlansupported)查询设备是否支持Wi-Fi。
 5. 示例代码：
-
-   > **说明：**
-   > 主动扫描接口，从API version 10开始废弃。替代接口仅向系统应用开放。
 
    ```ts
    import { wifiManager } from '@kit.ConnectivityKit';

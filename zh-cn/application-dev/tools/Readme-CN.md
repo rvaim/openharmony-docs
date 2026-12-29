@@ -23,9 +23,6 @@
 <!--DelEnd-->
 - [param工具](param-tool.md)
 - [power-shell工具](power-shell.md)
-<!--Del-->
-- [OpenHarmony SDK升级助手](openharmony-sdk-upgrade-assistant.md)
-<!--DelEnd-->
 - [atm工具](atm-tool.md)
 - [network-cfg工具](network-cfg.md)
 - [hilog](../dfx/hilog.md)<!--RP2--><!--RP2End-->

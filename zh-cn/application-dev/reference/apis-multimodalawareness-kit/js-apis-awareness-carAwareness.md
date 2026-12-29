@@ -4,7 +4,7 @@
 <!--Owner: @ultimate_lin-->
 <!--Designer: @charlie3wx-->
 <!--Tester: @fhzs-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 本模块提供车辆感知能力，包括隔空手势交互、实时天气识别、补能状态识别等功能。
 
@@ -71,7 +71,7 @@ onSpatialMotion(callback: Callback\<SpatialMotionInfo\>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[车辆感知错误码](errorcode-carAwareness.md)。
+以下错误码的详细介绍请参见[车辆感知错误码](errorcode-carAwareness.md)和[通用错误码](../errorcode-universal.md)。
 
 | 错误码 ID | 错误信息 |
 | ---- | ---- |
@@ -122,7 +122,7 @@ offSpatialMotion(callback?: Callback\<SpatialMotionInfo\>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[车辆感知错误码](errorcode-carAwareness.md)。
+以下错误码的详细介绍请参见[车辆感知错误码](errorcode-carAwareness.md)和[通用错误码](../errorcode-universal.md)。
 
 | 错误码 ID | 错误信息 |
 | ---- | ---- |
@@ -198,7 +198,7 @@ onRealTimeWeather(callback: Callback\<RealTimeWeatherInfo\>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[车辆感知错误码](errorcode-carAwareness.md)。
+以下错误码的详细介绍请参见[车辆感知错误码](errorcode-carAwareness.md)和[通用错误码](../errorcode-universal.md)。
 
 | 错误码 ID | 错误信息 |
 | ---- | ---- |
@@ -248,7 +248,7 @@ offRealTimeWeather(callback?: Callback\<RealTimeWeatherInfo\>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[车辆感知错误码](errorcode-carAwareness.md)。
+以下错误码的详细介绍请参见[车辆感知错误码](errorcode-carAwareness.md)和[通用错误码](../errorcode-universal.md)。
 
 | 错误码 ID | 错误信息 |
 | ---- | ---- |
@@ -315,7 +315,7 @@ onRefueling(callback: Callback\<RefuelingInfo\>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[车辆感知错误码](errorcode-carAwareness.md)。
+以下错误码的详细介绍请参见[车辆感知错误码](errorcode-carAwareness.md)和[通用错误码](../errorcode-universal.md)。
 
 | 错误码 ID | 错误信息 |
 | ---- | ---- |
@@ -367,7 +367,7 @@ offRefueling(callback?: Callback\<RefuelingInfo\>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[车辆感知错误码](errorcode-carAwareness.md)。
+以下错误码的详细介绍请参见[车辆感知错误码](errorcode-carAwareness.md)和[通用错误码](../errorcode-universal.md)。
 
 | 错误码 ID | 错误信息 |
 | ---- | ---- |
@@ -413,7 +413,7 @@ getAllCapabilityList(): Promise<Capability[]>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[车辆感知错误码](errorcode-carAwareness.md)。
+以下错误码的详细介绍请参见[车辆感知错误码](errorcode-carAwareness.md)和[通用错误码](../errorcode-universal.md)。
 
 | 错误码 ID | 错误信息 |
 | ---- | ---- |

@@ -4,7 +4,7 @@
 <!--Owner: @codexu62-->
 <!--Designer: @yuxiaoyang-->
 <!--Tester: @zhaodengqi-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=535da5fa1a4f632e9b32ff60824cd7d59fa27647 translatedAt=2026-11-03T06:00:18.158Z pushedAt=2026-11-03T12:08:25.581Z nl=1 -->
 
 This module provides metadata binding capabilities, including encoded content transfer, event subscription, and event unsubscription. Metadata binding allows a system application to obtain the encoded content of a third-party application, and supports real-time event listening and callback mechanisms. It applies to scenarios where a system application makes a request (for example, a screenshot) and obtains the application link data, improving user experience through cross-application data transfer.

@@ -12,7 +12,7 @@ status: active
  <!--Owner: @boxwell-->
  <!--Designer: @magekkkk-->
  <!--Tester: @Filger-->
- <!--Adviser: @w_Machine_cc-->
+ <!--Adviser: @ningningW-->
 
 开发者在实现音频播放功能时，可能会遇到创建或启动播放实例失败、播放无声等问题。本文将介绍播放无声场景的常见现象、相关背景知识以及定位方法，并给出可直接对照的示例代码和定位流程。
 

@@ -4,10 +4,10 @@
 <!--Owner: @dilligencer-->
 <!--Designer: @zou_ye-->
 <!--Tester: @judan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 - ArkTS API<!--multimodal-awareness-arkts-->
-  - [@ohos.stationary (设备状态感知框架)](js-apis-stationary.md)
+  - [@ohos.stationary (设备状态感知框架)（已废弃）](js-apis-stationary.md)
   - [@ohos.multimodalAwareness.motion (动作感知能力)](js-apis-awareness-motion.md)
   - [@ohos.multimodalAwareness.metadataBinding (元数据绑定)](js-apis-awareness-metadataBinding.md)
   - [@ohos.multimodalAwareness.deviceStatus (设备状态感知)](js-apis-awareness-deviceStatus.md)

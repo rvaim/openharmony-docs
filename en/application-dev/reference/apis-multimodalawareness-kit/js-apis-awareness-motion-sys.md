@@ -4,7 +4,7 @@
 <!--Owner: @dilligencer-->
 <!--Designer: @saga2025-->
 <!--Tester: @judan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=2216975af6485dc85c0ac70af19ecc4dbc873a78 translatedAt=2026-09-14T02:01:35.783Z pushedAt=2026-09-14T10:03:33.577Z -->
 
 This module provides motion awareness capabilities such as user gesture recognition and device posture monitoring, used to perceive device status, identify user behavior, and optimize interaction experience.

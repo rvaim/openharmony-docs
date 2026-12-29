@@ -4,7 +4,7 @@
 <!--Owner: @hobbycao;@huangkai71-->
 <!--Designer: @gsxiaowen;@lee_jet520-->
 <!--Tester: @hanjiawei;@Ytt-test-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 > **说明：**
 >

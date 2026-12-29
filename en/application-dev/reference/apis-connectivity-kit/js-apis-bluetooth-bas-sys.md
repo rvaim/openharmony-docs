@@ -6,7 +6,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=be9d0d304808cea4b2e6c57612831b6f6e635c79 translatedAt=2026-09-15T02:19:22.338Z pushedAt=2026-09-15T06:48:34.824Z -->
+<!-- md-trans-meta sourceCommit=ea78c82024f7639bbbf160dc2e6fc09ba1843b7e translatedAt=2026-12-15T01:25:18.301Z pushedAt=2026-12-18T02:02:27.851Z nl=1 -->
 
 The BAS module provides APIs for battery services, including reading the battery level and listening for changes in the battery level of a peer device.
 
@@ -101,11 +101,11 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | -------- | ---------------------------- |
 |201 | Permission denied.                 |
 |202 | Non-system applications are not allowed to use system APIs.                 |
-|801 | Capability not supported.          |
+|801 | Capability not supported. Only can be called on phone, tablet, and 2in1 devices. Failed to call the API when the short-range chip is not inserted on 2in1 device.          |
 |2900001 | Service stopped.             |
 |2900003 | Bluetooth disabled.                |
 |2900004 | Remote device profile not supported.                |
-|2900099 | Operation failed. Possible causes: 1. Unregistered bas observer. 2. Bas observers exceeds the limit. 3. Bas request busy.                 |
+|2900099 | Operation failed.              |
 |2901003 | Connection not established.                |
 
 **Example**

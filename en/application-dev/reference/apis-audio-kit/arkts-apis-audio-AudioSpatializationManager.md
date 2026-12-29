@@ -4,7 +4,7 @@
 <!--Owner: @tom_guo-->
 <!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=06480aef798dfc436dfd11c0d7c9298fec86aca4 translatedAt=2026-11-30T12:36:18.628Z pushedAt=2026-12-02T11:20:33.758Z nl=1 -->
 
 **AudioSpatializationManager** is the spatial audio management module in the audio system. This module provides spatial audio rendering capabilities, including enabling or disabling spatial audio rendering for the current device and listening for changes in the spatial audio rendering switch state. When you need to use the spatial audio technology to enhance the audio experience, you can use the APIs of this module to perform related operations, which are applicable to scenarios such as audio/video playback and gaming.

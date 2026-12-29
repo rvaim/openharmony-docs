@@ -4,7 +4,7 @@
 <!--Owner: @dilligencer-->
 <!--Designer: @zou_ye-->
 <!--Tester: @judan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=535da5fa1a4f632e9b32ff60824cd7d59fa27647 translatedAt=2026-11-03T06:07:26.447Z pushedAt=2026-11-03T12:08:25.593Z nl=1 -->
 
 - ArkTS APIs<!--multimodal-awareness-arkts-->

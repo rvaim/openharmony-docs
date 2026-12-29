@@ -5,7 +5,7 @@
 <!--Designer: @yangcan18-->
 <!--Tester: @leiyuqian-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=fad906b23379c7582ce1f67dc2e8fc029e0dab46 translatedAt=2026-11-18T08:51:14.082Z pushedAt=2026-11-23T02:56:29.630Z nl=1 -->
+<!-- md-trans-meta sourceCommit=1951f75f29b760e4a22466bd9ddb70f792947741 translatedAt=2026-12-21T09:38:20.093Z pushedAt=2026-12-22T06:27:54.990Z nl=1 -->
 
 ```c
 enum ArkUI_NodeAttributeType
@@ -483,7 +483,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 NODE_SCROLL_FLING_SPEED_LIMIT = 1002019
 ```
 
-Maximum initial velocity at the start of the fling animation that occurs after gesture-driven scrolling ends. This attribute can be set, reset, and obtained as required through APIs.<br>
+Maximum initial speed at the start of the fling animation that occurs after gesture-driven scrolling ends. This attribute can be set, reset, and obtained as required through APIs.<br>
 The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md) parameter for setting the attribute and the format of the return value **ArkUI_AttributeItem** are as follows.<br>
 
 **Since**: 18
@@ -493,13 +493,13 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 
 | Name| Description|
 | -- | -- |
-| .value[0].f32 | Maximum initial velocity at the start of the fling animation, in vp/s. The default value is **9000** for non-wearable devices and **5000** for wearable devices. Value range: (0, +∞). If the value is set to less than or equal to 0, the default value is used. |
+| .value[0].f32 | Maximum initial speed at the start of the fling animation, in vp/s. The default value is **9000** for non-wearable devices and **5000** for wearable devices. Value range: (0, +∞). If the value is set to less than or equal to 0, the default value is used. |
 
 **Returns**
 
 | Type| Description|
 | -- | -- |
-| .value[0].f32 | Maximum initial velocity at the start of the fling animation.|
+| .value[0].f32 | Maximum initial speed at the start of the fling animation. Unit: vp/s.|
 
 ## NODE_SCROLL_CLIP_CONTENT
 
@@ -932,7 +932,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | .value[0].i32 | Index of the item to be scrolled to in the container. If the value is **-1**, the last item in the container is scrolled to.|
 | .value[1]?.i32 | Whether to enable the smooth animation for scrolling to the item with the specified index. The value **1** means to enable the smooth animation, and **0** means the opposite. The default value is **0**.|
 | .value[2]?.i32 | How the item to scroll to is aligned with the container. The parameter type is [ArkUI_ScrollAlignment](capi-scroll-h.md#arkui_scrollalignment). The default value is [ARKUI_SCROLL_ALIGNMENT_START](capi-scroll-h.md#arkui_scrollalignment).|
-| .value[3]?.f32 | Extra offset, in vp. The default value is **0**. A positive number indicates an extra offset toward the end, and a negative number indicates an extra offset toward the start. This parameter is supported since API version 15. |
+| .value[3]?.f32 | Extra offset, in px. The default value is **0**. A positive number indicates an extra offset toward the end, and a negative number indicates an extra offset toward the start. This parameter is supported since API version 15. |
 | .value[4]?.i32 | Fast scroll mode. The parameter type is [OH_ArkUI_FastScrollMode](capi-scroll-h.md#oh_arkui_fastscrollmode). It takes effect only when **.value[1]?.i32** is set to **1** (indicating that the animation effect is enabled).<br/>When set to **OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE**, the measurement of intermediate child components is skipped; when set to **OH_ARKUI_FAST_SCROLL_MODE_SKIP_CREATE_AND_MEASURE**, the creation and measurement of intermediate child components are skipped.<br/>Default value: **OH_ARKUI_FAST_SCROLL_MODE_NONE**, which is the same as the behavior when this parameter is not set.<br/>Value range: 0, 1, 2. When the value is out of this range, it is treated as **OH_ARKUI_FAST_SCROLL_MODE_NONE**, fast scroll optimization is not enabled, and the remaining scroll parameters still take effect according to the original rules. This parameter is supported since API version 26.1.0. |
 
 ## NODE_LIST_ALIGN_LIST_ITEM
@@ -951,13 +951,13 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 
 | Name| Description|
 | -- | -- |
-| .value[0].i32 | Alignment mode of list items along the cross axis. The parameter type is [ArkUI_ListItemAlign](capi-list-h.md#arkui_listitemalignment). The default value is **ARKUI_LIST_ITEM_ALIGNMENT_START**.|
+| .value[0].i32 | Alignment mode of list items along the cross axis. The parameter type is [ArkUI_ListItemAlignment](capi-list-h.md#arkui_listitemalignment). The default value is **ARKUI_LIST_ITEM_ALIGNMENT_START**. |
 
 **Returns**
 
 | Type| Description|
 | -- | -- |
-| .value[0].i32 | Alignment mode of list items along the cross axis. The parameter type is [ArkUI_ListItemAlign](capi-list-h.md#arkui_listitemalignment).|
+| .value[0].i32 | Alignment mode of list items along the cross axis. The parameter type is [ArkUI_ListItemAlignment](capi-list-h.md#arkui_listitemalignment). |
 
 ## NODE_LIST_CHILDREN_MAIN_SIZE
 
@@ -1912,7 +1912,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | .value[0].i32 | Index of the item to be scrolled to in the container.|
 | .value[1]?.i32 | Whether to enable the smooth animation for scrolling to the item with the specified index. The value **1** means to enable the smooth animation, and **0** means the opposite. The default value is **0**.|
 | .value[2]?.i32 | How the item to scroll to is aligned with the container. The parameter type is [ArkUI_ScrollAlignment](capi-scroll-h.md#arkui_scrollalignment). The default value is [ARKUI_SCROLL_ALIGNMENT_START](capi-scroll-h.md#arkui_scrollalignment).|
-| .value[3]?.f32 | Extra offset after the target item is scrolled to, in vp. The default value is **0**. A positive value offsets the scroll position downward (or toward the end); a negative value offsets it upward (or toward the start). This parameter is supported since API version 23.|
+| .value[3]?.f32 | Extra offset after the target item is scrolled to, in px. The default value is **0**. A positive value offsets the scroll position downward (or toward the end); a negative value offsets it upward (or toward the start). This parameter is supported since API version 23. |
 | .value[4]?.i32 | Fast scroll mode. The parameter type is [OH_ArkUI_FastScrollMode](capi-scroll-h.md#oh_arkui_fastscrollmode). It takes effect only when **.value[1]?.i32** is set to **1** (indicating the animation is enabled) and the layout mode is [ARKUI_WATER_FLOW_LAYOUT_MODE_SLIDING_WINDOW](capi-water-flow-h.md#arkui_waterflowlayoutmode).<br/>When set to **OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE**, the measurement of intermediate child components is skipped; when set to **OH_ARKUI_FAST_SCROLL_MODE_SKIP_CREATE_AND_MEASURE**, the creation and measurement of intermediate child components are skipped.<br/>Default value: **OH_ARKUI_FAST_SCROLL_MODE_NONE**, which behaves the same as when this parameter is not set.<br/>Value range: 0, 1, 2. When the value is out of this range, it is processed as **OH_ARKUI_FAST_SCROLL_MODE_NONE**, and the fast scroll optimization is not enabled, while other scroll parameters still take effect according to the original rules.<br/>**Since:** 26.1.0 |
 
 ## NODE_WATER_FLOW_ITEM_CONSTRAINT_SIZE
@@ -2044,6 +2044,82 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | Type| Description|
 | -- | -- |
 | .value[0].i32 | Whether the **WaterFlow** component supports the generation of empty branches. **0**: no; **1**: yes.|
+
+## NODE_WATER_FLOW_SET_HEADER
+
+```c
+NODE_WATER_FLOW_SET_HEADER = 1010015
+```
+
+Header display component of the **WaterFlow** component. The header display component is displayed at the start of the main axis and is counted into the total content size and scrollable range of the **WaterFlow** component. When the size of the header display component changes, the total content size and scrollable range are updated accordingly. This attribute can be set, reset, and obtained as required through APIs.<br>
+Currently, only the vertical water flow is supported, that is, this attribute takes effect only when [NODE_WATER_FLOW_LAYOUT_DIRECTION](#node_water_flow_layout_direction) is set to **ARKUI_FLEX_DIRECTION_COLUMN** (default value) or **ARKUI_FLEX_DIRECTION_COLUMN_REVERSE** in [ArkUI_FlexDirection](capi-layout-h.md#arkui_flexdirection). In horizontal layout (**ARKUI_FLEX_DIRECTION_ROW** or **ARKUI_FLEX_DIRECTION_ROW_REVERSE**), the header display component is not displayed.<br>
+The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md) parameter for setting the attribute and the format of the return value **ArkUI_AttributeItem** are as follows.<br>
+
+**Since**: 26.1.0
+
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| .object | Header display component of the **WaterFlow** component. The parameter type is [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md). Default value: **nullptr**. |
+
+**Returns**
+
+| Type | Description |
+| -- | -- |
+| .object | [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) object used as the header display component of the **WaterFlow** component. |
+
+## NODE_WATER_FLOW_SET_FOOTER
+
+```c
+NODE_WATER_FLOW_SET_FOOTER = 1010016
+```
+
+Footer display component of the **WaterFlow** component. The footer display component is displayed at the end of the main axis and is counted into the total content size and scrollable range of the **WaterFlow** component. When the size of the footer display component changes, the total content size and scrollable range are updated accordingly. This attribute can be set, reset, and obtained as required through APIs.<br>
+Currently, only the vertical water flow is supported, that is, this attribute takes effect only when [NODE_WATER_FLOW_LAYOUT_DIRECTION](#node_water_flow_layout_direction) is set to **ARKUI_FLEX_DIRECTION_COLUMN** (default value) or **ARKUI_FLEX_DIRECTION_COLUMN_REVERSE** in [ArkUI_FlexDirection](capi-layout-h.md#arkui_flexdirection). In horizontal layout (**ARKUI_FLEX_DIRECTION_ROW** or **ARKUI_FLEX_DIRECTION_ROW_REVERSE**), the footer display component set through this attribute is not displayed.<br>
+The footer display component set through [NODE_WATER_FLOW_FOOTER](#node_water_flow_footer) is not subject to the preceding direction restriction and can still be displayed in a horizontal water flow. However, when this attribute is set at the same time, this attribute has a higher priority, and **NODE_WATER_FLOW_FOOTER** does not take effect. In this case, the footer display component is not displayed in a horizontal water flow.<br>
+This attribute has a higher priority than [NODE_WATER_FLOW_FOOTER](#node_water_flow_footer): when both are set at the same time, the footer display component set through this attribute prevails, and **NODE_WATER_FLOW_FOOTER** does not take effect.<br>
+The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md) parameter for setting the attribute and the format of the return value ArkUI_AttributeItem are as follows.<br>
+
+**Since**: 26.1.0
+
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| .object | Footer display component of the **WaterFlow** component. The parameter type is [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md). Default value: **nullptr**. |
+
+**Returns**
+
+| Type | Description |
+| -- | -- |
+| .object | [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) object used as the footer display component of the **WaterFlow** component. |
+
+## NODE_WATER_FLOW_STICKY
+
+```c
+NODE_WATER_FLOW_STICKY = 1010017
+```
+
+Whether the header sticks to the top and whether the footer sticks to the bottom for the header display component set through [NODE_WATER_FLOW_SET_HEADER](#node_water_flow_set_header) and the footer display component set through [NODE_WATER_FLOW_SET_FOOTER](#node_water_flow_set_footer). This attribute takes effect only when a header or footer display component is set. Sticking takes effect relative to the first scrollable parent container found upward from the **WaterFlow** component. This scrollable parent container must be a valid vertical scrollable container such as [Scroll](arkui-ts/ts-container-scroll.md), [List](arkui-ts/ts-container-list.md), scrollable [Grid](arkui-ts/ts-container-grid.md), or [WaterFlow](arkui-ts/ts-container-waterflow.md). Intermediate non-scrollable containers do not affect the search. If the first scrollable container found upward is of another (invalid) type, this attribute does not take effect. The footer display component set through [NODE_WATER_FLOW_FOOTER](#node_water_flow_footer) is not affected by this attribute and does not participate in sticking to the bottom. This attribute can be set, reset, and obtained as required through APIs.<br>
+The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md) parameter for setting the attribute and the format of the return value ArkUI_AttributeItem are as follows.<br>
+
+**Since**: 26.1.0
+
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| .value[0].i32 | Sticky style of the header and footer display components. The parameter type is [ArkUI_StickyStyle](capi-list-h.md#arkui_stickystyle). Default value: **ARKUI_STICKY_STYLE_NONE**. |
+
+**Returns**
+
+| Type | Description |
+| -- | -- |
+| .value[0].i32 | Sticky style of the header and footer display components. The parameter type is [ArkUI_StickyStyle](capi-list-h.md#arkui_stickystyle). |
 
 ## NODE_GRID_COLUMN_TEMPLATE
 
@@ -2399,8 +2475,14 @@ NODE_GRID_SCROLL_TO_INDEX = 1013014
 ```
 
 Scrolls to the item with the specified index.<br>
-When the animation is enabled, all passed child components are loaded and counted in layout calculation. This may result in performance issues if a large number of child components are involved.<br>
+When the animation is enabled, all passed child components are loaded and counted in layout calculation. This may result in performance issues if a large number of child components are involved. Since API version 26.1.0, you can set the fast scroll mode through **.value[4]?.i32** to reduce the overhead of creating or measuring intermediate child components.<br>
 The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md) parameter for setting the attribute is as follows.<br>
+
+> **NOTE**
+>
+> - The fast scroll mode does not change the meaning of the target index, alignment mode, and extra offset. When the animation is not enabled, the redirection is still performed in the original way.
+> - When **OH_ARKUI_FAST_SCROLL_MODE_SKIP_CREATE_AND_MEASURE** is used, if the cross-row or cross-column information of the target item or intermediate items has not been determined, complete and accurate span information must be configured through **NODE_GRID_LAYOUT_OPTIONS** first. This information should cover all cross-row and cross-column items that affect the target position, not only the target item. If this information is missing, scrolling to the target position is not guaranteed, and the mode will not automatically degrade to another mode.
+> - When **OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE** is used, intermediate grid items can be created as needed to confirm their cross-row or cross-column information.
 
 **Since**: 23
 
@@ -2412,7 +2494,8 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | .value[0].i32 | Index of the item to be scrolled to in the container.|
 | .value[1]?.i32 | Whether to enable the animation for scrolling to the target item. The value **1** means to enable, and **0** means the opposite. The default value is **0**.|
 | .value[2]?.i32 | How the target item to scroll to is aligned with the container. The parameter type is [ArkUI_ScrollAlignment](capi-scroll-h.md#arkui_scrollalignment). The default value is **ARKUI_SCROLL_ALIGNMENT_AUTO**.|
-| .value[3]?.f32 | Extra offset after the target item is scrolled to, in vp. The default value is **0**. A positive value offsets the scroll position downward (or toward the end); a negative value offsets it upward (or toward the start).|
+| .value[3]?.f32 | Extra offset after the target item is scrolled to, in px. The default value is **0**. A positive value offsets the scroll position downward (or toward the end); a negative value offsets it upward (or toward the start). |
+| .value[4]?.i32 | Fast scroll mode. The parameter type is [OH_ArkUI_FastScrollMode](capi-scroll-h.md#oh_arkui_fastscrollmode). It takes effect only when **.value[1]?.i32** is set to **1** (animation enabled).<br/>When this parameter is set to **OH_ARKUI_FAST_SCROLL_MODE_SKIP_MEASURE**, the measurement of intermediate child components is skipped; when this parameter is set to **OH_ARKUI_FAST_SCROLL_MODE_SKIP_CREATE_AND_MEASURE**, the creation and measurement of intermediate child components are skipped.<br/>The default value is **OH_ARKUI_FAST_SCROLL_MODE_NONE**, which behaves the same as when this parameter is not set.<br/>The value range is 0, 1, and 2. When other values are passed in, they are processed as **OH_ARKUI_FAST_SCROLL_MODE_NONE**. In this case, fast scroll optimization is not enabled, and the remaining scroll parameters still take effect according to the original rules. This parameter is supported since API version 26.1.0. |
 
 ## NODE_GRID_SUPPORT_EMPTY_BRANCH_IN_LAZY_LOADING
 
@@ -2647,7 +2730,7 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 | .value[0].i32 | Index of the item to be scrolled to in the container. If the value is **-1**, the last item in the container is scrolled to.|
 | .value[1]?.i32 | Whether there is an animation effect when the list item corresponding to the specified index value is scrolled to. The value **1** indicates there is an animation effect, and **0** indicates the opposite. The default value is **0**.|
 | .value[2]?.i32 | How the list item to scroll to is aligned with the container. The parameter type is [ArkUI_ScrollAlignment](capi-scroll-h.md#arkui_scrollalignment). The default value is [ARKUI_SCROLL_ALIGNMENT_START](capi-scroll-h.md#arkui_scrollalignment).|
-| .value[3]?.f32 | Extra offset, in vp. The default value is **0**. A positive number indicates an extra offset toward the end, and a negative number indicates an extra offset toward the start. |
+| .value[3]?.f32 | Extra offset, in px. The default value is **0**. A positive number indicates an extra offset toward the end, and a negative number indicates an extra offset toward the start. |
 
 ## NODE_ARC_LIST_CHAIN_ANIMATION
 
@@ -2870,13 +2953,13 @@ The format of the [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributei
 
 | Name| Description|
 | -- | -- |
-| .value[0].f32 | Maximum initial velocity at the start of the fling animation, in vp/s. Default value: **9000**.|
+| .value[0].f32 | Maximum initial speed at the start of the fling animation, in vp/s. Default value: **9000**.|
 
 **Returns**
 
 | Type| Description|
 | -- | -- |
-| .value[0].f32 | Maximum initial velocity at the start of the fling animation, in vp/s. |
+| .value[0].f32 | Maximum initial speed at the start of the fling animation, in vp/s. |
 
 
 ## NODE_ARC_LIST_ITEM_AUTO_SCALE

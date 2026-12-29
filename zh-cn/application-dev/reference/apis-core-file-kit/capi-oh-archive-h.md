@@ -27,7 +27,7 @@
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
 | [OH_Archive_StreamInfo](capi-archive-oh-archive-streaminfo.md) | OH_Archive_StreamInfo | 流式压缩/解压缩信息结构体。 |
-| [OH_Archive_Stream_Config](capi-archive-oh-archive-stream-config.md) | OH_Archive_Stream_Config | 流式压缩配置结构体。 |
+| [OH_Archive_Stream_Config](capi-archive-oh-archive-stream-config.md) | OH_Archive_Stream_Config | 流式压缩/解压缩配置结构体。 |
 | [ArchiveWriteCtx*](capi-archive-archivewritectx.md) | OH_Archive_Writer_Ctx | 文件压缩器的上下文结构体指针。 |
 | [ArchiveReadCtx*](capi-archive-archivereadctx.md) | OH_Archive_Reader_Ctx | 文件解压缩器的上下文结构体指针。 |
 | [ArchiveStreamWriteCtx*](capi-archive-archivestreamwritectx.md) | OH_Archive_StreamWrite_Ctx | 流式压缩器的上下文结构体指针。 |
@@ -48,16 +48,16 @@
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
 | [typedef OH_Archive_ProgressType (\*OH_Archive_ProgressHandlerWithData)(int32_t progress, void *userData)](#oh_archive_progresshandlerwithdata) | OH_Archive_ProgressHandlerWithData | 定义进度处理回调函数的类型。 |
-| [typedef uint64_t (\*OH_Archive_Stream_OutputHandler)(const void* data, uint64_t size, void* userData)](#oh_archive_stream_outputhandler) | OH_Archive_Stream_OutputHandler | 用户自定义回调函数指针类型，用于处理压缩后的数据。 |
+| [typedef uint64_t (\*OH_Archive_Stream_OutputHandler)(const void* data, uint64_t size, void* userData)](#oh_archive_stream_outputhandler) | OH_Archive_Stream_OutputHandler | 用户自定义回调函数指针类型，用于处理压缩/解压缩后的输出数据。 |
 | [OH_Archive_Reader_Ctx OH_Archive_Reader_OpenFile(const char *infile)](#oh_archive_reader_openfile) | - | 打开文件进行读取。 |
 | [OH_Archive_ErrCode OH_Archive_Reader_SetProgressHandlerWithData(OH_Archive_Reader_Ctx arc, OH_Archive_ProgressHandlerWithData progressHandler, void *userData)](#oh_archive_reader_setprogresshandlerwithdata) | - | 设置文件解压缩器的进度回调函数及用户数据。 |
-| [OH_Archive_ErrCode OH_Archive_Reader_ExtractAllFile(OH_Archive_Reader_Ctx arc, const char *outDir)](#oh_archive_reader_extractallfile) | - | 从压缩包中提取所有文件。 |
+| [OH_Archive_ErrCode OH_Archive_Reader_ExtractAllFile(OH_Archive_Reader_Ctx arc, const char *outDir)](#oh_archive_reader_extractallfile) | - | 从归档文件中提取所有文件。 |
 | [OH_Archive_ErrCode OH_Archive_Reader_Close(OH_Archive_Reader_Ctx arc)](#oh_archive_reader_close) | - | 关闭已打开的压缩文件并释放相关资源。 |
 | [OH_Archive_Writer_Ctx OH_Archive_Writer_OpenFile(const char *outfile, OH_Archive_OpenMode openMode, OH_Archive_Format fmt)](#oh_archive_writer_openfile) | - | 创建并打开压缩文件。 |
 | [OH_Archive_ErrCode OH_Archive_Writer_SetCompressMethod(OH_Archive_Writer_Ctx arc, OH_Archive_CompressMethod method, int32_t compressLevel)](#oh_archive_writer_setcompressmethod) | - | 设置压缩文件的压缩算法。 |
 | [OH_Archive_ErrCode OH_Archive_Writer_SetProgressHandlerWithData(OH_Archive_Writer_Ctx arc, OH_Archive_ProgressHandlerWithData progressHandler, void *userData)](#oh_archive_writer_setprogresshandlerwithdata) | - | 设置文件压缩器的进度回调函数及用户数据。 |
-| [OH_Archive_ErrCode OH_Archive_Writer_Add(OH_Archive_Writer_Ctx arc, const char **infiles, uint64_t fileNum)](#oh_archive_writer_add) | - | 向压缩包中添加文件列表。 |
-| [OH_Archive_ErrCode OH_Archive_Writer_Close(OH_Archive_Writer_Ctx arc)](#oh_archive_writer_close) | - | 关闭文件压缩器。该函数完成压缩包写入过程，将缓冲数据刷新到输出，并释放与文件压缩器的上下文结构体相关的资源。 |
+| [OH_Archive_ErrCode OH_Archive_Writer_Add(OH_Archive_Writer_Ctx arc, const char **infiles, uint64_t fileNum)](#oh_archive_writer_add) | - | 向归档文件中添加文件列表。 |
+| [OH_Archive_ErrCode OH_Archive_Writer_Close(OH_Archive_Writer_Ctx arc)](#oh_archive_writer_close) | - | 关闭文件压缩器。该函数完成归档文件写入过程，将缓冲数据刷新到输出，并释放与文件压缩器的上下文结构体相关的资源。 |
 | [uint64_t OH_Archive_BufferWriteCompressBound(OH_Archive_CompressMethod method, uint64_t sourceLen)](#oh_archive_bufferwritecompressbound) | - | 计算给定源数据长度的最大压缩后数据大小。 |
 | [OH_Archive_ErrCode OH_Archive_BufferWrite(uint8_t *dstBuffer, uint64_t *dstSize, const uint8_t *srcBuffer, uint64_t srcSize, OH_Archive_CompressMethod method, int32_t compressLevel)](#oh_archive_bufferwrite) | - | 向缓冲区写入数据并进行压缩。 |
 | [OH_Archive_ErrCode OH_Archive_BufferRead(uint8_t *dstBuffer, uint64_t *dstSize, const uint8_t *srcBuffer, uint64_t srcSize, OH_Archive_CompressMethod method)](#oh_archive_bufferread) | - | 从缓冲区读取数据并进行解压缩。 |
@@ -196,7 +196,7 @@ typedef uint64_t (*OH_Archive_Stream_OutputHandler)(const void* data, uint64_t s
 
 **描述**
 
-用户自定义回调函数指针类型，用于处理压缩后的数据。
+用户自定义回调函数指针类型，用于处理压缩/解压缩后的输出数据。
 
 **起始版本：** 26.0.0
 
@@ -204,8 +204,8 @@ typedef uint64_t (*OH_Archive_Stream_OutputHandler)(const void* data, uint64_t s
 
 | 参数项 | 描述 |
 | -- | -- |
-| const void\* data | 指向压缩数据的指针。 |
-| uint64_t size | 压缩数据的长度。 |
+| const void\* data | 指向压缩/解压缩后输出数据的指针。 |
+| uint64_t size | 压缩/解压缩后输出数据的长度。 |
 | void\* userData | 用户自定义上下文，将在回调中传回。 |
 
 **返回：**
@@ -240,7 +240,7 @@ OH_Archive_Reader_Ctx OH_Archive_Reader_OpenFile(const char *infile)
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_Archive_Reader_Ctx](capi-archive-archivereadctx.md) | 返回文件读取器的上下文结构体，操作失败时返回NULL。 |
+| [OH_Archive_Reader_Ctx](capi-archive-archivereadctx.md) | 返回文件解压缩器的上下文结构体，操作失败时返回NULL。 |
 
 ### OH_Archive_Reader_SetProgressHandlerWithData()
 
@@ -276,7 +276,7 @@ OH_Archive_ErrCode OH_Archive_Reader_ExtractAllFile(OH_Archive_Reader_Ctx arc, c
 
 **描述**
 
-从压缩包中提取所有文件。
+从归档文件中提取所有文件。
 
 **起始版本：** 26.0.0
 
@@ -339,7 +339,7 @@ OH_Archive_Writer_Ctx OH_Archive_Writer_OpenFile(const char *outfile, OH_Archive
 | -- | -- |
 | const char *outfile | 目标压缩文件的路径，应用需有写入权限，绝对路径长度需不超过4096bytes。 |
 | [OH_Archive_OpenMode](capi-oh-archive-h.md#oh_archive_openmode) openMode | 文件打开模式。 |
-| [OH_Archive_Format](capi-oh-archive-h.md#oh_archive_format) fmt | 压缩包格式。 |
+| [OH_Archive_Format](capi-oh-archive-h.md#oh_archive_format) fmt | 归档文件格式。 |
 
 **返回：**
 
@@ -365,7 +365,7 @@ OH_Archive_ErrCode OH_Archive_Writer_SetCompressMethod(OH_Archive_Writer_Ctx arc
 | -- | -- |
 | [OH_Archive_Writer_Ctx](capi-archive-archivewritectx.md) arc | 文件压缩器的上下文句柄。 |
 | [OH_Archive_CompressMethod](capi-oh-archive-h.md#oh_archive_compressmethod) method | 压缩算法。 |
-| int32_t compressLevel | 压缩等级。-1表示默认压缩级别。对于OH_ARCHIVE_COMPRESS_DEFLATE，压缩级别为0到9，默认等级为6。0表示不压缩，1提供最快速度，9提供最高压缩率，压缩等级越高，压缩率越高，速度越慢。 |
+| int32_t compressLevel | 压缩级别。-1表示默认压缩级别。对于OH_ARCHIVE_COMPRESS_DEFLATE，压缩级别为0到9，默认级别为6。0表示不压缩，1提供最快速度，9提供最高压缩率，压缩级别越高，压缩率越高，速度越慢。 |
 
 **返回：**
 
@@ -407,7 +407,7 @@ OH_Archive_ErrCode OH_Archive_Writer_Add(OH_Archive_Writer_Ctx arc, const char *
 
 **描述**
 
-向压缩包中添加文件列表。
+向归档文件中添加文件列表。
 
 **起始版本：** 26.0.0
 
@@ -433,7 +433,7 @@ OH_Archive_ErrCode OH_Archive_Writer_Close(OH_Archive_Writer_Ctx arc)
 
 **描述**
 
-关闭文件压缩器。该函数完成压缩包写入过程，将缓冲数据刷新到输出，并释放与文件压缩器的上下文结构体相关的资源。
+关闭文件压缩器。该函数完成归档文件写入过程，将缓冲数据刷新到输出，并释放与文件压缩器的上下文结构体相关的资源。
 
 **起始版本：** 26.0.0
 
@@ -495,7 +495,7 @@ OH_Archive_ErrCode OH_Archive_BufferWrite(uint8_t *dstBuffer, uint64_t *dstSize,
 | const uint8_t *srcBuffer | 指向包含待压缩数据的源缓冲区的指针。 |
 | uint64_t srcSize | 源缓冲区数据的大小，单位为bytes。 |
 | [OH_Archive_CompressMethod](capi-oh-archive-h.md#oh_archive_compressmethod) method | 压缩算法类型。当前仅支持OH_ARCHIVE_COMPRESS_DEFLATE。 |
-| int32_t compressLevel | 压缩等级。-1表示默认压缩级别。对于OH_ARCHIVE_COMPRESS_DEFLATE，压缩级别为0到9，默认等级为6。0表示不压缩，1提供最快速度，9提供最高压缩率，压缩等级越高，压缩率越高，速度越慢。 |
+| int32_t compressLevel | 压缩级别。-1表示默认压缩级别。对于OH_ARCHIVE_COMPRESS_DEFLATE，压缩级别为0到9，默认级别为6。0表示不压缩，1提供最快速度，9提供最高压缩率，压缩级别越高，压缩率越高，速度越慢。 |
 
 **返回：**
 
@@ -573,7 +573,7 @@ OH_Archive_ErrCode OH_Archive_StreamWrite_Start(OH_Archive_StreamWrite_Ctx ctx, 
 | -- | -- |
 | [OH_Archive_StreamWrite_Ctx](capi-archive-archivestreamwritectx.md) ctx | 流式压缩的上下文结构体。 |
 | [OH_Archive_Stream_OutputHandler](capi-oh-archive-h.md#oh_archive_stream_outputhandler) outputHandler | 用户自定义的压缩数据回调函数。 |
-| void* userData | 用户自定义上下文，将在回调中传回。userData由调用方持有，在[OH_Archive_StreamWrite_End](capi-oh-archive-h.md#oh_archive_streamwrite_end)完成前必须保持有效。 |
+| void* userData | 用户自定义上下文，将在回调中传回。userData由调用方持有，在[OH_Archive_StreamWrite_End()](capi-oh-archive-h.md#oh_archive_streamwrite_end)完成前必须保持有效。 |
 
 **返回：**
 
@@ -598,7 +598,7 @@ OH_Archive_ErrCode OH_Archive_StreamWrite_SetCompressLevel(OH_Archive_StreamWrit
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_Archive_StreamWrite_Ctx](capi-archive-archivestreamwritectx.md) ctx | 流式压缩的上下文结构体。 |
-| int32_t compressLevel | 压缩等级。对于OH_ARCHIVE_COMPRESS_DEFLATE，压缩级别为0到9，默认等级为6。0表示不压缩，压缩等级越高，压缩率越高，速度越慢。 |
+| int32_t compressLevel | 压缩级别。对于OH_ARCHIVE_COMPRESS_DEFLATE，压缩级别为0到9，默认级别为6。0表示不压缩，压缩级别越高，压缩率越高，速度越慢。 |
 
 **返回：**
 
@@ -741,7 +741,7 @@ OH_Archive_ErrCode OH_Archive_StreamRead_Start(OH_Archive_StreamRead_Ctx ctx, OH
 | -- | -- |
 | [OH_Archive_StreamRead_Ctx](capi-archive-archivestreamreadctx.md) ctx | 流式解压缩的上下文结构体。 |
 | [OH_Archive_Stream_OutputHandler](capi-oh-archive-h.md#oh_archive_stream_outputhandler) outputHandler | 用户自定义的解压缩数据回调函数。 |
-| void* userData | 用户自定义上下文数据，将在回调中传回。userData由调用方拥有，在[OH_Archive_StreamRead_End](capi-oh-archive-h.md#oh_archive_streamread_end)完成前必须保持有效。 |
+| void* userData | 用户自定义上下文，将在回调中传回。userData由调用方持有，在[OH_Archive_StreamRead_End()](capi-oh-archive-h.md#oh_archive_streamread_end)完成前必须保持有效。 |
 
 **返回：**
 

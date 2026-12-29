@@ -5,7 +5,7 @@
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=53d2eab19a97943a4dded8267292b72a5ebd706b translatedAt=2026-12-11T03:47:08.090Z pushedAt=2026-12-14T01:47:54.377Z nl=1 -->
+<!-- md-trans-meta sourceCommit=7dfd5e73ad64987e222f3b90166777e2d728c0c3 translatedAt=2026-12-21T09:37:55.704Z pushedAt=2026-12-22T05:55:49.309Z nl=1 -->
 
 ## Overview
 
@@ -34,6 +34,7 @@ Declares the APIs of **NativeKeyEvent** for obtaining the type, key code, key va
 | [ArkUI_KeySourceType](#arkui_keysourcetype) | ArkUI_KeySourceType | Enumerates the types of input devices that trigger key events.|
 | [ArkUI_KeyIntension](#arkui_keyintension) | ArkUI_KeyIntension | Enumerates the intentions corresponding to key events.|
 | [OH_ArkUI_KeyboardShortcutModifierKey](#oh_arkui_keyboardshortcutmodifierkey) | OH_ArkUI_KeyboardShortcutModifierKey | Enumerates the modifier keys supported by keyboard shortcuts. The value is a bit flag and can be combined through bitwise OR operations. |
+| [OH_ArkUI_KeyboardShortcutFunctionKey](#oh_arkui_keyboardshortcutfunctionkey) | OH_ArkUI_KeyboardShortcutFunctionKey | Enumerates the function keys supported by keyboard shortcuts. |
 | [OH_ArkUI_KeyboardShortcutKeyType](#oh_arkui_keyboardshortcutkeytype) | OH_ArkUI_KeyboardShortcutKeyType | Enumerates the key types supported by keyboard shortcuts. |
 
 ### Variables
@@ -85,6 +86,12 @@ Declares the APIs of **NativeKeyEvent** for obtaining the type, key code, key va
 | [OH_ArkUI_KeyboardShortcutKeyType OH_ArkUI_KeyboardShortcutKey_GetType(const OH_ArkUI_KeyboardShortcutKey* key)](#oh_arkui_keyboardshortcutkey_gettype) | Obtains the type of a keyboard shortcut key. |
 | [void OH_ArkUI_KeyboardShortcutKey_SetCharacter(OH_ArkUI_KeyboardShortcutKey* key, char character)](#oh_arkui_keyboardshortcutkey_setcharacter) | Sets the character value of a character key. |
 | [char OH_ArkUI_KeyboardShortcutKey_GetCharacter(const OH_ArkUI_KeyboardShortcutKey* key)](#oh_arkui_keyboardshortcutkey_getcharacter) | Obtains the character value of a character key. |
+| [void OH_ArkUI_KeyboardShortcutKey_SetFunctionKey(OH_ArkUI_KeyboardShortcutKey* key, OH_ArkUI_KeyboardShortcutFunctionKey functionKey)](#oh_arkui_keyboardshortcutkey_setfunctionkey) | Sets the function key for the keyboard shortcut. |
+| [OH_ArkUI_KeyboardShortcutFunctionKey OH_ArkUI_KeyboardShortcutKey_GetFunctionKey(const OH_ArkUI_KeyboardShortcutKey* key)](#oh_arkui_keyboardshortcutkey_getfunctionkey) | Obtains the function key of the keyboard shortcut. |
+| [typedef void (*OH_ArkUI_KeyboardShortcutCallback)(void* userData)](#oh_arkui_keyboardshortcutcallback) | Defines the callback invoked when a component-level shortcut is triggered. |
+| [ArkUI_ErrorCode OH_ArkUI_NodeKeyboardShortcut_Register(ArkUI_NodeHandle node, const OH_ArkUI_KeyboardShortcutKey* key, uint32_t modifierKeys, void* userData, OH_ArkUI_KeyboardShortcutCallback callback)](#oh_arkui_nodekeyboardshortcut_register) | Registers a keyboard shortcut for a component. |
+| [ArkUI_ErrorCode OH_ArkUI_NodeKeyboardShortcut_Unregister(ArkUI_NodeHandle node, const OH_ArkUI_KeyboardShortcutKey* key, uint32_t modifierKeys)](#oh_arkui_nodekeyboardshortcut_unregister) | Unregisters the keyboard shortcut of a component. |
+| [typedef void (*OH_ArkUI_ApplicationShortcutCallback)(const OH_ArkUI_ApplicationShortcutCallbackInfo* info, void* userData)](#oh_arkui_applicationshortcutcallback) | Defines the callback invoked when an application-level shortcut is triggered. |
 | [ArkUI_ErrorCode OH_ArkUI_ApplicationShortcut_Register(const OH_ArkUI_KeyboardShortcutKey* key, uint32_t modifierKeys, void* userData, OH_ArkUI_ApplicationShortcutCallback callback, int32_t* registrationId)](#oh_arkui_applicationshortcut_register) | Registers an application-level shortcut key. |
 | [ArkUI_ErrorCode OH_ArkUI_ApplicationShortcut_Unregister(int32_t registrationId)](#oh_arkui_applicationshortcut_unregister) | Unregisters an application-level shortcut key. |
 | [ArkUI_ContextHandle OH_ArkUI_ApplicationShortcutCallbackInfo_GetUIContext(const OH_ArkUI_ApplicationShortcutCallbackInfo* info)](#oh_arkui_applicationshortcutcallbackinfo_getuicontext) | Obtains the UI context handle corresponding to the UI instance that triggers the shortcut. |
@@ -355,6 +362,51 @@ Enumerates the modifier keys supported by keyboard shortcuts. The value is a bit
 | OH_ARKUI_KEYBOARD_SHORTCUT_MODIFIER_SHIFT = 2 | Shift key. |
 | OH_ARKUI_KEYBOARD_SHORTCUT_MODIFIER_ALT = 4 | Alt key. |
 
+### OH_ArkUI_KeyboardShortcutFunctionKey
+
+```c
+enum OH_ArkUI_KeyboardShortcutFunctionKey
+```
+
+**Description**
+
+Enumerates the function keys supported by keyboard shortcuts.
+
+**Since**: 26.1.0
+
+| Value | Description |
+| -- | -- |
+| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_ESC = 0 | Esc key. |
+| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F1 = 1 | F1 key. |
+| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F2 = 2 | F2 key. |
+| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F3 = 3 | F3 key. |
+| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F4 = 4 | F4 key. |
+| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F5 = 5 | F5 key. |
+| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F6 = 6 | F6 key. |
+| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F7 = 7 | F7 key. |
+| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F8 = 8 | F8 key. |
+| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F9 = 9 | F9 key. |
+| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F10 = 10 | F10 key. |
+| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F11 = 11 | F11 key. |
+| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F12 = 12 | F12 key. |
+| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_TAB = 13 | Tab key |
+| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_DPAD_UP = 14 | Upward arrow key. |
+| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_DPAD_DOWN = 15 | Downward arrow key. |
+| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_DPAD_LEFT = 16 | Leftward arrow key. |
+| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_DPAD_RIGHT = 17 | Rightward arrow key. |
+| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_CAPS_LOCK = 18 | CapsLock key. |
+| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_SCROLL_LOCK = 19 | ScrollLock key. |
+| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_PAUSE_BREAK = 20 | Pause/Break key. |
+| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_NUM_LOCK = 21 | NumLock key. |
+| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_INSERT = 22 | Insert key. |
+| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_DELETE = 23 | Delete key. |
+| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_HOME = 24 | Home key. |
+| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_END = 25 | End key. |
+| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_PAGE_UP = 26 | Page Up key. |
+| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_PAGE_DOWN = 27 | Page Down key. |
+| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_ENTER = 28 | Enter key. |
+| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_BACKSPACE = 29 | Backspace key. |
+
 ### OH_ArkUI_KeyboardShortcutKeyType
 
 ```c
@@ -370,6 +422,7 @@ Enumerates the key types supported by keyboard shortcuts.
 | Value | Description |
 | -- | -- |
 | OH_ARKUI_KEYBOARD_SHORTCUT_KEY_TYPE_CHARACTER = 0 | Character key. |
+| OH_ARKUI_KEYBOARD_SHORTCUT_KEY_TYPE_FUNCTION_KEY = 1 | Function key |
 
 ## Function Description
 
@@ -1184,6 +1237,121 @@ Obtains the character value of a character key.
 | Type | Description |
 | -- | -- |
 | char | Character value. **'\0'** is returned when **key** is **nullptr**. |
+
+### OH_ArkUI_KeyboardShortcutKey_SetFunctionKey()
+
+```c
+void OH_ArkUI_KeyboardShortcutKey_SetFunctionKey(OH_ArkUI_KeyboardShortcutKey* key, OH_ArkUI_KeyboardShortcutFunctionKey functionKey)
+```
+
+**Description**
+
+Sets the function key for the keyboard shortcut. Before calling this API, set the key type to **OH_ARKUI_KEYBOARD_SHORTCUT_KEY_TYPE_FUNCTION_KEY** through [OH_ArkUI_KeyboardShortcutKey_SetType()](#oh_arkui_keyboardshortcutkey_settype).
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)* key | [Input parameter] Pointer to the key object. |
+| [OH_ArkUI_KeyboardShortcutFunctionKey](#oh_arkui_keyboardshortcutfunctionkey) functionKey | [Input parameter] Function key. |
+
+### OH_ArkUI_KeyboardShortcutKey_GetFunctionKey()
+
+```c
+OH_ArkUI_KeyboardShortcutFunctionKey OH_ArkUI_KeyboardShortcutKey_GetFunctionKey(const OH_ArkUI_KeyboardShortcutKey* key)
+```
+
+**Description**
+
+Obtains the function key of the keyboard shortcut.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| const [OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)* key | [Input parameter] Pointer to the key object. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [OH_ArkUI_KeyboardShortcutFunctionKey](#oh_arkui_keyboardshortcutfunctionkey) | Function key. Returns **OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_ESC** when **key** is **nullptr**. |
+
+### OH_ArkUI_KeyboardShortcutCallback
+
+```c
+typedef void (*OH_ArkUI_KeyboardShortcutCallback)(void* userData)
+```
+
+**Description**
+
+Defines the callback invoked when a component-level shortcut is triggered.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| void* userData | [Input parameter] Pointer to the user-defined data passed in when [OH_ArkUI_NodeKeyboardShortcut_Register()](#oh_arkui_nodekeyboardshortcut_register) is called. |
+
+### OH_ArkUI_NodeKeyboardShortcut_Register()
+
+```c
+ArkUI_ErrorCode OH_ArkUI_NodeKeyboardShortcut_Register(ArkUI_NodeHandle node, const OH_ArkUI_KeyboardShortcutKey* key, uint32_t modifierKeys, void* userData, OH_ArkUI_KeyboardShortcutCallback callback)
+```
+
+**Description**
+
+Registers a keyboard shortcut for a component. If the same shortcut key is registered repeatedly for the same component, the last registration takes effect. A component-level shortcut takes precedence over the same application-level shortcut when triggered.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) node | [Input parameter] Target component node. |
+| const [OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)* key | [Input parameter] Pointer to the key object created by [OH_ArkUI_KeyboardShortcutKey_Create()](#oh_arkui_keyboardshortcutkey_create). It must not be null. For a character key, set a single character that can be entered through the keyboard by calling [OH_ArkUI_KeyboardShortcutKey_SetCharacter()](#oh_arkui_keyboardshortcutkey_setcharacter). |
+| uint32_t modifierKeys | [Input parameter] Bit mask of modifier keys, which can be a bitwise OR combination of the values in [OH_ArkUI_KeyboardShortcutModifierKey](#oh_arkui_keyboardshortcutmodifierkey). A character key requires at least one modifier key. For a function key, **OH_ARKUI_KEYBOARD_SHORTCUT_MODIFIER_NONE** can be used to indicate that no modifier key is used. If an undefined bit is set, **ARKUI_ERROR_CODE_PARAM_INVALID** is returned. |
+| void* userData | [Input parameter] Pointer to the user-defined data passed to the callback function. It can be **nullptr**. This data is not copied and must remain valid until the shortcut is unregistered. |
+| [OH_ArkUI_KeyboardShortcutCallback](#oh_arkui_keyboardshortcutcallback) callback | [Input parameter] Callback invoked when the shortcut is triggered. If it is **nullptr**, the click event of the component is triggered. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br>        Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>        Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if a parameter is invalid. |
+
+### OH_ArkUI_NodeKeyboardShortcut_Unregister()
+
+```c
+ArkUI_ErrorCode OH_ArkUI_NodeKeyboardShortcut_Unregister(ArkUI_NodeHandle node, const OH_ArkUI_KeyboardShortcutKey* key, uint32_t modifierKeys)
+```
+
+**Description**
+
+Unregisters the keyboard shortcut of a component. If no matching shortcut is registered, success is still returned.
+
+**Since**: 26.1.0
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md) node | [Input parameter] Target component node. |
+| const [OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)* key | [Input parameter] Pointer to the key object used during registration. It must not be null. |
+| uint32_t modifierKeys | [Input parameter] Bit mask of the modifier keys used during registration. If a bit not defined in [OH_ArkUI_KeyboardShortcutModifierKey](#oh_arkui_keyboardshortcutmodifierkey) is set, **ARKUI_ERROR_CODE_PARAM_INVALID** is returned. |
+
+**Return value**
+
+| Type | Description |
+| -- | -- |
+| [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | Result code.<br>        Returns [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if the operation is successful.<br>        Returns [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) if a parameter is invalid. |
 
 ### OH_ArkUI_ApplicationShortcut_Register()
 

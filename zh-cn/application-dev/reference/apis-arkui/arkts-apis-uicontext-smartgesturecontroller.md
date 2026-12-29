@@ -6,7 +6,7 @@
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
 
-提供智慧手势使能、监听、选中态控制，以及动态决策智慧手势行为的能力，适用于应用接入智慧手势、监听系统默认手势处理意图并自定义手势响应行为的场景，可帮助应用灵活控制智慧手势交互流程。
+提供智慧手势启用、监听、选中态控制，以及动态决策智慧手势行为的能力，适用于应用接入智慧手势、监听系统默认手势处理意图并自定义手势响应行为的场景，可帮助应用灵活控制智慧手势交互流程。
 
 > **说明：**
 >
@@ -23,7 +23,7 @@ enableSmartTapAndSlideGestures(enabled: boolean): void
 > **说明：**
 >
 > - 该接口仅影响智慧手势的敲一敲和划一划手势，不影响翻腕手势。
-> - 关闭后，组件侧[smartGestureShortcut](arkui-ts/ts-universal-attributes-smart-gesture-shortcut.md#smartgestureshortcut)配置仍会保留，但不会响应智慧手势的敲一敲和划一划手势。
+> - 关闭后，组件侧[smartGestureShortcut()](arkui-ts/ts-universal-attributes-smart-gesture-shortcut.md#smartgestureshortcut)配置仍会保留，但不会响应智慧手势的敲一敲和划一划手势。
 > - 该接口不支持在子窗场景下使用。
 
 **起始版本：** 26.0.0
@@ -312,12 +312,12 @@ struct SmartGestureControllerExample {
 
 requestSelected(id: string): void
 
-请求将指定组件设置为当前智慧手势选中节点。成功选中后会显示选中提示框，选中框样式根据设备有所不同。
+请求将指定组件设置为当前智慧手势选中节点。成功选中后会显示选中框，其样式根据设备有所不同。
 
 > **说明：**
 >
-> - 仅当目标组件满足以下全部条件时，请求才会生效：组件可以响应智慧手势，组件在屏幕内可见，且组件绑定了[onClick](./arkui-ts/ts-universal-events-click.md#onclick)或绑定了单击手势[TapGesture](./arkui-ts/ts-basic-gestures-tapgesture.md#接口)。
-> - 组件能否响应智慧手势由[smartGestureShortcut](arkui-ts/ts-universal-attributes-smart-gesture-shortcut.md#smartgestureshortcut)中的enabled决定；组件能否被智慧手势选中由其中的selectable决定。
+> - 仅当目标组件满足以下全部条件时，请求才会生效：组件可以响应智慧手势，组件在屏幕内可见，且组件绑定了[onClick()](./arkui-ts/ts-universal-events-click.md#onclick)或绑定了单击手势[TapGesture()](./arkui-ts/ts-basic-gestures-tapgesture.md#接口)。
+> - 组件能否响应智慧手势由[smartGestureShortcut()](arkui-ts/ts-universal-attributes-smart-gesture-shortcut.md#smartgestureshortcut)中的enabled决定；组件能否被智慧手势选中由其中的selectable决定。
 
 **起始版本：** 26.0.0
 
@@ -331,7 +331,7 @@ requestSelected(id: string): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ---- | ---- | ---- | ---- |
-| id | string | 是 | 组件的[id](./arkui-ts/ts-universal-attributes-component-id.md#id)，该id对应的目标组件需满足：可以响应智慧手势、在屏幕内可见，且组件绑定了[onClick](./arkui-ts/ts-universal-events-click.md#onclick)或绑定了单击手势[TapGesture](./arkui-ts/ts-basic-gestures-tapgesture.md#接口)。 |
+| id | string | 是 | 组件的[id](./arkui-ts/ts-universal-attributes-component-id.md#id)，该id对应的目标组件需满足：可以响应智慧手势、在屏幕内可见，且组件绑定了[onClick()](./arkui-ts/ts-universal-events-click.md#onclick)或绑定了单击手势[TapGesture()](./arkui-ts/ts-basic-gestures-tapgesture.md#接口)。 |
 
 **示例：**
 
@@ -455,7 +455,7 @@ struct SmartGestureControllerExample {
 
 ### 示例1（启用智慧手势并自定义动作处理）
 
-以下示例通过[enableSmartTapAndSlideGestures](#enablesmarttapandslidegestures)接口启用、关闭智慧手势，通过[registerMonitor](#registermonitor)、[unregisterMonitor](#unregistermonitor)、[clearMonitors](#clearmonitors)接口注册、注销或清空监听回调实现自定义动作处理，以及通过[requestSelected](#requestselected)选中组件。
+以下示例通过[enableSmartTapAndSlideGestures()](#enablesmarttapandslidegestures)接口启用、关闭智慧手势，通过[registerMonitor()](#registermonitor)、[unregisterMonitor()](#unregistermonitor)、[clearMonitors()](#clearmonitors)接口注册、注销或清空监听回调实现自定义动作处理，以及通过[requestSelected()](#requestselected)选中组件。
 
 从API版本26.0.0开始，新增enableSmartTapAndSlideGestures、registerMonitor、unregisterMonitor、clearMonitors、requestSelected、clearSelected。
 

@@ -6,7 +6,7 @@
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
 
-[ArkUI](arkui-overview.md)开发框架在[NDK](../napi/ndk-development-overview.md)接口中提供了Text组件，用于显示文本内容。Text组件支持丰富的样式设置，包括字体、颜色、对齐方式、文字效果等，还支持多种子组件，如[Span](#添加span)、[ImageSpan](#添加imagespan)、[StyledString](./ndk-styled-string.md)等，用于实现复杂的文本显示效果。
+[ArkUI](arkui-overview.md)开发框架在[NDK](../napi/ndk-development-overview.md)接口中提供了Text组件，用于显示文本内容。Text组件支持丰富的样式设置，包括字体、颜色、对齐方式、文字效果等，还支持添加[Span](#添加span)、[ImageSpan](#添加imagespan)子组件实现图文混排，以及通过[StyledString](./ndk-styled-string.md)设置带有多种样式的属性字符串，用于实现复杂的文本显示效果。
 
 > **说明：**
 >
@@ -302,6 +302,8 @@ Text组件支持添加多种子组件，实现图文混排等复杂效果。
 
 通过[addChild](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativenodeapi-1.md#addchild)在Text中添加文本子组件，用于展示行内文本。Span组件需嵌入在Text组件中才能显示，单独使用时不会显示任何内容。
 
+通过[NODE_SPAN_TEXT_BACKGROUND_STYLE](../reference/apis-arkui/capi-native-node-h-nodeattributetype-text.md#node_span_text_background_style)属性可设置Span的背景样式，包括背景颜色、圆角半径。从API版本26.1.0开始，还支持设置边框宽度和边框颜色。
+
 <!-- @[text_add_span](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/native_node_sample/entry/src/main/cpp/TextMaker.cpp) -->
 
 ``` C++
@@ -317,9 +319,11 @@ if (span != nullptr) {
         {.f32 = 5.0f},       // 左上角半径
         {.f32 = 5.0f},       // 右上角半径
         {.f32 = 5.0f},       // 左下角半径
-        {.f32 = 5.0f}        // 右下角半径
+        {.f32 = 5.0f},       // 右下角半径
+        {.f32 = 2.0f},       // 边框宽度
+        {.u32 = COLOR_RED}   // 边框颜色
     };
-    ArkUI_AttributeItem spanBackgroundItem = {.value = spanBackground, .size = VALUE_5};
+    ArkUI_AttributeItem spanBackgroundItem = {.value = spanBackground, .size = VALUE_7};
     Manager::nodeAPI_->setAttribute(span, NODE_SPAN_TEXT_BACKGROUND_STYLE, &spanBackgroundItem);
 
     // 文本基线的偏移量属性
@@ -329,7 +333,7 @@ if (span != nullptr) {
     // 设置字体粗细
     ArkUI_NumberValue fontWeight = {.i32 = ARKUI_FONT_WEIGHT_W500};
     ArkUI_AttributeItem fontWeightItem = {&fontWeight, VALUE_1};
-    Manager::nodeAPI_->setAttribute(span, NODE_IMMUTABLE_FONT_WEIGHT, &fontWeightItem);
+    Manager::nodeAPI_->setAttribute(span, NODE_FONT_WEIGHT, &fontWeightItem);
     ArkUI_NumberValue fontWeight1 = {.i32 = ARKUI_FONT_WEIGHT_W500};
     ArkUI_AttributeItem fontWeight1Item = {&fontWeight1, VALUE_1};
     Manager::nodeAPI_->setAttribute(text, NODE_IMMUTABLE_FONT_WEIGHT, &fontWeight1Item);
@@ -343,6 +347,8 @@ Manager::nodeAPI_->addChild(text, span);
 ### 添加ImageSpan
 
 通过[addChild](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativenodeapi-1.md#addchild)在文本中添加图片子组件。
+
+通过[NODE_IMAGE_SPAN_RESIZABLE](../reference/apis-arkui/capi-native-node-h-nodeattributetype-text.md#node_image_span_resizable)属性可设置ImageSpan的图像拉伸区域，支持两种方式：slice模式通过设置四边边缘宽度（left、top、right、bottom）进行拉伸；lattice模式通过[OH_Drawing_Lattice](../reference/apis-arkgraphics2d/capi-drawing-oh-drawing-lattice.md)栅格对象进行拉伸。同一节点同时设置时优先使用lattice。该属性从API版本26.0.1开始支持。
 
 <!-- @[text_add_imagespan](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/native_node_sample/entry/src/main/cpp/TextMaker.cpp) -->
 
@@ -372,7 +378,33 @@ void setText6(ArkUI_NodeHandle &text6)
     ArkUI_NumberValue baselineOffset = {.f32 = VALUE_10};
     ArkUI_AttributeItem baselineOffsetItem = {&baselineOffset, VALUE_1};
     Manager::nodeAPI_->setAttribute(imageSpan, NODE_IMAGE_SPAN_BASELINE_OFFSET, &baselineOffsetItem);
+    // 使用slice设置ImageSpan的四边拉伸区域，顺序为left、top、right、bottom。
+    ArkUI_NumberValue resizableSlice[] = {
+        {.f32 = 10.0f}, {.f32 = 10.0f}, {.f32 = 10.0f}, {.f32 = 10.0f}};
+    ArkUI_AttributeItem resizableSliceItem = {.value = resizableSlice, .size = VALUE_4};
+    Manager::nodeAPI_->setAttribute(imageSpan, NODE_IMAGE_SPAN_RESIZABLE, &resizableSliceItem);
     Manager::nodeAPI_->addChild(text6, imageSpan);
+
+    // lattice与slice分别设置在不同的ImageSpan上；同一节点同时设置时优先使用lattice。
+    ArkUI_NodeHandle latticeImageSpan = Manager::nodeAPI_->createNode(ARKUI_NODE_IMAGE_SPAN);
+    Manager::nodeAPI_->setAttribute(latticeImageSpan, NODE_WIDTH, &width);
+    Manager::nodeAPI_->setAttribute(latticeImageSpan, NODE_HEIGHT, &height);
+    Manager::nodeAPI_->setAttribute(latticeImageSpan, NODE_IMAGE_SPAN_SRC, &spanUrl);
+    const int32_t xDivs[] = {20, 30};
+    const int32_t yDivs[] = {30, 60};
+    constexpr uint32_t xCount = sizeof(xDivs) / sizeof(xDivs[0]);
+    constexpr uint32_t yCount = sizeof(yDivs) / sizeof(yDivs[0]);
+    OH_Drawing_Rect* bounds = OH_Drawing_RectCreate(0, 0, 100, 100);
+    OH_Drawing_Lattice* resizableLattice = nullptr;
+    OH_Drawing_ErrorCode errorCode = OH_Drawing_LatticeCreate(
+        xDivs, yDivs, xCount, yCount, bounds, nullptr, 0, nullptr, 0, &resizableLattice);
+    OH_Drawing_RectDestroy(bounds);
+    if (errorCode == OH_DRAWING_SUCCESS) {
+        ArkUI_AttributeItem resizableLatticeItem = {.object = resizableLattice};
+        Manager::nodeAPI_->setAttribute(
+            latticeImageSpan, NODE_IMAGE_SPAN_RESIZABLE, &resizableLatticeItem);
+    }
+    Manager::nodeAPI_->addChild(text6, latticeImageSpan);
 }
 ```
 
@@ -402,7 +434,7 @@ ArkUI_ColorStop *colorStopPtr = &colorStop;
 
 // 设置线性渐变
 ArkUI_NumberValue linearGradient[] = {
-    {.f32 = FLOAT_50}, {.f32 = FLOAT_50}, {.f32 = FLOAT_50}};
+    {.f32 = FLOAT_50}, {.i32 = VALUE_50}, {.i32 = VALUE_50}};
 ArkUI_AttributeItem linearGradientItem = {
     linearGradient, sizeof(linearGradient) / sizeof(ArkUI_NumberValue)};
 linearGradientItem.object = reinterpret_cast<void *>(colorStopPtr);

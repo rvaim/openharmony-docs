@@ -29,8 +29,8 @@
 
 ### 核心函数类型
 
-- **[verifyAuthToken](#useraccessctrlverifyauthtoken)**：userAccessCtrl模块的核心验证函数，用于验证认证令牌并返回解析后的认证信息。
-- **[redeemScheduledAuthToken()](#useraccessctrlredeemscheduledauthtoken)**：兑换定时认证令牌，获取实时认证令牌。
+- **[verifyAuthToken()](#useraccessctrlverifyauthtoken)**：userAccessCtrl模块的核心验证函数，用于验证认证令牌并返回解析后的认证信息。
+- **[redeemScheduledAuthToken()](#useraccessctrlredeemscheduledauthtoken)**：使用定时认证令牌兑换实时认证令牌。
 
 ### 核心接口类型
 
@@ -42,6 +42,7 @@
 
 使用userAccessCtrl模块的典型流程如下：
 
+<!--no-check-->
 ```ts
 // 以下为阐述调用逻辑的伪代码，仅提供步骤说明，不提供详细的可执行代码。
 // 1. 获取待验证的认证令牌（通常从其他认证流程获得）。
@@ -100,16 +101,16 @@ import { userAccessCtrl } from '@kit.UserAuthenticationKit';
 | secureUid | bigint    | 否  | 是  | 安全用户ID。系统内部用于标识用户的安全标识，仅在特定认证场景下返回。|
 | enrolledId | bigint   | 否  | 是  | 凭据注册ID。enrolledState中credentialDigest的原始值，反映了凭据的变更情况。|
 | credentialId | bigint | 否  | 是  | 凭据ID。表示本次认证匹配成功的凭据标识，用于关联具体的认证凭据。|
-| schedules | [userAuth.TokenRedemptionSchedule](js-apis-useriam-userauth-sys.md#tokenredemptionschedule)[] | 否  | 是  | 定时认证令牌声明的兑换计划。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。|
+| schedules | [userAuth.RedemptionSchedule](js-apis-useriam-userauth-sys.md#redemptionschedule)[] | 否  | 是  | 定时认证令牌声明的兑换计划列表。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。|
 
 
 ## userAccessCtrl.verifyAuthToken
 
 verifyAuthToken(authToken: Uint8Array, allowableDuration: number): Promise\<AuthToken>
 
-验证认证令牌。该接口用于校验AuthToken的有效性，包括完整性校验和时效性校验，校验通过后返回解析后的AuthToken详细信息。使用Promise异步回调。
+校验认证令牌的完整性和时效性。使用Promise异步回调。
 
-完整性校验通过验证AuthToken的数字签名确保令牌未被篡改；时效性校验通过比对AuthToken的签发时间与当前时间，并结合allowableDuration参数判断令牌是否在有效期内。
+系统通过验证数字签名检查令牌是否被篡改，并根据allowableDuration判断自令牌签发以来经过的时长是否超出限制。对于定时认证令牌，系统用校验时的墙钟时间减去签发时的墙钟时间，得到自签发以来经过的时长。仅更改设备时区不会影响该时长，但调整系统时间会改变计算出的时长。对于实时认证令牌，系统从签发时刻起使用单调时钟计时。调整系统时间不会影响该时长。
 
 **需要权限：** ohos.permission.USE_USER_ACCESS_MANAGER
 
@@ -122,7 +123,7 @@ verifyAuthToken(authToken: Uint8Array, allowableDuration: number): Promise\<Auth
 | 参数名     | 类型                        | 必填 | 说明       |
 | ---------- | --------------------------- | ---- | ---------- |
 | authToken | Uint8Array | 是   | 待验证的认证令牌。最大长度为1024字节，由用户认证通过后返回。令牌中包含用户身份认证的凭证信息，用于后续的安全操作验证。 |
-| allowableDuration  | number  | 是   | 允许的认证有效时长。从AuthToken签发起允许使用的最大时间间隔，单位为毫秒。值需大于0且小于等于86400000（24小时）。用于校验令牌的时效性，防止过期令牌被使用。 |
+| allowableDuration  | number  | 是   | 令牌签发至校验之间允许的最大时长，单位为毫秒。有效值为-1或1至86400000（24小时）之间的整数（含两端）。设为-1时，本次校验不受最大时长限制。 |
 
 **返回值：**
 
@@ -218,13 +219,9 @@ try {
 
 redeemScheduledAuthToken(challenge: Uint8Array, scheduledAuthToken: Uint8Array): Promise&lt;Uint8Array>
 
-兑换定时认证令牌，获取实时认证令牌。使用Promise异步回调。
+使用定时认证令牌兑换实时认证令牌。使用Promise异步回调。
 
-仅当定时认证令牌的完整性校验通过、当前时间处于兑换窗口内、且令牌绑定的凭据仍然有效时，兑换才会成功。
-
-兑换得到的认证令牌有效期由系统策略决定，且不超过定时认证令牌的schedule.validEndTime。在一个兑换窗口内可以多次调用本接口，每次兑换返回的令牌有不同的签发时间，独立生效。
-
-兑换得到的令牌可通过[verifyAuthToken()](#useraccessctrlverifyauthtoken)验证。
+仅当定时认证令牌通过完整性校验、当前时间处于任一兑换窗口内且令牌绑定的凭据仍然有效时，兑换才会成功。同一窗口内可多次兑换，每次兑换成功时均签发一个新的实时认证令牌。后续通过[verifyAuthToken()](#useraccessctrlverifyauthtoken)校验该令牌时，签发时刻按兑换时刻计算，经过时长与校验时传入的allowableDuration比较。兑换窗口关闭或兑换计划结束不影响已签发实时认证令牌的校验。
 
 **起始版本：** 26.1.0
 
@@ -241,13 +238,13 @@ redeemScheduledAuthToken(challenge: Uint8Array, scheduledAuthToken: Uint8Array):
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
 | challenge | Uint8Array | 是 | 绑定到兑换所得令牌的挑战值。取值不能为空，且不超过32字节。 |
-| scheduledAuthToken | Uint8Array | 是 | 待兑换的定时认证令牌。最大长度为1024字节，由用户认证通过后返回。令牌中包含用户身份认证的凭证信息，用于后续的安全操作验证。 |
+| scheduledAuthToken | Uint8Array | 是 | 待兑换的定时认证令牌。最大长度为1024字节，由用户认证通过后返回。令牌中包含用户身份认证的凭据信息，用于后续的安全操作验证。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | ---- | ---- |
-| Promise&lt;Uint8Array> | Promise对象，返回兑换得到的认证令牌，可传入[verifyAuthToken()](#useraccessctrlverifyauthtoken)进行验证。 |
+| Promise&lt;Uint8Array> | Promise对象，返回兑换得到的认证令牌。 |
 
 **错误码：**
 
@@ -261,7 +258,7 @@ redeemScheduledAuthToken(challenge: Uint8Array, scheduledAuthToken: Uint8Array):
 | 12500008 | The parameter is out of range. |
 | 12500015 | AuthToken integrity check failed. |
 | 12500016 | AuthToken has expired. |
-| 12500018 | Current time is not within any schedule window. |
+| 12500018 | The current time is outside all redemption windows. |
 | 12500019 | The credential bound to the token is deleted. |
 | 12500020 | The caller of the redemption is different from the caller that performed the token authentication. |
 

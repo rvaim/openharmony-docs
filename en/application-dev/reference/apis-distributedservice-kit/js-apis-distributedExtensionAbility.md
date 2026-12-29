@@ -4,7 +4,7 @@
 <!--Owner: @hobbycao-->
 <!--Designer: @gsxiaowen-->
 <!--Tester: @hanjiawei-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=a7527b1bdb02bfea835e9bc50c20bb3d2f59d798 translatedAt=2026-11-03T11:01:45.362Z pushedAt=2026-11-03T12:12:08.926Z nl=1 -->
 
 The DistributedExtensionAbility module provides the base class of extension abilities for multi-device restricted collaboration scenarios (for example, dedicated communication services between wearables and phones).

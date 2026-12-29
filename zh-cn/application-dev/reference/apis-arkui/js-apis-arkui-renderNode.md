@@ -1911,7 +1911,7 @@ get shadowRadius(): number
 
 | 类型   | 说明                                      |
 | ------ | ----------------------------------------- |
-| number | 当前RenderNode的阴影模糊半径，默认值为0。<br> 取值范围：[0, +∞)。 |
+| number | 当前RenderNode的阴影模糊半径，单位为vp，默认值为0。<br> 取值范围：[0, +∞)。 |
 
 **示例：**
 
@@ -2157,7 +2157,7 @@ export const nativeOnDraw: (id: number, context: DrawContext, width: number, hei
 
 invalidate(): void
 
-该方法会触发RenderNode的重新渲染，重新渲染时会调用[draw](#draw)方法。若开发者继承了RenderNode并实现了draw方法，调用invalidate()后将重新执行draw方法中的绘制逻辑。
+该方法会触发RenderNode的重新渲染，重新渲染时会调用[draw()](#draw)方法。若开发者继承了RenderNode并实现了draw方法，调用invalidate()后将重新执行draw方法中的绘制逻辑。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -2741,7 +2741,7 @@ struct Index {
 
 dispose(): void
 
-立即释放当前RenderNode。调用此方法后，RenderNode将解除与后端实体节点的引用关系，再次调用该节点的接口可能会出现crash或返回默认值。可通过[isDisposed](#isdisposed20)接口查询节点是否已释放。
+立即释放当前RenderNode。调用此方法后，RenderNode将解除与后端实体节点的引用关系，再次调用该节点的接口可能会出现crash或返回默认值。可通过[isDisposed()](#isdisposed20)接口查询节点是否已释放。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 

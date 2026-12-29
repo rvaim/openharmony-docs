@@ -21,9 +21,9 @@ List和[LinkedList](js-apis-linkedlist.md)相比，LinkedList是双向链表，�
 
 > **说明：**
 >
-> 本模块首批接口从API version 8开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
+> - 本模块首批接口从API version 8开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 >
-> 容器类使用静态语言实现，限制了存储位置和属性，不支持自定义属性和方法。
+> - 容器类使用静态语言实现，限制了存储位置和属性，不支持自定义属性和方法。
 
 
 ## 导入模块
@@ -106,22 +106,22 @@ add(element: T): boolean
 ```ts
 // 创建支持多种类型元素的List实例
 let list = new List<string | number | boolean | object>();
-let result1 = list.add("a");
-console.info("result = ", result1); // result =  true
-let result2 = list.add(1);
-console.info("result = ", result2); // result =  true
+let addStringResult = list.add("a");
+console.info("add string result:", addStringResult);  // true
+let addNumberResult = list.add(1);
+console.info("add number result:", addNumberResult);  // true
 let numArray = [1, 2, 3];
-let result3 = list.add(numArray);
-console.info("result = ", result3); // result =  true
+let addArrayResult = list.add(numArray);
+console.info("add array result:", addArrayResult);  // true
 class PersonInfo {
   name: string = "";
   age: string = "";
 }
 let personInfo: PersonInfo = {name : "Dylan", age : "13"};
-let result4 = list.add(personInfo);
-console.info("result = ", result4); // result =  true
-let result5 = list.add(false);
-console.info("result = ", result5); // result =  true
+let addObjectResult = list.add(personInfo);
+console.info("add object result:", addObjectResult);  // true
+let addBooleanResult = list.add(false);
+console.info("add boolean result:", addBooleanResult);  // true
 ```
 
 ### insert

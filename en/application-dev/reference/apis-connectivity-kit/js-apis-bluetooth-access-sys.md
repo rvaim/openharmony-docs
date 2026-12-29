@@ -6,7 +6,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=90e08fc8bb940789fc5019b4b1d65f1578078e07 translatedAt=2026-09-15T02:16:39.813Z pushedAt=2026-09-16T11:14:38.449Z -->
+<!-- md-trans-meta sourceCommit=32e1512fa7b489acc3f40d9e1781289937a6e770 translatedAt=2026-12-15T01:22:24.671Z pushedAt=2026-12-18T02:00:27.813Z nl=1 -->
 
 The **access** module provides APIs for enabling and disabling Bluetooth, as well as obtaining the Bluetooth status. It can be used to control the Bluetooth status, query Bluetooth connection information, and perform system-level Bluetooth configuration management.
 
@@ -279,3 +279,4 @@ Enumerates the dialog types.
 | Name                   | Value | Description                |
 | --------------------- | ---- | ------------------ |
 | BLUETOOTH_SWITCH      | 0    | Bluetooth switch dialog.         |
+| BLUETOOTH_UNPAIR      | 1    | Bluetooth unpairing dialog box.<br>**Since:** 26.1.0 |

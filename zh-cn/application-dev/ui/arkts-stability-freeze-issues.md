@@ -38,7 +38,7 @@
 相关接口详见[syncLoad](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md#syncload8)。
 
 
-## 在UI主线程执行耗时任务
+## 主线程执行耗时任务导致非主线程同步等待
 
 **问题现象**
 

@@ -12,7 +12,7 @@ status: active
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 应用在处理大尺寸图片时，直接解码整张图片可能导致内存占用过高和解码耗时较长。通过区域解码和下采样解码功能，可以有效优化这一场景：
 
@@ -49,7 +49,7 @@ status: active
        OH_DecodingOptions *ops = nullptr;
        OH_DecodingOptions_Create(&ops);
        
-       // 设置裁剪区域参数，使用SetCropRegion实现区域解码。
+       // 设置裁剪区域参数，使用OH_DecodingOptions_SetCropRegion实现区域解码。
        Image_Region region = {
            .x = 0,
            .y = 0,

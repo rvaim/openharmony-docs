@@ -5,7 +5,7 @@
 <!--Designer: @htt1997-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=4b1c0990e7305766fe10024f567b18e463a94205 translatedAt=2026-09-04T02:42:07.387Z pushedAt=2026-09-09T09:11:03.632Z -->
+<!-- md-trans-meta sourceCommit=41a9dd3a6b60c25fa7d467f06465b564199b891b translatedAt=2026-12-15T12:33:17.638Z pushedAt=2026-12-16T07:52:36.436Z nl=1 -->
 
 ## Overview
 
@@ -58,6 +58,10 @@ Creates an **OH_Data_VBuckets** instance.
 | Type                                        | Description                                                        |
 | -------------------------------------------- | ------------------------------------------------------------ |
 | [OH_Data_VBuckets](capi-rdb-oh-data-vbuckets.md) * | Pointer to the [OH_Data_VBuckets](capi-rdb-oh-data-vbuckets.md) instance if the operation is successful; **nullptr** otherwise.<br>After use, you must call [OH_VBuckets_Destroy](capi-oh-data-values-buckets-h.md#oh_vbuckets_destroy) to release the memory. |
+
+**See also**
+
+[OH_VBuckets_Destroy](capi-oh-data-values-buckets-h.md#oh_vbuckets_destroy)
 
 ### OH_VBuckets_Destroy()
 

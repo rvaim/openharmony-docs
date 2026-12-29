@@ -4,7 +4,7 @@
 <!--Owner: @codexu62-->
 <!--Designer: @yuxiaoyang-->
 <!--Tester: @zhaodengqi-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=90eae0e1dd0d2aef1aeb47289475ddd733345d62 translatedAt=2026-11-03T05:59:47.241Z pushedAt=2026-11-03T12:08:25.580Z nl=1 -->
 
 This module provides metadata binding capabilities for embedding metadata into images and parsing metadata from images to implement information transfer. It is applicable to scenarios where metadata needs to be stored in and transferred through images, such as anti-counterfeiting and copyright protection, providing developers with flexible information embedding and parsing mechanisms.

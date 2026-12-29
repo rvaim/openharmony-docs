@@ -1083,7 +1083,7 @@ Creates a path for a cubic Bezier curve.
 
 quadraticCurveTo(cpx: number, cpy: number, x: number, y: number): void
 
-Create a path for a quadratic Bezier curve.
+Creates a path for a quadratic Bezier curve.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 

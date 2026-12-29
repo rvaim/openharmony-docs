@@ -4,7 +4,7 @@
 <!--Owner: @yixiaoff-->
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=694c2ca48c87ffbb6adbbdfd52a1c1fe6685082a translatedAt=2026-12-09T07:32:30.698Z pushedAt=2026-12-09T08:15:33.850Z nl=1 -->
 
 The MediaAssetManager class is used for manipulating the read and write operations of media assets.
@@ -458,7 +458,7 @@ async function example(context: Context) {
 
 static loadSingleFileMovingPhoto(singleFileMovingPhotoUri: string): MovingPhoto
 
-Loads a single-file moving photo and converts it into a [MovingPhoto](arkts-apis-photoAccessHelper-MovingPhoto.md) object. A single-file moving photo is a moving photo that encapsulates the image and video in the same file, making it easier to transfer, back up, and share. For details about the development guide, see [Using Single-File Moving Photos].
+Loads a single-file moving photo and converts it into a [MovingPhoto](arkts-apis-photoAccessHelper-MovingPhoto.md) object. A single-file moving photo is a moving photo that encapsulates the image and video in the same file, making it easier to transfer, back up, and share. For details about the development guide, see [Using Single-File Moving Photos](../../media/medialibrary/photoAccessHelper-singlefile-movingphoto.md).
 
 **Since:** 26.1.0
 

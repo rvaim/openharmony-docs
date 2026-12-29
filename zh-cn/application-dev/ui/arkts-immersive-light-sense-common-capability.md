@@ -6,11 +6,16 @@
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
 
-本文介绍如何按场景定制沉浸式系统材质的视效，包括设置沉浸式系统材质反色、为沉浸式系统材质赋色、设置沉浸式系统材质交互效果以及设置沉浸式系统材质阴影效果。
+从API版本26.0.0开始，支持按场景定制沉浸式系统材质的视效，包括设置沉浸式系统材质反色、为沉浸式系统材质赋色、设置沉浸式系统材质交互效果、设置沉浸式系统材质阴影效果以及设置沉浸式系统材质深浅色模式。
 
 ## 设置沉浸式系统材质反色
 
-当组件设置为透明度较高的沉浸式系统材质（如ULTRA_THIN或THIN）时，例如组件内的文字可能与背景色对比度不足，导致阅读体验不佳。开启[ImmersiveOptions](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)中的colorInvert自动反色功能后，组件子节点中的文字颜色会自动调整为沉浸式系统材质下方背景色的反色，确保文字始终可读。具体的使用限制请参见[colorInvert](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)参数说明。
+当组件设置为透明度较高的沉浸式系统材质（如ULTRA_THIN或THIN）时，例如组件内的文字可能与背景色对比度不足，导致阅读体验不佳。开启[ImmersiveOptions](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)中的colorInvert自动反色功能后，系统会在组件绘制时定时采样材质下方的背景颜色，自动反色包含以下两方面效果：
+
+- 子树内容颜色反色：组件子节点中设置了特殊资源值的文字和图标颜色，会自动调整为沉浸式系统材质下方背景色的反色，确保文字始终可读。
+- 材质自身深浅色自适应：材质自身的深浅色模式随材质下方的背景自适应，背景较深时材质呈深色外观，背景较浅时材质呈浅色外观，切换过程平滑过渡。
+
+具体的使用限制请参见[colorInvert](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)参数说明。
 
 如开启自动反色后文字颜色没有变化，排查步骤请参见[开启自动反色后文字颜色没有变化](arkts-immersive-light-sense-faq.md#开启自动反色后文字颜色没有变化)。
 
@@ -272,3 +277,64 @@ struct CustomShadowExample {
 
 
 ![shadowPink](figures/shadowPink.jpg)
+
+## 设置沉浸式系统材质深浅色模式
+
+沉浸式系统材质的深浅色效果默认跟随[WithTheme](../reference/apis-arkui/arkui-ts/ts-container-with-theme.md)、[colorInvert](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)和系统深浅色主题。从API版本26.1.0开始，支持通过[ImmersiveOptions](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)中的colorMode参数设置材质的深浅色模式：设置为非[ThemeColorMode](../reference/apis-arkui/arkui-ts/ts-universal-attributes-foreground-blur-style.md#themecolormode枚举说明).SYSTEM的值时，材质深浅色不再随主题切换而变化，优先级高于WithTheme、colorInvert和系统深浅色主题。该设置仅影响材质自身的深浅色效果，不影响子组件和其他属性。
+
+以下示例中，[WithTheme](../reference/apis-arkui/arkui-ts/ts-container-with-theme.md)作用域为浅色模式（ThemeColorMode.LIGHT），材质的colorMode设置为深色模式（ThemeColorMode.DARK）：材质区域呈现深色外观，不受WithTheme浅色模式的影响，说明colorMode对材质深浅色的固定优先于WithTheme；子组件和其他属性不受材质colorMode的影响。
+
+``` TypeScript
+import { uiMaterial } from '@kit.ArkUI';
+
+@Entry
+@Component
+struct MaterialColorModeExample {
+  @State colorMode: ThemeColorMode = ThemeColorMode.DARK;
+  @State themeMode: ThemeColorMode = ThemeColorMode.LIGHT;
+
+  @Builder
+  TitleBuilder() {
+    Column() {
+      // WithTheme作用域指定为浅色模式
+      WithTheme({ colorMode: this.themeMode }) {
+        Column() {
+          Text('Column')
+            .fontSize(14)
+            .fontColor(Color.White)
+        }
+        .width('80%')
+        .height(56)
+        .justifyContent(FlexAlign.Center)
+        .borderRadius(16)
+        .systemMaterial(new uiMaterial.ImmersiveMaterial({
+          style: uiMaterial.ImmersiveStyle.ULTRA_THIN,
+          // 材质固定为深色模式，优先于WithTheme和系统深浅色主题
+          colorMode: this.colorMode,
+        }))
+        .margin({ top: 20 })
+      }
+    }
+    .width('100%')
+    .height('100%')
+    .alignItems(HorizontalAlign.Center)
+  }
+
+  build() {
+    Navigation() {
+    }
+    .title({
+      builder: (): void => {
+        this.TitleBuilder();
+      },
+      height: 400
+    }, { barStyle: BarStyle.STACK })
+    .hideTitleBar(false)
+    .mode(NavigationMode.Stack)
+    .width('100%')
+    .height('100%')
+  }
+}
+```
+
+![colorMode-dark](figures/colorMode-dark.png)

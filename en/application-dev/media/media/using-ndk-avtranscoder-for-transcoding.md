@@ -11,7 +11,7 @@ status: active
 <!--Owner: @hanzhengshi-->
 <!--Designer: @yangde_dy-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=0be62b541992bd1bf1be21885f30588e49d249b8 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 Starting from API version 20, NDK (C/C++) APIs are provided for audio and video transcoding.

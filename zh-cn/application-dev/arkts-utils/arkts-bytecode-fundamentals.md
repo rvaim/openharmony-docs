@@ -723,4 +723,7 @@ function foo3(a: number, b: number): void {}
 |  0x16fb   |  PREF_IMM16   |  callruntime.wideldlazymodulevar +AAAA    |  A：槽位号    |   将槽位号为A的外部模块变量存放到acc中。此指令仅适用于通过lazy import导入的模块变量。   |
 |  0x17fb   |  PREF_IMM8    |  callruntime.ldlazysendablemodulevar +AA  |  A：槽位号    |   将槽位号为A的外部模块变量存放到acc中。此指令仅适用于通过lazy import导入的模块变量且仅出现在sendable class和sendable function中。   |
 |  0x18fb   |  PREF_IMM16   |  callruntime.wideldlazysendablemodulevar +AAAA    |  A：槽位号    |  将槽位号为A的外部模块变量存放到acc中。此指令仅适用于通过lazy import导入的模块变量且仅出现在sendable class和sendable function中。   |
+|  0x19fb   |  PREF_V8  |  callruntime.supercallforwardallargs vAA    |  A：函数对象（当前函数）  |  以当前函数收到的全部实参作为参数，调用A所存函数对象的父类构造函数，并将结果存放到acc中。<br>此指令仅出现在派生类的默认构造函数中。<br>此指令自字节码版本13.0.1.0起支持。   |
+|  0x1afb   |  PREF_IMM8    |  callruntime.ldsendablelocalmodulevar +AA |  A：槽位号    |  将槽位号为A的局部模块变量存放到acc中。此指令仅出现在sendable class和sendable function中。<br>此指令自字节码版本13.0.1.0起支持。   |
+|  0x1bfb   |  PREF_IMM16   |  callruntime.wideldsendablelocalmodulevar +AAAA    |  A：槽位号    |  将槽位号为A的局部模块变量存放到acc中。此指令仅出现在sendable class和sendable function中。<br>此指令自字节码版本13.0.1.0起支持。   |
 |  0x14fc<br>0x15fc<br>...<br>0x2efc | (deprecated)  | - | - | （弃用的操作码） |

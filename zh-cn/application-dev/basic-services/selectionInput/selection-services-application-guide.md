@@ -62,7 +62,8 @@
       private selectionPanel: selectionManager.Panel | undefined;
       private context: SelectionExtensionContext | undefined;
       private listener: (selectionInfo: selectionManager.SelectionInfo) => void;
-    
+      private static instance: SelectionModel | undefined;
+
       private constructor() {
         this.selectionInfo = undefined;
         this.selectionContent = undefined;
@@ -72,47 +73,47 @@
           hilog.info(0x0000, 'SelectionModel', `Received selection selectionInfo: ${selectionInfo}`);
         }
       }
-    
+
       public static getInstance(): SelectionModel {
-        if (globalThis.instance == null) {
-          globalThis.instance = new SelectionModel();
+        if (SelectionModel.instance === undefined) {
+          SelectionModel.instance = new SelectionModel();
         }
-        return globalThis.instance;
+        return SelectionModel.instance;
       }
-    
+
       public getSelectionInfo(): selectionManager.SelectionInfo | undefined {
         return this.selectionInfo;
       }
-    
-      public setSelectionInfo(selectionInfo: selectionManager.SelectionInfo) {
+
+      public setSelectionInfo(selectionInfo: selectionManager.SelectionInfo): void {
         this.selectionInfo = selectionInfo;
       }
-    
+
       public getSelectionContent(): string | undefined {
         return this.selectionContent;
       }
-    
-      public setSelectionContent(selectionContent: string) {
+
+      public setSelectionContent(selectionContent: string): void {
         this.selectionContent = selectionContent;
       }
-    
+
       public getSelectionPanel(): selectionManager.Panel | undefined {
         return this.selectionPanel;
       }
-    
-      public setSelectionPanel(selectionPanel: selectionManager.Panel | undefined) {
+
+      public setSelectionPanel(selectionPanel: selectionManager.Panel | undefined): void {
         this.selectionPanel = selectionPanel;
       }
-    
+
       public getContext(): SelectionExtensionContext | undefined {
         return this.context;
       }
-    
-      public setContext(context: SelectionExtensionContext) {
+
+      public setContext(context: SelectionExtensionContext): void {
         this.context = context;
       }
-    
-      public registerListener(listener: (selectionInfo: selectionManager.SelectionInfo) => void) {
+
+      public registerListener(listener: (selectionInfo: selectionManager.SelectionInfo) => void): void {
         this.listener = listener;
       }
     }
@@ -159,7 +160,7 @@
     上述代码中，划词扩展被拉起时会触发[onConnect()](../../reference/apis-basic-services-kit/js-apis-selectionInput-selectionExtensionAbility.md#onconnect)回调，可以在该回调中监听划词事件，完成划词窗口的创建、窗口内容的设定、窗口的移动、窗口的显示和隐藏等操作；当划词扩展退出时会触发[onDisconnect()](../../reference/apis-basic-services-kit/js-apis-selectionInput-selectionExtensionAbility.md#ondisconnect)回调，可以在该回调中完成窗口销毁的操作。详细内容可参见下面第4步。
 
 
-4. 在划词扩展被拉起时，可以提前创建划词窗口（但不调用[show()](../../reference/apis-basic-services-kit/js-apis-selectionInput-selectionManager.md#show)接口），以缩短用户在第一次划词时的响应延迟。同时，可以在[onConnect()](../../reference/apis-basic-services-kit/js-apis-selectionInput-selectionExtensionAbility.md#onconnect)中监听划词事件，执行后续的弹窗操作。通过监听[selectionCompleted()](../../reference/apis-basic-services-kit/js-apis-selectionInput-selectionManager.md#selectionmanageronselectioncompleted)获取[SelectionInfo](../../reference/apis-basic-services-kit/js-apis-selectionInput-selectionManager.md#selectioninfo)其中包含了划词操作的起始和结束坐标等信息。通过调用[getSelectionContent()](../../reference/apis-basic-services-kit/js-apis-selectionInput-selectionManager.md#getselectioncontent)接口获取划词内容。
+4. 在划词扩展被拉起时，可以提前创建划词窗口（但不调用[show()](../../reference/apis-basic-services-kit/js-apis-selectionInput-selectionManager.md#show)接口），以缩短用户在第一次划词时的响应延迟。同时，可以在[onConnect()](../../reference/apis-basic-services-kit/js-apis-selectionInput-selectionExtensionAbility.md#onconnect)中监听划词事件，执行后续的弹窗操作。通过监听[selectionCompleted()](../../reference/apis-basic-services-kit/js-apis-selectionInput-selectionManager.md#selectionmanageronselectioncompleted)可获取[SelectionInfo](../../reference/apis-basic-services-kit/js-apis-selectionInput-selectionManager.md#selectioninfo)，该对象包含了划词操作的起始坐标、结束坐标等信息；通过调用[getSelectionContent()](../../reference/apis-basic-services-kit/js-apis-selectionInput-selectionManager.md#getselectioncontent)接口则可获取划词内容。
     <!-- @[SelectionExtAbility](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/SelectionService/SelectionAppSample/entry/src/main/ets/selectionextability/SelectionExtAbility.ets) -->
     
     ``` TypeScript
@@ -183,58 +184,102 @@
         return true;
       }
     }
-    
+
     class SelectionExtAbility extends SelectionExtensionAbility {
       private panel_: selectionManager.Panel | undefined = undefined;
-    
+      private selectionCompletedCallback: ((info: selectionManager.SelectionInfo) => void) | undefined = undefined;
+      private creatingPanel: Promise<void> | undefined = undefined;
+
       onConnect(want: Want): rpc.RemoteObject {
-        SelectionModel.getInstance().setContext(this.context);
-        selectionManager.on('selectionCompleted', async (info: selectionManager.SelectionInfo) => {
-          if (this.panel_ == undefined) {
-            await this.createSelectionPanel();
+        try {
+          SelectionModel.getInstance().setContext(this.context);
+          if (this.selectionCompletedCallback) {
+            selectionManager.off('selectionCompleted', this.selectionCompletedCallback);
           }
-          this.onSelected(info);
-        });
+          this.selectionCompletedCallback = async (info: selectionManager.SelectionInfo) => {
+            await this.ensureSelectionPanel();
+            this.onSelected(info);
+          };
+          selectionManager.on('selectionCompleted', this.selectionCompletedCallback);
+        } catch (error) {
+          hilog.error(0x0000, 'SelectionExtensionAbility', `Failed to onConnect, error: ${JSON.stringify(error)}`);
+          throw new Error(`Failed to onConnect, error: ${JSON.stringify(error)}`);
+        }
         return new SelectionAbilityStub('remote');
       }
-    
+
       onDisconnect(): void {
-        selectionManager.destroyPanel(this.panel_);
+        if (this.selectionCompletedCallback) {
+          selectionManager.off('selectionCompleted', this.selectionCompletedCallback);
+          this.selectionCompletedCallback = undefined;
+        }
+        if (this.panel_) {
+          try {
+            selectionManager.destroyPanel(this.panel_);
+          } catch (error) {
+            hilog.error(0x0000, 'SelectionExtensionAbility', `Failed to destroyPanel, error: ${JSON.stringify(error)}`);
+          }
+          this.panel_ = undefined;
+          SelectionModel.getInstance().setSelectionPanel(undefined);
+        }
       }
-    
-      async createSelectionPanel() {
-        let panelInfo: PanelInfo = {
+
+      private async ensureSelectionPanel(): Promise<void> {
+        if (this.panel_ !== undefined) {
+          return;
+        }
+        if (this.creatingPanel) {
+          await this.creatingPanel;
+          return;
+        }
+        this.creatingPanel = this.createSelectionPanel();
+        try {
+          await this.creatingPanel;
+        } finally {
+          this.creatingPanel = undefined;
+        }
+      }
+
+      private async createSelectionPanel(): Promise<void> {
+        const panelInfo: PanelInfo = {
           panelType: PanelType.MENU_PANEL,
           x: 0,
           y: 0,
           width: 500,
           height: 300
-        }
+        };
         try {
-          let panel: selectionManager.Panel = await selectionManager.createPanel(this.context, panelInfo);    // 创建菜单面板
-          this.panel_ = panel;
+          // 创建菜单面板
+          const panel: selectionManager.Panel = await selectionManager.createPanel(this.context, panelInfo);
           try {
             panel.on('hidden', () => {    // 监听弹窗隐藏（窗口失焦时会触发隐藏）
               hilog.info(0x0000, 'SelectionExtensionAbility', 'panel has hidden.');
-            })
+            });
           } catch (error) {
             hilog.error(0x0000, 'SelectionExtensionAbility', 'Failed to listen panel hidden');
           }
           try {
-            await panel.setUiContent('pages/MenuPanel')   // 设置菜单面板样式
+            await panel.setUiContent('pages/MenuPanel');   // 设置菜单面板样式
+            this.panel_ = panel;
             hilog.info(0x0000, 'SelectionExtensionAbility', 'Succeed to setUiContent [pages/MenuPanel].');
           } catch (error) {
             hilog.error(0x0000, 'SelectionExtensionAbility', `Failed to setUiContent, error: ${JSON.stringify(error)}`);
+            try {
+              selectionManager.destroyPanel(panel);
+            } catch (destroyError) {
+              hilog.error(0x0000, 'SelectionExtensionAbility',
+                `Failed to destroyPanel after setUiContent failure: ${JSON.stringify(destroyError)}`);
+            }
           }
-        } catch(error) {
+        } catch (error) {
           hilog.error(0x0000, 'SelectionExtensionAbility', `Failed to createPanel, error: ${JSON.stringify(error)}`);
         }
       }
-    
-      async onSelected(info: selectionManager.SelectionInfo) {
+
+      private async onSelected(info: selectionManager.SelectionInfo): Promise<void> {
         SelectionModel.getInstance().setSelectionInfo(info);
         try {
-          let content = await selectionManager.getSelectionContent();   // 获取划词内容
+          const content = await selectionManager.getSelectionContent();   // 获取划词内容
           SelectionModel.getInstance().setSelectionContent(content);
         } catch (error) {
           hilog.error(0x0000, 'SelectionExtensionAbility', `Failed to get selection content: ${JSON.stringify(error)}`);
@@ -245,15 +290,16 @@
           return;
         }
         try {
-          await this.panel_.moveToGlobalDisplay(info.startDisplayX, info.startDisplayY)    // 将弹窗移动到用户鼠标划词的起始点
+          // 将弹窗移动到用户鼠标划词的起始点
+          await this.panel_.moveToGlobalDisplay(info.startDisplayX, info.startDisplayY);
           hilog.info(0x0000, 'SelectionExtensionAbility', 'Move succeed.');
         } catch (error) {
           hilog.error(0x0000, 'SelectionExtensionAbility', `Failed to move, error: ${JSON.stringify(error)}`);
           return;
         }
-    
+
         try {
-          await this.panel_.show()    // 显示弹窗
+          await this.panel_.show();    // 显示弹窗
           hilog.info(0x0000, 'SelectionExtensionAbility', 'Show succeed.');
         } catch (error) {
           hilog.error(0x0000, 'SelectionExtensionAbility', `Failed to show panel, error: ${JSON.stringify(error)}`);
@@ -261,7 +307,7 @@
         }
       }
     }
-    
+
     export default SelectionExtAbility;
     ```
 
@@ -270,7 +316,8 @@
     
     ``` TypeScript
     import { SelectionModel } from '../models/SelectionModel';
-    import { selectionManager, PanelInfo, BusinessError, PanelType, SelectionExtensionContext } from '@kit.BasicServicesKit';
+    import { selectionManager, PanelInfo, BusinessError, PanelType,
+      SelectionExtensionContext } from '@kit.BasicServicesKit';
     import { hilog } from '@kit.PerformanceAnalysisKit';
     import { Want } from '@kit.AbilityKit';
 
@@ -279,67 +326,100 @@
     struct MenuPanel {
       @State message: string = 'MenuPanel';
       selectionInfo: selectionManager.SelectionInfo | undefined = undefined;
-    
-      CreateMainPanel() {
+
+      private async createMainPanel(): Promise<void> {
         this.selectionInfo = SelectionModel.getInstance().getSelectionInfo();
-        let existingPanel = SelectionModel.getInstance().getSelectionPanel();
+        const existingPanel = SelectionModel.getInstance().getSelectionPanel();
         if (existingPanel !== undefined) {
           try {
-            existingPanel.show();
+            if (this.selectionInfo !== undefined) {
+              await existingPanel.moveToGlobalDisplay(this.selectionInfo.startDisplayX + 100,
+                this.selectionInfo.startDisplayY + 100);
+            }
+            await existingPanel.show();
+            hilog.info(0x0000, 'SelectionExtensionAbility', 'Succeed to reuse existing main panel.');
+            return;
           } catch (error) {
-            SelectionModel.getInstance().setSelectionPanel(undefined);
+            hilog.error(0x0000, 'SelectionExtensionAbility', `Failed to reuse existing panel: ${JSON.stringify(error)}`);
+            this.destroyPanelAndClearRef(existingPanel);
           }
-          return;
         }
-        let panelInfo: PanelInfo = {
+        await this.createNewPanel();
+      }
+
+      private destroyPanelAndClearRef(panel: selectionManager.Panel): void {
+        try {
+          selectionManager.destroyPanel(panel);
+        } catch (destroyError) {
+          hilog.error(0x0000, 'SelectionExtensionAbility',
+            `Failed to destroyPanel: ${JSON.stringify(destroyError)}`);
+        }
+        SelectionModel.getInstance().setSelectionPanel(undefined);
+      }
+
+      private async createNewPanel(): Promise<void> {
+        const panelInfo: PanelInfo = {
           panelType: PanelType.MAIN_PANEL,
           x: 0,
           y: 0,
           width: 1500,
           height: 1000
+        };
+        const context = SelectionModel.getInstance().getContext();
+        let panel: selectionManager.Panel;
+        try {
+          panel = await selectionManager.createPanel(context, panelInfo);
+        } catch (error) {
+          hilog.error(0x0000, 'SelectionExtensionAbility',
+            `Failed to createPanel, error: [${JSON.stringify(error)}]`);
+          return;
         }
-        selectionManager.createPanel(SelectionModel.getInstance().getContext(), panelInfo)
-          .then(async (panel: selectionManager.Panel) => {
-            SelectionModel.getInstance().setSelectionPanel(panel);
-            hilog.info(0x0000, 'SelectionExtensionAbility', 'Succeed to create main panel');
-            if (this.selectionInfo !== undefined) {
-              panel.moveToGlobalDisplay(this.selectionInfo.startDisplayX + 100, this.selectionInfo.startDisplayY + 100);
-            }
-            try {
-              panel.on('destroyed', () => {
-                hilog.info(0x0000, 'SelectionExtensionAbility', 'panel has destroyed');
-                SelectionModel.getInstance().setSelectionPanel(undefined);
-              })
-            } catch (error) {
-              hilog.error(0x0000, 'SelectionExtensionAbility', 'Failed to listen window destroy');
-            }
-            try {
-              await panel.setUiContent('pages/MainPanel');
-              hilog.info(0x0000, 'SelectionExtensionAbility', 'Succeed to setUiContent [pages/MainPanel].');
-            } catch (error) {
-              hilog.error(0x0000, 'SelectionExtensionAbility', `Failed to setUiContent of main panel, error: [${JSON.stringify(error)}]`);
-              return;
-            }
-    
-            try {
-              await panel.show();
-              hilog.info(0x0000, 'SelectionExtensionAbility', 'Succeed to show main panel.');
-            } catch (error) {
-              hilog.error(0x0000, 'SelectionExtensionAbility', `Failed to show main panel, error: [${JSON.stringify(error)}]`);
-            }
-          })
-          .catch((error: BusinessError) => {
-            hilog.error(0x0000, 'SelectionExtensionAbility', `Failed to createPanel, error: [${JSON.stringify(error)}]`);
+        SelectionModel.getInstance().setSelectionPanel(panel);
+        hilog.info(0x0000, 'SelectionExtensionAbility', 'Succeed to create main panel');
+        if (this.selectionInfo !== undefined) {
+          try {
+            await panel.moveToGlobalDisplay(this.selectionInfo.startDisplayX + 100,
+              this.selectionInfo.startDisplayY + 100);
+          } catch (error) {
+            hilog.error(0x0000, 'SelectionExtensionAbility',
+              `Failed to move main panel: ${JSON.stringify(error)}`);
+            this.destroyPanelAndClearRef(panel);
             return;
+          }
+        }
+        try {
+          panel.on('destroyed', () => {
+            hilog.info(0x0000, 'SelectionExtensionAbility', 'panel has destroyed');
+            SelectionModel.getInstance().setSelectionPanel(undefined);
           });
+        } catch (error) {
+          hilog.error(0x0000, 'SelectionExtensionAbility', 'Failed to listen window destroy');
+        }
+        try {
+          await panel.setUiContent('pages/MainPanel');
+          hilog.info(0x0000, 'SelectionExtensionAbility', 'Succeed to setUiContent [pages/MainPanel].');
+        } catch (error) {
+          hilog.error(0x0000, 'SelectionExtensionAbility',
+            `Failed to setUiContent of main panel, error: [${JSON.stringify(error)}]`);
+          this.destroyPanelAndClearRef(panel);
+          return;
+        }
+        try {
+          await panel.show();
+          hilog.info(0x0000, 'SelectionExtensionAbility', 'Succeed to show main panel.');
+        } catch (error) {
+          hilog.error(0x0000, 'SelectionExtensionAbility',
+            `Failed to show main panel, error: [${JSON.stringify(error)}]`);
+          this.destroyPanelAndClearRef(panel);
+        }
       }
-    
-      startEntryAbility() {   // 拉起应用
-        let wantAbility: Want = {
+
+      private startEntryAbility(): void {   // 拉起应用
+        const wantAbility: Want = {
           bundleName: 'com.selection.selectionapplication',   // 应用的bundleName
           abilityName: 'EntryAbility',    // 应用的abilityName
         };
-        let context: SelectionExtensionContext | undefined = SelectionModel.getInstance().getContext();
+        const context: SelectionExtensionContext | undefined = SelectionModel.getInstance().getContext();
         if (context !== undefined) {
           context.startAbility(wantAbility)
             .then(() => {
@@ -347,15 +427,15 @@
             })
             .catch((error: BusinessError) => {
               hilog.error(0x0000, 'SelectionExtensionAbility', `startAbility failed, error: ${JSON.stringify(error)}`);
-            })
+            });
         }
       }
-    
+
       build() {
         Column() {
           Button('click to show MAIN_PANEL')
             .onClick(() => {
-              this.CreateMainPanel();
+              this.createMainPanel();
             })
           Button('start EntryAbility')
             .onClick(() => {
@@ -381,7 +461,7 @@
       @State message: string = 'MainPanel';
 
       aboutToAppear(): void {
-        let content: string | undefined = SelectionModel.getInstance().getSelectionContent();
+        const content: string | undefined = SelectionModel.getInstance().getSelectionContent();
         if (content !== undefined) {
           this.message = content;
         }
@@ -399,9 +479,10 @@
         }
         .onTouch((event: TouchEvent) => {
           if (event.type === TouchType.Down) {
-            let selectionPanel: selectionManager.Panel | undefined = SelectionModel.getInstance().getSelectionPanel();
+            const selectionPanel: selectionManager.Panel | undefined = SelectionModel.getInstance().getSelectionPanel();
             if (selectionPanel !== undefined) {
-              selectionPanel.startMoving();   // 调用selectionManager提供的startMoving接口可实现划词面板随鼠标拖动
+              // 调用selectionManager提供的startMoving接口可实现划词面板随鼠标拖动
+              selectionPanel.startMoving();
             }
           }
         })

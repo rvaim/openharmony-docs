@@ -4,7 +4,7 @@
 <!--Owner: @hobbycao-->
 <!--Designer: @gsxiaowen-->
 <!--Tester: @hanjiawei-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=8ab8316aa6e54b3f5df2f1d8d1125daaa6395ec3 translatedAt=2026-09-03T11:19:47.577Z pushedAt=2026-09-05T10:47:30.598Z -->
 
 The ContinuationResult module describes the device information returned by the continuation management entry.

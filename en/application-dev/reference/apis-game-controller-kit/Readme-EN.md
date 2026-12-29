@@ -4,7 +4,8 @@
 <!--Owner: @weixin_42784160-->
 <!--Designer: @wudejun2025-->
 <!--Tester: @fei_0805-->
-<!--Adviser: @luwy2025-->
+<!--Adviser: @yuwenliang0514-->
+<!-- md-trans-meta sourceCommit=836db90f79bcafe944515fb48d85d2cf5fdbb40b translatedAt=2026-12-03T12:14:21.452Z pushedAt=2026-12-11T01:22:50.474Z nl=1 -->
 
 - C API<!--game-controller-c-->
     - Module<!--game-controller-module-->

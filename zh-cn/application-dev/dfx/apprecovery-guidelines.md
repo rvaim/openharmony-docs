@@ -227,7 +227,7 @@ if (launchParam.launchReason == AbilityConstant.LaunchReason.APP_RECOVERY) {
 
 ``` TypeScript
 errorManager.off('error', registerId, (err) => {
-  hilog.error(DOMAIN, 'testRecoveryTag', '[Demo] err:', err);
+  hilog.error(DOMAIN, 'testRecoveryTag', `[Demo] err.code: ${err.code}`);
 });
 ```
 

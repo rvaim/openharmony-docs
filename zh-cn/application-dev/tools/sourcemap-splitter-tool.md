@@ -111,7 +111,7 @@ node split-sourcemaps.js
 # 写法一：逗号分隔
 node split-sourcemaps.js --project /path/to/project --module entry,feature,library
 # 写法二：重复传入--module
-node split-sourcemaps.js --project /path/to/project --module entry --module feature
+node split-sourcemaps.js --project /path/to/project --module entry --module feature --module library
 ```
 
 由于`entry`等模块的聚合SourceMap文件通常包含其所依赖模块的源映射，不同模块之间可能出现指向同一源文件的重复条目。工具会按模块的给定顺序自动去重：首个出现的条目写入，后续指向相同输出路径的条目被跳过。若后续模块存在相同路径但内容不同的条目，工具会在标准错误中打印`WARNING: potential version conflict ...`提示，但不会中断，仍以首个为准。

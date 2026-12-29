@@ -5,7 +5,7 @@
 <!--Designer: @htt1997-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=95c6dc269b1ec91e1e5d5c43bb59a89d2d339c52 translatedAt=2026-09-04T02:55:23.231Z pushedAt=2026-09-09T09:11:03.656Z -->
+<!-- md-trans-meta sourceCommit=36d125c8e08131160b9c7143b74f124563b93fc8 translatedAt=2026-12-15T12:36:17.568Z pushedAt=2026-12-16T07:52:36.443Z nl=1 -->
 
 ## Overview
 
@@ -20,12 +20,6 @@ Defines the APIs for type conversion.
 **Since**: 10
 
 **Related module**: [RDB](capi-rdb.md)
-
-## OH_VObject
-
-Represents a value object that supports multiple data types such as int64, double, and text.
-
-**Since:** 10
 
 ## Summary
 

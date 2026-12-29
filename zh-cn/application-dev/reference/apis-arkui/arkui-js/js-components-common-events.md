@@ -271,8 +271,10 @@ export default {
         // 调用image.createPixelMap生成PixelMap实例
         const promise = image.createPixelMap(color, opts);
         promise.then((data) => {
-            console.error('-create pixelMap has info message:' + JSON.stringify(data));
+            console.info('-create pixelMap success: ' + JSON.stringify(data));
             this.pixelMapReader = data;
+        }).catch((err) => {
+            console.error('-create pixelMap failed: ' + JSON.stringify(err));
         })
     },
 

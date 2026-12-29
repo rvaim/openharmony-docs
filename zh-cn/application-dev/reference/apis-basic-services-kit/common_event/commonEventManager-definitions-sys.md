@@ -315,8 +315,6 @@
 
 **系统能力：** SystemCapability.Notification.CommonEvent
 
-**订阅者所需权限：** ohos.permission.GET_LOCAL_ACCOUNTS（该权限仅系统应用可申请）
-
 **取值：** "usual.event.DOMAIN_ACCOUNT_STATUS_CHANGED"
 
 
@@ -549,7 +547,7 @@
 
 **系统能力：** SystemCapability.Notification.CommonEvent
 
-**订阅者所需权限：** ohos.permission.RECEIVE_SMS（该权限仅系统应用可申请）
+**订阅者所需权限：** 无
 
 **取值：** "usual.event.SCREEN_SHARE"
 
@@ -566,7 +564,7 @@
 
 **系统能力：** SystemCapability.Notification.CommonEvent
 
-**订阅者所需权限：** 无
+**订阅者所需权限：** ohos.permission.GET_NETWORK_INFO
 
 **取值：** "usual.event.VPN_CONNECTION_STATUS_CHANGED"
 
@@ -884,6 +882,6 @@ PC场景在有扩展数据磁盘场景下，表示特定卷是否为可使用的
 
 **系统能力：** SystemCapability.Notification.CommonEvent
 
-**订阅者所需权限：** ohos.permission.RECEIVE_SMS（该权限仅系统应用可申请）
+**订阅者所需权限：** ohos.permission.RECEIVE_MMS（该权限仅系统应用可申请）
 
 **取值：** "usual.event.SMS_WAPPUSH_RECEIVE_COMPLETED"

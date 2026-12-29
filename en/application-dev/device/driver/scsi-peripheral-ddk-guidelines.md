@@ -4,7 +4,7 @@
 <!--Owner: @zgene94-->
 <!--Designer: @w00373942-->
 <!--Tester: @dong-dongzhen-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=d1abc9137d9d20e06ca225ba821c6d7eceb4b1a1 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 ## Overview
@@ -260,7 +260,7 @@ libscsi.z.so
 
 12. (Optional) Send SCSI commands in CDB mode.
 
-    Use **OH_SCSIPeripheral_SendRequestByCdb** in **scsi_peripheral_api.h** to send SCSI commands.
+    Use **OH_ScsiPeripheral_SendRequestByCdb** in **scsi_peripheral_api.h** to send SCSI commands.
 
     <!-- @[driver_scsi_step12](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DriverDevelopmentKit/ScsiPeripheralDemo/entry/src/main/cpp/hello.cpp) --> 
 

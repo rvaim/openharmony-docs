@@ -62,22 +62,22 @@ struct TestDemo14 {
   options1: inputConsumer.KeyPressedConfig = {
     key: KeyCode.KEYCODE_VOLUME_UP,
     action: 1, // 按下按键的行为
-    isRepeat: false, // 优先消费掉按键事件，不上报
+    isRepeat: true, // 优先消费掉按键事件，重复按键事件也上报
   }
   options2: inputConsumer.KeyPressedConfig = {
     key: KeyCode.KEYCODE_VOLUME_DOWN,
     action: 1, // 按下按键的行为
-    isRepeat: false, // 优先消费掉按键事件，不上报
+    isRepeat: true, // 优先消费掉按键事件，重复按键事件也上报
   }
   options3: inputConsumer.KeyPressedConfig = {
     key: KeyCode.KEYCODE_FINGERPRINT_SLIDE_UP,
     action: 1, // 按下按键的行为
-    isRepeat: false, // 优先消费掉按键事件，不上报
+    isRepeat: true, // 优先消费掉按键事件，重复按键事件也上报
   }
   options4: inputConsumer.KeyPressedConfig = {
     key: KeyCode.KEYCODE_FINGERPRINT_SLIDE_DOWN,
     action: 1, // 按下按键的行为
-    isRepeat: false, // 优先消费掉按键事件，不上报
+    isRepeat: true, // 优先消费掉按键事件，重复按键事件也上报
   }
   // 判断设备是否支持KEYCODE_FINGERPRINT_SLIDE_UP 和 KEYCODE_FINGERPRINT_SLIDE_DOWN
   private isFingerprintSlideKeySupported(): Promise<boolean> {

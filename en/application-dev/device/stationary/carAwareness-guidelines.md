@@ -5,7 +5,7 @@
 <!--Owner: @ultimate_lin-->
 <!--Designer: @charlie3wx-->
 <!--Tester: @fhzs-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=561a48f0279b682322ad16aa122a3161b679e716 translatedAt=2026-08-20T06:28:04.727Z pushedAt=2026-08-20T13:37:15.577Z -->
 
 ## Overview
@@ -170,7 +170,7 @@ For details about how to request the permission, see [Declaring Permissions](../
 | Name | Type | Description |
 | ------ | ---- | ---- |
 | timestamp | number | Recognition result timestamp, in milliseconds |
-| weather | number | Weather status:<br>-1: Invalid<br> 0: Sunny/Cloudy<br> 1: Mist<br> 2: Dense fog <br>3: Light snow<br> 4: Heavy snow<br> 5: Light rain<br> 6: Heavy rain |
+| weather | number | Weather status:<br>-1: Invalid<br> 0: Other<br> 1: Fog<br> 2: Dense fog <br>3: Snow<br> 4: Heavy snow<br> 5: Rain<br> 6: Heavy rain |
 
 ### Constraints
 

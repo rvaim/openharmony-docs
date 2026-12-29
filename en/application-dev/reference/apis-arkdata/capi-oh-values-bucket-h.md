@@ -5,7 +5,7 @@
 <!--Designer: @htt1997-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=4bc84da0b0b4ca42cff40909145dc8bf81e8f0b0 translatedAt=2026-09-04T02:58:18.665Z pushedAt=2026-09-09T09:11:03.661Z -->
+<!-- md-trans-meta sourceCommit=41a9dd3a6b60c25fa7d467f06465b564199b891b translatedAt=2026-12-15T12:37:15.935Z pushedAt=2026-12-16T07:52:36.445Z nl=1 -->
 
 ## Overview
 
@@ -67,6 +67,10 @@ Puts a [Data_Asset](capi-rdb-data-asset.md) object into the [OH_VBucket](capi-rd
 | ---- | ------------------------------------------------------------ |
 | int  | Result code.<br>**RDB_OK** indicates success.<br>**RDB_E_INVALID_ARGS** indicates invalid parameters. For detailed information, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode). |
 
+**See also**
+
+[OH_VBucket](capi-rdb-oh-vbucket.md)
+
 ### OH_VBucket_PutAssets()
 
 ```c
@@ -95,7 +99,7 @@ Puts an array of [Data_Asset](capi-rdb-data-asset.md) objects into the [OH_VBuck
 | ---- | ------------------------------------------------------------ |
 | int  | Result code.<br>**RDB_OK** indicates success.<br>**RDB_E_INVALID_ARGS** indicates invalid parameters. For detailed information, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode). |
 
-**See**
+**See also**
 
 [OH_VBucket](capi-rdb-oh-vbucket.md)
 
@@ -127,7 +131,7 @@ Puts a float array into an [OH_VBucket](capi-rdb-oh-vbucket.md) object in the gi
 | ---- | ------------------------------------------------------------ |
 | int  | Result code.<br>**RDB_OK** indicates success.<br>**RDB_E_INVALID_ARGS** indicates invalid parameters. For detailed information, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode). |
 
-**See**
+**See also**
 
 [OH_VBucket](capi-rdb-oh-vbucket.md)
 
@@ -159,4 +163,8 @@ Puts an integer of any length into an [OH_VBucket](capi-rdb-oh-vbucket.md) objec
 | Type| Description                                                        |
 | ---- | ------------------------------------------------------------ |
 | int  | Result code.<br>**RDB_OK** indicates success.<br>**RDB_E_INVALID_ARGS** indicates invalid parameters. For detailed information, see [OH_Rdb_ErrCode](capi-relational-store-error-code-h.md#oh_rdb_errcode). |
+
+**See also**
+
+[OH_VBucket](capi-rdb-oh-vbucket.md)
 

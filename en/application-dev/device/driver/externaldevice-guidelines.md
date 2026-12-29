@@ -4,7 +4,7 @@
 <!--Owner: @zgene94-->
 <!--Designer: @w00373942-->
 <!--Tester: @dong-dongzhen-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=4f9219cbe52c09c222dae883a06fbb58ad61a20e translatedAt=2026-11-30T10:46:51.814Z nl=2 -->
 
 ## When to Use

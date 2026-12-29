@@ -6,11 +6,11 @@
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
 
-WebviewController是Web组件各种行为的核心控制器，提供网页加载与导航控制、JavaScript交互、生命周期、滚动控制、页面缩放与内容查找、消息端口通信、缓存与证书管理等广泛功能。一个WebviewController对象只能控制一个Web组件，且必须在Web组件和WebviewController绑定后，才能调用WebviewController上的方法（静态方法除外）。
+WebviewController是Web组件各种行为的核心控制器，提供网页加载与导航控制、JavaScript交互、生命周期、滚动控制、页面缩放与内容查找、消息端口通信、缓存与证书管理等广泛功能，适用于需要在应用内嵌入网页并对网页加载、交互、缓存与安全等进行程序化控制的场景，可帮助开发者解决网页内容展示、应用与网页双向通信以及加载性能优化等问题。一个WebviewController对象只能控制一个Web组件，且必须在Web组件和WebviewController绑定后，才能调用WebviewController上的方法（静态方法除外）。
 
 > **说明：**
 >
-> - 本模块首批接口从API version 9开始支持。后续版本如有新增内容，则采用上角标单独标记该内容的起始版本。
+> - 本模块首批接口从API version 9开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 >
 > - 本Class首批接口从API version 9开始支持。
 >
@@ -36,7 +36,7 @@ constructor(webTag?: string)
 > 
 > 传入参数为空：new webview.WebviewController("")或new webview.WebviewController(undefined)，该场景下参数无意义，无法区分多个实例，直接返回undefined，需要开发者判断返回值是否正常。
 >
-> Web组件销毁后会解绑WebViewController，之后调用WebviewController的非静态方法会抛出[17100001](../apis-arkweb/errorcode-webview.md#17100001-webviewcontroller没有和具体的web组件关联)异常，应注意调用时机和捕获异常，防止进程异常退出。
+> Web组件销毁后会解绑WebviewController，之后调用WebviewController的非静态方法会抛出[17100001](../apis-arkweb/errorcode-webview.md#17100001-webviewcontroller没有和具体的web组件关联)异常，应注意调用时机和捕获异常，防止进程异常退出。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -2087,7 +2087,7 @@ zoom(factor: number): void
 | -------- | ------------------------------------------------------------ |
 | 17100001 | Init error. The WebviewController must be associated with a Web component. |
 | 17100004 | Function not enabled.                                         |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed. |
 
 **示例：**
 
@@ -3400,7 +3400,7 @@ scrollTo(x:number, y:number, duration?:number): void
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
 | 17100001 | Init error. The WebviewController must be associated with a Web component. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed. |
 
 **示例：**
 
@@ -3484,7 +3484,7 @@ scrollBy(deltaX:number, deltaY:number,duration?:number): void
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
 | 17100001 | Init error. The WebviewController must be associated with a Web component. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed. |
 
 > **说明：**
 >
@@ -3576,7 +3576,7 @@ scrollByWithResult(deltaX: number, deltaY: number): boolean
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
 | 17100001 | Init error. The WebviewController must be associated with a Web component. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed. |
 
 > **说明：**
 >
@@ -3658,7 +3658,7 @@ slideScroll(vx:number, vy:number): void
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
 | 17100001 | Init error. The WebviewController must be associated with a Web component. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed. |
 
 **示例：**
 
@@ -4124,7 +4124,7 @@ pageUp(top: boolean): void
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
 | 17100001 | Init error. The WebviewController must be associated with a Web component. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 
 **示例：**
 
@@ -4207,7 +4207,7 @@ pageDown(bottom: boolean): void
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
 | 17100001 | Init error. The WebviewController must be associated with a Web component. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 
 **示例：**
 
@@ -4492,7 +4492,11 @@ restoreWebState(state: Uint8Array): void
 
 static customizeSchemes(schemes: Array\<WebCustomScheme\>): void
 
-对Web内核赋予自定义协议URL的跨域请求与fetch请求的权限。当Web在跨域fetch自定义协议URL时，该fetch请求可被[onInterceptRequest](./arkts-basic-components-web-events.md#oninterceptrequest9)事件接口所拦截，从而开发者可以进一步处理该请求。建议在任何Web组件初始化之前调用该接口。
+对Web内核赋予自定义协议URL的跨域请求与fetch请求的权限。当Web在跨域fetch自定义协议URL时，该fetch请求可被[onInterceptRequest](./arkts-basic-components-web-events.md#oninterceptrequest9)事件接口所拦截，从而开发者可以进一步处理该请求。
+
+> **说明：**
+>
+> - 必须在任何Web组件初始化之前调用该接口，否则抛出错误码17100020。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -4509,7 +4513,7 @@ static customizeSchemes(schemes: Array\<WebCustomScheme\>): void
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
 |  401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.    |
-| 17100020 | Failed to register custom schemes. <br/>适用版本：12+ |
+| 17100020 | Failed to register custom schemes. Custom schemes cannot be registered after the WebView engine has been initialized. <br/>适用版本：12+  |
 
 **示例：**
 
@@ -4553,7 +4557,11 @@ struct WebComponent {
 
 static customizeSchemes(schemes: Array\<WebCustomScheme\>, lazyInitWebEngine: boolean): void
 
-对Web内核赋予自定义协议URL的跨域请求与fetch请求的权限。当Web在跨域fetch自定义协议URL时，该fetch请求可被[onInterceptRequest](./arkts-basic-components-web-events.md#oninterceptrequest9)事件接口所拦截，从而开发者可以进一步处理该请求。建议在任何Web组件初始化之前调用该接口。
+对Web内核赋予自定义协议URL的跨域请求与fetch请求的权限。当Web在跨域fetch自定义协议URL时，该fetch请求可被[onInterceptRequest](./arkts-basic-components-web-events.md#oninterceptrequest9)事件接口所拦截，从而开发者可以进一步处理该请求。
+
+> **说明：**
+>
+> - 必须在任何Web组件初始化之前调用该接口，否则抛出错误码17100020。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -4571,7 +4579,7 @@ static customizeSchemes(schemes: Array\<WebCustomScheme\>, lazyInitWebEngine: bo
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
 |  401 | Parameter error. Possible causes: 1. The length of the schemes array is greater than 10. 2. The character length of the scheme is greater than 32. 3. The character in the scheme is not within the allowed range of lowercase English letters, numbers, and the symbols ".", "+", "-". |
-| 17100020 | Failed to register custom schemes. |
+| 17100020 | Failed to register custom schemes. Custom schemes cannot be registered after the WebView engine has been initialized. |
 
 **示例：**
 
@@ -4948,7 +4956,7 @@ setAudioMuted(mute: boolean): void
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 401      | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.|
 | 17100001 | Init error. The WebviewController must be associated with a Web component. |
 
 **示例：**
@@ -6317,7 +6325,7 @@ static setRenderProcessMode(mode: RenderProcessMode): void
 
 | 参数名       | 类型           | 必填  | 说明                      |
 | ----------- | ------------- | ---- | ------------------------ |
-| mode        | [RenderProcessMode](./arkts-apis-webview-e.md#renderprocessmode12)| 是   | 渲染子进程模式。<br>可以先调用[getRenderProcessMode()](#getrenderprocessmode12)查看当前设备的ArkWeb渲染子进程模式，枚举值0为单子进程模式，枚举值1为多子进程模式。<br>手机默认为单渲染子进程模式，平板和PC/2in1默认为多渲染子进程模式。<br>如果传入RenderProcessMode枚举值之外的非法数字，则默认识别为多渲染子进程模式。 |
+| mode        | [RenderProcessMode](./arkts-apis-webview-e.md#renderprocessmode12)| 是   | 渲染子进程模式。<br>可以先调用[getRenderProcessMode()](#getrenderprocessmode12)查看当前设备的ArkWeb渲染子进程模式，枚举值0为单子进程模式，枚举值1为多子进程模式。<br>手机默认为单渲染子进程模式，平板和2in1设备通常为多渲染子进程模式。<br>如果传入RenderProcessMode枚举值之外的非法数字，则默认识别为多渲染子进程模式。 |
 
 **错误码：**
 
@@ -6687,7 +6695,7 @@ setScrollable(enable: boolean, type?: ScrollType): void
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed. |
+| 401      | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed. |
 | 17100001 | Init error. The WebviewController must be associated with a Web component. |
 
 **示例：**
@@ -7565,7 +7573,11 @@ struct WebComponent {
 
 startCamera(): void
 
-开启当前网页摄像头捕获。使用摄像头功能前请在module.json5中添加权限: ohos.permission.CAMERA，具体权限的添加方法请参考[在配置文件中声明权限](../../security/AccessToken/declare-permissions.md#在配置文件中声明权限)。
+开启当前网页摄像头捕获。
+
+> **说明：** 
+> 
+> 请在module.json5中添加权限：ohos.permission.CAMERA，具体权限的添加方法请参考[在配置文件中声明权限](../../security/AccessToken/declare-permissions.md#在配置文件中声明权限)。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -7866,7 +7878,7 @@ precompileJavaScript(url: string, script: string | Uint8Array, cacheOptions: Cac
        try {
          controller.precompileJavaScript(config.url, content, config.options)
            .then(errCode => {
-             console.error("precompile successfully! " + errCode);
+             console.info("precompile successfully! " + errCode);
            }).catch((errCode: number) => {
              console.error("precompile failed. " + errCode);
          });
@@ -8240,7 +8252,7 @@ struct WebComponent {
 
 webPageSnapshot(info: SnapshotInfo, callback: AsyncCallback\<SnapshotResult>): void
 
-获取网页全量绘制结果。
+获取网页全量绘制结果。使用callback异步回调。
 
 > **说明：**
 >
@@ -9287,6 +9299,7 @@ getScrollOffset(): ScrollOffset
 ```ts
 // xxx.ets
 import { webview } from '@kit.ArkWeb';
+import { componentUtils } from '@kit.ArkUI';
 
 @Entry
 @Component
@@ -9313,9 +9326,11 @@ struct WebComponent {
         .key("web_01")
         .overScrollMode(this.mode)
         .onTouch(() => {
-          this.controllerX = this.controller.getScrollOffset().x;
-          this.controllerY = this.controller.getScrollOffset().y;
-          let componentInfo = this.getUIContext().getComponentUtils().getRectangleById("web_01");
+          let offset = this.controller.getScrollOffset();
+          this.controllerX = offset.x;
+          this.controllerY = offset.y;
+          // 通过getRectangleById获取Web组件高度，用于判断网页向上过滚动时下边界与Web组件下边界的偏移量
+          let componentInfo: componentUtils.ComponentInfo = this.getUIContext().getComponentUtils().getRectangleById("web_01");
           let webHeight = this.getUIContext().px2vp(componentInfo.size.height);
           let pageHeight = this.controller.getPageHeight();
           if (this.controllerY < 0) {
@@ -9380,7 +9395,7 @@ getPageOffset(): ScrollOffset
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-|  801     | Capability not supported. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 
 **示例：**
 
@@ -9498,7 +9513,7 @@ struct WebComponent {
 
 getAttachState(): ControllerAttachState
 
-查询当前WebViewController是否绑定一个Web组件。
+查询当前WebviewController是否绑定一个Web组件。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -9506,10 +9521,10 @@ getAttachState(): ControllerAttachState
 
 | 类型         | 说明                 |
 | ------------ | -------------------- |
-| [ControllerAttachState](./arkts-apis-webview-e.md#controllerattachstate20) | WebViewController与Web组件的绑定状态。 |
+| [ControllerAttachState](./arkts-apis-webview-e.md#controllerattachstate20) | WebviewController与Web组件的绑定状态。 |
 
 **示例：**
-点击Button可以获取当前WebViewController的绑定状态并输出日志。
+点击Button可以获取当前WebviewController的绑定状态并输出日志。
 
 ```ts
 // xxx.ets
@@ -9544,7 +9559,7 @@ struct WebComponent {
 
 on(type: 'controllerAttachStateChange', callback: Callback&lt;ControllerAttachState&gt;): void
 
-注册WebViewController绑定状态事件，通过Callback方式获取WebViewController绑定状态的变化通知。
+注册WebviewController绑定状态事件，通过Callback方式获取WebviewController绑定状态的变化通知。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -9552,8 +9567,8 @@ on(type: 'controllerAttachStateChange', callback: Callback&lt;ControllerAttachSt
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| type | string | 是 | 表示注册WebViewController绑定状态事件，固定为"controllerAttachStateChange"。 |
-| callback | Callback<[ControllerAttachState](./arkts-apis-webview-e.md#controllerattachstate20)> | 是 | WebViewController绑定状态改变时的回调函数。 |
+| type | string | 是 | 表示注册WebviewController绑定状态事件，固定为"controllerAttachStateChange"。 |
+| callback | Callback<[ControllerAttachState](./arkts-apis-webview-e.md#controllerattachstate20)> | 是 | WebviewController绑定状态改变时的回调函数。 |
 
 **示例：**
 
@@ -9563,7 +9578,7 @@ on(type: 'controllerAttachStateChange', callback: Callback&lt;ControllerAttachSt
 
 off(type: 'controllerAttachStateChange', callback?: Callback&lt;ControllerAttachState&gt;): void
 
-取消WebViewController绑定状态事件的注册，取消后将不再接收Callback通知。
+取消WebviewController绑定状态事件的注册，取消后将不再接收Callback通知。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -9571,8 +9586,8 @@ off(type: 'controllerAttachStateChange', callback?: Callback&lt;ControllerAttach
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| type | string | 是 | 表示注册WebViewController绑定状态事件，固定为"controllerAttachStateChange"。 |
-| callback | Callback<[ControllerAttachState](./arkts-apis-webview-e.md#controllerattachstate20)> | 否 | WebViewController绑定状态发生改变时的回调函数，默认情况下不填写回调函数。如果填写了Callback，将仅取消注册该特定的回调。如果不填写Callback，将取消注册所有回调。<br>传入null或undefined时会抛出异常错误码401。 |
+| type | string | 是 | 表示注册WebviewController绑定状态事件，固定为"controllerAttachStateChange"。 |
+| callback | Callback<[ControllerAttachState](./arkts-apis-webview-e.md#controllerattachstate20)> | 否 | WebviewController绑定状态发生改变时的回调函数，默认情况下不填写回调函数。如果填写了Callback，将仅取消注册该特定的回调。如果不填写Callback，将取消注册所有回调。<br>传入null或undefined时会抛出异常错误码401。 |
 
 **示例：**
 
@@ -9632,7 +9647,7 @@ struct WebComponent {
 
 waitForAttached(timeout: number):Promise&lt;ControllerAttachState&gt;
 
-异步等待WebViewController与Web组件绑定完成，绑定完成或超时触发回调，通过Promise方式返回当前[ControllerAttachState](./arkts-apis-webview-e.md#controllerattachstate20)状态。
+异步等待WebviewController与Web组件绑定完成，绑定完成或超时触发回调，通过Promise方式返回当前[ControllerAttachState](./arkts-apis-webview-e.md#controllerattachstate20)状态。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -9651,7 +9666,7 @@ waitForAttached(timeout: number):Promise&lt;ControllerAttachState&gt;
 
 **示例：**
 
-在初始化阶段设置WebViewController等待绑定完成，超时时间为1000ms。若绑定完成或者超时则会触发回调。
+在初始化阶段设置WebviewController等待绑定完成，超时时间为1000ms。若绑定完成或者超时则会触发回调。
 
 ```ts
 // xxx.ets
@@ -9929,7 +9944,7 @@ avoidVisibleViewportBottom(avoidHeight: number): void
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
 | 17100001 | Init error. The WebviewController must be associated with a Web component. |
-| 801 | Capability not supported. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 
 **示例：**
 
@@ -9997,6 +10012,7 @@ setErrorPageEnabled(enable: boolean): void
 ```ts
 // xxx.ets
 import { webview } from '@kit.ArkWeb';
+import { BusinessError } from '@kit.BasicServicesKit';
 @Entry
 @Component
 struct WebComponent {
@@ -10005,11 +10021,13 @@ struct WebComponent {
     Column() {
       Web({ src: 'www.example.com', controller: this.controller })
        .onControllerAttached(() => {
-            this.controller.setErrorPageEnabled(true);
-            if (!this.controller.getErrorPageEnabled()) {
-                this.controller.setErrorPageEnabled(true);
-            }
-        })
+        try {
+          this.controller.setErrorPageEnabled(true);
+          console.info('errorPageEnabled: ' + this.controller.getErrorPageEnabled());
+        } catch (error) {
+          console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+        }
+      })
     }
   }
 }
@@ -10042,6 +10060,7 @@ getErrorPageEnabled(): boolean
 ```ts
 // xxx.ets
 import { webview } from '@kit.ArkWeb';
+import { BusinessError } from '@kit.BasicServicesKit';
 @Entry
 @Component
 struct WebComponent {
@@ -10050,11 +10069,13 @@ struct WebComponent {
     Column() {
       Web({ src: 'www.example.com', controller: this.controller })
        .onControllerAttached(() => {
-            this.controller.setErrorPageEnabled(true);
-            if (!this.controller.getErrorPageEnabled()) {
-                this.controller.setErrorPageEnabled(true);
-            }
-        })
+        try {
+          let enabled: boolean = this.controller.getErrorPageEnabled();
+          console.info('errorPageEnabled: ' + enabled);
+        } catch (error) {
+          console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+        }
+      })
     }
   }
 }
@@ -10156,7 +10177,7 @@ struct WebComponent {
 
 getBlanklessInfoWithKey(key: string): BlanklessInfo
 
-获取页面首屏加载预测信息（详细说明见[BlanklessInfo](./arkts-apis-webview-i.md#blanklessinfo20)），并开始本次加载过渡帧生成，应用根据此信息确定是否需要启用无白屏加载。必须与[setBlanklessLoadingWithKey](#setblanklessloadingwithkey20)接口配套使用，并且必须在触发加载页面的接口之前或在`onLoadIntercept`中调用。需在`WebViewController`与Web组件绑定后才能使用。
+获取页面首屏加载预测信息（详细说明见[BlanklessInfo](./arkts-apis-webview-i.md#blanklessinfo20)），并开始本次加载过渡帧生成，应用根据此信息确定是否需要启用无白屏加载。必须与[setBlanklessLoadingWithKey](#setblanklessloadingwithkey20)接口配套使用，并且必须在触发加载页面的接口之前或在`onLoadIntercept`中调用。需在`WebviewController`与Web组件绑定后才能使用。
 
 > **说明：**
 >
@@ -10534,7 +10555,7 @@ static setScrollbarMode(scrollbarMode: ScrollbarMode): void
 >
 > - 根据滚动条模式，改变当前应用所有web滚动条模式为常驻滚动条或非常驻滚动条。
 > - 若[forceDisplayScrollBar](./arkts-basic-components-web-attributes.md#forcedisplayscrollbar14)接口与当前接口同时设置，forceDisplayScrollBar接口设置不生效。
-> - 该接口需要在WebViewController绑定Web组件之前调用。
+> - 该接口需要在WebviewController绑定Web组件之前调用。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -10937,7 +10958,11 @@ struct WebComponent {
 
 resumeMicrophone(): void
 
-恢复当前网页麦克风捕获。使用麦克风功能前请在module.json5中添加权限: ohos.permission.MICROPHONE，具体权限的添加方法请参考[在配置文件中声明权限](../../security/AccessToken/declare-permissions.md#在配置文件中声明权限)。
+恢复当前网页麦克风捕获。
+
+> **说明：** 
+> 
+> 请在module.json5中添加权限：ohos.permission.MICROPHONE，具体权限的添加方法请参考[在配置文件中声明权限](../../security/AccessToken/declare-permissions.md#在配置文件中声明权限)。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -11204,9 +11229,6 @@ struct WebComponent {
         .onControllerAttached(() => {
           try {
             this.userAgent = this.controller.getUserAgent();
-            let metaData: webview.UserAgentMetadata = new webview.UserAgentMetadata();
-            metaData.setPlatform("OpenHarmony");
-            this.controller.setCustomUserAgent(this.userAgent);
             let enabled: boolean = webview.WebviewController.getUserAgentClientHintsEnabled();
             console.info("isUserAgentClientHintsEnabled:", enabled);
             webview.WebviewController.setUserAgentClientHintsEnabled(true);
@@ -11765,7 +11787,6 @@ setNavigationThrottle(throttle: NavigationThrottle): void
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 17100001 | Init error. The WebviewController must be associated with a Web component. |
 
 **示例：**
@@ -11974,11 +11995,10 @@ static setDataDirectorySuffix(suffix: string): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[Webview错误码](errorcode-webview.md)、[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[Webview错误码](errorcode-webview.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | ------------------------------------------------------------ |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed. The suffix only supports letters and digits with length 1 to 128. |
 | 17100025 | Engine already initialized. The suffix must be set before the web engine is initialized. |
 | 17100026 | Data directory suffix has already been set. Only one suffix can be set per process. |
 
@@ -12265,14 +12285,6 @@ static setGlobalWebSiteConfigCallback(callback: OnQueryWebSiteConfigCallback): v
 | ------ | ---- | ---- | ---- |
 | callback | [OnQueryWebSiteConfigCallback](./arkts-apis-webview-t.md#onquerywebsiteconfigcallback) | 是 | 全局站点配置查询回调。传入**null**表示清除当前已注册的回调。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[Webview错误码](errorcode-webview.md)。
-
-| 错误码ID | 错误信息 |
-| -------- | -------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed. |
-
 **示例：**
 
 ```ts
@@ -12345,7 +12357,7 @@ getLastPostMessageUrl(): string
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 17100001 | Init error. The WebviewController must be associated with a Web component. |
+| 17100001 | Init error. The WebviewController must be associated with a Web component. Ensure that the WebviewController is associated with a Web component before calling this method. |
 
 **示例：**
 
@@ -12644,7 +12656,7 @@ revokeDevicePermissions(hardwareType: WebHardwareType, origin: string, incognito
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
 | hardwareType | [WebHardwareType](./arkts-apis-webview-e.md#webhardwaretype) | 是 | 硬件设备类型。 |
-| origin | string | 是 | 网站。须符合RFC 6454，最大长度为512；非法或超长时抛出17100011。 |
+| origin | string | 是 | 网站。须符合RFC 6454，最大长度为512个字符；非法或超长时抛出17100011。 |
 | incognito | boolean | 否 | 是否处于隐私模式。<br>- true：处于隐私模式<br>- false：处于普通模式<br>默认值：false。 |
 
 **错误码：**
@@ -12704,7 +12716,7 @@ revokeDevicePermissions(hardwareType: WebHardwareType, origin: string, device: W
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
 | hardwareType | [WebHardwareType](./arkts-apis-webview-e.md#webhardwaretype) | 是 | 硬件设备类型。 |
-| origin | string | 是 | 网站。须符合RFC 6454，最大长度为512；非法或超长时抛出17100011。 |
+| origin | string | 是 | 网站。须符合RFC 6454，最大长度为512个字符；非法或超长时抛出17100011。 |
 | device | [WebDeviceIdentifier](./arkts-apis-webview-i.md#webdeviceidentifier) | 是 | 被撤销权限的设备标识。 |
 | incognito | boolean | 否 | 是否处于隐私模式。<br>- true：处于隐私模式<br>- false：处于普通模式<br>默认值：false。 |
 
@@ -12772,7 +12784,7 @@ setDeviceGuardPolicy(hardwareType: WebHardwareType, policy: WebDeviceGuardPolicy
 | ------ | ---- | ---- | ---- |
 | hardwareType | [WebHardwareType](./arkts-apis-webview-e.md#webhardwaretype) | 是 | 硬件设备类型。 |
 | policy | [WebDeviceGuardPolicy](./arkts-apis-webview-e.md#webdeviceguardpolicy) | 是 | 防护策略。指定origin时可取ASK、BLOCK或DEFAULT；未指定origin（即设置全局策略）时仅可取ASK或BLOCK，取DEFAULT时按ASK处理。 |
-| origin | string | 否 | 网站。须符合RFC 6454，最大长度为512；未指定时设置全局策略，非法或超长时抛出17100011。 |
+| origin | string | 否 | 网站。须符合RFC 6454，最大长度为512个字符；未指定时设置全局策略，非法或超长时抛出17100011。 |
 | incognito | boolean | 否 | 是否处于隐私模式。<br>- true：处于隐私模式<br>- false：处于普通模式<br>默认值：false。 |
 
 **错误码：**
@@ -12855,7 +12867,7 @@ getDeviceGuardPolicy(hardwareType: WebHardwareType, origin?: string, incognito?:
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
 | hardwareType | [WebHardwareType](./arkts-apis-webview-e.md#webhardwaretype) | 是 | 硬件设备类型。 |
-| origin | string | 否 | 网站。须符合RFC 6454，最大长度为512；未指定时查询全局策略，非法或超长时抛出17100011。 |
+| origin | string | 否 | 网站。须符合RFC 6454，最大长度为512个字符；未指定时查询全局策略，非法或超长时抛出17100011。 |
 | incognito | boolean | 否 | 是否处于隐私模式。<br>- true：处于隐私模式<br>- false：处于普通模式<br>默认值：false。 |
 
 **返回值：**

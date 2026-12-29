@@ -4,7 +4,7 @@
 <!--Owner: @boxwall-->
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 AudioStreamManager是音频系统中的音频流管理模块。本模块提供音频流生命周期管理能力，包括音频渲染器和采集器的信息查询、状态监听、音效模式管理等。当开发者需要实时掌握音频流状态变化以优化音频应用用户体验时，使用本模块接口完成相关操作。
 
@@ -142,7 +142,10 @@ audioStreamManager.getCurrentAudioCapturerInfoArray((err: BusinessError, audioCa
     console.error(`Failed to obtain current audio capturer info array. Code: ${err.code}, message: ${err.message}`);
     return;
   }
-  console.info(`Succeeded in obtaining current audio capturer info array, audioCapturerChangeInfoArray: ${JSON.stringify(audioCapturerChangeInfoArray)}.`);
+  console.info(`Succeeded in obtaining current audio capturer info array, count: ${audioCapturerChangeInfoArray.length}.`);
+  for (let i = 0; i < audioCapturerChangeInfoArray.length; i++) {
+    console.info(`streamId for ${i} is: ${audioCapturerChangeInfoArray[i].streamId}`);
+  }
 });
 ```
 

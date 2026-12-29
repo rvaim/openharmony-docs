@@ -6,7 +6,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=108aa11c2ceb50c68f8417aa3c60f1dcb55dabdd translatedAt=2026-09-23T01:24:56.997Z pushedAt=2026-09-24T06:00:14.105Z -->
+<!-- md-trans-meta sourceCommit=2097c45f346fd1d1e67bcde3a1efe42845ad7b15 translatedAt=2026-12-15T11:48:52.927Z pushedAt=2026-12-16T07:52:36.357Z nl=1 -->
 
 ## Overview
 
@@ -93,7 +93,7 @@ Adds the header information to the client request.
 
 | Type| Description|
 | -- | -- |
-| int | **0** if the operation is successful; a non-0 value otherwise. For details about the return values, see **OH_Websocket_ErrCode**.|
+| int | The return value **0** indicates successful execution. If the return value is not 0, it indicates failure. For details about the return value, see [WebSocket_ErrCode](capi-net-websocket-type-h.md#websocket_errcode). |
 
 ### OH_WebSocketClient_Connect()
 
@@ -124,7 +124,7 @@ Connects the WebSocket client to the server.
 
 | Type| Description|
 | -- | -- |
-| int | **0** if the operation is successful; a non-0 value otherwise. For details about the return values, see **OH_Websocket_ErrCode**.|
+| int | The return value **0** indicates successful execution. If the return value is not 0, it indicates failure. For details about the return value, see [WebSocket_ErrCode](capi-net-websocket-type-h.md#websocket_errcode). |
 
 ### OH_WebSocketClient_Send()
 
@@ -155,7 +155,7 @@ Sends data from the WebSocket client to the server.
 
 | Type| Description|
 | -- | -- |
-| int | **0** if the operation is successful; a non-0 value otherwise. For details about the return values, see **OH_Websocket_ErrCode**.|
+| int | The return value **0** indicates successful execution. If the return value is not 0 indicates failure. For details about the return value, see [WebSocket_ErrCode](capi-net-websocket-type-h.md#websocket_errcode). |
 
 ### OH_WebSocketClient_Close()
 
@@ -185,7 +185,7 @@ Closes the connection on the WebSocket client.
 
 | Type| Description|
 | -- | -- |
-| int | **0** if the operation is successful; a non-0 value otherwise. For details about the return values, see **OH_Websocket_ErrCode**.|
+| int | The return value **0** indicates successful execution. If the return value is not 0, it indicates failure. For details about the return value, see [WebSocket_ErrCode](capi-net-websocket-type-h.md#websocket_errcode). |
 
 ### OH_WebSocketClient_Destroy()
 
@@ -221,5 +221,5 @@ Releases the WebSocket connection context and resources. Usage:
 
 | Type| Description|
 | -- | -- |
-| int | **0** if the operation is successful; a non-0 value otherwise. For details about the return values, see **OH_Websocket_ErrCode**.|
+| int | The return value **0** indicates successful execution. If the return value is not 0, it indicates failure. For details about the return value, see [WebSocket_ErrCode](capi-net-websocket-type-h.md#websocket_errcode). |
 

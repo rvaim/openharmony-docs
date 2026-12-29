@@ -6,7 +6,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=3186fe26194e8e3bb50c26df22fad33d7d33dcfd translatedAt=2026-09-23T02:18:27.988Z pushedAt=2026-09-24T06:00:14.208Z -->
+<!-- md-trans-meta sourceCommit=2f87b9dfe2b0c8123e363983479a312814a874c2 translatedAt=2026-12-15T12:07:00.460Z pushedAt=2026-12-16T07:52:36.385Z nl=1 -->
 
 The **policy** module provides APIs for managing network policies, through which you can control and manage the data volume used.
 
@@ -502,7 +502,7 @@ Obtains the metering network policy. This API uses an asynchronous callback to r
 
 | Name  | Type                                                       | Mandatory| Description                    |
 | -------- | ----------------------------------------------------------- | ---- | ------------------------ |
-| callback | AsyncCallback\<Array\<[NetQuotaPolicy](#netquotapolicy)>> | Yes  | Callback used to return the result.  .|
+| callback | AsyncCallback\<Array\<[NetQuotaPolicy](#netquotapolicy)>> | Yes  | Callback used to return the result.|
 
 **Error codes**
 
@@ -1007,7 +1007,7 @@ Obtains the UIDs contained in the sleep mode trustlist. This API uses an asynchr
 
 | Name  | Type                          | Mandatory| Description                    |
 | -------- | ------------------------------ | ---- | ------------------------ |
-| callback | AsyncCallback\<Array\<number>> | Yes  | Callback used to return the result.  .|
+| callback | AsyncCallback\<Array\<number>> | Yes  | Callback used to return the result.|
 
 **Error codes**
 
@@ -1092,7 +1092,7 @@ Obtains whether the specified UID can access the background network. This API us
 | Name  | Type                                                         | Mandatory| Description                    |
 | -------- | ------------------------------------------------------------- | ---- | ------------------------ |
 | uid      | number                                                        | Yes   | Unique identifier of the app. The value is a positive integer within the range of int32_t.           |
-| callback | AsyncCallback\<[NetBackgroundPolicy](#netbackgroundpolicy)> | Yes  | Callback used to return the result.  .|
+| callback | AsyncCallback\<[NetBackgroundPolicy](#netbackgroundpolicy)> | Yes  | Callback used to return the result.|
 
 **Error codes**
 
@@ -1485,7 +1485,7 @@ Obtains the UID array contained in the power save mode trustlist. This API uses 
 
 | Name  | Type                          | Mandatory| Description                    |
 | -------- | ------------------------------ | ---- | ------------------------ |
-| callback | AsyncCallback\<Array\<number>> | Yes  | Callback used to return the result.  .|
+| callback | AsyncCallback\<Array\<number>> | Yes  | Callback used to return the result.|
 
 **Error codes**
 
@@ -1515,7 +1515,7 @@ policy.getPowerSaveTrustlist((error: BusinessError, data: number[]) => {
 
 getPowerSaveTrustlist(): Promise\<Array\<number>>
 
-Obtains the UID array contained in the sleep mode trustlist. This API uses a promise to return the result.
+Obtains the UID array contained in the power saving mode whitelist. This API uses a promise to return the result.
 
 **System API**: This is a system API.
 

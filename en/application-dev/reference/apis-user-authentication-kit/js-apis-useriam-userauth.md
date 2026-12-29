@@ -6,7 +6,7 @@
 <!--Designer: @lichangting518-->
 <!--Tester: @jane_lz-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=55df9c11d6d7c450cc6d9d1ac7b0b998394459f6 translatedAt=2026-09-20T01:53:43.135Z pushedAt=2026-09-20T03:14:17.278Z -->
+<!-- md-trans-meta sourceCommit=78ca9bfbf077e423e885a33c492805bdeed496c2 translatedAt=2026-12-17T06:25:22.879Z pushedAt=2026-12-23T01:42:53.021Z nl=1 -->
 
 The **userAuth** module is the core module for user authentication in OpenHarmony. It provides authentication capabilities in scenarios such as device unlocking, payment verification, and application login.
 
@@ -147,7 +147,7 @@ Enumerates the intermediate states of identity authentication. This enum is used
 
 ## EnrolledState<sup>12+</sup>
 
-Represents the state of a credential enrolled. This API is used to describe the current state of enrolled authentication credentials (such as face, fingerprint, and companion device), including the credential digest and quantity. The application can call the [getEnrolledState](#userauthgetenrolledstate12) API to query the credential status, and check whether the user's credentials have changed (for example, whether a fingerprint, face, or companion device is added or deleted) to perform corresponding service processing.
+Represents the state of an enrolled credential. This API is used to describe the current state of enrolled authentication credentials (such as face, fingerprint, and companion device), including the credential digest and quantity. The application can call the [getEnrolledState()](#userauthgetenrolledstate12) API to query the credential status, and check whether the user's credentials have changed (for example, whether a fingerprint, face, or companion device is added or deleted) to perform corresponding service processing.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -221,7 +221,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | ------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 12500002 | General operation error. |
 | 12500005 | The authentication type is not supported. |
 | 12500008 | The parameter is out of range. |
@@ -280,8 +280,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | ------- |
-| 201 | Permission denied. |
-| 401 | Parameter error. Possible causes: <br>1.Mandatory parameters are left unspecified. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 12500002 | General operation error. |
 | 12500005 | The authentication type is not supported. |
 | 12500010 | The type of credential has not been enrolled. |
@@ -329,7 +328,7 @@ Represents the information presented on the user authentication page. This API i
 
 ## UserAuthResult<sup>10+</sup>
 
-Represents the user authentication result. If the authentication is successful, the authentication type and token information are returned. If the authentication fails, the corresponding error code is returned. This API is used to describe the result information after the authentication is complete. The application can obtain the result through the **onResult** callback of [IAuthCallback](#iauthcallback10).
+Represents the user authentication result. If the authentication is successful, the authentication type and token information are returned. If the authentication fails, the corresponding error code is returned. This API is used to describe the result information after the authentication is complete. The application can obtain the result through the onResult() callback of [IAuthCallback](#iauthcallback10).
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -341,6 +340,22 @@ Represents the user authentication result. If the authentication is successful, 
 | token    | Uint8Array                     |  No |  Yes | Token information returned when the authentication is successful. The token contains the credentials for user authentication and can be used for subsequent security operation verification (such as payment confirmation and sensitive data access). The maximum length of a token is 1024 bytes. The token contains the challenge value used during authentication. The service can verify the challenge value to prevent replay attacks.|
 | authType | [UserAuthType](#userauthtype8) |  No |  Yes | Authentication type that is actually used when the authentication is successful. If multiple authentication types are specified in the **authType** field of [AuthParam](#authparam10), this field identifies the authentication type that the user selects and completes.                          |
 | enrolledState<sup>12+</sup> | [EnrolledState](#enrolledstate12) |  No |  Yes | Enrolled credential status returned when the authentication is successful. It contains the digest and quantity of the current authentication types. The application can compare this value with the previously saved value to determine whether the user credential has changed. If authentication result reuse is enabled and the credential (face or fingerprint) used for the previous authentication has been deleted, the values of **credentialCount** and **credentialDigest** in the returned **enrolledState** are both **0**.|
+
+## AuthCallbackOnResultFunc
+
+type AuthCallbackOnResultFunc = (result: UserAuthResult) => void
+
+Triggered to return the authentication result. If the authentication succeeds, the token information of the successful authentication can be obtained through [UserAuthResult](#userauthresult10).
+
+**Since:** 26.1.0
+
+**System capability**: SystemCapability.UserIAM.UserAuth.Core
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ---- | ---- | ---- |
+| result | [UserAuthResult](#userauthresult10) | Yes | User authentication result. Contains information such as the authentication result code and authentication token. |
 
 ## IAuthCallback<sup>10+</sup>
 
@@ -547,7 +562,7 @@ Defines the callback to return the intermediate authentication status. This call
 
 | Name| Type                               | Mandatory| Description      |
 | ------ | -----------------------------------| ---- | ---------- |
-| authTipInfo | [AuthTipInfo](#authtipinfo20)   | Yes  | Intermediate authentication status. It contains the authentication type (**tipType**) and status code (**tipCode**). The application should perform the corresponding processing based on the value of **tipCode**:<br>- **COMPARE_FAILURE(1)**: Prompt the user to try again.<br>- **TIMEOUT(2)**: Prompt the user that the operation has timed out.<br>- **TEMPORARILY_LOCKED(3)**: Prompt the user to wait for unlocking.<br>- **PERMANENTLY_LOCKED(4)**: Prompt the user to use PIN authentication.<br>- **WIDGET_LOADED(5)**: The authentication screen has been loaded and initialization can be performed.<br>- **WIDGET_RELEASED(6)**: The authentication screen has been released, and the subsequent operations can be performed.<br>- **COMPARE_FAILURE_WITH_FROZEN(7)**: Prompt the user that the authentication fails and the authenticator is locked.|
+| authTipInfo | [AuthTipInfo](#authtipinfo20)   | Yes   | Authentication intermediate state. Includes the authentication type (**tipType**), state code (**tipCode**), and optional extended information (**extraInfo**). The application should perform the corresponding handling based on **tipCode**:<br>- **COMPARE_FAILURE(1)**: Prompt the user to try again.<br>- **TIMEOUT(2)**: Prompt the user that the operation timed out.<br>- **TEMPORARILY_LOCKED(3)**: Prompt the user to wait until the freeze is lifted.<br>- **PERMANENTLY_LOCKED(4)**: Prompt the user that a PIN unlock is required.<br>- **WIDGET_LOADED(5)**: The authentication UI is loaded, and initialization can be performed.<br>- **WIDGET_RELEASED(6)**: The authentication UI is released, and subsequent operations can be performed.<br>- **COMPARE_FAILURE_WITH_FROZEN(7)**: Prompt the user that authentication failed and the user is frozen. |
 
 **Example**
 <!--code_no_check-->
@@ -599,7 +614,7 @@ try {
 
 Provides APIs for user authentication. The user authentication widget is supported. This API provides complete user authentication capabilities, including subscribing to authentication results and intermediate states, and starting and canceling authentication. The unified authentication widget provides users with a standardized authentication UI and consistent authentication experience.
 
-Before using the APIs of **UserAuthInstance**, you must obtain a **UserAuthInstance** instance by using [getUserAuthInstance](#userauthgetuserauthinstance10).
+Before using the APIs of **UserAuthInstance**, you must obtain a **UserAuthInstance** instance by using [getUserAuthInstance()](#userauthgetuserauthinstance10).
 
 > **NOTE**<br>
 >
@@ -624,7 +639,7 @@ Subscribes to the user authentication result. This API is used to obtain the fin
 | Name  | Type                             | Mandatory| Description                                      |
 | -------- | --------------------------------- | ---- | ------------------------------------------ |
 | type     | 'result'                          | Yes   | Event type used to return the authentication result. It is triggered when [start()](#start10) is called, identity authentication is initiated, and the authentication interaction is completed. |
-| callback | [IAuthCallback](#iauthcallback10) | Yes  | Callback used to return the user authentication result.    |
+| callback | [IAuthCallback](#iauthcallback10) | Yes | Callback function used to return the authentication result. |
 
 **Error codes**
 
@@ -632,7 +647,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message                |
 | -------- | ------------------------ |
-| 401      | Parameter error. Possible causes: <br>1.Mandatory parameters are left unspecified. <br>2.Incorrect parameter types. <br>3.Parameter verification failed. |
+| 401      | [Sync] Parameter error. Possible causes: <br>1.Mandatory parameters are left unspecified. <br>2.Incorrect parameter types. <br>3.Parameter verification failed. |
 | 12500002 | General operation error. |
 
 **Example 1**
@@ -771,7 +786,7 @@ Unsubscribes from the user authentication result. This API is commonly used in t
 | Name  | Type                             | Mandatory| Description                                      |
 | -------- | --------------------------------- | ---- | ------------------------------------------ |
 | type     | 'result'                          | Yes  | Event type. The value is **result**, which indicates the authentication result.|
-| callback | [IAuthCallback](#iauthcallback10) | No  | Callback used to return the user authentication result. If this parameter is not passed, the value passed when the [on('result')](#onresult10-1) API is called is used by default.|
+| callback | [IAuthCallback](#iauthcallback10) | No | Callback to unsubscribe. If this parameter is not passed, the value passed when the [on('result')](#onresult10-1) API is called is used by default. |
 
 **Error codes**
 
@@ -779,7 +794,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message                |
 | -------- | ------------------------ |
-| 401      | Parameter error. Possible causes: <br>1.Mandatory parameters are left unspecified. <br>2.Incorrect parameter types. <br>3.Parameter verification failed. |
+| 401      | [Sync] Parameter error. Possible causes: <br>1.Mandatory parameters are left unspecified. <br>2.Incorrect parameter types. <br>3.Parameter verification failed. |
 | 12500002 | General operation error. |
 
 **Example**
@@ -832,11 +847,12 @@ start(): void
 
 Starts authentication. This API is commonly used in the following service scenarios: initiating identity authentication when a user taps the payment button; performing authentication when a user logs in to an application; confirming identity when a user accesses sensitive data or performs sensitive operations.
 
-> **NOTE**<br>
+> **NOTE**
 >
-> Each **UserAuthInstance** can be used for authentication only once. To perform authentication again, you must obtain a new **UserAuthInstance**.
+> - Each **UserAuthInstance** can be used for only one authentication process. To perform authentication again, a new **UserAuthInstance** instance must be obtained.
+> - When an application needs to initiate background authentication, it must apply for **ohos.permission.USER_AUTH_FROM_BACKGROUND**. This capability and permission are available only to system applications.
 
-**Required permissions**:
+**Required permissions**: 
 
 - Since API version 20: **ohos.permission.ACCESS_BIOMETRIC** or **ohos.permission.USER_AUTH_FROM_BACKGROUND** (open only to system applications and can initiate authentication in the background)
 
@@ -852,8 +868,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message                                        |
 | -------- | ------------------------------------------------ |
-| 201      | Permission denied. Possible causes: <br>1.No permission to access biometric. <br>2.No permission to start authentication from background.|
-| 401      | Parameter error. Possible causes: <br>1.Incorrect parameter types. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 12500001 | Authentication failed. <br> Applicable versions: 10 to 19                         |
 | 12500002 | General operation error.                         |
 | 12500003 | Authentication canceled.                         |
@@ -926,8 +941,7 @@ Cancels this authentication. This API is commonly used in the following scenario
 
 | ID| Error Message                       |
 | -------- | ------------------------------- |
-| 201      | Permission denied. |
-| 401      | Parameter error. Possible causes: <br>1.Incorrect parameter types. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 12500002 | General operation error.        |
 
 **Example**
@@ -1143,7 +1157,7 @@ Obtains a [UserAuthInstance](#userauthinstance10) instance for user authenticati
 
 | Type                                   | Description                      |
 | --------------------------------------- | -------------------------- |
-| [UserAuthInstance](#userauthinstance10) | **UserAuthInstance** instance that supports UI. After obtaining the instance, call [on('result')](#onresult10-1) to subscribe to the authentication result, and then call [start](#start10) to start authentication. After the authentication is complete, you can obtain the authentication result through a callback.|
+| [UserAuthInstance](#userauthinstance10) | **UserAuthInstance** instance that supports UI. After obtaining the instance, call [on('result')](#onresult10-1) to subscribe to the authentication result, and then call [start()](#start10) to start authentication. After the authentication is complete, you can obtain the authentication result through a callback. |
 
 **Error codes**
 
@@ -1151,7 +1165,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message                                        |
 | -------- | ------------------------------------------------ |
-| 401      | Parameter error. Possible causes: <br>1.Mandatory parameters are left unspecified. <br>2.Incorrect parameter types. <br>3.Parameter verification failed.   |
+| 401      | [Sync] Parameter error. Possible causes: <br>1.Mandatory parameters are left unspecified. <br>2.Incorrect parameter types. <br>3.Parameter verification failed.   |
 | 12500002 | General operation error.                         |
 | 12500005 | The authentication type is not supported.        |
 | 12500006 | The authentication trust level is not supported. |
@@ -1259,7 +1273,7 @@ Defines the callback for the user recognition result.
 
 ## UserRecognitionMgr
 
-Provides the APIs for querying and subscribing to user recognition results. You can obtain an instance through [getUserRecognitionMgr](#userauthgetuserrecognitionmgr).
+Provides APIs for querying and subscribing to user recognition results. Obtain an instance through [getUserRecognitionMgr()](#userauthgetuserrecognitionmgr).
 
 > **NOTE**
 >
@@ -1387,7 +1401,7 @@ Unsubscribes from the user recognition result change event.
 
 | Name | Type | Mandatory | Description |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------ |
-| callback | [UserRecognitionResultCallback](#userrecognitionresultcallback) | No | Callback to be canceled. Only the callback subscribed through [onUserRecognitionChange](#onuserrecognitionchange) of this instance can be canceled. If this parameter is not specified, all callbacks registered under this instance are canceled. |
+| callback | [UserRecognitionResultCallback](#userrecognitionresultcallback) | No | Callback to be canceled. It can only cancel the callback subscribed through [onUserRecognitionChange](#onuserrecognitionchange) of this instance; if not specified, all registered callbacks under this instance are canceled. |
 
 **Error codes**
 
@@ -1447,7 +1461,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID | Error Message                 |
 | -------- | ------------------------ |
-| 201      | Permission denied.       |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 
 **Example**
 
@@ -1673,7 +1687,7 @@ try {
           // do others.
       }
     }
-  } as userAuth.AuthEvent);
+  });
   auth.start();
   console.info('auth start successfully.');
 } catch (error) {
@@ -1756,7 +1770,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | ------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 401 | Parameter error. |
 | 12500001 | Authentication failed. |
 | 12500002 | General operation error. |
@@ -1808,7 +1822,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | ------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 401 | Parameter error. |
 | 12500002 | General operation error. |
 
@@ -1893,6 +1907,13 @@ getAvailableStatus(authType: UserAuthType, authTrustLevel: AuthTrustLevel): void
 
 Checks whether the specified authentication capability is supported. This API is used to check whether the current device supports the specified authentication type and authentication trust level. It helps an application determine whether the authentication capability is available before initiating authentication, thereby avoiding unnecessary authentication failures. If the query is successful (no error is thrown), the authentication capability is available. If an error is thrown, the application should determine the cause based on the error code and take appropriate measures.
 
+> **NOTE**
+>
+> - If no corresponding executor is enrolled, the system does not support the authentication capability, and 12500005 must be returned.
+> - If the corresponding executor is enrolled and the function is not disabled, but the authentication security level is lower than that specified by the service, 12500006 must be returned.
+> - If the corresponding executor is enrolled and the function is not disabled, but the user has not enrolled credentials, 12500010 must be returned.
+> - If the corresponding executor is enrolled and the function is not disabled, but the password has expired, 12500013 must be returned.
+
 **Required permissions**: ohos.permission.ACCESS_BIOMETRIC
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
@@ -1903,22 +1924,8 @@ Checks whether the specified authentication capability is supported. This API is
 
 | Name        | Type                              | Mandatory| Description                      |
 | -------------- | ---------------------------------- | ---- | -------------------------- |
-| authType       | [UserAuthType](#userauthtype8)     | Yes  | Authentication type. This parameter specifies the authentication type to be queried. The options are **FACE**, **FINGERPRINT**, **PIN**, and **COMPANION_DEVICE**.<br>Note:<br>PIN is supported since API version 11.<br>COMPANION_DEVICE query is supported since API version 26.0.0.|
+| authType       | [UserAuthType](#userauthtype8)     | Yes   | Authentication type. Used to specify the authentication type to query. Supports **FACE** (face), **FINGERPRINT** (fingerprint), PIN (password), and **COMPANION_DEVICE** (companion device).<br>**NOTE**<br>PIN query is supported since API version 11.<br>**COMPANION_DEVICE** query is supported since API version 26.0.0.<br>**Note:** If the lock screen password registered by the user is a 4-digit PIN, its authentication trust level is ATL3. When this API is called to query whether password authentication at the ATL4 level is supported, 12500010 must be returned.|
 | authTrustLevel | [AuthTrustLevel](#authtrustlevel8) | Yes  | Authentication trust level. This parameter specifies the authentication trust level to be queried. The valid values are **ATL1(10000)**, **ATL2(20000)**, **ATL3(30000)**, and **ATL4(40000)**. A higher level indicates a higher requirement on the liveness detection capability of the authentication solution.      |
-
-> The mechanism for returning the error code is as follows:
->
-> Error code 12500005 is returned if the authentication executor is not registered and the specified authentication capability is not supported.
->
-> Error code 12500006 is returned if the authentication executor has been registered, the authentication functionality is not disabled, but the authentication trust level is lower than that specified by the service.
->
-> Error code 12500010 is returned if the authentication executor has been registered, the authentication functionality is not disabled, but the user has not enrolled credential.
->
-> Error code 12500013 is returned if the authentication executor has been registered, the authentication functionality is not disabled, but the password has expired.
-
-> **NOTE**
->
-> If **getAvailableStatus** is called to check whether lock screen password authentication at ATL4 is supported for a user who has enrolled a 4-digit PIN as the lock screen password (the authentication trust level is ATL3), error code 12500010 will be returned.
 
 **Error codes**
 
@@ -1926,8 +1933,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | ------- |
-| 201 | Permission denied. |
-| 401 | Parameter error. Possible causes: <br>1.Mandatory parameters are left unspecified. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 12500002 | General operation error. |
 | 12500005 | The authentication type is not supported. |
 | 12500006 | The authentication trust level is not supported. |
@@ -1964,7 +1970,7 @@ Enumerates the authentication result codes. They include all success codes and e
 | TRUST_LEVEL_NOT_SUPPORT          | 12500006      | The authentication trust level is not supported. It indicates that the specified authentication trust level is higher than the highest level that the current authentication type can achieve. You are advised to lower the authentication trust level or use a more secure authentication type.<br> **Atomic service API**: This API can be used in atomic services since API version 12.|
 | BUSY                             | 12500007      | The system is busy. It indicates that the authentication service is busy processing other requests. You are advised to try again later.<br> **Atomic service API**: This API can be used in atomic services since API version 12.     |
 | INVALID_PARAMETERS<sup>20+</sup> | 12500008      | The parameter verification fails. It indicates that the passed parameters do not meet the requirements, for example, the parameter type is incorrect or the parameter value is out of range. You are advised to check the parameters and call the API again.<br> **Atomic service API**: This API can be used in atomic services since API version 20.  |
-| LOCKED                           | 12500009      | The authenticator is locked. It indicates that the authenticator enters the freeze state because authentication fails for multiple consecutive times. The user needs to wait until the freeze is removed or use the PIN to unlock before continuing authentication. You can call [getAuthLockState](#userauthgetauthlockstate22) to query the specific freeze state.<br> **Atomic service API**: This API can be used in atomic services since API version 12.  |
+| LOCKED                           | 12500009      | The authenticator is locked. It indicates that the authenticator enters the frozen state because authentication fails for multiple consecutive times. The user must wait until the freeze is removed or use the PIN to unlock before continuing authentication. You can call [getAuthLockState()](#userauthgetauthlockstate22) to query the specific frozen state.<br> **Atomic service API**: This API can be used in atomic services since API version 12.  |
 | NOT_ENROLLED                     | 12500010      | The user has not enrolled the specified system identity authentication credential. It indicates that the user has not enrolled the requested authentication type (for example, fingerprint authentication is requested but the user has not enrolled a fingerprint). You are advised to guide the user to enroll the corresponding credential first.<br> **Atomic service API**: This API can be used in atomic services since API version 12. |
 | CANCELED_FROM_WIDGET<sup>10+</sup> | 12500011 | The user cancels the system authentication mode and selects the application-defined authentication. It indicates that the user taps the navigation button on the authentication API and selects the custom authentication mode provided by the application. The application needs to bring up the custom authentication API.<br> **Atomic service API**: This API can be used in atomic services since API version 12. |
 | PIN_EXPIRED<sup>12+</sup> | 12500013 | The lock screen password has expired. It indicates that the system lock screen password has expired (for example, an enterprise policy requires the password to be changed periodically). The user needs to update the lock screen password before continuing to use the authentication function.<br> **Atomic service API**: This API can be used in atomic services since API version 12. |
@@ -2429,7 +2435,7 @@ Obtains an **Authenticator** instance for user authentication.
 **Example**
 ```ts
 import { userAuth } from '@kit.UserAuthenticationKit';
-  
+
 let authenticator = userAuth.getAuthenticator();
 ```
 

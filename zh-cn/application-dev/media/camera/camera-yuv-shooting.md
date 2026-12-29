@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 从API version 23开始，相机框架提供YUV格式图片拍照能力。与普通拍照相比，YUV拍照获取到的是未经过编码的图像数据，完整保留了传感器捕获的原始亮度和色度信息，适用于视频编码或专业处理。同时，拍摄过程会产生更高的能耗开销，保存会占用更多的存储空间。
 
@@ -107,9 +107,9 @@
        await this.getMainPixelmap(context, picture);
        Logger.info(TAG_LOG, 'picture getMainPixelmap X');
      
-       Logger.info(TAG_LOG, 'picture releasePicture E');
+       Logger.info(TAG_LOG, 'picture Release E');
        await this.releasePicture(picture);
-       Logger.info(TAG_LOG, 'picture releasePicture X');
+       Logger.info(TAG_LOG, 'picture Release X');
      }
      
      async packToFileFromPixelMap(context : Context, pixelMap : image.PixelMap) {
@@ -185,7 +185,7 @@
      
      // 释放资源。
      async releasePicture(pictureObj : image.Picture) {
-       let funcName = 'releasePicture';
+       let funcName = 'Release';
        if (pictureObj != null) {
          pictureObj.release();
          if (pictureObj.getMainPixelmap() == null) {
@@ -199,7 +199,7 @@
      }
      ```
 
-   - **分段式拍照（PhotoAvailable）开发流程**：
+   - **分段式拍照（photoAssetAvailable）开发流程**：
 
      - 在会话[commitConfig](../../reference/apis-camera-kit/arkts-apis-camera-Session.md#commitconfig11-1)前注册分段式拍照回调。
      - 在分段式拍照回调函数中获取图片信息，解析出pixelMap数据，做自定义业务处理。
@@ -303,7 +303,6 @@
      Logger.info(TAG_LOG, 'capture start.');
      const degree = await this.getPhotoDegree();
      let rotation = this.getPhotoRotation(this.output!, degree);
-     rotation = camera.ImageRotation.ROTATION_0;
      Logger.info(TAG_LOG, `rotation: ${rotation}.`);
      let settings: camera.PhotoCaptureSetting = {
        quality: camera.QualityLevel.QUALITY_LEVEL_HIGH,  // 设置图片质量。
@@ -324,7 +323,7 @@
 
 在相机应用开发过程中，可以随时监听拍照输出流状态，包括拍照流开始、拍照帧的开始与结束、拍摄下一张图片是否就绪、拍照输出流的错误等。
 
-- 通过注册固定的captureStart回调函数监听拍照开始结果，当photoOutput创建成功时，即可监听。在相机设备准备开始当前拍照时触发，该事件返回此次拍照的captureId。
+- 通过注册固定的captureStartWithInfo回调函数监听拍照开始结果，当photoOutput创建成功时，即可监听。在相机设备准备开始当前拍照时触发，该事件返回此次拍照的captureId。
 
   <!-- @[set_capture_start_cb](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/YUVPhotoSample/camera/src/main/ets/cameramanagers/PhotoManager.ets) -->
   

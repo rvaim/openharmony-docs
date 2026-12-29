@@ -224,6 +224,8 @@ getLastWindow(ctx: BaseContext, callback: AsyncCallback&lt;Window&gt;): void
 
 自由窗口状态下，[独立子窗](../../windowmanager/window-type-overview.md#辅助窗口)不在接口的计算范围内。
 
+子窗通过[bindWindowCrossProcess()](arkts-apis-window-Window.md#bindwindowcrossprocess)绑定跨进程父窗（即[伴随式子窗](../../windowmanager/window-type-overview.md#辅助窗口)）后，该子窗不在接口的计算范围内，子窗所在进程与跨进程父窗所在进程调用本接口均无法获取该子窗。
+
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
@@ -299,6 +301,8 @@ getLastWindow(ctx: BaseContext): Promise&lt;Window&gt;
 若无应用子窗口或子窗口未调用[showWindow()](arkts-apis-window-Window.md#showwindow9)进行显示，则返回应用主窗口。
 
 自由窗口状态下，[独立子窗](../../windowmanager/window-type-overview.md#辅助窗口)不在接口的计算范围内。
+
+子窗通过[bindWindowCrossProcess()](arkts-apis-window-Window.md#bindwindowcrossprocess)绑定跨进程父窗（即[伴随式子窗](../../windowmanager/window-type-overview.md#辅助窗口)）后，该子窗不在接口的计算范围内，子窗所在进程与跨进程父窗所在进程调用本接口均无法获取该子窗。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -1134,14 +1138,14 @@ getMainWindowSnapshot(windowId: Array&lt;number&gt;, config: WindowSnapshotConfi
 
 | 参数名    | 类型    | 必填 | 说明                                          |
 | --------- | ------- | ---- | --------------------------------------------- |
-| windowId | Array&lt;number&gt; | 是   | 需要获取截图的主窗口ID列表。可通过[window.getAllMainWindowInfo()](#windowgetallmainwindowinfo21)获取到主窗口windowId。当windowId为null、undefined、小于0、存在重复值或数量超过512个时，返回错误码401；当windowId大于0但不存在对应窗口时，返回undefined。|
+| windowId | Array&lt;number&gt; | 是   | 需要获取截图的主窗口ID列表。可通过<br>[window.getAllMainWindowInfo()](#windowgetallmainwindowinfo21)获取全部应用的主窗口ID。<br>也可通过[getWindowProperties()](arkts-apis-window-Window.md#getwindowproperties9)方法获取窗口ID。<br>当传入的windowId数组存在以下任一情况时，返回错误码[401](../errorcode-universal.md#401-函数参数数量或参数类型不匹配)：<br>- windowId为null或undefined；<br>- windowId中存在重复值；<br>- windowId的数量超过512个；<br>- windowId中任一元素小于等于0；<br>- windowId中任一元素大于0但不存在对应窗口。|
 | config | [WindowSnapshotConfiguration](arkts-apis-window-i.md#windowsnapshotconfiguration21) | 是 | 获取窗口截图时的配置信息。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | ------------------- | ------------------------ |
-| Promise&lt;Array&lt;[image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md) \| undefined&gt;&gt; | Promise对象。截图的PixelMap列表，按传入的窗口ID数组的顺序排列。当窗口ID合法但无法找到对应的主窗口时，返回undefined。 |
+| Promise&lt;Array&lt;[image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md) \| undefined&gt;&gt; | Promise对象。截图的PixelMap列表，按传入的窗口ID数组的顺序排列。当窗口ID合法但无法找到对应的主窗口时，返回[401](../errorcode-universal.md#401-函数参数数量或参数类型不匹配)。 |
 
 **错误码：**
 
@@ -1150,6 +1154,7 @@ getMainWindowSnapshot(windowId: Array&lt;number&gt;, config: WindowSnapshotConfi
 | 错误码ID | 错误信息                       |
 | -------- | ------------------------------ |
 | 201      | Permission verification failed. |
+| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 801      | Capability not supported. Failed to call the API due to limited device capabilities. |
 | 1300003  | This window manager service works abnormally. |
 
@@ -1294,7 +1299,7 @@ setWindowPosition(list: Array&lt;WindowPositionParams&gt;): Promise&lt;void&gt;
 
 调整当前应用进程中一个或多个主窗口的Z序。支持的调整方式请见[WindowPosition](arkts-apis-window-e.md#windowposition)枚举。使用Promise异步回调。
 
-不支持调整位于[虚拟屏](../../displaymanager/display-terminology.md#虚拟屏)上的主窗口的Z序。
+不支持调整位于[虚拟屏](../../displaymanager/display-terminology.md#virtual-screen虚拟屏)上的主窗口的Z序。
 
 **需要权限：** ohos.permission.WINDOW_TOPMOST（当设置主窗口置顶，或将处于置顶状态的主窗口取消置顶时需申请，非置顶状态的窗口设置取消置顶时则不需要该权限）
 

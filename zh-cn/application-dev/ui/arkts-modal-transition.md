@@ -275,7 +275,7 @@ struct BindContentCoverDemo {
 完整示例和效果如下。
 
 
-<!-- @[bind_sheet_demo](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/Animation/entry/src/main/ets/pages/modalTransition/template2/BindSheetDemo.ets) -->
+<!-- @[bind_sheet_demo](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/Animation/entry/src/main/ets/pages/modalTransition/template2/BindSheetDemo.ets) --> 
 
 ``` TypeScript
 import { common } from '@kit.AbilityKit';
@@ -364,8 +364,8 @@ struct BindSheetDemo {
         .alignItems(VerticalAlign.Center)
         .padding({ left: 15, top: 15, bottom: 15 })
         .backgroundColor(Color.White)
-        // 通过选定的半模态接口，绑定模态展示界面，style中包含两个参数，一个是设置半模态的高度，不设置时默认高度是Large，
-        // 一个是是否显示控制条DragBar，默认是true显示控制条，通过onDisappear控制状态变量变换。
+        // 通过选定的半模态接口，绑定模态展示界面，options中包含半模态高度、控制条、退出回调等参数，不设置高度时默认高度是LARGE，
+        // 不设置控制条时默认是true显示控制条，通过onDisappear回调控制状态变量变换。
         .bindSheet(this.isShowSheet, this.mySheet(), {
           height: 300,
           dragBar: false,
@@ -456,7 +456,7 @@ struct BindMenuDemo {
 完整示例和效果如下。
 
 
-<!-- @[bind_context_menu_demo](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/Animation/entry/src/main/ets/pages/modalTransition/template4/BindContextMenuDemo.ets) -->
+<!-- @[bind_context_menu_demo](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/Animation/entry/src/main/ets/pages/modalTransition/template4/BindContextMenuDemo.ets) --> 
 
 ``` TypeScript
 import { common } from '@kit.AbilityKit';
@@ -471,7 +471,7 @@ struct BindContextMenuDemo {
     $r('app.string.modal_transition_text26'),
     // 请将$r('app.string.modal_transition_text27')替换为实际资源文件，在本示例中该资源文件的value值为"搜一搜"
     $r('app.string.modal_transition_text27')];
-  // 请将$r('app.media.icon_2')替换为实际资源文件 
+  // 请将$r('app.media.icon_1'), $r('app.media.icon_2')替换为实际资源文件 
   private pics: Resource[] = [$r('app.media.icon_1'), $r('app.media.icon_2')];
 
   // 通过@Builder构建自定义菜单项

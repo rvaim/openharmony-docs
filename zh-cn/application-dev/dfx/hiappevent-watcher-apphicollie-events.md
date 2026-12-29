@@ -19,7 +19,7 @@
 
 > **说明：**
 >
-> 任务执行超时事件支持在[应用分身](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/app-clone)场景下使用 HiAppEvent 进行订阅，不支持在原子化服务场景下使用HiAppEvent 进行订阅，从 API version 22 开始支持在[输入法应用](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/inputmethod-application-guide)场景下使用 HiAppEvent 进行订阅。
+> 任务执行超时事件支持在[应用分身](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/app-clone)场景下使用HiAppEvent进行订阅，支持在原子化服务场景下使用HiAppEvent进行订阅，从API version 22开始支持在[输入法应用](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/inputmethod-application-guide)场景下使用HiAppEvent进行订阅。
 
 ## 检测原理
 
@@ -39,7 +39,7 @@
 | process_name | string | 应用的进程名称。 |
 | pid | number | 应用的进程ID。 |
 | uid | number | 应用的用户ID。 |
-| uuid | string | 根据故障信息生成的故障特征码，用于标识特征相同的崩溃故障。 |
+| uuid | string | 根据故障信息生成的故障特征码，用于标识特征相同的任务执行超时故障。 |
 | exception | object | 异常信息，详见[exception字段说明](#exception字段说明)。 |
 | hilog | string[] | 日志信息。 |
 | peer_binder | string[] | binder调用信息，binder调用链及相关抓栈信息。 |

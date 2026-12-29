@@ -6,6 +6,7 @@
 <!--Designer: @piggyguy; @wangyang2022-->
 <!--Tester: @fredyuan912-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=c19c76b24f04efd74f06c69da5eea5e1edc07571 translatedAt=2026-12-14T07:08:09.409Z pushedAt=2026-12-14T07:14:21.935Z nl=1 -->
 
 This section provides enumeration types related to UIContext, which are used to configure scenarios such as keyboard avoidance, dynamic frame rate scenes, node rendering states, gesture listening, custom keyboard continuation, and text selection clearing policies.
 
@@ -84,7 +85,7 @@ Enumerates triggering phases of gesture callbacks, corresponding to the action c
 | Name  | Value  | Description      |
 | ------ | ---- | ---------- |
 | WILL_START | 0 | The gesture has been successfully recognized by the system, and the **onActionStart** or **onAction** callback will be triggered immediately. If the gesture is bound to **onActionStart**, the callback is triggered at **onActionStart**. If the gesture is bound to **onAction**, the callback is triggered at **onAction**. If both are bound, the callback is triggered at **onActionStart** with priority. If neither is bound, no callback will be triggered. Containers with built-in gesture callbacks (such as scrollable containers) support the **onActionStart** or **onAction** callback triggering mechanism by default. For these containers, callbacks can be triggered without explicit binding.|
-| WILL_END | 1 | The gesture has been determined to be in an ended state (typically occurring when the user lifts their finger to terminate the interaction). The **onActionEnd** callback will be triggered immediately, but the gesture must be explicitly bound to **onActionEnd**. Containers with built-in gesture callbacks (such as scrolling containers) support gesture end status determination by default. The **onActionEnd** callback can be triggered without explicit binding.|
+| WILL_END | 1 | The gesture has been determined to be in an ended state (typically occurring when the user lifts their finger to terminate the interaction). The **onActionEnd** callback will be triggered immediately, but the gesture must be explicitly bound to **onActionEnd**. Containers with built-in gesture callbacks (such as scrollable containers) support gesture end status determination by default. The **onActionEnd** callback can be triggered without explicit binding.|
 
 ## GestureListenerType<sup>20+</sup>
 
@@ -128,9 +129,9 @@ Enumerates resolution strategies for **UIContext** objects.
 
 Sets whether the custom keyboard remains persistent during input field switches.
 
-When enabled, the customer keyboard will remain displayed without being dismissed and re-launched during input field switches.
+When enabled, the custom keyboard will remain displayed without being dismissed and re-launched during input field switches.
 
-When disabled, the customer keyboard will dismiss and re-launch during input field switches.
+When disabled, the custom keyboard will dismiss and re-launch during input field switches.
 
 **Atomic service API**: This API can be used in atomic services since API version 23.
 
@@ -159,3 +160,21 @@ Enumerates text selection clearing policies.
 | ------ | ---- | ---------- |
 | KEEP_SELECTED_TEXT_ON_EXTERNAL_TOUCH | 0 | When the user touches outside the text component, the text selection and handles are retained.|
 | CLEAR_SELECTED_TEXT_ON_EXTERNAL_TOUCH | 1 | When the user touches outside the text component, the text selection and handles are cleared.|
+
+## NodeSensitiveInputEventType
+
+Enumerates the input event types that can be reported through the node-sensitive input listener. The event object is carried by the member field matching this type in [NodeSensitiveInputInfo](arkts-apis-uicontext-i.md#nodesensitiveinputinfo).
+
+**Since**: 26.1.0
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
+
+| Name | Value | Description |
+| -------- | -------- | -------- |
+| TOUCH | 0 | Touch event. The event object is carried by the **touchEvent** field of [NodeSensitiveInputInfo](arkts-apis-uicontext-i.md#nodesensitiveinputinfo). |
+| MOUSE | 1 | Mouse event. The event object is carried by the **mouseEvent** field of [NodeSensitiveInputInfo](arkts-apis-uicontext-i.md#nodesensitiveinputinfo). |
+| KEY | 2 | Key event. The event object is carried by the **keyEvent** field of [NodeSensitiveInputInfo](arkts-apis-uicontext-i.md#nodesensitiveinputinfo). |

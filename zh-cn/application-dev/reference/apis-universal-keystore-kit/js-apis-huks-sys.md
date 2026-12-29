@@ -170,7 +170,7 @@ deleteKeyItemAsUser(userId: number, keyAlias: string, huksOptions: HuksOptions) 
 
 **示例：**
 
-- 以下代码示例接口调用的前置条件同上文[generateKeyItemAsUser](#huksgeneratekeyitemasuser)的前置条件
+- 以下代码示例接口调用的前置条件同上文[generateKeyItemAsUser()](#huksgeneratekeyitemasuser)的前置条件
 
 ```ts
 /* 以删除AES密钥为例 */
@@ -290,7 +290,7 @@ importKeyItemAsUser(userId: number, keyAlias: string, huksOptions: HuksOptions) 
 
 **示例：**
 
-- 以下代码示例接口调用的前置条件同上文[generateKeyItemAsUser](#huksgeneratekeyitemasuser)的前置条件
+- 以下代码示例接口调用的前置条件同上文[generateKeyItemAsUser()](#huksgeneratekeyitemasuser)的前置条件
 
 ```ts
 /* 以导入AES密钥为例 */
@@ -393,7 +393,7 @@ attestKeyItemAsUser(userId: number, keyAlias: string, huksOptions: HuksOptions) 
 
 **示例：**
 
-- 以下代码示例接口调用的前置条件同上文[generateKeyItemAsUser](#huksgeneratekeyitemasuser)的前置条件
+- 以下代码示例接口调用的前置条件同上文[generateKeyItemAsUser()](#huksgeneratekeyitemasuser)的前置条件
 
 ```ts
 /* 以RSA密钥证明为例 */
@@ -550,7 +550,7 @@ anonAttestKeyItemAsUser(userId: number, keyAlias: string, huksOptions: HuksOptio
 
 **示例：**
 
-- 以下代码示例接口调用的前置条件同上文[generateKeyItemAsUser](#huksgeneratekeyitemasuser)的前置条件
+- 以下代码示例接口调用的前置条件同上文[generateKeyItemAsUser()](#huksgeneratekeyitemasuser)的前置条件
 
 ```ts
 /* 以RSA匿名密钥证明为例 */
@@ -717,7 +717,7 @@ anonAttestKeyItemOfflineAsUser(userId: number, keyAlias: string, params: HuksPar
 
 **示例：**
 
-- 以下代码示例接口调用的前置条件同上文[generateKeyItemAsUser](#huksgeneratekeyitemasuser)的前置条件
+- 以下代码示例接口调用的前置条件同上文[generateKeyItemAsUser()](#huksgeneratekeyitemasuser)的前置条件
 
 ```ts
 /* 以ECC离线匿名密钥证明为例 */
@@ -857,7 +857,7 @@ importWrappedKeyItemAsUser(userId: number, keyAlias: string, wrappingKeyAlias: s
 
 **示例：**
 
-- 以下代码示例接口调用的前置条件同上文[generateKeyItemAsUser](#huksgeneratekeyitemasuser)的前置条件。
+- 以下代码示例接口调用的前置条件同上文[generateKeyItemAsUser()](#huksgeneratekeyitemasuser)的前置条件。
 - 注意：下文密码学相关的变量（如initializationVector、associatedData、nonce）赋值，均为参考样例，不能直接适用于业务功能逻辑。开发者需要根据自身场景使用合适的初始值。
 
 ```ts
@@ -1533,7 +1533,7 @@ exportKeyItemAsUser(userId: number, keyAlias: string, huksOptions: HuksOptions) 
 
 **示例：**
 
-- 以下代码示例接口调用的前置条件同上文[generateKeyItemAsUser](#huksgeneratekeyitemasuser)的前置条件
+- 以下代码示例接口调用的前置条件同上文[generateKeyItemAsUser()](#huksgeneratekeyitemasuser)的前置条件
 
 ```ts
 /* 以导出RSA公钥为例 */
@@ -1656,7 +1656,7 @@ getKeyItemPropertiesAsUser(userId: number, keyAlias: string, huksOptions: HuksOp
 
 **示例：**
 
-- 以下代码示例接口调用的前置条件同上文[generateKeyItemAsUser](#huksgeneratekeyitemasuser)的前置条件
+- 以下代码示例接口调用的前置条件同上文[generateKeyItemAsUser()](#huksgeneratekeyitemasuser)的前置条件
 
 ```ts
 /* 以查询AES密钥属性为例 */
@@ -1775,7 +1775,7 @@ hasKeyItemAsUser(userId: number, keyAlias: string, huksOptions: HuksOptions) : P
 
 **示例：**
 
-- 以下代码示例接口调用的前置条件同上文[generateKeyItemAsUser](#huksgeneratekeyitemasuser)的前置条件
+- 以下代码示例接口调用的前置条件同上文[generateKeyItemAsUser()](#huksgeneratekeyitemasuser)的前置条件
 
 ```ts
 /* 以查询AES密钥是否存在为例 */
@@ -1851,7 +1851,7 @@ export default function HuksAsUserTest() {
 
 initSessionAsUser(userId: number, keyAlias: string, huksOptions: HuksOptions) : Promise\<HuksSessionHandle>
 
-指定用户身份初始化密钥会话。使用Promise异步回调。huks.initSessionAsUser, huks.updateSession, huks.finishSession为三段式接口，需要一起使用。
+指定用户身份初始化密钥会话。使用Promise异步回调。huks.initSessionAsUser(), huks.updateSession(), huks.finishSession()为三段式接口，需要一起使用。
 
 **系统接口：** 此接口为系统接口。
 
@@ -1864,14 +1864,14 @@ initSessionAsUser(userId: number, keyAlias: string, huksOptions: HuksOptions) : 
 | 参数名   | 类型                                              | 必填 | 说明                                             |
 | -------- | ------------------------------------------------- | ---- | ------------------------------------------------ |
 | userId   | number                                            | 是   | 用户ID。                 |
-| keyAlias | string                                            | 是   | initSessionAsUser操作密钥的别名。                             |
+| keyAlias | string                                            | 是   | initSessionAsUser()操作密钥的别名。                             |
 | huksOptions  | [HuksOptions](js-apis-huks.md#huksoptions)        | 是   | 用于初始化密钥会话时所需的参数集合，包括密钥用途、密钥算法、密钥长度等必选参数。 |
 
 **返回值：**
 
 | 类型                                | 说明                                               |
 | ----------------------------------- | -------------------------------------------------- |
-| Promise\<[HuksSessionHandle](js-apis-huks.md#hukssessionhandle9)> | Promise对象，返回HuksSessionHandle，其中handle成员为生成的会话句柄，用于后续[huks.updateSession](js-apis-huks.md#huksupdatesession9-2)、[huks.finishSession](js-apis-huks.md#huksfinishsession9-2)、[huks.abortSession](js-apis-huks.md#huksabortsession9-1)操作。 |
+| Promise\<[HuksSessionHandle](js-apis-huks.md#hukssessionhandle9)> | Promise对象，返回HuksSessionHandle，其中handle成员为生成的会话句柄，用于后续[huks.updateSession()](js-apis-huks.md#huksupdatesession9-2)、[huks.finishSession()](js-apis-huks.md#huksfinishsession9-2)、[huks.abortSession()](js-apis-huks.md#huksabortsession9-1)操作。 |
 
 **错误码：**
 
@@ -1896,7 +1896,7 @@ initSessionAsUser(userId: number, keyAlias: string, huksOptions: HuksOptions) : 
 
 **示例：**
 
-- 以下代码示例接口调用的前置条件同上文[generateKeyItemAsUser](#huksgeneratekeyitemasuser)的前置条件
+- 以下代码示例接口调用的前置条件同上文[generateKeyItemAsUser()](#huksgeneratekeyitemasuser)的前置条件
 - 注意：下文密码学相关的变量（如initializationVector）赋值，均为参考样例，不能直接适用于业务功能逻辑。开发者需要根据自身场景使用合适的初始值。
 
 ```ts

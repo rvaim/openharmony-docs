@@ -56,7 +56,7 @@ let callback = (result: mechanicManager.AttachStateChangeInfo) => {
 };
 
 // 打印日志，表示开始注册监听
-console.info('Register');
+console.info('Registering attachStateChange event listener.');
 // 注册"attachStateChange"事件监听，当设备连接状态变化时触发callback回调
 mechanicManager.on("attachStateChange", callback);
 // 打印日志，表示注册监听成功
@@ -100,7 +100,7 @@ let callback = (result: mechanicManager.AttachStateChangeInfo) => {
   console.info(`'callback result:' ${result}`);
 };
 
-console.info('Unregister');
+console.info('Unregistering trackingStateChange event listener.');
 // 取消注册"attachStateChange"事件监听
 mechanicManager.off("attachStateChange", callback);
 console.info('Succeeded in unregistering callback.');
@@ -137,7 +137,7 @@ if (!isSupported) {
   console.info('The control function is not supported.');
   return;
 }
-console.info('Query device list');
+console.info('Querying attached mechanical devices list.');
 // 调用getAttachedMechDevices方法获取已连接的机械体设备列表
 let mechanicInfos = mechanicManager.getAttachedMechDevices();
 console.info(`'device list:' ${mechanicInfos}`);
@@ -176,7 +176,7 @@ if (!isSupported) {
   console.info('The control function is not supported.');
   return;
 }
-console.info('Enable tracing');
+console.info('Enabling camera tracking feature.');
 // 调用setCameraTrackingEnabled方法，参数true表示启用摄像头跟踪
 mechanicManager.setCameraTrackingEnabled(true);
 console.info('Succeeded in enabling tracking.');
@@ -214,7 +214,7 @@ if (!isSupported) {
   console.info('The control function is not supported.');
   return;
 }
-console.info('Get tracking status');
+console.info('Getting current camera tracking status.');
 // 调用getCameraTrackingEnabled方法获取当前摄像头跟踪是否启用
 let enabled = mechanicManager.getCameraTrackingEnabled();
 console.info(`'current tracking status:' ${enabled}`);
@@ -257,7 +257,7 @@ let callback = (result: mechanicManager.TrackingEventInfo) => {
   console.info(`'callback result:' ${result}`);
 };
 
-console.info('Register');
+console.info('Registering trackingStateChange event listener.');
 // 注册"trackingStateChange"事件监听，当跟踪状态变化时触发callback回调
 mechanicManager.on("trackingStateChange", callback);
 console.info('Succeeded in registering callback.');
@@ -300,7 +300,7 @@ let callback = (result: mechanicManager.TrackingEventInfo) => {
   console.info(`'callback result:' ${result}`);
 };
 
-console.info('Unregister');
+console.info('Unregistering attachStateChange event listener.');
 // 取消注册"trackingStateChange"事件监听
 mechanicManager.off("trackingStateChange", callback);
 console.info('Succeeded in unregistering callback.');
@@ -338,7 +338,7 @@ if (!isSupported) {
   console.info('The control function is not supported.');
   return;
 }
-console.info('Query layout');
+console.info('Querying current camera tracking layout.');
 // 调用getCameraTrackingLayout方法获取当前摄像头跟踪布局
 let layout = mechanicManager.getCameraTrackingLayout();
 console.info(`'Succeeded in querying layout, current layout:' ${layout}`);
@@ -369,7 +369,7 @@ isControlSupported(mechDeviceType?: MechDeviceType): boolean
 **示例：**
 
 ```ts
-console.info('Check whether control is supported');
+console.info('Checking if mechanical device control is supported by current device.');
 // 调用isControlSupported方法，传入MechDeviceType.GIMBAL_DEVICE类型，判断是否支持云台设备控制
 let isSupported = mechanicManager.isControlSupported(mechanicManager.MechDeviceType.GIMBAL_DEVICE);
 console.info(`isSupported: ${isSupported}`);
@@ -429,6 +429,7 @@ console.info(`isSupported: ${isSupported}`);
 | 名称         | 值  | 说明              |
 | ----------- | ---- | --------------- |
 | GIMBAL_DEVICE | 0 | 便携式云台设备。 |
+| POCKET_GIMBAL_CAMERA_DEVICE | 3 | 口袋云台相机。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 
 ## AttachState
 

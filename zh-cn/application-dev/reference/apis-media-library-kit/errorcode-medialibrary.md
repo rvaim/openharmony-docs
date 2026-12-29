@@ -4,7 +4,7 @@
 <!--Owner: @yixiaoff-->
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 > **说明：**
 >
@@ -169,6 +169,11 @@ File Real Path isn't existed.
 1. fileUri指向的文件不存在。
 2. fileUri指向的文件已删除。
 3. URI格式无法解析到有效真实路径。
+
+**处理步骤**
+
+1. 检查文件是否还存在。
+2. 检查URI是否正确。
 
 ## 23800102 显示名称无效
 

@@ -9,7 +9,7 @@
 
 ShellCmdResult是测试框架中用于封装Shell命令执行结果的数据对象，它包含stdResult（标准输出内容）和exitCode（退出码）两个关键属性，为测试脚本提供了结构化的命令执行结果访问方式。
 
-该模块适用于需要验证Shell命令执行结果或处理命令返回数据的测试场景，通过abilityDelegator的[executeShellCommand](js-apis-inner-application-abilityDelegator.md#executeshellcommand)方法获取。需要注意的是，其接口仅限测试框架中使用，不应在正式业务代码中调用。
+该模块适用于需要验证Shell命令执行结果或处理命令返回数据的测试场景，通过abilityDelegator的[executeShellCommand()](js-apis-inner-application-abilityDelegator.md#executeshellcommand)方法获取。需要注意的是，其接口仅限测试框架中使用，不应在正式业务代码中调用。
 
 > **说明：**
 > 
@@ -25,7 +25,7 @@ import { abilityDelegatorRegistry } from '@kit.TestKit';
 
 ## 使用说明
 
-调用abilityDelegator中的[executeShellCommand](js-apis-inner-application-abilityDelegator.md#executeshellcommand)方法获取ShellCmdResult实例。调用成功后，返回ShellCmdResult对象，包含Shell命令的标准输出内容（stdResult）和退出码（exitCode）。
+调用abilityDelegator中的[executeShellCommand()](js-apis-inner-application-abilityDelegator.md#executeshellcommand)方法获取ShellCmdResult实例。调用成功后，返回ShellCmdResult对象，包含Shell命令的标准输出内容（stdResult）和退出码（exitCode）。
 
 **示例：**
 ```ts

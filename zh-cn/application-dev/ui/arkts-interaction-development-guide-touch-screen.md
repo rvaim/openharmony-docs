@@ -86,7 +86,7 @@ struct PreventBubbling {
 
 重采样会合并同一个触点在同一帧内多次上报的move事件，并通过算法尽可能计算出一个合适的坐标上报给应用，因此经过重采样后的坐标信息，与底层设备真实上报的点会存在细微的差异，这些差异是有益的，经过重采样后的点通常具备更好的平滑性。
 
-重采样之前的所有原始点信息也都保留下来上报给了应用，如果需要直接处理它们，则可通过`getHistoricalPoints(): Array`来获取。
+重采样之前的所有原始点信息也都保留下来上报给了应用，如果需要直接处理它们，则可通过[getHistoricalPoints()](../reference/apis-arkui/arkui-ts/ts-universal-events-touch.md#gethistoricalpoints10)来获取。
 
 以下是一个简单示例：
 <!-- @[samp_ling](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/InterAction/entry/src/main/ets/pages/sampling/Sampling.ets) -->
@@ -214,5 +214,5 @@ struct MultipleFingerInformation {
 
 - tiltX：触控笔在设备平面上的投影与设备平面X轴的夹角。
 - tiltY：触控笔在设备平面上的投影与设备平面Y轴的夹角。
-- rollAngle：触控笔与设备平面的夹角。
+- rollAngle：手写笔绕笔身长轴方向旋转的角度，类似于螺丝刀使用时旋转的角度。
 

@@ -4,7 +4,7 @@
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 本模块提供图片处理相关的多种接口，涵盖图片区域数据访问、图片信息查询、图像解码与编码配置、元数据管理、HDR合成等能力，适用于图片解码、编码、元数据查询和HDR图像处理等场景。
 

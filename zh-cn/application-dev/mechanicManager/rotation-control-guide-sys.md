@@ -352,10 +352,10 @@
 
 **功能验证步骤**
 
-1. **设备列表查询**：调用 `getAttachedMechDevices` 接口查询当前已连接的机械体设备列表，并验证机械体设备是否正确识别。
-2. **设备转动控制**：调用 `setCameraTrackingEnabled` 关闭跟踪功能，并通过 `getCameraTrackingEnabled` 验证状态；调用 `rotate` 或 `rotateBySpeed` 控制机械体设备转动。
+1. **设备列表查询**：调用 `getAttachedMechDevices()` 接口查询当前已连接的机械体设备列表，并验证机械体设备是否正确识别。
+2. **设备转动控制**：调用 `setCameraTrackingEnabled()` 关闭跟踪功能，并通过 `getCameraTrackingEnabled()` 验证状态；调用 `rotate()` 或 `rotateBySpeed()` 控制机械体设备转动。
 
 **验证结果说明**
 
-- 如果 `getAttachedMechDevices` 返回包含机械体设备信息的列表，表示设备识别正常。
-- 如果调用 `rotate` 或 `rotateBySpeed` 后设备按预期开始转动，表示设备转动正常。
+- 如果 `getAttachedMechDevices()` 返回包含机械体设备信息的列表，表示设备识别正常。
+- 如果调用 `rotate()` 或 `rotateBySpeed()` 后设备按预期开始转动，表示设备转动正常。

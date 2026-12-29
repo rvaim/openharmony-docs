@@ -66,7 +66,7 @@ The APIs exported from the native Node-API library feature usage and behaviors b
 |FUNC|napi_create_external_arraybuffer|Allocates a JS **ArrayBuffer** with external data.|10|
 |FUNC|napi_create_object|Creates a default JS object.|10|
 |FUNC|napi_create_symbol|Creates a JS symbol.|10|
-|FUNC|napi_create_typedarray|Creates a JS **TypeArray** from an existing **ArrayBuffer**.|10|
+|FUNC|napi_create_typedarray|Creates a JS **TypedArray** from an existing **ArrayBuffer**.|10|
 |FUNC|napi_create_dataview|Creates a JS **DataView** from an existing **ArrayBuffer**.|10|
 |FUNC|napi_create_int32|Creates a JS number from C int32_t data.|10|
 |FUNC|napi_create_uint32|Creates a JS number from C uint32_t data.|10|

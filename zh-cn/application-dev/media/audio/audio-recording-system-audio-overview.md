@@ -12,7 +12,7 @@ status: active
 <!--Owner: @zyy0412-->
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 从API版本26.0.0开始，Audio Kit支持应用录制系统音频。录制系统音频通常称为内录，是指设备以系统内部播放音频作为采集源进行录制。与通过麦克风采集设备周围声音的外录不同，内录直接获取设备内部应用播放的音频数据，不受周围环境噪声影响。
 

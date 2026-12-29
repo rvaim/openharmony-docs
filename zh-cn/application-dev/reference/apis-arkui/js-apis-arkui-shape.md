@@ -263,7 +263,7 @@ constructor(options?: RectShapeOptions \| RoundRectShapeOptions)
 创建AnimatableRectShape对象。
 
 > **说明：**
-> - 构造函数参数中RectShapeOptions.radius、RoundRectShapeOptions.radiusWidth、RoundRectShapeOptions.radiusHeight，分别与[radius()](#radius)、[radiusWidth()](#radiuswidth)、[radiusHeight()](#radiusheight)方法设置的为同一属性。使用radius()、radiusWidth()、radiusHeight()方法设置的优先级更高，会覆盖构造函数中设置的对应属性值。
+> - 构造函数参数中RectShapeOptions.radius、RoundRectShapeOptions.radiusWidth、RoundRectShapeOptions.radiusHeight，分别与[radius()](#radius-1)、[radiusWidth()](#radiuswidth-1)、[radiusHeight()](#radiusheight-1)方法设置的为同一属性。使用radius()、radiusWidth()、radiusHeight()方法设置的优先级更高，会覆盖构造函数中设置的对应属性值。
 
 **起始版本：** 26.1.0
 
@@ -376,7 +376,7 @@ radiusHeight(rHeight: number \| string): AnimatableRectShape
 
 radius(radius: number | string | Array\<number &nbsp;\|&nbsp; string\>): AnimatableRectShape
 
-设置矩形形状的圆角半径，设置后各角圆弧宽高相等（圆形弧）。与[radiusWidth()](#radiuswidth)/[radiusHeight()](#radiusheight)分别设置圆弧宽高（允许椭圆弧）不同，radius()可通过数组分别指定四个角的圆角半径值；需要圆形圆角时使用radius()，需要椭圆形圆角时使用[radiusWidth()](#radiuswidth)和[radiusHeight()](#radiusheight)。
+设置矩形形状的圆角半径，设置后各角圆弧宽高相等（圆形弧）。与[radiusWidth()](#radiuswidth-1)/[radiusHeight()](#radiusheight-1)分别设置圆弧宽高（允许椭圆弧）不同，radius()可通过数组分别指定四个角的圆角半径值；需要圆形圆角时使用radius()，需要椭圆形圆角时使用[radiusWidth()](#radiuswidth-1)和[radiusHeight()](#radiusheight-1)。
 
 **起始版本：** 26.1.0
 

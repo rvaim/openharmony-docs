@@ -12,14 +12,14 @@ status: active
 <!--Owner: @chennotfound-->
 <!--Designer: @chennotfound-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 本开发指导将介绍如何使用AVPlayer开发播放功能，在不同的场景下如何设置URL。
 
 当前指导仅介绍播放URL设置方法，其他场景及完整示例代码，请参考[视频播放](video-playback.md)。
 
 当前开发指导将提供以下设置播放URL的方法：
 - [流媒体播放场景下设置URL](#流媒体播放场景下设置url)
-- [本地Raw文件播放场景下设置URL](#本地raw文件播放场景下设置url)
+- [本地文件播放场景下设置URL](#本地文件播放场景下设置url)
 
 ## 流媒体播放场景下设置URL
 **情况一：播放HTTP/HTTPS媒体资源**
@@ -52,7 +52,7 @@ status: active
    let mediaSource : media.MediaSource = media.createMediaSourceWithUrl(url,  {'aa' : 'bb', 'cc' : 'dd'});
    // 设置播放策略，设置缓冲区数据量为20s。
    let playbackStrategy : media.PlaybackStrategy =
-     {preferredWidth: 1, preferredHeight: 2, preferredBufferDuration: 3, preferredHdr: false};
+     {preferredWidth: 1, preferredHeight: 2, preferredBufferDuration: 20, preferredHdr: false};
    // 为avPlayer设置媒体来源和播放策略。
    this.avPlayer.setMediaSource(mediaSource, playbackStrategy);
    ```
@@ -114,7 +114,7 @@ status: active
    this.avPlayer.setMediaSource(mediaSource, playbackStrategy);
    ```
 
-## 本地raw文件播放场景下设置URL
+## 本地文件播放场景下设置URL
 **情况一：应用沙箱文件播放**
 
 <!-- @[raw-url](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVPlayer/AVPlayerArkTSURL/entry/src/main/ets/pages/Index.ets) -->
@@ -129,7 +129,7 @@ status: active
    this.avPlayer.url = fdPath;
    ```
 
-**情况二：本地文件播放**
+**情况二：Raw文件播放**
 
 > **说明：**
 > 当使用AVPlayer播放本地资源时，AVPlayer会独占此fd。

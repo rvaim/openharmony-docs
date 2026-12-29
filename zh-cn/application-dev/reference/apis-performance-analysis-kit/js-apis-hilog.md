@@ -17,7 +17,7 @@ hilog模块提供以下核心功能：
 
 **日志可打印判断**：通过isLoggable在打印日志前判断指定domain、tag和级别的日志是否可输出，避免无效日志打印的性能开销。
  
-**日志输出管理**：通过setOutputType设置日志输出到控制台、私有沙箱或公有沙箱，通过setOutputTypeByDomain按域ID列表精细化控制不同域的输出方式，并提供沙箱日志目录查询、沙箱日志文件获取、沙箱日志刷新与清理等管理能力。
+**日志输出管理**：通过setOutputType设置日志输出到控制台、私有沙箱或公有沙箱，通过setOutputTypeByDomainID按域ID列表精细化控制不同域的输出方式，并提供沙箱日志目录查询、沙箱日志文件获取、沙箱日志刷新与清理等管理能力。
 
 > **说明：**
 >
@@ -262,7 +262,7 @@ setMinLogLevel(level: LogLevel): void
 >
 > 如果设置的日志级别低于[全局日志级别](../../dfx/hilog.md#查看和设置日志级别)，设置不生效。
 >
-> debug版本应用下，此函数不生效。
+> 使用[debug模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)构建的应用中，此函数不生效。
 
 **原子化服务API**：从API version 15开始，该接口支持在原子化服务中使用。
 
@@ -288,7 +288,7 @@ hilog.debug(0x0001, "testTag", 'this is a debug level log, id: %{public}d', 4);
 hilog.info(0x0001, "testTag", 'this is an info level log, id: %{public}d', 5);
 ```
 
-由于全局日志起始为INFO，第一条日志可以正常打印。
+由于全局日志级别起始为INFO，第一条日志可以正常打印。
 
 在设置进程最低可打印日志级别为WARN后，第二条日志不符合该日志级别，第二条日志打印失败，第三条日志可以正常打印。
 
@@ -313,7 +313,7 @@ setLogLevel(level: LogLevel, prefer: PreferStrategy): void
 
 > **注意：**
 >
-> debug版本应用下，此函数不生效。
+> 使用[debug模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)构建的应用中，此函数不生效。
 
 **原子化服务API**：从API version 21开始，该接口支持在原子化服务中使用。
 
@@ -338,7 +338,7 @@ setLogLevel(level: LogLevel, prefer: PreferStrategy): void
 | ------ | --------------------- | ------------------------------------------------------------ |
 | UNSET_LOGLEVEL | 0 | 清除设置，实际生效的最低日志级别是系统控制的最低级别。 |
 | PREFER_CLOSE_LOG | 1 | 实际生效的最低日志级别是新设置的级别和系统控制的最低级别两个值的较大值，适用于需要严格限制日志输出的场景。 |
-| PREFER_OPEN_LOG | 2 | 实际生效的最低日志级别是新设置的级别和系统控制的最低级别两个值的较小值，适用于需要尽可能多的打开日志输出的场景。 |
+| PREFER_OPEN_LOG | 2 | 实际生效的最低日志级别是新设置的级别和系统控制的最低级别两个值的较小值，适用于需要尽可能多地打开日志输出的场景。 |
 
 **示例：**
 
@@ -348,13 +348,13 @@ setLogLevel(level: LogLevel, prefer: PreferStrategy): void
 hilog.info(0x0001, "testTag", 'this is an info level log, id: %{public}d', 1);
 hilog.setLogLevel(hilog.LogLevel.WARN, hilog.PreferStrategy.PREFER_OPEN_LOG);
 hilog.info(0x0001, "testTag", 'this is an info level log, id: %{public}d', 2);
-hilog.error(0x0001, 'testTag', 'this is an error level log, id: %{public}d', 3);
+hilog.error(0x0001, "testTag", 'this is an error level log, id: %{public}d', 3);
 hilog.setLogLevel(hilog.LogLevel.DEBUG, hilog.PreferStrategy.PREFER_CLOSE_LOG);
 hilog.debug(0x0001, "testTag", 'this is a debug level log, id: %{public}d', 4);
 hilog.info(0x0001, "testTag", 'this is an info level log, id: %{public}d', 5);
 ```
 
-由于全局日志起始为INFO，第一条日志可以正常打印。
+由于全局日志级别起始为INFO，第一条日志可以正常打印。
 
 在设置进程最低日志级别为WARN，并选择策略PREFER_OPEN_LOG后，实际生效的最低日志级别是全局日志级别INFO，所以第二条和第三条日志均可正常打印。
 
@@ -561,7 +561,7 @@ hilog.info(0x0001, "testTag", 'last output type:%{public}d', last);
 
 getOutputDir(): string
 
-返回hilog日志在沙箱中的路径，如果hilog的输出类型为DEFAULT，则返回空。
+返回hilog日志在沙箱中的路径，如果hilog的输出类型为DEFAULT，则返回空字符串。
 
 **起始版本**：26.0.0
 

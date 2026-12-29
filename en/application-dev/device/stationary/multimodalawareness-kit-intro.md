@@ -5,7 +5,7 @@
 <!--Owner: @dilligencer-->
 <!--Designer: @osmanthusblossom-->
 <!--Tester: @judan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=cd4f22afda41e76d7f2806890127a4ef4413b8d0 translatedAt=2026-11-30T10:46:51.814Z nl=2 -->
 
 Multimodal Awareness Kit allows an application to identify user activities (walking, running, driving, etc.) or postures based on the data collected by sensors including gyroscopes and acceleration sensors built in a HarmonyOS device.

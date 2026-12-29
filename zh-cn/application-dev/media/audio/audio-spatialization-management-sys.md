@@ -12,7 +12,7 @@ status: active
 <!--Owner: @tom_guo-->
 <!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 空间音频管理主要包含空间音频相关状态和能力的查询、设置与监听。
 
@@ -28,7 +28,7 @@ status: active
 
 ## 获取空间音频管理接口
 
-在使用AudioSpatializationManager的接口前，需要先调用[getSpatializationManager](../../reference/apis-audio-kit/arkts-apis-audio-AudioManager.md#getspatializationmanager18)创建AudioSpatializationManager实例。
+从API版本18开始，在使用AudioSpatializationManager的接口前，需要先调用[getSpatializationManager](../../reference/apis-audio-kit/arkts-apis-audio-AudioManager.md#getspatializationmanager18)创建AudioSpatializationManager实例。
 
   ```ts
   import { audio } from '@kit.AudioKit';

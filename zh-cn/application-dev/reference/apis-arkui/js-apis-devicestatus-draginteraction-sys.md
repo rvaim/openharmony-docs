@@ -5,7 +5,7 @@
 <!--Owner: @wuliangdong-->
 <!--Designer: @guo867-->
 <!--Tester: @zhaodengqi-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 拖拽功能模块，提供注册和取消拖拽状态监听的能力。
 

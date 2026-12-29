@@ -24,7 +24,7 @@
 
 > **说明：**
 >
-> 本模块首批接口从API version 9开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
+> - 本模块首批接口从API version 9开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 
 ## 导入模块
 
@@ -1697,7 +1697,7 @@ function printLog(data: number): void {
   console.info("taskpool: data is: " + data);
 }
 
-async function taskpoolTest(): Promise<void> {
+async function taskpoolSendDataTest(): Promise<void> {
   try {
     let task: taskpool.Task = new taskpool.Task(sendDataTest, 1);
     task.onReceiveData(printLog);
@@ -1707,13 +1707,13 @@ async function taskpoolTest(): Promise<void> {
   }
 }
 
-taskpoolTest();
+taskpoolSendDataTest();
 ```
 
 ```ts
 // 异步函数中调用该方法
 @Concurrent
-async function sendDataTest(num: number) {
+async function sendDataTestAsync(num: number) {
   let asyncSleepAndSendData = async () => {
     let asyncSleep = async (time: number): Promise<Object> => {
       return new Promise(resolve => setTimeout(resolve, time));
@@ -1725,9 +1725,9 @@ async function sendDataTest(num: number) {
   await asyncSleepAndSendData(); // 需要使用await来确保该异步函数在任务中同步执行完成。
 }
 
-function taskpoolTest() {
+async function taskpoolAwaitSendDataTest(): Promise<void> {
   try {
-    let task: taskpool.Task = new taskpool.Task(sendDataTest, 10);
+    let task: taskpool.Task = new taskpool.Task(sendDataTestAsync, 10);
     task.onReceiveData((data: number) => {
       console.info("taskpool: data is: " + data);
     });
@@ -1737,7 +1737,7 @@ function taskpoolTest() {
   }
 }
 
-taskpoolTest();
+taskpoolAwaitSendDataTest();
 ```
 
 ### onReceiveData<sup>11+</sup>
@@ -2686,24 +2686,26 @@ function additionDelay(delay: number): void {
     continue;
   }
 }
-async function asyncRunner() {
+async function asyncRunnerWithWaitingCapacity() {
   let runner:taskpool.AsyncRunner = new taskpool.AsyncRunner("runner1", 5, 5);
   for (let i = 0; i < 30; i++) {
+    const index = i;
     let task:taskpool.Task = new taskpool.Task(additionDelay, 1000);
     runner.execute(task).then(() => {
-      console.info("asyncRunner: task" + i + " done.");
+      console.info("asyncRunner: task" + index + " done.");
     }).catch((e: BusinessError) => {
-      console.error("asyncRunner: task" + i + " error." + e.code + "-" + e.message);
+      console.error("asyncRunner: task" + index + " error." + e.code + "-" + e.message);
     });
   }
 }
 
-async function asyncRunner2() {
+async function asyncRunnerDefaultCapacity() {
   let runner:taskpool.AsyncRunner = new taskpool.AsyncRunner(5);
   for (let i = 0; i < 20; i++) {
+    const index = i;
     let task:taskpool.Task = new taskpool.Task(additionDelay, 1000);
     runner.execute(task).then(() => {
-      console.info("asyncRunner: task" + i + " done.");
+      console.info("asyncRunner: task" + index + " done.");
     });
   }
 }
@@ -2888,7 +2890,7 @@ function runningCancelError() {
 
 | 名称     | 类型                | 只读 | 可选 | 说明                                                           |
 | -------- | ------------------ | ---- | ---- | ------------------------------------------------------------- |
-| timeout | number             | 否   | 是   | 超时时间，单位：ms。建议传入整数，若传入小数，会被向下取整。<br>如果省略该参数，timeout取默认值0，不执行超时逻辑。<br>**注意**：<br>1. 该超时时间非精准时间，受线程调度影响，实际超时触发时间可能与设定值存在偏差。<br>2. 如果值小于1，会被默认取0。<br>3. timeout值受系统限制，超出2^31 - 1时会溢出，timeout值为0。 |
+| timeout | number             | 否   | 是   | 超时时间，单位：ms。建议传入整数，若传入小数，会被向下取整。<br>如果省略该参数，timeout取默认值0，不执行超时逻辑。<br>**注意：**<br>1. 该超时时间非精准时间，受线程调度影响，实际超时触发时间可能与设定值存在偏差。<br>2. 如果值小于1，会被默认取0。<br>3. timeout值受系统限制，超出2^31 - 1时会溢出，timeout值为0。 |
 | priority   | [Priority](#priority)   | 否   | 是   | 任务的优先级。默认值为taskpool.Priority.MEDIUM。 |
 
 ## 其他说明

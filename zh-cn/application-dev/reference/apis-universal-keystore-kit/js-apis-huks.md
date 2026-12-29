@@ -58,7 +58,7 @@ HUKS handle结构体。
 | 名称 | 类型                                | 只读 | 可选 | 说明         |
 | ------ | ----------------------------------- | ---- | ---- | ------------ |
 | handle    | number     | 否   | 否   | 表示无符号整数类型的handle值。 |
-| challenge | Uint8Array | 否   | 是   | 表示[initSession](#huksinitsession9)操作之后获取到的challenge信息。默认为undefined。 |
+| challenge | Uint8Array | 否   | 是   | 表示[initSession()](#huksinitsession9)操作之后获取到的challenge信息。默认为undefined。 |
 
 ## HuksReturnResult<sup>9+</sup>
 
@@ -1740,7 +1740,7 @@ exportKeyItem(keyAlias: string, options: HuksOptions, callback: AsyncCallback\<H
 | 参数名   | 类型                                                 | 必填 | 说明                                                         |
 | -------- | ---------------------------------------------------- | ---- | ------------------------------------------------------------ |
 | keyAlias | string                                               | 是   | 密钥别名，应与所用密钥生成时使用的别名相同。                 |
-| options  | [HuksOptions](#huksoptions)                          | 是   | 空对象（此处传空即可）。从API version 12开始，传空默认为CE类密钥；在API version 9-12，传空默认为DE类密钥。     |
+| options  | [HuksOptions](#huksoptions)                          | 是   | 空对象（此处传空即可）。从API version 12开始，传空默认为CE类密钥；在API version 9-11，传空默认为DE类密钥。     |
 | callback | AsyncCallback<[HuksReturnResult](#huksreturnresult9)> | 是   | 回调函数。当导出密钥成功时，err为undefined，data为获取到的HuksReturnResult；否则为错误对象。HuksReturnResult中的outData返回从HUKS中导出的公钥。 |
 
 **错误码：**
@@ -2089,7 +2089,9 @@ let params: huks.HuksParam[] = [{
   value: huks.HuksKeyPurpose.HUKS_KEY_PURPOSE_UNWRAP,
 }];
 
-let encapData = new Uint8Array(784);
+// encapData为ML_KEM封装密文，应取自huks.encapsulate成功返回的outData。
+// 下面1088字节数组仅做占位演示，实际调用必须替换为encapsulate的返回值，否则会因参数无效报错。
+let encapData = new Uint8Array(1088);
 
 try {
   huks.decapsulate(keyAlias, params, encapData).then((data: huks.HuksReturnResult) => {
@@ -2556,9 +2558,9 @@ huks.hasKeyItem(keyAlias, emptyOptions).then((data) => {
 
 initSession(keyAlias: string, options: HuksOptions, callback: AsyncCallback\<HuksSessionHandle>) : void
 
-initSession操作密钥接口。使用callback异步回调。
+initSession()操作密钥接口。使用callback异步回调。
 
-huks.initSession、huks.updateSession、huks.finishSession为三段式接口，需要一起使用。
+huks.initSession()、huks.updateSession()、huks.finishSession()为三段式接口，需要一起使用。
 
 <!--RP16--><!--RP16End-->
 
@@ -2570,9 +2572,9 @@ huks.initSession、huks.updateSession、huks.finishSession为三段式接口，�
 
 | 参数名   | 类型                                                    | 必填 | 说明                                                 |
 | -------- | ------------------------------------------------------- | ---- | ---------------------------------------------------- |
-| keyAlias | string                                                  | 是   | initSession操作密钥的别名。                                 |
-| options  | [HuksOptions](#huksoptions)                             | 是   | initSession操作的参数集合。                                 |
-| callback | AsyncCallback\<[HuksSessionHandle](#hukssessionhandle9)> | 是   | 回调函数。当密钥操作init成功时，err为undefined，data为获取到的HuksSessionHandle；否则为错误对象。HuksSessionHandle的handle返回initSession生成的handle。 |
+| keyAlias | string                                                  | 是   | initSession()操作密钥的别名。                                 |
+| options  | [HuksOptions](#huksoptions)                             | 是   | initSession()操作的参数集合。                                 |
+| callback | AsyncCallback\<[HuksSessionHandle](#hukssessionhandle9)> | 是   | 回调函数。当密钥操作init()成功时，err为undefined，data为获取到的HuksSessionHandle；否则为错误对象。HuksSessionHandle的handle返回initSession()生成的handle。 |
 
 **错误码：**
 
@@ -2604,9 +2606,9 @@ huks.initSession、huks.updateSession、huks.finishSession为三段式接口，�
 
 initSession(keyAlias: string, options: HuksOptions) : Promise\<HuksSessionHandle>
 
-initSession操作密钥接口。使用Promise异步回调。
+initSession()操作密钥接口。使用Promise异步回调。
 
-huks.initSession、huks.updateSession、huks.finishSession为三段式接口，需要一起使用。
+huks.initSession()、huks.updateSession()、huks.finishSession()为三段式接口，需要一起使用。
 
 <!--RP16--><!--RP16End-->
 
@@ -2618,14 +2620,14 @@ huks.initSession、huks.updateSession、huks.finishSession为三段式接口，�
 
 | 参数名   | 类型                                              | 必填 | 说明                                             |
 | -------- | ------------------------------------------------- | ---- | ------------------------------------------------ |
-| keyAlias | string                                            | 是   | initSession操作密钥的别名。                             |
-| options  | [HuksOptions](#huksoptions)                       | 是   | initSession参数集合。                                   |
+| keyAlias | string                                            | 是   | initSession()操作密钥的别名。                             |
+| options  | [HuksOptions](#huksoptions)                       | 是   | initSession()参数集合。                                   |
 
 **返回值：**
 
 | 类型                                | 说明                                               |
 | ----------------------------------- | -------------------------------------------------- |
-| Promise\<[HuksSessionHandle](#hukssessionhandle9)> | Promise对象，返回HuksSessionHandle。HuksSessionHandle的handle返回initSession生成的handle。 |
+| Promise\<[HuksSessionHandle](#hukssessionhandle9)> | Promise对象，返回HuksSessionHandle。HuksSessionHandle的handle返回initSession()生成的handle。 |
 
 **错误码：**
 
@@ -2657,9 +2659,9 @@ huks.initSession、huks.updateSession、huks.finishSession为三段式接口，�
 
 updateSession(handle: number, options: HuksOptions, callback: AsyncCallback\<HuksReturnResult>) : void
 
-updateSession操作密钥接口。使用callback异步回调。
+updateSession()操作密钥接口。使用callback异步回调。
 
-huks.initSession、huks.updateSession、huks.finishSession为三段式接口，需要一起使用。
+huks.initSession()、huks.updateSession()、huks.finishSession()为三段式接口，需要一起使用。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -2669,9 +2671,9 @@ huks.initSession、huks.updateSession、huks.finishSession为三段式接口，�
 
 | 参数名   | 类型                                                 | 必填 | 说明                                         |
 | -------- | ---------------------------------------------------- | ---- | -------------------------------------------- |
-| handle   | number                                               | 是   | updateSession操作的uint64类型的handle值。                         |
-| options  | [HuksOptions](#huksoptions)                          | 是   | updateSession的参数集合。                           |
-| callback | AsyncCallback<[HuksReturnResult](#huksreturnresult9)> | 是   | 回调函数。当密钥操作update成功时，err为undefined，data为获取到的HuksReturnResult；否则为错误对象。 |
+| handle   | number                                               | 是   | updateSession()操作的uint64类型的handle值。                         |
+| options  | [HuksOptions](#huksoptions)                          | 是   | updateSession()的参数集合。                           |
+| callback | AsyncCallback<[HuksReturnResult](#huksreturnresult9)> | 是   | 回调函数。当密钥操作update()成功时，err为undefined，data为获取到的HuksReturnResult；否则为错误对象。 |
 
 **错误码：**
 
@@ -2704,9 +2706,9 @@ huks.initSession、huks.updateSession、huks.finishSession为三段式接口，�
 
 updateSession(handle: number, options: HuksOptions, token: Uint8Array, callback: AsyncCallback\<HuksReturnResult>) : void
 
-支持用户身份认证访问控制的updateSession操作密钥接口。使用callback异步回调。
+支持用户身份认证访问控制的updateSession()操作密钥接口。使用callback异步回调。
 
-huks.initSession、huks.updateSession、huks.finishSession为三段式接口，需要一起使用。
+huks.initSession()、huks.updateSession()、huks.finishSession()为三段式接口，需要一起使用。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -2716,10 +2718,10 @@ huks.initSession、huks.updateSession、huks.finishSession为三段式接口，�
 
 | 参数名   | 类型                                                 | 必填 | 说明                                         |
 | -------- | ---------------------------------------------------- | ---- | -------------------------------------------- |
-| handle   | number                                              | 是   | updateSession操作的uint64类型的handle值。需要使用[initSession](#huksinitsession9)接口返回的handle值，以确保操作归属同一个会话上下文。    |
-| options  | [HuksOptions](#huksoptions)                          | 是   | updateSession操作的参数集合。                       |
+| handle   | number                                              | 是   | updateSession()操作的uint64类型的handle值。需要使用[initSession()](#huksinitsession9)接口返回的handle值，以确保操作归属同一个会话上下文。    |
+| options  | [HuksOptions](#huksoptions)                          | 是   | updateSession()操作的参数集合。                       |
 | token    | Uint8Array                                           | 是   | 密钥[二次认证密钥访问控制](../../security/UniversalKeystoreKit/huks-identity-authentication-overview.md#二次认证密钥访问控制)的用户鉴权证明(AuthToken)。                         |
-| callback | AsyncCallback<[HuksReturnResult](#huksreturnresult9)> | 是   | 回调函数。当密钥操作update成功时，err为undefined，data为获取到的HuksReturnResult；否则为错误对象。 |
+| callback | AsyncCallback<[HuksReturnResult](#huksreturnresult9)> | 是   | 回调函数。当密钥操作update()成功时，err为undefined，data为获取到的HuksReturnResult；否则为错误对象。 |
 
 **错误码：**
 
@@ -2748,9 +2750,9 @@ huks.initSession、huks.updateSession、huks.finishSession为三段式接口，�
 
 updateSession(handle: number, options: HuksOptions, token?: Uint8Array) : Promise\<HuksReturnResult>
 
-updateSession操作密钥接口。使用Promise异步回调。
+updateSession()操作密钥接口。使用Promise异步回调。
 
-huks.initSession、huks.updateSession、huks.finishSession为三段式接口，需要一起使用。
+huks.initSession()、huks.updateSession()、huks.finishSession()为三段式接口，需要一起使用。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -2760,8 +2762,8 @@ huks.initSession、huks.updateSession、huks.finishSession为三段式接口，�
 
 | 参数名  | 类型                                           | 必填 | 说明                                         |
 | ------- | ---------------------------------------------- | ---- | -------------------------------------------- |
-| handle  | number                                         | 是   | updateSession操作的uint64类型的handle值。需要使用[initSession](#huksinitsession9-1)接口返回的handle值，以确保操作归属同一个会话上下文。    |
-| options | [HuksOptions](#huksoptions)                    | 是   | updateSession操作的参数集合。                       |
+| handle  | number                                         | 是   | updateSession()操作的uint64类型的handle值。需要使用[initSession()](#huksinitsession9-1)接口返回的handle值，以确保操作归属同一个会话上下文。    |
+| options | [HuksOptions](#huksoptions)                    | 是   | updateSession()操作的参数集合。                       |
 | token   | Uint8Array                                     | 否   |密钥[二次认证密钥访问控制](../../security/UniversalKeystoreKit/huks-identity-authentication-overview.md#二次认证密钥访问控制)的用户鉴权证明(AuthToken)，不填表示不进行二次认证密钥访问控制。                          |
 
 **返回值：**
@@ -2801,9 +2803,9 @@ huks.initSession、huks.updateSession、huks.finishSession为三段式接口，�
 
 finishSession(handle: number, options: HuksOptions, callback: AsyncCallback\<HuksReturnResult>) : void
 
-finishSession操作密钥接口。使用callback异步回调。
+finishSession()操作密钥接口。使用callback异步回调。
 
-huks.initSession、huks.updateSession、huks.finishSession为三段式接口，需要一起使用。
+huks.initSession()、huks.updateSession()、huks.finishSession()为三段式接口，需要一起使用。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -2813,9 +2815,9 @@ huks.initSession、huks.updateSession、huks.finishSession为三段式接口，�
 
 | 参数名   | 类型                                                 | 必填 | 说明                                         |
 | -------- | ---------------------------------------------------- | ---- | -------------------------------------------- |
-| handle   | number                                               | 是   | finishSession操作的uint64类型的handle值。需要使用[initSession](#huksinitsession9)接口返回的handle值，以确保操作归属同一个会话上下文。 |
-| options  | [HuksOptions](#huksoptions)                          | 是   | finishSession的参数集合。                           |
-| callback | AsyncCallback\<[HuksReturnResult](#huksreturnresult9)> | 是   | 回调函数。当密钥操作finish成功时，err为undefined，data为获取到的HuksReturnResult；否则为错误对象。 |
+| handle   | number                                               | 是   | finishSession()操作的uint64类型的handle值。需要使用[initSession()](#huksinitsession9)接口返回的handle值，以确保操作归属同一个会话上下文。 |
+| options  | [HuksOptions](#huksoptions)                          | 是   | finishSession()的参数集合。                           |
+| callback | AsyncCallback\<[HuksReturnResult](#huksreturnresult9)> | 是   | 回调函数。当密钥操作finish()成功时，err为undefined，data为获取到的HuksReturnResult；否则为错误对象。 |
 
 **错误码：**
 
@@ -2849,9 +2851,9 @@ huks.initSession、huks.updateSession、huks.finishSession为三段式接口，�
 
 finishSession(handle: number, options: HuksOptions, token: Uint8Array, callback: AsyncCallback\<HuksReturnResult>) : void
 
-支持用户身份认证访问控制的finishSession操作密钥接口。使用callback异步回调。
+支持用户身份认证访问控制的finishSession()操作密钥接口。使用callback异步回调。
 
-huks.initSession、huks.updateSession、huks.finishSession为三段式接口，需要一起使用。
+huks.initSession()、huks.updateSession()、huks.finishSession()为三段式接口，需要一起使用。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -2861,10 +2863,10 @@ huks.initSession、huks.updateSession、huks.finishSession为三段式接口，�
 
 | 参数名   | 类型                                                  | 必填 | 说明                                         |
 | -------- | ----------------------------------------------------- | ---- | -------------------------------------------- |
-| handle   | number                                                | 是   | finishSession操作的uint64类型的handle值。需要使用[initSession](#huksinitsession9)接口返回的handle值，以确保操作归属同一个会话上下文。  |
-| options  | [HuksOptions](#huksoptions)                           | 是   | finishSession的参数集合。                           |
+| handle   | number                                                | 是   | finishSession()操作的uint64类型的handle值。需要使用[initSession()](#huksinitsession9)接口返回的handle值，以确保操作归属同一个会话上下文。  |
+| options  | [HuksOptions](#huksoptions)                           | 是   | finishSession()的参数集合。                           |
 | token    | Uint8Array                                            | 是   | 密钥[二次认证密钥访问控制](../../security/UniversalKeystoreKit/huks-identity-authentication-overview.md#二次认证密钥访问控制)的用户鉴权证明(AuthToken)。                         |
-| callback | AsyncCallback\<[HuksReturnResult](#huksreturnresult9)> | 是   | 回调函数。当密钥操作finish成功时，err为undefined，data为获取到的HuksReturnResult；否则为错误对象。 |
+| callback | AsyncCallback\<[HuksReturnResult](#huksreturnresult9)> | 是   | 回调函数。当密钥操作finish()成功时，err为undefined，data为获取到的HuksReturnResult；否则为错误对象。 |
 
 **错误码：**
 
@@ -2894,9 +2896,9 @@ huks.initSession、huks.updateSession、huks.finishSession为三段式接口，�
 
 finishSession(handle: number, options: HuksOptions, token?: Uint8Array) : Promise\<HuksReturnResult>
 
-finishSession操作密钥接口。使用Promise异步回调。
+finishSession()操作密钥接口。使用Promise异步回调。
 
-huks.initSession、huks.updateSession、huks.finishSession为三段式接口，需要一起使用。
+huks.initSession()、huks.updateSession()、huks.finishSession()为三段式接口，需要一起使用。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -2906,8 +2908,8 @@ huks.initSession、huks.updateSession、huks.finishSession为三段式接口，�
 
 | 参数名  | 类型                                            | 必填 | 说明                                |
 | ------- | ----------------------------------------------- | ---- | ----------------------------------- |
-| handle  | number                                          | 是   | finishSession操作的uint64类型的handle值。需要使用[initSession](#huksinitsession9-1)接口返回的handle值，以确保操作归属同一个会话上下文。  |
-| options | [HuksOptions](#huksoptions)                     | 是   | finishSession操作的参数集合。              |
+| handle  | number                                          | 是   | finishSession()操作的uint64类型的handle值。需要使用[initSession()](#huksinitsession9-1)接口返回的handle值，以确保操作归属同一个会话上下文。  |
+| options | [HuksOptions](#huksoptions)                     | 是   | finishSession()操作的参数集合。              |
 | token   | Uint8Array                                      | 否   | 密钥[二次认证密钥访问控制](../../security/UniversalKeystoreKit/huks-identity-authentication-overview.md#二次认证密钥访问控制)的用户鉴权证明(AuthToken)，不填表示不进行二次认证密钥访问控制。     |
 
 **返回值：**
@@ -2948,7 +2950,7 @@ huks.initSession、huks.updateSession、huks.finishSession为三段式接口，�
 
 abortSession(handle: number, options: HuksOptions, callback: AsyncCallback\<void>) : void
 
-abortSession终止密钥操作。使用callback异步回调。
+abortSession()终止密钥操作。使用callback异步回调。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -2958,9 +2960,9 @@ abortSession终止密钥操作。使用callback异步回调。
 
 | 参数名   | 类型                        | 必填 | 说明                                        |
 | -------- | --------------------------- | ---- | ------------------------------------------- |
-| handle   | number                      | 是   | abortSession操作的uint64类型的handle值。                         |
-| options  | [HuksOptions](#huksoptions) | 是   | abortSession操作的参数集合。                       |
-| callback | AsyncCallback\<void>        | 是   | 回调函数。当密钥操作abort成功时，err为undefined，否则为错误对象。 |
+| handle   | number                      | 是   | abortSession()操作的uint64类型的handle值。                         |
+| options  | [HuksOptions](#huksoptions) | 是   | abortSession()操作的参数集合。                       |
+| callback | AsyncCallback\<void>        | 是   | 回调函数。当密钥操作abort()成功时，err为undefined，否则为错误对象。 |
 
 **错误码：**
 
@@ -3364,7 +3366,7 @@ export default {
 
 abortSession(handle: number, options: HuksOptions) : Promise\<void>
 
-abortSession终止密钥操作。使用Promise异步回调。
+abortSession()终止密钥操作。使用Promise异步回调。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -3374,8 +3376,8 @@ abortSession终止密钥操作。使用Promise异步回调。
 
 | 参数名  | 类型                        | 必填 | 说明                                        |
 | ------- | --------------------------- | ---- | ------------------------------------------- |
-| handle  | number                      | 是   | abortSession操作的uint64类型的handle值。                         |
-| options | [HuksOptions](#huksoptions) | 是   | abortSession操作的参数集合。                       |
+| handle  | number                      | 是   | abortSession()操作的uint64类型的handle值。                         |
+| options | [HuksOptions](#huksoptions) | 是   | abortSession()操作的参数集合。                       |
 
 **返回值：**
 
@@ -3485,7 +3487,7 @@ listAliases(options: HuksOptions): Promise\<HuksListAliasesReturnResult>
 
 | 参数名  | 类型                        | 必填 | 说明                                        |
 | ------- | --------------------------- | ---- | ------------------------------------------- |
-| options  | [HuksOptions](#huksoptions)                      | 是   | listAliases操作的参数集合。                         |
+| options  | [HuksOptions](#huksoptions)                      | 是   | listAliases()操作的参数集合。                         |
 
 
 **返回值：**
@@ -3672,8 +3674,8 @@ async function testListAliases() {
 | HUKS_ML_DSA_KEY_PARAM_SET_44          | 44  | 表示使用ML-DSA算法的安全参数集为44。<br>**起始版本：** 26.0.0<br>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。<br> **系统能力：** SystemCapability.Security.Huks.Core|
 | HUKS_ML_DSA_KEY_PARAM_SET_65          | 65  | 表示使用ML-DSA算法的安全参数集为65。<br>**起始版本：** 26.0.0<br>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。<br> **系统能力：** SystemCapability.Security.Huks.Core|
 | HUKS_ML_DSA_KEY_PARAM_SET_87          | 87  | 表示使用ML-DSA算法的安全参数集为87。<br>**起始版本：** 26.0.0<br>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。<br> **系统能力：** SystemCapability.Security.Huks.Core|
-| HUKS_ML_KEM_KEY_PARAM_SET_768  | 768  | 表示ML-KEM算法的密钥长度为768。<br>**起始版本：** 26.0.0<br>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。<br> **系统能力：** SystemCapability.Security.Huks.Core|
-| HUKS_ML_KEM_KEY_PARAM_SET_1024  | 1024  | 表示ML-KEM算法的密钥长度为1024。<br>**起始版本：** 26.0.0<br>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。<br> **系统能力：** SystemCapability.Security.Huks.Core|
+| HUKS_ML_KEM_KEY_PARAM_SET_768  | 768  | 表示使用ML-KEM算法的安全参数集为768。<br>**起始版本：** 26.0.0<br>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。<br> **系统能力：** SystemCapability.Security.Huks.Core|
+| HUKS_ML_KEM_KEY_PARAM_SET_1024  | 1024  | 表示使用ML-KEM算法的安全参数集为1024。<br>**起始版本：** 26.0.0<br>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。<br> **系统能力：** SystemCapability.Security.Huks.Core|
 
 ## HuksKeyAlg
 
@@ -4000,12 +4002,12 @@ async function testListAliases() {
 | HUKS_TAG_IV                                                 | HuksTagType.HUKS_TAG_TYPE_BYTES \| 10    | 表示密钥初始化的向量。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。<br> **系统能力：** SystemCapability.Security.Huks.Core |
 | HUKS_TAG_INFO                                               | HuksTagType.HUKS_TAG_TYPE_BYTES \| 11    | 表示密钥派生时的info。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。<br> **系统能力：** SystemCapability.Security.Huks.Core |
 | HUKS_TAG_SALT                                               | HuksTagType.HUKS_TAG_TYPE_BYTES \| 12    | 表示密钥派生时的盐值。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。<br> **系统能力：**<br>- API版本12+：SystemCapability.Security.Huks.Core<br>- API版本8-11：SystemCapability.Security.Huks.Extension|
-| HUKS_TAG_PWD<sup>(deprecated)</sup>                         | HuksTagType.HUKS_TAG_TYPE_BYTES \| 13    | 表示密钥派生时的password。<br/>**说明：** 从API version 8开始，从API version 9开始废弃。   <br> **系统能力：** SystemCapability.Security.Huks.Core |
+| HUKS_TAG_PWD<sup>(deprecated)</sup>                         | HuksTagType.HUKS_TAG_TYPE_BYTES \| 13    | 表示密钥派生时的password。<br/>**说明：** 从API version 8开始支持，从API version 9开始废弃。   <br> **系统能力：** SystemCapability.Security.Huks.Core |
 | HUKS_TAG_ITERATION                                          | HuksTagType.HUKS_TAG_TYPE_UINT \| 14     | 表示密钥派生时的迭代次数。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。<br> **系统能力：**<br>- API版本12+：SystemCapability.Security.Huks.Core<br>- API版本8-11：SystemCapability.Security.Huks.Extension|
 | HUKS_TAG_KEY_GENERATE_TYPE                                  | HuksTagType.HUKS_TAG_TYPE_UINT \| 15     | 表示生成密钥类型的tag。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。<br> **系统能力：** SystemCapability.Security.Huks.Core |
 | HUKS_TAG_DERIVE_MAIN_KEY<sup>(deprecated)</sup>             | HuksTagType.HUKS_TAG_TYPE_BYTES \| 16    | 表示密钥派生时的主密钥。<br/>**说明：** 从API version 8开始支持，从API version 9开始废弃。   <br> **系统能力：** SystemCapability.Security.Huks.Extension |
 | HUKS_TAG_DERIVE_FACTOR<sup>(deprecated)</sup>               | HuksTagType.HUKS_TAG_TYPE_BYTES \| 17    | 表示密钥派生时的派生因子。<br/>**说明：** 从API version 8开始支持，从API version 9开始废弃。   <br> **系统能力：** SystemCapability.Security.Huks.Extension |
-| HUKS_TAG_DERIVE_ALG<sup>(deprecated)</sup>                  | HuksTagType.HUKS_TAG_TYPE_UINT \| 18     | 表示密钥派生时的算法类型。<br/>**说明：** 从API version 8开始，从API version 9开始废弃。   <br> **系统能力：** SystemCapability.Security.Huks.Extension |
+| HUKS_TAG_DERIVE_ALG<sup>(deprecated)</sup>                  | HuksTagType.HUKS_TAG_TYPE_UINT \| 18     | 表示密钥派生时的算法类型。<br/>**说明：** 从API version 8开始支持，从API version 9开始废弃。   <br> **系统能力：** SystemCapability.Security.Huks.Extension |
 | HUKS_TAG_AGREE_ALG                                          | HuksTagType.HUKS_TAG_TYPE_UINT \| 19     | 表示密钥协商时的算法类型。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。<br> **系统能力：**<br>- API版本12+：SystemCapability.Security.Huks.Core<br>- API版本8-11：SystemCapability.Security.Huks.Extension|
 | HUKS_TAG_AGREE_PUBLIC_KEY_IS_KEY_ALIAS                      | HuksTagType.HUKS_TAG_TYPE_BOOL \| 20     | 表示密钥协商时的公钥别名。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。<br> **系统能力：**<br>- API版本12+：SystemCapability.Security.Huks.Core<br>- API版本8-11：SystemCapability.Security.Huks.Extension|
 | HUKS_TAG_AGREE_PRIVATE_KEY_ALIAS                            | HuksTagType.HUKS_TAG_TYPE_BYTES \| 21    | 表示密钥协商时的私钥别名。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。<br> **系统能力：**<br>- API版本12+：SystemCapability.Security.Huks.Core<br>- API版本8-11：SystemCapability.Security.Huks.Extension|
@@ -4038,8 +4040,8 @@ async function testListAliases() {
 | HUKS_TAG_ATTESTATION_ID_BRAND<sup>(deprecated)</sup>        | HuksTagType.HUKS_TAG_TYPE_BYTES \| 503   | 表示设备的品牌。<br/>**说明：** 从API version 8开始支持，从API version 9开始废弃。                      <br> **系统能力：** SystemCapability.Security.Huks.Extension |
 | HUKS_TAG_ATTESTATION_ID_DEVICE<sup>(deprecated)</sup>       | HuksTagType.HUKS_TAG_TYPE_BYTES \| 504   | 表示设备的设备ID。<br/>**说明：** 从API version 8开始支持，从API version 9开始废弃。                   <br> **系统能力：** SystemCapability.Security.Huks.Extension |
 | HUKS_TAG_ATTESTATION_ID_PRODUCT<sup>(deprecated)</sup>      | HuksTagType.HUKS_TAG_TYPE_BYTES \| 505   | 表示设备的产品名。<br/>**说明：** 从API version 8开始支持，从API version 9开始废弃。                  <br> **系统能力：** SystemCapability.Security.Huks.Extension |
-| HUKS_TAG_ATTESTATION_ID_SERIAL<sup>(deprecated)</sup>       | HuksTagType.HUKS_TAG_TYPE_BYTES \| 506   | 表示设备的SN号。<br/>**说明：** 从API version 8开始，从API version 9开始废弃。                    <br> **系统能力：** SystemCapability.Security.Huks.Extension |
-| HUKS_TAG_ATTESTATION_ID_IMEI<sup>(deprecated)</sup>         | HuksTagType.HUKS_TAG_TYPE_BYTES \| 507   | 表示设备的IMEI号。<br/>**说明：** 从API version 8开始，从API version 9开始废弃。                  <br> **系统能力：** SystemCapability.Security.Huks.Extension |
+| HUKS_TAG_ATTESTATION_ID_SERIAL<sup>(deprecated)</sup>       | HuksTagType.HUKS_TAG_TYPE_BYTES \| 506   | 表示设备的SN号。<br/>**说明：** 从API version 8开始支持，从API version 9开始废弃。                    <br> **系统能力：** SystemCapability.Security.Huks.Extension |
+| HUKS_TAG_ATTESTATION_ID_IMEI<sup>(deprecated)</sup>         | HuksTagType.HUKS_TAG_TYPE_BYTES \| 507   | 表示设备的IMEI号。<br/>**说明：** 从API version 8开始支持，从API version 9开始废弃。                  <br> **系统能力：** SystemCapability.Security.Huks.Extension |
 | HUKS_TAG_ATTESTATION_ID_MEID<sup>(deprecated)</sup>         | HuksTagType.HUKS_TAG_TYPE_BYTES \| 508   | 表示设备的MEID号。<br/>**说明：** 从API version 8开始支持，从API version 9开始废弃。                  <br> **系统能力：** SystemCapability.Security.Huks.Extension |
 | HUKS_TAG_ATTESTATION_ID_MANUFACTURER<sup>(deprecated)</sup> | HuksTagType.HUKS_TAG_TYPE_BYTES \| 509   | 表示设备的制造商。<br/>**说明：** 从API version 8开始支持，从API version 9开始废弃。                  <br> **系统能力：** SystemCapability.Security.Huks.Extension |
 | HUKS_TAG_ATTESTATION_ID_MODEL<sup>(deprecated)</sup>        | HuksTagType.HUKS_TAG_TYPE_BYTES \| 510   | 表示设备的型号。<br/>**说明：** 从API version 8开始支持，从API version 9开始废弃。                     <br> **系统能力：** SystemCapability.Security.Huks.Extension |
@@ -4421,7 +4423,7 @@ function makeRandomArr(size: number) {
 };
 
 /* 1. 生成密钥 */
-let plainTextSize32 = makeRandomArr(32);
+let plainTextSize32 = makeRandomArr(16);
 let keyAlias = 'keyAlias';
 let properties: Array<huks.HuksParam> = [
   {
@@ -4673,9 +4675,9 @@ let result = huks.isKeyExist(keyAlias, emptyOptions);
 
 init(keyAlias: string, options: HuksOptions, callback: AsyncCallback\<HuksHandle>) : void
 
-init操作密钥接口。使用callback异步回调。
+init()操作密钥接口。使用callback异步回调。
 
-huks.init、huks.update、huks.finish为三段式接口，需要一起使用。
+huks.init()、huks.update()、huks.finish()为三段式接口，需要一起使用。
 
 > **说明：**
 >
@@ -4689,15 +4691,15 @@ huks.init、huks.update、huks.finish为三段式接口，需要一起使用。
 | -------- | ---------------------- | ---- | ------------------------------------- |
 | keyAlias | string                 | 是   | Init操作密钥的别名。 |
 | options  | [HuksOptions](#huksoptions) | 是   | Init操作的参数集合。 |
-| callback | AsyncCallback\<[HuksHandle](#hukshandledeprecated)> | 是   | 回调函数。当密钥操作init成功时，err为undefined，data为获取到的HuksHandle；否则为错误对象。HuksHandle的handle返回init生成的handle。 |
+| callback | AsyncCallback\<[HuksHandle](#hukshandledeprecated)> | 是   | 回调函数。当密钥操作init()成功时，err为undefined，data为获取到的HuksHandle；否则为错误对象。HuksHandle的handle返回init()生成的handle。 |
 
 ## huks.init<sup>(deprecated)</sup>
 
 init(keyAlias: string, options: HuksOptions) : Promise\<HuksHandle>
 
-init操作密钥接口。使用Promise异步回调。
+init()操作密钥接口。使用Promise异步回调。
 
-huks.init、huks.update、huks.finish为三段式接口，需要一起使用。
+huks.init()、huks.update()、huks.finish()为三段式接口，需要一起使用。
 
 > **说明：**
 >
@@ -4716,15 +4718,15 @@ huks.init、huks.update、huks.finish为三段式接口，需要一起使用。
 
 | 类型                                | 说明                                               |
 | ----------------------------------- | -------------------------------------------------- |
-| Promise\<[HuksHandle](#hukshandledeprecated)> | Promise对象，返回HuksHandle。HuksHandle的handle返回init生成的handle。 |
+| Promise\<[HuksHandle](#hukshandledeprecated)> | Promise对象，返回HuksHandle。HuksHandle的handle返回init()生成的handle。 |
 
 ## huks.update<sup>(deprecated)</sup>
 
 update(handle: number, token?: Uint8Array, options: HuksOptions, callback: AsyncCallback\<HuksResult>) : void
 
-update操作密钥接口。使用callback异步回调。
+update()操作密钥接口。使用callback异步回调。
 
-huks.init、huks.update、huks.finish为三段式接口，需要一起使用。
+huks.init()、huks.update()、huks.finish()为三段式接口，需要一起使用。
 
 > **说明：**
 >
@@ -4739,15 +4741,15 @@ huks.init、huks.update、huks.finish为三段式接口，需要一起使用。
 | handle   | number                                    | 是   | Update操作的uint64类型的handle值。                         |
 | token    | Uint8Array                                | 否   | Update操作的token。                          |
 | options  | [HuksOptions](#huksoptions)               | 是   | Update操作的参数集合。                       |
-| callback | AsyncCallback\<[HuksResult](#huksresultdeprecated)> | 是   | 回调函数。当密钥操作update成功时，err为undefined，data为获取到的HuksResult；否则为错误对象。 |
+| callback | AsyncCallback\<[HuksResult](#huksresultdeprecated)> | 是   | 回调函数。当密钥操作update()成功时，err为undefined，data为获取到的HuksResult；否则为错误对象。 |
 
 ## huks.update<sup>(deprecated)</sup>
 
 update(handle: number, token?: Uint8Array, options: HuksOptions) : Promise\<HuksResult>
 
-update操作密钥接口。使用Promise异步回调。
+update()操作密钥接口。使用Promise异步回调。
 
-huks.init、huks.update、huks.finish为三段式接口，需要一起使用。
+huks.init()、huks.update()、huks.finish()为三段式接口，需要一起使用。
 
 > **说明：**
 >
@@ -4773,9 +4775,9 @@ huks.init、huks.update、huks.finish为三段式接口，需要一起使用。
 
 finish(handle: number, options: HuksOptions, callback: AsyncCallback\<HuksResult>) : void
 
-finish操作密钥接口。使用callback异步回调。
+finish()操作密钥接口。使用callback异步回调。
 
-huks.init、huks.update、huks.finish为三段式接口，需要一起使用。
+huks.init()、huks.update()、huks.finish()为三段式接口，需要一起使用。
 
 > **说明：**
 >
@@ -4789,15 +4791,15 @@ huks.init、huks.update、huks.finish为三段式接口，需要一起使用。
 | -------- | ---------------------- | ---- | ------------------------------------- |
 | handle | number           | 是   | Finish操作的uint64类型的handle值。 |
 | options  | [HuksOptions](#huksoptions) | 是   | Finish的参数集合。 |
-| callback | AsyncCallback\<[HuksResult](#huksresultdeprecated)> | 是 | 回调函数。当密钥操作finish成功时，err为undefined，data为获取到的HuksResult；否则为错误对象。 |
+| callback | AsyncCallback\<[HuksResult](#huksresultdeprecated)> | 是 | 回调函数。当密钥操作finish()成功时，err为undefined，data为获取到的HuksResult；否则为错误对象。 |
 
 ## huks.finish<sup>(deprecated)</sup>
 
 finish(handle: number, options: HuksOptions) : Promise\<HuksResult>
 
-finish操作密钥接口。使用Promise异步回调。
+finish()操作密钥接口。使用Promise异步回调。
 
-huks.init、huks.update、huks.finish为三段式接口，需要一起使用。
+huks.init()、huks.update()、huks.finish()为三段式接口，需要一起使用。
 
 > **说明：**
 >
@@ -4822,7 +4824,7 @@ huks.init、huks.update、huks.finish为三段式接口，需要一起使用。
 
 abort(handle: number, options: HuksOptions, callback: AsyncCallback\<HuksResult>) : void
 
-abort终止密钥操作。使用callback异步回调。
+abort()终止密钥操作。使用callback异步回调。
 
 > **说明：**
 >
@@ -4836,7 +4838,7 @@ abort终止密钥操作。使用callback异步回调。
 | -------- | ---------------------- | ---- | ------------------------------------- |
 | handle | number          | 是   | Abort操作的uint64类型的handle值。 |
 | options  | [HuksOptions](#huksoptions) | 是   | Abort操作的参数集合。 |
-| callback | AsyncCallback\<[HuksResult](#huksresultdeprecated)> | 是 | 回调函数。当密钥操作abort成功时，err为undefined，data为获取到的HuksResult；否则为错误对象。 |
+| callback | AsyncCallback\<[HuksResult](#huksresultdeprecated)> | 是 | 回调函数。当密钥操作abort()成功时，err为undefined，data为获取到的HuksResult；否则为错误对象。 |
 
 **示例：**
 
@@ -4925,8 +4927,13 @@ function huksFinish() {
 async function huksAbort() {
   new Promise<huks.HuksResult>((resolve, reject) => {
     huks.abort(handle, options, (err, data) => {
-      console.info(`huksAbort data ${JSON.stringify(data)}`);
-      console.error(`huksAbort err ${JSON.stringify(err)}`);
+      if (err) {
+        console.error(`huksAbort err ${JSON.stringify(err)}`);
+        reject(err);
+      } else {
+        console.info(`huksAbort data ${JSON.stringify(data)}`);
+        resolve(data);
+      }
     });
   });
 }
@@ -4936,7 +4943,7 @@ async function huksAbort() {
 
 abort(handle: number, options: HuksOptions) : Promise\<HuksResult>
 
-abort终止密钥操作。使用Promise异步回调。
+abort()终止密钥操作。使用Promise异步回调。
 
 > **说明：**
 >
@@ -5080,7 +5087,7 @@ HUKS handle结构体。
 | ------ | ----------------------------------- | ---- | ---- | ------------ |
 | errorCode  | number           | 否   | 否   | 表示错误码。 |
 | handle    | number       | 否   | 否 | 表示无符号整数类型的handle值。 |
-| token | Uint8Array | 否   | 是 | 表示[init](#huksinitdeprecated)操作之后获取到的challenge信息。默认为空。 |
+| token | Uint8Array | 否   | 是 | 表示[init()](#huksinitdeprecated)操作之后获取到的challenge信息。默认为空。 |
 
 ## HuksResult<sup>(deprecated)</sup>
 
@@ -5090,7 +5097,7 @@ HUKS handle结构体。
 
 > **说明：**
 >
-> - 从API version 8开始，从API version 9开始废弃，建议使用[HuksReturnResult<sup>9+</sup>](#huksreturnresult9)替代。
+> - 从API version 8开始支持，从API version 9开始废弃，建议使用[HuksReturnResult<sup>9+</sup>](#huksreturnresult9)替代。
 > - errorCode的具体信息，请参考[HUKS错误码](errorcode-huks.md)。
 
 | 名称 | 类型                                | 只读 | 可选 | 说明         |

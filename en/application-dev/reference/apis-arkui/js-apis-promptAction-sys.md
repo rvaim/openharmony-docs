@@ -1,13 +1,13 @@
 # @ohos.promptAction (Prompt) (System API)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @houguobiao-->
-<!--Designer: @houguobiao-->
+<!--Owner: @sun-xinyan-->
+<!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=8373999722a4e142b6e04cfa9e8267e53d682e28 translatedAt=2026-12-04T11:27:27.020Z pushedAt=2026-12-07T07:25:33.349Z nl=1 -->
+<!-- md-trans-meta sourceCommit=88b8494e0f7ba14695eced810785ed30a3a76d32 translatedAt=2026-12-18T11:46:38.911Z pushedAt=2026-12-21T08:30:04.012Z nl=1 -->
 
-The **PromptAction** module provides APIs for creating and showing toasts, dialog boxes, and action menus. This module is applicable to scenarios where you need to display messages to users, obtain user confirmation, or provide operation options. It allows you to quickly implement pop-up interaction without the need for custom components, ensuring a consistent UI style.
+The **PromptAction** module provides APIs for creating and showing toasts, dialog boxes, and action menus. This module is applicable to scenarios where you need to display messages to users, obtain user confirmation, or provide operation options. It allows you to quickly implement prompt interaction without the need for custom components, ensuring a consistent UI style.
 
 > **NOTE**
 >

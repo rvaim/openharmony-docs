@@ -232,21 +232,21 @@ Failed to write the received data to the disk or application.
 
 1. 应用没有写文件权限。
 
-2. 调用[request](./js-apis-http.md#request)接口下载超过大小限制（API version 23之前限制为5MB，API version 23及之后的版本，限制为50MB），且未在[HttpRequestOptions](./js-apis-http.md#httprequestoptions)中设置maxLimit参数。
+2. 调用[request()](./js-apis-http.md#request)接口下载超过大小限制（API version 23之前限制为5MB，API version 23及之后的版本，限制为50MB），且未在[HttpRequestOptions](./js-apis-http.md#httprequestoptions)中设置maxLimit参数。
 
 3. 磁盘空间不足。
 
-4. 上一次请求数据未接收完毕便调用[destroy](./js-apis-http.md#destroy)销毁导致接收数据不完整。
+4. 上一次请求数据未接收完毕便调用[destroy()](./js-apis-http.md#destroy)销毁导致接收数据不完整。
 
 **处理步骤**
 
 1. 检查应用是否具有写文件权限。
 
-2. 若需下载超过5MB的数据，请在[HttpRequestOptions](./js-apis-http.md#httprequestoptions)中设置合适的maxLimit参数，或改用[requestInStream](./js-apis-http.md#requestinstream10)接口发起流式请求。
+2. 若需下载超过5MB的数据，请在[HttpRequestOptions](./js-apis-http.md#httprequestoptions)中设置合适的maxLimit参数，或改用[requestInStream()](./js-apis-http.md#requestinstream10)接口发起流式请求。
 
 3. 检查磁盘空间是否充足。
 
-4. 确保请求完成后再调用[destroy](./js-apis-http.md#destroy)方法。
+4. 确保请求完成后再调用[destroy()](./js-apis-http.md#destroy)方法。
 
 5. 可查看日志关键词"HttpClient CURLcode result 23"定位该错误。
 
@@ -324,7 +324,7 @@ Operation timeout.
 
 4. 服务器负载过高，处理速度缓慢。
 
-5. 调用[connection.addCustomDnsRule](js-apis-net-connection.md#connectionaddcustomdnsrule11)设置了自定义DNS规则，导致域名解析到过期或错误的IP地址，连接无法建立。
+5. 调用[connection.addCustomDnsRule()](js-apis-net-connection.md#connectionaddcustomdnsrule11)设置了自定义DNS规则，导致域名解析到过期或错误的IP地址，连接无法建立。
 
 6. 低速超时：同时设置[lowSpeedLimit](js-apis-http.md#httprequestoptions)和[lowSpeedTime](js-apis-http.md#httprequestoptions)后，整段传输的平均速率（上传与下载合并计算）持续低于lowSpeedLimit，且持续时间超过lowSpeedTime，请求被中断。
 
@@ -336,7 +336,7 @@ Operation timeout.
 
 3. 排查服务器负载情况。
 
-4. 检查是否通过[connection.addCustomDnsRule](js-apis-net-connection.md#connectionaddcustomdnsrule11)设置了自定义DNS规则，若设置的IP地址已过期或错误，调用[removeCustomDnsRule](js-apis-net-connection.md#connectionremovecustomdnsrule11)或[clearCustomDnsRules](js-apis-net-connection.md#connectionclearcustomdnsrules11)清除规则后重试。
+4. 检查是否通过[connection.addCustomDnsRule()](js-apis-net-connection.md#connectionaddcustomdnsrule11)设置了自定义DNS规则，若设置的IP地址已过期或错误，调用[removeCustomDnsRule()](js-apis-net-connection.md#connectionremovecustomdnsrule11)或[clearCustomDnsRules()](js-apis-net-connection.md#connectionclearcustomdnsrules11)清除规则后重试。
 
 5. 可查看日志关键词"HttpClient CURLcode result 28"定位该错误。
 
@@ -414,7 +414,7 @@ Failed to receive data from the peer.
 
 3. 对端发送数据过程中出现异常。
 
-4. 调用[connection.addCustomDnsRule](js-apis-net-connection.md#connectionaddcustomdnsrule11)设置了自定义DNS规则，但规则中IP地址已失效，导致向错误的地址发送请求后无法接收响应。
+4. 调用[connection.addCustomDnsRule()](js-apis-net-connection.md#connectionaddcustomdnsrule11)设置了自定义DNS规则，但规则中IP地址已失效，导致向错误的地址发送请求后无法接收响应。
 
 **处理步骤**
 
@@ -424,7 +424,7 @@ Failed to receive data from the peer.
 
 3. 重新发起请求尝试。
 
-4. 检查是否通过[connection.addCustomDnsRule](js-apis-net-connection.md#connectionaddcustomdnsrule11)设置了自定义DNS规则，若设置的IP地址已过期或错误，调用[removeCustomDnsRule](js-apis-net-connection.md#connectionremovecustomdnsrule11)或[clearCustomDnsRules](js-apis-net-connection.md#connectionclearcustomdnsrules11)清除规则后重试，确保域名解析到正确的IP地址。
+4. 检查是否通过[connection.addCustomDnsRule()](js-apis-net-connection.md#connectionaddcustomdnsrule11)设置了自定义DNS规则，若设置的IP地址已过期或错误，调用[removeCustomDnsRule()](js-apis-net-connection.md#connectionremovecustomdnsrule11)或[clearCustomDnsRules()](js-apis-net-connection.md#connectionclearcustomdnsrules11)清除规则后重试，确保域名解析到正确的IP地址。
 
 5. 可查看日志关键词"HttpClient CURLcode result 56"定位该错误。
 
@@ -636,6 +636,42 @@ Authentication error.
 **处理步骤**
 
 排查传入的校验身份的字段是否与服务器匹配。
+
+## 2300801 拦截器不支持的参数类型
+
+**错误信息**
+
+Parameter type not supported by the interceptor.
+
+**错误描述**
+
+传入的参数类型不被拦截器支持。
+
+**可能原因**
+
+向拦截器传入的参数类型不在该拦截器支持的范围内。
+
+**处理步骤**
+
+检查传入拦截器的参数类型，使用拦截器支持的类型。
+
+## 2300802 拦截器链中存在重复类型的拦截器
+
+**错误信息**
+
+Duplicated interceptor type in the chain.
+
+**错误描述**
+
+拦截器链中存在相同类型的拦截器实例。
+
+**可能原因**
+
+向拦截器链中传入了多个相同类型的拦截器实例。
+
+**处理步骤**
+
+检查拦截器链中的拦截器类型，确保同一类型的拦截器只传入一个。
 
 ## 2300996 请求被全局HTTP拦截器拦截
  

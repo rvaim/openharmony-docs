@@ -8,6 +8,8 @@
 
 ## 场景介绍
 
+从API version 18开始，支持在Native侧发布公共事件。
+
 当需要发布某个公共事件时，可以通过[OH_CommonEvent_Publish](../../reference/apis-basic-services-kit/capi-oh-commonevent-h.md#oh_commonevent_publish)和[OH_CommonEvent_PublishWithInfo](../../reference/apis-basic-services-kit/capi-oh-commonevent-h.md#oh_commonevent_publishwithinfo)方法发布事件。发布的公共事件可以携带数据，供订阅者解析并进行下一步处理。
 
 ## 接口说明
@@ -209,7 +211,7 @@
      ``` C++
      void PublishWithInfo(const char *event, CommonEvent_PublishInfo *info)
      {
-         // 创建时带入公共事件属性对象
+         // 发布时带入公共事件属性对象
          int32_t ret = OH_CommonEvent_PublishWithInfo(event, info);
          OH_LOG_Print(LOG_APP, LOG_INFO, 1, "CES_TEST", "OH_CommonEvent_PublishWithInfo ret <%{public}d>.", ret);
      }

@@ -53,7 +53,7 @@
 | [int32_t OH_ArkUI_SnapshotOptions_SetScale(ArkUI_SnapshotOptions* snapshotOptions, float scale)](#oh_arkui_snapshotoptions_setscale) | 配置截图选项中的缩放属性。 |
 | [int32_t OH_ArkUI_SnapshotOptions_SetColorMode(ArkUI_SnapshotOptions* snapshotOptions, int32_t colorSpace, bool isAuto)](#oh_arkui_snapshotoptions_setcolormode) | 设置截图选项中的色彩空间。 |
 | [int32_t OH_ArkUI_SnapshotOptions_SetDynamicRangeMode(ArkUI_SnapshotOptions* snapshotOptions, int32_t dynamicRangeMode, bool isAuto)](#oh_arkui_snapshotoptions_setdynamicrangemode) | 设置截图选项中的动态范围模式。 |
-| [ArkUI_VisibleAreaEventOptions* OH_ArkUI_VisibleAreaEventOptions_Create()](#oh_arkui_visibleareaeventoptions_create) | 创建可见区域变化监听的参数，用于列表滚动曝光统计、图片或视频懒加载，以及在组件进入或离开屏幕时触发业务逻辑等场景。创建成功后，必须先完成相关参数配置和监听使用，使用完毕后调用[OH_ArkUI_VisibleAreaEventOptions_Dispose](#oh_arkui_visibleareaeventoptions_dispose)释放参数对象；调用Dispose后不得继续使用该参数对象。 |
+| [ArkUI_VisibleAreaEventOptions* OH_ArkUI_VisibleAreaEventOptions_Create()](#oh_arkui_visibleareaeventoptions_create) | 创建可见区域变化监听的参数，用于列表滚动曝光统计、图片或视频懒加载，以及在组件进入或离开屏幕时触发业务逻辑等场景。创建成功后，必须先完成相关参数配置和监听使用，使用完毕后调用[OH_ArkUI_VisibleAreaEventOptions_Dispose](#oh_arkui_visibleareaeventoptions_dispose)释放参数实例；调用Dispose后不得继续使用该参数实例。 |
 | [void OH_ArkUI_VisibleAreaEventOptions_Dispose(ArkUI_VisibleAreaEventOptions* option)](#oh_arkui_visibleareaeventoptions_dispose) | 销毁可见区域变化监听的参数。 |
 | [int32_t OH_ArkUI_VisibleAreaEventOptions_SetRatios(ArkUI_VisibleAreaEventOptions* option, float* value, int32_t size)](#oh_arkui_visibleareaeventoptions_setratios) | 设置用于判断组件可见比例变化的阈值数组，可用于曝光统计、组件分阶段加载，以及根据可见比例控制媒体播放等场景。 |
 | [int32_t OH_ArkUI_VisibleAreaEventOptions_SetExpectedUpdateInterval(ArkUI_VisibleAreaEventOptions *option, int32_t value)](#oh_arkui_visibleareaeventoptions_setexpectedupdateinterval) | 设置开发者期望的更新间隔，用于控制可见区域比例的更新频率。较小的间隔适合需要及时感知可见区域变化的场景，但会增加计算开销；较大的间隔适合对实时性要求不高且需要降低计算开销的场景。 |
@@ -347,7 +347,7 @@ ArkUI_VisibleAreaEventOptions* OH_ArkUI_VisibleAreaEventOptions_Create()
 
 **描述：**
 
-创建可见区域变化监听的参数，用于列表滚动曝光统计、图片或视频懒加载，以及在组件进入或离开屏幕时触发业务逻辑等场景。创建成功后，需先通过相关接口完成可见比例阈值、更新间隔等参数配置，再将该参数对象用于注册可见区域变化监听；系统根据配置的参数计算组件可见比例并触发相应监听事件。使用完毕后调用[OH_ArkUI_VisibleAreaEventOptions_Dispose](#oh_arkui_visibleareaeventoptions_dispose)释放参数对象；调用Dispose后不得继续使用该参数对象。
+创建可见区域变化监听的参数，用于列表滚动曝光统计、图片或视频懒加载，以及在组件进入或离开屏幕时触发业务逻辑等场景。创建成功后，需先通过相关接口完成可见比例阈值、更新间隔等参数配置，再将该参数实例用于注册可见区域变化监听；系统根据配置的参数计算组件可见比例并触发相应监听事件。使用完毕后调用[OH_ArkUI_VisibleAreaEventOptions_Dispose](#oh_arkui_visibleareaeventoptions_dispose)释放参数实例；调用Dispose后不得继续使用该参数实例。
 
 **起始版本：** 17
 
@@ -355,7 +355,7 @@ ArkUI_VisibleAreaEventOptions* OH_ArkUI_VisibleAreaEventOptions_Create()
 
 | 类型                                 | 说明 |
 |------------------------------------| -- |
-| [ArkUI_VisibleAreaEventOptions](capi-arkui-nativemodule-arkui-visibleareaeventoptions.md)* | 返回可见区域变化监听的参数对象；如果函数返回空指针，则表示创建失败。 |
+| [ArkUI_VisibleAreaEventOptions](capi-arkui-nativemodule-arkui-visibleareaeventoptions.md)* | 返回可见区域变化监听的参数实例；如果函数返回空指针，则表示创建失败。 |
 
 ### OH_ArkUI_VisibleAreaEventOptions_Dispose()
 
@@ -365,7 +365,7 @@ void OH_ArkUI_VisibleAreaEventOptions_Dispose(ArkUI_VisibleAreaEventOptions* opt
 
 **描述：**
 
-销毁可见区域变化监听的参数。该参数对象应由[OH_ArkUI_VisibleAreaEventOptions_Create](#oh_arkui_visibleareaeventoptions_create)创建，调用Dispose后不得继续使用。
+销毁可见区域变化监听的参数。该参数实例应由[OH_ArkUI_VisibleAreaEventOptions_Create](#oh_arkui_visibleareaeventoptions_create)创建，调用Dispose后不得继续使用。
 
 **起始版本：** 17
 
@@ -373,7 +373,7 @@ void OH_ArkUI_VisibleAreaEventOptions_Dispose(ArkUI_VisibleAreaEventOptions* opt
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_VisibleAreaEventOptions](capi-arkui-nativemodule-arkui-visibleareaeventoptions.md)* option | 需要销毁的参数对象指针。 |
+| [ArkUI_VisibleAreaEventOptions](capi-arkui-nativemodule-arkui-visibleareaeventoptions.md)* option | 需要销毁的参数实例指针。 |
 
 ### OH_ArkUI_VisibleAreaEventOptions_SetRatios()
 

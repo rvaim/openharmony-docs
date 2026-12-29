@@ -40,7 +40,7 @@ import { distributedKVStore } from '@kit.ArkData';
 
 SingleKVStore数据库实例，提供增加数据、删除数据、订阅数据变更和订阅数据同步完成的方法。
 
-在调用SingleKVStore的方法前，需要先通过[getKVStore](js-apis-distributedKVStore.md#getkvstore)构建一个SingleKVStore实例。
+在调用SingleKVStore的方法前，需要先通过[getKVStore()](js-apis-distributedKVStore.md#getkvstore)构建一个SingleKVStore实例。
 
 ### putBatch
 
@@ -58,7 +58,7 @@ putBatch(value: Array&lt;ValuesBucket&gt;, callback: AsyncCallback&lt;void&gt;):
 
 | 参数名   | 类型                                                     | 必填 | 说明               |
 | -------- | ------------------------------------------------------------ | ---- | ------------------ |
-| value    | Array&lt;[ValuesBucket](js-apis-data-valuesBucket.md#valuesbucket)&gt; | 是   | 表示要插入的数据。 |
+| value    | Array&lt;[ValuesBucket](js-apis-data-valuesBucket.md#valuesbucket)&gt; | 是   | 表示要批量写入的键值对数据。 |
 | callback | AsyncCallback&lt;void&gt;                                     | 是   | 回调函数。成功时err为undefined，失败时err为错误对象。         |
 
 **错误码：**
@@ -118,7 +118,7 @@ putBatch(value: Array&lt;ValuesBucket&gt;): Promise&lt;void&gt;
 
 | 参数名 | 类型                                                     | 必填 | 说明               |
 | ------ | ------------------------------------------------------------ | ---- | ------------------ |
-| value  | Array&lt;[ValuesBucket](js-apis-data-valuesBucket.md#valuesbucket)&gt; | 是   | 表示要插入的数据。 |
+| value  | Array&lt;[ValuesBucket](js-apis-data-valuesBucket.md#valuesbucket)&gt; | 是   | 表示要批量写入的键值对数据。 |
 
 **返回值：**
 
@@ -209,8 +209,8 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
   let predicates = new dataSharePredicates.DataSharePredicates();
-  let arr = ['name'];
-  predicates.inKeys(arr);
+  let keys = ['name'];
+  predicates.inKeys(keys);
   kvStore.put('name', 'bob', (err: BusinessError) => {
     if (err) {
       console.error(`Failed to put. Code: ${err.code}, message: ${err.message}`);
@@ -282,8 +282,8 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
   let predicates = new dataSharePredicates.DataSharePredicates();
-  let arr = ['name'];
-  predicates.inKeys(arr);
+  let keys = ['name'];
+  predicates.inKeys(keys);
   kvStore.put('name', 'bob').then(() => {
     console.info(`Succeeded in putting data`);
     if (kvStore != null) {
@@ -306,7 +306,7 @@ try {
 
 getResultSet(predicates: dataSharePredicates.DataSharePredicates, callback: AsyncCallback&lt;KVStoreResultSet&gt;): void
 
-获取与指定Predicates对象匹配的KVStoreResultSet对象，使用callback异步回调。获取结果集后，需要及时调用[closeResultSet](js-apis-distributedKVStore.md#closeresultset)方法关闭结果集以释放资源。
+获取与指定Predicates对象匹配的KVStoreResultSet对象，使用callback异步回调。在使用完结果集中的数据后应调用[closeResultSet()](js-apis-distributedKVStore.md#closeresultset)方法关闭结果集以释放资源。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -370,7 +370,7 @@ try {
 
 getResultSet(predicates: dataSharePredicates.DataSharePredicates): Promise&lt;KVStoreResultSet&gt;
 
-获取与指定Predicates对象匹配的KVStoreResultSet对象，使用Promise异步回调。获取结果集后，需要及时调用[closeResultSet](js-apis-distributedKVStore.md#closeresultset)方法关闭结果集以释放资源。
+获取与指定Predicates对象匹配的KVStoreResultSet对象，使用Promise异步回调。在使用完结果集中的数据后应调用[closeResultSet()](js-apis-distributedKVStore.md#closeresultset)方法关闭结果集以释放资源。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -436,17 +436,17 @@ try {
 
 设备协同数据库，继承自SingleKVStore，提供查询数据和同步数据的方法。
 
-设备协同数据库，以设备维度对数据进行区分，每台设备仅能写入和修改本设备的数据，其它设备的数据对其是只读的，无法修改其它设备的数据。
+设备协同数据库，以设备维度对数据进行区分，每台设备仅能写入和修改本设备的数据，其他设备的数据对其是只读的，无法修改其他设备的数据。
 
 比如，可以使用设备协同数据库实现设备间的图片分享，可以查看其他设备的图片，但无法修改和删除其他设备的图片。
 
-在调用DeviceKVStore的方法前，需要先通过[getKVStore](js-apis-distributedKVStore.md#getkvstore)构建一个DeviceKVStore实例。
+在调用DeviceKVStore的方法前，需要先通过[getKVStore()](js-apis-distributedKVStore.md#getkvstore)构建一个DeviceKVStore实例。
 
 ### getResultSet
 
 getResultSet(predicates: dataSharePredicates.DataSharePredicates, callback: AsyncCallback&lt;KVStoreResultSet&gt;): void
 
-获取与本设备指定Predicates对象匹配的KVStoreResultSet对象，使用callback异步回调。获取结果集后，需要及时调用[closeResultSet](js-apis-distributedKVStore.md#closeresultset)方法关闭结果集以释放资源。
+获取与本设备指定Predicates对象匹配的KVStoreResultSet对象，使用callback异步回调。在使用完结果集中的数据后应调用[closeResultSet()](js-apis-distributedKVStore.md#closeresultset)方法关闭结果集以释放资源。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -510,7 +510,7 @@ try {
 
 getResultSet(predicates: dataSharePredicates.DataSharePredicates): Promise&lt;KVStoreResultSet&gt;
 
-获取与本设备指定Predicates对象匹配的KVStoreResultSet对象，使用Promise异步回调。获取结果集后，需要及时调用[closeResultSet](js-apis-distributedKVStore.md#closeresultset)方法关闭结果集以释放资源。
+获取与本设备指定Predicates对象匹配的KVStoreResultSet对象，使用Promise异步回调。在使用完结果集中的数据后应调用[closeResultSet()](js-apis-distributedKVStore.md#closeresultset)方法关闭结果集以释放资源。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -575,10 +575,10 @@ try {
 
 getResultSet(deviceId: string, predicates: dataSharePredicates.DataSharePredicates, callback: AsyncCallback&lt;KVStoreResultSet&gt;): void
 
-获取指定设备上与指定Predicates对象匹配的KVStoreResultSet对象，使用callback异步回调。获取结果集后，需要及时调用[closeResultSet](js-apis-distributedKVStore.md#closeresultset)方法关闭结果集以释放资源。
+获取指定设备上与指定Predicates对象匹配的KVStoreResultSet对象，使用callback异步回调。在使用完结果集中的数据后应调用[closeResultSet()](js-apis-distributedKVStore.md#closeresultset)方法关闭结果集以释放资源。
 > **说明：**
 >
-> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
+> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
 > deviceId具体获取方式请参考[sync接口示例](js-apis-distributedKVStore.md#sync)。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -617,7 +617,9 @@ try {
   let resultSet: distributedKVStore.KVStoreResultSet;
   let predicates = new dataSharePredicates.DataSharePredicates();
   predicates.prefixKey('batch_test_string_key');
-  kvStore.getResultSet('localDeviceId', predicates, async (err: BusinessError, result: distributedKVStore.KVStoreResultSet) => {
+  // deviceId可从getAvailableDeviceListSync()返回的DeviceBasicInfo.networkId获取
+  const deviceId = 'A1B2C3D4E5F60718293A4B5C6D7E8F901A2B3C4D5E6F708192A3B4C5D6E78F90';
+  kvStore.getResultSet(deviceId, predicates, async (err: BusinessError, result: distributedKVStore.KVStoreResultSet) => {
     if (err) {
       console.error(`Failed to get resultset. Code: ${err.code}, message: ${err.message}`);
       return;
@@ -644,10 +646,10 @@ try {
 
 getResultSet(deviceId: string, predicates: dataSharePredicates.DataSharePredicates): Promise&lt;KVStoreResultSet&gt;
 
-获取指定设备上与指定Predicates对象匹配的KVStoreResultSet对象，使用Promise异步回调。获取结果集后，需要及时调用[closeResultSet](js-apis-distributedKVStore.md#closeresultset)方法关闭结果集以释放资源。
+获取指定设备上与指定Predicates对象匹配的KVStoreResultSet对象，使用Promise异步回调。在使用完结果集中的数据后应调用[closeResultSet()](js-apis-distributedKVStore.md#closeresultset)方法关闭结果集以释放资源。
 > **说明：**
 >
-> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
+> 其中deviceId通过调用[deviceManager.getAvailableDeviceListSync()](../apis-distributedservice-kit/js-apis-distributedDeviceManager.md#getavailabledevicelistsync)方法得到。
 > deviceId具体获取方式请参考[sync接口示例](js-apis-distributedKVStore.md#sync)。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -691,7 +693,9 @@ try {
   let resultSet: distributedKVStore.KVStoreResultSet;
   let predicates = new dataSharePredicates.DataSharePredicates();
   predicates.prefixKey('batch_test_string_key');
-  kvStore.getResultSet('localDeviceId', predicates).then((result: distributedKVStore.KVStoreResultSet) => {
+  // deviceId可从getAvailableDeviceListSync()返回的DeviceBasicInfo.networkId获取
+  const deviceId = 'A1B2C3D4E5F60718293A4B5C6D7E8F901A2B3C4D5E6F708192A3B4C5D6E78F90';
+  kvStore.getResultSet(deviceId, predicates).then((result: distributedKVStore.KVStoreResultSet) => {
     console.info('Succeeded in getting result set');
     resultSet = result;
     if (kvStore != null) {

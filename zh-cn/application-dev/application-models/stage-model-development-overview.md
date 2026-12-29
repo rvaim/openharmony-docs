@@ -30,7 +30,7 @@ Stage模型支持多个应用组件共享同一个ArkTS引擎实例，以及应�
 
 ## 基本概念
 
-下图展示了[Stage模型](ability-terminology.md#stage模型)中的基本概念。
+下图展示了[Stage模型](ability-terminology.md#stage-modelstage模型)中的基本概念。
 
 **图1** Stage模型概念图
 

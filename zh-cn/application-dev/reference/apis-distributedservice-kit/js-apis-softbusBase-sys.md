@@ -4,7 +4,7 @@
 <!--Owner: @Lucky-M-->
 <!--Designer: @Lucky-M-->
 <!--Tester: @openharmony_ci-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 本模块提供设备感知能力，包括感知广播的启停、高频切换、感知扫描的启停以及已发现设备列表查询等。系统应用可通过自定义数据广播唤醒周边协同设备，并通过扫描发现周边感知设备，适用于近场设备间低功耗、高效的协同唤醒与发现场景。
 

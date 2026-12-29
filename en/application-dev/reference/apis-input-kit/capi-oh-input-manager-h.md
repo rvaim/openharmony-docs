@@ -642,7 +642,7 @@ Input_Result OH_Input_GetKeyState(struct Input_KeyState* keyState)
 
 **Description**
 
-Queries the key state struct object.
+Queries the key state struct object. Only the keys with key codes 2012-2015, 2045-2049, 2054-2055, 2067-2077, 2079-2083, and 2090-2102 can be queried. For details about key codes, see [Input_KeyCode](capi-oh-key-code-h.md#input_keycode); querying any other key code returns a parameter error.
 
 **System capability**: SystemCapability.MultimodalInput.Input.Core
 
@@ -659,7 +659,7 @@ Queries the key state struct object.
 
 | Type| Description|
 | -- | -- |
-| [Input_Result](#input_result) | If the operation is successful, [INPUT_SUCCESS](#input_result) is returned; if parameter verification fails, [INPUT_PARAMETER_ERROR](#input_result) is returned. |
+| [Input_Result](#input_result) | If the operation is successful, [INPUT_SUCCESS](#input_result) is returned; if the key code to query is not within the supported ranges or parameter verification fails, [INPUT_PARAMETER_ERROR](#input_result) is returned. |
 
 ### OH_Input_CreateKeyState()
 

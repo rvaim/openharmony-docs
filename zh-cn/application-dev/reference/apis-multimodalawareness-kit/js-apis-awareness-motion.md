@@ -4,7 +4,7 @@
 <!--Owner: @dilligencer-->
 <!--Designer: @saga2025-->
 <!--Tester: @judan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 本模块提供对用户动作的感知能力，支持识别用户的手势和动作状态，适用于需要根据用户手势或动作进行响应的交互场景，如手势识别、动作触发等，帮助应用提供更自然的交互体验和精准的场景感知。
 

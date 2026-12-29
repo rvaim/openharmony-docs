@@ -1,3 +1,11 @@
+---
+kits: ["ArkGraphics 2D / 方舟2D图形服务"]
+description: "介绍使用OH_Drawing_TypographyGetLongestLine等C接口获取行宽、行数与行度量信息，并实现限定区域排版、坐标查字符及字形范围转换。"
+keywords: [文本测量, 文字度量, 文本宽度, 限制区域排版, 字符位置查询, 字形范围]
+doctype: guide
+status: active
+---
+
 # 文本测量（C/C++）
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->
@@ -35,7 +43,7 @@
 | double OH_Drawing_TypographyGetLongestLine(OH_Drawing_Typography\* typography) | 获取最长行的宽度，建议实际使用时将返回值向上取整。 | 
 | double OH_Drawing_TypographyGetLongestLineWithIndent(OH_Drawing_Typography\* typography) | 获取最长行的宽度（该宽度包含当前行缩进的宽度），建议实际使用时将返回值向上取整。 | 
 | size_t OH_Drawing_TypographyGetLineCount(OH_Drawing_Typography\* typography) | 获取文本行数。 | 
-| OH_Drawing_LineMetrics\* OH_Drawing_TypographyGetLineMetrics(OH_Drawing_Typography\* typography) | 获取段落行的度量信息。包含行的高度、宽度、起始坐标等信息。 | 
+| OH_Drawing_LineMetrics\* OH_Drawing_TypographyGetLineMetrics(OH_Drawing_Typography\* typography) | 获取排版对象的行位置信息（行度量信息），包含行的高度、宽度、起始坐标等信息。 |
 | double OH_Drawing_TextStyleGetLetterSpacing(OH_Drawing_TextStyle\* style) | 获取文本的字符间距。 | 
 
 
@@ -56,7 +64,7 @@
    #include <native_drawing/drawing_text_declaration.h>
    ```
 
-3. 创建段落生成器ParagraphBuilder，并设置段落样式。
+3. 使用[OH_Drawing_CreateTypographyHandler()](../reference/apis-arkgraphics2d/capi-drawing-text-typography-h.md#oh_drawing_createtypographyhandler)创建段落生成器（传入段落样式typographyStyle），并使用[OH_Drawing_TypographyHandlerPushTextStyle()](../reference/apis-arkgraphics2d/capi-drawing-text-typography-h.md#oh_drawing_typographyhandlerpushtextstyle)设置文本样式。
 
    <!-- @[c_text_metrics_create_paragraph](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/NDKTextMeasurement/entry/src/main/cpp/samples/sample_bitmap.cpp) --> 
    
@@ -136,7 +144,7 @@
 
 6. 从API version 24开始支持在限定宽高区域内排版文本，获取排版结果。
 
-   使用[OH_Drawing_TypographyLayoutWithConstraintsWithBuffer](../reference/apis-arkgraphics2d/capi-drawing-text-typography-h.md#oh_drawing_typographylayoutwithconstraintswithbuffer)接口可以在指定的宽高约束内进行排版，返回的结果包含实际排版尺寸（OH_Drawing_RectSize）和适配的字符串范围。
+   使用[OH_Drawing_TypographyLayoutWithConstraintsWithBuffer()](../reference/apis-arkgraphics2d/capi-drawing-text-typography-h.md#oh_drawing_typographylayoutwithconstraintswithbuffer)接口可以在指定的宽高约束内进行排版，返回的结果包含实际排版尺寸（OH_Drawing_RectSize）和适配的字符串范围。
 
    <!-- @[c_text_metrics_layout_with_constraints](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/NDKTextMeasurement/entry/src/main/cpp/samples/sample_bitmap.cpp) -->
 
@@ -166,7 +174,7 @@
 
 7. 从API version 24开始支持根据坐标获取字符位置信息。
 
-   使用[OH_Drawing_TypographyGetCharacterPositionAtCoordinateWithBuffer](../reference/apis-arkgraphics2d/capi-drawing-text-typography-h.md#oh_drawing_typographygetcharacterpositionatcoordinatewithbuffer)获取指定编码类型下的字符位置。返回的`OH_Drawing_PositionAndAffinity`包含位置索引和亲和度信息。
+   使用[OH_Drawing_TypographyGetCharacterPositionAtCoordinateWithBuffer()](../reference/apis-arkgraphics2d/capi-drawing-text-typography-h.md#oh_drawing_typographygetcharacterpositionatcoordinatewithbuffer)获取指定编码类型下的字符位置。返回的`OH_Drawing_PositionAndAffinity`包含位置索引和亲和度信息。
 
    <!-- @[c_text_metrics_char_position_step1](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/NDKTextMeasurement/entry/src/main/cpp/samples/sample_bitmap.cpp) -->
 
@@ -186,7 +194,7 @@
 
 8. 从API version 24开始支持字形范围与字符范围的相互转换。
 
-   使用[OH_Drawing_TypographyGetCharacterRangeForGlyphRangeWithBuffer](../reference/apis-arkgraphics2d/capi-drawing-text-typography-h.md#oh_drawing_typographygetcharacterrangeforglyphrangewithbuffer)根据字形范围获取对应的字符范围。
+   使用[OH_Drawing_TypographyGetCharacterRangeForGlyphRangeWithBuffer()](../reference/apis-arkgraphics2d/capi-drawing-text-typography-h.md#oh_drawing_typographygetcharacterrangeforglyphrangewithbuffer)根据字形范围获取对应的字符范围。
 
    <!-- @[c_text_metrics_glyph_info_step1](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/NDKTextMeasurement/entry/src/main/cpp/samples/sample_bitmap.cpp) -->
 
@@ -208,7 +216,7 @@
    }
    ```
 
-   使用[OH_Drawing_TypographyGetGlyphRangeForCharacterRangeWithBuffer](../reference/apis-arkgraphics2d/capi-drawing-text-typography-h.md#oh_drawing_typographygetglyphrangeforcharacterrangewithbuffer)根据字符范围获取对应的字形范围。
+   使用[OH_Drawing_TypographyGetGlyphRangeForCharacterRangeWithBuffer()](../reference/apis-arkgraphics2d/capi-drawing-text-typography-h.md#oh_drawing_typographygetglyphrangeforcharacterrangewithbuffer)根据字符范围获取对应的字形范围。
 
    <!-- @[c_text_metrics_glyph_info_step2](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/NDKTextMeasurement/entry/src/main/cpp/samples/sample_bitmap.cpp) -->
 

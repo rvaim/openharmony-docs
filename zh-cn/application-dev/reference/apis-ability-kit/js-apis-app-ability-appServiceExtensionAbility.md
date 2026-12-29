@@ -16,10 +16,10 @@ AppServiceExtensionAbility模块提供后台服务相关扩展能力，包括后
 
 ## 约束限制
 
-- 当前仅支持PC/2in1设备。
+- 支持PC/2in1设备；从API版本26.1.0开始，支持Phone和Tablet设备，具体支持情况由产品配置决定。
 - 集成AppServiceExtensionAbility组件的应用需要获授ACL权限（具体方式请参考[权限申请指导](../../security/AccessToken/declare-permissions.md)）：
   - **[ohos.permission.SUPPORT_APP_SERVICE_EXTENSION_ADVANCED](../../security/AccessToken/permissions-for-mdm-apps.md#ohospermissionsupport_app_service_extension_advanced)**（推荐）：仅向MDM应用开放。
-  - **[ohos.permission.SUPPORT_APP_SERVICE_EXTENSION](../../security/AccessToken/permissions-for-enterprise-apps.md#ohospermissionsupport_app_service_extension)**：从API 版本26.1.0起已停止开放申请；此前已获授该权限的应用，仍可继续在PC/2in1设备上正常使用。
+  - **[ohos.permission.SUPPORT_APP_SERVICE_EXTENSION](../../security/AccessToken/permissions-for-enterprise-apps.md#ohospermissionsupport_app_service_extension)**：从API 版本26.1.0起已停止开放申请；此前已获授该权限的应用，仍可继续在PC/2in1设备上正常使用。<!--RP14--><!--RP14End-->
 - 为保障系统安全性和稳定性，防止AppServiceExtensionAbility滥用系统资源，系统对其能力进行管控，不支持[@ohos.window (窗口)](../apis-arkui/arkts-apis-window.md)模块的引用。
 - 当前不支持在分身应用中实现和使用AppServiceExtensionAbility。
 
@@ -63,7 +63,7 @@ AppServiceExtensionAbility模块提供后台服务相关扩展能力，包括后
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
-**设备行为差异**：该属性仅在PC/2in1设备中可正常调用，在其他设备上不生效。
+**设备行为差异**：该属性支持PC/2in1设备；从API版本26.1.0开始，支持Phone和Tablet设备，具体支持情况由产品配置决定。
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
@@ -82,7 +82,7 @@ onCreate(want: Want): void
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
-**设备行为差异**：该接口仅在PC/2in1设备中可正常执行回调，在其他设备上不执行回调。
+**设备行为差异**：该接口支持PC/2in1设备；从API版本26.1.0开始，支持手机和平板设备，具体支持情况由产品配置决定。在不支持该能力的设备上不执行回调。
 
 **参数：**
 
@@ -113,7 +113,7 @@ onDestroy(): void
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
-**设备行为差异**：该接口仅在PC/2in1设备中可正常执行回调，在其他设备上不执行回调。
+**设备行为差异**：该接口支持PC/2in1设备；从API版本26.1.0开始，支持手机和平板设备，具体支持情况由产品配置决定。在不支持该能力的设备上不执行回调。
 
 **示例：**
 
@@ -138,7 +138,7 @@ onRequest(want: Want, startId: number): void
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
-**设备行为差异**：该接口仅在PC/2in1设备中可正常执行回调，在其他设备上不执行回调。
+**设备行为差异**：该接口支持PC/2in1设备；从API版本26.1.0开始，支持手机和平板设备，具体支持情况由产品配置决定。在不支持该能力的设备上不执行回调。
 
 **参数：**
 
@@ -172,7 +172,7 @@ onConnect(want: Want): rpc.RemoteObject
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
-**设备行为差异**：该接口仅在PC/2in1设备中可正常执行回调，在其他设备上不执行回调。
+**设备行为差异**：该接口支持PC/2in1设备；从API版本26.1.0开始，支持手机和平板设备，具体支持情况由产品配置决定。在不支持该能力的设备上不执行回调。
 
 **参数：**
 
@@ -221,7 +221,7 @@ onDisconnect(want: Want): void
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
-**设备行为差异**：该接口仅在PC/2in1设备中可正常执行回调，在其他设备上不执行回调。
+**设备行为差异**：该接口支持PC/2in1设备；从API版本26.1.0开始，支持手机和平板设备，具体支持情况由产品配置决定。在不支持该能力的设备上不执行回调。
 
 **参数：**
 

@@ -22,9 +22,9 @@ TreeMap和[HashMap](js-apis-hashmap.md)相比，HashMap依据键的hashCode存�
 
 > **说明：**
 >
-> 本模块首批接口从API version 8开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
+> - 本模块首批接口从API version 8开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 >
-> 容器类使用静态语言实现，限制了存储位置和属性，不支持自定义属性和方法。
+> - 容器类使用静态语言实现，限制了存储位置和属性，不支持自定义属性和方法。
 
 
 ## 导入模块
@@ -81,21 +81,21 @@ comparator的参数说明：
 
 ```ts
 // 默认构造
-let treeMap = new TreeMap<number, number>();
+let defaultTreeMap = new TreeMap<number, number>();
 ```
 
 ```ts
 //使用comparator firstValue < secondValue，表示期望结果为升序排序。反之firstValue > secondValue，表示为降序排序。
-let treeMap: TreeMap<string, string> = new TreeMap<string, string>((firstValue: string, secondValue: string): boolean => {
+let stringTreeMap: TreeMap<string, string> = new TreeMap<string, string>((firstValue: string, secondValue: string): boolean => {
   return firstValue > secondValue;
 });
-treeMap.set('aa', '3');
-treeMap.set('dd', '1');
-treeMap.set('cc', '2');
-treeMap.set('bb', '4');
-for (let item of treeMap) {
+stringTreeMap.set('aa', '3');
+stringTreeMap.set('dd', '1');
+stringTreeMap.set('cc', '2');
+stringTreeMap.set('bb', '4');
+for (let item of stringTreeMap) {
   console.info('key: ' + item[0], 'value: ' + item[1]);
-};
+}
 // 输出结果：
 // key: dd value: 1
 // key: cc value: 2
@@ -755,11 +755,11 @@ callbackFn的参数说明：
 **示例：**
 
 ```ts
-let treeMap = new TreeMap<string, number>();
-treeMap.set('sparrow', 123);
-treeMap.set('gull', 357);
+let treeMapForEach = new TreeMap<string, number>();
+treeMapForEach.set('sparrow', 123);
+treeMapForEach.set('gull', 357);
 // 通过回调函数遍历TreeMap中的所有元素
-treeMap.forEach((value: number, key: string): void => {
+treeMapForEach.forEach((value: number, key: string): void => {
   console.info('value: ' + value, 'key: ' + key);
 });
 // 输出结果：
@@ -769,12 +769,12 @@ treeMap.forEach((value: number, key: string): void => {
 
 ```ts
  // 不建议在forEach中使用set、remove方法，会导致死循环等不可预知的风险，可使用for循环来进行插入和删除。
- let treeMap = new TreeMap<string, number>();
+ let treeMapBatch = new TreeMap<string, number>();
  for (let i = 0; i < 10; i++) {
-   treeMap.set('sparrow' + i, 123);
+   treeMapBatch.set('sparrow' + i, 123);
  }
  for (let i = 0; i < 10; i++) {
-   treeMap.remove('sparrow' + i);
+   treeMapBatch.remove('sparrow' + i);
  }
 ```
 

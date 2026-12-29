@@ -20,7 +20,7 @@
 
 | 名称   | 类型   | 只读 | 可选  | 说明                                                         |
 | ------ | ------ | ---- | ---- | ------------------------------------------------------------ |
-| fd     | number | 否  | 否  | 资源句柄，通过[resourceManager.getRawFd](../apis-localization-kit/js-apis-resource-manager.md#getrawfd9)获取，也可以通过[fileIo.open](../apis-core-file-kit/js-apis-file-fs.md#fileioopen)获取。    |
+| fd     | number | 否  | 否  | 资源句柄，通过[resourceManager.getRawFd()](../apis-localization-kit/js-apis-resource-manager.md#getrawfd9)获取，也可以通过[fileIo.open()](../apis-core-file-kit/js-apis-file-fs.md#fileioopen)获取。    |
 | offset | number | 否  | 是  | 资源偏移量。<br>取值范围为0到待播放音视频文件大小，默认值为0。需要基于预置资源的信息输入，非法值会造成音视频资源解析错误。 |
 | length | number | 否  | 是  | 资源长度。<br>取值范围为0到待播放音视频文件大小，默认值为文件中从偏移量开始的剩余字节。需要基于预置资源的信息输入，非法值会造成音视频资源解析错误。 |
 
@@ -246,8 +246,8 @@ media.createAVPlayer((err: BusinessError, player: media.AVPlayer) => {
 | fileFormat         | [ContainerFormatType](arkts-apis-media-e.md#containerformattype8) | 否 | 否   | 输出视频文件的封装格式，当前视频文件仅支持MP4。 <br> **原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
 | videoBitrate         | number | 否 |  是  | 输出视频的码率，单位为比特率（bps）。默认码率按输出视频的分辨率设置，[240p, 480P]默认码率值为1Mbps，(480P, 720P]默认码率值为2Mbps，(720P, 1080P]默认码率值为4Mbps，1080P及以上默认值为8Mbps。 <br> **原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
 | videoCodec        | [CodecMimeType](arkts-apis-media-e.md#codecmimetype8) | 否 | 是   | 输出视频的编码格式，当前仅支持AVC和HEVC。若源视频编码格式为HEVC，则默认设置为HEVC，否则默认设置为AVC。 <br> **原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
-| videoFrameWidth        | number | 否 |  是   | 输出视频帧的宽，单位为像素（px），下限为240P，上限受设备编码器能力限制。默认设置为源视频帧的宽。 <br> **原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
-| videoFrameHeight        | number | 否 |  是   | 输出视频帧的高，单位为像素（px），下限为240P，上限受设备编码器能力限制。默认设置为源视频帧的高。 <br> **原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
+| videoFrameWidth | number | 否 | 是 | 输出视频帧的宽，单位为像素（px）。<br> 在API版本26.0.1之前，取值范围为[240, 3840]。<br> 在API版本26.0.1及之后，取值范围为[240, 设备最大编码宽度]。<br> 默认设置为源视频帧的宽。<br> **原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
+| videoFrameHeight | number | 否 | 是 | 输出视频帧的高，单位为像素（px）。<br> 在API版本26.0.1之前，取值范围为[240, 2160]。<br> 在API版本26.0.1及之后，取值范围为[240, 设备最大编码高度]。<br> 默认设置为源视频帧的高。<br> **原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
 | enableBFrame<sup>20+</sup> | boolean | 否 |  是   | 转码使能B帧编码。true表示开启B帧编码，默认为不开启B帧编码。<br>B帧视频编码相关的约束和限制可以参考文档[B帧视频编码约束和限制](../../media/avcodec/video-encoding-b-frame.md#约束和限制)。如果当前不符合B帧视频编码的约束和限制，将忽略B帧，按不使能B帧进行编码。 <br> **原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
 | enableStableQualityMode            | boolean                        | 否   | 是   | 是否启用视频编码质量稳定模式，仅在视频编码格式为H.265且设备硬件支持的情况下生效。true表示启用，false表示不启用。<br>该参数为视频转码场景下的可选项，默认值为false。<br>**起始版本：** 26.1.0 <br>**模型约束：** 此接口仅可在Stage模型下使用。<br> **原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。|
 | sqrFactor            | number                        | 否   | 是   | 设置SQR码控模式的质量参数。<br>取值为整数，取值范围为[0, 51]，值越小，编码输出码率越大，画质越高。<br>需要先设置enableStableQualityMode为true，SQR码控模式的质量参数设置才生效。<br>该参数为视频转码场景下的可选项，默认值为25。<br>**起始版本：** 26.1.0 <br>**模型约束：** 此接口仅可在Stage模型下使用。<br> **原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。|
@@ -451,7 +451,7 @@ async function setupPlayer() {
 | enablePause | boolean | 否 | 是 | 表示录屏过程中是否允许暂停录屏。<br>true表示允许，false表示不允许。默认是false。<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。|
 | enableAEC | boolean | 否 | 是 | 表示当麦克风采集开启时，是否开启回声检测与回声消除功能。<br>true表示开启回声消除功能，false表示关闭回声消除功能，默认值为false。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。|
 | enableHDR | boolean | 否 | 是 | 录屏指定是否以HDR格式输出图像。<br> true表示图像为HDR格式，false表示图像为SDR格式。<br> 默认值为false。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。|
-| contentAutoPauseScenes | Array<[AVScreenCaptureAutoPauseCaptureScene](arkts-apis-media-e.md#avscreencaptureautopausecapturescene)> | 否 | 是 | 设置自动暂停屏幕内容采集的场景集合。<br>当采集会话运行时，若场景集合中的任一场景发生，系统将自动暂停屏幕内容采集。<br>可通过[resumeRecording](arkts-apis-media-AVScreenCaptureRecorder.md#resumerecording)方法恢复屏幕内容采集。<br>默认不自动暂停屏幕内容采集（即不设置该参数时的默认行为）。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。|
+| contentAutoPauseScenes | Array<[AVScreenCaptureAutoPauseCaptureScene](arkts-apis-media-e.md#avscreencaptureautopausecapturescene)> | 否 | 是 | 设置自动暂停屏幕内容采集的场景集合。<br>当采集会话运行时，若场景集合中的任一场景发生，系统将自动暂停屏幕内容采集。<br>可通过[resumeRecording()](arkts-apis-media-AVScreenCaptureRecorder.md#resumerecording)方法恢复屏幕内容采集。<br>默认不自动暂停屏幕内容采集（即不设置该参数时的默认行为）。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。|
 
 ## AVScreenCaptureRecordConfig<sup>12+</sup>
 
@@ -568,7 +568,7 @@ async function setupPlayer() {
 
 ## RectangleRegion
 
-矩形区域的配置参数，用于在[setCaptureArea](arkts-apis-media-AVScreenCaptureRecorder.md#setcapturearea)接口中指定屏幕录制时实际录制的区域。区域位置以屏幕左上角为原点计算，区域大小由宽度和高度确定。
+矩形区域的配置参数，用于在[setCaptureArea()](arkts-apis-media-AVScreenCaptureRecorder.md#setcapturearea)接口中指定屏幕录制时实际录制的区域。区域位置以屏幕左上角为原点计算，区域大小由宽度和高度确定。
 
 **起始版本：** 26.1.0
 

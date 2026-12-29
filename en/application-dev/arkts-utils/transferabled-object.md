@@ -32,7 +32,7 @@ Common shared mode NativeBinding objects include context objects such as the app
 
 ## Transfer Mode
 
-If the C++ implementation contains data and cannot ensure thread safe, the C++ part of the NativeBinding object should be passed by transfer. In this case, after the NativeBinding object is passed across threads, you only need to create a JS object wrapper again to bridge to the C++ object. However, the original object must remove its binding to this object. The following figure shows the communication process.
+If the C++ implementation contains data and cannot ensure thread safety, the C++ part of the NativeBinding object should be passed by transfer. In this case, after the NativeBinding object is passed across threads, you only need to create a JS object wrapper again to bridge to the C++ object. However, the original object must remove its binding to this object. The following figure shows the communication process.
 
 ![nativeBinding_transfer](figures/nativeBinding_transfer.png)
 

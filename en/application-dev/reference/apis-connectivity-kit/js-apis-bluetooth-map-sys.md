@@ -6,7 +6,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=1275b89181ca8fc1862130ee865235369b412dd3 translatedAt=2026-09-15T02:47:25.706Z pushedAt=2026-09-16T07:46:03.721Z -->
+<!-- md-trans-meta sourceCommit=6c772da7ff9c268f1ccedac170d24b968a7b02e7 translatedAt=2026-12-15T01:42:20.543Z pushedAt=2026-12-18T02:12:44.748Z nl=1 -->
 
 The **map** module provides the capability of accessing Bluetooth messages (such as SMS and email) on remote devices based on [Message Access Profile (MAP)](../../connectivity/bluetooth/terminology.md#map), and supports functions such as disconnecting the MAP service and setting and obtaining permissions to access messages. This module is applicable to scenarios where message data needs to be exchanged with a remote device via Bluetooth.
 
@@ -39,7 +39,7 @@ Disconnects the MAP service for a device. This method is applicable to scenarios
 
 | Name   | Type    | Mandatory  | Description     |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 
 **Error codes**
 
@@ -62,7 +62,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let mapMseProfile = map.createMapMseProfile();
-    mapMseProfile.disconnect('XX:XX:XX:XX:XX:XX');
+    mapMseProfile.disconnect('11:22:33:44:55:66');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }
@@ -84,14 +84,14 @@ Sets the message access authorization for a device. This API uses a promise to r
 
 | Name     | Type    | Mandatory  | Description                                 |
 | -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 | authorization | [AccessAuthorization](js-apis-bluetooth-constant-sys.md#accessauthorization11) | Yes | Authorization status of message access permissions, for example, **ACCESS_ALLOWED** or **ACCESS_DENIED**. For details about the enumerated values and their meanings, see [AccessAuthorization](js-apis-bluetooth-constant-sys.md#accessauthorization11). |
 
 **Return value**
 
 | Type                                             | Description               |
 | ------------------------------------------------- | ------------------- |
-| Promise&lt;void&gt; | Promise used to return the result. If the operation is successful, **err** is **undefined**. Otherwise, **err** is an error object.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes**
 
@@ -114,7 +114,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let mapMseProfile = map.createMapMseProfile();
-    mapMseProfile.setMessageAccessAuthorization('XX:XX:XX:XX:XX:XX', 0).then(() => {
+    mapMseProfile.setMessageAccessAuthorization('11:22:33:44:55:66', 0).then(() => {
         console.info('setMessageAccessAuthorization');
     });
 } catch (err) {
@@ -138,13 +138,13 @@ Obtains the message access authorization of a device. This API uses a promise to
 
 | Name     | Type    | Mandatory  | Description                                 |
 | -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
 | Type                                             | Description               |
 | ------------------------------------------------- | ------------------- |
-| Promise&lt;[AccessAuthorization](js-apis-bluetooth-constant-sys.md#accessauthorization11)&gt; | Promise used to return the result. If the operation is successful, **err** is **undefined**. Otherwise, **err** is an error object.|
+| Promise&lt;[AccessAuthorization](js-apis-bluetooth-constant-sys.md#accessauthorization11)&gt; | Promise used to return the access permission of the information. |
 
 **Error codes**
 
@@ -167,7 +167,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let mapMseProfile = map.createMapMseProfile();
-    mapMseProfile.getMessageAccessAuthorization('XX:XX:XX:XX:XX:XX').then((authorization) => {
+    mapMseProfile.getMessageAccessAuthorization('11:22:33:44:55:66').then((authorization) => {
         console.info('authorization ' + authorization);
     });
 } catch (err) {

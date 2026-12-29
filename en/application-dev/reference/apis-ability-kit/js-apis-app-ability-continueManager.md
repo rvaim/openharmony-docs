@@ -4,7 +4,7 @@
 <!--Owner: @hobbycao-->
 <!--Designer: @gsxiaowen-->
 <!--Tester: @hanjiawei-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=12692091655ba228529ead0007e1919066cc3dae translatedAt=2026-09-03T10:13:48.591Z pushedAt=2026-09-05T10:47:30.374Z -->
 
 continueManager (cross-device migration) provides the management capability for cross-device migration of applications, for example, obtaining the result of quickly starting the target application during cross-device migration. Cross-device migration means that when a user operates an application on one device, the user can quickly switch to the same application on another device and seamlessly continue the application experience from the previous device. Specifically, during use, when the usage scenario changes - the previously used device is no longer suitable for continuing the current task, or a more suitable device is available nearby - the user can choose to use a new device to continue the current task. After cross-device migration is complete, the application on the previous device can exit or remain, and the user can focus on the started device to continue the task.<!--Del-->For details about the design logic and implementation mechanism, see [cross-device migration](../../application-models/hop-cross-device-migration.md).<!--DelEnd-->

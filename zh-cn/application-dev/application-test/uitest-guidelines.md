@@ -49,14 +49,14 @@ UI测试是在<!--RP14-->[单元测试](unittest-guidelines.md)<!--RP14End-->基
 
 开发步骤如下：
 
-1. 在main > ets > pages文件夹下编写clickToAfter.ets页面代码，作为被测示例demo。
+1. 在main > ets > pages文件夹下编写ClickToAfter.ets页面代码，作为被测示例demo。
     
     <!-- @[clickToAfter](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Test/uitest/entry/src/main/ets/pages/ClickToAfter.ets) --> 
     
     ``` TypeScript
     @Entry
     @Component
-    struct Index {
+    struct ClickToAfter {
       @State message: string = 'Hello World';
       @State text: string = '';
     
@@ -151,7 +151,9 @@ export default function abilityTest() {
       let driver: Driver = Driver.create();
       await driver.delayMs(1000);
       let button: Component = await driver.findComponent(ON.type('Button'));
-      await button.click();
+      if (button != null) {
+        await button.click();
+      }
     })
 
     /**
@@ -169,7 +171,9 @@ export default function abilityTest() {
     it('componentPinch', TestType.FUNCTION, async () => {
       let driver: Driver = Driver.create();
       let image: Component = await driver.findComponent(ON.type('Image'));
-      await image.pinchOut(1.5);
+      if (image != null) {
+        await image.pinchOut(1.5);
+      }
     })
   })
 }
@@ -231,28 +235,23 @@ export default function abilityTest() {
 <!-- @[waitForComp_sample](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Test/uitest/entry/src/ohosTest/ets/test/operationExampleTest/ui/WaitForCom.test.ets) --> 
 
 ``` TypeScript
-import { describe, it, Level, Size, TestType } from '@ohos/hypium';
+import { describe, it, Level, TestType, Size } from '@ohos/hypium';
 // 导入测试依赖kit
 import { abilityDelegatorRegistry, Driver, ON } from '@kit.TestKit';
 
 const delegator: abilityDelegatorRegistry.AbilityDelegator = abilityDelegatorRegistry.getAbilityDelegator();
 // 指定被测应用包名、ability名，请开发者替换为被测应用包名和ability名
-const bundleName: string = 'com.uitestScene.acts';
-const abilityName: string = 'com.uitestScene.acts.MainAbility';
-
+const bundleName: string = 'com.samples.test.uitest';
+const abilityName: string = 'EntryAbility';
 export default function abilityTest() {
   describe('waitForComp_sample', () => {
-    it('testWaitForComponent_static', TestType.FUNCTION | Size.MEDIUMTEST | Level.LEVEL3,
-      async (done: Function): Promise<void> => {
-        let driver = Driver.create();
-        // 拉起目标应用      
-        await delegator.executeShellCommand(`aa start -b ${bundleName} -a ${abilityName}`).then(result => {
-        }).catch((err: Error) => {
-          done();
-        })
-        // 通过等待目标应用首页上的指定控件出现，判断应用拉起完成
-        let button = await driver.waitForComponent(ON.text('StartAbility Success!'), 1000);
-      })
+    it('testWaitForComponent', TestType.FUNCTION | Size.MEDIUMTEST | Level.LEVEL3, async (): Promise<void> => {
+      let driver = Driver.create();
+      // 拉起目标应用
+      await delegator.executeShellCommand(`aa start -b ${bundleName} -a ${abilityName}`);
+      // 通过等待目标应用首页上的指定控件出现，判断应用拉起完成
+      let button = await driver.waitForComponent(ON.text('showToast'), 1000);
+    })
   })
 }
 ```
@@ -334,7 +333,7 @@ export default function abilityTest() {
 
 > **说明：**
 > 1. 指定截图文件保存路径，路径需为当前应用的<!--RP6-->[沙箱路径](../file-management/app-sandbox-directory.md)<!--RP6End-->。
-> 2. 测试HAP的<!--RP7-->[APL等级级别](../security/AccessToken/app-permission-mgmt-overview.md#权限机制中的基本概念)<!--RP7End-->为normal，对应要求使用用户级加密区的应用沙箱路径。且需指定将文件保存在应用在本设备上存放持久化数据的子目录。
+> 2. 测试HAP的<!--RP7-->[APL等级](../security/AccessToken/app-permission-mgmt-overview.md#权限机制中的基本概念)<!--RP7End-->为normal，对应要求使用用户级加密区的应用沙箱路径。且需指定将文件保存在应用在本设备上存放持久化数据的子目录。
 
 如下给出屏幕截图的示例，指定屏幕id和截取屏幕区域，并将截图保存到指定路径下。下面代码执行前请参考UI测试示例，实现对应的Index.ets页面代码。多屏场景下，期望对指定屏幕做截图操作时，可以调用display模块的接口<!--RP8-->[获取Display对象](../displaymanager/screenProperty-guideline.md#获取display对象)<!--RP8End-->，实现<!--RP9-->[屏幕相关属性获取](../displaymanager/screenProperty-guideline.md#获取屏幕相关属性)<!--RP9End-->。
 
@@ -582,9 +581,11 @@ export default function abilityTest() {
 <!-- @[displayOp_sample](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Test/uitest/entry/src/ohosTest/ets/test/operationExampleTest/ui/DisplayOp.test.ets) --> 
 
 ``` TypeScript
-import { describe, it, Level, Size, TestType } from '@ohos/hypium';
+import { describe, it, TestType, Size, Level, expect } from '@ohos/hypium';
 // 导入测试依赖kit
 import { DisplayRotation, Driver, Point } from '@kit.TestKit';
+
+const waitUiReadyMs = 1000;
 
 export default function abilityTest() {
   describe('displayOp_sample', () => {
@@ -598,7 +599,30 @@ export default function abilityTest() {
       // 唤醒屏幕
       await driver.wakeUpDisplay();
       // 屏幕顺时针旋转90度
-      await driver.setDisplayRotation(DisplayRotation.ROTATION_90);
+      await driver.setDisplayRotation(DisplayRotation.ROTATION_0);
+      await driver.delayMs(waitUiReadyMs);
+      let rotation = await driver!.getDisplayRotation();
+      if (rotation == DisplayRotation.ROTATION_90) {
+        console.info('The device is displayed in horizontal on default');
+        await driver.setDisplayRotation(DisplayRotation.ROTATION_90);
+        await driver.delayMs(waitUiReadyMs);
+        await driver.setDisplayRotation(DisplayRotation.ROTATION_180);
+        await driver.delayMs(waitUiReadyMs);
+        await driver.setDisplayRotation(DisplayRotation.ROTATION_270);
+        await driver.delayMs(waitUiReadyMs);
+        await driver.setDisplayRotation(DisplayRotation.ROTATION_90);
+        await driver.delayMs(waitUiReadyMs);
+      } else if (rotation == DisplayRotation.ROTATION_0) {
+        console.info('The device is displayed in vertical on default');
+        await driver.setDisplayRotation(DisplayRotation.ROTATION_90);
+        await driver.delayMs(waitUiReadyMs)
+        await driver.setDisplayRotation(DisplayRotation.ROTATION_180);
+        await driver.delayMs(waitUiReadyMs);
+        await driver.setDisplayRotation(DisplayRotation.ROTATION_270);
+        await driver.delayMs(waitUiReadyMs);
+        await driver.setDisplayRotation(DisplayRotation.ROTATION_0);
+        await driver.delayMs(waitUiReadyMs);
+      }
     })
   })
 }
@@ -617,9 +641,10 @@ export default function abilityTest() {
 |---------------|---------------------------------|---------------------------------|
 | help          | - |  显示UITest工具能够支持的命令信息。            |
 | screenCap       |[-p] [-d]| 截图。<br>各参数代表的含义请参考[获取截图](#获取截图)。 |
-| dumpLayout      |[-p] [-e] \<-i \| -a \| -b \| -w \| -m \| -d>| 获取控件树。<br>各参数代表的含义请参考[获取控件树](#获取控件树)。|
+| dumpLayout      |[-p] [-e] \<-i \| -a \| -b \| -w \| -m \| -d \| -c>| 获取控件树。<br>各参数代表的含义请参考[获取控件树](#获取控件树)。|
 | uiRecord        | \<record \| read>|录制界面操作。  <br> **record** ：开始录制，将当前界面操作记录到'/data/local/tmp/record.csv'，结束录制操作使用Ctrl+C结束录制。  <br> **read** ：读取并且打印录制数据。<br>各参数代表的含义请参考[录制界面操作](#录制界面操作)。|
 | uiInput       | \<help \| click \| doubleClick \| longClick \| fling \| swipe \| drag \| dircFling \| inputText \| keyEvent \| text>| 注入UI模拟操作。<br>各参数代表的含义请参考[注入UI模拟操作](#注入ui模拟操作)。|
+| uiAction     | \<click \| longClick \| scrollForward \| scrollBackward> \<-w\> \<-a\> [-d]| 对指定控件执行点击、长按、翻页操作，支持被遮挡窗口中的控件。<br>各参数代表的含义请参考[对指定控件执行操作](#对指定控件执行操作)。|
 | --version | - |获取当前UITest工具版本信息。 |
 | start-daemon| - | 拉起UITest测试进程。 |
 
@@ -648,6 +673,7 @@ hdc shell uitest screenCap -p /data/local/tmp/1.png
 | -m | \<true\|false\> | 指定在获取控件树信息时是否合并窗口信息。true表示合并窗口信息，false表示不合并窗口信息，不设置时默认为true。 |
 | -d | \<displayId\>  | 多屏场景下，获取指定ID屏幕下的控件树。未指定该参数时，默认获取displayId为0的屏幕下的控件树。<br> **说明：**<br> 1. 从API version 20开始支持该命令。<br>2. 可通过hidumper工具<!--RP11-->[获取应用窗口信息](../dfx/hidumper.md#获取应用窗口信息)<!--RP11End-->，包含应用对应窗口的DisplayId。|
 | -e | \<attributeName\> | 扩展输出指定属性数据，多个属性以英文逗号分隔。取值范围：**uniqueId**、**accessibility**。<br>- **uniqueId**：输出控件的唯一标识属性。<br>- **accessibility**：输出控件的无障碍属性数据。<br> **说明：**<br> 1. 从API version 23开始支持该命令。<br>2. accessibility取值从API version 26.1.0开始支持。|
+| -c | - | 后台模式：被更高层窗口完全遮挡的窗口仍会保留在控件树中。<br>**说明**：<br>1. **-c和-i不可同时使用。**<br>2. -c模式下每个窗口和控件的attributes中新增covered键，取值为true/false。covered为true表示整窗或控件被完全遮挡，covered为false表示未被完全遮挡。<br>3. -c模式下bounds为控件未扣除遮挡区域的原始几何位置，不可用于坐标类操作（如uiInput click）。<br>4. 从API version 26.1.0开始支持该命令。|
 
 ```bash
 # 指定存储路径和文件名，存放在/data/local/tmp/下。
@@ -656,6 +682,8 @@ hdc shell uitest dumpLayout -p /data/local/tmp/1.json
 hdc shell uitest dumpLayout -p /data/local/tmp/1.json -e accessibility
 # 获取控件树，并同时输出唯一标识和无障碍属性数据。
 hdc shell uitest dumpLayout -p /data/local/tmp/1.json -e uniqueId,accessibility
+# 获取含被遮挡窗口的完整控件树（含covered属性）。
+hdc shell uitest dumpLayout -p /data/local/tmp/1.json -c
 ```
 
 ### 录制界面操作
@@ -856,6 +884,48 @@ hdc shell uitest uiInput keyEvent 2038
 hdc shell uitest uiInput keyEvent 2047 2038
 ```
 
+### 对指定控件执行操作
+
+**参数列表**
+
+| 参数   | 必填    |   说明              |
+|-------|---------|-----------------|
+| -w    | 是 | 目标控件所属窗口ID。<br> **说明：**<br>可通过uitest [dumpLayout](#获取控件树)命令获取当前页面控件树，hostWindowId字段为控件所属窗口ID。|
+| -a    | 是 | 目标控件ID。<br> **说明：**<br>可通过uitest [dumpLayout](#获取控件树)命令获取当前页面控件树，accessibilityId字段为控件ID。|
+| -d    | 否 | 多屏场景下，指定目标屏幕。未指定该参数时，默认操作displayId为0的屏幕。|
+
+**子命令列表**
+
+| 子命令 | 说明 |
+|-------|--------------|
+| help | 显示uiAction命令的帮助信息。|
+| click | 对目标控件执行点击操作。|
+| longClick | 对目标控件执行长按操作。|
+| scrollForward | 对目标控件执行向前翻页操作。|
+| scrollBackward | 对目标控件执行向后翻页操作。|
+
+> **说明**
+>
+> 1. uiAction直接调用控件的onClick/onLongClick等回调，不产生触摸事件、无手势轨迹、无焦点变化。
+> 2. scrollForward/scrollBackward为整页滚动，不支持连续滑动，也不能指定方向、距离和速度。
+> 3. 被测应用须在运行中且未被冻结，否则操作无法到达目标应用，命令执行失败。
+> 4. accessibilityId仅在当前UI快照内有效，UI变化后需重新执行dumpLayout获取。
+> 5. 从API version 26.1.0开始支持该命令。
+
+```bash
+# 查看帮助信息
+hdc shell uitest uiAction help
+
+# windowId和accessibilityId通过"dumpLayout -c"的输出获取（hostWindowId和accessibilityId字段）
+hdc shell uitest uiAction click -w 25 -a 1234
+hdc shell uitest uiAction longClick -w 25 -a 1234
+hdc shell uitest uiAction scrollForward -w 25 -a 1234
+hdc shell uitest uiAction scrollBackward -w 25 -a 1234
+
+# 多屏场景下指定displayId
+hdc shell uitest uiAction click -w 25 -a 1234 -d 1
+```
+
 ### 获取版本信息
 
 ```bash
@@ -865,7 +935,7 @@ hdc shell uitest --version
 
 >**说明**
 >
-> 仅元能力aa test拉起的测试HAP才能调用UITest的能力，且测试HAP的<!--RP7-->[APL等级级别](../security/AccessToken/app-permission-mgmt-overview.md#权限机制中的基本概念)<!--RP7End-->需为normal。
+> 仅元能力aa test拉起的测试HAP才能调用UITest的能力，且测试HAP的<!--RP7-->[APL等级](../security/AccessToken/app-permission-mgmt-overview.md#权限机制中的基本概念)<!--RP7End-->需为normal。
 
 ```shell  
 hdc shell uitest start-daemon

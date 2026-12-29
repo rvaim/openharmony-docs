@@ -5,7 +5,7 @@
 <!--Designer: @ding_dong_dong-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=595676e386ec1266ed5aa31649d3c376bf6ad8cc translatedAt=2026-10-19T10:24:24.378Z pushedAt=2026-10-19T11:36:36.152Z nl=1 -->
+<!-- md-trans-meta sourceCommit=8b736be8a1c4d2513690d3cefc4eee434e90a134 translatedAt=2026-12-15T13:00:13.792Z pushedAt=2026-12-16T07:52:36.533Z nl=1 -->
 
 The **distributedKVStore** module implements collaboration between databases for different devices that form a Super Device. You can use the APIs provided by this module to save application data to a distributed key-value (KV) store and perform operations, such as adding, deleting, modifying, querying, and synchronizing data in distributed KV stores.
 
@@ -28,6 +28,14 @@ The **distributedKVStore** module provides the following functionalities:
 ```ts
 import { distributedKVStore } from '@kit.ArkData';
 ```
+
+## Options
+
+Provides KV store configuration.
+
+| Name | Type | Read-Only | Optional | Description |
+| ---- | ---- | ---- | ---- | ---- |
+| dumpStackOnFileDeletion | boolean | No | Yes | Whether to enable call stack printing when a database file is deleted, which is used to locate the problem of a database file being deleted unexpectedly.<br>**true** indicates that the feature is enabled. When a database file (db, wal, or shm) is deleted directly through the file API, the call stack information of the delete operation is printed.<br>**false** indicates that the feature is disabled, and the call stack printing switch that has taken effect is not changed.<br>The default value is **false**. This parameter takes effect only for the db, wal, and shm files of the database.<br>This configuration is not saved. The parameter must be passed each time [getKVStore()](js-apis-distributedKVStore.md#getkvstore) is called to open the database.<br>Delete, restore, and rebuild operations performed through the database's own APIs do not trigger call stack printing.<br>This parameter depends on the file deletion call stack printing capability of the device file system. If the file system does not support this capability, this parameter does not take effect and does not affect the opening of the database.<br>**System API:** This API is a system API.<br>**Since:** 26.1.0<br>**Model restriction:** This API can only be used in the stage model.<br>**System capability:** SystemCapability.DistributedDataManager.KVStore.Core |
 
 ## SingleKVStore
 
@@ -381,7 +389,7 @@ Obtains the **KVStoreResultSet** object that matches the specified **Predicates*
 
 | Type                                                | Description                     |
 | ---------------------------------------------------- | ------------------------- |
-| Promise&lt;[KVStoreResultSet](js-apis-distributedKVStore.md#kvstoreresultset)&gt; | Promise used to the **KVStoreResultSet** object.|
+| Promise&lt;[KVStoreResultSet](js-apis-distributedKVStore.md#kvstoreresultset)&gt; | Promise used to return the **KVStoreResultSet** object.|
 
 **Error codes**
 
@@ -521,7 +529,7 @@ Obtains a **KVStoreResultSet** object that matches the specified **Predicates** 
 
 | Type                                                | Description                     |
 | ---------------------------------------------------- | ------------------------- |
-| Promise&lt;[KVStoreResultSet](js-apis-distributedKVStore.md#kvstoreresultset)&gt; | Promise used to the **KVStoreResultSet** object.|
+| Promise&lt;[KVStoreResultSet](js-apis-distributedKVStore.md#kvstoreresultset)&gt; | Promise used to return the **KVStoreResultSet** object.|
 
 **Error codes**
 
@@ -660,7 +668,7 @@ Obtains the **KVStoreResultSet** object that matches the specified **Predicates*
 
 | Type                                                | Description                     |
 | ---------------------------------------------------- | ------------------------- |
-| Promise&lt;[KVStoreResultSet](js-apis-distributedKVStore.md#kvstoreresultset)&gt; | Promise used to the **KVStoreResultSet** object.|
+| Promise&lt;[KVStoreResultSet](js-apis-distributedKVStore.md#kvstoreresultset)&gt; | Promise used to return the **KVStoreResultSet** object.|
 
 **Error codes**
 

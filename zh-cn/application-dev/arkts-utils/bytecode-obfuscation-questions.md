@@ -10,7 +10,7 @@ status: active
 <!--Kit: ArkTS-->
 <!--Subsystem: ArkCompiler-->
 <!--Owner: @oatuwwutao-->
-<!--Designer: @oatuwwutao-->
+<!--Designer: @Graceunderpressure-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
 
@@ -224,7 +224,7 @@ callargs2 0x2e, v2, v3
 
 首先确保Build Mode设置为release，查看根目录下的build-profile.json5，设置 "compatibleSdkVersionStage": "beta3"，再检查每个module中obfuscation-rules.txt文件里，开启字节码混淆选项。
 
-### 混淆如何查看混淆效果
+### 如何查看混淆效果
 
 在混淆结束后会将中间产物落盘，因此可以在编译产物build目录中找到混淆后的中间产物以查看混淆效果，同时可以找到混淆生成的名称映射表及系统API白名单文件。
 -  混淆后的文件目录：build/default/[...]/release/obfuscation/obf。

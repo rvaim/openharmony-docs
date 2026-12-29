@@ -5,7 +5,7 @@
 <!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=c48e99653addcebc1ddb3fe176c39e9f27289a83 translatedAt=2026-08-29T09:23:17.804Z pushedAt=2026-08-31T03:57:42.425Z -->
+<!-- md-trans-meta sourceCommit=33f6c90044ac188a3adf22cded5c64b622319f9c translatedAt=2026-12-21T09:42:32.726Z pushedAt=2026-12-22T06:50:09.864Z nl=1 -->
 
 > **NOTE**
 >
@@ -127,11 +127,11 @@ This error code is reported when the dialog box cannot be opened because the nod
 
 **Possible Causes**
 
-The content node of the dialog box fails to be mounted, so it cannot be mounted to the node tree for normal rendering and display.
+A system pop-up window exists on the current page, which blocks the mounting of the dialog box content node, preventing it from being mounted to the component tree for normal rendering and display.
 
 **Solution**
 
-1. Check whether the dialog box content can be rendered and displayed normally.
+1. Wait until the user closes the system pop-up window and try to open the dialog box again.
 
 2. When **levelMode** in [DialogBaseOptions](js-apis-dialog.md#dialogbaseoptions) is set to **LevelMode.EMBEDDED**, verify that the page node corresponding to **levelUniqueId** has been mounted to the node tree before calling the [present](arkts-apis-uicontext-dialogpresenter.md#present) API.
 
@@ -165,13 +165,13 @@ This error code is reported when the dialog box cannot be opened because subwind
 
 **Possible Causes**
 
-1. A system popup window exists on the current page, blocking the display of the overlay and causing the subwindow creation of the dialog box to fail.
+1. A system pop-up window exists on the current page, blocking the display of the overlay and causing the subwindow creation of the dialog box to fail.
 
 2. When the dialog box needs to be displayed in a subwindow (**showInSubWindow** in [DialogBaseOptions](js-apis-dialog.md#dialogbaseoptions) is set to **true**), the subwindow creation fails.
 
 **Solution**
 
-1. Wait for the user to close the system popup window, and then try to open the overlay again.
+1. Wait for the user to close the system pop-up window, and then try to open the overlay again.
 
 2. Confirm that the current environment supports subwindow creation, and then try to call the [present](arkts-apis-uicontext-dialogpresenter.md#present) API again.
 
@@ -192,5 +192,3 @@ The toast has not been displayed or has already been closed.
 **Solution**
 
 Ensure that the toast is being displayed.
-
-<!--no_check-->

@@ -5,7 +5,7 @@
 <!--Designer: @htt1997-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=a344fa18476f0d16c0d531be44b7138a04f15161 translatedAt=2026-11-16T01:21:40.519Z pushedAt=2026-11-20T07:24:34.411Z nl=1 -->
+<!-- md-trans-meta sourceCommit=2de5eccf9b13feccad49fe242e824465d76a2e12 translatedAt=2026-12-15T12:29:59.759Z pushedAt=2026-12-16T07:52:36.432Z nl=1 -->
 
 Provides APIs to access the result set obtained by querying the RDB store. This result set is the collection of results returned with the **query()** method called.
 
@@ -167,11 +167,10 @@ Obtains the column name based on the column index.
 
 **Error codes**
 
-For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [RDB Store Error Codes](errorcode-data-rdb.md). For details about how to handle error 14800011, see [Database Backup and Restore](../../database/data-backup-and-restore.md).
+For details about the error codes, see [RDB Error Codes](errorcode-data-rdb.md). For details about how to handle error 14800011, see [Database Backup and Restore](../../database/data-backup-and-restore.md).
 
 | **ID**| **Error Message**                                                |
 |-----------| ------------------------------------------------------------ |
-| 401       | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 14800000  | Inner error.<br>Applicable versions: 12+ |
 | 14800011  | The current operation failed because the database is corrupted.<br>Applicable versions: 12+ |
 | 14800013  | Column index is out of bounds. |
@@ -352,11 +351,10 @@ Moves the result set pointer based on the offset specified.
 
 **Error codes**
 
-For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [RDB Store Error Codes](errorcode-data-rdb.md). For details about how to handle error 14800011, see [Database Backup and Restore](../../database/data-backup-and-restore.md).
+For details about the error codes, see [RDB Error Codes](errorcode-data-rdb.md). For details about how to handle error 14800011, see [Database Backup and Restore](../../database/data-backup-and-restore.md).
 
 | **ID**| **Error Message**                                                |
 |-----------| ------------------------------------------------------------ |
-| 401       | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 14800000  | Inner error.<br>Applicable versions: 12+ |
 | 14800011  | The current operation failed because the database is corrupted.<br>Applicable versions: 12+ |
 | 14800012  | ResultSet is empty or pointer index is out of bounds. |
@@ -407,11 +405,10 @@ Moves to the specified row in the result set.
 
 **Error codes**
 
-For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [RDB Store Error Codes](errorcode-data-rdb.md). For details about how to handle error 14800011, see [Database Backup and Restore](../../database/data-backup-and-restore.md).
+For details about the error codes, see [RDB Error Codes](errorcode-data-rdb.md). For details about how to handle error 14800011, see [Database Backup and Restore](../../database/data-backup-and-restore.md).
 
 | **ID**| **Error Message**                                                |
 |-----------| ------------------------------------------------------------ |
-| 401       | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 14800000  | Inner error.<br>Applicable versions: 12+ |
 | 14800011  | The current operation failed because the database is corrupted.<br>Applicable versions: 12+ |
 | 14800012  | ResultSet is empty or pointer index is out of bounds. |
@@ -655,11 +652,10 @@ Obtains the value of the specified column in the current row. If the value type 
 
 **Error codes**
 
-For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [RDB Store Error Codes](errorcode-data-rdb.md). For details about how to handle error 14800011, see [Database Backup and Restore](../../database/data-backup-and-restore.md).
+For details about the error codes, see [RDB Error Codes](errorcode-data-rdb.md). For details about how to handle error 14800011, see [Database Backup and Restore](../../database/data-backup-and-restore.md).
 
 | **ID**| **Error Message**    |
 |-----------|---------|
-| 401       | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 14800000  | Inner error.      |
 | 14800011  | The current operation failed because the database is corrupted.        |
 | 14800012  | ResultSet is empty or pointer index is out of bounds.       |
@@ -717,11 +713,10 @@ Obtains the value of the specified column in the current row as a byte array. If
 
 **Error codes**
 
-For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [RDB Store Error Codes](errorcode-data-rdb.md). For details about how to handle error 14800011, see [Database Backup and Restore](../../database/data-backup-and-restore.md).
+For details about the error codes, see [RDB Error Codes](errorcode-data-rdb.md). For details about how to handle error 14800011, see [Database Backup and Restore](../../database/data-backup-and-restore.md).
 
 | **ID**| **Error Message**                                                |
 |-----------| ------------------------------------------------------------ |
-| 401       | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 14800000  | Inner error.<br>Applicable versions: 12+ |
 | 14800011  | The current operation failed because the database is corrupted.<br>Applicable versions: 12+ |
 | 14800012  | ResultSet is empty or pointer index is out of bounds.<br>Applicable versions: 12+ |
@@ -772,11 +767,10 @@ Obtains the value of the specified column in the current row as a string. If the
 
 **Error codes**
 
-For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [RDB Store Error Codes](errorcode-data-rdb.md). For details about how to handle error 14800011, see [Database Backup and Restore](../../database/data-backup-and-restore.md).
+For details about the error codes, see [RDB Error Codes](errorcode-data-rdb.md). For details about how to handle error 14800011, see [Database Backup and Restore](../../database/data-backup-and-restore.md).
 
 | **ID**| **Error Message**                                                |
 |-----------| ------------------------------------------------------------ |
-| 401       | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 14800000  | Inner error.<br>Applicable versions: 12+ |
 | 14800011  | The current operation failed because the database is corrupted.<br>Applicable versions: 12+ |
 | 14800012  | ResultSet is empty or pointer index is out of bounds.<br>Applicable versions: 12+ |
@@ -827,11 +821,10 @@ Obtains the value of the specified column in the current row as a value of Long 
 
 **Error codes**
 
-For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [RDB Store Error Codes](errorcode-data-rdb.md). For details about how to handle error 14800011, see [Database Backup and Restore](../../database/data-backup-and-restore.md).
+For details about the error codes, see [RDB Error Codes](errorcode-data-rdb.md). For details about how to handle error 14800011, see [Database Backup and Restore](../../database/data-backup-and-restore.md).
 
 | **ID**| **Error Message**                                                |
 |-----------| ------------------------------------------------------------ |
-| 401       | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 14800000  | Inner error.<br>Applicable versions: 12+ |
 | 14800011  | The current operation failed because the database is corrupted.<br>Applicable versions: 12+ |
 | 14800012  | ResultSet is empty or pointer index is out of bounds.<br>Applicable versions: 12+ |
@@ -888,11 +881,10 @@ Obtains the value of the specified column in the current row as a value of Doubl
 
 **Error codes**
 
-For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [RDB Store Error Codes](errorcode-data-rdb.md). For details about how to handle error 14800011, see [Database Backup and Restore](../../database/data-backup-and-restore.md).
+For details about the error codes, see [RDB Error Codes](errorcode-data-rdb.md). For details about how to handle error 14800011, see [Database Backup and Restore](../../database/data-backup-and-restore.md).
 
 | **ID**| **Error Message**                                                |
 |-----------| ------------------------------------------------------------ |
-| 401       | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 14800000  | Inner error.<br>Applicable versions: 12+ |
 | 14800011  | The current operation failed because the database is corrupted.<br>Applicable versions: 12+ |
 | 14800012  | ResultSet is empty or pointer index is out of bounds.<br>Applicable versions: 12+ |
@@ -949,11 +941,10 @@ Obtains the value of the specified column in the current row as an [Asset](arkts
 
 **Error codes**
 
-For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [RDB Store Error Codes](errorcode-data-rdb.md). For details about how to handle error 14800011, see [Database Backup and Restore](../../database/data-backup-and-restore.md).
+For details about the error codes, see [RDB Error Codes](errorcode-data-rdb.md). For details about how to handle error 14800011, see [Database Backup and Restore](../../database/data-backup-and-restore.md).
 
 | **ID**| **Error Message**                                                |
 |-----------| ------------------------------------------------------------ |
-| 401       | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 14800000 | Inner error.<br>Applicable versions: 12+ |
 | 14800011 | The current operation failed because the database is corrupted.<br>Applicable versions: 12+ |
 | 14800012 | ResultSet is empty or pointer index is out of bounds.<br>Applicable versions: 12+ |
@@ -1004,11 +995,10 @@ Obtains the value of the specified column in the current row as [Assets](arkts-a
 
 **Error codes**
 
-For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [RDB Store Error Codes](errorcode-data-rdb.md). For details about how to handle error 14800011, see [Database Backup and Restore](../../database/data-backup-and-restore.md).
+For details about the error codes, see [RDB Error Codes](errorcode-data-rdb.md). For details about how to handle error 14800011, see [Database Backup and Restore](../../database/data-backup-and-restore.md).
 
 | **ID**| **Error Message**                                                |
 |-----------| ------------------------------------------------------------ |
-| 401       | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 14800000  | Inner error.<br>Applicable versions: 12+ |
 | 14800011  | The current operation failed because the database is corrupted.<br>Applicable versions: 12+ |
 | 14800012  | ResultSet is empty or pointer index is out of bounds.<br>Applicable versions: 12+ |
@@ -1141,8 +1131,10 @@ async function processRows(resultSet: relationalStore.ResultSet) {
     let maxCount: number = 50;
     // Obtain data from the current row of the result set. By default, the first fetch starts from the first row of the current result set. Subsequent fetches start from the row following the last row retrieved.
     // getRows automatically moves the current row of the result set to the row following the last row retrieved by the previous getRows call. You do not need to use APIs such as goToFirstRow and goToNextRow.
-    while ((rows = await (resultSet as relationalStore.ResultSet).getRows(maxCount)).length != 0) {
+    rows = await (resultSet as relationalStore.ResultSet).getRows(maxCount);
+    while (rows.length != 0) {
       console.info(JSON.stringify(rows[0]));
+      rows = await (resultSet as relationalStore.ResultSet).getRows(maxCount);
     }
   }
 
@@ -1151,9 +1143,11 @@ async function processRows(resultSet: relationalStore.ResultSet) {
     let rows: Array<relationalStore.ValuesBucket>;
     let maxCount: number = 50;
     let position: number = 50;
-    while ((rows = await (resultSet as relationalStore.ResultSet).getRows(maxCount, position)).length != 0) {
+    rows = await (resultSet as relationalStore.ResultSet).getRows(maxCount, position);
+    while (rows.length != 0) {
       console.info(JSON.stringify(rows[0]));
       position += rows.length;
+      rows = await (resultSet as relationalStore.ResultSet).getRows(maxCount, position);
     }
   }
 }
@@ -1261,12 +1255,14 @@ try {
     // getRowsData automatically moves the current row of the result set to the next row after the end position of the last retrieval by getRowsData. You do not need to use APIs such as goToFirstRow and goToNextRow.
     let maxCount: number = 50;
     let rowCount: number = 0;
-    while ((rowsData = await resultSet.getRowsData(maxCount)).length != 0) {
+    rowsData = await resultSet.getRowsData(maxCount);
+    while (rowsData.length != 0) {
       rowsData.forEach((rowData, index) => {
         // Query result of the row specified by rowCount + index + 1
         console.info(`${rowCount + index + 1}: ${rowData}`);
       });
       rowCount += rowsData.length;
+      rowsData = await resultSet.getRowsData(maxCount);
     }
   }
 
@@ -1275,12 +1271,14 @@ try {
     let rowsData: relationalStore.RowsData;
     let maxCount: number = 50;
     let position: number = 50;
-    while ((rowsData = await resultSet.getRowsData(maxCount, position)).length != 0) {
+    rowsData = await resultSet.getRowsData(maxCount, position);
+    while (rowsData.length != 0) {
       rowsData.forEach((rowData, index) => {
         // Query result of the row specified by position + index + 1
         console.info(`${position + index + 1}: ${rowData}`);
       });
       position += rowsData.length;
+      rowsData = await resultSet.getRowsData(maxCount, position);
     }
   }
   resultSet.close();
@@ -1400,11 +1398,10 @@ Checks whether the value in the specified column is null.
 
 **Error codes**
 
-For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [RDB Store Error Codes](errorcode-data-rdb.md). For details about how to handle error 14800011, see [Database Backup and Restore](../../database/data-backup-and-restore.md).
+For details about the error codes, see [RDB Error Codes](errorcode-data-rdb.md). For details about how to handle error 14800011, see [Database Backup and Restore](../../database/data-backup-and-restore.md).
 
 | **ID**| **Error Message**                                                |
 |-----------| ------------------------------------------------------- |
-| 401       | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 14800000  | Inner error.<br>Applicable versions: 12+ |
 | 14800011  | The current operation failed because the database is corrupted.<br>Applicable versions: 12+ |
 | 14800012  | ResultSet is empty or pointer index is out of bounds.<br>Applicable versions: 12+ |

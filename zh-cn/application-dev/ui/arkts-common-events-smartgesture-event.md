@@ -8,17 +8,17 @@
 
 从API版本26.0.0开始支持智慧手势。智慧手势指用户通过设备上的“敲一敲”，“划一划”和“翻腕”的隔空手势，实现对界面组件的选中、点击、滚动、翻页和返回等交互动作的能力。系统会根据用户的操作意图自动推断目标组件和执行动作，开发者也可接收当前手势的默认动作处理并进行自定义干预。
 
-智慧手势交互依赖组件的[id](../reference/apis-arkui/arkui-ts/ts-universal-attributes-component-id.md#id)标识和[smartGestureShortcut](../reference/apis-arkui/arkui-ts/ts-universal-attributes-smart-gesture-shortcut.md#smartgestureshortcut)属性配置，系统据此识别可响应手势的组件。开发者通过[SmartGestureController](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md)获取控制器实例，使能手势、注册监听回调，并根据系统推断的手势意图动态决策最终执行的动作。
+智慧手势交互依赖组件的[id](../reference/apis-arkui/arkui-ts/ts-universal-attributes-component-id.md#id)标识和[smartGestureShortcut()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-smart-gesture-shortcut.md#smartgestureshortcut)属性配置，系统据此识别可响应手势的组件。开发者通过[SmartGestureController](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md)获取控制器实例，启用手势、注册监听回调，并根据系统推断的操作意图动态决策最终执行的动作。
 
 > **说明：**
 >
-> - 智慧手势的敲一敲和划一划操作需通过[enableSmartTapAndSlideGestures](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md#enablesmarttapandslidegestures)接口显式启用，关闭后组件侧的smartGestureShortcut配置仍会保留，但不会响应敲一敲和划一划手势。
-> - 智慧手势的翻腕手势默认开启，不受到enableSmartTapAndSlideGestures接口影响。
+> - 智慧手势的敲一敲和划一划操作需通过[enableSmartTapAndSlideGestures()](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md#enablesmarttapandslidegestures)接口显式启用，关闭后组件侧的smartGestureShortcut配置仍会保留，但不会响应敲一敲和划一划手势。
+> - 智慧手势的翻腕手势默认开启，不受到enableSmartTapAndSlideGestures()接口影响。
 > - 智慧手势仅可在Stage模型下使用。
 
 ## 基本概念
 
-* 智慧手势：用户通过设备上的“敲一敲”，“划一划”和“翻腕”的隔空手势，实现对界面组件的选中、点击、滚动、翻页和返回等交互动作的能力。翻腕手势默认开启，敲一敲和划一划需通过[enableSmartTapAndSlideGestures](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md#enablesmarttapandslidegestures)接口显式启用。
+* 智慧手势：用户通过设备上的“敲一敲”，“划一划”和“翻腕”的隔空手势，实现对界面组件的选中、点击、滚动、翻页和返回等交互动作的能力。翻腕手势默认开启，敲一敲和划一划需通过[enableSmartTapAndSlideGestures()](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md#enablesmarttapandslidegestures)接口显式启用。
 
 * 操作意图（OperateIntention）：用户底层操作的语义分类，即用户做了什么动作。取值范围为TAP（敲一敲）、SLIDE_FORWARD（划一划）、BACK_PRESS（翻腕），详见[OperateIntention](../reference/apis-arkui/arkui-ts/ts-appendix-enums.md#operateintention)。操作意图是系统推断执行动作的输入依据。
 
@@ -34,21 +34,21 @@
 
 * 手势处理结果（[GestureHandlingResolution](../reference/apis-arkui/arkts-apis-uicontext-gesturehandlingresolution.md)）：监听回调的返回值，声明是否消费本次手势以及选择何种动作处理。isConsumed为true时消费手势，若同时设置了selectedProposal则以自定义动作处理替代系统默认动作；isConsumed为false时不消费手势，系统将本次手势视为未处理，此时selectedProposal设置不生效。
 
-* 选中态：组件成功进入选中态后会显示选中提示框，选中框样式根据设备有所不同。开发者可通过[requestSelected](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md#requestselected)主动请求组件进入选中态，通过[clearSelected](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md#clearselected)清空选中态。requestSelected仅当目标组件满足以下全部条件时请求才会生效：组件可以响应智慧手势（smartGestureShortcut中enabled为true）、组件在屏幕内可见、且组件绑定了onClick或绑定了单击手势[TapGesture](../reference/apis-arkui/arkui-ts/ts-basic-gestures-tapgesture.md)。
+* 选中态：组件成功进入选中态后会显示选中框，其样式根据设备有所不同。开发者可通过[requestSelected()](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md#requestselected)主动请求组件进入选中态，通过[clearSelected()](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md#clearselected)清空选中态。requestSelected()仅当目标组件满足以下全部条件时请求才会生效：组件可以响应智慧手势（smartGestureShortcut中enabled为true）、组件在屏幕内可见、且组件绑定了onClick或绑定了单击手势[TapGesture](../reference/apis-arkui/arkui-ts/ts-basic-gestures-tapgesture.md)。
 
 ## 交互流程
 
 智慧手势的完整交互流程如下。
 
-1. 使能手势：页面出现时调用[enableSmartTapAndSlideGestures](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md#enablesmarttapandslidegestures)启用敲一敲和划一划手势。
+1. 启用手势：页面出现时调用[enableSmartTapAndSlideGestures()](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md#enablesmarttapandslidegestures)启用敲一敲和划一划手势。
 
-2. 标记组件：为需要响应智慧手势的组件设置[id](../reference/apis-arkui/arkui-ts/ts-universal-attributes-component-id.md#id)和[smartGestureShortcut](../reference/apis-arkui/arkui-ts/ts-universal-attributes-smart-gesture-shortcut.md#smartgestureshortcut)属性，声明其响应优先级和可选中能力。
+2. 标记组件：为需要响应智慧手势的组件设置[id](../reference/apis-arkui/arkui-ts/ts-universal-attributes-component-id.md#id)和[smartGestureShortcut()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-smart-gesture-shortcut.md#smartgestureshortcut)属性，声明其响应优先级和可选中能力。
 
-3. 注册监听：调用[registerMonitor](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md#registermonitor)注册监听回调，在系统处理手势前接收手势意图并进行自定义决策。如需取消单个已注册的回调，可调用[unregisterMonitor](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md#unregistermonitor)注销指定回调。
+3. 注册监听：调用[registerMonitor()](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md#registermonitor)注册监听回调，在系统处理手势前接收操作意图并进行自定义决策。如需取消单个已注册的回调，可调用[unregisterMonitor()](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md#unregistermonitor)注销指定回调。
 
-4. 动态决策：在监听回调中，根据回调返回的具体操作类型ActionProposal和用户实际的操作意图，构造合适的ActionProposal，通过GestureHandlingResolution返回处理结果。
+4. 动态决策：在监听回调中，根据回调参数[BaseGestureHandlingProposal](../reference/apis-arkui/arkts-apis-uicontext-basegesturehandlingproposal.md)中的action（执行动作）和operateIntention（操作意图），构造合适的ActionProposal，通过[GestureHandlingResolution](../reference/apis-arkui/arkts-apis-uicontext-gesturehandlingresolution.md)返回处理结果。
 
-5. 关闭手势：页面消失时调用[clearMonitors](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md#clearmonitors)清空所有监听回调（也可通过[unregisterMonitor](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md#unregistermonitor)逐个注销指定回调），并调用[enableSmartTapAndSlideGestures](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md#enablesmarttapandslidegestures)关闭手势使能。
+5. 关闭手势：页面消失时调用[clearMonitors()](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md#clearmonitors)清空所有监听回调（也可通过[unregisterMonitor()](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md#unregistermonitor)逐个注销指定回调），并调用[enableSmartTapAndSlideGestures()](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md#enablesmarttapandslidegestures)关闭手势。
 
 ## 智慧手势开发指导
 
@@ -58,13 +58,13 @@
 
 以下步骤展示了智慧手势最基础的接入流程：启用手势、标记目标组件、注册监听回调，并在回调中根据系统推断的动作类型进行动态决策。
 
-1. 获取控制器并使能手势。
+1. 获取控制器并启用手势。
 
-   在组件的[aboutToAppear](../reference/apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttoappear)生命周期中获取[SmartGestureController](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md)实例，并启用敲一敲和划一划手势。在[aboutToDisappear](../reference/apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttodisappear)中清空监听回调并关闭手势。
+   在组件的[aboutToAppear()](../reference/apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttoappear)生命周期中获取[SmartGestureController](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md)实例，并启用敲一敲和划一划手势。在[aboutToDisappear()](../reference/apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttodisappear)中清空监听回调并关闭手势。
 
    > **说明：**
    >
-   > [clearMonitors](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md#clearmonitors)会清空所有已注册的监听回调。如需仅取消某个特定回调而保留其他回调，可使用[unregisterMonitor](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md#unregistermonitor)注销指定回调，传入的参数必须与[registerMonitor](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md#registermonitor)注册时传入的回调引用一致。
+   > [clearMonitors()](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md#clearmonitors)会清空所有已注册的监听回调。如需仅取消某个特定回调而保留其他回调，可使用[unregisterMonitor()](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md#unregistermonitor)注销指定回调，传入的参数必须与[registerMonitor()](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md#registermonitor)注册时传入的回调引用一致。
 
    <!-- @[smartgesture_case1_controller](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SmartGesture/entry/src/main/ets/pages/Case1.ets) -->
    
@@ -97,7 +97,7 @@
    Button(`按钮A / 点击=${this.btn0Count}`)
      .id('btn_a')
      .width('100%')
-     // 标记组件为智慧手势目标：action指定手势动作类型，enabled控制是否响应，selectable控制是否可被选中
+     // 标记组件为智慧手势目标：action指定响应优先级，enabled控制是否响应，selectable控制是否可被选中
      .smartGestureShortcut({ action: GestureShortcut.PRIMARY, enabled: true, selectable: true })
      .onClick(() => {
        this.btn0Count += 1;
@@ -138,7 +138,7 @@
        // 构造手势处理结果，参数true表示消费本次手势，后续回调不再执行
        const resolution = new GestureHandlingResolution(true);
    
-       // 敲一敲手势意图，需执行点击操作
+       // 敲一敲操作意图，需执行点击操作
        if (proposal.action === SmartGestureAction.CLICK) {
          if (nodeId) {
            // 通过组件id获取对应的FrameNode，用于构造点击动作提案
@@ -148,7 +148,7 @@
              resolution.selectedProposal = new ClickActionProposal(node);
            }
          }
-       // 划一划手势意图，需切换选中组件
+       // 划一划操作意图，需切换选中组件
        } else if (proposal.action === SmartGestureAction.SELECT) {
          if (nodeId) {
            const node = this.getUIContext().getFrameNodeById(nodeId);
@@ -157,7 +157,7 @@
              resolution.selectedProposal = new SelectActionProposal(node);
            }
          }
-       // 划一划手势意图，需滚动容器内容，滚动距离200vp
+       // 划一划操作意图，需滚动容器内容，滚动距离200vp
        } else if (proposal.action === SmartGestureAction.SCROLL_FORWARD) {
          // ScrollActionProposal的目标节点为滚动容器而非按钮，此处通过容器id获取Scroll的FrameNode
          const node = this.getUIContext().getFrameNodeById('long_scroll');
@@ -175,7 +175,7 @@
 
 该示例包含以下3步。
 - 在aboutToAppear中启用智慧手势并注册监听回调，在aboutToDisappear中清空监听回调并关闭手势。
-- 为滚动容器设置id，为底部4个按钮设置id和smartGestureShortcut属性。
+- 为滚动容器设置id，为底部4个按钮设置id和smartGestureShortcut()属性。
 - 在监听回调中，当action为CLICK时执行点击、为SELECT时执行选中、为SCROLL_FORWARD时会使当前页面向下滚动200vp。
 
 > **说明：**
@@ -217,7 +217,7 @@ struct Demo1 {
     // 构造手势处理结果，参数true表示消费本次手势，后续回调不再执行
     const resolution = new GestureHandlingResolution(true);
 
-    // 敲一敲手势意图，需执行点击操作
+    // 敲一敲操作意图，需执行点击操作
     if (proposal.action === SmartGestureAction.CLICK) {
       if (nodeId) {
         // 通过组件id获取对应的FrameNode，用于构造点击动作提案
@@ -227,7 +227,7 @@ struct Demo1 {
           resolution.selectedProposal = new ClickActionProposal(node);
         }
       }
-    // 划一划手势意图，需切换选中组件
+    // 划一划操作意图，需切换选中组件
     } else if (proposal.action === SmartGestureAction.SELECT) {
       if (nodeId) {
         const node = this.getUIContext().getFrameNodeById(nodeId);
@@ -236,7 +236,7 @@ struct Demo1 {
           resolution.selectedProposal = new SelectActionProposal(node);
         }
       }
-    // 划一划手势意图，需滚动容器内容，滚动距离200vp
+    // 划一划操作意图，需滚动容器内容，滚动距离200vp
     } else if (proposal.action === SmartGestureAction.SCROLL_FORWARD) {
       // ScrollActionProposal的目标节点为滚动容器而非按钮，此处通过容器id获取Scroll的FrameNode
       const node = this.getUIContext().getFrameNodeById('long_scroll');
@@ -302,7 +302,7 @@ struct Demo1 {
         Button(`按钮A / 点击=${this.btn0Count}`)
           .id('btn_a')
           .width('100%')
-          // 标记组件为智慧手势目标：action指定手势动作类型，enabled控制是否响应，selectable控制是否可被选中
+          // 标记组件为智慧手势目标：action指定响应优先级，enabled控制是否响应，selectable控制是否可被选中
           .smartGestureShortcut({ action: GestureShortcut.PRIMARY, enabled: true, selectable: true })
           .onClick(() => {
             this.btn0Count += 1;
@@ -391,7 +391,7 @@ struct Demo2 {
     // 构造手势处理结果，参数true表示消费本次手势，后续回调不再执行
     const resolution = new GestureHandlingResolution(true);
 
-    // 敲一敲手势意图，需执行点击操作
+    // 敲一敲操作意图，需执行点击操作
     if (proposal.action === SmartGestureAction.CLICK) {
       if (nodeId) {
         // 通过组件id获取对应的FrameNode，用于构造点击动作提案
@@ -401,7 +401,7 @@ struct Demo2 {
           resolution.selectedProposal = new ClickActionProposal(node);
         }
       }
-    // 划一划手势意图，需切换选中组件
+    // 划一划操作意图，需切换选中组件
     } else if (proposal.action === SmartGestureAction.SELECT) {
       if (nodeId) {
         const node = this.getUIContext().getFrameNodeById(nodeId);
@@ -410,7 +410,7 @@ struct Demo2 {
           resolution.selectedProposal = new SelectActionProposal(node);
         }
       }
-    // 划一划手势意图，需滚动容器内容，滚动距离100vp
+    // 划一划操作意图，需滚动容器内容，滚动距离100vp
     } else if (proposal.action === SmartGestureAction.SCROLL_FORWARD) {
       // ScrollActionProposal的目标节点为滚动容器而非列表项，此处通过容器id获取List的FrameNode
       const node = this.getUIContext().getFrameNodeById('long_list');
@@ -471,7 +471,7 @@ struct Demo2 {
             .borderWidth(1)
             .backgroundColor(index! % 2 === 0 ? '#f6f8fa' : '#ffffff')
             .id(`list_item_${index}`)
-            // 标记组件为智慧手势目标：action指定手势动作类型，enabled控制是否响应，selectable控制是否可被选中
+            // 标记组件为智慧手势目标：action指定响应优先级，enabled控制是否响应，selectable控制是否可被选中
             .smartGestureShortcut({ action: GestureShortcut.PRIMARY, enabled: true, selectable: true })
             .onClick(() => {
               const idx = index ?? 0;
@@ -499,16 +499,16 @@ struct Demo2 {
 
 ### 多组件类型场景手动控制选中态
 
-在非滚动的单页面中，可能存在[Text](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md)、[Button](../reference/apis-arkui/arkui-ts/ts-basic-components-button.md)、[Toggle](../reference/apis-arkui/arkui-ts/ts-basic-components-toggle.md)等多种类型的交互组件。此时不需要处理滚动和翻页动作，仅处理CLICK和SELECT。开发者可通过[requestSelected](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md#requestselected)主动请求某个组件进入选中态，通过[clearSelected](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md#clearselected)清空选中态。
+在非滚动的单页面中，可能存在[Text](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md)、[Button](../reference/apis-arkui/arkui-ts/ts-basic-components-button.md)、[Toggle](../reference/apis-arkui/arkui-ts/ts-basic-components-toggle.md)等多种类型的交互组件。此时不需要处理滚动和翻页动作，仅处理CLICK和SELECT。开发者可通过[requestSelected()](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md#requestselected)主动请求某个组件进入选中态，通过[clearSelected()](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md#clearselected)清空选中态。
 
 该示例包含以下操作。
-- 划一划手势选中Text、Button或Toggle组件，敲一敲手势触发选中组件的[onClick](../reference/apis-arkui/arkui-ts/ts-universal-events-click.md#onclick)事件。
-- 通过“选中按钮”，“选中文本”和“选中开关”按钮调用requestSelected手动请求组件进入选中态。
-- 通过“清空选中”按钮调用clearSelected清除当前选中态。
+- 划一划手势选中Text、Button或Toggle组件，敲一敲手势触发选中组件的[onClick()](../reference/apis-arkui/arkui-ts/ts-universal-events-click.md#onclick)事件。
+- 通过“选中按钮”，“选中文本”和“选中开关”按钮调用requestSelected()手动请求组件进入选中态。
+- 通过“清空选中”按钮调用clearSelected()清除当前选中态。
 
 > **说明：**
 >
-> requestSelected仅当目标组件满足以下全部条件时请求才会生效：组件可以响应智慧手势（smartGestureShortcut中enabled为true）、组件在屏幕内可见、且组件绑定了onClick或绑定了单击手势[TapGesture](../reference/apis-arkui/arkui-ts/ts-basic-gestures-tapgesture.md)。
+> requestSelected()仅当目标组件满足以下全部条件时请求才会生效：组件可以响应智慧手势（smartGestureShortcut中enabled为true）、组件在屏幕内可见、且组件绑定了onClick或绑定了单击手势[TapGesture](../reference/apis-arkui/arkui-ts/ts-basic-gestures-tapgesture.md)。
 
 <!-- @[smartgesture_case3](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SmartGesture/entry/src/main/ets/pages/Case3.ets) -->
 
@@ -530,7 +530,6 @@ struct Demo3 {
   @State btnCount: number = 0; // 按钮点击计数
   @State textClickCount: number = 0; // 文本点击计数
   @State toggleOn: boolean = false; // Toggle开关状态
-  @State sliderVal: number = 30; // Slider滑块值
 
   // Monitor回调接收BaseGestureHandlingProposal参数，根据手势动作类型动态决策处理方案
   // BaseGestureHandlingProposal是基类，包含action(动作类型)和operateIntention(操作意图)
@@ -544,7 +543,7 @@ struct Demo3 {
     // 构造手势处理结果，参数true表示消费本次手势，后续回调不再执行
     const resolution = new GestureHandlingResolution(true);
 
-    // 敲一敲手势意图，需执行点击操作
+    // 敲一敲操作意图，需执行点击操作
     if (proposal.action === SmartGestureAction.CLICK) {
       if (nodeId) {
         // 通过组件id获取对应的FrameNode，用于构造点击动作提案
@@ -554,7 +553,7 @@ struct Demo3 {
           resolution.selectedProposal = new ClickActionProposal(node);
         }
       }
-    // 划一划手势意图，需切换选中组件
+    // 划一划操作意图，需切换选中组件
     } else if (proposal.action === SmartGestureAction.SELECT) {
       if (nodeId) {
         const node = this.getUIContext().getFrameNodeById(nodeId);
@@ -609,7 +608,7 @@ struct Demo3 {
           .borderWidth(1)
           .textAlign(TextAlign.Center)
           .backgroundColor('#e3f2fd')
-          // 标记组件为智慧手势目标：action指定手势动作类型，enabled控制是否响应，selectable控制是否可被选中
+          // 标记组件为智慧手势目标：action指定响应优先级，enabled控制是否响应，selectable控制是否可被选中
           .smartGestureShortcut({ action: GestureShortcut.PRIMARY, enabled: true, selectable: true })
           .onClick(() => {
             this.textClickCount += 1;
@@ -690,7 +689,7 @@ struct Demo3 {
 该示例包含以下操作。
 - 划一划手势可翻页切换Swiper页面，使用PageSwitchActionProposal指定翻页数量为1页。
 - 敲一敲手势可点击当前页面的按钮。
-- Swiper需设置loop为false以避免循环翻页导致手势意图混乱。
+- Swiper需设置loop为false以避免循环翻页导致操作意图混乱。
 
 > **说明：**
 >
@@ -731,7 +730,7 @@ struct Demo4 {
     // 构造手势处理结果，参数true表示消费本次手势，后续回调不再执行
     const resolution = new GestureHandlingResolution(true);
 
-    // 敲一敲手势意图，需执行点击操作
+    // 敲一敲操作意图，需执行点击操作
     if (proposal.action === SmartGestureAction.CLICK) {
       if (nodeId) {
         // 通过组件id获取对应的FrameNode，用于构造点击动作提案
@@ -741,7 +740,7 @@ struct Demo4 {
           resolution.selectedProposal = new ClickActionProposal(node);
         }
       }
-    // 划一划手势意图，需切换选中组件
+    // 划一划操作意图，需切换选中组件
     } else if (proposal.action === SmartGestureAction.SELECT) {
       if (nodeId) {
         const node = this.getUIContext().getFrameNodeById(nodeId);
@@ -750,7 +749,7 @@ struct Demo4 {
           resolution.selectedProposal = new SelectActionProposal(node);
         }
       }
-    // 划一划手势意图，需翻页切换Swiper页面，步长为1表示翻到下一页
+    // 划一划操作意图，需翻页切换Swiper页面，步长为1表示翻到下一页
     } else if (proposal.action === SmartGestureAction.PAGE_FORWARD) {
       // PageSwitchActionProposal的目标节点为Swiper容器而非按钮，此处通过容器id获取Swiper的FrameNode
       const node = this.getUIContext().getFrameNodeById('demo_swiper');
@@ -803,7 +802,7 @@ struct Demo4 {
             .id('page0_btn')
             .width('80%')
             .backgroundColor('#4caf50')
-            // 标记组件为智慧手势目标：action指定手势动作类型，enabled控制是否响应，selectable控制是否可被选中
+            // 标记组件为智慧手势目标：action指定响应优先级，enabled控制是否响应，selectable控制是否可被选中
             .smartGestureShortcut({ action: GestureShortcut.PRIMARY, enabled: true, selectable: true })
             .onClick(() => {
               this.page0Btn += 1;

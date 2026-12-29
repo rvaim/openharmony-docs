@@ -302,7 +302,7 @@ toybox的执行方式有两种：
 | unix2dos  | 将换行符格式从unix“\\n”转换为dos“\\r\\n”。如果没有列出文件，从标准输入设备获取输入。“-”代表标准输入设备。<br/>usage: unix2dos [FILE...] |
 | unlink    | 删除文件。<br/>usage: unlink FILE |
 | uudecode  | 从标准输入设备（或INFILE）解码文件。<br/>usage: uudecode [-o OUTFILE] [INFILE] |
-| uuencode  | 标准输入设备（或文件）进行编码，输出到标准输出设备，在输出中包含encode-filename。<br/>usage: uuencode [-m] [INFILE] ENCODE_FILENAME |
+| uuencode  | 对标准输入设备（或文件）进行编码，输出到标准输出设备，在输出中包含encode-filename。<br/>usage: uuencode [-m] [INFILE] ENCODE_FILENAME |
 | wc        | 统计输入中的行数、单词和字符。<br/>usage: wc [-Llwcm] [FILE...] |
 | which     | 在\$PATH中搜索与文件名匹配的可执行文件。<br/>usage: which [-a] filename ... |
 | xxd       | 以16进制的形式显示文件内容。若没有列出任何文件，从标准输入设备复制。<br/>usage: xxd [-eipr] [-cglos N] [file] |

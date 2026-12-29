@@ -33,7 +33,7 @@ Reason:Signal:SIGSEGV(SEGV_ACCERR)@0x0000005c5f09a280
 
 **解决措施**
 
-`onSurfaceDestroy`回调是`XComponentPattern`销毁时调用的最后一个回调，该回调执行完表示组件已经销毁。因此，应用必须确保在`onSurfaceDestroy`回调执行前，这些回调是有效的。
+onSurfaceDestroyed()回调是XComponentPattern销毁时调用的最后一个回调，该回调执行完表示组件已经销毁。因此，应用必须确保在onSurfaceDestroyed()回调执行前，这些回调是有效的。
 
 **参考链接**
 
@@ -60,7 +60,7 @@ Reason:Signal:SIGSEGV(SEGV_ACCERR)@0x0000005c5f09a280
 
 **解决措施**
 
-系统通过`onSurfaceDestroy`回调通知应用`OH_NativeXComponent`已销毁。应用必须确保在`onSurfaceDestroy`回调执行完毕后不再调用`OH_NativeXComponent`相关接口。
+系统通过onSurfaceDestroyed()回调通知应用OH_NativeXComponent已销毁。应用必须确保在onSurfaceDestroyed()回调执行完毕后不再调用OH_NativeXComponent相关接口。
 
 **参考链接**
 

@@ -10,7 +10,7 @@
 
 从API版本26.0.0开始，应用运行过程中，若仅触发THREAD_BLOCK_3S、LIFECYCLE_HALF_TIMEOUT这类[应用冻屏事件](appfreeze-guidelines.md#检测原理)中的告警事件，系统将统一判定为应用冻屏告警。针对该类异常场景，系统会提供应用冻屏告警检测、维测日志抓取及日志上报能力，帮助开发者提前预警风险、定位潜在的冻屏卡死问题。
 
-本文面向开发者介绍AppFreezeWarning（应用冻屏告警）检测原理，以及各字段的含义和规格。如需了解如何使用HiAppEvent接口订阅应用冻屏告警事件，请参考以下文档。目前提供ArkTS和C/C++两种接口，按需选择。
+本文面向开发者介绍appFreezeWarning（应用冻屏告警）检测原理，以及各字段的含义和规格。如需了解如何使用HiAppEvent接口订阅应用冻屏告警事件，请参考以下文档。目前提供ArkTS和C/C++两种接口，按需选择。
 
 - [订阅应用冻屏告警事件（ArkTS）](hiappevent-watcher-appfreezewarning-events-arkts.md)。
 
@@ -41,7 +41,7 @@
 | pid | number | 应用的进程ID。 |
 | uid | number | 应用的用户ID。 |
 | exception | object | 异常信息，详见[exception字段说明](#exception字段说明)。 |
-| hilog | string[] | 日志信息。当生成应用无响应事件日志时，从hilog缓冲区中获取最多1000行故障进程日志信息。 |
+| hilog | string[] | 日志信息。当生成应用冻屏告警事件时，从hilog缓冲区中获取最多1000行故障进程日志信息。 |
 | event_handler | string[] | 主线程未处理消息。 |
 | peer_binder | string[] | binder调用信息。 |
 | threads | object[] | 全量线程调用栈，详见[thread字段说明](#thread字段说明)。 |
@@ -84,7 +84,7 @@
 
 详细说明请参见[调用栈帧内容说明](cppcrash-guidelines.md#一般故障场景日志规格)。
 
-**Js帧frames字段说明**
+**JS帧frames字段说明**
 
 | 名称 | 类型 | 说明 |
 | -------- | -------- | -------- |

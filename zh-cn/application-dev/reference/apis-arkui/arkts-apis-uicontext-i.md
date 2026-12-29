@@ -23,8 +23,6 @@
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
-**参数：**
-
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
 | id | string&nbsp;\|&nbsp;number | 否 | 否 | 指定popup或menu绑定的目标节点。<br>**说明：** <br>1. 当id是number时，对应组件实例的UniqueID，此id由系统保证唯一性。<br/>2. 当id是string时，对应[通用属性id](arkui-ts/ts-universal-attributes-component-id.md#id)所指定的组件，此id的唯一性需由开发者确保，但实际会有存在多个相同id的组件的可能性。 |
@@ -143,4 +141,4 @@ Swiper子组件的信息，包含子组件的唯一标识符和索引，可通�
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
-| uiContext | [UIContext](./arkts-apis-uicontext-uicontext.md) | 是 | 否 | 触发应用级快捷键的UI实例对应的UIContext。 |
+| uiContext | [UIContext](./arkts-apis-uicontext-uicontext.md) | 否 | 否 | 触发应用级快捷键的UI实例对应的UIContext。 |

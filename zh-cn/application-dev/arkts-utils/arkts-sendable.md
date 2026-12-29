@@ -56,7 +56,7 @@ Sendable class需同时满足以下两个规则：
 
 > **说明：**
 >
-> - 针对API version 12的工程，开发者使用\@Sendable装饰器校验Sendable function时，需在工程中配置"compatibleSdkVersionStage": "beta3"，否则其Sendable特性将不生效。参考[build-profile.json5配置文件说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-hvigor-build-profile-V5)。
+> - 针对API version 12的工程，开发者使用\@Sendable装饰器校验Sendable function时，需在工程中配置"compatibleSdkVersionStage": "beta3"，否则其Sendable特性将不生效。参考[工程级build-profile.json5文件](https://developer.huawei.com/consumer/cn/doc/doccenter-deveco-studio/ide-hmos-hvigor-build-profile-app)。
 >
 > - 针对API version大于12的工程，可直接使用\@Sendable装饰器校验Sendable function，无需再进行其他配置。
 
@@ -260,7 +260,7 @@ class SendableTestClass {
     this.callback = func;
   }
 
-  callback: SendableFuncType; // 顶层sendable function
+  callback: SendableFuncType; // 自定义sendable函数类型属性，仅可赋值顶层sendable function
 
   callSendableFunc() {
     sendableTestFunction(); // 顶层sendable function

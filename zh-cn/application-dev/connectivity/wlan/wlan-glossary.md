@@ -1,3 +1,11 @@
+---
+kits: ["Connectivity Kit / 短距通信服务"]
+description: "汇总WLAN与Wi-Fi领域的常用术语，涵盖SSID、BSSID、WPA系列安全协议、SAE、MLO多链路操作、Captive Portal等概念定义，供开发者开发WLAN功能时查阅参考。"
+keywords: [Wi-Fi术语, SSID, BSSID, WPA3, SAE, MLO, RSSI, WAPI, Portal]
+doctype: glossary
+status: active
+---
+
 # Wi-Fi术语
 
 <!--Kit: Connectivity Kit-->
@@ -23,7 +31,7 @@ Captive Portal。公共WLAN网络的Web页面认证机制，用于酒店、机�
 Extensible Authentication Protocol。用于网络认证的框架协议，支持多种认证方式（PEAP、TLS、TTLS等）。
 
 ### EMLSR；增强型多链路单射频
-Enhanced Multi-link Single Radio。[MLO](#mlo多链路操作)技术中的一种连接类型，相比MLSR提供更好的频段切换协调和更低的时延。
+Enhanced Multi-Link Single Radio。[MLO](#mlo多链路操作)技术中的一种连接类型，相比MLSR提供更好的频段切换协调和更低的时延。
 
 ## M
 
@@ -31,7 +39,7 @@ Enhanced Multi-link Single Radio。[MLO](#mlo多链路操作)技术中的一种�
 Multi-Link Operation。Wi-Fi 7（802.11be）引入的多频段并发技术，允许设备同时在多个频段上进行数据传输，通过聚合多个链路的带宽提升传输速率和可靠性。
 
 ### MLSR；多链路单射频
-Multi-link Single Radio。[MLO](#mlo多链路操作)技术中的一种连接类型，设备在多个频段上共享单根射频进行数据传输。
+Multi-Link Single Radio。[MLO](#mlo多链路操作)技术中的一种连接类型，设备在多个频段上共享单根射频进行数据传输。
 
 ## O
 

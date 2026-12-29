@@ -4,7 +4,7 @@
 <!--Owner: @ultimate_lin-->
 <!--Designer: @charlie3wx-->
 <!--Tester: @fhzs-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=24b4df4dc27495886e9363f251875137a29942b4 translatedAt=2026-11-03T05:57:00.356Z pushedAt=2026-11-03T12:08:25.575Z nl=1 -->
 
 This module provides system-level vehicle awareness capabilities, including pointing recognition, gesture recognition, and vehicle state awareness.

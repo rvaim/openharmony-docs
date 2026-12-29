@@ -23,7 +23,7 @@
 
 2. 初始化密钥属性集。需要添加群组密钥标签[HUKS_TAG_KEY_ACCESS_GROUP](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukstag)，推荐使用[HUKS_TAG_KEY_OVERRIDE](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukstag)，避免密钥被覆盖。
 
-3. 调用[generateKeyItem](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksgeneratekeyitem9)生成密钥，具体请参考[密钥生成](huks-key-generation-overview.md)。
+3. 调用[generateKeyItem()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksgeneratekeyitem9)生成密钥，具体请参考[密钥生成](huks-key-generation-overview.md)。
 
 除此之外，开发者也可以参考[密钥导入](huks-key-import-overview.md)，导入已有的密钥。
 
@@ -35,9 +35,9 @@
 
 3. 使用[HuksParam](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksparam)设置加密算法参数配置。需要添加群组密钥标签[HUKS_TAG_KEY_ACCESS_GROUP](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukstag)。
 
-4. 调用[initSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksinitsession9)初始化密钥会话，并获取会话的句柄handle。
+4. 调用[initSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksinitsession9)初始化密钥会话，并获取会话的句柄handle。
 
-5. 调用[finishSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksfinishsession9)结束密钥会话，获取加密后的密文。
+5. 调用[finishSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksfinishsession9)结束密钥会话，获取加密后的密文。
 
 **解密**
 
@@ -47,9 +47,9 @@
 
 3. 使用[HuksParam](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksparam)设置解密算法参数配置。需要添加群组密钥标签[HUKS_TAG_KEY_ACCESS_GROUP](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukstag)。
 
-4. 调用[initSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksinitsession9)初始化密钥会话，并获取会话的句柄handle。
+4. 调用[initSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksinitsession9)初始化密钥会话，并获取会话的句柄handle。
 
-5. 调用[finishSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksfinishsession9)结束密钥会话，获取解密后的数据。
+5. 调用[finishSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksfinishsession9)结束密钥会话，获取解密后的数据。
 
 **删除密钥**
 
@@ -57,7 +57,7 @@
 
 2. 使用[HuksParam](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksparam)设置密钥删除算法参数配置。需要添加群组密钥标签[HUKS_TAG_KEY_ACCESS_GROUP](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukstag)。
 
-3. 调用[deleteKeyItem](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksdeletekeyitem9)删除密钥，具体请参考[密钥删除](huks-delete-key-arkts.md)。
+3. 调用[deleteKeyItem()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksdeletekeyitem9)删除密钥，具体请参考[密钥删除](huks-delete-key-arkts.md)。
 
 ### 开发示例
 
@@ -171,7 +171,7 @@ async function generateAesKey() {
     properties: genProperties
   }
   /*
-   * 3. 调用generateKeyItem
+   * 3. 调用generateKeyItem()
    */
   await huks.generateKeyItem(aesKeyAlias, options)
     .then(() => {
@@ -198,7 +198,7 @@ async function encryptData() {
     inData: stringToUint8Array(plainText)
   }
   /*
-   * 4. 调用initSession获取handle
+   * 4. 调用initSession()获取handle
    */
   await huks.initSession(aesKeyAlias, options)
     .then((data) => {
@@ -207,7 +207,7 @@ async function encryptData() {
       console.error(`promise: init encryptData failed, errCode: ${error.code}, errMsg: ${error.message}`);
     })
   /*
-   * 5. 调用finishSession获取加密后的密文
+   * 5. 调用finishSession()获取加密后的密文
    */
   await huks.finishSession(handle, options)
     .then((data) => {
@@ -235,7 +235,7 @@ async function decryptData() {
     inData: cipherData
   }
   /*
-   * 4. 调用initSession获取handle
+   * 4. 调用initSession()获取handle
    */
   await huks.initSession(aesKeyAlias, options)
     .then((data) => {
@@ -244,7 +244,7 @@ async function decryptData() {
       console.error(`promise: init decryptData failed, errCode: ${error.code}, errMsg: ${error.message}`);
     })
   /*
-   * 5. 调用finishSession获取解密后的数据
+   * 5. 调用finishSession()获取解密后的数据
    */
   await huks.finishSession(handle, options)
     .then((data) => {
@@ -269,7 +269,7 @@ async function deleteKey() {
     properties: deleteProperties
   }
   /*
-   * 2. 调用deleteKeyItem删除密钥
+   * 2. 调用deleteKeyItem()删除密钥
    */
   await huks.deleteKeyItem(aesKeyAlias, deleteOptions)
     .then(() => {
@@ -563,7 +563,7 @@ async function testAgree() {
 
 2. 密钥生成时，指定参数[HUKS_TAG_KEY_ACCESS_GROUP](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukstag)，用于生成群组密钥。
 
-3. 调用[generateKeyItem](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksgeneratekeyitem9)生成密钥，具体请参考[密钥生成](huks-key-generation-overview.md)。
+3. 调用[generateKeyItem()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksgeneratekeyitem9)生成密钥，具体请参考[密钥生成](huks-key-generation-overview.md)。
 
 除此之外，开发者也可以参考[密钥导入](huks-key-import-overview.md)，导入已有的密钥。
 
@@ -571,15 +571,15 @@ async function testAgree() {
 
 1. 获取密钥别名，指定对应的属性参数HuksOptions，添加参数[HUKS_TAG_KEY_ACCESS_GROUP](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukstag)，用于派生群组密钥。
 
-2. 调用[initSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksinitsession9)初始化密钥会话，并获取会话的句柄handle。
+2. 调用[initSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksinitsession9)初始化密钥会话，并获取会话的句柄handle。
 
-3. 调用[updateSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksupdatesession9)更新密钥会话。
+3. 调用[updateSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksupdatesession9)更新密钥会话。
 
-4. 调用[finishSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksfinishsession9)结束密钥会话，完成派生。
+4. 调用[finishSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksfinishsession9)结束密钥会话，完成派生。
 
 **删除密钥**
 
-当密钥废弃不用时，需要调用[deleteKeyItem](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksdeletekeyitem9)删除密钥，具体请参考[密钥删除](huks-delete-key-arkts.md)。
+当密钥废弃不用时，需要调用[deleteKeyItem()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksdeletekeyitem9)删除密钥，具体请参考[密钥删除](huks-delete-key-arkts.md)。
 
 删除密钥时，指定参数[HUKS_TAG_KEY_ACCESS_GROUP](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukstag)，用于删除群组密钥。
 
@@ -613,7 +613,6 @@ let salt = "mySalt";
 let iterationCount = 10000;
 let derivedKeySize = 32;
 let handle: number;
-let finishOutData: Uint8Array;
 /*
  * 需要在app.json5中配置assetAccessGroups字段新增群组信息
  */

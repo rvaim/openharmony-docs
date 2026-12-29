@@ -5,9 +5,9 @@
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=3b17ae247298f1cf952b1cbdcb60f1ff0e80beac translatedAt=2026-11-02T12:49:40.700Z pushedAt=2026-11-03T06:45:19.246Z nl=1 -->
+<!-- md-trans-meta sourceCommit=8feb367168ddb883340cef01c4de602cbda23f79 translatedAt=2026-12-16T08:39:46.413Z pushedAt=2026-12-17T01:42:17.799Z nl=1 -->
 
-Provides the capabilities of smart gestures enabling, listening, selected state control, and dynamic smart gesture behaviors decision. It is suitable for scenarios where an app integrates smart gestures, listens for the system's default gesture handling intent, and customizes gesture response behaviors, helping the app flexibly control the smart gesture interaction process.
+Provides the capabilities of smart gesture enabling, listening, selected state control, and dynamic smart gesture behavior decision. It is suitable for scenarios where an application integrates smart gestures, listens for the system's default gesture handling intent, and customizes gesture response behavior, helping the application flexibly control the smart gesture interaction process.
 
 > **NOTE**
 >
@@ -24,7 +24,7 @@ Sets whether to enable tap and slide gestures in smart gestures.
 > **NOTE**
 >
 > - This API affects only tap and slide gestures in smart gestures, but does not affect a wrist flip gesture.
-> - After disabled, the [smartGestureShortcut](arkui-ts/ts-universal-attributes-smart-gesture-shortcut.md#smartgestureshortcut) configuration on the component side will be retained, but tap and slide gestures in smart gestures will not be responded.
+> - After disabled, the [smartGestureShortcut()](arkui-ts/ts-universal-attributes-smart-gesture-shortcut.md#smartgestureshortcut) configuration on the component side will be retained, but tap and slide gestures in smart gestures will not be responded to.
 > - This API is not supported in subwindow scenarios.
 
 **Since**: 26.0.0
@@ -313,12 +313,12 @@ struct SmartGestureControllerExample {
 
 requestSelected(id: string): void
 
-Requests to set a specified component as the node selected by the current smart gesture. After the selection is successful, a selection dialog box is displayed. The style of the selection dialog box varies depending on the device.
+Requests to set a specified component as the node selected by the current smart gesture. After the selection is successful, a selection box is displayed, and its style varies depending on the device.
 
 > **NOTE**
 >
-> - The request takes effect only when the target component meets all of the following conditions: the component can respond to smart gestures, the component is visible on the screen, and the component is bound with [onClick](./arkui-ts/ts-universal-events-click.md#onclick) or [TapGesture](./arkui-ts/ts-basic-gestures-tapgesture.md#apis).
-> - Whether a component can respond to smart gestures is determined by the **enabled** property in [smartGestureShortcut](arkui-ts/ts-universal-attributes-smart-gesture-shortcut.md#smartgestureshortcut); whether a component can be selected by smart gestures is determined by the **selectable** property.
+> - The request takes effect only when the target component meets all of the following conditions: the component can respond to smart gestures, the component is visible on the screen, and the component is bound with [onClick()](./arkui-ts/ts-universal-events-click.md#onclick) or [TapGesture()](./arkui-ts/ts-basic-gestures-tapgesture.md#apis).
+> - Whether a component can respond to smart gestures is determined by the **enabled** property in [smartGestureShortcut()](arkui-ts/ts-universal-attributes-smart-gesture-shortcut.md#smartgestureshortcut); whether a component can be selected by smart gestures is determined by the **selectable** property.
 
 **Since**: 26.0.0
 
@@ -332,7 +332,7 @@ Requests to set a specified component as the node selected by the current smart 
 
 | Name| Type| Mandatory| Description|
 | ---- | ---- | ---- | ---- |
-| id | string | Yes | Component [id](./arkui-ts/ts-universal-attributes-component-id.md#id). The target component corresponding to this ID must meet the following requirements: it can respond to smart gestures, is visible on the screen, and is bound with [onClick](./arkui-ts/ts-universal-events-click.md#onclick) or [TapGesture](./arkui-ts/ts-basic-gestures-tapgesture.md#apis). |
+| id | string | Yes | Component [ID](./arkui-ts/ts-universal-attributes-component-id.md#id). The target component corresponding to this ID must meet the following requirements: it can respond to smart gestures, is visible on the screen, and is bound with [onClick()](./arkui-ts/ts-universal-events-click.md#onclick) or [TapGesture()](./arkui-ts/ts-basic-gestures-tapgesture.md#apis). |
 
 **Example**
 
@@ -456,7 +456,7 @@ struct SmartGestureControllerExample {
 
 ### Example 1: Enabling Smart Gestures and Customizing Action Handling
 
-The following example uses the [enableSmartTapAndSlideGestures](#enablesmarttapandslidegestures) API to enable and disable smart gestures, uses the [registerMonitor](#registermonitor), [unregisterMonitor](#unregistermonitor), and [clearMonitors](#clearmonitors) APIs to register, unregister, or clear listener callbacks for custom action handling, and uses [requestSelected](#requestselected) to select a component.
+The following example uses the [enableSmartTapAndSlideGestures()](#enablesmarttapandslidegestures) API to enable and disable smart gestures, uses the [registerMonitor()](#registermonitor), [unregisterMonitor()](#unregistermonitor), and [clearMonitors()](#clearmonitors) APIs to register, unregister, or clear monitor callbacks for custom action handling, and uses [requestSelected()](#requestselected) to select a component.
 
 Since API version 26.0.0, **enableSmartTapAndSlideGestures**, **registerMonitor**, **unregisterMonitor**, **clearMonitors**, **requestSelected**, and **clearSelected** are added.
 
@@ -469,8 +469,7 @@ import {
   NoneActionProposal,
   PageSwitchActionProposal,
   ScrollActionProposal,
-  SelectActionProposal,
-  SmartGestureAction
+  SelectActionProposal
 } from '@kit.ArkUI';
 
 @Entry
@@ -596,7 +595,7 @@ struct SmartGestureControllerExample {
       this.controller.enableSmartTapAndSlideGestures(true);
       this.controller.registerMonitor(this.callback);
     })
-    .onDisappear(() => {
+    .onDisAppear(() => {
       this.controller.unregisterMonitor(this.callback);
       this.controller.enableSmartTapAndSlideGestures(false);
     })

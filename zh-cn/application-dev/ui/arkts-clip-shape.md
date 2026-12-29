@@ -1,4 +1,4 @@
-# 形状裁剪（clipShape）
+# 形状裁剪 (clipShape)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @hehongyang3-->

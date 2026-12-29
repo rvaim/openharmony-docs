@@ -12,7 +12,7 @@ status: active
 <!--Owner: @gcw_gyH0B0hP-->
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chen-gong1-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 从API版本23开始，支持媒体应用通过音频模板接入播控中心（系统应用），实现音视频在播控中心进行统一的界面显示和播控管理，减少应用侧开发工作量。该文档介绍音频模板接口能力及开发基本流程，包括通过音频模板接入播控中心、上报媒体相关信息（标题、作者、播放状态等）至播控中心、响应播控中心下发的操作（播放、暂停、搜索、收藏）指令等。
 
@@ -329,7 +329,6 @@ status: active
    }
    ```
 
-## 相关主题推荐
+## 相关资源
 
 - [AVSession Kit简介](avsession-overview.md)
-- [AVSession Kit指南配套示例代码](avsession-kit-samples.md)

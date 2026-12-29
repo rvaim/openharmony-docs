@@ -1,10 +1,10 @@
-# Stationary开发指导
+# Stationary开发指导（已废弃）
 <!--Kit: Multimodal Awareness Kit-->
 <!--Subsystem: MultimodalAwareness-->
 <!--Owner: @dilligencer-->
 <!--Designer: @osmanthusblossom-->
 <!--Tester: @judan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 
 ## 场景介绍

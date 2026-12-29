@@ -24,7 +24,7 @@ import { contextConstant } from '@kit.AbilityKit';
 
 ## ContextType
 
-表示常见Context类型的枚举，用于[isContextOf](./js-apis-inner-application-context.md#iscontextof)接口。
+表示常见Context类型的枚举，用于[isContextOf()](./js-apis-inner-application-context.md#iscontextof)接口。
 
 **起始版本：** 26.0.0
 

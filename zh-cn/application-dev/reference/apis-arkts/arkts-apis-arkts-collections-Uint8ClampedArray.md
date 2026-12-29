@@ -9,9 +9,9 @@
 
 > **说明：**
 >
-> 本模块首批接口从API version 12开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
+> - 本模块首批接口从API version 12开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 >
-> 此模块仅支持在ArkTS文件（文件后缀为.ets）中导入使用。
+> - 此模块仅支持在ArkTS文件（文件后缀为.ets）中导入使用。
 
 **装饰器类型：**[\@Sendable](../../arkts-utils/arkts-sendable.md#sendable装饰器)
 
@@ -149,22 +149,19 @@ constructor(array: ArrayLike\<number> | ArrayBuffer)
 ```ts
 // 例1 从一个ArrayLike构造对象
 let arrayLike = [1, 3, 5];
-let array: collections.Uint8ClampedArray = new collections.Uint8ClampedArray(arrayLike);
+let arrayFromArrayLike: collections.Uint8ClampedArray = new collections.Uint8ClampedArray(arrayLike);
 ```
 
 ```ts
 // 例2 从一个ArrayBuffer构造对象
 let arrayBuffer: collections.ArrayBuffer = new collections.ArrayBuffer(10);
-let array: collections.Uint8ClampedArray = new collections.Uint8ClampedArray(arrayBuffer);
+let arrayFromBuffer: collections.Uint8ClampedArray = new collections.Uint8ClampedArray(arrayBuffer);
 ```
 
 ```ts
 // 例3 从另一ArkTS Uint8ClampedArray构造对象
-let arrayLike = [1, 3, 5];
-// uint8ClampedArray1 [1, 3, 5]
-let uint8ClampedArray1: collections.Uint8ClampedArray = new collections.Uint8ClampedArray(arrayLike);
-// uint8ClampedArray2 [1, 3, 5]
-let uint8ClampedArray2: collections.Uint8ClampedArray = new collections.Uint8ClampedArray(uint8ClampedArray1);
+let src = new collections.Uint8ClampedArray([1, 3, 5]);
+let copy = new collections.Uint8ClampedArray(src);
 ```
 
 ## constructor
@@ -197,7 +194,7 @@ constructor(buffer: ArrayBuffer, byteOffset?: number, length?: number)
 ```ts
 let uint8ClampedArray: collections.Uint8ClampedArray = collections.Uint8ClampedArray.from([1, 2, 3, 4, 5, 6]);
 console.info(`byteLength: ${uint8ClampedArray.buffer.byteLength}`); // byteLength: 6
-// 从uint8ClampedArray对应buffer第1个字节开始，长度为5，uint8ClampedArray1和uint8ClampedArray共享内存
+// 从uint8ClampedArray对应buffer第2个字节开始，长度为5，uint8ClampedArray1和uint8ClampedArray共享内存
 let uint8ClampedArray1: collections.Uint8ClampedArray = new collections.Uint8ClampedArray(uint8ClampedArray.buffer, 1, 5);
 console.info(`[${uint8ClampedArray1}]`); // [2, 3, 4, 5, 6]
 ```
@@ -254,21 +251,21 @@ static from\<T>(arrayLike: ArrayLike\<T>, mapFn: TypedArrayFromMapFn\<T, number>
 
 ```ts
 // 例1 从一个对象创建
-let array: collections.Uint8ClampedArray = collections.Uint8ClampedArray.from<number>(
-  { length: 5 }, (v: Object, k: number) => k);
+let fromLength: collections.Uint8ClampedArray = collections.Uint8ClampedArray.from<number>(
+  { length: 5 }, (v: number, k: number) => k);
 // Uint8ClampedArray [0, 1, 2, 3, 4]
 ```
 
 ```ts
 // 例2 从一个字符数组创建
-let array: collections.Uint8ClampedArray = collections.Uint8ClampedArray.from<string>(
+let fromStrings: collections.Uint8ClampedArray = collections.Uint8ClampedArray.from<string>(
   ["1", "3", "5"], (v: string, k: number) => parseInt(v));
 // Uint8ClampedArray [1, 3, 5]
 ```
 
 ```ts
 // 例3 从一个字符串创建
-let array: collections.Uint8ClampedArray = collections.Uint8ClampedArray.from<string>(
+let fromString: collections.Uint8ClampedArray = collections.Uint8ClampedArray.from<string>(
   "12345", (v: string, k: number) => parseInt(v));
 // Uint8ClampedArray [1, 2, 3, 4, 5]
 ```
@@ -298,16 +295,14 @@ static from(arrayLike: Iterable\<number>, mapFn?: TypedArrayFromMapFn\<number, n
 
 ```ts
 // 例1 不指定映射函数
-let set: Set<number> = new Set<number>([1, 2, 3]);
-let array: collections.Uint8ClampedArray = collections.Uint8ClampedArray.from(set);
+let noMapFn: collections.Uint8ClampedArray = collections.Uint8ClampedArray.from(new Set<number>([1, 2, 3]));
 // Uint8ClampedArray [1, 2, 3]
 ```
 
 ```ts
 // 例2 指定映射函数
-let set: Set<number> = new Set<number>([1, 2, 3]);
-let array: collections.Uint8ClampedArray = collections.Uint8ClampedArray.from(
-  set, (v: number, k: number) => v + k);
+let withMapFn: collections.Uint8ClampedArray = collections.Uint8ClampedArray.from(
+  new Set<number>([1, 2, 3]), (v: number, k: number) => v + k);
 // Uint8ClampedArray [1, 3, 5]
 ```
 
@@ -401,7 +396,7 @@ toLocaleString(): string
 **示例：**
 
 ```ts
-// 当前应用所在系统为法国地区
+// 当前应用所在系统为美国地区
 let array = new collections.Uint8ClampedArray([100, 110, 120]);
 let stringArray = array.toLocaleString();
 console.info(stringArray); // 预期输出：100,110,120
@@ -756,7 +751,7 @@ array.indexOf(9, -2); // 2
 
 lastIndexOf(searchElement: number, fromIndex?: number): number
 
-返回ArkTS Uint8ClampedArray实例中最后一次出现searchElement的索引，如果对象不包含，则为-1。
+返回ArkTS Uint8ClampedArray实例中最后一次出现searchElement的索引，如果不存在，则返回-1。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 

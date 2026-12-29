@@ -5,7 +5,7 @@
 <!--Designer: @wangyantian0-->
 <!--Tester: @alien0208-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=c4eac15b3ddd4c1da98b367686ebdc2793c6a796 translatedAt=2026-12-03T11:12:41.924Z pushedAt=2026-12-08T12:23:45.421Z nl=1 -->
+<!-- md-trans-meta sourceCommit=ffb798c864e3c02abeb06e006f6e9476a75669cc translatedAt=2026-12-15T02:45:56.585Z pushedAt=2026-12-16T09:22:05.729Z nl=1 -->
 
 This module provides APIs for querying the battery status and charging/discharging status, including the remaining battery capacity, charging status, health status, charger type, voltage, current, and temperature. It is applicable to scenarios where app behavior needs to be adjusted based on the battery status, such as reducing power consumption when the battery is low and starting high-power tasks during charging. This module can help you perceive the device battery status in real time, optimize app power consumption strategies, and improve user experience.
 
@@ -29,15 +29,15 @@ Describes battery information.
 | Name     | Type       | Read-Only|  Description    |
 | --------------- | ------------------- | ---- | ---------------------|
 | batterySOC                                | number                                         | Yes  | Battery SOC. The value range is [0, 100].<br>**Atomic service API**: This API can be used in atomic services since API version 12.                           |
-| chargingStatus                            | [BatteryChargeState](#batterychargestate)      | Yes  | Charging status of the current device battery.<br>**Atomic service API**: This API can be used in atomic services since API version 12.                               |
-| healthStatus                              | [BatteryHealthState](#batteryhealthstate)      | Yes  | Battery health status of the device.                              |
-| pluggedType                               | [BatteryPluggedType](#batterypluggedtype)      | Yes  | Charger type of the device.                            |
-| voltage                                   | number                                         | Yes  | Battery voltage of the device, in unit of microvolt.                        |
+| chargingStatus                            | [BatteryChargeState](#batterychargestate)      | Yes   | Charging status of the device battery. If a non-enum value is returned, the charging status of the device battery fails to be obtained.<br>**Atomic service API**: This API can be used in atomic services since API version 12.                           |
+| healthStatus                              | [BatteryHealthState](#batteryhealthstate)      | Yes   | Battery health status of the device. If a non-enum value is returned, the battery health status of the device fails to be obtained.                              |
+| pluggedType                               | [BatteryPluggedType](#batterypluggedtype)      | Yes   | Charger type of the device.   If a non-enum value is returned, the charger type of the device fails to be obtained.                             |
+| voltage                                   | number                                         | Yes  | Battery voltage of the device, in microvolts.                        |
 | technology                                | string                                         | Yes  | Battery technology of the device.                              |
 | batteryTemperature                        | number                                         | Yes  | Battery temperature of the device, in unit of 0.1°C.                   |
-| isBatteryPresent<sup>7+</sup>             | boolean                                        | Yes   | Whether the current device supports a battery and whether the battery is present. The value **true** indicates that the device supports a battery and the battery is present, and **false** indicates that the device does not support a battery or the battery is not present. The default value is **true**. |
+| isBatteryPresent<sup>7+</sup>             | boolean                                        | Yes   | Whether the device supports a battery and whether the battery is present. The value **true** indicates that the device supports a battery and the battery is present, and **false** indicates that the device does not support a battery or the battery is not present.|
 | batteryCapacityLevel<sup>9+</sup>         | [BatteryCapacityLevel](#batterycapacitylevel9) | Yes  | Battery level of the device.                             |
-| nowCurrent<sup>12+</sup>                  | number                                         | Yes  | Battery current of the device, in unit of mA.                       |
+| nowCurrent<sup>12+</sup>                  | number                                         | Yes  | Battery current of the device, in mA.                       |
 
 **Example**
 

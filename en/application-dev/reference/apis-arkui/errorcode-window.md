@@ -5,7 +5,7 @@
 <!--Designer: @gcw_sPCsris4-->
 <!--Tester: @jingbotao-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=b185302a61b29d6c7085c43d14aa74b994e98e80 translatedAt=2026-11-18T09:28:41.841Z pushedAt=2026-11-20T07:04:09.649Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b50c74a309e809facef4da9d33f669fa5d028bd5 translatedAt=2026-12-18T11:36:36.247Z pushedAt=2026-12-21T07:45:03.680Z nl=1 -->
 
 > **NOTE**
 >
@@ -786,7 +786,7 @@ Verify that the parameters adhere to the required standards.
 
 **Error Message**
 
-API call timed out.
+Timeout.
 
 **Description**
 
@@ -978,7 +978,7 @@ This error code is reported when the operation is not supported in the current f
 
 4. Wait for the floating ball to stop completely before restarting it.
 
-## 1300026 Failure in Launch an Application Window via a Floating Ball
+## 1300026 Failure in Launching an Application Window via a Floating Ball
 
 **Error Message**
 
@@ -1039,6 +1039,26 @@ Updating floating balls based on static templates is not supported.
 **Solution**
 
 Delete any existing floating balls based on static templates and create new ones.
+
+<!--Del-->
+## 1300029 Invalid Window Type
+
+**Error Message**
+
+This window type is invalid.
+
+**Description**
+
+This error code is reported when the operation is not supported by this window type.
+
+**Possible Causes**
+
+Certain operations are not supported by the main window, subwindow, dialog box, and **TYPE_FLOAT** window (non-system window type).
+
+**Solution**
+
+This error code indicates that the operation is not supported by the current window type. The application needs to change the window type.
+<!--DelEnd-->
 
 ## 1300030 Repeated Operations on the Float View
 

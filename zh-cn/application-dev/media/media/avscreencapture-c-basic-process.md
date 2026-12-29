@@ -79,8 +79,10 @@ AVScreenCapture提供录屏存文件和录屏取码流两套接口，能够输�
 
 在CMake脚本中链接动态库：
 
-``` C
-target_link_libraries(entry PUBLIC libnative_avscreen_capture.so libability_runtime.so libnative_display_manager.so)
+<!-- @[CMake_so_for_file](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/CMakeLists.txt) --> 
+
+``` Text
+target_link_libraries(entry PUBLIC libnative_avscreen_capture.so libnative_buffer.so libnative_media_core.so libnative_display_manager.so)
 ```
 
 添加头文件：
@@ -124,6 +126,7 @@ g_avCapture = OH_AVScreenCapture_Create();
 <!-- @[screenCapture_config](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
+// 在设置完所需要的参数后调用OH_AVScreenCapture_Init()方法将配置项设置到OH_AVScreenCapture中。
 void SetConfig02(OH_AVScreenCaptureConfig &config, OH_RecorderInfo &recorderInfo)
 {
     // 录屏时如果要获取麦克风或者内录，内录参数必填。如果内录和麦克风都设置了，两者参数设置需要一致。
@@ -239,7 +242,9 @@ result = OH_AVScreenCapture_Release(g_avCapture);
 
 在CMake脚本中链接动态库：
 
-```CMake
+<!-- @[CMake_so_basic_process](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/CMakeLists.txt) --> 
+
+``` Text
 target_link_libraries(entry PUBLIC libnative_avscreen_capture.so libnative_buffer.so libnative_media_core.so libnative_display_manager.so)
 ```
 
@@ -447,7 +452,7 @@ void OnBufferAvailable(OH_AVScreenCapture *capture, OH_AVBuffer *buffer, OH_AVSc
 void OnDisplaySelected(struct OH_AVScreenCapture *capture, uint64_t displayId, void *userData)
 {
     (void)capture;
-    OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== OnDisplaySelected displayId is %{public}uld", displayId);
+    OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== OnDisplaySelected displayId is %{public}llu", displayId);
     (void)userData;
 }
 
@@ -693,7 +698,7 @@ result = OH_AVScreenCapture_StopScreenCapture(g_avCapture);
 ``` C++
 result = OH_AVScreenCapture_Release(g_avCapture);
 if (result != AV_SCREEN_CAPTURE_ERR_BASE) {
-    OH_LOG_ERROR(LOG_APP, "StopScreenCapture OH_AVScreenCapture_Release: %{public}d", result);
+    OH_LOG_ERROR(LOG_APP, "OH_AVScreenCapture_Release: %{public}d", result);
 }
 OH_LOG_INFO(LOG_APP, "OH_AVScreenCapture_Release success");
 g_avCapture = nullptr;

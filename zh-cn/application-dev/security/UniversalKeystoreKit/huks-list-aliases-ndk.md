@@ -24,12 +24,12 @@ target_link_libraries(entry PUBLIC libhuks_ndk.z.so)
 
 1. 初始化密钥属性集。用于查询指定密钥别名集TAG，TAG仅支持[OH_HUKS_TAG_AUTH_STORAGE_LEVEL](../../reference/apis-universal-keystore-kit/capi-native-huks-type-h.md#oh_huks_tag)。
 
-2. 调用接口[OH_Huks_ListAliases](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_listaliases)，查询密钥别名集。
+2. 调用接口[OH_Huks_ListAliases()](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_listaliases)，查询密钥别名集。
 
 <!-- @[query_key_alias_set_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/UniversalKeystoreKit/OtherOperations/QueryKeyAliasSet/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
-/* 以下查询密钥别名集为例 */
+/* 以下以查询密钥别名集为例 */
 #include "huks/native_huks_api.h"
 #include "huks/native_huks_param.h"
 #include "napi/native_api.h"

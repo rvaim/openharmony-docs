@@ -1,6 +1,6 @@
 ---
 kits: ["ArkTS Kit / 方舟编程语言"]
-description: "介绍如何使用OH_JSVM_CreateSnapshot创建虚拟机启动快照以保存堆内存、执行上下文等状态，并通过OH_JSVM_CreateEnvFromSnapshot从快照恢复运行环境。"
+description: "介绍如何使用OH_JSVM_CreateSnapshot()创建虚拟机启动快照以保存堆内存、执行上下文等状态，并通过OH_JSVM_CreateEnvFromSnapshot()从快照恢复运行环境。"
 keywords: [OH_JSVM_CreateSnapshot, OH_JSVM_CreateEnvFromSnapshot, 虚拟机快照, 启动快照, 状态保存, 环境恢复, externalReferences]
 doctype: guide
 status: active
@@ -32,13 +32,13 @@ JavaScript虚拟机（JSVM）的快照创建功能，将当前运行时的JavaSc
 |OH_JSVM_CreateEnvFromSnapshot| 基于虚拟机的起始快照，创建一个新的环境 |
 ## 使用示例
 
-### OH_JSVM_CreateSnapshot & OH_JSVM_CreateEnvFromSnapshot
+### OH_JSVM_CreateSnapshot() & OH_JSVM_CreateEnvFromSnapshot()
 
 用于创建和使用虚拟机的启动快照。
 
 cpp部分代码：
 
-**注意事项**：需要在OH_JSVM_Init的时候，将JSVM对外部的依赖注册到initOptions.externalReferences中。
+**注意事项**：需要在OH_JSVM_Init()的时候，将JSVM对外部的依赖注册到initOptions.externalReferences中。
 
 <!-- @[oh_jsvm_create_snapshot_and_create_env_from_snapshot](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/UsageInstructionsOne/createsnapshot/src/main/cpp/hello.cpp) -->
 
@@ -80,7 +80,7 @@ static int g_aa = 0;
     } while (0)
 
 // 用于调用theCall并检查其返回值是否为JSVM_OK。
-// 如果不是，则调用GET_AND_THROW_LAST_ERROR处理错误并返回retVal。
+// 如果不是，则调用OH_JSVM_GetLastErrorInfo处理错误并返回retVal。
 #define JSVM_CALL_BASE(env, theCall, retVal)                                                         \
     do {                                                                                             \
         JSVM_Status cond = theCall;                                                                  \
@@ -184,7 +184,7 @@ static void RunVMSnapshot()
     file.seekg(0, std::ios::beg);
     file.read(blobData.data(), blobSize);
     file.close();
-    OH_LOG_INFO(LOG_APP, "Test JSVM RunVMSnapshot read file blobSize = : %{public}ld", blobSize);
+    OH_LOG_INFO(LOG_APP, "Test JSVM RunVMSnapshot read file blobSize = : %{public}zu", blobSize);
     // 使用快照数据创建虚拟机实例
     JSVM_VM vm;
     JSVM_CreateVMOptions vmOptions;
@@ -316,9 +316,9 @@ extern "C" __attribute__((constructor)) void RegisterEntryModule(void) { napi_mo
 
 ArkTS侧示例代码：
 
-```ts
-import napitest from 'libentry.so';
+<!-- @[create_snapshot_call_native](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/UsageInstructionsOne/createsnapshot/src/main/ets/pages/Index.ets) -->
 
+``` TypeScript
 @Entry
 @Component
 struct Index {
@@ -331,8 +331,13 @@ struct Index {
           .fontSize(50)
           .fontWeight(FontWeight.Bold)
           .onClick(() => {
-            // runtest
-            napitest.runTest();
+            try {
+              napitest.runTest();
+              this.message = 'success';
+            } catch (error) {
+              console.error('An error occurred: ', error);
+              this.message = 'fail';
+            }
           })
       }
       .width('100%')
@@ -344,11 +349,11 @@ struct Index {
 执行结果
 
 在LOG中输出：
-```ts
+```txt
 Test JSVM RunVMSnapshot read file blobSize = : 300064
 ```
 多次点击屏幕，LOG中输出：
-```ts
+```txt
 Test JSVM RunVMSnapshot read file blobSize = : 300176
 Test JSVM RunVMSnapshot read file blobSize = : 300064
 Test JSVM RunVMSnapshot read file blobSize = : 300160

@@ -17,7 +17,7 @@ status: active
 
 ## 场景介绍
 
-创建或获取Canvas画布之后，可以基于画布进一步地进行图形操作和状态处理。画布操作属于可选操作，开发者可以根据场景需要进行。需要先进行画布操作，再进行后续绘制，只有这样画布操作才有效果。
+创建或获取Canvas画布之后，可以基于画布进一步地进行图形操作和状态处理。画布操作属于可选操作，开发者可以根据场景需要进行操作。需要先进行画布操作，再进行后续绘制，只有这样画布操作才有效果。
 
 常见的画布操作如下：
 
@@ -108,6 +108,8 @@ canvas.detachBrush();
 - 缩放
 
 - 旋转
+
+- 倾斜
 
 
 ### 接口说明
@@ -216,6 +218,35 @@ canvas.detachBrush();
 | ![Screenshot_20241129145853573](figures/Screenshot_20241129145853573.jpg) | ![Screenshot_20241129151044798](figures/Screenshot_20241129151044798.jpg) |
 
 
+### 倾斜
+
+使用skew()接口实现画布倾斜变换，接口接受2个参数，分别为x轴和y轴上的倾斜量。
+
+简单示例和示意图如下所示：
+
+<!-- @[arkts_graphics_draw_canvas_skew](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/ArkTSGraphicsDraw/entry/src/main/ets/drawing/pages/CanvasOperationState.ets) -->
+
+``` TypeScript
+// 创建画刷
+let brush = new drawing.Brush();
+// 设置颜色为红色
+brush.setColor(0xFF, 0xFF, 0x00, 0x00);
+// 设置画刷填充效果
+canvas.attachBrush(brush);
+// 执行倾斜操作，x轴上的倾斜量为0.5，y轴上的倾斜量为0
+canvas.skew(0.5, 0);
+// 绘制矩形
+canvas.drawRect({ left: VALUE_200, top: VALUE_200, right: VALUE_600, bottom: VALUE_600 });
+// 去除填充效果
+canvas.detachBrush();
+```
+
+
+| 原始图 | 倾斜后的效果图 |
+| -------- | -------- |
+| ![Screenshot_20241129145853573](figures/Screenshot_20241129145853573.jpg) | ![Skewed-Image-arkts](figures/Skewed-Image-arkts.png) |
+
+
 ## 画布状态保存与恢复
 
 
@@ -228,7 +259,7 @@ canvas.detachBrush();
 
 | 接口 | 描述 |
 | -------- | -------- |
-| save(): void | 用于保存当前画布的状态（画布矩阵）到一个栈顶。 |
+| save(): number | 用于保存当前画布的状态（画布矩阵）到一个栈顶。 |
 | restore(): void | 用于恢复保存在栈顶的画布状态（画布矩阵）。 |
 | restoreToCount(count: number): void | 用于恢复到指定数量的画布状态（画布矩阵）。 |
 

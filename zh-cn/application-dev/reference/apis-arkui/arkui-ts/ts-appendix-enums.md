@@ -15,6 +15,8 @@
 
 ## AccessibilityHoverType<sup>12+</sup>
 
+无障碍悬浮事件的类型。
+
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -764,10 +766,10 @@ FontWeight是字重[fontWeight](./ts-basic-components-text.md#fontweight)入参v
 | Top         | 1 | 从下向上。 |
 | Right       | 2 | 从左向右。 |
 | Bottom      | 3 | 从上向下。 |
-| LeftTop     | 4 | 从左上向右下。   |
-| LeftBottom  | 5 | 从左下向右上。   |
-| RightTop    | 6 | 从右上向左下。   |
-| RightBottom | 7 | 从右下向左上。   |
+| LeftTop     | 4 | 从右下向左上。   |
+| LeftBottom  | 5 | 从右上向左下。   |
+| RightTop    | 6 | 从左下向右上。   |
+| RightBottom | 7 | 从左上向右下。   |
 | None        | 8 | 无。    |
 
 ## GestureCollectIntervention
@@ -1872,7 +1874,7 @@ type Nullable\<T> = T \| undefined
 | SCROLL_EXPAND_SAFE_AREA | 4 | 将[Scroll](ts-container-scroll.md)组件的裁剪内容扩展至安全区域，若在Scroll组件上显式设置了[clipContent](ts-container-scrollable-common.md#clipcontent14)，则显式设置优先于该配置。 |
 | WATER_FLOW_EXPAND_SAFE_AREA | 5 | 将[WaterFlow](ts-container-waterflow.md)组件的裁剪内容扩展至安全区域，若在WaterFlow组件上显式设置了[clipContent](ts-container-scrollable-common.md#clipcontent14)，则显式设置优先于该配置。 |
 | AVOID_WINDOW_CONTROLS | 6 | 在[自由窗口](../../../windowmanager/window-terminology.md#freeform-window自由窗口)状态下，通过[setWindowDecorVisible](../arkts-apis-window-Window.md#setwindowdecorvisible11)接口隐藏窗口标题栏时，设置此策略避让窗口三键，即窗口右上角的窗口最大化/还原、窗口最小化和关闭窗口三个按钮。 |
-| BIND_SHEET_EXPAND_SAFE_AREA | 7 | 扩展[bindSheet](ts-universal-attributes-sheet-transition.md#bindsheet)的标题区作为内容区的安全区。通过[UIContext.applyDefaultImmersiveStrategy](../arkts-apis-uicontext-uicontext.md#applydefaultimmersivestrategy)应用此策略后，bindSheet的[SheetOptions](ts-universal-attributes-sheet-transition.md#sheetoptions).titleBarHoverMode默认值为[SheetTitleBarHoverMode.SAFE_AREA_PADDING](ts-universal-attributes-sheet-transition.md#sheettitlebarhovermode)。 |
+| BIND_SHEET_EXPAND_SAFE_AREA | 7 | 扩展[bindSheet](ts-universal-attributes-sheet-transition.md#bindsheet)的标题区作为内容区的安全区。通过[UIContext.applyDefaultImmersiveStrategy](../arkts-apis-uicontext-uicontext.md#applydefaultimmersivestrategy)应用此策略后，未显式设置[titleBarHoverMode](ts-universal-attributes-sheet-transition.md#sheetoptions)的bindSheet默认使用[SheetTitleBarHoverMode.SAFE_AREA_PADDING](ts-universal-attributes-sheet-transition.md#sheettitlebarhovermode)。 |
 | NAVIGATION_EXPAND_SAFE_AREA | 8 | 将Navigation/NavDestination组件的标题栏和工具栏扩展为内容区的安全区域，若在Navigation/NavDestination组件上显式设置了标题栏或工具栏样式，则显式设置优先于该配置。 |
 | TABS_EXPAND_SAFE_AREA | 9 | 将Tabs组件的TabBar扩展为内容区的安全区域。通过[UIContext.applyDefaultImmersiveStrategy](../arkts-apis-uicontext-uicontext.md#applydefaultimmersivestrategy)应用此策略后，未显式设置[barOverlap](ts-container-tabs.md#baroverlap)的Tabs默认使用[BarOverlapMode.SAFE_AREA_PADDING](ts-container-tabs.md#baroverlapmode)模式。 |
 

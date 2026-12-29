@@ -12,7 +12,7 @@ status: active
 <!--Owner: @chennotfound-->
 <!--Designer: @chennotfound-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 Media Kit（媒体服务）用于开发音视频播放或录制的各类功能。在Media Kit的开发指导中，将详细介绍音视频多个模块的开发方式，指导开发者如何使用系统提供的音视频API实现对应功能。比如使用SoundPool实现简单的提示音，当设备接收到新消息时，会发出短促的“滴滴”声；使用AVPlayer实现音乐播放器，循环播放一首音乐。
 
@@ -263,8 +263,8 @@ AVScreenCapture主要工作是捕获音频信号、视频信号，并通过音�
 
 ![AvScreenCapture interaction diagram](figures/avscreencapture-interaction-diagram.png)
 
-- 音频录制：应用通过调用JS/Native接口层提供的AVScreenCapture接口实现音频录制时，框架层会通过录屏框架，调用音频服务（Audio Framework）通过音频捕获音频数据，通过软件编码封装后保存至文件中，实现音频录制功能。
-- 屏幕录制：应用通过调用JS/Native接口层提供的AVScreenCapture接口实现屏幕录制时，框架层会通过录屏框架，调用图形图像服务通过视频捕获屏幕数据，通过软件编码封装后保存至文件中，实现屏幕录制功能。
+- 音频录制：应用通过调用JS/Native接口层提供的AVScreenCapture接口实现音频录制时，框架层会通过录屏框架，调用音频服务（Audio Framework）捕获音频数据，再通过软件编码封装后保存至文件中，实现音频录制功能。
+- 屏幕录制：应用通过调用JS/Native接口层提供的AVScreenCapture接口实现屏幕录制时，框架层会通过录屏框架，调用图形图像服务捕获屏幕视频数据，再通过软件编码封装后保存至文件中，实现屏幕录制功能。
 
 ### 支持的格式
 
@@ -292,6 +292,7 @@ AVScreenCapture主要工作是捕获音频信号、视频信号，并通过音�
 | 视频编码格式 | 说明 | 
 | -------- | -------- |
 | H264 | H264类型。 |
+| H265 | H265类型。 |
 
 支持的输出文件格式如下：
 

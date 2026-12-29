@@ -4,7 +4,7 @@
 <!--Owner: @dilligencer-->
 <!--Designer: @LiuChao-->
 <!--Tester: @zhaofangyuan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 The **@ohos.sensor** module is a sensor service module provided by HarmonyOS in Sensor Service Kit. This page describes the system APIs of this module, which support subscribing to and unsubscribing from color sensor and SAR sensor data.
 
@@ -74,7 +74,7 @@ try{
 
 on(type: SensorId.SAR, callback: Callback&lt;SarResponse&gt;, options?: Options): void
 
-Subscribes to data changes of the Sodium Adsorption Ratio (SAR) sensor. This API uses an asynchronous callback to return the result. The SAR sensor data is reported asynchronously through a callback. The data is reported through a **SarResponse** object, which contains one number field: **absorptionRatio**.
+Subscribes to data changes of the Specific Absorption Rate (SAR) sensor. This API uses an asynchronous callback to return the result. The SAR sensor data is reported asynchronously through a callback. The data is reported through a **SarResponse** object, which contains one number field: **absorptionRatio**.
 
 This API can be used to monitor the SAR of a device to implement functions such as communication security detection and radiation detection.
 
@@ -422,7 +422,7 @@ Enumerates the sensor types.
 | Name               | Value  | Description                                           |
 | ------------------- | ---- | ----------------------------------------------- |
 | COLOR<sup>10+</sup> | 14   | Color sensor. Subscribes to or unsubscribes from the color sensor data. The reported data is a [ColorResponse](#colorresponse10) object, which contains the light intensity and color temperature information.    |
-| SAR<sup>10+</sup>   | 15   | Sodium Adsorption Ratio (SAR) sensor. Subscribes to or unsubscribes from the SAR sensor data. The reported data is a [SarResponse](#sarresponse10) object, which contains the SAR information.|
+| SAR<sup>10+</sup>   | 15   | Specific Absorption Rate (SAR) sensor. Subscribes to or unsubscribes from the SAR sensor data. The reported data is a [SarResponse](#sarresponse10) object, which contains the SAR information.|
 
 ## ColorResponse<sup>10+</sup>
 

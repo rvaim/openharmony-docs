@@ -9,8 +9,8 @@ status: active
 # 使用Node-API接口进行生命周期相关开发
 <!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @shilei123; @liudachuan3-->
-<!--Designer: @shilei123-->
+<!--Owner: @liuhcunlin; @liudachuan3-->
+<!--Designer: @liuhcunlin-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
 
@@ -452,7 +452,7 @@ try {
 
 ### napi_add_finalizer
 
-当ArkTS Object中的对象被垃圾回收时调用注册的napi_add_finalizer回调。
+当ArkTS对象被垃圾回收时调用通过`napi_add_finalizer()`注册的回调。
 
 cpp部分代码
 

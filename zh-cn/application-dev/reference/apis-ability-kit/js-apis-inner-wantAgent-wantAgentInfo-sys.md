@@ -23,7 +23,7 @@ import { wantAgent } from '@kit.AbilityKit';
 
 ## WantAgentInfo
 
-WantAgentInfo定义触发WantAgent所需要的信息，可以作为[getWantAgent](js-apis-app-ability-wantAgent.md#wantagentgetwantagent)的入参创建指定的WantAgent对象。WantAgent创建后，可通过系统或其他应用在满足特定条件时触发执行，实现延迟执行指定动作的功能。
+WantAgentInfo定义触发WantAgent所需要的信息，可以作为[getWantAgent()](js-apis-app-ability-wantAgent.md#wantagentgetwantagent)的入参创建指定的WantAgent对象。WantAgent创建后，可通过系统或其他应用在满足特定条件时触发执行，实现延迟执行指定动作的功能。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
@@ -34,7 +34,7 @@ WantAgentInfo定义触发WantAgent所需要的信息，可以作为[getWantAgent
 
 ## LocalWantAgentInfo<sup>20+</sup>
 
-LocalWantAgentInfo定义触发本地WantAgent所需要的信息，可以作为[createLocalWantAgent](js-apis-app-ability-wantAgent-sys.md#wantagentcreatelocalwantagent20)的入参创建指定的本地WantAgent对象。本地WantAgent仅在当前应用进程内有效，适用于进程内的延迟执行场景。 
+LocalWantAgentInfo定义触发本地WantAgent所需要的信息，可以作为[createLocalWantAgent()](js-apis-app-ability-wantAgent-sys.md#wantagentcreatelocalwantagent20)的入参创建指定的本地WantAgent对象。本地WantAgent仅在当前应用进程内有效，适用于进程内的延迟执行场景。 
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 

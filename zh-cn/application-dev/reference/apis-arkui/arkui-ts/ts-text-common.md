@@ -420,7 +420,7 @@ getRectsForRange(range: TextRange, widthStyle: RectWidthStyle, heightStyle: Rect
 | autoFill<sup>23+</sup>   | [TextMenuItemId](#textmenuitemid12)   | 是    | 否    | 自动填充，为一级菜单项。点击后会展开二级菜单项“密码保险箱”，仅支持[Search](ts-basic-components-search.md)、[TextInput](ts-basic-components-textinput.md)、[TextArea](ts-basic-components-textarea.md)或[RichEditor](ts-basic-components-richeditor.md)。<br>**原子化服务API：** 从API version 23开始，该接口支持在原子化服务中使用。 |
 | passwordVault<sup>23+</sup>   | [TextMenuItemId](#textmenuitemid12)   | 是    | 否    | 密码保险箱，为二级菜单项。点击该菜单项后会拉起密码保险箱应用，该应用提供自动填充账号密码能力，仅支持[Search](ts-basic-components-search.md)、[TextInput](ts-basic-components-textinput.md)、[TextArea](ts-basic-components-textarea.md)或[RichEditor](ts-basic-components-richeditor.md)。<br>**原子化服务API：** 从API version 23开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 | TRANSLATE_INPUT   | [TextMenuItemId](#textmenuitemid12)   | 是    | 否    | 快捷翻译，为一级菜单项。<br>**起始版本：** 26.1.0<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
-### of
+### of<sup>12+</sup>
 
 static of(id: ResourceStr): TextMenuItemId
 
@@ -442,7 +442,7 @@ static of(id: ResourceStr): TextMenuItemId
 | ------- | --------------------------------- |
 | [TextMenuItemId](#textmenuitemid12) | 根据传入id创建的菜单项标识对象，用于识别菜单选项。 |
 
-### equals
+### equals<sup>12+</sup>
 
 equals(id: TextMenuItemId): boolean
 
@@ -1191,6 +1191,8 @@ type RectWidthStyle = import('../api/@ohos.graphics.text').default.RectWidthStyl
 
 文本着色器效果基类。
 
+**卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
+
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
@@ -1199,11 +1201,15 @@ type RectWidthStyle = import('../api/@ohos.graphics.text').default.RectWidthStyl
 
 显示为线性渐变。LinearGradientStyle继承自[ShaderStyle](#shaderstyle20)。
 
+**卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
+
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 ### 属性
+
+**卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
 
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
@@ -1219,6 +1225,8 @@ constructor(options: LinearGradientOptions)
 
 用于创建LinearGradientStyle对象的构造函数。
 
+**卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
+
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
@@ -1233,11 +1241,15 @@ constructor(options: LinearGradientOptions)
 
 显示为径向渐变。RadialGradientStyle继承自[ShaderStyle](#shaderstyle20)。
 
+**卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
+
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 ### 属性
+
+**卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
 
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
@@ -1253,6 +1265,8 @@ constructor(options: RadialGradientOptions)
 
 用于创建RadialGradientStyle对象的构造函数。
 
+**卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
+
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
@@ -1267,11 +1281,15 @@ constructor(options: RadialGradientOptions)
 
 显示为纯色。ColorShaderStyle继承自[ShaderStyle](#shaderstyle20)。
 
+**卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
+
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 ### 属性
+
+**卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
 
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
@@ -1286,6 +1304,8 @@ constructor(options: RadialGradientOptions)
 constructor(color: ResourceColor)
 
 用于创建ColorShaderStyle对象的构造函数。
+
+**卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
 
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 

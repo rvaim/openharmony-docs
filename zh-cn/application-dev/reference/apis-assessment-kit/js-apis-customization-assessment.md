@@ -78,7 +78,7 @@ import { assessment } from '@kit.AutomaticSceneConfigurationKit';
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
 | code | [AssessmentErrorCode](#assessmenterrorcode) | 否 | 否 | 中断原因码。 |
-| message | string | 否 | 否 | 中断原因的详细描述信息。此字段为可选字段，若未提供则默认为空。 |
+| message | string | 否 | 否 | 中断原因的详细描述信息。 |
 
 ## IAssessmentCallback
 
@@ -94,7 +94,7 @@ import { assessment } from '@kit.AutomaticSceneConfigurationKit';
 
 onBegin(error: AssessmentError): void
 
-评估开始时的回调。
+评估开始时的回调。当评估进入成功，或评估预检因用户主动取消、系统错误、环境异常等原因而未通过时触发。
 
 **起始版本：** 26.0.1
 
@@ -112,7 +112,7 @@ onBegin(error: AssessmentError): void
 
 onInterrupted(info: AssessmentInterruptInfo): void
 
-评估被中断时的回调。当评估过程因用户取消、超时退出、系统错误、环境异常等原因被中断时触发。
+评估被中断时的回调。当评估过程因超时退出、系统错误、环境异常等原因被中断时触发。
 
 **起始版本：** 26.0.1
 

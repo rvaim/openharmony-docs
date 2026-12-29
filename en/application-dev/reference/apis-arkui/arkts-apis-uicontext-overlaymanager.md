@@ -1,11 +1,11 @@
 # Class (OverlayManager)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @houguobiao-->
-<!--Designer: @houguobiao-->
+<!--Owner: @sun-xinyan-->
+<!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=351b0e0181e93f32d7c3404bfca57b0044c5218c translatedAt=2026-11-02T12:47:25.158Z pushedAt=2026-11-05T09:08:30.572Z nl=1 -->
+<!-- md-trans-meta sourceCommit=88b8494e0f7ba14695eced810785ed30a3a76d32 translatedAt=2026-12-15T01:19:44.799Z pushedAt=2026-12-15T08:48:03.536Z nl=1 -->
 
 Provides the capability to draw overlays. **OverlayManager** allows you to manage overlay nodes by setting layer levels, display orders, and display modes. It is suitable for scenarios where overlays need to be displayed for a long time above pages but below dialogs, popups, and menus. This class provides flexible overlay management capabilities.
 

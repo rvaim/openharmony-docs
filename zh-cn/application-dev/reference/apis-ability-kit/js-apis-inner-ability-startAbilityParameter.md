@@ -7,7 +7,7 @@
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
 
-StartAbilityParameter定义启动Ability的参数，可以作为入参调用[startAbility](js-apis-ability-featureAbility.md#featureabilitystartability)启动指定的Ability。其中，want用于指定启动目标，abilityStartSettings用于配置窗口模式、显示ID、abilityBounds等特殊启动属性。
+StartAbilityParameter定义启动Ability的参数，可以作为入参调用[startAbility()](js-apis-ability-featureAbility.md#featureabilitystartability)启动指定的Ability。其中，want用于指定启动目标，abilityStartSettings用于配置窗口模式、显示ID、abilityBounds等特殊启动属性。
 
 > **说明：**
 > 

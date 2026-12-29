@@ -712,7 +712,7 @@ Called when the **NavDestination** component is about to be hidden.
 
 onWillDisappear(callback: Callback\<void>)
 
-Called when the the **NavDestination** component is about to be unmounted (or when the transition animation, if any, is about to start).
+Called when the **NavDestination** component is about to be unmounted (or when the transition animation, if any, is about to start).
 
 >**NOTE**
 >
@@ -728,7 +728,7 @@ Called when the the **NavDestination** component is about to be unmounted (or wh
 
 | Name  | Type                | Mandatory| Description                                      |
 | -------- | -------------------  | ---- | ------------------------------------------ |
-| callback   |  Callback\<void>   | Yes  | Called when the the **NavDestination** component is about to be unmounted (or when the transition animation, if any, is about to start).|
+| callback   |  Callback\<void>   | Yes  | Called when the **NavDestination** component is about to be unmounted (or when the transition animation, if any, is about to start).|
 
 ### onBackPressed<sup>10+</sup>
 

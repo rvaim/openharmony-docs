@@ -5,7 +5,7 @@
 <!--Designer: @lvcong_oh-->
 <!--Tester: @chenwan188; @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=041c284f325ea6e155baec79d87319e42992ebd5 translatedAt=2026-11-16T01:54:23.926Z pushedAt=2026-11-20T07:27:40.515Z nl=1 -->
+<!-- md-trans-meta sourceCommit=c635ab4f03651f06fee27c84d6661d0826e3556c translatedAt=2026-12-15T12:56:12.446Z pushedAt=2026-12-16T07:52:36.519Z nl=1 -->
 
 The **DataShare** module allows an application to manage its own data and share data with other applications on the same device.
 
@@ -715,6 +715,56 @@ let template: dataShare.Template = {
 if (dataShareHelper != undefined) {
   (dataShareHelper as dataShare.DataShareHelper).addTemplate(uri, subscriberId, template);
   (dataShareHelper as dataShare.DataShareHelper).delTemplate(uri, subscriberId);
+}
+```
+
+### cleanInvalidData
+
+cleanInvalidData(validSubscribers: Array&lt;string&gt;): Promise&lt;void&gt;
+
+Cleans up the server templates whose subscriber IDs are not in the valid subscriber ID list. Only silent access is supported.
+
+**Since:** 26.1.0
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.DistributedDataManager.DataShare.Consumer
+
+**Parameters**
+
+| Name     | Type        | Mandatory | Description                       |
+| -------- | -------------| ---- | ------------------------- |
+| validSubscribers | Array&lt;string&gt; | Yes   | List of valid subscriber IDs, which are the subscriberId values passed in when calling [addTemplate](#addtemplate10).<br>The maximum length is 50 and the list cannot be empty. |
+
+**Return value**
+
+| Type             | Description                                                         |
+| ---------------- | ------------------------------------------------------------ |
+| Promise&lt;void&gt; | Promise that returns no value.                         |
+
+**Error codes**
+
+For details about the error codes, see [DataShare Error Codes](errorcode-datashare.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message              |
+| -------- | -------------------- |
+| 202      | Permission verification failed. A non-system application calls a system API. |
+| 15700013 | The DataShareHelper instance is already closed. |
+| 15700016 | Parameter error. Possible causes:<br>1. The array parameter exceeds the allowed length.<br>2. The array parameter is empty. |
+
+**Example**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+// Pass in the current valid subscriber ID list. Template data outside the list will be cleared.
+let validSubscribers: Array<string> = ['11', '12'];
+if (dataShareHelper != undefined) {
+  (dataShareHelper as dataShare.DataShareHelper).cleanInvalidData(validSubscribers).then(() => {
+    console.info("cleanInvalidData success");
+  }).catch((err: BusinessError) => {
+    console.error(`cleanInvalidData fail, code: ${err.code}, message: ${err.message}`);
+  });
 }
 ```
 

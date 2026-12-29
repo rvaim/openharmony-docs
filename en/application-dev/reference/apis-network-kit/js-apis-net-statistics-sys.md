@@ -6,7 +6,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=c19dbf1705cb8d92f0c4c5c7f491a291e1870a2e translatedAt=2026-09-23T02:22:25.595Z pushedAt=2026-09-24T06:00:14.206Z -->
+<!-- md-trans-meta sourceCommit=19826e79599e026b4114230beee877070fdef271 translatedAt=2026-12-15T12:12:20.129Z pushedAt=2026-12-16T07:52:36.400Z nl=1 -->
 
 The **statistics** module provides APIs to query real-time or historical traffic statistics by the specified network interface card (NIC) or user ID (UID).
 
@@ -57,11 +57,7 @@ For details about the error codes, see [Traffic Management Error Codes](errorcod
 ```js
 import { statistics } from '@kit.NetworkKit';
 
-class IFace {
-  iface: string = ""
-  uid?: number = 0
-}
-statistics.on('netStatsChange', (data: IFace) => {
+statistics.on('netStatsChange', (data: statistics.NetStatsChangeInfo) => {
   console.info('on netStatsChange' + JSON.stringify(data));
 });
 ```
@@ -102,11 +98,7 @@ For details about the error codes, see [Traffic Management Error Codes](errorcod
 ```js
 import { statistics } from '@kit.NetworkKit';
 
-class IFace {
-  iface: string = ""
-  uid?: number = 0
-}
-let callback: (data: IFace) => void = (data: IFace) => {
+let callback: (data: statistics.NetStatsChangeInfo) => void = (data: statistics.NetStatsChangeInfo) => {
     console.info("on netStatsChange, iFace:" + data.iface + " uid: " + data.uid);
 }
 statistics.on('netStatsChange', callback);
@@ -132,7 +124,7 @@ Obtains the historical traffic information of the specified network interface. T
 | Name   | Type                                           | Mandatory| Description                                                                                   |
 | --------- | ----------------------------------------------- | ---- | -------------------------------------------------------------------------------------- |
 | ifaceInfo | [IfaceInfo](#ifaceinfo)                       | Yes  | NIC information. For details, see [IfaceInfo](#ifaceinfo).                                    |
-| callback  | AsyncCallback\<[NetStatsInfo](#netstatsinfo)> | Yes   | Callback function. When the historical traffic information of the specified network interface card is obtained successfully, **err** is **undefined** and **data** is the obtained historical traffic information of the network interface card; otherwise, it is an error object. |
+| callback  | AsyncCallback\<[NetStatsInfo](js-apis-net-statistics.md#netstatsinfo22)> | Yes   | Callback function. When the historical traffic information of the specified network interface card is obtained successfully, **err** is **undefined** and **data** is the obtained historical traffic information of the network interface card; otherwise, it is an error object. |
 
 **Error codes**
 
@@ -154,31 +146,22 @@ For details about the error codes, see [Traffic Management Error Codes](errorcod
 import { BusinessError } from '@kit.BasicServicesKit';
 import { statistics } from '@kit.NetworkKit';
 
-let iFaceInfo: statistics.IfaceInfo | null = null;
-if (iFaceInfo) {
-  statistics.getTrafficStatsByIface(iFaceInfo as statistics.IfaceInfo, (error: BusinessError, statsInfo: statistics.NetStatsInfo) => {
-    if (error) {
-      console.error(JSON.stringify(error));
-      return;
-    };
-    console.info(
-      "getTrafficStatsByIface bytes of received = " +
-      JSON.stringify(statsInfo.rxBytes)
-    );
-    console.info(
-      "getTrafficStatsByIface bytes of sent = " +
-      JSON.stringify(statsInfo.txBytes)
-    );
-    console.info(
-      "getTrafficStatsByIface packets of received = " +
-      JSON.stringify(statsInfo.rxPackets)
-    );
-    console.info(
-      "getTrafficStatsByIface packets of sent = " +
-      JSON.stringify(statsInfo.txPackets)
-    );
-  });
-}
+let iFaceInfo: statistics.IfaceInfo = {
+  iface: 'wlan0',
+  startTime: Math.floor(Date.now() / 1000) - 86400,
+  endTime: Math.floor(Date.now() / 1000),
+};
+
+statistics.getTrafficStatsByIface(iFaceInfo, (error: BusinessError, statsInfo: statistics.NetStatsInfo) => {
+  if (error) {
+    console.error(JSON.stringify(error));
+    return;
+  }
+  console.info("getTrafficStatsByIface bytes of received = " + JSON.stringify(statsInfo.rxBytes));
+  console.info("getTrafficStatsByIface bytes of sent = " + JSON.stringify(statsInfo.txBytes));
+  console.info("getTrafficStatsByIface packets of received = " + JSON.stringify(statsInfo.rxPackets));
+  console.info("getTrafficStatsByIface packets of sent = " + JSON.stringify(statsInfo.txPackets));
+});
 ```
 
 ## statistics.getTrafficStatsByIface
@@ -203,7 +186,7 @@ Obtains the historical traffic information of the specified network interface. T
 
 | Type| Description|
 | -------- | -------- |
-| Promise\<[NetStatsInfo](#netstatsinfo)> | Promise object used to return the historical traffic information of the network interface. |
+| Promise\<[NetStatsInfo](js-apis-net-statistics.md#netstatsinfo22)> | Promise object used to return the historical traffic information of the network interface. |
 
 **Error codes**
 
@@ -222,29 +205,23 @@ For details about the error codes, see [Traffic Management Error Codes](errorcod
 **Example**
 
 ```js
+import { BusinessError } from '@kit.BasicServicesKit';
 import { statistics } from '@kit.NetworkKit';
 
-let iFaceInfo: statistics.IfaceInfo | null = null;
-if (iFaceInfo) {
-  statistics.getTrafficStatsByIface(iFaceInfo as statistics.IfaceInfo).then((statsInfo: statistics.NetStatsInfo) => {
-    console.info(
-      "getTrafficStatsByIface bytes of received = " +
-      JSON.stringify(statsInfo.rxBytes)
-    );
-    console.info(
-      "getTrafficStatsByIface bytes of sent = " +
-      JSON.stringify(statsInfo.txBytes)
-    );
-    console.info(
-      "getTrafficStatsByIface packets of received = " +
-      JSON.stringify(statsInfo.rxPackets)
-    );
-    console.info(
-      "getTrafficStatsByIface packets of sent = " +
-      JSON.stringify(statsInfo.txPackets)
-    );
-  });
-}
+let iFaceInfo: statistics.IfaceInfo = {
+  iface: 'wlan0',
+  startTime: Math.floor(Date.now() / 1000) - 86400,
+  endTime: Math.floor(Date.now() / 1000),
+};
+
+statistics.getTrafficStatsByIface(iFaceInfo).then((statsInfo: statistics.NetStatsInfo) => {
+  console.info("getTrafficStatsByIface bytes of received = " + JSON.stringify(statsInfo.rxBytes));
+  console.info("getTrafficStatsByIface bytes of sent = " + JSON.stringify(statsInfo.txBytes));
+  console.info("getTrafficStatsByIface packets of received = " + JSON.stringify(statsInfo.rxPackets));
+  console.info("getTrafficStatsByIface packets of sent = " + JSON.stringify(statsInfo.txPackets));
+}).catch((error: BusinessError) => {
+  console.error(JSON.stringify(error));
+});
 ```
 
 ## statistics.getTrafficStatsByUid
@@ -264,7 +241,7 @@ Obtains the historical traffic information of the specified application. This AP
 | Name  | Type                                           | Mandatory| Description                                                                                   |
 | -------- | ----------------------------------------------- | ---- | -------------------------------------------------------------------------------------- |
 | uidInfo  | [UidInfo](#uidinfo)                           | Yes  | Application information. For details, see [UidInfo](#uidinfo).                                        |
-| callback | AsyncCallback\<[NetStatsInfo](#netstatsinfo)> | Yes | Callback invoked to return the application historical traffic information. If the operation is successful, **err** is **undefined** and **data** is the obtained application historical traffic information. Otherwise, err is an error object. |
+| callback | AsyncCallback\<[NetStatsInfo](js-apis-net-statistics.md#netstatsinfo22)> | Yes | Callback invoked to return the application historical traffic information. If the operation is successful, **err** is **undefined** and **data** is the obtained application historical traffic information. Otherwise, err is an error object. |
 
 **Error codes**
 
@@ -289,9 +266,9 @@ import { statistics } from '@kit.NetworkKit';
 let uidInfo: statistics.UidInfo = {
   uid: 20010037,
   ifaceInfo: {
-    iface: '',
-    startTime: 1,
-    endTime: 3,
+    iface: 'wlan0',
+    startTime: Math.floor(Date.now() / 1000) - 86400,
+    endTime: Math.floor(Date.now() / 1000),
   }
 }
 
@@ -301,7 +278,7 @@ statistics.getTrafficStatsByUid(
     if (error) {
       console.error(JSON.stringify(error));
       return;
-    };
+    }
     console.info(
       "getTrafficStatsByUid bytes of received = " +
       JSON.stringify(statsInfo.rxBytes)
@@ -344,7 +321,7 @@ Obtains the historical traffic information of the specified application. This AP
 
 | Type                                     | Description                                              |
 | ----------------------------------------- | -------------------------------------------------- |
-| Promise\<[NetStatsInfo](#netstatsinfo)> | Promise object used to return the application historical traffic information. |
+| Promise\<[NetStatsInfo](js-apis-net-statistics.md#netstatsinfo22)> | Promise object used to return the application historical traffic information. |
 
 **Error codes**
 
@@ -363,14 +340,15 @@ For details about the error codes, see [Traffic Management Error Codes](errorcod
 **Example**
 
 ```js
+import { BusinessError } from '@kit.BasicServicesKit';
 import { statistics } from '@kit.NetworkKit';
 
 let uidInfo: statistics.UidInfo = {
   uid: 20010037,
   ifaceInfo: {
-    iface: '',
-    startTime: 1,
-    endTime: 3,
+    iface: 'wlan0',
+    startTime: Math.floor(Date.now() / 1000) - 86400,
+    endTime: Math.floor(Date.now() / 1000),
   }
 }
 
@@ -379,7 +357,9 @@ statistics.getTrafficStatsByUid(uidInfo).then((statsInfo: statistics.NetStatsInf
   console.info("getTrafficStatsByUid bytes of sent = " + JSON.stringify(statsInfo.txBytes));
   console.info("getTrafficStatsByUid packets of received = " + JSON.stringify(statsInfo.rxPackets));
   console.info("getTrafficStatsByUid packets of sent = " + JSON.stringify(statsInfo.txPackets));
-})
+}).catch((error: BusinessError) => {
+  console.error(JSON.stringify(error));
+});
 ```
 
 ## statistics.getTrafficStatsByNetwork<sup>12+</sup>
@@ -423,11 +403,12 @@ For details about the error codes, see [Traffic Management Error Codes](errorcod
 **Example**
 
 ```js
+import { BusinessError } from '@kit.BasicServicesKit';
 import { connection, statistics } from '@kit.NetworkKit';
 
 let networkInfo: statistics.NetworkInfo = {
   type: connection.NetBearType.BEARER_CELLULAR,
-  startTime: Math.floor(Date.now() / 1000) - 86400 * 7, 
+  startTime: Math.floor(Date.now() / 1000) - 86400 * 7,
   endTime: Math.floor(Date.now() / 1000) + 5,
   simId: 1,
 }
@@ -437,7 +418,9 @@ statistics.getTrafficStatsByNetwork(networkInfo).then((statsInfo: statistics.Uid
   rank.forEach((value: object, key: string) => {
     console.info("getTrafficStatsByNetwork key=" + key + ", value=" + JSON.stringify(value));
   })
-})
+}).catch((error: BusinessError) => {
+  console.error(JSON.stringify(error));
+});
 ```
 
 ## statistics.getTrafficStatsByUidNetwork<sup>12+</sup>
@@ -482,12 +465,13 @@ For details about the error codes, see [Traffic Management Error Codes](errorcod
 **Example**
 
 ```js
+import { BusinessError } from '@kit.BasicServicesKit';
 import { connection, statistics } from '@kit.NetworkKit';
 
 let uid: number = 20020147;
 let networkInfo: statistics.NetworkInfo = {
   type: connection.NetBearType.BEARER_CELLULAR,
-  startTime: Math.floor(Date.now() / 1000) - 86400 * 7, 
+  startTime: Math.floor(Date.now() / 1000) - 86400 * 7,
   endTime: Math.floor(Date.now() / 1000) + 5,
   simId: 1,
 }
@@ -496,7 +480,9 @@ statistics.getTrafficStatsByUidNetwork(uid, networkInfo).then((statsInfoSequence
   for (let i = 0; i < statsInfoSequence.length; i++) {
     console.info("getTrafficStatsByUidNetwork item:" + JSON.stringify(statsInfoSequence[i]));
   }
-})
+}).catch((error: BusinessError) => {
+  console.error(JSON.stringify(error));
+});
 ```
 
 ## statistics.setCalibrationTraffic
@@ -506,8 +492,6 @@ setCalibrationTraffic(simId: number, remainTraffic: number, totalTraffic?: numbe
 Sets traffic calibration data. During traffic calibration, you can use this API to set the related traffic data. The API writes the remaining traffic (**remainTraffic**) and the total traffic of the plan (**totalTraffic**) corresponding to **simId** into the system traffic statistics database for subsequent traffic statistics and calibration calculation. The calibration result takes effect on the data returned by subsequent query APIs. This API uses a promise to return the result.
 
 **Since:** 26.0.0
-
-**Model restriction**: This API can be used only in the stage model.
 
 **System API**: This is a system API.
 
@@ -550,7 +534,7 @@ For details about the error codes, see [Traffic Management Error Codes](errorcod
 import { BusinessError } from '@kit.BasicServicesKit';
 import { statistics } from '@kit.NetworkKit';
 
-let simId:number = 1;
+let simId: number = 1;
 let remainData:number = 600*1024*1024;   // The remaining traffic is 600 MB.
 let totalData:number = 1024*1024*1024;   // The total traffic is 1 GB.
 statistics.setCalibrationTraffic(simId, remainData, totalData).then(() => {
@@ -586,21 +570,6 @@ Defines the parameters for querying historical traffic of an application.
 | --------- | ------------------------------------- | ---- |---| -------------------------- |
 | ifaceInfo | [IfaceInfo](#ifaceinfo) | No | No | Network interface and time parameter information to query. |
 | uid       | number                                | No  |No|Application UID.         |
-
-## NetStatsInfo
-
-Defines the historical traffic information.
-
-**System API**: This is a system API.
-
-**System capability**: SystemCapability.Communication.NetManager.Core
-
-| Name     | Type  | Read-Only|Optional| Description                     |
-| --------- | ------ | ---- |---| ------------------------ |
-| rxBytes   | number | No  |No|Downlink traffic, in bytes.|
-| txBytes   | number | No  |No|Uplink traffic, in bytes.|
-| rxPackets | number | No  |No|Number of downlink packets.         |
-| txPackets | number | No  |No|Number of uplink packets.         |
 
 ## NetStatsChangeInfo<sup>11+</sup>
 
@@ -640,7 +609,7 @@ Defines the historical traffic statistics of all applications.
 
 | Name       | Type                                           | Read-Only|Optional| Description          |
 |-----------|-----------------------------------------------|----|---|--------------|
-| [uid: number] | [NetStatsInfo](#netstatsinfo) | No | No | Historical traffic information of all applications. |
+| [uid: number] | [NetStatsInfo](js-apis-net-statistics.md#netstatsinfo22) | No  |No |Historical traffic information of all applications. |
 
 ## NetStatsInfoSequence<sup>12+</sup>
 
@@ -654,4 +623,4 @@ Defines the historical traffic statistics of the specified application.
 |-----------|---------------------------------|----|---|--------------|
 | startTime | number                          | No |No|Start timestamp, in seconds.|
 | endTime   | number                          | No |No|End timestamp, in seconds.|
-| info      | [NetStatsInfo](#netstatsinfo) | No |No|Defines the historical traffic statistics of the specified application.|
+| info      | [NetStatsInfo](js-apis-net-statistics.md#netstatsinfo22) | No  |No |Defines the historical traffic statistics of the specified application. |

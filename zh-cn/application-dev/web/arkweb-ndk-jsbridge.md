@@ -406,7 +406,7 @@ status: active
   ```
 
 - Node-API层代码
-  <!-- @[node_api_layer_code](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsInteraction/NdkJsBridgeEX/entry/src/main/cpp/hello.cpp) -->
+  <!-- @[node_api_layer_code](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsInteraction/NdkJsBridgeEX/entry/src/main/cpp/hello.cpp) -->   
   
   ``` C++
   // entry/src/main/cpp/hello.cpp
@@ -697,7 +697,7 @@ status: active
       napi_get_value_string_utf8(env, args[0], webTagValue, webTagSize + 1, &webTagLength);
       OH_LOG_Print(
           LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "ArkWeb",
-          "Native Development Kit OH_NativeArkWeb_RunJavaScript webTag:%{public}s", webTagValue);
+          "Native Development Kit RunJavaScript webTag:%{public}s", webTagValue);
   
       // 获取第二个参数 jsCode
       size_t bufferSize = 0;
@@ -708,7 +708,7 @@ status: active
   
       OH_LOG_Print(
           LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "ArkWeb",
-          "Native Development Kit OH_NativeArkWeb_RunJavaScript jsCode len:%{public}zu", strlen(jsCode));
+          "Native Development Kit RunJavaScript jsCode len:%{public}zu", strlen(jsCode));
   
       // 构造runJS执行的结构体
       ArkWeb_JavaScriptObject object = {(uint8_t *)jsCode, bufferSize, &JSBridgeObject::StaticRunJavaScriptCallback,
@@ -774,7 +774,7 @@ status: active
   };
   ```
 
-  <!-- @[handles_javascript_calls_from_webview](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsInteraction/NdkJsBridgeEX/entry/src/main/cpp/jsbridge_object.cpp) -->  
+  <!-- @[handles_javascript_calls_from_webview](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsInteraction/NdkJsBridgeEX/entry/src/main/cpp/jsbridge_object.cpp) -->    
   
   ``` C++
   // entry/src/main/cpp/jsbridge_object.cpp
@@ -817,7 +817,7 @@ status: active
   {
       OH_LOG_Print(
           LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "ArkWeb",
-          "JSBridgeObject OH_NativeArkWeb_RunJavaScript result:%{public}s", result);
+          "JSBridgeObject RunJavaScriptCallback result:%{public}s", result);
   }
   
   void JSBridgeObject::ProxyMethod1(const ArkWeb_JavaScriptBridgeData *dataArray, int32_t arraySize)
@@ -1148,7 +1148,7 @@ ArkWeb Native侧需要先获取API结构体，才能调用结构体里的Native 
   ```
 
 - Node-API层代码
-  <!-- @[node_api_layer_code](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsInteraction/NdkJsBridge/entry/src/main/cpp/hello.cpp) -->  
+  <!-- @[node_api_layer_code](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsInteraction/NdkJsBridge/entry/src/main/cpp/hello.cpp) -->    
   
   ``` C++
   // entry/src/main/cpp/hello.cpp
@@ -1186,7 +1186,7 @@ ArkWeb Native侧需要先获取API结构体，才能调用结构体里的Native 
       }
   }
   
-  // 示例代码 ，注册了1个对象，2个方法
+  // 示例代码，注册了1个对象，2个方法
   static void ProxyMethod1(
       const char *webTag, const ArkWeb_JavaScriptBridgeData *dataArray, size_t arraySize, void *userData)
   {
@@ -1412,7 +1412,7 @@ ArkWeb Native侧需要先获取API结构体，才能调用结构体里的Native 
       napi_get_value_string_utf8(env, args[0], webTagValue, webTagSize + 1, &webTagLength);
       OH_LOG_Print(
           LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "ArkWeb",
-          "Native Development Kit OH_NativeArkWeb_RunJavaScript webTag:%{public}s", webTagValue);
+          "Native Development Kit RunJavaScript webTag:%{public}s", webTagValue);
   
       // 获取第二个参数 jsCode
       size_t bufferSize = 0;
@@ -1423,7 +1423,7 @@ ArkWeb Native侧需要先获取API结构体，才能调用结构体里的Native 
   
       OH_LOG_Print(
           LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "ArkWeb",
-          "Native Development Kit OH_NativeArkWeb_RunJavaScript jsCode len:%{public}zu", strlen(jsCode));
+          "Native Development Kit RunJavaScript jsCode len:%{public}zu", strlen(jsCode));
   
       // 构造runJS执行的结构体
       ArkWeb_JavaScriptObject object = {(uint8_t *)jsCode, bufferSize, &JSBridgeObject::StaticRunJavaScriptCallback,
@@ -1486,7 +1486,7 @@ ArkWeb Native侧需要先获取API结构体，才能调用结构体里的Native 
   };
   ```
 
-  <!-- @[jsbridge_object_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsInteraction/NdkJsBridge/entry/src/main/cpp/jsbridge_object.cpp) -->
+  <!-- @[jsbridge_object_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsInteraction/NdkJsBridge/entry/src/main/cpp/jsbridge_object.cpp) -->   
   
   ``` C++
   // entry/src/main/cpp/jsbridge_object.cpp
@@ -1529,7 +1529,7 @@ ArkWeb Native侧需要先获取API结构体，才能调用结构体里的Native 
   {
       OH_LOG_Print(
           LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "ArkWeb",
-          "JSBridgeObject OH_NativeArkWeb_RunJavaScript result:%{public}s", result);
+          "JSBridgeObject RunJavaScriptCallback result:%{public}s", result);
   }
   
   void JSBridgeObject::ProxyMethod1(const ArkWeb_JavaScriptBridgeData *dataArray, int32_t arraySize)

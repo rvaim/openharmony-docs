@@ -4,7 +4,7 @@
 <!--Owner: @hobbycao-->
 <!--Designer: @gsxiaowen-->
 <!--Tester: @hanjiawei-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 - [Distributed Service Kit简介](distributedservice-kit-intro.md)
 - [分布式设备管理开发指南](devicemanager-guidelines.md)

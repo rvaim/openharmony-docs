@@ -13,7 +13,7 @@ status: active
 <!--Owner: @yang-xiaoyu5-->
 <!--Designer: @dpy2650-->
 <!--Tester: @cyakee-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=432e58c7972ea4224e531528ad046f773d50797a translatedAt=2026-12-07T07:44:47.104Z nl=1 -->
 
 Due to differences in sources, codec protocols, and device capabilities, the available codecs and their capabilities vary across different devices.
@@ -673,7 +673,7 @@ OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO
 if (capability == nullptr) {
     // Handle exceptions.
 }
-// 1. Check whether the video height meets the high alignment requirements.
+// 1. Check whether the video height meets the height alignment requirements.
 int32_t heightAlignment = 0;
 int32_t ret = OH_AVCapability_GetVideoHeightAlignment(capability, &heightAlignment);
 if (ret != AV_ERR_OK || heightAlignment <= 0) {

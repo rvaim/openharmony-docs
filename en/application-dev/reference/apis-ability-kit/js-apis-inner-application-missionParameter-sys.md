@@ -4,7 +4,7 @@
 <!--Owner: @hobbycao-->
 <!--Designer: @gsxiaowen-->
 <!--Tester: @zhaodengqi-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=d87b1aca1fe0f3ca5e5d103ab386c792109de81e translatedAt=2026-09-03T12:00:27.667Z pushedAt=2026-09-05T10:47:30.848Z -->
 
 Serves as an input parameter of [startSyncRemoteMissions](js-apis-distributedMissionManager-sys.md#distributedmissionmanagerstartsyncremotemissions), representing the interface of the parameters required for sync.

@@ -143,7 +143,7 @@
    });
    ```
 
-4. 编辑工程中的“entry > src > main > ets  > pages > Index.ets”文件，添加按钮并在其onClick函数构造应用无响应场景，以触发应用冻屏事件，示例代码如下：
+4. 编辑工程中的“entry > src > main > ets  > pages > Index.ets”文件，添加按钮并在其onClick函数中构造应用无响应场景，以触发应用冻屏事件，示例代码如下：
 
    <!-- @[AppfreezeEvent_Button](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/pages/Index.ets) -->
    
@@ -165,7 +165,7 @@
      })
    ```
 
-5. 点击DevEco Studio界面中的运行按钮，运行应用工程，然后在应用界面中点击按钮“appFreeze”，触发一次应用冻屏事件。
+5. 点击DevEco Studio界面中的运行按钮，运行应用工程，然后在应用界面中点击按钮“AppFreeze”，触发一次应用冻屏事件。
 
 ### 验证观察者是否订阅到应用冻屏事件
 

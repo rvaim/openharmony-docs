@@ -103,7 +103,6 @@
      hilog.info(DOMAIN_NUMBER, TAG, 'Succeeded in getting want agent.');
      wantAgentObj = data;
    
-     // ...
    });
    ```
 

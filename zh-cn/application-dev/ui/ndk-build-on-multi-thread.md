@@ -28,13 +28,15 @@
 
 - 为降低开发者适配多线程NDK接口的成本，多线程NDK接口的获取和使用方式与现有NDK接口保持一致。只需要调用[OH_ArkUI_GetModuleInterface](../reference/apis-arkui/capi-native-interface-h.md#oh_arkui_getmoduleinterface)接口，入参传入[ARKUI_MULTI_THREAD_NATIVE_NODE](../reference/apis-arkui/capi-native-interface-h.md#arkui_nativeapivariantkind)即可获取多线程NDK接口集合。例如：
 
+  <!-- @[multi_thread_node_api_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkBuildOnMultiThread/entry/src/main/cpp/common/NativeModule.h) -->
+
   ``` cpp
   ArkUI_NativeNodeAPI_1 *multiThreadNodeAPI = nullptr;
   // 获取多线程NDK接口集合。
   OH_ArkUI_GetModuleInterface(ARKUI_MULTI_THREAD_NATIVE_NODE, ArkUI_NativeNodeAPI_1, multiThreadNodeAPI);
 
   if (!multiThreadNodeAPI) {
-    return;
+      return;
   }
   // 调用集合中支持多线程的createNode接口创建UI组件。
   auto node = multiThreadNodeAPI->createNode(ARKUI_NODE_COLUMN);
@@ -254,7 +256,6 @@ struct Index {
 ```
 
 ``` ts
-// index.d.ts
 // entry/src/main/cpp/types/libentry/Index.d.ts
 export const createNativeRoot: (content: Object) => void;
 export const destroyNativeRoot: () => void;
@@ -286,6 +287,8 @@ add_library(entry SHARED
 target_link_libraries(entry PUBLIC libace_napi.z.so ace_ndk.z.so hilog_ndk.z.so)
 ```
 
+<!-- @[native_module_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkBuildOnMultiThread/entry/src/main/cpp/common/NativeModule.h) -->
+
 ``` cpp
 // NativeModule.h
 #ifndef MYAPPLICATION_NATIVEMODULE_H
@@ -293,24 +296,31 @@ target_link_libraries(entry PUBLIC libace_napi.z.so ace_ndk.z.so hilog_ndk.z.so)
 
 #include <arkui/native_node.h>
 #include <arkui/native_interface.h>
-#include <cassert>
+#include <hilog/log.h>
 
 namespace NativeModule {
 
 class NativeModuleInstance {
 public:
-    static NativeModuleInstance *GetInstance() {
+    static NativeModuleInstance *GetInstance()
+    {
         static NativeModuleInstance instance;
         return &instance;
     }
 
-    NativeModuleInstance() {
+    NativeModuleInstance()
+    {
         // 获取多线程NDK接口的函数指针结构体对象，用于后续操作。
         OH_ArkUI_GetModuleInterface(ARKUI_MULTI_THREAD_NATIVE_NODE, ArkUI_NativeNodeAPI_1, arkUINativeNodeApi_);
-        assert(arkUINativeNodeApi_);
+        if (arkUINativeNodeApi_ == nullptr) {
+            OH_LOG_ERROR(LOG_APP, "OH_ArkUI_GetModuleInterface Failed");
+        }
     }
     // 暴露给其他模块使用。
-    ArkUI_NativeNodeAPI_1 *GetNativeNodeAPI() { return arkUINativeNodeApi_; }
+    ArkUI_NativeNodeAPI_1 *GetNativeNodeAPI()
+    {
+        return arkUINativeNodeApi_;
+    }
 
 private:
     ArkUI_NativeNodeAPI_1 *arkUINativeNodeApi_ = nullptr;
@@ -321,7 +331,7 @@ private:
 ```
 
 ``` cpp
-// CreateNode.h
+// NodeCreator.h
 #ifndef MYAPPLICATION_CREATENODE_H
 #define MYAPPLICATION_CREATENODE_H
 
@@ -375,8 +385,8 @@ napi_value DisposeNodeTreeOnMultiThread(napi_env env, napi_callback_info info);
 ```
 
 ``` cpp
-// CreateNode.cpp
-#include "CreateNode.h"
+// NodeCreator.cpp
+#include "node/NodeCreator.h"
 
 #include <cstdint>
 #include <hilog/log.h>
@@ -603,7 +613,7 @@ napi_value DisposeNodeTreeOnMultiThread(napi_env env, napi_callback_info info)
 // napi_init.cpp
 #include "napi/native_api.h"
 #include "NativeEntry.h"
-#include "CreateNode.h"
+#include "node/NodeCreator.h"
 
 EXTERN_C_START
 static napi_value Init(napi_env env, napi_value exports)

@@ -116,17 +116,17 @@ The API is not used in pair with others.
 
 相关方法：
 <!--Del-->
-- 开始使用权限：[privacyManager.startUsingPermission](js-apis-privacyManager-sys.md#privacymanagerstartusingpermission)
-- 停止使用权限：[privacyManager.stopUsingPermission](js-apis-privacyManager-sys.md#privacymanagerstopusingpermission)
-- 设置当前用户权限使用记录开关状态：[privacyManager.setPermissionUsedRecordToggleStatus](js-apis-privacyManager-sys.md#privacymanagersetpermissionusedrecordtogglestatus18)
-- 查询当前用户权限使用记录开关状态：[privacyManager.getPermissionUsedRecordToggleStatus](js-apis-privacyManager-sys.md#privacymanagergetpermissionusedrecordtogglestatus18)
-- 设置当前用户权限弹窗开关状态：[setPermissionRequestToggleStatus](js-apis-abilityAccessCtrl-sys.md#setpermissionrequesttogglestatus12)
-- 查询当前用户权限弹窗开关状态：[getPermissionRequestToggleStatus](js-apis-abilityAccessCtrl-sys.md#getpermissionrequesttogglestatus12)
-- 订阅权限使用状态变更事件：[privacyManager.on](js-apis-privacyManager-sys.md#privacymanageron)
-- 取消订阅权限使用状态变更事件：[privacyManager.off](js-apis-privacyManager-sys.md#privacymanageroff)
+- 开始使用权限：[privacyManager.startUsingPermission()](js-apis-privacyManager-sys.md#privacymanagerstartusingpermission)
+- 停止使用权限：[privacyManager.stopUsingPermission()](js-apis-privacyManager-sys.md#privacymanagerstopusingpermission)
+- 设置当前用户权限使用记录开关状态：[privacyManager.setPermissionUsedRecordToggleStatus()](js-apis-privacyManager-sys.md#privacymanagersetpermissionusedrecordtogglestatus18)
+- 查询当前用户权限使用记录开关状态：[privacyManager.getPermissionUsedRecordToggleStatus()](js-apis-privacyManager-sys.md#privacymanagergetpermissionusedrecordtogglestatus18)
+- 设置当前用户权限弹窗开关状态：[setPermissionRequestToggleStatus()](js-apis-abilityAccessCtrl-sys.md#setpermissionrequesttogglestatus12)
+- 查询当前用户权限弹窗开关状态：[getPermissionRequestToggleStatus()](js-apis-abilityAccessCtrl-sys.md#getpermissionrequesttogglestatus12)
+- 订阅权限使用状态变更事件：[privacyManager.on()](js-apis-privacyManager-sys.md#privacymanageron)
+- 取消订阅权限使用状态变更事件：[privacyManager.off()](js-apis-privacyManager-sys.md#privacymanageroff)
 <!--DelEnd-->
-- 订阅自身权限状态变更事件：[on](js-apis-abilityAccessCtrl.md#on18)
-- 取消订阅自身权限状态变更事件：[off](js-apis-abilityAccessCtrl.md#off18)
+- 订阅自身权限状态变更事件：[on()](js-apis-abilityAccessCtrl.md#on18)
+- 取消订阅自身权限状态变更事件：[off()](js-apis-abilityAccessCtrl.md#off18)
 
 
 ## 12100005 监听器数量超过限制
@@ -295,7 +295,7 @@ The permission list contains the permission that has not been revoked by the use
 
 **处理步骤**
 
-请先调用requestPermissionsFromUser向用户申请权限。
+请先调用requestPermissionsFromUser()向用户申请权限。
 
 ## 12100013 全局开关已开启
 
@@ -327,9 +327,9 @@ Unexpected permission.
 
 **可能原因**
 
-1. 调用[requestPermissionOnSetting](js-apis-abilityAccessCtrl.md#requestpermissiononsetting12)再次弹出权限设置弹窗时，传入了manual_settings授权方式的权限。
+1. 调用[requestPermissionOnSetting()](js-apis-abilityAccessCtrl.md#requestpermissiononsetting12)再次弹出权限设置弹窗时，传入了manual_settings授权方式的权限。
 2. 授权或取消授权时，传入了非user_grant和manual_settings授权方式的权限。
-3. 调用[openPermissionOnSetting](js-apis-abilityAccessCtrl.md#openpermissiononsetting22)拉起跳转设置页弹窗时，传入了非manual_settings授权方式的权限。
+3. 调用[openPermissionOnSetting()](js-apis-abilityAccessCtrl.md#openpermissiononsetting22)拉起跳转设置页弹窗时，传入了非manual_settings授权方式的权限。
 
 **处理步骤**
 
@@ -353,5 +353,5 @@ The queried data exceeds the upper limit.
 
 **处理步骤**
 
-请减少单次查询的权限或应用数量，分批进行查询。具体上限请参考[queryStatusByPermission](js-apis-abilityAccessCtrl-sys.md#querystatusbypermission)和[queryStatusByTokenID](js-apis-abilityAccessCtrl-sys.md#querystatusbytokenid)接口的参数说明。
+请减少单次查询的权限或应用数量，分批进行查询。具体上限请参考[queryStatusByPermission()](js-apis-abilityAccessCtrl-sys.md#querystatusbypermission)和[queryStatusByTokenID()](js-apis-abilityAccessCtrl-sys.md#querystatusbytokenid)接口的参数说明。
 <!--DelEnd-->

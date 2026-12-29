@@ -6,7 +6,7 @@
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
 
-定义[UIAbility](../../application-models/ability-terminology.md#uiability)被拉起并退出后返回给调用方的结果码和数据。
+定义[UIAbility](../../application-models/ability-terminology.md#uiability带界面的应用组件)被拉起并退出后返回给调用方的结果码和数据。
 
 > **说明：**
 >
@@ -14,21 +14,21 @@
 
 ## 导入模块
 
-[Stage模型](../../application-models/ability-terminology.md#stage模型)下：
+[Stage模型](../../application-models/ability-terminology.md#stage-modelstage模型)下：
 ```ts
 import { common } from '@kit.AbilityKit';
 ```
 
-[FA模型](../../application-models/ability-terminology.md#fa模型)下：
+[FA模型](../../application-models/ability-terminology.md#feature-ability-model-fafa模型)下：
 ```ts
 import ability from '@ohos.ability.ability';
 ```
 
 ## 使用说明
 
-Stage模型下：可以通过[startAbilityForResult](js-apis-inner-application-uiAbilityContext.md#startabilityforresult)获取被拉起的UIAbility退出后返回的AbilityResult对象，被startAbilityForResult拉起的UIAbility对象可以通过[terminateSelfWithResult](js-apis-inner-application-uiAbilityContext.md#terminateselfwithresult)返回AbilityResult对象。
+Stage模型下：可以通过[startAbilityForResult()](js-apis-inner-application-uiAbilityContext.md#startabilityforresult)获取被拉起的UIAbility退出后返回的AbilityResult对象，被startAbilityForResult拉起的UIAbility对象可以通过[terminateSelfWithResult()](js-apis-inner-application-uiAbilityContext.md#terminateselfwithresult)返回AbilityResult对象。
 
-FA模型下：可以通过[startAbilityForResult](js-apis-ability-featureAbility.md#featureabilitystartabilityforresult7)获取被拉起的UIAbility退出后返回的AbilityResult对象，被startAbilityForResult拉起的UIAbility对象可以通过[terminateSelfWithResult](js-apis-ability-featureAbility.md#featureabilityterminateselfwithresult7)返回AbilityResult对象。
+FA模型下：可以通过[startAbilityForResult()](js-apis-ability-featureAbility.md#featureabilitystartabilityforresult7)获取被拉起的UIAbility退出后返回的AbilityResult对象，被startAbilityForResult拉起的UIAbility对象可以通过[terminateSelfWithResult()](js-apis-ability-featureAbility.md#featureabilityterminateselfwithresult7)返回AbilityResult对象。
 
 ## 属性
 

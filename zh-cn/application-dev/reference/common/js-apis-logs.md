@@ -64,13 +64,15 @@ static log(message: string, ...arguments: any[]): void
 
 **示例：**
 
+console.log与console.info功能一致，示例以console.info演示。
+
 ```js
 const number = 5;
-console.log('count: %d', number);  // 格式化输出替换message中的文本。
+console.info('count: %d', number);  // 格式化输出替换message中的文本。
 // count: 5 
-console.log('count:', number);  // 打印message以及其余信息
+console.info('count:', number);  // 打印message以及其余信息
 // count: 5 
-console.log('count:'); // 仅打印message
+console.info('count:'); // 仅打印message
 // count: 
 ```
 
@@ -128,7 +130,7 @@ static warn(message: string, ...arguments: any[]): void
 
 ```js
 const str = "name should be string";
-console.warn('warn: %d', str);  // 格式化输出替换message中的文本。
+console.warn('warn: %s', str);  // 格式化输出替换message中的文本。
 // warn: name should be string
 console.warn('warn:', str);  // 打印message以及其余信息
 // warn: name should be string
@@ -159,7 +161,7 @@ static error(message: string, ...arguments: any[]): void
 
 ```js
 const str = "value is not defined";
-console.error('error: %d', str);  // 格式化输出替换message中的文本。
+console.error('error: %s', str);  // 格式化输出替换message中的文本。
 // error: value is not defined
 console.error('error:', str);  // 打印message以及其余信息
 // error: value is not defined

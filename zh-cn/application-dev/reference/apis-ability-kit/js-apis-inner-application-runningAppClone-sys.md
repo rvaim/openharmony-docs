@@ -16,7 +16,7 @@
 
 ## 使用说明
 
-通过appManager的[getRunningMultiAppInfo](js-apis-app-ability-appManager-sys.md#appmanagergetrunningmultiappinfo12)来获取。
+通过appManager的[getRunningMultiAppInfo()](js-apis-app-ability-appManager-sys.md#appmanagergetrunningmultiappinfo12)来获取。
 
 ## RunningAppClone
 

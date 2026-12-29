@@ -6,7 +6,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=cc3a7ec87b2f77822119b4ef2a483d974ab96b04 translatedAt=2026-09-23T02:06:26.733Z pushedAt=2026-09-24T06:00:14.197Z -->
+<!-- md-trans-meta sourceCommit=c5d56210f0874e8192e099ff74cb012a1de17b6e translatedAt=2026-12-15T12:05:16.502Z pushedAt=2026-12-16T07:52:36.382Z nl=1 -->
 
 The **netFirewall** module implements the firewall query functionality. It allows applications to query firewall interception records.
 
@@ -58,7 +58,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | 2100002  | Operation failed. Cannot connect to service.                                    |
 | 2100003  | System internal error.                                                          |
 | 29400000 | The specified user does not exist.                                              |
-
+  
 **Example**
 
 ```ts

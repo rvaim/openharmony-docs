@@ -5,7 +5,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 ## C
 
@@ -51,7 +51,7 @@
 
 ### Focus Mode；对焦模式
 
-相机对焦的控制方式，包括手动对焦、连续自动对焦和自动对焦。
+相机对焦的控制方式，包括手动对焦、连续自动对焦、自动对焦和对焦锁定。
 
 ### Frame Rate Range；帧率范围
 

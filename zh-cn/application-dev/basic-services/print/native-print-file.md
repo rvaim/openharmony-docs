@@ -22,16 +22,16 @@ OpenHarmony提供以下两种文件打印方式：
 
 ## 开发准备
 
-本文代码摘录自 [NativePrintFile 完整 Sample](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/print/NativePrintFile)，对应目录为 `code/DocsSample/print/NativePrintFile`。请下载完整工程后构建；各代码块共享同一工程中的模型、辅助函数和资源。
+本文代码摘录自 [NativePrintFile 完整 Sample](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Basic-Services-Kit/print/NativePrintFile)，对应目录为 `code/DocsSample/Basic-Services-Kit/print/NativePrintFile`。请下载完整工程后构建；各代码块共享同一工程中的模型、辅助函数和资源。
 
 - **版本与设备：** 完整 Sample 使用 API 24 的状态回调接口，`build-profile.json5` 的 `compileSdkVersion`、`targetSdkVersion`、`compatibleSdkVersion` 均为 24，`runtimeOS` 为 `OpenHarmony`。需准备 OpenHarmony API 24 SDK（包括 Native 组件）及 API 24 或以上版本的目标设备；发现和连接还依赖系统中已安装且可用的 Print Extension。
-- **权限：** 在 `entry/src/main/module.json5` 的 `module.requestPermissions` 中声明 `ohos.permission.PRINT`，完整配置见 [module.json5](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/print/NativePrintFile/entry/src/main/module.json5)。
-- **Native 类型：** [Index.d.ts](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/print/NativePrintFile/entry/src/main/cpp/types/libentry/Index.d.ts) 声明 `libentry.so` 的函数和返回结构；[entry/oh-package.json5](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/print/NativePrintFile/entry/oh-package.json5) 通过 `"libentry.so": "file:./src/main/cpp/types/libentry"` 关联该类型包。类型声明须与 Native 导出及实际返回值保持一致。
-- **文件准备：** Sample 自带 `entry/src/main/resources/rawfile/printDemo.pdf` 和 `printSample.jpg`。[PrintFileUtils.openSample](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/print/NativePrintFile/entry/src/main/ets/print/utils/PrintFileUtils.ets) 先读取 rawfile 内容，写入 `context.filesDir` 中的同名文件，关闭写入描述符，再以只读方式打开文件供打印使用。打开失败返回 `undefined`，调用方在 `finally` 中调用 `PrintFileUtils.close` 回收只读描述符。
+- **权限：** 在 `entry/src/main/module.json5` 的 `module.requestPermissions` 中声明 `ohos.permission.PRINT`，完整配置见 [module.json5](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Basic-Services-Kit/print/NativePrintFile/entry/src/main/module.json5)。
+- **Native 类型：** [Index.d.ts](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Basic-Services-Kit/print/NativePrintFile/entry/src/main/cpp/types/libentry/Index.d.ts) 声明 `libentry.so` 的函数和返回结构；[entry/oh-package.json5](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Basic-Services-Kit/print/NativePrintFile/entry/oh-package.json5) 通过 `"libentry.so": "file:./src/main/cpp/types/libentry"` 关联该类型包。类型声明须与 Native 导出及实际返回值保持一致。
+- **文件准备：** Sample 自带 `entry/src/main/resources/rawfile/printDemo.pdf` 和 `printSample.jpg`。[PrintFileUtils.openSample](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Basic-Services-Kit/print/NativePrintFile/entry/src/main/ets/print/utils/PrintFileUtils.ets) 先读取 rawfile 内容，写入 `context.filesDir` 中的同名文件，关闭写入描述符，再以只读方式打开文件供打印使用。打开失败返回 `undefined`，调用方在 `finally` 中调用 `PrintFileUtils.close` 回收只读描述符。
 
 步骤1：在`entry/src/main/cpp/napi_init.cpp`中引入打印、NAPI和日志头文件。示例使用互斥锁保护跨线程回调对象，并使用标准容器保存需要跨越C API调用边界的数据。
 
-<!-- @[print_native_header](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/print/NativePrintFile/entry/src/main/cpp/napi_init.cpp) -->
+<!-- @[print_native_header](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Basic-Services-Kit/print/NativePrintFile/entry/src/main/cpp/napi_init.cpp) -->
 
 ```cpp
 #include "BasicServicesKit/ohprint.h"
@@ -54,7 +54,7 @@ OpenHarmony提供以下两种文件打印方式：
 
 步骤2：在`entry/src/main/ets/pages/Index.ets`中引入NAPI模块、文件模块、数据模型和ArkUI组件。
 
-<!-- @[print_native_import_ets](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/print/NativePrintFile/entry/src/main/ets/pages/Index.ets) -->
+<!-- @[print_native_import_ets](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Basic-Services-Kit/print/NativePrintFile/entry/src/main/ets/pages/Index.ets) -->
 
 ```ts
 import { Context } from '@kit.AbilityKit';
@@ -79,7 +79,7 @@ import { PrintFileUtils } from '../print/utils/PrintFileUtils';
 
 步骤3：在`entry/src/main/cpp/CMakeLists.txt`中链接NAPI、日志和打印动态库。
 
-<!-- @[print_native_cmake](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/print/NativePrintFile/entry/src/main/cpp/CMakeLists.txt) -->
+<!-- @[print_native_cmake](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Basic-Services-Kit/print/NativePrintFile/entry/src/main/cpp/CMakeLists.txt) -->
 
 ```cmake
 cmake_minimum_required(VERSION 3.5.0)
@@ -95,7 +95,7 @@ target_link_libraries(entry PUBLIC libace_napi.z.so ${PRINT_LOG_LIBRARY} libohpr
 
 步骤4：将打印机信息复制到应用自有数据结构后，再通过线程安全函数传递到ArkTS线程，避免在C API回调结束后继续访问`Print_PrinterInfo`中的指针。
 
-<!-- @[print_native_declarations](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/print/NativePrintFile/entry/src/main/cpp/napi_init.cpp) -->
+<!-- @[print_native_declarations](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Basic-Services-Kit/print/NativePrintFile/entry/src/main/cpp/napi_init.cpp) -->
 
 ```cpp
 struct PageSizeData {
@@ -136,9 +136,9 @@ struct PrintJobStateEventData {
 
 ## 初始化与发现打印机
 
-步骤1：封装打印服务初始化和释放接口。释放时先停止发现并注销监听，回收对应线程安全函数，再释放打印服务并清理本地打印回调和文件描述符。线程安全函数的创建、传值及释放辅助实现见完整 Sample 的 [napi_init.cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/print/NativePrintFile/entry/src/main/cpp/napi_init.cpp)。
+步骤1：封装打印服务初始化和释放接口。释放时先停止发现并注销监听，回收对应线程安全函数，再释放打印服务并清理本地打印回调和文件描述符。线程安全函数的创建、传值及释放辅助实现见完整 Sample 的 [napi_init.cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Basic-Services-Kit/print/NativePrintFile/entry/src/main/cpp/napi_init.cpp)。
 
-<!-- @[print_native_lifecycle_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/print/NativePrintFile/entry/src/main/cpp/napi_init.cpp) -->
+<!-- @[print_native_lifecycle_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Basic-Services-Kit/print/NativePrintFile/entry/src/main/cpp/napi_init.cpp) -->
 
 ```cpp
 napi_value NativeInit(napi_env env, napi_callback_info)
@@ -185,7 +185,7 @@ napi_value NativeRelease(napi_env env, napi_callback_info)
 
 步骤2：将打印服务生命周期与页面生命周期绑定。页面只持有一条发现会话，添加打印机弹窗直接复用页面保存的发现结果。
 
-<!-- @[print_native_lifecycle_ets](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/print/NativePrintFile/entry/src/main/ets/pages/Index.ets) -->
+<!-- @[print_native_lifecycle_ets](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Basic-Services-Kit/print/NativePrintFile/entry/src/main/ets/pages/Index.ets) -->
 
 ```ts
   aboutToAppear(): void {
@@ -215,7 +215,7 @@ napi_value NativeRelease(napi_env env, napi_callback_info)
 
 步骤3：在Native层注册发现回调并封装开始发现、停止发现和连接打印机接口。线程安全函数采用单会话管理，停止发现时同步释放。
 
-<!-- @[print_native_discovery_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/print/NativePrintFile/entry/src/main/cpp/napi_init.cpp) -->
+<!-- @[print_native_discovery_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Basic-Services-Kit/print/NativePrintFile/entry/src/main/cpp/napi_init.cpp) -->
 
 ```cpp
 void PrinterDiscoveryCallback(Print_DiscoveryEvent event, const Print_PrinterInfo *printerInfo)
@@ -285,7 +285,7 @@ napi_value NativeConnectPrinter(napi_env env, napi_callback_info info)
 
 步骤4：ArkTS侧分别处理`DISCOVERED`、`LOST`、`CONNECTING`和`CONNECTED`事件，只有收到`CONNECTED`事件后才将打印机设为当前打印机。
 
-<!-- @[print_native_discovery_ets](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/print/NativePrintFile/entry/src/main/ets/pages/Index.ets) -->
+<!-- @[print_native_discovery_ets](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Basic-Services-Kit/print/NativePrintFile/entry/src/main/ets/pages/Index.ets) -->
 
 ```ts
   private startDiscovery(): void {
@@ -367,7 +367,7 @@ napi_value NativeConnectPrinter(napi_env env, napi_callback_info info)
 
 系统预览的打印机和打印选项在系统打印界面中选择。页面上的纸张、份数、颜色、单双面、方向、质量、边距及无边距设置仅传给后文的直接打印和状态回调打印入口。示例布局回调没有使用 `oldAttrs` / `newAttrs` 重新排版，而是复制固定 PDF；需要随打印属性改变文档内容的应用，应自行实现布局与 PDF 生成。
 
-Native层使用`dup()`持有ArkTS传入的源文件描述符；系统请求写入时，[CopyFileToPrintFd](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/print/NativePrintFile/entry/src/main/cpp/napi_init.cpp) 再复制一份描述符，从文件起始位置读取并在本次复制结束后关闭该副本。持久副本由 `ReleaseNativePrintTask` 在预览会话结束、接口启动失败或打印服务释放时回收。
+Native层使用`dup()`持有ArkTS传入的源文件描述符；系统请求写入时，[CopyFileToPrintFd](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Basic-Services-Kit/print/NativePrintFile/entry/src/main/cpp/napi_init.cpp) 再复制一份描述符，从文件起始位置读取并在本次复制结束后关闭该副本。持久副本由 `ReleaseNativePrintTask` 在预览会话结束、接口启动失败或打印服务释放时回收。
 
 `NativeStartLayoutWrite` 在复制完成后关闭本次布局回调收到的目标文件描述符，再通过 `writeCallback` 报告结果；复制失败也执行关闭，关闭失败报告文件创建失败。源文件副本和布局目标文件描述符分别释放，避免重复布局时积累文件句柄。
 
@@ -389,7 +389,7 @@ Native层使用`dup()`持有ArkTS传入的源文件描述符；系统请求写�
 
 步骤1：在Native层实现文件写入回调、任务状态回调和NAPI接口。
 
-<!-- @[print_native_preview_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/print/NativePrintFile/entry/src/main/cpp/napi_init.cpp) -->
+<!-- @[print_native_preview_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Basic-Services-Kit/print/NativePrintFile/entry/src/main/cpp/napi_init.cpp) -->
 
 ```cpp
 void NativeStartLayoutWrite(const char *jobId, uint32_t fd, const Print_PrintAttributes *,
@@ -459,7 +459,7 @@ napi_value NativeStartPrintByNative(napi_env env, napi_callback_info info)
 
 步骤2：ArkTS侧先检查所选文件为PDF，再临时打开文件。Native接口返回后立即关闭ArkTS持有的文件描述符，后续写入由Native层持有的副本完成。返回0表示本次接口调用成功；后续文件写入和预览状态通过回调分别观察。
 
-<!-- @[print_native_preview_ets](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/print/NativePrintFile/entry/src/main/ets/pages/Index.ets) -->
+<!-- @[print_native_preview_ets](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Basic-Services-Kit/print/NativePrintFile/entry/src/main/ets/pages/Index.ets) -->
 
 ```ts
   private async startSystemPreviewPrint(): Promise<void> {
@@ -502,7 +502,7 @@ napi_value NativeStartPrintByNative(napi_env env, napi_callback_info info)
 
 步骤1：使用 `PrintJobStorage` 持有作业中的字符串和文件描述符数组，再由 `BuildPrintJob` 校验并映射 ArkTS 的四组参数。
 
-<!-- @[print_native_job_storage_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/print/NativePrintFile/entry/src/main/cpp/napi_init.cpp) -->
+<!-- @[print_native_job_storage_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Basic-Services-Kit/print/NativePrintFile/entry/src/main/cpp/napi_init.cpp) -->
 
 ```cpp
 struct PrintJobStorage {
@@ -517,7 +517,7 @@ struct PrintJobStorage {
 };
 ```
 
-<!-- @[print_native_build_job_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/print/NativePrintFile/entry/src/main/cpp/napi_init.cpp) -->
+<!-- @[print_native_build_job_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Basic-Services-Kit/print/NativePrintFile/entry/src/main/cpp/napi_init.cpp) -->
 
 ```cpp
 bool BuildPrintJob(napi_env env, napi_value printJobValue, napi_value pageSizeValue, napi_value marginValue,
@@ -574,11 +574,11 @@ bool BuildPrintJob(napi_env env, napi_value printJobValue, napi_value pageSizeVa
 }
 ```
 
-`Print_PrintJob` 中的字符串指针指向 `PrintJobStorage` 的字符串成员，`fdList` 指向其数组内存。绑定这些指针后，在 C API 返回前保持 `storage` 存活且不修改相应字符串或数组，避免地址失效。`storage.fdList` 仅保存描述符数值，不负责关闭文件；文件由 ArkTS 调用方持有并在接口返回后的 `finally` 中关闭。参数转换辅助函数及 MIME 类型映射见完整 Sample 的 [napi_init.cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/print/NativePrintFile/entry/src/main/cpp/napi_init.cpp)。
+`Print_PrintJob` 中的字符串指针指向 `PrintJobStorage` 的字符串成员，`fdList` 指向其数组内存。绑定这些指针后，在 C API 返回前保持 `storage` 存活且不修改相应字符串或数组，避免地址失效。`storage.fdList` 仅保存描述符数值，不负责关闭文件；文件由 ArkTS 调用方持有并在接口返回后的 `finally` 中关闭。参数转换辅助函数及 MIME 类型映射见完整 Sample 的 [napi_init.cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Basic-Services-Kit/print/NativePrintFile/entry/src/main/cpp/napi_init.cpp)。
 
 步骤2：在Native层构造打印任务并下发。
 
-<!-- @[print_native_start_job_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/print/NativePrintFile/entry/src/main/cpp/napi_init.cpp) -->
+<!-- @[print_native_start_job_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Basic-Services-Kit/print/NativePrintFile/entry/src/main/cpp/napi_init.cpp) -->
 
 ```cpp
 napi_value NativeStartPrintJob(napi_env env, napi_callback_info info)
@@ -595,7 +595,7 @@ napi_value NativeStartPrintJob(napi_env env, napi_callback_info info)
 }
 ```
 
-步骤3：ArkTS侧使用 `createPrintRequest` 将页面设置组合成请求。所用 [PrintModels.ets](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/print/NativePrintFile/entry/src/main/ets/print/model/PrintModels.ets) 实现了 `.d.ts` 中的类型，Native层从下列四组字段中读取对应数据。
+步骤3：ArkTS侧使用 `createPrintRequest` 将页面设置组合成请求。所用 [PrintModels.ets](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Basic-Services-Kit/print/NativePrintFile/entry/src/main/ets/print/model/PrintModels.ets) 实现了 `.d.ts` 中的类型，Native层从下列四组字段中读取对应数据。
 
 | 请求字段 | 来源及 Native 用途 |
 | --- | --- |
@@ -604,7 +604,7 @@ napi_value NativeStartPrintJob(napi_env env, napi_callback_info info)
 | `margin` | 页面四边边距，经 `parseMargin` 转为非负整数后填写 `printMargin` |
 | `option` | 所选文件格式、质量、无边距等；模型补齐作业名及其他字段 |
 
-<!-- @[print_native_request_ets](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/print/NativePrintFile/entry/src/main/ets/pages/Index.ets) -->
+<!-- @[print_native_request_ets](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Basic-Services-Kit/print/NativePrintFile/entry/src/main/ets/pages/Index.ets) -->
 
 ```ts
   private createPrintRequest(fd: number): PrintRequest {
@@ -620,7 +620,7 @@ napi_value NativeStartPrintJob(napi_env env, napi_callback_info info)
 
 步骤4：检查是否已选择打印机，在调用期间临时打开文件，并在`finally`中关闭文件描述符。
 
-<!-- @[print_native_start_job_ets](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/print/NativePrintFile/entry/src/main/ets/pages/Index.ets) -->
+<!-- @[print_native_start_job_ets](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Basic-Services-Kit/print/NativePrintFile/entry/src/main/ets/pages/Index.ets) -->
 
 ```ts
   private async startDirectPrint(): Promise<void> {
@@ -652,7 +652,7 @@ napi_value NativeStartPrintJob(napi_env env, napi_callback_info info)
   }
 ```
 
-完整Sample还提供`OH_Print_QueryPrinterList()`、`OH_Print_QueryPrinterInfo()`、`OH_Print_QueryPrinterProperties()`、`OH_Print_UpdatePrinterProperties()`、`OH_Print_RestorePrinterProperties()`和`OH_Print_LaunchPrinterManager()`的操作入口。属性的 Key 和 Value 应使用目标打印机及其 Print Extension 支持的值；界面展示接口返回码和查询结果，操作说明见 [Sample README](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/print/NativePrintFile/README.md)。
+完整Sample还提供`OH_Print_QueryPrinterList()`、`OH_Print_QueryPrinterInfo()`、`OH_Print_QueryPrinterProperties()`、`OH_Print_UpdatePrinterProperties()`、`OH_Print_RestorePrinterProperties()`和`OH_Print_LaunchPrinterManager()`的操作入口。属性的 Key 和 Value 应使用目标打印机及其 Print Extension 支持的值；界面展示接口返回码和查询结果，操作说明见 [Sample README](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Basic-Services-Kit/print/NativePrintFile/README.md)。
 
 `nativeQueryPrinterProperties` 返回 `PrinterPropertiesResult`：`properties` 始终为数组，无效参数或查询失败时为空数组。调用方应先根据 `code` 判断是否成功；空数组本身不代表查询成功。详情查询的 `printerInfo` 则是可选字段，应遵循 `.d.ts` 中各自的返回结构。
 
@@ -671,7 +671,7 @@ napi_value NativeStartPrintJob(napi_env env, napi_callback_info info)
 
 步骤1：在Native层创建线程安全函数，调用带状态回调的打印接口，并在终态释放回调资源。
 
-<!-- @[print_native_job_state_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/print/NativePrintFile/entry/src/main/cpp/napi_init.cpp) -->
+<!-- @[print_native_job_state_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Basic-Services-Kit/print/NativePrintFile/entry/src/main/cpp/napi_init.cpp) -->
 
 ```cpp
 void PrintJobStateChanged(const char *jobId, OH_Print_JobState state)
@@ -719,7 +719,7 @@ napi_value NativeStartPrintWithJobStateCallback(napi_env env, napi_callback_info
 
 步骤2：ArkTS侧复用直接打印的参数构造过程，并在回调中处理任务ID和状态。
 
-<!-- @[print_native_job_state_ets](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/print/NativePrintFile/entry/src/main/ets/pages/Index.ets) -->
+<!-- @[print_native_job_state_ets](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Basic-Services-Kit/print/NativePrintFile/entry/src/main/ets/pages/Index.ets) -->
 
 ```ts
   private async startPrintWithStateCallback(): Promise<void> {
@@ -758,7 +758,7 @@ napi_value NativeStartPrintWithJobStateCallback(napi_env env, napi_callback_info
 
 在模块初始化函数中导出打印服务生命周期、监听、发现、连接、查询、属性操作和四个打印入口。四个打印入口中，`nativeStartPrintJobWithDefaultSettings`不对应独立的C API，而是通过`OH_Print_QueryPrinterList()`和`OH_Print_QueryPrinterInfo()`查询打印机默认打印属性，据此构造`Print_PrintJob`并复用`OH_Print_StartPrintJob()`下发任务。
 
-<!-- @[print_native_napi_exports](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/print/NativePrintFile/entry/src/main/cpp/napi_init.cpp) -->
+<!-- @[print_native_napi_exports](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Basic-Services-Kit/print/NativePrintFile/entry/src/main/cpp/napi_init.cpp) -->
 
 ```cpp
     napi_property_descriptor properties[] = {

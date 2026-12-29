@@ -113,7 +113,7 @@ DRM Kit提供MediaKeySystem实现DRM证书管理、DRM许可证管理功能，�
    await mediaKeySystem.processKeySystemResponse(provisionResponse);
    ```
 
-9. 调用[createMediaKeySession()](../../reference/apis-drm-kit/arkts-apis-drm-MediaKeySystem.md#createmediakeysession)，创建MediaKeySession实例。
+9. 调用[createMediaKeySession()](../../reference/apis-drm-kit/arkts-apis-drm-MediaKeySystem.md#createmediakeysession-1)，创建MediaKeySession实例。
 
    创建该DRM解决方案默认内容保护级别的MediaKeySession实例。
 

@@ -4,7 +4,7 @@
 <!--Owner: @hobbycao-->
 <!--Designer: @gsxiaowen-->
 <!--Tester: @hanjiawei-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=d87b1aca1fe0f3ca5e5d103ab386c792109de81e translatedAt=2026-09-03T11:55:28.141Z pushedAt=2026-09-05T10:47:30.721Z -->
 
 Defines the interface object that represents the parameters required for initiating mission continuation. For details about mission continuation, see [continueMission API](js-apis-distributedMissionManager-sys.md#distributedmissionmanagercontinuemission).

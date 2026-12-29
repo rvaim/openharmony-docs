@@ -149,7 +149,7 @@ try {
       // 解析secret。
       let secret: Uint8Array = res[i].get(asset.Tag.SECRET) as Uint8Array;
       // 将Uint8Array转换为string类型。
-      let secretStr: string = arrayToString(secret);
+      let secretStr: string = arrayToString(secret); // 密文变量不在示例代码中使用，实际情况中请根据业务需求使用。
     }
     // ...
   }).catch((err: BusinessError) => {

@@ -264,7 +264,7 @@ struct Index {
 
 ![observedv2-sync-4](./figures/observedv2-sync-4.gif)
 
-- \@Trace装饰内置类型时，可以观测各自API导致的变化：
+- \@Trace装饰内置类型（Array、Map、Set、Date）时，可以观测各自API导致的变化：
 
   | 类型  | 可观测变化的API                                              |
   | ----- | ------------------------------------------------------------ |

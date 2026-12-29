@@ -268,3 +268,5 @@ struct Extension {
    ![zh-cn_image_0000001502261065](figures/Scenario-Example.jpg)
 
 2. 点击terminateSelfWithResult按钮，提供方内容消失，页面显示onTerminated信息。
+
+   ![zh-cn_image_0000001502261066](figures/embedded-Example1.jpg)

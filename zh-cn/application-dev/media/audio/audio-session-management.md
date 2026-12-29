@@ -11,7 +11,7 @@ status: active
 <!--Owner: @LauJianghu-->
 <!--Designer: @hao-liangfei-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 对于涉及多个音频流并发的场景，系统已预设了默认的[音频焦点策略](audio-playback-concurrency.md#音频焦点策略)，该策略将对所有音频流（包括播放和录制）实施统一的焦点管理。
 
@@ -43,7 +43,7 @@ status: active
 
 ## 获取音频会话管理器
 
-在使用AudioSessionManager的API前，需要先通过[getSessionManager](../../reference/apis-audio-kit/arkts-apis-audio-AudioManager.md#getsessionmanager12)获取一个单例AudioSessionManager对象。
+在使用AudioSessionManager的API前，需要先通过[getSessionManager()](../../reference/apis-audio-kit/arkts-apis-audio-AudioManager.md#getsessionmanager12)获取一个单例AudioSessionManager对象。
 
 使用OHAudio开发请参考：[获取音频会话管理器](using-ohaudio-for-session.md#获取音频会话管理器)。
 
@@ -118,7 +118,7 @@ AudioSession激活成功后，应用新起的音频流将会按照修改后的�
 
 1. 指定音频会话策略（AudioSessionStrategy）并激活音频会话。
 
-   应用可以通过[activateAudioSession](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#activateaudiosession12)接口激活当前应用的音频会话。
+   应用可以通过[activateAudioSession()](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#activateaudiosession12)接口激活当前应用的音频会话。
 
    应用在激活AudioSession时，需指定[音频会话策略](#音频会话策略)。策略中包含参数concurrencyMode，其类型为[AudioConcurrencyMode](../../reference/apis-audio-kit/arkts-apis-audio-e.md#audioconcurrencymode12)，用于声明音频并发策略。
 
@@ -146,7 +146,7 @@ AudioSession激活成功后，应用新起的音频流将会按照修改后的�
 
 2. 查询音频会话是否已激活（可选）。
 
-   应用可以通过[isAudioSessionActivated](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#isaudiosessionactivated12)接口检查当前应用的音频会话是否已激活。
+   应用可以通过[isAudioSessionActivated()](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#isaudiosessionactivated12)接口检查当前应用的音频会话是否已激活。
 
    <!-- @[is_audio_session_activated](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioSessionSampleJS/entry/src/main/ets/pages/Index.ets) -->
    
@@ -180,7 +180,7 @@ AudioSession激活成功后，应用新起的音频流将会按照修改后的�
 
 4. 停用音频会话。
 
-   应用可以通过[deactivateAudioSession](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#deactivateaudiosession12)接口停用当前应用的音频会话。
+   应用可以通过[deactivateAudioSession()](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#deactivateaudiosession12)接口停用当前应用的音频会话。
 
    > **说明：**
    >
@@ -283,7 +283,7 @@ let audioSessionManager: audio.AudioSessionManager = audioManager.getSessionMana
 
 ### 音频会话场景
 
-音频会话统一持有焦点时，系统提供如下几种音频会话场景。激活AudioSession前需要先通过[setAudioSessionScene](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setaudiosessionscene20)设置对应的音频会话场景，后续激活时系统会根据应用选择的音频会话场景申请对应的音频焦点。
+音频会话统一持有焦点时，系统提供如下几种音频会话场景。激活AudioSession前需要先通过[setAudioSessionScene()](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setaudiosessionscene20)设置对应的音频会话场景，后续激活时系统会根据应用选择的音频会话场景申请对应的音频焦点。
 
 | 名称                   | 值 | 匹配的StreamUsage | 说明 | 适用的场景      |
 | :--------------------- |:--|:---------------|:--------|:----------|
@@ -309,15 +309,15 @@ AudioSession申请的焦点和AudioRenderer申请的焦点是同等地位。
 > 如果应用同时注册了AudioRenderer的焦点事件监听，需要注意以下两点：
 > - 应用会收到AudioSession焦点状态变化和AudioRenderer焦点变化的回调（[InterruptEvent](../../reference/apis-audio-kit/arkts-apis-audio-i.md#interruptevent9)），根据需要处理这些回调即可。
 > - 当AudioSession的焦点由暂停转为恢复时，系统仅向AudioSession发送焦点恢复事件，不会同步向AudioRenderer发送该事件。此时应用如需恢复播放，必须按以下顺序操作：
->    1. 调用[setAudioSessionScene](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setaudiosessionscene20)设置对应的音频会话场景。
->    2. 调用[activateAudioSession](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#activateaudiosession12)激活AudioSession。
->    3. 调用[start](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#start8)恢复播放。
+>    1. 调用[setAudioSessionScene()](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setaudiosessionscene20)设置对应的音频会话场景。
+>    2. 调用[activateAudioSession()](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#activateaudiosession12)激活AudioSession。
+>    3. 调用[start()](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#start8)恢复播放。
 
 ### 开发步骤
 
 1. 指定音频会话场景（AudioSessionScene）和策略（AudioSessionStrategy）并激活音频会话。
 
-   应用通过AudioSession申请焦点。首先要调用接口[setAudioSessionScene](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setaudiosessionscene20)设置场景参数，然后调用[activateAudioSession](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#activateaudiosession12)接口激活AudioSession。激活AudioSession时系统会根据应用选择的音频会话场景申请对应的音频焦点。
+   应用通过AudioSession申请焦点。首先要调用接口[setAudioSessionScene()](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setaudiosessionscene20)设置场景参数，然后调用[activateAudioSession()](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#activateaudiosession12)接口激活AudioSession。激活AudioSession时系统会根据应用选择的音频会话场景申请对应的音频焦点。
 
    > **说明：**
    >
@@ -352,7 +352,7 @@ AudioSession申请的焦点和AudioRenderer申请的焦点是同等地位。
 
 2. 查询音频会话是否已激活（可选）。
 
-   应用可以通过[isAudioSessionActivated](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#isaudiosessionactivated12)接口检查当前应用的音频会话是否已激活。
+   应用可以通过[isAudioSessionActivated()](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#isaudiosessionactivated12)接口检查当前应用的音频会话是否已激活。
 
    <!-- @[is_audio_session_activated](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioSessionSampleJS/entry/src/main/ets/pages/Index.ets) -->
    
@@ -421,7 +421,7 @@ AudioSession申请的焦点和AudioRenderer申请的焦点是同等地位。
 
 4. 停用音频会话。
 
-   应用可以通过[deactivateAudioSession](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#deactivateaudiosession12)接口停用当前应用的音频会话。
+   应用可以通过[deactivateAudioSession()](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#deactivateaudiosession12)接口停用当前应用的音频会话。
 
    > **说明：**
    >
@@ -544,9 +544,9 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 ## 设置会话级录音流静音提示
 
-从API version 24开始，当应用已在业务侧将当前音频会话内的录音流静音时，可以调用[setCapturerMuteHint](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setcapturermutehint24)接口将该状态上报给系统音频模块，系统音频模块会基于上报的状态调整策略以降低功耗。注意，此功能当前仅在部分PC/2in1设备上生效。该接口不会实际触发静音，也不会对录音数据做静音处理。它只是告知系统音频模块，应用已将当前音频会话内的录音流静音。应用仍需自行处理录音数据，例如不发送采集数据或发送静音数据。
+从API version 24开始，当应用已在业务侧将当前音频会话内的录音流静音时，可以调用[setCapturerMuteHint()](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setcapturermutehint24)接口将该状态上报给系统音频模块，系统音频模块会基于上报的状态调整策略以降低功耗。注意，此功能当前仅在部分PC/2in1设备上生效。该接口不会实际触发静音，也不会对录音数据做静音处理。它只是告知系统音频模块，应用已将当前音频会话内的录音流静音。应用仍需自行处理录音数据，例如不发送采集数据或发送静音数据。
 
-该接口仅允许在当前音频会话存在运行中的录音流时调用，否则会返回错误码`6800103`。若某条录音流同时调用了流级静音提示接口[AudioCapturer.setMuteHint](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#setmutehint24)和会话级静音提示接口，流级设置优先级更高，以流级设置值为准。因此，当应用内多条录音流的静音状态一致时，可以使用会话级接口统一上报；当不同录音流静音状态不一致时，建议对具体录音流使用流级接口。若为了调用会话级接口而创建Mic音频源录音流，需要申请麦克风权限`ohos.permission.MICROPHONE`。当前未提供系统查询接口，如需在界面展示静音提示状态，应用需要自行维护最近一次设置成功的状态。以下示例中，`muteHint`为`true`表示上报静音提示，`false`表示解除静音提示。
+该接口仅允许在当前音频会话存在运行中的录音流时调用，否则会返回错误码`6800103`。若某条录音流同时调用了流级静音提示接口[AudioCapturer.setMuteHint()](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#setmutehint24)和会话级静音提示接口，流级设置优先级更高，以流级设置值为准。因此，当应用内多条录音流的静音状态一致时，可以使用会话级接口统一上报；当不同录音流静音状态不一致时，建议对具体录音流使用流级接口。若为了调用会话级接口而创建Mic音频源录音流，需要申请麦克风权限`ohos.permission.MICROPHONE`。当前未提供系统查询接口，如需在界面展示静音提示状态，应用需要自行维护最近一次设置成功的状态。以下示例中，`muteHint`为`true`表示上报静音提示，`false`表示解除静音提示。
 
 <!-- @[set_capturer_mute_hint](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioSessionSampleJS/entry/src/main/ets/pages/Index.ets) -->
 
@@ -568,7 +568,7 @@ try {
 
 启用静音建议通知后，本应用播放音频的同时，其他应用播放了不可与本应用并发播放的音频，本应用会收到静音建议通知，此时本应用可以选择不做处理，让本应用和其他应用进行并发播放；也可以选择将自身静音播放，让其他应用单独播放音频。
 
-启用混音播放下静音建议通知，需要先调用接口[setAudioSessionScene](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setaudiosessionscene20)设置场景参数，并调用[enableMuteSuggestionWhenMixWithOthers](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#enablemutesuggestionwhenmixwithothers23)开启静音建议通知功能，同时订阅音频会话状态更改事件[AudioSessionStateChangedEvent](../../reference/apis-audio-kit/arkts-apis-audio-i.md#audiosessionstatechangedevent20)，最后调用[activateAudioSession](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#activateaudiosession12)接口激活AudioSession。启用静音建议通知的前提是[AudioConcurrencyMode](../../reference/apis-audio-kit/arkts-apis-audio-e.md#audioconcurrencymode12)模式必须为CONCURRENCY_MIX_WITH_OTHERS。
+启用混音播放下静音建议通知，需要先调用接口[setAudioSessionScene()](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setaudiosessionscene20)设置场景参数，并调用[enableMuteSuggestionWhenMixWithOthers()](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#enablemutesuggestionwhenmixwithothers23)开启静音建议通知功能，同时订阅音频会话状态更改事件[AudioSessionStateChangedEvent](../../reference/apis-audio-kit/arkts-apis-audio-i.md#audiosessionstatechangedevent20)，最后调用[activateAudioSession()](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#activateaudiosession12)接口激活AudioSession。启用静音建议通知的前提是[AudioConcurrencyMode](../../reference/apis-audio-kit/arkts-apis-audio-e.md#audioconcurrencymode12)模式必须为CONCURRENCY_MIX_WITH_OTHERS。
 
 <!-- @[enable_mute_suggestion](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioSessionSampleJS/entry/src/main/ets/pages/Index.ets) -->
 
@@ -600,7 +600,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 ## 设置音频会话行为
 
-从API version 24开始，应用可以通过[setAudioSessionBehavior](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setaudiosessionbehavior24)接口设置音频会话行为参数，在特定场景下获得更优的音频焦点体验。
+从API version 24开始，应用可以通过[setAudioSessionBehavior()](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setaudiosessionbehavior24)接口设置音频会话行为参数，在特定场景下获得更优的音频焦点体验。
 
 | 枚举值 | API版本 | 推荐使用场景 |
 | -------- | -------- | -------- |
@@ -614,10 +614,10 @@ import { BusinessError } from '@kit.BasicServicesKit';
 > **注意：**
 >
 > - PAUSE_WHEN_INTERRUPTED不能与MUTE_WHEN_INTERRUPTED共存，若同时设置，仅PAUSE_WHEN_INTERRUPTED生效。
-> - 调用[setAudioSessionBehavior](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setaudiosessionbehavior24)接口配置该行为时，必须同步调用[setAudioSessionScene](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setaudiosessionscene20)接口，否则配置将无法生效。
-> - 当音频会话在激活状态时调用[setAudioSessionBehavior](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setaudiosessionbehavior24)接口后，必须重新调用接口[activateAudioSession](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#activateaudiosession12)使其生效。
+> - 调用[setAudioSessionBehavior()](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setaudiosessionbehavior24)接口配置该行为时，必须同步调用[setAudioSessionScene()](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setaudiosessionscene20)接口，否则配置将无法生效。
+> - 当音频会话在激活状态时调用[setAudioSessionBehavior()](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setaudiosessionbehavior24)接口后，必须重新调用接口[activateAudioSession()](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#activateaudiosession12)使其生效。
 
-如果本应用未使用音频会话管理，也可以针对单条音频流设置独立的音频会话行为。对于播放流，详情请参考[setIndependentAudioSessionStrategy](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#setindependentaudiosessionstrategy24)。对于录音流，详情请参考[setIndependentAudioSessionStrategy](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#setindependentaudiosessionstrategy24)。
+如果本应用未使用音频会话管理，也可以针对单条音频流设置独立的音频会话行为。对于播放流，详情请参考[setIndependentAudioSessionStrategy()](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#setindependentaudiosessionstrategy24)。对于录音流，详情请参考[setIndependentAudioSessionStrategy()](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#setindependentaudiosessionstrategy24)。
 
 <!-- @[set_session_behavior](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioSessionSampleJS/entry/src/main/ets/pages/Index.ets) -->
 
@@ -645,4 +645,68 @@ import { BusinessError } from '@kit.BasicServicesKit';
   }).catch((err: BusinessError) => {
     console.error(`Failed to activate audio session. Code: ${err.code}, message: ${err.message}`);
   });
+```
+
+## 设置音频淡入淡出效果
+
+从API版本26.1.0开始，系统在音频焦点被打断及恢复播放的场景下，默认提供音频淡入淡出效果，使音量平滑过渡，避免音量突变带来的听感不适。应用可以根据业务需求，关闭系统的淡入淡出效果。
+
+音频淡入淡出效果包含以下两种：
+
+- **淡入效果（Fade In）**：当本应用作为被打断方，音频流因焦点被抢占而暂停、焦点恢复后继续播放时，音量从0渐变至目标音量。该效果由被打断方自身控制。
+
+- **淡出效果（Fade Out）**：当本应用作为打断方打断其他应用音频时，被打断方的音量从当前值渐变至0，然后再暂停或停止音频流。该效果由打断方控制，即使被打断方自身未禁用淡出效果，打断方禁用后被打断方也不会产生淡出效果。
+
+系统提供会话级和流级两种设置方式：
+
+| 设置方式 | 接口 | 作用范围 | 调用时机 |
+| -------- | -------- | -------- | -------- |
+| 会话级淡入 | [setSystemFadeInEnabled()](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setsystemfadeinenabled) | 本应用作为被打断方时，控制本应用自身的淡入效果 | 激活AudioSession之前 |
+| 会话级淡出 | [setSystemFadeOutEnabled()](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setsystemfadeoutenabled) | 本应用作为打断方时，控制被打断方的淡出效果 | 激活AudioSession之前 |
+| 流级淡入 | [setSystemFadeInEnabled()](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#setsystemfadeinenabled) | 单条音频流作为被打断方时的淡入效果 | 调用start之前 |
+| 流级淡出 | [setSystemFadeOutEnabled()](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#setsystemfadeoutenabled) | 单条音频流作为打断方时，控制被打断方的淡出效果 | 调用start之前 |
+
+**典型场景：**
+
+- VoIP通话应用在来电时需要立即接管音频，不希望被中断的音乐有渐弱的过渡效果。此时通话应用可调用[setSystemFadeOutEnabled()](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setsystemfadeoutenabled)禁用被打断方的淡出效果，使被打断方的音频立即停止。
+
+- 音乐播放应用在被中断后恢复播放时，希望直接以目标音量继续播放，不希望音量从0渐变恢复。此时音乐应用可调用[setSystemFadeInEnabled()](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setsystemfadeinenabled)禁用自身的淡入效果。
+
+> **注意：**
+>
+> - 淡入淡出效果默认为启用状态（true）。应用进程重启后，状态重置为默认值。
+> - 流级设置优先级高于会话级设置。如果同时调用了流级和会话级接口，以流级设置值为准。
+> - 如果应用已调用[AudioRenderer.setVolumeWithRamp()](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#setvolumewithramp11)，则无论淡入淡出设置为何值，系统淡入淡出效果均自动禁用。
+> - 是否支持淡入淡出特性由系统决定。对于系统不支持的场景，即使将enabled设为true也无法启用该特性。
+
+<!-- @[set_system_fade](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioSessionSampleJS/entry/src/main/ets/pages/Index.ets) -->
+
+``` TypeScript
+import { audio } from '@kit.AudioKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+// ...
+
+  // 会话级设置：必须在激活AudioSession之前调用。
+  // 禁用本应用作为被打断方恢复播放时的淡入效果。
+  audioSessionManager.setSystemFadeInEnabled(false);
+  // 禁用本应用作为打断方时被打断方的淡出效果。
+  audioSessionManager.setSystemFadeOutEnabled(false);
+
+  // 设置音频会话策略并激活AudioSession。
+  let strategy: audio.AudioSessionStrategy = {
+    concurrencyMode: audio.AudioConcurrencyMode.CONCURRENCY_PAUSE_OTHERS
+  };
+  audioSessionManager.activateAudioSession(strategy).then(() => {
+    console.info('Succeeded in activating audio session.');
+  }).catch((err: BusinessError) => {
+    console.error(`Failed to activate audio session. Code: ${err.code}, message: ${err.message}`);
+  });
+
+  // 流级设置：必须在调用start之前调用。
+  // ...
+    // 禁用本音频流作为被打断方恢复播放时的淡入效果。
+    audioRenderer.setSystemFadeInEnabled(false);
+    // 禁用本音频流作为打断方时被打断方的淡出效果。
+    audioRenderer.setSystemFadeOutEnabled(false);
+    // ...
 ```

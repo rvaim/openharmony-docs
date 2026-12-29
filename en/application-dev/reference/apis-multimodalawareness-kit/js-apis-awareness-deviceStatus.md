@@ -4,7 +4,7 @@
 <!--Owner: @dilligencer-->
 <!--Designer: @saga2025-->
 <!--Tester: @judan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=609b93af78bb4044c48524ed67f55f94adaac019 translatedAt=2026-09-14T01:54:38.538Z pushedAt=2026-09-14T10:03:33.573Z -->
 
 This module provides the capability of sensing the device status. It senses the physical status of the device in real time through sensors, helping you adjust application behavior based on the physical status of the device.

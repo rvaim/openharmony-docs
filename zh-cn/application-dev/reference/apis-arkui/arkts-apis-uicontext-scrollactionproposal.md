@@ -6,7 +6,7 @@
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
 
-智慧手势滚动动作处理，默认方向为向前滚动，包括向右和向下。继承自[TargetedGestureProposal](arkts-apis-uicontext-targetedgestureproposal.md)。当通过[registerMonitor](./arkts-apis-uicontext-smartgesturecontroller.md#registermonitor)接口动态自定义智慧手势行为时，设置返回值[Class (GestureHandlingResolution)](./arkts-apis-uicontext-gesturehandlingresolution.md)的selectedProposal为该类型对象，会触发目标组件的滚动操作。
+智慧手势滚动动作处理，默认方向为向前滚动，包括向右和向下。继承自[TargetedGestureProposal](arkts-apis-uicontext-targetedgestureproposal.md)。当通过[registerMonitor()](./arkts-apis-uicontext-smartgesturecontroller.md#registermonitor)接口动态自定义智慧手势行为时，设置返回值[Class (GestureHandlingResolution)](./arkts-apis-uicontext-gesturehandlingresolution.md)的selectedProposal为该类型对象，会触发目标组件的滚动操作。
 
 **起始版本：** 26.0.0
 
@@ -43,7 +43,7 @@ constructor(node: FrameNode, distance: number)
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| distance | number | 否 | 是 | 智慧手势滚动距离。<br>取值范围：[0, +∞)，小于0时按0处理。<br>单位为vp。 |
+| distance | number | 否 | 是 | 智慧手势滚动距离。<br>取值范围：[0, +∞)，小于0时按0处理。<br>单位为vp。<br>默认值：0。 |
 
 **示例：**
 

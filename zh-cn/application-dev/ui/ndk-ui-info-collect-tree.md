@@ -82,7 +82,7 @@
 
 > **说明：**
 >
-> 被省略的节点只代表能确定被遮挡的部分。需要判断用户实际看到的内容时，应结合全量树和业务状态；需要完整结构时关闭遮挡过滤并使用全量树。开启遮挡过滤会增加计算量，界面越复杂越明显，建议只在需要缩减结果体积时开启。
+> 遮挡过滤默认关闭，启用后仅省略能确定被完全遮挡的节点。需要判断用户实际看到的内容时，应结合全量树和业务状态。需要完整结构时，请使用全量树。遮挡判断需要额外计算节点间的覆盖区域，建议在目标页面上比较启用前后的采集耗时和结果大小。
 
 - 配置遮挡过滤。
 
@@ -206,7 +206,7 @@ ArkUI上下文实例对象指针（[ArkUI_ContextHandle](../reference/apis-arkui
 <!-- @[ui_tree_create_request](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection/entry/src/main/cpp/napi_init.cpp) -->
 
 ```C++
-// 遮挡过滤及其不透明度阈值只支持可见树请求：对全量树调用会返回
+// 对全量树请求启用遮挡过滤或设置不透明度阈值会返回
 // ARKUI_ERROR_CODE_ATTRIBUTE_OR_EVENT_NOT_SUPPORTED，因此两项配置都放在可见树分支内。
 bool ApplyOcclusion(napi_env env, OH_ArkUI_NativeModule_UIAgentTreeRequest* request,
     bool visible, bool occluded, double threshold)

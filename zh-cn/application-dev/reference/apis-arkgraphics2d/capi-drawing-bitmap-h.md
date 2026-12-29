@@ -222,7 +222,7 @@ OH_Drawing_ErrorCode OH_Drawing_BitmapGetRowBytes(OH_Drawing_Bitmap* bitmap, uin
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_Drawing_ErrorCode](capi-drawing-error-code-h.md#oh_drawing_errorcode) | 函数返回执行错误码。<br>返回OH_DRAWING_SUCCESS，表示执行成功。<br>返回OH_DRAWING_ERROR_INCORRECT_PARAMETER，表示参数bitmap或bytes为NULL。 |
+| [OH_Drawing_ErrorCode](capi-drawing-error-code-h.md#oh_drawing_errorcode) | 当操作成功时，返回OH_DRAWING_SUCCESS。<br>当参数bitmap或bytes为NULL时，返回OH_DRAWING_ERROR_INCORRECT_PARAMETER。 |
 
 ### OH_Drawing_BitmapGetColorFormat()
 
@@ -350,8 +350,8 @@ bool OH_Drawing_BitmapReadPixels(OH_Drawing_Bitmap* bitmap, const OH_Drawing_Ima
 | const [OH_Drawing_Image_Info](capi-drawing-oh-drawing-image-info.md)* dstInfo | 指向目标图片信息对象[OH_Drawing_Image_Info](capi-drawing-oh-drawing-image-info.md)的指针，用于指定目标像素的格式信息及读取区域的宽高。 |
 | void* dstPixels | 指向目标像素存储区域的内存首地址，内存由开发者申请，需保证缓冲区大小足够且有效。所需最小缓冲区大小为dstRowBytes × dstInfo中height的值。 |
 | size_t dstRowBytes | 目标像素数据每行的字节数，应大于或等于图片信息对象中的最小每行字节数（由目标区域的宽度和颜色类型决定）。 |
-| int32_t srcX | 源位图中读取像素数据的起始x轴坐标，单位为物理像素px，取值范围<源位图宽度。 |
-| int32_t srcY | 源位图中读取像素数据的起始y轴坐标，单位为物理像素px，取值范围为<源位图高度。 |
+| int32_t srcX | 源位图中读取像素数据的起始x轴坐标，单位为物理像素px，取值<源位图宽度。 |
+| int32_t srcY | 源位图中读取像素数据的起始y轴坐标，单位为物理像素px，取值<源位图高度。 |
 
 **返回：**
 

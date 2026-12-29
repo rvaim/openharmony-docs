@@ -14,55 +14,55 @@ ArkUI开发框架在NDK接口中主要提供点击手势、滑动手势、快滑
 
 
 1. 创建一个Column节点，用于绑定手势。
-    <!-- @[create_column](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkAddInteractionEvent/entry/src/main/cpp/Function.h) -->
-    
-    ``` C
-    // 创建Column节点
-    auto column = nodeAPI->createNode(ARKUI_NODE_COLUMN);
-    // 设置背景色
-    ArkUI_NumberValue value[] = {{.u32 = 0xff112233}};
-    ArkUI_AttributeItem item = {value, 1};
-    nodeAPI->setAttribute(column, NODE_BACKGROUND_COLOR, &item);
-    // 设置宽度
-    ArkUI_NumberValue widthValue[] = {{400}};
-    ArkUI_AttributeItem width = {widthValue, 1};
-    nodeAPI->setAttribute(column, NODE_WIDTH, &width);
-    // 设置高度
-    ArkUI_NumberValue heightValue[] = {{400}};
-    ArkUI_AttributeItem height = {heightValue, 1};
-    nodeAPI->setAttribute(column, NODE_HEIGHT, &height);
-    ```
+   <!-- @[create_column](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkAddInteractionEvent/entry/src/main/cpp/Function.h) -->
+   
+   ``` C
+   // 创建Column节点
+   auto column = nodeAPI->createNode(ARKUI_NODE_COLUMN);
+   // 设置背景色
+   ArkUI_NumberValue value[] = {{.u32 = 0xff112233}};
+   ArkUI_AttributeItem item = {value, 1};
+   nodeAPI->setAttribute(column, NODE_BACKGROUND_COLOR, &item);
+   // 设置宽度
+   ArkUI_NumberValue widthValue[] = {{400}};
+   ArkUI_AttributeItem width = {widthValue, 1};
+   nodeAPI->setAttribute(column, NODE_WIDTH, &width);
+   // 设置高度
+   ArkUI_NumberValue heightValue[] = {{400}};
+   ArkUI_AttributeItem height = {heightValue, 1};
+   nodeAPI->setAttribute(column, NODE_HEIGHT, &height);
+   ```
 
 
 2. 创建一个单指长按1秒并持续响应的长按手势。
-    <!-- @[create_long_press_gesture](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkAddInteractionEvent/entry/src/main/cpp/Function.h) -->
-    
-    ``` C
-    // 获取手势Native接口集合
-    auto gestureApi = reinterpret_cast<ArkUI_NativeGestureAPI_1 *>(
-        OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_GESTURE, "ArkUI_NativeGestureAPI_1"));
-    // 创建长按手势
-    // DURATION_NUM_1000 = 1000
-    auto longPressGesture = gestureApi->createLongPressGesture(1, true, DURATION_NUM_1000);
-    ```
+   <!-- @[create_long_press_gesture](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkAddInteractionEvent/entry/src/main/cpp/Function.h) -->
+   
+   ``` C
+   // 获取手势Native接口集合
+   auto gestureApi = reinterpret_cast<ArkUI_NativeGestureAPI_1 *>(
+       OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_GESTURE, "ArkUI_NativeGestureAPI_1"));
+   // 创建长按手势
+   // DURATION_NUM_1000 = 1000
+   auto longPressGesture = gestureApi->createLongPressGesture(1, true, DURATION_NUM_1000);
+   ```
 
 
 3. 将创建的手势和步骤一中创建的Column节点绑定。
-    <!-- @[bind_event](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkAddInteractionEvent/entry/src/main/cpp/Function.h) -->
-    
-    ``` C
-    auto onActionCallBack = [](ArkUI_GestureEvent *event, void *extraParam) {
-        // 回调内容
-        // ···
-    };
-    
-    // 将手势设置到组件上
-    gestureApi->setGestureEventTarget(
-        longPressGesture, GESTURE_EVENT_ACTION_ACCEPT | GESTURE_EVENT_ACTION_UPDATE | GESTURE_EVENT_ACTION_END, column,
-        onActionCallBack);
-    
-    gestureApi->addGestureToNode(column, longPressGesture, PARALLEL, NORMAL_GESTURE_MASK);
-    ```
+   <!-- @[bind_event](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkAddInteractionEvent/entry/src/main/cpp/Function.h) -->
+   
+   ``` C
+   auto onActionCallBack = [](ArkUI_GestureEvent *event, void *extraParam) {
+       // 回调内容
+       // ...
+   };
+   
+   // 将手势设置到组件上
+   gestureApi->setGestureEventTarget(
+       longPressGesture, GESTURE_EVENT_ACTION_ACCEPT | GESTURE_EVENT_ACTION_UPDATE | GESTURE_EVENT_ACTION_END, column,
+       onActionCallBack);
+   
+   gestureApi->addGestureToNode(column, longPressGesture, PARALLEL, NORMAL_GESTURE_MASK);
+   ```
 
 
 ## 单一手势
@@ -650,38 +650,38 @@ ArkUI_NodeHandle SwipeAndPinchExclusiveGesture()
 
 
 1. 创建自定义手势判定回调。
-    <!-- @[create_custom_gestures](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkAddInteractionEvent/entry/src/main/cpp/Function.h) -->
-    
-    ``` C
-    auto onInterruptCallback = [](ArkUI_GestureInterruptInfo *info) -> ArkUI_GestureInterruptResult {
-        // 获取是否系统手势
-        auto sysTag = OH_ArkUI_GestureInterruptInfo_GetSystemFlag(info);
-        // 获取拦截的手势指针
-        auto recognizer = OH_ArkUI_GestureInterruptInfo_GetRecognizer(info);
-        // 获取系统手势类型
-        auto systemRecognizerType = OH_ArkUI_GestureInterruptInfo_GetSystemRecognizerType(info);
-        // 获取手势事件
-        auto gestureEvent = OH_ArkUI_GestureInterruptInfo_GetGestureEvent(info);
-        auto inputEvent = OH_ArkUI_GestureEvent_GetRawInputEvent(gestureEvent);
-        OH_LOG_Print(LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "[Sample_NdkAddInteractionEvent]",
-            "NdkAddInteractionEvent_eventInfo longPressGesture");
-        if (sysTag) {
-            // 如果是系统手势则不拦截
-            return GESTURE_INTERRUPT_RESULT_CONTINUE;
-        } else {
-            // 不是系统手势则拒绝
-            return GESTURE_INTERRUPT_RESULT_REJECT;
-        }
-    };
-    ```
+   <!-- @[create_custom_gestures](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkAddInteractionEvent/entry/src/main/cpp/Function.h) -->
+   
+   ``` C
+   auto onInterruptCallback = [](ArkUI_GestureInterruptInfo *info) -> ArkUI_GestureInterruptResult {
+       // 获取是否系统手势
+       auto sysTag = OH_ArkUI_GestureInterruptInfo_GetSystemFlag(info);
+       // 获取拦截的手势指针
+       auto recognizer = OH_ArkUI_GestureInterruptInfo_GetRecognizer(info);
+       // 获取系统手势类型
+       auto systemRecognizerType = OH_ArkUI_GestureInterruptInfo_GetSystemRecognizerType(info);
+       // 获取手势事件
+       auto gestureEvent = OH_ArkUI_GestureInterruptInfo_GetGestureEvent(info);
+       auto inputEvent = OH_ArkUI_GestureEvent_GetRawInputEvent(gestureEvent);
+       OH_LOG_Print(LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "[Sample_NdkAddInteractionEvent]",
+           "NdkAddInteractionEvent_eventInfo longPressGesture");
+       if (sysTag) {
+           // 如果是系统手势则不拦截
+           return GESTURE_INTERRUPT_RESULT_CONTINUE;
+       } else {
+           // 不是系统手势则拒绝
+           return GESTURE_INTERRUPT_RESULT_REJECT;
+       }
+   };
+   ```
 
 
 2. 绑定手势判定和节点。
-    <!-- @[bind_gestures](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkAddInteractionEvent/entry/src/main/cpp/Function.h) -->
-    
-    ``` C
-    gestureApi->setGestureInterrupterToNode(column, onInterruptCallback);
-    ```
+   <!-- @[bind_gestures](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkAddInteractionEvent/entry/src/main/cpp/Function.h) -->
+   
+   ``` C
+   gestureApi->setGestureInterrupterToNode(column, onInterruptCallback);
+   ```
 
 
 

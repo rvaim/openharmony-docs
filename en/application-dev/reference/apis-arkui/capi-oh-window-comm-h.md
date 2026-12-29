@@ -5,7 +5,7 @@
 <!--Designer: @gcw_sPCsris4-->
 <!--Tester: @jingbotao-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=b5bac46b123c8ef772e6a1f04f3d13c5b3c45368 translatedAt=2026-11-18T09:16:05.036Z pushedAt=2026-11-20T02:17:05.029Z nl=1 -->
+<!-- md-trans-meta sourceCommit=03aae39a5f2479d2834f2bec25e13f76384f20ab translatedAt=2026-12-16T03:16:47.464Z pushedAt=2026-12-16T05:53:19.918Z nl=1 -->
 
 ## Overview
 
@@ -35,6 +35,8 @@ The file declares the common enums and definitions of the window manager.
 | [WindowManager_WindowSnapshotConfig](capi-windowmanager-windowmanager-windowsnapshotconfig.md) | WindowManager_WindowSnapshotConfig | Describes the configuration of the main window screenshot.|
 | [OH_WindowManager_FrameMetrics](capi-windowmanager-oh-windowmanager-framemetrics.md) | OH_WindowManager_FrameMetrics | Defines a frame metric data object.|
 | [OH_WindowManager_DensityInfo](capi-windowmanager-oh-windowmanager-densityinfo.md) | OH_WindowManager_DensityInfo | Defines window scale factor information, including the scale factors of the system display size, system default display size, and custom display size.|
+| [OH_WindowManager_WindowInfoArray](capi-windowmanager-oh-windowmanager-windowinfoarray.md) | OH_WindowManager_WindowInfoArray | Defines an array of window information. |
+| [OH_WindowManager_WindowInfo](capi-windowmanager-oh-windowmanager-windowinfo.md) | OH_WindowManager_WindowInfo | Defines a single window information entry in the window information array. |
 
 
 ### Enums
@@ -44,6 +46,8 @@ The file declares the common enums and definitions of the window manager.
 | [WindowManager_ErrorCode](#windowmanager_errorcode) | WindowManager_ErrorCode | Enumerates the status codes returned by the window manager API.|
 | [WindowManager_AvoidAreaType](#windowmanager_avoidareatype) | WindowManager_AvoidAreaType | Enumerates the avoid area types.|
 | [WindowManager_WindowType](#windowmanager_windowtype) | WindowManager_WindowType | Enumerates the window types.|
+| [OH_WindowManager_VisibilityState](#oh_windowmanager_visibilitystate) | OH_WindowManager_VisibilityState | Enumerates the window visibility states. |
+| [OH_WindowManager_WindowStatusType](#oh_windowmanager_windowstatustype) | OH_WindowManager_WindowStatusType | Enumerates the window status types. |
 
 ### Functions
 
@@ -83,6 +87,7 @@ Enumerates the status codes returned by the window manager API.
 | WINDOW_MANAGER_ERRORCODE_PIP_INTERNAL_ERROR = 1300014 | An internal error occurs in PiP. Possible causes:<br>1. The window on which the PiP feature depends is abnormal. For example, the window is empty. 2. The PiP controller is abnormal.<br>**Since**: 20|
 | WINDOW_MANAGER_ERRORCODE_PIP_REPEATED_OPERATION = 1300015 | Repeated PiP operation.<br>**Since**: 20|
 | WINDOW_MANAGER_ERRORCODE_INCORRECT_PARAM = 1300016 | Incorrect parameter. Possible causes:<br>1. The parameter value range is invalid. 2. The number of parameters is invalid. 3. The parameter type is invalid.<br>**Since**: 20|
+| WINDOW_MANAGER_ERRORCODE_SNAPSHOT_NOT_ALLOWED = 1300036 | Screenshot is not allowed, for example, the window is not in the foreground, privacy mode is enabled, or screenshot is skipped.<br/>**Since:** 26.1.0 |
 
 ### WindowManager_AvoidAreaType
 
@@ -123,6 +128,45 @@ Enumerates the window types.
 | WINDOW_MANAGER_WINDOW_TYPE_FLOAT = 8 | Global floating window.|
 | WINDOW_MANAGER_WINDOW_TYPE_DIALOG = 16 | Modal window.|
 
+### OH_WindowManager_VisibilityState
+
+```c
+enum OH_WindowManager_VisibilityState
+```
+
+**Description**
+
+Enumerates the window visibility states.
+
+**Since**: 26.1.0
+
+| Value | Description |
+| -- | -- |
+| OH_WINDOW_MANAGER_VISIBILITY_STATE_NO_OCCLUSION = 0 | The window is not occluded and is fully visible. |
+| OH_WINDOW_MANAGER_VISIBILITY_STATE_PARTICALLY_OCCLUSION = 1 | The window is partially occluded. |
+| OH_WINDOW_MANAGER_VISIBILITY_STATE_TOTALLY_OCCLUSION = 2 | The window is totally occluded. |
+
+### OH_WindowManager_WindowStatusType
+
+```c
+enum OH_WindowManager_WindowStatusType
+```
+
+**Description**
+
+Enumerates the window status types.
+
+**Since**: 26.1.0
+
+| Value | Description |
+| -- | -- |
+| OH_WINDOW_MANAGER_WINDOW_STATUS_TYPE_UNDEFINED = 0 | Unknown mode, which is generally used only as the initial default value. |
+| OH_WINDOW_MANAGER_WINDOW_STATUS_TYPE_FULL_SCREEN = 1 | The application is in full-screen mode. In the freeform window state, the window covers the entire screen, and the dock bar, title bar, and status bar are not displayed by default. In the non-freeform window state, the window covers the entire screen, and the title bar and dock bar are not displayed. |
+| OH_WINDOW_MANAGER_WINDOW_STATUS_TYPE_MAXIMIZE = 2 | The application window is maximized. In the freeform window state, the window covers the entire screen, and the dock bar, status bar, and title bar can be displayed without hovering. In the non-freeform window state, this state does not exist. |
+| OH_WINDOW_MANAGER_WINDOW_STATUS_TYPE_MINIMIZE = 3 | The application window is minimized. |
+| OH_WINDOW_MANAGER_WINDOW_STATUS_TYPE_FLOATING = 4 | The application is displayed in a floating window. The window can be moved and resized freely, which is suitable for scenarios where multiple windows are used simultaneously. |
+| OH_WINDOW_MANAGER_WINDOW_STATUS_TYPE_SPLIT_SCREEN = 5 | The application is displayed in split-screen mode. The screen displays two application windows at the same time, each occupying half of the screen, which is suitable for scenarios where multiple tasks are processed in parallel. |
+
 ## Function Description
 
 ### OH_WindowManager_FrameMetricsMeasuredCallback()
@@ -136,7 +180,7 @@ typedef void (*OH_WindowManager_FrameMetricsMeasuredCallback)(
 
 Callback for frame metrics.
 
-**Since:** 26.0.0
+**Since**: 26.0.0
 
 ### OH_WindowManager_DensityInfoCallback()
 
@@ -148,4 +192,4 @@ typedef void (*OH_WindowManager_DensityInfoCallback)(int32_t windowId, const OH_
 
 Callback for the window scale factor information.
 
-**Since:** 24
+**Since**: 24

@@ -6,7 +6,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=e71c18b07e60126d6e035697895e952d325627bd translatedAt=2026-09-23T02:43:56.845Z pushedAt=2026-09-24T06:00:14.226Z -->
+<!-- md-trans-meta sourceCommit=2c242728e67bffccf1b25f4018b4bccf530d6514 translatedAt=2026-12-15T12:18:30.634Z pushedAt=2026-12-16T07:52:36.410Z nl=1 -->
 
 The **socket** module implements data transfer over TCP, UDP, Web, and TLS socket connections.
 
@@ -1354,7 +1354,7 @@ Drops a member from a multicast group. This API uses a promise to return the res
 
 | Type           | Description                                             |
 |  -------------- |  ----------------------------------------------- |
-| Promise\<void\> | Promise used to return the result.|
+| Promise\<void\> | Promise object that returns no value.|
 
 **Error codes**
 
@@ -1712,7 +1712,7 @@ Obtains the loopback mode flag for multicast communication. This API uses a prom
 > This API is effective only after [addMembership](#addmembership11) is called.
 
 **System capability**: SystemCapability.Communication.NetStack
-
+                                                      
 **Return value**
 
 | Type               | Description                       |
@@ -4103,7 +4103,7 @@ Obtains the remote address of a socket connection. This API uses a promise to re
 
 | Type                              | Description                                       |
 |  --------------------------------- |  ------------------------------------------ |
-| Promise\<[NetAddress](#netaddress)\> | Promise object used to return the result of obtaining the local socket address. |
+| Promise\<[NetAddress](#netaddress)\> | Promise used to return the result of obtaining the peer socket address. |
 
 **Error codes**
 
@@ -4569,7 +4569,7 @@ For details about the error codes, see [Socket Error Codes](errorcode-net-socket
 
 **Example**
 
->**NOTE**
+>**NOTE** 
 >
 >In the sample code provided in this topic, **this.context** is used to obtain **UIAbilityContext**, where **this** indicates a UIAbility instance inherited from **UIAbility**. To use **UIAbilityContext** APIs on pages, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -4628,7 +4628,7 @@ For details about the error codes, see [Socket Error Codes](errorcode-net-socket
 
 **Example**
 
->**NOTE**
+>**NOTE** 
 >
 >In the sample code provided in this topic, **this.context** is used to obtain **UIAbilityContext**, where **this** indicates a UIAbility instance inherited from **UIAbility**. To use **UIAbilityContext** APIs on pages, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -4688,7 +4688,7 @@ For details about the error codes, see [Socket Error Codes](errorcode-net-socket
 
 **Example**
 
->**NOTE**
+>**NOTE** 
 >
 >In the sample code provided in this topic, **this.context** is used to obtain **UIAbilityContext**, where **this** indicates a UIAbility instance inherited from **UIAbility**. To use **UIAbilityContext** APIs on pages, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -4777,7 +4777,7 @@ Obtains the local socket connection status. This API uses a promise to return th
 
 **Example**
 
->**NOTE**
+>**NOTE** 
 >
 >In the sample code provided in this topic, **this.context** is used to obtain **UIAbilityContext**, where **this** indicates a UIAbility instance inherited from **UIAbility**. To use **UIAbilityContext** APIs on pages, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -4830,7 +4830,7 @@ Obtains the file descriptor of the **LocalSocket** object. This API uses a promi
 
 **Example**
 
->**NOTE**
+>**NOTE** 
 >
 >In the sample code provided in this topic, **this.context** is used to obtain **UIAbilityContext**, where **this** indicates a UIAbility instance inherited from **UIAbility**. To use **UIAbilityContext** APIs on pages, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -4895,7 +4895,7 @@ For details about the error codes, see [Socket Error Codes](errorcode-net-socket
 
 **Example**
 
->**NOTE**
+>**NOTE** 
 >
 >In the sample code provided in this topic, **this.context** is used to obtain **UIAbilityContext**, where **this** indicates a UIAbility instance inherited from **UIAbility**. To use **UIAbilityContext** APIs on pages, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -4958,7 +4958,7 @@ For details about the error codes, see [Socket Error Codes](errorcode-net-socket
 
 **Example**
 
->**NOTE**
+>**NOTE** 
 >
 >In the sample code provided in this topic, **this.context** is used to obtain **UIAbilityContext**, where **this** indicates a UIAbility instance inherited from **UIAbility**. To use **UIAbilityContext** APIs on pages, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -4982,7 +4982,7 @@ client.connect(connectOpt).then(() => {
   client.getExtraOptions().then((options : socket.ExtraOptionsBase) => {
     console.info('options: ' + JSON.stringify(options));
   }).catch((err: Object) => {
-    console.error('setExtraOptions fail: ' + JSON.stringify(err));
+    console.error('getExtraOptions fail: ' + JSON.stringify(err));
   });
 }).catch((err: Object) => {
   console.error('connect fail: ' + JSON.stringify(err));
@@ -5018,7 +5018,7 @@ For details about the error codes, see [Socket Error Codes](errorcode-net-socket
 
 **Example**
 
->**NOTE**
+>**NOTE** 
 >
 >In the sample code provided in this topic, **this.context** is used to obtain **UIAbilityContext**, where **this** indicates a UIAbility instance inherited from **UIAbility**. To use **UIAbilityContext** APIs on pages, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -5078,9 +5078,9 @@ let client: socket.LocalSocket = socket.constructLocalSocketInstance();
 client.on('message', (value: socket.LocalSocketMessageInfo) => {
   const uintArray = new Uint8Array(value.message)
   let messageView = '';
-  for (let i = 0; i < uintArray.length; i++) {
-    messageView += String.fromCharCode(uintArray[i]);
-  }
+  uintArray.forEach((code: number) => {
+    messageView += String.fromCharCode(code);
+  });
   console.info('total: ' + JSON.stringify(value));
   console.info('message information: ' + messageView);
 });
@@ -5119,9 +5119,9 @@ let messageView = '';
 let callback = (value: socket.LocalSocketMessageInfo) => {
   const uintArray = new Uint8Array(value.message)
   let messageView = '';
-  for (let i = 0; i < uintArray.length; i++) {
-    messageView += String.fromCharCode(uintArray[i]);
-  }
+  uintArray.forEach((code: number) => {
+    messageView += String.fromCharCode(code);
+  });
   console.info('total: ' + JSON.stringify(value));
   console.info('message information: ' + messageView);
 }
@@ -5426,7 +5426,7 @@ let server: socket.LocalSocketServer = socket.constructLocalSocketServerInstance
 
 ## LocalSocketServer<sup>11+</sup>
 
-Defines a local socket server connection. Before calling LocalSocketServer APIs, you need to call [socket.constructLocalSocketServerInstance](#socketconstructlocalsocketserverinstance11) to create a **LocalSocketServer** object. 
+Defines a local socket server connection. Before calling LocalSocketServer APIs, you need to call [socket.constructLocalSocketServerInstance](#socketconstructlocalsocketserverinstance11) to create a **LocalSocketServer** object.
 
 ### listen<sup>11+</sup>
 
@@ -5465,7 +5465,7 @@ For details about the error codes, see [Socket Error Codes](errorcode-net-socket
 
 **Example**
 
->**NOTE**
+>**NOTE** 
 >
 >In the sample code provided in this topic, **this.context** is used to obtain **UIAbilityContext**, where **this** indicates a UIAbility instance inherited from **UIAbility**. To use **UIAbilityContext** APIs on pages, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -5506,7 +5506,7 @@ Obtains the status of a local socket server connection. This API uses a promise 
 
 **Example**
 
->**NOTE**
+>**NOTE** 
 >
 >In the sample code provided in this topic, **this.context** is used to obtain **UIAbilityContext**, where **this** indicates a UIAbility instance inherited from **UIAbility**. To use **UIAbilityContext** APIs on pages, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -5568,7 +5568,7 @@ For details about the error codes, see [Socket Error Codes](errorcode-net-socket
 
 **Example**
 
->**NOTE**
+>**NOTE** 
 >
 >In the sample code provided in this topic, **this.context** is used to obtain **UIAbilityContext**, where **this** indicates a UIAbility instance inherited from **UIAbility**. To use **UIAbilityContext** APIs on pages, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -5628,7 +5628,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 **Example**
 
->**NOTE**
+>**NOTE** 
 >
 >In the sample code provided in this topic, **this.context** is used to obtain **UIAbilityContext**, where **this** indicates a UIAbility instance inherited from **UIAbility**. To use **UIAbilityContext** APIs on pages, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -5684,7 +5684,7 @@ For details about the error codes, see [Socket Error Codes](errorcode-net-socket
 
 **Example**
 
->**NOTE**
+>**NOTE** 
 >
 >In the sample code provided in this topic, **this.context** is used to obtain **UIAbilityContext**, where **this** indicates a UIAbility instance inherited from **UIAbility**. To use **UIAbilityContext** APIs on pages, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -5735,7 +5735,7 @@ Obtains the file descriptor bound to the LocalSocketServer listening port. This 
 
 **Example**
 
->**NOTE**
+>**NOTE** 
 >
 >In the sample code provided in this topic, **this.context** is used to obtain **UIAbilityContext**, where **this** indicates a UIAbility instance inherited from **UIAbility**. To use **UIAbilityContext** APIs on pages, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -5944,7 +5944,7 @@ For details about the error codes, see [Socket Error Codes](errorcode-net-socket
 
 **Example**
 
->**NOTE**
+>**NOTE** 
 >
 >In the sample code provided in this topic, **this.context** is used to obtain **UIAbilityContext**, where **this** indicates a UIAbility instance inherited from **UIAbility**. To use **UIAbilityContext** APIs on pages, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -6102,7 +6102,7 @@ For details about the error codes, see [Socket Error Codes](errorcode-net-socket
 
 **Example**
 
->**NOTE**
+>**NOTE** 
 >
 >In the sample code provided in this topic, **this.context** is used to obtain **UIAbilityContext**, where **this** indicates a UIAbility instance inherited from **UIAbility**. To use **UIAbilityContext** APIs on pages, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -6159,7 +6159,7 @@ Obtains the file descriptor of a LocalSocketConnection connection. This API uses
 
 **Example**
 
->**NOTE**
+>**NOTE** 
 >
 >In the sample code provided in this topic, **this.context** is used to obtain **UIAbilityContext**, where **this** indicates a UIAbility instance inherited from **UIAbility**. To use **UIAbilityContext** APIs on pages, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
@@ -6213,37 +6213,42 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 **Example**
 
->**NOTE**
+>**NOTE** 
 >
 >In the sample code provided in this topic, **this.context** is used to obtain **UIAbilityContext**, where **this** indicates a UIAbility instance inherited from **UIAbility**. To use **UIAbilityContext** APIs on pages, see [Obtaining the Context of UIAbility](../../application-models/uiability-usage.md#obtaining-the-context-of-uiability).
 
-<!--code_no_check-->
 ```ts
 import { socket } from '@kit.NetworkKit';
 import { common } from '@kit.AbilityKit';
 
-let server: socket.LocalSocketServer = socket.constructLocalSocketServerInstance();
-let context: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
-let sandboxPath: string = context.filesDir + '/testSocket';
-let listenAddr: socket.LocalAddress = {
-  address: sandboxPath
-}
-server.listen(listenAddr).then(() => {
-  console.info("listen success");
-}).catch((err: Object) => {
-  console.error("listen fail: " + JSON.stringify(err));
-});
-server.on('connect', (connection: socket.LocalSocketConnection) => {
-  connection.on('message', (value: socket.LocalSocketMessageInfo) => {
-    const uintArray = new Uint8Array(value.message);
-    let messageView = '';
-    for (let i = 0; i < uintArray.length; i++) {
-      messageView += String.fromCharCode(uintArray[i]);
+@Entry
+@Component
+struct Index {
+    aboutToAppear():void {
+    let server: socket.LocalSocketServer = socket.constructLocalSocketServerInstance();
+    let context: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
+    let sandboxPath: string = context.filesDir + '/testSocket';
+    let listenAddr: socket.LocalAddress = {
+      address: sandboxPath
     }
-    console.info('total: ' + JSON.stringify(value));
-    console.info('message information: ' + messageView);
+    server.listen(listenAddr).then(() => {
+      console.info("listen success");
+    }).catch((err: Object) => {
+      console.error("listen fail: " + JSON.stringify(err));
+    });
+    server.on('connect', (connection: socket.LocalSocketConnection) => {
+      connection.on('message', (value: socket.LocalSocketMessageInfo) => {
+        const uintArray = new Uint8Array(value.message);
+        let messageView = '';
+        uintArray.forEach((code: number) => {
+          messageView += String.fromCharCode(code);
+        });
+        console.info('total: ' + JSON.stringify(value));
+        console.info('message information: ' + messageView);
+      });
   });
-});
+ }
+}
 ```
 
 ### off('message')<sup>11+</sup>
@@ -6278,9 +6283,9 @@ let server: socket.LocalSocketServer = socket.constructLocalSocketServerInstance
 let callback = (value: socket.LocalSocketMessageInfo) => {
   const uintArray = new Uint8Array(value.message)
   let messageView = '';
-  for (let i = 0; i < uintArray.length; i++) {
-    messageView += String.fromCharCode(uintArray[i]);
-  }
+  uintArray.forEach((code: number) => {
+    messageView += String.fromCharCode(code);
+  });
   console.info('total: ' + JSON.stringify(value));
   console.info('message information: ' + messageView);
 }
@@ -6505,6 +6510,7 @@ For details about the error codes, see [Socket Error Codes](errorcode-net-socket
 | 2300002 | System internal error.  |
 | 2303601 | Invalid socket FD.     |
 | 2303602 | Socket is not connected.  |
+| 2303603 | SSL server hostname verification failed.<br/>Applicable version: 26.1.0+  |
 
 **Example**
 
@@ -7167,6 +7173,11 @@ connect(options: TLSConnectOptions, callback: AsyncCallback\<void\>): void
 
 Sets up a **TLSSocket** connection, and creates and initializes a TLS session after **bind** is successfully called. During this process, a TLS/SSL handshake is performed between the application and the server to implement data transmission. This API uses an asynchronous callback to return the result. Note that **ca** in **secureOptions** of the **options** parameter is mandatory in API version 11 or earlier. You need to enter the CA certificate of the server for certificate authentication. The certificate content starts with "-----BEGIN CERTIFICATE-----" and ends with "-----END CERTIFICATE-----". This field is optional since API version 12.
 
+> **NOTE**
+>
+> The ohos.permission.ACCESS_CERT_MANAGER permission is required only when certAlias is set. Error code 201 indicates that the application does not have the required certificate management permission.
+> If the ohos.permission.ACCESS_CERT_MANAGER permission is not requested, error code 201 will be returned when certAlias is used.
+
 **System capability**: SystemCapability.Communication.NetStack
 
 **Parameters**
@@ -7178,8 +7189,11 @@ Sets up a **TLSSocket** connection, and creates and initializes a TLS session af
 
 **Error codes**
 
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Socket Error Codes](errorcode-net-socket.md).
+
 | ID| Error Message                                     |
 | ------- | -------------------------------------------- |
+| 201     | Permission verification failed.The application does not have the permission required to call the API. <br>Applicable version: 26.1.0+ |
 | 401     | Parameter error.                             |
 | 2303104 | Interrupted system call.                     |
 | 2303109 | Bad file number.                             |
@@ -7203,6 +7217,9 @@ Sets up a **TLSSocket** connection, and creates and initializes a TLS session af
 | 2301211 | Socks5 failed to receive the message. <br>Applicable versions: 18+                 |
 | 2301212 | Socks5 serialization error. <br>Applicable versions: 18+                           |
 | 2301213 | Socks5 deserialization error. <br>Applicable versions: 18+                         |
+| 2303604 | Certificate alias not found or the certificate is unavailable. <br>Applicable version: 26.1.0+ |
+| 2303605 | Certificate manager service error. <br>Applicable version: 26.1.0+ |
+| 2303606 | Access to the private key of the alias is denied. <br>Applicable version: 26.1.0+ |
 
 **Example**
 
@@ -7362,6 +7379,11 @@ connect(options: TLSConnectOptions): Promise\<void\>
 
 Sets up a **TLSSocket** connection, and creates and initializes a TLS session after **bind** is successfully called. During this process, a TLS/SSL handshake is performed between the application and the server to implement data transmission. Both two-way and one-way authentication modes are supported. This API uses a promise to return the result. Note that **ca** in **secureOptions** of the **options** parameter is mandatory in API version 11 or earlier. You need to enter the CA certificate of the server for certificate authentication. The certificate content starts with "-----BEGIN CERTIFICATE-----" and ends with "-----END CERTIFICATE-----". This field is optional since API version 12.
 
+> **NOTE**
+>
+> The ohos.permission.ACCESS_CERT_MANAGER permission is required only when certAlias is set. Error code 201 indicates that the application does not have the required certificate management permission.
+> If the ohos.permission.ACCESS_CERT_MANAGER permission is not requested, error code 201 will be returned when certAlias is used.
+
 **System capability**: SystemCapability.Communication.NetStack
 
 **Parameters**
@@ -7378,8 +7400,11 @@ Sets up a **TLSSocket** connection, and creates and initializes a TLS session af
 
 **Error codes**
 
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Socket Error Codes](errorcode-net-socket.md).
+
 | ID| Error Message                                     |
 | ------- | -------------------------------------------- |
+| 201     | Permission verification failed.The application does not have the permission required to call the API. <br>Applicable version: 26.1.0+ |
 | 401     | Parameter error.                             |
 | 2303104 | Interrupted system call.                     |
 | 2303109 | Bad file number.                             |
@@ -7403,6 +7428,9 @@ Sets up a **TLSSocket** connection, and creates and initializes a TLS session af
 | 2301211 | Socks5 failed to receive the message. <br>Applicable versions: 18+                 |
 | 2301212 | Socks5 serialization error. <br>Applicable versions: 18+                           |
 | 2301213 | Socks5 deserialization error. <br>Applicable versions: 18+                         |
+| 2303604 | Certificate alias not found or the certificate is unavailable. <br>Applicable version: 26.1.0+ |
+| 2303605 | Certificate manager service error. <br>Applicable version: 26.1.0+ |
+| 2303606 | Access to the private key of the alias is denied. <br>Applicable version: 26.1.0+ |
 
 **Example**
 
@@ -7613,7 +7641,7 @@ Obtains the remote address of a TLS socket connection. This API uses a promise t
 
 | Type                                       | Description                                       |
 |  ------------------------------------------ |  ------------------------------------------ |
-| Promise\<[NetAddress](#netaddress)\> | Promise object used to return the result of obtaining the local socket address. On failure, returns the error code and error message. |
+| Promise\<[NetAddress](#netaddress)\> | Promise used to return the result of obtaining the peer socket address. On failure, returns the error code and error message. |
 
 **Error codes**
 
@@ -8273,10 +8301,12 @@ Defines TLS connection options.
 | skipRemoteValidation<sup>12+</sup>  | boolean                         | No  | Yes| Whether to skip certificate authentication on the server. The default value is **false**. The value **true** means to skip certificate authentication on the server, and the value **false** means the opposite.     |
 | proxy<sup>18+</sup>   | [ProxyOptions](#proxyoptions18) | No  | Yes | Proxy option. By default, no proxy is used.|
 | timeout<sup>22+</sup>   | number | No  | Yes | Connection timeout interval, in milliseconds. The default value is **0**. The input value must be an integer ranging from 0 to 4294967295. The TLS socket connection fails after the timeout interval.|
+| sslServerHostnameVerification | boolean | No | Yes | Whether to verify the SSL server hostname.<br/>When set to true, the client verifies whether the hostname in the server certificate matches the actually accessed hostname. Verification basis: when the serverName parameter is valid, verification is performed against that domain name; when it is not set or is invalid, verification is performed against the domain name or IP address in the address parameter.<br/>When set to false, hostname verification is completely ignored.<br/>The default value is false.<br/>**Since:** 26.1.0<br/>**Model restriction:** This API can be used only in the stage model. |
+| serverName | string | No | Yes | SNI (Server Name Indication) service name used during the TLS handshake. Only domain names are supported. It is used to explicitly specify the SNI in IP direct connection scenarios so that the server can select the corresponding certificate.<br/>- After it is set, the TLS handshake sends this parameter to the server as the SNI, and the system also searches for the trusted CA configuration used to verify the server certificate based on that domain name.<br/>- When it is not set, if address is a domain name, that domain name is used as the SNI; if address is an IP address, no SNI is carried.<br/>- This parameter does not enable hostname verification, nor does it change the actual destination address of the connection.<br/>- This parameter is read and takes effect when [TLSSocket.connect()](#connect9-1) is called. Modifying this parameter after the connection is established does not affect the current connection. For the modification to take effect, close the current connection and call TLSSocket.connect() again.<br/>- If the value is invalid (for example, an IP address, an invalid domain name, or a value exceeding 253 bytes), this parameter is ignored and treated as not set. The maximum length is 253 bytes. The default value is undefined.<br/>**Since:** 26.1.0<br/>**Model restriction:** This API can be used only in the stage model. |
 
 ## TLSSecureOptions<sup>9+</sup>
 
-TLS security options. When **cert** (local certificate) and **key** (private key) are not empty, the two-way authentication mode is enabled. If **cert** or **key** is empty, one-way authentication is enabled.
+TLS security-related operations. When both the local certificate **cert** and the private key **key** are not empty, two-way authentication is enabled. When either **cert** or **key** is empty, one-way authentication is enabled. The preceding rules apply only when **certAlias** is not set. After **certAlias** is set, the system uses the client certificate and private key corresponding to the certificate key alias, and ignores the **cert**, **key**, and **password** configuration items. The client performs identity authentication only when the server requests the client certificate.
 
 **System capability**: SystemCapability.Communication.NetStack
 
@@ -8291,6 +8321,7 @@ TLS security options. When **cert** (local certificate) and **key** (private key
 | signatureAlgorithms   | string                                                 | No  | Yes| Signing algorithm used during communication. The default value is **""**.             |
 | cipherSuite           | string                                                 | No  | Yes| Cipher suite used during communication. The default value is **""**.             |
 | isBidirectionalAuthentication<sup>12+</sup>           | boolean                                                 | No  | Yes| Two-way authentication. The default value is **false**. The value **true** means to enable two-way authentication, and the value **false** means the opposite.             |
+| certAlias | string | No | Yes | Alias of the certificate key. The default value is undefined. The length is 1 to 256 bytes, and only ASCII characters 0x20 to 0x7E are supported. Passing in an empty string, pure spaces, or other invalid values causes parameter verification failure.<br/>- After being set, the system obtains the client certificate of the current application through the [system certificate management module](../../security/DeviceCertificateKit/certManager-overview.md) and uses its private key to complete TLS handshake signing. The private key is not exported to the application.<br/>- The priority is higher than cert, key, and password: when not set (or undefined), the original configuration of the three is used; after being set, the three are ignored. In this case, if the alias does not exist, the corresponding certificate is unavailable, or there is no permission to use the corresponding private key, the connection fails and an error is returned, but it does not fall back to the original configuration of the three.<br/>- It is used only for [TLSSocket.connect()](#connect9-1) and does not support [TLSSocketServer.listen()](#listen10-3). Otherwise, a parameter error is thrown.<br/>- The alias corresponds to the [application certificate credential](../../security/DeviceCertificateKit/certManager-private-credential-guidelines.md) of the current application. It is case-sensitive and preserves leading and trailing spaces.<br/>- The value of isBidirectionalAuthentication does not affect whether this parameter takes effect. The client credential is searched and loaded based on this parameter when the connection is established. After the connection is established, modifying this attribute or updating the credential does not affect the current connection. To make it take effect, close the current connection and create a new TLSSocket connection.<br/>**Required permissions:** ohos.permission.ACCESS_CERT_MANAGER<br/>**Since:** 26.1.0<br/>**Model restriction:** This attribute can be used only in the stage model. |
 
 ## Protocol<sup>9+</sup>
 
@@ -9833,7 +9864,7 @@ Obtains the remote address of a TLS socket server connection. This API uses a pr
 
 | Type                                | Description                                                        |
 |  ----------------------------------- |  ----------------------------------------------------------- |
-| Promise\<[NetAddress](#netaddress)\> | Promise object, used to return and obtain the result of the local socket address. On failure, returns the error code and error message. |
+| Promise\<[NetAddress](#netaddress)\> | Promise used to return the result of obtaining the peer socket address. On failure, returns the error code and error message. |
 
 **Error codes**
 
@@ -9886,7 +9917,7 @@ tlsServer.on('connect', (client: socket.TLSSocketConnection) => {
 
 getRemoteCertificate(callback: AsyncCallback\<[X509CertRawData](#x509certrawdata9)\>): void
 
-Obtains the digital certificate of the peer end after a **TLSSocketServer** connection is established. This API uses an asynchronous callback to return the result. It applies only to the scenario where the client sends a certificate to the server. 
+Obtains the digital certificate of the peer end after a **TLSSocketServer** connection is established. This API uses an asynchronous callback to return the result. It applies only to the scenario where the client sends a certificate to the server.
 
 **System capability**: SystemCapability.Communication.NetStack
 
@@ -9953,7 +9984,7 @@ tlsServer.on('connect', (client: socket.TLSSocketConnection) => {
 
 getRemoteCertificate():Promise\<[X509CertRawData](#x509certrawdata9)\>
 
-Obtains the digital certificate of the peer end after a **TLSSocketServer** connection is established. This API uses a promise to return the result. It applies only to the scenario where the client sends a certificate to the server. 
+Obtains the digital certificate of the peer end after a **TLSSocketServer** connection is established. This API uses a promise to return the result. It applies only to the scenario where the client sends a certificate to the server.
 
 **System capability**: SystemCapability.Communication.NetStack
 

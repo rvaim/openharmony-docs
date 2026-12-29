@@ -498,7 +498,7 @@ java -jar app_unpacking_tool.jar --mode appqf --appqf-path <path> --out-path <pa
 | updateEnabled       | boolean                  | 标识该卡片是否支持定时刷新。true表示支持，false表示不支持。                                   | NA        |
 | scheduledUpdateTime | String                   | 标签标识卡片定时刷新的时间，采用24小时计数，精确到分钟。       | NA        |
 | updateDuration      | int                      | 标识卡片定时刷新的更新频率，单位为30分钟，取值为30的倍数值。   | NA        |
-| supportDimensions   | List\<String>            | 标识卡片外观规格，取值为”1 * 2“，”2 * 2“，”2 * 4“，”4 * 4“。   | NA        |
+| supportDimensions   | List\<String>            | 标识卡片外观规格，取值为“1 * 2”，“2 * 2”，“2 * 4”，“4 * 4”。   | NA        |
 | defaultDimension    | String                   | 标识卡片默认外观规格，取值必须在supportDimensions配置的列表中。 | NA        |
 | MetaData            | MetaData                 | 标识卡片的自定义信息。                                         | NA        |
 | description         | String                   | 标识forms的描述。                             | Stage模型新增。 |
@@ -508,7 +508,7 @@ java -jar app_unpacking_tool.jar --mode appqf --appqf-path <path> --out-path <pa
 | colorMode           | String                   | 标识卡片的色调，取值为auto、dark、light其中之一。              | NA        |
 | formConfigAbility   | String                   | 标识卡片调整的Ability名称。                                    | NA        |
 | formVisibleNotify   | String                   | 标识卡片是否被允许使用卡片可见性通知。                         | NA        |
-| providerAbility     | String                   | 卡片的提供方所在的Ability或者extension名称。<br/>1. FA模型：如果卡片配置在service类型的ability中，providerAbility配置为mainAbility。<br/>2. FA模型：如果卡片配置在Page类型的Ability中，providerAbility配置为当前Ability。<br/>3. FA模型：如果没有配置mainAbility，providerAbility配置为当前HAP包中的优先使用system.home，否则第一个page的Ability。<br/>4. Stage模型中（follow上述规则），providerAbility配置为mainElement。 | NA |
+| providerAbility     | String                   | 卡片的提供方所在的Ability或者extension名称。<br/>1. FA模型：如果卡片配置在service类型的ability中，providerAbility配置为mainAbility。<br/>2. FA模型：如果卡片配置在Page类型的Ability中，providerAbility配置为当前Ability。<br/>3. FA模型：如果没有配置mainAbility，providerAbility配置为当前HAP包中的优先使用system.home，否则第一个page的Ability。<br/>4. Stage模型中（遵循上述规则），providerAbility配置为mainElement。 | NA |
 | descriptions        | HashMap\<String, String> | 标识多语言下ability的描述。                                     | NA     |
 
 

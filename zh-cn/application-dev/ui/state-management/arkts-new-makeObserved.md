@@ -172,7 +172,7 @@ makeObserved可以在\@Trace无法标记的情况下使用。在阅读本文档�
 
 ### 观察变化
 
-- makeObserved传入内置类型或collections类型的实例时，可以观测其API带来的变化：
+- makeObserved传入内置类型（Array、Map、Set、Date）或collections类型的实例时，可以观测其API带来的变化：
 
   | 类型  | 可观测变化的API                                              |
   | ----- | ------------------------------------------------------------ |
@@ -761,7 +761,7 @@ struct Page9 {
 
 ## 常见问题
 ### getTarget后的数据可以正常赋值，但是无法触发UI刷新
-[getTarget](./arkts-new-getTarget.md)可以获取状态管理框架代理前的原始对象。
+[getTarget()](./arkts-new-getTarget.md)可以获取状态管理框架代理前的原始对象。
 
 makeObserved封装的观察对象，可以通过getTarget获取到其原始对象，对原始对象的赋值不会触发UI刷新。
 

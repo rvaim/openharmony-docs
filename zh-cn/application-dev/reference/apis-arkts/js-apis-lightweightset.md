@@ -22,9 +22,9 @@ T：Type，表示LightWeightSet中存储元素的类型。
 
 > **说明：**
 >
-> 本模块首批接口从API version 8开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
+> - 本模块首批接口从API version 8开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 >
-> 容器类使用静态语言实现，限制了存储位置和属性，不支持自定义属性和方法。
+> - 容器类使用静态语言实现，限制了存储位置和属性，不支持自定义属性和方法。
 
 ## 规格限制
 
@@ -580,7 +580,7 @@ toArray(): Array&lt;T&gt;
 let lightWeightSet = new LightWeightSet<string>();
 lightWeightSet.add("squirrel");
 lightWeightSet.add("sparrow");
-// 获取包含此容器中所有对象的数组
+// 获取包含此容器中所有元素的数组
 let result = lightWeightSet.toArray();
 console.info(result.toString());
 // sparrow,squirrel
@@ -669,18 +669,19 @@ lightWeightSet.add("gull");
 lightWeightSet.forEach((value: string, key: string) => {
   console.info("value:" + value, "key:" + key);
 });
-// value:gull key:gull
 // value:sparrow key:sparrow
+// value:gull key:gull
+// 遍历顺序不代表元素的插入顺序。
 ```
 
 ```ts
 // 不建议在forEach函数中使用add、remove、removeAt方法，会导致死循环等不可预知的风险，可使用for循环来进行插入和删除。
-let lightWeightSet = new LightWeightSet<string>();
+let list = new LightWeightSet<string>();
 for (let i = 0; i < 10; i++) {
-  lightWeightSet.add(i + "123");
+  list.add(i + "123");
 }
 for (let i = 0; i < 10; i++) {
-  lightWeightSet.remove(i + "123");
+  list.remove(i + "123");
 }
 ```
 

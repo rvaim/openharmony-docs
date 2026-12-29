@@ -4,7 +4,7 @@
 <!--Owner: @dilligencer-->
 <!--Designer: @saga2025-->
 <!--Tester: @judan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=9f16ca7f99d3e5febd92bb4bfa5d189019262593 translatedAt=2026-11-03T05:58:00.018Z pushedAt=2026-11-03T12:08:25.577Z nl=1 -->
 
 This module provides the device status awareness capability. By listening for device sensor data, it provides applications with awareness capabilities such as device posture.

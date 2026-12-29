@@ -12,7 +12,7 @@ status: active
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 图像编码类，用于创建以及释放ImagePacker实例，并编码多图对象。
 
@@ -20,7 +20,7 @@ status: active
 
 ### 添加链接库
 
-在进行应用开发之前，开发者需要打开native工程的src/main/cpp/CMakeLists.txt，在target_link_libraries依赖中添加libimage_packer.so 以及日志依赖libhilog_ndk.z.so。
+在进行应用开发之前，开发者需要打开native工程的src/main/cpp/CMakeLists.txt，在target_link_libraries依赖中添加libimage_packer.so以及日志依赖libhilog_ndk.z.so。
 
 ```txt
 target_link_libraries(entry PUBLIC libhilog_ndk.z.so libimage_source.so libimage_packer.so libpixelmap.so)
@@ -231,7 +231,7 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libimage_source.so libimage
        SetPackOptions(g_thisPicture->packerOptions, format, quality, needsPackProperties, desiredDynamicRange);
        // 确保picture对象已被创建。
        g_thisPicture->errorCode = OH_ImagePackerNative_PackToFileFromPicture(
-           g_thisPicture->imagePacker, g_thisPicture->packerOptions, g_thisPicture->picture, fd);
+           g_thisPicture->imagePacker, g_thisPicture->packerOptions, g_thisPicture->picture, static_cast<int32_t>(fd));
        
        // 释放imagePacker和packerOptions。
        OH_PackingOptions_Release(g_thisPicture->packerOptions);

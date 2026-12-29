@@ -381,7 +381,7 @@ static OH_Huks_Result GenerateAndExportCallerPublicKey(const struct HksImportWra
     if (ret.errorCode != (int32_t)OH_HUKS_SUCCESS) {
         return ret;
     }
-    ret = OH_Huks_ExportPublicKeyItem(params->callerKeyAlias, params->genWrappingKeyParamSet, callerSelfPublicKey);
+    ret = OH_Huks_ExportPublicKeyItem(params->callerKeyAlias, params->genCallerKeyParamSet, callerSelfPublicKey);
     return ret;
 }
 
@@ -640,7 +640,7 @@ static napi_value IsKeyExist(napi_env env, napi_callback_info info)
 
 ## 调测验证
 
-调用[OH_Huks_IsKeyItemExist](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_iskeyitemexist)验证密钥是否存在，如密钥存在即表示密钥导入成功。
+调用[OH_Huks_IsKeyItemExist()](../../reference/apis-universal-keystore-kit/capi-native-huks-api-h.md#oh_huks_iskeyitemexist)验证密钥是否存在，如密钥存在即表示密钥导入成功。
 
 ```c++
 #include "huks/native_huks_api.h"
@@ -655,7 +655,7 @@ static napi_value IsKeyExist(napi_env env, napi_callback_info info)
         (uint8_t *)"test_key"
     };
     
-    /* 2.调用OH_Huks_IsKeyItemExist判断密钥是否存在 */
+    /* 2.调用OH_Huks_IsKeyItemExist()判断密钥是否存在 */
     struct OH_Huks_Result ohResult = OH_Huks_IsKeyItemExist(&keyAlias, NULL);
     if (ohResult.errorCode != OH_HUKS_SUCCESS) {
         // 失败。

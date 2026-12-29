@@ -6,9 +6,9 @@
 <!--Designer: @zhangboren-->
 <!--Tester: @TerryTsao-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=627767fa3527b3e4ea03a35d3df7c7dd0cac695b translatedAt=2026-09-02T11:22:11.721Z pushedAt=2026-09-03T01:54:56.535Z -->
+<!-- md-trans-meta sourceCommit=7860d2a947413b5f8775dab763bab3b6b2651151 translatedAt=2026-12-09T11:42:56.606Z pushedAt=2026-12-14T11:17:15.371Z nl=1 -->
 
-**\@Monitor** is used in [state management V2](../../../ui/state-management/arkts-state-management-overview.md#state-management-v2) to listen for changes to state variables, so that the state variables support deep listening. It is applicable to scenarios where custom logic (such as data synchronization, UI refresh, and log recording) needs to be executed when state variables or their nested properties change. Compared with [@Watch](./ts-state-management-watch.md) in [state management V1](../../../ui/state-management/arkts-state-management-overview.md#state-management-v1), **\@Monitor** supports deep listening to changes in nested object properties. Since API version 26.0.0, **\@Monitor** also supports wildcard characters, allowing for more flexible matching of variable paths.
+**@Monitor** is used in [state management V2](../../../ui/state-management/arkts-state-management-overview.md#state-management-v2) to listen for changes to state variables, so that the state variables support deep listening. It is applicable to scenarios where custom logic (such as data synchronization, UI refresh, and log recording) needs to be executed when state variables or their nested properties change. Compared with [@Watch](./ts-state-management-watch.md) in [state management V1](../../../ui/state-management/arkts-state-management-overview.md#state-management-v1), **@Monitor** supports deep listening to changes in nested object properties. Since API version 26.0.0, **@Monitor** also supports wildcard characters, allowing for more flexible matching of variable paths.
 
 For details, see [@Monitor Decorator: Listening for Value Changes of the State Variables](../../../ui/state-management/arkts-new-monitor.md).
 
@@ -46,8 +46,8 @@ Represents the actual type of the **@Monitor** decorator.
 
 | Name | Type | Mandatory | Description |
 | ------ | -------- | ---- | ------------------------------------------------------------ |
-| value  | string \| [MonitorDecoratorOptions](#monitordecoratoroptions) | Yes | In versions earlier than API 26.0.0, this parameter indicates the path of the monitored variable name. The path is separated by dots (.) to indicate nested properties (for example, 'a.b.c'). The content is specified by you. The input value is of the string type when only a string is passed. Since API version 26.0.0, this parameter can also be an object of the **MonitorDecoratorOptions** type, which is used to configure the wildcard capability. |
-| ...args   | string[] | No | Array of paths of the state variables to monitor. The path uses dots (.) to separate nested properties (for example, 'a.b.c'), and its content is specified by you. When the developer has used MonitorDecoratorOptions or passed multiple strings, the input parameter is of this type. If this parameter is not passed, it defaults to empty. When value is of the string type, only the state variable path specified by the value parameter is monitored. When value is of the MonitorDecoratorOptions type, the state variable path to monitor must be specified through this parameter. If undefined is passed, the corresponding monitoring does not take effect. |
+| value  | string \| [MonitorDecoratorOptions](#monitordecoratoroptions) | Yes | In versions earlier than API 26.0.0, this parameter indicates the path of the monitored variable name. The path is separated by dots (.) to indicate nested properties (for example, **'a.b.c'**). The content is specified by you. The input value is of the string type when only a string is passed. Since API version 26.0.0, this parameter can also be an object of the **MonitorDecoratorOptions** type, which is used to configure the wildcard capability. |
+| ...args   | string[] | No | Array of paths of the monitored state variable names. The paths are separated by periods (.) to indicate nested properties (for example, **'a.b.c'**). The content is specified by you. The input value is of the type specified by this parameter when **MonitorDecoratorOptions** is used or multiple strings are passed. If this parameter is not passed, the value is empty by default. When the value is of the string type, only the state variable path specified by the **value** parameter is monitored. When the value is of the **MonitorDecoratorOptions** type, the state variable path to be monitored must be specified through this parameter. If undefined is passed, the corresponding monitoring does not take effect. |
 
 **Return value**
 
@@ -104,8 +104,6 @@ struct Index {
 
 Represents the configuration options of the **@Monitor** decorator.
 
-### Properties
-
 **Since**: 26.0.0
 
 **Model restriction**: This API can be used only in the stage model.
@@ -137,7 +135,7 @@ When the monitored state variable changes, the state management framework will c
 
 | Name | Type | Read-Only | Optional | Description |
 | ------------------- | --------------- | ---- | ---- | ---------------- |
-| dirty | Array\<string\> | No | No | Array of paths where properties have changed in the monitored state variable. The path format is the same as that of the variable name path specified by **\@Monitor**. Nested property paths separated by periods (.) are supported, for example, **'a.b.c'**. Since API version 26.0.0, when the wildcard capability is enabled, this array may contain wildcard paths, and querying wildcard paths through [value](#value)() will return **undefined**. |
+| dirty | Array\<string\> | No | No | Array of paths where properties have changed in the monitored state variable. The path format is the same as that of the variable name path specified by **@Monitor**. Nested property paths separated by periods (.) are supported, for example, **'a.b.c'**. Since API version 26.0.0, when the wildcard capability is enabled, this array may contain wildcard paths, and querying wildcard paths through [value](#value)() will return **undefined**. |
 
 ### value
 
@@ -163,7 +161,7 @@ Obtains the change information for the specified path.
 
 | Type | Description |
 | ----------------------------------------------------- | ------------------------------------------------------------ |
-| [IMonitorValue\<T\>](#imonitorvaluet)  \| undefined | Path and change information for the variable monitored by **\@Monitor**.<br>**T** is the type of the monitored state variable.<br>If the monitored path does not exist, **undefined** is returned.<br>Prior to API version 26.0.0, if no path is specified, this parameter returns information corresponding to the first path in the **dirty** array of changed paths by default.<br>Since API version 26.0.0, if no path is specified, this parameter returns the first non-wildcard path in the **dirty** array of changed paths by default.<br>If the specified path is a wildcard path, **undefined** is returned.<br>If no path is specified and all paths in the **dirty** array are wildcard paths, **undefined** is returned. |
+| [IMonitorValue\<T\>](#imonitorvaluet)  \| undefined | Path and change information for the variable monitored by **@Monitor**.<br>**T** is the type of the monitored state variable.<br>If the monitored path does not exist, **undefined** is returned.<br>Prior to API version 26.0.0, if no path is specified, this parameter returns information corresponding to the first path in the **dirty** array of changed paths by default.<br>Since API version 26.0.0, if no path is specified, this parameter returns the first non-wildcard path in the **dirty** array of changed paths by default.<br>If the specified path is a wildcard path, **undefined** is returned.<br>If no path is specified and all paths in the **dirty** array are wildcard paths, **undefined** is returned. |
 
 **Example**
 
@@ -214,11 +212,9 @@ struct Index {
 
 ## IMonitorValue\<T\>
 
-Provides the specific information about the state variable changes monitored by **\@Monitor**, obtained through the **value** API of **IMonitor**. **T** is the state variable type.
+Provides the specific information about the state variable changes monitored by **@Monitor**, obtained through the **value** API of **IMonitor**. **T** is the state variable type.
 
-### Properties
-
-**Widget capability:** This API can be used in ArkTS widgets since API version 23.
+**Widget capability**: This API can be used in ArkTS widgets since API version 23.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 

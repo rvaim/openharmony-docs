@@ -1,6 +1,6 @@
 # Ethernet Connection Error Codes
 
-<!-- md-trans-meta sourceCommit=7b8b9d8ce742c4a1126ab4e1f2ad4f9170b54175 translatedAt=2026-09-23T01:45:37.732Z pushedAt=2026-09-24T06:00:14.167Z -->
+<!-- md-trans-meta sourceCommit=b2eb70cf91d797120a5fd0400d4bed34d73cbf59 translatedAt=2026-12-15T11:50:33.460Z pushedAt=2026-12-16T07:52:36.364Z nl=1 -->
 
 <!--Kit: Network Kit-->
 <!--Subsystem: Communication-->
@@ -70,6 +70,30 @@ This error code is reported if a system internal error occurs.
 1. Check whether the memory space is sufficient. If not, clear the memory and try again.
 
 2. Check whether the system is normal. If not, try again later or restart the device.
+
+<!--Del-->
+
+## 2201004 Invalid Ethernet configuration information
+
+**Error Message**
+
+Invalid Ethernet profile.
+
+**Description**
+
+When the **setIfaceConfig** API is called, the passed-in Ethernet interface configuration information is invalid.
+
+**Possible Causes**
+
+1. The passed-in **InterfaceConfiguration** is invalid. For example, when mode is set to **IPSetMode.STATIC** (value 0), a static network configuration is used, and the IP address (**ipAddr**), subnet mask (**netMask**), gateway (**gateway**), route (**route**), and DNS server address (**dnsServers**) must be specified manually instead of being obtained automatically through DHCP. If the manually configured parameters are empty or in an incorrect format, the Ethernet configuration information may be invalid.
+
+2. The **mode** value does not match the passed-in configuration items. For example, a static IP configuration is passed in DHCP mode.
+
+**Solution**
+
+Check whether the value of each field in the passed-in **InterfaceConfiguration** meets the requirements in the **setIfaceConfig** API description.
+
+<!--DelEnd-->
 
 ## 2201005 Device Information Not Exist
 

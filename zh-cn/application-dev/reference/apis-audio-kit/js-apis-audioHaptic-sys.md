@@ -4,7 +4,7 @@
 <!--Owner: @boxwall-->
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 音振协同，表示在播放声音时，同步发起振动。可用于来电通知、消息提醒等场景。
 
@@ -51,7 +51,7 @@ isHapticsIntensityAdjustmentSupported(): boolean
 **示例：**
 
 ```ts
-const result: boolean = audioHapticPlayerInstance.isHapticsIntensityAdjustmentSupported();
+let result: boolean = audioHapticPlayerInstance.isHapticsIntensityAdjustmentSupported();
 ```
 
 ### isHapticsRampSupported<sup>20+</sup>
@@ -81,7 +81,7 @@ isHapticsRampSupported(): boolean
 **示例：**
 
 ```ts
-const result: boolean = audioHapticPlayerInstance.isHapticsRampSupported();
+let result: boolean = audioHapticPlayerInstance.isHapticsRampSupported();
 ```
 
 ### enableHapticsInSilentMode<sup>20+</sup>
@@ -213,9 +213,9 @@ setHapticsRamp(duration: number, startIntensity: number, endIntensity: number): 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-const duration = 10000;
-const startIntensity = 0.5;
-const endIntensity = 1;
+let duration = 10000;
+let startIntensity = 0.5;
+let endIntensity = 1;
 
 audioHapticPlayerInstance.setHapticsRamp(duration, startIntensity, endIntensity).then(() => {
   console.info('Promise returned to indicate that set haptics ramp successfully.');

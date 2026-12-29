@@ -12,7 +12,7 @@ status: not_recommended
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 > **说明：**
 >
@@ -45,7 +45,7 @@ status: not_recommended
 
 ![Invoking relationship of image native encode](figures/image-encode-native.png)
 
-### 在 CMake 脚本中链接动态库
+### 在CMake脚本中链接动态库
 
 ``` cmake
 target_link_libraries(entry PUBLIC libace_napi.z.so)

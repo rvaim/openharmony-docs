@@ -14,7 +14,7 @@ status: active
 <!--Tester: @yhl0101-->
 <!--Adviser: @ge-yafang-->
 
-如果开发者需要以独立的帧率绘制更新操作UI界面时，可以通过DisplaySync来实现。应用中绘制内容的帧率可以使用DisplaySync实例来控制，具体请查阅[@ohos.graphics.displaySync (可变帧率)](../reference/apis-arkgraphics2d/js-apis-graphics-displaySync.md)。
+如果开发者需要以独立的帧率绘制、更新或操作UI界面时，可以通过DisplaySync来实现。应用中绘制内容的帧率可以使用DisplaySync实例来控制，具体请查阅[@ohos.graphics.displaySync (可变帧率)](../reference/apis-arkgraphics2d/js-apis-graphics-displaySync.md)。
 
 ## 开发步骤
 
@@ -69,10 +69,10 @@ status: active
    > **说明：**
    >
    > 订阅函数运行于UI主线程，故涉及UI线程的耗时操作不应运行于订阅函数中，以免影响性能。
-   <!-- @[display_sync_frame_rate_setting_and_subscription_function_registration](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/DisplaySync/entry/src/main/ets/DisplaySync/CustomDrawDisplaySync.ets) -->
+   <!-- @[display_sync_frame_rate_setting_and_subscription_function_registration](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/DisplaySync/entry/src/main/ets/DisplaySync/CustomDrawDisplaySync.ets) --> 
    
    ``` TypeScript
-   CreateDisplaySyncSlow() {
+   createDisplaySyncSlow() {
      let range: ExpectedFrameRateRange = {
        expected: 30,
        min: 0,
@@ -95,12 +95,12 @@ status: active
    
      this.backDisplaySyncSlow = displaySync.create();
      this.backDisplaySyncSlow.setExpectedFrameRateRange(range);
-     this.backDisplaySyncSlow.on("frame", draw30);
+     this.backDisplaySyncSlow.on('frame', draw30);
    }
    ```
 
 5. 开始每帧回调。
-   <!-- @[display_sync_start_per_frame_callback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/DisplaySync/entry/src/main/ets/DisplaySync/CustomDrawDisplaySync.ets) -->
+   <!-- @[display_sync_start_per_frame_callback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/DisplaySync/entry/src/main/ets/DisplaySync/CustomDrawDisplaySync.ets) --> 
    
    ``` TypeScript
    Button('Start')
@@ -111,10 +111,10 @@ status: active
      .fontColor(Color.White)
      .onClick((): void => {
        if (this.backDisplaySyncSlow == undefined) {
-         this.CreateDisplaySyncSlow();
+         this.createDisplaySyncSlow();
        }
        if (this.backDisplaySyncFast == undefined) {
-         this.CreateDisplaySyncFast();
+         this.createDisplaySyncFast();
        }
        if (this.backDisplaySyncSlow) {
          this.backDisplaySyncSlow.start();

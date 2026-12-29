@@ -101,7 +101,7 @@ import { cryptoFramework } from '@kit.CryptoArchitectureKit';
 
 ## GcmParamsSpec
 
-加解密参数[ParamsSpec](#paramsspec)的子类，封装使用GCM AEAD模式进行加密或解密的参数，需要IV、AAD和认证标签。它是[ParamsSpec](#paramsspec)的子类，用于在对称加解密时作为[init()](#init-1)方法的参数。
+加解密参数[ParamsSpec](#paramsspec)的子类，封装使用GCM AEAD模式进行加密或解密的参数，需要IV、AAD和认证标签，用于在对称加解密时作为[init()](#init-1)方法的参数。
 
 适用于GCM模式。
 
@@ -124,7 +124,7 @@ import { cryptoFramework } from '@kit.CryptoArchitectureKit';
 
 ## CcmParamsSpec
 
-加解密参数[ParamsSpec](#paramsspec)的子类，封装使用CCM AEAD模式进行加密或解密的参数，需要IV、AAD和认证标签。它是[ParamsSpec](#paramsspec)的子类，用于在对称加解密时作为[init()](#init-1)方法的参数。
+加解密参数[ParamsSpec](#paramsspec)的子类，封装使用CCM AEAD模式进行加密或解密的参数，需要IV、AAD和认证标签，用于在对称加解密时作为[init()](#init-1)方法的参数。
 
 适用于CCM模式。
 
@@ -146,9 +146,9 @@ import { cryptoFramework } from '@kit.CryptoArchitectureKit';
 
 ## Poly1305ParamsSpec<sup>22+</sup>
 
-加解密参数[ParamsSpec](#paramsspec)的子类，封装使用ChaCha20-Poly1305 AEAD模式进行加密或解密的参数，需要nonce、AAD和认证标签。它是[ParamsSpec](#paramsspec)的子类，用于在对称加解密时作为[init()](#init-1)方法的参数。
+加解密参数[ParamsSpec](#paramsspec)的子类，封装使用ChaCha20-Poly1305 AEAD模式进行加密或解密的参数，需要nonce、AAD和认证标签，用于在对称加解密时作为[init()](#init-1)方法的参数。
 
-适用于[ChaCha20算法](../../security/CryptoArchitectureKit/crypto-encryption-decryption.md#chacha20)Poly1305模式。
+适用于[ChaCha20算法](../../security/CryptoArchitectureKit/crypto-encryption-decryption.md#chacha20)的Poly1305模式。
 
 **原子化服务API：** 从API版本22开始，该接口支持在原子化服务中使用。
 
@@ -781,7 +781,7 @@ import { cryptoFramework } from '@kit.CryptoArchitectureKit';
 
 > **说明：**
 >
-> key指的是用户输入的最初的密钥材料。根据模式的不同info与salt可以传空，但是不可不传。
+> key指的是用户输入的最初的密钥材料。根据模式的不同，info与salt可以传空，但必须传入。
 >
 > 例如：EXTRACT_AND_EXPAND模式需要输入全部的值，EXTRACT_ONLY模式info可以为空，在构建HKDFSpec的时候，info传入null值。
 >
@@ -973,7 +973,7 @@ getEncoded(): DataBlob
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -1022,7 +1022,7 @@ getKeySize(): number
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息              |
 | -------- | ---------------------- |
@@ -1121,7 +1121,7 @@ getAsyKeySpec(itemType: AsyKeySpecItem): bigint | string | number
 | bigint \| string \| number | 用于查看密钥参数的具体内容。 |
 
 **错误码：**
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -1143,7 +1143,7 @@ function genEccCommonSpec(): cryptoFramework.ECCCommonParamsSpec {
     fieldType: 'Fp',
     p: BigInt('0xffffffffffffffffffffffffffffffff000000000000000000000001')
   }
-  let G: cryptoFramework.Point = {
+  let basePoint: cryptoFramework.Point = {
     x: BigInt('0xb70e0cbd6bb4bf7f321390b94a03c1d356c21122343280d6115c1d21'),
     y: BigInt('0xbd376388b5f723fb4c22dfe6cd4375a05a07476444d5819985007e34')
   }
@@ -1153,7 +1153,7 @@ function genEccCommonSpec(): cryptoFramework.ECCCommonParamsSpec {
     field: fieldFp,
     a: BigInt('0xfffffffffffffffffffffffffffffffefffffffffffffffffffffffe'),
     b: BigInt('0xb4050a850c04b3abf54132565044b0b7d7bfd8ba270b39432355ffb4'),
-    g: G,
+    g: basePoint,
     n: BigInt('0xffffffffffffffffffffffffffff16a2e0b8f03e13dd29455c5c2a3d'),
     h: 1
   }
@@ -1205,7 +1205,7 @@ getEncodedDer(format: string): DataBlob
 | [DataBlob](#datablob) | 返回满足ASN.1语法和DER编码的指定密钥格式的公钥数据。 |
 
 **错误码：**
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -1260,7 +1260,7 @@ getEncodedPem(format: string): string
 | string | PEM编码的公钥数据。 |
 
 **错误码：**
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -1325,7 +1325,7 @@ getKeyData(itemType: AsyKeyDataItem): Promise\<Uint8Array>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -1474,7 +1474,7 @@ getAsyKeySpec(itemType: AsyKeySpecItem): bigint | string | number
 | bigint \| string \| number | 用于查看密钥参数的具体内容。 |
 
 **错误码：**
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -1495,7 +1495,7 @@ function genEccCommonSpec(): cryptoFramework.ECCCommonParamsSpec {
     fieldType: 'Fp',
     p: BigInt('0xffffffffffffffffffffffffffffffff000000000000000000000001')
   }
-  let G: cryptoFramework.Point = {
+  let basePoint: cryptoFramework.Point = {
     x: BigInt('0xb70e0cbd6bb4bf7f321390b94a03c1d356c21122343280d6115c1d21'),
     y: BigInt('0xbd376388b5f723fb4c22dfe6cd4375a05a07476444d5819985007e34')
   }
@@ -1505,7 +1505,7 @@ function genEccCommonSpec(): cryptoFramework.ECCCommonParamsSpec {
     field: fieldFp,
     a: BigInt('0xfffffffffffffffffffffffffffffffefffffffffffffffffffffffe'),
     b: BigInt('0xb4050a850c04b3abf54132565044b0b7d7bfd8ba270b39432355ffb4'),
-    g: G,
+    g: basePoint,
     n: BigInt('0xffffffffffffffffffffffffffff16a2e0b8f03e13dd29455c5c2a3d'),
     h: 1
   }
@@ -1555,7 +1555,7 @@ getEncodedDer(format: string): DataBlob
 | [DataBlob](#datablob) | DER编码的私钥数据。 |
 
 **错误码：**
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -1609,7 +1609,7 @@ getEncodedPem(format: string): string
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -1681,7 +1681,7 @@ getEncodedPem(format: string, config: KeyEncodingConfig): string
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -1749,7 +1749,7 @@ getPubKey(): Promise\<PubKey>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -1765,10 +1765,10 @@ import { cryptoFramework } from '@kit.CryptoArchitectureKit';
 import { buffer } from '@kit.ArkTS';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-function compareUint8Array(a: Uint8Array, b: Uint8Array): boolean {
-  let buf1 = buffer.from(a);
-  let buf2 = buffer.from(b);
-  if (buf1.compare(buf2, 0, b.length, 0, a.length) == 0) {
+function compareUint8Array(firstArray: Uint8Array, secondArray: Uint8Array): boolean {
+  let buf1 = buffer.from(firstArray);
+  let buf2 = buffer.from(secondArray);
+  if (buf1.compare(buf2, 0, secondArray.length, 0, firstArray.length) == 0) {
     return true;
   } else {
     return false;
@@ -1804,7 +1804,7 @@ async function generateAsyKey() {
       69, 232, 10, 56, 232, 63, 59, 148, 254, 101, 63, 146, 66, 96, 25, 31, 37, 154, 77, 145, 201, 213, 122, 245, 90,
       251, 219, 42, 131, 248, 148, 151
   ])
-  let expectPkdata =
+  let expectPkData =
     new Uint8Array([48, 129, 159, 48, 13, 6, 9, 42, 134, 72, 134, 247, 13, 1, 1, 1, 5, 0, 3, 129, 141, 0, 48, 129, 137,
       2, 129, 129, 0, 199, 32, 218, 8, 4, 63, 103, 229, 64, 128, 83, 31, 23, 156, 30, 168, 101, 22, 80, 100, 197, 243,
       217, 60, 127, 110, 127, 242, 8, 251, 87, 127, 235, 38, 226, 149, 149, 108, 54, 202, 53, 1, 21, 91, 118, 246, 97,
@@ -1818,10 +1818,10 @@ async function generateAsyKey() {
   try {
     let keyPair = rsaGenerator.convertKeySync(null, skDataBlob);
     let priKey = keyPair.priKey;
-    let pubkey = await priKey.getPubKey();
-    let pkBlob = pubkey.getEncoded();
+    let pubKey = await priKey.getPubKey();
+    let pkBlob = pubKey.getEncoded();
     console.info('pk1 bin data ' + pkBlob.data);
-    let ret: boolean = compareUint8Array(pkBlob.data, expectPkdata);
+    let ret: boolean = compareUint8Array(pkBlob.data, expectPkData);
     console.info('result = ' + ret);
   } catch (err) {
     let e: BusinessError = err as BusinessError;
@@ -1848,7 +1848,7 @@ getPubKeySync(): PubKey
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -1864,10 +1864,10 @@ import { cryptoFramework } from '@kit.CryptoArchitectureKit';
 import { buffer } from '@kit.ArkTS';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-function compareUint8Array(a: Uint8Array, b: Uint8Array): boolean {
-  let buf1 = buffer.from(a);
-  let buf2 = buffer.from(b);
-  if (buf1.compare(buf2, 0, b.length, 0, a.length) == 0) {
+function compareUint8Array(firstArray: Uint8Array, secondArray: Uint8Array): boolean {
+  let buf1 = buffer.from(firstArray);
+  let buf2 = buffer.from(secondArray);
+  if (buf1.compare(buf2, 0, secondArray.length, 0, firstArray.length) == 0) {
     return true;
   } else {
     return false;
@@ -1903,7 +1903,7 @@ function generateAsyKey() {
       69, 232, 10, 56, 232, 63, 59, 148, 254, 101, 63, 146, 66, 96, 25, 31, 37, 154, 77, 145, 201, 213, 122, 245, 90,
       251, 219, 42, 131, 248, 148, 151
     ])
-  let expectPkdata =
+  let expectPkData =
     new Uint8Array([48, 129, 159, 48, 13, 6, 9, 42, 134, 72, 134, 247, 13, 1, 1, 1, 5, 0, 3, 129, 141, 0, 48, 129, 137,
       2, 129, 129, 0, 199, 32, 218, 8, 4, 63, 103, 229, 64, 128, 83, 31, 23, 156, 30, 168, 101, 22, 80, 100, 197, 243,
       217, 60, 127, 110, 127, 242, 8, 251, 87, 127, 235, 38, 226, 149, 149, 108, 54, 202, 53, 1, 21, 91, 118, 246, 97,
@@ -1917,10 +1917,10 @@ function generateAsyKey() {
   try {
     let keyPair = rsaGenerator.convertKeySync(null, skDataBlob);
     let priKey = keyPair.priKey;
-    let pubkey = priKey.getPubKeySync();
-    let pkBlob = pubkey.getEncoded();
+    let pubKey = priKey.getPubKeySync();
+    let pkBlob = pubKey.getEncoded();
     console.info('pk1 bin data' + pkBlob.data);
-    let ret: boolean = compareUint8Array(pkBlob.data, expectPkdata);
+    let ret: boolean = compareUint8Array(pkBlob.data, expectPkData);
     console.info('result = ' + ret);
   } catch (err) {
     let e: BusinessError = err as BusinessError;
@@ -1957,7 +1957,7 @@ getKeyData(itemType: AsyKeyDataItem): Promise\<Uint8Array>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -2014,7 +2014,7 @@ getKeyDataSync(itemType: AsyKeyDataItem): Uint8Array
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -2096,7 +2096,7 @@ createSymKeyGenerator(algName: string): SymKeyGenerator
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -2159,7 +2159,7 @@ generateSymKey(callback: AsyncCallback\<SymKey>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息      |
 | -------- | ------------- |
@@ -2190,6 +2190,10 @@ generateSymKey(): Promise\<SymKey>
 
 目前使用OpenSSL的RAND_priv_bytes()作为底层能力生成随机密钥。
 
+> **说明：**
+>
+> 对于HMAC算法的对称密钥，如果在创建对称密钥生成器时指定了具体哈希算法（如"HMAC|SHA256"），则会随机生成与哈希长度一致的二进制密钥数据（如256位的密钥数据）。如果未指定具体哈希算法，如仅指定"HMAC"，则不支持随机生成对称密钥数据，可通过[convertKey()](#convertkey-1)方式生成对称密钥数据。
+
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
 **系统能力：**
@@ -2204,7 +2208,7 @@ generateSymKey(): Promise\<SymKey>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息      |
 | -------- | ------------- |
@@ -2251,7 +2255,7 @@ generateSymKeySync(): SymKey
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息      |
 | -------- | ------------- |
@@ -2304,7 +2308,7 @@ convertKey(key: DataBlob, callback: AsyncCallback\<SymKey>): void
 | callback | AsyncCallback\<[SymKey](#symkey)> | 是   | 回调函数。当生成对称密钥成功，err为undefined，data为获取到的SymKey；否则为错误对象。 |
 
 **错误码：**
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                                               |
 | -------- | --------------------------------------------------- |
@@ -2365,7 +2369,7 @@ convertKey(key: DataBlob): Promise\<SymKey>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                                          |
 | -------- | --------------------------------------------- |
@@ -2429,7 +2433,7 @@ convertKeySync(key: DataBlob): SymKey
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                                               |
 | -------- | --------------------------------------------------- |
@@ -2490,7 +2494,7 @@ createAsyKeyGenerator(algName: string): AsyKeyGenerator
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -2548,7 +2552,7 @@ generateKeyPair(callback: AsyncCallback\<KeyPair>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -2591,7 +2595,7 @@ generateKeyPair(): Promise\<KeyPair>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -2633,7 +2637,7 @@ generateKeyPairSync(): KeyPair
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -2714,7 +2718,7 @@ convertKey(pubKey: DataBlob | null, priKey: DataBlob | null, callback: AsyncCall
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -2812,7 +2816,7 @@ convertKey(pubKey: DataBlob | null, priKey: DataBlob | null): Promise\<KeyPair>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -2872,7 +2876,7 @@ convertKeySync(pubKey: DataBlob | null, priKey: DataBlob | null): KeyPair
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -2941,7 +2945,7 @@ convertPemKey(pubKey: string | null, priKey: string | null): Promise\<KeyPair>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -3023,7 +3027,7 @@ convertPemKey(pubKey: string | null, priKey: string | null, password: string): P
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -3096,7 +3100,7 @@ convertPemKeySync(pubKey: string | null, priKey: string | null): KeyPair
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -3180,7 +3184,7 @@ convertPemKeySync(pubKey: string | null, priKey: string | null, password: string
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -3256,7 +3260,7 @@ createAsyKeyGeneratorBySpec(asyKeySpec: AsyKeySpec): AsyKeyGeneratorBySpec
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -3342,7 +3346,7 @@ generateKeyPair(callback: AsyncCallback\<KeyPair>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -3415,7 +3419,7 @@ generateKeyPair(): Promise\<KeyPair>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -3486,7 +3490,7 @@ generateKeyPairSync(): KeyPair
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -3564,7 +3568,7 @@ generatePriKey(callback: AsyncCallback\<PriKey>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -3637,7 +3641,7 @@ generatePriKey(): Promise\<PriKey>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -3708,7 +3712,7 @@ generatePriKeySync(): PriKey
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -3786,7 +3790,7 @@ generatePubKey(callback: AsyncCallback\<PubKey>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -3859,7 +3863,7 @@ generatePubKey(): Promise\<PubKey>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -3930,7 +3934,7 @@ generatePubKeySync(): PubKey
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -4016,7 +4020,7 @@ static genECCCommonParamsSpec(curveName: string): ECCCommonParamsSpec
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                         |
 | -------- | -------------------------------- |
@@ -4030,7 +4034,7 @@ static genECCCommonParamsSpec(curveName: string): ECCCommonParamsSpec
 import { cryptoFramework } from '@kit.CryptoArchitectureKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
-  let ECCCommonParamsSpec = cryptoFramework.ECCKeyUtil.genECCCommonParamsSpec('NID_brainpoolP160r1');
+  let eccCommonParamsSpec = cryptoFramework.ECCKeyUtil.genECCCommonParamsSpec('NID_brainpoolP160r1');
   console.info('genECCCommonParamsSpec result: success.');
 } catch (err) {
   let e: BusinessError = err as BusinessError;
@@ -4069,7 +4073,7 @@ static convertPoint(curveName: string, encodedPoint: Uint8Array): Point
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -4124,7 +4128,7 @@ static getEncodedPoint(curveName: string, point: Point, format: string): Uint8Ar
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -4192,7 +4196,7 @@ static genDHCommonParamsSpec(pLen: number, skLen?: number): DHCommonParamsSpec
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                         |
 | -------- | -------------------------------- |
@@ -4207,7 +4211,7 @@ static genDHCommonParamsSpec(pLen: number, skLen?: number): DHCommonParamsSpec
 import { cryptoFramework } from '@kit.CryptoArchitectureKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
-  let DHCommonParamsSpec = cryptoFramework.DHKeyUtil.genDHCommonParamsSpec(2048);
+  let dhCommonParamsSpec = cryptoFramework.DHKeyUtil.genDHCommonParamsSpec(2048);
   console.info('genDHCommonParamsSpec result: success.');
 } catch (err) {
   let e: BusinessError = err as BusinessError;
@@ -4244,7 +4248,7 @@ static genCipherTextBySpec(spec: SM2CipherTextSpec, mode?: string): DataBlob
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                         |
 | -------- | -------------------------------- |
@@ -4300,7 +4304,7 @@ static getCipherTextSpec(cipherText: DataBlob, mode?: string): SM2CipherTextSpec
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                         |
 | -------- | -------------------------------- |
@@ -4362,7 +4366,7 @@ createCipher(transformation: string): Cipher
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -4469,7 +4473,7 @@ init(opMode: CryptoMode, key: Key, params: ParamsSpec | null, callback: AsyncCal
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                                                 |
 | -------- | --------------------------------------------------------- |
@@ -4550,7 +4554,7 @@ init(opMode: CryptoMode, key: Key, params: ParamsSpec | null): Promise\<void>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                                          |
 | -------- | ------------------------------------------------- |
@@ -4583,7 +4587,7 @@ initSync(opMode: CryptoMode, key: Key, params: ParamsSpec | null): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -4603,7 +4607,7 @@ update(data: DataBlob, callback: AsyncCallback\<DataBlob>): void
 
 > **说明：**
 >
-> 1. 在进行对称加解密操作时，如果开发者对各个分组模式不够熟悉，建议对每次update和doFinal的结果进行判断，确保其不为null，并在结果不为null时取出数据进行拼接，形成完整的密文或明文。这是因选择的分组模式等各项规格可能对update和doFinal的结果产生影响。
+> 1. 在进行对称加解密操作时，如果开发者对各个分组模式不够熟悉，建议对每次update和doFinal的结果进行判断，确保其不为null，并在结果不为null时取出数据进行拼接，形成完整的密文或明文。这是因为选择的分组模式等各项规格可能对update和doFinal的结果产生影响。
 >
 >    例如，对于ECB和CBC模式，不论update传入的数据是否为分组长度的整数倍，都会以分组为单位进行加解密，并输出本次update新产生的加解密分组结果。
 >
@@ -4636,7 +4640,7 @@ update(data: DataBlob, callback: AsyncCallback\<DataBlob>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                                    |
 | -------- | ------------------------------------------- |
@@ -4684,7 +4688,7 @@ update(data: DataBlob): Promise\<DataBlob>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                                     |
 | -------- | -------------------------------------------- |
@@ -4723,7 +4727,7 @@ updateSync(data: DataBlob): DataBlob
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -4799,7 +4803,7 @@ doFinal(data: DataBlob | null, callback: AsyncCallback\<DataBlob>): void
 | callback | AsyncCallback\<[DataBlob](#datablob)> | 是   | 回调函数。最终加/解密成功时，err为undefined，data为加/解密结果DataBlob；否则为错误对象。 |
 
 **错误码：**
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -4892,13 +4896,15 @@ JS示例：
 
 下述样例以对称算法为AES128，分组模式为GCM为例。
 
+<!--code_no_check-->
 ```xml
 <div class="container">
     <text class="TestTitle">Crypto测试</text>
     <input class="btn" @click="Aes128Test">Aes128加解密异步测试</input>
 </div>
 ```
- 
+
+<!--code_no_check-->
 ```css
 .container {
   width: 100%;
@@ -4928,11 +4934,12 @@ JS示例：
   font-size: 20fp;
 }
 ```
- 
+
+<!--code_no_check-->
 ```js
 import cryptoFramework from '@ohos.security.cryptoFramework';
  
-function StringToUint8Array(str) {
+function stringToUint8Array(str) {
     let arr = [];
     for (let i = 0, j = str.length; i < j; ++i) {
         arr.push(str.charCodeAt(i));
@@ -4940,7 +4947,7 @@ function StringToUint8Array(str) {
     return new Uint8Array(arr);
 }
  
-let plainText = "This is a test";
+let plainText = 'This is a test';
  
 function genGcmAeadParamsSpec(ivData, aadData, tagLen) {
     return {
@@ -4956,30 +4963,30 @@ function aes128Test() {
       let aesKeyData = new Uint8Array([0x53, 0xD9, 0xE7, 0x4C, 0x1C, 0x71, 0x17, 0xDB, 0xFA, 0x47, 0xD1, 0xD2, 0xCD, 0x61, 0x20, 0x9F]);
       let symKey = cryptoFramework.createSymKeyGenerator('AES128').convertKeySync({data: aesKeyData});
       let iv = cryptoFramework.createRandom().generateRandomSync(12);
-      let aeadParams = genGcmAeadParamsSpec(iv, new Uint8Array(0), 16);
+      let aeadParams = genGcmAeadParamsSpec(iv.data, new Uint8Array(0), 16);
       
       let cipher = cryptoFramework.createCipher('AES128|GCM|NoPadding');
       cipher.init(cryptoFramework.CryptoMode.ENCRYPT_MODE, symKey, aeadParams, function (err) {
           if (err) {
-              console.error('Encrypt init failed. Code: ' + err.code + " : " + err.message);
+              console.error(`Encrypt init failed. Code: ${err.code}, message: ${err.message}`);
               return;
           }
-          let inData = StringToUint8Array(plainText);
+          let inData = stringToUint8Array(plainText);
           cipher.doFinal({ data: inData }, function (err, encryptOutput) {
               if (err) {
-                  console.error('Encrypt doFinal failed. Code: ' + err.code + " : " + err.message);
+                  console.error(`Encrypt doFinal failed. Code: ${err.code}, message: ${err.message}`);
                   return;
               }
               console.info('Encrypt successfully. cipherText: ' + encryptOutput.data);
               let dec = cryptoFramework.createCipher('AES128|GCM|NoPadding');
               dec.init(cryptoFramework.CryptoMode.DECRYPT_MODE, symKey, aeadParams, function (err) {
                   if (err) {
-                      console.error('Decrypt init failed. Code: ' + err.code + " : " + err.message);
+                      console.error(`Decrypt init failed. Code: ${err.code}, message: ${err.message}`);
                       return;
                   }
                   dec.doFinal({ data: encryptOutput.data }, function (err, decryptOutput) {
                       if (err) {
-                          console.error('Decrypt doFinal failed. Code: ' + err.code + " : " + err.message);
+                          console.error(`Decrypt doFinal failed. Code: ${err.code}, message: ${err.message}`);
                       } else {
                           console.info('Decrypt successfully: ' + decryptOutput.data);
                       }
@@ -5082,7 +5089,7 @@ doFinal(data: DataBlob | null): Promise\<DataBlob>
 | Promise\<[DataBlob](#datablob)> | Promise对象，返回剩余数据的加/解密结果DataBlob。 |
 
 **错误码：**
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                                     |
 | -------- | -------------------------------------------- |
@@ -5188,7 +5195,7 @@ doFinalSync(data: DataBlob | null): DataBlob
 | [DataBlob](#datablob) | 返回剩余数据的加/解密结果DataBlob。 |
 
 **错误码：**
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                |
 | -------- | ----------------------- |
@@ -5246,7 +5253,7 @@ async function cipherBySync() {
     let symKeyGenerator = cryptoFramework.createSymKeyGenerator('AES128');
     let cipher = cryptoFramework.createCipher('AES128|GCM|PKCS7');
     let symKey = await symKeyGenerator.generateSymKey();
-    await cipher.init(cryptoFramework.CryptoMode.ENCRYPT_MODE, symKey, gcmParams);
+    cipher.initSync(cryptoFramework.CryptoMode.ENCRYPT_MODE, symKey, gcmParams);
     let message = 'This is a test';
     let plainText: cryptoFramework.DataBlob = { data: new Uint8Array(buffer.from(message, 'utf-8').buffer) };
     let encryptUpdate = cipher.updateSync(plainText);
@@ -5265,13 +5272,15 @@ JS示例：
 
 下述样例以对称算法为AES128，分组模式为GCM为例。
 
+<!--code_no_check-->
 ```xml
 <div class="container">
     <text class="TestTitle">Crypto测试</text>
     <input class="btn" @click="Aes128TestSync">Aes128加解密同步测试</input>
 </div>
 ```
- 
+
+<!--code_no_check-->
 ```css
 .container {
   width: 100%;
@@ -5301,11 +5310,12 @@ JS示例：
   font-size: 20fp;
 }
 ```
- 
+
+<!--code_no_check-->
 ```js
 import cryptoFramework from '@ohos.security.cryptoFramework';
  
-function StringToUint8Array(str) {
+function stringToUint8Array(str) {
     let arr = [];
     for (let i = 0, j = str.length; i < j; ++i) {
         arr.push(str.charCodeAt(i));
@@ -5327,9 +5337,9 @@ function aes128TestSync() {
       let aesKeyData = new Uint8Array([0x53, 0xD9, 0xE7, 0x4C, 0x1C, 0x71, 0x17, 0xDB, 0xFA, 0x47, 0xD1, 0xD2, 0xCD, 0x61, 0x20, 0x9F]);
       let symKey = cryptoFramework.createSymKeyGenerator('AES128').convertKeySync({data: aesKeyData});
       let iv = cryptoFramework.createRandom().generateRandomSync(12);
-      let aeadParams = genGcmAeadParamsSpec(iv, new Uint8Array(0), 16);
+      let aeadParams = genGcmAeadParamsSpec(iv.data, new Uint8Array(0), 16);
       let cipher = cryptoFramework.createCipher('AES128|GCM|NoPadding');
-      let inData = StringToUint8Array("This is a test");
+      let inData = stringToUint8Array('This is a test');
       cipher.initSync(cryptoFramework.CryptoMode.ENCRYPT_MODE, symKey, aeadParams);
       let encryptOutput = cipher.doFinalSync({ data: inData });
       console.info('Encrypt successfully. cipherText: ' + encryptOutput.data);
@@ -5357,7 +5367,7 @@ export default {
 
 setCipherSpec(itemType: CipherSpecItem, itemValue: Uint8Array): void
 
-设置加解密参数。常用的加解密参数直接通过[createCipher()](#cryptoframeworkcreatecipher) 来指定，剩余参数通过本接口指定。当前只支持RSA算法。
+设置加解密参数。常用的加解密参数通过[createCipher()](#cryptoframeworkcreatecipher)指定，剩余参数通过本接口指定。当前只支持RSA算法。
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
@@ -5374,7 +5384,7 @@ setCipherSpec(itemType: CipherSpecItem, itemValue: Uint8Array): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -5428,7 +5438,7 @@ getCipherSpec(itemType: CipherSpecItem): string | Uint8Array
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -5472,7 +5482,7 @@ createSign(algName: string): Sign
 
 | 参数名  | 类型   | 必填 | 说明                                                         |
 | ------- | ------ | ---- | ------------------------------------------------------------ |
-| algName | string | 是   | 指定签名算法：RSA、ECC、DSA、SM2<sup>10+</sup>、Ed25519<sup>11+</sup>和ML-DSA<sup>26.0.0+</sup>。使用RSA PKCS #1模式时需设置摘要；使用RSA PSS模式时需设置摘要和掩码摘要。签名时，通过设置OnlySign参数可传入数据摘要仅作签名。<br>支持的规格详见[签名验签规格](../../security/CryptoArchitectureKit/crypto-sign-sig-verify-overview.md)。 |
+| algName | string | 是   | 指定签名算法：RSA、ECC、DSA、SM2<sup>10+</sup>、Ed25519<sup>11+</sup>和ML-DSA（起始版本：26.0.0）。使用RSA PKCS #1模式时需设置摘要；使用RSA PSS模式时需设置摘要和掩码摘要。签名时，通过设置OnlySign参数可传入数据摘要仅作签名。<br>支持的规格详见[签名验签规格](../../security/CryptoArchitectureKit/crypto-sign-sig-verify-overview.md)。 |
 
 **返回值**：
 
@@ -5481,7 +5491,7 @@ createSign(algName: string): Sign
 | [Sign](#sign) | 返回对应算法的Sign实例。 |
 
 **错误码：**
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -5558,7 +5568,7 @@ Sign实例不支持重复初始化。
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -5596,7 +5606,7 @@ Sign实例不支持重复初始化。
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -5626,7 +5636,7 @@ Sign实例不支持重复调用initSync。
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -5667,7 +5677,7 @@ update(data: DataBlob, callback: AsyncCallback\<void>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -5713,7 +5723,7 @@ update(data: DataBlob): Promise\<void>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -5751,7 +5761,7 @@ updateSync(data: DataBlob): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -5813,121 +5823,15 @@ sign(data: DataBlob | null, callback: AsyncCallback\<DataBlob>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
-
-| 错误码ID | 错误信息               |
-| -------- | ---------------------- |
-| 401 | [Sync/Async] Invalid parameters. Possible causes: <br>1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types;<br>3. Parameter verification failed.|
-| 17620001 | Memory operation failed.          |
-| 17620002 | Failed to obtain the native object or convert parameters.         |
-| 17620003 | Parameter check failed. <br>适用版本：26.0.0+|
-| 17630001 | Crypto operation error. |
-
-### sign
-
-sign(data: DataBlob): Promise\<DataBlob>
-
-对数据进行签名，返回签名结果。使用Promise异步回调。Sign类不支持重复调用sign。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-**系统能力：**
-- API版本12+：SystemCapability.Security.CryptoFramework.Signature
-- API版本9-11：SystemCapability.Security.CryptoFramework
-
-**参数：**
-
-| 参数名 | 类型                  | 必填 | 说明               |
-| ---- | --------------------- | ---- | -------------------- |
-| data | [DataBlob](#datablob) | 是   | 待签名的数据。       |
-
-**返回值：**
-
-| 类型                            | 说明                                             |
-| ------------------------------- | ------------------------------------------------ |
-| Promise\<[DataBlob](#datablob)> | Promise对象，返回签名结果。 |
-
-**错误码：**
-
 以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
-| 错误码ID | 错误信息                                          |
-| -------- | ------------------------------------------------- |
+| 错误码ID | 错误信息               |
+| -------- | ---------------------- |
 | 401 | [Sync/Async] Invalid parameters. Possible causes: <br>1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types;<br>3. Parameter verification failed.|
-| 17620001 | Memory operation failed.                                     |
-| 17620002 | Failed to obtain the native object or convert parameters.                                    |
+| 17620001 | Memory operation failed.          |
+| 17620002 | Failed to obtain the native object or convert parameters.         |
 | 17620003 | Parameter check failed. <br>适用版本：26.0.0+|
 | 17630001 | Crypto operation error. |
-
-### sign<sup>10+</sup>
-
-sign(data: DataBlob | null): Promise\<DataBlob>
-
-对数据进行签名。使用Promise异步回调。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-**系统能力：**
-- API版本12+：SystemCapability.Security.CryptoFramework.Signature
-- API版本10-11：SystemCapability.Security.CryptoFramework
-
-**参数：**
-
-| 参数名 | 类型     | 必填 | 说明       |
-| ------ | -------- | ---- | ---------- |
-| data   | [DataBlob](#datablob) \| null<sup>10+</sup>  | 是   | 传入的消息。 |
-
-**返回值：**
-
-| 类型           | 说明          |
-| -------------- | ------------- |
-| Promise\<[DataBlob](#datablob)> | Promise对象，返回签名结果。 |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
-
-| 错误码ID | 错误信息               |
-| -------- | ---------------------- |
-| 401 | [Sync/Async] Invalid parameters. Possible causes: <br>1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types;<br>3. Parameter verification failed.|
-| 17620001 | Memory operation failed.          |
-| 17620002 | Failed to obtain the native object or convert parameters.         |
-| 17630001 | Crypto operation error. |
-| 17620003 | Parameter check failed. <br>适用版本：26.0.0+ |
-
-### signSync<sup>12+</sup>
-
-signSync(data: DataBlob | null): DataBlob
-
-对数据进行签名，通过同步方式返回签名结果。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-**系统能力：** SystemCapability.Security.CryptoFramework.Signature
-
-**参数：**
-
-| 参数名 | 类型     | 必填 | 说明       |
-| ------ | -------- | ---- | ---------- |
-| data   | [DataBlob](#datablob) \| null  | 是   | 传入的消息。 |
-
-**返回值：**
-
-| 类型           | 说明          |
-| -------------- | ------------- |
-| [DataBlob](#datablob) | 返回签名结果。 |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
-
-| 错误码ID | 错误信息               |
-| -------- | ---------------------- |
-| 401 | [Sync] Invalid parameters. Possible causes: <br>1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types;<br>3. Parameter verification failed.|
-| 17620001 | Memory operation failed.          |
-| 17620002 | Failed to obtain the native object or convert parameters.         |
-| 17630001 | Crypto operation error. |
-| 17620003 | Parameter check failed. <br>适用版本：26.0.0+ |
 
 **示例：**
 
@@ -6009,6 +5913,78 @@ function signByCallback() {
 }
 ```
 
+### sign
+
+sign(data: DataBlob): Promise\<DataBlob>
+
+对数据进行签名，返回签名结果。使用Promise异步回调。Sign类不支持重复调用sign。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+**系统能力：**
+- API版本12+：SystemCapability.Security.CryptoFramework.Signature
+- API版本9-11：SystemCapability.Security.CryptoFramework
+
+**参数：**
+
+| 参数名 | 类型                  | 必填 | 说明               |
+| ---- | --------------------- | ---- | -------------------- |
+| data | [DataBlob](#datablob) | 是   | 待签名的数据。       |
+
+**返回值：**
+
+| 类型                            | 说明                                             |
+| ------------------------------- | ------------------------------------------------ |
+| Promise\<[DataBlob](#datablob)> | Promise对象，返回签名结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
+
+| 错误码ID | 错误信息                                          |
+| -------- | ------------------------------------------------- |
+| 401 | [Sync/Async] Invalid parameters. Possible causes: <br>1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types;<br>3. Parameter verification failed.|
+| 17620001 | Memory operation failed.                                     |
+| 17620002 | Failed to obtain the native object or convert parameters.                                    |
+| 17620003 | Parameter check failed. <br>适用版本：26.0.0+|
+| 17630001 | Crypto operation error. |
+
+### sign<sup>10+</sup>
+
+sign(data: DataBlob | null): Promise\<DataBlob>
+
+对数据进行签名。使用Promise异步回调。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+**系统能力：**
+- API版本12+：SystemCapability.Security.CryptoFramework.Signature
+- API版本10-11：SystemCapability.Security.CryptoFramework
+
+**参数：**
+
+| 参数名 | 类型     | 必填 | 说明       |
+| ------ | -------- | ---- | ---------- |
+| data   | [DataBlob](#datablob) \| null<sup>10+</sup>  | 是   | 传入的消息。 |
+
+**返回值：**
+
+| 类型           | 说明          |
+| -------------- | ------------- |
+| Promise\<[DataBlob](#datablob)> | Promise对象，返回签名结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
+
+| 错误码ID | 错误信息               |
+| -------- | ---------------------- |
+| 401 | [Sync/Async] Invalid parameters. Possible causes: <br>1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types;<br>3. Parameter verification failed.|
+| 17620001 | Memory operation failed.          |
+| 17620002 | Failed to obtain the native object or convert parameters.         |
+| 17630001 | Crypto operation error. |
+| 17620003 | Parameter check failed. <br>适用版本：26.0.0+ |
+
 **示例：**
 
 此外，更多签名验签的完整示例可参考[签名验签开发指导](../../security/CryptoArchitectureKit/crypto-rsa-sign-sig-verify.md)。
@@ -6080,6 +6056,40 @@ async function signByPromise() {
   }
 }
 ```
+
+### signSync<sup>12+</sup>
+
+signSync(data: DataBlob | null): DataBlob
+
+对数据进行签名，通过同步方式返回签名结果。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.Security.CryptoFramework.Signature
+
+**参数：**
+
+| 参数名 | 类型     | 必填 | 说明       |
+| ------ | -------- | ---- | ---------- |
+| data   | [DataBlob](#datablob) \| null  | 是   | 传入的消息。 |
+
+**返回值：**
+
+| 类型           | 说明          |
+| -------------- | ------------- |
+| [DataBlob](#datablob) | 返回签名结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
+
+| 错误码ID | 错误信息               |
+| -------- | ---------------------- |
+| 401 | [Sync] Invalid parameters. Possible causes: <br>1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types;<br>3. Parameter verification failed.|
+| 17620001 | Memory operation failed.          |
+| 17620002 | Failed to obtain the native object or convert parameters.         |
+| 17630001 | Crypto operation error. |
+| 17620003 | Parameter check failed. <br>适用版本：26.0.0+ |
 
 **示例：**
 
@@ -6210,7 +6220,7 @@ setSignSpec(itemType: SignSpecItem, itemValue: number \| Uint8Array): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -6263,7 +6273,7 @@ setSignSpec(itemType: SignSpecItem, itemValue: number \| Uint8Array \| boolean):
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -6316,7 +6326,7 @@ getSignSpec(itemType: SignSpecItem): string | number
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -6361,7 +6371,7 @@ createVerify(algName: string): Verify
 
 | 参数名  | 类型   | 必填 | 说明                                                         |
 | ------- | ------ | ---- | ------------------------------------------------------------ |
-| algName | string | 是   | 指定验签算法：RSA、ECC、DSA、SM2<sup>10+</sup>、Ed25519<sup>11+</sup>和ML-DSA<sup>26.0.0+</sup>。使用RSA PKCS #1模式时需设置摘要；使用RSA PSS模式时需设置摘要和掩码摘要。使用RSA算法验签时，设置Recover参数可支持验签恢复。<br>支持的规格详见[签名验签规格](../../security/CryptoArchitectureKit/crypto-sign-sig-verify-overview.md)。 |
+| algName | string | 是   | 指定验签算法：RSA、ECC、DSA、SM2<sup>10+</sup>、Ed25519<sup>11+</sup>和ML-DSA（起始版本：26.0.0）。使用RSA PKCS #1模式时需设置摘要；使用RSA PSS模式时需设置摘要和掩码摘要。使用RSA算法验签时，设置Recover参数可支持验签恢复。<br>支持的规格详见[签名验签规格](../../security/CryptoArchitectureKit/crypto-sign-sig-verify-overview.md)。 |
 
 **返回值**：
 
@@ -6371,7 +6381,7 @@ createVerify(algName: string): Verify
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -6442,7 +6452,7 @@ init(pubKey: PubKey, callback: AsyncCallback\<void>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -6478,7 +6488,7 @@ init(pubKey: PubKey): Promise\<void>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -6506,7 +6516,7 @@ initSync(pubKey: PubKey): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -6547,7 +6557,7 @@ update(data: DataBlob, callback: AsyncCallback\<void>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -6593,7 +6603,7 @@ update(data: DataBlob): Promise\<void>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -6631,7 +6641,7 @@ updateSync(data: DataBlob): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -6695,124 +6705,15 @@ verify(data: DataBlob | null, signatureData: DataBlob, callback: AsyncCallback\<
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
-
-| 错误码ID | 错误信息               |
-| -------- | ---------------------- |
-| 401 | [Sync/Async] Invalid parameters. Possible causes: <br>1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types;<br>3. Parameter verification failed.|
-| 17620001 | Memory operation failed.          |
-| 17620002 | Failed to obtain the native object or convert parameters.         |
-| 17620003 | Parameter check failed. <br>适用版本：26.0.0+|
-| 17630001 | Crypto operation error. |
-
-### verify
-
-verify(data: DataBlob, signatureData: DataBlob): Promise\<boolean>
-
-对数据进行验签，返回验签结果。使用Promise异步回调。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-**系统能力：**
-- API版本12+：SystemCapability.Security.CryptoFramework.Signature
-- API版本9-11：SystemCapability.Security.CryptoFramework
-
-**参数：**
-
-| 参数名        | 类型                  | 必填 | 说明               |
-| ------------ | --------------------- | ---- | -------------------- |
-| data         | [DataBlob](#datablob) | 是   | 待验签的数据。       |
-| signatureData | [DataBlob](#datablob) | 是   | 签名数据。           |
-
-**返回值：**
-
-| 类型             | 说明                                             |
-| ---------------- | ------------------------------------------------ |
-| Promise\<boolean> | Promise对象，返回验签结果。true表示验签成功，false表示验签失败。 |
-
-**错误码：**
-
 以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
-| 错误码ID | 错误信息                                          |
-| -------- | ------------------------------------------------- |
+| 错误码ID | 错误信息               |
+| -------- | ---------------------- |
 | 401 | [Sync/Async] Invalid parameters. Possible causes: <br>1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types;<br>3. Parameter verification failed.|
-| 17620001 | Memory operation failed.                                     |
-| 17620002 | Failed to obtain the native object or convert parameters.                                    |
+| 17620001 | Memory operation failed.          |
+| 17620002 | Failed to obtain the native object or convert parameters.         |
 | 17620003 | Parameter check failed. <br>适用版本：26.0.0+|
 | 17630001 | Crypto operation error. |
-
-### verify<sup>10+</sup>
-
-verify(data: DataBlob | null, signatureData: DataBlob): Promise\<boolean>
-
-对数据进行验签。使用Promise异步回调。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-**系统能力：**
-- API版本12+：SystemCapability.Security.CryptoFramework.Signature
-- API版本10-11：SystemCapability.Security.CryptoFramework
-
-**参数：**
-
-| 参数名        | 类型     | 必填 | 说明       |
-| ------------- | -------- | ---- | ---------- |
-| data          | [DataBlob](#datablob) \| null<sup>10+</sup>  | 是   | 传入的消息。API 10之前只支持DataBlob， API 10之后增加支持null。 |
-| signatureData | [DataBlob](#datablob)  | 是   | 签名数据。  |
-
-**返回值：**
-
-| 类型              | 说明                           |
-| ----------------- | ------------------------------ |
-| Promise\<boolean> | Promise对象，表示验签结果。返回true表示验签成功，返回false表示验签失败。 |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
-
-| 错误码ID | 错误信息               |
-| -------- | ---------------------- |
-| 401 | [Sync/Async] Invalid parameters. Possible causes: <br>1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types;<br>3. Parameter verification failed.|
-| 17620001 | Memory operation failed.          |
-| 17620002 | Failed to obtain the native object or convert parameters.         |
-| 17630001 | Crypto operation error. |
-| 17620003 | Parameter check failed. <br>适用版本：26.0.0+ |
-
-### verifySync<sup>12+</sup>
-
-verifySync(data: DataBlob | null, signatureData: DataBlob): boolean
-
-对数据进行验签，通过同步方式返回验签结果。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-**系统能力：** SystemCapability.Security.CryptoFramework.Signature
-
-**参数：**
-
-| 参数名        | 类型     | 必填 | 说明       |
-| ------------- | -------- | ---- | ---------- |
-| data          | [DataBlob](#datablob) \| null  | 是   | 传入的消息。 |
-| signatureData | [DataBlob](#datablob)  | 是   | 签名数据。  |
-
-**返回值：**
-
-| 类型              | 说明                           |
-| ----------------- | ------------------------------ |
-| boolean | 同步返回值，表示验签是否通过。true为通过，false为不通过。 |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
-
-| 错误码ID | 错误信息               |
-| -------- | ---------------------- |
-| 401 | [Sync] Invalid parameters. Possible causes: <br>1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types;<br>3. Parameter verification failed.|
-| 17620001 | Memory operation failed.          |
-| 17620002 | Failed to obtain the native object or convert parameters.         |
-| 17630001 | Crypto operation error. |
-| 17620003 | Parameter check failed. <br>适用版本：26.0.0+ |
 
 **示例：**
 
@@ -6904,6 +6805,80 @@ function verifyByCallback() {
 }
 ```
 
+### verify
+
+verify(data: DataBlob, signatureData: DataBlob): Promise\<boolean>
+
+对数据进行验签，返回验签结果。使用Promise异步回调。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+**系统能力：**
+- API版本12+：SystemCapability.Security.CryptoFramework.Signature
+- API版本9-11：SystemCapability.Security.CryptoFramework
+
+**参数：**
+
+| 参数名        | 类型                  | 必填 | 说明               |
+| ------------ | --------------------- | ---- | -------------------- |
+| data         | [DataBlob](#datablob) | 是   | 待验签的数据。       |
+| signatureData | [DataBlob](#datablob) | 是   | 签名数据。           |
+
+**返回值：**
+
+| 类型             | 说明                                             |
+| ---------------- | ------------------------------------------------ |
+| Promise\<boolean> | Promise对象，返回验签结果。true表示验签成功，false表示验签失败。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
+
+| 错误码ID | 错误信息                                          |
+| -------- | ------------------------------------------------- |
+| 401 | [Sync/Async] Invalid parameters. Possible causes: <br>1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types;<br>3. Parameter verification failed.|
+| 17620001 | Memory operation failed.                                     |
+| 17620002 | Failed to obtain the native object or convert parameters.                                    |
+| 17620003 | Parameter check failed. <br>适用版本：26.0.0+|
+| 17630001 | Crypto operation error. |
+
+### verify<sup>10+</sup>
+
+verify(data: DataBlob | null, signatureData: DataBlob): Promise\<boolean>
+
+对数据进行验签。使用Promise异步回调。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+**系统能力：**
+- API版本12+：SystemCapability.Security.CryptoFramework.Signature
+- API版本10-11：SystemCapability.Security.CryptoFramework
+
+**参数：**
+
+| 参数名        | 类型     | 必填 | 说明       |
+| ------------- | -------- | ---- | ---------- |
+| data          | [DataBlob](#datablob) \| null<sup>10+</sup>  | 是   | 传入的消息。API 10之前只支持DataBlob， API 10之后增加支持null。 |
+| signatureData | [DataBlob](#datablob)  | 是   | 签名数据。  |
+
+**返回值：**
+
+| 类型              | 说明                           |
+| ----------------- | ------------------------------ |
+| Promise\<boolean> | Promise对象，表示验签结果。返回true表示验签成功，返回false表示验签失败。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
+
+| 错误码ID | 错误信息               |
+| -------- | ---------------------- |
+| 401 | [Sync/Async] Invalid parameters. Possible causes: <br>1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types;<br>3. Parameter verification failed.|
+| 17620001 | Memory operation failed.          |
+| 17620002 | Failed to obtain the native object or convert parameters.         |
+| 17630001 | Crypto operation error. |
+| 17620003 | Parameter check failed. <br>适用版本：26.0.0+ |
+
 **示例：**
 
 更多示例请参见[签名验签开发指导](../../security/CryptoArchitectureKit/crypto-rsa-sign-sig-verify.md)。
@@ -6985,6 +6960,41 @@ async function verifyByPromise() {
   }
 }
 ```
+
+### verifySync<sup>12+</sup>
+
+verifySync(data: DataBlob | null, signatureData: DataBlob): boolean
+
+对数据进行验签，通过同步方式返回验签结果。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.Security.CryptoFramework.Signature
+
+**参数：**
+
+| 参数名        | 类型     | 必填 | 说明       |
+| ------------- | -------- | ---- | ---------- |
+| data          | [DataBlob](#datablob) \| null  | 是   | 传入的消息。 |
+| signatureData | [DataBlob](#datablob)  | 是   | 签名数据。  |
+
+**返回值：**
+
+| 类型              | 说明                           |
+| ----------------- | ------------------------------ |
+| boolean | 同步返回值，表示验签是否通过。true为通过，false为不通过。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
+
+| 错误码ID | 错误信息               |
+| -------- | ---------------------- |
+| 401 | [Sync] Invalid parameters. Possible causes: <br>1. Mandatory parameters are left unspecified;<br>2. Incorrect parameter types;<br>3. Parameter verification failed.|
+| 17620001 | Memory operation failed.          |
+| 17620002 | Failed to obtain the native object or convert parameters.         |
+| 17630001 | Crypto operation error. |
+| 17620003 | Parameter check failed. <br>适用版本：26.0.0+ |
 
 **示例：**
 
@@ -7096,7 +7106,7 @@ recover(signatureData: DataBlob): Promise\<DataBlob | null>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -7212,7 +7222,7 @@ recoverSync(signatureData: DataBlob): DataBlob | null
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -7226,7 +7236,7 @@ recoverSync(signatureData: DataBlob): DataBlob | null
 
 setVerifySpec(itemType: SignSpecItem, itemValue: number): void
 
-设置验签参数。常用的验签参数直接通过[createVerify()](#cryptoframeworkcreateverify) 来指定，剩余参数通过本接口指定。
+设置验签参数。常用的验签参数通过[createVerify()](#cryptoframeworkcreateverify)指定，剩余参数通过本接口指定。
 
 支持RSA算法和SM2算法，从API版本11开始，支持SM2算法设置验签参数。
 
@@ -7261,7 +7271,7 @@ setVerifySpec(itemType: SignSpecItem, itemValue: number): void
 
 setVerifySpec(itemType: SignSpecItem, itemValue: number \| Uint8Array): void
 
-设置验签参数。常用的验签参数直接通过[createVerify()](#cryptoframeworkcreateverify) 来指定，剩余参数通过本接口指定。
+设置验签参数。常用的验签参数通过[createVerify()](#cryptoframeworkcreateverify)指定，剩余参数通过本接口指定。
 
 支持RSA算法和SM2算法，从API版本11开始，支持SM2算法设置验签参数。
 
@@ -7282,7 +7292,7 @@ setVerifySpec(itemType: SignSpecItem, itemValue: number \| Uint8Array): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -7336,7 +7346,7 @@ setVerifySpec(itemType: SignSpecItem, itemValue: number \| Uint8Array \| boolean
 | itemValue | number \| Uint8Array \| boolean | 是   | 用于指定验签参数的具体值，具体参数含义请参见[SignSpecItem](#signspecitem10)。 |
 
 **错误码：**
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -7389,7 +7399,7 @@ getVerifySpec(itemType: SignSpecItem): string | number
 | string \| number | 获取的验签参数的具体值。 |
 
 **错误码：**
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -7434,7 +7444,7 @@ createKeyAgreement(algName: string): KeyAgreement
 
 | 参数名  | 类型   | 必填 | 说明                                                         |
 | ------- | ------ | ---- | ------------------------------------------------------------ |
-| algName | string | 是   | 指定密钥协商算法：目前仅支持ECDH，从API版本11开始，增加支持X25519和DH。<br>支持的规格详见[密钥协商规格](../../security/CryptoArchitectureKit/crypto-key-agreement-overview.md)。 |
+| algName | string | 是   | 指定密钥协商算法：支持ECDH密钥协商（字符串参数如"ECC256"等），自API版本11起还支持基于Curve25519的X25519密钥协商（字符串参数"X25519"）以及DH密钥协商（字符串参数如"DH_modp1536"、"DH"等）。<br>支持的规格详见[密钥协商规格](../../security/CryptoArchitectureKit/crypto-key-agreement-overview.md)。 |
 
 **返回值**：
 
@@ -7444,7 +7454,7 @@ createKeyAgreement(algName: string): KeyAgreement
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -7504,7 +7514,7 @@ generateSecret(priKey: PriKey, pubKey: PubKey, callback: AsyncCallback\<DataBlob
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -7540,7 +7550,7 @@ generateSecret(priKey: PriKey, pubKey: PubKey): Promise\<DataBlob>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -7574,7 +7584,7 @@ generateSecretSync(priKey: PriKey, pubKey: PubKey): DataBlob
 |[DataBlob](#datablob) | 共享密钥。 |
 
 **错误码：**
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -7684,7 +7694,7 @@ createMd(algName: string): Md
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
@@ -7752,7 +7762,7 @@ update(input: DataBlob, callback: AsyncCallback\<void>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -7794,7 +7804,7 @@ update(input: DataBlob): Promise\<void>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -7826,7 +7836,7 @@ updateSync(input: DataBlob): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -7949,6 +7959,7 @@ async function mdByPromise() {
 
 JS示例：
 
+<!--code_no_check-->
 ```xml
 <div class="container">
     <text class="TestTitle">Crypto测试</text>
@@ -7956,6 +7967,7 @@ JS示例：
 </div>
 ```
 
+<!--code_no_check-->
 ```css
 .container {
   width: 100%;
@@ -7986,10 +7998,11 @@ JS示例：
 }
 ```
 
+<!--code_no_check-->
 ```js
 import cryptoFramework from '@ohos.security.cryptoFramework';
 
-function StringToUint8Array(str) {
+function stringToUint8Array(str) {
     let arr = [];
     for (let i = 0, j = str.length; i < j; ++i) {
         arr.push(str.charCodeAt(i));
@@ -7997,27 +8010,25 @@ function StringToUint8Array(str) {
     return new Uint8Array(arr);
 }
 
-let plainText = "123456";
+let plainText = '123456';
 
 function mdTest() {
-    let inData = StringToUint8Array(plainText);
+    let inData = stringToUint8Array(plainText);
     let md = cryptoFramework.createMd('SHA256');
     console.info('createMd ' + typeof md);
 
     md.update({data: inData}, function (finishErr) {
         if (finishErr) {
-            console.error('Digest update failed. Code: ' + finishErr.code + " : " + finishErr.message);
-        } else {
-            console.info('Digest update successfully.');
+            console.error(`Digest update failed. Code: ${finishErr.code}, message: ${finishErr.message}`);
+            return;
         }
-    })
-
-    md.digest(function (finishErr, digestOutput){
-        if (finishErr) {
-            console.error('Digest failed. Code: ' + finishErr.code + " : " + finishErr.message);
-        } else {
-            console.info('Digest successfully:' + digestOutput);
-        }
+        md.digest(function (finishErr, digestOutput) {
+            if (finishErr) {
+                console.error(`Digest failed. Code: ${finishErr.code}, message: ${finishErr.message}`);
+            } else {
+                console.info('Digest successfully:' + digestOutput);
+            }
+        })
     })
 }
 
@@ -8051,7 +8062,7 @@ digestSync(): DataBlob
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -8086,6 +8097,7 @@ function mdBySync() {
 
 JS示例：
 
+<!--code_no_check-->
 ```xml
 <div class="container">
     <text class="TestTitle">Crypto测试</text>
@@ -8093,6 +8105,7 @@ JS示例：
 </div>
 ```
 
+<!--code_no_check-->
 ```css
 .container {
   width: 100%;
@@ -8123,10 +8136,11 @@ JS示例：
 }
 ```
 
+<!--code_no_check-->
 ```js
 import cryptoFramework from '@ohos.security.cryptoFramework';
 
-function StringToUint8Array(str) {
+function stringToUint8Array(str) {
     let arr = [];
     for (let i = 0, j = str.length; i < j; ++i) {
         arr.push(str.charCodeAt(i));
@@ -8139,7 +8153,7 @@ function mdTestSync() {
     let message = 'mdTestMessage';
     try {
         let md = cryptoFramework.createMd(mdAlgName);
-        md.updateSync({ data: StringToUint8Array(message) });
+        md.updateSync({ data: stringToUint8Array(message) });
         let mdResult = md.digestSync();
         console.info('Digest successfully. result:' + mdResult.data);
         let mdLen = md.getMdLength();
@@ -8357,7 +8371,7 @@ createMac(algName: string): Mac
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
@@ -8406,7 +8420,7 @@ createMac(macSpec: MacSpec): Mac
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
@@ -8475,7 +8489,7 @@ init(key: SymKey, callback: AsyncCallback\<void>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -8509,7 +8523,7 @@ init(key: SymKey): Promise\<void>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -8536,7 +8550,7 @@ initSync(key: SymKey): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -8569,7 +8583,7 @@ update(input: DataBlob, callback: AsyncCallback\<void>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -8607,7 +8621,7 @@ update(input: DataBlob): Promise\<void>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -8639,7 +8653,7 @@ updateSync(input: DataBlob): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -8651,7 +8665,7 @@ updateSync(input: DataBlob): void
 
 doFinal(callback: AsyncCallback\<DataBlob>): void
 
-完成MAC计算并获取MAC计算结果。使用callback异步回调。
+完成MAC计算并获取结果。使用callback异步回调。
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
@@ -8723,13 +8737,15 @@ JS示例：
 
 下述样例以摘要算法为SHA256，对称算法为HMAC为例。
 
+<!--code_no_check-->
 ```xml
 <div class="container">
     <text class="TestTitle">Crypto测试</text>
     <input class="btn" @click="HmacTest">Hmac异步测试</input>
 </div>
 ```
- 
+
+<!--code_no_check-->
 ```css
 .container {
   width: 100%;
@@ -8759,11 +8775,12 @@ JS示例：
   font-size: 20fp;
 }
 ```
- 
+
+<!--code_no_check-->
 ```js
 import cryptoFramework from '@ohos.security.cryptoFramework';
  
-function StringToUint8Array(str) {
+function stringToUint8Array(str) {
     let arr = [];
     for (let i = 0, j = str.length; i < j; ++i) {
         arr.push(str.charCodeAt(i));
@@ -8771,34 +8788,34 @@ function StringToUint8Array(str) {
     return new Uint8Array(arr);
 }
  
-let plainText = "hmacTestMessage";
+let plainText = 'hmacTestMessage';
  
 function hmacTest() {
   try {
       let hmacSpec = { algName: 'HMAC', mdName: 'SHA256' };
-      let keyData = StringToUint8Array("12345678abcdefgh");
+      let keyData = stringToUint8Array('12345678abcdefgh');
       let mac = cryptoFramework.createMac(hmacSpec);
       console.info('createMac ' + typeof mac);
   
       let symKeyGenerator = cryptoFramework.createSymKeyGenerator('HMAC');
       symKeyGenerator.convertKey({ data: keyData }, function (err, symKey) {
           if (err) {
-              console.error('convertKey failed. Code: ' + err.code + " : " + err.message);
+              console.error(`convertKey failed. Code: ${err.code}, message: ${err.message}`);
               return;
           }
           mac.init(symKey, function (err) {
               if (err) {
-                  console.error('Mac init failed. Code: ' + err.code + " : " + err.message);
+                  console.error(`Mac init failed. Code: ${err.code}, message: ${err.message}`);
                   return;
               }
-              mac.update({ data: StringToUint8Array(plainText) }, function (err) {
+              mac.update({ data: stringToUint8Array(plainText) }, function (err) {
                   if (err) {
-                      console.error('Mac update failed. Code: ' + err.code + " : " + err.message);
+                      console.error(`Mac update failed. Code: ${err.code}, message: ${err.message}`);
                       return;
                   }
                   mac.doFinal(function (err, output) {
                       if (err) {
-                          console.error('Mac doFinal failed. Code: ' + err.code + " : " + err.message);
+                          console.error(`Mac doFinal failed. Code: ${err.code}, message: ${err.message}`);
                       } else {
                           console.info('Mac doFinal successfully: ' + output.data);
                           console.info('Mac len: ' + mac.getMacLength());
@@ -8826,7 +8843,7 @@ export default {
 
 doFinal(): Promise\<DataBlob>
 
-完成MAC计算并获取MAC计算结果。使用Promise异步回调。
+完成MAC计算并获取结果。使用Promise异步回调。
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
@@ -8842,7 +8859,7 @@ doFinal(): Promise\<DataBlob>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -8881,7 +8898,7 @@ async function hmacByPromise() {
 
 doFinalSync(): DataBlob
 
-通过同步方式完成MAC计算并获取MAC计算结果。
+通过同步方式完成MAC计算并获取结果。
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
@@ -8895,7 +8912,7 @@ doFinalSync(): DataBlob
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -8939,13 +8956,15 @@ JS示例：
 
 下述样例以摘要算法为SHA256，对称算法为HMAC为例。
 
+<!--code_no_check-->
 ```xml
 <div class="container">
     <text class="TestTitle">Crypto测试</text>
     <input class="btn" @click="HmacTestSync">Hmac同步测试</input>
 </div>
 ```
- 
+
+<!--code_no_check-->
 ```css
 .container {
   width: 100%;
@@ -8975,11 +8994,12 @@ JS示例：
   font-size: 20fp;
 }
 ```
- 
+
+<!--code_no_check-->
 ```js
 import cryptoFramework from '@ohos.security.cryptoFramework';
  
-function StringToUint8Array(str) {
+function stringToUint8Array(str) {
     let arr = [];
     for (let i = 0, j = str.length; i < j; ++i) {
         arr.push(str.charCodeAt(i));
@@ -8990,13 +9010,13 @@ function StringToUint8Array(str) {
 function hmacTestSync() {
   try {
       let hmacSpec = { algName: 'HMAC', mdName: 'SHA256' };
-      let keyData = StringToUint8Array("12345678abcdefgh");
-      let message = "hmacTestMessage";
+      let keyData = stringToUint8Array('12345678abcdefgh');
+      let message = 'hmacTestMessage';
       let mac = cryptoFramework.createMac(hmacSpec);
       let symKeyGenerator = cryptoFramework.createSymKeyGenerator('HMAC');
       let symKey = symKeyGenerator.convertKeySync({ data: keyData });
       mac.initSync(symKey);
-      mac.updateSync({ data: StringToUint8Array(message) });
+      mac.updateSync({ data: stringToUint8Array(message) });
       let macOutput = mac.doFinalSync();
       console.info('Mac doFinal successfully: ' + macOutput.data);
   } catch (error) {
@@ -9034,7 +9054,7 @@ getMacLength(): number
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -9165,7 +9185,7 @@ generateRandom(len: number, callback: AsyncCallback\<DataBlob>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -9218,7 +9238,7 @@ generateRandom(len: number): Promise\<DataBlob>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -9245,6 +9265,7 @@ promiseGenerateRand.then(randData => {
 
 JS示例：
 
+<!--code_no_check-->
 ```xml
 <div class="container">
     <text class="TestTitle">Crypto测试</text>
@@ -9252,6 +9273,7 @@ JS示例：
 </div>
 ```
 
+<!--code_no_check-->
 ```css
 .container {
   width: 100%;
@@ -9282,6 +9304,7 @@ JS示例：
 }
 ```
 
+<!--code_no_check-->
 ```js
 import cryptoFramework from '@ohos.security.cryptoFramework';
 
@@ -9292,7 +9315,7 @@ function randTest() {
 
     rand.generateRandom(12, function (finishErr, randData) {
         if (finishErr) {
-            console.error('GenerateRandom failed. Code:' + finishErr.code + ' : ' + finishErr.message);
+            console.error(`GenerateRandom failed. Code: ${finishErr.code}, message: ${finishErr.message}`);
         } else {
             console.info('GenerateRandom successfully: ' + randData);
         }
@@ -9339,7 +9362,7 @@ generateRandomSync(len: number): DataBlob
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -9371,6 +9394,7 @@ try {
 
 JS示例：
 
+<!--code_no_check-->
 ```xml
 <div class="container">
     <text class="TestTitle">Crypto测试</text>
@@ -9378,6 +9402,7 @@ JS示例：
 </div>
 ```
 
+<!--code_no_check-->
 ```css
 .container {
   width: 100%;
@@ -9408,6 +9433,7 @@ JS示例：
 }
 ```
 
+<!--code_no_check-->
 ```js
 import cryptoFramework from '@ohos.security.cryptoFramework';
 
@@ -9450,7 +9476,7 @@ enableHardwareEntropy(): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息           |
 | -------- | ----------------- |
@@ -9560,7 +9586,7 @@ createKdf(algName: string): Kdf
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -9619,7 +9645,7 @@ generateSecret(params: KdfSpec, callback: AsyncCallback\<DataBlob>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -9698,7 +9724,7 @@ generateSecret(params: KdfSpec): Promise\<DataBlob>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -9775,7 +9801,7 @@ generateSecretSync(params: KdfSpec): DataBlob
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息               |
 | -------- | ---------------------- |
@@ -9997,7 +10023,7 @@ createKem(algNameId: KemAlgNameId): Kem
 
 **错误码：**
 
-以下错误码的详细介绍请参见[cryptoFramework错误码](errorcode-crypto-framework.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[cryptoFramework错误码](errorcode-crypto-framework.md)。
 
 | 错误码ID | 错误信息                                                  |
 | -------- | --------------------------------------------------------- |

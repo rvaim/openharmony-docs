@@ -11,7 +11,7 @@ status: active
 <!--Owner: @hanzhengshi-->
 <!--Designer: @chris2981-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 使用[AVMetadataExtractor](media-kit-intro.md#avmetadataextractor)可以实现从本地或网络媒体资源中获取元数据，如编码格式、分辨率、音频专辑封面和视频缩略图等。本指南将以获取一个媒体资源的元数据作为示例，向开发者讲解AVMetadataExtractor元数据相关功能。
 
@@ -67,7 +67,7 @@ status: active
        // 设置dataSrc描述符，通过callback从文件中获取资源，写入buffer中。
        let dataSrc: media.AVDataSrcDescriptor = {
          fileSize: fileSize,
-         callback: (buffer, len: number, pos: number) => {
+         callback: (buffer, len: number, pos?: number) => {
            if (buffer == undefined || len == undefined || pos == undefined) {
              console.error(TAG, `dataSrc callback param invalid`);
              return -1;
@@ -111,7 +111,7 @@ status: active
      // 创建AVMetadataExtractor对象。
      let avMetadataExtractor: media.AVMetadataExtractor = await media.createAVMetadataExtractor();
      // 调用setUrlSource设置网络点播媒体资源URL，用来获取在线音视频元数据和在线视频缩略图。
-     let url: string = '/test.mp4';
+     let url: string = 'https://example.com/test.mp4';
      let headers: Record<string, string> = {
        'User-Agent' : 'User-Agent-Value'
      };

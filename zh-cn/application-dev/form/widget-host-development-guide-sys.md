@@ -66,7 +66,7 @@
 formHost提供一系列的卡片使用方接口，来操作卡片的更新、删除等行为，具体的API介绍详见[@ohos.app.form.formHost (formHost)(系统接口)](../reference/apis-form-kit/js-apis-app-form-formHost-sys.md)。
 
 ## 卡片使用方示例
-<!-- @[form_host_index](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Form/FormHost/entry/src/main/ets/pages/Index.ets) -->
+<!-- @[form_host_index](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Form/FormHost/entry/src/main/ets/pages/Index.ets) --> 
 
 ``` TypeScript
 import { HashMap, HashSet } from '@kit.ArkTS';
@@ -214,7 +214,7 @@ struct formHostSample {
       formHost.deleteForm(id).then(() => {
         hilog.info(DOMAIN_NUMBER, TAG, `formHost deleteForm success, formid: ${id}`);
       }).catch((error: BusinessError) => {
-        hilog.error(DOMAIN_NUMBER, TAG, `formHost deleteForm failed, code: formid: ${id}, ${error.code}, message: ${error.message}`);
+        hilog.error(DOMAIN_NUMBER, TAG, `formHost deleteForm failed, code: ${error.code}, message: ${error.message}`);
       });
     });
     // 注销监听应用的安装。

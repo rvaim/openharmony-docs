@@ -4,7 +4,7 @@
 <!--Owner: @zgene94-->
 <!--Designer: @w00373942-->
 <!--Tester: @dong-dongzhen-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 ## 编译或运行时无法找到头文件
 
@@ -48,14 +48,6 @@
 ### 解决措施
 
 设备支持的Abi类型与C++工程中配置的Abi类型不匹配。请参考[bm工具错误码9568347](https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/bm-tool#section9568347-解析本地so文件失败)提供的解决方法，通过`hdc shell`执行`param get const.product.cpu.abilist`查询设备支持的Abi列表，在模块级`build-profile.json5`的`abiFilters`参数中配置设备支持的Abi类型。
-
-## 已申请ohos.permission.ACCESS_DDK_DRIVERS权限，安装HAP时报错9568289
-
-### 问题现象
-
-已经申请到了ACL权限`ohos.permission.ACCESS_DDK_DRIVERS`并随工程打包到HAP应用包中，但安装HAP的时候报错“9568289 grant request permissions failed”。
-
-### 解决措施
 
 <!--RP4--><!--RP4End-->
 

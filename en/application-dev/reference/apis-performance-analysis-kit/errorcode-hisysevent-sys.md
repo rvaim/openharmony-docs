@@ -164,7 +164,7 @@ This error code is reported if the **write** API is called to perform system eve
 
 **Possible Causes**
 
-The length of a parameter values of the array type exceeds 100.
+The length of a parameter value of the array type exceeds 100.
 
 **Solution**
 
@@ -224,7 +224,7 @@ When the **removeWatcher** API is called to remove a system event listener, the 
 
 **Solution**
 
-Check whether the event watcher to the removed is empty or whether the event watcher has been successfully added.
+Check whether the event watcher to be removed is empty or whether the event watcher has been successfully added.
 
 ## 11200301 Number of Query Rules Exceeding the Limit
 

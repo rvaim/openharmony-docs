@@ -10,7 +10,7 @@
 
 ## Overview
 
-Declares the functions related to the pixel map in the drawing module. It supports obtaining the pixel map defined in this module from the pixel map defined in the image frame, and unlinking the relationship between them.<br>This module uses a single-thread model, and the caller must manage thread safety and context state switching.
+Declares the functions related to the pixel map in the drawing module. It supports obtaining the pixel map defined in this module from the pixel map defined in the image framework, and unlinking the relationship between them.<br>This module uses a single-thread model, and the caller must manage thread safety and context state switching.
 
 **File to include**: \<native_drawing/drawing_pixel_map.h\>
 
@@ -35,9 +35,9 @@ Declares the functions related to the pixel map in the drawing module. It suppor
 
 | Name| Description|
 | -- | -- |
-| [OH_Drawing_PixelMap* OH_Drawing_PixelMapGetFromNativePixelMap(NativePixelMap_* nativePixelMap)](#oh_drawing_pixelmapgetfromnativepixelmap) | Obtains the pixel map object defined by this module from the pixel map object defined by the image frame. After the object is used, call [OH_Drawing_PixelMapDissolve](#oh_drawing_pixelmapdissolve) to unlink it; otherwise, a memory leak may occur. |
-| [OH_Drawing_PixelMap* OH_Drawing_PixelMapGetFromOhPixelMapNative(OH_PixelmapNative* pixelmapNative)](#oh_drawing_pixelmapgetfromohpixelmapnative) | Obtains the pixel map object defined by this module from the pixel map object defined by the image frame. After the object is used, call [OH_Drawing_PixelMapDissolve](#oh_drawing_pixelmapdissolve) to unlink it; otherwise, a memory leak may occur. |
-| [void OH_Drawing_PixelMapDissolve(OH_Drawing_PixelMap* pixelMap)](#oh_drawing_pixelmapdissolve) | Unlinks the pixel map object defined by this module from the pixel map object defined by the image frame. You must first call [OH_Drawing_PixelMapGetFromNativePixelMap](#oh_drawing_pixelmapgetfromnativepixelmap) or [OH_Drawing_PixelMapGetFromOhPixelMapNative](#oh_drawing_pixelmapgetfromohpixelmapnative) to obtain the pixel map object and establish the association before calling this method to unlink it. |
+| [OH_Drawing_PixelMap* OH_Drawing_PixelMapGetFromNativePixelMap(NativePixelMap_* nativePixelMap)](#oh_drawing_pixelmapgetfromnativepixelmap) | Obtains the pixel map object defined by this module from the pixel map object defined by the image framework. After the object is used, call [OH_Drawing_PixelMapDissolve](#oh_drawing_pixelmapdissolve) to unlink it; otherwise, a memory leak may occur. |
+| [OH_Drawing_PixelMap* OH_Drawing_PixelMapGetFromOhPixelMapNative(OH_PixelmapNative* pixelmapNative)](#oh_drawing_pixelmapgetfromohpixelmapnative) | Obtains the pixel map object defined by this module from the pixel map object defined by the image framework. After the object is used, call [OH_Drawing_PixelMapDissolve](#oh_drawing_pixelmapdissolve) to unlink it; otherwise, a memory leak may occur. |
+| [void OH_Drawing_PixelMapDissolve(OH_Drawing_PixelMap* pixelMap)](#oh_drawing_pixelmapdissolve) | Unlinks the pixel map object defined by this module from the pixel map object defined by the image framework. You must first call [OH_Drawing_PixelMapGetFromNativePixelMap](#oh_drawing_pixelmapgetfromnativepixelmap) or [OH_Drawing_PixelMapGetFromOhPixelMapNative](#oh_drawing_pixelmapgetfromohpixelmapnative) to obtain the pixel map object and establish the association before calling this method to unlink it. |
 
 ## Function Description
 
@@ -49,7 +49,7 @@ OH_Drawing_PixelMap* OH_Drawing_PixelMapGetFromNativePixelMap(NativePixelMap_* n
 
 **Description**
 
-Obtains the pixel map defined in this module from the pixel map defined in the image frame. After the object is used, call [OH_Drawing_PixelMapDissolve](#oh_drawing_pixelmapdissolve) to unlink the relationship; otherwise, a memory leak may occur.
+Obtains the pixel map defined in this module from the pixel map defined in the image framework. After the object is used, call [OH_Drawing_PixelMapDissolve](#oh_drawing_pixelmapdissolve) to unlink the relationship; otherwise, a memory leak may occur.
 
 **System capability**: SystemCapability.Graphic.Graphic2D.NativeDrawing
 
@@ -75,7 +75,7 @@ OH_Drawing_PixelMap* OH_Drawing_PixelMapGetFromOhPixelMapNative(OH_PixelmapNativ
 
 **Description**
 
-Obtains the pixel map defined in this module from the pixel map defined in the image frame. After the object is used, call [OH_Drawing_PixelMapDissolve](#oh_drawing_pixelmapdissolve) to unlink the relationship; otherwise, a memory leak may occur.
+Obtains the pixel map defined in this module from the pixel map defined in the image framework. After the object is used, call [OH_Drawing_PixelMapDissolve](#oh_drawing_pixelmapdissolve) to unlink the relationship; otherwise, a memory leak may occur.
 
 **System capability**: SystemCapability.Graphic.Graphic2D.NativeDrawing
 
@@ -101,7 +101,7 @@ void OH_Drawing_PixelMapDissolve(OH_Drawing_PixelMap* pixelMap)
 
 **Description**
 
-Unlinks the relationship between the pixel map defined in this module and the pixel map defined in the image frame. You must first call [OH_Drawing_PixelMapGetFromNativePixelMap](#oh_drawing_pixelmapgetfromnativepixelmap) or [OH_Drawing_PixelMapGetFromOhPixelMapNative](#oh_drawing_pixelmapgetfromohpixelmapnative) to obtain the pixel map and establish the relationship before calling this method to unlink it.
+Unlinks the relationship between the pixel map defined in this module and the pixel map defined in the image framework. You must first call [OH_Drawing_PixelMapGetFromNativePixelMap](#oh_drawing_pixelmapgetfromnativepixelmap) or [OH_Drawing_PixelMapGetFromOhPixelMapNative](#oh_drawing_pixelmapgetfromohpixelmapnative) to obtain the pixel map and establish the relationship before calling this method to unlink it.
 
 **System capability**: SystemCapability.Graphic.Graphic2D.NativeDrawing
 

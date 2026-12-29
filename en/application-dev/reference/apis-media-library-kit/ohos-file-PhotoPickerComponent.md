@@ -4,7 +4,7 @@
 <!--Owner: @xuchangda-->
 <!--Designer: @guxinggang-->
 <!--Tester: @wangbeibei-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 The **PhotoPickerComponent** can be embedded in the UI of an app. This component allows the app to select media files without requesting any permissions. The photo picker component supports two view modes: grid view and large image preview. It provides both single and multiple selection modes. Users can take new photos using the camera entry, and preview and select moving photos. Once the users have made their selection, your application gets read-only access to the chosen images or videos.
 

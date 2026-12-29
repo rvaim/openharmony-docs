@@ -14,7 +14,7 @@ status: active
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
 
-如前文所述，一个UIAbility实例对应一个任务。UIAbility实例个数与UIAbility配置的启动模式有关。在[FA模型](ability-terminology.md#fa模型)下，通过config.json配置文件中的“launchType”属性配置；在[Stage模型](ability-terminology.md#stage模型)下，通过[module.json5配置文件](../quick-start/module-configuration-file.md)中的“launchType”属性配置。
+如前文所述，一个UIAbility实例对应一个任务。UIAbility实例个数与UIAbility配置的启动模式有关。在[FA模型](ability-terminology.md#feature-ability-model-fafa模型)下，通过config.json配置文件中的“launchType”属性配置；在[Stage模型](ability-terminology.md#stage-modelstage模型)下，通过[module.json5配置文件](../quick-start/module-configuration-file.md)中的“launchType”属性配置。
 
 
   下面介绍了任务管理如何实现以下三种启动模式UIAbility组件的管理：
@@ -42,4 +42,4 @@ status: active
 
 > **说明：**
 >
-> specified模式只在[Stage模型](ability-terminology.md#stage模型)上支持，[FA模型](ability-terminology.md#fa模型)不支持。
+> specified模式只在[Stage模型](ability-terminology.md#stage-modelstage模型)上支持，[FA模型](ability-terminology.md#feature-ability-model-fafa模型)不支持。

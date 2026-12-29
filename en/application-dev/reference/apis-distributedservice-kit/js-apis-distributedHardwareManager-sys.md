@@ -4,7 +4,7 @@
 <!--Owner: @hwzhangchuang-->
 <!--Designer: @hwzhangchuang-->
 <!--Tester: @zhaodengqi-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 <!-- md-trans-meta sourceCommit=8d113cc795aed1cd03774bbdc4a05adc86bafdc8 translatedAt=2026-11-03T11:04:38.394Z pushedAt=2026-11-03T12:22:49.068Z nl=1 -->
 
 The distributed hardware management module provides the capability to control distributed hardware, including pausing, resuming, and stopping the distributed hardware service on the controlled device. This module can temporarily stop the synchronization of distributed hardware (for example, pausing the connection of a distributed camera or microphone), release or restore hardware resources in specific situations, and optimize resource utilization. When users need to save resources on the controlled device or reduce power consumption, they can pause the service to reduce the impact on the controlled device. When the service needs to be re-enabled, it can be quickly resumed or restarted. The module supports controlling various distributed hardware types such as cameras, screens, microphones, and speakers, supports fine-grained control based on the source device, and provides asynchronous operation APIs to ensure that the main process is not affected.

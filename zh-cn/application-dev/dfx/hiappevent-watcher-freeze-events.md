@@ -44,7 +44,7 @@
 
 **参数设置示例**
 
-导入头文件。
+编辑工程中的“entry > src > main > ets > pages > Index.ets”文件，导入依赖模块。示例代码如下：
 
 <!-- @[AppfreezeConfig_Header](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/pages/Index.ets) -->
 
@@ -52,6 +52,8 @@
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hiAppEvent, hilog } from '@kit.PerformanceAnalysisKit';
 ```
+
+编辑工程中的“entry > src > main > ets > pages > Index.ets”文件，设置页面切换日志参数。示例代码如下：
 
 <!-- @[SetAppfreeze_Config](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/pages/Index.ets) -->
 
@@ -78,7 +80,7 @@ hiAppEvent.configEventPolicy(policy).then(() => {
 | -------- | -------- | -------- |
 | time | number | 事件触发时间，单位为ms。 |
 | foreground | boolean | 应用是否处于前台状态。true表示应用处于前台；false表示应用处于后台。 |
-| release_type | string | 应用的版本类型。release表示应用为[release版本应用](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)，debug表示应用为[debug版本应用](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)。<br>**说明**：从API version 23开始支持。 |
+| release_type | string | 应用的版本类型。release表示应用为使用[release模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)构建的应用，debug表示应用为使用[debug模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)构建的应用。<br>**说明**：从API version 23开始支持。 |
 | cpu_abi | string | 二进制接口类型。<br>**说明**：从API version 23开始支持。 |
 | app_running_unique_id | string | 应用运行时唯一关联的id。<br>**说明**：从API version 24开始支持该参数。 |
 | bundle_version | string | 应用版本。 |
@@ -188,7 +190,7 @@ hiAppEvent.configEventPolicy(policy).then(() => {
 | write_bytes | number | 进程向块设备实际写入的字节数，单位：字节。对应I/O真实落盘写入量。<br>**说明**：从API版本26.0.0开始支持。|
 | cancelled_write_bytes | number | 进程因截断或覆盖而取消的写入字节数，单位：字节。<br>**说明**：从API版本26.0.0开始支持。|
 
-## 应用冻屏规格自定义参数设置
+## 应用冻屏事件自定义参数设置
 
 ### 接口说明
 

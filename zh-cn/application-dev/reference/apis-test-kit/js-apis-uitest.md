@@ -366,12 +366,12 @@ UI事件的相关信息。
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---------- | ------ |----|----|--------------------------------------------------------|
-| point | [Point](#point9) | 否  | 是  | 空鼠模式下的坐标点，在[triggerPenKey](#triggerpenkey)接口中，当参数key设置为[AIR_MOUSE](#penkey)时必须设置该属性，否则接口调用抛出17000007错误码。 |
+| point | [Point](#point9) | 否  | 是  | 空鼠模式下的坐标点，在[triggerPenKey()](#triggerpenkey)接口中，当参数key设置为[AIR_MOUSE](#penkey)时必须设置该属性，否则接口调用抛出17000007错误码。 |
 
 ## On<sup>9+</sup>
 
 UiTest框架从API version 9开始，通过On类提供了丰富的控件特征描述API，用于进行控件筛选来匹配/查找出目标控件。<br>
-On提供的API能力具有以下几个特点：<br>1、支持单属性匹配和多属性组合匹配，例如同时指定目标控件text和id。<br>2、控件属性支持多种匹配模式。<br>3、支持控件绝对定位，相对定位，可通过[ON.isBefore](#isbefore9)和[ON.isAfter](#isafter9)等API限定邻近控件特征进行辅助定位。<br>On类提供的所有API均为同步接口，建议使用者通过静态构造器ON来链式创建On对象。
+On提供的API能力具有以下几个特点：<br>1、支持单属性匹配和多属性组合匹配，例如同时指定目标控件text和id。<br>2、控件属性支持多种匹配模式。<br>3、支持控件绝对定位，相对定位，可通过[ON.isBefore()](#isbefore9)和[ON.isAfter()](#isafter9)等API限定邻近控件特征进行辅助定位。<br>On类提供的所有API均为同步接口，建议使用者通过静态构造器ON来链式创建On对象。
 
 ```ts
 // xxx.test.ets
@@ -1282,7 +1282,7 @@ belongingDisplay(displayId: number): On
 
 | 参数名 | 类型   | 必填 | 说明                                    |
 | ------ | ------ |----|---------------------------------------|
-| displayId | number | 是  | 指定控件所属屏幕ID，取值范围：大于等于0的整数。<br> **说明：** 传入displayId不存在时，将抛出17000007异常。可通过[getAllDisplays](../apis-arkui/js-apis-display.md#displaygetalldisplays9)获取当前所有的display对象，并由display对象获取对应的屏幕ID。<!--RP2--><!--RP2End--> |
+| displayId | number | 是  | 指定控件所属屏幕ID，取值范围：大于等于0的整数。<br> **说明：** 传入displayId不存在时，将抛出17000007异常。可通过[getAllDisplays()](../apis-arkui/js-apis-display.md#displaygetalldisplays9)获取当前所有的display对象，并由display对象获取对应的屏幕ID。<!--RP2--><!--RP2End--> |
 
 **返回值：**
 
@@ -1353,7 +1353,7 @@ let on: On = ON.originalText('123'); // 使用静态构造器ON创建On对象，
 
 ## Component<sup>9+</sup>
 
-UiTest框架从API version 9开始，Component类代表UI界面上的一个控件，提供控件属性获取，控件点击，滑动查找，文本注入等API。该类对象可通过[Driver.findComponent](#findcomponent9)、[Driver.findComponents](#findcomponents9)、[Driver.waitForComponent](#waitforcomponent9)等接口获取。
+UiTest框架从API version 9开始，Component类代表UI界面上的一个控件，提供控件属性获取，控件点击，滑动查找，文本注入等API。该类对象可通过[Driver.findComponent()](#findcomponent9)、[Driver.findComponents()](#findcomponents9)、[Driver.waitForComponent()](#waitforcomponent9)等接口获取。
 
 该类提供的所有方法都使用Promise方式作为异步方法，需使用await方式调用。
 
@@ -2614,11 +2614,13 @@ async function demo() {
 }
 ```
 
-### isReachable<sup>26.1.0+</sup>
+### isReachable
 
 isReachable(): Promise\<boolean\>
 
 检查此控件是否可触达，即控件是否可见、面积非零、响应触摸测试，且控件边界中心点未被[Z序控制](../apis-arkui/arkui-ts/ts-universal-attributes-z-order.md)中位于其上层的其他控件遮挡。使用Promise异步回调。
+
+**起始版本：** 26.1.0
 
 **原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
 
@@ -3173,7 +3175,7 @@ import { Driver } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  // 注入Ctrl+Alt+Delete组合键。
+  // 注入Ctrl+Alt+Enter组合键。
   await driver.triggerCombineKeys(2072, 2047, 2035);
 }
 ```
@@ -3228,7 +3230,7 @@ async function demo() {
 
 click(x: number, y: number): Promise\<void>
 
-在目标坐标点单击。仅支持在设备默认屏幕上操作，如需指定屏幕请使用[clickAt](#clickat20)。使用Promise异步回调。
+在目标坐标点单击。仅支持在设备默认屏幕上操作，如需指定屏幕请使用[clickAt()](#clickat20)。使用Promise异步回调。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -3454,7 +3456,7 @@ async function demo() {
 
 longClick(x: number, y: number): Promise\<void>
 
-在目标坐标点长按。仅支持在设备默认屏幕上操作且不支持自定义长按时长，如需指定屏幕或长按时长请使用[longClickAt](#longclickat20)。使用Promise异步回调。
+在目标坐标点长按。仅支持在设备默认屏幕上操作且不支持自定义长按时长，如需指定屏幕或长按时长请使用[longClickAt()](#longclickat20)。使用Promise异步回调。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -3593,7 +3595,7 @@ async function demo() {
 
 swipe(startx: number, starty: number, endx: number, endy: number, speed?: number): Promise\<void>
 
-从起始坐标点滑向目的坐标点。仅支持在设备默认屏幕上操作，如需指定屏幕请使用[swipeBetween](#swipebetween20)。使用Promise异步回调。
+从起始坐标点滑向目的坐标点。仅支持在设备默认屏幕上操作，如需指定屏幕请使用[swipeBetween()](#swipebetween20)。使用Promise异步回调。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -3739,7 +3741,7 @@ async function demo() {
 
 drag(startx: number, starty: number, endx: number, endy: number, speed?: number): Promise\<void>
 
-从起始坐标点拖拽至目的坐标点。仅支持在设备默认屏幕上操作，不支持自定义拖拽前长按时长，如需指定屏幕或长按时长请使用[dragBetween](#dragbetween20)。使用Promise异步回调。
+从起始坐标点拖拽至目的坐标点。仅支持在设备默认屏幕上操作，不支持自定义拖拽前长按时长，如需指定屏幕或长按时长请使用[dragBetween()](#dragbetween20)。使用Promise异步回调。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -4722,7 +4724,7 @@ async function demo() {
 
 screenCapture(savePath: string, rect?: Rect): Promise\<boolean>
 
-捕获当前屏幕的指定区域，并保存为PNG格式的图片至给出的保存路径中。使用Promise异步回调。适用于支持截屏的场景。与[screenCap](#screencap9)的区别在于本接口支持通过rect参数指定截图区域，而非截取全屏。
+捕获当前屏幕的指定区域，并保存为PNG格式的图片至给出的保存路径中。使用Promise异步回调。适用于支持截屏的场景。与[screenCap()](#screencap9)的区别在于本接口支持通过rect参数指定截图区域，而非截取全屏。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -6122,7 +6124,7 @@ async function demo() {
 
 ## PointerMatrix<sup>9+</sup>
 
-存储多指操作中每根手指每一步动作的坐标点及其行为的二维数组。通过[create](#create9)构造对象后，使用[setPoint](#setpoint9)设置每个手指每步操作的坐标值，再作为参数传给[injectMultiPointerAction](#injectmultipointeraction9)执行多指操作。
+存储多指操作中每根手指每一步动作的坐标点及其行为的二维数组。通过[create()](#create9)构造对象后，使用[setPoint()](#setpoint9)设置每个手指每步操作的坐标值，再作为参数传给[injectMultiPointerAction()](#injectmultipointeraction9)执行多指操作。
 
 ### create<sup>9+</sup>
 
@@ -6215,7 +6217,7 @@ async function demo() {
 
 ## UiWindow<sup>9+</sup>
 
-UiWindow代表了UI界面上的一个窗口，提供窗口属性获取，窗口拖动、调整窗口大小等能力。该类对象可通过[Driver.findWindow](#findwindow9)接口获取。
+UiWindow代表了UI界面上的一个窗口，提供窗口属性获取，窗口拖动、调整窗口大小等能力。该类对象可通过[Driver.findWindow()](#findwindow9)接口获取。
 
 该类提供的所有方法都使用Promise方式作为异步方法，需使用await方式调用。
 
@@ -6432,15 +6434,6 @@ isActived(): Promise\<boolean>
 | 类型              | 说明                                                         |
 | ----------------- | ------------------------------------------------------------ |
 | Promise\<boolean> | Promise对象，返回窗口对象是否为用户正在交互窗口。true表示是交互窗口。false表示非交互窗口。 |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[UiTest错误码](errorcode-uitest.md)。
-
-| 错误码ID | 错误信息                               |
-| -------- | ---------------------------------------- |
-| 17000002 | The API does not support concurrent calls. |
-| 17000004 | The window or component is invisible or destroyed.           |
 
 **示例：**
 
@@ -6912,10 +6905,10 @@ async function demo() {
   // 创建UI事件监听器。
   let observer: UIEventObserver = driver.createUIEventObserver();
   // 定义回调函数，输出toast控件的属性信息。
-  let callback = (UIElementInfo: UIElementInfo) => {
-    console.info(UIElementInfo.bundleName);
-    console.info(UIElementInfo.text);
-    console.info(UIElementInfo.type);
+  let callback = (uiElementInfo: UIElementInfo) => {
+    console.info(uiElementInfo.bundleName);
+    console.info(uiElementInfo.text);
+    console.info(uiElementInfo.type);
   }
   // 订阅toast控件出现事件。
   observer.once('toastShow', callback);
@@ -6956,10 +6949,10 @@ import { Driver, UIElementInfo, UIEventObserver } from '@kit.TestKit';
 async function demo() {
   let driver: Driver = Driver.create();
   let observer: UIEventObserver = driver.createUIEventObserver();
-  let callback = (UIElementInfo: UIElementInfo) => {
-    console.info(UIElementInfo.bundleName);
-    console.info(UIElementInfo.text);
-    console.info(UIElementInfo.type);
+  let callback = (uiElementInfo: UIElementInfo) => {
+    console.info(uiElementInfo.bundleName);
+    console.info(uiElementInfo.text);
+    console.info(uiElementInfo.type);
   }
   observer.once('dialogShow', callback);
 }
@@ -7006,12 +6999,12 @@ async function demo() {
     timeout: 20000,
     bundleName: 'com.example.myapplication'  // 请开发者替换为实际包名。
   }
-  let callback = (UIElementInfo: UIElementInfo) => {
-    console.info(UIElementInfo.bundleName);
-    console.info(UIElementInfo.text);
-    console.info(UIElementInfo.type);
-    console.info(UIElementInfo.windowChangeType?.toString());
-    console.info(UIElementInfo.windowId?.toString());
+  let callback = (uiElementInfo: UIElementInfo) => {
+    console.info(uiElementInfo.bundleName);
+    console.info(uiElementInfo.text);
+    console.info(uiElementInfo.type);
+    console.info(uiElementInfo.windowChangeType?.toString());
+    console.info(uiElementInfo.windowId?.toString());
   }
   observer.once('windowChange', WindowChangeType.WINDOW_ADDED, options, callback);
 }
@@ -7058,17 +7051,17 @@ async function demo() {
     timeout: 20000,
     on: ON.id('123')  // 请开发者替换为实际存在的控件id值。
   };
-  let callback = (UIElementInfo: UIElementInfo) => {
-    console.info(UIElementInfo.bundleName);
-    console.info(UIElementInfo.text);
-    console.info(UIElementInfo.type);
-    console.info(UIElementInfo.componentEventType?.toString());
-    console.info(UIElementInfo.windowId?.toString());
-    console.info(UIElementInfo.componentId);
-    console.info(UIElementInfo.componentRect?.left.toString());
-    console.info(UIElementInfo.componentRect?.top.toString());
-    console.info(UIElementInfo.componentRect?.right.toString());
-    console.info(UIElementInfo.componentRect?.bottom.toString());
+  let callback = (uiElementInfo: UIElementInfo) => {
+    console.info(uiElementInfo.bundleName);
+    console.info(uiElementInfo.text);
+    console.info(uiElementInfo.type);
+    console.info(uiElementInfo.componentEventType?.toString());
+    console.info(uiElementInfo.windowId?.toString());
+    console.info(uiElementInfo.componentId);
+    console.info(uiElementInfo.componentRect?.left.toString());
+    console.info(uiElementInfo.componentRect?.top.toString());
+    console.info(uiElementInfo.componentRect?.right.toString());
+    console.info(uiElementInfo.componentRect?.bottom.toString());
   };
   observer.once('componentEventOccur', ComponentEventType.COMPONENT_CLICKED, option, callback);
 }
@@ -7257,7 +7250,7 @@ clickable(b?: boolean): By
 // xxx.test.ets
 import { By, BY } from '@kit.TestKit';
 
-let by: By = BY.clickable(true); // 使用静态构造器BY创建By对象，指定目标控件的可点击状态属性。
+let by: By = BY.clickable(); // 使用静态构造器BY创建By对象，指定目标控件的可点击状态属性。
 ```
 
 
@@ -7623,7 +7616,7 @@ import { UiDriver, BY, UiComponent } from '@kit.TestKit';
 async function demo() {
   let driver: UiDriver = UiDriver.create();
   let button: UiComponent = await driver.findComponent(BY.type('Button'));
-  let str_key = await button.getKey();
+  let key = await button.getKey();
 }
 ```
 
@@ -8110,16 +8103,6 @@ assertComponentExist(by: By): Promise\<void>
 | 类型             | 说明              |
 |----------------|-----------------|
 | Promise\<void> | Promise对象，无返回结果。 |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[UiTest错误码](errorcode-uitest.md)。
-
-| 错误码ID | 错误信息                                         |
-| -------- | ------------------------------------------------ |
-| 401      | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.|
-| 17000002 | The API does not support concurrent calls. |
-| 17000003 | if the assertion failed.                         |
 
 **示例：**
 

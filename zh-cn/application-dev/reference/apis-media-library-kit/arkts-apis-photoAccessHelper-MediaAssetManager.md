@@ -4,7 +4,7 @@
 <!--Owner: @yixiaoff-->
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 媒体资产管理类，管理媒体资源读取。
 
@@ -55,7 +55,7 @@ static requestImage(context: Context, asset: PhotoAsset, requestOptions: Request
 | -------- | ---------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
-| 14000011 | MediaLibrary inner fail. Possible causes:<br>1. Parameter types or count are invalid, please check if asset is PhotoAsset, requestOptions is RequestOptions, dataHandler is a valid MediaAssetDataHandler object.<br>2. User file service initialization failed, possible causes: <br>(1) Database exception; <br>(2) File system exception; <br>(3) IPC timeout. Please check if the context is valid and retry.<br>3. Failed to initialize the dataHandler callback, possible causes: <br>(1) Memory insufficient; <br>(2) IPC timeout. Please retry. |
+| 14000011 | MediaLibrary inner fail. Possible causes:<br>1. Parameter types or count are invalid, please check if asset is PhotoAsset, requestOptions is RequestOptions, dataHandler is a valid MediaAssetDataHandler object.<br>2. User file service initialization failed, possible causes: (1) Database exception. (2) File system exception. (3) IPC timeout. Please check if the context is valid and retry.<br>3. Failed to initialize the dataHandler callback, possible causes: (1) Memory insufficient. (2) IPC timeout. Please retry. |
 
 **示例：**
 
@@ -140,7 +140,7 @@ static requestImageData(context: Context, asset: PhotoAsset, requestOptions: Req
 | -------- | ---------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
-| 14000011 | MediaLibrary inner fail. Possible causes:<br>1. Parameter types or count are invalid, please check if asset is PhotoAsset, requestOptions is RequestOptions, dataHandler is a valid MediaAssetDataHandler object.<br>2. User file service initialization failed, possible causes: <br>(1) Database exception; <br>(2) File system exception; <br>(3) IPC timeout. Please check if the context is valid and retry.<br>3. Failed to initialize the dataHandler callback, possible causes: <br>(1) Memory insufficient; <br>(2) IPC timeout. Please retry. |
+| 14000011 | MediaLibrary inner fail. Possible causes:<br>1. Parameter types or count are invalid, please check if asset is PhotoAsset, requestOptions is RequestOptions, dataHandler is a valid MediaAssetDataHandler object.<br>2. User file service initialization failed, possible causes: (1) Database exception. (2) File system exception. (3) IPC timeout. Please check if the context is valid and retry.<br>3. Failed to initialize the dataHandler callback, possible causes: (1) Memory insufficient. (2) IPC timeout. Please retry. |
 
 **示例：**
 
@@ -225,7 +225,7 @@ static requestMovingPhoto(context: Context, asset: PhotoAsset, requestOptions: R
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 801 | Capability not supported. Possible causes:<br>1. The hardware does not support the capability.<br>2. The chip does not support the capability.<br>3. A dependent service feature is not supported. <br> 适用版本：18+ |
-| 14000011 | MediaLibrary inner fail. Possible causes:<br>1. Parameter parsing failed, please check the number and types of parameters.<br>2. User file service initialization failed, possible causes: <br>(1) Database exception; <br>(2) IPC timeout. Please check if the context is valid and retry.<br>3. Failed to initialize the dataHandler callback, possible causes: <br>(1) Memory insufficient; <br>(2) IPC timeout. Please retry. |
+| 14000011 | MediaLibrary inner fail. Possible causes:<br>1. Parameter parsing failed, please check the number and types of parameters.<br>2. User file service initialization failed, possible causes: (1) Database exception. (2) IPC timeout. Please check if the context is valid and retry.<br>3. Failed to initialize the dataHandler callback, possible causes: (1) Memory insufficient. (2) IPC timeout. Please retry. |
 
 **示例：**
 
@@ -311,7 +311,7 @@ static requestVideoFile(context: Context, asset: PhotoAsset, requestOptions: Req
 | 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 801 | Capability not supported. Possible causes:<br>1. The hardware does not support the capability.<br>2. The chip does not support the capability.<br>3. A dependent service feature is not supported. <br> 适用版本：15+ |
 | 23800151 | Scene parameters validate failed, possible causes: A request with the same parameters is currently being processed.<br>适用版本：22+ |
-| 14000011 | MediaLibrary inner fail. Possible causes:<br>1. Parameter parsing failed, please check the number and types of parameters.<br>2. The dataHandler parameter must be a valid object.<br>3. User file service initialization failed, possible causes: <br>(1) Database exception; <br>(2) IPC timeout. Please check if the context is valid and retry.<br>4. System internal error, possible causes: <br>(1) Database exception; <br>(2) File system exception; <br>(3) IPC timeout. Please retry and check logs. |
+| 14000011 | MediaLibrary inner fail. Possible causes:<br>1. Parameter parsing failed, please check the number and types of parameters.<br>2. The dataHandler parameter must be a valid object.<br>3. User file service initialization failed, possible causes: (1) Database exception. (2) IPC timeout. Please check if the context is valid and retry.<br>4. System internal error, possible causes: (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs. |
 
 **示例：**
 
@@ -386,7 +386,7 @@ static cancelRequest(context: Context, requestId: string): Promise\<void>
 | -------- | ---------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
-| 14000011 | MediaLibrary inner fail. Possible causes:<br>1. User file service initialization failed, possible causes: <br>(1) Database exception; <br>(2) File system exception; <br>(3) IPC timeout. Please check if the context is valid and retry.<br>2. The requestId parameter is invalid, please check if it is a valid non-empty string returned by a prior request. |
+| 14000011 | MediaLibrary inner fail. Possible causes:<br>1. User file service initialization failed, possible causes: (1) Database exception. (2) File system exception. (3) IPC timeout. Please check if the context is valid and retry.<br>2. The requestId parameter is invalid, please check if it is a valid non-empty string returned by a prior request. |
 
 **示例：**
 
@@ -436,7 +436,7 @@ static loadMovingPhoto(context: Context, imageFileUri: string, videoFileUri: str
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------------------- |
 | 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
-| 14000011 | MediaLibrary inner fail. Possible causes:<br>User file client initialization failed, possible causes: (1)Database exception; (2)IPC timeout. Please retry. |
+| 14000011 | MediaLibrary inner fail. Possible causes:<br>User file client initialization failed, possible causes: (1) Database exception. (2) IPC timeout. Please retry. |
 
 **示例：**
 
@@ -577,98 +577,6 @@ async function example(context: Context) {
       }
       await photoAccessHelper.MediaAssetManager.quickRequestImage(context, photoAsset, requestOptions, handler);
       console.info('quickRequestImage successfully');
-  });
-}
-```
-
-## requestCompositeAuxiliaryImageData
-
-static requestCompositeAuxiliaryImageData(context: Context, asset: PhotoAsset, dataHandler: MediaAssetDataHandler&lt;ArrayBuffer&gt;): Promise&lt;string&gt;
-
-请求复合图中的辅助图的数据。
-
-AI增强会额外产生一张图片，该图片与原始图组成复合图。复合图中额外产生的图片默认用于显示，另一张原始图称为辅助图。
-
-**起始版本：** 26.0.1
-
-**系统接口**：此接口为系统接口。
-
-**系统能力**：SystemCapability.FileManagement.PhotoAccessHelper.Core
-
-**需要权限**：ohos.permission.READ_IMAGEVIDEO
-
-**参数：**
-
-| 参数名            | 类型                                                                                                        | 必填 | 说明                      |
-|----------------|-----------------------------------------------------------------------------------------------------------| ---- | ------------------------- |
-| context        | [Context](../apis-ability-kit/js-apis-inner-application-context.md#context)                                                           | 是   | 传入Ability实例的上下文。 |
-| asset         | [PhotoAsset](arkts-apis-photoAccessHelper-PhotoAsset.md)                                                                                | 是   | 待请求的资产。 |
-| dataHandler    | [MediaAssetDataHandler](arkts-apis-photoAccessHelper-MediaAssetDataHandler.md)&lt;ArrayBuffer&gt; | 是   | 回调函数，ArrayBuffer包含复合图中的辅助图的完整数据。|
-
-**返回值：**
-
-| 类型                                    | 说明              |
-| --------------------------------------- | ----------------- |
-| Promise\<string> | Promise对象，返回请求ID，可用于[cancelRequest](#cancelrequest12)取消请求。 |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[媒体库错误码](errorcode-medialibrary.md)。
-
-| 错误码ID | 错误信息 |
-| -------- | ---------------------------------------- |
-| 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 202 | Permission verification failed. A non-system application calls a system API. |
-| 23800151      | Scene parameters validate failed, possible causes: 1. The asset is not a cloud-enhanced composite photo asset.        |
-| 23800301      | Internal system error. It is recommended to retry and check the logs. Possible causes:<br>1. The database is corrupted.<br>2. The file system is abnormal.<br>3. The IPC request timed out.         |
-
-**示例：**
-
-phAccessHelper的创建请参考[photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper)的示例使用。
-
-```ts
-import { dataSharePredicates } from '@kit.ArkData';
-
-class MediaHandler implements photoAccessHelper.MediaAssetDataHandler<ArrayBuffer> {
-  onDataPrepared(data: ArrayBuffer) {
-    if (data === undefined) {
-      console.error('Error occurred when preparing data');
-      return;
-    }
-    console.info('Succeeded in preparing composite auxiliary image data');
-  }
-}
-
-async function example(context: Context) {
-  console.info('requestCompositeAuxiliaryImageData');
-  // 构造查询条件，获取媒体库中的复合图（云增强）照片资产。
-  let predicates: dataSharePredicates.DataSharePredicates = new dataSharePredicates.DataSharePredicates();
-  let fetchOptions: photoAccessHelper.FetchOptions = {
-    fetchColumns: [],
-    predicates: predicates
-  };
-  // 创建数据处理器，用于接收复合图中的辅助图的数据。
-  const handler = new MediaHandler();
-  let phAccessHelper = photoAccessHelper.getPhotoAccessHelper(context);
-  phAccessHelper.getAssets(fetchOptions, async (err, fetchResult) => {
-    if (err) {
-      console.error(`Failed to get assets. Code: ${err.code}, message: ${err.message}`);
-      return;
-    }
-    console.info('Succeeded in getting assets');
-    // 获取查询结果中的第一个资产。
-    let photoAsset: photoAccessHelper.PhotoAsset = await fetchResult.getFirstObject();
-    if (photoAsset === undefined) {
-      console.error('photoAsset is undefined');
-      return;
-    }
-    try {
-      // 请求复合图中的辅助图的数据，返回的requestId可用于cancelRequest接口取消该请求。
-      let requestId: string = await photoAccessHelper.MediaAssetManager.requestCompositeAuxiliaryImageData(context, photoAsset, handler);
-      console.info('Succeeded in requesting composite auxiliary image data, requestId: ' + requestId);
-    } catch (err) {
-      console.error(`failed to requestCompositeAuxiliaryImageData, error code is ${err.code}, message is ${err.message}`);
-    }
   });
 }
 ```

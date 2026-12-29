@@ -731,7 +731,7 @@ export struct ChipGroupExample2 {
 }
 ```
 
-<!--Del--> <!--DelEnd-->
+![](figures/chipgroupDemo4.png)
 
 ### Example 5: Implementing the Screen Reader Feature for the Multi-selection Scenario
 
@@ -885,7 +885,7 @@ export struct ChipGroupExample2 {
 }
 ```
 
-<!--Del--> <!--DelEnd-->
+![](figures/chipgroupDemo5.png)
 
 ### Example 6: Setting System Material Style
 
@@ -973,7 +973,7 @@ struct ChipGroupMaterialExample {
 
 The illustration in this example shows the strong effect on a high-computing-power device.
 
-<!--Del--> <!--DelEnd-->
+![](figures/chip-group-material.png)
 
 ### Example 7: Setting the System Material Style for the Selected State of a Component
 
@@ -1068,4 +1068,4 @@ struct ChipGroupMaterialExample {
 
 The illustration in this example shows the strong effect on a high-computing-power device.
 
-<!--Del--> <!--DelEnd-->
+![](figures/chip-group-material-selected.png)

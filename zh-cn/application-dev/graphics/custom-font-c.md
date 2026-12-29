@@ -1,3 +1,11 @@
+---
+kits: ["ArkGraphics 2D / 方舟2D图形服务"]
+description: "介绍使用OH_Drawing_RegisterFont注册自定义字体并通过字体家族名应用于文本绘制，以及通过OH_Drawing_UnregisterFont注销字体的过程。"
+keywords: [自定义字体, 字体注册, 字体家族名, 可共享的字体集, 注销, ttf/otf]
+doctype: guide
+status: active
+---
+
 # 自定义字体的注册和使用（C/C++）
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->
@@ -24,11 +32,11 @@
 
 | 接口名 | 描述 | 
 | -------- | -------- |
-| OH_Drawing_CreateSharedFontCollection(void) | 创建可共享的字体集对象OH_Drawing_FontCollection。 | 
-| OH_Drawing_RegisterFont(OH_Drawing_FontCollection\* fontCollection, const char\* fontFamily, const char\* familySrc) | 用于在字体管理器中注册自定义字体，支持的字体文件格式包含：ttf、otf。 |
-| OH_Drawing_CreateTextStyle(void) | 创建指向OH_Drawing_TextStyle对象的指针，用于设置文本样式。 | 
-| OH_Drawing_SetTextStyleFontFamilies(OH_Drawing_TextStyle\* style, int fontFamiliesNumber, const char \*fontFamilies[]) | 设置指定文本样式的字体家族类型。 |
-| OH_Drawing_UnregisterFont(OH_Drawing_FontCollection\* fontCollection, const char\* fontFamily) | 通过字体家族名称取消注册自定义字体。 | 
+| OH_Drawing_FontCollection\* OH_Drawing_CreateSharedFontCollection(void) | 创建可共享的字体集对象OH_Drawing_FontCollection。 | 
+| uint32_t OH_Drawing_RegisterFont(OH_Drawing_FontCollection\* fontCollection, const char\* fontFamily, const char\* familySrc) | 用于在字体管理器中注册自定义字体，支持的字体文件格式包含：ttf、otf。 |
+| OH_Drawing_TextStyle\* OH_Drawing_CreateTextStyle(void) | 创建指向OH_Drawing_TextStyle对象的指针，用于设置文本样式。 | 
+| void OH_Drawing_SetTextStyleFontFamilies(OH_Drawing_TextStyle\* style, int fontFamiliesNumber, const char\* fontFamilies[]) | 设置指定文本样式的字体家族类型。 |
+| uint32_t OH_Drawing_UnregisterFont(OH_Drawing_FontCollection\* fontCollection, const char\* fontFamily) | 通过字体家族名称取消注册自定义字体。 | 
 
 ## 开发步骤
 1. 在工程的`src/main/cpp/CMakeLists.txt`文件中添加以下lib。
@@ -79,29 +87,33 @@
 
    OH_Drawing_RegisterFont接口返回结果的几种情况及含义如下所示：
 
-   0表示注册成功，1表示文件不存在，2表示打开文件失败，3表示读取文件失败，4表示寻找文件失败，5表示获取大小失败，9表示文件损坏。
+   0表示注册成功，1表示文件不存在，2表示打开文件失败，3表示读取文件失败，4表示寻找文件失败，5表示获取大小失败，8表示fontCollection为NULL，9表示文件损坏。
 
-   <!-- @[custom_font_c_custom_font_text_step3](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/NDKThemFontAndCustomFontText/entry/src/main/cpp/samples/sample_bitmap.cpp) --> 
+   <!-- @[custom_font_c_custom_font_text_step3](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/NDKThemFontAndCustomFontText/entry/src/main/cpp/samples/sample_bitmap.cpp) -->
    
    ``` C++
-   int errorCode = OH_Drawing_RegisterFont(fontCollection, fontFamily, fontPath);
+   uint32_t errorCode = OH_Drawing_RegisterFont(fontCollection, fontFamily, fontPath);
    // 0表示注册成功，非0表示注册失败，失败时打印错误码并释放字体集对象后返回
    if (errorCode != 0) {
-       DRAWING_LOGE("OH_Drawing_RegisterFont failed, errorCode: %{public}d", errorCode);
+       DRAWING_LOGE("OH_Drawing_RegisterFont failed, errorCode: %{public}u", errorCode);
        OH_Drawing_DestroyFontCollection(fontCollection);
        return;
    }
    ```
+
 6. 确保自定义字体注册成功后，使用OH_Drawing_CreateTextStyle()接口创建文本样式对象，并使用OH_Drawing_SetTextStyleFontFamilies()接口加入自定义字体。
 
-   <!-- @[custom_font_c_custom_font_text_step4](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/NDKThemFontAndCustomFontText/entry/src/main/cpp/samples/sample_bitmap.cpp) -->
+   <!-- @[custom_font_c_custom_font_text_step4](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/NDKThemFontAndCustomFontText/entry/src/main/cpp/samples/sample_bitmap.cpp) --> 
    
    ``` C++
+   // 使用OH_Drawing_CreateTextStyle()接口创建文本样式对象
+   OH_Drawing_TextStyle* textStyle = OH_Drawing_CreateTextStyle();
    // 如果已经注册成功自定义字体，填入自定义字体的字体家族名
-   const char* myFontFamilies[] = {"myFamilyName"}; 
+   const char* myFontFamilies[] = {"myFamilyName"};
    // 加入可使用的自定义字体
    OH_Drawing_SetTextStyleFontFamilies(textStyle, 1, myFontFamilies);
    ```
+
 
 7. 生成最终段落文本，使用自定义字体，以便实现最终的文本绘制和显示。
 

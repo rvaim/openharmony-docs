@@ -8,7 +8,7 @@
 
 ## 场景介绍
 
-从API版本26.1.0开始，普通Stage模型应用可调用[registerInAppProxyIme](../reference/apis-ime-kit/js-apis-inputmethodengine.md#inputmethodengineregisterinappproxyime)注册应用内代理输入法。应用在自身界面中绘制键盘组件。编辑框与代理绑定后，应用通过回调获取文本客户端，将按键对应的内容输入编辑框。代理对同进程、类型匹配的编辑框生效。
+从API版本26.1.0开始，普通Stage模型应用可调用[registerInAppProxyIme()](../reference/apis-ime-kit/js-apis-inputmethodengine.md#inputmethodengineregisterinappproxyime)注册应用内代理输入法。应用在自身界面中绘制键盘组件。编辑框与代理绑定后，应用通过回调获取文本客户端，将按键对应的内容输入编辑框。代理对同进程、类型匹配的编辑框生效。
 
 该能力适用于需要自行提供输入界面的应用，例如：安全输入场景（银行密码键盘）、游戏输入场景（自定义游戏手柄）、特定领域输入场景（公式编辑器、符号面板）等。
 
@@ -21,13 +21,13 @@
 
 ## 开发步骤
 
-先通过[ProxyInputMethodAbility](../reference/apis-ime-kit/js-apis-inputmethodengine.md#proxyinputmethodability)和[ProxyKeyboardDelegate](../reference/apis-ime-kit/js-apis-inputmethodengine.md#proxykeyboarddelegate)订阅所需回调，再在应用获焦时调用[registerInAppProxyIme](../reference/apis-ime-kit/js-apis-inputmethodengine.md#inputmethodengineregisterinappproxyime)注册代理。注册选项见[RegisterOptions](../reference/apis-ime-kit/js-apis-inputmethodengine.md#registeroptions)。注册后编辑框可能立即触发绑定，因此应先完成订阅。
+先通过[ProxyInputMethodAbility](../reference/apis-ime-kit/js-apis-inputmethodengine.md#proxyinputmethodability)和[ProxyKeyboardDelegate](../reference/apis-ime-kit/js-apis-inputmethodengine.md#proxykeyboarddelegate)订阅所需回调，再在应用获焦时调用[registerInAppProxyIme()](../reference/apis-ime-kit/js-apis-inputmethodengine.md#inputmethodengineregisterinappproxyime)注册代理。注册选项见[RegisterOptions](../reference/apis-ime-kit/js-apis-inputmethodengine.md#registeroptions)。注册后编辑框可能立即触发绑定，因此应先完成订阅。
 
 建议在应用首次启动并监听到窗口获焦时注册代理，在应用退出时注销。若在每次页面获焦时注册、失焦时注销，注册可能晚于编辑框绑定，导致先显示系统键盘再切换为自定义键盘。
 
-收到onInputStart回调后，使用本次回调提供的文本客户端和键盘控制器。收到被动注销通知后，清理本地会话引用。若应用当前已获焦且仍需使用代理，应立即重新注册；否则在再次获焦时注册。
+收到[onInputStart()](../reference/apis-ime-kit/js-apis-inputmethodengine.md#oninputstart)回调后，使用本次回调提供的文本客户端和键盘控制器。收到被动注销通知后，清理本地会话引用。若应用当前已获焦且仍需使用代理，应立即重新注册；否则在再次获焦时注册。
 
-使用自定义键盘期间，主动调用[unregisterInAppProxyIme](../reference/apis-ime-kit/js-apis-inputmethodengine.md#inputmethodengineunregisterinappproxyime)会解除自定义键盘与编辑框的绑定。编辑框仍需要输入法时，将显示系统键盘。
+使用自定义键盘期间，主动调用[unregisterInAppProxyIme()](../reference/apis-ime-kit/js-apis-inputmethodengine.md#inputmethodengineunregisterinappproxyime)会解除自定义键盘与编辑框的绑定。编辑框仍需要输入法时，将显示系统键盘。
 
 在DevEco Studio中新建普通Stage模型的Empty Ability工程，然后创建会话管理类、绘制键盘页面并配置页面路由。
 
@@ -57,14 +57,14 @@ EntryAbility.ets为应用入口，在onWindowStageCreate中加载pages/Index页�
 
 创建InAppKeyboardSession.ets文件，负责代理输入法的订阅、注册、回调处理和清理。
 
-先订阅回调，再调用[registerInAppProxyIme](../reference/apis-ime-kit/js-apis-inputmethodengine.md#inputmethodengineregisterinappproxyime)注册代理。注册后编辑框可能立即绑定，若未提前订阅，可能错过绑定、键盘显示、光标变化等回调，导致文本操作失败或自定义键盘无法显示。
+先订阅回调，再调用[registerInAppProxyIme()](../reference/apis-ime-kit/js-apis-inputmethodengine.md#inputmethodengineregisterinappproxyime)注册代理。注册后编辑框可能立即绑定，若未提前订阅，可能错过绑定、键盘显示、光标变化等回调，导致文本操作失败或自定义键盘无法显示。
 
 本示例使用PATTERN_TEXT，仅代理普通文本编辑框。
 
-- 通过[getProxyInputMethodAbility](../reference/apis-ime-kit/js-apis-inputmethodengine.md#inputmethodenginegetproxyinputmethodability)和[getProxyKeyboardDelegate](../reference/apis-ime-kit/js-apis-inputmethodengine.md#inputmethodenginegetproxykeyboarddelegate)获取实例，获取后须检查是否为null。
-- 订阅[ProxyInputMethodAbility](../reference/apis-ime-kit/js-apis-inputmethodengine.md#proxyinputmethodability)和[ProxyKeyboardDelegate](../reference/apis-ime-kit/js-apis-inputmethodengine.md#proxykeyboarddelegate)的回调，订阅须在注册代理前完成。在onInputStart回调中保存[ProxyTextInputClient](../reference/apis-ime-kit/js-apis-inputmethodengine.md#proxytextinputclient)和[ProxyKeyboardController](../reference/apis-ime-kit/js-apis-inputmethodengine.md#proxykeyboardcontroller)实例引用。
-- 提供register、unregister、dispose方法：register调用[registerInAppProxyIme](../reference/apis-ime-kit/js-apis-inputmethodengine.md#inputmethodengineregisterinappproxyime)注册代理；unregister仅注销代理供手动停用，保留订阅；dispose注销代理并退订全部回调，供应用退出时调用。
-- 收到onUnregister被动注销通知后，将ProxyTextInputClient和ProxyKeyboardController实例置为null，避免使用失效实例；若应用当前获焦且仍需使用代理，应立即重新注册，否则在再次获焦时注册。
+- 通过[getProxyInputMethodAbility()](../reference/apis-ime-kit/js-apis-inputmethodengine.md#inputmethodenginegetproxyinputmethodability)和[getProxyKeyboardDelegate()](../reference/apis-ime-kit/js-apis-inputmethodengine.md#inputmethodenginegetproxykeyboarddelegate)获取实例，获取后须检查是否为null。
+- 订阅[ProxyInputMethodAbility](../reference/apis-ime-kit/js-apis-inputmethodengine.md#proxyinputmethodability)和[ProxyKeyboardDelegate](../reference/apis-ime-kit/js-apis-inputmethodengine.md#proxykeyboarddelegate)的回调，订阅须在注册代理前完成。在[onInputStart()](../reference/apis-ime-kit/js-apis-inputmethodengine.md#oninputstart)回调中保存[ProxyTextInputClient](../reference/apis-ime-kit/js-apis-inputmethodengine.md#proxytextinputclient)和[ProxyKeyboardController](../reference/apis-ime-kit/js-apis-inputmethodengine.md#proxykeyboardcontroller)实例引用。
+- 提供register()、unregister()、dispose()方法：register()调用[registerInAppProxyIme()](../reference/apis-ime-kit/js-apis-inputmethodengine.md#inputmethodengineregisterinappproxyime)注册代理；unregister()仅注销代理供手动停用，保留订阅；dispose()注销代理并退订全部回调，供应用退出时调用。
+- 收到[onUnregister()](../reference/apis-ime-kit/js-apis-inputmethodengine.md#onunregister)被动注销通知后，将ProxyTextInputClient和ProxyKeyboardController实例置为null，避免使用失效实例；若应用当前获焦且仍需使用代理，应立即重新注册，否则在再次获焦时注册。
 
 <!-- @[manage_agent_sessions](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/InputMethod/InAppCustomKeyboard/entry/src/main/ets/keyboard/InAppKeyboardSession.ets) -->
 
@@ -303,11 +303,11 @@ export class InAppKeyboardSession {
 
 页面需要完成以下操作。
 
-1. 页面显示时调用session的register方法注册代理，并监听窗口获焦事件（WindowEventType.WINDOW_ACTIVE）处理后续获焦场景；应用退出（aboutToDisappear）或主动关闭页面时调用dispose完成注销与清理。
-2. 收到onKeyboardShow回调后显示键盘组件，收到onKeyboardHide回调后隐藏键盘组件。
+1. 页面显示时调用session的register()方法注册代理，并监听窗口获焦事件（WindowEventType.WINDOW_ACTIVE）处理后续获焦场景；应用退出（aboutToDisappear）或主动关闭页面时调用dispose()完成注销与清理。
+2. 收到[onKeyboardShow()](../reference/apis-ime-kit/js-apis-inputmethodengine.md#onkeyboardshow)回调后显示键盘组件，收到[onKeyboardHide()](../reference/apis-ime-kit/js-apis-inputmethodengine.md#onkeyboardhide)回调后隐藏键盘组件。
 3. 键盘组件不可获焦，避免点击时触发编辑框失焦导致代理解绑。
-4. 通过[ProxyTextInputClient](../reference/apis-ime-kit/js-apis-inputmethodengine.md#proxytextinputclient)的insertText、deleteForward等方法操作编辑框文本，所有异步调用均处理异常。
-5. 用户点击隐藏按钮时，先隐藏键盘组件，再调用[hideSelf](../reference/apis-ime-kit/js-apis-inputmethodengine.md#hideself)通知框架和编辑框。
+4. 通过[ProxyTextInputClient](../reference/apis-ime-kit/js-apis-inputmethodengine.md#proxytextinputclient)的[insertText()](../reference/apis-ime-kit/js-apis-inputmethodengine.md#inserttext)、[deleteForward()](../reference/apis-ime-kit/js-apis-inputmethodengine.md#deleteforward)等方法操作编辑框文本，所有异步调用均处理异常。
+5. 用户点击隐藏按钮时，先隐藏键盘组件，再调用[hideSelf()](../reference/apis-ime-kit/js-apis-inputmethodengine.md#hideself)通知框架和编辑框。
 
 <!-- @[draw_keyboard](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/InputMethod/InAppCustomKeyboard/entry/src/main/ets/pages/Index.ets) -->
 

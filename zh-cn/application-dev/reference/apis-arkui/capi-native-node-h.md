@@ -3957,7 +3957,7 @@ int32_t OH_ArkUI_NativeModule_RegisterInspectorTreeGetter(ArkUI_NodeHandle node,
 > **说明：**
 >
 > 本接口会影响以下已有接口的返回值：注册回调后，回调上报的外部组件子树将合并到这些接口返回的组件树中，且不受"isWebEnable"过滤字段影响。
-> - [getInspectorTree](arkui-ts/ts-universal-attributes-component-id.md#getinspectortree9)：返回的组件树包含外部组件子树，不包含Web组件子树。
+> - [getInspectorTree()](arkui-ts/ts-universal-attributes-component-id.md#getinspectortree9)：返回的组件树包含外部组件子树，不包含Web组件子树。
 > - [getFilteredInspectorTree](arkts-apis-uicontext-uicontext.md#getfilteredinspectortree12)、[getFilteredInspectorTreeById](arkts-apis-uicontext-uicontext.md#getfilteredinspectortreebyid12)：返回的组件树包含外部组件子树；仅当filters参数中包含"isWebEnable"过滤字段时，返回的组件树才包含Web组件子树。
 > - DevEco Studio的Inspector树：包含外部组件子树，且默认包含Web组件子树。
 >

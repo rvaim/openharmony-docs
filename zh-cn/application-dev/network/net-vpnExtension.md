@@ -59,9 +59,9 @@ OpenHarmony为开发者提供了用于创建VPN的API解决方案。当前提供
 接下来您需要在创建的VpnExtensionAbility中实现VPN的配置、启动和停止操作：
 
 - 建立一个VPN的网络隧道，以UDP隧道为例（参考本文下方VPN Demo示例工程文件[napi_init](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/NetWork_Kit/NetWorkKit_NetManager/VPNControl_Case/entry/src/main/cpp/napi_init.cpp)的UdpConnect()方法）；
-- 通过VpnConnection.[protect](../reference/apis-network-kit/js-apis-net-vpnExtension.md#protect)保护前一步建立的UDP隧道；
+- 通过VpnConnection.[protect()](../reference/apis-network-kit/js-apis-net-vpnExtension.md#protect)保护前一步建立的UDP隧道；
 - 构建VPN Config参数，参考[VPN Config参数说明](#vpn-config参数说明)；
-- 通过VpnConnection.[create](../reference/apis-network-kit/js-apis-net-vpnExtension.md#create)建立VPN网络连接；
+- 通过VpnConnection.[create()](../reference/apis-network-kit/js-apis-net-vpnExtension.md#create)建立VPN网络连接；
 - 处理虚拟网卡的数据，如：读写操作。
 
 ### 启动VPN Extension Ability
@@ -74,7 +74,7 @@ OpenHarmony为开发者提供了用于创建VPN的API解决方案。当前提供
 import { common, Want } from '@kit.AbilityKit';
 import { vpnExtension } from '@kit.NetworkKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-// ···
+// ...
 
 const TITLE_FONT_SIZE = 35; // 标题字体大小
 const BUTTON_FONT_SIZE = 25; // 按钮字体大小
@@ -90,30 +90,30 @@ let want: Want = {
 @Component
 struct StartVpn {
   @State message: string = 'VPN';
-// ···
+  // ...
   build() {
     Row() {
       Column() {
-        // ···
+        // ...
         Text(this.message)
           .fontSize(TITLE_FONT_SIZE)
           .fontWeight(FontWeight.Bold)
-        // ···
+          // ...
           .onClick(() => {
-            hilog.info(0x0000, 'testTag', 'developTag', '%{public}s', 'vpn Client');
+            hilog.info(0x0000, 'testTag', '%{public}s', 'vpn Client');
           })
-        // ···
+        // ...
         Button($r('app.string.start_vpnExt'))
           .onClick(() => {
-            // ···
+            // ...
               vpnExtension.startVpnExtensionAbility(want)
-            // ···
+              // ...
           })
           .width('70%')
-        // ···
+          // ...
           .fontSize(BUTTON_FONT_SIZE)
           .margin(BUTTON_MARGIN)
-        // ···
+        // ...
       }.width('100%');
     }.height('100%');
 
@@ -121,7 +121,7 @@ struct StartVpn {
 }
 ```
 
-如果您的VPN应用未获取用户信任，系统将弹出VPN连接的授权对话框，当获取用户授权后，系统将自动调用并启动您实现的VPN Extension Ability的[onCreate](../reference/apis-network-kit/js-apis-VpnExtensionAbility.md#vpnextensionabilityoncreate)方法将被调用。
+如果您的VPN应用未获取用户信任，系统将弹出VPN连接的授权对话框，当获取用户授权后，系统将自动调用并启动您实现的VPN Extension Ability的[onCreate()](../reference/apis-network-kit/js-apis-VpnExtensionAbility.md#vpnextensionabilityoncreate)方法。
 
 目前系统仅支持启动一个VPN连接服务，当VPN已经启动时应用新调用启动接口会收到系统拒绝错误，此时建议您的应用可以提醒用户先断开当前已经激活的VPN应用连接。
 
@@ -168,7 +168,7 @@ struct StopVpn {
           .fontSize(TITLE_FONT_SIZE)
           .fontWeight(FontWeight.Bold)
           .onClick(() => {
-            hilog.info(0x0000, 'testTag', 'developTag', '%{public}s', 'vpn Client');
+            hilog.info(0x0000, 'testTag', '%{public}s', 'vpn Client');
           })
         // ...
         Button('Start Extension').onClick(() => {
@@ -182,7 +182,7 @@ struct StopVpn {
               // ...
             } catch (err) {
               // ...
-              hilog.error(0x0000, 'testTag', 'developTag', 'stop vpnExt Fail %{public}s', JSON.stringify(err) ?? '');
+              hilog.error(0x0000, 'testTag', 'stop vpnExt Fail %{public}s', JSON.stringify(err) ?? '');
             }
 
           })
@@ -196,7 +196,7 @@ struct StopVpn {
 }
 ```
 
-stopVpnExtensionAbility后，您的VPN Extension Ability的[onDestroy](../reference/apis-network-kit/js-apis-VpnExtensionAbility.md#vpnextensionabilityondestroy)方法将被调用，您可在此时destroy vpn连接。
+stopVpnExtensionAbility后，您的VPN Extension Ability的[onDestroy()](../reference/apis-network-kit/js-apis-VpnExtensionAbility.md#vpnextensionabilityondestroy)方法将被调用，您可在此时destroy vpn连接。
 
 <!-- @[stop_vpn_extension_ability_on_destroy](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/NetWork_Kit/NetWorkKit_NetManager/VPNControl_Case/entry/src/main/ets/pages/StopVpn.ets) -->    
 
@@ -205,13 +205,13 @@ private context = this.getUIContext().getHostContext() as common.VpnExtensionCon
 private vpnConnection: vpnExtension.VpnConnection = vpnExtension.createVpnConnection(this.context);
 
 Destroy() {
-  hilog.info(0x0000, 'testTag', 'developTag', '%{public}s', 'vpn Destroy');
+  hilog.info(0x0000, 'testTag', '%{public}s', 'vpn Destroy');
   // ...
   this.vpnConnection.destroy().then(() => {
-    hilog.info(0x0000, 'testTag', 'developTag', '%{public}s', 'vpn Destroy Success');
+    hilog.info(0x0000, 'testTag', '%{public}s', 'vpn Destroy Success');
     // ...
   }).catch((err: Error) => {
-     hilog.error(0x0000, 'testTag', 'developTag', 'vpn Destroy Failed: %{public}s', JSON.stringify(err) ?? '');
+     hilog.error(0x0000, 'testTag', 'vpn Destroy Failed: %{public}s', JSON.stringify(err) ?? '');
     // ...
   })
 }

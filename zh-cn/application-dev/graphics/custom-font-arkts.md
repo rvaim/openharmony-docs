@@ -1,3 +1,11 @@
+---
+kits: ["ArkGraphics 2D / 方舟2D图形服务"]
+description: "介绍如何通过loadFontSync等接口注册ttf、otf自定义字体，在文本样式中指定字体家族名应用于文本渲染，以及注销字体的方法。"
+keywords: [自定义字体, 字体注册, 字体家族名, 字体集, 注销, ttf/otf]
+doctype: guide
+status: active
+---
+
 # 自定义字体的注册和使用（ArkTS）
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->
@@ -22,10 +30,10 @@
 
 | 接口 | 描述 | 
 | -------- | -------- |
-| loadFontSync(name: string, path: string \| Resource): void | 同步接口，将路径对应的文件，以name作为使用的别名，注册自定义字体。<br/>**说明：**<br/>需保证使用自定义字体时，自定义字体已完成注册，非性能严格要求场景下，建议使用同步接口。 | 
-| loadFont(name: string, path: string \| Resource): Promise&lt;void&gt; | 使用指定的别名和文件路径注册对应字体，使用Promise异步回调。此接口从API version 14开始支持。 | 
-| unloadFontSync(name: string): void | 同步接口，注销指定别名的字体。此接口从API version 20开始支持。 |
-| unloadFont(name: string): Promise\<void\> | 使用指定的别名注销对应字体，使用Promise异步回调。此接口从API version 20开始支持。 |
+| loadFontSync(name: string, path: string \| Resource): void | 同步接口，将路径对应的文件以name为别名加载（注册）到字体集中。<br/>**说明：**<br/>需保证使用自定义字体时，自定义字体已完成注册，非性能严格要求场景下，建议使用同步接口。 |
+| loadFont(name: string, path: string \| Resource): Promise&lt;void&gt; | 异步接口，将路径对应的文件以name为别名加载（注册）到字体集中，使用Promise异步回调。此接口从API version 18开始支持。<br/>**说明：**<br/>需保证使用自定义字体时，自定义字体已完成注册，非性能严格要求场景下，建议使用同步接口。 |
+| unloadFontSync(name: string): void | 同步接口，卸载（注销）指定别名的字体。此接口从API version 20开始支持。 |
+| unloadFont(name: string): Promise\<void\> | 异步接口，卸载（注销）指定别名的字体，使用Promise异步回调。此接口从API version 20开始支持。 |
 
 ## 开发步骤
 

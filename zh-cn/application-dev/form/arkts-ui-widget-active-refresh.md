@@ -292,10 +292,10 @@
 
 4. 在UIAbility的界面中添加两个批量刷新按钮，点击按钮后通过reloadForms或reloadAllForms接口，批量触发FormExtensionAbility中的onUpdateForm回调。
 
-   <!-- @[index](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Form/ReloadFormsDoc/entry/src/main/ets/pages/Index.ets) -->
+   <!-- @[index](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Form/ReloadFormsDoc/entry/src/main/ets/pages/Index.ets) --> 
    
    ``` TypeScript
-   // entry/src/main/ets/pages/index.ets
+   // entry/src/main/ets/pages/Index.ets
    import { common } from '@kit.AbilityKit';
    import { BusinessError } from '@kit.BasicServicesKit';
    import { formProvider } from '@kit.FormKit';
@@ -368,7 +368,7 @@
 
 由于定时、定点刷新存在时间限制，卡片使用方可以通过调用[requestForm](../reference/apis-form-kit/js-apis-app-form-formHost-sys.md#formhostrequestform)接口向卡片管理服务请求主动触发卡片的刷新。卡片管理服务触发卡片提供方FormExtensionAbility中的[onUpdateForm](../reference/apis-form-kit/js-apis-app-form-formExtensionAbility.md#formextensionabilityonupdateform)生命周期回调，回调中可以使用[updateForm](../reference/apis-form-kit/js-apis-app-form-formProvider.md#formproviderupdateform)接口刷新卡片内容。
 
-   <!-- @[FormUpdate_page](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Form/FormUpdateDemo/entry/src/main/ets/pages/Index.ets) -->
+   <!-- @[FormUpdate_page](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Form/FormUpdateDemo/entry/src/main/ets/pages/Index.ets) --> 
    
    ``` TypeScript
    import { formHost } from '@kit.FormKit';
@@ -397,8 +397,7 @@
              temporary: false,
            })
              .size({
-               width: 200,
-               height: 200,
+               width: 200, height: 200,
              })
              .borderColor(Color.Black)
              .borderRadius(10)
@@ -414,28 +413,20 @@
                hilog.error(DOMAIN_NUMBER, TAG, `onError: code: ${error?.errcode}, message: ${error?.msg}`)
              })
            // ...
-           Button($r('app.string.button_update'))
-             .onClick(() => {
-               hilog.info(DOMAIN_NUMBER, TAG, `click to check requestForm, formId: ${this.formId}`);
-               // formId需要为实际需要刷新的卡片ID
-               if (this.formId != null) {
-                 formHost.requestForm(this.formId).then(() => {
-                   hilog.info(DOMAIN_NUMBER, TAG, 'EntryFormAbility requestForm success.');
-                 }).catch((error: BusinessError) => {
-                   hilog.error(DOMAIN_NUMBER, TAG,
-                     `EntryFormAbility requestForm fail, code: ${error?.code}, message: ${error?.message}`);
-                   hilog.error(DOMAIN_NUMBER, TAG, `EntryFormAbility requestForm fail, code: ${this.formId}`);
-                 })
-               }
-             })
-             .margin(5)
-             .width('50%')
-         }
-         .width('100%')
-         .height('100%')
-       }
-       .width('100%')
-       .height('100%')
+           Button($r('app.string.button_update')).onClick(() => {
+             hilog.info(DOMAIN_NUMBER, TAG, `click to check requestForm, formId: ${this.formId}`);
+             // formId需要为实际需要刷新的卡片ID
+             if (this.formId != null) {
+               formHost.requestForm(this.formId).then(() => {
+                 hilog.info(DOMAIN_NUMBER, TAG, 'EntryFormAbility requestForm success.');
+               }).catch((error: BusinessError) => {
+                 hilog.error(DOMAIN_NUMBER, TAG,
+                   `EntryFormAbility requestForm fail, code: ${error?.code}, message: ${error?.message}, formId: ${this.formId}`);
+               })
+             }
+           }).margin(5).width('50%')
+         }.width('100%').height('100%')
+       }.width('100%').height('100%')
      }
    }
    ```

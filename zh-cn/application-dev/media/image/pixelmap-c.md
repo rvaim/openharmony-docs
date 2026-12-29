@@ -12,7 +12,7 @@ status: active
 <!--Owner: @yaozhupeng-->
 <!--Designer: @yaozhupeng-->
 <!--Tester: @yhl0101-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 创建位图，获取位图的宽、高、pixelFormat、alphaType、rowStride信息、对位图进行操作以及释放位图实例。
 
@@ -235,7 +235,7 @@ static Image_ErrorCode PixelmapConvertAlphaTypeTest()
 
 **提取图片平均颜色示例**
 
-通过将图片缩放到较小尺寸，遍历所有像素计算RGB平均值来获取图片的主色调。
+通过将图片缩放到较小尺寸，遍历所有像素计算RGB平均值来获取图片的平均颜色。
 
 ```c++
 #include <hilog/log.h>

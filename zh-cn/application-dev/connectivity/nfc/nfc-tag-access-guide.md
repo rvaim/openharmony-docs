@@ -74,8 +74,8 @@ NFC标签读写应用开发者根据业务需要，可以选择实现前台读�
 对NFC标签的内容有要求，NDEF标签可能存在1或多个Record，需要在Record中写入应用相关信息（包名/URI/AirtouchId），可以实现应用在后台时，一碰拉起应用的功能。
 
 > **注意：**
-> - 从API version 9之后的应用开发新增支持[Stage模型](../../application-models/ability-terminology.md#stage模型)，作为目前主推并长期演进的模型。
-> - NFC标签读写示例代码的提供，全部按照[Stage模型](../../application-models/ability-terminology.md#stage模型)来说明。
+> - 从API version 9之后的应用开发新增支持[Stage模型](../../application-models/ability-terminology.md#stage-modelstage模型)，作为目前主推并长期演进的模型。
+> - NFC标签读写示例代码的提供，全部按照[Stage模型](../../application-models/ability-terminology.md#stage-modelstage模型)来说明。
 
 ## 开发步骤
 

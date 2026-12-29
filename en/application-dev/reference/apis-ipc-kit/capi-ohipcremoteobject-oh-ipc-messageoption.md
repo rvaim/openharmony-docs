@@ -5,9 +5,9 @@
 <!--Designer: @zhaopeng_gitee-->
 <!--Tester: @maxiaorong-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=45a81b7bea817baeae8988e7a761257052387361 translatedAt=2026-10-23T03:18:31.654Z pushedAt=2026-10-26T03:36:40.396Z nl=1 -->
+<!-- md-trans-meta sourceCommit=d7909651049717983eaa6465e7c1806d00da7232 translatedAt=2026-12-03T12:27:41.835Z pushedAt=2026-12-14T03:22:24.664Z nl=1 -->
 
-```c
+```C
 typedef struct {...} OH_IPC_MessageOption
 ```
 

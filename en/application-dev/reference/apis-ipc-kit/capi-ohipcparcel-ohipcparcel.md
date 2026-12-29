@@ -6,15 +6,17 @@
 <!--Designer: @zhaopeng_gitee-->
 <!--Tester: @maxiaorong-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=ceec5d18179ba29b1eca79fa9240e27795b5216c translatedAt=2026-07-28T02:18:59.938Z pushedAt=2026-07-29T07:07:40.770Z -->
+<!-- md-trans-meta sourceCommit=d7909651049717983eaa6465e7c1806d00da7232 translatedAt=2026-12-03T12:26:06.603Z pushedAt=2026-12-14T03:20:16.761Z nl=1 -->
 
-```c
+```C
 typedef struct OHIPCParcel OHIPCParcel
 ```
 
 ## Overview
 
 IPC serialization object, used for serializing and deserializing data in cross-process communication. This object must be created and destroyed through related functions. You must follow the lifecycle management specifications of the object and properly manage memory resources.
+
+**System capability**: SystemCapability.Communication.IPC.Core
 
 **Since**: 12
 

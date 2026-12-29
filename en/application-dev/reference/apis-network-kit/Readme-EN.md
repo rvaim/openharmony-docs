@@ -5,7 +5,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=ef2b3328db1b7fa83791ef0397254c5c61474766 translatedAt=2026-09-23T02:50:37.691Z pushedAt=2026-09-24T06:00:14.232Z -->
+<!-- md-trans-meta sourceCommit=16d13a85e860ccb16cd95bc391a556aec21227a7 translatedAt=2026-12-15T12:18:36.039Z pushedAt=2026-12-16T07:52:36.408Z nl=1 -->
 
 - ArkTS APIs<!--network-api-arkts-->
   - [@ohos.net.connection (Network Connection Management)](js-apis-net-connection.md)
@@ -117,6 +117,8 @@
     - [OH_Http_Interceptor_Request](capi-netstack-http-interceptor-request.md)
     - [OH_Http_Interceptor_Response](capi-netstack-http-interceptor-response.md)
     - [OH_Http_Interceptor](capi-netstack-http-interceptor.md)
+    - [OH_Http_PerformanceTimingInfo](capi-netstack-http-performancetiminginfo.md)
+    - [OH_Http_ConnectionExtraInfo](capi-netstack-http-connectionextrainfo.md)
     - [Ethernet_MacAddressInfo](capi-netethernet-ethernet-macaddressinfo.md)
     - [Ethernet_MacAddrInfoList](capi-netethernet-ethernet-macaddrinfolist.md)
     - [Ethernet_NetAddr](capi-netethernet-ethernet-netaddr.md)

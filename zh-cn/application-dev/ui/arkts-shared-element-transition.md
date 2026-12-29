@@ -607,9 +607,11 @@ export const deleteNode = (id: string) => {
 │  ├──NodeContainer
 │  │  └──CustomComponent.ets          // 自定义占位节点
 │  ├──pages
-│  │  ├──Index.ets                    // 导航页面
-│  │  ├──PageOne.ets                  // 缩略图页面
-│  │  └──PageTwo.ets                  // 全屏展开页面
+│  │  └──shareTransition
+│  │     └──template4
+│  │        ├──Index.ets              // 导航页面
+│  │        ├──PageOne.ets            // 缩略图页面
+│  │        └──PageTwo.ets            // 全屏展开页面
 │  └──utils
 │     ├──ComponentAttrUtils.ets       // 组件位置获取
 │     └──WindowUtils.ets              // 窗口信息
@@ -672,7 +674,7 @@ struct Index {
         // 一切判断完成后，构造customAnimation给系统侧调用，执行自定义转场动画
         let customAnimation: NavigationAnimatedTransition = {
           onTransitionEnd: (isSuccess: boolean) => {
-            hilog.info(DOMAIN, 'current transition result is', 'isSuccess: %s', isSuccess.toString());
+            hilog.info(DOMAIN, TAG, 'current transition result, isSuccess: %s', isSuccess.toString());
           },
           timeout: 2000,
           transition: (transitionProxy: NavigationTransitionProxy) => {
@@ -1538,7 +1540,7 @@ struct Index {
       Image($r("app.media.flower"))
         .opacity(this.opacityDegree)
         .width('90%')
-        .id('origin')// 挂载半模态页
+        .id('origin')
         .enabled(this.isEnabled)
         .onClick(() => {
           // 获取原始图像的位置信息，将模态页上图片移动缩放至该位置

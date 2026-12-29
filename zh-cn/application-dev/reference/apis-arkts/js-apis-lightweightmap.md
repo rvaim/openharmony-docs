@@ -22,9 +22,9 @@ LightWeightMap和[HashMap](js-apis-hashmap.md)都是用来存储键值对的容�
 
 > **说明：**
 >
-> 本模块首批接口从API version 8开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
+> - 本模块首批接口从API version 8开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 >
-> 容器类使用静态语言实现，限制了存储位置和属性，不支持自定义属性和方法。
+> - 容器类使用静态语言实现，限制了存储位置和属性，不支持自定义属性和方法。
 
 ## 规格限制
 
@@ -159,7 +159,7 @@ lightWeightMap.set("sparrow", 356);
 let targetMap = new LightWeightMap<string, number>();
 targetMap.set("sparrow", 356);
 let result = lightWeightMap.hasAll(targetMap); 
-console.info("result = ", result); // result = true
+console.info("result:", result);  // result: true
 ```
 
 
@@ -633,8 +633,9 @@ setValueAt(index: number, newValue: V): boolean
 let lightWeightMap = new LightWeightMap<string, number>();
 lightWeightMap.set("squirrel", 123);
 lightWeightMap.set("sparrow", 356);
-lightWeightMap.setValueAt(1, 3546);
-console.info("result:", lightWeightMap.get("squirrel"));  // result: 3546
+let replaced = lightWeightMap.setValueAt(1, 3546);
+console.info("replaced:", replaced);  // replaced: true
+console.info("newValue:", lightWeightMap.get(lightWeightMap.getKeyAt(1)));  // newValue: 3546
 ```
 
 

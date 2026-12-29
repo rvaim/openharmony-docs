@@ -261,8 +261,8 @@ function get(): void {
     if (result) {
       let node : Node | null = result.getNodeByPath("rootNode/Scene/");
       if (node) {
-        // 从children中get 0号节点
-        result.root?.children.get(0)?.children.insertAfter(node, null);
+        // 获取children中下标为0的节点，若无则返回null。
+        let childNode : Node | null = result.root ? result.root.children.get(0) : null;
       }
     }
   }).catch((err: Error) => {
@@ -347,14 +347,14 @@ function count(): void {
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
 | position | [Position3](js-apis-inner-scene-types.md#position3) | 否 | 否 | 节点位置，单位为世界坐标系下的场景单位（比如cm、m、km等）。 |
-| rotation | [Quaternion](js-apis-inner-scene-types.md#quaternion) | 否 | 否 | 节点旋转角度。 |
+| rotation | [Quaternion](js-apis-inner-scene-types.md#quaternion) | 否 | 否 | 节点旋转，使用归一化后的四元数表示，默认值为(0, 0, 0, 1)，表示无旋转。 |
 | scale | [Scale3](js-apis-inner-scene-types.md#scale3) | 否 | 否 | 节点缩放。 |
 | visible | boolean | 否 | 否 | 节点是否可见。true表示该节点可见，false表示不可见。 |
 | nodeType | [NodeType](#nodetype) | 是 | 否 | 节点类型。 |
 | layerMask | [LayerMask](#layermask) | 是 | 否 | 节点的图层掩码。 |
 | path | string | 是 | 否 | 节点路径。 |
 | parent | [Node](#node) \| null | 是 | 否 | 节点的父节点，不存在则为空值。 |
-| children | [Container](#containert)\<[Node](#node)> | 是 | 否 | 节点的子节点，不存在则为空值。为只读属性，表示不能替换整个children容器，但可以通过容器方法操作子节点（如[append()](#append)、[insertAfter()](#insertafter)、[remove()](#remove)或[clear()](#clear)）。如果append或insertAfter的节点已存在于容器中，容器会先移除该节点再插入，因此数量不会增加，看似“无效”；添加新节点才会真正增加子节点数量。 |
+| children | [Container](#containert)\<[Node](#node)> | 是 | 否 | 节点的子节点。当节点不存在子节点时，该容器为空容器。为只读属性，表示不能替换整个children容器，但可以通过容器方法操作子节点（如[append()](#append)、[insertAfter()](#insertafter)、[remove()](#remove)或[clear()](#clear)）。如果append或insertAfter的节点已存在于容器中，容器会先移除该节点再插入，因此数量不会增加，看似“无效”；添加新节点才会真正增加子节点数量。 |
 
 ### getNodeByPath
 
@@ -387,7 +387,7 @@ function getNode(): void {
   scene.then(async (result: Scene) => {
     if (result && result.root) {
       // 查找节点
-      let geo : Node | null = result.root.getNodeByPath("scene/node");
+      let node : Node | null = result.root.getNodeByPath("scene/node");
     }
   });
 }
@@ -522,16 +522,16 @@ function printNodeTreeInRelativePath(node: Node | null): void {
 
 引擎最多支持16个相机槽位，由场景中所有相机共享。各类相机的槽位占用规则如下：
 
-- 主相机：在屏渲染时固定占1个槽位。
+- 已启用的相机：场景中每台enabled为true的相机各占1个槽位。
 - 离屏渲染相机：每台相机各占1个槽位。
 - 阴影相机：每盏开启阴影的灯光占1个槽位，用于生成阴影贴图。
-- 透射材质预通道相机：场景含透射材质时，主相机和每台离屏相机各额外占1个槽位。
+- 透射材质预通道相机：场景含透射材质时，每台已启用的相机和每台离屏渲染相机各额外占1个槽位。
 
-当没有离屏渲染相机时，主相机、阴影相机及透射材质预通道相机总占用数超过16时，阴影相机优先级最低，会被最先丢弃，导致对应光源的阴影消失。
+当没有离屏渲染相机时，槽位按以下顺序分配：先分配已启用的相机（含透射材质预通道），最后分配阴影相机。已启用的相机按场景遍历顺序依次占用槽位：场景不含透射材质时，每台相机占用1个槽位；场景含透射材质时，每台相机与其预通道成对分配，合计占用2个槽位；槽位达到16个上限后，后续相机及其预通道将被静默丢弃。阴影相机在已启用的相机分配完成后占用剩余槽位，剩余槽位不足时阴影相机将被丢弃，对应光源的阴影随之消失。
 
 当存在离屏渲染相机时，相机总占用数超过16时，系统直接抛出错误码25603001。
 
-建议合理控制场景中阴影光源及离屏渲染相机的数量，避免槽位耗尽。
+建议合理控制场景中已启用的相机、阴影光源及离屏渲染相机的数量，避免槽位耗尽。
 
 ### 属性
 
