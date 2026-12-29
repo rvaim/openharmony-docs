@@ -1,6 +1,6 @@
 ---
 kits: ["AVSession Kit / 音视频播控服务"]
-description: "汇总音视频应用在使用本地媒体会话接入AVSession过程中遇到的典型问题及其定位与解决方法，包括创建AVSession失败、应用退至后台后被强制暂停<!--RP2--><!--RP2End-->等问题"
+description: "汇总音视频应用在使用本地媒体会话接入AVSession过程中遇到的典型问题及其定位与解决方法，包括创建AVSession失败、应用退至后台后被强制暂停<!--RP2--><!--RP2End-->等问题。"
 keywords: [创建AVSession失败, 后台播放自动暂停<!--RP3--><!--RP3End-->]
 doctype: faq
 status: active
