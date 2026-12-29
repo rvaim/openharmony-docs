@@ -14,7 +14,7 @@
 >
 > - 该组件仅支持单文本样式，若需实现富文本样式，建议使用[RichEditor](ts-basic-components-richeditor.md)组件。
 >
-> - 如需设置触摸文本组件外部时是否清除文本选中和手柄，可使用[setTextSelectionClearPolicy](../arkts-apis-uicontext-uicontext.md#settextselectionclearpolicy)接口。
+> - 如需设置触摸文本组件外部时是否清除文本选中和手柄，可使用[setTextSelectionClearPolicy()](../arkts-apis-uicontext-uicontext.md#settextselectionclearpolicy)接口。
 
 
 ## 子组件
@@ -55,11 +55,11 @@ TextInput初始化参数。
 除支持[通用属性](ts-component-general-attributes.md)，还支持以下属性：
 
 >  **说明：**    
->  默认情况下，通用属性[padding](ts-universal-attributes-size.md#padding)的默认值为<br>{<br>&nbsp;top: '8vp',<br>&nbsp;right: '16vp',<br>&nbsp;bottom: '8vp',<br>&nbsp;left: '16vp'<br> } 
+>  默认情况下，通用属性[padding()](ts-universal-attributes-size.md#padding)的默认值为<br>{<br>&nbsp;top: '8vp',<br>&nbsp;right: '16vp',<br>&nbsp;bottom: '8vp',<br>&nbsp;left: '16vp'<br> } 
 >
 >  输入框开启下划线模式时，通用属性padding的默认值为<br>{<br>&nbsp;top: '12vp',<br>&nbsp;right: '0vp',<br>&nbsp;bottom: '12vp',<br>&nbsp;left: '0vp'<br> }
 >
->  当输入框设置padding为0时，可设置[borderRadius](ts-universal-attributes-border.md#borderradius)为0避免光标被截断。当光标在输入框边缘显示异常时，请检查是否是padding、borderRadius属性影响造成。
+>  当输入框设置padding为0时，可设置[borderRadius()](ts-universal-attributes-border.md#borderradius)为0避免光标被截断。当光标在输入框边缘显示异常时，请检查是否是padding、borderRadius属性影响造成。
 >
 >   从API version 10开始，单行输入框可设置.width('auto')使组件宽度自适应文本宽度，自适应时组件宽度受constraintSize属性以及父容器传递的最大最小宽度限制，其余使用方式参考[尺寸设置](ts-universal-attributes-size.md)。
 
@@ -84,7 +84,7 @@ type(value: InputType)
 >  **说明：**    
 >  密码填充服务需要密码相关的[输入框类型](#inputtype枚举说明)(如InputType.Password、InputType.NUMBER_PASSWORD、InputType.NEW_PASSWORD、InputType.USER_NAME)。<!--RP2--><!--RP2End-->
 >
->  设置[密码模式](../../../ui/arkts-common-components-text-input.md#密码模式)时，装饰线[decoration](#decoration12)、下划线[showUnderline](#showunderline10)、行高[lineHeight](#lineheight12)、文字特性[fontFeature](#fontfeature12)不生效。
+>  设置[密码模式](../../../ui/arkts-common-components-text-input.md#密码模式)时，装饰线[decoration()](#decoration12)、下划线[showUnderline()](#showunderline10)、行高[lineHeight()](#lineheight12)、文字特性[fontFeature()](#fontfeature12)不生效。
 
 ### placeholderColor
 
@@ -110,7 +110,7 @@ placeholderFont(value?: Font)
 
 > **说明：**
 >
-> 可以使用[loadFontSync](../../apis-arkgraphics2d/js-apis-graphics-text.md#loadfontsync)注册自定义字体。
+> 可以使用[loadFontSync()](../../apis-arkgraphics2d/js-apis-graphics-text.md#loadfontsync)注册自定义字体。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -245,7 +245,7 @@ fontFamily(value: ResourceStr)
 
 > **说明：**
 >
-> 推荐使用[loadFontSync](../../apis-arkgraphics2d/js-apis-graphics-text.md#loadfontsync)注册自定义字体。
+> 推荐使用[loadFontSync()](../../apis-arkgraphics2d/js-apis-graphics-text.md#loadfontsync)注册自定义字体。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -332,7 +332,7 @@ textAlign(value: TextAlign)
 
 支持TextAlign.Start、TextAlign.Center和TextAlign.End。从API version 23开始，支持TextAlign.LEFT和TextAlign.RIGHT。TextAlign.JUSTIFY的对齐方式按照TextAlign.Start处理。
 
-可通过[align](ts-universal-attributes-location.md#align)属性控制文本段落在垂直方向上的位置。此组件不支持通过align属性控制文本段落在水平方向上的位置。
+可通过[align()](ts-universal-attributes-location.md#align)属性控制文本段落在垂直方向上的位置。此组件不支持通过align属性控制文本段落在水平方向上的位置。
 
 - Alignment.TopStart、Alignment.Top、Alignment.TopEnd：内容顶部对齐。
 
@@ -436,7 +436,7 @@ caretPosition(value: number)
 
 showUnit(value: CustomBuilder)
 
-设置控件作为输入框单位。需搭配[showUnderline](#showunderline10)使用，当showUnderline为true时生效。
+设置控件作为输入框单位。需搭配[showUnderline()](#showunderline10)使用，当showUnderline为true时生效。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -492,7 +492,7 @@ showUnderline(value: boolean)
 >
 > - 下划线只支持[InputType.Normal](#inputtype枚举说明)类型。
 >
-> - 设置[密码模式](../../../ui/arkts-common-components-text-input.md#密码模式)时，装饰线[decoration](#decoration12)、下划线[showUnderline](#showunderline10)、行高[lineHeight](#lineheight12)、文字特性[fontFeature](#fontfeature12)不生效。
+> - 设置[密码模式](../../../ui/arkts-common-components-text-input.md#密码模式)时，装饰线[decoration()](#decoration12)、下划线[showUnderline()](#showunderline10)、行高[lineHeight()](#lineheight12)、文字特性[fontFeature()](#fontfeature12)不生效。
 
 ### passwordIcon<sup>10+</sup>
 
@@ -600,15 +600,15 @@ customKeyboard(value: CustomBuilder | ComponentContent | undefined, options?: Ke
 
 自定义键盘无法获取焦点，但是会拦截手势事件。
 
-默认在输入控件失去焦点时，关闭自定义键盘，开发者也可以通过[TextInputController](#textinputcontroller8).[stopEditing](#stopediting10)方法控制键盘关闭。
+默认在输入控件失去焦点时，关闭自定义键盘，开发者也可以通过[TextInputController](#textinputcontroller8).[stopEditing()](#stopediting10)方法控制键盘关闭。
 
-当设置自定义键盘时，可以通过绑定[onKeyPreIme](ts-universal-events-key.md#onkeypreime12)事件规避物理键盘的输入。
+当设置自定义键盘时，可以通过绑定[onKeyPreIme()](ts-universal-events-key.md#onkeypreime12)事件规避物理键盘的输入。
 
-从API version 23开始，自定义键盘可以通过[setCustomKeyboardContinueFeature](../arkts-apis-uicontext-uicontext.md#setcustomkeyboardcontinuefeature23)开启接续，在切换至其他自定义键盘时，会直接切换，不会触发键盘关闭和拉起动画。
+从API version 23开始，自定义键盘可以通过[setCustomKeyboardContinueFeature()](../arkts-apis-uicontext-uicontext.md#setcustomkeyboardcontinuefeature23)开启接续，在切换至其他自定义键盘时，会直接切换，不会触发键盘关闭和拉起动画。
 
 > **说明：**
 >
-> 该接口不支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 该接口不支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -683,7 +683,7 @@ passwordRules(value: string)
 
 | 参数名 | 类型   | 必填 | 说明                 |
 | ------ | ------ | ---- | -------------------- |
-| value  | string | 是   | 定义生成密码的规则。<br>**说明：**<br>需先设置[enableAutoFill](#enableautofill11)启用自动填充功能，并设置[contentType](#contenttype12)为NEW_PASSWORD类型，该属性在触发自动填充时生效。 |
+| value  | string | 是   | 定义生成密码的规则。<br>**说明：**<br>需先设置[enableAutoFill()](#enableautofill11)启用自动填充功能，并设置[contentType()](#contenttype12)为NEW_PASSWORD类型，该属性在触发自动填充时生效。 |
 
 ### cancelButton<sup>11+</sup>
 
@@ -727,7 +727,7 @@ showCounter(value: boolean, options?: InputCounterOptions)
 
 设置当输入的字符数超过阈值时显示计数器，阈值通过[InputCounterOptions](ts-universal-attributes-text-style.md#inputcounteroptions11对象说明)配置。未调用showCounter接口时，默认不显示计数器。
 
-参数value为true时，才能设置options，输入框开启计数器下标功能，需要配合[maxLength](#maxlength)（设置最大输入字符数）一起使用。字符计数器显示的效果是当前输入字符数/最大可输入字符数。
+参数value为true时，才能设置options，输入框开启计数器下标功能，需要配合[maxLength()](#maxlength)（设置最大输入字符数）一起使用。字符计数器显示的效果是当前输入字符数/最大可输入字符数。
 
 当输入字符数大于最大输入字符数乘以[InputCounterOptions](ts-universal-attributes-text-style.md#inputcounteroptions11对象说明)中的thresholdPercentage百分比值时，显示字符计数器。如果用户设置计数器时不设置InputCounterOptions，那么当前输入字符数超过最大输入字符数时，边框和计数器下标将变为红色。用户同时设置参数value为true和[InputCounterOptions](ts-universal-attributes-text-style.md#inputcounteroptions11对象说明)，当InputCounterOptions中的thresholdPercentage数值在有效区间[1, 100]内，且输入字符数超过最大输入字符数时，边框和计数器下标将变为红色，框体抖动；InputCounterOptions中的highlightBorder设置为false时，则不显示红色边框。
 
@@ -737,7 +737,7 @@ showCounter(value: boolean, options?: InputCounterOptions)
 
 >**说明：**
 >
-> 从API version 12开始，该接口支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 从API version 12开始，该接口支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -776,7 +776,7 @@ underlineColor(value: ResourceColor|UnderlineColor|undefined)
 
 设置下划线颜色。未通过该接口设置时，默认为主题配置的下划线颜色，主题配置的默认下划线颜色为'#33182431'（深灰色，不透明度为20%）。
 
-开启输入框下划线[showUnderline](#showunderline10)时，支持配置下划线颜色。
+开启输入框下划线[showUnderline()](#showunderline10)时，支持配置下划线颜色。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -802,7 +802,7 @@ lineHeight(value: number | string | Resource)
 >
 > - 特殊字符字体高度远超出同行的其他字符高度时，输入框出现截断、遮挡、内容相对位置发生变化等不符合预期的显示异常，需要开发者调整组件高度、行高等属性，修改对应的页面布局。
 >
-> - 设置[密码模式](../../../ui/arkts-common-components-text-input.md#密码模式)时，通过该接口设置行高[lineHeight](#lineheight12)不生效。
+> - 设置[密码模式](../../../ui/arkts-common-components-text-input.md#密码模式)时，通过该接口设置行高[lineHeight()](#lineheight12)不生效。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -840,7 +840,7 @@ decoration(value: TextDecorationOptions)
 >
 >  当文本装饰线的颜色设置为Color.Transparent时，装饰线颜色将跟随每行第一个字的字体颜色；当颜色设置为透明色16进制值“#00FFFFFF”时，装饰线保持透明。
 >
->  设置[密码模式](../../../ui/arkts-common-components-text-input.md#密码模式)时，装饰线[decoration](#decoration12)、下划线[showUnderline](#showunderline10)、行高[lineHeight](#lineheight12)、文字特性[fontFeature](#fontfeature12)不生效。
+>  设置[密码模式](../../../ui/arkts-common-components-text-input.md#密码模式)时，装饰线[decoration()](#decoration12)、下划线[showUnderline()](#showunderline10)、行高[lineHeight()](#lineheight12)、文字特性[fontFeature()](#fontfeature12)不生效。
 
 ### letterSpacing<sup>12+</sup>
 
@@ -890,7 +890,7 @@ fontFeature(value: string)
 | ------ | ------ | ---- | -------------- |
 | value  | string | 是   | 文字特性效果，用于设置OpenType字体高级排版能力（如等宽数字、连字等）。格式为normal或\<feature-tag-value\>，例如"ss01" on。 |
 
-Font Feature当前支持的属性参见[fontFeature](ts-basic-components-text.md#fontfeature12)属性列表。
+Font Feature当前支持的属性参见[fontFeature()](ts-basic-components-text.md#fontfeature12)属性列表。
 
 设置Font Feature属性，Font Feature是OpenType字体的高级排版能力，如支持连字、数字等宽等特性，一般用在自定义字体中，其能力需要字体本身支持。
 
@@ -973,11 +973,11 @@ minFontSize(value: number | string | Resource)
 
 设置文本最小显示字号。string类型支持number类型取值的字符串形式，可以附带单位，例如"10"、"10fp"。
 
-需配合[maxFontSize](#maxfontsize12)以及[maxLines](#maxlines10)(组件设置为内联输入风格且编辑态时使用)或布局大小限制使用，单独设置不生效。
+需配合[maxFontSize()](#maxfontsize12)以及[maxLines()](#maxlines10)(组件设置为内联输入风格且编辑态时使用)或布局大小限制使用，单独设置不生效。
 
 自适应字号生效时，fontSize设置不生效。
 
-minFontSize小于或等于0时，自适应字号不生效，此时按照[fontSize](#fontsize)属性的值生效，未设置时按照其默认值生效。
+minFontSize小于或等于0时，自适应字号不生效，此时按照[fontSize()](#fontsize)属性的值生效，未设置时按照其默认值生效。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -997,11 +997,11 @@ maxFontSize(value: number | string | Resource)
 
 设置文本最大显示字号。string类型支持number类型取值的字符串形式，可以附带单位，例如"10"、"10fp"。
 
-需配合[minFontSize](#minfontsize12)以及[maxLines](#maxlines10)(组件设置为内联输入风格且编辑态时使用)或布局大小限制使用，单独设置不生效。
+需配合[minFontSize()](#minfontsize12)以及[maxLines()](#maxlines10)(组件设置为内联输入风格且编辑态时使用)或布局大小限制使用，单独设置不生效。
 
 自适应字号生效时，fontSize设置不生效。
 
-maxFontSize小于或等于0或者maxFontSize小于minFontSize时，自适应字号不生效，此时按照[fontSize](#fontsize)属性的值生效，未设置时按照其默认值生效。
+maxFontSize小于或等于0或者maxFontSize小于minFontSize时，自适应字号不生效，此时按照[fontSize()](#fontsize)属性的值生效，未设置时按照其默认值生效。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -1021,7 +1021,7 @@ heightAdaptivePolicy(value: TextHeightAdaptivePolicy)
 
 组件设置为内联输入风格时，设置文本自适应高度的方式。未通过该接口设置时，默认为[TextHeightAdaptivePolicy](ts-appendix-enums.md#textheightadaptivepolicy10).MAX_LINES_FIRST。
 
-当设置为TextHeightAdaptivePolicy.MAX_LINES_FIRST时，优先使用[maxLines](#maxlines10)属性来调整文本高度。如果按maxLines限制的文本高度超过了布局约束，则尝试在[minFontSize](#minfontsize12)和[maxFontSize](#maxfontsize12)的范围内缩小字体以显示更多文本。
+当设置为TextHeightAdaptivePolicy.MAX_LINES_FIRST时，优先使用[maxLines()](#maxlines10)属性来调整文本高度。如果按maxLines限制的文本高度超过了布局约束，则尝试在[minFontSize()](#minfontsize12)和[maxFontSize()](#maxfontsize12)的范围内缩小字体以显示更多文本。
 
 当设置为TextHeightAdaptivePolicy.MIN_FONT_SIZE_FIRST时，优先使用minFontSize属性来调整文本高度。如果按minFontSize属性可以将文本布局在一行中，则尝试在minFontSize和maxFontSize的范围内增大字体并使用最大限度的字体大小。
 
@@ -1053,7 +1053,7 @@ showPassword(visible: boolean)
 
 当[InputType](#inputtype枚举说明)设置为Password、NEW_PASSWORD和NUMBER_PASSWORD模式时，密码保护功能才能生效。非密码输入模式则不会触发该功能。
 
-[密码模式](../../../ui/arkts-common-components-text-input.md#密码模式)时，由于输入框组件内部状态与应用侧状态管理变量可能不一致，可能导致末尾图标状态异常。建议在[onSecurityStateChange](#onsecuritystatechange12)回调中增加状态同步。参考[示例1（设置与获取光标位置）](#示例1设置与获取光标位置)。
+[密码模式](../../../ui/arkts-common-components-text-input.md#密码模式)时，由于输入框组件内部状态与应用侧状态管理变量可能不一致，可能导致末尾图标状态异常。建议在[onSecurityStateChange()](#onsecuritystatechange12)回调中增加状态同步。参考[示例1（设置与获取光标位置）](#示例1设置与获取光标位置)。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -1065,7 +1065,7 @@ showPassword(visible: boolean)
 
 | 参数名 | 类型                                                         | 必填 | 说明                                                         |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| visible  | boolean | 是  | 是否显示密码。<br>true表示会显示密码，false表示不会显示密码。<br>建议在[onSecurityStateChange](#onsecuritystatechange12)回调中同步状态，避免末尾图标状态异常。 |
+| visible  | boolean | 是  | 是否显示密码。<br>true表示会显示密码，false表示不会显示密码。<br>建议在[onSecurityStateChange()](#onsecuritystatechange12)回调中同步状态，避免末尾图标状态异常。 |
 
 ### lineBreakStrategy<sup>12+</sup>
 
@@ -1093,7 +1093,7 @@ editMenuOptions(editMenu: EditMenuOptions)
 
 设置自定义菜单扩展项，允许用户设置扩展项的文本内容、图标、回调方法。
 
-调用[disableMenuItems](../arkts-apis-uicontext-textmenucontroller.md#disablemenuitems20)或[disableSystemServiceMenuItems](../arkts-apis-uicontext-textmenucontroller.md#disablesystemservicemenuitems20)接口屏蔽文本选择菜单内的系统服务菜单项时，editMenuOptions接口内回调方法[onCreateMenu](./ts-text-common.md#oncreatemenu12)的入参列表中不包含被屏蔽的菜单选项。
+调用[disableMenuItems()](../arkts-apis-uicontext-textmenucontroller.md#disablemenuitems20)或[disableSystemServiceMenuItems()](../arkts-apis-uicontext-textmenucontroller.md#disablesystemservicemenuitems20)接口屏蔽文本选择菜单内的系统服务菜单项时，editMenuOptions接口内回调方法[onCreateMenu()](./ts-text-common.md#oncreatemenu12)的入参列表中不包含被屏蔽的菜单选项。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -1325,7 +1325,7 @@ cancelButton(symbolOptions: CancelButtonSymbolOptions)
 
 ellipsisMode(mode: Optional\<EllipsisMode>)
 
-设置省略位置。ellipsisMode属性仅在[TextInputStyle](#textinputstyle9枚举说明)的内联模式下生效，需要配合[textOverflow](#textoverflow12)设置为TextOverflow.Ellipsis使用，单独设置ellipsisMode属性不生效。未通过该接口设置时，默认为[EllipsisMode](ts-appendix-enums.md#ellipsismode11).END。
+设置省略位置。ellipsisMode属性仅在[TextInputStyle](#textinputstyle9枚举说明)的内联模式下生效，需要配合[textOverflow()](#textoverflow12)设置为TextOverflow.Ellipsis使用，单独设置ellipsisMode属性不生效。未通过该接口设置时，默认为[EllipsisMode](ts-appendix-enums.md#ellipsismode11).END。
 
 非编辑态时正常生效，编辑态时EllipsisMode.START和EllipsisMode.CENTER仅在maxLines设置为1时生效，EllipsisMode.END正常生效。EllipsisMode.MULTILINE_START和EllipsisMode.MULTILINE_CENTER从API version 24开始支持，且正常生效。
 
@@ -1357,7 +1357,7 @@ enableAutoFillAnimation(enabled: Optional\<boolean>)
 
 | 参数名 | 类型    | 必填 | 说明                                                         |
 | ------ | ------- | ---- | ------------------------------------------------------------ |
-| enabled  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | 是   | 是否启用自动填充动效。<br>true表示启用，false表示不启用。<br>**说明：**<br>需先设置[enableAutoFill](#enableautofill11)启用自动填充功能。启用之后，仅输入模式[InputType](#inputtype枚举说明)设置为Password、NEW_PASSWORD或NUMBER_PASSWORD的输入框在进行自动填充时动效可生效。 |
+| enabled  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean> | 是   | 是否启用自动填充动效。<br>true表示启用，false表示不启用。<br>**说明：**<br>需先设置[enableAutoFill()](#enableautofill11)启用自动填充功能。启用之后，仅输入模式[InputType](#inputtype枚举说明)设置为Password、NEW_PASSWORD或NUMBER_PASSWORD的输入框在进行自动填充时动效可生效。 |
 
 ### enableAutoSpacing<sup>20+</sup>
 
@@ -1447,9 +1447,9 @@ shaderStyle(shader: ShaderStyle | undefined)
 
 > **说明：**
 >
-> 当同时设置shaderStyle和[strokeWidth](#strokewidth20)时，shaderStyle不生效。
+> 当同时设置shaderStyle和[strokeWidth()](#strokewidth20)时，shaderStyle不生效。
 >
-> shaderStyle的优先级高于[fontColor](#fontcolor)。
+> shaderStyle的优先级高于[fontColor()](#fontcolor)。
 
 **起始版本：** 26.0.0
 
@@ -1491,7 +1491,7 @@ includeFontPadding(include: Optional\<boolean>)
 
 设置是否在首行和尾行增加间距以避免文字截断。未通过该接口设置时，默认不增加间距。
 
-从API版本26.1.0开始，该接口与[fallbackLineSpacing](#fallbacklinespacing23)支持通过module.json5中配置[metadata](../../../../application-dev/quick-start/module-structure.md#metadata对象内部结构)字段统一开启，两个能力同时生效，不支持单独开启。当应用完成配置且系统语言为小语种时，[Text](ts-basic-components-text.md)、[TextArea](ts-basic-components-textarea.md)、[TextInput](ts-basic-components-textinput.md)、[RichEditor](ts-basic-components-richeditor.md)、[Search](ts-basic-components-search.md)等文本类组件在未显式设置对应属性时默认按true处理；组件显式设置的值优先于metadata开关；未配置metadata的应用行为不变。配置如下：
+从API版本26.1.0开始，该接口与[fallbackLineSpacing()](#fallbacklinespacing23)支持通过module.json5中配置[metadata](../../../../application-dev/quick-start/module-structure.md#metadata对象内部结构)字段统一开启，两个能力同时生效，不支持单独开启。当应用完成配置且系统语言为小语种时，[Text](ts-basic-components-text.md)、[TextArea](ts-basic-components-textarea.md)、[TextInput](ts-basic-components-textinput.md)、[RichEditor](ts-basic-components-richeditor.md)、[Search](ts-basic-components-search.md)等文本类组件在未显式设置对应属性时默认按true处理；组件显式设置的值优先于metadata开关；未配置metadata的应用行为不变。配置如下：
 ```json
 "metadata": [
   {
@@ -1519,7 +1519,7 @@ fallbackLineSpacing(enabled: Optional\<boolean>)
 
 针对多行文字叠加，支持行高基于文字实际高度自适应。此接口仅当行高小于文字实际高度时生效。未通过该接口设置时，默认行高不基于文字实际高度自适应。
 
-从API版本26.1.0开始，该接口与[includeFontPadding](#includefontpadding23)支持通过module.json5中配置[metadata](../../../../application-dev/quick-start/module-structure.md#metadata对象内部结构)字段统一开启，两个能力同时生效，不支持单独开启。当应用完成配置且系统语言为小语种时，[Text](ts-basic-components-text.md)、[TextArea](ts-basic-components-textarea.md)、[TextInput](ts-basic-components-textinput.md)、[RichEditor](ts-basic-components-richeditor.md)、[Search](ts-basic-components-search.md)等文本类组件在未显式设置对应属性时默认按true处理；组件显式设置的值优先于metadata开关；未配置metadata的应用行为不变。配置如下：
+从API版本26.1.0开始，该接口与[includeFontPadding()](#includefontpadding23)支持通过module.json5中配置[metadata](../../../../application-dev/quick-start/module-structure.md#metadata对象内部结构)字段统一开启，两个能力同时生效，不支持单独开启。当应用完成配置且系统语言为小语种时，[Text](ts-basic-components-text.md)、[TextArea](ts-basic-components-textarea.md)、[TextInput](ts-basic-components-textinput.md)、[RichEditor](ts-basic-components-richeditor.md)、[Search](ts-basic-components-search.md)等文本类组件在未显式设置对应属性时默认按true处理；组件显式设置的值优先于metadata开关；未配置metadata的应用行为不变。配置如下：
 ```json
 "metadata": [
   {
@@ -1572,11 +1572,11 @@ selectedDragPreviewStyle(value: SelectedDragPreviewStyle | undefined)
 | Number                        | 2 | 纯数字输入模式。<br>不支持负数、小数。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
 | PhoneNumber<sup>9+</sup>      | 3 | 电话号码输入模式。<br>支持输入数字、空格、+ 、-、*、#、(、)，长度不限。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
 | Email                         | 5 | 邮箱地址输入模式。<br>支持数字、字母、下划线、小数点、!、#、$、%、&、'、"、*、+、-、/、=、?、^、`、\{、\|、\}、~，以及@（仅支持一个）。邮箱地址格式需符合基本规范：@字符前为用户名部分，@字符后为域名部分。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
-| Password                      | 7 | 密码输入模式。<br>默认输入文字短暂显示后变成圆点。从API version 12开始，PC/2in1设备上输入文字直接显示为圆点。<br>TV设备上输入框末尾默认不显示密码显隐切换图标，其他设备输入框末尾默认显示密码显隐切换图标。<br>密码输入模式中，[decoration](#decoration12)、[showUnderline](#showunderline10)、[lineHeight](#lineheight12)、[fontFeature](#fontfeature12)不生效。<br>在已启用密码保险箱的情况下，支持用户名、密码的自动保存和自动填充。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
-| NUMBER_PASSWORD<sup>11+</sup> | 8 | 纯数字密码输入模式。<br>默认输入文字短暂显示后变成圆点。从API version 12开始，PC/2in1设备上输入文字直接显示为圆点。<br>TV设备上输入框末尾默认不显示密码显隐切换图标，其他设备输入框末尾默认显示密码显隐切换图标。<br>密码输入模式中，[decoration](#decoration12)、[showUnderline](#showunderline10)、[lineHeight](#lineheight12)、[fontFeature](#fontfeature12)不生效。在已启用密码保险箱的情况下，支持用户名、密码的自动保存和自动填充。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
+| Password                      | 7 | 密码输入模式。<br>默认输入文字短暂显示后变成圆点。从API version 12开始，PC/2in1设备上输入文字直接显示为圆点。<br>TV设备上输入框末尾默认不显示密码显隐切换图标，其他设备输入框末尾默认显示密码显隐切换图标。<br>密码输入模式中，[decoration()](#decoration12)、[showUnderline()](#showunderline10)、[lineHeight()](#lineheight12)、[fontFeature()](#fontfeature12)不生效。<br>在已启用密码保险箱的情况下，支持用户名、密码的自动保存和自动填充。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
+| NUMBER_PASSWORD<sup>11+</sup> | 8 | 纯数字密码输入模式。<br>默认输入文字短暂显示后变成圆点。从API version 12开始，PC/2in1设备上输入文字直接显示为圆点。<br>TV设备上输入框末尾默认不显示密码显隐切换图标，其他设备输入框末尾默认显示密码显隐切换图标。<br>密码输入模式中，[decoration()](#decoration12)、[showUnderline()](#showunderline10)、[lineHeight()](#lineheight12)、[fontFeature()](#fontfeature12)不生效。在已启用密码保险箱的情况下，支持用户名、密码的自动保存和自动填充。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 | USER_NAME<sup>11+</sup>       | 10 | 用户名输入模式，无特殊限制。<br>在已启用密码保险箱的情况下，支持用户名的自动保存和自动填充，用于配合[InputType.Password](#inputtype枚举说明)、[InputType.NUMBER_PASSWORD](#inputtype枚举说明)、[InputType.NEW_PASSWORD](#inputtype枚举说明)完成用户名密码配对填充。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
-| NEW_PASSWORD<sup>11+</sup>    | 11 | 新密码输入模式。<br>默认输入文字短暂显示后变成圆点。从API version 12开始，PC/2in1设备上输入文字直接显示为圆点。<br>TV设备上输入框末尾默认不显示密码显隐切换图标，其他设备输入框末尾默认显示密码显隐切换图标。<br>密码输入模式中，[decoration](#decoration12)、[showUnderline](#showunderline10)、[lineHeight](#lineheight12)、[fontFeature](#fontfeature12)不生效。在已启用密码保险箱的情况下，支持自动生成新密码。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
-| NUMBER_DECIMAL<sup>11+</sup>  | 12 | 带小数点的数字输入模式。<br>支持数字和小数点（只能存在一个小数点）。不支持负数（包括负整数和负小数）。若需支持负数输入，请使用[inputFilter](#inputfilter8)属性设置允许负号的过滤规则。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
+| NEW_PASSWORD<sup>11+</sup>    | 11 | 新密码输入模式。<br>默认输入文字短暂显示后变成圆点。从API version 12开始，PC/2in1设备上输入文字直接显示为圆点。<br>TV设备上输入框末尾默认不显示密码显隐切换图标，其他设备输入框末尾默认显示密码显隐切换图标。<br>密码输入模式中，[decoration()](#decoration12)、[showUnderline()](#showunderline10)、[lineHeight()](#lineheight12)、[fontFeature()](#fontfeature12)不生效。在已启用密码保险箱的情况下，支持自动生成新密码。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
+| NUMBER_DECIMAL<sup>11+</sup>  | 12 | 带小数点的数字输入模式。<br>支持数字和小数点（只能存在一个小数点）。不支持负数（包括负整数和负小数）。若需支持负数输入，请使用[inputFilter()](#inputfilter8)属性设置允许负号的过滤规则。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 | URL<sup>12+</sup>  | 13 | URL输入模式，无特殊限制。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 | ONE_TIME_CODE<sup>20+</sup>  | 14 | 验证码输入模式，无特殊限制。该模式下组件获焦后会默认拉起系统输入法。<br>**原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 
@@ -1720,7 +1720,7 @@ onEditChanged(callback:&nbsp;(isEditing:&nbsp;boolean)&nbsp;=&gt;&nbsp;void)
 
 > **说明：**
 >
-> 从API version 7开始支持，从API version 8开始废弃。建议使用[onEditChange](#oneditchange8)替代。
+> 从API version 7开始支持，从API version 8开始废弃。建议使用[onEditChange()](#oneditchange8)替代。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1892,7 +1892,7 @@ onSecurityStateChange(callback: Callback\<boolean>)
 
 >**说明：**
 >
-> 从API version 20开始，该接口支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 从API version 20开始，该接口支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -2033,15 +2033,15 @@ onWillAttachIME(callback: Callback\<IMEClient>)
 在输入框将要绑定输入法前触发该回调。
 
 <!--Del-->
-在输入框将要绑定输入法前，可以通过`UIContext`的系统接口[setKeyboardAppearanceConfig](../js-apis-arkui-UIContext-sys.md#setkeyboardappearanceconfig20)设置键盘的样式。<!--DelEnd-->
+在输入框将要绑定输入法前，可以通过`UIContext`的系统接口[setKeyboardAppearanceConfig()](../js-apis-arkui-UIContext-sys.md#setkeyboardappearanceconfig20)设置键盘的样式。<!--DelEnd-->
 
-从API version 22开始，调用[IMEClient](ts-text-common.md#imeclient20对象说明)的[setExtraConfig](ts-text-common.md#setextraconfig22)方法可以设置输入法扩展信息。在绑定输入法成功后，输入法会收到扩展信息，输入法可以依据此信息实现自定义功能。
+从API version 22开始，调用[IMEClient](ts-text-common.md#imeclient20对象说明)的[setExtraConfig()](ts-text-common.md#setextraconfig22)方法可以设置输入法扩展信息。在绑定输入法成功后，输入法会收到扩展信息，输入法可以依据此信息实现自定义功能。
 
 IMEClient仅在onWillAttachIME执行期间有效，不可进行异步调用。
 
 > **说明：**
 >
-> 该接口不支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 该接口不支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
@@ -2057,7 +2057,7 @@ IMEClient仅在onWillAttachIME执行期间有效，不可进行异步调用。
 
 ## TextInputController<sup>8+</sup>
 
-TextInput组件的控制器继承自[TextContentControllerBase](ts-universal-attributes-text-style.md#textcontentcontrollerbase)，涉及的接口有[getTextContentRect](ts-universal-attributes-text-style.md#gettextcontentrect)、[getTextContentLineCount](ts-universal-attributes-text-style.md#gettextcontentlinecount)、[getCaretOffset](ts-universal-attributes-text-style.md#getcaretoffset11)、[addText](ts-universal-attributes-text-style.md#addtext15)、[deleteText](ts-universal-attributes-text-style.md#deletetext15)、[getSelection](ts-universal-attributes-text-style.md#getselection15)、[clearPreviewText](ts-universal-attributes-text-style.md#clearpreviewtext17)、[setStyledPlaceholder](ts-universal-attributes-text-style.md#setstyledplaceholder22)、[deleteBackward](ts-universal-attributes-text-style.md#deletebackward23)、[scrollToVisible](ts-universal-attributes-text-style.md#scrolltovisible23)<!--Del-->以及系统接口[getText](ts-text-common-sys.md#gettext19)<!--DelEnd-->。
+TextInput组件的控制器继承自[TextContentControllerBase](ts-universal-attributes-text-style.md#textcontentcontrollerbase)，涉及的接口有[getTextContentRect()](ts-universal-attributes-text-style.md#gettextcontentrect)、[getTextContentLineCount()](ts-universal-attributes-text-style.md#gettextcontentlinecount)、[getCaretOffset()](ts-universal-attributes-text-style.md#getcaretoffset11)、[addText()](ts-universal-attributes-text-style.md#addtext15)、[deleteText()](ts-universal-attributes-text-style.md#deletetext15)、[getSelection()](ts-universal-attributes-text-style.md#getselection15)、[clearPreviewText()](ts-universal-attributes-text-style.md#clearpreviewtext17)、[setStyledPlaceholder()](ts-universal-attributes-text-style.md#setstyledplaceholder22)、[deleteBackward()](ts-universal-attributes-text-style.md#deletebackward23)、[scrollToVisible()](ts-universal-attributes-text-style.md#scrolltovisible23)<!--Del-->以及系统接口[getText()](ts-text-common-sys.md#gettext19)<!--DelEnd-->。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -2263,7 +2263,7 @@ type OnContentScrollCallback = (totalOffsetX: number, totalOffsetY: number) => v
 
 ### 示例1（设置与获取光标位置）
 
-从API version 8开始，该示例通过[controller](#textinputcontroller8)实现了光标位置的设置，从API version 11开始支持获取光标位置（[getCaretOffset](ts-universal-attributes-text-style.md#getcaretoffset11)），同时，可以使用!!实现text参数的双向数据绑定（从API version 18开始）。
+从API version 8开始，该示例通过[controller](#textinputcontroller8)实现了光标位置的设置，从API version 11开始支持获取光标位置（[getCaretOffset()](ts-universal-attributes-text-style.md#getcaretoffset11)），同时，可以使用!!实现text参数的双向数据绑定（从API version 18开始）。
 
 ```ts
 // xxx.ets
@@ -2342,7 +2342,7 @@ struct TextInputExample {
 
 ### 示例2（设置下划线）
 
-从API version 10开始支持，该示例通过[showUnderline](#showunderline10)、[showError](#showerror10)、[showUnit](#showunit10)、[passwordIcon](#passwordicon10)属性展示了下划线在不同场景的效果，同时，可以通过[underlineColor](#underlinecolor12)（从API version 12开始）支持配置下划线颜色。
+从API version 10开始支持，该示例通过[showUnderline()](#showunderline10)、[showError()](#showerror10)、[showUnit()](#showunit10)、[passwordIcon()](#passwordicon10)属性展示了下划线在不同场景的效果，同时，可以通过[underlineColor()](#underlinecolor12)（从API version 12开始）支持配置下划线颜色。
 
 ```ts
 // xxx.ets
@@ -2444,9 +2444,9 @@ struct TextInputExample {
 
 ### 示例3（设置自定义键盘）
 
-该示例通过[customKeyboard](#customkeyboard10)（从API version 10开始）属性分别将value中的入参类型设置为[CustomBuilder](ts-types.md#custombuilder8)和[ComponentContent](../js-apis-arkui-ComponentContent.md#componentcontent-1)，实现了自定义键盘的功能。
+该示例通过[customKeyboard()](#customkeyboard10)（从API version 10开始）属性分别将value中的入参类型设置为[CustomBuilder](ts-types.md#custombuilder8)和[ComponentContent](../js-apis-arkui-ComponentContent.md#componentcontent-1)，实现了自定义键盘的功能。
 
-从API version 22开始[customKeyboard](#customkeyboard10)属性新增了入参类型[ComponentContent](../js-apis-arkui-ComponentContent.md#componentcontent-1)。
+从API version 22开始[customKeyboard()](#customkeyboard10)属性新增了入参类型[ComponentContent](../js-apis-arkui-ComponentContent.md#componentcontent-1)。
 
 ```ts
 // xxx.ets
@@ -2515,7 +2515,7 @@ struct TextInputExample {
 
 ### 示例4（设置右侧清除按钮样式）
 
-该示例通过[cancelButton](#cancelbutton11)属性展示了自定义右侧清除按钮样式的效果。
+该示例通过[cancelButton()](#cancelbutton11)属性展示了自定义右侧清除按钮样式的效果。
 
 ```ts
 // xxx.ets
@@ -2551,7 +2551,7 @@ struct TextInputExample {
 
 ### 示例5（设置计数器）
 
-该示例通过[maxLength](#maxlength)、[showCounter](#showcounter11)（从API version 11开始）、[showUnderline](#showunderline10)（从API version 10开始）属性实现了计数器的功能。
+该示例通过[maxLength()](#maxlength)、[showCounter()](#showcounter11)（从API version 11开始）、[showUnderline()](#showunderline10)（从API version 10开始）属性实现了计数器的功能。
 
 ```ts
 // xxx.ets
@@ -2587,7 +2587,7 @@ struct TextInputExample {
 
 ### 示例6（电话号码格式化）
 
-该示例通过[onChange](#onchange)回调实现了电话号码格式化为XXX XXXX XXXX的功能。
+该示例通过[onChange()](#onchange)回调实现了电话号码格式化为XXX XXXX XXXX的功能。
 
 ```ts
 // xxx.ets
@@ -2738,7 +2738,7 @@ struct TextInputExample {
 
 ### 示例7（设置文本断行规则）
 
-从API version 12开始，该示例通过[wordBreak](#wordbreak12)属性实现了TextInput不同断行规则下的效果。
+从API version 12开始，该示例通过[wordBreak()](#wordbreak12)属性实现了TextInput不同断行规则下的效果。
 
 ```ts
 // xxx.ets
@@ -2797,7 +2797,7 @@ struct TextInputExample {
 
 ### 示例8（设置文本样式）
 
-从API version 12开始，该示例通过[lineHeight](#lineheight12)、[letterSpacing](#letterspacing12)、[decoration](#decoration12)属性展示了不同样式的文本效果。
+从API version 12开始，该示例通过[lineHeight()](#lineheight12)、[letterSpacing()](#letterspacing12)、[decoration()](#decoration12)属性展示了不同样式的文本效果。
 
 ```ts
 // xxx.ets
@@ -2845,7 +2845,7 @@ struct TextInputExample {
 
 ### 示例9（设置文字特性效果）
 
-从API version 12开始，该示例通过[fontFeature](#fontfeature12)属性实现了文本在不同文字特性下的展示效果。
+从API version 12开始，该示例通过[fontFeature()](#fontfeature12)属性实现了文本在不同文字特性下的展示效果。
 
 ```ts
 // xxx.ets
@@ -2876,7 +2876,7 @@ struct TextInputExample {
 
 ### 示例10（自定义键盘避让）
 
-该示例通过[customKeyboard](#customkeyboard10)（从API version 10开始）属性配置[KeyboardOptions](ts-basic-components-richeditor.md#keyboardoptions12)（从API version 12开始）参数，实现了自定义键盘避让的效果。
+该示例通过[customKeyboard()](#customkeyboard10)（从API version 10开始）属性配置[KeyboardOptions](ts-basic-components-richeditor.md#keyboardoptions12)（从API version 12开始）参数，实现了自定义键盘避让的效果。
 
 ```ts
 // xxx.ets
@@ -2947,7 +2947,7 @@ struct TextInputExample {
 
 ### 示例11（设置文本自适应）
 
-从API version 12开始，该示例通过[minFontSize](#minfontsize12)、[maxFontSize](#maxfontsize12)、[heightAdaptivePolicy](#heightadaptivepolicy12)属性实现了文本自适应字号的功能。
+从API version 12开始，该示例通过[minFontSize()](#minfontsize12)、[maxFontSize()](#maxfontsize12)、[heightAdaptivePolicy()](#heightadaptivepolicy12)属性实现了文本自适应字号的功能。
 
 ```ts
 // xxx.ets
@@ -2999,7 +2999,7 @@ struct TextInputExample {
 
 ### 示例12（设置折行规则）
 
-从API version 12开始，该示例通过[lineBreakStrategy](#linebreakstrategy12)属性实现了TextInput不同折行规则下的效果。
+从API version 12开始，该示例通过[lineBreakStrategy()](#linebreakstrategy12)属性实现了TextInput不同折行规则下的效果。
 
 ```ts
 // xxx.ets
@@ -3043,7 +3043,7 @@ struct TextInputExample {
 
 ### 示例13（支持插入和删除回调）
 
-从API version 12开始，该示例通过[onWillInsert](#onwillinsert12)、[onDidInsert](#ondidinsert12)、[onWillDelete](#onwilldelete12)、[onDidDelete](#ondiddelete12)接口实现了插入和删除的效果，同时，通过[onWillChange](#onwillchange15)（从API version 15开始）接口获取文本变化内容。
+从API version 12开始，该示例通过[onWillInsert()](#onwillinsert12)、[onDidInsert()](#ondidinsert12)、[onWillDelete()](#onwilldelete12)、[onDidDelete()](#ondiddelete12)接口实现了插入和删除的效果，同时，通过[onWillChange()](#onwillchange15)（从API version 15开始）接口获取文本变化内容。
 
 ```ts
 // xxx.ets
@@ -3109,7 +3109,7 @@ struct TextInputExample {
 
 ### 示例14（文本扩展自定义菜单）
 
-从API version 12开始，该示例通过[editMenuOptions](#editmenuoptions12)接口实现了文本设置自定义菜单扩展项的文本内容、图标以及回调的功能，同时，可以在[onPrepareMenu](ts-text-common.md#属性-1)（从API version 20开始）回调中，进行菜单数据的设置。
+从API version 12开始，该示例通过[editMenuOptions()](#editmenuoptions12)接口实现了文本设置自定义菜单扩展项的文本内容、图标以及回调的功能，同时，可以在[onPrepareMenu()](ts-text-common.md#属性-1)（从API version 20开始）回调中，进行菜单数据的设置。
 
 ```ts
 // xxx.ets
@@ -3195,7 +3195,7 @@ struct TextInputExample {
 
 ### 示例15（设置symbol类型清除按钮）
 
-从API version 18开始，该示例通过[cancelButton](#cancelbutton18)属性展示了自定义右侧symbol类型清除按钮样式的效果。
+从API version 18开始，该示例通过[cancelButton()](#cancelbutton18)属性展示了自定义右侧symbol类型清除按钮样式的效果。
 
 ```ts
 // xxx.ets
@@ -3224,13 +3224,13 @@ struct TextInputExample {
 
 ### 示例16（文本设置省略模式）
 
-该示例通过[textOverflow](#textoverflow12)、[ellipsisMode](#ellipsismode18)、[style](#style9)属性展示了文本超长省略以及调整省略位置的效果，通过MULTILINE_START和MULTILINE_CENTER两种类型实现了单行文本和多行文本场景下的省略号在行首和行中的效果。
+该示例通过[textOverflow()](#textoverflow12)、[ellipsisMode()](#ellipsismode18)、[style()](#style9)属性展示了文本超长省略以及调整省略位置的效果，通过MULTILINE_START和MULTILINE_CENTER两种类型实现了单行文本和多行文本场景下的省略号在行首和行中的效果。
 
-从API version 9开始，通过[style](#style9)设置输入框的风格。
+从API version 9开始，通过[style()](#style9)设置输入框的风格。
 
-从API version 12开始，通过[textOverflow](#textoverflow12)设置文本超长时的显示方式。
+从API version 12开始，通过[textOverflow()](#textoverflow12)设置文本超长时的显示方式。
 
-从API version 18开始，通过[ellipsisMode](#ellipsismode18)设置省略号位置。
+从API version 18开始，通过[ellipsisMode()](#ellipsismode18)设置省略号位置。
 
 从API version 24开始，[EllipsisMode](ts-appendix-enums.md#ellipsismode11)新增了MULTILINE_START和MULTILINE_CENTER枚举。
 
@@ -3292,9 +3292,9 @@ struct EllipsisModeExample {
 
 ### 示例17（输入框支持输入状态变化等回调）
 
-从API version 8开始，该示例通过[onEditChange](#oneditchange8)、[onCopy](#oncopy8)、[onCut](#oncut8)、[onPaste](#onpaste8)、[onContentScroll](#oncontentscroll10)（从API version 10开始）、[onWillCopy](#onwillcopy)、[onWillCut](#onwillcut)接口实现了输入框监测输入状态变化、复制、剪切、粘贴、文本内容滚动等回调，并展示了如何屏蔽系统复制功能和系统剪切功能。同时，代码中使用了[selectedBackgroundColor](#selectedbackgroundcolor10)、[caretStyle](#caretstyle10)、[caretPosition](#caretposition10)、[selectionMenuHidden](#selectionmenuhidden10)、[enableKeyboardOnFocus](#enablekeyboardonfocus10)属性（均从API version 10开始），并可通过设置[selectAll](#selectall11)（从API version 11开始）属性，控制输入框初始状态下是否全选文本。
+从API version 8开始，该示例通过[onEditChange()](#oneditchange8)、[onCopy()](#oncopy8)、[onCut()](#oncut8)、[onPaste()](#onpaste8)、[onContentScroll()](#oncontentscroll10)（从API version 10开始）、[onWillCopy()](#onwillcopy)、[onWillCut()](#onwillcut)接口实现了输入框监测输入状态变化、复制、剪切、粘贴、文本内容滚动等回调，并展示了如何屏蔽系统复制功能和系统剪切功能。同时，代码中使用了[selectedBackgroundColor()](#selectedbackgroundcolor10)、[caretStyle()](#caretstyle10)、[caretPosition()](#caretposition10)、[selectionMenuHidden()](#selectionmenuhidden10)、[enableKeyboardOnFocus()](#enablekeyboardonfocus10)属性（均从API version 10开始），并可通过设置[selectAll()](#selectall11)（从API version 11开始）属性，控制输入框初始状态下是否全选文本。
 
-从API版本26.0.0开始，新增[onWillCopy](#onwillcopy)、[onWillCut](#onwillcut)接口。
+从API版本26.0.0开始，新增[onWillCopy()](#onwillcopy)、[onWillCut()](#onwillcut)接口。
 
 ```ts
 // xxx.ets
@@ -3413,7 +3413,7 @@ struct TextInputExample {
 
 ### 示例18（设置最小字体范围与最大字体范围）
 
-从API version 18开始，该示例通过[minFontScale](#minfontscale18)、[maxFontScale](#maxfontscale18)设置字体显示最小与最大范围。
+从API version 18开始，该示例通过[minFontScale()](#minfontscale18)、[maxFontScale()](#maxfontscale18)设置字体显示最小与最大范围。
 <!--code_no_check-->
 ```json5
 // 开启应用缩放跟随系统
@@ -3472,7 +3472,7 @@ struct TextInputExample {
 
 ### 示例19（设置选中指定区域的文本内容）
 
-从API version 10开始，该示例通过[setTextSelection](#settextselection10)方法展示如何设置选中指定区域的文本内容以及菜单的显隐策略。
+从API version 10开始，该示例通过[setTextSelection()](#settextselection10)方法展示如何设置选中指定区域的文本内容以及菜单的显隐策略。
 
 ```ts
 // xxx.ets
@@ -3512,9 +3512,9 @@ struct TextInputExample {
 
 ### 示例20（设置文本描边）
 
-从API version 20开始，该示例通过[strokeWidth](#strokewidth20)和[strokeColor](#strokecolor20)属性设置文本的描边宽度及颜色。
+从API version 20开始，该示例通过[strokeWidth()](#strokewidth20)和[strokeColor()](#strokecolor20)属性设置文本的描边宽度及颜色。
 
-从API版本26.0.0开始，新增[strokeJoinStyle](#strokejoinstyle)接口，支持设置文本描边拐角样式。
+从API版本26.0.0开始，新增[strokeJoinStyle()](#strokejoinstyle)接口，支持设置文本描边拐角样式。
 
 ```ts
 // xxx.ets
@@ -3560,7 +3560,7 @@ struct TextInputExample {
 
 ### 示例21（设置中西文自动间距）
 
-从API version 20开始，该示例通过[enableAutoSpacing](#enableautospacing20)属性设置中西文自动间距。
+从API version 20开始，该示例通过[enableAutoSpacing()](#enableautospacing20)属性设置中西文自动间距。
 
 ```ts
 // xxx.ets
@@ -3587,7 +3587,7 @@ struct TextInputExample {
 
 ### 示例22（设置字符计数颜色以及超出字符颜色）
 
-从API version 22开始，该示例通过[showCounter](#showcounter11)属性的counterTextColor和counterTextOverflowColor设置字符计数颜色以及超出字符颜色。
+从API version 22开始，该示例通过[showCounter()](#showcounter11)属性的counterTextColor和counterTextOverflowColor设置字符计数颜色以及超出字符颜色。
 
 ```ts
 // xxx.ets
@@ -3624,7 +3624,7 @@ struct TextInputExample {
 
 ### 示例23（设置placeholder富文本样式）
 
-从API version 22开始，该示例通过[setStyledPlaceholder](ts-universal-attributes-text-style.md#setstyledplaceholder22)接口设置placeholder富文本样式。
+从API version 22开始，该示例通过[setStyledPlaceholder()](ts-universal-attributes-text-style.md#setstyledplaceholder22)接口设置placeholder富文本样式。
 
 ```ts
 // xxx.ets
@@ -3718,7 +3718,7 @@ struct TextInputExample {
 
 ### 示例25（设置内联输入风格编辑态时滚动条的显示模式）
 
-从API version 10开始，该示例通过[barState](#barstate10)接口设置内联输入风格编辑态时滚动条的显示或隐藏状态。
+从API version 10开始，该示例通过[barState()](#barstate10)接口设置内联输入风格编辑态时滚动条的显示或隐藏状态。
 
 ```ts
 // xxx.ets
@@ -3750,7 +3750,7 @@ struct TextInputBarStateDemo {
 
 ### 示例26（设置行首标点符号压缩和行尾标点符号悬挂）
 
-本示例通过[compressLeadingPunctuation](#compressleadingpunctuation23)接口设置行首标点符号压缩，通过[punctuationOverflow](#punctuationoverflow)设置行尾标点符号悬挂。
+本示例通过[compressLeadingPunctuation()](#compressleadingpunctuation23)接口设置行首标点符号压缩，通过[punctuationOverflow()](#punctuationoverflow)设置行尾标点符号悬挂。
 
 左侧有间距的标点符号位于行首时，标点会直接压缩间距至左侧边界。
 
@@ -3802,9 +3802,9 @@ struct PunctuationDemo {
 
 ### 示例27（设置自适应间距）
 
-该示例通过[includeFontPadding](#includefontpadding23)接口增加首行尾行间距和[fallbackLineSpacing](#fallbacklinespacing23)接口设置自适应行间距。
+该示例通过[includeFontPadding()](#includefontpadding23)接口增加首行尾行间距和[fallbackLineSpacing()](#fallbacklinespacing23)接口设置自适应行间距。
 
-从API version 23开始，新增[includeFontPadding](#includefontpadding23)和[fallbackLineSpacing](#fallbacklinespacing23)接口。
+从API version 23开始，新增[includeFontPadding()](#includefontpadding23)和[fallbackLineSpacing()](#fallbacklinespacing23)接口。
 
 ```ts
 // xxx.ets
@@ -3869,7 +3869,7 @@ struct Index {
 
 ### 示例28（设置文本拖拽时的背板样式）
 
-该示例通过[selectedDragPreviewStyle](#selecteddragpreviewstyle23)接口设置文本拖拽时的背板样式。
+该示例通过[selectedDragPreviewStyle()](#selecteddragpreviewstyle23)接口设置文本拖拽时的背板样式。
 
 从API version 23开始，新增selectedDragPreviewStyle接口。
 
@@ -3897,9 +3897,9 @@ struct TextInputTest {
 
 ### 示例29（删除光标前的字符）
 
-该示例通过调用[deleteBackward](ts-universal-attributes-text-style.md#deletebackward23)接口删除光标前的一个字符；若已选中部分文本，则删除选中文本（光标在文本末尾时，即删除输入框内最后一个字符）。
+该示例通过调用[deleteBackward()](ts-universal-attributes-text-style.md#deletebackward23)接口删除光标前的一个字符；若已选中部分文本，则删除选中文本（光标在文本末尾时，即删除输入框内最后一个字符）。
 
-从API version 23开始，新增[deleteBackward](ts-universal-attributes-text-style.md#deletebackward23)接口。
+从API version 23开始，新增[deleteBackward()](ts-universal-attributes-text-style.md#deletebackward23)接口。
 
 ```ts
 // xxx.ets
@@ -3925,7 +3925,7 @@ struct Page {
 
 ### 示例30（设置文本排版方向）
 
-该示例通过[textDirection](#textdirection23)接口设置文本排版方向。
+该示例通过[textDirection()](#textdirection23)接口设置文本排版方向。
 
 从API version 23开始，新增textDirection接口。
 
@@ -3973,7 +3973,7 @@ struct TextInputExample {
 
 ### 示例31（将指定范围的文字滚动到可视区内）
 
-本示例通过[scrollToVisible](./ts-universal-attributes-text-style.md#scrolltovisible23)将可视区外的文本滚动到可视区内。
+本示例通过[scrollToVisible()](./ts-universal-attributes-text-style.md#scrolltovisible23)将可视区外的文本滚动到可视区内。
 
 从API version 23开始，新增scrollToVisible接口。
 
@@ -4003,7 +4003,7 @@ struct TextInputExample {
 
 ### 示例32（设置文本排版时是否使能孤字优化）
 
-该示例通过[orphanCharOptimization](#orphancharoptimization)接口使能孤字优化，确保段落最后一行不出现孤字。
+该示例通过[orphanCharOptimization()](#orphancharoptimization)接口使能孤字优化，确保段落最后一行不出现孤字。
 
 从API版本26.0.0开始，新增orphanCharOptimization接口。
 
@@ -4050,7 +4050,7 @@ struct TextExample {
 
 ### 示例33（设置文本着色器效果）
 
-该示例通过[shaderStyle](#shaderstyle)接口实现TextInput组件内文本的着色效果。
+该示例通过[shaderStyle()](#shaderstyle)接口实现TextInput组件内文本的着色效果。
 
 从API版本26.0.0开始，新增shaderStyle接口。
 

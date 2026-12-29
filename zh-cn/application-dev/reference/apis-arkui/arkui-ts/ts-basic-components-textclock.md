@@ -8,7 +8,7 @@
 
 TextClock组件通过文本将当前系统时间显示在设备上，支持不同时区的时间显示和时间格式自定义，最高精度到秒级。适用于需要在应用界面上实时展示系统时间、支持多时区显示的场景，可帮助开发者快速实现时间文本展示功能，无需手动计算和更新时间。
 
-组件不可见时，时间变动将停止。组件的可见状态基于[onVisibleAreaChange](./ts-universal-component-visible-area-change-event.md#onvisibleareachange)处理，可见阈值ratios大于0即视为可见状态。
+组件不可见时，时间变动将停止。组件的可见状态基于[onVisibleAreaChange()](./ts-universal-component-visible-area-change-event.md#onvisibleareachange)处理，可见阈值ratios大于0即视为可见状态。
 
 >**说明：**
 >
@@ -399,11 +399,11 @@ stop()
 ## 示例
 ### 示例1（支持启停的文本样式时钟）
 
-该示例展示了TextClock组件的基本使用方法，通过[format](#format)属性设置时钟文本的格式。
+该示例展示了TextClock组件的基本使用方法，通过[format()](#format)属性设置时钟文本的格式。
 
 点击"start TextClock"按钮，按钮回调函数会调用TextClockController启动文本时钟。点击"stop TextClock"按钮，会调用TextClockController停止文本时钟。
 
-示例中的组件通过设置[onDateChange](#ondatechange)回调函数，在文本时钟更新时，持续修改accumulateTime的内容。
+示例中的组件通过设置[onDateChange()](#ondatechange)回调函数，在文本时钟更新时，持续修改accumulateTime的内容。
 
 ```ts
 @Entry
@@ -446,7 +446,7 @@ struct Second {
 
 ### 示例2（设定文本阴影样式）
 
-该示例通过[textShadow](#textshadow11)属性设置时钟文本的阴影样式。
+该示例通过[textShadow()](#textshadow11)属性设置时钟文本的阴影样式。
 
 ``` ts
 @Entry
@@ -574,7 +574,7 @@ struct TextClockExample {
 ![ContentModifierExample](figures/text_clock_contentmodifier.gif)
 
 ### 示例4（设置前导零）
-该示例演示了[dateTimeOptions](#datetimeoptions12)属性为小时字段增加或去除前导0的功能。24小时制的小时字段默认带有前导0，可通过[dateTimeOptions](#datetimeoptions12)属性去除前导0，12小时制的小时字段默认不带有前导0，可通过[dateTimeOptions](#datetimeoptions12)属性增加前导0。
+该示例演示了[dateTimeOptions()](#datetimeoptions12)属性为小时字段增加或去除前导0的功能。24小时制的小时字段默认带有前导0，可通过[dateTimeOptions()](#datetimeoptions12)属性去除前导0，12小时制的小时字段默认不带有前导0，可通过[dateTimeOptions()](#datetimeoptions12)属性增加前导0。
 ``` ts
 @Entry
 @Component
@@ -606,7 +606,7 @@ struct TextClockExample {
 ![TextClockExample](figures/text_clock_datetimeoptions.png)
 
 ### 示例5（设置文字显示样式）
-该示例演示了使用[fontFeature](#fontfeature11)、[fontColor](#fontcolor)、[fontStyle](#fontstyle)、[fontWeight](#fontweight)、[fontFamily](#fontfamily)属性设置时钟文字显示样式的功能。
+该示例演示了使用[fontFeature()](#fontfeature11)、[fontColor()](#fontcolor)、[fontStyle()](#fontstyle)、[fontWeight()](#fontweight)、[fontFamily()](#fontfamily)属性设置时钟文字显示样式的功能。
 ``` ts
 @Entry
 @Component

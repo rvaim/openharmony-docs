@@ -16,11 +16,11 @@ MeasureUtils提供文本宽度、高度等相关计算能力，适用于文本�
 >
 > - 以下API需先使用UIContext中的[getMeasureUtils()](arkts-apis-uicontext-uicontext.md#getmeasureutils12)方法获取MeasureUtils实例，再通过此实例调用对应方法。
 >
-> - 如需更多测算文本参数，比如[includeFontPadding](./arkui-ts/ts-basic-components-text.md#includefontpadding23)和[fallbackLineSpacing](./arkui-ts/ts-basic-components-text.md#fallbacklinespacing23)，建议使用图形对应测算接口[Paragraph](../apis-arkgraphics2d/js-apis-graphics-text.md#paragraph)接口。
+> - 如需更多测算文本参数，比如[includeFontPadding()](./arkui-ts/ts-basic-components-text.md#includefontpadding23)和[fallbackLineSpacing()](./arkui-ts/ts-basic-components-text.md#fallbacklinespacing23)，建议使用图形侧对应的测算类[Paragraph](../apis-arkgraphics2d/js-apis-graphics-text.md#paragraph)。
 >
 > - 调用文本计算接口时，应避免同时用[ApplicationContext.setFontSizeScale](../apis-ability-kit/js-apis-inner-application-applicationContext.md#applicationcontextsetfontsizescale13)设置应用字体大小缩放比例。为了确保时序正确性，建议开发者自行监听字体缩放变化，以保证测算结果的准确性。
 >
-> - 在测算裁剪后的文本时，由于某些Unicode字符（如emoji）的码位长度大于1，直接按字符串长度裁剪会导致不准确的结果。建议基于Unicode码点进行迭代处理，避免错误截断字符，确保测算结果准确，请参考[measureTextSize](#measuretextsize12)的示例2。
+> - 在测算裁剪后的文本时，由于某些Unicode字符（如emoji）的码位长度大于1，直接按字符串长度裁剪会导致不准确的结果。建议基于Unicode码点进行迭代处理，避免错误截断字符，确保测算结果准确，请参考[measureTextSize()](#measuretextsize12)的示例2。
 
 ## measureText<sup>12+</sup>
 
@@ -31,7 +31,7 @@ measureText(options: MeasureOptions): number
 > **说明：**
 >
 > - 调用此接口时，应避免同时使用[ApplicationContext.setFontSizeScale](../apis-ability-kit/js-apis-inner-application-applicationContext.md#applicationcontextsetfontsizescale13)设置应用字体大小缩放比例。为了确保时序正确性，建议开发者自行监听字体缩放变化，以保证测算结果的准确性。
-> - measureText接口的计算结果始终是单行文本的宽度，入参options中配置的布局约束（如constraintWidth、maxLines）对measureText的结果没有影响。如果需要计算布局约束下的宽度，请使用[measureTextSize](#measuretextsize12)方法。
+> - measureText接口的计算结果始终是单行文本的宽度，入参options中配置的布局约束（如constraintWidth、maxLines）对measureText的结果没有影响。如果需要计算布局约束下的宽度，请使用[measureTextSize()](#measuretextsize12)方法。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -141,7 +141,7 @@ struct Index {
 
 **示例2：** 
 
-通过MeasureUtils的measureTextSize方法和unicode码点计算，手动实现文本截断。与设置[maxLines](./arkui-ts/ts-basic-components-text.md#maxlines)、[textOverflow](./arkui-ts/ts-basic-components-text.md#textoverflow)实现同样的效果。
+通过MeasureUtils的measureTextSize方法和unicode码点计算，手动实现文本截断。与设置[maxLines()](./arkui-ts/ts-basic-components-text.md#maxlines)、[textOverflow()](./arkui-ts/ts-basic-components-text.md#textoverflow)实现同样的效果。
 
 ```ts
 @Entry

@@ -46,7 +46,7 @@ sideLength(value: Length)
 
 > **说明：**
 > 
-> PatternLock组件设置了通用属性宽高比[aspectRatio](ts-universal-attributes-layout-constraints.md#aspectratio)，且不等于1时（组件尺寸被设定为长方形），九宫格依然绘制为正方形（超出组件范围）。
+> PatternLock组件设置了通用属性宽高比[aspectRatio()](ts-universal-attributes-layout-constraints.md#aspectratio)，且不等于1时（组件尺寸被设定为长方形），九宫格依然绘制为正方形（超出组件范围）。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -81,7 +81,7 @@ backgroundColor(value: ResourceColor)
 
 >**说明：**
 >
-> 从API version 20开始，该接口支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 从API version 20开始，该接口支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -237,7 +237,7 @@ onPatternComplete(callback: (input: Array\<number\>) => void)
 
 > **说明：**
 > 
-> 该回调在密码输入结束时触发，返回完整密码数组。与[onDotConnect](#ondotconnect11)的关系：onDotConnect在选中每个圆点时实时触发，onPatternComplete在输入结束时触发，两者可以配合使用以实现实时反馈和最终验证。
+> 该回调在密码输入结束时触发，返回完整密码数组。与[onDotConnect()](#ondotconnect11)的关系：onDotConnect在选中每个圆点时实时触发，onPatternComplete在输入结束时触发，两者可以配合使用以实现实时反馈和最终验证。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -257,7 +257,7 @@ onDotConnect(callback: import('../api/@ohos.base').Callback\<number\>)
 
 >**说明：**
 >
-> 从API version 20开始，该接口支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 从API version 20开始，该接口支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -283,7 +283,7 @@ onDotConnect(callback: import('../api/@ohos.base').Callback\<number\>)
 | 名称          | 类型 | 只读 | 可选 | 说明 |
 | ------------- | ------- | ---- | -------- | -------- |
 | color | [ResourceColor](ts-types.md#resourcecolor) | 否 | 是 | 背景圆环颜色。 <br>默认值：'#33182431'（深灰色，20%不透明度）。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。 |
-| radius  | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 是 | 背景圆环的半径。<br>默认值：[circleRadius](#circleradius)的约1.833倍（即11/6）。<br>取值范围：大于0。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。  |
+| radius  | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 是 | 背景圆环的半径。<br>默认值：[circleRadius()](#circleradius)的约1.833倍（即11/6）。<br>取值范围：大于0。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。  |
 | enableWaveEffect | boolean | 否 | 是 | 选中宫格圆点后的波浪效果开关。<br>true：显示波浪效果；false：不显示波浪效果。<br>默认值：true。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。  |
 | enableForeground<sup>15+</sup> | boolean | 否 | 是 | 背景圆环是否显示在宫格圆点上层。<br>true：背景圆环显示在宫格圆点上层，遮盖宫格圆点；false：背景圆环显示在宫格圆点下层，不遮盖宫格圆点。<br>默认值：false。 <br>**原子化服务API：** 从API version 15开始，该接口支持在原子化服务中使用。 |
 
@@ -390,7 +390,7 @@ struct PatternLockExample {
 
 ### 示例2（判断密码是否正确）
 
-该示例通过[sideLength](#sidelength)属性设置九宫格的大小、[circleRadius](#circleradius)属性设置宫格中圆点的半径、[onPatternComplete](#onpatterncomplete)属性设置密码输入完成时的回调。 
+该示例通过[sideLength()](#sidelength)属性设置九宫格的大小、[circleRadius()](#circleradius)属性设置宫格中圆点的半径、[onPatternComplete()](#onpatterncomplete)属性设置密码输入完成时的回调。 
 
 当用户密码输入完成后，按输入的密码不同，给予不同的回应：输入的密码长度小于5时，提示重新输入；第一次输入完成后，提示第二次输入密码；第二次输入完成后，判断两次输入的密码是否相同，相同则提示密码设置成功，否则提示重新输入。 
 

@@ -8,7 +8,7 @@
 
 TextTimer是通过文本显示计时信息并控制其计时器状态的组件，支持正向计时与倒计时两种模式，可自定义显示格式，适用于秒表、活动倒计时等需要展示时间流逝的场景。常用于倒计时场景，如考试倒计时、限时活动、运动计时等。
 
-组件不可见（非锁屏状态和应用后台状态）时，UI时间变动将停止（即该组件此时不会绘制），[onTimer](#ontimer)仍然会正常触发。
+组件不可见（非锁屏状态和应用后台状态）时，UI时间变动将停止（即该组件此时不会绘制），[onTimer()](#ontimer)仍然会正常触发。
 
 >  **说明：**
 >
@@ -170,7 +170,7 @@ textShadow(value: ShadowOptions | Array&lt;ShadowOptions&gt;)
 
 >**说明：**
 >
-> 从API version 12开始，该接口支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 从API version 12开始，该接口支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -208,7 +208,7 @@ contentModifier(modifier: ContentModifier\<TextTimerConfiguration>)
 
 onTimer(event:&nbsp;(utc:&nbsp;number,&nbsp;elapsedTime:&nbsp;number)&nbsp;=&gt;&nbsp;void)
 
-时间文本发生变化时触发该事件。锁屏状态和应用后台状态下不会触发该事件。组件不可见（非锁屏状态和应用后台状态）时，UI时间变动将停止，但该事件仍会正常触发。设置高精度的[format](#format)（SS）时，回调间隔可能不均匀，相邻两次回调的时间间隔可能存在差异。
+时间文本发生变化时触发该事件。锁屏状态和应用后台状态下不会触发该事件。组件不可见（非锁屏状态和应用后台状态）时，UI时间变动将停止，但该事件仍会正常触发。设置高精度的[format()](#format)（SS）时，回调间隔可能不均匀，相邻两次回调的时间间隔可能存在差异。
 
 **卡片能力：** 从API version 10开始，该接口支持在ArkTS卡片中使用。
 
@@ -220,7 +220,7 @@ onTimer(event:&nbsp;(utc:&nbsp;number,&nbsp;elapsedTime:&nbsp;number)&nbsp;=&gt;
 
 | 参数名      | 类型   | 必填 | 说明                                                         |
 | ----------- | ------ | ---- | ------------------------------------------------------------ |
-| utc         | number | 是   | Linux时间戳，即自1970年1月1日起经过的时间，单位为[format](#format)属性设置格式中的最小时间单位。 |
+| utc         | number | 是   | Linux时间戳，即自1970年1月1日起经过的时间，单位为[format()](#format)属性设置格式中的最小时间单位。 |
 | elapsedTime | number | 是   | 计时器经过的时间，单位为设置格式的最小单位。                 |
 
 ## TextTimerController
@@ -308,7 +308,7 @@ ContentModifier接口使用的TextTimer配置。
 ## 示例
 ### 示例1（支持手动启停的文本计时器）
 
-该示例展示了TextTimer组件的基本使用方法，通过[format](#format)属性设置计时器的文本显示格式。
+该示例展示了TextTimer组件的基本使用方法，通过[format()](#format)属性设置计时器的文本显示格式。
 
 用户可以通过点击"start"、"pause"、"reset"按钮，开启、暂停、重置计时器。
 
@@ -350,7 +350,7 @@ struct TextTimerExample {
 
 ### 示例2（设定文本阴影样式）
 
-该示例通过[textShadow](#textshadow11)属性设置计时器的文本阴影样式。
+该示例通过[textShadow()](#textshadow11)属性设置计时器的文本阴影样式。
 
 ``` ts
 // xxx.ets
@@ -506,7 +506,7 @@ struct TextTimerStart {
 
 ### 示例5（设置文本样式）
 
-该示例通过[fontColor](#fontcolor)、[fontSize](#fontsize)、[fontStyle](#fontstyle)、[fontWeight](#fontweight)、[fontFamily](#fontfamily)属性展示了不同样式的文本效果。
+该示例通过[fontColor()](#fontcolor)、[fontSize()](#fontsize)、[fontStyle()](#fontstyle)、[fontWeight()](#fontweight)、[fontFamily()](#fontfamily)属性展示了不同样式的文本效果。
 
 ``` ts
 // xxx.ets

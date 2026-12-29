@@ -45,7 +45,7 @@ Progress(options: ProgressOptions)
 | -------------------------- | ----------------------------------- | ---- | ---------------------------------------- | ---------------------------------------- |
 | value                      | number                              | 否   | 否   | 指定当前进度值。<br>默认值：0<br>取值范围：[0, total]，设置小于0的数值时置为0，设置大于total的数值时置为total，设置非法值时按默认值处理。<br>**卡片能力：** 从API version 9开始，该接口支持在ArkTS卡片中使用。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
 | total                      | number                              | 否   | 是   | 指定进度总长。设置小于0的数值时置为100。<br>默认值：100<br>取值范围：(0, +∞)。<br>**卡片能力：** 从API version 9开始，该接口支持在ArkTS卡片中使用。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
-| type<sup>8+</sup>          | Type   | 否   | 是   | 指定进度条类型。Type继承于[ProgressStyleMap](#progressstylemap10对象说明)。<br>默认值：ProgressType.Linear<br>**卡片能力：** 从API version 9开始，该接口支持在ArkTS卡片中使用。<br>**说明：** 不同的[ProgressType](#progresstype8枚举说明)需分别对应相应的[style](#style8)属性设置，详细映射关系参考[ProgressStyleMap](#progressstylemap10对象说明)。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
+| type<sup>8+</sup>          | Type   | 否   | 是   | 指定进度条类型。Type继承于[ProgressStyleMap](#progressstylemap10对象说明)。<br>默认值：ProgressType.Linear<br>**卡片能力：** 从API version 9开始，该接口支持在ArkTS卡片中使用。<br>**说明：** 不同的[ProgressType](#progresstype8枚举说明)需分别对应相应的[style()](#style8)属性设置，详细映射关系参考[ProgressStyleMap](#progressstylemap10对象说明)。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
 | style<sup>(deprecated)</sup> | [ProgressStyle](#progressstyle枚举说明) | 否 | 是 | 指定进度条样式。<br>从API version 7开始支持，从API version 8开始废弃。建议使用[type](#progresstype8枚举说明)替代。<br>默认值：ProgressStyle.Linear |
 
 ## ProgressType<sup>8+</sup>枚举说明
@@ -108,7 +108,7 @@ Progress(options: ProgressOptions)
 
 > **说明：**
 >
-> 该组件重写了通用属性[backgroundColor](ts-universal-attributes-background.md#backgroundcolor)，直接添加在Progress组件上，设置进度条的底色。如需设置整个Progress组件的背景色，需要在外层容器上添加backgroundColor，并用该容器包裹Progress组件。
+> 该组件重写了通用属性[backgroundColor()](ts-universal-attributes-background.md#backgroundcolor)，直接添加在Progress组件上，设置进度条的底色。如需设置整个Progress组件的背景色，需要在外层容器上添加backgroundColor，并用该容器包裹Progress组件。
 
 ### value
 
@@ -166,7 +166,7 @@ style(value: Style)
 
 | 参数名 | 类型                                                         | 必填 | 说明                                                         |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| value  | Style | 是   | 组件的样式。Style继承于[ProgressStyleMap](#progressstylemap10对象说明)。<br>**说明：** 不同的[ProgressType](#progresstype8枚举说明)需分别对应相应的[style](#style8)属性设置，详细映射关系参考[ProgressStyleMap](#progressstylemap10对象说明)。<br>- [CapsuleStyleOptions](#capsulestyleoptions10)：设置Capsule的样式。<br>- [RingStyleOptions](#ringstyleoptions10)：设置Ring的样式。<br>- [LinearStyleOptions](#linearstyleoptions10)：设置Linear的样式。<br>- [ScaleRingStyleOptions](#scaleringstyleoptions10)：设置ScaleRing的样式。<br>- [EclipseStyleOptions](#eclipsestyleoptions10)：设置Eclipse的样式。<br>- [ProgressStyleOptions](#progressstyleoptions8)：仅可设置各类型进度条的strokeWidth、scaleCount、scaleWidth，仅对支持这些样式设置的进度条生效。 |
+| value  | Style | 是   | 组件的样式。Style继承于[ProgressStyleMap](#progressstylemap10对象说明)。<br>**说明：** 不同的[ProgressType](#progresstype8枚举说明)需分别对应相应的[style()](#style8)属性设置，详细映射关系参考[ProgressStyleMap](#progressstylemap10对象说明)。<br>- [CapsuleStyleOptions](#capsulestyleoptions10)：设置Capsule的样式。<br>- [RingStyleOptions](#ringstyleoptions10)：设置Ring的样式。<br>- [LinearStyleOptions](#linearstyleoptions10)：设置Linear的样式。<br>- [ScaleRingStyleOptions](#scaleringstyleoptions10)：设置ScaleRing的样式。<br>- [EclipseStyleOptions](#eclipsestyleoptions10)：设置Eclipse的样式。<br>- [ProgressStyleOptions](#progressstyleoptions8)：仅可设置各类型进度条的strokeWidth、scaleCount、scaleWidth，仅对支持这些样式设置的进度条生效。 |
 
 ### contentModifier<sup>12+</sup>
 contentModifier(modifier:ContentModifier\<ProgressConfiguration\>)
@@ -192,7 +192,7 @@ privacySensitive(isPrivacySensitiveMode: Optional\<boolean\>)
 
 >**说明：**
 >
-> 从API version 20开始，该接口支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 从API version 20开始，该接口支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **卡片能力：** 从API version 12开始，该接口支持在ArkTS卡片中使用。
 
@@ -305,7 +305,7 @@ privacySensitive(isPrivacySensitiveMode: Optional\<boolean\>)
 | ------------- | ---------------------------- | ---- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
 | strokeWidth   | [Length](ts-types.md#length) | 否  | 是  | 设置进度条宽度。<br>默认值：4.0vp<br>取值范围：大于0的数值，不支持百分比设置。<br>超出取值范围或设置非法值时按默认值处理。<br>当宽度大于等于半径时，宽度默认修改为半径值的二分之一。|
 | shadow        | boolean                      | 否  | 是  | 进度条阴影开关。<br>true：表示打开进度条阴影；false：表示关闭进度条阴影。<br>默认值：false                                                             |
-| status        | [ProgressStatus<sup>10+</sup>](#progressstatus10枚举说明) | 否 | 是 | 设置进度条状态。当设置为ProgressStatus.LOADING时会开启检查更新动效。当从ProgressStatus.LOADING设置为ProgressStatus.PROGRESSING时，检查更新动效会执行到终点再停止。<br>默认值：ProgressStatus.PROGRESSING<br>**说明：** 当设置为ProgressStatus.LOADING时，进度值设置不生效，具体参见[value](#value)属性说明。 |
+| status        | [ProgressStatus<sup>10+</sup>](#progressstatus10枚举说明) | 否 | 是 | 设置进度条状态。当设置为ProgressStatus.LOADING时会开启检查更新动效。当从ProgressStatus.LOADING设置为ProgressStatus.PROGRESSING时，检查更新动效会执行到终点再停止。<br>默认值：ProgressStatus.PROGRESSING<br>**说明：** 当设置为ProgressStatus.LOADING时，进度值设置不生效，具体参见[value()](#value)属性说明。 |
 
 ## LinearStyleOptions<sup>10+</sup>
 
@@ -441,7 +441,7 @@ struct ProgressExample {
 
 ### 示例2（设置环形进度条属性）
 
-该示例通过[style](#style8)接口的strokeWidth和shadow属性，实现了环形进度条视觉属性设置功能。
+该示例通过[style()](#style8)接口的strokeWidth和shadow属性，实现了环形进度条视觉属性设置功能。
 
 ```ts
 // xxx.ets
@@ -470,7 +470,7 @@ struct ProgressExample {
 
 ### 示例3（设置环形进度条动画）
 
-该示例通过[style](#style8)接口的status和enableScanEffect属性，实现了环形进度条动效的开关功能。
+该示例通过[style()](#style8)接口的status和enableScanEffect属性，实现了环形进度条动效的开关功能。
 
 ```ts
 // xxx.ets
@@ -496,7 +496,7 @@ struct ProgressExample {
 
 ### 示例4（设置胶囊形进度条属性）
 
-该示例通过[style](#style8)接口的borderColor、borderWidth、content、font、fontColor、enableScanEffect、showDefaultPercentage属性，实现胶囊形进度条的视觉属性设置。
+该示例通过[style()](#style8)接口的borderColor、borderWidth、content、font、fontColor、enableScanEffect、showDefaultPercentage属性，实现胶囊形进度条的视觉属性设置。
 
 ```ts
 // xxx.ets
@@ -525,7 +525,7 @@ struct ProgressExample {
 
 ### 示例5（设置进度平滑动效）
 
-该示例通过[style](#style8)接口的enableSmoothEffect属性，实现了进度平滑动效开关的功能。
+该示例通过[style()](#style8)接口的enableSmoothEffect属性，实现了进度平滑动效开关的功能。
 
 ```ts
 // xxx.ets
@@ -567,7 +567,7 @@ struct Index {
 
 ### 示例6（设置定制内容区）
 
-该示例通过[contentModifier](#contentmodifier12)接口，实现了自定义进度条的功能，自定义实现星形，其中总进度为3，且当前值可通过按钮进行增减，达到的进度使用自定义颜色填充。
+该示例通过[contentModifier()](#contentmodifier12)接口，实现了自定义进度条的功能，自定义实现星形，其中总进度为3，且当前值可通过按钮进行增减，达到的进度使用自定义颜色填充。
 
 ```ts
 // xxx.ets
@@ -647,7 +647,7 @@ struct Index {
 
 ### 示例7（设置隐私隐藏）
 
-该示例通过[privacySensitive](#privacysensitive12)属性，实现了隐私隐藏效果。效果展示需要卡片框架支持。
+该示例通过[privacySensitive()](#privacysensitive12)属性，实现了隐私隐藏效果。效果展示需要卡片框架支持。
 
 ```ts
 @Entry
@@ -720,7 +720,7 @@ struct ProgressExample {
 
 ### 示例9（设置线性进度条和胶囊进度条属性）
 
-从API version 23开始，该示例通过[color](#color)属性中的LinearGradient，实现线性进度条和胶囊进度条渐变色的功能。
+从API version 23开始，该示例通过[color()](#color)属性中的LinearGradient，实现线性进度条和胶囊进度条渐变色的功能。
 
 ```ts
 // xxx.ets

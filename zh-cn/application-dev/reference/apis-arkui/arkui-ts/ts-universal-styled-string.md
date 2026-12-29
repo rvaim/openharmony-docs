@@ -6,7 +6,7 @@
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
 
-属性字符串是一种将文本样式与文本内容关联管理的对象，样式通过start和length指定文本区间，多种样式可叠加应用于同一区间。属性字符串是一种用于创建富文本的对象，支持设置字体样式、装饰线、阴影、行高、段落样式等多种样式类型，还支持插入图片和自定义绘制内容。可通过[TextController](./ts-basic-components-text.md#textcontroller11)中的[setStyledString](./ts-basic-components-text.md#setstyledstring12)方法与Text组件绑定，也可通过[RichEditorStyledStringController](./ts-basic-components-richeditor.md#richeditorstyledstringcontroller12)中的[setStyledString](./ts-basic-components-richeditor.md#setstyledstring12)方法与[RichEditor](./ts-basic-components-richeditor.md)组件绑定。适用于富文本编辑、聊天消息显示、文档标注等需要灵活设置文本样式的场景，可动态修改样式内容，支持样式叠加和冲突处理。
+属性字符串是一种将文本样式与文本内容关联管理的对象，样式通过start和length指定文本区间，多种样式可叠加应用于同一区间。属性字符串是一种用于创建富文本的对象，支持设置字体样式、装饰线、阴影、行高、段落样式等多种样式类型，还支持插入图片和自定义绘制内容。可通过[TextController](./ts-basic-components-text.md#textcontroller11)中的[setStyledString()](./ts-basic-components-text.md#setstyledstring12)方法与Text组件绑定，也可通过[RichEditorStyledStringController](./ts-basic-components-richeditor.md#richeditorstyledstringcontroller12)中的[setStyledString()](./ts-basic-components-richeditor.md#setstyledstring12)方法与[RichEditor](./ts-basic-components-richeditor.md)组件绑定。适用于富文本编辑、聊天消息显示、文档标注等需要灵活设置文本样式的场景，可动态修改样式内容，支持样式叠加和冲突处理。
 
 >  **说明：**
 >
@@ -14,11 +14,11 @@
 >
 > - 本模块接口仅可在Stage模型下使用。
 >
-> - 从API version 20开始，支持通过[getParagraphs](./../arkts-apis-uicontext-measureutils.md#getparagraphs20)获取属性字符串的文本布局信息。
+> - 从API version 20开始，支持通过[getParagraphs()](./../arkts-apis-uicontext-measureutils.md#getparagraphs20)获取属性字符串的文本布局信息。
 >
 > - 属性字符串目前不支持在worker线程中使用。
 >
-> - 属性字符串通过controller绑定时，需要等待布局完成后，绑定生效。当[measure](../js-apis-arkui-frameNode.md#measure12)和setStyledString同时使用，开发者需要通过[@ohos.arkui.inspector (布局回调)](../js-apis-arkui-inspector.md)判断布局完成，再绑定属性字符串。
+> - 属性字符串通过controller绑定时，需要等待布局完成后，绑定生效。当[measure()](../js-apis-arkui-frameNode.md#measure12)和setStyledString同时使用，开发者需要通过[@ohos.arkui.inspector (布局回调)](../js-apis-arkui-inspector.md)判断布局完成，再绑定属性字符串。
 
 ## 规则说明
 
@@ -46,7 +46,7 @@ constructor(value: string | ImageAttachment | CustomSpan, styles?: Array\<StyleO
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| value | string \| [ImageAttachment](#imageattachment) \| [CustomSpan](#customspan) | 是 | 属性字符串文本内容。<br>**说明：** <br>当value的类型为ImageAttachment或CustomSpan时，styles参数不生效。<br>需要设置styles时，通过[setStyle](#setstyle)等方法实现。 |
+| value | string \| [ImageAttachment](#imageattachment) \| [CustomSpan](#customspan) | 是 | 属性字符串文本内容。<br>**说明：** <br>当value的类型为ImageAttachment或CustomSpan时，styles参数不生效。<br>需要设置styles时，通过[setStyle()](#setstyle)等方法实现。 |
 | styles | Array\<[StyleOptions](#styleoptions对象说明)\> | 否 | 属性字符串初始化选项。<br>**说明：** <br>start为异常值时，按默认值0处理；<br>当length为异常值时，length等于属性字符串在start后的实际长度；<br>当StyledStringKey与StyledStringValue不匹配时，styles不生效。 |
 
 ### 属性
@@ -1229,7 +1229,7 @@ invalidate(): void
 | wordBreak   | [WordBreak](ts-appendix-enums.md#wordbreak11) | 是    | 是    | 获取属性字符串文本段落的断行规则。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。 |
 | leadingMargin   | number \| [LeadingMarginPlaceholder](ts-basic-components-richeditor.md#leadingmarginplaceholder11) | 是    | 是   | 获取属性字符串文本段落的缩进。<br>返回为number类型时，单位为vp。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。 |
 | paragraphSpacing<sup>19+</sup>  | number | 是    | 是   | 获取属性字符串文本段落的段落间距。<br>单位：[vp](ts-pixel-units.md#基本像素单位)<br>**原子化服务API：** 从API version 19开始，该接口支持在原子化服务中使用。 |
-| textVerticalAlign<sup>20+</sup>  | [TextVerticalAlign](ts-text-common.md#textverticalalign20) | 是    | 是   | 获取属性字符串文本段落在垂直方向的对齐方式。<br>一个段落下使用同一字号必须同时设置行高[lineHeight](ts-basic-components-text.md#lineheight)或者同一个段落不同字号文本混排时才有效果差异，否则设置了该属性任意枚举值和未设置该属性都是一样的排版效果。属性字符串[TextStyle](#textstyle)中的SuperscriptStyle上下角标样式仅在[TextVerticalAlign](ts-text-common.md#textverticalalign20)属性值为TextVerticalAlign.BASELINE时生效，其余垂直对齐方式下上下角标文本和普通文本表现一致，无上下角标效果。<br>**原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。 |
+| textVerticalAlign<sup>20+</sup>  | [TextVerticalAlign](ts-text-common.md#textverticalalign20) | 是    | 是   | 获取属性字符串文本段落在垂直方向的对齐方式。<br>一个段落下使用同一字号必须同时设置行高[lineHeight()](ts-basic-components-text.md#lineheight)或者同一个段落不同字号文本混排时才有效果差异，否则设置了该属性任意枚举值和未设置该属性都是一样的排版效果。属性字符串[TextStyle](#textstyle)中的SuperscriptStyle上下角标样式仅在[TextVerticalAlign](ts-text-common.md#textverticalalign20)属性值为TextVerticalAlign.BASELINE时生效，其余垂直对齐方式下上下角标文本和普通文本表现一致，无上下角标效果。<br>**原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。 |
 | leadingMarginSpan<sup>22+</sup>   | [LeadingMarginSpan](#leadingmarginspan22) | 是    | 是   | 获取属性字符串文本段落的自定义缩进信息。<br>**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
 | textDirection<sup>23+</sup>  | [TextDirection](ts-text-common.md#textdirection22) |  是  |  是  | 获取文本方向。 <br>**原子化服务API：** 从API version 23开始，该接口支持在原子化服务中使用。|
 | shaderStyle  | [ShaderStyle](ts-text-common.md#shaderstyle20) |  是  |  是  | 获取文本着色器效果。<br>**说明：** 该接口与[TextStyleInterface](#textstyleinterface对象说明)的strokeWidth同时设置时，该接口不生效，shaderStyle的优先级高于[TextStyleInterface](#textstyleinterface对象说明)中的fontColor。<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。|
@@ -1437,7 +1437,7 @@ constructor(url: string)
 
 ### 示例1（属性字符串处理）
 
-从API version 12开始，该示例通过[insertString](#insertstring)、[removeStyles](#removestyles)、[replaceStyle](#replacestyle)、[getStyles](#getstyles)接口实现属性字符串的插入、删除、替换、查看。
+从API version 12开始，该示例通过[insertString()](#insertstring)、[removeStyles()](#removestyles)、[replaceStyle()](#replacestyle)、[getStyles()](#getstyles)接口实现属性字符串的插入、删除、替换、查看。
 
 ```ts
 // xxx.ets
@@ -1702,9 +1702,9 @@ struct StyledStringBindEventsDemo {
 
 ### 示例3（设置文本样式）
 
-该示例通过[getStyles](#getstyles)、[setStyle](#setstyle)接口实现属性字符串查询和设置样式；通过borderWidth和borderColor属性设置文本边框。
+该示例通过[getStyles()](#getstyles)、[setStyle()](#setstyle)接口实现属性字符串查询和设置样式；通过borderWidth和borderColor属性设置文本边框。
 
-从API version 12开始，新增[getStyles](#getstyles)、[setStyle](#setstyle)接口；从API版本26.1.0开始，[BackgroundColorStyle](#backgroundcolorstyle14)新增borderWidth和borderColor属性。
+从API version 12开始，新增[getStyles()](#getstyles)、[setStyle()](#setstyle)接口；从API版本26.1.0开始，[BackgroundColorStyle](#backgroundcolorstyle14)新增borderWidth和borderColor属性。
 
 ```ts
 // xxx.ets
@@ -2170,7 +2170,7 @@ struct StyledStringSetLineheightParagraphstyleDemo {
 
 ### 示例6（设置自定义绘制Span）
 
-从API version 12开始，该示例通过[CustomSpan](#customspan)接口和[measureTextSize](../arkts-apis-uicontext-measureutils.md#measuretextsize12)实现属性字符串设置自定义绘制Span。
+从API version 12开始，该示例通过[CustomSpan](#customspan)接口和[measureTextSize()](../arkts-apis-uicontext-measureutils.md#measuretextsize12)实现属性字符串设置自定义绘制Span。
 
 从API版本26.0.0开始，[CustomSpanMeasureInfo](#customspanmeasureinfo对象说明)新增maxWidth、layoutPolicy属性。
 
@@ -2489,7 +2489,7 @@ struct StyledStringSetImageColorfilterDemo {
 
 ### 示例10（属性字符串的插入、删除、替换）
 
-从API version 12开始，该示例通过[subStyledString](#substyledstring)、[removeString](#removestring)、[removeStyle](#removestyle)、[clearStyles](#clearstyles)、[replaceStyledString](#replacestyledstring)、[insertStyledString](#insertstyledstring)接口实现属性字符串的插入、删除、替换。
+从API version 12开始，该示例通过[subStyledString()](#substyledstring)、[removeString()](#removestring)、[removeStyle()](#removestyle)、[clearStyles()](#clearstyles)、[replaceStyledString()](#replacestyledstring)、[insertStyledString()](#insertstyledstring)接口实现属性字符串的插入、删除、替换。
 
 ``` ts
 // xxx.ets
@@ -2640,7 +2640,7 @@ struct StyledStringStrokewidthStrokecolorDemo {
 
 ### 示例12（fromHtml和toHtml互相转换）
 
-该示例通过[fromHtml](#fromhtml)（从API version 12开始）、[toHtml](#tohtml14)（从API version 14开始）接口，将HTML中strong、b<sup>20+</sup>、em<sup>20+</sup>、i<sup>20+</sup>、u<sup>20+</sup>、del<sup>20+</sup>、s<sup>20+</sup>、a<sup>20+</sup>、sub<sup>20+</sup>、sup<sup>20+</sup>标签及其style属性中的background-color转换为属性字符串并转回HTML。
+该示例通过[fromHtml()](#fromhtml)（从API version 12开始）、[toHtml()](#tohtml14)（从API version 14开始）接口，将HTML中strong、b<sup>20+</sup>、em<sup>20+</sup>、i<sup>20+</sup>、u<sup>20+</sup>、del<sup>20+</sup>、s<sup>20+</sup>、a<sup>20+</sup>、sub<sup>20+</sup>、sup<sup>20+</sup>标签及其style属性中的background-color转换为属性字符串并转回HTML。
 
 ``` ts
 // xxx.ets
@@ -3172,7 +3172,7 @@ struct StyledStringFontConfigsDemo {
 
 ### 示例18（fromHtml转换）
 
-该示例通过[fromHtml](#fromhtml)接口，将HTML中\<cite>、\<dfn>、\<small>、\<h1>、\<h2>、\<h3>、\<h4>、\<h5>、\<h6>、\<ol>、\<ul>、\<li>标签转换为属性字符串。
+该示例通过[fromHtml()](#fromhtml)接口，将HTML中\<cite>、\<dfn>、\<small>、\<h1>、\<h2>、\<h3>、\<h4>、\<h5>、\<h6>、\<ol>、\<ul>、\<li>标签转换为属性字符串。
  
 从API版本26.0.0开始，fromHtml新增支持\<cite>、\<dfn>、\<small>、\<h1>、\<h2>、\<h3>、\<h4>、\<h5>、\<h6>、\<ol>、\<ul>、\<li>标签。
 
@@ -3558,7 +3558,7 @@ struct StyledStringResizablePage {
 
 ### 示例23（获取图片文本标签）
 
-该示例通过[ImageAttachment](#imageattachment)的imageTag属性为表情图片设置图片文本标签，使用[getStyles](#getstyles)获取属性字符串中的图片样式。随后从图片样式中读取图片文本标签，将图片替换为“标签”形式的纯文本内容。
+该示例通过[ImageAttachment](#imageattachment)的imageTag属性为表情图片设置图片文本标签，使用[getStyles()](#getstyles)获取属性字符串中的图片样式。随后从图片样式中读取图片文本标签，将图片替换为“标签”形式的纯文本内容。
 
 从API版本26.1.0开始，[ImageAttachment](#imageattachment)、[ImageAttachmentInterface](#imageattachmentinterface对象说明)和[ResourceImageAttachmentOptions](#resourceimageattachmentoptions15)新增imageTag属性。
 

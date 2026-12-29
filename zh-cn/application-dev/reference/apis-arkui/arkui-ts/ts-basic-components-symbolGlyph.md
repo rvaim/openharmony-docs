@@ -50,7 +50,7 @@ fontColor(value: Array&lt;ResourceColor&gt;)
 
 >**说明：**
 >
-> 从API version 12开始，该接口支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 从API version 12开始，该接口支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **卡片能力：** 从API version 12开始，该接口支持在ArkTS卡片中使用。
 
@@ -68,11 +68,11 @@ fontColor(value: Array&lt;ResourceColor&gt;)
 
 fontColor(value: Array&lt;ResourceColor | ColorMetrics&gt; | undefined)
 
-设置SymbolGlyph组件的字体颜色，相比[fontColor](#fontcolor)接口，本接口支持传入[ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)类型参数。
+设置SymbolGlyph组件的字体颜色，相比[fontColor()](#fontcolor)接口，本接口支持传入[ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)类型参数。
 
 > **说明：**
 >
-> 该接口支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 该接口支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **起始版本：** 26.0.0
 
@@ -98,7 +98,7 @@ fontSize(value: number | string | Resource)
 
 >**说明：**
 >
-> 从API version 12开始，该接口支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 从API version 12开始，该接口支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **卡片能力：** 从API version 12开始，该接口支持在ArkTS卡片中使用。
 
@@ -122,7 +122,7 @@ sys.symbol.ohos_lungs图标不支持设置fontWeight。
 
 >**说明：**
 >
-> 从API version 12开始，该接口支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 从API version 12开始，该接口支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **卡片能力：** 从API version 12开始，该接口支持在ArkTS卡片中使用。
 
@@ -165,7 +165,7 @@ renderingStrategy(value: SymbolRenderingStrategy)
 
 >**说明：**
 >
-> 从API version 12开始，该接口支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 从API version 12开始，该接口支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **卡片能力：** 从API version 12开始，该接口支持在ArkTS卡片中使用。
 
@@ -191,11 +191,11 @@ effectStrategy(value: SymbolEffectStrategy)
 
 > **说明：**
 >
-> - 从API version 12开始，该接口支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> - 从API version 12开始，该接口支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 >
 > - 动效属性，仅支持使用effectStrategy属性或单个symbolEffect属性，不支持多种动效属性混合使用。
 >
-> - 本接口仅支持NONE、SCALE、HIERARCHICAL三种预置动效类型，设置后动效自动播放。如需使用更丰富的动效类型（如出现、消失、弹跳、替换、脉冲动效等）或控制动效的播放状态和触发时机，请使用[symbolEffect](#symboleffect12)接口。两者不可同时使用，详见[symbolEffect](#symboleffect12)接口说明。
+> - 本接口仅支持NONE、SCALE、HIERARCHICAL三种预置动效类型，设置后动效自动播放。如需使用更丰富的动效类型（如出现、消失、弹跳、替换、脉冲动效等）或控制动效的播放状态和触发时机，请使用[symbolEffect()](#symboleffect12)接口。两者不可同时使用，详见[symbolEffect()](#symboleffect12)接口说明。
 
 
 **卡片能力：** 从API version 12开始，该接口支持在ArkTS卡片中使用。
@@ -294,7 +294,7 @@ shaderStyle(shader: Array\<ShaderStyle | undefined\> | ShaderStyle)
 
 设置SymbolGlyph组件的渐变色效果。
 
-可以显示为径向渐变[RadialGradientStyle](../arkui-ts/ts-text-common.md#radialgradientstyle20)或线性渐变[LinearGradientStyle](../arkui-ts/ts-text-common.md#lineargradientstyle20)或纯色[ColorShaderStyle](../arkui-ts/ts-text-common.md#colorshaderstyle20)，shaderStyle的优先级高于[fontColor](#fontcolor)和AI识别，纯色建议使用[fontColor](#fontcolor)。
+可以显示为径向渐变[RadialGradientStyle](../arkui-ts/ts-text-common.md#radialgradientstyle20)或线性渐变[LinearGradientStyle](../arkui-ts/ts-text-common.md#lineargradientstyle20)或纯色[ColorShaderStyle](../arkui-ts/ts-text-common.md#colorshaderstyle20)，shaderStyle的优先级高于[fontColor()](#fontcolor)和AI识别，纯色建议使用[fontColor()](#fontcolor)。
 
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
@@ -667,7 +667,7 @@ PulseSymbolEffect继承自父类SymbolEffect，脉冲动效。
 
 ###  示例1（设置渲染和动效策略）
 
-从API version 11开始，该示例通过[renderingStrategy](#renderingstrategy)、[effectStrategy](#effectstrategy)属性展示了不同的渲染和动效策略。
+从API version 11开始，该示例通过[renderingStrategy()](#renderingstrategy)、[effectStrategy()](#effectstrategy)属性展示了不同的渲染和动效策略。
 
 ```ts
 // xxx.ets
@@ -755,7 +755,7 @@ struct Index {
 
 ###  示例2（设置动效和阴影）
 
-从API version 12开始，该示例通过[symbolEffect](#symboleffect12)属性展示了各种动效的效果以及结合[symbolShadow](#symbolshadow20)（从API version 20开始）的阴影效果。其中禁用动效和快速替换动效需要API version 20及以上版本支持。
+从API version 12开始，该示例通过[symbolEffect()](#symboleffect12)属性展示了各种动效的效果以及结合[symbolShadow()](#symbolshadow20)（从API version 20开始）的阴影效果。其中禁用动效和快速替换动效需要API version 20及以上版本支持。
 
 ```ts
 // xxx.ets
@@ -858,7 +858,7 @@ struct Index {
 
 ### 示例3（设置颜色渐变）
 
-从API version 20开始，该示例通过[shaderStyle](#shaderstyle20)接口实现了SymbolGlyph组件显示为渐变色的功能。
+从API version 20开始，该示例通过[shaderStyle()](#shaderstyle20)接口实现了SymbolGlyph组件显示为渐变色的功能。
 
 ```ts
 @Entry
@@ -997,9 +997,9 @@ struct Index {
 
 ### 示例4（设置SymbolGlyph颜色）
 
-该示例通过[fontColor](#fontcolor-1)属性传入[ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)类型参数，设置SymbolGlyph组件的颜色。
+该示例通过[fontColor()](#fontcolor-1)属性传入[ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)类型参数，设置SymbolGlyph组件的颜色。
 
-从API版本26.0.0开始，新增支持[fontColor](#fontcolor-1)。
+从API版本26.0.0开始，新增支持[fontColor()](#fontcolor-1)。
 
 ```ts
 // xxx.ets
@@ -1048,9 +1048,9 @@ struct Index {
 
 ### 示例5（设置字体粗细）
 
-该示例通过[fontWeight](#fontweight-1)属性展示SymbolGlyph不同粗细配置下的效果：第一行图标小符号展示启用可变字重后，分别设置字重值为220和660的效果；第二行图标小符号展示在将设备的系统字体粗细设置为粗体后，分别设置跟随和不跟随设备的字体粗细级别自动更新的效果。
+该示例通过[fontWeight()](#fontweight-1)属性展示SymbolGlyph不同粗细配置下的效果：第一行图标小符号展示启用可变字重后，分别设置字重值为220和660的效果；第二行图标小符号展示在将设备的系统字体粗细设置为粗体后，分别设置跟随和不跟随设备的字体粗细级别自动更新的效果。
 
-从API版本26.0.0开始，新增[fontWeight](#fontweight-1)属性。
+从API版本26.0.0开始，新增[fontWeight()](#fontweight-1)属性。
 
 ```ts
 // xxx.ets

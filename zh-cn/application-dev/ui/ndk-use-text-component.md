@@ -20,7 +20,7 @@ Text组件是显示文本内容的基础组件，支持多种样式设置和子�
 
 ### 创建基础文本
 
-使用[createNode](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativenodeapi-1.md#createnode)接口创建Text组件，节点类型为ARKUI_NODE_TEXT。
+使用[createNode()](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativenodeapi-1.md#createnode)接口创建Text组件，节点类型为ARKUI_NODE_TEXT。
 
 <!-- @[text_create](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/native_node_sample/entry/src/main/cpp/TextMaker.cpp) -->
 
@@ -300,7 +300,7 @@ Text组件支持添加多种子组件，实现图文混排等复杂效果。
 
 ### 添加Span
 
-通过[addChild](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativenodeapi-1.md#addchild)在Text中添加文本子组件，用于展示行内文本。Span组件需嵌入在Text组件中才能显示，单独使用时不会显示任何内容。
+通过[addChild()](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativenodeapi-1.md#addchild)在Text中添加文本子组件，用于展示行内文本。Span组件需嵌入在Text组件中才能显示，单独使用时不会显示任何内容。
 
 通过[NODE_SPAN_TEXT_BACKGROUND_STYLE](../reference/apis-arkui/capi-native-node-h-nodeattributetype-text.md#node_span_text_background_style)属性可设置Span的背景样式，包括背景颜色、圆角半径。从API版本26.1.0开始，还支持设置边框宽度和边框颜色。
 
@@ -346,7 +346,7 @@ Manager::nodeAPI_->addChild(text, span);
 
 ### 添加ImageSpan
 
-通过[addChild](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativenodeapi-1.md#addchild)在文本中添加图片子组件。
+通过[addChild()](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativenodeapi-1.md#addchild)在文本中添加图片子组件。
 
 通过[NODE_IMAGE_SPAN_RESIZABLE](../reference/apis-arkui/capi-native-node-h-nodeattributetype-text.md#node_image_span_resizable)属性可设置ImageSpan的图像拉伸区域，支持两种方式：slice模式通过设置四边边缘宽度（left、top、right、bottom）进行拉伸；lattice模式通过[OH_Drawing_Lattice](../reference/apis-arkgraphics2d/capi-drawing-oh-drawing-lattice.md)栅格对象进行拉伸。同一节点同时设置时优先使用lattice。该属性从API版本26.0.1开始支持。
 
