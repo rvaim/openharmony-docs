@@ -10,7 +10,6 @@
 >
 > 以下仅介绍本模块特有错误码，通用错误码请参考[通用错误码说明文档](../errorcode-universal.md)。
 
-<!--Del-->
 ## 15600000 内部错误
 
 **错误信息**
@@ -89,4 +88,3 @@ Invalid arguments. Possible causes: The input arguments are out of the valid ran
 **处理步骤**
 
 检查传入的参数是否在有效范围内。
-<!--DelEnd-->

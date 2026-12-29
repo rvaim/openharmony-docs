@@ -518,7 +518,7 @@ getRow(): ValuesBucket
 
 **错误码：**
 
-以下错误码的详细介绍请参见[数据共享结果集错误码](errorcode-data-DataShareResultSet.md)和[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[数据共享结果集错误码](errorcode-data-DataShareResultSet-sys.md)和[通用错误码](../errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -545,7 +545,7 @@ if (resultSet != undefined) {
 
 getRows(maxCount: number, position?: number): Promise&lt;ValuesBucket[]&gt;
 
-获取指定行中所有列的值，使用Promise异步回调。调用getRows后，结果集的当前行会自动移动到已获取的最后一行的下一行。
+获取指定行中所有列的值，使用Promise异步回调。调用本接口后，结果集的当前行会自动移动到已获取的最后一行的下一行。
 
 **起始版本：** 26.1.0
 
@@ -560,7 +560,7 @@ getRows(maxCount: number, position?: number): Promise&lt;ValuesBucket[]&gt;
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
 | maxCount | number | 是 | 正整数，指定需要获取的最大行数。传入小数时会向下取整。 |
-| position | number | 否 | 非负整数，指定获取数据的起始位置，从0开始，取值范围[0, rowCount-1]。不填时从当前行开始获取。传入小数时会向下取整。 |
+| position | number | 否 | 非负整数，指定获取数据的起始位置，从0开始。不填时从当前行开始获取。传入小数时会向下取整。 |
 
 **返回值：**
 
@@ -570,7 +570,7 @@ getRows(maxCount: number, position?: number): Promise&lt;ValuesBucket[]&gt;
 
 **错误码：**
 
-以下错误码的详细介绍请参见[数据共享结果集错误码](errorcode-data-DataShareResultSet.md)和[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[数据共享结果集错误码](errorcode-data-DataShareResultSet-sys.md)和[通用错误码](../errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
