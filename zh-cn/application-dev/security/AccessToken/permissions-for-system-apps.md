@@ -7218,6 +7218,20 @@
 
 **起始版本**：20
 
+## ohos.permission.NETWORK_SIMULATE
+
+允许应用改变内核的流量整形策略，如选择手机使用的网络出口、改变上网速度。
+
+**权限级别**：system_core
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | Tablet
+
+**起始版本**：20
+
 ## ohos.permission.READ_DIAGNOSTIC_LOGS
 
 允许应用读取诊断日志。
