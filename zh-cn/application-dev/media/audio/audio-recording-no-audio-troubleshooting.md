@@ -206,7 +206,7 @@ status: active
        offset: bufferSize,
        length: buffer.byteLength
      }
-     fs.writeSync(file.fd, buffer, options);
+     fileIo.writeSync(file.fd, buffer, options);
      bufferSize += buffer.byteLength;
    };
    ```
