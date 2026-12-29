@@ -664,13 +664,13 @@ async function generateRsaKey(keyAlias: string) {
   let options: huks.HuksOptions = {
     properties: genProperties
   };
-  await huks.generateKeyItem(keyAlias, options)
-    .then(() => {
-      console.info(`promise: generate RSA Key success`);
-    }).catch((err: Error) => {
-      console.error(`promise: generate RSA Key failed, error: ` + JSON.stringify(err));
-      throw (err as Error);
-    });
+  try {
+    await huks.generateKeyItem(keyAlias, options);
+    console.info(`promise: generate RSA Key success`);
+  } catch (err) {
+    console.error(`promise: generate RSA Key failed, error: ` + JSON.stringify(err));
+    throw err as Error;
+  }
 }
 
 async function sign(keyAlias: string, plaintext: string) {
@@ -679,23 +679,15 @@ async function sign(keyAlias: string, plaintext: string) {
     properties: signProperties,
     inData: stringToUint8Array(plaintext)
   }
-  await huks.initSession(keyAlias, options)
-    .then((data) => {
-      handle = data.handle;
-    }).catch((err: Error) => {
-      console.error(`promise: init sign failed, error: ` + JSON.stringify(err));
-      return;
-    });
-
-  if (handle !== undefined) {
-    await huks.finishSession(handle, options)
-      .then((data) => {
-        console.info(`promise: sign success, data is ` + uint8ArrayToString(data.outData as Uint8Array));
-        signature = data.outData as Uint8Array;
-      }).catch((err: Error) => {
-        console.error(`promise: sign failed, error: ` + JSON.stringify(err));
-        throw (err as Error);
-      });
+  try {
+    const initResult = await huks.initSession(keyAlias, options);
+    handle = initResult.handle;
+    const finishResult = await huks.finishSession(handle, options);
+    console.info(`promise: sign success, data is ` + uint8ArrayToString(finishResult.outData as Uint8Array));
+    signature = finishResult.outData as Uint8Array;
+  } catch (err) {
+    console.error(`promise: sign failed, error: ` + JSON.stringify(err));
+    throw err as Error;
   }
 }
 
@@ -705,31 +697,17 @@ async function verify(keyAlias: string, plaintext: string, signature: Uint8Array
     properties: verifyProperties,
     inData: stringToUint8Array(plaintext)
   }
-  await huks.initSession(keyAlias, options)
-    .then((data) => {
-      handle = data.handle;
-    }).catch((err: Error) => {
-      console.error(`promise: init verify failed, error: ` + JSON.stringify(err));
-      return;
-    });
-
-  if (handle !== undefined) {
-    await huks.updateSession(handle, options)
-      .then((data) => {
-        console.info(`promise: update verify success, data is ` + uint8ArrayToString(data.outData as Uint8Array));
-      }).catch((err: Error) => {
-        console.error(`promise: update verify failed, error: ` + JSON.stringify(err));
-        throw (err as Error);
-      });
-
+  try {
+    const initResult = await huks.initSession(keyAlias, options);
+    handle = initResult.handle;
+    const updateResult = await huks.updateSession(handle, options);
+    console.info(`promise: update verify success, data is ` + uint8ArrayToString(updateResult.outData as Uint8Array));
     options.inData = signature;
-    await huks.finishSession(handle, options)
-      .then((data) => {
-        console.info(`promise: verify success, data is ` + uint8ArrayToString(data.outData as Uint8Array));
-      }).catch((err: Error) => {
-        console.error(`promise: verify failed, error: ` + JSON.stringify(err));
-        throw (err as Error);
-      });
+    const finishResult = await huks.finishSession(handle, options);
+    console.info(`promise: verify success, data is ` + uint8ArrayToString(finishResult.outData as Uint8Array));
+  } catch (err) {
+    console.error(`promise: verify failed, error: ` + JSON.stringify(err));
+    throw err as Error;
   }
 }
 
@@ -737,10 +715,13 @@ async function deleteRsaKey(keyAlias: string) {
   let emptyOptions: huks.HuksOptions = {
     properties: []
   }
-  await huks.deleteKeyItem(keyAlias, emptyOptions)
-    .then(() => {
-      console.info(`promise: delete data success`);
-    });
+  try {
+    await huks.deleteKeyItem(keyAlias, emptyOptions);
+    console.info(`promise: delete data success`);
+  } catch (err) {
+    console.error(`promise: delete data failed, error: ` + JSON.stringify(err));
+    throw err as Error;
+  }
 }
 
 export async function testSignVerify() {

@@ -92,10 +92,10 @@ async function testGenKey(): Promise<string> {
   return ret;
 }
 
-function check(): string {
+async function check(): Promise<string> {
   try {
     /* 1. 生成密钥 */
-    testGenKey();
+    await testGenKey();
     /* 2. 获取密钥属性 */
     huks.getKeyItemProperties(keyAlias, emptyOptions, (error, data) => {
       if (error) {
