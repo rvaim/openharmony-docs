@@ -1862,20 +1862,6 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 **起始版本**：26.1.0
 
-## ohos.permission.OPERATE_TEXT_ACROSS_APPLICATION
-
-允许应用操作其他应用中已获焦输入框的文本。
-
-<!--RP124--><!--RP124End-->
-
-**权限级别**：system_basic
-
-**授权方式**：manual_settings
-
-**支持设备**：PC/2in1
-
-**起始版本**：26.1.0
-
 ## ohos.permission.ACCESS_PUBLIC_FUNCTION
 
 允许应用访问公开函数（Function）。

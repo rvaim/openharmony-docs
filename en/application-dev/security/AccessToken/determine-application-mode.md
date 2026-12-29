@@ -23,6 +23,7 @@ You can request a permission based on its level and authorization mode by referr
 | -------- | -------- | -------- |
 | [Open system_grant permission](permissions-for-all.md)| system_grant | [Declare permission](declare-permissions.md) &gt; Access API| 
 | [Open user_grant permission](permissions-for-all-user.md)| user_grant  | [Declare permission](declare-permissions.md) &gt; [Request user authorization](request-user-authorization.md) &gt; Access API| 
+| [Open manual_settings permission](permissions-for-all-manual-settings.md)| manual_settings | [Declare permission](declare-permissions.md) &gt; Access API|
 | <!--Del-->[system_grant permission available for system applications via ACL](permissions-for-system-apps.md)<br><!--DelEnd--> [restricted permission (system authorization)](restricted-permissions.md)| system_grant | [Request restricted permission](declare-permissions-in-acl.md) &gt; [Declare permission](declare-permissions.md) > Access API| 
 | <!--Del-->[user_grant permission available for system applications via ACL](permissions-for-system-apps-user.md)<br><!--DelEnd--> [restricted permission (user authorization)](restricted-permissions.md)| user_grant | [Request restricted permission](declare-permissions-in-acl.md) &gt; [Declare permission](declare-permissions.md) > [Request user authorization](request-user-authorization.md) > Access API|
 
