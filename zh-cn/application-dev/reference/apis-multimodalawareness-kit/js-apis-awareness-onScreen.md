@@ -77,7 +77,7 @@ import { onScreen } from '@kit.MultimodalAwarenessKit';
 | ---- | ---- | ---- | ---- | ---- |
 | itemName | [OnscreenPageItemName](#onscreenpageitemname) | 否 | 否 | 数据项名称。 |
 | itemType | [OnscreenPageItemType](#onscreenpageitemtype) | 否 | 否 | 数据项类型。 |
-| liveStatus | [OnscreenLiveStatus](#onscreenlivestatus) | 否 | 否 | 直播状态。 |
+| liveStatus | [OnscreenLiveStatus](#onscreenlivestatus) | 否 | 是 | 直播状态。 |
 
 ## OnscreenPageItem
 
@@ -172,7 +172,23 @@ declarePageInfo(info: [OnscreenPageInfo](#onscreenpageinfo)): Promise&lt;string&
 **示例：**
 
 ```ts
-import { onScreen } from '@kit.MultimodalAwarenessKit';
+import onScreen from '@ohos.multimodalAwareness.onScreen';
+
+const OWN_BUNDLE_NAME: string = 'com.example.livedemo';
+
+@Entry
+@Component
+struct Index {
+  @State appName: string = 'LiveAssistant';
+  @State sessionId: string = '20261221001';
+  @State pageKey: string = '';
+  @State resultMsg: string = '尚未调用';
+
+  build() {
+    Column() {
+      Text(this.resultMsg)
+    }
+  }
 
   private buildPageInfo(liveStatus: onScreen.OnscreenLiveStatus): onScreen.OnscreenPageInfo | undefined {
     const sessionId: number = Number(this.sessionId);
@@ -211,6 +227,7 @@ import { onScreen } from '@kit.MultimodalAwarenessKit';
       this.resultMsg = `declare failed, ${JSON.stringify(err)}`;
     }
   }
+}
 ```
 
 ## onScreen.updatePageInfo
@@ -238,7 +255,7 @@ updatePageInfo(infoList: [OnscreenPageInfoEntry](#onscreenpageinfoentry)[]): Pro
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ---- | ---- | ---- | ---- |
-| infoList | [OnscreenPageInfoEntry](#onscreenpageinfoentry)[] | 是 | 待更新的页面信息列表，列表长度取值范围为1~50。每项仅可包含key和info两个字段，key必须为调用方已通过declarePageInfo声明返回的key；info中的bundleName必须为调用方自身应用的包名。 |
+| infoList | [OnscreenPageInfoEntry](#onscreenpageinfoentry)[] | 是 | 待更新的页面信息列表，列表长度取值范围为1~50。每项仅可包含key和info两个字段，key必须为调用方已通过declarePageInfo声明返回的key；info中的bundleName必须为调用方自身应用的包名，info中的items至少包含1个直播数据项、上限50个。 |
 
 **返回值：**
 
@@ -259,7 +276,23 @@ updatePageInfo(infoList: [OnscreenPageInfoEntry](#onscreenpageinfoentry)[]): Pro
 **示例：**
 
 ```ts
-import { onScreen } from '@kit.MultimodalAwarenessKit';
+import onScreen from '@ohos.multimodalAwareness.onScreen';
+
+const OWN_BUNDLE_NAME: string = 'com.example.livedemo';
+
+@Entry
+@Component
+struct Index {
+  @State appName: string = 'LiveAssistant';
+  @State sessionId: string = '20261221001';
+  @State pageKey: string = '';
+  @State resultMsg: string = '尚未调用';
+
+  build() {
+    Column() {
+      Text(this.resultMsg)
+    }
+  }
 
   private buildPageInfo(liveStatus: onScreen.OnscreenLiveStatus): onScreen.OnscreenPageInfo | undefined {
     const sessionId: number = Number(this.sessionId);
@@ -304,4 +337,5 @@ import { onScreen } from '@kit.MultimodalAwarenessKit';
       this.resultMsg = `update failed, ${JSON.stringify(err)}`;
     }
   }
+}
 ```

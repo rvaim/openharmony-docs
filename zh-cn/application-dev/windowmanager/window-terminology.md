@@ -139,6 +139,12 @@
 
   ![window-desktop-mode](figures/window-desktop-mode.jpg)
 
+- 帐篷模式（TENT_MODE）：
+
+  帐篷模式适用于折叠屏设备折叠成倒V（"Λ"）形态放置时，窗口铺满屏幕并处于前台显示的场景，例如音乐播放、视频播放等。
+
+  ![window-tent-mode](figures/window-tent-mode.png)
+
 ### Window Privacy Mode；隐私模式
 
 窗口的一种特殊显示模式，设置为隐私模式的窗口称为隐私窗口。隐私窗口的窗口内容将无法被截屏、录屏、投屏，主要用于禁止截屏、录屏、投屏的场景，一般用于带有密码等敏感信息的页面。

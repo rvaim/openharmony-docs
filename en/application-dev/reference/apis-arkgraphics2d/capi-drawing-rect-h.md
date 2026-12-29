@@ -331,7 +331,7 @@ Obtains the Y coordinate of the lower right corner of a rectangle.<br>This API m
 
 | Type| Description|
 | -- | -- |
-| float | return the y-coordinate of the lower-right corner of the rectangle, in physical pixels (px). |
+| float | Returns the y-coordinate of the lower-right corner of the rectangle, in physical pixels (px). |
 
 ### OH_Drawing_RectGetHeight()
 

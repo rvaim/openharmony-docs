@@ -24,7 +24,7 @@ import { AdsServiceExtensionAbility } from '@kit.AdsKit';
 
 onLoadAd(adParam: advertising.AdRequestParams, adOptions: advertising.AdOptions, respCallback: RespCallback)
 
-Called when the media application starts to load an ad. The device vendor needs to implement the ad request service logic in this API and send the result to the media application through a call back.
+Called when the media application starts to load an ad. The device vendor needs to implement the ad request service logic in this API and send the result to the media application through a callback.
 
 **System API**: This is a system API.
 
@@ -57,7 +57,7 @@ export default class AdsExtensionAbility extends AdsServiceExtensionAbility {
 
 onLoadAdWithMultiSlots(adParams: advertising.AdRequestParams[], adOptions: advertising.AdOptions, respCallback: RespCallback)
 
-Called when the media application starts to load multiple ads. The device vendor needs to implement the ad request service logic in this API and send the result to the media application through a call back.
+Called when the media application starts to load multiple ads. The device vendor needs to implement the ad request service logic in this API and send the result to the media application through a callback.
 
 **System API**: This is a system API.
 

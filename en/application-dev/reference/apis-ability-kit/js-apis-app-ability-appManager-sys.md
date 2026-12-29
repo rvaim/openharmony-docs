@@ -233,7 +233,7 @@ try {
 
 on(type: 'abilityFirstFrameState', observer: AbilityFirstFrameStateObserver, bundleName?: string): void
 
-Registers an observer to listen for the complete of the first frame rendering of a given ability.
+Registers an observer to listen for the completion of the first frame rendering of a given ability.
 
 **System API**: This is a system API.
 
@@ -298,7 +298,7 @@ Unregisters the listener for application startup, foreground and background, and
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | type | string | Yes| Event type. It is fixed at **'appForegroundState'**.|
-| observer | [AppForegroundStateObserver](js-apis-inner-application-appForegroundStateObserver-sys.md) | No | Application startup, foreground and background, and exit observer to unregister. If this parameter is left empty, all observed objects are unregistered. |
+| observer | [AppForegroundStateObserver](js-apis-inner-application-appForegroundStateObserver-sys.md) | No | Application startup, foreground and background, and exit observer to unregister. If this parameter is left empty, all observers are unregistered. |
 
 **Error codes**
 
@@ -349,7 +349,7 @@ try {
 
 off(type: 'abilityFirstFrameState', observer?: AbilityFirstFrameStateObserver): void
 
-Deregisters the observer used to listen for the complete of the first frame rendering of a given ability.
+Deregisters the observer used to listen for the completion of the first frame rendering of a given ability.
 
 **System API**: This is a system API.
 
@@ -362,7 +362,7 @@ Deregisters the observer used to listen for the complete of the first frame rend
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
 | type     | string                                                       | Yes  | Event type. It is fixed at **'abilityFirstFrameState'**.        |
-| observer | [AbilityFirstFrameStateObserver](js-apis-inner-application-abilityFirstFrameStateObserver-sys.md#abilityfirstframestateobserver) | No | Observer object of the Ability first frame rendering completion event to be unsubscribed. If this parameter is left empty, all observed objects are unsubscribed. |
+| observer | [AbilityFirstFrameStateObserver](js-apis-inner-application-abilityFirstFrameStateObserver-sys.md#abilityfirstframestateobserver) | No | Observer object of the Ability first frame rendering completion event to be unsubscribed. If this parameter is left empty, all observers are unsubscribed. |
 
 **Error codes**
 
@@ -2238,7 +2238,7 @@ Defines the listener for the completion of the first frame rendering of the UIAb
 
 | Type| Description|
 | --- | --- |
-| [AbilityFirstFrameStateObserver](js-apis-inner-application-abilityFirstFrameStateObserver-sys.md#abilityfirstframestateobserver).default | Observed object for the UIAbility first frame rendering completion event. |
+| [AbilityFirstFrameStateObserver](js-apis-inner-application-abilityFirstFrameStateObserver-sys.md#abilityfirstframestateobserver).default | Observer object for the UIAbility first frame rendering completion event. |
 
 ## AbilityFirstFrameStateData<sup>12+</sup>
 
