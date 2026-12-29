@@ -83,31 +83,3 @@ export default {
     margin-bottom: 10px;
 }
 ```
-
-## 约束与限制
-
-- 组件仅支持 type="surface"。
-- 像素格式由生产者决定：帧数据携带frame.format时按其渲染，否则按Surface配置格式渲染（默认RGB565，可通过Native侧SetFormat调整为ARGB8888等）；YUV420SP需硬件合成引擎支持。
-- 组件按布局尺寸、Surface尺寸与帧尺寸的交集裁剪显示，不会越界。
-- Surface ID全局唯一且不复用，每次创建组件都会获得新的ID。
-- 组件内部通过互斥锁保证线程安全，生产者写帧与消费者绘制可跨线程进行。
-
-## 特性开关控制
-
-XComponent组件由ace_engine_lite仓的特性开关`ace_engine_lite_xcomponent_enable`控制，默认关闭；同时依赖graphic_surface_lite部件。目前只在hispark_taurus_linux_ex产品打开。
-
-`/vendor/hisilicon/hispark_taurus_linux_ex/config.json`
-
-```json
-{
-  "subsystem": "arkui",
-  "components": [
-    {
-      "component": "ace_engine_lite",
-      "features": [
-        "ace_engine_lite_xcomponent_enable = true"
-      ]
-    }
-  ]
-}
-```
