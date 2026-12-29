@@ -133,11 +133,16 @@ Tap与Click的区别：Tap对应开发者显式绑定的TapGesture，Click对应
 
 以注册观察者并感知交互事件为例，先引入头文件。
 
+<!-- @[sense_event_include](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/GestureEventObserver/entry/src/main/cpp/NativeEntry.cpp) -->
+
 ```C++
-#include <hilog/log.h>
 #include <arkui/native_node_napi.h>
 #include <arkui/ui_info_collection.h>
 #include <arkui/ui_json_wrapper.h>
+#include <hilog/log.h>
+#include <napi/native_api.h>
+
+#include "NativeEntry.h"
 
 #define LOG_DOMAIN 0x0000
 #define LOG_TAG "GestureEventObserver"
