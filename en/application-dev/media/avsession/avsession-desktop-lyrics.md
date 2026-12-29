@@ -133,4 +133,3 @@ Starting from API version 23, HarmonyOS provides a desktop lyrics component that
 
 - [AVSession Provider (ArkTS)](using-avsession-developer.md)
 - [Accessing AVSession](avsession-access-scene.md)
-- [Samples for AVSession Kit Guides](avsession-kit-samples.md)

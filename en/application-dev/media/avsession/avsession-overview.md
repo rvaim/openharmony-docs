@@ -90,5 +90,4 @@ To implement background playback, applications need to use the capabilities of [
 ## Related Topics
 
 - [Local AVSession Overview](local-avsession-overview.md)
-- [Samples for AVSession Kit Guides](avsession-kit-samples.md)
 - [Glossary](avsession-glossary.md)
