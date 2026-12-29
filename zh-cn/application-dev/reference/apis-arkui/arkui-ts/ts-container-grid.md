@@ -3586,7 +3586,7 @@ struct GridOnMoveExample {
           }.margin(10)
           .borderRadius(10)
           .backgroundColor(0xF9CF93)
-        }, (index: Rects) => index.id.toString())
+        }, (item: Rects) => item.id.toString())
           // 当拖拽松手时，被拖拽项落位位置与拖拽前不同时触发，from为起始索引，to为目标索引
           .onMove((from:number, to:number) => {
             console.info("Grid onMove from " + from + " to " + to)
