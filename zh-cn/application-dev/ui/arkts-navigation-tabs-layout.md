@@ -71,7 +71,7 @@ Tabs({ barPosition: BarPosition.Start }) {
 ![侧边导航](figures/侧边导航.png)
 
 
-实现侧边导航栏需要将Tabs的[vertical](../reference/apis-arkui/arkui-ts/ts-container-tabs.md#vertical)属性设置为true，vertical默认值为false，表明内容页和导航栏水平方向排列。
+实现侧边导航栏需要将Tabs的[vertical](../reference/apis-arkui/arkui-ts/ts-container-tabs.md#vertical)属性设置为true，vertical默认值为false，表明内容页和导航栏垂直方向排列。
 
 
 
