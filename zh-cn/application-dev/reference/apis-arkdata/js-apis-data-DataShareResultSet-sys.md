@@ -560,7 +560,7 @@ getRows(maxCount: number, position?: number): Promise&lt;ValuesBucket[]&gt;
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
 | maxCount | number | 是 | 正整数，指定需要获取的最大行数。传入小数时会向下取整。 |
-| position | number | 否 | 非负整数，指定获取数据的起始位置，从0开始。不填时从当前行开始获取。传入小数时会向下取整。 |
+| position | number | 否 | 非负整数，指定获取数据的起始位置，从0开始，取值范围[0, rowCount-1]。不填时从当前行开始获取。传入小数时会向下取整。 |
 
 **返回值：**
 
