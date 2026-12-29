@@ -1604,6 +1604,14 @@ getPlaybackInfo(): Promise\<PlaybackInfo\>
 | ------------------------------------------------------ | ------------------------------------------------- |
 | Promise<[PlaybackInfo](arkts-apis-media-i.md#playbackinfo12)> | Promise对象。resolve返回PlaybackInfo对象，包含播放过程中的信息，如播放状态、缓冲状态等详细播放信息；reject返回错误信息。 |
 
+**错误码：**
+
+以下错误码的详细介绍请参见[Media错误码](errorcode-media.md)。
+
+| 错误码ID | 错误信息                                   |
+| -------- | ------------------------------------------ |
+| 5400102  | Operation not allowed. Return by promise. |
+
 **示例：**
 
 ```ts
@@ -3860,6 +3868,14 @@ getPlaybackStatisticMetrics(): Promise\<PlaybackMetrics\>
 | 类型                                                         | 说明                                               |
 | ------------------------------------------------------------ | -------------------------------------------------- |
 | Promise<[PlaybackMetrics](arkts-apis-media-t.md#playbackmetrics23)> | Promise对象。resolve返回PlaybackMetrics对象，包含播放器统计指标信息，如播放时长、缓冲时长、错误次数等统计数据；reject返回错误信息。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[Media错误码](errorcode-media.md)。
+
+| 错误码ID | 错误信息                                   |
+| -------- | ------------------------------------------ |
+| 5400102  | Operation not allowed. Return by promise. |
 
 **示例：**
 
