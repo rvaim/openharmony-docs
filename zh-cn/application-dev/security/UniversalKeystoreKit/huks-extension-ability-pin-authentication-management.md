@@ -251,7 +251,7 @@ async function authUkeyPin(): Promise<void> {
       } as ESObject
     });
 
-    /* 2.调用getProperty获取公钥，用于加密PIN码 */
+    /* 2.调用getProperty()获取公钥，用于加密PIN码 */
     let pubKey: Uint8Array = new Uint8Array(0);
     await huksExternalCrypto.getProperty(testResourceId, 'SKF_ExportPublicKey', [])
       .then((data) => {
