@@ -97,7 +97,7 @@ registerProvider(providerName: string, params: Array\<HuksExternalCryptoParam>):
 
 1. 自定义弹窗通过UIAbility扩展实现。
 
-2. 注册的UIAbility可以通过证书管理kit提供的[openUKeyAuthDialog](../apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenukeyauthdialog22)接口统一拉起。
+2. 注册的UIAbility可以通过证书管理kit提供的[openUKeyAuthDialog()](../apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenukeyauthdialog22)接口统一拉起。
 
 3. 系统拉起自定义弹窗时会通过want接口向开发者传递以下参数：
 
@@ -246,7 +246,7 @@ getUkeyPinAuthState(resourceId: string, params?: Array\<HuksExternalCryptoParam>
 
 | 参数名   | 类型  | 必填 | 说明  |
 | -------- | ------- | ---- | ----------|
-| resourceId | string | 是   | 资源ID，可通过[openAuthorizeDialog](../apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenauthorizedialog22)获取，其结果中附带资源ID。 |
+| resourceId | string | 是   | 资源ID，可通过[openAuthorizeDialog()](../apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenauthorizedialog22)获取，其结果中附带资源ID。 |
 | params  | Array\<[HuksExternalCryptoParam](#huksexternalcryptoparam)> | 否   | 操作的属性。不传入时，不向Extension Ability传递额外参数。非系统应用传入[HUKS_EXT_CRYPTO_TAG_UID](#huksexternalcryptotag)是非法参数。<br>在API版本26.0.1，新增可选TAG：[HUKS_EXT_CRYPTO_TAG_TIMEOUT](#huksexternalcryptotag)，用于自定义异步接口超时等待时间，未传入时使用默认值3秒。 |
 
 **返回值：**
@@ -314,7 +314,7 @@ propertyId表示查询属性的ID信息，推荐使用GMT 0016-2023中定义的S
 
 | 参数名   | 类型  | 必填 | 说明  |
 | -------- | ------- | ---- | ----------|
-| resourceId | string | 是   | 资源ID，可通过[openAuthorizeDialog](../apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenauthorizedialog22)获取，该接口的返回结果中附带resourceId。 |
+| resourceId | string | 是   | 资源ID，可通过[openAuthorizeDialog()](../apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenauthorizedialog22)获取，该接口的返回结果中附带resourceId。 |
 | propertyId | string | 是   | 查找操作的属性名称，是GMT 0016-2023中定义的SKF接口名，应用开发者需要针对接口名进行适配。 |
 | params  | Array\<[HuksExternalCryptoParam](#huksexternalcryptoparam)> | 否   | 需要传递给[CryptoExtensionAbility](js-apis-CryptoExtensionAbility.md)的输入参数。不传入时，不向Extension Ability传递额外参数。非系统应用传入[HUKS_EXT_CRYPTO_TAG_UID](#huksexternalcryptotag)是非法参数。<br>在API版本26.0.1，新增可选TAG：[HUKS_EXT_CRYPTO_TAG_TIMEOUT](#huksexternalcryptotag)，用于自定义异步接口超时等待时间，未传入时使用默认值3秒。 |
 
@@ -389,7 +389,7 @@ clearUkeyPinAuthState(resourceId: string): Promise&lt;void&gt;
 
 | 参数名   | 类型  | 必填 | 说明  |
 | -------- | ------- | ---- | ----------|
-| resourceId | string | 是   | 资源ID，可通过[openAuthorizeDialog](../apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenauthorizedialog22)获取，其结果中附带资源ID。 |
+| resourceId | string | 是   | 资源ID，可通过[openAuthorizeDialog()](../apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenauthorizedialog22)获取，其结果中附带资源ID。 |
 
 **返回值：**
 
@@ -522,7 +522,7 @@ openResource(resourceId: string, params?: HuksExternalCryptoParam[]): Promise&lt
 
 > **说明：**
 >
-> 打开的资源必须使用[closeResource](#huksexternalcryptocloseresource)关闭。
+> 打开的资源必须使用[closeResource()](#huksexternalcryptocloseresource)关闭。
 
 **起始版本：** 26.0.0
 
@@ -534,7 +534,7 @@ openResource(resourceId: string, params?: HuksExternalCryptoParam[]): Promise&lt
 
 | 参数名   | 类型  | 必填 | 说明  |
 | -------- | ------- | ---- | ----------|
-| resourceId | string | 是   | 资源ID。可通过[openAuthorizeDialog](../apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenauthorizedialog22)获取keyUri作为resourceId，或通过[getResourceId](#huksexternalcryptogetresourceid)获取外部密钥管理扩展的资源ID。 |
+| resourceId | string | 是   | 资源ID。可通过[openAuthorizeDialog()](../apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenauthorizedialog22)获取keyUri作为resourceId，或通过[getResourceId()](#huksexternalcryptogetresourceid)获取外部密钥管理扩展的资源ID。 |
 | params | [HuksExternalCryptoParam](#huksexternalcryptoparam)[] | 否   | 需要传递给[CryptoExtensionAbility](js-apis-CryptoExtensionAbility.md)的输入参数。不传入时，不向Extension Ability传递额外参数。<br>在API版本26.0.1，新增可选TAG：[HUKS_EXT_CRYPTO_TAG_TIMEOUT](#huksexternalcryptotag)，用于自定义异步接口超时等待时间，未传入时使用默认值3秒。 |
 
 **返回值：**
@@ -587,7 +587,7 @@ closeResource(resourceId: string, params?: HuksExternalCryptoParam[]): Promise&l
 
 关闭指定资源ID的资源。使用Promise异步回调。
 
-该接口会回调[onClearUkeyPinAuthState](js-apis-CryptoExtensionAbility.md#onclearukeypinauthstate)清理该资源关联的PIN认证状态，以及会回调[onFinishSession](js-apis-CryptoExtensionAbility.md#onfinishsession)清理该资源关联的会话handle。
+该接口会回调[onClearUkeyPinAuthState()](js-apis-CryptoExtensionAbility.md#onclearukeypinauthstate)清理该资源关联的PIN认证状态，以及会回调[onFinishSession()](js-apis-CryptoExtensionAbility.md#onfinishsession)清理该资源关联的会话handle。
 
 **起始版本：** 26.0.0
 
@@ -599,7 +599,7 @@ closeResource(resourceId: string, params?: HuksExternalCryptoParam[]): Promise&l
 
 | 参数名   | 类型  | 必填 | 说明  |
 | -------- | ------- | ---- | ----------|
-| resourceId | string | 是   | 资源ID。可通过[openAuthorizeDialog](../apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenauthorizedialog22)获取keyUri作为resourceId，或通过[getResourceId](#huksexternalcryptogetresourceid)获取外部密钥管理扩展的资源ID。 |
+| resourceId | string | 是   | 资源ID。可通过[openAuthorizeDialog()](../apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenauthorizedialog22)获取keyUri作为resourceId，或通过[getResourceId()](#huksexternalcryptogetresourceid)获取外部密钥管理扩展的资源ID。 |
 | params | [HuksExternalCryptoParam](#huksexternalcryptoparam)[] | 否   | 需要传递给[CryptoExtensionAbility](js-apis-CryptoExtensionAbility.md)的输入参数。不传入时，不向Extension Ability传递额外参数。<br>在API版本26.0.1，新增可选TAG：[HUKS_EXT_CRYPTO_TAG_TIMEOUT](#huksexternalcryptotag)，用于自定义异步接口超时等待时间，未传入时使用默认值3秒。 |
 
 **返回值：**
@@ -659,7 +659,7 @@ setProperty(resourceId: string, propertyId: string, params?: HuksExternalCryptoP
 
 | 参数名   | 类型  | 必填 | 说明  |
 | -------- | ------- | ---- | ----------|
-| resourceId | string | 是   | 资源ID。可通过[openAuthorizeDialog](../apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenauthorizedialog22)获取keyUri作为resourceId，或通过[getResourceId](#huksexternalcryptogetresourceid)获取外部密钥管理扩展的资源ID。 |
+| resourceId | string | 是   | 资源ID。可通过[openAuthorizeDialog()](../apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenauthorizedialog22)获取keyUri作为resourceId，或通过[getResourceId()](#huksexternalcryptogetresourceid)获取外部密钥管理扩展的资源ID。 |
 | propertyId | string | 是   | 设置操作的属性名称。由[CryptoExtensionAbility](js-apis-CryptoExtensionAbility.md)实现方提供，推荐使用GMT 0016-2023中定义的SKF接口名作为属性ID。 |
 | params  | [HuksExternalCryptoParam](#huksexternalcryptoparam)[] | 否   | 需要传递给[CryptoExtensionAbility](js-apis-CryptoExtensionAbility.md)的输入参数，包含与propertyId相关的操作参数。不传入时，不向Extension Ability传递额外参数。<br>在API版本26.0.1，新增可选TAG：[HUKS_EXT_CRYPTO_TAG_TIMEOUT](#huksexternalcryptotag)，用于自定义异步接口超时等待时间，未传入时使用默认值3秒。 |
 

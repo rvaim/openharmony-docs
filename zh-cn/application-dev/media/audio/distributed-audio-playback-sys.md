@@ -34,7 +34,7 @@ status: active
 | DISTRIBUTED_INPUT_DEVICES_FLAG<sup>9+</sup> | 分布式输入设备。&nbsp;此接口为系统接口。 | 
 | ALL_DISTRIBUTED_DEVICES_FLAG<sup>9+</sup> | 分布式输入输出设备。&nbsp;此接口为系统接口。 | 
 
-具体接口说明请参考API文档：[AudioRoutingManager](../../reference/apis-audio-kit/arkts-apis-audio-AudioRoutingManager.md)。
+具体接口说明请参考API文档：[AudioRoutingManager](../../reference/apis-audio-kit/js-apis-audio-sys.md#audioroutingmanager9)。
 
 ### 投播所有音频
 
@@ -42,7 +42,7 @@ status: active
 
 2. 创建AudioDeviceDescriptor对象，用于指定音频输出设备。
 
-3. 调用selectOutputDevice，将当前设备播放的所有音频投放到指定的远端设备。
+3. 调用selectOutputDevice()，将当前设备播放的所有音频投放到指定的远端设备。
 
 ```ts
 import { audio } from '@kit.AudioKit';
@@ -84,7 +84,7 @@ async function exampleSelectOutputDevice(): Promise<void> {
 
 3. 创建AudioDeviceDescriptor对象，用于指定音频输出设备。
 
-4. 调用selectOutputDeviceByFilter，将当前设备播放的指定音频流投放到指定的远端设备。
+4. 调用selectOutputDeviceByFilter()，将当前设备播放的指定音频流投放到指定的远端设备。
  
 ```ts
 import { audio } from '@kit.AudioKit';

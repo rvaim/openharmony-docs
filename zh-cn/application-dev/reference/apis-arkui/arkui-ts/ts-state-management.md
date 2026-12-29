@@ -1922,7 +1922,7 @@ static envProps(props: EnvPropsOptions[]): void
 Environment.envProps([{ key: 'accessibilityEnabled', defaultValue: 'default' }, {
   key: 'languageCode',
   defaultValue: 'en'
-}, { key: 'prop', defaultValue: 'hhhh' }]);
+}, { key: 'colorMode', defaultValue: 0 }]);
 ```
 
 
@@ -1947,9 +1947,9 @@ static keys(): Array&lt;string&gt;
 Environment.envProps([{ key: 'accessibilityEnabled', defaultValue: 'default' }, {
   key: 'languageCode',
   defaultValue: 'en'
-}, { key: 'prop', defaultValue: 'hhhh' }]);
+}, { key: 'colorMode', defaultValue: 0 }]);
 
-let keys: Array<string> = Environment.keys(); // keys 包含 accessibilityEnabled、languageCode、prop
+let keys: Array<string> = Environment.keys(); // keys 包含 accessibilityEnabled、languageCode、colorMode
 ```
 
 
@@ -2011,7 +2011,7 @@ static EnvProps(props: {key: string; defaultValue: any;}[]): void
 Environment.EnvProps([{ key: 'accessibilityEnabled', defaultValue: 'default' }, {
   key: 'languageCode',
   defaultValue: 'en'
-}, { key: 'prop', defaultValue: 'hhhh' }]);
+}, { key: 'colorMode', defaultValue: 0 }]);
 ```
 
 
@@ -2039,9 +2039,9 @@ static Keys(): Array&lt;string&gt;
 Environment.EnvProps([{ key: 'accessibilityEnabled', defaultValue: 'default' }, {
   key: 'languageCode',
   defaultValue: 'en'
-}, { key: 'prop', defaultValue: 'hhhh' }]);
+}, { key: 'colorMode', defaultValue: 0 }]);
 
-let keys: Array<string> = Environment.Keys(); // keys 包含 accessibilityEnabled、languageCode、prop
+let keys: Array<string> = Environment.Keys(); // keys 包含 accessibilityEnabled、languageCode、colorMode
 ```
 
 

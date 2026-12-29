@@ -929,7 +929,6 @@ AppStorage与应用进程绑定，支持跨[Ability](../../reference/apis-abilit
 <!-- @[Internal_AppStorage_V1_one](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ParadigmStateManagement/entry/src/main/ets/pages/internalmigrate/InternalAppStorageV1one.ets) -->
 
 ``` TypeScript
-// EntryAbility Index.ets
 import { common, Want } from '@kit.AbilityKit';
 
 @Entry
@@ -960,7 +959,6 @@ struct Index {
 <!-- @[Internal_AppStorage_V1_two](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ParadigmStateManagement/entry/src/main/ets/pages/internalmigrate/InternalAppStorageV1two.ets) -->
 
 ``` TypeScript
-// EntryAbility1 Index1.ets
 import { common, Want } from '@kit.AbilityKit';
 
 @Entry
@@ -1073,7 +1071,6 @@ V1：
 <!-- @[Internal_StorageProp_V1_one](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ParadigmStateManagement/entry/src/main/ets/pages/internalmigrate/InternalStoragePropV1one.ets) -->
 
 ``` TypeScript
-// EntryAbility Index.ets
 import { common, Want } from '@kit.AbilityKit';
 
 @Entry
@@ -1108,7 +1105,6 @@ struct Index {
 <!-- @[Internal_StorageProp_V1_two](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ParadigmStateManagement/entry/src/main/ets/pages/internalmigrate/InternalStoragePropV1two.ets) -->
 
 ``` TypeScript
-// EntryAbility1 Index1.ets
 import { common, Want } from '@kit.AbilityKit';
 
 @Entry

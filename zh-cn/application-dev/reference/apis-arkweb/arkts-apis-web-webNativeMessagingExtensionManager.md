@@ -48,7 +48,7 @@ Native Messaging的错误列表。
 
 ## WebExtensionConnectionCallback
 
-作为连接网络原生消息扩展时的输入参数，它用于接收连接期间的状态变化。
+作为连接原生消息扩展时的输入参数，它用于接收连接期间的状态变化。
 
 **系统能力:** SystemCapability.Web.Webview.Core
 
@@ -69,10 +69,9 @@ onConnect(connection: ConnectionNativeInfo): void
 
 **示例:**
 ```ts
-import { UIAbility, Want } from '@kit.AbilityKit';
+import { UIAbility, Want, common } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { webNativeMessagingExtensionManager } from '@kit.ArkWeb';
-import { common } from '@kit.AbilityKit';
 
 export default class EntryAbility extends UIAbility {
   onForeground() {
@@ -128,10 +127,9 @@ onDisconnect(connection: ConnectionNativeInfo): void
 
 **示例:**
 ```ts
-import { UIAbility, Want } from '@kit.AbilityKit';
+import { UIAbility, Want, common } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { webNativeMessagingExtensionManager } from '@kit.ArkWeb';
-import { common } from '@kit.AbilityKit';
 
 export default class EntryAbility extends UIAbility {
   onForeground() {
@@ -188,10 +186,9 @@ onFailed(code: NmErrorCode, errMsg: string): void
 
 **示例:**
 ```ts
-import { UIAbility, Want } from '@kit.AbilityKit';
+import { UIAbility, Want, common } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { webNativeMessagingExtensionManager } from '@kit.ArkWeb';
-import { common } from '@kit.AbilityKit';
 
 export default class EntryAbility extends UIAbility {
   onForeground() {
@@ -265,10 +262,9 @@ connectNative(context: UIAbilityContext, want: Want, callback: WebExtensionConne
 
 **示例:**
 ```ts
-import { UIAbility, Want } from '@kit.AbilityKit';
+import { UIAbility, Want, common } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { webNativeMessagingExtensionManager } from '@kit.ArkWeb';
-import { common } from '@kit.AbilityKit';
 
 export default class EntryAbility extends UIAbility {
   onForeground() {

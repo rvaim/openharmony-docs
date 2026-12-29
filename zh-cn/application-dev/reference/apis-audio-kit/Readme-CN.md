@@ -69,9 +69,13 @@
     - [native_audiostreambuilder.h](capi-native-audiostreambuilder-h.md)
     - [native_audio_suite_base.h](capi-native-audio-suite-base-h.md)
     <!--Del-->
+    - [native_audio_suite_base.h（系统接口）](capi-native-audio-suite-base-h-sys.md)
     - [native_audio_suite_download_manager.h（系统接口）](capi-native-audio-suite-download-manager-h-sys.md)
     <!--DelEnd-->
     - [native_audio_suite_engine.h](capi-native-audio-suite-engine-h.md)
+    <!--Del-->
+    - [native_audio_suite_engine.h（系统接口）](capi-native-audio-suite-engine-h-sys.md)
+    <!--DelEnd-->
     - [native_audio_session_base.h](capi-native-audio-session-base-h.md)
     - [native_midi_base.h](capi-native-midi-base-h.md)
     - [native_midi.h](capi-native-midi-h.md)
@@ -133,6 +137,8 @@
     - [OH_AudioSuite_ConverterFormatEx](capi-ohaudiosuite-oh-audiosuite-converterformatex-sys.md)
     - [OH_AudioSuite_ConverterInputInfo](capi-ohaudiosuite-oh-audiosuite-converterinputinfo-sys.md)
     - [OH_AudioSuite_ConverterOutputInfo](capi-ohaudiosuite-oh-audiosuite-converteroutputinfo-sys.md)
+    - [OH_AudioSuite_MetronomeStyleNames（系统接口）](capi-ohaudiosuite-oh-audiosuite-metronomestylenames-sys.md)
+    - [OH_AudioSuite_ResourceFileInfo（系统接口）](capi-ohaudiosuite-oh-audiosuite-resourcefileinfo-sys.md)
     <!--DelEnd-->
     - [OH_MIDIEvent](capi-ohmidi-oh-midievent.md)
     - [OH_MIDIDeviceInformation](capi-ohmidi-oh-midideviceinformation.md)

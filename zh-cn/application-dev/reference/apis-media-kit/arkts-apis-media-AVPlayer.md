@@ -1498,7 +1498,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 async function test(){
   let avPlayer = await media.createAVPlayer();
   // 此处仅为示意，实际开发中需要在stateChange事件成功触发至prepared/playing/paused状态后才能调用。
-  avPlayer.getTrackDescription((error: BusinessError, arrList: Array<media.MediaDescription>) => {
+  avPlayer.getTrackDescription((error: BusinessError, trackDescriptions: Array<media.MediaDescription>) => {
     if (error) {
       console.error(`Failed to getTrackDescription. Code: ${error.code}, message: ${error.message}`);
     } else {
@@ -1540,7 +1540,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 async function test(){
   let avPlayer = await media.createAVPlayer();
   // 此处仅为示意，实际开发中需要在stateChange事件成功触发至prepared/playing/paused状态后才能调用。
-  avPlayer.getTrackDescription().then((arrList: Array<media.MediaDescription>) => {
+  avPlayer.getTrackDescription().then((trackDescriptions: Array<media.MediaDescription>) => {
     console.info('Succeeded in getting TrackDescription');
   }).catch((error: BusinessError) => {
     console.error(`Failed to get TrackDescription. Code:${error.code},message:${error.message}`);
@@ -1762,14 +1762,14 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 async function test(){
   let avPlayer: media.AVPlayer = await media.createAVPlayer();
-  let audioTrackIndex: Object = 0;
-  avPlayer.getTrackDescription((error: BusinessError, arrList: Array<media.MediaDescription>) => {
-    if (arrList != null) {
+  let audioTrackIndex: number = 0;
+  avPlayer.getTrackDescription((error: BusinessError, trackDescriptions: Array<media.MediaDescription>) => {
+    if (trackDescriptions != null) {
       // 遍历轨道描述列表，提取非首个轨道的索引用于音频轨道选择。
-      for (let i = 0; i < arrList.length; i++) {
+      for (let i = 0; i < trackDescriptions.length; i++) {
         if (i != 0) {
           // 获取当前轨道的索引。
-          audioTrackIndex = arrList[i][media.MediaDescriptionKey.MD_KEY_TRACK_INDEX];
+          audioTrackIndex = Number(trackDescriptions[i][media.MediaDescriptionKey.MD_KEY_TRACK_INDEX]);
         }
       }
     } else {
@@ -1778,7 +1778,7 @@ async function test(){
   });
 
   // 选择其中一个音频轨道。
-  avPlayer.selectTrack(parseInt(audioTrackIndex.toString()));
+  avPlayer.selectTrack(audioTrackIndex);
 }
 ```
 
@@ -1823,12 +1823,12 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 let avPlayer: media.AVPlayer = await media.createAVPlayer();
 let audioTrackIndex: Object = 0;
-avPlayer.getTrackDescription((error: BusinessError, arrList: Array<media.MediaDescription>) => {
-  if (arrList != null) {
-    for (let i = 0; i < arrList.length; i++) {
+avPlayer.getTrackDescription((error: BusinessError, trackDescriptions: Array<media.MediaDescription>) => {
+  if (trackDescriptions != null) {
+    for (let i = 0; i < trackDescriptions.length; i++) {
       if (i != 0) {
         // 获取音频轨道列表。
-        audioTrackIndex = arrList[i][media.MediaDescriptionKey.MD_KEY_TRACK_INDEX];
+        audioTrackIndex = trackDescriptions[i][media.MediaDescriptionKey.MD_KEY_TRACK_INDEX];
       }
     }
   } else {
@@ -2972,7 +2972,7 @@ off(type: 'bufferingUpdate', callback?: OnBufferingUpdateHandler): void
 ```ts
 async function test(){
   let avPlayer = await media.createAVPlayer();
-  // 取消后，不再接收资源播放资源的时长事件回调。
+  // 取消后，不再接收音视频缓存更新事件回调。
   avPlayer.off('bufferingUpdate');
 }
 ```
@@ -3577,11 +3577,11 @@ async function test(){
   {
     console.info('seiMessageReceived playbackPosition ' + playbackPosition);
 
-    for (let key = 0; key < messages.length; key++) {
-      console.info('seiMessageReceived messages payloadType ' + messages[key].payloadType + ' payload size ' + messages[key].payload.byteLength);
+    for (let index = 0; index < messages.length; index++) {
+      console.info('seiMessageReceived messages payloadType ' + messages[index].payloadType + ' payload size ' + messages[index].payload.byteLength);
 
       let textDecoder = util.TextDecoder.create("utf-8",{ignoreBOM: true});
-      let ab = messages[key]?.payload?.slice(16, messages[key].payload.byteLength);
+      let ab = messages[index]?.payload?.slice(16, messages[index].payload.byteLength);
       let result: Uint8Array = new Uint8Array(ab);
       let retStr: string = textDecoder.decodeToString(result);
       console.info('seiMessageReceived messages payload ' + retStr);
