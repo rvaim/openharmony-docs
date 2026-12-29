@@ -51,7 +51,7 @@ The APIs used for conversion between latitude and longitude coordinates and geoc
 
 3. Check whether the geocoding and reverse geocoding services are available.
 
-   - Call **isGeocoderAvailable** to check whether the geocoding and reverse geocoding services are available. If yes, proceed to step 4. If the services are unavailable, the device does not have the geocoding and reverse geocoding capabilities. Do not use the related APIs.
+   - Call **isGeocoderAvailable** to check whether the geocoding and reverse geocoding services are available. If yes, proceed to step 3. If the services are unavailable, the device does not have the geocoding and reverse geocoding capabilities. Do not use the related APIs.
 
      <!-- @[geocode_is_available](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/LocationKit/entry/src/main/ets/location/pages/GeocodePage.ets) -->
 
