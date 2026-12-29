@@ -145,7 +145,7 @@ hdc shell hilog -L &lt;D/I/W/E/F&gt;
 
 **解决方案**
 
-Native抛异常，如果需要查看backtrace，需要运行一下命令。
+Native抛异常，如果需要查看backtrace，需要运行以下命令。
 
 打开异常栈：
 
