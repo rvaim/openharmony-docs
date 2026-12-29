@@ -1,7 +1,7 @@
 ---
 kits: ["AVSession Kit / 音视频播控服务"]
-description: "<!--RP3--><!--RP3End-->"
-keywords: [<!--RP4--><!--RP4End-->]
+description: "介绍应用接入AVSession的具体场景，涵盖会话类型选择、后台任务创建、元数据与播放状态设置、控制命令处理、蓝牙按键适配<!--RP3--><!--RP3End-->等步骤，帮助应用接入播控中心的快捷播放能力"
+keywords: [接入AVSession, 媒体会话类型, 后台任务, 元数据设置, 歌词设置, 播放状态设置, 控制命令处理, 进度条控制, 蓝牙按键控制播放, 媒体资源金标 <!--RP4--><!--RP4End-->]
 doctype: guide
 status: active
 ---

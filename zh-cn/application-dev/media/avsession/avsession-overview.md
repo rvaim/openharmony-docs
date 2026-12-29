@@ -1,7 +1,7 @@
 ---
 kits: ["AVSession Kit / 音视频播控服务"]
-description: "<!--RP3--><!--RP3End-->"
-keywords: [<!--RP4--><!--RP4End-->]
+description: "介绍AVSession Kit（音视频播控服务）的能力范围、亮点特征与基础概念，说明本地和分布式媒体会话的交互过程、后台播放约束<!--RP3--><!--RP3End-->。"
+keywords: [AVSession Kit, AVSession, AVSessionController, AVSessionManager, 本地媒体会话， 媒体会话提供方, 媒体会话控制方, 媒体会话交互过程, 分布式媒体会话, <!--RP4--><!--RP4End-->]
 doctype: guide
 status: active
 ---
