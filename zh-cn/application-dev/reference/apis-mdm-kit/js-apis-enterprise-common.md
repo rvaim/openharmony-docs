@@ -56,7 +56,7 @@ import { common } from '@kit.MDMKit';
 
 应用安装结果。
 
-该对象目前在[EnterpriseAdminExtensionAbility.onMarketAppInstallResult()](./js-apis-EnterpriseAdminExtensionAbility.md#onmarketappinstallresult22)作为回调入参使用。
+该对象目前在以下回调中作为入参使用：[EnterpriseAdminExtensionAbility.onMarketAppInstallResult()](./js-apis-EnterpriseAdminExtensionAbility.md#onmarketappinstallresult22)、[EnterpriseAdminExtensionAbility.onInhouseAppInstallResult()](./js-apis-EnterpriseAdminExtensionAbility.md#oninhouseappinstallresult)、[EnterpriseAdminExtensionAbility.onVirtualAppInstallResult()](./js-apis-EnterpriseAdminExtensionAbility.md#onvirtualappinstallresult)。
 
 **系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
 

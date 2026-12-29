@@ -1380,3 +1380,40 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
 }
 ```
 
+### onVirtualAppInstallResult
+
+onVirtualAppInstallResult(bundleName: string, accountId: number, result: common.InstallationResult): void
+
+当调用[virtualManager.installVirtualApp()](./js-apis-enterprise-virtualManager.md#virtualmanagerinstallvirtualapp)接口安装应用时，触发该回调函数。系统侧处理完安装任务后，通过本回调上报应用的安装结果，适用于企业需要感知虚拟服务上应用安装状态并执行后续业务处理的场景。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名     | 类型                                                                     | 必填 | 说明                                                         |
+| ---------- | ------------------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
+| bundleName | string                                                                   | 是   | 虚拟服务上本次安装成功的应用包名。                             |
+| accountId  | number                                                                   | 是   | 本次安装结果回调携带的用户账号ID，即应用安装的目标用户。取值范围：大于等于0。 |
+| result     | [common.InstallationResult](./js-apis-enterprise-common.md#installationresult) | 是   | 应用的安装结果。该对象中[common.InstallationResult.result](./js-apis-enterprise-common.md#installationresult)字段为应用安装结果码（[common.Result](./js-apis-enterprise-common.md#result)枚举），[common.Result.SUCCESS](./js-apis-enterprise-common.md#result)表示安装成功，[common.Result.FAIL](./js-apis-enterprise-common.md#result)表示安装失败；[common.InstallationResult.message](./js-apis-enterprise-common.md#installationresult)字段为安装结果消息。 |
+
+**示例：**
+
+```ts
+import { EnterpriseAdminExtensionAbility, common } from '@kit.MDMKit';
+
+export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbility {
+  onVirtualAppInstallResult(bundleName: string, accountId: number, result: common.InstallationResult): void {
+    console.info(`Succeeded in calling onVirtualAppInstallResult callback, bundleName:${bundleName}, accountId:${accountId}, result:${JSON.stringify(result)}`);
+    if (result.result === common.Result.SUCCESS) {
+      console.info(`App ${bundleName} installed successfully on the virtual service for account ${accountId}.`);
+    } else {
+      console.error(`Failed to install the app on the virtual service. Message: ${result.message}`);
+    }
+  }
+}
+```
+
