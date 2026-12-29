@@ -6180,10 +6180,45 @@ bindController(node: FrameNode, controller: Scroller, nodeType: 'Scroll'): void
 
 **示例：**
 
-<!--code_no_check-->
-
 ```ts
-typeNode.bindController(node, scroller, 'Scroll');
+import { NodeController, FrameNode, typeNode } from '@kit.ArkUI';
+
+// 继承NodeController实现自定义Scroll控制器
+class MyScrollController extends NodeController {
+  makeNode(uiContext: UIContext): FrameNode | null {
+    let root = new FrameNode(uiContext);
+    // 创建滚动控制器和Scroll节点
+    let scroller: Scroller = new Scroller();
+    let node = typeNode.createNode(uiContext, 'Scroll');
+    node.initialize().size({ width: '100%', height: '50%' });
+    // Scroll有且仅有一个子组件，这里添加Column及其Text子节点
+    let column = typeNode.createNode(uiContext, 'Column');
+    for (let i = 0; i < 20; i++) {
+      let text = typeNode.createNode(uiContext, 'Text');
+      text.initialize('ScrollItem' + i).width('100%').height(50).textAlign(TextAlign.Center);
+      column.appendChild(text);
+    }
+    node.appendChild(column);
+    // 将滚动控制器绑定到Scroll节点
+    typeNode.bindController(node, scroller, 'Scroll');
+    root.appendChild(node);
+    return root;
+  }
+}
+
+@Entry
+@Component
+struct FrameNodeTypeTest {
+  private myScrollController: MyScrollController = new MyScrollController();
+
+  build() {
+    Column({ space: 5 }) {
+      Text('ScrollSample')
+      NodeContainer(this.myScrollController);
+
+    }.width('100%')
+  }
+}
 ```
 
 ### RelativeContainer<sup>12+</sup>
@@ -6927,6 +6962,8 @@ class MyListController extends NodeController {
     // 在list下创建ListItemGroup节点
     let listItemGroupNode = typeNode.createNode(uiContext, 'ListItemGroup');
     listItemGroupNode.initialize({ space: 3 });
+    // 获取ListItemGroup属性并设置
+    typeNode.getAttribute(listItemGroupNode, 'ListItemGroup')?.backgroundColor(Color.Gray);
     listNode.appendChild(listItemGroupNode);
 
     // 在ListItemGroup中放入ListItem节点
@@ -7055,10 +7092,45 @@ bindController(node: FrameNode, controller: Scroller, nodeType: 'List'): void
 
 **示例：**
 
-<!--code_no_check-->
-
 ```ts
-typeNode.bindController(node, scroller, 'List');
+import { NodeController, FrameNode, typeNode } from '@kit.ArkUI';
+
+// 继承NodeController实现自定义List控制器
+class MyListBindController extends NodeController {
+  makeNode(uiContext: UIContext): FrameNode | null {
+    let root = new FrameNode(uiContext);
+    // 创建滚动控制器和List节点
+    let scroller: Scroller = new Scroller();
+    let node = typeNode.createNode(uiContext, 'List');
+    node.initialize().size({ width: '100%', height: '50%' });
+    // 添加ListItem子节点
+    for (let i = 0; i < 20; i++) {
+      let listItem = typeNode.createNode(uiContext, 'ListItem');
+      let text = typeNode.createNode(uiContext, 'Text');
+      text.initialize('ListItem' + i).width('100%').height(50).textAlign(TextAlign.Center);
+      listItem.appendChild(text);
+      node.appendChild(listItem);
+    }
+    // 将滚动控制器绑定到List节点
+    typeNode.bindController(node, scroller, 'List');
+    root.appendChild(node);
+    return root;
+  }
+}
+
+@Entry
+@Component
+struct FrameNodeTypeTest {
+  private myListBindController: MyListBindController = new MyListBindController();
+
+  build() {
+    Column({ space: 5 }) {
+      Text('ListSample')
+      NodeContainer(this.myListBindController);
+
+    }.width('100%')
+  }
+}
 ```
 
 ### ListItem<sup>12+</sup>
@@ -7561,11 +7633,7 @@ getAttribute(node: FrameNode, nodeType: 'ListItemGroup'): ListItemGroupAttribute
 
 **示例：**
 
-<!--code_no_check-->
-
-```ts
-typeNode.getAttribute(node, 'ListItemGroup');
-```
+参考[createNode('List')](#createnodelist12)示例。
 
 ### WaterFlow<sup>12+</sup>
 
@@ -7760,10 +7828,45 @@ bindController(node: FrameNode, controller: Scroller, nodeType: 'WaterFlow'): vo
 
 **示例：** 
 
-<!--code_no_check-->
-
 ```ts
-typeNode.bindController(node, scroller, 'WaterFlow');
+import { NodeController, FrameNode, typeNode } from '@kit.ArkUI';
+
+// 继承NodeController实现自定义WaterFlow控制器
+class MyWaterFlowBindController extends NodeController {
+  makeNode(uiContext: UIContext): FrameNode | null {
+    let root = new FrameNode(uiContext);
+    // 创建滚动控制器和WaterFlow节点
+    let scroller: Scroller = new Scroller();
+    let node = typeNode.createNode(uiContext, 'WaterFlow');
+    node.initialize().size({ width: '100%', height: '50%' }).columnsTemplate('1fr 1fr');
+    // 添加FlowItem子节点
+    for (let i = 0; i < 20; i++) {
+      let flowItem = typeNode.createNode(uiContext, 'FlowItem');
+      let text = typeNode.createNode(uiContext, 'Text');
+      text.initialize('FlowItem' + i).width('50%').height(100).textAlign(TextAlign.Center);
+      flowItem.appendChild(text);
+      node.appendChild(flowItem);
+    }
+    // 将滚动控制器绑定到WaterFlow节点
+    typeNode.bindController(node, scroller, 'WaterFlow');
+    root.appendChild(node);
+    return root;
+  }
+}
+
+@Entry
+@Component
+struct FrameNodeTypeTest {
+  private myWaterFlowBindController: MyWaterFlowBindController = new MyWaterFlowBindController();
+
+  build() {
+    Column({ space: 5 }) {
+      Text('WaterFlowSample')
+      NodeContainer(this.myWaterFlowBindController);
+
+    }.width('100%')
+  }
+}
 ```
 
 ### FlowItem<sup>12+</sup>
@@ -8375,10 +8478,45 @@ bindController(node: FrameNode, controller: Scroller, nodeType: 'Grid'): void
 
 **示例：** 
 
-<!--code_no_check-->
-
 ```ts
-typeNode.bindController(node, scroller, 'Grid');
+import { NodeController, FrameNode, typeNode } from '@kit.ArkUI';
+
+// 继承NodeController实现自定义Grid控制器
+class MyGridBindController extends NodeController {
+  makeNode(uiContext: UIContext): FrameNode | null {
+    let root = new FrameNode(uiContext);
+    // 创建滚动控制器和Grid节点
+    let scroller: Scroller = new Scroller();
+    let node = typeNode.createNode(uiContext, 'Grid');
+    node.initialize().size({ width: '100%', height: '50%' }).columnsTemplate('1fr 1fr 1fr');
+    // 添加GridItem子节点
+    for (let i = 0; i < 20; i++) {
+      let gridItem = typeNode.createNode(uiContext, 'GridItem');
+      let text = typeNode.createNode(uiContext, 'Text');
+      text.initialize('GridItem' + i).width('100%').height(50).textAlign(TextAlign.Center);
+      gridItem.appendChild(text);
+      node.appendChild(gridItem);
+    }
+    // 将滚动控制器绑定到Grid节点
+    typeNode.bindController(node, scroller, 'Grid');
+    root.appendChild(node);
+    return root;
+  }
+}
+
+@Entry
+@Component
+struct FrameNodeTypeTest {
+  private myGridBindController: MyGridBindController = new MyGridBindController();
+
+  build() {
+    Column({ space: 5 }) {
+      Text('GridSample')
+      NodeContainer(this.myGridBindController);
+
+    }.width('100%')
+  }
+}
 ```
 
 ### GridItem<sup>14+</sup>
