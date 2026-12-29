@@ -82,8 +82,8 @@ PDF预览页面会根据用户操作使用`window.localStorage`记录侧导航�
 - 预览加载应用沙箱内PDF文档需要开启文件系统的[fileAccess](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#fileaccess)权限。
 
   <!-- @[web_module_pdf_sandbox](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ProcessWebPageCont/entry/src/main/ets/pages/PreviewPDF.ets) -->
-
-  ```ts
+  
+  ``` TypeScript
   Web({ 
     src: this.getUIContext().getHostContext()!.filesDir + '/test.pdf',
     controller: this.controller 
