@@ -518,7 +518,7 @@ getRow(): ValuesBucket
 
 **错误码：**
 
-以下错误码的详细介绍请参见[数据共享错误码](errorcode-datashare.md)和[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[数据共享结果集错误码](errorcode-data-DataShareResultSet.md)和[通用错误码](../errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
@@ -566,11 +566,11 @@ getRows(maxCount: number, position?: number): Promise&lt;ValuesBucket[]&gt;
 
 | 类型 | 说明 |
 | -------- | -------- |
-| Promise&lt;[ValuesBucket](js-apis-data-valuesBucket.md#valuesbucket)[]&gt; | Promise对象，返回获取指定行的所有列数据。 |
+| Promise&lt;[ValuesBucket](js-apis-data-valuesBucket.md#valuesbucket)[]&gt; | Promise对象，返回指定行的所有列数据。 |
 
 **错误码：**
 
-以下错误码的详细介绍请参见[数据共享错误码](errorcode-datashare.md)和[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[数据共享结果集错误码](errorcode-data-DataShareResultSet.md)和[通用错误码](../errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |

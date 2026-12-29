@@ -140,6 +140,7 @@
 - 错误码<!--arkdata-arkts-errcode-->
   - [关系型数据库错误码](errorcode-data-rdb.md)
   - [数据共享错误码](errorcode-datashare.md)
+  - [数据共享结果集错误码](errorcode-data-DataShareResultSet.md)
   - [分布式数据对象错误码](errorcode-distributed-dataObject.md)
   - [分布式键值数据库错误码](errorcode-distributedKVStore.md)
   - [用户首选项错误码](errorcode-preferences.md)
