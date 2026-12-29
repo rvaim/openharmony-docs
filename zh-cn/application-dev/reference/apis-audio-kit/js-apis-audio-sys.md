@@ -7128,6 +7128,17 @@ audioSpatializationManager.downloadAudioEffectFile(file.fd, fileIo.statSync(file
 }).finally(() => {
   fileIo.closeSync(file);
 });
+
+let filePath1: string = '/data/storage/el2/base/haps/entry/files/customization_hrtf.xml';
+let file1 = fileIo.openSync(filePath1, fileIo.OpenMode.READ_ONLY);
+
+audioSpatializationManager.downloadAudioEffectFile(file1.fd, fileIo.statSync(filePath1).size, audio.AudioEffectFileType.CUSTOMIZATION_XML_FILE).then(() => {
+  console.info(`downloadAudioEffectFile success`);
+}).catch((err: BusinessError) => {
+  console.error(`Result ERROR: ${err}`);
+}).finally(() => {
+  fileIo.closeSync(file1);
+});
 ```
 
 ## AudioPersonalizedSpatialEnabledChangeForAnyDevice<sup>26+</sup>
