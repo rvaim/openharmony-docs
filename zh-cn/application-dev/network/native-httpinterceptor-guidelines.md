@@ -1,3 +1,11 @@
+---
+kits: ["Network Kit / 网络服务"]
+description: "介绍如何在C/C++中添加和管理HTTP全局拦截器（含只读与可修改两类），可对HTTP流量进行日志监控或修改请求头、响应头与响应体。"
+keywords: [HTTP拦截器, 全局拦截器, 只读拦截器, 可修改拦截器, C/C++, Native开发]
+doctype: guide
+status: active
+---
+
 # 使用HTTP全局拦截器 (C/C++)
 <!--Kit: Network Kit-->
 <!--Subsystem: Communication-->

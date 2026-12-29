@@ -1,3 +1,11 @@
+---
+kits: ["Network Kit / 网络服务"]
+description: "介绍如何使用网络连接管理能力，涵盖网络状态订阅、默认网络变化监控与重连、网络能力与连接信息查询、连通性判断与DNS解析。"
+keywords: [连接管理, 网络状态订阅, 默认网络, 网络能力, 连接信息, DNS解析]
+doctype: guide
+status: active
+---
+
 # 管理网络连接
 <!--Kit: Network Kit-->
 <!--Subsystem: Communication-->

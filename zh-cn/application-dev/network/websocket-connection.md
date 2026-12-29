@@ -1,3 +1,11 @@
+---
+kits: ["Network Kit / 网络服务"]
+description: "介绍如何使用WebSocket模块提供的客户端与服务端能力建立双向连接，涵盖连接创建与关闭、心跳检测与订阅消息收发。"
+keywords: [WebSocket, 双向连接, 全双工通信, 客户端, 服务端, 心跳检测, 消息订阅]
+doctype: guide
+status: active
+---
+
 # 使用WebSocket访问网络
 <!--Kit: Network Kit-->
 <!--Subsystem: Communication-->

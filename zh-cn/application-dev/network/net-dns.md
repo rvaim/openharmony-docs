@@ -1,3 +1,11 @@
+---
+kits: ["Network Kit / 网络服务"]
+description: "介绍如何使用DNS解析能力将域名转换为IP地址，涵盖基础域名解析、指定IP类型的解析以及中文域名的ASCII与Unicode编码转换。"
+keywords: [DNS, 域名解析, 中文域名, getDnsAscii, getDnsUnicode]
+doctype: guide
+status: active
+---
+
 # 使用DNS解析域名
 <!--Kit: Network Kit-->
 <!--Subsystem: Communication-->
