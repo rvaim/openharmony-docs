@@ -115,7 +115,7 @@ getColumnIndex(columnName: string): number
 **示例：**
 
 ```ts
-async function getColumnIndexExample(store : relationalStore.RdbStore) {
+async function getColumnIndexExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     resultSet = await store.querySqlWithoutRowCount('select * from EMPLOYEE where name = ?', ["Rose"]);
@@ -173,7 +173,7 @@ getColumnName(columnIndex: number): string
 **示例：**
 
 ```ts
-async function getColumnNameExample(store : relationalStore.RdbStore) {
+async function getColumnNameExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     resultSet = await store.querySqlWithoutRowCount('select * from EMPLOYEE where name = ?', ["Rose"]);
@@ -232,7 +232,7 @@ getColumnType(columnIdentifier: number | string): Promise\<ColumnType>
 **示例：**
 
 ```ts
-async function getColumnTypeExample(store : relationalStore.RdbStore) {
+async function getColumnTypeExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     resultSet = await store.querySqlWithoutRowCount('select * from EMPLOYEE where name = ?', ["Rose"]);
@@ -299,7 +299,7 @@ getColumnTypeSync(columnIdentifier: number | string): ColumnType
 **示例：**
 
 ```ts
-async function getColumnTypeSyncExample(store : relationalStore.RdbStore) {
+async function getColumnTypeSyncExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     resultSet = await store.querySqlWithoutRowCount('select * from EMPLOYEE where name = ?', ["Rose"]);
@@ -360,7 +360,7 @@ goToNextRow(): boolean
 **示例：**
 
 ```ts
-async function goToNextRowExample(store : relationalStore.RdbStore) {
+async function goToNextRowExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     resultSet = await store.querySqlWithoutRowCount('select * from EMPLOYEE where name = ?', ["Rose"]);
@@ -411,7 +411,7 @@ getValue(columnIndex: number): ValueType
 **示例：**
 
 ```ts
-async function getValueExample(store : relationalStore.RdbStore) {
+async function getValueExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     resultSet = await store.querySqlWithoutRowCount('select * from EMPLOYEE where name = ?', ["Rose"]);
@@ -465,7 +465,7 @@ getBlob(columnIndex: number): Uint8Array
 **示例：**
 
 ```ts
-async function getBlobExample(store : relationalStore.RdbStore) {
+async function getBlobExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     resultSet = await store.querySqlWithoutRowCount('select * from EMPLOYEE where name = ?', ["Rose"]);
@@ -520,7 +520,7 @@ getString(columnIndex: number): string
 **示例：**
 
 ```ts
-async function getStringExample(store : relationalStore.RdbStore) {
+async function getStringExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     resultSet = await store.querySqlWithoutRowCount('select * from EMPLOYEE where name = ?', ["Rose"]);
@@ -576,7 +576,7 @@ getLong(columnIndex: number): number
 **示例：**
 
 ```ts
-async function getLongExample(store : relationalStore.RdbStore) {
+async function getLongExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     resultSet = await store.querySqlWithoutRowCount('select * from EMPLOYEE where name = ?', ["Rose"]);
@@ -630,7 +630,7 @@ getDouble(columnIndex: number): number
 **示例：**
 
 ```ts
-async function getDoubleExample(store : relationalStore.RdbStore) {
+async function getDoubleExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     resultSet = await store.querySqlWithoutRowCount('select * from EMPLOYEE where name = ?', ["Rose"]);
@@ -683,7 +683,7 @@ getAsset(columnIndex: number): Asset
 **示例：**
 
 ```ts
-async function getAssetExample(store : relationalStore.RdbStore) {
+async function getAssetExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     resultSet = await store.querySqlWithoutRowCount('select * from EMPLOYEE where name = ?', ["Rose"]);
@@ -736,7 +736,7 @@ getAssets(columnIndex: number): Assets
 **示例：**
 
 ```ts
-async function getAssetsExample(store : relationalStore.RdbStore) {
+async function getAssetsExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     resultSet = await store.querySqlWithoutRowCount('select * from EMPLOYEE where name = ?', ["Rose"]);
@@ -786,7 +786,7 @@ getRow(): ValuesBucket
 **示例：**
 
 ```ts
-async function getRowExample(store : relationalStore.RdbStore) {
+async function getRowExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     resultSet = await store.querySqlWithoutRowCount('select * from EMPLOYEE where name = ?', ["Rose"]);
@@ -837,7 +837,7 @@ getCurrentRowData(): RowData
 **示例：**
 
 ```ts
-async function getCurrentRowDataExample(store : relationalStore.RdbStore) {
+async function getCurrentRowDataExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     // 联表查询EMPLOYEE1和EMPLOYEE2，并获取当前行包含重名列名的值。store为获取到的RdbStore实例。
@@ -897,7 +897,7 @@ getRows(maxCount: number, position?: number): Promise<Array\<ValuesBucket>>
 **示例：**
 
 ```ts
-async function getRowsExample(store : relationalStore.RdbStore) {
+async function getRowsExample(store: relationalStore.RdbStore) {
   // 以查到100条数据为例
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
@@ -977,7 +977,7 @@ getRowsData(maxCount: number, position?: number): Promise\<RowsData>
 **示例：**
 
 ```ts
-async function getRowsDataExample(store : relationalStore.RdbStore) {
+async function getRowsDataExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     // 联表查询EMPLOYEE1和EMPLOYEE2，并获取多行包含重名列名的值。store为获取到的RdbStore实例。
@@ -1065,7 +1065,7 @@ isColumnNull(columnIndex: number): boolean
 **示例：**
 
 ```ts
-async function isColumnNullExample(store : relationalStore.RdbStore) {
+async function isColumnNullExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     resultSet = await store.querySqlWithoutRowCount('select * from EMPLOYEE where name = ?', ["Rose"]);
@@ -1093,7 +1093,7 @@ close(): void
 **示例：**
 
 ```ts
-async function closeExample(store : relationalStore.RdbStore) {
+async function closeExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     resultSet = await store.querySqlWithoutRowCount('select * from EMPLOYEE where name = ?', ["Rose"]);

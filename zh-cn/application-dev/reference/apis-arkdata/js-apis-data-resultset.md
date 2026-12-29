@@ -68,7 +68,7 @@ getColumnIndex(columnName: string): number
 
   | 类型 | 说明 |
   | -------- | -------- |
-  | number | 返回指定列的索引，若指定的列名不存在则返回 -1。 |
+  | number | 返回指定列的索引，若指定的列名不存在则返回-1。 |
 
 **示例：**
 

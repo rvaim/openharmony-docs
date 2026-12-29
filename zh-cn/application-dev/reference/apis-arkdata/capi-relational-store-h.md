@@ -741,7 +741,7 @@ int OH_Rdb_IsTokenizerSupported(Rdb_Tokenizer tokenizer, bool *isSupported)
 | 参数项 | 描述 |
 | -- | -- |
 | [Rdb_Tokenizer](#rdb_tokenizer) tokenizer | 要校验是否支持的分词器。 |
-| bool *isSupported | 校验结果的指针，作为输出参数使用。true表示当前平台支持当前校验的分词器，false表示当前平台不支持当前校验的分词器。 |
+| bool *isSupported | 校验结果的指针，作为出参使用。true表示当前平台支持当前校验的分词器，false表示当前平台不支持当前校验的分词器。 |
 
 **返回：**
 
