@@ -152,7 +152,7 @@ Capability not supported. Possible causes: 1. The hardware does not support the 
 
 **错误描述**
 
-功能不支持。可能原因：硬件不支持，芯片不支持，依赖的业务特性不支持。
+功能不支持。
 
 **可能原因**
 
