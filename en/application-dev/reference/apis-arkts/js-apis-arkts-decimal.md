@@ -112,7 +112,7 @@ Decimal with any precision.
 
 | Name| Type    | Read-Only| Optional| Description                                     |
 | ---- | -------- | ---- | ---- | ----------------------------------------- |
-| d    | number[] | Yes  | No  | Digits in the integer part and factional part of a decimal.|
+| d    | number[] | Yes  | No  | Digits in the integer part and fractional part of a decimal.|
 | e    | number   | Yes  | No  | Exponent in a decimal.|
 | s    | number   | Yes  | No  | Sign in a decimal. **0**: positive; **1**: negative.|
 

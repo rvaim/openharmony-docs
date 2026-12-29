@@ -300,7 +300,7 @@ struct OffscreenSnapshotExample {
               let info = this.getUIContext().getComponentUtils().getRectangleById("builder")
               console.info(info.size.width + ' ' + info.size.height + ' ' + info.localOffset.x + ' ' +
               info.localOffset.y + ' ' + info.windowOffset.x + ' ' + info.windowOffset.y)
-            }, 320, true, { scale: 2, waitUntilRenderFinished: true })
+            }, 300, true, { scale: 2, waitUntilRenderFinished: true })
         })
       Image(this.pixmap)
         .margin(10)

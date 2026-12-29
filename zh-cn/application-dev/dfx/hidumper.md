@@ -1998,4 +1998,4 @@ hidumper --mem命令与HiDebug接口内存获取功能详细对比参考下表�
 
 **可能原因&amp;解决方法**
 
-hidumper --mem-jsheap [pid] --leakobj 命令依赖[JsLeakWatcher](../reference/apis-performance-analysis-kit/js-apis-jsleakwatcher.md)。应用需通过JsLeakWatcher接口开启泄漏检测功能。具体步骤参考：[查询虚拟机堆内存](#查询虚拟机堆内存)。
+hidumper --mem-jsheap [pid] --leakobj 命令依赖[jsLeakWatcher](../reference/apis-performance-analysis-kit/js-apis-jsleakwatcher.md)。应用需通过jsLeakWatcher接口开启泄漏检测功能。具体步骤参考：[查询虚拟机堆内存](#查询虚拟机堆内存)。

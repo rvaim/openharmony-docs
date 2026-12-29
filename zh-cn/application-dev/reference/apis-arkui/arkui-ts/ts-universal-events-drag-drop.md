@@ -1279,7 +1279,6 @@ struct ImageExample {
   build() {
     Column() {
       Text('Image拖拽')
-        .fontSize('30dp')
       Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Center, justifyContent: FlexAlign.SpaceAround }) {
         // $r('app.media.startIcon')需要替换为开发者所需的图像资源文件
         Image($r('app.media.startIcon'))
@@ -1313,7 +1312,6 @@ struct ImageExample {
       Row() {
         Column() {
           Text('可释放区域')
-            .fontSize('15dp')
             .height('10%')
           List() {
             ForEach(this.blockArr, (item: string, index) => {
@@ -1742,7 +1740,6 @@ struct VideoExample {
   build() {
     Column() {
       Text('video拖拽')
-        .fontSize('30dp')
       Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Center, justifyContent: FlexAlign.SpaceAround }) {
         // $rawfile('test1.mp4')需要替换为开发者所需的资源文件
         Video({ src: $rawfile('test1.mp4'), controller: new VideoController() })
@@ -1802,7 +1799,6 @@ struct VideoExample {
       Row() {
         Column() {
           Text('可释放区域')
-            .fontSize('15dp')
             .height('10%')
           List() {
             ForEach(this.blockArr, (item: string, index) => {

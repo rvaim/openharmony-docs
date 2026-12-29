@@ -7,7 +7,7 @@
 <!--Adviser: @HelloCrease-->
 <!-- md-trans-meta sourceCommit=850c7d4f71d6bc50d82f299a21bb9cea3a266f3d translatedAt=2026-09-03T12:24:08.759Z pushedAt=2026-09-05T10:47:30.910Z -->
 
-The module providers APIs for launcher applications (applications with icons on the home screen) to obtain the [launcher ability information](js-apis-bundleManager-launcherAbilityInfo.md).
+The module provides APIs for launcher applications (applications with icons on the home screen) to obtain the [launcher ability information](js-apis-bundleManager-launcherAbilityInfo.md).
 
 > **NOTE**
 >

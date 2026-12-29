@@ -46,7 +46,7 @@ Defines the functions related to regions, including region creation, boundary se
 | [OH_Drawing_ErrorCode OH_Drawing_RegionGetBounds(const OH_Drawing_Region* region, OH_Drawing_Rect* rect)](#oh_drawing_regiongetbounds) | Obtains the smallest bounding rectangle that contains the region.|
 | [OH_Drawing_ErrorCode OH_Drawing_RegionIsComplex(const OH_Drawing_Region* region, bool* isComplex)](#oh_drawing_regioniscomplex) | Checks whether the region contains two or more rectangles.|
 | [OH_Drawing_ErrorCode OH_Drawing_RegionIsEmpty(const OH_Drawing_Region* region, bool* isEmpty)](#oh_drawing_regionisempty) | Checks whether the region is empty.|
-| [OH_Drawing_ErrorCode OH_Drawing_RegionIsRect(const OH_Drawing_Region* region, bool* isRect)](#oh_drawing_regionisrect) | Checks whether the region the same as a rectangle.|
+| [OH_Drawing_ErrorCode OH_Drawing_RegionIsRect(const OH_Drawing_Region* region, bool* isRect)](#oh_drawing_regionisrect) | Checks whether the region is the same as a rectangle.|
 | [OH_Drawing_ErrorCode OH_Drawing_RegionQuickContains(const OH_Drawing_Region* region, int32_t left, int32_t top, int32_t right, int32_t bottom, bool* isContained)](#oh_drawing_regionquickcontains) | Checks whether the region is the same as a single rectangle and contains the specified rectangle.|
 | [OH_Drawing_ErrorCode OH_Drawing_RegionQuickReject(const OH_Drawing_Region* region, int32_t left, int32_t top, int32_t right, int32_t bottom, bool* isReject)](#oh_drawing_regionquickreject) | Checks whether the region is empty or does not intersect the specified rectangle.|
 | [OH_Drawing_ErrorCode OH_Drawing_RegionTranslate(OH_Drawing_Region* region, int32_t dx, int32_t dy)](#oh_drawing_regiontranslate) | Translates the region by a specified distance on the X and Y axes. If the region is empty, no operation is performed.|
@@ -385,7 +385,7 @@ OH_Drawing_ErrorCode OH_Drawing_RegionIsRect(const OH_Drawing_Region* region, bo
 
 **Description**
 
-Checks whether the region the same as a rectangle.
+Checks whether the region is the same as a rectangle.
 
 **Since**: 23
 
@@ -394,7 +394,7 @@ Checks whether the region the same as a rectangle.
 | Name| Description|
 | -- | -- |
 | const [OH_Drawing_Region](capi-drawing-oh-drawing-region.md)* region | Pointer to the region object OH_Drawing_Region. |
-| bool* isRect | Whether the region the same as a rectangle. It is used as an output parameter. **true** means yes; **false** otherwise.|
+| bool* isRect | Whether the region is the same as a rectangle. It is used as an output parameter. **true** means yes; **false** otherwise.|
 
 **Returns**
 
