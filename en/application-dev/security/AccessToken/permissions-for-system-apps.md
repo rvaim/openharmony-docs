@@ -10179,6 +10179,20 @@ Allows an in-vehicle application to obtain occupant status, including seat occup
 **Supported devices**: cars
  
 **Valid since**: 26.0.1
+
+## ohos.permission.vehicle.ACCESS_PIXEL_SERVICE
+
+Allows an application to use the smart pixel light module capability.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Since**: 26.0.1
  
 ## ohos.permission.vehicle.MMA_CARSTATUS
  
