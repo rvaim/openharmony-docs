@@ -259,6 +259,8 @@ Allows an application to listen for input events.
 
 **Authorization mode**: system_grant
 
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
 **Since**: 7
 
 **Changelog**: The permission level is system_core in API versions 7 to 11, and is changed to system_basic since API version 12.
