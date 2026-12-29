@@ -255,149 +255,84 @@ createDragAction(customArray: Array&lt;CustomBuilder \| DragItemInfo&gt;, dragIn
 
 **示例：**
 
-1. 在EntryAbility.ets中获取UI上下文并保存至LocalStorage中。
+通过this.getUIContext()获取UIContext，再获取DragController对象创建并启动多对象拖拽。
 
-   ```ts
-   import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
-   import { hilog } from '@kit.PerformanceAnalysisKit';
-   import { window, UIContext } from '@kit.ArkUI';
+```ts
+import { dragController, UIContext } from '@kit.ArkUI';
+import { image } from '@kit.ImageKit';
+import { unifiedDataChannel } from '@kit.ArkData';
 
-   let uiContext: UIContext;
-   let localStorage: LocalStorage = new LocalStorage('uiContext');
+@Entry()
+@Component
+struct DragControllerPage {
+  private dragAction: dragController.DragAction | null = null;
+  customBuilders: Array<CustomBuilder | DragItemInfo> = new Array<CustomBuilder | DragItemInfo>();
 
-   export default class EntryAbility extends UIAbility {
-     storage: LocalStorage = localStorage;
+  @Builder
+  DraggingBuilder() {
+    Column() {
+      Text('DraggingBuilder')
+    }
+    .width(100)
+    .height(100)
+    .backgroundColor(Color.Blue)
+  }
 
-     onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
-       hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onCreate');
-     }
-
-     onDestroy(): void {
-       hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onDestroy');
-     }
-
-     onWindowStageCreate(windowStage: window.WindowStage): void {
-       // Main window is created, set main page for this ability
-       hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onWindowStageCreate');
-
-       windowStage.loadContent('pages/Index', this.storage, (err, data) => {
-         if (err.code) {
-           hilog.error(0x0000, 'testTag', 'Failed to load the content. Cause: %{public}s', JSON.stringify(err) ?? '');
-           return;
-         }
-         hilog.info(0x0000, 'testTag', 'Succeeded in loading the content. Data: %{public}s', JSON.stringify(data) ?? '');
-         windowStage.getMainWindow((err, data) => {
-           if (err.code) {
-             console.error(`Failed to obtain the main window. Cause:${err.message}`);
-             return;
-           }
-           let windowClass: window.Window = data;
-           uiContext = windowClass.getUIContext();
-           this.storage.setOrCreate<UIContext>('uiContext', uiContext);
-           // 获取UIContext实例
-         });
-       });
-     }
-
-     onWindowStageDestroy(): void {
-       // Main window is destroyed, release UI related resources
-       hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onWindowStageDestroy');
-     }
-
-     onForeground(): void {
-       // Ability has brought to foreground
-       hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onForeground');
-     }
-
-     onBackground(): void {
-       // Ability has back to background
-       hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onBackground');
-     }
-   }
-   ```
-
-2. 调用this.getUIContext().getSharedLocalStorage()获取共享LocalStorage，再获取DragController对象以执行后续拖拽操作。
-   ```ts
-   import { dragController, UIContext } from '@kit.ArkUI';
-   import { image } from '@kit.ImageKit';
-   import { unifiedDataChannel } from '@kit.ArkData';
-
-   @Entry()
-   @Component
-   struct DragControllerPage {
-     private dragAction: dragController.DragAction | null = null;
-     customBuilders: Array<CustomBuilder | DragItemInfo> = new Array<CustomBuilder | DragItemInfo>();
-     storages = this.getUIContext().getSharedLocalStorage();
-
-     @Builder
-     DraggingBuilder() {
-       Column() {
-         Text('DraggingBuilder')
-       }
-       .width(100)
-       .height(100)
-       .backgroundColor(Color.Blue)
-     }
-
-     build() {
-       Column() {
-         Button('多对象dragAction customBuilder拖拽').onTouch((event?: TouchEvent) => {
-           if (event) {
-             if (event.type == TouchType.Down) {
-               console.info('multi drag Down by listener');
-               this.customBuilders.push(() => {
-                 this.DraggingBuilder()
-               });
-               this.customBuilders.push(() => {
-                 this.DraggingBuilder()
-               });
-               this.customBuilders.push(() => {
-                 this.DraggingBuilder()
-               });
-               let text = new unifiedDataChannel.Text();
-               let unifiedData = new unifiedDataChannel.UnifiedData(text);
-               let dragInfo: dragController.DragInfo = {
-                 pointerId: 0,
-                 data: unifiedData,
-                 extraParams: ''
-               };
-               try {
-                 let uiContext: UIContext = this.storages?.get<UIContext>('uiContext') as UIContext;
-                 this.dragAction = uiContext.getDragController().createDragAction(this.customBuilders, dragInfo);
-                 if (!this.dragAction) {
-                   console.info('listener dragAction is null');
-                   return;
-                 }
-                 this.dragAction.on('statusChange', (dragAndDropInfo) => {
-                   if (dragAndDropInfo.status == dragController.DragStatus.STARTED) {
-                     console.info('drag has start');
-                   } else if (dragAndDropInfo.status == dragController.DragStatus.ENDED) {
-                     console.info('drag has end');
-                     if (!this.dragAction) {
-                       return;
-                     }
-                     // 拖拽结束后，清空拖拽背板数组并取消状态监听。
-                     this.customBuilders.splice(0, this.customBuilders.length);
-                     this.dragAction.off('statusChange');
-                   }
-                 });
-                 this.dragAction.startDrag().then(() => {
-                 }).catch((err: BusinessError) => {
-                   console.error(`Failed to start drag. Code: ${err.code}, message: ${err.message}`);
-                 });
-               } catch (err) {
-                 const error = err as BusinessError;
-                 console.error(`Failed to create dragAction. Code: ${error.code}, message: ${error.message}`);
-               }
-             }
-           }
-         }).margin({ top: 20 })
-       }
-       .width('100%')
-       .height('100%')
-     }
-   }
-   ```
+  build() {
+    Column() {
+      Button('多对象dragAction customBuilder拖拽').onTouch((event?: TouchEvent) => {
+        if (event) {
+          if (event.type == TouchType.Down) {
+            console.info('multi drag Down by listener');
+            this.customBuilders.push(() => {
+              this.DraggingBuilder()
+            });
+            this.customBuilders.push(() => {
+              this.DraggingBuilder()
+            });
+            this.customBuilders.push(() => {
+              this.DraggingBuilder()
+            });
+            let text = new unifiedDataChannel.Text();
+            let unifiedData = new unifiedDataChannel.UnifiedData(text);
+            let dragInfo: dragController.DragInfo = {
+              pointerId: 0,
+              data: unifiedData,
+              extraParams: ''
+            };
+            try {
+              const uiContext: UIContext = this.getUIContext();
+              this.dragAction = uiContext.getDragController().createDragAction(this.customBuilders, dragInfo);
+              this.dragAction.on('statusChange', (dragAndDropInfo) => {
+                if (dragAndDropInfo.status == dragController.DragStatus.STARTED) {
+                  console.info('drag has start');
+                } else if (dragAndDropInfo.status == dragController.DragStatus.ENDED) {
+                  console.info('drag has end');
+                  if (!this.dragAction) {
+                    return;
+                  }
+                  // 拖拽结束后，清空拖拽背板数组并取消状态监听。
+                  this.customBuilders.splice(0, this.customBuilders.length);
+                  this.dragAction.off('statusChange');
+                }
+              });
+              this.dragAction.startDrag().then(() => {
+              }).catch((err: BusinessError) => {
+                console.error(`Failed to start drag. Code: ${err.code}, message: ${err.message}`);
+              });
+            } catch (err) {
+              const error = err as BusinessError;
+              console.error(`Failed to create dragAction. Code: ${error.code}, message: ${error.message}`);
+            }
+          }
+        }
+      }).margin({ top: 20 })
+    }
+    .width('100%')
+    .height('100%')
+  }
+}
+```
 
 ![multi_drag](figures/multi_drag.gif)
 
