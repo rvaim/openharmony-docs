@@ -6,7 +6,7 @@
 <!--Tester: @liuli0427-->
 <!--Adviser: @Brilliantry_Rui-->
 
-在组件的一个或多个边缘放置自定义内容，并按其实际占用为主体内容留出组件级安全区域。适用于边缘工具栏、操作区或占位内容。
+在组件的一个或多个边缘放置自定义内容，并按其实际占用为主体内容留出组件级安全区域，避免边缘内容遮挡主体内容，无需开发者手动计算偏移即可自动预留空间。适用于边缘工具栏、操作区或占位内容等场景。
 
 > **说明：**
 >
@@ -24,11 +24,11 @@ safeAreaInset(options?: SafeAreaInsetOptions): T
 
 适用于边缘工具栏、操作区或占位内容。再次调用时整体替换四边配置，未提供的边不保留旧内容。未提供的边指本次options中省略对应属性的边。
 
-基本用法参见[示例1](#示例1创建底部操作区)，与滚动容器组合使用参见[示例4](#示例4在悬浮操作区下方延伸滚动内容)。多边内容的布局与重叠说明参见[SafeAreaInsetOptions](#safeareainsetoptions)。
+基本用法参见[示例1](#示例1创建底部操作区)，与滚动容器组合使用参见[示例4](#示例4悬浮操作区下方延伸滚动内容)。多边内容的布局与重叠说明参见[SafeAreaInsetOptions](#safeareainsetoptions)。
 
-内容从宿主普通padding的内边界附着；同宿主同物理边的有效安全区取已有[safeAreaPadding](ts-universal-attributes-size.md#safeareapadding14)与边缘内容占用的较大值，不将两者相加。跨祖先和系统安全区沿用既有[safeAreaPadding](ts-universal-attributes-size.md#safeareapadding14)的累计规则。
+内容从宿主普通padding的内边界附着；同宿主同物理边的有效组件级安全区域取已有[safeAreaPadding](ts-universal-attributes-size.md#safeareapadding14)与边缘内容占用的较大值，不将两者相加。跨祖先和系统安全区域沿用既有[safeAreaPadding](ts-universal-attributes-size.md#safeareapadding14)的累计规则。
 
-组件采用自适应尺寸时，top、bottom对应的有效组件级安全区域计入高度，start、end对应的有效组件级安全区域计入宽度。自适应高度的计算参见[示例5](#示例5根据主体内容和边缘操作区自适应高度)。
+组件采用自适应尺寸时，top、bottom对应的有效组件级安全区域计入高度，start、end对应的有效组件级安全区域计入宽度。需注意的是，主体内容宜采用固定尺寸，避免父子均自适应时无法确定尺寸。自适应高度的计算参见[示例5](#示例5根据主体内容和边缘操作区自适应高度)。
 
 **起始版本：** 26.1.0
 
@@ -50,7 +50,7 @@ safeAreaInset(options?: SafeAreaInsetOptions): T
 
 | 类型 | 说明 |
 | --- | --- |
-| T | 当前组件。 |
+| T | 返回当前组件，用于支持链式调用。 |
 
 ## SafeAreaInsetOptions
 
@@ -93,7 +93,7 @@ safeAreaInset(options?: SafeAreaInsetOptions): T
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | --- | --- | --- | --- | --- |
-| content | [CustomBuilder](ts-types.md#custombuilder8) | 否 | 否 | 用于创建该边内容的必填构建函数。构建结果为空时清除该边，不影响其他有效边。该边预留的空间等于内容在垂直于附着边方向上的实测尺寸加上[spacing](#safeareainsetedgeconfig)。每边builder应生成一个根组件，可以是普通组件或自定义组件。多个组件应由容器组成单根；多根构建结果不作保证。 |
+| content | [CustomBuilder](ts-types.md#custombuilder8) | 否 | 否 | 用于创建该边内容的必填构建函数。content非法或构建结果为空时清除该边，不影响其他有效边。该边预留的空间等于内容在垂直于附着边方向上的实测尺寸加上[spacing](#safeareainsetedgeconfig)。每边builder应生成一个根组件，可以是普通组件或自定义组件。多个组件应由容器组成单根，多根构建结果不作保证。 |
 | spacing | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 是 | 边缘内容与主体内容之间、指向容器内部的间隔。支持的单位为vp、px、fp、lpx，取值须为非负有限值；不支持百分比或资源值。默认值：0vp。省略或传入非法值时回退为0vp，不清除有效内容。间隔在内容测量之后计入占用，不预先扣减内容的测量空间。 |
 | alignment | [SafeAreaInsetAlignment](#safeareainsetalignment) | 否 | 是 | 内容沿附着边的对齐方式。默认值：SafeAreaInsetAlignment.CENTER。省略或传入非法值时回退为SafeAreaInsetAlignment.CENTER，不清除有效内容。 |
 
@@ -352,9 +352,9 @@ struct SafeAreaInsetUpdateExample {
 | --- | --- |
 | ![清除顶部内容](figures/safe-area-inset-update-cleared.png) | ![重置全部边缘内容](figures/safe-area-inset-update-reset.png) |
 
-### 示例4（在悬浮操作区下方延伸滚动内容）
+### 示例4（悬浮操作区下方延伸滚动内容）
 
-本示例通过[safeAreaInset](#safeareainset)创建固定的底部操作区，并切换Scroll的[clipContent](ts-container-scrollable-common.md#clipcontent14)。CONTENT_ONLY将滚动内容裁剪在主体内容区内；SAFE_AREA允许内容绘制到组件级安全区域，从半透明操作区下方经过。
+本示例通过[safeAreaInset](#safeareainset)接口创建固定的底部操作区，并切换Scroll的[clipContent](ts-container-scrollable-common.md#clipcontent14)。CONTENT_ONLY将滚动内容裁剪在主体内容区内；SAFE_AREA允许内容绘制到组件级安全区域，从半透明操作区下方经过。
 
 从API版本26.1.0开始，新增[safeAreaInset](#safeareainset)接口。
 
@@ -431,7 +431,7 @@ struct SafeAreaInsetScrollExample {
 
 ### 示例5（根据主体内容和边缘操作区自适应高度）
 
-本示例通过[safeAreaInset](#safeareainset)配置底部操作区，使用[LayoutPolicy.wrapContent](ts-universal-attributes-size.md#layoutpolicy15)计算容器高度。主体内容高100vp，上下padding各12vp，底部占用48vp。父容器空间充足时，底部safeAreaPadding为20vp，容器高172vp（100 + 24 + 48）；切换为60vp后，容器高184vp（100 + 24 + 60），主体内容高度不变。
+本示例通过[safeAreaInset](#safeareainset)接口配置底部操作区，使用[LayoutPolicy.wrapContent](ts-universal-attributes-size.md#layoutpolicy15)计算容器高度。主体内容高100vp，上下padding各12vp，底部占用48vp。父容器空间充足时，底部safeAreaPadding为20vp，容器高172vp（100 + 24 + 48）；切换为60vp后，容器高184vp（100 + 24 + 60），主体内容高度不变。
 
 从API版本26.1.0开始，新增[safeAreaInset](#safeareainset)接口。
 

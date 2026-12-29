@@ -8,15 +8,13 @@
 
 弹窗跟手是指弹窗类组件和半模态组件适配单手操作习惯的能力。从API版本26.1.0开始，开发者可以为弹窗设置跟手模式，弹窗弹出时根据跟手模式向指定一侧偏移显示，缩短单手握持设备时拇指的触达路径，提升单手操作场景下的交互效率与舒适度。
 
-跟手模式通过弹窗选项中的[adaptToHandedness](../reference/apis-arkui/arkui-ts/ts-methods-alert-dialog-box.md#alertdialogparam对象说明)属性设置（支持该属性的弹窗选项见[支持的组件范围](#支持的组件范围)），该属性的类型为[HandednessFollowMode](../reference/apis-arkui/js-apis-dialog.md#handednessfollowmode)枚举，支持以下三种模式。
+跟手模式通过弹窗选项中的[adaptToHandedness](../reference/apis-arkui/arkui-ts/ts-methods-alert-dialog-box.md#alertdialogparam对象说明)属性设置（支持该属性的弹窗选项见[支持的接口范围](#支持的接口范围)），该属性的类型为[HandednessFollowMode](../reference/apis-arkui/js-apis-dialog.md#handednessfollowmode)枚举，支持以下三种模式。
 
 | 模式 | 值 | 说明 |
 | -------- | -------- | -------- |
-| NONE | 0 | 不跟手，弹窗保持当前布局，为默认模式。 |
+| NONE | 0 | 不跟手，弹窗保持默认布局，为默认模式。 |
 | FOLLOW_ANCHOR | 1 | 指向性跟手，弹窗跟随触发它的组件（最近交互的组件）的位置偏移。 |
-| FOLLOW_GRIP_HAND | 2 | 智感握姿跟手，弹窗综合握持手状态与操作手状态确定偏移方向，判定规则见下表。 |
-
-智感握姿跟手中，握持手状态与操作手状态由多模态融合感知服务识别，“未识别”包含识别失败的情况，偏移方向判定规则如下。
+| FOLLOW_GRIP_HAND | 2 | 智感握姿跟手，握持手状态由多模态融合感知服务识别，操作手状态来自ArkUI触摸事件中携带的操作手信息，偏移方向判定规则如下表。 |
 
 | 握持手状态 | 操作手状态 | 弹窗位置 |
 | -------- | -------- | -------- |
@@ -47,7 +45,7 @@
 
 ![指向性跟手](../reference/apis-arkui/arkui-ts/figures/alertdialoghandedness.gif)
 
-智感握姿跟手模式下，半模态根据握持手状态向对应一侧偏移。下图中，设备分别以左手、右手握持：半模态弹出时向对应握持手一侧偏移，拇指无需跨过屏幕中央即可触达内容：
+智感握姿跟手模式下，半模态综合握持手状态与操作手状态确定偏移方向，向对应一侧偏移。下图中，设备分别以左手、右手握持：半模态弹出时向对应握持手一侧偏移，拇指无需跨过屏幕中央即可触达内容：
 
 ![智感握姿跟手](../reference/apis-arkui/arkui-ts/figures/sheetgriphandedness.gif)
 
@@ -55,12 +53,11 @@
 
 弹窗跟手能力的业务交互流程如下。
 
-1. 设置跟手模式：通过弹窗选项设置adaptToHandedness属性，支持该属性的选项包括[AlertDialogParam](../reference/apis-arkui/arkui-ts/ts-methods-alert-dialog-box.md#alertdialogparam对象说明)、[ActionSheetOptions](../reference/apis-arkui/arkui-ts/ts-methods-action-sheet.md#actionsheetoptions对象说明)、[CustomDialogControllerOptions](../reference/apis-arkui/arkui-ts/ts-methods-custom-dialog-box.md#customdialogcontrolleroptions对象说明)、[DatePickerDialogOptions](../reference/apis-arkui/arkui-ts/ts-methods-datepicker-dialog.md#datepickerdialogoptions对象说明)、[TimePickerDialogOptions](../reference/apis-arkui/arkui-ts/ts-methods-timepicker-dialog.md#timepickerdialogoptions对象说明)、[TextPickerDialogOptionsExt](../reference/apis-arkui/arkui-ts/ts-methods-textpicker-dialog.md#textpickerdialogoptionsext20对象说明)、[CalendarDialogOptions](../reference/apis-arkui/arkui-ts/ts-methods-calendarpicker-dialog.md#calendardialogoptions对象说明)、promptAction的[ShowDialogOptions](../reference/apis-arkui/js-apis-promptAction.md#showdialogoptions)、[ActionMenuOptions](../reference/apis-arkui/js-apis-promptAction.md#actionmenuoptions)与[BaseDialogOptions](../reference/apis-arkui/js-apis-promptAction.md#basedialogoptions11)、@ohos.arkui.dialog的[DialogBaseOptions](../reference/apis-arkui/js-apis-dialog.md#dialogbaseoptions)以及bindSheet的[SheetOptions](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sheet-transition.md#sheetoptions)。
-2. 确定偏移方向：弹窗弹出时，ArkUI根据adaptToHandedness中设置的跟手模式确定偏移方向：
+1. 设置跟手模式：通过弹窗选项设置adaptToHandedness属性，支持该属性的选项包括[AlertDialogParam](../reference/apis-arkui/arkui-ts/ts-methods-alert-dialog-box.md#alertdialogparam对象说明)、[ActionSheetOptions](../reference/apis-arkui/arkui-ts/ts-methods-action-sheet.md#actionsheetoptions对象说明)、[CustomDialogControllerOptions](../reference/apis-arkui/arkui-ts/ts-methods-custom-dialog-box.md#customdialogcontrolleroptions对象说明)、[DatePickerDialogOptions](../reference/apis-arkui/arkui-ts/ts-methods-datepicker-dialog.md#datepickerdialogoptions对象说明)、[TimePickerDialogOptions](../reference/apis-arkui/arkui-ts/ts-methods-timepicker-dialog.md#timepickerdialogoptions对象说明)、[TextPickerDialogOptionsExt](../reference/apis-arkui/arkui-ts/ts-methods-textpicker-dialog.md#textpickerdialogoptionsext20对象说明)、[CalendarDialogOptions](../reference/apis-arkui/arkui-ts/ts-methods-calendarpicker-dialog.md#calendardialogoptions对象说明)、[ShowDialogOptions](../reference/apis-arkui/js-apis-promptAction.md#showdialogoptions)、[ActionMenuOptions](../reference/apis-arkui/js-apis-promptAction.md#actionmenuoptions)、[BaseDialogOptions](../reference/apis-arkui/js-apis-promptAction.md#basedialogoptions11)、[DialogBaseOptions](../reference/apis-arkui/js-apis-dialog.md#dialogbaseoptions)以及[SheetOptions](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sheet-transition.md#sheetoptions)。
+2. 确定偏移方向：弹窗弹出时，ArkUI根据adaptToHandedness中设置的跟手模式确定偏移方向并显示：
    - 指向性跟手（FOLLOW_ANCHOR）：根据最近交互记录定位触发组件（锚点），弹窗向锚点所在一侧偏移。
    - 智感握姿跟手（FOLLOW_GRIP_HAND）：向多模态融合感知服务查询握持手状态，并结合操作手状态确定偏移方向（判定规则见上文表格），不满足偏移条件时弹窗保持默认布局。
    - 不跟手（NONE）：不进行偏移计算，弹窗保持默认布局。
-3. 布局与渲染：根据偏移方向与偏移量完成弹窗布局与渲染。
 
 ## 约束与限制
 
@@ -68,12 +65,12 @@
 
 智感握姿跟手依赖多模态融合感知服务的握持手感知能力（智感握姿），该能力的介绍见[获取用户动作开发指导](../device/stationary/motion-guidelines.md#获取握持手状态开发指导)。智感握姿存在以下使用限制：
 
-- 此功能当前支持部分机型，设备对智感握姿能力的支持情况可参考[@ohos.multimodalAwareness.motion (动作感知能力)](../reference/apis-multimodalawareness-kit/js-apis-awareness-motion.md)。
+- 此功能当前支持部分机型，若设备不支持智感握姿能力，@ohos.multimodalAwareness.motion (动作感知能力)中的[motion.on()](../reference/apis-multimodalawareness-kit/js-apis-awareness-motion.md#motiononoperatinghandchanged)接口将返回801错误码。
 - 设备屏幕需处于亮屏且解锁状态；如果存在设备保护壳，则厚度不得超过3毫米。
 - 需以五指自然握持设备，同时掌心区域接触设备（或拇指外的四指及掌心区域接触）；佩戴手套会显著降低识别准确率。
 - 握持时屏幕需朝向握持人，且不得同时接触其他物体（如桌面、其他身体部位等）。
 
-同时，感知服务提供的操作手识别存在以下限制（影响依赖操作手状态的相关能力）：
+同时，操作手识别存在以下限制（影响依赖操作手状态的相关能力）：
 
 - 指关节操作不属于使用手操作场景。
 - 窗口旋转场景、多指同时操作场景不支持。
@@ -87,11 +84,11 @@
 
 指向性跟手（FOLLOW_ANCHOR）与不跟手（NONE）模式不依赖感知能力，无需申请权限。
 
-### 支持的组件范围
+### 支持的接口范围
 
-adaptToHandedness属性支持的组件范围如下。
+adaptToHandedness属性支持的接口范围如下。
 
-| 组件 | 所属选项 | 说明 |
+| 接口 | 所属选项 | 说明 |
 | -------- | -------- | -------- |
 | [AlertDialog](../reference/apis-arkui/arkui-ts/ts-methods-alert-dialog-box.md) | [AlertDialogParam](../reference/apis-arkui/arkui-ts/ts-methods-alert-dialog-box.md#alertdialogparam对象说明) | 当[alignment](../reference/apis-arkui/arkui-ts/ts-methods-alert-dialog-box.md#alertdialogparam对象说明)不为DialogAlignment.Default，或者[offset](../reference/apis-arkui/arkui-ts/ts-methods-alert-dialog-box.md#alertdialogparam对象说明)值不为0时，该接口不生效。 |
 | [ActionSheet](../reference/apis-arkui/arkui-ts/ts-methods-action-sheet.md) | [ActionSheetOptions](../reference/apis-arkui/arkui-ts/ts-methods-action-sheet.md#actionsheetoptions对象说明) | 当[alignment](../reference/apis-arkui/arkui-ts/ts-methods-action-sheet.md#actionsheetoptions对象说明)不为DialogAlignment.Default，或者[offset](../reference/apis-arkui/arkui-ts/ts-methods-action-sheet.md#actionsheetoptions对象说明)值不为0时，该接口不生效。 |
@@ -100,10 +97,10 @@ adaptToHandedness属性支持的组件范围如下。
 | [TimePickerDialog](../reference/apis-arkui/arkui-ts/ts-methods-timepicker-dialog.md) | [TimePickerDialogOptions](../reference/apis-arkui/arkui-ts/ts-methods-timepicker-dialog.md#timepickerdialogoptions对象说明) | 当[alignment](../reference/apis-arkui/arkui-ts/ts-methods-timepicker-dialog.md#timepickerdialogoptions对象说明)不为DialogAlignment.Default，或者[offset](../reference/apis-arkui/arkui-ts/ts-methods-timepicker-dialog.md#timepickerdialogoptions对象说明)值不为0时，该接口不生效。 |
 | [TextPickerDialog](../reference/apis-arkui/arkui-ts/ts-methods-textpicker-dialog.md) | [TextPickerDialogOptionsExt](../reference/apis-arkui/arkui-ts/ts-methods-textpicker-dialog.md#textpickerdialogoptionsext20对象说明) | 当[alignment](../reference/apis-arkui/arkui-ts/ts-methods-textpicker-dialog.md#textpickerdialogoptionsext20对象说明)不为DialogAlignment.Default，或者[offset](../reference/apis-arkui/arkui-ts/ts-methods-textpicker-dialog.md#textpickerdialogoptionsext20对象说明)值不为0时，该接口不生效。 |
 | [CalendarPickerDialog](../reference/apis-arkui/arkui-ts/ts-methods-calendarpicker-dialog.md) | [CalendarDialogOptions](../reference/apis-arkui/arkui-ts/ts-methods-calendarpicker-dialog.md#calendardialogoptions对象说明) | - |
-| [promptAction](../reference/apis-arkui/js-apis-promptAction.md)（showDialog()、openCustomDialog()等） | [ShowDialogOptions](../reference/apis-arkui/js-apis-promptAction.md#showdialogoptions)、[BaseDialogOptions](../reference/apis-arkui/js-apis-promptAction.md#basedialogoptions11) | 当[alignment](../reference/apis-arkui/js-apis-promptAction.md#showdialogoptions)不为DialogAlignment.Default，或者[offset](../reference/apis-arkui/js-apis-promptAction.md#showdialogoptions)值不为0时，该接口不生效。 |
-| [promptAction](../reference/apis-arkui/js-apis-promptAction.md)（showActionMenu()） | [ActionMenuOptions](../reference/apis-arkui/js-apis-promptAction.md#actionmenuoptions) | 该选项不包含alignment、offset属性，无上述对齐与偏移限制。 |
-| [@ohos.arkui.dialog](../reference/apis-arkui/js-apis-dialog.md) | [DialogBaseOptions](../reference/apis-arkui/js-apis-dialog.md#dialogbaseoptions) | 当[customStyle](../reference/apis-arkui/js-apis-dialog.md#dialogcustomoptions)为true，或者[alignment](../reference/apis-arkui/js-apis-dialog.md#dialogbaseoptions)不为DialogBaseAlignment.DEFAULT，或者[offset](../reference/apis-arkui/js-apis-dialog.md#dialogbaseoptions)值不为0时，该接口不生效。 |
-| bindSheet（[半模态转场](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sheet-transition.md)） | [SheetOptions](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sheet-transition.md#sheetoptions) | 仅在preferType设置为SheetType.CENTER（居中弹窗）时生效，其他弹窗样式下该属性不生效。 |
+| [showDialog()](../reference/apis-arkui/arkts-apis-uicontext-promptaction.md#showdialog-1)、[openCustomDialog()](../reference/apis-arkui/arkts-apis-uicontext-promptaction.md#opencustomdialog12-1) | [ShowDialogOptions](../reference/apis-arkui/js-apis-promptAction.md#showdialogoptions)、[BaseDialogOptions](../reference/apis-arkui/js-apis-promptAction.md#basedialogoptions11) | 当[alignment](../reference/apis-arkui/js-apis-promptAction.md#showdialogoptions)不为DialogAlignment.Default，或者[offset](../reference/apis-arkui/js-apis-promptAction.md#showdialogoptions)值不为0时，该接口不生效。 |
+| [showActionMenu()](../reference/apis-arkui/arkts-apis-uicontext-promptaction.md#showactionmenu11) | [ActionMenuOptions](../reference/apis-arkui/js-apis-promptAction.md#actionmenuoptions) | 该选项不包含alignment、offset属性，无上述对齐与偏移限制。 |
+| [present()](../reference/apis-arkui/arkts-apis-uicontext-dialogpresenter.md#present-1) | [DialogBaseOptions](../reference/apis-arkui/js-apis-dialog.md#dialogbaseoptions) | 当[customStyle](../reference/apis-arkui/js-apis-dialog.md#dialogcustomoptions)为true，或者[alignment](../reference/apis-arkui/js-apis-dialog.md#dialogbaseoptions)不为DialogBaseAlignment.DEFAULT，或者[offset](../reference/apis-arkui/js-apis-dialog.md#dialogbaseoptions)值不为0时，该接口不生效。 |
+| [半模态转场](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sheet-transition.md) | [SheetOptions](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sheet-transition.md#sheetoptions) | 仅在preferType设置为SheetType.CENTER（居中弹窗）时生效，其他弹窗样式下该属性不生效。 |
 
 ### 设备限制
 
@@ -114,7 +111,7 @@ adaptToHandedness属性支持的组件范围如下。
 
 弹窗跟手中的智感握姿跟手能力由ArkUI内置提供，应用无需自行接入感知服务；其使用的握持手感知能力由多模态融合感知服务（Multimodal Awareness Kit）提供，该服务对应用通过[@ohos.multimodalAwareness.motion (动作感知能力)](../reference/apis-multimodalawareness-kit/js-apis-awareness-motion.md)模块开放。开发者设置跟手模式后即可直接使用。
 
-- 感知能力的提供方：智感握姿跟手使用的握持手状态由多模态融合感知服务提供（应用可通过motion模块的holdingHandChanged事件订阅同类状态，API version 20起），通过传感器数据结合识别算法输出；操作手状态来自ArkUI触摸事件中携带的操作手信息，不依赖感知服务。
+- 感知能力的提供方：智感握姿跟手使用的握持手状态由多模态融合感知服务提供（应用可通过motion模块的holdingHandChanged事件订阅同类状态，API version 20起），通过传感器数据结合识别算法输出；操作手状态来自ArkUI触摸事件中携带的操作手信息，不依赖多模态融合感知服务。
 - 感知能力的消费方：智感握姿跟手场景下，ArkUI在弹窗或半模态弹出时自动查询握持手状态，并结合触摸事件记录的操作手状态确定偏移方向，应用无需自行订阅感知事件、无需编写偏移计算逻辑，仅声明ohos.permission.DETECT_GESTURE权限并设置adaptToHandedness属性即可。
 - 自定义感知场景：若应用需要在弹窗以外的场景使用动作感知能力（如根据握持手调整页面布局、调整工具栏位置等），可自行调用motion模块接口订阅操作手或握持手状态，开发指导请参考[获取用户动作开发指导](../device/stationary/motion-guidelines.md)。
 
