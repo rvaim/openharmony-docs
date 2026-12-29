@@ -102,7 +102,7 @@ constructor()
 
 getImageAnalyzerSupportTypes(): ImageAnalyzerType[]
 
-获取此控制器已绑定组件所支持的AI分析类型。调用前需先通过 Image/ImageAnimator 等组件的 aiController 属性将本控制器绑定到组件，否则返回空数组。
+获取此控制器已绑定组件所支持的AI分析类型。调用前，需先通过Image组件的imageAIOptions参数（类型为[ImageAIOptions](#imageaioptions12)，通过aiController字段绑定）将此控制器绑定到组件；未绑定到组件时，返回空数组。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -114,7 +114,7 @@ getImageAnalyzerSupportTypes(): ImageAnalyzerType[]
 
 | 类型     | 说明                      |
 | ------ | ----------------------- |
-| [ImageAnalyzerType](#imageanalyzertype12)[] | 对应组件支持的AI分析类型。 |
+| [ImageAnalyzerType](#imageanalyzertype12)[] | 此控制器已绑定组件所支持的AI分析类型。未绑定到组件时，返回空数组。 |
 
 ## ContentTransitionEffect<sup>21+</sup>对象说明
 
@@ -122,7 +122,7 @@ getImageAnalyzerSupportTypes(): ImageAnalyzerType[]
 
 ### 属性
 
-**原子化服务API：** 从API version 21开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API版本21开始，该接口支持在原子化服务中使用。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
