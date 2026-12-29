@@ -1884,7 +1884,7 @@ getConnectionDevices(): Array&lt;string&gt;
 获取已连接设备列表。
 
 > **说明：**<br/>
-> 从API version 9开始支持，从API version 10开始废弃。建议使用[baseProfile.getConnectedDevices](js-apis-bluetooth-baseProfile.md#baseprofilegetconnecteddevices)替代。
+> 从API version 9开始支持，从API version 10开始废弃。建议使用[baseProfile.getConnectedDevices](js-apis-bluetooth-baseProfile.md#getconnecteddevices)替代。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -1928,7 +1928,7 @@ getDeviceState(device: string): ProfileConnectionState
 获取设备profile的连接状态。
 
 > **说明：**<br/>
-> 从API version 9开始支持，从API version 10开始废弃。建议使用[baseProfile.getConnectionState](js-apis-bluetooth-baseProfile.md#baseprofilegetconnectionstate)替代。
+> 从API version 9开始支持，从API version 10开始废弃。建议使用[baseProfile.getConnectionState](js-apis-bluetooth-baseProfile.md#getconnectionstate)替代。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -2080,7 +2080,7 @@ on(type: 'connectionStateChange', callback: Callback&lt;[StateChangeParam](#stat
 订阅a2dp连接状态变化事件。
 
 > **说明：**<br/>
-> 从API version 9开始支持，从API version 10开始废弃。建议使用[baseProfile.on('connectionStateChange')](js-apis-bluetooth-baseProfile.md#baseprofileonconnectionstatechange)替代。
+> 从API version 9开始支持，从API version 10开始废弃。建议使用[baseProfile.on('connectionStateChange')](js-apis-bluetooth-baseProfile.md#onconnectionstatechange)替代。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -2125,7 +2125,7 @@ off(type: 'connectionStateChange', callback?: Callback&lt;[StateChangeParam](#st
 取消订阅a2dp连接状态变化事件。
 
 > **说明：**<br/>
-> 从API version 9开始支持，从API version 10开始废弃。建议使用[baseProfile.off('connectionStateChange')](js-apis-bluetooth-baseProfile.md#baseprofileoffconnectionstatechange)替代。
+> 从API version 9开始支持，从API version 10开始废弃。建议使用[baseProfile.off('connectionStateChange')](js-apis-bluetooth-baseProfile.md#offconnectionstatechange)替代。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -2322,7 +2322,7 @@ on(type: 'connectionStateChange', callback: Callback&lt;[StateChangeParam](#stat
 订阅HFP连接状态变化事件。
 
 > **说明：**<br/>
-> 从API version 9开始支持，从API version 10开始废弃。建议使用[baseProfile.on('connectionStateChange')](js-apis-bluetooth-baseProfile.md#baseprofileonconnectionstatechange)替代。
+> 从API version 9开始支持，从API version 10开始废弃。建议使用[baseProfile.on('connectionStateChange')](js-apis-bluetooth-baseProfile.md#onconnectionstatechange)替代。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -2368,7 +2368,7 @@ off(type: 'connectionStateChange', callback?: Callback&lt;[StateChangeParam](#st
 取消订阅HFP连接状态变化事件。
 
 > **说明：**<br/>
-> 从API version 9开始支持，从API version 10开始废弃。建议使用[baseProfile.off('connectionStateChange')](js-apis-bluetooth-baseProfile.md#baseprofileoffconnectionstatechange)替代。
+> 从API version 9开始支持，从API version 10开始废弃。建议使用[baseProfile.off('connectionStateChange')](js-apis-bluetooth-baseProfile.md#offconnectionstatechange)替代。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -2418,7 +2418,7 @@ on(type: 'connectionStateChange', callback: Callback&lt;[StateChangeParam](#stat
 订阅HidHost连接状态变化事件。
 
 > **说明：**<br/>
-> 从API version 9开始支持，从API version 10开始废弃。建议使用[baseProfile.on('connectionStateChange')](js-apis-bluetooth-baseProfile.md#baseprofileonconnectionstatechange)替代。
+> 从API version 9开始支持，从API version 10开始废弃。建议使用[baseProfile.on('connectionStateChange')](js-apis-bluetooth-baseProfile.md#onconnectionstatechange)替代。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -2463,7 +2463,7 @@ off(type: 'connectionStateChange', callback?: Callback&lt;[StateChangeParam](#st
 取消订阅HidHost连接状态变化事件。
 
 > **说明：**<br/>
-> 从API version 9开始支持，从API version 10开始废弃。建议使用[baseProfile.off('connectionStateChange')](js-apis-bluetooth-baseProfile.md#baseprofileoffconnectionstatechange)替代。
+> 从API version 9开始支持，从API version 10开始废弃。建议使用[baseProfile.off('connectionStateChange')](js-apis-bluetooth-baseProfile.md#offconnectionstatechange)替代。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -2519,7 +2519,7 @@ on(type: 'connectionStateChange', callback: Callback&lt;[StateChangeParam](#stat
 订阅Pan连接状态变化事件。
 
 > **说明：**<br/>
-> 从API version 9开始支持，从API version 10开始废弃。建议使用[baseProfile.on('connectionStateChange')](js-apis-bluetooth-baseProfile.md#baseprofileonconnectionstatechange)替代。
+> 从API version 9开始支持，从API version 10开始废弃。建议使用[baseProfile.on('connectionStateChange')](js-apis-bluetooth-baseProfile.md#onconnectionstatechange)替代。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -2564,7 +2564,7 @@ off(type: 'connectionStateChange', callback?: Callback&lt;[StateChangeParam](#st
 取消订阅Pan连接状态变化事件。
 
 > **说明：**<br/>
-> 从API version 9开始支持，从API version 10开始废弃。建议使用[baseProfile.off('connectionStateChange')](js-apis-bluetooth-baseProfile.md#baseprofileoffconnectionstatechange)替代。
+> 从API version 9开始支持，从API version 10开始废弃。建议使用[baseProfile.off('connectionStateChange')](js-apis-bluetooth-baseProfile.md#offconnectionstatechange)替代。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 

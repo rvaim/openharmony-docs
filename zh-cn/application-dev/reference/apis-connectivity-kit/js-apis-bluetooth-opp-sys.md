@@ -45,18 +45,17 @@ createOppServerProfile(): OppServerProfile
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|202 | Non-system applications are not allowed to use system APIs.          |
-|801 | Capability not supported.          |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let oppProfile = opp.createOppServerProfile();
-    console.info('oppServer success');
+    console.info('Succeeded in creating OPP server profile.');
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -93,7 +92,7 @@ sendFile(deviceId: string, fileHolds: Array&lt;FileHolder&gt;): Promise&lt;void&
 
 | 类型                                       | 说明                         |
 | ---------------------------------------- | -------------------------- |
-| Promise&lt;void&gt; | Promise对象。无返回结果。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码**：
 
@@ -101,11 +100,11 @@ sendFile(deviceId: string, fileHolds: Array&lt;FileHolder&gt;): Promise&lt;void&
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs.                 |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|202 | Permission verification failed. A non-system application calls a system API. |
 |203 | This function is prohibited by enterprise management policies.                 |
-|401 | Invalid parameter.                 |
-|801 | Capability not supported.          |
+|401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth switch is off.                 |
 |2900004 | Profile is not supported.                 |
@@ -117,7 +116,6 @@ sendFile(deviceId: string, fileHolds: Array&lt;FileHolder&gt;): Promise&lt;void&
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 import { fileIo as fs} from '@kit.CoreFileKit';
 import { opp } from '@kit.ConnectivityKit';
 // 创建fileHolders
@@ -141,7 +139,7 @@ try {
     oppProfile.sendFile("11:22:33:44:55:66", fileHolders);
     // 等待文件传输完后，记得关闭文件描述符  fs.close(file.fd);
 } catch (err) {
-      console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+      console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -170,7 +168,7 @@ setIncomingFileConfirmation(accept: boolean, fileFd: number): Promise&lt;void&gt
 
 | 类型                                       | 说明                         |
 | ---------------------------------------- | -------------------------- |
-| Promise&lt;void&gt; | Promise对象。无返回结果。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码**：
 
@@ -178,11 +176,10 @@ setIncomingFileConfirmation(accept: boolean, fileFd: number): Promise&lt;void&gt
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs.                 |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|202 | Permission verification failed. A non-system application calls a system API. |
 |203 | This function is prohibited by enterprise management policies.                 |
-|401 | Invalid parameter.                |
-|801 | Capability not supported.          |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth switch is off.                 |
 |2900004 | Profile is not supported.                 |
@@ -193,7 +190,6 @@ setIncomingFileConfirmation(accept: boolean, fileFd: number): Promise&lt;void&gt
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 import { fileIo as fs} from '@kit.CoreFileKit';
 import { opp } from '@kit.ConnectivityKit';
 // 创建fileHolders
@@ -204,7 +200,7 @@ try {
     file = fs.openSync(pathDir, fs.OpenMode.CREATE | fs.OpenMode.READ_WRITE);
     oppProfile.setIncomingFileConfirmation(true, file.fd);
 } catch (err) {
-      console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+      console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 } finally {
   // 接收完成后关闭  
   if (file) {
@@ -240,11 +236,10 @@ on(type: 'transferStateChange', callback: Callback&lt;OppTransferInformation&gt;
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs.                 |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|202 | Permission verification failed. A non-system application calls a system API. |
 |203 | This function is prohibited by enterprise management policies.                 |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900004 | Profile not supported.                 |
@@ -252,8 +247,6 @@ on(type: 'transferStateChange', callback: Callback&lt;OppTransferInformation&gt;
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
-import { fileIo } from '@kit.CoreFileKit';
 import { opp } from '@kit.ConnectivityKit';
 // 创建fileHolders
 try {
@@ -268,7 +261,7 @@ try {
         }
       });
 } catch (err) {
-      console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+      console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -300,11 +293,10 @@ off(type: 'transferStateChange', callback?: Callback&lt;OppTransferInformation&g
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|202 | Permission verification failed. A non-system application calls a system API. |
 |203 | This function is prohibited by enterprise management policies.          |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900004 | Profile not supported.                 |
@@ -312,15 +304,13 @@ off(type: 'transferStateChange', callback?: Callback&lt;OppTransferInformation&g
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
-import { fileIo } from '@kit.CoreFileKit';
 import { opp } from '@kit.ConnectivityKit';
 // 创建fileHolders
 try {
     let oppProfile = opp.createOppServerProfile();
     oppProfile.off("transferStateChange");
 } catch (err) {
-      console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+      console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -351,11 +341,10 @@ on(type: 'receiveIncomingFile', callback: Callback&lt;OppTransferInformation&gt;
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|202 | Permission verification failed. A non-system application calls a system API. |
 |203 | This function is prohibited by enterprise management policies.          |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900004 | Profile not supported.                 |
@@ -363,8 +352,6 @@ on(type: 'receiveIncomingFile', callback: Callback&lt;OppTransferInformation&gt;
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
-import { fileIo } from '@kit.CoreFileKit';
 import { opp } from '@kit.ConnectivityKit';
 // 创建fileHolders
 try {
@@ -379,7 +366,7 @@ try {
         }
       });
 } catch (err) {
-      console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+      console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -410,11 +397,10 @@ off(type: 'receiveIncomingFile', callback?: Callback&lt;OppTransferInformation&g
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|202 | Permission verification failed. A non-system application calls a system API. |
 |203 | This function is prohibited by enterprise management policies.          |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900004 | Profile not supported.                 |
@@ -422,14 +408,13 @@ off(type: 'receiveIncomingFile', callback?: Callback&lt;OppTransferInformation&g
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 import { opp } from '@kit.ConnectivityKit';
 // 创建fileHolders
 try {
     let oppProfile = opp.createOppServerProfile();
     oppProfile.off("receiveIncomingFile");
 } catch (err) {
-      console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+      console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -451,7 +436,7 @@ cancelTransfer(): Promise&lt;void&gt;
 
 | 类型                                       | 说明                         |
 | ---------------------------------------- | -------------------------- |
-| Promise&lt;void&gt; | Promise对象。无返回结果。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码**：
 
@@ -459,10 +444,10 @@ cancelTransfer(): Promise&lt;void&gt;
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|202 | Permission verification failed. A non-system application calls a system API. |
 |203 | This function is prohibited by enterprise management policies.          |
-|801 | Capability not supported.          |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth switch is off.                 |
 |2900004 | Profile is not supported.                 |
@@ -472,15 +457,13 @@ cancelTransfer(): Promise&lt;void&gt;
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
-import { fileIo } from '@kit.CoreFileKit';
 import { opp } from '@kit.ConnectivityKit';
 // 创建fileHolders
 try {
     let oppProfile = opp.createOppServerProfile();
     oppProfile.cancelTransfer();
 } catch (err) {
-      console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+      console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -502,7 +485,7 @@ getCurrentTransferInformation(): Promise&lt;[OppTransferInformation](#opptransfe
 
 | 类型                                       | 说明                         |
 | ---------------------------------------- | -------------------------- |
-| Promise&lt;[OppTransferInformation](#opptransferinformation)&gt; | Promise对象。返回当前传输的文件信息对象。 |
+| Promise&lt;[OppTransferInformation](#opptransferinformation)&gt; | Promise对象，返回当前传输的文件信息对象。 |
 
 **错误码**：
 
@@ -510,28 +493,26 @@ getCurrentTransferInformation(): Promise&lt;[OppTransferInformation](#opptransfe
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|202 | Permission verification failed. A non-system application calls a system API. |
 |203 | This function is prohibited by enterprise management policies.          |
-|801 | Capability not supported.          |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth switch is off.                 |
 |2900004 | Profile is not supported.                 |
 |2900099 | Failed to obtain the current transmission information.                        |
 |2903004 | Current Transfer Information is empty.                 |
 
-**示例**：
+**示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
-import { fileIo } from '@kit.CoreFileKit';
 import { opp } from '@kit.ConnectivityKit';
 // 创建fileHolders
 try {
     let oppProfile = opp.createOppServerProfile();
     let data = oppProfile.getCurrentTransferInformation();
 } catch (err) {
-      console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+      console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -559,7 +540,7 @@ setLastReceivedFileUri(uri: string): Promise&lt;void&gt;
 
 | 类型                                       | 说明                         |
 | ---------------------------------------- | -------------------------- |
-| Promise&lt;void&gt; | Promise对象。无返回结果。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码**：
 
@@ -567,27 +548,25 @@ setLastReceivedFileUri(uri: string): Promise&lt;void&gt;
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|202 | Permission verification failed. A non-system application calls a system API. |
 |203 | This function is prohibited by enterprise management policies.          |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
-|2900004 | Profile is not supported.                 |
+|2900004 | Profile not supported. |
 |2900099 | Failed to set the URI of the last file.                        |
 
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 import { opp } from '@kit.ConnectivityKit';
 // 创建fileHolders
 try {
     let oppProfile = opp.createOppServerProfile();
     oppProfile.setLastReceivedFileUri("file://media/Photo/1/IMG_1739266559_000/screenshot_20250211_173419.jpg"); // 应用根据实际情况填写路径
 } catch (err) {
-      console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+      console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 

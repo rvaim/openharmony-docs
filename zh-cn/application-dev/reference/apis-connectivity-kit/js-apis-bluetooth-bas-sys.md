@@ -11,6 +11,10 @@ bas模块提供了访问BAS（Battery Service，电量服务）相关能力的�
 
 **起始版本**：26.0.0
 
+> **说明：**
+>
+> 本模块接口为系统接口。
+
 
 ## 导入模块
 
@@ -67,7 +71,7 @@ isBasSupported(): boolean
 |202 | Permission verification failed. A non-system application calls a system API.                 |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
 try {
@@ -126,7 +130,7 @@ getRemoteDeviceBatteryInfo(deviceId: BluetoothAddress): Promise&lt;BatteryInfo&g
 |2900099 | Operation failed.              |
 |2901003 | Connection not established.                |
 
-**示例**：
+**示例：**
 
 ```js
 import { common } from '@kit.ConnectivityKit';
@@ -182,7 +186,7 @@ onBatteryChange(callback: Callback&lt;BatteryInfo&gt;): void
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
 let onReceiveEvent: (data: bas.BatteryInfo) => void = (data: bas.BatteryInfo) => {
@@ -231,7 +235,7 @@ offBatteryChange(callback?: Callback&lt;BatteryInfo&gt;): void
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
 let onReceiveEvent: (data: bas.BatteryInfo) => void = (data: bas.BatteryInfo) => {

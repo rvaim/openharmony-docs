@@ -24,7 +24,7 @@ import { constant } from '@kit.ConnectivityKit';
 
 枚举，蓝牙访问授权状态。表示对端蓝牙设备访问本端蓝牙Profile（如电话簿、消息等）的授权状态，用于蓝牙数据访问授权场景。
 
-**系统接口：** 此接口为系统接口。
+**系统接口**： 此接口为系统接口。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 

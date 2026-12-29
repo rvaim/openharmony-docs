@@ -91,11 +91,11 @@ createGattServer(): GattServer
 | ----------------------------- | ---------- |
 | [GattServer](#gattserver) | 返回一个Gatt服务的实例。 |
 
-**示例**：
+**示例：**
 
 ```js
 let gattServer: ble.GattServer = ble.createGattServer();
-console.info('gatt success');
+console.info('Succeeded in creating GATT server.');
 ```
 
 
@@ -135,7 +135,7 @@ createGattClientDevice(deviceId: string): GattClientDevice
 |401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 
-**示例**：
+**示例：**
 
 ```js
 try {
@@ -185,7 +185,7 @@ createGattClientDevice(deviceId: string, setting: GattSetting): GattClientDevice
 | -------- | ---------------------------- |
 |801     | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.               |
 
-**示例**：
+**示例：**
 
 ```js
 import { connection } from '@kit.ConnectivityKit';
@@ -232,7 +232,7 @@ getConnectedBLEDevices(): Array&lt;string&gt;
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
 try {
@@ -282,7 +282,7 @@ getConnectedBLEDevices(profile: BleProfile): Array&lt;string&gt;
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
 try {
@@ -330,7 +330,7 @@ startBLEScan(filters: Array&lt;ScanFilter&gt;, options?: ScanOptions): void
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
 import { common } from '@kit.ConnectivityKit';
@@ -391,7 +391,7 @@ stopBLEScan(): void
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
 try {
@@ -442,11 +442,11 @@ startAdvertising(setting: AdvertiseSetting, advData: AdvertiseData, advResponse?
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
-|2900010 | The number of advertising resources reaches the upper limit.<br>适用版本：20+       |
+|2900010 | The number of advertising resources reaches the upper limit. <br>适用版本：20+       |
 |2900099 | Operation failed.                        |
-|2902054 | The length of the advertising data exceeds the upper limit.<br>适用版本：20+        |
+|2902054 | The length of the advertising data exceeds the upper limit. <br>适用版本：20+        |
 
-**示例**：
+**示例：**
 
 ```js
 let manufactureValueBuffer = new Uint8Array(4);
@@ -525,7 +525,7 @@ stopAdvertising(): void
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
 try {
@@ -540,7 +540,7 @@ try {
 
 startAdvertising(advertisingParams: AdvertisingParams, callback: AsyncCallback&lt;number&gt;): void
 
-首次启动发送BLE广播报文。使用Callback异步回调。
+首次启动发送BLE广播报文。使用callback异步回调。
 - 启动成功后，蓝牙子系统会分配相关资源，并使用Callback异步返回该广播的标识。
 - 若携带了发送广播持续时间，则达到该持续时间后，广播会停止发送，但分配的广播资源还存在，可以通过[ble.enableAdvertising](#bleenableadvertising11)重新启动发送该广播。
 - 从API version 15开始，应用可多次调用，支持发起多路广播，每一路广播通过不同的ID标识管理。
@@ -570,15 +570,15 @@ startAdvertising(advertisingParams: AdvertisingParams, callback: AsyncCallback&l
 | 错误码ID | 错误信息 |
 | -------- | -------------------------------------- |
 |201     | Permission verification failed. The application does not have the permission required to call the API.                       |
-|401     | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                       |
+|401 | [Sync/Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 |801     | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.                |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
-|2900010 | The number of advertising resources reaches the upper limit.<br>适用版本：20+       |
+|2900010 | The number of advertising resources reaches the upper limit. <br>适用版本：20+       |
 |2900099 | Operation failed.                        |
-|2902054 | The length of the advertising data exceeds the upper limit.<br>适用版本：20+        |
+|2902054 | The length of the advertising data exceeds the upper limit. <br>适用版本：20+        |
 
-**示例**：
+**示例：**
 
 ```js
 let manufactureValueBuffer = new Uint8Array(4);
@@ -672,7 +672,7 @@ startAdvertising(advertisingParams: AdvertisingParams): Promise&lt;number&gt;
 
 | 类型                       | 说明                            |
 | -------------------------- | ------------------------------- |
-| Promise&lt;number&gt;      | 广播ID标识，通过promise形式获取。 |
+| Promise&lt;number&gt;      | Promise对象，返回广播ID标识。 |
 
 **错误码**：
 
@@ -681,15 +681,15 @@ startAdvertising(advertisingParams: AdvertisingParams): Promise&lt;number&gt;
 | 错误码ID | 错误信息 |
 | -------- | -------------------------------------- |
 |201     | Permission verification failed. The application does not have the permission required to call the API.                       |
-|401     | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                       |
+|401 | [Sync/Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 |801     | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.                |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
-|2900010 | The number of advertising resources reaches the upper limit.<br>适用版本：20+       |
+|2900010 | The number of advertising resources reaches the upper limit. <br>适用版本：20+       |
 |2900099 | Operation failed.                        |
-|2902054 | The length of the advertising data exceeds the upper limit.<br>适用版本：20+        |
+|2902054 | The length of the advertising data exceeds the upper limit. <br>适用版本：20+        |
 
-**示例**：
+**示例：**
 
 ```js
 let manufactureValueBuffer = new Uint8Array(4);
@@ -753,7 +753,7 @@ try {
 
 enableAdvertising(advertisingEnableParams: AdvertisingEnableParams, callback: AsyncCallback&lt;void&gt;): void
 
-重新启动指定标识的BLE广播。使用Callback异步回调。
+重新启动指定标识的BLE广播。使用callback异步回调。
 - [AdvertisingEnableParams](#advertisingenableparams11)中advertisingId对应的广播资源已在[ble.startAdvertising](#blestartadvertising11)首次启动广播时分配。
 - 若[ble.startAdvertising](#blestartadvertising11)首次启动广播时指定了广播持续时间，超时后广播自动停止，调用此接口可重新启动同一路BLE广播。
 - 通过[ble.disableAdvertising](#bledisableadvertising11)停止的广播，调用此接口可重新启动同一路BLE广播。
@@ -784,9 +784,9 @@ enableAdvertising(advertisingEnableParams: AdvertisingEnableParams, callback: As
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
-|2902055 | Invalid advertising id.<br>适用版本：20+                        |
+|2902055 | Invalid advertising id. <br>适用版本：20+                        |
 
-**示例**：
+**示例：**
 
 ```js
 let manufactureValueBuffer = new Uint8Array(4);
@@ -897,9 +897,9 @@ enableAdvertising(advertisingEnableParams: AdvertisingEnableParams): Promise&lt;
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
-|2902055 | Invalid advertising id.<br>适用版本：20+                        |
+|2902055 | Invalid advertising id. <br>适用版本：20+                        |
 
-**示例**：
+**示例：**
 
 ```js
 let manufactureValueBuffer = new Uint8Array(4);
@@ -961,7 +961,7 @@ try {
     }
     ble.disableAdvertising(advertisingDisableParams)
         .then(() => {
-            console.info("enable success");
+            console.info('Succeeded in disabling advertising.');
     });
 } catch (err) {
     console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
@@ -973,7 +973,7 @@ try {
 
 disableAdvertising(advertisingDisableParams: AdvertisingDisableParams, callback: AsyncCallback&lt;void&gt;): void
 
-停止指定标识的BLE广播。使用Callback异步回调。
+停止指定标识的BLE广播。使用callback异步回调。
 - 停止BLE广播，但不释放已申请的广播资源，调用[ble.enableAdvertising](#bleenableadvertising11)可重新启动此方法停止的广播。
 - [AdvertisingDisableParams](#advertisingdisableparams11)中advertisingId对应的广播资源已在[ble.startAdvertising](#blestartadvertising11)首次启动广播时分配。
 - 通过[ble.on('advertisingStateChange')](#bleonadvertisingstatechange11)回调获取停止广播结果。
@@ -1003,9 +1003,9 @@ disableAdvertising(advertisingDisableParams: AdvertisingDisableParams, callback:
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
-|2902055 | Invalid advertising id.<br>适用版本：20+                        |
+|2902055 | Invalid advertising id. <br>适用版本：20+                        |
 
-**示例**：
+**示例：**
 
 ```js
 let manufactureValueBuffer = new Uint8Array(4);
@@ -1118,9 +1118,9 @@ disableAdvertising(advertisingDisableParams: AdvertisingDisableParams): Promise&
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
-|2902055 | Invalid advertising id.<br>适用版本：20+                        |
+|2902055 | Invalid advertising id. <br>适用版本：20+                        |
 
-**示例**：
+**示例：**
 
 ```js
 let manufactureValueBuffer = new Uint8Array(4);
@@ -1185,7 +1185,7 @@ try {
     // after 3s, advertising disabled, then enable the advertising
     ble.enableAdvertising(advertisingEnableParams)
         .then(() => {
-            console.info("enable success");
+            console.info('Succeeded in enabling advertising.');
     });
 } catch (err) {
     console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
@@ -1197,7 +1197,7 @@ try {
 
 stopAdvertising(advertisingId: number, callback: AsyncCallback&lt;void&gt;): void
 
-完全停止发送BLE广播。使用Callback异步回调。
+完全停止发送BLE广播。使用callback异步回调。
 - 与API version 11开始支持的[ble.startAdvertising](#blestartadvertising11)搭配使用，会释放已经申请的广播资源。
 - [ble.startAdvertising](#blestartadvertising11)首次启动广播时分配的广播标识也将失效。
 - 不可以和API version 10开始支持的[ble.startAdvertising](#blestartadvertising)接口搭配使用。
@@ -1228,9 +1228,9 @@ stopAdvertising(advertisingId: number, callback: AsyncCallback&lt;void&gt;): voi
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
-|2902055 | Invalid advertising id.<br>适用版本：20+                        |
+|2902055 | Invalid advertising id. <br>适用版本：20+                        |
 
-**示例**：
+**示例：**
 
 ```js
 let manufactureValueBuffer = new Uint8Array(4);
@@ -1338,9 +1338,9 @@ stopAdvertising(advertisingId: number): Promise&lt;void&gt;
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
-|2902055 | Invalid advertising id.<br>适用版本：20+                        |
+|2902055 | Invalid advertising id. <br>适用版本：20+                        |
 
-**示例**：
+**示例：**
 
 ```js
 let manufactureValueBuffer = new Uint8Array(4);
@@ -1399,7 +1399,7 @@ try {
 
     ble.stopAdvertising(advHandle)
         .then(() => {
-            console.info("enable success");
+            console.info('Succeeded in stopping advertising.');
     });
 } catch (err) {
     console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
@@ -1411,7 +1411,7 @@ try {
 
 on(type: 'advertisingStateChange', callback: Callback&lt;AdvertisingStateChangeInfo&gt;): void
 
-订阅BLE广播状态。使用Callback异步回调。
+订阅BLE广播状态。使用callback异步回调。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -1433,21 +1433,19 @@ on(type: 'advertisingStateChange', callback: Callback&lt;AdvertisingStateChangeI
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201     | Permission verification failed. The application does not have the permission required to call the API.                       |
-|401     | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                       |
 |801     | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.                |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 function onReceiveEvent(data: ble.AdvertisingStateChangeInfo) {
     console.info('bluetooth advertising state = ' + JSON.stringify(data));
 }
 try {
     ble.on('advertisingStateChange', onReceiveEvent);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -1478,14 +1476,12 @@ off(type: 'advertisingStateChange', callback?: Callback&lt;AdvertisingStateChang
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201     | Permission verification failed. The application does not have the permission required to call the API.                       |
-|401     | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                       |
 |801     | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.                |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 function onReceiveEvent(data: ble.AdvertisingStateChangeInfo) {
     console.info('bluetooth advertising state = ' + JSON.stringify(data));
 }
@@ -1493,7 +1489,7 @@ try {
     ble.on('advertisingStateChange', onReceiveEvent);
     ble.off('advertisingStateChange', onReceiveEvent);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -1502,7 +1498,7 @@ try {
 
 on(type: 'BLEDeviceFind', callback: Callback&lt;Array&lt;ScanResult&gt;&gt;): void
 
-订阅BLE设备扫描结果上报事件。使用Callback异步回调。
+订阅BLE设备扫描结果上报事件。使用callback异步回调。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -1526,21 +1522,19 @@ on(type: 'BLEDeviceFind', callback: Callback&lt;Array&lt;ScanResult&gt;&gt;): vo
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
-|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.<br>适用版本：10-24                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 function onReceiveEvent(data: Array<ble.ScanResult>) {
     console.info('bluetooth device find = '+ JSON.stringify(data));
 }
 try {
     ble.on('BLEDeviceFind', onReceiveEvent);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -1575,14 +1569,12 @@ off(type: 'BLEDeviceFind', callback?: Callback&lt;Array&lt;ScanResult&gt;&gt;): 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
-|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 function onReceiveEvent(data: Array<ble.ScanResult>) {
     console.info('bluetooth device find = '+ JSON.stringify(data));
 }
@@ -1590,7 +1582,7 @@ try {
     ble.on('BLEDeviceFind', onReceiveEvent);
     ble.off('BLEDeviceFind', onReceiveEvent);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -1601,6 +1593,12 @@ GATT通信中的服务端类。
 - 通过[ble.createGattServer](#blecreategattserver)方法可以构造server实例。
 - 通过该实例可以操作server端的行为，如添加服务[addService](#addservice)、通知特征值变化[notifyCharacteristicChanged](#notifycharacteristicchanged)等。
 - 可通过订阅[on('connectionStateChange')](#onconnectionstatechange)事件来感知连接状态，以及发起连接的client端设备地址。
+
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**模型约束**：此接口仅可在Stage模型下使用。
 
 
 ### addService
@@ -1636,10 +1634,9 @@ server端添加服务。该操作会在蓝牙子系统中注册该服务，表�
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 // 创建descriptors。
 let descriptors: Array<ble.BLEDescriptor> = [];
 let arrayBuffer = new ArrayBuffer(2);
@@ -1666,7 +1663,7 @@ try {
     let gattServer: ble.GattServer = ble.createGattServer();
     gattServer.addService(gattService);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -1706,15 +1703,14 @@ removeService(serviceUuid: string): void
 |2900004 | Profile not supported.                |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 let server: ble.GattServer = ble.createGattServer();
 try {
     server.removeService('00001810-0000-1000-8000-00805F9B34FB');
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -1746,7 +1742,7 @@ removeAllServices(): void
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 ```js
 let server: ble.GattServer = ble.createGattServer();
 try {
@@ -1797,10 +1793,9 @@ getService(serviceUuid: string): GattService
 |2900099 | Operation failed.                        |
 |2901008 | Gatt service is not found.                        |
 
-**示例**：
+**示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 let server: ble.GattServer = ble.createGattServer();
 try {
     // 调用getService接口前需要先使用addService添加该服务。
@@ -1810,7 +1805,7 @@ try {
         console.info('characterUuid is: ' + service.characteristics[i].characteristicUuid);
     }
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -1847,10 +1842,9 @@ server端获取本端已添加的服务能力。
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 let server: ble.GattServer = ble.createGattServer();
 try {
     let services: ble.GattService[] = server.getServices();
@@ -1859,7 +1853,7 @@ try {
         console.info('serviceUuid is: ' + services[i].serviceUuid);
     }
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -1890,15 +1884,14 @@ close(): void
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 let server: ble.GattServer = ble.createGattServer();
 try {
     server.close();
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -1943,7 +1936,7 @@ connect(deviceId: string, autoConnect?: boolean): void
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
 try {
@@ -1993,7 +1986,7 @@ disconnect(deviceId: string): void
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
 try {
@@ -2010,7 +2003,7 @@ try {
 
 notifyCharacteristicChanged(deviceId: string, notifyCharacteristic: NotifyCharacteristic, callback: AsyncCallback&lt;void&gt;): void
 
-server端发送特征值变化通知或者指示给client端。使用Callback异步回调。
+server端发送特征值变化通知或者指示给client端。使用callback异步回调。
 
 - 建议该特征值的Client Characteristic Configuration描述符（UUID：00002902-0000-1000-8000-00805f9b34fb）notification（通知）或indication（指示）能力已被使能。
 - 蓝牙标准协议规定Client Characteristic Configuration描述符的数据内容长度为2字节，bit0和bit1分别表示notification（通知）和indication（指示）能力是否使能，例如bit0 = 1表示notification enabled。
@@ -2046,10 +2039,10 @@ server端发送特征值变化通知或者指示给client端。使用Callback异
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 let arrayBufferC = new ArrayBuffer(8);
 let notifyCharacter: ble.NotifyCharacteristic = {
     serviceUuid: '00001810-0000-1000-8000-00805F9B34FB',
@@ -2061,13 +2054,13 @@ try {
     let gattServer: ble.GattServer = ble.createGattServer();
     gattServer.notifyCharacteristicChanged('11:22:33:44:55:66', notifyCharacter, (err: BusinessError) => {
         if (err) {
-            console.error('notifyCharacteristicChanged callback failed');
+            console.error(`Failed to notify characteristic changed. Code: ${err.code}, message: ${err.message}`);
         } else {
-            console.info('notifyCharacteristicChanged callback successful');
+            console.info('Succeeded in notifying characteristic changed.');
         }
     });
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -2102,7 +2095,7 @@ server端发送特征值变化通知或者指示给client端。使用Promise异�
 
 | 类型                  | 说明            |
 | ------------------- | ------------- |
-| Promise&lt;void&gt; | Promise对象。无返回结果的Promise对象。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码**：
 
@@ -2117,10 +2110,9 @@ server端发送特征值变化通知或者指示给client端。使用Promise异�
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 let arrayBufferC = new ArrayBuffer(8);
 let notifyCharacter: ble.NotifyCharacteristic = {
     serviceUuid: '00001810-0000-1000-8000-00805F9B34FB',
@@ -2131,10 +2123,10 @@ let notifyCharacter: ble.NotifyCharacteristic = {
 try {
     let gattServer: ble.GattServer = ble.createGattServer();
     gattServer.notifyCharacteristicChanged('11:22:33:44:55:66', notifyCharacter).then(() => {
-        console.info('notifyCharacteristicChanged promise successful');
+        console.info('Succeeded in notifying characteristic changed.');
     });
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -2179,10 +2171,9 @@ client请求是指通过下述接口订阅回调收到的请求消息：
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 /* send response */
 let arrayBufferCCC = new ArrayBuffer(8);
 let cccValue = new Uint8Array(arrayBufferCCC);
@@ -2198,7 +2189,7 @@ try {
     let gattServer: ble.GattServer = ble.createGattServer();
     gattServer.sendResponse(serverResponse);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -2207,7 +2198,7 @@ try {
 
 on(type: 'characteristicRead', callback: Callback&lt;CharacteristicReadRequest&gt;): void
 
-server端订阅client的特征值读请求事件，server端收到该事件后需要调用[sendResponse](#sendresponse)接口回复client。使用Callback异步回调。
+server端订阅client的特征值读请求事件，server端收到该事件后需要调用[sendResponse](#sendresponse)接口回复client。使用callback异步回调。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -2231,13 +2222,11 @@ server端订阅client的特征值读请求事件，server端收到该事件后�
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
-|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.<br>适用版本：10-24                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 let arrayBufferCCC = new ArrayBuffer(8);
 let cccValue = new Uint8Array(arrayBufferCCC);
 cccValue[0] = 1;
@@ -2253,7 +2242,7 @@ function ReadCharacteristicReq(characteristicReadRequest: ble.CharacteristicRead
     try {
         gattServer.sendResponse(serverResponse);
     } catch (err) {
-        console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+        console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
     }
 }
 gattServer.on('characteristicRead', ReadCharacteristicReq);
@@ -2288,18 +2277,16 @@ server端取消订阅client的特征值读请求事件。
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
-|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
     let gattServer: ble.GattServer = ble.createGattServer();
     gattServer.off('characteristicRead');
 } catch (err) {
-    console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -2332,13 +2319,11 @@ server端订阅client的特征值写请求事件，server端收到该事件后�
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
-|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.<br>适用版本：10-24                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 let arrayBufferCCC = new ArrayBuffer(8);
 let cccValue = new Uint8Array(arrayBufferCCC);
 let gattServer: ble.GattServer = ble.createGattServer();
@@ -2357,7 +2342,7 @@ function WriteCharacteristicReq(characteristicWriteRequest: ble.CharacteristicWr
     try {
         gattServer.sendResponse(serverResponse);
     } catch (err) {
-        console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+        console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
     }
 }
 gattServer.on('characteristicWrite', WriteCharacteristicReq);
@@ -2392,18 +2377,16 @@ server端取消订阅client的特征值写请求事件。
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
-|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
     let gattServer: ble.GattServer = ble.createGattServer();
     gattServer.off('characteristicWrite');
 } catch (err) {
-    console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -2436,13 +2419,11 @@ server端订阅client的描述符读请求事件，server端收到该事件后�
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
-|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.<br>适用版本：10-24                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 let arrayBufferDesc = new ArrayBuffer(8);
 let descValue = new Uint8Array(arrayBufferDesc);
 descValue[0] = 1;
@@ -2458,7 +2439,7 @@ function ReadDescriptorReq(descriptorReadRequest: ble.DescriptorReadRequest) {
     try {
         gattServer.sendResponse(serverResponse);
     } catch (err) {
-        console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+        console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
     }
 }
 gattServer.on('descriptorRead', ReadDescriptorReq);
@@ -2493,18 +2474,16 @@ server端取消订阅client的描述符读请求事件。
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
-|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
     let gattServer: ble.GattServer = ble.createGattServer();
     gattServer.off('descriptorRead');
 } catch (err) {
-    console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -2537,13 +2516,11 @@ server端订阅client的描述符写请求事件，server端收到该事件后�
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
-|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.<br>适用版本：10-24                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 let arrayBufferDesc = new ArrayBuffer(8);
 let descValue = new Uint8Array(arrayBufferDesc);
 let gattServer: ble.GattServer = ble.createGattServer();
@@ -2562,7 +2539,7 @@ function WriteDescriptorReq(descriptorWriteRequest: ble.DescriptorWriteRequest) 
     try {
         gattServer.sendResponse(serverResponse);
     } catch (err) {
-        console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+        console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
     }
 }
 gattServer.on('descriptorWrite', WriteDescriptorReq);
@@ -2597,18 +2574,16 @@ server端取消订阅client的描述符写请求事件。
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
-|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
 let gattServer: ble.GattServer = ble.createGattServer();
 gattServer.off('descriptorWrite');
 } catch (err) {
-    console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -2617,7 +2592,7 @@ gattServer.off('descriptorWrite');
 
 on(type: 'connectionStateChange', callback: Callback&lt;BLEConnectionChangeState&gt;): void
 
-server端订阅GATT profile协议的连接状态变化事件。使用Callback异步回调。
+server端订阅GATT profile协议的连接状态变化事件。使用callback异步回调。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -2641,14 +2616,12 @@ server端订阅GATT profile协议的连接状态变化事件。使用Callback异
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
-|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.<br>适用版本：10-24                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 
-**示例**：
+**示例：**
 
 ```js
 import { constant } from '@kit.ConnectivityKit';
-import { BusinessError } from '@kit.BasicServicesKit';
 let connected = (bleConnectionChangeState: ble.BLEConnectionChangeState) => {
     let deviceId: string = bleConnectionChangeState.deviceId;
     let status: constant.ProfileConnectionState = bleConnectionChangeState.state;
@@ -2657,7 +2630,7 @@ try {
     let gattServer: ble.GattServer = ble.createGattServer();
     gattServer.on('connectionStateChange', connected);
 } catch (err) {
-    console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -2690,18 +2663,16 @@ server端取消订阅GATT profile协议的连接状态变化事件。
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
-|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
     let gattServer: ble.GattServer = ble.createGattServer();
     gattServer.off('connectionStateChange');
 } catch (err) {
-    console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -2710,7 +2681,7 @@ try {
 
 on(type: 'BLEMtuChange', callback: Callback&lt;number&gt;): void
 
-server端订阅MTU（最大传输单元）大小变更事件。使用Callback异步回调。
+server端订阅MTU（最大传输单元）大小变更事件。使用callback异步回调。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -2732,20 +2703,18 @@ server端订阅MTU（最大传输单元）大小变更事件。使用Callback异
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
-|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
     let gattServer: ble.GattServer = ble.createGattServer();
     gattServer.on('BLEMtuChange', (mtu: number) => {
     console.info('BLEMtuChange, mtu: ' + mtu);
     });
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -2776,18 +2745,16 @@ server端取消订阅MTU（最大传输单元）大小变更事件。
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
-|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
     let gattServer: ble.GattServer = ble.createGattServer();
     gattServer.off('BLEMtuChange');
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -2827,16 +2794,15 @@ getConnectedState(deviceId: string): ProfileConnectionState
 |2900003 | Bluetooth disabled.            |
 |2900099 | Operation failed.              |
 
-**示例**：
+**示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 let gattServer: ble.GattServer = ble.createGattServer();
 let deviceId: string = '11:22:33:44:55:66';
 try {
     let result: ble.ProfileConnectionState = gattServer.getConnectedState(deviceId);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -2879,7 +2845,7 @@ readPhy(deviceId: string): Promise&lt;PhyValue&gt;
 |2900099 | Operation failed.              |
 |2901003 | The connection is not established. |
 
-**示例**：
+**示例：**
 
 ```js
 let gattServer: ble.GattServer = ble.createGattServer();
@@ -2934,7 +2900,7 @@ server端设置和指定设备连接链路的物理通道类型。使用Promise�
 |2900099 | Operation failed.              |
 |2901003 | The connection is not established. |
 
-**示例**：
+**示例：**
 
 ```js
 let gattServer: ble.GattServer = ble.createGattServer();
@@ -2954,7 +2920,7 @@ try {
 
 onBlePhyUpdate(callback: Callback&lt;PhyValue&gt;): void
 
-订阅物理通道类型变更事件。使用Callback异步回调。
+订阅物理通道类型变更事件。使用callback异步回调。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -2977,7 +2943,7 @@ onBlePhyUpdate(callback: Callback&lt;PhyValue&gt;): void
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 
-**示例**：
+**示例：**
 
 ```js
 function BlePhyCallback(data:ble.PhyValue) {
@@ -2995,7 +2961,7 @@ try {
 
 offBlePhyUpdate(callback?: Callback&lt;PhyValue&gt;): void
 
-取消订阅物理通道类型变更事件。使用Callback异步回调。
+取消订阅物理通道类型变更事件。使用callback异步回调。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -3018,7 +2984,7 @@ offBlePhyUpdate(callback?: Callback&lt;PhyValue&gt;): void
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 
-**示例**：
+**示例：**
 
 ```js
 function BlePhyCallback(data:ble.PhyValue) {
@@ -3039,6 +3005,12 @@ GATT客户端类，提供了和服务端进行连接和数据传输等操作方�
 
 - 使用该类的方法前，需通过[createGattClientDevice](#blecreategattclientdevice)方法构造该类的实例。
 - 通过创建不同的该类实例，可以管理多路GATT连接。
+
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**模型约束**：此接口仅可在Stage模型下使用。
 
 ### connect
 
@@ -3070,15 +3042,14 @@ client端主动发起和server蓝牙设备的GATT协议连接。
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
     let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.connect();
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -3111,15 +3082,14 @@ client断开与远端蓝牙低功耗设备的连接。
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
     let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.disconnect();
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -3150,15 +3120,14 @@ close(): void
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
     let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.close();
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -3167,7 +3136,7 @@ try {
 
 getDeviceName(callback: AsyncCallback&lt;string&gt;): void
 
-client获取server端设备名称。使用Callback异步回调。
+client获取server端设备名称。使用callback异步回调。
 
 需先调用[connect](#connect)方法，等GATT profile连接成功后才能使用。
 
@@ -3192,12 +3161,11 @@ client获取server端设备名称。使用Callback异步回调。
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
-|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.          |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
 import { ble, constant } from '@kit.ConnectivityKit';
@@ -3246,7 +3214,7 @@ client获取server端设备名称。使用Promise异步回调。
 
 | 类型                    | 说明                                 |
 | --------------------- | ---------------------------------- |
-| Promise&lt;string&gt; | Promise对象，携带server端设备名称。 |
+| Promise&lt;string&gt; | Promise对象，返回server端设备名称。 |
 
 **错误码**：
 
@@ -3255,16 +3223,14 @@ client获取server端设备名称。使用Promise异步回调。
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
-|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.             |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
 import { ble, constant } from '@kit.ConnectivityKit';
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 let gattClient: ble.GattClientDevice = ble.createGattClientDevice("11:22:33:44:55:66");
 gattClient.on('BLEConnectionStateChange', ConnectStateChanged);
 function ConnectStateChanged(state: ble.BLEConnectionChangeState) {
@@ -3280,7 +3246,7 @@ function ConnectStateChanged(state: ble.BLEConnectionChangeState) {
 try {
     gattClient.connect();
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -3289,7 +3255,7 @@ try {
 
 getServices(callback: AsyncCallback&lt;Array&lt;GattService&gt;&gt;): void
 
-client获取server端支持的所有服务能力，即服务发现流程。使用Callback异步回调。
+client获取server端支持的所有服务能力，即服务发现流程。使用callback异步回调。
 
 - 需先调用[connect](#connect)方法，等GATT profile连接成功后才能使用。
 - 应用调用该方法后，才能调用其他读写特征值、描述符等其他方法，且需确保server支持的服务能力中包含需要操作的特征值或描述符。包含接口如下所示：
@@ -3322,16 +3288,15 @@ client获取server端支持的所有服务能力，即服务发现流程。使�
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
-|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.            |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
 import { ble, constant } from '@kit.ConnectivityKit';
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 // callback 模式。
 let getServices = (code: BusinessError, gattServices: Array<ble.GattService>) => {
     if (code && code.code != 0) {
@@ -3357,7 +3322,7 @@ try {
     device.on('BLEConnectionStateChange', ConnectStateChanged);
     device.connect();
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -3391,16 +3356,14 @@ client端获取server端支持的所有服务能力，即服务发现流程。�
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
-|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.          |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
 import { ble, constant } from '@kit.ConnectivityKit';
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 // Promise 模式。
 let device: ble.GattClientDevice = ble.createGattClientDevice("11:22:33:44:55:66");
 function ConnectStateChanged(state: ble.BLEConnectionChangeState) {
@@ -3416,7 +3379,7 @@ try {
     device.on('BLEConnectionStateChange', ConnectStateChanged);
     device.connect();
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -3457,7 +3420,7 @@ client端刷新已连接server端设备的服务信息。使用Promise异步回�
 |2900099 | Operation failed.                        |
 |2901003 | The connection is not established.                        |
 
-**示例**：
+**示例：**
 
 ```js
 import { constant } from '@kit.ConnectivityKit';
@@ -3493,7 +3456,7 @@ try {
 
 readCharacteristicValue(characteristic: BLECharacteristic, callback: AsyncCallback&lt;BLECharacteristic&gt;): void
 
-client端从指定的server端特征值读取数据。使用Callback异步回调。<br>
+client端从指定的server端特征值读取数据。使用callback异步回调。<br>
 - 需要先调用[getServices](#getservices)，获取到server端所有支持的能力，且包含指定的入参特征值UUID；否则会读取失败。<br>
 - 异步回调结果返回后，才能调用下一次读取或者写入操作，如[readCharacteristicValue](#readcharacteristicvalue)、[readDescriptorValue](#readdescriptorvalue)、[writeCharacteristicValue](#writecharacteristicvalue)、[writeDescriptorValue](#writedescriptorvalue)、[setCharacteristicChangeNotification](#setcharacteristicchangenotification)和[setCharacteristicChangeIndication](#setcharacteristicchangeindication)。<br>
 - 读取特征值过程中，需确保[BLECharacteristic](#blecharacteristic)入参特征值的serviceUuid、characteristicUuid准确。characteristicValue表示的数据内容长度可由用户任意指定，不会影响实际读取到的特征值数据内容。
@@ -3523,19 +3486,19 @@ client端从指定的server端特征值读取数据。使用Callback异步回调
 |401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
-|2900011 | The operation is busy. The last operation is not complete.<br>适用版本：20+             |
+|2900011 | The operation is busy. The last operation is not complete. <br>适用版本：20+             |
 |2900099 | Operation failed.                        |
 |2901000 | Read forbidden.                         |
-|2901003 | The connection is not established.<br>适用版本：20+                |
-|2901004 | The connection is congested.<br>适用版本：20+                |
-|2901005 | The connection is not encrypted.<br>适用版本：20+                |
-|2901006 | The connection is not authenticated.<br>适用版本：20+                |
-|2901007 | The connection is not authorized.<br>适用版本：20+                |
+|2901003 | The connection is not established. <br>适用版本：20+                |
+|2901004 | The connection is congested. <br>适用版本：20+                |
+|2901005 | The connection is not encrypted. <br>适用版本：20+                |
+|2901006 | The connection is not authenticated. <br>适用版本：20+                |
+|2901007 | The connection is not authorized. <br>适用版本：20+                |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 function readCcc(code: BusinessError, BLECharacteristic: ble.BLECharacteristic) {
   if (code.code != 0) {
       return;
@@ -3565,7 +3528,7 @@ try {
     let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.readCharacteristicValue(characteristic, readCcc);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -3607,19 +3570,18 @@ client端从指定的server端特征值读取数据。使用Promise异步回调�
 |401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
-|2900011 | The operation is busy. The last operation is not complete.<br>适用版本：20+             |
+|2900011 | The operation is busy. The last operation is not complete. <br>适用版本：20+             |
 |2900099 | Operation failed.                        |
 |2901000 | Read forbidden.                         |
-|2901003 | The connection is not established.<br>适用版本：20+                |
-|2901004 | The connection is congested.<br>适用版本：20+                |
-|2901005 | The connection is not encrypted.<br>适用版本：20+                |
-|2901006 | The connection is not authenticated.<br>适用版本：20+                |
-|2901007 | The connection is not authorized.<br>适用版本：20+                |
+|2901003 | The connection is not established. <br>适用版本：20+                |
+|2901004 | The connection is congested. <br>适用版本：20+                |
+|2901005 | The connection is not encrypted. <br>适用版本：20+                |
+|2901006 | The connection is not authenticated. <br>适用版本：20+                |
+|2901007 | The connection is not authorized. <br>适用版本：20+                |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 let descriptors: Array<ble.BLEDescriptor> = [];
 let bufferDesc = new ArrayBuffer(2);
 let descV = new Uint8Array(bufferDesc);
@@ -3640,7 +3602,7 @@ try {
     let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.readCharacteristicValue(characteristic);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -3649,7 +3611,7 @@ try {
 
 readDescriptorValue(descriptor: BLEDescriptor, callback: AsyncCallback&lt;BLEDescriptor&gt;): void
 
-client端从指定的server端描述符读取数据。使用Callback异步回调。<br>
+client端从指定的server端描述符读取数据。使用callback异步回调。<br>
 - 需要先调用[getServices](#getservices)，获取到server端所有支持的能力，且包含指定的入参描述符UUID；否则会读取失败。<br>
 - 异步回调结果返回后，才能调用下一次读取或者写入操作，如[readCharacteristicValue](#readcharacteristicvalue)、[readDescriptorValue](#readdescriptorvalue)、[writeCharacteristicValue](#writecharacteristicvalue)、[writeDescriptorValue](#writedescriptorvalue)、[setCharacteristicChangeNotification](#setcharacteristicchangenotification)和[setCharacteristicChangeIndication](#setcharacteristicchangeindication)。
 - 读取描述符过程中，需确保[BLEDescriptor](#bledescriptor)入参描述符的serviceUuid、characteristicUuid、descriptorUuid准确。descriptorValue表示的数据内容长度可由用户任意指定，不会影响实际读取到的描述符数据内容。
@@ -3677,19 +3639,19 @@ client端从指定的server端描述符读取数据。使用Callback异步回调
 |401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
-|2900011 | The operation is busy. The last operation is not complete.<br>适用版本：20+             |
+|2900011 | The operation is busy. The last operation is not complete. <br>适用版本：20+             |
 |2900099 | Operation failed.                        |
 |2901000 | Read forbidden.                         |
-|2901003 | The connection is not established.<br>适用版本：20+                |
-|2901004 | The connection is congested.<br>适用版本：20+                |
-|2901005 | The connection is not encrypted.<br>适用版本：20+                |
-|2901006 | The connection is not authenticated.<br>适用版本：20+                |
-|2901007 | The connection is not authorized.<br>适用版本：20+                |
+|2901003 | The connection is not established. <br>适用版本：20+                |
+|2901004 | The connection is congested. <br>适用版本：20+                |
+|2901005 | The connection is not encrypted. <br>适用版本：20+                |
+|2901006 | The connection is not authenticated. <br>适用版本：20+                |
+|2901007 | The connection is not authorized. <br>适用版本：20+                |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 function readDesc(code: BusinessError, BLEDescriptor: ble.BLEDescriptor) {
     if (code.code != 0) {
         return;
@@ -3712,7 +3674,7 @@ try {
     let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.readDescriptorValue(descriptor, readDesc);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -3754,19 +3716,18 @@ client端从指定的server端描述符读取数据。使用Promise异步回调�
 |401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.               |
-|2900011 | The operation is busy. The last operation is not complete.<br>适用版本：20+             |
+|2900011 | The operation is busy. The last operation is not complete. <br>适用版本：20+             |
 |2900099 | Operation failed.                        |
 |2901000 | Read forbidden.                         |
-|2901003 | The connection is not established.<br>适用版本：20+                |
-|2901004 | The connection is congested.<br>适用版本：20+                |
-|2901005 | The connection is not encrypted.<br>适用版本：20+                |
-|2901006 | The connection is not authenticated.<br>适用版本：20+                |
-|2901007 | The connection is not authorized.<br>适用版本：20+                |
+|2901003 | The connection is not established. <br>适用版本：20+                |
+|2901004 | The connection is congested. <br>适用版本：20+                |
+|2901005 | The connection is not encrypted. <br>适用版本：20+                |
+|2901006 | The connection is not authenticated. <br>适用版本：20+                |
+|2901007 | The connection is not authorized. <br>适用版本：20+                |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 let bufferDesc = new ArrayBuffer(2);
 let descV = new Uint8Array(bufferDesc);
 descV[0] = 0; // 以Client Characteristic Configuration描述符为例，表示bit0、bit1均为0，notification和indication均不开启
@@ -3780,7 +3741,7 @@ try {
     let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.readDescriptorValue(descriptor);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -3789,7 +3750,7 @@ try {
 
 writeCharacteristicValue(characteristic: BLECharacteristic, writeType: GattWriteType, callback: AsyncCallback&lt;void&gt;): void
 
-client端向指定的server端特征值写入数据。使用Callback异步回调。<br>
+client端向指定的server端特征值写入数据。使用callback异步回调。<br>
 - 需要先调用[getServices](#getservices)，获取到server端所有支持的能力，且包含指定的入参特征值UUID；否则会写入失败。<br>
 - 异步回调结果返回后，才能调用下一次读取或者写入操作，如[readCharacteristicValue](#readcharacteristicvalue)、[readDescriptorValue](#readdescriptorvalue)、[writeCharacteristicValue](#writecharacteristicvalue)、[writeDescriptorValue](#writedescriptorvalue)、[setCharacteristicChangeNotification](#setcharacteristicchangenotification)和[setCharacteristicChangeIndication](#setcharacteristicchangeindication)。<br>
 - 应用单次可写入的特征值数据长度限制为（MTU-3）字节。调用方可根据实际需要通过[setBLEMtuSize](#setblemtusize)接口指定MTU大小，进而修改单次可写入的特征值数据长度。
@@ -3820,19 +3781,19 @@ client端向指定的server端特征值写入数据。使用Callback异步回调
 |401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
-|2900011 | The operation is busy. The last operation is not complete.<br>适用版本：20+             |
+|2900011 | The operation is busy. The last operation is not complete. <br>适用版本：20+             |
 |2900099 | Operation failed.                        |
 |2901001 | Write forbidden.                        |
-|2901003 | The connection is not established.<br>适用版本：20+                |
-|2901004 | The connection is congested.<br>适用版本：20+                |
-|2901005 | The connection is not encrypted.<br>适用版本：20+                |
-|2901006 | The connection is not authenticated.<br>适用版本：20+                |
-|2901007 | The connection is not authorized.<br>适用版本：20+                |
+|2901003 | The connection is not established. <br>适用版本：20+                |
+|2901004 | The connection is congested. <br>适用版本：20+                |
+|2901005 | The connection is not encrypted. <br>适用版本：20+                |
+|2901006 | The connection is not authenticated. <br>适用版本：20+                |
+|2901007 | The connection is not authorized. <br>适用版本：20+                |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 let descriptors: Array<ble.BLEDescriptor> = [];
 let bufferDesc = new ArrayBuffer(2);
 let descV = new Uint8Array(bufferDesc);
@@ -3852,13 +3813,13 @@ function writeCharacteristicValueCallBack(code: BusinessError) {
     if (code != null) {
         return;
     }
-    console.info('bluetooth writeCharacteristicValue success');
+    console.info('Succeeded in writing characteristic value.');
 }
 try {
     let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.writeCharacteristicValue(characteristic, ble.GattWriteType.WRITE, writeCharacteristicValueCallBack);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -3891,7 +3852,7 @@ client端向指定的server端特征值写入数据。使用Promise异步回调�
 
 | 类型                                       | 说明                         |
 | ---------------------------------------- | -------------------------- |
-| Promise&lt;void&gt; | Promise对象。无返回结果的Promise对象。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码**：
 
@@ -3903,19 +3864,18 @@ client端向指定的server端特征值写入数据。使用Promise异步回调�
 |401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
-|2900011 | The operation is busy. The last operation is not complete.<br>适用版本：20+             |
+|2900011 | The operation is busy. The last operation is not complete. <br>适用版本：20+             |
 |2900099 | Operation failed.                        |
 |2901001 | Write forbidden.                        |
-|2901003 | The connection is not established.<br>适用版本：20+                |
-|2901004 | The connection is congested.<br>适用版本：20+                |
-|2901005 | The connection is not encrypted.<br>适用版本：20+                |
-|2901006 | The connection is not authenticated.<br>适用版本：20+                |
-|2901007 | The connection is not authorized.<br>适用版本：20+                |
+|2901003 | The connection is not established. <br>适用版本：20+                |
+|2901004 | The connection is congested. <br>适用版本：20+                |
+|2901005 | The connection is not encrypted. <br>适用版本：20+                |
+|2901006 | The connection is not authenticated. <br>适用版本：20+                |
+|2901007 | The connection is not authorized. <br>适用版本：20+                |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 let descriptors: Array<ble.BLEDescriptor>  = [];
 let bufferDesc = new ArrayBuffer(2);
 let descV = new Uint8Array(bufferDesc);
@@ -3935,7 +3895,7 @@ try {
     let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.writeCharacteristicValue(characteristic, ble.GattWriteType.WRITE);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -3944,7 +3904,7 @@ try {
 
 writeDescriptorValue(descriptor: BLEDescriptor, callback: AsyncCallback&lt;void&gt;): void
 
-client端向指定的server端描述符写入数据。使用Callback异步回调。<br>
+client端向指定的server端描述符写入数据。使用callback异步回调。<br>
 - 需要先调用[getServices](#getservices)，获取到server端所有支持的能力，且包含指定的入参描述符UUID；否则会写入失败。<br>
 - 异步回调结果返回后，才能调用下一次读取或者写入操作，如[readCharacteristicValue](#readcharacteristicvalue)、[readDescriptorValue](#readdescriptorvalue)、[writeCharacteristicValue](#writecharacteristicvalue)、[writeDescriptorValue](#writedescriptorvalue)、[setCharacteristicChangeNotification](#setcharacteristicchangenotification)和[setCharacteristicChangeIndication](#setcharacteristicchangeindication)。<br>
 - 应用单次可写入的描述符数据长度限制为（MTU-3）字节。调用方可根据实际需要通过[setBLEMtuSize](#setblemtusize)接口指定MTU大小，进而修改单次可写入的描述符数据长度。<br>
@@ -3975,19 +3935,19 @@ client端向指定的server端描述符写入数据。使用Callback异步回调
 |401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
-|2900011 | The operation is busy. The last operation is not complete.<br>适用版本：20+             |
+|2900011 | The operation is busy. The last operation is not complete. <br>适用版本：20+             |
 |2900099 | Operation failed.                        |
 |2901001 | Write forbidden.                         |
-|2901003 | The connection is not established.<br>适用版本：20+                 |
-|2901004 | The connection is congested.<br>适用版本：20+                 |
-|2901005 | The connection is not encrypted.<br>适用版本：20+                 |
-|2901006 | The connection is not authenticated.<br>适用版本：20+                 |
-|2901007 | The connection is not authorized.<br>适用版本：20+                |
+|2901003 | The connection is not established. <br>适用版本：20+                 |
+|2901004 | The connection is congested. <br>适用版本：20+                 |
+|2901005 | The connection is not encrypted. <br>适用版本：20+                 |
+|2901006 | The connection is not authenticated. <br>适用版本：20+                 |
+|2901007 | The connection is not authorized. <br>适用版本：20+                |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 let bufferDesc = new ArrayBuffer(2);
 let descV = new Uint8Array(bufferDesc);
 descV[0] = 0; // 以Client Characteristic Configuration描述符为例，表示bit0、bit1均为0，notification和indication均不开启
@@ -4001,13 +3961,13 @@ try {
     let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.writeDescriptorValue(descriptor, (err: BusinessError) => {
         if (err) {
-            console.error('writeDescriptorValue callback failed');
+            console.error(`Failed to write descriptor value. Code: ${err.code}, message: ${err.message}`);
         } else {
-            console.info('writeDescriptorValue callback successful');
+            console.info('Succeeded in writing descriptor value.');
         }
     });
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -4040,7 +4000,7 @@ client端向指定的server端描述符写入数据。使用Promise异步回调�
 
 | 类型                                       | 说明                         |
 | ---------------------------------------- | -------------------------- |
-| Promise&lt;void&gt; | Promise对象。无返回结果的Promise对象。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码**：
 
@@ -4052,19 +4012,18 @@ client端向指定的server端描述符写入数据。使用Promise异步回调�
 |401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
-|2900011 | The operation is busy. The last operation is not complete.<br>适用版本：20+             |
+|2900011 | The operation is busy. The last operation is not complete. <br>适用版本：20+             |
 |2900099 | Operation failed.                        |
 |2901001 | Write forbidden.                        |
-|2901003 | The connection is not established.<br>适用版本：20+                |
-|2901004 | The connection is congested.<br>适用版本：20+                |
-|2901005 | The connection is not encrypted.<br>适用版本：20+                |
-|2901006 | The connection is not authenticated.<br>适用版本：20+                |
-|2901007 | The connection is not authorized.<br>适用版本：20+                |
+|2901003 | The connection is not established. <br>适用版本：20+                |
+|2901004 | The connection is congested. <br>适用版本：20+                |
+|2901005 | The connection is not encrypted. <br>适用版本：20+                |
+|2901006 | The connection is not authenticated. <br>适用版本：20+                |
+|2901007 | The connection is not authorized. <br>适用版本：20+                |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 let bufferDesc = new ArrayBuffer(2);
 let descV = new Uint8Array(bufferDesc);
 descV[0] = 0; // 以Client Characteristic Configuration描述符为例，表示bit0、bit1均为0，notification和indication均不开启
@@ -4077,10 +4036,10 @@ let descriptor: ble.BLEDescriptor = {
 try {
     let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.writeDescriptorValue(descriptor).then(() => {
-        console.info('writeDescriptorValue promise success');
+        console.info('Succeeded in writing descriptor value.');
     });
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -4089,7 +4048,7 @@ try {
 
 getRssiValue(callback: AsyncCallback&lt;number&gt;): void
 
-client端获取GATT连接链路信号强度 (Received Signal Strength Indication, RSSI)。使用Callback异步回调。<br>
+client端获取GATT连接链路信号强度 (Received Signal Strength Indication, RSSI)。使用callback异步回调。<br>
 - 需先调用[connect](#connect)方法，等GATT profile连接成功后才能使用。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
@@ -4113,13 +4072,12 @@ client端获取GATT连接链路信号强度 (Received Signal Strength Indication
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
-|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.         |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
-|2900011 | The operation is busy. The last operation is not complete.<br>适用版本：20-21 |
+|2900011 | The operation is busy. The last operation is not complete. <br>适用版本：20-21 |
 |2900099 | Operation failed.                        |
-|2901003 | The connection is not established.<br>适用版本：20+                |
+|2901003 | The connection is not established. <br>适用版本：20+                |
 
-**示例**：
+**示例：**
 
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -4159,7 +4117,7 @@ client端获取GATT连接链路信号强度 (Received Signal Strength Indication
 
 | 类型                    | 说明                                |
 | --------------------- | --------------------------------- |
-| Promise&lt;number&gt; | Promise对象。返回链路的信号强度，单位：dBm。 |
+| Promise&lt;number&gt; | Promise对象，返回链路的信号强度，单位：dBm。 |
 
 **错误码**：
 
@@ -4168,16 +4126,14 @@ client端获取GATT连接链路信号强度 (Received Signal Strength Indication
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
-|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.               |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
-|2900011 | The operation is busy. The last operation is not complete.<br>适用版本：20-21 |
+|2900011 | The operation is busy. The last operation is not complete. <br>适用版本：20-21 |
 |2900099 | Operation failed.                        |
-|2901003 | The connection is not established.<br>适用版本：20+                |
+|2901003 | The connection is not established. <br>适用版本：20+                |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 // promise
 try {
     let gattClient: ble.GattClientDevice = ble.createGattClientDevice("11:22:33:44:55:66");
@@ -4185,7 +4141,7 @@ try {
         console.info('rssi' + JSON.stringify(data));
     })
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -4221,20 +4177,18 @@ client端同server端协商[MTU](../../connectivity/bluetooth/terminology.md#max
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
-|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
     let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.setBLEMtuSize(128);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -4243,7 +4197,7 @@ try {
 
 setBLEMtu(mtu: number): Promise&lt;number&gt;
 
-client端同server端协商[MTU](../../connectivity/bluetooth/terminology.md#maximum-transmission-unit-mtu最大传输单元)（最大传输单元）大小。与[setBLEMtuSize](#setblemtusize)相比，本接口直接通过Promise返回实际协商成功的MTU结果，无需额外订阅[on('BLEMtuChange')](#onblemtuchange-1)事件获取协商结果。<br>
+client端同server端协商[MTU](../../connectivity/bluetooth/terminology.md#maximum-transmission-unit-mtu最大传输单元)（最大传输单元）大小。与[setBLEMtuSize](#setblemtusize)相比，本接口直接通过Promise返回实际协商成功的MTU结果，无需额外订阅[on('BLEMtuChange')](#onblemtuchange-1)事件获取协商结果。使用Promise异步回调。<br>
 - 需先调用[connect](#connect-1)方法，等GATT profile连接成功后才能使用。<br>
 - 应用调用该接口后，本端设备会向对端设备发起MTU协商请求。
 - 需保证入参符合取值范围，不在取值范围内会直接返回异常。<br>
@@ -4285,7 +4239,7 @@ client端同server端协商[MTU](../../connectivity/bluetooth/terminology.md#max
 |2901003 | The connection is not established.                |
 
 
-**示例**：
+**示例：**
 
 ```js
 try {
@@ -4303,7 +4257,7 @@ try {
 
 setCharacteristicChangeNotification(characteristic: BLECharacteristic, enable: boolean, callback: AsyncCallback&lt;void&gt;): void
 
-client端启用或者禁用接收server端特征值内容变更通知的能力。使用Callback异步回调。<br>
+client端启用或者禁用接收server端特征值内容变更通知的能力。使用callback异步回调。<br>
 - 需要先调用[getServices](#getservices)，获取到server端所有支持的能力，且需包含指定的入参特征值UUID。<br>
 - server端对应的特征值需包含标准协议定义的Client Characteristic Configuration描述符UUID（00002902-0000-1000-8000-00805f9b34fb），server端才能支持发送变更通知。<br>
 - 若启用该能力，系统蓝牙服务会自动往server端写Client Characteristic Configuration描述符，启用server端的通知能力。<br>
@@ -4338,14 +4292,14 @@ client端启用或者禁用接收server端特征值内容变更通知的能力�
 |401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
-|2900011 | The operation is busy. The last operation is not complete.<br>适用版本：20+             |
+|2900011 | The operation is busy. The last operation is not complete. <br>适用版本：20+             |
 |2900099 | Operation failed.                        |
-|2901003 | The connection is not established.<br>适用版本：20+                |
+|2901003 | The connection is not established. <br>适用版本：20+                |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 // 创建descriptors。
 let descriptors: Array<ble.BLEDescriptor> = [];
 let arrayBuffer = new ArrayBuffer(2);
@@ -4362,13 +4316,13 @@ try {
     let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.setCharacteristicChangeNotification(characteristic, false, (err: BusinessError) => {
         if (err) {
-            console.error('notifyCharacteristicChanged callback failed');
+            console.error(`Failed to set characteristic change notification. Code: ${err.code}, message: ${err.message}`);
         } else {
-            console.info('notifyCharacteristicChanged callback successful');
+            console.info('Succeeded in setting characteristic change notification.');
         }
     });
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 
 ```
@@ -4406,7 +4360,7 @@ client端启用或者禁用接收server端特征值内容变更通知的能力�
 
 | 类型                                       | 说明                         |
 | ---------------------------------------- | -------------------------- |
-| Promise&lt;void&gt; | Promise对象。无返回结果的Promise对象。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码**：
 
@@ -4418,14 +4372,13 @@ client端启用或者禁用接收server端特征值内容变更通知的能力�
 |401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
-|2900011 | The operation is busy. The last operation is not complete.<br>适用版本：20+             |
+|2900011 | The operation is busy. The last operation is not complete. <br>适用版本：20+             |
 |2900099 | Operation failed.                        |
-|2901003 | The connection is not established.<br>适用版本：20+                |
+|2901003 | The connection is not established. <br>适用版本：20+                |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 // 创建descriptors。
 let descriptors: Array<ble.BLEDescriptor> = [];
 let arrayBuffer = new ArrayBuffer(2);
@@ -4442,7 +4395,7 @@ try {
   let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
   device.setCharacteristicChangeNotification(characteristic, false);
 } catch (err) {
-  console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+  console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 
 ```
@@ -4452,7 +4405,7 @@ try {
 
 setCharacteristicChangeIndication(characteristic: BLECharacteristic, enable: boolean, callback: AsyncCallback&lt;void&gt;): void
 
-client端启用或者禁用接收server端特征值内容变更指示的能力。使用Callback异步回调。<br>
+client端启用或者禁用接收server端特征值内容变更指示的能力。使用callback异步回调。<br>
 - 需要先调用[getServices](#getservices)，获取到server端所有支持的能力，且需包含指定的入参特征值UUID。<br>
 - server端对应的特征值需包含标准协议定义的Client Characteristic Configuration描述符UUID（00002902-0000-1000-8000-00805f9b34fb），server端才能支持发送变更指示。<br>
 - 若启用该能力，系统蓝牙服务会自动往server端写Client Characteristic Configuration描述符，启用server端的指示能力。<br>
@@ -4487,14 +4440,14 @@ client端启用或者禁用接收server端特征值内容变更指示的能力�
 |401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
-|2900011 | The operation is busy. The last operation is not complete.<br>适用版本：20+             |
+|2900011 | The operation is busy. The last operation is not complete. <br>适用版本：20+             |
 |2900099 | Operation failed.                        |
-|2901003 | The connection is not established.<br>适用版本：20+                |
+|2901003 | The connection is not established. <br>适用版本：20+                |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 // 创建descriptors。
 let descriptors: Array<ble.BLEDescriptor> = [];
 let arrayBuffer = new ArrayBuffer(2);
@@ -4511,13 +4464,13 @@ try {
   let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
   device.setCharacteristicChangeIndication(characteristic, false, (err: BusinessError) => {
     if (err) {
-      console.error('notifyCharacteristicChanged callback failed');
+      console.error(`Failed to set characteristic change indication. Code: ${err.code}, message: ${err.message}`);
     } else {
-      console.info('notifyCharacteristicChanged callback successful');
+      console.info('Succeeded in setting characteristic change indication.');
     }
   });
 } catch (err) {
-  console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+  console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 
 ```
@@ -4555,7 +4508,7 @@ client端启用或者禁用接收server端特征值内容变更指示的能力�
 
 | 类型                                       | 说明                         |
 | ---------------------------------------- | -------------------------- |
-| Promise&lt;void&gt; | Promise对象。无返回结果的Promise对象。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码**：
 
@@ -4567,14 +4520,13 @@ client端启用或者禁用接收server端特征值内容变更指示的能力�
 |401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
-|2900011 | The operation is busy. The last operation is not complete.<br>适用版本：20+          |
+|2900011 | The operation is busy. The last operation is not complete. <br>适用版本：20+          |
 |2900099 | Operation failed.                        |
-|2901003 | The connection is not established.<br>适用版本：20+                |
+|2901003 | The connection is not established. <br>适用版本：20+                |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 // 创建descriptors。
 let descriptors: Array<ble.BLEDescriptor> = [];
 let arrayBuffer = new ArrayBuffer(2);
@@ -4591,7 +4543,7 @@ try {
   let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
   device.setCharacteristicChangeIndication(characteristic, false);
 } catch (err) {
-  console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+  console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 
 ```
@@ -4601,7 +4553,7 @@ try {
 
 on(type: 'BLECharacteristicChange', callback: Callback&lt;BLECharacteristic&gt;): void
 
-client端订阅server端特征值变化事件。使用Callback异步回调。<br>
+client端订阅server端特征值变化事件。使用callback异步回调。<br>
 -  需调用[setCharacteristicChangeNotification](#setcharacteristicchangenotification)或者[setCharacteristicChangeIndication](#setcharacteristicchangeindication)，且启用通知或者指示能力后，才能接收到server端的特征值内容变更通知或者指示。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
@@ -4626,13 +4578,11 @@ client端订阅server端特征值变化事件。使用Callback异步回调。<br
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
-|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 function CharacteristicChange(characteristicChangeReq: ble.BLECharacteristic) {
     let serviceUuid: string = characteristicChangeReq.serviceUuid;
     let characteristicUuid: string = characteristicChangeReq.characteristicUuid;
@@ -4642,7 +4592,7 @@ try {
     let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.on('BLECharacteristicChange', CharacteristicChange);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -4675,18 +4625,16 @@ client端取消订阅server端特征值变化事件。
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
-|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
     let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.off('BLECharacteristicChange');
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -4695,7 +4643,7 @@ try {
 
 on(type: 'BLEConnectionStateChange', callback: Callback&lt;BLEConnectionChangeState&gt;): void
 
-client端订阅GATT profile协议的连接状态变化事件。使用Callback异步回调。
+client端订阅GATT profile协议的连接状态变化事件。使用callback异步回调。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -4719,13 +4667,11 @@ client端订阅GATT profile协议的连接状态变化事件。使用Callback异
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
-|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 function ConnectStateChanged(state: ble.BLEConnectionChangeState) {
     console.info('bluetooth connect state changed');
     let connectState: ble.ProfileConnectionState = state.state;
@@ -4734,7 +4680,7 @@ try {
     let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.on('BLEConnectionStateChange', ConnectStateChanged);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -4767,18 +4713,16 @@ client端取消订阅GATT profile协议的连接状态变化事件。
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
-|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
     let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.off('BLEConnectionStateChange');
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -4787,7 +4731,7 @@ try {
 
 on(type: 'BLEMtuChange', callback: Callback&lt;number&gt;): void
 
-client端订阅MTU（最大传输单元）大小变更事件。使用Callback异步回调。
+client端订阅MTU（最大传输单元）大小变更事件。使用callback异步回调。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -4811,20 +4755,18 @@ client端订阅MTU（最大传输单元）大小变更事件。使用Callback异
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
-|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
     let gattClient: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     gattClient.on('BLEMtuChange', (mtu: number) => {
       console.info('BLEMtuChange, mtu: ' + mtu);
     });
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -4857,18 +4799,16 @@ client端取消订阅MTU（最大传输单元）大小变更事件。
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
-|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
     let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.off('BLEMtuChange');
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -4877,7 +4817,7 @@ try {
 
 on(type: 'serviceChange', callback: Callback&lt;void&gt;): void
 
-client端设备订阅server端设备服务变化的通知事件，使用Callback异步回调。<br>
+client端设备订阅server端设备服务变化的通知事件，使用callback异步回调。<br>
 - 如client端已订阅该事件，当server端添加或删除服务时，client端均会收到服务变化通知。<br>
 - client端收到服务变化通知时，建议重新调用[getServices](#getservices)获取server端设备支持的最新服务能力。
 
@@ -4903,10 +4843,9 @@ client端设备订阅server端设备服务变化的通知事件，使用Callback
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 
-**示例**：
+**示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 function ServiceChangedEvent() : void {
     console.info("service has changed.");
 }
@@ -4916,7 +4855,7 @@ let gattClient: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:5
 try {
     gattClient.on('serviceChange', ServiceChangedEvent);
 } catch (err) {
-    console.error(`errCode: ${(err as BusinessError).code}, errMessage: ${(err as BusinessError).message}`);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -4950,10 +4889,9 @@ client端设备取消订阅server端设备服务变化的通知事件。<br>
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 
-**示例**：
+**示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 function ServiceChangedEvent() : void {
     console.info("service has changed.");
 }
@@ -4963,7 +4901,7 @@ let gattClient: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:5
 try {
     gattClient.off('serviceChange', ServiceChangedEvent);
 } catch (err) {
-    console.error(`errCode: ${(err as BusinessError).code}, errMessage: ${(err as BusinessError).message}`);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -4998,15 +4936,14 @@ getConnectedState(): ProfileConnectionState
 |2900003 | Bluetooth disabled.            |
 |2900099 | Operation failed.              |
 
-**示例**：
+**示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 let gattClient: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
 try {
     let result: ble.ProfileConnectionState = gattClient.getConnectedState();
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -5034,7 +4971,7 @@ updateConnectionParam(param: ConnectionParam): Promise&lt;void&gt;
 
 | 类型                                       | 说明                         |
 | ---------------------------------------- | -------------------------- |
-| Promise&lt;void&gt; | Promise对象。无返回结果。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码**：
 
@@ -5049,15 +4986,14 @@ updateConnectionParam(param: ConnectionParam): Promise&lt;void&gt;
 |2900099 | Operation failed.              |
 |2901003 | The connection is not established. |
 
-**示例**：
+**示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 let gattClient: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
 try {
     gattClient.updateConnectionParam(ble.ConnectionParam.LOW_POWER);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -5093,7 +5029,7 @@ readPhy(): Promise&lt;PhyValue&gt;
 |2900099 | Operation failed.              |
 |2901003 | The connection is not established. |
 
-**示例**：
+**示例：**
 
 ```js
 let gattClient: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
@@ -5146,7 +5082,7 @@ client端设置连接链路的物理通道类型。使用Promise异步回调。
 |2900099 | Operation failed.              |
 |2901003 | The connection is not established. |
 
-**示例**：
+**示例：**
 
 ```js
 let gattClient: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
@@ -5165,7 +5101,7 @@ try {
 
 onBlePhyUpdate(callback: Callback&lt;PhyValue&gt;): void
 
-订阅物理通道类型变更事件。使用Callback异步回调。
+订阅物理通道类型变更事件。使用callback异步回调。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -5188,7 +5124,7 @@ onBlePhyUpdate(callback: Callback&lt;PhyValue&gt;): void
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 
-**示例**：
+**示例：**
 
 ```js
 function BlePhyCallback(data:ble.PhyValue) {
@@ -5206,7 +5142,7 @@ try {
 
 offBlePhyUpdate(callback?: Callback&lt;PhyValue&gt;): void
 
-取消订阅物理通道类型变更事件。使用Callback异步回调。
+取消订阅物理通道类型变更事件。使用callback异步回调。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -5229,7 +5165,7 @@ offBlePhyUpdate(callback?: Callback&lt;PhyValue&gt;): void
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 
-**示例**：
+**示例：**
 
 ```js
 function BlePhyCallback(data:ble.PhyValue) {
@@ -5261,13 +5197,12 @@ createBleScanner(): BleScanner
 | ------------ | ------------- |
 | [BleScanner](#blescanner15) | 返回一个BleScanner的实例。 |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 import { ble } from '@kit.ConnectivityKit';
 let bleScanner: ble.BleScanner = ble.createBleScanner();
-console.info('create bleScanner success');
+console.info('Succeeded in creating BLE scanner.');
 ```
 
 ## BleScanner<sup>15+</sup>
@@ -5275,6 +5210,12 @@ console.info('create bleScanner success');
 BLE扫描类，提供了扫描相关的操作方法。<br>
 - 使用该类的方法前，需通过[createBleScanner](#blecreateblescanner15)方法构造该类的实例。<br>
 - 通过创建不同的该类实例，可以管理多路不同的扫描流程。
+
+**原子化服务API**：从API version 15开始，该接口支持在原子化服务中使用。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**模型约束**：此接口仅可在Stage模型下使用。
 
 ### startScan<sup>15+</sup>
 
@@ -5305,7 +5246,7 @@ startScan(filters: Array&lt;ScanFilter&gt;, options?: ScanOptions): Promise&lt;v
 
 | 类型                                       | 说明                         |
 | ---------------------------------------- | -------------------------- |
-| Promise&lt;void&gt; | Promise对象。无返回结果的Promise对象。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码**：
 
@@ -5314,7 +5255,7 @@ startScan(filters: Array&lt;ScanFilter&gt;, options?: ScanOptions): Promise&lt;v
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
-|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
+|401 | [Sync/Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
@@ -5322,10 +5263,9 @@ startScan(filters: Array&lt;ScanFilter&gt;, options?: ScanOptions): Promise&lt;v
 |2900099 | Operation failed.                        |
 |2902050 | Failed to start scan as Ble scan is already started by the app.|
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 import { ble } from '@kit.ConnectivityKit';
 let bleScanner: ble.BleScanner = ble.createBleScanner();
 function onReceiveEvent(scanReport: ble.ScanReport) {
@@ -5345,9 +5285,9 @@ try {
         reportMode: ble.ScanReportMode.FENCE_SENSITIVITY_LOW
     }
     bleScanner.startScan([scanFilter],scanOptions);
-    console.info('startScan success');
+    console.info('Succeeded in starting scan.');
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -5371,7 +5311,7 @@ stopScan(): Promise&lt;void&gt;
 
 | 类型                                       | 说明                         |
 | ---------------------------------------- | -------------------------- |
-| Promise&lt;void&gt; | Promise对象。无返回结果的Promise对象。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码**：
 
@@ -5385,17 +5325,16 @@ stopScan(): Promise&lt;void&gt;
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 import { ble } from '@kit.ConnectivityKit';
 let bleScanner: ble.BleScanner = ble.createBleScanner();
 try {
     bleScanner.stopScan();
-    console.info('stopScan success');
+    console.info('Succeeded in stopping scan.');
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -5403,7 +5342,7 @@ try {
 
 on(type: 'BLEDeviceFind', callback: Callback&lt;ScanReport&gt;): void
 
-订阅BLE设备扫描结果上报事件。使用Callback异步回调。
+订阅BLE设备扫描结果上报事件。使用callback异步回调。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -5427,14 +5366,12 @@ on(type: 'BLEDeviceFind', callback: Callback&lt;ScanReport&gt;): void
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
-|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.<br>适用版本：15-24                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 import { ble } from '@kit.ConnectivityKit';
 function onReceiveEvent(scanReport: ble.ScanReport) {
     console.info('bluetooth device find = '+ JSON.stringify(scanReport));
@@ -5443,7 +5380,7 @@ let bleScanner: ble.BleScanner = ble.createBleScanner();
 try {
     bleScanner.on('BLEDeviceFind', onReceiveEvent);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -5476,14 +5413,12 @@ off(type: 'BLEDeviceFind', callback?: Callback&lt;ScanReport&gt;): void
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
-|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
-import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 import { ble } from '@kit.ConnectivityKit';
 function onReceiveEvent(scanReport: ble.ScanReport) {
     console.info('bluetooth device find = '+ JSON.stringify(scanReport));
@@ -5493,7 +5428,7 @@ try {
     bleScanner.on('BLEDeviceFind', onReceiveEvent);
     bleScanner.off('BLEDeviceFind', onReceiveEvent);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -5520,6 +5455,8 @@ GATT服务结构定义，可包含多个特征值[BLECharacteristic](#blecharact
 
 GATT特征值结构定义，是服务[GattService](#gattservice)的核心数据单元。
 
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
+
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
@@ -5538,6 +5475,8 @@ GATT特征值结构定义，是服务[GattService](#gattservice)的核心数据�
 ## BLEDescriptor
 
 GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)的数据单元，用于描述特征值的附加信息和属性。
+
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
@@ -5678,6 +5617,8 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 
 描述GATT profile协议连接状态。
 
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
+
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
@@ -5693,6 +5634,8 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 ## ScanResult
 
 扫描到符合过滤条件的广播报文后，上报的扫描数据。
+
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
@@ -5719,6 +5662,8 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 
 描述BLE广播的发送参数。
 
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
+
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
@@ -5736,6 +5681,8 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 描述BLE广播报文数据内容，也可以用作回复扫描请求的广播报文数据内容。支持传统广播和扩展广播，传统广播报文最大长度为31个字节，扩展广播报文最大长度由蓝牙芯片能力决定。若超出最大长度限制，会导致启动广播失败。
 
 - 传统广播模式下，若携带了所有参数，尤其是携带了广播名称（通过includeDeviceName或advertiseName进行设置），需要注意广播报文长度。
+
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
@@ -5842,6 +5789,8 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 
 扫描BLE广播的过滤条件，只有符合该条件的广播报文才会上报。
 
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
+
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
@@ -5868,6 +5817,8 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 
 BLE扫描的配置参数。
 
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
+
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
@@ -5886,6 +5837,8 @@ BLE扫描的配置参数。
 ## GattProperties
 
 描述GATT特征值支持的属性。决定了特征值内容和描述符如何被使用和访问。
+
+**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
