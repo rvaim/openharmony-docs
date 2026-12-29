@@ -752,7 +752,7 @@ static napi_value CreatePlaceholderFile(napi_env env, napi_callback_info info)
     // 解析可选入参：自定义信息（不传或空串时置NULL，表示不写入自定义信息）
     char* customInfo = nullptr;
     OH_CloudDisk_PlaceholderCustomInfo customInfoValue = {};
-    OH_CloudDisk_PlaceholderCustomInfo* customInfoPtr = NULL;
+    OH_CloudDisk_PlaceholderCustomInfo* customInfoPtr = nullptr;
     if (MakeCustomInfoArg(env, args[ARG_INDEX_CUSTOM_INFO], &customInfoValue, &customInfo)) {
         customInfoPtr = &customInfoValue;  // data指向customInfo内存，生命周期覆盖本次调用
     }
@@ -767,7 +767,6 @@ static napi_value CreatePlaceholderFile(napi_env env, napi_callback_info info)
     placeholderInfo.mtimeMs = mtimeMs;       // 修改时间（毫秒）
     placeholderInfo.logicalSize = logicalSize; // 逻辑大小（字节）
 
-    // ...
     // 创建占位符文件（customInfo为NULL表示不写入自定义信息，非NULL时写入自定义信息）
     auto ret = OH_CloudDisk_CreatePlaceholder(syncFolderPath, relativePathInfo, placeholderInfo, customInfoPtr);
     if (ret != CLOUD_DISK_OK) {
@@ -818,7 +817,7 @@ static napi_value UpdatePlaceholder(napi_env env, napi_callback_info info)
     // 解析可选入参：自定义信息（不传或空串时置NULL，SDK语义为保留原有自定义信息）
     char* customInfo = nullptr;
     OH_CloudDisk_PlaceholderCustomInfo customInfoValue = {};
-    OH_CloudDisk_PlaceholderCustomInfo* customInfoPtr = NULL;
+    OH_CloudDisk_PlaceholderCustomInfo* customInfoPtr = nullptr;
     if (MakeCustomInfoArg(env, args[ARG_INDEX_CUSTOM_INFO], &customInfoValue, &customInfo)) {
         customInfoPtr = &customInfoValue;  // data指向customInfo内存，生命周期覆盖本次调用
     }
@@ -832,7 +831,6 @@ static napi_value UpdatePlaceholder(napi_env env, napi_callback_info info)
     placeholderInfo.mtimeMs = mtimeMs;       // 修改时间（毫秒）
     placeholderInfo.logicalSize = logicalSize; // 逻辑大小（字节）
 
-    // ...
     // 更新占位符文件元数据（customInfo为NULL时保留原有自定义信息，非NULL时更新；会清空本地已水合数据）
     auto ret = OH_CloudDisk_UpdatePlaceholder(syncFolderPath, relativePathInfo, placeholderInfo, customInfoPtr);
     if (ret != CLOUD_DISK_OK) {
