@@ -572,18 +572,23 @@ Router通过UIObserver的[on('routerPageUpdate')](../reference/apis-arkui/arkts-
 ``` TypeScript
 import { UIContext, uiObserver } from '@kit.ArkUI';
 import { hilog } from '@kit.PerformanceAnalysisKit';
+import { Context } from '@kit.AbilityKit';
 const DOMAIN = 0xF811;
 const TAG = '[Sample_ArkTSRouter]';
 
-function callbackFunc(info: uiObserver.RouterPageInfo) {
-  hilog.info(DOMAIN, TAG,'RouterPageInfo is : ' + JSON.stringify(info));
+export function callbackFunc(info: uiObserver.RouterPageInfo) {
+  hilog.info(DOMAIN, TAG, 'RouterPageInfo is : ' + JSON.stringify(info));
 }
 
 // 在abilityContext中使用
-uiObserver.on('routerPageUpdate', this.context, callbackFunc);
+export function registerRouterPageUpdateWithAbility(context: Context): void {
+  uiObserver.on('routerPageUpdate', context, callbackFunc);
+}
 
 // 在UIContext中使用
-uiObserver.on('routerPageUpdate', this.getUIContext(), callbackFunc);
+export function registerRouterPageUpdateWithUIContext(uiContext: UIContext): void {
+  uiObserver.on('routerPageUpdate', uiContext, callbackFunc);
+}
 ```
 
 Navigation同样通过UIObserver注册监听，接口为[on('navDestinationUpdate')](../reference/apis-arkui/arkts-apis-uicontext-uiobserver.md#onnavdestinationupdate11)，回调入参为[NavDestinationInfo](../reference/apis-arkui/js-apis-arkui-observer.md#navdestinationinfo)。
@@ -789,7 +794,10 @@ Navigation作为路由组件，默认支持跨包跳转。
    <!-- @[router_hsp22](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/Navigation/entry/src/main/ets/pages/routerToNavigation/router/Hsp22.ets) -->
    
    ``` TypeScript
-   export { PageInHSP } from './src/main/ets/pages/PageInHSP';
+   // 在HSP共享包的Index.ets（入口文件）中导出页面：
+   // export { PageInHSP } from './src/main/ets/pages/PageInHSP';
+   // 在entry模块中，通过相对路径直接引用同目录下的PageInHSP：
+   export { PageInHSP } from './Hsp21';
    ```
 
 3. 使用跨包路由方式跳转时，需要在当前应用包的oh-package.json5文件中配置依赖。例如：
