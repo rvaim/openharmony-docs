@@ -257,6 +257,24 @@ async createStructAndOperateMembers(xmpMetadata: image.XMPMetadata): Promise<voi
 
 <!-- @[set_and_get_qualifier](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/XMPUtility.ets) -->     
 
+``` TypeScript
+async setAndGetQualifierValue(xmpMetadata: image.XMPMetadata): Promise<void> {
+  try {
+    // 设置主标签book:bookTitle。
+    await xmpMetadata.setValue('book:bookTitle', image.XMPTagType.STRING, 'My Book Title');
+    // 为主标签添加限定符book:lastUpdated。
+    await xmpMetadata.setValue('book:bookTitle/?book:lastUpdated', image.XMPTagType.STRING, '2024-01-15');
+    console.info('Succeeded in setting tag and qualifier.');
+
+    // 获取限定符的值。
+    let qualifierTag: image.XMPTag | null = await xmpMetadata.getTag('book:bookTitle/?book:lastUpdated');
+    console.info(`book:bookTitle/?book:lastUpdated: ${qualifierTag?.value}`);
+  } catch (error) {
+    console.error(`Failed to operate qualifier. code is ${(error as BusinessError).code}, message is ${(error as BusinessError).message}`);
+  }
+}
+```
+
 
 **示例2：为多语言文本设置语言限定符**
 
