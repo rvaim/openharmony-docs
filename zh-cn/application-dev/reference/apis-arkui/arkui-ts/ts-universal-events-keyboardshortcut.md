@@ -10,7 +10,7 @@ ArkUI提供两种快捷键能力：组件级快捷键和应用级快捷键。组
 
 组件级快捷键：即使组件未获焦或是在所在页面未展示，只要已经挂载到获焦窗口的组件树上就会响应自定义组合键。开发者在设置组合键的同时可以设置自定义事件，组合键按下时，触发该自定义事件，若没有设置自定义事件，则组合键行为与click行为一致。
 
-应用级快捷键：通过[UIContext.registerApplicationShortcut](../arkts-apis-uicontext-uicontext.md#registerapplicationshortcut)注册，快捷键在应用内全局生效，每次注册返回一个应用内唯一的正整数注册标识符。同一个快捷键的多次注册均被保留，按键时所有未注销绑定的回调均触发。注册标识符在应用运行期间不复用。
+应用级快捷键：通过[UIContext.registerApplicationShortcut()](../arkts-apis-uicontext-uicontext.md#registerapplicationshortcut)注册，快捷键在应用内全局生效，每次注册返回一个应用内唯一的正整数注册标识符。同一个快捷键的多次注册均被保留，按键时所有未注销绑定的回调均触发。注册标识符在应用运行期间不复用。
 
 >  **说明：**
 >
@@ -54,8 +54,8 @@ keyboardShortcut(value: string | FunctionKey, keys: Array\<ModifierKey>, action?
 | -------- | -------- | -------- |
 | 生效范围 | 组件已挂载到获焦窗口的组件树上即响应，无论组件是否获焦或显示。 | 在应用内全局生效，不依赖于组件挂载或焦点状态。 |
 | 优先级 | 高于应用级快捷键。同一组合键同时被两者匹配时，仅组件级快捷键响应。 | 低于组件级快捷键。组件级快捷键匹配后，应用级快捷键不触发。 |
-| 注册方式 | 通过[keyboardShortcut](#keyboardshortcut)属性绑定到组件实例。 | 通过[UIContext.registerApplicationShortcut](../arkts-apis-uicontext-uicontext.md#registerapplicationshortcut)注册，返回注册标识符。 |
-| 注销方式 | 通过传入空字符串取消绑定；绑定了多个快捷键的组件不能解除绑定。 | 通过[UIContext.unregisterApplicationShortcut](../arkts-apis-uicontext-uicontext.md#unregisterapplicationshortcut)按注册标识符注销，仅移除对应绑定，其他绑定不受影响。 |
+| 注册方式 | 通过[keyboardShortcut()](#keyboardshortcut)属性绑定到组件实例。 | 通过[UIContext.registerApplicationShortcut()](../arkts-apis-uicontext-uicontext.md#registerapplicationshortcut)注册，返回注册标识符。 |
+| 注销方式 | 通过传入空字符串取消绑定；绑定了多个快捷键的组件不能解除绑定。 | 通过[UIContext.unregisterApplicationShortcut()](../arkts-apis-uicontext-uicontext.md#unregisterapplicationshortcut)按注册标识符注销，仅移除对应绑定，其他绑定不受影响。 |
 | 多次注册 | 同一组件同一组合键重复注册，后注册的覆盖先注册的。 | 同一快捷键多次注册均保留，按键时所有未注销绑定的回调均触发。 |
 | 回调参数 | 无回调参数，触发onClick或自定义action。 | 回调参数携带触发实例的[UIContext](../arkts-apis-uicontext-uicontext.md)。 |
 
@@ -73,7 +73,7 @@ keyboardShortcut(value: string | FunctionKey, keys: Array\<ModifierKey>, action?
 | keyboardShortcut接口中的value单个字符            | 不区分大小写都响应。                          | Button('button1').keyboardShortcut('a',[ModifierKey.CTRL])<br>Button('button2').keyboardShortcut('A',[ModifierKey.CTRL]) |
 | 快捷键的响应                                   | `keys`键处于按下状态且`value`键触发down事件（长按会连续响应）。              | 无                                        |
 | 隐藏组件<br>                               | 响应快捷键。                              | 无                                        |
-| 不可交互（[enabled](ts-universal-attributes-enable.md#enabled)设置为false）状态的组件                              | 不响应快捷键。                             | 无                                        |
+| 不可交互（[enabled()](ts-universal-attributes-enable.md#enabled)设置为false）状态的组件                              | 不响应快捷键。                             | 无                                        |
 | 1. 组件的组合键（包括系统预定义快捷键）相同时<br>2. 接口参数value有多个字符时<br>3. 接口参数keys有重复的控制键时 | 这几种情况不绑定组合键，先前绑定的组合键仍然有效。          | Button('button1').keyboardShortcut(FunctionKey.F4,[ModifierKey.ALT])<br>Button('button2').keyboardShortcut('ab',[ModifierKey.CTRL])<br>Button('button3').keyboardShortcut('a',[ModifierKey.CTRL,ModifierKey.CTRL]) |
 
 ### 禁止绑定的系统快捷键

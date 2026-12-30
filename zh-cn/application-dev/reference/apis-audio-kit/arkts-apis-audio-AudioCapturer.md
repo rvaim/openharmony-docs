@@ -1821,14 +1821,21 @@ onNoiseReductionModeChanged(callback: Callback&lt;NoiseReductionModeChangeInfo&g
 | :--- | :--- | :--- | :--- |
 | callback | Callback&lt;[NoiseReductionModeChangeInfo](#noisereductionmodechangeinfo)&gt; | 是 | 降噪模式变更事件回调，返回变更信息和变更原因。 |
 
+**错误码：**
+
+以下错误码的详细介绍请参见[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 6800102 | Memory allocation failed. |
+| 6800103 | Operation not permit at current state. |
+| 6800301 | System error. An unexpected error occurred in audio system. |
+
 **示例：**
 
 ```ts
 import { audio } from '@kit.AudioKit';
 import { BusinessError, Callback } from '@kit.BasicServicesKit';
-
-let audioCapturer: audio.AudioCapturer | undefined = undefined;
-// 注意：audioCapturer需通过createAudioCapturer初始化后使用。
 
 // 保存回调引用，用于后续取消订阅。
 let noiseReductionCallback: Callback<audio.NoiseReductionModeChangeInfo> = (info: audio.NoiseReductionModeChangeInfo) => {
@@ -1848,11 +1855,14 @@ let noiseReductionCallback: Callback<audio.NoiseReductionModeChangeInfo> = (info
   }
 };
 
-try {
-  audioCapturer.onNoiseReductionModeChanged(noiseReductionCallback);
-} catch (err) {
-  let error = err as BusinessError;
-  console.error(`Failed to register noise reduction mode change callback. Code: ${error.code}, message: ${error.message}`);
+// capturer需通过createAudioCapturer初始化后传入。
+function registerNoiseReductionModeChanged(capturer: audio.AudioCapturer): void {
+  try {
+    capturer.onNoiseReductionModeChanged(noiseReductionCallback);
+  } catch (err) {
+    let error = err as BusinessError;
+    console.error(`Failed to register noise reduction mode change callback. Code: ${error.code}, message: ${error.message}`);
+  }
 }
 ```
 
@@ -1878,25 +1888,38 @@ offNoiseReductionModeChanged(callback?: Callback&lt;NoiseReductionModeChangeInfo
 | :--- | :--- | :--- | :--- |
 | callback | Callback&lt;[NoiseReductionModeChangeInfo](#noisereductionmodechangeinfo)&gt; | 否 | 待取消订阅的回调。若不设置，则取消所有已注册的回调。 |
 
+**错误码：**
+
+以下错误码的详细介绍请参见[Audio错误码](errorcode-audio.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 6800103 | Operation not permit at current state. |
+| 6800301 | System error. An unexpected error occurred in audio system. |
+
 **示例：**
 
 ```ts
-import { BusinessError } from '@kit.BasicServicesKit';
+import { audio } from '@kit.AudioKit';
+import { BusinessError, Callback } from '@kit.BasicServicesKit';
 
-// 注意：audioCapturer需通过createAudioCapturer初始化后使用。
-// 取消指定回调（需使用on注册时保存的callback引用）
-try {
-  audioCapturer.offNoiseReductionModeChanged(noiseReductionCallback);
-} catch (err) {
-  let error = err as BusinessError;
-  console.error(`Failed to unregister noise reduction mode change callback. Code: ${error.code}, message: ${error.message}`);
-}
+// capturer需通过createAudioCapturer初始化后传入，noiseReductionCallback需使用on注册时保存的回调引用。
+function unregisterNoiseReductionModeChanged(capturer: audio.AudioCapturer,
+  noiseReductionCallback: Callback<audio.NoiseReductionModeChangeInfo>): void {
+  // 取消指定回调。
+  try {
+    capturer.offNoiseReductionModeChanged(noiseReductionCallback);
+  } catch (err) {
+    let error = err as BusinessError;
+    console.error(`Failed to unregister noise reduction mode change callback. Code: ${error.code}, message: ${error.message}`);
+  }
 
-// 取消所有已注册的回调
-try {
-  audioCapturer.offNoiseReductionModeChanged();
-} catch (err) {
-  let error = err as BusinessError;
-  console.error(`Failed to unregister all noise reduction mode change callbacks. Code: ${error.code}, message: ${error.message}`);
+  // 取消所有已注册的回调。
+  try {
+    capturer.offNoiseReductionModeChanged();
+  } catch (err) {
+    let error = err as BusinessError;
+    console.error(`Failed to unregister all noise reduction mode change callbacks. Code: ${error.code}, message: ${error.message}`);
+  }
 }
 ```

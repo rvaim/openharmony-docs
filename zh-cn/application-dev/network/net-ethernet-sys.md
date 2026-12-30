@@ -1,3 +1,11 @@
+---
+kits: ["Network Kit / 网络服务"]
+description: "面向系统应用介绍以太网连接能力，涵盖DHCP动态获取与静态模式两种网口配置方式，以及网口状态查询与监听。"
+keywords: [以太网, 网口, 网卡, DHCP, 静态模式, 接口状态监听]
+doctype: guide
+status: active
+---
+
 # 以太网连接管理（仅对系统应用开放）
 <!--Kit: Network Kit-->
 <!--Subsystem: Communication-->

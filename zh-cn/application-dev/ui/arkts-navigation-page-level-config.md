@@ -37,7 +37,7 @@ Navigation与NavDestination从API版本11开始已默认开启安全区延伸，
 
 ## Navigation与安全区延伸
 
-安全区与避让区域的基本概念、安全区延伸的实现原理参考[安全区域延伸](./arkts-layout-development-safearea-expand.md#基本概念)。Navigation提供了两个与安全区延伸相关的能力：
+安全区与避让区域的基本概念、安全区延伸的实现原理参考[安全区域延伸概述](./arkts-safearea-expand-overview.md#基本概念)。Navigation提供了两个与安全区延伸相关的能力：
 
 ### Navigation衔接系统栏
 
@@ -52,7 +52,7 @@ Navigation与NavDestination从API版本11开始默认开启了安全区域延伸
 
 > **说明：**
 >
-> 布局延伸（[ignoreLayoutSafeArea()](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#ignorelayoutsafearea12)）、安全区占位（[safeAreaPadding()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-size.md#safeareapadding14)）等更多用法，参考[安全区域延伸](./arkts-layout-development-safearea-expand.md)。
+> 布局延伸（[ignoreLayoutSafeArea()](../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#ignorelayoutsafearea12)）、安全区占位（[safeAreaPadding()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-size.md#safeareapadding14)）等更多用法，参考[安全区域延伸开发指导](./arkts-safearea-expand-guide.md)。
 
 <!-- @[safe_area_expand_navigation_bars](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/entry/src/main/ets/scenes/NavigationBars.ets) -->
 

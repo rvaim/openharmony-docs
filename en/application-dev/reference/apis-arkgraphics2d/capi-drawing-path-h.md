@@ -316,7 +316,7 @@ Checks whether a path object is empty.
 | Name| Description|
 | -- | -- |
 | [OH_Drawing_Path](capi-drawing-oh-drawing-path.md)* path | Pointer to the [OH_Drawing_Path](capi-drawing-oh-drawing-path.md) object.|
-| bool* isEmpty | Whether the path object is empty. **true** means empty; **false** otherwise. It as an output parameter.|
+| bool* isEmpty | Whether the path object is empty. **true** means empty; **false** otherwise. It is used as an output parameter.|
 
 **Returns**
 
@@ -344,7 +344,7 @@ Checks whether a path object forms a rectangle.
 | -- | -- |
 | [OH_Drawing_Path](capi-drawing-oh-drawing-path.md)* path | Pointer to the [OH_Drawing_Path](capi-drawing-oh-drawing-path.md) object.|
 | [OH_Drawing_Rect](capi-drawing-oh-drawing-rect.md)* rect | Pointer to the [OH_Drawing_Rect](capi-drawing-oh-drawing-rect.md) object, which is used as an output parameter and can be null.|
-| bool* isRect | Whether a path forms a rectangle. **true** means yes; **false** otherwise. It as an output parameter.|
+| bool* isRect | Whether a path forms a rectangle. **true** means yes; **false** otherwise. It is used as an output parameter.|
 
 **Returns**
 
@@ -1308,7 +1308,7 @@ Extracts a segment of a path and appends it to a destination path.
 | float stop | Distance from the start point of the path, in physical pixels (px). The position at the distance of stop from the path start point is the end point of the extracted path segment. A value less than or equal to start causes the extraction to fail, and a value greater than the path length is treated as the path length. |
 | bool startWithMoveTo | Whether to call [OH_Drawing_PathMoveTo](#oh_drawing_pathmoveto) on the target path to move to the start point of the extracted path segment. The value true means to call it, and false means not to call it. |
 | [OH_Drawing_Path](capi-drawing-oh-drawing-path.md)* dst | Pointer to a destination path, which is an [OH_Drawing_Path](capi-drawing-oh-drawing-path.md) object. If the extraction succeeds, the segment is appended to the path. If the extraction fails, nothing changes.|
-| bool* result | Pointer to the extraction result. The value **true** means that the extraction is successful, and **false** means the opposite. It as an output parameter.|
+| bool* result | Pointer to the extraction result. The value **true** means that the extraction is successful, and **false** means the opposite. It is used as an output parameter.|
 
 **Returns**
 
@@ -1530,7 +1530,7 @@ Interpolates between the current path and another path based on the given weight
 | [OH_Drawing_Path](capi-drawing-oh-drawing-path.md)* path | Pointer to the [OH_Drawing_Path](capi-drawing-oh-drawing-path.md) object.|
 | [OH_Drawing_Path](capi-drawing-oh-drawing-path.md)* other | Pointer to the [OH_Drawing_Path](capi-drawing-oh-drawing-path.md) object of the other path used for interpolation.|
 | float weight | Interpolation weight. The value range is [0, 1].|
-| bool* success | Whether the interpolation is successful. **true** means yes; **false** otherwise. It as an output parameter.|
+| bool* success | Whether the interpolation is successful. **true** means yes; **false** otherwise. It is used as an output parameter.|
 | [OH_Drawing_Path](capi-drawing-oh-drawing-path.md)* interpolatedPath | Pointer to the [OH_Drawing_Path](capi-drawing-oh-drawing-path.md) object used to store the interpolation result, which is used as an output parameter. |
 
 **Returns**

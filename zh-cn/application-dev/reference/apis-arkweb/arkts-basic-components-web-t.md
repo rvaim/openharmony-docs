@@ -78,7 +78,7 @@ type OnContextMenuHideCallback = () => void
 
 ## OnRenderProcessNotRespondingCallback<sup>12+</sup>
 
-type OnRenderProcessNotRespondingCallback = (data : RenderProcessNotRespondingData) => void
+type OnRenderProcessNotRespondingCallback = (data: RenderProcessNotRespondingData) => void
 
 渲染进程无响应时触发的回调。
 
@@ -170,7 +170,7 @@ type OnLargestContentfulPaintCallback = (largestContentfulPaint: [LargestContent
 
 ## OnNavigationEntryCommittedCallback<sup>11+</sup>
 
-type OnNavigationEntryCommittedCallback = (loadCommittedDetails: [LoadCommittedDetails](./arkts-basic-components-web-i.md#loadcommitteddetails11)) => void
+type OnNavigationEntryCommittedCallback = (loadCommittedDetails: LoadCommittedDetails) => void
 
 导航条目提交时触发的回调。
 
@@ -194,7 +194,7 @@ type OnSafeBrowsingCheckResultCallback = (threatType: ThreatType) => void
 
 | 参数名    | 类型   | 必填   | 说明                  |
 | ------ | ------ | ---- | --------------------- |
-| threatType | [ThreatType](./arkts-basic-components-web-e.md#threattype11)  | 是 | 定义网站threat类型。  |
+| threatType | [ThreatType](./arkts-basic-components-web-e.md#threattype11)  | 是 | 网站安全风险检查所检测到的威胁类型。 |
 
 ## OnIntelligentTrackingPreventionCallback<sup>12+</sup>
 
@@ -222,7 +222,7 @@ type OnOverrideUrlLoadingCallback = (webResourceRequest: WebResourceRequest) => 
 
 | 参数名              | 类型    | 必填   |  说明 |
 | ------------------ | ------- | ---- | ------------- |
-| webResourceRequest   |   [WebResourceRequest](./arkts-basic-components-web-WebResourceRequest.md)   | 是   | url请求的相关信息。|
+| webResourceRequest   |   [WebResourceRequest](./arkts-basic-components-web-WebResourceRequest.md)   | 是   | URL请求的相关信息。|
 
 **返回值：**
 
@@ -268,7 +268,7 @@ onOverrideErrorPage的回调函数，网页加载失败时触发。
 
 | 类型      | 说明                       |
 | ------- | ------------------------ |
-| string | 返回以Base64编码的HTML文本内容。 |
+| string | 返回自定义错误页的 HTML 文本内容，作为网页加载失败时显示的错误页面。 |
 
 ## MouseInfoCallback<sup>20+</sup>
 
@@ -495,13 +495,13 @@ AI会话操作结果回调函数类型。用于报告会话创建或执行的结
 
 ## OnInputmethodAttachedCallback
 
-type OnInputmethodAttachedCallback = () => void;
+type OnInputmethodAttachedCallback = () => void
 
 当检测到输入法绑定成功时，会触发此回调。
 
 **起始版本：** 26.0.0
 
-**模型约束：** 此接口仅可在Stage模型下使用
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 

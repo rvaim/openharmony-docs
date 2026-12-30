@@ -101,7 +101,7 @@ onResult(callback: [Callback](../../apis-basic-services-kit/js-apis-base.md#call
 本回调内可处理被拉起的Ability的结果数据，可参考[AbilityResult](../../apis-ability-kit/js-apis-inner-ability-abilityResult.md)。
 
 > **说明：**
-> 从API version 10开始支持，从API version 12开始废弃。建议使用[onTerminated](#onterminated12)替代。
+> 从API version 10开始支持，从API version 12开始废弃。建议使用[onTerminated()](#onterminated12)替代。
 
 **系统接口：** 此接口为系统接口。
 
@@ -124,7 +124,7 @@ onRelease(callback: [Callback](../../apis-basic-services-kit/js-apis-base.md#cal
 被拉起的Ability扩展意外Crash或被kill时，触发本回调，此时code为1。
 
 > **说明：**
-> 从API version 10开始支持，从API version 12开始废弃。建议使用[onTerminated](#onterminated12)、[onError](#onerror)替代。
+> 从API version 10开始支持，从API version 12开始废弃。建议使用[onTerminated()](#onterminated12)、[onError()](#onerror)替代。
 
 **系统接口：** 此接口为系统接口。
 
@@ -156,7 +156,7 @@ onError(callback:[ErrorCallback](../../apis-basic-services-kit/js-apis-base.md#e
 
 onTerminated(callback: Callback&lt;TerminationInfo&gt;)
 
-被拉起的UIExtensionAbility通过调用`terminateSelfWithResult`或者`terminateSelf`正常退出时，触发本回调函数。
+被拉起的UIExtensionAbility通过调用`terminateSelfWithResult()`或者`terminateSelf()`正常退出时，触发本回调函数。
 
 **系统接口：** 此接口为系统接口。
 
@@ -170,8 +170,8 @@ onTerminated(callback: Callback&lt;TerminationInfo&gt;)
 
 > **说明：**
 >
-> - 若UIExtensionAbility通过调用`terminateSelfWithResult`退出，其携带的信息会传给回调函数的入参。
-> - 若UIExtensionAbility通过调用`terminateSelf`退出，上述回调函数的入参中，code取默认值0，want为undefined。
+> - 若UIExtensionAbility通过调用`terminateSelfWithResult()`退出，其携带的信息会传给回调函数的入参。
+> - 若UIExtensionAbility通过调用`terminateSelf()`退出，上述回调函数的入参中，code取默认值0，want为undefined。
 
 ### onDrawReady<sup>18+</sup>
 
@@ -191,7 +191,7 @@ onDrawReady(callback: Callback\<void>)
 
 ### TerminationInfo<sup>12+</sup>
 
-用于表示被拉起的UIExtensionAbility通过调用`terminateSelfWithResult`或者`terminateSelf`正常退出时的返回结果。
+用于表示被拉起的UIExtensionAbility通过调用`terminateSelfWithResult()`或者`terminateSelf()`正常退出时的返回结果。
 
 **系统接口：** 此接口为系统接口。
 
@@ -199,7 +199,7 @@ onDrawReady(callback: Callback\<void>)
 
 |  名称 | 类型   | 只读 |可选 | 说明                                                 |
 | ------- | ------ | ------ | ------ |---------------------------------------------------  |
-| code    | number | 否 | 否 | 被拉起的UIExtensionAbility退出时返回的结果码。调用`terminateSelfWithResult`退出时，结果码由传入的resultCode决定；调用`terminateSelf`退出时，结果码为默认值0。 |
+| code    | number | 否 | 否 | 被拉起的UIExtensionAbility退出时返回的结果码。调用`terminateSelfWithResult()`退出时，结果码由传入的resultCode决定；调用`terminateSelf()`退出时，结果码为默认值0。 |
 | want    | [Want](../../apis-ability-kit/js-apis-app-ability-want.md)   | 否 | 是 | 被拉起的UIExtensionAbility退出时返回的数据。默认值为undefined。   |
 
 ## ReceiveCallback<sup>18+</sup>

@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过NDK接口实现同时开启前置/后置相机进行预览和录像，适用于前置/后置相机同时运行的开发场景。"
+keywords: [多摄同开, NDK, 前置后置同开, 预览, 录像, 闪光灯, 曝光, 对焦]
+doctype: guide
+status: active
+---
 # 多摄同开(C/C++)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

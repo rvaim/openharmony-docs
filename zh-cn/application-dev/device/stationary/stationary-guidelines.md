@@ -1,4 +1,4 @@
-# Stationary开发指导
+# Stationary开发指导（已废弃）
 <!--Kit: Multimodal Awareness Kit-->
 <!--Subsystem: MultimodalAwareness-->
 <!--Owner: @dilligencer-->

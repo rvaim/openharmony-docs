@@ -18,11 +18,11 @@ ArkUI通过[自定义组件](../state-management/arkts-create-custom-components.
 | 条件渲染组件 | 能够实现条件渲染的语法组件：[if-else](./arkts-rendering-control-ifelse.md)。 |
 | 循环渲染组件 | 能够实现循环渲染的语法组件：[ForEach](./arkts-rendering-control-foreach.md)、[LazyForEach](./arkts-rendering-control-lazyforeach.md)、[Repeat](./arkts-new-rendering-control-repeat.md)。 |
 | 滚动容器组件 | [List](../../reference/apis-arkui/arkui-ts/ts-container-list.md)、[ListItemGroup](../../reference/apis-arkui/arkui-ts/ts-container-listitemgroup.md)、[Grid](../../reference/apis-arkui/arkui-ts/ts-container-grid.md)、[Swiper](../../reference/apis-arkui/arkui-ts/ts-container-swiper.md)、[WaterFlow](../../reference/apis-arkui/arkui-ts/ts-container-waterflow.md)。 |
-| 预加载区域 | 懒加载模式下紧邻容器组件显示范围的区域。该区域内的子组件会在系统空闲时提前创建并布局。其大小由容器组件的cachedCount属性设定。</br>以List为例，设置[cachedCount](../../reference/apis-arkui/arkui-ts/ts-container-list.md#cachedcount)属性后，显示区域外上下各会预加载并布局cachedCount行[ListItem](../../reference/apis-arkui/arkui-ts/ts-container-listitem.md)。cachedCount默认值等于显示区域中节点的数量。 |
+| 预加载区域 | 懒加载模式下紧邻容器组件显示范围的区域。该区域内的子组件会在系统空闲时提前创建并布局。其大小由容器组件的cachedCount属性设定。</br>以List为例，设置[cachedCount()](../../reference/apis-arkui/arkui-ts/ts-container-list.md#cachedcount)属性后，显示区域外上下各会预加载并布局cachedCount行[ListItem](../../reference/apis-arkui/arkui-ts/ts-container-listitem.md)。cachedCount默认值等于显示区域中节点的数量。 |
 
 ## 全量加载&懒加载介绍
 
-循环渲染数组数据，通常有以下两种方式：全量加载和懒加载（配合滚动容器组件）。
+循环渲染数组数据，有以下两种方式：全量加载和懒加载（配合滚动容器组件）。
 
 ![full-lazy-load-overview](./figures/full-lazy-load-overview.png)
 
@@ -32,7 +32,7 @@ ArkUI通过[自定义组件](../state-management/arkts-create-custom-components.
 
 应用开发者应该根据实际业务情况选择适合的场景。当明确数据列表长度固定，且长度小于某个值（取决于容器组件区域显示子组件的个数），可以考虑使用全量加载方式。除此之外的其他场景，都推荐使用懒加载方式渲染列表数据。
 
-ArkUI框架为鸿蒙应用开发者提供了[ForEach](./arkts-rendering-control-foreach.md)组件（全量加载）和[LazyForEach](./arkts-rendering-control-lazyforeach.md)组件（懒加载）对列表数据循环渲染。除此之外，[Repeat](./arkts-new-rendering-control-repeat.md)组件同时支持两种开发场景，并且默认具备组件复用能力。
+ArkUI框架为OpenHarmony应用开发者提供了[ForEach](./arkts-rendering-control-foreach.md)组件（全量加载）和[LazyForEach](./arkts-rendering-control-lazyforeach.md)组件（懒加载）对列表数据循环渲染。除此之外，[Repeat](./arkts-new-rendering-control-repeat.md)组件同时支持两种开发场景，并且默认具备组件复用能力。
 
 |  组件  | 懒加载能力 | 复用能力 | 推荐使用场景 |
 | ------ | ------ | ------ | ------ |

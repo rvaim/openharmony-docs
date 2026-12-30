@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍从创建相机管理器到commitConfig的API调用流程，适用于相机启动失败或黑屏问题的排查场景。"
+keywords: [相机启动, API调用时序, 相机管理器, 输入输出流, 会话配置, commitConfig, addInput, addOutput, 相机启动黑屏]
+doctype: faq
+status: active
+---
 # 相机API调用时序问题
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

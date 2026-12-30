@@ -116,14 +116,14 @@ API接口的使用说明，包括参数使用限制和取值范围，请参考[h
         if (ret == HIAPPEVENT_SUCCESS) {
             OH_LOG_INFO(LogType::LOG_APP, "[ExternalLogMgr_c] RegExternalLogMgr succeeded");
         } else {
-            OH_LOG_INFO(LogType::LOG_APP, "[ExternalLogMgr_c] RegExternalLogMgr failed, ret %{public}d", ret);
+            OH_LOG_ERROR(LogType::LOG_APP, "[ExternalLogMgr_c] RegExternalLogMgr failed, ret %{public}d", ret);
         }
     
         return {};
     }
     ```
 
-2. 编辑“napi_init.cpp”文件，通过RegisterExternalLogMgr()方法，将注册external_log日志管理者为ArkTS接口：
+2. 编辑“napi_init.cpp”文件，通过RegisterExternalLogMgr()方法，将注册external_log日志管理者的方法注册为ArkTS接口：
 
     <!-- @[ExternalLog_C++_Init](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/napi_init.cpp) -->
 

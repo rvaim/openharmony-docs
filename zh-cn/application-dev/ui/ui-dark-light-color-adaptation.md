@@ -15,7 +15,7 @@
 [应用主动设置深浅色模式](#应用主动设置深浅色模式)
 
 ## 应用跟随系统的深浅色模式
-
+<!--RP2-->
 1. 颜色适配。
 
    - 自定义资源实现
@@ -183,6 +183,8 @@
 
     在WithTheme作用范围内，组件的样式资源值将依据指定模式，读取对应的深浅色模式系统和应用资源值。这表明，在WithTheme作用范围内，组件的配色将根据指定的深浅模式进行调整。详情请参阅[设置应用页面局部深浅色](./theme-skinning.md#设置应用页面局部深浅色)。
 
+<!--RP2End-->
+
 ## 应用主动设置深浅色模式
 
 应用默认配置为跟随系统切换深浅色模式，如不希望应用跟随系统深浅色模式变化，可主动设置应用的深浅色风格。设置后，应用的深浅色模式固定，不会随系统改变。
@@ -231,34 +233,6 @@ onCreate(): void {
   // ...
 }
 ```
-
-## 深浅色模式的使用建议与注意事项
-
-- 建议方法
-
-  当应用跟随系统深色或浅色模式时，建议采用AbilityStage的监听回调[onConfigurationUpdate](../reference/apis-ability-kit/js-apis-app-ability-abilityStage.md#onconfigurationupdate)或Ability的监听回调[onConfigurationUpdate](../reference/apis-ability-kit/js-apis-app-ability-ability.md#abilityonconfigurationupdate)方式，主动监听系统深浅色模式变化。一旦颜色模式发生变化，应通过绑定状态变量等方法，执行特定的业务逻辑。
-
-- 不推荐方法
-
-  开发者在使用资源时，未采用监听系统深浅色模式变化的方式，而是在属性设置中，通过函数返回值实现深浅色切换。例如以下写法：
-
-  ```ts
-  getResource() : string {
-    // 获取系统颜色模式
-    if (colorMode == "dark") {
-      return "#FF000000"
-    } else {
-      return "#FFFFFFFF"
-    }
-  }
-  // ... other code ...
-  build() {
-    // ... other code ...
-    Button.backgroundColor(this.getResource())
-    // ... other code ...
-  }
-  ```
-  这种方式依赖于切换流程中重新执行属性设置代码，随着系统的发展和性能优化，并不能确保所有属性代码均被重新执行。因为在大部分热更新场景中，重新执行全部页面构建和属性设置代码显然是冗余的。
 
 ## 优化深浅色模式切换开销
   
@@ -445,7 +419,7 @@ onCreate(): void {
 
 ## 利用反色能力快速适配深色模式
 
-从API version 20开始，对于有大量存量代码，之前已经通过[资源配置](#应用跟随系统的深浅色模式)模式或主题[WithTheme](../reference/apis-arkui/arkui-ts/ts-container-with-theme.md)方式，实现部分深色模式适配。可使用系统提供的反色能力，快速实现全量深色模式适配。
+从API version 20开始，对于已有大量存量代码，并且之前已经通过[资源配置](#应用跟随系统的深浅色模式)模式或主题[WithTheme](../reference/apis-arkui/arkui-ts/ts-container-with-theme.md)方式，实现部分深色模式适配，可使用系统提供的反色能力，快速实现全量深色模式适配。
 
 这种方式虽然管理上不如资源配置和主题方式精细可控，但适配工作量更低，应用包也不会因为大量的资源配置而膨胀，同时也能够带来一定程度上可以接受的视觉效果。
 
@@ -528,3 +502,31 @@ onCreate(): void {
 3. 反色能力逃生通道。
 
    从API version 21开始，基于开发者当前实现，开发者可以通过主动设置[allowForceDark](../reference/apis-arkui/arkui-ts/ts-allow-force-dark.md#allowforcedark)属性，禁用指定组件的自动反色能力，维持深浅色切换时的原有逻辑，即使用主题或资源值切换。
+
+## 深浅色模式的使用建议与注意事项
+
+- 建议方法
+
+  当应用跟随系统深色或浅色模式时，建议采用AbilityStage的监听回调[onConfigurationUpdate](../reference/apis-ability-kit/js-apis-app-ability-abilityStage.md#onconfigurationupdate)或Ability的监听回调[onConfigurationUpdate](../reference/apis-ability-kit/js-apis-app-ability-ability.md#abilityonconfigurationupdate)方式，主动监听系统深浅色模式变化。一旦颜色模式发生变化，应通过绑定状态变量等方法，执行特定的业务逻辑。
+
+- 不推荐方法
+
+  开发者在使用资源时，未采用监听系统深浅色模式变化的方式，而是在属性设置中，通过函数返回值实现深浅色切换。例如以下写法：
+
+  ```ts
+  getResource() : string {
+    // 获取系统颜色模式
+    if (colorMode == "dark") {
+      return "#FF000000"
+    } else {
+      return "#FFFFFFFF"
+    }
+  }
+  // ... other code ...
+  build() {
+    // ... other code ...
+    Button.backgroundColor(this.getResource())
+    // ... other code ...
+  }
+  ```
+  这种方式依赖于切换流程中重新执行属性设置代码，随着系统的发展和性能优化，并不能确保所有属性代码均被重新执行。因为在大部分热更新场景中，重新执行全部页面构建和属性设置代码显然是冗余的。

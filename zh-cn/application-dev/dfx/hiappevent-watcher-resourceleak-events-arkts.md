@@ -355,7 +355,7 @@
 
 ## nolog版本订阅js_heap快照
 
-请应用在收到该订阅事件后，首先从事件的external_log字段中获取堆快照文件存储路径，并将其尽快搬移或上传云，然后再删除原堆快照文件，以避免因应用沙箱路径目录剩余存储空间不足（最大2GB）导致下次堆快照文件无法生成。
+请应用在收到该订阅事件后，首先从事件的external_log字段中获取堆快照文件存储路径，并将其尽快搬移或上传云端，然后再删除原堆快照文件，以避免因应用沙箱路径目录剩余存储空间不足（最大2GB）导致下次堆快照文件无法生成。
 
 订阅后生成的.log日志文件需要将后缀名修改为.rawheap，再通过[translator工具](../tools/rawheap-translator.md)转换为.heapsnapshot文件后通过DevEco Studio或浏览器打开展示；从API version 14起，也可直接将.rawheap文件导入DevEco Studio展示，详情见[离线导入内存快照](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-snapshot-basic-operations#section6760173514388)。
 

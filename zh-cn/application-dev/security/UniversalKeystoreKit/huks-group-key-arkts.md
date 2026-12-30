@@ -171,7 +171,7 @@ async function generateAesKey() {
     properties: genProperties
   }
   /*
-   * 3. 调用generateKeyItem
+   * 3. 调用generateKeyItem()
    */
   await huks.generateKeyItem(aesKeyAlias, options)
     .then(() => {
@@ -198,7 +198,7 @@ async function encryptData() {
     inData: stringToUint8Array(plainText)
   }
   /*
-   * 4. 调用initSession获取handle
+   * 4. 调用initSession()获取handle
    */
   await huks.initSession(aesKeyAlias, options)
     .then((data) => {
@@ -207,7 +207,7 @@ async function encryptData() {
       console.error(`promise: init encryptData failed, errCode: ${error.code}, errMsg: ${error.message}`);
     })
   /*
-   * 5. 调用finishSession获取加密后的密文
+   * 5. 调用finishSession()获取加密后的密文
    */
   await huks.finishSession(handle, options)
     .then((data) => {
@@ -235,7 +235,7 @@ async function decryptData() {
     inData: cipherData
   }
   /*
-   * 4. 调用initSession获取handle
+   * 4. 调用initSession()获取handle
    */
   await huks.initSession(aesKeyAlias, options)
     .then((data) => {
@@ -244,7 +244,7 @@ async function decryptData() {
       console.error(`promise: init decryptData failed, errCode: ${error.code}, errMsg: ${error.message}`);
     })
   /*
-   * 5. 调用finishSession获取解密后的数据
+   * 5. 调用finishSession()获取解密后的数据
    */
   await huks.finishSession(handle, options)
     .then((data) => {
@@ -269,7 +269,7 @@ async function deleteKey() {
     properties: deleteProperties
   }
   /*
-   * 2. 调用deleteKeyItem删除密钥
+   * 2. 调用deleteKeyItem()删除密钥
    */
   await huks.deleteKeyItem(aesKeyAlias, deleteOptions)
     .then(() => {

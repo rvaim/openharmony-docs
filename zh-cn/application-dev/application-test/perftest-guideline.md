@@ -101,7 +101,7 @@ PerfTest服务端负责白盒性能测试框架的主要功能处理，包含以
 
 ### 创建测试任务和启动测试
 
-  使用<!--RP4-->[PerfTest.create()](../reference/apis-test-kit/js-apis-perftest.md#create)<!--RP4End-->创建测试任务时，传入上文定义的`PerfTestStrategy`对象。然后调用<!--RP5-->[PerfTest.run()](../reference/apis-test-kit/js-apis-perftest.md#run)<!--RP5End-->异步接口启动测试。测试会自动迭代执行被测代码段并采集性能数据。使用await语法糖同步等待执行完成后再进行后续操作。
+  从API版本20开始，支持使用<!--RP4-->[PerfTest.create()](../reference/apis-test-kit/js-apis-perftest.md#create)<!--RP4End-->创建测试任务时，传入上文定义的`PerfTestStrategy`对象。然后调用<!--RP5-->[PerfTest.run()](../reference/apis-test-kit/js-apis-perftest.md#run)<!--RP5End-->异步接口启动测试。测试会自动迭代执行被测代码段并采集性能数据。使用await语法糖同步等待执行完成后再进行后续操作。
 
 <!-- @[startTest_sample](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Test/perftest/entry/src/ohosTest/ets/test/CPUMetric.test.ets) --> 
 
@@ -112,7 +112,7 @@ await perfTest.run(); // 执行测试，异步函数需使用await同步等待�
 
 ### 获取测试结果
 
-  性能测试运行完成后，调用<!--RP6-->[PerfTest.getMeasureResult()](../reference/apis-test-kit/js-apis-perftest.md#getmeasureresult)<!--RP6End-->获取各个指标的测试结果。结果存储在<!--RP7-->[PerfMeasureResult](../reference/apis-test-kit/js-apis-perftest.md#perfmeasureresult)<!--RP7End-->对象中。若测试未完成或指标未定义，则抛出错误码。
+  从API版本20开始，支持性能测试运行完成后，调用<!--RP6-->[PerfTest.getMeasureResult()](../reference/apis-test-kit/js-apis-perftest.md#getmeasureresult)<!--RP6End-->获取各个指标的测试结果。结果存储在<!--RP7-->[PerfMeasureResult](../reference/apis-test-kit/js-apis-perftest.md#perfmeasureresult)<!--RP7End-->对象中。若测试未完成或指标未定义，则抛出错误码。
 
 <!-- @[getResult_sample](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Test/perftest/entry/src/ohosTest/ets/test/CPUMetric.test.ets) --> 
 
@@ -123,7 +123,7 @@ let res2: PerfMeasureResult = perfTest.getMeasureResult(PerfMetric.CPU_USAGE); /
 
 ### 销毁创建的对象
 
-  性能测试完成后，若无需继续使用`PerfTest`对象，可以调用<!--RP8-->[PerfTest.destroy()](../reference/apis-test-kit/js-apis-perftest.md#destroy)<!--RP8End-->销毁对象以释放内存。
+  从API版本20开始，支持性能测试完成后，若无需继续使用`PerfTest`对象，可以调用<!--RP8-->[PerfTest.destroy()](../reference/apis-test-kit/js-apis-perftest.md#destroy)<!--RP8End-->销毁对象以释放内存。
 
 <!-- @[exit_sample](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Test/perftest/entry/src/ohosTest/ets/test/CPUMetric.test.ets) --> 
 

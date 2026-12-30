@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍相机会话配置失败原因，适用于相机启动失败问题的排查场景。"
+keywords: [会话配置, beginConfig, addInput, addOutput, commitConfig, session]
+doctype: faq
+status: active
+---
 # 会话配置问题
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

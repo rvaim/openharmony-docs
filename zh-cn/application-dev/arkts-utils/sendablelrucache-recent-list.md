@@ -271,6 +271,10 @@ status: active
            .onClick(async () => {
              // 获取绑定的图书信息
              let value = await lruCache.get(this.books[3]);
+             if (value === undefined) {
+               console.error(`Failed to get the book: ${this.books[3]}.`);
+               return;
+             }
              // 更新最近访问列表
              await taskpool.execute(updateBooks, this.books[3], value);
              this.getUIContext().getRouter().pushUrl({ url: 'pages/' + value });
@@ -282,6 +286,10 @@ status: active
            .onClick(async () => {
              // 获取绑定的图书信息
              let value = await lruCache.get(this.books[2]);
+             if (value === undefined) {
+               console.error(`Failed to get the book: ${this.books[2]}.`);
+               return;
+             }
              // 更新最近访问列表
              await taskpool.execute(updateBooks, this.books[2], value);
              this.getUIContext().getRouter().pushUrl({ url: 'pages/' + value });
@@ -293,6 +301,10 @@ status: active
            .onClick(async () => {
              // 获取绑定的图书信息
              let value = await lruCache.get(this.books[1]);
+             if (value === undefined) {
+               console.error(`Failed to get the book: ${this.books[1]}.`);
+               return;
+             }
              // 更新最近访问列表
              await taskpool.execute(updateBooks, this.books[1], value);
              this.getUIContext().getRouter().pushUrl({ url: 'pages/' + value });
@@ -304,6 +316,10 @@ status: active
            .onClick(async () => {
              // 获取绑定的图书信息
              let value = await lruCache.get(this.books[0]);
+             if (value === undefined) {
+               console.error(`Failed to get the book: ${this.books[0]}.`);
+               return;
+             }
              // 更新最近访问列表
              await taskpool.execute(updateBooks, this.books[0], value);
              this.getUIContext().getRouter().pushUrl({ url: 'pages/' + value });

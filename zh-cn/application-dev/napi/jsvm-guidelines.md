@@ -72,7 +72,7 @@ class HandleScopeWrapper {
 **示例**：
 
 ```c++
-// 在for循环中频繁调用JSVM接口创建js对象时，要加handle_scope及时释放不再使用的资源。 
+// 在for循环中频繁调用JSVM接口创建js对象时，要加HandleScope及时释放不再使用的资源。
 // 下面例子中，每次循环结束局部变量res的生命周期已结束，因此加scope及时释放其持有的js对象，防止内存泄漏
 // 每次for循环结束后，触发HandleScopeWrapper的析构函数，释放scope持有的js对象
 for (int i = 0; i < 100000; i++)

@@ -193,7 +193,7 @@
 
 5. 该步骤可用于模拟主线程超时采样trace事件。
 
-   编辑工程中的“entry > src > main > ets > pages> Index.ets”文件，添加按钮并在其onClick函数触发主线程超时采集trace功能，具体如下：
+   编辑工程中的“entry > src > main > ets > pages> Index.ets”文件，添加按钮并在其onClick函数中触发主线程超时采集trace功能，具体如下：
 
    > **注意：**
    >

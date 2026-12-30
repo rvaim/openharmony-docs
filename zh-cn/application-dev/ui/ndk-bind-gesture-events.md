@@ -12,6 +12,8 @@ ArkUI开发框架在NDK接口中主要提供点击手势、滑动手势、快滑
 
 下面通过一个简单的示例来介绍如何实现手势绑定。
 
+以下示例均需基于[接入ArkTS页面](ndk-access-the-arkts-page.md)的前置工程开发，示例中的nodeAPI可通过[OH_ArkUI_GetModuleInterface](../reference/apis-arkui/capi-native-interface-h.md#oh_arkui_getmoduleinterface)获取。
+
 
 1. 创建一个Column节点，用于绑定手势。
    <!-- @[create_column](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkAddInteractionEvent/entry/src/main/cpp/Function.h) -->
@@ -62,6 +64,16 @@ ArkUI开发框架在NDK接口中主要提供点击手势、滑动手势、快滑
        onActionCallBack);
    
    gestureApi->addGestureToNode(column, longPressGesture, PARALLEL, NORMAL_GESTURE_MASK);
+   ```
+
+
+4. 不再需要该手势时，先调用[removeGestureFromNode](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativegestureapi-1.md#removegesturefromnode)解除节点绑定，再调用[dispose](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativegestureapi-1.md#dispose)释放手势资源，避免资源泄漏。
+
+   ``` C
+   // 从节点上移除手势
+   gestureApi->removeGestureFromNode(column, longPressGesture);
+   // 释放手势资源
+   gestureApi->dispose(longPressGesture);
    ```
 
 
@@ -753,7 +765,7 @@ ArkUI_NodeHandle SwipeAndPinchExclusiveGesture()
 
 下面通过示例介绍如何实现自定义干预事件和手势的收集结果。
 
-1. 注册`NODE_ON_GESTURE_COLLECT_INTERCEPT`节点事件并绑定回调处理函数。在回调中使用[OH_ArkUI_GestureCollectInterceptInfo_GetResponseRecognizers](../reference/apis-arkui/capi-native-gesture-h.md#oh_arkui_gesturecollectinterceptinfo_getresponserecognizers)获取手势识别器、[OH_ArkUI_GestureCollectInterceptInfo_GetTouchRecognizers](../reference/apis-arkui/capi-native-gesture-h.md#oh_arkui_gesturecollectinterceptinfo_gettouchrecognizers)获取触摸识别器，并结合处理函数完成干预。
+1. 注册`NODE_ON_GESTURE_COLLECT_INTERCEPT`节点事件并绑定回调处理函数。在回调中使用[OH_ArkUI_GestureCollectInterceptInfo_GetResponseRecognizers()](../reference/apis-arkui/capi-native-gesture-h.md#oh_arkui_gesturecollectinterceptinfo_getresponserecognizers)获取手势识别器、[OH_ArkUI_GestureCollectInterceptInfo_GetTouchRecognizers()](../reference/apis-arkui/capi-native-gesture-h.md#oh_arkui_gesturecollectinterceptinfo_gettouchrecognizers)获取触摸识别器，并结合处理函数完成干预。
 
     <!-- @[gesture_intercepting](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkEventGestureIntercept/entry/src/main/cpp/function.h) -->
     
@@ -783,10 +795,10 @@ ArkUI_NodeHandle SwipeAndPinchExclusiveGesture()
     ```
 
 2. 创建手势收集干预处理函数，在处理函数中可调用以下接口对响应识别器和触摸识别器进行干预。
-   - 通过[OH_ArkUI_GetGestureBindNodeUniqueId](../reference/apis-arkui/capi-native-gesture-h.md#oh_arkui_getgesturebindnodeuniqueid)接口获取绑定节点ID。
-   - 通过[OH_ArkUI_GestureRecognizer_IsHostBelongsTo](../reference/apis-arkui/capi-native-gesture-h.md#oh_arkui_gesturerecognizer_ishostbelongsto)接口判断手势识别器是否为指定节点的后代。
-   - 通过[OH_ArkUI_TouchRecognizer_IsHostBelongsTo](../reference/apis-arkui/capi-native-gesture-h.md#oh_arkui_touchrecognizer_ishostbelongsto)接口判断触摸识别器是否为指定节点的后代。
-   - 通过[OH_ArkUI_GestureCollectInterceptInfo_SetGestureCollectIntervention](../reference/apis-arkui/capi-native-gesture-h.md#oh_arkui_gesturecollectinterceptinfo_setgesturecollectintervention)接口设置收集干预策略。
+   - 通过[OH_ArkUI_GetGestureBindNodeUniqueId()](../reference/apis-arkui/capi-native-gesture-h.md#oh_arkui_getgesturebindnodeuniqueid)接口获取绑定节点ID。
+   - 通过[OH_ArkUI_GestureRecognizer_IsHostBelongsTo()](../reference/apis-arkui/capi-native-gesture-h.md#oh_arkui_gesturerecognizer_ishostbelongsto)接口判断手势识别器是否为指定节点的后代。
+   - 通过[OH_ArkUI_TouchRecognizer_IsHostBelongsTo()](../reference/apis-arkui/capi-native-gesture-h.md#oh_arkui_touchrecognizer_ishostbelongsto)接口判断触摸识别器是否为指定节点的后代。
+   - 通过[OH_ArkUI_GestureCollectInterceptInfo_SetGestureCollectIntervention()](../reference/apis-arkui/capi-native-gesture-h.md#oh_arkui_gesturecollectinterceptinfo_setgesturecollectintervention)接口设置收集干预策略。
 
     <!-- @[create_interception_function](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkEventGestureIntercept/entry/src/main/cpp/function.h) -->
     

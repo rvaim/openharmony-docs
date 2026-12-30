@@ -12,7 +12,7 @@
 >
 > - 本模块接口仅可在Stage模型下使用。
 >
-> - 使用本模块接口前，需通过[UIContext.enableTouchPadEvent](../arkts-apis-uicontext-uicontext.md#enabletouchpadevent)启用应用级触控板原始事件上报，否则无法接收到触控板原始事件。
+> - 使用本模块接口前，需通过[UIContext.enableTouchPadEvent()](../arkts-apis-uicontext-uicontext.md#enabletouchpadevent)启用应用级触控板原始事件上报，否则无法接收到触控板原始事件。
 >
 > - 触控板原始事件与触摸、鼠标、轴事件相互独立，不会相互转换或影响。触控板单指、双指等操作产生的事件处理请参考[支持触控板输入事件](../../../ui/arkts-interaction-development-guide-touchpad.md)。
 >
@@ -142,7 +142,7 @@ onTouchPadEventIntercept(callback: Callback\<TouchPadEvent, HitTestMode> | undef
 
 **示例：** 
 
-onTouchPadEventIntercept的用法可参考[onTouchPadEvent](#ontouchpadevent)示例。
+onTouchPadEventIntercept的用法可参考[onTouchPadEvent()](#ontouchpadevent)示例。
 
 ## TouchPadEvent
 

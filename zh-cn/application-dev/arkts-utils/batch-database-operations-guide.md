@@ -236,7 +236,7 @@ ArkTS提供了Sendable对象类型，它是一种可以在ArkTS并发实例间�
    }
    
    @Concurrent
-   async function insert(context: Context, valueBucketArray: Array<relationalStore.ValuesBucket>) {
+   async function insert(context: Context, valueBucketArray: collections.Array<SharedValuesBucket | undefined>) {
      const CONFIG: relationalStore.StoreConfig = {
        name: 'Store.db',
        securityLevel: relationalStore.SecurityLevel.S1,
@@ -421,6 +421,7 @@ ArkTS提供了Sendable对象类型，它是一种可以在ArkTS并发实例间�
    ``` TypeScript
    import { relationalStore, ValuesBucket } from '@kit.ArkData';
    import { collections, taskpool } from '@kit.ArkTS';
+   import { BusinessError } from '@kit.BasicServicesKit';
    import { IValueBucket, SharedValuesBucket } from './SharedValuesBucket';
    import { Material } from './Material';
    
@@ -447,7 +448,8 @@ ArkTS提供了Sendable对象类型，它是一种可以在ArkTS并发实例间�
        console.info('Create table test successfully!');
        return true;
      } catch (err) {
-       console.error(`Create db failed, code: ${err.code}, message: ${err.message}`);
+       let error = err as BusinessError;
+       console.error(`Create db failed, code: ${error.code}, message: ${error.message}`);
        return false;
      }
    }
@@ -546,24 +548,32 @@ ArkTS提供了Sendable对象类型，它是一种可以在ArkTS并发实例间�
            .onClick(async () => {
              let context: Context = this.getUIContext().getHostContext() as Context;
              let material = initMaterial();
-             let ret = await taskpool.execute(create, context);
-             if (!ret) {
-               console.error('Create db failed.');
-               return;
+             try {
+               let ret = await taskpool.execute(create, context);
+               if (!ret) {
+                 this.message = 'failed';
+                 console.error('Create db failed.');
+                 return;
+               }
+               await taskpool.execute(insert, context, material.getBuckets());
+               let index = 0;
+               let resultSet: collections.Array<SharedValuesBucket> =
+                 await taskpool.execute(query, context) as collections.Array<SharedValuesBucket>;
+               material.setBuckets(resultSet);
+               for (let value of resultSet.values()) {
+                 console.info(`Row[${index}].id = ${value.id}`);
+                 console.info(`Row[${index}].name = ${value.name}`);
+                 console.info(`Row[${index}].age = ${value.age}`);
+                 console.info(`Row[${index}].salary = ${value.salary}`);
+                 index++;
+               }
+               await taskpool.execute(deleteStore, context);
+               this.message = 'success';
+             } catch (e) {
+               let error = e as BusinessError;
+               this.message = 'failed';
+               console.error(`Batch database operations failed, code: ${error.code}, message: ${error.message}`);
              }
-             await taskpool.execute(insert, context, material.getBuckets());
-             let index = 0;
-             let resultSet: collections.Array<SharedValuesBucket> =
-               await taskpool.execute(query, context) as collections.Array<SharedValuesBucket>;
-             material.setBuckets(resultSet);
-             for (let value of resultSet.values()) {
-               console.info(`Row[${index}].id = ${value.id}`);
-               console.info(`Row[${index}].name = ${value.name}`);
-               console.info(`Row[${index}].age = ${value.age}`);
-               console.info(`Row[${index}].salary = ${value.salary}`);
-               index++;
-             }
-             await taskpool.execute(deleteStore, context);
            })
        }
        .height('100%')

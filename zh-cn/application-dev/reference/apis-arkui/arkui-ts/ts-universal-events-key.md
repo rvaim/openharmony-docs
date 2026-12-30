@@ -6,7 +6,7 @@
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
 
-按键事件是指组件与物理键盘、遥控器等按键设备交互时触发的事件，适用于所有可获焦组件，例如Button。对于默认不可获焦的组件，如Text、Image等，可以将[focusable](ts-universal-attributes-focus.md#focusable)属性设置为true后使用按键事件。
+按键事件是指组件与物理键盘、遥控器等按键设备交互时触发的事件，适用于所有可获焦组件，例如Button。对于默认不可获焦的组件，如Text、Image等，可以将[focusable()](ts-universal-attributes-focus.md#focusable)属性设置为true后使用按键事件。
 
 按键事件触发的流程和具体时机参考[按键事件数据流](../../../ui/arkts-interaction-development-guide-keyboard.md#按键事件数据流)。
 
@@ -40,7 +40,7 @@ onKeyEvent(event: (event: KeyEvent) => void): T
 
 onKeyEvent(event: Callback\<KeyEvent, boolean>): T
 
-当绑定该方法的组件获焦后，按键操作将触发此回调。若此回调的返回值为`true`，则视为按键事件已被消费，并阻止事件冒泡，效果等同于调用`stopPropagation`；返回`false`时，视为按键事件未被消费，事件可继续冒泡。
+当绑定该方法的组件获焦后，按键操作将触发此回调。若此回调的返回值为`true`，则视为按键事件已被消费，并阻止事件冒泡，效果等同于调用`stopPropagation()`；返回`false`时，视为按键事件未被消费，事件可继续冒泡。
 
 **原子化服务API：** 从API version 15开始，该接口支持在原子化服务中使用。
 
@@ -66,7 +66,7 @@ onKeyPreIme(event: Callback\<KeyEvent, boolean>): T
 
 绑定该方法的组件获焦后，按键动作优先触发该回调。
 
-该回调的返回值为`true`时，视作该按键事件已被消费，后续的事件回调（`keyboardShortcut`、输入法事件、`onKeyEventDispatch`、`onKeyEvent`）会被拦截，不再触发；返回`false`时，视作该按键事件未被消费，后续事件回调可继续触发。
+该回调的返回值为`true`时，视作该按键事件已被消费，后续的事件回调（`keyboardShortcut()`、输入法事件、`onKeyEventDispatch()`、`onKeyEvent`）会被拦截，不再触发；返回`false`时，视作该按键事件未被消费，后续事件回调可继续触发。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 

@@ -302,7 +302,7 @@ workerPort.onmessage = (e: MessageEvents) => {
 ## 其他注意事项
 
 - 不同线程中上下文对象是不同的，因此Worker线程只能使用线程安全的库，例如UI相关的非线程安全库不能在Worker子线程中使用。
-- 单次序列化传输的数据量大小限制为16MB。
+- 单次序列化传输的数据量大小限制与设备内存规格相关：常规设备（运行时堆内存上限不小于128MB）为16MB。小内存设备（运行时堆内存上限小于128MB，如手表等）为8MB。
 - 不支持在Worker工作线程中使用[AppStorage](../ui/state-management/arkts-appstorage.md)。
 - 在Worker文件中禁止使用export语法导出任何内容，否则会导致jscrash问题。
 - 应用挂起切换到[后台](../task-management/background-task-overview.md)后，该应用的Worker线程会暂停运行。

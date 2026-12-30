@@ -20,6 +20,8 @@
 
 const Styles: MethodDecorator & StylesVersionDecorator
 
+\@Styles用于定义可复用的公共样式，减少重复样式代码。
+
 **卡片能力：** 从API version 9开始，该接口支持在ArkTS卡片中使用。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
@@ -83,7 +85,7 @@ struct FancyUse {
 
 type StylesVersionDecorator = (versionCondition: VersionCondition) => MethodDecorator
 
-\@Styles装饰器传入版本条件配置项时的实际类型。
+\@Styles装饰器传入版本条件参数时的实际类型。
 
 **起始版本：** 26.1.0
 
@@ -115,12 +117,12 @@ type StylesVersionDecorator = (versionCondition: VersionCondition) => MethodDeco
 
 minApiVersion与maxApiVersion支持以下两种取值形态：
 
-- API版本号：数字或字符串形式，如`12`、`'18'`；从 API版本26.0.0开始仅支持字符串形式，如`'26.0.0'`、`'26.1.0'`；
+- API版本号：数字或字符串形式，如`12`、`'18'`；从API版本26.0.0开始仅支持字符串形式，如`'26.0.0'`、`'26.1.0'`；
 - 系统版本号字符串：如`'5.0.0'`、`'6.0.0'`、`'26.0.0'`、`'26.1.0'`，不支持带括号形态（如`'5.0.0(12)'`）。
 
 **取值范围：**
 
-合法取值范围从API version 12开始，对应系统版本号'5.0.0'；从 API版本26.0.0开始仅支持字符串形式，如`'26.0.0'`。
+合法取值范围从API version 12开始，对应系统版本号'5.0.0'；从API版本26.0.0开始仅支持字符串形式，如`'26.0.0'`。
 
 取值没有实际对应存在的API版本号及系统版本号(如`25`、`'26'`、`'6.0.3'`)会产生编译错误。
 
@@ -131,11 +133,11 @@ minApiVersion与maxApiVersion支持以下两种取值形态：
 
 **起始版本：** 26.1.0
 
-**模型约束：** 此接口仅可在Stage模型下使用。
-
 **卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
 
 **原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

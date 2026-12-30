@@ -213,7 +213,7 @@ showWindow(options: ShowWindowOptions): Promise&lt;void&gt;
 
 **错误码：**
 
-以下错误码的详细介绍请参见[窗口错误码](errorcode-window.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[窗口错误码](errorcode-window.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | ------------------------------ |
@@ -1887,7 +1887,7 @@ getImmersiveModeEnabledState(): boolean
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[窗口错误码](errorcode-window.md)。
+以下错误码的详细介绍请参见[窗口错误码](errorcode-window.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------------------------------------------- |
@@ -2532,7 +2532,7 @@ getStatusBarProperty(): StatusBarProperty
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[窗口错误码](errorcode-window.md)。
+以下错误码的详细介绍请参见[窗口错误码](errorcode-window.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | ------------------------------ |
@@ -5217,7 +5217,7 @@ on(type: 'windowStatusDidChange', callback: Callback&lt;WindowStatusType&gt;): v
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[窗口错误码](errorcode-window.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | ------------------------------ |
@@ -5254,7 +5254,7 @@ off(type: 'windowStatusDidChange', callback?: Callback&lt;WindowStatusType&gt;):
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[窗口错误码](errorcode-window.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | ------------------------------ |
@@ -6051,8 +6051,8 @@ import { UIAbility } from '@kit.AbilityKit';
 import { window } from '@kit.ArkUI';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-function calculateRect(info: window.RotationChangeInfo): window.Rect {
-  // calculate result with info
+const calculateWindowRect = (rotationInfo: window.RotationChangeInfo): window.Rect => {
+  // 根据 rotationInfo 计算窗口矩形
   let rect: window.Rect = {
     left: 0,
     top: 0,
@@ -6062,7 +6062,7 @@ function calculateRect(info: window.RotationChangeInfo): window.Rect {
   return rect;
 }
 
-function callback(info: window.RotationChangeInfo): window.RotationChangeResult | void {
+const onRotationChange = (rotationInfo: window.RotationChangeInfo): window.RotationChangeResult | void => {
   let result: window.RotationChangeResult = {
     rectType: window.RectType.RELATIVE_TO_SCREEN,
     windowRect: {
@@ -6073,9 +6073,9 @@ function callback(info: window.RotationChangeInfo): window.RotationChangeResult 
     }
   };
 
-  if (info.type === window.RotationChangeType.WINDOW_WILL_ROTATE) {
+  if (rotationInfo.type === window.RotationChangeType.WINDOW_WILL_ROTATE) {
     result.rectType = window.RectType.RELATIVE_TO_SCREEN;
-    result.windowRect = calculateRect(info);
+    result.windowRect = calculateWindowRect(rotationInfo);
     return result;
   } else {
     // do something after rotate
@@ -6102,7 +6102,7 @@ export default class EntryAbility extends UIAbility {
         }
         windowClass = data;
         try {
-          windowClass.on('rotationChange', callback);
+          windowClass.on('rotationChange', onRotationChange);
         } catch (exception) {
           console.error(`Failed to register callback. Cause code: ${exception.code}, message: ${exception.message}`);
         }
@@ -6155,13 +6155,13 @@ off(type: 'rotationChange', callback?: RotationChangeCallback&lt;RotationChangeI
 **示例：**
 
 ```ts
-const callback = (info: window.RotationChangeInfo): window.RotationChangeResult | void => {
+const onRotationChange = (rotationInfo: window.RotationChangeInfo): window.RotationChangeResult | void => {
   // ...
   return;
 }
 try {
   // windowClass为已创建/获取的Window实例
-  windowClass.off('rotationChange', callback);
+  windowClass.off('rotationChange', onRotationChange);
   // 如果通过on开启多个callback进行监听，同时关闭所有监听。
   windowClass.off('rotationChange');
 } catch (exception) {
@@ -8865,10 +8865,6 @@ setTouchableAreas(rects: Array&lt;Rect&gt;): Promise&lt;void&gt;
 
 **需要权限：** ohos.permission.SET_WINDOW_TOUCH_AREAS
 
-**设备行为差异：**
-
-在PC/2in1设备、Tablet设备的[电脑模式](../../windowmanager/window-terminology.md#pc-mode电脑模式)下，当窗口的大小或位置发生变化后，通过该接口设置的可触摸区域不会被重置；在其他设备和其他模式下，当窗口的大小或位置发生变化后，通过该接口设置的可触摸区域会被重置，需调用此接口重新设置。
-
 **参数：**
 
 | 参数名       | 类型                          | 必填 | 说明                           |
@@ -10147,7 +10143,7 @@ raiseToAppTop(): Promise&lt;void&gt;
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[窗口错误码](errorcode-window.md)。
+以下错误码的详细介绍请参见[窗口错误码](errorcode-window.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | ------------------------------ |
@@ -10994,7 +10990,7 @@ try {
   let isSeparationTouchEnabled = windowClass.isSeparationTouchEnabled();
   console.info(`Succeeded in getting the window separationTouchEnabled status: ${isSeparationTouchEnabled}`);
 } catch (exception) {
-  console.error(`Failed to get the window separationTouchEnabled status.. Cause code: ${exception.code}, message: ${exception.message}`);
+  console.error(`Failed to get the window separationTouchEnabled status. Cause code: ${exception.code}, message: ${exception.message}`);
 }
 ```
 
@@ -11336,7 +11332,7 @@ try {
   let isHighlighted = windowClass.isWindowHighlighted();
   console.info(`Succeeded in getting the window highlight status: ${isHighlighted}`);
 } catch (exception) {
-  console.error(`Failed to get the window highlight status.. Cause code: ${exception.code}, message: ${exception.message}`);
+  console.error(`Failed to get the window highlight status. Cause code: ${exception.code}, message: ${exception.message}`);
 }
 ```
 
@@ -12497,8 +12493,8 @@ import { BusinessError } from '@kit.BasicServicesKit';
 // windowClass为已创建/获取的Window实例
 windowClass.destroy((err: BusinessError) => {
   const errCode: number = err.code;
-  if (err.code) {
-    console.error(`Failed to destroy the window. Cause code: ${err.code}, message: ${err.message}`);
+  if (errCode) {
+    console.error(`Failed to destroy the window. Cause code: ${errCode}, message: ${err.message}`);
     return;
   }
   console.info('Succeeded in destroying the window.');

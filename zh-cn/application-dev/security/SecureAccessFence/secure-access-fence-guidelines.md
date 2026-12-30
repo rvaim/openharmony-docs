@@ -51,7 +51,7 @@
    <!-- @[import](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/AssetStoreKit/AssetStoreArkTS/entry/src/main/ets/operations/request_tool_ticket.ets) -->
 
    ``` TypeScript
-   import { abilityToolAccessCtrl } from '@kit.abilityKit';
+   import { abilityToolAccessCtrl } from '@kit.AbilityKit';
    import { BusinessError } from '@kit.BasicServicesKit';
    ```
 

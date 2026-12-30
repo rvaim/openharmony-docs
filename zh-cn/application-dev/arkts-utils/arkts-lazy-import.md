@@ -387,7 +387,7 @@ A文件执行过程完成了变量定义赋值并进行导出，对应A文件的
 ``` TypeScript
 import { a } from './A';
 import { func } from './B';
-func(); // 使用B文件变量
+func(); // 使用B文件函数
 export function myFunc() {
   return a; // a变量未被使用
 }

@@ -462,7 +462,7 @@ PersistenceV2继承自[AppStorageV2](../../reference/apis-arkui/js-apis-stateMan
 
     @Entry
     @ComponentV2
-    struct Index {
+    struct PersistenceV2ComputedPage {
       @Local sample: SampleComputed = PersistenceV2.globalConnect({
         type: SampleComputed,
         defaultCreator: () => new SampleComputed(),

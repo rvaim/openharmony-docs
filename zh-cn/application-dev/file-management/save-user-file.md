@@ -17,9 +17,11 @@
 
 **约束限制**
 
-如果使用系统能力为SystemCapability.FileManagement.UserFileService.FolderSelection的接口时，可使用[canIUse](../reference/common/js-apis-syscap.md#caniuse)接口，确认设备是否具有该系统能力：
+如果使用系统能力为SystemCapability.FileManagement.UserFileService.FolderSelection的接口时，可使用[canIUse()](../reference/common/js-apis-syscap.md#caniuse)接口，确认设备是否具有该系统能力：
 
-```ts
+   <!--@[can_i_use](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/UserFile/SavingUserFiles/entry/src/main/ets/pages/Index.ets)-->
+
+```TypeScript
 if (!canIUse('SystemCapability.FileManagement.UserFileService.FolderSelection')) {
       console.error('This API is not supported on this device');
       return;
@@ -33,9 +35,9 @@ if (!canIUse('SystemCapability.FileManagement.UserFileService.FolderSelection'))
 
 ## 保存图片或视频类文件
 
-[PhotoViewPicker](../reference/apis-core-file-kit/js-apis-file-picker.md#photoviewpickerdeprecated)在后续版本不再演进，建议使用[Media Library Kit（媒体文件管理服务）中能力来保存媒体库资源](../media/medialibrary/photoAccessHelper-savebutton.md)。
+[PhotoViewPicker](../reference/apis-core-file-kit/js-apis-file-picker.md#photoviewpickerdeprecated)在后续版本不再演进，建议使用[Media Library Kit（媒体文件管理服务）中的能力来保存媒体库资源](../media/medialibrary/photoAccessHelper-savebutton.md)。
 
-如果开发场景无法调用安全控件进行图片、视频保存，可使用相册管理模块[PhotoAccessHelper.showAssetsCreationDialog](../reference/apis-media-library-kit/arkts-apis-photoAccessHelper-PhotoAccessHelper.md#showassetscreationdialog12)接口进行保存操作。
+如果开发场景无法调用安全控件进行图片、视频保存，可使用相册管理模块[PhotoAccessHelper.showAssetsCreationDialog()](../reference/apis-media-library-kit/arkts-apis-photoAccessHelper-PhotoAccessHelper.md#showassetscreationdialog12)接口进行保存操作。
 
 ## 保存文档类文件
 
@@ -86,23 +88,33 @@ if (!canIUse('SystemCapability.FileManagement.UserFileService.FolderSelection'))
    > - 建议使用全局变量保存URI以供后续使用。
    > - 可以通过[DOWNLOAD模式](#download模式保存文件)直达下载目录。
 
-4. 待界面从FilePicker返回后，使用[fileIo.openSync](../reference/apis-core-file-kit/js-apis-file-fs.md#fileioopensync)接口，通过URI打开这个文件得到文件描述符（fd）。
+4. 待界面从FilePicker返回后，使用[fileIo.openSync()](../reference/apis-core-file-kit/js-apis-file-fs.md#fileioopensync)接口，通过URI打开这个文件得到文件描述符（fd）。
 
-   ```ts
+   <!--@[document_open_sync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/UserFile/SavingUserFiles/entry/src/main/ets/pages/Index.ets)-->
+
+   ``` TypeScript
    if (uris.length > 0) {
-      let uri: string = uris[0];
-      // 这里需要注意接口权限参数是fileIo.OpenMode.READ_WRITE。
-      let file = fileIo.openSync(uri, fileIo.OpenMode.READ_WRITE);
-      console.info('file fd: ' + file.fd);
-   }
+     let uri: string = uris[0];
+     //这里需要注意接口权限参数是fileIo.OpenMode.READ_WRITE。
+     let file = fileIo.openSync(uri, fileIo.OpenMode.READ_WRITE);
+     console.info('file fd: ' + file.fd);
    ```
 
-5. 通过（fd）使用[fileIo.writeSync](../reference/apis-core-file-kit/js-apis-file-fs.md#fileiowritesync)接口对这个文件进行编辑修改，编辑修改完成后关闭（fd）。
+5. 通过（fd）使用[fileIo.writeSync()](../reference/apis-core-file-kit/js-apis-file-fs.md#fileiowritesync)接口对这个文件进行编辑修改，编辑修改完成后关闭（fd）。
 
-   ```ts
-   let writeLen: number = fileIo.writeSync(file.fd, 'hello, world');
-   console.info('write data to file succeed and size is:' + writeLen);
-   fileIo.closeSync(file.fd);
+   <!--@[document_writesync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/UserFile/SavingUserFiles/entry/src/main/ets/pages/Index.ets)-->
+
+   ``` TypeScript
+   try {
+     let writeLen: number = fileIo.writeSync(file.fd, 'hello, world');
+     console.info('write data to file succeed and size is:' + writeLen);
+   } catch (err) {
+     let error: BusinessError = err as BusinessError;
+     console.error(`DocumentViewPicker failed with err, code is: ${error.code}, message is: ${error.message}`);
+   } finally {
+     // 写入完成后关闭fd。
+     fileIo.closeSync(file.fd);
+   }
    ```
 
 ## 保存音频类文件
@@ -117,13 +129,14 @@ if (!canIUse('SystemCapability.FileManagement.UserFileService.FolderSelection'))
 
 2. 配置保存选项。
 
-   ```ts
+   <!--@[audio_save_options](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/UserFile/SavingUserFiles/entry/src/main/ets/pages/Index.ets)-->
+
+   ``` TypeScript
    const audioSaveOptions = new picker.AudioSaveOptions();
-   // 保存文件名（可选） 
-   audioSaveOptions.newFileNames = ['AudioViewPicker01.mp3'];
+   audioSaveOptions.newFileNames = ['AudioViewPicker03.mp3']; // 保存文件名（可选）
    ```
 
-3. 创建[音频选择器AudioViewPicker](../reference/apis-core-file-kit/js-apis-file-picker.md#audioviewpicker)实例。调用[save()](../reference/apis-core-file-kit/js-apis-file-picker.md#save-5)接口拉起FilePicker界面进行文件保存。
+3. 创建[音频选择器AudioViewPicker](../reference/apis-core-file-kit/js-apis-file-picker.md#audioviewpicker)实例。调用[save()](../reference/apis-core-file-kit/js-apis-file-picker.md#save-3)接口拉起FilePicker界面进行文件保存。
 
    <!--@[audio_save_file](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/UserFile/SavingUserFiles/entry/src/main/ets/pages/Index.ets)-->
 
@@ -147,24 +160,33 @@ if (!canIUse('SystemCapability.FileManagement.UserFileService.FolderSelection'))
    > - 建议使用全局变量保存URI以供后续使用。
    > - 可以通过[DOWNLOAD模式](#download模式保存文件)直达下载目录。
 
-4. 待界面从FilePicker返回后，可以使用[fileIo.openSync](../reference/apis-core-file-kit/js-apis-file-fs.md#fileioopensync)接口，通过URI打开这个文件得到文件描述符（fd）。
+4. 待界面从FilePicker返回后，可以使用[fileIo.openSync()](../reference/apis-core-file-kit/js-apis-file-fs.md#fileioopensync)接口，通过URI打开这个文件得到文件描述符（fd）。
 
-   ```ts
+   <!--@[audio_open_sync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/UserFile/SavingUserFiles/entry/src/main/ets/pages/Index.ets)-->
+
+   ``` TypeScript
    if (uris.length > 0) {
-      let uri: string = uris[0];
-      // 这里需要注意接口权限参数是fileIo.OpenMode.READ_WRITE。
-      let file = fileIo.openSync(uri, fileIo.OpenMode.READ_WRITE);
-      console.info('file fd: ' + file.fd);
-   }
+     let uri: string = uris[0];
+     //这里需要注意接口权限参数是fileIo.OpenMode.READ_WRITE。
+     let file = fileIo.openSync(uri, fileIo.OpenMode.READ_WRITE);
+     console.info('file fd: ' + file.fd);
    ```
 
-5. 通过（fd）使用[fileIo.writeSync](../reference/apis-core-file-kit/js-apis-file-fs.md#fileiowritesync)接口对这个文件进行编辑修改，编辑修改完成后关闭（fd）。
+5. 通过（fd）使用[fileIo.writeSync()](../reference/apis-core-file-kit/js-apis-file-fs.md#fileiowritesync)接口对这个文件进行编辑修改，编辑修改完成后关闭（fd）。
 
-   ```ts
-   let writeLen = fileIo.writeSync(file.fd, 'hello, world');
-   console.info('write data to file succeed and size is:' + writeLen);
-   fileIo.closeSync(file.fd);
- 
+   <!--@[audio_write_sync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/UserFile/SavingUserFiles/entry/src/main/ets/pages/Index.ets)-->
+
+   ``` TypeScript
+   try {
+     let writeLen = fileIo.writeSync(file.fd, 'hello, world');
+     console.info('write data to file succeed and size is:' + writeLen);
+   } catch (err) {
+     let error: BusinessError = err as BusinessError;
+     console.error(`DocumentViewPicker failed with err, code is: ${error.code}, message is: ${error.message}`);
+   } finally {
+     // 写入完成后关闭fd。
+     fileIo.closeSync(file.fd);
+   }
    ```
 
 ## DOWNLOAD模式保存文件
@@ -189,7 +211,9 @@ if (!canIUse('SystemCapability.FileManagement.UserFileService.FolderSelection'))
 
 2. 配置下载模式。
 
-   ```ts
+   <!--@[download_save_options](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/UserFile/SavingUserFiles/entry/src/main/ets/pages/Index.ets)-->
+
+   ``` TypeScript
    const documentSaveOptions = new picker.DocumentSaveOptions();
    // 配置保存的模式为DOWNLOAD，若配置了DOWNLOAD模式，此时配置的其他documentSaveOptions参数将不会生效。
    documentSaveOptions.pickerMode = picker.DocumentPickerMode.DOWNLOAD;
@@ -197,20 +221,31 @@ if (!canIUse('SystemCapability.FileManagement.UserFileService.FolderSelection'))
 
 3. 保存到下载目录。
 
-   ```ts
+   <!--@[download_save_file](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/UserFile/SavingUserFiles/entry/src/main/ets/pages/Index.ets)-->
+
+   ``` TypeScript
    let uri: string = '';
    // 请在组件内获取context，确保this.getUIContext().getHostContext()返回结果为UIAbilityContext
-   let context = this.getUIContext().getHostContext() as common.UIAbilityContext; 
+   let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
    const documentViewPicker = new picker.DocumentViewPicker(context);
    const documentSaveOptions = new picker.DocumentSaveOptions();
+   // 配置保存的模式为DOWNLOAD，若配置了DOWNLOAD模式，此时配置的其他documentSaveOptions参数将不会生效。
    documentSaveOptions.pickerMode = picker.DocumentPickerMode.DOWNLOAD;
    documentViewPicker.save(documentSaveOptions).then((documentSaveResult: Array<string>) => {
-     uri = documentSaveResult[0];
-     console.info('documentViewPicker.save succeed and uri is:' + uri);
-     const testFilePath = new fileUri.FileUri(uri + '/test.txt').path;
-     const file = fileIo.openSync(testFilePath, fileIo.OpenMode.CREATE | fileIo.OpenMode.READ_WRITE);
-     fileIo.writeSync(file.fd, 'Hello World!');
-     fileIo.closeSync(file.fd);
+     if (documentSaveResult && documentSaveResult.length > 0) {
+       uri = documentSaveResult[0];
+       console.info('documentViewPicker.save succeed and uri is:' + uri);
+       const testFilePath = new fileUri.FileUri(uri + '/test.txt').path;
+       const file = fileIo.openSync(testFilePath, fileIo.OpenMode.CREATE | fileIo.OpenMode.READ_WRITE);
+       try {
+         fileIo.writeSync(file.fd, 'Hello World!');
+       } catch (err) {
+         let error: BusinessError = err as BusinessError;
+         console.error(`write file failed, code is: ${error.code}, message is: ${error.message}`);
+       } finally {
+         fileIo.closeSync(file.fd);
+       }
+     }
    }).catch((err: BusinessError) => {
      console.error(`Invoke documentViewPicker.save failed, code is ${err.code}, message is ${err.message}`);
    })

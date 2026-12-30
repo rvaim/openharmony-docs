@@ -202,4 +202,3 @@ The following samples are available for reference:
 
 - [AVSession Provider (ArkTS)](using-avsession-developer.md)
 - [Accessing AVSession](avsession-access-scene.md)
-- [Samples for AVSession Kit Guides](avsession-kit-samples.md)

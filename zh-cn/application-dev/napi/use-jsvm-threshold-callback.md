@@ -9,8 +9,8 @@ status: active
 # 使用JSVM-API获取堆快照及监控堆内存阈值
 <!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @pennyatmosphere; @sunzibo-->
-<!--Designer: @pennyatmosphere-->
+<!--Owner: @lijin1039-->
+<!--Designer: @lijin1039-->
 <!--Tester: @test_lzz-->
 <!--Adviser: @k1ngqaquuu-->
 

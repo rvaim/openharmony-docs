@@ -4905,7 +4905,7 @@ promise.then((data) => {
 | nickName          | [NickName](#nickname)                   | 否   | 是   | 联系人的昵称。                         |
 | note              | [Note](#note)                           | 否   | 是   | 联系人的备注。                         |
 | organization      | [Organization](#organization)           | 否   | 是   | 联系人的组织信息。                     |
-| significantDates      | [SignificantDate](#significantdate)[]           | 否   | 是   | 联系人的生日、周年纪念等重要日期列表。<br> **起始版本：** 26.0.1 <br> **原子化服务API**：从API版本26.0.1开始，该接口支持在原子化服务中使用。<br> **模型约束**：此接口仅可在Stage模型下使用。                 |
+| significantDates      | [SignificantDate](#significantdate)[]           | 否   | 是   | 联系人的生日、周年纪念等重要日期列表。查询联系人信息时，如果events有值而significantDates没有值时，请参考[常见问题](https://developer.huawei.com/consumer/cn/doc/doccenter-dev-faq/faq-contacts-kit-faq-0002)。 <br> **起始版本：** 26.0.1 <br> **原子化服务API**：从API版本26.0.1开始，该接口支持在原子化服务中使用。<br> **模型约束**：此接口仅可在Stage模型下使用。                 |
 
 **示例：**
 

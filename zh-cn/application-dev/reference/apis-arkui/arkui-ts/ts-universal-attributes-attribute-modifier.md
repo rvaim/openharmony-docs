@@ -267,10 +267,10 @@ applyHoveredAttribute?(instance: T): void
 **属性支持范围：**
 
 1. 不支持入参或者返回值为[CustomBuilder](ts-types.md#custombuilder8)的属性。
-2. 不支持入参为[modifier](../../../ui/arkts-user-defined-modifier.md)类型的属性，具体为以下属性方法：[attributeModifier](#attributemodifier)、[drawModifier](./ts-universal-attributes-draw-modifier.md#drawmodifier)和[gestureModifier](./ts-universal-attributes-gesture-modifier.md#gesturemodifier)。
-3. 不支持[animation](./ts-animatorproperty.md)属性。
-4. 不支持[gesture](../../../ui/arkts-gesture-events-binding.md)类型的属性。
-5. 不支持[stateStyles](./ts-universal-attributes-polymorphic-style.md#statestyles)属性。
+2. 不支持入参为[modifier](../../../ui/arkts-user-defined-modifier.md)类型的属性，具体为以下属性方法：[attributeModifier()](#attributemodifier)、[drawModifier()](./ts-universal-attributes-draw-modifier.md#drawmodifier)和[gestureModifier()](./ts-universal-attributes-gesture-modifier.md#gesturemodifier)。
+3. 不支持[animation()](./ts-animatorproperty.md#animation)属性。
+4. 不支持[gesture()](../../../ui/arkts-gesture-events-binding.md)类型的属性。
+5. 不支持[stateStyles()](./ts-universal-attributes-polymorphic-style.md#statestyles)属性。
 6. 不支持已废弃属性。
    <!--Del-->
 7. 不支持系统组件属性。<!--DelEnd-->
@@ -418,7 +418,7 @@ struct Index {
 
 ### 示例4（Modifier和自定义Modifier的属性同时生效）
 
-该示例通过自定义Modifier设置了width、height和margin，点击按钮时设置[borderStyle](ts-appendix-enums.md#borderstyle)和[borderWidth](ts-universal-attributes-border.md#borderwidth)，点击后5个属性同时生效。
+该示例通过自定义Modifier设置了width、height和margin，点击按钮时设置[borderStyle](ts-appendix-enums.md#borderstyle)和[borderWidth()](ts-universal-attributes-border.md#borderwidth)，点击后5个属性同时生效。
 
 ```ts
 import { CommonModifier } from '@kit.ArkUI';
@@ -663,9 +663,9 @@ struct ChildComponent {
 
 ### 示例9（组件绑定Modifier实现鼠标悬浮态效果）
 
-该示例通过Button绑定Modifier实现了鼠标悬浮态的效果。当鼠标移动到Button上时，Button的背景颜色变为红色，此时为悬浮态效果；当鼠标离开Button时，Button的背景颜色变为黑色，此时为普通态效果；同时通过[applyHoveredAttribute](#applyhoveredattribute)接口设置悬浮态样式。
+该示例通过Button绑定Modifier实现了鼠标悬浮态的效果。当鼠标移动到Button上时，Button的背景颜色变为红色，此时为悬浮态效果；当鼠标离开Button时，Button的背景颜色变为黑色，此时为普通态效果；同时通过[applyHoveredAttribute()](#applyhoveredattribute)接口设置悬浮态样式。
 
-从API版本26.0.0开始，新增[applyHoveredAttribute](#applyhoveredattribute)接口。
+从API版本26.0.0开始，新增[applyHoveredAttribute()](#applyhoveredattribute)接口。
 ```ts
 // xxx.ets
 // 设置Button组件属性的自定义AttributeModifier

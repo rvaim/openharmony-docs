@@ -57,7 +57,7 @@ Column({ space: 20 }) {
   Row().width('90%').height(50).backgroundColor(0xF5DEB3)
   Row().width('90%').height(50).backgroundColor(0xD2B48C)
   Row().width('90%').height(50).backgroundColor(0xF5DEB3)
-}.width('100%')
+}.width('100%').backgroundColor('rgb(242,242,242)')
 ```
 
 
@@ -79,7 +79,7 @@ Row({ space: 35 }) {
   Row().width('10%').height(150).backgroundColor(0xF5DEB3)
   Row().width('10%').height(150).backgroundColor(0xD2B48C)
   Row().width('10%').height(150).backgroundColor(0xF5DEB3)
-}.width('90%')
+}.width('90%').backgroundColor('rgb(242,242,242)')
 ```
 
 ![rowLayoutExample](figures/rowLayoutExample.png)

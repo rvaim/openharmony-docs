@@ -168,12 +168,11 @@ static napi_value OpenResource(napi_env env, napi_callback_info info)
 
 <!-- @[close_resource_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/UniversalKeystoreKit/UkeyExtension/entry/src/main/cpp/napi_init.cpp) -->
 
-```c++
+``` C++
 static const char *CLOSE_RESOURCE_ID =
     "{\"providerName\":\"testProviderName\","
     "\"abilityName\":\"CryptoExtension\","
     "\"bundleName\":\"com.example.cryptoapplication\","
-    "\"userid\":100,"
     "\"index\":{\"key\":\"testKey\"}}";
 
 static struct OH_Huks_ExternalCryptoParam g_closeResourceParamsTest[] = {};
@@ -360,7 +359,7 @@ async function getDeviceInfo(): Promise<void> {
 
 <!-- @[get_property_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/UniversalKeystoreKit/UkeyExtension/entry/src/main/cpp/napi_init.cpp) -->
 
-```c++
+``` C++
 static void ExtractPropertyResult(OH_Huks_ExternalCryptoParamSet *paramSetOut)
 {
     if (paramSetOut == nullptr || paramSetOut->paramsCnt == 0) {
@@ -375,7 +374,7 @@ static void ExtractPropertyResult(OH_Huks_ExternalCryptoParamSet *paramSetOut)
         if (outStr == nullptr) {
             continue;
         }
-        if (memcpy_s(outStr, param->blob.size + 1, param->blob.data, param->blob.size) == EOK) {
+        if (memcpy_s(outStr, param->blob.size + 1, param->blob.data, param->blob.size) == 0) {
             outStr[param->blob.size] = '\0';
         }
         free(outStr);
@@ -496,7 +495,7 @@ getErrorInfo()接口返回值类型为[HuksExternalErrorInfo](../../reference/ap
 > 1. 此接口仅返回密钥管理扩展的详细错误信息，HUKS内部错误通过接口异常抛出。
 > 2. 当密钥管理扩展未返回详细错误信息时（errno为0），errorDesc为空字符串，开发者应通过接口异常的错误码判断错误原因。
 > 3. 建议在操作失败后立即调用getErrorInfo()获取详细错误信息。errno非0时，表示扩展返回了错误信息，开发者应优先使用errno定位问题。
-> 4. 错误信息覆盖范围：authUkeyPin()、getUkeyPinAuthState()、getProperty()、setProperty()、openResource()、closeResource()、clearUkeyPinAuthState()、getResourceId()等接口。
+> 4. 错误信息覆盖范围：<!--Del-->authUkeyPin()、<!--DelEnd-->getUkeyPinAuthState()、getProperty()、setProperty()、openResource()、closeResource()、clearUkeyPinAuthState()、getResourceId()等接口。
 
 ### 开发步骤
 
@@ -536,7 +535,7 @@ async function testExtensionError(): Promise<void> {
     }
   ];
   
-  /* 3.验证PIN码失败后获取错误信息 */
+  /* 3.查询PIN码认证状态，操作失败后获取错误信息 */
   try {
     await huksExternalCrypto.getUkeyPinAuthState(testResourceId, params);
   } catch (error) {

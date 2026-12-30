@@ -656,7 +656,7 @@ static napi_value EncDecKey(napi_env env, napi_callback_info info)
             break;
         }
         /*
-         * 1.3. 调用generateKeyItem
+         * 1.3. 调用generateKeyItem()
          */
         ohResult = OH_Huks_GenerateKeyItem(&keyAlias, genParamSet, nullptr);
         if (ohResult.errorCode != OH_HUKS_SUCCESS) {
@@ -683,10 +683,10 @@ static napi_value EncDecKey(napi_env env, napi_callback_info info)
         uint8_t cipher[AES_COMMON_SIZE] = {0};
         struct OH_Huks_Blob cipherText = {AES_COMMON_SIZE, cipher};
         /*
-         * 2.4. 调用initSession获取handle
+         * 2.4. 调用initSession()获取handle
          */
         /*
-         * 2.5. 调用finishSession获取加密后的密文
+         * 2.5. 调用finishSession()获取加密后的密文
          */
         ohResult = HksAesCipherTestEncrypt(&keyAlias, encryptParamSet, &inData, &cipherText);
         if (ohResult.errorCode != OH_HUKS_SUCCESS) {
@@ -713,10 +713,10 @@ static napi_value EncDecKey(napi_env env, napi_callback_info info)
         uint8_t plain[AES_COMMON_SIZE] = {0};
         struct OH_Huks_Blob plainText = {AES_COMMON_SIZE, plain};
         /*
-         * 3.4. 调用initSession获取handle
+         * 3.4. 调用initSession()获取handle
          */
         /*
-         * 3.5. 调用finishSession获取解密后的数据
+         * 3.5. 调用finishSession()获取解密后的数据
          */
         ohResult = HksAesCipherTestDecrypt(&keyAlias, decryptParamSet, &cipherText, &plainText);
     } while (0);
@@ -726,7 +726,7 @@ static napi_value EncDecKey(napi_env env, napi_callback_info info)
      * 4.1. 获取密钥别名
      */
     /*
-     * 4.2. 调用deleteKeyItem删除密钥    
+     * 4.2. 调用deleteKeyItem()删除密钥    
      */
     (void)OH_Huks_DeleteKeyItem(&keyAlias, genParamSet);
         

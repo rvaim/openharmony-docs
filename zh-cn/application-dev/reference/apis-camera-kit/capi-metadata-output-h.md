@@ -523,7 +523,7 @@ bool OH_MetadataOutput_IsInFrameMetadataForEncoderSupported(const Camera_Metadat
 
 **描述**
 
-检查设备是否支持为编码器传递帧内元数据。
+查询相机设备是否支持编码器帧内元数据。
 
 **起始版本：** 26.0.1
 

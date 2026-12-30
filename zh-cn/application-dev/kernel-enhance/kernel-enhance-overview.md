@@ -20,7 +20,7 @@ Kernel Enhance Kit为开发者提供内核增强能力，包括服务质量（Qo
 
 ### QoS
 
-QoS（Quality of Service）即服务质量，在OpenHarmony中主要指任务的优先调度属性。开发者可以利用QoS对要执行的工作进行分类，以指示其与用户交互的关联程度；系统则根据任务设置的 QoS 安排各任务的运行时间和运行次序。
+Quality of Service (QoS)即服务质量，在OpenHarmony中主要指任务的优先调度属性。开发者可以利用QoS对要执行的工作进行分类，以指示其与用户交互的关联程度；系统则根据任务设置的 QoS 安排各任务的运行时间和运行次序。
 
 OpenHarmony系统定义了6个QoS等级，从低到高与用户交互的关联程度依次递增。表中的QOS_*为接口枚举项名称：
 

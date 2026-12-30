@@ -289,4 +289,3 @@ The basic steps for an app to connect as an AVSession controller are as follows:
 
 - [Local AVSession Overview](local-avsession-overview.md)
 - [AVSession Provider (ArkTS)](using-avsession-developer.md)
-- [Samples for AVSession Kit Guides](avsession-kit-samples.md)

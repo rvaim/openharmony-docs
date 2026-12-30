@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过NDK接口实现拍照的完整流程，包括获取输出流能力、创建拍照流，监听回调并保存图片到媒体库，适用于拍照功能的开发场景。"
+keywords: [拍照, NDK, 拍照流, 图片保存]
+doctype: guide
+status: active
+---
 # 拍照实践(C/C++)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

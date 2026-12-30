@@ -129,8 +129,8 @@ target_link_libraries(entry PUBLIC libnative_window_manager.so libohinput.so)
   | ---------- | ------------------------------------------------------------ |
   | windowId   | 目标窗口ID，仅支持同进程的窗口，否则返回错误码1300002。窗口需完成UI加载，否则返回错误码1300003。 |
   | touchEvent | 多模触屏输入事件，具体可见[Input_TouchEvent](../reference/apis-input-kit/capi-input-input-touchevent.md)，事件定义在oh_input_manager.h中。调用[OH_Input_CreateTouchEvent](../reference/apis-input-kit/capi-oh-input-manager-h.md#oh_input_createtouchevent)接口创建touchEvent对象，使用完后调用[OH_Input_DestroyTouchEvent](../reference/apis-input-kit/capi-oh-input-manager-h.md#oh_input_destroytouchevent)接口销毁该对象。具体参数说明见下表。 |
-  | windowX    | 注入事件相对于注入窗口的落点横坐标。参数应为大于等于0的整数，否则返回错误码1300003。 |
-  | windowY    | 注入事件相对于注入窗口的落点纵坐标。参数应为大于等于0的整数，否则返回错误码1300003。 |
+  | windowX    | 注入事件相对于注入窗口的落点横坐标。该参数为整数。 |
+  | windowY    | 注入事件相对于注入窗口的落点纵坐标。该参数为整数。 |
 
   其中，touchEvent多模触屏输入事件具体参数说明如下：
 

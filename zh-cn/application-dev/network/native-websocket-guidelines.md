@@ -1,3 +1,11 @@
+---
+kits: ["Network Kit / 网络服务"]
+description: "介绍如何在C/C++中添加动态链接库并使用Native WebSocket模块，实现连接创建、请求头添加与消息收发。"
+keywords: [WebSocket, Native开发, C/C++, 动态链接库, 双向连接, 消息收发, 客户端]
+doctype: guide
+status: active
+---
+
 # 使用WebSocket访问网络(C/C++)
 <!--Kit: Network Kit-->
 <!--Subsystem: Communication-->

@@ -56,7 +56,7 @@ UI测试是在<!--RP14-->[单元测试](unittest-guidelines.md)<!--RP14End-->基
     ``` TypeScript
     @Entry
     @Component
-    struct Index {
+    struct ClickToAfter {
       @State message: string = 'Hello World';
       @State text: string = '';
     
@@ -151,7 +151,9 @@ export default function abilityTest() {
       let driver: Driver = Driver.create();
       await driver.delayMs(1000);
       let button: Component = await driver.findComponent(ON.type('Button'));
-      await button.click();
+      if (button != null) {
+        await button.click();
+      }
     })
 
     /**
@@ -169,7 +171,9 @@ export default function abilityTest() {
     it('componentPinch', TestType.FUNCTION, async () => {
       let driver: Driver = Driver.create();
       let image: Component = await driver.findComponent(ON.type('Image'));
-      await image.pinchOut(1.5);
+      if (image != null) {
+        await image.pinchOut(1.5);
+      }
     })
   })
 }
@@ -231,35 +235,30 @@ export default function abilityTest() {
 <!-- @[waitForComp_sample](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Test/uitest/entry/src/ohosTest/ets/test/operationExampleTest/ui/WaitForCom.test.ets) --> 
 
 ``` TypeScript
-import { describe, it, Level, Size, TestType } from '@ohos/hypium';
+import { describe, it, Level, TestType, Size } from '@ohos/hypium';
 // 导入测试依赖kit
 import { abilityDelegatorRegistry, Driver, ON } from '@kit.TestKit';
 
 const delegator: abilityDelegatorRegistry.AbilityDelegator = abilityDelegatorRegistry.getAbilityDelegator();
 // 指定被测应用包名、ability名，请开发者替换为被测应用包名和ability名
-const bundleName: string = 'com.uitestScene.acts';
-const abilityName: string = 'com.uitestScene.acts.MainAbility';
-
+const bundleName: string = 'com.samples.test.uitest';
+const abilityName: string = 'EntryAbility';
 export default function abilityTest() {
   describe('waitForComp_sample', () => {
-    it('testWaitForComponent_static', TestType.FUNCTION | Size.MEDIUMTEST | Level.LEVEL3,
-      async (done: Function): Promise<void> => {
-        let driver = Driver.create();
-        // 拉起目标应用      
-        await delegator.executeShellCommand(`aa start -b ${bundleName} -a ${abilityName}`).then(result => {
-        }).catch((err: Error) => {
-          done();
-        })
-        // 通过等待目标应用首页上的指定控件出现，判断应用拉起完成
-        let button = await driver.waitForComponent(ON.text('StartAbility Success!'), 1000);
-      })
+    it('testWaitForComponent', TestType.FUNCTION | Size.MEDIUMTEST | Level.LEVEL3, async (): Promise<void> => {
+      let driver = Driver.create();
+      // 拉起目标应用
+      await delegator.executeShellCommand(`aa start -b ${bundleName} -a ${abilityName}`);
+      // 通过等待目标应用首页上的指定控件出现，判断应用拉起完成
+      let button = await driver.waitForComponent(ON.text('showToast'), 1000);
+    })
   })
 }
 ```
 
 ### 模拟文本输入
 
-UITest支持向指定坐标点或指定控件输入文本内容，同时支持<!--RP5-->指定[输入文本的方式](../reference/apis-test-kit/js-apis-uitest.md#inputtextmode20)<!--RP5End-->：输入文本时是否以复制粘贴方式输入、是否以追加的方式进行输入。
+UITest支持向指定坐标点或指定控件输入文本内容，从API版本20开始，支持<!--RP5-->指定[输入文本的方式](../reference/apis-test-kit/js-apis-uitest.md#inputtextmode20)<!--RP5End-->：输入文本时是否以复制粘贴方式输入、是否以追加的方式进行输入。
 
 如下给出文本输入的示例，包括基于控件的文本输入和基于坐标的文本输入两种方式。下面代码执行前请参考UI测试示例，实现对应的Index.ets页面代码。
 
@@ -582,23 +581,33 @@ export default function abilityTest() {
 <!-- @[displayOp_sample](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Test/uitest/entry/src/ohosTest/ets/test/operationExampleTest/ui/DisplayOp.test.ets) --> 
 
 ``` TypeScript
-import { describe, it, Level, Size, TestType } from '@ohos/hypium';
+import { describe, it, TestType, Size, Level, expect } from '@ohos/hypium';
 // 导入测试依赖kit
 import { DisplayRotation, Driver, Point } from '@kit.TestKit';
+
+const waitUiReadyMs = 1000;
 
 export default function abilityTest() {
   describe('displayOp_sample', () => {
     // 屏幕属性获取和屏幕操作
     it('displayOperation', TestType.FUNCTION | Size.MEDIUMTEST | Level.LEVEL3, async () => {
       let driver = Driver.create();
-      // 获取屏幕大小
+      // 获取屏幕大小（逻辑分辨率，单位：px）
       let size: Point = await driver.getDisplaySize();
-      // 获取屏幕清晰度
+      // 获取屏幕密度（返回物理分辨率，等于逻辑分辨率 × 密度缩放因子）
       let density: Point = await driver.getDisplayDensity();
+      // density/size 即为密度缩放因子 densityPixels，据此校验两对象间的关联关系
+      let densityScaleX = density.x / size.x;
+      let densityScaleY = density.y / size.y;
+      expect(densityScaleX > 0.5).assertTrue();
+      expect(densityScaleY > 0.5).assertTrue();
       // 唤醒屏幕
       await driver.wakeUpDisplay();
       // 屏幕顺时针旋转90度
       await driver.setDisplayRotation(DisplayRotation.ROTATION_90);
+      await driver.delayMs(waitUiReadyMs)
+      let rotation = await driver!.getDisplayRotation();
+      expect(rotation == DisplayRotation.ROTATION_90).assertTrue();
     })
   })
 }

@@ -19,6 +19,10 @@ The system provides the following permissions:
 
    The permissions are available to all applications and granted by the user. The permissions requested by an application must be authorized by the user in a dialog box during the running of the application.
 
+- [Open manual_settings permissions](permissions-for-all-manual-settings.md)
+
+   The permissions are available to all applications and must be manually authorized by the user in the system settings.
+
 - [Restricted permissions](restricted-permissions.md)
 
    Restricted permissions are system_basic permissions that can be granted to normal applications.
