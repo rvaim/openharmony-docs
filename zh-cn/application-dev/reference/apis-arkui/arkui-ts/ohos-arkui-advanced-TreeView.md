@@ -148,7 +148,7 @@ refreshNode(parentId: number, parentSubTitle: ResourceStr, currentSubtitle: Reso
 
 ## NodeParam
 
-声明NodeParam类型。
+定义树视图添加节点时的配置参数。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -299,7 +299,7 @@ off(type: TreeListenType, callback?: (callbackParam: CallbackParam) =&gt; void):
 
 ## CallbackParam
 
-声明CallbackParam类型。
+定义树视图节点事件的回调参数。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 

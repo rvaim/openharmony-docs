@@ -83,7 +83,7 @@ SubHeader({icon?: ResourceStr, iconSymbolOptions?: SymbolOptions, endIcon?: Reso
 
 ## SelectOptions
 
-声明SelectOptions类型。
+定义子标题下拉菜单的内容和选中回调。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -100,7 +100,7 @@ SubHeader({icon?: ResourceStr, iconSymbolOptions?: SymbolOptions, endIcon?: Reso
 
 ## OperationOption
 
-声明OperationOption类型。
+定义子标题操作区中单个操作项的内容和行为。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -118,7 +118,7 @@ SubHeader({icon?: ResourceStr, iconSymbolOptions?: SymbolOptions, endIcon?: Reso
 
 ## SymbolOptions<sup>12+</sup>
 
-声明SymbolOptions类型。
+定义子标题中Symbol图标的样式。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 

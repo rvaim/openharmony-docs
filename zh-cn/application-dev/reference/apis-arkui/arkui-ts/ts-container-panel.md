@@ -256,7 +256,7 @@ showCloseIcon(value: boolean)
 
 ## PanelType枚举说明
 
-设置可滑动面板的类型
+可滑动面板的类型。
 
 > **说明：**
 >
@@ -275,7 +275,7 @@ showCloseIcon(value: boolean)
 
 ## PanelMode枚举说明
 
-设置可滑动面板的初始状态
+可滑动面板的初始状态。
 
 > **说明：**
 >
@@ -293,7 +293,7 @@ showCloseIcon(value: boolean)
 
 ## PanelHeight<sup>10+</sup>枚举说明
 
-设置可滑动面板的高度。
+可滑动面板的高度。
 
 > **说明：**
 >

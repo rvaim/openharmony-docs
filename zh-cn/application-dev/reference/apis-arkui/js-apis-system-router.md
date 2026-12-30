@@ -421,7 +421,9 @@ export default new Z()
 
 ## ParamsInterface
 
-路由参数列表。
+定义router.getParams()返回的当前页面参数，以键值对形式存储。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 | 名称          | 参数类型 | 说明           |
 | ------------- | -------- | -------------- |

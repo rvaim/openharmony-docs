@@ -1949,7 +1949,7 @@ onGestureSwipe(handler: OnTabsGestureSwipeCallback)
 
 | 参数名 | 类型   | 必填 | 说明                 |
 | ------ | ------ | ---- | -------------------- |
-| handler  | [OnTabsGestureSwipeCallback](#ontabsgestureswipecallback18) | 是   | 在页面跟手滑动过程中，逐帧触发，用于监听当前显示页面的实时滑动状态。 |
+| handler  | [OnTabsGestureSwipeCallback](#ontabsgestureswipecallback18) | 是   | 页面跟手滑动时的回调函数，接收当前显示页面的索引和主轴方向上的位移信息。 |
 
 ### customContentTransition<sup>11+</sup>
 
