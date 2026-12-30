@@ -23,7 +23,7 @@ status: active
 <!-- @[TargetLinkLibraries1](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVMetadataExtractor/AVMetadataExtractorNDK/entry/src/main/cpp/CMakeLists.txt) -->
 
 ``` Text
-target_link_libraries(entry PUBLIC libavmetadata_extractor.so libace_napi.z.so )
+target_link_libraries(entry PUBLIC libavmetadata_extractor.so libace_napi.z.so)
 ```
 
 使用[native_avformat.h](../../reference/apis-avcodec-kit/capi-native-avformat-h.md)相关接口时，需引入如下头文件。

@@ -86,7 +86,7 @@ target_link_libraries(player PUBLIC liblowpower_avsink.so)
 
 <!-- @[IncludeHeaders](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/LowPowerAVSInk/lowPowerAVSinkSample/entry/src/main/cpp/common/dfx/log/av_codec_sample_log.h) -->
 
-``` C++
+``` C
 #include <hilog/log.h>
 ```
 
