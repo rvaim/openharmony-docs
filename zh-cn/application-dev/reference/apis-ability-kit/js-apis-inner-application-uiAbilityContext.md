@@ -1031,7 +1031,7 @@ export default class EntryAbility extends UIAbility {
         console.info('onDisconnect...');
       },
       onFailed(code) {
-        console.info('onFailed...');
+        console.error(`onFailed, code is ${code}`);
       }
     };
     let connection: number;
@@ -3607,7 +3607,7 @@ export default class EntryAbility extends UIAbility {
         console.info('onDisconnect...');
       },
       onFailed(code) {
-        console.info('onFailed...');
+        console.error(`onFailed, error code: ${code}`);
       }
     };
     let connection: number;
