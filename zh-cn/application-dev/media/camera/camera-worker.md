@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何在Worker线程中进行预览、拍照、录像等操作，适用于避免UI阻塞的开发场景。"
+keywords: [Worker线程, 多线程, 相机会话, 预览流, 拍照流, UI线程]
+doctype: guide
+status: active
+---
 # 在Worker线程中使用相机(ArkTS)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

@@ -649,6 +649,7 @@ update(item: AVQueueItem): Promise\<void>
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------------------- |
 | 6600101  | Session service exception. |
+| 6600103  | The session controller does not exist. |
 | 6600109  | The remote connection is not established. |
 
 **示例：**

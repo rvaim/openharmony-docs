@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过NDK接口实现查询设备支持手电筒情况及其支持的模式、设置模式，适用于手电筒功能的开发场景。"
+keywords: [手电筒, NDK, 闪光灯, 前置相机, 后置相机]
+doctype: guide
+status: active
+---
 # 手电筒使用(C/C++)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

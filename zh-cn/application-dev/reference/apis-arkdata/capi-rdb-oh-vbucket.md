@@ -37,7 +37,7 @@ typedef struct OH_VBucket {...} OH_VBucket
 | [int (*putReal)(OH_VBucket *bucket, const char *field, double value)](#putreal) | 将double值放入给定列名的OH_VBucket对象中。          |
 | [int (*putBlob)(OH_VBucket *bucket, const char *field, const uint8_t *value, uint32_t size)](#putblob) | 将const uint8_t *值放入给定列名的OH_VBucket对象中。 |
 | [int (*putNull)(OH_VBucket *bucket, const char *field)](#putnull) | 将NULL值放入给定列名的OH_VBucket对象中。            |
-| [int (*clear)(OH_VBucket *bucket)](#clear)                   | 清空OH_VBucket对象。                                |
+| [int (*clear)(OH_VBucket *bucket)](#clear)                   | 清空OH_VBucket对象中的值。                                |
 | [int (*destroy)(OH_VBucket *bucket)](#destroy)               | 销毁OH_VBucket对象，并回收该对象占用的内存。        |
 
 
@@ -201,7 +201,7 @@ int (*clear)(OH_VBucket *bucket)
 
 **描述**
 
-清空OH_VBucket对象。
+清空OH_VBucket对象中的值。
 
 **起始版本：** 10
 

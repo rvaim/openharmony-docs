@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过NDK接口实现调用和控制相机设备，用于相机应用基础操作功能的开发场景。"
+keywords: [设备输入, NDK, 相机输入流, CameraInput, 相机打开]
+doctype: guide
+status: active
+---
 # 设备输入(C/C++)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

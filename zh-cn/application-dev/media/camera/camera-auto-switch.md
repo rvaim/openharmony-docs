@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍通过enableAutoDeviceSwitch使前置镜头随折叠状态切换，避免镜头折入内部导致黑屏，适用于配备多个前置镜头的折叠设备应用的开发场景。"
+keywords: [自动切换摄像头, 折叠屏, enableAutoDeviceSwitch, 前置镜头, AutoDeviceSwitchStatus, 变焦范围]
+doctype: guide
+status: active
+---
 # 自动切换摄像头实践(ArkTS)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
