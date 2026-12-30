@@ -281,7 +281,7 @@ OH_AudioConverter_Result OH_AudioSuite_ConverterCreateEx(const OH_AudioSuite_Con
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_AudioConverter_Result](#oh_audioconverter_result) | <ul> <li>[AUDIOCONVERTER_SUCCESS](#oh_audioconverter_result) 执行成功。</li> <li>[AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP](#oh_audioconverter_result) 权限校验失败，非系统应用使用了系统API。</li> <li>[AUDIOCONVERTER_ERROR_INVALID_PARAM](#oh_audioconverter_result) 参数无效，可能原因如下：\<ol\> <li>inputFormat为NULL。</li><li>outputFormat为NULL。</li><li>outOwnedConverter为NULL。</li> </ol> </li> <li>[AUDIOCONVERTER_ERROR_UNSUPPORTED_FORMAT](#oh_audioconverter_result) inputFormat/outputFormat中的音频格式不支持。</li> <li>[AUDIOCONVERTER_ERROR_MEMORY_ALLOC_FAILED](#oh_audioconverter_result) 内存分配失败。</li> </ul> |
+| [OH_AudioConverter_Result](#oh_audioconverter_result) | <ul> <li>[AUDIOCONVERTER_SUCCESS](#oh_audioconverter_result) 执行成功。</li> <li>[AUDIOCONVERTER_ERROR_NOT_SYSTEM_APP](#oh_audioconverter_result) 权限校验失败，非系统应用使用了系统API。</li> <li>[AUDIOCONVERTER_ERROR_INVALID_PARAM](#oh_audioconverter_result) 参数无效，可能原因如下：<ol> <li>inputFormat为NULL。</li><li>outputFormat为NULL。</li><li>outOwnedConverter为NULL。</li> </ol> </li> <li>[AUDIOCONVERTER_ERROR_UNSUPPORTED_FORMAT](#oh_audioconverter_result) inputFormat/outputFormat中的音频格式不支持。</li> <li>[AUDIOCONVERTER_ERROR_MEMORY_ALLOC_FAILED](#oh_audioconverter_result) 内存分配失败。</li> </ul> |
 
 ### OH_AudioSuite_ConverterGetMinInOutSizes()
 
