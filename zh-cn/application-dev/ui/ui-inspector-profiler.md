@@ -96,7 +96,7 @@ hdc shell hidumper -s WindowManagerService -a '-a'
        - `variable assignment affects elmtIds`：状态变量改变会触发的组件的刷新。例如，`@State message`的改变会触发`Text[6]`的刷新。
        - `Dependent elements`：当前状态变量和其同步对象的关联组件。
    - `Registered Element IDs`：自定义组件和`build()`方法下声明的组件。
-   - `Dirty Registered Element IDs`：自定义组件下未更新的脏节点列表。状态变量变化后，会标记其关联节点为脏节点，并请求在下一帧更新。在下一帧中更新脏节点并清空脏节点列表。手动执行dump时，`Dirty Registered Element IDs`通常为空。因为以目前大多数设备的帧间隔，开发者难以在两帧之间dump出脏节点列表。
+   - `Dirty Registered Element IDs`：自定义组件下未更新的脏节点列表。状态变量变化后，会标记其关联节点为脏节点，并请求在下一帧更新。在下一帧中更新脏节点并清空脏节点列表。手动执行dump时，`Dirty Registered Element IDs`通常为空：上一帧更新后脏节点列表已清空；仅当dump发生在状态变量标记脏节点之后、下一帧更新之前的窗口内，才可能观察到非空的`Dirty Registered Element IDs`。以目前大多数设备的帧间隔，开发者难以在两帧之间dump出脏节点列表。
 
   输出结果：
 

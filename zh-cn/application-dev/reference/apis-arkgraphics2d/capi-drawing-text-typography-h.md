@@ -6249,7 +6249,7 @@ OH_Drawing_ErrorCode OH_Drawing_GetTypographyAttributeBool(const OH_Drawing_Typo
 | 参数项 | 描述 |
 | -- | -- |
 | [const OH_Drawing_Typography](capi-drawing-oh-drawing-typography.md)* typography | 指向排版对象[OH_Drawing_Typography](capi-drawing-oh-drawing-typography.md)的指针，由[OH_Drawing_CreateTypography()](capi-drawing-text-typography-h.md#oh_drawing_createtypography)获取。 |
-| [OH_Drawing_TypographyAttributeId](capi-drawing-text-typography-h.md#oh_drawing_typographyattributeid) id | 排版样式属性id。 |
+| [OH_Drawing_TypographyAttributeId](capi-drawing-text-typography-h.md#oh_drawing_typographyattributeid) id | 排版属性id。 |
 | bool* value | 指向bool类型属性的指针。作为出参使用。 |
 
 **返回：**

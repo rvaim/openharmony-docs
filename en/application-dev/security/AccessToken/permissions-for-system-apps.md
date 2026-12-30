@@ -187,6 +187,20 @@ Allows a system application to read the protection advice database
 
 **Valid since**: 17
 
+## ohos.permission.ACCESS_CALENDARDATA_FOR_BROKER
+
+Allows a system application to access calendar data.
+
+**Permission level**: system_core
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones
+
+**Valid since**: 17
+
 ## ohos.permission.PROXY_MESSAGE_AUTH
 
 Allows a system application to call the Message application authorization interface.
@@ -7462,7 +7476,7 @@ Allows a system application to use the running capability framework.
 
 **Certificate-based authorization**: true
 
-**Supported devices**: phones | tablets | TVs | wearables
+**Supported devices**: phones | tablets | TVs | wearables | cars | PCs/2-in-1 devices
 
 **Since**: 23
 

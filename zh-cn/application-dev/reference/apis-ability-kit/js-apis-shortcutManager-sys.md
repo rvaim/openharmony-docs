@@ -58,7 +58,7 @@ addDesktopShortcutInfo(shortcutInfo: [ShortcutInfo](js-apis-bundleManager-shortc
 | -------- | ---------------------------------------- |
 | 201 | Verify permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 17700001 | The specified bundle name is not found.  |
 | 17700004 | The specified user ID is not found.      |
 | 17700026 | The specified bundle is disabled. |
@@ -143,7 +143,7 @@ deleteDesktopShortcutInfo(shortcutInfo: [ShortcutInfo](js-apis-bundleManager-sho
 | -------- | ---------------------------------------- |
 | 201 | Verify permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 17700004 | The specified user ID is not found.       |
 
 **示例：**
@@ -309,7 +309,7 @@ getAllDesktopShortcutInfo(userId: number) : Promise<Array\<[ShortcutInfo](js-api
 | -------- | ---------------------------------------- |
 | 201 | Verify permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 17700004 | The specified user ID is not found.       |
 
 **示例：**

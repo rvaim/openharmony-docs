@@ -355,7 +355,7 @@ struct Demo1 {
 
 > **说明：**
 >
-> 长列表场景中ScrollActionProposal的distance参数应根据列表项高度合理设置，通常设为单个列表项的高度（如100vp），避免滚动过大导致用户错过内容。
+> 长列表场景中ScrollActionProposal的distance参数应根据列表项高度合理设置，建议设为单个列表项的高度（如100vp），避免滚动过大导致用户错过内容。
 
 <!-- @[smartgesture_case2](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SmartGesture/entry/src/main/ets/pages/Case2.ets) -->
 

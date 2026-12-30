@@ -303,7 +303,7 @@
 
 - 适用于配置应用在自由窗口状态下默认的窗口模式支持范围。
 
-- 可缺省，缺省值为"fullscreen, split, floating"。
+- 可缺省，缺省值为"fullscreen,split,floating"。
 
 ### 通过module.json5配置文件中abilities标签下的supportWindowMode属性配置
 

@@ -111,6 +111,20 @@
 | NORMAL_VIDEO               | 2       | 普通录像模式。详情见[VideoSession](arkts-apis-camera-VideoSession.md)。  |
 | SECURE_PHOTO<sup>12+</sup> | 12      | 安全相机模式。详情见[SecureSession](arkts-apis-camera-SecureSession.md)。 |
 
+## SceneFeatureType
+
+表示场景类型的枚举。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.Multimedia.Camera.Core
+
+| 名称                            | 值   | 说明                        |
+|-------------------------------|-----|---------------------------|
+| LOW_LIGHT_BOOST | 2   | 长曝光场景（暗光增强）。 |
+
 ## CameraErrorCode
 
 相机错误码。

@@ -82,7 +82,7 @@ XComponent推荐使用两种方式管理XComponent持有Surface的生命周期�
 - OnSurfaceCreated()回调
 
   触发时刻：XComponent创建完成且Surface绑定生命周期回调后，满足以下任一条件时触发。
-  1. 组件上树且autoInitialize = true。
+  1. 组件上树且autoInitialize = true。autoInitialize用于设置XComponent组件上树时是否自动初始化Surface，默认值为true，可通过[OH_ArkUI_XComponent_SetAutoInitialize](../reference/apis-arkui/capi-native-interface-xcomponent-h.md#oh_arkui_xcomponent_setautoinitialize)接口设置。
   2. 调用[OH_ArkUI_XComponent_Initialize()](../reference/apis-arkui/capi-native-interface-xcomponent-h.md#oh_arkui_xcomponent_initialize)。
 
   Native侧OnSurfaceCreated的时序如下图：
@@ -1030,7 +1030,7 @@ XComponent推荐使用两种方式管理XComponent持有Surface的生命周期�
         std::string nodeId = value2String(env, args[0]);
         ArkUI_NodeHandle node;
         if (nodeHandleMap_.find(nodeId) == nodeHandleMap_.end()) {
-            OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "UnbindNode", "nodeId not exit error");
+            OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "UnbindNode", "nodeId not exist error");
             return nullptr;
         }
         node = nodeHandleMap_[nodeId];
@@ -1080,7 +1080,7 @@ XComponent推荐使用两种方式管理XComponent持有Surface的生命周期�
         std::string nodeId = value2String(env, args[0]);
         ArkUI_NodeHandle node;
         if (nodeHandleMap_.find(nodeId) == nodeHandleMap_.end()) {
-            OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "SetNeedSoftKeyboard", "nodeId not exit error");
+            OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "SetNeedSoftKeyboard", "nodeId not exist error");
             return nullptr;
         }
         node = nodeHandleMap_[nodeId];

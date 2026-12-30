@@ -12,7 +12,7 @@ typedef struct {...} JSVM_CodeCache
 
 ## 概述
 
-表示当id为JSVM_COMPILE_CODE_CACHE时，content的类型。
+表示当id为JSVM_COMPILE_CODE_CACHE时，通过JSVM_CompileOptions.content.ptr传入的代码缓存结构体。
 
 **系统能力：** SystemCapability.ArkCompiler.JSVM
 

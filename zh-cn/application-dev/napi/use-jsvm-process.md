@@ -77,9 +77,6 @@ status: active
 #include "hilog/log.h"
 #include "ark_runtime/jsvm.h"
 
-#define LOG_DOMAIN 0x3200
-#define LOG_TAG "APP"
-
 static int g_aa = 0;
 
 #define CHECK_RET(theCall)                                                                                             \

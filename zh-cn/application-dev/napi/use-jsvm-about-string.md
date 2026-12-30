@@ -352,7 +352,6 @@ cpp部分代码：
 #include <cstring>
 // ...
 
-// CreateStringLatin1注册回调
 // 定义字符串缓冲区的最大长度
 static const int MAX_BUFFER_SIZE = 128;
 // OH_JSVM_CreateStringLatin1的样例方法
@@ -372,6 +371,7 @@ static JSVM_Value CreateStringLatin1(JSVM_Env env, JSVM_CallbackInfo info)
     }
     return result;
 }
+// CreateStringLatin1注册回调
 static JSVM_CallbackStruct param[] = {
     {.data = nullptr, .callback = CreateStringLatin1},
 };

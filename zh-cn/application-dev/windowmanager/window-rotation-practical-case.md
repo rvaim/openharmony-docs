@@ -21,13 +21,12 @@
 
 示例代码如下：
 
-<!-- @[quick_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/DeviceDifferentiationSample/entry/src/main/ets/pages/Index.ets) -->  
+<!-- @[quick_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/DeviceDifferentiationSample/entry/src/main/ets/pages/Index.ets) -->
 
 ``` TypeScript
-import { window } from '@kit.ArkUI';
+import { window, display } from '@kit.ArkUI';
 import { common } from '@kit.AbilityKit';
 import { Callback, BusinessError } from '@kit.BasicServicesKit';
-import { display } from '@kit.ArkUI';
 
 @Entry
 @Component
