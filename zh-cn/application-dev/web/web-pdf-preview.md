@@ -70,18 +70,22 @@ PDF预览页面会根据用户操作使用`window.localStorage`记录侧导航�
 包含三种PDF文档加载预览场景：
 - 预览加载网络PDF文档。
 
-  ```ts
+  <!-- @[web_module_pdf_network](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ProcessWebPageCont/entry/src/main/ets/pages/PreviewPDF.ets) -->
+  
+  ``` TypeScript
   Web({ 
-    src: "https://www.example.com/test.pdf",
+    src: 'https://www.example.com/test.pdf',
     controller: this.controller 
   })
     .domStorageAccess(true)
   ```
 - 预览加载应用沙箱内PDF文档需要开启文件系统的[fileAccess](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#fileaccess)权限。
 
-  ```ts
+  <!-- @[web_module_pdf_sandbox](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ProcessWebPageCont/entry/src/main/ets/pages/PreviewPDF.ets) -->
+  
+  ``` TypeScript
   Web({ 
-    src: this.getUIContext().getHostContext()!.filesDir + "/test.pdf",
+    src: this.getUIContext().getHostContext()!.filesDir + '/test.pdf',
     controller: this.controller 
   })
     .domStorageAccess(true)
@@ -89,9 +93,11 @@ PDF预览页面会根据用户操作使用`window.localStorage`记录侧导航�
   ```
 - 预览加载本地PDF文档。
 
+  <!-- @[web_module_pdf_resource](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ProcessWebPageCont/entry/src/main/ets/pages/PreviewPDF.ets) -->
+
   ```ts
   Web({ 
-    src: "resource://rawfile/test.pdf",            // 格式一 加载本地PDF文档
+    src: 'resource://rawfile/test.pdf',            // 格式一 加载本地PDF文档
     // src: $rawfile('test.pdf'),                  // 格式二 加载本地PDF文档
     controller: this.controller 
   })
@@ -113,15 +119,14 @@ PDF预览页面会根据用户操作使用`window.localStorage`记录侧导航�
 
 
 URL示例：
-```txt
-https://example.com/test.pdf#nameddest=Chapter6  
-https://example.com/test.pdf#page=3  
-https://example.com/test.pdf#zoom=50  
-https://example.com/test.pdf#page=3&zoom=200,250,100  
-https://example.com/test.pdf#toolbar=0  
-https://example.com/test.pdf#navpanes=0  
-https://example.com/test.pdf#pdfbackgroundcolor=ffffff
-```
+
+- `https://example.com/test.pdf#nameddest=Chapter6`
+- `https://example.com/test.pdf#page=3`
+- `https://example.com/test.pdf#zoom=50`
+- `https://example.com/test.pdf#page=3&zoom=200,250,100`
+- `https://example.com/test.pdf#toolbar=0`
+- `https://example.com/test.pdf#navpanes=0`
+- `https://example.com/test.pdf#pdfbackgroundcolor=ffffff`
 
 ## PDF文档预览回调功能
 
@@ -130,7 +135,10 @@ https://example.com/test.pdf#pdfbackgroundcolor=ffffff
 在下面的示例中，Web组件创建时指定默认加载的网络PDF文档`https://www.example.com/test.pdf`。使用时需替换为真实的可访问URL。
 
 - 加载成功/失败回调。
-  ```ts
+
+  <!-- @[web_module_pdf_load_event](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ProcessWebPageCont/entry/src/main/ets/pages/PreviewPDF.ets) -->
+  
+  ``` TypeScript
   Web({ 
     src: 'https://www.example.com/test.pdf',
     controller: this.controller 
@@ -143,6 +151,9 @@ https://example.com/test.pdf#pdfbackgroundcolor=ffffff
   ```
 
 - 滚动到底部事件回调。
+
+  <!-- @[web_module_pdf_scroll_event](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ProcessWebPageCont/entry/src/main/ets/pages/PreviewPDF.ets) -->
+
   ```ts
   Web({ 
     src: 'https://www.example.com/test.pdf',
