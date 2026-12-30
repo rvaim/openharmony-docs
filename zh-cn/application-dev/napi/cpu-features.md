@@ -41,7 +41,7 @@ OpenHarmony系统当前没有提供获取CPU特性的接口，开发者可以导
    - 在CMakeLists.txt添加导入目录
       <!-- @[cpu_features_cmake](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/CpuFeatures/entry/src/main/cpp/CMakeLists.txt) -->
 
-      ``` Text
+      ```makefile
       add_subdirectory(cpu_features) # 添加子目录到工程
       target_link_libraries(entry PUBLIC cpu_features) # 添加需要链接依赖的库文件
       ```
@@ -50,7 +50,7 @@ OpenHarmony系统当前没有提供获取CPU特性的接口，开发者可以导
 
    <!-- @[cpu_features_detection](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/CpuFeatures/entry/src/main/cpp/napi_init.cpp) -->
 
-   ``` C++
+   ```c++
    // ...
    // 包含CPU架构目标检测头文件
    #include "cpu_features_macros.h"
@@ -61,7 +61,7 @@ OpenHarmony系统当前没有提供获取CPU特性的接口，开发者可以导
    #include "cpuinfo_aarch64.h" // 包含ARM64架构的cpuinfo头文件
    #endif
    // C++代码 需要添加对应的命名空间
-   // 根据不同架构，获取相应的CPU特性信息；
+   // 根据不同架构，获取相应的CPU特性信息
    #if defined (CPU_FEATURES_ARCH_ARM)
    static const ArmFeatures g_features = GetArmInfo().features;
    #elif defined (CPU_FEATURES_ARCH_AARCH64)

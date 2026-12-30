@@ -57,27 +57,27 @@ target_link_libraries(entry PUBLIC libace_napi.z.so)
 
 <!-- @[ide_build_profile](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/BuildWithNdkIde/entry/build-profile.json5) -->
 
-``` JSON5
-  {
-    "apiType": "stageMode",
-    "buildOption": {
-      "arkOptions": {
-      },
-      "externalNativeOptions": {
-        "path": "./src/main/cpp/CMakeLists.txt",
-        "arguments": "",
-        "cppFlags": "",
-        "abiFilters": [
-          "arm64-v8a",
-          "x86_64"
-        ]
-      }
+```json5
+{
+  "apiType": "stageMode",
+  "buildOption": {
+    "arkOptions": {
     },
-    "targets": [
-      { "name": "default" },
-      { "name": "ohosTest" }
-    ]
-  }
+    "externalNativeOptions": {
+      "path": "./src/main/cpp/CMakeLists.txt",
+      "arguments": "",
+      "cppFlags": "",
+      "abiFilters": [
+        "arm64-v8a",
+        "x86_64"
+      ]
+    }
+  },
+  "targets": [
+    { "name": "default" },
+    { "name": "ohosTest" }
+  ]
+}
 ```
 
 externalNativeOptions具体参数说明如下表所示。

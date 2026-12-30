@@ -72,7 +72,7 @@ ARMv8a架构CPU默认集成Neon扩展，在AArch64与AArch32两种状态下都�
 
    <!-- @[neon_call_intrinsics](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/Neon/entry/src/main/cpp/napi_init.cpp) -->
 
-   ``` C++
+   ```c++
    #include "cpu_features_macros.h"
    #define KERNEL_GROUP_SIZE 4
    #define KERNEL_HALF_SIZE 2
@@ -100,7 +100,7 @@ ARMv8a架构CPU默认集成Neon扩展，在AArch64与AArch32两种状态下都�
 
    <!-- @[neon_cpu_features_check](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/Neon/entry/src/main/cpp/napi_init.cpp) -->
 
-   ``` C++
+   ```c++
    void Compute(void)
    {
    #if defined (CPU_FEATURES_ARCH_ARM)

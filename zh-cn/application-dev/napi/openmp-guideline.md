@@ -82,7 +82,7 @@ target_link_libraries(entry PUBLIC libomp.so libace_napi.z.so libhilog_ndk.z.so)
 
 <!-- @[openmp_omp_test](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/OpenMPStatic/entry/src/main/cpp/napi_init.cpp) -->
 
-``` C++
+```c++
 #include "napi/native_api.h"
 #include <omp.h>
 #include "hilog/log.h"
@@ -139,7 +139,7 @@ export const ompTest: () => null;
 
 <!-- @[ark_openmp_omp_test](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/OpenMPStatic/entry/src/main/ets/pages/Index.ets) -->
 
-``` TypeScript
+```ts
 import testNapi from 'libentry.so';
 
 @Entry

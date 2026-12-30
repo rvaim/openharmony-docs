@@ -94,7 +94,7 @@ status: active
 
    <!-- @[thread_local_before](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/ThreadPrivateData/entry/src/main/cpp/cmake/thread_local_before.cpp) -->
 
-   ``` C++
+   ```c++
    #include <cerrno>
    #include <new>
    #include <pthread.h>
@@ -158,7 +158,7 @@ status: active
 
    <!-- @[thread_local_after](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/ThreadPrivateData/entry/src/main/cpp/cmake/thread_local_after.cpp) -->
 
-   ``` C++
+   ```c++
    #include <cerrno>
    #include <iostream>
    #include <thread>
@@ -223,7 +223,7 @@ status: active
 
    <!-- @[thread_local_unique_ptr](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/ThreadPrivateData/entry/src/main/cpp/cmake/thread_local_unique_ptr.cpp) -->
 
-   ``` C++
+   ```c++
    #include <memory>
    #include <new>
 

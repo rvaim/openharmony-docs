@@ -155,7 +155,7 @@ hello.cpp源码
 
 <!-- @[cmake_hello_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/BuildWithNdkCmake/entry/src/main/cpp/cmake/src/hello.cpp) -->
 
-``` C++
+```c++
 #include <iostream>
 #include "sum.h"
 
@@ -172,7 +172,7 @@ sum.h源码
 
 <!-- @[cmake_sum_h](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/BuildWithNdkCmake/entry/src/main/cpp/cmake/include/sum.h) -->
 
-``` C++
+```c++
 int Sum(int a, int b);
 ```
 
@@ -180,7 +180,7 @@ sum.cpp源码
 
 <!-- @[cmake_sum_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/BuildWithNdkCmake/entry/src/main/cpp/cmake/src/sum.cpp) -->
 
-``` C++
+```c++
 int Sum(int a, int b)
 {
     return a + b;

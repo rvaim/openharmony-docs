@@ -177,7 +177,7 @@ uint64_t fdsan_get_tag_value(uint64_t tag);
 
 <!-- @[fdsan_double_close_demo](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/Fdsan/entry/src/main/cpp/cmake/fdsan_double_close_demo.cpp) -->
 
-``` C++
+```c++
 #include <unistd.h>
 #include <fcntl.h>
 #include <hilog/log.h>
@@ -201,7 +201,7 @@ void GoodWrite()
     sleep(SLEEP_TIME_LONG);
     ssize_t ret = write(fd, "fdsan test\n", BUFFER_SIZE);
     if (ret == -1) {
-        OH_LOG_ERROR(LOG_APP, "GoodWrite but failed?!");
+        OH_LOG_ERROR(LOG_APP, "good write but failed?!");
     }
     close(fd);
 }
@@ -236,7 +236,7 @@ int main()
 
 ![](./figures/fdsan-error-2.png)
 
-由于每次open返回的文件描述符（fd）是顺序分配的，进入主函数后第一个可用的fd是43。在`BadClose()` 函数中，第一次open返回的fd也是43。关闭之后，43变成可用的fd。在`GoodWrite()`函数中，open返回了第一个可用的fd，即43。然而，由于`BadClose()`函数中存在重复关闭问题，错误地关闭了另一个线程中打开的文件，导致写入失败。
+由于每次open返回的文件描述符（fd）是顺序分配的，进入主函数后第一个可用的fd是43。在`BadClose()`函数中，第一次open返回的fd也是43。关闭之后，43变成可用的fd。在`GoodWrite()`函数中，open返回了第一个可用的fd，即43。然而，由于`BadClose()`函数中存在重复关闭问题，错误地关闭了另一个线程中打开的文件，导致写入失败。
 
 引入fdsan后，有两种检测方法：使用标准库接口或实现带有fdsan的函数接口。
 
@@ -246,7 +246,7 @@ int main()
 
 <!-- @[fdsan_fopen_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/Fdsan/entry/src/main/cpp/cmake/fdsan_fopen_example.cpp) -->
 
-``` C++
+```c++
 #include <cstdio>
 #include <cerrno>
 #include <hilog/log.h>
@@ -408,7 +408,7 @@ OpenFiles:
 
 <!-- @[fdsan_fd_struct](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/Fdsan/entry/src/main/cpp/cmake/fdsan_fd_struct.cpp) -->
 
-``` C++
+```c++
 #include <cerrno>
 #include <cstdio>
 #include <fcntl.h>
@@ -498,7 +498,7 @@ struct FdsanFd {
 
 <!-- @[fdsan_fd_usage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Musl/Fdsan/entry/src/main/cpp/cmake/fdsan_fd_usage.cpp) -->
 
-``` C++
+```c++
 
 void GoodWriteFdsanFd()
 {
@@ -515,7 +515,7 @@ void GoodWriteFdsanFd()
 }
 ```
 
-此时运行该程序可以检测到另一个线程的double-close问题，详细信息可以<a href="#日志信息">参考日志</a>。同样也可以设置error_level为fatal，这样可以使fdsan在检测到crash之后主动crash以获取更多信息。
+此时运行该程序可以检测到另一个线程的double-close问题，详细信息可以<a href="#日志信息">参考日志</a>。同样也可以设置error_level为fatal，这样可以使fdsan在检测到错误之后主动crash以获取更多信息。
 
 ## 多线程场景下的注意事项
 
