@@ -113,7 +113,7 @@ Web组件使用HTTPDNS的模式。
 
 ## RenderProcessMode<sup>12+</sup>
 
-ArkWeb渲染子进程模式类型，可根据应用对内存占用与渲染进程隔离的需求选择对应的模式。
+ArkWeb渲染子进程模式类型，可根据应用对内存占用与渲染子进程隔离的需求选择对应的模式。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
