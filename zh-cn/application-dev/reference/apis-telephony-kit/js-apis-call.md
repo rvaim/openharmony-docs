@@ -49,9 +49,9 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 call.dial("138xxxxxxxx", (err: BusinessError, data: boolean) => {
     if (err) {
-        console.error(`dail fail, err->Code${err.code}, message:$(err.message)`);
+        console.error(`dial fail, err->Code${err.code}, message:$(err.message)`);
     } else {
-        console.info(`dail success, data->${JSON.stringify(data)}`);
+        console.info(`dial success, data->${JSON.stringify(data)}`);
     }
 });
 ```
@@ -89,9 +89,9 @@ let dialOptions: call.DialOptions = {
 };
 call.dial("138xxxxxxxx", dialOptions, (err: BusinessError, data: boolean) => {
     if (err) {
-        console.error(`dail fail, err->Code${err.code}, message:$(err.message)`);
+        console.error(`dial fail, err->Code${err.code}, message:$(err.message)`);
     } else {
-        console.info(`dail success, data->${JSON.stringify(data)}`);
+        console.info(`dial success, data->${JSON.stringify(data)}`);
     }
 });
 ```
