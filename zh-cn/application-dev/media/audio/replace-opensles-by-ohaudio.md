@@ -116,7 +116,7 @@ SLPlayItf playItf = nullptr;
 
 OHAudio:
 
-有独立的状态切换接口，基于状态机进行状态切换，共6个OH_AudioStream_State状态，主要在AUDIOSTREAM_STATE_PREPARED、AUDIOSTREAM_STATE_RUNNING、AUDIOSTREAM_STATE_STOPPED、AUDIOSTREAM_STATE_PAUSED、AUDIOSTREAM_STATE_RELEASED状态间切换。
+有独立的状态切换接口，基于状态机进行状态切换，共7个OH_AudioStream_State状态，主要在AUDIOSTREAM_STATE_PREPARED、AUDIOSTREAM_STATE_RUNNING、AUDIOSTREAM_STATE_STOPPED、AUDIOSTREAM_STATE_PAUSED、AUDIOSTREAM_STATE_RELEASED状态间切换。
 
 ```cpp
 // 状态切换。
@@ -157,22 +157,20 @@ OHAudio:
 统一使用回调模式，在构造时注册数据写入回调，实现自定义的数据填充函数，在播放过程中会跟随系统调度和时延配置情况，自动在合适时机触发数据请求回调。
 
 ```cpp
-static int32_t MyOnWriteData(
-    OH_AudioRenderer *renderer,
-    void *userData,
-    void *buffer,
-    int32_t bufferLen)
+static OH_AudioData_Callback_Result MyOnWriteData_New(
+    OH_AudioRenderer* renderer,
+    void* userData,
+    void* audioData,
+    int32_t audioDataSize)
 {
-    // 将待播放数据按照请求的bufferLen长度，填入buffer。
-    // 函数返回后，系统会自动从buffer取出数据输出。
+    // 将待播放的数据，按audioDataSize长度写入audioData。
+    // 如果开发者不希望播放某段audioData，返回AUDIO_DATA_CALLBACK_RESULT_INVALID即可。
+    return AUDIO_DATA_CALLBACK_RESULT_VALID;
 }
 
-OH_AudioRenderer_Callbacks callbacks;
-callbacks.OH_AudioRenderer_OnWriteData = MyOnWriteData;
-
-// 设置输出音频流的回调，在生成音频播放对象时自动注册。
-void *userData = nullptr;
-OH_AudioStreamBuilder_SetRendererCallback(builder, callbacks, userData);
+// 配置写入音频数据回调函数。
+OH_AudioRenderer_OnWriteDataCallback writeDataCb = MyOnWriteData_New;
+OH_AudioStreamBuilder_SetRendererWriteDataCallback(builder, writeDataCb, nullptr);
 ```
 
 ### 资源释放
