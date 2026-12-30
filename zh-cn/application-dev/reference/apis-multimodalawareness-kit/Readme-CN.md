@@ -13,6 +13,7 @@
   - [@ohos.multimodalAwareness.deviceStatus (设备状态感知)](js-apis-awareness-deviceStatus.md)
   - [@ohos.multimodalAwareness.userStatus (用户状态感知)](js-apis-awareness-userStatus.md) 
   - [@ohos.multimodalAwareness.carAwareness (车辆感知)](js-apis-awareness-carAwareness.md)
+  - [@ohos.multimodalAwareness.onScreen (屏上感知)](js-apis-awareness-onScreen.md)
   <!--Del-->
   - [@ohos.multimodalAwareness.metadataBinding (元数据绑定)(系统接口)](js-apis-awareness-metadataBinding-sys.md)
   - [@ohos.multimodalAwareness.deviceStatus (设备状态感知)(系统接口)](js-apis-awareness-deviceStatus-sys.md)
@@ -27,7 +28,7 @@
   - [设备状态感知错误码](errorcode-deviceStatus.md)
   - [用户状态感知错误码](errorcode-userStatus.md)
   - [车辆感知错误码](errorcode-carAwareness.md)
+  - [屏上感知错误码](errorcode-onScreen.md)
   <!--Del-->
   - [空间感知错误码](errorcode-spatialAwareness.md)
-  - [屏上感知错误码](errorcode-onScreen.md)
   <!--DelEnd-->
