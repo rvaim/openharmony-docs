@@ -184,7 +184,7 @@ inline std::shared_ptr<ArkUITextNode> CreateMarginItem(const std::string &text, 
 }
 ```
 
-内边距padding用于控制组件内容区与边缘之间的留白，外边距margin用于控制组件与父容器边缘的留白间距。如果需要按父容器比例设置间距，则可使用[ArkUI_NodeType](../reference/apis-arkui/capi-native-node-h.md#arkui_nodetype)中NODE_PADDING_PERCENT和NODE_MARGIN_PERCENT对应的方法。
+内边距padding用于控制组件内容区与边缘之间的留白，外边距margin用于控制组件与父容器边缘的留白间距。如果需要按父容器比例设置间距，则可使用[ArkUI_NodeAttributeType](../reference/apis-arkui/capi-native-node-h-nodeattributetype-layoutattributes.md)中[NODE_PADDING_PERCENT](../reference/apis-arkui/capi-native-node-h-nodeattributetype-layoutattributes.md#node_padding_percent)和[NODE_MARGIN_PERCENT](../reference/apis-arkui/capi-native-node-h-nodeattributetype-layoutattributes.md#node_margin_percent)对应的方法。
 
 ![UICommonAttributeLayout_2](figures/UICommonAttributeLayout_2.jpg)
 
