@@ -36,7 +36,6 @@ onScreen（屏上感知）模块提供对屏上内容的感知能力。直播类
 - items至少包含1个直播数据项，上限50个；updatePageInfo入参列表长度取值范围为1~50。
 - 每开始一场直播均应调用一次declarePageInfo进行声明，重复调用会生成新的key，并发布对应的直播状态广播。
 - updatePageInfo对入参列表进行整单校验，列表中任一项校验失败（例如key不属于调用方或bundleName不是调用方自身应用）时，整次更新失败并返回401错误码，列表中的页面信息均不会生效。
-- 接口调用异常时，可能返回错误码34000001（服务异常），错误码的详细介绍请参考[屏上感知错误码](../../reference/apis-multimodalawareness-kit/errorcode-onScreen.md)。
 
 ### 开发步骤
 
