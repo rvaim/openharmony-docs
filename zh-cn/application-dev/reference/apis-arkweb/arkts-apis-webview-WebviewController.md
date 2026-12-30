@@ -472,7 +472,7 @@ data数据必须使用base64编码或将内容中的任何#字符编码为%23。
 | mimeType   | string | 是   | 媒体类型（MIME）。                                           |
 | encoding   | string | 是   | 数据的编码方式。baseUrl和historyUrl同时为空时，传入"base64"按Base64编码处理，其他取值不作为charset生效（data按原样拼接为data URL加载）；baseUrl或historyUrl非空时，encoding作为charset值使用（如"UTF-8"），data可直接传入原始HTML，由Web组件转换为Base64格式的data URL后加载。 |
 | baseUrl | string | 否 | 用于解析相对路径的基础URL，支持"http"、"https"、"data"和"file"协议。当baseUrl不以"data:"开头时，Web组件据此确定`window.origin`（传入"data:"协议时`window.origin`为"null"）。加载大量HTML文件时，需将baseUrl设置为"data"。加载沙箱中的图片时，可将baseUrl设置为图片所在目录的"file"协议URL，并开启[fileAccess](./arkts-basic-components-web-attributes.md#fileaccess)。<br>传入undefined或null会抛出异常错误码401。 |
-| historyUrl | string | 否 | 用作历史记录显示或跳转的URL。当baseUrl不以"data:"开头时（含baseUrl为空且historyUrl非空的场景），[getUrl](#geturl)返回该URL；但[getBackForwardEntries](#getbackforwardentries)历史记录项中的historyUrl和historyRawUrl仍为data URL。<br>传入undefined或null会抛出异常错误码401。 |
+| historyUrl | string | 否 | 用作历史记录显示或跳转的URL。当baseUrl不以"data:"开头时，[getUrl](#geturl)返回该URL；但[getBackForwardEntries](#getbackforwardentries)返回的HistoryItem对象中，historyUrl和historyRawUrl字段仍为data URL。<br>传入undefined或null会抛出异常错误码401。 |
 
 **错误码：**
 
