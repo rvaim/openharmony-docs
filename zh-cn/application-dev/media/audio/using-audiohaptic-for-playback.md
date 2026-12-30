@@ -25,7 +25,7 @@ AudioHaptic提供音频与振动协同播放及管理的方法，适用于需要
 
 如果应用创建的AudioHapticPlayer需要触发振动，则需要校验应用是否拥有该权限：`ohos.permission.VIBRATE`。
 
-1. 请参考[声明权限](../../security/AccessToken/declare-permissions.md)指导，声明该振动权限。
+请参考[声明权限](../../security/AccessToken/declare-permissions.md)指导，声明该振动权限。
 
 ### 开发步骤及注意事项
 
