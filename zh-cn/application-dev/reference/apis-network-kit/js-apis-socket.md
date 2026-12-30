@@ -1593,11 +1593,11 @@ let addr: socket.NetAddress = {
 };
 multicast.addMembership(addr).then(() => {
   console.info('addMembership success');
-  return multicast.setMulticastTTL(8);
+  return multicast.getMulticastTTL();
 }).then((value: Number) => {
   console.info('ttl: ', JSON.stringify(value));
 }).catch((err: Object) => {
-  console.error('setMulticastTTL fail, err: ' + JSON.stringify(err));
+  console.error('getMulticastTTL fail, err: ' + JSON.stringify(err));
 });
 ```
 
