@@ -4,11 +4,11 @@
 <!--Owner: @songshenke-->
 <!--Designer: @hao-liangfei-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 AudioVolumeGroupManager是音频系统中的音频组音量管理模块。本模块提供音频组音量管理能力，包括获取和设置不同音量类型的音量等级、静音状态管理、铃声模式监听和获取、麦克风状态管理和监听、固定音量模式控制、音量增益分贝值查询、输入/输出设备电平值获取等。当需要精细化控制音量时，使用本模块接口完成相关操作，适用于多媒体播放、音视频通话、游戏、音频录制等场景。
 
-在使用AudioVolumeGroupManager的接口之前，需先通过[getVolumeGroupManager](arkts-apis-audio-AudioVolumeManager.md#getvolumegroupmanager9)获取AudioVolumeGroupManager实例。
+在使用AudioVolumeGroupManager的接口之前，需先通过[getVolumeGroupManager()](arkts-apis-audio-AudioVolumeManager.md#getvolumegroupmanager9)获取AudioVolumeGroupManager实例。
 
 > **说明：**
 >
@@ -30,7 +30,7 @@ getVolume(volumeType: AudioVolumeType, callback: AsyncCallback&lt;number&gt;): v
 
 > **说明：**
 >
-> 从API version 9开始支持，从API version 20开始废弃，建议使用[getVolumeByStream](arkts-apis-audio-AudioVolumeManager.md#getvolumebystream20)替代。
+> 从API version 9开始支持，从API version 20开始废弃，建议使用[getVolumeByStream()](arkts-apis-audio-AudioVolumeManager.md#getvolumebystream20)替代。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Volume
 
@@ -39,14 +39,14 @@ getVolume(volumeType: AudioVolumeType, callback: AsyncCallback&lt;number&gt;): v
 | 参数名     | 类型                                | 必填 | 说明               |
 | ---------- | ----------------------------------- | ---- | ------------------ |
 | volumeType | [AudioVolumeType](arkts-apis-audio-e.md#audiovolumetype) | 是   | 音频音量类型。       |
-| callback   | AsyncCallback&lt;number&gt;         | 是   | 回调函数。当获取指定流的音量成功，err为undefined，data为获取到的指定流的音量等级；否则为错误对象。指定流的音量等级范围可通过[getMinVolume](#getminvolumedeprecated)和[getMaxVolume](#getmaxvolumedeprecated)获取。 |
+| callback   | AsyncCallback&lt;number&gt;         | 是   | 回调函数。当获取指定流的音量成功，err为undefined，data为获取到的指定流的音量等级；否则为错误对象。指定流的音量等级范围可通过[getMinVolume()](#getminvolumedeprecated)和[getMaxVolume()](#getmaxvolumedeprecated)获取。 |
 
 **示例：**
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-audioVolumeGroupManager.getVolume(audio.AudioVolumeType.MEDIA, (err: BusinessError, volume: number) => {
+audioVolumeGroupManager.getVolume(audio.AudioVolumeType.MEDIA, (err: BusinessError, volume) => {
   if (err) {
     console.error(`Failed to obtain the volume. Code: ${err.code}, message: ${err.message}`);
     return;
@@ -63,7 +63,7 @@ getVolume(volumeType: AudioVolumeType): Promise&lt;number&gt;
 
 > **说明：**
 >
-> 从API version 9开始支持，从API version 20开始废弃，建议使用[getVolumeByStream](arkts-apis-audio-AudioVolumeManager.md#getvolumebystream20)替代。
+> 从API version 9开始支持，从API version 20开始废弃，建议使用[getVolumeByStream()](arkts-apis-audio-AudioVolumeManager.md#getvolumebystream20)替代。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Volume
 
@@ -77,14 +77,14 @@ getVolume(volumeType: AudioVolumeType): Promise&lt;number&gt;
 
 | 类型                  | 说明                      |
 | --------------------- | ------------------------- |
-| Promise&lt;number&gt; | Promise对象，返回指定流的音量等级。音量等级范围可通过[getMinVolume](#getminvolumedeprecated)和[getMaxVolume](#getmaxvolumedeprecated)获取。 |
+| Promise&lt;number&gt; | Promise对象，返回指定流的音量等级。音量等级范围可通过[getMinVolume()](#getminvolumedeprecated)和[getMaxVolume()](#getmaxvolumedeprecated)获取。 |
 
 **示例：**
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-audioVolumeGroupManager.getVolume(audio.AudioVolumeType.MEDIA).then((volume: number) => {
+audioVolumeGroupManager.getVolume(audio.AudioVolumeType.MEDIA).then((volume) => {
   console.info(`Succeeded in obtaining the volume, volume: ${volume}.`);
 }).catch((err: BusinessError) => {
   console.error(`Failed to obtain the volume. Code: ${err.code}, message: ${err.message}`);
@@ -99,7 +99,7 @@ getVolumeSync(volumeType: AudioVolumeType): number
 
 > **说明：**
 >
-> 从API version 10开始支持，从API version 20开始废弃，建议使用[getVolumeByStream](arkts-apis-audio-AudioVolumeManager.md#getvolumebystream20)替代。
+> 从API version 10开始支持，从API version 20开始废弃，建议使用[getVolumeByStream()](arkts-apis-audio-AudioVolumeManager.md#getvolumebystream20)替代。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Volume
 
@@ -113,7 +113,7 @@ getVolumeSync(volumeType: AudioVolumeType): number
 
 | 类型                  | 说明                      |
 | --------------------- | ------------------------- |
-| number | 返回指定流的音量等级。指定流的音量等级范围可通过[getMinVolume](#getminvolumedeprecated)和[getMaxVolume](#getmaxvolumedeprecated)获取。 |
+| number | 返回指定流的音量等级。指定流的音量等级范围可通过[getMinVolume()](#getminvolumedeprecated)和[getMaxVolume()](#getmaxvolumedeprecated)获取。 |
 
 **错误码：**
 
@@ -130,7 +130,7 @@ getVolumeSync(volumeType: AudioVolumeType): number
 import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
-  let volume: number = audioVolumeGroupManager.getVolumeSync(audio.AudioVolumeType.MEDIA);
+  let volume = audioVolumeGroupManager.getVolumeSync(audio.AudioVolumeType.MEDIA);
   console.info(`Succeeded in obtaining the volume, volume: ${volume}.`);
 } catch (err) {
   let error = err as BusinessError;
@@ -146,7 +146,7 @@ getMinVolume(volumeType: AudioVolumeType, callback: AsyncCallback&lt;number&gt;)
 
 > **说明：**
 >
-> 从API version 9开始支持，从API version 20开始废弃，建议使用[getMinVolumeByStream](arkts-apis-audio-AudioVolumeManager.md#getminvolumebystream20)替代。
+> 从API version 9开始支持，从API version 20开始废弃，建议使用[getMinVolumeByStream()](arkts-apis-audio-AudioVolumeManager.md#getminvolumebystream20)替代。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Volume
 
@@ -162,7 +162,7 @@ getMinVolume(volumeType: AudioVolumeType, callback: AsyncCallback&lt;number&gt;)
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-audioVolumeGroupManager.getMinVolume(audio.AudioVolumeType.MEDIA, (err: BusinessError, minVolume: number) => {
+audioVolumeGroupManager.getMinVolume(audio.AudioVolumeType.MEDIA, (err: BusinessError, minVolume) => {
   if (err) {
     console.error(`Failed to obtain the minimum volume. Code: ${err.code}, message: ${err.message}`);
     return;
@@ -179,7 +179,7 @@ getMinVolume(volumeType: AudioVolumeType): Promise&lt;number&gt;
 
 > **说明：**
 >
-> 从API version 9开始支持，从API version 20开始废弃，建议使用[getMinVolumeByStream](arkts-apis-audio-AudioVolumeManager.md#getminvolumebystream20)替代。
+> 从API version 9开始支持，从API version 20开始废弃，建议使用[getMinVolumeByStream()](arkts-apis-audio-AudioVolumeManager.md#getminvolumebystream20)替代。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Volume
 
@@ -200,7 +200,7 @@ getMinVolume(volumeType: AudioVolumeType): Promise&lt;number&gt;
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-audioVolumeGroupManager.getMinVolume(audio.AudioVolumeType.MEDIA).then((minVolume: number) => {
+audioVolumeGroupManager.getMinVolume(audio.AudioVolumeType.MEDIA).then((minVolume) => {
   console.info(`Succeeded in obtaining the minimum volume, minVolume: ${minVolume}.`);
 }).catch((err: BusinessError) => {
   console.error(`Failed to obtain the minimum volume. Code: ${err.code}, message: ${err.message}`);
@@ -215,7 +215,7 @@ getMinVolumeSync(volumeType: AudioVolumeType): number
 
 > **说明：**
 >
-> 从API version 10开始支持，从API version 20开始废弃，建议使用[getMinVolumeByStream](arkts-apis-audio-AudioVolumeManager.md#getminvolumebystream20)替代。
+> 从API version 10开始支持，从API version 20开始废弃，建议使用[getMinVolumeByStream()](arkts-apis-audio-AudioVolumeManager.md#getminvolumebystream20)替代。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Volume
 
@@ -246,7 +246,7 @@ getMinVolumeSync(volumeType: AudioVolumeType): number
 import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
-  let minVolume: number = audioVolumeGroupManager.getMinVolumeSync(audio.AudioVolumeType.MEDIA);
+  let minVolume = audioVolumeGroupManager.getMinVolumeSync(audio.AudioVolumeType.MEDIA);
   console.info(`Succeeded in obtaining the minimum volume, minVolume: ${minVolume}.`);
 } catch (err) {
   let error = err as BusinessError;
@@ -262,7 +262,7 @@ getMaxVolume(volumeType: AudioVolumeType, callback: AsyncCallback&lt;number&gt;)
 
 > **说明：**
 >
-> 从API version 9开始支持，从API version 20开始废弃，建议使用[getMaxVolumeByStream](arkts-apis-audio-AudioVolumeManager.md#getmaxvolumebystream20)替代。
+> 从API version 9开始支持，从API version 20开始废弃，建议使用[getMaxVolumeByStream()](arkts-apis-audio-AudioVolumeManager.md#getmaxvolumebystream20)替代。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Volume
 
@@ -278,7 +278,7 @@ getMaxVolume(volumeType: AudioVolumeType, callback: AsyncCallback&lt;number&gt;)
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-audioVolumeGroupManager.getMaxVolume(audio.AudioVolumeType.MEDIA, (err: BusinessError, maxVolume: number) => {
+audioVolumeGroupManager.getMaxVolume(audio.AudioVolumeType.MEDIA, (err: BusinessError, maxVolume) => {
   if (err) {
     console.error(`Failed to obtain the maximum volume. Code: ${err.code}, message: ${err.message}`);
     return;
@@ -295,7 +295,7 @@ getMaxVolume(volumeType: AudioVolumeType): Promise&lt;number&gt;
 
 > **说明：**
 >
-> 从API version 9开始支持，从API version 20开始废弃，建议使用[getMaxVolumeByStream](arkts-apis-audio-AudioVolumeManager.md#getmaxvolumebystream20)替代。
+> 从API version 9开始支持，从API version 20开始废弃，建议使用[getMaxVolumeByStream()](arkts-apis-audio-AudioVolumeManager.md#getmaxvolumebystream20)替代。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Volume
 
@@ -316,7 +316,7 @@ getMaxVolume(volumeType: AudioVolumeType): Promise&lt;number&gt;
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-audioVolumeGroupManager.getMaxVolume(audio.AudioVolumeType.MEDIA).then((maxVolume: number) => {
+audioVolumeGroupManager.getMaxVolume(audio.AudioVolumeType.MEDIA).then((maxVolume) => {
   console.info(`Succeeded in obtaining the maximum volume, maxVolume: ${maxVolume}.`);
 }).catch((err: BusinessError) => {
   console.error(`Failed to obtain the maximum volume. Code: ${err.code}, message: ${err.message}`);
@@ -331,7 +331,7 @@ getMaxVolumeSync(volumeType: AudioVolumeType): number
 
 > **说明：**
 >
-> 从API version 10开始支持，从API version 20开始废弃，建议使用[getMaxVolumeByStream](arkts-apis-audio-AudioVolumeManager.md#getmaxvolumebystream20)替代。
+> 从API version 10开始支持，从API version 20开始废弃，建议使用[getMaxVolumeByStream()](arkts-apis-audio-AudioVolumeManager.md#getmaxvolumebystream20)替代。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Volume
 
@@ -362,7 +362,7 @@ getMaxVolumeSync(volumeType: AudioVolumeType): number
 import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
-  let maxVolume: number = audioVolumeGroupManager.getMaxVolumeSync(audio.AudioVolumeType.MEDIA);
+  let maxVolume = audioVolumeGroupManager.getMaxVolumeSync(audio.AudioVolumeType.MEDIA);
   console.info(`Succeeded in obtaining the maximum volume, maxVolume: ${maxVolume}.`);
 } catch (err) {
   let error = err as BusinessError;
@@ -378,7 +378,7 @@ isMute(volumeType: AudioVolumeType, callback: AsyncCallback&lt;boolean&gt;): voi
 
 > **说明：**
 >
-> 从API version 9开始支持，从API version 20开始废弃，建议使用[isSystemMutedForStream](arkts-apis-audio-AudioVolumeManager.md#issystemmutedforstream20)替代。
+> 从API version 9开始支持，从API version 20开始废弃，建议使用[isSystemMutedForStream()](arkts-apis-audio-AudioVolumeManager.md#issystemmutedforstream20)替代。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Volume
 
@@ -411,7 +411,7 @@ isMute(volumeType: AudioVolumeType): Promise&lt;boolean&gt;
 
 > **说明：**
 >
-> 从API version 9开始支持，从API version 20开始废弃，建议使用[isSystemMutedForStream](arkts-apis-audio-AudioVolumeManager.md#issystemmutedforstream20)替代。
+> 从API version 9开始支持，从API version 20开始废弃，建议使用[isSystemMutedForStream()](arkts-apis-audio-AudioVolumeManager.md#issystemmutedforstream20)替代。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Volume
 
@@ -447,7 +447,7 @@ isMuteSync(volumeType: AudioVolumeType): boolean
 
 > **说明：**
 >
-> 从API version 10开始支持，从API version 20开始废弃，建议使用[isSystemMutedForStream](arkts-apis-audio-AudioVolumeManager.md#issystemmutedforstream20)替代。
+> 从API version 10开始支持，从API version 20开始废弃，建议使用[isSystemMutedForStream()](arkts-apis-audio-AudioVolumeManager.md#issystemmutedforstream20)替代。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Volume
 
@@ -824,7 +824,7 @@ getSystemVolumeInDb(volumeType: AudioVolumeType, volumeLevel: number, device: De
 
 > **说明：**
 >
-> 从API version 10开始支持，从API version 20开始废弃，建议使用[getVolumeInUnitOfDbByStream](arkts-apis-audio-AudioVolumeManager.md#getvolumeinunitofdbbystream20)替代。
+> 从API version 10开始支持，从API version 20开始废弃，建议使用[getVolumeInUnitOfDbByStream()](arkts-apis-audio-AudioVolumeManager.md#getvolumeinunitofdbbystream20)替代。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Volume
 
@@ -852,7 +852,7 @@ getSystemVolumeInDb(volumeType: AudioVolumeType, volumeLevel: number, device: De
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-audioVolumeGroupManager.getSystemVolumeInDb(audio.AudioVolumeType.MEDIA, 3, audio.DeviceType.SPEAKER, (err: BusinessError, volumeDb: number) => {
+audioVolumeGroupManager.getSystemVolumeInDb(audio.AudioVolumeType.MEDIA, 3, audio.DeviceType.SPEAKER, (err: BusinessError, volumeDb) => {
   if (err) {
     console.error(`Failed to obtain the system volume in dB. Code: ${err.code}, message: ${err.message}`);
     return;
@@ -869,7 +869,7 @@ getSystemVolumeInDb(volumeType: AudioVolumeType, volumeLevel: number, device: De
 
 > **说明：**
 >
-> 从API version 10开始支持，从API version 20开始废弃，建议使用[getVolumeInUnitOfDbByStream](arkts-apis-audio-AudioVolumeManager.md#getvolumeinunitofdbbystream20)替代。
+> 从API version 10开始支持，从API version 20开始废弃，建议使用[getVolumeInUnitOfDbByStream()](arkts-apis-audio-AudioVolumeManager.md#getvolumeinunitofdbbystream20)替代。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Volume
 
@@ -902,7 +902,7 @@ getSystemVolumeInDb(volumeType: AudioVolumeType, volumeLevel: number, device: De
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-audioVolumeGroupManager.getSystemVolumeInDb(audio.AudioVolumeType.MEDIA, 3, audio.DeviceType.SPEAKER).then((volumeDb: number) => {
+audioVolumeGroupManager.getSystemVolumeInDb(audio.AudioVolumeType.MEDIA, 3, audio.DeviceType.SPEAKER).then((volumeDb) => {
   console.info(`Succeeded in obtaining the system volume in dB, volumeDb: ${volumeDb}.`);
 }).catch((err: BusinessError) => {
   console.error(`Failed to obtain the system volume in dB. Code: ${err.code}, message: ${err.message}`);
@@ -917,7 +917,7 @@ getSystemVolumeInDbSync(volumeType: AudioVolumeType, volumeLevel: number, device
 
 > **说明：**
 >
-> 从API version 10开始支持，从API version 20开始废弃，建议使用[getVolumeInUnitOfDbByStream](arkts-apis-audio-AudioVolumeManager.md#getvolumeinunitofdbbystream20)替代。
+> 从API version 10开始支持，从API version 20开始废弃，建议使用[getVolumeInUnitOfDbByStream()](arkts-apis-audio-AudioVolumeManager.md#getvolumeinunitofdbbystream20)替代。
 
 **系统能力：** SystemCapability.Multimedia.Audio.Volume
 
@@ -950,7 +950,7 @@ getSystemVolumeInDbSync(volumeType: AudioVolumeType, volumeLevel: number, device
 import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
-  let volumeDb: number = audioVolumeGroupManager.getSystemVolumeInDbSync(audio.AudioVolumeType.MEDIA, 3, audio.DeviceType.SPEAKER);
+  let volumeDb = audioVolumeGroupManager.getSystemVolumeInDbSync(audio.AudioVolumeType.MEDIA, 3, audio.DeviceType.SPEAKER);
   console.info(`Succeeded in obtaining the system volume in dB, volumeDb: ${volumeDb}.`);
 } catch (err) {
   let error = err as BusinessError;
@@ -970,7 +970,7 @@ getMaxAmplitudeForInputDevice(inputDevice: AudioDeviceDescriptor): Promise&lt;nu
 
 | 参数名     | 类型                                | 必填 | 说明                                                     |
 | ----------- | ------------------------------------- | ---- | --------------------------------------------------- |
-| inputDevice |[AudioDeviceDescriptor](arkts-apis-audio-i.md#audiodevicedescriptor) | 是   | 获取最大电平值的设备信息。                                 |
+| inputDevice |[AudioDeviceDescriptor](arkts-apis-audio-i.md#audiodevicedescriptor) | 是   | 获取最大电平值的设备信息。 |
 
 **返回值：**
 

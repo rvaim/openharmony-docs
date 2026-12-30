@@ -1907,8 +1907,25 @@ Draws text on the canvas with (x, y) as the upper-left corner. You must call [la
 **Example**
 
 ```ts
+import { drawing, text } from '@kit.ArkGraphics2D'
+import { image } from '@kit.ImageKit'
+
+let textStyle: text.TextStyle = {
+  color: { alpha: 255, red: 255, green: 0, blue: 0 },
+  fontSize: 30
+};
+let paragraphStyle: text.ParagraphStyle = { textStyle: textStyle };
+let fontCollection: text.FontCollection = new text.FontCollection();
+let paragraphBuilder = new text.ParagraphBuilder(paragraphStyle, fontCollection);
+paragraphBuilder.addText('Hello World');
+let paragraph = paragraphBuilder.build();
+paragraph.layoutSync(200);
 const color: ArrayBuffer = new ArrayBuffer(160000);
-let opts: image.InitializationOptions = { editable: true, pixelFormat: 3, size: { height: 200, width: 200 } }
+let opts: image.InitializationOptions = {
+  editable: true,
+  pixelFormat: image.PixelMapFormat.RGBA_8888,
+  size: { height: 200, width: 200 }
+};
 let pixelMap: image.PixelMap = image.createPixelMapSync(color, opts);
 let canvas = new drawing.Canvas(pixelMap);
 paragraph.paint(canvas, 0, 0);
@@ -1936,8 +1953,25 @@ Draws text along a path on the canvas. You must call [layout()](#layout18) for t
 **Example**
 
 ```ts
+import { drawing, text } from '@kit.ArkGraphics2D'
+import { image } from '@kit.ImageKit'
+
+let textStyle: text.TextStyle = {
+  color: { alpha: 255, red: 255, green: 0, blue: 0 },
+  fontSize: 30
+};
+let paragraphStyle: text.ParagraphStyle = { textStyle: textStyle };
+let fontCollection: text.FontCollection = new text.FontCollection();
+let paragraphBuilder = new text.ParagraphBuilder(paragraphStyle, fontCollection);
+paragraphBuilder.addText('Hello World');
+let paragraph = paragraphBuilder.build();
+paragraph.layoutSync(200);
 const color: ArrayBuffer = new ArrayBuffer(160000);
-let opts: image.InitializationOptions = { editable: true, pixelFormat: 3, size: { height: 200, width: 200 } }
+let opts: image.InitializationOptions = {
+  editable: true,
+  pixelFormat: image.PixelMapFormat.RGBA_8888,
+  size: { height: 200, width: 200 }
+};
 let pixelMap: image.PixelMap = image.createPixelMapSync(color, opts);
 let canvas = new drawing.Canvas(pixelMap);
 let path = new drawing.Path();
@@ -2379,7 +2413,11 @@ Obtains the actually visible text range in the specified line, excluding any ove
 **Example**
 
 ```ts
-let rang = paragraph.getActualTextRange(0, true);
+import { text } from '@kit.ArkGraphics2D'
+
+function textFunc(paragraph: text.Paragraph): void {
+  let actualTextRange = paragraph.getActualTextRange(0, true);
+}
 ```
 
 ### getLineMetrics
@@ -3012,6 +3050,20 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
+import { text } from '@kit.ArkGraphics2D'
+
+let textStyle: text.TextStyle = {
+  color: { alpha: 255, red: 255, green: 0, blue: 0 },
+  fontSize: 30
+};
+let paragraphStyle: text.ParagraphStyle = {
+  align: text.TextAlign.END,
+  textStyle: textStyle
+};
+let fontCollection: text.FontCollection = new text.FontCollection();
+let paragraphBuilder = new text.ParagraphBuilder(paragraphStyle, fontCollection);
+paragraphBuilder.addText('Hello World');
+let lineTypeset: text.LineTypeset = paragraphBuilder.buildLineTypeset();
 let startIndex = 0;
 let width = 100.0;
 let count = lineTypeset.getLineBreak(startIndex, width);
@@ -3051,10 +3103,24 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
+import { text } from '@kit.ArkGraphics2D'
+
+let textStyle: text.TextStyle = {
+  color: { alpha: 255, red: 255, green: 0, blue: 0 },
+  fontSize: 30
+};
+let paragraphStyle: text.ParagraphStyle = {
+  align: text.TextAlign.END,
+  textStyle: textStyle
+};
+let fontCollection: text.FontCollection = new text.FontCollection();
+let paragraphBuilder = new text.ParagraphBuilder(paragraphStyle, fontCollection);
+paragraphBuilder.addText('Hello World');
+let lineTypeset: text.LineTypeset = paragraphBuilder.buildLineTypeset();
 let startIndex = 0;
 let width = 100.0;
 let count = lineTypeset.getLineBreak(startIndex, width);
-let line : text.TextLine = lineTypeset.createLine(startIndex, count);
+let line: text.TextLine = lineTypeset.createLine(startIndex, count);
 ```
 
 ## RunMetrics
@@ -3638,7 +3704,13 @@ Obtains the number of glyphs in this text line.
 **Example**
 
 ```ts
-let glyphCount = lines[0].getGlyphCount();
+import { text } from '@kit.ArkGraphics2D'
+
+function textFunc(paragraph: text.Paragraph): void {
+  // The paragraph has been laid out.
+  let line: text.TextLine = paragraph.getTextLines()[0];
+  let glyphCount = line.getGlyphCount();
+}
 ```
 
 ### getTextRange
@@ -3660,7 +3732,13 @@ Obtains the range of the text in this text line in the entire paragraph.
 **Example**
 
 ```ts
-let textRange = lines[0].getTextRange();
+import { text } from '@kit.ArkGraphics2D'
+
+function textFunc(paragraph: text.Paragraph): void {
+  // The paragraph has been laid out.
+  let line: text.TextLine = paragraph.getTextLines()[0];
+  let textRange = line.getTextRange();
+}
 ```
 
 ### getGlyphRuns
@@ -3682,7 +3760,13 @@ Obtains the array of glyph runs in the text line.
 **Example**
 
 ```ts
-let runs = lines[0].getGlyphRuns();
+import { text } from '@kit.ArkGraphics2D'
+
+function textFunc(paragraph: text.Paragraph): void {
+  // The paragraph has been laid out.
+  let line: text.TextLine = paragraph.getTextLines()[0];
+  let runs = line.getGlyphRuns();
+}
 ```
 
 ### paint
@@ -3705,21 +3789,35 @@ Paints this text line on the canvas with the coordinate point (x, y) as the uppe
 
 **Example**
 
-<!--code_no_check-->
-
 ```ts
-import { drawing } from '@kit.ArkGraphics2D'
+import { drawing, text } from '@kit.ArkGraphics2D'
 import { image } from '@kit.ImageKit'
 
-function textFunc(pixelmap: PixelMap) {
-  let canvas = new drawing.Canvas(pixelmap);
-  lines[0].paint(canvas, 0, 0);
+function textFunc(pixelmap?: image.PixelMap) {
+  if (pixelmap) {
+    let canvas = new drawing.Canvas(pixelmap);
+    let textStyle: text.TextStyle = {
+      color: { alpha: 255, red: 255, green: 0, blue: 0 },
+      fontSize: 33
+    };
+    let paragraphStyle: text.ParagraphStyle = {
+      textStyle: textStyle,
+      align: text.TextAlign.END
+    };
+    let fontCollection = new text.FontCollection();
+    let paragraphBuilder = new text.ParagraphBuilder(paragraphStyle, fontCollection);
+    paragraphBuilder.addText('Hello World');
+    let paragraph = paragraphBuilder.build();
+    paragraph.layoutSync(200);
+    let lines = paragraph.getTextLines();
+    lines[0].paint(canvas, 0, 0);
+  }
 }
 
 @Entry
 @Component
 struct Index {
-  @State pixelmap?: PixelMap = undefined;
+  @State pixelmap?: image.PixelMap = undefined;
   fun: Function = textFunc;
   build() {
     Column() {
@@ -3727,7 +3825,8 @@ struct Index {
       Button().onClick(() => {
         if (this.pixelmap == undefined) {
           const color: ArrayBuffer = new ArrayBuffer(160000);
-          let opts: image.InitializationOptions = { editable: true, pixelFormat: 3, size: { height: 200, width: 200 } }
+          let opts: image.InitializationOptions =
+            { editable: true, pixelFormat: image.PixelMapFormat.RGBA_8888, size: { height: 200, width: 200 } }
           this.pixelmap = image.createPixelMapSync(color, opts);
         }
         this.fun(this.pixelmap);
@@ -3763,22 +3862,36 @@ Creates a truncated text line object.
 
 **Example**
 
-<!--code_no_check-->
-
 ```ts
 import { drawing, text } from '@kit.ArkGraphics2D'
 import { image } from '@kit.ImageKit'
 
-function textFunc(pixelmap: PixelMap) {
-  let canvas = new drawing.Canvas(pixelmap);
-  let truncatedTextLine = lines[0].createTruncatedLine(100, text.EllipsisMode.START, "...");
-  truncatedTextLine.paint(canvas, 0, 100);
+function textFunc(pixelmap?: image.PixelMap) {
+  if (pixelmap) {
+    let canvas = new drawing.Canvas(pixelmap);
+    let textStyle: text.TextStyle = {
+      color: { alpha: 255, red: 255, green: 0, blue: 0 },
+      fontSize: 33
+    };
+    let paragraphStyle: text.ParagraphStyle = {
+      textStyle: textStyle,
+      align: text.TextAlign.END
+    };
+    let fontCollection = new text.FontCollection();
+    let paragraphBuilder = new text.ParagraphBuilder(paragraphStyle, fontCollection);
+    paragraphBuilder.addText('Hello World');
+    let paragraph = paragraphBuilder.build();
+    paragraph.layoutSync(200);
+    let lines = paragraph.getTextLines();
+    let truncatedTextLine = lines[0].createTruncatedLine(100, text.EllipsisMode.START, '...');
+    truncatedTextLine.paint(canvas, 0, 100);
+  }
 }
 
 @Entry
 @Component
 struct Index {
-  @State pixelmap?: PixelMap = undefined;
+  @State pixelmap?: image.PixelMap = undefined;
   fun: Function = textFunc;
   build() {
     Column() {
@@ -3786,7 +3899,8 @@ struct Index {
       Button().onClick(() => {
         if (this.pixelmap == undefined) {
           const color: ArrayBuffer = new ArrayBuffer(160000);
-          let opts: image.InitializationOptions = { editable: true, pixelFormat: 3, size: { height: 200, width: 200 } }
+          let opts: image.InitializationOptions =
+            { editable: true, pixelFormat: image.PixelMapFormat.RGBA_8888, size: { height: 200, width: 200 } }
           this.pixelmap = image.createPixelMapSync(color, opts);
         }
         this.fun(this.pixelmap);
@@ -3825,8 +3939,14 @@ Obtains the typographic boundaries of the text line. These boundaries depend on 
 **Example**
 
 ```ts
-let bounds = lines[0].getTypographicBounds();
-console.info('textLine ascent:' + bounds.ascent + ', descent:' + bounds.descent + ', leading:' + bounds.leading + ', width:' + bounds.width);
+import { text } from '@kit.ArkGraphics2D'
+
+function textFunc(paragraph: text.Paragraph): void {
+  // The paragraph has been laid out.
+  let line: text.TextLine = paragraph.getTextLines()[0];
+  let bounds = line.getTypographicBounds();
+  console.info('textLine ascent:' + bounds.ascent + ', descent:' + bounds.descent + ', leading:' + bounds.leading + ', width:' + bounds.width);
+}
 ```
 
 ### getImageBounds<sup>18+</sup>
@@ -3858,7 +3978,13 @@ Obtains the image boundaries of this text line. The image boundaries, equivalent
 **Example**
 
 ```ts
-let imageBounds = lines[0].getImageBounds();
+import { text } from '@kit.ArkGraphics2D'
+
+function textFunc(paragraph: text.Paragraph): void {
+  // The paragraph has been laid out.
+  let line: text.TextLine = paragraph.getTextLines()[0];
+  let imageBounds = line.getImageBounds();
+}
 ```
 
 ### getTrailingSpaceWidth<sup>18+</sup>
@@ -3880,7 +4006,13 @@ Obtains the width of the spaces at the end of this text line.
 **Example**
 
 ```ts
-let trailingSpaceWidth = lines[0].getTrailingSpaceWidth();
+import { text } from '@kit.ArkGraphics2D'
+
+function textFunc(paragraph: text.Paragraph): void {
+  // The paragraph has been laid out.
+  let line: text.TextLine = paragraph.getTextLines()[0];
+  let trailingSpaceWidth = line.getTrailingSpaceWidth();
+}
 ```
 
 ### getStringIndexForPosition<sup>18+</sup>
@@ -3908,8 +4040,14 @@ Obtains the index of a character at the specified position in the original strin
 **Example**
 
 ```ts
-let point : common2D.Point = { x: 15.0, y: 2.0 };
-let index = lines[0].getStringIndexForPosition(point);
+import { common2D, text } from '@kit.ArkGraphics2D'
+
+function textFunc(paragraph: text.Paragraph): void {
+  // The paragraph has been laid out.
+  let line: text.TextLine = paragraph.getTextLines()[0];
+  let point: common2D.Point = { x: 15.0, y: 2.0 };
+  let index = line.getStringIndexForPosition(point);
+}
 ```
 
 ### getOffsetForStringIndex<sup>18+</sup>
@@ -3937,7 +4075,13 @@ Obtains the offset of a character with the specified index in this text line.
 **Example**
 
 ```ts
-let offset = lines[0].getOffsetForStringIndex(3);
+import { text } from '@kit.ArkGraphics2D'
+
+function textFunc(paragraph: text.Paragraph): void {
+  // The paragraph has been laid out.
+  let line: text.TextLine = paragraph.getTextLines()[0];
+  let offset = line.getOffsetForStringIndex(3);
+}
 ```
 
 ### enumerateCaretOffsets<sup>18+</sup>
@@ -3959,10 +4103,16 @@ Enumerates the offset and index of each character in a text line.
 **Example**
 
 ```ts
-lines[0].enumerateCaretOffsets((offset: number, index: number, leadingEdge: boolean): boolean => {
-  console.info('textLine: offset: ' + offset + ', index: ' + index + ', leadingEdge: ' + leadingEdge);
-  return index > 50;
-});
+import { text } from '@kit.ArkGraphics2D'
+
+function textFunc(paragraph: text.Paragraph): void {
+  // The paragraph has been laid out.
+  let line: text.TextLine = paragraph.getTextLines()[0];
+  line.enumerateCaretOffsets((offset: number, index: number, leadingEdge: boolean): boolean => {
+    console.info('textLine: offset: ' + offset + ', index: ' + index + ', leadingEdge: ' + leadingEdge);
+    return index > 50;
+  });
+}
 ```
 
 ### getAlignmentOffset<sup>18+</sup>
@@ -3991,7 +4141,13 @@ Obtains the offset of this text line after alignment based on the alignment fact
 **Example**
 
 ```ts
-let alignmentOffset = lines[0].getAlignmentOffset(0.5, 500);
+import { text } from '@kit.ArkGraphics2D'
+
+function textFunc(paragraph: text.Paragraph): void {
+  // The paragraph has been laid out.
+  let line: text.TextLine = paragraph.getTextLines()[0];
+  let alignmentOffset = line.getAlignmentOffset(0.5, 500);
+}
 ```
 
 ## Run

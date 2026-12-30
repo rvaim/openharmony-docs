@@ -4,7 +4,7 @@
 <!--Owner: @gcw_7KSyM10J; @devil_red-->
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 - [AVSession Kit简介](avsession-overview.md)<!--RP3--><!--RP3End-->
 - 本地媒体会话<!--local-avsession-->

@@ -178,6 +178,8 @@ Allows extended peripheral drivers to access the USB DDK interfaces to implement
 
 **Authorization mode**: system_grant
 
+**Supported devices**: PCs/2-in-1 devices | tablets
+
 **Since**: 10
 
 ## ohos.permission.ACCESS_DDK_HID
@@ -189,6 +191,8 @@ Allows extended peripheral drivers to access the HID DDK interfaces to implement
 **Permission level**: system_basic
 
 **Authorization mode**: system_grant
+
+**Supported devices**: PCs/2-in-1 devices | tablets
 
 **Since**: 11
 
@@ -255,6 +259,8 @@ Allows an application to listen for input events.
 
 **Authorization mode**: system_grant
 
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
 **Since**: 7
 
 **Changelog**: The permission level is system_core in API versions 7 to 11, and is changed to system_basic since API version 12.
@@ -298,6 +304,8 @@ Currently, this permission is available only to 2-in-1 device applications.
 **Permission level**: system_basic
 
 **Authorization mode**: system_grant
+
+**Supported devices**: PCs/2-in-1 devices | tablets
 
 **Since**: 13
 
@@ -410,6 +418,8 @@ Allows an application to obtain the disk hardware information.
 **Permission level**: system_basic
 
 **Authorization mode**: system_grant
+
+**Supported devices**: PCs/2-in-1 devices
 
 **Since**: 15
 
@@ -616,6 +626,8 @@ This permission can be requested successfully only when:
 
 **Extra data**: Yes. For details about the configuration method, see [UI-based Driver Development](../../device/driver/externaldevice-guidelines.md#application-signing).
 
+**Supported devices**: PCs/2-in-1 devices | tablets
+
 **Since**: 18
 
 ## ohos.permission.ACCESS_DDK_SCSI_PERIPHERAL
@@ -634,6 +646,8 @@ Peripherals connected to the host via a USB bus and:
 **Permission level**: system_basic
 
 **Authorization mode**: system_grant
+
+**Supported devices**: PCs/2-in-1 devices | tablets
 
 **Since**: 18
 
@@ -654,7 +668,7 @@ Peripherals connected to the host via a USB bus and:
 
 **Authorization mode**: system_grant
 
-**Supported devices: ** PCs/2-in-1 devices | tablets
+**Supported devices**: PCs/2-in-1 devices | tablets
 
 **Since**: 18
 
@@ -1837,20 +1851,6 @@ After obtaining this permission, an application can start the HiShell command-li
 Allows an application to intercept input events.
 
 <!--RP122--><!--RP122End-->
-
-**Permission level**: system_basic
-
-**Authorization mode**: manual_settings
-
-**Supported devices**: PCs/2-in-1 devices
-
-**Since**: 26.1.0
-
-## ohos.permission.OPERATE_TEXT_ACROSS_APPLICATION
-
-Allows an application to manipulate text in focused input boxes of other applications.
-
-<!--RP124--><!--RP124End-->
 
 **Permission level**: system_basic
 

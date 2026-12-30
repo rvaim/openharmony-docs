@@ -127,9 +127,9 @@ class TextRenderNode extends RenderNode {
   async draw(context: DrawContext) {
     const canvas = context.canvas;
     let font = new drawing.Font();
-    let str = "/system/fonts/HarmonyOS_Sans_Italic.ttf";
-    const mytypeface = drawing.Typeface.makeFromFile(str);
-    font.setTypeface(mytypeface);
+    const fontPath: string = "/system/fonts/HarmonyOS_Sans_Italic.ttf";
+    const myTypeface = drawing.Typeface.makeFromFile(fontPath);
+    font.setTypeface(myTypeface);
     const textBlob = drawing.TextBlob.makeFromString("Hello World", font, drawing.TextEncoding.TEXT_ENCODING_UTF8);
     canvas.drawTextBlob(textBlob, 60, 100);
   }
@@ -209,9 +209,9 @@ class TextRenderNode extends RenderNode {
   async draw(context: DrawContext) {
     const canvas = context.canvas;
     let font = new drawing.Font();
-    let str = "/system/fonts/HarmonyOS_Sans_Italic.ttf";
-    let typeFaceArgument = new drawing.TypefaceArguments();
-    const myTypeFace = drawing.Typeface.makeFromFileWithArguments(str, typeFaceArgument);
+    const fontPath: string = "/system/fonts/HarmonyOS_Sans_Italic.ttf";
+    const typefaceArgument = new drawing.TypefaceArguments();
+    const myTypeFace = drawing.Typeface.makeFromFileWithArguments(fontPath, typefaceArgument);
     font.setTypeface(myTypeFace);
     const textBlob = drawing.TextBlob.makeFromString("Hello World", font, drawing.TextEncoding.TEXT_ENCODING_UTF8);
     canvas.drawTextBlob(textBlob, 60, 100);

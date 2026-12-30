@@ -5,7 +5,7 @@
 <!--Designer: @w00373942-->
 <!--Tester: @dong-dongzhen-->
 <!--Adviser: @hu-zhiqiang1-->
-<!-- md-trans-meta sourceCommit=f407beb6a0d69c2cfebf045463efead7e20c4825 translatedAt=2026-10-14T05:02:56.994Z pushedAt=2026-10-22T05:46:53.527Z nl=2 -->
+<!-- md-trans-meta sourceCommit=f319a1f5f4fb3dc589c0619d1ee8f7eaf4bd8837 translatedAt=2026-12-25T03:32:05.186Z pushedAt=2026-12-25T06:16:36.274Z nl=1 -->
 
 ```c
 typedef struct UsbEndpointDescriptor {...} __attribute__((packed)) UsbEndpointDescriptor

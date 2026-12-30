@@ -5,7 +5,7 @@
 <!--Designer: @w00373942-->
 <!--Tester: @dong-dongzhen-->
 <!--Adviser: @hu-zhiqiang1-->
-<!-- md-trans-meta sourceCommit=c27fdc2cdccf221c5cde0ed1d387fff396bbfa88 translatedAt=2026-10-14T04:52:34.146Z pushedAt=2026-10-26T06:46:47.506Z nl=2 -->
+<!-- md-trans-meta sourceCommit=f319a1f5f4fb3dc589c0619d1ee8f7eaf4bd8837 translatedAt=2026-12-25T03:31:17.222Z pushedAt=2026-12-25T06:15:23.234Z nl=1 -->
 
 ```c
 typedef struct UsbSerial_Device UsbSerial_Device

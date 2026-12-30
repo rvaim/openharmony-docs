@@ -21,7 +21,7 @@
 
 3. 应用主动调用exit()等接口退出。
 
-   对于API版本26.1.0及之后版本，系统支持“退出捕获”功能，在debug版本应用中开启`hilog.exit.catch.abort`开关后，应用主动退出会被转换为`SIGABRT`信号，从而生成包含调用栈的CppCrash日志，具体操作请参考[应用主动退出缺失崩溃日志](cppcrash-guidelines.md#应用主动退出缺失崩溃日志)问题指导；对于API版本26.1.0之前版本，不支持捕获应用主动退出时的崩溃日志。
+   对于API版本26.1.0及之后版本，系统支持“退出捕获”功能，在使用[debug模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)构建的应用中开启`hilog.exit.catch.abort`开关后，应用主动退出会被转换为`SIGABRT`信号，从而生成包含调用栈的CppCrash日志，具体操作请参考[应用主动退出缺失崩溃日志](cppcrash-guidelines.md#应用主动退出缺失崩溃日志)问题指导；对于API版本26.1.0之前版本，不支持捕获应用主动退出时的崩溃日志。
 
 4. 应用发生主线程堵塞，导致界面冻结，通常会生成APP_FREEZE日志。
 
@@ -141,7 +141,7 @@
     | HardwareDecodingResourcesLimit     | 硬件解码资源限制。                                                     | 尝试减少应用对硬件解码资源的使用。                                                                                      | 否             | 否        |
     | AppRecoveryNotifyAppOverLimit      | 应用恢复通知应用超限。                                                   | 检查应用恢复机制是否存在异常，优化恢复逻辑。                                                                                 | 是             | 否        |
     | GpuError                           | GPU错误。                                                        | 检查应用GPU使用是否合理，优化GPU资源管理。                                                                               | 是             | 否        |
-    | NotAttachedToStatusBar             | 未附加到状态栏。                                                      | 检查应用状态栏附件逻辑是否正确。                                                                                       | 是             | 否        |
+    | NotAttachedToStatusBar             | 未附加到状态栏。                                                      | 检查应用附加到状态栏的逻辑是否正确。                                                                                       | 是             | 否        |
     | CPUHighload                        | 应用后台CPU高负载，系统自动终止应用。                                            | 尝试降低应用自身的CPU负载。                                                                                        | 否             | 否        |
     | AshmemKiller                       | 整机低内存，单进程ASHMEM内存超限。                                     | 尝试降低应用自身的ashmem内存占用。尝试通过HiAppEvent订阅RESOURCE_OVERLIMIT获取更多的ashmem内存超限日志。                                                               | 是             | 是        |
     | GpuKiller                          | 整机低内存，单进程GPU占用达到阈值。                                        | 尝试降低应用自身的GPU内存占用。尝试通过HiAppEvent订阅RESOURCE_OVERLIMIT获取更多的单进程GPU占用达到阈值日志。                                                           | 是             | 是        |

@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=dadb1ec2eb867c7065108991b014600cf1f6a4cc translatedAt=2026-12-08T02:45:57.498Z nl=1 -->
 
 Before developing a camera application, you must call the camera APIs to create an independent camera device.

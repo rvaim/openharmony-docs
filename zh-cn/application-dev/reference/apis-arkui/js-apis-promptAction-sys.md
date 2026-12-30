@@ -22,6 +22,8 @@ import { promptAction } from '@kit.ArkUI';
 
 ## ToastShowMode
 
+**起始版本：** 11
+
 设置弹窗显示模式，支持显示在TYPE_SYSTEM_TOAST类型窗口中。
 
 **系统接口：** 此接口为系统接口。
@@ -71,7 +73,7 @@ import { promptAction } from '@kit.ArkUI';
 
 ### 示例1（文本对话框设置沉浸式材质、非线性形变与流光）
 
-该示例通过调用[showDialog](./js-apis-promptAction.md#showdialogoptions)，设置[ShowDialogOptions](#showdialogoptions)中的系统材质systemMaterial，以及非线性形变[distortionMode](#showdialogoptions)和流光[edgeLightMode](#showdialogoptions)，两者均设置为AUTO模式（依据设备算力档位和系统设置中的沉浸光感配置自适应生效）。
+该示例通过调用[showDialog](./arkts-apis-uicontext-promptaction.md#showdialog)，设置[ShowDialogOptions](#showdialogoptions)中的系统材质systemMaterial，以及非线性形变[distortionMode](#showdialogoptions)和流光[edgeLightMode](#showdialogoptions)，两者均设置为AUTO模式（依据设备算力档位和系统设置中的沉浸光感配置自适应生效）。
 
 从API版本26.0.0开始，[ShowDialogOptions](#showdialogoptions)新增distortionMode和edgeLightMode属性。
 

@@ -13,7 +13,7 @@ status: active
 <!--Owner: @mr-chencxy-->
 <!--Designer: @dpy2650--->
 <!--Tester: @baotianhao-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=88d1549031d16f797b40dcd3312ebcc36a3472c3 translatedAt=2026-12-02T06:43:28.749Z nl=1 -->
 
 Starting from API version 20, audio decoding in synchronous mode is supported.

@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=f1667dc35c11730d26b8d208f83a66cfc58c22cc translatedAt=2026-12-03T11:13:52.335Z pushedAt=2026-12-04T04:51:40.738Z nl=1 -->
 
 VideoOutput implements output information used in a video session. It inherits from [CameraOutput](arkts-apis-camera-CameraOutput.md).

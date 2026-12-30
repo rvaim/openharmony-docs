@@ -97,6 +97,10 @@ status: active
      }
      ```
 
+     > **说明：**
+     >
+     > `generateSendable: true` 生效后，构建时工具会自动生成与`Layout`对应的Sendable版本类及转换方法，命名规则为`Sendable` + 原类名（即`Layout`对应生成`SendableLayout`，见步骤4）。上例中的`LayoutS`是开发者按相同属性结构手写的Sendable类（命名后缀`S`），用于业务代码中的类型标注与跨线程传递。`toSendable()`返回的Sendable对象与`LayoutS`属性结构一致，可通过`as LayoutS`进行类型断言后使用。
+
 3. 从JSON字符串反序列化为普通对象（TJSON.fromString）。
 
    使用`TJSON.fromString<Model>(jsonStr, Model)`从JSON字符串反序列化为普通对象，可用`ArkTSUtils.isSendable(obj)`进行校验。工程示例演示了两种输入来源，并在反序列化后继续将普通对象转换为Sendable对象，形成“JSON字符串 -> 普通对象 -> Sendable对象”的前半段链路。
@@ -147,9 +151,10 @@ status: active
 
 4. 将普通对象转换为Sendable对象（toSendable）。
 
-   当`generateSendable: true`生效后，构建产物中会生成`toSendable()`，将普通对象转换为Sendable对象。其关键点在于会对普通对象做必要的容器转换，例如把`number[]`转换为`collections.Array<number>`。以下代码为编译时工具自动生成的，文件位于entry/src/generated/ets/turbotrans_JSON目录下。
+   当`generateSendable: true`生效后，构建产物中会生成`toSendable()`，将普通对象转换为Sendable对象。其关键点在于会对普通对象做必要的容器转换，例如把`number[]`转换为`collections.Array<number>`。以下代码为编译时工具自动生成的，文件位于entry/src/generated/ets/turbotrans_JSON目录下。生成的Sendable版本类按`Sendable` + 原类名命名（`Layout`对应`SendableLayout`），`toSendable()`方法生成于`Layout`类中，`toOrigin()`方法生成于`SendableLayout`类中。
 
    ``` TypeScript
+   // toSendable()方法生成于Layout类中，以下为方法体节选
    import { collections } from '@kit.ArkTS';
 
    toSendable(): SendableLayout {
@@ -166,6 +171,8 @@ status: active
    同时，生成的Sendable类型通常会提供`toOrigin()`，用于在需要继续按普通对象处理、复用原有逻辑或重新序列化时，将Sendable对象还原为普通对象。以下代码为编译时工具自动生成的，文件位于entry/src/generated/ets/turbotrans_JSON目录下。
 
    ``` TypeScript
+   import { collections, lang } from '@kit.ArkTS';
+   
    @Sendable
    export class SendableLayout implements lang.ISendable {
      public type: string = '';

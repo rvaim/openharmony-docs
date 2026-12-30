@@ -12,7 +12,7 @@ status: active
 <!--Owner: @zyy0412-->
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=8a6f7570dda84e295c9ffa5ea2f2ef1665d55b9f translatedAt=2026-12-11T06:36:43.404Z nl=2 -->
 
 When implementing audio recording, you may encounter issues such as recording startup failure, no recording data callback, or silent recording files. This document describes common symptoms of the silent recording issue, relevant background knowledge, and troubleshooting methods, along with reference code examples and a troubleshooting process.

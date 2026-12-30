@@ -14,9 +14,9 @@
 
 
 ### 对挂树组件截图
-对已明确挂树的组件进行截图，可通过[get](../reference/apis-arkui/arkts-apis-uicontext-componentsnapshot.md#get12-1)或[getSync](../reference/apis-arkui/arkts-apis-uicontext-componentsnapshot.md#getsync12)实现，传入组件标识（需提前通过.id通用属性配置）以指定组件根节点。系统在通过指定的ID查找待截图组件时，仅遍历已挂树的组件，不对cache或离屏组件进行查找。系统以首个查找到的结果为准，故应用需**确保组件标识ID的唯一性**。
+对已明确挂树的组件进行截图，可通过[get()](../reference/apis-arkui/arkts-apis-uicontext-componentsnapshot.md#get12-1)或[getSync()](../reference/apis-arkui/arkts-apis-uicontext-componentsnapshot.md#getsync12)实现，传入组件标识（需提前通过.id通用属性配置）以指定组件根节点。系统在通过指定的ID查找待截图组件时，仅遍历已挂树的组件，不对cache或离屏组件进行查找。系统以首个查找到的结果为准，故应用需**确保组件标识ID的唯一性**。
 
-从API version 15开始，在已知组件的[getUniqueId](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuniqueid12)的情况下，也可以使用[getWithUniqueId](../reference/apis-arkui/arkts-apis-uicontext-componentsnapshot.md#getwithuniqueid15)或[getSyncWithUniqueId](../reference/apis-arkui/arkts-apis-uicontext-componentsnapshot.md#getsyncwithuniqueid15)接口来实现截图，这可以省去查找组件的过程。
+从API version 15开始，在已知组件的[getUniqueId()](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuniqueid12)的情况下，也可以使用[getWithUniqueId()](../reference/apis-arkui/arkts-apis-uicontext-componentsnapshot.md#getwithuniqueid15)或[getSyncWithUniqueId()](../reference/apis-arkui/arkts-apis-uicontext-componentsnapshot.md#getsyncwithuniqueid15)接口来实现截图，这可以省去查找组件的过程。
 
 截图仅能获取最近一帧的绘制内容。若在组件触发更新的同时调用截图，更新的渲染内容不会被截取，截图将返回前一帧的绘制内容。
 
@@ -26,9 +26,9 @@
 
 
 ### 对离线组件截图
-离线组件是指通过Builder或ComponentContent封装的、尚未挂载到树上的组件，可以使用[createFromBuilder](../reference/apis-arkui/arkts-apis-uicontext-componentsnapshot.md#createfrombuilder12-1)来实现。从API version 18开始，也可以使用[createFromComponent](../reference/apis-arkui/arkts-apis-uicontext-componentsnapshot.md#createfromcomponent18)实现离线组件截图。
+离线组件是指通过Builder或ComponentContent封装的、尚未挂载到树上的组件，可以使用[createFromBuilder()](../reference/apis-arkui/arkts-apis-uicontext-componentsnapshot.md#createfrombuilder12-1)来实现。从API version 18开始，也可以使用[createFromComponent()](../reference/apis-arkui/arkts-apis-uicontext-componentsnapshot.md#createfromcomponent18)实现离线组件截图。
 
-这些组件不参与真实渲染，因此对其截图需要更长的时间，因为系统必须先进行离线构建、布局及资源加载等操作，在这些操作完成前执行的截图所获位图不符合预期。因此，通常需要通过设置delay参数指定足够的时间，确保系统能够完成这些操作。对于图片资源的加载，建议将图片组件的[syncLoad](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md#syncload8)属性设为 true，以强制同步加载，确保离线组件构建时图片已加载、下载及解码完成，从而确保截图过程中能够正确呈现图片像素。
+这些组件不参与真实渲染，因此对其截图需要更长的时间，因为系统必须先进行离线构建、布局及资源加载等操作，在这些操作完成前执行的截图所获位图不符合预期。因此，通常需要通过设置delay参数指定足够的时间，确保系统能够完成这些操作。对于图片资源的加载，建议将图片组件的[syncLoad()](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md#syncload8)属性设为 true，以强制同步加载，确保离线组件构建时图片已加载、下载及解码完成，从而确保截图过程中能够正确呈现图片像素。
 
 ## 典型使用场景
 以下通过几个典型场景来说明组件截图能力的常见使用方式。
@@ -40,7 +40,7 @@
 
 **步骤1：添加滚动控制器及事件监听**
 
-为了能够模拟滚动，以及监听组件滚动的具体[offset](../reference/apis-arkui/arkui-ts/ts-universal-attributes-location.md#offset)，需要为[List](../reference/apis-arkui/arkui-ts/ts-container-list.md)（此处以列表为例）组件添加滚动控制器以及滚动监听。
+为了能够模拟滚动，以及监听组件滚动的具体[offset()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-location.md#offset)，需要为[List](../reference/apis-arkui/arkui-ts/ts-container-list.md)（此处以列表为例）组件添加滚动控制器以及滚动监听。
 
 <!-- @[scroll_snapshot](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ComponentSnapshot/entry/src/main/ets/view/ScrollSnapshot.ets) -->
 
@@ -356,7 +356,7 @@ export class GlobalStaticSnapshot {
 
 应用可通过以下几种方式进行优化：
 1. 自行提前解析图片为PixelMap格式，将PixelMap配置给图片组件；建议优先以此方法进行优化。
-2. 配置所使用的图片组件的[syncLoad](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md#syncload8)属性为true来强制同步加载，这样组件被构建时，即可确保资源可以直接被提交；
+2. 配置所使用的图片组件的[syncLoad()](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md#syncload8)属性为true来强制同步加载，这样组件被构建时，即可确保资源可以直接被提交；
 3. 通过指定延迟时长以及checkImageStatus设置为true，尝试截图，当返回160001错误后，重新加大时长进行截图；
 
 
@@ -367,4 +367,4 @@ export class GlobalStaticSnapshot {
 请不要截取过大尺寸的图片，截图不建议超过屏幕尺寸大小。当要截取的图片目标长宽超过底层限制时，截图会返回失败，不同设备的底层限制并不相同。可以通过控制SnapshotOptions中的scale参数，减小采样精度，这可以在很大程度上节省内存，并大幅度提高截图的效率。
 
 ### 使用其他能力对自渲染场景实现截图
-尽管截图只需传入一个组件根节点即可实现对其下所有组件进行截图，但当子组件中存在[Video](../reference/apis-arkui/arkui-ts/ts-media-components-video.md)、[XComponent](../reference/apis-arkui/arkui-ts/ts-basic-components-xcomponent.md)或[Web](../reference/apis-arkweb/arkts-basic-components-web.md)组件时，这并不是推荐的截图方式。建议直接使用[image.createPixelMapFromSurface](../reference/apis-image-kit/arkts-apis-image-f.md#imagecreatepixelmapfromsurface11)接口来实现。
+尽管截图只需传入一个组件根节点即可实现对其下所有组件进行截图，但当子组件中存在[Video](../reference/apis-arkui/arkui-ts/ts-media-components-video.md)、[XComponent](../reference/apis-arkui/arkui-ts/ts-basic-components-xcomponent.md)或[Web](../reference/apis-arkweb/arkts-basic-components-web.md)组件时，这并不是推荐的截图方式。建议直接使用[image.createPixelMapFromSurface()](../reference/apis-image-kit/arkts-apis-image-f.md#imagecreatepixelmapfromsurface11)接口来实现。

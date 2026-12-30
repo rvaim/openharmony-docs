@@ -32,6 +32,14 @@
 
 ![calling_scope](figures/calling_scope.png)
 
+## 获取UIContext实例
+
+UIContext实例的获取方式如下：
+
+1. 使用ohos.window中的[getUIContext()](../reference/apis-arkui/arkts-apis-window-Window.md#getuicontext10)方法获取UIContext实例，详细说明请参见[通过窗口对象获取UIContext对象](#通过窗口对象获取uicontext对象)。
+2. 通过自定义组件内置方法[getUIContext()](../reference/apis-arkui/arkui-ts/ts-custom-component-api.md#getuicontext)获取UIContext实例，详细说明请参见[通过自定义组件获取UIContext](#通过自定义组件获取uicontext)。
+3. 在[NodeController](../reference/apis-arkui/js-apis-arkui-nodeController.md)的[makeNode()](../reference/apis-arkui/js-apis-arkui-nodeController.md#makenode)回调方法中通过回调入参获取UIContext实例。
+
 ## UI上下文不明确
 
 UI上下文不明确是指调用ArkUI全局接口时，调用点无法明确识别UI实例的问题。

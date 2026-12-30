@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 - ArkTS API<!--camera-arkts-->
   - @ohos.multimedia.camera (相机管理)<!--js-apis-camera-->

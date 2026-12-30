@@ -1,3 +1,11 @@
+---
+kits: ["Network Kit / 网络服务"]
+description: "介绍如何使用流量统计能力查询设备流量数据，涵盖网卡、蜂窝、应用UID与Socket维度的流量查询。"
+keywords: [流量统计, 网卡流量, 蜂窝流量, UID流量, Socket流量]
+doctype: guide
+status: active
+---
+
 # 统计网络流量消耗
 <!--Kit: Network Kit-->
 <!--Subsystem: Communication-->

@@ -26,7 +26,7 @@
 
 1. 在工程Module对应的ets目录下，右键选择“New > Directory”，新建一个目录，并命名为InputMethodExtensionAbility。
 
-2. 在InputMethodExtensionAbility目录下，右键选择“New > File”，新建四个文件，分别为KeyboardController.ets、InputMethodService.ets、Index.ets以及KeyboardKeyData.ets。目录如下：
+2. 在InputMethodExtensionAbility目录下新建model、pages两个子目录，然后右键选择“New > File”，创建KeyboardController.ets、InputMethodService.ets、Index.ets、KeyboardKeyData.ets四个文件，各文件的位置如下：
 
    ``` TypeScript
    /src/main/

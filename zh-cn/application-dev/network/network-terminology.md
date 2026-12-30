@@ -1,3 +1,11 @@
+---
+kits: ["Network Kit / 网络服务"]
+description: "汇总Network Kit涉及的常用网络术语及释义，涵盖DNS、默认网络、EAP、TLS、网络探测、网络句柄及系统VPN与三方VPN等概念。"
+keywords: [术语, DNS, 默认网络, EAP, TLS, VPN, 系统VPN, 三方VPN, 网络探测]
+doctype: glossary
+status: active
+---
+
 # Network Kit术语
 <!--Kit: Network Kit-->
 <!--Subsystem: Communication-->

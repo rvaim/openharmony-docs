@@ -13,7 +13,7 @@ status: active
 <!--Owner: @mr-chencxy-->
 <!--Designer: @dpy2650--->
 <!--Tester: @baotianhao-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=0bef12a6ff4504ffc567b3e70ff0e5750cb2375b translatedAt=2026-12-07T07:44:47.104Z nl=1 -->
 
 You can call native APIs to multiplex audio and video streams, that is, to store encoded audio and video data to a file in a certain format.

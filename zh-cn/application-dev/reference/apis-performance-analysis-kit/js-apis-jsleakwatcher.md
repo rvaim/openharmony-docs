@@ -294,6 +294,14 @@ markLifecycleEnded(obj: object): void
 | -------- | -------- | -------- | -------- |
 | obj | object | 是 | 需要标记为生命周期已结束的对象。<br>**值约束**：1：非null值<br>2：非undefined值<br>3：非原始类型值。|
 
+**错误码：**
+
+以下错误码的详细介绍请参见[JsLeakWatcher错误码](./errorcode-jsleakwatcher.md)。
+
+| 错误码ID| 错误信息|
+| ------- | ----------------------------------------------------------------- |
+| 10801004 | Parameter invalid. The input parameter cannot be extended to add a marker. |
+
 **示例**：
 
 ```ts

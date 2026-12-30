@@ -161,7 +161,7 @@ type ImmersiveMode = import('../api/@ohos.promptAction').ImmersiveMode
 | dx   | number&nbsp;\|&nbsp;string&nbsp;\|&nbsp;[Resource](ts-types.md#resource) | 否   | 否   | 弹窗相对于对齐位置dx的偏移量。<br/>可指定像素单位，如'10px'，也可设置百分比字符串，如'100%'。<br/>**说明：** <br/>不指定像素单位时，默认单位vp，如'10'，等同于'10vp'。 |
 | dy   | number&nbsp;\|&nbsp;string&nbsp;\|&nbsp;[Resource](ts-types.md#resource) | 否   | 否   | 弹窗相对于对齐位置dy的偏移量。<br/>可指定像素单位，如'10px'，也可设置百分比字符串，如'100%'。<br/>**说明：** <br/>不指定像素单位时，默认单位vp，如'10'，等同于'10vp'。 |
 
-## ActionSheet
+## ActionSheet<sup>(deprecated)</sup>
 
 ### show<sup>(deprecated)</sup>
 

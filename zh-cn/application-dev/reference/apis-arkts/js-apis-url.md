@@ -177,10 +177,10 @@ entries(): IterableIterator<[string, string]>
 ```ts
 // 构造URLParams对象
 let paramsObject = new url.URLParams('keyName1=valueName1&keyName2=valueName2');
-// 获取entries迭代器
-let pair = paramsObject.entries();
+// 获取entries迭代器，每一项为[name, value]数组
+let entriesIterator = paramsObject.entries();
 // 遍历键值对
-for (let item of pair) {
+for (let item of entriesIterator) {
   console.info(item[0] + '=' + item[1]);
 }
 // keyName1=valueName1

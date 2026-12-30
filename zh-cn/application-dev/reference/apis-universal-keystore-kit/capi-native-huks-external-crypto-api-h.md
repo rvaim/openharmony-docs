@@ -29,7 +29,7 @@
 | -- | -- |
 | [struct OH_Huks_Result OH_Huks_RegisterProvider(const struct OH_Huks_Blob *providerName, const OH_Huks_ExternalCryptoParamSet *paramSet)](#oh_huks_registerprovider) | 注册外部密钥管理能力扩展提供者。 |
 | [struct OH_Huks_Result OH_Huks_UnregisterProvider(const struct OH_Huks_Blob *providerName, const OH_Huks_ExternalCryptoParamSet *paramSet)](#oh_huks_unregisterprovider) | 注销外部密钥管理能力扩展提供者。 |
-| [struct OH_Huks_Result OH_Huks_OpenResource(const struct OH_Huks_Blob *resourceId, const OH_Huks_ExternalCryptoParamSet *paramSet)](#oh_huks_openresource) | 根据指定的资源ID打开资源。<br> 注意：打开的资源必须通过[OH_Huks_CloseResource](capi-native-huks-external-crypto-api-h.md#oh_huks_closeresource)关闭。 |
+| [struct OH_Huks_Result OH_Huks_OpenResource(const struct OH_Huks_Blob *resourceId, const OH_Huks_ExternalCryptoParamSet *paramSet)](#oh_huks_openresource) | 根据指定的资源ID打开资源。<br> 注意：打开的资源必须通过[OH_Huks_CloseResource()](capi-native-huks-external-crypto-api-h.md#oh_huks_closeresource)关闭。 |
 | [struct OH_Huks_Result OH_Huks_CloseResource(const struct OH_Huks_Blob *resourceId, const OH_Huks_ExternalCryptoParamSet *paramSet)](#oh_huks_closeresource) | 根据指定的资源ID关闭资源。 |
 | [struct OH_Huks_Result OH_Huks_GetUkeyPinAuthState(const struct OH_Huks_Blob *resourceId, const OH_Huks_ExternalCryptoParamSet *paramSet, OH_Huks_ExternalPinAuthState *authState)](#oh_huks_getukeypinauthstate) | 获取指定UKey资源ID的PIN授权状态。 |
 | [struct OH_Huks_Result OH_Huks_GetProperty(const struct OH_Huks_Blob *resourceId, const struct OH_Huks_Blob *propertyId, const OH_Huks_ExternalCryptoParamSet *paramSetIn, OH_Huks_ExternalCryptoParamSet **paramSetOut)](#oh_huks_getproperty) | 获取外部密钥管理能力扩展提供者的属性信息。 |
@@ -103,7 +103,7 @@ struct OH_Huks_Result OH_Huks_OpenResource(const struct OH_Huks_Blob *resourceId
 
 **描述**
 
-根据指定的资源ID打开资源。<br> 注意：打开的资源必须通过[OH_Huks_CloseResource](capi-native-huks-external-crypto-api-h.md#oh_huks_closeresource)关闭。
+根据指定的资源ID打开资源。<br> 注意：打开的资源必须通过[OH_Huks_CloseResource()](capi-native-huks-external-crypto-api-h.md#oh_huks_closeresource)关闭。
 
 **起始版本：** 22
 

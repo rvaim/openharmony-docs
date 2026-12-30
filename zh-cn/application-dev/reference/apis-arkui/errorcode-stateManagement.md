@@ -371,7 +371,7 @@ Unsupported type or parameters.
 
 **可能原因**
 
-1. type参数传入基本类型（number、string、boolean）或不支持的数据类型（如PixelMap、NativePointer、ArrayList等）。
+1. type参数传入基本类型（number、string、boolean）。
 2. component参数传入null、undefined或非自定义组件实例。
 3. key为空字符串或长度大于等于1024字节。
 4. 同一key连接不同类型的数据。

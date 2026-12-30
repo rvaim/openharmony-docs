@@ -18,18 +18,18 @@ Init error. The WebviewController must be associated with a Web component.
 
 **错误描述**
 
-WebviewController尚未与具体Web组件关联，无法进行相应操作。
+WebviewController尚未与具体Web组件关联，无法调用需要关联Web组件后才能使用的WebviewController接口。
 
 **可能原因**
 
-WebviewController还没有和具体的Web组件关联。
+在WebviewController与Web组件关联完成之前（如onControllerAttached回调触发前）调用了相关接口，或Web组件未通过controller属性绑定该WebviewController。
 
 **处理步骤**
 
-请检查WebviewController对象是否已与Web组件关联，可以通过[onControllerAttached()](./arkts-basic-components-web-events.md#oncontrollerattached10)接口进行检查。<!--RP1--><!--RP1End-->
+请检查WebviewController对象是否已与Web组件关联，可以通过[onControllerAttached()](arkts-basic-components-web-events.md#oncontrollerattached10)接口进行检查。<!--RP1--><!--RP1End-->
 
 
-## 17100002 URL格式错误
+## 17100002 URL错误
 
 **错误信息**
 
@@ -41,22 +41,22 @@ URL错误，可能原因：
 
 1. 未找到指定URL的有效Cookie。
 
-2. 该URL对应的网页无效，或URL长度超过2\*1024\*1024。
+2. 该URL对应的网页无效，或URL长度超过所调用接口规定的上限（例如，按UTF-8编码计算的2\*1024\*1024字节）。
 
 **可能原因**
 
 1. 未找到指定URL的有效Cookie。
 
-2. 该URL对应的网页无效，或URL长度超过2\*1024\*1024。
+2. 该URL对应的网页无效，或URL长度超过所调用接口规定的上限（例如，按UTF-8编码计算的2\*1024\*1024字节）。
 
 **处理步骤**
 
-1. 请检查输入的URL是否正确且URL长度不超过2\*1024\*1024。
+1. 请检查输入的URL是否正确，并确认其长度未超过所调用接口规定的上限。错误信息中的2\*1024\*1024指URL按UTF-8编码后的字节数上限。
 
-2. 如报'No valid cookie found'错误，请检查指定URL对应的Cookie配置是否有效，必要时检查Cookie权限或重新设置Cookie。
+2. 如报'No valid cookie found'错误，请检查指定URL对应的Cookie配置是否有效；若Cookie配置有效但仍报此错误，请检查Cookie权限或重新设置Cookie。
 
 
-## 17100003 resource路径错误
+## 17100003 resource路径错误或文件类型错误，或runJavaScript返回空ArrayBuffer
 
 **错误信息**
 
@@ -65,17 +65,17 @@ URL错误，可能原因：
 
 **错误描述**
 
-1. resource路径错误。
-2. 通过runJavaScript调用H5侧的方法，这个方法返回了空的ArrayBuffer。
+1. resource路径错误或文件类型无效。
+2. 通过runJavaScript调用H5侧的方法，该方法返回了空的ArrayBuffer。
 
 **可能原因**
 
-1. 资源路径下文件不存在或无法访问。
-2. 通过runJavaScript调用H5侧的方法，这个方法返回了空的ArrayBuffer。
+1. 资源路径下的文件不存在、无法访问，或文件类型不符合所调用接口的要求。
+2. 通过runJavaScript调用H5侧的方法，该方法返回了空的ArrayBuffer。
 
 **处理步骤**
 
-1. 请检查输入的resource路径是否正确。
+1. 请检查资源路径是否正确、文件是否存在且可访问，并按所调用接口的要求核对文件类型。
 2. 使用runJavaScriptExt接口替代runJavaScript接口。
 
 ## 17100004 功能开关未打开
@@ -86,15 +86,15 @@ Function not enabled.
 
 **错误描述**
 
-功能开关未打开。
+在调用依赖特定功能开关的接口时，对应的功能开关未打开，或在不支持并发调用的接口上进行了并发调用。
 
 **可能原因**
 
-相关功能未设置、开关未打开或错误调用。
+所调用接口依赖的功能未设置、对应功能开关未打开，或以接口不支持的方式进行了调用（如并发调用）。
 
 **处理步骤**
 
-请检查相关功能开关是否已配置为true，或检测当前接口是否支持并发。
+请检查所调用接口依赖的功能开关是否已配置为true（具体开关名称及配置方法请参考所调用接口的API参考文档），并确认当前接口是否支持并发调用；不支持并发的接口请勿并发调用。
 
 
 ## 17100005 Cookie value格式错误
@@ -166,7 +166,7 @@ Failed to post messages through the port.
 
 **可能原因**
 
-该端口已关闭，或者对端端口已关闭。
+发送消息时，本端端口已关闭，或未设置 onMessageEvent 回调。
 
 **处理步骤**
 
@@ -193,7 +193,7 @@ Invalid origin.The origin format must follow defined in RFC 6454.
 
 **处理步骤**
 
-检查输入的参数。
+请检查传入的origin参数是否为空，格式是否符合RFC 6454的要求，以及是否符合所调用接口的限制。
 
 
 ## 17100012 无可获取的webstorage源
@@ -252,7 +252,7 @@ The type and value of the message do not match.
 
 **处理步骤**
 
-需要根据消息的类型调用相应的接口来获取消息的值。举例：如获取到的类型是BOOLEAN，则需要调用GetBoolean接口来获取布尔值。
+请根据消息的类型调用相应的接口来获取消息的值。举例：如获取到的类型是BOOLEAN，请调用getBoolean接口获取布尔值。
 
 
 ## 17100016 下载任务没有处于暂停状态
@@ -308,7 +308,7 @@ The download task is not started yet.
 
 **处理步骤**
 
-需要在WebDownloadDelegate.onBeforeDownload中调用start('xxx')并指定下载路径。
+请在WebDownloadDelegate.onBeforeDownload回调中调用WebDownloadItem.start，并指定下载路径。
 
 ## 17100020 注册自定义协议失败
 
@@ -326,7 +326,7 @@ Failed to register custom schemes. Custom schemes cannot be registered after the
 
 **处理步骤**
 
-注册自定义协议需要在ArkWeb引擎初始化之前设置。
+请在ArkWeb引擎初始化之前完成自定义协议注册。例如，应在调用[initializeWebEngine](arkts-apis-webview-WebviewController.md#initializewebengine)或创建首个Web组件之前完成注册。
 
 ## 17100021 WebResourceHandler已经失效
 
@@ -341,13 +341,13 @@ WebResourceHandler已经失效。
 **可能原因**
 
 1. 对应的请求在WebSchemeHandler中没有拦截。
-2. 该请求拦截在构造返回体之前，因为某些原因已经请求结束。
+2. 该请求被拦截后，在构造返回体之前，已因某些原因结束。
 3. 该WebResourceHandler已经调用过didFinish和didFail。
 
 
 **处理步骤**
 
-请勿在以上所说的情况下调用WebResourceHandler的接口。
+请勿在上述情况下调用WebResourceHandler的接口。
 
 ## 17100022 WebHttpBodyStream初始化失败
 
@@ -361,7 +361,7 @@ WebHttpBodyStream数据初始化失败。
 
 **可能原因**
 
-发起的POST等类型的请求中，携带的数据不合法。例如里面数据流中有文件类型的数据，但是该文件路径不存在，则数据流初始化失败。
+发起的POST等类型的请求中，携带的数据不合法。例如，数据流中包含文件类型的数据，但该文件路径不存在，导致数据流初始化失败。
 
 **处理步骤**
 
@@ -379,11 +379,11 @@ The port number is not within the allowed range.
 
 **可能原因**
 
-由于部分端口号（例如小于1024的端口号）作为熟知或系统端口，在操作系统上需要特权才能开启，因此禁止应用使用这些端口号。
+由于部分端口号（例如小于1024的端口号）属于熟知端口或系统端口，在操作系统上需要特权才能开启，因此禁止应用使用此类熟知或系统端口。
 
 **处理步骤**
 
-检查使用的端口号是否在允许的取值范围内。
+检查使用的端口号是否在允许的取值范围 (1024, 65535] 内。
 
 ## 17100024 AIPageCommand格式错误
 

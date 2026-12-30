@@ -4,7 +4,7 @@
 <!--Owner: @boxwall-->
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=24d41a0bca6541c58a989fa09a384d3cf0eeb920 translatedAt=2026-11-03T03:39:46.439Z pushedAt=2026-11-04T03:11:46.927Z nl=1 -->
 
 AudioStreamManager is the audio stream management module in the audio system. This module provides audio stream lifecycle management capabilities, including information query of audio renderers and capturers, state listening, and Sound Effect Mode management. When developers need to track audio stream state changes in real time to optimize the user experience of audio applications, they can use the APIs of this module to perform related operations.

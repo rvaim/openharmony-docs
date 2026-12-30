@@ -47,7 +47,7 @@ struct Index {
 
 框架识别到在build里改变状态变量会打error日志，error日志为：
 
-```ts
+```txt
 FIX THIS APPLICATION ERROR: @Component 'Index': State variable 'count' has changed during render! It's illegal to change @Component state while build (initial render or re-render) is on-going. Application error!
 ```
 
@@ -90,7 +90,7 @@ struct Index {
 
 开发者可以在[aboutToAppear()](../../reference/apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttoappear)中注册箭头函数，以此改变组件中的状态变量。
 
->**注意：**
+>**说明：**
 >
 >需要在[aboutToDisappear()](../../reference/apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttodisappear)中将注册的函数置空，以避免箭头函数捕获自定义组件的this实例，导致自定义组件无法被释放，从而造成内存泄漏。
 

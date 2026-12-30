@@ -5,7 +5,7 @@
 <!--Designer: @w00373942-->
 <!--Tester: @dong-dongzhen-->
 <!--Adviser: @hu-zhiqiang1-->
-<!-- md-trans-meta sourceCommit=3f084ee0cb47efd9eea21a11d5f925de727d9509 translatedAt=2026-10-14T05:05:47.257Z pushedAt=2026-10-22T06:41:42.509Z nl=2 -->
+<!-- md-trans-meta sourceCommit=f319a1f5f4fb3dc589c0619d1ee8f7eaf4bd8837 translatedAt=2026-12-25T03:32:42.436Z pushedAt=2026-12-25T06:17:44.283Z nl=1 -->
 
 The **deviceManager** module provides the functions of managing peripheral devices, including querying information about peripherals and their drivers.
 
@@ -48,7 +48,7 @@ Obtains the list of detailed information about peripherals. If the device has no
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Driver Error Codes](errorcode-deviceManager.md).
 
-| ID   | Error Message                                                                 |
+| ID    | Error Message                                                                  |
 |----------|-----------------------------------------------------------------------|
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 202      | Permission denied. A non-system application cannot call a system API. |
@@ -99,7 +99,7 @@ Obtains the list of detailed information about peripheral drivers. If the device
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Driver Error Codes](errorcode-deviceManager.md).
 
-| ID   | Error Message                                                                 |
+| ID    | Error Message                                                                  |
 |----------|-----------------------------------------------------------------------|
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 202      | Permission denied. A non-system application cannot call a system API. |

@@ -173,7 +173,7 @@ static int32_t TestJSVM() {
 ```
 
 预期的输出：
-``` ts
+```txt
 JSVM API TEST: {"42":0,"x":1,"_y":2,"$z":3,"foo":"foo"}
 JSVM API TEST: {"42":0,"x":1,"foo":"foo"}
 JSVM API TEST: {"42":100,"x":1}
@@ -323,7 +323,7 @@ static int32_t TestJSVM() {
 ```
 
 某次测试的输出：
-``` ts
+```txt
 JSVM API TEST: [base] Time cost: 414 ms
 JSVM API TEST: [opt] Time cost: 148 ms
 ```

@@ -16,7 +16,7 @@ EmbeddedComponent用于支持在当前页面嵌入本应用内或满足跨应用
 >
 > - 本模块接口仅可在Stage模型下使用。
 >
-> - API版本26.0.0之前，EmbeddedComponent组件获焦时，其拉起的EmbeddedUIExtensionAbility进程内焦点直接下发到第一个可获焦子节点。从API版本26.0.0开始，如果外部走焦到EmbeddedUIExtensionAbility，焦点正常下发到第一个可获焦子节点。如果由于层级页面切换导致焦点转移到EmbeddedUIExtensionAbility，则采用与UIAbility一致的规则。EmbeddedUIExtensionAbility和UIAbility在拉起一个层级页面且该页面未设置[defaultFocus](ts-universal-attributes-focus.md#defaultfocus9)、未[主动请求焦点](../../../ui/arkts-common-events-focus-event.md#主动获焦失焦)时，焦点均停留在根容器，不下发到子节点。
+> - API版本26.0.0之前，EmbeddedComponent组件获焦时，其拉起的EmbeddedUIExtensionAbility进程内焦点直接下发到第一个可获焦子节点。从API版本26.0.0开始，如果外部走焦到EmbeddedUIExtensionAbility，焦点正常下发到第一个可获焦子节点。如果由于层级页面切换导致焦点转移到EmbeddedUIExtensionAbility，则采用与UIAbility一致的规则。EmbeddedUIExtensionAbility和UIAbility在拉起一个层级页面且该页面未设置[defaultFocus()](ts-universal-attributes-focus.md#defaultfocus9)、未[主动请求焦点](../../../ui/arkts-common-events-focus-event.md#主动获焦失焦)时，焦点均停留在根容器，不下发到子节点。
 >
 > - EmbeddedComponent不支持在EmbeddedUIExtensionAbility中嵌套拉起使用。
 
@@ -89,11 +89,11 @@ EmbeddedComponent(loader: import('../api/@ohos.app.ability.Want').default, type:
 
 onTerminated(callback: import('../api/@ohos.base').Callback&lt;TerminationInfo&gt;)
 
-被拉起的EmbeddedUIExtensionAbility通过调用[terminateSelfWithResult](../../apis-ability-kit/js-apis-app-ability-uiExtensionContentSession.md#terminateselfwithresult)或者[terminateSelf](../../apis-ability-kit/js-apis-app-ability-uiExtensionContentSession.md#terminateself)正常退出时，触发本回调函数。
+被拉起的EmbeddedUIExtensionAbility通过调用[terminateSelfWithResult()](../../apis-ability-kit/js-apis-app-ability-uiExtensionContentSession.md#terminateselfwithresult)或者[terminateSelf()](../../apis-ability-kit/js-apis-app-ability-uiExtensionContentSession.md#terminateself)正常退出时，触发本回调函数。
 
 > **说明：**
 >
-> 该接口不支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 该接口不支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -107,8 +107,8 @@ onTerminated(callback: import('../api/@ohos.base').Callback&lt;TerminationInfo&g
 
 > **说明：**
 >
-> - 若EmbeddedUIExtensionAbility通过调用`terminateSelfWithResult`退出，其携带的信息会传给回调函数的入参；
-> - 若EmbeddedUIExtensionAbility通过调用`terminateSelf`退出，上述回调函数的入参中，`code`取默认值`0`，`want`为`undefined`。
+> - 若EmbeddedUIExtensionAbility通过调用`terminateSelfWithResult()`退出，其携带的信息会传给回调函数的入参；
+> - 若EmbeddedUIExtensionAbility通过调用`terminateSelf()`退出，上述回调函数的入参中，`code`取默认值`0`，`want`为`undefined`。
 
 ### onError
 
@@ -118,7 +118,7 @@ onError(callback: import('../api/@ohos.base').ErrorCallback)
 
 > **说明：**
 >
-> 该接口不支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 该接口不支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -147,7 +147,7 @@ onDrawReady(callback: Callback\<void>)
 
 > **说明：**
 >
-> 该接口不支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 该接口不支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **起始版本：** 26.0.0
 
@@ -225,14 +225,14 @@ DPI跟随策略，用于设置DPI，使其能够跟随宿主或EmbeddedUIExtensi
 
 | 名称 | 类型                      | 只读 | 可选 | 说明                                                 |
 | ---- | -------------------------| ---- | ---- | ---------------------------------------------------- |
-| code | number                                                     | 否 | 否 | 被拉起的EmbeddedUIExtensionAbility退出时返回的结果码。若通过`terminateSelfWithResult`退出，code由调用时传入的resultCode决定；若通过`terminateSelf`退出，code取默认值0。 |
-| want | import('../api/@ohos.app.ability.[Want](../../apis-ability-kit/js-apis-app-ability-want.md)').default | 否 | 是 | 被拉起的EmbeddedUIExtensionAbility退出时返回的数据。若通过`terminateSelf`退出，则该值为undefined。   |
+| code | number                                                     | 否 | 否 | 被拉起的EmbeddedUIExtensionAbility退出时返回的结果码。若通过`terminateSelfWithResult()`退出，code由调用时传入的resultCode决定；若通过`terminateSelf()`退出，code取默认值0。 |
+| want | import('../api/@ohos.app.ability.[Want](../../apis-ability-kit/js-apis-app-ability-want.md)').default | 否 | 是 | 被拉起的EmbeddedUIExtensionAbility退出时返回的数据。若通过`terminateSelf()`退出，则该值为undefined。   |
 
 ## 示例（加载EmbeddedComponent）
 
 本示例展示`EmbeddedComponent`组件和`EmbeddedUIExtensionAbility`的基础使用方式，示例应用的`bundleName`为“com.example.embeddedComponent”，同应用下被拉起的`EmbeddedUIExtensionAbility`为“ExampleEmbeddedAbility”。本示例仅支持在拥有多进程权限的设备上运行（如PC/2in1），开发者可通过设备类型判断接口或系统设置确认当前设备是否具备多进程权限。
 
-从API版本26.0.0开始，新增[onDrawReady](#ondrawready)接口。
+从API版本26.0.0开始，新增[onDrawReady()](#ondrawready)接口。
 
 - 示例应用中的`EntryAbility(UIAbility)`加载首页文件`ets/pages/Index.ets`，其中内容如下：
 

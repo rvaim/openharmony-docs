@@ -49,11 +49,10 @@ ArrayBuffer 是 JavaScript 中的一种数据类型，用于表示通用的、�
 
 ### 注意事项
 
-1. **需开启实验性宏**：在`#include "ark_runtime/jsvm.h"`和`#include "ark_runtime/jsvm_types.h"`前必须`#define JSVM_EXPERIMENTAL`，否则接口不可见。
-2. **句柄必须释放**：`OH_JSVM_GetSharedArrayBufferBackingStore()`和`OH_JSVM_RetainBackingStore()`每返回一个句柄，就对应一次`OH_JSVM_ReleaseBackingStore()`调用，否则会造成内存泄漏。释放句柄不影响仍然存活的SharedArrayBuffer对象（它们持有自己的引用）。
-3. **跨虚拟机传递**：JSVM_BackingStore句柄可以跨线程、跨JSVM实例传递，但其本身不是线程安全的，并发访问需要外部同步。
-4. **不可分离**：SharedArrayBuffer不支持Detach，对SharedArrayBuffer调用`OH_JSVM_DetachArraybuffer()`返回JSVM_ARRAYBUFFER_EXPECTED。
-5. **视图越界**：在SharedArrayBuffer上创建TypedArray/DataView时，越界或未按元素大小对齐同样抛出RangeError。
+1. **句柄必须释放**：`OH_JSVM_GetSharedArrayBufferBackingStore()`和`OH_JSVM_RetainBackingStore()`每返回一个句柄，就对应一次`OH_JSVM_ReleaseBackingStore()`调用，否则会造成内存泄漏。释放句柄不影响仍然存活的SharedArrayBuffer对象（它们持有自己的引用）。
+2. **跨虚拟机传递**：JSVM_BackingStore句柄可以跨线程、跨JSVM实例传递，但其本身不是线程安全的，并发访问需要外部同步。
+3. **不可分离**：SharedArrayBuffer不支持Detach，对SharedArrayBuffer调用`OH_JSVM_DetachArraybuffer()`返回JSVM_ARRAYBUFFER_EXPECTED。
+4. **视图越界**：在SharedArrayBuffer上创建TypedArray/DataView时，越界或未按元素大小对齐同样抛出RangeError。
 
 ## 使用示例
 
@@ -285,7 +284,7 @@ static JSVM_Value CreateArraybuffer(JSVM_Env env, JSVM_CallbackInfo info)
         return nullptr;
     } else {
         OH_LOG_INFO(LOG_APP, "JSVM CreateArraybuffer: success");
-        OH_LOG_INFO(LOG_APP, "JSVM ArrayBuffer length: %{public}d", length);
+        OH_LOG_INFO(LOG_APP, "JSVM ArrayBuffer length: %{public}zu", length);
     }
     // 返回创建好的ArrayBuffer
     return result;
@@ -315,7 +314,6 @@ JSVM ArrayBuffer length: 8
 SharedArrayBuffer多个接口联合使用体现共享能力。
 
 ``` C++
-#define JSVM_EXPERIMENTAL  // 必须在include jsvm.h之前定义，否则无法调用实验接口
 #include "napi/native_api.h"
 #include "ark_runtime/jsvm.h"
 #include "hilog/log.h"

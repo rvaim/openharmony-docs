@@ -258,9 +258,11 @@ struct Index {
       .fontSize(40)
       .fontWeight(FontWeight.Bold)
       .onClick(() => {
-        // set restart want
+        // 设置重启want
         let want: Want = {
+          // bundleName指定恢复重启的应用包名
           bundleName: "ohos.samples.recovery",
+          // abilityName指定恢复重启的Ability
           abilityName: "RecoveryAbility"
         };
 

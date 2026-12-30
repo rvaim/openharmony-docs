@@ -27,7 +27,7 @@
 
 **可能原因**
 
-应用设置的`syncLoad`接口用于同步下载网络图片，系统将在主线程中加载图片。在网络条件不佳时，可能会导致任务阻塞。
+应用设置的`syncLoad()`接口用于同步下载网络图片，系统将在主线程中加载图片。在网络条件不佳时，可能会导致任务阻塞。
 
 **解决措施**
 
@@ -35,7 +35,7 @@
 
 **参考链接**
 
-相关接口详见[syncLoad](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md#syncload8)。
+相关接口详见[syncLoad()](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md#syncload8)。
 
 
 ## 主线程执行耗时任务导致非主线程同步等待

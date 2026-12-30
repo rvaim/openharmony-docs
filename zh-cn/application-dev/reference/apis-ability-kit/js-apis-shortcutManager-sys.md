@@ -29,6 +29,10 @@ addDesktopShortcutInfo(shortcutInfo: [ShortcutInfo](js-apis-bundleManager-shortc
 
 **需要权限：** ohos.permission.MANAGE_SHORTCUTS
 
+> **说明：**
+>
+> 跨用户添加快捷方式时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+
 **系统接口：** 此接口为系统接口。
 
 **系统能力：** SystemCapability.BundleManager.BundleFramework.Launcher
@@ -276,6 +280,10 @@ getAllDesktopShortcutInfo(userId: number) : Promise<Array\<[ShortcutInfo](js-api
 查询指定用户的所有快捷方式信息。
 
 **需要权限：** ohos.permission.MANAGE_SHORTCUTS
+
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
 
 **系统接口：** 此接口为系统接口。
 

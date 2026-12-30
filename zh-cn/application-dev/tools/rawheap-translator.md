@@ -45,7 +45,7 @@ rawheap_translator工具提供以下解析能力：
 
 - OOM自动转储：应用发生ArkTS内存OOM时会触发[HeapDump](#基本概念)。如需通过资源泄漏事件获取快照，请按[资源泄漏事件][resource-leak-events]说明，将`js_heap_logtype`设置为`event_rawheap`；设置为`event`时不传递堆快照。应用在转储过程中退出会影响快照生成，因此不能保证每次OOM都能取得完整文件。
 - 接口主动转储：从API version 18开始，可调用[hidebug.dumpJsRawHeapData][dump-js-rawheap]获取当前线程的快照。该操作消耗较多资源，并受调用频率和次数限制；开发者模式下可免除调用配额限制，具体生效条件请参见接口说明。处理完文件后请及时删除设备上的原文件。
-- 命令主动转储：从API version 19开始，可使用[hidumper][hidumper]的`hidumper --mem-jsheap pid [-T tid] --raw`命令获取指定进程或JS线程的快照。应用需处于前台亮屏状态。该命令可用于debug版本应用；从API版本26.0.0开始，满足`profileable`配置、`enterprise`分发类型且已打开开发者模式的release版本应用也可使用，具体要求请参见hidumper说明。
+- 命令主动转储：从API version 19开始，可使用[hidumper][hidumper]的`hidumper --mem-jsheap pid [-T tid] --raw`命令获取指定进程或JS线程的快照。应用需处于前台亮屏状态。该命令可用于[debug模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)构建的应用；从API版本26.0.0开始，满足`profileable`配置、`enterprise`分发类型且已打开开发者模式的[release模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)构建的应用也可使用，具体要求请参见hidumper说明。
 
 快照生成后，先将文件导出到主机，再执行转换：
 

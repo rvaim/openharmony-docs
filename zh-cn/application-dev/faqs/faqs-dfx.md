@@ -127,7 +127,7 @@ hdc shell hilog -L &lt;D/I/W/E/F&gt;
 整个tag的长度是32。
 
 
-## 日志里面的appfreeze文件的怎么查看，要看哪些内容(API 9)
+## 日志里面的appfreeze文件怎么查看，要看哪些内容(API 9)
 
 主要查看方向：
 
@@ -145,7 +145,7 @@ hdc shell hilog -L &lt;D/I/W/E/F&gt;
 
 **解决方案**
 
-Native抛异常，如果需要查看backtrace，需要运行一下命令。
+Native抛异常，如果需要查看backtrace，需要运行以下命令。
 
 打开异常栈：
 

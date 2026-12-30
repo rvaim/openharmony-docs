@@ -47,7 +47,7 @@ setIfaceConfig(iface: string, ic: InterfaceConfiguration, callback: AsyncCallbac
 | 201     | Permission denied.                      |
 | 202     | Non-system applications use system APIs.                      |
 | 401     | Parameter error.                        |
-| 2100001 | Invalid parameter value.                |
+| 2200001 | Invalid parameter value.                |
 | 2200002 | Failed to connect to the service.       |
 | 2200003 | System internal error.                  |
 | 2201004 | Invalid Ethernet profile.  |
@@ -111,7 +111,7 @@ setIfaceConfig(iface: string, ic: InterfaceConfiguration): Promise\<void>
 | 201     | Permission denied.                      |
 | 202     | Non-system applications use system APIs.                      |
 | 401     | Parameter error.                        |
-| 2100001 | Invalid parameter value.                |
+| 2200001 | Invalid parameter value.                |
 | 2200002 |Failed to connect to the service. |
 | 2200003 | System internal error.                  |
 | 2201004 | Invalid Ethernet profile.  |
@@ -324,4 +324,132 @@ ethernet.getAllActiveIfaces().then((data: string[]) => {
 }).catch((error:BusinessError) => {
   console.error("getAllActiveIfaces promise error = " + JSON.stringify(error));
 });
+```
+
+## ethernet.enableEthernetInterface
+
+enableEthernetInterface(): Promise\<void>
+
+启用以太网接口。使用Promise异步回调。
+
+**起始版本：** 26.0.0
+
+**系统接口**：此接口为系统接口。
+
+**需要权限**：ohos.permission.CONNECTIVITY_INTERNAL
+
+**系统能力**：SystemCapability.Communication.NetManager.Ethernet
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**返回值：**
+
+| 类型 | 说明 |
+| -------- | -------- |
+| Promise\<void> | Promise对象，无返回结果。 |
+
+**错误码：**
+
+| 错误码ID | 错误信息                                 |
+| ------- | ----------------------------------------|
+| 201     | Permission denied.                      |
+| 202     | Non-system applications use system APIs.                      |
+| 2200002 | Failed to connect to the service.       |
+| 2200003 | System internal error.                  |
+
+**示例：**
+
+```ts
+import { ethernet } from '@kit.NetworkKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+ethernet.enableEthernetInterface().then(() => {
+  console.info("enableEthernetInterface success");
+}).catch((error: BusinessError) => {
+  console.error("enableEthernetInterface promise error = " + JSON.stringify(error));
+});
+```
+
+## ethernet.disableEthernetInterface
+
+disableEthernetInterface(): Promise\<void>
+
+禁用以太网接口。使用Promise异步回调。
+
+**起始版本：** 26.0.0
+
+**系统接口**：此接口为系统接口。
+
+**需要权限**：ohos.permission.CONNECTIVITY_INTERNAL
+
+**系统能力**：SystemCapability.Communication.NetManager.Ethernet
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**返回值：**
+
+| 类型 | 说明 |
+| -------- | -------- |
+| Promise\<void> | Promise对象，无返回结果。 |
+
+**错误码：**
+
+| 错误码ID | 错误信息                                 |
+| ------- | ----------------------------------------|
+| 201     | Permission denied.                      |
+| 202     | Non-system applications use system APIs.                      |
+| 2200002 | Failed to connect to the service.       |
+| 2200003 | System internal error.                  |
+
+**示例：**
+
+```ts
+import { ethernet } from '@kit.NetworkKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+ethernet.disableEthernetInterface().then(() => {
+  console.info("disableEthernetInterface success");
+}).catch((error: BusinessError) => {
+  console.error("disableEthernetInterface promise error = " + JSON.stringify(error));
+});
+```
+
+## ethernet.isEthernetEnabled
+
+isEthernetEnabled(): boolean
+
+查询以太网全局开关是否开启。
+
+**起始版本：** 26.0.0
+
+**系统接口**：此接口为系统接口。
+
+**需要权限**：ohos.permission.GET_NETWORK_INFO
+
+**系统能力**：SystemCapability.Communication.NetManager.Ethernet
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**返回值：**
+
+| 类型 | 说明 |
+| -------- | -------- |
+| boolean | 返回true表示以太网全局开关已开启，返回false表示以太网全局开关未开启。 |
+
+**错误码：**
+
+| 错误码ID | 错误信息                                 |
+| ------- | ----------------------------------------|
+| 201     | Permission denied.                      |
+| 202     | Non-system applications use system APIs.                      |
+| 2200002 | Operation failed. Cannot connect to service.       |
+| 2200003 | Internal error.                  |
+
+**示例：**
+
+```ts
+import { ethernet } from '@kit.NetworkKit';
+
+let isEnabled: boolean = ethernet.isEthernetEnabled();
+console.info("isEthernetEnabled = " + isEnabled);
 ```

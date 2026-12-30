@@ -354,6 +354,8 @@
 
 **授权方式**：系统授权（system_grant）
 
+**支持设备：** PC/2in1 | Tablet
+
 **起始版本**：11
 
 ## ohos.permission.READ_ACCOUNT_LOGIN_STATE

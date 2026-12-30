@@ -428,6 +428,7 @@ enum OH_Huks_ErrCode
 | OH_HUKS_ERR_CODE_PIN_NO_AUTH = 12000023 | PIN码未认证通过。<br>**起始版本：** 22 |
 | OH_HUKS_ERR_CODE_BUSY = 12000024 | 提供者或UKey中的资源正在被使用。<br>**起始版本：** 22 |
 | OH_HUKS_ERR_CODE_EXCEED_LIMIT = 12000025 | 资源超过限制。<br>**起始版本：** 22 |
+| OH_HUKS_ERR_CODE_NETWORK_UNAVAILABLE = 12000027 | 网络不可用。<br>**起始版本：** 26.1.0 |
 
 ### OH_Huks_TagType
 

@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 相机设备输入对象。
 
@@ -390,7 +390,7 @@ function getPhysicalCameraOrientation(cameraInput: camera.CameraInput): number {
 
 usePhysicalCameraOrientation(isUsed: boolean): void
 
-选择是否使用物理镜头角度。
+选择是否使用物理镜头角度。使用前先通过[isPhysicalCameraOrientationVariable](#isphysicalcameraorientationvariable22)接口查询设备不同折叠状态下，相机物理镜头角度是否可变。
 
 **原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。
 
@@ -418,6 +418,10 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 function usePhysicalCameraOrientation(cameraInput: camera.CameraInput, isUsed: boolean): void {
   try {
+    if (!cameraInput.isPhysicalCameraOrientationVariable()) {
+      console.error(`physicalCameraOrientation not variable.`);
+      return;
+    }
     cameraInput.usePhysicalCameraOrientation(isUsed);
   } catch (error) {
     let err = error as BusinessError;

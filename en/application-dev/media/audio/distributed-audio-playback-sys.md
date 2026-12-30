@@ -12,7 +12,7 @@ status: active
 <!--Owner: @songshenke-->
 <!--Designer: @zhanganxiang1-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=369ac82f80cde8d071f458b3447e887e20b5456d translatedAt=2026-12-03T08:40:27.355Z nl=2 -->
 
 With distributed audio playback, users can cast audio to a remote device, enabling audio to flow between different devices in the network.

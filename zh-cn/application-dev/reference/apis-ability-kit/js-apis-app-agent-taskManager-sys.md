@@ -84,7 +84,7 @@ startTask(taskId: string, taskOptions?: TaskOptions): Promise&lt;void&gt;
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
-| 202 | Not System App. Interface caller is not a system app. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 16000301 | Task already exists. |
 
 **示例：**
@@ -147,7 +147,7 @@ finishTask(taskId: string): Promise&lt;void&gt;
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
-| 202 | Not System App. Interface caller is not a system app. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 16000302 | Task not found. |
 
 **示例：**

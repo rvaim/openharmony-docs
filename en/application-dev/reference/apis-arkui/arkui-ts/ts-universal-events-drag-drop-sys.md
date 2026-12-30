@@ -237,4 +237,4 @@ struct FollowHandMorphDemo {
   }
 }
 ```
-<!--Del--> <!--DelEnd-->
+![morph_drag.gif](figures/morph_drag.gif)

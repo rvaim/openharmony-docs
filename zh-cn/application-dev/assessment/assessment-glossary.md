@@ -15,7 +15,7 @@
 评估配置中用于指定评估期间允许运行的应用包名集合。不在白名单内的应用在评估期间无法运行。
 
 ### Assessment Callback；评估回调
-调用begin接口时注册的回调接口，用于接收评估过程事件，包含评估开始的onBegin、评估中断的onInterrupted与评估结束的onEnd三个方法。
+调用begin接口时注册的回调接口，用于接收评估过程事件，包含评估开始的onBegin()、评估中断的onInterrupted()与评估结束的onEnd()三个方法。
 
 ### Assessment Config；评估配置
 调用begin接口时传入的配置信息，包含评估最大时长duration与应用白名单allowedApps两个字段。

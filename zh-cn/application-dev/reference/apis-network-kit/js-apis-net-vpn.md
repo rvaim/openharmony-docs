@@ -49,6 +49,8 @@ type RouteInfo = connection.RouteInfo
 
 type AbilityContext = _AbilityContext
 
+能力的上下文，允许访问该能力专属的资源。
+
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
 

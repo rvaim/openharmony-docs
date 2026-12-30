@@ -415,13 +415,6 @@ postConcat(matrix: Matrix): void
 ```ts
 import { drawing } from '@kit.ArkGraphics2D';
 
-let matrix = new drawing.Matrix();
-if (matrix.isIdentity()) {
-  console.info("matrix is identity.");
-} else {
-  console.info("matrix is not identity.");
-}
-
 let matrix1 = new drawing.Matrix();
 matrix1.setMatrix([2, 1, 3, 1, 2, 1, 3, 1, 2]);
 let matrix2 = new drawing.Matrix();
@@ -613,9 +606,9 @@ postRotate(degree: number, px: number, py: number): void
 import { drawing } from '@kit.ArkGraphics2D';
 
 let matrix = new drawing.Matrix();
-let degree: number = 2;
-let px: number = 3;
-let py: number = 4;
+let degree: number = 90;
+let px: number = 100;
+let py: number = 100;
 matrix.postRotate(degree, px, py);
 console.info("matrix= "+matrix.getAll().toString());
 ```
@@ -724,9 +717,9 @@ preRotate(degree: number, px: number, py: number): void
 import { drawing } from '@kit.ArkGraphics2D';
 
 let matrix = new drawing.Matrix();
-let degree: number = 2;
-let px: number = 3;
-let py: number = 4;
+let degree: number = 90;
+let px: number = 100;
+let py: number = 100;
 matrix.preRotate(degree, px, py);
 console.info("matrix= "+matrix.getAll().toString());
 ```

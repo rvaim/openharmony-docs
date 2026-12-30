@@ -144,7 +144,7 @@ struct Child {
 
 - 应用冷启动的初始化流程为：Parent aboutToAppear --&gt; Parent build --&gt; Parent onDidBuild --&gt; Child aboutToAppear --&gt; Child build --&gt; Child onDidBuild。此处体现了自定义组件懒展开特性，即Parent执行完onDidBuild之后才会执行Child组件的aboutToAppear。日志输出信息如下：
 
-```ts
+```txt
 Parent aboutToAppear
 Parent onDidBuild
 Child aboutToAppear
@@ -155,7 +155,7 @@ Child onDidBuild
 
 - 如果直接退出应用，则会触发以下生命周期：Parent aboutToDisappear --&gt; Child aboutToDisappear，此处体现了自定义组件删除顺序也是从父到子。日志输出信息如下：
 
-```ts
+```txt
 Parent aboutToDisappear
 Child aboutToDisappear
 ```
@@ -164,7 +164,7 @@ Child aboutToDisappear
 
 - 如果showChild的默认值为false，则应用冷启动的初始化流程为：Parent aboutToAppear --&gt; Parent build --&gt; Parent onDidBuild。日志输出信息如下：
 
-```ts
+```txt
 Parent aboutToAppear
 Parent onDidBuild
 ```
@@ -172,7 +172,7 @@ Parent onDidBuild
 
 - 如果showChild的默认值为false，此时点击Button按钮，更改showChild为true，添加Child组件，添加流程为：Child aboutToAppear --&gt; Child build --&gt; Child onDidBuild。日志输出信息如下：
 
-```ts
+```txt
 Child aboutToAppear
 Child onDidBuild
 ```

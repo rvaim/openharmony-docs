@@ -16,7 +16,7 @@
 
 ### QoS
 
-QoS (Quality-of-Service)
+Quality of Service (QoS)
 
 ### QoS等级定义
 目前，OpenHarmony系统一共划分了如下6个QoS等级，从上到下与用户交互的关联程度依次递增，适用于多种不同的应用场景及负载特征情况。

@@ -12,7 +12,7 @@ status: active
  <!--Owner: @xxngwang-->
  <!--Designer: @jay-liusong-->
  <!--Tester: @Filger-->
- <!--Adviser: @w_Machine_cc-->
+ <!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=acba465a1edfe3b3f89cbbf89da00c5c23b49038 translatedAt=2026-12-11T06:54:04.711Z nl=1 -->
 
 Starting from API version 23, [OHAudioSuite](../../reference/apis-audio-kit/capi-ohaudiosuite.md) provides a spatial rendering effect node [EFFECT_NODE_TYPE_SPACE_RENDER](../../reference/apis-audio-kit/capi-native-audio-suite-base-h.md#oh_audionode_type), which is used to implement 3D spatial audio rendering capabilities. The node offers three [working modes](audio-suite-space-render.md#working-modes): fixed placement, rotation, and extension. It can position, rotate, and extend audio sources in three-dimensional space, helping you efficiently create immersive spatial audio experiences.

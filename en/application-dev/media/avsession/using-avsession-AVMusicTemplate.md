@@ -12,7 +12,7 @@ status: active
 <!--Owner: @gcw_gyH0B0hP-->
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chen-gong1-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=3d10137c19a53e577884faede78d97347735e776 translatedAt=2026-12-07T08:21:25.090Z nl=1 -->
 
 Starting from API version 23, media applications can integrate with the Media Controller through the audio template capability. This capability provides a unified user interface and playback control experience for audio and video content, reducing application-side development effort. This section describes the audio template APIs and the basic development workflow, including integrating with the Media Controller, reporting media information (such as the title, author, and playback state), and responding to playback control commands (such as play, pause, search, and favorite) issued by the Media Controller.
@@ -333,4 +333,3 @@ The basic steps for a media application to access the audio template are as foll
 ## Related Topics
 
 - [About This Kit](avsession-overview.md)
-- [Samples for AVSession Kit Guides](avsession-kit-samples.md)

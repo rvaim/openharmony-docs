@@ -4,7 +4,7 @@
 <!--Owner: @yixiaoff-->
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 合一动态照片是指将图片和视频封装在同一个文件中的动态照片，文件由图片数据和视频数据依次拼接而成，视频数据位于图片数据之后。相比图片和视频分别保存的双文件形式，合一动态照片更便于传输、备份和分享。
 

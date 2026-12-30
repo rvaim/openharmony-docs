@@ -178,6 +178,8 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 
 **授权方式**：系统授权（system_grant）
 
+**支持设备：** PC/2in1 | Tablet
+
 **起始版本**：10
 
 ## ohos.permission.ACCESS_DDK_HID
@@ -189,6 +191,8 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 **权限级别**：system_basic
 
 **授权方式**：系统授权（system_grant）
+
+**支持设备：** PC/2in1 | Tablet
 
 **起始版本**：11
 
@@ -255,6 +259,8 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 
 **授权方式**：系统授权（system_grant）
 
+**支持设备**：Phone | PC/2in1 | Tablet
+
 **起始版本**：7
 
 **变更信息**：API 7-11，权限等级为system_core；从API 12开始，权限等级变更为system_basic，向普通应用开放。
@@ -298,6 +304,8 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 **权限级别**：system_basic
 
 **授权方式**：系统授权（system_grant）
+
+**支持设备：** PC/2in1
 
 **起始版本**：13
 
@@ -412,6 +420,8 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 **权限级别**：system_basic
 
 **授权方式**：系统授权（system_grant）
+
+**支持设备**：PC/2in1
 
 **起始版本**：15
 
@@ -620,6 +630,8 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 
 **携带额外数据**：是，配置方法请见[Driver Development Kit开发指导](../../device/driver/externaldevice-guidelines.md#应用签名)。
 
+**支持设备**：PC/2in1 | Tablet
+
 **起始版本**：18
 
 ## ohos.permission.ACCESS_DDK_SCSI_PERIPHERAL
@@ -638,6 +650,8 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 **权限级别**：system_basic
 
 **授权方式**：系统授权（system_grant）
+
+**支持设备**：PC/2in1 | Tablet
 
 **起始版本**：18
 
@@ -658,7 +672,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 **授权方式**：系统授权（system_grant）
 
-**支持设备：** PC/2in1 | Tablet
+**支持设备**：PC/2in1 | Tablet
 
 **起始版本**：18
 
@@ -1847,20 +1861,6 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 **权限级别**：system_basic
 
 **授权方式**：手动设置授权（manual_settings）
-
-**支持设备**：PC/2in1
-
-**起始版本**：26.1.0
-
-## ohos.permission.OPERATE_TEXT_ACROSS_APPLICATION
-
-允许应用操作其他应用中已获焦输入框的文本。
-
-<!--RP124--><!--RP124End-->
-
-**权限级别**：system_basic
-
-**授权方式**：manual_settings
 
 **支持设备**：PC/2in1
 

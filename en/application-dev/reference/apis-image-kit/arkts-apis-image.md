@@ -5,7 +5,7 @@
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=786be29b65996bd8b478b081e6eb4fadc7989c4d translatedAt=2026-08-03T03:57:18.376Z pushedAt=2026-08-04T03:45:03.187Z -->
 
 The module provides capabilities for image decoding, encoding, editing, metadata processing, and image receiving.

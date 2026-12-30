@@ -252,9 +252,11 @@
 
 ### 通过setSupportedWindowModes()接口配置
 
-- 通过调用WindowStage.[setSupportedWindowModes()](../reference/apis-arkui/arkts-apis-window-WindowStage.md#setsupportedwindowmodes15)传入supportedWindowModes或调用WindowStage.[setSupportedWindowModes()](../reference/apis-arkui/arkts-apis-window-WindowStage.md#setsupportedwindowmodes20)接口传入supportedWindowModes和grayOutMaximizeButton，可以在运行时动态修改当前主窗口支持的窗口模式。
+- 从API版本15开始，支持调用WindowStage.[setSupportedWindowModes()](../reference/apis-arkui/arkts-apis-window-WindowStage.md#setsupportedwindowmodes15)接口传入supportedWindowModes，在运行时动态修改当前主窗口支持的窗口模式。
 
-- 通过调用Window.[setSupportedWindowModes()](../reference/apis-arkui/arkts-apis-window-Window.md#setsupportedwindowmodes)传入supportedWindowModes，可以在运行时动态修改当前主、子窗口支持的窗口模式。
+- 从API版本20开始，支持调用WindowStage.[setSupportedWindowModes()](../reference/apis-arkui/arkts-apis-window-WindowStage.md#setsupportedwindowmodes20)接口传入supportedWindowModes和grayOutMaximizeButton，在运行时动态修改当前主窗口支持的窗口模式。
+
+- 从API版本26.0.0开始，支持调用Window.[setSupportedWindowModes()](../reference/apis-arkui/arkts-apis-window-Window.md#setsupportedwindowmodes)传入supportedWindowModes，在运行时动态修改当前主、子窗口支持的窗口模式。
 
 支持配置的窗口模式如下所示：
 

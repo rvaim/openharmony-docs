@@ -13,7 +13,7 @@ status: active
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=9a3a331df529e2ab197a262d8414f00e14451b79 translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 You can use `Image_NativeModule` to decode HDR images, obtain the dynamic range information of the decoding result, and process HDR images, SDR images, and `Picture` objects with `GainMap` auxiliary images based on service requirements.

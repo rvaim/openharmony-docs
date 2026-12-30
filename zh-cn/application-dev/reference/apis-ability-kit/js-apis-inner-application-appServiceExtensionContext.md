@@ -79,7 +79,7 @@ startAbility(want: Want, options?: StartOptions): Promise&lt;void&gt;
 | 16000011 | The context does not exist. |
 | 16000012 | The application is controlled. |
 | 16000013 | The application is controlled by EDM. |
-| 16000019 | No matching ability is found. |
+| 16000019 | No matching ability is found. Check whether the target application is installed and whether the Want parameters or App Linking domain/path match the target ability's skills. |
 | 16000050 | Internal error. |
 | 16000055 | Installation-free timed out. |
 | 16000071 | App clone is not supported. |

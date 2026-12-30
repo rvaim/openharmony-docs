@@ -211,12 +211,12 @@ struct AddLog {
 在上面的示例中：
 
 1. 类LogTrack中的属性均被\@Track装饰器装饰，点击按钮"change logTrack.str1"，此时Text1刷新，Text2不刷新，只有一条日志输出，避免了冗余刷新。
-    ```ts
+    ```txt
     Text 1 is rendered
     ```
 
 2. 类LogNotTrack中的属性均未被\@Track装饰器装饰，点击按钮"change logNotTrack.str1"，此时Text3、Text4均会刷新，有两条日志输出，存在冗余刷新。
-    ```ts
+    ```txt
     Text 3 is rendered
     Text 4 is rendered
     ```

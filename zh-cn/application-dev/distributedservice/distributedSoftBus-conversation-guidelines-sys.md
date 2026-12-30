@@ -107,7 +107,7 @@
      for (let i = 0; i < bufferView.length; i++) {
        messageStr += String.fromCharCode(bufferView[i]);
      }
-   }
+   };
    ```
 
 4. 注册会话监听器，接收来自可信设备的数据。
@@ -191,7 +191,7 @@
 3. 获取可信设备列表，选择目标设备。
 
    ```ts
-   // 获取受信任设备
+   // 获取可信设备
    getTrustedDevices(): void {
      try {
        let devices = conversation.getTrustedDevices() as conversation.DeviceNodeInfo[];

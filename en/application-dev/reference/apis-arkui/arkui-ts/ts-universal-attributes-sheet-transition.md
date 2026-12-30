@@ -1270,7 +1270,7 @@ struct SheetMaterialExample {
 }
 ```
 
-<!--Del--> <!--DelEnd-->
+![zh-cn_sheet](figures/sheet14-scroll.gif)
 
 ### Example 13: Adapting the Sheet to Handedness
 

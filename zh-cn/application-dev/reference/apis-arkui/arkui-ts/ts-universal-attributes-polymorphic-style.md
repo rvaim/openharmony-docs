@@ -12,9 +12,9 @@
 >
 > - 从API version 8开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 >
-> - 从API version 11开始支持另一种写法[attributeModifier](./ts-universal-attributes-attribute-modifier.md#attributemodifier)，可根据开发者需要动态设置属性。
+> - 从API version 11开始支持另一种写法[attributeModifier()](./ts-universal-attributes-attribute-modifier.md#attributemodifier)，可根据开发者需要动态设置属性。
 >
-> - 多态样式仅支持[通用属性](ts-component-general-attributes.md)。如果多态样式不生效，则该属性可能为组件的私有属性，例如：fontColor、[TextInput](./ts-basic-components-textinput.md)组件的[backgroundColor](./ts-universal-attributes-background.md#backgroundcolor18)等。此时，可以通过attributeModifier动态设置组件属性来解决此问题。
+> - 多态样式仅支持[通用属性](ts-component-general-attributes.md)。如果多态样式不生效，则该属性可能为组件的私有属性，例如：fontColor、[TextInput](./ts-basic-components-textinput.md)组件的[backgroundColor()](./ts-universal-attributes-background.md#backgroundcolor18)等。此时，可以通过attributeModifier动态设置组件属性来解决此问题。
 >
 > - 当前多态样式实现依赖于组件自定义节点的刷新机制。因Builder不具备独立的自定义父节点，无法直接触发刷新，致使多态样式无法直接在Builder中生效。解决方法是将多态样式封装至自定义组件内部，再将此组件置于@Builder中，以此来间接实现多态样式。示例代码可参考[示例3（设置Builder多态样式）](#示例3设置builder多态样式)。
 >
@@ -30,7 +30,7 @@ stateStyles(value: StateStyles): T
 
 > **说明：**
 >
-> 该接口不支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 该接口不支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **卡片能力：** 从API version 9开始，该接口支持在ArkTS卡片中使用。
 
@@ -88,9 +88,9 @@ stateStyles(value: StateStyles): T
 
 ### 示例1（设置Text多态样式）
 
-该示例展示了[stateStyles](#statestyles)设置状态为hovered、pressed和disabled时Text组件的样式变化。
+该示例展示了[stateStyles()](#statestyles)设置状态为hovered、pressed和disabled时Text组件的样式变化。
 
-从API版本26.0.0开始，[stateStyles](#statestyles)新增hovered属性。
+从API版本26.0.0开始，[stateStyles()](#statestyles)新增hovered属性。
 
 ```ts
 // xxx.ets

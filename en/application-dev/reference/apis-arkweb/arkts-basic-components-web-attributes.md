@@ -1232,7 +1232,7 @@ When this attribute is not explicitly called, the default serif font family of t
 
 | Name   | Type  | Mandatory  | Description                    |
 | ------ | ------ | ---- | ------------------------ |
-| family | string | Yes   | Serif font family to set.<br>When **null** or **undefined** is passed in, the sans-serif font family is **serif**.|
+| family | string | Yes   | Serif font family to set.<br>When **null** or **undefined** is passed in, the serif font family is **serif**.|
 
 **Example**
 
@@ -1271,7 +1271,7 @@ When this attribute is not explicitly called, the default standard font family o
 
 | Name   | Type  | Mandatory  | Description                  |
 | ------ | ------ | ---- | ---------------------- |
-| family | string | Yes   | Standard font family to set.<br>When **null** or **undefined** is passed in, the sans-serif font family is **sans-serif**.|
+| family | string | Yes   | Standard font family to set.<br>When **null** or **undefined** is passed in, the standard font family is **sans-serif**.|
 
 **Example**
 

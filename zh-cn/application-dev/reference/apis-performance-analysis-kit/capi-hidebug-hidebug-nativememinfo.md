@@ -31,8 +31,8 @@ typedef struct HiDebug_NativeMemInfo {...} HiDebug_NativeMemInfo
 | uint32_t vss | 虚拟内存大小，以KB为单位。 |
 | uint32_t rss | 常驻集大小，以KB为单位。 |
 | uint32_t sharedDirty | 共享脏内存的大小，以KB为单位。 |
-| uint32_t privateDirty | 专用脏内存的大小，以KB为单位。 |
+| uint32_t privateDirty | 私有脏内存的大小，以KB为单位。 |
 | uint32_t sharedClean | 共享干净内存的大小，以KB为单位。 |
-| uint32_t privateClean | 专用干净内存的大小，以KB为单位。 |
+| uint32_t privateClean | 私有干净内存的大小，以KB为单位。 |
 
 

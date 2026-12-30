@@ -5,7 +5,7 @@
 <!--Designer: @w00373942-->
 <!--Tester: @dong-dongzhen-->
 <!--Adviser: @hu-zhiqiang1-->
-<!-- md-trans-meta sourceCommit=7a90ca54c554d40c3a0e04bd451a1fa4f12897ef translatedAt=2026-10-14T04:59:05.149Z pushedAt=2026-10-22T04:35:24.857Z nl=2 -->
+<!-- md-trans-meta sourceCommit=f319a1f5f4fb3dc589c0619d1ee8f7eaf4bd8837 translatedAt=2026-12-25T03:31:55.344Z pushedAt=2026-12-25T06:16:03.566Z nl=1 -->
 
 ```c
 typedef struct UsbDdkInterface {...} UsbDdkInterface

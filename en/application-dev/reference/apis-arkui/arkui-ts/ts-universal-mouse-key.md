@@ -323,4 +323,4 @@ struct GetCurrentLocalPositionExample {
 
 When the mouse triggers the event:
 
-<!--Del--> <!--DelEnd-->
+![mouse](figures/localPosition1.gif)

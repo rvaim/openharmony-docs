@@ -41,7 +41,7 @@ status: active
 | OH_JSVM_GetNamedProperty   | 用给定的属性的名称，检索目标对象的属性，此方法等效于调用OH_JSVM_GetProperty()， 其中，通过utf8name传入的字符串用于创建JSVM_Value。|
 | OH_JSVM_HasNamedProperty   | 用给定的属性的名称，查询目标对象是否有此属性，此方法等效于使用从作为utf8name传入的字符串创建的JSVM_Value调用OH_JSVM_HasProperty()。|
 | OH_JSVM_DefineProperties   | 批量地向给定对象中定义属性。 |
-| OH_JSVM_GetAllPropertyNames | 获取给定对象的所有可用属性名称，结果变量将存储一个包含所有可枚举属性名称的JavaScript数组。 |
+| OH_JSVM_GetAllPropertyNames | 获取给定对象的所有可用属性名称，结果变量将存储一个包含这些属性名称的JavaScript数组。 |
 
 ## 使用示例
 
@@ -92,7 +92,7 @@ const char *SRC_CALL_NATIVE = R"JS(
 ```
 
 预期输出结果：
-```ts
+```txt
 JSVM OH_JSVM_GetPropertyNames success
 ```
 
@@ -148,7 +148,7 @@ const char *SRC_CALL_NATIVE = R"JS(
 ```
 
 预期输出结果：
-```ts
+```txt
 JSVM OH_JSVM_SetProperty success
 ```
 
@@ -197,7 +197,7 @@ const char *SRC_CALL_NATIVE = R"JS(
 ```
 
 预期输出结果：
-```ts
+```txt
 JSVM OH_JSVM_GetProperty success
 ```
 
@@ -250,7 +250,7 @@ const char *SRC_CALL_NATIVE = R"JS(
 ```
 
 预期输出结果：
-```ts
+```txt
 // hasProperty(obj, "data")输出
 JSVM OH_JSVM_HasProperty success:1
 // hasProperty(obj, 0)输出
@@ -313,7 +313,7 @@ const char *SRC_CALL_NATIVE = R"JS(
 ```
 
 预期输出结果：
-```ts
+```txt
 JSVM OH_JSVM_DeleteProperty success:1
 ```
 
@@ -380,7 +380,7 @@ const char *SRC_CALL_NATIVE = R"JS(
 ```
 
 预期输出结果：
-```ts
+```txt
 // hasOwnProperty(obj, "message")输出
 JSVM OH_JSVM_HasOwnProperty success:1
 // hasOwnProperty(obj, "__defineGetter__")输出
@@ -444,7 +444,7 @@ const char *SRC_CALL_NATIVE = R"JS(
 ```
 
 预期输出结果：
-```ts
+```txt
 JSVM OH_JSVM_SetNamedProperty success
 ```
 
@@ -498,7 +498,7 @@ const char *SRC_CALL_NATIVE = R"JS(
 ```
 
 预期输出结果：
-```ts
+```txt
 JSVM OH_JSVM_GetNamedProperty success
 ```
 
@@ -555,7 +555,7 @@ const char *SRC_CALL_NATIVE = R"JS(
 ```
 
 预期输出结果：
-```ts
+```txt
 JSVM OH_JSVM_HasNamedProperty success:1
 ```
 
@@ -695,7 +695,7 @@ const char *SRC_CALL_NATIVE = R"JS(
 ```
 
 预期输出结果：
-```ts
+```txt
 JSVM DefineMethodPropertiesExample success:26
 JSVM defineStringPropertiesExample success:Hello!
 JSVM getterCallback success:Hello
@@ -703,7 +703,7 @@ JSVM getterCallback success:Hello
 
 ### OH_JSVM_GetAllPropertyNames()
 
-获取给定对象的所有可枚举属性名称，结果变量将存储一个包含这些属性名称的JavaScript数组。
+获取给定对象的所有可用属性名称，结果变量将存储一个包含这些属性名称的JavaScript数组。
 
 cpp部分代码：
 
@@ -713,7 +713,7 @@ cpp部分代码：
 // OH_JSVM_GetAllPropertyNames的样例方法
 static JSVM_Value GetAllPropertyNames(JSVM_Env env, JSVM_CallbackInfo info)
 {
-    // // 获取js侧传入的一个参数
+    // 获取js侧传入的一个参数
     size_t argc = 1;
     JSVM_Value args[1];
     OH_JSVM_GetCbInfo(env, info, &argc, args, nullptr, nullptr);
@@ -749,6 +749,6 @@ const char *SRC_CALL_NATIVE = R"JS(
 ```
 
 预期输出结果：
-```ts
+```txt
 JSVM OH_JSVM_GetAllPropertyNames success
 ```

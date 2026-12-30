@@ -1,3 +1,11 @@
+---
+kits: ["Network Kit / 网络服务"]
+description: "介绍如何使用MDNS能力管理局域网内的本地服务，涵盖服务的添加与移除、指定类型服务的发现与解析。"
+keywords: [MDNS, 多播DNS, 本地服务, 服务发现, 服务解析, DiscoveryService, 局域网]
+doctype: guide
+status: active
+---
+
 # 使用MDNS访问局域网服务
 <!--Kit: Network Kit-->
 <!--Subsystem: Communication-->

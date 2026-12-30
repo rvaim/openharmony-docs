@@ -552,9 +552,9 @@ const valueBucket3: relationalStore.ValuesBucket = {
 if (store != undefined) {
   try {
     let rowId: number = (store as relationalStore.RdbStore).insertSync("EMPLOYEE", valueBucket1, relationalStore.ConflictResolution.ON_CONFLICT_REPLACE);
-    console.info(`Insert is successful, rowId = ${rowId}`);
+    console.info(`insertSync is successful, rowId = ${rowId}`);
   } catch (err) {
-    console.error(`Insert is failed, code is ${err.code},message is ${err.message}`);
+    console.error(`insertSync is failed, code is ${err.code},message is ${err.message}`);
   }
 }
 ```
@@ -632,9 +632,9 @@ const sendableValuesBucket = sendableRelationalStore.toSendableValuesBucket(valu
 if (store != undefined) {
   try {
     let rowId: number = (store as relationalStore.RdbStore).insertSync("EMPLOYEE", sendableValuesBucket, relationalStore.ConflictResolution.ON_CONFLICT_REPLACE);
-    console.info(`Insert is successful, rowId = ${rowId}`);
+    console.info(`insertSync is successful, rowId = ${rowId}`);
   } catch (err) {
-    console.error(`Insert is failed, code is ${err.code},message is ${err.message}`);
+    console.error(`insertSync is failed, code is ${err.code},message is ${err.message}`);
   }
 }
 ```
@@ -731,7 +731,7 @@ const valueBucket3: relationalStore.ValuesBucket = {
   'CODES': value12
 };
 
-let valueBuckets = new Array(valueBucket1, valueBucket2, valueBucket3);
+let valueBuckets = new Array<relationalStore.ValuesBucket>(valueBucket1, valueBucket2, valueBucket3);
 if (store != undefined) {
   (store as relationalStore.RdbStore).batchInsert("EMPLOYEE", valueBuckets, (err, insertNum) => {
     if (err || insertNum == -1) {
@@ -844,7 +844,7 @@ const valueBucket3: relationalStore.ValuesBucket = {
   'CODES': value12
 };
 
-let valueBuckets = new Array(valueBucket1, valueBucket2, valueBucket3);
+let valueBuckets = new Array<relationalStore.ValuesBucket>(valueBucket1, valueBucket2, valueBucket3);
 if (store != undefined) {
   (store as relationalStore.RdbStore).batchInsert("EMPLOYEE", valueBuckets).then((insertNum: number) => {
     if (insertNum == -1) {
@@ -970,7 +970,7 @@ const valueBucket3: relationalStore.ValuesBucket = {
   'CODES': value12
 };
 
-let valueBuckets = new Array(valueBucket1, valueBucket2, valueBucket3);
+let valueBuckets = new Array<relationalStore.ValuesBucket>(valueBucket1, valueBucket2, valueBucket3);
 if (store != undefined) {
   try {
     let insertNum: number = (store as relationalStore.RdbStore).batchInsertSync("EMPLOYEE", valueBuckets);
@@ -978,9 +978,9 @@ if (store != undefined) {
       console.error(`batchInsertSync is failed`);
       return;
     }
-    console.info(`batchInsert is successful, the number of values that were inserted = ${insertNum}`);
+    console.info(`batchInsertSync is successful, the number of values that were inserted = ${insertNum}`);
   } catch (err) {
-    console.error(`batchInsert is failed, code is ${err.code},message is ${err.message}`);
+    console.error(`batchInsertSync is failed, code is ${err.code},message is ${err.message}`);
   }
 }
 ```
@@ -1085,12 +1085,12 @@ const valueBucket3: relationalStore.ValuesBucket = {
   'CODES': value12
 };
 
-let valueBuckets = new Array(valueBucket1, valueBucket2, valueBucket3);
+let valueBuckets = new Array<relationalStore.ValuesBucket>(valueBucket1, valueBucket2, valueBucket3);
 if (store != undefined) {
   (store as relationalStore.RdbStore).batchInsertWithConflictResolution("EMPLOYEE", valueBuckets, relationalStore.ConflictResolution.ON_CONFLICT_REPLACE).then((insertNum: number) => {
-    console.info(`batchInsert is successful, insertNum = ${insertNum}`);
+    console.info(`batchInsertWithConflictResolution is successful, insertNum = ${insertNum}`);
   }).catch((err: BusinessError) => {
-    console.error(`batchInsert is failed, code is ${err.code},message is ${err.message}`);
+    console.error(`batchInsertWithConflictResolution is failed, code is ${err.code},message is ${err.message}`);
   });
 }
 ```
@@ -1193,13 +1193,13 @@ const valueBucket3: relationalStore.ValuesBucket = {
   'CODES': value12
 };
 
-let valueBuckets = new Array(valueBucket1, valueBucket2, valueBucket3);
+let valueBuckets = new Array<relationalStore.ValuesBucket>(valueBucket1, valueBucket2, valueBucket3);
 if (store != undefined) {
   try {
     let insertNum: number = (store as relationalStore.RdbStore).batchInsertWithConflictResolutionSync("EMPLOYEE", valueBuckets, relationalStore.ConflictResolution.ON_CONFLICT_REPLACE);
-    console.info(`batchInsert is successful, the number of values that were inserted = ${insertNum}`);
+    console.info(`batchInsertWithConflictResolutionSync is successful, the number of values that were inserted = ${insertNum}`);
   } catch (err) {
-    console.error(`batchInsert is failed, code is ${err.code},message is ${err.message}`);
+    console.error(`batchInsertWithConflictResolutionSync is failed, code is ${err.code},message is ${err.message}`);
   }
 }
 ```
@@ -1272,7 +1272,7 @@ async function batchInsertWithReturningExample(rdbStore: relationalStore.RdbStor
   const valueBucket1: relationalStore.ValuesBucket = { 'NAME': 'zhangsan', 'AGE': 18 };
   const valueBucket2: relationalStore.ValuesBucket = { 'NAME': 'lisi', 'AGE': 20 };
   const config: relationalStore.ReturningConfig = { columns: ['NAME', 'AGE'] };
-  const valueBuckets = new Array(valueBucket1, valueBucket2);
+  const valueBuckets = new Array<relationalStore.ValuesBucket>(valueBucket1, valueBucket2);
   try {
     let results = await rdbStore.batchInsertWithReturning("EMPLOYEE", valueBuckets, config);
     console.info(`batchInsertWithReturningExample is successful, changed is ${results.changed}`);
@@ -1355,7 +1355,7 @@ function batchInsertWithReturningSyncExample(rdbStore: relationalStore.RdbStore)
   const valueBucket1: relationalStore.ValuesBucket = { 'NAME': 'zhangsan', 'AGE': 18 };
   const valueBucket2: relationalStore.ValuesBucket = { 'NAME': 'lisi', 'AGE': 20 };
   const config: relationalStore.ReturningConfig = { columns: ['NAME', 'AGE'] };
-  const valueBuckets = new Array(valueBucket1, valueBucket2);
+  const valueBuckets = new Array<relationalStore.ValuesBucket>(valueBucket1, valueBucket2);
   try {
     let results = rdbStore.batchInsertWithReturningSync("EMPLOYEE", valueBuckets, config);
     console.info(`batchInsertWithReturningSyncExample is successful, changed is ${results.changed}`);
@@ -7125,17 +7125,13 @@ export default class EntryAbility extends UIAbility {
       store = rdbStore;
       console.info('Get RdbStore successfully.');
 
-      let cryptoParam1: relationalStore.CryptoParam = {
-        encryptionKey: new Uint8Array()
-      };
-
       if (store != undefined) {
         try {
-          await (store as relationalStore.RdbStore).rekey(cryptoParam1);
+          await (store as relationalStore.RdbStore).rekey();
           console.info('rekey successful');
         } catch (err) {
           let e = err as BusinessError;
-          console.error(`rekey failed, code is ${err.code}, message is ${err.message}`);
+          console.error(`rekey failed, code is ${e.code}, message is ${e.message}`);
         }
       }
     }).catch((err: Error) => {
@@ -7188,7 +7184,7 @@ export default class EntryAbility extends UIAbility {
           console.info('rekey successful');
         } catch (err) {
           let e = err as BusinessError;
-          console.error(`rekey failed, code is ${err.code}, message is ${err.message}`);
+          console.error(`rekey failed, code is ${e.code}, message is ${e.message}`);
         }
       }
     }).catch((err: Error) => {
@@ -7232,7 +7228,7 @@ export default class EntryAbility extends UIAbility {
           console.info('rekey successful');
         } catch (err) {
           let e = err as BusinessError;
-          console.error(`rekey failed, code is ${err.code}, message is ${err.message}`);
+          console.error(`rekey failed, code is ${e.code}, message is ${e.message}`);
         }
       }
     }).catch((err: Error) => {

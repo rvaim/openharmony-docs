@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=89e8688a6a8f9a4e9fe706e1070a26c408ef6a38 translatedAt=2026-12-03T11:02:41.054Z pushedAt=2026-12-04T04:45:44.106Z nl=1 -->
 
 **ControlCenter** inherits from [ControlCenterQuery](arkts-apis-camera-ControlCenterQuery.md).

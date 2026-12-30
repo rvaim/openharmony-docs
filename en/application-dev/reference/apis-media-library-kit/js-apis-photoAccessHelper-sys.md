@@ -4,7 +4,7 @@
 <!--Owner: @yixiaoff-->
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=b4b77c30665f0fc58b14ac18995c2037e1a45dbe translatedAt=2026-11-03T07:54:50.538Z pushedAt=2026-11-04T03:11:20.002Z nl=1 -->
 
 The module provides APIs for album management, including creating an album and accessing and modifying media data in an album.

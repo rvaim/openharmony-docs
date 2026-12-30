@@ -118,6 +118,7 @@ AddFormMenuItem(want: Want, componentId: string, options?: AddFormOptions): void
 import { AddFormMenuItem } from '@kit.ArkUI';
 import { formBindingData } from '@kit.FormKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 const tag = 'AddFormMenuItem';
 
@@ -144,12 +145,12 @@ struct Index {
         {
           formBindingData: formBindingData.createFormBindingData({}),
           // formBindingData: formBindingData.createFormBindingData({ data: 'share' }),
-          callback: (error, formId) => {
+          callback: (error: BusinessError, formId: string) => {
             hilog.info(0x3900, tag, `callback info：formId = ${formId}`);
-            if (error?.code === 0) {
+            if (error.code === 0) {
               hilog.info(0x3900, tag, "添加至桌面成功")
             } else {
-              hilog.error(0x3900, tag, `添加至桌面失败，请尝试其它添加方式, error code: ${error?.code}, error message: ${error?.message}`)
+              hilog.error(0x3900, tag, `添加至桌面失败，请尝试其它添加方式, error code: ${error.code}, error message: ${error.message}`)
             }
           },
           style: {

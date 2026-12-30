@@ -84,7 +84,7 @@ AtomicServiceNavigation({
 | isBlurEnabled | boolean | 否 | 是 | 标题栏是否模糊。true表示标题栏模糊，false表示标题栏不模糊。默认值：true。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。 |
 | barStyle | [BarStyle](ts-basic-components-navigation.md#barstyle12枚举说明)  | 否 | 是 | 设置标题栏样式。默认值为BarStyle.STANDARD。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。 |
 | titleBarType<sup>18+</sup> | [TitleBarType](#titlebartype18) | 否 | 是 | 设置标题栏类型。默认值为TitleBarType.ROUND_ICON。<br>当titleBarType字段设置为TitleBarType.ROUND_ICON或者TitleBarType.SQUARED_ICON，且设置了titleIcon时，title标题内容将不会显示。<br>**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。 |
-| titleIcon<sup>18+</sup> | [Resource](ts-types.md#resource) \| [SymbolGlyphModifier](ts-universal-attributes-attribute-modifier.md#自定义modifier) | 否 | 是 | 设置标题栏的图标。默认值为$r('sys.media.ohos_id_color_titlebar_icon')。<br>当titleBarType字段设置为TitleBarType.ROUND_ICON或者TitleBarType.SQUARED_ICON时，设置此参数会导致title标题内容不显示。<br>**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。 |
+| titleIcon<sup>18+</sup> | [Resource](ts-types.md#resource) \| [SymbolGlyphModifier](../../../ui/arkts-user-defined-extension-attributeModifier.md#自定义modifier) | 否 | 是 | 设置标题栏的图标。默认值为$r('sys.media.ohos_id_color_titlebar_icon')。<br>当titleBarType字段设置为TitleBarType.ROUND_ICON或者TitleBarType.SQUARED_ICON时，设置此参数会导致title标题内容不显示。<br>**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。 |
 
 ## GradientBackground<sup>18+</sup>
 品牌渐变色选项。
@@ -182,7 +182,7 @@ type NavDestinationBuilder = (name: string, param?: Object) => void
 | --------------- | ------ | ---- | -- |----|
 | sideBarBackground | [ResourceColor](ts-types.md#resourcecolor) | 否 | 是 | 设置侧边栏的背景颜色。默认值为$r('sys.color.ohos_id_color_sub_background')。 |
 | onChange | Callback\<boolean\> | 否 | 是 | 侧边栏显示隐藏回调。true表示显示，false表示隐藏。默认值为空，即无事件。 |
-| sideBarIcon | [Resource](ts-types.md#resource) \| [SymbolGlyphModifier](ts-universal-attributes-attribute-modifier.md#自定义modifier) | 否 | 是 | 侧边栏的展开图标。默认值为$r('sys.symbol.open_sidebar')。 |
+| sideBarIcon | [Resource](ts-types.md#resource) \| [SymbolGlyphModifier](../../../ui/arkts-user-defined-extension-attributeModifier.md#自定义modifier) | 否 | 是 | 侧边栏的展开图标。默认值为$r('sys.symbol.open_sidebar')。 |
 
 ## 示例
 

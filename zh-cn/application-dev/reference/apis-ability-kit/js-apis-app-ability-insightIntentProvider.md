@@ -211,7 +211,7 @@ class PlayVideoResultDef {
 export default class PlayVideo extends InsightIntentEntryExecutor<PlayVideoResultDef> {
 
   onExecute(): Promise<insightIntent.IntentResult<PlayVideoResultDef>> {
-    console.info('testTag', 'PlayVideo onExecute success')
+    console.info('testTag: PlayVideo onExecute success');
     let result: insightIntent.IntentResult<PlayVideoResultDef> = {
       code: 0,
       result: {
@@ -240,7 +240,7 @@ export default class PlayVideo extends InsightIntentEntryExecutor<PlayVideoResul
       let storage: LocalStorage = new LocalStorage(localStorageData);
       // 通过pageLoader加载页面
       this.windowStage?.loadContent('pages/Index', storage);
-      console.info('testTag', 'Succeeded in loading the content1')
+      console.info('testTag: Succeeded in loading the content1');
     } catch (err) {
       let code = (err as BusinessError).code;
       let msg = (err as BusinessError).message;

@@ -4,8 +4,8 @@
 <!--Owner: @zgene94-->
 <!--Designer: @w00373942-->
 <!--Tester: @dong-dongzhen-->
-<!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=f1b33dc80a5212c7a5909752208b5b9d49d526a9 translatedAt=2026-12-22T07:45:29.758Z pushedAt=2026-12-22T08:26:27.827Z nl=1 -->
+<!--Adviser: @hu-zhiqiang1-->
+<!-- md-trans-meta sourceCommit=f1b33dc80a5212c7a5909752208b5b9d49d526a9 translatedAt=2026-12-25T06:22:03.302Z pushedAt=2026-12-25T08:58:11.060Z nl=1 -->
 
 ## Overview
 
@@ -74,7 +74,7 @@ Creates a device. This function is applicable to scenarios where virtual HID inp
 
 | Type| Description|
 | -- | -- |
-| int32_t | **deviceID**, indicating the ID of the device that is successfully created. The value must be a non-negative integer.<br>         [HID_DDK_NO_PERM](capi-hid-ddk-types-h.md#hid_ddkerrcode): The permission verification fails. Ensure that you have declared the **ohos.permission.ACCESS_DDK_HID** permission.<br>         [HID_DDK_INVALID_OPERATION](capi-hid-ddk-types-h.md#hid_ddkerrcode): The HID DDK service connection fails. Possible cause: The DDK service is not initialized. Call **OH_Hid_Init** to complete the initialization.<br>         [HID_DDK_INVALID_PARAMETER](capi-hid-ddk-types-h.md#hid_ddkerrcode): The parameter check fails. Possible causes: 1. The input **hidDevice** is a null pointer.<br>         2. The input **hidEventProperties** is a null pointer. 3. The length of **properties** exceeds 7 characters. 4. The length of **hidEventTypes** exceeds 5 characters.<br>         5. The length of **hidKeys** exceeds 100 characters. 6. The length of **hidAbs** exceeds 26 characters. 7. The length of **hidRelBits** exceeds 13 characters.<br>         8. The length of **hidMiscellaneous** exceeds 6 characters.<br>         [HID_DDK_FAILURE](capi-hid-ddk-types-h.md#hid_ddkerrcode): The number of devices reaches the maximum value 200.|
+| int32_t | **deviceID**, indicating the ID of the device that is successfully created. The value must be a non-negative integer.<br>         [HID_DDK_NO_PERM](capi-hid-ddk-types-h.md#hid_ddkerrcode): The permission verification fails. Ensure that you have declared the **ohos.permission.ACCESS_DDK_HID** permission.<br>         [HID_DDK_INVALID_OPERATION](capi-hid-ddk-types-h.md#hid_ddkerrcode): The HID DDK service connection fails. Possible cause: The DDK service is not initialized. Call **OH_Hid_Init** to complete the initialization.<br>         [HID_DDK_INVALID_PARAMETER](capi-hid-ddk-types-h.md#hid_ddkerrcode): The parameter check fails. Possible causes: 1. The input **hidDevice** is a null pointer.<br>         2. The input **hidEventProperties** is a null pointer. 3. The length of **properties** exceeds 7 characters. 4. The length of **hidEventTypes** exceeds 5 characters.<br>         5. The length of **hidKeys** exceeds 100 characters. 6. The length of **hidAbs** exceeds 26 characters. 7. The length of **hidRelBits** exceeds 13 characters.<br>         8. The length of **hidMiscellaneous** exceeds 6 characters.<br>         [HID_DDK_FAILURE](capi-hid-ddk-types-h.md#hid_ddkerrcode): The number of devices reaches the maximum value 200.  Possible causes: 1. The number of virtual devices exceeds the upper limit. 2. The device ID fails to be generated.|
 
 ### OH_Hid_EmitEvent()
 
@@ -103,7 +103,7 @@ Sends an event list to a device. Events are injected into the system through the
 
 | Type| Description|
 | -- | -- |
-| int32_t | [HID_DDK_SUCCESS](capi-hid-ddk-types-h.md#hid_ddkerrcode): The API call is successful.<br>         [HID_DDK_NO_PERM](capi-hid-ddk-types-h.md#hid_ddkerrcode): The permission verification fails. Ensure that you have declared the **ohos.permission.ACCESS_DDK_HID** permission.<br>         [HID_DDK_INVALID_OPERATION](capi-hid-ddk-types-h.md#hid_ddkerrcode): The HID DDK service connection fails or the caller is not the device creator. Ensure that **OH_Hid_Init** is called to complete the initialization and the caller is the device creator.<br>         [HID_DDK_INVALID_PARAMETER](capi-hid-ddk-types-h.md#hid_ddkerrcode): The parameter check fails. Possible causes: 1. The device ID is less than 0. 2. The length of the input parameter **length** exceeds 7 characters. 3. The input parameter **items** is a null pointer. Check the parameter validity.<br>         [HID_DDK_NULL_PTR](capi-hid-ddk-types-h.md#hid_ddkerrcode): The corresponding device does not exist. Ensure that a valid device ID returned by **OH_Hid_CreateDevice** is used and the device is not destroyed.|
+| int32_t | [HID_DDK_SUCCESS](capi-hid-ddk-types-h.md#hid_ddkerrcode): The API call is successful.<br>         [HID_DDK_NO_PERM](capi-hid-ddk-types-h.md#hid_ddkerrcode): The permission verification fails. Ensure that you have declared the **ohos.permission.ACCESS_DDK_HID** permission.<br>         [HID_DDK_INVALID_OPERATION](capi-hid-ddk-types-h.md#hid_ddkerrcode): The HID DDK service connection fails or the caller is not the device creator. Ensure that **OH_Hid_Init** is called to complete the initialization and the caller is the device creator.<br>         [HID_DDK_INVALID_PARAMETER](capi-hid-ddk-types-h.md#hid_ddkerrcode): The parameter check fails. Possible causes: 1. The device ID is less than 0. 2. The length of the input parameter **length** exceeds 7 characters. 3. The input parameter **items** is a null pointer. Check the parameter validity.<br>         [HID_DDK_NULL_PTR](capi-hid-ddk-types-h.md#hid_ddkerrcode): The corresponding device does not exist. Possible causes: 1. The device object is empty. 2. The device does not exist. Ensure that a valid device ID returned by **OH_Hid_CreateDevice** is used and the device is not destroyed.|
 
 ### OH_Hid_DestroyDevice()
 

@@ -1705,3 +1705,13 @@ async function test(){
   avPlayer.enableCameraPostprocessing();
 }
 ```
+
+## PlaybackStrategy<sup>12+</sup>
+
+播放策略，播放器首选播放设置。
+
+**系统能力：** SystemCapability.Multimedia.Media.Core
+
+| 名称             | 类型                                              | 只读 | 可选 | 说明                                                         |
+| ---------------- | ------------------------------------------------- | ---- | ---- | ------------------------------------------------------------ |
+| enableCameraPostprocessing<sup>20+</sup> | boolean | 否   | 是   | 表示是否在视频播放时启用相机后处理，用于在播放视频内容时应用图像增强。true表示在视频播放时启用相机后处理，false表示在视频播放时不启用相机后处理。<br>默认值：false<br>**系统接口：** 此接口为系统接口。 |

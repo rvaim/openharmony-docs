@@ -612,7 +612,7 @@ while (!temp.done) {
 
 [Symbol.iterator]\(): IterableIterator&lt;number&gt;
 
-返回一个迭代器，迭代器的每一项都是一个 JavaScript 对象，并返回该对象。
+返回一个迭代器，迭代器的每一项是BitVector中对应位置的元素值。
 
 > **说明：**
 >

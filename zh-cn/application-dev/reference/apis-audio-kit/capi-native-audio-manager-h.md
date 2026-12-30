@@ -4,7 +4,7 @@
 <!--Owner: @songshenke-->
 <!--Designer: @hao-liangfei-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 ## 概述
 
@@ -32,7 +32,7 @@
 
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
-| [typedef void (\*OH_AudioManager_OnAudioSceneChangeCallback)(void *userData, OH_AudioScene scene)](#oh_audiomanager_onaudioscenechangecallback) | OH_AudioManager_OnAudioSceneChangeCallback | 音频场景变化回调函数的原型定义，用于传递给[OH_AudioManager_RegisterAudioSceneChangeCallback](capi-native-audio-manager-h.md#oh_audiomanager_registeraudioscenechangecallback)。 |
+| [typedef void (\*OH_AudioManager_OnAudioSceneChangeCallback)(void *userData, OH_AudioScene scene)](#oh_audiomanager_onaudioscenechangecallback) | OH_AudioManager_OnAudioSceneChangeCallback | 音频场景变化回调函数的原型定义，用于传递给[OH_AudioManager_RegisterAudioSceneChangeCallback()](capi-native-audio-manager-h.md#oh_audiomanager_registeraudioscenechangecallback)。 |
 | [OH_AudioCommon_Result OH_GetAudioManager(OH_AudioManager **audioManager)](#oh_getaudiomanager) | - |获取音频管理器实例。<br>使用音频管理器相关功能，首先需要获取音频管理器实例。 |
 | [OH_AudioCommon_Result OH_GetAudioScene(OH_AudioManager* manager, OH_AudioScene *scene)](#oh_getaudioscene) | - | 获取音频场景模式。 |
 | [OH_AudioCommon_Result OH_AudioManager_RegisterAudioSceneChangeCallback(OH_AudioManager *manager, OH_AudioManager_OnAudioSceneChangeCallback callback, void *userData)](#oh_audiomanager_registeraudioscenechangecallback) | - | 注册音频场景切换回调函数。 |
@@ -48,7 +48,7 @@ typedef void (*OH_AudioManager_OnAudioSceneChangeCallback) (void *userData, OH_A
 
 **描述**
 
-音频场景变化回调函数的原型定义，用于传递给[OH_AudioManager_RegisterAudioSceneChangeCallback](capi-native-audio-manager-h.md#oh_audiomanager_registeraudioscenechangecallback)。
+音频场景变化回调函数的原型定义，用于传递给[OH_AudioManager_RegisterAudioSceneChangeCallback()](capi-native-audio-manager-h.md#oh_audiomanager_registeraudioscenechangecallback)。
 
 **起始版本：** 20
 
@@ -102,7 +102,7 @@ OH_AudioCommon_Result OH_GetAudioScene(OH_AudioManager* manager, OH_AudioScene *
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioManager](capi-ohaudio-oh-audiomanager.md)* manager | 指向通过[OH_GetAudioManager](capi-native-audio-manager-h.md#oh_getaudiomanager)获取的音频管理器实例。 |
+| [OH_AudioManager](capi-ohaudio-oh-audiomanager.md)* manager | 指向通过[OH_GetAudioManager()](capi-native-audio-manager-h.md#oh_getaudiomanager)获取的音频管理器实例。 |
 | [OH_AudioScene](capi-native-audio-common-h.md#oh_audioscene) *scene | 指向[OH_AudioScene](capi-native-audio-common-h.md#oh_audioscene)用于接收返回的音频场景模式。 |
 
 **返回：**
@@ -128,7 +128,7 @@ OH_AudioCommon_Result OH_AudioManager_RegisterAudioSceneChangeCallback(OH_AudioM
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioManager](capi-ohaudio-oh-audiomanager.md) *manager | 指向通过[OH_GetAudioManager](capi-native-audio-manager-h.md#oh_getaudiomanager)获取的音频管理器实例。 |
+| [OH_AudioManager](capi-ohaudio-oh-audiomanager.md) *manager | 指向通过[OH_GetAudioManager()](capi-native-audio-manager-h.md#oh_getaudiomanager)获取的音频管理器实例。 |
 | [OH_AudioManager_OnAudioSceneChangeCallback](capi-native-audio-manager-h.md#oh_audiomanager_onaudioscenechangecallback) callback | 当音频场景切换时，将调用此回调函数。 |
 | void *userData | 用户自定义数据指针。 |
 
@@ -155,8 +155,8 @@ OH_AudioCommon_Result OH_AudioManager_UnregisterAudioSceneChangeCallback(OH_Audi
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_AudioManager](capi-ohaudio-oh-audiomanager.md) *manager | 指向通过[OH_GetAudioManager](capi-native-audio-manager-h.md#oh_getaudiomanager)获取的音频管理器实例。 |
-| [OH_AudioManager_OnAudioSceneChangeCallback](capi-native-audio-manager-h.md#oh_audiomanager_onaudioscenechangecallback) callback | 指向[OH_AudioManager_RegisterAudioSceneChangeCallback](capi-native-audio-manager-h.md#oh_audiomanager_registeraudioscenechangecallback)传入的回调函数，用于取消注册。 |
+| [OH_AudioManager](capi-ohaudio-oh-audiomanager.md) *manager | 指向通过[OH_GetAudioManager()](capi-native-audio-manager-h.md#oh_getaudiomanager)获取的音频管理器实例。 |
+| [OH_AudioManager_OnAudioSceneChangeCallback](capi-native-audio-manager-h.md#oh_audiomanager_onaudioscenechangecallback) callback | 指向[OH_AudioManager_RegisterAudioSceneChangeCallback()](capi-native-audio-manager-h.md#oh_audiomanager_registeraudioscenechangecallback)传入的回调函数，用于取消注册。 |
 
 **返回：**
 

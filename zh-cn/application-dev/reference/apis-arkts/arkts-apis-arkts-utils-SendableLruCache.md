@@ -409,7 +409,7 @@ console.info(`result = ${result}`);
 
 values(): V[]
 
-获取当前缓存中所有值的列表，按从最近访问到最少访问的顺序排列。
+获取当前缓存中所有值的列表，按从最少访问到最近访问的顺序排列。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
@@ -419,25 +419,25 @@ values(): V[]
 
 | 类型      | 说明                                                         |
 | --------- | ------------------------------------------------------------ |
-| V&nbsp;[] | 返回当前缓存中所有值的列表，按从最近访问到最少访问的顺序排列。 |
+| V&nbsp;[] | 返回当前缓存中所有值的列表，按从最少访问到最近访问的顺序排列。 |
 
 **示例：**
 
 ```ts
-let lruCache = new ArkTSUtils.SendableLruCache<number|string,number|string>();
-lruCache.put(2, 10);
-lruCache.put(2, "anhu");
-lruCache.put("afaf", "grfb");
-let result = lruCache.values();
-console.info(`result = ${result}`);
-// 预期输出：result = anhu,grfb
+let lruCache = new ArkTSUtils.SendableLruCache<string, string>();
+lruCache.put('apple', 'red');
+lruCache.put('banana', 'yellow');
+lruCache.put('apple', 'green'); // 覆盖更新
+let values: string[] = lruCache.values();
+console.info(`result = ${values}`);
+// 预期输出：result = yellow,green
 ```
 
 ## keys<sup>18+</sup>
 
 keys(): K[]
 
-获取当前缓存中所有键，按从最近访问到最少访问的顺序排列。
+获取当前缓存中所有键，按从最少访问到最近访问的顺序排列。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
@@ -447,7 +447,7 @@ keys(): K[]
 
 | 类型      | 说明                                                         |
 | --------- | ------------------------------------------------------------ |
-| K&nbsp;[] | 返回当前缓存中所有键的列表，按从最近访问到最少访问的顺序排列。 |
+| K&nbsp;[] | 返回当前缓存中所有键的列表，按从最少访问到最近访问的顺序排列。 |
 
 **示例：**
 
@@ -528,7 +528,7 @@ console.info(`result = ${result}`);
 
 entries(): IterableIterator&lt;[K,V]&gt;
 
-允许迭代包含在这个对象中的所有键值对，按从最近访问到最少访问的顺序排列。
+允许迭代包含在这个对象中的所有键值对，按从最少访问到最近访问的顺序排列。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 

@@ -44,7 +44,7 @@
    const REQUEST_CODE = 99; // 与扩展外设客户端约定请求码。
    ```
 
-5. 打开DriverExtAbility.ets文件，导入[@ohos.rpc (RPC通信)](../../reference/apis-ipc-kit/js-apis-rpc.md)，重载onRemoteMessageRequest()方法，接收应用传递过来的消息，并将处理的结果返回给应用。REQUEST_CODE用于校验应用发送的服务请求码。
+5. 打开DriverExtAbility.ets文件，使用第4步已导入的[@ohos.rpc (RPC通信)](../../reference/apis-ipc-kit/js-apis-rpc.md)，重载onRemoteMessageRequest()方法，接收应用传递过来的消息，并将处理的结果返回给应用。REQUEST_CODE用于校验应用发送的服务请求码。
 
    <!-- @[driver_service_step5](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DriverDevelopmentKit/DriverDemo/entry/src/main/ets/driverextability/DriverExtAbility.ets) --> 
    
@@ -63,7 +63,7 @@
            reply.writeString(optFir + ` World`);
          }
        } catch (err) {
-          console.info('testTag', `onRemoteMessageRequest error code is: ${err.code} with info: ${err.message}`);
+          console.error('testTag', `onRemoteMessageRequest error code is: ${err.code} with info: ${err.message}`);
        }
        return true;
      }
@@ -191,7 +191,7 @@
    }
    ```
 
-8. 完成客户端和驱动示例代码开发后，请参考[使用本地真机运行应用/元服务](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-run-device)，将Hap导入设备中，并点击hap中的Hello，查看是否会转变为Hello world，即实现ipc通信功能。
+8. 完成客户端和驱动示例代码开发后，请参考[使用本地真机运行应用/元服务](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-run-device)，将hap导入设备中，并点击hap中的Hello，查看是否会转变为Hello World，即实现ipc通信功能。
 
 ## 扩展设备能力
 

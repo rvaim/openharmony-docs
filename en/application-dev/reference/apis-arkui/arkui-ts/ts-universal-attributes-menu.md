@@ -1790,7 +1790,7 @@ struct Alone {
 
 ```
 
-<!--Del--> <!--DelEnd-->
+![targetSpaceMenu](figures/targetSpaceMenu.png)
 
 ### Example 24: Setting the System Material of a Menu
 
@@ -1890,4 +1890,4 @@ In API version 26.0.0 and later, the [bindContextMenuByIsShow](#bindcontextmenub
  }
  ```
 
- <!--Del--> <!--DelEnd-->
+ ![menuGrid](figures/grid_menu.png)

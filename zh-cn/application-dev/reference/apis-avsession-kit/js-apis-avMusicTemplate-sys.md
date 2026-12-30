@@ -4,7 +4,7 @@
 <!--Owner: @gcw_gyH0B0hP-->
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chen-gong1-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 音频模板控制相关接口，可用于向接入音频模板的媒体应用查询数据，进行统一风格的页面展示，并下发页面操作指令。
 

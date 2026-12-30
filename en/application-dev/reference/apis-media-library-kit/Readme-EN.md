@@ -4,7 +4,7 @@
 <!--Owner: @yixiaoff-->
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=f7e8c3c2c9aa85bf432d5ecee9e32223a646fd99 translatedAt=2026-12-09T07:53:59.428Z pushedAt=2026-12-09T08:18:12.257Z nl=1 -->
 
 - ArkTS APIs<!--media-library-arkts-->

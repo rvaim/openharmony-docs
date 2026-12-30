@@ -97,7 +97,7 @@ context.getFilesDir().then((filePath) => {
 
   data_storage.getStorage(path + '/mystore', function (err, storage) {
     if (err) {
-      console.info("Failed to get the storage. path: " + path + '/mystore');
+      console.error("Failed to get the storage. path: " + path + '/mystore');
       return;
     }
     storage.putSync('startup', 'auto');
@@ -143,7 +143,7 @@ context.getFilesDir().then((filePath) => {
     storage.putSync('startup', 'auto');
     storage.flushSync();
   }).catch((err) => {
-    console.info("Failed to get the storage. path: " + path + '/mystore');
+    console.error("Failed to get the storage. path: " + path + '/mystore');
   })
 });
 ```
@@ -206,7 +206,7 @@ context.getFilesDir().then((filePath) => {
 
   data_storage.deleteStorage(path + '/mystore', function (err) {
     if (err) {
-      console.info("Failed to delete the storage with err: " + err);
+      console.error("Failed to delete the storage with err: " + err);
       return;
     }
     console.info("Succeeded in deleting the storage.");
@@ -250,7 +250,7 @@ context.getFilesDir().then((filePath) => {
   promisedelSt.then(() => {
     console.info("Succeeded in deleting the storage.");
   }).catch((err) => {
-    console.info("Failed to delete the storage with err: " + err);
+    console.error("Failed to delete the storage with err: " + err);
   })
 });
 ```
@@ -313,7 +313,7 @@ context.getFilesDir().then((filePath) => {
 
   data_storage.removeStorageFromCache(path + '/mystore', function (err) {
     if (err) {
-      console.info("Failed to remove storage from cache with err: " + err);
+      console.error("Failed to remove storage from cache with err: " + err);
       return;
     }
     console.info("Succeeded in removing storage from cache.");
@@ -357,7 +357,7 @@ context.getFilesDir().then((filePath) => {
   promiserevSt.then(() => {
     console.info("Succeeded in removing storage from cache.");
   }).catch((err) => {
-    console.info("Failed to remove storage from cache with err: " + err);
+    console.error("Failed to remove storage from cache with err: " + err);
   })
 });
 ```
@@ -418,7 +418,7 @@ get(key: string, defValue: ValueType, callback: AsyncCallback&lt;ValueType&gt;):
 ```js
 storage.get('startup', 'default', function(err, value) {
     if (err) {
-        console.info("Failed to get the value of startup with err: " + err);
+        console.error("Failed to get the value of startup with err: " + err);
         return;
       }
     console.info("The value of startup is " + value);
@@ -454,7 +454,7 @@ let promiseget = storage.get('startup', 'default');
 promiseget.then((value) => {
     console.info("The value of startup is " + value)
 }).catch((err) => {
-    console.info("Failed to get the value of startup with err: " + err);
+    console.error("Failed to get the value of startup with err: " + err);
 })
 ```
 
@@ -502,7 +502,7 @@ put(key: string, value: ValueType, callback: AsyncCallback&lt;void&gt;): void
 ```js
 storage.put('startup', 'auto', function (err) {
     if (err) {
-        console.info("Failed to put the value of startup with err: " + err);
+        console.error("Failed to put the value of startup with err: " + err);
         return;
     }
     console.info("Succeeded in putting the value of startup.");
@@ -538,7 +538,7 @@ let promiseput = storage.put('startup', 'auto');
 promiseput.then(() => {
     console.info("Succeeded in putting the value of startup.");
 }).catch((err) => {
-    console.info("Failed to put the value of startup with err: " + err);
+    console.error("Failed to put the value of startup with err: " + err);
 })
 ```
 
@@ -599,7 +599,7 @@ has(key: string, callback: AsyncCallback&lt;boolean&gt;): boolean
 ```js
 storage.has('startup', function (err, isExist) {
     if (err) {
-        console.info("Failed to check the key of startup with err: " + err);
+        console.error("Failed to check the key of startup with err: " + err);
         return;
     }
     if (isExist) {
@@ -638,7 +638,7 @@ promisehas.then((isExist) => {
         console.info("The key of startup is contained.");
     }
 }).catch((err) => {
-    console.info("Failed to check the key of startup with err: " + err);
+    console.error("Failed to check the key of startup with err: " + err);
 })
 ```
 
@@ -684,7 +684,7 @@ delete(key: string, callback: AsyncCallback&lt;void&gt;): void
 ```js
 storage.delete('startup', function (err) {
     if (err) {
-        console.info("Failed to delete startup key failed err: " + err);
+        console.error("Failed to delete the startup key with err: " + err);
         return;
     }
     console.info("Succeeded in deleting startup key.");
@@ -719,7 +719,7 @@ let promisedel = storage.delete('startup')
 promisedel.then(() => {
     console.info("Succeeded in deleting startup key.");
 }).catch((err) => {
-    console.info("Failed to delete startup key failed err: " + err);
+    console.error("Failed to delete the startup key with err: " + err);
 })
 ```
 
@@ -758,7 +758,7 @@ flush(callback: AsyncCallback&lt;void&gt;): void
 ```js
 storage.flush(function (err) {
     if (err) {
-        console.info("Failed to flush to file with err: " + err);
+        console.error("Failed to flush to file with err: " + err);
         return;
     }
     console.info("Succeeded in flushing to file.");
@@ -787,7 +787,7 @@ let promiseflush = storage.flush();
 promiseflush.then(() => {
     console.info("Succeeded in flushing to file.");
 }).catch((err) => {
-    console.info("Failed to flush to file with err: " + err);
+    console.error("Failed to flush to file with err: " + err);
 })
 ```
 
@@ -826,7 +826,7 @@ clear(callback: AsyncCallback&lt;void&gt;): void
 ```js
 storage.clear(function (err) {
     if (err) {
-        console.info("Failed to clear the storage with err: " + err);
+        console.error("Failed to clear the storage with err: " + err);
         return;
     }
     console.info("Succeeded in clearing the storage.");
@@ -854,7 +854,7 @@ let promiseclear = storage.clear();
 promiseclear.then(() => {
     console.info("Succeeded in clearing the storage.");
 }).catch((err) => {
-    console.info("Failed to clear the storage with err: " + err);
+    console.error("Failed to clear the storage with err: " + err);
 })
 ```
 

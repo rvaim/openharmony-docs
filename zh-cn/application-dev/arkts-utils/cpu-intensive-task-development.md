@@ -41,6 +41,8 @@ CPU密集型任务是指需要占用系统资源进行大量计算的任务，�
 ``` TypeScript
 import { taskpool } from '@kit.ArkTS';
 // ...
+import { BusinessError } from '@kit.BasicServicesKit';
+// ...
 
 @Concurrent
 function imageProcessing(dataSlice: ArrayBuffer): ArrayBuffer {
@@ -60,9 +62,8 @@ async function histogramStatistic(pixelBuffer: ArrayBuffer): Promise<void> {
   group.addTask(imageProcessing, buffer2);
   group.addTask(imageProcessing, buffer3);
 
-  await taskpool.execute(group, taskpool.Priority.HIGH).then((ret: Object) => {
-    // 步骤3: 结果数组汇总处理
-  })
+  // 步骤3: 等待任务组全部执行完成，任务结果将以数组形式返回
+  await taskpool.execute(group, taskpool.Priority.HIGH);
 }
 
 @Entry
@@ -82,7 +83,7 @@ struct Index {
               this.message = 'success';
             }).catch((e: BusinessError) => {
               this.message = 'failed';
-              console.error('histogramStatistic is failed.');
+              console.error(`Failed to execute histogramStatistic. Code: ${e.code}, message: ${e.message}`);
             });
             
             // ...

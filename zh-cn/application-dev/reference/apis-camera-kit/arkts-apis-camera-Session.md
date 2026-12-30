@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 会话类，保存一次相机运行所需要的所有资源[CameraInput](arkts-apis-camera-CameraInput.md)、[CameraOutput](arkts-apis-camera-CameraOutput.md)，并向相机设备申请完成相机功能（录像，拍照）。
 
@@ -358,9 +358,9 @@ removeOutput(cameraOutput: CameraOutput): void
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-function removeOutput(session: camera.Session, previewOutput: camera.PreviewOutput): void {
+function removeOutput(session: camera.Session, output: camera.CameraOutput): void {
   try {
-    session.removeOutput(previewOutput);
+    session.removeOutput(output);
   } catch (error) {
     // 失败返回错误码error.code并处理。
     let err = error as BusinessError;

@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=c17ee2f9bbd2fa129832d75ae9062c1095bcd941 translatedAt=2026-12-08T02:45:57.498Z nl=1 -->
 
 ## Symptom

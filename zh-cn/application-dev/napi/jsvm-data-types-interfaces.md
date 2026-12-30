@@ -833,7 +833,7 @@ const char *srcCallNative = R"JS(RunDemo("WithOrigin"); RunDemo("WithOption"))JS
 ```
 
 预期输出结果：
-```ts
+```txt
 RunWithOption: success: 1
 RunWithOrigin: success: 1
 ```

@@ -4,7 +4,7 @@
 <!--Owner: @gcw_7KSyM10J; @devil_red-->
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 ```c
 typedef struct OH_AVCastController OH_AVCastController
@@ -12,7 +12,7 @@ typedef struct OH_AVCastController OH_AVCastController
 
 ## 概述
 
-声明投播控制器对象。该对象可以使用[OH_AVSession_CreateAVCastController](capi-native-avsession-h.md#oh_avsession_createavcastcontroller)函数创建。
+声明投播控制器对象。该对象可以使用[OH_AVSession_CreateAVCastController()](capi-native-avsession-h.md#oh_avsession_createavcastcontroller)函数创建。
 
 **起始版本：** 23
 
