@@ -281,8 +281,12 @@ import { audio } from '@kit.AudioKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 // ...
 
+let audioManager = audio.getAudioManager();
+let audioVolumeManager = audioManager.getVolumeManager();
+// ...
+
   try {
-    // 获取系统为当前应用设置的音量。
+    // 获取用户在系统提供的应用音量条上设置的音量值。
     let volumePercentage: number = audioVolumeManager.getAppVolumePercentageSetByUser();
     console.info(`Succeeded in getting app volume percentage set by user, volumePercentage: ${volumePercentage}.`);
     // ...
