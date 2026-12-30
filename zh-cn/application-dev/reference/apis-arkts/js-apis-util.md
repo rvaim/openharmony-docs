@@ -75,10 +75,10 @@ let age = 20;
 let formattedString = util.format('My name is %s and I am %s years old', name, age);
 console.info(formattedString);
 // 输出结果：My name is John and I am 20 years old
-let num = 10.5;
+let num = 105;
 formattedString = util.format('The number is %d', num);
 console.info(formattedString);
-// 输出结果：The number is 10.5
+// 输出结果：The number is 105
 num = 100.5;
 formattedString = util.format('The number is %i', num);
 console.info(formattedString);
@@ -213,14 +213,14 @@ cb('hello world', (err : Object, ret : string) => {
 
 ```ts
 // original需要传入多个入参场景示例
-async function fn(args: Array<string | number | Function>) {
+async function fnMulti(args: Array<string | number | Function>) {
   console.info('args[0]: ' + args[0]); // args[0]: hello world
   console.info('args[1]: ' + args[1]); // args[1]: 8
   return args[0];
 }
-let cb = util.callbackWrapper(fn);
+let cbMulti = util.callbackWrapper(fnMulti);
 let args: Array<string | number | Function> = ['hello world', 8]
-cb(args, (err : Object, ret : string) => {
+cbMulti(args, (err : Object, ret : string) => {
   if (err) throw new Error();
   console.info(ret); // 输出结果：hello world
 });
@@ -1071,10 +1071,11 @@ console.info('result is ' + result);
 console.info('asp.msg is ' + asp.msg);
 // 输出结果：asp.msg is msg000
 
-util.Aspect.addBefore(MyClass, 'foo', false, (instance: MyClass, arg: string) => {
+// thisObj为调用方法的实例对象
+util.Aspect.addBefore(MyClass, 'foo', false, (thisObj: MyClass, arg: string) => {
   console.info('arg is ' + arg);
-  instance.msg = 'msg111';
-  console.info('msg is changed to ' + instance.msg);
+  thisObj.msg = 'msg111';
+  console.info('msg is changed to ' + thisObj.msg);
 });
 
 result = asp.foo('123');
@@ -1094,10 +1095,11 @@ console.info('res is ' + res);
 console.info('MyClass.data is ' + MyClass.data);
 // 输出结果：MyClass.data is data000
 
-util.Aspect.addBefore(MyClass, 'bar', true, (target: Object, arg: string) => {
+// isStatic为true时，thisObj即类对象targetClass
+util.Aspect.addBefore(MyClass, 'bar', true, (thisObj: Object, arg: string) => {
   console.info('arg is ' + arg);
   let newVal = 'data111';
-  Reflect.set(target, 'data', newVal);
+  Reflect.set(thisObj, 'data', newVal);
   console.info('data is changed to ' + newVal);
 });
 
@@ -1359,19 +1361,19 @@ console.info("retStr = " + retStr);
 
 ```ts
 // 当解析含有\0的字节的示例代码
-let textDecoderOptions: util.TextDecoderOptions = {
+let textDecoderOptions2: util.TextDecoderOptions = {
   fatal: false,
   ignoreBOM : true
 }
-let decodeToStringOptions: util.DecodeToStringOptions = {
+let decodeToStringOptions2: util.DecodeToStringOptions = {
   stream: false
 }
-let textDecoder = util.TextDecoder.create('utf-8', textDecoderOptions);
-let uint8 = new Uint8Array([97, 98, 0, 99]);
-let retStr = textDecoder.decodeToString(uint8, decodeToStringOptions);
-console.info("retStr = " + retStr);
-// 输出结果：retStr = abc
-let retJson = JSON.stringify(retStr)
+let textDecoder2 = util.TextDecoder.create('utf-8', textDecoderOptions2);
+let uint82 = new Uint8Array([97, 98, 0, 99]);
+let retStr2 = textDecoder2.decodeToString(uint82, decodeToStringOptions2);
+console.info("retStr = " + retStr2);
+// 输出结果：retStr = ab\u0000c
+let retJson = JSON.stringify(retStr2)
 console.info("retJson = " + retJson);
 // 输出结果：retJson = "ab\u0000c"
 ```
@@ -1886,9 +1888,9 @@ console.info("result = " + result);
 ```
 API 9及以上建议使用以下写法：
 ```ts
-let rationalNumber = util.RationalNumber.parseRationalNumber(1,2);
-let result = rationalNumber.valueOf();
-console.info("result = " + result);
+let rationalNumberByParse = util.RationalNumber.parseRationalNumber(1,2);
+let valueByParse = rationalNumberByParse.valueOf();
+console.info("result = " + valueByParse);
 // 输出结果：result = 0.5
 ```
 
@@ -1925,10 +1927,10 @@ console.info("result = " + result);
 ```
 API 9及以上建议使用以下写法：
 ```ts
-let rationalNumber = util.RationalNumber.parseRationalNumber(1,2);
-let rational = util.RationalNumber.createRationalFromString("3/4");
-let result = rationalNumber.equals(rational);
-console.info("result = " + result);
+let rationalNumberByParse = util.RationalNumber.parseRationalNumber(1,2);
+let rationalByParse = util.RationalNumber.createRationalFromString("3/4");
+let equalByParse = rationalNumberByParse.equals(rationalByParse);
+console.info("result = " + equalByParse);
 // 输出结果：result = false
 ```
 
@@ -1993,9 +1995,9 @@ console.info("result = " + result);
 ```
 API 9及以上建议使用以下写法：
 ```ts
-let rationalNumber = util.RationalNumber.parseRationalNumber(1,2);
-let result = rationalNumber.getNumerator();
-console.info("result = " + result);
+let rationalNumberByParse = util.RationalNumber.parseRationalNumber(1,2);
+let numeratorByParse = rationalNumberByParse.getNumerator();
+console.info("result = " + numeratorByParse);
 // 输出结果：result = 1
 ```
 
@@ -2025,9 +2027,9 @@ console.info("result = " + result);
 ```
 API 9及以上建议使用以下写法：
 ```ts
-let rationalNumber = util.RationalNumber.parseRationalNumber(1,2)
-let result = rationalNumber.getDenominator();
-console.info("result = " + result);
+let rationalNumberByParse = util.RationalNumber.parseRationalNumber(1,2);
+let denominatorByParse = rationalNumberByParse.getDenominator();
+console.info("result = " + denominatorByParse);
 // 输出结果：result = 2
 ```
 
@@ -2057,9 +2059,9 @@ console.info("result = " + result);
 ```
 API 9及以上建议使用以下写法：
 ```ts
-let rationalNumber = util.RationalNumber.parseRationalNumber(1,2);
-let result = rationalNumber.isZero();
-console.info("result = " + result);
+let rationalNumberByParse = util.RationalNumber.parseRationalNumber(1,2);
+let zeroByParse = rationalNumberByParse.isZero();
+console.info("result = " + zeroByParse);
 // 输出结果：result = false
 ```
 
@@ -2089,9 +2091,9 @@ console.info("result = " + result);
 ```
 API 9及以上建议使用以下写法：
 ```ts
-let rationalNumber = util.RationalNumber.parseRationalNumber(1,2);
-let result = rationalNumber.isNaN();
-console.info("result = " + result);
+let rationalNumberByParse = util.RationalNumber.parseRationalNumber(1,2);
+let nanByParse = rationalNumberByParse.isNaN();
+console.info("result = " + nanByParse);
 // 输出结果：result = false
 ```
 
@@ -2121,9 +2123,9 @@ console.info("result = " + result);
 ```
 API 9及以上建议使用以下写法：
 ```ts
-let rationalNumber = util.RationalNumber.parseRationalNumber(1,2);
-let result = rationalNumber.isFinite();
-console.info("result = " + result);
+let rationalNumberByParse = util.RationalNumber.parseRationalNumber(1,2);
+let finiteByParse = rationalNumberByParse.isFinite();
+console.info("result = " + finiteByParse);
 // 输出结果：result = true
 ```
 
@@ -2153,9 +2155,9 @@ console.info("result = " + result);
 ```
 API 9及以上建议使用以下写法：
 ```ts
-let rationalNumber = util.RationalNumber.parseRationalNumber(1,2);
-let result = rationalNumber.toString();
-console.info("result = " + result);
+let rationalNumberByParse = util.RationalNumber.parseRationalNumber(1,2);
+let strByParse = rationalNumberByParse.toString();
+console.info("result = " + strByParse);
 // 输出结果：result = 1/2
 ```
 
@@ -2921,13 +2923,13 @@ entries(): IterableIterator&lt;[K, V]&gt;
 let pro = new util.LRUCache<number, number>();
 pro.put(2, 10);
 pro.put(3, 15);
-let pair = pro.entries();
-for (let value of pair) {
-  console.info(value[0]+ ', '+ value[1]);
+let iterator: IterableIterator<[number, number]> = pro.entries();
+for (const item of iterator) {
+  console.info('key = ' + item[0] + ', value = ' + item[1]);
 }
 // 输出结果：
-// 2, 10
-// 3, 15
+// key = 2, value = 10
+// key = 3, value = 15
 ```
 
 ### [Symbol.iterator]<sup>9+</sup>
@@ -3175,9 +3177,9 @@ class Temperature implements util.ScopeComparable {
 let tempLower = new Temperature(30);
 let tempUpper = new Temperature(40);
 let range = new util.ScopeHelper(tempLower, tempUpper);
-let tempMiDF = new Temperature(35);
+let tempMidF = new Temperature(35);
 let tempMidS = new Temperature(39);
-let rangeFir = new util.ScopeHelper(tempMiDF, tempMidS);
+let rangeFir = new util.ScopeHelper(tempMidF, tempMidS);
 let result = range.intersect(rangeFir);
 console.info("result = " + result);
 // 输出结果：result = [35, 39]
@@ -3381,12 +3383,12 @@ class Temperature implements util.ScopeComparable {
 
 let tempLower = new Temperature(30);
 let tempUpper = new Temperature(40);
-let tempMiDF = new Temperature(35);
-let tempMidS = new Temperature(39);
+let tempMidF = new Temperature(35);
+let tempMidS = new Temperature(45);
 let range = new util.ScopeHelper(tempLower, tempUpper);
-let result = range.expand(tempMiDF, tempMidS);
+let result = range.expand(tempMidF, tempMidS);
 console.info("result = " + result);
-// 输出结果：result = [30, 40]
+// 输出结果：result = [30, 45]
 ```
 
 ### expand<sup>9+</sup>
@@ -3436,13 +3438,13 @@ class Temperature implements util.ScopeComparable {
 
 let tempLower = new Temperature(30);
 let tempUpper = new Temperature(40);
-let tempMiDF = new Temperature(35);
-let tempMidS = new Temperature(39);
+let tempMidF = new Temperature(35);
+let tempMidS = new Temperature(45);
 let range = new util.ScopeHelper(tempLower, tempUpper);
-let rangeFir = new util.ScopeHelper(tempMiDF, tempMidS);
+let rangeFir = new util.ScopeHelper(tempMidF, tempMidS);
 let result = range.expand(rangeFir);
 console.info("result = " + result);
-// 输出结果：result = [30, 40]
+// 输出结果：result = [30, 45]
 ```
 
 ### expand<sup>9+</sup>
@@ -3492,11 +3494,11 @@ class Temperature implements util.ScopeComparable {
 
 let tempLower = new Temperature(30);
 let tempUpper = new Temperature(40);
-let tempMiDF = new Temperature(35);
+let tempMidF = new Temperature(50);
 let range = new util.ScopeHelper(tempLower, tempUpper);
-let result = range.expand(tempMiDF);
+let result = range.expand(tempMidF);
 console.info("result = " + result);
-// 输出结果：result = [30, 40]
+// 输出结果：result = [30, 50]
 ```
 
 ### contains<sup>9+</sup>
@@ -3932,26 +3934,29 @@ encodeToString(src: Uint8Array | collections.Uint8Array, options?: Type): Promis
 
   ```ts
   import { util, collections } from '@kit.ArkTS';
+  import { BusinessError } from '@kit.BasicServicesKit';
   let base64Helper = new util.Base64Helper();
   let array = new Uint8Array([77,97,110,105,115,100,105,115,116,105,110,103,117,105,115,104,101,100,110,111,116,111,110,108,121,98,121,104,105,115,114,101,97,115,111,110,98,117,116,98,121,116,104,105,115,115,105,110,103,117,108,97,114,112,97,115,115,105,111,110,102,114,111,109,111,116,104,101,114,97,110,105,109,97,108,115,119,104,105,99,104,105,115,97,108,117,115,116,111,102,116,104,101,109,105,110,100,101,120,99,101,101,100,115,116,104,101,115,104,111,114,116,118,101,104,101,109,101,110,99,101,111,102,97,110,121,99,97,114,110,97,108,112,108,101,97,115,117,114,101]);
-  base64Helper.encodeToString(array, util.Type.MIME).then((val) => {
+  base64Helper.encodeToString(array, util.Type.MIME).then((val: string) => {
     console.info(val);
     /*
     输出结果：TWFuaXNkaXN0aW5ndWlzaGVkbm90b25seWJ5aGlzcmVhc29uYnV0Ynl0aGlzc2luZ3VsYXJwYXNz
     aW9uZnJvbW90aGVyYW5pbWFsc3doaWNoaXNhbHVzdG9mdGhlbWluZGV4Y2VlZHN0aGVzaG9ydHZl
     aGVtZW5jZW9mYW55Y2FybmFscGxlYXN1cmU=
      */
-
-  })
+  }).catch((err: BusinessError) => {
+    console.error('encodeToString failed: ' + err.code + ', ' + err.message);
+  });
 
   // 从API版本26.1.0开始，支持传入collections.Uint8Array（Sendable字节数组）
-  let base64Helper = new util.Base64Helper();
   let sendableArray = new collections.Uint8Array([77, 97, 110]);
-  base64Helper.encodeToString(sendableArray, util.Type.BASIC).then((val) => {
+  base64Helper.encodeToString(sendableArray, util.Type.BASIC).then((val: string) => {
     console.info(val);
     /*
     输出结果：TWFu
      */
+  }).catch((err: BusinessError) => {
+    console.error('encodeToString failed: ' + err.code + ', ' + err.message);
   });
   ```
 
@@ -6015,13 +6020,13 @@ values(): V[]
 **示例：**
 
   ```ts
-  let pro : util.LruBuffer<number|string,number|string> = new util.LruBuffer();
-  pro.put(2,10);
-  pro.put(2,"anhu");
-  pro.put("afaf","grfb");
+  let pro: util.LruBuffer<number, number> = new util.LruBuffer();
+  pro.put(1, 10);
+  pro.put(2, 20);
+  pro.put(3, 30);
   let result = pro.values();
   console.info("result = " + result);
-  // 输出结果：result = anhu,grfb
+  // 输出结果：result = 30,20,10
   ```
 
 ### keys<sup>(deprecated)</sup>
@@ -6404,10 +6409,10 @@ class Temperature implements util.ScopeComparable {
 let tempLower = new Temperature(30);
 let tempUpper = new Temperature(40);
 let range = new util.Scope(tempLower, tempUpper);
-let tempMiDF = new Temperature(35);
-let tempMidS = new Temperature(39);
-let rangeFir = new util.Scope(tempMiDF, tempMidS);
-let result = range.intersect(rangeFir );
+let tempMidLower = new Temperature(35);
+let tempMidUpper = new Temperature(39);
+let subRange = new util.Scope(tempMidLower, tempMidUpper);
+let result = range.intersect(subRange);
 console.info("result = " + result);
   // 输出结果：result = [35, 39]
   ```

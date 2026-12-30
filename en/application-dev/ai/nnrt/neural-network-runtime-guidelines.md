@@ -1,4 +1,4 @@
-# Connecting NNRt to an AI Inference Framework
+# Connecting the Neural Network Runtime to an AI Inference Framework
 
 <!--Kit: Neural Network Runtime Kit-->
 <!--Subsystem: AI-->
@@ -324,7 +324,7 @@ The development process of NNRt consists of three phases: model construction, mo
         CHECKNEQ(returnCode, OH_NN_SUCCESS, OH_NN_FAILED, "Set TensorDesc format failed.");
 
         returnCode = OH_NNModel_AddTensorToModel(model, tensorDesc);
-        CHECKNEQ(returnCode, OH_NN_SUCCESS, OH_NN_FAILED, "Add second TensorDesc to model failed.");
+        CHECKNEQ(returnCode, OH_NN_SUCCESS, OH_NN_FAILED, "Add third TensorDesc to model failed.");
 
         returnCode = OH_NNModel_SetTensorType(model, 2, OH_NN_ADD_ACTIVATIONTYPE);
         CHECKNEQ(returnCode, OH_NN_SUCCESS, OH_NN_FAILED, "Set model tensor type failed.");
@@ -348,7 +348,7 @@ The development process of NNRt consists of three phases: model construction, mo
         CHECKNEQ(returnCode, OH_NN_SUCCESS, OH_NN_FAILED, "Set TensorDesc format failed.");
 
         returnCode = OH_NNModel_AddTensorToModel(model, tensorDesc);
-        CHECKNEQ(returnCode, OH_NN_SUCCESS, OH_NN_FAILED, "Add forth TensorDesc to model failed.");
+        CHECKNEQ(returnCode, OH_NN_SUCCESS, OH_NN_FAILED, "Add fourth TensorDesc to model failed.");
 
         returnCode = OH_NNModel_SetTensorType(model, 3, OH_NN_TENSOR);
         CHECKNEQ(returnCode, OH_NN_SUCCESS, OH_NN_FAILED, "Set model tensor type failed.");

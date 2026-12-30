@@ -5,7 +5,7 @@
 <!--Owner: @rchdlee-->
 <!--Designer: @dpy2650-->
 <!--Tester: @cyakee; @baotianhao-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 - [AVCodec Kit简介](avcodec-kit-intro.md)
 - [AVCodec Kit指南配套示例代码](avcodec-kit-samples.md)

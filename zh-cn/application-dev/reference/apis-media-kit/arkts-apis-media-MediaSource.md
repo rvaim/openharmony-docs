@@ -4,9 +4,9 @@
 <!--Owner: @chennotfound-->
 <!--Designer: @chennotfound-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
-媒体数据信息。来源于[createMediaSourceWithUrl](arkts-apis-media-f.md#mediacreatemediasourcewithurl12)。
+媒体数据信息。来源于[createMediaSourceWithUrl()](arkts-apis-media-f.md#mediacreatemediasourcewithurl12)。
 
 > **说明：**
 >
@@ -58,7 +58,7 @@ import { HashMap } from '@kit.ArkTS';
 import { media } from '@kit.MediaKit';
 
 let headers: Record<string, string> = {"User-Agent" : "User-Agent-Value"};
-let mediaSource : media.MediaSource = media.createMediaSourceWithUrl("http://xxx",  headers);
+let mediaSource : media.MediaSource = media.createMediaSourceWithUrl("http://example.com/video1.mp4",  headers);
 let uuid: number = 1;
 let requests: HashMap<number, media.MediaSourceLoadingRequest> = new HashMap();
 

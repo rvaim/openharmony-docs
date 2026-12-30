@@ -96,7 +96,7 @@ export default class EntryAbility extends UIAbility {
 
 固定态软键盘为一种特定的避让区域类型，[AvoidAreaType](../reference/apis-arkui/arkts-apis-window-e.md#avoidareatype7)中对应为固定态软键盘（TYPE_KEYBOARD）类型，可以通过[getWindowAvoidArea()](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowavoidarea9)和[on('avoidAreaChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareachange9)动态监听软键盘避让区高度的变化。
 
-另外，开发者也可以通过[on('keyboardHeightChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onkeyboardheightchange7)接口监听软键盘的占用高度。与避让区域不同的是，此接口回调仅返回软键盘的高度数值（number），而[on('avoidAreaChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareachange9)的回调参数为[AvoidAreaOptions](../reference/apis-arkui/arkts-apis-window-i.md#avoidareaoptions12)，包含避让区域类型和对应的避让区域信息。
+另外，开发者也可以通过[on('keyboardHeightChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onkeyboardheightchange7)接口监听固定态软键盘高度变化。当软键盘从当前窗口唤出且与窗口存在重叠区域时，该接口回调返回当前键盘高度（number，单位为px）。而[on('avoidAreaChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareachange9)回调的入参为[AvoidAreaOptions](../reference/apis-arkui/arkts-apis-window-i.md#avoidareaoptions12)，包含避让区类型及其对应区域；使用该回调时，需先根据避让区类型判断是否为软键盘，再读取对应区域。
 
 ```ts
 import { UIAbility } from '@kit.AbilityKit';
@@ -172,6 +172,7 @@ export default class EntryAbility extends UIAbility {
 
 ```ts
 import { UIAbility } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 import { window } from '@kit.ArkUI';
 
 export default class EntryAbility extends UIAbility {
@@ -179,18 +180,22 @@ export default class EntryAbility extends UIAbility {
   onWindowStageCreate(windowStage: window.WindowStage) {
     console.info('onWindowStageCreate');
     // 获取应用主窗口
-    let windowClass: window.Window = windowStage.getMainWindowSync(); 
-    if (!windowClass) {
-      console.info('windowClass is null');
-    }
     try {
+      const windowClass: window.Window = windowStage.getMainWindowSync();
+      if (!windowClass) {
+        console.error('windowClass is null');
+        return;
+      }
       // 设置沉浸式布局
-      let promise = windowClass.setWindowLayoutFullScreen(true); 
-      // 判断当前窗口是否处于沉浸式布局
-      let isImmersiveLayout = windowClass.isImmersiveLayout();
-      console.info(`isImmersiveLayout: ${isImmersiveLayout}`);
+      windowClass.setWindowLayoutFullScreen(true).then(() => {
+        // 设置成功后，判断当前窗口是否处于沉浸式布局
+        const isImmersiveLayout = windowClass.isImmersiveLayout();
+        console.info(`isImmersiveLayout: ${isImmersiveLayout}`);
+      }).catch((err: BusinessError) => {
+        console.error(`Failed to set window layout or query immersive status. Cause code: ${err.code}, message: ${err.message}`);
+      });
     } catch (exception) {
-      console.error('Failed to obtain isImmersiveLayout. Cause: ' + JSON.stringify(exception));
+      console.error('Failed to set window layout to full-screen mode. Cause: ' + JSON.stringify(exception));
     }
   }
 }
@@ -476,10 +481,11 @@ module.json5配置示例如下：
 - 在启动后，可通过调用[setSupportedWindowModes()](../reference/apis-arkui/arkts-apis-window-WindowStage.md#setsupportedwindowmodes15)接口动态修改当前主窗口支持的窗口模式。
 
 > **说明：**
-> 
+>
 > 自由多窗下的可支持窗口模式可以采用多种方法进行配置，配置优先级为：
 >
-> 通过[setSupportedWindowModes](../reference/apis-arkui/arkts-apis-window-WindowStage.md#setsupportedwindowmodes15)接口配置 &gt; 通过StartAbility配置[StartOption](../reference/apis-ability-kit/js-apis-app-ability-startOptions.md#startoptions)中的supportWindowModes &gt; 使用metadata配置 &gt; 配置module.json5中[abilities](../quick-start/module-configuration-file.md#abilities标签)标签下的supportWindowMode属性。
+> 通过[setSupportedWindowModes](../reference/apis-arkui/arkts-apis-window-WindowStage.md#setsupportedwindowmodes15)接口配置 &gt; 通过StartAbility配置[StartOptions](../reference/apis-ability-kit/js-apis-app-ability-startOptions.md#startoptions)中的supportWindowModes &gt; 使用metadata配置 &gt; 配置module.json5中[abilities](../quick-start/module-configuration-file.md#abilities标签)标签下的supportWindowMode属性。
+
 
 ## 如何判断当前窗口是否为自由悬浮窗口模式
 
@@ -555,11 +561,31 @@ module.json5配置示例如下：
 
 ## 如何判断应用被部分遮挡或完全遮挡
 
-目前要判断当前窗口是否被遮挡有两个接口：
+- 可通过[on('windowVisibilityChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onwindowvisibilitychange11)监听窗口可见性。
 
-- [on('windowVisibilityChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onwindowvisibilitychange11)：监听窗口可见性，当回调为false时，表示当前窗口不可见，完全被遮挡；当回调返回true时，表示当前窗口可见，但不能区分是部分遮挡还是无遮挡。
+  当回调返回false时，表示当前窗口不可见；当回调返回true时，表示当前窗口可见，但无法区分是部分遮挡还是无遮挡。
 
-- [on('occlusionStateChanged')](../reference/apis-arkui/arkts-apis-window-Window.md#onocclusionstatechanged22)：监听窗口可见性，返回三种可见状态：无遮挡（表示完全可见，值为0）、部分遮挡（表示部分可见，值为1）、完全遮挡（表示不可见，值为2）。
+- 可通过[on('occlusionStateChanged')](../reference/apis-arkui/arkts-apis-window-Window.md#onocclusionstatechanged22)监听窗口可见性状态变化。
+
+  其回调函数参数（[OcclusionState](../reference/apis-arkui/arkts-apis-window-e.md#occlusionstate22)）可进一步判断窗口是否部分可见，返回三种结果：
+
+  - 无遮挡：表示完全可见，值为0。
+
+  - 部分遮挡：表示部分可见，值为1。
+
+  - 完全遮挡：表示完全不可见，值为2，包括窗口被完全遮挡、最小化或隐藏的场景。
+
+> **说明：**
+>
+> on('occlusionStateChanged')返回的窗口可见性状态与肉眼所见可能存在差异，具体包括以下场景：
+>
+> - **非主窗口的阴影区域**：阴影区域被遮挡也会计入遮挡范围。仅阴影区域被遮挡时，返回部分可见。可通过[setWindowShadowRadius()](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowshadowradius17)设置子窗口或全局悬浮窗的阴影半径。
+>
+> - **半透明上层窗口**：上层窗口非完全不透明时，不遮挡下层窗口，下层窗口仍判定为可见。
+>
+> - **动画中的窗口**：大多数处于动画效果下的窗口不遮挡下层窗口，下层窗口仍判定为可见。
+>
+> - **异形窗口蒙层**：窗口通过[setWindowMask()](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowmask12)设置蒙层时，即使掩码全为0，仍按原始矩形大小参与可见性计算。
 
 ## 如何判断设备是否开启了自由多窗
 
@@ -645,7 +671,7 @@ struct Index {
 
 当调用[resize()](../reference/apis-arkui/arkts-apis-window-Window.md#resize9-1)接口调整窗口大小时，窗口尺寸大小范围会受到[WindowLimits](../reference/apis-arkui/arkts-apis-window-i.md#windowlimits11)限制，具体尺寸限制范围可以通过[getWindowLimits](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/arkts-apis-window-window#getwindowlimits11)接口进行查询。
 
-调用[moveWindowTo()](../reference/apis-arkui/arkts-apis-window-Window.md#movewindowto9-1)接口调整窗口位置对窗口位置无限制。
+可以调用[moveWindowTo()](../reference/apis-arkui/arkts-apis-window-Window.md#movewindowto9-1)接口调整窗口位置。在自由窗口状态下，若主窗口或子窗口的标题栏移出屏幕可视区域，系统会自动回弹窗口以确保标题栏保持可见。该接口不建议在自由悬浮窗口模式以外的其他窗口模式下使用，且对非自由窗口状态下的主窗口无效。
 
 > **说明：**
 > 
@@ -718,9 +744,9 @@ windowClass.loadContent("pages/page2", storage, (err: BusinessError) => {
 
 ## 如何设置页面级亮度
 
-当前不支持设置页面级亮度，仅支持设置窗口级亮度。ArkUI页面能力可参考[组件导航和页面路由概述](../ui/arkts-navigation-introduction.md)。
+当前不支持独立设置页面级亮度，仅支持设置窗口级亮度。[setWindowBrightness()](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowbrightness9-1)用于设置主窗口亮度，窗口亮度在窗口处于前台且获焦时生效。ArkUI页面能力可参考[组件导航和页面路由概述](../ui/arkts-navigation-introduction.md)。
 
-应用若想实现页面级亮度调整，可以在进入特定页面时在主窗调用[setWindowBrightness()](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowbrightness9-1)调整亮度，在退出特定页面时，在主窗调用[setWindowBrightness()](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowbrightness9-1)传入-1，恢复为系统屏幕亮度。
+应用若想实现页面级的效果，可以在进入特定页面时在主窗调用[setWindowBrightness()](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowbrightness9-1)，将该页面所需的亮度设置为窗口亮度；退出该页面时，可调用同一接口并传入-1恢复系统屏幕亮度。该恢复方式因设备而异，详情请参见[如何恢复系统屏幕亮度](#如何恢复系统屏幕亮度)。
 
 ## 如何恢复系统屏幕亮度
 
@@ -795,9 +821,9 @@ try {
 
 **解决措施**
 
-系统的后续API版本中将提供新的字段修正。
+从API版本26.0.0开始，type字段已废弃，推荐使用windowType字段以获取准确的窗口类型。
 
-应用内创建窗口时需要指明窗口类型，开发者可以直接感知窗口类型，不必要通过此接口主动获取。
+应用内创建窗口时需要指明窗口类型，开发者可以直接感知窗口类型，无需再通过此接口主动获取。
 
 ## on('windowSizeChange')等监听回调中通过getWindowAvoidArea()接口获取到的避让区域数据不是最新的
 

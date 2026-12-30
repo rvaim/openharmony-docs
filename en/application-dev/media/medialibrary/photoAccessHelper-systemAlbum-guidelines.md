@@ -12,7 +12,7 @@ status: active
 <!--Owner: @yixiaoff-->
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=44007ac1b5cd06b64fa227aa7ccd83afe91fa357 translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 The photoAccessHelper module provides APIs for managing system albums, including **Favorites**, **Videos**, and **Screenshots**.

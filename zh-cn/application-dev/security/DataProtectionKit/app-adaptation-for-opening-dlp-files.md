@@ -104,7 +104,7 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
 
 2. 应用内支持打开选定的DLP文件。
 
-    使用该接口的前置条件：连接DLP凭据服务器。
+    打开选定DLP文件的前置条件：连接DLP凭据服务器。
 
     应用可以支持从最近打开列表、文件选择器中选择DLP文件，打开DLP文件的场景，按如下流程适配：
 
@@ -112,7 +112,7 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
 
     2.2 获取[UIAbilityContext](../../reference/apis-ability-kit/js-apis-app-ability-common.md#uiabilitycontext)的context。
 
-    2.3 调用context的[startAbility](../../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#startability)方法传入want参数，打开DLP文件。
+    2.3 调用context的[startAbility()](../../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#startability)方法传入want参数，打开DLP文件。
 
     <!-- @[dlp_prepareForOpenDlpFile](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DataProtectionKit/DLP/entry/src/main/ets/pages/Index.ets) -->
     
@@ -195,7 +195,7 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
   
 3. 应用内支持对DLP文件权限设置。
 
-    使用该接口的前置条件：连接DLP凭据服务器。
+    使用[startDLPManagerForResult()](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionstartdlpmanagerforresult11)接口的前置条件：连接DLP凭据服务器。
    
     应用内可以集成权限设置按钮，当已打开一个普通文件后，点击权限设置按钮，拉起DLP权限管理应用的模态设置权限页面，生成DLP文件。也可以在DLP沙箱分身中查看当前正在打开的DLP文件的操作权限。
 
@@ -203,7 +203,7 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
 
     3.1 普通应用内权限设置。
 
-    3.1.1 首先要有一个DLP权限应用有读写权限的文件（比如文件管理的文档目录下的文件）。
+    3.1.1 首先需要一个DLP权限应用可读写的文件。
 
     3.1.2 以无边框形式打开DLP权限管理应用。此方法只能在UIAbility上下文中调用。调用[startDLPManagerForResult()](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionstartdlpmanagerforresult11)，拉起DLP权限管理应用的设置权限页面，输入相关的授权账号信息，点击保存，在拉起的文件Picker中选择DLP文件的保存路径，保存DLP文件。
 
@@ -241,7 +241,7 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
     
     3.2. DLP沙箱分身内权限修改，查看和解除。
     
-    使用该接口的前置条件：连接DLP凭据服务器。
+    使用[startDLPManagerForResult()](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionstartdlpmanagerforresult11)接口的前置条件：连接DLP凭据服务器。
 
     3.2.1 如果当前的账号是DLP文件的创建者，则该用户拥有修改这个DLP文件权限或者解除这个DLP文件权限还原为普通文件的能力，调用[startDLPManagerForResult()](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionstartdlpmanagerforresult11)，拉起DLP权限管理应用的设置权限页面，在该页面中选择更改加密进行权限修改或者解除加密；如果当前账号拥有DLP文件只读或者编辑权限，调用以下代码则可以查看当前用户权限内容。
 
@@ -327,7 +327,7 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
 
 6. 获取当前可支持DLP方案的文件扩展名类型列表。
 
-    [getDLPSupportedFileTypes()](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissiongetdlpsupportedfiletypes)用于应用判断当前文件能否进行加密。
+    [getDLPSupportedFileTypes()](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissiongetdlpsupportedfiletypes)用于判断当前文件能否加密。
 
     <!-- @[dlp_getDLPSupportedFileTypes](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DataProtectionKit/DLP/entry/src/main/ets/pages/Index.ets) -->
     
@@ -416,7 +416,7 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
 
     8.2 普通应用已启动，可以感知到DLP沙箱分身打开的DLP文件。
 
-    DLP沙箱分身有打开DLP文件场景：普通应用可以订阅[on()](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissiononopendlpfile)或者取消[off()](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionoffopendlpfile)订阅本应用的DLP沙箱分身打开DLP文件的事件。
+    DLP沙箱分身有打开DLP文件场景：普通应用可以订阅[on('opendlpfile')](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissiononopendlpfile)或者取消[off('opendlpfile')](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionoffopendlpfile)订阅本应用的DLP沙箱分身打开DLP文件的事件。
 
     <!-- @[dlp_subscribe](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DataProtectionKit/DLP/entry/src/main/ets/pages/Index.ets) -->
     
@@ -540,13 +540,10 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
 
     - 原应用写配置，DLP沙箱分身读配置。
 
-    **应用与DLP沙箱分身数据共享**
-
-    - 每次调用设置配置信息接口会覆盖上次调用的设置内容。
-
-    - 出于数据防泄露考虑，DLP沙箱分身写配置需要在读取FUSE文件内容之前完成。
-    
-    **具体步骤**
+    > **说明：**
+    >
+    > - 每次调用设置配置信息接口会覆盖上次调用的设置内容。
+    > - 出于数据防泄露考虑，DLP沙箱分身写配置需要在读取FUSE文件内容之前完成。
 
     10.1 设置配置信息。
 
@@ -575,7 +572,7 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
 
     调用[cleanSandboxAppConfig()](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissioncleansandboxappconfig11)接口清理该应用的所有配置信息。
 
-    该接口只允许在普通应用中调用。
+    该接口只允许普通应用调用。
 
     <!-- @[dlp_cleanSandboxAppConfig](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DataProtectionKit/DLP/entry/src/main/ets/pages/Index.ets) -->
     
@@ -624,7 +621,7 @@ DLP文件所涉及的重要模块及其交互，如下图所示。文件所有�
 
 11. 查询当前系统是否提供DLP特性。
 
-    使用该接口的前置条件：连接DLP凭据服务器。
+    使用[isDLPFeatureProvided()](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionisdlpfeatureprovided12)接口的前置条件：连接DLP凭据服务器。
 
     [isDLPFeatureProvided()](../../reference/apis-data-protection-kit/js-apis-dlppermission.md#dlppermissionisdlpfeatureprovided12)用于查询当前系统是否提供DLP特性。
     

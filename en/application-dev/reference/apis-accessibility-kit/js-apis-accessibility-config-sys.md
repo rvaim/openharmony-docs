@@ -5,7 +5,7 @@
 <!--Owner: @fanzexuan-->
 <!--Designer: @z7o-->
 <!--Tester: @A_qqq-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=2bb8df0615b0ae984d1a8c4833b38850ad52e69a translatedAt=2026-11-06T08:11:21.029Z pushedAt=2026-11-09T12:45:56.860Z nl=1 -->
 
 The **accessibility.config** module provides APIs for configuring system accessibility features, including accessibility extension, high-contrast text, mouse buttons, and captions.

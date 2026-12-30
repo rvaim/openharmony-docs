@@ -18,22 +18,22 @@
 
 ## 开发示例
 
-以应用包com.ohos.example为例，如果是在example的应用沙箱路径“/data/storage/el1/bundle”下读写文件，[应用沙箱路径和真实物理路径的对应关系](./app-sandbox-directory.md#应用沙箱路径和真实物理路径的对应关系)这个文档可知，对应的真实物理路径为“/data/app/el1/bundle/public/&lt;PACKAGENAME&gt;”，即“/data/app/el1/bundle/public/com.ohos.example”。
+以应用包com.ohos.example为例，如果是在example的应用沙箱路径“/data/storage/el1/bundle”下读写文件，根据[应用沙箱路径和真实物理路径的对应关系](./app-sandbox-directory.md#应用沙箱路径和真实物理路径的对应关系)这个文档可知，对应的真实物理路径为“/data/app/el1/bundle/public/&lt;PACKAGENAME&gt;”，即“/data/app/el1/bundle/public/com.ohos.example”。
 
 推送命令示例如下：
 
-```
+```shell
 hdc file send ${待推送文件的本地路径} /data/app/el1/bundle/public/com.ohos.example/
 ```
 
 推送文件完成后，需要将文件的user_id、group_id设置为应用的user_id。应用的user_id查询命令如下，其中所在进程行第一列为该应用进程user_id：
 
-```
+```shell
 hdc shell ps -ef | grep com.ohos.example
 ```
 
 使用应用进程的user_id设置文件的user_id和group_id，命令如下：
-```
+```shell
 hdc shell chown ${user_id}:${user_id} ${文件路径}
 ```
 
@@ -41,7 +41,7 @@ hdc shell chown ${user_id}:${user_id} ${文件路径}
 
 在调试过程中，如果权限不对或文件不存在，开发者需要从调试进程视角切换为应用视角，以便直观分析权限及文件目录问题。视角切换命令如下：
 
-```
+```shell
 hdc shell                         // 进入shell
 ps -ef|grep [hapName]             // 通过ps命令找到对应应用的pid
 nsenter -t [hapPid] -m /bin/sh    // 通过上一步找到的应用pid进入对应应用的沙箱环境中

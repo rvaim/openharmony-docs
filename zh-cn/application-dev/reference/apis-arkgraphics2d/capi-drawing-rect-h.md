@@ -143,7 +143,7 @@ bool OH_Drawing_RectJoin(OH_Drawing_Rect* rect, const OH_Drawing_Rect* other)
 
 | 类型 | 说明 |
 | -- | -- |
-| bool | 返回操作执行结果。true表示成功，false表示失败，失败的原因可能是两个矩形至少有一个为NULL，或者other矩形的宽度或高度为0。 |
+| bool | 返回操作执行结果。true表示成功，false表示失败，失败的原因可能是两个矩形至少有一个为NULL，或者other矩形为空矩形。 |
 
 ### OH_Drawing_RectSetLeft()
 

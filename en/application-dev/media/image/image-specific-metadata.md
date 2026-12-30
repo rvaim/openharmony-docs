@@ -12,7 +12,7 @@ status: active
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=9a3a331df529e2ab197a262d8414f00e14451b79 translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 Starting from API version 23, you can use `ImageSource` to obtain specific metadata from various image formats, including GIF, HEIFS, DNG, WebP, PNG, JFIF, TIFF, and AVIS.

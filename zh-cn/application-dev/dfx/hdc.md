@@ -7,13 +7,13 @@
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
 
-hdc（OpenHarmony Device Connector）是提供给开发人员的命令行调试工具，用于与设备进行交互调试、数据传输、日志查看以及应用安装等操作。该工具支持在Windows/Linux/MacOS/OpenHarmony系统上运行，为开发者提供高效、便捷的设备调试能力。
+hdc（OpenHarmony Device Connector）是提供给开发人员的命令行调试工具，用于与设备进行交互调试、设备连接管理（USB/TCP/远程连接）、数据传输、日志查看、应用安装与卸载以及端口转发等操作。该工具支持在Windows/Linux/MacOS/OpenHarmony系统上运行，为开发者提供设备调试能力。
 
 hdc包含三部分：
 
 **客户端（client）**：运行在电脑端的进程，开发者在执行hdc命令时启动该进程，命令结束后进程自动退出。
 
-**服务器（server）**：运行在电脑端的后台服务进程，用来管理客户端进程和设备端守护进程之间的数据交互，设备发现等。
+**服务器（server）**：运行在电脑端的后台服务进程，用来管理客户端进程和设备端守护程序之间的数据交互，设备发现等。
 
 **守护程序（daemon）**：运行在调试设备端的进程，用来响应服务器发来的请求。
 
@@ -121,12 +121,12 @@ hdc -t connect-key shell echo "Hello world"
 
 | 参数 | 说明 |
 | -------- | -------- |
-| [-t](#连接指定的目标设备) | 通过设备标识符连接指定的目标设备。单台设备连接时为可选参数，连接多台设备时为必选参数。 |
-| [-l](#服务器进程日志) | 可选参数，指定运行时日志等级，范围为数字0-6，默认为3（LOG_INFO）。 |
+| [-t](#连接指定的目标设备) | 通过设备标识符（connect-key，USB连接时为设备序列号，网络无线连接时格式为IP:port，可通过hdc list targets查询）连接指定的目标设备。单台设备连接时为可选参数，连接多台设备时为必选参数。 |
+| [-l](#服务进程日志) | 可选参数，指定运行时日志等级，范围为数字0-6，默认为3（LOG_INFO）。 |
 | [-s](#远程连接场景) | 可选参数，指定客户端连接服务器时，服务进程的网络监听参数，格式为IP:port。 |
 | [-p](#快速执行命令) | 可选参数，绕过对服务进程的查询步骤，用于快速执行客户端命令。 |
 | [-m](#前台启动服务) | 可选参数，使用前台启动模式启动服务进程。 |
-| [-e](#创建正向端口转发任务) | 可选参数，指定在TCP端口转发时，本地监听的IP地址，默认是127.0.0.1。该参数必须和-m一起使用。<br/>使用-e参数指定监听地址时，如果监听地址不是本地回环地址（如127.0.0.1），需注意访问安全问题。<br/>**说明**：从API版本20开始，支持该接口。|
+| [-e](#创建正向端口转发任务) | 可选参数，指定在TCP端口转发时，本地监听的IP地址，默认是127.0.0.1。该参数必须和-m一起使用，单独使用时该参数不生效。<br/>使用-e参数指定监听地址时，如果监听地址不是本地回环地址（如127.0.0.1），需注意访问安全问题。<br/>**说明**：从API版本20开始，支持该接口。|
 
 ### 命令列表
 
@@ -144,8 +144,8 @@ hdc -t connect-key shell echo "Hello world"
 | [file send](#本地发送文件至远端设备) | 从本地发送文件至远端设备。 |
 | [file recv](#接收远端设备文件至本地) | 接收远端设备文件至本地。 |
 | [fport ls](#查询端口转发任务列表) | 列出全部转发端口任务。 |
-| [fport](#创建正向端口转发任务) | 设置正向端口转发任务：监听“主机端口”，接收请求并转发到“设备端口”。 |
-| [rport](#创建反向端口转发任务) | 设置反向端口转发任务：监听“设备端口”，接收请求并转发到“主机端口”。 |
+| [fport](#创建正向端口转发任务) | 设置正向端口转发任务：监听“电脑端端口”，接收请求并转发到“设备端端口”。 |
+| [rport](#创建反向端口转发任务) | 设置反向端口转发任务：监听“设备端端口”，接收请求并转发到“电脑端端口”。 |
 | [fport rm](#删除端口转发任务) | 删除指定的端口转发任务。 |
 | [start](#启动服务) | 启动hdc服务进程。 |
 | [kill](#终止服务) | 终止hdc服务进程。 |
@@ -159,8 +159,8 @@ hdc -t connect-key shell echo "Hello world"
 | [version](#查询hdc版本号) | 打印hdc版本信息，也可使用hdc -v打印版本信息。 |
 | [checkserver](#查询客户端和服务器进程版本) | 获取客户进程与服务进程版本信息。 |
 | [bugreport](#导出系统信息) | 导出系统信息。 |
-| [spawn-sub](#启动子服务器) | 启动子服务器。<br/>**说明**：从API版本26.0.0开始，支持该命令。 |
-| [killall-sub](#终止子服务器) | 终止子服务器。<br/>**说明**：从API版本26.0.0开始，支持该命令。 |
+| [spawn-sub](#启动子服务进程) | 启动子服务进程。<br/>**说明**：从API版本26.0.0开始，支持该命令。 |
+| [killall-sub](#终止子服务进程) | 终止子服务进程。<br/>**说明**：从API版本26.0.0开始，支持该命令。 |
 
 ## 基本使用方法
 
@@ -531,9 +531,7 @@ Set device run mode successful.
 >
 > 2. 如果能接收到远端设备的回应数据包，表明二者处于同一网络。
 >
-> 如不满足以上条件，切勿使用该命令进行切换。
->
-> 执行完毕后，远端守护程序将退出并重启，需要重新连接。
+> 执行完毕后，远端守护程序将退出并重启，需要重新连接。如果不在同一网段或者网络不可达，将无法通过TCP连接调试设备。
 
 ### 关闭网络连接通道
 
@@ -671,14 +669,18 @@ hdc install [-cwd path|-r|-s|-w waitingTime|-u userId|-p|-g|-h] src
 | 参数名 | 说明 |
 | -------- | -------- |
 | src | 应用安装包的文件路径。支持安装[HAP](../quick-start/hap-package.md)、应用内[HSP](../quick-start/in-app-hsp.md)。从API版本22开始，支持安装[APP应用包](../quick-start/application-package-glossary.md#app应用包)。 |
-| -cwd | 修改工作目录。<br>用于在应用安装时，切换src到指定path。例如，初始安装应用为test.hap，所在目录为C:\\，实际安装应用文件路径为C:\\test.hap；如果使用-cwd "D:\\"，实际安装应用文件路径为D:\\test.hap。 |
+| -cwd | 可选参数，修改工作目录。<br>用于在应用安装时，切换src到指定path。例如，初始安装应用为test.hap，所在目录为C:\\，实际安装应用文件路径为C:\\test.hap；如果使用-cwd "D:\\"，实际安装应用文件路径为D:\\test.hap。 |
 | -r | 可选参数，覆盖安装一个HAP/HSP。默认缺省，缺省时表示覆盖安装。 |
-| -s | 安装应用HSP时为必选参数，其他场景为可选参数。用于指定待安装应用间HSP的路径。指定目录的时候，每个路径目录下只能存在一个HSP。 |
+| -s | 安装应用间HSP时为必选参数，其他场景为可选参数。用于指定待安装应用间HSP的路径。从API版本24开始，当指定目录时，路径目录下可以存在多个同包名、不同模块名的HSP。API版本23及之前版本，路径目录下只能存在一个HSP。<br>**说明：**<br>应用间HSP不对三方应用开放，三方无法安装应用间HSP。 |
 | -w | 可选参数，安装HAP时指定bm工具等待时间，最短的等待时长为180s，最长的等待时长为600s，默认缺省为180s。 |
 | -u | 可选参数，指定[用户](../tools/bm-tool.md#userid)，默认在当前活跃用户下安装应用。 |
 | -p | 可选参数，指定待安装的HAP/HSP路径，多HAP/HSP应用可指定多HAP/HSP所在文件夹路径。从API版本22开始，支持指定待安装的APP路径，也可指定只存在一个APP的文件夹路径。 |
 | -g | 可选参数，安装调试包时支持[用户授权](../security/AccessToken/app-permission-mgmt-overview.md#user_grant用户授权)和[手动设置授权](../security/AccessToken/app-permission-mgmt-overview.md#manual_settings手动设置授权)。<br>仅对使用[debug模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)构建的应用生效；应用更新为使用[release模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-compilation-options-customizing-guide#section192461528194916)构建的版本时，取消已授予的用户授权和手动设置授权。<br>**说明**：从API版本24开始，支持该参数。 |
 | -h | 可选参数，显示bm模块[安装命令（install）](../tools/bm-tool.md#安装命令install)帮助信息。 |
+
+> **说明：**
+>
+> install命令的参数能力由bm模块提供，如果要查看最新完整的说明，请访问bm模块的[安装命令（install）](../tools/bm-tool.md#安装命令install)。
 
 **返回信息**：
 
@@ -788,28 +790,28 @@ AppMod finish
 
 | 命令 | 说明 |
 | -------- | -------- |
-| file send SOURCE DEST | 从本地发送文件至远端设备。 |
-| file recv DEST SOURCE | 从远端设备接收文件至本地。 |
+| file send LOCAL REMOTE | 从本地发送文件至远端设备。 |
+| file recv REMOTE LOCAL | 从远端设备接收文件至本地。 |
 
 ### 本地发送文件至远端设备
 
 命令格式如下：
 
 ```shell
-hdc file send [-a|-sync|-z|-m|-cwd path|-b bundlename] SOURCE DEST
+hdc file send [-a|-sync|-z|-m|-cwd path|-b bundlename] LOCAL REMOTE
 ```
 
 **参数**：
 
 | 参数名 | 说明 |
 | -------- | -------- |
-| SOURCE | 本地待传输的文件路径。 |
-| DEST | 远程目标文件路径。<br>从API版本21开始，媒体库文件支持通过hdc进行部分操作（低版本使用会提示[Fail]Error opening file: ...）。<br>媒体库文件路径：/mnt/data/\<uid\>/media_fuse/Photo/目录及其子目录，\<uid\>为当前用户的id。<br>通过hdc对媒体库操作指导参见[mediatool](../tools/mediatool.md)。|
+| LOCAL | 本地待传输的文件路径。 |
+| REMOTE | 远程目标文件路径。<br>从API版本21开始，媒体库文件支持通过hdc进行部分操作（低版本使用会提示[Fail]Error opening file: ...）。<br>媒体库文件路径：/mnt/data/\<uid\>/media_fuse/Photo/目录及其子目录，\<uid\>为当前用户的id。<br>媒体库操作更多信息参见[mediatool](../tools/mediatool.md)。|
 | -a | 保留文件修改时间戳。 |
 | -sync | 只传输文件mtime有更新的文件。<br/>mtime（modified timestamp）：修改后的时间戳。 |
-| -z | 通过LZ4格式压缩传输，此功能未开放，请勿使用。 |
+| -z | 通过LZ4格式压缩传输。 |
 | -m | 文件传输时同步文件DAC权限，uid，gid，MAC权限。<br/>DAC（Discretionary Access Control）：自主访问控制，<br/>uid（User identifier）：用户标识符（或用户ID），<br/>gid（Group identifier）：组标识符（或组ID），<br/>MAC（Mandatory Access Control）：强制访问控制（或非自主访问控制）。 |
-| -cwd | 修改工作目录。<br>用于在文件传输时，切换SOURCE到指定path。例如，初始发送文件为test，所在目录为/data，实际发送文件路径为/data/test；如果使用-cwd "/user/"，实际发送文件路径为/user/test。 |
+| -cwd | 修改工作目录。<br>用于在文件传输时，切换LOCAL到指定path。例如，初始发送文件为test，所在目录为/data，实际发送文件路径为/data/test；如果使用-cwd "/user/"，实际发送文件路径为/user/test。 |
 | -b | API版本15新增参数（低版本使用会提示[Fail]Unknown file option: -b），用于指定可调试应用包名。<br/>使用方法可参考[通过命令往应用沙箱目录中发送文件](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-device-file-explorer#section48216711204)。 |
 | bundlename | 指定可调试应用包名。 |
 
@@ -841,20 +843,20 @@ $ hdc file send D:\dest\新建目录 /mnt/data/100/media_fuse/Photo/相机/ # �
 命令格式如下：
 
 ```shell
-hdc file recv [-a|-sync|-z|-m|-cwd path|-b bundlename] DEST SOURCE
+hdc file recv [-a|-sync|-z|-m|-cwd path|-b bundlename] REMOTE LOCAL
 ```
 
 **参数**：
 
 | 参数名 | 说明 |
 | -------- | -------- |
-| SOURCE | 本地待接收的文件路径。 |
-| DEST | 远程待传输的文件路径。 <br>从API版本21开始，媒体库文件支持通过hdc进行部分操作（低版本使用会提示[Fail]Error opening file: ...）。<br>媒体库文件路径：/mnt/data/\<uid\>/media_fuse/Photo/目录及其子目录，\<uid\>为当前用户的id。<br>媒体库操作更多信息参见[mediatool](../tools/mediatool.md)。|
+| LOCAL | 本地待接收的文件路径。 |
+| REMOTE | 远程待传输的文件路径。 <br>从API版本21开始，媒体库文件支持通过hdc进行部分操作（低版本使用会提示[Fail]Error opening file: ...）。<br>媒体库文件路径：/mnt/data/\<uid\>/media_fuse/Photo/目录及其子目录，\<uid\>为当前用户的id。<br>媒体库操作更多信息参见[mediatool](../tools/mediatool.md)。|
 | -a | 保留文件修改时间戳。 |
-| -sync | 只传输文件mtime有更新的文件。<br/>mtime（modified timestamp）：修改后的时间戳。 |
-| -z | 通过LZ4格式压缩传输，此功能未开放，请勿使用。 |
-| -m | 文件传输时同步文件DAC权限，uid，gid，MAC权限。<br/>DAC（Discretionary Access Control）：自主访问控制，<br/>uid（User identifier）：用户标识符（或用户ID），<br/>gid（Group identifier）：组标识符（或组ID），<br/>MAC（Mandatory Access Control）：强制访问控制（或非自主访问控制）。 |
-| -cwd | 修改工作目录。<br>用于在文件传输时，切换SOURCE到指定path。例如，初始接收文件目录为/data/，如果使用-cwd "/user/"，实际接收文件目录为/user/。 |
+| -sync | 只传输文件mtime有更新的文件。 |
+| -z | 通过LZ4格式压缩传输。 |
+| -m | 文件传输时同步文件DAC权限，uid，gid，MAC权限（相关概念说明参见[本地发送文件至远端设备](#本地发送文件至远端设备)）。 |
+| -cwd | 修改工作目录。<br>用于在文件传输时，切换LOCAL到指定path。例如，初始接收文件目录为/data/，如果使用-cwd "/user/"，实际接收文件目录为/user/。 |
 | -b | API版本15新增参数，用于传输指定的可调试应用进程应用数据目录下的文件。<br/>使用方法可参考[从沙箱目录中下载文件到本地计算机](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-device-file-explorer#section48216711204)。 |
 | bundlename | 可调试应用进程的包名。 |
 
@@ -958,7 +960,7 @@ Forwardport result:OK
 
 ### 创建反向端口转发任务
 
-设置反向端口转发任务，系统将指定的“设备端口”转发到“主机端口”，命令格式如下：
+设置反向端口转发任务，将指定的“设备端端口”转发到“电脑端端口”，命令格式如下：
 
 ```shell
 hdc rport remotenode localnode
@@ -1022,8 +1024,8 @@ Remove forward ruler success, ruler:tcp:1234 tcp:1080
 | reconnect connect-key | 对已通过USB连接且由本机服务进程管理的目标设备重置会话并触发USB重新枚举。<br>connect-key为设备USB标识符，可通过`hdc list targets`查询。 |
 | server loglevel [level] | 查询或动态调整服务进程运行时的日志等级，无需重启服务进程。 |
 | -p | 绕过对服务进程的查询步骤，用于快速执行客户端命令。 |
-| -m | 使用前台启动模式启动服务进程。<br/>前台启动模式（添加-m参数）：实时打印服务日志到客户端窗口。<br/>后台启动模式（不添加-m参数）：客户端不打印服务日志，日志内容写入本地磁盘文件，具体文件存放路径可参考[服务器进程日志](#服务器进程日志)。 |
-| -e |  指定在TCP端口转发时，本地监听的IP地址，默认是127.0.0.1。该参数必须和-m一起使用。|
+| -m | 使用前台启动模式启动服务进程。<br/>前台启动模式（添加-m参数）：实时打印服务日志到客户端窗口。<br/>后台启动模式（不添加-m参数）：客户端不打印服务日志，日志内容写入本地磁盘文件，具体文件存放路径可参考[服务进程日志](#服务进程日志)。 |
+| -e |  指定在TCP端口转发时，本地监听的IP地址，默认是127.0.0.1。该参数必须和-m一起使用，单独使用时该参数不生效。|
 
 ### 启动服务
 
@@ -1161,9 +1163,9 @@ $ hdc server loglevel 7
 
 > **说明：**
 >
-> 1. 该命令仅调整服务进程（server）运行时的日志等级，不影响客户端进程（client）和设备端守护进程（daemon）的日志等级。
+> 1. 该命令仅调整服务进程（server）运行时的日志等级，不影响客户端进程（client）和设备端守护程序（daemon）的日志等级。
 >
-> 2. 调整结果仅在当前服务进程生命周期内有效。服务进程重启后，日志等级恢复为启动时配置的值，配置优先级参见[服务器进程日志](#服务器进程日志)和[OHOS_HDC_LOG_LEVEL](#ohos_hdc_log_level)。
+> 2. 调整结果仅在当前服务进程生命周期内有效。服务进程重启后，日志等级恢复为启动时配置的值，配置优先级参见[服务进程日志](#服务进程日志)和[OHOS_HDC_LOG_LEVEL](#ohos_hdc_log_level)。
 >
 > 3. 当等级设置为6（LOG_VERBOSE）时，服务进程同时开启libusb相关的增量日志输出，便于定位USB相关异常。
 >
@@ -1390,6 +1392,10 @@ hdc keygen FILE
 $ hdc keygen key 
 ```
 
+> **说明：**
+>
+> hdc调试鉴权无需单独生成密钥，常规设备调试无需执行该命令。
+
 ## 查询hdc版本号
 
 | 命令 | 说明 |
@@ -1498,7 +1504,7 @@ Manufacture: default
 ## hdc调试日志
 
 
-### 服务器进程日志
+### 服务进程日志
 
 
 **指定运行时日志等级**
@@ -1513,7 +1519,7 @@ hdc -l [level] [command]
 
 | 参数 | 说明 |
 | -------- | -------- |
-| [level] | 指定运行时日志等级，等级随数字递增。设置日志级别时会启用当前及以下所有等级类型。例如，设置日志等级为3，可打印1~3类型的所有日志。<br/>0：LOG_OFF<br/>1：LOG_FATAL<br/>2：LOG_WARN<br/>3：LOG_INFO<br/>4：LOG_DEBUG<br/>5：LOG_ALL<br/>6：LOG_LIBUSB |
+| [level] | 指定运行时日志等级，等级随数字递增。设置日志级别时会启用当前及以下所有等级类型。例如，设置日志等级为3，可打印1~3类型的所有日志。各等级含义详见[动态调整服务进程日志等级](#动态调整服务进程日志等级)章节。 |
 | command | hdc支持的命令。 |
 
 > **说明：**
@@ -1577,7 +1583,7 @@ hdc -l 5 start
 
 | 日志类型 | 日志名称格式 | 日志用途 | 备注 |
 | -------- | -------- | -------- | -------- |
-| 实时日志 | hdc.log | 实时记录服务器进程日志。 | 每次重启hdc服务进程，将会重命名原有日志并记录新的hdc.log。 |
+| 实时日志 | hdc.log | 实时记录服务进程日志。 | 每次重启hdc服务进程，将会重命名原有日志并记录新的hdc.log。 |
 | 历史日志临时文件 | hdc-%Y%m%d-%H%M%S.log | 转储历史日志归档生成的中间文件。 | 以时间2024年9月19日16:18:57.921为例，对应时间格式为：20240919-161857921，生成的日志临时文件名为：hdc-20240919-161857921.log。 |
 | 历史日志归档文件 | hdc-%Y%m%d-%H%M%S.log.tgz | 压缩存储历史日志。 | 归档文件为.tgz类型压缩文件，可使用解压工具进行解压查看。以历史日志临时文件名hdc-20240919-161857921.log为例，对应的历史日志归档文件名为：hdc-20240919-161857921.log.tgz，历史日志归档文件生成后，对应的历史日志临时文件将自动删除。 |
 | 实时日志缓存临时文件 | .hdc.cache.log | 实时日志产生的临时缓存。 | - |
@@ -1593,20 +1599,20 @@ hdc shell ls /data/log/hilog                          # 查看已落盘hilog日�
 hdc file recv /data/log/hilog {local_path}            # 获取hilog已落盘日志（包含内核日志，local_path为本地路径，不同系统有所区别，这里未列举实际示例）。
 ```
 
-## 子服务器管理
+## 子服务进程管理
 
 | 命令 | 说明 |
 | -------- | -------- |
-| spawn-sub | 启动子服务器。 |
-| killall-sub | 终止子服务器。 |
+| spawn-sub | 启动子服务进程。 |
+| killall-sub | 终止子服务进程。 |
 
 > **说明：**
 >
 > 从API版本26.0.0开始，支持此功能。
 
-### 启动子服务器
+### 启动子服务进程
 
-将指定USB设备与当前电脑端服务器连接断开，然后启动一个新的子服务器进程，并将USB设备连接到子服务器进程。命令格式如下：
+子服务进程用于将指定USB设备从主服务进程中隔离出来并单独管理，适用于需要隔离设备连接通道、独立访问指定设备的场景。该命令将指定USB设备与当前电脑端服务进程连接断开，然后启动一个新的子服务进程，并将USB设备连接到子服务进程。命令格式如下：
 
 ```shell
 hdc spawn-sub -i connect-key -o [IP:]port
@@ -1618,7 +1624,7 @@ hdc spawn-sub -i connect-key -o [IP:]port
 
 | 参数 | 说明 |
 | -------- | -------- |
-| connect-key | 指定子服务器连接的USB设备标识符。 |
+| connect-key | 指定子服务进程连接的USB设备标识符。 |
 | IP | 可选参数，指定监听的IP地址，支持IPv4和IPv6。不指定IP默认监听本机127.0.0.1。 |
 | port | 指定监听的端口，范围为1~65535。 |
 
@@ -1634,7 +1640,7 @@ hdc spawn-sub -i connect-key -o [IP:]port
 | USB device disconnected | 子服务进程USB连接已断开。 |
 | Only main server can spawn subserver | 不能通过子服务进程创建新的子服务进程。 |
 | Subprocess launch failed | 拉起子进程失败。 |
-| Subserver process exited | 子服务器进程已退出。 |
+| Subserver process exited | 子服务进程已退出。 |
 
 **使用方法**：
 
@@ -1643,9 +1649,9 @@ $ hdc spawn-sub -i connect-key -o [IP:]port
 Subserver connected successfully
 ```
 
-### 终止子服务器
+### 终止子服务进程
 
-将拉起的所有子服务器进程终止，命令格式如下：
+将拉起的所有子服务进程终止，命令格式如下：
 
 ```shell
 hdc killall-sub
@@ -1655,7 +1661,7 @@ hdc killall-sub
 
 | 返回信息 | 说明 |
 | -------- | -------- |
-| Kill subservers finish | 已终止所有的子服务器进程。 |
+| Kill subservers finish | 已终止所有的子服务进程。 |
 
 **使用方法**：
 
@@ -1680,7 +1686,7 @@ Kill subservers finish
 
 默认值：3。
 
-用于设置服务进程启动时的日志记录级别，日志级别详情参考：[服务器进程日志](#服务器进程日志)指定运行时日志等级章节。
+用于设置服务进程启动时的日志记录级别，日志级别详情参考：[服务进程日志](#服务进程日志)指定运行时日志等级章节。
 
 该环境变量仅在服务进程启动时生效。服务进程运行期间如需变更日志等级，可执行[hdc server loglevel](#动态调整服务进程日志等级)命令动态调整。
 
@@ -1735,7 +1741,7 @@ Kill subservers finish
 
 用于设置电脑端子服务进程可落盘日志文件的数量，取值范围为[1, 20]的整数；超过20则自动截断为20；0或负数表示不允许日志落盘。
 
-子服务器进程的日志落盘在TEMP目录下的.hdc_subserver目录内。不同平台TEMP目录位置存在差异，可参考[服务器进程日志](#服务器进程日志)下“日志获取”中的表格说明。
+子服务进程的日志落盘在TEMP目录下的.hdc_subserver目录内。不同平台TEMP目录位置存在差异，可参考[服务进程日志](#服务进程日志)下“日志获取”中的表格说明。
 
 从API版本26.0.0开始，支持该参数。
 
@@ -1814,9 +1820,13 @@ MacOS环境：
 
 4. 启用设备的USB调试模式。
 
-5. 当设备出现授权信任弹窗，请点击“信任”或“永久信任”。
+5. 当设备出现授权信任弹窗时，请点击“信任”或“永久信任”。
 
 6. 设备执行恢复出厂设置操作。
+
+   > **注意：**
+   >
+   > 恢复出厂设置将清除设备上的全部数据且不可恢复，操作前请提前备份设备中的重要数据。
 
 **情况二**：
 
@@ -1956,7 +1966,7 @@ Linux和MacOS系统非管理员角色运行hdc后，使用USB方式连接设备�
 
 > **注意：**
 >
-> 开启非管理员角色的USB设备操作权限可以解决在Linux环境在非管理员权限下使用hdc因权限不足无法找到设备的情况。但权限最大化可能存在潜在安全问题，请开发者根据使用场景自行评估是否开启此权限。
+> 开启非管理员角色的USB设备操作权限可以解决在Linux环境下以非管理员权限使用hdc因权限不足无法找到设备的情况。但权限最大化可能存在潜在安全问题，请开发者根据使用场景自行评估是否开启此权限。
 
 ### hdc无法运行
 
@@ -2087,7 +2097,7 @@ hdc命令执行后未输出预期内容，可能涉及以下场景。
 
 2. 检查设备管理是否有HDC Device。
 
-3. 执行hdc kill关闭服务器进程后，执行hdc -l5 start收集日志（hdc.log位于执行端TEMP目录下，不同平台目录位置存在差异，可参考[服务器进程日志](#服务器进程日志)）。
+3. 执行hdc kill关闭服务器进程后，执行hdc -l5 start收集日志（hdc.log位于执行端TEMP目录下，不同平台目录位置存在差异，可参考[服务进程日志](#服务进程日志)）。
 
 4. 通过hdc.log日志定位相关问题。
 
@@ -2686,17 +2696,17 @@ The parameter is missing, correct your input by referring below: Usage...
 
 **错误描述**
 
-1. 命令hdc file send [-b bundlename][SOURCE][DEST]缺少必要的参数。
+1. 命令hdc file send [-b bundlename][LOCAL][REMOTE]缺少必要的参数。
 
-2. 命令hdc file recv [-b bundlename][DEST][SOURCE]缺少必要的参数。
+2. 命令hdc file recv [-b bundlename][REMOTE][LOCAL]缺少必要的参数。
 
 **可能原因**
 
-命令指定-b参数时，缺少bundlename，SOURCE，DEST参数，命令详情参考[文件传输](#文件传输)。
+命令指定-b参数时，缺少bundlename，LOCAL，REMOTE参数，命令详情参考[文件传输](#文件传输)。
 
 **处理步骤**
 
-确认命令参数bundlename，SOURCE，DEST参数均不为空。
+确认命令参数bundlename，LOCAL，REMOTE参数均不为空。
 
 ### E005004 SDK或设备系统不支持-b参数
 
@@ -2710,9 +2720,9 @@ hdc file send/recv 命令带-b选项时，SDK中的hdc或设备系统版本不�
 
 **可能原因**
 
-1. 场景一：执行命令hdc file send [-b bundlename] [SOURCE] [DEST]时，设备系统版本不支持-b选项。
+1. 场景一：执行命令hdc file send [-b bundlename] [LOCAL] [REMOTE]时，设备系统版本不支持-b选项。
 
-2. 场景二：执行命令hdc file recv [-b bundlename] [DEST] [SOURCE]时，SDK中的hdc不支持-b选项。
+2. 场景二：执行命令hdc file recv [-b bundlename] [REMOTE] [LOCAL]时，SDK中的hdc不支持-b选项。
 
 **处理步骤**
 
@@ -2750,19 +2760,19 @@ Remote path: xxx is invalid, no such file/directory or it's out of the applicati
 
 **错误描述**
 
-1. 命令hdc file send [-b bundlename][SOURCE][DEST]指定的DEST表示的路径不存在或已超出应用数据目录。
+1. 命令hdc file send [-b bundlename][LOCAL][REMOTE]指定的REMOTE表示的路径不存在或已超出应用数据目录。
 
-2. 命令hdc file recv [-b bundlename][SOURCE][DEST]指定的DEST表示的路径不存在或已超出应用数据目录。
+2. 命令hdc file recv [-b bundlename][REMOTE][LOCAL]指定的REMOTE表示的路径不存在或已超出应用数据目录。
 
 **可能原因**
 
 1. 场景一：远端路径不存在。
 
-2. 场景二：参数DEST包含 .. 路径跳转符号，处理跳转后，实际目录超出了应用数据根目录。
+2. 场景二：参数REMOTE包含 .. 路径跳转符号，处理跳转后，实际目录超出了应用数据根目录。
 
 **处理步骤**
 
-检查参数DEST指定的应用数据目录相对路径是否真实存在。
+检查参数REMOTE指定的应用数据目录相对路径是否真实存在。
 
 ### E006001 安装包路径非法
 

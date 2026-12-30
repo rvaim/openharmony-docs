@@ -48,36 +48,57 @@ AVRecorder详细的API说明请参考[AVRecorder API参考](../../reference/apis
 
 
 在CMake脚本中链接动态库。
+
+<!-- @[CMake_lib_avrecorder](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVRecorder/AVRecorder/entry/src/main/cpp/CMakeLists.txt) -->
+
 ```c++
 target_link_libraries(entry PUBLIC libavrecorder.so)
 ```
 
 使用[native_avformat.h](../../reference/apis-avcodec-kit/capi-native-avformat-h.md)相关接口时，需引入如下头文件。
+
+<!-- @[include_native_avformat_h](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVRecorder/AVRecorder/entry/src/main/cpp/avrecorder_ndk.cpp) -->
+
 ```c++
-#include <multimedia/player_framework/native_avformat.h>
+#include "multimedia/player_framework/native_avformat.h"
 ```
 
 并在CMake脚本中链接如下动态库。
+
+<!-- @[CMake_lib_native_media_core](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVRecorder/AVRecorder/entry/src/main/cpp/CMakeLists.txt) -->
+
 ```c++
 target_link_libraries(entry PUBLIC libnative_media_core.so)
 ```
 
 开发者通过引入[application_context.h](../../reference/apis-ability-kit/capi-application-context-h.md)头文件，使用程序框架服务相关API。
+
+<!-- @[include_application_context_h](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVRecorder/AVRecorder/entry/src/main/cpp/avrecorder_ndk.cpp) -->
+
 ```c++
-#include <AbilityKit/ability_runtime/application_context.h>
+#include "AbilityKit/ability_runtime/application_context.h"
 ```
 
 并在CMake脚本中链接如下动态库。
+
+<!-- @[CMake_lib_ability_runtime](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVRecorder/AVRecorder/entry/src/main/cpp/CMakeLists.txt) -->
+
 ```c++
 target_link_libraries(entry PUBLIC libability_runtime.so)
 ```
 
 开发者使用系统日志能力时，需引入如下头文件。
+
+<!-- @[include_hilog_h](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVRecorder/AVRecorder/entry/src/main/cpp/avrecorder_ndk.cpp) -->
+
 ```c++
-#include <hilog/log.h>
+#include "hilog/log.h"
 ```
 
 并需要在CMake脚本中链接如下动态库。
+
+<!-- @[CMake_lib_nativelogger](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVRecorder/AVRecorder/entry/src/main/cpp/CMakeLists.txt) -->
+
 ```c++
 target_link_libraries(entry PUBLIC libhilog_ndk.z.so)
 ```
@@ -284,7 +305,7 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so)
    #include "multimedia/media_library/media_asset_capi.h"
    #include "native_window/external_window.h"
    #include "hilog/log.h"
-   #include <AbilityKit/ability_runtime/application_context.h>
+   #include "AbilityKit/ability_runtime/application_context.h"
    
    static constexpr int32_t AUDIO_BITRATE = 112000;
    static constexpr int32_t AUDIO_CHANNELS = 2;

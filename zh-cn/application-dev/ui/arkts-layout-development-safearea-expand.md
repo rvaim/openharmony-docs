@@ -73,7 +73,7 @@
 
 - 绘制安全区域延伸
 
-  绘制安全区域延伸仅调整组件的可见绘制范围，目标组件及其前景继续按原有范围布局，不触发二次布局，也不影响子节点和兄弟节点的位置。
+  绘制安全区域延伸仅调整组件的可见绘制范围，目标组件及其前景继续按原有范围布局，也不影响子节点和兄弟节点的位置。
 
   > **说明：**
   >
@@ -618,7 +618,13 @@ struct CustomTabs {
 
 聊天或列表页面常带有半透明顶部标题栏和底部输入栏。本例使用Stack、safeAreaPadding、[List](../reference/apis-arkui/arkui-ts/ts-container-list.md)和clipContent（ContentClipMode.SAFE_AREA），放宽单个List子项的可见裁剪范围，使滚动子项经过标题栏、输入栏及系统栏下方时仍保持可见，而List本身仍在安全区域内布局并确保首尾项完整停靠。
 
-将List置于内层Stack中，通过上下safeAreaPadding为标题栏和输入栏预留空间。标题栏和输入栏放在同一个Column中，再由外层Stack叠放到List上方。通过background将标题栏和输入栏的半透明背景分别延伸至顶部和底部，两者内部的控件仍按安全区域布局。Column通过[hitTestBehavior](../reference/apis-arkui/arkui-ts/ts-universal-attributes-hit-test-behavior.md#hittestbehavior)设置为HitTestMode.Transparent，以便List接收滚动事件。
+具体步骤如下：
+
+1. 将List置于内层Stack中，通过上下safeAreaPadding()为标题栏和输入栏预留空间。
+2. 将标题栏和输入栏放在同一个Column中，再由外层Stack叠放到List上方。
+3. 通过background()将标题栏和输入栏的半透明背景分别延伸至顶部和底部，两者内部的控件仍按安全区域布局。
+4. 将Column的[hitTestBehavior()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-hit-test-behavior.md#hittestbehavior)设置为HitTestMode.Transparent，以便List接收滚动事件。
+5. 在List上调用clipContent()接口，并设置其值为ContentClipMode.SAFE_AREA，放宽滚动内容的裁剪范围。
 
 <!-- @[safe_area_expand_rolling](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/entry/src/main/ets/scenes/Rolling.ets) -->
 
@@ -977,7 +983,12 @@ struct Inset {
 
 当页面由多个视觉特征不同的区域组成时（例如横屏左右双区域或上下异色图文页），通常无需整页统一延伸，而是仅对需要铺展的局部区域按边延伸，其余区域维持默认避让。本例复用上文的trail_map.svg，使用Row、Stack、[Image](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md)和ignoreLayoutSafeArea，演示横屏路线详情页中仅左侧Image延伸至上下窗口边缘的效果。
 
-横屏路线详情页同时展示左侧Image与右侧路线说明。将ignoreLayoutSafeArea仅设置在左侧的Image上，地名标签作为Image的兄弟组件留在左侧安全区域内，右侧文字与按钮继续按Row常规布局避让系统栏。在横屏下切换Image延伸状态时，仅左侧Image会延伸至上下窗口边缘，右侧内容保持不变。
+具体步骤如下：
+
+1. 在Row中横向排列左侧Stack与右侧Column，Stack用于承载路线图，Column用于承载文字说明。
+2. 为左侧Image设置[LayoutPolicy.matchParent](../reference/apis-arkui/arkui-ts/ts-universal-attributes-size.md#layoutpolicy15)以占满父容器宽高，并调用[ignoreLayoutSafeArea()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#ignorelayoutsafearea20)接口使其延伸至上下窗口边缘。
+3. 将地名标签作为Image的兄弟组件留在左侧安全区域内，右侧文字与按钮继续按Row常规布局避让系统栏。
+4. 在横屏下切换Image延伸状态，观察仅左侧Image延伸、右侧内容保持不变的效果。
 
 <!-- @[safe_area_expand_columns](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/entry/src/main/ets/scenes/Columns.ets) -->
 

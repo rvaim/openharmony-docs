@@ -682,14 +682,15 @@ plainArray.forEach((value: string, index: number) => {
 
 ```ts
 // 不建议在forEach中使用add、remove、removeAt方法，因其可能导致迭代过程中的状态异常，建议使用for循环来进行安全的插入与删除操作。
-let plainArray = new PlainArray<string>();
+let safeArray = new PlainArray<string>();
 for (let i = 0; i < 10; i++) {
-  plainArray.add(i, "123");
+  safeArray.add(i, "123");
 }
 
 for (let i = 0; i < 10; i++) {
-  plainArray.remove(i);
+  safeArray.remove(i);
 }
+console.info("length after remove:", safeArray.length); // length after remove: 0
 ```
 
 ### [Symbol.iterator]

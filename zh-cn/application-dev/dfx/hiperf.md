@@ -87,7 +87,7 @@ See 'hiperf help [command]' for more information on a specific command.
 ### 性能数据采样记录
 
 
-1. 对进程ID为1234的进程采样10秒，设置回栈方式为fp（栈指针），采样频率1000次/秒，事件类型为hw-cpu-cycles和hw-instructions，采样文件保存至/data/local/tmp/perf.data。
+1. 对进程ID为1234的进程采样10秒，设置回栈方式为fp（帧指针），采样频率1000次/秒，事件类型为hw-cpu-cycles和hw-instructions，采样文件保存至/data/local/tmp/perf.data。
 
 
     ```shell
@@ -270,7 +270,7 @@ Supported events for hardware:
 | --exclude-thread | 不采集线程名，通过线程名排除特定线程的采样。多个线程名之间以逗号隔开。该参数不能和-a一起使用。 | 
 | --offcpu | 跟踪线程何时脱离CPU调度。 | 
 | -j | 分支堆栈采样，过滤器支持any、any_call、any_ret、ind_call、ind_jmp、cond、call。 | 
-| -s/--call-stack | 设置回栈模式，可设置为fp(栈指针)、dwarf(调试信息表)两种模式中的一种。 | 
+| -s/--call-stack | 设置回栈模式，可设置为fp(帧指针)、dwarf(调试信息表)两种模式中的一种。 | 
 | --kernel-callchain | 采集内核态堆栈，该参数必须和-s参数一起使用。 | 
 | --callchain-useronly | 仅收集用户态堆栈。 | 
 | --delay-unwind | 回栈模式被设置为dwarf时，设置此选项后调用栈会在录制后展开。 | 

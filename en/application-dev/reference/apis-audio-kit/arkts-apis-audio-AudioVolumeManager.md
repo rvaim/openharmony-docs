@@ -4,7 +4,7 @@
 <!--Owner: @songshenke-->
 <!--Designer: @hao-liangfei-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=bc6aac85f6d7d89b8604736e9b9c2d5c9f73ec44 translatedAt=2026-11-03T03:42:56.105Z pushedAt=2026-11-04T03:11:46.936Z nl=1 -->
 
 AudioVolumeManager is the volume management module in the audio system. This module provides audio volume management capabilities, including obtaining and setting app-level volume, obtaining audio stream volume and volume range, and listening for system and app-level volume changes. Use the APIs of this module to precisely control app volume or respond to system volume changes.

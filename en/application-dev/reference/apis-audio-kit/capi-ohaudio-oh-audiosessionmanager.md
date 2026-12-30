@@ -4,7 +4,7 @@
 <!--Owner: @funny_sunix-->
 <!--Designer: @hao-liangfei-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=4668bc4b53b5c9c23a264fad81f485775a14d0a9 translatedAt=2026-11-03T04:21:58.549Z pushedAt=2026-11-04T03:11:47.005Z nl=1 -->
 
 ```c

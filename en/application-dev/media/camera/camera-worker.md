@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=98ea5ae5d76a26367e30b31b818672e8abc34089 translatedAt=2026-12-08T02:45:57.498Z nl=1 -->
 
 The primary role of [Worker](../../arkts-utils/worker-introduction.md) is to provide a multi-threaded runtime environment for apps. It allows an app to separate certain execution from the main thread and run a script in a background thread for time-consuming operations, thereby greatly preventing compute-intensive or high-latency tasks from blocking the main thread.

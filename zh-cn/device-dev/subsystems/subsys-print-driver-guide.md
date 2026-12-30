@@ -2,15 +2,18 @@
 
 本文档说明如何将 `testbackend` 打印驱动（backend + PPD）编译、部署到鸿蒙设备，完成从设备发现到打印的完整链路。
 
+> **注意：**
+> 从7.1.0版本开始，驱动安装应用（即包含DriverExtensionAbility、用于安装驱动文件的HAP应用）需要先申请受限开放权限（ACL权限）`ohos.permission.PRINTER_DRIVER`，未申请该权限直接安装会失败。请开发前阅读下文「驱动安装ACL权限申请」章节，提前完成权限申请（审核预计需3个工作日）。
+
 ## 项目结构
 
-```
+```text
 entry/libs/arm64-v8a/
 ├── testbackend          # CUPS backend 二进制（需编译）
 └── testbackend.ppd      # 打印机描述文件（直接使用）
 ```
 
-```
+```text
 entry/src/main/
 ├── ets/extensionAbility/DriverExtensionAbility.ets   # 驱动扩展入口
 └── module.json5                                       # 驱动安装配置
@@ -204,7 +207,7 @@ static int list_devices() {
 
 这是 backend 的核心能力入口。CUPS 在搜索打印机时会无参数调用所有 backend，backend 必须向 stdout 输出设备声明：
 
-```
+```text
 device-class device-uri "device-make-and-model" "device-info"
 ```
 
@@ -232,7 +235,7 @@ static bool validate_args(const int argc, const char* const argv[]) {
 
 CUPS 调用 backend 执行打印时，传入标准参数：
 
-```
+```text
 testbackend job-id user title copies options [file]
 ```
 
@@ -343,7 +346,7 @@ static int write_output_file(int input_fd, const std::string& output_file) {
 
 ## 编译
 
-编译环境搭建详见 **OpenHarmony打印扫描驱动开发指南1.9** 第三章。这里重点说明 BUILD.gn 的配置逻辑和 testbackend 的编译方式。
+编译环境搭建详见 **OpenHarmony打印扫描驱动开发指南1.10** 第三章。这里重点说明 BUILD.gn 的配置逻辑和 testbackend 的编译方式。
 
 ### BUILD.gn 配置解析
 
@@ -516,7 +519,32 @@ DevEco 默认 SDK 不识别 `type: "driver"`，需手动修改两处后重启：
 1. **module.json** — `extensionAbilities.type` 的枚举值中 `preview` 下面添加 `"driver"`
 2. **resource pattern** — 正则改为 `(^[$]profile:[0-9a-zA-Z_.]+|(?=.*[{])(?=.*[}])[0-9a-zA-Z_.{}]+)|(^(/[\w-]+)+(.[a-z]+)?)$|.*`
 
-> 具体操作见 OpenHarmony打印扫描驱动开发指南1.9 第 6.3 节（对应 (5.1) ~ (5.3) 小节）。
+> 具体操作见 OpenHarmony打印扫描驱动开发指南1.10 第 6.3 节（对应 (5.1) ~ (5.3) 小节）。
+
+## 驱动安装ACL权限申请（7.1.0版本起必读）
+
+从7.1.0版本开始，系统对驱动安装应用增加了权限校验：驱动安装应用必须持有受限开放权限（ACL权限）`ohos.permission.PRINTER_DRIVER`才能安装成功，未申请该权限直接安装会失败。因此开发驱动安装应用前，需要先完成该权限的申请。
+
+`ohos.permission.PRINTER_DRIVER`（允许应用管理打印系统）是受限开放权限（ACL权限），权限级别为system_basic，授权方式为系统授权（system_grant），支持Phone、Tablet和PC/2in1设备。该权限不允许应用直接声明使用，需通过HarmonyOS开发者中心申请，审核通过后才可在应用中使用。
+
+申请与配置步骤如下：
+
+1. **申请ACL权限**：参考[申请使用受限权限（ACL权限）](https://developer.huawei.com/consumer/cn/doc/doccenter-getting-started/agc-help-apply-acl-0000002394212138)在HarmonyOS开发者中心提交申请，申请时需如实填写业务使用场景（如"驱动安装应用需要安装、管理本品牌打印机驱动"）并按要求提交相关举证材料，审核预计3个工作日内反馈。权限说明参见[受限开放权限列表](https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/restricted-permissions#ohospermissionprinter_driver)。
+
+2. **声明权限**：在`entry/src/main/module.json5`的module下新增requestPermissions字段：
+
+   ```json5
+   "requestPermissions": [
+     {
+       "name": "ohos.permission.PRINTER_DRIVER"
+     }
+   ]
+   ```
+
+3. **重新签名**：ACL权限申请通过后，重新生成应用的签名Profile并重新对HAP签名，确保签名Profile中包含`ohos.permission.PRINTER_DRIVER`权限，否则安装仍会失败。
+
+> **说明：**
+> 本地安装（hdc install）和应用上架均要求先通过HarmonyOS开发者中心申请并获得该权限授权，未授权时安装会失败；应用上架时会校验应用是否严格按照申请场景使用该权限，请勿超范围使用。
 
 ## 部署 & 验证
 
@@ -526,16 +554,19 @@ DevEco 默认 SDK 不识别 `type: "driver"`，需手动修改两处后重启：
 hdc install entry-default-signed.hap
 ```
 
+> **注意：**
+> 从7.1.0版本开始，若驱动安装应用未申请ACL权限`ohos.permission.PRINTER_DRIVER`，或签名Profile中未包含该权限，HAP安装会失败。若安装时报权限校验不通过的错误，请按上文「驱动安装ACL权限申请」章节检查权限的申请、声明和签名配置。
+
 HAP 安装后驱动文件自动部署到设备：
 
-```
+```text
 /print_service/cups/serverbin/backend/testbackend     ← backend
 /print_service/cups/datadir/model/testbackend.ppd     ← PPD
 ```
 
 ### 数据流全链路
 
-```
+```text
 设备发现              添加打印机             发起打印
    │                    │                    │
    ▼                    ▼                    ▼
@@ -557,6 +588,8 @@ stdout 输出设备声明       ▼              testbackend 接收
 
 ## 参考
 
-- [OpenHarmony打印扫描驱动开发指南1.9](https://gitcode.com/openharmony/applications_print_spooler/blob/master/OpenHarmony%E6%89%93%E5%8D%B0%E6%89%AB%E6%8F%8F%E9%A9%B1%E5%8A%A8%E5%BC%80%E5%8F%91%E6%8C%87%E5%8D%971.9.md)
+- [OpenHarmony打印扫描驱动开发指南1.10](https://gitcode.com/openharmony/applications_print_spooler/blob/master/OpenHarmony%E6%89%93%E5%8D%B0%E6%89%AB%E6%8F%8F%E9%A9%B1%E5%8A%A8%E5%BC%80%E5%8F%91%E6%8C%87%E5%8D%971.10.md)
 - [CUPS Backend 规范](https://www.cups.org/doc/man-backend.html)
 - [OpenHarmony 打印框架](https://gitee.com/openharmony/print_print_fwk)
+- [受限开放权限（ohos.permission.PRINTER_DRIVER）](https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/restricted-permissions#ohospermissionprinter_driver)
+- [申请使用受限权限（ACL权限）](https://developer.huawei.com/consumer/cn/doc/doccenter-getting-started/agc-help-apply-acl-0000002394212138)

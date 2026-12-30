@@ -162,7 +162,7 @@ snapshot(cameras: Camera[], params: RenderTargetParameters[]): Promise\<RenderTa
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ---- | ---- | ---- | ---- |
-| cameras | [Camera](js-apis-inner-scene-nodes.md#camera)[] | 是 | 用于离屏渲染的相机列表。列表中的相机不能重复，且在屏渲染模式下不能包含场景的主相机（详见[Camera](js-apis-inner-scene-nodes.md#camera)）。离屏渲染相机会占用相机槽位，槽位规则及上限说明请参见[Camera](js-apis-inner-scene-nodes.md#camera)。<br>出现以下任一情况时，系统抛出错误码25603001：<br>- 相机数组为空；<br>- 相机数组中存在重复相机；<br>- 相机数组包含场景主相机；<br>- 离屏渲染后，场景总占用的相机槽位数超过上限。 |
+| cameras | [Camera](js-apis-inner-scene-nodes.md#camera)[] | 是 | 用于离屏渲染的相机列表。列表中的相机不能重复，且必须属于当前场景。离屏渲染相机会占用相机槽位，槽位规则及上限说明请参见[Camera](js-apis-inner-scene-nodes.md#camera)。<br>出现以下任一情况时，系统抛出错误码25603001：<br>- 相机数组为空；<br>- 相机数组中存在重复相机；<br>- 相机数组中存在不属于当前场景的相机；<br>- 离屏渲染后，场景总占用的相机槽位数超过上限。 |
 | params | [RenderTargetParameters](#rendertargetparameters)[] | 是 | 渲染目标参数列表与相机列表一一对应，用于指定每个渲染目标的尺寸等信息。<br>数组长度与相机数组长度不一致时抛出错误码25603002，渲染目标的宽度或高度小于或等于0时抛出错误码25603001。<br>系统先校验25603002（相机数组与渲染目标参数数组长度是否一致），再校验25603001（数组元素合法性）。 |
 
 **返回值：**
@@ -195,7 +195,7 @@ function snapshotTest(): void {
         return;
       }
       let sceneFactory = result.getResourceFactory();
-      // 创建离屏渲染相机，用于离屏渲染，不能使用主相机
+      // 创建离屏渲染相机，用于离屏渲染
       let offscreenCamera: Camera = await sceneFactory.createCamera({ name: "offscreenCamera" });
       offscreenCamera.position = { x: 0, y: 0, z: 3 };
       // 配置渲染目标参数，设置渲染目标的尺寸为512*512像素

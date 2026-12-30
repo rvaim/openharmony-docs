@@ -4,7 +4,7 @@
 <!--Owner: @hanzhengshi-->
 <!--Designer: @yangde_dy-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=6b885b838ace79912222a91118f2a6346fb31954 translatedAt=2026-09-16T03:51:06.932Z pushedAt=2026-09-21T08:33:52.667Z -->
 
 ```c

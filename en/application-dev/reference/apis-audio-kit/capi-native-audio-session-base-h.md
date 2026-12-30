@@ -4,7 +4,7 @@
 <!--Owner: @funny_sunix-->
 <!--Designer: @hao-liangfei-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=3d36812c4a136c7a59418fc31025e13e689793e2 translatedAt=2026-11-03T03:53:17.082Z pushedAt=2026-11-04T03:11:46.948Z nl=1 -->
 
 ## Overview

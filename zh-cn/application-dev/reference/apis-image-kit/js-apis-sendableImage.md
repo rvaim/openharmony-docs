@@ -4,7 +4,7 @@
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 本模块基于[Sendable](../../arkts-utils/arkts-sendable.md)对象，提供图片处理效果，包括通过属性创建PixelMap、读取图像像素数据、读取区域内的图片数据等。
 
@@ -2106,7 +2106,7 @@ createImageSource(buf: ArrayBuffer): ImageSource
 import { sendableImage } from '@kit.ImageKit';
 
 async function CreateImageSource() {
-  const buf: ArrayBuffer = new ArrayBuffer(96); // 96为需要创建的像素buffer大小，取值为：height * width *4。
+  const buf: ArrayBuffer = new ArrayBuffer(96); // 96为示例buffer大小，实际应传入未解码的图片数据（如JPEG、PNG等格式），不可传入RGBA、YUV等像素buffer数据。
   const sendableImageSourceObj: sendableImage.ImageSource = sendableImage.createImageSource(buf);
 }
 ```

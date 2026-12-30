@@ -81,13 +81,13 @@ export struct PageOne {
 
 系统提供了系统路由表和自定义路由表两种实现方式，此处以系统路由表为例。将子页面中写好的实例化方法与它的name（开发者自定义）在路由表配置文件中注册，配置文件需要自行创建，路径：`entry/src/main/resources/base/profile/router_map.json`。
 
-``` json5
+``` json
 {
   "routerMap": [
     {
-      "name": "basicPageOne", // 路由页面的唯一标识符
-      "pageSourceFile": "src/main/ets/pages/PageOne.ets", // 源码所在路径
-      "buildFunction": "PageOneBuilder" // 页面的实例化方法名称
+      "name": "basicPageOne", 
+      "pageSourceFile": "src/main/ets/pages/PageOne.ets", 
+      "buildFunction": "PageOneBuilder" 
     }
   ]
 }
@@ -198,7 +198,7 @@ NavPathStack可以通过Push相关的接口（如[pushPath](../reference/apis-ar
 
 2. 带返回回调的跳转：跳转时添加onPop回调，能在页面出栈时获取返回信息，并进行处理。
 
-      <!-- @[PushPathByNameOnPop](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NavigationSample/entry/src/main/ets/pages/navigation/template4/PageOne.ets) -->
+      <!-- @[PushPathByNameOnPop](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NavigationSample/entry/src/main/ets/pages/navigation/template4/PageOne.ets) --> 
       
       ``` TypeScript
       let DOMAIN = 0x0000;
@@ -211,7 +211,7 @@ NavPathStack可以通过Push相关的接口（如[pushPath](../reference/apis-ar
 
 3. 带错误码的跳转：跳转结束会触发异步回调，返回错误码信息。
 
-      <!-- @[PushDestination](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NavigationSample/entry/src/main/ets/pages/navigation/template2/PageOne.ets) --> 
+      <!-- @[PushDestination](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NavigationSample/entry/src/main/ets/pages/navigation/template2/PageOne.ets) -->
       
       ``` TypeScript
       const DOMAIN = 0x0000;
@@ -224,7 +224,7 @@ NavPathStack可以通过Push相关的接口（如[pushPath](../reference/apis-ar
       });
       ```
 
-      <!-- @[PushDestinationByName](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NavigationSample/entry/src/main/ets/pages/navigation/template2/PageOne.ets) --> 
+      <!-- @[PushDestinationByName](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NavigationSample/entry/src/main/ets/pages/navigation/template2/PageOne.ets) -->
       
       ``` TypeScript
       const DOMAIN = 0x0000;
@@ -278,7 +278,7 @@ NavPathStack可以通过Replace相关接口（如[replacePath](../reference/apis
    this.pageStack.replacePathByName('pageTwo', 'PageTwo Param');
    ```
 
-   <!-- @[replaceDestination](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NavigationSample/entry/src/main/ets/pages/navigation/template2/PageOne.ets) --> 
+   <!-- @[replaceDestination](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NavigationSample/entry/src/main/ets/pages/navigation/template2/PageOne.ets) -->
    
    ``` TypeScript
    const DOMAIN = 0x0000;

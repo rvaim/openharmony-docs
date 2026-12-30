@@ -81,7 +81,7 @@ status: active
    ```
 
 
-5. OH_Drawing_SetTextStyleFontFamilies()接口可以用来指定字体家族名，从而实现使用指定字体。但使用主题字体，不需要使用OH_Drawing_SetTextStyleFontFamilies()接口指定字体，否则行为变更为优先使用指定字体，而不是主题字体。
+5. 创建文本样式对象。OH_Drawing_SetTextStyleFontFamilies()接口可用于指定字体家族名；但使用主题字体时无需调用该接口（示例仅调用OH_Drawing_CreateTextStyle()），否则会优先使用指定字体，而不是主题字体。
 
    <!-- @[theme_font_c_draw_text_step2](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/NDKThemFontAndCustomFontText/entry/src/main/cpp/samples/sample_bitmap.cpp) --> 
    

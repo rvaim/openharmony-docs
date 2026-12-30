@@ -4,7 +4,7 @@
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=7a61e77be4a6f0c2a53fec86e36cc9974b9916a8 translatedAt=2026-11-06T01:54:39.026Z pushedAt=2026-11-12T02:33:52.914Z nl=1 -->
 
 The **ImageSource** class is used to obtain image-related information.

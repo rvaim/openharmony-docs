@@ -4,7 +4,7 @@
 <!--Owner: @yixiaoff-->
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=6d4ec718e22999dd8a5ad5acdd716bed7f226e83 translatedAt=2026-11-03T07:05:06.221Z pushedAt=2026-11-04T03:11:19.957Z nl=1 -->
 
 Media asset progress handler, used to receive callbacks for the processing progress of media assets.

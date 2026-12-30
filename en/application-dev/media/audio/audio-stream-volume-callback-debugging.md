@@ -11,7 +11,7 @@ status: active
 <!--Owner: @songshenke-->
 <!--Designer: @songshenke-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=3d16b4837b3205a24e38d010c49cee7bec8a8275 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 When implementing volume change listening, you may encounter issues such as errors when registering a callback, the callback never being triggered, or the callback continuing to trigger after it is canceled. This document describes common issues related to the [on('streamVolumeChange')](../../reference/apis-audio-kit/arkts-apis-audio-AudioVolumeManager.md#onstreamvolumechange20)/[off('streamVolumeChange')](../../reference/apis-audio-kit/arkts-apis-audio-AudioVolumeManager.md#offstreamvolumechange20) callback APIs, including the relevant background knowledge, issue symptoms, and locating methods, and provides a directly comparable locating process to help you quickly troubleshoot and resolve issues.

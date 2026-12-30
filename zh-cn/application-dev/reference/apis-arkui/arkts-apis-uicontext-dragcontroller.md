@@ -32,7 +32,7 @@ executeDrag(custom: CustomBuilder \| DragItemInfo, dragInfo: dragController.Drag
 
 | 参数名   | 类型                                                         | 必填 | 说明                                                         |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| custom | [CustomBuilder](arkui-ts/ts-types.md#custombuilder8) \| [DragItemInfo](arkui-ts/ts-universal-events-drag-drop.md#dragiteminfo) | 是 | 拖拽发起后跟手效果所拖拽的对象。当仅需通过builder生成当次拖拽中显示的图片时，使用CustomBuilder；当需要同时提供pixelMap、builder或extraInfo等拖拽项信息时，使用DragItemInfo。 <br> **说明：** <br>CustomBuilder不支持全局builder。如果builder中使用了[Image](arkui-ts/ts-basic-components-image.md)组件，建议开启同步加载，即配置Image的[syncLoad](arkui-ts/ts-basic-components-image.md#syncload8)为true。该builder只用于生成当次拖拽中显示的图片。builder的根组件宽高为0时，无法生成拖拽显示的图片导致拖拽失败。builder的修改不会同步到当前正在拖拽的图片，对builder的修改需要在下一次拖拽时生效。 |
+| custom | [CustomBuilder](arkui-ts/ts-types.md#custombuilder8) \| [DragItemInfo](arkui-ts/ts-universal-events-drag-drop.md#dragiteminfo) | 是 | 拖拽发起后跟手效果所拖拽的对象。当仅需通过builder生成当次拖拽中显示的图片时，使用CustomBuilder；当需要同时提供pixelMap、builder或extraInfo等拖拽项信息时，使用DragItemInfo。 <br> **说明：** <br>CustomBuilder不支持全局builder。如果builder中使用了[Image](arkui-ts/ts-basic-components-image.md)组件，建议开启同步加载，即配置Image的[syncLoad()](arkui-ts/ts-basic-components-image.md#syncload8)为true。该builder只用于生成当次拖拽中显示的图片。builder的根组件宽高为0时，无法生成拖拽显示的图片导致拖拽失败。builder的修改不会同步到当前正在拖拽的图片，对builder的修改需要在下一次拖拽时生效。 |
 | dragInfo | [dragController.DragInfo](js-apis-arkui-dragController.md#draginfo) | 是   | 拖拽信息对象，用于指定发起拖拽的触摸点、拖拽过程中携带的数据、额外信息等拖拽配置信息。 |
 | callback | [AsyncCallback](../apis-basic-services-kit/js-apis-base.md#asynccallback)&lt;[dragController.DragEventParam](js-apis-arkui-dragController.md#drageventparam12)&gt; | 是 | 拖拽结束返回结果的回调，回调参数包括err和data：err表示错误信息，data表示拖拽事件结果；data.event为拖拽事件信息，仅包括拖拽结果，data.extraParams为拖拽事件额外信息。 |
 
@@ -115,7 +115,7 @@ executeDrag(custom: CustomBuilder \| DragItemInfo, dragInfo: dragController.Drag
 
 | 参数名   | 类型                                                         | 必填 | 说明                             |
 | -------- | ------------------------------------------------------------ | ---- | -------------------------------- |
-| custom | [CustomBuilder](arkui-ts/ts-types.md#custombuilder8) \| [DragItemInfo](arkui-ts/ts-universal-events-drag-drop.md#dragiteminfo) | 是 | 拖拽发起后跟手效果所拖拽的对象。当仅需通过builder生成当次拖拽中显示的图片时，使用CustomBuilder；当需要同时提供pixelMap、builder或extraInfo等拖拽项信息时，使用DragItemInfo。 <br> **说明：** <br>CustomBuilder不支持全局builder。如果builder中使用了[Image](arkui-ts/ts-basic-components-image.md)组件，应尽量开启同步加载，即配置Image的[syncLoad](arkui-ts/ts-basic-components-image.md#syncload8)为true。该builder只用于生成当次拖拽中显示的图片。builder的根组件宽高为0时，无法生成拖拽显示的图片导致拖拽失败。builder的修改不会同步到当前正在拖拽的图片，对builder的修改需要在下一次拖拽时生效。 |
+| custom | [CustomBuilder](arkui-ts/ts-types.md#custombuilder8) \| [DragItemInfo](arkui-ts/ts-universal-events-drag-drop.md#dragiteminfo) | 是 | 拖拽发起后跟手效果所拖拽的对象。当仅需通过builder生成当次拖拽中显示的图片时，使用CustomBuilder；当需要同时提供pixelMap、builder或extraInfo等拖拽项信息时，使用DragItemInfo。 <br> **说明：** <br>CustomBuilder不支持全局builder。如果builder中使用了[Image](arkui-ts/ts-basic-components-image.md)组件，应尽量开启同步加载，即配置Image的[syncLoad()](arkui-ts/ts-basic-components-image.md#syncload8)为true。该builder只用于生成当次拖拽中显示的图片。builder的根组件宽高为0时，无法生成拖拽显示的图片导致拖拽失败。builder的修改不会同步到当前正在拖拽的图片，对builder的修改需要在下一次拖拽时生效。 |
 | dragInfo | [dragController.DragInfo](js-apis-arkui-dragController.md#draginfo) | 是   | 拖拽信息对象。 |
 
 **返回值：**
@@ -235,7 +235,7 @@ createDragAction(customArray: Array&lt;CustomBuilder \| DragItemInfo&gt;, dragIn
 
 | 参数名   | 类型                                                         | 必填 | 说明                             |
 | --------      | ------------------------------------------------------------ | ---- | -------------------------------- |
-| customArray | Array&lt;[CustomBuilder](arkui-ts/ts-types.md#custombuilder8) \| [DragItemInfo](arkui-ts/ts-universal-events-drag-drop.md#dragiteminfo)&gt; | 是 | 拖拽发起后跟手效果所拖拽的对象。<br> **说明：** <br>CustomBuilder不支持全局builder。如果builder中使用了[Image](arkui-ts/ts-basic-components-image.md)组件，应尽量开启同步加载，即配置Image的[syncLoad](arkui-ts/ts-basic-components-image.md#syncload8)为true。builder用于生成拖拽中显示的图片。builder的根组件宽高为0时，无法生成拖拽显示的图片导致拖拽失败。builder的修改不会同步到当前正在拖拽的图片，对builder的修改需要在下一次拖拽时生效。 |
+| customArray | Array&lt;[CustomBuilder](arkui-ts/ts-types.md#custombuilder8) \| [DragItemInfo](arkui-ts/ts-universal-events-drag-drop.md#dragiteminfo)&gt; | 是 | 拖拽发起后跟手效果所拖拽的对象。<br> **说明：** <br>CustomBuilder不支持全局builder。如果builder中使用了[Image](arkui-ts/ts-basic-components-image.md)组件，应尽量开启同步加载，即配置Image的[syncLoad()](arkui-ts/ts-basic-components-image.md#syncload8)为true。builder用于生成拖拽中显示的图片。builder的根组件宽高为0时，无法生成拖拽显示的图片导致拖拽失败。builder的修改不会同步到当前正在拖拽的图片，对builder的修改需要在下一次拖拽时生效。 |
 | dragInfo | [dragController.DragInfo](js-apis-arkui-dragController.md#draginfo) | 是   | 拖拽信息对象。 |
 
 **返回值：**
@@ -255,149 +255,84 @@ createDragAction(customArray: Array&lt;CustomBuilder \| DragItemInfo&gt;, dragIn
 
 **示例：**
 
-1. 在EntryAbility.ets中获取UI上下文并保存至LocalStorage中。
+通过this.getUIContext()获取UIContext，再获取DragController对象创建并启动多对象拖拽。
 
-   ```ts
-   import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
-   import { hilog } from '@kit.PerformanceAnalysisKit';
-   import { window, UIContext } from '@kit.ArkUI';
+```ts
+import { dragController, UIContext } from '@kit.ArkUI';
+import { image } from '@kit.ImageKit';
+import { unifiedDataChannel } from '@kit.ArkData';
 
-   let uiContext: UIContext;
-   let localStorage: LocalStorage = new LocalStorage('uiContext');
+@Entry()
+@Component
+struct DragControllerPage {
+  private dragAction: dragController.DragAction | null = null;
+  customBuilders: Array<CustomBuilder | DragItemInfo> = new Array<CustomBuilder | DragItemInfo>();
 
-   export default class EntryAbility extends UIAbility {
-     storage: LocalStorage = localStorage;
+  @Builder
+  DraggingBuilder() {
+    Column() {
+      Text('DraggingBuilder')
+    }
+    .width(100)
+    .height(100)
+    .backgroundColor(Color.Blue)
+  }
 
-     onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
-       hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onCreate');
-     }
-
-     onDestroy(): void {
-       hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onDestroy');
-     }
-
-     onWindowStageCreate(windowStage: window.WindowStage): void {
-       // Main window is created, set main page for this ability
-       hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onWindowStageCreate');
-
-       windowStage.loadContent('pages/Index', this.storage, (err, data) => {
-         if (err.code) {
-           hilog.error(0x0000, 'testTag', 'Failed to load the content. Cause: %{public}s', JSON.stringify(err) ?? '');
-           return;
-         }
-         hilog.info(0x0000, 'testTag', 'Succeeded in loading the content. Data: %{public}s', JSON.stringify(data) ?? '');
-         windowStage.getMainWindow((err, data) => {
-           if (err.code) {
-             console.error(`Failed to obtain the main window. Cause:${err.message}`);
-             return;
-           }
-           let windowClass: window.Window = data;
-           uiContext = windowClass.getUIContext();
-           this.storage.setOrCreate<UIContext>('uiContext', uiContext);
-           // 获取UIContext实例
-         });
-       });
-     }
-
-     onWindowStageDestroy(): void {
-       // Main window is destroyed, release UI related resources
-       hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onWindowStageDestroy');
-     }
-
-     onForeground(): void {
-       // Ability has brought to foreground
-       hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onForeground');
-     }
-
-     onBackground(): void {
-       // Ability has back to background
-       hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onBackground');
-     }
-   }
-   ```
-
-2. 调用this.getUIContext().getSharedLocalStorage()获取共享LocalStorage，再获取DragController对象以执行后续拖拽操作。
-   ```ts
-   import { dragController, UIContext } from '@kit.ArkUI';
-   import { image } from '@kit.ImageKit';
-   import { unifiedDataChannel } from '@kit.ArkData';
-
-   @Entry()
-   @Component
-   struct DragControllerPage {
-     private dragAction: dragController.DragAction | null = null;
-     customBuilders: Array<CustomBuilder | DragItemInfo> = new Array<CustomBuilder | DragItemInfo>();
-     storages = this.getUIContext().getSharedLocalStorage();
-
-     @Builder
-     DraggingBuilder() {
-       Column() {
-         Text('DraggingBuilder')
-       }
-       .width(100)
-       .height(100)
-       .backgroundColor(Color.Blue)
-     }
-
-     build() {
-       Column() {
-         Button('多对象dragAction customBuilder拖拽').onTouch((event?: TouchEvent) => {
-           if (event) {
-             if (event.type == TouchType.Down) {
-               console.info('multi drag Down by listener');
-               this.customBuilders.push(() => {
-                 this.DraggingBuilder()
-               });
-               this.customBuilders.push(() => {
-                 this.DraggingBuilder()
-               });
-               this.customBuilders.push(() => {
-                 this.DraggingBuilder()
-               });
-               let text = new unifiedDataChannel.Text();
-               let unifiedData = new unifiedDataChannel.UnifiedData(text);
-               let dragInfo: dragController.DragInfo = {
-                 pointerId: 0,
-                 data: unifiedData,
-                 extraParams: ''
-               };
-               try {
-                 let uiContext: UIContext = this.storages?.get<UIContext>('uiContext') as UIContext;
-                 this.dragAction = uiContext.getDragController().createDragAction(this.customBuilders, dragInfo);
-                 if (!this.dragAction) {
-                   console.info('listener dragAction is null');
-                   return;
-                 }
-                 this.dragAction.on('statusChange', (dragAndDropInfo) => {
-                   if (dragAndDropInfo.status == dragController.DragStatus.STARTED) {
-                     console.info('drag has start');
-                   } else if (dragAndDropInfo.status == dragController.DragStatus.ENDED) {
-                     console.info('drag has end');
-                     if (!this.dragAction) {
-                       return;
-                     }
-                     // 拖拽结束后，清空拖拽背板数组并取消状态监听。
-                     this.customBuilders.splice(0, this.customBuilders.length);
-                     this.dragAction.off('statusChange');
-                   }
-                 });
-                 this.dragAction.startDrag().then(() => {
-                 }).catch((err: BusinessError) => {
-                   console.error(`Failed to start drag. Code: ${err.code}, message: ${err.message}`);
-                 });
-               } catch (err) {
-                 const error = err as BusinessError;
-                 console.error(`Failed to create dragAction. Code: ${error.code}, message: ${error.message}`);
-               }
-             }
-           }
-         }).margin({ top: 20 })
-       }
-       .width('100%')
-       .height('100%')
-     }
-   }
-   ```
+  build() {
+    Column() {
+      Button('多对象dragAction customBuilder拖拽').onTouch((event?: TouchEvent) => {
+        if (event) {
+          if (event.type == TouchType.Down) {
+            console.info('multi drag Down by listener');
+            this.customBuilders.push(() => {
+              this.DraggingBuilder()
+            });
+            this.customBuilders.push(() => {
+              this.DraggingBuilder()
+            });
+            this.customBuilders.push(() => {
+              this.DraggingBuilder()
+            });
+            let text = new unifiedDataChannel.Text();
+            let unifiedData = new unifiedDataChannel.UnifiedData(text);
+            let dragInfo: dragController.DragInfo = {
+              pointerId: 0,
+              data: unifiedData,
+              extraParams: ''
+            };
+            try {
+              const uiContext: UIContext = this.getUIContext();
+              this.dragAction = uiContext.getDragController().createDragAction(this.customBuilders, dragInfo);
+              this.dragAction.on('statusChange', (dragAndDropInfo) => {
+                if (dragAndDropInfo.status == dragController.DragStatus.STARTED) {
+                  console.info('drag has start');
+                } else if (dragAndDropInfo.status == dragController.DragStatus.ENDED) {
+                  console.info('drag has end');
+                  if (!this.dragAction) {
+                    return;
+                  }
+                  // 拖拽结束后，清空拖拽背板数组并取消状态监听。
+                  this.customBuilders.splice(0, this.customBuilders.length);
+                  this.dragAction.off('statusChange');
+                }
+              });
+              this.dragAction.startDrag().then(() => {
+              }).catch((err: BusinessError) => {
+                console.error(`Failed to start drag. Code: ${err.code}, message: ${err.message}`);
+              });
+            } catch (err) {
+              const error = err as BusinessError;
+              console.error(`Failed to create dragAction. Code: ${error.code}, message: ${error.message}`);
+            }
+          }
+        }
+      }).margin({ top: 20 })
+    }
+    .width('100%')
+    .height('100%')
+  }
+}
+```
 
 ![multi_drag](figures/multi_drag.gif)
 
@@ -421,7 +356,7 @@ getDragPreview(): dragController.DragPreview
 
 **示例：**
 
-请参考[animate](js-apis-arkui-dragController.md#animate11)示例。
+请参考[animate()](js-apis-arkui-dragController.md#animate11)示例。
 
 ## setDragEventStrictReportingEnabled<sup>12+</sup>
 
@@ -468,7 +403,7 @@ import { window, UIContext } from '@kit.ArkUI';
 
 cancelDataLoading(key: string): void
 
-当使用[startDataLoading](arkui-ts/ts-universal-events-drag-drop.md#startdataloading15)获取拖拽数据时，可调用该接口取消数据传输。仅可在拖拽释放后调用。
+当使用[startDataLoading()](arkui-ts/ts-universal-events-drag-drop.md#startdataloading15)获取拖拽数据时，可调用该接口取消数据传输。仅可在拖拽释放后调用。
 
 **原子化服务API：** 从API version 15开始，该接口支持在原子化服务中使用。
 
@@ -586,7 +521,7 @@ struct NormalEts {
 
 enableDropDisallowedBadge(enabled: boolean): void
 
-当拖拽数据类型与组件配置的[allowDrop](../apis-arkui/arkui-ts/ts-universal-attributes-drag-drop.md#allowdrop)允许接收的数据类型无交集时，可显示禁用角标。通常，当组件可以接收或处理拖拽数据，或当它返回DragBehavior.COPY向系统声明数据以复制方式处理时，拖拽对象会显示加号及数据编号的角标。如果返回DragBehavior.MOVE以向系统声明数据以剪切方式处理，拖拽对象将只显示数据编号的角标。当拖拽对象经过目标区域时，若系统决定或组件显式声明无法处理拖拽数据，可通过该方法设置是否显示拖拽禁止角标。该接口暂不支持[UIExtension](../apis-arkui/js-apis-arkui-uiExtension.md)。
+当拖拽数据类型与组件配置的[allowDrop()](../apis-arkui/arkui-ts/ts-universal-attributes-drag-drop.md#allowdrop)允许接收的数据类型无交集时，可显示禁用角标。通常，当组件可以接收或处理拖拽数据，或当它返回DragBehavior.COPY向系统声明数据以复制方式处理时，拖拽对象会显示加号及数据编号的角标。如果返回DragBehavior.MOVE以向系统声明数据以剪切方式处理，拖拽对象将只显示数据编号的角标。当拖拽对象经过目标区域时，若系统决定或组件显式声明无法处理拖拽数据，可通过该方法设置是否显示拖拽禁止角标。该接口暂不支持[UIExtension](../apis-arkui/js-apis-arkui-uiExtension.md)。
 
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
@@ -596,7 +531,7 @@ enableDropDisallowedBadge(enabled: boolean): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ------- | ---- | ------------------------------------------------------------ |
-| enabled | boolean | 是   | 当拖拽数据类型与组件配置的[allowDrop](../apis-arkui/arkui-ts/ts-universal-attributes-drag-drop.md#allowdrop)允许接收的数据类型无交集时，可显示禁用角标；当拖拽对象经过目标组件时，通过enableDropDisallowedBadge方法设置是否显示拖拽禁止角标。true表示显示拖拽禁止角标，false表示不显示拖拽禁止角标。未调用该接口时不显示拖拽禁止角标。 |
+| enabled | boolean | 是   | 当拖拽数据类型与组件配置的[allowDrop()](../apis-arkui/arkui-ts/ts-universal-attributes-drag-drop.md#allowdrop)允许接收的数据类型无交集时，可显示禁用角标；当拖拽对象经过目标组件时，通过enableDropDisallowedBadge方法设置是否显示拖拽禁止角标。true表示显示拖拽禁止角标，false表示不显示拖拽禁止角标。未调用该接口时不显示拖拽禁止角标。 |
 
 **示例：**
 

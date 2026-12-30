@@ -41,6 +41,10 @@ getLauncherAbilityInfos(bundleName: string, userId: number, callback: AsyncCallb
 
 ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
 
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+
 **系统能力：**
 
 SystemCapability.BundleManager.BundleFramework
@@ -71,6 +75,10 @@ getLauncherAbilityInfos(bundleName: string, userId: number) : Promise&lt;Array&l
 **需要权限：**
 
 ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
+
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
 
 **系统能力：**
 
@@ -235,6 +243,10 @@ getAllLauncherAbilityInfos(userId: number, callback: AsyncCallback&lt;Array&lt;L
 
 ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
 
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+
 **系统能力：**
 
 SystemCapability.BundleManager.BundleFramework
@@ -263,6 +275,10 @@ getAllLauncherAbilityInfos(userId: number) : Promise&lt;Array&lt;LauncherAbility
 **需要权限：**
 
 ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
+
+> **说明：**
+>
+> 跨用户查询时还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
 
 **系统能力：**
 

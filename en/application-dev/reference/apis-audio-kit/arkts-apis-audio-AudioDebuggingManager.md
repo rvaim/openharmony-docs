@@ -4,7 +4,7 @@
 <!--Owner: @boxwall-->
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 The audio debug manager is used for audio runtime debugging, including features such as retrieving snapshot information, to locate abnormal issues in scenarios such as audio playback, recording, loopback, and sessions.
 

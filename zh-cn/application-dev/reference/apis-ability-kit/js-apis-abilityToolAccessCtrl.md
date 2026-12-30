@@ -198,6 +198,7 @@ requestControlAppPermissionFromUser(context: Context, appInfo: AppInfo[]): Promi
 import { abilityToolAccessCtrl, common } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
+// 请在组件内获取context
 let context: Context = this.getUIContext().getHostContext() as common.UIAbilityContext;
 let appInfo: abilityToolAccessCtrl.AppInfo[] = [{
   bundleName: 'com.example.demo',

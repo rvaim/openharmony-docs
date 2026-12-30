@@ -12,7 +12,7 @@ status: active
 <!--Owner: @ZhengYong21-->
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 从API version 9开始，支持后台长时任务开发功能。应用配置后台长时任务可以支持应用后台录音。
 
@@ -119,7 +119,7 @@ status: active
 
 4. 停止录音并释放资源。
 
-   用户停止录音、录音异常中断或业务结束时，应用需要调用AudioCapturer的[release](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#release8)接口停止录音、释放音频采集资源，并同步取消录音类型长时任务。
+   用户停止录音、录音异常中断或业务结束时，应用需要先调用AudioCapturer的[stop](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#stop8)接口停止录音，再调用[release](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#release8)接口释放音频采集资源，并同步取消录音类型长时任务。
 
    <!-- @[background_task_cancel](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioVoIPCallSampleC/entry/src/main/ets/pages/AudioPlayer.ets) -->  
    

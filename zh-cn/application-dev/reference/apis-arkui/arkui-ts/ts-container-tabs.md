@@ -2003,7 +2003,7 @@ CommonModifier类型用于设置Tabs组件参数。
 
 | 类型         | 说明                                     |
 | ---------- | ---------------------------------------- |
-| import('../api/arkui/CommonModifier').[CommonModifier](ts-universal-attributes-attribute-modifier.md#自定义modifier) | 设置TabBar的通用属性。<br/>默认值：undefined |
+| import('../api/arkui/CommonModifier').[CommonModifier](../../../ui/arkts-user-defined-extension-attributeModifier.md#自定义modifier) | 设置TabBar的通用属性。<br/>默认值：undefined |
 
 ## TabsCacheMode<sup>19+</sup>枚举说明
 

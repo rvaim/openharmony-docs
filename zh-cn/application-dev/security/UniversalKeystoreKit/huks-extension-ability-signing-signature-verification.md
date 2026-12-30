@@ -25,7 +25,7 @@
 >
 > 1. 通过[HUKS_TAG_KEY_CLASS](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukstag)指定密钥类别为[HUKS_KEY_CLASS_EXTENSION](../../reference/apis-universal-keystore-kit/js-apis-huks.md#hukskeyclasstype22)，表示该密钥由外部密钥管理扩展管理。
 > 2. 三段式操作过程中，keyAlias参数需指定为resourceId。
-> 3. finishSession完成后会释放会话句柄。
+> 3. finishSession()完成后会释放会话句柄。
 > 4. 签名/验签是否需要PIN码认证取决于密钥用途：私钥签名需要PIN码认证，公钥验签无需。
 
 ## 规格

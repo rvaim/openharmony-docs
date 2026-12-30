@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=89e8688a6a8f9a4e9fe706e1070a26c408ef6a38 translatedAt=2026-12-03T11:03:21.517Z pushedAt=2026-12-04T04:46:15.871Z nl=1 -->
 
 ControlCenterQuery is used to check whether the camera controller is supported.

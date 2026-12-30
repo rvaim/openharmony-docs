@@ -91,6 +91,8 @@ status: active
 **示例1：** AbilityStage.onCreate中存在快启风险操作。
 
 ```TypeScript
+import { AbilityStage } from '@kit.AbilityKit';
+
 export class AppAbilityStage extends AbilityStage {
     onCreate() {
         this.readFile();
@@ -106,6 +108,8 @@ export class AppAbilityStage extends AbilityStage {
 1. 将快启风险操作后置到AbilityStage.onAboutToCreateAbility。
 
     ```TypeScript
+    import { AbilityStage } from '@kit.AbilityKit';
+
     export class AppAbilityStage extends AbilityStage {
         onAboutToCreateAbility() {
             this.readFile();
@@ -143,7 +147,7 @@ let tmp = new ClassA();
 
 **示例3：** C++的构造函数中存在快启风险操作。
 
-```TypeScript
+```C++
 static napi_module OpenPlatformModule = {
     .nm_version = 1,
     .nm_flags = 100,
@@ -175,6 +179,8 @@ extern "C" __attribute__((constructor)) void RegisterOpenPlatformModule(void) {
 以下示例中存在两类静态初始化：一是静态变量初始化，会读取文件；二是静态代码块执行，会进行网络访问。
 
 ```TypeScript
+import { AbilityStage } from '@kit.AbilityKit';
+
 export class AppAbilityStage extends AbilityStage {
     private a = 1;
     static data = AppAbilityStage.readFile();
@@ -197,12 +203,14 @@ export class AppAbilityStage extends AbilityStage {
 考虑到实际调整业务逻辑的困难，部分对外数据交互难以剥离。快启机制为开发者提供新的回调接口[onLaunchFromHyperSnap()](../reference/apis-ability-kit/js-apis-app-ability-abilityStage.md#onlaunchfromhypersnap24)，该回调接口仅在快启流程（而不是快启初始化流程）中执行，正常冷启动不执行该回调。开发者可以在该回调接口中重新请求外部数据进行同步，保证数据一致性。
 
 ```TypeScript
+import { AbilityStage } from '@kit.AbilityKit';
+
 export class AppAbilityStage extends AbilityStage {
     onCreate() {
-        this.initLanguage(language);
+        this.initLanguage(); // AbilityStage.onCreate中存在快启风险操作
     }
-    initLanguage(language) {
-        readFile(); // AbilityStage.onCreate中存在快启风险操作
+    initLanguage() {
+        this.readFile();
     }
     readFile() {
         // 从磁盘读取文件
@@ -211,12 +219,14 @@ export class AppAbilityStage extends AbilityStage {
 ```
 
 ```TypeScript
+import { AbilityStage } from '@kit.AbilityKit';
+
 export class AppAbilityStage extends AbilityStage {
     onLaunchFromHyperSnap() {
         this.updateLanguage(); // 在onLaunchFromHyperSnap中进行更新
     }
     updateLanguage() {
-        readFile();
+        this.readFile();
     }
 }
 ```
@@ -243,17 +253,20 @@ export class AppAbilityStage extends AbilityStage {
 通过上述实现，可保障应用更新后继续使用快启特性。
 
 ```TypeScript
+import { AbilityStage, UIAbility, hyperSnapManager } from '@kit.AbilityKit';
+
 export class LauncherAbility extends UIAbility {
     onCreate() {
         // ...
     }
 
-    onConfigChange(key: string, value: string) {
-        if (key == "enable_hyper_snap") {
-            if (value == "true") {
-                setHyperSnapEnabled(true);
+    // 云端配置变化回调（业务自定义方法，由应用的云端配置监听逻辑触发）
+    onCloudConfigChanged(key: string, value: string) {
+        if (key === 'enable_hyper_snap') {
+            if (value === 'true') {
+                hyperSnapManager.setHyperSnapEnabled(true);
             } else {
-                setHyperSnapEnabled(false);
+                hyperSnapManager.setHyperSnapEnabled(false);
             }
         }
     }
@@ -261,16 +274,17 @@ export class LauncherAbility extends UIAbility {
 
 export class AppAbilityStage extends AbilityStage {
     onCreate() {
-        const hyperSnapConfig = this.readConfigFromDB();
-        if (hyperSnapConfig === "true") {
-            setHyperSnapEnabled(true);
+        const hyperSnapConfig: string = this.readConfigFromDB();
+        if (hyperSnapConfig === 'true') {
+            hyperSnapManager.setHyperSnapEnabled(true);
         } else {
-            setHyperSnapEnabled(false);
+            hyperSnapManager.setHyperSnapEnabled(false);
         }
     }
 
-    readConfigFromDB() {
+    readConfigFromDB(): string {
         // 从数据库读取setHyperSnapEnabled参数
+        return '';
     }
 }
 ```
@@ -280,15 +294,19 @@ export class AppAbilityStage extends AbilityStage {
 系统对外提供了[requestRebuildHyperSnap()](../reference/apis-ability-kit/js-apis-app-ability-hyperSnapManager.md#hypersnapmanagerrequestrebuildhypersnap)接口，该接口支持应用在自己的业务逻辑中主动调用，清理当前快启初始化结果，在满足条件时重新进行快启初始化。
 
 ```TypeScript
+import { UIAbility, hyperSnapManager } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
 export class LauncherAbility extends UIAbility {
     onCreate() {
         // ...
         try {
             // ...
         } catch (error) {
-            // ...
-            requestRebuildHyperSnap(); // 开发者可根据业务在报错时重新生成快启初始化结果
-            // ...
+            let errMsg = (error as BusinessError).message;
+            console.error(`onCreate error: ${errMsg}`);
+            // 开发者可根据业务在报错时重新生成快启初始化结果
+            hyperSnapManager.requestRebuildHyperSnap();
         }
     }
 }
@@ -315,6 +333,8 @@ export class LauncherAbility extends UIAbility {
   建议采用动态import的方式在AbilityStage.onCreate中执行import动作。
 
   ```TypeScript
+  import { AbilityStage } from '@kit.AbilityKit';
+
   export class AppAbilityStage extends AbilityStage {
     onCreate() {
       // ...
@@ -323,10 +343,10 @@ export class LauncherAbility extends UIAbility {
     }
 
     async preLoadKit() {
-      await import('@ohos/common/src/..../1');
-      await import('@ohos/common/src/..../2');
+      // 按启动过程中的实际import顺序，动态import冷启动所需的模块
+      await import('../common/Constants');
+      await import('../common/ThemeModule');
       // ...
-      await import('@ohos/common/src/..../N');
     }
   }
 

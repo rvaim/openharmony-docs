@@ -12,7 +12,7 @@ status: active
 <!--Owner: @yixiaoff-->
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 从API版本26.1.0开始，支持合一动态照片能力，包括合一动态照片的判断、加载、拆分、合并、保存以及视频偏移量获取。
 

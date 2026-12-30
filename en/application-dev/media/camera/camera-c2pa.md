@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=0f7111398eaa2e982065663193a944ebec26b8aa translatedAt=2026-12-08T02:45:57.498Z nl=1 -->
 
 Starting from API version 26.0.1, you can add Content Credentials to captured photos to verify their origin and integrity. Use the signing APIs to sign a photo and optionally include an author name and ID. You can view the signing information in Gallery. Content Credentials are an industry standard for securely communicating the origin and history of media files. The standard was developed by the Coalition for Content Provenance and Authenticity (C2PA) and is supported by many leading companies.

@@ -423,6 +423,8 @@ getSubWindow(callback: AsyncCallback&lt;Array&lt;Window&gt;&gt;): void
 
 获取该WindowStage实例下的所有子窗口，使用callback异步回调。调用成功后返回所有子窗口对象数组。
 
+子窗通过[bindWindowCrossProcess()](arkts-apis-window-Window.md#bindwindowcrossprocess)绑定跨进程父窗（即[伴随式子窗](../../windowmanager/window-type-overview.md#辅助窗口)）后，该子窗不在本接口的返回结果中，子窗所在进程与跨进程父窗所在进程的WindowStage调用本接口均无法获取该子窗。
+
 **模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
@@ -476,6 +478,8 @@ export default class EntryAbility extends UIAbility {
 getSubWindow(): Promise&lt;Array&lt;Window&gt;&gt;
 
 获取该WindowStage实例下的所有子窗口，使用Promise异步回调。调用成功后返回所有子窗口对象数组。
+
+子窗通过[bindWindowCrossProcess()](arkts-apis-window-Window.md#bindwindowcrossprocess)绑定跨进程父窗（即[伴随式子窗](../../windowmanager/window-type-overview.md#辅助窗口)）后，该子窗不在本接口的返回结果中，子窗所在进程与跨进程父窗所在进程的WindowStage调用本接口均无法获取该子窗。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 

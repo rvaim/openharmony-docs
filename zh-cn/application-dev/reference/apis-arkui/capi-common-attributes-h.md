@@ -48,12 +48,12 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [ArkUI_SnapshotOptions* OH_ArkUI_CreateSnapshotOptions()](#oh_arkui_createsnapshotoptions) | 创建一个截图选项，当返回值不再使用时必须通过[OH_ArkUI_DestroySnapshotOptions](#oh_arkui_destroysnapshotoptions)释放。 |
+| [ArkUI_SnapshotOptions* OH_ArkUI_CreateSnapshotOptions()](#oh_arkui_createsnapshotoptions) | 创建一个截图选项，当返回值不再使用时必须通过[OH_ArkUI_DestroySnapshotOptions()](#oh_arkui_destroysnapshotoptions)释放。 |
 | [void OH_ArkUI_DestroySnapshotOptions(ArkUI_SnapshotOptions* snapshotOptions)](#oh_arkui_destroysnapshotoptions) | 销毁截图选项指针。 |
 | [int32_t OH_ArkUI_SnapshotOptions_SetScale(ArkUI_SnapshotOptions* snapshotOptions, float scale)](#oh_arkui_snapshotoptions_setscale) | 配置截图选项中的缩放属性。 |
 | [int32_t OH_ArkUI_SnapshotOptions_SetColorMode(ArkUI_SnapshotOptions* snapshotOptions, int32_t colorSpace, bool isAuto)](#oh_arkui_snapshotoptions_setcolormode) | 设置截图选项中的色彩空间。 |
 | [int32_t OH_ArkUI_SnapshotOptions_SetDynamicRangeMode(ArkUI_SnapshotOptions* snapshotOptions, int32_t dynamicRangeMode, bool isAuto)](#oh_arkui_snapshotoptions_setdynamicrangemode) | 设置截图选项中的动态范围模式。 |
-| [ArkUI_VisibleAreaEventOptions* OH_ArkUI_VisibleAreaEventOptions_Create()](#oh_arkui_visibleareaeventoptions_create) | 创建可见区域变化监听的参数，用于列表滚动曝光统计、图片或视频懒加载，以及在组件进入或离开屏幕时触发业务逻辑等场景。创建成功后，必须先完成相关参数配置和监听使用，使用完毕后调用[OH_ArkUI_VisibleAreaEventOptions_Dispose](#oh_arkui_visibleareaeventoptions_dispose)释放参数实例；调用Dispose后不得继续使用该参数实例。 |
+| [ArkUI_VisibleAreaEventOptions* OH_ArkUI_VisibleAreaEventOptions_Create()](#oh_arkui_visibleareaeventoptions_create) | 创建可见区域变化监听的参数，用于列表滚动曝光统计、图片或视频懒加载，以及在组件进入或离开屏幕时触发业务逻辑等场景。创建成功后，必须先完成相关参数配置和监听使用，使用完毕后调用[OH_ArkUI_VisibleAreaEventOptions_Dispose()](#oh_arkui_visibleareaeventoptions_dispose)释放参数实例；调用Dispose后不得继续使用该参数实例。 |
 | [void OH_ArkUI_VisibleAreaEventOptions_Dispose(ArkUI_VisibleAreaEventOptions* option)](#oh_arkui_visibleareaeventoptions_dispose) | 销毁可见区域变化监听的参数。 |
 | [int32_t OH_ArkUI_VisibleAreaEventOptions_SetRatios(ArkUI_VisibleAreaEventOptions* option, float* value, int32_t size)](#oh_arkui_visibleareaeventoptions_setratios) | 设置用于判断组件可见比例变化的阈值数组，可用于曝光统计、组件分阶段加载，以及根据可见比例控制媒体播放等场景。 |
 | [int32_t OH_ArkUI_VisibleAreaEventOptions_SetExpectedUpdateInterval(ArkUI_VisibleAreaEventOptions *option, int32_t value)](#oh_arkui_visibleareaeventoptions_setexpectedupdateinterval) | 设置开发者期望的更新间隔，用于控制可见区域比例的更新频率。较小的间隔适合需要及时感知可见区域变化的场景，但会增加计算开销；较大的间隔适合对实时性要求不高且需要降低计算开销的场景。 |
@@ -235,7 +235,7 @@ ArkUI_SnapshotOptions* OH_ArkUI_CreateSnapshotOptions()
 **描述：**
 
 
-创建一个截图选项，当返回值不再使用时必须通过[OH_ArkUI_DestroySnapshotOptions](#oh_arkui_destroysnapshotoptions)释放。
+创建一个截图选项，当返回值不再使用时必须通过[OH_ArkUI_DestroySnapshotOptions()](#oh_arkui_destroysnapshotoptions)释放。
 
 **起始版本：** 15
 
@@ -253,7 +253,7 @@ void OH_ArkUI_DestroySnapshotOptions(ArkUI_SnapshotOptions* snapshotOptions)
 
 **描述：**
 
-销毁由[OH_ArkUI_CreateSnapshotOptions](#oh_arkui_createsnapshotoptions)创建的截图选项对象。
+销毁由[OH_ArkUI_CreateSnapshotOptions()](#oh_arkui_createsnapshotoptions)创建的截图选项对象。
 
 **起始版本：** 15
 
@@ -261,7 +261,7 @@ void OH_ArkUI_DestroySnapshotOptions(ArkUI_SnapshotOptions* snapshotOptions)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_SnapshotOptions](capi-arkui-nativemodule-arkui-snapshotoptions.md)* snapshotOptions | 需要销毁的截图选项对象指针，用于释放通过[OH_ArkUI_CreateSnapshotOptions](#oh_arkui_createsnapshotoptions)创建的截图选项对象。 |
+| [ArkUI_SnapshotOptions](capi-arkui-nativemodule-arkui-snapshotoptions.md)* snapshotOptions | 需要销毁的截图选项对象指针，用于释放通过[OH_ArkUI_CreateSnapshotOptions()](#oh_arkui_createsnapshotoptions)创建的截图选项对象。 |
 
 ### OH_ArkUI_SnapshotOptions_SetScale()
 
@@ -279,7 +279,7 @@ int32_t OH_ArkUI_SnapshotOptions_SetScale(ArkUI_SnapshotOptions* snapshotOptions
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_SnapshotOptions](capi-arkui-nativemodule-arkui-snapshotoptions.md)* snapshotOptions | 截图选项对象指针。使用该参数前需先通过[OH_ArkUI_CreateSnapshotOptions](#oh_arkui_createsnapshotoptions)创建有效的截图选项对象，用于设置截图的缩放属性。 |
+| [ArkUI_SnapshotOptions](capi-arkui-nativemodule-arkui-snapshotoptions.md)* snapshotOptions | 截图选项对象指针。使用该参数前需先通过[OH_ArkUI_CreateSnapshotOptions()](#oh_arkui_createsnapshotoptions)创建有效的截图选项对象，用于设置截图的缩放属性。 |
 | float scale | 截图缩放值，用于控制截图输出的缩放比例。取值为大于0的浮点数，默认值为1.0。 |
 
 **返回：**
@@ -303,7 +303,7 @@ int32_t OH_ArkUI_SnapshotOptions_SetColorMode(ArkUI_SnapshotOptions* snapshotOpt
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_SnapshotOptions](capi-arkui-nativemodule-arkui-snapshotoptions.md)* snapshotOptions | 截图选项对象指针。使用该参数前需先通过[OH_ArkUI_CreateSnapshotOptions](#oh_arkui_createsnapshotoptions)创建有效的截图选项对象，用于设置截图的色彩空间。 |
+| [ArkUI_SnapshotOptions](capi-arkui-nativemodule-arkui-snapshotoptions.md)* snapshotOptions | 截图选项对象指针。使用该参数前需先通过[OH_ArkUI_CreateSnapshotOptions()](#oh_arkui_createsnapshotoptions)创建有效的截图选项对象，用于设置截图的色彩空间。 |
 | int32_t colorSpace | 指定截图使用的色彩空间。<br>如果知道需要截图的组件使用的色彩空间，可以通过colorSpace参数指定，并将isAuto设置为false，以达到预期的截图效果。<br>支持的取值为：3（RGB色域为Display P3类型，适用于需要保留Display P3广色域内容的场景）、4（RGB色域为sRGB类型，适用于普通显示设备和兼容性优先的场景）、27（RGB色域为DISPLAY BT2020类型，适用于目标设备支持BT2020色域的场景）。<br>默认值：4<br>仅当isAuto设置为false时，该参数设置生效。 |
 | bool isAuto | 是否由系统自动决定所使用的色彩空间。<br>true表示系统自动决定所使用的色彩空间。在不确定组件使用的色彩空间时，建议将isAuto设置为true，让系统根据实际情况自动决定使用的色彩空间。<br>false表示使用通过colorSpace字段设置的色彩空间类型进行截图。<br>默认值：false |
 
@@ -329,7 +329,7 @@ int32_t OH_ArkUI_SnapshotOptions_SetDynamicRangeMode(ArkUI_SnapshotOptions* snap
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_SnapshotOptions](capi-arkui-nativemodule-arkui-snapshotoptions.md)* snapshotOptions | 截图选项对象指针。使用该参数前需先通过[OH_ArkUI_CreateSnapshotOptions](#oh_arkui_createsnapshotoptions)创建有效的截图选项对象，用于设置截图的动态范围模式。 |
+| [ArkUI_SnapshotOptions](capi-arkui-nativemodule-arkui-snapshotoptions.md)* snapshotOptions | 截图选项对象指针。使用该参数前需先通过[OH_ArkUI_CreateSnapshotOptions()](#oh_arkui_createsnapshotoptions)创建有效的截图选项对象，用于设置截图的动态范围模式。 |
 | int32_t dynamicRangeMode | 指定截图使用的动态范围模式。<br>如果知道截图对象使用的动态范围模式，可通过dynamicRangeMode参数指定动态范围模式，并将isAuto设置为false，以达到预期的截图效果。<br>支持的取值为：[ArkUI_DynamicRangeMode](capi-image-h.md#arkui_dynamicrangemode)枚举值。其中，ARKUI_DYNAMIC_RANGE_MODE_HIGH适用于支持HDR显示的设备及HDR内容，ARKUI_DYNAMIC_RANGE_MODE_CONSTRAINT适用于需要兼容SDR的场景，ARKUI_DYNAMIC_RANGE_MODE_STANDARD适用于普通显示设备。<br>默认值：ARKUI_DYNAMIC_RANGE_MODE_STANDARD<br>仅当isAuto设置为false时，该参数设置生效。 |
 | bool isAuto | 是否由系统自动决定所使用的动态范围模式。<br>true表示系统自动决定所使用的动态范围模式。在不确定组件使用的动态范围模式时，建议将isAuto设置为true，让系统根据实际情况自动决定使用的动态范围模式。<br>false表示使用通过dynamicRangeMode字段设置的动态范围模式进行截图。<br>默认值：false |
 
@@ -347,7 +347,7 @@ ArkUI_VisibleAreaEventOptions* OH_ArkUI_VisibleAreaEventOptions_Create()
 
 **描述：**
 
-创建可见区域变化监听的参数，用于列表滚动曝光统计、图片或视频懒加载，以及在组件进入或离开屏幕时触发业务逻辑等场景。创建成功后，需先通过相关接口完成可见比例阈值、更新间隔等参数配置，再将该参数实例用于注册可见区域变化监听；系统根据配置的参数计算组件可见比例并触发相应监听事件。使用完毕后调用[OH_ArkUI_VisibleAreaEventOptions_Dispose](#oh_arkui_visibleareaeventoptions_dispose)释放参数实例；调用Dispose后不得继续使用该参数实例。
+创建可见区域变化监听的参数，用于列表滚动曝光统计、图片或视频懒加载，以及在组件进入或离开屏幕时触发业务逻辑等场景。创建成功后，需先通过相关接口完成可见比例阈值、更新间隔等参数配置，再将该参数实例用于注册可见区域变化监听；系统根据配置的参数计算组件可见比例并触发相应监听事件。使用完毕后调用[OH_ArkUI_VisibleAreaEventOptions_Dispose()](#oh_arkui_visibleareaeventoptions_dispose)释放参数实例；调用Dispose后不得继续使用该参数实例。
 
 **起始版本：** 17
 
@@ -365,7 +365,7 @@ void OH_ArkUI_VisibleAreaEventOptions_Dispose(ArkUI_VisibleAreaEventOptions* opt
 
 **描述：**
 
-销毁可见区域变化监听的参数。该参数实例应由[OH_ArkUI_VisibleAreaEventOptions_Create](#oh_arkui_visibleareaeventoptions_create)创建，调用Dispose后不得继续使用。
+销毁可见区域变化监听的参数。该参数实例应由[OH_ArkUI_VisibleAreaEventOptions_Create()](#oh_arkui_visibleareaeventoptions_create)创建，调用Dispose后不得继续使用。
 
 **起始版本：** 17
 
@@ -391,7 +391,7 @@ int32_t OH_ArkUI_VisibleAreaEventOptions_SetRatios(ArkUI_VisibleAreaEventOptions
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_VisibleAreaEventOptions](capi-arkui-nativemodule-arkui-visibleareaeventoptions.md)* option | 可见区域变化监听的参数实例。使用该参数前需先通过[OH_ArkUI_VisibleAreaEventOptions_Create](#oh_arkui_visibleareaeventoptions_create)创建有效的参数实例。 |
+| [ArkUI_VisibleAreaEventOptions](capi-arkui-nativemodule-arkui-visibleareaeventoptions.md)* option | 可见区域变化监听的参数实例。使用该参数前需先通过[OH_ArkUI_VisibleAreaEventOptions_Create()](#oh_arkui_visibleareaeventoptions_create)创建有效的参数实例。 |
 | float* value | 阈值数组。其中每个元素代表组件可见面积与组件自身面积的比值。默认情况下只计算父组件内的面积；当measureFromViewport设置为true且父组件的NODE_CLIP为false时，组件超出父组件区域的部分也会计入可见面积。每个阈值的取值范围为[0.0, 1.0]：接近0.0适合监听组件刚进入可见区域的场景，约为0.5适合监听组件大部分可见的场景，接近1.0适合监听组件完全或几乎完全可见的场景。建议根据业务对组件可见程度的要求选择阈值；如果开发者设置的阈值超出该范围，则会实际取值0.0或1.0。 |
 | int32_t size | 阈值数组中的元素数量，用于指定value参数所传入的阈值个数。取值应为非负整数，且应与value参数实际传入的阈值元素数量一致。 |
 
@@ -417,7 +417,7 @@ int32_t OH_ArkUI_VisibleAreaEventOptions_SetExpectedUpdateInterval(ArkUI_Visible
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_VisibleAreaEventOptions](capi-arkui-nativemodule-arkui-visibleareaeventoptions.md) *option | 可见区域变化监听的参数实例。使用该参数前需先通过[OH_ArkUI_VisibleAreaEventOptions_Create](#oh_arkui_visibleareaeventoptions_create)创建有效的参数实例。 |
+| [ArkUI_VisibleAreaEventOptions](capi-arkui-nativemodule-arkui-visibleareaeventoptions.md) *option | 可见区域变化监听的参数实例。使用该参数前需先通过[OH_ArkUI_VisibleAreaEventOptions_Create()](#oh_arkui_visibleareaeventoptions_create)创建有效的参数实例。 |
 | int32_t value | 开发者期望的更新间隔，单位为ms，用于控制可见区域比例的计算频率。取值应为非负整数，默认值为1000ms；未设置时使用默认值。 |
 
 **返回：**
@@ -442,7 +442,7 @@ int32_t OH_ArkUI_VisibleAreaEventOptions_SetMeasureFromViewport(ArkUI_VisibleAre
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_VisibleAreaEventOptions](capi-arkui-nativemodule-arkui-visibleareaeventoptions.md)* option | 可见区域变化监听的参数实例。使用该参数前需先通过[OH_ArkUI_VisibleAreaEventOptions_Create](#oh_arkui_visibleareaeventoptions_create)创建有效的参数实例。 |
+| [ArkUI_VisibleAreaEventOptions](capi-arkui-nativemodule-arkui-visibleareaeventoptions.md)* option | 可见区域变化监听的参数实例。使用该参数前需先通过[OH_ArkUI_VisibleAreaEventOptions_Create()](#oh_arkui_visibleareaeventoptions_create)创建有效的参数实例。 |
 | bool measureFromViewport | 设置可见区域计算模式。<br>当measureFromViewport设置为true时，系统在计算组件的可见区域时会考虑父组件的NODE_CLIP属性：父组件的NODE_CLIP为false时，组件超出父组件的区域也会计入可见区域；父组件的NODE_CLIP为true时，组件超出父组件的区域会被裁剪，不计入可见区域。当measureFromViewport设置为false时，系统不考虑NODE_CLIP属性，直接将组件超出父组件的部分视为不可见区域。<br>默认值：false |
 
 **返回：**
@@ -467,7 +467,7 @@ int32_t OH_ArkUI_VisibleAreaEventOptions_GetRatios(ArkUI_VisibleAreaEventOptions
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_VisibleAreaEventOptions](capi-arkui-nativemodule-arkui-visibleareaeventoptions.md)* option | 可见区域变化监听的参数实例。使用该参数前需先通过[OH_ArkUI_VisibleAreaEventOptions_Create](#oh_arkui_visibleareaeventoptions_create)创建有效的参数实例。 |
+| [ArkUI_VisibleAreaEventOptions](capi-arkui-nativemodule-arkui-visibleareaeventoptions.md)* option | 可见区域变化监听的参数实例。使用该参数前需先通过[OH_ArkUI_VisibleAreaEventOptions_Create()](#oh_arkui_visibleareaeventoptions_create)创建有效的参数实例。 |
 | float* value | 用于接收阈值数组的缓冲区，其中每个元素表示组件可见面积与组件自身面积的比值，取值范围为[0.0, 1.0]；数组容量由size参数指定。 |
 | int32_t* size | 阈值数组大小指针。调用前用于传入value缓冲区的容量，调用成功后用于返回实际阈值数组的元素数量。 |
 
@@ -493,7 +493,7 @@ int32_t OH_ArkUI_VisibleAreaEventOptions_GetExpectedUpdateInterval(ArkUI_Visible
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_VisibleAreaEventOptions](capi-arkui-nativemodule-arkui-visibleareaeventoptions.md)* option | 可见区域变化监听的参数实例。使用该参数前需先通过[OH_ArkUI_VisibleAreaEventOptions_Create](#oh_arkui_visibleareaeventoptions_create)创建有效的参数实例。 |
+| [ArkUI_VisibleAreaEventOptions](capi-arkui-nativemodule-arkui-visibleareaeventoptions.md)* option | 可见区域变化监听的参数实例。使用该参数前需先通过[OH_ArkUI_VisibleAreaEventOptions_Create()](#oh_arkui_visibleareaeventoptions_create)创建有效的参数实例。 |
 
 **返回：**
 
@@ -518,7 +518,7 @@ bool OH_ArkUI_VisibleAreaEventOptions_GetMeasureFromViewport(ArkUI_VisibleAreaEv
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_VisibleAreaEventOptions](capi-arkui-nativemodule-arkui-visibleareaeventoptions.md)* option | 可见区域变化监听的参数实例。使用该参数前需先通过[OH_ArkUI_VisibleAreaEventOptions_Create](#oh_arkui_visibleareaeventoptions_create)创建有效的参数实例。 |
+| [ArkUI_VisibleAreaEventOptions](capi-arkui-nativemodule-arkui-visibleareaeventoptions.md)* option | 可见区域变化监听的参数实例。使用该参数前需先通过[OH_ArkUI_VisibleAreaEventOptions_Create()](#oh_arkui_visibleareaeventoptions_create)创建有效的参数实例。 |
 
 **返回：**
 

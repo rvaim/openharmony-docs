@@ -11,8 +11,8 @@ status: active
 <!--Owner: @hanzhengshi-->
 <!--Designer: @yangde_dy-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=b0755e70f5fe6cf03940c8056152b19a1f4ce998 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
+<!--Adviser: @ningningW-->
+<!-- md-trans-meta sourceCommit=91a2924bb0ebda1205ec6bf09283650299f51648 translatedAt=2026-12-28T11:08:20.882Z nl=1 -->
 
 During development, applications often create asynchronous threads to perform video transcoding tasks to meet various requirements, including:
 
@@ -148,7 +148,6 @@ This example uses a Worker thread to perform asynchronous transcoding. For detai
    Receiving parameters:
 
    <!-- @[ExecuteTranscodingLogic](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVTranscoder/AsyncTranscoder/entry/src/main/ets/workers/task.ets) -->
-   
    ``` TypeScript
    // Receive the parameters.
    const sendableObject: SendableObject = event.data;
@@ -165,8 +164,9 @@ This example uses a Worker thread to perform asynchronous transcoding. For detai
    Executing transcoding logic:
 
    <!-- @[performingTranscoding](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVTranscoder/AsyncTranscoder/entry/src/main/ets/workers/task.ets) -->
-   
    ``` TypeScript
+   import { fileIo } from '@kit.CoreFileKit';
+   // ...
    async function doSome(context: common.Context) {
      console.info(`doSome in`);
      try {
@@ -177,23 +177,23 @@ This example uses a Worker thread to perform asynchronous transcoding. For detai
          console.info(`transcode complete`);
          await transcoder?.release()
          if (transcoder.fdDst != undefined) {
-           fs.closeSync(transcoder.fdDst);
+           fileIo.closeSync(transcoder.fdDst);
          }
          if (transcoder.fdSrc != undefined) {
-           fs.closeSync(transcoder.fdSrc.fd);
+           fileIo.closeSync(transcoder.fdSrc.fd);
          }
          // Send a message to the main thread when transcoding completes.
          workerPort.postMessage('complete');
        })
-   
+
        // Callback function for transcoding errors.
        transcoder.on('error', async (err: BusinessError) => {
          await transcoder?.release();
          if (transcoder.fdDst != undefined) {
-           fs.closeSync(transcoder.fdDst);
+           fileIo.closeSync(transcoder.fdDst);
          }
          if (transcoder.fdSrc != undefined) {
-           fs.closeSync(transcoder.fdSrc.fd);
+           fileIo.closeSync(transcoder.fdSrc.fd);
          }
        })
        // Callback function for updating the transcoding progress.
@@ -201,7 +201,7 @@ This example uses a Worker thread to perform asynchronous transcoding. For detai
          console.info(`AVTranscoder progressUpdate = ${progress}`);
          workerPort.postMessage(progress);
        })
-   
+
        try {
          // Obtain the file descriptor of the input file. H264_AAC.mp4 is a preset resource in the rawfile directory. Replace it with the actual one.
          let fileDescriptor = await context.resourceManager.getRawFd('H264_AAC.mp4');
@@ -210,11 +210,11 @@ This example uses a Worker thread to perform asynchronous transcoding. For detai
          console.error('Failed to get the file descriptor, please check the resource and path.');
        }
        let fdPath = context.filesDir + '/' + 'VID_' + Date.parse(new Date().toString()) + '.mp4';
-       let file = fs.openSync(fdPath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+       let file = fileIo.openSync(fdPath, fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.CREATE);
        let fd = file.fd;
        console.info(`file fd ${fd}`);
        transcoder.fdDst = file.fd;
-   
+
        let config: media.AVTranscoderConfig = {
          fileFormat: media.ContainerFormatType.CFT_MPEG_4, // Container format.
          audioCodec: media.CodecMimeType.AUDIO_AAC, // Audio encoding format.
@@ -232,17 +232,16 @@ This example uses a Worker thread to perform asynchronous transcoding. For detai
 4. Listen for the complete callback and send a message to the main thread when transcoding finishes.
 
    <!-- @[transcoderCompleteCallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVTranscoder/AsyncTranscoder/entry/src/main/ets/workers/task.ets) -->
-   
    ``` TypeScript
    // Callback function for the completion of transcoding.
    transcoder.on('complete', async () => {
      console.info(`transcode complete`);
      await transcoder?.release()
      if (transcoder.fdDst != undefined) {
-       fs.closeSync(transcoder.fdDst);
+       fileIo.closeSync(transcoder.fdDst);
      }
      if (transcoder.fdSrc != undefined) {
-       fs.closeSync(transcoder.fdSrc.fd);
+       fileIo.closeSync(transcoder.fdSrc.fd);
      }
      // Send a message to the main thread when transcoding completes.
      workerPort.postMessage('complete');

@@ -97,7 +97,7 @@ function getPixelMapFromRenderTarget(): void {
         return;
       }
       let sceneFactory = result.getResourceFactory();
-      // 创建离屏渲染相机，用于离屏渲染，不能使用主相机
+      // 创建离屏渲染相机，用于离屏渲染
       let offscreenCamera: Camera = await sceneFactory.createCamera({ name: "offscreenCamera" });
       offscreenCamera.position = { x: 0, y: 0, z: 3 };
       // 配置渲染目标参数，设置渲染目标的尺寸为512*512像素

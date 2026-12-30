@@ -12,7 +12,7 @@ status: active
 <!--Owner: @zyy0412-->
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=3644ebef14bfd118d066a940438deba3a1245137 translatedAt=2026-12-11T06:54:38.897Z nl=1 -->
 
 Starting from API version 26.0.0, Audio Kit supports recording system audio using AudioCapturer (ArkTS) or OH_AudioCapturer (C/C++). This topic describes how to implement this feature.

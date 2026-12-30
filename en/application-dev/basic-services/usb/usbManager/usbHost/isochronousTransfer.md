@@ -50,7 +50,7 @@ For more details about the APIs for device management and transfer modes, see [@
 
 ### How to Develop
 
-Connect a host to a device and use the **usbSubmitTransfer** API to transfer data. The following steps describe how to implement an interrupt transfer:
+Connect a host to a device and use the **usbSubmitTransfer** API to transfer data. The following steps describe how to implement an isochronous transfer:
 
 > **NOTE** 
 >
@@ -167,7 +167,7 @@ Connect a host to a device and use the **usbSubmitTransfer** API to transfer dat
    ```
 
 
-4. Obtain the endpoint for reading data through interrupt transfer.
+4. Obtain the endpoint for reading data through isochronous transfer.
 
    <!-- @[isochronousTransfer_getEndpoint](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/USB/USBManagerSample/entry/src/main/ets/pages/Index.ets) --> 
    

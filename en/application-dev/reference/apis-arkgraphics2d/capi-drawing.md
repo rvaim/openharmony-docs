@@ -26,7 +26,7 @@ The Drawing module provides functions such as 2D graphics rendering, text drawin
 | [drawing_color.h](capi-drawing-color-h.md) | Declares the functions related to the color in the drawing module.|
 | [drawing_color_filter.h](capi-drawing-color-filter-h.md) | Declares the functions related to the color filter in the drawing module.|
 | [drawing_color_space.h](capi-drawing-color-space-h.md) | Declares the functions related to the color space in the drawing module.|
-| [drawing_error_code.h](capi-drawing-error-code-h.md) | Declares the functions related to the error code in the drawing module.include native_drawing/drawing_error_code.h |
+| [drawing_error_code.h](capi-drawing-error-code-h.md) | Declares the functions related to the error code in the drawing module. |
 | [drawing_filter.h](capi-drawing-filter-h.md) | Declares the functions related to the filter in the drawing module.|
 | [drawing_font.h](capi-drawing-font-h.md) | Declares the functions related to the font in the drawing module.|
 | [drawing_font_collection.h](capi-drawing-font-collection-h.md) | Declares the functions related to the font collection in the drawing module.|
@@ -38,7 +38,7 @@ The Drawing module provides functions such as 2D graphics rendering, text drawin
 | [drawing_matrix.h](capi-drawing-matrix-h.md) | Declares the functions related to the matrix in the drawing module.|
 | [drawing_memory_stream.h](capi-drawing-memory-stream-h.md) | Declares the functions related to the memory stream in the drawing module.|
 | [drawing_path.h](capi-drawing-path-h.md) | Declares the functions related to the path in the drawing module.|
-| [drawing_path_effect.h](capi-drawing-path-effect-h.md) | Declares the functions related to the bitmap in the drawing module.|
+| [drawing_path_effect.h](capi-drawing-path-effect-h.md) | Declares the functions related to the path effect in the drawing module.|
 | [drawing_pen.h](capi-drawing-pen-h.md) | Declares the functions related to the pen in the drawing module.|
 | [drawing_pixel_map.h](capi-drawing-pixel-map-h.md) | Declares the functions related to the pixel map in the drawing module.|
 | [drawing_point.h](capi-drawing-point-h.md) | Declares the functions related to the coordinate point in the drawing module.|

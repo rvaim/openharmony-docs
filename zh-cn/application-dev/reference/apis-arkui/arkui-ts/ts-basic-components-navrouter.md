@@ -33,7 +33,7 @@ NavRouter()
 
 > **说明：**
 >
-> 从API version 9开始支持，从API version 13开始废弃，建议使用[NavPathStack](ts-basic-components-navigation.md#navpathstack10)和[navDestination](ts-basic-components-navigation.md#navdestination10)替代。
+> 从API version 9开始支持，从API version 13开始废弃，建议使用[NavPathStack](ts-basic-components-navigation.md#navpathstack10)和[navDestination()](ts-basic-components-navigation.md#navdestination10)替代。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -47,7 +47,7 @@ NavRouter(value: RouteInfo)
 
 > **说明：**
 >
-> 从API version 10开始支持，从API version 13开始废弃，建议使用[NavPathStack](ts-basic-components-navigation.md#navpathstack10)和[navDestination](ts-basic-components-navigation.md#navdestination10)替代。
+> 从API version 10开始支持，从API version 13开始废弃，建议使用[NavPathStack](ts-basic-components-navigation.md#navpathstack10)和[navDestination()](ts-basic-components-navigation.md#navdestination10)替代。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -108,7 +108,7 @@ mode(mode: NavRouteMode)
 
 > **说明：**
 >
-> 从API version 10开始支持，从API version 13开始废弃，建议使用[NavPathStack](ts-basic-components-navigation.md#navpathstack10)和[navDestination](ts-basic-components-navigation.md#navdestination10)替代。
+> 从API version 10开始支持，从API version 13开始废弃，建议使用[NavPathStack](ts-basic-components-navigation.md#navpathstack10)和[navDestination()](ts-basic-components-navigation.md#navdestination10)替代。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -132,7 +132,7 @@ onStateChange(callback: (isActivated: boolean) => void)
 
 > **说明：**
 >
-> 从API version 9开始支持，从API version 13开始废弃，建议使用[onShown](ts-basic-components-navdestination.md#onshown10)和[onHidden](ts-basic-components-navdestination.md#onhidden10)替代。
+> 从API version 9开始支持，从API version 13开始废弃，建议使用[onShown()](ts-basic-components-navdestination.md#onshown10)和[onHidden()](ts-basic-components-navdestination.md#onhidden10)替代。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 

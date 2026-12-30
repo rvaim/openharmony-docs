@@ -213,7 +213,7 @@ showWindow(options: ShowWindowOptions): Promise&lt;void&gt;
 
 **错误码：**
 
-以下错误码的详细介绍请参见[窗口错误码](errorcode-window.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[窗口错误码](errorcode-window.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | ------------------------------ |
@@ -1498,6 +1498,9 @@ getAvoidAreaInsets(): AvoidAreaInsets
 try {
   // windowClass为已创建/获取的Window实例
   let avoidAreaInsets = windowClass.getAvoidAreaInsets();
+  console.info('onAvoidAreaInsetsChange triggered. top: ' + avoidAreaInsets.top +
+  ', left: ' + avoidAreaInsets.left + ', right: ' + avoidAreaInsets.right +
+  ', bottom: ' + avoidAreaInsets.bottom);
 } catch (exception) {
   console.error(`Failed to obtain the avoid area insets. Cause code: ${exception.code}, message: ${exception.message}`);
 }
@@ -1884,7 +1887,7 @@ getImmersiveModeEnabledState(): boolean
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[窗口错误码](errorcode-window.md)。
+以下错误码的详细介绍请参见[窗口错误码](errorcode-window.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | -------------------------------------------- |
@@ -2529,7 +2532,7 @@ getStatusBarProperty(): StatusBarProperty
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[窗口错误码](errorcode-window.md)。
+以下错误码的详细介绍请参见[窗口错误码](errorcode-window.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | ------------------------------ |
@@ -3664,13 +3667,10 @@ onAvoidAreaInsetsChange(callback: Callback&lt;void&gt;): void
 
 ```ts
 const callback = () => {
-  // windowClass为已创建/获取的Window实例
-  let avoidAreaInsets = windowClass.getAvoidAreaInsets();
-  console.info('onAvoidAreaInsetsChange triggered. top: ' + avoidAreaInsets.top +
-  ', left: ' + avoidAreaInsets.left + ', right: ' + avoidAreaInsets.right +
-  ', bottom: ' + avoidAreaInsets.bottom);
+  // ...
 }
 try {
+  // windowClass为已创建/获取的Window实例
   windowClass.onAvoidAreaInsetsChange(callback);
 } catch (exception) {
   console.error(`Failed to enable the listener for avoid area insets changes. Cause code: ${exception.code}, message: ${exception.message}`);
@@ -5217,7 +5217,7 @@ on(type: 'windowStatusDidChange', callback: Callback&lt;WindowStatusType&gt;): v
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[窗口错误码](errorcode-window.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | ------------------------------ |
@@ -5254,7 +5254,7 @@ off(type: 'windowStatusDidChange', callback?: Callback&lt;WindowStatusType&gt;):
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[窗口错误码](errorcode-window.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | ------------------------------ |
@@ -8865,10 +8865,6 @@ setTouchableAreas(rects: Array&lt;Rect&gt;): Promise&lt;void&gt;
 
 **需要权限：** ohos.permission.SET_WINDOW_TOUCH_AREAS
 
-**设备行为差异：**
-
-在PC/2in1设备、Tablet设备的[电脑模式](../../windowmanager/window-terminology.md#pc-mode电脑模式)下，当窗口的大小或位置发生变化后，通过该接口设置的可触摸区域不会被重置；在其他设备和其他模式下，当窗口的大小或位置发生变化后，通过该接口设置的可触摸区域会被重置，需调用此接口重新设置。
-
 **参数：**
 
 | 参数名       | 类型                          | 必填 | 说明                           |
@@ -9858,6 +9854,8 @@ getParentWindow(): Window
 
 获取子窗口的父窗口。
 
+子窗通过[bindWindowCrossProcess()](#bindwindowcrossprocess)绑定跨进程父窗（即[伴随式子窗](../../windowmanager/window-type-overview.md#辅助窗口)）后，调用本接口将返回1300009错误码。
+
 **系统能力：** SystemCapability.Window.SessionManager
 
 **设备行为差异：**
@@ -9895,6 +9893,68 @@ try {
   console.info(`Succeeded in obtaining parent window properties. Property: ${JSON.stringify(properties)}`);
 } catch (exception) {
   console.error(`Failed to get the parent window. Cause code: ${exception.code}, message: ${exception.message}`);
+}
+```
+
+## bindWindowCrossProcess
+
+bindWindowCrossProcess(parentWindowId: number): Promise&lt;void&gt;
+
+将当前子窗口绑定到同一应用不同进程的主窗口下。绑定后，子窗口跟随主窗口的生命周期（显示、隐藏和销毁）。
+
+独立子窗口、由UIExtension创建的子窗口，不支持调用此接口。
+
+如果该子窗口处于获焦状态，且新的父窗口处于前台，则会抬升父窗口的层级。
+
+如果该子窗口处于获焦状态，且新的父窗口的子窗口存在层级更高的模态子窗口，则焦点会转移给该模态子窗口。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Window.SessionManager
+
+**参数：**
+
+| 参数名 | 类型   | 必填 | 说明           |
+| ------ | ------ | ---- | -------------- |
+| parentWindowId  | number | 是   | 父窗口ID，必须为同应用其他进程创建的主窗。|
+
+**返回值：**
+
+| 类型                | 说明                     |
+| ------------------- | ------------------------|
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[窗口错误码](errorcode-window.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | ------------------------------ |
+| 801     | Capability not supported. Possible cause: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
+| 1300002 | This window state is abnormal. Possible cause: 1. The window is not created or destroyed; 2. Internal task error.    |
+| 1300003 | This window manager service works abnormally. |
+| 1300004 | Unauthorized operation. Possible cause: The caller is not a subwindow, or the subwindow is an independent subwindow or a UIExtension subwindow. |
+| 1300009 | The parent window is invalid. Possible cause: 1. The parent window does not exist or has been destroyed; 2. The parent window is in the same process as the subwindow; 3. The parent window is not a main window, or does not belong to the same application as the subwindow; 4. The previous parent window of the subwindow has been destroyed. |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  // 父窗口ID，必须为同应用其他进程创建的主窗
+  let newParentWindowId: number = 100;
+  let windowClass: window.Window = window.findWindow("subWindow");
+  let promise = windowClass.bindWindowCrossProcess(newParentWindowId);
+  promise.then(() => {
+    console.info('Succeeded in binding the cross-process parent window.');
+  }).catch((err: BusinessError) => {
+    console.error(`Failed to bind the cross-process parent window. Cause code: ${err.code}, message: ${err.message}`);
+  });
+} catch (exception) {
+  console.error(`Failed to bind the cross-process parent window. Cause code: ${exception.code}, message: ${exception.message}`);
 }
 ```
 
@@ -10083,7 +10143,7 @@ raiseToAppTop(): Promise&lt;void&gt;
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[窗口错误码](errorcode-window.md)。
+以下错误码的详细介绍请参见[窗口错误码](errorcode-window.md)。
 
 | 错误码ID | 错误信息 |
 | ------- | ------------------------------ |
@@ -10930,7 +10990,7 @@ try {
   let isSeparationTouchEnabled = windowClass.isSeparationTouchEnabled();
   console.info(`Succeeded in getting the window separationTouchEnabled status: ${isSeparationTouchEnabled}`);
 } catch (exception) {
-  console.error(`Failed to get the window separationTouchEnabled status.. Cause code: ${exception.code}, message: ${exception.message}`);
+  console.error(`Failed to get the window separationTouchEnabled status. Cause code: ${exception.code}, message: ${exception.message}`);
 }
 ```
 
@@ -11272,7 +11332,7 @@ try {
   let isHighlighted = windowClass.isWindowHighlighted();
   console.info(`Succeeded in getting the window highlight status: ${isHighlighted}`);
 } catch (exception) {
-  console.error(`Failed to get the window highlight status.. Cause code: ${exception.code}, message: ${exception.message}`);
+  console.error(`Failed to get the window highlight status. Cause code: ${exception.code}, message: ${exception.message}`);
 }
 ```
 

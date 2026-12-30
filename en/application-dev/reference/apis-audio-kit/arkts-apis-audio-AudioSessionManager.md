@@ -4,7 +4,7 @@
 <!--Owner: @LauJianghu-->
 <!--Designer: @hao-liangfei-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=625af9d3f0edd94bf32a555a009e14a9b39281f8 translatedAt=2026-11-03T03:38:21.565Z pushedAt=2026-11-04T03:11:46.925Z nl=1 -->
 
 AudioSessionManager is the session management module in the audio system. This module provides audio session management capabilities, including activation and deactivation of audio sessions, audio focus control, audio device selection and switching, and audio scene setting. When developers need to coordinate the audio playback behavior of multiple applications and resolve audio focus conflicts, they can use the APIs of this module to complete related operations. It is applicable to scenarios such as media playback, VoIP calls, and games that require fine-grained audio management.

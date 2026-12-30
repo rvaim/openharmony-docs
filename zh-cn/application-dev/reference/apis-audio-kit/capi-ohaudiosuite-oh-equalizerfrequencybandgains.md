@@ -4,7 +4,7 @@
 <!--Owner: @xxngwang-->
 <!--Designer: @jay-liusong-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 ```c
 typedef struct OH_EqualizerFrequencyBandGains {...} OH_EqualizerFrequencyBandGains

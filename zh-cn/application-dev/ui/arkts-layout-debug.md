@@ -14,11 +14,11 @@ UI显示异常问题主要是通过分析UI布局信息来定位。当前分析U
 
 **组件树**
 
-从API version 9开始，可以使用[getInspectorTree](../reference/apis-arkui/arkui-ts/ts-universal-attributes-component-id.md#getinspectortree9)接口获取组件树及其属性。
+从API version 9开始，可以使用[getInspectorTree()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-component-id.md#getinspectortree9)接口获取组件树及其属性。
 
 **单个节点**
 
-从API version 10开始，可以使用[getRectangleById](../reference/apis-arkui/arkts-apis-uicontext-componentutils.md#getrectanglebyid)接口获取组件的大小、位置、平移、缩放、旋转及仿射矩阵等属性信息。
+从API version 10开始，可以使用[getRectangleById()](../reference/apis-arkui/arkts-apis-uicontext-componentutils.md#getrectanglebyid)接口获取组件的大小、位置、平移、缩放、旋转及仿射矩阵等属性信息。
 
 ## 解决UI显示异常问题
 
@@ -38,11 +38,13 @@ UI显示异常问题主要是通过分析UI布局信息来定位。当前分析U
 **解决措施**
 
 - 选择合适的调用时机：在组件完成布局渲染后调用接口。例如，tabBar恢复显示后，使用延迟函数等待布局更新完成，再获取坐标。
-- 监听布局变化事件：利用组件的`onAreaChange`回调，在布局变化并稳定后，触发坐标获取逻辑。
+- 监听布局变化事件：利用组件的`onAreaChange()`回调，在布局变化并稳定后，触发坐标获取逻辑。
 - 增加有效性校验：获取坐标后，校验组件尺寸，过滤无效数据。宽度或高度为0的组件被视为无效。
 
 
 **代码示例**
+
+<!-- @[layout_debug_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/LayoutSample/entry/src/main/ets/pages/layoutDebug/LayoutDebugPage.ets) -->
 
 ```ts
 import { ComponentUtils } from '@kit.ArkUI';
@@ -57,13 +59,13 @@ struct Page {
   @State pivotShow: boolean = false;
   @State tabBarShow: boolean = true;
 
-  private controller : TabsController = new TabsController();
-  private uiContext : UIContext | undefined = undefined;
-  private componentUtils : ComponentUtils | undefined = undefined;
-  private componentId : string = 'tab-pink';
-  private flag : boolean = false;
-  private baseX : number = 0;
-  private baseY : number = 0;
+  private controller: TabsController = new TabsController();
+  private uiContext: UIContext | undefined = undefined;
+  private componentUtils: ComponentUtils | undefined = undefined;
+  private componentId: string = 'tab-pink';
+  private flag: boolean = false;
+  private baseX: number = 0;
+  private baseY: number = 0;
 
   @Builder
   tabBuilder(index: number, name: string) {
@@ -86,17 +88,17 @@ struct Page {
     this.componentUtils = this.getUIContext().getComponentUtils();
   }
 
-  getRectInfo(id?: string) : string {
-    let componentId : string = id??this.componentId;
+  getRectInfo(id?: string): string {
+    let componentId: string = id??this.componentId;
     let info = this.componentUtils?.getRectangleById(componentId);
-    let infoStr : string = '';
+    let infoStr: string = '';
     if (info) {
       infoStr = 'Size: ' + JSON.stringify(info.size) + ', WindowOffset: ' + JSON.stringify(info.windowOffset);
     }
     return infoStr;
   }
 
-  getBasePosition() : void {
+  getBasePosition(): void {
     if (this.flag) {
       return;
     }
@@ -121,7 +123,7 @@ struct Page {
         Row() {
           Button('Rect')
             .onClick(() => {
-              this.msg = JSON.stringify(this.componentUtils?.getRectangleById('tab-pink'))
+              this.msg = JSON.stringify(this.componentUtils?.getRectangleById('tab-pink'));
             })
             .width('33%')
           Button('replay')
@@ -130,8 +132,8 @@ struct Page {
               this.tabBarShow = false;
               this.pivotShow = true;
               setTimeout(() => {
-                this.tabBarShow = true
-              }, 100)
+                this.tabBarShow = true;
+              }, 100);
             })
             .width('33%')
           Button('pivot')

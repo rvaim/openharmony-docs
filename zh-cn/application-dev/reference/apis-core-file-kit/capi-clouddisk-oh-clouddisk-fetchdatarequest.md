@@ -12,7 +12,7 @@ typedef struct OH_CloudDisk_FetchDataRequest {...} OH_CloudDisk_FetchDataRequest
 
 ## 概述
 
-获取数据请求信息。
+取数请求信息。
 
 **起始版本：** 26.0.1
 

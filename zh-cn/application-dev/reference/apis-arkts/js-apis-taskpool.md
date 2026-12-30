@@ -1697,7 +1697,7 @@ function printLog(data: number): void {
   console.info("taskpool: data is: " + data);
 }
 
-async function taskpoolTest(): Promise<void> {
+async function taskpoolSendDataTest(): Promise<void> {
   try {
     let task: taskpool.Task = new taskpool.Task(sendDataTest, 1);
     task.onReceiveData(printLog);
@@ -1707,13 +1707,13 @@ async function taskpoolTest(): Promise<void> {
   }
 }
 
-taskpoolTest();
+taskpoolSendDataTest();
 ```
 
 ```ts
 // 异步函数中调用该方法
 @Concurrent
-async function sendDataTest(num: number) {
+async function sendDataTestAsync(num: number) {
   let asyncSleepAndSendData = async () => {
     let asyncSleep = async (time: number): Promise<Object> => {
       return new Promise(resolve => setTimeout(resolve, time));
@@ -1725,9 +1725,9 @@ async function sendDataTest(num: number) {
   await asyncSleepAndSendData(); // 需要使用await来确保该异步函数在任务中同步执行完成。
 }
 
-function taskpoolTest() {
+async function taskpoolAwaitSendDataTest(): Promise<void> {
   try {
-    let task: taskpool.Task = new taskpool.Task(sendDataTest, 10);
+    let task: taskpool.Task = new taskpool.Task(sendDataTestAsync, 10);
     task.onReceiveData((data: number) => {
       console.info("taskpool: data is: " + data);
     });
@@ -1737,7 +1737,7 @@ function taskpoolTest() {
   }
 }
 
-taskpoolTest();
+taskpoolAwaitSendDataTest();
 ```
 
 ### onReceiveData<sup>11+</sup>
@@ -2686,24 +2686,26 @@ function additionDelay(delay: number): void {
     continue;
   }
 }
-async function asyncRunner() {
+async function asyncRunnerWithWaitingCapacity() {
   let runner:taskpool.AsyncRunner = new taskpool.AsyncRunner("runner1", 5, 5);
   for (let i = 0; i < 30; i++) {
+    const index = i;
     let task:taskpool.Task = new taskpool.Task(additionDelay, 1000);
     runner.execute(task).then(() => {
-      console.info("asyncRunner: task" + i + " done.");
+      console.info("asyncRunner: task" + index + " done.");
     }).catch((e: BusinessError) => {
-      console.error("asyncRunner: task" + i + " error." + e.code + "-" + e.message);
+      console.error("asyncRunner: task" + index + " error." + e.code + "-" + e.message);
     });
   }
 }
 
-async function asyncRunner2() {
+async function asyncRunnerDefaultCapacity() {
   let runner:taskpool.AsyncRunner = new taskpool.AsyncRunner(5);
   for (let i = 0; i < 20; i++) {
+    const index = i;
     let task:taskpool.Task = new taskpool.Task(additionDelay, 1000);
     runner.execute(task).then(() => {
-      console.info("asyncRunner: task" + i + " done.");
+      console.info("asyncRunner: task" + index + " done.");
     });
   }
 }

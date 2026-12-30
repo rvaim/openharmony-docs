@@ -1,3 +1,11 @@
+---
+kits: ["Network Kit / 网络服务"]
+description: "介绍网络防火墙能力的开发方法，涵盖IP与域名维度的拦截规则配置。"
+keywords: [网络防火墙, 防火墙规则, IP规则, 域名规则]
+doctype: guide
+status: active
+---
+
 # 使用网络防火墙
 <!--Kit: Network Kit-->
 <!--Subsystem: Communication-->

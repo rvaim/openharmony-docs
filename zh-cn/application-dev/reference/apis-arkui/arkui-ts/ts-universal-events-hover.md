@@ -84,7 +84,7 @@ onHoverMove(event: Callback&lt;HoverEvent&gt;): T
 
 ### 示例1（使用onHover）
 
-该示例通过按钮设置了悬浮事件[onHover](#onhover)，鼠标悬浮可触发该事件修改按钮颜色。
+该示例通过按钮设置了悬浮事件[onHover()](#onhover)，鼠标悬浮可触发该事件修改按钮颜色。
 
 ```ts
 // xxx.ets
@@ -132,7 +132,7 @@ struct HoverEventExample {
 
 ### 示例2（使用onHoverMove）
 
-从API version 15开始，该示例设置了按钮的[onHoverMove](#onhovermove15)事件。当手写笔悬浮在按钮上时，UI会显示手写笔当前悬浮的位置。
+从API version 15开始，该示例设置了按钮的[onHoverMove()](#onhovermove15)事件。当手写笔悬浮在按钮上时，UI会显示手写笔当前悬浮的位置。
 
 ```ts
 // xxx.ets

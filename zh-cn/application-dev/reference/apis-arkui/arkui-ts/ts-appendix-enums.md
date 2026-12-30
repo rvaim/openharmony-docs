@@ -1448,8 +1448,8 @@ type Nullable\<T> = T \| undefined
 
 | 名称                                 | 值 | 说明                                       |
 | ---------------------------------- | --- | ---------------------------------------- |
-| FAST | 0 | 在线绘制模式，组件进行圆角内容绘制时，绘制内容被裁剪成圆角，直接绘制到主画布上。<br/> **说明**：使用在线绘制模式，在部分场景下可能会有显示效果异常，例如：圆角组件内叠加模糊效果后背景色会有相互影响，导致出现渐变叠加的效果，具体表现可参考[示例3（设置离屏圆角）](./ts-universal-attributes-border.md#示例3设置离屏圆角)。|
-| OFFSCREEN | 1 | 离屏绘制模式，组件进行圆角内容绘制时，绘制内容先不带圆角绘制到离屏画布上，随后对离屏画布上的内容进行一次圆角裁切并绘制到主画布上。<br/> **说明**：<br/>1. 离屏绘制模式相比在线绘制模式会带来额外的性能损失。<br/>2. 离屏绘制模式是指将内容绘制到主画布之前，先在一个额外的画布上完成绘制工作，然后将绘制结果绘制到主画布上。<br/>3. 离屏绘制模式仅针对需要多层组件切圆角的场景使用，单组件需设置[clip](./ts-universal-attributes-sharp-clipping.md#clip12)属性、[背景](./ts-universal-attributes-background.md)或[前景色](./ts-universal-attributes-foreground-color.md)时才可使能离屏绘制模式。  |
+| FAST | 0 | 在线绘制模式，组件进行圆角内容绘制时，绘制内容被裁剪成圆角，直接绘制到主画布上。<br> **说明**：使用在线绘制模式，在部分场景下可能会有显示效果异常。例如：圆角组件内叠加模糊效果后背景色会有相互影响，导致出现渐变叠加的效果。具体表现可参考[示例3（设置离屏圆角）](./ts-universal-attributes-border.md#示例3设置离屏圆角)。|
+| OFFSCREEN | 1 | 离屏绘制模式，组件进行圆角内容绘制时，绘制内容先不带圆角绘制到离屏画布上，随后对离屏画布上的内容进行一次圆角裁切并绘制到主画布上。<br> **说明**：<br>1. 离屏绘制模式相比在线绘制模式会带来额外的性能损失。<br>2. 离屏绘制模式是指将内容绘制到主画布之前，先在一个额外的画布上完成绘制工作，然后将绘制结果绘制到主画布上。<br>3. 离屏绘制模式仅针对需要多层组件切圆角的场景使用，单组件需设置[clip](./ts-universal-attributes-sharp-clipping.md#clip12)属性、[背景](./ts-universal-attributes-background.md)或[前景色](./ts-universal-attributes-foreground-color.md)时才可使能离屏绘制模式。  |
 
 ## ScrollSource<sup>12+</sup>
 
@@ -1874,8 +1874,8 @@ type Nullable\<T> = T \| undefined
 | SCROLL_EXPAND_SAFE_AREA | 4 | 将[Scroll](ts-container-scroll.md)组件的裁剪内容扩展至安全区域，若在Scroll组件上显式设置了[clipContent](ts-container-scrollable-common.md#clipcontent14)，则显式设置优先于该配置。 |
 | WATER_FLOW_EXPAND_SAFE_AREA | 5 | 将[WaterFlow](ts-container-waterflow.md)组件的裁剪内容扩展至安全区域，若在WaterFlow组件上显式设置了[clipContent](ts-container-scrollable-common.md#clipcontent14)，则显式设置优先于该配置。 |
 | AVOID_WINDOW_CONTROLS | 6 | 在[自由窗口](../../../windowmanager/window-terminology.md#freeform-window自由窗口)状态下，通过[setWindowDecorVisible](../arkts-apis-window-Window.md#setwindowdecorvisible11)接口隐藏窗口标题栏时，设置此策略避让窗口三键，即窗口右上角的窗口最大化/还原、窗口最小化和关闭窗口三个按钮。 |
-| BIND_SHEET_EXPAND_SAFE_AREA | 7 | 扩展[bindSheet](ts-universal-attributes-sheet-transition.md#bindsheet)的标题区作为内容区的安全区。通过[UIContext.applyDefaultImmersiveStrategy](../arkts-apis-uicontext-uicontext.md#applydefaultimmersivestrategy)应用此策略后，bindSheet的[SheetOptions](ts-universal-attributes-sheet-transition.md#sheetoptions).titleBarHoverMode默认值为[SheetTitleBarHoverMode.SAFE_AREA_PADDING](ts-universal-attributes-sheet-transition.md#sheettitlebarhovermode)。 |
-| NAVIGATION_EXPAND_SAFE_AREA | 8 | 将Navigation/NavDestination组件的标题栏和工具栏扩展为内容区的安全区域，若在Navigation/NavDestination组件上显式设置了标题栏或工具栏样式，则显式设置优先于该配置。 |
+| BIND_SHEET_EXPAND_SAFE_AREA | 7 | 扩展[bindSheet](ts-universal-attributes-sheet-transition.md#bindsheet)的标题区作为内容区的安全区。通过[UIContext.applyDefaultImmersiveStrategy](../arkts-apis-uicontext-uicontext.md#applydefaultimmersivestrategy)应用此策略后，未显式设置[titleBarHoverMode](ts-universal-attributes-sheet-transition.md#sheetoptions)的bindSheet默认使用[SheetTitleBarHoverMode.SAFE_AREA_PADDING](ts-universal-attributes-sheet-transition.md#sheettitlebarhovermode)。 |
+| NAVIGATION_EXPAND_SAFE_AREA | 8 | 将[Navigation](ts-basic-components-navigation.md)/[NavDestination](ts-basic-components-navdestination.md)组件的标题栏和工具栏扩展为内容区的安全区域，若在Navigation/NavDestination组件上显式设置了[标题栏](ts-basic-components-navigation.md#navigationtitleoptions11)或[工具栏](ts-basic-components-navigation.md#navigationtoolbaroptions11)的barStyle，则显式设置优先于该配置。 |
 | TABS_EXPAND_SAFE_AREA | 9 | 将Tabs组件的TabBar扩展为内容区的安全区域。通过[UIContext.applyDefaultImmersiveStrategy](../arkts-apis-uicontext-uicontext.md#applydefaultimmersivestrategy)应用此策略后，未显式设置[barOverlap](ts-container-tabs.md#baroverlap)的Tabs默认使用[BarOverlapMode.SAFE_AREA_PADDING](ts-container-tabs.md#baroverlapmode)模式。 |
 
 ## ShadowClipMode

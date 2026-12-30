@@ -13,7 +13,7 @@ status: active
 <!--Owner: @tianjian97861-->
 <!--Designer: @dpy2650--->
 <!--Tester: @cyakee-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 从API version 15开始，支持视频可变帧率（Variable Refresh Rate，VRR）能力。VRR是一种在播放过程中根据视频内容动态调整屏幕刷新率、在保障流畅度的基础上节省屏幕显示功耗的视频播放特性。
 

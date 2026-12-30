@@ -11,7 +11,7 @@ status: active
 <!--Owner: @boxwall-->
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 从API版本26.0.0开始，支持通过音频快照（Audio Debugging Info）能力获取当前进程中音频子系统的状态信息。音频快照是对当前进程中音频各模块运行状态的瞬时记录，类似于系统在某一时刻为音频子系统拍摄的“照片”，涵盖音频流参数、通路状态、音量信息、焦点状态、故障编码等关键数据，能够帮助开发者在不影响业务逻辑的前提下，快速了解音频系统的内部运行情况。开发者可通过快照获取定位音频播放、录音、耳返、会话等场景中的异常问题所需的相关系统信息，例如无声、音量异常、焦点丢失等。
 
@@ -391,7 +391,7 @@ let debugManager = audio.getAudioManager().getDebuggingManager();
 debugManager.printLoopbackInfo(audioLoopback, -1);
 
 // 输出到文件。
-let filePath = getContext().filesDir + '/audio_loopback_debug.txt';
+let filePath = context.filesDir + '/audio_loopback_debug.txt';
 let file = fileio.openSync(filePath, fileio.OpenMode.READ_WRITE | fileio.OpenMode.CREATE);
 try {
   debugManager.printLoopbackInfo(audioLoopback, file.fd);

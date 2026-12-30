@@ -83,6 +83,7 @@ status: active
    ``` TypeScript
    import { config } from './Config';
    import { taskpool } from '@kit.ArkTS';
+   import { BusinessError } from '@kit.BasicServicesKit';
    
    @Concurrent
    async function download() {
@@ -140,7 +141,8 @@ status: active
                    await config.login(this.input);
                    this.message = 'login: ' + this.input;
                  } catch (e) {
-                   console.error('login failed');
+                   let error = e as BusinessError;
+                   console.error(`login failed, code: ${error.code}, message: ${error.message}`);
                  }
                }
              })
@@ -158,7 +160,8 @@ status: active
                    await config.logout();
                    this.message = 'not login';
                  } catch (e) {
-                   console.error('logout failed');
+                   let error = e as BusinessError;
+                   console.error(`logout failed, code: ${error.code}, message: ${error.message}`);
                  }
                }
              })

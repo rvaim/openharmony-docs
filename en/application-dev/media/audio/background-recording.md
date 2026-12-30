@@ -12,7 +12,7 @@ status: active
 <!--Owner: @ZhengYong21-->
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=76f9b03f27f7e522c01815821826ffaacd578672 translatedAt=2026-12-11T06:36:43.404Z nl=2 -->
 
 Starting from API version 9, the background continuous task development feature is supported. An app can configure a background continuous task to enable background recording.

@@ -41,7 +41,7 @@ import { pasteboard } from '@kit.BasicServicesKit';
 
 ## VirtualItemType
 
-虚拟文件节点类型枚举。
+虚拟文件类型。
 
 **起始版本：** 26.1.0
 
@@ -53,12 +53,12 @@ import { pasteboard } from '@kit.BasicServicesKit';
 
 | 名称 | 值 | 说明 |
 | -------- | -------- | -------- |
-| FILE | 0 | 文件类型。 |
-| DIR | 1 | 文件夹类型。 |
+| FILE | 0 | 文件类型。</br> **模型约束**：此接口仅可在Stage模型下使用。 |
+| DIR | 1 | 文件夹类型。</br> **模型约束**：此接口仅可在Stage模型下使用。 |
 
 ## VirtualBaseItem
 
-虚拟文件节点元数据的公共基类，[VirtualFileItem](#virtualfileitem)和[VirtualDirItem](#virtualdiritem)均继承本类型。本类型不支持直接作为[VirtualFileInfo](#virtualfileinfo)的itemInfo传入。
+虚拟文件元数据的基类，[VirtualFileItem](#virtualfileitem)和[VirtualDirItem](#virtualdiritem)均继承本类型。本类型不支持直接作为[VirtualFileInfo](#virtualfileinfo)的itemInfo传入，传入后抛出401错误码。
 
 **起始版本：** 26.1.0
 
@@ -76,13 +76,13 @@ import { pasteboard } from '@kit.BasicServicesKit';
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
-| name | string | 否 | 否 | 文件名或文件夹名。 |
-| type | [VirtualItemType](#virtualitemtype) | 是 | 否 | 节点类型。[VirtualFileItem](#virtualfileitem)的type固定为FILE，[VirtualDirItem](#virtualdiritem)的type固定为DIR。 |
-| modifyTime | Date | 否 | 否 | 最后修改时间。 |
+| name | string | 否 | 否 | 文件名或文件夹名。</br> **模型约束**：此接口仅可在Stage模型下使用。 |
+| type | [VirtualItemType](#virtualitemtype) | 是 | 否 | 文件类型。[VirtualFileItem](#virtualfileitem)的type固定为FILE，[VirtualDirItem](#virtualdiritem)的type固定为DIR。</br> **模型约束**：此接口仅可在Stage模型下使用。 |
+| modifyTime | Date | 否 | 否 | 最后修改时间。</br> **模型约束**：此接口仅可在Stage模型下使用。 |
 
 ## VirtualFileItem
 
-虚拟文件元数据，继承自[VirtualBaseItem](#virtualbaseitem)，type固定为FILE。复制时只需声明文件元数据（如文件名、大小），无需生成完整文件内容，文件内容在粘贴端读取时通过[VirtualFileInfo](#virtualfileinfo)的onRead回调按需提供。
+虚拟文件元数据，继承自[VirtualBaseItem](#virtualbaseitem)，type固定为FILE。开发者创建PasteData以及写入剪贴板时只需声明文件元数据（如文件名、大小），无需写入完整文件内容，文件内容在粘贴端读取时通过[VirtualFileInfo](#virtualfileinfo)的onRead回调按需提供。
 
 **起始版本：** 26.1.0
 
@@ -100,11 +100,11 @@ import { pasteboard } from '@kit.BasicServicesKit';
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
-| id | string | 否 | 否 | 文件唯一标识，用于[onStat](#virtualfileonstat)、[onRead](#virtualfileonread)和[onCancel](#virtualfileoncancel)回调中定位待处理的虚拟文件。 |
+| id | string | 否 | 否 | 文件唯一标识，用于[onStat](#virtualfileonstat)、[onRead](#virtualfileonread)和[onCancel](#virtualfileoncancel)回调中定位待处理的虚拟文件。</br> **模型约束**：此接口仅可在Stage模型下使用。 |
 | name | string | 否 | 否 | 继承自[VirtualBaseItem](#virtualbaseitem)。文件名。 |
-| type | [VirtualItemType](#virtualitemtype) | 是 | 否 | 继承自[VirtualBaseItem](#virtualbaseitem)。节点类型，固定为FILE。 |
+| type | [VirtualItemType](#virtualitemtype) | 是 | 否 | 继承自[VirtualBaseItem](#virtualbaseitem)。虚拟文件类型，固定为FILE。</br> **模型约束**：此接口仅可在Stage模型下使用。 |
 | modifyTime | Date | 否 | 否 | 继承自[VirtualBaseItem](#virtualbaseitem)。最后修改时间。 |
-| size | number | 否 | 是 | 文件大小，单位为字节。未填写时，需要通过[onStat](#virtualfileonstat)在运行时返回文件大小信息。 |
+| size | number | 否 | 是 | 文件大小，单位为字节。未填写时，需要通过[onStat](#virtualfileonstat)在运行时返回文件大小信息。</br> **模型约束**：此接口仅可在Stage模型下使用。 |
 
 ## VirtualDirItem
 
@@ -127,9 +127,9 @@ import { pasteboard } from '@kit.BasicServicesKit';
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
 | name | string | 否 | 否 | 继承自[VirtualBaseItem](#virtualbaseitem)。文件夹名。 |
-| type | [VirtualItemType](#virtualitemtype) | 是 | 否 | 继承自[VirtualBaseItem](#virtualbaseitem)。节点类型，固定为DIR。 |
+| type | [VirtualItemType](#virtualitemtype) | 是 | 否 | 继承自[VirtualBaseItem](#virtualbaseitem)。虚拟文件类型，固定为DIR。</br> **模型约束**：此接口仅可在Stage模型下使用。 |
 | modifyTime | Date | 否 | 否 | 继承自[VirtualBaseItem](#virtualbaseitem)。最后修改时间。 |
-| subItems | Array&lt;[VirtualFileItem](#virtualfileitem) \| [VirtualDirItem](#virtualdiritem)&gt; | 否 | 是 | 文件夹的子节点，可选参数。 |
+| subItems | Array&lt;[VirtualFileItem](#virtualfileitem) \| [VirtualDirItem](#virtualdiritem)&gt; | 否 | 是 | 文件夹的子节点，可选参数。</br> **模型约束**：此接口仅可在Stage模型下使用。 |
 
 ## VirtualFileOnStat
 
@@ -237,10 +237,10 @@ type VirtualFileOnCancel = (idList: Array&lt;string&gt;) =&gt; Promise&lt;void&g
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
-| itemInfo | [VirtualFileItem](#virtualfileitem) \| [VirtualDirItem](#virtualdiritem) | 否 | 否 | 虚拟文件或虚拟文件夹的元数据。 |
-| onStat | [VirtualFileOnStat](#virtualfileonstat) | 否 | 是 | 获取指定虚拟文件元数据的回调。该参数可选。若不指定，当itemInfo为[VirtualFileItem](#virtualfileitem)时，须在复制时通过**size**指定文件大小。 |
-| onRead | [VirtualFileOnRead](#virtualfileonread) | 否 | 否 | 按需读取指定虚拟文件内容的回调。 |
-| onCancel | [VirtualFileOnCancel](#virtualfileoncancel) | 否 | 否 | 取消指定虚拟文件操作的回调。 |
+| itemInfo | [VirtualFileItem](#virtualfileitem) \| [VirtualDirItem](#virtualdiritem) | 否 | 否 | 虚拟文件或虚拟文件夹的元数据。</br> **模型约束**：此接口仅可在Stage模型下使用。 |
+| onStat | [VirtualFileOnStat](#virtualfileonstat) | 否 | 是 | 获取指定虚拟文件元数据的回调。该参数可选。若不指定，当itemInfo为[VirtualFileItem](#virtualfileitem)时，须在复制时通过**size**指定文件大小。</br> **模型约束**：此接口仅可在Stage模型下使用。 |
+| onRead | [VirtualFileOnRead](#virtualfileonread) | 否 | 否 | 按需读取指定虚拟文件内容的回调。</br> **模型约束**：此接口仅可在Stage模型下使用。 |
+| onCancel | [VirtualFileOnCancel](#virtualfileoncancel) | 否 | 否 | 取消指定虚拟文件操作的回调。</br> **模型约束**：此接口仅可在Stage模型下使用。 |
 
 **示例1：** 复制端复制单个虚拟文件。
 

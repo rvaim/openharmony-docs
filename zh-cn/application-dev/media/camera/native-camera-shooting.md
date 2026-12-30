@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 ## 概述
 
@@ -20,6 +20,10 @@
 当前提供拍照流程及其接口调用顺序的介绍。对于单个流程（如设备输入、会话管理）的介绍请参考[相机管理(C/C++)](native-camera-device-management.md)的具体章节。
 
 ## 开发流程
+
+> **说明：**
+>
+> 相机拍照功能必须创建预览和拍照两路输出流。
 
 在获取到相机支持的输出流能力后，开始创建拍照流，开发流程如下。
 
@@ -523,10 +527,11 @@
 
 ### 画质优先策略
 
-在使用单段式拍照时，支持设置速度优先和画质优先两种画质优先策略类型，并且分别对应着不同的[Camera_PhotoQualityPrioritization](../../reference/apis-camera-kit/capi-camera-h.md#camera_photoqualityprioritization)枚举类型。 
+在使用单段式拍照时，支持设置画质优先、速度优先和低画质优先（从API版本26.1.0开始支持）三种画质优先策略类型，并且分别对应着不同的[Camera_PhotoQualityPrioritization](../../reference/apis-camera-kit/capi-camera-h.md#camera_photoqualityprioritization)枚举类型。
 
-- [CAMERA_PHOTO_QUALITY_PRIORITIZATION_SPEED](../../reference/apis-camera-kit/capi-camera-h.md#camera_photoqualityprioritization)对应着速度优先，表示降低画质来提升拍照的速度。如果开发者在进行单段式拍照时没有设置明确的画质优先策略，**单段式拍照就默认为速度优先状态**。 
-- [CAMERA_PHOTO_QUALITY_PRIORITIZATION_HIGH_QUALITY](../../reference/apis-camera-kit/capi-camera-h.md#camera_photoqualityprioritization)对应着画质优先，表示通过较长的耗时来得到画质更高的图片。 
+- [CAMERA_PHOTO_QUALITY_PRIORITIZATION_HIGH_QUALITY](../../reference/apis-camera-kit/capi-camera-h.md#camera_photoqualityprioritization)对应着画质优先，表示通过较长的耗时来得到画质更高的图片。
+- [CAMERA_PHOTO_QUALITY_PRIORITIZATION_SPEED](../../reference/apis-camera-kit/capi-camera-h.md#camera_photoqualityprioritization)对应着速度优先，会降低画质来提升拍照的速度。如果开发者在进行单段式拍照时没有设置明确的画质优先策略，**单段式拍照就默认为速度优先状态**。
+- [CAMERA_PHOTO_QUALITY_PRIORITIZATION_LOW_QUALITY](../../reference/apis-camera-kit/capi-camera-h.md#camera_photoqualityprioritization)对应着系统开销优先，适当降低图像质量，以减少拍照时间。
 
 ### 如何正确设置画质优先策略
 

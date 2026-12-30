@@ -6312,6 +6312,8 @@ Allows a system application to start the page for setting privacy protection.
 
 **Certificate-based authorization**: true
 
+**Supported devices**: phones | PCs/2-in-1 devices
+
 **Since**: 18
 
 ## ohos.permission.GET_ANIM_POLICY
@@ -6534,6 +6536,8 @@ Allows a system application to read data from the Peep Protect database.
 
 **Certificate-based authorization**: true
 
+**Supported devices**: phones | PCs/2-in-1 devices
+
 **Since**: 18
 
 ## ohos.permission.WRITE_DLP_HIDE_SWITCH
@@ -6545,6 +6549,8 @@ Allows a system application to write data to the Peep Protect database.
 **Authorization mode**: system_grant
 
 **Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices
 
 **Since**: 18
 
@@ -6734,20 +6740,6 @@ Allows an application to call the accessibility service extension APIs to query 
 
 **Valid since**: 20
 
-## ohos.permission.READ_SOUND_RECORD_IN_FILE_MANAGER
-
-Allows an application to read recording files from the file manager directory.
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-**Certificate-based authorization**: true
-
-**Supported devices**: phones | PCs/2-in-1 devices | tablets
-
-**Valid since**: 20
-
 ## ohos.permission.vehicle.ACCESS_HUD_SERVICE
 
 Allows a system application to access the head-up display(HUD) management service.
@@ -6791,20 +6783,6 @@ Allows a system application to integrate with driver safety and vehicle control 
 **Supported devices**: cars
 
 **Valid since**: 26.0.0
-
-## ohos.permission.WRITE_SOUND_RECORD_IN_FILE_MANAGER
-
-Allows an application to write recording files to the file manager directory.
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-**Certificate-based authorization**: true
-
-**Supported devices**: phones | PCs/2-in-1 devices | tablets
-
-**Valid since**: 20
 
 ## ohos.permission.SANDBOX_ACCESS_MANAGER
 
@@ -7239,6 +7217,20 @@ Allows Picker to read and write the database for playing security shield animati
 **Certificate-based authorization**: true
 
 **Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Valid since**: 20
+
+## ohos.permission.NETWORK_SIMULATE
+
+Allows an application to change the kernel's traffic shaping policies, such as selecting the NIC used by the smartphone and altering Internet access speeds.
+
+**Permission level**: system_core
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | tablets
 
 **Valid since**: 20
 
@@ -7686,6 +7678,20 @@ Allows a system application to connect to the Agent.
 
 **Supported devices**: general devices
 
+**Valid since**: 24
+
+## ohos.permission.DATACLONE_ACCESS_FILE_MANAGER
+ 
+Allows a system application to edit the file properties.
+
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: PCs/2-in-1 devices
+ 
 **Valid since**: 24
 
 ## ohos.permission.READ_SPAM_SHIELD_SETTING
@@ -8812,6 +8818,20 @@ Allows a system application to send HUAP messages.
 
 **Valid since**: 26.0.0
 
+## ohos.permission.automotive.huap.FAS_BASIC_ACCESS
+
+Allows a system application to receive Head Unit Access Proxy (HUAP) data.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Valid since**: 26.1.0
+
 ## ohos.permission.ENTERPRISE_SPACE_FILE_TRANSFER_DATA_ACCESS
 
 Allows a system application to access the file cache path of the file transfer service.
@@ -9169,6 +9189,20 @@ Allows an application to mount the media library sandbox within appspawn.
 **Supported devices**: wearables | TVs | tablets | phones | PCs/2-in-1 devices | cars | lite wearables | smartlocks | routers
 
 **Since**: 26.0.1
+ 
+## ohos.permission.START_CALL_AI_SERVICE
+ 
+Allows a system application to start the CallAIService.
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: tablets | phones
+ 
+**Since**: 26.0.0
 
 ## ohos.permission.MUTE_VOIP_CAPTURE
 
@@ -9620,7 +9654,7 @@ Allows a system application to register an agent hook.
 
 **Certificate-based authorization**: true
 
-**Supported devices**: phones | PCs/2-in-1 devices | tablets
+**Supported devices**: phones | PCs/2-in-1 devices | tablets | cars | TVs | wearables
 
 **Since**: 26.0.1
 
@@ -10159,6 +10193,20 @@ Allows an in-vehicle application to obtain occupant status, including seat occup
 **Supported devices**: cars
  
 **Valid since**: 26.0.1
+
+## ohos.permission.vehicle.ACCESS_PIXEL_SERVICE
+
+Allows an application to use the smart pixel light module capability.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Since**: 26.0.1
  
 ## ohos.permission.vehicle.MMA_CARSTATUS
  

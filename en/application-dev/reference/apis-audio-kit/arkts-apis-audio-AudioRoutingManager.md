@@ -4,7 +4,7 @@
 <!--Owner: @songshenke-->
 <!--Designer: @zhanganxiang1-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=24d41a0bca6541c58a989fa09a384d3cf0eeb920 translatedAt=2026-11-03T03:37:17.348Z pushedAt=2026-11-04T03:11:46.923Z nl=1 -->
 
 AudioRoutingManager is the device routing management module in the audio system. This module provides audio device routing management capabilities, including obtaining the audio device list, listening for device connection state changes, and obtaining priority devices. When developers need to select audio device routes in scenarios such as media recording and media playback, they can use the APIs of this module to complete the related operations.

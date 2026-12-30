@@ -4,7 +4,7 @@
 <!--Owner: @chennotfound-->
 <!--Designer: @chennotfound-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=478297bcd3b056fb38afb18f7abe3b0a08a99cd3 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 ## Frequently Asked Questions

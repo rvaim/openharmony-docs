@@ -153,7 +153,7 @@ SIGSEGV是一种信号，它表示进程试图访问一个不属于它的内存�
 
 ## 约束与限制
 
-- 不建议进程自己注册信号处理函数，进程崩溃后可能会延迟退出，当处理时间超过5s可能会导致进程无响应问题上报。
+- 不建议进程自己注册信号处理函数，进程崩溃后可能会延迟退出，当处理时间超过5s时，可能会导致进程无响应问题上报。
 
 - “/data/log/faultlog/faultlogger”目录下同一进程/应用最多保存10份cppcrash日志，日志数量超限时会从最早生成该进程/应用的cppcrash日志开始删除直至数量不超限。建议开发者在开发调试阶段及时查看cppcrash日志，避免因cppcrash日志被删除而无法获取崩溃信息。
 
@@ -550,7 +550,7 @@ Tid:15414, Name:crasher_cpp
 
 ### 栈覆盖故障场景日志规格
 
-栈覆盖故障场景是指业务代码运行时改写了原本保存函数调用信息的栈内存，导致无法成功回溯调用栈。系统在回栈失败后尽可能提供开发者信息以分析问题，该场景会在日志中打印信息提示从\#xx开始尝试从线程栈内存里解析不可靠的调用栈。之所以说不可靠的调用栈，是因为调用栈可能不是一个完整的函数调用链路，从\#xx层往下的调用栈是不可靠的，意味着从\#xx层开始相邻两层栈之间可能不存在调用关系，需要开发者结合业务代码分析其中的调用链路，比如下例中正确的调用关系是\#05->\#04->\#03->\#01。以下是一份DevEco Studio归档在FaultLog的进程崩溃日志的核心内容。
+栈覆盖故障场景是指业务代码运行时改写了原本保存函数调用信息的栈内存，导致无法成功回溯调用栈。系统在回栈失败后尽可能为开发者提供信息以分析问题，该场景会在日志中打印信息提示从\#xx开始尝试从线程栈内存里解析不可靠的调用栈。之所以说不可靠的调用栈，是因为调用栈可能不是一个完整的函数调用链路，从\#xx层往下的调用栈是不可靠的，意味着从\#xx层开始相邻两层栈之间可能不存在调用关系，需要开发者结合业务代码分析其中的调用链路，比如下例中正确的调用关系是\#05->\#04->\#03->\#01。以下是一份DevEco Studio归档在FaultLog的进程崩溃日志的核心内容。
 
 <!--RP4-->
 ```text
@@ -866,7 +866,7 @@ Cpp Crash故障日志信息中的故障线程信息表示业务线程发生故�
 Fault thread info:
 Tid:10208, Name:crasher_cpp
 #00 pc 000e8400 /system/lib/ld-musl-arm.so.1(raise+176)(a40044d0acb68107cfc4adb5049c0725)
-#01 pc 00008cdc /data/storage/el1bundle/libs/arm64/libsample.so(8b74cdc906ea6b2eba95d891bc91c72a)
+#01 pc 00008cdc /data/storage/el1/bundle/libs/arm64/libsample.so(8b74cdc906ea6b2eba95d891bc91c72a)
 #02 pc 0005ae00 /system/lib/platformsdk/libace_napi.z.so(panda::JSValueRef ArkNativeFunctionCallBack<true>(panda::JsiRuntimeCallInfo*)+272)(bc1c64aabbe5c7d4db2282a6137443e1)
 #03 pc 00de3efc /system/lib/module/arkcompiler/stub.an(RTStub_PushCallArgsAndDispatchNative+44)
 #04 pc 00448dd4 /system/lib/module/arkcompiler/stub.an(BCStub_HandleCallthis0Imm8V8StwCopy+372)
@@ -894,7 +894,7 @@ Registers:
 
 按以下步骤处理：
 
-a. 去除行号；
+a. 去除栈帧序号；
 
 b. 去除PC偏移和BuildID；
 
@@ -906,7 +906,7 @@ d. 保留函数完整签名（如 `panda::JSValueRef ArkNativeFunctionCallBack<t
 
 | 原始栈帧内容 | 标准化后栈帧内容 |
 | ------------- | ---------------- |
-| #01 pc 00008cdc /data/storage/el1bundle/libs/arm64/libsample.so(8b74cdc906ea6b2eba95d891bc91c72a) | 00008cdc /data/storage/el1bundle/libs/arm64/libsample.so |
+| #01 pc 00008cdc /data/storage/el1/bundle/libs/arm64/libsample.so(8b74cdc906ea6b2eba95d891bc91c72a) | 00008cdc /data/storage/el1/bundle/libs/arm64/libsample.so |
 
 **JS栈帧标准化：**
 
@@ -916,7 +916,7 @@ d. 保留函数完整签名（如 `panda::JSValueRef ArkNativeFunctionCallBack<t
 
 按以下步骤处理：
 
-a. 去除行号；
+a. 去除栈帧序号；
 
 b. 保留函数名（如 `onPageShow`）；
 
@@ -950,7 +950,7 @@ show_stack
 dump_stack
 panic
 libace_napi.z.so
-libarkjs_runtime.z.so
+libark_jsruntime.so
 ```
 
 **2. 过滤系统栈帧，筛选业务栈帧**
@@ -972,7 +972,7 @@ at onPageShow (sample|sample|1.0.0|src/main/ets/pages/Index.ts:381:36)
 应用的Native栈帧：
 
 ```text
-00008cdc /data/storage/el1bundle/libs/arm64/libsample.so
+00008cdc /data/storage/el1/bundle/libs/arm64/libsample.so
 ```
 
 **3. 筛选部分关键栈帧**
@@ -987,7 +987,7 @@ at onPageShow (sample|sample|1.0.0|src/main/ets/pages/Index.ts:381:36)
 
 | 原始故障线程栈 | 最终聚类特征（调用顺序从上到下）|
 | ----------- | ------------------- |
-| #00 pc 000e8400 /system/lib/ld-musl-arm.so.1<br>(raise+176)(a40044d0acb68107cfc4adb5049c0725)<br> #01 pc 00008cdc /data/storage/el1bundle/libs/arm64/libsample.so<br>(8b74cdc906ea6b2eba95d891bc91c72a)<br> #02 pc 0005ae00 /system/lib/platformsdk/libace_napi.z.so<br>(panda::JSValueRef ArkNativeFunctionCallBack\<true\>(panda::JsiRuntimeCallInfo*)+272)(bc1c64aabbe5c7d4db2282a6137443e1)<br> #03 pc 00de3efc /system/lib/module/arkcompiler/stub.an(RTStub_PushCallArgsAndDispatchNative+44)<br> #04 pc 00448dd4 /system/lib/module/arkcompiler/stub.an(BCStub_HandleCallthis0Imm8V8StwCopy+372)<br> #05 at triggerCrash (sample\|sample\|1.0.0\|src/main/ets/pages/CppCrash.ts:49:25)<br> #06 at onPageShow (sample\|sample\|1.0.0\|src/main/ets/pages/Index.ts:381:36)<br> #07 pc 001e5c8c /system/lib/platformsdk/libark_jsruntime.so(ce0b05d90b9fae02e7abf8e9f1e5a0f3) | 00008cdc /data/storage/el1bundle/libs/arm64/libsample.so<br> triggerCrash (sample\|sample\|1.0.0\|src/main/ets/pages/CppCrash.ts:49:25)<br> onPageShow (sample\|sample\|1.0.0\|src/main/ets/pages/Index.ts:381:36) |
+| #00 pc 000e8400 /system/lib/ld-musl-arm.so.1<br>(raise+176)(a40044d0acb68107cfc4adb5049c0725)<br> #01 pc 00008cdc /data/storage/el1/bundle/libs/arm64/libsample.so<br>(8b74cdc906ea6b2eba95d891bc91c72a)<br> #02 pc 0005ae00 /system/lib/platformsdk/libace_napi.z.so<br>(panda::JSValueRef ArkNativeFunctionCallBack\<true\>(panda::JsiRuntimeCallInfo*)+272)(bc1c64aabbe5c7d4db2282a6137443e1)<br> #03 pc 00de3efc /system/lib/module/arkcompiler/stub.an(RTStub_PushCallArgsAndDispatchNative+44)<br> #04 pc 00448dd4 /system/lib/module/arkcompiler/stub.an(BCStub_HandleCallthis0Imm8V8StwCopy+372)<br> #05 at triggerCrash (sample\|sample\|1.0.0\|src/main/ets/pages/CppCrash.ts:49:25)<br> #06 at onPageShow (sample\|sample\|1.0.0\|src/main/ets/pages/Index.ts:381:36)<br> #07 pc 001e5c8c /system/lib/platformsdk/libark_jsruntime.so(ce0b05d90b9fae02e7abf8e9f1e5a0f3) | 00008cdc /data/storage/el1/bundle/libs/arm64/libsample.so<br> triggerCrash (sample\|sample\|1.0.0\|src/main/ets/pages/CppCrash.ts:49:25)<br> onPageShow (sample\|sample\|1.0.0\|src/main/ets/pages/Index.ts:381:36) |
 
 开发者通过比对多份故障日志提取出的聚类特征，对Cpp Crash故障问题进行分类统计。
 

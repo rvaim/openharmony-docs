@@ -224,6 +224,8 @@ getLastWindow(ctx: BaseContext, callback: AsyncCallback&lt;Window&gt;): void
 
 自由窗口状态下，[独立子窗](../../windowmanager/window-type-overview.md#辅助窗口)不在接口的计算范围内。
 
+子窗通过[bindWindowCrossProcess()](arkts-apis-window-Window.md#bindwindowcrossprocess)绑定跨进程父窗（即[伴随式子窗](../../windowmanager/window-type-overview.md#辅助窗口)）后，该子窗不在接口的计算范围内，子窗所在进程与跨进程父窗所在进程调用本接口均无法获取该子窗。
+
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
@@ -299,6 +301,8 @@ getLastWindow(ctx: BaseContext): Promise&lt;Window&gt;
 若无应用子窗口或子窗口未调用[showWindow()](arkts-apis-window-Window.md#showwindow9)进行显示，则返回应用主窗口。
 
 自由窗口状态下，[独立子窗](../../windowmanager/window-type-overview.md#辅助窗口)不在接口的计算范围内。
+
+子窗通过[bindWindowCrossProcess()](arkts-apis-window-Window.md#bindwindowcrossprocess)绑定跨进程父窗（即[伴随式子窗](../../windowmanager/window-type-overview.md#辅助窗口)）后，该子窗不在接口的计算范围内，子窗所在进程与跨进程父窗所在进程调用本接口均无法获取该子窗。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 

@@ -179,7 +179,7 @@ enum OH_Drawing_CanvasShadowFlags
 | 枚举项 | 描述 |
 | -- | -- |
 | SHADOW_FLAGS_NONE | 无阴影标志。 |
-| SHADOW_FLAGS_TRANSPARENT_OCCLUDER | 遮挡物对象不透明标志。 |
+| SHADOW_FLAGS_TRANSPARENT_OCCLUDER | 遮挡物对象透明标志。 |
 | SHADOW_FLAGS_GEOMETRIC_ONLY | 不分析阴影标志。 |
 | SHADOW_FLAGS_ALL | 使能以上所有阴影标志。 |
 
@@ -541,7 +541,7 @@ OH_Drawing_ErrorCode OH_Drawing_CanvasSaveLayerWithFlag(OH_Drawing_Canvas *canva
 | [const OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md) *brush | [入参] 指向画刷对象[OH_Drawing_Brush](capi-drawing-oh-drawing-brush.md)的指针，绘制位图时会应用画刷对象的透明度、滤波器效果和混合模式，为NULL表示不应用任何效果。 |
 | uint32_t saveLayerFlags | [入参] 表示新分配位图的初始化方式，仅支持以下取值： 0：位图以透明像素初始化，等价于[OH_Drawing_CanvasSaveLayer](capi-drawing-canvas-h.md#oh_drawing_canvassavelayer)。 2：位图以画布上已有的内容初始化。 |
 
-**返回值：**
+**返回：**
 
 | 类型 | 说明 |
 | -- | -- |
@@ -1930,4 +1930,4 @@ OH_Drawing_ErrorCode OH_Drawing_CanvasDrawGlyphs(const OH_Drawing_Canvas* canvas
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_Drawing_ErrorCode](capi-drawing-error-code-h.md#oh_drawing_errorcode) | 当操作成功时，返回OH_DRAWING_SUCCESS。<br>当canvas、glyphIds、positions和font中的任何一个为NULL时，返回OH_DRAWING_ERROR_INCORRECT_PARAMETER。<br>当出现以下任意情况时，返回OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE：<br>- glyphIdOffset或positionOffset小于0；<br>- glyphIdCount小于glyphIdOffset + glyphCount；<br>- positionCount小于positionOffset + glyphCount；<br>- glyphIdOffset小于0；<br>- positionOffset小于0；<br>- glyphCount小于或等于0。 |
+| [OH_Drawing_ErrorCode](capi-drawing-error-code-h.md#oh_drawing_errorcode) | 当操作成功时，返回OH_DRAWING_SUCCESS。<br>当canvas、glyphIds、positions和font中的任何一个为NULL时，返回OH_DRAWING_ERROR_INCORRECT_PARAMETER。<br>当出现以下任意情况时，返回OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE：<br>- glyphIdOffset或positionOffset小于0；<br>- glyphIdCount小于glyphIdOffset + glyphCount；<br>- positionCount小于positionOffset + glyphCount；<br>- glyphCount小于或等于0。 |

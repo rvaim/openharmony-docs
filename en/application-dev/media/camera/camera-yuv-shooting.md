@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=2acc750c79dcd8050ae514b92013b94db3eb1ee1 translatedAt=2026-12-08T02:45:57.498Z nl=1 -->
 
 Starting from API version 23, Camera Kit provides the capability to capture images in YUV format. Compared with regular photo capture, YUV capture obtains unencoded image data, which fully preserves the raw luminance and chrominance information captured by the sensor, making it suitable for video encoding or professional processing. However, the capture process incurs higher energy consumption, and saving the data occupies more storage space.

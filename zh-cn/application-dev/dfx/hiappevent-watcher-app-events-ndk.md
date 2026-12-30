@@ -100,7 +100,7 @@ API接口的使用说明，包括参数使用限制和取值范围，请参考[h
 ### 步骤二：订阅事件
 
 1. 订阅事件。分别使用OnReceive类型观察者、OnTrigger类型观察者的订阅方式。
-   - 订阅崩溃事件（系统事件），采用OnReceive类型观察者的订阅方式，观察者接收到事件后会立即触发OnReceive()回调。编辑“napi_init.cpp”文件，定义OnReceive类型观察者相关方法：
+   - 订阅崩溃事件（系统事件），采用OnReceive类型观察者的订阅方式，观察者接收到事件后会立即触发OnReceive回调。编辑“napi_init.cpp”文件，定义OnReceive类型观察者相关方法：
 
     <!-- @[AppEvent_Crash_C++_Add_Watcher](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/napi_init.cpp) -->
     
@@ -157,7 +157,7 @@ API接口的使用说明，包括参数使用限制和取值范围，请参考[h
     }
     ```
 
-   - 订阅按钮点击事件（应用事件），采用OnTrigger类型观察者的订阅方式。需满足OH_HiAppEvent_SetTriggerCondition()设置的条件，才能触发OnTrigger()回调。编辑 “napi_init.cpp”文件，定义OnTrigger类型观察者相关方法：
+   - 订阅按钮点击事件（应用事件），采用OnTrigger类型观察者的订阅方式。需满足OH_HiAppEvent_SetTriggerCondition()设置的条件，才能触发OnTrigger回调。编辑 “napi_init.cpp”文件，定义OnTrigger类型观察者相关方法：
 
     <!-- @[AppEvent_Click_C++_Add_Watcher](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/napi_init.cpp) -->
     
@@ -203,7 +203,7 @@ API接口的使用说明，包括参数使用限制和取值范围，请参考[h
         const char *names[] = {"click"};
         // 开发者订阅感兴趣的应用事件，此处订阅了button相关事件。
         OH_HiAppEvent_SetAppEventFilter(eventWatcherT1, "button", 0, names, 1);
-        // 开发者设置已实现的回调函数，需OH_HiAppEvent_SetTriggerCondition设置的条件满足方可触发。
+        // 开发者设置已实现的回调函数，需OH_HiAppEvent_SetTriggerCondition()设置的条件满足方可触发。
         OH_HiAppEvent_SetWatcherOnTrigger(eventWatcherT1, OnTrigger1);
         // 开发者可以设置订阅触发回调的条件，此处是设置新增事件打点数量为1个时，触发onTrigger回调。
         OH_HiAppEvent_SetTriggerCondition(eventWatcherT1, 1, 0, 0);

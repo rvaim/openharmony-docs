@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=ee165421c4cf5b2ec12d7c8759c252d1f54c0438 translatedAt=2026-12-03T11:05:01.204Z pushedAt=2026-12-04T04:46:40.114Z nl=1 -->
 
 **Flash** inherits from [FlashQuery](arkts-apis-camera-FlashQuery.md).

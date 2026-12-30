@@ -180,7 +180,7 @@ async function installUserCACertDialog(userCAData: Uint8Array): Promise<string> 
       console.error(`Failed to install user CA certificate. Code: ${error.code}, message: ${error.message}`);
       reject(error);
     }
-  })
+  });
 }
 
 function installUserCACertEnterprise(userCAData: Uint8Array): string {
@@ -193,7 +193,7 @@ function installUserCACertEnterprise(userCAData: Uint8Array): string {
     );
     let certUri = result.uri ?? '';
     console.info(`Sync install user CA certificate successful, certUri is ${certUri}`);
-    return certUri
+    return certUri;
   } catch (err) {
     console.error(`Failed to sync install user CA certificate. Code: ${err.code}, message: ${err.message}`);
   }
@@ -210,12 +210,12 @@ async function uninstallUserCACertDialog(certUri: string): Promise<void> {
       certificateManagerDialog.CertificateType.CA_CERT,
       certUri
     ).then(() => {
-      console.info(`Uninstall user ca certificate successful.`);
+      console.info(`Uninstall user CA certificate successful.`);
     }).catch((error: BusinessError) => {
-      console.error(`Failed to uninstall user ca certificate. Code: ${error.code}, message: ${error.message}`);
+      console.error(`Failed to uninstall user CA certificate. Code: ${error.code}, message: ${error.message}`);
     });
   } catch (err) {
-    console.error(`Failed to uninstall user ca certificate. Code: ${err.code}, message: ${err.message}`);
+    console.error(`Failed to uninstall user CA certificate. Code: ${err.code}, message: ${err.message}`);
   }
 }
 
@@ -224,28 +224,28 @@ function getUserCaCertSample(): void {
     /* 获取系统CA的存储位置。 */
     let property1: certificateManager.CertStoreProperty = {
       certType: certificateManager.CertType.CA_CERT_SYSTEM,
-    }
+    };
     /* 您可以从systemCAPath目录读取CA证书。 */
     let systemCAPath = certificateManager.getCertificateStorePath(property1);
-    console.info(`Success to get system ca path: ${systemCAPath}`);
+    console.info(`Success to get system CA path: ${systemCAPath}`);
 
     /* 获取当前用户的用户CA存储位置。 */
     let property2: certificateManager.CertStoreProperty = {
       certType: certificateManager.CertType.CA_CERT_USER,
       certScope: certificateManager.CertScope.CURRENT_USER,
-    }
+    };
     /* 您可以从userCACurrentPath目录读取CA证书。 */
     let userCACurrentPath = certificateManager.getCertificateStorePath(property2);
-    console.info(`Success to get current user's user ca path: ${userCACurrentPath}`);
+    console.info(`Success to get current user's user CA path: ${userCACurrentPath}`);
 
     /* 获取设备公共的用户CA存储位置。 */
     let property3: certificateManager.CertStoreProperty = {
       certType: certificateManager.CertType.CA_CERT_USER,
       certScope: certificateManager.CertScope.GLOBAL_USER,
-    }
+    };
     /* 您可以从globalCACurrentPath目录读取CA证书。 */
     let globalCACurrentPath = certificateManager.getCertificateStorePath(property3);
-    console.info(`Success to get global user's user ca path: ${globalCACurrentPath}`);
+    console.info(`Success to get global user's user CA path: ${globalCACurrentPath}`);
   } catch (error) {
     console.error(`Failed to get store path. Code: ${error.code}, message: ${error.message}`);
   }
@@ -255,9 +255,9 @@ async function uninstallUserCACertEnterprise(certUri: string): Promise<void> {
   try {
     /* 场景2：MDM应用在企业设备卸载用户CA证书 */
     certificateManager.uninstallUserTrustedCertificateSync(certUri);
-    console.info(`Uninstall user ca certificate successful.`);
+    console.info(`Uninstall user CA certificate successful.`);
   } catch (err) {
-    console.error(`Failed to uninstall user ca certificate. Code: ${err.code}, message: ${err.message}`);
+    console.error(`Failed to uninstall user CA certificate. Code: ${err.code}, message: ${err.message}`);
   }
 }
 ```

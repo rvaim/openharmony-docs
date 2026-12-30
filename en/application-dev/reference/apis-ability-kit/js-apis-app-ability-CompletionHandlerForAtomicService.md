@@ -24,7 +24,7 @@ import { CompletionHandlerForAtomicService } from '@kit.AbilityKit';
 
 ## FailureCode
 
-Enumerates the errors codes available for failures in launching an atomic service.
+Enumerates the error codes available for failures in launching an atomic service.
 
 **Atomic service API**: This API can be used in atomic services since API version 20.
 

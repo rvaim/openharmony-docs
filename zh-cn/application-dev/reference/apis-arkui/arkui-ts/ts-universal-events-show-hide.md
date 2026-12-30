@@ -16,7 +16,7 @@
 
 onAttach(callback: Callback\<void>): T
 
-组件挂载到组件树时触发此回调。由于以下说明中的限制，建议使用[onAppear](#onappear)替代此接口。
+组件挂载到组件树时触发此回调。由于以下说明中的限制，建议使用[onAppear()](#onappear)替代此接口。
 
 > **说明：**
 >
@@ -47,7 +47,7 @@ onAttach(callback: Callback\<void>): T
 
 onDetach(callback: Callback\<void>): T
 
-组件从组件树卸载时触发此回调。如果需要在回调中对组件树进行变更，建议使用[onDisAppear](#ondisappear)替代此接口。
+组件从组件树卸载时触发此回调。如果需要在回调中对组件树进行变更，建议使用[onDisAppear()](#ondisappear)替代此接口。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 

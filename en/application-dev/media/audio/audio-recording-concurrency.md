@@ -12,7 +12,7 @@ status: active
 <!--Owner: @LauJianghu-->
 <!--Designer: @hao-liangfei-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=d181b58d3a7f6dd498131c2d64c4de4519765665 translatedAt=2026-12-11T06:36:43.404Z nl=2 -->
 
 The audio source of an audio input is typically audio data captured by a built-in microphone, an external device, or a remote distributed device, but it may also be audio data sent by other apps to the system for playback. Based on the audio source, audio inputs are classified into two categories: internal recording audio input and external recording audio input.

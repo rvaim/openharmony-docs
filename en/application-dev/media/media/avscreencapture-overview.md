@@ -12,7 +12,7 @@ status: active
 <!--Owner: @chenkun613227-->
 <!--Designer: @yxc2-->
 <!--Tester: @xdlinc-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=494284c4ab6070cf0cba1992deb609796b93eb27 translatedAt=2026-12-11T06:54:05.035Z nl=1 -->
 
 Screen capture is a Media Kit feature for capturing video from displays and windows and audio from system playback and the microphone. It outputs the captured audio and video as a **file** or **raw streams** for purposes such as sharing recordings, sharing screens in meetings, and teaching online.

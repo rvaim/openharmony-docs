@@ -121,8 +121,8 @@ libnative_rdb_ndk.z.so, libhilog_ndk.z.so
     // 创建键值对实例
     OH_VBucket *valueBucket = OH_Rdb_CreateValuesBucket();
     valueBucket->putText(valueBucket, "NAME", "Lisa");
-    valueBucket->putInt64(valueBucket, "AGE", 18); // The value of AGE is 18
-    valueBucket->putReal(valueBucket, "SALARY", 100.5); // The value of SALARY is 100.5
+    valueBucket->putInt64(valueBucket, "AGE", 18); // AGE的值是18
+    valueBucket->putReal(valueBucket, "SALARY", 100.5); // SALARY的值是100.5
     uint8_t arr[] = {1, 2, 3, 4, 5};
     int len = sizeof(arr) / sizeof(arr[0]);
     valueBucket->putBlob(valueBucket, "CODES", arr, len);
@@ -130,10 +130,10 @@ libnative_rdb_ndk.z.so, libhilog_ndk.z.so
     int rowId = OH_Rdb_Insert(store_, "EMPLOYEE", valueBucket);
     
     OH_VBucket *valueBucket2 = OH_Rdb_CreateValuesBucket();
-    valueBucket2->putInt64(valueBucket2, "ID", 2); // The value of ID is 2
+    valueBucket2->putInt64(valueBucket2, "ID", 2); // ID的值是2
     valueBucket2->putText(valueBucket2, "NAME", "zhangsan");
-    valueBucket2->putInt64(valueBucket2, "AGE", 24); // The value of AGE is 24
-    valueBucket2->putReal(valueBucket2, "SALARY", 120.4); // The value of SALARY is 120.4
+    valueBucket2->putInt64(valueBucket2, "AGE", 24); // AGE的值是24
+    valueBucket2->putReal(valueBucket2, "SALARY", 120.4); // SALARY的值是120.4
     int64_t rowId2 = -1;
     // 支持插入数据时配置冲突策略
     int result = OH_Rdb_InsertWithConflictResolution(store_, "EMPLOYEE", valueBucket2,
@@ -157,8 +157,8 @@ libnative_rdb_ndk.z.so, libhilog_ndk.z.so
     // 创建valueBucket对象，用于存储要更新的新数据
     OH_VBucket *valueBucket = OH_Rdb_CreateValuesBucket();
     valueBucket->putText(valueBucket, "NAME", "Rose");
-    valueBucket->putInt64(valueBucket, "AGE", 22); // The value of AGE is 22
-    valueBucket->putReal(valueBucket, "SALARY", 200.5); // The value of SALARY is 200.5
+    valueBucket->putInt64(valueBucket, "AGE", 22); // AGE的值是22
+    valueBucket->putReal(valueBucket, "SALARY", 200.5); // SALARY的值是200.5
     uint8_t arr[] = {1, 2, 3, 4, 5};
     int len = sizeof(arr) / sizeof(arr[0]);
     valueBucket->putBlob(valueBucket, "CODES", arr, len);
@@ -189,7 +189,7 @@ libnative_rdb_ndk.z.so, libhilog_ndk.z.so
     OH_VObject *valueObject2 = OH_Rdb_CreateValueObject();
     valueObject2->putText(valueObject2, "Rose");
     predicates2->equalTo(predicates2, "NAME", valueObject2);
-    valueBucket->putInt64(valueBucket, "ID", 1); // The value of ID is 1
+    valueBucket->putInt64(valueBucket, "ID", 1); // ID的值是1
     valueBucket->putText(valueBucket, "NAME", "zhangsan");
     int64_t changeRows2 = -1;
     
@@ -274,7 +274,7 @@ libnative_rdb_ndk.z.so, libhilog_ndk.z.so
     likePredicates->like(likePredicates, "NAME", likePattern);
         
     char *colName[] = { "NAME", "AGE" };
-    auto *likeQueryCursor = OH_Rdb_Query(store_, likePredicates, colName, 2); // the length of columnNames is 2
+    auto *likeQueryCursor = OH_Rdb_Query(store_, likePredicates, colName, 2); // columnNames的长度是2
     if (likeQueryCursor == NULL) {
         likePredicates->destroy(likePredicates);
         likePattern->destroy(likePattern);
@@ -301,7 +301,7 @@ libnative_rdb_ndk.z.so, libhilog_ndk.z.so
     }
     // 配置谓词以NOT LIKE模式匹配
     OH_Predicates_NotLike(notLikePredicates, "NAME", "zh%");
-    auto *notLikeQueryCursor = OH_Rdb_Query(store_, notLikePredicates, colName, 2); // the length of columnNames is 2
+    auto *notLikeQueryCursor = OH_Rdb_Query(store_, notLikePredicates, colName, 2); // columnNames的长度是2
     if (notLikeQueryCursor == NULL) {
         notLikePredicates->destroy(notLikePredicates);
         return;
@@ -332,7 +332,7 @@ libnative_rdb_ndk.z.so, libhilog_ndk.z.so
     OH_Predicates_Glob(globPredicates, "NAME", "zh*");
     
     char *colName[] = { "NAME", "AGE" };
-    auto *globQueryCursor = OH_Rdb_Query(store_, globPredicates, colName, 2); // the length of columnNames is 2
+    auto *globQueryCursor = OH_Rdb_Query(store_, globPredicates, colName, 2); // columnNames的长度是2
     if (globQueryCursor == NULL) {
         OH_LOG_ERROR(LOG_APP, "Query failed.");
         globPredicates->destroy(globPredicates);
@@ -357,7 +357,7 @@ libnative_rdb_ndk.z.so, libhilog_ndk.z.so
     }
     // 配置谓词以NOT GLOB模式匹配
     OH_Predicates_NotGlob(notGlobPredicates, "NAME", "zh*");
-    auto *notGlobQueryCursor = OH_Rdb_Query(store_, notGlobPredicates, colName, 2); // the length of columnNames is 2
+    auto *notGlobQueryCursor = OH_Rdb_Query(store_, notGlobPredicates, colName, 2); // columnNames的长度是2
     if (notGlobQueryCursor == NULL) {
         OH_LOG_ERROR(LOG_APP, "Query failed.");
         notGlobPredicates->destroy(notGlobPredicates);
@@ -428,10 +428,10 @@ libnative_rdb_ndk.z.so, libhilog_ndk.z.so
         
     // 创建OH_Data_Values实例
     OH_Data_Values *values = OH_Values_Create();
-    ret = OH_Values_PutInt(values, 1); // The value of data1 is 1
-    ret = OH_Values_PutInt(values, 2); // The value of data2 is 2
-    ret = OH_Values_PutReal(values, 1.1); // The value of data3 is 1.1
-    ret = OH_Values_PutText(values, "1"); // The value of data4 is 1
+    ret = OH_Values_PutInt(values, 1); // data1的值是1
+    ret = OH_Values_PutInt(values, 2); // data2的值是2
+    ret = OH_Values_PutReal(values, 1.1); // data3的值是1.1
+    ret = OH_Values_PutText(values, "1"); // data4的值是1
     unsigned char val[] = {1, 2};
     ret = OH_Values_PutBlob(values, val, sizeof(val) / sizeof(val[0]));
         
@@ -440,11 +440,11 @@ libnative_rdb_ndk.z.so, libhilog_ndk.z.so
     ret = OH_Values_PutAsset(values, asset);
     OH_Data_Asset_DestroyOne(asset);
         
-    Data_Asset **assets = OH_Data_Asset_CreateMultiple(2); // The number of created Data_Assets is 2
+    Data_Asset **assets = OH_Data_Asset_CreateMultiple(2); // 创建的Data_Assets数量是2
     ret = OH_Data_Asset_SetName(assets[0], "name1");
     ret = OH_Data_Asset_SetName(assets[1], "name2");
-    ret = OH_Values_PutAssets(values, assets, 2); // The number of Data_Assets is 2
-    ret = OH_Data_Asset_DestroyMultiple(assets, 2); // The number of destroyed Data_Assets is 2
+    ret = OH_Values_PutAssets(values, assets, 2); // Data_Assets的数量是2
+    ret = OH_Data_Asset_DestroyMultiple(assets, 2); // 销毁的Data_Assets数量是2
         
     uint64_t bigInt[] = {1, 2, 3, 4, 5};
     ret = OH_Values_PutUnlimitedInt(values, 0, bigInt, sizeof(bigInt) / sizeof(bigInt[0]));
@@ -459,10 +459,10 @@ libnative_rdb_ndk.z.so, libhilog_ndk.z.so
     OH_Values_Destroy(values);
         
     OH_VBucket *transValueBucket = OH_Rdb_CreateValuesBucket();
-    transValueBucket->putInt64(transValueBucket, "data1", 1); // The value of data1 is 1
-    transValueBucket->putInt64(transValueBucket, "data2", 2); // The value of data2 is 2
-    transValueBucket->putReal(transValueBucket, "data3", 1.1); // The value of data3 is 1.1
-    transValueBucket->putText(transValueBucket, "data4", "1"); // The value of data4 is 1
+    transValueBucket->putInt64(transValueBucket, "data1", 1); // data1的值是1
+    transValueBucket->putInt64(transValueBucket, "data2", 2); // data2的值是2
+    transValueBucket->putReal(transValueBucket, "data3", 1.1); // data3的值是1.1
+    transValueBucket->putText(transValueBucket, "data4", "1"); // data4的值是1
     transValueBucket->putBlob(transValueBucket, "data5", val, sizeof(val) / sizeof(val[0]));
     int64_t insertRowId = -1;
     // 通过事务对象执行OH_VBucket数据插入
@@ -470,9 +470,9 @@ libnative_rdb_ndk.z.so, libhilog_ndk.z.so
     transValueBucket->destroy(transValueBucket);
         
     OH_VBucket *transValueBucket2 = OH_Rdb_CreateValuesBucket();
-    transValueBucket2->putInt64(transValueBucket2, "id", 1); // The value of id is 1
-    transValueBucket2->putInt64(transValueBucket2, "data2", 2); // The value of data2 is 2
-    transValueBucket2->putReal(transValueBucket2, "data3", 1.2); // The value of data3 is 1.2
+    transValueBucket2->putInt64(transValueBucket2, "id", 1); // id的值是1
+    transValueBucket2->putInt64(transValueBucket2, "data2", 2); // data2的值是2
+    transValueBucket2->putReal(transValueBucket2, "data3", 1.2); // data3的值是1.2
         
     int64_t transInsertRow = -1;
     // 支持插入数据时配置冲突策略
@@ -485,9 +485,9 @@ libnative_rdb_ndk.z.so, libhilog_ndk.z.so
 
     ``` C++
     OH_VBucket *transValueBucket3 = OH_Rdb_CreateValuesBucket();
-    transValueBucket3->putInt64(transValueBucket3, "id", 1); // The value of id is 1
-    transValueBucket3->putInt64(transValueBucket3, "data2", 3); // The value of data2 is 3
-    transValueBucket3->putReal(transValueBucket3, "data3", 1.2); // The value of data3 is 1.2
+    transValueBucket3->putInt64(transValueBucket3, "id", 1); // id的值是1
+    transValueBucket3->putInt64(transValueBucket3, "data2", 3); // data2的值是3
+    transValueBucket3->putReal(transValueBucket3, "data3", 1.2); // data3的值是1.2
     
     OH_Predicates *transUpdatePredicates = OH_Rdb_CreatePredicates("transaction_table");
     if (transUpdatePredicates == NULL) {
@@ -497,7 +497,7 @@ libnative_rdb_ndk.z.so, libhilog_ndk.z.so
     }
     auto targetValue = OH_Rdb_CreateValueObject();
     int64_t two = 2;
-    targetValue->putInt64(targetValue, &two, 1); // The value of data2 is 2
+    targetValue->putInt64(targetValue, &two, 1); // data2的值是2
     transUpdatePredicates->equalTo(transUpdatePredicates, "data2", targetValue);
     
     int64_t updateRows = -1;
@@ -544,7 +544,7 @@ libnative_rdb_ndk.z.so, libhilog_ndk.z.so
        predicates2->destroy(predicates2);
        return;
     }
-    valueObject->putText(valueObject, "1"); // Change the text value of the object to 1
+    valueObject->putText(valueObject, "1"); // 将对象的文本值设置为1
     predicates2->equalTo(predicates2, "data4", valueObject);
     int64_t changes = -1;
     // 通过事务对象执行数据删除
@@ -628,8 +628,8 @@ libnative_rdb_ndk.z.so, libhilog_ndk.z.so
     }
     OH_VBucket *valueBucket = OH_Rdb_CreateValuesBucket();
     valueBucket->putText(valueBucket, "NAME", "Lisa");
-    valueBucket->putInt64(valueBucket, "AGE", 18); // The value of AGE is 18
-    valueBucket->putReal(valueBucket, "SALARY", 100.5); // The value of SALARY is 100.5
+    valueBucket->putInt64(valueBucket, "AGE", 18); // AGE的值是18
+    valueBucket->putReal(valueBucket, "SALARY", 100.5); // SALARY的值是100.5
     uint8_t arr[] = {1, 2, 3, 4, 5};
     int len = sizeof(arr) / sizeof(arr[0]);
     valueBucket->putBlob(valueBucket, "CODES", arr, len);
@@ -641,7 +641,7 @@ libnative_rdb_ndk.z.so, libhilog_ndk.z.so
     int errCode = 0;
     // 附加数据库
     size_t attachedNumber = 0;
-    // The maximum waiting time allowed for attaching databases is 10
+    // 附加数据库允许的最大等待时间为10
     errCode = OH_Rdb_Attach(store_, attachDbConfig, "attach", 10, &attachedNumber);
     OH_Rdb_DestroyConfig(attachDbConfig);
     if (errCode != OH_Rdb_ErrCode::RDB_OK) {
@@ -651,7 +651,7 @@ libnative_rdb_ndk.z.so, libhilog_ndk.z.so
     OH_Predicates *predicates = OH_Rdb_CreatePredicates("attach.EMPLOYEE");
     if (predicates == NULL) {
         OH_LOG_ERROR(LOG_APP, "CreatePredicates failed.");
-        // The maximum waiting time allowed for detaching databases is 10
+        // 分离数据库允许的最大等待时间为10
         errCode = OH_Rdb_Detach(store_, "attach", 10, &attachedNumber);
         OH_LOG_INFO(LOG_APP, "Detach result: %{public}d", errCode);
         return;
@@ -661,7 +661,7 @@ libnative_rdb_ndk.z.so, libhilog_ndk.z.so
     OH_Cursor *cursor = OH_Rdb_Query(store_, predicates, colName, colLen);
     if (cursor == NULL) {
         OH_LOG_ERROR(LOG_APP, "Query failed.");
-        // The maximum waiting time allowed for detaching databases is 10
+        // 分离数据库允许的最大等待时间为10
         errCode = OH_Rdb_Detach(store_, "attach", 10, &attachedNumber);
         OH_LOG_INFO(LOG_APP, "Detach result: %{public}d", errCode);
         predicates->destroy(predicates);
@@ -677,7 +677,7 @@ libnative_rdb_ndk.z.so, libhilog_ndk.z.so
     cursor->destroy(cursor);
     predicates->destroy(predicates);
     // 分离数据库
-    // The maximum waiting time allowed for detaching databases is 10
+    // 分离数据库允许的最大等待时间为10
     errCode = OH_Rdb_Detach(store_, "attach", 10, &attachedNumber);
     OH_LOG_INFO(LOG_APP, "Detach result: %{public}d", errCode);
     ```
@@ -696,9 +696,9 @@ libnative_rdb_ndk.z.so, libhilog_ndk.z.so
     OH_Data_Asset_SetName(asset, "name0");
     OH_Data_Asset_SetUri(asset, "uri0");
     OH_Data_Asset_SetPath(asset, "path0");
-    OH_Data_Asset_SetCreateTime(asset, 1); // Set the creation time of Data_Asset to 1
-    OH_Data_Asset_SetModifyTime(asset, 1); // Set the modify time of Data_Asset to 1
-    OH_Data_Asset_SetSize(asset, 1); // Set the size of the Data_Asset to 1
+    OH_Data_Asset_SetCreateTime(asset, 1); // 将Data_Asset的创建时间设置为1
+    OH_Data_Asset_SetModifyTime(asset, 1); // 将Data_Asset的修改时间设置为1
+    OH_Data_Asset_SetSize(asset, 1); // 将Data_Asset的大小设置为1
     OH_Data_Asset_SetStatus(asset, Data_AssetStatus::ASSET_NORMAL);
     errCode = OH_VBucket_PutAsset(valueBucket, "data1", asset);
     
@@ -707,17 +707,17 @@ libnative_rdb_ndk.z.so, libhilog_ndk.z.so
     OH_Data_Asset_SetName(assets[0], "name0");
     OH_Data_Asset_SetUri(assets[0], "uri0");
     OH_Data_Asset_SetPath(assets[0], "path0");
-    OH_Data_Asset_SetCreateTime(assets[0], 1); // Set the creation time of Data_Asset to 1
-    OH_Data_Asset_SetModifyTime(assets[0], 1); // Set the modify time of Data_Asset to 1
-    OH_Data_Asset_SetSize(assets[0], 1); // Set the size of the Data_Asset to 1
+    OH_Data_Asset_SetCreateTime(assets[0], 1); // 将Data_Asset的创建时间设置为1
+    OH_Data_Asset_SetModifyTime(assets[0], 1); // 将Data_Asset的修改时间设置为1
+    OH_Data_Asset_SetSize(assets[0], 1); // 将Data_Asset的大小设置为1
     OH_Data_Asset_SetStatus(assets[0], Data_AssetStatus::ASSET_NORMAL);
     
     OH_Data_Asset_SetName(assets[1], "name1");
     OH_Data_Asset_SetUri(assets[1], "uri1");
     OH_Data_Asset_SetPath(assets[1], "path1");
-    OH_Data_Asset_SetCreateTime(assets[1], 1); // Set the creation time of Data_Asset to 1
-    OH_Data_Asset_SetModifyTime(assets[1], 1); // Set the modify time of Data_Asset to 1
-    OH_Data_Asset_SetSize(assets[1], 1); // Set the size of the Data_Asset to 1
+    OH_Data_Asset_SetCreateTime(assets[1], 1); // 将Data_Asset的创建时间设置为1
+    OH_Data_Asset_SetModifyTime(assets[1], 1); // 将Data_Asset的修改时间设置为1
+    OH_Data_Asset_SetSize(assets[1], 1); // 将Data_Asset的大小设置为1
     OH_Data_Asset_SetStatus(assets[1], Data_AssetStatus::ASSET_NORMAL);
     
     uint32_t assetsCount = 2;
@@ -747,10 +747,10 @@ libnative_rdb_ndk.z.so, libhilog_ndk.z.so
         
         uint32_t assetCount = 0;
         // assetCount作为出参获取该列资产类型数据的数量
-        int errCode = cursor->getAssets(cursor, 2, nullptr, &assetCount); // Column index is 2
+        int errCode = cursor->getAssets(cursor, 2, nullptr, &assetCount); // 列索引为2
         Data_Asset **assets = OH_Data_Asset_CreateMultiple(assetCount);
-        errCode = cursor->getAssets(cursor, 2, assets, &assetCount); // Column index is 2
-        // The number of Data_Assets is 2
+        errCode = cursor->getAssets(cursor, 2, assets, &assetCount); // 列索引为2
+        // Data_Assets的数量是2
         if (assetCount < 2) {
             predicates->destroy(predicates);
             cursor->destroy(cursor);
@@ -800,14 +800,14 @@ libnative_rdb_ndk.z.so, libhilog_ndk.z.so
     // 查询数据的最后修改时间
     OH_VObject *values = OH_Rdb_CreateValueObject();
     int64_t keys[] = { 1 };
-    values->putInt64(values, keys, 1); // The value of keys is 1
+    values->putInt64(values, keys, 1); // keys的值是1
     OH_Cursor *cursor = OH_Rdb_FindModifyTime(store_, "EMPLOYEE", "ROWID", values);
     if (cursor == NULL) {
         return;
     }
     while (cursor->goToNextRow(cursor) == OH_Rdb_ErrCode::RDB_OK) {
         int64_t rowId;
-        cursor->getInt64(cursor, 1, &rowId); // 1 is the column index
+        cursor->getInt64(cursor, 1, &rowId); // 1是列索引
     }
     ```
 
