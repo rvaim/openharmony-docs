@@ -51,7 +51,7 @@
 |<!--DelRow--> [OH_AudioConverter_Result OH_AudioSuite_ConverterCreateEx(const OH_AudioSuite_ConverterFormatEx *inputFormat, const OH_AudioSuite_ConverterFormatEx *outputFormat, OH_AudioConverter **outOwnedConverter)](#oh_audiosuite_convertercreateex) | - | 创建支持扩展格式的音频转换器。该转换器支持不设置数据读取回调函数，直接传入数据进行处理。<br>**系统接口：** 此接口为系统接口。 |
 |<!--DelRow--> [OH_AudioConverter_Result OH_AudioSuite_ConverterGetMinInOutSizes(OH_AudioConverter *converter, uint32_t *inputMinSize, uint32_t *outputMinSize)](#oh_audiosuite_convertergetmininoutsizes) | - | 计算所需的最小输入字节数以及与之对应的输出字节数，以确保输出为整数个采样点。最小输入字节数由创建转换器时设置的输入、输出格式共同决定，与两者的采样率之比、通道数和位深均相关。<br>**系统接口：** 此接口为系统接口。 |
 |<!--DelRow--> [OH_AudioConverter_Result OH_AudioSuite_ConverterDirectProcess(OH_AudioConverter *converter, const OH_AudioSuite_ConverterInputInfo *inData, OH_AudioSuite_ConverterOutputInfo *outData)](#oh_audiosuite_converterdirectprocess) | - | 执行音频格式转换，输入数据由调用者直接传入。<br>该接口处理由调用者直接传入的输入数据，每次调用最多可输入1000毫秒的音频数据。同一转换器实例同一时刻只能选用一种数据传入方式：通过[OH_AudioConverter_SetInputCallback()](#oh_audioconverter_setinputcallback)设置输入回调，或通过本接口传入数据。输入与输出采样率不同时，首次调用，以及每次调用[OH_AudioSuite_ConverterFlush()](#oh_audiosuite_converterflush)之后的首次调用，输出数据前都会填充一段静音数据；采样率相同时不填充。所填充静音数据的字节数可通过[OH_AudioSuite_ConverterGetDelaySize()](#oh_audiosuite_convertergetdelaysize)获取。<br>**系统接口：** 此接口为系统接口。 |
-|<!--DelRow--> [OH_AudioConverter_Result OH_AudioSuite_ConverterGetDelaySize(OH_AudioConverter *converter, uint32_t *delaySize)](#oh_audiosuite_convertergetdelaysize) | - | 获取采样率转换时首次输出数据前面所填充的静音数据字节数。<br> 需在[OH_AudioSuite_ConverterDirectProcess()](#oh_audiosuite_converterdirectprocess)产生静音填充之后调用，否则返回0；调用[OH_AudioSuite_ConverterFlush()](#oh_audiosuite_converterflush)后，静音填充会重新产生。输入与输出采样率相同时返回0。<br>**系统接口：** 此接口为系统接口。 |
+|<!--DelRow--> [OH_AudioConverter_Result OH_AudioSuite_ConverterGetDelaySize(OH_AudioConverter *converter, uint32_t *delaySize)](#oh_audiosuite_convertergetdelaysize) | - | 获取采样率转换时首次输出数据前面所填充的静音数据字节数。<br> 需在[OH_AudioSuite_ConverterDirectProcess()](#oh_audiosuite_converterdirectprocess)产生静音填充之后调用；未产生静音填充时，成功返回且delaySize为0；调用[OH_AudioSuite_ConverterFlush()](#oh_audiosuite_converterflush)后，静音填充会重新产生。输入与输出采样率相同时，成功返回且delaySize为0。<br>**系统接口：** 此接口为系统接口。 |
 |<!--DelRow--> [OH_AudioConverter_Result OH_AudioSuite_ConverterFlush(OH_AudioConverter *converter)](#oh_audiosuite_converterflush) | - | 清空音频转换器内部的缓冲区与处理状态。<br> 当音频数据不连续（例如快进、快退）时，或在某个音频流尚未处理完成就重新开始新的音频流时，需调用本接口，使转换器恢复至初始状态。调用后转换器可直接接收新的音频数据进行转换，无需销毁并重建。<br>**系统接口：** 此接口为系统接口。 |
 
 ## 枚举类型说明
@@ -175,7 +175,7 @@ typedef int32_t (*OH_AudioConverter_RequestDataCallback)(void* userData, const v
 
 | 类型 | 说明 |
 | -- | -- |
-| int32_t | 通过outInputData指针指向有效的输入数据的大小。 |
+| int32_t | 通过outInputData指针指向有效的输入数据的大小，单位为字节（Byte）。 |
 
 ### OH_AudioConverter_SetInputCallback()
 
@@ -347,7 +347,7 @@ OH_AudioConverter_Result OH_AudioSuite_ConverterGetDelaySize(OH_AudioConverter *
 
 **描述**
 
-获取采样率转换时首次输出数据前面所填充的静音数据字节数。<br> 需在[OH_AudioSuite_ConverterDirectProcess()](#oh_audiosuite_converterdirectprocess)产生静音填充之后调用，否则返回0；调用[OH_AudioSuite_ConverterFlush()](#oh_audiosuite_converterflush)后，静音填充会重新产生。输入与输出采样率相同时返回0。
+获取采样率转换时首次输出数据前面所填充的静音数据字节数。<br> 需在[OH_AudioSuite_ConverterDirectProcess()](#oh_audiosuite_converterdirectprocess)产生静音填充之后调用；未产生静音填充时，成功返回且delaySize为0；调用[OH_AudioSuite_ConverterFlush()](#oh_audiosuite_converterflush)后，静音填充会重新产生。输入与输出采样率相同时，成功返回且delaySize为0。
 
 **起始版本：** 26.1.0
 
