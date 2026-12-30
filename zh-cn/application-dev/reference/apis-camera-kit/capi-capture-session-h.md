@@ -18,7 +18,7 @@
 
 **起始版本：** 11
 
-**相关模块：** [OH_Camera](capi-oh-camera.md)
+**相关模块：** [Camera](capi-oh-camera.md)
 
 ## 汇总
 
@@ -168,6 +168,7 @@
 | [typedef void (\*OH_CaptureSession_OnCameraDeviceSwitchRequest)(void *userContext, Camera_CaptureSession *userSession, Camera_Device *userDevice)](#oh_capturesession_oncameradeviceswitchrequest) | OH_CaptureSession_OnCameraDeviceSwitchRequest | 定义镜头切换请求发生时调用的回调函数。 |
 | [Camera_ErrorCode OH_CaptureSession_RegisterCameraDeviceSwitchRequestCallback(const Camera_CaptureSession *session, void *context, OH_CaptureSession_OnCameraDeviceSwitchRequest callback)](#oh_capturesession_registercameradeviceswitchrequestcallback) | - | 注册镜头切换请求的回调。注册此回调后，当捕获会话中发生镜头切换请求时，将调用该回调。 |
 | [Camera_ErrorCode OH_CaptureSession_UnregisterCameraDeviceSwitchRequestCallback(const Camera_CaptureSession *session, void *context, OH_CaptureSession_OnCameraDeviceSwitchRequest callback)](#oh_capturesession_unregistercameradeviceswitchrequestcallback) | - | 注销镜头切换请求的回调。 |
+| [Camera_ErrorCode OH_Camera_CaptureSession_GetSceneDetection(const Camera_CaptureSession *session, OH_Camera_SceneDetection **sceneDetection)](#oh_camera_capturesession_getscenedetection) | - | 获取SceneDetection对象。该对象被CaptureSession持有，调用者无需释放。 |
 
 ## 函数说明
 
@@ -3518,3 +3519,28 @@ Camera_ErrorCode OH_CaptureSession_UnregisterCameraDeviceSwitchRequestCallback(c
 | 类型 | 说明 |
 | -- | -- |
 | [Camera_ErrorCode](capi-camera-h.md#camera_errorcode) | CAMERA_OK：方法调用成功。<br>         CAMERA_INVALID_ARGUMENT：参数缺失或参数类型不正确。 |
+
+### OH_Camera_CaptureSession_GetSceneDetection()
+
+```c
+Camera_ErrorCode OH_Camera_CaptureSession_GetSceneDetection(const Camera_CaptureSession *session, OH_Camera_SceneDetection **sceneDetection)
+```
+
+**描述**
+
+获取SceneDetection对象。该对象被CaptureSession持有，调用者无需释放。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| const [Camera_CaptureSession](capi-oh-camera-camera-capturesession.md) *session | [in] 指向Camera_CaptureSession实例的指针。 |
+| [OH_Camera_SceneDetection](capi-oh-camera-camera-scenedetection.md) \*\*sceneDetection | [out] 指向场景检测对象二级指针，用于接收获取到的对象。 |
+
+**返回：**
+
+| 类型 | 说明 |
+| -- | -- |
+| [Camera_ErrorCode](capi-camera-h.md#camera_errorcode) | CAMERA_OK：方法调用成功。<br>         CAMERA_INVALID_ARGUMENT：参数缺失或参数类型不正确。<br>         CAMERA_ERROR_CAPABILITY_NOT_SUPPORTED：场景特性不支持。 |

@@ -63,7 +63,7 @@
   <!--DelEnd-->
 - C API<!--camera-c-->
   - 模块<!--camera-module-->
-    - [OH_Camera](capi-oh-camera.md)
+    - [Camera](capi-oh-camera.md)
   - 头文件<!--camera-headerfile-->
     - [camera.h](capi-camera-h.md)
     - [camera_device.h](capi-camera-device-h.md)
@@ -76,6 +76,7 @@
     - [photo_output.h](capi-photo-output-h.md)
     - [preview_output.h](capi-preview-output-h.md)
     - [video_output.h](capi-video-output-h.md)
+    - [scene_detection.h](capi-scene-detection-h.md)
   - 结构体<!--camera-struct-->
     - [Camera_Size](capi-oh-camera-camera-size.md)
     - [Camera_Profile](capi-oh-camera-camera-profile.md)
@@ -123,5 +124,7 @@
     - [OH_Camera_PhysicalAperture](capi-oh-camera-oh-camera-physicalaperture.md)
     - [OH_Camera_ZoomPointInfo](capi-oh-camera-oh-camera-zoompointinfo.md)
     - [OH_Camera_C2PASignatureConfig](capi-oh-camera-camera-c2pasignatureconfig.md)
+    - [OH_Camera_SceneFeatureDetectionResult](capi-oh-camera-camera-scenefeaturedetectionresult.md)
+    - [OH_Camera_SceneDetection](capi-oh-camera-camera-scenedetection.md)
 - 错误码<!--camera-arkts-errcode-->
   - [Camera错误码](errorcode-camera.md)

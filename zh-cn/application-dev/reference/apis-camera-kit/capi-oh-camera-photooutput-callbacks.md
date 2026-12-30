@@ -16,7 +16,7 @@ typedef struct PhotoOutput_Callbacks {...} PhotoOutput_Callbacks
 
 **起始版本：** 11
 
-**相关模块：** [OH_Camera](capi-oh-camera.md)
+**相关模块：** [Camera](capi-oh-camera.md)
 
 **所在头文件：** [photo_output.h](capi-photo-output-h.md)
 
