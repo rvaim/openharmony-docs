@@ -10,9 +10,11 @@
 
 **约束限制**
 
-如果使用系统能力为SystemCapability.FileManagement.UserFileService.FolderSelection的接口时，可使用[canIUse](../reference/common/js-apis-syscap.md#caniuse)接口，确认设备是否具有该系统能力：
+如果使用系统能力为SystemCapability.FileManagement.UserFileService.FolderSelection的接口时，可使用[canIUse()](../reference/common/js-apis-syscap.md#caniuse)接口，确认设备是否具有该系统能力：
 
-```ts
+   <!--@[can_i_use](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/UserFile/SelectingUserFiles/entry/src/main/ets/pages/Index.ets)-->
+
+```TypeScript
 if (!canIUse('SystemCapability.FileManagement.UserFileService.FolderSelection')) {
       console.error('This API is not supported on this device');
       return;
@@ -68,7 +70,7 @@ if (!canIUse('SystemCapability.FileManagement.UserFileService.FolderSelection'))
    documentSelectOptions.allowsMulFolderSelection = false;
    ```
 
-3. 创建文件选择器[DocumentViewPicker](../reference/apis-core-file-kit/js-apis-file-picker.md#documentviewpicker)实例。调用[select()](../reference/apis-core-file-kit/js-apis-file-picker.md#select-3)接口拉起FilePicker应用界面进行文件选择。
+3. 创建文件选择器[DocumentViewPicker](../reference/apis-core-file-kit/js-apis-file-picker.md#documentviewpicker)实例。调用[select()](../reference/apis-core-file-kit/js-apis-file-picker.md#select)接口拉起FilePicker应用界面进行文件选择。
 
    <!--@[picker_select](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/UserFile/SelectingUserFiles/entry/src/main/ets/pages/Index.ets)-->        
    
@@ -88,30 +90,39 @@ if (!canIUse('SystemCapability.FileManagement.UserFileService.FolderSelection'))
 
    > **注意：**
    >
-   > 1. 使用Picker获取的[select()](../reference/apis-core-file-kit/js-apis-file-picker.md#select-3)返回的URI权限是临时读写权限，待退出应用后台后，获取的临时权限就会失效。<br>
+   > 1. 使用Picker获取的[select()](../reference/apis-core-file-kit/js-apis-file-picker.md#select)返回的URI权限是临时读写权限，待退出应用后台后，获取的临时权限就会失效。<br>
    > 2. 如果想要获取持久化权限，请参考[文件持久化授权访问](file-persistPermission.md#通过picker获取临时授权并进行授权持久化)。<br>
    > 3. 开发者可以根据结果集中URI做进一步的处理。建议定义一个全局变量保存URI。<br>
    > 4. 如有获取元数据需求，可以通过[文件管理](../reference/apis-core-file-kit/js-apis-file-fs.md)和[文件URI](../reference/apis-core-file-kit/js-apis-file-fileuri.md)根据URI获取部分文件属性信息，比如文件大小、访问时间、修改时间、文件名、文件路径等。
 
-4. 待界面从FilePicker返回后，使用[fileIo.openSync](../reference/apis-core-file-kit/js-apis-file-fs.md#fileioopensync)接口通过URI打开这个文件得到文件描述符（fd）。
+4. 待界面从FilePicker返回后，使用[fileIo.openSync()](../reference/apis-core-file-kit/js-apis-file-fs.md#fileioopensync)接口通过URI打开这个文件得到文件描述符（fd）。
 
-   ```ts
+   <!--@[file_open_sync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/UserFile/SelectingUserFiles/entry/src/main/ets/pages/Index.ets)-->
+
+   ``` TypeScript
    if (uris.length > 0) {
      let uri: string = uris[0];
-     // 这里需要注意接口权限参数是fileIo.OpenMode.READ_ONLY。
+     //这里需要注意接口权限参数是fileIo.OpenMode.READ_ONLY。
      let file = fileIo.openSync(uri, fileIo.OpenMode.READ_ONLY);
      console.info('file fd: ' + file.fd);
-   }
    ```
 
-5. 通过fd使用[fileIo.readSync](../reference/apis-core-file-kit/js-apis-file-fs.md#fileioreadsync)接口读取这个文件内的数据。
+5. 通过fd使用[fileIo.readSync()](../reference/apis-core-file-kit/js-apis-file-fs.md#fileioreadsync)接口读取这个文件内的数据。
 
-   ```ts
-   let buffer = new ArrayBuffer(4096);
-   let readLen = fileIo.readSync(file.fd, buffer);
-   console.info('readSync data to file succeed and buffer size is:' + readLen);
-   // 读取完成后关闭fd。
-   fileIo.closeSync(file);
+   <!--@[document_fs_read_sync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/UserFile/SelectingUserFiles/entry/src/main/ets/pages/Index.ets)-->
+
+   ``` TypeScript
+   let buffer = new ArrayBuffer(4096); // 分配一个大小为4096字节的缓冲区
+   try {
+     let readLen = fileIo.readSync(file.fd, buffer); // 读取文件内容
+     console.info('readSync data to file succeed and buffer size is:' + readLen);
+   } catch (err) {
+     let error: BusinessError = err as BusinessError;
+     console.error(`Failed to read file, code is: ${error.code}, message is: ${error.message}`);
+   } finally {
+     // 读取完成后关闭fd。
+     fileIo.closeSync(file.fd);
+   }
    ```
 
 ## 选择音频类文件
@@ -130,11 +141,13 @@ if (!canIUse('SystemCapability.FileManagement.UserFileService.FolderSelection'))
    >
    > 目前AudioSelectOptions不支持参数配置，默认可以选择所有类型的用户文件。
 
-   ```ts
+   <!--@[audio_select_option](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/UserFile/SelectingUserFiles/entry/src/main/ets/pages/Index.ets)-->
+
+   ``` TypeScript
    const audioSelectOptions = new picker.AudioSelectOptions();
    ```
 
-3. 创建音频选择器[AudioViewPicker](../reference/apis-core-file-kit/js-apis-file-picker.md#audioviewpicker)实例。调用[select()](../reference/apis-core-file-kit/js-apis-file-picker.md#select-5)接口拉起AudioPicker应用界面进行文件选择。
+3. 创建音频选择器[AudioViewPicker](../reference/apis-core-file-kit/js-apis-file-picker.md#audioviewpicker)实例。调用[select()](../reference/apis-core-file-kit/js-apis-file-picker.md#select-3)接口拉起AudioPicker应用界面进行文件选择。
 
    <!--@[audio_select_picker](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/UserFile/SelectingUserFiles/entry/src/main/ets/pages/Index.ets)-->        
    
@@ -160,25 +173,34 @@ if (!canIUse('SystemCapability.FileManagement.UserFileService.FolderSelection'))
    > 2. 如果想要获取持久化权限，请参考[文件持久化授权访问](file-persistPermission.md#通过picker获取临时授权并进行授权持久化)。<br>
    > 3. 开发者可以根据结果集中的URI做读取文件数据操作。建议定义一个全局变量保存URI。例如通过[文件管理](../reference/apis-core-file-kit/js-apis-file-fs.md)模块的接口根据URI拿到音频资源的文件描述符（fd），再配合媒体服务实现音频播放的开发，具体请参考[音频播放开发指导](../media/audio/audio-playback-overview.md)。
 
-4. 待界面从AudioPicker返回后，可以使用[fileIo.openSync](../reference/apis-core-file-kit/js-apis-file-fs.md#fileioopensync)接口通过URI打开这个文件得到文件描述符（fd）。
+4. 待界面从AudioPicker返回后，可以使用[fileIo.openSync()](../reference/apis-core-file-kit/js-apis-file-fs.md#fileioopensync)接口通过URI打开这个文件得到文件描述符（fd）。
 
-   ```ts
+   <!--@[audio_open_sync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/UserFile/SelectingUserFiles/entry/src/main/ets/pages/Index.ets)-->
+
+   ``` TypeScript
    if (uris.length > 0) {
-      let uri: string = uris[0];
-      // 这里需要注意接口权限参数是fileIo.OpenMode.READ_ONLY。
-      let file = fileIo.openSync(uri, fileIo.OpenMode.READ_ONLY);
-      console.info('file fd: ' + file.fd);
-   }
+     let uri: string = uris[0];
+     //这里需要注意接口权限参数是fileIo.OpenMode.READ_ONLY。
+     let file = fileIo.openSync(uri, fileIo.OpenMode.READ_ONLY);
+     console.info('file fd: ' + file.fd);
    ```
 
-5. 通过fd可以使用[fileIo.readSync](../reference/apis-core-file-kit/js-apis-file-fs.md#readsync)接口读取这个文件内的数据。
+5. 通过fd可以使用[fileIo.readSync()](../reference/apis-core-file-kit/js-apis-file-fs.md#fileioreadsync)接口读取这个文件内的数据。
 
-   ```ts
-   let buffer = new ArrayBuffer(4096);
-   let readLen = fileIo.readSync(file.fd, buffer);
-   console.info('readSync data to file succeed and buffer size is:' + readLen);
-   // 读取完成后关闭fd。
-   fileIo.closeSync(file);
+   <!--@[fs_read_sync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/UserFile/SelectingUserFiles/entry/src/main/ets/pages/Index.ets)-->
+
+   ``` TypeScript
+   const buffer = new ArrayBuffer(4096); // 分配一个大小为4096字节的缓冲区
+   try {
+     const readLen = fileIo.readSync(file.fd, buffer); // 读取文件内容
+     console.info('readSync data to file succeed and buffer size is:' + readLen);
+   } catch (err) {
+     let error: BusinessError = err as BusinessError;
+     console.error(`Failed to read file, code is: ${error.code}, message is: ${error.message}`);
+   } finally {
+     // 读取完成后关闭fd。
+     fileIo.closeSync(file.fd);
+   }
    ```
 
 ## 相关实例
