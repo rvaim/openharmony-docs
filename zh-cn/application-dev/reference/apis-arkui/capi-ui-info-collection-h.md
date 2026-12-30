@@ -752,7 +752,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIContentChangeEventGetContentChangeEventJ
 | 参数项 | 描述 |
 | -- | -- |
 | [const OH_ArkUI_NativeModule_UIContentChangeEvent](capi-arkui-nativemodule-oh-arkui-nativemodule-uicontentchangeevent.md)* event | [入参] 指向事件快照的指针，仅在回调执行期间有效。 |
-| [const OH_ArkUI_NativeModule_UIJsonWrapper](capi-arkui-nativemodule-oh-arkui-nativemodule-uijsonwrapper.md)** json | [出参] 用于接收包含内容变化事件详情的[OH_ArkUI_NativeModule_UIJsonWrapper](capi-arkui-nativemodule-oh-arkui-nativemodule-uijsonwrapper.md)对象的输出参数。调用方不得释放该封装对象，也不得在回调返回后使用该对象。 |
+| [const OH_ArkUI_NativeModule_UIJsonWrapper](capi-arkui-nativemodule-oh-arkui-nativemodule-uijsonwrapper.md)** json | [出参] 用于接收包含内容变化事件详情的[OH_ArkUI_NativeModule_UIJsonWrapper](capi-arkui-nativemodule-oh-arkui-nativemodule-uijsonwrapper.md)对象的输出参数。调用方不得释放该封装对象，也不得在回调返回后使用该对象。任何失败时，只要json指向有效的可写存储空间，*json均置为NULL。 |
 
 **返回值：**
 
