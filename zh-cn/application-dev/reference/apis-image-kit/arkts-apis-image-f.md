@@ -1508,6 +1508,7 @@ async function CreateImageSource(context : Context) {
   let filePath: string = context.filesDir + "/test.jpg";
   let file = fileIo.openSync(filePath, fileIo.OpenMode.CREATE | fileIo.OpenMode.READ_WRITE);
   const imageSourceObj: image.ImageSource = image.createImageSource(file.fd);
+  fileIo.closeSync(file);
 }
 ```
 
@@ -1549,6 +1550,7 @@ async function CreateImageSource(context : Context) {
   const filePath: string = context.filesDir + "/test.jpg";
   let file = fileIo.openSync(filePath, fileIo.OpenMode.CREATE | fileIo.OpenMode.READ_WRITE);
   const imageSourceObj: image.ImageSource = image.createImageSource(file.fd, sourceOptions);
+  fileIo.closeSync(file);
 }
 ```
 
