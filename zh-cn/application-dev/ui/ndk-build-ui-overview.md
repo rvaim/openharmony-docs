@@ -8,7 +8,7 @@
 
 ArkUI开发框架提供了一系列[NDK接口](../napi/ndk-development-overview.md)，能够在应用中使用C和C++代码构建UI界面，这些接口包括UI组件创建、UI树操作、属性设置和事件监听等。面向通用UI界面开发场景，建议使用ArkTS代码和ArkUI声明式开发框架。然而，如果需要实现以下一个或多个目标，那么ArkUI NDK接口就能派上用场：
 
-- 需要使用UI组件树控制接口来动态创建和挂载UI组件，方便实现自身UI开发框架的系统桥接。
+- 需要使用UI树控制接口来动态创建和挂载UI组件，方便实现自身UI开发框架的系统桥接。
 
 - 重复使用自己或其他开发者的C或C++UI库。
 
@@ -77,8 +77,8 @@ ArkUI NDK接口能力主要包括：
 | [使用多线程NDK接口并行化构建UI页面](ndk-build-on-multi-thread.md) | 介绍了如何使用NDK进行多线程UI组件创建。 |
 | [UI信息采集和交互注入概述](ndk-ui-info-overview.md) | 介绍了UI信息数据格式、控件树采集，以及注入控件命令的使用方法。 |
 
-## 注意事项
-
-使用NDK接口开发UI界面时，应遵守各接口的线程要求。要求在UI线程调用的接口不能从子线程调用；需要并行构建UI时，请参考[NDK多线程创建组件](ndk-build-on-multi-thread.md)并遵守其使用约束。
-
-NDK接口的稳定性检测与问题定位方法请参见[ArkUI NDK稳定性检测](ndk-stability-detection.md)。
+> **说明：**
+>
+> 使用NDK接口开发UI界面时，应遵守各接口的线程要求。要求在UI线程调用的接口不能从子线程调用；需要并行构建UI时，请参考[NDK多线程创建组件](ndk-build-on-multi-thread.md)并遵守其使用约束。
+>
+> NDK接口的稳定性检测与问题定位方法请参见[ArkUI NDK稳定性检测](ndk-stability-detection.md)。

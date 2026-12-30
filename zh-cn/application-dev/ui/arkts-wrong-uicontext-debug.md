@@ -29,7 +29,7 @@
   | 字段名 | 类型 | 典型值 | 说明 |
   | ---- | ---- | ---- | ---- |
   |{currentId}| 整数 | -1 | 上下文实例ID，应用正常的情况下，该字段应该为负数。 |
-  |{trackedId}| 整数 | 100000  | 当前可间接跟踪的实例ID，通常为正数，开发者可忽略。 |
+  |{trackedId}| 整数 | 100000  | 当前可间接跟踪的实例ID，取值为大于等于100000且小于1000000的正整数，开发者可忽略。 |
   |{trackedReason}| 字符串 | singleton | 间接跟踪的原因，开发者可不关注该字段。 |
   |{bundleName}| 字符串 | com.example.helloworld| 应用的bundleName。 |
   |{moduleName}| 字符串 | entry| 当前模块的moduleName。 |

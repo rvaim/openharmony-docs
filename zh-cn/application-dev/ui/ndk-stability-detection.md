@@ -39,13 +39,15 @@ ArkUI NDK稳定性检测通过HiLog输出诊断信息，可在DevEco Studio的Hi
 ArkUI runtime check hit. checkName: 检测类型, apiName: 接口名称, reason: 错误原因
 ```
 
-对于UI线程检测、节点销毁检测和属性匹配检测，CRASH模式还会输出以下终止信息：
+对于UI线程检测、节点销毁检测、属性匹配检测和多线程竞争检测，CRASH模式还会输出终止信息。其中，UI线程检测、节点销毁检测和属性匹配检测的终止信息格式如下：
 
 ```text
 ArkUI runtime check abort. checkName: 检测类型, apiName: 接口名称, reason: 错误原因
 ```
 
-如果这三类检测的崩溃由未显式配置的debug默认CRASH模式触发，诊断末尾还会附加以下提示，说明默认崩溃的来源和配置入口。显式设置CRASH模式时，不附加该提示。
+多线程竞争检测的终止信息格式有所不同，具体见[多线程竞争检测](#多线程竞争检测)。
+
+如果UI线程检测、节点销毁检测和属性匹配检测的崩溃由未显式配置的debug默认CRASH模式触发，诊断末尾还会附加以下提示，说明默认崩溃的来源和配置入口。显式设置CRASH模式时，不附加该提示。
 
 ```text
 This crash is enabled by default in debug builds. To disable it, call OH_ArkUI_NativeModule_SetRuntimeCheckMode. For guidance on fixing this issue, visit the official developer website.
