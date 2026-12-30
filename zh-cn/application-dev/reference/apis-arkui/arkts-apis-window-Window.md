@@ -6052,7 +6052,7 @@ import { window } from '@kit.ArkUI';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 const calculateWindowRect = (rotationInfo: window.RotationChangeInfo): window.Rect => {
-  // calculate result with rotationInfo
+  // 根据 rotationInfo 计算窗口矩形
   let rect: window.Rect = {
     left: 0,
     top: 0,
