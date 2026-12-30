@@ -12,7 +12,7 @@
 >
 > - 本模块首批接口从API版本26.1.0开始支持。
 >
-> - 本模块接口仅支持在内存大于8GB的手机（Phone）设备上使用，其他设备调用时将返回[801](../errorcode-universal.md#801-api功能在部分设备不支持)错误码。
+> - 本模块接口仅支持在Phone设备上使用，其他设备调用时将返回[801](../errorcode-universal.md#801-api功能在部分设备不支持)错误码。
 >
 > - 本模块接口为系统接口。
 >
@@ -407,9 +407,7 @@ let params: dataFabricAddress.DataFabricAddressParams = {
 };
 
 try {
-  dataFabricAddress.offDataFabricAddress(params, (data: dataFabricAddress.DataProcessingResponse) => {
-    console.info(`offDataFabricAddress success, code: ${data.code}, result: ${data.result}`);
-  });
+  dataFabricAddress.offDataFabricAddress(params);
 } catch (err) {
   console.error(`offDataFabricAddress failed, Code: ${err.code}, message: ${err.message}`);
 }
