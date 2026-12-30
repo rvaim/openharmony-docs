@@ -53,6 +53,7 @@ requestToolTicket(cliCmdInfos: CliCmdInfo[], ticketParams: TicketParams): Promis
 | 错误码ID | 错误信息 |
 | -------- | -------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability. 2. The chip does not support the capability. 3. A dependent service feature is not supported.|
 | 24010000 | Invalid parameter. TicketExpireTime exceeds 60s, etc. |
 | 24010001 | Service is abnormal. Possible cause: IPC failed. |
 | 24010002 | Common internal error. Possible cause: dependent service unavailable, resource access failure, etc. |
