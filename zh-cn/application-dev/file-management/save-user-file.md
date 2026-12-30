@@ -90,7 +90,7 @@ if (!canIUse('SystemCapability.FileManagement.UserFileService.FolderSelection'))
 
 4. 待界面从FilePicker返回后，使用[fileIo.openSync()](../reference/apis-core-file-kit/js-apis-file-fs.md#fileioopensync)接口，通过URI打开这个文件得到文件描述符（fd）。
 
-   <!--@[document_open_sync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/UserFile/SavingUserFiles/entry/src/main/ets/pages/Index.ets)-->
+   <!--@[document_open_sync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/UserFile/SavingUserFiles/entry/src/main/ets/pages/Index.ets)--> 
 
    ``` TypeScript
    if (uris.length > 0) {
@@ -98,6 +98,8 @@ if (!canIUse('SystemCapability.FileManagement.UserFileService.FolderSelection'))
      //这里需要注意接口权限参数是fileIo.OpenMode.READ_WRITE。
      let file = fileIo.openSync(uri, fileIo.OpenMode.READ_WRITE);
      console.info('file fd: ' + file.fd);
+     // ...
+   }
    ```
 
 5. 通过（fd）使用[fileIo.writeSync()](../reference/apis-core-file-kit/js-apis-file-fs.md#fileiowritesync)接口对这个文件进行编辑修改，编辑修改完成后关闭（fd）。
@@ -162,7 +164,7 @@ if (!canIUse('SystemCapability.FileManagement.UserFileService.FolderSelection'))
 
 4. 待界面从FilePicker返回后，可以使用[fileIo.openSync()](../reference/apis-core-file-kit/js-apis-file-fs.md#fileioopensync)接口，通过URI打开这个文件得到文件描述符（fd）。
 
-   <!--@[audio_open_sync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/UserFile/SavingUserFiles/entry/src/main/ets/pages/Index.ets)-->
+   <!--@[audio_open_sync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/UserFile/SavingUserFiles/entry/src/main/ets/pages/Index.ets)--> 
 
    ``` TypeScript
    if (uris.length > 0) {
@@ -170,6 +172,8 @@ if (!canIUse('SystemCapability.FileManagement.UserFileService.FolderSelection'))
      //这里需要注意接口权限参数是fileIo.OpenMode.READ_WRITE。
      let file = fileIo.openSync(uri, fileIo.OpenMode.READ_WRITE);
      console.info('file fd: ' + file.fd);
+     // ...
+   }
    ```
 
 5. 通过（fd）使用[fileIo.writeSync()](../reference/apis-core-file-kit/js-apis-file-fs.md#fileiowritesync)接口对这个文件进行编辑修改，编辑修改完成后关闭（fd）。
