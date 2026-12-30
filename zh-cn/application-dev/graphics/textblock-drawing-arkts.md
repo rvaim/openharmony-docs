@@ -46,7 +46,6 @@ Canvas通过drawTextBlob()来绘制字块。函数接受三个参数：TextBlob�
 基本效果的示例代码和效果图如下：
 
 <!-- @[arkts_graphics_draw_base_text](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/ArkTSGraphicsDraw/entry/src/main/ets/drawing/pages/TextBlockDrawing.ets) -->
-
 ``` TypeScript
 // 创建字型对象
 const font = new drawing.Font();
@@ -71,7 +70,6 @@ canvas.drawTextBlob(textBlob, VALUE_200, VALUE_300);
 英文文字描边的简要示例和示意图如下：
 
 <!-- @[arkts_graphics_draw_stroke_text](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/ArkTSGraphicsDraw/entry/src/main/ets/drawing/pages/TextBlockDrawing.ets) -->
-
 ``` TypeScript
 // 创建画笔
 let pen = new drawing.Pen();
@@ -104,9 +102,7 @@ canvas.detachPen();
 中文文字描边的简要示例和示意图如下：
 
 <!-- @[arkts_graphics_draw_chinese_stroke_text](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/ArkTSGraphicsDraw/entry/src/main/ets/drawing/pages/TextBlockDrawing.ets) -->
-
 ``` TypeScript
-
 // 创建画刷
 let brush = new drawing.Brush();
 // 创建画笔
@@ -149,7 +145,6 @@ canvas.detachBrush();
 以下为文字添加了线性渐变着色器效果的简要示例和示意图：
 
 <!-- @[arkts_graphics_draw_gradient_text](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/ArkTSGraphicsDraw/entry/src/main/ets/drawing/pages/TextBlockDrawing.ets) -->
-
 ``` TypeScript
 let startPt: common2D.Point = { x: VALUE_100, y: VALUE_100 };
 let endPt: common2D.Point = { x: VALUE_900, y: VALUE_900 };
@@ -183,7 +178,6 @@ canvas.detachBrush();
 设置跟随主题字体的示例代码和效果图如下：
 
 <!-- @[arkts_graphics_draw_theme_text](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/ArkTSGraphicsDraw/entry/src/main/ets/drawing/pages/TextBlockDrawing.ets) --> 
-
 ``` TypeScript
 // 创建字型对象
 const font = new drawing.Font();
@@ -214,7 +208,6 @@ canvas.drawTextBlob(textBlob, VALUE_200, VALUE_300);
 对于无需字体特征的常规文本渲染场景，可以使用drawSingleCharacter绘制单个字符，使用measureSingleCharacter测量单个字符的宽度，示例代码和效果图如下：
 
 <!-- @[arkts_graphics_draw_single_text](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/ArkTSGraphicsDraw/entry/src/main/ets/drawing/pages/TextBlockDrawing.ets) -->
-
 ``` TypeScript
 // 创建字型对象
 const font = new drawing.Font();
@@ -239,7 +232,6 @@ for (let s of text) {
 对于需要字体特征的文本渲染场景，可以使用drawSingleCharacterWithFeatures绘制单个字符，使用measureSingleCharacterWithFeatures测量单个字符的宽度，示例代码和效果图如下：
 
 <!-- @[arkts_graphics_draw_feature_text](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/ArkTSGraphicsDraw/entry/src/main/ets/drawing/pages/TextBlockDrawing.ets) -->
-
 ``` TypeScript
 // 创建字型对象
 const font = new drawing.Font();
@@ -284,7 +276,6 @@ for (let s of text) {
 使用[makeFromStringWithFallback()](../reference/apis-arkgraphics2d/arkts-apis-graphics-drawing-TextBlob.md#makefromstringwithfallback)接口从字符串创建支持字体回退的字块数组并绘制的示例代码如下：
 
 <!-- @[arkts_graphics_draw_textblob_string_fallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/ArkTSGraphicsDraw/entry/src/main/ets/drawing/pages/TextBlockDrawing.ets) -->
-
 ``` TypeScript
 // 创建字型对象
 const font = new drawing.Font();
@@ -309,7 +300,6 @@ for (let textBlob of textBlobs) {
 使用[makeFromPosTextWithFallback()](../reference/apis-arkgraphics2d/arkts-apis-graphics-drawing-TextBlob.md#makefrompostextwithfallback)接口从文本和坐标点数组创建支持字体回退的字块数组并绘制的示例代码如下：
 
 <!-- @[arkts_graphics_draw_textblob_postext_fallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/ArkTSGraphicsDraw/entry/src/main/ets/drawing/pages/TextBlockDrawing.ets) -->
-
 ``` TypeScript
 // 创建字型对象
 const font = new drawing.Font();
@@ -328,7 +318,7 @@ let points: common2D.Point[] = [];
 let xOffset = 0;
 for (let i = 0; i < glyphCount; i++) {
   points.push({ x: VALUE_200 + xOffset, y: VALUE_300 });
-  xOffset += 60;
+  xOffset += VALUE_100;
 }
 // 创建支持字体回退的字块数组
 const textBlobs = drawing.TextBlob.makeFromPosTextWithFallback(text, glyphCount, points, font);
@@ -349,7 +339,6 @@ for (let textBlob of textBlobs) {
 使用[textToGlyphsWithFallback()](../reference/apis-arkgraphics2d/arkts-apis-graphics-drawing-Font.md#texttoglyphswithfallback)将文本转换为字形信息（转换时自动按回退字体分组），再逐组设置对应字体、根据字形宽度计算位置，最后通过[drawGlyphs()](../reference/apis-arkgraphics2d/arkts-apis-graphics-drawing-Canvas.md#drawglyphs)绘制。示例代码如下：
 
 <!-- @[arkts_graphics_draw_font_texttoglyphs_fallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/ArkTSGraphicsDraw/entry/src/main/ets/drawing/pages/TextBlockDrawing.ets) -->
-
 ``` TypeScript
 // 创建字型对象
 const font = new drawing.Font();
@@ -389,7 +378,6 @@ for (let info of fallbackInfos) {
 使用[measureTextWithFallback()](../reference/apis-arkgraphics2d/arkts-apis-graphics-drawing-Font.md#measuretextwithfallback)接口测量文本在字体回退后实际宽度的示例代码如下：
 
 <!-- @[arkts_graphics_draw_font_measure_fallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/ArkTSGraphicsDraw/entry/src/main/ets/drawing/pages/TextBlockDrawing.ets) -->
-
 ``` TypeScript
 // 创建字型对象
 const font = new drawing.Font();

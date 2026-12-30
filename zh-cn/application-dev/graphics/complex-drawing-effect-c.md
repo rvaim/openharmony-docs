@@ -36,7 +36,6 @@ status: active
 此处以使用画刷设置叠加混合模式为例（为了防止混合模式的效果被背景色干扰，示例中的canvas并未设置背景色，使用的是默认的黑色背景），关键示例和效果示意图如下所示：
 
 <!-- @[ndk_graphics_draw_mixed_mode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/NDKGraphicsDraw/entry/src/main/cpp/samples/sample_graphics.cpp) -->
-
 ``` C++
 // 创建画刷对象
 OH_Drawing_Brush* brush = OH_Drawing_BrushCreate();
@@ -84,7 +83,6 @@ OH_Drawing_PointDestroy(point);
 此处以绘制矩形虚线路径效果为例，关键示例和效果示意图如下所示：
 
 <!-- @[ndk_graphics_draw_path_effect](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/NDKGraphicsDraw/entry/src/main/cpp/samples/sample_graphics.cpp) -->
-
 ``` C++
 // 创建画笔
 OH_Drawing_Pen *pen = OH_Drawing_PenCreate();
@@ -142,7 +140,6 @@ OH_Drawing_PathEffectDestroy(pathEffect);
 此处以绘制矩形并使用画刷设置线性渐变着色器效果为例，关键示例和效果示意图如下所示：
 
 <!-- @[ndk_graphics_draw_linear_gradient](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/NDKGraphicsDraw/entry/src/main/cpp/samples/sample_graphics.cpp) -->
-
 ``` C++
 // 开始点
 OH_Drawing_Point *startPt = OH_Drawing_PointCreate(20, 20);
@@ -188,7 +185,6 @@ OH_Drawing_PointDestroy(endPt);
 此处以绘制矩形并使用画刷设置径向渐变着色器效果为例，关键示例和效果示意图如下所示：
 
 <!-- @[ndk_graphics_draw_path_gradient](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/NDKGraphicsDraw/entry/src/main/cpp/samples/sample_graphics.cpp) -->
-
 ``` C++
 // 圆心坐标
 OH_Drawing_Point *centerPt = OH_Drawing_PointCreate(value500_, value500_);
@@ -233,7 +229,6 @@ OH_Drawing_PointDestroy(centerPt);
 此处以绘制矩形并使用画刷设置扇形渐变着色器效果为例，关键示例和效果示意图如下所示：
 
 <!-- @[ndk_graphics_draw_sector_gradient](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/NDKGraphicsDraw/entry/src/main/cpp/samples/sample_graphics.cpp) -->
-
 ``` C++
 // 中心点
 OH_Drawing_Point *centerPt = OH_Drawing_PointCreate(value500_, value500_);
@@ -317,7 +312,6 @@ A' = d0\*R + d1\*G + d2\*B + d3\*A + d4
 此处以绘制矩形并使用画刷设置具有5x4颜色矩阵的颜色滤波器效果为例，关键示例和效果示意图如下所示：
 
 <!-- @[ndk_graphics_draw_color_filter](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/NDKGraphicsDraw/entry/src/main/cpp/samples/sample_graphics.cpp) -->
-
 ``` C++
 // 创建画刷
 OH_Drawing_Brush *brush = OH_Drawing_BrushCreate();
@@ -332,7 +326,7 @@ const float matrix[20] = {
     0, 0, 0.5f, 0.5f, 0,
     0, 0, 0.5f, 0.5f, 0
 };
-    
+
 // 创建颜色滤波器
 OH_Drawing_ColorFilter* colorFilter = OH_Drawing_ColorFilterCreateMatrix(matrix);
 // 创建一个滤波器对象
@@ -380,7 +374,6 @@ OH_Drawing_FilterDestroy(filter);
 此处以绘制矩形并使用画笔添加模糊效果的图像滤波器效果为例，关键示例和效果示意图如下所示：
 
 <!-- @[ndk_graphics_draw_image_filter](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/NDKGraphicsDraw/entry/src/main/cpp/samples/sample_graphics.cpp) -->
-
 ``` C++
 // 创建画笔
 OH_Drawing_Pen *pen = OH_Drawing_PenCreate();
@@ -436,7 +429,6 @@ OH_Drawing_FilterDestroy(filter);
 此处以绘制矩形并使用画笔设置蒙版滤波器效果为例，关键示例和效果示意图如下所示：
 
 <!-- @[ndk_graphics_draw_mask_filter](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/NDKGraphicsDraw/entry/src/main/cpp/samples/sample_graphics.cpp) -->
-
 ``` C++
 // 创建画笔
 OH_Drawing_Pen *pen = OH_Drawing_PenCreate();
