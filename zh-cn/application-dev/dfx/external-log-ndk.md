@@ -116,7 +116,7 @@ API接口的使用说明，包括参数使用限制和取值范围，请参考[h
         if (ret == HIAPPEVENT_SUCCESS) {
             OH_LOG_INFO(LogType::LOG_APP, "[ExternalLogMgr_c] RegExternalLogMgr succeeded");
         } else {
-            OH_LOG_INFO(LogType::LOG_APP, "[ExternalLogMgr_c] RegExternalLogMgr failed, ret %{public}d", ret);
+            OH_LOG_ERROR(LogType::LOG_APP, "[ExternalLogMgr_c] RegExternalLogMgr failed, ret %{public}d", ret);
         }
     
         return {};
