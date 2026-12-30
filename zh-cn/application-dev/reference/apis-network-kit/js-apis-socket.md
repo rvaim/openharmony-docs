@@ -2652,11 +2652,11 @@ let tcpconnectoptions: socket.TCPConnectOptions = {
 tcp.connect(tcpconnectoptions)
 tcp.getSocketFd((err: BusinessError, data: number) => {
   if (err) {
-    console.error("getSocketFd failed: " + err);
+    console.error('getSocketFd fail ');
     return;
   }
-  console.info("socketFd: " + data);
-})
+  console.info('socketFd: ' + data);
+});
 ```
 ### getSocketFd<sup>10+</sup>
 
