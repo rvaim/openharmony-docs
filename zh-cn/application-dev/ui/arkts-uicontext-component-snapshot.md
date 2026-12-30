@@ -28,13 +28,13 @@
 ### 对离线组件截图
 离线组件是指通过Builder或ComponentContent封装的、尚未挂载到树上的组件，可以使用[createFromBuilder()](../reference/apis-arkui/arkts-apis-uicontext-componentsnapshot.md#createfrombuilder12-1)来实现。从API version 18开始，也可以使用[createFromComponent()](../reference/apis-arkui/arkts-apis-uicontext-componentsnapshot.md#createfromcomponent18)实现离线组件截图。
 
-这些组件不参与真实渲染，因此对其截图需要更长的时间，因为系统必须先进行离线构建、布局及资源加载等操作，在这些操作完成前执行的截图所获位图不符合预期。因此，通常需要通过设置delay参数指定足够的时间，确保系统能够完成这些操作。对于图片资源的加载，建议将图片组件的[syncLoad()](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md#syncload8)属性设为 true，以强制同步加载，确保离线组件构建时图片已加载、下载及解码完成，从而确保截图过程中能够正确呈现图片像素。
+这些组件不参与真实渲染，因此对其截图需要更长的时间，因为系统必须先进行离线构建、布局及资源加载等操作，在这些操作完成前执行的截图所获位图不符合预期。因此，需要通过设置delay参数指定足够的时间，确保系统能够完成这些操作。对于图片资源的加载，建议将图片组件的[syncLoad()](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md#syncload8)属性设为true，以强制同步加载，确保离线组件构建时图片已加载、下载及解码完成，从而确保截图过程中能够正确呈现图片像素。
 
 ## 典型使用场景
 以下通过几个典型场景来说明组件截图能力的常见使用方式。
 
 ### 截取长内容（滚动截图）
-较长内容通常使用滚动类容器组件实现。截图时，仅能捕获容器内可见内容，超出边界部分无法截取。若使用[LazyForEach](../reference/apis-arkui/arkui-ts/ts-rendering-control-lazyforeach.md)或[Repeat](../reference/apis-arkui/arkui-ts/ts-rendering-control-repeat.md)，超出显示范围内容亦不会被系统构建及截取。
+较长内容使用List、Scroll等滚动类容器组件实现。截图时，仅能捕获容器内可见内容，超出边界部分无法截取。若使用[LazyForEach](../reference/apis-arkui/arkui-ts/ts-rendering-control-lazyforeach.md)或[Repeat](../reference/apis-arkui/arkui-ts/ts-rendering-control-repeat.md)，超出显示范围内容亦不会被系统构建及截取。
 
 可利用滚动类容器接口，模拟用户滑动逐页截图，之后按偏移量拼接各页PixelMap位图，以生成完整长图。关键点在于模拟滑动、维护位移与位图关系及实现PixelMap位图读写。
 
@@ -89,7 +89,7 @@ export struct ScrollSnapshot {
 
 **步骤2：循环滚动截图并缓存**
 
-通过实现一个递归方法滚动循环截图，并在滚动过程配合一些动效实现。
+通过实现一个递归方法滚动循环截图，并在滚动过程配合滚动动效实现。
 
 <!-- @[scroll_snapand_merge](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ComponentSnapshot/entry/src/main/ets/view/ScrollSnapshot.ets) -->
 
@@ -338,7 +338,7 @@ export class GlobalStaticSnapshot {
 
 **了解组件的绘制状态**
 
-为了确保截图内容符合预期，应该了解代码对界面状态的修改时机，并注意给系统预留处理时间，这通常可以通过增加一定延时来实现。
+为了确保截图内容符合预期，应该了解代码对界面状态的修改时机，并注意给系统预留处理时间，这可以通过增加延时来实现。
 
 尽管可以通过inspector上的[ComponentObserver](../reference/apis-arkui/js-apis-arkui-inspector.md#componentobserver)感知应用组件绘制（draw）送显通知，但需要注意的是，ComponentObserver的组件绘制通知并不意味着系统已经真正将绘制指令执行，这取决于图形系统服务的负载情况。
 

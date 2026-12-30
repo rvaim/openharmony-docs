@@ -13,7 +13,7 @@
 * 拖拽操作：在可响应拖出的组件上长按并滑动以触发拖拽行为，当用户释放手指或鼠标时，拖拽操作即告结束。
 * 拖拽背景（背板）：用户拖动数据时的形象化表示。开发者可以通过[onDragStart()](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#ondragstart)的[CustomBuilder](../reference/apis-arkui/arkui-ts/ts-types.md#custombuilder8)或[DragItemInfo](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#dragiteminfo)进行设置，也可以通过[dragPreview()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-drag-drop.md#dragpreview11)通用属性进行自定义。
 * 拖拽内容：被拖动的数据，使用UDMF统一API [UnifiedData](../reference/apis-arkdata/js-apis-data-unifiedDataChannel.md#unifieddata) 进行封装，确保数据的一致性和安全性。
-* 拖出对象：触发拖拽操作并提供数据的组件，通常具有响应拖拽的特性。
+* 拖出对象：可触发拖拽操作并提供数据的组件。
 * 拖入目标：可接收并处理拖动数据的组件，能够根据拖入的数据执行相应的操作。
 * 拖拽点：鼠标或手指与屏幕的接触位置，用于判断是否进入组件范围。判定依据是接触点是否位于组件的范围内。
 
@@ -54,7 +54,7 @@
 
 通过[DragEvent](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#dragevent7)支持的get方法可以获取拖拽行为的详细信息。下表展示了在相应的拖拽回调中，这些get方法是否能够返回有效数据。
 
-| 回调事件 | onDragStart | onDragEnter | onDragMove | onDragLeave | onDrop | onDragEnd |
+| DragEvent支持的get方法 | onDragStart | onDragEnter | onDragMove | onDragLeave | onDrop | onDragEnd |
 | - | - | - | - | - | - | - |
 | getData         |—|—|—|—| 支持 |—|
 | getSummary      |—| 支持 | 支持 | 支持 | 支持 |—|
@@ -73,7 +73,7 @@
 
 [DragEvent](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#dragevent7)支持相关set方法向系统传递信息，这些信息部分会影响系统对UI或数据的处理方式。下表列出了set方法应该在回调的哪个阶段执行才会被系统接收并处理。
 
-| 回调事件 | onDragStart | onDragEnter | onDragMove | onDragLeave | onDrop |
+| DragEvent支持的set方法 | onDragStart | onDragEnter | onDragMove | onDragLeave | onDrop |
 | - | - | - | - | - | - |
 | setData                | 支持 |—|—|—|—|
 | setResult              | 支持，可通过set failed或cancel来阻止拖拽发起 | 支持，不作为最终结果传递给onDragEnd | 支持，不作为最终结果传递给onDragEnd | 支持，不作为最终结果传递给onDragEnd  | 支持，作为最终结果传递给onDragEnd |
@@ -284,7 +284,7 @@
    })
    ```
 
-   数据的传递是通过UDMF实现的，在数据较大时可能存在时延，因此在首次获取数据失败时建议加1500ms的延迟重试机制。
+   数据的传递是通过UDMF实现的，在数据较大时可能存在时延，时延与数据量级和设备性能相关，请结合业务场景评估。在首次获取数据失败时建议加1500ms的延迟重试机制。
 
    <!-- @[data_delayed_retry](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/EventProject/entry/src/main/ets/pages/drag/DefaultDrag.ets) -->
    
@@ -1409,13 +1409,13 @@ Spring Loading的整个过程包含三个阶段：悬停检测 -> 回调通知 -
   
    推荐使用默认配置，或通过onDragSpringLoading接口的configuration配置固定参数。在绝大多数情况下，无需在Spring   Loading过程中动态修改这些检测参数。但若需针对不同的拖拽数据类型提供不同的用户提示效果，则可考虑使用此功能。
 
-   >**说明**
+   > **说明**
    >
-   >不要设置过长的时间间隔和过多的触发次数，这对于用户提醒通常没有意义。
+   > 不要设置过长的时间间隔和过多的触发次数，否则无法起到提醒用户的作用。
 
 2. 动态终止
 
-   当系统检测到用户悬停足够时长，回调onDragSpringLoading接口设置到回调函数时，有机会决定即将出现的Spring Loading通知是否继续，这发生在需要观察用户拖拽的数据类型并与自身业务逻辑结合的情况下。
+   当系统检测到用户悬停足够时长，会调用通过onDragSpringLoading()接口设置的回调函数。开发者可在回调中通过SpringLoadingContext对象调用[abort](../reference/apis-arkui/js-apis-arkui-dragController.md#abort20)方法终止后续的Spring Loading通知，该方式适用于需要观察用户拖拽的数据类型并与自身业务逻辑结合的场景。
 
    以下是一段伪代码示例：
    ```typescript
@@ -1457,7 +1457,7 @@ Spring Loading的整个过程包含三个阶段：悬停检测 -> 回调通知 -
 
 下面通过实现搜索设备的简单示例来展示如何通过`onDragSpringLoading()`实现提醒和视图切换。
 
-1. 准备一些组件。
+1. 准备可拖出文字的组件和响应Spring Loading的按钮组件。
 
    为了简化示例，准备一个可拖出文字的组件以供用户拖出待搜索的文字，并添加一个按钮控件，用于响应Spring Loading来进一步激活视图。被激活的视图通过[bindSheet()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sheet-transition.md#bindsheet)实现，内部配置有一个输入框控件用于接收拖拽文本，以及一个文本组件用于展示搜索结果。
 

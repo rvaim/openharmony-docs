@@ -12,6 +12,8 @@ ArkUI开发框架在NDK接口中主要提供点击手势、滑动手势、快滑
 
 下面通过一个简单的示例来介绍如何实现手势绑定。
 
+以下示例均需基于[接入ArkTS页面](ndk-access-the-arkts-page.md)的前置工程开发，示例中的nodeAPI可通过[OH_ArkUI_GetModuleInterface](../reference/apis-arkui/capi-native-interface-h.md#oh_arkui_getmoduleinterface)获取。
+
 
 1. 创建一个Column节点，用于绑定手势。
    <!-- @[create_column](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkAddInteractionEvent/entry/src/main/cpp/Function.h) -->
@@ -62,6 +64,16 @@ ArkUI开发框架在NDK接口中主要提供点击手势、滑动手势、快滑
        onActionCallBack);
    
    gestureApi->addGestureToNode(column, longPressGesture, PARALLEL, NORMAL_GESTURE_MASK);
+   ```
+
+
+4. 不再需要该手势时，先调用[removeGestureFromNode](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativegestureapi-1.md#removegesturefromnode)解除节点绑定，再调用[dispose](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativegestureapi-1.md#dispose)释放手势资源，避免资源泄漏。
+
+   ``` C
+   // 从节点上移除手势
+   gestureApi->removeGestureFromNode(column, longPressGesture);
+   // 释放手势资源
+   gestureApi->dispose(longPressGesture);
    ```
 
 
