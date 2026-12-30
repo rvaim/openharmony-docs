@@ -187,7 +187,7 @@ pauseRecording(): Promise\<void>
 >
 > 在使用前需要先调用[startRecording()](#startrecording12)接口且录屏需处于录制状态。
 >
-> 在API版本26.0.1及之前，enablePause默认为false，如需暂停录屏，需先在[AVScreenCaptureStrategy](arkts-apis-media-i.md#avscreencapturestrategy20)中将enablePause配置为true，才可调用此接口；从API版本26.1.0开始，调用此接口无需设置enablePause。enablePause用于控制是否允许用户通过实况窗暂停录屏，设置为true时，用户在录屏过程中可以通过实况窗上的暂停操作暂停录屏。
+> 在API版本26.0.1及之前，如需暂停录屏，需先在[AVScreenCaptureStrategy](arkts-apis-media-i.md#avscreencapturestrategy20)中将enablePause配置为true，才可调用此接口；从API版本26.1.0开始，调用此接口无需设置enablePause。
 
 **起始版本：** 26.0.0
 
@@ -244,7 +244,7 @@ resumeRecording(): Promise\<void>
 >
 > 在使用前需要先调用[pauseRecording()](arkts-apis-media-AVScreenCaptureRecorder.md#pauserecording)接口且录屏需处于暂停状态。
 >
-> 在API版本26.0.1及之前，enablePause默认为false，需先在[AVScreenCaptureStrategy](arkts-apis-media-i.md#avscreencapturestrategy20)中将enablePause配置为true，才可调用此接口恢复录屏；从API版本26.1.0开始，调用此接口无需设置enablePause。enablePause用于控制是否允许用户通过实况窗暂停录屏，设置为true时，用户在录屏过程中可以通过实况窗上的暂停操作暂停录屏。
+> 在API版本26.0.1及之前，需先在[AVScreenCaptureStrategy](arkts-apis-media-i.md#avscreencapturestrategy20)中将enablePause配置为true，才可调用此接口恢复录屏；从API版本26.1.0开始，调用此接口无需设置enablePause。
 
 **起始版本：** 26.0.0
 
