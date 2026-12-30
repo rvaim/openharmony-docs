@@ -1,8 +1,8 @@
 # ArkTS指南配套示例代码
 <!--Kit: ArkTS-->
 <!--Subsystem: CommonLibrary-->
-<!--Owner: @wang_zhaoyong-->
-<!--Designer: @huanghello-->
+<!--Owner: @k1ngqaquuu-->
+<!--Designer: @k1ngqaquuu-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
 
@@ -29,7 +29,7 @@
 | 异步并发 | [AsyncConcurrencyOverview](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/ArkTsConcurrent/AsyncConcurrencyOverview) | ArkTS | 使用Promise与async/await标准异步语法处理单次I/O任务（网络请求、文件读写等）。 |
 | TaskPool | [TaskPoolIntroduction](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/ArkTsConcurrent/MultithreadedConcurrency/TaskPoolIntroduction) | ArkTS | 任务池（TaskPool）为应用提供多线程运行环境，降低资源消耗、提高性能，无需关心线程实例生命周期。 |
 | Worker | [WorkerIntroduction](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/ArkTsConcurrent/MultithreadedConcurrency/WorkerIntroduction) | ArkTS | Worker在后台线程运行脚本，执行计算密集型或高延迟任务，避免阻塞宿主线程。 |
-| Worker | [WorkerPostAtFront](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/ArkTsConcurrent/MultithreadedConcurrency/WorkerPostAtFront) | ArkTS | 演示Worker向宿主线程发送插队消息（postAtFront）的基本用法。 |
+| Worker | [WorkerPostAtFront](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/ArkTsConcurrent/MultithreadedConcurrency/WorkerPostAtFront) | ArkTS | 演示Worker向宿主线程发送插队消息的基本用法。 |
 | 线程间通信 | [CommunicationObjects](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/ArkTsConcurrent/ConcurrentThreadCommunication/CommunicationObjects) | ArkTS | 普通对象（Object、Array、Map等）跨线程以拷贝形式传递的机制，对象分配在各线程本地堆（LocalHeap）。 |
 | 线程间通信 | [InterThreadCommunicationScenario](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/ArkTsConcurrent/ConcurrentThreadCommunication/InterThreadCommunicationScenario) | ArkTS | 独立运行耗时任务执行完毕后将结果返回宿主线程等线程间通信典型场景。 |
 | 线程间通信 | [AsynchronousWaiting](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/ArkTsConcurrent/ConcurrentThreadCommunication/AsynchronousWaiting) | ArkTS | 异步任务的等待和唤醒功能：异步任务收到唤醒通知或等待超时后继续执行。 |
@@ -44,7 +44,7 @@
 | Native并发 | [NativeInterthreadShared](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/ArkTsConcurrent/ApplicationMultithreadingDevelopment/NativeInterthreadShared) | ArkTS/C++ | 在C++线程上创建ArkTS执行环境直接调用API，并在C++线程间共享和操作Sendable对象。 |
 | Native并发 | [PracticalCaseSendable](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/ArkTsConcurrent/ApplicationMultithreadingDevelopment/PracticalCaseSendable) | ArkTS/C++ | 使用自定义Native Sendable对象实现并发实例间数据共享。 |
 | Native并发 | [PracticalCaseTransferable](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/ArkTsConcurrent/ApplicationMultithreadingDevelopment/PracticalCaseTransferable) | ArkTS/C++ | Native Transferable对象的共享模式与转移模式两种使用方式。 |
-| 跨线程高效转换 | [TurboTrans](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/ArkTsConcurrent/TurboTrans) | ArkTS | 使用`@hadss/turbo-trans-json`（turbotransJSON）将JSON反序列化为Sendable对象，跨并发实例高效传递。 |
+| 跨线程高效转换 | [TurboTrans](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/ArkTsConcurrent/TurboTrans) | ArkTS | 使用`@hadss/turbo-trans-json`（TurboTransJSON）将JSON反序列化为Sendable对象，跨并发实例高效传递。 |
 | 综合演示 | [ArkTsSimpleDemo](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/ArkTsConcurrent/ArkTsSimpleDemo) | ArkTS | ArkTS指南各场景综合演示：共享模块、CPU密集型任务（TaskPool/Worker）、I/O密集型任务、同步任务、异步并发。 |
 | 常见问题 | [ConcurrencyFaq](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/ArkTsConcurrent/ConcurrencyFaq) | ArkTS | 使用TaskPool执行任务以及使用Sendable特性时可能出现的问题及解决方案。 |
 | 字节码 | [FundamentalsAndNamingConventions](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/ArkTSCompilationToolchain/ArkBytecode/FundamentalsAndNamingConventions) | ArkTS/C++ | 方舟字节码基础：字节码指令设计，以及文件中Method name_off字段命名的规范与约定。 |
@@ -52,7 +52,7 @@
 | 源码混淆 | [ArkGuardObfuscationAbility](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/ArkTSCompilationToolchain/ArkGuardForSourceCodeObfuscation/ArkGuardObfuscationAbility) | ArkTS/C++ | ArkGuard源码混淆开启指南、混淆原理及功能。 |
 | 混淆FAQ | [BytecodeObfuscationIssues](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/ArkTSCompilationToolchain/ArkGuardForBytecodeObfuscation/BytecodeObfuscationIssues) | ArkTS | 字节码混淆与源码混淆差异、功能异常排查及常规配置问题处理。 |
 | 混淆FAQ | [CodeObfuscationIssues](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/ArkTSCompilationToolchain/ArkGuardForSourceCodeObfuscation/CodeObfuscationIssues) | ArkTS | 源码混淆功能异常排查、典型报错案例及解决方案。 |
-| 编译配置 | [ArkoptionsGuide](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/ArkTSCompilationToolchain/ArkoptionsGuide) | ArkTS | build-profile.json5中arkOptions编译配置项讲解（types类型配置、maxFlowDepth控制流最大栈深度等）。 |
+| 编译配置 | [ArkoptionsGuide](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/ArkTSCompilationToolchain/ArkoptionsGuide) | ArkTS | build-profile.json5中arkOptions编译配置项讲解（types类型配置、maxFlowDepth控制流分析最大深度等）。 |
 | 模块加载副作用 | [ModuleLoadingSideEffects](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/ArkTSRuntime/ArkTSModule/ModuleLoadingSideEffects) | ArkTS | ArkTS模块化开发中模块的加载和执行可能引发的副作用剖析。 |
 | 模块加载副作用 | [ArkModuleSideEffects](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/ArkTSModule/ArkModuleSideEffects) | ArkTS | 模块加载副作用及优化：非预期顶层代码执行、全局状态变化、原型链修改等问题剖析。 |
 | 模块加载副作用 | [expandPathSideEffects](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/ArkTSModule/expandPathSideEffects) | ArkTS | 按路径导入与模块加载副作用的关系：不同导入路径下serviceManager初始化状态差异对比。 |
@@ -63,25 +63,6 @@
 | XML | [XMLGeneration](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/ArkTsCommonLibrary/XmlGenerationParsingAndConversion/XMLGeneration) | ArkTS | 演示XML的两种生成方式。 |
 | XML | [XmlParsing](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/ArkTsCommonLibrary/XmlGenerationParsingAndConversion/XmlParsing) | ArkTS | XML解析的三类操作场景：解析XML标签和标签值、解析属性等。 |
 | XML | [XmlConversion](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/ArkTsCommonLibrary/XmlGenerationParsingAndConversion/XmlConversion) | ArkTS | 将XML文本转换为JavaScript对象。 |
-| JSVM-API使用指引 | [UsageInstructionsOne](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/UsageInstructionsOne) | ArkTS/C++ | JSVM-API跨语言交互使用指引（一）：按照JSVM-API机制实现模块的注册和加载。 |
-| JSVM-API使用指引 | [UsageInstructionsTwo](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/UsageInstructionsTwo) | ArkTS/C++ | JSVM-API跨语言交互使用指引（二）：按照JSVM-API机制实现模块的注册和加载。 |
-| JSVM-API调试观测 | [JsvmDebug](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/JSVMAPI/JsvmDebug) | ArkTS/C++ | JSVM-API调试与运行时观测：code cache、打开inspector、运行时任务、快照（snapshot）。 |
-| JSVM-API跨语言交互 | [JsvmProcess](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/JSVMAPI/JsvmProcess) | ArkTS/C++ | 使用JSVM-API实现JS与C/C++交互的开发流程（模块注册与加载）。 |
-| JSVM-API类型使用 | [JsvmAboutArray](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/JsvmAboutArray) | ArkTS/C++ | 使用JSVM-API接口进行数组（array）相关开发，在JSVM模块中直接操作数组。 |
-| JSVM-API类型使用 | [JsvmAboutArraybuffer](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/JsvmAboutArraybuffer) | ArkTS/C++ | ArrayBuffer数据类型相关的JSVM-API接口操作。 |
-| JSVM-API类型使用 | [JsvmAboutBigint](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/JsvmAboutBigint) | ArkTS/C++ | BigInt任意精度整数数据类型相关的JSVM-API接口操作。 |
-| JSVM-API类型使用 | [JsvmAboutClass](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/JsvmAboutClass) | ArkTS/C++ | 使用JSVM-API接口处理JavaScript中的类（定义类、构造函数等）。 |
-| JSVM-API类型使用 | [JsvmAboutDate](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/JsvmAboutDate) | ArkTS/C++ | 使用JSVM-API中date相关接口处理JavaScript Date对象。 |
-| JSVM-API类型使用 | [JsvmAboutExternalArraybuffer](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/JsvmAboutExternalArraybuffer) | ArkTS/C++ | 将外部内存（文件映射、硬件缓冲区等）封装为ExternalArraybuffer。 |
-| JSVM-API类型使用 | [JsvmAboutObject](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/JsvmAboutObject) | ArkTS/C++ | 使用JSVM-API接口处理JavaScript对象的基本操作。 |
-| JSVM-API类型使用 | [JsvmAboutPrimitive](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/JsvmAboutPrimitive) | ArkTS/C++ | JSVM模块与JavaScript基础类型（primitive）对象的交互。 |
-| JSVM-API类型使用 | [JsvmAboutPromise](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/JsvmAboutPromise) | ArkTS/C++ | 使用JSVM-API接口处理异步操作（Promise）。 |
-| JSVM-API类型使用 | [JsvmAboutProperty](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/JsvmAboutProperty) | ArkTS/C++ | 使用JSVM-API接口获取和设置JavaScript对象的属性。 |
-| JSVM-API类型使用 | [JsvmAboutRawheap](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/JsvmAboutRawheap) | ArkTS/C++ | JSVM-API堆内存管理：获取原始堆快照与监控堆内存阈值。 |
-| JSVM-API类型使用 | [JsvmAboutString](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/JsvmAboutString) | ArkTS/C++ | 使用JSVM-API接口进行string字符串相关开发，实现JSVM模块与JavaScript字符串交互。 |
-| JSVM-API类型使用 | [JsvmBasicDataTypes](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/JsvmBasicDataTypes) | ArkTS/C++ | JavaScript整数等基本数据类型相关的JSVM-API接口操作。 |
-| JSVM-API类型使用 | [JsvmError](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/JsvmError) | ArkTS/C++ | 使用JSVM-API接口进行错误处理开发，管理和响应运行错误。 |
-| JSVM-API类型使用 | [JsvmLifeCycle](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/JsvmLifeCycle) | ArkTS/C++ | JSVM_Value（JavaScript值的抽象类型）的生命周期管理。 |
 | Node-API经典用例 | [NodeAPIApplicationScenario](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/NodeAPI/NodeAPIClassicUseCases/NodeAPIApplicationScenario) | ArkTS/C++ | 应用场景：pthread_create创建新线程后通过napi_create_ark_runtime创建ArkTS运行环境。 |
 | Node-API经典用例 | [NodeAPIAsynchronousTask](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/NodeAPI/NodeAPIClassicUseCases/NodeAPIAsynchronousTask) | ArkTS/C++ | 使用Node-API接口进行异步任务开发的Promise方式与callback方式。 |
 | Node-API经典用例 | [NodeAPILoadModule](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/NodeAPI/NodeAPIClassicUseCases/NodeAPILoadModule) | ArkTS/C++ | 使用Node-API接口在主线程中进行系统模块加载与ArkTS单文件加载。 |
@@ -106,7 +87,7 @@
 | Node-API类型使用 | [NodeAPIExtendCapabilities](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/NodeAPI/NodeAPIUse/NodeAPIExtendCapabilities) | ArkTS/C++ | 扩展能力接口：提供额外接口进一步扩展Node-API的功能。 |
 | Node-API类型使用 | [NodeAPIFunction](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/NodeAPI/NodeAPIUse/NodeAPIFunction) | ArkTS/C++ | 函数调用：从Node-API模块调用ArkTS函数并传递参数。 |
 | Node-API类型使用 | [NodeAPILifeCycle](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/NodeAPI/NodeAPIUse/NodeAPILifeCycle) | ArkTS/C++ | napi_value（ArkTS值的抽象类型）的生命周期管理。 |
-| Node-API类型使用 | [NodeAPIMethodPromise](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/NodeAPI/NodeAPIUse/NodeAPIMethodPromise) | ArkTS/C++ | ArkTS返回值为promise时，在自己创建的ArkTS运行环境中的处理方式。 |
+| Node-API类型使用 | [NodeAPIMethodPromise](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/NodeAPI/NodeAPIUse/NodeAPIMethodPromise) | ArkTS/C++ | ArkTS返回值为Promise时，在自己创建的ArkTS运行环境中的处理方式。 |
 | Node-API类型使用 | [NodeAPIObject](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/NodeAPI/NodeAPIUse/NodeAPIObject) | ArkTS/C++ | 使用Node-API接口处理ArkTS对象的基本操作。 |
 | Node-API类型使用 | [NodeAPIPrimitive](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/NodeAPI/NodeAPIUse/NodeAPIPrimitive) | ArkTS/C++ | Node-API模块与ArkTS基础类型（primitive）对象的交互。 |
 | Node-API类型使用 | [NodeAPIPromise](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/NodeAPI/NodeAPIUse/NodeAPIPromise) | ArkTS/C++ | 使用Node-API接口处理异步操作（Promise）。 |

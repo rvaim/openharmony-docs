@@ -421,8 +421,8 @@ void HandleAudioBuffer(OH_AVBuffer *buffer, FILE *file, const char *logMsg)
     if (buf == nullptr) {
         return;
     }
-    OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture OnBufferAvailable inner audio");
-    size_t written = fwrite(buf, 1, bufferLen, g_innerFile);
+    OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== %{public}s", logMsg);
+    size_t written = fwrite(buf, 1, bufferLen, file);
     if (written != bufferLen) {
         OH_LOG_ERROR(LOG_APP, "fwrite failed");
     }
@@ -535,8 +535,8 @@ void SetCallback(struct OH_AVScreenCapture *capture)
       if (buf == nullptr) {
           return;
       }
-      OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture OnBufferAvailable inner audio");
-      size_t written = fwrite(buf, 1, bufferLen, g_innerFile);
+      OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== %{public}s", logMsg);
+      size_t written = fwrite(buf, 1, bufferLen, file);
       if (written != bufferLen) {
           OH_LOG_ERROR(LOG_APP, "fwrite failed");
       }

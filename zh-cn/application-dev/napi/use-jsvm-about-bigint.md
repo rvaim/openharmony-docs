@@ -256,7 +256,7 @@ const char* SRC_CALL_NATIVE = R"JS(getValueBigintUint64(BigInt(5555555555555555)
 
 预期的输出结果
 ```txt
-JSVM GetValueBigintUint64 success
+JSVM GetValueBigintUint64 success:1
 ```
 
 ### OH_JSVM_CreateBigintInt64()

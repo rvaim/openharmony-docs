@@ -2919,7 +2919,7 @@ createWatcher(filename: string, events: number, callback: AsyncCallback&lt;numbe
   let filePath = pathDir + "/test.txt";
   fileio.createWatcher(filePath, 1, (err: BusinessError, event: number) => {
     if (err) {
-      console.error(`createWatcher error: ${JSON.stringify(err)}`);
+      console.error("createWatcher error");
     } else {
       console.info("event: " + event);
     }
@@ -3180,7 +3180,7 @@ stop(): Promise&lt;void&gt;
   let filePath = pathDir + "/test.txt";
   let watcher = fileio.createWatcher(filePath, 1, (err: BusinessError, event: number) => {
     if (err) {
-      console.error(`createWatcher error: ${JSON.stringify(err)}`);
+      console.error("createWatcher error");
     } else {
       console.info("event: " + event);
     }
@@ -3215,7 +3215,7 @@ stop(callback: AsyncCallback&lt;void&gt;): void
   let filePath = pathDir + "/test.txt";
   let watcher = fileio.createWatcher(filePath, 1, (err: BusinessError, event: number) => {
     if (err) {
-      console.error(`createWatcher error: ${JSON.stringify(err)}`);
+      console.error("createWatcher error");
     } else {
       console.info("event: " + event);
     }

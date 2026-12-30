@@ -10,7 +10,7 @@
 
 **解决措施**
 
-应用A调用[on('windowStageEvent')](../reference/apis-arkui/arkts-apis-window-WindowStage.md#onwindowstageevent9)接口监听[WindowStageEvent.ACTIVE](../reference/apis-arkui/arkts-apis-window-e.md#windowstageeventtype9)事件后调用[startAbility](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#startability)接口拉起应用B。
+应用A调用[on('windowStageEvent')](../reference/apis-arkui/arkts-apis-window-WindowStage.md#onwindowstageevent9)接口监听[WindowStageEventType.ACTIVE](../reference/apis-arkui/arkts-apis-window-e.md#windowstageeventtype9)事件后调用[startAbility](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#startability)接口拉起应用B。
 
 **代码示例**
 
@@ -489,7 +489,7 @@ module.json5配置示例如下：
 
 ## 如何判断当前窗口是否为自由悬浮窗口模式
 
-在应用开发中，有以下两种方式可判断应用是否处于自由悬浮窗口模式。
+在应用开发中，有以下三种方式可判断应用是否处于自由悬浮窗口模式。
 
 - 可通过[getWindowStatus()](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowstatus12)直接查询当前的窗口模式。当WindowStatusType为FLOATING时，表示应用处于自由悬浮窗口模式。
 

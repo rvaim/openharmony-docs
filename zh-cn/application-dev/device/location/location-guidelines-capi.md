@@ -17,7 +17,7 @@
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | OH_Location_IsLocatingEnabled(bool* enabled)     | 查询位置开关是否开启。                                 |
 | OH_Location_StartLocating(const Location_RequestConfig* requestConfig) | 启动定位并订阅位置变化。 |
-| Location_ResultCode OH_Location_StopLocating(const Location_RequestConfig* requestConfig) | 停止定位并取消订阅位置变化。 |
+| OH_Location_StopLocating(const Location_RequestConfig* requestConfig) | 停止定位并取消订阅位置变化。 |
 | OH_LocationInfo_GetBasicInfo(Location_Info* location)   | 从定位结果中获取基本信息，如经纬度、海拔、速度等信息。 |
 | OH_LocationInfo_GetAdditionalInfo(Location_Info* location, char* additionalInfo, uint32_t length) | 从定位结果中获取附加信息。附加信息是一个JSON格式的字符串。 |
 | OH_Location_CreateRequestConfig(void) | 创建一个位置请求参数结构体实例。    |
@@ -74,10 +74,10 @@
             return "Permission verification failed. The application does not have the permission"
                " required to call the API.";
          case LOCATION_INVALID_PARAM:
-            return "Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; "
-               "2. Incorrect parameter types; 3. Parameter verification failed.";
+            return "Parameter error. Possible reasons: 1. The input parameter is a null pointer; "
+               "2. Parameter values exceed the defined range.";
          case LOCATION_NOT_SUPPORTED:
-            return "Capability not supported. Failed to call this API due to limited device capabilities.";
+            return "Capability not supported. Failed to call function due to limited device capabilities.";
          case LOCATION_SERVICE_UNAVAILABLE:
             return "The location service is unavailable.";
          case LOCATION_SWITCH_OFF:
@@ -103,7 +103,7 @@
    }
    ```
 
-6. 定位位置变化。
+6. 启动定位并订阅位置变化。
 
    <!-- @[location_capi_locating](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/LocationKit/entry/src/main/cpp/napi_init.cpp) -->
 

@@ -47,7 +47,7 @@ status: active
 
 
 ### 开发步骤
-从API version 18开始，支持获取文字塑形结果能力。从API version 20开始，支持获取文字排版方向和文字字形宽度。关键代码如下：
+从API version 18开始，支持获取文本塑形结果能力。从API version 20开始，支持获取文本排版方向和文本字形宽度。关键代码如下：
 
 1. 导入依赖的相关模块。
    <!-- @[arkts_independent_shaping_text_import_modules](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/ComplexTextDrawing/entry/src/main/ets/pages/shape/IndependentShaping.ets) -->

@@ -11,7 +11,7 @@
   - [@ohos.stationary (Device Status Awareness Framework)](js-apis-stationary.md)
   - [@ohos.multimodalAwareness.motion (Motion Awareness)](js-apis-awareness-motion.md)
   - [@ohos.multimodalAwareness.metadataBinding (Metadata Binding)](js-apis-awareness-metadataBinding.md)
-  - [@ohos.multimodalAwareness.deviceStatus (Device Status Awareness)](js-apis-awareness-deviceStatus.md)
+  - [@ohos.multimodalAwareness.deviceStatus(Device Status Awareness)](js-apis-awareness-deviceStatus.md)
   - [@ohos.multimodalAwareness.userStatus (User Status Awareness)](js-apis-awareness-userStatus.md) 
   - [@ohos.multimodalAwareness.carAwareness (Car Awareness)](js-apis-awareness-carAwareness.md)
   <!--Del-->

@@ -278,6 +278,8 @@ export const injectCommand: (context: UIContext, nodeId: number, command: string
 
 创建JSONWrapper对象、提交命令和执行完成是三个阶段。排查时先确定失败发生在哪个阶段。错误码和结果码的定义分别见[ArkUI_ErrorCode](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)与[OH_ArkUI_NativeModule_UIEventInjection_ResultCode](../reference/apis-arkui/capi-ui-event-injection-h.md#oh_arkui_nativemodule_uieventinjection_resultcode)。命令注入接口的直接返回值用于判断请求是否受理。请求受理后，命令将进入异步执行流程。应用应先记录提交结果，再等待完成回调，切勿在提交后立即认为文字修改或动画已完成。
 
+创建JSONWrapper对象或提交命令阶段失败的处理场景：
+
 | 处理场景             | 可能原因                                                | 建议处理                                                   |
 | ---------------------- | ------------------------------------------------------- | ------------------------------------------------------------ |
 | 请求参数或命令不适用 | 命令JSON格式错误、schemaVersion或cmd.type取值不受支持、必填字段缺失或字段类型不符。 | 按[控件命令参数与行为](ndk-ui-appendix.md#控件命令参数与行为)核对命令格式与参数，修正后重新构造命令再提交。 |
@@ -285,6 +287,8 @@ export const injectCommand: (context: UIContext, nodeId: number, command: string
 | 前一条命令尚未完成   | 同一进程内仍有未完成请求。                            | 等前一条命令完成后再决定是否提交，不循环重试或阻塞UI线程。 |
 
 命令执行完成后，框架通过完成回调报告执行结果，结果码的定义和取值见[OH_ArkUI_NativeModule_UIEventInjection_ResultCode](../reference/apis-arkui/capi-ui-event-injection-h.md#oh_arkui_nativemodule_uieventinjection_resultcode)。回调返回成功仅代表组件已接收并处理该命令，部分边界场景（如插入空字符串、删除空范围、RichEditor无焦点时执行选择、Tabs无子项时切换等）可能不会引起界面内容变化，且回调触发时机不等同于渲染绘制、剪贴板写入或切换动画已完成。因此，业务侧应以组件的实际状态（如最终文本内容、选区范围或当前选中项索引）作为效果核对依据。
+
+执行阶段失败的处理场景：
 
 | 处理场景           | 可能原因                                                                     | 建议处理                                                                                   |
 | -------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |

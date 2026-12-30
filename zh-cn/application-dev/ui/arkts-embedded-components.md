@@ -100,7 +100,7 @@ export struct Embedded {
 }
 ```
 
-在ArkTS项目中，EmbeddedUIExtensionAbility的实现代码通常位于项目的ets/extensionability目录下。例如，ExampleEmbeddedAbility.ets文件位于./ets/extensionability/目录中。
+在ArkTS项目中，EmbeddedUIExtensionAbility的实现代码路径由module.json5中srcEntry字段指定，例如srcEntry取值为"./ets/extensionability/ExampleEmbeddedAbility.ets"时，实现文件位于./ets/extensionability/目录中。
 
 在实现加载项首页时，开发者需要注意以下几点：
 

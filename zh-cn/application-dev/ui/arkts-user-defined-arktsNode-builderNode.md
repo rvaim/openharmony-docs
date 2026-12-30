@@ -31,7 +31,7 @@ BuilderNode仅可作为叶子节点进行使用。如有更新需要，建议通
 > 
 > - 一个新建的BuilderNode在[build()](../reference/apis-arkui/js-apis-arkui-builderNode.md#build)之后才能通过[getFrameNode()](../reference/apis-arkui/js-apis-arkui-builderNode.md#getframenode)获取到一个指向根节点的FrameNode对象，否则返回null。
 > 
-> - 如果传入的Builder的根节点为语法节点（if/else/foreach/...），需要额外生成一个FrameNode，在节点树中的显示为“BuilderProxyNode”。
+> - 如果传入的Builder的根节点为语法节点（if/else/ForEach/...），需要额外生成一个FrameNode，在节点树中的显示为“BuilderProxyNode”。
 > 
 > - 如果BuilderNode通过getFrameNode将节点挂载在另一个FrameNode上，或者将其作为子节点挂载在NodeContainer节点上。则节点中使用父组件的布局约束进行布局。
 > 
@@ -381,7 +381,7 @@ BuilderNode中提供了[postTouchEvent()](../reference/apis-arkui/js-apis-arkui-
 
   @Entry
   @Component
-  struct postTouchEventPage {
+  struct PostTouchEventPage {
     private nodeController: MyNodeController = new MyNodeController();
     @State bgColor: Color = Color.Pink;
 
@@ -1591,9 +1591,9 @@ BuilderNode节点只有通过以下方式上下树时，才会根据该节点是
     @Builder
     PageMap(name: string) {
       if (name === 'pageOne') {
-        pageOneStack({ message: this.message, logNumber: this.logNumber })
+        PageOneStack({ message: this.message, logNumber: this.logNumber })
       } else if (name === 'pageTwo') {
-        pageTwoStack({ message: this.message, logNumber: this.logNumber })
+        PageTwoStack({ message: this.message, logNumber: this.logNumber })
       }
     }
   
@@ -1621,7 +1621,7 @@ BuilderNode节点只有通过以下方式上下树时，才会根据该节点是
   }
   
   @Component
-  struct pageOneStack {
+  struct PageOneStack {
     @Consume('pageInfo') pageInfo: NavPathStack;
     @State index: number = PAGE_ONE_INDEX;
     @Link message: number;
@@ -1655,7 +1655,7 @@ BuilderNode节点只有通过以下方式上下树时，才会根据该节点是
   }
   
   @Component
-  struct pageTwoStack {
+  struct PageTwoStack {
     @Consume('pageInfo') pageInfo: NavPathStack;
     @State index: number = PAGE_TWO_INDEX;
     @Link message: number;
@@ -1876,7 +1876,7 @@ class Params {
 @Builder
 function buildText(params: Params) {
   Column() {
-    buildNodeChild({ message: params.message});
+    BuildNodeChild({ message: params.message});
   }
 }
 
@@ -1960,12 +1960,12 @@ struct FreezeBuildNode {
 }
 
 @ComponentV2({ freezeWhenInactive: true }) // BuilderNode下面的子组件开启冻结。
-struct buildNodeChild {
+struct BuildNodeChild {
   @Param message: number = 0;
   @Param index: number = 0;
 
   @Monitor('message') onMessageUpdated(mon: IMonitor) {
-    hilog.info(0xF811, 'testTag', '%{public}s',`FreezeBuildNode buildNodeChild message callback func ${this.message}`);
+    hilog.info(0xF811, 'testTag', '%{public}s',`FreezeBuildNode BuildNodeChild message callback func ${this.message}`);
   }
 
   build() {
@@ -1980,7 +1980,7 @@ struct buildNodeChild {
 
 在上面的示例中：
 
-1. 点击`change message`更改message的值，当前正在显示的BuilderNode下面的子组件buildNodeChild的message属性会被更新，buildNodeChild组件中@Monitor注册的方法onMessageUpdated被触发。
+1. 点击`change message`更改message的值，当前正在显示的BuilderNode下面的子组件BuildNodeChild的message属性会被更新，BuildNodeChild组件中@Monitor注册的方法onMessageUpdated被触发。
 
 2. 点击`tab1`切换到另一个TabContent，该TabContent的状态由inactive变为active，对应的@Monitor注册的方法onMessageUpdated被触发。
 
@@ -2323,7 +2323,7 @@ struct BuildNodeChild {
   // 使用@Monitor装饰器监听storage.bgColor的变化。
   @Monitor('storage.bgColor')
   onBgColorChange(monitor: IMonitor) {
-    hilog.info(0xF811, 'testTag', '%{public}s',`FreezeBuildNode buildNodeChild bgColor change from ${monitor.value()?.before} to ${monitor.value()?.now}`);
+    hilog.info(0xF811, 'testTag', '%{public}s',`FreezeBuildNode BuildNodeChild bgColor change from ${monitor.value()?.before} to ${monitor.value()?.now}`);
   }
 
   build() {
@@ -2376,9 +2376,9 @@ class Params {
   }
 }
 
-// 定义一个buildNodeChild组件。
+// 定义一个BuildNodeChild组件。
 @ComponentV2({ freezeWhenInactive: true }) // BuilderNode下面的子组件开启冻结。
-struct buildNodeChild {
+struct BuildNodeChild {
   // 使用Params实例作为storage属性。
   storage: Params = Params.instance();
   @Param index: number = 0;
@@ -2386,7 +2386,7 @@ struct buildNodeChild {
   // 使用@Monitor装饰器监听storage.message的变化。
   @Monitor('storage.message')
   onMessageChange(monitor: IMonitor) {
-    hilog.info(0xF811, 'testTag', '%{public}s',`FreezeBuildNode buildNodeChild message callback func ${this.storage.message}, index:${this.index}`);
+    hilog.info(0xF811, 'testTag', '%{public}s',`FreezeBuildNode BuildNodeChild message callback func ${this.storage.message}, index:${this.index}`);
   }
 
   build() {
@@ -2398,7 +2398,7 @@ struct buildNodeChild {
 @Builder
 function buildText(params: Params) {
   Column() {
-    buildNodeChild({ index: params.index })
+    BuildNodeChild({ index: params.index })
   }
 }
 
@@ -2480,9 +2480,9 @@ struct FreezeBuildNode {
 
 在上面的示例中：
 
-1. 点击`change`更改message的值，当前正在显示的BuilderNode下面的子组件buildNodeChild组件中@Monitor注册的方法onMessageChange被触发。
+1. 点击`change`更改message的值，当前正在显示的BuilderNode下面的子组件BuildNodeChild组件中@Monitor注册的方法onMessageChange被触发。
 
-2. 点击`tab1`切换到另外的TabContent，该TabContent的状态由inactive变为active，对应的BuilderNode下面的子组件buildNodeChild组件中@Monitor注册的方法onMessageChange被触发。
+2. 点击`tab1`切换到另外的TabContent，该TabContent的状态由inactive变为active，对应的BuilderNode下面的子组件BuildNodeChild组件中@Monitor注册的方法onMessageChange被触发。
 
 3. 再次点击`change`更改message的值，仅当前显示的TabContent子组件中@Monitor注册的方法onMessageChange被触发。其他inactive的TabContent组件不会触发@Monitor。
 

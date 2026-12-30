@@ -79,7 +79,7 @@ stride（步幅）描述了图片在内存中每一行像素数据的存储宽�
 使用DMA分配机制分配内存时，stride必须满足硬件对齐要求。
 
 - stride值需为硬件平台要求字节数的整数倍。
-- 当stride值大于等于图片宽度时，系统会自动补齐填充数据（padding）。
+- 当stride值大于图片宽度时，系统会自动补齐填充数据（padding）。
 
 stride的值可以通过[getImageInfo()](../../reference/apis-image-kit/arkts-apis-image-PixelMap.md#getimageinfo7)接口获取。
 
