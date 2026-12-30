@@ -42,7 +42,7 @@ API接口使用说明，包括参数使用限制和具体取值范围。请参�
          fileIo.unlinkSync(file);
          hilog.info(0x0000, 'testTag', `[MyLogManager] 已删除: ${file}`);
        } catch (e) {
-         hilog.info(0x0000, 'testTag', `[MyLogManager] 删除失败: ${file}, error: ${e}`);
+         hilog.error(0x0000, 'testTag', `[MyLogManager] 删除失败: ${file}, error: ${e}`);
        }
      }
    };
@@ -98,7 +98,7 @@ API接口使用说明，包括参数使用限制和具体取值范围。请参�
      hiAppEvent.registerExternalLogManager(myLogManager);
      hilog.info(0x0000, 'testTag', '[MyLogManager] ExternalLogManager 注册成功');
    } catch (e) {
-     hilog.info(0x0000, 'testTag', `[MyLogManager] 注册失败: ${e.code}, ${e.message}`);
+     hilog.error(0x0000, 'testTag', `[MyLogManager] 注册失败: ${e.code}, ${e.message}`);
    }
 
    // 检查是否已注册
