@@ -53,7 +53,7 @@ getLauncherAbilityInfo(bundleName: string, userId: number, callback: AsyncCallba
 | -------- | ---------------------------------------- |
 | 201 | Verify permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 801 | Capability not support. |
 | 17700001 | The specified bundle name is not found.  |
 | 17700004 | The specified user ID is not found.      |
@@ -117,7 +117,7 @@ getLauncherAbilityInfo(bundleName: string, userId: number) : Promise\<Array\<Lau
 | -------- | ---------------------------------------- |
 | 201 | Verify permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 801 | Capability not support. |
 | 17700001 | The specified bundle name is not found.  |
 | 17700004 | The specified user ID is not found.       |
@@ -173,7 +173,7 @@ getAllLauncherAbilityInfo(userId: number, callback: AsyncCallback\<Array\<Launch
 | -------- | ---------------------------------------- |
 | 201 | Verify permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 801 | Capability not support. |
 | 17700004 | The specified user ID is not found.      |
 
@@ -234,7 +234,7 @@ getAllLauncherAbilityInfo(userId: number) : Promise\<Array\<LauncherAbilityInfo\
 | -------- | ---------------------------------------- |
 | 201 | Verify permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 801 | Capability not support. |
 | 17700004 | The specified user ID is not found.      |
 
@@ -287,7 +287,7 @@ getShortcutInfo(bundleName :string, callback: AsyncCallback\<Array\<ShortcutInfo
 | -------- | ---------------------------------------- |
 | 201 | Verify permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 801 | Capability not support. |
 | 17700001 | The specified bundle name is not found.  |
 | 17700026 | The specified bundle is disabled.        |
@@ -348,7 +348,7 @@ getShortcutInfo(bundleName : string) : Promise\<Array\<ShortcutInfo\>\>
 | -------- | ---------------------------------------- |
 | 201 | Verify permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 801 | Capability not support. |
 | 17700001 | The specified bundle name is not found.  |
 | 17700026 | The specified bundle is disabled.        |
@@ -407,7 +407,7 @@ getShortcutInfoSync(bundleName : string) : Array\<ShortcutInfo\>
 | -------- | ---------------------------------------- |
 | 201 | Verify permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 801 | Capability not support. |
 | 17700001 | The specified bundle name is not found.  |
 | 17700026 | The specified bundle is disabled.        |
@@ -467,7 +467,7 @@ getShortcutInfoSync(bundleName: string, userId: number) : Array\<ShortcutInfo\>
 | -------- | ---------------------------------------- |
 | 201 | Verify permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 801 | Capability not support. |
 | 17700001 | The specified bundle name is not found.  |
 | 17700004 | The specified user ID is not found.      |
@@ -522,7 +522,7 @@ startShortcut(shortcutInfo: ShortcutInfo, options?: StartOptions): Promise\<void
 | -------- | ---------------------------------------- |
 | 201 | Verify permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
+| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 801 | Capability not support. |
 | 17700065 | The specified shortcut want in shortcut info is not supported to be started.  |
 
