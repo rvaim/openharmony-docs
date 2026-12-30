@@ -40,12 +40,12 @@ import { Component, Driver, UiWindow, ON, MatchPattern, DisplayRotation, ResizeD
 
 | 名称                    | 值 | 说明                                                                  |
 |-----------------------|---|---------------------------------------------------------------------|
-| EQUALS                | 0 | 等于给定值。<br />**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。         |
-| CONTAINS              | 1 | 包含给定值。<br />**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。         |
-| STARTS_WITH           | 2 | 以给定值开始。<br />**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。        |
-| ENDS_WITH             | 3 | 以给定值结束。 <br />**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。       |
-| REG_EXP<sup>18+</sup> | 4 | 正则表达式匹配。<br />**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。       |
-| REG_EXP_ICASE<sup>18+</sup>          | 5 | 正则表达式匹配，忽略大小写。<br />**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。 |
+| EQUALS                | 0 | 等于给定值。<br/>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。         |
+| CONTAINS              | 1 | 包含给定值。<br/>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。         |
+| STARTS_WITH           | 2 | 以给定值开始。<br/>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。        |
+| ENDS_WITH             | 3 | 以给定值结束。 <br/>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。       |
+| REG_EXP<sup>18+</sup> | 4 | 正则表达式匹配。<br/>**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。       |
+| REG_EXP_ICASE<sup>18+</sup>          | 5 | 正则表达式匹配，忽略大小写。<br/>**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。 |
 ## ResizeDirection<sup>9+</sup>
 
 窗口调整大小的方向。
@@ -74,9 +74,9 @@ import { Component, Driver, UiWindow, ON, MatchPattern, DisplayRotation, ResizeD
 <!--Table: 10%; 10%; 10%; 70%-->
 | 名称 | 类型   | 只读 |  可选 | 说明        |
 | ---- | ------ | ---- | ---- |-----------|
-| x    | number |  否   | 否   | 坐标点的横坐标，取值大于等于0的整数，单位：px。<br> **说明：** 从API version 20开始，该属性不再为只读属性。<br> **原子化服务API：**  从API version 11开始，该接口支持在原子化服务中使用。 |
-| y    | number |  否   | 否   | 坐标点的纵坐标，取值大于等于0的整数，单位：px。<br> **说明：** 从API version 20开始，该属性不再为只读属性。<br> **原子化服务API：**  从API version 11开始，该接口支持在原子化服务中使用。|
-| displayId<sup>20+</sup>    | number | 否    | 是   | 坐标点所属的屏幕ID，取值范围：大于等于0的整数。默认值为设备默认屏幕ID。<br> **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。|
+| x    | number |  否   | 否   | 坐标点的横坐标，取值大于等于0的整数，单位：px。<br/> **说明：** 从API version 20开始，该属性不再为只读属性。<br/> **原子化服务API：**  从API version 11开始，该接口支持在原子化服务中使用。 |
+| y    | number |  否   | 否   | 坐标点的纵坐标，取值大于等于0的整数，单位：px。<br/> **说明：** 从API version 20开始，该属性不再为只读属性。<br/> **原子化服务API：**  从API version 11开始，该接口支持在原子化服务中使用。|
+| displayId<sup>20+</sup>    | number | 否    | 是   | 坐标点所属的屏幕ID，取值范围：大于等于0的整数。默认值为设备默认屏幕ID。<br/> **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。|
 
 ## Rect<sup>9+</sup>
 
@@ -87,11 +87,11 @@ import { Component, Driver, UiWindow, ON, MatchPattern, DisplayRotation, ResizeD
 <!--Table: 20%; 10%; 10%; 60%-->
 | 名称   | 类型   | 只读 | 可选 | 说明                      |
 | ------ | ------ | ---- | ---- | ------------------------- |
-| left   | number |  否   | 否 |控件边框的左上角的X坐标，取值大于等于0的整数，单位：px。<br> **说明：** 从API version 20开始，该属性不再为只读属性。<br> **原子化服务API：**  从API version 11开始，该接口支持在原子化服务中使用。 |
-| top    | number |  否   | 否 |控件边框的左上角的Y坐标，取值大于等于0的整数，单位：px。<br> **说明：** 从API version 20开始，该属性不再为只读属性。<br> **原子化服务API：**  从API version 11开始，该接口支持在原子化服务中使用。  |
-| right  | number |  否   | 否 |控件边框的右下角的X坐标，取值大于等于0的整数，单位：px。<br> **说明：** 从API version 20开始，该属性不再为只读属性。<br> **原子化服务API：**  从API version 11开始，该接口支持在原子化服务中使用。  |
-| bottom | number |  否   | 否 |控件边框的右下角的Y坐标，取值大于等于0的整数，单位：px。<br> **说明：** 从API version 20开始，该属性不再为只读属性。<br> **原子化服务API：**  从API version 11开始，该接口支持在原子化服务中使用。  |
-| displayId<sup>20+</sup> | number |  否   | 是 |控件边框所属的屏幕ID，取值大于或等于0的整数。默认值为设备默认屏幕ID。<br> **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。  |
+| left   | number |  否   | 否 |控件边框的左上角的X坐标，取值大于等于0的整数，单位：px。<br/> **说明：** 从API version 20开始，该属性不再为只读属性。<br/> **原子化服务API：**  从API version 11开始，该接口支持在原子化服务中使用。 |
+| top    | number |  否   | 否 |控件边框的左上角的Y坐标，取值大于等于0的整数，单位：px。<br/> **说明：** 从API version 20开始，该属性不再为只读属性。<br/> **原子化服务API：**  从API version 11开始，该接口支持在原子化服务中使用。  |
+| right  | number |  否   | 否 |控件边框的右下角的X坐标，取值大于等于0的整数，单位：px。<br/> **说明：** 从API version 20开始，该属性不再为只读属性。<br/> **原子化服务API：**  从API version 11开始，该接口支持在原子化服务中使用。  |
+| bottom | number |  否   | 否 |控件边框的右下角的Y坐标，取值大于等于0的整数，单位：px。<br/> **说明：** 从API version 20开始，该属性不再为只读属性。<br/> **原子化服务API：**  从API version 11开始，该接口支持在原子化服务中使用。  |
+| displayId<sup>20+</sup> | number |  否   | 是 |控件边框所属的屏幕ID，取值大于或等于0的整数。默认值为设备默认屏幕ID。<br/> **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。  |
 
 ## WindowMode<sup>9+</sup>
 
@@ -132,12 +132,12 @@ import { Component, Driver, UiWindow, ON, MatchPattern, DisplayRotation, ResizeD
 <!--Table: 20%; 10%; 10%; 60%-->
 | 名称                 | 类型    | 只读 | 可选 | 说明                                                                                     |
 | -------------------- | ------- | ---- | ---- |----------------------------------------------------------------------------------------|
-| bundleName           | string  | 否  | 是  | 窗口归属应用的包名，默认值为空，用于在多窗口场景下根据应用包名筛选目标窗口。<br />**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。                        |
-| title                | string  | 否  | 是  | 窗口的标题信息，默认值为空，用于在多窗口场景下根据窗口标题筛选目标窗口。<br />**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。                          |
-| focused              | boolean | 否  | 是   | 窗口是否处于获焦状态，true：获焦状态，false：未获焦状态，默认值为false。<br />**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
-| actived<sup>deprecated</sup> | boolean | 否   | 是  | 窗口是否正与用户进行交互，true：交互状态，false：未交互状态，默认值为false。<br>从API version 9开始支持，从API version 11开始废弃，建议使用[active<sup>11+</sup>](#windowfilter9)替代。                                                |
-| active<sup>11+</sup> | boolean | 否  | 是  | 窗口是否正与用户进行交互，true：交互状态，false：未交互状态，默认值为false。<br />**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。                     |
-| displayId<sup>20+</sup> | number | 否   | 是  | 窗口所属的屏幕ID。取值大于或等于0的整数。默认值为设备默认屏幕ID。<br> **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。 |
+| bundleName           | string  | 否  | 是  | 窗口归属应用的包名，默认值为空，用于在多窗口场景下根据应用包名筛选目标窗口。<br/>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。                        |
+| title                | string  | 否  | 是  | 窗口的标题信息，默认值为空，用于在多窗口场景下根据窗口标题筛选目标窗口。<br/>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。                          |
+| focused              | boolean | 否  | 是   | 窗口是否处于获焦状态，true：获焦状态，false：未获焦状态，默认值为false。<br/>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
+| actived<sup>deprecated</sup> | boolean | 否   | 是  | 窗口是否正与用户进行交互，true：交互状态，false：未交互状态，默认值为false。<br/>从API version 9开始支持，从API version 11开始废弃，建议使用[active<sup>11+</sup>](#windowfilter9)替代。                                                |
+| active<sup>11+</sup> | boolean | 否  | 是  | 窗口是否正与用户进行交互，true：交互状态，false：未交互状态，默认值为false。<br/>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。                     |
+| displayId<sup>20+</sup> | number | 否   | 是  | 窗口所属的屏幕ID。取值大于或等于0的整数。默认值为设备默认屏幕ID。<br/> **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。 |
 
 ## UiDirection<sup>10+</sup>
 
@@ -179,7 +179,7 @@ import { Component, Driver, UiWindow, ON, MatchPattern, DisplayRotation, ResizeD
 
 | 名称                | 值   | 说明         |
 | ------------------- | ---- | ------------ |
-| WINDOW_UNDEFINED   | 0    | 非窗口变化事件。<br>**说明：** 该枚举值仅支持作为返回值，如果作为接口入参会抛出异常。   |
+| WINDOW_UNDEFINED   | 0    | 非窗口变化事件。<br/>**说明：** 该枚举值仅支持作为返回值，如果作为接口入参会抛出异常。   |
 | WINDOW_ADDED  | 1    | 窗口出现事件。   |
 | WINDOW_REMOVED | 2    | 窗口消失事件。 |
 | WINDOW_BOUNDS_CHANGED | 3    | 窗口边框变化事件。 |
@@ -195,7 +195,7 @@ import { Component, Driver, UiWindow, ON, MatchPattern, DisplayRotation, ResizeD
 
 | 名称                | 值   | 说明         |
 | ------------------- | ---- | ------------ |
-| COMPONENT_UNDEFINED   | 0    | 非控件操作事件。<br>**说明：** 该枚举值仅支持作为返回值，如果作为接口入参会抛出异常。   |
+| COMPONENT_UNDEFINED   | 0    | 非控件操作事件。<br/>**说明：** 该枚举值仅支持作为返回值，如果作为接口入参会抛出异常。   |
 | COMPONENT_CLICKED  | 1    | 控件被点击事件。   |
 | COMPONENT_LONG_CLICKED | 2    | 控件被长按事件。 |
 | COMPONENT_SCROLL_START | 3    | 控件滚动开始事件。 |
@@ -228,7 +228,7 @@ import { Component, Driver, UiWindow, ON, MatchPattern, DisplayRotation, ResizeD
 | 名称       | 类型   | 只读 | 可选 | 说明                  |
 | ---------- | ------ | ---- | ---- | --------------------- |
 | timeout | number | 否   | 是   | 监听超时时间，取值范围：大于等于500的整数，默认值为10000，单位：ms。传入不在范围内的值抛出错误码。 |
-| on       | [On](#on9) | 否   | 是   | 监听目标控件的属性要求，默认监听所有控件。<br> **说明：** 仅支持监听指定属性要求的控件，不支持监听指定On.isBefore、On.isAfter、On.within等相对位置的控件。       |
+| on       | [On](#on9) | 否   | 是   | 监听目标控件的属性要求，默认监听所有控件。<br/> **说明：** 仅支持监听指定属性要求的控件，不支持监听指定On.isBefore、On.isAfter、On.within等相对位置的控件。       |
 
 ## UIElementInfo<sup>10+</sup>
 
@@ -239,14 +239,14 @@ UI事件的相关信息。
 <!--Table: 25%; 25%; 10%; 10%; 30%-->
 | 名称       | 类型   | 只读 | 可选 | 说明                  |
 | ---------- | ------ | ---- | ---- | --------------------- |
-| bundleName | string | 是   | 否   | 应用包名。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。      |
-| type       | string | 是   | 否   | 控件/窗口类型。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。       |
-| text       | string | 是   | 否   | 控件/窗口的文本信息。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
-| windowChangeType<sup>22+</sup>       | [WindowChangeType](#windowchangetype22) | 是   | 是   | 窗口变化事件类型，若非窗口变化事件返回[WindowChangeType](#windowchangetype22).WINDOW_UNDEFINED。<br>**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
-| componentEventType<sup>22+</sup>       | [ComponentEventType](#componenteventtype22) | 是   | 是   | 控件操作事件类型，若非控件操作事件返回[ComponentEventType](#componenteventtype22).COMPONENT_UNDEFINED。<br>**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
-| windowId<sup>22+</sup>       | number | 是   | 是   | 控件所属窗口id，若非窗口变化事件或非控件操作事件则返回-1。<br>**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
-| componentId<sup>22+</sup>       | string | 是   | 是   | 控件id，若非控件操作事件返回空字符串。<br>**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
-| componentRect<sup>22+</sup>       | [Rect](#rect9) | 是   | 是   | 控件边框信息，若非控件操作事件则返回属性值均为0的[Rect](#rect9)对象。<br>**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
+| bundleName | string | 是   | 否   | 应用包名。<br/>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。      |
+| type       | string | 是   | 否   | 控件/窗口类型。<br/>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。       |
+| text       | string | 是   | 否   | 控件/窗口的文本信息。<br/>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
+| windowChangeType<sup>22+</sup>       | [WindowChangeType](#windowchangetype22) | 是   | 是   | 窗口变化事件类型，若非窗口变化事件返回[WindowChangeType](#windowchangetype22).WINDOW_UNDEFINED。<br/>**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
+| componentEventType<sup>22+</sup>       | [ComponentEventType](#componenteventtype22) | 是   | 是   | 控件操作事件类型，若非控件操作事件返回[ComponentEventType](#componenteventtype22).COMPONENT_UNDEFINED。<br/>**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
+| windowId<sup>22+</sup>       | number | 是   | 是   | 控件所属窗口id，若非窗口变化事件或非控件操作事件则返回-1。<br/>**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
+| componentId<sup>22+</sup>       | string | 是   | 是   | 控件id，若非控件操作事件返回空字符串。<br/>**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
+| componentRect<sup>22+</sup>       | [Rect](#rect9) | 是   | 是   | 控件边框信息，若非控件操作事件则返回属性值均为0的[Rect](#rect9)对象。<br/>**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
 
 
 ## TouchPadSwipeOptions<sup>18+</sup>
@@ -273,7 +273,7 @@ UI事件的相关信息。
 
 | 名称       | 类型   | 只读 | 可选 | 说明                                                       |
 | ---------- | ------ |----|----|----------------------------------------------------------|
-| paste | boolean | 否  | 是  | 输入文本时是否指定以复制粘贴方式输入。true：指定以复制粘贴方式输入。false：指定以逐字键入方式输入。默认为false。<br /> **说明：** 当输入文本中包含中文、特殊字符或文本长度超过200字符时，无论该参数取值为何，均以复制粘贴方式输入。|
+| paste | boolean | 否  | 是  | 输入文本时是否指定以复制粘贴方式输入。true：指定以复制粘贴方式输入。false：指定以逐字键入方式输入。默认为false。<br/>**说明：** 当输入文本中包含中文、特殊字符或文本长度超过200字符时，无论该参数取值为何，均以复制粘贴方式输入。|
 | addition       | boolean | 否  | 是  | 输入文本时是否以追加的方式进行输入。true：以追加方式输入。false：不以追加方式输入。默认为false。|
 
 
@@ -289,8 +289,8 @@ UI事件的相关信息。
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---------- | ------ |----|----|--------------------------------------------------------|
-| key1 | number | 否  | 是  | 操作时注入的第一个按键值，取值范围：[KeyCode键码值](../apis-input-kit/js-apis-keycode.md#keycode)。未设置时不注入按键事件。 |
-| key2 | number | 否  | 是  | 操作时注入的第二个按键值，取值范围：[KeyCode键码值](../apis-input-kit/js-apis-keycode.md#keycode)。未设置时不注入按键事件。<br> **说明：** 仅设置key2而不设置key1时，将抛出17000007参数校验失败的错误。 |
+| key1 | number | 否  | 是  | 操作时注入的第一个按键值，取值大于等于0的整数，取值范围：[KeyCode键码值](../apis-input-kit/js-apis-keycode.md#keycode)。未设置时不注入按键事件。 |
+| key2 | number | 否  | 是  | 操作时注入的第二个按键值，取值大于等于0的整数，取值范围：[KeyCode键码值](../apis-input-kit/js-apis-keycode.md#keycode)。未设置时不注入按键事件。<br/> **说明：** 仅设置key2而不设置key1时，将抛出17000007参数校验失败的错误。 |
 
 ## TouchOptions
 
@@ -974,8 +974,10 @@ import { Component, Driver, On, ON } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let component: Component = await driver.findComponent(ON.type('Text'));
-  let on: On = ON.text('123').beforeComponent(component); // 查找第一个Text组件之前的text为123的组件。
+  let component: Component | null = await driver.findComponent(ON.type('Text'));
+  if (component) {
+    let on: On = ON.text('123').beforeComponent(component); // 查找第一个Text组件之前的text为123的组件。
+  }
 }
 ```
 
@@ -1059,8 +1061,10 @@ import { Component, Driver, On, ON } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let component: Component = await driver.findComponent(ON.type('Text'));
-  let on: On = ON.text('123').afterComponent(component); // 查找第一个Text组件之后的text为123的组件。
+  let component: Component | null = await driver.findComponent(ON.type('Text'));
+  if (component) {
+    let on: On = ON.text('123').afterComponent(component); // 查找第一个Text组件之后的text为123的组件。
+  }
 }
 ```
 
@@ -1101,7 +1105,7 @@ within(on: On): On
 import { On, ON } from '@kit.TestKit';
 
 // 使用静态构造器ON创建On对象，指定目标控件位于给出的特征属性控件之内。
-let on: On = ON.text('java').within(ON.type('Scroll')); // 查找Scroller里面的text为java的子组件。
+let on: On = ON.text('java').within(ON.type('Scroll')); // 查找Scroll里面的text为java的子组件。
 ```
 
 ### withinComponent
@@ -1144,8 +1148,10 @@ import { Component, Driver, On, ON } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let component: Component = await driver.findComponent(ON.type('Text'));
-  let on: On = ON.text('123').withinComponent(component); // 查找第一个Text组件内部的text为123的组件。
+  let component: Component | null = await driver.findComponent(ON.type('Text'));
+  if (component) {
+    let on: On = ON.text('123').withinComponent(component); // 查找第一个Text组件内部的text为123的组件。
+  }
 }
 ```
 
@@ -1392,9 +1398,11 @@ async function demo() {
   // 创建Driver对象。
   let driver: Driver = Driver.create();
   // 查找Button类型的控件。
-  let button: Component = await driver.findComponent(ON.type('Button'));
-  // 点击该控件。
-  await button.click();
+  let button: Component | null = await driver.findComponent(ON.type('Button'));
+  if (button) {
+    // 点击该控件。
+    await button.click();
+  }
 }
 ```
 
@@ -1431,8 +1439,10 @@ import { Component, Driver, ON } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let button: Component = await driver.findComponent(ON.type('Button'));
-  await button.doubleClick();
+  let button: Component | null = await driver.findComponent(ON.type('Button'));
+  if (button) {
+    await button.doubleClick();
+  }
 }
 ```
 
@@ -1469,8 +1479,10 @@ import { Component, Driver, ON } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let button: Component = await driver.findComponent(ON.type('Button'));
-  await button.longClick();
+  let button: Component | null = await driver.findComponent(ON.type('Button'));
+  if (button) {
+    await button.longClick();
+  }
 }
 ```
 
@@ -1507,8 +1519,10 @@ import { Component, Driver, ON } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let button: Component = await driver.findComponent(ON.type('Button'));
-  let id = await button.getId();
+  let button: Component | null = await driver.findComponent(ON.type('Button'));
+  if (button) {
+    let id = await button.getId();
+  }
 }
 ```
 
@@ -1518,7 +1532,7 @@ getText(): Promise\<string>
 
 获取控件对象的文本信息。使用Promise异步回调。
 
-> **说明**
+> **说明：**
 >
 > 如果控件的无障碍属性[accessibilityLevel](../apis-arkui/arkui-ts/ts-universal-attributes-accessibility.md#accessibilitylevel)设置为'no'或'no-hide-descendants'，无法使用本接口获取控件的文本信息，可以使用[Component.getOriginalText()](#getoriginaltext20)获取控件的文本信息。
 
@@ -1549,8 +1563,10 @@ import { Component, Driver, ON } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let button: Component = await driver.findComponent(ON.type('Button'));
-  let text = await button.getText();
+  let button: Component | null = await driver.findComponent(ON.type('Button'));
+  if (button) {
+    let text = await button.getText();
+  }
 }
 ```
 
@@ -1587,8 +1603,10 @@ import { Component, Driver, ON } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let button: Component = await driver.findComponent(ON.type('Button'));
-  let type = await button.getType();
+  let button: Component | null = await driver.findComponent(ON.type('Button'));
+  if (button) {
+    let type = await button.getType();
+  }
 }
 ```
 
@@ -1625,8 +1643,10 @@ import { Component, Driver, ON } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let button: Component = await driver.findComponent(ON.type('Button'));
-  let rect = await button.getBounds();
+  let button: Component | null = await driver.findComponent(ON.type('Button'));
+  if (button) {
+    let rect = await button.getBounds();
+  }
 }
 ```
 
@@ -1663,8 +1683,10 @@ import { Component, Driver, ON } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let button: Component = await driver.findComponent(ON.type('Button'));
-  let point = await button.getBoundsCenter();
+  let button: Component | null = await driver.findComponent(ON.type('Button'));
+  if (button) {
+    let point = await button.getBoundsCenter();
+  }
 }
 ```
 
@@ -1701,11 +1723,11 @@ import { Component, Driver, ON } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let button: Component = await driver.findComponent(ON.type('Button'));
-  if (await button.isClickable()) {
-    console.info('This button can be clicked');
+  let button: Component | null = await driver.findComponent(ON.type('Button'));
+  if (button && await button.isClickable()) {
+    console.info('This button can be Clicked');
   } else {
-    console.info('This button cannot be clicked');
+    console.info('This button cannot be Clicked');
   }
 }
 ```
@@ -1743,11 +1765,11 @@ import { Component, Driver, ON } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let button: Component = await driver.findComponent(ON.type('Button'));
-  if (await button.isLongClickable()) {
-    console.info('This button supports long click');
+  let button: Component | null = await driver.findComponent(ON.type('Button'));
+  if (button && await button.isLongClickable()) {
+    console.info('This button can longClick');
   } else {
-    console.info('This button can not support long click');
+    console.info('This button cannot longClick');
   }
 }
 ```
@@ -1785,8 +1807,8 @@ import { Component, Driver, ON } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let checkBox: Component = await driver.findComponent(ON.type('Checkbox'));
-  if (await checkBox.isChecked()) {
+  let checkBox: Component | null = await driver.findComponent(ON.type('Checkbox'));
+  if (checkBox && await checkBox.isChecked()) {
     console.info('This checkBox is checked');
   } else {
     console.info('This checkBox is not checked');
@@ -1827,8 +1849,8 @@ import { Component, Driver, ON } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let checkBox: Component = await driver.findComponent(ON.type('Checkbox'));
-  if (await checkBox.isCheckable()) {
+  let checkBox: Component | null = await driver.findComponent(ON.type('Checkbox'));
+  if (checkBox && await checkBox.isCheckable()) {
     console.info('This checkBox is checkable');
   } else {
     console.info('This checkBox is not checkable');
@@ -1869,8 +1891,8 @@ import { Component, Driver, ON } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let scrollBar: Component = await driver.findComponent(ON.scrollable(true));
-  if (await scrollBar.isScrollable()) {
+  let scrollBar: Component | null = await driver.findComponent(ON.scrollable(true));
+  if (scrollBar && await scrollBar.isScrollable()) {
     console.info('This scrollBar can be operated');
   } else {
     console.info('This scrollBar cannot be operated');
@@ -1912,8 +1934,8 @@ import { Component, Driver, ON } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let button: Component = await driver.findComponent(ON.type('Button'));
-  if (await button.isEnabled()) {
+  let button: Component | null = await driver.findComponent(ON.type('Button'));
+  if (button && await button.isEnabled()) {
     console.info('This button can be operated');
   } else {
     console.info('This button cannot be operated');
@@ -1954,8 +1976,8 @@ import { Component, Driver, ON } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let button: Component = await driver.findComponent(ON.type('Button'));
-  if (await button.isFocused()) {
+  let button: Component | null = await driver.findComponent(ON.type('Button'));
+  if (button && await button.isFocused()) {
     console.info('This button is focused');
   } else {
     console.info('This button is not focused');
@@ -1996,8 +2018,8 @@ import { Component, Driver, ON } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let button: Component = await driver.findComponent(ON.type('Button'));
-  if (await button.isSelected()) {
+  let button: Component | null = await driver.findComponent(ON.type('Button'));
+  if (button && await button.isSelected()) {
     console.info('This button is selected');
   } else {
     console.info('This button is not selected');
@@ -2047,9 +2069,11 @@ async function demo() {
   // 创建Driver对象。
   let driver: Driver = Driver.create();
   // 查找text为'hello world'的控件。
-  let text: Component = await driver.findComponent(ON.text('hello world'));
-  // 清空原有文本并输入'123'。
-  await text.inputText('123');
+  let text: Component | null = await driver.findComponent(ON.text('hello world'));
+  if (text) {
+    // 清空原有文本并输入'123'。
+    await text.inputText('123');
+  }
 }
 ```
 
@@ -2068,7 +2092,7 @@ inputText(text: string, mode: InputTextMode): Promise\<void>
 | 参数名 | 类型   | 必填 | 说明                                     |
 | ------ | ------ | ---- | ---------------------------------------- |
 | text   | string | 是   | 输入的文本信息，当前支持英文、中文和特殊字符。 |
-| mode | [InputTextMode](#inputtextmode20)  | 是   | 输入文本的方式，取值请参考[InputTextMode](#inputtextmode20)。<br> **说明：** [InputTextMode](#inputtextmode20).addition取值为true时，在控件已有文本末尾后追加指定文本。取值为false时，指定文本将覆盖控件已有文本。<br/> 当输入文本中包含中文、特殊字符或文本长度超过200字符时，无论[InputTextMode](#inputtextmode20).paste取值为何，均以复制粘贴方式输入。 |
+| mode | [InputTextMode](#inputtextmode20)  | 是   | 输入文本的方式，取值请参考[InputTextMode](#inputtextmode20)。<br/> **说明：** [InputTextMode](#inputtextmode20).addition取值为true时，在控件已有文本末尾后追加指定文本。取值为false时，指定文本将覆盖控件已有文本。<br/> 当输入文本中包含中文、特殊字符或文本长度超过200字符时，无论[InputTextMode](#inputtextmode20).paste取值为何，均以复制粘贴方式输入。 |
 
 **返回值：**
 
@@ -2094,8 +2118,10 @@ import { Component, Driver, ON } from '@kit.TestKit';
 
 async function mode_demo() {
   let driver: Driver = Driver.create();
-  let text: Component = await driver.findComponent(ON.text('hello world'));
-  await text.inputText('123', { paste: true, addition: false });
+  let text: Component | null = await driver.findComponent(ON.text('hello world'));
+  if (text) {
+    await text.inputText('123', { paste: true, addition: false });
+  }
 }
 ```
 
@@ -2132,8 +2158,10 @@ import { Component, Driver, ON } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let text: Component = await driver.findComponent(ON.text('hello world'));
-  await text.clearText();
+  let text: Component | null = await driver.findComponent(ON.text('hello world'));
+  if (text) {
+    await text.clearText();
+  }
 }
 ```
 
@@ -2179,9 +2207,14 @@ async function demo() {
   // 创建Driver对象。
   let driver: Driver = Driver.create();
   // 获取可滑动的Scroll控件。
-  let scrollBar: Component = await driver.findComponent(ON.type('Scroll'));
-  // 在Scroll控件上滑动查找text为'next page'的控件。
-  let button = await scrollBar.scrollSearch(ON.text('next page'));
+  let scrollBar: Component | null = await driver.findComponent(ON.type('Scroll'));
+  if (scrollBar) {
+    // 在Scroll控件上滑动查找text为'next page'的控件。
+    let button = await scrollBar.scrollSearch(ON.text('next page'));
+    if (button) {
+      await button.click();
+    }
+  }
 }
 ```
 
@@ -2227,8 +2260,14 @@ import { Component, Driver, ON } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let scrollBar: Component = await driver.findComponent(ON.type('Scroll'));
-  let button = await scrollBar.scrollSearch(ON.text('next page'));
+  let scrollBar: Component | null = await driver.findComponent(ON.type('Scroll'));
+  if (scrollBar) {
+    // 在Scroll控件上滑动查找text为'next page'的控件。
+    let button = await scrollBar.scrollSearch(ON.text('next page'));
+    if (button) {
+      await button.click();
+    }
+  }
 }
 ```
 
@@ -2272,8 +2311,10 @@ import { Component, Driver, ON } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let scrollBar: Component = await driver.findComponent(ON.type('Scroll'));
-  await scrollBar.scrollToTop();
+  let scrollBar: Component | null = await driver.findComponent(ON.type('Scroll'));
+  if (scrollBar) {
+    await scrollBar.scrollToTop();
+  }
 }
 ```
 
@@ -2317,8 +2358,10 @@ import { Component, Driver, ON } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let scrollBar: Component = await driver.findComponent(ON.type('Scroll'));
-  await scrollBar.scrollToBottom();
+  let scrollBar: Component | null = await driver.findComponent(ON.type('Scroll'));
+  if (scrollBar) {
+    await scrollBar.scrollToBottom();
+  }
 }
 ```
 
@@ -2366,11 +2409,13 @@ async function demo() {
   // 创建Driver对象。
   let driver: Driver = Driver.create();
   // 查找Button类型的目标控件。
-  let button: Component = await driver.findComponent(ON.type('Button'));
+  let button: Component | null = await driver.findComponent(ON.type('Button'));
   // 查找text为'hello world'的控件作为拖拽目标。
-  let text: Component = await driver.findComponent(ON.text('hello world'));
+  let text: Component | null = await driver.findComponent(ON.text('hello world'));
+  if (button && text) {
   // 将Button控件拖拽至text控件处。
-  await button.dragTo(text);
+    await button.dragTo(text);
+  }
 }
 ```
 
@@ -2414,8 +2459,10 @@ import { Component, Driver, ON } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let image: Component = await driver.findComponent(ON.type('Image'));
-  await image.pinchOut(1.5);
+  let image: Component | null = await driver.findComponent(ON.type('Image'));
+  if (image) {
+    await image.pinchOut(1.5);
+  }
 }
 ```
 
@@ -2459,8 +2506,10 @@ import { Component, Driver, ON } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let image: Component = await driver.findComponent(ON.type('Image'));
-  await image.pinchIn(0.5);
+  let image: Component | null = await driver.findComponent(ON.type('Image'));
+  if (image) {
+    await image.pinchIn(0.5);
+  }
 }
 ```
 
@@ -2497,8 +2546,10 @@ import { Component, Driver, ON } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let button: Component = await driver.findComponent(ON.type('Button'));
-  let description = await button.getDescription();
+  let button: Component | null = await driver.findComponent(ON.type('Button'));
+  if (button) {
+    let description = await button.getDescription();
+  }
 }
 ```
 ### getHint<sup>18+</sup>
@@ -2534,8 +2585,10 @@ import { Component, Driver, ON } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let button: Component = await driver.findComponent(ON.type('TextInput'));
-  let hints = await button.getHint();
+  let button: Component | null = await driver.findComponent(ON.type('TextInput'));
+  if (button) {
+    let hints = await button.getHint();
+  }
 }
 ```
 ### getDisplayId<sup>20+</sup>
@@ -2571,8 +2624,10 @@ import { Component, Driver, ON } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let button: Component = await driver.findComponent(ON.type('TextInput'));
-  let displayId = await button.getDisplayId();
+  let button: Component | null = await driver.findComponent(ON.type('TextInput'));
+  if (button) {
+    let displayId = await button.getDisplayId();
+  }
 }
 ```
 
@@ -2609,8 +2664,10 @@ import { Component, Driver, ON } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let button: Component = await driver.findComponent(ON.type('Button'));
-  let text = await button.getOriginalText();
+  let button: Component | null = await driver.findComponent(ON.type('Button'));
+  if (button) {
+    let text = await button.getOriginalText();
+  }
 }
 ```
 
@@ -2782,7 +2839,7 @@ async function demo() {
   // 创建Driver对象。
   let driver: Driver = Driver.create();
   // 查找text为'next page'的控件。
-  let button: Component = await driver.findComponent(ON.text('next page'));
+  let button: Component | null = await driver.findComponent(ON.text('next page'));
 }
 ```
 
@@ -2827,7 +2884,7 @@ async function demo() {
   // 创建Driver对象。
   let driver: Driver = Driver.create();
   // 查找所有text为'next page'的控件。
-  let buttonList: Array<Component> = await driver.findComponents(ON.text('next page'));
+  let buttonList: Array<Component> | null = await driver.findComponents(ON.text('next page'));
 }
 ```
 
@@ -2870,7 +2927,7 @@ import { Driver, UiWindow } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let window: UiWindow = await driver.findWindow({ active: true });
+  let window: UiWindow | null = await driver.findWindow({ active: true });
 }
 ```
 
@@ -2914,7 +2971,7 @@ import { Component, Driver, ON } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let button: Component = await driver.waitForComponent(ON.text('next page'), 500);
+  let button: Component | null = await driver.waitForComponent(ON.text('next page'), 500);
 }
 ```
 
@@ -3016,7 +3073,7 @@ pressBack(displayId: number): Promise\<void>
 
 | 参数名  | 类型   | 必填 | 说明          |
 | ------- | ------ | ---- | ------------- |
-| displayId | number | 是   | 指定的屏幕ID，取值范围：大于等于0的整数。<br> **说明：** 传入displayId不存在时，将抛出17000007异常。  |
+| displayId | number | 是   | 指定的屏幕ID，取值范围：大于等于0的整数。<br/> **说明：** 传入displayId不存在时，将抛出17000007异常。  |
 
 **返回值：**
 
@@ -3104,7 +3161,7 @@ triggerKey(keyCode: number, displayId: number): Promise\<void>
 | 参数名  | 类型   | 必填 | 说明          |
 | ------- | ------ | ---- | ------------- |
 | keyCode | number | 是   | 指定的键码值，取值范围：[KeyCode键码值](../apis-input-kit/js-apis-keycode.md#keycode)。 |
-| displayId | number | 是   | 指定的屏幕ID，取值范围：大于等于0的整数。<br> **说明：** 传入displayId不存在时，将抛出401错误码。 |
+| displayId | number | 是   | 指定的屏幕ID，取值范围：大于等于0的整数。<br/> **说明：** 传入displayId不存在时，将抛出401错误码。 |
 
 **返回值：**
 
@@ -3655,7 +3712,7 @@ swipeBetween(from: Point, to: Point, speed?: number): Promise\<void>
 | 参数名 | 类型   | 必填 | 说明                                                   |
 | ------ | ------ | ---- |------------------------------------------------------|
 | from | [Point](#point9) | 是   | 以[Point](#point9)对象的形式传入起始点的坐标信息和所属屏幕ID。                       |
-| to  | [Point](#point9) | 是   | 以[Point](#point9)对象的形式传入终止点的坐标信息和所属屏幕ID。<br> **说明：** 应与起始点属于同一个屏幕，否则将抛出17000007异常。                       |
+| to  | [Point](#point9) | 是   | 以[Point](#point9)对象的形式传入终止点的坐标信息和所属屏幕ID。<br/> **说明：** 应与起始点属于同一个屏幕，否则将抛出17000007异常。                       |
 | speed  | number | 否   | 滑动速率，取值范围为200-40000的整数，默认值为600，单位：px/s。为不在范围内的非负数或为null/undefined时设为默认值600。为负数时抛出17000007错误码。 |
 
 **返回值：**
@@ -3693,7 +3750,7 @@ swipeBetweenWithOptions(from: Point, to: Point, options?: TouchOptions): Promise
 
 **起始版本：** 26.0.0
 
-**原子化服务API**：从API版本26.0.0开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Test.UiTest
 
@@ -3702,7 +3759,7 @@ swipeBetweenWithOptions(from: Point, to: Point, options?: TouchOptions): Promise
 | 参数名 | 类型   | 必填 | 说明                                                   |
 | ------ | ------ | ---- |------------------------------------------------------|
 | from | [Point](#point9) | 是   | 以[Point](#point9)对象的形式传入起始点的坐标信息和所属屏幕ID。                       |
-| to  | [Point](#point9) | 是   | 以[Point](#point9)对象的形式传入终止点的坐标信息和所属屏幕ID。<br> **说明：** 应与起始点属于同一个屏幕，否则将抛出17000007异常。                       |
+| to  | [Point](#point9) | 是   | 以[Point](#point9)对象的形式传入终止点的坐标信息和所属屏幕ID。<br/> **说明：** 应与起始点属于同一个屏幕，否则将抛出17000007异常。                       |
 | options  | [TouchOptions](#touchoptions) | 否   | 触摸操作选项。仅支持设置[TouchOptions](#touchoptions)中的speed和pressure属性，设置其他属性将抛出17000007参数校验失败的错误。默认值继承[TouchOptions](#touchoptions)各属性默认值。 |
 
 **返回值：**
@@ -3757,7 +3814,7 @@ drag(startx: number, starty: number, endx: number, endy: number, speed?: number)
 | starty | number | 是   | 起始点的纵坐标信息，取值范围：大于等于0的整数，单位：px。    |
 | endx   | number | 是   | 目的点的横坐标信息，取值范围：大于等于0的整数，单位：px。    |
 | endy   | number | 是   | 目的点的纵坐标信息，取值范围：大于等于0的整数，单位：px。    |
-| speed  | number | 否   | 滑动速率，取值范围为200-40000的整数，默认值为600，单位：px/s。为不在范围内的非负数或为null/undefined时设为默认值600。 |
+| speed  | number | 否   | 滑动速率，取值范围为200-40000的整数，默认值为600，单位：px/s。为不在范围内的非负数或为null/undefined时设为默认值600。为负数时抛出401错误码。 |
 
 **返回值：**
 
@@ -3803,7 +3860,7 @@ dragBetween(from: Point, to: Point, speed?: number, duration?: number): Promise\
 | 参数名 | 类型   | 必填 | 说明                                                     |
 | ------ | ------ | ---- |--------------------------------------------------------|
 | from | [Point](#point9) | 是   | 以[Point](#point9)对象的形式传入起始点的坐标信息和所属屏幕ID。                       |
-| to  | [Point](#point9) | 是   | 以[Point](#point9)对象的形式传入终止点的坐标信息和所属屏幕ID。<br> **说明：** 应与起始点属于同一个屏幕，否则将抛出17000007异常。                       |
+| to  | [Point](#point9) | 是   | 以[Point](#point9)对象的形式传入终止点的坐标信息和所属屏幕ID。<br/> **说明：** 应与起始点属于同一个屏幕，否则将抛出17000007异常。                       |
 | speed  | number | 否   | 滑动速率，取值范围为200-40000的整数，默认值为600，单位：px/s。为不在范围内的非负数或为null/undefined时设为默认值600。为负数时抛出17000007错误码。|
 | duration  | number | 否   | 拖拽前长按持续的时间，取值范围为大于等于1500的整数，默认值为1500，单位：ms。取值小于1500时抛出17000007错误码，为null或undefined时使用默认值。 |
 
@@ -3853,7 +3910,7 @@ dragBetweenWithOptions(from: Point, to: Point, options?: TouchOptions): Promise\
 | 参数名 | 类型   | 必填 | 说明                                                     |
 | ------ | ------ | ---- |--------------------------------------------------------|
 | from | [Point](#point9) | 是   | 以[Point](#point9)对象的形式传入起始点的坐标信息和所属屏幕ID。                       |
-| to  | [Point](#point9) | 是   | 以[Point](#point9)对象的形式传入终止点的坐标信息和所属屏幕ID。<br> **说明：** 应与起始点属于同一个屏幕，否则将抛出17000007异常。                       |
+| to  | [Point](#point9) | 是   | 以[Point](#point9)对象的形式传入终止点的坐标信息和所属屏幕ID。<br/> **说明：** 应与起始点属于同一个屏幕，否则将抛出17000007异常。                       |
 | options  | [TouchOptions](#touchoptions) | 否   | 触摸操作选项。仅支持设置[TouchOptions](#touchoptions)中的pressure、speed和duration属性，设置其他属性将抛出17000007参数校验失败的错误。默认值继承[TouchOptions](#touchoptions)各属性默认值。 |
 
 **返回值：**
@@ -3947,7 +4004,7 @@ screenCap(savePath: string, displayId: number): Promise\<boolean>
 | 参数名   | 类型   | 必填 | 说明                                       |
 | -------- | ------ | ---- | ------------------------------------------ |
 | savePath | string | 是   | 文件保存路径。路径需为当前应用的[沙箱路径](../../file-management/app-sandbox-directory.md)。 |
-| displayId     | number | 是  | 指定设备屏幕ID，取值范围：大于等于0的整数。 <br> **说明：** 传入displayId不存在时，将抛出401错误码。                |
+| displayId     | number | 是  | 指定设备屏幕ID，取值范围：大于等于0的整数。 <br/> **说明：** 传入displayId不存在时，将抛出401错误码。                |
 
 **返回值：**
 
@@ -3993,7 +4050,7 @@ dumpLayout(savePath: string, displayId?: number): Promise\<boolean>
 | 参数名   | 类型   | 必填 | 说明                                       |
 | -------- | ------ | ---- | ------------------------------------------ |
 | savePath | string | 是   | JSON文件保存路径。路径需为当前应用的[沙箱路径](../../file-management/app-sandbox-directory.md)。 |
-| displayId     | number | 否  | 指定设备屏幕ID，取值范围：大于等于0的整数。默认值为设备默认屏幕ID。<br> **说明：** 传入displayId不存在时，将抛出17000007异常。 |
+| displayId     | number | 否  | 指定设备屏幕ID，取值范围：大于等于0的整数。默认值为设备默认屏幕ID。<br/> **说明：** 传入displayId不存在时，将抛出17000007异常。 |
 
 **返回值：**
 
@@ -4122,7 +4179,7 @@ getDisplayRotation(displayId: number): Promise\<DisplayRotation>
 
 | 参数名   | 类型   | 必填 | 说明                                       |
 | -------- | ------ | ---- | ------------------------------------------ |
-| displayId     | number | 是  | 指定设备屏幕ID，取值范围：大于等于0的整数。 <br> **说明：** 传入displayId不存在时，将抛出17000007异常。                  |
+| displayId     | number | 是  | 指定设备屏幕ID，取值范围：大于等于0的整数。 <br/> **说明：** 传入displayId不存在时，将抛出17000007异常。                  |
 
 **返回值：**
 
@@ -4250,7 +4307,7 @@ getDisplaySize(displayId: number): Promise\<Point>
 
 | 参数名   | 类型   | 必填 | 说明                                       |
 | -------- | ------ | ---- | ------------------------------------------ |
-| displayId     | number | 是  | 指定设备屏幕ID，取值范围：大于等于0的整数。 <br> **说明：** 传入displayId不存在时，将抛出17000007异常。               |
+| displayId     | number | 是  | 指定设备屏幕ID，取值范围：大于等于0的整数。 <br/> **说明：** 传入displayId不存在时，将抛出17000007异常。               |
 
 **返回值：**
 
@@ -4333,7 +4390,7 @@ getDisplayDensity(displayId: number): Promise\<Point>
 
 | 参数名   | 类型   | 必填 | 说明                                       |
 | -------- | ------ | ---- | ------------------------------------------ |
-| displayId | number | 是  | 指定设备屏幕ID，取值范围：大于等于0的整数。 <br> **说明：** 传入displayId不存在时，将抛出17000007异常。                  |
+| displayId | number | 是  | 指定设备屏幕ID，取值范围：大于等于0的整数。 <br/> **说明：** 传入displayId不存在时，将抛出17000007异常。                  |
 
 **返回值：**
 
@@ -4452,7 +4509,7 @@ pressHome(displayId: number): Promise\<void>
 
 | 参数名   | 类型   | 必填 | 说明                                       |
 | -------- | ------ | ---- | ------------------------------------------ |
-| displayId     | number | 是  | 指定设备屏幕ID，取值范围：大于等于0的整数。 <br> **说明：** 传入displayId不存在时，将抛出17000007异常。                  |
+| displayId     | number | 是  | 指定设备屏幕ID，取值范围：大于等于0的整数。 <br/> **说明：** 传入displayId不存在时，将抛出17000007异常。                  |
 
 **返回值：**
 
@@ -4691,7 +4748,7 @@ fling(direction: UiDirection, speed: number, displayId: number): Promise\<void>
 | --------- | ----------------------------- | ---- |--------------------------------------------------------|
 | direction | [UiDirection](#uidirection10) | 是   | 进行抛滑的方向。                                               |
 | speed     | number                        | 是   | 滑动速率，取值范围为200-40000的整数，默认值为600，单位：px/s。为不在范围内的非负数或为null/undefined时设为默认值600。为负数时抛出401错误码。 |
-| displayId     | number | 是  | 指定设备屏幕ID，取值范围：大于等于0的整数。 <br> **说明：** 传入displayId不存在时，将抛出401错误码。                |
+| displayId     | number | 是  | 指定设备屏幕ID，取值范围：大于等于0的整数。 <br/> **说明：** 传入displayId不存在时，将抛出401错误码。                |
 
 **返回值：**
 
@@ -5179,7 +5236,7 @@ async function demo() {
 
 mouseDrag(from: Point, to: Point, speed?: number): Promise\<void>
 
-鼠标按住鼠标左键从起始坐标点拖拽至终点坐标点。使用Promise异步回调。对于API版本26.0.0及之前的版本，该接口不支持鼠标跨屏拖拽操作，起始点与终点需属于同一屏幕，否则将抛出401错误码；从API版本26.0.0开始，该接口支持鼠标跨屏拖拽操作。
+按住鼠标左键从起始坐标点拖拽至终点坐标点。使用Promise异步回调。对于API版本26.0.0及之前的版本，该接口不支持鼠标跨屏拖拽操作，起始点与终点需属于同一屏幕，否则将抛出401错误码；从API版本26.0.0开始，该接口支持鼠标跨屏拖拽操作。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -5226,7 +5283,7 @@ async function demo() {
 
 mouseDrag(from: Point, to: Point, speed?: number, duration?: number): Promise\<void>
 
-鼠标按住鼠标左键从起始坐标点拖拽至终点坐标点，支持指定拖拽速度和拖拽前长按时间。使用Promise异步回调。对于API版本26.0.0及之前的版本，该接口不支持鼠标跨屏拖拽操作，起始点与终点需属于同一屏幕，否则将抛出401错误码；从API版本26.0.0开始，该接口支持鼠标跨屏拖拽操作。
+按住鼠标左键从起始坐标点拖拽至终点坐标点，支持指定拖拽速度和拖拽前长按时间。使用Promise异步回调。对于API版本26.0.0及之前的版本，该接口不支持鼠标跨屏拖拽操作，起始点与终点需属于同一屏幕，否则将抛出401错误码；从API版本26.0.0开始，该接口支持鼠标跨屏拖拽操作。
 
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
@@ -5371,11 +5428,13 @@ async function demo() {
   // 创建Driver对象。
   let driver: Driver = Driver.create();
   // 查找TextInput类型的目标控件。
-  let text: Component = await driver.findComponent(ON.type('TextInput'));
-  // 获取控件中心点坐标。
-  let point = await text.getBoundsCenter();
-  // 在坐标点处输入文本'123'。
-  await driver.inputText(point, '123');
+  let text: Component | null = await driver.findComponent(ON.type('TextInput'));
+  if (text) {
+    // 获取控件中心点坐标。
+    let point = await text.getBoundsCenter();
+    // 在坐标点处输入文本'123'。
+    await driver.inputText(point, '123');
+  }
 }
 ```
 
@@ -5395,7 +5454,7 @@ inputText(p: Point, text: string, mode: InputTextMode): Promise\<void>
 | ------ | ---------------- | ---- | ------------------ |
 | p      | [Point](#point9) | 是   | 输入文本的坐标点。 |
 | text   | string           | 是   |输入的文本信息，当前支持英文、中文和特殊字符。 |
-| mode | [InputTextMode](#inputtextmode20) | 是   | 输入文本的方式，取值请参考[InputTextMode](#inputtextmode20)。 <br> **说明：** <br> [InputTextMode](#inputtextmode20).addition取值为true时，将光标移动至文本末尾后输入指定文本。取值为false时，将在坐标点位置输入指定文本。<br/> 当输入文本中包含中文、特殊字符或文本长度超过200字符时，无论[InputTextMode](#inputtextmode20).paste取值为何，均以复制粘贴方式输入。 |
+| mode | [InputTextMode](#inputtextmode20) | 是   | 输入文本的方式，取值请参考[InputTextMode](#inputtextmode20)。 <br/> **说明：** <br/> [InputTextMode](#inputtextmode20).addition取值为true时，将光标移动至文本末尾后输入指定文本。取值为false时，将在坐标点位置输入指定文本。<br/> 当输入文本中包含中文、特殊字符或文本长度超过200字符时，无论[InputTextMode](#inputtextmode20).paste取值为何，均以复制粘贴方式输入。 |
 
 **返回值：**
 
@@ -5421,17 +5480,20 @@ import { Component, Driver, ON } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let text: Component = await driver.findComponent(ON.type('TextInput'));
-  let point = await text.getBoundsCenter();
-  await driver.inputText(point, '123', { paste: true, addition: false });
+  let text: Component | null = await driver.findComponent(ON.type('TextInput'));
+  if (text) {
+    let point = await text.getBoundsCenter();
+    await driver.inputText(point, '123', { paste: true, addition: false });
+  }
 }
 
-async function demoChinese() {
+async function demo_Chinese() {
   let driver: Driver = Driver.create();
-  let text: Component = await driver.findComponent(ON.type('TextInput'));
-  let point = await text.getBoundsCenter();
-  await driver.inputText(point, '中文&', { paste: false, addition: true });
-  // 以复制粘贴方式输入中文、特殊符号，指定文本追加到指定坐标所在文本段的末尾。
+  let text: Component | null = await driver.findComponent(ON.type('TextInput'));
+  if (text) {
+    let point = await text.getBoundsCenter();
+    await driver.inputText(point, '中文&', { paste: false, addition: true });
+  }
 }
 ```
 
@@ -5723,8 +5785,8 @@ injectPenPointerAction(pointers: PointerMatrix, speed?: number, pressure?: numbe
 
 | 参数名 | 类型                                            | 必填 | 说明                                                                |
 | ------ |-----------------------------------------------|----|-------------------------------------------------------------------|
-| pointers | [PointerMatrix](#pointermatrix9) | 是  |滑动轨迹，包括操作手指个数和滑动坐标序列。<br>**说明：** 当前仅支持单指操作，[PointerMatrix](#pointermatrix9)中的操作手指个数fingers必须设置为1。 |
-| speed      | number| 否  | 滑动速率，取值范围为200-40000的整数，默认值为600，单位：px/s。为不在范围内的非负数或为null/undefined时设为默认值600。为负数时抛出401错误码。            |
+| pointers | [PointerMatrix](#pointermatrix9) | 是  |滑动轨迹，包括操作手指个数和滑动坐标序列。<br/>**说明：** 当前仅支持单指操作，[PointerMatrix](#pointermatrix9)中的操作手指个数fingers必须设置为1。 |
+| speed      | number | 否  | 滑动速率，取值范围为200-40000的整数，默认值为600，单位：px/s。为不在范围内的非负数或为null/undefined时设为默认值600。为负数时抛出401错误码。            |
 | pressure      | number | 否  | 手写笔多点连续注入的压力，默认为1.0，取值范围为[0.0, 1.0]，包含0.0和1.0。取值为null或undefined时按照默认值处理，其他超出取值范围情况时抛出401错误码。 |
 
 
@@ -5781,7 +5843,7 @@ triggerPenKey(key: PenKey, mode: PenMode, operation: PenKeyOperation, options?: 
 | key | [PenKey](#penkey) | 是   | 要触发的手写笔按键类型，用于指定执行操作的手写笔按键，如书写键、智慧键或空鼠键。      |
 | mode | [PenMode](#penmode) | 是   | 手写笔的工作模式，用于指定手写笔当前所处的操作模式，如手写模式或空鼠模式。         |
 | operation | [PenKeyOperation](#penkeyoperation) | 是   | 对手写笔按键执行的操作类型，用于指定按键的操作方式，如单击或双击。                |
-| options | [PenKeyOperationOptions](#penkeyoperationoptions) | 否   | 操作选项，包括可选的坐标点。默认值继承[PenKeyOperationOptions](#penkeyoperationoptions)各属性默认值。<br> **说明：** 当参数mode取值为[AIR_MOUSE](#penmode)且key取值为[AIR_MOUSE](#penkey)时，必须在options中设置point属性，否则将抛出17000007错误码。 |
+| options | [PenKeyOperationOptions](#penkeyoperationoptions) | 否   | 操作选项，包括可选的坐标点。默认值继承[PenKeyOperationOptions](#penkeyoperationoptions)各属性默认值。<br/> **说明：** 当参数mode取值为[AIR_MOUSE](#penmode)且key取值为[AIR_MOUSE](#penkey)时，必须在options中设置point属性，否则将抛出17000007错误码。 |
 
 **支持的参数组合：**
 
@@ -5839,7 +5901,7 @@ crownRotate(d: number, speed?: number): Promise\<void>
 | 参数名 | 类型   | 必填 | 说明                                                         |
 | ------ | ------ | ---- | ------------------------------------------------------------ |
 | d      | number | 是   | 手表表冠旋转的格数，正值表示顺时针旋转，负值表示逆时针旋转，取值需为整数。为非整数时抛出401错误码。 |
-| speed  | number | 否   | 手表表冠旋转的速度，取值范围：1-500的整数，单位：格/秒。为不在范围内的非负数或为null/undefined时设为默认值20。为负数时抛出17000007错误码。<br> **说明：** 参数取值超出合法范围时，设为默认值20。 |
+| speed  | number | 否   | 手表表冠旋转的速度，取值范围：1-500的整数，单位：格/秒。为不在范围内的非负数或为null/undefined时设为默认值20。为负数时抛出17000007错误码。<br/> **说明：** 参数取值超出合法范围时，设为默认值20。 |
 
 **返回值：**
 
@@ -5854,7 +5916,7 @@ crownRotate(d: number, speed?: number): Promise\<void>
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
 | 17000002 | The API does not support concurrent calls.             |
-| 17000007 |  Parameter verification failed. |
+| 17000007 | Parameter verification failed. |
 | 801 | Capability not supported. Failed to call the API due to limited device capabilities. |
 
 **示例：**
@@ -5945,7 +6007,7 @@ injectKnucklePointerAction(pointers: PointerMatrix, speed?: number): Promise\<vo
 
 | 参数名 | 类型                                         | 必填 | 说明                                                             |
 | ------ |-----------------------------------------------|----|-------------------------------------------------------------------|
-| pointers  | [PointerMatrix](#pointermatrix9) | 是   | 滑动轨迹，包括操作手指个数和滑动坐标序列。<br>**说明：** 当前仅支持单指操作，[PointerMatrix](#pointermatrix9)中的操作手指个数fingers必须设置为1。|
+| pointers  | [PointerMatrix](#pointermatrix9) | 是   | 滑动轨迹，包括操作手指个数和滑动坐标序列。<br/>**说明：** 当前仅支持单指操作，[PointerMatrix](#pointermatrix9)中的操作手指个数fingers必须设置为1。|
 | speed    | number                           | 否   | 滑动速率，取值范围为200-40000的整数，默认值为600，单位：px/s。为不在范围内的非负数或为null/undefined时设为默认值600。为负数时抛出17000007错误码。 |
 
 **返回值：**
@@ -6045,7 +6107,7 @@ isComponentPresentWhenDrag(on: On, from: Point, to: Point, speed?: number, durat
 | ------ |-----------------------------------------------|----|-------------------------------------------------------------------|
 | on     | [On](#on9) | 是   | 目标控件的属性要求。 |
 | from | [Point](#point9) | 是   | 以[Point](#point9)对象的形式传入起始点的坐标信息和所属屏幕ID。                       |
-| to  | [Point](#point9) | 是   | 以[Point](#point9)对象的形式传入终止点的坐标信息和所属屏幕ID。<br> **说明：** 应与起始点属于同一个屏幕，否则将抛出17000007异常。                       |
+| to  | [Point](#point9) | 是   | 以[Point](#point9)对象的形式传入终止点的坐标信息和所属屏幕ID。<br/> **说明：** 应与起始点属于同一个屏幕，否则将抛出17000007异常。                       |
 | speed  | number | 否   | 滑动速率，取值范围为200-40000的整数，默认值为600，单位：px/s。为不在范围内的非负数或为null/undefined时设为默认值600。为负数时抛出17000007错误码。|
 | duration  | number | 否   | 拖拽前长按持续的时间，取值范围为大于等于1500的整数，默认值为1500，单位：ms。 |
 
@@ -6092,7 +6154,7 @@ isComponentPresentWhenSwipe(on: On, from: Point, to: Point, speed?: number): Pro
 | ------ |-----------------------------------------------|----|-------------------------------------------------------------------|
 | on     | [On](#on9) | 是   | 目标控件的属性要求。 |
 | from | [Point](#point9) | 是   | 以[Point](#point9)对象的形式传入起始点的坐标信息和所属屏幕ID。                       |
-| to  | [Point](#point9) | 是   | 以[Point](#point9)对象的形式传入终止点的坐标信息和所属屏幕ID。<br> **说明：** 应与起始点属于同一个屏幕，否则将抛出17000007异常。                       |
+| to  | [Point](#point9) | 是   | 以[Point](#point9)对象的形式传入终止点的坐标信息和所属屏幕ID。<br/> **说明：** 应与起始点属于同一个屏幕，否则将抛出17000007异常。                       |
 | speed  | number | 否   | 滑动速率，取值范围为200-40000的整数，默认值为600，单位：px/s。为不在范围内的非负数或为null/undefined时设为默认值600。为负数时抛出17000007错误码。|
 
 **返回值：**
@@ -6256,9 +6318,11 @@ async function demo() {
   // 创建Driver对象。
   let driver: Driver = Driver.create();
   // 查找当前活跃窗口。
-  let window: UiWindow = await driver.findWindow({ active: true });
-  // 获取窗口归属应用的包名。
-  let name: string = await window.getBundleName();
+  let window: UiWindow | null = await driver.findWindow({ active: true });
+  if (window) {
+    // 获取窗口归属应用的包名。
+    let name: string = await window.getBundleName();
+  }
 }
 ```
 
@@ -6297,9 +6361,11 @@ async function demo() {
   // 创建Driver对象。
   let driver: Driver = Driver.create();
   // 查找当前活跃窗口。
-  let window: UiWindow = await driver.findWindow({ active: true });
-  // 获取窗口的边框信息。
-  let rect = await window.getBounds();
+  let window: UiWindow | null = await driver.findWindow({ active: true });
+  if (window) {
+    // 获取窗口的边框信息。
+    let rect = await window.getBounds();
+  }
 }
 ```
 
@@ -6336,8 +6402,10 @@ import { Driver, UiWindow } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let window: UiWindow = await driver.findWindow({ active: true });
-  let title = await window.getTitle();
+  let window: UiWindow | null = await driver.findWindow({ active: true });
+  if (window) {
+    let title = await window.getTitle();
+  }
 }
 ```
 
@@ -6374,8 +6442,10 @@ import { Driver, UiWindow } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let window: UiWindow = await driver.findWindow({ active: true });
-  let mode = await window.getWindowMode();
+  let window: UiWindow | null = await driver.findWindow({ active: true });
+  if (window) {
+    let mode = await window.getWindowMode();
+  }
 }
 ```
 
@@ -6412,8 +6482,10 @@ import { Driver, UiWindow } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let window: UiWindow = await driver.findWindow({ active: true });
-  let focused = await window.isFocused();
+  let window: UiWindow | null = await driver.findWindow({ active: true });
+  if (window) {
+    let focused = await window.isFocused();
+  }
 }
 ```
 
@@ -6443,8 +6515,10 @@ import { Driver, UiWindow } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let window: UiWindow = await driver.findWindow({ active: true });
-  let focused = await window.isActived();
+  let window: UiWindow | null = await driver.findWindow({ active: true });
+  if (window) {
+    let focused = await window.isActived();
+  }
 }
 ```
 
@@ -6481,8 +6555,10 @@ import { Driver, UiWindow } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let window: UiWindow = await driver.findWindow({ active: true });
-  await window.focus();
+  let window: UiWindow | null = await driver.findWindow({ active: true });
+  if (window) {
+    await window.focus();
+  }
 }
 ```
 
@@ -6530,8 +6606,10 @@ import { Driver, UiWindow } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let window: UiWindow = await driver.findWindow({ active: true });
-  await window.moveTo(100, 100);
+  let window: UiWindow | null = await driver.findWindow({ active: true });
+  if (window) {
+    await window.moveTo(100, 100);
+  }
 }
 ```
 
@@ -6578,8 +6656,10 @@ import { Driver, ResizeDirection, UiWindow } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let window: UiWindow = await driver.findWindow({ active: true });
-  await window.resize(100, 100, ResizeDirection.LEFT);
+  let window: UiWindow | null = await driver.findWindow({ active: true });
+  if (window) {
+    await window.resize(100, 100, ResizeDirection.LEFT);
+  }
 }
 ```
 
@@ -6619,8 +6699,10 @@ import { Driver, UiWindow } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let window: UiWindow = await driver.findWindow({ active: true });
-  await window.split();
+  let window: UiWindow | null = await driver.findWindow({ active: true });
+  if (window) {
+    await window.split();
+  }
 }
 ```
 
@@ -6660,8 +6742,10 @@ import { Driver, UiWindow } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let window: UiWindow = await driver.findWindow({ active: true });
-  await window.maximize();
+  let window: UiWindow | null = await driver.findWindow({ active: true });
+  if (window) {
+    await window.maximize();
+  }
 }
 ```
 
@@ -6701,8 +6785,10 @@ import { Driver, UiWindow } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let window: UiWindow = await driver.findWindow({ active: true });
-  await window.minimize();
+  let window: UiWindow | null = await driver.findWindow({ active: true });
+  if (window) {
+    await window.minimize();
+  }
 }
 ```
 
@@ -6742,8 +6828,10 @@ import { Driver, UiWindow } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let window: UiWindow = await driver.findWindow({ active: true });
-  await window.resume();
+  let window: UiWindow | null = await driver.findWindow({ active: true });
+  if (window) {
+    await window.resume();
+  }
 }
 ```
 
@@ -6783,8 +6871,10 @@ import { Driver, UiWindow } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let window: UiWindow = await driver.findWindow({ active: true });
-  await window.close();
+  let window: UiWindow | null = await driver.findWindow({ active: true });
+  if (window) {
+    await window.close();
+  }
 }
 ```
 
@@ -6821,8 +6911,10 @@ import { Driver, UiWindow } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let window: UiWindow = await driver.findWindow({ active: true });
-  let focused = await window.isActive();
+  let window: UiWindow | null = await driver.findWindow({ active: true });
+  if (window) {
+    let focused = await window.isActive();
+  }
 }
 ```
 
@@ -6859,8 +6951,10 @@ import { UiWindow, Driver } from '@kit.TestKit';
 
 async function demo() {
   let driver: Driver = Driver.create();
-  let window: UiWindow = await driver.findWindow({ active: true });
-  let id = await window.getDisplayId();
+  let window: UiWindow | null = await driver.findWindow({ active: true });
+  if (window) {
+    let id = await window.getDisplayId();
+  }
 }
 ```
 
@@ -6930,7 +7024,7 @@ once(type: 'dialogShow', callback: Callback\<UIElementInfo>): void
 | 参数名   | 类型                                         | 必填 | 说明                               |
 | -------- | -------------------------------------------- | ---- | ---------------------------------- |
 | type     | string                                       | 是   | 订阅的事件类型，取值为'dialogShow'。 |
-| callback | Callback\<[UIElementInfo](#uielementinfo10)> | 是   | 事件发生时执行的回调函数。           |
+| callback | Callback\<[UIElementInfo](#uielementinfo10)> | 是   | 事件发生时执行的回调函数，返回监听到的UIElementInfo。          |
 
 **错误码：**
 
@@ -7069,8 +7163,8 @@ async function demo() {
 
 ## By<sup>(deprecated)</sup>
 
-UiTest框架通过By类提供了丰富的控件特征描述API，用于进行控件筛选来匹配/查找出目标控件。<br>
-By提供的API能力具有以下几个特点：<br>1、支持单属性匹配和多属性组合匹配，例如同时指定目标控件text和id。<br>2、控件属性支持多种匹配模式。<br>3、支持控件绝对定位，相对定位，可通过[By.isBefore<sup>(deprecated)</sup>](#isbeforedeprecated)和[By.isAfter<sup>(deprecated)</sup>](#isafterdeprecated)等API限定邻近控件特征进行辅助定位。<br>By类提供的所有API均为同步接口，建议使用者通过静态构造器BY来链式创建By对象。
+UiTest框架通过By类提供了丰富的控件特征描述API，用于进行控件筛选来匹配/查找出目标控件。<br/>
+By提供的API能力具有以下几个特点：<br/>1、支持单属性匹配和多属性组合匹配，例如同时指定目标控件text和id。<br/>2、控件属性支持多种匹配模式。<br/>3、支持控件绝对定位，相对定位，可通过[By.isBefore<sup>(deprecated)</sup>](#isbeforedeprecated)和[By.isAfter<sup>(deprecated)</sup>](#isafterdeprecated)等API限定邻近控件特征进行辅助定位。<br/>By类提供的所有API均为同步接口，建议使用者通过静态构造器BY来链式创建By对象。
 
 > **说明：**
 >
@@ -7491,8 +7585,10 @@ import { UiDriver, BY, UiComponent } from '@kit.TestKit';
 
 async function demo() {
   let driver: UiDriver = UiDriver.create();
-  let button: UiComponent = await driver.findComponent(BY.type('Button'));
-  await button.click();
+  let button: UiComponent | null = await driver.findComponent(BY.type('Button'));
+  if (button) {
+    await button.click();
+  }
 }
 ```
 
@@ -7522,8 +7618,10 @@ import { UiDriver, BY, UiComponent } from '@kit.TestKit';
 
 async function demo() {
   let driver: UiDriver = UiDriver.create();
-  let button: UiComponent = await driver.findComponent(BY.type('Button'));
-  await button.doubleClick();
+  let button: UiComponent | null = await driver.findComponent(BY.type('Button'));
+  if (button) {
+    await button.doubleClick();
+  }
 }
 ```
 
@@ -7553,8 +7651,10 @@ import { UiDriver, BY, UiComponent } from '@kit.TestKit';
 
 async function demo() {
   let driver: UiDriver = UiDriver.create();
-  let button: UiComponent = await driver.findComponent(BY.type('Button'));
-  await button.longClick();
+  let button: UiComponent | null = await driver.findComponent(BY.type('Button'));
+  if (button) {
+    await button.longClick();
+  }
 }
 ```
 
@@ -7584,8 +7684,10 @@ import { UiDriver, BY, UiComponent } from '@kit.TestKit';
 
 async function demo() {
   let driver: UiDriver = UiDriver.create();
-  let button: UiComponent = await driver.findComponent(BY.type('Button'));
-  let id = await button.getId();
+  let button: UiComponent | null = await driver.findComponent(BY.type('Button'));
+  if (button) {
+    let id = await button.getId();
+  }
 }
 ```
 
@@ -7615,8 +7717,10 @@ import { UiDriver, BY, UiComponent } from '@kit.TestKit';
 
 async function demo() {
   let driver: UiDriver = UiDriver.create();
-  let button: UiComponent = await driver.findComponent(BY.type('Button'));
-  let key = await button.getKey();
+  let button: UiComponent | null = await driver.findComponent(BY.type('Button'));
+  if (button) {
+    let str_key = await button.getKey();
+  }
 }
 ```
 
@@ -7646,8 +7750,10 @@ import { UiDriver, BY, UiComponent } from '@kit.TestKit';
 
 async function demo() {
   let driver: UiDriver = UiDriver.create();
-  let button: UiComponent = await driver.findComponent(BY.type('Button'));
-  let text = await button.getText();
+  let button: UiComponent | null = await driver.findComponent(BY.type('Button'));
+  if (button) {
+    let text = await button.getText();
+  }
 }
 ```
 
@@ -7677,8 +7783,10 @@ import { UiDriver, BY, UiComponent } from '@kit.TestKit';
 
 async function demo() {
   let driver: UiDriver = UiDriver.create();
-  let button: UiComponent = await driver.findComponent(BY.type('Button'));
-  let type = await button.getType();
+  let button: UiComponent | null = await driver.findComponent(BY.type('Button'));
+  if (button) {
+    let type = await button.getType();
+  }
 }
 ```
 
@@ -7708,11 +7816,13 @@ import { UiDriver, BY, UiComponent } from '@kit.TestKit';
 
 async function demo() {
   let driver: UiDriver = UiDriver.create();
-  let button: UiComponent = await driver.findComponent(BY.type('Button'));
-  if (await button.isClickable()) {
-    console.info('This button can be Clicked');
-  } else {
-    console.info('This button cannot be Clicked');
+  let button: UiComponent | null = await driver.findComponent(BY.type('Button'));
+  if (button) {
+    if (await button.isClickable()) {
+      console.info('This button can be Clicked');
+    } else {
+      console.info('This button cannot be Clicked');
+    }
   }
 }
 ```
@@ -7743,11 +7853,13 @@ import { UiDriver, BY, UiComponent } from '@kit.TestKit';
 
 async function demo() {
   let driver: UiDriver = UiDriver.create();
-  let scrollBar: UiComponent = await driver.findComponent(BY.scrollable(true));
-  if (await scrollBar.isScrollable()) {
-    console.info('This scrollBar can be operated');
-  } else {
-    console.info('This scrollBar cannot be operated');
+  let scrollBar: UiComponent | null = await driver.findComponent(BY.scrollable(true));
+  if (scrollBar) {
+    if (await scrollBar.isScrollable()) {
+      console.info('This scrollBar can be operated');
+    } else {
+      console.info('This scrollBar cannot be operated');
+    }
   }
 }
 ```
@@ -7779,14 +7891,15 @@ import { UiDriver, BY, UiComponent } from '@kit.TestKit';
 
 async function demo() {
   let driver: UiDriver = UiDriver.create();
-  let button: UiComponent = await driver.findComponent(BY.type('Button'));
-  if (await button.isEnabled()) {
-    console.info('This button can be operated');
-  } else {
-    console.info('This button cannot be operated');
+  let button: UiComponent | null = await driver.findComponent(BY.type('Button'));
+  if (button) {
+    if (await button.isEnabled()) {
+      console.info('This button can be operated');
+    } else {
+      console.info('This button cannot be operated');
+    }
   }
 }
-
 ```
 
 ### isFocused<sup>(deprecated)</sup>
@@ -7815,11 +7928,13 @@ import { UiDriver, BY, UiComponent } from '@kit.TestKit';
 
 async function demo() {
   let driver: UiDriver = UiDriver.create();
-  let button: UiComponent = await driver.findComponent(BY.type('Button'));
-  if (await button.isFocused()) {
-    console.info('This button is focused');
-  } else {
-    console.info('This button is not focused');
+  let button: UiComponent | null = await driver.findComponent(BY.type('Button'));
+  if (button) {
+    if (await button.isFocused()) {
+      console.info('This button is focused');
+    } else {
+      console.info('This button is not focused');
+    }
   }
 }
 ```
@@ -7850,11 +7965,13 @@ import { UiDriver, BY, UiComponent } from '@kit.TestKit';
 
 async function demo() {
   let driver: UiDriver = UiDriver.create();
-  let button: UiComponent = await driver.findComponent(BY.type('Button'));
-  if (await button.isSelected()) {
-    console.info('This button is selected');
-  } else {
-    console.info('This button is not selected');
+  let button: UiComponent | null = await driver.findComponent(BY.type('Button'));
+  if (button) {
+    if (await button.isSelected()) {
+      console.info('This button is selected');
+    } else {
+      console.info('This button is not selected');
+    }
   }
 }
 ```
@@ -7891,8 +8008,10 @@ import { UiDriver, BY, UiComponent } from '@kit.TestKit';
 
 async function demo() {
   let driver: UiDriver = UiDriver.create();
-  let text: UiComponent = await driver.findComponent(BY.text('hello world'));
-  await text.inputText('123');
+  let text: UiComponent | null = await driver.findComponent(BY.text('hello world'));
+  if (text) {
+    await text.inputText('123');
+  }
 }
 ```
 
@@ -7928,8 +8047,10 @@ import { UiDriver, BY, UiComponent } from '@kit.TestKit';
 
 async function demo() {
   let driver: UiDriver = UiDriver.create();
-  let scrollBar: UiComponent = await driver.findComponent(BY.type('Scroll'));
-  let button = await scrollBar.scrollSearch(BY.text('next page'));
+  let scrollBar: UiComponent | null = await driver.findComponent(BY.type('Scroll'));
+  if (scrollBar) {
+    let button = await scrollBar.scrollSearch(BY.text('next page'));
+  }
 }
 ```
 
@@ -8040,7 +8161,7 @@ import { UiDriver, BY, UiComponent } from '@kit.TestKit';
 
 async function demo() {
   let driver: UiDriver = UiDriver.create();
-  let button: UiComponent = await driver.findComponent(BY.text('next page'));
+  let button: UiComponent | null = await driver.findComponent(BY.text('next page'));
 }
 ```
 
