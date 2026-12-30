@@ -274,7 +274,7 @@ try {
 
 startPerceptionScan(type:&nbsp;[PerceptionType](#perceptiontype), cycle:&nbsp;[PerceptionCycle](#perceptioncycle)):&nbsp;Promise&lt;void&gt;
 
-以指定保活周期启动当前所有者的感知扫描。扫描启动后，可发现周边广播设备，通过 [getPerceptionDeviceList](#softbusbasegetperceptiondevicelist) 获取已发现设备。适用于近场设备发现与协同唤醒等场景。使用Promise异步回调。
+以指定保活周期启动当前所有者的感知扫描。扫描启动后，可发现周边广播设备，通过 [getPerceptionDeviceList()](#softbusbasegetperceptiondevicelist) 获取已发现设备。适用于近场设备发现与协同唤醒等场景。使用Promise异步回调。
 
 **起始版本：** 26.0.1
 
@@ -340,7 +340,7 @@ try {
 
 stopPerceptionScan(type:&nbsp;[PerceptionType](#perceptiontype)):&nbsp;Promise&lt;void&gt;
 
-停止感知扫描并清空当前所有者的已发现设备列表。扫描停止后，不可再通过 [getPerceptionDeviceList](#softbusbasegetperceptiondevicelist) 获取。使用Promise异步回调。
+停止感知扫描并清空当前所有者的已发现设备列表。扫描停止后，不可再通过 [getPerceptionDeviceList()](#softbusbasegetperceptiondevicelist) 获取。使用Promise异步回调。
 
 **起始版本：** 26.0.1
 
@@ -403,7 +403,7 @@ try {
 
 getPerceptionDeviceList(type:&nbsp;[PerceptionType](#perceptiontype)):&nbsp;Promise&lt;[PerceptionDeviceInfo](#perceptiondeviceinfo)[]&gt;
 
-获取感知扫描发现的设备列表。需先调用 [startPerceptionScan](#softbusbasestartperceptionscan) 启动扫描；调用 [stopPerceptionScan](#softbusbasestopperceptionscan) 停止扫描后，已发现设备列表被清空。使用Promise异步回调。
+获取感知扫描发现的设备列表。需先调用 [startPerceptionScan()](#softbusbasestartperceptionscan) 启动扫描；调用 [stopPerceptionScan()](#softbusbasestopperceptionscan) 停止扫描后，已发现设备列表被清空。使用Promise异步回调。
 
 **起始版本：** 26.0.1
 

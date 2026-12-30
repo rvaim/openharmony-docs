@@ -42,11 +42,11 @@ Caller error.
 
 **可能原因**
 
-未先调用 [startPerceptionScan](js-apis-softbusBase-sys.md#softbusbasestartperceptionscan) 启动扫描，或在调用 [stopPerceptionScan](js-apis-softbusBase-sys.md#softbusbasestopperceptionscan) 停止扫描后，再调用 [getPerceptionDeviceList](js-apis-softbusBase-sys.md#softbusbasegetperceptiondevicelist) 获取设备列表。
+未先调用 [startPerceptionScan()](js-apis-softbusBase-sys.md#softbusbasestartperceptionscan) 启动扫描，或在调用 [stopPerceptionScan()](js-apis-softbusBase-sys.md#softbusbasestopperceptionscan) 停止扫描后，再调用 [getPerceptionDeviceList()](js-apis-softbusBase-sys.md#softbusbasegetperceptiondevicelist) 获取设备列表。
 
 **处理步骤**
 
-先调用 startPerceptionScan 启动扫描，再调用 getPerceptionDeviceList 获取设备列表；停止扫描后不再查询设备列表。
+先调用 startPerceptionScan() 启动扫描，再调用 getPerceptionDeviceList() 获取设备列表；停止扫描后不再查询设备列表。
 
 ## 2000003 临时错误
 
