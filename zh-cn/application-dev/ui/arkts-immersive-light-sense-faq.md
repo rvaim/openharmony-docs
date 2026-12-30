@@ -41,7 +41,6 @@ import { CircleShape, uiMaterial } from '@kit.ArkUI';
 @Entry
 @Component
 struct MaterialScopeAdaptExample {
-  private arr: number[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
   @State titleHeight: number = 140;
 
   @Builder
@@ -158,17 +157,19 @@ struct MaterialScopeAdaptExample {
 
 ```ts
 Button('Click Me')
-  .fontSize(30)
-  .onClick(() => {
+.fontSize(30)
+.onClick(() => {
     this.getUIContext()
-      .getPromptAction()
-      .openCustomDialog({
+    .getPromptAction()
+    .openCustomDialog({
         builder: () => {
-          this.customDialogComponent()
+        this.customDialogComponent()
         },
-        systemMaterial: new uiMaterial.ImmersiveMaterial({ style: uiMaterial.ImmersiveStyle.ULTRA_THICK })
-      })
-  })
+        systemMaterial: new uiMaterial.ImmersiveMaterial({ style: uiMaterial.ImmersiveStyle.ULTRA_THICK }),
+        // ...
+    })
+    // ...
+})
 ```
 
 ### Dialog、Toast和AlphabetIndexer组件默认没有材质效果
