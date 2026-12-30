@@ -316,26 +316,28 @@ ArkTS：[@ohos.web.netErrorList (ArkWeb网络协议栈错误列表)](../referenc
 NDK示例：
 <!-- @[did_fail_with_error_v2_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebSchemeHandler/entry/src/main/cpp/scheme_handler_error.cpp) -->
 
-  ```c++
-  void OnURLRequestStart(const ArkWeb_SchemeHandler *schemeHandler, ArkWeb_ResourceRequest *resourceRequest,
-                         const ArkWeb_ResourceHandler *resourceHandler, bool *intercept)
-  {
-      *intercept = true;
-      // 直接返回网络错误码ARKWEB_ERR_CONNECTION_FAILED结束该请求。
-      OH_ArkWebResourceHandler_DidFailWithErrorV2(resourceHandler, ARKWEB_ERR_CONNECTION_FAILED, true);
-  }
-  ```
+``` C++
+void OnURLRequestStart(const ArkWeb_SchemeHandler *schemeHandler, ArkWeb_ResourceRequest *resourceRequest,
+                       const ArkWeb_ResourceHandler *resourceHandler, bool *intercept)
+{
+    // ...
+    *intercept = true;
+    // 直接返回网络错误码ARKWEB_ERR_CONNECTION_FAILED结束该请求。
+    OH_ArkWebResourceHandler_DidFailWithErrorV2(resourceHandler, ARKWEB_ERR_CONNECTION_FAILED, true);
+}
+```
 ArkTS示例：
 <!-- @[did_fail_v2_arkts](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebSchemeHandler/entry/src/main/ets/pages/SchemeHandlerErrorArkts.ets) -->
 
-  ```ts
-  this.schemeHandler.onRequestStart((request: webview.WebSchemeHandlerRequest,
-    resourceHandler: webview.WebResourceHandler) => {
-    // 直接调用didFail(WebNetErrorList.ERR_CONNECTION_FAILED, true)，自动构造一个网络请求错误ERR_CONNECTION_FAILED。
-    resourceHandler.didFail(WebNetErrorList.ERR_CONNECTION_FAILED, true);
-    return true;
-  })
-  ```
+``` TypeScript
+this.schemeHandler.onRequestStart((request: webview.WebSchemeHandlerRequest,
+  resourceHandler: webview.WebResourceHandler) => {
+  // ...
+  // 直接调用didFail(WebNetErrorList.ERR_CONNECTION_FAILED, true)，自动构造一个网络请求错误ERR_CONNECTION_FAILED。
+  resourceHandler.didFail(WebNetErrorList.ERR_CONNECTION_FAILED, true);
+  return true;
+})
+```
 
 ### 为被拦截的请求设置自定义错误码
 
@@ -349,102 +351,108 @@ ArkTS示例：
 
 <!-- @[set_custom_error_code_arkts](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebSchemeHandler/entry/src/main/ets/pages/SchemeHandlerErrorArkts.ets) -->
 
-  ```ts
-  this.schemeHandler.onRequestStart((request: webview.WebSchemeHandlerRequest,
-    resourceHandler: webview.WebResourceHandler) => {
-    let response = new webview.WebSchemeHandlerResponse();
-    try {
-      // 为Response设置业务自定义错误码常量（示例中为1001，表示登录态失效），Web内核不解析该错误码，仅通过onErrorReceive事件透传给应用。
-      response.setCustomErrorCode(BUSINESS_ERROR_TOKEN_EXPIRED);
-      // 获取当前Response的自定义错误码。
-      console.info('[schemeHandler] getCustomErrorCode:' + response.getCustomErrorCode());
+``` TypeScript
+this.schemeHandler.onRequestStart((request: webview.WebSchemeHandlerRequest,
+  resourceHandler: webview.WebResourceHandler) => {
+  // ...
+  let response = new webview.WebSchemeHandlerResponse();
+  try {
+    // ...
+    // 为Response设置业务自定义错误码常量（示例中为1001，表示登录态失效），Web内核不解析该错误码，仅通过onErrorReceive事件透传给应用。
+    response.setCustomErrorCode(BUSINESS_ERROR_TOKEN_EXPIRED);
+    // 获取当前Response的自定义错误码。
+    console.info('[schemeHandler] getCustomErrorCode:' + response.getCustomErrorCode());
 
-      // 将携带自定义错误码的Response传递给Web内核。
-      resourceHandler.didReceiveResponse(response);
+    // 将携带自定义错误码的Response传递给Web内核。
+    resourceHandler.didReceiveResponse(response);
 
-      // 使用网络错误码结束当前请求，Web内核触发onErrorReceive事件时将自定义错误码透传给应用。
-      resourceHandler.didFail(WebNetErrorList.ERR_FAILED);
-    } catch (error) {
-      console.error(`[schemeHandler] ErrorCode: ${(error as BusinessError).code}, ` +
-        `Message: ${(error as BusinessError).message}`);
-    }
-    return true;
-  })
-  ```
+    // 使用网络错误码结束当前请求，Web内核触发onErrorReceive事件时将自定义错误码透传给应用。
+    resourceHandler.didFail(WebNetErrorList.ERR_FAILED);
+  } catch (error) {
+    console.error(`[schemeHandler] ErrorCode: ${(error as BusinessError).code}, ` +
+      `Message: ${(error as BusinessError).message}`);
+  }
+  return true;
+})
+```
 
 从API版本26.0.1开始，也可以直接调用[didFail(code: WebNetErrorList, completeIfNoResponse: boolean, customErrorCode: number)](../reference/apis-arkweb/arkts-apis-webview-WebResourceHandler.md#didfail)结束请求并携带自定义错误码，completeIfNoResponse为true时无需先调用didReceiveResponse：
 
 <!-- @[did_fail_with_custom_error_code_arkts](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebSchemeHandler/entry/src/main/ets/pages/SchemeHandlerErrorArkts.ets) -->
 
-  ```ts
-  this.schemeHandler.onRequestStart((request: webview.WebSchemeHandlerRequest,
-    resourceHandler: webview.WebResourceHandler) => {
-    // 直接调用didFail结束请求，并携带业务自定义错误码常量（示例中为1002，表示风控拦截）。
-    resourceHandler.didFail(WebNetErrorList.ERR_FAILED, true, BUSINESS_ERROR_ACCESS_DENIED);
-    return true;
-  })
-  ```
+``` TypeScript
+this.schemeHandler.onRequestStart((request: webview.WebSchemeHandlerRequest,
+  resourceHandler: webview.WebResourceHandler) => {
+  // ...
+  // 直接调用didFail结束请求，并携带业务自定义错误码常量（示例中为1002，表示风控拦截）。
+  resourceHandler.didFail(WebNetErrorList.ERR_FAILED, true, BUSINESS_ERROR_ACCESS_DENIED);
+  return true;
+})
+```
 
 在接收侧，通过onErrorReceive事件获取被透传的自定义错误码：
 
 <!-- @[on_error_receive_custom_error_code](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebSchemeHandler/entry/src/main/ets/pages/SchemeHandlerErrorArkts.ets) -->
 
-  ```ts
-  Web({ src: 'https://www.example.com', controller: this.controller })
-    .onErrorReceive((event) => {
-      if (event) {
-        // 获取通过setCustomErrorCode设置、由Web内核透传的自定义错误码。
-        console.error('getCustomErrorCode:' + event.error.getCustomErrorCode());
-        // 获取网络错误码。
-        console.error('getErrorCode:' + event.error.getErrorCode());
-      }
-    })
-  ```
+``` TypeScript
+Web({ src: 'https://www.example.com', controller: this.controller })
+  .onErrorReceive((event) => {
+    if (event) {
+      // 获取通过setCustomErrorCode设置、由Web内核透传的自定义错误码。
+      console.error('getCustomErrorCode:' + event.error.getCustomErrorCode());
+      // 获取网络错误码。
+      console.error('getErrorCode:' + event.error.getErrorCode());
+      // ...
+    }
+  })
+```
 
 在NDK中，通过[OH_ArkWeb_CreateErrorInfo](../reference/apis-arkweb/capi-arkweb-scheme-handler-h.md#oh_arkweb_createerrorinfo)创建ArkWeb_ErrorInfo，调用[OH_ArkWebErrorInfo_SetCustomErrorCode](../reference/apis-arkweb/capi-arkweb-scheme-handler-h.md#oh_arkweberrorinfo_setcustomerrorcode)设置自定义错误码，再通过[OH_ArkWebResourceHandler_DidFailWithErrorInfo](../reference/apis-arkweb/capi-arkweb-scheme-handler-h.md#oh_arkwebresourcehandler_didfailwitherrorinfo)结束请求并携带错误信息：
 
 <!-- @[did_fail_with_error_info_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebSchemeHandler/entry/src/main/cpp/scheme_handler_error.cpp) -->
 
-  ```c++
-    // 创建一个ArkWeb_ErrorInfo对象。
-    ArkWeb_ErrorInfo *errorInfo = nullptr;
-    OH_ArkWeb_CreateErrorInfo(&errorInfo);
+``` C++
+// 创建一个ArkWeb_ErrorInfo对象。
+ArkWeb_ErrorInfo *errorInfo = nullptr;
+OH_ArkWeb_CreateErrorInfo(&errorInfo);
+// ...
 
-    // 设置网络错误码，用于结束当前请求并触发onErrorReceive。
-    OH_ArkWebErrorInfo_SetErrorCode(errorInfo, ARKWEB_ERR_FAILED);
-    // 设置业务自定义错误码常量（示例中为1002，表示风控拦截），Web内核不解析该错误码，仅通过onErrorReceive事件透传给应用。
-    OH_ArkWebErrorInfo_SetCustomErrorCode(errorInfo, BUSINESS_ERROR_ACCESS_DENIED);
-    // 设置为true时，无需先调用OH_ArkWebResourceHandler_DidReceiveResponse。
-    OH_ArkWebErrorInfo_SetCompleteIfNoResponse(errorInfo, true);
+// 设置网络错误码，用于结束当前请求并触发onErrorReceive。
+OH_ArkWebErrorInfo_SetErrorCode(errorInfo, ARKWEB_ERR_FAILED);
+// 设置业务自定义错误码常量（示例中为1002，表示风控拦截），Web内核不解析该错误码，仅通过onErrorReceive事件透传给应用。
+OH_ArkWebErrorInfo_SetCustomErrorCode(errorInfo, BUSINESS_ERROR_ACCESS_DENIED);
+// 设置为true时，无需先调用OH_ArkWebResourceHandler_DidReceiveResponse。
+OH_ArkWebErrorInfo_SetCompleteIfNoResponse(errorInfo, true);
 
-    // 结束当前请求并携带错误信息，Web内核触发onErrorReceive事件时将自定义错误码透传给应用。
-    OH_ArkWebResourceHandler_DidFailWithErrorInfo(resourceHandler, errorInfo);
+// 结束当前请求并携带错误信息，Web内核触发onErrorReceive事件时将自定义错误码透传给应用。
+OH_ArkWebResourceHandler_DidFailWithErrorInfo(resourceHandler, errorInfo);
 
-    // ArkWeb_ErrorInfo不再使用时需要销毁，避免内存泄漏。
-    OH_ArkWeb_DestroyErrorInfo(errorInfo);
-  ```
+// ArkWeb_ErrorInfo不再使用时需要销毁，避免内存泄漏。
+OH_ArkWeb_DestroyErrorInfo(errorInfo);
+```
 
 在NDK中，也可以通过[OH_ArkWebResponse_SetErrorInfo](../reference/apis-arkweb/capi-arkweb-scheme-handler-h.md#oh_arkwebresponse_seterrorinfo)将携带自定义错误码的错误信息设置到Response，再通过[OH_ArkWebResourceHandler_DidReceiveResponse](../reference/apis-arkweb/capi-arkweb-scheme-handler-h.md#oh_arkwebresourcehandler_didreceiveresponse)传递给Web内核，最后使用网络错误码结束请求。注意所有权不会转移，需要确保errorInfo在[ArkWeb_OnRequestStop](../reference/apis-arkweb/capi-arkweb-scheme-handler-h.md#arkweb_onrequeststop)触发之前保持有效：
 
 <!-- @[response_set_error_info_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebSchemeHandler/entry/src/main/cpp/scheme_handler_error.cpp) -->
 
-  ```c++
-    // 创建一个ArkWeb_Response对象。
-    ArkWeb_Response *response = nullptr;
-    OH_ArkWeb_CreateResponse(&response);
+``` C++
+// 创建一个ArkWeb_Response对象。
+ArkWeb_Response *response = nullptr;
+OH_ArkWeb_CreateResponse(&response);
+// ...
 
-    // 将携带网络错误码与自定义错误码的错误信息设置到Response。
-    OH_ArkWebResponse_SetErrorInfo(response, errorInfo);
+// 将携带网络错误码与自定义错误码的错误信息设置到Response。
+OH_ArkWebResponse_SetErrorInfo(response, errorInfo);
 
-    // 将Response传递给Web内核。
-    OH_ArkWebResourceHandler_DidReceiveResponse(resourceHandler, response);
+// 将Response传递给Web内核。
+OH_ArkWebResourceHandler_DidReceiveResponse(resourceHandler, response);
 
-    // 使用网络错误码结束当前请求。
-    OH_ArkWebResourceHandler_DidFailWithError(resourceHandler, ARKWEB_ERR_FAILED);
+// 使用网络错误码结束当前请求。
+OH_ArkWebResourceHandler_DidFailWithError(resourceHandler, ARKWEB_ERR_FAILED);
 
-    // ArkWeb_Response不再使用时需要销毁，避免内存泄漏。
-    OH_ArkWeb_DestroyResponse(response);
-  ```
+// ArkWeb_Response不再使用时需要销毁，避免内存泄漏。
+OH_ArkWeb_DestroyResponse(response);
+```
 
 ## 完整示例
 
