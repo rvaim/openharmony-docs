@@ -1455,7 +1455,7 @@ OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_StrategyForPause(OH_AVScreenCaptu
 
 > **说明：**
 >
-> 从API版本26.1.0开始，调用[OH_AVScreenCapture_PauseScreenCapture()](#oh_avscreencapture_pausescreencapture)和[OH_AVScreenCapture_ResumeScreenCapture()](#oh_avscreencapture_resumescreencapture)接口暂停、恢复录屏时，无需设置本策略。enablePause用于控制是否允许用户通过实况窗暂停录屏，value设置为true时，用户在录屏过程中可以通过实况窗上的暂停操作暂停录屏。
+> 在API版本26.0.1及之前，enablePause默认为false，如需调用[OH_AVScreenCapture_PauseScreenCapture()](#oh_avscreencapture_pausescreencapture)和[OH_AVScreenCapture_ResumeScreenCapture()](#oh_avscreencapture_resumescreencapture)接口暂停、恢复录屏，需先将value配置为true；从API版本26.1.0开始，调用上述接口暂停、恢复录屏时，无需设置本策略。enablePause用于控制是否允许用户通过实况窗暂停录屏，value设置为true时，用户在录屏过程中可以通过实况窗上的暂停操作暂停录屏。
 
 **起始版本：** 26.0.0
 
@@ -1482,11 +1482,11 @@ OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_PauseScreenCapture(struct OH_AVSc
 
 暂停屏幕捕获。应在录屏启动之后被调用。
 
-与[OH_AVScreenCapture_ResumeScreenCapture()](#oh_avscreencapture_resumescreencapture)配合使用，调用后暂停录屏数据采集，已采集的数据保持有效。调用此接口前，需先通过[OH_AVScreenCapture_StrategyForPause()](#oh_avscreencapture_strategyforpause)设置允许暂停策略（value设为true），并通过OH_AVScreenCapture_SetCaptureStrategy在录屏启动前完成策略配置。
-
 > **说明：**
 >
-> 从API版本26.1.0开始，调用此接口不再需要设置enablePause。enablePause用于控制是否允许用户通过实况窗暂停录屏，设置为true时，用户在录屏过程中可以通过实况窗上的暂停操作暂停录屏。
+> 与[OH_AVScreenCapture_ResumeScreenCapture()](#oh_avscreencapture_resumescreencapture)配合使用，调用后暂停录屏数据采集，已采集的数据保持有效。
+>
+> 在API版本26.0.1及之前，enablePause默认为false，如需调用此接口暂停录屏，需先通过[OH_AVScreenCapture_StrategyForPause()](#oh_avscreencapture_strategyforpause)设置允许暂停策略（value设为true），并通过[OH_AVScreenCapture_SetCaptureStrategy()](#oh_avscreencapture_setcapturestrategy)在录屏启动前完成策略配置，才可调用此接口；从API版本26.1.0开始，调用此接口不再需要设置enablePause。enablePause用于控制是否允许用户通过实况窗暂停录屏，设置为true时，用户在录屏过程中可以通过实况窗上的暂停操作暂停录屏。
 
 **起始版本：** 26.0.0
 
@@ -1512,11 +1512,11 @@ OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_ResumeScreenCapture(struct OH_AVS
 
 恢复屏幕捕获。应在录屏启动之后被调用。
 
-与[OH_AVScreenCapture_PauseScreenCapture()](#oh_avscreencapture_pausescreencapture)配合使用，调用后恢复录屏数据采集。调用此接口前，需先通过OH_AVScreenCapture_StrategyForPause设置允许暂停策略（value设为true），并通过OH_AVScreenCapture_SetCaptureStrategy在录屏启动前完成策略配置。
-
 > **说明：**
 >
-> 从API版本26.1.0开始，调用此接口不再需要设置enablePause。enablePause用于控制是否允许用户通过实况窗暂停录屏，设置为true时，用户在录屏过程中可以通过实况窗上的暂停操作暂停录屏。
+> 与[OH_AVScreenCapture_PauseScreenCapture()](#oh_avscreencapture_pausescreencapture)配合使用，调用后恢复录屏数据采集。
+>
+> 在API版本26.0.1及之前，enablePause默认为false，如需调用此接口恢复录屏，需先通过[OH_AVScreenCapture_StrategyForPause()](#oh_avscreencapture_strategyforpause)设置允许暂停策略（value设为true），并通过[OH_AVScreenCapture_SetCaptureStrategy()](#oh_avscreencapture_setcapturestrategy)在录屏启动前完成策略配置，才可调用此接口；从API版本26.1.0开始，调用此接口不再需要设置enablePause。enablePause用于控制是否允许用户通过实况窗暂停录屏，设置为true时，用户在录屏过程中可以通过实况窗上的暂停操作暂停录屏。
 
 **起始版本：** 26.0.0
 
