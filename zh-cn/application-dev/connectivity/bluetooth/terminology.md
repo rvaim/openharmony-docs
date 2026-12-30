@@ -17,10 +17,6 @@ status: active
 
 ## A
 
-### Advanced Audio Distribution Profile (A2DP)；增强音频分发协议
-
-支持传输高品质音频，适用于蓝牙耳机、音箱等设备的音乐播放场景。该协议定义了2种角色：[A2DP Source](#a2dp-source音频源端)和[A2DP Sink](#a2dp-sink音频接收端)。
-
 ### A2DP Sink；音频接收端
 
 [A2DP](#advanced-audio-distribution-profile-a2dp增强音频分发协议)协议中的音频接收设备，负责解码并播放音频。典型设备如：蓝牙耳机、音箱等。
@@ -28,6 +24,10 @@ status: active
 ### A2DP Source；音频源端
 
 [A2DP](#advanced-audio-distribution-profile-a2dp增强音频分发协议)协议中的音频源设备端，负责编码并发送音频数据。典型设备如：手机、平板等。
+
+### Advanced Audio Distribution Profile (A2DP)；增强音频分发协议
+
+支持传输高品质音频，适用于蓝牙耳机、音箱等设备的音乐播放场景。该协议定义了2种角色：[A2DP Source](#a2dp-source音频源端)和[A2DP Sink](#a2dp-sink音频接收端)。
 
 ### Asynchronous Connectionless Link (ACL)；异步无连接链路
 
@@ -73,26 +73,17 @@ status: active
 
 ## H
 
-### Hands-Free Unit (HF)；免提设备
+### Hands-Free Audio Gateway (HFP AG)；音频网关
 
-[HFP](#hands-free-profile-hfp免提协议)协议中的免提设备，是蓝牙通话音频中的远程控制端‌，提供物理交互界面（如按钮）及音频输入/输出（如麦克风、扬声器）。典型设备如：蓝牙耳机、车载蓝牙等。
+[HFP](#hands-free-profile-hfp免提协议)协议中的音频网关，是蓝牙通话音频中的音频处理中心，负责通话控制（如执行接听/挂断指令）、管理音频输入/输出等功能。典型设备如：手机、平板等。
 
 ### Hands-Free Profile (HFP)；免提协议
 
 用于实现蓝牙设备间的免提通话，支持双向语音通话和控制等功能。该协议定义了2种角色：[HFP AG](#hands-free-audio-gateway-hfp-ag音频网关)和[HF](#hands-free-unit-hf免提设备)。
 
-### Hands-Free Audio Gateway (HFP AG)；音频网关
+### Hands-Free Unit (HF)；免提设备
 
-[HFP](#hands-free-profile-hfp免提协议)协议中的音频网关，是蓝牙通话音频中的音频处理中心，负责通话控制（如执行接听/挂断指令）、管理音频输入/输出等功能。典型设备如：手机、平板等。
-
-### Human Interface Device Profile (HID)；人机接口协议
-
-为传统蓝牙设计。可用于实现蓝牙无线人机交互设备连接间的低延迟双向通信。例如：键盘、鼠标、游戏手柄等设备与主机（如手机、平板）间传输数据。该协议定义了2种角色：[HID Host](#hid-host人机接口主机)和[HID Device](#hid-device人机接口设备)。
-
-在HID协议中，数据传输通道分为2种，分别是中断通道和控制通道。其中中断通道用于传输单向低延迟实时数据；控制通道用于传输双向可靠实时数据，包含以下三种请求：
-- GET_REPORT：表示HID主机发起的数据读取请求，用于获取HID设备的状态信息。
-- SET_REPORT：表示HID主机发起的数据写入请求，用于向HID设备发送控制指令。
-- SET_PROTOCOL：表示HID主机发起的协议模式切换请求。
+[HFP](#hands-free-profile-hfp免提协议)协议中的免提设备，是蓝牙通话音频中的远程控制端，提供物理交互界面（如按钮）及音频输入/输出（如麦克风、扬声器）。典型设备如：蓝牙耳机、车载蓝牙等。
 
 ### HID Device；人机接口设备
 
@@ -106,6 +97,15 @@ status: active
 
 基于低功耗蓝牙的GATT协议实现的[HID](#human-interface-device-profile-hid人机接口协议)规范，将传统[HID](#human-interface-device-profile-hid人机接口协议)功能移植到[BLE](#bluetooth-low-energy-ble低功耗蓝牙)设备上复用，兼容键盘、鼠标、自拍杆等[BLE](#bluetooth-low-energy-ble低功耗蓝牙)设备的[HID](#human-interface-device-profile-hid人机接口协议)交互逻辑。
 
+### Human Interface Device Profile (HID)；人机接口协议
+
+为传统蓝牙设计。可用于实现蓝牙无线人机交互设备连接间的低延迟双向通信。例如：键盘、鼠标、游戏手柄等设备与主机（如手机、平板）间传输数据。该协议定义了2种角色：[HID Host](#hid-host人机接口主机)和[HID Device](#hid-device人机接口设备)。
+
+在HID协议中，数据传输通道分为2种，分别是中断通道和控制通道。其中中断通道用于传输单向低延迟实时数据；控制通道用于传输双向可靠实时数据，包含以下三种请求：
+- GET_REPORT：表示HID主机发起的数据读取请求，用于获取HID设备的状态信息。
+- SET_REPORT：表示HID主机发起的数据写入请求，用于向HID设备发送控制指令。
+- SET_PROTOCOL：表示HID主机发起的协议模式切换请求。
+
 ## L
 
 ### Logical Link Control and Adaptation Protocol (L2CAP)；逻辑链路控制和适配协议
@@ -113,6 +113,10 @@ status: active
 可支持上层协议和应用的多种传输需求，提供面向连接和无连接的数据服务，并提供多路复用，分段和重组操作。
 
 ## M
+
+### Maximum Transmission Unit (MTU)；最大传输单元
+
+表示网络中单次传输的最大数据包大小，单位是字节。
 
 ### Message Access Profile (MAP)；消息访问协议
 
@@ -124,11 +128,7 @@ status: active
 
 ### Message Server Equipment (MSE)；消息服务端
 
-[MAP](#message-access-profile-map消息访问协议)协议中的消息服务端，存储原始消息数据（如短信或邮件）。典型设备如‌：手机。
-
-### Maximum Transmission Unit (MTU)；最大传输单元
-
-表示网络中单次传输的最大数据包大小，单位是字节。
+[MAP](#message-access-profile-map消息访问协议)协议中的消息服务端，存储原始消息数据（如短信或邮件）。典型设备如：手机。
 
 ## N
 
@@ -138,13 +138,13 @@ status: active
 
 ## O
 
-### Out of Band (OOB)；带外通信
-
-使用独立于主数据通道的其他信道进行信息传输。例如蓝牙设备在配对过程中可以通过WiFi网络或NFC等非蓝牙信道交换安全密钥，从而提升配对的安全性。
-
 ### Object Push Profile (OPP)；对象推送协议
 
 基于通用对象交换协议（Generic Object Exchange Profile，GOEP）构建，可用于实现设备间数据（如图片、文档等）传输。
+
+### Out of Band (OOB)；带外通信
+
+使用独立于主数据通道的其他信道进行信息传输。例如蓝牙设备在配对过程中可以通过WiFi网络或NFC等非蓝牙信道交换安全密钥，从而提升配对的安全性。
 
 ## P
 
@@ -188,21 +188,21 @@ status: active
 
 ## S
 
-### Synchronous Connection-Oriented (SCO)；同步面向连接链路
+### Serial Port Profile (SPP)；串口通信协议
 
-蓝牙协议栈中面向连接的同步数据链路，主要用于传输对时间敏感的音频数据，如语音通话等场景。
-
-### Service Discovery Protocol (SDP)；服务发现协议
-
-蓝牙协议栈中用于服务发现的协议，用于发现和识别其他蓝牙设备支持的服务和能力，在蓝牙配对和连接过程中用于协商通信参数。
+蓝牙协议栈中基于[RFCOMM](#radio-frequency-communication-rfcomm射频通信协议)提供串口仿真服务的协议，可用于实现蓝牙设备间通信连接和传输数据。
 
 ### Service；服务
 
 在蓝牙协议中，一般特指[GATT](#generic-attribute-profile-gatt通用属性协议)协议中的服务。是一种包含多个[Characteristic](#characteristic特征值)特征值和所依赖的其他服务的数据结构，表示[BLE](#bluetooth-low-energy-ble低功耗蓝牙)设备的一种能力，通过[UUID](#universally-unique-identifier-uuid通用唯一标识符)唯一标识。
 
-### Serial Port Profile (SPP)；串口通信协议
+### Service Discovery Protocol (SDP)；服务发现协议
 
-蓝牙协议栈中基于[RFCOMM](#radio-frequency-communication-rfcomm射频通信协议)提供串口仿真服务的协议，可用于实现蓝牙设备间通信连接和传输数据。
+蓝牙协议栈中用于服务发现的协议，用于发现和识别其他蓝牙设备支持的服务和能力，在蓝牙配对和连接过程中用于协商通信参数。
+
+### Synchronous Connection-Oriented (SCO)；同步面向连接链路
+
+蓝牙协议栈中面向连接的同步数据链路，主要用于传输对时间敏感的音频数据，如语音通话等场景。
 
 ## U
 

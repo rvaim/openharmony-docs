@@ -241,7 +241,7 @@ try {
 
 ## CodecChannelMode<sup>11+</sup>
 
-枚举，蓝牙媒体音频编解码器的声道模式，表示音频播放时独立的空间信号路径数量。声道模式影响声音的立体感和空间定位‌。
+枚举，蓝牙媒体音频编解码器的声道模式，表示音频播放时独立的空间信号路径数量。声道模式影响声音的立体感和空间定位。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
