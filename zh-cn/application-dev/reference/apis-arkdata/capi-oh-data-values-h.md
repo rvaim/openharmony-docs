@@ -82,7 +82,7 @@ OH_Data_Values *OH_Values_Create(void)
 
 **参考：**
 
-[OH_Values_Destroy](capi-oh-data-values-h.md#oh_values_destroy)
+[OH_Values_Destroy](#oh_values_destroy)
 
 ### OH_Values_Destroy()
 
@@ -674,7 +674,7 @@ int OH_Values_GetAssets(OH_Data_Values *values, int index, Data_Asset **val, siz
 
 **参考：**
 
-[OH_Values_GetAssetsCount](capi-oh-data-values-h.md#oh_values_getassetscount)
+[OH_Values_GetAssetsCount](#oh_values_getassetscount)
 
 ### OH_Values_GetFloatVectorCount()
 
@@ -734,7 +734,7 @@ int OH_Values_GetFloatVector(OH_Data_Values *values, int index, float *val, size
 
 **参考：**
 
-[OH_Values_GetFloatVectorCount](capi-oh-data-values-h.md#oh_values_getfloatvectorcount)
+[OH_Values_GetFloatVectorCount](#oh_values_getfloatvectorcount)
 
 ### OH_Values_GetUnlimitedIntBand()
 
@@ -795,5 +795,5 @@ int OH_Values_GetUnlimitedInt(OH_Data_Values *values, int index, int *sign, uint
 
 **参考：**
 
-[OH_Values_GetUnlimitedIntBand](capi-oh-data-values-h.md#oh_values_getunlimitedintband)
+[OH_Values_GetUnlimitedIntBand](#oh_values_getunlimitedintband)
 

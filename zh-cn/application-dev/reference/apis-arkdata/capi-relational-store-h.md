@@ -1764,7 +1764,7 @@ int OH_Rdb_SetDistributedTables(OH_Rdb_Store *store, const char *tables[], uint3
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_Rdb_Store](capi-rdb-oh-rdb-store.md) *store | 指向[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)实例的指针。 |
-| const char *tables[] |  要设置的分布式数据库表表名。 |
+| const char *tables[] |  要设置的分布式数据库表的名称。 |
 | uint32_t count | 要设置的分布式数据库表的数量。 |
 | [Rdb_DistributedType](#rdb_distributedtype) type | 表的分布式类型[Rdb_DistributedType](#rdb_distributedtype)。 |
 | const [Rdb_DistributedConfig](capi-rdb-rdb-distributedconfig.md) *config | 表的分布式配置信息[Rdb_DistributedConfig](capi-rdb-rdb-distributedconfig.md)。 |
@@ -1799,7 +1799,7 @@ OH_Cursor *OH_Rdb_FindModifyTime(OH_Rdb_Store *store, const char *tableName, con
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_Rdb_Store](capi-rdb-oh-rdb-store.md) *store | 指向[OH_Rdb_Store](capi-rdb-oh-rdb-store.md)实例的指针。 |
-| const char *tableName | 要查找的分布式数据库表表名。 |
+| const char *tableName | 要查找的分布式数据库表的名称。 |
 | const char *columnName | 指定要查询的数据库表的列名。 |
 | [OH_VObject](capi-rdb-oh-vobject.md) *values | 指定要查询的行的主键。如果数据库表无主键，参数columnName需传入"rowid"，此时values为要查询的数据库表的行号。 |
 
@@ -2422,7 +2422,7 @@ int OH_Rdb_RegisterCorruptedHandler(const OH_Rdb_ConfigV2 *config, void *context
 
 **参考：**
 
-[OH_Rdb_RegisterCorruptedHandler](capi-relational-store-h.md#oh_rdb_registercorruptedhandler)
+[OH_Rdb_RegisterCorruptedHandler](#oh_rdb_registercorruptedhandler)
 
 ### OH_Rdb_UnregisterCorruptedHandler()
 
@@ -2454,7 +2454,7 @@ handler和context必须要和注册时保持一致，否则取消失败。
 
 **参考：**
 
-[OH_Rdb_UnregisterCorruptedHandler](capi-relational-store-h.md#oh_rdb_unregistercorruptedhandler)
+[OH_Rdb_UnregisterCorruptedHandler](#oh_rdb_unregistercorruptedhandler)
 
 ### OH_Rdb_QueryWithoutRowCount()
 
