@@ -2,7 +2,7 @@
 
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @zhushilin0206-->
+<!--Owner: @zhangboren-->
 <!--Designer: @zhangboren-->
 <!--Tester: @TerryTsao-->
 <!--Adviser: @zhang_yixin13-->
@@ -37,6 +37,6 @@
 
 | 名称 | 值   | 说明                 |
 | ---- | ---- | -------------------- |
-| LTR  | 0    | 从左向右布局。       |
-| RTL  | 1    | 从右向左布局。       |
-| Auto<sup>8+</sup> | 2    | 自动布局，跟随系统。 |
+| LTR  | 1    | 从左向右布局。       |
+| RTL  | 0    | 从右向左布局。       |
+| Auto<sup>8+</sup> | undefined    | 自动布局，跟随系统。 |
