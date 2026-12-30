@@ -26,7 +26,7 @@ WebviewController尚未与具体Web组件关联，无法调用需要关联Web组
 
 **处理步骤**
 
-请检查WebviewController对象是否已与Web组件关联，可以通过[onControllerAttached()](./arkts-basic-components-web-events.md#oncontrollerattached10)接口进行检查。<!--RP1--><!--RP1End-->
+请检查WebviewController对象是否已与Web组件关联，可以通过[onControllerAttached()](arkts-basic-components-web-events.md#oncontrollerattached10)接口进行检查。<!--RP1--><!--RP1End-->
 
 
 ## 17100002 URL错误

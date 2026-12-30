@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何创建拍照流、监听photoAssetAvailable回调并保存图片，适用于分段式拍照的开发场景。"
+keywords: [分段式拍照, photoAssetAvailable, PhotoAsset]
+doctype: guide
+status: active
+---
 # 分段式拍照实践(ArkTS)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

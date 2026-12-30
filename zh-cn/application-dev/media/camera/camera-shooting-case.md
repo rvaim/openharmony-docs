@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过ArkTS接口实现拍照的完整流程，包括获取输出流能力、创建拍照流、监听photoAvailable回调并保存到媒体库，适用于拍照功能的开发场景。"
+keywords: [拍照, 拍照流, photoAvailable, PhotoOutput, 图片保存]
+doctype: guide
+status: active
+---
 # 拍照实践(ArkTS)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

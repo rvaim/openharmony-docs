@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍相机应用切后台再回前台时预览画面黑屏的原因分析与排查方法，适用于黑屏问题的排查场景。"
+keywords: [切后台黑屏, 前后台切换, 会话重建, 镜头抢占, OH_CameraInput_OnError, onBackground, 相机恢复]
+doctype: faq
+status: active
+---
 # 相机切后台黑屏问题
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

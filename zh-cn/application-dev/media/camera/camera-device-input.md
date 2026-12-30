@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过ArkTS接口实现创建相机输入流并控制相机设备，适用于相机应用基础操作功能的开发场景。"
+keywords: [设备输入, createCameraInput, CameraInput, 输入流, 相机应用]
+doctype: guide
+status: active
+---
 # 设备输入(ArkTS)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

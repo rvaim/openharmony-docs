@@ -884,11 +884,13 @@ onRenderExited(callback: Callback\<OnRenderExitedEvent\>)
 
 应用渲染进程异常退出时触发该回调。
 
-多个Web组件可能共享单个渲染进程，每个受影响的Web组件都会触发该回调。
-
-应用处理该回调时，可以调用绑定的WebviewController相关接口来恢复页面。例如[refresh](./arkts-apis-webview-WebviewController.md#refresh)、[loadUrl](./arkts-apis-webview-WebviewController.md#loadurl)等。
-
-组件生命周期回调详情可参考[Web组件的生命周期](../../web/web-event-sequence.md)。
+> **说明：**
+>
+> - 多个Web组件可能共享单个渲染进程，每个受影响的Web组件都会触发该回调。
+>
+> - 应用处理该回调时，可以调用绑定的WebviewController相关接口来恢复页面。例如[refresh](./arkts-apis-webview-WebviewController.md#refresh)、[loadUrl](./arkts-apis-webview-WebviewController.md#loadurl)等。
+>
+> - 组件生命周期回调详情可参考[Web组件的生命周期](../../web/web-event-sequence.md)。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -2869,13 +2871,15 @@ onWindowNew(callback: Callback\<OnWindowNewEvent\>)
 
 在开启multiWindowAccess（多窗口访问）属性的情况下，通知应用有新建窗口请求。如需获取更丰富的窗口信息建议使用onWindowNewExt。
 
-若不调用[setWebController](./arkts-basic-components-web-ControllerHandler.md#setwebcontroller9)接口，会造成渲染进程阻塞。
-
-如果没有创建新窗口，调用[setWebController](./arkts-basic-components-web-ControllerHandler.md#setwebcontroller9)接口时设置成null，通知Web没有创建新窗口。
-
-新窗口需避免直接覆盖在原Web组件上，且应与主页面以相同形式明确显示其URL（如地址栏）以防止用户混淆。若无法实现可信的URL可视化管理，则需考虑禁止创建新窗口。
-
-需注意：新窗口请求来源无法可靠追溯，可能由第三方iframe发起，应用需默认采取沙箱隔离、限制权限等防御性措施以确保安全。
+> **说明：**
+>
+> 若不调用[setWebController](./arkts-basic-components-web-ControllerHandler.md#setwebcontroller9)接口，会造成渲染进程阻塞。
+>
+> 如果没有创建新窗口，调用[setWebController](./arkts-basic-components-web-ControllerHandler.md#setwebcontroller9)接口时设置成null，通知Web没有创建新窗口。
+>
+> 新窗口需避免直接覆盖在原Web组件上，且应与主页面以相同形式明确显示其URL（如地址栏）以防止用户混淆。若无法实现可信的URL可视化管理，则需考虑禁止创建新窗口。
+>
+> 新窗口请求来源无法可靠追溯，可能由第三方iframe发起，应用需默认采取沙箱隔离、限制权限等防御性措施以确保安全。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -3806,11 +3810,15 @@ onOverScroll(callback: Callback\<OnOverScrollEvent\>)
 
 onControllerAttached(callback: () => void)
 
-当Controller成功绑定到Web组件时触发该回调，并且该Controller必须为WebviewController，且禁止在该事件回调前调用Web组件相关的接口，否则会抛出js-error异常。
+当Controller成功绑定到Web组件时触发该回调。
 
-因该回调调用时网页还未加载，无法在回调中使用有关操作网页的接口，例如[zoomIn](./arkts-apis-webview-WebviewController.md#zoomin)、[zoomOut](./arkts-apis-webview-WebviewController.md#zoomout)等，可以使用[loadUrl](./arkts-apis-webview-WebviewController.md#loadurl)、[getWebId](./arkts-apis-webview-WebviewController.md#getwebid)等操作网页不相关的接口。
-
-组件生命周期详情可参考[Web组件的生命周期](../../web/web-event-sequence.md)。
+> **说明：**
+>
+> 该Controller必须为WebviewController，且禁止在该事件回调前调用Web组件相关的接口，否则会抛出js-error异常。
+>
+> 因该回调调用时网页还未加载，无法在回调中使用有关操作网页的接口，例如[zoomIn](./arkts-apis-webview-WebviewController.md#zoomin)、[zoomOut](./arkts-apis-webview-WebviewController.md#zoomout)等，可以使用[loadUrl](./arkts-apis-webview-WebviewController.md#loadurl)、[getWebId](./arkts-apis-webview-WebviewController.md#getwebid)等操作网页不相关的接口。
+>
+> 组件生命周期详情可参考[Web组件的生命周期](../../web/web-event-sequence.md)。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -4540,7 +4548,7 @@ onInterceptKeyboardAttach(callback: WebKeyboardCallback)
   @Component
   struct WebComponent {
     controller: webview.WebviewController = new webview.WebviewController();
-    webKeyboardController: WebKeyboardController = new WebKeyboardController()
+    webKeyboardController: WebKeyboardController = new WebKeyboardController();
     inputAttributeMap: Map<string, number> = new Map([
         ['UNSPECIFIED', inputMethodEngine.ENTER_KEY_TYPE_UNSPECIFIED],
         ['GO', inputMethodEngine.ENTER_KEY_TYPE_GO],
@@ -4592,18 +4600,18 @@ onInterceptKeyboardAttach(callback: WebKeyboardCallback)
     build() {
       Column() {
         Web({ src: $rawfile('index.html'), controller: this.controller })
-        .onInterceptKeyboardAttach((KeyboardCallbackInfo) => {
+        .onInterceptKeyboardAttach((keyboardCallbackInfo) => {
           // option初始化，默认使用系统默认键盘
           let option: WebKeyboardOptions = {
             useSystemKeyboard: true,
           };
-          if (!KeyboardCallbackInfo) {
+          if (!keyboardCallbackInfo) {
             return option;
           }
 
           // 保存WebKeyboardController，使用自定义键盘时候，需要使用该handler控制输入、删除、软键盘关闭等行为
-          this.webKeyboardController = KeyboardCallbackInfo.controller
-          let attributes: Record<string, string> = KeyboardCallbackInfo.attributes
+          this.webKeyboardController = keyboardCallbackInfo.controller
+          let attributes: Record<string, string> = keyboardCallbackInfo.attributes
           // 遍历attributes
           let attributeKeys = Object.keys(attributes)
           for (let i = 0; i < attributeKeys.length; i++) {
@@ -5439,13 +5447,13 @@ onRenderExited(callback: (event?: { detail: object }) => boolean)
 
 应用渲染进程因错误或崩溃退出时触发回调。
 
-多个Web组件可能共享单个渲染进程，每个受影响的Web组件都会触发该回调。
-
-应用处理该回调时，可以调用绑定的WebviewController接口来恢复页面。例如[refresh](./arkts-apis-webview-WebviewController.md#refresh)、[loadUrl](./arkts-apis-webview-WebviewController.md#loadurl)等。
-
-详情可参考[Web组件的生命周期](../../web/web-event-sequence.md)。
-
 > **说明：**
+>
+> 多个Web组件可能共享单个渲染进程，每个受影响的Web组件都会触发该回调。
+>
+> 应用处理该回调时，可以调用绑定的WebviewController接口来恢复页面。例如[refresh](./arkts-apis-webview-WebviewController.md#refresh)、[loadUrl](./arkts-apis-webview-WebviewController.md#loadurl)等。
+>
+> 详情可参考[Web组件的生命周期](../../web/web-event-sequence.md)。
 >
 > 从API version 8开始支持，从API version 9开始废弃，建议使用[onRenderExited<sup>9+</sup>](#onrenderexited9)代替。
 

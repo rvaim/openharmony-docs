@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过NDK接口获取相机管理器、查询相机设备列表，适用于相机应用的开发场景。"
+keywords: [相机管理, NDK, OH_Camera_GetCameraManager, 相机设备]
+doctype: guide
+status: active
+---
 # 相机管理(C/C++)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

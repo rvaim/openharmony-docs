@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍色彩空间的查询与配置方法，用于定位图片或视频偏色、过曝等问题，适用于相机效果异常的排查场景。"
+keywords: [色彩空间, 偏色, 过曝, getActiveColorSpace, SDR, HDR, ImageReceiver, NativeWindow]
+doctype: faq
+status: active
+---
 # 色彩空间配置异常问题
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

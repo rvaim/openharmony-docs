@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍延时配流、快速缩略图和预热启动三项优化方法，实现相机启动与出图速度的提升，适用于相机应用性能优化的开发场景。"
+keywords: [性能优化, 延时配流, 快速缩略图, 预热启动, createDeferredPreviewOutput, 启动速度]
+doctype: guide
+status: active
+---
 # 性能提升实践(仅对系统应用开放)(ArkTS)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

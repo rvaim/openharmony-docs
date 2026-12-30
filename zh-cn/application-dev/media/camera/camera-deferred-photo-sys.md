@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍分段式拍照能力查询、启动和缩略图存入媒体库的方法，实现高性能拍照并降低拍照响应时延，适用于高性能拍照功能的开发场景。"
+keywords: [高性能拍照, 分段式拍照, 系统应用, 缩略图, 媒体库]
+doctype: guide
+status: active
+---
 # 高性能拍照(仅对系统应用开放)(ArkTS)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

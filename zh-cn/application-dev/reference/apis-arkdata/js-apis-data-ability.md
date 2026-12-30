@@ -31,7 +31,7 @@ createRdbPredicates(name: string, dataAbilityPredicates: DataAbilityPredicates):
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| name | string | 是 | 数据库表中的表名，不能为空字符串。 |
+| name | string | 是 | 数据库表名，不能为空字符串。 |
 | dataAbilityPredicates | [DataAbilityPredicates](#dataabilitypredicates) | 是 | DataAbility谓词。 |
 
 **返回值：**
@@ -44,7 +44,7 @@ createRdbPredicates(name: string, dataAbilityPredicates: DataAbilityPredicates):
 
   ```js
   let dataAbilityPredicates = new dataAbility.DataAbilityPredicates();
-  dataAbilityPredicates.equalTo("NAME", "Rose");
+  dataAbilityPredicates.equalTo('NAME', 'Rose');
   // EMPLOYEE是使用关系型数据库创建的表。
   let predicates = dataAbility.createRdbPredicates("EMPLOYEE", dataAbilityPredicates);
   ```
@@ -394,7 +394,7 @@ glob(field: string, value: string): DataAbilityPredicates
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
 | field | string | 是 | 数据库表中的列名，不能为空字符串。 |
-| value | string | 是 | 指示要与谓词匹配的值。 |
+| value | string | 是 | 指示要与谓词匹配的值。<br>支持通配符，*表示0个、1个或多个数字或字符，?表示1个数字或字符。 |
 
 **返回值：**
 
@@ -693,6 +693,7 @@ offsetAs(rowOffset: number): DataAbilityPredicates
 | rowOffset | number | 是 | 返回结果的起始位置。传入正整数时从指定位置开始返回；传入值小于等于0时，查询结果将从第一个元素位置返回。 |
 
 **返回值：**
+
 | 类型 | 说明 |
 | -------- | -------- |
 | [DataAbilityPredicates](#dataabilitypredicates) | 返回具有指定返回结果起始位置的谓词。 |
@@ -788,7 +789,7 @@ export default class EntryAbility extends UIAbility {
     // ...
 
     let dataAbilityPredicates = new dataAbility.DataAbilityPredicates();
-    dataAbilityPredicates.indexedBy("SALARY_INDEX");
+    dataAbilityPredicates.indexedBy('SALARY_INDEX');
 
     // ...
   }

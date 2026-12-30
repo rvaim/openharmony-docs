@@ -536,7 +536,9 @@ multiWindowAccess(multiWindow: boolean)
 
 设置是否开启多窗口权限。当属性没有显式调用时，默认不开启。
 
-使能多窗口权限时，需要实现onWindowNew事件，示例代码参考[onWindowNew](./arkts-basic-components-web-events.md#onwindownew9)。
+> **说明：**
+>
+> 使能多窗口权限时，需要实现onWindowNew事件，示例代码参考[onWindowNew](./arkts-basic-components-web-events.md#onwindownew9)。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -544,7 +546,7 @@ multiWindowAccess(multiWindow: boolean)
 
 | 参数名         | 类型    | 必填   | 说明         |
 | ----------- | ------- | ---- | ------------ |
-| multiWindow | boolean | 是    | 设置是否开启多窗口权限。<br>true表示开启，false表示不开启。 |
+| multiWindow | boolean | 是    | 设置是否开启多窗口权限。<br>true表示开启，false表示不开启。<br>传入undefined或null时为false。 |
 
 ## horizontalScrollBarAccess<sup>9+</sup>
 
@@ -1526,7 +1528,7 @@ struct NewWebViewComp {
                 })
                 .onActivateContent(() => {
                     // 该Web需要展示到前台，建议应用在这里进行tab或window切换的动作
-                    console.info("NewWebViewComp onActivateContent")
+                    console.info("NewWebViewComp onActivateContent");
                 })
         }
     }
@@ -2738,7 +2740,7 @@ onAdsBlocked(callback: OnAdsBlockedCallback)
 
 keyboardAvoidMode(mode: WebKeyboardAvoidMode)
 
-Web组件自定义软件键盘避让模式。
+Web组件自定义软键盘避让模式。
 
 当UIContext设置的键盘避让模式为[KeyboardAvoidMode.RESIZE](../apis-arkui/arkts-apis-uicontext-e.md#keyboardavoidmode11)模式时，该接口功能不生效。
 
@@ -2748,7 +2750,7 @@ Web组件自定义软件键盘避让模式。
 
 | 参数名              | 类型                              | 必填   | 说明          |
 | ------------------- | ------------------------------   | ------ | ------------- |
-| mode | [WebKeyboardAvoidMode](./arkts-basic-components-web-e.md#webkeyboardavoidmode12) | 是     | Web软键盘避让模式。<br>嵌套滚动场景下不推荐使用web软键盘避让，包括RESIZE_VISUAL与RESIZE_CONTENT。<br>默认值：`WebKeyboardAvoidMode.RESIZE_CONTENT`避让行为。|
+| mode | [WebKeyboardAvoidMode](./arkts-basic-components-web-e.md#webkeyboardavoidmode12) | 是     |  Web软键盘避让模式。<br>嵌套滚动场景下建议使用整窗避让，使用Web软键盘避让的RESIZE_VISUAL与RESIZE_CONTENT模式会导致Web组件在避让过程中改变自身尺寸，进而导致嵌套滚动的offset需要重新测量。<br>默认值：`WebKeyboardAvoidMode.RESIZE_CONTENT`。|
 
 **示例：**
 
@@ -3427,7 +3429,9 @@ ArkWeb内核在解析HTML文档结构时采取分段解析策略，旨在避免�
 
 开启优化后，ArkWeb内核将不仅检查解析时间是否超出限制，还会额外判断解析的Token（HTML文档的最小解析单位，例如`<div>`、`attr="xxx"`等）数量是否超过内核规定的阈值，并下调此阈值。当页面的FCP（First Contentful Paint 首次内容绘制）触发时会恢复成默认的中断判断逻辑。这将使得网页在FCP到来之前的解析操作更频繁，从而提高首帧内容被提前解析完成并进入渲染阶段的可能性，同时有效缩减首帧渲染的工作量，最终实现FCP时间提前。
 
-由于页面的FCP触发时会恢复成默认分段解析逻辑，因此分段解析HTML优化仅对每个Web组件加载的首个页面生效。
+> **说明：**
+>
+> 由于页面的FCP触发时会恢复成默认分段解析逻辑，因此分段解析HTML优化仅对每个Web组件加载的首个页面生效。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -3447,7 +3451,7 @@ ArkWeb内核在解析HTML文档结构时采取分段解析策略，旨在避免�
   @Entry
   @Component
   struct WebComponent {
-    controller: webview.WebviewController = new webview.WebviewController()
+    controller: webview.WebviewController = new webview.WebviewController();
     build() {
       Column() {
         Web({ src: 'www.example.com', controller: this.controller })

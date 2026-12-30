@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过ArkTS接口获取轻量图片，再由系统处理为全质量图并保存到媒体库，适用于拍照功能的开发场景。"
+keywords: [分段式拍照, PhotoAsset, 全质量图, 图像增强, 轻量处理图片]
+doctype: guide
+status: active
+---
 # 分段式拍照(ArkTS)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

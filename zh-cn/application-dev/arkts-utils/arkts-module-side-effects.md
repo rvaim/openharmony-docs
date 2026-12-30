@@ -585,11 +585,11 @@ ServiceManager is inited.
 
 如果进行import路径展开，展开后的代码为：
 
-<!-- @[ServiceManagerIndex](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSModule/expandPathSideEffects/entry/src/main/ets/pages/Index.ets) -->
+<!-- @[SideEffectServiceManagerIndex](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTSModule/expandPathSideEffects/entry/src/main/ets/pages/sideEffectIndex.ets) -->
 
 ``` TypeScript
-// src/main/ets/pages/Index.ets
-import { serviceManager } from 'servicemanagerhar/src/main/ets/OpServiceManager'
+// src/main/ets/pages/sideEffectIndex.ets
+import { serviceManager } from 'servicemanagerhar/src/main/ets/ServiceManager'
 
 serviceManager.print();
 ```

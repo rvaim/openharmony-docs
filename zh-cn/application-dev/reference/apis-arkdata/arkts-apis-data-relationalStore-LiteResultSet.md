@@ -64,7 +64,7 @@ async function getColumnNamesExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     // 联表查询EMPLOYEE1和EMPLOYEE2，并获取重名的列名。store为获取到的RdbStore实例。
-    resultSet = await store.querySqlWithoutRowCount("SELECT e1.NAME, e2.NAME, e1.AGE, e2.AGE FROM EMPLOYEE1 e1 LEFT JOIN EMPLOYEE2 e2 ON e1.SALARY=e2.SALARY");
+    resultSet = await store.querySqlWithoutRowCount('SELECT e1.NAME, e2.NAME, e1.AGE, e2.AGE FROM EMPLOYEE1 e1 LEFT JOIN EMPLOYEE2 e2 ON e1.SALARY=e2.SALARY');
     if (resultSet != undefined) {
       const names = resultSet.getColumnNames();
       resultSet!.close();
@@ -115,7 +115,7 @@ getColumnIndex(columnName: string): number
 **示例：**
 
 ```ts
-async function getColumnIndexExample(store : relationalStore.RdbStore){
+async function getColumnIndexExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     resultSet = await store.querySqlWithoutRowCount('select * from EMPLOYEE where name = ?', ["Rose"]);
@@ -173,7 +173,7 @@ getColumnName(columnIndex: number): string
 **示例：**
 
 ```ts
-async function getColumnNameExample(store : relationalStore.RdbStore){
+async function getColumnNameExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     resultSet = await store.querySqlWithoutRowCount('select * from EMPLOYEE where name = ?', ["Rose"]);
@@ -232,7 +232,7 @@ getColumnType(columnIdentifier: number | string): Promise\<ColumnType>
 **示例：**
 
 ```ts
-async function getColumnTypeExample(store : relationalStore.RdbStore){
+async function getColumnTypeExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     resultSet = await store.querySqlWithoutRowCount('select * from EMPLOYEE where name = ?', ["Rose"]);
@@ -299,7 +299,7 @@ getColumnTypeSync(columnIdentifier: number | string): ColumnType
 **示例：**
 
 ```ts
-async function getColumnTypeSyncExample(store : relationalStore.RdbStore){
+async function getColumnTypeSyncExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     resultSet = await store.querySqlWithoutRowCount('select * from EMPLOYEE where name = ?', ["Rose"]);
@@ -360,7 +360,7 @@ goToNextRow(): boolean
 **示例：**
 
 ```ts
-async function goToNextRowExample(store : relationalStore.RdbStore) {
+async function goToNextRowExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     resultSet = await store.querySqlWithoutRowCount('select * from EMPLOYEE where name = ?', ["Rose"]);
@@ -411,7 +411,7 @@ getValue(columnIndex: number): ValueType
 **示例：**
 
 ```ts
-async function getValueExample(store : relationalStore.RdbStore) {
+async function getValueExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     resultSet = await store.querySqlWithoutRowCount('select * from EMPLOYEE where name = ?', ["Rose"]);
@@ -465,7 +465,7 @@ getBlob(columnIndex: number): Uint8Array
 **示例：**
 
 ```ts
-async function getBlobExample(store : relationalStore.RdbStore) {
+async function getBlobExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     resultSet = await store.querySqlWithoutRowCount('select * from EMPLOYEE where name = ?', ["Rose"]);
@@ -488,7 +488,7 @@ getString(columnIndex: number): string
 
 如果当前列中的值为INTEGER、DOUBLE、TEXT、BLOB类型，会以字符串形式返回指定值；如果该列内容为空，则会返回空字符串""。<br>
 如果当前列中的值为DOUBLE类型，可能存在精度的丢失，建议使用[getDouble](#getdouble23)接口获取。<br>
-如果当前列的数据类型为ASSET、ASSETS、FLOATVECTOR、BIGINT类型，会返回14800041。
+如果当前列的数据类型为ASSET、ASSETS、FLOATVECTOR、BIGINT类型，会抛出错误码14800041。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -520,7 +520,7 @@ getString(columnIndex: number): string
 **示例：**
 
 ```ts
-async function getStringExample(store : relationalStore.RdbStore) {
+async function getStringExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     resultSet = await store.querySqlWithoutRowCount('select * from EMPLOYEE where name = ?', ["Rose"]);
@@ -544,7 +544,7 @@ getLong(columnIndex: number): number
 如果当前列的数据类型为INTEGER、DOUBLE、TEXT会转成Long类型返回指定值，非数字的TEXT、BLOB类型会返回0。如果该列内容为空时，会返回0。<br>
 如果当前列的数据类型为INTEGER，值大于Number.MAX_SAFE_INTEGER 或小于Number.MIN_SAFE_INTEGER时，如果不希望丢失精度，建议使用[getString](#getstring23)接口获取。<br>
 如果当前列的数据类型为DOUBLE时，如果不希望丢失精度，建议使用[getDouble](#getdouble23)接口获取。<br>
-如果当前列的数据类型为ASSET、ASSETS、FLOATVECTOR、BIGINT类型，会返回14800041。
+如果当前列的数据类型为ASSET、ASSETS、FLOATVECTOR、BIGINT类型，会抛出错误码14800041。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -576,7 +576,7 @@ getLong(columnIndex: number): number
 **示例：**
 
 ```ts
-async function getLongExample(store : relationalStore.RdbStore) {
+async function getLongExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     resultSet = await store.querySqlWithoutRowCount('select * from EMPLOYEE where name = ?', ["Rose"]);
@@ -598,7 +598,7 @@ getDouble(columnIndex: number): number
 以double形式获取当前行中指定列的值。
 
 如果当前列的数据类型为INTEGER、DOUBLE、TEXT会转成double类型返回指定值，非数字的TEXT、BLOB类型会返回0.0。如果该列内容为空时，会返回0.0。<br>
-如果当前列的数据类型为ASSET、ASSETS、FLOATVECTOR、BIGINT类型，会返回14800041。<br>
+如果当前列的数据类型为ASSET、ASSETS、FLOATVECTOR、BIGINT类型，会抛出错误码14800041。<br>
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -630,7 +630,7 @@ getDouble(columnIndex: number): number
 **示例：**
 
 ```ts
-async function getDoubleExample(store : relationalStore.RdbStore) {
+async function getDoubleExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     resultSet = await store.querySqlWithoutRowCount('select * from EMPLOYEE where name = ?', ["Rose"]);
@@ -651,7 +651,7 @@ getAsset(columnIndex: number): Asset
 
 以[Asset](arkts-apis-data-relationalStore-i.md#asset10)形式获取当前行中指定列的值。
 
-如果当前列的数据类型为Asset类型，会以Asset类型返回指定值；如果当前列中的值为null时，会返回null；如果当前列的数据类型非Asset类型，则返回14800041。
+如果当前列的数据类型为Asset类型，会以Asset类型返回指定值；如果当前列中的值为null时，会返回null；如果当前列的数据类型非Asset类型，则会抛出错误码14800041。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -683,7 +683,7 @@ getAsset(columnIndex: number): Asset
 **示例：**
 
 ```ts
-async function getAssetExample(store : relationalStore.RdbStore) {
+async function getAssetExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     resultSet = await store.querySqlWithoutRowCount('select * from EMPLOYEE where name = ?', ["Rose"]);
@@ -704,7 +704,7 @@ getAssets(columnIndex: number): Assets
 
 以[Assets](arkts-apis-data-relationalStore-t.md#assets10)形式获取当前行中指定列的值。
 
-如果当前列的数据类型为Assets类型，会以Assets类型返回指定值；如果当前列中的值为null时，会返回null；如果当前列的数据类型非Assets类型，则返回14800041。
+如果当前列的数据类型为Assets类型，会以Assets类型返回指定值；如果当前列中的值为null时，会返回null；如果当前列的数据类型非Assets类型，则会抛出错误码14800041。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -736,7 +736,7 @@ getAssets(columnIndex: number): Assets
 **示例：**
 
 ```ts
-async function getAssetsExample(store : relationalStore.RdbStore) {
+async function getAssetsExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     resultSet = await store.querySqlWithoutRowCount('select * from EMPLOYEE where name = ?', ["Rose"]);
@@ -786,7 +786,7 @@ getRow(): ValuesBucket
 **示例：**
 
 ```ts
-async function getRowExample(store : relationalStore.RdbStore) {
+async function getRowExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     resultSet = await store.querySqlWithoutRowCount('select * from EMPLOYEE where name = ?', ["Rose"]);
@@ -837,11 +837,11 @@ getCurrentRowData(): RowData
 **示例：**
 
 ```ts
-async function getCurrentRowDataExample(store : relationalStore.RdbStore) {
+async function getCurrentRowDataExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     // 联表查询EMPLOYEE1和EMPLOYEE2，并获取当前行包含重名列名的值。store为获取到的RdbStore实例。
-    resultSet = await store.querySqlWithoutRowCount("SELECT e1.NAME, e2.NAME, e1.AGE, e2.AGE FROM EMPLOYEE1 e1 LEFT JOIN EMPLOYEE2 e2 ON e1.SALARY=e2.SALARY");
+    resultSet = await store.querySqlWithoutRowCount('SELECT e1.NAME, e2.NAME, e1.AGE, e2.AGE FROM EMPLOYEE1 e1 LEFT JOIN EMPLOYEE2 e2 ON e1.SALARY=e2.SALARY');
     if (resultSet != undefined) {
       resultSet.goToNextRow();
       const rowData = resultSet.getCurrentRowData();
@@ -897,7 +897,7 @@ getRows(maxCount: number, position?: number): Promise<Array\<ValuesBucket>>
 **示例：**
 
 ```ts
-async function getRowsExample(store : relationalStore.RdbStore) {
+async function getRowsExample(store: relationalStore.RdbStore) {
   // 以查到100条数据为例
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
@@ -977,11 +977,11 @@ getRowsData(maxCount: number, position?: number): Promise\<RowsData>
 **示例：**
 
 ```ts
-async function getRowsDataExample(store : relationalStore.RdbStore) {
+async function getRowsDataExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     // 联表查询EMPLOYEE1和EMPLOYEE2，并获取多行包含重名列名的值。store为获取到的RdbStore实例。
-    resultSet = await store.querySqlWithoutRowCount("SELECT e1.NAME, e2.NAME, e1.AGE, e2.AGE FROM EMPLOYEE1 e1 LEFT JOIN EMPLOYEE2 e2 ON e1.SALARY=e2.SALARY");
+    resultSet = await store.querySqlWithoutRowCount('SELECT e1.NAME, e2.NAME, e1.AGE, e2.AGE FROM EMPLOYEE1 e1 LEFT JOIN EMPLOYEE2 e2 ON e1.SALARY=e2.SALARY');
     // 以查到50条数据为例
     // 示例1：仅指定maxCount
     if (resultSet != undefined) {
@@ -1065,7 +1065,7 @@ isColumnNull(columnIndex: number): boolean
 **示例：**
 
 ```ts
-async function isColumnNullExample(store : relationalStore.RdbStore) {
+async function isColumnNullExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     resultSet = await store.querySqlWithoutRowCount('select * from EMPLOYEE where name = ?', ["Rose"]);
@@ -1093,7 +1093,7 @@ close(): void
 **示例：**
 
 ```ts
-async function closeExample(store : relationalStore.RdbStore) {
+async function closeExample(store: relationalStore.RdbStore) {
   try {
     let resultSet: relationalStore.LiteResultSet | undefined;
     resultSet = await store.querySqlWithoutRowCount('select * from EMPLOYEE where name = ?', ["Rose"]);

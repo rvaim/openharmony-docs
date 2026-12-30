@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过ArkTS接口实现录像的完整流程，包括获取输出流能力、创建录像流、会话管理与释放资源，适用于录像功能的开发场景。"
+keywords: [录像, 录像流, AVRecorder, VideoOutput, 视频保存]
+doctype: guide
+status: active
+---
 # 录像实践(ArkTS)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

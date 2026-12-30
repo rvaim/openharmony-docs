@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍相机输入、相机管理器、捕获会话、输出能力等核心术语的中英文释义，适用于相机开发术语的查阅场景。"
+keywords: [术语, 相机输入, 相机管理器, 捕获会话, 相机输出, 曝光模式, 帧率范围]
+doctype: glossary
+status: active
+---
 # Camera Kit术语
 
 <!--Kit: Camera Kit-->
