@@ -6,7 +6,7 @@
 <!--Tester: @Aullar-->
 <!--Adviser: @hu-zhiqiang1-->
 
-Mechanic Kit（机械设备管理服务）提供与机械体设备交互能力的API集合。从API version 20起，应用可使用Mechanic Kit控制机械体设备。Mechanic Kit 提供了完整的三方机械体设备配件集成方案，满足手机与云台等设备间的交互需求。
+Mechanic Kit（机械设备管理服务）是一套用于机械体设备交互的能力集合。从API version 20起，应用可通过mechanicManager模块发现、连接并控制云台等机械体设备。Mechanic Kit为三方机械体配件提供完整的集成方案，帮助开发者快速构建手机与云台间的目标跟踪、精准转动等设备交互应用，带来更智能、稳定的拍摄体验。
 
 Mechanic Kit 通过 `mechanicManager` 模块，实现设备连接管理、目标追踪<!--Del-->和状态监控，支持精准控制<!--DelEnd-->，帮助开发者构建高质量的设备交互应用。
 
