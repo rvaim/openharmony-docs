@@ -1918,7 +1918,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 
   try {
       let albumId: number = await phAccessHelper.getAlbumIdByLpath('/DCIM/Camera');
-      console.info('getAlbumIdByLpath success, albumId: ${albumId}');
+      console.info('getAlbumIdByLpath successfully, albumId: ${albumId}');
     } catch (err) {
       console.error(`getAlbumIdByLpath failed: ${err.code}, ${err.message}`);
     }
