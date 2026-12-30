@@ -56,9 +56,9 @@ enum OH_NativeBuffer_ColorSpace
 
 OH_NativeBuffer的颜色空间。
 
-从API version 12开始，此枚举由native_buffer.h移动至此头文件。
+从API版本12开始，此枚举由native_buffer.h移动至此头文件。
 
-API version 12之前，使用该枚举请引用native_buffer.h头文件；从API version 12开始，引用native_buffer.h或buffer_common.h均可正常使用该枚举。
+API版本12之前，使用该枚举请引用native_buffer.h头文件；从API版本12开始，引用native_buffer.h或buffer_common.h均可正常使用该枚举。
 
 **系统能力：** SystemCapability.Graphic.Graphic2D.NativeBuffer
 
