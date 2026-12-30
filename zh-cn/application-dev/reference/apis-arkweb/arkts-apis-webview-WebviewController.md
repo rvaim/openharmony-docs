@@ -505,7 +505,7 @@ struct WebComponent {
             this.controller.loadData(
               "<html><body bgcolor=\"white\">Source:<pre>source</pre></body></html>",
               "text/html",
-              // baseUrl与historyUrl同时为空时，非"base64"取值不会作为charset生效，此处直接传入原始HTML即可渲染。
+              // baseUrl与historyUrl同时为空时，非"base64"取值不会作为charset生效。
               "UTF-8"
             );
           } catch (error) {
