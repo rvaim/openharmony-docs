@@ -8865,10 +8865,6 @@ setTouchableAreas(rects: Array&lt;Rect&gt;): Promise&lt;void&gt;
 
 **需要权限：** ohos.permission.SET_WINDOW_TOUCH_AREAS
 
-**设备行为差异：**
-
-在PC/2in1设备、Tablet设备的[电脑模式](../../windowmanager/window-terminology.md#pc-mode电脑模式)下，当窗口的大小或位置发生变化后，通过该接口设置的可触摸区域不会被重置；在其他设备和其他模式下，当窗口的大小或位置发生变化后，通过该接口设置的可触摸区域会被重置，需调用此接口重新设置。
-
 **参数：**
 
 | 参数名       | 类型                          | 必填 | 说明                           |
