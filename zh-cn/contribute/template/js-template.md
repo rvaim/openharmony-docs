@@ -274,12 +274,14 @@ import { call } from '@kit.TelephonyKit';
 
 **错误码**：（可选，如不涉及可删除）
 
-以下错误码的详细介绍请参见[ohos.window(窗口)错误码]()。*（链接到对应模块的“错误码参考”文档）*
+以下错误码的详细介绍请参见[通用错误码]()、[窗口错误码]()和[屏幕错误码]()。*（链接到对应模块的“错误码参考”文档）*
 
 | 错误码ID | 错误信息（此处仅提供错误抛出的关键信息） |
 | -------- | ---------------------------------------- |
+| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 1300001  | This is a repeat operation. <br>适用版本：x-y （SDK注释中错误码如标记为[since x-y]时，采用此方式。）        |
 | 1300002  | This window state is abnormal. <br>适用版本：y+  （SDK注释中错误码如标记为[since y]时，采用此方式。）   |
+| 1400001 | Invalid display or screen.  |
 
 **示例：**
 
@@ -555,6 +557,7 @@ getStringSync(resId: number, ...args: Array<string | number>): string
 
 | 变更说明                                                                 | 日期         |
 | ----------------------------------------------------------------------- | ------------ |
+| 错误码字段增加样例。 | 2026/12/24 |
 | 增加错误码适用版本格式的写法。 | 2026/05/21 |
 | 增加API版本26.0.0后，三段式版本说明的写法。 | 2026/03/20 |
 | @deprecated标签说明细化，补充表格中的写法。 | 2025/12/03 |
