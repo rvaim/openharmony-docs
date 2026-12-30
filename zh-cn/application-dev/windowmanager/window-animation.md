@@ -38,7 +38,7 @@
 
    通过[getTransitionController()](../reference/apis-arkui/js-apis-window-sys.md#gettransitioncontroller9)接口获取控制器。后续的动画操作都由属性转换控制器来完成。
 
-   <!-- @[window_animation_config](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/WindowAnimationSample/entry/src/main/ets/pages/AnimationConfig.ts) --> 
+   <!-- @[window_animation_config](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/WindowAnimationSample/entry/src/main/ets/pages/AnimationConfig.ts) -->
    
    ``` TypeScript
    import { window } from '@kit.ArkUI';
@@ -47,10 +47,10 @@
      private animationForShownCallFunc_: ((context : window.TransitionContext) => void) | undefined = undefined;
      private animationForHiddenCallFunc_: ((context : window.TransitionContext) => void) | undefined = undefined;
    
-     ShowWindowWithCustomAnimation(windowClass: window.Window, callback: (context : window.TransitionContext) => void) {
+     showWindowWithCustomAnimation(windowClass: window.Window, callback: (context : window.TransitionContext) => void): void {
        if (!windowClass) {
          console.error('windowClass is undefined');
-         return false;
+         return;
        }
        this.animationForShownCallFunc_ = callback;
        // 1.获取窗口属性转换控制器。
@@ -70,7 +70,7 @@
 
    通过动画函数[animateTo()](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#animateto)配置具体的属性动画，可通过[opacity()](../reference/apis-arkui/js-apis-window-sys.md#opacity9)设置窗口不透明度，通过[scale()](../reference/apis-arkui/js-apis-window-sys.md#scale9)设置缩放参数，通过[rotate()](../reference/apis-arkui/js-apis-window-sys.md#rotate9)设置旋转参数，通过[translate()](../reference/apis-arkui/js-apis-window-sys.md#translate9)设置平移参数。
 
-   <!-- @[window_animation_show](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/WindowAnimationSample/entry/src/main/ets/pages/WindowAnimationDemo.ets) --> 
+   <!-- @[window_animation_show](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/WindowAnimationSample/entry/src/main/ets/pages/WindowAnimationDemo.ets) -->
    
    ``` TypeScript
    import { window } from '@kit.ArkUI';
@@ -86,7 +86,7 @@
        let animationConfig = new AnimationConfig();
        try {
          // 设置窗口显示过程动画效果
-         animationConfig?.ShowWindowWithCustomAnimation(systemTypeWindow, (context : window.TransitionContext)=>{
+         animationConfig?.showWindowWithCustomAnimation(systemTypeWindow, (context : window.TransitionContext)=>{
            let toWindow = context.toWindow;
            let sysWindowUIContext = systemTypeWindow.getUIContext();
            // 2.配置具体的属性动画
@@ -120,7 +120,7 @@
            console.info('complete transition end');
          });
        } catch (error) {
-         console.error(`ShowWindowWithCustomAnimation error code: ${error.code}, message: ${error.message}` );
+         console.error(`showWindowWithCustomAnimation error code: ${error.code}, message: ${error.message}` );
        }
      }
      // ...
@@ -131,7 +131,7 @@
 
    通过[completeTransition()](../reference/apis-arkui/js-apis-window-sys.md#completetransition9)传入true来设置属性转换的最终完成状态。如果传入false，则表示撤销本次转换。
 
-   <!-- @[window_animation_complete_transition](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/WindowAnimationSample/entry/src/main/ets/pages/WindowAnimationDemo.ets) --> 
+   <!-- @[window_animation_complete_transition](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/WindowAnimationSample/entry/src/main/ets/pages/WindowAnimationDemo.ets) -->
    
    ``` TypeScript
    struct WindowAnimationDemo {
@@ -140,7 +140,7 @@
        // ...
        try {
          // 设置窗口显示过程动画效果
-         animationConfig?.ShowWindowWithCustomAnimation(systemTypeWindow, (context : window.TransitionContext)=>{
+         animationConfig?.showWindowWithCustomAnimation(systemTypeWindow, (context : window.TransitionContext)=>{
            let toWindow = context.toWindow;
            let sysWindowUIContext = systemTypeWindow.getUIContext();
            // 2.配置具体的属性动画
@@ -157,7 +157,7 @@
            console.info('complete transition end');
          });
        } catch (error) {
-         console.error(`ShowWindowWithCustomAnimation error code: ${error.code}, message: ${error.message}` );
+         console.error(`showWindowWithCustomAnimation error code: ${error.code}, message: ${error.message}` );
        }
      }
      // ...
@@ -168,7 +168,7 @@
 
    调用[showWithAnimation()](../reference/apis-arkui/js-apis-window-sys.md#showwithanimation9)接口，来显示窗口并播放动画。调用[hideWithAnimation()](../reference/apis-arkui/js-apis-window-sys.md#hidewithanimation9)接口，来隐藏窗口并播放动画。
 
-   <!-- @[window_animation_play](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/WindowAnimationSample/entry/src/main/ets/pages/AnimationConfig.ts) --> 
+   <!-- @[window_animation_play](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/WindowAnimationSample/entry/src/main/ets/pages/AnimationConfig.ts) -->
    
    ``` TypeScript
    import { window } from '@kit.ArkUI';
@@ -177,7 +177,7 @@
      private animationForShownCallFunc_: ((context : window.TransitionContext) => void) | undefined = undefined;
      private animationForHiddenCallFunc_: ((context : window.TransitionContext) => void) | undefined = undefined;
    
-     ShowWindowWithCustomAnimation(windowClass: window.Window, callback: (context : window.TransitionContext) => void) {
+     showWindowWithCustomAnimation(windowClass: window.Window, callback: (context : window.TransitionContext) => void): void {
        // ...
        // 窗口显示时的自定义动画配置。
        controller.animationForShown = (context : window.TransitionContext)=> {
