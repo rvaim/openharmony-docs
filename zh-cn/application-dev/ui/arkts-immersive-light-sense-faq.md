@@ -171,7 +171,7 @@ Button('Click Me')
   })
 ```
 
-### Dialog、Toast等组件默认没有材质效果
+### Dialog或Toast组件默认没有材质效果
 
 **问题现象**
 

@@ -14,7 +14,8 @@
 
 沉浸式系统材质影响的区域越大，需要处理的像素越多，功耗越高。应避免在单个超大尺寸区域上使用沉浸式系统材质，也应避免在大量小区域上重复使用沉浸式系统材质；推荐在Navigation顶部标题栏和底部Tabs区域中少量使用，优先将沉浸式系统材质限定在需要凸显的局部区域中。
 
-沉浸光感开启后，各组件的生效范围请参见[沉浸光感简介](arkts-immersive-light-sense-overview.md#约束与限制)。
+> **说明：**
+> 沉浸光感开启后，各组件的生效范围请参见[沉浸光感简介](arkts-immersive-light-sense-overview.md#约束与限制)。
 
 ```ts
 import { uiMaterial } from '@kit.ArkUI';
