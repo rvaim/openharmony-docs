@@ -388,7 +388,7 @@ enabled：布尔值类型，用于控制指定设备的头动跟踪开关。入�
 
 ## 查询系统是否支持个性化空间音频渲染能力
 
-系统应用开发者可以通过[isPersonalizedSpatializationSupported](../../reference/apis-audio-kit/js-apis-audio-sys.md#isPersonalizedSpatializationSupported26)接口查询当前系统是否支持个性化空间音频渲染。
+系统应用开发者可以通过[isPersonalizedSpatializationSupported](../../reference/apis-audio-kit/js-apis-audio-sys.md#ispersonalizedspatializationsupported26)接口查询当前系统是否支持个性化空间音频渲染。
 
   ```ts
   import { BusinessError } from '@kit.BasicServicesKit';
@@ -404,7 +404,7 @@ enabled：布尔值类型，用于控制指定设备的头动跟踪开关。入�
 
 ## 查询指定设备的个性化空间音频开关状态
 
-系统应用开发者可以通过[isPersonalizedSpatializationEnabled](../../reference/apis-audio-kit/js-apis-audio-sys.md#isPersonalizedSpatializationEnabled26)接口查询指定设备的个性化空间音频开关状态。该接口需要传入AudioDeviceDescriptor指定音频设备，返回值为true表示个性化空间音频已开启，false表示关闭。该状态仅为开关状态，实际生效还需依赖空间音频渲染开关的打开以及设备是否支持个性化空间音频。
+系统应用开发者可以通过[isPersonalizedSpatializationEnabled](../../reference/apis-audio-kit/js-apis-audio-sys.md#ispersonalizedspatializationenabled26)接口查询指定设备的个性化空间音频开关状态。该接口需要传入AudioDeviceDescriptor指定音频设备，返回值为true表示个性化空间音频已开启，false表示关闭。该状态仅为开关状态，实际生效还需依赖空间音频渲染开关的打开以及设备是否支持个性化空间音频。
 
   ```ts
   import { audio } from '@kit.AudioKit';
@@ -437,7 +437,7 @@ enabled：布尔值类型，用于控制指定设备的头动跟踪开关。入�
 
 ## 开启/关闭指定设备的个性化空间音频
 
-系统应用开发者可以通过[setPersonalizedSpatializationEnabled](../../reference/apis-audio-kit/js-apis-audio-sys.md#setPersonalizedSpatializationEnabled26)接口开启或关闭指定设备的个性化空间音频效果。
+系统应用开发者可以通过[setPersonalizedSpatializationEnabled](../../reference/apis-audio-kit/js-apis-audio-sys.md#setpersonalizedspatializationenabled26)接口开启或关闭指定设备的个性化空间音频效果。
 
 在使用此功能前，应用需要先申请权限ohos.permission.MANAGE_SYSTEM_AUDIO_EFFECTS，申请方式请参考：[申请应用权限](../../security/AccessToken/determine-application-mode.md#system_basic等级应用申请权限的方式)。
 
@@ -474,7 +474,7 @@ enabled：布尔值类型，用于控制指定设备的头动跟踪开关。入�
 
 ## 订阅个性化空间音频开关状态变化事件
 
-系统应用开发者可以通过[onPersonalizedSpatializationEnabledChangeForAnyDevice](../../reference/apis-audio-kit/js-apis-audio-sys.md#onPersonalizedSpatializationEnabledChangeForAnyDevice26)接口订阅个性化空间音频开关状态变化事件。当通过setPersonalizedSpatializationEnabled成功改变任一设备的个性化空间音频开关时，回调会被触发。回调参数为AudioPersonalizedSpatialEnabledChangeForAnyDevice，其中包含deviceDescriptor和enabled属性，其中deviceDescriptor为被改变设备的描述信息，enabled为true表示个性化空间音频被开启，false表示个性化空间音频被关闭。
+系统应用开发者可以通过[onPersonalizedSpatializationEnabledChangeForAnyDevice](../../reference/apis-audio-kit/js-apis-audio-sys.md#onpersonalizedspatializationenabledchangeforanydevice26)接口订阅个性化空间音频开关状态变化事件。当通过setPersonalizedSpatializationEnabled成功改变任一设备的个性化空间音频开关时，回调会被触发。回调参数为AudioPersonalizedSpatialEnabledChangeForAnyDevice，其中包含deviceDescriptor和enabled属性，其中deviceDescriptor为被改变设备的描述信息，enabled为true表示个性化空间音频被开启，false表示个性化空间音频被关闭。
 
   ```ts
   import { audio } from '@kit.AudioKit';
@@ -489,7 +489,7 @@ enabled：布尔值类型，用于控制指定设备的头动跟踪开关。入�
 
 ## 取消订阅个性化空间音频开关状态变化事件
 
-系统应用开发者可以通过[offPersonalizedSpatializationEnabledChangeForAnyDevice](../../reference/apis-audio-kit/js-apis-audio-sys.md#offPersonalizedSpatializationEnabledChangeForAnyDevice26)接口取消订阅个性化空间音频开关状态变化事件。传入与订阅时相同的回调函数可取消特定回调。
+系统应用开发者可以通过[offPersonalizedSpatializationEnabledChangeForAnyDevice](../../reference/apis-audio-kit/js-apis-audio-sys.md#offpersonalizedspatializationenabledchangeforanydevice26)接口取消订阅个性化空间音频开关状态变化事件。传入与订阅时相同的回调函数可取消特定回调。
 
   ```ts
   import { audio } from '@kit.AudioKit';
@@ -499,11 +499,11 @@ enabled：布尔值类型，用于控制指定设备的头动跟踪开关。入�
 
 ## 下发个性化HRTF参数文件
 
-系统应用开发者可以通过[downloadPersonalizedHRTF](../../reference/apis-audio-kit/js-apis-audio-sys.md#downloadPersonalizedHRTF26)接口下发个性化头部相关传递函数（HRTF）参数文件，该文件用于提升个性化空间音频的渲染效果。
+系统应用开发者可以通过[downloadPersonalizedHRTF](../../reference/apis-audio-kit/js-apis-audio-sys.md#downloadpersonalizedhrtf26)接口下发个性化头部相关传递函数（HRTF）参数文件，该文件用于提升个性化空间音频的渲染效果。
 
 在使用此功能前，应用需要先申请权限ohos.permission.MANAGE_SYSTEM_AUDIO_EFFECTS，申请方式请参考：[申请应用权限](../../security/AccessToken/determine-application-mode.md#system_basic等级应用申请权限的方式)。
 
-接口参数[AudioHRTFAnonymousDescriptor](../../reference/apis-audio-kit/js-apis-audio-sys.md#AudioHRTFAnonymousDescriptor26)需包含待下发文件的匿名文件描述符（fd）和文件字节长度（length）。
+接口参数[AudioHRTFAnonymousDescriptor](../../reference/apis-audio-kit/js-apis-audio-sys.md#audiohrtfanonymousdescriptor26)需包含待下发文件的匿名文件描述符（fd）和文件字节长度（length）。
 
   ```ts
   import { audio } from '@kit.AudioKit';
