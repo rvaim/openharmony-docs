@@ -1313,7 +1313,7 @@ static napi_value UnmarkPlaceholderFile(napi_env env, napi_callback_info info)
 
    > **说明**：
    >
-   > 此段仅为应用侧回调函数内部处理DEHYDRATE回调类型的逻辑，不修改系统回调表本身，无需取消注册再重新注册——开发者在实现回调函数时同时处理FETCH_DATA、CANCEL_FETCH_DATA、DEHYDRATE三种回调类型即可。
+   > 以下代码取自示例源码的CopyCallbackContext()函数——回调入口OnCallbackTableCallback()收到回调后同步调用该函数，由其深拷贝回调请求数据并按回调类型（FETCH_DATA、CANCEL_FETCH_DATA、DEHYDRATE）分支处理。本片段为其中的DEHYDRATE分支；DEHYDRATE为同步回调，须在回调返回前将授权结果写回reqContext.dehydrateData->allow。此段仅为回调函数内部处理逻辑，不修改系统回调表本身，无需取消注册再重新注册。
 
    <!-- @[dehydrate_callback_branch](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -1375,7 +1375,7 @@ static napi_value UnregisterCallbackTable(napi_env env, napi_callback_info info)
 
 **响应回调请求**
 
-应用在回调中收到水合取数请求并完成取数后，可调用OH_CloudDisk_Execute()接口将数据回传给网盘服务底座完成落盘。收到取消取数请求时，无需调用OH_CloudDisk_Execute()作为确认，应用停止对应的取数任务即可。
+应用在回调中收到水合取数请求并完成取数后，可调用OH_CloudDisk_Execute()接口响应回调请求，将获取的数据块写入活跃的占位符水合任务完成落盘。收到取消取数请求时，对应水合任务已被系统取消，应用停止对应的取数任务即可，无需调用OH_CloudDisk_Execute()作为确认。应用主动取消水合时，建议通过OH_CloudDisk_HydratePlaceholder()传入取消取数回调类型完成（见"触发水合与取消水合"），该方式对排队中与已开始取数的任务均有效；携带取消取数回调类型调用OH_CloudDisk_Execute()则仅能取消已开始取数的任务。
 
 > **注意：**
 >
