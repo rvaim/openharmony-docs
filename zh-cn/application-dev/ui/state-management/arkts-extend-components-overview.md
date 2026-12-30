@@ -10,7 +10,7 @@ ArkUI使用@Builder装饰器为开发者提供代码精简方案。该装饰器�
 
 > **说明：**
 >
-> @Builder装饰器是@BuilderParam装饰器、@LocalBuilder装饰器和wrapBuilder机制的基石。
+> @Builder装饰器是@BuilderParam装饰器、@LocalBuilder装饰器、wrapBuilder机制和mutableBuilder机制的基石。
 
 ## @Builder装饰器
 
