@@ -1162,7 +1162,7 @@ let bindAddr: socket.NetAddress = {
 try {
   multicast.setReuseAddress(true);
   multicast.bind(bindAddr).then(() => {
-    console.info('setReuseAddress success');
+    console.info('bind success');
   }).catch((err: BusinessError) => {
     console.error(`bind failed, code is ${err.code}, message is ${err.message}`);
   });
