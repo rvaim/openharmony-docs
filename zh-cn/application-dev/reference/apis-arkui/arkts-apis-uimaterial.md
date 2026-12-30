@@ -40,7 +40,7 @@ import { uiMaterial } from '@kit.ArkUI';
 
 constructor(options?: ImmersiveOptions)
 
-ImmersiveMaterial的构造函数。创建沉浸式材质对象，仅在支持沉浸式材质的设备上有效果，在不支持沉浸式材质的设备上可设置但无效果，可通过[uiMaterial.isImmersiveMaterialSupported()](#uimaterialisimmersivematerialsupported)判断设备是否支持沉浸式材质。在支持沉浸式材质的设备上，根据设备算力等级有分档表现，可通过[uiMaterial.getGlobalMaterialLevel()](#uimaterialgetglobalmateriallevel)获取设备的材质等级。创建的ImmersiveMaterial对象需通过组件的[systemMaterial](arkui-ts/ts-universal-attributes-image-effect.md#systemmaterial)通用属性设置到组件上才能生效。
+ImmersiveMaterial的构造函数。创建的ImmersiveMaterial对象需通过组件的[systemMaterial](arkui-ts/ts-universal-attributes-image-effect.md#systemmaterial)通用属性设置到组件上才能生效，其设备兼容性和算力分档表现参考[ImmersiveMaterial](#immersivematerial)的描述。
 
 **起始版本：** 26.0.0
 
@@ -76,7 +76,7 @@ static get empty(): Material
 
 返回空材质对象，用于组件单独关闭沉浸式系统材质效果。使用方式为`uiMaterial.Material.empty`。
 
-当应用的材质状态为ENABLE（启用模式）时，可通过设置`systemMaterial(uiMaterial.Material.empty)`来单独关闭某个组件的沉浸式系统材质效果。如果组件不支持组件级沉浸式系统材质接口，则无法通过此方法关闭材质效果。
+当组件默认开启沉浸式系统材质时，可通过设置`systemMaterial(uiMaterial.Material.empty)`单独关闭该组件的沉浸式系统材质效果。如果组件不支持组件级沉浸式系统材质接口，则无法通过此方式关闭该效果。
 
 **起始版本：** 26.0.0
 
