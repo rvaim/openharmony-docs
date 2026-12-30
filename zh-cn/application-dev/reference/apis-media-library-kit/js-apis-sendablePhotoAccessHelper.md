@@ -202,16 +202,16 @@ async function example(phAccessHelper: sendablePhotoAccessHelper.PhotoAccessHelp
     // 获取BURST_KEY（连拍照片唯一标识的键名），用于后续从photoAsset中提取burstKey值。
     let burstKey: string = photoAccessHelper.PhotoKeys.BURST_KEY.toString();
     // 获取照片的burstKey（连拍照片唯一标识），用于后续查询同一连拍组下的所有照片。
-    let photoAccessBurstKey: photoAccessHelper.MemberType = photoAsset.get(burstKey).toString();
+    let photoAccessBurstKey: string = photoAsset.get(burstKey).toString();
     try {
       // 根据burstKey查询同一连拍组下的所有照片资源。
       let fetchResult: sendablePhotoAccessHelper.FetchResult<sendablePhotoAccessHelper.PhotoAsset> = await
       phAccessHelper.getBurstAssets(photoAccessBurstKey, fetchOption);
       if (fetchResult !== undefined) {
         console.info('fetchResult success');
-        let photoAsset: sendablePhotoAccessHelper.PhotoAsset = await fetchResult.getFirstObject();
-        if (photoAsset !== undefined) {
-          console.info('photoAsset.displayName :' + photoAsset.displayName);
+        let burstPhotoAsset: sendablePhotoAccessHelper.PhotoAsset = await fetchResult.getFirstObject();
+        if (burstPhotoAsset !== undefined) {
+          console.info('burstPhotoAsset.displayName :' + burstPhotoAsset.displayName);
         }
       }
     } catch (err) {

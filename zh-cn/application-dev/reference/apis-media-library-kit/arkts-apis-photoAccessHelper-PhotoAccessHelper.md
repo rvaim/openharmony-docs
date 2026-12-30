@@ -1018,7 +1018,7 @@ showAssetsCreationDialogEx(srcFileUris: Array&lt;string&gt;, creationSettings: A
 
 | 错误码ID | 错误信息 |
 | -------- | ----------------------- |
-| 23800301 | MediaLibrary inner fail. Possible causes: <br>1.Internal error in dialog, please retry.<br>2.Dialog result missing required parameters, system internal error.<br>3.Callback processing failed, system internal error, possible causes: (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs. |
+| 23800301 | MediaLibrary inner fail. Possible causes: <br>1. Internal error in dialog, please retry.<br>2. Dialog result missing required parameters, system internal error.<br>3. Callback processing failed, system internal error, possible causes: (1) Database exception. (2) File system exception. (3) IPC timeout. Please retry and check logs. |
 
 **示例：**
 
@@ -1628,7 +1628,7 @@ let onCallback2 = (changeData: photoAccessHelper.AlbumChangeInfos) => {
 
 // 注册photoAlbumChange监听后，取消指定callback监听，演示取消监听的使用方法。
 async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, context: Context){
-  console.info('onPhotoAlbumChangeDemo.');
+  console.info('offPhotoAlbumChangeDemo.');
 
   try {
     // 注册onCallback1监听。
@@ -1918,10 +1918,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 
   try {
       let albumId: number = await phAccessHelper.getAlbumIdByLpath('/DCIM/Camera');
-      console.info('requestFile:: albumId: ', albumId);
-
-      console.info('getAlbumIdByLpath completed.');
-      console.info(`albumId : ${albumId}`);
+      console.info('getAlbumIdByLpath success, albumId: ${albumId}');
     } catch (err) {
       console.error(`getAlbumIdByLpath failed: ${err.code}, ${err.message}`);
     }
@@ -1986,7 +1983,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, cont
     let asset: photoAccessHelper.PhotoAsset = await fetchResult.getFirstObject();
 
     if (albumFetchResult.isAfterLast()) {
-      console.error('lack of album to be moved into');
+      console.error('album is empty, no asset to watch single photo change');
       return;
     }
     // 注册onCallback1监听。
@@ -2142,7 +2139,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, cont
     let album: photoAccessHelper.Album = await albumFetchResult.getFirstObject();
 
     if (albumFetchResult.isAfterLast()) {
-      console.error('lack of album to be moved into');
+      console.error('album is empty, no album to watch single album change');
       return;
     }
     // 注册onCallback1监听。
