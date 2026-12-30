@@ -20,22 +20,24 @@ ArkUI支持在前端使用ArkTS语言创建命令式节点，即[FrameNode](../r
 
 跨语言指的是跨越ArkTS语言和C语言。跨语言配置指的是命令式节点上对于跨语言操作的权限配置。
 
-可以通过[setCrossLanguageOptions](../reference/apis-arkui/js-apis-arkui-frameNode.md#setcrosslanguageoptions15)与[OH_ArkUI_NodeUtils_SetCrossLanguageOption](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_setcrosslanguageoption)接口设置当前节点的跨语言配置。如果当前节点无法修改或设置跨语言配置，则会抛出异常信息。
+可以通过[setCrossLanguageOptions](../reference/apis-arkui/js-apis-arkui-frameNode.md#setcrosslanguageoptions15)与[OH_ArkUI_NodeUtils_SetCrossLanguageOption()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_setcrosslanguageoption)接口设置当前节点的跨语言配置。如果当前节点无法修改或设置跨语言配置，则会抛出异常信息。
 
-可以使用[getCrossLanguageOptions](../reference/apis-arkui/js-apis-arkui-frameNode.md#getcrosslanguageoptions15)与[OH_ArkUI_NodeUtils_GetCrossLanguageOption](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_getcrosslanguageoption)接口获取当前节点的跨语言配置。
+可以使用[getCrossLanguageOptions](../reference/apis-arkui/js-apis-arkui-frameNode.md#getcrosslanguageoptions15)与[OH_ArkUI_NodeUtils_GetCrossLanguageOption()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_getcrosslanguageoption)接口获取当前节点的跨语言配置。
 
 以下示例描述了如何设置和获取ArkTS命令式节点的跨语言配置。
 
-```ts
-// Index.ets
-import { NodeController, UIContext, FrameNode, typeNode, BuilderNode } from '@kit.ArkUI';
+<!-- @[cross_language_index](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ButtonList/entry/src/main/ets/pages/CrossLanguage.ets) -->
+
+``` TypeScript
+import nativeNode from 'libentry.so';
+import { NodeController, UIContext, FrameNode, typeNode, BuilderNode, NodeContent } from '@kit.ArkUI';
 
 @Builder
 function insideScroll() {
   Column() {
     ForEach([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], (item: number) => {
       Text(item.toString())
-        .width("75%")
+        .width('75%')
         .height(50)
         .backgroundColor(0xFFFFFF)
         .borderRadius(15)
@@ -44,21 +46,21 @@ function insideScroll() {
         .margin({ top: 10 })
     }, (item: number) => item.toString())
   }
-  .width("100%")
+  .width('100%')
 }
 
 class MyNodeController extends NodeController {
-  uiContext: UIContext | null = null;
-  rootNode: FrameNode | null = null;
-  scrollNode: FrameNode | null = null;
-  scroller: Scroller = new Scroller();
+  private uiContext: UIContext | null = null;
+  private rootNode: FrameNode | null = null;
+  public scrollNode: FrameNode | null = null;
+  private scroller: Scroller = new Scroller();
 
   makeNode(uiContext: UIContext): FrameNode | null {
     this.uiContext = uiContext;
     this.rootNode = new FrameNode(uiContext);
-    this.rootNode.commonAttribute.width("80%").height("50%").borderWidth(2).margin(15);
+    this.rootNode.commonAttribute.width('80%').height('50%').borderWidth(2).margin(15);
     const scroll = typeNode.createNode(uiContext, 'Scroll');
-    scroll.initialize(this.scroller).id("scroll");
+    scroll.initialize(this.scroller).id('scroll');
     this.scrollNode = scroll;
     this.rootNode.appendChild(this.scrollNode);
     const builderNode = new BuilderNode(uiContext);
@@ -71,9 +73,20 @@ class MyNodeController extends NodeController {
 @Entry
 @Component
 struct CrossLanguage {
-  myNodeController: MyNodeController = new MyNodeController()
+  private myNodeController: MyNodeController = new MyNodeController();
   @State attributeSetting: boolean = false;
   @State getCrossLanguageOptions: string = '{"attributeSetting": false}';
+  private rootSlot = new NodeContent();
+
+  aboutToAppear(): void {
+    // 传递NodeContent对象用于Native创建跨语言示例组件的挂载显示。
+    nativeNode.createCrossLanguageRoot(this.rootSlot);
+  }
+
+  aboutToDisappear(): void {
+    // 页面销毁时释放Native侧组件。
+    nativeNode.destroyNativeRoot();
+  }
 
   build() {
     Scroll() {
@@ -82,16 +95,17 @@ struct CrossLanguage {
           Scroll() {
             Column() {
               NodeContainer(this.myNodeController)
-              Button("setCrossLanguageOptions").margin({ bottom: 15})
+              Button('setCrossLanguageOptions').margin({ bottom: 15})
                 .onClick(() => {
                   this.attributeSetting = !this.attributeSetting;
                   this.myNodeController.scrollNode?.setCrossLanguageOptions({
                     attributeSetting: this.attributeSetting
                   });
                   // 若attributeSetting为true，表示scrollNode支持通过非ArkTS语言进行属性设置，否则为不支持
-                  this.getCrossLanguageOptions = JSON.stringify(this.myNodeController.scrollNode?.getCrossLanguageOptions());
+                  this.getCrossLanguageOptions =
+                    JSON.stringify(this.myNodeController.scrollNode?.getCrossLanguageOptions());
                 })
-              Text("CrossLanguageOptions: " + this.getCrossLanguageOptions)
+              Text('CrossLanguageOptions: ' + this.getCrossLanguageOptions)
             }
           }.scrollBarColor(Color.Transparent)
         }
@@ -99,6 +113,13 @@ struct CrossLanguage {
         .height(350)
         .backgroundColor(0xeeeeee)
         .id('Part_TS')
+
+        Column() {
+          ContentSlot(this.rootSlot)
+        }
+        .width(500)
+        .height(400)
+        .id('Part_C')
       }
       .width('100%')
     }.scrollBarColor(Color.Transparent)
@@ -595,7 +616,7 @@ struct CrossLanguage {
    } // namespace NativeModule
    ```
 
-6. 新建`CrossLanguageExample.h`文件，在其中创建Native侧组件树，并通过OH_ArkUI_NodeUtils_GetAttachedNodeHandleById获取ArkTS侧创建的目标节点，设置其属性。
+6. 新建`CrossLanguageExample.h`文件，在其中创建Native侧组件树，并通过OH_ArkUI_NodeUtils_GetAttachedNodeHandleById()获取ArkTS侧创建的目标节点，设置其属性。
 
    <!-- @[cpp_cross_language_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ButtonList/entry/src/main/cpp/CrossLanguageExample.h) -->  
    
@@ -785,22 +806,25 @@ struct CrossLanguage {
    ```
 
 7. 修改CMakeLists.txt，添加链接库。
-   ```c
-   # CMakeLists.txt
+   <!-- @[buttonlist_cmake_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ButtonList/entry/src/main/cpp/CMakeLists.txt) -->
+   
+   ``` Text
    # the minimum version of CMake.
+   
    cmake_minimum_required(VERSION 3.5.0)
-   project(CAPI_DEMO)
- 
+   project(product_1)
+   
    set(NATIVERENDER_ROOT_PATH ${CMAKE_CURRENT_SOURCE_DIR})
- 
+   
    if(DEFINED PACKAGE_FIND_FILE)
        include(${PACKAGE_FIND_FILE})
    endif()
- 
+   
    include_directories(${NATIVERENDER_ROOT_PATH}
-                     ${NATIVERENDER_ROOT_PATH}/include)
- 
+                       ${NATIVERENDER_ROOT_PATH}/include)
+   
    add_library(entry SHARED napi_init.cpp NativeEntry.cpp)
+   
    target_link_libraries(entry PUBLIC libace_napi.z.so libace_ndk.z.so hilog_ndk.z.so)
    ```
 
@@ -810,7 +834,7 @@ struct CrossLanguage {
 
 ## 支持跨语言设置属性的节点类型
 
-仅以下节点类型支持跨语言设置节点属性。Native侧需要使用[OH_ArkUI_NodeUtils_GetAttachedNodeHandleById](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_getattachednodehandlebyid)获取待修改属性的节点，不支持对[OH_ArkUI_GetNodeHandleFromNapiValue](../reference/apis-arkui/capi-native-node-napi-h.md#oh_arkui_getnodehandlefromnapivalue)获取的目标节点跨语言设置属性。
+仅以下节点类型支持跨语言设置节点属性。Native侧需要使用[OH_ArkUI_NodeUtils_GetAttachedNodeHandleById()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_getattachednodehandlebyid)获取待修改属性的节点，不支持对[OH_ArkUI_GetNodeHandleFromNapiValue()](../reference/apis-arkui/capi-native-node-napi-h.md#oh_arkui_getnodehandlefromnapivalue)获取的目标节点跨语言设置属性。
 
 > **说明：**
 >

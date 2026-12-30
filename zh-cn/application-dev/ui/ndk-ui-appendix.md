@@ -252,7 +252,7 @@
   | --------------- | -------- | ------------------------------------ |
   | \$ID           | number | 框架分配的整数节点ID。               |
   | \$type         | string | 框架节点类型。                       |
-  | type            | string | 节点类型编码：custom表示JsView节点，build-in表示内置节点。 |
+  | type            | string | 节点类型编码：custom表示JsView节点，built-in表示内置节点。 |
   | \$children     | array  | 子节点对象数组；仅在节点有子节点且非内容边界组件时输出。 |
 
 - 组件基础字段

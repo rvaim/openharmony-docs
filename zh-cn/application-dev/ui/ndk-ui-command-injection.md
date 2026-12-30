@@ -106,7 +106,12 @@ parseTree解析并校验采集结果的协议版本，findNode从根节点出发
 
 ```TypeScript
 export function parseTree(value: string): TreeEnvelope {
-  const tree: TreeEnvelope = JSON.parse(value) as TreeEnvelope;
+  let tree: TreeEnvelope;
+  try {
+    tree = JSON.parse(value) as TreeEnvelope;
+  } catch (e) {
+    throw new Error('Invalid tree JSON: ' + (e as Error).message);
+  }
   if (tree.schemaVersion !== 1) {
     throw new Error('Unsupported tree schema');
   }
@@ -136,17 +141,21 @@ export function findNode(tree: TreeEnvelope, componentId: string): TreeNode | un
 }
 ```
 
-requireNodeId基于findNode的查找结果读取整数节点ID，未命中或缺失\$ID时抛出错误：
+requireNodeId基于findNode的查找结果读取整数节点ID，未命中、缺失\$ID或\$ID不是大于0的整数时抛出错误：
 
 <!-- @[ui_command_require_node_id](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection/entry/src/main/ets/common/Collection.ets) -->
 
 ```TypeScript
 export function requireNodeId(tree: TreeEnvelope, componentId: string): number {
   const node: TreeNode | undefined = findNode(tree, componentId);
-  if (node === undefined || node.$ID === undefined) {
+  if (node === undefined) {
     throw new Error(`Node ${componentId} is missing from the collected tree`);
   }
-  return node.$ID;
+  const nodeId: number | undefined = node.$ID;
+  if (nodeId === undefined || !Number.isInteger(nodeId) || nodeId <= 0) {
+    throw new Error(`Node ${componentId} has an invalid node ID`);
+  }
+  return nodeId;
 }
 ```
 
@@ -161,7 +170,7 @@ export function requireNodeId(tree: TreeEnvelope, componentId: string): number {
 
 ### 封装控件命令注入接口
 
-示例的InjectCommand是自行定义的Node-API桥接函数。它读取ArkUI_ContextHandle、整数节点ID和JSON字符串，创建JSONWrapper对象后调用公开接口，并在调用返回后销毁自建JSONWrapper对象。示例工程通过MAX_COMMAND_BYTES常量将命令大小限制为64KiB（65536字节），该限制仅为应用层约束，并非平台本身的规格限制。读取JSON字符串分两步完成：先探测长度，再分配缓冲区拷贝，避免越界。AddPending在提交前登记Promise任务并返回任务编号，该编号经注入接口的userData参数传给完成回调，用于找回对应任务；RejectSubmission在同步返回值表示请求未受理时立即拒绝Promise并抛出错误，不等待回调。
+示例的InjectCommand是自行定义的Node-API桥接函数。它读取整数节点ID、JSON字符串和ArkUI_ContextHandle，创建JSONWrapper对象后调用公开接口，并在调用返回后销毁自建JSONWrapper对象。示例工程通过MAX_COMMAND_BYTES常量将命令大小限制为64KiB（65536字节），该限制仅为应用层约束，并非平台本身的规格限制。读取JSON字符串分两步完成：先探测长度，再分配缓冲区拷贝，避免越界。AddPending在提交前登记Promise任务并返回任务编号，该编号经注入接口的userData参数传给完成回调，用于找回对应任务；RejectSubmission在同步返回值表示请求未受理时立即拒绝Promise并抛出错误，不等待回调。
 
 Arguments、ReadNodeId、GetContext、AddPending、RejectSubmission及参数计数与下标常量等辅助定义均位于同一源文件中。它们分别处理桥接参数、ArkUI_ContextHandle复用和Promise任务，不属于SDK新增接口。示例的GetContext使用单个全局缓存，首次取得ArkUI_ContextHandle后，后续调用直接返回首次取得的句柄，仅适用于本示例的单UI实例场景；应用存在多个UI实例（如多窗口）时，应按UI实例分别获取并缓存ArkUI_ContextHandle，不跨实例混用，获取与复用限制见[管理上下文生命周期](ndk-ui-info-collect-tree.md#管理上下文生命周期)。
 
@@ -272,7 +281,7 @@ export const injectCommand: (context: UIContext, nodeId: number, command: string
   }
 ```
 
-示例通过异常路径处理参数或提交阶段失败，通过CommandResult.result显示异步执行结果。页面操作采用串行提交，并另行显示目标文本或选中索引，用于核对实际业务效果。
+示例通过异常路径处理参数或提交阶段失败，通过CommandResult.result显示异步执行结果。页面操作采用串行提交，并另行显示执行结果码和目标节点ID，用于核对实际业务效果。
 
 ### 处理控件命令注入的返回值
 

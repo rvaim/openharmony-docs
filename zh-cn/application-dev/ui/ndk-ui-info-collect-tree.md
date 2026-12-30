@@ -434,7 +434,12 @@ export interface TreeEnvelope {
 
 ```TypeScript
 export function parseTree(value: string): TreeEnvelope {
-  const tree: TreeEnvelope = JSON.parse(value) as TreeEnvelope;
+  let tree: TreeEnvelope;
+  try {
+    tree = JSON.parse(value) as TreeEnvelope;
+  } catch (e) {
+    throw new Error('Invalid tree JSON: ' + (e as Error).message);
+  }
   if (tree.schemaVersion !== 1) {
     throw new Error('Unsupported tree schema');
   }

@@ -14,7 +14,7 @@ NDK提供一系列节点查询、遍历、操作能力，通过使用以下接�
 
 uniqueId是系统分配的唯一标识的节点Id。
 
-从API version 20开始，使用[OH_ArkUI_NodeUtils_GetNodeUniqueId](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_getnodeuniqueid)接口，可以获取目标节点的uniqueId。使用[OH_ArkUI_NodeUtils_GetNodeHandleByUniqueId](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_getnodehandlebyuniqueid)接口，可以通过uniqueId获取目标节点的指针。
+从API version 20开始，使用[OH_ArkUI_NodeUtils_GetNodeUniqueId()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_getnodeuniqueid)接口，可以获取目标节点的uniqueId。使用[OH_ArkUI_NodeUtils_GetNodeHandleByUniqueId()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_getnodehandlebyuniqueid)接口，可以通过uniqueId获取目标节点的指针。
 
 <!-- @[ndknodequeryoperate1_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkNodeQueryOperate/entry/src/main/cpp/InquireUniqueId.cpp) -->
 
@@ -62,7 +62,7 @@ const unsigned int VALUE_3 = 50;
 
 ## 通过用户id获取节点信息
 
-使用[OH_ArkUI_NodeUtils_GetAttachedNodeHandleById](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_getattachednodehandlebyid)接口，可以通过用户设置的id获取目标节点的指针。
+使用[OH_ArkUI_NodeUtils_GetAttachedNodeHandleById()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_getattachednodehandlebyid)接口，可以通过用户设置的id获取目标节点的指针。
 
 1. ArkTS侧接入Native组件。
 
@@ -94,7 +94,7 @@ const unsigned int VALUE_3 = 50;
    }
    ```
 
-2. 新建`GetNodeByIdExample.h`文件，在其中创建Text节点并设置id属性，通过OH_ArkUI_NodeUtils_GetAttachedNodeHandleById接口拿到节点。
+2. 新建`GetNodeByIdExample.h`文件，在其中创建Text节点并设置id属性，通过OH_ArkUI_NodeUtils_GetAttachedNodeHandleById()接口拿到节点。
 
    <!-- @[ndknodequeryoperate3_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkNodeQueryOperate/entry/src/main/cpp/GetNodeByIdExample.h) -->
    
@@ -102,100 +102,100 @@ const unsigned int VALUE_3 = 50;
    // GetNodeByIdExample.h
    #ifndef MYAPPLICATION_GETNODEBYID_H
    #define MYAPPLICATION_GETNODEBYID_H
-
+   
    #include "ArkUINode.h"
    #include <hilog/log.h>
-
+   
    namespace NativeModule {
-
+   
    std::shared_ptr<ArkUIBaseNode> CreateGetNodeByIdExample()
    {
-      auto nodeAPI = NativeModuleInstance::GetInstance()->GetNativeNodeAPI();
-      
-      // 创建根节点Scroll
-      ArkUI_NodeHandle scroll = nodeAPI->createNode(ARKUI_NODE_SCROLL);
-      ArkUI_NumberValue length_value[] = {{.f32 = 480}};
-      ArkUI_AttributeItem length_item = {length_value, sizeof(length_value) / sizeof(ArkUI_NumberValue)};
-      nodeAPI->setAttribute(scroll, NODE_WIDTH, &length_item);
-      ArkUI_NumberValue length_value1[] = {{.f32 = 650}};
-      ArkUI_AttributeItem length_item1 = {length_value1, sizeof(length_value1) / sizeof(ArkUI_NumberValue)};
-      nodeAPI->setAttribute(scroll, NODE_HEIGHT, &length_item1);
-      ArkUI_AttributeItem scroll_id = {.string = "Scroll_CAPI"};
-      nodeAPI->setAttribute(scroll, NODE_ID, &scroll_id);
-      
-      // 创建Column
-      ArkUI_NodeHandle column = nodeAPI->createNode(ARKUI_NODE_COLUMN);
-      ArkUI_NumberValue value[] = {480};
-      ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue)};
-      nodeAPI->setAttribute(column, NODE_WIDTH, &item);
-      ArkUI_NumberValue column_bc[] = {{.u32 = 0xFFFF00BB}};
-      ArkUI_AttributeItem column_item = {column_bc, 1};
-      nodeAPI->setAttribute(column, NODE_BACKGROUND_COLOR, &column_item);
-      ArkUI_AttributeItem column_id = {.string = "Column_CAPI"};
-      nodeAPI->setAttribute(column, NODE_ID, &column_id);
-      
-      // 创建Text
-      ArkUI_NodeHandle text0 = nodeAPI->createNode(ARKUI_NODE_TEXT);
-      ArkUI_NumberValue text_width[] = {300};
-      ArkUI_AttributeItem text_item0 = {text_width, sizeof(text_width) / sizeof(ArkUI_NumberValue)};
-      nodeAPI->setAttribute(text0, NODE_WIDTH, &text_item0);
-      ArkUI_NumberValue text_height[] = {50};
-      ArkUI_AttributeItem text_item1 = {text_height, sizeof(text_height) / sizeof(ArkUI_NumberValue)};
-      nodeAPI->setAttribute(text0, NODE_HEIGHT, &text_item1);
-      ArkUI_AttributeItem text_item = {.string = "示例Text节点"};
-      nodeAPI->setAttribute(text0, NODE_TEXT_CONTENT, &text_item);
-      ArkUI_NumberValue margin[] = {10};
-      ArkUI_AttributeItem item_margin = {margin, sizeof(margin) / sizeof(ArkUI_NumberValue)};
-      nodeAPI->setAttribute(text0, NODE_MARGIN, &item_margin);
-      ArkUI_AttributeItem text0_id = {.string = "Text0_CAPI"};
-      nodeAPI->setAttribute(text0, NODE_ID, &text0_id);
-      
-      // 创建Row
-      ArkUI_NodeHandle row0 = nodeAPI->createNode(ARKUI_NODE_ROW);
-      ArkUI_NumberValue width_value[] = {{.f32=330}};
-      ArkUI_AttributeItem width_item = {width_value, sizeof(width_value) / sizeof(ArkUI_NumberValue)};
-      nodeAPI->setAttribute(row0, NODE_WIDTH, &width_item);
-      nodeAPI->setAttribute(row0, NODE_HEIGHT, &text_item1);
-      nodeAPI->setAttribute(row0, NODE_MARGIN, &item_margin);
-      
-      // 创建Button
-      ArkUI_NodeHandle bt0 = nodeAPI->createNode(ARKUI_NODE_BUTTON);
-      ArkUI_NumberValue btn_width[] = {150};
-      ArkUI_AttributeItem btn_item0 = {btn_width, sizeof(btn_width) / sizeof(ArkUI_NumberValue)};
-      nodeAPI->setAttribute(bt0, NODE_WIDTH, &btn_item0);
-      nodeAPI->setAttribute(bt0, NODE_HEIGHT, &text_item1);
-      nodeAPI->setAttribute(bt0, NODE_MARGIN, &item_margin);
-      ArkUI_AttributeItem bt0_item = {.string = "GetAttachedNodeHandleById"};
-      nodeAPI->setAttribute(bt0, NODE_BUTTON_LABEL, &bt0_item);
-      nodeAPI->registerNodeEvent(bt0, NODE_ON_CLICK, 0, text0);
-      
-      // 注册事件
-      auto onClick = [](ArkUI_NodeEvent *event) {
-          auto nodeAPI = NativeModuleInstance::GetInstance()->GetNativeNodeAPI();
-
-          if (OH_ArkUI_NodeEvent_GetTargetId(event) == 0) {  // GetAttachedNodeHandleById
-              auto text0 = (ArkUI_NodeHandle)OH_ArkUI_NodeEvent_GetUserData(event);
-              ArkUI_NodeHandle node = nullptr;
-              auto res = OH_ArkUI_NodeUtils_GetAttachedNodeHandleById("Text0_CAPI", &node);
-              if (res == ARKUI_ERROR_CODE_NO_ERROR && node == text0) {
-                  OH_LOG_Print(LOG_APP, LOG_INFO, 0xFF00, "GetNodeByIdExample", "get Text0_CAPI success");
-              } else {
-                  OH_LOG_Print(LOG_APP, LOG_ERROR, 0xFF00, "GetNodeByIdExample", "get Text0_CAPI failed");
-              }
-          }
-      };
-      nodeAPI->registerNodeEventReceiver(onClick);
-      
-      // 节点添加
-      nodeAPI->addChild(scroll, column);
-      nodeAPI->addChild(column, text0);
-      nodeAPI->addChild(column, row0);
-      nodeAPI->addChild(row0, bt0);
-      
-      return std::make_shared<ArkUINode>(scroll);
+       auto nodeAPI = NativeModuleInstance::GetInstance()->GetNativeNodeAPI();
+   
+       // 创建根节点Scroll
+       ArkUI_NodeHandle scroll = nodeAPI->createNode(ARKUI_NODE_SCROLL);
+       ArkUI_NumberValue length_value[] = {{.f32 = 480}};
+       ArkUI_AttributeItem length_item = {length_value, sizeof(length_value) / sizeof(ArkUI_NumberValue)};
+       nodeAPI->setAttribute(scroll, NODE_WIDTH, &length_item);
+       ArkUI_NumberValue length_value1[] = {{.f32 = 650}};
+       ArkUI_AttributeItem length_item1 = {length_value1, sizeof(length_value1) / sizeof(ArkUI_NumberValue)};
+       nodeAPI->setAttribute(scroll, NODE_HEIGHT, &length_item1);
+       ArkUI_AttributeItem scroll_id = {.string = "Scroll_CAPI"};
+       nodeAPI->setAttribute(scroll, NODE_ID, &scroll_id);
+   
+       // 创建Column
+       ArkUI_NodeHandle column = nodeAPI->createNode(ARKUI_NODE_COLUMN);
+       ArkUI_NumberValue value[] = {480};
+       ArkUI_AttributeItem item = {value, sizeof(value) / sizeof(ArkUI_NumberValue)};
+       nodeAPI->setAttribute(column, NODE_WIDTH, &item);
+       ArkUI_NumberValue column_bc[] = {{.u32 = 0xFFFF00BB}};
+       ArkUI_AttributeItem column_item = {column_bc, 1};
+       nodeAPI->setAttribute(column, NODE_BACKGROUND_COLOR, &column_item);
+       ArkUI_AttributeItem column_id = {.string = "Column_CAPI"};
+       nodeAPI->setAttribute(column, NODE_ID, &column_id);
+   
+       // 创建Text
+       ArkUI_NodeHandle text0 = nodeAPI->createNode(ARKUI_NODE_TEXT);
+       ArkUI_NumberValue text_width[] = {300};
+       ArkUI_AttributeItem text_item0 = {text_width, sizeof(text_width) / sizeof(ArkUI_NumberValue)};
+       nodeAPI->setAttribute(text0, NODE_WIDTH, &text_item0);
+       ArkUI_NumberValue text_height[] = {50};
+       ArkUI_AttributeItem text_item1 = {text_height, sizeof(text_height) / sizeof(ArkUI_NumberValue)};
+       nodeAPI->setAttribute(text0, NODE_HEIGHT, &text_item1);
+       ArkUI_AttributeItem text_item = {.string = "示例Text节点"};
+       nodeAPI->setAttribute(text0, NODE_TEXT_CONTENT, &text_item);
+       ArkUI_NumberValue margin[] = {10};
+       ArkUI_AttributeItem item_margin = {margin, sizeof(margin) / sizeof(ArkUI_NumberValue)};
+       nodeAPI->setAttribute(text0, NODE_MARGIN, &item_margin);
+       ArkUI_AttributeItem text0_id = {.string = "Text0_CAPI"};
+       nodeAPI->setAttribute(text0, NODE_ID, &text0_id);
+   
+       // 创建Row
+       ArkUI_NodeHandle row0 = nodeAPI->createNode(ARKUI_NODE_ROW);
+       ArkUI_NumberValue width_value[] = {{.f32=330}};
+       ArkUI_AttributeItem width_item = {width_value, sizeof(width_value) / sizeof(ArkUI_NumberValue)};
+       nodeAPI->setAttribute(row0, NODE_WIDTH, &width_item);
+       nodeAPI->setAttribute(row0, NODE_HEIGHT, &text_item1);
+       nodeAPI->setAttribute(row0, NODE_MARGIN, &item_margin);
+   
+       // 创建Button
+       ArkUI_NodeHandle bt0 = nodeAPI->createNode(ARKUI_NODE_BUTTON);
+       ArkUI_NumberValue btn_width[] = {150};
+       ArkUI_AttributeItem btn_item0 = {btn_width, sizeof(btn_width) / sizeof(ArkUI_NumberValue)};
+       nodeAPI->setAttribute(bt0, NODE_WIDTH, &btn_item0);
+       nodeAPI->setAttribute(bt0, NODE_HEIGHT, &text_item1);
+       nodeAPI->setAttribute(bt0, NODE_MARGIN, &item_margin);
+       ArkUI_AttributeItem bt0_item = {.string = "GetAttachedNodeHandleById"};
+       nodeAPI->setAttribute(bt0, NODE_BUTTON_LABEL, &bt0_item);
+       nodeAPI->registerNodeEvent(bt0, NODE_ON_CLICK, 0, text0);
+   
+       // 注册事件
+       auto onClick = [](ArkUI_NodeEvent *event) {
+           auto nodeAPI = NativeModuleInstance::GetInstance()->GetNativeNodeAPI();
+   
+           if (OH_ArkUI_NodeEvent_GetTargetId(event) == 0) {  // GetAttachedNodeHandleById
+               auto text0 = (ArkUI_NodeHandle)OH_ArkUI_NodeEvent_GetUserData(event);
+               ArkUI_NodeHandle node = nullptr;
+               auto res = OH_ArkUI_NodeUtils_GetAttachedNodeHandleById("Text0_CAPI", &node);
+               if (res == ARKUI_ERROR_CODE_NO_ERROR && node == text0) {
+                   OH_LOG_Print(LOG_APP, LOG_INFO, 0xFF00, "GetNodeByIdExample", "get Text0_CAPI success");
+               } else {
+                   OH_LOG_Print(LOG_APP, LOG_ERROR, 0xFF00, "GetNodeByIdExample", "get Text0_CAPI failed");
+               }
+           }
+       };
+       nodeAPI->registerNodeEventReceiver(onClick);
+   
+       // 节点添加
+       nodeAPI->addChild(scroll, column);
+       nodeAPI->addChild(column, text0);
+       nodeAPI->addChild(column, row0);
+       nodeAPI->addChild(row0, bt0);
+   
+       return std::make_shared<ArkUINode>(scroll);
    }
    } // namespace NativeModule
-
+   
    #endif // MYAPPLICATION_GETNODEBYID_H
    ```
 
@@ -254,7 +254,7 @@ const unsigned int VALUE_3 = 50;
 
 ## 移动节点
 
-从API版本18开始，使用[OH_ArkUI_NodeUtils_MoveTo](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_moveto)接口，可以将Native节点移动到新的父节点下，从而按需改变节点树结构。
+从API版本18开始，使用[OH_ArkUI_NodeUtils_MoveTo()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_moveto)接口，可以将Native节点移动到新的父节点下，从而按需改变节点树结构。
 
 > **说明：**
 >
@@ -291,7 +291,7 @@ const unsigned int VALUE_3 = 50;
    }
    ```
 
-2. 新建`MoveTo.h`文件，在其中创建Stack节点，通过OH_ArkUI_NodeUtils_MoveTo接口移动Stack节点。
+2. 新建`MoveTo.h`文件，在其中创建Stack节点，通过OH_ArkUI_NodeUtils_MoveTo()接口移动Stack节点。
 
    <!-- @[ndknodequeryoperate5_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkNodeQueryOperate/entry/src/main/cpp/MoveToExample.h) -->
 
@@ -458,40 +458,40 @@ const unsigned int VALUE_3 = 50;
    #include "NativeEntry.h"
    #include "MoveToExample.h"
    #include "GetNodeByIdExample.h"
-
-
+   
+   
    namespace NativeModule {
    // ...
    static napi_value CreateNativeRoot(napi_env env, napi_callback_info info, const char *who, MakeNodeFn makeNodeFn)
    {
-    size_t argc = 1;
-    napi_value args[1] = {nullptr};
-
-    napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);
-
-    // 获取NodeContent
-    ArkUI_NodeContentHandle contentHandle;
-    OH_ArkUI_GetNodeContentFromNapiValue(env, args[0], &contentHandle);
-    if (contentHandle == nullptr) {
-        OH_LOG_Print(LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, K_LOG_DOMAIN,
-                     "%{public}s nodeContentHandle is null", who);
-        return nullptr;
-    }
-    NativeEntry::GetInstance()->SetContentHandle(contentHandle);
-
-    // 创建节点
-    auto node = makeNodeFn();
-
-    // 保持Native侧对象到管理类中，维护生命周期。
-    NativeEntry::GetInstance()->SetRootNode(node);
-    return nullptr;
+       size_t argc = 1;
+       napi_value args[1] = {nullptr};
+   
+       napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);
+   
+       // 获取NodeContent
+       ArkUI_NodeContentHandle contentHandle;
+       OH_ArkUI_GetNodeContentFromNapiValue(env, args[0], &contentHandle);
+       if (contentHandle == nullptr) {
+           OH_LOG_Print(LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, K_LOG_DOMAIN,
+                        "%{public}s nodeContentHandle is null", who);
+           return nullptr;
+       }
+       NativeEntry::GetInstance()->SetContentHandle(contentHandle);
+   
+       // 创建节点
+       auto node = makeNodeFn();
+   
+       // 保持Native侧对象到管理类中，维护生命周期。
+       NativeEntry::GetInstance()->SetRootNode(node);
+       return nullptr;
    }
-
+   
    napi_value DestroyNativeRoot(napi_env env, napi_callback_info info)
    {
-    // 从管理类中释放Native侧对象。
-    NativeEntry::GetInstance()->DisposeRootNode();
-    return nullptr;
+       // 从管理类中释放Native侧对象。
+       NativeEntry::GetInstance()->DisposeRootNode();
+       return nullptr;
    }
    // ...
    } // namespace NativeModule
@@ -503,14 +503,13 @@ const unsigned int VALUE_3 = 50;
 
 ## 在当前即时帧触发节点属性更新
 
-从API version 21开始，使用[OH_ArkUI_NativeModule_InvalidateAttributes](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nativemodule_invalidateattributes)接口，在当前帧即时触发节点属性更新，避免组件切换过程中出现闪烁。
+从API version 21开始，使用[OH_ArkUI_NativeModule_InvalidateAttributes()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nativemodule_invalidateattributes)接口，在当前帧即时触发节点属性更新，避免组件切换过程中出现闪烁。
 
 1. ArkTS侧接入Native组件。
 
    <!-- @[ndknodequeryoperate6_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkNodeQueryOperate/entry/src/main/ets/pages/Attribute.ets) -->
    
    ``` TypeScript
-   
    import testNapi from 'libentry.so';
    import { NodeContent } from '@kit.ArkUI';
    
@@ -676,7 +675,7 @@ const unsigned int VALUE_3 = 50;
        napi_property_descriptor desc[] = {
            {"add", nullptr, Add, nullptr, nullptr, nullptr, napi_default, nullptr},
            {"createNativeNode", nullptr, NAPI_Global_createNativeNode, nullptr, nullptr, nullptr, napi_default, nullptr},
-           // ...
+   // ...
        };
        napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc);
        return exports;
@@ -707,7 +706,7 @@ const unsigned int VALUE_3 = 50;
 
 NDK支持通过不同的展开方式获取目标节点下的有效节点信息。例如，在LazyForEach场景下，可以处理存在多个子节点的情况。
 
-从API version 20开始，使用[OH_ArkUI_NodeUtils_GetFirstChildIndexWithoutExpand](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_getfirstchildindexwithoutexpand)接口，可以获取目标节点在树上的第一个子节点的下标。使用[OH_ArkUI_NodeUtils_GetLastChildIndexWithoutExpand](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_getlastchildindexwithoutexpand)接口，可以获取目标节点在树上的最后一个子节点的下标。[OH_ArkUI_NodeUtils_GetChildWithExpandMode](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_getchildwithexpandmode)接口，可以通过不同的节点展开模式获取对应下标的子节点。
+从API version 20开始，使用[OH_ArkUI_NodeUtils_GetFirstChildIndexWithoutExpand()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_getfirstchildindexwithoutexpand)接口，可以获取目标节点在树上的第一个子节点的下标。使用[OH_ArkUI_NodeUtils_GetLastChildIndexWithoutExpand()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_getlastchildindexwithoutexpand)接口，可以获取目标节点在树上的最后一个子节点的下标。[OH_ArkUI_NodeUtils_GetChildWithExpandMode()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_getchildwithexpandmode)接口，可以通过不同的节点展开模式获取对应下标的子节点。
 
 > **说明：**
 >
@@ -715,10 +714,14 @@ NDK支持通过不同的展开方式获取目标节点下的有效节点信息�
 
 1. 通过ArkTS构造LazyForEach及ArkTS的下树节点展开场景。
 
-    ```ts
-    import { NodeController, FrameNode, UIContext, BuilderNode, ExpandMode, LengthUnit } from '@kit.ArkUI';
+    <!-- @[ndknodequeryoperate8_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkNodeQueryOperate/entry/src/main/ets/pages/FetchAndLoad.ets) -->
     
-    const TEST_TAG: string = "FrameNode ";
+    ``` TypeScript
+    import { NodeController, FrameNode, UIContext, BuilderNode, ExpandMode, LengthUnit } from '@kit.ArkUI';
+    import { hilog } from '@kit.PerformanceAnalysisKit';
+    const TEST_TAG: string = 'FrameNode';
+    const LOG_PRINT_DOMAIN: number = 0xFF00;
+    const PREFIX: string = '[Sample]';
     
     // BasicDataSource实现了IDataSource接口，用于管理listener监听，以及通知LazyForEach数据更新
     class BasicDataSource implements IDataSource {
@@ -736,7 +739,7 @@ NDK支持通过不同的展开方式获取目标节点下的有效节点信息�
       // 该方法为框架侧调用，为LazyForEach组件向其数据源处添加listener监听
       registerDataChangeListener(listener: DataChangeListener): void {
         if (this.listeners.indexOf(listener) < 0) {
-          console.info('add listener');
+          hilog.info(LOG_PRINT_DOMAIN, PREFIX, 'add listener');
           this.listeners.push(listener);
         }
       }
@@ -745,7 +748,7 @@ NDK支持通过不同的展开方式获取目标节点下的有效节点信息�
       unregisterDataChangeListener(listener: DataChangeListener): void {
         const pos = this.listeners.indexOf(listener);
         if (pos >= 0) {
-          console.info('remove listener');
+          hilog.info(LOG_PRINT_DOMAIN, PREFIX, 'remove listener');
           this.listeners.splice(pos, 1);
         }
       }
@@ -820,8 +823,8 @@ NDK支持通过不同的展开方式获取目标节点下的有效节点信息�
     }
     
     class Params {
-      data: MyDataSource | null = null;
-      scroller: Scroller | null = null;
+      public data: MyDataSource | null = null;
+      public scroller: Scroller | null = null;
       constructor(data: MyDataSource, scroller: Scroller) {
         this.data = data;
         this.scroller = scroller;
@@ -837,7 +840,7 @@ NDK支持通过不同的展开方式获取目标节点下的有效节点信息�
               Text(item)
                 .fontSize(20)
                 .onAppear(() => {
-                  console.info(TEST_TAG + " node appear: " + item)
+                  hilog.info(LOG_PRINT_DOMAIN, PREFIX, `${TEST_TAG} node appear: %{public}s`, item);
                 })
                 .backgroundColor(Color.Pink)
                 .margin({
@@ -879,46 +882,53 @@ NDK支持通过不同的展开方式获取目标节点下的有效节点信息�
         this.scroller.scrollToIndex(6, true, ScrollAlign.START, scrollToIndexOptions);
         return this.rootNode;
       }
-
+    
       // 获取不展开场景下第一个活跃节点的下标
       getFirstChildIndexWithoutExpand() {
-        console.info(`${TEST_TAG} getFirstChildIndexWithoutExpand: ${this.rootNode!.getFirstChildIndexWithoutExpand()}`);
+        hilog.info(LOG_PRINT_DOMAIN, PREFIX,
+          `${TEST_TAG} getFirstChildIndexWithoutExpand: ${this.rootNode!.getFirstChildIndexWithoutExpand()}`);
       }
-
+    
       // 获取不展开场景下最后一个活跃节点的下标
       getLastChildIndexWithoutExpand() {
-        console.info(`${TEST_TAG} getLastChildIndexWithoutExpand: ${this.rootNode!.getLastChildIndexWithoutExpand()}`);
+        hilog.info(LOG_PRINT_DOMAIN, PREFIX,
+          `${TEST_TAG} getLastChildIndexWithoutExpand: ${this.rootNode!.getLastChildIndexWithoutExpand()}`);
       }
-
+    
       // 用不展开的方式获取节点
       getChildWithNotExpand() {
         const childNode = this.rootNode!.getChild(3, ExpandMode.NOT_EXPAND);
-        console.info(TEST_TAG + " getChild(3, ExpandMode.NOT_EXPAND): " + childNode?.getId());
-        if (childNode?.getId() === "N9") {
-          console.info(TEST_TAG + " getChild(3, ExpandMode.NOT_EXPAND)  result: success.");
+        hilog.info(LOG_PRINT_DOMAIN, PREFIX,
+          `${TEST_TAG} getChild(3, ExpandMode.NOT_EXPAND): %{public}s`, childNode?.getId());
+        if (childNode?.getId() === 'N9') {
+          hilog.info(LOG_PRINT_DOMAIN, PREFIX,
+            `${TEST_TAG} getChild(3, ExpandMode.NOT_EXPAND)  result: success.`);
         } else {
-          console.info(TEST_TAG + " getChild(3, ExpandMode.NOT_EXPAND)  result: fail.");
+          hilog.info(LOG_PRINT_DOMAIN, PREFIX,
+            `${TEST_TAG} getChild(3, ExpandMode.NOT_EXPAND)  result: fail.`);
         }
       }
-      
+    
       // 以展开的方式获取节点
       getChildWithExpand() {
         const childNode = this.rootNode!.getChild(3, ExpandMode.EXPAND);
-        console.info(TEST_TAG + " getChild(3, ExpandMode.EXPAND): " + childNode?.getId());
-        if (childNode?.getId() === "N3") {
-          console.info(TEST_TAG + " getChild(3, ExpandMode.EXPAND)  result: success.");
+        hilog.info(LOG_PRINT_DOMAIN, PREFIX,
+          `${TEST_TAG} getChild(3, ExpandMode.EXPAND): %{public}s`, childNode?.getId());
+        if (childNode?.getId() === 'N3') {
+          hilog.info(LOG_PRINT_DOMAIN, PREFIX, `${TEST_TAG} getChild(3, ExpandMode.EXPAND)  result: success.`);
         } else {
-          console.info(TEST_TAG + " getChild(3, ExpandMode.EXPAND)  result: fail.");
+          hilog.info(LOG_PRINT_DOMAIN, PREFIX, `${TEST_TAG} getChild(3, ExpandMode.EXPAND)  result: fail.`);
         }
       }
-      
+    
       getChildWithLazyExpand() {
         const childNode = this.rootNode!.getChild(3, ExpandMode.LAZY_EXPAND);
-        console.info(TEST_TAG + " getChild(3, ExpandMode.LAZY_EXPAND): " + childNode?.getId());
-        if (childNode?.getId() === "N3") {
-          console.info(TEST_TAG + " getChild(3, ExpandMode.LAZY_EXPAND)  result: success.");
+        hilog.info(LOG_PRINT_DOMAIN, PREFIX,
+          `${TEST_TAG} getChild(3, ExpandMode.LAZY_EXPAND): %{public}s`, childNode?.getId());
+        if (childNode?.getId() === 'N3') {
+          hilog.info(LOG_PRINT_DOMAIN, PREFIX, `${TEST_TAG} getChild(3, ExpandMode.LAZY_EXPAND)  result: success.`);
         } else {
-          console.info(TEST_TAG + " getChild(3, ExpandMode.LAZY_EXPAND)  result: fail.");
+          hilog.info(LOG_PRINT_DOMAIN, PREFIX, `${TEST_TAG} getChild(3, ExpandMode.LAZY_EXPAND)  result: fail.`);
         }
       }
     }
@@ -933,7 +943,7 @@ NDK支持通过不同的展开方式获取目标节点下的有效节点信息�
         Scroll(this.scroller) {
           Column({ space: 8 }) {
             Column() {
-              Text("This is a NodeContainer.")
+              Text('This is a NodeContainer.')
                 .textAlign(TextAlign.Center)
                 .borderRadius(10)
                 .backgroundColor(0xFFFFFF)
@@ -945,40 +955,40 @@ NDK支持通过不同的展开方式获取目标节点下的有效节点信息�
                 .height(100)
             }
     
-            Button("getFirstChildIndexWithoutExpand")
-                .width(300)
-                .onClick(() => {
-                  this.myNodeController.getFirstChildIndexWithoutExpand();
-                })
-              Button("getLastChildIndexWithoutExpand")
-                .width(300)
-                .onClick(() => {
-                  this.myNodeController.getLastChildIndexWithoutExpand();
-                })
-              Button("getChildWithNotExpand")
-                .width(300)
-                .onClick(() => {
-                  this.myNodeController.getChildWithNotExpand();
-                })
-              Button("getChildWithExpand")
-                .width(300)
-                .onClick(() => {
-                  this.myNodeController.getChildWithExpand();
-                })
-              Button("getChildWithLazyExpand")
-                .width(300)
-                .onClick(() => {
-                  this.myNodeController.getChildWithLazyExpand();
-                })
-            }
-            .width("100%")
+            Button('getFirstChildIndexWithoutExpand')
+              .width(300)
+              .onClick(() => {
+                this.myNodeController.getFirstChildIndexWithoutExpand();
+              })
+            Button('getLastChildIndexWithoutExpand')
+              .width(300)
+              .onClick(() => {
+                this.myNodeController.getLastChildIndexWithoutExpand();
+              })
+            Button('getChildWithNotExpand')
+              .width(300)
+              .onClick(() => {
+                this.myNodeController.getChildWithNotExpand();
+              })
+            Button('getChildWithExpand')
+              .width(300)
+              .onClick(() => {
+                this.myNodeController.getChildWithExpand();
+              })
+            Button('getChildWithLazyExpand')
+              .width(300)
+              .onClick(() => {
+                this.myNodeController.getChildWithLazyExpand();
+              })
           }
-          .scrollable(ScrollDirection.Vertical) // 滚动方向纵向
+          .width('100%')
         }
+        .scrollable(ScrollDirection.Vertical) // 滚动方向纵向
       }
+    }
     ```
   
-2. NDK侧通过[OH_ArkUI_NodeUtils_GetAttachedNodeHandleById](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_getattachednodehandlebyid)接口获取ArkTS组件，并通过懒展开模式获取对应的子组件信息。
+2. NDK侧通过[OH_ArkUI_NodeUtils_GetAttachedNodeHandleById()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_getattachednodehandlebyid)接口获取ArkTS组件，并通过懒展开模式获取对应的子组件信息。
 
    <!-- @[ndknodequeryoperate9_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkNodeQueryOperate/entry/src/main/cpp/ShowSubcomponentInfo.h) -->
    
@@ -1002,19 +1012,19 @@ NDK支持通过不同的展开方式获取目标节点下的有效节点信息�
 
 ## 节点是否处于渲染状态
 
-从API version 23开始，使用[OH_ArkUI_NativeModule_IsInRenderState](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nativemodule_isinrenderstate)接口，可以查询节点是否在渲染树上。
+从API version 23开始，使用[OH_ArkUI_NativeModule_IsInRenderState()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nativemodule_isinrenderstate)接口，可以查询节点是否在渲染树上。
 
 
 1. ArkTS侧接入Native组件。
 
-   ```ts
-   //Index.ets
+   <!-- @[ndknodequeryoperate6_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkNodeQueryOperate/entry/src/main/ets/pages/Attribute.ets) -->
    
+   ``` TypeScript
    import testNapi from 'libentry.so';
    import { NodeContent } from '@kit.ArkUI';
    
    @Component
-   struct TestContent {
+   struct ImageContent {
      private nodeContent: NodeContent = new NodeContent();
    
      aboutToAppear() {
@@ -1037,13 +1047,21 @@ NDK支持通过不同的展开方式获取目标节点下的有效节点信息�
      build() {
        Row() {
          Column() {
-           TestContent()
+           // $r('app.string.Switch')需要替换为开发者所需的资源文件。
+           Button($r('app.string.Switch')).onClick(()=>{
+             this.showParent = !this.showParent;
+           }).margin(20)
+           if(this.showParent) {
+             ImageContent()
+           } else {
+             ImageContent()
+           }
          }
          .width('100%')
        }
        .height('100%')
      }
-   }   
+   }
    ```
 
 2. 新建`Attribute_util.h`用于设置组件属性。

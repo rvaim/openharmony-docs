@@ -226,7 +226,7 @@ import { PixelUtil } from '../Common/Utils';
 const DOMAIN = 0x0000;
 
 export default class EntryAbility extends UIAbility {
-  // ...
+// ...
   onWindowStageCreate(windowStage: window.WindowStage): void {
     hilog.info(DOMAIN, 'testTag', '%{public}s', 'Ability onWindowStageCreate');
     let localStorage = new LocalStorage();
@@ -236,14 +236,14 @@ export default class EntryAbility extends UIAbility {
     // 注册主窗的回调。
     WindowUIContextUtils.registerWindowCallback(window);
     // 在loadContent前调用getUIContext时，UI实例未创建，存在异常。
+    // 调用loadContent后，UI实例的创建与初始化为异步进行。因此，UIContext的获取应在loadContent的完成回调中，而不是在调用loadContent之后。
+    // 在调用loadContent之后的同步代码中调用vp2px等依赖UI实例的函数，可能因实例不正确导致结果不符合预期。
     windowStage.loadContent('pages/Index', localStorage, (err) => {
-      // 需要在loadContent完成后获取UIContext。
       if (err.code) {
         hilog.error(DOMAIN, 'testTag', 'Failed to load the content. Cause: %{public}s', JSON.stringify(err));
         return;
       }
       hilog.info(DOMAIN, 'testTag', `loadContent success.`);
-      // 需要在回调中调用。
       try {
         let uiContext = window.getUIContext();
         PixelUtils.setUIContext(uiContext);
@@ -258,19 +258,18 @@ export default class EntryAbility extends UIAbility {
       } catch (e) {
         hilog.error(DOMAIN, 'testTag', `Can't get UIContext, ${e}`);
       }
-      // loadContent是异步接口，在此处调用不能保证UI实例已经创建成功。
     });
   }
 
-  // ...
+// ...
 
   onWindowStageDestroy(): void {
     hilog.info(DOMAIN, 'testTag', '%{public}s', 'Ability onWindowStageDestroy');
     // 在窗口销毁时需要移除失效的UIContext
-    PixelUtil.removeUIContext();
+    PixelUtils.removeUIContext();
   }
 
-  // ...
+// ...
 }
 
 ```
@@ -383,6 +382,7 @@ export default class EntryAbility extends UIAbility {
     let resolvedUIContext = UIContext.resolveUIContext();
     let pxValue = resolvedUIContext.vp2px(20);
     hilog.info(DOMAIN, 'testTag', `20vp equals to ${pxValue}px`);
+    // loadContent是异步接口，在调用loadContent之后的同步代码中调用vp2px等依赖UI实例的函数，可能因实例不正确导致结果不符合预期。
     windowStage.loadContent('pages/Index', (err) => {
       if (err.code) {
         hilog.error(DOMAIN, 'testTag', 'Failed to load the content. Cause: %{public}s', JSON.stringify(err));
@@ -394,7 +394,6 @@ export default class EntryAbility extends UIAbility {
       let pxValue = resolvedUIContext.vp2px(20);
       hilog.info(DOMAIN, 'testTag', `20vp equals to ${pxValue}px`);
     });
-    // loadContent是异步接口，在此处调用不能保证UI实例已经创建成功。
   }
 
   onWindowStageDestroy(): void {
@@ -409,6 +408,7 @@ export default class EntryAbility extends UIAbility {
     hilog.info(DOMAIN, 'testTag', '%{public}s', 'Ability onBackground');
   }
 }
+
 ```
 
 <!-- @[Common_Index](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ResolvedUIContext/entry/src/main/ets/pages/Index.ets) -->  
@@ -450,36 +450,36 @@ struct Index {
 
 ``` TypeScript
 // common/Utils.ets
-import { hilog } from '@kit.PerformanceAnalysisKit';
 import { UIContext } from '@kit.ArkUI';
+import { hilog } from '@kit.PerformanceAnalysisKit';
 
-export function GetUIContextByAtomicInterface(): UIContext {
-  let callingScopeUIContext = UIContext.getCallingScopeUIContext();
+export function getUIContextByAtomicInterface(): UIContext {
+  const callingScopeUIContext = UIContext.getCallingScopeUIContext();
   if (callingScopeUIContext) {
-    hilog.info(0x00, 'testTag', `Get UIContext of calling scope.`)
+    hilog.info(0x00, 'testTag', `Get UIContext of calling scope.`);
     return callingScopeUIContext;
   }
-  let allContexts = UIContext.getAllUIContexts();
-  let length = allContexts.length;
+  const allContexts = UIContext.getAllUIContexts();
+  const length = allContexts.length;
   if (length === 1) {
-    hilog.info(0x00, 'testTag', `Get UIContext of unique UI instance.`)
+    hilog.info(0x00, 'testTag', `Get UIContext of unique UI instance.`);
     return allContexts[0];
   }
-  let lastFocusedUIContext = UIContext.getLastFocusedUIContext();
+  const lastFocusedUIContext = UIContext.getLastFocusedUIContext();
   if (lastFocusedUIContext) {
-    hilog.info(0x00, 'testTag', `Get UIContext of last focused instance.`)
+    hilog.info(0x00, 'testTag', `Get UIContext of last focused instance.`);
     return lastFocusedUIContext;
   }
-  let lastForegroundUIContext = UIContext.getLastForegroundUIContext();
+  const lastForegroundUIContext = UIContext.getLastForegroundUIContext();
   if (lastForegroundUIContext) {
-    hilog.info(0x00, 'testTag', `Get UIContext of last foregrounded instance.`)
+    hilog.info(0x00, 'testTag', `Get UIContext of last foregrounded instance.`);
     return lastForegroundUIContext;
   }
   if (length !== 0) {
-    hilog.info(0x00, 'testTag', `Get UIContext with maximum instanceId.`)
+    hilog.info(0x00, 'testTag', `Get UIContext with maximum instanceId.`);
     return allContexts[length - 1];
   }
-  hilog.info(0x00, 'testTag', `Get UIContext of undefined calling scope.`)
+  hilog.info(0x00, 'testTag', `Get UIContext of undefined calling scope.`);
   return new UIContext();
 }
 ```
@@ -580,7 +580,7 @@ import { PixelUtil } from '../Common/Utils';
 const DOMAIN = 0x0000;
 
 export default class EntryAbility extends UIAbility {
-  // ...
+// ...
   onWindowStageCreate(windowStage: window.WindowStage): void {
     hilog.info(DOMAIN, 'testTag', '%{public}s', 'Ability onWindowStageCreate');
     let localStorage = new LocalStorage();
@@ -590,14 +590,14 @@ export default class EntryAbility extends UIAbility {
     // 注册主窗的回调。
     WindowUIContextUtils.registerWindowCallback(window);
     // 在loadContent前调用getUIContext时，UI实例未创建，存在异常。
+    // 调用loadContent后，UI实例的创建与初始化为异步进行。因此，UIContext的获取应在loadContent的完成回调中，而不是在调用loadContent之后。
+    // 在调用loadContent之后的同步代码中调用vp2px等依赖UI实例的函数，可能因实例不正确导致结果不符合预期。
     windowStage.loadContent('pages/Index', localStorage, (err) => {
-      // 需要在loadContent完成后获取UIContext。
       if (err.code) {
         hilog.error(DOMAIN, 'testTag', 'Failed to load the content. Cause: %{public}s', JSON.stringify(err));
         return;
       }
       hilog.info(DOMAIN, 'testTag', `loadContent success.`);
-      // 需要在回调中调用。
       try {
         let uiContext = window.getUIContext();
         PixelUtils.setUIContext(uiContext);
@@ -612,19 +612,18 @@ export default class EntryAbility extends UIAbility {
       } catch (e) {
         hilog.error(DOMAIN, 'testTag', `Can't get UIContext, ${e}`);
       }
-      // loadContent是异步接口，在此处调用不能保证UI实例已经创建成功。
     });
   }
 
-  // ...
+// ...
 
   onWindowStageDestroy(): void {
     hilog.info(DOMAIN, 'testTag', '%{public}s', 'Ability onWindowStageDestroy');
     // 在窗口销毁时需要移除失效的UIContext
-    PixelUtil.removeUIContext();
+    PixelUtils.removeUIContext();
   }
 
-  // ...
+// ...
 }
 
 ```
@@ -707,7 +706,7 @@ export class WindowUIContextUtils {
         }
       });
     } catch (exception) {
-      console.error(`Failed to unregister callback. Cause: ${exception}`);
+      console.error(`Failed to register callback. Cause: ${exception}`);
     }
   }
 
@@ -746,7 +745,7 @@ import { PixelUtil } from '../Common/Utils';
 const DOMAIN = 0x0000;
 
 export default class EntryAbility extends UIAbility {
-  // ...
+// ...
   onWindowStageCreate(windowStage: window.WindowStage): void {
     hilog.info(DOMAIN, 'testTag', '%{public}s', 'Ability onWindowStageCreate');
     let localStorage = new LocalStorage();
@@ -756,14 +755,14 @@ export default class EntryAbility extends UIAbility {
     // 注册主窗的回调。
     WindowUIContextUtils.registerWindowCallback(window);
     // 在loadContent前调用getUIContext时，UI实例未创建，存在异常。
+    // 调用loadContent后，UI实例的创建与初始化为异步进行。因此，UIContext的获取应在loadContent的完成回调中，而不是在调用loadContent之后。
+    // 在调用loadContent之后的同步代码中调用vp2px等依赖UI实例的函数，可能因实例不正确导致结果不符合预期。
     windowStage.loadContent('pages/Index', localStorage, (err) => {
-      // 需要在loadContent完成后获取UIContext。
       if (err.code) {
         hilog.error(DOMAIN, 'testTag', 'Failed to load the content. Cause: %{public}s', JSON.stringify(err));
         return;
       }
       hilog.info(DOMAIN, 'testTag', `loadContent success.`);
-      // 需要在回调中调用。
       try {
         let uiContext = window.getUIContext();
         PixelUtils.setUIContext(uiContext);
@@ -778,7 +777,6 @@ export default class EntryAbility extends UIAbility {
       } catch (e) {
         hilog.error(DOMAIN, 'testTag', `Can't get UIContext, ${e}`);
       }
-      // loadContent是异步接口，在此处调用不能保证UI实例已经创建成功。
     });
   }
 
@@ -789,7 +787,7 @@ export default class EntryAbility extends UIAbility {
     WindowUIContextUtils.unregisterWindowCallback(window);
   }
 
-  // ...
+// ...
 }
 
 ```
@@ -952,6 +950,10 @@ export class PixelUtils {
     PixelUtils.uiContext = uiContext;
   }
 
+  static removeUIContext(): void {
+    PixelUtils.uiContext = undefined;
+  }
+
   static vp2px(vpValue: number, uiContext?: UIContext): number | undefined {
     let _uiContext = uiContext ?? PixelUtils.uiContext;
     if (!_uiContext || !_uiContext.isAvailable()) {
@@ -1040,6 +1042,9 @@ struct GetContextPage {
 
 ``` TypeScript
 // Common/ContextUtils.ets
+import { Context } from '@kit.AbilityKit';
+import { UIContext } from '@kit.ArkUI';
+
 export class ContextUtils {
   public static context: Context | undefined;
 
@@ -1075,16 +1080,17 @@ const DOMAIN = 0x0000;
 
 export default class EntryAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
-    // ...
+// ...
     ContextUtils.setContext(this.context);
     hilog.info(DOMAIN, 'testTag', '%{public}s', 'setContext success');
-    // ...
+// ...
   }
 
   onDestroy(): void {
     hilog.info(DOMAIN, 'testTag', '%{public}s', 'Ability onDestroy');
+    ContextUtils.context = undefined;
   }
-  // ...
+// ...
 }
 
 ```
@@ -1188,7 +1194,6 @@ struct LocalStoragePage {
           let storage = uiContext.getSharedLocalStorage();
           if (storage) {
             storage.setOrCreate('message', 'onClick is called.');
-            this.message = 'LocalStoragePageHelloWorld';
           }
         })
     }
@@ -1215,23 +1220,25 @@ import { PixelUtil } from '../Common/Utils';
 const DOMAIN = 0x0000;
 
 export default class EntryAbility extends UIAbility {
-  // ...
+// ...
   onWindowStageCreate(windowStage: window.WindowStage): void {
     hilog.info(DOMAIN, 'testTag', '%{public}s', 'Ability onWindowStageCreate');
     let localStorage = new LocalStorage();
     localStorage.setOrCreate('message', 'Message from Storage')
-  // ...
+// ...
+    // 调用loadContent后，UI实例的创建与初始化为异步进行。因此，UIContext的获取应在loadContent的完成回调中，而不是在调用loadContent之后。
+    // 在调用loadContent之后的同步代码中调用vp2px等依赖UI实例的函数，可能因实例不正确导致结果不符合预期。
     windowStage.loadContent('pages/Index', localStorage, (err) => {
-      // 需要在loadContent完成后获取UIContext。
       if (err.code) {
         hilog.error(DOMAIN, 'testTag', 'Failed to load the content. Cause: %{public}s', JSON.stringify(err));
         return;
       }
       hilog.info(DOMAIN, 'testTag', `loadContent success.`);
-      // ...
+// ...
     });
   }
 
-  // ...
+// ...
 }
+
 ```
