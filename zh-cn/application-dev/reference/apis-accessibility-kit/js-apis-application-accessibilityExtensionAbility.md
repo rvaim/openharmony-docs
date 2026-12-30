@@ -196,7 +196,7 @@ import { AccessibilityExtensionAbility } from '@kit.AccessibilityKit';
 
 class EntryAbility extends AccessibilityExtensionAbility {
   onConnect(): void {
-    let accessibilityContext = this.context;
+    let accessibilityContext: AccessibilityExtensionContext = this.context;
   } 
 }
 ```
@@ -405,12 +405,12 @@ onKeyEvent(keyEvent: KeyEvent): boolean
 
 ```ts
 import { AccessibilityExtensionAbility } from '@kit.AccessibilityKit';
-import { KeyEvent } from '@kit.InputKit';
+import { KeyEvent, KeyCode } from '@kit.InputKit';
 
 class MyAccessibilityExtensionAbility extends AccessibilityExtensionAbility {
   onKeyEvent(keyEvent: KeyEvent): boolean {
     console.info('AxExtensionAbility onKeyEvent');
-    if (keyEvent.key.code === 16) {
+    if (keyEvent.key.code === KeyCode.KEYCODE_VOLUME_UP) {
       console.info('AxExtensionAbility onKeyEvent: intercept 16');
       return true;
     }

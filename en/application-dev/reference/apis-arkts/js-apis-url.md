@@ -533,7 +533,7 @@ Used for parsing, constructing, normalizing, and encoding the corresponding URL 
 
 | Name| Type| Read-Only| Optional| Description|
 | -------- | -------- | -------- | -------- | -------- |
-| hash | string | No| No| String that contains a harsh mark (#) followed by the fragment identifier of a URL. **Atomic service API**: This API can be used in atomic services since API version 11.|
+| hash | string | No| No| String that contains a hash mark (#) followed by the fragment identifier of a URL. **Atomic service API**: This API can be used in atomic services since API version 11.|
 | host | string | No| No| Host information in a URL. **Atomic service API**: This API can be used in atomic services since API version 11.|
 | hostname | string | No| No| Hostname (without the port) in a URL. **Atomic service API**: This API can be used in atomic services since API version 11.|
 | href | string | No| No| String that contains the whole URL. **Atomic service API**: This API can be used in atomic services since API version 11.|

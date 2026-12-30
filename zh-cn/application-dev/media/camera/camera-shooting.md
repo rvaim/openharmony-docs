@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过ArkTS接口实现单段式拍照，支持设置画质优先策略调整出图速度或质量，适用于拍照功能的开发场景。"
+keywords: [拍照, PhotoOutput, 拍照流, 单段式拍照, 画质优先策略, 分辨率]
+doctype: guide
+status: active
+---
 # 拍照(ArkTS)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
@@ -20,6 +27,10 @@
 在使用拍照功能前建议开发者查看[相机开发指导(ArkTS)](camera-device-management.md)的具体章节，了解[设备输入](camera-device-input.md)、[会话管理](camera-session-management.md)等单个流程。
 
 ## 开发流程
+
+> **说明：**
+>
+> 相机拍照功能必须创建预览和拍照两路输出流。
 
 在获取到相机支持的输出流能力后，开始创建拍照流，开发流程如下。
 
@@ -210,7 +221,7 @@
          }
        }
      }
-     // 判断是否支持连续自动变焦模式。
+     // 判断是否支持连续自动对焦模式。
      let focusModeStatus: boolean = false;
      try {
        focusModeStatus = photoSession?.isFocusModeSupported(camera.FocusMode.FOCUS_MODE_CONTINUOUS_AUTO);
@@ -219,7 +230,7 @@
        console.error(`Failed to check whether the focus mode is supported. error: ${err}`);
      }
      if (focusModeStatus) {
-       // 设置连续自动变焦模式。
+       // 设置连续自动对焦模式。
        try {
          photoSession?.setFocusMode(camera.FocusMode.FOCUS_MODE_CONTINUOUS_AUTO);
        } catch (error) {
@@ -250,7 +261,7 @@
 
 7. 触发拍照。
 
-   通过photoOutput的[capture](../../reference/apis-camera-kit/arkts-apis-camera-PhotoOutput.md#capture-2)方法，执行拍照任务。该方法有两个参数，第一个参数为拍照设置参数的setting，setting中可以设置照片的质量和旋转角度，第二参数为回调函数。
+   通过photoOutput的[capture](../../reference/apis-camera-kit/arkts-apis-camera-PhotoOutput.md#capture-2)方法，执行拍照任务。该方法有两个参数，第一个参数为拍照设置参数的setting，setting中可以设置照片的质量和旋转角度，第二个参数为回调函数。
 
    获取拍照旋转角度的方法为，通过[PhotoOutput](../../reference/apis-camera-kit/arkts-apis-camera-PhotoOutput.md)中的[getPhotoRotation](../../reference/apis-camera-kit/arkts-apis-camera-PhotoOutput.md#getphotorotation12)方法获取rotation实际的值。
 
@@ -461,3 +472,4 @@
     console.error(`photoOutput error, err code: ${err.code}`);
   });
   ```
+  

@@ -1004,7 +1004,7 @@ function getTorchMode(cameraManager: camera.CameraManager): camera.TorchMode | u
 
 setTorchMode(mode: TorchMode): void
 
-设置设备手电筒模式。
+设置设备手电筒模式。设置前先通过[isTorchSupported](#istorchsupported11)接口查询设备是否支持手电筒，再通过[isTorchModeSupported](#istorchmodesupported11)接口查询设备支持设置的手电筒模式。
 
 **原子化服务API：** 从API version 19开始，该接口支持在原子化服务中使用。
 
@@ -1032,6 +1032,14 @@ setTorchMode(mode: TorchMode): void
 import { BusinessError } from '@kit.BasicServicesKit';
 
 function setTorchMode(cameraManager: camera.CameraManager, torchMode: camera.TorchMode): void {
+  if (!cameraManager.isTorchSupported()) {
+    console.error(`torch not supported.`);
+    return;
+  }
+  if (!cameraManager.isTorchModeSupported(torchMode)) {
+    console.error(`torchMode not supported.`);
+    return;
+  }
   try {
     cameraManager.setTorchMode(torchMode);
   } catch (error) {
@@ -1139,7 +1147,7 @@ function isTorchLevelControlSupported(cameraManager: camera.CameraManager): bool
 
 setTorchModeOnWithLevel(torchLevel: number): void
 
-手电筒设置指定亮度级别。
+手电筒设置指定亮度级别。设置之前先通过[isTorchLevelControlSupported](#istorchlevelcontrolsupported)接口查询设备是否支持手电筒亮度调节功能。
 
 **起始版本：** 26.0.0
 
@@ -1167,9 +1175,12 @@ setTorchModeOnWithLevel(torchLevel: number): void
 **示例：**
 
 ```ts
-function SetTorchModeOnWithLevel(cameraManager: camera.CameraManager, torchLevel: number): void {
+function setTorchModeOnWithLevel(cameraManager: camera.CameraManager, torchLevel: number): void {
+  if (!cameraManager.isTorchLevelControlSupported()) {
+    console.error(`torchLevelControl not supported.`);
+    return;
+  }
   cameraManager.setTorchModeOnWithLevel(torchLevel);
-  return ;
 }
 ```
 

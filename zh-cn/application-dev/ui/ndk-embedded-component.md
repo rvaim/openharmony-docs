@@ -14,13 +14,13 @@ ArkUI在Native侧提供的能力是ArkTS的子集，某些能力不会在Native�
 
 > **说明：**
 >
-> - 使用[OH_ArkUI_EmbeddedComponentOption_Create](../reference/apis-arkui/capi-embedded-component-h.md#oh_arkui_embeddedcomponentoption_create)获取[ArkUI_EmbeddedComponentOption](../reference/apis-arkui/capi-arkui-nativemodule-arkui-embeddedcomponentoption.md)后，可以使用[OH_ArkUI_EmbeddedComponentOption_SetOnError](../reference/apis-arkui/capi-embedded-component-h.md#oh_arkui_embeddedcomponentoption_setonerror)设置onError回调，使用[OH_ArkUI_EmbeddedComponentOption_SetOnTerminated](../reference/apis-arkui/capi-embedded-component-h.md#oh_arkui_embeddedcomponentoption_setonterminated)设置onTerminated回调。可以使用[OH_ArkUI_NodeUtils_MoveTo](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_moveto)迁移节点。
+> - 使用[OH_ArkUI_EmbeddedComponentOption_Create()](../reference/apis-arkui/capi-embedded-component-h.md#oh_arkui_embeddedcomponentoption_create)获取[ArkUI_EmbeddedComponentOption](../reference/apis-arkui/capi-arkui-nativemodule-arkui-embeddedcomponentoption.md)后，可以使用[OH_ArkUI_EmbeddedComponentOption_SetOnError()](../reference/apis-arkui/capi-embedded-component-h.md#oh_arkui_embeddedcomponentoption_setonerror)设置onError回调，使用[OH_ArkUI_EmbeddedComponentOption_SetOnTerminated()](../reference/apis-arkui/capi-embedded-component-h.md#oh_arkui_embeddedcomponentoption_setonterminated)设置onTerminated回调。可以使用[OH_ArkUI_NodeUtils_MoveTo()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_moveto)迁移节点。
 >
-> - 使用[OH_ArkUI_EmbeddedComponentOption_SetOnTerminated](../reference/apis-arkui/capi-embedded-component-h.md#oh_arkui_embeddedcomponentoption_setonterminated)设置onTerminated回调时，返回的want参数只支持解析提供方返回的key-value，不支持嵌套解析。
+> - 使用[OH_ArkUI_EmbeddedComponentOption_SetOnTerminated()](../reference/apis-arkui/capi-embedded-component-h.md#oh_arkui_embeddedcomponentoption_setonterminated)设置onTerminated回调时，返回的want参数只支持解析提供方返回的key-value，不支持嵌套解析。
 >
-> - 在EmbeddedComponentOption属性设置完成后，调用[OH_ArkUI_EmbeddedComponentOption_Dispose](../reference/apis-arkui/capi-embedded-component-h.md#oh_arkui_embeddedcomponentoption_dispose)释放内存，避免内存泄漏。
+> - 在EmbeddedComponentOption属性设置完成后，调用[OH_ArkUI_EmbeddedComponentOption_Dispose()](../reference/apis-arkui/capi-embedded-component-h.md#oh_arkui_embeddedcomponentoption_dispose)释放内存，避免内存泄漏。
 >
-> - EmbeddedComponent组件需要使用[setAttribute](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativenodeapi-1.md#setattribute)设置宽高才能显示。
+> - EmbeddedComponent组件需要使用[setAttribute()](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativenodeapi-1.md#setattribute)设置宽高才能显示。
 
 本示例展示EmbeddedComponent组件NDK的基础使用方式，ability相关使用请参考[EmbeddedComponent](../reference/apis-arkui/arkui-ts/ts-container-embedded-component.md)。示例应用的bundleName为"com.example.uiextensionandaccessibility"，同一应用下被拉起的EmbeddedUIExtensionAbility为"ExampleEmbeddedAbility"。本示例仅支持在具有多进程权限的设备上运行，例如PC/2in1。
 

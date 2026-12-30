@@ -56,7 +56,7 @@ import { common } from '@kit.MDMKit';
 
 应用安装结果。
 
-该对象目前在[EnterpriseAdminExtensionAbility.onMarketAppInstallResult()](./js-apis-EnterpriseAdminExtensionAbility.md#onmarketappinstallresult22)作为回调入参使用。
+该对象目前在以下回调中作为入参使用：[EnterpriseAdminExtensionAbility.onMarketAppInstallResult()](./js-apis-EnterpriseAdminExtensionAbility.md#onmarketappinstallresult22)、[EnterpriseAdminExtensionAbility.onInhouseAppInstallResult()](./js-apis-EnterpriseAdminExtensionAbility.md#oninhouseappinstallresult)、[EnterpriseAdminExtensionAbility.onVirtualAppInstallResult()](./js-apis-EnterpriseAdminExtensionAbility.md#onvirtualappinstallresult)。
 
 **系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
 
@@ -120,7 +120,7 @@ EnterpriseAdminExtensionContext是[EnterpriseAdminExtensionAbility](js-apis-Ente
 | ------------- | --------------------------------| ---- | -----| ------------------------------------------------------ |
 | bundleName          | string       | 否   | 否 | 应用包名。           |
 | functionName        | string       | 否   | 否 | 接口名称。例如调用[setPasswordPolicy()](./js-apis-enterprise-securityManager.md#securitymanagersetpasswordpolicy)接口时，该字段返回值为setPasswordPolicy。            |
-| parameters        | string       | 否   | 否 | 调用接口时传入的参数值（不包含admin参数），JSON格式字符串。例如调用[setPasswordPolicy()](./js-apis-enterprise-securityManager.md#securitymanagersetpasswordpolicy)接口，该字段返回值为{"policy":{"complexityRegex":"^(?=.\*[a-zA-Z])(?=.\*\\\\d).{8},$","validityPeriod":1808309786000,"additionalDescription":"至少8个字符，且包含数字和字母。"}}。            |
+| parameters        | string       | 否   | 否 | 调用接口时传入的参数值（不包含admin参数），JSON格式字符串。例如调用[setPasswordPolicy()](./js-apis-enterprise-securityManager.md#securitymanagersetpasswordpolicy)接口，该字段返回值为{"policy":{"complexityRegex":"^(?=.\*[a-zA-Z])(?=.\*\\\\d).{8,}$","validityPeriod":1808309786000,"additionalDescription":"至少8个字符，且包含数字和字母。"}}。            |
 | time        | number       | 否   | 否 | 调用接口的时间戳，单位：ms。           |
 
 ## DiskType
@@ -341,6 +341,7 @@ USB设备接口信息。
 | X_KEY | 7 | X键。          |
 | SYSTEM_ROLLBACK | 8 | 系统回退。          |
 | SUPER_PRIVACY | 9 | 超级隐私模式。          |
+| ADVANCED_MESSAGE | 10 | 增强信息能力。短信业务的升级，面向用户提供增强的信息服务，能够为用户提供文本、图片、音频、视频、位置、联系人（vCard）等媒体内容的发送和接收。 <br>**起始版本：** 26.1.0        |
 
 ## common.isFeatureSupported
 
@@ -370,20 +371,14 @@ isFeatureSupported(feature: ManagedFeature): boolean
 
 ```ts
 import { common, systemManager } from '@kit.MDMKit';
-import { Want } from '@kit.AbilityKit';
 
-let wantTemp: Want = {
-  // 需根据实际情况进行替换
-  bundleName: 'com.example.myapplication',
-  abilityName: 'EnterpriseAdminAbility'
-};
 // 需根据实际情况进行替换
 let domain: string = "https://www.hotaExample.com";
 // 调用接口前，先使用本接口查询设备是否支持本机HOTA域名特性
 let isSupported: boolean = common.isFeatureSupported(common.ManagedFeature.LOCAL_HOTA_DOMAIN);
 if (isSupported) {
   try {
-    systemManager.setLocalHotaDomain(wantTemp, domain);
+    systemManager.setLocalHotaDomain(domain);
     console.info('Succeeded in setting local HOTA domain.');
   } catch (err) {
     console.error(`Failed to set local HOTA domain. Code is ${err.code}, message is ${err.message}`);

@@ -1005,9 +1005,9 @@ import ohos_data_ability from '@ohos.data.dataAbility';
 let DAHelper: ability.DataAbilityHelper = featureAbility.acquireDataAbilityHelper(
     'dataability:///com.example.DataAbility'
 );
-let cars=new Array('value1', 'value2', 'value3', 'value4');
+let columns = new Array('name', 'age', 'salary', 'blobType');
 let da = new ohos_data_ability.DataAbilityPredicates();
-DAHelper.query('dataability:///com.example.DataAbility', cars, da, (error, data) => {
+DAHelper.query('dataability:///com.example.DataAbility', columns, da, (error, data) => {
     if (error && error.code !== 0) {
         console.error(`query fail, error: ${JSON.stringify(error)}`);
     } else {
@@ -1080,8 +1080,8 @@ import featureAbility from '@ohos.ability.featureAbility';
 let DAHelper: ability.DataAbilityHelper = featureAbility.acquireDataAbilityHelper(
     'dataability:///com.example.DataAbility'
 );
-let cars = new Array('value1', 'value2', 'value3', 'value4');
-DAHelper.query('dataability:///com.example.DataAbility', cars, (error, data) => {
+let columns = new Array('name', 'age', 'salary', 'blobType');
+DAHelper.query('dataability:///com.example.DataAbility', columns, (error, data) => {
     if (error && error.code !== 0) {
         console.error(`query fail, error: ${JSON.stringify(error)}`);
     } else {
@@ -1164,9 +1164,9 @@ import ohos_data_ability from '@ohos.data.dataAbility';
 let DAHelper: ability.DataAbilityHelper = featureAbility.acquireDataAbilityHelper(
     'dataability:///com.example.DataAbility'
 );
-let cars = new Array('value1', 'value2', 'value3', 'value4');
+let columns = new Array('name', 'age', 'salary', 'blobType');
 let da = new ohos_data_ability.DataAbilityPredicates();
-DAHelper.query('dataability:///com.example.DataAbility', cars, da).then((data) => {
+DAHelper.query('dataability:///com.example.DataAbility', columns, da).then((data) => {
     console.info(`query data: ${JSON.stringify(data)}`);
 });
 ```

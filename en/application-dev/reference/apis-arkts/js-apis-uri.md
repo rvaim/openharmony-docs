@@ -289,7 +289,7 @@ const uriInstance1 = uriInstance.normalize();
 console.info(uriInstance1.path); // /path/path2/path3
 let uri1 = new uri.URI('http://www.test.com/../../patch/path1/../path2/path3/./path4/../');
 console.info(uri1.path); // /../../patch/path1/../path2/path3/./path4/../
-// If normalization result in a path starting with a .. (double-dot) segment, it indicates that there were insufficient preceding non-.. segments for removal. As a result, the path will start with a .. segment.
+// If normalization results in a path starting with a .. (double-dot) segment, it indicates that there were insufficient preceding non-.. segments for removal. As a result, the path will start with a .. segment.
 let uri2 = uri1.normalize();
 console.info(uri2.path); // /../../patch/path2/path3
 ```
@@ -375,7 +375,7 @@ getQueryValue(key: string): string
 
 Obtains the first value of a given key from the query component of this URI. If the query component contains encoded content, this API decodes the key before obtaining the value.
 
-The query component follows the question mark (?) and consists of key-value pairs, separated by the at sign (&). In each key-value pair, the equal sign (=) is used to connect the key and value.
+The query component follows the question mark (?) and consists of key-value pairs, separated by the ampersand (&). In each key-value pair, the equal sign (=) is used to connect the key and value.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -498,7 +498,7 @@ console.info(uriWithEncodedSegment.toString()); // http://www.test.com/my%20imag
 
 getQueryNames(): string[]
 
-Obtains all non-repeated keys in the query component of this URI. The query component follows the question mark (?) and consists of key-value pairs, separated by the at sign (&). In each key-value pair, the equal sign (=) is used to connect the key and value.
+Obtains all non-repeated keys in the query component of this URI. The query component follows the question mark (?) and consists of key-value pairs, separated by the ampersand (&). In each key-value pair, the equal sign (=) is used to connect the key and value.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -524,7 +524,7 @@ getQueryValues(key: string): string[]
 
 Obtains all the values of a given key from the query component of this URI. If the query component is encoded, this API decodes the keys before obtaining the values.
 
-The query component follows the question mark (?) and consists of key-value pairs, separated by the at sign (&). In each key-value pair, the equal sign (=) is used to connect the key and value.
+The query component follows the question mark (?) and consists of key-value pairs, separated by the ampersand (&). In each key-value pair, the equal sign (=) is used to connect the key and value.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 

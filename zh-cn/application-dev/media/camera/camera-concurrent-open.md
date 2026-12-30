@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过ArkTS接口实现同时开启前/后置相机进行预览和录像，适用于前/后置相机同时运行的开发场景。"
+keywords: [多摄同开, 前置后置同开]
+doctype: guide
+status: active
+---
 # 多摄同开(ArkTS)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

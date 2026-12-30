@@ -95,7 +95,7 @@ stride的值可以通过[getImageInfo()](../../reference/apis-image-kit/arkts-ap
    import { common } from '@kit.AbilityKit';
    ```
 
-   <!-- @[allocator_called](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/CodecUtility.ets) -->      
+   <!-- @[allocator_called](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/CodecUtility.ets) -->        
    
    ``` TypeScript
    async CreatePixelMapUsingAllocator(context: Context, type: image.AllocatorType): Promise<image.PixelMap | undefined> {
@@ -118,6 +118,7 @@ stride的值可以通过[getImageInfo()](../../reference/apis-image-kit/arkts-ap
        
    }
    ```
+   
    
 
 ## 像素格式介绍

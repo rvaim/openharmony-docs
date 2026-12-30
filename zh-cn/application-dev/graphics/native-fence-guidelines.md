@@ -92,10 +92,10 @@ libnative_fence.so
     auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(endTime - startTime).count();
     if (result2) {
         DRAWING_LOGI("SyncFenceWaitForever has an event occurring result2 %{public}d, cost_time: %{public}d",
-            result2, duration);
+            result2, static_cast<int>(duration));
     } else {
         DRAWING_LOGI("SyncFenceWaitForever timeout with no event occurrence"
-            "result2 %{public}d, cost_time: %{public}d", result2, duration);
+            "result2 %{public}d, cost_time: %{public}d", result2, static_cast<int>(duration));
     }
     ```
 

@@ -1094,3 +1094,69 @@ defaultAppManager.getDefaultApplicationCandidates(defaultAppManager.ApplicationT
   console.error('Operation failed. Cause: ' + JSON.stringify(error));
 });
 ```
+
+## defaultAppManager.getPresetDefaultApplications
+
+getPresetDefaultApplications(appType?: ApplicationType): Promise\<Map\<ApplicationType, BundleInfo>>
+
+查询系统预置的默认应用列表。若不传appType参数，则返回全部默认应用；若传入appType，则仅返回该类型对应的默认应用。使用Promise异步回调。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**需要权限：** ohos.permission.GET_DEFAULT_APPLICATION
+
+**系统能力：** SystemCapability.BundleManager.BundleFramework.DefaultApp
+
+**系统接口：** 此接口为系统接口。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| appType | [ApplicationType](js-apis-defaultAppManager.md#applicationtype) | 否 | 传入[ApplicationType](js-apis-defaultAppManager.md#applicationtype)的枚举值时，则仅返回该类型对应的系统预置的默认应用。不传入时，返回全部系统预置的默认应用。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| ---- | ---- |
+| Promise\<Map\<[ApplicationType](js-apis-defaultAppManager.md#applicationtype), [BundleInfo](js-apis-bundle-BundleInfo.md)>> | Promise对象，返回系统预置的默认应用列表。该Map用于存储默认应用类型（Key）与其对应包信息（Value）的映射关系。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[包管理子系统通用错误码](errorcode-bundle.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 801 | Capability not supported. Possible causes:<br>1. The hardware does not support the capability.<br>2. The chip does not support the capability.<br>3. A dependent service feature is not supported. |
+| 17700023 | The specified default app does not exist. |
+| 17700025 | The specified type is invalid. |
+| 17700101 | Bundle manager service exception. |
+
+**示例：**
+
+```ts
+import { defaultAppManager, bundleManager } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+// 不传入appType，查询系统预置的全部默认应用
+defaultAppManager.getPresetDefaultApplications().then((map) => {
+  map.forEach((value: bundleManager.BundleInfo, key: defaultAppManager.ApplicationType) => {
+    console.info(`key: ${JSON.stringify(key)}, value: ${JSON.stringify(value)}`);
+  });
+}).catch((error: BusinessError) => {
+  console.error(`Operation failed. Code: ${error.code}, message: ${error.message}`);
+});
+
+// 传入appType，查询指定类型的预置默认应用
+defaultAppManager.getPresetDefaultApplications(defaultAppManager.ApplicationType.IMAGE).then((map) => {
+  map.forEach((value: bundleManager.BundleInfo, key: defaultAppManager.ApplicationType) => {
+    console.info(`key: ${JSON.stringify(key)}, value: ${JSON.stringify(value)}`);
+  });
+}).catch((error: BusinessError) => {
+  console.error(`Operation failed. Code: ${error.code}, message: ${error.message}`);
+});
+```

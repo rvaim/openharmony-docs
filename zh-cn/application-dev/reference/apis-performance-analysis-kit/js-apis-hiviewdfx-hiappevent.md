@@ -1093,7 +1093,7 @@ let config1: hiAppEvent.ConfigOption = {
 };
 hiAppEvent.configure(config1);
 
-// 配置文件目录存储配额为100M
+// 配置文件目录存储配额为100MB
 let config2: hiAppEvent.ConfigOption = {
   maxStorage: '100MB',
 };
@@ -1146,7 +1146,7 @@ hiAppEvent.configure(config2);
 | sampleInterval | number | 否 | 是 | 主线程超时检测间隔和采样间隔。单位：毫秒，默认值：150，取值范围：[50, 500]。<br>**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
 | sampleCount | number | 否 | 是  | 主线程超时采样次数。单位：次，默认值：10，最小值：1。<br>最大值需要结合自定义的sampleInterval进行动态计算，计算公式：sampleCount &lt;= (2500 / sampleInterval - 4)。<br>**说明**：<br> - 2500的含义：根据系统规定，主线程超时事件从检测到上报的时间不可以超过2.5s（即：2500ms）。因此sampleCount的设置值不能超过系统按计算公式得出的最大值。<br> - 4的含义：第一次超时间隔检测时间 + 第二次超时间隔（系统提供两次再次发生超时事件的检测机会）时间 + 收集并上报堆栈信息的时间。<br> - 开发者要结合需求场景，进行合理的设置。<br>**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
 | reportTimesPerApp | number | 否 | 是 | 同一个应用的PID一个生命周期内，主线程超时采样上报次数。一个生命周期内只能设置一次。<br>默认值：1，单位：次。<br>每分钟上报次数范围：[1, 3]。<br>**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
-| autoStopSampling | boolean | 否 | 是 | 主线程超时结束时，是否自动停止采样主线程堆栈。<br>true: 超时结束或达到设置的采样次数，停止采样。<br>false：达到设置的采样次数时停止采样。<br>默认值：false。<br>**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
+| autoStopSampling | boolean | 否 | 是 | 主线程超时结束时，是否自动停止采样主线程堆栈。<br>true：超时结束或达到设置的采样次数，停止采样。<br>false：达到设置的采样次数时停止采样。<br>默认值：false。<br>**原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。 |
 | enableEventHandlerDump | boolean | 否 | 是 | 主线程超时发生时，是否采集EventHandler任务队列信息。<br>true：使能采集EventHandler任务队列信息。<br>false：不使能采集EventHandler任务队列信息。<br>默认值：false。<br>**说明**：仅在logType为0或1时生效，logType为2时不生效。<br>**起始版本**：26.1.0<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 
 ## CpuUsageHighPolicy<sup>22+</sup>
@@ -1879,7 +1879,7 @@ let myLogManager: hiAppEvent.ExternalLogManager = {
 
 registerExternalLogManager(logMngr: ExternalLogManager): void
 
-注册external_log日志文件管理者，只允许注册一次，已注册成功重复注册返回失败。
+注册external_log日志管理者，只允许注册一次，已注册成功后重复注册返回失败。
 
 注册不会持久化，应用启动不会继承上一次的注册状态，需要重新注册。
 
@@ -1927,7 +1927,7 @@ try {
 
 isExternalLogManagerRegistered(): boolean
 
-查询external_log日志文件管理者是否注册。
+查询external_log日志管理者是否注册。
 
 **起始版本**：26.0.1
 

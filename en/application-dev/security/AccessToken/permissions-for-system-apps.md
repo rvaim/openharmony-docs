@@ -7220,6 +7220,20 @@ Allows Picker to read and write the database for playing security shield animati
 
 **Valid since**: 20
 
+## ohos.permission.NETWORK_SIMULATE
+
+Allows an application to change the kernel's traffic shaping policies, such as selecting the NIC used by the smartphone and altering Internet access speeds.
+
+**Permission level**: system_core
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | tablets
+
+**Valid since**: 20
+
 ## ohos.permission.ACCESS_ANCO_APP_DATA
 
 Allows an application to access the directory containing compatible applications.
@@ -10179,6 +10193,20 @@ Allows an in-vehicle application to obtain occupant status, including seat occup
 **Supported devices**: cars
  
 **Valid since**: 26.0.1
+
+## ohos.permission.vehicle.ACCESS_PIXEL_SERVICE
+
+Allows an application to use the smart pixel light module capability.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Since**: 26.0.1
  
 ## ohos.permission.vehicle.MMA_CARSTATUS
  

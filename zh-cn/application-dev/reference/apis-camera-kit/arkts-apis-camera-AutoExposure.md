@@ -331,7 +331,7 @@ function getExposureMeteringMode(photoSession: camera.PhotoSession): camera.Expo
 
 setExposureMeteringMode(aeMeteringMode: ExposureMeteringMode): void
 
-设置曝光测光模式。
+设置曝光测光模式。设置前先通过[isExposureMeteringModeSupported](./arkts-apis-camera-AutoExposureQuery.md#isexposuremeteringmodesupported24)接口查询设置的曝光测光模式是否支持。
 
 **原子化服务API：** 从API version 24开始，该接口支持在原子化服务中使用。
 
@@ -359,6 +359,10 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 function setExposureMeteringMode(photoSession: camera.PhotoSession, aeMeteringMode: camera.ExposureMeteringMode): void {
   try {
+    if (!photoSession.isExposureMeteringModeSupported(aeMeteringMode)) {
+      console.error(`current aeMeteringMode: ${aeMeteringMode} not supported.`);
+      return;
+    }
     photoSession.setExposureMeteringMode(aeMeteringMode);
   } catch (error) {
     // 失败返回错误码error.code并处理。

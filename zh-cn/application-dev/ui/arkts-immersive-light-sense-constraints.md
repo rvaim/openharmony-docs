@@ -190,6 +190,7 @@ Column() {
 
 // 反例：在包含大量子项的列表外层开启反色，所有子项颜色都参与计算
 Column() {
+  // this.largeList为开发者自行定义的大量列表数据（如包含大量文本项的数组），需自行实现
   ForEach(this.largeList, (item: string) => {
     Text(item).fontColor($r('app.color.text'))
   })
@@ -212,6 +213,7 @@ new uiMaterial.ImmersiveMaterial({
 })
 
 // 反例：在定时器中频繁修改材质颜色，反复触发材质重算
+// this.materialColor为开发者自行定义的材质颜色变量，this.nextColor()为开发者自行定义的取色方法，均需自行实现
 setInterval(() => {
   this.materialColor = this.nextColor()
 }, 100)

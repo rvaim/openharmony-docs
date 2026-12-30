@@ -10,7 +10,7 @@ OpenHarmony预置了FileManager文件管理器。系统应用开发者也可以�
 
 ## 开发步骤
 
-开发用户文件管理器的相关API详细介绍请参见[API参考](../reference/apis-core-file-kit/js-apis-fileAccess-sys.md)。
+开发用户文件管理器的相关API详细介绍请参见[@ohos.file.fileAccess (公共文件访问与管理)](../reference/apis-core-file-kit/js-apis-fileAccess-sys.md)。
 
 1. 权限配置和导入模块。
 
@@ -101,7 +101,7 @@ OpenHarmony预置了FileManager文件管理器。系统应用开发者也可以�
    let filter: Filter = {suffix : [".txt", ".jpg", ".xlsx"]}; // 设定过滤条件
    try {  
      let fileIterator = rootInfo.listFile();          // 遍历设备rootinfos[0]的根目录，返回迭代器对象
-     // let fileIterator = rootInfo.scanFile(filter); // 过滤设备rootinfos[0]满足指定条件的文件信息，返回迭代对象
+     // let fileIterator = rootInfo.scanFile(filter); // 过滤设备rootinfos[0]满足指定条件的文件信息，返回迭代器对象
      if (!fileIterator) {
        console.error("listFile interface returns an undefined object");
      }
@@ -143,7 +143,7 @@ OpenHarmony预置了FileManager文件管理器。系统应用开发者也可以�
 
 5. 操作文件或目录。
 
-   开发者可以集成文件访问框架的接口，完成一些用户行为，比如删除文件（目录）、重命名文件（目录）、新建文件（目录）、移动文件（目录）等。以下示例展示了如何创建一个文件，其他接口请参见[API参考](../reference/apis-core-file-kit/js-apis-fileAccess-sys.md)。
+   开发者可以集成文件访问框架的接口，完成一些用户行为，比如删除文件（目录）、重命名文件（目录）、新建文件（目录）、移动文件（目录）等。以下示例展示了如何创建一个文件，其他接口请参见[@ohos.file.fileAccess (公共文件访问与管理)](../reference/apis-core-file-kit/js-apis-fileAccess-sys.md)。
 
    ```ts
    import { BusinessError } from '@kit.BasicServicesKit';
@@ -172,7 +172,7 @@ OpenHarmony预置了FileManager文件管理器。系统应用开发者也可以�
 
 ## 监听设备上下线
 
-开发设备上下线的相关API详细介绍请参见[API参考](../reference/apis-core-file-kit/js-apis-fileAccess-sys.md)。
+开发设备上下线的相关API详细介绍请参见[@ohos.file.fileAccess (公共文件访问与管理)](../reference/apis-core-file-kit/js-apis-fileAccess-sys.md)。
 
 notify接口不仅可以用来监听目录的变化，还能监听设备上线，下线功能。
 

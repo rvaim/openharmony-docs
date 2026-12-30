@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍白平衡模式与色温值设置的调用时序，适用于白平衡无法使用或色温设置不生效问题的排查场景。"
+keywords: [白平衡, 色温, setWhiteBalance, WhiteBalanceMode, 白平衡模式]
+doctype: faq
+status: active
+---
 # 白平衡相关问题
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

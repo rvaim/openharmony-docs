@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍Camera Kit的预览、拍照、录像等能力及相机设备、会话管理和输出管理三部分开发模型，适用于初次了解Camera Kit的场景。"
+keywords: [Camera Kit, 相机服务, 预览, 拍照, 录像, 会话管理]
+doctype: guide
+status: active
+---
 # Camera Kit简介
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

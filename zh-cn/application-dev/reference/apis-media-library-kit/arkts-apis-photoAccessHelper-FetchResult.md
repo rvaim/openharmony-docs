@@ -132,7 +132,7 @@ close(): void
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------------------- |
 | 13900020 | Invalid argument. Possible causes: <br>1. Parameter count exceeds the limit; 2. The current object is invalid |
-| 14000011 | MediaLibrary inner fail. Possible causes:<br>System internal error. Possible causes: (1) Database exception; (2)IPC timeout. Please retry and check logs. |
+| 14000011 | MediaLibrary inner fail. Possible causes:<br>System internal error. Possible causes: (1) Database exception. (2)IPC timeout. Please retry and check logs. |
 
 **示例：**
 

@@ -213,7 +213,7 @@ getInputMethodEngine(): InputMethodEngine
 
 ```ts
 // 获取输入法应用客户端实例（已废弃）
-let InputMethodEngine: inputMethodEngine.InputMethodEngine = inputMethodEngine.getInputMethodEngine();
+let inputMethodEngineInstance: inputMethodEngine.InputMethodEngine = inputMethodEngine.getInputMethodEngine();
 ```
 
 ## inputMethodEngine.createKeyboardDelegate<sup>(deprecated)</sup>

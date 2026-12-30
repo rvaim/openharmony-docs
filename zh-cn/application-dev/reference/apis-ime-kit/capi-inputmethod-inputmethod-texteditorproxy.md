@@ -76,6 +76,7 @@ TextEditorProxy采用回调函数机制实现输入法应用与编辑器之间�
 | [OH_TextEditorProxy_SetReceivePrivateCommandFunc()](capi-inputmethod-text-editor-proxy-capi-h.md#oh_texteditorproxy_setreceiveprivatecommandfunc) | 设置ReceivePrivateCommandFunc回调。 |
 | [OH_TextEditorProxy_SetSetPreviewTextFunc()](capi-inputmethod-text-editor-proxy-capi-h.md#oh_texteditorproxy_setsetpreviewtextfunc) | 设置SetPreviewTextFunc回调。 |
 | [OH_TextEditorProxy_SetFinishTextPreviewFunc()](capi-inputmethod-text-editor-proxy-capi-h.md#oh_texteditorproxy_setfinishtextpreviewfunc) | 设置FinishTextPreviewFunc回调。 |
+| [OH_InputMethod_TextEditorProxy_SetSetPreviewTextWithStyleFunc()](capi-inputmethod-text-editor-proxy-capi-h.md#oh_inputmethod_texteditorproxy_setsetpreviewtextwithstylefunc) | 注册带样式预上屏PreviewTextWithStyleFunc回调。 |
 
 - 回调获取函数（Get*Func）
 
@@ -96,6 +97,7 @@ TextEditorProxy采用回调函数机制实现输入法应用与编辑器之间�
 | [OH_TextEditorProxy_GetReceivePrivateCommandFunc()](capi-inputmethod-text-editor-proxy-capi-h.md#oh_texteditorproxy_getreceiveprivatecommandfunc) | 获取已注册的ReceivePrivateCommandFunc回调。 |
 | [OH_TextEditorProxy_GetSetPreviewTextFunc()](capi-inputmethod-text-editor-proxy-capi-h.md#oh_texteditorproxy_getsetpreviewtextfunc) | 获取已注册的SetPreviewTextFunc回调。 |
 | [OH_TextEditorProxy_GetFinishTextPreviewFunc()](capi-inputmethod-text-editor-proxy-capi-h.md#oh_texteditorproxy_getfinishtextpreviewfunc) | 获取已注册的FinishTextPreviewFunc回调。 |
+| [OH_InputMethod_TextEditorProxy_GetSetPreviewTextWithStyleFunc()](capi-inputmethod-text-editor-proxy-capi-h.md#oh_inputmethod_texteditorproxy_getsetpreviewtextwithstylefunc) | 获取已注册的带样式预上屏PreviewTextWithStyleFunc回调。 |
 
 线程配置函数：
 

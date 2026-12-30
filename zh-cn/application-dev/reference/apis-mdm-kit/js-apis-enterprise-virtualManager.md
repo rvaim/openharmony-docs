@@ -6,7 +6,7 @@
 <!--Tester: @lpw_work-->
 <!--Adviser: @zhang_yixin13-->
 
-本模块对设备上的特定虚拟服务提供管控能力。当前提供应用的安装允许名单、安装禁止名单、卸载禁止名单和运行禁止名单能力。
+本模块对设备上的特定虚拟服务提供管控能力。当前提供应用的安装允许名单、安装禁止名单、卸载禁止名单、运行禁止名单能力，并支持安装指定的企业应用。
 
 本模块接口仅对设备管理应用开放，且调用接口前需激活设备管理应用，具体请参考[MDM Kit开发指南](../../mdm/mdm-kit-guide.md)。
 
@@ -185,6 +185,145 @@ try {
   console.info(`Succeeded in getting disallowed uninstall apps, result: ${JSON.stringify(result)}`);
 } catch (err) {
   console.error(`Failed to get disallowed uninstall apps. Code is ${err.code}, message is ${err.message}`);
+}
+```
+
+## virtualManager.installVirtualApp
+
+installVirtualApp(filePaths: Array\<string\>, accountId: number): Promise\<void\>
+
+为当前用户安装APK应用。例如，企业可安装指定的企业应用，以满足企业设备管理和测试的需求。使用Promise异步回调。
+
+> **说明：**
+>
+> APK是一种应用安装包格式，文件后缀为.apk。
+>
+> 本接口一次仅安装一个应用，待安装完成收到[EnterpriseAdminExtensionAbility.onVirtualAppInstallResult()](./js-apis-EnterpriseAdminExtensionAbility.md#onvirtualappinstallresult)回调后，再继续调用本接口安装其他应用。
+>
+> 本接口Promise成功返回仅表示安装任务已被受理，不代表应用已安装完成。应用的安装结果通过[EnterpriseAdminExtensionAbility.onVirtualAppInstallResult()](./js-apis-EnterpriseAdminExtensionAbility.md#onvirtualappinstallresult)回调返回，可根据[result](./js-apis-enterprise-common.md#installationresult)对象判断是否安装成功。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_VIRTUAL
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名    | 类型             | 必填 | 说明                                                         |
+| --------- | ---------------- | ---- | ------------------------------------------------------------ |
+| filePaths | Array\<string\>  | 是   | 应用安装包文件路径数组。本接口安装APK应用，数组用于传入属于同一个应用的安装包文件，支持以下三种场景：<br/>- 场景1：安装单个APK。数组中仅传入1个APK文件路径。<br/>- 场景2：安装APK+profile（profile为.dm后缀的应用配置描述文件，需与APK配套安装）。数组第一位传入APK文件路径，第二位传入profile文件路径。<br/>- 场景3：安装split APK（拆分安装包，由一个base APK和若干split APK组成，需组合安装为一个完整应用）。数组第一位传入base APK文件路径，数组后面按需传入split APK文件路径。<br/>取值范围：[1, 20]。路径为调用方沙箱内的文件路径，例如'/data/storage/el2/base/haps/entry/files/entry.apk'，需确保文件存在且可读。<br/>数组长度超过20时，返回错误码9201089。 |
+| accountId | number           | 是   | 用户ID，取值范围：大于等于0。<br> accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId()](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+
+**返回值：**
+
+| 类型                | 说明                                                         |
+| ------------------- | ------------------------------------------------------------ |
+| Promise\<void\>     | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid.                         |
+| 9200016  | Service timeout.                                             |
+| 9201072  | Invalid path.                                                |
+| 9201088  | The virtual machine has not been started.                    |
+| 9201089  | The number of installation packages exceeds the upper limit. |
+
+**示例：**
+
+场景1：安装单个APK。
+
+```ts
+import { virtualManager } from '@kit.MDMKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+async function installVirtualApp() {
+  // accountId需为当前用户的账号ID，此处以100为例，需根据实际情况进行替换
+  let accountId: number = 100;
+  // 调用方沙箱内的APK安装包文件路径，需根据实际情况进行替换
+  let filePaths: Array<string> = ['/data/storage/el2/base/haps/entry/files/test.apk'];
+
+  await virtualManager.installVirtualApp(filePaths, accountId)
+    .then(() => {
+      // 成功返回仅表示安装任务已被受理，安装结果通过EnterpriseAdminExtensionAbility.onVirtualAppInstallResult回调返回
+      // 待安装完成收到回调后，可继续调用本接口安装其他应用
+      console.info('Succeeded in submitting the virtual app installation task.');
+    }).catch((err: BusinessError) => {
+      if (err.code === 9201088) {
+        // 虚拟服务未启动，需先启动虚拟服务，再重新发起安装
+        console.error(`The virtual service has not been started. Please start it first. Code is ${err.code}, message is ${err.message}`);
+      } else {
+        console.error(`Failed to install virtual app. Code is ${err.code}, message is ${err.message}`);
+      }
+    });
+}
+```
+
+场景2：安装APK+profile，数组第一位传入APK，第二位传入.dm后缀的profile文件。
+
+```ts
+import { virtualManager } from '@kit.MDMKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+async function installVirtualAppWithProfile() {
+  // accountId需为当前用户的账号ID，此处以100为例，需根据实际情况进行替换
+  let accountId: number = 100;
+  // 调用方沙箱内的安装包文件路径，需根据实际情况进行替换
+  let filePaths: Array<string> = [
+    '/data/storage/el2/base/haps/entry/files/test.apk',
+    '/data/storage/el2/base/haps/entry/files/test.dm'
+  ];
+
+  await virtualManager.installVirtualApp(filePaths, accountId)
+    .then(() => {
+      console.info('Succeeded in submitting the virtual app installation task.');
+    }).catch((err: BusinessError) => {
+      if (err.code === 9201088) {
+        // 虚拟服务未启动，需先启动虚拟服务，再重新发起安装
+        console.error(`The virtual service has not been started. Please start it first. Code is ${err.code}, message is ${err.message}`);
+      } else {
+        console.error(`Failed to install virtual app. Code is ${err.code}, message is ${err.message}`);
+      }
+    });
+}
+```
+
+场景3：安装split APK，数组第一位传入base APK，数组后面按需传入split APK。
+
+```ts
+import { virtualManager } from '@kit.MDMKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+async function installSplitVirtualApp() {
+  // accountId需为当前用户的账号ID，此处以100为例，需根据实际情况进行替换
+  let accountId: number = 100;
+  // 调用方沙箱内的安装包文件路径，需根据实际情况进行替换
+  let filePaths: Array<string> = [
+    '/data/storage/el2/base/haps/entry/files/base.apk',
+    '/data/storage/el2/base/haps/entry/files/split_config.apk',
+    '/data/storage/el2/base/haps/entry/files/split_feature.apk'
+  ];
+
+  await virtualManager.installVirtualApp(filePaths, accountId)
+    .then(() => {
+      console.info('Succeeded in submitting the virtual app installation task.');
+    }).catch((err: BusinessError) => {
+      if (err.code === 9201088) {
+        // 虚拟服务未启动，需先启动虚拟服务，再重新发起安装
+        console.error(`The virtual service has not been started. Please start it first. Code is ${err.code}, message is ${err.message}`);
+      } else {
+        console.error(`Failed to install virtual app. Code is ${err.code}, message is ${err.message}`);
+      }
+    });
 }
 ```
 

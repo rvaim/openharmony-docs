@@ -1,4 +1,4 @@
-# 打印工具（ohos-print）
+# 打印命令（ohos-print）
 
 <!--Kit: Basic Services Kit-->
 <!--Subsystem: Print-->

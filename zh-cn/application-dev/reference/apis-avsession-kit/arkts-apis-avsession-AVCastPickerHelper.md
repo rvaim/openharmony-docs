@@ -12,7 +12,7 @@
 >
 > - 本模块首批接口从API version 9开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 > - 本Class首批接口从API version 14开始支持。
-> - AVCastPickerHelper样式显示为半模态，实际会绑定[全模态页面（bindContentCover）](../apis-arkui/arkui-ts/ts-universal-attributes-modal-transition.md#bindcontentcover)。
+> - AVCastPickerHelper样式显示为半模态，实际会绑定[全模态页面（bindContentCover()）](../apis-arkui/arkui-ts/ts-universal-attributes-modal-transition.md#bindcontentcover)。
 > - 本模块从API版本26.0.0开始支持Wearable设备。
 
 ## 导入模块
@@ -25,7 +25,7 @@ import { avSession } from '@kit.AVSessionKit';
 
 constructor(context: Context)
 
-创建AVCastPickerHelper对象，获取context请参考[getHostContext](../apis-arkui/arkts-apis-uicontext-uicontext.md#gethostcontext12)。
+创建AVCastPickerHelper对象，获取context请参考[getHostContext()](../apis-arkui/arkts-apis-uicontext-uicontext.md#gethostcontext12)。
 
 **原子化服务API：** 从API version 14开始，该接口支持在原子化服务中使用。
 
@@ -133,7 +133,7 @@ this.avCastPicker.select(avCastPickerOptions).then(() => {
 
 selectForId(options?: AVCastPickerOptions): Promise\<number>
 
-拉起AVCastPicker界面，并返回组件ID用于标识本次拉起的AVCastPicker实例，可通过[close](#close)接口关闭指定实例。使用Promise异步回调。
+拉起AVCastPicker界面，并返回组件ID用于标识本次拉起的AVCastPicker实例，可通过[close()](#close)接口关闭指定实例。使用Promise异步回调。
 
 **起始版本：** 26.1.0
 
@@ -153,7 +153,7 @@ selectForId(options?: AVCastPickerOptions): Promise\<number>
 
 | 类型           | 说明                          |
 | -------------- | ----------------------------- |
-| Promise\<number> | Promise对象。调用成功时返回组件ID（即AVCastPicker的唯一标识），该组件ID可作为[close](#close)接口的pickerId参数使用。 |
+| Promise\<number> | Promise对象。调用成功时返回组件ID（即AVCastPicker的唯一标识），该组件ID可作为[close()](#close)接口的pickerId参数使用。 |
 
 **示例：**
 
@@ -360,7 +360,7 @@ async function offPickerStateChangeForId(context: common.Context) {
 
 close(pickerId?: number): Promise\<void>
 
-关闭由本AVCastPickerHelper实例创建的AVCastPicker。使用Promise异步回调。关闭后如需再拉起AVCastPicker，可通过[selectForId](#selectforid)或[select](#select14)拉起。
+关闭由本AVCastPickerHelper实例创建的AVCastPicker。使用Promise异步回调。关闭后如需再拉起AVCastPicker，可通过[selectForId()](#selectforid)或[select()](#select14)拉起。
 
 **起始版本：** 26.1.0
 
@@ -374,7 +374,7 @@ close(pickerId?: number): Promise\<void>
 
 | 参数名    | 类型                                                        | 必填 | 说明                                                         |
 | --------- | ----------------------------------------------------------- | ---- | ------------------------------------------------------------ |
-| pickerId  | number | 否   | 用于标识AVCastPicker实例的组件ID。若传入由[selectForId](#selectforid)返回的组件ID，则正常关闭；若传入为空时，则关闭AVCastPickerHelper下所有的AVCastPicker界面；若传入其它数值，则不生效。 |
+| pickerId  | number | 否   | 用于标识AVCastPicker实例的组件ID。若传入由[selectForId()](#selectforid)返回的组件ID，则正常关闭；若传入为空时，则关闭AVCastPickerHelper下所有的AVCastPicker界面；若传入其它数值，则不生效。 |
 
 **返回值：**
 

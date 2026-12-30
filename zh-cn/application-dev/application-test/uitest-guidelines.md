@@ -56,7 +56,7 @@ UI测试是在<!--RP14-->[单元测试](unittest-guidelines.md)<!--RP14End-->基
     ``` TypeScript
     @Entry
     @Component
-    struct Index {
+    struct ClickToAfter {
       @State message: string = 'Hello World';
       @State text: string = '';
     
@@ -151,7 +151,9 @@ export default function abilityTest() {
       let driver: Driver = Driver.create();
       await driver.delayMs(1000);
       let button: Component = await driver.findComponent(ON.type('Button'));
-      await button.click();
+      if (button != null) {
+        await button.click();
+      }
     })
 
     /**
@@ -169,7 +171,9 @@ export default function abilityTest() {
     it('componentPinch', TestType.FUNCTION, async () => {
       let driver: Driver = Driver.create();
       let image: Component = await driver.findComponent(ON.type('Image'));
-      await image.pinchOut(1.5);
+      if (image != null) {
+        await image.pinchOut(1.5);
+      }
     })
   })
 }
@@ -231,28 +235,23 @@ export default function abilityTest() {
 <!-- @[waitForComp_sample](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Test/uitest/entry/src/ohosTest/ets/test/operationExampleTest/ui/WaitForCom.test.ets) --> 
 
 ``` TypeScript
-import { describe, it, Level, Size, TestType } from '@ohos/hypium';
+import { describe, it, Level, TestType, Size } from '@ohos/hypium';
 // 导入测试依赖kit
 import { abilityDelegatorRegistry, Driver, ON } from '@kit.TestKit';
 
 const delegator: abilityDelegatorRegistry.AbilityDelegator = abilityDelegatorRegistry.getAbilityDelegator();
 // 指定被测应用包名、ability名，请开发者替换为被测应用包名和ability名
-const bundleName: string = 'com.uitestScene.acts';
-const abilityName: string = 'com.uitestScene.acts.MainAbility';
-
+const bundleName: string = 'com.samples.test.uitest';
+const abilityName: string = 'EntryAbility';
 export default function abilityTest() {
   describe('waitForComp_sample', () => {
-    it('testWaitForComponent_static', TestType.FUNCTION | Size.MEDIUMTEST | Level.LEVEL3,
-      async (done: Function): Promise<void> => {
-        let driver = Driver.create();
-        // 拉起目标应用      
-        await delegator.executeShellCommand(`aa start -b ${bundleName} -a ${abilityName}`).then(result => {
-        }).catch((err: Error) => {
-          done();
-        })
-        // 通过等待目标应用首页上的指定控件出现，判断应用拉起完成
-        let button = await driver.waitForComponent(ON.text('StartAbility Success!'), 1000);
-      })
+    it('testWaitForComponent', TestType.FUNCTION | Size.MEDIUMTEST | Level.LEVEL3, async (): Promise<void> => {
+      let driver = Driver.create();
+      // 拉起目标应用
+      await delegator.executeShellCommand(`aa start -b ${bundleName} -a ${abilityName}`);
+      // 通过等待目标应用首页上的指定控件出现，判断应用拉起完成
+      let button = await driver.waitForComponent(ON.text('showToast'), 1000);
+    })
   })
 }
 ```
@@ -582,9 +581,11 @@ export default function abilityTest() {
 <!-- @[displayOp_sample](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Test/uitest/entry/src/ohosTest/ets/test/operationExampleTest/ui/DisplayOp.test.ets) --> 
 
 ``` TypeScript
-import { describe, it, Level, Size, TestType } from '@ohos/hypium';
+import { describe, it, TestType, Size, Level, expect } from '@ohos/hypium';
 // 导入测试依赖kit
 import { DisplayRotation, Driver, Point } from '@kit.TestKit';
+
+const waitUiReadyMs = 1000;
 
 export default function abilityTest() {
   describe('displayOp_sample', () => {
@@ -598,7 +599,30 @@ export default function abilityTest() {
       // 唤醒屏幕
       await driver.wakeUpDisplay();
       // 屏幕顺时针旋转90度
-      await driver.setDisplayRotation(DisplayRotation.ROTATION_90);
+      await driver.setDisplayRotation(DisplayRotation.ROTATION_0);
+      await driver.delayMs(waitUiReadyMs);
+      let rotation = await driver!.getDisplayRotation();
+      if (rotation == DisplayRotation.ROTATION_90) {
+        console.info('The device is displayed in horizontal on default');
+        await driver.setDisplayRotation(DisplayRotation.ROTATION_90);
+        await driver.delayMs(waitUiReadyMs);
+        await driver.setDisplayRotation(DisplayRotation.ROTATION_180);
+        await driver.delayMs(waitUiReadyMs);
+        await driver.setDisplayRotation(DisplayRotation.ROTATION_270);
+        await driver.delayMs(waitUiReadyMs);
+        await driver.setDisplayRotation(DisplayRotation.ROTATION_90);
+        await driver.delayMs(waitUiReadyMs);
+      } else if (rotation == DisplayRotation.ROTATION_0) {
+        console.info('The device is displayed in vertical on default');
+        await driver.setDisplayRotation(DisplayRotation.ROTATION_90);
+        await driver.delayMs(waitUiReadyMs)
+        await driver.setDisplayRotation(DisplayRotation.ROTATION_180);
+        await driver.delayMs(waitUiReadyMs);
+        await driver.setDisplayRotation(DisplayRotation.ROTATION_270);
+        await driver.delayMs(waitUiReadyMs);
+        await driver.setDisplayRotation(DisplayRotation.ROTATION_0);
+        await driver.delayMs(waitUiReadyMs);
+      }
     })
   })
 }

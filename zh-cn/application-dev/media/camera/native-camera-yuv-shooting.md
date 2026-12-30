@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过NDK接口实现拍摄YUV格式图片，适用于视频编码与图像处理的开发场景。"
+keywords: [YUV拍照, NDK, YUV格式, 未编码图像, 亮度色度信息]
+doctype: guide
+status: active
+---
 # YUV拍照(C/C++)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
@@ -305,7 +312,7 @@
      {
          Camera_ErrorCode ret = OH_PhotoOutput_RegisterPhotoAssetAvailableCallback(photoOutput, OnPhotoAssetAvailable);
          if (ret != CAMERA_OK) {
-             OH_LOG_ERROR(LOG_APP, "RegisterPhotoAssetAvailable failed. %d ", ret);
+             OH_LOG_ERROR(LOG_APP, "RegisterPhotoAssetAvailable failed. %{public}d.", ret);
          }
          return ret;
      }
@@ -314,7 +321,7 @@
      {
          Camera_ErrorCode ret = OH_PhotoOutput_UnregisterPhotoAssetAvailableCallback(photoOutput, OnPhotoAssetAvailable);
          if (ret != CAMERA_OK) {
-             OH_LOG_ERROR(LOG_APP, "UnregisterPhotoAssetAvailable failed. %d ", ret);
+             OH_LOG_ERROR(LOG_APP, "UnregisterPhotoAssetAvailable failed. %{public}d.", ret);
          }
          return ret;
      }

@@ -100,7 +100,7 @@ struct Index {
 
 ## 设置元数据信息
 
-应用通过[setAVMetadata](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#setavmetadata10)将当前媒体会话的元数据信息设置给系统，系统播控中心会根据应用设置的元数据信息进行展示。
+应用通过[setAVMetadata()](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#setavmetadata10)将当前媒体会话的元数据信息设置给系统，系统播控中心会根据应用设置的元数据信息进行展示。
 
 ### 元数据信息
 
@@ -126,7 +126,7 @@ struct Index {
         .onClick(async () => {
           try {
             let context = this.getUIContext().getHostContext() as Context;
-            // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+            // 创建AVSession会话
             let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', 'audio');
             // 设置必要的媒体信息。
             let metadata: AVSessionManager.AVMetadata = {
@@ -189,7 +189,7 @@ struct Index {
       Text(this.message)
         .onClick(async () => {
           let context = this.getUIContext().getHostContext() as Context;
-          // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+          // 创建AVSession会话
           let type: AVSessionManager.AVSessionType = 'audio';
           let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
 
@@ -244,7 +244,7 @@ struct Index {
       Text(this.message)
         .onClick(async () => {
           let context = this.getUIContext().getHostContext() as Context;
-          // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+          // 创建AVSession会话
           let type: AVSessionManager.AVSessionType = 'audio';
           let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
 
@@ -338,7 +338,7 @@ struct Index {
       Text(this.message)
         .onClick(async () => {
           let context = this.getUIContext().getHostContext() as Context;
-          // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+          // 创建AVSession会话
           let type: AVSessionManager.AVSessionType = 'audio';
           let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
 
@@ -368,7 +368,7 @@ struct Index {
 
 ## 设置播放状态
 
-应用通过[setAVPlaybackState](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#setavplaybackstate10)将当前的播放状态信息设置给系统，系统播控中心界面会严格根据应用传递的播放状态信息进行同步显示。
+应用通过[setAVPlaybackState()](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#setavplaybackstate10)将当前的播放状态信息设置给系统，系统播控中心界面会严格根据应用传递的播放状态信息进行同步显示。
 
 ### 播放状态信息
 
@@ -393,7 +393,7 @@ struct Index {
       Text(this.message)
         .onClick(async () => {
           let context = this.getUIContext().getHostContext() as Context;
-          // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+          // 创建AVSession会话
           let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', 'audio');
 
           // 播放器逻辑··· 引发媒体信息与播放状态的变更。
@@ -478,7 +478,7 @@ struct Index {
       Text(this.message)
         .onClick(async () => {
           let context = this.getUIContext().getHostContext() as Context;
-          // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+          // 创建AVSession会话
           let type: AVSessionManager.AVSessionType = 'audio';
           let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
 
@@ -542,7 +542,7 @@ struct Index {
         Text(this.message)
           .onClick(async () => {
             let context = this.getUIContext().getHostContext() as Context;
-            // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+            // 创建AVSession会话
             let type: AVSessionManager.AVSessionType = 'audio';
             let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
             // ...
@@ -604,7 +604,7 @@ struct Index {
       Text(this.message)
         .onClick(async () => {
           let context = this.getUIContext().getHostContext() as Context;
-          // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+          // 创建AVSession会话
           let type: AVSessionManager.AVSessionType = 'audio';
           let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
           // ...
@@ -663,7 +663,7 @@ struct Index {
       Text(this.message)
         .onClick(async () => {
           let context = this.getUIContext().getHostContext() as Context;
-          // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+          // 创建AVSession会话
           let type: AVSessionManager.AVSessionType = 'audio';
           let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
           // ...
@@ -727,7 +727,7 @@ struct Index {
       Text(this.message)
         .onClick(async () => {
           let context = this.getUIContext().getHostContext() as Context;
-          // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+          // 创建AVSession会话
           let type: AVSessionManager.AVSessionType = 'audio';
           let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
           // ...

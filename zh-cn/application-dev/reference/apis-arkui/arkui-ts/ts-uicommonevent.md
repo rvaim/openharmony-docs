@@ -51,7 +51,7 @@ setOnTouch(callback: Callback\<TouchEvent> \| undefined): void
 
 setOnAppear(callback: Callback\<void> \| undefined): void
 
-设置[onAppear](./ts-universal-events-show-hide.md#onappear)挂载显示事件的回调。当callback为undefined时，重置挂载显示事件的回调。
+设置[onAppear()](./ts-universal-events-show-hide.md#onappear)挂载显示事件的回调。当callback为undefined时，重置挂载显示事件的回调。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -100,7 +100,7 @@ setOnKeyEvent(callback: Callback\<KeyEvent> \| undefined): void
 
 setOnFocus(callback: Callback\<void> \| undefined): void
 
-设置[onFocus](./ts-universal-focus-event.md#onfocus)获焦事件的回调。当callback为undefined时，重置获焦事件的回调。
+设置[onFocus()](./ts-universal-focus-event.md#onfocus)获焦事件的回调。当callback为undefined时，重置获焦事件的回调。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -116,7 +116,7 @@ setOnFocus(callback: Callback\<void> \| undefined): void
 
 setOnBlur(callback: Callback\<void> \| undefined): void
 
-设置[onBlur](./ts-universal-focus-event.md#onblur)失焦事件的回调。当callback为undefined时，重置失焦事件的回调。
+设置[onBlur()](./ts-universal-focus-event.md#onblur)失焦事件的回调。当callback为undefined时，重置失焦事件的回调。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -132,7 +132,7 @@ setOnBlur(callback: Callback\<void> \| undefined): void
 
 setOnHover(callback: HoverCallback \| undefined): void
 
-设置[onHover](./ts-universal-events-hover.md#onhover)悬浮事件的回调。当callback为undefined时，重置悬浮事件的回调。
+设置[onHover()](./ts-universal-events-hover.md#onhover)悬浮事件的回调。当callback为undefined时，重置悬浮事件的回调。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -148,7 +148,7 @@ setOnHover(callback: HoverCallback \| undefined): void
 
 setOnMouse(callback: Callback\<MouseEvent> \| undefined): void
 
-设置[onMouse](./ts-universal-mouse-key.md#onmouse)鼠标事件的回调。当callback为undefined时，重置鼠标事件的回调。
+设置[onMouse()](./ts-universal-mouse-key.md#onmouse)鼠标事件的回调。当callback为undefined时，重置鼠标事件的回调。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -164,7 +164,7 @@ setOnMouse(callback: Callback\<MouseEvent> \| undefined): void
 
 setOnSizeChange(callback: SizeChangeCallback \| undefined): void
 
-设置[onSizeChange](./ts-universal-component-size-change-event.md#onsizechange)组件区域变化事件的回调。当callback为undefined时，重置组件区域变化事件的回调。
+设置[onSizeChange()](./ts-universal-component-size-change-event.md#onsizechange)组件区域变化事件的回调。当callback为undefined时，重置组件区域变化事件的回调。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -180,7 +180,7 @@ setOnSizeChange(callback: SizeChangeCallback \| undefined): void
 
 setOnVisibleAreaApproximateChange(options: VisibleAreaEventOptions, event: VisibleAreaChangeCallback \| undefined): void
 
-设置限制回调间隔的[onVisibleAreaChange](./ts-universal-component-visible-area-change-event.md#onvisibleareachange)可见区域变化事件的回调。当event为undefined时，重置可见区域变化事件的回调。
+设置限制回调间隔的[onVisibleAreaChange()](./ts-universal-component-visible-area-change-event.md#onvisibleareachange)可见区域变化事件的回调。当event为undefined时，重置可见区域变化事件的回调。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -195,7 +195,7 @@ setOnVisibleAreaApproximateChange(options: VisibleAreaEventOptions, event: Visib
 
 >**说明：**
 >
-此接口与 [onVisibleAreaChange](./ts-universal-component-visible-area-change-event.md#onvisibleareachange) 接口存在如下差异，onVisibleAreaChange 在每一帧都会进行可见区域比例的计算，注册节点数量增加时，系统功耗可能升高。此接口降低了可见区域比例计算的频度，计算间隔由 [VisibleAreaEventOptions](./ts-universal-component-visible-area-change-event.md#visibleareaeventoptions12) 的 expectedUpdateInterval 参数决定。
+此接口与 [onVisibleAreaChange()](./ts-universal-component-visible-area-change-event.md#onvisibleareachange) 接口存在如下差异，onVisibleAreaChange() 在每一帧都会进行可见区域比例的计算，注册节点数量增加时，系统功耗可能升高。此接口降低了可见区域比例计算的频度，计算间隔由 [VisibleAreaEventOptions](./ts-universal-component-visible-area-change-event.md#visibleareaeventoptions12) 的 expectedUpdateInterval 参数决定。
 >
 > 当前接口的可见区域回调阈值默认包含0。例如，开发者设置回调阈值为[0.5]，实际生效的阈值为[0.0, 0.5]。
 

@@ -357,6 +357,6 @@ async function extensionKeyExport(): Promise<Uint8Array> {
 
 以上接口复用HUKS原有接口定义。在密钥管理扩展场景下，params中的参数为可选参数，由密钥管理扩展实现方定义支持范围。如未传入相应参数，密钥管理扩展将使用设置的默认行为。
 
-- **密钥生成（generateKeyItem）**：推荐传入算法类型（HUKS_TAG_ALGORITHM）、密钥长度（HUKS_TAG_KEY_SIZE）、密钥用途（HUKS_TAG_PURPOSE）等参数。如未传入，密钥管理扩展将使用默认值。keyAlias需传入有效的resourceId。
-- **密钥安全导入（importWrappedKeyItem）**：推荐传入算法类型、密钥长度、密钥用途等参数。keyAlias和wrappingKeyAlias需传入有效的resourceId。wrappedKeyData为封装后的密钥对数据，格式由密钥管理扩展实现方定义。
-- **公钥导出（exportKeyItem）**：推荐传入密钥用途（HUKS_TAG_PURPOSE）参数，以便导出指定用途的公钥。如未传入，密钥管理扩展将使用默认值（通常默认签名用途）。keyAlias需传入有效的resourceId。
+- **密钥生成（generateKeyItem()）**：推荐传入算法类型（HUKS_TAG_ALGORITHM）、密钥长度（HUKS_TAG_KEY_SIZE）、密钥用途（HUKS_TAG_PURPOSE）等参数。如未传入，密钥管理扩展将使用默认值。keyAlias需传入有效的resourceId。
+- **密钥安全导入（importWrappedKeyItem()）**：推荐传入算法类型、密钥长度、密钥用途等参数。keyAlias和wrappingKeyAlias需传入有效的resourceId。wrappedKeyData为封装后的密钥对数据，格式由密钥管理扩展实现方定义。
+- **公钥导出（exportKeyItem()）**：推荐传入密钥用途（HUKS_TAG_PURPOSE）参数，以便导出指定用途的公钥。如未传入，密钥管理扩展将使用默认值（通常默认签名用途）。keyAlias需传入有效的resourceId。

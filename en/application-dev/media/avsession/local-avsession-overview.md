@@ -110,4 +110,3 @@ For more methods of AVSessionManager, see the API documentation: [Module Descrip
 - [About This Kit](avsession-overview.md)
 - [AVSession Provider (ArkTS)](using-avsession-developer.md)
 - [AVSession Controller](using-avsession-controller.md)
-- [Samples for AVSession Kit Guides](avsession-kit-samples.md)

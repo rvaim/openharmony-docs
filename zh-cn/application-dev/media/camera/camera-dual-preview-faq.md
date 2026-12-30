@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍像素格式映射与rowStride行对齐数据的处理方法，用于定位预览图像花屏或无法处理问题，适用于双路预览图像异常的排查场景。"
+keywords: [双路预览, 图像花屏, PixelMap, 像素格式, 行对齐, rowStride, ImageReceiver]
+doctype: faq
+status: active
+---
 # 双路预览图像数据处理问题
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

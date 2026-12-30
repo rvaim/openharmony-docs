@@ -56,7 +56,7 @@ ImageReceiver可以接收相机预览流中的图片，实现[双路预览](../c
 
 3. 注册监听处理预览流每帧图像数据：通过ImageReceiver中imageArrival事件监听获取底层返回的图像数据。详细的API说明请参考[ImageReceiver](../../reference/apis-image-kit/arkts-apis-image-ImageReceiver.md)。
 
-   <!-- @[On_imageArrival](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/ReceiverUtility.ets) -->       
+   <!-- @[On_imageArrival](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/ReceiverUtility.ets) -->         
    
    ``` TypeScript
    function onImageArrival(receiver: image.ImageReceiver) {
@@ -116,9 +116,8 @@ ImageReceiver可以接收相机预览流中的图片，实现[双路预览](../c
      })
    }
    ```
-   
-
-通过[image.Component()](../../reference/apis-image-kit/arkts-apis-image-i.md#component9)解析图片的buffer数据。
+     
+通过[image.Component](../../reference/apis-image-kit/arkts-apis-image-i.md#component9)解析图片的buffer数据。
 
 > **注意：**
 > 需要确认图像的宽（width）是否与行距（rowStride）一致，如果不一致可参考以下方式一和方式二进行预处理。

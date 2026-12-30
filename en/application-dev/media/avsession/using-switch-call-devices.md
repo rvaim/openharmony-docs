@@ -468,4 +468,3 @@ You can customize a style by setting the **customPicker** parameter of the [AVIn
 
 - [Accessing AVSession](avsession-access-scene.md)
 - [About This Kit](avsession-overview.md)
-- [Samples for AVSession Kit Guides](avsession-kit-samples.md)

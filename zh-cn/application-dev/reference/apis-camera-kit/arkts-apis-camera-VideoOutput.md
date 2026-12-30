@@ -406,7 +406,19 @@ setFrameRate(minFps: number, maxFps: number): void
 
 ```ts
 function setFrameRateRange(videoOutput: camera.VideoOutput, frameRateRange: Array<number>): void {
-  videoOutput.setFrameRate(frameRateRange[0], frameRateRange[1]);
+  try {
+    let supportedFrameRateRanges = videoOutput.getSupportedFrameRates();
+    for (const supportedFrameRateRange of supportedFrameRateRanges) {
+      if (frameRateRange[0] >= supportedFrameRateRange.min && frameRateRange[1] <= supportedFrameRateRange.max) {
+        videoOutput.setFrameRate(frameRateRange[0], frameRateRange[1]);
+        return;
+      }
+    }
+    console.error(`invalid frameRateRange: ${frameRateRange}.`);
+  } catch (error) {
+    let err = error as BusinessError;
+    console.error(`The setFrameRate call failed. error code: ${err.code}`);
+  }
 }
 ```
 
@@ -591,23 +603,20 @@ getVideoRotation(deviceDegree?: number): ImageRotation
 
 ```ts
 import { camera } from '@kit.CameraKit';
-import { Decimal } from '@kit.ArkTS';
-import { sensor } from '@kit.SensorServiceKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-async function getVideoRotation(videoOutput: camera.VideoOutput): Promise<camera.ImageRotation> {
-  let deviceDegree = await getDeviceDegree();
+function getVideoRotation(videoOutput: camera.VideoOutput): camera.ImageRotation {
   let videoRotation: camera.ImageRotation = camera.ImageRotation.ROTATION_0;
   try {
-    videoRotation = videoOutput.getVideoRotation(deviceDegree);
+    videoRotation = videoOutput.getVideoRotation(0);
   } catch (error) {
     let err = error as BusinessError;
-    console.error('Failed to get video rotation: ' + JSON.stringify(err));
+    console.error(`Failed to get video rotation, error code: ${err.code}.`);
   }
   return videoRotation;
 }
 
-function testGetVideoRotationWithOutParam(videoOutput: camera.VideoOutput): camera.ImageRotation {
+function getVideoRotationWithoutParam(videoOutput: camera.VideoOutput): camera.ImageRotation {
   let videoRotation: camera.ImageRotation = camera.ImageRotation.ROTATION_0;
   try {
     videoRotation = videoOutput.getVideoRotation();
@@ -618,36 +627,6 @@ function testGetVideoRotationWithOutParam(videoOutput: camera.VideoOutput): came
     console.error(`The videoOutput.getVideoRotation call failed. error code: ${err.code}`);
   }
   return videoRotation;
-}
-
-// 获取设备旋转角度
-function getDeviceDegree(): Promise<number> {
-  return new Promise<number>((resolve) => {
-    try {
-      sensor.once(sensor.SensorId.GRAVITY, (data: sensor.GravityResponse) => {
-        console.info('Succeeded in invoking once. X-coordinate component: ' + data.x);
-        console.info('Succeeded in invoking once. Y-coordinate component: ' + data.y);
-        console.info('Succeeded in invoking once. Z-coordinate component: ' + data.z);
-        let x = data.x;
-        let y = data.y;
-        let z = data.z;
-        let deviceDegree: number;
-        if ((x * x + y * y) * 3 < z * z) {
-          deviceDegree = -1;
-        } else {
-          let sd: Decimal = Decimal.atan2(y, -x);
-          let sc: Decimal = Decimal.round(Number(sd) / 3.141592653589 * 180)
-          deviceDegree = 90 - Number(sc);
-          deviceDegree = deviceDegree >= 0 ? deviceDegree% 360 : deviceDegree% 360 + 360;
-        }
-        resolve(deviceDegree);
-      });
-    } catch (error) {
-      let err = error as BusinessError;
-      console.error('Failed to register gravity sensor: ' + JSON.stringify(err));
-      resolve(-1); // 异常时返回默认值
-    }
-  });
 }
 ```
 

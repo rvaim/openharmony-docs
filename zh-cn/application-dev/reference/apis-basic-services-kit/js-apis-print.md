@@ -617,7 +617,7 @@ class MyPrintDocumentAdapter implements print.PrintDocumentAdapter {
 
 print(files: Array&lt;string&gt;, callback: AsyncCallback&lt;PrintTask&gt;): void
 
-打印接口，传入文件进行打印，使用callback异步回调。如需拉起系统打印预览界面，需要使用[print](#printprint11-1)接口，传入context。
+打印接口，传入文件进行打印，使用callback异步回调。如需拉起系统打印预览界面，需要使用[print](#printprint11)接口，传入context。
 
 > **说明：**
 >
@@ -1521,7 +1521,7 @@ getAddedPrinters(): Promise&lt;Array&lt;string&gt;&gt;
 
 获取系统中已添加的打印机列表，使用Promise异步回调。
 
-**需要权限：** <!--Del-->ohos.permission.MANAGE_PRINT_JOB或<!--DelEnd-->ohos.permission.PRINT
+**需要权限：** ohos.permission.MANAGE_PRINT_JOB（仅系统应用可申请）或ohos.permission.PRINT
 
 **系统能力：** SystemCapability.Print.PrintFramework
 
@@ -1652,7 +1652,7 @@ startDiscoverPrinter(extensionList: Array&lt;string&gt;, callback: AsyncCallback
 
 通过指定“打印扩展能力列表”来发现打印机，发现的打印机具备指定的打印扩展能力。如果指定空的打印扩展能力列表，则表示加载所有扩展能力。使用callback异步回调。在不需要继续发现时，调用[stopDiscoverPrinter](#printstopdiscoverprinter20)停止发现，释放系统资源，否则会导致系统持续进行打印机发现，消耗系统资源。
 
-**需要权限：** <!--Del-->ohos.permission.MANAGE_PRINT_JOB或<!--DelEnd-->ohos.permission.PRINT
+**需要权限：** ohos.permission.MANAGE_PRINT_JOB（仅系统应用可申请）或ohos.permission.PRINT
 
 **系统能力：** SystemCapability.Print.PrintFramework
 
@@ -1695,7 +1695,7 @@ startDiscoverPrinter(extensionList: Array&lt;string&gt;): Promise&lt;void&gt;
 
 通过指定“打印扩展能力列表”来发现打印机，发现的打印机具备指定的打印扩展能力。如果指定空的打印扩展能力列表，则表示加载所有扩展能力，使用Promise异步回调。在不需要继续发现时，调用[stopDiscoverPrinter](#printstopdiscoverprinter20)停止发现，释放系统资源，否则会导致系统持续进行打印机发现，消耗系统资源。
 
-**需要权限：** <!--Del-->ohos.permission.MANAGE_PRINT_JOB或<!--DelEnd-->ohos.permission.PRINT
+**需要权限：** ohos.permission.MANAGE_PRINT_JOB（仅系统应用可申请）或ohos.permission.PRINT
 
 **系统能力：** SystemCapability.Print.PrintFramework
 
@@ -1741,7 +1741,7 @@ stopDiscoverPrinter(callback: AsyncCallback&lt;void&gt;): void
 
 停止发现打印机，使用callback异步回调。
 
-**需要权限：** <!--Del-->ohos.permission.MANAGE_PRINT_JOB或<!--DelEnd-->ohos.permission.PRINT
+**需要权限：** ohos.permission.MANAGE_PRINT_JOB（仅系统应用可申请）或ohos.permission.PRINT
 
 **系统能力：** SystemCapability.Print.PrintFramework
 
@@ -1779,7 +1779,7 @@ stopDiscoverPrinter(): Promise&lt;void&gt;
 
 停止发现打印机，使用Promise异步回调。
 
-**需要权限：** <!--Del-->ohos.permission.MANAGE_PRINT_JOB或<!--DelEnd-->ohos.permission.PRINT
+**需要权限：** ohos.permission.MANAGE_PRINT_JOB（仅系统应用可申请）或ohos.permission.PRINT
 
 **系统能力：** SystemCapability.Print.PrintFramework
 
@@ -1815,7 +1815,7 @@ connectPrinter(printerId: string, callback: AsyncCallback&lt;void&gt;): void
 
 通过打印机ID连接打印机，使用callback异步回调。
 
-**需要权限：** <!--Del-->ohos.permission.MANAGE_PRINT_JOB或<!--DelEnd-->ohos.permission.PRINT
+**需要权限：** ohos.permission.MANAGE_PRINT_JOB（仅系统应用可申请）或ohos.permission.PRINT
 
 **系统能力：** SystemCapability.Print.PrintFramework
 
@@ -1856,7 +1856,7 @@ connectPrinter(printerId: string): Promise&lt;void&gt;
 
 通过打印机ID连接打印机，使用Promise异步回调。
 
-**需要权限：** <!--Del-->ohos.permission.MANAGE_PRINT_JOB或<!--DelEnd-->ohos.permission.PRINT
+**需要权限：** ohos.permission.MANAGE_PRINT_JOB（仅系统应用可申请）或ohos.permission.PRINT
 
 **系统能力：** SystemCapability.Print.PrintFramework
 
@@ -2126,7 +2126,7 @@ updatePrintJobState(jobId: string, state: PrintJobState, subState: PrintJobSubSt
 
 更新打印任务状态，使用callback异步回调。
 
-**需要权限：** <!--Del-->ohos.permission.MANAGE_PRINT_JOB或<!--DelEnd-->ohos.permission.ENTERPRISE_MANAGE_PRINT
+**需要权限：** ohos.permission.MANAGE_PRINT_JOB（仅系统应用可申请）或ohos.permission.ENTERPRISE_MANAGE_PRINT
 
 **系统能力：** SystemCapability.Print.PrintFramework
 
@@ -2146,7 +2146,7 @@ updatePrintJobState(jobId: string, state: PrintJobState, subState: PrintJobSubSt
 | 错误码ID | 错误信息                                    |
 | -------- | ------------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.<br>2. Incorrect parameter types.<br>3. Parameter verification failed. |
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.<br>2. Incorrect parameter types.<br>3. Parameter verification failed. |
 
 **示例：**
 
@@ -2172,7 +2172,7 @@ updatePrintJobState(jobId: string, state: PrintJobState, subState: PrintJobSubSt
 
 更新打印任务状态，使用Promise异步回调。
 
-**需要权限：** <!--Del-->ohos.permission.MANAGE_PRINT_JOB或<!--DelEnd-->ohos.permission.ENTERPRISE_MANAGE_PRINT
+**需要权限：** ohos.permission.MANAGE_PRINT_JOB（仅系统应用可申请）或ohos.permission.ENTERPRISE_MANAGE_PRINT
 
 **系统能力：** SystemCapability.Print.PrintFramework
 
@@ -2197,7 +2197,7 @@ updatePrintJobState(jobId: string, state: PrintJobState, subState: PrintJobSubSt
 | 错误码ID | 错误信息                                    |
 | -------- | ------------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.<br>2. Incorrect parameter types.<br>3. Parameter verification failed. |
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.<br>2. Incorrect parameter types.<br>3. Parameter verification failed. |
 
 **示例：**
 
@@ -2221,7 +2221,7 @@ updatePrinterInformation(printerInformation: PrinterInformation): Promise&lt;voi
 
 更新系统中打印机的部分信息，使用Promise异步回调。当前仅允许更新[PrinterInformation](#printerinformation14)的alias和options字段。
 
-**需要权限：** <!--Del-->ohos.permission.MANAGE_PRINT_JOB或<!--DelEnd-->ohos.permission.ENTERPRISE_MANAGE_PRINT
+**需要权限：** ohos.permission.MANAGE_PRINT_JOB（仅系统应用可申请）或ohos.permission.ENTERPRISE_MANAGE_PRINT
 
 **系统能力：** SystemCapability.Print.PrintFramework
 
@@ -2319,7 +2319,7 @@ addPrinter(printerName: string, uri: string, ppdName?: string, options?: string)
 
 添加打印机到系统中，使用Promise异步回调。该接口面向打印驱动、打印管理软件、三方打印管理软件、云打印等需要管理打印机或扫描仪的场景。
 
-**需要权限：** <!--Del-->ohos.permission.MANAGE_PRINT_JOB或<!--DelEnd-->ohos.permission.PRINTER_DRIVER
+**需要权限：** ohos.permission.MANAGE_PRINT_JOB（仅系统应用可申请）或ohos.permission.PRINTER_DRIVER
 
 **系统能力：** SystemCapability.Print.PrintFramework
 
@@ -2347,7 +2347,6 @@ addPrinter(printerName: string, uri: string, ppdName?: string, options?: string)
 | 错误码ID | 错误信息                                    |
 | -------- | ------------------------------------------- |
 | 201 | the application does not have permission to call this function. |
-| 13100003 | Add the printer to system failed. |
 
 **示例：**
 

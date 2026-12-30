@@ -75,9 +75,9 @@ The methods for implementing immersive layout differ between [freeform window](f
         }
   
         try {
-          const mainWindow: window.Window = windowStage.getMainWindowSync();  // Get the app's main window
+          const mainWindow: window.Window = windowStage.getMainWindowSync(); // Get the app's main window
           await mainWindow.setWindowLayoutFullScreen(true); // Enter the immersive window layout (non-freeform window state).
-          mainWindow.setWindowDecorVisible(false);  // Hide the window title bar and enter immersive layout (freeform window state).
+          mainWindow.setWindowDecorVisible(false); // Hide the window title bar and enter immersive layout (freeform window state).
         } catch (e) {
           console.error(`Failed to set status bar to invisible`);
         }
@@ -175,9 +175,9 @@ You can implement an immersive effect by hiding system UI elements, which is sui
         }
   
         try {
-          const mainWindow: window.Window = windowStage.getMainWindowSync();  // Get the main window of the app.
-          await mainWindow.setWindowLayoutFullScreen(true);  // Set the window to enter immersion.
-          await mainWindow.setSpecificSystemBarEnabled('status', false);  // Hide the status bar.
+          const mainWindow: window.Window = windowStage.getMainWindowSync(); // Get the main window of the app.
+          await mainWindow.setWindowLayoutFullScreen(true); // Set the window to enter immersion.
+          await mainWindow.setSpecificSystemBarEnabled('status', false); // Hide the status bar.
         } catch (e) {
           console.error(`Failed to set status bar to invisible`);
         }

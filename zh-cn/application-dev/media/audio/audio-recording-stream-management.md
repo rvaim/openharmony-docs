@@ -73,13 +73,13 @@ status: active
 
 ![Invoking relationship of recording stream management](figures/invoking-relationship-recording-stream-mgmt.png)
 
-在进行应用开发的过程中，开发者需要先调用[getStreamManager](../../reference/apis-audio-kit/arkts-apis-audio-AudioManager.md#getstreammanager9)创建AudioStreamManager实例，进而通过该实例管理音频流。
+在进行应用开发的过程中，开发者需要先调用[getStreamManager](../../reference/apis-audio-kit/arkts-apis-audio-AudioManager.md#getstreammanager9)获取AudioStreamManager实例，进而通过该实例管理音频流。
 
 详细API含义可参考[AudioStreamManager](../../reference/apis-audio-kit/arkts-apis-audio-AudioStreamManager.md)。
 
 ## 开发步骤及注意事项
 
-1. 创建AudioStreamManager实例。
+1. 获取AudioStreamManager实例。
 
    <!-- @[get_StreamManager](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCaptureSampleJS/entry/src/main/ets/pages/AudioStreamManager.ets) -->
 

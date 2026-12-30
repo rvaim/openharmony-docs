@@ -99,9 +99,7 @@ try {
   let propertyNames = testNapi.getPropertyNames(obj);
   if (Array.isArray(propertyNames) && propertyNames.length > 0) {
     hilog.info(0x0000, 'testTag', 'Test Node-API napi_get_property_names: %{public}s',
-      propertyNames[0]);
-    hilog.info(0x0000, 'testTag', 'Test Node-API napi_get_property_names: %{public}s',
-      propertyNames[1]);
+      JSON.stringify(propertyNames));
     // ...
   }
 } catch (error) {

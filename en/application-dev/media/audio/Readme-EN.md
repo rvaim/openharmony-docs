@@ -8,7 +8,7 @@
 <!-- md-trans-meta sourceCommit=c205bfa18f3157d65613975d0191164fda7f21e2 translatedAt=2026-12-03T08:40:27.355Z nl=1 -->
 
 - [About This Kit](audio-kit-intro.md)
-- [Samples for Audio Kit Guides](audio-kit-samples.md)
+- [Audio Kit Samples](audio-kit-samples.md)
 - Audio Focus and Audio Session Management<!--audio-session-->
   - [Audio Focus and Audio Session Overview](audio-playback-concurrency-audio-session-overview.md)
   - [Introduction to Audio Focus](audio-playback-concurrency.md)

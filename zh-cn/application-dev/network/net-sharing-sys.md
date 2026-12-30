@@ -1,3 +1,11 @@
+---
+kits: ["Network Kit / 网络服务"]
+description: "面向系统应用介绍网络共享能力，涵盖Wi-Fi热点、蓝牙、USB三种共享方式的开启与停止，以及共享状态查询、共享事件订阅与共享流量获取。"
+keywords: [网络共享, Wi-Fi热点, 蓝牙共享, USB共享, 共享状态, 共享流量, 系统应用]
+doctype: guide
+status: active
+---
+
 # 网络共享（仅对系统应用开放）
 <!--Kit: Network Kit-->
 <!--Subsystem: Communication-->

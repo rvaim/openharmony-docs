@@ -32,7 +32,7 @@
 | [Hid_KeyCodeArray](capi-hidddk-hid-keycodearray.md)       | Hid_KeyCodeArray | 键值属性编码数组，用于存储HID设备支持的键值编码信息。 |
 | [Hid_AbsAxesArray](capi-hidddk-hid-absaxesarray.md)       | Hid_AbsAxesArray | 绝对坐标属性数组，用于存储HID设备的多个绝对坐标轴的属性信息，支持描述如触摸屏、游戏摇杆等输入设备的坐标特征，适用于需要精确读取和处理多维输入数据的驱动开发场景，例如在手柄、触摸板等输入设备中记录轴位数据。 |
 | [Hid_RelAxesArray](capi-hidddk-hid-relaxesarray.md)       | Hid_RelAxesArray | 相对坐标属性编码数组，用于存储HID设备支持的相对坐标属性信息。 |
-| [Hid_MscEventArray](capi-hidddk-hid-msceventarray.md)     | Hid_MscEventArray | 其他特殊事件属性数组，用于存储HID设备支持的特殊事件信息。 |
+| [Hid_MscEventArray](capi-hidddk-hid-msceventarray.md)     | Hid_MscEventArray | 杂项事件属性数组，用于存储HID设备支持的杂项事件信息。 |
 | [Hid_EventProperties](capi-hidddk-hid-eventproperties.md) | Hid_EventProperties | 设备事件属性，包括事件类型、键值、绝对坐标、相对坐标等各类事件属性编码及取值范围。用于HID设备的属性配置，适用于需要精细化管理输入事件的场景。使用结构体前，需根据HID设备规范初始化所有成员变量。 |
 | [Hid_RawDevInfo](capi-hidddk-hid-rawdevinfo.md)           | Hid_RawDevInfo | HID原始设备信息，包含总线类型、供应商ID、产品ID等关键标识信息。开发者可以通过此结构体识别和区分不同的HID设备，通常用于设备识别、设备匹配、设备过滤等场景。 |
 | [Hid_DeviceHandle](capi-hidddk-hid-devicehandle.md)       | Hid_DeviceHandle | 不透明的USB HID设备结构，用于标识和操作HID设备实例。开发者通过该句柄进行HID设备的打开、关闭、读写等操作。 |
@@ -99,7 +99,7 @@ enum Hid_EventType
 | HID_EV_KEY = 0x01 | 按键事件。 |
 | HID_EV_REL = 0x02 | 相对坐标事件。 |
 | HID_EV_ABS = 0x03 | 绝对坐标事件。 |
-| HID_EV_MSC = 0x04 | 特殊事件。 |
+| HID_EV_MSC = 0x04 | 杂项事件。 |
 
 ### Hid_SynEvent
 
@@ -284,7 +284,7 @@ enum Hid_AbsAxes
 | HID_ABS_TILT_Y = 0x1b | Y轴倾斜度。 |
 | HID_ABS_TOOL_WIDTH = 0x1c | 触摸工具的宽度。 |
 | HID_ABS_VOLUME = 0x20 | 音量。 |
-| HID_ABS_MISC = 0x28 | 其他类型的绝对坐标轴，用于不适合归入上述分类的特殊轴类型。 |
+| HID_ABS_MISC = 0x28 | 其他类型的绝对坐标轴，用于不适合归入上述分类的杂项轴类型。 |
 
 ### Hid_RelAxes
 
@@ -309,7 +309,7 @@ enum Hid_RelAxes
 | HID_REL_HWHEEL = 0x06 | 水平滚轮，表示鼠标水平滚轮的滚动方向和距离，用于水平方向的滚动操作。 |
 | HID_REL_DIAL = 0x07 | 刻度，表示旋钮或刻度盘的旋转方向和距离，用于调节音量、亮度或其他可调节参数。 |
 | HID_REL_WHEEL = 0x08 | 垂直滚轮，表示鼠标垂直滚轮的滚动方向和距离，用于垂直方向的滚动操作。 |
-| HID_REL_MISC = 0x09 | 其他类型的相对坐标事件，用于不适合归入上述分类的特殊相对坐标事件。 |
+| HID_REL_MISC = 0x09 | 其他类型的相对坐标事件，用于不适合归入上述分类的杂项相对坐标事件。 |
 | HID_REL_RESERVED = 0x0a | 预留。 |
 | HID_REL_WHEEL_HI_RES = 0x0b | 高分辨率滚轮，表示鼠标高分辨率滚轮的滚动方向和距离，提供比普通滚轮更高的分辨率和精度。 |
 | HID_REL_HWHEEL_HI_RES = 0x0c | 高分辨率水平滚轮，表示鼠标高分辨率水平滚轮的滚动方向和距离，提供比普通水平滚轮更高的分辨率和精度。 |

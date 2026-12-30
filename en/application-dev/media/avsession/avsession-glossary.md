@@ -76,4 +76,3 @@ The AVSession with the highest priority in the system, typically a session that 
 ## Related Topics
 
 - [About This Kit](avsession-overview.md)
-- [Samples for AVSession Kit Guides](avsession-kit-samples.md)

@@ -657,8 +657,8 @@ Provides the callback information for the **Web** component to enter the full-sc
 | Name            | Type                                 | Read-Only| Optional  | Description                   |
 | -----------     | ------------------------------------ | ---- | ---- | --------------------- |
 | handler     | [FullScreenExitHandler](./arkts-basic-components-web-FullScreenExitHandler.md) | No| No | Function handle for exiting full screen mode.|
-| videoWidth  | number | No| Yes| Video width, in px. If the element that enters fulls screen mode is a **\<video>** element, the value represents its width; if the element that enters fulls screen mode contains a **\<video>** element, the value represents the width of the first sub-video element; in other cases, the value is **0**.|
-| videoHeight  | number | No| Yes | Video height, in px. If the element that enters fulls screen mode is a **\<video>** element, the value represents its height; if the element that enters fulls screen mode contains a **\<video>** element, the value represents the height of the first sub-video element; in other cases, the value is **0**.|
+| videoWidth  | number | No| Yes| Video width, in px. If the element that enters full screen mode is a **\<video>** element, the value represents its width; if the element that enters full screen mode contains a **\<video>** element, the value represents the width of the first sub-video element; in other cases, the value is **0**.|
+| videoHeight  | number | No| Yes | Video height, in px. If the element that enters full screen mode is a **\<video>** element, the value represents its height; if the element that enters full screen mode contains a **\<video>** element, the value represents the height of the first sub-video element; in other cases, the value is **0**.|
 
 ## LoadCommittedDetails<sup>11+</sup>
 

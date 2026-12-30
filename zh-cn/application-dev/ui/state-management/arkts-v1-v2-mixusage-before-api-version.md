@@ -50,9 +50,9 @@
 
 - V2装饰器不能和[@Observed](./arkts-observed-and-objectlink.md)一起使用，否则编译报错。
 
-- V1-&gt;V2传递状态变量只支持简单类型（string，number和boolean），不允许传对象类型和内置类型（Array、Map、Set、Date）的状态变量。比如传递\@Observed装饰的class、装饰器修饰的built-in类型（Array、Map、Set、Date），编译报错。
+- V1-&gt;V2传递状态变量只支持简单类型（string，number和boolean等），不允许传对象类型和内置类型（Array、Map、Set、Date）的状态变量。比如传递\@Observed装饰的class、装饰器修饰的built-in类型（Array、Map、Set、Date），编译报错。
 
-- V2-&gt;V1可以传简单类型（string，number和boolean）状态变量和普通class。如果传递\@ObservedV2装饰的class、装饰器修饰的built-in类型（Array、Map、Set、Date），编译报错。
+- V2-&gt;V1可以传简单类型（string，number和boolean等）状态变量和普通class。如果传递\@ObservedV2装饰的class、装饰器修饰的built-in类型（Array、Map、Set、Date），编译报错。
 
 - V1中\@ObjectLink只接受\@Observed装饰的class初始化。
 

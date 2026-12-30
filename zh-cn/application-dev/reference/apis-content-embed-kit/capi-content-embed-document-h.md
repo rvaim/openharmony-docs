@@ -178,7 +178,7 @@ ContentEmbed_ErrorCode OH_ContentEmbed_Document_Read(uint8_t *buffer, size_t len
 | -- | -- |
 | uint8_t *buffer | 输出参数。用于存储从OE文档读取的数据的缓冲区。 |
 | size_t length | 缓冲区的大小，单位为字节。当length为0时，返回成功且实际读取0字节。 |
-| [ContentEmbed_Document](capi-contentembed-contentembed-document.md) *document | 指向OE文档对象指针。 |
+| [ContentEmbed_Document](capi-contentembed-contentembed-document.md) *document | 指向OE文档对象的指针。 |
 | size_t offset | 从OE文档开始读取的字节偏移位置，从0开始。 |
 | size_t *readSize | 输出参数。实际读取的数据长度，单位为字节。 |
 
@@ -204,7 +204,7 @@ ContentEmbed_ErrorCode OH_ContentEmbed_Document_GetOEid(const ContentEmbed_Docum
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ContentEmbed_Document](capi-contentembed-contentembed-document.md) *document | 指向OE文档对象指针。 |
+| [const ContentEmbed_Document](capi-contentembed-contentembed-document.md) *document | 指向OE文档对象的指针。 |
 | char *oeid | 输出参数。用于存储OEID值的字符数组。建议数组长度为[MAX_OEID_LENGTH](capi-content-embed-common-h.md#宏定义)。 |
 
 **返回：**
@@ -229,7 +229,7 @@ ContentEmbed_ErrorCode OH_ContentEmbed_Document_IsLinking(const ContentEmbed_Doc
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ContentEmbed_Document](capi-contentembed-contentembed-document.md) *document | 指向OE文档对象指针。 |
+| [const ContentEmbed_Document](capi-contentembed-contentembed-document.md) *document | 指向OE文档对象的指针。 |
 | bool *isLinking | 输出参数。true表示以链接方式创建OE文档，false表示以非链接方式创建OE文档。 |
 
 **返回：**
@@ -254,7 +254,7 @@ ContentEmbed_ErrorCode OH_ContentEmbed_Document_GetNativeFilePath(const ContentE
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ContentEmbed_Document](capi-contentembed-contentembed-document.md) *document | 指向OE文档对象指针。 |
+| [const ContentEmbed_Document](capi-contentembed-contentembed-document.md) *document | 指向OE文档对象的指针。 |
 | char *nativeFilePath | 输出参数。用于存储源文件路径的字符数组。建议数组长度为[MAX_PATH_LENGTH](#宏定义)。 |
 
 **返回：**
@@ -279,7 +279,7 @@ ContentEmbed_ErrorCode OH_ContentEmbed_Document_GetRootStorage(ContentEmbed_Docu
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ContentEmbed_Document](capi-contentembed-contentembed-document.md) *document | 指向OE文档对象指针。 |
+| [ContentEmbed_Document](capi-contentembed-contentembed-document.md) *document | 指向OE文档对象的指针。 |
 | [ContentEmbed_Storage](capi-contentembed-contentembed-storage.md) **storage | 输出参数。调用成功后，该指针指向OE文档根Storage对象。 |
 
 **返回：**
@@ -304,7 +304,7 @@ ContentEmbed_ErrorCode OH_ContentEmbed_Document_Flush(const ContentEmbed_Documen
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ContentEmbed_Document](capi-contentembed-contentembed-document.md) *document | 指向OE文档对象指针。 |
+| [const ContentEmbed_Document](capi-contentembed-contentembed-document.md) *document | 指向OE文档对象的指针。 |
 
 **返回：**
 
@@ -328,7 +328,7 @@ ContentEmbed_ErrorCode OH_ContentEmbed_Storage_CreateStorage(const ContentEmbed_
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ContentEmbed_Storage](capi-contentembed-contentembed-storage.md) *parentStorage | 指向OE文档父Storage对象指针。<br>                      当需要从父Storage对象删除指定的子Storage对象时，可以调用[OH_ContentEmbed_Storage_DeleteEntry()](capi-content-embed-document-h.md#oh_contentembed_storage_deleteentry)。<br>                      当需要从父Storage对象删除所有的子Storage对象时，可以调用[OH_ContentEmbed_Storage_DeleteAllEntry()](capi-content-embed-document-h.md#oh_contentembed_storage_deleteallentry)。 |
+| [const ContentEmbed_Storage](capi-contentembed-contentembed-storage.md) *parentStorage | 指向OE文档父Storage对象的指针。<br>                      当需要从父Storage对象删除指定的子Storage对象时，可以调用[OH_ContentEmbed_Storage_DeleteEntry()](capi-content-embed-document-h.md#oh_contentembed_storage_deleteentry)。<br>                      当需要从父Storage对象删除所有的子Storage对象时，可以调用[OH_ContentEmbed_Storage_DeleteAllEntry()](capi-content-embed-document-h.md#oh_contentembed_storage_deleteallentry)。 |
 | const char *name | 要创建的子Storage的名称。该参数不能为空字符串，名称长度应不超过31个字符且不能包含非法字符，如：'/'、'\\'、':'和'!'。 |
 | [ContentEmbed_Storage](capi-contentembed-contentembed-storage.md) **childStorage | 输出参数。调用成功后，该指针指向新创建的OE文档子Storage对象。 |
 
@@ -354,7 +354,7 @@ ContentEmbed_ErrorCode OH_ContentEmbed_Storage_GetStorage(const ContentEmbed_Sto
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ContentEmbed_Storage](capi-contentembed-contentembed-storage.md) *parentStorage | 指向OE文档父Storage对象指针。 |
+| [const ContentEmbed_Storage](capi-contentembed-contentembed-storage.md) *parentStorage | 指向OE文档父Storage对象的指针。 |
 | const char *name | 要获取的子Storage的名称。该参数不能为空字符串，名称长度应不超过31个字符且不能包含非法字符，如：'/'、'\\'、':'和'!'。 |
 | [ContentEmbed_Storage](capi-contentembed-contentembed-storage.md) **childStorage | 输出参数。调用成功后，该指针指向找到的OE文档子Storage对象。 |
 
@@ -380,7 +380,7 @@ ContentEmbed_ErrorCode OH_ContentEmbed_Storage_CreateStream(ContentEmbed_Storage
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ContentEmbed_Storage](capi-contentembed-contentembed-storage.md) *parentStorage | 指向OE文档父Storage对象指针。<br>                      当需要从父Storage对象删除指定的子Stream对象时，可以调用[OH_ContentEmbed_Storage_DeleteEntry()](capi-content-embed-document-h.md#oh_contentembed_storage_deleteentry)。<br>                      当需要从父Storage对象删除所有的子Stream对象时，可以调用[OH_ContentEmbed_Storage_DeleteAllEntry()](capi-content-embed-document-h.md#oh_contentembed_storage_deleteallentry)。 |
+| [ContentEmbed_Storage](capi-contentembed-contentembed-storage.md) *parentStorage | 指向OE文档父Storage对象的指针。<br>                      当需要从父Storage对象删除指定的子Stream对象时，可以调用[OH_ContentEmbed_Storage_DeleteEntry()](capi-content-embed-document-h.md#oh_contentembed_storage_deleteentry)。<br>                      当需要从父Storage对象删除所有的子Stream对象时，可以调用[OH_ContentEmbed_Storage_DeleteAllEntry()](capi-content-embed-document-h.md#oh_contentembed_storage_deleteallentry)。 |
 | const char *name | 要创建的Stream的名称，用于标识和查找该Stream。该参数不能为空字符串，名称长度应不超过31个字符且不能包含非法字符，如：'/'、'\\'、':'和'!'。 |
 | [ContentEmbed_Stream](capi-contentembed-contentembed-stream.md) **childStream | 输出参数。调用成功后，该指针指向新创建的OE文档Stream对象。 |
 
@@ -406,7 +406,7 @@ ContentEmbed_ErrorCode OH_ContentEmbed_Storage_GetStream(ContentEmbed_Storage *p
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ContentEmbed_Storage](capi-contentembed-contentembed-storage.md) *parentStorage | 指向OE文档父Storage对象指针。 |
+| [ContentEmbed_Storage](capi-contentembed-contentembed-storage.md) *parentStorage | 指向OE文档父Storage对象的指针。 |
 | const char *name | 要获取的OE文档Stream对象的名称。该参数不能为空字符串，名称长度应不超过31个字符且不能包含非法字符，如：'/'、'\\'、':'和'!'。 |
 | [ContentEmbed_Stream](capi-contentembed-contentembed-stream.md) **childStream | 输出参数。调用成功后，该指针指向找到的OE文档Stream对象。 |
 
@@ -432,7 +432,7 @@ ContentEmbed_ErrorCode OH_ContentEmbed_Storage_DeleteEntry(ContentEmbed_Storage 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ContentEmbed_Storage](capi-contentembed-contentembed-storage.md) *parentStorage | 指向OE文档父Storage对象指针。 |
+| [ContentEmbed_Storage](capi-contentembed-contentembed-storage.md) *parentStorage | 指向OE文档父Storage对象的指针。 |
 | const char *name | 要删除的子Storage对象或子Stream对象的名称。该参数不能为空字符串，名称长度应不超过31个字符且不能包含非法字符，如：'/'、'\\'、':'和'!'。 |
 
 **返回：**
@@ -457,7 +457,7 @@ ContentEmbed_ErrorCode OH_ContentEmbed_Storage_DeleteAllEntry(ContentEmbed_Stora
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ContentEmbed_Storage](capi-contentembed-contentembed-storage.md) *storage | 指向OE文档Storage对象指针。 |
+| [ContentEmbed_Storage](capi-contentembed-contentembed-storage.md) *storage | 指向OE文档Storage对象的指针。 |
 
 **返回：**
 
@@ -481,7 +481,7 @@ ContentEmbed_ErrorCode OH_ContentEmbed_DestroyStorage(ContentEmbed_Storage *stor
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ContentEmbed_Storage](capi-contentembed-contentembed-storage.md) *storage | 指向OE文档Storage对象指针。 |
+| [ContentEmbed_Storage](capi-contentembed-contentembed-storage.md) *storage | 指向OE文档Storage对象的指针。 |
 
 **返回：**
 
@@ -505,7 +505,7 @@ ContentEmbed_ErrorCode OH_ContentEmbed_Stream_Read(ContentEmbed_Stream *stream, 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ContentEmbed_Stream](capi-contentembed-contentembed-stream.md) *stream | 指向OE文档Stream对象指针。 |
+| [ContentEmbed_Stream](capi-contentembed-contentembed-stream.md) *stream | 指向OE文档Stream对象的指针。 |
 | unsigned char **buffer | 输出参数。指向存储读取数据的缓冲区的指针。函数内部将分配内存，调用者需要负责释放。 |
 | size_t length | 要读取的数据的最大字节数，必须大于0。 |
 | size_t *num | 输出参数。实际读取的数据长度，单位为字节。 |
@@ -532,7 +532,7 @@ ContentEmbed_ErrorCode OH_ContentEmbed_Stream_Write(ContentEmbed_Stream *stream,
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ContentEmbed_Stream](capi-contentembed-contentembed-stream.md) *stream | 指向OE文档Stream对象指针。 |
+| [ContentEmbed_Stream](capi-contentembed-contentembed-stream.md) *stream | 指向OE文档Stream对象的指针。 |
 | const unsigned char *data | 输入参数。指向要写入数据的缓冲区的指针。 |
 | size_t length | 要写入的数据的字节数。当length为0时，直接返回成功且写入0字节。 |
 | size_t *num | 输出参数。实际写入的数据长度，单位为字节。 |
@@ -559,7 +559,7 @@ ContentEmbed_ErrorCode OH_ContentEmbed_Stream_Seek(ContentEmbed_Stream *stream, 
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ContentEmbed_Stream](capi-contentembed-contentembed-stream.md) *stream | 指向OE文档Stream对象指针。 |
+| [ContentEmbed_Stream](capi-contentembed-contentembed-stream.md) *stream | 指向OE文档Stream对象的指针。 |
 | size_t position | 要设置的Stream对象相对起始位置的偏移量，单位为字节，从0开始。不能超过Stream对象[OH_ContentEmbed_Stream_GetSize()](capi-content-embed-document-h.md#oh_contentembed_stream_getsize)返回的大小。 |
 
 **返回：**
@@ -584,7 +584,7 @@ ContentEmbed_ErrorCode OH_ContentEmbed_Stream_GetPosition(ContentEmbed_Stream *s
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ContentEmbed_Stream](capi-contentembed-contentembed-stream.md) *stream | 指向OE文档Stream对象指针。 |
+| [ContentEmbed_Stream](capi-contentembed-contentembed-stream.md) *stream | 指向OE文档Stream对象的指针。 |
 | size_t *position | 输出参数。存储Stream对象相对起始位置的偏移量，单位为字节，从0开始。 |
 
 **返回：**
@@ -609,7 +609,7 @@ ContentEmbed_ErrorCode OH_ContentEmbed_Stream_GetSize(ContentEmbed_Stream *strea
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ContentEmbed_Stream](capi-contentembed-contentembed-stream.md) *stream | 指向OE文档Stream对象指针。 |
+| [ContentEmbed_Stream](capi-contentembed-contentembed-stream.md) *stream | 指向OE文档Stream对象的指针。 |
 | size_t *size | 输出参数。存储OE文档Stream对象的总字节大小。 |
 
 **返回：**
@@ -634,7 +634,7 @@ ContentEmbed_ErrorCode OH_ContentEmbed_DestroyStream(ContentEmbed_Stream *stream
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ContentEmbed_Stream](capi-contentembed-contentembed-stream.md) *stream | 指向OE文档Stream对象指针。 |
+| [ContentEmbed_Stream](capi-contentembed-contentembed-stream.md) *stream | 指向OE文档Stream对象的指针。 |
 
 **返回：**
 
@@ -658,7 +658,7 @@ ContentEmbed_ErrorCode OH_ContentEmbed_DestroyDocument(ContentEmbed_Document *do
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ContentEmbed_Document](capi-contentembed-contentembed-document.md) *document | 指向OE文档对象指针。 |
+| [ContentEmbed_Document](capi-contentembed-contentembed-document.md) *document | 指向OE文档对象的指针。 |
 
 **返回：**
 
@@ -682,7 +682,7 @@ ContentEmbed_ErrorCode OH_ContentEmbed_Storage_GetOEid(ContentEmbed_Storage *sto
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ContentEmbed_Storage](capi-contentembed-contentembed-storage.md) *storage | 指向OE文档Storage对象指针。 |
+| [ContentEmbed_Storage](capi-contentembed-contentembed-storage.md) *storage | 指向OE文档Storage对象的指针。 |
 | char *oeid | 输出参数。用于存储标识符OEID的字符数组，建议数组长度为[MAX_OEID_LENGTH](capi-content-embed-common-h.md#宏定义)。 |
 | size_t oeidSize | OEID数组的长度，单位为字节。 |
 
@@ -708,7 +708,7 @@ ContentEmbed_ErrorCode OH_ContentEmbed_Storage_SetOEid(ContentEmbed_Storage *sto
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ContentEmbed_Storage](capi-contentembed-contentembed-storage.md) *storage | 指向OE文档Storage对象指针。 |
+| [ContentEmbed_Storage](capi-contentembed-contentembed-storage.md) *storage | 指向OE文档Storage对象的指针。 |
 | char *oeid | 要设置的标识符OEID的字符数组，建议数组长度为[MAX_OEID_LENGTH](capi-content-embed-common-h.md#宏定义)。 |
 | size_t oeidSize | OEID数组的长度，单位为字节。 |
 
@@ -782,7 +782,7 @@ ContentEmbed_ErrorCode OH_ContentEmbed_Storage_GetElements(const ContentEmbed_St
 
 | 参数项 | 描述 |
 | -- | -- |
-| [const ContentEmbed_Storage](capi-contentembed-contentembed-storage.md) *storage | 指向OE文档Storage对象指针。 |
+| [const ContentEmbed_Storage](capi-contentembed-contentembed-storage.md) *storage | 指向OE文档Storage对象的指针。 |
 | [ContentEmbed_StorageElements](capi-contentembed-contentembed-storageelements.md) *storageElements | 存储OE文档Storage对象中的元素列表。 |
 
 **返回：**
@@ -984,8 +984,8 @@ ContentEmbed_ErrorCode OH_ContentEmbed_Storage_CopyTo(ContentEmbed_Storage *srcS
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ContentEmbed_Storage](capi-contentembed-contentembed-storage.md) *srcStorage | 指向源OE文档Storage对象指针。 |
-| [ContentEmbed_Storage](capi-contentembed-contentembed-storage.md) *destStorage | 指向目标OE文档Storage对象指针。 |
+| [ContentEmbed_Storage](capi-contentembed-contentembed-storage.md) *srcStorage | 指向源OE文档Storage对象的指针。 |
+| [ContentEmbed_Storage](capi-contentembed-contentembed-storage.md) *destStorage | 指向目标OE文档Storage对象的指针。 |
 
 **返回：**
 
