@@ -312,18 +312,6 @@ function stringToUint8Array(str: string) {
   return new Uint8Array(arr);
 }
 
-function uint8ArrayToBigInt(arr: Uint8Array): bigint {
-  let i = 0;
-  const byteMax: bigint = BigInt('0x100');
-  let result: bigint = BigInt('0');
-  while (i < arr.length) {
-    result = result * byteMax;
-    result = result + BigInt(arr[i]);
-    i += 1;
-  }
-  return result;
-}
-
 function uint8ArrayToString(fileData: Uint8Array) {
   let dataString = '';
   for (let i = 0; i < fileData.length; i++) {
@@ -403,17 +391,16 @@ async function updateSession(handle: number, huksOptions: huks.HuksOptions) {
 }
 
 /* 查询密钥是否存在 */
-async function isKeyItemExist(keyAlias: string, huksOptions: huks.HuksOptions) {
+async function isKeyItemExist(keyAlias: string, huksOptions: huks.HuksOptions): Promise<boolean> {
   console.info('promise: enter isKeyItemExist');
   try {
-    await huks.isKeyItemExist(keyAlias, huksOptions)
-      .then((data) => {
-        console.info(`isKeyItemExist success`);
-      }).catch((error: BusinessError) => {
-        console.error(`isKeyItemExist failed, errCode : ${error.code}, errMsg : ${error.message}`);
-      })
+    await huks.isKeyItemExist(keyAlias, huksOptions);
+    console.info(`isKeyItemExist success`);
+    return true;
   } catch (error) {
-    console.error(`isKeyItemExist input arg invalid`);
+    const e = error as BusinessError;
+    console.error(`isKeyItemExist failed, errCode: ${e.code}, errMsg: ${e.message}`);
+    return false;
   }
 }
 

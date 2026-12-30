@@ -478,19 +478,19 @@ async function agreeFunction(keyAlias: string, huksOptions: huks.HuksOptions, hu
     console.error(`promise: doUpdate input arg invalid, ${JSON.stringify(error)}`);
     throw (error as Error);
   }
-  console.info(`enter promise doInit`);
+  console.info(`enter promise doFinish`);
   try {
     await huks.finishSession(handle, huksOptions)
       .then((data) => {
-        console.info(`promise: doInit success, data = ${JSON.stringify(data)}`);
+        console.info(`promise: doFinish success, data = ${JSON.stringify(data)}`);
         outSharedKey = data.outData as Uint8Array;
       })
       .catch((error: Error) => {
-        console.error(`promise: doInit key failed, ${JSON.stringify(error)}`);
+        console.error(`promise: doFinish key failed, ${JSON.stringify(error)}`);
         throw (error as Error);
       });
   } catch (error) {
-    console.error(`promise: doInit input arg invalid, ${JSON.stringify(error)}`);
+    console.error(`promise: doFinish input arg invalid, ${JSON.stringify(error)}`);
     throw (error as Error);
   }
   return outSharedKey;
@@ -638,7 +638,7 @@ async function ImportWrappedKey() {
  * 确定密钥别名和封装密钥属性参数集
  */
 let keyAlias = 'test_import_key_ecdh_aes192';
-let isKeyExist: Boolean;
+let isKeyExist: boolean = false;
 let keyProperties: huks.HuksParam[] = [{
   tag: huks.HuksTag.HUKS_TAG_ALGORITHM,
   value: huks.HuksKeyAlg.HUKS_ALG_AES,
