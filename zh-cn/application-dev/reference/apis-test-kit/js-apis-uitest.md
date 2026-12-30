@@ -7719,7 +7719,7 @@ async function demo() {
   let driver: UiDriver = UiDriver.create();
   let button: UiComponent | null = await driver.findComponent(BY.type('Button'));
   if (button) {
-    let str_key = await button.getKey();
+    let key = await button.getKey();
   }
 }
 ```
