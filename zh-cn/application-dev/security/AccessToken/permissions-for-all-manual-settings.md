@@ -9,7 +9,7 @@
 
 ## ohos.permission.OPERATE_TEXT_ACROSS_APPLICATION
 
-允许应用操作其他应用中已获得输入框的文本。
+允许应用操作其他应用中已获焦输入框的文本。
 
 **权限级别**：normal
 
