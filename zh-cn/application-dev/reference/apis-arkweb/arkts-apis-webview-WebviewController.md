@@ -5173,9 +5173,6 @@ export default class EntryAbility extends UIAbility {
         formData: "a=x&b=y",
       },
       [{
-        headerKey: "Content-Type",
-        headerValue: "application/x-www-form-urlencoded",
-      }, {
         headerKey: "c",
         headerValue: "z",
       },],
@@ -5223,9 +5220,6 @@ struct WebComponent {
               formData: "a=x&b=y",
             },
             [{
-              headerKey: "Content-Type",
-              headerValue: "application/x-www-form-urlencoded",
-            }, {
               headerKey: "c",
               headerValue: "z",
             },],
