@@ -7462,7 +7462,7 @@ Allows a system application to use the running capability framework.
 
 **Certificate-based authorization**: true
 
-**Supported devices**: phones | tablets | TVs | wearables
+**Supported devices**: phones | tablets | TVs | wearables | cars | PCs/2-in-1 devices
 
 **Since**: 23
 
