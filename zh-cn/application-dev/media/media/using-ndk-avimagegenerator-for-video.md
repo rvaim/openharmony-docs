@@ -19,38 +19,59 @@ status: active
 
 ## 开发步骤及注意事项
 在 CMake 脚本中链接动态库。
-```c
+
+<!-- @[TargetLinkLibraries1](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVImageGenerator/AVImageGeneratorNDK/entry/src/main/cpp/CMakeLists.txt) -->
+
+``` Text
 target_link_libraries(entry PUBLIC libavimage_generator.so libace_napi.z.so)
 ```
 
 使用[OH_PixelmapNative_ConvertPixelmapNativeToNapi()](../../reference/apis-image-kit/capi-pixelmap-native-h.md#oh_pixelmapnative_convertpixelmapnativetonapi)接口将OH_PixelmapNative对象转换为PixelMapnapi对象、[OH_PixelmapNative_Release()](../../reference/apis-image-kit/capi-pixelmap-native-h.md#oh_pixelmapnative_release)接口释放OH_PixelmapNative对象资源，需引入如下头文件。
-```c
+
+<!-- @[IncludeHeaders1](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVImageGenerator/AVImageGeneratorNDK/entry/src/main/cpp/napi_init.cpp) -->
+
+``` C++
 #include <multimedia/image_framework/image/pixelmap_native.h>
 ```
 
 并在 CMake 脚本中链接如下动态库。
-```c
+
+<!-- @[TargetLinkLibraries2](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVImageGenerator/AVImageGeneratorNDK/entry/src/main/cpp/CMakeLists.txt) -->
+
+``` Text
 target_link_libraries(entry PUBLIC libpixelmap.so libpixelmap_ndk.z.so)
 ```
 
 开发者使用系统日志能力时，需引入如下头文件。
-```c
+
+<!-- @[IncludeHeaders3](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVImageGenerator/AVImageGeneratorNDK/entry/src/main/cpp/napi_init.cpp) -->
+
+``` C++
 #include <hilog/log.h>
 ```
 
 并需要在 CMake 脚本中链接如下动态库。
-```c
+
+<!-- @[TargetLinkLibraries3](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVImageGenerator/AVImageGeneratorNDK/entry/src/main/cpp/CMakeLists.txt) -->
+
+``` Text
 target_link_libraries(entry PUBLIC libhilog_ndk.z.so)
 ```
 
 （可选）开发者可以使用[OH_AVMetadataExtractor_FetchMetadata()](../../reference/apis-media-kit/capi-avmetadata-extractor-h.md#oh_avmetadataextractor_fetchmetadata)获取媒体资源时长信息[OH_AVMETADATA_EXTRACTOR_DURATION](../../reference/apis-media-kit/capi-avmetadata-extractor-base-h.md#变量)，进而选择获取视频帧的时间。使用需引入如下头文件。
-```c
+
+<!-- @[IncludeHeaders2](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVImageGenerator/AVImageGeneratorNDK/entry/src/main/cpp/napi_init.cpp) -->
+
+``` C++
 #include "multimedia/player_framework/avmetadata_extractor.h"
 #include "multimedia/player_framework/avmetadata_extractor_base.h"
 ```
 
 并需要在 CMake 脚本中链接如下动态库。
-```c
+
+<!-- @[TargetLinkLibraries4](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVImageGenerator/AVImageGeneratorNDK/entry/src/main/cpp/CMakeLists.txt) -->
+
+``` Text
 target_link_libraries(entry PUBLIC libavmetadata_extractor.so libnative_media_core.so)
 ```
 
