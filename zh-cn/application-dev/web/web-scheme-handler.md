@@ -412,23 +412,23 @@ ArkTS示例：
   <!-- @[did_fail_with_error_info_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebSchemeHandler/entry/src/main/cpp/scheme_handler_error.cpp) -->
   
   ``` C++
-  // 创建一个ArkWeb_ErrorInfo对象。
-  ArkWeb_ErrorInfo *errorInfo = nullptr;
-  OH_ArkWeb_CreateErrorInfo(&errorInfo);
-  // ...
+    // 创建一个ArkWeb_ErrorInfo对象。
+    ArkWeb_ErrorInfo *errorInfo = nullptr;
+    OH_ArkWeb_CreateErrorInfo(&errorInfo);
+    // ...
   
-  // 设置网络错误码，用于结束当前请求并触发onErrorReceive。
-  OH_ArkWebErrorInfo_SetErrorCode(errorInfo, ARKWEB_ERR_FAILED);
-  // 设置业务自定义错误码常量（示例中为1002，表示风控拦截），Web内核不解析该错误码，仅通过onErrorReceive事件透传给应用。
-  OH_ArkWebErrorInfo_SetCustomErrorCode(errorInfo, BUSINESS_ERROR_ACCESS_DENIED);
-  // 设置为true时，无需先调用OH_ArkWebResourceHandler_DidReceiveResponse。
-  OH_ArkWebErrorInfo_SetCompleteIfNoResponse(errorInfo, true);
+    // 设置网络错误码，用于结束当前请求并触发onErrorReceive。
+    OH_ArkWebErrorInfo_SetErrorCode(errorInfo, ARKWEB_ERR_FAILED);
+    // 设置业务自定义错误码常量（示例中为1002，表示风控拦截），Web内核不解析该错误码，仅通过onErrorReceive事件透传给应用。
+    OH_ArkWebErrorInfo_SetCustomErrorCode(errorInfo, BUSINESS_ERROR_ACCESS_DENIED);
+    // 设置为true时，无需先调用OH_ArkWebResourceHandler_DidReceiveResponse。
+    OH_ArkWebErrorInfo_SetCompleteIfNoResponse(errorInfo, true);
   
-  // 结束当前请求并携带错误信息，Web内核触发onErrorReceive事件时将自定义错误码透传给应用。
-  OH_ArkWebResourceHandler_DidFailWithErrorInfo(resourceHandler, errorInfo);
+    // 结束当前请求并携带错误信息，Web内核触发onErrorReceive事件时将自定义错误码透传给应用。
+    OH_ArkWebResourceHandler_DidFailWithErrorInfo(resourceHandler, errorInfo);
   
-  // ArkWeb_ErrorInfo不再使用时需要销毁，避免内存泄漏。
-  OH_ArkWeb_DestroyErrorInfo(errorInfo);
+    // ArkWeb_ErrorInfo不再使用时需要销毁，避免内存泄漏。
+    OH_ArkWeb_DestroyErrorInfo(errorInfo);
   ```
 
 在NDK中，也可以通过[OH_ArkWebResponse_SetErrorInfo](../reference/apis-arkweb/capi-arkweb-scheme-handler-h.md#oh_arkwebresponse_seterrorinfo)将携带自定义错误码的错误信息设置到Response，再通过[OH_ArkWebResourceHandler_DidReceiveResponse](../reference/apis-arkweb/capi-arkweb-scheme-handler-h.md#oh_arkwebresourcehandler_didreceiveresponse)传递给Web内核，最后使用网络错误码结束请求。注意所有权不会转移，需要确保errorInfo在[ArkWeb_OnRequestStop](../reference/apis-arkweb/capi-arkweb-scheme-handler-h.md#arkweb_onrequeststop)触发之前保持有效：
@@ -436,22 +436,22 @@ ArkTS示例：
   <!-- @[response_set_error_info_cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebSchemeHandler/entry/src/main/cpp/scheme_handler_error.cpp) -->
   
   ``` C++
-  // 创建一个ArkWeb_Response对象。
-  ArkWeb_Response *response = nullptr;
-  OH_ArkWeb_CreateResponse(&response);
-  // ...
+    // 创建一个ArkWeb_Response对象。
+    ArkWeb_Response *response = nullptr;
+    OH_ArkWeb_CreateResponse(&response);
+    // ...
   
-  // 将携带网络错误码与自定义错误码的错误信息设置到Response。
-  OH_ArkWebResponse_SetErrorInfo(response, errorInfo);
+    // 将携带网络错误码与自定义错误码的错误信息设置到Response。
+    OH_ArkWebResponse_SetErrorInfo(response, errorInfo);
   
-  // 将Response传递给Web内核。
-  OH_ArkWebResourceHandler_DidReceiveResponse(resourceHandler, response);
+    // 将Response传递给Web内核。
+    OH_ArkWebResourceHandler_DidReceiveResponse(resourceHandler, response);
   
-  // 使用网络错误码结束当前请求。
-  OH_ArkWebResourceHandler_DidFailWithError(resourceHandler, ARKWEB_ERR_FAILED);
+    // 使用网络错误码结束当前请求。
+    OH_ArkWebResourceHandler_DidFailWithError(resourceHandler, ARKWEB_ERR_FAILED);
   
-  // ArkWeb_Response不再使用时需要销毁，避免内存泄漏。
-  OH_ArkWeb_DestroyResponse(response);
+    // ArkWeb_Response不再使用时需要销毁，避免内存泄漏。
+    OH_ArkWeb_DestroyResponse(response);
   ```
 
 ## 完整示例
