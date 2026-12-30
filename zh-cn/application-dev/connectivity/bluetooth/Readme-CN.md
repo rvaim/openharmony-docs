@@ -19,4 +19,4 @@
   - [连接和传输数据](gatt-development-guide.md)
 - 蓝牙常见问题<!--bluetooth-faq-->
   - [可选属性显式设置为undefined报401无效参数](bluetooth-faq-401-invalid-parameter.md)<!--RP1--><!--RP1End-->
-  - [BLE GATT连接遇到链路异常时未立即返回连接超时](bluetooth-faq-ble-connection-retry.md)
+  - [BLE GATT连接在链路异常时未及时返回超时错误](bluetooth-faq-ble-connection-retry.md)

@@ -6,7 +6,7 @@ doctype: faq
 status: active
 ---
 
-# BLE GATT连接遇到链路异常时未立即返回连接超时
+# BLE GATT连接在链路异常时未及时返回超时错误
 
 <!--Kit: Connectivity Kit-->
 <!--Subsystem: Communication-->
