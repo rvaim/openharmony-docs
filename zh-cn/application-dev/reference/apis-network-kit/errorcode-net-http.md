@@ -328,6 +328,8 @@ Operation timeout.
 
 6. 低速超时：同时设置[lowSpeedLimit](js-apis-http.md#httprequestoptions)和[lowSpeedTime](js-apis-http.md#httprequestoptions)后，整段传输的平均速率（上传与下载合并计算）持续低于lowSpeedLimit，且持续时间超过lowSpeedTime，请求被中断。
 
+7. HTTP/1.1场景下的同主机并发排队：HTTP/1.1不支持多路复用，同一主机的并发连接数达到上限（当前实现为6个）后，新增请求需要等待空闲连接。等待时间计入readTimeout，并发请求较多时，后续请求可能在排队期间超时。HTTP/2支持多路复用，多个请求可复用同一连接，不受该连接数上限约束；服务端设置的最大并发流数仍可能限制并发。
+
 **处理步骤**
 
 1. 检查网络连接状态，确认网络稳定。
@@ -341,6 +343,8 @@ Operation timeout.
 5. 可查看日志关键词"HttpClient CURLcode result 28"定位该错误。
 
 6. 检查[lowSpeedLimit](js-apis-http.md#httprequestoptions)和[lowSpeedTime](js-apis-http.md#httprequestoptions)配置是否合理：若可接受较低的传输速率，可调低lowSpeedLimit或增大lowSpeedTime；若不需要低速检测，不设置这两个参数即可。
+
+7. 检查请求使用的HTTP协议版本和同一主机的并发请求数。HTTP/1.1场景下，若同一主机的并发连接数达到上限，在应用侧限制同一主机的并发请求数，或根据业务调整readTimeout；HTTP/2场景下，多路复用不受该连接数上限约束，应检查服务端的最大并发流数、流控或请求优先级配置，并结合日志判断请求是否在等待可用连接或并发流。
 
 ## 2300047 重定向次数达到最大值
 
