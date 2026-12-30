@@ -84,6 +84,8 @@ import { pasteboard } from '@kit.BasicServicesKit';
 
 虚拟文件元数据，继承自[VirtualBaseItem](#virtualbaseitem)，type固定为FILE。开发者创建PasteData以及写入剪贴板时只需声明文件元数据（如文件名、大小），无需写入完整文件内容，文件内容在粘贴端读取时通过[VirtualFileInfo](#virtualfileinfo)的onRead回调按需提供。
 
+**继承/实现关系：** VirtualFileItem extends [VirtualBaseItem](#virtualbaseitem)
+
 **起始版本：** 26.1.0
 
 **原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
@@ -101,14 +103,14 @@ import { pasteboard } from '@kit.BasicServicesKit';
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
 | id | string | 否 | 否 | 文件唯一标识，用于[onStat](#virtualfileonstat)、[onRead](#virtualfileonread)和[onCancel](#virtualfileoncancel)回调中定位待处理的虚拟文件。</br> **模型约束**：此接口仅可在Stage模型下使用。 |
-| name | string | 否 | 否 | 继承自[VirtualBaseItem](#virtualbaseitem)。文件名。 |
 | type | [VirtualItemType](#virtualitemtype) | 是 | 否 | 继承自[VirtualBaseItem](#virtualbaseitem)。虚拟文件类型，固定为FILE。</br> **模型约束**：此接口仅可在Stage模型下使用。 |
-| modifyTime | Date | 否 | 否 | 继承自[VirtualBaseItem](#virtualbaseitem)。最后修改时间。 |
 | size | number | 否 | 是 | 文件大小，单位为字节。未填写时，需要通过[onStat](#virtualfileonstat)在运行时返回文件大小信息。</br> **模型约束**：此接口仅可在Stage模型下使用。 |
 
 ## VirtualDirItem
 
 虚拟文件夹元数据，继承自[VirtualBaseItem](#virtualbaseitem)，type固定为DIR。文件夹仅用于组织虚拟文件树的层级结构，粘贴端按目录层级访问其中的文件时，仍会触发对应文件的[onRead](#virtualfileonread)回调获取数据。
+
+**继承/实现关系：** VirtualFileItem extends [VirtualBaseItem](#virtualbaseitem)
 
 **起始版本：** 26.1.0
 
@@ -126,9 +128,7 @@ import { pasteboard } from '@kit.BasicServicesKit';
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
-| name | string | 否 | 否 | 继承自[VirtualBaseItem](#virtualbaseitem)。文件夹名。 |
 | type | [VirtualItemType](#virtualitemtype) | 是 | 否 | 继承自[VirtualBaseItem](#virtualbaseitem)。虚拟文件类型，固定为DIR。</br> **模型约束**：此接口仅可在Stage模型下使用。 |
-| modifyTime | Date | 否 | 否 | 继承自[VirtualBaseItem](#virtualbaseitem)。最后修改时间。 |
 | subItems | Array&lt;[VirtualFileItem](#virtualfileitem) \| [VirtualDirItem](#virtualdiritem)&gt; | 否 | 是 | 文件夹的子节点，可选参数。</br> **模型约束**：此接口仅可在Stage模型下使用。 |
 
 ## VirtualFileOnStat
