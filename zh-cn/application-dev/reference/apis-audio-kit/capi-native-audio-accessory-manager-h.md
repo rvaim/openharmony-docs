@@ -61,14 +61,14 @@ typedef bool (*OH_AudioAccessory_SetNoiseReductionCallback)(OH_AudioAccessory *a
 
 | 名称 | 描述 |
 | -- | -- |
-| [OH_AudioAccessory](capi-ohaudio-oh-audioaccessory.md) *accessory | 音频配件。 |
+| [OH_AudioAccessory](capi-ohaudio-oh-audioaccessory.md) *accessory | 指向[OH_AudioAccessoryManager_CreateInput()](#oh_audioaccessorymanager_createinput)创建的音频配件实例。 |
 | [OH_AudioNoiseReductionMode](capi-native-audio-common-h.md#oh_audionoisereductionmode) mode | 配件当前的降噪模式。 |
 
 **返回：**
 
 | 类型 | 说明 |
 | -- | -- |
-| bool | 返回降噪模式变更请求的结果。true表示变更成功，false表示变更失败。 |
+| bool | 返回降噪模式变更事件是否处理成功，true表示降噪模式变更事件处理成功，false表示降噪模式变更事件处理失败。 |
 
 ### OH_AudioManager_GetAccessoryManager()
 
