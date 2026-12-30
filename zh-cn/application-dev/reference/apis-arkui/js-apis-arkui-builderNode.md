@@ -764,6 +764,7 @@ dispose(): void
 
 ```ts
 import { FrameNode, NodeController, BuilderNode } from '@kit.ArkUI';
+import { hilog } from '@kit.PerformanceAnalysisKit';
 
 // 自定义组件
 @Component
@@ -779,11 +780,11 @@ struct TestComponent {
   }
 
   aboutToAppear() {
-    console.info('aboutToAppear');
+    hilog.info(0xF811, 'testTag', 'TestComponent aboutToAppear');
   }
 
   aboutToDisappear() {
-    console.info('aboutToDisappear');
+    hilog.info(0xF811, 'testTag', 'TestComponent aboutToDisappear');
   }
 }
 
@@ -1433,6 +1434,7 @@ isDisposed(): boolean
 
 ```ts
 import { FrameNode, NodeController, BuilderNode } from '@kit.ArkUI';
+import { hilog } from '@kit.PerformanceAnalysisKit';
 
 // 自定义组件
 @Component
@@ -1449,11 +1451,11 @@ struct TestComponent {
   }
 
   aboutToAppear() {
-    console.info('aboutToAppear');
+    hilog.info(0xF811, 'testTag', 'TestComponent aboutToAppear');
   }
 
   aboutToDisappear() {
-    console.info('aboutToDisappear');
+    hilog.info(0xF811, 'testTag', 'TestComponent aboutToDisappear');
   }
 }
 
@@ -2255,6 +2257,7 @@ dispose(): void
 
 ```ts
 import { FrameNode, NodeController, ReactiveBuilderNode } from '@kit.ArkUI';
+import { hilog } from '@kit.PerformanceAnalysisKit';
 
 @Component
 struct TestComponent {
@@ -2269,11 +2272,11 @@ struct TestComponent {
   }
 
   aboutToAppear() {
-    console.info('aboutToAppear');
+    hilog.info(0xF811, 'testTag', 'TestComponent aboutToAppear');
   }
 
   aboutToDisappear() {
-    console.info('aboutToDisappear');
+    hilog.info(0xF811, 'testTag', 'TestComponent aboutToDisappear');
   }
 }
 
@@ -3410,6 +3413,7 @@ isDisposed(): boolean
 
 ```ts
 import { FrameNode, NodeController, ReactiveBuilderNode } from '@kit.ArkUI';
+import { hilog } from '@kit.PerformanceAnalysisKit';
 
 @Component
 struct TestComponent {
@@ -3425,11 +3429,11 @@ struct TestComponent {
   }
 
   aboutToAppear() {
-    console.info('aboutToAppear');
+    hilog.info(0xF811, 'testTag', 'TestComponent aboutToAppear');
   }
 
   aboutToDisappear() {
-    console.info('aboutToDisappear');
+    hilog.info(0xF811, 'testTag', 'TestComponent aboutToDisappear');
   }
 }
 
