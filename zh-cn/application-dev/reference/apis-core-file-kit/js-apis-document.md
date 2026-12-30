@@ -1,4 +1,10 @@
 # @ohos.document (文件交互)
+<!--Kit: Core File Kit-->
+<!--Subsystem: FileManagement-->
+<!--Owner: @bao-yangyang; @maokelong95-->
+<!--Designer: @Hun_Dun-->
+<!--Tester: @zsyztt; @yue-ye2; @juxiaopang-->
+<!--Adviser: @jinqiuheng-->
 
 > **说明：**
 >
@@ -51,14 +57,6 @@ choose(callback:AsyncCallback&lt;string&gt;): void
   | -------- | --------------------------- | ---- | ---------------------------- |
   | callback | AsyncCallback&lt;string&gt; | 是   | 异步获取对应文件URI（注：当前返回错误码） |
 
-**示例：**
-
-  ```ts
-  let uri: string = "";
-  document.choose((err: TypeError, uri: string) => {
-    //do something with uri
-  });
-  ```
 ## document.choose<sup>(deprecated)</sup>
 
 choose(types:string[], callback:AsyncCallback&lt;string&gt;): void
@@ -73,16 +71,6 @@ choose(types:string[], callback:AsyncCallback&lt;string&gt;): void
   | -------- | --------------------------- | ---- | ---------------------------- |
   | types    | string[]                      | 是   | 限定选择文件的类型 |
   | callback | AsyncCallback&lt;string&gt; | 是   | 异步获取对应文件URI（注：当前返回错误码） |
-
-**示例：**
-
-  ```ts
-  let types: Array<string> = [];
-  let uri: string = "";
-  document.choose(types, (err: TypeError, uri: string) => {
-    //do something with uri
-  });
-  ```
 
 ## document.show<sup>(deprecated)</sup>
 
@@ -105,14 +93,6 @@ show(uri:string, type:string):Promise&lt;void&gt;
   | --------------------- | ------------ |
   | Promise&lt;void&gt; | Promise回调返回void表示成功打开文件（注：当前返回错误码） |
 
-**示例：**
-
-  ```ts
-  let type: string = "";
-  let uri: string = "";
-  document.show(uri, type);
-  ```
-
 ## document.show<sup>(deprecated)</sup>
 
 show(uri:string, type:string, callback:AsyncCallback&lt;void&gt;): void
@@ -129,13 +109,4 @@ show(uri:string, type:string, callback:AsyncCallback&lt;void&gt;): void
   | type | string | 是   | 待打开文件的类型 |
   | callback | AsyncCallback&lt;void&gt; | 是   | 异步打开uri对应文件（注：当前返回错误码）   |
 
-**示例：**
-
-  ```ts
-  let type: string = "";
-  let uri: string = "";
-  document.show(uri, type, (err: TypeError) => {
-    //do something
-  });
-  ```
 
