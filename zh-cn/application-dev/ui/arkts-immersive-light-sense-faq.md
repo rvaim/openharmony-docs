@@ -142,7 +142,7 @@ struct MaterialScopeAdaptExample {
 
 **可能原因**
 
-如果使用openCustomDialog、openCustomDialogWithController创建自定义弹出框，或设置弹出框的customStyle属性为true时，弹出框的背板由开发者自定义，当前暂不支持对此场景适配沉浸式系统材质。
+如果使用openCustomDialog()、openCustomDialogWithController()创建自定义弹出框，或设置弹出框的customStyle属性为true时，弹出框的背板由开发者自定义，当前暂不支持对此场景适配沉浸式系统材质。
 
 **解决措施**
 
@@ -185,13 +185,13 @@ Button('Click Me')
 
 - 移除与沉浸式系统材质冲突的属性设置（如backgroundColor、backgroundBlurStyle、shadow），让材质效果默认开启。
 - 在ENABLE模式下，沉浸式系统材质样式的优先级高于组件本身设置的背景色、模糊、阴影和边框样式，且更多组件会默认开启沉浸式系统材质。
-- 如需在保留现有属性的同时使用沉浸式系统材质，通过[systemMaterial](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#systemmaterial)属性主动设置。
+- 如需在保留现有属性的同时使用沉浸式系统材质，通过[systemMaterial()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#systemmaterial)属性主动设置。
 
 ### 背景色或背景模糊遮挡材质效果
 
 **问题现象**
 
-为组件调用了[systemMaterial](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#systemmaterial)接口开启沉浸光感后，组件的视觉效果没有发生变化，仍然呈现纯色背景或无任何材质表现。
+为组件调用了[systemMaterial()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#systemmaterial)接口开启沉浸光感后，组件的视觉效果没有发生变化，仍然呈现纯色背景或无任何材质表现。
 
 **可能原因**
 
