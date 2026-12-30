@@ -187,6 +187,20 @@
 
 **起始版本**：17
 
+## ohos.permission.ACCESS_CALENDARDATA_FOR_BROKER
+
+允许系统应用访问日历数据。
+
+**权限级别**：system_core
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone
+
+**起始版本**：17
+
 ## ohos.permission.PROXY_MESSAGE_AUTH
 
 允许系统应用调用“信息”应用授权接口。
