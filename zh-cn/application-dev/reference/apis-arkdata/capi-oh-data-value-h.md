@@ -149,8 +149,6 @@ int OH_Value_PutNull(OH_Data_Value *value)
 
 添加空数据。
 
-非线程安全（notconcurrentsafe），不允许并发使用同一个[OH_Data_Value](capi-rdb-oh-data-value.md)对象，需由调用方自行同步保护。
-
 **起始版本：** 18
 
 
@@ -175,8 +173,6 @@ int OH_Value_PutInt(OH_Data_Value *value, int64_t val)
 **描述**
 
 添加整型数据。
-
-非线程安全（notconcurrentsafe），不允许并发使用同一个[OH_Data_Value](capi-rdb-oh-data-value.md)对象，需由调用方自行同步保护。
 
 **起始版本：** 18
 
@@ -204,8 +200,6 @@ int OH_Value_PutReal(OH_Data_Value *value, double val)
 
 添加REAL类型数据。
 
-非线程安全（notconcurrentsafe），不允许并发使用同一个[OH_Data_Value](capi-rdb-oh-data-value.md)对象，需由调用方自行同步保护。
-
 **起始版本：** 18
 
 
@@ -232,8 +226,6 @@ int OH_Value_PutText(OH_Data_Value *value, const char *val)
 
 添加字符串类型数据。
 
-非线程安全（notconcurrentsafe），不允许并发使用同一个[OH_Data_Value](capi-rdb-oh-data-value.md)对象，需由调用方自行同步保护。
-
 **起始版本：** 18
 
 
@@ -259,8 +251,6 @@ int OH_Value_PutBlob(OH_Data_Value *value, const unsigned char *val, size_t leng
 **描述**
 
 添加BLOB类型数据。
-
-非线程安全（notconcurrentsafe），不允许并发使用同一个[OH_Data_Value](capi-rdb-oh-data-value.md)对象，需由调用方自行同步保护。
 
 **起始版本：** 18
 
@@ -289,8 +279,6 @@ int OH_Value_PutAsset(OH_Data_Value *value, const Data_Asset *val)
 
 添加ASSET类型数据。
 
-非线程安全（notconcurrentsafe），不允许并发使用同一个[OH_Data_Value](capi-rdb-oh-data-value.md)对象，需由调用方自行同步保护。
-
 **起始版本：** 18
 
 
@@ -316,8 +304,6 @@ int OH_Value_PutAssets(OH_Data_Value *value, const Data_Asset * const * val, siz
 **描述**
 
 添加ASSETS类型数据。
-
-非线程安全（notconcurrentsafe），不允许并发使用同一个[OH_Data_Value](capi-rdb-oh-data-value.md)对象，需由调用方自行同步保护。
 
 **起始版本：** 18
 
@@ -346,8 +332,6 @@ int OH_Value_PutFloatVector(OH_Data_Value *value, const float *val, size_t lengt
 
 添加float数组类型数据。
 
-非线程安全（notconcurrentsafe），不允许并发使用同一个[OH_Data_Value](capi-rdb-oh-data-value.md)对象，需由调用方自行同步保护。
-
 **起始版本：** 18
 
 
@@ -374,8 +358,6 @@ int OH_Value_PutUnlimitedInt(OH_Data_Value *value, int sign, const uint64_t *tru
 **描述**
 
 添加任意长度的整型数据。
-
-非线程安全（notconcurrentsafe），不允许并发使用同一个[OH_Data_Value](capi-rdb-oh-data-value.md)对象，需由调用方自行同步保护。
 
 **起始版本：** 18
 
@@ -405,8 +387,6 @@ int OH_Value_GetType(OH_Data_Value *value, OH_ColumnType *type)
 
 获取数据类型。
 
-非线程安全（notconcurrentsafe），不允许并发使用同一个[OH_Data_Value](capi-rdb-oh-data-value.md)对象，需由调用方自行同步保护。
-
 **起始版本：** 18
 
 
@@ -432,8 +412,6 @@ int OH_Value_IsNull(OH_Data_Value *value, bool *val)
 **描述**
 
 检查数据是否为空。
-
-非线程安全（notconcurrentsafe），不允许并发使用同一个[OH_Data_Value](capi-rdb-oh-data-value.md)对象，需由调用方自行同步保护。
 
 **起始版本：** 18
 
@@ -461,8 +439,6 @@ int OH_Value_GetInt(OH_Data_Value *value, int64_t *val)
 
 获取整型数据。
 
-非线程安全（notconcurrentsafe），不允许并发使用同一个[OH_Data_Value](capi-rdb-oh-data-value.md)对象，需由调用方自行同步保护。
-
 **起始版本：** 18
 
 
@@ -488,8 +464,6 @@ int OH_Value_GetReal(OH_Data_Value *value, double *val)
 **描述**
 
 获取REAL类型数据。
-
-非线程安全（notconcurrentsafe），不允许并发使用同一个[OH_Data_Value](capi-rdb-oh-data-value.md)对象，需由调用方自行同步保护。
 
 **起始版本：** 18
 
@@ -517,8 +491,6 @@ int OH_Value_GetText(OH_Data_Value *value, const char **val)
 
 获取字符串类型数据。
 
-非线程安全（notconcurrentsafe），不允许并发使用同一个[OH_Data_Value](capi-rdb-oh-data-value.md)对象，需由调用方自行同步保护。
-
 **起始版本：** 18
 
 
@@ -544,8 +516,6 @@ int OH_Value_GetBlob(OH_Data_Value *value, const uint8_t **val, size_t *length)
 **描述**
 
 获取BLOB类型数据。
-
-非线程安全（notconcurrentsafe），不允许并发使用同一个[OH_Data_Value](capi-rdb-oh-data-value.md)对象，需由调用方自行同步保护。
 
 **起始版本：** 18
 
@@ -574,8 +544,6 @@ int OH_Value_GetAsset(OH_Data_Value *value, Data_Asset *val)
 
 获取ASSET类型数据。
 
-非线程安全（notconcurrentsafe），不允许并发使用同一个[OH_Data_Value](capi-rdb-oh-data-value.md)对象，需由调用方自行同步保护。
-
 **起始版本：** 18
 
 
@@ -602,8 +570,6 @@ int OH_Value_GetAssetsCount(OH_Data_Value *value, size_t *length)
 
 获取ASSETS类型数据的大小。
 
-非线程安全（notconcurrentsafe），不允许并发使用同一个[OH_Data_Value](capi-rdb-oh-data-value.md)对象，需由调用方自行同步保护。
-
 **起始版本：** 18
 
 
@@ -629,8 +595,6 @@ int OH_Value_GetAssets(OH_Data_Value *value, Data_Asset **val, size_t inLen, siz
 **描述**
 
 获取ASSETS类型数据。
-
-非线程安全（notconcurrentsafe），不允许并发使用同一个[OH_Data_Value](capi-rdb-oh-data-value.md)对象，需由调用方自行同步保护。
 
 **起始版本：** 18
 
@@ -664,8 +628,6 @@ int OH_Value_GetFloatVectorCount(OH_Data_Value *value, size_t *length)
 
 获取float数组类型数据的大小。
 
-非线程安全（notconcurrentsafe），不允许并发使用同一个[OH_Data_Value](capi-rdb-oh-data-value.md)对象，需由调用方自行同步保护。
-
 **起始版本：** 18
 
 
@@ -691,8 +653,6 @@ int OH_Value_GetFloatVector(OH_Data_Value *value, float *val, size_t inLen, size
 **描述**
 
 获取float数组类型数据。
-
-非线程安全（notconcurrentsafe），不允许并发使用同一个[OH_Data_Value](capi-rdb-oh-data-value.md)对象，需由调用方自行同步保护。
 
 **起始版本：** 18
 
@@ -726,8 +686,6 @@ int OH_Value_GetUnlimitedIntBand(OH_Data_Value *value, size_t *length)
 
 获取任意长度的整型数据的大小。
 
-非线程安全（notconcurrentsafe），不允许并发使用同一个[OH_Data_Value](capi-rdb-oh-data-value.md)对象，需由调用方自行同步保护。
-
 **起始版本：** 18
 
 
@@ -753,8 +711,6 @@ int OH_Value_GetUnlimitedInt(OH_Data_Value *value, int *sign, uint64_t *trueForm
 **描述**
 
 获取任意长度的整型数据。
-
-非线程安全（notconcurrentsafe），不允许并发使用同一个[OH_Data_Value](capi-rdb-oh-data-value.md)对象，需由调用方自行同步保护。
 
 **起始版本：** 18
 
