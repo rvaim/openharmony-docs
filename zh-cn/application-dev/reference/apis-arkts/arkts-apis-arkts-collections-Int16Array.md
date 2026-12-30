@@ -196,11 +196,11 @@ constructor(buffer: ArrayBuffer, byteOffset?: number, length?: number)
 **示例：**
 
 ```ts
-let int16Array: collections.Int16Array = collections.Int16Array.from([1, 2, 3, 4, 5, 6]);
-console.info("byteLength: " + int16Array.buffer.byteLength); // byteLength: 12
-// 从int16Array对应buffer第3个字节开始，长度为5
-let int16Array1: collections.Int16Array = new collections.Int16Array(int16Array.buffer, 2, 5);
-console.info("[" + int16Array1 + "]"); // [2, 3, 4, 5, 6]
+let srcArray: collections.Int16Array = collections.Int16Array.from([1, 2, 3, 4, 5, 6]);
+console.info("byteLength: " + srcArray.buffer.byteLength); // byteLength: 12
+// 从srcArray对应buffer第3个字节开始，长度为5
+let int16Array: collections.Int16Array = new collections.Int16Array(srcArray.buffer, 2, 5);
+console.info("[" + int16Array + "]"); // [2, 3, 4, 5, 6]
 ```
 
 ## from
@@ -401,8 +401,8 @@ toLocaleString(): string
 
 ```ts
 // 当前应用所在系统为美国地区
-let array = new collections.Int16Array([1000, 2000, 3000]);
-let stringArray = array.toLocaleString();
+let array: collections.Int16Array = new collections.Int16Array([1000, 2000, 3000]);
+let stringArray: string = array.toLocaleString();
 console.info(stringArray); // 预期输出：1,000,2,000,3,000
 ```
 
