@@ -66,7 +66,7 @@ HiTraceMeter打点接口分为三类：同步时间片跟踪、异步时间片�
 | taskId | number | 是 | 用来表示关联的ID，如果有多个name相同的任务并行执行，则开发者每次调用startAsyncTrace()时，传入的taskId需不同。 |
 | count | number | 是 | 整数变量的值。 |
 | customCategory | string | 是 | 自定义聚类名称，用于聚合同一类异步跟踪打点。<br>若不需要聚类，可传入一个空字符串。 |
-| customArgs | string | 否 | 自定义键值对，若有多组键值对，使用逗号进行分隔，例"key1=value1,key2=value2"。<br>若不需要该参数，可不传入该参数或传入一个空字符串。 |
+| customArgs | string | 否 | 自定义键值对，若有多组键值对，使用逗号进行分隔，例如"key1=value1,key2=value2"。<br>若不需要该参数，可不传入该参数或传入一个空字符串。 |
 | callback | (boolean) => void | 是 | 注册的回调函数。 |
 | index | number | 是 | registerTraceListener()返回的回调索引。 |
 

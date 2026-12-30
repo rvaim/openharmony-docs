@@ -4,7 +4,7 @@
 <!--Owner: @gcw_7KSyM10J; @devil_red-->
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 本模块提供创建音量面板AVVolumePanel的功能，提供展示和调节系统音量的统一面板。
 

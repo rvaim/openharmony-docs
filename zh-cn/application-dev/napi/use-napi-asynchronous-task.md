@@ -9,8 +9,8 @@ status: active
 # 使用Node-API接口进行异步任务开发
 <!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @shilei123; @liudachuan3-->
-<!--Designer: @shilei123-->
+<!--Owner: @liuhcunlin; @liudachuan3-->
+<!--Designer: @liuhcunlin-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
 
@@ -376,7 +376,7 @@ napi_queue_async_work接口使用uv_queue_work能力，并管理回调中napi_va
 
    @Concurrent
    function nativeCall(num1 : number, num2 : number): void {
-     console.info('Taskpool thread received data:', + num1 + '、' + num2);
+     console.info('Taskpool thread received data: ' + num1 + '、' + num2);
      nativeModule.asyncWork(num1, num2, (result: number) => {
        hilog.info(0x0000, 'XXX', 'result is: %{public}d', result);
      });

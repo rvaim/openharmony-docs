@@ -100,7 +100,7 @@ Sets barriers in the **RelativeContainer**. Child components can use a barrier a
 
 ## GuideLineStyle<sup>12+</sup>
 
-Defines the style of a guideline, which used to define the ID, direction, and position of a guideline, helping child components to be positioned and aligned in the **RelativeContainer**.
+Defines the style of a guideline, which is used to define the ID, direction, and position of a guideline, helping child components to be positioned and aligned in the **RelativeContainer**.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 

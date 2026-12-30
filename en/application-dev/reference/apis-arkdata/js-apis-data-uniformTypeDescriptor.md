@@ -89,7 +89,7 @@ The following table lists the common uniform data types.
 | GIF<sup>12+</sup>                         | 'general.gif'                    | GIF.<br>This type belongs to **IMAGE**.      |
 | TGA_IMAGE<sup>12+</sup>                         | 'com.truevision.tga-image'                    | Truevision Graphics Adapter image file format, belonging to IMAGE.       |
 | SGI_IMAGE<sup>12+</sup>                         | 'com.sgi.sgi-image'                    | Silicon Graphics image (SGI) format.<br>This type belongs to **IMAGE**.      |
-| OPENEXR_IMAGE<sup>12+</sup>                         | 'com.ilm.openexr-image'                    | OpenXR image format.<br>This type belongs to **IMAGE**.      |
+| OPENEXR_IMAGE<sup>12+</sup>                         | 'com.ilm.openexr-image'                    | OpenEXR image format.<br>This type belongs to **IMAGE**.      |
 | FLASHPIX_IMAGE<sup>12+</sup>                         | 'com.kodak.flashpix.image'                    | FlashPix image format.<br>This type belongs to **IMAGE**.      |
 | WORD_DOC<sup>11+</sup>                         | 'com.microsoft.word.doc'                   | Microsoft Word.<br>This type belongs to **COMPOSITE_OBJECT**.               |
 | EXCEL<sup>11+</sup>                        | 'com.microsoft.excel.xls'                  | Microsoft Excel.<br>This type belongs to **COMPOSITE_OBJECT**.              |

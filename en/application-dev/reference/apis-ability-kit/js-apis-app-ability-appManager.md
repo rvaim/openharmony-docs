@@ -21,7 +21,7 @@ import { appManager } from '@kit.AbilityKit';
 
 ## ProcessState<sup>10+</sup>
 
-Enumerates the processes states.
+Enumerates the process states.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -372,7 +372,7 @@ Registers an observer to listen for lifecycle changes of all applications.
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | type | string | Yes| Type of the API to call. It is fixed at **'applicationState'**.|
-| observer | [ApplicationStateObserver](js-apis-inner-application-applicationStateObserver.md) | Yes| Application state observer, which is used to listen for applications lifecycle changes.|
+| observer | [ApplicationStateObserver](js-apis-inner-application-applicationStateObserver.md) | Yes| Application state observer, which is used to listen for application lifecycle changes.|
 
 **Return value**
 

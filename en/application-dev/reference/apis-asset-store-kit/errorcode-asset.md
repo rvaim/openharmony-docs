@@ -106,7 +106,7 @@ The device screen lock status does not match the access control requirement of t
 **Possible Cause**
 
 1. The lock screen password required for accessing the asset is not set.
-2. The device has not been unlocked for the asset that is accessible only after the device is unlocked for the first.
+2. The device has not completed its first unlock, and critical assets that are accessible only after the first unlock are accessed.
 3. The device is not unlocked for the asset that is accessible only after the device is unlocked.
 
 **Solution**

@@ -7,7 +7,7 @@
 <!--Adviser: @zhang_yixin13-->
 <!-- md-trans-meta sourceCommit=a64e73c35f7fb6dab50a7c26545aed09dc775fc0 translatedAt=2026-11-03T03:53:51.522Z pushedAt=2026-11-03T09:10:25.895Z nl=1 -->
 
-This module provides event subscription management functions. With the APIs provided by this module, you can register or unregister an observer that listens cell information events (for the SIM card in the specified slot).
+This module provides event subscription management functions. With the APIs provided by this module, you can register or unregister an observer that listens for cell information events (for the SIM card in the specified slot).
 
 > **NOTE**
 >

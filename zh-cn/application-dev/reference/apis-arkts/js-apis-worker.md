@@ -618,10 +618,10 @@ class TestObj {
 }
 let registerObj = new TestObj();
 workerInstance.registerGlobalCallObject("myObj", registerObj);
-// 取消对象注册
+// 注销指定键的对象注册
 workerInstance.unregisterGlobalCallObject("myObj");
-// 取消ThreadWorker实例上的所有对象注册
-workerInstance.postMessage("start worker");
+// 不传instanceName，取消ThreadWorker实例上的所有对象注册
+workerInstance.unregisterGlobalCallObject();
 ```
 
 ### terminate<sup>9+</sup>
@@ -1975,7 +1975,7 @@ Worker线程通过转移对象所有权的方式向宿主线程发送消息。
 
 ```ts
 // Index.ets
-import { worker } from '@kit.ArkTS';
+import { worker, MessageEvents } from '@kit.ArkTS';
 
 const workerInstance = new worker.Worker("entry/ets/workers/worker.ets");
 workerInstance.postMessage("hello world");

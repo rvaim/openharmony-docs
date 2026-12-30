@@ -751,7 +751,7 @@ on(type: 'scanDeviceSync', callback: Callback&lt;ScannerSyncDevice&gt;): void
 
 注册扫描仪设备同步事件回调，当扫描仪设备状态发生变化（如扫描仪设备ID变更或掉线）时会触发此事件，通知应用同步维护扫描仪列表。使用callback异步回调。适用于应用需要持续跟踪扫描仪设备状态变化的场景，如扫描仪重新连接时更新本地设备信息。
 
-**需要权限：** ohos.permission.MANAGE_PRINT_JOB
+**需要权限：** ohos.permission.MANAGE_PRINT_JOB（仅系统应用可申请）
 
 **系统能力：** SystemCapability.Print.PrintFramework
 
@@ -784,7 +784,7 @@ off(type: 'scanDeviceSync', callback?: Callback&lt;ScannerSyncDevice&gt;): void
 
 取消注册扫描仪设备同步事件回调。
 
-**需要权限：** ohos.permission.MANAGE_PRINT_JOB
+**需要权限：** ohos.permission.MANAGE_PRINT_JOB（仅系统应用可申请）
 
 **系统能力：** SystemCapability.Print.PrintFramework
 

@@ -260,4 +260,4 @@ struct PanGestureWithFingerCount {
 }
 ```
 
-<!--Del--> <!--DelEnd-->
+![parallelGesture2](figures/zh-cn_image_0000001210195017.gif)

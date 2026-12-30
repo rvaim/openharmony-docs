@@ -7,7 +7,7 @@
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
 
-VpnExtensionAbility模块提供三方VPN相关能力，提供三方VPN创建、销毁等生命周期回调。
+VpnExtensionAbility模块用于承载三方VPN业务逻辑，应用通过继承VpnExtensionAbility获得onCreate、onDestroy等生命周期回调，在三方VPN启动初始化和销毁时执行相应处理。
 
 >  **说明：**
 >

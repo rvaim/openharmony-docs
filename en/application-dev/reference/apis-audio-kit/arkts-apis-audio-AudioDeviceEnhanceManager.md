@@ -4,7 +4,7 @@
 <!--Owner: @songshenke-->
 <!--Designer: @zhanganxiang1-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=236c164149d9f190aad5a44fdff706eb288520a6 translatedAt=2026-11-30T12:34:13.895Z pushedAt=2026-12-02T10:47:58.483Z nl=1 -->
 
 The audio device enhancement management feature is used for application-level audio device selection and stream-level audio device selection.

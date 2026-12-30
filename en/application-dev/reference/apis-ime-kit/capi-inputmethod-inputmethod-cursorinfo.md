@@ -12,7 +12,7 @@ typedef struct InputMethod_CursorInfo InputMethod_CursorInfo
 
 ## Overview
 
-Represents the cursor information, Coordinates, width, and height of the cursor.
+Represents the cursor information, coordinates, width, and height of the cursor.
 
 **Since**: 12
 

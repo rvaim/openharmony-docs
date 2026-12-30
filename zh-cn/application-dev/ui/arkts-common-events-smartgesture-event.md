@@ -8,7 +8,7 @@
 
 从API版本26.0.0开始支持智慧手势。智慧手势指用户通过设备上的“敲一敲”，“划一划”和“翻腕”的隔空手势，实现对界面组件的选中、点击、滚动、翻页和返回等交互动作的能力。系统会根据用户的操作意图自动推断目标组件和执行动作，开发者也可接收当前手势的默认动作处理并进行自定义干预。
 
-智慧手势交互依赖组件的[id](../reference/apis-arkui/arkui-ts/ts-universal-attributes-component-id.md#id)标识和[smartGestureShortcut()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-smart-gesture-shortcut.md#smartgestureshortcut)属性配置，系统据此识别可响应手势的组件。开发者通过[SmartGestureController](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md)获取控制器实例，启用手势、注册监听回调，并根据系统推断的操作意图动态决策最终执行的动作。
+智慧手势交互依赖组件的[id()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-component-id.md#id)标识和[smartGestureShortcut()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-smart-gesture-shortcut.md#smartgestureshortcut)属性配置，系统据此识别可响应手势的组件。开发者通过[SmartGestureController](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md)获取控制器实例，启用手势、注册监听回调，并根据系统推断的操作意图动态决策最终执行的动作。
 
 > **说明：**
 >
@@ -42,7 +42,7 @@
 
 1. 启用手势：页面出现时调用[enableSmartTapAndSlideGestures()](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md#enablesmarttapandslidegestures)启用敲一敲和划一划手势。
 
-2. 标记组件：为需要响应智慧手势的组件设置[id](../reference/apis-arkui/arkui-ts/ts-universal-attributes-component-id.md#id)和[smartGestureShortcut()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-smart-gesture-shortcut.md#smartgestureshortcut)属性，声明其响应优先级和可选中能力。
+2. 标记组件：为需要响应智慧手势的组件设置[id()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-component-id.md#id)和[smartGestureShortcut()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-smart-gesture-shortcut.md#smartgestureshortcut)属性，声明其响应优先级和可选中能力。
 
 3. 注册监听：调用[registerMonitor()](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md#registermonitor)注册监听回调，在系统处理手势前接收操作意图并进行自定义决策。如需取消单个已注册的回调，可调用[unregisterMonitor()](../reference/apis-arkui/arkts-apis-uicontext-smartgesturecontroller.md#unregistermonitor)注销指定回调。
 

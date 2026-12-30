@@ -23,7 +23,7 @@ The index is out of range.
 
 **Description**
 
-This error code is reported when the index passed in to the called API, such as **getRecord**, is out of range. The index should be with the range from 0 to value of **recordCount** minus 1.
+This error code is reported when the index passed in to the called API, such as **getRecord**, is out of range. The index should be within the range from 0 to value of **recordCount** minus 1.
 
 **Possible Causes**
 

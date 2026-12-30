@@ -4,7 +4,7 @@
 <!--Owner: @boxwall-->
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=9b6150dc0ef194061b21da235b3df6f638d42f68 translatedAt=2026-11-30T12:35:33.016Z pushedAt=2026-12-02T11:13:01.128Z nl=1 -->
 
 This interface provides APIs for audio rendering.
@@ -2548,7 +2548,7 @@ setRenderRate(rate: AudioRendererRate, callback: AsyncCallback\<void>): void
 Sets the render rate. This API uses an asynchronous callback to return the result.
 
 > **NOTE**
-> This API is supported since API version 8 and deprecated since API version 11. You are advised to use [uninitialize][setSpeed](#setspeed11) instead.
+> This API is supported since API version 8 and deprecated since API version 11. You are advised to use [setSpeed](#setspeed11) instead.
 
 **System capability**: SystemCapability.Multimedia.Audio.Renderer
 
@@ -2580,7 +2580,7 @@ setRenderRate(rate: AudioRendererRate): Promise\<void>
 Sets the render rate. This API uses a promise to return the result.
 
 > **NOTE**
-> This API is supported since API version 8 and deprecated since API version 11. You are advised to use [uninitialize][setSpeed](#setspeed11) instead.
+> This API is supported since API version 8 and deprecated since API version 11. You are advised to use [setSpeed](#setspeed11) instead.
 
 **System capability**: SystemCapability.Multimedia.Audio.Renderer
 

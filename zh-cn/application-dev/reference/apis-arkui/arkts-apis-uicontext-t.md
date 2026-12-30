@@ -103,8 +103,8 @@ type NodeIdentity = string \| number
 
 | 类型              | 说明                                |
 | ----------------- | --------------------------------- |
-| string      | 指定组件ID，该ID通过通用属性[id](./arkui-ts/ts-universal-attributes-component-id.md#id)设置。   |
-| number | 系统分配的节点唯一标识UniqueID，可通过[getUniqueId](js-apis-arkui-frameNode.md#getuniqueid12)获取。  |
+| string      | 指定组件ID，该ID通过通用属性[id()](./arkui-ts/ts-universal-attributes-component-id.md#id)设置。   |
+| number | 系统分配的节点唯一标识UniqueID，可通过[getUniqueId()](js-apis-arkui-frameNode.md#getuniqueid12)获取。  |
 
 ## NodeRenderStateChangeCallback<sup>20+</sup>
 
@@ -197,7 +197,7 @@ type OnOverlayBackPressCallback = () => boolean
 
 type NodeSensitiveInputCallback = (info: NodeSensitiveInputInfo, node?: FrameNode) => void
 
-定义监听指定节点输入事件的回调类型，用于[onNodeSensitiveInput](arkts-apis-uicontext-uiobserver.md#onnodesensitiveinput)和[offNodeSensitiveInput](arkts-apis-uicontext-uiobserver.md#offnodesensitiveinput)接口。
+定义监听指定节点输入事件的回调类型，用于[onNodeSensitiveInput()](arkts-apis-uicontext-uiobserver.md#onnodesensitiveinput)和[offNodeSensitiveInput()](arkts-apis-uicontext-uiobserver.md#offnodesensitiveinput)接口。
 
 **起始版本：** 26.1.0
 

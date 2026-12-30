@@ -1221,7 +1221,7 @@ Deletes the APN. This API is suitable for enterprise mobile network configuratio
 | Name| Type                                                   | Mandatory| Description          |
 | ------ | ------------------------------------------------------- | ---- | -------------- |
 | admin  | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes  | EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the EnterpriseAdminExtensionAbility and the bundle name of the application.|
-| apnId  | string | Yes  | APN ID to be deleted. After the setting, the system will remove the APN configuration, and the corresponding access point will no longer be available. You can obatin the device APN information via [networkManager.queryApn](#networkmanagerqueryapn20).|
+| apnId  | string | Yes  | APN ID to be deleted. After the setting, the system will remove the APN configuration, and the corresponding access point will no longer be available. You can obtain the device APN information via [networkManager.queryApn](#networkmanagerqueryapn20).|
 
 **Error codes**
 
@@ -1275,7 +1275,7 @@ Updates the APN. This API is suitable for enterprise mobile network configuratio
 | ------ | ------------------------------------------------------- | ---- | -------------- |
 | admin  | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes  | EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the EnterpriseAdminExtensionAbility and the bundle name of the application.|
 | apnInfo  | Record\<string, string> | Yes  | APN information to be updated. After the setting, the system uses the updated parameters to modify the corresponding APN configuration, affecting the network connection mode and data transmission path.<br>- **apnName**: APN identifier, which is optional.<br>- **mcc**: 3-digit mobile country code (MCC), which is optional.<br>- **mnc**: 2-digit or 3-digit mobile network code (MNC), which is optional.<br>- **APN**: access point name, which is optional.<br>- **type**: APN service type, which is optional.<br>- **user**: user name for APN authentication, which is optional.<br>- **password**: password for APN authentication, which is optional.<br>- **proxy**: address of the proxy server for a common data connection, which is optional.<br>- **mmsproxy**: dedicated proxy address of the MMS service, which is optional.<br>- **authType**: authentication protocol type of the APN, which is optional.|
-| apnId  | string | Yes  | APN ID to be updated. You can obatin the device APN information via [networkManager.queryApn](#networkmanagerqueryapn20).|
+| apnId  | string | Yes  | APN ID to be updated. You can obtain the device APN information via [networkManager.queryApn](#networkmanagerqueryapn20).|
 
 **Error codes**
 
@@ -1335,7 +1335,7 @@ Sets the preferred APN.
 | Name| Type                                                   | Mandatory| Description          |
 | ------ | ------------------------------------------------------- | ---- | -------------- |
 | admin  | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes  | EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the EnterpriseAdminExtensionAbility and the bundle name of the application.|
-| apnId  | string | Yes  | Preferred APN ID to be set. You can obatin the device APN information via [networkManager.queryApn](#networkmanagerqueryapn20).|
+| apnId  | string | Yes  | Preferred APN ID to be set. You can obtain the device APN information via [networkManager.queryApn](#networkmanagerqueryapn20).|
 
 **Error codes**
 

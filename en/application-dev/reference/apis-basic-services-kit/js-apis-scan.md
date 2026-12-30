@@ -136,7 +136,7 @@ Defines the scanner parameters.
 | optionUnit | [PhysicalUnit](#physicalunit) | No| No| Physical unit of the option.|
 | optionConstraintType | [ConstraintType](#constrainttype) | No| No| Constraint type of the option, which determines the valid constraint field. If this parameter is set to **SCAN_CONSTRAINT_NONE**, there is no constraint.|
 | optionConstraintString | string[] | No| Yes| String constraint of the option. This parameter is valid only when **optionConstraintType** is set to **SCAN_CONSTRAINT_STRING_LIST**. The default value is an empty array.|
-| optionConstraintInt | number[] | No| Yes| String constraint of the option. This parameter is valid only when **optionConstraintType** is set to **SCAN_CONSTRAINT_WORD_LIST**. The default value is an empty array.|
+| optionConstraintInt | number[] | No| Yes| Integer constraint of the option. This parameter is valid only when **optionConstraintType** is set to **SCAN_CONSTRAINT_WORD_LIST**. The default value is an empty array.|
 | optionConstraintRange | [Range](#range) | No| Yes| Option range constraint. This parameter is valid only when **optionConstraintType** is set to **SCAN_CONSTRAINT_RANGE**.|
 
 ## ScannerOptionValue
@@ -615,7 +615,7 @@ Cancels scanning. This API uses a promise to return the result. This method can 
 
 | **Type**| **Description**|
 | -------- | -------- |
-| Promise&lt;void&gt; | Promise used to return the result. If the scanning is canceled successfully, **resolve** will be called. If the scanning fails to start, **reject** will be called.|
+| Promise&lt;void&gt; | Promise used to return the result. If the scanning is canceled successfully, **resolve** will be called. If the scanning fails to be canceled, **reject** will be called.|
 
 **Error codes**
 

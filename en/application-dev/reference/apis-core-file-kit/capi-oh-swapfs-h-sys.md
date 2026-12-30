@@ -300,7 +300,7 @@ OH_Swapfs_ErrCode OH_Swapfs_RemoveData(OH_SwapfsManager *manager, uint64_t keyId
 
 **Description**
 
-Logically deletes the specified swapfs key. After triggering, the key is immediately marked with the OH_SWAPFS_KEY_STATUS_REMOVING status.<br> If an [OH_Swapfs_SwapIn](capi-oh-swapfs-h-sys.md#oh_swapfs_swapin) operation already exists when triggered, the swapin can still be completed, and deletion starts after completion.<br> After deletion starts, new [OH_Swapfs_SwapIn](capi-oh-swapfs-h-sys.md#oh_swapfs_swapin) or [OH_Swapfs_QueryData](capi-oh-swapfs-h-sys.md#oh_swapfs_querydata) operations on this key will return [SWAPFS_E_KEY_STATE_INVALID](capi-swapfs-errcode-h-sys.md#oh_swapfs_errcode).
+Logically deletes the specified swapfs key. After triggering, the key is immediately marked with the OH_SWAPFS_KEY_STATUS_REMOVING status.<br> If an [OH_Swapfs_SwapIn](capi-oh-swapfs-h-sys.md#oh_swapfs_swapin) operation already exists when triggered, the swap-in can still be completed, and deletion starts after completion.<br> After deletion starts, new [OH_Swapfs_SwapIn](capi-oh-swapfs-h-sys.md#oh_swapfs_swapin) or [OH_Swapfs_QueryData](capi-oh-swapfs-h-sys.md#oh_swapfs_querydata) operations on this key will return [SWAPFS_E_KEY_STATE_INVALID](capi-swapfs-errcode-h-sys.md#oh_swapfs_errcode).
 
 **System capability**: SystemCapability.FileManagement.File.Swapfs
 

@@ -367,11 +367,15 @@ This device is not an enterprise device.
 
 **可能原因**
 
+<!--RP6-->
 该设备非企业设备。
+<!--RP6End-->
 
 **处理步骤**
 
+<!--RP7-->
 检查该设备是否设置为企业设备。
+<!--RP7End-->
 
 ## 9200019 策略列表超限
 
@@ -1345,6 +1349,26 @@ The number of signed-in accounts reaches the upper limit.
 
 尝试注销多余的系统账号，并及时移除不再需要保留的系统账号。
 
+## 9201047 卡片数量达到上限或桌面空间不足
+
+**错误信息**
+
+Form count limit reached or insufficient home screen space to add forms.
+
+**错误描述**
+
+添加卡片到桌面时，卡片数量达到上限或桌面没有可用空位，会产生此错误码。
+
+**可能原因**
+
+1. 单个用户的桌面卡片数量已达到上限，或设备上所有用户的卡片数量总和已达到上限。
+2. 桌面没有可放置卡片的空位，且无法创建新页面。
+
+**处理步骤**
+
+1. 卡片数量达到上限时，移除当前用户桌面或设备上其他用户不需要的卡片，释放卡片数量后重试。
+2. 桌面没有可放置卡片的空位时，整理桌面，腾出空位后重试。
+
 ## 9201048 设备操作失败
 
 **错误信息**
@@ -1362,6 +1386,60 @@ Failed to operate the device.
 **处理步骤**
 
 擦除失败，请重试。
+
+## 9201049 卡片不存在
+
+**错误信息**
+
+The form does not exist.
+
+**错误描述**
+
+添加卡片到桌面时，传入的卡片信息对应的卡片不存在，会产生此错误码。
+
+**可能原因**
+
+传入的卡片信息有误，无法匹配到对应的卡片。
+
+**处理步骤**
+
+检查传入的卡片信息是否与目标卡片信息一致。
+
+## 9201050 卡片类型不支持
+
+**错误信息**
+
+The form type is not supported.
+
+**错误描述**
+
+添加卡片到桌面时，传入的卡片尺寸不受支持，会产生此错误码。
+
+**可能原因**
+
+传入的卡片尺寸为1\*1尺寸，当前不支持添加1\*1尺寸卡片到桌面。
+
+**处理步骤**
+
+检查传入的卡片尺寸，改为支持的卡片尺寸（非1\*1尺寸）后重试。
+
+## 9201051 添加卡片到桌面失败
+
+**错误信息**
+
+Failed to add the form to the desktop.
+
+**错误描述**
+
+添加卡片到桌面失败时，会产生此错误码。
+
+**可能原因**
+
+系统内部处理异常，导致卡片无法添加到桌面。
+
+**处理步骤**
+
+请稍后重试，若仍失败请重启设备后重试。
 
 ## 9201052 会话超期
 
@@ -2050,3 +2128,23 @@ screenId对应的屏幕不存在或已断开连接。
 
 1. 通过[getAllDisplays()](../apis-arkui/js-apis-display.md#displaygetalldisplays9)获取当前有效的屏幕ID。
 2. 使用有效的扩展屏ID重试。
+
+## 9201090 指定的USB设备不存在
+
+**错误信息**
+
+The specified USB device does not exist.
+
+**错误描述**
+
+设置USB设备状态时，传入的busNum和devAddress所标识的USB设备当前不存在，会产生此错误码。
+
+**可能原因**
+
+1. 传入的busNum或devAddress有误。
+2. 目标USB设备已拔出或未连接。
+
+**处理步骤**
+
+1. 通过[usbManager.getUsbDeviceInfos](./js-apis-enterprise-usbManager.md#usbmanagergetusbdeviceinfos)查询当前已连接的USB设备，或在[EnterpriseAdminExtensionAbility.onUsbDeviceAdded](./js-apis-EnterpriseAdminExtensionAbility.md#onusbdeviceadded)回调中获取新插入设备的信息，确认busNum和devAddress。
+2. 确认目标USB设备已连接后，使用正确的busNum和devAddress重试。

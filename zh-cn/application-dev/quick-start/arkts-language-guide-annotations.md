@@ -215,10 +215,10 @@ class C {
 
 ``` TypeScript
 // NameAnno.d.ets 开发者生成的声明文件
-@interface ClassAuthor6 {}
+export declare @interface ClassAuthor6 {}
 
 @ClassAuthor6 // 声明文件中有注解
-class C {
+export declare class C {
   // ...
 }
 ```
@@ -362,15 +362,20 @@ class C3 {
 }
 ```
 
-注解声明示例如下：
+注解声明示例如下（其中`@Retention`自API version 24起支持，详见[源码态注解](#源码态注解)）：
 
 <!-- @[annotation_statement_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/IntroductionToArkTS/entry/src/main/ets/pages/Annotation.ets) -->
 
 ``` TypeScript
+import { Retention, RetentionPolicy } from '@kit.ArkTS';
+
+// ...
 @interface ClassPreamble {
   authorName: string;
   revision: number = 1;
 }
+
+@Retention({policy: RetentionPolicy.SOURCE})
 @interface MyAnno {}
 ```
 

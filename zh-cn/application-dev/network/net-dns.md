@@ -1,3 +1,11 @@
+---
+kits: ["Network Kit / 网络服务"]
+description: "介绍如何使用DNS解析能力将域名转换为IP地址，涵盖基础域名解析、指定IP类型的解析以及中文域名的ASCII与Unicode编码转换。"
+keywords: [DNS, 域名解析, 中文域名, getDnsAscii, getDnsUnicode]
+doctype: guide
+status: active
+---
+
 # 使用DNS解析域名
 <!--Kit: Network Kit-->
 <!--Subsystem: Communication-->
@@ -44,9 +52,10 @@
    <!-- @[Dns_GetAddress_Ascii_Data](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/NetWork_Kit/NetWorkKit_Datatransmission/DNS_case/entry/src/main/ets/pages/Unicode.ets) -->
    
    ``` TypeScript
-   @State hostVal: string = '';     // 转码之后的主机名
-   @State ipResult: string = '';    // 获取的IP地址结果
-   private hostName: string = '';   // 初始主机名
+   @State hostVal: string = '';   // 转码之后的主机名
+   @State ipResult: string = '';  // 获取的IP地址结果
+   @State domainResult: string = '';  // 转码之后的中文主机名
+   private hostName: string = '';  // 初始主机名
    ```
 
 3. 获取资源文件中hostName值并赋值。
@@ -55,8 +64,12 @@
    
    ``` TypeScript
    aboutToAppear() {
-     this.hostName =
-       (this.getUIContext().getHostContext() as Context).resourceManager.getStringSync($r('app.string.hostName').id);
+     try {
+       this.hostName =
+         (this.getUIContext().getHostContext() as Context).resourceManager.getStringSync($r('app.string.hostName').id);
+     } catch (error) {
+       hilog.error(0x0000, 'testTag', `getStringSync fail. ${JSON.stringify(error)}`);
+     }
    }
    ```
 
@@ -73,7 +86,11 @@
          return;
        }
        if (isChange) {
-         this.hostVal = connection.getDnsAscii(this.hostName);
+         try {
+           this.hostVal = connection.getDnsAscii(this.hostName);
+         } catch (error) {
+           hilog.error(0x0000, 'testTag', `getDnsAscii error: ${JSON.stringify(error)}`);
+         }
        } else {
          this.hostVal = '';
        }
@@ -114,7 +131,7 @@
    <!-- @[Change_Unicode_Handle](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/NetWork_Kit/NetWorkKit_Datatransmission/DNS_case/entry/src/main/ets/pages/Unicode.ets) -->
    
    ``` TypeScript
-   this.hostVal = connection.getDnsUnicode(this.hostVal);
+   this.domainResult = connection.getDnsUnicode(this.hostVal);
    ```
 
 ## DNS接口支持配置获取的IP地址类型

@@ -240,7 +240,7 @@ When an application program containing a skill is installed, updated, or uninsta
 > 
 > - After requesting the **ohos.permission.MANAGE_SKILL** permission, the app can receive the skill change events of its own and other applications. <!--Del-->
 > 
-> - For system apps, it is recommended to request the **ohos.permission.MANAGE_SKILL_PRIVILE**GE permission first to receive the skill change events of their own and other applications.
+> - For system apps, it is recommended to request the **ohos.permission.MANAGE_SKILL_PRIVILEGE** permission first to receive the skill change events of their own and other applications.
 <!--DelEnd-->
 
 **Since**: 26.0.0

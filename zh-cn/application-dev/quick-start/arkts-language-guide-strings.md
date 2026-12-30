@@ -96,8 +96,6 @@ let profile: string = `User: ${user.name} (${user.email})`;
 
 插值表达式必须是有效的表达式，不能是复杂语句：
 
-<!-- @[ts_template_expressions](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Strings.ts) -->
-
 ``` TypeScript
 // 支持的表达式类型
 let a: number = 10;
@@ -139,8 +137,6 @@ let backtick: string = `Use \`backticks\``;
 
 字符串创建后不能被修改，所有操作都会返回新字符串，这是字符串的核心特性。
 
-<!-- @[ts_string_immutability](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Strings.ts) -->
-
 ``` TypeScript
 let original: string = 'Hello';
 
@@ -173,8 +169,6 @@ text += ' Part 2';
 ### const声明不可重新赋值的绑定
 
 使用`const`声明不可重新赋值的字符串绑定，确保变量始终指向同一字符串。适用于配置常量（如应用名称、版本号）、固定消息、API端点等不变信息。推荐使用大写命名（如`const APP_NAME`），集中定义并添加类型标注，便于管理。
-
-<!-- @[ts_string_constant](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Strings.ts) -->
 
 ``` TypeScript
 const APP_NAME: string = 'MyApp';

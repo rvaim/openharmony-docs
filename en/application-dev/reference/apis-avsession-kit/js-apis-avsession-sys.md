@@ -4,7 +4,7 @@
 <!--Owner: @gcw_7KSyM10J; @devil_red-->
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester:@chenmingxi1_huawei-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=0a8df2fc3baea45b97e4604856aae2ef3d3c9631 translatedAt=2026-12-03T10:49:37.330Z pushedAt=2026-12-04T01:49:25.591Z nl=1 -->
 
 The AVSession module provides APIs for media playback control so that applications can access the system's Media Controller.
@@ -1435,7 +1435,7 @@ Starts cast-enabled device discovery with filter criteria specified. This API us
 
 | Name  | Type                                 | Mandatory| Description                                 |
 | -------- | ------------------------------------- | ---- | ------------------------------------- |
-| filter | number | Yes| Filter criteria for device discovery. The value consists of **ProtocolType**s obtained from the bitwise OR operation..|
+| filter | number | Yes| Filter criteria for device discovery. The value consists of **ProtocolType**s obtained from the bitwise OR operation.|
 | callback | AsyncCallback\<void>                  | Yes  | Callback used to return the result. If the command is sent and device discovery starts, **err** is **undefined**; otherwise, **err** is an error object.|
 
 **Error codes**
@@ -1471,7 +1471,7 @@ Starts cast-enabled device discovery. This API uses a promise to return the resu
 
 | Name  | Type                                 | Mandatory| Description                                 |
 | -------- | ------------------------------------- | ---- | ------------------------------------- |
-| filter | number | No| Filter criteria for device discovery. The value consists of **ProtocolType**s obtained from the bitwise OR operation..|
+| filter | number | No| Filter criteria for device discovery. The value consists of **ProtocolType**s obtained from the bitwise OR operation.|
 | drmSchemes | Array\<string> | No| Filter criteria for discovering devices that support DRM resource playback. The value consists of DRM UUIDs.<br>This parameter is supported since API version 12.|
 
 **Return value**
@@ -2034,7 +2034,7 @@ avSession.on('deviceAvailable', (device: avSession.OutputDeviceInfo) => {
 
 stopCasting(session: SessionToken, callback: AsyncCallback\<void>): void
 
-Stops castings. This API uses an asynchronous callback to return the result.
+Stops casting. This API uses an asynchronous callback to return the result.
 
 **System capability**: SystemCapability.Multimedia.AVSession.AVCast
 
@@ -2074,7 +2074,7 @@ avSession.stopCasting(myToken, () => {
 
 stopCasting(session: SessionToken): Promise\<void>
 
-Stops castings. This API uses a promise to return the result.
+Stops casting. This API uses a promise to return the result.
 
 **System capability**: SystemCapability.Multimedia.AVSession.AVCast
 

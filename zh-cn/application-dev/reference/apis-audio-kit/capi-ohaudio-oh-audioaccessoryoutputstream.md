@@ -4,7 +4,7 @@
 <!--Owner: @zyy0412-->
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 ```c
 typedef struct OH_Audio_AccessoryOutputStream OH_Audio_AccessoryOutputStream

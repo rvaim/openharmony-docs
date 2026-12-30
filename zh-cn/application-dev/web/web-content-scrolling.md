@@ -19,8 +19,8 @@ status: active
 ## 使用外接设备控制Web页面滚动
 
 可以使用以下方式，通过触屏、触摸板和鼠标滚轮控制Web页面滚动。
-+ 通过触屏控制Web页面滚动：支持在触摸屏上单指上下左右滑动可以控制页面滚动。
-+ 通过触摸板控制Web页面滚动：支持在笔记本触摸板或者外接触摸板双指上下左右滑动，可以控制页面滚动。
++ 通过触屏控制Web页面滚动：支持在触摸屏上单指上下左右滑动控制页面滚动。
++ 通过触摸板控制Web页面滚动：支持在笔记本触摸板或者外接触摸板双指上下左右滑动控制页面滚动。
 + 通过鼠标滚轮控制Web页面滚动：支持用鼠标滚轮上下滚动来控制页面滚动。
 
 ## 调用ArkTS侧接口控制Web页面滚动
@@ -66,7 +66,7 @@ status: active
 
 ## 点击状态栏回顶
 
-从API版本22开始，当Web页面处于非顶部状态或向下抛滑时，此时若需返回Web页面顶部，可以使用[backToTop](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#backtotop22)方法，开启后通过点击状态栏，打断抛滑并将Web页面滚动到页面顶部。
+从API版本22开始，Web组件支持点击状态栏回到网页顶部：当Web页面处于非顶部状态或正在向下抛滑时，点击状态栏可打断抛滑并将Web页面滚动到页面顶部。该功能默认开启，也可以通过[backToTop](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#backtotop22)属性显式设置是否开启。
 
 + 示例代码：
   ```ts

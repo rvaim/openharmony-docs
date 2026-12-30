@@ -66,7 +66,7 @@ aboutToAppear?(): void
 
 > **说明：**
 >
-> 回调时机参考[onAppear](arkui-ts/ts-universal-events-show-hide.md#onappear)。
+> 回调时机参考[onAppear()](arkui-ts/ts-universal-events-show-hide.md#onappear)。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -80,7 +80,7 @@ aboutToDisappear?(): void
 
 > **说明：**
 >
-> 回调时机参考[onDisAppear](arkui-ts/ts-universal-events-show-hide.md#ondisappear)。
+> 回调时机参考[onDisAppear()](arkui-ts/ts-universal-events-show-hide.md#ondisappear)。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -224,7 +224,7 @@ rebuild(): void
 >
 > 由于rebuild方法为应用主动调用的方法，且该操作与UI相关，需要开发者自行保证调用该接口时UI上下文有效，即与绑定的NodeContainer保持UI上下文一致。
 >
-> 监听回调等[UI上下文不明确](../../ui/arkts-global-interface.md#ui上下文不明确)时，可以通过[UIContext](./arkts-apis-uicontext-uicontext.md)的[runScopedTask](./arkts-apis-uicontext-uicontext.md#runscopedtask)方法明确调用时的UI上下文。
+> 监听回调等[UI上下文不明确](../../ui/arkts-global-interface.md#ui上下文不明确)时，可以通过[UIContext](./arkts-apis-uicontext-uicontext.md)的[runScopedTask()](./arkts-apis-uicontext-uicontext.md#runscopedtask)方法明确调用时的UI上下文。
 
 ## 示例
 
@@ -303,9 +303,9 @@ struct Index {
 
 ### 示例2（添加节点上下树和绑定解绑前后的生命周期回调）
 
-该示例通过onAttach、onDetach接口，实现了NodeContainer节点上下主节点树的生命周期回调功能。
+该示例通过onAttach()、onDetach()接口，实现了NodeContainer节点上下主节点树的生命周期回调功能。
 
-并通过onWillBind、onWillUnbind、onBind、onUnbind接口，实现了NodeContainer节点绑定和解绑前后的生命周期回调功能。
+并通过onWillBind()、onWillUnbind()、onBind()、onUnbind()接口，实现了NodeContainer节点绑定和解绑前后的生命周期回调功能。
 
 ```ts
 import { NodeController, BuilderNode, FrameNode, UIContext } from '@kit.ArkUI';

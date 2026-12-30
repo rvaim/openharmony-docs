@@ -13,7 +13,7 @@ status: active
 <!--Owner: @mr-chencxy-->
 <!--Designer: @dpy2650--->
 <!--Tester: @baotianhao-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=88d1549031d16f797b40dcd3312ebcc36a3472c3 translatedAt=2026-12-07T07:44:47.104Z nl=1 -->
 
 You can call native APIs to perform audio decoding, which decodes media data into PCM streams.

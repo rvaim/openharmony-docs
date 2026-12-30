@@ -11,7 +11,7 @@ status: active
 <!--Owner: @hanzhengshi-->
 <!--Designer: @chris2981-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 使用[AVImageGenerator](media-kit-intro.md#avimagegenerator)可以实现从本地视频资源中获取指定时间的缩略图，本开发指导将以获取一个视频资源的缩略图作为示例，向开发者讲解AVImageGenerator相关功能。
 

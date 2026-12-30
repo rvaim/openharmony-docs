@@ -4,7 +4,7 @@
 <!--Owner: @hanzhengshi-->
 <!--Designer: @chris2981-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 The module provides APIs for loading, unloading, playing, and stopping playing sounds, setting the volume, and setting the number of loops. The module is applicable to scenarios that require quick response and low-latency playback, such as game sound effects, UI interaction sound effects, and notification sounds.
 

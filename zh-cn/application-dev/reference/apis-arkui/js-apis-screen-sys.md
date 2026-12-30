@@ -6,7 +6,7 @@
 <!--Tester: @LiTongguan2026-->
 <!--Adviser: @ge-yafang-->
 
-本模块提供管理屏幕的一些基础能力，包括获取屏幕对象，监听屏幕变化，创建和销毁虚拟屏幕等。适用于多屏显示管理、投屏应用等场景，可帮助开发者统一管理所有[物理屏](../../displaymanager/display-terminology.md#物理屏)，提升多屏协同体验和显示能力。
+本模块提供管理屏幕的一些基础能力，包括获取屏幕对象，监听屏幕变化，创建和销毁虚拟屏幕等。适用于多屏显示管理、投屏应用等场景，可帮助开发者统一管理所有[物理屏](../../displaymanager/display-terminology.md#physical-screen物理屏)，提升多屏协同体验和显示能力。
 
 > **说明：**
 >
@@ -1623,11 +1623,11 @@ screen.stopExpand(expandScreenIds).then(() => {
 | surfaceId | string   | 否   | 否   | 指定虚拟屏幕的surfaceId。        |
 | supportsFocus<sup>22+</sup> | boolean | 否 | 是  | 指定虚拟屏幕是否可获得焦点。true表示可获焦，false表示不可获焦，默认值为true。 |
 | userId<sup>24+</sup> | number | 否 | 是  | 指定虚拟屏幕的用户ID，该参数为整数。默认值为-1。<br>**设备行为差异：** 该参数仅在Car设备中生效，其他设备不生效也不报错。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
-| isSecurity | boolean | 否 | 是  | 指定虚拟屏幕是否为安全虚拟屏幕，true表示安全虚拟屏幕，false表示非安全虚拟屏幕。默认值为true。安全虚拟屏幕不渲染隐私窗口（禁止截屏、录制的窗口）的内容，可防止敏感信息通过虚拟屏幕泄露；非安全虚拟屏幕正常渲染隐私窗口的内容，仅适用于输出消费端完全可信的场景。<br>**设备行为差异：** 该参数仅在Car设备中生效，其他设备不生效也不报错。<br>**系统能力：** SystemCapability.WindowManager.WindowManager.Core <br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
+| isSecurity | boolean | 否 | 是  | 指定虚拟屏幕是否为安全虚拟屏幕，true表示安全虚拟屏幕，false表示非安全虚拟屏幕。默认值为true。安全虚拟屏幕不渲染隐私窗口（禁止截屏、录制的窗口）的内容，可防止敏感信息通过虚拟屏幕泄露；非安全虚拟屏幕正常渲染隐私窗口的内容，仅适用于输出消费端完全可信的场景。<br>**设备行为差异：** 该参数仅在Car设备中生效，其他设备不生效也不报错。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 
 ## Screen
 
-[物理屏](../../displaymanager/display-terminology.md#物理屏)屏幕实例。
+[物理屏](../../displaymanager/display-terminology.md#physical-screen物理屏)屏幕实例。
 
 下列API示例中都需先使用[getAllScreens()](#screengetallscreens)、[createVirtualScreen()](#screencreatevirtualscreen)中的任一方法获取到Screen实例，再通过此实例调用对应方法。
 
@@ -1823,7 +1823,7 @@ setOrientation(orientation: Orientation, orientationOptions?: OrientationOptions
 
 **设备行为差异：**
 
-仅支持有线连接的外接显示器作为[扩展屏](../../displaymanager/display-terminology.md#扩展屏)时设置屏幕方向。在其他屏幕上调用，或该外接显示器作为[镜像屏](../../displaymanager/display-terminology.md#镜像屏)时，返回1400001错误码。
+仅支持有线连接的外接显示器作为[扩展屏](../../displaymanager/display-terminology.md#extended-screen扩展屏)时设置屏幕方向。在其他屏幕上调用，或该外接显示器作为[镜像屏](../../displaymanager/display-terminology.md#mirrored-screen镜像屏)时，返回1400001错误码。
 
 **参数：**
 

@@ -404,11 +404,16 @@ import { AbilityStage, Want } from '@kit.AbilityKit';
 
 class MyAbilityStage extends AbilityStage {
   async onNewProcessRequestAsync(want: Want): Promise<string> {
-    await new Promise<string>((res, rej) => {
-      setTimeout(res, 1000); // 延时1秒后执行
-      console.info(`onNewProcessRequestAsync, want: ${JSON.stringify(want)}`);
+    console.info(`onNewProcessRequestAsync, want: ${JSON.stringify(want)}`);
+    // 根据want中的信息构造进程唯一标识：相同标识的Ability运行在同一进程，
+    // 不同标识的Ability运行在不同进程，从而实现进程隔离。
+    const processKey: string = await new Promise<string>((resolve) => {
+      setTimeout(() => {
+        // 延时1秒后执行；resolve需要传入标识值，避免Promise<string>解析为undefined
+        resolve(`${want.bundleName ?? ''}_${want.abilityName ?? ''}`);
+      }, 1000);
     });
-    return '';
+    return processKey;
   }
 }
 ```

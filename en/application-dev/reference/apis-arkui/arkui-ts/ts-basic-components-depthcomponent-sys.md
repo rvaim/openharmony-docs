@@ -1,11 +1,11 @@
 # DepthComponent (System API)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @houguobiao-->
-<!--Designer: @houguobiao-->
+<!--Owner: @sun-xinyan-->
+<!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=41c98721483314352f217baf8ed17de6a5f03154 translatedAt=2026-12-07T11:50:06.343Z pushedAt=2026-12-08T02:57:51.506Z nl=1 -->
+<!-- md-trans-meta sourceCommit=88b8494e0f7ba14695eced810785ed30a3a76d32 translatedAt=2026-12-23T03:09:43.222Z pushedAt=2026-12-23T06:40:22.981Z nl=1 -->
 
 This component uses a background and a depth map to generate content with a depth space effect.
 

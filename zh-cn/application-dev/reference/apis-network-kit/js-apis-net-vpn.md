@@ -7,7 +7,7 @@
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
 
-本模块是操作系统提供的内置VPN功能，允许用户通过系统的网络设置进行VPN连接，通常提供的功能较少，而且有比较严格的限制。
+本模块对应操作系统内置VPN功能，主要提供LinkAddress、RouteInfo、AbilityContext等类型定义。
 
 > **说明：**
 > 
@@ -48,6 +48,8 @@ type RouteInfo = connection.RouteInfo
 ## AbilityContext
 
 type AbilityContext = _AbilityContext
+
+能力的上下文，允许访问该能力专属的资源。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 

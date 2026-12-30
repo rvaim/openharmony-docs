@@ -10,8 +10,8 @@ status: active
 
 <!--Kit: ArkTS-->
 <!--Subsystem: ArkCompiler-->
-<!--Owner: @shilei123-->
-<!--Designer: @shilei123;@yao_dashuai-->
+<!--Owner: @liuhcunlin-->
+<!--Designer: @liuhcunlin-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
 

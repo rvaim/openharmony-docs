@@ -9,8 +9,8 @@ status: active
 # 使用Node-API进行扩展能力功能开发
 <!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @shilei123; @liudachuan3-->
-<!--Designer: @shilei123-->
+<!--Owner: @liuhcunlin; @liudachuan3-->
+<!--Designer: @liuhcunlin-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
 

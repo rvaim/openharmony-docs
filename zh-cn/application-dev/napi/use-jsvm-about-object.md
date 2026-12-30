@@ -91,7 +91,7 @@ const char* SRC_CALL_NATIVE = R"JS(const myObject = {};
 ```
 
 预期的输出结果：
-```ts
+```txt
 JSVM GetPrototype success
 ```
 
@@ -145,7 +145,7 @@ const char* SRC_CALL_NATIVE = R"JS(createObject())JS";
 ```
 
 预期的输出结果：
-```ts
+```txt
 JSVM CreateObject success
 ```
 
@@ -198,7 +198,7 @@ const char* SRC_CALL_NATIVE = R"JS(let obj = { data: 55, message: "hello world"}
 ```
 
 预期的输出结果：
-```ts
+```txt
 Test JSVM OH_JSVM_ObjectFreeze success
 ```
 
@@ -264,7 +264,7 @@ const char* SRC_CALL_NATIVE = R"JS( let obj = { data: 55, message: "hello world"
 ```
 
 预期的输出结果：
-```ts
+```txt
 Test JSVM OH_JSVM_ObjectSeal success
 ```
 
@@ -353,7 +353,7 @@ const char* SRC_CALL_NATIVE = R"JS(getTypeof(true);)JS";
 ```
 
 预期的输出结果：
-```ts
+```txt
 JSVM Input type is boolean
 ```
 
@@ -412,7 +412,7 @@ const char* SRC_CALL_NATIVE = R"JS(class Person {
 ```
 
 预期的输出结果：
-```ts
+```txt
 JSVM InstanceOf：1
 ```
 
@@ -511,7 +511,7 @@ const char* SRC_CALL_NATIVE = R"JS(
 ```
 
 预期的输出结果：
-```ts
+```txt
 JSVM SetTypeTagToObject success
 JSVM CheckObjectTypeTag:1
 ```
@@ -573,7 +573,7 @@ const char* SRC_CALL_NATIVE = R"JS(createExternal())JS";
 ```
 
 预期的输出结果：
-```ts
+```txt
 JSVM CreateExternal success
 ```
 
@@ -629,7 +629,7 @@ const char* SRC_CALL_NATIVE = R"JS(getValueExternal())JS";
 ```
 
 预期的输出结果：
-```ts
+```txt
 JSVM OH_JSVM_CreateExternal success
 JSVM GetValueExternal success
 ```
@@ -679,7 +679,7 @@ const char* SRC_CALL_NATIVE = R"JS(createSymbol())JS";
 ```
 
 预期的输出结果：
-```ts
+```txt
 JSVM CreateSymbol Success
 ```
 
@@ -735,6 +735,6 @@ const char* SRC_CALL_NATIVE = R"JS(symbolFor())JS";
 ```
 
 预期的输出结果：
-```ts
+```txt
 JSVM OH_JSVM_SymbolFor success
 ```

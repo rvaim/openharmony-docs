@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=9931639c07a6ab6ed8f4e865981239bac12efa8c translatedAt=2026-12-08T02:45:57.498Z nl=1 -->
 
 Before developing a camera application, you must [request required permissions](camera-preparation.md).

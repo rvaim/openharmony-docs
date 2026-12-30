@@ -12,7 +12,7 @@ This module provides the capability of resetting open anonymous device identifie
 
 > **NOTE**<br>
 > - The initial APIs of this module are supported since API version 10. Newly added APIs will be marked with a superscript to indicate their earliest API version.<br>
-> - To use the OAID APIs, you must [request authorization from users](../../security/AccessToken/request-user-authorization.md): ohos .permission.APP_TRACKING_CONSENT.<br>
+> - To use the OAID APIs, you must [request authorization from users](../../security/AccessToken/request-user-authorization.md): ohos.permission.APP_TRACKING_CONSENT.<br>
 > - This topic describes only the system APIs provided by the module. For details about its public APIs, see [@ohos.identifier.oaid (OAID)](js-apis-oaid.md).
 
 ## Modules to Import

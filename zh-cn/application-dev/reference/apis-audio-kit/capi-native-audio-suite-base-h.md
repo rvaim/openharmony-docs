@@ -4,7 +4,7 @@
 <!--Owner: @xxngwang-->
 <!--Designer: @jay-liusong-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 ## 概述
 
@@ -130,6 +130,7 @@ enum OH_AudioSuite_SystemNodeType
 | -- | -- |
 | OH_AUDIOSUITE_EFFECT_NODE_SYSTEM_TYPE_DIALOGUE_ENHANCE = 301 | 用于对话增强的系统效果节点。 |
 | OH_AUDIOSUITE_EFFECT_NODE_SYSTEM_TYPE_VOICE_BEAUTIFIER = 302 | 用于语音美化的系统效果节点。 |
+| OH_AUDIOSUITE_EFFECT_NODE_SYSTEM_TYPE_METRONOME = 303 | 节拍器效果节点。<br>**起始版本：** 26.1.0 |
 <!--DelEnd-->
 
 ### OH_AudioSuite_PipelineWorkMode
@@ -194,6 +195,7 @@ enum OH_AudioSuite_Result
 | AUDIOSUITE_ERROR_REQUIRED_PARAMETERS_MISSING = 11 | 缺少必要参数。例如，输入节点未设置回调函数、输出节点未设置音频格式。 |
 | AUDIOSUITE_ERROR_TIMEOUT = 12 | 操作超时。 |
 | AUDIOSUITE_ERROR_MEMORY_ALLOC_FAILED = 13 | 内存申请失败。 |
+| AUDIOSUITE_ERROR_NOT_SYSTEM_APP = 202 | 权限校验失败，非系统应用使用了系统API。<br>**起始版本：** 26.1.0 |
 
 ### OH_Audio_SampleFormat
 

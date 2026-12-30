@@ -11,7 +11,7 @@ status: active
 <!--Owner: @hanzhengshi-->
 <!--Designer: @yangde_dy-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=5883cfff2ee57be47dbd55df15844ec7670dbb11 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 ## Why does the audio encoding format change when the application sends a video for transcoding?

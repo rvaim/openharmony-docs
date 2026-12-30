@@ -76,7 +76,7 @@ import { privacyManager, Permissions } from '@kit.AbilityKit';
 
 let tokenID: number = 0; // For the method to obtain tokenID, refer to the description in the relevant BundleInfo section. refer to the description in the relevant BundleInfo section.
 let permissionName: Permissions = 'ohos.permission.CAMERA';
-let pid: number = 0; // It can be obtained through rpc.IPCSkeleton.getCallingPid().eton.getCallingPid().
+let pid: number = 0; // It can be obtained through rpc.IPCSkeleton.getCallingPid().
 let usedType: privacyManager.PermissionUsedType = privacyManager.PermissionUsedType.NORMAL_TYPE;
 let successCount: number = 1;
 let failCount: number = 0;

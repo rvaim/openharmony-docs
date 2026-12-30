@@ -20,11 +20,11 @@ onAreaChange(event: (oldValue: Area, newValue: Area) => void): T
 
 组件区域变化时触发该回调。仅会响应由布局变化所导致的组件大小、位置发生变化时的回调。
 
-由绘制变化所导致的渲染属性变化不会响应回调，如[translate](ts-universal-attributes-transformation.md#translate)、[offset](ts-universal-attributes-location.md#offset)、[markAnchor](ts-universal-attributes-location.md#markanchor)、[scale](ts-universal-attributes-transformation.md#scale)、[transform](ts-universal-attributes-transformation.md#transform)。若组件自身位置由绘制变化决定也不会响应回调，如[bindSheet](ts-universal-attributes-sheet-transition.md#bindsheet)。
+由绘制变化所导致的渲染属性变化不会响应回调，如[translate()](ts-universal-attributes-transformation.md#translate)、[offset()](ts-universal-attributes-location.md#offset)、[markAnchor()](ts-universal-attributes-location.md#markanchor)、[scale()](ts-universal-attributes-transformation.md#scale)、[transform()](ts-universal-attributes-transformation.md#transform)。若组件自身位置由绘制变化决定也不会响应回调，如[bindSheet()](ts-universal-attributes-sheet-transition.md#bindsheet)。
 
 >  **说明：**
 >
-> 当组件同时绑定onAreaChange事件和[position](ts-universal-attributes-location.md#position)属性时，onAreaChange事件响应设置[Position](ts-types.md#position)类型的position属性变化，不响应设置[Edges](ts-types.md#edges12)和[LocalizedEdges](ts-types.md#localizededges12)类型的position属性变化。
+> 当组件同时绑定onAreaChange事件和[position()](ts-universal-attributes-location.md#position)属性时，onAreaChange事件响应设置[Position](ts-types.md#position)类型的position属性变化，不响应设置[Edges](ts-types.md#edges12)和[LocalizedEdges](ts-types.md#localizededges12)类型的position属性变化。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -46,11 +46,11 @@ onAreaChange(event: (oldValue: Area, newValue: Area) => void): T
 
 onAreaChange(event: AreaChangeCallback, options?: AreaChangeOptions): T
 
-组件区域变化时触发该回调，可通过[AreaChangeOptions](#areachangeoptions)中的expectedUpdateInterval设置触发回调的间隔。仅会响应由布局变化所导致的组件大小、位置发生变化时的回调。由绘制变化所导致的渲染属性变化不会响应回调，如[translate](ts-universal-attributes-transformation.md#translate)、[offset](ts-universal-attributes-location.md#offset)、[markAnchor](ts-universal-attributes-location.md#markanchor)、[scale](ts-universal-attributes-transformation.md#scale)、[transform](ts-universal-attributes-transformation.md#transform)。若组件自身位置由绘制变化决定也不会响应回调，如[bindSheet](ts-universal-attributes-sheet-transition.md#bindsheet)。
+组件区域变化时触发该回调，可通过[AreaChangeOptions](#areachangeoptions)中的expectedUpdateInterval设置触发回调的间隔。仅会响应由布局变化所导致的组件大小、位置发生变化时的回调。由绘制变化所导致的渲染属性变化不会响应回调，如[translate()](ts-universal-attributes-transformation.md#translate)、[offset()](ts-universal-attributes-location.md#offset)、[markAnchor()](ts-universal-attributes-location.md#markanchor)、[scale()](ts-universal-attributes-transformation.md#scale)、[transform()](ts-universal-attributes-transformation.md#transform)。若组件自身位置由绘制变化决定也不会响应回调，如[bindSheet()](ts-universal-attributes-sheet-transition.md#bindsheet)。
 
 >  **说明：**
 >
-> 当组件同时绑定onAreaChange事件和[position](ts-universal-attributes-location.md#position)属性时，onAreaChange事件响应设置[Position](ts-types.md#position)类型的position属性变化，不响应设置[Edges](ts-types.md#edges12)和[LocalizedEdges](ts-types.md#localizededges12)类型的position属性变化。
+> 当组件同时绑定onAreaChange事件和[position()](ts-universal-attributes-location.md#position)属性时，onAreaChange事件响应设置[Position](ts-types.md#position)类型的position属性变化，不响应设置[Edges](ts-types.md#edges12)和[LocalizedEdges](ts-types.md#localizededges12)类型的position属性变化。
 
 
 **起始版本：** 26.0.0
@@ -149,9 +149,9 @@ struct AreaExample {
 
 ### 示例2（使用onAreaChange自定义间隔监听区域变化）
 
-该示例通过设置[expectedUpdateInterval](#areachangeoptions)为非默认值，当Text布局变化时可以触发[onAreaChange](#onareachange-1)事件，达到自定义间隔回调的效果。
+该示例通过设置[expectedUpdateInterval](#areachangeoptions)为非默认值，当Text布局变化时可以触发[onAreaChange()](#onareachange-1)事件，达到自定义间隔回调的效果。
 
-从API版本26.0.0开始，新增[onAreaChange](#onareachange-1)、[AreaChangeCallback](#areachangecallback)和[AreaChangeOptions](#areachangeoptions)。
+从API版本26.0.0开始，新增[onAreaChange()](#onareachange-1)、[AreaChangeCallback](#areachangecallback)和[AreaChangeOptions](#areachangeoptions)。
 
 ```ts
 // xxx.ets

@@ -5,7 +5,7 @@
 <!--Owner: @zhuyicheng666-->
 <!--Designer: @gongzheng92-->
 <!--Tester: @gongzheng92-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 本模块为开发者提供视频质量处理能力，目前支持视频AI-HDR增强相关的功能。
 

@@ -14,40 +14,6 @@
 - API version 18及之后：ArkTS和C API均支持XML和GSKV双模式；ArkTS和C API使用相同的存储模式时，可以正常操作同一Preferences实例；禁止ArkTS和C API选择不同的存储模式，来操作同一个Preferences实例。
 - Key的最大长度限制为1024个字节，Value的最大长度限制为16MB。
 
-
-## 接口说明
-
-以下是部分接口信息，详细的接口说明请参考[Preferences接口文档](../reference/apis-arkdata/capi-preferences.md)。
-
-| 接口名称 | 描述 |
-| -------- | -------- |
-| OH_Preferences \* OH_Preferences_Open (OH_PreferencesOption \*option, int \*errCode) | 打开一个Preferences实例对象并创建指向它的指针。 当不再需要使用指针时，请使用OH_Preferences_Close()关闭实例对象。 |
-| int OH_Preferences_Close (OH_Preferences \*preference) | 关闭一个Preferences实例对象。 |
-| int OH_Preferences_GetInt (OH_Preferences \*preference, const char \*key, int \*value) | 获取Preferences实例对象中Key对应的整型值。 |
-| int OH_Preferences_GetBool (OH_Preferences \*preference, const char \*key, bool \*value) | 获取Preferences实例对象中Key对应的布尔值。 |
-| int OH_Preferences_GetString (OH_Preferences \*preference, const char \*key, char \*\*value, uint32_t \*valueLen) | 获取Preferences实例对象中Key对应的字符串。 |
-| void OH_Preferences_FreeString (char \*string) | 释放从Preferences实例对象中获取的字符串。 |
-| int OH_Preferences_SetInt (OH_Preferences \*preference, const char \*key, int value) | 根据Key设置Preferences实例对象中的整型值。 |
-| int OH_Preferences_SetBool (OH_Preferences \*preference, const char \*key, bool value) | 根据Key设置Preferences实例对象中的布尔值。 |
-| int OH_Preferences_SetString (OH_Preferences \*preference, const char \*key, const char \*value) | 根据Key设置Preferences实例对象中的字符串。 |
-| int OH_Preferences_Delete (OH_Preferences \*preference, const char \*key) | 在Preferences实例对象中删除Key对应的KV数据。 |
-| int OH_Preferences_RegisterDataObserver (OH_Preferences \*preference, void \*context, OH_PreferencesDataObserver observer, const char \*keys[], uint32_t keyCount) | 对选取的Key注册数据变更订阅。订阅的Key的值发生变更后，在调用OH_Preferences_Close()后触发回调。 |
-| int OH_Preferences_UnregisterDataObserver (OH_Preferences \*preference, void \*context, OH_PreferencesDataObserver observer, const char \*keys[], uint32_t keyCount) | 取消注册选取Key的数据变更订阅。 |
-| int OH_Preferences_IsStorageTypeSupported (Preferences_StorageType type, bool \*isSupported) | 检查当前平台是否支持对应的存储模式。 |
-| OH_PreferencesOption \* OH_PreferencesOption_Create (void) | 创建一个Preferences配置选项的OH_PreferencesOption实例对象以及指向它的指针。当不再需要使用指针时，请使用OH_PreferencesOption_Destroy()销毁实例对象，否则会导致内存泄漏。 |
-| int OH_PreferencesOption_SetFileName (OH_PreferencesOption \*option, const char \*fileName) | 设置Preferences配置选项OH_PreferencesOption实例对象的文件名称。名称长度为0到255字节，其中不能包含'/'。 |
-| int OH_PreferencesOption_SetBundleName (OH_PreferencesOption \*option, const char \*bundleName) | 设置Preferences配置选项OH_PreferencesOption实例对象的包名称。 |
-| int OH_PreferencesOption_SetDataGroupId (OH_PreferencesOption \*option, const char \*dataGroupId) | 设置Preferences配置选项OH_PreferencesOption实例对象的应用组ID。 |
-| int OH_PreferencesOption_SetStorageType (OH_PreferencesOption \*option, Preferences_StorageType type) | 设置Preferences配置选项OH_PreferencesOption实例对象的存储模式。 |
-| int OH_PreferencesOption_Destroy (OH_PreferencesOption \*option) | 销毁Preferences配置选项OH_PreferencesOption实例。 |
-| const char \* OH_PreferencesPair_GetKey (const OH_PreferencesPair \*pairs, uint32_t index) | 获取KV数据中索引对应数据的键。 |
-| const OH_PreferencesValue \* OH_PreferencesPair_GetPreferencesValue (const OH_PreferencesPair \*pairs, uint32_t index) | 获取KV数据数组中索引对应的值。 |
-| Preference_ValueType OH_PreferencesValue_GetValueType (const OH_PreferencesValue \*object) | 获取PreferencesValue对象的数据类型。 |
-| int OH_PreferencesValue_GetInt (const OH_PreferencesValue \*object, int \*value) | 从PreferencesValue对象OH_PreferencesValue中获取一个整型值。 |
-| int OH_PreferencesValue_GetBool (const OH_PreferencesValue \*object, bool \*value) | 从PreferencesValue对象OH_PreferencesValue中获取一个布尔值。 |
-| int OH_PreferencesValue_GetString (const OH_PreferencesValue \*object, char \*\*value, uint32_t \*valueLen) | 从PreferencesValue对象OH_PreferencesValue中获取字符串。 |
-
-
 ## 添加动态链接库
 
 CMakeLists.txt中添加以下lib。
@@ -68,8 +34,14 @@ libohpreferences.so
 
 ## 开发步骤
 下列实例展示如何通过Preferences实现对键值数据的修改与持久化。
-1. 创建Preferences配置选项（PreferencesOption）对象并设置配置选项成员（名称、应用组ID、包名、存储模式）。使用完毕后，调用OH_PreferencesOption_Destroy()销毁配置选项实例。
-2. 调用OH_Preferences_Open()打开一个Preferences实例，该实例使用完后需要调用OH_Preferences_Close()关闭。
+1. 创建并配置PreferencesOption对象。
+
+   使用[OH_PreferencesOption_Create()](../reference/apis-arkdata/capi-oh-preferences-option-h.md#oh_preferencesoption_create)创建对象，分别通过[OH_PreferencesOption_SetFileName()](../reference/apis-arkdata/capi-oh-preferences-option-h.md#oh_preferencesoption_setfilename)、[OH_PreferencesOption_SetDataGroupId()](../reference/apis-arkdata/capi-oh-preferences-option-h.md#oh_preferencesoption_setdatagroupid)、[OH_PreferencesOption_SetBundleName()](../reference/apis-arkdata/capi-oh-preferences-option-h.md#oh_preferencesoption_setbundlename)和[OH_PreferencesOption_SetStorageType()](../reference/apis-arkdata/capi-oh-preferences-option-h.md#oh_preferencesoption_setstoragetype)设置名称、应用组ID、包名和存储模式。
+
+   配置使用完毕后，调用[OH_PreferencesOption_Destroy()](../reference/apis-arkdata/capi-oh-preferences-option-h.md#oh_preferencesoption_destroy)销毁配置选项实例。
+2. 打开Preferences实例。
+
+   调用[OH_Preferences_Open()](../reference/apis-arkdata/capi-oh-preferences-h.md#oh_preferences_open)打开实例；使用完毕后，调用[OH_Preferences_Close()](../reference/apis-arkdata/capi-oh-preferences-h.md#oh_preferences_close)关闭实例。
    <!--@[PreferencesOpen](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/Preferences/PreferencesNDKSample/entry/src/main/cpp/napi_init.cpp)-->
    
    ``` C++
@@ -131,7 +103,9 @@ libohpreferences.so
        // 错误处理
    }
    ```
-3. 订阅回调函数为DataChangeObserverCallback。
+3. 订阅数据变更。
+
+   使用[OH_Preferences_RegisterDataObserver()](../reference/apis-arkdata/capi-oh-preferences-h.md#oh_preferences_registerdataobserver)订阅指定Key的数据变更，并定义DataChangeObserverCallback作为回调函数处理变更后的键值数据。
    <!--@[DataChangeObserverCallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/Preferences/PreferencesNDKSample/entry/src/main/cpp/napi_init.cpp)-->
    
    ``` C++
@@ -170,7 +144,9 @@ libohpreferences.so
        }
    }
    ```
-   调用OH_Preferences_RegisterDataObserver()注册3个Key的数据变更订阅。
+   调用[OH_Preferences_RegisterDataObserver()](../reference/apis-arkdata/capi-oh-preferences-h.md#oh_preferences_registerdataobserver)注册3个Key的数据变更订阅。
+
+   多进程场景下，通过[OH_Preferences_RegisterMultiProcessDataObserver()](../reference/apis-arkdata/capi-oh-preferences-h.md#oh_preferences_registermultiprocessdataobserver)注册订阅，通过[OH_Preferences_UnregisterMultiProcessDataObserver()](../reference/apis-arkdata/capi-oh-preferences-h.md#oh_preferences_unregistermultiprocessdataobserver)取消订阅。
    <!--@[RegisterDataObserver](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/Preferences/PreferencesNDKSample/entry/src/main/cpp/napi_init.cpp)-->
    
    ``` C++
@@ -193,7 +169,11 @@ libohpreferences.so
        // 错误处理
    }
    ```
-4. 设置Preferences实例中的键值数据。
+4. 写入并持久化基本类型键值数据。
+
+   使用[OH_Preferences_SetInt()](../reference/apis-arkdata/capi-oh-preferences-h.md#oh_preferences_setint)、[OH_Preferences_SetBool()](../reference/apis-arkdata/capi-oh-preferences-h.md#oh_preferences_setbool)和[OH_Preferences_SetString()](../reference/apis-arkdata/capi-oh-preferences-h.md#oh_preferences_setstring)分别设置整型、布尔和字符串键值，并通过[OH_Preferences_Flush()](../reference/apis-arkdata/capi-oh-preferences-h.md#oh_preferences_flush)将数据持久化。
+
+   对于OH_PreferencesValue类型数据，先通过[OH_PreferencesValue_Create()](../reference/apis-arkdata/capi-oh-preferences-value-h.md#oh_preferencesvalue_create)创建对象，再使用[OH_PreferencesValue_SetInt()](../reference/apis-arkdata/capi-oh-preferences-value-h.md#oh_preferencesvalue_setint)设置值，最后通过[OH_Preferences_SetValue()](../reference/apis-arkdata/capi-oh-preferences-h.md#oh_preferences_setvalue)写入实例。
    <!--@[PreferencesCrud](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/Preferences/PreferencesNDKSample/entry/src/main/cpp/napi_init.cpp)-->
    
    ``` C++
@@ -235,7 +215,11 @@ libohpreferences.so
        // 错误处理
    }
    ```
-5. 获取Preferences实例中的键值数据。
+5. 读取并检查基本类型键值数据。
+
+   使用[OH_Preferences_GetInt()](../reference/apis-arkdata/capi-oh-preferences-h.md#oh_preferences_getint)、[OH_Preferences_GetBool()](../reference/apis-arkdata/capi-oh-preferences-h.md#oh_preferences_getbool)和[OH_Preferences_GetString()](../reference/apis-arkdata/capi-oh-preferences-h.md#oh_preferences_getstring)分别读取整型、布尔和字符串键值；通过[OH_Preferences_GetValue()](../reference/apis-arkdata/capi-oh-preferences-h.md#oh_preferences_getvalue)获取OH_PreferencesValue对象，使用[OH_Preferences_GetAll()](../reference/apis-arkdata/capi-oh-preferences-h.md#oh_preferences_getall)获取全部键值对。
+
+   通过[OH_Preferences_HasKey()](../reference/apis-arkdata/capi-oh-preferences-h.md#oh_preferences_haskey)检查指定键是否存在，并通过[OH_Preferences_ClearCache()](../reference/apis-arkdata/capi-oh-preferences-h.md#oh_preferences_clearcache)清理缓存。字符串使用完毕后，通过[OH_Preferences_FreeString()](../reference/apis-arkdata/capi-oh-preferences-h.md#oh_preferences_freestring)释放内存。
    <!--@[PreferencesCrudGet](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/Preferences/PreferencesNDKSample/entry/src/main/cpp/napi_init.cpp)-->
    
    ``` C++
@@ -294,16 +278,11 @@ libohpreferences.so
    // 清理缓存数据
    ret = OH_Preferences_ClearCache(preference);
    ```
+6. 写入并读取数组类型OH_PreferencesValue数据。
 
-6. 调用OH_Preferences_Close()关闭Preferences实例，关闭后需要将实例指针置空。
-   <!--@[PreferencesClose](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/Preferences/PreferencesNDKSample/entry/src/main/cpp/napi_init.cpp)-->
-   
-   ``` C++
-   // 6. 使用完Preferences实例后需要关闭实例，关闭后需要将指针置空。
-   (void)OH_Preferences_Close(preference);
-   preference = nullptr;
-   ```
-7. 设置和获取OH_PreferencesValue数据。
+   使用[OH_PreferencesValue_Create()](../reference/apis-arkdata/capi-oh-preferences-value-h.md#oh_preferencesvalue_create)创建对象，分别通过[OH_PreferencesValue_SetBoolArray()](../reference/apis-arkdata/capi-oh-preferences-value-h.md#oh_preferencesvalue_setboolarray)、[OH_PreferencesValue_SetStringArray()](../reference/apis-arkdata/capi-oh-preferences-value-h.md#oh_preferencesvalue_setstringarray)、[OH_PreferencesValue_SetInt64Array()](../reference/apis-arkdata/capi-oh-preferences-value-h.md#oh_preferencesvalue_setint64array)、[OH_PreferencesValue_SetDoubleArray()](../reference/apis-arkdata/capi-oh-preferences-value-h.md#oh_preferencesvalue_setdoublearray)和[OH_PreferencesValue_SetBlob()](../reference/apis-arkdata/capi-oh-preferences-value-h.md#oh_preferencesvalue_setblob)写入对应类型的数据。
+
+   通过[OH_PreferencesValue_GetBoolArray()](../reference/apis-arkdata/capi-oh-preferences-value-h.md#oh_preferencesvalue_getboolarray)、[OH_PreferencesValue_GetStringArray()](../reference/apis-arkdata/capi-oh-preferences-value-h.md#oh_preferencesvalue_getstringarray)、[OH_PreferencesValue_GetInt64Array()](../reference/apis-arkdata/capi-oh-preferences-value-h.md#oh_preferencesvalue_getint64array)、[OH_PreferencesValue_GetDoubleArray()](../reference/apis-arkdata/capi-oh-preferences-value-h.md#oh_preferencesvalue_getdoublearray)和[OH_PreferencesValue_GetBlob()](../reference/apis-arkdata/capi-oh-preferences-value-h.md#oh_preferencesvalue_getblob)读取数据。
    <!--@[PreferencesValueSets](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/Preferences/PreferencesNDKSample/entry/src/main/cpp/napi_init.cpp)-->
    
    ``` C++
@@ -367,4 +346,15 @@ libohpreferences.so
    if (ret != PREFERENCES_OK) {
        // 错误处理
    }
+   ```
+
+7. 关闭Preferences实例。
+
+   调用[OH_Preferences_Close()](../reference/apis-arkdata/capi-oh-preferences-h.md#oh_preferences_close)关闭实例，关闭后将实例指针置空。
+   <!--@[PreferencesClose](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/Preferences/PreferencesNDKSample/entry/src/main/cpp/napi_init.cpp)-->
+   
+   ``` C++
+   // 6. 使用完Preferences实例后需要关闭实例，关闭后需要将指针置空。
+   (void)OH_Preferences_Close(preference);
+   preference = nullptr;
    ```

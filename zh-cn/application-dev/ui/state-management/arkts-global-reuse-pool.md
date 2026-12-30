@@ -25,7 +25,7 @@
 - 单个复用池可以为多个子组件提供服务，减少复用池的数量并提高复用率。
 - 开发者可以选择组件类的所有实例共享单个复用池（[shared](#复用池所有权模式)）还是每个实例拥有自己的池（[perInstance](#复用池所有权模式)）。
 - [IReusableInfo](../../reference/apis-arkui/js-apis-stateManagement.md#ireusableinfo)接口允许应用程序查询和限制缓存组件的数量，包括`reuseId`等信息。
-- [preRender](../../reference/apis-arkui/js-apis-stateManagement.md#prerender)接口允许提前创建可复用组件并将其放入复用池，加快初始渲染速度。
+- [preRender()](../../reference/apis-arkui/js-apis-stateManagement.md#prerender)接口允许提前创建可复用组件并将其放入复用池，加快初始渲染速度。
 - 复用组件在被回收或创建时，如果通过遍历父组件未找到匹配的全局复用池，则该组件会使用父组件中的默认复用池进行回收和复用。
 
 ## 基本概念
@@ -44,7 +44,7 @@
 | 预渲染 | 不支持 | `preRender`在首次使用前创建组件。 |
 | 内存管理 | 池生命周期与父实例绑定 | `shared`池持续存在直到所有拥有实例被销毁；`perInstance`池与单个实例绑定。 |
 | V1与V2混合 | 不支持 | `poolAccepts`可同时包含@Reusable复用组件和@ReusableV2复用组件。 |
-| 读取复用池状态 | 不支持 | [getReusableInfo](../../reference/apis-arkui/js-apis-stateManagement.md#getreusableinfo)可获取当前自定义组件的全局复用池的信息。 |
+| 读取复用池状态 | 不支持 | [getReusableInfo()](../../reference/apis-arkui/js-apis-stateManagement.md#getreusableinfo)可获取当前自定义组件的全局复用池的信息。 |
 
 ### @Reusable/@ReusableV2默认复用池的局限性
 
@@ -238,15 +238,15 @@ struct ChildComponentB {
 
 - @Component和@ComponentV2在配置`reusePool`和`poolAccepts`启用全局复用的同时，需要额外配置`freezeWhenInactive`参数，`freezeWhenInactive`参数的取值请参考[自定义组件冻结（V1）](./arkts-custom-components-freeze.md)或[自定义组件冻结（V2）](./arkts-custom-components-freezeV2.md)。
 
-- `getReusableInfo`和`preRender`仅在全局复用池实例上可用。它们不能在默认复用池的自定义组件上使用。
+- `getReusableInfo()`和`preRender()`仅在全局复用池实例上可用。它们不能在默认复用池的自定义组件上使用。
 
-- 将`IReusableInfo.maxCount`设置为小于当前`count`的值会导致异步清除。在延迟期间，`count`可能暂时超过`maxCount`。
+- 将`IReusableInfo.maxCount()`设置为小于当前`count`的值会导致异步清除。在延迟期间，`count`可能暂时超过`maxCount()`。
 
-- 使用`preRender`预渲染但不被任何池接受的组件会被创建并立即销毁。仅预渲染池配置为接受的组件。
+- 使用`preRender()`预渲染但不被任何池接受的组件会被创建并立即销毁。仅预渲染池配置为接受的组件。
 
-- 使用`"shared"`所有权时，只要拥有组件类的任何实例存在，池就会持续存在。如果拥有组件在应用程序的多个部分中使用，回收的组件可能会累积。使用`maxCount`来控制内存使用。
+- 使用`"shared"`所有权时，只要拥有组件类的任何实例存在，池就会持续存在。如果拥有组件在应用程序的多个部分中使用，回收的组件可能会累积。使用`maxCount()`来控制内存使用。
 
-- 建议不要在[aboutToRecycle](../../reference/apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttorecycle10)中修改会触发重新渲染的状态变量，因为组件此时正从UI树中移除。
+- 建议不要在[aboutToRecycle()](../../reference/apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttorecycle10)中修改会触发重新渲染的状态变量，因为组件此时正从UI树中移除。
 
 - 由于ArkTS语法限制，`poolAccepts`参数配置的自定义组件，必须在`poolAccepts`上方的代码中有定义或者从其他文件导入。如果在poolAccepts传入的组件在下方定义，则会编译报错，报错消息是“Class '...' used before its declaration.”。
 
@@ -505,11 +505,11 @@ ReusableChild aboutToReuse     // 从池中检索，@Consumer重连
 SubChild aboutToReuse          // 子树级联
 ```
 
-复用后，`aboutToReuse`回调设置`this.provide = 150`。[@Consumer](./arkts-new-provider-and-consumer.md)重连到Parent组件的[@Provider](./arkts-new-provider-and-consumer.md)。后续@Provider更新正确传播到复用的组件。
+复用后，`aboutToReuse()`回调设置`this.provide = 150`。[@Consumer](./arkts-new-provider-and-consumer.md)重连到Parent组件的[@Provider](./arkts-new-provider-and-consumer.md)。后续@Provider更新正确传播到复用的组件。
 
 ### 使用`getReusableInfo`检查和控制池
 
-此示例演示如何使用`getReusableInfo`接口在运行时检查池状态和控制缓存大小。
+此示例演示如何使用`getReusableInfo()`接口在运行时检查池状态和控制缓存大小。
 
 <!-- @[GlobalReusePoolGet](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/GlobalReuse/entry/src/main/ets/pages/GlobalReusePoolGet.ets) -->
 
@@ -741,7 +741,7 @@ getReusableInfo(LegacyComp): count=0, maxCount=0
 
 ### 使用`reuseId`控制缓存大小
 
-当使用不同的`reuseId`值回收组件时，相同reuseId的复用组件在全局复用池中分区存放，可以通过`getReusableInfo`接口返回每个reuseId分区的信息。
+当使用不同的`reuseId`值回收组件时，相同reuseId的复用组件在全局复用池中分区存放，可以通过`getReusableInfo()`接口返回每个reuseId分区的信息。
 
 <!-- @[GlobalReusePoolReuseID](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/GlobalReuse/entry/src/main/ets/pages/GlobalReusePoolReuseID.ets) -->
 
@@ -860,8 +860,8 @@ struct PoolOwner {
 ```
 
 全部重新打开：
-- A和C触发`aboutToReuse`（从池中复用）。
-- B触发`aboutToAppear`（新实例）。
+- A和C触发`aboutToReuse()`（从池中复用）。
+- B触发`aboutToAppear()`（新实例）。
 
 查询不存在的reuseId（例如，`pool.getReusableInfo(TestChild, 'X')`）返回单个对象，其中`count: 0, maxCount: 100`。
 
@@ -996,7 +996,7 @@ ReusableLeaf aboutToReuse       // 从EntryComp的复用池中取出
 
 ### 使用`preRender`预渲染组件
 
-`preRender`用于提前创建可复用组件实例并将其放入复用池，后续创建时可直接复用。
+`preRender()`用于提前创建可复用组件实例并将其放入复用池，后续创建时可直接复用。
 
 <!-- @[GlobalReusePoolPrerender](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/GlobalReuse/entry/src/main/ets/pages/GlobalReusePoolPrerender.ets) -->
 
@@ -1084,7 +1084,7 @@ struct CompA {
 
 执行序列：
 
-1. 启动时，`Index.aboutToAppear()`通过`UIUtils.getCustomComponentContext(this).getReusePool()`获取池并调用`preRender`。`preRender`作为空闲任务异步执行：它调用@Builder函数，创建`ReusableComponent`实例。
+1. 启动时，`Index.aboutToAppear()`通过`UIUtils.getCustomComponentContext(this).getReusePool()`获取池并调用`preRender()`。`preRender()`作为空闲任务异步执行：它调用@Builder函数，创建`ReusableComponent`实例。
 2. 预渲染的`ReusableComponent`被回收到`Index`的复用池中。预渲染完成打印日志。
    ```plaintext
    ReusableComponent preRender completes
@@ -1094,7 +1094,7 @@ struct CompA {
    ReusableComponent reuse pool count=1
    ```
 4. 点击`Switch`按钮设置`onUIFullyLoaded = true`，这会触发`CompA`的重新渲染。
-5. `CompA`的if条件变为true。框架创建`ReusableComponent`时，能找到`Index`上的全局复用池，并取出预渲染的实例。`aboutToAppear`触发，组件被复用，无需重新创建，然后执行build展开。
+5. `CompA`的if条件变为true。框架创建`ReusableComponent`时，能找到`Index`上的全局复用池，并取出预渲染的实例。`aboutToAppear()`触发，组件被复用，无需重新创建，然后执行build展开。
    ```plaintext
    ReusableComponent aboutToAppear
    ```
@@ -1105,4 +1105,4 @@ struct CompA {
 
 >**说明：**
 >
-> `preRender`仅将池配置为接受的组件放入其中。预渲染复用池不接受的组件会立即创建并销毁。预渲染期间不会从全局池中复用组件；复用池仅接受新创建的实例。
+> `preRender()`仅将池配置为接受的组件放入其中。预渲染复用池不接受的组件会立即创建并销毁。预渲染期间不会从全局池中复用组件；复用池仅接受新创建的实例。

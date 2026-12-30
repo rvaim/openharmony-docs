@@ -43,7 +43,7 @@ onCreate(want: Want): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| want | [Want](../apis-ability-kit/js-apis-application-want.md#want) | 是 | 表示创建打印扩展时传入的Want意图信息，包含调用方指定的信息（如action、uri等），用于初始化打印扩展能力。 |
+| want | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是 | 表示创建打印扩展时传入的Want意图信息，包含调用方指定的信息（如action、uri等），用于初始化打印扩展能力。 |
 
 **示例：**
 
@@ -251,11 +251,14 @@ import { print, PrintExtensionAbility } from '@kit.BasicServicesKit';
 export default class CustomPrintExtension extends PrintExtensionAbility {
     onRequestPrinterCapability(printerId: number): print.PrinterCapability {
         console.info('onRequestPrinterCapability enter');
-        // ...
+        // 根据printerId返回对应打印机的能力信息，能力值须与该打印机真实支持的情况一致。
+        // 能力的具体获取由扩展内部实现，此处以支持彩色、长边双面、A4纸张的打印机为例。
         const printerCapability: print.PrinterCapability = {
-            colorMode: 1,
-            duplexMode: 1,
-            pageSize: []
+            colorMode: print.PrintColorMode.COLOR_MODE_COLOR,
+            duplexMode: print.PrintDuplexMode.DUPLEX_MODE_LONG_EDGE,
+            pageSize: [
+                { id: 'ISO_A4', name: 'iso_a4_210x297mm', width: 8268, height: 11692 }
+            ]
         };
         return printerCapability;
     }

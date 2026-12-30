@@ -1571,7 +1571,7 @@ try {
 
 ## Service
 
-Refers the NearLink service.
+Represents the NearLink service.
 
 **Since:** 26.0.0
 

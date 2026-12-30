@@ -5,6 +5,7 @@
 <!--Designer: @w00373942-->
 <!--Tester: @dong-dongzhen-->
 <!--Adviser: @hu-zhiqiang1-->
+<!-- md-trans-meta sourceCommit=f319a1f5f4fb3dc589c0619d1ee8f7eaf4bd8837 translatedAt=2026-12-22T08:24:47.797Z pushedAt=2026-12-22T08:53:06.527Z nl=1 -->
 
 ## Overview
 
@@ -57,7 +58,7 @@ Provides the enum variables, structures, and macros used in the SCSI Peripheral 
 | Name| typedef Keyword| Description|
 | -- | -- | -- |
 | [ScsiPeripheral_DdkErrCode](#scsiperipheral_ddkerrcode) | ScsiPeripheral_DdkErrCode | Enumerates the SCSI Peripheral DDK error codes.|
-| [ScsiPeripheral_Status](#scsiperipheral_status) | ScsiPeripheral_Status | Enumerates the SCSI status codes used for the response.|
+| [ScsiPeripheral_Status](#scsiperipheral_status) | ScsiPeripheral_Status | Enumerates the SCSI statuses used for the response.|
 
 ## Enum Description
 
@@ -94,7 +95,7 @@ enum ScsiPeripheral_Status
 
 **Description**
 
-Enumerates the SCSI status codes used for the response.
+Enumerates the SCSI statuses used for the response.
 
 **Since**: 18
 
@@ -108,3 +109,5 @@ Enumerates the SCSI status codes used for the response.
 | SCSIPERIPHERAL_STATUS_TASK_SET_FULL = 0x28 | Task set already full.|
 | SCSIPERIPHERAL_STATUS_ACA_ACTIVE = 0x30 | ACA activity status.|
 | SCSIPERIPHERAL_STATUS_TASK_ABORTED = 0x40 | Task aborted.|
+
+

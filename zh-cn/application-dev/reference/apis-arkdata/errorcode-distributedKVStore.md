@@ -39,7 +39,7 @@ Over max limits.
 
 **错误描述**
 
-数据库订阅数目或打开结果集数目超过最大支持上限，当前最大限制数目都是8。
+数据库订阅数目或打开结果集数目超过最大支持上限，当前最大限制数目均为8。
 
 **可能原因**
 
@@ -70,7 +70,7 @@ Open existed database with changed options.
 **处理步骤**
 
 1. 新建数据库前，请检查数据库名称storeId不与已创建数据库的storeId重名。
-2. 期望改变已创建数据库的options参数配置时，当前不支持该操作，请自行删除数据库后使用新的options参数重新创建。
+2. 期望改变已创建数据库的options参数配置时，当前不支持该操作，请调用[deleteKVStore()](js-apis-distributedKVStore.md#deletekvstore)接口删除数据库后，使用新的options参数重新创建。
 
 ## 15100003 数据库损坏
 
@@ -99,7 +99,7 @@ Not found.
 
 **错误描述**
 
-该错误码表示在调用[deleteKVStore()](js-apis-distributedKVStore.md#deletekvstore)、[sync()](js-apis-distributedKVStore.md#sync)、[get()](js-apis-distributedKVStore.md#get)等接口时，未找到相关数据。
+该错误码表示在调用[deleteKVStore()](js-apis-distributedKVStore.md#deletekvstore)、[get()](js-apis-distributedKVStore.md#get)、[sync()](js-apis-distributedKVStore.md#sync)等接口时，未找到相关数据。
 
 **可能原因**
 
@@ -122,7 +122,7 @@ Database or result set already closed.
 
 **错误描述**
 
-该错误码表示在调用数据库或查询结果集相关接口时，数据库或查询结果集处于关闭状态。
+该错误码表示在调用[put()](js-apis-distributedKVStore.md#put)、[delete()](js-apis-distributedKVStore.md#delete)、[get()](js-apis-distributedKVStore.md#get)、[getResultSet()](js-apis-distributedKVStore.md#getresultset)等数据库或查询结果集相关接口时，数据库或查询结果集处于关闭状态。
 
 **可能原因**
 

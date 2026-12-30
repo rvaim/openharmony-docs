@@ -4,7 +4,7 @@
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=883e39708e886a1000755db60566db5f3eb7094e translatedAt=2026-12-21T02:15:58.709Z pushedAt=2026-12-21T02:30:37.834Z nl=1 -->
 
 The module provides APIs for image processing based on the [Sendable](../../arkts-utils/arkts-sendable.md) object. You can use the APIs to create a PixelMap object with specified properties or read pixels of an image (or even in a region of an image).
@@ -399,7 +399,7 @@ type ISendable = lang.ISendable
 
 Provides APIs to read or write image data and obtain image information. It also supports image transformation (scaling, translation, rotation, flipping, and cropping), setting opacity, extracting the alpha channel, and setting the color space. This method is applicable to scenarios that require pixel-level data operations, such as image processing, image editing, and image display. Before calling any API in **PixelMap**, create a **PixelMap** object by passing in pixel data using [sendableImage.createPixelMap](#sendableimagecreatepixelmap). Currently, the maximum size of a serialized pixel map is 128 MB. A larger size will cause a display failure. The size is calculated as follows: Width × Height × Bytes each pixel. For details, see [PixelMapFormat](arkts-apis-image-e.md#pixelmapformat7).
 
-The **PixelMap** object under **sendableImage** supports the **sendable** attribute and sharing of the worker thread. The [sendableImage.convertToPixelMap](#sendableimageconverttopixelmap) method can be used to convert a **PixelMap** object in **sendableImage** to a **PixelMap** object in **image**, and vise versa. After the conversion, the APIs of the original object cannot be called. Otherwise, error 501 is reported. When processing a **PixelMap** object across threads, you need to consider the multithreaded problem.
+The **PixelMap** object under **sendableImage** supports the **sendable** attribute and sharing of the worker thread. The [sendableImage.convertToPixelMap](#sendableimageconverttopixelmap) method can be used to convert a **PixelMap** object in **sendableImage** to a **PixelMap** object in **image**, and vice versa. After the conversion, the APIs of the original object cannot be called. Otherwise, error 501 is reported. When processing a **PixelMap** object across threads, you need to consider the multithreaded problem.
 
 Images occupy a large amount of memory. When you finish using a **PixelMap** instance, call [release](#release) to free the memory promptly. Before releasing the instance, ensure that all asynchronous operations associated with the instance have finished and the instance is no longer needed.
 

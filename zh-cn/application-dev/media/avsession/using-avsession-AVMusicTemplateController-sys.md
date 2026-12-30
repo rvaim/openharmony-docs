@@ -12,7 +12,7 @@ status: active
 <!--Owner: @gcw_gyH0B0hP-->
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chen-gong1-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 从API版本23开始，支持通过创建音频模板控制器，实现对接入音频模板的其他媒体应用提供统一的UI界面管理（播放列表、收藏列表、媒体详情等）以及媒体播控操作（播放、暂停、搜索、收藏等）的功能。该文档介绍音频模板系统接口能力及开发基本流程，包括监听媒体应用接入音频模板、查询媒体应用业务数据、给媒体应用下发操作指令等，媒体应用接入请参考文档[使用音频模板](using-avsession-AVMusicTemplate.md)。
 
@@ -38,10 +38,10 @@ status: active
 
 1. 创建音频模板控制器（为每个接入音频模板的媒体应用创建一个音频模板控制器，不需要重复创建），监听音频模板创建和销毁状态，同步创建和销毁音频模板控制器。需要用到如下接口：
 
-   - [createAVMusicTemplateController](../../reference/apis-avsession-kit/js-apis-avMusicTemplate-sys.md#avmusictemplatecreateavmusictemplatecontroller)：创建音频模板控制器。需要sessionId参数。
-   - [getAllAVMusicTemplateDescriptors](../../reference/apis-avsession-kit/js-apis-avMusicTemplate-sys.md#avmusictemplategetallavmusictemplatedescriptors)：获取所有的音频模板描述。由于媒体应用创建音频模板可能发生在进程启动之前，所以无法通过音频模板创建事件获取sessionId。可在进程启动后，通过该方法获取sessionId。
-   - [onAVMusicTemplateCreate](../../reference/apis-avsession-kit/js-apis-avMusicTemplate-sys.md#avmusictemplateonavmusictemplatecreate)：监听音频模板创建事件。
-   - [onAVMusicTemplateDestroy](../../reference/apis-avsession-kit/js-apis-avMusicTemplate-sys.md#avmusictemplateonavmusictemplatedestroy)：监听音频模板销毁事件。
+   - [createAVMusicTemplateController()](../../reference/apis-avsession-kit/js-apis-avMusicTemplate-sys.md#avmusictemplatecreateavmusictemplatecontroller)：创建音频模板控制器。需要sessionId参数。
+   - [getAllAVMusicTemplateDescriptors()](../../reference/apis-avsession-kit/js-apis-avMusicTemplate-sys.md#avmusictemplategetallavmusictemplatedescriptors)：获取所有的音频模板描述。由于媒体应用创建音频模板可能发生在进程启动之前，所以无法通过音频模板创建事件获取sessionId。可在进程启动后，通过该方法获取sessionId。
+   - [onAVMusicTemplateCreate()](../../reference/apis-avsession-kit/js-apis-avMusicTemplate-sys.md#avmusictemplateonavmusictemplatecreate)：监听音频模板创建事件。
+   - [onAVMusicTemplateDestroy()](../../reference/apis-avsession-kit/js-apis-avMusicTemplate-sys.md#avmusictemplateonavmusictemplatedestroy)：监听音频模板销毁事件。
 
    ``` TypeScript
    import { avMusicTemplate } from '@kit.AVSessionKit';
@@ -229,7 +229,7 @@ status: active
 
 2. 音频模板系统可查询媒体应用提供的数据，用于界面展示。查询接口详情请查看[AVMusicTemplateController](../../reference/apis-avsession-kit/arkts-apis-avMusicTemplate-AVMusicTemplateController.md)。
 
-   例如，实现音频模板系统主界面显示需要先调用接口[queryMainTabs](../../reference/apis-avsession-kit/arkts-apis-avMusicTemplate-AVMusicTemplateController.md#querymaintabs)获取媒体应用主标签数据，再调用接口[queryMediaTabContent](../../reference/apis-avsession-kit/arkts-apis-avMusicTemplate-AVMusicTemplateController.md#querymediatabcontent)获取媒体应用标签页内容。
+   例如，实现音频模板系统主界面显示需要先调用接口[queryMainTabs()](../../reference/apis-avsession-kit/arkts-apis-avMusicTemplate-AVMusicTemplateController.md#querymaintabs)获取媒体应用主标签数据，再调用接口[queryMediaTabContent()](../../reference/apis-avsession-kit/arkts-apis-avMusicTemplate-AVMusicTemplateController.md#querymediatabcontent)获取媒体应用标签页内容。
 
    ``` TypeScript
    import { avMusicTemplate } from '@kit.AVSessionKit';
@@ -281,7 +281,7 @@ status: active
 
 3. 下发媒体操作指令。音频模板系统根据操作下发指令给媒体应用。下发指令接口详情请查看[AVMusicTemplateController](../../reference/apis-avsession-kit/arkts-apis-avMusicTemplate-AVMusicTemplateController.md)。
 
-   例如，搜播需要调用接口[playForSearch](../../reference/apis-avsession-kit/arkts-apis-avMusicTemplate-AVMusicTemplateController.md#playforsearch)下发搜播指令给媒体应用（该接口支持音视频，示例仅以音频为例）。视频需将参数实体类SearchPlayInfo的成员变量更换为SearchPlayVideoInfo类型的videoInfo。
+   例如，搜播需要调用接口[playForSearch()](../../reference/apis-avsession-kit/arkts-apis-avMusicTemplate-AVMusicTemplateController.md#playforsearch)下发搜播指令给媒体应用（该接口支持音视频，示例仅以音频为例）。视频需将参数实体类SearchPlayInfo的成员变量更换为SearchPlayVideoInfo类型的videoInfo。
 
    ``` TypeScript
    import { avMusicTemplate } from '@kit.AVSessionKit';
@@ -330,7 +330,7 @@ status: active
 
 4. 在不能实时获取数据的场景下（登录、下载等），音频模板系统需要注册监听，接收媒体应用主动同步过来的数据。监听接口详情请查看[AVMusicTemplateController](../../reference/apis-avsession-kit/arkts-apis-avMusicTemplate-AVMusicTemplateController.md)。
 
-   例如，在登录导致用户信息变化的场景下，需要注册监听[onUserInfoChange](../../reference/apis-avsession-kit/arkts-apis-avMusicTemplate-AVMusicTemplateController.md#onuserinfochange)。因为用户在音频模板系统界面扫码登录时，登录状态仅媒体应用可感知。
+   例如，在登录导致用户信息变化的场景下，需要注册监听[onUserInfoChange()](../../reference/apis-avsession-kit/arkts-apis-avMusicTemplate-AVMusicTemplateController.md#onuserinfochange)。因为用户在音频模板系统界面扫码登录时，登录状态仅媒体应用可感知。
 
    ``` TypeScript
    import { avMusicTemplate } from '@kit.AVSessionKit';

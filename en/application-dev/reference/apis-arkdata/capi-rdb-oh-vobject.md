@@ -58,7 +58,7 @@ Converts a single parameter or array of type int64_t to a value of type **OH_VOb
 | Name                 | Description                                                        |
 | ----------------------- | ------------------------------------------------------------ |
 | OH_VObject *valueObject | Pointer to the **OH_VObject** instance.                              |
-| int64_t *value          | Pointer to the data to covert.               |
+| int64_t *value          | Pointer to the data to convert.               |
 | uint32_t count          | If **value** points to a single parameter, **count** is **1**. If **value** points to an array, **count** specifies the length of the array.|
 
 **Returns**
@@ -88,7 +88,7 @@ Converts a single parameter or an array of the double type into a value of the O
 | Name                 | Description                                                        |
 | ----------------------- | ------------------------------------------------------------ |
 | OH_VObject *valueObject | Pointer to the **OH_VObject** instance.                              |
-| double *value           | Pointer to the data to covert.                |
+| double *value           | Pointer to the data to convert.                |
 | uint32_t count          | If **value** points to a single parameter, **count** is **1**. If **value** points to an array, **count** specifies the length of the array.|
 
 **Returns**

@@ -61,7 +61,7 @@ getRangingCapability(): Promise&lt;RangingCapabilitySupported&gt;
 
 Queries the ranging capability type supported by the local device. This API uses a promise to return the result.
 
-- You are advised to call [isRangingSupported](#rangingisrangingsupported) to check whether the local device supports ranging first. The fusion connectivity ranging feature can be used only when range is supported.
+- You are advised to call [isRangingSupported](#rangingisrangingsupported) to check whether the local device supports ranging first. The fusion connectivity ranging feature can be used only when ranging is supported.
 - If the query is successful, a promise is used to return whether the ranging capability type is supported. You can call [startRanging](#rangingcapabilitysupported) to start NearLink [High Accuracy Distance Measurement (HADM)](../../connectivity/fusion-connectivity/fusion-connectivity-terminology.md#high-accuracy-distance-measurement-hadm) ranging or call [startPassiveRanging](#rangingstartranging) to start passive ranging only when the value of [nearlinkHadm](#rangingstartpassiveranging) is **true**.
 
 **Since**: 26.0.0

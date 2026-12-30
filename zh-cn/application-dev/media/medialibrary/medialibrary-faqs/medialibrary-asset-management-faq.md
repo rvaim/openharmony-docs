@@ -12,7 +12,7 @@ status: active
 <!--Owner: @TristanMVP-->
 <!--Designer: @AnakinJiang-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 [Media Library Kit](../photoAccessHelper-overview.md)（媒体文件管理服务）提供了媒体资源的管理能力，开发者可以访问和修改相册中的媒体信息。
 

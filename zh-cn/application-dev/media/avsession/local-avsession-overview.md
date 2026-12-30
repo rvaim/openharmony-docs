@@ -12,7 +12,7 @@ status: active
 <!--Owner: @gcw_7KSyM10J; @devil_red-->
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 ## 交互过程
 
@@ -104,9 +104,8 @@ async function createController() {
 
 更多关于AVSessionManager的方法，请参考API文档：[模块描述](../../reference/apis-avsession-kit/arkts-apis-avsession.md)。
 
-## 相关主题推荐
+## 相关资源
 
 - [AVSession Kit简介](avsession-overview.md)
 - [媒体会话提供方(ArkTS)](using-avsession-developer.md)
 - [媒体会话控制方](using-avsession-controller.md)
-- [AVSession Kit指南配套示例代码](avsession-kit-samples.md)

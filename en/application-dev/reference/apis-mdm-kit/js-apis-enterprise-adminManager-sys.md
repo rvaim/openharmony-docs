@@ -1578,6 +1578,6 @@ Represents the running mode of a device administrator application.
 
 | Name               | Value | Description   |
 | ----------------- | ---- | ----- |
-| DEFAULT  | 0 | Default user running mode, indicating that the application runs under the default user (user after the first device powered-on).|
+| DEFAULT  | 0 | Default user running mode, indicating that the application runs under the default user (user after the first device power-on).|
 | MULTI_USER   | 1 | Multi-user running mode, indicating that the application runs under multiple users at the same time.|
 

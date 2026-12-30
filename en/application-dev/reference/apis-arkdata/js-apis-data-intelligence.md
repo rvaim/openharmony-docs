@@ -35,7 +35,7 @@ Obtains a text embedding model. This API uses a promise to return the result.
 
 | Name      | Type                                   | Mandatory| Description                              |
 | ------------ | --------------------------------------- | ---- | :--------------------------------- |
-| config | [ModelConfig](#modelconfig) | Yes  | Configuration of the embedded model to obtain.|
+| config | [ModelConfig](#modelconfig) | Yes  | Configuration of the embedding model to obtain.|
 
 **Return value**
 
@@ -124,7 +124,7 @@ Obtains an image embedding model. This API uses a promise to return the result.
 
 | Name      | Type                                   | Mandatory| Description                              |
 | ------------ | --------------------------------------- | ---- | :--------------------------------- |
-| config | [ModelConfig](#modelconfig) | Yes  | Configuration of the embedded model to obtain.|
+| config | [ModelConfig](#modelconfig) | Yes  | Configuration of the embedding model to obtain.|
 
 **Return value**
 
@@ -220,7 +220,7 @@ intelligence.splitText(textToSplit, splitConfig)
 
 ## ModelConfig
 
-Represents the configuration an embedded model.
+Represents the configuration an embedding model.
 
 **System capability**: SystemCapability.DistributedDataManager.DataIntelligence.Core
 

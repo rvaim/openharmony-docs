@@ -11,7 +11,7 @@ status: active
 <!--Owner: @songshenke-->
 <!--Designer: @hao-liangfei-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=59748fbc7c4257be14f270b1a2306c92b008e6fb translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 This module provides capabilities for managing playback volume, covering system volume, application volume, and audio stream volume.

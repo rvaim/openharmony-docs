@@ -1,3 +1,11 @@
+---
+kits: ["Network Kit / 网络服务"]
+description: "介绍如何在C/C++中使用TCP流量重定向能力，将匹配规则的流量引导至指定代理服务器，并支持通过五元组查询流量所属进程信息，支持API 26.0.0及以上版本设备。"
+keywords: [流量重定向, TCP流量, 代理服务器, 五元组, QueryProcess, C/C++, Native开发]
+doctype: guide
+status: active
+---
+
 # 重定向网络流量(C/C++)
 <!--Kit: Network Kit-->
 <!--Subsystem: Communication-->
@@ -318,7 +326,7 @@ struct QueryArgs {
 static std::string ParseQueryArgsFromNapi(napi_env env, const napi_value args[], QueryArgs& queryArgs)
 {
     // 从 JS参数中解析五元组（源/目的IP、端口、协议）
-    int ardIdxDstIp = 2;
+    int argIdxDstIp = 2;
     int argIdxDstPort = 3;
     int argIdxProtocol = 4;
     size_t srcIpLen = 0;
@@ -326,13 +334,13 @@ static std::string ParseQueryArgsFromNapi(napi_env env, const napi_value args[],
 
     // 获取源IP与目的IP字符串长度
     napi_get_value_string_utf8(env, args[0], nullptr, 0, &srcIpLen);
-    napi_get_value_string_utf8(env, args[ardIdxDstIp], nullptr, 0, &dstIpLen);
+    napi_get_value_string_utf8(env, args[argIdxDstIp], nullptr, 0, &dstIpLen);
 
     std::vector<char> srcIpBuf(srcIpLen + 1);
     std::vector<char> dstIpBuf(dstIpLen + 1);
 
     napi_get_value_string_utf8(env, args[0], srcIpBuf.data(), srcIpBuf.size(), &srcIpLen);
-    napi_get_value_string_utf8(env, args[ardIdxDstIp], dstIpBuf.data(), dstIpBuf.size(), &dstIpLen);
+    napi_get_value_string_utf8(env, args[argIdxDstIp], dstIpBuf.data(), dstIpBuf.size(), &dstIpLen);
 
     queryArgs.srcIp = srcIpBuf.data();
     queryArgs.dstIp = dstIpBuf.data();

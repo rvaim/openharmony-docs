@@ -28,7 +28,7 @@ The struct describes the Protection System Specific Header (PSSH) data for a DRM
 
 | Name| Description|
 | -- | -- |
-| uint8_t uuid[DRM_UUID_LEN] | UUID (Universal Unique Identifier) of the DRM system, used to uniquely identify a DRM content protection system. The UUID is 16 bytes long and is assigned by the DRM solution provider. |
+| uint8_t uuid[DRM_UUID_LEN] | UUID (Universally Unique Identifier) of the DRM system, used to uniquely identify a DRM content protection system. The UUID is 16 bytes long and is assigned by the DRM solution provider. |
 | int32_t dataLen | Length of the PSSH data, indicating the number of valid bytes in the data array. The unit is byte, and the value range is [0, MAX_PSSH_DATA_LEN]. |
 | uint8_t data[MAX_PSSH_DATA_LEN] | PSSH data, which contains DRM system-specific initialization data. The data format usually contains information such as the key ID and content ID. The array length is defined by the MAX_PSSH_DATA_LEN macro. |
 

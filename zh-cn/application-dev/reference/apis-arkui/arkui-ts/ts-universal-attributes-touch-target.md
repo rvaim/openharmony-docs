@@ -19,7 +19,7 @@
 
 responseRegion(value: Array&lt;Rectangle&gt; | Rectangle): T
 
-设置一个或多个触摸热区。调用[responseRegionList](#responseregionlist22)接口时，该接口不再生效。从API版本26.0.0开始，未主动设置时[Button](./ts-basic-components-button.md)、[Button模式的Toggle](./ts-basic-components-toggle.md)、[Select](./ts-basic-components-select.md)、[Chip](./ohos-arkui-advanced-Chip.md)和[ChipGroup](./ohos-arkui-advanced-ChipGroup.md)组件的触摸热区默认最小高度从28vp变更为32vp。该变更仅影响触摸命中范围，不影响组件实际显示高度。
+设置一个或多个触摸热区。调用[responseRegionList()](#responseregionlist22)接口时，该接口不再生效。从API版本26.0.0开始，未主动设置时[Button](./ts-basic-components-button.md)、[Button模式的Toggle](./ts-basic-components-toggle.md)、[Select](./ts-basic-components-select.md)、[Chip](./ohos-arkui-advanced-Chip.md)和[ChipGroup](./ohos-arkui-advanced-ChipGroup.md)组件的触摸热区默认最小高度从28vp变更为32vp。该变更仅影响触摸命中范围，不影响组件实际显示高度。
 
 **卡片能力：** 从API version 9开始，该接口支持在ArkTS卡片中使用。
 
@@ -43,7 +43,7 @@ responseRegion(value: Array&lt;Rectangle&gt; | Rectangle): T
 
 mouseResponseRegion(value: Array&lt;Rectangle&gt; | Rectangle): T
 
-设置一个或多个鼠标触摸热区。调用[responseRegionList](#responseregionlist22)接口时，该接口不再生效。
+设置一个或多个鼠标触摸热区。调用[responseRegionList()](#responseregionlist22)接口时，该接口不再生效。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -67,7 +67,7 @@ mouseResponseRegion(value: Array&lt;Rectangle&gt; | Rectangle): T
 
 responseRegionList(regions: Array&lt;ResponseRegion&gt;): T
 
-设置组件的触摸热区列表。调用该接口时，[responseRegion](#responseregion)与[mouseResponseRegion](#mouseresponseregion10)接口不再生效。
+设置组件的触摸热区列表。调用该接口时，[responseRegion()](#responseregion)与[mouseResponseRegion()](#mouseresponseregion10)接口不再生效。
 
 **原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。
 
@@ -120,7 +120,7 @@ responseRegionList(regions: Array&lt;ResponseRegion&gt;): T
 
   >  **说明：**
   >
-  > - 当父组件设置[clip](ts-universal-attributes-sharp-clipping.md#clip12)为true时，子组件的响应会受到父组件触摸热区的影响，不在父组件触摸热区内的子组件无法响应手势和事件。
+  > - 当父组件设置[clip()](ts-universal-attributes-sharp-clipping.md#clip12)为true时，子组件的响应会受到父组件触摸热区的影响，不在父组件触摸热区内的子组件无法响应手势和事件。
   >
   > - 如果触摸热区未配置输入工具类型、触摸位置或大小，对应项采用默认值。
   >
@@ -214,7 +214,7 @@ struct TouchTargetExample {
 
 ### 示例2（通过responseRegionList接口设置触摸热区）
 
-该示例通过[responseRegionList](#responseregionlist22)设置按钮的触摸热区以响应点击事件。
+该示例通过[responseRegionList()](#responseregionlist22)设置按钮的触摸热区以响应点击事件。
 
 从API version 22开始，新增responseRegionList接口。
 
@@ -272,7 +272,7 @@ struct TouchTargetExample {
 
 ### 示例3（设置鼠标的触摸热区以响应点击事件）
 
-该示例通过[mouseResponseRegion](#mouseresponseregion10)设置鼠标的触摸热区以响应点击事件。
+该示例通过[mouseResponseRegion()](#mouseresponseregion10)设置鼠标的触摸热区以响应点击事件。
 
 ```ts
 // xxx.ets

@@ -126,8 +126,8 @@ function createPair<T, U>(first: T, second: U): [T, U] {
   return [first, second];
 }
 
-let pair1: [string, number] = createPair<string, number>('Age', 25);
-let pair2: [string, number] = createPair('Height', 180); // 自动推断为 [string, number]
+let pair1: [string, number] = createPair<string, number>('Age', 25); // 显式指定类型参数
+let pair2: [string, number] = createPair('Height', 180); // 省略类型参数，由编译器根据实参推断 T=string、U=number
 
 console.info(`${pair1[0]}: ${pair1[1]}`); // 'Age: 25'
 console.info(`${pair2[0]}: ${pair2[1]}`); // 'Height: 180'
@@ -650,8 +650,6 @@ ArkTS泛型默认不变，型变关系需通过`in`/`out`/`in out`显式标注�
 ### 子类型约束
 
 通过`extends`对类型参数施加约束：用`<T extends SomeInterface>`要求类型参数为指定接口或类的子类型，不满足则编译报错，使泛型在灵活性与类型安全间取得平衡。将类型参数约束为某个接口或类后，泛型函数内即可调用该接口定义的成员。
-
-<!-- @[ts_generic_constraint_serializable](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Generics.ts) -->
 
 ``` TypeScript
 interface Serializable {

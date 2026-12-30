@@ -6,7 +6,7 @@
 <!--Tester: @songyanhong-->
 <!--Adviser: @zhang_yixin13-->
 
-[\@CustomEnv](../reference/apis-arkui/arkui-ts/ts-custom-env-property.md#customenv)可用于获取自定义环境变量。开发者可通过[WithEnv](../reference/apis-arkui/arkui-ts/ts-container-with-env.md)组件的[.customEnv](../reference/apis-arkui/arkui-ts/ts-container-with-env.md#customenv)接口设置自定义环境变量，在子组件中通过[\@CustomEnv](../reference/apis-arkui/arkui-ts/ts-custom-env-property.md#customenv)装饰器读取相同[CustomEnvKey\<S\>](../reference/apis-arkui/arkui-ts/ts-custom-env-property.md#customenvkeys)对应的变量值。该机制实现了组件树间的数据透传，使父子组件能基于环境变量进行联动，同时保持代码解耦。
+[\@CustomEnv](../reference/apis-arkui/arkui-ts/ts-custom-env-property.md#customenv)可用于获取自定义环境变量。开发者可通过[WithEnv](../reference/apis-arkui/arkui-ts/ts-container-with-env.md)组件的[.customEnv()](../reference/apis-arkui/arkui-ts/ts-container-with-env.md#customenv)接口设置自定义环境变量，在子组件中通过[\@CustomEnv](../reference/apis-arkui/arkui-ts/ts-custom-env-property.md#customenv)装饰器读取相同[CustomEnvKey\<S\>](../reference/apis-arkui/arkui-ts/ts-custom-env-property.md#customenvkeys)对应的变量值。该机制实现了组件树间的数据透传，使父子组件能基于环境变量进行联动，同时保持代码解耦。
 
 >**说明：**
 >
@@ -181,6 +181,11 @@ struct Child {
   }
 }
 ```
+
+- 在\@ComponentV2中，当[WithEnv.customEnv](../reference/apis-arkui/arkui-ts/ts-container-with-env.md#customenv)为\@CustomEnv装饰的变量提供值时，使用[\@Monitor](./state-management/arkts-new-monitor.md)监听该变量或在[\@Computed](./state-management/arkts-new-computed.md)中读取该变量有以下限制。
+  - 组件构造时，\@Monitor记录该变量的本地初始值，\@Computed根据该值计算并缓存结果。
+  - 组件挂载到组件树后，直接读取\@CustomEnv装饰的变量可以获取WithEnv设置的值，但挂载操作不会更新\@Monitor和\@Computed的缓存。
+  - WithEnv更改该环境变量的值后，\@Monitor才会更新记录的值，\@Computed才会重新计算并更新缓存。首次触发\@Monitor回调时，`before`为该变量的本地初始值，`now`为变化后的值。
 
 ## \@CustomEnv初始化流程
 
@@ -560,9 +565,7 @@ struct MonitorChild {
 }
 ```
 
-在上面的示例中：
-
-点击'change message'更改message的值，将会触发\@Monitor装饰器的回调并输出对应日志。
+首次点击“change message”时，父组件将`message`从`20`改为`21`。由于\@Monitor在组件构造时记录的是子组件的本地初始值`0`，回调输出`message changed from 0 to 21`。再次点击时，回调输出`message changed from 21 to 22`。
 
 运行效果图如下。
 
@@ -647,7 +650,7 @@ struct FreezeChild {
 
 ### 装饰Array类型变量
 
-当装饰的对象是Array时，可以通过调用Array的接口`push`，`pop`，`shift`，`unshift`，`splice`，`copyWithin`，`fill`，`reverse`，`sort`更新Array中的数据。
+当装饰的对象是Array时，可以通过调用Array的接口`push()`，`pop()`，`shift()`，`unshift()`，`splice()`，`copyWithin()`，`fill()`，`reverse()`，`sort()`更新Array中的数据。
 
 <!-- @[CustomEnvArray](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomEnvSample/entry/src/main/ets/pages/CustomEnvSupportArrayPage.ets) -->
 ``` TypeScript
@@ -710,7 +713,7 @@ struct FruitPage {
 
 ### 装饰Date类型变量
 
-当装饰的对象是Date时，可通过调用Date的接口`setFullYear`，`setMonth`，`setDate`，`setHours`，`setMinutes`，`setSeconds`，`setMilliseconds`，`setTime`，`setUTCFullYear`，`setUTCMonth`，`setUTCDate`，`setUTCHours`，`setUTCMinutes`，`setUTCSeconds`，`setUTCMilliseconds`更新Date的属性。
+当装饰的对象是Date时，可通过调用Date的接口`setFullYear()`，`setMonth()`，`setDate()`，`setHours()`，`setMinutes()`，`setSeconds()`，`setMilliseconds()`，`setTime()`，`setUTCFullYear()`，`setUTCMonth()`，`setUTCDate()`，`setUTCHours()`，`setUTCMinutes()`，`setUTCSeconds()`，`setUTCMilliseconds()`更新Date的属性。
 
 <!-- @[CustomEnvDate](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomEnvSample/entry/src/main/ets/pages/CustomEnvSupportDatePage.ets) -->
 ``` TypeScript
@@ -765,7 +768,7 @@ struct DatePickerExample {
 
 ### 装饰Map类型变量
 
-当装饰的对象是Map时，可以通过调用Map的接口`set`，`clear`，`delete`更新Map中的数据。
+当装饰的对象是Map时，可以通过调用Map的接口`set()`，`clear()`，`delete()`更新Map中的数据。
 
 
 <!-- @[CustomEnvMap](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomEnvSample/entry/src/main/ets/pages/CustomEnvSupportMapPage.ets) -->
@@ -828,7 +831,7 @@ struct MapSample {
 
 ### 装饰Set类型变量
 
-当装饰的对象是Set时，可以通过调用Set的接口`add`，`clear`，`delete`更新Set中的数据。
+当装饰的对象是Set时，可以通过调用Set的接口`add()`，`clear()`，`delete()`更新Set中的数据。
 
 <!-- @[CustomEnvSet](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomEnvSample/entry/src/main/ets/pages/CustomEnvSupportSetPage.ets) -->
 ``` TypeScript
@@ -883,11 +886,9 @@ struct SetSample {
 
 ### \@CustomEnv的V1/V2混用
 
-\@CustomEnv可以在\@Component和\@ComponentV2中使用，其遵循[V1V2混用的基本规则](./state-management/arkts-v1-v2-mixusage.md)。\@CustomEnv装饰的变量传递给V1时，遵循V1状态变量装饰器不能接收[\@ObservedV2](./state-management/arkts-new-observedV2-and-trace.md)装饰的class的规则。\@CustomEnv装饰的变量传递给V2时，遵循V2只有[\@Param](./state-management/arkts-new-param.md)可以接收外部变量的规则。
+\@CustomEnv可以在\@Component和\@ComponentV2中使用，其遵循[V1V2混用的基本规则](./state-management/arkts-v1-v2-mixusage.md)。
 
-
-
-- \@CustomEnv装饰的变量传递给V1时，遵循V1状态变量装饰器不能接收\@ObservedV2装饰的class的规则。
+- \@CustomEnv装饰的变量传递给V1时，遵循V1状态变量装饰器不能接收[\@ObservedV2](./state-management/arkts-new-observedV2-and-trace.md)装饰的class的规则。
 
 <!-- @[V2ToV1Mix](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomEnvSample/entry/src/main/ets/pages/CustomEnvObservedV2MixV2ToV1Page.ets) -->
 ``` TypeScript
@@ -935,7 +936,7 @@ struct PageTwoChild {
 
 ![image](./figures/custom-env-13.png)
 
-- \@CustomEnv装饰的变量传递给V2时，遵循V2只有\@Param可以接收外部变量的规则。
+- \@CustomEnv装饰的变量传递给V2时，遵循V2只有[\@Param](./state-management/arkts-new-param.md)可以接收外部变量的规则。
 
 <!-- @[V1ToV2MixParam](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomEnvSample/entry/src/main/ets/pages/CustomEnvMixParamV1ToV2Page.ets) -->
 ``` TypeScript
@@ -983,7 +984,7 @@ struct PageOneChild {
 
 ![image](./figures/custom-env-14.gif)
 
-- \@CustomEnv提供状态管理V2的观察能力，当\@CustomEnv装饰的变量的类型被\@Observed装饰时，需要调用[enableV2Compatibility](../reference/apis-arkui/js-apis-stateManagement.md#enablev2compatibility19)使其具有观察类属性的能力，否则将无法观察类属性的变化。
+- \@CustomEnv提供状态管理V2的观察能力，当\@CustomEnv装饰的变量的类型被\@Observed装饰时，需要调用[enableV2Compatibility()](../reference/apis-arkui/js-apis-stateManagement.md#enablev2compatibility19)使其具有观察类属性的能力，否则将无法观察类属性的变化。
 
 <!-- @[CustomEnvWithenableV2Compatibility](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/CustomEnvSample/entry/src/main/ets/pages/CustomEnvObservedMixV2ToV1WithenableV2CompatibilityPage.ets) -->
 ``` TypeScript

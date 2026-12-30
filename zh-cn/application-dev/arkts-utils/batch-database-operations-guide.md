@@ -16,9 +16,21 @@ status: active
 
 ## 使用TaskPool进行频繁数据库操作
 
-对于需要频繁数据库操作的场景，由于读写数据库存在耗时，因此推荐在子线程中操作，避免阻塞UI线程。
+对于需要频繁操作数据库的场景，由于读写数据库存在耗时，因此推荐在子线程中操作，避免阻塞UI线程。通过ArkTS提供的TaskPool能力，可以将数据库操作任务移到子线程中。
 
-通过ArkTS提供的TaskPool能力，可以将数据库操作任务移到子线程中，实现如下。
+TaskPool的作用是为应用程序提供一个多线程的运行环境，降低整体资源的消耗、提高系统的整体性能，且开发者无需关心线程实例的生命周期。更多原理请参见[TaskPool简介](taskpool-introduction.md)。
+
+TaskPool运作机制示意图
+
+![TaskPool-Operating-Mechanism](./figures/TaskPool-Operating-Mechanism.png)
+
+TaskPool在处理I/O密集型任务时具有以下优势：
+
+1. 自动任务分发：TaskPool的线程池自动将任务分发到子线程执行，主线程可继续处理UI操作，无需开发者自行管理任务与线程的对应关系。
+
+2. 资源节约：TaskPool通过系统统一线程管理，结合动态调度及负载均衡算法节约系统资源。这也为I/O密集型任务提供了更优的系统资源环境。
+
+使用TaskPool进行频繁数据库操作的实现如下：
 
 1. 创建多个子任务，支持数据库的创建、插入、查询和清除等操作。
 
@@ -160,6 +172,10 @@ struct Index {
 
 由于数据库数据跨线程传递存在耗时，数据量较大时会占用UI主线程。推荐使用Sendable封装数据库数据，以降低跨线程开销。
 
+ArkTS提供了Sendable对象类型，它是一种可以在ArkTS并发实例间安全共享和传递的数据类型，支持引用传递来减少通信成本。更多内容请参见[Sendable的实现原理](arkts-sendable.md#sendable的实现原理)。
+
+使用Sendable进行大容量数据库操作的实现如下：
+
 1. 定义数据库中的数据格式，可以使用Sendable，以减少跨线程操作的耗时。
 
    <!-- @[define_data_format](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/ApplicationMultithreadingDevelopment/PracticalCases/entry/src/main/ets/managers/SharedValuesBucket.ets) -->
@@ -220,7 +236,7 @@ struct Index {
    }
    
    @Concurrent
-   async function insert(context: Context, valueBucketArray: Array<relationalStore.ValuesBucket>) {
+   async function insert(context: Context, valueBucketArray: collections.Array<SharedValuesBucket | undefined>) {
      const CONFIG: relationalStore.StoreConfig = {
        name: 'Store.db',
        securityLevel: relationalStore.SecurityLevel.S1,
@@ -405,6 +421,7 @@ struct Index {
    ``` TypeScript
    import { relationalStore, ValuesBucket } from '@kit.ArkData';
    import { collections, taskpool } from '@kit.ArkTS';
+   import { BusinessError } from '@kit.BasicServicesKit';
    import { IValueBucket, SharedValuesBucket } from './SharedValuesBucket';
    import { Material } from './Material';
    
@@ -431,7 +448,8 @@ struct Index {
        console.info('Create table test successfully!');
        return true;
      } catch (err) {
-       console.error(`Create db failed, code: ${err.code}, message: ${err.message}`);
+       let error = err as BusinessError;
+       console.error(`Create db failed, code: ${error.code}, message: ${error.message}`);
        return false;
      }
    }
@@ -530,24 +548,32 @@ struct Index {
            .onClick(async () => {
              let context: Context = this.getUIContext().getHostContext() as Context;
              let material = initMaterial();
-             let ret = await taskpool.execute(create, context);
-             if (!ret) {
-               console.error('Create db failed.');
-               return;
+             try {
+               let ret = await taskpool.execute(create, context);
+               if (!ret) {
+                 this.message = 'failed';
+                 console.error('Create db failed.');
+                 return;
+               }
+               await taskpool.execute(insert, context, material.getBuckets());
+               let index = 0;
+               let resultSet: collections.Array<SharedValuesBucket> =
+                 await taskpool.execute(query, context) as collections.Array<SharedValuesBucket>;
+               material.setBuckets(resultSet);
+               for (let value of resultSet.values()) {
+                 console.info(`Row[${index}].id = ${value.id}`);
+                 console.info(`Row[${index}].name = ${value.name}`);
+                 console.info(`Row[${index}].age = ${value.age}`);
+                 console.info(`Row[${index}].salary = ${value.salary}`);
+                 index++;
+               }
+               await taskpool.execute(deleteStore, context);
+               this.message = 'success';
+             } catch (e) {
+               let error = e as BusinessError;
+               this.message = 'failed';
+               console.error(`Batch database operations failed, code: ${error.code}, message: ${error.message}`);
              }
-             await taskpool.execute(insert, context, material.getBuckets());
-             let index = 0;
-             let resultSet: collections.Array<SharedValuesBucket> =
-               await taskpool.execute(query, context) as collections.Array<SharedValuesBucket>;
-             material.setBuckets(resultSet);
-             for (let value of resultSet.values()) {
-               console.info(`Row[${index}].id = ${value.id}`);
-               console.info(`Row[${index}].name = ${value.name}`);
-               console.info(`Row[${index}].age = ${value.age}`);
-               console.info(`Row[${index}].salary = ${value.salary}`);
-               index++;
-             }
-             await taskpool.execute(deleteStore, context);
            })
        }
        .height('100%')

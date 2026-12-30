@@ -21,7 +21,7 @@
 \@ReusableV2用于装饰V2的自定义组件，表明该自定义组件具有被复用的能力：
 
 - \@ReusableV2仅能装饰V2的自定义组件，即\@ComponentV2装饰的自定义组件。并且仅能将\@ReusableV2装饰的自定义组件作为V2自定义组件的子组件使用。
-- \@ReusableV2同样提供了[aboutToRecycle](../../reference/apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttorecycle10)和[aboutToReuse](../../reference/apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttoreuse18)的生命周期，在组件被回收时调用aboutToRecycle，在组件被复用时调用aboutToReuse，但与\@Reusable不同的是，aboutToReuse没有入参。
+- \@ReusableV2同样提供了[aboutToRecycle()](../../reference/apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttorecycle10)和[aboutToReuse()](../../reference/apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttoreuse18)的生命周期，在组件被回收时调用aboutToRecycle()，在组件被复用时调用aboutToReuse()，但与\@Reusable不同的是，aboutToReuse()没有入参。
 - 在回收阶段，会递归地调用所有子组件的aboutToRecycle回调（即使子组件未被标记可复用）；在复用阶段，会递归地调用所有子组件的aboutToReuse回调（即使子组件未被标记可复用）。
 - \@ReusableV2装饰的自定义组件会在被回收期间保持冻结状态，即无法触发UI刷新、无法触发[\@Monitor](./arkts-new-monitor.md)回调，与[自定义组件冻结](./arkts-custom-components-freezeV2.md)freezeWhenInactive标记位不同的是，在解除冻结状态后，不会触发延后的刷新。
 - \@ReusableV2装饰的自定义组件会在复用时自动重置组件内状态变量的值、重新计算组件内[\@Computed](./arkts-new-computed.md)以及与之相关的\@Monitor。不建议开发者在aboutToRecycle中更改组件内状态变量，详见[复用前的组件内状态变量重置](#复用前的组件内状态变量重置)。
@@ -281,10 +281,10 @@ struct ReusableV2Component {
 
 建议按下面顺序进行操作：
 
-1. 点击`step1. appear`，此时`condition1`变为true，`Index`中的if组件切换分支，创建出`NormalV2Component`，由于`condition2`初始值为true，所以`NormalV2Component`中的if条件满足，尝试创建`ReusableV2Component`。此时复用池中无元素，因此会创建`ReusableV2Component`，并回调`aboutToAppear`的方法，输出`ReusableV2Component aboutToAppear called`的日志。
-2. 点击`step2. recycle`，此时`condition2`变为false，通过\@Param同步给`NormalV2Component`，if条件切换，由于`ReusableV2Component`使用了\@ReusableV2，因此会将该组件回收至复用池而不是销毁，回调`aboutToRecycle`的方法并输出`ReusableV2Component aboutToRecycle called`的日志。
-3. 点击`step3. reuse`，此时`condition2`变为true，通过\@Param传递给`NormalV2Component`，if条件切换，由于`ReusableV2Component`使用了\@ReusableV2，因此在创建该组件时尝试去复用池中寻找。此时复用池中有第二步放入的组件实例，因此从复用池中取出复用，回调`aboutToReuse`方法并输出`ReusableV2Component aboutToReuse called`的日志。
-4. 点击`step4. disappear`，此时`condition1`变为false，`Index`组件中的if组件切换分支，销毁`NormalV2Component`，此时`ReusableV2Component`因为父组件销毁，所以会被一起销毁，回调`aboutToDisappear`的方法并输出`ReusableV2Component aboutToDisappear called`的日志。
+1. 点击`step1. appear`，此时`condition1`变为true，`Index`中的if组件切换分支，创建出`NormalV2Component`，由于`condition2`初始值为true，所以`NormalV2Component`中的if条件满足，尝试创建`ReusableV2Component`。此时复用池中无元素，因此会创建`ReusableV2Component`，并回调`aboutToAppear()`的方法，输出`ReusableV2Component aboutToAppear() called`的日志。
+2. 点击`step2. recycle`，此时`condition2`变为false，通过\@Param同步给`NormalV2Component`，if条件切换，由于`ReusableV2Component`使用了\@ReusableV2，因此会将该组件回收至复用池而不是销毁，回调`aboutToRecycle()`的方法并输出`ReusableV2Component aboutToRecycle() called`的日志。
+3. 点击`step3. reuse`，此时`condition2`变为true，通过\@Param传递给`NormalV2Component`，if条件切换，由于`ReusableV2Component`使用了\@ReusableV2，因此在创建该组件时尝试去复用池中寻找。此时复用池中有第二步放入的组件实例，因此从复用池中取出复用，回调`aboutToReuse()`方法并输出`ReusableV2Component aboutToReuse() called`的日志。
+4. 点击`step4. disappear`，此时`condition1`变为false，`Index`组件中的if组件切换分支，销毁`NormalV2Component`，此时`ReusableV2Component`因为父组件销毁，所以会被一起销毁，回调`aboutToDisappear()`的方法并输出`ReusableV2Component aboutToDisappear() called`的日志。
 
 倘若该复用组件下有子组件时，会在回收和复用时递归调用子组件的aboutToRecycle和aboutToReuse（与子组件是否被标记复用无关），直到遍历完所有的孩子组件。
 
@@ -292,7 +292,7 @@ struct ReusableV2Component {
 
 ## 复用阶段的冻结
 
-在之前的复用中，V1组件在复用池中仍能响应更新，这会对性能带来一定的负面影响，需要开发者使用组件冻结能力，才能够使V1组件在复用池中时不响应更新。针对这一点，V2组件在复用时将会被自动冻结，不会响应在回收期间发生的变化。这一个期间包括`aboutToRecycle`，即`aboutToRecycle`中的修改不会刷新到UI上，也不会触发\@Computed以及\@Monitor。冻结状态将持续到aboutToReuse前，即`aboutToReuse`及之后的变量更改，才会正常触发UI刷新、\@Computed重新计算以及\@Monitor的调用。
+在之前的复用中，V1组件在复用池中仍能响应更新，这会对性能带来一定的负面影响，需要开发者使用组件冻结能力，才能够使V1组件在复用池中时不响应更新。针对这一点，V2组件在复用时将会被自动冻结，不会响应在回收期间发生的变化。这一个期间包括`aboutToRecycle()`，即`aboutToRecycle()`中的修改不会刷新到UI上，也不会触发\@Computed以及\@Monitor。冻结状态将持续到aboutToReuse()前，即`aboutToReuse()`及之后的变量更改，才会正常触发UI刷新、\@Computed重新计算以及\@Monitor的调用。
 
 以if的使用场景为例：
 
@@ -372,13 +372,13 @@ struct ReusableV2Component {
 建议按如下步骤进行操作：
 
 1. 点击`Change value`按钮，可以观察到UI变化，\@Monitor触发并输出日志`info.age change`以及`info.age onRender`，说明此时能够正常监听到变化以及触发UI刷新。
-2. 点击`Reuse/Recycle`按钮，此时调用`aboutToRecycle`回调并输出`aboutToRecycle`的日志，但\@Monitor不被触发，且`onRender`方法不被回调。
-3. 点击`Change value`按钮，UI无变化，\@Monitor不触发且`onRender`方法不被回调。
-4. 点击`Reuse/Recycle`按钮，此时调用`aboutToReuse`回调并输出`aboutToReuse`的日志，\@Monitor触发并输出日志`info.age change`且`onRender`方法回调输出`info.age onRender`，UI发生变化。
+2. 点击`Reuse/Recycle`按钮，此时调用`aboutToRecycle()`回调并输出`aboutToRecycle()`的日志，但\@Monitor不被触发，且`onRender()`方法不被回调。
+3. 点击`Change value`按钮，UI无变化，\@Monitor不触发且`onRender()`方法不被回调。
+4. 点击`Reuse/Recycle`按钮，此时调用`aboutToReuse()`回调并输出`aboutToReuse()`的日志，\@Monitor触发并输出日志`info.age change`且`onRender()`方法回调输出`info.age onRender()`，UI发生变化。
 
 ![freeze](./figures/reusablev2-freeze.gif)
 
-如果去掉`aboutToReuse`方法中的自增操作，则上述第四步不会触发\@Monitor回调。
+如果去掉`aboutToReuse()`方法中的自增操作，则上述第四步不会触发\@Monitor回调。
 
 在复杂的混用场景中，是否冻结的规则可以总结为以下两点：
 
@@ -653,7 +653,7 @@ struct ReusableV2Component {
 
 ## 主动清理复用池
 
-从API version 26.1.0开始，当开发者需要主动释放复用池中的组件时，可以通过[UIUtils.getCustomComponentContext](../../reference/apis-arkui/js-apis-stateManagement.md#getcustomcomponentcontext)获取当前组件的[CustomComponentContext](../../reference/apis-arkui/js-apis-stateManagement.md#customcomponentcontext)，调用CustomComponentContext的[getDefaultReusePool](../../reference/apis-arkui/js-apis-stateManagement.md#getdefaultreusepool)方法获取默认复用池[IDefaultReusePool](../../reference/apis-arkui/js-apis-stateManagement.md#idefaultreusepool)，并调用IDefaultReusePool的[clearCache](../../reference/apis-arkui/js-apis-stateManagement.md#clearcache)方法实现。
+从API version 26.1.0开始，当开发者需要主动释放复用池中的组件时，可以通过[UIUtils.getCustomComponentContext()](../../reference/apis-arkui/js-apis-stateManagement.md#getcustomcomponentcontext)获取当前组件的[CustomComponentContext](../../reference/apis-arkui/js-apis-stateManagement.md#customcomponentcontext)，调用CustomComponentContext的[getDefaultReusePool()](../../reference/apis-arkui/js-apis-stateManagement.md#getdefaultreusepool)方法获取默认复用池[IDefaultReusePool](../../reference/apis-arkui/js-apis-stateManagement.md#idefaultreusepool)，并调用IDefaultReusePool的[clearCache()](../../reference/apis-arkui/js-apis-stateManagement.md#clearcache)方法实现。
 
 > **说明：**
 >

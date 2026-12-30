@@ -23,13 +23,11 @@
 
    KeyPair对象中包括公钥PubKey、私钥PriKey。
 
-3. 调用[PubKey.getEncoded()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getencoded)获取KeyPair中公钥对象的二进制数据。
+3. 调用[PriKey.getPubKey()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getpubkey23)从私钥中获取公钥对象为PubKey。
 
-4. 调用[PriKey.getPubKey()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getpubkey23)从私钥中获取公钥对象为PubKey。
+4. 调用[PubKey.getEncoded()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getencoded)获取PubKey对象的二进制数据。
 
-5. 调用[PubKey.getEncoded()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getencoded)获取PubKey对象的二进制数据。
-
-6. 比较两个公钥对象的二进制数据。
+5. 将获取的公钥数据与预期的公钥数据进行比较。
 
 - 以异步方式生成RSA密钥对为例（调用方法[getPubKey()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getpubkey23)）：
 

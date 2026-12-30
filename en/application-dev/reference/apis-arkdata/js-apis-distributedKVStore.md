@@ -2875,7 +2875,7 @@ Batch inserts KV pairs to this single KV store. This API uses an asynchronous ca
 
 | Name  | Type                | Mandatory| Description                    |
 | -------- | ------------------------ | ---- | ------------------------ |
-| entries  | [Entry](#entry)[]        | Yes  | KV pairs to insert, which An **entries** object supports up to 512 MB of data.|
+| entries  | [Entry](#entry)[]        | Yes  | KV pairs to insert. An **entries** object supports up to 512 MB of data.|
 | callback | AsyncCallback&lt;void&gt; | Yes  | Callback used to return the result. If the operation is successful, **err** is **undefined**. Otherwise, **err** is an error object.  |
 
 **Error codes**
@@ -2949,7 +2949,7 @@ Batch inserts KV pairs to this single KV store. This API uses a promise to retur
 
 | Name | Type         | Mandatory| Description                    |
 | ------- | ----------------- | ---- | ------------------------ |
-| entries | [Entry](#entry)[] | Yes  | KV pairs to insert, which An **entries** object supports up to 512 MB of data.|
+| entries | [Entry](#entry)[] | Yes  | KV pairs to insert. An **entries** object supports up to 512 MB of data.|
 
 **Return value**
 

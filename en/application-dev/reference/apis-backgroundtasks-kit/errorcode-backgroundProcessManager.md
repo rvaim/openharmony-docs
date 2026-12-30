@@ -32,7 +32,7 @@ Invalid parameter.
 
 Make sure all the mandatory parameters are passed in and the parameter types are valid. If parameter verification fails, read the parameter specifications and locate the fault based on the possible causes.
 
-## 31800003 Setting Overriden by Task Manager
+## 31800003 Setting Overridden by Task Manager
 
 **Error Message**
 

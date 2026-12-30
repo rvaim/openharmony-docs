@@ -1552,6 +1552,7 @@ try {
 | PARENT_CONTROL   | 61   | 健康使用设备能力。<br/>**说明：** 禁用后从桌面无法打开未成年人模式，建议隐藏设置-健康使用设备菜单项(调用[addHiddenSettingsMenu()](./js-apis-enterprise-deviceSettings.md#devicesettingsaddhiddensettingsmenu24)接口，传入[DIGITAL_BALANCE](./js-apis-enterprise-deviceSettings.md#settingsmenu24)参数)。<br>**起始版本：** 26.1.0 |
 | MULTI_WINDOW_DOCK   | 62   | 智慧多窗应用栏。禁用后无法通过屏幕侧边内滑停留手势打开智慧多窗应用栏。当前仅支持手机、平板设备使用。其他设备调用设置接口返回801错误码，调用查询接口返回默认值false。<br>**起始版本：** 26.1.0 |
 | SAFE_MODE   | 63   | 安全模式。禁用后，设备不能进入安全模式。<br>**起始版本：** 26.1.0 |
+| PAD_MODE   | 64   | PAD模式。禁用后，设备不能进入PAD模式。当前仅支持平板、PC/2in1设备使用。<br/>**说明：** 进入PAD模式的路径包括：控制中心点击“平板模式”、四指横滑、设置->电脑模式、快捷键（PC模式下使用ctrl+logo+←切换平板模式）。<br>**起始版本：** 26.1.0 |
 
 ## FeatureForAccount
 

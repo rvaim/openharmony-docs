@@ -11,7 +11,7 @@ status: active
 <!--Owner: @tom_guo-->
 <!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=0ba61e5962f465306755fdc6d3a71e48b7261a23 translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 Low-latency audio loopback is supported since API version 20.

@@ -12,7 +12,7 @@ status: active
 <!--Owner: @zyy0412-->
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 录制流类型由[SourceType](../../reference/apis-audio-kit/arkts-apis-audio-e.md#sourcetype8)定义，用于向系统标识录制流的使用场景。系统会将其用于[音频焦点策略](audio-playback-concurrency.md#音频焦点策略)和[音频通路配置](audio-performance.md#了解系统音频通路)，部分类型还对应特定的录音处理场景。
 

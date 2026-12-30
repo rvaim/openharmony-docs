@@ -13,7 +13,7 @@ status: active
 <!--Owner: @mr-chencxy-->
 <!--Designer: @dpy2650--->
 <!--Tester: @baotianhao-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=d7a2ef16fbd9689a0e6cf9070428f818a796213e translatedAt=2026-12-07T07:44:47.104Z nl=1 -->
 
 Starting from API version 20, audio encoding in synchronous mode is supported.

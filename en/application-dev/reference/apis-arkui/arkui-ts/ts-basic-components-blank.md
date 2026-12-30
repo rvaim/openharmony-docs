@@ -5,7 +5,7 @@
 <!--Designer: @fenglinbailu-->
 <!--Tester: @liuli0427-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=75a7d62c0702c21a06ca0119552a942305a023cc translatedAt=2026-09-03T03:45:18.529Z pushedAt=2026-09-07T03:00:52.615Z -->
+<!-- md-trans-meta sourceCommit=ec2072910305ce9cff10d9aed0552d94caf2e4b7 translatedAt=2026-12-23T03:09:00.458Z pushedAt=2026-12-23T06:23:23.272Z nl=1 -->
 
 The **Blank** component is a spacer in the layout, automatically filling the remaining space along the main axis of its parent container. It works only when the parent component is [Row](ts-container-row.md), [Column](ts-container-column.md), or [Flex](ts-container-flex.md).
 
@@ -24,10 +24,10 @@ Blank(min?: number&nbsp;|&nbsp;string)
 
 Creates a **Blank** component.
 
-Since API version 10: 
+Since API version 10:  
  - When the **Blank** component is used within a [Row](ts-container-row.md), [Column](ts-container-column.md), or [Flex](ts-container-flex.md) container, it will automatically stretch or shrink along the main axis if it does not have a main axis size specified. If the **Blank** component has a main axis size specified or if the container is set to adapt to the size of its child nodes, the component will not automatically stretch or shrink.
- - Relationship between **size** and **min** of the **Blank** component on the main axis: max(min, size). 
- - If the **Blank** component has a cross axis size specified, it will not fill up the parent container on the cross axis. If it does not have a cross axis size specified, it will fill up the parent container on the cross axis, following the **ItemAlign.Stretch** mode, the default setting of **alignSelf**. 
+ - Relationship between **size** and **min** of the **Blank** component on the main axis: max(min, size).  
+ - If the **Blank** component has a cross axis size specified, it will not fill up the parent container on the cross axis. If it does not have a cross axis size specified, it will fill up the parent container on the cross axis, following the **ItemAlign.Stretch** mode, the default setting of **alignSelf**.  
 
 **Widget capability**: This API can be used in ArkTS widgets since API version 9.
 
@@ -49,7 +49,7 @@ In addition to the [universal attributes](ts-component-general-attributes.md), t
 
 color(value: ResourceColor)
 
-Sets the fill color of the **Blank** component. This attribute can be dynamically set using [attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier).
+Sets the fill color of the **Blank** component. This attribute can be dynamically set using [attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier).
 
 **Widget capability**: This API can be used in ArkTS widgets since API version 9.
 
@@ -57,7 +57,7 @@ Sets the fill color of the **Blank** component. This attribute can be dynamicall
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |

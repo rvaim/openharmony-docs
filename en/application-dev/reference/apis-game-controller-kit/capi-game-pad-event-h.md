@@ -36,7 +36,7 @@ Defines APIs for gamepad events.
 | Name| typedef Keyword| Description|
 | -- | -- | -- |
 | [GamePad_AxisSourceType](#gamepad_axissourcetype) | GamePad_AxisSourceType | Defines source types of gamepad axis events.|
-| [GamePad_Button_ActionType](#gamepad_button_actiontype) | GamePad_Button_ActionType | Defines action types of gamepad button events.|
+| [GamePad_Button_ActionType](#gamepad_button_actiontype) | GamePad_Button_ActionType | Enumerates action types of gamepad button events.|
 
 ### Functions
 
@@ -98,7 +98,7 @@ enum GamePad_Button_ActionType
 
 **Description**
 
-Defines action types of gamepad button events.
+Enumerates action types of gamepad button events.
 
 **System capability:** SystemCapability.Game.GameController
 

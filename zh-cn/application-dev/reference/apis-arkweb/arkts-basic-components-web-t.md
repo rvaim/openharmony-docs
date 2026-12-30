@@ -6,11 +6,11 @@
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
 
-本文档提供 ArkWeb 组件中使用的类型定义，包括 Web 控制器及各类事件回调函数类型。其中，WebviewController 用于控制 Web 组件的行为；各类回调函数类型为开发者提供 Web 组件运行过程中多种事件场景的事件监听和处理能力。
+本文档提供ArkWeb（方舟Web）组件中使用的类型定义，包括Web控制器及各类事件回调函数类型。其中，WebviewController用于控制Web组件的行为；各类回调函数类型为开发者提供Web组件运行过程中多种事件场景的监听和处理能力，适用于自定义网页加载与渲染行为、拦截URL或错误页面、监听输入法及摄像头等设备状态变化、监控网页加载性能等场景，帮助开发者灵活扩展Web组件的事件处理能力，实现更细粒度的Web组件控制与交互定制。
 
 > **说明：**
 >
-> - 该组件从API version 8开始支持。后续版本如有新增内容，则采用上角标单独标记该内容的起始版本。
+> - 该组件从API version 8开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 >
 > - 示例效果请以真机运行为准。
 
@@ -78,7 +78,7 @@ type OnContextMenuHideCallback = () => void
 
 ## OnRenderProcessNotRespondingCallback<sup>12+</sup>
 
-type OnRenderProcessNotRespondingCallback = (data : RenderProcessNotRespondingData) => void
+type OnRenderProcessNotRespondingCallback = (data: RenderProcessNotRespondingData) => void
 
 渲染进程无响应时触发的回调。
 
@@ -158,7 +158,7 @@ type OnFirstMeaningfulPaintCallback = (firstMeaningfulPaint: [FirstMeaningfulPai
 
 type OnLargestContentfulPaintCallback = (largestContentfulPaint: [LargestContentfulPaint](./arkts-basic-components-web-i.md#largestcontentfulpaint12)) => void
 
-当网页绘制最大内容区域时触发的回调，用于获取最大内容绘制的性能度量信息。适用于需要监控网页加载性能、优化页面渲染速度等场景。与OnFirstMeaningfulPaintCallback关注主要内容加载完成、OnFirstScreenPaintCallback关注首屏可见内容渲染完成相比，本回调关注最大内容元素的绘制时间，适合评估页面渲染完成度和性能瓶颈。
+当网页绘制最大内容元素时触发的回调，用于获取最大内容绘制的性能度量信息。适用于需要监控网页加载性能、优化页面渲染速度等场景。与OnFirstMeaningfulPaintCallback关注主要内容加载完成、OnFirstScreenPaintCallback关注首屏可见内容渲染完成相比，本回调关注最大内容元素的绘制时间，适合评估页面渲染完成度和性能瓶颈。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -170,7 +170,7 @@ type OnLargestContentfulPaintCallback = (largestContentfulPaint: [LargestContent
 
 ## OnNavigationEntryCommittedCallback<sup>11+</sup>
 
-type OnNavigationEntryCommittedCallback = (loadCommittedDetails: [LoadCommittedDetails](./arkts-basic-components-web-i.md#loadcommitteddetails11)) => void
+type OnNavigationEntryCommittedCallback = (loadCommittedDetails: LoadCommittedDetails) => void
 
 导航条目提交时触发的回调。
 
@@ -194,7 +194,7 @@ type OnSafeBrowsingCheckResultCallback = (threatType: ThreatType) => void
 
 | 参数名    | 类型   | 必填   | 说明                  |
 | ------ | ------ | ---- | --------------------- |
-| threatType | [ThreatType](./arkts-basic-components-web-e.md#threattype11)  | 是 | 定义网站threat类型。  |
+| threatType | [ThreatType](./arkts-basic-components-web-e.md#threattype11)  | 是 | 网站安全风险检查所检测到的威胁类型。 |
 
 ## OnIntelligentTrackingPreventionCallback<sup>12+</sup>
 
@@ -222,7 +222,7 @@ type OnOverrideUrlLoadingCallback = (webResourceRequest: WebResourceRequest) => 
 
 | 参数名              | 类型    | 必填   |  说明 |
 | ------------------ | ------- | ---- | ------------- |
-| webResourceRequest   |   [WebResourceRequest](./arkts-basic-components-web-WebResourceRequest.md)   | 是   | url请求的相关信息。|
+| webResourceRequest   |   [WebResourceRequest](./arkts-basic-components-web-WebResourceRequest.md)   | 是   | URL请求的相关信息。|
 
 **返回值：**
 
@@ -268,7 +268,7 @@ onOverrideErrorPage的回调函数，网页加载失败时触发。
 
 | 类型      | 说明                       |
 | ------- | ------------------------ |
-| string | 返回以Base64编码的HTML文本内容。 |
+| string | 返回自定义错误页的 HTML 文本内容，作为网页加载失败时显示的错误页面。 |
 
 ## MouseInfoCallback<sup>20+</sup>
 
@@ -495,13 +495,13 @@ AI会话操作结果回调函数类型。用于报告会话创建或执行的结
 
 ## OnInputmethodAttachedCallback
 
-type OnInputmethodAttachedCallback = () => void;
+type OnInputmethodAttachedCallback = () => void
 
 当检测到输入法绑定成功时，会触发此回调。
 
 **起始版本：** 26.0.0
 
-**模型约束：** 此接口仅可在Stage模型下使用
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 

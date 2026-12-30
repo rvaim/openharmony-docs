@@ -179,7 +179,7 @@ saveImage(): void
 
 copyLinkToTextMenu(): void
 
-将指向当前高亮文本的Text Fragment链接复制到系统剪贴板。复制的URL包含符合W3C Text Fragments规范的**#:~:text=**片段。剪贴板内容与[getTextFragmentGeneratedLink](./arkts-basic-components-web-WebContextMenuParam.md#gettextfragmentgeneratedlink)返回的URL相同。
+将指向当前高亮文本的Text Fragment链接复制到系统剪贴板。复制的URL包含符合W3C Text Fragments规范的`#:~:text=`片段。剪贴板内容与[getTextFragmentGeneratedLink](./arkts-basic-components-web-WebContextMenuParam.md#gettextfragmentgeneratedlink)返回的URL相同。
 
 建议在[onContextMenuShow](./arkts-basic-components-web-events.md#oncontextmenushow9)事件回调中使用此接口。调用此接口前，建议先调用[shouldOfferLinkToText](./arkts-basic-components-web-WebContextMenuParam.md#shouldofferlinktotext)检查当前选中文本是否支持链接生成。若选中文本不支持链接生成，此方法不会向剪贴板写入内容。
 

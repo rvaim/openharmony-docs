@@ -1,6 +1,6 @@
 ---
 kits: ["AVSession Kit / 音视频播控服务"]
-description: "介绍音视频应用使用ArkTS作为媒体会话提供方接入AVSession的开发流程，涵盖会话创建激活、元数据与播放状态设置、播控命令监听及资源释放。"
+description: "介绍音视频应用使用ArkTS作为媒体会话提供方接入AVSession的开发流程，涵盖会话创建激活、元数据与播放状态设置、播控命令监听、资源释放及多模块会话抢占。"
 keywords: [媒体会话提供方, AVMetadata, AVPlaybackState, 播控命令监听, 媒体播放列表, 会话激活, 固定播控命令, 高级播控事件]
 doctype: guide
 status: active
@@ -12,9 +12,10 @@ status: active
 <!--Owner: @gcw_7KSyM10J; @devil_red-->
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
-音视频应用在实现音视频功能的同时，需要作为媒体会话提供方接入媒体会话，在媒体会话控制方（例如播控中心）中展示媒体相关信息，并响应媒体会话控制方下发的播控命令。
+音视频应用在实现音视频功能的同时，需要作为媒体会话提供方接入媒体会话，在媒体会话控制方（例如播控中心）中展示媒体相关信息，并响应媒体会话控制方下发的播控命令。<br>
+当一个应用进程内多个功能模块（如浏览器中的小说播报与网页视频播放）需要使用媒体会话时，受单例限制，各模块无法同时持有各自的媒体会话。从API版本26.1.0开始，提供了会话抢占机制，允许各模块通过抢占方式复用已存在的媒体会话，实现多模块会话抢占。
 
 ## 基本概念
 
@@ -120,7 +121,7 @@ status: active
          Text(this.message)
            .onClick(async () => {
              let context = this.getUIContext().getHostContext() as Context;
-             // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+             // 创建AVSession会话
              let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', 'audio');
              // 播放器逻辑··· 引发媒体信息与播放状态的变更。
              // 设置必要的媒体信息。
@@ -181,7 +182,7 @@ status: active
                console.info(`SetAVQueueItems successfully`);
                // ...
              }).catch((err: BusinessError) => {
-               console.error(`Failed to set AVQueueItem, error code: ${err.code}, error message: ${err.message}`);
+               console.error(`Failed to set AVQueueItems, error code: ${err.code}, error message: ${err.message}`);
                // ...
              });
              // 设置媒体播放列表名称。
@@ -225,7 +226,7 @@ status: active
            .onClick(async () => {
              let context = this.getUIContext().getHostContext() as Context;
              let type: AVSessionManager.AVSessionType = 'audio';
-             // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+             // 创建AVSession会话
              let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
              let wantAgentInfo: wantAgent.WantAgentInfo = {
                wants: [
@@ -256,7 +257,7 @@ status: active
 4. 发送一个即时的自定义会话事件，以供媒体控制方接收到事件后进行相应的操作。
 
    > **说明：**<br>
-   > 通过dispatchSessionEvent方法发送的数据不会保存在会话对象或AVSession服务中。
+   > 通过dispatchSessionEvent()方法发送的数据不会保存在会话对象或AVSession服务中。
 
    <!-- @[dispatchSessionEvent](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVSession/LocalAVSession/AVSessionProvider/entry/src/main/ets/pages/DispatchSessionEvent.ets) -->
    
@@ -277,7 +278,7 @@ status: active
          Text(this.message)
            .onClick(async () => {
              let context = this.getUIContext().getHostContext() as Context;
-             // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+             // 创建AVSession会话
              let type: AVSessionManager.AVSessionType = 'audio';
              let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
              let eventName = 'dynamic_lyric';
@@ -300,7 +301,7 @@ status: active
 5. 设置与当前会话相关的自定义媒体数据包，以供媒体控制方接收到事件后进行相应的操作。
 
    > **说明：**<br>
-   > 通过setExtras方法设置的数据包会被存储在AVSession服务中，数据的生命周期与会话一致；会话对应的Controller可以使用getExtras来获取该数据。
+   > 通过setExtras()方法设置的数据包会被存储在AVSession服务中，数据的生命周期与会话一致；会话对应的Controller可以使用getExtras()来获取该数据。
 
    <!-- @[setExtras](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVSession/LocalAVSession/AVSessionProvider/entry/src/main/ets/pages/SetExtras.ets) -->
    
@@ -321,7 +322,7 @@ status: active
          Text(this.message)
            .onClick(async () => {
              let context = this.getUIContext().getHostContext() as Context;
-             // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+             // 创建AVSession会话
              let type: AVSessionManager.AVSessionType = 'audio';
              let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
              await session.setExtras({ extra: 'This is my custom media packet' }).then(() => {
@@ -371,7 +372,7 @@ status: active
          Text(this.message)
            .onClick(async () => {
              let context = this.getUIContext().getHostContext() as Context;
-             // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+             // 创建AVSession会话
              let type: AVSessionManager.AVSessionType = 'audio';
              let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
              // ...
@@ -479,7 +480,7 @@ status: active
            .onClick(async () => {
              try {
                let context = this.getUIContext().getHostContext() as Context;
-               // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+               // 创建AVSession会话
                let type: AVSessionManager.AVSessionType = 'audio';
                let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
                // ...
@@ -541,7 +542,7 @@ status: active
            .onClick(async () => {
              try {
                let context = this.getUIContext().getHostContext() as Context;
-               // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+               // 创建AVSession会话
                let type: AVSessionManager.AVSessionType = 'audio';
                let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
    
@@ -592,7 +593,7 @@ status: active
          Text(this.message)
            .onClick(async () => {
              let context = this.getUIContext().getHostContext() as Context;
-             // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+             // 创建AVSession会话
              let type: AVSessionManager.AVSessionType = 'audio';
              let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
    
@@ -635,7 +636,7 @@ status: active
          Text(this.message)
            .onClick(async () => {
              let context = this.getUIContext().getHostContext() as Context;
-             // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+             // 创建AVSession会话
              let type: AVSessionManager.AVSessionType = 'audio';
              let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
              // 主动销毁已创建的session。
@@ -656,15 +657,75 @@ status: active
    }
    ```
 
+9.  多模块会话抢占（可选）<br>
+
+    (1). 模块A创建AVSession对象后，注册[onOccupiedLost()](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#onoccupiedlost)监听，以响应被抢占事件。
+
+    (2). 模块B通过[getAVSession()](../../reference/apis-avsession-kit/arkts-apis-avsession-f.md#avsessiongetavsession22)获取已存在的会话对象，调用[occupy()](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#occupy)抢占会话。
+
+    (3). 抢占成功后，模块A的onOccupiedLost()回调会被触发，参数为抢占来源的模块名。模块A收到被抢占回调后，需要停止对媒体会话的相关操作，且取消对该媒体会话注册的其他回调接口，避免因回调处理函数引起媒体会话功能异常。
+
+    (4). 模块B随后可设置新的元数据和播放状态。
+
+> **说明：**
+>
+> 抢占后的具体业务衔接（如清空元数据、获取Controller防止对象销毁等）需要各模块间协调保证，避免反复抢占。
+
+  示例代码如下所示：
+
+  <!-- @[occupy](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVSession/LocalAVSession/AVSessionProvider/entry/src/main/ets/pages/Occupy.ets) -->
+  
+  ``` TypeScript
+  import { avSession as AVSessionManager } from '@kit.AVSessionKit';
+  // ...
+  
+  @Entry
+  @Component
+  struct Index {
+    @State message: string = 'hello world';
+    // ...
+  
+    build() {
+      Column() {
+        // ...
+        Text(this.message)
+          .onClick(async () => {
+            try {
+              let context = this.getUIContext().getHostContext() as Context;
+              // 模块A：创建会话并注册抢占监听。
+              let type: AVSessionManager.AVSessionType = 'audio';
+              let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
+              session.onOccupiedLost((moduleName: string) => {
+                console.info(`Session is occupied by: ${moduleName}, stop current business.`);
+                // 模块A停止当前播放业务。
+              });
+              await session.activate();
+  
+              // 模块B：获取已有会话并抢占。
+              let existingSession = await AVSessionManager.getAVSession(context);
+              await existingSession.occupy('video_module');
+              // 模块B设置新的元数据和播放状态。
+              // ...
+            } catch (err) {
+              console.error(`AVSession occupy Error: Code: ${err.code}, message: ${err.message}`);
+              // ...
+            }
+          })
+      }
+      .width('100%')
+      .height('100%')
+    }
+  }
+  ```
+
 ## 相关实例
 
 针对媒体会话提供方开发，有以下相关实例可供参考：
 
 - [媒体会话——提供方（ArkTS）（Full SDK）（API10）](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/BasicFeature/Media/AVSession/MediaProvider)
 
-## 相关主题推荐
+## 相关资源
 
 - [媒体会话提供方(C/C++)](using-ohavsession-developer.md)
 - [本地媒体会话概述](local-avsession-overview.md)
 - [应用接入AVSession场景介绍](avsession-access-scene.md)
-- [AVSession Kit指南配套示例代码](avsession-kit-samples.md)

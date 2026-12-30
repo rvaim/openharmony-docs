@@ -9,7 +9,7 @@
 
 
 
-This module provides Nearlink advertising functions, including starting and stopping advertising as well as subscribing to the advertising status.
+This module provides NearLink advertising functions, including starting and stopping advertising as well as subscribing to the advertising status.
 
 
 **Since:** 26.0.0
@@ -53,7 +53,7 @@ Represents the advertising settings.
 
 | Name| Type| Read-Only| Optional| Description|
 | -------- | -------- | -------- | -------- | -------- |
-| interval | number | No| Yes| Advertising interval, in slots. The value ranges from 160 to 16777215, and the default value is **5000**. One slot equals to 0.125 ms. For example, 5000 slots equal to 625 ms.|
+| interval | number | No| Yes| Advertising interval, in slots. The value ranges from 160 to 16777215, and the default value is **5000**. One slot equals 0.125 ms. For example, 5000 slots equal 625 ms.|
 | power | [TxPowerMode](#txpowermode) | No| Yes| Advertising transmission power. If this parameter is not specified, the default value **ADV_TX_POWER_LOW** is used.|
 | isConnectable | boolean | No| Yes| Whether advertising is connectable. **true**: Advertising is connectable. **false**: Advertising is not connectable. The default value is **true**.|
 | frameType | [nearlinkConstant.FrameType](js-apis-nearlink-constant.md#frametype) | No | Yes | Type of the advertising radio frame. The default value is FRAME_TYPE_1.<br>**Since:** 26.1.0 |
@@ -154,7 +154,7 @@ Indicates the broadcast transmit power mode, which is an enum value.
 
 ## AdvertisingState
 
-Enumerated the advertising states.
+Enumerates the advertising states.
 
 **Since:** 26.0.0
 

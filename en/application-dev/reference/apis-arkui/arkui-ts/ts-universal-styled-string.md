@@ -3555,7 +3555,7 @@ struct StyledStringResizablePage {
 
 ```
 
-<!--Del--> <!--DelEnd-->
+![imageAttachmentResizable](figures/styledstring-resizable.png)
 
 ### Example 23: Obtaining the Image Tag
 

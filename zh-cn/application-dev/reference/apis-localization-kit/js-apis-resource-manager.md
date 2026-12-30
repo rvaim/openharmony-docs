@@ -123,9 +123,9 @@ export default {
             // 'test'仅作示例，请替换为实际使用的资源名称
             mgr.getStringByName('test', (error, value) => {
                 if (error) {
-                    console.error("getResourceManager error is " + JSON.stringify(error));
+                    console.error("getStringByName error is " + JSON.stringify(error));
                 } else {
-                    console.info("getResourceManager success is " + value);
+                    console.info("getStringByName success is " + value);
                 }
             });
         });
@@ -161,9 +161,9 @@ export default {
             try {
                 // 'test'仅作示例，请替换为实际使用的资源名称
                 let testStr = resMgr.getStringByNameSync('test')
-                console.info("getResourceManager success is " + testStr);
+                console.info("getStringByNameSync success is " + testStr);
             } catch (error) {
-                console.error("getResourceManager error is " + JSON.stringify(error));
+                console.error("getStringByNameSync error is " + JSON.stringify(error));
             }
         }).catch(error => {
             console.error("getResourceManager error is " + error);
@@ -209,9 +209,9 @@ export default {
             try {
                 // 'test'仅作示例，请替换为实际使用的资源名称
                 let testStr = resMgr.getStringByNameSync('test')
-                console.info("getResourceManager success is " + testStr);
+                console.info("getStringByNameSync success is " + testStr);
             } catch (error) {
-                console.error("getResourceManager error is " + JSON.stringify(error));
+                console.error("getStringByNameSync error is " + JSON.stringify(error));
             }
         }).catch(error => {
             console.error("getResourceManager error is " + error);
@@ -4223,12 +4223,17 @@ export default class EntryAbility extends UIAbility {
       // "test.txt"仅作示例，请替换为实际使用的资源
       let rawfile = this.context.resourceManager.getRawFdSync("test.txt");
       // 根据实际业务场景，使用rawfile资源
-      this.context.resourceManager.closeRawFd("test.txt");
-      console.info(`closeRawFd test success.`);
+      this.context.resourceManager.closeRawFd("test.txt").then(() => {
+        console.info(`closeRawFd test success.`);
+      }).catch((error: BusinessError) => {
+        let code = (error as BusinessError).code;
+        let message = (error as BusinessError).message;
+        console.error(`promise closeRawFd failed, error code: ${code}, message: ${message}.`);
+      });
     } catch (error) {
       let code = (error as BusinessError).code;
       let message = (error as BusinessError).message;
-      console.error(`promise closeRawFd failed, error code: ${code}, message: ${message}.`);
+      console.error(`getRawFdSync failed, error code: ${code}, message: ${message}.`);
     }
   }
 }
@@ -4922,7 +4927,7 @@ export default class EntryAbility extends UIAbility {
             let resMgr = this.context.resourceManager;
             let overrideConfig = resMgr.getOverrideConfiguration();
             overrideConfig.colorMode = resourceManager.ColorMode.DARK;
-            let overrideResMgr = resMgr.updateOverrideConfiguration(overrideConfig);
+            resMgr.updateOverrideConfiguration(overrideConfig);
         } catch (error) {
             let code = (error as BusinessError).code;
             let message = (error as BusinessError).message;
@@ -5086,7 +5091,7 @@ resourceManager.getResourceManager((error, mgr) => {
     mgr.getString($r('app.string.test').id).then((value: string) => {
         let str = value;
     }).catch((error: BusinessError) => {
-        console.error("getstring promise error is " + error);
+        console.error("getString promise error is " + error);
     });
 });
 ```
@@ -5347,13 +5352,11 @@ let resource: resourceManager.Resource = {
   moduleName: "entry",
   id: $r('app.string.test').id
 };
-this.context.resourceManager.getStringValue(resource, (error: BusinessError, value: string) => {
-  if (error != null) {
-    console.error(`callback getStringValue failed, error code: ${error.code}, message: ${error.message}.`);
-  } else {
-    console.info(`getStringValue, result: ${value}`);
-    // 打印输出结果: getStringValue, result: I'm a test string resource.
-  }
+this.context.resourceManager.getStringValue(resource).then((value: string) => {
+  console.info(`getStringValue, result: ${value}`);
+  // 打印输出结果: getStringValue, result: I'm a test string resource.
+}).catch((error: BusinessError) => {
+  console.error(`promise getStringValue failed, error code: ${error.code}, message: ${error.message}.`);
 });
 ```
 
@@ -8030,9 +8033,14 @@ closeRawFileDescriptor(path: string): Promise&lt;void&gt;
 **示例：**
 ```ts
 import { resourceManager } from '@kit.LocalizationKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 resourceManager.getResourceManager((error, mgr) => {
-    mgr.closeRawFileDescriptor("test.txt");
+    mgr.closeRawFileDescriptor("test.txt").then(() => {
+        console.info("closeRawFileDescriptor success.");
+    }).catch((error: BusinessError) => {
+        console.error("closeRawFileDescriptor promise error is " + error);
+    });
 });
 ```
 

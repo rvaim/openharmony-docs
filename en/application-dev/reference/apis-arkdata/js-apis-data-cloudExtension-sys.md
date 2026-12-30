@@ -1210,7 +1210,7 @@ class MyAssetLoader implements cloudExtension.AssetLoader {
 
 ## ShareCenter
 
-Provides APIs for interacting with the **sharedCenter** service. You need to inherit this class and implement APIs of this class. The system calls these APIs to initiate, cancel, or exit a device-cloud share.
+Provides APIs for interacting with the **ShareCenter** service. You need to inherit this class and implement APIs of this class. The system calls these APIs to initiate, cancel, or exit a device-cloud share.
 
 ### share
 
@@ -1633,7 +1633,7 @@ class MyShareCenter implements cloudExtension.ShareCenter {
 
 changeConfirmation(userId: number, bundleName: string, sharingResource: string, state: cloudData.sharing.State): Promise&lt;Result&lt;void&gt;&gt;
 
-Changes the confirmation state of a share invitation. This API uses a promise to return the result. The application, shared resource ID, and the new conformation state need to be specified. This API uses a promise to return the result.
+Changes the confirmation state of a share invitation. The application, shared resource ID, and the new confirmation state need to be specified. This API uses a promise to return the result.
 
 **System API**: This is a system API.
 

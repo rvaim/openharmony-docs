@@ -4,9 +4,9 @@
 <!--Owner: @gcw_7KSyM10J; @devil_red-->
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
-应用调用[avSession.createAVSession](arkts-apis-avsession-f.md#avsessioncreateavsession10)创建会话。会话创建成功后，应用可获得会话实例，并通过该实例获取会话ID、设置元数据和播放状态等信息。
+应用调用[avSession.createAVSession()](arkts-apis-avsession-f.md#avsessioncreateavsession10)创建会话。会话创建成功后，应用可获得会话实例，并通过该实例获取会话ID、设置元数据和播放状态等信息。
 
 > **说明：**
 >
@@ -488,7 +488,7 @@ setLaunchAbility(ability: WantAgent): Promise\<void>
 
 设置一个WantAgent用于拉起会话的Ability。使用Promise异步回调。
 
-用户点击播控组件可跳转到对应的播放界面。如果未设置WantAgent，则默认跳转到[avSession.createAVSession](arkts-apis-avsession-f.md#avsessioncreateavsession10)接口传入的context所属的UIAbility界面。
+用户点击播控组件可跳转到对应的播放界面。如果未设置WantAgent，则默认跳转到[avSession.createAVSession()](arkts-apis-avsession-f.md#avsessioncreateavsession10)接口传入的context所属的UIAbility界面。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -562,7 +562,7 @@ setLaunchAbility(ability: WantAgent, callback: AsyncCallback\<void>): void
 
 设置一个WantAgent用于拉起会话的Ability。使用callback异步回调。
 
-用户点击播控组件可跳转到对应的播放界面。如果未设置WantAgent，则默认跳转到[avSession.createAVSession](arkts-apis-avsession-f.md#avsessioncreateavsession10)接口传入的context所属的UIAbility界面。
+用户点击播控组件可跳转到对应的播放界面。如果未设置WantAgent，则默认跳转到[avSession.createAVSession()](arkts-apis-avsession-f.md#avsessioncreateavsession10)接口传入的context所属的UIAbility界面。
 
 **系统能力：** SystemCapability.Multimedia.AVSession.Core
 
@@ -1066,7 +1066,7 @@ enableDesktopLyric(enable: boolean): Promise\<void>
 
 当前会话是否启用桌面歌词功能。使用Promise异步回调。
 
-启用桌面歌词功能后，才能使用setDesktopLyricVisible、setDesktopLyricState、isDesktopLyricVisible、getDesktopLyricState等方法设置或查询桌面歌词状态。
+启用桌面歌词功能后，才能使用setDesktopLyricVisible()、setDesktopLyricState()、isDesktopLyricVisible()、getDesktopLyricState()等方法设置或查询桌面歌词状态。
 
 **系统能力：** SystemCapability.Multimedia.AVSession.Core
 
@@ -1110,7 +1110,7 @@ setDesktopLyricVisible(visible: boolean): Promise\<void>
 
 设置当前会话桌面歌词的显示状态。使用Promise异步回调。
 
-调用该方法前，需要先通过[enableDesktopLyric](#enabledesktoplyric23)启用桌面歌词功能。
+调用该方法前，需要先通过[enableDesktopLyric()](#enabledesktoplyric23)启用桌面歌词功能。
 
 **系统能力：** SystemCapability.Multimedia.AVSession.Core
 
@@ -1153,7 +1153,7 @@ isDesktopLyricVisible(): Promise\<boolean>
 
 查询当前会话桌面歌词的显示状态。使用Promise异步回调。
 
-调用该方法前，需要先通过[enableDesktopLyric](#enabledesktoplyric23)启用桌面歌词功能。
+调用该方法前，需要先通过[enableDesktopLyric()](#enabledesktoplyric23)启用桌面歌词功能。
 
 **系统能力：** SystemCapability.Multimedia.AVSession.Core
 
@@ -1258,7 +1258,7 @@ setDesktopLyricState(state: DesktopLyricState): Promise\<void>
 
 设置当前会话桌面歌词状态。使用Promise异步回调。
 
-调用该方法前，需要先通过[enableDesktopLyric](#enabledesktoplyric23)启用桌面歌词功能。
+调用该方法前，需要先通过[enableDesktopLyric()](#enabledesktoplyric23)启用桌面歌词功能。
 
 **系统能力：** SystemCapability.Multimedia.AVSession.Core
 
@@ -1304,7 +1304,7 @@ getDesktopLyricState(): Promise\<DesktopLyricState>
 
 获取当前会话桌面歌词状态。使用Promise异步回调。
 
-调用该方法前，需要先通过[enableDesktopLyric](#enabledesktoplyric23)启用桌面歌词功能。
+调用该方法前，需要先通过[enableDesktopLyric()](#enabledesktoplyric23)启用桌面歌词功能。
 
 **系统能力：** SystemCapability.Multimedia.AVSession.Core
 
@@ -1882,7 +1882,7 @@ currentAVSession.activate((err: BusinessError) => {
 
 deactivate(): Promise\<void>
 
-禁用当前会话的功能，可通过[activate](#activate10)恢复。使用Promise异步回调。
+禁用当前会话的功能，可通过[activate()](#activate10)恢复。使用Promise异步回调。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -1917,7 +1917,7 @@ deactivate(callback: AsyncCallback\<void>): void
 
 禁用当前会话。使用callback异步回调。
 
-禁用当前会话的功能，可通过[activate](#activate10)恢复。
+禁用当前会话的功能，可通过[activate()](#activate10)恢复。
 
 **系统能力：** SystemCapability.Multimedia.AVSession.Core
 
@@ -2017,6 +2017,49 @@ currentAVSession.destroy((err: BusinessError) => {
     return;
   }
   console.info('Succeeded in destroying.');
+});
+```
+
+## occupy
+
+occupy(moduleName?: string): Promise\<void>
+
+抢占媒体会话对象。使用Promise异步回调。<br>
+当一个进程已有媒体会话时，该进程无法再创建新的媒体会话。若此时需要为本进程已创建的媒体会话设置其他媒体信息，且无法通过进程内通信告知创建媒体会话的模块销毁媒体会话时，可以通过该接口获取媒体会话的所有权，进行媒体信息设置等操作。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.Multimedia.AVSession.Core
+
+**参数：**
+
+| 参数名 | 类型   | 必填 | 说明       |
+| ------ | ------ | ---- | ---------- |
+| moduleName | string | 否   | 抢占会话的模块名，用于向被抢占方告知抢占来源。默认为空。 |
+
+**返回值：**
+
+| 类型           | 说明                          |
+| -------------- | ----------------------------- |
+| Promise\<void> | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[媒体会话管理错误码](errorcode-avsession.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------|
+| 6600102  | The session does not exist. |
+
+**示例：**
+
+```ts
+currentAVSession.occupy('novel_module').then(() => {
+  console.info('Succeeded in occupying session.');
 });
 ```
 
@@ -2726,7 +2769,7 @@ on(type: 'skipToQueueItem', callback: (itemId: number) => void): void
 | 参数名   | 类型                      | 必填 | 说明                                   |
 | -------- | ------------------------ | ---- | ------------------------------------- |
 | type     | string                   | 是   | 事件回调类型，支持事件'skipToQueueItem'：当播放列表选中单项的命令被发送到会话时，触发该事件。 |
-| callback | (itemId: number) => void | 是   | 回调函数。参数itemId是选中的播放列表项的ID，与setAVQueueItems设置的itemId对应。                                                |
+| callback | (itemId: number) => void | 是   | 回调函数。参数itemId是选中的播放列表项的ID，与setAVQueueItems()设置的itemId对应。                                                |
 
 **错误码：**
 
@@ -2840,7 +2883,7 @@ on(type: 'commonCommand', callback: (command :string, args:{[key: string]: Objec
 | 参数名   | 类型  |   必填 | 说明     |
 | -------- | --------- | ---- | --------- |
 | type     | string    | 是   | 事件回调类型，支持事件'commonCommand'：当自定义控制命令变化时，触发该事件。 |
-| callback | (command :string, args:{[key: string]: Object}) => void   | 是   | 回调函数，command为变化的自定义控制命令名，args为自定义控制命令的参数，参数内容与[sendCommonCommand](arkts-apis-avsession-AVSessionController.md#sendcommoncommand10)方法设置的参数内容完全一致。|
+| callback | (command :string, args:{[key: string]: Object}) => void   | 是   | 回调函数，command为变化的自定义控制命令名，args为自定义控制命令的参数，参数内容与[sendCommonCommand()](arkts-apis-avsession-AVSessionController.md#sendcommoncommand10)方法设置的参数内容完全一致。|
 
 **错误码：**
 
@@ -4097,4 +4140,74 @@ off(type: 'customDataChange', callback?: Callback\<Record\<string, Object>>): vo
 
 ```ts
 currentAVSession.off('customDataChange');
+```
+
+## onOccupiedLost
+
+onOccupiedLost(callback: Callback\<string>): void
+
+设置监听当前的媒体会话是否被抢占。在应用内多个模块复用一个媒体会话时需要注册该监听。使用callback异步回调。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.Multimedia.AVSession.Core
+
+**参数：**
+
+| 参数名   | 类型                 | 必填 | 说明     |
+| -------- | -------------------- | ---- | --------- |
+| callback | Callback\<string> | 是   | 会话抢占事件的回调。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[媒体会话管理错误码](errorcode-avsession.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------|
+| 6600102  | The session does not exist. |
+
+**示例：**
+
+```ts
+currentAVSession.onOccupiedLost((moduleName: string) => {
+  console.info(`Session is occupied by module: ${moduleName}`);
+});
+```
+
+## offOccupiedLost
+
+offOccupiedLost(callback?: Callback\<string>): void
+
+取消监听当前的媒体会话是否被抢占。在应用内多个模块复用一个会话时需要注册该监听。使用callback异步回调。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.Multimedia.AVSession.Core
+
+**参数：**
+
+| 参数名   | 类型                 | 必填 | 说明     |
+| -------- | -------------------- | ---- | --------- |
+| callback | Callback\<string> | 否   | 处理会话抢占事件的回调。当传入有效值时，取消对应抢占事件监听；当不传入参数时，取消当前进程所有抢占事件监听。|
+
+**错误码：**
+
+以下错误码的详细介绍请参见[媒体会话管理错误码](errorcode-avsession.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------|
+| 6600102  | The session does not exist. |
+
+**示例：**
+
+```ts
+currentAVSession.offOccupiedLost();
 ```

@@ -12,7 +12,7 @@ status: active
 <!--Owner: @zyy0412-->
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=f99935f77ae49cb476fdb23b7688e10259d7344b translatedAt=2026-12-11T06:54:04.711Z nl=2 -->
 
 Starting from API version 26.0.0, Audio Kit supports recording system audio. System audio recording, commonly known as internal recording, uses audio played by the system as the capture source. Unlike external recording, which captures ambient sound through the microphone, internal recording directly captures audio played by apps on the device and is not affected by ambient noise.

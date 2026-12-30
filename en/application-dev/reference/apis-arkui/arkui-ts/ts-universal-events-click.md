@@ -296,4 +296,4 @@ struct GetCurrentLocalPositionExample {
 }
 ```
 
-<!--Del--> <!--DelEnd-->
+![click](figures/localPosition1.gif)

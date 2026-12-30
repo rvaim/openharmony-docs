@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=e4c9e80c217af10a171415a8ab7e6913b7cf1df0 translatedAt=2026-12-03T11:01:40.190Z pushedAt=2026-12-04T04:45:08.789Z nl=1 -->
 
 **ColorManagement** inherits from [ColorManagementQuery](arkts-apis-camera-ColorManagementQuery.md).

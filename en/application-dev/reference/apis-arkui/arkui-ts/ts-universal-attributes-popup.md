@@ -903,7 +903,7 @@ struct PopupExample {
 }
 ```
 
-<!--Del--> <!--DelEnd-->
+![](figures/popupBackgroundEffect.gif)
 
 ### Example 11: Setting the Display Level Mode of a Popup
 

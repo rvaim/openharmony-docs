@@ -16,7 +16,7 @@
 >
 > 从API version 12开始，wrapBuilder支持在原子化服务中使用。
 >
-> 从API version 22开始，推荐开发者使用[mutableBuilder](./arkts-mutableBuilder.md)，支持二次赋值后刷新UI。
+> 从API version 22开始，推荐开发者使用[mutableBuilder()](./arkts-mutableBuilder.md)，支持二次赋值后刷新UI。
 
 当\@Builder方法赋值给变量或者数组后，在UI方法中无法使用。
 

@@ -154,23 +154,6 @@ queryOsAccountDistributedInfo(callback: AsyncCallback&lt;DistributedInfo&gt;): v
   | -------- | -------- | -------- | -------- |
   | callback | AsyncCallback&lt;[DistributedInfo](#distributedinfo)&gt; | 是 | 回调函数。当获取分布式账号信息成功时，err为undefined，data为获取到的分布式账号信息对象；否则err为错误对象。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  // 获取分布式账号的单实例对象
-  const accountAbility: distributedAccount.DistributedAccountAbility = distributedAccount.getDistributedAccountAbility();
-  accountAbility.queryOsAccountDistributedInfo(
-    (err: BusinessError, data: distributedAccount.DistributedInfo) => {
-      if (err) {
-        console.error(`queryOsAccountDistributedInfo exception: code is ${err.code}, message is ${err.message}`);
-      } else {
-        console.info('distributed information: ' + JSON.stringify(data));
-      }
-    });
-  ```
-
 ### queryOsAccountDistributedInfo<sup>(deprecated)</sup>
 
 queryOsAccountDistributedInfo(): Promise&lt;DistributedInfo&gt;
@@ -190,20 +173,6 @@ queryOsAccountDistributedInfo(): Promise&lt;DistributedInfo&gt;
   | 类型 | 说明 |
   | -------- | -------- |
   | Promise&lt;[DistributedInfo](#distributedinfo)&gt; | Promise对象，返回分布式账号信息对象。 |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  // 获取分布式账号的单实例对象
-  const accountAbility: distributedAccount.DistributedAccountAbility = distributedAccount.getDistributedAccountAbility();
-  accountAbility.queryOsAccountDistributedInfo().then((data: distributedAccount.DistributedInfo) => {
-    console.info('distributed information: ' + JSON.stringify(data));
-  }).catch((err: BusinessError) => {
-    console.error(`queryOsAccountDistributedInfo exception: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
 
 ### setOsAccountDistributedInfo<sup>9+</sup>
 
@@ -335,25 +304,6 @@ updateOsAccountDistributedInfo(accountInfo: DistributedInfo, callback: AsyncCall
   | accountInfo | [DistributedInfo](#distributedinfo) | 是 | 分布式账号信息。 |
   | callback | AsyncCallback&lt;void&gt; | 是 | 回调函数。当更新分布式账号信息成功时，err为undefined，否则err为错误对象。 |
 
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  // 获取分布式账号的单实例对象
-  const accountAbility: distributedAccount.DistributedAccountAbility = distributedAccount.getDistributedAccountAbility();
-  // 示例值，实际使用时请通过getOsAccountDistributedInfo获取真实分布式账号信息
-  let accountInfo: distributedAccount.DistributedInfo =
-    { id: '12345', name: 'ZhangSan', event: 'Ohos.account.event.LOGIN' };
-  accountAbility.updateOsAccountDistributedInfo(accountInfo, (err: BusinessError) => {
-    if (err) {
-      console.error(`updateOsAccountDistributedInfo exception: code is ${err.code}, message is ${err.message}`);
-    } else {
-      console.info('updateOsAccountDistributedInfo successfully');
-    }
-  });
-  ```
-
 ### updateOsAccountDistributedInfo<sup>(deprecated)</sup>
 
 updateOsAccountDistributedInfo(accountInfo: DistributedInfo): Promise&lt;void&gt;
@@ -378,23 +328,6 @@ updateOsAccountDistributedInfo(accountInfo: DistributedInfo): Promise&lt;void&gt
   | 类型 | 说明 |
   | -------- | -------- |
   | Promise&lt;void&gt; | Promise对象，无返回结果。 |
-
-**示例：**
-
-  ```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  // 获取分布式账号的单实例对象
-  const accountAbility: distributedAccount.DistributedAccountAbility = distributedAccount.getDistributedAccountAbility();
-  // 示例值，实际使用时请通过getOsAccountDistributedInfo获取真实分布式账号信息
-  let accountInfo: distributedAccount.DistributedInfo =
-    { id: '12345', name: 'ZhangSan', event: 'Ohos.account.event.LOGIN' };
-  accountAbility.updateOsAccountDistributedInfo(accountInfo).then(() => {
-    console.info('updateOsAccountDistributedInfo successfully');
-  }).catch((err: BusinessError) => {
-    console.error(`updateOsAccountDistributedInfo exception: code is ${err.code}, message is ${err.message}`);
-  });
-  ```
 
 ## DistributedInfo
 

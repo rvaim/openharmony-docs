@@ -5,7 +5,7 @@
 <!--Designer: @guozejun-->
 <!--Tester: @leiyuqian-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=f0e1e58979aac3b7e176f4a4cadb5739db9057d8 translatedAt=2026-08-29T09:16:03.625Z pushedAt=2026-08-31T02:59:27.723Z -->
+<!-- md-trans-meta sourceCommit=03509b9b6339c12cae5ccb4aca6fee0d2a8de1f1 translatedAt=2026-12-23T03:23:40.196Z pushedAt=2026-12-23T11:07:58.759Z nl=1 -->
 
 ## Overview
 
@@ -77,7 +77,7 @@ Enumerates the layout modes of the [WaterFlow](../apis-arkui/arkui-ts/ts-contain
 | Value| Description|
 | -- | -- |
 | ARKUI_WATER_FLOW_LAYOUT_MODE_ALWAYS_TOP_DOWN = 0 | Layout from top to bottom. In scenarios where column switching occurs, the layout starts from the first [water flow item](../apis-arkui/arkui-ts/ts-container-flowitem.md) to the currently displayed [water flow item](../apis-arkui/arkui-ts/ts-container-flowitem.md).|
-| ARKUI_WATER_FLOW_LAYOUT_MODE_SLIDING_WINDOW = 1 | Sliding window layout. In scenarios where column switching occurs, only the range of [water flow items](../apis-arkui/arkui-ts/ts-container-flowitem.md) currently on display is re-laid out. As the user scrolls down with their finger, [water flow items](../apis-arkui/arkui-ts/ts-container-flowitem.md) that enter the display range from above are subsequently laid out.|
+| ARKUI_WATER_FLOW_LAYOUT_MODE_SLIDING_WINDOW = 1 | Sliding window layout. In scenarios where column switching occurs, only the range of [water flow items](../apis-arkui/arkui-ts/ts-container-flowitem.md) currently on display is re-laid out. As the user scrolls down with their finger, [water flow items](../apis-arkui/arkui-ts/ts-container-flowitem.md) that enter the display range from above are subsequently laid out. |
 
 ## Function Description
 
@@ -129,7 +129,7 @@ void OH_ArkUI_WaterFlowSectionOption_SetSize(ArkUI_WaterFlowSectionOption* optio
 **Description**
 
 
-Sets the array length of a water flow section configuration. For scaling-out, the original configuration is retained and a new group configuration is added at the end of the array. When scaling-in, the configuration within the new length range is retained and the rest are deleted.
+Sets the array length of a water flow section configuration. For scaling-out, the original configuration is retained and a new section configuration is added at the end of the array. When scaling-in, the configuration within the new length range is retained and the rest are deleted.
 
 **Since:** 12
 
@@ -323,7 +323,7 @@ void OH_ArkUI_WaterFlowSectionOption_SetRowGap(ArkUI_WaterFlowSectionOption* opt
 **Description**
 
 
-Sets the row spacing for the specified group.
+Sets the row spacing for the specified section.
 
 **Since:** 12
 
@@ -456,6 +456,6 @@ Registers a callback for the section at the specified index in the section confi
 | Name| Description|
 | -- | -- |
 | [ArkUI_WaterFlowSectionOption](capi-arkui-nativemodule-arkui-waterflowsectionoption.md)* option | Pointer to the [FlowItem](../apis-arkui/arkui-ts/ts-container-flowitem.md) section configuration.|
-| int32_t index | Index of the group configuration array for which the callback is to be registered. The value ranges from 0 to the array length minus 1. |
+| int32_t index | Index of the section configuration array for which the callback is to be registered. The value ranges from 0 to the array length minus 1. |
 | void* userData | Pointer to the additional data passed to the callback. It does not directly represent the main axis size of the **FlowItem**. During **WaterFlow** layout, this parameter is passed as the second parameter of the callback. This pointer is managed by the caller and must remain valid while the callback may be triggered. |
 | float (\*callback)(int32_t itemIndex, void\* userData) | Pointer to the callback used to return the main axis size. **itemIndex** indicates the index of the current [FlowItem](../apis-arkui/arkui-ts/ts-container-flowitem.md) in the **WaterFlow**. **userData** indicates the user-defined data passed to the API. You can provide the main axis size of the **FlowItem** through the return value, in vp. A negative return value is treated as **0**. |

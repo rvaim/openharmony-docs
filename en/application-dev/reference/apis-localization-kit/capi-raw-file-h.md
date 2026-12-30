@@ -28,8 +28,8 @@ Provides the capabilities to operate on rawfiles, including reading files, obtai
 
 | Name| typedef Keyword| Description|
 | -- | -- | -- |
-| [RawFileDescriptor](capi-rawfile-rawfiledescriptor.md) | RawFileDescriptor | Provides the rawfile file descriptor information, including the file descriptor, start position in the HAP, and file length.<br>This information is obtained through [OH_ResourceManager_GetRawFileDescriptorData](capi-raw-file-h.md#oh_resourcemanager_getrawfiledescriptordata) and must be release through [OH_ResourceManager_ReleaseRawFileDescriptorData](capi-raw-file-h.md#oh_resourcemanager_releaserawfiledescriptordata) after use.|
-| [RawFileDescriptor64](capi-rawfile-rawfiledescriptor64.md) | RawFileDescriptor64 | Provides the rawfile file descriptor information, including the file descriptor, start position in the HAP, and file length. Files larger than 2 GB are supported.<br>This information is obtained through [OH_ResourceManager_GetRawFileDescriptor64](capi-raw-file-h.md#oh_resourcemanager_getrawfiledescriptor64) and must be release through [OH_ResourceManager_ReleaseRawFileDescriptor64](capi-raw-file-h.md#oh_resourcemanager_releaserawfiledescriptor64) after use.|
+| [RawFileDescriptor](capi-rawfile-rawfiledescriptor.md) | RawFileDescriptor | Provides the rawfile file descriptor information, including the file descriptor, start position in the HAP, and file length.<br>This information is obtained through [OH_ResourceManager_GetRawFileDescriptorData](capi-raw-file-h.md#oh_resourcemanager_getrawfiledescriptordata) and must be released through [OH_ResourceManager_ReleaseRawFileDescriptorData](capi-raw-file-h.md#oh_resourcemanager_releaserawfiledescriptordata) after use.|
+| [RawFileDescriptor64](capi-rawfile-rawfiledescriptor64.md) | RawFileDescriptor64 | Provides the rawfile file descriptor information, including the file descriptor, start position in the HAP, and file length. Files larger than 2 GB are supported.<br>This information is obtained through [OH_ResourceManager_GetRawFileDescriptor64](capi-raw-file-h.md#oh_resourcemanager_getrawfiledescriptor64) and must be released through [OH_ResourceManager_ReleaseRawFileDescriptor64](capi-raw-file-h.md#oh_resourcemanager_releaserawfiledescriptor64) after use.|
 | [RawFile64](capi-rawfile-rawfile64.md) | RawFile64 | Indicates an opened rawfile object, which is used to access large files of 2 GB or larger. This object is obtained through [OH_ResourceManager_OpenRawFile64](capi-raw-file-manager-h.md#oh_resourcemanager_openrawfile64) and must be closed and released through [OH_ResourceManager_CloseRawFile64](capi-raw-file-h.md#oh_resourcemanager_closerawfile64) after use.|
 | [RawFile](capi-rawfile-rawfile.md) | RawFile | Indicates an opened rawfile object. This object is obtained through [OH_ResourceManager_OpenRawFile](capi-raw-file-manager-h.md#oh_resourcemanager_openrawfile) and must be closed and released through [OH_ResourceManager_CloseRawFile](capi-raw-file-h.md#oh_resourcemanager_closerawfile) after use.|
 
@@ -108,7 +108,7 @@ Adjusts the offset position of a rawfile based on the specified offset and offse
 
 | Type| Description|
 | -- | -- |
-| int | Seeking result.<br>     **0**: The operation is successful and the file offset is moved to the specified position.<br>     **-1**: The operation fails and the file offset remains unchanged. Possible cause: `rawFile` is `NULL`, `offset` is out the file range, or `whence` is invalid.|
+| int | Seeking result.<br>     **0**: The operation is successful and the file offset is moved to the specified position.<br>     **-1**: The operation fails and the file offset remains unchanged. Possible cause: `rawFile` is `NULL`, `offset` is out of the file range, or `whence` is invalid.|
 
 ### OH_ResourceManager_GetRawFileSize()
 
@@ -361,7 +361,7 @@ Adjusts the offset position of a rawfile based on the specified offset and offse
 
 | Type| Description|
 | -- | -- |
-| int | Seeking result.<br>     **0**: The operation is successful and the file offset is moved to the specified position.<br>     **-1**: The operation fails and the file offset remains unchanged. Possible cause: `rawFile` is `NULL`, `offset` is out the file range, or `whence` is invalid.|
+| int | Seeking result.<br>     **0**: The operation is successful and the file offset is moved to the specified position.<br>     **-1**: The operation fails and the file offset remains unchanged. Possible cause: `rawFile` is `NULL`, `offset` is out of the file range, or `whence` is invalid.|
 
 ### OH_ResourceManager_GetRawFileSize64()
 

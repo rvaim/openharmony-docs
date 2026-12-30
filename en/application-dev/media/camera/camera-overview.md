@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=2a2a4b670f91e2ee4e2cfbc1c1a9a7c65b5e6f1f translatedAt=2026-12-08T02:45:57.498Z nl=1 -->
 
 By calling the APIs provided by Camera Kit (camera service), you can develop a camera app. The app accesses and operates camera hardware to implement basic operations such as preview, photo capture, and video recording. Through API combinations, you can also perform additional operations such as controlling the flash and exposure time, focusing, or adjusting focus.

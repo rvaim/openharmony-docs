@@ -159,7 +159,7 @@ lightWeightMap.set("sparrow", 356);
 let targetMap = new LightWeightMap<string, number>();
 targetMap.set("sparrow", 356);
 let result = lightWeightMap.hasAll(targetMap); 
-console.info("result = ", result); // result = true
+console.info("result:", result);  // result: true
 ```
 
 
@@ -633,8 +633,9 @@ setValueAt(index: number, newValue: V): boolean
 let lightWeightMap = new LightWeightMap<string, number>();
 lightWeightMap.set("squirrel", 123);
 lightWeightMap.set("sparrow", 356);
-lightWeightMap.setValueAt(1, 3546);
-console.info("result:", lightWeightMap.get("squirrel"));  // result: 3546
+let replaced = lightWeightMap.setValueAt(1, 3546);
+console.info("replaced:", replaced);  // replaced: true
+console.info("newValue:", lightWeightMap.get(lightWeightMap.getKeyAt(1)));  // newValue: 3546
 ```
 
 

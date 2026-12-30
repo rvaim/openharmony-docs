@@ -106,7 +106,7 @@ requestAuthorization(privilege: Privilege, context: UIAbilityContext): Promise&l
 import { authorization, BusinessError } from '@kit.BasicServicesKit';
 import { common } from '@kit.AbilityKit';
 
-// 获取UIAbilityContext
+// 请在组件内获取context，context的类型是UIAbilityContext
 let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
 
 try {
@@ -170,7 +170,7 @@ requestBatchAuthorization(privileges: Array&lt;Privilege&gt;, context: UIAbility
 import { authorization, BusinessError } from '@kit.BasicServicesKit';
 import { common } from '@kit.AbilityKit';
 
-// 获取UIAbilityContext
+// 请在组件内获取context，context的类型是UIAbilityContext
 let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
 
 try {

@@ -20,7 +20,7 @@
 
 | 名称   | 类型   | 只读 | 可选  | 说明                                                         |
 | ------ | ------ | ---- | ---- | ------------------------------------------------------------ |
-| fd     | number | 否  | 否  | 资源句柄，通过[resourceManager.getRawFd](../apis-localization-kit/js-apis-resource-manager.md#getrawfd9)获取，也可以通过[fileIo.open](../apis-core-file-kit/js-apis-file-fs.md#fileioopen)获取。    |
+| fd     | number | 否  | 否  | 资源句柄，通过[resourceManager.getRawFd()](../apis-localization-kit/js-apis-resource-manager.md#getrawfd9)获取，也可以通过[fileIo.open()](../apis-core-file-kit/js-apis-file-fs.md#fileioopen)获取。    |
 | offset | number | 否  | 是  | 资源偏移量。<br>取值范围为0到待播放音视频文件大小，默认值为0。需要基于预置资源的信息输入，非法值会造成音视频资源解析错误。 |
 | length | number | 否  | 是  | 资源长度。<br>取值范围为0到待播放音视频文件大小，默认值为文件中从偏移量开始的剩余字节。需要基于预置资源的信息输入，非法值会造成音视频资源解析错误。 |
 
@@ -451,7 +451,7 @@ async function setupPlayer() {
 | enablePause | boolean | 否 | 是 | 表示录屏过程中是否允许暂停录屏。<br>true表示允许，false表示不允许。默认是false。<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。|
 | enableAEC | boolean | 否 | 是 | 表示当麦克风采集开启时，是否开启回声检测与回声消除功能。<br>true表示开启回声消除功能，false表示关闭回声消除功能，默认值为false。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。|
 | enableHDR | boolean | 否 | 是 | 录屏指定是否以HDR格式输出图像。<br> true表示图像为HDR格式，false表示图像为SDR格式。<br> 默认值为false。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。|
-| contentAutoPauseScenes | Array<[AVScreenCaptureAutoPauseCaptureScene](arkts-apis-media-e.md#avscreencaptureautopausecapturescene)> | 否 | 是 | 设置自动暂停屏幕内容采集的场景集合。<br>当采集会话运行时，若场景集合中的任一场景发生，系统将自动暂停屏幕内容采集。<br>可通过[resumeRecording](arkts-apis-media-AVScreenCaptureRecorder.md#resumerecording)方法恢复屏幕内容采集。<br>默认不自动暂停屏幕内容采集（即不设置该参数时的默认行为）。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。|
+| contentAutoPauseScenes | Array<[AVScreenCaptureAutoPauseCaptureScene](arkts-apis-media-e.md#avscreencaptureautopausecapturescene)> | 否 | 是 | 设置自动暂停屏幕内容采集的场景集合。<br>当采集会话运行时，若场景集合中的任一场景发生，系统将自动暂停屏幕内容采集。<br>可通过[resumeRecording()](arkts-apis-media-AVScreenCaptureRecorder.md#resumerecording)方法恢复屏幕内容采集。<br>默认不自动暂停屏幕内容采集（即不设置该参数时的默认行为）。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。|
 
 ## AVScreenCaptureRecordConfig<sup>12+</sup>
 
@@ -568,7 +568,7 @@ async function setupPlayer() {
 
 ## RectangleRegion
 
-矩形区域的配置参数，用于在[setCaptureArea](arkts-apis-media-AVScreenCaptureRecorder.md#setcapturearea)接口中指定屏幕录制时实际录制的区域。区域位置以屏幕左上角为原点计算，区域大小由宽度和高度确定。
+矩形区域的配置参数，用于在[setCaptureArea()](arkts-apis-media-AVScreenCaptureRecorder.md#setcapturearea)接口中指定屏幕录制时实际录制的区域。区域位置以屏幕左上角为原点计算，区域大小由宽度和高度确定。
 
 **起始版本：** 26.1.0
 

@@ -557,5 +557,5 @@ Describes literals in the bytecode file. There are four encoding formats based o
 | -------------- | ------------ | -------------- |
 | Single-byte encoding     | `uint8_t`    | A single-byte value, aligned to one byte, used for simple type literals, such as **BOOL** literals.  |
 | Double-byte encoding     | `uint16_t`   | A two-byte value, aligned to two bytes, used for 16-bit integer literals.  |
-| Four-byte code     | `uint32_t`   | A four-byte value, aligned to four bytes, used for 32-bit numeric literals, such as **INTEGER** integer literals or **FLOAT** floating-point literals.  |
+| Four-byte encoding     | `uint32_t`   | A four-byte value, aligned to four bytes, used for 32-bit numeric literals, such as **INTEGER** integer literals or **FLOAT** floating-point literals.  |
 | Eight-byte encoding     | `uint64_t`   | An eight-byte value, aligned to eight bytes, used for 64-bit numeric literals, such as **DOUBLE** double-precision floating-point literals.  |

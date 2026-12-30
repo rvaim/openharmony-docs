@@ -67,7 +67,7 @@ Declares APIs for discovering and connecting to printers, printing files, and qu
 | [typedef void (\*Print_PrinterDiscoveryCallback)(Print_DiscoveryEvent event, const Print_PrinterInfo *printerInfo)](#print_printerdiscoverycallback) | Print_PrinterDiscoveryCallback | Defines a callback used to return the discovered printers.                                            |
 | [typedef void (\*Print_PrinterChangeCallback)(Print_PrinterEvent event, const Print_PrinterInfo *printerInfo)](#print_printerchangecallback) | Print_PrinterChangeCallback    | Defines a callback to be invoked when a printer is changed.                                            |
 | [Print_ErrorCode OH_Print_Init()](#oh_print_init)            | -                              | Checks and starts the print service, initializes the print client, and connects it with the print service.|
-| [Print_ErrorCode OH_Print_Release()](#oh_print_release)      | -                              | Disconnects from the print service, unregister all registered callbacks, and releases the print client resources.|
+| [Print_ErrorCode OH_Print_Release()](#oh_print_release)      | -                              | Disconnects from the print service, unregisters all registered callbacks, and releases the print client resources.|
 | [Print_ErrorCode OH_Print_StartPrinterDiscovery(Print_PrinterDiscoveryCallback callback)](#oh_print_startprinterdiscovery) | -                              | Starts printer discovery.                                     |
 | [Print_ErrorCode OH_Print_StopPrinterDiscovery()](#oh_print_stopprinterdiscovery) | -                              | Stops printer discovery.                                     |
 | [Print_ErrorCode OH_Print_ConnectPrinter(const char *printerId)](#oh_print_connectprinter) | -                              | Connects to a printer by the printer ID.                           |
@@ -436,7 +436,7 @@ Print_ErrorCode OH_Print_Release()
 
 **Description**
 
-Disconnects from the print service, unregister all registered callbacks, and releases the print client resources.
+Disconnects from the print service, unregisters all registered callbacks, and releases the print client resources.
 
 **System capability**: SystemCapability.Print.PrintFramework
 

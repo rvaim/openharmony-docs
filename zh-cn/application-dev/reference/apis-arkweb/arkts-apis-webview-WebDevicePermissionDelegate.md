@@ -6,7 +6,7 @@
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
 
-WebDevicePermissionDelegate是Web设备权限代理类，用于处理ArkWeb与应用之间的设备权限交互，应用需继承本类并按需重写以下回调，将自身实例通过'setDevicePermissionDelegate'绑定到Web组件。通过[setDevicePermissionDelegate](./arkts-apis-webview-WebviewController.md#setdevicepermissiondelegate)将代理绑定到WebviewController后，ArkWeb会调用本类的回调完成设备权限配置查询、设备选择、权限撤销通知和设备列表更新通知。注意：设备权限的持久化存储由应用负责，ArkWeb不存储设备权限，应用须自行保存用户的授权结果，并在绑定代理后通过onQueryDevicePermission返回完整配置。
+WebDevicePermissionDelegate是Web设备权限代理类，用于处理ArkWeb与应用之间的设备权限交互，适用于网页通过WebUSB等方式访问设备、需要应用自主管控设备授权并自定义授权交互的场景。应用需创建本类实例并按需注册以下回调，将实例通过[setDevicePermissionDelegate](./arkts-apis-webview-WebviewController.md#setdevicepermissiondelegate)绑定到WebviewController。绑定后，ArkWeb会调用本类的回调完成设备权限配置查询、权限撤销通知、设备选择和设备列表更新通知。
 
 > **说明：**
 >
@@ -14,9 +14,11 @@ WebDevicePermissionDelegate是Web设备权限代理类，用于处理ArkWeb与�
 >
 > - 本Class首批接口从API版本26.1.0开始支持。
 >
-> - 本类的回调在UI线程同步执行，请及时响应，不要在回调中执行耗时操作。
+> - 本类的回调在UI线程同步执行，请在收到回调后立即响应，不要在回调中执行耗时操作（如网络请求、文件读写等阻塞UI线程的操作）。
 >
-> - 应用必须对每次查询调用reply或cancel之一、对每次选择请求调用select或cancel之一提交结果；若均不调用，网页侧的设备权限请求将一直挂起，可能导致页面冻结等异常行为。
+> - 应用必须对每次查询调用reply或cancel之一、对每次选择请求调用select或cancel之一提交结果。若查询未及时响应，会影响ArkWeb启动流程；若对选择请求均不调用，网页侧的设备权限请求将一直挂起，可能导致页面冻结等异常行为。
+>
+> - 设备权限的持久化存储由应用负责，ArkWeb不存储设备权限，应用须自行保存用户的授权结果，并在绑定代理后通过onQueryDevicePermission返回完整配置；收到onDevicePermissionRevoke事件后须同步移除对应的授权记录。
 >
 > - 示例效果请以真机运行为准。
 
@@ -28,11 +30,11 @@ import { webview } from '@kit.ArkWeb';
 
 ## onQueryDevicePermission
 
-onQueryDevicePermission(query: Callback&lt;WebDevicePermissionQuery&gt;): void
+onQueryDevicePermission(query: Callback\<WebDevicePermissionQuery\>): void
 
-ArkWeb需要获取完整设备权限配置时调用。绑定代理后立即触发一次，应用须通过query的[reply](./arkts-apis-webview-WebDevicePermissionQuery.md#reply)返回完整配置。
+ArkWeb需要获取完整设备权限配置时调用。使用callback异步回调。绑定代理后立即触发一次，应用须立即调用query的[reply](./arkts-apis-webview-WebDevicePermissionQuery.md#reply)或[cancel](./arkts-apis-webview-WebDevicePermissionQuery.md#cancel)之一结束本次查询，并通过reply返回完整配置；若延迟响应或未响应，会影响ArkWeb启动流程。本回调在UI线程同步执行，请在收到回调后立即响应，不要在回调中执行耗时操作。
 
-设备权限的持久化存储由应用负责：ArkWeb不存储设备权限，应用须自行保存授权结果，并在本次回调中通过reply完整返回。应用必须快速调用query的[reply](./arkts-apis-webview-WebDevicePermissionQuery.md#reply)或[cancel](./arkts-apis-webview-WebDevicePermissionQuery.md#cancel)之一结束本次查询；若未及时响应，会影响ArkWeb启动流程。
+设备权限的持久化存储由应用负责：ArkWeb不存储设备权限，应用须自行保存授权结果，并在本次回调中通过reply完整返回。
 
 **起始版本：** 26.1.0
 
@@ -44,7 +46,7 @@ ArkWeb需要获取完整设备权限配置时调用。绑定代理后立即触�
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
-| query | Callback<[WebDevicePermissionQuery](./arkts-apis-webview-WebDevicePermissionQuery.md)> | 是 | 本次查询的设备权限配置。 |
+| query | Callback\<[WebDevicePermissionQuery](./arkts-apis-webview-WebDevicePermissionQuery.md)\> | 是 | 注册的回调函数，ArkWeb需要获取完整设备权限配置时通过该回调返回查询对象，应用须在回调中调用reply或cancel之一结束本次查询。 |
 
 **示例：**
 
@@ -286,9 +288,9 @@ struct WebComponent {
 
 ## onDevicePermissionRevoke
 
-onDevicePermissionRevoke(event: Callback&lt;WebDevicePermissionRevokeEvent&gt;): void
+onDevicePermissionRevoke(event: Callback\<WebDevicePermissionRevokeEvent\>): void
 
-ArkWeb需要撤销设备权限时调用，例如网页执行USBDevice对象的forget方法时。
+ArkWeb需要撤销设备权限时调用，例如网页执行USBDevice对象的forget方法时。使用callback异步回调。本回调需先通过[setDevicePermissionDelegate](./arkts-apis-webview-WebviewController.md#setdevicepermissiondelegate)将代理绑定到WebviewController后才会被触发。应用收到本事件后，须同步更新自身持久化的设备权限配置（移除对应的授权记录），否则后续onQueryDevicePermission返回的完整配置中仍会包含已撤销的权限。本回调在UI线程同步执行，请在收到回调后立即响应，不要在回调中执行耗时操作。
 
 **起始版本：** 26.1.0
 
@@ -300,7 +302,7 @@ ArkWeb需要撤销设备权限时调用，例如网页执行USBDevice对象的fo
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
-| event | Callback<[WebDevicePermissionRevokeEvent](./arkts-apis-webview-i.md#webdevicepermissionrevokeevent)> | 是 | 本次权限撤销事件。 |
+| event | Callback\<[WebDevicePermissionRevokeEvent](./arkts-apis-webview-i.md#webdevicepermissionrevokeevent)\> | 是 | 注册的回调函数，ArkWeb需要撤销设备权限时通过该回调返回事件对象。 |
 
 **示例：**
 
@@ -308,11 +310,9 @@ ArkWeb需要撤销设备权限时调用，例如网页执行USBDevice对象的fo
 
 ## onDeviceSelect
 
-onDeviceSelect(request: Callback&lt;WebDevicePermissionRequest&gt;): void
+onDeviceSelect(request: Callback\<WebDevicePermissionRequest\>): void
 
-ArkWeb请求应用让用户选择设备时调用，例如网页执行navigator.usb.requestDevice时。应用可通过request获取请求信息和设备列表，在用户选择后调用[select](./arkts-apis-webview-WebDevicePermissionRequest.md#select)授权设备，或调用[cancel](./arkts-apis-webview-WebDevicePermissionRequest.md#cancel)取消本次请求。
-
-应用必须调用request的[select](./arkts-apis-webview-WebDevicePermissionRequest.md#select)或[cancel](./arkts-apis-webview-WebDevicePermissionRequest.md#cancel)之一提交本次选择结果；若均不调用，网页侧的设备权限请求将一直挂起，可能导致页面冻结等异常行为。
+ArkWeb需要用户选择设备时调用，例如网页执行navigator.usb.requestDevice时。使用callback异步回调。本回调需先通过[setDevicePermissionDelegate](./arkts-apis-webview-WebviewController.md#setdevicepermissiondelegate)将代理绑定到WebviewController后才会被触发。应用可通过request获取请求信息和设备列表，在用户选择后调用[select](./arkts-apis-webview-WebDevicePermissionRequest.md#select)授权设备，或调用[cancel](./arkts-apis-webview-WebDevicePermissionRequest.md#cancel)取消本次请求。调用select授权设备后，应用须自行保存该授权结果，以便后续onQueryDevicePermission通过reply返回的完整配置包含该授权。在调用select或cancel之前，设备上下线导致的设备列表变化将通过onDeviceListUpdate回调通知，应用可根据requestId匹配本次请求并更新设备列表。本回调在UI线程同步执行，请在收到回调后立即响应，不要在回调中执行耗时操作，select或cancel可在用户完成选择后再调用。
 
 **起始版本：** 26.1.0
 
@@ -324,7 +324,7 @@ ArkWeb请求应用让用户选择设备时调用，例如网页执行navigator.u
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
-| request | Callback<[WebDevicePermissionRequest](./arkts-apis-webview-WebDevicePermissionRequest.md)> | 是 | 本次设备选择请求。 |
+| request | Callback\<[WebDevicePermissionRequest](./arkts-apis-webview-WebDevicePermissionRequest.md)\> | 是 | 注册的回调函数，ArkWeb需要用户选择设备时通过该回调返回请求对象。 |
 
 **示例：**
 
@@ -332,9 +332,9 @@ ArkWeb请求应用让用户选择设备时调用，例如网页执行navigator.u
 
 ## onDeviceListUpdate
 
-onDeviceListUpdate(event: Callback&lt;WebDeviceListUpdateEvent&gt;): void
+onDeviceListUpdate(event: Callback\<WebDeviceListUpdateEvent\>): void
 
-ArkWeb需要通知设备列表更新时调用。权限选择器展示期间设备上下线导致设备列表变化后触发，应用可根据requestId匹配对应的设备选择请求并更新设备列表。
+ArkWeb需要通知设备列表更新时调用。本回调需先通过[setDevicePermissionDelegate](./arkts-apis-webview-WebviewController.md#setdevicepermissiondelegate)将代理绑定到WebviewController后才会被触发。设备选择弹框展示期间，设备上下线导致设备列表变化后触发，应用可根据requestId匹配对应的设备选择请求并更新设备列表。
 
 **起始版本：** 26.1.0
 
@@ -346,7 +346,7 @@ ArkWeb需要通知设备列表更新时调用。权限选择器展示期间设�
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
-| event | Callback<[WebDeviceListUpdateEvent](./arkts-apis-webview-i.md#webdevicelistupdateevent)> | 是 | 本次设备列表更新事件。 |
+| event | Callback\<[WebDeviceListUpdateEvent](./arkts-apis-webview-i.md#webdevicelistupdateevent)\> | 是 | 注册的回调函数，设备选择弹框展示期间设备列表变化时通过该回调返回事件对象。 |
 
 **示例：**
 

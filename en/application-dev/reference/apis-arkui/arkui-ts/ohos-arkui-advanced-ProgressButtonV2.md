@@ -180,4 +180,4 @@ struct Index {
 ```
 
 
-<!--Del--> <!--DelEnd-->
+![progressButtonV2.gif](./figures/progressButtonV2.gif)

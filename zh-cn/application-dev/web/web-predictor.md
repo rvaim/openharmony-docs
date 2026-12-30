@@ -701,8 +701,8 @@ export default class EntryAbility extends UIAbility {
    <html lang="en">
    <head></head>
    <body>
-     <img src="https://www.example.com/path1/request.png" />
-     <img src="https://www.example.com/path2/request.png" />
+     <img src="https://www.example.com/path1/example.png" />
+     <img src="https://www.example.com/path2/example.png" />
      <script src="https://www.example.com/example.js" crossorigin="anonymous"></script>
    </body>
    </html>

@@ -210,7 +210,7 @@ isHostBelongsTo(uniqueId: number): boolean
 
 | 参数名   | 类型                      | 必填 | 说明                                                         |
 | -------- | ------------------------- | ---- | ------------------------------------------------------------ |
-| uniqueId | number | 是   | 组件的唯一ID。可以通过[getUniqueId](#getuniqueid)接口获取该ID。<br>取值无法匹配到组件唯一ID时返回false。 |
+| uniqueId | number | 是   | 组件的唯一ID。可以通过[getUniqueId()](#getuniqueid)接口获取该ID。<br>取值无法匹配到组件唯一ID时返回false。 |
 
 **返回值：**
 
@@ -430,7 +430,7 @@ isHostBelongsTo(uniqueId: number): boolean
 
 | 参数名   | 类型                      | 必填 | 说明                                                         |
 | -------- | ------------------------- | ---- | ------------------------------------------------------------ |
-| uniqueId | number | 是   | 组件的唯一ID。可以通过[getUniqueId](#getuniqueid)接口获取该ID。<br>取值无法匹配到组件唯一ID时返回false。 |
+| uniqueId | number | 是   | 组件的唯一ID。可以通过[getUniqueId()](#getuniqueid)接口获取该ID。<br>取值无法匹配到组件唯一ID时返回false。 |
 
 **返回值：**
 
@@ -865,7 +865,7 @@ type GestureType = TapGesture | LongPressGesture | PanGesture | PinchGesture | S
 
 ## TapGestureEvent<sup>11+</sup>对象说明
 
-继承自[BaseGestureEvent](#basegestureevent11对象说明)。可将该对象作为[onGestureJudgeBegin](./ts-gesture-customize-judge.md#ongesturejudgebegin)的event参数来传递。
+继承自[BaseGestureEvent](#basegestureevent11对象说明)。可将该对象作为[onGestureJudgeBegin()](./ts-gesture-customize-judge.md#ongesturejudgebegin)的event参数来传递。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -879,7 +879,7 @@ type GestureType = TapGesture | LongPressGesture | PanGesture | PinchGesture | S
 
 ## LongPressGestureEvent<sup>11+</sup>对象说明
 
-继承自[BaseGestureEvent](#basegestureevent11对象说明)。可将该对象作为[onGestureJudgeBegin](./ts-gesture-customize-judge.md#ongesturejudgebegin)的event参数来传递。
+继承自[BaseGestureEvent](#basegestureevent11对象说明)。可将该对象作为[onGestureJudgeBegin()](./ts-gesture-customize-judge.md#ongesturejudgebegin)的event参数来传递。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -893,7 +893,7 @@ type GestureType = TapGesture | LongPressGesture | PanGesture | PinchGesture | S
 
 ## PanGestureEvent<sup>11+</sup>对象说明
 
-继承自[BaseGestureEvent](#basegestureevent11对象说明)。可将该对象作为[onGestureJudgeBegin](./ts-gesture-customize-judge.md#ongesturejudgebegin)的event参数来传递。
+继承自[BaseGestureEvent](#basegestureevent11对象说明)。可将该对象作为[onGestureJudgeBegin()](./ts-gesture-customize-judge.md#ongesturejudgebegin)的event参数来传递。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -911,7 +911,7 @@ type GestureType = TapGesture | LongPressGesture | PanGesture | PinchGesture | S
 
 ## PinchGestureEvent<sup>11+</sup>对象说明
 
-继承自[BaseGestureEvent](#basegestureevent11对象说明)。可将该对象作为[onGestureJudgeBegin](./ts-gesture-customize-judge.md#ongesturejudgebegin)的event参数来传递。
+继承自[BaseGestureEvent](#basegestureevent11对象说明)。可将该对象作为[onGestureJudgeBegin()](./ts-gesture-customize-judge.md#ongesturejudgebegin)的event参数来传递。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -927,7 +927,7 @@ type GestureType = TapGesture | LongPressGesture | PanGesture | PinchGesture | S
 
 ## RotationGestureEvent<sup>11+</sup>对象说明
 
-继承自[BaseGestureEvent](#basegestureevent11对象说明)。可将该对象作为[onGestureJudgeBegin](./ts-gesture-customize-judge.md#ongesturejudgebegin)的event参数来传递。
+继承自[BaseGestureEvent](#basegestureevent11对象说明)。可将该对象作为[onGestureJudgeBegin()](./ts-gesture-customize-judge.md#ongesturejudgebegin)的event参数来传递。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -941,7 +941,7 @@ type GestureType = TapGesture | LongPressGesture | PanGesture | PinchGesture | S
 
 ## SwipeGestureEvent<sup>11+</sup>对象说明
 
-继承自[BaseGestureEvent](#basegestureevent11对象说明)。可将该对象作为[onGestureJudgeBegin](./ts-gesture-customize-judge.md#ongesturejudgebegin)的event参数来传递。
+继承自[BaseGestureEvent](#basegestureevent11对象说明)。可将该对象作为[onGestureJudgeBegin()](./ts-gesture-customize-judge.md#ongesturejudgebegin)的event参数来传递。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 

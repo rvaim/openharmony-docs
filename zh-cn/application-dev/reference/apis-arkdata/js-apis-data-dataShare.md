@@ -173,7 +173,7 @@ export default class EntryAbility extends UIAbility {
 
 ## DataProxyHandle<sup>20+</sup>
 
-数据代理操作句柄的实例，可使用此实例访问或管理共享配置信息。在调用DataProxyHandle提供的方法前，需要先通过[createDataProxyHandle](#datasharecreatedataproxyhandle20)构建一个实例。
+数据代理操作句柄的实例，可使用此实例访问或管理共享配置信息。在调用DataProxyHandle提供的方法前，需要先通过[createDataProxyHandle()](#datasharecreatedataproxyhandle20)构建一个实例。
 
 **系统能力：** SystemCapability.DistributedDataManager.DataShare.Consumer
 
@@ -224,8 +224,9 @@ const config: dataShare.DataProxyConfig = {
 };
 const callback = (err: BusinessError<void>, changes: dataShare.DataProxyChangeInfo[]): void => {
   if (err) {
-    console.error(`Failed to receive data change notification. Code: ${err.code}, message: ${err.message}`);
+    console.error(`Failed to receive dataChange notification. Code: ${err.code}, message: ${err.message}`);
   } else {
+    console.info('Received dataChange notification');
     changes.forEach((change) => {
       console.info(`Change Type: ${change.type}, URI: ${change.uri}, Value: ${change.value}`);
     });
@@ -284,8 +285,9 @@ const config: dataShare.DataProxyConfig = {
 };
 const callback = (err: BusinessError<void>, changes: dataShare.DataProxyChangeInfo[]): void => {
   if (err) {
-    console.error(`Failed to receive data change notification. Code: ${err.code}, message: ${err.message}`);
+    console.error(`Failed to receive dataChange notification. Code: ${err.code}, message: ${err.message}`);
   } else {
+    console.info('Received dataChange notification');
     changes.forEach((change) => {
       console.info(`Change Type: ${change.type}, URI: ${change.uri}, Value: ${change.value}`);
     });
@@ -311,7 +313,7 @@ publish(data: ProxyData[], config: DataProxyConfig): Promise&lt;DataProxyResult[
 
 API版本26.0.0之前，每个应用支持最多32个共享配置；从API版本26.0.0开始，每个应用支持最多64个共享配置。
 
-从API版本26.0.0开始，支持发布多值类型配置，一个uri只能对应一种值类型。且配置发布后不允许使用publish更新已发布的多值类型uri。多值类型的操作接口见[putValue](#putvalue)、[removeValue](#removevalue)和[getValues](#getvalues)。
+从API版本26.0.0开始，支持发布多值类型配置，一个uri只能对应一种值类型。且配置发布后不允许使用publish更新已发布的多值类型uri。多值类型的操作接口见[putValue()](#putvalue)、[removeValue()](#removevalue)和[getValues()](#getvalues)。
 
 **系统能力：** SystemCapability.DistributedDataManager.DataShare.Consumer
 
@@ -509,7 +511,7 @@ putValue(uri: string, key: number, value: ValueType, config: DataProxyConfig): P
 
 若传入的key不存在，则添加新的值；若传入的key已存在，则更新该key对应的值。
 
-默认情况下，单条数据（即URI）在单个应用中最多可添加10个值，每个值最大长度为4096字节。同时，单条数据（即一个URI）在单个应用中所有值总长度受限于数据[publish](#publish20)时指定的maxValueLength参数值。
+默认情况下，单条数据（即URI）在单个应用中最多可添加10个值，每个值最大长度为4096字节。同时，单条数据（即一个URI）在单个应用中所有值总长度受限于数据[publish()](#publish20)时指定的maxValueLength参数值。
 
 **起始版本：** 26.0.0
 

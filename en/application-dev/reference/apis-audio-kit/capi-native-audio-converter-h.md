@@ -4,7 +4,7 @@
 <!--Owner: @xxngwang-->
 <!--Designer: @jay-liusong-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=b648fd48b232031d772a88f1ea63d8936b3476e4 translatedAt=2026-11-30T12:44:22.115Z pushedAt=2026-12-03T07:36:43.499Z nl=1 -->
 
 ## Overview
@@ -246,7 +246,7 @@ Executes audio format conversion. This function converts the input audio to the 
 
 | Type| Description|
 | -- | -- |
-| [OH_AudioConverter_Result](capi-native-audio-converter-h.md#oh_audioconverter_result) | **AUDIOCONVERTER_SUCCESS**: The PCM audio data is successfully converted, and the subsequent process can be performed normally.<br>         **AUDIO_CONVERTER_ERROR_INVALID_PARAM**: The input parameter is invalid. Check whether the passed format converter pointer is not nullptr. <br>         **AUDIOCONVERTER_ERROR_NOT_INITIALIZED**: The format converter is not initialized. Check whether the current format converter is valid.<br>         **AUDIO_CONVERTER_ERROR_CALLBACK_INVALID**: The input callback function is invalid. Check whether the amount of data returned by the input callback function is within the allowed range.<br>         **AUDIOCONVERTER_ERROR_CALLBACK_NOT_SET**: The callback function is not set. Check whether the callback function is successfully set and whether the function pointer is not null.<br>         **AUDIOCONVERTER_ERROR_BUFFER_TOO_SMALL**: The output buffer capacity is insufficient. Check whether the capacity of the buffer for storing the output data is sufficient to store one frame of output data.<br>          **AUDIO_CONVERTER_ERROR_SYSTEM**: A system error occurred. Check whether you are performing format conversion using a destroyed converter.|
+| [OH_AudioConverter_Result](capi-native-audio-converter-h.md#oh_audioconverter_result) | **AUDIOCONVERTER_SUCCESS**: The PCM audio data is successfully converted, and the subsequent process can be performed normally.<br>         **AUDIOCONVERTER_ERROR_INVALID_PARAM**: The input parameter is invalid. Check whether the passed format converter pointer is not nullptr. <br>         **AUDIOCONVERTER_ERROR_NOT_INITIALIZED**: The format converter is not initialized. Check whether the current format converter is valid.<br>         **AUDIOCONVERTER_ERROR_CALLBACK_INVALID**: The input callback function is invalid. Check whether the amount of data returned by the input callback function is within the allowed range.<br>         **AUDIOCONVERTER_ERROR_CALLBACK_NOT_SET**: The callback function is not set. Check whether the callback function is successfully set and whether the function pointer is not null.<br>         **AUDIOCONVERTER_ERROR_BUFFER_TOO_SMALL**: The output buffer capacity is insufficient. Check whether the capacity of the buffer for storing the output data is sufficient to store one frame of output data.<br>          **AUDIOCONVERTER_ERROR_SYSTEM**: A system error occurred. Check whether you are performing format conversion using a destroyed converter.|
 
 <!--Del-->
 ### OH_AudioSuite_ConverterCreateEx()

@@ -19,6 +19,10 @@
 
    所有应用可申请。应用申请了此类权限后，还需要在应用动态运行时，通过发送弹窗的方式请求用户授权。
 
+- [开放权限（手动设置授权）](permissions-for-all-manual-settings.md)
+
+   所有应用可申请。应用申请了此类权限后，需要由用户在系统设置中手动授权。
+
 - [受限开放权限](restricted-permissions.md)
 
    面向普通应用开放的system_basic权限。

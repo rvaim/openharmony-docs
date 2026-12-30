@@ -43,7 +43,10 @@ JSVM-API接口开发流程参考[使用JSVM-API实现JS与C/C++语言交互开�
 仅需替换[使用JSVM-API实现JS与C/C++语言交互开发流程](use-jsvm-process.md)示例代码中的“TestJSVM()”函数即可运行。
 
 - 在正确的HandleScope内调用JSVM_Value类型变量。
-```cpp
+
+<!-- @[oh_jsvm_debug_option_valid](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/UsageInstructionsTwo/debugoption/src/main/cpp/hello.cpp) -->
+
+``` C++
 static int32_t TestJSVM()
 {
     JSVM_InitOptions initOptions = {0};
@@ -53,30 +56,25 @@ static int32_t TestJSVM()
     JSVM_EnvScope envScope;
     JSVM_HandleScope handleScope;
 
-    // 初始化JavaScript引擎实例
     if (g_aa == 0) {
         g_aa++;
         CHECK(OH_JSVM_Init(&initOptions));
     }
-    // 创建JSVM环境
     CHECK(OH_JSVM_CreateVM(nullptr, &vm));
     CHECK(OH_JSVM_OpenVMScope(vm, &vmScope));
     CHECK(OH_JSVM_CreateEnv(vm, sizeof(descriptor) / sizeof(descriptor[0]), descriptor, &env));
-    // 打开JSVM_SCOPE_CHECK校验选项
     CHECK(OH_JSVM_SetDebugOption(env, JSVM_SCOPE_CHECK, true));
     CHECK_RET(OH_JSVM_OpenEnvScope(env, &envScope));
-    // 打开HandleScope
     CHECK_RET(OH_JSVM_OpenHandleScope(env, &handleScope));
 
-    // 通过script调用测试函数
     JSVM_Script script;
-    JSVM_Value jsSrc, result;
+    JSVM_Value jsSrc = nullptr;
+    JSVM_Value result = nullptr;
     CHECK_RET(OH_JSVM_CreateStringUtf8(env, SRC_CALL_NATIVE, JSVM_AUTO_LENGTH, &jsSrc));
     CHECK_RET(OH_JSVM_CompileScript(env, jsSrc, nullptr, 0, true, nullptr, &script));
     CHECK_RET(OH_JSVM_RunScript(env, script, &result));
 
     bool boolResult = true;
-    // OH_JSVM_IsBoolean接口调用JSVM_Value类型变量result
     JSVM_Status status = OH_JSVM_IsBoolean(env, result, &boolResult);
     if (status != JSVM_OK) {
         OH_LOG_ERROR(LOG_APP, "JSVM OH_JSVM_IsBoolean: failed");
@@ -84,11 +82,8 @@ static int32_t TestJSVM()
         OH_LOG_INFO(LOG_APP, "JSVM OH_JSVM_IsBoolean: success: %{public}d", boolResult);
     }
 
-    // 销毁JSVM环境
-    // 关闭HandleScope
     CHECK_RET(OH_JSVM_CloseHandleScope(env, handleScope));
     CHECK_RET(OH_JSVM_CloseEnvScope(env, envScope));
-    // 关闭JSVM_SCOPE_CHECK校验选项
     CHECK(OH_JSVM_SetDebugOption(env, JSVM_SCOPE_CHECK, false));
     CHECK(OH_JSVM_DestroyEnv(env));
     CHECK(OH_JSVM_CloseVMScope(vm, vmScope));
@@ -106,8 +101,10 @@ JSVM OH_JSVM_IsBoolean: success: 1
 
 - 在错误的HandleScope内调用JSVM_Value类型变量。
 
-```cpp
-static int32_t TestJSVM()
+<!-- @[oh_jsvm_debug_option_invalid](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/JSVMAPI/JsvmUsageGuide/UsageInstructionsTwo/debugoption/src/main/cpp/hello.cpp) -->
+
+``` C++
+static int32_t TestJSVMInvalidScope()
 {
     JSVM_InitOptions initOptions = {0};
     JSVM_VM vm;
@@ -116,37 +113,29 @@ static int32_t TestJSVM()
     JSVM_EnvScope envScope;
     JSVM_HandleScope handleScope;
 
-    // 初始化JavaScript引擎实例
     if (g_aa == 0) {
         g_aa++;
         CHECK(OH_JSVM_Init(&initOptions));
     }
-    // 创建JSVM环境
     CHECK(OH_JSVM_CreateVM(nullptr, &vm));
     CHECK(OH_JSVM_OpenVMScope(vm, &vmScope));
     CHECK(OH_JSVM_CreateEnv(vm, sizeof(descriptor) / sizeof(descriptor[0]), descriptor, &env));
-    // 打开JSVM_SCOPE_CHECK校验选项
     CHECK(OH_JSVM_SetDebugOption(env, JSVM_SCOPE_CHECK, true));
     CHECK_RET(OH_JSVM_OpenEnvScope(env, &envScope));
-    // 打开HandleScope
     CHECK_RET(OH_JSVM_OpenHandleScope(env, &handleScope));
 
-    // 通过script调用测试函数
     JSVM_Script script;
-    JSVM_Value jsSrc, result;
+    JSVM_Value jsSrc = nullptr;
+    JSVM_Value result = nullptr;
     CHECK_RET(OH_JSVM_CreateStringUtf8(env, SRC_CALL_NATIVE, JSVM_AUTO_LENGTH, &jsSrc));
     CHECK_RET(OH_JSVM_CompileScript(env, jsSrc, nullptr, 0, true, nullptr, &script));
     CHECK_RET(OH_JSVM_RunScript(env, script, &result));
 
     bool boolResult = true;
-
-    // 销毁JSVM环境
-    // 关闭HandleScope
     CHECK_RET(OH_JSVM_CloseHandleScope(env, handleScope));
-    // OH_JSVM_IsBoolean接口在错误的HandleScope调用JSVM_Value类型变量result
     JSVM_Status status = OH_JSVM_IsBoolean(env, result, &boolResult);
+    (void)status;
     CHECK_RET(OH_JSVM_CloseEnvScope(env, envScope));
-    // 关闭JSVM_SCOPE_CHECK校验选项
     CHECK(OH_JSVM_SetDebugOption(env, JSVM_SCOPE_CHECK, false));
     CHECK(OH_JSVM_DestroyEnv(env));
     CHECK(OH_JSVM_CloseVMScope(vm, vmScope));

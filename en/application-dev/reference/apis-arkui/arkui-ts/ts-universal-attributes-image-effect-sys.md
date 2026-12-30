@@ -255,7 +255,7 @@ struct ExcludeFromRenderGroupDemo {
           // Set the excludeFromRenderGroup attribute. When this component performs a background color animation, the actual display effect requires frequent attribute updates, and the component area occupies only part of the render group area. Therefore, set the excludeFromRenderGroup attribute to reuse the render group cache.
           .excludeFromRenderGroup(this.isExcluded)
           .onClick(() => {
-            this.isExcluded = true; // Before playing the animation, change the is attribute of the render group to true.
+            this.isExcluded = true; // Before playing the animation, change the attribute of the render group to true.
             this.animationCnt++;
             this.getUIContext().animateTo({
               duration: 600,

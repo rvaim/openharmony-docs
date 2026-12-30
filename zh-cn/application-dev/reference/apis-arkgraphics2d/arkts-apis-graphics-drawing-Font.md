@@ -809,8 +809,9 @@ countText(text: string): number
 import { drawing } from '@kit.ArkGraphics2D';
 
 let font = new drawing.Font();
-let resultNumber: number = font.countText('ABCDE');
-console.info("count text number: " + resultNumber);
+let text: string = 'ABCDE';
+let charCount: number = font.countText(text);
+console.info("drawing countText, text: " + text + ", charCount: " + charCount);
 ```
 
 ## setBaselineSnap<sup>12+</sup>
@@ -844,7 +845,7 @@ import { drawing } from '@kit.ArkGraphics2D';
 
 let font : drawing.Font = new drawing.Font();
 font.setBaselineSnap(true);
-console.info("drawing font isBaselineSnap: " + font.isBaselineSnap());
+console.info("baseline snapped to pixel: " + font.isBaselineSnap());
 ```
 
 ## isBaselineSnap<sup>12+</sup>
@@ -869,9 +870,8 @@ isBaselineSnap(): boolean
 import { drawing } from '@kit.ArkGraphics2D';
 
 let font : drawing.Font = new drawing.Font();
-font.setTypeface(new drawing.Typeface());
 font.setBaselineSnap(true);
-console.info("drawing font isBaselineSnap: " + font.isBaselineSnap());
+console.info("baseline snapped to pixel: " + font.isBaselineSnap());
 ```
 
 ## setEmbeddedBitmaps<sup>12+</sup>

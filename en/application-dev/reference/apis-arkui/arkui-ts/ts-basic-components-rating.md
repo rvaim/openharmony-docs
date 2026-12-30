@@ -5,7 +5,7 @@
 <!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=704500747bccf653ae345b7ca16b875222b7fd6d translatedAt=2026-12-07T12:03:41.588Z pushedAt=2026-12-08T08:50:12.210Z nl=1 -->
+<!-- md-trans-meta sourceCommit=4e3ada01d539c317609af0759973c0d02207ed00 translatedAt=2026-12-23T03:14:08.721Z pushedAt=2026-12-23T07:39:28.380Z nl=1 -->
 
 The **Rating** component is used to select a rating within a given range, which is typically suitable for application scenarios such as product reviews and content rating.
 
@@ -55,7 +55,7 @@ Sets the total number of stars. The default value is **5**.
 
 | Name| Type  | Mandatory| Description                        |
 | ------ | ------ | ---- | ---------------------------- |
-| value  | number | Yes  | Total number of stars.<br>Value range: greater than 0. Values less than or equal to 0 are treated as **5**.|
+| value  | number | Yes   | Total number of stars.<br/>Value range: greater than 0. Values less than or equal to 0 are treated as **5**.<br/>It is recommended that the value not exceed 10. An excessively large value may cause rendering lag or even a crash of the component. |
 
 ### stars<sup>18+</sup>
 
@@ -75,7 +75,7 @@ Sets the total number of stars. Compared with [stars](#stars), this API supports
 
 | Name   | Type                                                        | Mandatory| Description                                                      |
 | --------- | ------------------------------------------------------------ | ---- | ---------------------------------------------------------- |
-| starCount | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<number> | Yes  | Total number of stars.<br>Value range: greater than 0. If the value is less than or equal to 0 or is **undefined**, the value **5** is displayed.|
+| starCount | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<number> | Yes | Total number of stars.<br/>Value range: greater than 0. If the value is less than or equal to 0 or is **undefined**, the value **5** is displayed.<br/>It is recommended that the value not exceed 10. An excessively large value may cause rendering lag or even a crash of the component. |
 
 ### stepSize
 
@@ -135,7 +135,7 @@ By default, the image is loaded in asynchronous mode. Synchronous loading is not
 
 | Name | Type                                           | Mandatory| Description                                                        |
 | ------- | ----------------------------------------------- | ---- | ------------------------------------------------------------ |
-| options | [StarStyleOptions](#starstyleoptions18) | Yes  | Star style.<br>**NOTE**<br>If an incorrect image path is provided for **backgroundUri**, **foregroundUri**, or **secondaryUri**, the previously displayed image will be retained. If the first provided path is incorrect, no image will be displayed.<br>When **backgroundUri** or **foregroundUri** is set to **undefined** or an empty string, the **Rating** component falls back to the default star image.<br>If **secondaryUri** is not set, or is set to **undefined** or an empty string, **backgroundUri** will be used as a fallback. The behavior in this case is the same as when only **foregroundUri** and **backgroundUri** are configured.|
+| options | [StarStyleOptions](#starstyleoptions18) | Yes   | Star style.<br/>**NOTE** <br/>If an incorrect image path is provided for **backgroundUri**, **foregroundUri**, or **secondaryUri**, the previously displayed image will be retained. If the first provided path is incorrect, no image will be displayed.<br/>When **backgroundUri** or **foregroundUri** is set to **undefined** or an empty string, the **Rating** component falls back to the default star image.<br/>If **secondaryUri** is not set, or is set to **undefined** or an empty string, **backgroundUri** will be used as a fallback. The behavior in this case is the same as when only **foregroundUri** and **backgroundUri** are configured. |
 
 ### starStyle<sup>18+</sup>
 
@@ -161,7 +161,7 @@ Compared with [starStyle](#starstyle), this API supports the **undefined** type 
 
 | Name | Type                                                        | Mandatory| Description                                                        |
 | ------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| options | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[StarStyleOptions](#starstyleoptions18)> | Yes  | Star style.<br>**NOTE**<br>If an incorrect image path is provided for **backgroundUri**, **foregroundUri**, or **secondaryUri**, the previously displayed image will be retained. If the first provided path is incorrect, no image will be displayed.<br>When **backgroundUri** or **foregroundUri** is set to **undefined** or an empty string, the **Rating** component falls back to the default star image.<br>If **secondaryUri** is not set, or is set to **undefined** or an empty string, **backgroundUri** will be used as a fallback. The behavior in this case is the same as when only **foregroundUri** and **backgroundUri** are configured.|
+| options | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[StarStyleOptions](#starstyleoptions18)> | Yes | Star style.<br/>**NOTE** <br/>If an incorrect image path is provided for **backgroundUri**, **foregroundUri**, or **secondaryUri**, the previously displayed image will be retained. If the first provided path is incorrect, no image will be displayed.<br/>When **backgroundUri** or **foregroundUri** is set to **undefined** or an empty string, the **Rating** component falls back to the default star image.<br/>If **secondaryUri** is not set, or is set to **undefined** or an empty string, **backgroundUri** will be used as a fallback. The behavior in this case is the same as when only **foregroundUri** and **backgroundUri** are configured. |
 
 >  **NOTE**
 >

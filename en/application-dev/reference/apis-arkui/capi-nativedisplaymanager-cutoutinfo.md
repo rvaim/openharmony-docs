@@ -28,7 +28,7 @@ Describes the unusable area of a display, including a punch hole, a notch, and t
 | Name| Description|
 | -- | -- |
 | int32_t boundingRectsLength | Number of the unusable areas on a display, including a punch hole and a notch.|
-| [NativeDisplayManager_Rect](capi-nativedisplaymanager-rect.md)* boundingRects | Bounding rectangles of the unusable areas on a display, including a punch hole and a notch. |
+| [NativeDisplayManager_Rect](capi-nativedisplaymanager-rect.md)* boundingRects | Pointer to the array of bounding rectangles of the unusable areas on a display, including a punch hole and a notch. |
 | [NativeDisplayManager_WaterfallDisplayAreaRects](capi-nativedisplaymanager-waterfalldisplayarearects.md) waterfallDisplayAreaRects | Curved area on a waterfall display.|
 
 

@@ -285,7 +285,7 @@ Hostname mismatch in the certificate.
 
 **可能原因**
 
-证书的主题备用名（SAN）或通用名（CN）不包含指定的主机名。
+证书的主体备用名（SAN）或通用名（CN）不包含指定的主机名。
 
 **处理步骤**
 

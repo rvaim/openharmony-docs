@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=e86afebd64aa3904170bbab796cd90ca1e5bd8b5 translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 As an important feature of the camera, deferred photo capture enables the system, after receiving a photo capture task from an application, to report images of different quality levels in multiple phases.

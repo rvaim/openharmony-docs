@@ -12,7 +12,7 @@ status: active
 <!--Owner: @gcw_7KSyM10J; @devil_red-->
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 音视频应用在实现音视频功能的同时，需要接入媒体会话即AVSession Kit，本文结合典型案例，介绍接入AVSession的展示与控制场景，为开发者提供适配参考。
 
@@ -45,7 +45,11 @@ AVSession在构造方法中支持不同的类型参数，由 [AVSessionType](../
 
 - video类型，播控中心的控制样式为：快退、上一首、播放/暂停、下一首、快进。
 
-- voice_call类型，通话类型。
+- voice_call类型，音频通话。
+
+- video_call类型，视频通话。
+
+- photo类型，图片。
 
 使用代码示例：
 
@@ -96,7 +100,7 @@ struct Index {
 
 ## 设置元数据信息
 
-应用通过[setAVMetadata](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#setavmetadata10)将当前媒体会话的元数据信息设置给系统，系统播控中心会根据应用设置的元数据信息进行展示。
+应用通过[setAVMetadata()](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#setavmetadata10)将当前媒体会话的元数据信息设置给系统，系统播控中心会根据应用设置的元数据信息进行展示。
 
 ### 元数据信息
 
@@ -122,7 +126,7 @@ struct Index {
         .onClick(async () => {
           try {
             let context = this.getUIContext().getHostContext() as Context;
-            // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+            // 创建AVSession会话
             let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', 'audio');
             // 设置必要的媒体信息。
             let metadata: AVSessionManager.AVMetadata = {
@@ -164,7 +168,7 @@ struct Index {
 >
 > - lyric字段仅支持LRC格式（时间标签+歌词信息，如[00:25.44]歌词信息）的歌词内容，若应用传入其他格式的歌词内容，系统播控中心存在解析失败从而导致歌词显示异常问题。
 >
-> - lyric字段和singleLyricText字段的大小均不允许超过40960字节，否则会由于系统传输限制导致歌词信息设置失效。
+> - lyric字段和singleLyricText字段的大小均需小于40960字节，否则会由于系统传输限制导致歌词信息设置失效。
 
 <!-- @[settingLyrics](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVSession/LocalAVSession/AccessingAVSession/entry/src/main/ets/pages/SettingLyrics.ets) -->
 
@@ -185,7 +189,7 @@ struct Index {
       Text(this.message)
         .onClick(async () => {
           let context = this.getUIContext().getHostContext() as Context;
-          // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+          // 创建AVSession会话
           let type: AVSessionManager.AVSessionType = 'audio';
           let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
 
@@ -240,7 +244,7 @@ struct Index {
       Text(this.message)
         .onClick(async () => {
           let context = this.getUIContext().getHostContext() as Context;
-          // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+          // 创建AVSession会话
           let type: AVSessionManager.AVSessionType = 'audio';
           let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
 
@@ -334,7 +338,7 @@ struct Index {
       Text(this.message)
         .onClick(async () => {
           let context = this.getUIContext().getHostContext() as Context;
-          // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+          // 创建AVSession会话
           let type: AVSessionManager.AVSessionType = 'audio';
           let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
 
@@ -364,7 +368,7 @@ struct Index {
 
 ## 设置播放状态
 
-应用通过[setAVPlaybackState](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#setavplaybackstate10)将当前的播放状态信息设置给系统，系统播控中心界面会严格根据应用传递的播放状态信息进行同步显示。
+应用通过[setAVPlaybackState()](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#setavplaybackstate10)将当前的播放状态信息设置给系统，系统播控中心界面会严格根据应用传递的播放状态信息进行同步显示。
 
 ### 播放状态信息
 
@@ -389,7 +393,7 @@ struct Index {
       Text(this.message)
         .onClick(async () => {
           let context = this.getUIContext().getHostContext() as Context;
-          // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+          // 创建AVSession会话
           let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', 'audio');
 
           // 播放器逻辑··· 引发媒体信息与播放状态的变更。
@@ -445,6 +449,7 @@ struct Index {
 | [skipToQueueItem](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#onskiptoqueueitem10)    | 设置播放列表其中某项被选中播放的命令。 |
 | [handleKeyEvent](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#onhandlekeyevent10)    | 设置按键事件的命令。 |
 | [commonCommand](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#oncommoncommand10)    | 设置自定义控制命令。 |
+| [setTargetLoopMode](../../reference/apis-avsession-kit/arkts-apis-avsession-AVSession.md#onsettargetloopmode18)    | 设置目标循环模式的命令。 |
 
 通话类应用支持的控制：
 
@@ -473,7 +478,7 @@ struct Index {
       Text(this.message)
         .onClick(async () => {
           let context = this.getUIContext().getHostContext() as Context;
-          // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+          // 创建AVSession会话
           let type: AVSessionManager.AVSessionType = 'audio';
           let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
 
@@ -537,7 +542,7 @@ struct Index {
         Text(this.message)
           .onClick(async () => {
             let context = this.getUIContext().getHostContext() as Context;
-            // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+            // 创建AVSession会话
             let type: AVSessionManager.AVSessionType = 'audio';
             let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
             // ...
@@ -599,7 +604,7 @@ struct Index {
       Text(this.message)
         .onClick(async () => {
           let context = this.getUIContext().getHostContext() as Context;
-          // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+          // 创建AVSession会话
           let type: AVSessionManager.AVSessionType = 'audio';
           let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
           // ...
@@ -658,7 +663,7 @@ struct Index {
       Text(this.message)
         .onClick(async () => {
           let context = this.getUIContext().getHostContext() as Context;
-          // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+          // 创建AVSession会话
           let type: AVSessionManager.AVSessionType = 'audio';
           let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
           // ...
@@ -722,7 +727,7 @@ struct Index {
       Text(this.message)
         .onClick(async () => {
           let context = this.getUIContext().getHostContext() as Context;
-          // 假设已经创建了一个session，如何创建session可以参考之前的案例。
+          // 创建AVSession会话
           let type: AVSessionManager.AVSessionType = 'audio';
           let session = await AVSessionManager.createAVSession(context, 'SESSION_NAME', type);
           // ...
@@ -932,9 +937,8 @@ struct Index {
 
 <!--RP2--><!--RP2End-->
 
-## 相关主题推荐
+## 相关资源
 
 - [后台播放](avsession-background-scene.md)
 - [媒体会话提供方(ArkTS)](using-avsession-developer.md)
 - [应用接入歌词组件](avsession-desktop-lyrics.md)
-- [AVSession Kit指南配套示例代码](avsession-kit-samples.md)

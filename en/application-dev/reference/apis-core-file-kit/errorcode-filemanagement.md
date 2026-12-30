@@ -1363,7 +1363,7 @@ The input parameter is incorrect.
 
 **Solution**
 
-Check whether the input parameter is within the invalid range.
+Check whether the input parameter is within the valid range.
 
 ### 13600011 Failed to Report the Space Usage of a Specified Service
 

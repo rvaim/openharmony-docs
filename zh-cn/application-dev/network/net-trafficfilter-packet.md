@@ -1,3 +1,11 @@
+---
+kits: ["Network Kit / 网络服务"]
+description: "介绍如何在C/C++中使用内核报文过滤能力，通过创建匹配规则将命中流量导入NFQueue并在用户态收发处理，需要系统级TRAFFIC_FILTER权限，支持API 26.0.1及以上版本设备。"
+keywords: [报文过滤, 内核报文, NFQueue, 过滤规则, TRAFFIC_FILTER, Native开发]
+doctype: guide
+status: active
+---
+
 # 过滤网络报文(C/C++)
 <!--Kit: Network Kit-->
 <!--Subsystem: Communication-->
@@ -169,6 +177,9 @@ libnet_trafficfilter.so
        }
        if (argc > PACKET_CTRL_ARG_IDX_NFQUEUE_MAXLEN) {
            napi_get_value_uint32(env, args[PACKET_CTRL_ARG_IDX_NFQUEUE_MAXLEN], &nfqueueMaxlen);
+       }
+       if (argc > PACKET_CTRL_ARG_IDX_NFQUEUE_FLAGS) {
+           napi_get_value_uint32(env, args[PACKET_CTRL_ARG_IDX_NFQUEUE_FLAGS], &nfqueueFlags);
        }
        if (argc > PACKET_CTRL_ARG_IDX_PACKET_COPY_MODE) {
            napi_get_value_uint32(env, args[PACKET_CTRL_ARG_IDX_PACKET_COPY_MODE], &packetCopyMode);

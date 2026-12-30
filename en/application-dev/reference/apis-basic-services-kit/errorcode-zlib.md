@@ -213,5 +213,5 @@ This error code is reported when the input parameter is incorrect when the **gzp
 **Solution**
 
 1. Check whether the API for opening the .gz file is not called or fails to be called.
-2. Check whether the input access mode matches the API when the API for opening the .gz file is called. For example, **gzgetc** is a decompression API, so the input access mode should be decompression mode (such **r** or **rb**).
+2. Check whether the input access mode matches the API when the API for opening the .gz file is called. For example, **gzgetc** is a decompression API, so the input access mode should be decompression mode (such as **r** or **rb**).
 3. Check whether the input parameter is correct.

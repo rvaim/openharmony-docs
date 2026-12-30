@@ -1190,7 +1190,7 @@ void OH_Drawing_SetTextStyleFontFamilies(OH_Drawing_TextStyle* style, int fontFa
 | -- | -- |
 | [OH_Drawing_TextStyle](capi-drawing-oh-drawing-textstyle.md)* style | 指向OH_Drawing_TextStyle对象的指针，由[OH_Drawing_CreateTextStyle()](capi-drawing-text-typography-h.md#oh_drawing_createtextstyle)获取。 |
 | int fontFamiliesNumber | 字体名称数量，禁止填入负数。 |
-| fontFamilies | 指向字体家族类型的指针。 |
+| const char* fontFamilies[] | 指向字体家族类型数组的指针。 |
 
 ### OH_Drawing_SetTextStyleFontStyle()
 
@@ -3329,7 +3329,7 @@ void OH_Drawing_SetTypographyTextLineStyleFontFamilies(OH_Drawing_TypographyStyl
 | -- | -- |
 | [OH_Drawing_TypographyStyle](capi-drawing-oh-drawing-typographystyle.md)* style | 指向排版样式对象[OH_Drawing_TypographyStyle](capi-drawing-oh-drawing-typographystyle.md)的指针，由[OH_Drawing_CreateTypographyStyle()](capi-drawing-text-typography-h.md#oh_drawing_createtypographystyle)获取。 |
 | int fontFamiliesNumber | 字体名称数量，禁止填入负数。 |
-| fontFamilies | 指向字体家族类型数组的指针。 |
+| const char* fontFamilies[] | 指向字体家族类型数组的指针。 |
 
 ### OH_Drawing_SetTypographyTextLineStyleFontSize()
 
@@ -3628,7 +3628,7 @@ void OH_Drawing_TypographySetIndents(OH_Drawing_Typography* typography, int inde
 | -- | -- |
 | [OH_Drawing_Typography](capi-drawing-oh-drawing-typography.md)* typography | 指向排版对象[OH_Drawing_Typography](capi-drawing-oh-drawing-typography.md)的指针，由[OH_Drawing_CreateTypography()](capi-drawing-text-typography-h.md#oh_drawing_createtypography)获取。 |
 | int indentsNumber | 为段落设置的缩进数量。该值应小于或等于 indents 数组的长度，以避免访问数组越界导致的显示异常。 |
-| indents |  指向浮点类型数组的指针，每个数组元素表示一个缩进宽度，单位为物理像素（px）。在应用[OH_Drawing_Typography](capi-drawing-oh-drawing-typography.md)接口时，需要先声明并初始化该浮点数组。 |
+| const float indents[] |  指向浮点类型数组的指针，每个数组元素表示一个缩进宽度，单位为物理像素（px）。在应用[OH_Drawing_Typography](capi-drawing-oh-drawing-typography.md)接口时，需要先声明并初始化该浮点数组。 |
 
 ### OH_Drawing_TypographyGetIndentsWithIndex()
 

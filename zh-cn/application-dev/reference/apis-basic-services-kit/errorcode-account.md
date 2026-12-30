@@ -465,7 +465,7 @@ Cross-device communication failed.
 
 **处理步骤**
 
-请检查设备间是否存在可信链接。
+请检查设备间是否存在可信连接。
 <!--DelEnd-->
 ## 12300102 凭据不存在
 
@@ -585,7 +585,7 @@ The authentication, enrollment, or update operation is canceled.
 
 **处理步骤**
 
-重新或结束认证操作。
+重新执行或结束认证操作。
 
 ## 12300110 认证被锁定
 

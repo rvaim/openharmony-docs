@@ -50,6 +50,7 @@ NotificationContent中定义通知的内容结构，提供多种通知类型的�
 | pictureInfo    | Record<string, Array<[image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md)\>\> | 否  | 是  | 实况通知附加内容中的图片信息。默认为空。|
 | isLocalUpdateOnly<sup>12+</sup> | boolean                                           | 否  | 是  | 实况窗是否只在本地更新。默认为false。<br> - true：是。<br> - false：否。     |
 | extensionWantAgent<sup>20+</sup> | [WantAgent](../apis-ability-kit/js-apis-app-ability-wantAgent.md)    |  否  |  是  | 点击辅助区的跳转动作。默认为空。      |
+| replyButtons | Array\<[NotificationActionButton](js-apis-inner-notification-notificationActionButton.md#notificationactionbutton-1)\> | 否  | 是  | 实况通知回复按钮（最多支持3个）。默认为空。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。      |
 
 
 ## NotificationSystemLiveViewContent<sup>18+</sup>

@@ -641,7 +641,7 @@ setAppClipboardPolicy(admin: Want, tokenId: number, policy: ClipboardPolicy): vo
 | -------- | ---------------------------------------- | ---- | ------------------------------- |
 | admin    | [Want](../apis-ability-kit/js-apis-app-ability-want.md)     | 是    | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。                  |
 | tokenId | number | 是 | 目标应用的身份标识。可通过[bundleManager.getApplicationInfo](../apis-ability-kit/js-apis-bundleManager-applicationInfo.md)获取accessTokenId。 |
-| policy | [ClipboardPolicy](#clipboardpolicy) | 是 | 剪贴板策略。 |
+| policy | [ClipboardPolicy](#clipboardpolicy) | 是 | 剪贴板策略。在API26.0.0以前，单个设备最多支持设置100个剪贴板策略；从API26.0.0及以后，单个设备最多支持设置10000个剪贴板策略。设置数量超过上限时报401错误码。 |
 
 **错误码**：
 
@@ -811,7 +811,7 @@ setAppClipboardPolicy(admin: Want, bundleName: string, accountId: number, policy
 | admin      | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是   | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。                                                                                                                                          |
 | bundleName | string                                                  | 是   | 被设置剪贴板策略的应用包名。                                                                                                                                      |
 | accountId  | number                                                  | 是   | 用户ID，指定具体用户，取值范围：大于等于0。accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId()](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
-| policy     | [ClipboardPolicy](#clipboardpolicy)                     | 是   | 剪贴板策略。                                                                                                                                                    |
+| policy     | [ClipboardPolicy](#clipboardpolicy)                     | 是   | 剪贴板策略。在API26.0.0以前，单个设备最多支持设置100个剪贴板策略；从API26.0.0及以后，单个设备最多支持设置10000个剪贴板策略。设置数量超过上限时报401错误码。 |
 
 **错误码**：
 
@@ -1207,7 +1207,7 @@ let appInstanceTemp: securityManager.ApplicationInstance = {
   appIndex: 0,
   accountId: 100
 };
-let permissionTemp: string = 'ohos.permission.ENTERPRISE_MANAGE_USER_GRANT_PERMISSION';
+let permissionTemp: string = 'ohos.permission.CAMERA';
 try {
   let result: securityManager.PermissionManagedState =
     securityManager.getPermissionManagedState(wantTemp, appInstanceTemp, permissionTemp);
@@ -3328,8 +3328,8 @@ async function queryCredentialId(): Promise<void> {
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-| 参数名              | 类型     | 必填 | 说明                                                                                                                                                                                                                                                                                                                            |
-| ---------------- | ------ | -- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| certificateAlias | string | 是  | 证书别名。                                                                                                                                                                                                                                                                                                                         |
-| enterpriseName   | string | 是  | 企业名称。                                                                                                                                                                                                                                                                                                                         |
-| expirationTime   | number | 是  | 过期时间，自1970-01-01 00:00:00 UTC到证书[notAfter](https://developer.huawei.com/consumer/cn/doc/doccenter-references/api/js-apis-certmanager#certinfo)的毫秒级时间戳。可通过certutil -dump <证书名称>命令查看证书的[notAfter](https://developer.huawei.com/consumer/cn/doc/doccenter-references/api/js-apis-certmanager#certinfo)字段，即为“年/月/日 时：分：秒”格式的过期时间。 |
+| 名称             | 类型   | 只读 | 可选 | 说明                                                                                                                                                                                                                                                                                                                            |
+| ---------------- | ------ | ---- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| certificateAlias | string | 否   | 否   | 证书别名。                                                                                                                                                                                                                                                                                                                         |
+| enterpriseName   | string | 否   | 否   | 企业名称。                                                                                                                                                                                                                                                                                                                         |
+| expirationTime   | number | 否   | 否   | 过期时间，自1970-01-01 00:00:00 UTC到证书[notAfter](../apis-device-certificate-kit/js-apis-certManager.md#certinfo)的毫秒级时间戳。可通过certutil -dump <证书名称>命令查看证书的[notAfter](../apis-device-certificate-kit/js-apis-certManager.md#certinfo)字段，即为“年/月/日 时：分：秒”格式的过期时间。 |

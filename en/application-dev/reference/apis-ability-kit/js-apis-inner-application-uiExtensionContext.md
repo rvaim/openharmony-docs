@@ -1207,7 +1207,7 @@ If an input parameter is invalid, for example, a mandatory parameter is not set 
 
 | Type| Description|
 | -------- | -------- |
-| Promise&lt;void&gt; | that returns no value.|
+| Promise&lt;void&gt; | Promise that returns no value.|
 
 **Error codes**
 

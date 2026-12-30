@@ -24,7 +24,7 @@ import { manager } from '@kit.ConnectivityKit';
 
 getState(): NearlinkState
 
-Queries the NearLink status.
+Obtains the NearLink status.
 
 Before calling this API, you can call [isNearLinkSupported](#managerisnearlinksupported) to check whether the device supports NearLink.
 
@@ -144,7 +144,7 @@ try {
 
 getLocalName(): string
 
-Queries the NearLink name of the local device.
+Obtains the NearLink name of the local device.
 
 Before calling this API, you can call [isNearLinkSupported](#managerisnearlinksupported) to check whether the device supports NearLink.
 
@@ -342,7 +342,7 @@ try {
 
 ## NearlinkState
 
-Enumerated the NearLink statuses.
+Enumerates the NearLink statuses.
 
 **Since:** 26.0.0
 

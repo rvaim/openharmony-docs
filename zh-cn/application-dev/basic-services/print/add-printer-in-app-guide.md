@@ -202,7 +202,7 @@ print.addPrinter(printerName, uri, undefined, options).then((result: boolean) =>
 
 以下示例展示了应用内添加打印机的完整开发流程：用户输入打印机名称和连接地址（可选填PPD驱动名称）后调用addPrinter创建自定义队列，并根据接口返回值与错误码（如201、13100003）展示结果及排查提示。示例仅添加打印机，不执行打印。在已完成步骤2权限声明的工程中，将entry模块页面目录（./entry/src/main/ets/pages）下的Index.ets替换为以下代码。页面文本使用$r资源引用，中英文资源定义在同源工程entry/src/main/resources目录（base、zh_CN、en_US）的element/string.json中：
 
-<!-- @[add_printer_page](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/print/AddPrinterInApp/entry/src/main/ets/pages/Index.ets) -->
+<!-- @[add_printer_page](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Basic-Services-Kit/print/AddPrinterInApp/entry/src/main/ets/pages/Index.ets) -->
 
 ``` TypeScript
 import { print, BusinessError } from '@kit.BasicServicesKit';

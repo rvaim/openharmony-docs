@@ -67,7 +67,7 @@ Declares the common types and error codes required for network traffic filtering
 | Name | Description |
 | -- | -- |
 | OH_TRAFFICFILTER_IP_ADDRLEN       16 | Maximum length of the IP address byte array (compatible with both IPv4 and IPv6).<br>**Since:** 26.0.0 |
-| OH_TRAFFICFILTER_MAX_MULTI_IP_COUNT  16 | Maximum number of IP addresses supported for multi–IP address matching.<br>**Since:** 26.0.0 |
+| OH_TRAFFICFILTER_MAX_MULTI_IP_COUNT  16 | Maximum number of IP addresses supported for multi-IP address matching.<br>**Since:** 26.0.0 |
 | OH_TRAFFICFILTER_MAX_MULTI_PORT_COUNT 64 | Maximum number of ports supported for multi-port matching.<br>**Since:** 26.0.0 |
 | OH_TRAFFICFILTER_NFQUEUE_COPY_META   0 | NFQueue packet copy mode: copies only metadata.<br>**Since:** 26.0.0 |
 | OH_TRAFFICFILTER_NFQUEUE_COPY_PACKET 0xFFFF | NFQueue packet copy mode: copies the entire packet.<br>**Since:** 26.0.0 |

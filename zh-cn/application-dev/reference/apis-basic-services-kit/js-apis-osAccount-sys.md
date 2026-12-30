@@ -412,8 +412,8 @@ isOsAccountUnlocked(localId: number): Promise&lt;boolean&gt;
   let accountManager: osAccount.AccountManager = osAccount.getAccountManager();
   let localId: number = 100;
   try {
-    accountManager.isOsAccountUnlocked(localId).then((isVerified: boolean) => {
-      console.info('isOsAccountUnlocked successfully, isVerified: ' + isVerified);
+    accountManager.isOsAccountUnlocked(localId).then((isUnlocked: boolean) => {
+      console.info('isOsAccountUnlocked successfully, isUnlocked: ' + isUnlocked);
     }).catch((err: BusinessError) => {
       console.error(`isOsAccountUnlocked failed, code is ${err.code}, message is ${err.message}`);
     });
@@ -6908,7 +6908,7 @@ onSetData(authSubType: AuthSubType, data: Uint8Array): void
 | 参数名      | 类型                                     | 必填 | 说明                                            |
 | ---------- | ---------------------------------------- | ---- | ----------------------------------------------- |
 | authSubType | [AuthSubType](#authsubtype8)             | 是   | 用于认证的凭据子类型。                            |
-| data       | Uint8Array                               | 是   | 要设置的数据是凭据，用来在认证、添加、修改凭据操作。 |
+| data       | Uint8Array                               | 是   | 要设置的数据是凭据，用来在认证、添加、修改凭据操作中使用。 |
 
 **错误码：**
 

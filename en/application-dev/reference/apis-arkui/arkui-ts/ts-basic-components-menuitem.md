@@ -1,11 +1,11 @@
 # MenuItem
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @H-xinwei-->
+<!--Owner: @sun-xinyan-->
 <!--Designer: @zhanghaibo0-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=f4455d49fe81d569e83d83e0e0f1509f8b842b29 translatedAt=2026-09-03T04:14:53.359Z pushedAt=2026-09-09T09:33:15.993Z -->
+<!-- md-trans-meta sourceCommit=88b8494e0f7ba14695eced810785ed30a3a76d32 translatedAt=2026-12-23T03:11:24.966Z pushedAt=2026-12-23T06:52:31.593Z nl=1 -->
 
 The **MenuItem** component represents an item in a menu.
 
@@ -27,7 +27,7 @@ MenuItem(value?: MenuItemOptions | CustomBuilder)
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                        |
 | ------ | ------------------------------------------------------------ | ---- | ---------------------------- |
@@ -68,7 +68,7 @@ Since API version 18, this parameter supports two-way binding through [!!](../..
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description                                                        |
 | ------ | ------- | ---- | ------------------------------------------------------------ |
@@ -84,7 +84,7 @@ Sets how the icon of a menu item is displayed when the menu item is selected.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -101,7 +101,7 @@ Sets the font style of the menu item content.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                    | Mandatory| Description                        |
 | ------ | ------------------------ | ---- | ---------------------------- |
@@ -119,7 +119,7 @@ Sets the font color of the menu item content.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description                        |
 | ------ | ------------------------------------------ | ---- | ---------------------------- |
@@ -137,7 +137,7 @@ Sets the font style of the menu item label.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                    | Mandatory| Description                        |
 | ------ | ------------------------ | ---- | ---------------------------- |
@@ -155,7 +155,7 @@ Sets the font color of the menu item label.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description                        |
 | ------ | ------------------------------------------ | ---- | ---------------------------- |
@@ -193,7 +193,7 @@ Triggered when the selected state of the menu item is changed manually.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type   | Mandatory| Description                                                        |
 | -------- | ------- | ---- | ------------------------------------------------------------ |

@@ -179,7 +179,7 @@ The UUID is invalid.
 
 **Possible Causes**
 
-The format of the passed UUID is incorrect. For example, the length is incorrect or the URL contains invalid characters.
+The format of the passed UUID is incorrect. For example, the length is incorrect or the UUID contains invalid characters.
 
 **Solution**
 

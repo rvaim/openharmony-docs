@@ -393,7 +393,7 @@ Enumerates the distributed table types. Use the enum name rather than the enum v
 
 ## SyncResultCode
 
-Enumerates the device syn result codes. Use the enum name rather than the enum value.
+Enumerates the device sync result codes. Use the enum name rather than the enum value.
 
 **Since:** 26.0.0
 

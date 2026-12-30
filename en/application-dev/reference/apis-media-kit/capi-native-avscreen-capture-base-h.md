@@ -472,7 +472,7 @@ typedef void (*OH_AVScreenCaptureOnAudioBufferAvailable)(OH_AVScreenCapture *cap
 
 **Description**
 
-Called to notify the app when an audio buffer is available during the running of an **OH_AVScreenCapture** instance.0<br> Starting from API version 12, you are advised to use [OH_AVScreenCapture_OnBufferAvailable](#oh_avscreencapture_onbufferavailable) instead. The **OH_AVScreenCapture_OnBufferAvailable** API uses one callback for the audio and video buffers. The buffer data type is distinguished by the **bufferType** parameter. In addition, the **timestamp** and **userData** parameters are added. You do not need to register the audio and video callbacks separately.
+Called to notify the app when an audio buffer is available during the running of an **OH_AVScreenCapture** instance.<br> Starting from API version 12, you are advised to use [OH_AVScreenCapture_OnBufferAvailable](#oh_avscreencapture_onbufferavailable) instead. The **OH_AVScreenCapture_OnBufferAvailable** API uses one callback for the audio and video buffers. The buffer data type is distinguished by the **bufferType** parameter. In addition, the **timestamp** and **userData** parameters are added. You do not need to register the audio and video callbacks separately.
 
 **System capability**: SystemCapability.Multimedia.Media.AVScreenCapture
 
@@ -484,7 +484,7 @@ Called to notify the app when an audio buffer is available during the running of
 | -- | -- |
 | [OH_AVScreenCapture](capi-avscreencapture-oh-avscreencapture.md) *capture | Pointer to the OH_AVScreenCapture instance.|
 |  bool isReady | Whether the audio buffer is available. The value **true** indicates that the audio buffer is available, and the value **false** indicates otherwise.|
-| [OH_AudioCaptureSourceType](#oh_audiocapturesourcetype) type | Audio source type, which identifies the source of the audio data. **OH_MIC** indicates the audio data from the microphone. **OH_ALL_PLAYBACK** indicates the audio data recorded in the system. **OH_APP_PLAYBACK** indicates the audio data played by a specified app. You need to process the audio data based on the **type** value pair.|
+| [OH_AudioCaptureSourceType](#oh_audiocapturesourcetype) type | Audio source type, which identifies the source of the audio data. **OH_MIC** indicates the audio data from the microphone. **OH_ALL_PLAYBACK** indicates the audio data recorded in the system. **OH_APP_PLAYBACK** indicates the audio data played by a specified app. You need to process the audio data based on the **type** value.|
 
 ### OH_AVScreenCaptureOnVideoBufferAvailable()
 

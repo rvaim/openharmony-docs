@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 预览输出类。继承[CameraOutput](arkts-apis-camera-CameraOutput.md)。
 
@@ -266,7 +266,19 @@ setFrameRate(minFps: number, maxFps: number): void
 
 ```ts
 function setFrameRateRange(previewOutput: camera.PreviewOutput, frameRateRange: Array<number>): void {
-  previewOutput.setFrameRate(frameRateRange[0], frameRateRange[1]);
+  try {
+    let supportedFrameRateRanges = previewOutput.getSupportedFrameRates();
+    for (const supportedFrameRateRange of supportedFrameRateRanges) {
+      if (frameRateRange[0] >= supportedFrameRateRange.min && frameRateRange[1] <= supportedFrameRateRange.max) {
+        previewOutput.setFrameRate(frameRateRange[0], frameRateRange[1]);
+        return;
+      }
+    }
+    console.error(`invalid frameRateRange: ${frameRateRange}.`);
+  } catch (error) {
+    let err = error as BusinessError;
+    console.error(`The setFrameRate call failed. error code: ${err.code}`);
+  }
 }
 ```
 
@@ -347,7 +359,7 @@ getPreviewRotation(displayRotation?: number): ImageRotation
 
 - 设备自然方向：设备默认使用方向。例如，直板机默认使用方向为竖屏（充电口向下）。
 - 相机镜头角度：值等于相机图像顺时针旋转到设备自然方向的角度。例如，直板机后置相机传感器是横屏安装的，所以需要顺时针旋转90度到设备自然方向。
-- [屏幕旋转角度](https://developer.huawei.com/consumer/cn/doc/best-practices/bpta-multi-device-window-direction#section737072712182)：显示设备的屏幕顺时针旋转角度。
+- [屏幕旋转角度](https://developer.huawei.com/consumer/cn/doc/doccenter-multi-device/bpta-multi-device-window-direction#section737072712182)：显示设备的屏幕顺时针旋转角度。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -634,9 +646,9 @@ function isBandwidthCompressionSupported(previewOutput: camera.PreviewOutput): b
 
 enableBandwidthCompression(enabled: boolean): void
 
-使能预览带宽压缩。
+启用预览带宽压缩。
 
-使能之前，可先使用方法[isBandwidthCompressionSupported](#isbandwidthcompressionsupported23)对设备是否支持预览带宽压缩进行检查。
+启用之前，可先使用方法[isBandwidthCompressionSupported](#isbandwidthcompressionsupported23)对设备是否支持预览带宽压缩进行检查。
 
 > **说明：**
 > 该接口只能在使用[Session.commitConfig](arkts-apis-camera-Session.md#commitconfig11)接口之前调用，否则会影响预览流出流格式。
@@ -649,7 +661,7 @@ enableBandwidthCompression(enabled: boolean): void
 
 | 参数名      | 类型                    | 必填 | 说明                                       |
 | -------- | ---------------------- | ---- | ------------------------------------------ |
-| enabled  | boolean | 是  | 是否使能预览带宽压缩。true表示使能，false表示不使能。 |
+| enabled  | boolean | 是  | 是否启用预览带宽压缩。true表示启用，false表示不启用。 |
 
 **错误码：**
 
@@ -772,7 +784,7 @@ function isLogViewAssistSupported(previewOutput: camera.PreviewOutput): boolean 
 
 setLogViewAssistEnable(enable: boolean): void
 
-LOG视频下，使能辅助监看之前，可先使用方法[isLogViewAssistSupported](#islogviewassistsupported)查询设备是否支持预览辅助监看。
+LOG视频下，启用辅助监看之前，可先使用方法[isLogViewAssistSupported](#islogviewassistsupported)查询设备是否支持预览辅助监看。
 
 > **说明：**
 > 
@@ -791,7 +803,7 @@ LOG视频下，使能辅助监看之前，可先使用方法[isLogViewAssistSupp
 
 | 参数名      | 类型                    | 必填 | 说明                                       |
 | -------- | ---------------------- | ---- | ------------------------------------------ |
-| enable  | boolean | 是  | 是否使能辅助监看。true表示使能，false表示不使能。 |
+| enable  | boolean | 是  | 是否启用辅助监看。true表示启用，false表示不启用。 |
 
 **错误码：**
 
@@ -810,11 +822,15 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 function setLogViewAssistEnable(previewOutput: camera.PreviewOutput, enable: boolean): void {
   try {
-      previewOutput.setLogViewAssistEnable(enable);
+    if (!previewOutput.isLogViewAssistSupported()) {
+      console.error(`not supported logViewAssist.`);
+      return;
+    }
+    previewOutput.setLogViewAssistEnable(enable);
   } catch (error) {
-      // 失败返回错误码error.code并处理。
-      let err = error as BusinessError;
-      console.error(`The previewOutput.setLogViewAssistEnable call failed. error code: ${err.code}`);
+    // 失败返回错误码error.code并处理。
+    let err = error as BusinessError;
+    console.error(`The previewOutput.setLogViewAssistEnable call failed. error code: ${err.code}`);
   }
 }
 ```

@@ -29,10 +29,7 @@
   - [ReadonlyEnvKey.WINDOW_IS_HIGHLIGHTED](../reference/apis-arkui/arkui-ts/ts-env-system-property.md#属性-1)，用于获取当前自定义组件所在窗口是否处于高亮状态，从API版本26.0.0开始支持。
   - [WritableEnvKey.FONT_SCALE](../reference/apis-arkui/arkui-ts/ts-env-system-property.md#writableenvkey)，用于获取局部字体缩放比例，从API版本26.0.0开始支持。
   - [WritableEnvKey.DIRECTION](../reference/apis-arkui/arkui-ts/ts-env-system-property.md#writableenvkey)，用于获取局部布局方向，从API版本26.0.0开始支持。
-  - 系统环境变量改变时，通知\@Env装饰的变量更新，并触发\@Env关联组件刷新，以实现界面内容的同步更新，\@Env的参数为WritableEnvKey.FONT_SCALE和WritableEnvKey.DIRECTION时，父组件可通过[WithEnv](../reference/apis-arkui/arkui-ts/ts-container-with-env.md)中的[.env](../reference/apis-arkui/arkui-ts/ts-container-with-env.md#env)方法向子组件中的\@Env传值。
-  - \@Env装饰的变量不允许开发者初始化。
-    - 当\@Env装饰的类型是复杂类型时，\@Env会返回给开发者可观察的环境变量类（由[\@ObservedV2](./state-management/arkts-new-observedV2-and-trace.md)装饰，且其属性由[\@Trace](./state-management/arkts-new-observedV2-and-trace.md)装饰）的实例。开发者如果想监听环境变量的变化，可以使用[addMonitor](./state-management/arkts-new-addMonitor-clearMonitor.md)，具体示例见[在\@ComponentV2中使用\@Env](#在componentv2中使用env)。
-    - 当\@Env装饰的类型是简单类型时，开发者可以在\@Component中使用[\@Watch](state-management/arkts-watch.md)，在\@ComponentV2中使用\@Monitor监听变化，具体示例见[\@Watch与\@Monitor监听\@Env装饰的变量](#watch与monitor监听env装饰的变量)。
+  - 系统环境变量改变时，通知\@Env装饰的变量更新，并触发\@Env关联组件刷新，以实现界面内容的同步更新，\@Env的参数为WritableEnvKey.FONT_SCALE和WritableEnvKey.DIRECTION时，父组件可通过[WithEnv](../reference/apis-arkui/arkui-ts/ts-container-with-env.md)中的[.env()](../reference/apis-arkui/arkui-ts/ts-container-with-env.md#env)方法向子组件中的\@Env传值。
 
 ## \@Env支持参数
 
@@ -45,7 +42,7 @@
 | ------------------ | ------------------ | ------------------ |
 |起始API version|从API version 22开始支持。|从API version 7开始支持。|
 |支持参数|[SystemProperties的枚举值](../reference/apis-arkui/arkui-ts/ts-env-system-property.md#systemproperties)。<br/>API版本26.0.0之后支持[SystemProperties](../reference/apis-arkui/arkui-ts/ts-env-system-property.md#systemproperties)\|[SystemEnvKey\<T\>类型说明](../reference/apis-arkui/arkui-ts/ts-env-system-property.md#systemenvkeyt)| 支持`languageCode`等参数，详情见[Environment内置参数](./state-management/arkts-environment.md#environment内置参数)。|
-|使用形式|\@Env为装饰器，可声明在\@Component或\@ComponentV2中，获取对应参数的环境变量信息。<br/>API版本26.0.0之后，开发者可通过WithEnv的env接口设置SystemEnvKey\<T\>类型参数的系统环境变量。|通过[envProp](../reference/apis-arkui/arkui-ts/ts-state-management.md#envprop10)等接口获取当前应用的环境变量，并存入[AppStorage](./state-management/arkts-appstorage.md)中，开发者可通过AppStorage的接口访问系统环境变量的值，具体例子见[从ui中访问environment参数](./state-management/arkts-environment.md#从ui中访问environment参数)。|
+|使用形式|\@Env为装饰器，可声明在\@Component或\@ComponentV2中，获取对应参数的环境变量信息。<br/>API版本26.0.0之后，开发者可通过WithEnv的env接口设置SystemEnvKey\<T\>类型参数的系统环境变量。|通过[envProp()](../reference/apis-arkui/arkui-ts/ts-state-management.md#envprop10)等接口获取当前应用的环境变量，并存入[AppStorage](./state-management/arkts-appstorage.md)中，开发者可通过AppStorage的接口访问系统环境变量的值，具体例子见[从ui中访问environment参数](./state-management/arkts-environment.md#从ui中访问environment参数)。|
 |是否有响应式能力|有，当系统环境变量变化时，会通知\@Env装饰的环境变量的改变，并通知\@Env关联组件刷新。|无，系统环境变量变化时，不会通知Environment改变。|
 
 ## 限制条件
@@ -181,6 +178,11 @@
 
   ![env-font-scale-initialization](./figures/env-font-scale-initialization.png)
 
+- 在\@ComponentV2中，当[WithEnv.env](../reference/apis-arkui/arkui-ts/ts-container-with-env.md#env)为\@Env装饰的变量提供值时，使用[\@Monitor](./state-management/arkts-new-monitor.md)监听该变量或在[\@Computed](./state-management/arkts-new-computed.md)中读取该变量有以下限制。
+  - 组件构造时，\@Env装饰的变量值为`undefined`。\@Monitor记录该值，\@Computed根据该值计算并缓存结果。
+  - 组件挂载到组件树后，直接读取\@Env装饰的变量可以获取WithEnv设置的值，但挂载操作不会更新\@Monitor和\@Computed的缓存。
+  - WithEnv更改该环境变量的值后，\@Monitor才会更新记录的值，\@Computed才会重新计算并更新缓存。首次触发\@Monitor回调时，`before`为`undefined`，`now`为变化后的值。
+
 - 在`aboutToAppear()`等非声明阶段将\@Env装饰的变量赋给其他成员变量时，接收变量保存当时的值或对象引用。\@Env装饰的变量整体赋值时，框架不会自动为接收变量重新赋值。具体行为见下表。
 
   | \@Env装饰的变量类型 | 可被赋值的变量 | 环境变化后的表现 |
@@ -297,6 +299,10 @@
   }
   ```
 
+- \@Env装饰的变量不允许开发者初始化。
+  - 当\@Env装饰的类型是复杂类型时，\@Env会返回给开发者可观察的环境变量类（由[\@ObservedV2](./state-management/arkts-new-observedV2-and-trace.md)装饰，且其属性由[\@Trace](./state-management/arkts-new-observedV2-and-trace.md)装饰）的实例。开发者如果想监听环境变量的变化，可以使用[addMonitor()](./state-management/arkts-new-addMonitor-clearMonitor.md)，具体示例见[在\@ComponentV2中使用\@Env](#在componentv2中使用env)。
+  - 当\@Env装饰的类型是简单类型时，开发者可以在\@Component中使用[\@Watch](state-management/arkts-watch.md)，在\@ComponentV2中使用\@Monitor监听变化，具体示例见[\@Watch与\@Monitor监听\@Env装饰的变量](#watch与monitor监听env装饰的变量)。
+
 ## \@Env初始化流程
 
 \@Env装饰的变量由框架在首次读取时初始化。以`SystemProperties.BREAK_POINT`为例，框架按以下步骤查找或创建环境变量实例。
@@ -404,7 +410,7 @@ struct GrandChild2 {
 ### 在\@ComponentV2中使用\@Env
 
 下面的例子中：
-- 在\@ComponentV2中声明\@Env，获取当前\@ComponentV2组件创建时所在窗口尺寸的布局断点信息，并用[addMonitor](./state-management/arkts-new-addMonitor-clearMonitor.md)监听`this.breakpoint`的属性的变化。
+- 在\@ComponentV2中声明\@Env，获取当前\@ComponentV2组件创建时所在窗口尺寸的布局断点信息，并用[addMonitor()](./state-management/arkts-new-addMonitor-clearMonitor.md)监听`this.breakpoint`的属性的变化。
 - 将\@Env装饰的变量传递给`CompV2`中[\@Param](./state-management/arkts-new-param.md)装饰的变量和`Comp`中的常规变量。
 - 点击`Button('Landscape')`和`Button('Portrait')`切换横竖屏，`Index`、`CompV2`和`Comp`关联组件进行对应的刷新，`orientationChange`被触发监听回调。
 
@@ -435,6 +441,10 @@ struct Index {
   aboutToAppear(): void {
     // @Env返回的对象实际上是@ObservedV2装饰的对象（其属性是@Trace装饰的），所以其属性的改变可以通过addMonitor监听
     UIUtils.addMonitor(this.breakpoint, ['widthBreakpoint', 'heightBreakpoint'], this.orientationChange);
+  }
+
+  aboutToDisappear(): void {
+    UIUtils.clearMonitor(this.breakpoint, ['widthBreakpoint', 'heightBreakpoint'], this.orientationChange);
   }
 
   build() {
@@ -980,6 +990,4 @@ struct Child {
 }
 ```
 
-运行效果图如下。
-
-![image](./figures/env-m.png)
+首次点击“change message”时，父组件将字体缩放比例从`2`改为`3`。由于\@Monitor在组件构造时记录的初始值为`undefined`，回调输出`message changed from undefined to 3`。再次点击时，回调输出`message changed from 3 to 4`。

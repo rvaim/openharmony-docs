@@ -338,7 +338,7 @@ settings.setValue(context, settings.display.SCREEN_BRIGHTNESS_STATUS, '100', set
 
 getValue(context: Context, name: string, callback: AsyncCallback\<string>): void
 
-Obtains the value of a data item in the **DEVICE_SHARD** domain of the database. This API uses an asynchronous callback to return the result.
+Obtains the value of a data item in the **DEVICE_SHARED** domain of the database. This API uses an asynchronous callback to return the result.
 
 **Model restriction**: This API can be used only in the stage model.
 
@@ -374,7 +374,7 @@ settings.getValue(context, settings.display.SCREEN_BRIGHTNESS_STATUS, (err, valu
 
 getValue(context: Context, name: string): Promise\<string>
 
-Obtains the value of a data item in the **DEVICE_SHARD** domain of the database. This API uses a promise to return the result.
+Obtains the value of a data item in the **DEVICE_SHARED** domain of the database. This API uses a promise to return the result.
 
 **Model restriction**: This API can be used only in the stage model.
 
@@ -946,7 +946,7 @@ settings.getURI(settings.display.SCREEN_BRIGHTNESS_STATUS).then((uri:string) => 
 
 getValue(dataAbilityHelper: DataAbilityHelper, name: string, callback: AsyncCallback\<object>): void
 
-Obtains the value of a data item in the **DEVICE_SHARD** domain of the database. This API uses an asynchronous callback to return the result.
+Obtains the value of a data item in the **DEVICE_SHARED** domain of the database. This API uses an asynchronous callback to return the result.
 
 > **NOTE**
 >
@@ -984,7 +984,7 @@ settings.getValue(helper, settings.display.SCREEN_BRIGHTNESS_STATUS, (err:Error,
 
 getValue(dataAbilityHelper: DataAbilityHelper, name: string): Promise\<object>
 
-Obtains the value of a data item in the **DEVICE_SHARD** domain of the database. This API uses a promise to return the result.
+Obtains the value of a data item in the **DEVICE_SHARED** domain of the database. This API uses a promise to return the result.
 
 > **NOTE**
 >

@@ -11,7 +11,7 @@ status: active
 <!--Owner: @boxwall-->
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=30f20e767cae5693b91003940db900826c784daf translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
 
 TonePlayer<sup>9+</sup> provides methods for playing and managing DTMF (Dual Tone Multi Frequency) tones, including various system supervision tones and proprietary tones, such as dial tones and call ringback tones. It works by converting a specified [ToneType](../../reference/apis-audio-kit/js-apis-audio-sys.md#tonetype9) into audio data formed by superimposing multiple sine waves of different frequencies through a built-in algorithm, playing the data through [AudioRenderer](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md), and managing playback tasks. The workflow includes loading DTMF tone configurations, starting DTMF tone playback, stopping the currently playing tone, and releasing resources associated with this TonePlayer object. For detailed API descriptions, see [TonePlayer](../../reference/apis-audio-kit/js-apis-audio-sys.md#toneplayer9).

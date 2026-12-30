@@ -71,7 +71,7 @@ void OH_ArkUI_EmbeddedComponentOption_Dispose(ArkUI_EmbeddedComponentOption* opt
 **Description**
 
 
-Destroys the **EmbeddedComponent** component option object. The object must be created by **OH_ArkUI_EmbeddedComponentOption_Create**, and it should not be used after being disposed of.
+Disposes of the **EmbeddedComponent** component option object. The object must be created by **OH_ArkUI_EmbeddedComponentOption_Create**, and it should not be used after being disposed of.
 
 **Since:** 20
 

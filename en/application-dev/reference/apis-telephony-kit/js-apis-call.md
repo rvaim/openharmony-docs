@@ -1297,7 +1297,7 @@ Enumerates call transfer types.
 | --------------------------- | ---- | ------------ |
 | TRANSFER_TYPE_UNCONDITIONAL | 0    | Call forwarding unconditional.  |
 | TRANSFER_TYPE_BUSY          | 1    | Call forwarding busy.    |
-| TRANSFER_TYPE_NO_REPLY      | 2    | Call forwarding on no reply.  |
+| TRANSFER_TYPE_NO_REPLY      | 2    | Call forwarding no reply.  |
 | TRANSFER_TYPE_NOT_REACHABLE | 3    | Call forwarding on no user not reachable.|
 
 ## CallTransferResult

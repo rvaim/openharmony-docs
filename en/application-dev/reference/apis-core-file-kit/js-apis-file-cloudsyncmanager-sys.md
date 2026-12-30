@@ -318,7 +318,7 @@ cloudSyncManager.notifyDataChange(userId, extraData, (err: BusinessError) => {
 
 enableCloud(accountId: string, switches: Record<string, boolean>): Promise&lt;void&gt;
 
-Describes an asynchronous method to able the end-cloud collaboration capability. It applies to the scenario where the end-cloud collaboration capability of applications under a specified account needs to be enabled, and can be Used Together with [disableCloud](#cloudsyncmanagerdisablecloud). It uses a Promise asynchronous callback.
+Describes an asynchronous method to enable the end-cloud collaboration capability. It applies to the scenario where the end-cloud collaboration capability of applications under a specified account needs to be enabled, and can be used together with [disableCloud](#cloudsyncmanagerdisablecloud). It uses a Promise asynchronous callback.
 
 **System API**: This is a system API.
 
@@ -370,7 +370,7 @@ cloudSyncManager.enableCloud(accountId, switches).then(() => {
 
 enableCloud(accountId: string, switches: Record<string, boolean>, callback: AsyncCallback&lt;void&gt;): void
 
-Describes an asynchronous method to able the end-cloud collaboration capability. It applies to the scenario where the end-cloud collaboration capability of applications under a specified account needs to be enabled, and can be Used Together with [disableCloud](#cloudsyncmanagerdisablecloud). This API uses an asynchronous callback to return the result.
+Describes an asynchronous method to enable the end-cloud collaboration capability. It applies to the scenario where the end-cloud collaboration capability of applications under a specified account needs to be enabled, and can be used together with [disableCloud](#cloudsyncmanagerdisablecloud). This API uses an asynchronous callback to return the result.
 
 **System API**: This is a system API.
 
@@ -419,7 +419,7 @@ cloudSyncManager.enableCloud(accountId, switches, (err: BusinessError) => {
 
 disableCloud(accountId: string): Promise&lt;void&gt;
 
-Describes an asynchronous method to disable the end-cloud collaboration capability.It applies to the scenario where the end-cloud collaboration capability of applications under a specified account needs to be disabled, and can be Used Together with [enableCloud](#cloudsyncmanagerenablecloud). It uses a Promise asynchronous callback.
+Describes an asynchronous method to disable the end-cloud collaboration capability.It applies to the scenario where the end-cloud collaboration capability of applications under a specified account needs to be disabled, and can be used together with [enableCloud](#cloudsyncmanagerenablecloud). It uses a Promise asynchronous callback.
 
 **System API**: This is a system API.
 
@@ -466,7 +466,7 @@ cloudSyncManager.disableCloud(accountId).then(() => {
 
 disableCloud(accountId: string, callback: AsyncCallback&lt;void&gt;): void
 
-Describes an asynchronous method to disable the end-cloud collaboration capability. It applies to the scenario where the end-cloud collaboration capability of applications under a specified account needs to be disabled, and can be Used Together with [enableCloud](#cloudsyncmanagerenablecloud). This API uses an asynchronous callback to return the result.
+Describes an asynchronous method to disable the end-cloud collaboration capability. It applies to the scenario where the end-cloud collaboration capability of applications under a specified account needs to be disabled, and can be used together with [enableCloud](#cloudsyncmanagerenablecloud). This API uses an asynchronous callback to return the result.
 
 **System API**: This is a system API.
 

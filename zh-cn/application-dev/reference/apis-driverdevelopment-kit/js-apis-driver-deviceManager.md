@@ -481,6 +481,12 @@ unbindDevice(deviceId: number): Promise&lt;number&gt;
 | -------- | ------ | ---- | ------------------------------ |
 | deviceId | number | 是   | 设备ID，通过[queryDevices](#devicemanagerquerydevices)获得。 |
 
+**返回值：**
+
+| 类型                  | 说明                      |
+| --------------------- | ------------------------- |
+| Promise&lt;number&gt; | Promise对象，返回解除绑定的设备ID。 |
+
 **错误码：**
 
 以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[驱动错误码](errorcode-deviceManager.md)。
@@ -490,12 +496,6 @@ unbindDevice(deviceId: number): Promise&lt;number&gt;
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. 3.Parameter verification failed. |
 | 22900001 | ExternalDeviceManager service exception. |
-
-**返回值：**
-
-| 类型                  | 说明                      |
-| --------------------- | ------------------------- |
-| Promise&lt;number&gt; | Promise对象，返回解除绑定的设备ID。 |
 
 **示例：**
 

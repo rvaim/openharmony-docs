@@ -590,7 +590,7 @@ try {
 
 moveToGlobalDisplay(x: number, y: number): Promise\<void>
 
-Moves the word selection panel to the specified coordinates in the global coordinates system of the screen. The panel can be moved to an extended screen. This API can be called only after a **Panel** instance is obtained by calling [createPanel](#createpanel). This API uses a promise to return the result.
+Moves the word selection panel to the specified coordinates in the global coordinate system of the screen. The panel can be moved to an extended screen. This API can be called only after a **Panel** instance is obtained by calling [createPanel](#createpanel). This API uses a promise to return the result.
 
 **System capability:** SystemCapability.SelectionInput.Selection
 
@@ -744,7 +744,7 @@ Unsubscribes from the word selection panel hiding event. This API is used togeth
 <!--code_no_check-->
 ```ts
 try {
-  // // Unsubscribe from the word selection panel hiding event. selectionPanel is a Panel instance created by createPanel.
+  // Unsubscribe from the word selection panel hiding event. selectionPanel is a Panel instance created by createPanel.
   selectionPanel.off('hidden');
 } catch (err) {
   console.error(`Failed to unregister hidden. Error code: ${err.code}, error message: ${err.message}`);

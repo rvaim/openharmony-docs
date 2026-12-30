@@ -17,7 +17,7 @@ ToolInfo用于描述系统命令行工具（CLI）的基本信息，包括工具
 ## 导入模块
 
 ```ts
-import { ToolInfo, SubCommandInfo } from '@kit.AbilityKit';
+import { common } from '@kit.AbilityKit';
 ```
 
 ## ToolInfo

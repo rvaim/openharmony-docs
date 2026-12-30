@@ -130,7 +130,7 @@ class Sample {
 let callback: Callback<emitter.GenericEventData<Sample>> = (eventData: emitter.GenericEventData<Sample>): void => {
   console.info(`eventData: ${JSON.stringify(eventData?.data)}`);
   if (eventData?.data instanceof Sample) {
-    eventData?.data?.printCount();
+    eventData.data.printCount();
   }
 };
 // 收到eventId为"eventId"的事件后执行回调函数
@@ -235,7 +235,7 @@ class Sample {
 let callback: Callback<emitter.GenericEventData<Sample>> = (eventData: emitter.GenericEventData<Sample>): void => {
   console.info(`eventData: ${JSON.stringify(eventData?.data)}`);
   if (eventData?.data instanceof Sample) {
-    eventData?.data?.printCount();
+    eventData.data.printCount();
   }
 };
 // 收到eventId为"eventId"的事件后执行回调函数
@@ -394,7 +394,7 @@ class Sample {
 let callback: Callback<emitter.GenericEventData<Sample>> = (eventData: emitter.GenericEventData<Sample>): void => {
   console.info(`eventData: ${JSON.stringify(eventData?.data)}`);
   if (eventData?.data instanceof Sample) {
-    eventData?.data?.printCount();
+    eventData.data.printCount();
   }
 };
 // 取消eventId为"eventId1"的事件回调处理函数，callback对象应使用订阅时的对象
@@ -789,7 +789,7 @@ class Sample {
 let callback: Callback<emitter.GenericEventData<Sample>> = (eventData: emitter.GenericEventData<Sample>): void => {
   console.info(`eventData: ${JSON.stringify(eventData?.data)}`);
   if (eventData?.data instanceof Sample) {
-    eventData?.data?.printCount();
+    eventData.data.printCount();
   }
 };
 
@@ -865,7 +865,7 @@ class Sample {
 let callback: Callback<emitter.GenericEventData<Sample>> = (eventData: emitter.GenericEventData<Sample>): void => {
   console.info(`eventData: ${JSON.stringify(eventData?.data)}`);
   if (eventData?.data instanceof Sample) {
-    eventData?.data?.printCount();
+    eventData.data.printCount();
   }
 };
 
@@ -971,7 +971,7 @@ let emitter1: emitter.Emitter = new emitter.Emitter();
 let callback: Callback<emitter.GenericEventData<Sample>> = (eventData: emitter.GenericEventData<Sample>): void => {
   console.info(`eventData: ${JSON.stringify(eventData?.data)}`);
   if (eventData?.data instanceof Sample) {
-    eventData?.data?.printCount();
+    eventData.data.printCount();
   }
 };
 

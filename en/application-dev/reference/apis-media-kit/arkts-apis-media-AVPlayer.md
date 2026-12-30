@@ -4,7 +4,7 @@
 <!--Owner: @chennotfound-->
 <!--Designer: @chennotfound-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=3d9f03d1199ee939c370fe00ebac462ca6b3b973 translatedAt=2026-11-13T05:02:12.720Z pushedAt=2026-11-13T06:53:22.956Z nl=1 -->
 
 Provides APIs to manage and play media assets. It supports audio and video playback, playback control (play, pause, stop, jump, playback speed, and more), state management, and event listening. It is applicable to various scenarios such as local audio and video playback, network stream media playback, and live streaming. AVPlayer can be used to quickly implement playback, simplify the development process, and improve application performance and user experience. Before calling the methods of AVPlayer, an AVPlayer instance must be created through [createAVPlayer()](arkts-apis-media-f.md#mediacreateavplayer9). AVPlayer uses a state machine to manage the playback process, including the idle, initialized, prepared, playing, paused, completed, stopped, released, and error states. State transitions are triggered by both user operations and system events.
@@ -2090,7 +2090,7 @@ async function test(){
 
 on(type: 'speedDone', callback: Callback\<number>): void
 
-Subscribes to the event to check whether the [setSpeed](#setspeed9) operation takes effect. After the **setSpeed** method is called, this event is used to check whether the seek operation takes effect.
+Subscribes to the event to check whether the [setSpeed](#setspeed9) operation takes effect. After the **setSpeed** method is called, this event is used to check whether the speed setting takes effect.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -2210,7 +2210,7 @@ async function test(){
 
 on(type: 'playbackRateDone', callback: OnPlaybackRateDone): void
 
-Subscribes to the event to check whether the [setPlaybackRate](#setplaybackrate20) operation takes effect. After the **setPlaybackRate** method is called, this event is used to check whether the seek operation takes effect.
+Subscribes to the event to check whether the [setPlaybackRate](#setplaybackrate20) operation takes effect. After the **setPlaybackRate** method is called, this event is used to check whether the playback rate setting takes effect.
 
 **Atomic service API**: This API can be used in atomic services since API version 20.
 
@@ -2652,7 +2652,7 @@ async function test(){
 
 on(type: 'volumeChange', callback: Callback\<number>): void
 
-Subscribes to the event to check whether the [setVolume](#setvolume9) operation takes effect. After the **setVolume** method is called, this event is used to check whether the seek operation takes effect.
+Subscribes to the event to check whether the [setVolume](#setvolume9) operation takes effect. After the **setVolume** method is called, this event is used to check whether the volume adjustment takes effect.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -3691,7 +3691,7 @@ Sets the resolution of the output video after super resolution. This API can be 
 | Name| Type  | Mandatory| Description                                                        |
 | ------ | ------ | ---- | ------------------------------------------------------------ |
 | width    | number | Yes  | Target width of the output video after super resolution. The value range is [320-1920], in px.|
-| height    | number | Yes  | Target width of the output video after super resolution. The value range is [320-1920], in px.|
+| height    | number | Yes  | Target height of the output video after super resolution. The value range is [320-1920], in px.|
 
 **Return value**
 

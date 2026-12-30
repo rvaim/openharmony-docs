@@ -4,7 +4,7 @@
 <!--Owner: @yixiaoff-->
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=a464899fa1d014bdd6635b1fd183ea2b9e923d5f translatedAt=2026-12-09T07:37:14.154Z pushedAt=2026-12-09T08:29:57.717Z nl=1 -->
 
 A single-file moving photo is a moving photo that encapsulates an image and a video in the same file. The file is formed by concatenating the image data and the video data in sequence, with the video data placed after the image data. Compared with the dual-file form in which the image and video are saved separately, a single-file moving photo is easier to transfer, back up, and share.

@@ -9,7 +9,7 @@
 
 ## Overview
 
-Provides a set of methods that enable self‑drawn input boxes implemented by an app to receive notifications and requests from the input method app. This module uses a callback mechanism to implement bidirectional communication between the input method app and self‑drawn input box.
+Provides a set of methods that enable self-drawn input boxes implemented by an app to receive notifications and requests from the input method app. This module uses a callback mechanism to implement bidirectional communication between the input method app and self-drawn input box.
 
 **File to include**: <inputmethod/inputmethod_text_editor_proxy_capi.h>
 

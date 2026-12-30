@@ -4,7 +4,7 @@
 <!--Owner: @boxwall-->
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=bc6aac85f6d7d89b8604736e9b9c2d5c9f73ec44 translatedAt=2026-11-03T04:40:31.435Z pushedAt=2026-11-04T03:11:47.069Z nl=1 -->
 
 The module provides APIs for playing and configuring SMS tones and notification tones and obtaining related information.

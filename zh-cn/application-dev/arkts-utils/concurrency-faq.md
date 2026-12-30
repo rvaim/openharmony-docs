@@ -104,12 +104,13 @@ status: active
 
 3. **TaskPool任务执行时是否发生异常**。
 
-   1. 如果在执行TaskPool任务过程中发生JS异常，TaskPool会捕获该JS异常并通过taskpool.execute().catch((e:Error)=>{})将异常信息返回，应用需要查看异常信息并修复。
+   1. 如果在执行TaskPool任务过程中发生JS异常，TaskPool会捕获该JS异常并通过taskpool.execute().catch()将异常信息返回，应用需要查看异常信息并修复。
 
       <!-- @[catch_error](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/ConcurrencyFaq/entry/src/main/ets/pages/Index.ets) -->    
       
       ``` TypeScript
       import { taskpool } from '@kit.ArkTS';
+      import { BusinessError } from '@kit.BasicServicesKit';
       
       @Concurrent
       function createTask(a: number, b: number): number {
@@ -137,8 +138,9 @@ status: active
                     // 任务执行完处理结果
                     this.message = '任务执行结果: '+ res;
                     // ...
-                  }).catch((e: Error) => {
+                  }).catch((e: BusinessError) => {
                     // 任务发生异常后处理异常
+                    console.error(`taskpool execute error, code: ${e.code}, message: ${e.message}`);
                     // ...
                   })
                 })
@@ -148,8 +150,6 @@ status: active
           .height('100%')
         }
       }
-      
-      // 如果test start在控制台打印，但是并未出现Task Allocation: taskId:的日志，则taskpool.execute没有执行，应用需要排查其他业务逻辑
       ```
 
    2. 如果.catch分支无异常信息返回，但是应用通过TaskPool任务实现的功能发生问题，应用需要查看TaskPool任务逻辑是否发生阻塞，导致功能异常。
@@ -633,7 +633,7 @@ executeTask();
 ```
 
 ```ts
-// sendable.ets
+// Sendable.ets
 @Observed
 export class NormalItem {
   age: number = 0;
@@ -647,7 +647,7 @@ export class SendableItem {
 
 **根因分析**
 
-Observed装饰器仅支持在UI线程使用，不能在子线程、Worker、TaskPool中直接或者间接使用，否则会导致应用功能失效甚至crash。由于sendable.ets文件中定义了Observed装饰器修饰的类，即使该类没有被显式调用也可能被解析执行，当解析到Observed这类UI装饰器时则抛出异常：Observed is not defined，导致当前文件中的其他模块的解析被中断。在TaskPool子线程加载Sendable类时抛出异常：SendableItem is not initialized。
+Observed装饰器仅支持在UI线程使用，不能在子线程、Worker、TaskPool中直接或者间接使用，否则会导致应用功能失效甚至crash。由于Sendable.ets文件中定义了Observed装饰器修饰的类，即使该类没有被显式调用也可能被解析执行，当解析到Observed这类UI装饰器时则抛出异常：Observed is not defined，导致当前文件中的其他模块的解析被中断。在TaskPool子线程加载Sendable类时抛出异常：SendableItem is not initialized。
 
 **解决方案**
 

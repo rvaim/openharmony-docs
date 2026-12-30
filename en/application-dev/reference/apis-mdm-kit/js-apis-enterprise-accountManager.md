@@ -549,7 +549,7 @@ Removes a system account. This API uses a promise to return the result. Currentl
 
 | Type| Description|
 | -------- | -------- |
-| Promise&lt;void&gt; | Promise that returns no value. If the operation fails., an error object is thrown.|
+| Promise&lt;void&gt; | Promise that returns no value. If the operation fails, an error object is thrown.|
 
 **Error codes**
 
@@ -617,7 +617,7 @@ Switches the system account. This API uses a promise to return the result. Curre
 
 | Type| Description|
 | -------- | -------- |
-| Promise&lt;void&gt; | Promise that returns no value. If the operation fails., an error object is thrown.|
+| Promise&lt;void&gt; | Promise that returns no value. If the operation fails, an error object is thrown.|
 
 **Error codes**
 

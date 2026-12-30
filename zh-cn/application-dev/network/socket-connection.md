@@ -1,3 +1,11 @@
+---
+kits: ["Network Kit / 网络服务"]
+description: "介绍如何使用TCP、UDP、TLS及LocalSocket进行数据通信，涵盖客户端与服务端创建、多播、单向与双向认证、TCP Socket升级为TLS等方法。"
+keywords: [TCP, UDP, TLS, LocalSocket, Socket连接, 多播, 单向认证, 双向认证, TCP升级为TLS]
+doctype: guide
+status: active
+---
+
 # 使用Socket访问网络
 <!--Kit: Network Kit-->
 <!--Subsystem: Communication-->

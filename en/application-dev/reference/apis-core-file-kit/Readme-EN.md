@@ -70,8 +70,8 @@
     - [oh_archive.h](capi-oh-archive-h.md)
     - [oh_archive_errcode.h](capi-oh-archive-errcode-h.md)
     <!--Del-->
-    - [oh_swapfs.h (System Interface)](capi-oh-swapfs-h-sys.md)
-    - [swapfs_errcode.h (System Interface)](capi-swapfs-errcode-h-sys.md)
+    - [oh_swapfs.h (System API)](capi-oh-swapfs-h-sys.md)
+    - [swapfs_errcode.h (System API)](capi-swapfs-errcode-h-sys.md)
     <!--DelEnd-->
   - Structs<!--core-file-struct-->
     - [FileShare_PolicyErrorResult](capi-fileshare-fileshare-policyerrorresult.md)

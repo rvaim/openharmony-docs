@@ -11,7 +11,7 @@ status: active
 <!--Owner: @boxwall-->
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 播放流类型由[StreamUsage](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage)定义，用于描述播放音频的用途。系统会根据播放流类型管理音量、音频焦点和输出设备，并结合音频流参数选择音频通路。为了使音频行为符合预期，应用应根据实际播放场景选择合适的StreamUsage。
 

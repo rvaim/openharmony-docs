@@ -2765,8 +2765,6 @@ Input_Result OH_Input_AddKeyEventMonitor(Input_KeyEventCallback callback)
 - API版本26.1.0+：ohos.permission.INPUT_MONITORING 或 ohos.permission.INPUT_RECORDING
 - API版本12-26.0.1：ohos.permission.INPUT_MONITORING
 
-<!--RP2--><!--RP2End-->
-
 **起始版本：** 12
 
 
@@ -2800,8 +2798,6 @@ Input_Result OH_Input_AddMouseEventMonitor(Input_MouseEventCallback callback)
 - API版本26.1.0+：ohos.permission.INPUT_MONITORING 或 ohos.permission.INPUT_RECORDING
 - API版本12-26.0.1：ohos.permission.INPUT_MONITORING
 
-<!--RP2--><!--RP2End-->
-
 **起始版本：** 12
 
 
@@ -2832,8 +2828,6 @@ Input_Result OH_Input_AddTouchEventMonitor(Input_TouchEventCallback callback)
 **需要权限**：
 - API版本26.1.0+：ohos.permission.INPUT_MONITORING 或 ohos.permission.INPUT_RECORDING
 - API版本12-26.0.1：ohos.permission.INPUT_MONITORING
-
-<!--RP2--><!--RP2End-->
 
 **起始版本：** 12
 
@@ -2866,8 +2860,6 @@ Input_Result OH_Input_AddAxisEventMonitorForAll(Input_AxisEventCallback callback
 - API版本26.1.0+：ohos.permission.INPUT_MONITORING 或 ohos.permission.INPUT_RECORDING
 - API版本12-26.0.1：ohos.permission.INPUT_MONITORING
 
-<!--RP2--><!--RP2End-->
-
 **起始版本：** 12
 
 
@@ -2898,8 +2890,6 @@ Input_Result OH_Input_AddAxisEventMonitor(InputEvent_AxisEventType axisEventType
 **需要权限**：
 - API版本26.1.0+：ohos.permission.INPUT_MONITORING 或 ohos.permission.INPUT_RECORDING
 - API版本12-26.0.1：ohos.permission.INPUT_MONITORING
-
-<!--RP2--><!--RP2End-->
 
 **起始版本：** 12
 
@@ -2933,8 +2923,6 @@ Input_Result OH_Input_RemoveKeyEventMonitor(Input_KeyEventCallback callback)
 - API版本26.1.0+：N/A
 - API版本12-26.0.1：ohos.permission.INPUT_MONITORING
 
-<!--RP2--><!--RP2End-->
-
 **起始版本：** 12
 
 
@@ -2965,8 +2953,6 @@ Input_Result OH_Input_RemoveMouseEventMonitor(Input_MouseEventCallback callback)
 **需要权限**：
 - API版本26.1.0+：N/A
 - API版本12-26.0.1：ohos.permission.INPUT_MONITORING
-
-<!--RP2--><!--RP2End-->
 
 **起始版本：** 12
 
@@ -2999,8 +2985,6 @@ Input_Result OH_Input_RemoveTouchEventMonitor(Input_TouchEventCallback callback)
 - API版本26.1.0+：N/A
 - API版本12-26.0.1：ohos.permission.INPUT_MONITORING
 
-<!--RP2--><!--RP2End-->
-
 **起始版本：** 12
 
 
@@ -3031,8 +3015,6 @@ Input_Result OH_Input_RemoveAxisEventMonitorForAll(Input_AxisEventCallback callb
 **需要权限**：
 - API版本26.1.0+：N/A
 - API版本12-26.0.1：ohos.permission.INPUT_MONITORING
-
-<!--RP2--><!--RP2End-->
 
 **起始版本：** 12
 
@@ -3065,8 +3047,6 @@ Input_Result OH_Input_RemoveAxisEventMonitor(InputEvent_AxisEventType axisEventT
 - API版本26.1.0+：N/A
 - API版本12-26.0.1：ohos.permission.INPUT_MONITORING
 
-<!--RP2--><!--RP2End-->
-
 **起始版本：** 12
 
 
@@ -3096,8 +3076,6 @@ Input_Result OH_Input_AddKeyEventInterceptor(Input_KeyEventCallback callback, In
 **系统能力：** SystemCapability.MultimodalInput.Input.Core
 
 **需要权限：** ohos.permission.INTERCEPT_INPUT_EVENT
-
-<!--RP2--><!--RP2End-->
 
 **起始版本：** 12
 
@@ -3129,8 +3107,6 @@ Input_Result OH_Input_AddInputEventInterceptor(Input_InterceptorEventCallback *c
 
 **需要权限：** ohos.permission.INTERCEPT_INPUT_EVENT
 
-<!--RP2--><!--RP2End-->
-
 **起始版本：** 12
 
 
@@ -3161,8 +3137,6 @@ Input_Result OH_Input_RemoveKeyEventInterceptor(void)
 
 **需要权限：** ohos.permission.INTERCEPT_INPUT_EVENT
 
-<!--RP2--><!--RP2End-->
-
 **起始版本：** 12
 
 **返回：**
@@ -3184,8 +3158,6 @@ Input_Result OH_Input_RemoveInputEventInterceptor(void)
 **系统能力：** SystemCapability.MultimodalInput.Input.Core
 
 **需要权限：** ohos.permission.INTERCEPT_INPUT_EVENT
-
-<!--RP2--><!--RP2End-->
 
 **起始版本：** 12
 

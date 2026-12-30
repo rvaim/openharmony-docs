@@ -9,7 +9,7 @@ status: active
 # 同步方式动态加载Native模块
 <!--Kit: ArkTS-->
 <!--Subsystem: ArkCompiler-->
-<!--Owner: @shilei123-->
+<!--Owner: @liuhcunlin-->
 <!--Designer: @li-jiangfeng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->

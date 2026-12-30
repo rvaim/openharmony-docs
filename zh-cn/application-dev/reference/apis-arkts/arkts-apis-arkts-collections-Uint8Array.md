@@ -149,20 +149,20 @@ constructor(array: ArrayLike\<number> | ArrayBuffer)
 ```ts
 // 例1 从一个ArrayLike构造对象
 let arrayLike = [1, 3, 5];
-let uint8Array: collections.Uint8Array = new collections.Uint8Array(arrayLike);
+let uint8ArrayFromArrayLike: collections.Uint8Array = new collections.Uint8Array(arrayLike);
 ```
 
 ```ts
 // 例2 从一个ArrayBuffer构造对象
 let arrayBuffer: collections.ArrayBuffer = new collections.ArrayBuffer(10);
-let uint8Array: collections.Uint8Array = new collections.Uint8Array(arrayBuffer);
+let uint8ArrayFromBuffer: collections.Uint8Array = new collections.Uint8Array(arrayBuffer);
 ```
 
 ```ts
 // 例3 从另一ArkTS Uint8Array构造对象
-let arrayLike = [1, 3, 5];
+let arrayLike2 = [1, 3, 5];
 // uint8Array1 [1, 3, 5]
-let uint8Array1: collections.Uint8Array = new collections.Uint8Array(arrayLike);
+let uint8Array1: collections.Uint8Array = new collections.Uint8Array(arrayLike2);
 // uint8Array2 [1, 3, 5]
 let uint8Array2: collections.Uint8Array = new collections.Uint8Array(uint8Array1);
 ```
@@ -254,21 +254,21 @@ static from\<T>(arrayLike: ArrayLike\<T>, mapFn: TypedArrayFromMapFn\<T, number>
 
 ```ts
 // 例1 从一个对象创建
-let uint8Array: collections.Uint8Array = collections.Uint8Array.from<number>(
+let uint8ArrayByLength: collections.Uint8Array = collections.Uint8Array.from<number>(
   { length: 5 }, (v: Object, k: number) => k);
 // Uint8Array [0, 1, 2, 3, 4]
 ```
 
 ```ts
 // 例2 从一个字符数组创建
-let uint8Array: collections.Uint8Array = collections.Uint8Array.from<string>(
+let uint8ArrayFromStrings: collections.Uint8Array = collections.Uint8Array.from<string>(
   ["1", "3", "5"], (v: string, k: number) => parseInt(v));
 // Uint8Array [1, 3, 5]
 ```
 
 ```ts
 // 例3 从一个字符串创建
-let uint8Array: collections.Uint8Array = collections.Uint8Array.from<string>(
+let uint8ArrayFromText: collections.Uint8Array = collections.Uint8Array.from<string>(
   "12345", (v: string, k: number) => parseInt(v));
 // Uint8Array [1, 2, 3, 4, 5]
 ```
@@ -298,16 +298,16 @@ static from(arrayLike: Iterable\<number>, mapFn?: TypedArrayFromMapFn\<number, n
 
 ```ts
 // 例1 不指定映射函数
-let set: Set<number> = new Set<number>([1, 2, 3]);
-let uint8Array: collections.Uint8Array = collections.Uint8Array.from(set);
+let set1: Set<number> = new Set<number>([1, 2, 3]);
+let uint8ArrayNoMapFn: collections.Uint8Array = collections.Uint8Array.from(set1);
 // Uint8Array [1, 2, 3]
 ```
 
 ```ts
 // 例2 指定映射函数
-let set: Set<number> = new Set<number>([1, 2, 3]);
-let uint8Array: collections.Uint8Array = collections.Uint8Array.from(
-  set, (v: number, k: number) => v + k);
+let set2: Set<number> = new Set<number>([1, 2, 3]);
+let uint8ArrayWithMapFn: collections.Uint8Array = collections.Uint8Array.from(
+  set2, (v: number, k: number) => v + k);
 // Uint8Array [1, 3, 5]
 ```
 
@@ -401,7 +401,7 @@ toLocaleString(): string
 **示例：**
 
 ```ts
-// 当前应用所在系统为法国地区
+// 当前应用所在系统为美国地区
 let uint8Array = new collections.Uint8Array([100, 110, 120]);
 let resultString = uint8Array.toLocaleString();
 console.info(resultString); // 预期输出：100,110,120
@@ -756,7 +756,7 @@ uint8Array.indexOf(9, -2); // 2
 
 lastIndexOf(searchElement: number, fromIndex?: number): number
 
-返回ArkTS Uint8Array实例中最后一次出现给定元素的索引，如果该元素未找到，则返回-1。
+返回ArkTS Uint8Array实例中最后一次出现searchElement的索引，如果不存在，则返回-1。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
@@ -766,7 +766,7 @@ lastIndexOf(searchElement: number, fromIndex?: number): number
 
 | 参数名           | 类型     | 必填  | 说明                                                                                |
 | ------------- | ------ | --- | --------------------------------------------------------------------------------- |
-| searchElement | number | 是   | 待查找索引的元素。                                                                            |
+| searchElement | number | 是   | 待索引的值。 |
 | fromIndex     | number | 否   | 从后到前搜索的起始下标。默认值为ArkTS Uint8Array的长度减1。如果`fromIndex < 0`，则会从`fromIndex + Uint8Array.length`位置开始从后向前搜索。如果fromIndex的值导致搜索区间和数组范围没有重叠，则返回-1。 |
 
 **返回值：**
@@ -1253,7 +1253,7 @@ at(index: number): number | undefined
 **参数：**
 | 参数名 | 类型   | 必填 | 说明                                                         |
 | ------ | ------ | ---- | ------------------------------------------------------------ |
-| index  | number | 是   | 要返回的Array元素的索引（从零开始），取值为整数。如果`index < 0`，则会访问`index + Uint8Array.length`位置的元素。|
+| index  | number | 是   | 要返回的ArkTS Uint8Array元素的索引（从零开始），取值为整数。如果`index < 0`，则会访问`index + Uint8Array.length`位置的元素。|
 
 **返回值：**
 
@@ -1468,6 +1468,7 @@ for (let item of uint8Array) {
 
 **系统能力：** SystemCapability.Utils.Lang
 
+**参数：**
 | 参数名    | 类型   | 必填 | 说明                     |
 | ----- | ------ | ---- | -------------------------- |
 | index | number | 是   | 所需元素的从零开始的索引，取值范围为0到Uint8Array.length-1的整数。超出范围时或不为整数时返回undefined。|

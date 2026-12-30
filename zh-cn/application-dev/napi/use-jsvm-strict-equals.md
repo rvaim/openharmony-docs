@@ -80,6 +80,6 @@ const char* SRC_CALL_NATIVE = R"JS(data = '123';value = '123';isStrictEquals(dat
 
 预期的输出结果：
 
-```ts
+```txt
 JSVM OH_JSVM_StrictEquals: success: 1
 ```

@@ -15,7 +15,7 @@
 <!--RP1-->
 <!--RP1End-->
 - Application Packages<!--development-fundamentals-->
-  - [Samples for Application Package Guides](ability-kit-bundle-manager-samples.md)
+  - [Ability Kit Samples](ability-kit-bundle-manager-samples.md)
   - Application Package Fundamentals<!--application-package-fundamentals-->
     - [Application Package Overview](application-package-overview.md)
     - [Application Package Structure](application-package-structure-stage.md)

@@ -53,7 +53,7 @@ User-Agent（简称UA）是一个特殊的字符串，包含设备类型、操�
 >
 > - 建议通过OpenHarmony关键字识别是否是OpenHarmony设备，同时可以通过DeviceType识别设备类型用于不同设备上的页面显示（ArkWeb关键字表示设备使用的web内核，OpenHarmony关键字表示设备使用的操作系统，因此推荐通过OpenHarmony关键字识别是否是OpenHarmony设备）。
 >
-> - {DistributionOSName}和{DistributionOSVersion}字段在API version 15之前的版本中未启用，从API version 15版本开始不在默认User-Agent中体现。
+> - {DistributionOSName}和{DistributionOSVersion}字段在API version 15之前的版本中未启用，从API version 15开始不在默认User-Agent中体现。
 
 ## 自定义User-Agent结构
 

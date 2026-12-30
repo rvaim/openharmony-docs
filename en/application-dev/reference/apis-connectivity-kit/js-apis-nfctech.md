@@ -1700,7 +1700,7 @@ Transfers data from the temporary register to a block. This API uses a promise t
 
 | Name  | Type                   | Mandatory| Description                                  |
 | -------- | ----------------------- | ---- | -------------------------------------- |
-| blockIndex | number | Yes | Index of the destination block. The value starts form **0**.|
+| blockIndex | number | Yes | Index of the destination block. The value starts from **0**.|
 
 **Return value**
 
@@ -1765,7 +1765,7 @@ Transfers data from the temporary register to a block. This API uses an asynchro
 
 | Name  | Type                   | Mandatory| Description                                  |
 | -------- | ----------------------- | ---- | -------------------------------------- |
-| blockIndex | number | Yes  | Index of the destination block. The value starts form **0**.|
+| blockIndex | number | Yes  | Index of the destination block. The value starts from **0**.|
 | callback | AsyncCallback\<void> | Yes  | Callback used to return the operation result. If the operation is successful, **err** is **undefined**; otherwise, **err** is an error object.|
 
 **Error codes**
@@ -1827,7 +1827,7 @@ Restores data in the temporary register from a block. This API uses a promise to
 
 | Name  | Type                   | Mandatory| Description                                  |
 | -------- | ----------------------- | ---- | -------------------------------------- |
-| blockIndex | number | Yes  | Index of the destination block. The value starts form **0**.|
+| blockIndex | number | Yes  | Index of the destination block. The value starts from **0**.|
 
 **Return value**
 
@@ -1892,7 +1892,7 @@ Restores data in the temporary register from a block. This API uses an asynchron
 
 | Name  | Type                   | Mandatory| Description                                  |
 | -------- | ----------------------- | ---- | -------------------------------------- |
-| blockIndex | number | Yes  | Index of the destination block. The value starts form **0**.|
+| blockIndex | number | Yes  | Index of the destination block. The value starts from **0**.|
 | callback | AsyncCallback\<void> | Yes  | Callback used to return the operation result. If the operation is successful, **err** is **undefined**; otherwise, **err** is an error object.|
 
 **Error codes**

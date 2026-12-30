@@ -71,7 +71,7 @@ import { deviceInfo } from '@kit.BasicServicesKit';
 | ODID<sup>12+</sup> | string | 是 | ODID（Open Developer Identifier，开发者匿名设备标识符）。<br>**ODID值会在以下场景重新生成**：<br>手机恢复出厂设置。<br>同一设备上同一个开发者(developerId相同)的应用全部卸载后重新安装时。<br>**ODID生成规则**：<br>根据签名信息里developerId解析出的groupId生成，developerId规则为groupId.developerId，若无groupId则取整个developerId作为groupId。<br>同一设备上运行的同一个开发者(developerId相同)的应用，ODID相同。<br>同一个设备上不同开发者(developerId不同)的应用，ODID不同。<br>不同设备上同一个开发者(developerId相同)的应用，ODID不同。<br>不同设备上不同开发者(developerId不同)的应用，ODID不同。<br>**说明**：数据长度为37字节(包含结束符)。<br>示例：1234a567-XXXX-XXXX-XXXX-XXXXXXXXXXXX |
 | diskSN<sup>15+</sup> | string | 是 | 硬盘序列号，该接口在执行期间会拉起临时进程，当系统负载较高时，可能引发阻塞风险。为确保应用主线程的响应性能，建议避免在主线程中调用。设备信息因设备而异且固定不变，可在首次获取后缓存在本地，避免每次使用时重复获取，以提升性能。<br> **说明** ：该字段只能在部分2in1设备上进行查询，其他设备查询结果为空。<br> **需要权限**：[ohos.permission.ACCESS_DISK_PHY_INFO](../../security/AccessToken/restricted-permissions.md#ohospermissionaccess_disk_phy_info) <br> 示例：2502EM400567 |
 | performanceClass<sup>19+</sup> | [PerformanceClassLevel](#performanceclasslevel19) | 是 | 描述设备能力等级，基于CPU、内存、存储读写性能和屏幕分辨率等因素综合评估。<br>**使用场景**：用于根据设备能力进行性能适配，如调整动画复杂度、选择不同质量的资源、动态控制功能特性等。<br>示例：0 |
-| chipType<sup>21+</sup> | string | 是 | 当前设备CPU芯片型号。<br>**使用场景**：用于根据芯片型号进行性能适配、设备特性识别、兼容性检查等场景，不同芯片型号可能具有不同的GPU性能、AI加速能力等特性。<br> 示例：xxxxx |
+| chipType<sup>21+</sup> | string | 是 | 当前设备CPU芯片型号。<br>**使用场景**：用于根据芯片型号进行性能适配、设备特性识别、兼容性检查等场景，不同芯片型号可能具有不同的GPU性能、AI加速能力等特性。<br> 示例：kirin9000s |
 | bootCount<sup>21+</sup> | number | 是 | 当前设备重启次数，获取失败时返回-1。<br> 示例：100 |
 | deviceColor | string | 是 | 当前设备颜色。如果无法获取，则返回空字符串<br>**模型约束**： 此接口仅可在Stage模型下使用。<br> **起始版本**：26.0.0<br> 示例：gold |
 | kernelVersion | string | 是 | 获取当前运行环境的内核版本字符串。<br>**模型约束**： 此接口仅可在Stage模型下使用。<br> **起始版本**：26.0.1<br> 示例：HongMeng Kernel 1.0.0 |
@@ -260,7 +260,7 @@ let performanceClass: deviceInfo.PerformanceClassLevel = deviceInfo.performanceC
 console.info('the value of the deviceInfo performanceClass is :' + performanceClass);
 
 let chipType: string = deviceInfo.chipType;
-// 输出结果：the value of the deviceInfo chipType is :xxxxx
+// 输出结果：the value of the deviceInfo chipType is :kirin9000s
 console.info('the value of the deviceInfo chipType is :' + chipType);
 
 let bootCount: number = deviceInfo.bootCount;
@@ -268,7 +268,7 @@ let bootCount: number = deviceInfo.bootCount;
 console.info('the value of the deviceInfo bootCount is :' + bootCount);
 
 let deviceColor: string = deviceInfo.deviceColor;
-// 输出结果：the value of the deviceColor is :blue
+// 输出结果：the value of the deviceColor is :gold
 console.info('the value of the deviceColor is :' + deviceColor);
 
 let kernelVersion: string = deviceInfo.kernelVersion;

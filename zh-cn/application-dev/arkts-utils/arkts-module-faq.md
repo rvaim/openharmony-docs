@@ -9,8 +9,8 @@ status: active
 # 模块化常见问题
 <!--Kit: ArkTS-->
 <!--Subsystem: ArkCompiler-->
-<!--Owner: @shilei123-->
-<!--Designer: @shilei123; @li-jiangfeng-->
+<!--Owner: @liuhcunlin-->
+<!--Designer: @liuhcunlin; @li-jiangfeng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
 

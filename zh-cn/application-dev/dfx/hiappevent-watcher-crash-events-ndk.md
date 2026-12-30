@@ -94,6 +94,10 @@
 
 5. 订阅系统事件。
 
+   > **说明：**
+   >
+   > 本步骤使用的崩溃事件配置接口（OH_HiAppEvent_CreateConfig()、OH_HiAppEvent_SetConfigItem()、OH_HiAppEvent_SetEventConfig()等）及相关配置项需在满足版本要求的SDK上使用，函数接口的API版本支持说明请参考[hiappevent.h](../reference/apis-performance-analysis-kit/capi-hiappevent-h.md)，配置项参数的API版本支持说明请参考[hiappevent_param.h](../reference/apis-performance-analysis-kit/capi-hiappevent-param-h.md)。
+
    - onReceive类型观察者
 
       在"napi_init.cpp"文件中，定义onReceive类型观察者的方法：
@@ -207,7 +211,7 @@
 
    - onTrigger类型观察者
 
-      在"napi_init.cpp"文件中，定义OnTrigger类型观察者：
+      在"napi_init.cpp"文件中，定义onTrigger类型观察者：
 
       <!-- @[Sys_Crash_Event_OnTrigger](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/napi_init.cpp) -->
       

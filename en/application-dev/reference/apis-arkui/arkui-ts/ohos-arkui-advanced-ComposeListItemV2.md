@@ -352,7 +352,7 @@ A constructor used to create a **OperateButtonV2** object.
 
 | Name | Type | Mandatory | Description |
 | ------ | ---- | ---- | ---- |
-| options | [OperateButtonV2Options](#operatebuttonv2options) | No | Configuration of the right icon of the list item.<br/>If not set or set to **undefined**, an object is created based on the default effect of each attribute. |
+| options | [OperateButtonV2Options](#operatebuttonv2options) | No | Configuration of the right button of the list item.<br/>If not set or set to **undefined**, an object is created based on the default effect of each attribute. |
 
 
 ## OperateButtonV2Options

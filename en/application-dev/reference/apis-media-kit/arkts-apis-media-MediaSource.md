@@ -4,7 +4,7 @@
 <!--Owner: @chennotfound-->
 <!--Designer: @chennotfound-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=0bd395dcbeb77e8ec46ae0213e44260f827e1500 translatedAt=2026-11-09T06:24:35.532Z pushedAt=2026-11-09T08:21:57.468Z nl=1 -->
 
 The MediaSource class defines the media data information, which is from [createMediaSourceWithUrl](arkts-apis-media-f.md#mediacreatemediasourcewithurl12).

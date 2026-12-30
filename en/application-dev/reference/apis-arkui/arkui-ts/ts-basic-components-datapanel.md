@@ -5,7 +5,7 @@
 <!--Designer: @xiangyuan6-->
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=8f4c66aafffb0b7278b0d9a0923ce6936d3c76ff translatedAt=2026-12-07T11:47:34.905Z pushedAt=2026-12-08T02:15:02.829Z nl=1 -->
+<!-- md-trans-meta sourceCommit=2230c1cf332c8b0f68c4ca9d7a16da8c55c0e112 translatedAt=2026-12-23T03:10:03.099Z pushedAt=2026-12-23T06:40:02.764Z nl=1 -->
 
 The **DataPanel** component is used to display the proportions of multiple data items in a chart. It supports two display types: circle and linear. You can customize visual effects such as the color, shadow, and background. It is applicable to data visualization scenarios such as storage capacity, task progress, and resource proportions, helping users intuitively understand data distribution.
 
@@ -80,7 +80,7 @@ In addition to the [universal attributes](ts-component-general-attributes.md), t
 
 closeEffect(value: boolean)
 
-Sets whether to disable the rotation and shadow effects for the data proportion chart. When the [trackShadow](#trackshadow10) attribute is not set, this attribute controls the shadow effect. When **closeEffect** is set to **false** (shadow enabled), the default shadow effect is used. When the **trackShadow** attribute is set, the shadow effect is controlled by the value of the **trackShadow** attribute.
+Sets whether to disable the rotation animation and shadow effect for the data proportion chart. When the [trackShadow](#trackshadow10) attribute is not set, this attribute controls the shadow effect. When **closeEffect** is set to **false** (shadow enabled), the default shadow effect is used. When the **trackShadow** attribute is set, the shadow effect is controlled by the value of the **trackShadow** attribute. The rotation animation exists only when the data panel type is [DataPanelType.Circle](#datapaneltype8). When the data panel type is **DataPanelType.Line**, there is no rotation animation, and this attribute controls only the shadow effect.
 
 **Widget capability**: This API can be used in ArkTS widgets since API version 9.
 
@@ -92,13 +92,15 @@ Sets whether to disable the rotation and shadow effects for the data proportion 
 
 | Name| Type   | Mandatory| Description                                                  |
 | ------ | ------- | ---- | ------------------------------------------------------ |
-| value  | boolean | Yes   | Whether to disable the rotation and shadow effects for the data proportion chart.<br>Default value: **false**, which means the rotation and shadow effects are enabled. The value **true** means the rotation and shadow effects are disabled. |
+| value  | boolean | Yes   | Whether to disable the rotation animation and shadow effect for the data proportion chart.<br>Default value: **false**, which means to enable the rotation animation and shadow effect. **true** means to disable the rotation animation and shadow effect.<br>**NOTE:**<br>When the data panel type is **DataPanelType.Line**, there is no rotation animation, and this attribute controls only the shadow effect. |
 
 ### valueColors<sup>10+</sup>
 
 valueColors(value: Array<ResourceColor | LinearGradient>)
 
 Sets an array of data segment colors.
+
+**Widget capability**: This API can be used in ArkTS widgets since API version 26.1.0.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -118,6 +120,8 @@ trackBackgroundColor(value: ResourceColor)
 
 Sets the background color.
 
+**Widget capability**: This API can be used in ArkTS widgets since API version 26.1.0.
+
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **Model restriction**: This API can be used only in the stage model.
@@ -136,6 +140,8 @@ strokeWidth(value: Length)
 
 Sets the stroke width of the border. This attribute does not take effect when the data panel type is **DataPanelType.Line**.
 
+**Widget capability**: This API can be used in ArkTS widgets since API version 26.1.0.
+
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **Model restriction**: This API can be used only in the stage model.
@@ -153,7 +159,7 @@ Sets the stroke width of the border. This attribute does not take effect when th
 
 trackShadow(value: DataPanelShadowOptions)
 
-Sets the shadow style. If this attribute is set, the shadow effect is controlled by this attribute, and the control of **closeEffect** over the shadow effect no longer takes effect (the control of **closeEffect** over the rotation effect is not affected).
+Sets the shadow style. If this attribute is set, the shadow effect is controlled by this attribute, and the control of **closeEffect** over the shadow effect no longer takes effect (the control of **closeEffect** over the rotation animation is not affected).
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -183,7 +189,7 @@ Creates a content modifier.
 
 | Name| Type                                         | Mandatory| Description                                            |
 | ------ | --------------------------------------------- | ---- | ------------------------------------------------ |
-| modifier  | [ContentModifier](./ts-universal-attributes-content-modifier.md#contentmodifiert)\<[DataPanelConfiguration](#datapanelconfiguration12) | Yes   | Content modifier to apply to the **DataPanel** component. After this parameter, the content you define replaces the original content displayed by **DataPanel**.<br>**modifier**: content modifier. You need to define a custom class to implement the **ContentModifier** API. |
+| modifier  | [ContentModifier](./ts-universal-attributes-content-modifier.md#contentmodifiert)\<[DataPanelConfiguration](#datapanelconfiguration12)> | Yes   | Content modifier to apply to the **DataPanel** component. After this parameter, the content you define replaces the original content displayed by **DataPanel**.<br>**modifier**: content modifier. You need to define a custom class to implement the **ContentModifier** API. |
 
 
 ## DataPanelShadowOptions<sup>10+</sup>

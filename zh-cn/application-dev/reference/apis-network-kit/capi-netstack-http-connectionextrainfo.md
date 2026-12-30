@@ -38,7 +38,7 @@ typedef struct OH_Http_ConnectionExtraInfo {
 | 名称 | 描述 |
 | -- | -- |
 | char networkProtocolName[32] | 网络协议名称，例如HTTP/1.1、HTTP/2、HTTP/3或Unknown/Non-HTTP。 |
-| int32_t tlsVersion | TLS版本，详情请参考[OH_netstack_TlsVersion](capi-net-http-interceptor-type-h.md#oh_netstack_tlsversion)枚举定义。明文HTTP连接时为[OH_NETSTACK_TLS_VERSION_DEFAULT](capi-net-http-interceptor-type-h.md#oh_netstack_tlsversion)。 |
+| int32_t tlsVersion | TLS版本，详情请参考[OH_Http_TlsVersion](capi-net-http-interceptor-type-h.md#oh_http_tlsversion)枚举定义。明文HTTP连接时为[OH_HTTP_TLS_VERSION_DEFAULT](capi-net-http-interceptor-type-h.md#oh_http_tlsversion)。 |
 | char cipherSuite[64] | 协商的加密套件的IANA标准名称（例如“TLS_AES_128_GCM_SHA256”）。明文HTTP连接时为空字符串。 |
 | char localAddress[48] | 本地IP地址，无法连接时为空字符串。 |
 | char remoteAddress[48] | 远端IP地址，无法连接时为空字符串。使用代理连接时，该字段返回代理服务器的IP地址，可结合isProxyConnection判断。 |

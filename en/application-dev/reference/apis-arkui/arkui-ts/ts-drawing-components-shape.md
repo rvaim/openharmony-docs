@@ -312,7 +312,7 @@ struct ShapeExample {
 
 ### Example 2: Drawing a Shape with Different Parameter Types
 
-This example demonstrates how to draw shaps with different length types for attribute.
+This example demonstrates how to draw shapes with different length types for attribute.
 
 ```ts
 // xxx.ets

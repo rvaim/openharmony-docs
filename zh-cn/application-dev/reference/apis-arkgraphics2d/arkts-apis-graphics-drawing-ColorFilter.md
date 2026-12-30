@@ -270,7 +270,7 @@ static createLightingColorFilter(mutColor: common2D.Color | number, addColor: co
 
 ```ts
 import { common2D, drawing } from '@kit.ArkGraphics2D';
-let mulColor : common2D.Color = { alpha: 0, red: 0, green: 0, blue: 20 };
+let mutColor : common2D.Color = { alpha: 0, red: 0, green: 0, blue: 20 };
 let addColor : common2D.Color = { alpha: 0, red: 0, green: 0, blue: 125 };
-let colorFilter = drawing.ColorFilter.createLightingColorFilter(mulColor, addColor);
+let colorFilter = drawing.ColorFilter.createLightingColorFilter(mutColor, addColor);
 ```

@@ -162,7 +162,7 @@ export default class ShareExtAbility extends ShareExtensionAbility {
 
 onBackground(): void
 
-Called when a UIExtensionAbility transitions from the foreground to the background. You can release resources when the UI is no longer invisible within this callback.
+Called when a UIExtensionAbility transitions from the foreground to the background. You can release resources when the UI is no longer visible within this callback.
 
 **System capability**: SystemCapability.Ability.AbilityRuntime.AbilityCore
 

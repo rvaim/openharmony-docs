@@ -276,7 +276,7 @@ status: active
   ```
 
   ``` TypeScript
-  // example.ts
+  // ArkGuardAbility.ts
   // 混淆后：
   import * as m from "@normalized:N&&&entry/src/main/ets/c/d&";
   import { foo } from "@normalized:N&&&entry/src/main/ets/c/d&";
@@ -345,7 +345,7 @@ status: active
 
 混淆后：
   ``` TypeScript
-  declare let count: number;
+  declare let count1: number;
   ```
 
 使用[`-keep-comments`](./source-obfuscation-keep-options.md#-keep-comments)配置保留声明文件中的JSDoc注释。

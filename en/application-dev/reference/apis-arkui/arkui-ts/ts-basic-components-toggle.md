@@ -1,11 +1,11 @@
 # Toggle
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @houguobiao-->
-<!--Designer: @houguobiao-->
+<!--Owner: @sun-xinyan-->
+<!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=2a6b077cd9777cb5f22da52ceb3b252e61dabecf translatedAt=2026-12-09T11:25:52.045Z pushedAt=2026-12-14T08:11:22.189Z nl=1 -->
+<!-- md-trans-meta sourceCommit=88b8494e0f7ba14695eced810785ed30a3a76d32 translatedAt=2026-12-23T03:18:44.949Z pushedAt=2026-12-23T08:39:53.394Z nl=1 -->
 
 The **Toggle** component provides checkbox, button, and switch styles, and is suitable for scenarios that require quick state switching or single-choice confirmation, effectively improving the interaction experience and UI intuitiveness.
 

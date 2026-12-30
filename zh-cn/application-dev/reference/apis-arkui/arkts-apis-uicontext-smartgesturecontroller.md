@@ -331,7 +331,7 @@ requestSelected(id: string): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ---- | ---- | ---- | ---- |
-| id | string | 是 | 组件的[id](./arkui-ts/ts-universal-attributes-component-id.md#id)，该id对应的目标组件需满足：可以响应智慧手势、在屏幕内可见，且组件绑定了[onClick()](./arkui-ts/ts-universal-events-click.md#onclick)或绑定了单击手势[TapGesture()](./arkui-ts/ts-basic-gestures-tapgesture.md#接口)。 |
+| id | string | 是 | 组件的[id()](./arkui-ts/ts-universal-attributes-component-id.md#id)，该id对应的目标组件需满足：可以响应智慧手势、在屏幕内可见，且组件绑定了[onClick()](./arkui-ts/ts-universal-events-click.md#onclick)或绑定了单击手势[TapGesture()](./arkui-ts/ts-basic-gestures-tapgesture.md#接口)。 |
 
 **示例：**
 

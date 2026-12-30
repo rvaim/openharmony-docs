@@ -12,7 +12,7 @@ status: active
 <!--Owner: @chennotfound-->
 <!--Designer: @chennotfound-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=01ccfa353881757f7149d24efda43a17875373d1 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 The system provides two solutions for video playback development:

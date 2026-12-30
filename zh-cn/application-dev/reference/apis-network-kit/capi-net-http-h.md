@@ -59,7 +59,7 @@ Http_Headers *OH_Http_CreateHeaders(void)
 
 | 类型                 | 说明 |
 |--------------------| -- |
-| [Http_Headers](capi-netstack-http-headers.md) * | Http_Headers 返回HTTP请求或者响应的头，指向Http_Headers。 |
+| [Http_Headers](capi-netstack-http-headers.md) * | 返回HTTP请求或者响应的头，指向Http_Headers。 |
 
 ### OH_Http_DestroyHeaders()
 
@@ -109,7 +109,7 @@ uint32_t OH_Http_SetHeaderValue(struct Http_Headers *headers, const char *name, 
 
 | 类型 | 说明 |
 | -- | -- |
-| uint32_t | uint32_t 0 - 成功。 401 - 参数错误。 2300027 - 内存不足。 |
+| uint32_t | 0 - 成功。 401 - 参数错误。 2300027 - 内存不足。 |
 
 ### OH_Http_GetHeaderValue()
 
@@ -137,7 +137,7 @@ Http_HeaderValue *OH_Http_GetHeaderValue(Http_Headers *headers, const char *name
 
 | 类型                     | 说明 |
 |------------------------| -- |
-| [Http_HeaderValue](capi-netstack-http-headervalue.md) * | Http_HeaderValue 指向获取的Http_HeaderValue的指针。 |
+| [Http_HeaderValue](capi-netstack-http-headervalue.md) * | 指向获取的Http_HeaderValue的指针。 |
 
 ### OH_Http_GetHeaderEntries()
 
@@ -164,7 +164,7 @@ Http_HeaderEntry *OH_Http_GetHeaderEntries(Http_Headers *headers)
 
 | 类型                     | 说明 |
 |------------------------| -- |
-| [Http_HeaderEntry](capi-netstack-http-headerentry.md) * | Http_HeaderEntry 指向获取的Http_HeaderEntry的指针。 |
+| [Http_HeaderEntry](capi-netstack-http-headerentry.md) * | 指向获取的Http_HeaderEntry的指针。 |
 
 ### OH_Http_DestroyHeaderEntries()
 

@@ -4,7 +4,7 @@
 <!--Owner: @yixiaoff-->
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=b0d0d56013f4ec0c7a57bdd1787f25e7f6703a87 translatedAt=2026-11-03T07:22:51.727Z pushedAt=2026-11-04T03:11:19.989Z nl=1 -->
 
 This module is based on [Sendable](../../arkts-utils/arkts-sendable.md) objects and provides album management capabilities, including creating albums and accessing and modifying media data information in albums.
