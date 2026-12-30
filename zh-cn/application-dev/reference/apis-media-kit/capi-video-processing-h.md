@@ -484,7 +484,7 @@ VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnError(VideoProcessing
 
 **描述**
 
-绑定回调函数[OH_VideoProcessingCallback_OnError](capi-video-processing-types-h.md#oh_videoprocessingcallback_onerror)到回调对象。绑定完成之后，需要调用 [OH_VideoProcessing_RegisterCallback](#oh_videoprocessing_registercallback)，将回调对象注册到视频处理实例，才能使其生效。
+绑定回调函数[OH_VideoProcessingCallback_OnError](capi-video-processing-types-h.md#oh_videoprocessingcallback_onerror)到回调对象。绑定完成之后，需要调用[OH_VideoProcessing_RegisterCallback](#oh_videoprocessing_registercallback)，将回调对象注册到视频处理实例，才能使其生效。
 
 **起始版本：** 12
 
@@ -510,7 +510,7 @@ VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnState(VideoProcessing
 
 **描述**
 
-绑定回调函数[OH_VideoProcessingCallback_OnState](capi-video-processing-types-h.md#oh_videoprocessingcallback_onstate)到回调对象。绑定完成之后，需要调用 [OH_VideoProcessing_RegisterCallback](#oh_videoprocessing_registercallback)，将回调对象注册到视频处理实例，才能使其生效。
+绑定回调函数[OH_VideoProcessingCallback_OnState](capi-video-processing-types-h.md#oh_videoprocessingcallback_onstate)到回调对象。绑定完成之后，需要调用[OH_VideoProcessing_RegisterCallback](#oh_videoprocessing_registercallback)，将回调对象注册到视频处理实例，才能使其生效。
 
 **起始版本：** 12
 
@@ -536,7 +536,7 @@ VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnNewOutputBuffer(Video
 
 **描述**
 
-绑定回调函数[OH_VideoProcessingCallback_OnNewOutputBuffer](capi-video-processing-types-h.md#oh_videoprocessingcallback_onnewoutputbuffer)到回调对象。绑定完成之后，需要调用 [OH_VideoProcessing_RegisterCallback](#oh_videoprocessing_registercallback)，将回调对象注册到视频处理实例，才能使其生效。
+绑定回调函数[OH_VideoProcessingCallback_OnNewOutputBuffer](capi-video-processing-types-h.md#oh_videoprocessingcallback_onnewoutputbuffer)到回调对象。绑定完成之后，需要调用[OH_VideoProcessing_RegisterCallback](#oh_videoprocessing_registercallback)，将回调对象注册到视频处理实例，才能使其生效。
 
 **起始版本：** 12
 
