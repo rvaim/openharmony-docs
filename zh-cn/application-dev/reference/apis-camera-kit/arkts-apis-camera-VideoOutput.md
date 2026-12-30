@@ -682,7 +682,7 @@ function isAutoVideoFrameRateSupported(videoOutput: camera.VideoOutput): boolean
 
 setAutoVideoFrameRateEnabled(enabled: boolean): void
 
-启用或关闭视频动态帧率。 关闭时按配置的固定帧率输出；启用后，视频帧率会随环境动态调整：视频帧率配置为60fps时，取值范围为 [24, 60] fps；配置为30 fp 时，取值范围为 [24, 30] fps。
+启用或关闭视频动态帧率。 关闭时按配置的固定帧率输出；启用后，视频帧率会随环境动态调整：视频帧率配置为60fps时，取值范围为 [24, 60] fps；配置为30fps时，取值范围为 [24, 30] fps。
 
 **起始版本：** 26.1.0
 
