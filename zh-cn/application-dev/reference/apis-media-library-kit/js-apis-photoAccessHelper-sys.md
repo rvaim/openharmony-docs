@@ -9709,7 +9709,7 @@ static deleteLocalAssetsPermanentlyWithUri(context: Context, assetUris: Array&lt
 | 参数名  | 类型             | 必填   | 说明    |
 | ---- | -------------- | ---- | ----- |
 | context | [Context](../apis-ability-kit/js-apis-inner-application-context.md) | 是    | 传入Ability实例的Context。 |
-| assetUris | Array&lt;string&gt; | 是    | 待彻底删除的图片或者视频Uri数组，数组中元素个数不超过500个。 |
+| assetUris | Array&lt;string&gt; | 是    | 待彻底删除的图片或者视频URI数组，数组中元素个数不超过500个。 |
 
 **返回值：**
 
@@ -10959,7 +10959,7 @@ moveAssetsWithUri(assetUris: Array&lt;string&gt;, targetAlbum: Album): void
 
 | 参数名        | 类型      | 必填   | 说明                                 |
 | ---------- | ------- | ---- | ---------------------------------- |
-| assetUris | Array&lt;string&gt; | 是   | 待从相册中移出的资产Uri数组。 |
+| assetUris | Array&lt;string&gt; | 是   | 待从相册中移出的资产URI数组。 |
 | targetAlbum | [Album](#album) | 是   | 待移入资产的目标相册。 |
 
 **错误码：**
@@ -11083,7 +11083,7 @@ recoverAssetsWithUri(assetUris: Array&lt;string&gt;): void
 
 | 参数名        | 类型      | 必填   | 说明                                 |
 | ---------- | ------- | ---- | ---------------------------------- |
-| assetUris | Array&lt;string&gt; | 是   | 待从回收站中恢复的资产Uri数组。 |
+| assetUris | Array&lt;string&gt; | 是   | 待从回收站中恢复的资产URI数组。 |
 
 **错误码：**
 
@@ -11213,7 +11213,7 @@ deleteAssetsWithUri(assetUris: Array&lt;string&gt;): void
 
 | 参数名        | 类型      | 必填   | 说明                                 |
 | ---------- | ------- | ---- | ---------------------------------- |
-| assetUris | Array&lt;string&gt; | 是   | 待从回收站中彻底删除的资产Uri数组。 |
+| assetUris | Array&lt;string&gt; | 是   | 待从回收站中彻底删除的资产URI数组。 |
 
 **错误码：**
 
@@ -13602,12 +13602,6 @@ setVideoEnhancementAttr(videoEnhancementType: VideoEnhancementType, photoId: str
 | ---------- | ------- | ---- | ---------------------------------- |
 | videoEnhancementType       | [VideoEnhancementType](#videoenhancementtype13) | 是    | 需要进行分段式视频的处理类型。 |
 | photoId | string | 是    | 图片的photoId。 |
-
-**返回值：**
-
-| 类型                  | 说明         |
-| ------------------- | ---------- |
-| Promise&lt;void&gt; | Promise对象，返回void。 |
 
 **错误码：**
 
