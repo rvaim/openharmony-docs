@@ -8509,7 +8509,7 @@ injectOfflineResources(resourceMaps: Array\<[OfflineResourceMap](./arkts-apis-we
    export interface ResourceConfig {
      urlList: Array<string>,
      type: webview.OfflineResourceType,
-     responseHeaders: Array<webview.WebHeader>,
+     responseHeaders: Array<Header>,
      localPath: string, // 本地资源存放在rawfile目录下的路径
    }
 
