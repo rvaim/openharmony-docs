@@ -22,11 +22,7 @@ import { uiMaterial } from '@kit.ArkUI';
 
 沉浸式材质类，继承自[Material](#material)。
 
-组件上设置ImmersiveMaterial时，
-   - 指定弹窗类组件（[AlertDialog](./arkui-ts/ts-methods-alert-dialog-box.md)、[ActionSheet](./arkui-ts/ts-methods-action-sheet.md)、[CustomDialog](./arkui-ts/ts-methods-custom-dialog-box.md)、[CalendarPickerDialog](./arkui-ts/ts-methods-calendarpicker-dialog.md)、[DatePickerDialog](./arkui-ts/ts-methods-datepicker-dialog.md)、[TimePickerDialog](./arkui-ts/ts-methods-timepicker-dialog.md)、[TextPickerDialog](./arkui-ts/ts-methods-textpicker-dialog.md)、[SelectionMenu](./arkui-ts/ohos-arkui-advanced-SelectionMenu.md)、[AlphabetIndexer](./arkui-ts/ts-container-alphabet-indexer.md)弹窗、[Text](./arkui-ts/ts-basic-components-text.md)设置[copyOption](./arkui-ts/ts-basic-components-text.md#copyoption9)后长按或双击触发的文本菜单）的沉浸光感效果可在全页面生效。
-   - 指定弹窗类接口（[PromptAction](./arkts-apis-uicontext-promptaction.md)、[ArkUI_NativeDialog](./capi-arkui-nativemodule-arkui-nativedialog.md)、[@ohos.promptAction (弹窗)](./js-apis-promptAction.md)、[Popup控制](./arkui-ts/ts-universal-attributes-popup.md)、[Tips控制](./arkui-ts/ts-universal-attributes-tips.md)、[菜单控制](./arkui-ts/ts-universal-attributes-menu.md)、[半模态转场](./arkui-ts/ts-universal-attributes-sheet-transition.md)）的沉浸光感效果可在全页面生效。
-   - [Slider](./arkui-ts/ts-basic-components-slider.md)、[Toggle](./arkui-ts/ts-basic-components-toggle.md)、[Select](./arkui-ts/ts-basic-components-select.md)的沉浸光感效果可在全页面生效。
-   - 其他组件仅在Navigation/NavDestination标题栏或横向Tabs中barPosition为BarPosition.End的底部TabBar中生效。在其他区域中设置沉浸光感效果不生效。
+组件上设置ImmersiveMaterial时，各组件的生效范围请参见[约束与限制](../../ui/arkts-immersive-light-sense-overview.md#约束与限制)。
 
 沉浸式材质根据设备是否支持沉浸式材质和设备算力有分档表现：
 

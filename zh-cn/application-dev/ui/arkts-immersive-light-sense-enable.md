@@ -6,17 +6,12 @@
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
 
-沉浸光感提供应用级开启、组件级开启和默认开启（针对特定组件生效）三种方式，可按需选择。沉浸光感开启后（包含默认开启及主动配置开启），需要大量GPU资源，具体的适配指导请参考[沉浸光感功耗优化](arkts-immersive-light-sense-constraints.md)，其余开启后的常见问题请参考[沉浸光感常见问题](arkts-immersive-light-sense-faq.md)。
+沉浸光感提供应用级开启、组件级开启和默认开启（针对特定组件生效）三种方式，可按需选择。除开启方式外，沉浸光感还支持沉浸式系统材质反色、材质赋色、交互形变与光感交互反馈、阴影开关等个性化配置，具体请参见[沉浸式系统材质视效](arkts-immersive-light-sense-common-capability.md)。沉浸光感开启后（包含默认开启及主动配置开启），需要大量GPU资源，具体的适配指导请参考[沉浸光感功耗优化](arkts-immersive-light-sense-constraints.md)，其余开启后的常见问题请参考[沉浸光感常见问题](arkts-immersive-light-sense-faq.md)。
 
 > **说明：**
 >
 > <!--RP1--><!--RP1End-->
-> - 沉浸光感开启后：
->   - 指定弹窗类组件（[AlertDialog](../reference/apis-arkui/arkui-ts/ts-methods-alert-dialog-box.md)、[ActionSheet](../reference/apis-arkui/arkui-ts/ts-methods-action-sheet.md)、[CustomDialog](../reference/apis-arkui/arkui-ts/ts-methods-custom-dialog-box.md)、[CalendarPickerDialog](../reference/apis-arkui/arkui-ts/ts-methods-calendarpicker-dialog.md)、[DatePickerDialog](../reference/apis-arkui/arkui-ts/ts-methods-datepicker-dialog.md)、[TimePickerDialog](../reference/apis-arkui/arkui-ts/ts-methods-timepicker-dialog.md)、[TextPickerDialog](../reference/apis-arkui/arkui-ts/ts-methods-textpicker-dialog.md)、[SelectionMenu](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-SelectionMenu.md)、[AlphabetIndexer](../reference/apis-arkui/arkui-ts/ts-container-alphabet-indexer.md)弹窗、[Text](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md)设置[copyOption](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md#copyoption9)后长按或双击触发的文本菜单）的沉浸光感效果可在全页面生效。
->   - 指定弹窗类接口（[PromptAction](../reference/apis-arkui/arkts-apis-uicontext-promptaction.md)、[ArkUI_NativeDialog](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativedialog.md)、[@ohos.promptAction (弹窗)](../reference/apis-arkui/js-apis-promptAction.md)、[Popup控制](../reference/apis-arkui/arkui-ts/ts-universal-attributes-popup.md)、[Tips控制](../reference/apis-arkui/arkui-ts/ts-universal-attributes-tips.md)、[菜单控制](../reference/apis-arkui/arkui-ts/ts-universal-attributes-menu.md)、[半模态转场](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sheet-transition.md)）的沉浸光感效果可在全页面生效。
->   - [Slider](../reference/apis-arkui/arkui-ts/ts-basic-components-slider.md)、[Toggle](../reference/apis-arkui/arkui-ts/ts-basic-components-toggle.md)、[Select](../reference/apis-arkui/arkui-ts/ts-basic-components-select.md)的沉浸光感效果可在全页面生效。
->   - 其他组件仅在Navigation/NavDestination标题栏或横向Tabs中barPosition为BarPosition.End的底部TabBar中生效。在其他区域中设置沉浸光感效果不生效。
-> - 沉浸式系统材质反色、材质赋色、交互形变与光感交互反馈、阴影开关等个性化配置，具体请参见[沉浸式系统材质视效](arkts-immersive-light-sense-common-capability.md)。
+> 沉浸光感开启后，各组件的生效范围请参见[约束与限制](arkts-immersive-light-sense-overview.md#约束与限制)。
 
 ## 沉浸光感开启方式对比
 
@@ -26,7 +21,7 @@
 | --- | --- | --- |
 | 默认开启 | [弹出框Dialog](arkts-base-dialog-overview.md)、[即时反馈 (Toast)](arkts-create-toast.md)、[AlphabetIndexer](../reference/apis-arkui/arkui-ts/ts-container-alphabet-indexer.md)、[Text](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md)设置[copyOption](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md#copyoption9)后长按或双击触发的文本菜单。 | 应用的API版本[targetAPIVersion](../quick-start/app-configuration-file.md#配置文件标签)从26.0.0之前升级至API版本26.0.0及以上，在未主动设置沉浸光感的情况下，默认开启沉浸光感，无需任何配置。 |
 | 应用级开启 | 组件清单详见[MaterialState](../reference/apis-arkui/arkts-apis-uimaterial.md#materialstate)。 | 支持通过[module.json5](../quick-start/module-configuration-file.md)统一配置，为支持沉浸光感的组件，批量开启或全局禁用沉浸光感，具体开启方法请参考表格下方内容。 |
-| 组件级开启 | 组件清单及各组件设置方式详见[组件适配沉浸光感](arkts-immersive-light-sense-component-adaptation.md)。 | 支持通过如下三种方式开启：<br/> 1. 通过通用属性[systemMaterial](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#systemmaterial)设置。<br/>2. 弹窗类组件通过options参数中的systemMaterial字段设置，例如Toast的[ShowToastOptions](../reference/apis-arkui/js-apis-promptAction.md#showtoastoptions)、自定义弹窗的[CustomDialogControllerOptions](../reference/apis-arkui/arkui-ts/ts-methods-custom-dialog-box.md#customdialogcontrolleroptions对象说明)等。<br/>3. 组件专属接口设置，例如Select下拉菜单的[menuSystemMaterial](../reference/apis-arkui/arkui-ts/ts-basic-components-select.md#menusystemmaterial)、Navigation标题栏的[systemMaterial](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#navigationtitleoptions11)等。 |
+| 组件级开启 | 组件清单及各组件设置方式详见[组件适配沉浸光感](arkts-immersive-light-sense-component-adaptation.md)。 | 支持通过如下三种方式开启：<br/> 1. 通过通用属性[systemMaterial()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#systemmaterial)设置。<br/>2. 弹窗类组件通过options参数中的systemMaterial字段设置，例如Toast的[ShowToastOptions](../reference/apis-arkui/js-apis-promptAction.md#showtoastoptions)、自定义弹窗的[CustomDialogControllerOptions](../reference/apis-arkui/arkui-ts/ts-methods-custom-dialog-box.md#customdialogcontrolleroptions对象说明)等。<br/>3. 组件专属接口设置，例如Select下拉菜单的[menuSystemMaterial()](../reference/apis-arkui/arkui-ts/ts-basic-components-select.md#menusystemmaterial)、Navigation标题栏的[systemMaterial](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#navigationtitleoptions11)等。 |
 
 应用级开启通过配置文件统一设置应用的沉浸光感开关。在[module.json5](../quick-start/module-configuration-file.md)中，将[metadata](../quick-start/module-configuration-file.md#metadata标签)参数的name字段配置为"ohos.arkui.UIMaterial.state"，value字段为default或enable时开启，字段为disable时关闭包括默认开启和组件级开启产生的沉浸光感效果。该配置仅在entry类型的module中生效。
 
@@ -55,12 +50,12 @@
 
 > **说明：**
 >
-> - 组件级开启的优先级高于应用级开启，开发者通过组件的沉浸式系统材质接口可以直接覆盖应用级开关开启的组件效果，反之则不会覆盖。
+> 组件级开启的优先级高于应用级开启，开发者通过组件的沉浸式系统材质接口可以直接覆盖应用级开关开启的组件效果，反之则不会覆盖。
 
 ## 关闭沉浸光感
 
 关闭沉浸光感有以下几种方式：
 
-1. 组件级关闭：在组件上设置[uiMaterial.Material.empty](../reference/apis-arkui/arkts-apis-uimaterial.md#empty)，关闭该组件的沉浸光感效果；uiMaterial.Material.empty与将systemMaterial属性设置为undefined的区别，请参考[沉浸光感常见问题](arkts-immersive-light-sense-faq.md#将systemmaterial属性设置为undefined后沉浸光感效果未关闭)。无论该效果来源于应用级开启、组件级开启还是默认开启，均可通过该操作关闭；该操作仅作用于当前组件，不改变应用级开关配置，如需全局关闭沉浸光感，请使用应用级关闭方式。需要注意的是，部分组件的沉浸式系统材质由多个独立接口分别控制，关闭时需分别通过对应接口操作。以Select为例，其下拉按钮和下拉菜单的沉浸式系统材质分别通过[systemMaterial](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#systemmaterial)和[menuSystemMaterial](../reference/apis-arkui/arkui-ts/ts-basic-components-select.md#menusystemmaterial)接口控制，需分别关闭。
+1. 组件级关闭：将组件的[systemMaterial()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#systemmaterial)属性（或对应options参数、组件专属接口中的systemMaterial等材质字段）设置为[uiMaterial.Material.empty](../reference/apis-arkui/arkts-apis-uimaterial.md#empty)，关闭对应材质字段控制的沉浸光感效果；uiMaterial.Material.empty与将systemMaterial()属性设置为undefined的区别，请参考[沉浸光感常见问题](arkts-immersive-light-sense-faq.md#将systemmaterial属性设置为undefined后沉浸光感效果未关闭)。无论该效果来源于应用级开启、组件级开启还是默认开启，均可通过该操作关闭；该操作仅作用于当前组件，不改变应用级开关配置，如需全局关闭沉浸光感，请使用应用级关闭方式。需要注意的是，部分组件的沉浸式系统材质由多个独立接口分别控制，需分别将各接口设置为uiMaterial.Material.empty，才能完整关闭该组件的沉浸光感效果。以Select为例，其下拉按钮和下拉菜单的沉浸式系统材质分别通过[systemMaterial()](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#systemmaterial)和[menuSystemMaterial()](../reference/apis-arkui/arkui-ts/ts-basic-components-select.md#menusystemmaterial)接口控制，需分别关闭。
 
 2. 应用级关闭：将[module.json5](../quick-start/module-configuration-file.md)中应用级开关的value字段设置为disable，会全局禁用沉浸光感，应用级与组件级开启的沉浸光感效果均不生效。
