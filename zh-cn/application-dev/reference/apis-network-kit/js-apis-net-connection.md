@@ -2617,8 +2617,8 @@ import { connection } from '@kit.NetworkKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 let protocol = connection.ProtocolType.PROTO_TYPE_TCP;
-let local: connection.NetAddress = { address: '192.168.1.10', family: 1, port: 6666 };
-let remote: connection.NetAddress = { address: '10.0.0.5', family: 1, port: 8888 };
+let local: connection.NetAddress = { address: '192.168.x.xxx', family: 1, port: 6666 };
+let remote: connection.NetAddress = { address: '10.0.x.xxx', family: 1, port: 8888 };
 connection.getConnectOwnerUid(protocol, local, remote).then((uid) => {
   console.info(`Succeeded to get uid: ${uid}`);
 }).catch((error: BusinessError) => {
@@ -2677,8 +2677,8 @@ import { connection } from '@kit.NetworkKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 let protocol = connection.ProtocolType.PROTO_TYPE_TCP;
-let local: connection.NetAddress = { address: '192.168.1.10', family: 1, port: 6666 };
-let remote: connection.NetAddress = { address: '10.0.0.5', family: 1, port: 8888 };
+let local: connection.NetAddress = { address: '192.168.x.xxx', family: 1, port: 6666 };
+let remote: connection.NetAddress = { address: '10.0.x.xxx', family: 1, port: 8888 };
 try {
   let uid = connection.getConnectOwnerUidSync(protocol, local, remote);
   console.info(`Succeeded to get uid: ${uid}`);
