@@ -65,8 +65,8 @@
 | [Image_ErrorCode OH_PictureNative_RemoveMetadata(OH_PictureNative *picture, Image_MetadataType type)](#oh_picturenative_removemetadata) | 从Picture对象中移除元数据。 |
 | [Image_ErrorCode OH_PictureNative_DeepCopyWithItems(OH_PictureNative *source, const OH_PictureNative_AuxiliaryPictureCopyItem *auxiliaryPictureCopyItems, uint32_t auxiliaryPictureCopyCount, const OH_PictureNative_MetadataCopyItem *metadataCopyItems, uint32_t metadataCopyCount, Image_AuxiliaryPictureType *sourceAuxPictureAsMainPixelMap, OH_PictureNative **picture)](#oh_picturenative_deepcopywithitems) | 创建PictureNative对象的深拷贝，并将指定的辅助图和元数据拷贝到指定的目标类型。 |
 | [Image_ErrorCode OH_PictureNative_Release(OH_PictureNative *picture)](#oh_picturenative_release) | 释放OH_PictureNative指针。 |
-| <!--DelRow-->[Image_ErrorCode OH_PictureNative_ConvertPictureNativeToNapi(napi_env env, OH_PictureNative *pictureNative, napi_value *outPictureNapi)](#oh_picturenative_convertpicturenativetonapi) | 将OH_PictureNative对象转换为以napi_value表示的ArkTS Picture对象。 |
-| <!--DelRow-->[Image_ErrorCode OH_PictureNative_ConvertPictureNativeFromNapi(napi_env env, napi_value pictureNapi, OH_PictureNative **outOwnedPictureNative)](#oh_picturenative_convertpicturenativefromnapi) | 将以napi_value表示的ArkTS Picture对象转换为OH_PictureNative对象。 |
+| <!--DelRow-->| [Image_ErrorCode OH_PictureNative_ConvertPictureNativeToNapi(napi_env env, OH_PictureNative \*pictureNative, napi_value \*outPictureNapi)](#oh_picturenative_convertpicturenativetonapi) | 将 [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) 对象转换为以 napi_value 表示的 ArkTS <b>Picture</b> 对象。 返回的 ArkTS Picture 对象独立持有底层 Picture 的强引用，与 pictureNative 共享同一个底层 Picture。 本接口不会深拷贝主图、辅助图或元数据。|
+| <!--DelRow-->| [Image_ErrorCode OH_PictureNative_ConvertPictureNativeFromNapi(napi_env env, napi_value pictureNapi, OH_PictureNative \*\*outOwnedPictureNative)](#oh_picturenative_convertpicturenativefromnapi) | 将由 napi_value 表示的 ArkTS <b>Picture</b> 对象转换为 [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) 对象。 返回的 OH_PictureNative 对象与 pictureNapi 共享同一个底层 Picture 对象。 本接口不复制主图、辅助图或元数据。|
 | [Image_ErrorCode OH_AuxiliaryPictureNative_Create(uint8_t *data, size_t dataLength, Image_Size *size, Image_AuxiliaryPictureType type, OH_AuxiliaryPictureNative **auxiliaryPicture)](#oh_auxiliarypicturenative_create) | 创建OH_AuxiliaryPictureNative指针。该接口仅支持传入[PIXEL_FORMAT](./capi-pixelmap-native-h.md#pixel_format)为BGRA_8888的连续像素数据，会创建出RGBA_8888的辅助图。 |
 | <!--DelRow--> [Image_ErrorCode OH_AuxiliaryPictureNative_CreateUsingAllocator(uint8_t *data, uint32_t dataLength, OH_AuxiliaryPictureInfo *info, IMAGE_ALLOCATOR_MODE allocator, OH_AuxiliaryPictureNative **auxiliaryPicture)](#oh_auxiliarypicturenative_createusingallocator) | 创建一个具有指定内存类型的OH_AuxiliaryPictureNative对象。<ul><li>系统默认根据图像类型、图像大小、平台能力等因素选择内存类型。</li><li>处理该接口返回的辅助图时，需要考虑stride的影响。</li><li>如果data为null或dataLength小于等于0，则不会初始化辅助图数据。</li></ul> |
 | [Image_ErrorCode OH_AuxiliaryPictureNative_WritePixels(OH_AuxiliaryPictureNative *auxiliaryPicture, uint8_t *source, size_t bufferSize)](#oh_auxiliarypicturenative_writepixels) | 读取缓冲区的图像像素数据，并将结果写入辅助图中。 |
@@ -675,27 +675,31 @@ Image_ErrorCode OH_PictureNative_Release(OH_PictureNative *picture)
 Image_ErrorCode OH_PictureNative_ConvertPictureNativeToNapi(napi_env env, OH_PictureNative *pictureNative, napi_value *outPictureNapi)
 ```
 
-**描述**
+**描述：**
 
-将OH_PictureNative对象转换为ArkTS Picture对象（以napi_value表示）。转换后的ArkTS Picture对象与pictureNative共享同一个底层Picture，并持有该Picture的强引用。该接口不会拷贝主图、辅助图或元数据。
+将 [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) 对象转换为以 napi_value 表示的 ArkTS <b>Picture</b> 对象。 返回的 ArkTS Picture 对象独立持有底层 Picture 的强引用，与 pictureNative 共享同一个底层 Picture。 本接口不会深拷贝主图、辅助图或元数据。
+
+<!--Device-Image_ErrorCode OH_PictureNative_ConvertPictureNativeToNapi(napi_env env, OH_PictureNative *pictureNative, napi_value *outPictureNapi)--><!--Device-Image_ErrorCode OH_PictureNative_ConvertPictureNativeToNapi(napi_env env, OH_PictureNative *pictureNative, napi_value *outPictureNapi)-End-->
+
+**系统能力：** SystemCapability.Multimedia.Image.Core
 
 **起始版本：** 26.0.1
 
-**系统接口：** 该接口为系统接口。
+**系统接口：** 此接口为系统接口。
 
 **参数：**
 
 | 参数项 | 描述 |
 | -- | -- |
-| napi_env env | N-API环境指针，用于创建ArkTS Picture对象。该参数不能为nullptr。该接口必须在env关联的线程上调用。 |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) *pictureNative | 指向要转换的OH_PictureNative对象的指针。该指针不能为nullptr，且对象必须包含有效的底层Picture。该接口不会释放或获取pictureNative的所有权。转换成功后释放pictureNative不会使创建的ArkTS Picture对象失效。 |
-| napi_value *outPictureNapi | 指向napi_value的指针，用于接收创建的ArkTS Picture对象的句柄。该指针不能为nullptr。仅在返回IMAGE_SUCCESS时输出值有效。转换失败时不要使用输出值。该句柄受N-API句柄作用域规则约束。ArkTS Picture对象的生命周期由其释放API和运行时的垃圾回收管理。 |
+| napi_env env | [in] 用于创建返回的 ArkTS Picture 对象的有效 N-API 环境。 该参数不能为 nullptr。必须在 env 所属的线程上调用本接口。 |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*pictureNative | [in] 指向待转换的 OH_PictureNative 对象的指针。 该指针不能为 nullptr，且对象内部必须持有有效的 Picture 对象。 本接口不释放 pictureNative，也不接管其所有权。 转换成功后，释放 pictureNative 不会使创建的ArkTS Picture 对象失效。 |
+| napi_value \*outPictureNapi | [out] 指向 napi_value 变量的指针，用于接收转换得到的 ArkTS Picture 对象句柄。 该指针不能为 nullptr。仅在返回 IMAGE_SUCCESS 时，输出值才有效。 转换失败时，不得使用该输出值。该句柄受 N-API 句柄作用域规则约束。 ArkTS Picture 对象的生命周期由其释放接口和运行时的垃圾回收机制管理。 |
 
-**返回：**
+**返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | <ul><br>         <li>IMAGE_SUCCESS：转换成功。</li><br>         <li>IMAGE_INVALID_PARAMETER：env、pictureNative或outPictureNapi为nullptr。</li><br>         <li>IMAGE_UNKNOWN_ERROR：创建ArkTS Picture对象失败。</li><br>         <li>OH_IMAGE_ERROR_NOT_SYSTEM_APPLICATION：非系统应用调用此系统接口。</li><br>         </ul> |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | <ul> <li>[IMAGE_SUCCESS](capi-image-common-h.md#image_errorcode)：转换成功。</li> <li>[IMAGE_INVALID_PARAMETER](capi-image-common-h.md#image_errorcode)：env、pictureNative 或 outPictureNapi 为 nullptr。</li> <li>[IMAGE_UNKNOWN_ERROR](capi-image-common-h.md#image_errorcode)：创建 ArkTS Picture 对象失败。</li> <li>[OH_IMAGE_ERROR_NOT_SYSTEM_APPLICATION](capi-image-common-h.md#image_errorcode)：非系统应用调用该系统接口。</li> </ul> |
 
 ### OH_PictureNative_ConvertPictureNativeFromNapi()
 
@@ -703,28 +707,33 @@ Image_ErrorCode OH_PictureNative_ConvertPictureNativeToNapi(napi_env env, OH_Pic
 Image_ErrorCode OH_PictureNative_ConvertPictureNativeFromNapi(napi_env env, napi_value pictureNapi, OH_PictureNative **outOwnedPictureNative)
 ```
 
-**描述**
+**描述：**
 
-将ArkTS Picture对象（以napi_value表示）转换为OH_PictureNative对象。转换后的OH_PictureNative对象与pictureNapi共享同一个底层Picture。该接口不会拷贝主图、辅助图或元数据。创建的OH_PictureNative对象需通过[OH_PictureNative_Release](#oh_picturenative_release)释放。
+将由 napi_value 表示的 ArkTS <b>Picture</b> 对象转换为 [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) 对象。 返回的 OH_PictureNative 对象与 pictureNapi 共享同一个底层 Picture 对象。 本接口不复制主图、辅助图或元数据。
+
+<!--Device-Image_ErrorCode OH_PictureNative_ConvertPictureNativeFromNapi(napi_env env, napi_value pictureNapi, OH_PictureNative **outOwnedPictureNative)--><!--Device-Image_ErrorCode OH_PictureNative_ConvertPictureNativeFromNapi(napi_env env, napi_value pictureNapi, OH_PictureNative **outOwnedPictureNative)-End-->
+
+**系统能力：** SystemCapability.Multimedia.Image.Core
 
 **起始版本：** 26.0.1
 
-**系统接口：** 该接口为系统接口。
+**资源释放：** [OH_PictureNative_Release()](capi-picture-native-h.md#oh_picturenative_release)
+
+**系统接口：** 此接口为系统接口。
 
 **参数：**
 
 | 参数项 | 描述 |
 | -- | -- |
-| napi_env env | N-API环境指针，pictureNapi所属的环境。该参数不能为nullptr。该接口必须在env关联的线程上调用。 |
-| napi_value pictureNapi | 有效的napi_value句柄，指向要转换的ArkTS Picture对象。该对象必须属于env且不能已被显式释放。该接口不会释放或获取输入ArkTS Picture对象的所有权。 |
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) **outOwnedPictureNative | 指向OH_PictureNative指针变量的指针，用于接收新创建的native对象。该指针不能为nullptr。失败时输出变量保持不变。调用方拥有该OH_PictureNative对象，不再需要时必须通过[OH_PictureNative_Release](#oh_picturenative_release)释放。转换成功后显式释放或垃圾回收输入ArkTS Picture对象不会使创建的OH_PictureNative对象失效。 |
+| napi_env env | [in] pictureNapi 所属的 N-API 环境。 该参数不能为 nullptr。必须在 env 所属的线程上调用本接口。 |
+| napi_value pictureNapi | [in] 表示待转换 ArkTS Picture 对象的有效 napi_value 句柄。 该对象必须属于 env，且未被显式释放。 本接口不释放输入的 ArkTS Picture 对象，也不接管其所有权。 |
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) \*\*outOwnedPictureNative | [out] 指向 OH_PictureNative 指针变量的指针，用于接收新创建的 Native 对象。 该指针不能为 nullptr。转换失败时，不修改该输出变量的值。 调用者拥有该 OH_PictureNative 对象，必须在不再使用时调用 [OH_PictureNative_Release()](capi-picture-native-h.md#oh_picturenative_release) 释放。 转换成功后，输入的 ArkTS Picture 对象被显式释放或被垃圾回收，均不会使创建的 OH_PictureNative 对象失效。 |
 
-**返回：**
+**返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | <ul><br>         <li>IMAGE_SUCCESS：操作成功。</li><br>         <li>IMAGE_INVALID_PARAMETER：env、pictureNapi或outOwnedPictureNative为nullptr，pictureNapi不是ArkTS Picture对象，或ArkTS Picture对象已被释放。</li><br>         <li>IMAGE_ALLOC_FAILED：内存分配失败。</li><br>         <li>IMAGE_UNKNOWN_ERROR：在env中检查pictureNapi时N-API操作失败。</li><br>         <li>OH_IMAGE_ERROR_NOT_SYSTEM_APPLICATION：非系统应用调用此系统接口。</li><br>         </ul> |
-<!--DelEnd-->
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | <ul> <li>[IMAGE_SUCCESS](capi-image-common-h.md#image_errorcode)：操作成功。</li> <li>[IMAGE_INVALID_PARAMETER](capi-image-common-h.md#image_errorcode)：env、pictureNapi 或 outOwnedPictureNative 为 nullptr，pictureNapi 不是 ArkTS Picture 对象，或者该 ArkTS Picture 对象已被释放。</li> <li>[IMAGE_ALLOC_FAILED](capi-image-common-h.md#image_errorcode)：内存分配失败。</li> <li>[IMAGE_UNKNOWN_ERROR](capi-image-common-h.md#image_errorcode)：在 env 中检查 pictureNapi 时，N-API 操作失败。</li> <li>[OH_IMAGE_ERROR_NOT_SYSTEM_APPLICATION](capi-image-common-h.md#image_errorcode)：非系统应用调用本系统接口。</li> </ul> |
 
 ### OH_AuxiliaryPictureNative_Create()
 
