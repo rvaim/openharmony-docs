@@ -115,11 +115,11 @@ import {eap} from '@kit.NetworkKit';
 let netType = 1;
 let eapCode = 1;
 let eapType = 25;
-let CustomEapHandler = (eapData: eap.EapData): void => {
+let customEapHandler = (eapData: eap.EapData): void => {
   console.info("rsp result", JSON.stringify(eapData));
 };
 
-eap.unregCustomEapHandler(netType, eapCode, eapType, CustomEapHandler);
+eap.unregCustomEapHandler(netType, eapCode, eapType, customEapHandler);
 console.info('unregCustomEapHandler success');
 ```
 
