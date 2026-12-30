@@ -69,6 +69,8 @@ ArkUI开发框架在NDK接口中主要提供点击手势、滑动手势、快滑
 
 4. 不再需要该手势时，先调用[removeGestureFromNode](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativegestureapi-1.md#removegesturefromnode)解除节点绑定，再调用[dispose](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativegestureapi-1.md#dispose)释放手势资源，避免资源泄漏。
 
+   <!-- @[dispose_gesture](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkAddInteractionEvent/entry/src/main/cpp/Function.h) -->
+   
    ``` C
    // 从节点上移除手势
    gestureApi->removeGestureFromNode(column, longPressGesture);
