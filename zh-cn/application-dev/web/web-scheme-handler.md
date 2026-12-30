@@ -354,7 +354,7 @@ ArkTS示例：
     resourceHandler: webview.WebResourceHandler) => {
     let response = new webview.WebSchemeHandlerResponse();
     try {
-      // 为Response设置自定义错误码，Web内核不解析该错误码，仅通过onErrorReceive事件透传给应用。
+      // 为Response设置业务自定义错误码常量（示例中为1001，表示登录态失效），Web内核不解析该错误码，仅通过onErrorReceive事件透传给应用。
       response.setCustomErrorCode(BUSINESS_ERROR_TOKEN_EXPIRED);
       // 获取当前Response的自定义错误码。
       console.info('[schemeHandler] getCustomErrorCode:' + response.getCustomErrorCode());
@@ -379,7 +379,7 @@ ArkTS示例：
   ```ts
   this.schemeHandler.onRequestStart((request: webview.WebSchemeHandlerRequest,
     resourceHandler: webview.WebResourceHandler) => {
-    // 直接调用didFail结束请求，并携带自定义错误码。
+    // 直接调用didFail结束请求，并携带业务自定义错误码常量（示例中为1002，表示风控拦截）。
     resourceHandler.didFail(WebNetErrorList.ERR_FAILED, true, BUSINESS_ERROR_ACCESS_DENIED);
     return true;
   })
@@ -390,7 +390,7 @@ ArkTS示例：
 <!-- @[on_error_receive_custom_error_code](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebSchemeHandler/entry/src/main/ets/pages/SchemeHandlerErrorArkts.ets) -->
 
   ```ts
-  Web({ src: $r('app.string.example_url'), controller: this.controller })
+  Web({ src: 'https://www.example.com', controller: this.controller })
     .onErrorReceive((event) => {
       if (event) {
         // 获取通过setCustomErrorCode设置、由Web内核透传的自定义错误码。
@@ -412,7 +412,7 @@ ArkTS示例：
 
     // 设置网络错误码，用于结束当前请求并触发onErrorReceive。
     OH_ArkWebErrorInfo_SetErrorCode(errorInfo, ARKWEB_ERR_FAILED);
-    // 设置自定义错误码，Web内核不解析该错误码，仅通过onErrorReceive事件透传给应用。
+    // 设置业务自定义错误码常量（示例中为1002，表示风控拦截），Web内核不解析该错误码，仅通过onErrorReceive事件透传给应用。
     OH_ArkWebErrorInfo_SetCustomErrorCode(errorInfo, BUSINESS_ERROR_ACCESS_DENIED);
     // 设置为true时，无需先调用OH_ArkWebResourceHandler_DidReceiveResponse。
     OH_ArkWebErrorInfo_SetCompleteIfNoResponse(errorInfo, true);
