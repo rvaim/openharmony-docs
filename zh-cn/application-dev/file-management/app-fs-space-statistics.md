@@ -2,7 +2,7 @@
 <!--Kit: Core File Kit-->
 <!--Subsystem: FileManagement-->
 <!--Owner: @Dyylll-->
-<!--Designer: @hwzhangchuang; @yangwei_814916-->
+<!--Designer: @yangwei_814916-->
 <!--Tester: @zsyztt; @yue-ye2; @fuwei-->
 <!--Adviser: @jinqiuheng-->
 
