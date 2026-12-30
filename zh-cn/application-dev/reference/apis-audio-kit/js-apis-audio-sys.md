@@ -6756,11 +6756,13 @@ try {
 }
 ```
 
-### isPersonalizedSpatializationSupported<sup>26+</sup>
+### isPersonalizedSpatializationSupported
 
 isPersonalizedSpatializationSupported(): boolean
 
 获取系统是否支持个性化空间音频，同步返回结果。
+
+**起始版本：** 26.0.0
 
 **系统接口：** 该接口为系统接口。
 
@@ -6797,11 +6799,13 @@ try {
 }
 ```
 
-### isPersonalizedSpatializationEnabled<sup>26+</sup>
+### isPersonalizedSpatializationEnabled
 
 isPersonalizedSpatializationEnabled(selectedAudioDevice: AudioDeviceDescriptor): boolean
 
 获取指定设备的个性化空间音频是否开启，同步返回结果。
+
+**起始版本：** 26.0.0
 
 **系统接口：** 该接口为系统接口。
 
@@ -6860,11 +6864,13 @@ try {
 }
 ```
 
-### setPersonalizedSpatializationEnabled<sup>26+</sup>
+### setPersonalizedSpatializationEnabled
 
 setPersonalizedSpatializationEnabled(selectedAudioDevice: AudioDeviceDescriptor, enable: boolean): Promise&lt;void&gt;
 
 根据输入指令，开启/关闭指定设备的个性化空间音频效果。使用Promise异步回调。
+
+**起始版本：** 26.0.0
 
 **需要权限：** ohos.permission.MANAGE_SYSTEM_AUDIO_EFFECTS
 
@@ -6926,11 +6932,13 @@ audioSpatializationManager.setPersonalizedSpatializationEnabled(selectedAudioDev
 });
 ```
 
-### onPersonalizedSpatializationEnabledChangeForAnyDevice<sup>26+</sup>
+### onPersonalizedSpatializationEnabledChangeForAnyDevice
 
 onPersonalizedSpatializationEnabledChangeForAnyDevice(callback: Callback\<AudioPersonalizedSpatialEnabledChangeForAnyDevice\>): void
 
 监听个性化空间音频开关状态变化事件（当个性化空间音频开关状态发生变化时触发）。使用callback异步回调。
+
+**起始版本：** 26.0.0
 
 **系统接口：** 该接口为系统接口。
 
@@ -6942,7 +6950,7 @@ onPersonalizedSpatializationEnabledChangeForAnyDevice(callback: Callback\<AudioP
 
 | 参数名   | 类型                                                 | 必填 | 说明                                           |
 | :------- | :--------------------------------------------------- | :--- |:---------------------------------------------|
-| callback | Callback\<[AudioPersonalizedSpatialEnabledChangeForAnyDevice](#audiopersonalizedspatialenabledchangeforanydevice26)\> | 是   | 回调函数，返回设备信息和个性化空间音频开关状态。    |
+| callback | Callback\<[AudioPersonalizedSpatialEnabledChangeForAnyDevice](#audiopersonalizedspatialenabledchangeforanydevice)\> | 是   | 回调函数，返回设备信息和个性化空间音频开关状态。    |
 
 **错误码：**
 
@@ -6963,11 +6971,13 @@ audioSpatializationManager.onPersonalizedSpatializationEnabledChangeForAnyDevice
 });
 ```
 
-### offPersonalizedSpatializationEnabledChangeForAnyDevice<sup>26+</sup>
+### offPersonalizedSpatializationEnabledChangeForAnyDevice
 
 offPersonalizedSpatializationEnabledChangeForAnyDevice(callback?: Callback\<AudioPersonalizedSpatialEnabledChangeForAnyDevice\>): void
 
 取消监听个性化空间音频开关状态变化事件。
+
+**起始版本：** 26.0.0
 
 **系统接口：** 该接口为系统接口。
 
@@ -6979,7 +6989,7 @@ offPersonalizedSpatializationEnabledChangeForAnyDevice(callback?: Callback\<Audi
 
 | 参数名   | 类型                                                | 必填 | 说明                                       |
 | -------- | --------------------------------------------------- | ---- | ------------------------------------------ |
-| callback | Callback\<[AudioPersonalizedSpatialEnabledChangeForAnyDevice](#audiopersonalizedspatialenabledchangeforanydevice26)\> | 否   | 回调函数，返回设备信息和个性化空间音频开关状态。 |
+| callback | Callback\<[AudioPersonalizedSpatialEnabledChangeForAnyDevice](#audiopersonalizedspatialenabledchangeforanydevice)\> | 否   | 回调函数，返回设备信息和个性化空间音频开关状态。 |
 
 **错误码：**
 
@@ -7008,11 +7018,13 @@ audioSpatializationManager.onPersonalizedSpatializationEnabledChangeForAnyDevice
 audioSpatializationManager.offPersonalizedSpatializationEnabledChangeForAnyDevice(personalizedSpatializationEnabledChangeCallback);
 ```
 
-### downloadPersonalizedHRTF<sup>26+</sup>
+### downloadPersonalizedHRTF
 
 downloadPersonalizedHRTF(hrtfDescriptor: AudioHRTFAnonymousDescriptor): Promise&lt;void&gt;
 
 下发个性化头部相关传递函数（HRTF）参数文件。使用Promise异步回调。
+
+**起始版本：** 26.0.0
 
 **需要权限：** ohos.permission.MANAGE_SYSTEM_AUDIO_EFFECTS
 
@@ -7026,7 +7038,7 @@ downloadPersonalizedHRTF(hrtfDescriptor: AudioHRTFAnonymousDescriptor): Promise&
 
 | 参数名     | 类型                                                         | 必填 | 说明                 |
 | ---------- | ------------------------------------------------------------ | ---- | -------------------- |
-| hrtfDescriptor | [AudioHRTFAnonymousDescriptor](#audiohrtfanonymousdescriptor26)         | 是   | 个性化HRTF参数文件描述符。     |
+| hrtfDescriptor | [AudioHRTFAnonymousDescriptor](#audiohrtfanonymousdescriptor)         | 是   | 个性化HRTF参数文件描述符。     |
 
 **返回值：**
 
@@ -7070,11 +7082,13 @@ audioSpatializationManager.downloadPersonalizedHRTF(hrtfDescriptor).then(() => {
 });
 ```
 
-### downloadAudioEffectFile<sup>26+</sup>
+### downloadAudioEffectFile
 
 downloadAudioEffectFile(fd: number, length: number, fileType: AudioEffectFileType): Promise&lt;void&gt;
 
 通过文件描述符下发音效文件到系统内。使用Promise异步回调。
+
+**起始版本：** 26.1.0
 
 **需要权限：** ohos.permission.MANAGE_SYSTEM_AUDIO_EFFECTS
 
@@ -7090,7 +7104,7 @@ downloadAudioEffectFile(fd: number, length: number, fileType: AudioEffectFileTyp
 | -------- | ------------------- | ---- | ------------------------------------------- |
 | fd       | number              | 是   | 音效文件描述符。                            |
 | length   | number              | 是   | 整个音效文件大小，单位为字节，最大允许10MB的文件。 |
-| fileType | [AudioEffectFileType](#audioeffectfiletype26) | 是   | 音效文件类型。                              |
+| fileType | [AudioEffectFileType](#audioeffectfiletype) | 是   | 音效文件类型。                              |
 
 **返回值：**
 
@@ -7141,9 +7155,11 @@ audioSpatializationManager.downloadAudioEffectFile(file1.fd, fileIo.statSync(fil
 });
 ```
 
-## AudioPersonalizedSpatialEnabledChangeForAnyDevice<sup>26+</sup>
+## AudioPersonalizedSpatialEnabledChangeForAnyDevice
 
 个性化空间音频开关状态变化事件回调对象。
+
+**起始版本：** 26.0.0
 
 **系统接口：** 此接口为系统接口。
 
@@ -7156,9 +7172,11 @@ audioSpatializationManager.downloadAudioEffectFile(file1.fd, fileIo.statSync(fil
 | deviceDescriptor | [AudioDeviceDescriptor](arkts-apis-audio-i.md#audiodevicedescriptor)         | 否 | 否 | 音频设备描述信息。|
 | enabled | boolean        | 否 | 否 | 个性化空间音频是否开启。true为开启，false为关闭。|
 
-## AudioHRTFAnonymousDescriptor<sup>26+</sup>
+## AudioHRTFAnonymousDescriptor
 
 匿名个性化HRTF参数文件描述符，用于跨进程传递。
+
+**起始版本：** 26.0.0
 
 **系统接口：** 此接口为系统接口。
 
@@ -7172,9 +7190,11 @@ audioSpatializationManager.downloadAudioEffectFile(file1.fd, fileIo.statSync(fil
 | length | number        | 否 | 否 | 个性化HRTF参数文件的数据总长度（单位：字节）。|
 
 
-## AudioEffectFileType<sup>26+</sup>
+## AudioEffectFileType
 
 枚举，音效文件类型。
+
+**起始版本：** 26.1.0
 
 **系统接口：** 该接口为系统接口。
 
