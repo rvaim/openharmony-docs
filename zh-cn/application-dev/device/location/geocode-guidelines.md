@@ -48,7 +48,7 @@
    ```
 
 3. 查询正地理编码与逆地理编码服务是否可用。
-   - 调用isGeocoderAvailable查询正地理编码与逆地理编码服务是否可用，如果服务可用再继续进行步骤3。如果服务不可用，说明该设备不具备地理编码与逆地理编码能力，请勿使用相关接口。
+   - 调用isGeocoderAvailable查询正地理编码与逆地理编码服务是否可用，如果服务可用再继续进行步骤4。如果服务不可用，说明该设备不具备地理编码与逆地理编码能力，请勿使用相关接口。
 
      <!-- @[geocode_is_available](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/LocationKit/entry/src/main/ets/location/pages/GeocodePage.ets) -->
 

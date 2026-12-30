@@ -25,9 +25,9 @@
 
 ## 开发步骤
 
-1. 使用地理围栏功能，需要有权限ohos.permission.APPROXIMATELY_LOCATION，位置权限申请的方法和步骤见[申请位置权限开发指导](location-permission-guidelines.md)。
+1. 调用addGnssGeofence添加地理围栏，需要申请并获得ohos.permission.LOCATION和ohos.permission.APPROXIMATELY_LOCATION权限，位置权限申请的方法和步骤见[申请位置权限开发指导](location-permission-guidelines.md)。
 
-2. 导入geoLocationManager模块、wantAgent模块和BusinessError模块。
+2. 导入geoLocationManager模块、notificationManager模块和BusinessError模块。
 
    <!-- @[geofence_import_module](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/LocationKit/entry/src/main/ets/location/pages/GeofencePage.ets) -->
 
@@ -42,8 +42,8 @@
    <!-- @[is_gnss_geofence_support](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/LocationKit/entry/src/main/ets/location/pages/GeofencePage.ets) -->
 
    ``` TypeScript
-   let isGnssGeoFeceSupported = geoLocationManager.isGnssFenceServiceSupported();
-   if (!isGnssGeoFeceSupported) {
+   let isGnssGeofenceSupported = geoLocationManager.isGnssFenceServiceSupported();
+   if (!isGnssGeofenceSupported) {
      console.error('Current Device Do not Support GnssGeofence');
    }
    ```
