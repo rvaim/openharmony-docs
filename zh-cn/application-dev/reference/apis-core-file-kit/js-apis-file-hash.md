@@ -206,8 +206,8 @@ update(data: ArrayBuffer): void
   ```ts
   // 创建哈希流
   const hs = hash.createHash('sha256');
-  hs.update(new Uint8Array('1234567890'?.split('').map((x: string) => x.charCodeAt(0))).buffer);
-  hs.update(new Uint8Array('abcdefg'?.split('').map((x: string) => x.charCodeAt(0))).buffer);
+  hs.update(new Uint8Array('1234567890'.split('').map((x: string) => x.charCodeAt(0))).buffer);
+  hs.update(new Uint8Array('abcdefg'.split('').map((x: string) => x.charCodeAt(0))).buffer);
   const hashResult = hs.digest();
   // 88A00F46836CD629D0B79DE98532AFDE3AEAD79A5C53E4848102F433046D0106
   console.info(`Succeeded in calculating file hash. hashResult: ${hashResult}`);
@@ -241,8 +241,8 @@ digest(): string
   ```ts
   // 创建哈希流
   const hs = hash.createHash('sha256');
-  hs.update(new Uint8Array('1234567890'?.split('').map((x: string) => x.charCodeAt(0))).buffer);
-  hs.update(new Uint8Array('abcdefg'?.split('').map((x: string) => x.charCodeAt(0))).buffer);
+  hs.update(new Uint8Array('1234567890'.split('').map((x: string) => x.charCodeAt(0))).buffer);
+  hs.update(new Uint8Array('abcdefg'.split('').map((x: string) => x.charCodeAt(0))).buffer);
   const hashResult = hs.digest();
   // 88A00F46836CD629D0B79DE98532AFDE3AEAD79A5C53E4848102F433046D0106
   console.info(`Succeeded in calculating file hash. hashResult: ${hashResult}`);
