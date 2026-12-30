@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍动态照片能力，实现一键拍摄带声音的动态照片并存入媒体库，适用于拍摄动态照片功能的开发场景。"
+keywords: [动态照片, MovingPhoto]
+doctype: guide
+status: active
+---
 # 动态照片拍摄(ArkTS)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

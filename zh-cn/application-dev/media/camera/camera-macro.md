@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过ArkTS接口设置微距能力，适用于近距离对焦、清晰捕捉微小物体细节的开发场景。"
+keywords: [微距能力, isMacroSupported, enableMacro, 近距离对焦, macroStatusChanged]
+doctype: guide
+status: active
+---
 # 微距能力设置(ArkTS)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->

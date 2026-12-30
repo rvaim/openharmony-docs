@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过NDK接口实现设置微距能力，适用于近距离对焦、清晰捕捉微小物体细节的开发场景。"
+keywords: [微距能力, NDK, 近距离对焦, OH_CaptureSession_IsMacroSupported, OH_CaptureSession_EnableMacro]
+doctype: guide
+status: active
+---
 # 微距能力设置(C/C++)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
