@@ -10,7 +10,8 @@
 
 > **说明：**
 >
-> 沉浸光感开启后，各组件的生效范围请参见[沉浸光感简介](arkts-immersive-light-sense-overview.md#约束与限制)。<!--RP1--><!--RP1End-->
+> <!--RP1--><!--RP1End-->
+> 沉浸光感开启后，各组件的生效范围请参见[约束与限制](arkts-immersive-light-sense-overview.md#约束与限制)。
 
 ## 沉浸光感开启方式对比
 

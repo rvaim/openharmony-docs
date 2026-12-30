@@ -21,7 +21,7 @@
 
 **可能原因**
 
-沉浸光感开启后，各组件的生效范围存在差异，具体请参见[沉浸光感简介](arkts-immersive-light-sense-overview.md#约束与限制)。
+沉浸光感开启后，各组件的生效范围存在差异，具体请参见[约束与限制](arkts-immersive-light-sense-overview.md#约束与限制)。
 
 **解决措施**
 
@@ -171,15 +171,15 @@ Button('Click Me')
   })
 ```
 
-### Dialog或Toast组件默认没有材质效果
+### Dialog、Toast和AlphabetIndexer组件默认没有材质效果
 
 **问题现象**
 
-在[DEFAULT](../reference/apis-arkui/arkts-apis-uimaterial.md#materialstate)模式下，[Dialog](arkts-base-dialog-overview.md)、[Toast](arkts-create-toast.md)等组件未呈现沉浸式系统材质的视觉效果。
+在[DEFAULT](../reference/apis-arkui/arkts-apis-uimaterial.md#materialstate)模式下，[Dialog](arkts-base-dialog-overview.md)、[Toast](arkts-create-toast.md)和[AlphabetIndexer](../reference/apis-arkui/arkui-ts/ts-container-alphabet-indexer.md)未呈现沉浸式系统材质的视觉效果。
 
 **可能原因**
 
-[DEFAULT](../reference/apis-arkui/arkts-apis-uimaterial.md#materialstate)是沉浸式系统材质的默认开启模式，在该模式下，[Dialog](arkts-base-dialog-overview.md)、[Toast](arkts-create-toast.md)、[AlphabetIndexer](../reference/apis-arkui/arkui-ts/ts-container-alphabet-indexer.md)等组件仅在未设置背景色、模糊参数和阴影参数时才会默认开启沉浸式系统材质。如果开发者主动为这些组件设置了[backgroundColor](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#backgroundcolor)、[backgroundBlurStyle](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#backgroundblurstyle9)或[shadow](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#shadow)等属性，沉浸式系统材质不会默认开启。
+[DEFAULT](../reference/apis-arkui/arkts-apis-uimaterial.md#materialstate)是沉浸式系统材质的默认开启模式，在该模式下，[Dialog](arkts-base-dialog-overview.md)、[Toast](arkts-create-toast.md)、[AlphabetIndexer](../reference/apis-arkui/arkui-ts/ts-container-alphabet-indexer.md)仅在未设置背景色、模糊参数和阴影参数时才会默认开启沉浸式系统材质。如果开发者主动为这些组件设置了[backgroundColor](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#backgroundcolor)、[backgroundBlurStyle](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#backgroundblurstyle9)或[shadow](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#shadow)，沉浸式系统材质不会默认开启。
 
 **解决措施**
 
@@ -378,7 +378,7 @@ new uiMaterial.ImmersiveMaterial({
 })
 ```
 
-## 通过通用属性systemMaterial设置沉浸式系统材质后组件样式显示异常
+## 通过systemMaterial设置沉浸式系统材质后组件样式显示异常
 
 **问题现象**
 
