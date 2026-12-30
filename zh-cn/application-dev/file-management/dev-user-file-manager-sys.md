@@ -124,7 +124,7 @@ OpenHarmony预置了FileManager文件管理器。系统应用开发者也可以�
    let filter02: Filter = {suffix : [".txt", ".jpg", ".xlsx"]}; // 设定过滤条件
    try {
      let fileIterator = fileInfoDir.listFile(); // 遍历特定的目录fileinfo，返回迭代器对象
-     // let fileIterator = rootInfo.scanFile(filter02); // 过滤特定的目录fileinfo，返回迭代器对象
+     // let fileIterator = fileInfoDir.scanFile(filter02); // 过滤特定的目录fileinfo，返回迭代器对象
      if (!fileIterator) {
        console.error("listFile interface returns an undefined object");
      }
@@ -174,7 +174,7 @@ OpenHarmony预置了FileManager文件管理器。系统应用开发者也可以�
 
 开发设备上下线的相关API详细介绍请参见[@ohos.file.fileAccess (公共文件访问与管理)](../reference/apis-core-file-kit/js-apis-fileAccess-sys.md)。
 
-notify接口不仅可以用来监听目录的变化，还能监听设备上线，下线功能。
+监听接口不仅可以用来监听目录的变化，还能监听设备上线，下线功能。
 
 1. 权限配置和导入模块。
 
@@ -209,7 +209,7 @@ notify接口不仅可以用来监听目录的变化，还能监听设备上线�
 
 4. 注册监听设备和取消设备监听。
 
-   开发者可以根据提供的[DEVICES_URI](../reference/apis-core-file-kit/js-apis-fileAccess-sys.md#常量)，传入方法registerObserver()中，就能监听设备上下线状态。传入方法unregisterObserver()中，就能取消设备上线，下线状态。
+   开发者可以根据提供的[DEVICES_URI](../reference/apis-core-file-kit/js-apis-fileAccess-sys.md#常量)，传入方法registerObserver()中，就能监听设备上下线状态。传入方法unregisterObserver()中，就能取消设备上线，下线状态监听。
 
    ```ts
    import { BusinessError } from '@kit.BasicServicesKit';
@@ -246,10 +246,10 @@ notify接口不仅可以用来监听目录的变化，还能监听设备上线�
        fileAccessHelperAllServer.registerObserver(fileAccess.DEVICES_URI, true, callbackDir1);
      } catch (err) {
        let error: BusinessError = err as BusinessError;
-       console.error("unregisterObserver failed, errCode:" + error.code + ", errMessage:" + error.message);
+       console.error("registerObserver failed, errCode:" + error.code + ", errMessage:" + error.message);
      }
    }
-   // 取消设备监听,开发者可以根据提供的DEVICES_URI传入unregisterObserver()方法中，就能取消设备上线，下线状态。
+   // 取消设备监听,开发者可以根据提供的DEVICES_URI传入unregisterObserver()方法中，就能取消设备上线，下线状态监听。
    async function UnregisterObserver04() {
      try {
        // 取消监听设备的上下线
