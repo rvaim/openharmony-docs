@@ -258,7 +258,7 @@ export default function abilityTest() {
 
 ### 模拟文本输入
 
-UITest支持向指定坐标点或指定控件输入文本内容，同时支持<!--RP5-->指定[输入文本的方式](../reference/apis-test-kit/js-apis-uitest.md#inputtextmode20)<!--RP5End-->：输入文本时是否以复制粘贴方式输入、是否以追加的方式进行输入。
+UITest支持向指定坐标点或指定控件输入文本内容，从API版本20开始，支持<!--RP5-->指定[输入文本的方式](../reference/apis-test-kit/js-apis-uitest.md#inputtextmode20)<!--RP5End-->：输入文本时是否以复制粘贴方式输入、是否以追加的方式进行输入。
 
 如下给出文本输入的示例，包括基于控件的文本输入和基于坐标的文本输入两种方式。下面代码执行前请参考UI测试示例，实现对应的Index.ets页面代码。
 
