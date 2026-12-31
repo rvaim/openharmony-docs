@@ -2617,8 +2617,8 @@ import { connection } from '@kit.NetworkKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 let protocol = connection.ProtocolType.PROTO_TYPE_TCP;
-let local: connection.NetAddress = { address: 'xxx.xxx.x.xxx', family: 1, port: 6666 };
-let remote: connection.NetAddress = { address: 'xxx.xxx.x.xxx', family: 1, port: 8888 };
+let local: connection.NetAddress = { address: '192.168.x.xxx', family: 1, port: 6666 };
+let remote: connection.NetAddress = { address: '10.0.x.xxx', family: 1, port: 8888 };
 connection.getConnectOwnerUid(protocol, local, remote).then((uid) => {
   console.info(`Succeeded to get uid: ${uid}`);
 }).catch((error: BusinessError) => {
@@ -2677,8 +2677,8 @@ import { connection } from '@kit.NetworkKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 let protocol = connection.ProtocolType.PROTO_TYPE_TCP;
-let local: connection.NetAddress = { address: 'xxx.xxx.x.xxx', family: 1, port: 6666 };
-let remote: connection.NetAddress = { address: 'xxx.xxx.x.xxx', family: 1, port: 8888 };
+let local: connection.NetAddress = { address: '192.168.x.xxx', family: 1, port: 6666 };
+let remote: connection.NetAddress = { address: '10.0.x.xxx', family: 1, port: 8888 };
 try {
   let uid = connection.getConnectOwnerUidSync(protocol, local, remote);
   console.info(`Succeeded to get uid: ${uid}`);
@@ -3128,7 +3128,11 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 let netCon: connection.NetConnection = connection.createNetConnection();
 netCon.register((error: BusinessError) => {
-  console.error(`Failed to register.Code:${error.code}, message:${error.message}`);
+  if (error) {
+    console.error(`Failed to register. Code:${error.code}, message:${error.message}`);
+    return;
+  }
+  console.info("Succeeded to register");
 });
 ```
 
@@ -3168,7 +3172,11 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 let netCon: connection.NetConnection = connection.createNetConnection();
 netCon.unregister((error: BusinessError) => {
-  console.error(`Failed to unregister.Code:${error.code}, message:${error.message}`);
+  if (error) {
+    console.error(`Failed to unregister. Code:${error.code}, message:${error.message}`);
+    return;
+  }
+  console.info("Succeeded to unregister");
 });
 ```
 
@@ -4030,16 +4038,20 @@ let config: wifiManager.WifiDeviceConfig = {
   securityType: wifiManager.WifiSecurityType.WIFI_SEC_TYPE_PSK
 };
 // 通过wifiManager.addCandidateConfig获取注册WLAN的networkId。
-wifiManager.addCandidateConfig(config,(error,networkId) => {
- let netConnectionWlan = connection.createNetConnection({
-   netCapabilities: {
-     bearerTypes: [connection.NetBearType.BEARER_WIFI]
-   },
-   bearerPrivateIdentifier: `${networkId}`
- });
- netConnectionWlan.register((error: BusinessError) => {
-   console.error(`Failed to register. Code:${error.code}, message:${error.message}`);
- });
+wifiManager.addCandidateConfig(config, (error, networkId) => {
+  let wlanNetConnection = connection.createNetConnection({
+    netCapabilities: {
+      bearerTypes: [connection.NetBearType.BEARER_WIFI]
+    },
+    bearerPrivateIdentifier: `${networkId}`
+  });
+  wlanNetConnection.register((error: BusinessError) => {
+    if (error) {
+      console.error(`Failed to register. Code:${error.code}, message:${error.message}`);
+      return;
+    }
+    console.info('register success');
+  });
 });
 ```
 

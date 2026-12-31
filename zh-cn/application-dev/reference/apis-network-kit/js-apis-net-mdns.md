@@ -492,7 +492,6 @@ Stage模型示例：
 <!--code_no_check-->
 ```ts
 import { mdns } from '@kit.NetworkKit';
-import { BusinessError } from '@kit.BasicServicesKit';
 import { common } from '@kit.AbilityKit';
 
 // 获取context。
@@ -523,7 +522,6 @@ Stage模型示例：
 <!--code_no_check-->
 ```ts
 import { mdns } from '@kit.NetworkKit';
-import { BusinessError } from '@kit.BasicServicesKit';
 import { common } from '@kit.AbilityKit';
 
 // 获取context。
