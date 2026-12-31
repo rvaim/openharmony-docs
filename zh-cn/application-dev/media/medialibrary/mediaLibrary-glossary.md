@@ -40,11 +40,11 @@ status: active
 
   用于创建和修改相册属性的请求对象。支持创建用户相册、重命名相册、添加或移除相册中的媒体资源等变更操作，需通过PhotoAccessHelper.applyChanges接口提交变更请求才能生效。
 
-### MediaAssetChangeRequest；媒体资产变更请求
+### MediaAssetChangeRequest；媒体资源变更请求
 
   用于创建和修改媒体资源属性的请求对象。支持创建图片或视频资源、重命名媒体资源、设置收藏状态、删除资产等变更操作，可通过addResource接口添加资源内容，需通过PhotoAccessHelper.applyChanges接口提交变更请求。
 
-### MediaAssetManager；媒体资产管理器
+### MediaAssetManager；媒体资源管理器
 
   用于请求和管理媒体资源数据的核心组件。支持请求图片数据、请求动态照片对象、加载应用沙箱的动态照片等功能，提供快速模式、高质量模式和均衡模式三种资源交付策略，用于高效获取媒体资源内容。
 

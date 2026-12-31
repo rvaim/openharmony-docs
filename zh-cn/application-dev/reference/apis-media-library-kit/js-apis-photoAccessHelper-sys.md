@@ -1642,7 +1642,7 @@ cancelPhotoUriPermission(tokenId: number, uri: string, photoPermissionType: Phot
 | -------- | ---------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 13900020 | Invalid argument. Possible causes: 1. Incorrect uri format; 2. The value of photoPermissionType or hideSensitiveType is out of range. |
+| 13900020 | Invalid argument. Possible causes: <br>1. Incorrect uri format.<br>2. The value of photoPermissionType or hideSensitiveType is out of range.<br>3. This operation is not supported for assets in shared albums. |
 | 14000011       | Internal system error.         |
 
 **示例：**
@@ -3996,7 +3996,7 @@ addResourceForPicker(type: ResourceType, fileUri: string): void
 | -------- | ---------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 23800151 | The scenario parameter verification fails. Possible causes: 1. The file corresponding to the URI is not in the app sandbox. 2. ResourceType must be image or video. |
+| 23800151 | The scenario parameter verification fails. Possible causes:<br>1. The file corresponding to the URI is not in the app sandbox.<br>2. ResourceType must be image or video.<br>3. This operation is not supported for assets in shared albums. |
 | 23800301 | Internal system error. You are advised to retry and check the logs. Possible causes: 1. The database is corrupted. 2. The file system is abnormal. 3. The IPC request timed out. |
 
 **示例：**
@@ -4243,7 +4243,8 @@ cloneWithShareAlbum(owner: string, assets: PhotoAsset[], targetAlbum: Album, sha
 | -------- | ---------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 23800151 | The scenario parameter verification fails. Possible causes:<br>1. Asset to be cloned has been deleted or hidden;<br>2. Asset to be cloned is cloud pictures, which can not be cloned;<br>3. The Target Album does not exist.<br>4. Insufficient system space.<br>5. Automatic renaming is not supported.<br>6. The clone task is interrupted. |
+| 23800151 | The scenario parameter verification fails. Possible causes:<br>1. Asset to be cloned has been deleted or hidden.<br>2. Asset to be cloned is cloud pictures, which can not be cloned.<br>3. The Target Album does not exist.<br>4. Insufficient system space.<br>5. Automatic renaming is not supported.<br>6. The clone task is interrupted. |
+| 23800205 | Insufficient system space. [since 26.1.0] |
 | 23800301 | Internal system error. It is recommended to retry and check the logs.<br>Possible causes: 1. Database corrupted; 2. The file system is abnormal; 3. The IPC request timed out. |
 
 **示例：**
@@ -4496,7 +4497,8 @@ cloneToAlbum(assets: PhotoAsset[], target: Album,option?: BatchOperationOptions)
 | -------- | ---------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 23800151 | The scenario parameter verification fails. Possible causes:<br>1. Asset to be cloned has been deleted or hidden.<br>2. Asset to be cloned is cloud pictures, which can not be cloned.<br>3. The target directory does not exist.<br>4. Insufficient system space.<br>5. Automatic renaming is not supported. |
+| 23800151 | The scenario parameter verification fails. Possible causes:<br>1. Asset to be cloned has been deleted or hidden.<br>2. The Target Album does not exist.<br>3. Automatic renaming is not supported.<br>4. The clone task is interrupted.<br>5. This operation is not supported for assets in shared albums. |
+| 23800205 | Insufficient system space. [since 26.1.0] |
 | 23800301 | Internal system error. It is recommended to retry and check the logs.<br>Possible causes: 1. Database corrupted; 2. The file system is abnormal; 3. The IPC request timed out. |
 
 **示例：**
@@ -4566,7 +4568,7 @@ cloneToDir(assets: string[], target: string, option?: BatchOperationOptions): Pr
 | -------- | ---------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 23800151 | The scenario parameter verification fails. Possible causes:<br>1. Asset to be cloned has been deleted or hidden.<br>2. Asset to be cloned is cloud pictures, which can not be cloned.<br>3. The target album does not exist.<br>4. Insufficient system space.<br>5. Automatic renaming is not supported. |
+| 23800151 | The scenario parameter verification fails. Possible causes:<br>1. Asset to be cloned has been deleted or hidden.<br>2. Asset to be cloned is cloud pictures, which can not be cloned.<br>3. The Target Album does not exist.<br>4. Insufficient system space.<br>5. Automatic renaming is not supported.<br>6. The clone task is interrupted. |
 | 23800301 | Internal system error. It is recommended to retry and check the logs.<br>Possible causes: 1. Database corrupted; 2. The file system is abnormal; 3. The IPC request timed out. |
 
 **示例：**
@@ -4633,7 +4635,7 @@ cloneAssetsByPath(assets: string[], target: Album, option?: BatchOperationOption
 | -------- | ---------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 23800151 | The scenario parameter verification fails. Possible causes:<br>1. Asset to be cloned has been deleted or hidden.<br>2. Asset to be cloned is cloud pictures, which can not be cloned.<br>3. The target album does not exist.<br>4. Insufficient system space.<br>5. Automatic renaming is not supported. |
+| 23800151 | The scenario parameter verification fails. Possible causes:<br>1. Asset to be cloned has been delete or hidden.<br>2. Asset to be cloned is cloud pictures, which can not be cloned.<br>3. The Target Album does not exist.<br>4. Insufficient system space.<br>5. Automatic renaming is not supported.<br>6. The clone task is interrupted. |
 | 23800301 | Internal system error. It is recommended to retry and check the logs.<br>Possible causes: 1. Database corrupted; 2. The file system is abnormal; 3. The IPC request timed out. |
 
 **示例：**
@@ -5052,8 +5054,8 @@ moveAssetsToDir(assets: string[], target: string, option?: BatchOperationOptions
 | -------- | ---------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 23800151 | The scenario parameter verification fails. Possible causes:<br>1. Moving to the target directory is not supported.<br>2. Asset to be moved does not exist.<br>3. Automatic renaming is not supported. |
-| 23800301 | Internal system error. It is recommended to retry and check the logs.<br>Possible causes: 1. Database corrupted; 2. The file system is abnormal; 3. The IPC request timed out. |
+| 23800151 | The scenario parameter verification fails. Possible causes:<br>1. Moving to the target directory is not supported.<br>2. Assets to be Moved does not exist.<br>3. Automatic renaming is not supported.<br>4. The task is interrupted. |
+| 23800301 | Internal system error. It is recommended to retry and check the logs.<br>Possible causes:<br>1. Database corrupted.<br>2. The file system is abnormal.<br>3. The IPC request timed out. |
 
 **示例：**
 
@@ -5119,7 +5121,7 @@ moveAssetsByPath(assets: string[], target: Album, option?: BatchOperationOptions
 | -------- | ---------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 23800151 | The scenario parameter verification fails. Possible causes:<br>1. Moving to the target Album is not supported.<br>2. Asset to be moved does not exist.<br>3. Automatic renaming is not supported. |
+| 23800151 |The scenario parameter verification fails. Possible causes:<br>1. Moving to the target Album is not supported.<br>2. Assets to be Moved does not exist.<br>3. Automatic renaming is not supported.<br>4. The task is interrupted. |
 | 23800301 | Internal system error. It is recommended to retry and check the logs.<br>Possible causes: 1. Database corrupted; 2. The file system is abnormal; 3. The IPC request timed out. |
 
 **示例：**
@@ -5351,7 +5353,7 @@ startDeepOptimizeSpace(callback?: Callback&lt;DeepOptimizeSpaceProgress&gt;): Pr
 | -------- | ---------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 23800201 | Unsupported operation type. Possible causes:<br>1. Repeatedly started.<br>2. System is busy, please try again later. |
+| 23800201 | Unsupported operation type, Possible causes:<br>1. Restarted repeatedly.<br>2. system is busy. Please try again later. |
 | 23800301 | Internal system error. It is recommended to retry and check the logs. Possible causes: 1. Database corrupted; 2. The file system is abnormal; 3. The IPC request timed out. |
 
 **示例：**
@@ -6975,7 +6977,7 @@ createTemporaryCompatibleDuplicate(): Promise&lt;void&gt;
 | -------- | ---------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 23800151    | Scene parameters validate failed, possible causes:<br>1. The original file does not exist locally in PhotoAsset.<br>2. The original file format is not within the supported range<br>3. The original file is a temporary file or is being edited.|
+| 23800151    | Scene parameters validate failed, possible causes:<br>1. The original file does not exist locally in PhotoAsset.<br>2. The original file format is not within the supported range.<br>3. The original file is a temporary file or is being edited.<br>4. This operation is not supported for assets in shared albums.|
 | 23800301   |Internal system error.It is recommended to retry and check the logs.Possible causes:<br> 1. Database corrupted.2. The file system is abnormal.3. The IPC request timed out.   |
 
 **示例：**
@@ -7868,7 +7870,7 @@ convertImageFormat(title: string, imageFormat: SupportedImageFormat): Promise&lt
 | -------- | ---------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 23800151 | Scene parameters validate failed. Possible causes: 1. The original file does not exist locally in PhotoAsset. 2. The original file format is not within the supported range. 3. The original file is a temporary file or is being edited. 4. The title is the same with an image in the same album. 5. PhotoAsset is a photo in the trash or a hidden photo. 6. The title does not meet the parameter specifications. |
+| 23800151 | Scene parameters validate failed, possible causes:<br>1. The original file does not exist locally in PhotoAsset.<br>2. The original file format is not within the supported range.<br>3. The original file is a temporary file or is being edited.<br>4. The title is the same with an image in the same album.<br>5. PhotoAsset is a photo in the trash or a hidden photo.<br>6. The title does not meet the parameter specifications.<br>7. This operation is not supported for assets in shared albums. |
 | 23800301    | Internal system error. It is recommended to retry and check the logs. Possible causes: 1. Database corrupted. 2. The file system is abnormal. 3. The IPC request timed out. |
 
 **示例：**
@@ -8013,7 +8015,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 
 ## Album
 
-实体相册
+实体相册，Album继承自[AbsAlbum](arkts-apis-photoAccessHelper-AbsAlbum.md)。
 
 ### 属性
 
@@ -8023,9 +8025,6 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 | ------------ | ------ | ---- | ---- | ------- |
 | dateAdded<sup>18+</sup>    | number | 是    | 是   | 相册添加时间，单位：秒。<br>**系统接口**：此接口为系统接口。|
 | dateModified<sup>18+</sup>    | number | 是    | 是   | 相册修改时间，单位：秒。<br>**系统接口**：此接口为系统接口。|
-| coverUriSource<sup>20+</sup>    | number | 是    | 是   | 相册封面来源。<br>**系统接口**：此接口为系统接口。|
-| uploadStatus<sup>22+</sup>    | boolean | 是    | 否   | 表示是否允许相册同步到云空间或家庭存储。true表示允许，false表示不允许。<br>**系统接口**：此接口为系统接口。|
-| hidden<sup>23+</sup>    | boolean | 是    | 是   | 相册是否为隐藏状态。true表示相册为隐藏状态，false表示相册不为隐藏状态。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。|
 | shareRiskType    | string | 是    | 是   | 共享相册的风控类型。<br>**起始版本：** 26.0.1<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。|
 | shareRiskStatus    | [ShareAlbumRiskStatus](#sharealbumriskstatus) | 是    | 是   | 共享相册的风控状态。<br>**起始版本：** 26.0.1<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。|
 | cloudId    | string | 是    | 是   | 相册CloudId。<br>**起始版本：** 26.0.1<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。|
@@ -8565,7 +8564,7 @@ getSelectedAssets(optionCheck: FetchOptions, filter?: string): Promise\<FetchRes
 | :------- | :----------------------------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 23800151 | The scenario parameter verification fails.<br>Possible causes: 1. The input parameter is not within the valid range. |
+| 23800151 | The scenario parameter verification fails.<br>Possible causes: The input parameter is not within the valid range. |
 | 23800301 | Internal system error. It is recommended to retry and check the logs.<br>Possible causes: 1. Database corrupted; 2. The file system is abnormal; 3. The IPC request timed out. |
 
 **示例：**
@@ -8661,7 +8660,7 @@ getAttribute(attrs: AlbumAttribute[]): Promise&lt;Record&lt;AlbumAttribute, Albu
 | --- | --- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 23800151 | The scenario parameter verification fails. Possible causes:<br>1. Unsupported attribute.<br>2. The attrs size exceeds 20.<br>3. Empty or duplicate attribute. |
+| 23800151 | The scenario parameter verification fails. Possible causes:<br>1. Unsupported attribute.<br>2. The attrs size exceed 20.<br>3. Empty or duplicate attribute. |
 | 23800301 | Internal system error. It is recommended to retry and check the logs.<br>Possible causes:<br>1. Database corrupted.<br>2. The file system is abnormal.<br>3. The IPC request timed out. |
 
 **示例：**
@@ -9007,7 +9006,7 @@ setCameraEditData(editData: MediaAssetEditData): void
 
 **错误码：**
 
-接口抛出错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[文件管理错误码](../apis-core-file-kit/errorcode-filemanagement.md)。
+接口抛出错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)、[媒体库错误码](errorcode-medialibrary.md)和[文件管理错误码](../apis-core-file-kit/errorcode-filemanagement.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------------------- |
@@ -9547,7 +9546,7 @@ setCompositeDisplayMode(compositeDisplayMode: CompositeDisplayMode): Promise\<vo
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------------------- |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 23800151 | Scene parameters validate failed. Possible causes: 1. The CompositeDisplayMode is not within the supported range; 2.The original file does not exist locally in PhotoAsset; 3. The PhotoAsset is not composite Asset; 4. The original file format is not within the supported range; 5. The original file has been edited. |
+| 23800151 | Scene parameter verification failed. Possible causes:<br>1. The compositeDisplayMode is not within the supported range.<br>2. The original file does not exist locally in PhotoAsset.<br>3. The PhotoAsset is not a composite asset.<br>4. The original file format is not within the supported range.<br>5. The original file has been edited. |
 | 23800301 | Internal system error. It is recommended to retry and check the logs. Possible causes: 1. Database corrupted; 2. The file system is abnormal; 3. The IPC request timed out. |
 
 **示例：**
@@ -9710,7 +9709,7 @@ static deleteLocalAssetsPermanentlyWithUri(context: Context, assetUris: Array&lt
 | 参数名  | 类型             | 必填   | 说明    |
 | ---- | -------------- | ---- | ----- |
 | context | [Context](../apis-ability-kit/js-apis-inner-application-context.md) | 是    | 传入Ability实例的Context。 |
-| assetUris | Array&lt;String&gt; | 是    | 待彻底删除的图片或者视频Uri数组，数组中元素个数不超过500个。 |
+| assetUris | Array&lt;string&gt; | 是    | 待彻底删除的图片或者视频URI数组，数组中元素个数不超过500个。 |
 
 **返回值：**
 
@@ -10077,7 +10076,7 @@ setMovingPhotoVersion(version: number): void
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------------------- |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 23800151 | Parameter error, Only supports 9. |
+| 23800151 | Parameter error, only supports 9. |
 | 23800301 | Internal system error. It is recommended to retry and check the logs.<br>Possible causes: 1. Database corrupted; 2. The file system is abnormal; 3. The IPC request timed out. |
 
 **示例：**
@@ -10431,7 +10430,7 @@ static deleteAlbumsWithUri(context: Context, albumUris: Array&lt;string&gt;): Pr
 | -------- | ---------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 13900020 |  Invalid argument. | 
+| 13900020 |  Invalid argument. Possible causes:<br>This operation is not supported for this album type. | 
 | 14000011 |  Internal system error. It is recommended to retry and check the logs. Possible causes: 1. Database corrupted; 2.The file System is abnormal; 3. The IPC request timed out;  |
 
 **示例：**
@@ -10482,7 +10481,7 @@ static setUploadStatus(context: Context, albums: Album[], allowUpload: boolean):
 | -------- | ---------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 23800151 | The scenario parameter verification fails.<br>Possible causes: 1. The context is empty; 2. Album array size is bigger than 500. |
+| 23800151 | The scenario parameter verification fails. Possible causes:<br>1. The context is empty.<br>2. Album array size is bigger than 500.<br>3. This operation is not supported for this album type. |
 | 23800301 | Internal system error. It is recommended to retry and check the logs.<br>Possible causes: 1.Database corrupted; 2.The file system is abnormal; 3.The IPC request timed out. |
 
 **示例：**
@@ -10756,7 +10755,7 @@ operateAttribute(operation: AlbumOperation): void
 | -------- | ---------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 23800151 | The scenario parameter verification fails. Possible causes:<br>1. The attr of operation is invalid.<br>2. The type of operation is invalid.<br>3. The values of operation is incorrect. |
+| 23800151 | The scenario parameter verification fails. Possible causes:<br>1. The attr of operation is invalid.<br>2. The type of operation is invalid.<br>3. The values of operation is incorrect.<br>4. This operation is not supported for this album type. |
 | 23800201 | Unsupported operation type. It is recommended to check the logs.<br>Possible causes:<br>1. Unsupported AlbumAttribute for the album.<br>2. Unsupported AlbumOperationType for the AlbumAttribute.<br>3. Other operation limit. |
 | 23800301 | Internal system error. It is recommended to retry and check the logs.<br>Possible causes: 1. Database corrupted. 2. The file system is abnormal. 3. The IPC request timed out. |
 
@@ -10830,7 +10829,7 @@ absorbAlbum(album: Album): void
 | -------- | ---------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 23800151 | The scenario parameter verification fails. Possible causes: <br>1. The input album is not a source album or a user album;<br>2. The type of the input album does not match that of the current album;<br>3. The current album is not hidden;<br>4. This operation is not supported for this album type. |
+| 23800151 | The scenario parameter verification fails. Possible causes:<br>1. The input album is not a source album or a user album.<br>2. The type of the input album does not match that of the current album.<br>3. The current album is not hidden.<br>4. The input album is not allowed to be absorbed. |
 | 23800301 | Internal system error. It is recommended to retry and check the logs. Possible causes: <br>1. Database corrupted;<br>2. The file system is abnormal;<br>3. The input album is not allowed to be absorbed. |
 
 **示例：**
@@ -10960,7 +10959,7 @@ moveAssetsWithUri(assetUris: Array&lt;string&gt;, targetAlbum: Album): void
 
 | 参数名        | 类型      | 必填   | 说明                                 |
 | ---------- | ------- | ---- | ---------------------------------- |
-| assetUris | Array&lt;String&gt; | 是   | 待从相册中移出的资产Uri数组。 |
+| assetUris | Array&lt;string&gt; | 是   | 待从相册中移出的资产URI数组。 |
 | targetAlbum | [Album](#album) | 是   | 待移入资产的目标相册。 |
 
 **错误码：**
@@ -11084,7 +11083,7 @@ recoverAssetsWithUri(assetUris: Array&lt;string&gt;): void
 
 | 参数名        | 类型      | 必填   | 说明                                 |
 | ---------- | ------- | ---- | ---------------------------------- |
-| assetUris | Array&lt;String&gt; | 是   | 待从回收站中恢复的资产Uri数组。 |
+| assetUris | Array&lt;string&gt; | 是   | 待从回收站中恢复的资产URI数组。 |
 
 **错误码：**
 
@@ -11198,7 +11197,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 
 ### deleteAssetsWithUri<sup>19+</sup>
 
-deleteAssetsWithUri(assetUris: Array&lt;String&gt;): void
+deleteAssetsWithUri(assetUris: Array&lt;string&gt;): void
 
 从回收站中彻底删除资产。
 
@@ -11214,7 +11213,7 @@ deleteAssetsWithUri(assetUris: Array&lt;String&gt;): void
 
 | 参数名        | 类型      | 必填   | 说明                                 |
 | ---------- | ------- | ---- | ---------------------------------- |
-| assetUris | Array&lt;String&gt; | 是   | 待从回收站中彻底删除的资产Uri数组。 |
+| assetUris | Array&lt;string&gt; | 是   | 待从回收站中彻底删除的资产URI数组。 |
 
 **错误码：**
 
@@ -11854,7 +11853,7 @@ getHighlightResource(resourceUri: string): Promise&lt;ArrayBuffer&gt;
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
 | 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
-| 14000011 | Internal system error. Possible causes: 1. The database is corrupted; 2. The file system is abnormal; 3. The IPC request timed out; 4. Permission denied.           |
+| 14000011 | Internal system error. Possible causes:<br>1. The database is corrupted.<br>2. The file system is abnormal.<br>3. The IPC request timed out.           |
 
 **示例：**
 
@@ -12348,7 +12347,7 @@ static createAnalysisAlbumRequest(context: Context, name: string, subtype: Album
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------------------- |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 23800151 | The scenario parameter verification fails. Possible causes: 1. The input parameter is not within the valid range. | 
+| 23800151 | The scenario parameter verification fails.<br>Possible causes:<br>The input parameter is not within the valid range. | 
 | 23800301   | Internal system error. It is recommended to retry and check the logs. Possible causes: 1. Database corrupted; 2.The file system is abnormal; 3. The IPC request timed out. |
 
 **示例：**
@@ -13587,7 +13586,7 @@ async function example(context: Context) {
 
 ### setVideoEnhancementAttr<sup>13+</sup>
 
-setVideoEnhancementAttr(videoEnhancementType: VideoEnhancementType, photoId: string): Promise&lt;void&gt;
+setVideoEnhancementAttr(videoEnhancementType: VideoEnhancementType, photoId: string): void
 
 设置视频的二阶段增强处理类型。
 
@@ -13603,12 +13602,6 @@ setVideoEnhancementAttr(videoEnhancementType: VideoEnhancementType, photoId: str
 | ---------- | ------- | ---- | ---------------------------------- |
 | videoEnhancementType       | [VideoEnhancementType](#videoenhancementtype13) | 是    | 需要进行分段式视频的处理类型。 |
 | photoId | string | 是    | 图片的photoId。 |
-
-**返回值：**
-
-| 类型                  | 说明         |
-| ------------------- | ---------- |
-| Promise&lt;void&gt; | Promise对象，返回void。 |
 
 **错误码：**
 
@@ -15932,11 +15925,11 @@ try {
 
 **起始版本：** 26.0.0
 
-**模型约束**： 此接口仅可在Stage模型下使用。
+**模型约束：** 此接口仅可在Stage模型下使用。
 
-**系统接口**：此接口为系统接口。
+**系统接口：** 此接口为系统接口。
 
-**系统能力**：SystemCapability.FileManagement.PhotoAccessHelper.Core
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
 
 | 名称                      | 值   | 说明                             |
 | ------------------------- | ---- | -------------------------------- |
@@ -15957,8 +15950,8 @@ try {
 | isHiddenCoverChanged | boolean  | 否 | 否 | 相册隐藏封面文件内容是否变化。true表示隐藏封面文件内容发生变化，false表示隐藏封面文件内容未发生变化。<br>**系统接口**：此接口为系统接口。 |
 | coverInfo | [PhotoAssetChangeInfo](#photoassetchangeinfo20)  | 否 | 是 | 相册封面资产的信息。<br>**系统接口**：此接口为系统接口。 |
 | hiddenCoverInfo | [PhotoAssetChangeInfo](#photoassetchangeinfo20)  | 否 | 是 | 相册隐藏封面资产的信息。<br>**系统接口**：此接口为系统接口。 |
-| orderSection | number  | 否 | 是 | 相册的排序区域，用于确认相册在图库中的展示区域。<br>**起始版本：** 23<br>**系统接口**：此接口为系统接口。 |
-| albumOrder | number  | 否 | 是 | 相册的排序值。<br>**起始版本：** 23<br>**系统接口**：此接口为系统接口。 |
+| orderSection<sup>23+</sup> | number  | 否 | 是 | 相册的排序区域，用于确认相册在图库中的展示区域。<br>**系统接口**：此接口为系统接口。 |
+| albumOrder<sup>23+</sup> | number  | 否 | 是 | 相册的排序值。<br>**系统接口**：此接口为系统接口。 |
 | hidden<sup>23+</sup>    | boolean  | 否 | 是 | 相册是否为隐藏状态。true表示相册为隐藏状态，false表示相册不为隐藏状态。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。|
 | lpath | string  | 否 | 是 | 相册虚拟路径。<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。|
 | shareRiskStatus | [ShareAlbumRiskStatus](#sharealbumriskstatus) | 否 | 是 | 共享相册的风险状态。<br>**起始版本：** 26.0.1<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。|

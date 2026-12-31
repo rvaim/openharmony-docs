@@ -47,6 +47,12 @@
 | [MediaLibrary_MediaQuality](#medialibrary_mediaquality) | MediaLibrary_MediaQuality | 媒体资源质量枚举。此枚举与请求媒体资源时定义的分发模式有关。分发模式的详细说明请参考[MediaLibrary_DeliveryMode](#medialibrary_deliverymode)。 |
 | [MediaLibrary_MediaContentType](#medialibrary_mediacontenttype) | MediaLibrary_MediaContentType | 媒体内容类型的枚举。 |
 
+### 宏定义
+
+| 名称 | 描述 |
+| -- | -- |
+| UUID_STR_MAX_LENGTH = 37 | 定义UUID最大长度，单位：字节（Byte）。<br>**起始版本：** 12 |
+
 ### 函数
 
 | 名称 | typedef关键字 | 描述 |
@@ -55,12 +61,6 @@
 | [typedef void (\*OH_MediaLibrary_OnImageDataPrepared)(MediaLibrary_ErrorCode result, MediaLibrary_RequestId requestId, MediaLibrary_MediaQuality mediaQuality, MediaLibrary_MediaContentType type,OH_ImageSourceNative* imageSourceNative)](#oh_medialibrary_onimagedataprepared) | OH_MediaLibrary_OnImageDataPrepared | 图像源请求结果的回调。当请求的图像源准备就绪时触发，用于向应用返回图像源对象，应用可通过imageSourceNative进行后续的图像解码等操作。 |
 | [typedef void (\*OH_MediaLibrary_OnMovingPhotoDataPrepared)(MediaLibrary_ErrorCode result, MediaLibrary_RequestId requestId, MediaLibrary_MediaQuality mediaQuality, MediaLibrary_MediaContentType type, OH_MovingPhoto* movingPhoto)](#oh_medialibrary_onmovingphotodataprepared) | OH_MediaLibrary_OnMovingPhotoDataPrepared | 动态照片请求结果的回调。当请求的动态照片准备就绪时触发，用于向应用返回动态照片对象，应用可通过movingPhoto获取动态照片中包含的图像及视频数据。 |
 | [typedef void (\*OH_MediaLibrary_OnQuickImageDataPrepared)(MediaLibrary_ErrorCode result, MediaLibrary_RequestId requestId, MediaLibrary_MediaQuality mediaQuality, MediaLibrary_MediaContentType type, OH_ImageSourceNative* imageSourceNative, OH_PictureNative* pictureNative)](#oh_medialibrary_onquickimagedataprepared) | OH_MediaLibrary_OnQuickImageDataPrepared | 快速请求图像资源的结果回调。当请求的图像数据准备就绪时触发：若系统中存在图像缓冲区，则通过pictureNative返回图片对象，从而减少编码时间；否则通过imageSourceNative返回图像源对象。 |
-
-### 宏定义
-
-| 名称 | 描述 |
-| -- | -- |
-| UUID_STR_MAX_LENGTH = 37 | 定义UUID最大长度。这个常量定义了UUID字符串的最大长度。<br>**起始版本：** 12 |
 
 ## 枚举类型说明
 
