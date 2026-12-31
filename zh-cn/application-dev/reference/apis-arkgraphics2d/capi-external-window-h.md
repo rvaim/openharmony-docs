@@ -765,7 +765,7 @@ int32_t OH_NativeWindow_NativeWindowAttachBuffer(OHNativeWindow *window, OHNativ
 
 **描述**
 
-将OHNativeWindowBuffer添加进OHNativeWindow中，buffer的数量受设置的缓冲区队列大小限制。 <br>本接口需要与[OH_NativeWindow_NativeWindowDetachBuffer()](#oh_nativewindow_nativewindowdetachbuffer)接口配合使用，否则会存在内存管理混乱问题。<br>本接口为非线程安全类型接口。<br>
+将OHNativeWindowBuffer添加进OHNativeWindow中，buffer的数量受设置的缓冲区队列大小限制。<br>本接口需要与[OH_NativeWindow_NativeWindowDetachBuffer()](#oh_nativewindow_nativewindowdetachbuffer)接口配合使用，否则会存在内存管理混乱问题。<br>本接口为非线程安全类型接口。<br>
 
 **系统能力：** SystemCapability.Graphic.Graphic2D.NativeWindow
 
