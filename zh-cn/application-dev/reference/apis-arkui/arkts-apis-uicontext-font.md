@@ -160,7 +160,7 @@ import { Font, font } from '@kit.ArkUI';
 struct Index {
   private uiContext: UIContext = this.getUIContext();
   private font: Font = this.uiContext.getFont();
-  fontInfo: font.FontInfo = this.font.getFontByName('');
+  fontInfo: font.FontInfo | undefined = undefined;
 
   build() {
     Column() {
@@ -169,6 +169,10 @@ struct Index {
         .height('6%')
         .onClick(() => {
           this.fontInfo = this.font.getFontByName('HarmonyOS Sans Italic');
+          if (!this.fontInfo) {
+            console.error('Failed to get font info: font not found.');
+            return;
+          }
           console.info("getFontByName(): path = " + this.fontInfo.path);
           console.info("getFontByName(): postScriptName = " + this.fontInfo.postScriptName);
           console.info("getFontByName(): fullName = " + this.fontInfo.fullName);

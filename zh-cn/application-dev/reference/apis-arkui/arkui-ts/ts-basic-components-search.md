@@ -14,7 +14,7 @@
 >
 > - 该组件仅支持单文本样式，若需实现富文本样式，建议使用[RichEditor](ts-basic-components-richeditor.md)组件。
 >
-> - 如需设置触摸文本组件外部时是否清除文本选中和手柄，可使用[setTextSelectionClearPolicy](../arkts-apis-uicontext-uicontext.md#settextselectionclearpolicy)接口。
+> - 如需设置触摸文本组件外部时是否清除文本选中和手柄，可使用[setTextSelectionClearPolicy()](../arkts-apis-uicontext-uicontext.md#settextselectionclearpolicy)接口。
 
 ## 子组件
 
@@ -107,7 +107,7 @@ Wearable设备上默认字体大小为18fp。
 
 > **说明：**
 >
-> 可以使用[loadFontSync](../../apis-arkgraphics2d/js-apis-graphics-text.md#loadfontsync)注册自定义字体。
+> 可以使用[loadFontSync()](../../apis-arkgraphics2d/js-apis-graphics-text.md#loadfontsync)注册自定义字体。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -129,7 +129,7 @@ Wearable设备上默认字体大小为18fp。
 
 > **说明：**
 >
-> 可以使用[loadFontSync](../../apis-arkgraphics2d/js-apis-graphics-text.md#loadfontsync)注册自定义字体。
+> 可以使用[loadFontSync()](../../apis-arkgraphics2d/js-apis-graphics-text.md#loadfontsync)注册自定义字体。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -207,9 +207,9 @@ shaderStyle(shader: ShaderStyle | undefined)
 
 >**说明：**
 >
-> - 当同时设置shaderStyle和[strokeWidth](#strokewidth20)时，shaderStyle不生效。
+> - 当同时设置shaderStyle和[strokeWidth()](#strokewidth20)时，shaderStyle不生效。
 >
-> - 当同时设置shaderStyle和[fontColor](#fontcolor10)时，fontColor不生效。
+> - 当同时设置shaderStyle和[fontColor()](#fontcolor10)时，fontColor不生效。
 
 **起始版本：** 26.0.0
 
@@ -223,7 +223,7 @@ shaderStyle(shader: ShaderStyle | undefined)
 
 | 参数名           | 类型             | 必填 | 说明                                            |
 | ---------------- | ------- | ---- | ----------------------------------------------- |
-| shader         | [ShaderStyle](ts-text-common.md#shaderstyle20) \| undefined | 是 | 文本着色器效果。<br>**说明：**<br>当同时设置shaderStyle和[strokeWidth](#strokewidth20)时，shaderStyle不生效。<br>当同时设置shaderStyle和[fontColor](#fontcolor10)时，fontColor不生效。<br>值为undefined时，无渐变效果。 |
+| shader         | [ShaderStyle](ts-text-common.md#shaderstyle20) \| undefined | 是 | 文本着色器效果。<br>**说明：**<br>当同时设置shaderStyle和[strokeWidth()](#strokewidth20)时，shaderStyle不生效。<br>当同时设置shaderStyle和[fontColor()](#fontcolor10)时，fontColor不生效。<br>值为undefined时，无渐变效果。 |
 
 ### copyOption<sup>9+</sup>
 
@@ -243,7 +243,7 @@ copyOption(value: CopyOptions)
 
 | 参数名 | 类型                                             | 必填 | 说明                                                         |
 | ------ | ------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| value  | [CopyOptions](ts-appendix-enums.md#copyoptions9) | 是   | 输入的文本是否可复制。<br>**说明：** <br>当copyOption不为CopyOptions.LocalDevice或CopyOptions.CROSS_DEVICE时，[enableSelectedDataDetector](#enableselecteddatadetector22)功能不生效。 |
+| value  | [CopyOptions](ts-appendix-enums.md#copyoptions9) | 是   | 输入的文本是否可复制。<br>**说明：** <br>当copyOption不为CopyOptions.LocalDevice或CopyOptions.CROSS_DEVICE时，[enableSelectedDataDetector()](#enableselecteddatadetector22)功能不生效。 |
 
 ### searchIcon<sup>10+</sup>
 
@@ -287,11 +287,11 @@ cancelButton(value: CancelButtonOptions | CancelButtonSymbolOptions)
 
 fontColor(value: ResourceColor)
 
-设置输入文本的字体颜色。未通过该接口设置时，默认输入文本的字体颜色为'#FF182431'（深灰色），Wearable设备上默认为'#dbffffff'（白色，不透明度为86%）。fontSize、fontStyle、fontWeight和fontFamily在[textFont](#textfont)属性中设置。
+设置输入文本的字体颜色。未通过该接口设置时，默认输入文本的字体颜色为'#FF182431'（深灰色），Wearable设备上默认为'#dbffffff'（白色，不透明度为86%）。fontSize、fontStyle、fontWeight和fontFamily在[textFont()](#textfont)属性中设置。
 
 > **说明：**
 >
-> 当同时设置fontColor和[shaderStyle](#shaderstyle)时，fontColor不生效。
+> 当同时设置fontColor和[shaderStyle()](#shaderstyle)时，fontColor不生效。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -303,7 +303,7 @@ fontColor(value: ResourceColor)
 
 | 参数名 | 类型                                       | 必填 | 说明                                            |
 | ------ | ------------------------------------------ | ---- | ----------------------------------------------- |
-| value  | [ResourceColor](ts-types.md#resourcecolor) | 是   | 输入文本的字体颜色。<br>**说明：** <br>当同时设置fontColor和[shaderStyle](#shaderstyle)时，fontColor设置不生效。 |
+| value  | [ResourceColor](ts-types.md#resourcecolor) | 是   | 输入文本的字体颜色。<br>**说明：** <br>当同时设置fontColor和[shaderStyle()](#shaderstyle)时，fontColor设置不生效。 |
 
 ### caretStyle<sup>10+</sup>
 
@@ -379,15 +379,15 @@ customKeyboard(value: CustomBuilder | ComponentContent | undefined, options?: Ke
 
 自定义键盘无法获取焦点，但是会拦截手势事件。
 
-默认在输入控件失去焦点时，关闭自定义键盘，开发者也可以通过[stopEditing](#stopediting10)方法控制键盘关闭。
+默认在输入控件失去焦点时，关闭自定义键盘，开发者也可以通过[stopEditing()](#stopediting10)方法控制键盘关闭。
 
-当设置自定义键盘时，可以通过绑定[onKeyPreIme](ts-universal-events-key.md#onkeypreime12)事件规避物理键盘的输入。
+当设置自定义键盘时，可以通过绑定[onKeyPreIme()](ts-universal-events-key.md#onkeypreime12)事件规避物理键盘的输入。
 
-从API version 23开始，自定义键盘可以通过[setCustomKeyboardContinueFeature](../arkts-apis-uicontext-uicontext.md#setcustomkeyboardcontinuefeature23)开启接续，在切换至其他自定义键盘时，会直接切换，不会触发键盘关闭和拉起动画。
+从API version 23开始，自定义键盘可以通过[setCustomKeyboardContinueFeature()](../arkts-apis-uicontext-uicontext.md#setcustomkeyboardcontinuefeature23)开启接续，在切换至其他自定义键盘时，会直接切换，不会触发键盘关闭和拉起动画。
 
 > **说明：**
 >
-> 该接口不支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 该接口不支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -412,7 +412,7 @@ type(value: SearchType)
 
 > **说明：**
 >
-> 如果同时设置了[inputFilter](#inputfilter12)属性且输入的字符不为空字符，type接口附带的文本过滤效果将失效，以inputFilter的过滤规则为准。
+> 如果同时设置了[inputFilter()](#inputfilter12)属性且输入的字符不为空字符，type接口附带的文本过滤效果将失效，以inputFilter的过滤规则为准。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -424,7 +424,7 @@ type(value: SearchType)
 
 | 参数名 | 类型                                | 必填 | 说明                        |
 | ------ | ----------------------------------- | ---- | -------------------------- |
-| value  | [SearchType](#searchtype11枚举说明) | 是   | 输入框类型。<br>当同时设置了[inputFilter](#inputfilter12)且输入的字符不为空字符时，type接口附带的文本过滤效果失效。 |
+| value  | [SearchType](#searchtype11枚举说明) | 是   | 输入框类型。<br>当同时设置了[inputFilter()](#inputfilter12)且输入的字符不为空字符时，type接口附带的文本过滤效果失效。 |
 
 ### maxLength<sup>11+</sup>
 
@@ -580,9 +580,9 @@ fontFeature(value: string)
 
 | 参数名 | 类型   | 必填 | 说明           |
 | ------ | ------ | ---- | -------------- |
-| value  | string | 是   | 文字特性效果，用于设置OpenType字体的高级排版能力，如连字、数字等宽等。<br>格式为："ss01" on。更多支持的属性详见[fontFeature](ts-basic-components-text.md#fontfeature12)属性列表。 |
+| value  | string | 是   | 文字特性效果，用于设置OpenType字体的高级排版能力，如连字、数字等宽等。<br>格式为："ss01" on。更多支持的属性详见[fontFeature()](ts-basic-components-text.md#fontfeature12)属性列表。 |
 
-Font Feature当前支持的属性参见[fontFeature](ts-basic-components-text.md#fontfeature12)属性列表。
+Font Feature当前支持的属性参见[fontFeature()](ts-basic-components-text.md#fontfeature12)属性列表。
 
 设置Font Feature属性。Font Feature是OpenType字体的高级排版能力（如连字、数字等宽等特性），一般用于自定义字体，且需要字体本身支持该能力。
 
@@ -653,11 +653,11 @@ minFontSize(value: number | string | Resource)
 
 设置文本最小显示字号。string类型支持number类型取值的字符串形式，可以附带单位，例如"10"、"10fp"。
 
-需配合[maxFontSize](#maxfontsize12)以及布局大小限制使用，单独设置不生效。
+需配合[maxFontSize()](#maxfontsize12)以及布局大小限制使用，单独设置不生效。
 
 自适应字号生效时，fontSize设置不生效。
 
-minFontSize小于或等于0时，自适应字号不生效，此时按照[textFont](#textfont)属性里面size的取值生效，未设置时按照其默认值生效。
+minFontSize小于或等于0时，自适应字号不生效，此时按照[textFont()](#textfont)属性里面size的取值生效，未设置时按照其默认值生效。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -677,11 +677,11 @@ maxFontSize(value: number | string | Resource)
 
 设置文本最大显示字号。string类型支持number类型取值的字符串形式，可以附带单位，例如"10"、"10fp"。
 
-需配合[minFontSize](#minfontsize12)以及布局大小限制使用，单独设置不生效。
+需配合[minFontSize()](#minfontsize12)以及布局大小限制使用，单独设置不生效。
 
 自适应字号生效时，fontSize设置不生效。
 
-maxFontSize小于等于0或者maxFontSize小于minFontSize时，自适应字号不生效，此时按照[textFont](#textfont)属性里面size的取值生效，未设置时按照其默认值生效。
+maxFontSize小于等于0或者maxFontSize小于minFontSize时，自适应字号不生效，此时按照[textFont()](#textfont)属性里面size的取值生效，未设置时按照其默认值生效。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -755,7 +755,7 @@ editMenuOptions(editMenu: EditMenuOptions)
 
 设置自定义菜单扩展项，允许用户设置扩展项的文本内容、图标、回调方法。
 
-调用[disableMenuItems](../arkts-apis-uicontext-textmenucontroller.md#disablemenuitems20)或[disableSystemServiceMenuItems](../arkts-apis-uicontext-textmenucontroller.md#disablesystemservicemenuitems20)接口屏蔽文本选择菜单内的系统服务菜单项时，editMenuOptions接口内回调方法[onCreateMenu](./ts-text-common.md#oncreatemenu12)的入参列表中不包含被屏蔽的菜单选项。
+调用[disableMenuItems()](../arkts-apis-uicontext-textmenucontroller.md#disablemenuitems20)或[disableSystemServiceMenuItems()](../arkts-apis-uicontext-textmenucontroller.md#disablesystemservicemenuitems20)接口屏蔽文本选择菜单内的系统服务菜单项时，editMenuOptions接口内回调方法[onCreateMenu()](./ts-text-common.md#oncreatemenu12)的入参列表中不包含被屏蔽的菜单选项。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -865,7 +865,7 @@ strokeWidth(width: Optional\<LengthMetrics>)
 
 > **说明：**
 >
-> 当同时设置strokeWidth和[shaderStyle](#shaderstyle)时，shaderStyle不生效。
+> 当同时设置strokeWidth和[shaderStyle()](#shaderstyle)时，shaderStyle不生效。
 
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
@@ -877,7 +877,7 @@ strokeWidth(width: Optional\<LengthMetrics>)
 
 | 参数名 | 类型                                                         | 必填 | 说明             |
 | ------ | ------------------------------------------------------------ | ---- | ---------------- |
-| width  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)> | 是   | 文本描边的宽度。<br>若设置值小于0，显示实心字；若大于0，显示空心字。<br>**说明：** <br>当同时设置strokeWidth和[shaderStyle](#shaderstyle)时，shaderStyle不生效。<br>[strokeJoinStyle](#strokejoinstyle)仅在使用strokeWidth设置文本描边时生效。  |
+| width  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)> | 是   | 文本描边的宽度。<br>若设置值小于0，显示实心字；若大于0，显示空心字。<br>**说明：** <br>当同时设置strokeWidth和[shaderStyle()](#shaderstyle)时，shaderStyle不生效。<br>[strokeJoinStyle()](#strokejoinstyle)仅在使用strokeWidth设置文本描边时生效。  |
 
 ### strokeColor<sup>20+</sup>
 
@@ -895,7 +895,7 @@ strokeColor(color: Optional\<ResourceColor>)
 
 | 参数名 | 类型                                       | 必填 | 说明       |
 | ------ | ------------------------------------------ | ---- | ---------- |
-| color  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[ResourceColor](ts-types.md#resourcecolor)> | 是   | 描边颜色。未通过该接口设置时，默认描边颜色为字体颜色，设置异常值时取默认值。需配合[strokeWidth](#strokewidth20)设置描边宽度后生效。 |
+| color  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[ResourceColor](ts-types.md#resourcecolor)> | 是   | 描边颜色。未通过该接口设置时，默认描边颜色为字体颜色，设置异常值时取默认值。需配合[strokeWidth()](#strokewidth20)设置描边宽度后生效。 |
 
 ### stopBackPress<sup>15+</sup>
 
@@ -999,7 +999,7 @@ includeFontPadding(include: Optional\<boolean>)
 
 设置是否在首行和尾行增加间距以避免文字截断。不通过该接口设置，默认不增加间距。
 
-从API版本26.1.0开始，该接口与[fallbackLineSpacing](#fallbacklinespacing23)支持通过module.json5中配置[metadata](../../../../application-dev/quick-start/module-structure.md#metadata对象内部结构)字段统一开启，两个能力同时生效，不支持单独开启。当应用完成配置且系统语言为小语种时，[Text](ts-basic-components-text.md)、[TextArea](ts-basic-components-textarea.md)、[TextInput](ts-basic-components-textinput.md)、[RichEditor](ts-basic-components-richeditor.md)、[Search](ts-basic-components-search.md)等文本类组件在未显式设置对应属性时默认按true处理；组件显式设置的值优先于metadata开关；未配置metadata的应用行为不变。配置如下：
+从API版本26.1.0开始，该接口与[fallbackLineSpacing()](#fallbacklinespacing23)支持通过module.json5中配置[metadata](../../../../application-dev/quick-start/module-structure.md#metadata对象内部结构)字段统一开启，两个能力同时生效，不支持单独开启。当应用完成配置且系统语言为小语种时，[Text](ts-basic-components-text.md)、[TextArea](ts-basic-components-textarea.md)、[TextInput](ts-basic-components-textinput.md)、[RichEditor](ts-basic-components-richeditor.md)、[Search](ts-basic-components-search.md)等文本类组件在未显式设置对应属性时默认按true处理；组件显式设置的值优先于metadata开关；未配置metadata的应用行为不变。配置如下：
 ```json
 "metadata": [
   {
@@ -1027,7 +1027,7 @@ fallbackLineSpacing(enabled: Optional\<boolean>)
 
 针对多行文字叠加，支持行高基于文字实际高度自适应。此接口仅当行高小于文字实际高度时生效。不通过该接口设置，默认行高不基于文字实际高度自适应。
 
-从API版本26.1.0开始，该接口与[includeFontPadding](#includefontpadding23)支持通过module.json5中配置[metadata](../../../../application-dev/quick-start/module-structure.md#metadata对象内部结构)字段统一开启，两个能力同时生效，不支持单独开启。当应用完成配置且系统语言为小语种时，[Text](ts-basic-components-text.md)、[TextArea](ts-basic-components-textarea.md)、[TextInput](ts-basic-components-textinput.md)、[RichEditor](ts-basic-components-richeditor.md)、[Search](ts-basic-components-search.md)等文本类组件在未显式设置对应属性时默认按true处理；组件显式设置的值优先于metadata开关；未配置metadata的应用行为不变。配置如下：
+从API版本26.1.0开始，该接口与[includeFontPadding()](#includefontpadding23)支持通过module.json5中配置[metadata](../../../../application-dev/quick-start/module-structure.md#metadata对象内部结构)字段统一开启，两个能力同时生效，不支持单独开启。当应用完成配置且系统语言为小语种时，[Text](ts-basic-components-text.md)、[TextArea](ts-basic-components-textarea.md)、[TextInput](ts-basic-components-textinput.md)、[RichEditor](ts-basic-components-richeditor.md)、[Search](ts-basic-components-search.md)等文本类组件在未显式设置对应属性时默认按true处理；组件显式设置的值优先于metadata开关；未配置metadata的应用行为不变。配置如下：
 ```json
 "metadata": [
   {
@@ -1502,15 +1502,15 @@ onWillAttachIME(callback: Callback\<IMEClient>)
 在搜索框将要绑定输入法前触发该回调。
 
 <!--Del-->
-在搜索框将要绑定输入法前，可以通过`UIContext`的系统接口[setKeyboardAppearanceConfig](../js-apis-arkui-UIContext-sys.md#setkeyboardappearanceconfig20)设置键盘的样式。<!--DelEnd-->
+在搜索框将要绑定输入法前，可以通过`UIContext`的系统接口[setKeyboardAppearanceConfig()](../js-apis-arkui-UIContext-sys.md#setkeyboardappearanceconfig20)设置键盘的样式。<!--DelEnd-->
 
-从API version 22开始，调用[IMEClient](ts-text-common.md#imeclient20对象说明)的[setExtraConfig](ts-text-common.md#setextraconfig22)方法可以设置输入法扩展信息。在绑定输入法成功后，输入法会收到扩展信息，输入法可以依据此信息实现自定义功能。
+从API version 22开始，调用[IMEClient](ts-text-common.md#imeclient20对象说明)的[setExtraConfig()](ts-text-common.md#setextraconfig22)方法可以设置输入法扩展信息。在绑定输入法成功后，输入法会收到扩展信息，输入法可以依据此信息实现自定义功能。
 
 IMEClient仅在onWillAttachIME执行期间有效，不可进行异步调用。
 
 > **说明：**
 >
-> 该接口不支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 该接口不支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
@@ -1526,7 +1526,7 @@ IMEClient仅在onWillAttachIME执行期间有效，不可进行异步调用。
 
 ## SearchController
 
-Search组件的控制器继承自[TextContentControllerBase](ts-universal-attributes-text-style.md#textcontentcontrollerbase)，涉及的接口有[getTextContentRect](ts-universal-attributes-text-style.md#gettextcontentrect)、[getTextContentLineCount](ts-universal-attributes-text-style.md#gettextcontentlinecount)、[getCaretOffset](ts-universal-attributes-text-style.md#getcaretoffset11)、[addText](ts-universal-attributes-text-style.md#addtext15)、[deleteText](ts-universal-attributes-text-style.md#deletetext15)、[getSelection](ts-universal-attributes-text-style.md#getselection15)、[clearPreviewText](ts-universal-attributes-text-style.md#clearpreviewtext17)、[setStyledPlaceholder](ts-universal-attributes-text-style.md#setstyledplaceholder22)、[deleteBackward](ts-universal-attributes-text-style.md#deletebackward23)、[scrollToVisible](ts-universal-attributes-text-style.md#scrolltovisible23)<!--Del-->以及系统接口[getText](ts-text-common-sys.md#gettext19)<!--DelEnd-->。
+Search组件的控制器继承自[TextContentControllerBase](ts-universal-attributes-text-style.md#textcontentcontrollerbase)，涉及的接口有[getTextContentRect()](ts-universal-attributes-text-style.md#gettextcontentrect)、[getTextContentLineCount()](ts-universal-attributes-text-style.md#gettextcontentlinecount)、[getCaretOffset()](ts-universal-attributes-text-style.md#getcaretoffset11)、[addText()](ts-universal-attributes-text-style.md#addtext15)、[deleteText()](ts-universal-attributes-text-style.md#deletetext15)、[getSelection()](ts-universal-attributes-text-style.md#getselection15)、[clearPreviewText()](ts-universal-attributes-text-style.md#clearpreviewtext17)、[setStyledPlaceholder()](ts-universal-attributes-text-style.md#setstyledplaceholder22)、[deleteBackward()](ts-universal-attributes-text-style.md#deletebackward23)、[scrollToVisible()](ts-universal-attributes-text-style.md#scrolltovisible23)<!--Del-->以及系统接口[getText()](ts-text-common-sys.md#gettext19)<!--DelEnd-->。
 
 ### 导入对象
 ```ts
@@ -1672,7 +1672,7 @@ struct SearchExample {
 
 ### 示例2（设置搜索和删除图标）
 
-该示例通过[searchButton](#searchbutton)（从API version 8开始）、[searchIcon](#searchicon10)（从API version 10开始）、[cancelButton](#cancelbutton10)（从API version 10开始）属性展示了设置搜索和删除图标的效果。
+该示例通过[searchButton()](#searchbutton)（从API version 8开始）、[searchIcon()](#searchicon10)（从API version 10开始）、[cancelButton()](#cancelbutton10)（从API version 10开始）属性展示了设置搜索和删除图标的效果。
 
 ```ts
 // xxx.ets
@@ -1720,9 +1720,9 @@ struct SearchExample {
 
 ### 示例3（设置自定义键盘）
 
-该示例通过[customKeyboard](#customkeyboard10)（从API version 10开始）属性分别将value中的入参类型设置为[CustomBuilder](ts-types.md#custombuilder8)和[ComponentContent](../js-apis-arkui-ComponentContent.md#componentcontent-1)，实现了自定义键盘的功能。
+该示例通过[customKeyboard()](#customkeyboard10)（从API version 10开始）属性分别将value中的入参类型设置为[CustomBuilder](ts-types.md#custombuilder8)和[ComponentContent](../js-apis-arkui-ComponentContent.md#componentcontent-1)，实现了自定义键盘的功能。
 
-从API version 22开始[customKeyboard](#customkeyboard10)属性新增了入参类型[ComponentContent](../js-apis-arkui-ComponentContent.md#componentcontent-1)。
+从API version 22开始[customKeyboard()](#customkeyboard10)属性新增了入参类型[ComponentContent](../js-apis-arkui-ComponentContent.md#componentcontent-1)。
 
 ```ts
 // xxx.ets
@@ -1830,7 +1830,7 @@ struct SearchExample {
 
 ### 示例5（设置文本样式）
 
-从API version 12开始，该示例通过[lineHeight](#lineheight12)、[letterSpacing](#letterspacing12)、[decoration](#decoration12)属性展示了不同样式的文本效果。
+从API version 12开始，该示例通过[lineHeight()](#lineheight12)、[letterSpacing()](#letterspacing12)、[decoration()](#decoration12)属性展示了不同样式的文本效果。
 
 ```ts
 // xxx.ets
@@ -1879,7 +1879,7 @@ struct SearchExample {
 
 ### 示例6（设置文字特性效果）
 
-该示例通过[fontFeature](#fontfeature12)（从API version 12开始）属性实现了文本在不同文字特性下的展示效果。
+该示例通过[fontFeature()](#fontfeature12)（从API version 12开始）属性实现了文本在不同文字特性下的展示效果。
 
 ```ts
 // xxx.ets
@@ -1907,7 +1907,7 @@ struct SearchExample {
 
 ### 示例7（自定义键盘避让）
 
-该示例通过[customKeyboard](#customkeyboard10)（从API version 10开始）属性配置[KeyboardOptions](ts-basic-components-richeditor.md#keyboardoptions12)（从API version 12开始）接口实现了自定义键盘避让的效果。
+该示例通过[customKeyboard()](#customkeyboard10)（从API version 10开始）属性配置[KeyboardOptions](ts-basic-components-richeditor.md#keyboardoptions12)（从API version 12开始）接口实现了自定义键盘避让的效果。
 
 ```ts
 // xxx.ets
@@ -1981,7 +1981,7 @@ struct SearchExample {
 
 ### 示例8（设置文本自适应）
 
-从API version 12开始，该示例通过[minFontSize](#minfontsize12)、[maxFontSize](#maxfontsize12)属性展示了文本自适应字号的效果。
+从API version 12开始，该示例通过[minFontSize()](#minfontsize12)、[maxFontSize()](#maxfontsize12)属性展示了文本自适应字号的效果。
 
 ```ts
 // xxx.ets
@@ -2011,7 +2011,7 @@ struct SearchExample {
 
 ### 示例9（支持插入和删除回调）
 
-从API version 12开始，该示例通过[onWillInsert](#onwillinsert12)、[onDidInsert](#ondidinsert12)、[onWillDelete](#onwilldelete12)、[onDidDelete](#ondiddelete12)接口实现了插入和删除的效果。从API version 15开始，通过[onWillChange](#onwillchange15)接口展示了文本内容将要发生变化时的具体信息。
+从API version 12开始，该示例通过[onWillInsert()](#onwillinsert12)、[onDidInsert()](#ondidinsert12)、[onWillDelete()](#onwilldelete12)、[onDidDelete()](#ondiddelete12)接口实现了插入和删除的效果。从API version 15开始，通过[onWillChange()](#onwillchange15)接口展示了文本内容将要发生变化时的具体信息。
 
 ```ts
 // xxx.ets
@@ -2128,7 +2128,7 @@ struct SearchExample {
 
 ### 示例10（文本扩展自定义菜单）
 
-从API version 12开始，该示例通过[editMenuOptions](#editmenuoptions12)接口实现了文本设置自定义菜单扩展项的文本内容、图标以及回调的功能，同时，可以在[onPrepareMenu](ts-text-common.md#属性-1)（从API version 20开始）回调中，进行菜单数据的设置。
+从API version 12开始，该示例通过[editMenuOptions()](#editmenuoptions12)接口实现了文本设置自定义菜单扩展项的文本内容、图标以及回调的功能，同时，可以在[onPrepareMenu](ts-text-common.md#属性-1)（从API version 20开始）回调中，进行菜单数据的设置。
 
 ```ts
 // xxx.ets
@@ -2223,7 +2223,7 @@ struct SearchExample {
 
 ### 示例11（设置symbol类型清除按钮）
 
-从API version 10开始，该示例通过[searchIcon](#searchicon10)、[cancelButton](#cancelbutton10)属性展示了自定义右侧symbol类型清除按钮样式的效果。
+从API version 10开始，该示例通过[searchIcon()](#searchicon10)、[cancelButton()](#cancelbutton10)属性展示了自定义右侧symbol类型清除按钮样式的效果。
 
 ```ts
 // xxx.ets
@@ -2263,9 +2263,9 @@ struct SearchExample {
 
 ### 示例12（设置文本是否可复制）
 
-该示例通过[copyOption](#copyoption9)、[onWillCopy](#onwillcopy)、[onWillCut](#onwillcut)接口展示如何设置文本复制、如何拦截系统复制、如何拦截系统剪切。
+该示例通过[copyOption()](#copyoption9)、[onWillCopy()](#onwillcopy)、[onWillCut()](#onwillcut)接口展示如何设置文本复制、如何拦截系统复制、如何拦截系统剪切。
 
-从API版本26.0.0开始，新增[onWillCopy](#onwillcopy)、[onWillCut](#onwillcut)接口。
+从API版本26.0.0开始，新增[onWillCopy()](#onwillcopy)、[onWillCut()](#onwillcut)接口。
 
 ```ts
 // xxx.ets
@@ -2332,7 +2332,7 @@ struct SearchExample {
 
 ### 示例13（设置文本水平对齐/光标样式/选中背景色）
 
-该示例通过[textAlign](#textalign9)（从API version 9开始）、[caretStyle](#caretstyle10)（从API version 10开始）、[selectedBackgroundColor](#selectedbackgroundcolor12)（从API version 12开始）属性展示如何设置文本的水平对齐、光标样式和选中背景色。
+该示例通过[textAlign()](#textalign9)（从API version 9开始）、[caretStyle()](#caretstyle10)（从API version 10开始）、[selectedBackgroundColor()](#selectedbackgroundcolor12)（从API version 12开始）属性展示如何设置文本的水平对齐、光标样式和选中背景色。
 
 ```ts
 // xxx.ets
@@ -2362,7 +2362,7 @@ struct SearchExample {
 
 ### 示例14（设置默认获焦并拉起软键盘）
 
-该示例通过[defaultFocus](ts-universal-attributes-focus.md#defaultfocus9)（从API version 9开始）、[enableKeyboardOnFocus](#enablekeyboardonfocus10)（从API version 10开始）属性展示如何设置默认获焦并拉起软键盘。
+该示例通过[defaultFocus()](ts-universal-attributes-focus.md#defaultfocus9)（从API version 9开始）、[enableKeyboardOnFocus()](#enablekeyboardonfocus10)（从API version 10开始）属性展示如何设置默认获焦并拉起软键盘。
 
 ```ts
 // xxx.ets
@@ -2397,7 +2397,7 @@ struct SearchExample {
 
 ### 示例15（关闭系统文本选择菜单）
 
-该示例通过[selectionMenuHidden](#selectionmenuhidden10)（从API version 10开始）属性展示如何关闭系统文本选择菜单。
+该示例通过[selectionMenuHidden()](#selectionmenuhidden10)（从API version 10开始）属性展示如何关闭系统文本选择菜单。
 
 ```ts
 // xxx.ets
@@ -2425,7 +2425,7 @@ struct SearchExample {
 
 ### 示例16（对输入的文本进行过滤）
 
-从API version 12开始，该示例通过[inputFilter](#inputfilter12)属性展示如何对输入的文本进行内容的过滤，以限制输入内容。
+从API version 12开始，该示例通过[inputFilter()](#inputfilter12)属性展示如何对输入的文本进行内容的过滤，以限制输入内容。
 
 ```ts
 // xxx.ets
@@ -2458,7 +2458,7 @@ struct SearchExample {
 
 ### 示例17（设置选中指定区域的文本内容）
 
-该示例通过[setTextSelection](#settextselection12)（从API version 12开始）方法展示如何设置选中指定区域的文本内容以及菜单的显隐策略。
+该示例通过[setTextSelection()](#settextselection12)（从API version 12开始）方法展示如何设置选中指定区域的文本内容以及菜单的显隐策略。
 
 ```ts
 // xxx.ets
@@ -2499,7 +2499,7 @@ struct SearchExample {
 
 ### 示例18（设置文本滚动事件）
 
-从API version 10开始，该示例通过[onContentScroll](#oncontentscroll10)事件展示如何设置文本滚动事件的回调。
+从API version 10开始，该示例通过[onContentScroll()](#oncontentscroll10)事件展示如何设置文本滚动事件的回调。
 
 ```ts
 // xxx.ets
@@ -2532,7 +2532,7 @@ struct SearchExample {
 
 ### 示例19（设置最小字体范围与最大字体范围）
 
-从API version 18开始，该示例通过[minFontScale](#minfontscale18)、[maxFontScale](#maxfontscale18)设置字体显示最小与最大范围。调整系统字体大小后，文本字体大小不会超过[minFontScale](#minfontscale18)、[maxFontScale](#maxfontscale18)设置的范围。如下示例展示了Search组件在不同的字体大小限制条件下，调整系统字体后的放大缩小效果。
+从API version 18开始，该示例通过[minFontScale()](#minfontscale18)、[maxFontScale()](#maxfontscale18)设置字体显示最小与最大范围。调整系统字体大小后，文本字体大小不会超过[minFontScale()](#minfontscale18)、[maxFontScale()](#maxfontscale18)设置的范围。如下示例展示了Search组件在不同的字体大小限制条件下，调整系统字体后的放大缩小效果。
 
 ```json5
 // 开启应用缩放跟随系统
@@ -2604,9 +2604,9 @@ struct SearchExample {
 
 ### 示例20（设置文本描边）
 
-从API version 20开始，该示例通过[strokeWidth](#strokewidth20)和[strokeColor](#strokecolor20)属性设置文本的描边宽度及颜色。
+从API version 20开始，该示例通过[strokeWidth()](#strokewidth20)和[strokeColor()](#strokecolor20)属性设置文本的描边宽度及颜色。
 
-从API版本26.0.0开始，新增[strokeJoinStyle](#strokejoinstyle)接口，支持设置文本描边拐角样式。
+从API版本26.0.0开始，新增[strokeJoinStyle()](#strokejoinstyle)接口，支持设置文本描边拐角样式。
 
 ```ts
 // xxx.ets
@@ -2655,7 +2655,7 @@ struct SearchExample {
 
 ### 示例21（设置中西文自动间距）
 
-从API version 20开始，该示例通过[enableAutoSpacing](#enableautospacing20)属性设置中西文自动间距。
+从API version 20开始，该示例通过[enableAutoSpacing()](#enableautospacing20)属性设置中西文自动间距。
 
 ```ts
 // xxx.ets
@@ -2682,7 +2682,7 @@ struct SearchExample {
 
 ### 示例22（设置placeholder富文本样式）
 
-从API version 22开始，该示例通过[setStyledPlaceholder](ts-universal-attributes-text-style.md#setstyledplaceholder22)接口设置placeholder富文本样式。
+从API version 22开始，该示例通过[setStyledPlaceholder()](ts-universal-attributes-text-style.md#setstyledplaceholder22)接口设置placeholder富文本样式。
 ```ts
 // xxx.ets
 import { LengthMetrics } from '@kit.ArkUI';
@@ -2775,7 +2775,7 @@ struct SearchExample {
 
 ### 示例24（设置输入框分割线颜色）
 
-从API version 23开始，该示例通过[dividerColor](#dividercolor23)接口设置输入框分割线颜色。
+从API version 23开始，该示例通过[dividerColor()](#dividercolor23)接口设置输入框分割线颜色。
 
 ```ts
 // xxx.ets
@@ -2816,7 +2816,7 @@ struct SearchExample {
 
 ### 示例25（设置行首标点压缩）
 
-该示例通过[compressLeadingPunctuation](#compressleadingpunctuation23)接口设置行首标点压缩，左侧有间距的标点符号位于行首时，标点会直接压缩间距至左侧边界。
+该示例通过[compressLeadingPunctuation()](#compressleadingpunctuation23)接口设置行首标点压缩，左侧有间距的标点符号位于行首时，标点会直接压缩间距至左侧边界。
 
 从API version 23开始，支持compressLeadingPunctuation接口。
 
@@ -2844,9 +2844,9 @@ struct Index {
 
 ### 示例26（设置自适应间距）
 
-该示例通过[includeFontPadding](#includefontpadding23)接口增加首行尾行间距和[fallbackLineSpacing](#fallbacklinespacing23)接口设置自适应行间距。
+该示例通过[includeFontPadding()](#includefontpadding23)接口增加首行尾行间距和[fallbackLineSpacing()](#fallbacklinespacing23)接口设置自适应行间距。
 
-从API version 23开始，新增[includeFontPadding](#includefontpadding23)和[fallbackLineSpacing](#fallbacklinespacing23)接口。
+从API version 23开始，新增[includeFontPadding()](#includefontpadding23)和[fallbackLineSpacing()](#fallbacklinespacing23)接口。
 
 ```ts
 // xxx.ets
@@ -2911,7 +2911,7 @@ struct Index {
 
 ### 示例27（设置文本拖拽时的背板样式）
 
-该示例通过[selectedDragPreviewStyle](#selecteddragpreviewstyle23)接口设置文本拖拽时的背板样式。
+该示例通过[selectedDragPreviewStyle()](#selecteddragpreviewstyle23)接口设置文本拖拽时的背板样式。
 
 从API version 23开始，新增selectedDragPreviewStyle接口。
 
@@ -2938,9 +2938,9 @@ struct SearchTest {
 
 ### 示例28（删除文本框内的最后一个字符）
 
-该示例通过调用[deleteBackward](ts-universal-attributes-text-style.md#deletebackward23)接口删除文本框内最后一个字符。
+该示例通过调用[deleteBackward()](ts-universal-attributes-text-style.md#deletebackward23)接口删除文本框内最后一个字符。
 
-从API version 23开始，新增[deleteBackward](ts-universal-attributes-text-style.md#deletebackward23)接口。
+从API version 23开始，新增[deleteBackward()](ts-universal-attributes-text-style.md#deletebackward23)接口。
 
 ``` typescript
 @Entry
@@ -2964,7 +2964,7 @@ struct Page {
 
 ### 示例29（设置文本排版方向）
 
-该示例通过[textDirection](#textdirection23)接口设置文本排版方向。
+该示例通过[textDirection()](#textdirection23)接口设置文本排版方向。
 
 从API version 23开始，新增textDirection接口。
 
@@ -3008,7 +3008,7 @@ struct SearchExample {
 
 ### 示例30（将指定范围的文字滚动到可视区内）
 
-本示例通过[scrollToVisible](./ts-universal-attributes-text-style.md#scrolltovisible23)将可视区外的文本滚动到可视区内。
+本示例通过[scrollToVisible()](./ts-universal-attributes-text-style.md#scrolltovisible23)将可视区外的文本滚动到可视区内。
 
 从API version 23开始，新增scrollToVisible接口。
 
@@ -3037,7 +3037,7 @@ struct SearchExample {
 
 ### 示例31（设置文本着色器效果）
 
-该示例通过[shaderStyle](#shaderstyle)接口实现对Search组件内文本着色效果。
+该示例通过[shaderStyle()](#shaderstyle)接口实现对Search组件内文本着色效果。
 
 从API版本26.0.0开始，新增shaderStyle接口。
 

@@ -38,7 +38,7 @@ textBackgroundStyle(style: TextBackgroundStyle)
 
 > **说明：**
 >
-> 从API version 12开始，该接口支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 从API version 12开始，该接口支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -73,7 +73,7 @@ attributeModifier(modifier: AttributeModifier\<ContainerSpanAttribute>)
 ## 示例
 ### 示例1（设置背景样式）
 
-从API version 11开始，该示例通过[textBackgroundStyle](#textbackgroundstyle)属性展示了文本设置背景样式的效果。
+从API version 11开始，该示例通过[textBackgroundStyle()](#textbackgroundstyle)属性展示了文本设置背景样式的效果。
 
 ```ts
 // xxx.ets
@@ -110,7 +110,7 @@ struct Index {
 
 ### 示例2（通过attributeModifier设置背景样式）
 
-从API version 12开始，该示例通过[attributeModifier](#attributemodifier12)属性展示了文本设置背景样式的效果。
+从API version 12开始，该示例通过[attributeModifier()](#attributemodifier12)属性展示了文本设置背景样式的效果。
 
 ```ts
 import { ContainerSpanModifier } from '@kit.ArkUI';

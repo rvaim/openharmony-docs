@@ -29,22 +29,22 @@
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
 | [ArkUI_StyledString](capi-arkui-nativemodule-arkui-styledstring.md) | ArkUI_StyledString | 定义文本组件支持的样式化字符串数据对象，支持为文本内容设置多种样式属性，适用于需要在Native侧构建和管理富文本展示的场景。 |
-| [OH_ArkUI_SpanStyle](capi-arkui-nativemodule-oh-arkui-spanstyle.md) | OH_ArkUI_SpanStyle | 定义属性字符串样式对象。 <br> 可以通过[OH_ArkUI_SpanStyle_Create](#oh_arkui_spanstyle_create)接口创建对应的属性字符串样式对象。 <br> 可以通过[OH_ArkUI_SpanStyle_Destroy](#oh_arkui_spanstyle_destroy)接口销毁属性字符串样式对象。 <br> 对象创建后通过[OH_ArkUI_SpanStyle_SetStart](#oh_arkui_spanstyle_setstart)和[OH_ArkUI_SpanStyle_SetLength](#oh_arkui_spanstyle_setlength)指定样式作用的范围。 <br> 对象创建后通过OH_ArkUI_SpanStyle_SetXXXStyle系列接口设置生效的具体样式，例如通过[OH_ArkUI_SpanStyle_SetTextStyle](#oh_arkui_spanstyle_settextstyle)设置字体样式效果。 |
-| [OH_ArkUI_ImageAttachment](capi-arkui-nativemodule-oh-arkui-imageattachment.md) | OH_ArkUI_ImageAttachment | 定义图片样式对象。 <br> 可以通过[OH_ArkUI_ImageAttachment_Create](#oh_arkui_imageattachment_create)接口创建对应的图片样式对象。 <br> 可以通过[OH_ArkUI_ImageAttachment_Destroy](#oh_arkui_imageattachment_destroy)接口销毁图片样式对象。 <br> 对象创建后通过OH_ArkUI_ImageAttachment_SetXXX系列接口设置生效的具体样式，例如通过[OH_ArkUI_ImageAttachment_SetPixelMap](#oh_arkui_imageattachment_setpixelmap)设置图片源。 |
-| [OH_ArkUI_CustomSpan](capi-arkui-nativemodule-oh-arkui-customspan.md) | OH_ArkUI_CustomSpan | 定义自定义绘制Span。 <br> 可以通过[OH_ArkUI_CustomSpan_Create](#oh_arkui_customspan_create)接口创建对应的自定义绘制Span对象。 <br> 可以通过[OH_ArkUI_CustomSpan_Destroy](#oh_arkui_customspan_destroy)接口销毁自定义绘制Span对象。 <br> 对象创建后通过[OH_ArkUI_CustomSpan_RegisterOnMeasureCallback](#oh_arkui_customspan_registeronmeasurecallback)和[OH_ArkUI_CustomSpan_RegisterOnDrawCallback](#oh_arkui_customspan_registerondrawcallback)接口注册绘制回调函数。 |
-| [OH_ArkUI_TextStyle](capi-arkui-nativemodule-oh-arkui-textstyle.md) | OH_ArkUI_TextStyle | 定义文本字体样式。 <br> 可以通过[OH_ArkUI_TextStyle_Create](#oh_arkui_textstyle_create)接口创建对应的文本字体样式对象。 <br> 可以通过[OH_ArkUI_TextStyle_Destroy](#oh_arkui_textstyle_destroy)接口销毁文本字体样式对象。 <br> 对象创建后通过OH_ArkUI_TextStyle_SetXXX系列接口设置生效的具体样式，例如通过[OH_ArkUI_TextStyle_SetFontColor](#oh_arkui_textstyle_setfontcolor)设置字体颜色。 |
-| [OH_ArkUI_ParagraphStyle](capi-arkui-nativemodule-oh-arkui-paragraphstyle.md) | OH_ArkUI_ParagraphStyle | 定义段落样式。 <br> 可以通过[OH_ArkUI_ParagraphStyle_Create](#oh_arkui_paragraphstyle_create)接口创建对应的段落样式对象。 <br> 可以通过[OH_ArkUI_ParagraphStyle_Destroy](#oh_arkui_paragraphstyle_destroy)接口销毁段落样式对象。 <br> 对象创建后通过OH_ArkUI_ParagraphStyle_SetXXX系列接口设置生效的具体样式，例如通过[OH_ArkUI_ParagraphStyle_SetTextAlign](#oh_arkui_paragraphstyle_settextalign)设置文本对齐方式。 |
-| [OH_ArkUI_GestureStyle](capi-arkui-nativemodule-oh-arkui-gesturestyle.md) | OH_ArkUI_GestureStyle | 定义事件手势样式。 <br> 可以通过[OH_ArkUI_GestureStyle_Create](#oh_arkui_gesturestyle_create)接口创建对应的事件手势样式对象。 <br> 可以通过[OH_ArkUI_GestureStyle_Destroy](#oh_arkui_gesturestyle_destroy)接口销毁事件手势样式对象。 <br> 对象创建后通过OH_ArkUI_GestureStyle_RegisterOnXXXCallback系列接口注册具体的事件回调，例如通过[OH_ArkUI_GestureStyle_RegisterOnClickCallback](#oh_arkui_gesturestyle_registeronclickcallback)注册点击事件回调。 |
-| [OH_ArkUI_TextShadowStyle](capi-arkui-nativemodule-oh-arkui-textshadowstyle.md) | OH_ArkUI_TextShadowStyle | 定义文本阴影样式。 <br> 可以通过[OH_ArkUI_TextShadowStyle_Create](#oh_arkui_textshadowstyle_create)接口创建对应的文本阴影样式对象。 <br> 可以通过[OH_ArkUI_TextShadowStyle_Destroy](#oh_arkui_textshadowstyle_destroy)接口销毁文本阴影样式对象。 <br> 对象创建后通过[OH_ArkUI_TextShadowStyle_SetTextShadow](#oh_arkui_textshadowstyle_settextshadow)接口设置生效的具体样式。 |
-| [OH_ArkUI_DecorationStyle](capi-arkui-nativemodule-oh-arkui-decorationstyle.md) | OH_ArkUI_DecorationStyle | 定义文本装饰线样式。 <br> 可以通过[OH_ArkUI_DecorationStyle_Create](#oh_arkui_decorationstyle_create)接口创建对应的文本装饰线样式对象。 <br> 可以通过[OH_ArkUI_DecorationStyle_Destroy](#oh_arkui_decorationstyle_destroy)接口销毁文本装饰线样式对象。 <br> 对象创建后通过OH_ArkUI_DecorationStyle_SetXXX系列接口设置生效的具体样式，例如通过[OH_ArkUI_DecorationStyle_SetTextDecorationType](#oh_arkui_decorationstyle_settextdecorationtype)设置装饰线类型。 |
-| [OH_ArkUI_BaselineOffsetStyle](capi-arkui-nativemodule-oh-arkui-baselineoffsetstyle.md) | OH_ArkUI_BaselineOffsetStyle | 定义基线偏移量样式。 <br> 可以通过[OH_ArkUI_BaselineOffsetStyle_Create](#oh_arkui_baselineoffsetstyle_create)接口创建对应的基线偏移量样式对象。 <br> 可以通过[OH_ArkUI_BaselineOffsetStyle_Destroy](#oh_arkui_baselineoffsetstyle_destroy)接口销毁基线偏移量样式对象。 <br> 对象创建后通过[OH_ArkUI_BaselineOffsetStyle_SetBaselineOffset](#oh_arkui_baselineoffsetstyle_setbaselineoffset)接口设置具体的基线偏移量值。 |
-| [OH_ArkUI_LetterSpacingStyle](capi-arkui-nativemodule-oh-arkui-letterspacingstyle.md) | OH_ArkUI_LetterSpacingStyle | 定义字符间距样式。 <br> 可以通过[OH_ArkUI_LetterSpacingStyle_Create](#oh_arkui_letterspacingstyle_create)接口创建对应的字符间距样式对象。 <br> 可以通过[OH_ArkUI_LetterSpacingStyle_Destroy](#oh_arkui_letterspacingstyle_destroy)接口销毁字符间距样式对象。 <br> 对象创建后通过[OH_ArkUI_LetterSpacingStyle_SetLetterSpacing](#oh_arkui_letterspacingstyle_setletterspacing)接口设置具体的字符间距值。 |
-| [OH_ArkUI_LineHeightStyle](capi-arkui-nativemodule-oh-arkui-lineheightstyle.md) | OH_ArkUI_LineHeightStyle | 定义行高样式。 <br> 可以通过[OH_ArkUI_LineHeightStyle_Create](#oh_arkui_lineheightstyle_create)接口创建对应的行高样式对象。 <br> 可以通过[OH_ArkUI_LineHeightStyle_Destroy](#oh_arkui_lineheightstyle_destroy)接口销毁行高样式对象。 <br> 对象创建后可以通过[OH_ArkUI_LineHeightStyle_SetLineHeight](#oh_arkui_lineheightstyle_setlineheight)接口设置具体的固定行高值。<br> 从API版本26.0.0开始，[OH_ArkUI_LineHeightStyle_SetLineHeightMultiple](#oh_arkui_lineheightstyle_setlineheightmultiple)接口设置具体的行高倍数值。 |
-| [OH_ArkUI_LineSpacingStyle](capi-arkui-nativemodule-oh-arkui-linespacingstyle.md) | OH_ArkUI_LineSpacingStyle | 定义行间距样式。 <br> 可以通过[OH_ArkUI_LineSpacingStyle_Create](#oh_arkui_linespacingstyle_create)接口创建对应的行间距样式对象。 <br> 可以通过[OH_ArkUI_LineSpacingStyle_Destroy](#oh_arkui_linespacingstyle_destroy)接口销毁行间距样式对象。 <br> 对象创建后可以通过[OH_ArkUI_LineSpacingStyle_SetLineSpacing](#oh_arkui_linespacingstyle_setlinespacing)接口设置具体的行间距值。<br> 可以通过[OH_ArkUI_LineSpacingStyle_SetOnlyBetweenLines](#oh_arkui_linespacingstyle_setonlybetweenlines)接口设置行间距是否只在行间生效。 |
-| [OH_ArkUI_UrlStyle](capi-arkui-nativemodule-oh-arkui-urlstyle.md) | OH_ArkUI_UrlStyle | 定义超链接样式。 <br> 可以通过[OH_ArkUI_UrlStyle_Create](#oh_arkui_urlstyle_create)接口创建对应的超链接样式对象。 <br> 可以通过[OH_ArkUI_UrlStyle_Destroy](#oh_arkui_urlstyle_destroy)接口销毁超链接样式对象。 <br> 对象创建后通过[OH_ArkUI_UrlStyle_SetUrl](#oh_arkui_urlstyle_seturl)接口设置链接地址。 |
-| [OH_ArkUI_BackgroundColorStyle](capi-arkui-nativemodule-oh-arkui-backgroundcolorstyle.md) | OH_ArkUI_BackgroundColorStyle | 定义背景颜色样式。 <br> 可以通过[OH_ArkUI_BackgroundColorStyle_Create](#oh_arkui_backgroundcolorstyle_create)接口创建对应的背景颜色样式对象。 <br> 可以通过[OH_ArkUI_BackgroundColorStyle_Destroy](#oh_arkui_backgroundcolorstyle_destroy)接口销毁背景颜色样式对象。 <br> 对象创建后通过[OH_ArkUI_BackgroundColorStyle_SetColor](#oh_arkui_backgroundcolorstyle_setcolor)和[OH_ArkUI_BackgroundColorStyle_SetRadius](#oh_arkui_backgroundcolorstyle_setradius)接口设置背景颜色和圆角。 |
-| [OH_ArkUI_UserDataSpan](capi-arkui-nativemodule-oh-arkui-userdataspan.md) | OH_ArkUI_UserDataSpan | 定义用户数据Span样式。 <br> 可以通过[OH_ArkUI_UserDataSpan_Create](#oh_arkui_userdataspan_create)接口创建对应的用户数据Span样式对象。 <br> 可以通过[OH_ArkUI_UserDataSpan_Destroy](#oh_arkui_userdataspan_destroy)接口销毁用户数据Span样式对象。 <br> 对象创建后通过[OH_ArkUI_UserDataSpan_SetUserData](#oh_arkui_userdataspan_setuserdata)接口绑定用户数据。 |
-| [OH_ArkUI_LeadingMarginSpanDrawInfo](capi-arkui-nativemodule-oh-arkui-leadingmarginspandrawinfo.md) | OH_ArkUI_LeadingMarginSpanDrawInfo | 定义段落缩进的自定义绘制信息。 <br> 可以通过[OH_ArkUI_LeadingMarginSpanDrawInfo_Create](#oh_arkui_leadingmarginspandrawinfo_create)接口创建对应的段落缩进的自定义绘制信息对象。 <br> 可以通过[OH_ArkUI_LeadingMarginSpanDrawInfo_Destroy](#oh_arkui_leadingmarginspandrawinfo_destroy)接口销毁段落缩进的自定义绘制信息对象。 <br> 对象用于在[OH_ArkUI_ParagraphStyle_RegisterOnDrawLeadingMarginCallback](#oh_arkui_paragraphstyle_registerondrawleadingmargincallback)注册的回调函数中，提供当前行的绘制上下文信息。 |
+| [OH_ArkUI_SpanStyle](capi-arkui-nativemodule-oh-arkui-spanstyle.md) | OH_ArkUI_SpanStyle | 定义属性字符串样式对象。 <br> 可以通过[OH_ArkUI_SpanStyle_Create()](#oh_arkui_spanstyle_create)接口创建对应的属性字符串样式对象。 <br> 可以通过[OH_ArkUI_SpanStyle_Destroy()](#oh_arkui_spanstyle_destroy)接口销毁属性字符串样式对象。 <br> 对象创建后通过[OH_ArkUI_SpanStyle_SetStart()](#oh_arkui_spanstyle_setstart)和[OH_ArkUI_SpanStyle_SetLength()](#oh_arkui_spanstyle_setlength)指定样式作用的范围。 <br> 对象创建后通过OH_ArkUI_SpanStyle_SetXXXStyle系列接口设置生效的具体样式，例如通过[OH_ArkUI_SpanStyle_SetTextStyle()](#oh_arkui_spanstyle_settextstyle)设置字体样式效果。 |
+| [OH_ArkUI_ImageAttachment](capi-arkui-nativemodule-oh-arkui-imageattachment.md) | OH_ArkUI_ImageAttachment | 定义图片样式对象。 <br> 可以通过[OH_ArkUI_ImageAttachment_Create()](#oh_arkui_imageattachment_create)接口创建对应的图片样式对象。 <br> 可以通过[OH_ArkUI_ImageAttachment_Destroy()](#oh_arkui_imageattachment_destroy)接口销毁图片样式对象。 <br> 对象创建后通过OH_ArkUI_ImageAttachment_SetXXX系列接口设置生效的具体样式，例如通过[OH_ArkUI_ImageAttachment_SetPixelMap()](#oh_arkui_imageattachment_setpixelmap)设置图片源。 |
+| [OH_ArkUI_CustomSpan](capi-arkui-nativemodule-oh-arkui-customspan.md) | OH_ArkUI_CustomSpan | 定义自定义绘制Span。 <br> 可以通过[OH_ArkUI_CustomSpan_Create()](#oh_arkui_customspan_create)接口创建对应的自定义绘制Span对象。 <br> 可以通过[OH_ArkUI_CustomSpan_Destroy()](#oh_arkui_customspan_destroy)接口销毁自定义绘制Span对象。 <br> 对象创建后通过[OH_ArkUI_CustomSpan_RegisterOnMeasureCallback()](#oh_arkui_customspan_registeronmeasurecallback)和[OH_ArkUI_CustomSpan_RegisterOnDrawCallback()](#oh_arkui_customspan_registerondrawcallback)接口注册绘制回调函数。 |
+| [OH_ArkUI_TextStyle](capi-arkui-nativemodule-oh-arkui-textstyle.md) | OH_ArkUI_TextStyle | 定义文本字体样式。 <br> 可以通过[OH_ArkUI_TextStyle_Create()](#oh_arkui_textstyle_create)接口创建对应的文本字体样式对象。 <br> 可以通过[OH_ArkUI_TextStyle_Destroy()](#oh_arkui_textstyle_destroy)接口销毁文本字体样式对象。 <br> 对象创建后通过OH_ArkUI_TextStyle_SetXXX系列接口设置生效的具体样式，例如通过[OH_ArkUI_TextStyle_SetFontColor()](#oh_arkui_textstyle_setfontcolor)设置字体颜色。 |
+| [OH_ArkUI_ParagraphStyle](capi-arkui-nativemodule-oh-arkui-paragraphstyle.md) | OH_ArkUI_ParagraphStyle | 定义段落样式。 <br> 可以通过[OH_ArkUI_ParagraphStyle_Create()](#oh_arkui_paragraphstyle_create)接口创建对应的段落样式对象。 <br> 可以通过[OH_ArkUI_ParagraphStyle_Destroy()](#oh_arkui_paragraphstyle_destroy)接口销毁段落样式对象。 <br> 对象创建后通过OH_ArkUI_ParagraphStyle_SetXXX系列接口设置生效的具体样式，例如通过[OH_ArkUI_ParagraphStyle_SetTextAlign()](#oh_arkui_paragraphstyle_settextalign)设置文本对齐方式。 |
+| [OH_ArkUI_GestureStyle](capi-arkui-nativemodule-oh-arkui-gesturestyle.md) | OH_ArkUI_GestureStyle | 定义事件手势样式。 <br> 可以通过[OH_ArkUI_GestureStyle_Create()](#oh_arkui_gesturestyle_create)接口创建对应的事件手势样式对象。 <br> 可以通过[OH_ArkUI_GestureStyle_Destroy()](#oh_arkui_gesturestyle_destroy)接口销毁事件手势样式对象。 <br> 对象创建后通过OH_ArkUI_GestureStyle_RegisterOnXXXCallback系列接口注册具体的事件回调，例如通过[OH_ArkUI_GestureStyle_RegisterOnClickCallback()](#oh_arkui_gesturestyle_registeronclickcallback)注册点击事件回调。 |
+| [OH_ArkUI_TextShadowStyle](capi-arkui-nativemodule-oh-arkui-textshadowstyle.md) | OH_ArkUI_TextShadowStyle | 定义文本阴影样式。 <br> 可以通过[OH_ArkUI_TextShadowStyle_Create()](#oh_arkui_textshadowstyle_create)接口创建对应的文本阴影样式对象。 <br> 可以通过[OH_ArkUI_TextShadowStyle_Destroy()](#oh_arkui_textshadowstyle_destroy)接口销毁文本阴影样式对象。 <br> 对象创建后通过[OH_ArkUI_TextShadowStyle_SetTextShadow()](#oh_arkui_textshadowstyle_settextshadow)接口设置生效的具体样式。 |
+| [OH_ArkUI_DecorationStyle](capi-arkui-nativemodule-oh-arkui-decorationstyle.md) | OH_ArkUI_DecorationStyle | 定义文本装饰线样式。 <br> 可以通过[OH_ArkUI_DecorationStyle_Create()](#oh_arkui_decorationstyle_create)接口创建对应的文本装饰线样式对象。 <br> 可以通过[OH_ArkUI_DecorationStyle_Destroy()](#oh_arkui_decorationstyle_destroy)接口销毁文本装饰线样式对象。 <br> 对象创建后通过OH_ArkUI_DecorationStyle_SetXXX系列接口设置生效的具体样式，例如通过[OH_ArkUI_DecorationStyle_SetTextDecorationType()](#oh_arkui_decorationstyle_settextdecorationtype)设置装饰线类型。 |
+| [OH_ArkUI_BaselineOffsetStyle](capi-arkui-nativemodule-oh-arkui-baselineoffsetstyle.md) | OH_ArkUI_BaselineOffsetStyle | 定义基线偏移量样式。 <br> 可以通过[OH_ArkUI_BaselineOffsetStyle_Create()](#oh_arkui_baselineoffsetstyle_create)接口创建对应的基线偏移量样式对象。 <br> 可以通过[OH_ArkUI_BaselineOffsetStyle_Destroy()](#oh_arkui_baselineoffsetstyle_destroy)接口销毁基线偏移量样式对象。 <br> 对象创建后通过[OH_ArkUI_BaselineOffsetStyle_SetBaselineOffset()](#oh_arkui_baselineoffsetstyle_setbaselineoffset)接口设置具体的基线偏移量值。 |
+| [OH_ArkUI_LetterSpacingStyle](capi-arkui-nativemodule-oh-arkui-letterspacingstyle.md) | OH_ArkUI_LetterSpacingStyle | 定义字符间距样式。 <br> 可以通过[OH_ArkUI_LetterSpacingStyle_Create()](#oh_arkui_letterspacingstyle_create)接口创建对应的字符间距样式对象。 <br> 可以通过[OH_ArkUI_LetterSpacingStyle_Destroy()](#oh_arkui_letterspacingstyle_destroy)接口销毁字符间距样式对象。 <br> 对象创建后通过[OH_ArkUI_LetterSpacingStyle_SetLetterSpacing()](#oh_arkui_letterspacingstyle_setletterspacing)接口设置具体的字符间距值。 |
+| [OH_ArkUI_LineHeightStyle](capi-arkui-nativemodule-oh-arkui-lineheightstyle.md) | OH_ArkUI_LineHeightStyle | 定义行高样式。 <br> 可以通过[OH_ArkUI_LineHeightStyle_Create()](#oh_arkui_lineheightstyle_create)接口创建对应的行高样式对象。 <br> 可以通过[OH_ArkUI_LineHeightStyle_Destroy()](#oh_arkui_lineheightstyle_destroy)接口销毁行高样式对象。 <br> 对象创建后可以通过[OH_ArkUI_LineHeightStyle_SetLineHeight()](#oh_arkui_lineheightstyle_setlineheight)接口设置具体的固定行高值。<br> 从API版本26.0.0开始，[OH_ArkUI_LineHeightStyle_SetLineHeightMultiple()](#oh_arkui_lineheightstyle_setlineheightmultiple)接口设置具体的行高倍数值。 |
+| [OH_ArkUI_LineSpacingStyle](capi-arkui-nativemodule-oh-arkui-linespacingstyle.md) | OH_ArkUI_LineSpacingStyle | 定义行间距样式。 <br> 可以通过[OH_ArkUI_LineSpacingStyle_Create()](#oh_arkui_linespacingstyle_create)接口创建对应的行间距样式对象。 <br> 可以通过[OH_ArkUI_LineSpacingStyle_Destroy()](#oh_arkui_linespacingstyle_destroy)接口销毁行间距样式对象。 <br> 对象创建后可以通过[OH_ArkUI_LineSpacingStyle_SetLineSpacing()](#oh_arkui_linespacingstyle_setlinespacing)接口设置具体的行间距值。<br> 可以通过[OH_ArkUI_LineSpacingStyle_SetOnlyBetweenLines()](#oh_arkui_linespacingstyle_setonlybetweenlines)接口设置行间距是否只在行间生效。 |
+| [OH_ArkUI_UrlStyle](capi-arkui-nativemodule-oh-arkui-urlstyle.md) | OH_ArkUI_UrlStyle | 定义超链接样式。 <br> 可以通过[OH_ArkUI_UrlStyle_Create()](#oh_arkui_urlstyle_create)接口创建对应的超链接样式对象。 <br> 可以通过[OH_ArkUI_UrlStyle_Destroy()](#oh_arkui_urlstyle_destroy)接口销毁超链接样式对象。 <br> 对象创建后通过[OH_ArkUI_UrlStyle_SetUrl()](#oh_arkui_urlstyle_seturl)接口设置链接地址。 |
+| [OH_ArkUI_BackgroundColorStyle](capi-arkui-nativemodule-oh-arkui-backgroundcolorstyle.md) | OH_ArkUI_BackgroundColorStyle | 定义背景颜色样式。 <br> 可以通过[OH_ArkUI_BackgroundColorStyle_Create()](#oh_arkui_backgroundcolorstyle_create)接口创建对应的背景颜色样式对象。 <br> 可以通过[OH_ArkUI_BackgroundColorStyle_Destroy()](#oh_arkui_backgroundcolorstyle_destroy)接口销毁背景颜色样式对象。 <br> 对象创建后通过[OH_ArkUI_BackgroundColorStyle_SetColor()](#oh_arkui_backgroundcolorstyle_setcolor)和[OH_ArkUI_BackgroundColorStyle_SetRadius()](#oh_arkui_backgroundcolorstyle_setradius)接口设置背景颜色和圆角。 |
+| [OH_ArkUI_UserDataSpan](capi-arkui-nativemodule-oh-arkui-userdataspan.md) | OH_ArkUI_UserDataSpan | 定义用户数据Span样式。 <br> 可以通过[OH_ArkUI_UserDataSpan_Create()](#oh_arkui_userdataspan_create)接口创建对应的用户数据Span样式对象。 <br> 可以通过[OH_ArkUI_UserDataSpan_Destroy()](#oh_arkui_userdataspan_destroy)接口销毁用户数据Span样式对象。 <br> 对象创建后通过[OH_ArkUI_UserDataSpan_SetUserData()](#oh_arkui_userdataspan_setuserdata)接口绑定用户数据。 |
+| [OH_ArkUI_LeadingMarginSpanDrawInfo](capi-arkui-nativemodule-oh-arkui-leadingmarginspandrawinfo.md) | OH_ArkUI_LeadingMarginSpanDrawInfo | 定义段落缩进的自定义绘制信息。 <br> 可以通过[OH_ArkUI_LeadingMarginSpanDrawInfo_Create()](#oh_arkui_leadingmarginspandrawinfo_create)接口创建对应的段落缩进的自定义绘制信息对象。 <br> 可以通过[OH_ArkUI_LeadingMarginSpanDrawInfo_Destroy()](#oh_arkui_leadingmarginspandrawinfo_destroy)接口销毁段落缩进的自定义绘制信息对象。 <br> 对象用于在[OH_ArkUI_ParagraphStyle_RegisterOnDrawLeadingMarginCallback()](#oh_arkui_paragraphstyle_registerondrawleadingmargincallback)注册的回调函数中，提供当前行的绘制上下文信息。 |
 | [ArkUI_TextLayoutManager](capi-arkui-nativemodule-arkui-textlayoutmanager.md) | ArkUI_TextLayoutManager | 定义文本布局管理器对象，用于对文本进行布局处理，适用于需要精细控制文本显示和排版效果的场景，可帮助开发者实现自定义的文本布局需求。 |
 
 ### 枚举
@@ -387,7 +387,7 @@ ArkUI_StyledString* OH_ArkUI_StyledString_Create(OH_Drawing_TypographyStyle* sty
 
 >**说明：**
 >
->当该对象不再使用时，调用[OH_ArkUI_StyledString_Destroy](#oh_arkui_styledstring_destroy)销毁它。
+>当该对象不再使用时，调用[OH_ArkUI_StyledString_Destroy()](#oh_arkui_styledstring_destroy)销毁它。
 
 **起始版本：** 12
 
@@ -395,8 +395,8 @@ ArkUI_StyledString* OH_ArkUI_StyledString_Create(OH_Drawing_TypographyStyle* sty
 
 | 参数项 | 描述                                                                                                                                                               |
 | -- |------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [OH_Drawing_TypographyStyle](../apis-arkgraphics2d/capi-drawing-oh-drawing-typographystyle.md)* style | 指向OH_Drawing_TypographyStyle的指针，由[OH_Drawing_CreateTypographyStyle](../apis-arkgraphics2d/capi-drawing-text-typography-h.md#oh_drawing_createtypographystyle)获取。 |
-| [OH_Drawing_FontCollection](../apis-arkgraphics2d/capi-drawing-oh-drawing-fontcollection.md)* collection | 指向OH_Drawing_FontCollection的指针，由[OH_Drawing_CreateFontCollection](../apis-arkgraphics2d/capi-drawing-font-collection-h.md#oh_drawing_createfontcollection)获取。                                                                                    |
+| [OH_Drawing_TypographyStyle](../apis-arkgraphics2d/capi-drawing-oh-drawing-typographystyle.md)* style | 指向OH_Drawing_TypographyStyle的指针，由[OH_Drawing_CreateTypographyStyle()](../apis-arkgraphics2d/capi-drawing-text-typography-h.md#oh_drawing_createtypographystyle)获取。 |
+| [OH_Drawing_FontCollection](../apis-arkgraphics2d/capi-drawing-oh-drawing-fontcollection.md)* collection | 指向OH_Drawing_FontCollection的指针，由[OH_Drawing_CreateFontCollection()](../apis-arkgraphics2d/capi-drawing-font-collection-h.md#oh_drawing_createfontcollection)获取。                                                                                    |
 
 **返回：**
 
@@ -434,7 +434,7 @@ void OH_ArkUI_StyledString_PushTextStyle(ArkUI_StyledString* handle, OH_Drawing_
 
 >**说明：**
 >
->调用此方法压入的样式，必须在使用完毕后调用[OH_ArkUI_StyledString_PopTextStyle](#oh_arkui_styledstring_poptextstyle)将其出栈。未出栈的样式会持续影响后续添加的文本排版。典型使用流程：PushTextStyle → AddText → PopTextStyle。
+>调用此方法压入的样式，必须在使用完毕后调用[OH_ArkUI_StyledString_PopTextStyle()](#oh_arkui_styledstring_poptextstyle)将其出栈。未出栈的样式会持续影响后续添加的文本排版。典型使用流程：PushTextStyle → AddText → PopTextStyle。
 
 **起始版本：** 12
 
@@ -443,7 +443,7 @@ void OH_ArkUI_StyledString_PushTextStyle(ArkUI_StyledString* handle, OH_Drawing_
 | 参数项 | 描述 |
 | -- | -- |
 | [ArkUI_StyledString](capi-arkui-nativemodule-arkui-styledstring.md)* handle | 指向ArkUI_StyledString对象的指针。 |
-| [OH_Drawing_TextStyle](../apis-arkgraphics2d/capi-drawing-oh-drawing-textstyle.md)* style | 指向[OH_Drawing_TextStyle](../apis-arkgraphics2d/capi-drawing-oh-drawing-textstyle.md)对象的指针，由[OH_Drawing_CreateTextStyle](../apis-arkgraphics2d/capi-drawing-text-typography-h.md#oh_drawing_createtextstyle)创建获取。 |
+| [OH_Drawing_TextStyle](../apis-arkgraphics2d/capi-drawing-oh-drawing-textstyle.md)* style | 指向[OH_Drawing_TextStyle](../apis-arkgraphics2d/capi-drawing-oh-drawing-textstyle.md)对象的指针，由[OH_Drawing_CreateTextStyle()](../apis-arkgraphics2d/capi-drawing-text-typography-h.md#oh_drawing_createtextstyle)创建获取。 |
 
 ### OH_ArkUI_StyledString_AddText()
 
@@ -453,7 +453,7 @@ void OH_ArkUI_StyledString_AddText(ArkUI_StyledString* handle, const char* conte
 
 **描述**
 
-基于当前格式化字符串样式添加对应的文本内容。所添加的文本将使用当前栈顶的排版样式，该样式由[OH_ArkUI_StyledString_PushTextStyle](#oh_arkui_styledstring_pushtextstyle)压入。当栈顶样式通过[OH_ArkUI_StyledString_PopTextStyle](#oh_arkui_styledstring_poptextstyle)出栈后，后续添加的文本将使用新的栈顶样式。
+基于当前格式化字符串样式添加对应的文本内容。所添加的文本将使用当前栈顶的排版样式，该样式由[OH_ArkUI_StyledString_PushTextStyle()](#oh_arkui_styledstring_pushtextstyle)压入。当栈顶样式通过[OH_ArkUI_StyledString_PopTextStyle()](#oh_arkui_styledstring_poptextstyle)出栈后，后续添加的文本将使用新的栈顶样式。
 
 **起始版本：** 12
 
@@ -476,7 +476,7 @@ void OH_ArkUI_StyledString_PopTextStyle(ArkUI_StyledString* handle)
 
 >**说明：**
 >
->此方法必须在[OH_ArkUI_StyledString_PushTextStyle](#oh_arkui_styledstring_pushtextstyle)之后调用，用于将之前压入的样式从栈中移除。对空栈调用此方法不产生效果。
+>此方法必须在[OH_ArkUI_StyledString_PushTextStyle()](#oh_arkui_styledstring_pushtextstyle)之后调用，用于将之前压入的样式从栈中移除。对空栈调用此方法不产生效果。
 
 **起始版本：** 12
 
@@ -545,7 +545,7 @@ ArkUI_StyledString_Descriptor* OH_ArkUI_StyledString_Descriptor_Create(void)
 
 >**说明：**
 >
->当该对象不再使用时，调用[OH_ArkUI_StyledString_Descriptor_Destroy](#oh_arkui_styledstring_descriptor_destroy)销毁它。
+>当该对象不再使用时，调用[OH_ArkUI_StyledString_Descriptor_Destroy()](#oh_arkui_styledstring_descriptor_destroy)销毁它。
 
 **起始版本：** 14
 
@@ -662,7 +662,7 @@ ArkUI_StyledString_Descriptor* OH_ArkUI_StyledString_Descriptor_CreateWithString
 
 >**说明：**
 >
->当该对象不再使用时，调用[OH_ArkUI_StyledString_Descriptor_Destroy](#oh_arkui_styledstring_descriptor_destroy)销毁它。
+>当该对象不再使用时，调用[OH_ArkUI_StyledString_Descriptor_Destroy()](#oh_arkui_styledstring_descriptor_destroy)销毁它。
 
 **起始版本：** 24
 
@@ -671,7 +671,7 @@ ArkUI_StyledString_Descriptor* OH_ArkUI_StyledString_Descriptor_CreateWithString
 | 参数项 | 描述 |
 | -- | -- |
 | const char* value | 属性字符串的纯文本内容。 |
-| const [OH_ArkUI_SpanStyle](capi-arkui-nativemodule-oh-arkui-spanstyle.md)** styles | 属性字符串的样式集合，指向[OH_ArkUI_SpanStyle](capi-arkui-nativemodule-oh-arkui-spanstyle.md)对象数组的指针。数组中每个OH_ArkUI_SpanStyle对象需先调用[OH_ArkUI_SpanStyle_SetStart](#oh_arkui_spanstyle_setstart)和[OH_ArkUI_SpanStyle_SetLength](#oh_arkui_spanstyle_setlength)设置样式作用的范围。 |
+| const [OH_ArkUI_SpanStyle](capi-arkui-nativemodule-oh-arkui-spanstyle.md)** styles | 属性字符串的样式集合，指向[OH_ArkUI_SpanStyle](capi-arkui-nativemodule-oh-arkui-spanstyle.md)对象数组的指针。数组中每个OH_ArkUI_SpanStyle对象需先调用[OH_ArkUI_SpanStyle_SetStart()](#oh_arkui_spanstyle_setstart)和[OH_ArkUI_SpanStyle_SetLength()](#oh_arkui_spanstyle_setlength)设置样式作用的范围。 |
 | int32_t length | 样式对象数组的数量。取值范围[0, +∞)，需与传入的styles指针所指向的数组实际长度一致。 |
 
 **返回：**
@@ -692,7 +692,7 @@ ArkUI_StyledString_Descriptor* OH_ArkUI_StyledString_Descriptor_CreateWithImageA
 
 >**说明：**
 >
->当该对象不再使用时，调用[OH_ArkUI_StyledString_Descriptor_Destroy](#oh_arkui_styledstring_descriptor_destroy)销毁它。
+>当该对象不再使用时，调用[OH_ArkUI_StyledString_Descriptor_Destroy()](#oh_arkui_styledstring_descriptor_destroy)销毁它。
 
 **起始版本：** 24
 
@@ -720,7 +720,7 @@ ArkUI_StyledString_Descriptor* OH_ArkUI_StyledString_Descriptor_CreateWithCustom
 
 >**说明：**
 >
->当该对象不再使用时，调用[OH_ArkUI_StyledString_Descriptor_Destroy](#oh_arkui_styledstring_descriptor_destroy)销毁它。
+>当该对象不再使用时，调用[OH_ArkUI_StyledString_Descriptor_Destroy()](#oh_arkui_styledstring_descriptor_destroy)销毁它。
 
 **起始版本：** 24
 
@@ -983,7 +983,7 @@ ArkUI_ErrorCode OH_ArkUI_StyledString_Descriptor_ReplaceStyle(ArkUI_StyledString
 
 **描述**
 
-替换属性字符串指定范围内的样式。与[OH_ArkUI_StyledString_Descriptor_SetStyle](#oh_arkui_styledstring_descriptor_setstyle)的区别：ReplaceStyle会清除指定范围内所有类型的已有样式后设置新样式；SetStyle为指定范围设置样式，只替换同类型的已有样式，不影响其他类型的样式。建议需要完全替换已有样式时使用ReplaceStyle，需要叠加设置样式时使用SetStyle。
+替换属性字符串指定范围内的样式。与[OH_ArkUI_StyledString_Descriptor_SetStyle()](#oh_arkui_styledstring_descriptor_setstyle)的区别：ReplaceStyle会清除指定范围内所有类型的已有样式后设置新样式；SetStyle为指定范围设置样式，只替换同类型的已有样式，不影响其他类型的样式。建议需要完全替换已有样式时使用ReplaceStyle，需要叠加设置样式时使用SetStyle。
 
 **起始版本：** 24
 
@@ -992,7 +992,7 @@ ArkUI_ErrorCode OH_ArkUI_StyledString_Descriptor_ReplaceStyle(ArkUI_StyledString
 | 参数项 | 描述 |
 | -- | -- |
 | [ArkUI_StyledString_Descriptor](capi-arkui-nativemodule-arkui-styledstring-descriptor.md)* descriptor | 指向[ArkUI_StyledString_Descriptor](capi-arkui-nativemodule-arkui-styledstring-descriptor.md)对象的指针。 |
-| const [OH_ArkUI_SpanStyle](capi-arkui-nativemodule-oh-arkui-spanstyle.md)* spanStyle | 指向[OH_ArkUI_SpanStyle](capi-arkui-nativemodule-oh-arkui-spanstyle.md)对象的指针。 <br>                  需先调用[OH_ArkUI_SpanStyle_SetStart](#oh_arkui_spanstyle_setstart)和[OH_ArkUI_SpanStyle_SetLength](#oh_arkui_spanstyle_setlength)在该对象中设置目标范围。 |
+| const [OH_ArkUI_SpanStyle](capi-arkui-nativemodule-oh-arkui-spanstyle.md)* spanStyle | 指向[OH_ArkUI_SpanStyle](capi-arkui-nativemodule-oh-arkui-spanstyle.md)对象的指针。 <br>                  需先调用[OH_ArkUI_SpanStyle_SetStart()](#oh_arkui_spanstyle_setstart)和[OH_ArkUI_SpanStyle_SetLength()](#oh_arkui_spanstyle_setlength)在该对象中设置目标范围。 |
 
 **返回：**
 
@@ -1008,7 +1008,7 @@ ArkUI_ErrorCode OH_ArkUI_StyledString_Descriptor_SetStyle(ArkUI_StyledString_Des
 
 **描述**
 
-为属性字符串指定范围设置新样式。与[OH_ArkUI_StyledString_Descriptor_ReplaceStyle](#oh_arkui_styledstring_descriptor_replacestyle)的区别：SetStyle为指定范围设置样式，只替换同类型的已有样式，不影响其他类型的样式，适用于叠加设置样式的场景；ReplaceStyle会清除指定范围内所有类型的已有样式后设置新样式，适用于完全替换已有样式的场景。
+为属性字符串指定范围设置新样式。与[OH_ArkUI_StyledString_Descriptor_ReplaceStyle()](#oh_arkui_styledstring_descriptor_replacestyle)的区别：SetStyle为指定范围设置样式，只替换同类型的已有样式，不影响其他类型的样式，适用于叠加设置样式的场景；ReplaceStyle会清除指定范围内所有类型的已有样式后设置新样式，适用于完全替换已有样式的场景。
 
 **起始版本：** 24
 
@@ -1017,7 +1017,7 @@ ArkUI_ErrorCode OH_ArkUI_StyledString_Descriptor_SetStyle(ArkUI_StyledString_Des
 | 参数项 | 描述 |
 | -- | -- |
 | [ArkUI_StyledString_Descriptor](capi-arkui-nativemodule-arkui-styledstring-descriptor.md)* descriptor | 指向[ArkUI_StyledString_Descriptor](capi-arkui-nativemodule-arkui-styledstring-descriptor.md)对象的指针。 |
-| const [OH_ArkUI_SpanStyle](capi-arkui-nativemodule-oh-arkui-spanstyle.md)* spanStyle | 指向[OH_ArkUI_SpanStyle](capi-arkui-nativemodule-oh-arkui-spanstyle.md)对象的指针。需先调用[OH_ArkUI_SpanStyle_SetStart](#oh_arkui_spanstyle_setstart)和[OH_ArkUI_SpanStyle_SetLength](#oh_arkui_spanstyle_setlength)在该对象中设置目标范围。 |
+| const [OH_ArkUI_SpanStyle](capi-arkui-nativemodule-oh-arkui-spanstyle.md)* spanStyle | 指向[OH_ArkUI_SpanStyle](capi-arkui-nativemodule-oh-arkui-spanstyle.md)对象的指针。需先调用[OH_ArkUI_SpanStyle_SetStart()](#oh_arkui_spanstyle_setstart)和[OH_ArkUI_SpanStyle_SetLength()](#oh_arkui_spanstyle_setlength)在该对象中设置目标范围。 |
 
 **返回：**
 
@@ -1174,7 +1174,7 @@ ArkUI_ErrorCode OH_ArkUI_StyledString_Descriptor_InvalidateCustomSpan(const ArkU
 
 >**说明：**
 >
->调用该接口会立即触发通过[OH_ArkUI_CustomSpan_RegisterOnDrawCallback](#oh_arkui_customspan_registerondrawcallback)注册在自定义绘制Span上的回调函数。
+>调用该接口会立即触发通过[OH_ArkUI_CustomSpan_RegisterOnDrawCallback()](#oh_arkui_customspan_registerondrawcallback)注册在自定义绘制Span上的回调函数。
 
 **起始版本：** 24
 
@@ -1202,7 +1202,7 @@ OH_ArkUI_TextStyle* OH_ArkUI_TextStyle_Create()
 
 >**说明：**
 >
->当该对象不再使用时，调用[OH_ArkUI_TextStyle_Destroy](#oh_arkui_textstyle_destroy)销毁它。
+>当该对象不再使用时，调用[OH_ArkUI_TextStyle_Destroy()](#oh_arkui_textstyle_destroy)销毁它。
 
 **起始版本：** 24
 
@@ -1644,7 +1644,7 @@ OH_ArkUI_SpanStyle* OH_ArkUI_SpanStyle_Create()
 
 >**说明：**
 >
->当该对象不再使用时，调用[OH_ArkUI_SpanStyle_Destroy](#oh_arkui_spanstyle_destroy)销毁它。
+>当该对象不再使用时，调用[OH_ArkUI_SpanStyle_Destroy()](#oh_arkui_spanstyle_destroy)销毁它。
 
 **起始版本：** 24
 
@@ -1714,7 +1714,7 @@ ArkUI_ErrorCode OH_ArkUI_SpanStyle_SetStart(OH_ArkUI_SpanStyle* spanStyle, int32
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_ArkUI_SpanStyle](capi-arkui-nativemodule-oh-arkui-spanstyle.md)* spanStyle | 指向[OH_ArkUI_SpanStyle](capi-arkui-nativemodule-oh-arkui-spanstyle.md)对象的指针。 |
-| int32_t start | 属性字符串样式对象的起始位置，需与[OH_ArkUI_SpanStyle_SetLength](#oh_arkui_spanstyle_setlength)配合使用以指定样式作用的范围。取值范围[0, 属性字符串的长度]，超出范围时按0处理。 |
+| int32_t start | 属性字符串样式对象的起始位置，需与[OH_ArkUI_SpanStyle_SetLength()](#oh_arkui_spanstyle_setlength)配合使用以指定样式作用的范围。取值范围[0, 属性字符串的长度]，超出范围时按0处理。 |
 
 **返回：**
 
@@ -1764,7 +1764,7 @@ ArkUI_ErrorCode OH_ArkUI_SpanStyle_SetLength(OH_ArkUI_SpanStyle* spanStyle, int3
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_ArkUI_SpanStyle](capi-arkui-nativemodule-oh-arkui-spanstyle.md)* spanStyle | 指向[OH_ArkUI_SpanStyle](capi-arkui-nativemodule-oh-arkui-spanstyle.md)对象的指针。 |
-| int32_t length | 属性字符串样式对象的长度，需与[OH_ArkUI_SpanStyle_SetStart](#oh_arkui_spanstyle_setstart)配合使用以指定样式作用的范围。取值范围[0, 属性字符串的长度与参数start的差值]。当length的值小于0或超出字符串长度与start的差值时，按字符串长度与start的差值处理。 |
+| int32_t length | 属性字符串样式对象的长度，需与[OH_ArkUI_SpanStyle_SetStart()](#oh_arkui_spanstyle_setstart)配合使用以指定样式作用的范围。取值范围[0, 属性字符串的长度与参数start的差值]。当length的值小于0或超出字符串长度与start的差值时，按字符串长度与start的差值处理。 |
 
 **返回：**
 
@@ -2515,7 +2515,7 @@ OH_ArkUI_LeadingMarginSpanDrawInfo* OH_ArkUI_LeadingMarginSpanDrawInfo_Create()
 
 >**说明：**
 >
->当该对象不再使用时，调用[OH_ArkUI_LeadingMarginSpanDrawInfo_Destroy](#oh_arkui_leadingmarginspandrawinfo_destroy)销毁它。
+>当该对象不再使用时，调用[OH_ArkUI_LeadingMarginSpanDrawInfo_Destroy()](#oh_arkui_leadingmarginspandrawinfo_destroy)销毁它。
 
 **起始版本：** 24
 
@@ -2955,7 +2955,7 @@ OH_ArkUI_ParagraphStyle* OH_ArkUI_ParagraphStyle_Create()
 
 >**说明：**
 >
->当该对象不再使用时，调用[OH_ArkUI_ParagraphStyle_Destroy](#oh_arkui_paragraphstyle_destroy)销毁它。
+>当该对象不再使用时，调用[OH_ArkUI_ParagraphStyle_Destroy()](#oh_arkui_paragraphstyle_destroy)销毁它。
 
 **起始版本：** 24
 
@@ -3595,7 +3595,7 @@ OH_ArkUI_GestureStyle* OH_ArkUI_GestureStyle_Create()
 
 >**说明：**
 >
->当该对象不再使用时，调用[OH_ArkUI_GestureStyle_Destroy](#oh_arkui_gesturestyle_destroy)销毁它。
+>当该对象不再使用时，调用[OH_ArkUI_GestureStyle_Destroy()](#oh_arkui_gesturestyle_destroy)销毁它。
 
 **起始版本：** 24
 
@@ -3710,7 +3710,7 @@ OH_ArkUI_TextShadowStyle* OH_ArkUI_TextShadowStyle_Create()
 
 >**说明：**
 >
->当该对象不再使用时，调用[OH_ArkUI_TextShadowStyle_Destroy](#oh_arkui_textshadowstyle_destroy)销毁它。
+>当该对象不再使用时，调用[OH_ArkUI_TextShadowStyle_Destroy()](#oh_arkui_textshadowstyle_destroy)销毁它。
 
 **起始版本：** 24
 
@@ -3803,7 +3803,7 @@ OH_ArkUI_DecorationStyle* OH_ArkUI_DecorationStyle_Create()
 
 >**说明：**
 >
->当该对象不再使用时，调用[OH_ArkUI_DecorationStyle_Destroy](#oh_arkui_decorationstyle_destroy)销毁它。
+>当该对象不再使用时，调用[OH_ArkUI_DecorationStyle_Destroy()](#oh_arkui_decorationstyle_destroy)销毁它。
 
 **起始版本：** 24
 
@@ -4093,7 +4093,7 @@ OH_ArkUI_BaselineOffsetStyle* OH_ArkUI_BaselineOffsetStyle_Create()
 
 >**说明：**
 >
->当该对象不再使用时，调用[OH_ArkUI_BaselineOffsetStyle_Destroy](#oh_arkui_baselineoffsetstyle_destroy)销毁它。
+>当该对象不再使用时，调用[OH_ArkUI_BaselineOffsetStyle_Destroy()](#oh_arkui_baselineoffsetstyle_destroy)销毁它。
 
 **起始版本：** 24
 
@@ -4183,7 +4183,7 @@ OH_ArkUI_LetterSpacingStyle* OH_ArkUI_LetterSpacingStyle_Create()
 
 >**说明：**
 >
->当该对象不再使用时，调用[OH_ArkUI_LetterSpacingStyle_Destroy](#oh_arkui_letterspacingstyle_destroy)销毁它。
+>当该对象不再使用时，调用[OH_ArkUI_LetterSpacingStyle_Destroy()](#oh_arkui_letterspacingstyle_destroy)销毁它。
 
 **起始版本：** 24
 
@@ -4273,7 +4273,7 @@ OH_ArkUI_LineHeightStyle* OH_ArkUI_LineHeightStyle_Create()
 
 >**说明：**
 >
->当该对象不再使用时，调用[OH_ArkUI_LineHeightStyle_Destroy](#oh_arkui_lineheightstyle_destroy)销毁它。
+>当该对象不再使用时，调用[OH_ArkUI_LineHeightStyle_Destroy()](#oh_arkui_lineheightstyle_destroy)销毁它。
 
 **起始版本：** 24
 
@@ -4313,7 +4313,7 @@ ArkUI_ErrorCode OH_ArkUI_LineHeightStyle_SetLineHeight(OH_ArkUI_LineHeightStyle*
 
 >**说明：**
 >
->与[OH_ArkUI_LineHeightStyle_SetLineHeightMultiple](#oh_arkui_lineheightstyle_setlineheightmultiple)同时设置时，仅lineHeightMultiple生效，lineHeight不生效。lineHeightMultiple小于0时不生效，此时使用lineHeight设置行高。
+>与[OH_ArkUI_LineHeightStyle_SetLineHeightMultiple()](#oh_arkui_lineheightstyle_setlineheightmultiple)同时设置时，仅lineHeightMultiple生效，lineHeight不生效。lineHeightMultiple小于0时不生效，此时使用lineHeight设置行高。
 
 **起始版本：** 24
 
@@ -4322,7 +4322,7 @@ ArkUI_ErrorCode OH_ArkUI_LineHeightStyle_SetLineHeight(OH_ArkUI_LineHeightStyle*
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_ArkUI_LineHeightStyle](capi-arkui-nativemodule-oh-arkui-lineheightstyle.md)* lineHeightStyle | 指向[OH_ArkUI_LineHeightStyle](capi-arkui-nativemodule-oh-arkui-lineheightstyle.md)对象的指针。 |
-| float lineHeight | 固定行高值，单位为vp。与[OH_ArkUI_LineHeightStyle_SetLineHeightMultiple](#oh_arkui_lineheightstyle_setlineheightmultiple)同时设置时，仅lineHeightMultiple生效，lineHeight不生效，lineHeightMultiple小于0时不生效，此时使用lineHeight设置行高。取值范围(-∞, +∞)，负值表示自适应字体大小。 |
+| float lineHeight | 固定行高值，单位为vp。与[OH_ArkUI_LineHeightStyle_SetLineHeightMultiple()](#oh_arkui_lineheightstyle_setlineheightmultiple)同时设置时，仅lineHeightMultiple生效，lineHeight不生效，lineHeightMultiple小于0时不生效，此时使用lineHeight设置行高。取值范围(-∞, +∞)，负值表示自适应字体大小。 |
 
 **返回：**
 
@@ -4482,7 +4482,7 @@ OH_ArkUI_LineSpacingStyle* OH_ArkUI_LineSpacingStyle_Create()
 
 > **说明：**
 > 
-> 当该对象不再使用时，调用[OH_ArkUI_LineSpacingStyle_Destroy](#oh_arkui_linespacingstyle_destroy)销毁它。
+> 当该对象不再使用时，调用[OH_ArkUI_LineSpacingStyle_Destroy()](#oh_arkui_linespacingstyle_destroy)销毁它。
 
 **起始版本：** 26.0.0
 
@@ -4522,7 +4522,7 @@ ArkUI_ErrorCode OH_ArkUI_LineSpacingStyle_SetLineSpacing(OH_ArkUI_LineSpacingSty
 
 >**说明：**
 >
->与[OH_ArkUI_LineHeightStyle_SetLineHeightMultiple](#oh_arkui_lineheightstyle_setlineheightmultiple)同时设置时，仅lineHeightMultiple生效，行间距不生效。lineHeightMultiple小于0时不生效，此时行间距正常生效。
+>与[OH_ArkUI_LineHeightStyle_SetLineHeightMultiple()](#oh_arkui_lineheightstyle_setlineheightmultiple)同时设置时，仅lineHeightMultiple生效，行间距不生效。lineHeightMultiple小于0时不生效，此时行间距正常生效。
 
 **起始版本：** 26.0.0
 
@@ -4531,7 +4531,7 @@ ArkUI_ErrorCode OH_ArkUI_LineSpacingStyle_SetLineSpacing(OH_ArkUI_LineSpacingSty
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_ArkUI_LineSpacingStyle](capi-arkui-nativemodule-oh-arkui-linespacingstyle.md)* lineSpacingStyle | 指向[OH_ArkUI_LineSpacingStyle](capi-arkui-nativemodule-oh-arkui-linespacingstyle.md)对象的指针。 |
-| float lineSpacing | 行间距值，单位为vp。取值范围(-∞, +∞)。与[OH_ArkUI_LineHeightStyle_SetLineHeightMultiple](#oh_arkui_lineheightstyle_setlineheightmultiple)同时设置时，仅lineHeightMultiple生效，行间距不生效。lineHeightMultiple小于0时不生效，此时行间距正常生效。 |
+| float lineSpacing | 行间距值，单位为vp。取值范围(-∞, +∞)。与[OH_ArkUI_LineHeightStyle_SetLineHeightMultiple()](#oh_arkui_lineheightstyle_setlineheightmultiple)同时设置时，仅lineHeightMultiple生效，行间距不生效。lineHeightMultiple小于0时不生效，此时行间距正常生效。 |
 
 **返回：**
 
@@ -4626,7 +4626,7 @@ OH_ArkUI_BackgroundColorStyle* OH_ArkUI_BackgroundColorStyle_Create()
 
 >**说明：**
 >
->当该对象不再使用时，调用[OH_ArkUI_BackgroundColorStyle_Destroy](#oh_arkui_backgroundcolorstyle_destroy)销毁它。
+>当该对象不再使用时，调用[OH_ArkUI_BackgroundColorStyle_Destroy()](#oh_arkui_backgroundcolorstyle_destroy)销毁它。
 
 **起始版本：** 24
 
@@ -4888,7 +4888,7 @@ OH_ArkUI_UrlStyle* OH_ArkUI_UrlStyle_Create()
 
 >**说明：**
 >
->当该对象不再使用时，调用[OH_ArkUI_UrlStyle_Destroy](#oh_arkui_urlstyle_destroy)销毁它。
+>当该对象不再使用时，调用[OH_ArkUI_UrlStyle_Destroy()](#oh_arkui_urlstyle_destroy)销毁它。
 
 **起始版本：** 24
 
@@ -4980,7 +4980,7 @@ OH_ArkUI_UserDataSpan* OH_ArkUI_UserDataSpan_Create()
 
 >**说明：**
 >
->当该对象不再使用时，调用[OH_ArkUI_UserDataSpan_Destroy](#oh_arkui_userdataspan_destroy)销毁它。
+>当该对象不再使用时，调用[OH_ArkUI_UserDataSpan_Destroy()](#oh_arkui_userdataspan_destroy)销毁它。
 
 **起始版本：** 24
 
@@ -5074,7 +5074,7 @@ OH_ArkUI_CustomSpan* OH_ArkUI_CustomSpan_Create()
 
 >**说明：**
 >
->当该对象不再使用时，调用[OH_ArkUI_CustomSpan_Destroy](#oh_arkui_customspan_destroy)销毁它。
+>当该对象不再使用时，调用[OH_ArkUI_CustomSpan_Destroy()](#oh_arkui_customspan_destroy)销毁它。
 
 **起始版本：** 24
 
@@ -5164,7 +5164,7 @@ OH_ArkUI_ImageAttachment* OH_ArkUI_ImageAttachment_Create()
 
 >**说明：**
 >
->当该对象不再使用时，调用[OH_ArkUI_ImageAttachment_Destroy](#oh_arkui_imageattachment_destroy)销毁它。
+>当该对象不再使用时，调用[OH_ArkUI_ImageAttachment_Destroy()](#oh_arkui_imageattachment_destroy)销毁它。
 
 **起始版本：** 24
 
@@ -5204,7 +5204,7 @@ ArkUI_ErrorCode OH_ArkUI_ImageAttachment_SetPixelMap(OH_ArkUI_ImageAttachment* i
 
 >**说明：**
 >
->与[OH_ArkUI_ImageAttachment_SetResource](#oh_arkui_imageattachment_setresource)同时设置时，后设置的生效。
+>与[OH_ArkUI_ImageAttachment_SetResource()](#oh_arkui_imageattachment_setresource)同时设置时，后设置的生效。
 
 **起始版本：** 24
 
@@ -5258,7 +5258,7 @@ ArkUI_ErrorCode OH_ArkUI_ImageAttachment_SetResource(OH_ArkUI_ImageAttachment* i
 
 >**说明：**
 >
->与[OH_ArkUI_ImageAttachment_SetPixelMap](#oh_arkui_imageattachment_setpixelmap)同时设置时，后设置的生效。
+>与[OH_ArkUI_ImageAttachment_SetPixelMap()](#oh_arkui_imageattachment_setpixelmap)同时设置时，后设置的生效。
 
 **起始版本：** 24
 
@@ -5670,7 +5670,7 @@ ArkUI_ErrorCode OH_ArkUI_ImageAttachment_SetColorFilter(OH_ArkUI_ImageAttachment
 
 >**说明：**
 >
->与[OH_ArkUI_ImageAttachment_SetDrawingColorFilter](#oh_arkui_imageattachment_setdrawingcolorfilter)同时设置时，后设置的生效。
+>与[OH_ArkUI_ImageAttachment_SetDrawingColorFilter()](#oh_arkui_imageattachment_setdrawingcolorfilter)同时设置时，后设置的生效。
 
 **起始版本：** 24
 
@@ -5727,7 +5727,7 @@ ArkUI_ErrorCode OH_ArkUI_ImageAttachment_SetDrawingColorFilter(OH_ArkUI_ImageAtt
 
 >**说明：**
 >
->与[OH_ArkUI_ImageAttachment_SetColorFilter](#oh_arkui_imageattachment_setcolorfilter)同时设置时，后设置的生效。
+>与[OH_ArkUI_ImageAttachment_SetColorFilter()](#oh_arkui_imageattachment_setcolorfilter)同时设置时，后设置的生效。
 
 **起始版本：** 24
 
@@ -5781,7 +5781,7 @@ ArkUI_ErrorCode OH_ArkUI_ImageAttachment_SetSyncLoad(OH_ArkUI_ImageAttachment* i
 
 >**说明：**
 >
->此属性仅在通过[OH_ArkUI_ImageAttachment_SetResource](#oh_arkui_imageattachment_setresource)设置图片源为资源地址时生效。
+>此属性仅在通过[OH_ArkUI_ImageAttachment_SetResource()](#oh_arkui_imageattachment_setresource)设置图片源为资源地址时生效。
 
 **起始版本：** 24
 
@@ -6275,7 +6275,7 @@ OH_Drawing_Range** outActualCharRange);
 
 **描述**
 
-获取由指定字符索引范围所生成的字形索引范围以及实际的字符索引范围。例如文本为“世界Hello”，其中文本“世”的字形索引范围为[0, 1]，一个汉字占三个字符，所以其对应的字符索引范围为[0, 3]。如果指定的字符索引范围是[0, 1]，但无法解析出三分之一个汉字，所以实际的字符索引范围是[0, 3]。outGlyphRange、outActualCharRange返回的[OH_Drawing_Range](../apis-arkgraphics2d/capi-drawing-oh-drawing-range.md)对象在使用完成后，需通过[OH_Drawing_ReleaseRangeBuffer](../apis-arkgraphics2d/capi-drawing-text-typography-h.md#oh_drawing_releaserangebuffer)释放。
+获取由指定字符索引范围所生成的字形索引范围以及实际的字符索引范围。例如文本为“世界Hello”，其中文本“世”的字形索引范围为[0, 1]，一个汉字占三个字符，所以其对应的字符索引范围为[0, 3]。如果指定的字符索引范围是[0, 1]，但无法解析出三分之一个汉字，所以实际的字符索引范围是[0, 3]。outGlyphRange、outActualCharRange返回的[OH_Drawing_Range](../apis-arkgraphics2d/capi-drawing-oh-drawing-range.md)对象在使用完成后，需通过[OH_Drawing_ReleaseRangeBuffer()](../apis-arkgraphics2d/capi-drawing-text-typography-h.md#oh_drawing_releaserangebuffer)释放。
 
 **起始版本：** 24
 
@@ -6303,7 +6303,7 @@ OH_Drawing_Range** outActualGlyphRange)
 
 **描述**
 
-获取由指定字形索引范围所生成的字符索引范围以及实际的字形索引范围。例如文本为“世界Hello”，其字形索引范围为[0, 7]，一个汉字占三个字符，所以其对应的字符索引范围为[0, 11]。如果指定的索引范围是[0, 11]，但字形一共只有7个，所以实际的字形索引范围是[0, 7]。outCharRange、outActualGlyphRange返回的[OH_Drawing_Range](../apis-arkgraphics2d/capi-drawing-oh-drawing-range.md)对象在使用完成后，需通过[OH_Drawing_ReleaseRangeBuffer](../apis-arkgraphics2d/capi-drawing-text-typography-h.md#oh_drawing_releaserangebuffer)释放。
+获取由指定字形索引范围所生成的字符索引范围以及实际的字形索引范围。例如文本为“世界Hello”，其字形索引范围为[0, 7]，一个汉字占三个字符，所以其对应的字符索引范围为[0, 11]。如果指定的索引范围是[0, 11]，但字形一共只有7个，所以实际的字形索引范围是[0, 7]。outCharRange、outActualGlyphRange返回的[OH_Drawing_Range](../apis-arkgraphics2d/capi-drawing-oh-drawing-range.md)对象在使用完成后，需通过[OH_Drawing_ReleaseRangeBuffer()](../apis-arkgraphics2d/capi-drawing-text-typography-h.md#oh_drawing_releaserangebuffer)释放。
 
 **起始版本：** 24
 
@@ -6363,7 +6363,7 @@ OH_Drawing_Range** outGlyphRange, OH_Drawing_Range** outActualCharRange)
 
 > **说明：**
 >
-> outGlyphRange、outActualCharRange返回的[OH_Drawing_Range](../apis-arkgraphics2d/capi-drawing-oh-drawing-range.md)对象在使用完成后，需通过[OH_Drawing_ReleaseRangeBuffer](../apis-arkgraphics2d/capi-drawing-text-typography-h.md#oh_drawing_releaserangebuffer)释放。
+> outGlyphRange、outActualCharRange返回的[OH_Drawing_Range](../apis-arkgraphics2d/capi-drawing-oh-drawing-range.md)对象在使用完成后，需通过[OH_Drawing_ReleaseRangeBuffer()](../apis-arkgraphics2d/capi-drawing-text-typography-h.md#oh_drawing_releaserangebuffer)释放。
 
 **起始版本：** 26.0.0
 
@@ -6396,7 +6396,7 @@ OH_Drawing_Range** outCharRange, OH_Drawing_Range** outActualGlyphRange)
 
 > **说明：**
 >
-> outCharRange、outActualGlyphRange返回的[OH_Drawing_Range](../apis-arkgraphics2d/capi-drawing-oh-drawing-range.md)对象在使用完成后，需通过[OH_Drawing_ReleaseRangeBuffer](../apis-arkgraphics2d/capi-drawing-text-typography-h.md#oh_drawing_releaserangebuffer)释放。
+> outCharRange、outActualGlyphRange返回的[OH_Drawing_Range](../apis-arkgraphics2d/capi-drawing-oh-drawing-range.md)对象在使用完成后，需通过[OH_Drawing_ReleaseRangeBuffer()](../apis-arkgraphics2d/capi-drawing-text-typography-h.md#oh_drawing_releaserangebuffer)释放。
 
 **起始版本：** 26.0.0
 

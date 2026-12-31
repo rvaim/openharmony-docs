@@ -6,7 +6,7 @@
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
 
-属性字符串是用于灵活应用和管理文本样式的对象，支持文本样式的序列化存储、跨进程传递和自定义样式扩展等功能。该对象可通过TextController中的[setStyledString](ts-basic-components-text.md#setstyledstring12)方法与Text组件绑定，也可通过RichEditorStyledStringController中的[setStyledString](ts-basic-components-richeditor.md#setstyledstring12)方法与RichEditor组件绑定，适用于需要在应用中持久化或跨组件共享复杂文本样式的场景。
+属性字符串是用于灵活应用和管理文本样式的对象，支持文本样式的序列化存储、跨进程传递和自定义样式扩展等功能。该对象可通过TextController中的[setStyledString()](ts-basic-components-text.md#setstyledstring12)方法与Text组件绑定，也可通过RichEditorStyledStringController中的[setStyledString()](ts-basic-components-richeditor.md#setstyledstring12)方法与RichEditor组件绑定，适用于需要在应用中持久化或跨组件共享复杂文本样式的场景。
 
 >  **说明：**
 >

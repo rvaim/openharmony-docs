@@ -2008,8 +2008,8 @@ export default class EntryAbility extends UIAbility{
 
       windowStage.loadContent('pages/Index', (err, data) => {
         let uiContext: UIContext = windowStage.getMainWindowSync().getUIContext();
-        let currentKeyboardAvoidMode = uiContext.getKeyboardAvoidMode();
-        console.info("KeyboardAvoidMode:", JSON.stringify(currentKeyboardAvoidMode));
+        const avoidMode: KeyboardAvoidMode = uiContext.getKeyboardAvoidMode();
+        console.info('testTag', 'current keyboard avoid mode: ' + JSON.stringify(avoidMode));
       });
     }
 }
@@ -4364,7 +4364,7 @@ getMagnifier(): Magnifier
 
 **示例：**
 
-参考[Magnifier](arkts-apis-uicontext-magnifier.md)的[bind](arkts-apis-uicontext-magnifier.md#bind)接口示例。
+参考[Magnifier](arkts-apis-uicontext-magnifier.md)的[bind()](arkts-apis-uicontext-magnifier.md#bind)接口示例。
 
 ## setCustomKeyboardContinueFeature<sup>23+</sup>
 

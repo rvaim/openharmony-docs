@@ -34,9 +34,9 @@ registerFont(options: FontOptions): void
 
 > **说明：**
 >
-> - 从API version 9开始支持，从API version 18开始废弃，建议使用[registerFont](arkts-apis-uicontext-font.md#registerfont)替代。registerFont需要先通过[UIContext](arkts-apis-uicontext-uicontext.md)中的[getFont](arkts-apis-uicontext-uicontext.md#getfont)方法获取[Font](arkts-apis-uicontext-font.md)对象，然后通过该对象进行调用。且直接使用registerFont可能导致[UI上下文不明确](../../ui/arkts-global-interface.md#ui上下文不明确)的问题。
+> - 从API version 9开始支持，从API version 18开始废弃，建议使用[registerFont()](arkts-apis-uicontext-font.md#registerfont)替代。registerFont需要先通过[UIContext](arkts-apis-uicontext-uicontext.md)中的[getFont()](arkts-apis-uicontext-uicontext.md#getfont)方法获取[Font](arkts-apis-uicontext-font.md)对象，然后通过该对象进行调用。且直接使用registerFont可能导致[UI上下文不明确](../../ui/arkts-global-interface.md#ui上下文不明确)的问题。
 >
-> - 从API version 10开始，可以通过使用[UIContext](arkts-apis-uicontext-uicontext.md)中的[getFont](arkts-apis-uicontext-uicontext.md#getfont)方法获取当前UI上下文关联的[Font](arkts-apis-uicontext-font.md)对象。
+> - 从API version 10开始，可以通过使用[UIContext](arkts-apis-uicontext-uicontext.md)中的[getFont()](arkts-apis-uicontext-uicontext.md#getfont)方法获取当前UI上下文关联的[Font](arkts-apis-uicontext-font.md)对象。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -63,7 +63,7 @@ registerFont(options: FontOptions): void
 
 > **说明：**
 >
-> 直接使用font可能导致[UI上下文不明确](../../ui/arkts-global-interface.md#ui上下文不明确)的问题，推荐通过使用[UIContext](./arkts-apis-uicontext-uicontext.md)中的[getFont](./arkts-apis-uicontext-uicontext.md#getfont)方法获取当前UI上下文关联的[Font](arkts-apis-uicontext-font.md)对象。
+> 直接使用font可能导致[UI上下文不明确](../../ui/arkts-global-interface.md#ui上下文不明确)的问题，推荐通过使用[UIContext](./arkts-apis-uicontext-uicontext.md)中的[getFont()](./arkts-apis-uicontext-uicontext.md#getfont)方法获取当前UI上下文关联的[Font](arkts-apis-uicontext-font.md)对象。
 
 **示例：**
 
@@ -128,7 +128,7 @@ struct FontExample {
 ```
 > **说明：**
 >
-> 应用若需全局使用自定义字体，请在EntryAbility.ets文件的[onWindowStageCreate](../apis-ability-kit/js-apis-app-ability-uiAbility.md#onwindowstagecreate)生命周期中，通过[windowStage.loadContent](arkts-apis-window-Window.md#loadcontent9)回调注册。
+> 应用若需全局使用自定义字体，请在EntryAbility.ets文件的[onWindowStageCreate()](../apis-ability-kit/js-apis-app-ability-uiAbility.md#onwindowstagecreate)生命周期中，通过[windowStage.loadContent](arkts-apis-window-Window.md#loadcontent9)回调注册。
 >
 > 在HSP工程中，不推荐采用相对路径的方式注册自定义字体，详见[通过$r访问HSP中的资源](../../quick-start/in-app-hsp.md)。
 
@@ -144,9 +144,9 @@ getSystemFontList(): Array\<string>
 
 > **说明：**
 >
-> - 从API version 10开始支持，从API version 18开始废弃，建议使用[getSystemFontList](arkts-apis-uicontext-font.md#getsystemfontlist)替代。getSystemFontList需要先通过[UIContext](arkts-apis-uicontext-uicontext.md)中的[getFont](arkts-apis-uicontext-uicontext.md#getfont)方法获取[Font](arkts-apis-uicontext-font.md)对象，然后通过该对象进行调用。且直接使用getSystemFontList可能导致[UI上下文不明确](../../ui/arkts-global-interface.md#ui上下文不明确)的问题。
+> - 从API version 10开始支持，从API version 18开始废弃，建议使用[getSystemFontList()](arkts-apis-uicontext-font.md#getsystemfontlist)替代。getSystemFontList需要先通过[UIContext](arkts-apis-uicontext-uicontext.md)中的[getFont()](arkts-apis-uicontext-uicontext.md#getfont)方法获取[Font](arkts-apis-uicontext-font.md)对象，然后通过该对象进行调用。且直接使用getSystemFontList可能导致[UI上下文不明确](../../ui/arkts-global-interface.md#ui上下文不明确)的问题。
 >
-> - 从API version 10开始，可以通过使用[UIContext](arkts-apis-uicontext-uicontext.md)中的[getFont](arkts-apis-uicontext-uicontext.md#getfont)方法获取当前UI上下文关联的[Font](arkts-apis-uicontext-font.md)对象。
+> - 从API version 10开始，可以通过使用[UIContext](arkts-apis-uicontext-uicontext.md)中的[getFont()](arkts-apis-uicontext-uicontext.md#getfont)方法获取当前UI上下文关联的[Font](arkts-apis-uicontext-font.md)对象。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -162,7 +162,7 @@ getSystemFontList(): Array\<string>
 
 > **说明：**
 >
-> 直接使用font可能导致[UI上下文不明确](../../ui/arkts-global-interface.md#ui上下文不明确)的问题，推荐通过使用[UIContext](arkts-apis-uicontext-uicontext.md)中的[getFont](arkts-apis-uicontext-uicontext.md#getfont)方法获取当前UI上下文关联的[Font](arkts-apis-uicontext-font.md)对象。
+> 直接使用font可能导致[UI上下文不明确](../../ui/arkts-global-interface.md#ui上下文不明确)的问题，推荐通过使用[UIContext](arkts-apis-uicontext-uicontext.md)中的[getFont()](arkts-apis-uicontext-uicontext.md#getfont)方法获取当前UI上下文关联的[Font](arkts-apis-uicontext-font.md)对象。
 
 **示例：**
 
@@ -200,9 +200,9 @@ getFontByName(fontName: string): FontInfo
 
 > **说明：**
 >
-> - 从API version 10开始支持，从API version 18开始废弃，建议使用[getFontByName](arkts-apis-uicontext-font.md#getfontbyname)替代。getFontByName需要先通过[UIContext](arkts-apis-uicontext-uicontext.md)中的[getFont](arkts-apis-uicontext-uicontext.md#getfont)方法获取[Font](arkts-apis-uicontext-font.md)对象，然后通过该对象进行调用。且直接使用getFontByName可能导致[UI上下文不明确](../../ui/arkts-global-interface.md#ui上下文不明确)的问题。
+> - 从API version 10开始支持，从API version 18开始废弃，建议使用[getFontByName()](arkts-apis-uicontext-font.md#getfontbyname)替代。getFontByName需要先通过[UIContext](arkts-apis-uicontext-uicontext.md)中的[getFont()](arkts-apis-uicontext-uicontext.md#getfont)方法获取[Font](arkts-apis-uicontext-font.md)对象，然后通过该对象进行调用。且直接使用getFontByName可能导致[UI上下文不明确](../../ui/arkts-global-interface.md#ui上下文不明确)的问题。
 >
-> - 从API version 10开始，可以通过使用[UIContext](arkts-apis-uicontext-uicontext.md)中的[getFont](arkts-apis-uicontext-uicontext.md#getfont)方法获取当前UI上下文关联的[Font](arkts-apis-uicontext-font.md)对象。
+> - 从API version 10开始，可以通过使用[UIContext](arkts-apis-uicontext-uicontext.md)中的[getFont()](arkts-apis-uicontext-uicontext.md#getfont)方法获取当前UI上下文关联的[Font](arkts-apis-uicontext-font.md)对象。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -249,14 +249,16 @@ getFontByName(fontName: string): FontInfo
 
 > **说明：**
 >
-> 直接使用font可能导致[UI上下文不明确](../../ui/arkts-global-interface.md#ui上下文不明确)的问题，推荐通过使用[UIContext](./arkts-apis-uicontext-uicontext.md)中的[getFont](./arkts-apis-uicontext-uicontext.md#getfont)方法获取当前UI上下文关联的[Font](arkts-apis-uicontext-font.md)对象。
+> 直接使用font可能导致[UI上下文不明确](../../ui/arkts-global-interface.md#ui上下文不明确)的问题，推荐通过使用[UIContext](./arkts-apis-uicontext-uicontext.md)中的[getFont()](./arkts-apis-uicontext-uicontext.md#getfont)方法获取当前UI上下文关联的[Font](arkts-apis-uicontext-font.md)对象。
 
 ```ts
 // xxx.ets
+import { font } from '@kit.ArkUI';
+
 @Entry
 @Component
 struct FontExample {
-  private fontInfo = this.getUIContext().getFont().getFontByName('');
+  private fontInfo: font.FontInfo | undefined = undefined;
 
   build() {
     Column() {
@@ -264,6 +266,10 @@ struct FontExample {
         .onClick(() => {
           this.fontInfo =
             this.getUIContext().getFont().getFontByName('HarmonyOS Sans Italic');
+          if (!this.fontInfo) {
+            console.error('getFontByName failed: font not found');
+            return;
+          }
           console.info('getFontByName(): path = ' + this.fontInfo.path);
           console.info('getFontByName(): postScriptName = ' + this.fontInfo.postScriptName);
           console.info('getFontByName(): fullName = ' + this.fontInfo.fullName);
@@ -286,11 +292,11 @@ getUIFontConfig() : UIFontConfig
 
 获取系统字体配置文件的UI字体配置信息。常用于需要分析或查看系统字体配置的场景，例如：字体管理工具、字体调试与诊断、字体配置信息展示等。
 
-该接口仅支持获取配置文件内的信息以及当UI上下文不明确时可能返回undefined，如需获取全量的字体配置信息，推荐使用字体引擎的[getSystemFontFullNamesByType](../apis-arkgraphics2d/js-apis-graphics-text.md#textgetsystemfontfullnamesbytype14)接口获取系统最新支持的字体列表数据。
+该接口仅支持获取配置文件内的信息以及当UI上下文不明确时可能返回undefined，如需获取全量的字体配置信息，推荐使用字体引擎的[getSystemFontFullNamesByType()](../apis-arkgraphics2d/js-apis-graphics-text.md#textgetsystemfontfullnamesbytype14)接口获取系统最新支持的字体列表数据。
 
 > **说明：**
 >
-> 需要先通过[UIContext](arkts-apis-uicontext-uicontext.md)中的[getFont](arkts-apis-uicontext-uicontext.md#getfont)方法获取[Font](arkts-apis-uicontext-font.md)对象，然后通过该对象进行调用。且直接使用getUIFontConfig可能导致[UI上下文不明确](../../ui/arkts-global-interface.md#ui上下文不明确)的问题。
+> 需要先通过[UIContext](arkts-apis-uicontext-uicontext.md)中的[getFont()](arkts-apis-uicontext-uicontext.md#getfont)方法获取[Font](arkts-apis-uicontext-font.md)对象，然后通过该对象进行调用。且直接使用getUIFontConfig可能导致[UI上下文不明确](../../ui/arkts-global-interface.md#ui上下文不明确)的问题。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 

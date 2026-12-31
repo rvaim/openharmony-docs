@@ -102,7 +102,7 @@ fontSize(value: Length)
 
 | 参数名 | 类型                         | 必填 | 说明                                                         |
 | ------ | ---------------------------- | ---- | ------------------------------------------------------------ |
-| value  | [Length](ts-types.md#length) | 是   | 字体大小。fontSize为number类型时，使用fp单位。字体默认大小16fp。不支持设置百分比字符串。<br>Wearable设备上默认值：15fp<br>**说明：**<br>配合[allowScale](#allowscale)属性使用时，需设置为fp单位。 |
+| value  | [Length](ts-types.md#length) | 是   | 字体大小。fontSize为number类型时，使用fp单位。字体默认大小16fp。不支持设置百分比字符串。<br>Wearable设备上默认值：15fp<br>**说明：**<br>配合[allowScale()](#allowscale)属性使用时，需设置为fp单位。 |
 
 ### fontWeight
 
@@ -138,7 +138,7 @@ fontFamily(value: string | Resource)
 
 | 参数名 | 类型                                                 | 必填 | 说明                                                         |
 | ------ | ---------------------------------------------------- | ---- | ------------------------------------------------------------ |
-| value  | string&nbsp;\|&nbsp;[Resource](ts-types.md#resource) | 是   | 字体列表。默认字体'HarmonyOS Sans'。<br>应用当前支持'HarmonyOS Sans'字体和注册自定义字体[loadFontSync](../../apis-arkgraphics2d/js-apis-graphics-text.md#loadfontsync)。<br>卡片当前仅支持'HarmonyOS Sans'字体。 |
+| value  | string&nbsp;\|&nbsp;[Resource](ts-types.md#resource) | 是   | 字体列表。默认字体'HarmonyOS Sans'。<br>应用当前支持'HarmonyOS Sans'字体和注册自定义字体[loadFontSync()](../../apis-arkgraphics2d/js-apis-graphics-text.md#loadfontsync)。<br>卡片当前仅支持'HarmonyOS Sans'字体。 |
 
 ### allowScale
 
@@ -156,7 +156,7 @@ allowScale(value: boolean)
 
 | 参数名 | 类型    | 必填 | 说明                                 |
 | ------ | ------- | ---- | ------------------------------------ |
-| value  | boolean | 是   | 是否允许文本缩放。<br>true：允许文本缩放；false：不允许文本缩放。<br>**说明：**<br>仅当[fontSize](#fontsize)为fp单位时生效。 |
+| value  | boolean | 是   | 是否允许文本缩放。<br>true：允许文本缩放；false：不允许文本缩放。<br>**说明：**<br>仅当[fontSize()](#fontsize)为fp单位时生效。 |
 
 ### marqueeUpdateStrategy<sup>12+</sup>
 
@@ -264,7 +264,7 @@ onStop(event:&nbsp;Callback&lt;void&gt;\| undefined)
 
 ### 示例1（跑马灯内容动态更新）
 
-该示例展示了跑马灯内容动态更新时的运行效果，主要涉及start、step、loop、fromStart、src等属性以及[marqueeUpdateStrategy](#marqueeupdatestrategy12)属性的设置。
+该示例展示了跑马灯内容动态更新时的运行效果，主要涉及start、step、loop、fromStart、src等属性以及[marqueeUpdateStrategy()](#marqueeupdatestrategy12)属性的设置。
 
 从API version 23开始，[MarqueeOptions](#marqueeoptions18对象说明)新增spacing、delay属性。
 
@@ -353,7 +353,7 @@ struct MarqueeExample {
 该示例通过变更跑马灯状态来触发onStop回调，回调触发后使停止计数器numberStop的值加1。
 
 
-从API版本26.0.0开始，新增[onStop](#onstop)接口。
+从API版本26.0.0开始，新增[onStop()](#onstop)接口。
 
 ```ts
 // xxx.ets

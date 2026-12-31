@@ -12,7 +12,7 @@ Text组件用于显示文本内容，支持设置字体样式、文本对齐、�
 >
 > - 该组件从API version 7开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 >
-> - 如需设置触摸文本组件外部时是否清除文本选中和手柄，可使用[setTextSelectionClearPolicy](../arkts-apis-uicontext-uicontext.md#settextselectionclearpolicy)接口。
+> - 如需设置触摸文本组件外部时是否清除文本选中和手柄，可使用[setTextSelectionClearPolicy()](../arkts-apis-uicontext-uicontext.md#settextselectionclearpolicy)接口。
 >
 > <!--RP3--><!--RP3End-->
 
@@ -51,8 +51,8 @@ Text(content?: string \| Resource, value?: TextOptions)
 | 属性 | 说明 |
 |------|------|
 | baselineOffset | 设置文本基线的偏移量。 |
-| halfLeading<sup>12+</sup> | 设置文本是否垂直居中。与[textVerticalAlign](#textverticalalign20)同时配置时，halfLeading不生效。 |
-| textAlign | 设置文本段落在水平方向的对齐方式。当[textOverflow](#textoverflow)设置为TextOverflow.MARQUEE且文本可滚动时，textAlign属性不生效。 |
+| halfLeading<sup>12+</sup> | 设置文本是否垂直居中。与[textVerticalAlign()](#textverticalalign20)同时配置时，halfLeading不生效。 |
+| textAlign | 设置文本段落在水平方向的对齐方式。当[textOverflow()](#textoverflow)设置为TextOverflow.MARQUEE且文本可滚动时，textAlign属性不生效。 |
 | textContentAlign<sup>21+</sup> | 设置文本内容区在组件内的垂直对齐方式。 |
 | textDirection<sup>23+</sup> | 指定文本排版方向。 |
 | textVerticalAlign<sup>20+</sup> | 设置文本段落在垂直方向的对齐方式。 |
@@ -186,7 +186,7 @@ bindSelectionMenu(spanType: TextSpanType, content: CustomBuilder, responseType: 
 
 设置自定义选择菜单。未通过该接口设置时，默认菜单类型为TextSpanType.TEXT，响应类型为TextResponseType.LONG_PRESS。
 
-bindSelectionMenu的长按响应时长为600ms，[bindContextMenu](ts-universal-attributes-menu.md#bindcontextmenu8)的长按响应时长为800ms，当两者同时绑定且触发方式均为长按时，优先响应bindSelectionMenu。
+bindSelectionMenu的长按响应时长为600ms，[bindContextMenu()](ts-universal-attributes-menu.md#bindcontextmenu8)的长按响应时长为800ms，当两者同时绑定且触发方式均为长按时，优先响应bindSelectionMenu。
 
 自定义菜单超长时，建议内部嵌套使用[Scroll](./ts-container-scroll.md)组件，避免键盘被遮挡。
 
@@ -194,15 +194,15 @@ bindSelectionMenu的长按响应时长为600ms，[bindContextMenu](ts-universal-
 
 如果要使用图片预览菜单，需要同时把spanType设置为TextSpanType.IMAGE，responseType设置为TextResponseType.LONG_PRESS，options中的menuType设置为MenuType.PREVIEW_MENU才会生效。
 
-当[copyOption](#copyoption9)为CopyOptions.None时，设置图片预览菜单将不会生效。
+当[copyOption()](#copyoption9)为CopyOptions.None时，设置图片预览菜单将不会生效。
 
 > **说明：**
 >
-> 该接口不支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 该接口不支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 >
-> 通过[editMenuOptions](#editmenuoptions12)设置文本选择菜单时，保留系统默认的风格，触发菜单弹出的条件不变。
+> 通过[editMenuOptions()](#editmenuoptions12)设置文本选择菜单时，保留系统默认的风格，触发菜单弹出的条件不变。
 >
-> 通过[bindSelectionMenu](#bindselectionmenu11)设置文本选择菜单时，风格由开发者定义，触发菜单弹出的条件由开发者定义。
+> 通过[bindSelectionMenu()](#bindselectionmenu11)设置文本选择菜单时，风格由开发者定义，触发菜单弹出的条件由开发者定义。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -261,13 +261,13 @@ copyOption(value: CopyOptions)
 
 设置组件是否支持文本复制粘贴。未通过该接口设置时，默认值为CopyOptions.None，不支持文本复制粘贴。
 
-多个属性的功能依赖copyOption的设置，包括[selection](#selection11)、[setTextSelection](#settextselection23)、[draggable](#draggable9)、[enableSelectedDataDetector](#enableselecteddatadetector22)、[textSelectable](#textselectable12)等，具体依赖条件请参考各属性说明。
+多个属性的功能依赖copyOption的设置，包括[selection()](#selection11)、[setTextSelection()](#settextselection23)、[draggable()](#draggable9)、[enableSelectedDataDetector()](#enableselecteddatadetector22)、[textSelectable()](#textselectable12)等，具体依赖条件请参考各属性说明。
 
 从API version 20开始，当Text组件执行复制操作时，会将HTML格式的内容添加到剪贴板中。
 
 - 当Text组件包含子组件时，仅支持[Span](ts-basic-components-span.md)和[ImageSpan](ts-basic-components-imagespan.md)子组件向剪贴板中添加HTML格式的内容。
 
-- 设置Text组件的属性字符串时，请参考属性字符串[toHtml](ts-universal-styled-string.md#tohtml14)接口文档，以了解支持转换为HTML的范围。
+- 设置Text组件的属性字符串时，请参考属性字符串[toHtml()](ts-universal-styled-string.md#tohtml14)接口文档，以了解支持转换为HTML的范围。
 
 设置copyOption为CopyOptions.InApp或者CopyOptions.LocalDevice时：
 
@@ -275,9 +275,9 @@ copyOption(value: CopyOptions)
 
 - 默认情况下，长按选中文本可拖拽。若要取消此功能，可将 `draggable` 设置为 `false`。
 
-- 若需要支持Ctrl+C复制，需同时设置[textSelectable](#textselectable12)为TextSelectableMode.SELECTABLE_FOCUSABLE。
+- 若需要支持Ctrl+C复制，需同时设置[textSelectable()](#textselectable12)为TextSelectableMode.SELECTABLE_FOCUSABLE。
 
-此时Text会监听onClick事件，手势事件为非冒泡事件，若需要单击Text组件区域响应父组件的单击手势事件，建议在父组件上使用[parallelGesture](ts-gesture-settings.md#parallelgesture)绑定手势识别，也可参考[示例7（设置文本识别）](#示例7设置文本识别)。
+此时Text会监听onClick事件，手势事件为非冒泡事件，若需要单击Text组件区域响应父组件的单击手势事件，建议在父组件上使用[parallelGesture()](ts-gesture-settings.md#parallelgesture)绑定手势识别，也可参考[示例7（设置文本识别）](#示例7设置文本识别)。
 
 由于卡片没有长按事件，此场景下长按文本，不会弹出文本选择菜单。
 
@@ -299,7 +299,7 @@ dataDetectorConfig(config: TextDataDetectorConfig)
 
 设置文本识别配置，可配置识别类型、实体显示样式，以及是否开启长按预览等。
 
-需配合[enableDataDetector](#enabledatadetector11)一起使用，设置enableDataDetector为true时，dataDetectorConfig的配置才能生效。
+需配合[enableDataDetector()](#enabledatadetector11)一起使用，设置enableDataDetector为true时，dataDetectorConfig的配置才能生效。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -311,7 +311,7 @@ dataDetectorConfig(config: TextDataDetectorConfig)
 
 | 参数名 | 类型                                                        | 必填 | 说明                                                         |
 | ------ | ----------------------------------------------------------- | ---- | ------------------------------------------------------------ |
-| config | [TextDataDetectorConfig](ts-text-common.md#textdatadetectorconfig11对象说明) | 是   | 文本识别配置对象，用于配置文本识别的具体行为。可配置识别类型（如电话号码、网址、邮箱、地址、日期等）、实体显示样式，以及是否开启长按预览等。需配合[enableDataDetector](#enabledatadetector11)一起使用。|
+| config | [TextDataDetectorConfig](ts-text-common.md#textdatadetectorconfig11对象说明) | 是   | 文本识别配置对象，用于配置文本识别的具体行为。可配置识别类型（如电话号码、网址、邮箱、地址、日期等）、实体显示样式，以及是否开启长按预览等。需配合[enableDataDetector()](#enabledatadetector11)一起使用。|
 
 ### decoration
 
@@ -343,7 +343,7 @@ draggable(value: boolean)
 
 设置选中文本拖拽效果。未通过该接口设置时，默认选中文本不可拖拽。
 
-不能和[onDragStart](ts-universal-events-drag-drop.md#ondragstart)事件同时使用。
+不能和[onDragStart()](ts-universal-events-drag-drop.md#ondragstart)事件同时使用。
 
 当draggable设置为true时，需配合[CopyOptions](ts-appendix-enums.md#copyoptions9)使用，设置copyOption为CopyOptions.InApp或者CopyOptions.LocalDevice，支持对选中文本的拖拽及复制到输入框。
 
@@ -363,13 +363,13 @@ editMenuOptions(editMenu: EditMenuOptions)
 
 设置自定义菜单扩展项，允许开发者设置扩展项的文本内容、图标、回调方法。
 
-调用[disableMenuItems](../arkts-apis-uicontext-textmenucontroller.md#disablemenuitems20)或[disableSystemServiceMenuItems](../arkts-apis-uicontext-textmenucontroller.md#disablesystemservicemenuitems20)接口屏蔽文本选择菜单内的系统服务菜单项时，editMenuOptions接口内回调方法[onCreateMenu](./ts-text-common.md#oncreatemenu12)的入参列表中不包含被屏蔽的菜单选项。
+调用[disableMenuItems()](../arkts-apis-uicontext-textmenucontroller.md#disablemenuitems20)或[disableSystemServiceMenuItems()](../arkts-apis-uicontext-textmenucontroller.md#disablesystemservicemenuitems20)接口屏蔽文本选择菜单内的系统服务菜单项时，editMenuOptions接口内回调方法[onCreateMenu()](./ts-text-common.md#oncreatemenu12)的入参列表中不包含被屏蔽的菜单选项。
 
 > **说明：**
 >
-> 通过[editMenuOptions](#editmenuoptions12)设置文本选择菜单时，保留系统默认的风格，触发菜单弹出的条件不变。
+> 通过[editMenuOptions()](#editmenuoptions12)设置文本选择菜单时，保留系统默认的风格，触发菜单弹出的条件不变。
 >
-> 通过[bindSelectionMenu](#bindselectionmenu11)设置文本选择菜单时，风格由开发者定义，触发菜单弹出的条件由开发者定义。
+> 通过[bindSelectionMenu()](#bindselectionmenu11)设置文本选择菜单时，风格由开发者定义，触发菜单弹出的条件由开发者定义。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -446,7 +446,7 @@ decoration:{
 >
 > - 设备底层需要具备文本识别能力，该接口才能生效。
 > 
-> - 当[textOverflow](#textoverflow)设置为TextOverflow.MARQUEE时，不进行文本特殊实体识别。
+> - 当[textOverflow()](#textoverflow)设置为TextOverflow.MARQUEE时，不进行文本特殊实体识别。
 <!--RP2--><!--RP2End-->
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
@@ -479,7 +479,7 @@ enableHapticFeedback(isEnabled: boolean)
 
 > **说明：**
 >
-> 从API version 18开始，该接口支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 从API version 18开始，该接口支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **原子化服务API：** 从API version 13开始，该接口支持在原子化服务中使用。
 
@@ -592,7 +592,7 @@ fontFamily(value: string | Resource)
 
 > **说明：**
 >
-> 可以使用[loadFontSync](../../apis-arkgraphics2d/js-apis-graphics-text.md#loadfontsync)注册自定义字体。
+> 可以使用[loadFontSync()](../../apis-arkgraphics2d/js-apis-graphics-text.md#loadfontsync)注册自定义字体。
 
 **卡片能力：** 从API version 9开始，该接口支持在ArkTS卡片中使用。
 
@@ -624,9 +624,9 @@ fontFeature(value: string)
 >
 > 不支持Text内同时存在文本内容和Span或ImageSpan子组件。如果同时存在，只显示Span或ImageSpan内的内容。
 >
-> 字体排版引擎会对开发者传入的宽度[width](ts-universal-attributes-size.md#width)进行向下取整，保证是整型像素后进行排版。如果向上取整，可能会出现文字右侧被截断。
+> 字体排版引擎会对开发者传入的宽度[width()](ts-universal-attributes-size.md#width)进行向下取整，保证是整型像素后进行排版。如果向上取整，可能会出现文字右侧被截断。
 >
-> 当多个Text组件在[Row](ts-container-row.md)容器内布局且没有设置具体的布局分配信息时，Text会以Row的最大尺寸进行布局。如果需要子组件主轴累加的尺寸不超过Row容器主轴的尺寸，可以设置[layoutWeight](ts-universal-attributes-size.md#layoutweight)或者是以[Flex](ts-universal-attributes-flex-layout.md)布局来约束子组件的主轴尺寸。
+> 当多个Text组件在[Row](ts-container-row.md)容器内布局且没有设置具体的布局分配信息时，Text会以Row的最大尺寸进行布局。如果需要子组件主轴累加的尺寸不超过Row容器主轴的尺寸，可以设置[layoutWeight()](ts-universal-attributes-size.md#layoutweight)或者是以[Flex](ts-universal-attributes-flex-layout.md)布局来约束子组件的主轴尺寸。
 >
 > 系统默认字体支持的liga连字：Th fb ff ffb ffh ffi ffk ffl fh fi fk fl rf rt rv rx ry。该连字特性常导致Span、属性字符串的效果不符合预期，关闭liga连字特性可以规避此问题。
 >
@@ -719,7 +719,7 @@ fontWeight(value: number \| FontWeight \| ResourceStr)
 
 fontWeight(weight: number \| FontWeight \| ResourceStr, options?: FontSettingOptions)
 
-设置文本字重，支持设置字体配置项。设置过大可能会在不同字体下有截断。[fontVariations](#fontvariations)属性的优先级高于本属性，同时设置时以fontVariations的值为准。未通过该接口设置时，默认文本字重为FontWeight.Normal。Wearable设备上默认文本字重为FontWeight.Regular。
+设置文本字重，支持设置字体配置项。设置过大可能会在不同字体下有截断。[fontVariations()](#fontvariations)属性的优先级高于本属性，同时设置时以fontVariations的值为准。未通过该接口设置时，默认文本字重为FontWeight.Normal。Wearable设备上默认文本字重为FontWeight.Regular。
 
 仅Text组件生效，其子组件不生效。<!--RP4--><!--RP4End-->
 
@@ -758,7 +758,7 @@ fontVariations(fontVariations: Array&lt;FontVariation&gt;)
 
 | 参数名 | 类型                                          | 必填 | 说明                                          |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------- |
-| fontVariations | Array&lt;[FontVariation](../../apis-arkgraphics2d/js-apis-graphics-text.md#fontvariation)&gt; | 是 | 可变字体的属性数组，数组成员为可变字体的各种属性。fontVariations属性的优先级高于[fontWeight](#fontweight12)。 |
+| fontVariations | Array&lt;[FontVariation](../../apis-arkgraphics2d/js-apis-graphics-text.md#fontvariation)&gt; | 是 | 可变字体的属性数组，数组成员为可变字体的各种属性。fontVariations属性的优先级高于[fontWeight()](#fontweight12)。 |
 
 ### halfLeading<sup>12+</sup>
 
@@ -768,7 +768,7 @@ halfLeading(halfLeading: boolean)
 
 > **说明：**
 >
-> 与[textVerticalAlign](#textverticalalign20)同时配置时，halfLeading不生效。
+> 与[textVerticalAlign()](#textverticalalign20)同时配置时，halfLeading不生效。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -780,7 +780,7 @@ halfLeading(halfLeading: boolean)
 
 | 参数名 | 类型                                          | 必填 | 说明                                          |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------- |
-| halfLeading | boolean | 是  | 设置文本是否垂直居中。与[textVerticalAlign](#textverticalalign20)同时配置时，halfLeading不生效。<br/>true表示将行间距平分至行的顶部与底部，false则不平分。 |
+| halfLeading | boolean | 是  | 设置文本是否垂直居中。与[textVerticalAlign()](#textverticalalign20)同时配置时，halfLeading不生效。<br/>true表示将行间距平分至行的顶部与底部，false则不平分。 |
 
 ### heightAdaptivePolicy<sup>10+</sup>
 
@@ -792,7 +792,7 @@ heightAdaptivePolicy(value: TextHeightAdaptivePolicy)
 
 ![](figures/heightAdaptivePolicy-flowchart.png)
 
-- MAX_LINES_FIRST模式：优先使用[maxLines](#maxlines)属性来调整文本高度。如果使用maxLines属性的布局大小超过了布局约束，则尝试在[minFontSize](#minfontsize)和[maxFontSize](#maxfontsize)的范围内缩小字体以显示更多文本。
+- MAX_LINES_FIRST模式：优先使用[maxLines()](#maxlines)属性来调整文本高度。如果使用maxLines属性的布局大小超过了布局约束，则尝试在[minFontSize()](#minfontsize)和[maxFontSize()](#maxfontsize)的范围内缩小字体以显示更多文本。
 
 - MIN_FONT_SIZE_FIRST模式：优先使用minFontSize属性来调整文本高度。如果使用minFontSize属性可以将文本布局在一行中，则尝试在minFontSize和maxFontSize的范围内增大字体并使用最大限度的字体大小在一行内显示，否则按minFontSize显示。
 
@@ -860,7 +860,7 @@ letterSpacing(value: number \| ResourceStr)
 
 lineBreakStrategy(strategy: LineBreakStrategy)
 
-设置折行规则。该属性在[wordBreak](#wordbreak11)不等于WordBreak.BREAK_ALL的时候生效，且不支持连词符。未通过该接口设置时，默认折行规则为LineBreakStrategy.GREEDY。
+设置折行规则。该属性在[wordBreak()](#wordbreak11)不等于WordBreak.BREAK_ALL的时候生效，且不支持连字符。未通过该接口设置时，默认折行规则为LineBreakStrategy.GREEDY。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -880,7 +880,7 @@ lineHeight(value: number \| string \| Resource)
 
 设置文本行高。
 
-当与[lineHeightMultiple](#lineheightmultiple22)同时设置且lineHeightMultiple使用有效值时，lineHeight的设置不生效，以lineHeightMultiple为准。
+当与[lineHeightMultiple()](#lineheightmultiple22)同时设置且lineHeightMultiple使用有效值时，lineHeight的设置不生效，以lineHeightMultiple为准。
 
 设置值不大于0时，不限制文本行高，由系统根据字体大小自适应计算行高。number类型时单位为fp。string类型支持number类型取值的字符串形式，可以附带单位，例如"10"、"10fp"。
 
@@ -910,7 +910,7 @@ lineHeightMultiple(value: number \| undefined)
 
 > **说明：**
 >
-> 当lineHeightMultiple使用有效值，且与[lineHeight](#lineheight)或[lineSpacing](#linespacing12)同时设置时，仅lineHeightMultiple生效。lineHeightMultiple小于0时，lineHeightMultiple不生效，使用[lineHeight](#lineheight)和[lineSpacing](#linespacing12)设置行高和行间距。
+> 当lineHeightMultiple使用有效值，且与[lineHeight()](#lineheight)或[lineSpacing()](#linespacing12)同时设置时，仅lineHeightMultiple生效。lineHeightMultiple小于0时，lineHeightMultiple不生效，使用[lineHeight()](#lineheight)和[lineSpacing()](#linespacing12)设置行高和行间距。
 
 **卡片能力：** 从API version 22开始，该接口支持在ArkTS卡片中使用。
 
@@ -932,7 +932,7 @@ lineSpacing(value: LengthMetrics)
 
 设置文本的行间距，设置值小于0时，取默认值0。未通过该接口设置时，默认行间距为0。
 
-当与[lineHeightMultiple](#lineheightmultiple22)同时设置且lineHeightMultiple使用有效值时，lineSpacing的设置不生效，以lineHeightMultiple为准。
+当与[lineHeightMultiple()](#lineheightmultiple22)同时设置且lineHeightMultiple使用有效值时，lineSpacing的设置不生效，以lineHeightMultiple为准。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -952,7 +952,7 @@ lineSpacing(value: LengthMetrics, options?: LineSpacingOptions)
 
 设置文本的行间距。当不配置LineSpacingOptions时，首行上方和尾行下方默认会有行间距。
 
-当与[lineHeightMultiple](#lineheightmultiple22)同时设置且lineHeightMultiple使用有效值时，lineSpacing的设置不生效，以lineHeightMultiple为准。
+当与[lineHeightMultiple()](#lineheightmultiple22)同时设置且lineHeightMultiple使用有效值时，lineSpacing的设置不生效，以lineHeightMultiple为准。
 
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
@@ -1013,11 +1013,11 @@ maxFontSize(value: number \| string \| Resource)
 
 string类型支持number类型取值的字符串形式，可以附带单位，例如"10"、"10fp"。
 
-需配合[minFontSize](#minfontsize)以及[maxLines](#maxlines)或布局大小限制使用，单独设置不生效。
+需配合[minFontSize()](#minfontsize)以及[maxLines()](#maxlines)或布局大小限制使用，单独设置不生效。
 
 自适应字号生效时，fontSize设置不生效。
 
-maxFontSize小于等于0或者maxFontSize小于minFontSize时，自适应字号不生效，此时按照[fontSize](#fontsize)属性的值生效，未设置时按照其默认值生效。
+maxFontSize小于等于0或者maxFontSize小于minFontSize时，自适应字号不生效，此时按照[fontSize()](#fontsize)属性的值生效，未设置时按照其默认值生效。
 
 从API version 18开始支持在子组件和属性字符串上生效，未设置字号的部分会自适应。
 
@@ -1077,9 +1077,9 @@ selectedDragPreviewStyle(value: SelectedDragPreviewStyle \| undefined)
 
 maxLines(value: number)
 
-设置文本的最大行数。与[minLines](#minlines22)同时配置时，最小行数显示范围不会超过maxLines设置的限制。
+设置文本的最大行数。与[minLines()](#minlines22)同时配置时，最小行数显示范围不会超过maxLines设置的限制。
 
-默认情况下，文本是自动折行的，如果指定此属性，则文本最多不会超过指定的行数。如果有多余的文本，可以通过[textOverflow](#textoverflow)来指定截断方式。
+默认情况下，文本是自动折行的，如果指定此属性，则文本最多不会超过指定的行数。如果有多余的文本，可以通过[textOverflow()](#textoverflow)来指定截断方式。
 
 **卡片能力：** 从API version 9开始，该接口支持在ArkTS卡片中使用。
 
@@ -1119,11 +1119,11 @@ minFontSize(value: number \| string \| Resource)
 
 string类型支持number类型取值的字符串形式，可以附带单位，例如"10"、"10fp"。
 
-需配合[maxFontSize](#maxfontsize)以及[maxLines](#maxlines)或布局大小限制使用，单独设置不生效。
+需配合[maxFontSize()](#maxfontsize)以及[maxLines()](#maxlines)或布局大小限制使用，单独设置不生效。
 
 自适应字号生效时，fontSize设置不生效。
 
-minFontSize小于或等于0时，自适应字号不生效，此时按照[fontSize](#fontsize)属性的值生效，未设置时按照其默认值生效。
+minFontSize小于或等于0时，自适应字号不生效，此时按照[fontSize()](#fontsize)属性的值生效，未设置时按照其默认值生效。
 
 从API version 18开始，支持在子组件和属性字符串上生效，未设置字号的部分会自适应。
 
@@ -1143,7 +1143,7 @@ minFontSize小于或等于0时，自适应字号不生效，此时按照[fontSiz
 
 minLineHeight(value: LengthMetrics \| undefined)
 
-设置文本的最小行高，设置值不大于0时，取默认值0。当[maxLineHeight](#maxlineheight22)的设置值小于minLineHeight时，maxLineHeight会按照minLineHeight的值生效。
+设置文本的最小行高，设置值不大于0时，取默认值0。当[maxLineHeight()](#maxlineheight22)的设置值小于minLineHeight时，maxLineHeight会按照minLineHeight的值生效。
 
 **卡片能力：** 从API version 22开始，该接口支持在ArkTS卡片中使用。
 
@@ -1167,9 +1167,9 @@ minLines(minLines: Optional\<number>)
 
 如果实际文本高度小于最小行数对应的高度，最后显示高度为最小行数对应的高度。
 
-与[maxLines](#maxlines)同时配置时，最小行数对应的显示高度不会超过最大行数对应的高度限制。
+与[maxLines()](#maxlines)同时配置时，最小行数对应的显示高度不会超过最大行数对应的高度限制。
 
-如果文本设置了[constraintSize](ts-universal-attributes-size.md#constraintsize)，那么组件最后显示高度会在[constraintSize](ts-universal-attributes-size.md#constraintsize)约束内。
+如果文本设置了[constraintSize()](ts-universal-attributes-size.md#constraintsize)，那么组件最后显示高度会在[constraintSize()](ts-universal-attributes-size.md#constraintsize)约束内。
 
 **卡片能力：** 从API version 22开始，该接口支持在ArkTS卡片中使用。
 
@@ -1183,7 +1183,7 @@ minLines(minLines: Optional\<number>)
 
 | 参数名 | 类型                                      | 必填 | 说明                                                         |
 | ------ | ----------------------------------------- | ---- | ------------------------------------------------------------ |
-| minLines  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<number> | 是   | 文本最小行数。<br/>取值范围：[0, INT32_MAX]<br/>设置的值小于0时按0处理。<br/>值为undefined时，最小行数无限制。<br/>**说明：** <br/>与[maxLines](#maxlines)同时配置时，最小行数对应的显示高度不会超过最大行数对应的高度限制。 |
+| minLines  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<number> | 是   | 文本最小行数。<br/>取值范围：[0, INT32_MAX]<br/>设置的值小于0时按0处理。<br/>值为undefined时，最小行数无限制。<br/>**说明：** <br/>与[maxLines()](#maxlines)同时配置时，最小行数对应的显示高度不会超过最大行数对应的高度限制。 |
 
 ### includeFontPadding<sup>23+</sup>
 
@@ -1191,7 +1191,7 @@ includeFontPadding(include: Optional\<boolean>)
 
 设置是否在首行和尾行增加间距以避免文字截断。不通过该接口设置，默认不增加间距。
 
-从API版本26.1.0开始，该接口与[fallbackLineSpacing](#fallbacklinespacing23)支持通过module.json5中配置[metadata](../../../../application-dev/quick-start/module-structure.md#metadata对象内部结构)字段统一开启，两个能力同时生效，不支持单独开启。当应用完成配置且系统语言为小语种时，[Text](ts-basic-components-text.md)、[TextArea](ts-basic-components-textarea.md)、[TextInput](ts-basic-components-textinput.md)、[RichEditor](ts-basic-components-richeditor.md)、[Search](ts-basic-components-search.md)等文本类组件在未显式设置对应属性时默认按true处理；组件显式设置的值优先于metadata开关；未配置metadata的应用行为不变。配置如下：
+从API版本26.1.0开始，该接口与[fallbackLineSpacing()](#fallbacklinespacing23)支持通过module.json5中配置[metadata](../../../../application-dev/quick-start/module-structure.md#metadata对象内部结构)字段统一开启，两个能力同时生效，不支持单独开启。当应用完成配置且系统语言为小语种时，[Text](ts-basic-components-text.md)、[TextArea](ts-basic-components-textarea.md)、[TextInput](ts-basic-components-textinput.md)、[RichEditor](ts-basic-components-richeditor.md)、[Search](ts-basic-components-search.md)等文本类组件在未显式设置对应属性时默认按true处理；组件显式设置的值优先于metadata开关；未配置metadata的应用行为不变。配置如下：
 ```json
 "metadata": [
   {
@@ -1219,7 +1219,7 @@ fallbackLineSpacing(enabled: Optional\<boolean>)
 
 针对多行文字叠加，支持行高基于文字实际高度自适应。此接口仅当行高小于文字实际高度时生效。不通过该接口设置，默认行高不基于文字实际高度自适应。
 
-从API版本26.1.0开始，该接口与[includeFontPadding](#includefontpadding23)支持通过module.json5中配置[metadata](../../../../application-dev/quick-start/module-structure.md#metadata对象内部结构)字段统一开启，两个能力同时生效，不支持单独开启。当应用完成配置且系统语言为小语种时，[Text](ts-basic-components-text.md)、[TextArea](ts-basic-components-textarea.md)、[TextInput](ts-basic-components-textinput.md)、[RichEditor](ts-basic-components-richeditor.md)、[Search](ts-basic-components-search.md)等文本类组件在未显式设置对应属性时默认按true处理；组件显式设置的值优先于metadata开关；未配置metadata的应用行为不变。配置如下：
+从API版本26.1.0开始，该接口与[includeFontPadding()](#includefontpadding23)支持通过module.json5中配置[metadata](../../../../application-dev/quick-start/module-structure.md#metadata对象内部结构)字段统一开启，两个能力同时生效，不支持单独开启。当应用完成配置且系统语言为小语种时，[Text](ts-basic-components-text.md)、[TextArea](ts-basic-components-textarea.md)、[TextInput](ts-basic-components-textinput.md)、[RichEditor](ts-basic-components-richeditor.md)、[Search](ts-basic-components-search.md)等文本类组件在未显式设置对应属性时默认按true处理；组件显式设置的值优先于metadata开关；未配置metadata的应用行为不变。配置如下：
 ```json
 "metadata": [
   {
@@ -1255,7 +1255,7 @@ optimizeTrailingSpace(optimize: Optional\<boolean>)
 
 * 行首空格不在优化范围内。文本强制换行时，根据组件宽度优化每行行尾空格。
 
-当纯空格文本设置优化行尾空格[optimizeTrailingSpace](#optimizetrailingspace20)为true时，不允许同时设置文本背景色[backgroundColor](ts-universal-attributes-background.md#backgroundcolor)、装饰线[decoration](#decoration)和对齐[textAlign](#textalign)三个属性。
+当纯空格文本设置优化行尾空格[optimizeTrailingSpace()](#optimizetrailingspace20)为true时，不允许同时设置文本背景色[backgroundColor()](ts-universal-attributes-background.md#backgroundcolor)、装饰线[decoration()](#decoration)和对齐[textAlign()](#textalign)三个属性。
 
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
@@ -1299,7 +1299,7 @@ orphanCharOptimization(enabled: Optional\<boolean>)
 
 设置文本排版时是否开启孤字优化。不通过该接口设置，默认不开启孤字优化。
 
-孤字优化通过更高效地处理孤立字符（即段落最后一行的首个字符）来改善文本布局。开启后，它会调整换行点以尽可能避免孤立字符。孤字优化特性需在[wordBreak](#wordbreak11)为非BREAK_ALL并且待排版文本首个[TextStyle](../../apis-arkgraphics2d/js-apis-graphics-text.md#textstyle)的[locale](../../apis-arkgraphics2d/js-apis-graphics-text.md#textstyle)为“zh-Hans”或“zh-Hant”时生效。
+孤字优化通过更高效地处理孤立字符（即段落最后一行的首个字符）来改善文本布局。开启后，它会调整换行点以尽可能避免孤立字符。孤字优化特性需在[wordBreak()](#wordbreak11)为非BREAK_ALL并且待排版文本首个[TextStyle](../../apis-arkgraphics2d/js-apis-graphics-text.md#textstyle)的[locale](../../apis-arkgraphics2d/js-apis-graphics-text.md#textstyle)为“zh-Hans”或“zh-Hant”时生效。
 
 **起始版本：** 26.0.0
 
@@ -1331,7 +1331,7 @@ privacySensitive(supported: boolean)
 
 | 参数名    | 类型    | 必填 | 说明                                                         |
 | --------- | ------- | ---- | ------------------------------------------------------------ |
-| supported | boolean | 是   | 是否支持卡片敏感隐私信息。<br/>true表示支持卡片敏感隐私信息，隐私模式下文字将被遮罩为横杠"-"样式；false表示不支持卡片敏感隐私信息，隐私模式下文字正常显示。<br/>**说明：** <br/>设置为null则表示不支持卡片敏感隐私信息，行为与false一致。<br/>进入隐私模式需要卡片框架支持。隐私遮罩的类型可以通过[obscured](./ts-universal-attributes-obscured.md#obscured)配置。 |
+| supported | boolean | 是   | 是否支持卡片敏感隐私信息。<br/>true表示支持卡片敏感隐私信息，隐私模式下文字将被遮罩为横杠"-"样式；false表示不支持卡片敏感隐私信息，隐私模式下文字正常显示。<br/>**说明：** <br/>设置为null则表示不支持卡片敏感隐私信息，行为与false一致。<br/>进入隐私模式需要卡片框架支持。隐私遮罩的类型可以通过[obscured()](./ts-universal-attributes-obscured.md#obscured)配置。 |
 
 ### punctuationOverflow
 
@@ -1379,15 +1379,15 @@ selection(selectionStart: number, selectionEnd: number)
 
 选中区域高亮且显示手柄和文本选择菜单。
 
-当[copyOption](#copyoption9)设置为CopyOptions.None时，设置selection属性不生效。
+当[copyOption()](#copyoption9)设置为CopyOptions.None时，设置selection属性不生效。
 
-当[textOverflow](#textoverflow)设置为TextOverflow.MARQUEE时，设置selection属性不生效。
+当[textOverflow()](#textoverflow)设置为TextOverflow.MARQUEE时，设置selection属性不生效。
 
 当selectionStart大于等于selectionEnd时不选中。可选范围为[0, textSize]，其中textSize为文本内容最大字符数，入参小于0时处理为0，大于textSize时处理为textSize。
 
-当selectionStart或selectionEnd位于截断的不可见区域时，文本不选中。当[clip](./ts-universal-attributes-sharp-clipping.md#clip12)设置为false时，超出父组件的文本可以被选中。
+当selectionStart或selectionEnd位于截断的不可见区域时，文本不选中。当[clip()](./ts-universal-attributes-sharp-clipping.md#clip12)设置为false时，超出父组件的文本可以被选中。
 
-可通过[onTextSelectionChange](#ontextselectionchange11)接口获取选中区域位置变化结果。
+可通过[onTextSelectionChange()](#ontextselectionchange11)接口获取选中区域位置变化结果。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1406,7 +1406,7 @@ selection(selectionStart: number, selectionEnd: number)
 
 shaderStyle(shader: ShaderStyle)
 
-可以显示为径向渐变[RadialGradientStyle](ts-text-common.md#radialgradientstyle20)或线性渐变[LinearGradientStyle](ts-text-common.md#lineargradientstyle20)或纯色[ColorShaderStyle](ts-text-common.md#colorshaderstyle20)的效果，shaderStyle的优先级高于[fontColor](#fontcolor)和AI识别，纯色建议使用[fontColor](#fontcolor)。
+可以显示为径向渐变[RadialGradientStyle](ts-text-common.md#radialgradientstyle20)或线性渐变[LinearGradientStyle](ts-text-common.md#lineargradientstyle20)或纯色[ColorShaderStyle](ts-text-common.md#colorshaderstyle20)的效果，shaderStyle的优先级高于[fontColor()](#fontcolor)和AI识别，纯色建议使用[fontColor()](#fontcolor)。
 
 **卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
 
@@ -1443,7 +1443,7 @@ strokeColor(color: Optional\<ResourceColor>)
 
 | 参数名 | 类型                                       | 必填 | 说明       |
 | ------ | ------------------------------------------ | ---- | ---------- |
-| color  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[ResourceColor](ts-types.md#resourcecolor)> | 是   | 描边颜色。设置异常值时取字体颜色。需配合[strokeWidth](#strokewidth)设置描边宽度后生效。 |
+| color  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[ResourceColor](ts-types.md#resourcecolor)> | 是   | 描边颜色。设置异常值时取字体颜色。需配合[strokeWidth()](#strokewidth)设置描边宽度后生效。 |
 
 ### strokeJoinStyle
 
@@ -1463,7 +1463,7 @@ strokeJoinStyle(strokeJoinStyle: StrokeJoinStyle \| undefined)
 
 | 参数名 | 类型             | 必填 | 说明                                            |
 | ------ | ------- | ---- | ----------------------------------------------- |
-| strokeJoinStyle | [StrokeJoinStyle](ts-text-common.md#strokejoinstyle) \| undefined | 是 | 设置文本描边的拐角样式，仅在使用[strokeWidth](#strokewidth)设置文本描边时生效。<br>值为undefined时，按照[StrokeJoinStyle](ts-text-common.md#strokejoinstyle).MITER_JOIN处理，文本拐角处表现为尖角。 |
+| strokeJoinStyle | [StrokeJoinStyle](ts-text-common.md#strokejoinstyle) \| undefined | 是 | 设置文本描边的拐角样式，仅在使用[strokeWidth()](#strokewidth)设置文本描边时生效。<br>值为undefined时，按照[StrokeJoinStyle](ts-text-common.md#strokejoinstyle).MITER_JOIN处理，文本拐角处表现为尖角。 |
 
 ### strokeWidth
 
@@ -1493,11 +1493,11 @@ textAlign(value: TextAlign)
 
 设置文本段落在水平方向的对齐方式。未通过该接口设置时，默认文本段落在水平方向的对齐方式为TextAlign.Start。Wearable设备上默认为TextAlign.Center。
 
-当[textOverflow](#textoverflow)设置为TextOverflow.MARQUEE且文本可滚动时，textAlign属性不生效。
+当[textOverflow()](#textoverflow)设置为TextOverflow.MARQUEE且文本可滚动时，textAlign属性不生效。
 
 文本段落宽度占满Text组件宽度。
 
-可通过[align](ts-universal-attributes-location.md#align)属性控制文本段落在垂直方向上的位置，此组件中不可通过align属性控制文本段落在水平方向上的位置，具体效果如下：
+可通过[align()](ts-universal-attributes-location.md#align)属性控制文本段落在垂直方向上的位置，此组件中不可通过align属性控制文本段落在水平方向上的位置，具体效果如下：
 
 - Alignment.TopStart、Alignment.Top、Alignment.TopEnd：内容顶部对齐。
 
@@ -1505,7 +1505,7 @@ textAlign(value: TextAlign)
 
 - Alignment.BottomStart、Alignment.Bottom、Alignment.BottomEnd：内容底部对齐。
 
-当textAlign属性设置为TextAlign.JUSTIFY时，需要根据文本内容设置[wordBreak](#wordbreak11)属性，且最后一行文本水平对齐首部，不参与两端对齐。
+当textAlign属性设置为TextAlign.JUSTIFY时，需要根据文本内容设置[wordBreak()](#wordbreak11)属性，且最后一行文本水平对齐首部，不参与两端对齐。
 
 > **说明：**  
 >
@@ -1521,7 +1521,7 @@ textAlign(value: TextAlign)
 
 | 参数名 | 类型                                        | 必填 | 说明                                                       |
 | ------ | ------------------------------------------- | ---- | ---------------------------------------------------------- |
-| value  | [TextAlign](ts-appendix-enums.md#textalign) | 是   | 文本段落在水平方向的对齐方式。<br/>**说明：** <br/>当设置为TextAlign.JUSTIFY时，需要根据文本内容设置[wordBreak](#wordbreak11)属性，且最后一行文本水平对齐首部，不参与两端对齐。 |
+| value  | [TextAlign](ts-appendix-enums.md#textalign) | 是   | 文本段落在水平方向的对齐方式。<br/>**说明：** <br/>当设置为TextAlign.JUSTIFY时，需要根据文本内容设置[wordBreak()](#wordbreak11)属性，且最后一行文本水平对齐首部，不参与两端对齐。 |
 
 ### textCase
 
@@ -1629,25 +1629,25 @@ textOverflow(options: TextOverflowOptions)
 
 - 设置为TextOverflow.Ellipsis，文本超长时超出显示区域的文本用省略号代替。
 
-- 需配合[maxLines](#maxlines)使用，单独设置不生效。
+- 需配合[maxLines()](#maxlines)使用，单独设置不生效。
 
-- 断行规则参考[wordBreak](#wordbreak11)。默认情况下参考WordBreak.BREAK_WORD的截断方式，文本截断按字进行。例如，英文以单词为最小单位进行截断。若需要以字母为单位进行截断，可设置wordBreak属性为WordBreak.BREAK_ALL。
+- 断行规则参考[wordBreak()](#wordbreak11)。默认情况下参考WordBreak.BREAK_WORD的截断方式，文本截断按字进行。例如，英文以单词为最小单位进行截断。若需要以字母为单位进行截断，可设置wordBreak属性为WordBreak.BREAK_ALL。
 
-- 折行规则参考[lineBreakStrategy](#linebreakstrategy12)。该属性在[wordBreak](#wordbreak11)不等于WordBreak.BREAK_ALL的时候生效，不支持连词符。
+- 折行规则参考[lineBreakStrategy()](#linebreakstrategy12)。该属性在[wordBreak()](#wordbreak11)不等于WordBreak.BREAK_ALL的时候生效，不支持连字符。
 
-- 从API version 11开始，建议优先组合[textOverflow](#textoverflow)和[wordBreak](#wordbreak11)属性来设置截断方式，具体详见[示例4（设置文本断行及折行）](#示例4设置文本断行及折行)<!--RP1--><!--RP1End-->。
+- 从API version 11开始，建议优先组合[textOverflow()](#textoverflow)和[wordBreak()](#wordbreak11)属性来设置截断方式，具体详见[示例4（设置文本断行及折行）](#示例4设置文本断行及折行)<!--RP1--><!--RP1End-->。
 
 当TextOverflowOptions设置为TextOverflow.MARQUEE时：
 
 - 文本在一行内滚动显示。
 
-- 设置[maxLines](#maxlines)、[copyOption](#copyoption9)、[selection](#selection11)属性均不生效，且不能进行文本特殊实体识别（即[enableDataDetector](#enabledatadetector11)设置enable为true时不生效）。
+- 设置[maxLines()](#maxlines)、[copyOption()](#copyoption9)、[selection()](#selection11)属性均不生效，且不能进行文本特殊实体识别（即[enableDataDetector()](#enabledatadetector11)设置enable为true时不生效）。
 
-- Text组件[clip](ts-universal-attributes-sharp-clipping.md#clip12)属性默认为true。
+- Text组件[clip()](ts-universal-attributes-sharp-clipping.md#clip12)属性默认为true。
 
 - 属性字符串的[CustomSpan](ts-universal-styled-string.md#customspan)不支持跑马灯模式。
 
-- [textAlign](#textalign)属性的生效规则：当文本不可滚动时，textAlign属性生效；当文本可滚动时，textAlign属性不生效。
+- [textAlign()](#textalign)属性的生效规则：当文本不可滚动时，textAlign属性生效；当文本可滚动时，textAlign属性不生效。
 
 - 从API version 12开始，当TextOverflowOptions设置为TextOverflow.MARQUEE时，支持ImageSpan组件，文本和图片可在一行内滚动显示。
 
@@ -1669,7 +1669,7 @@ textSelectable(mode: TextSelectableMode)
 
 设置是否支持文本可选择、可获焦。未通过该接口设置时，默认文本可选择、不可获焦（TextSelectableMode.SELECTABLE_UNFOCUSABLE）。
 
-需配合[copyOption](#copyoption9)使用。当copyOption设置为CopyOptions.None时，设置textSelectable属性不生效。
+需配合[copyOption()](#copyoption9)使用。当copyOption设置为CopyOptions.None时，设置textSelectable属性不生效。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -1715,8 +1715,8 @@ textVerticalAlign(textVerticalAlign: Optional\<TextVerticalAlign>)
 
 > **说明：**
 >
-> - 与[halfLeading](#halfleading12)同时配置时，halfLeading不生效。
-> - 同一段落中使用同一字号时，需同时设置行高[lineHeight](#lineheight)才会产生垂直对齐效果差异；或同一段落中不同字号文本混排时也会产生效果差异。否则，设置该属性的任意枚举值与不设置该属性的排版效果相同。属性字符串[TextStyle](ts-universal-styled-string.md#textstyle)中的SuperscriptStyle上下角标样式仅在[TextVerticalAlign](ts-text-common.md#textverticalalign20)属性值为TextVerticalAlign.BASELINE时生效，其余垂直对齐方式下上下角标文本和普通文本表现一致，无上下角标效果。
+> - 与[halfLeading()](#halfleading12)同时配置时，halfLeading不生效。
+> - 同一段落中使用同一字号时，需同时设置行高[lineHeight()](#lineheight)才会产生垂直对齐效果差异；或同一段落中不同字号文本混排时也会产生效果差异。否则，设置该属性的任意枚举值与不设置该属性的排版效果相同。属性字符串[TextStyle](ts-universal-styled-string.md#textstyle)中的SuperscriptStyle上下角标样式仅在[TextVerticalAlign](ts-text-common.md#textverticalalign20)属性值为TextVerticalAlign.BASELINE时生效，其余垂直对齐方式下上下角标文本和普通文本表现一致，无上下角标效果。
 
 **原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。
 
@@ -1790,7 +1790,7 @@ WordBreak.BREAK_ALL与{overflow:&nbsp;TextOverflow.Ellipsis}、maxLines组合使
 | RIGHT_CLICK | 0 | 通过鼠标右键触发菜单弹出。<br/>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。 |
 | LONG_PRESS  | 1 | 通过长按触发菜单弹出。<br/>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。 |
 | SELECT | 2 | 通过鼠标选中触发菜单弹出。<br/>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。 |
-| DEFAULT<sup>15+</sup> | 3 | 注册此类型的菜单，但未注册RIGHT_CLICK、LONG_PRESS、SELECT时，右键、长按、鼠标、[selection](#selection11)选中均会触发并显示此类型对应的菜单。<br/>**原子化服务API：** 从API version 15开始，该接口支持在原子化服务中使用。 |
+| DEFAULT<sup>15+</sup> | 3 | 注册此类型的菜单，但未注册RIGHT_CLICK、LONG_PRESS、SELECT时，右键、长按、鼠标、[selection()](#selection11)选中均会触发并显示此类型对应的菜单。<br/>**原子化服务API：** 从API version 15开始，该接口支持在原子化服务中使用。 |
 
 > **说明：**
 >
@@ -1969,13 +1969,13 @@ setStyledString(value: StyledString): void
 > **说明：**    
 > 多次调用setStyledString，会用新的入参覆盖已绑定的属性字符串，而不是叠加新的入参。
 > 
-> 属性字符串通过controller绑定时，需要等待布局完成后，绑定生效。当[measure](../js-apis-arkui-frameNode.md#measure12)和setStyledString同时使用，开发者需要通过[@ohos.arkui.inspector (布局回调)](../js-apis-arkui-inspector.md)判断布局完成，再绑定属性字符串。
+> 属性字符串通过controller绑定时，需要等待布局完成后，绑定生效。当[measure()](../js-apis-arkui-frameNode.md#measure12)和setStyledString同时使用，开发者需要通过[@ohos.arkui.inspector (布局回调)](../js-apis-arkui-inspector.md)判断布局完成，再绑定属性字符串。
 >
 > 在API version 14及以下版本，开发者调用TextController的setStyledString接口设置属性字符串，如果调用时TextController还未绑定对应的Text，则此次设置无效。
 >
 > 从API version 15开始，TextController会保存设置的属性字符串。当TextController已经和Text绑定，则Text会自动设置属性字符串，显示对应的样式。
 >
-> 这一区别体现在[aboutToAppear](./ts-custom-component-lifecycle.md#abouttoappear)中设置属性字符串，API 14及以下版本不生效，API 15及以上版本生效，推荐用法请参考[创建并应用StyledString和MutableStyledString](../../../ui/arkts-styled-string.md#创建并应用styledstring和mutablestyledstring)。
+> 这一区别体现在[aboutToAppear()](./ts-custom-component-lifecycle.md#abouttoappear)中设置属性字符串，API 14及以下版本不生效，API 15及以上版本生效，推荐用法请参考[创建并应用StyledString和MutableStyledString](../../../ui/arkts-styled-string.md#创建并应用styledstring和mutablestyledstring)。
 
 ### getLayoutManager<sup>12+</sup>
 
@@ -2003,9 +2003,9 @@ setTextSelection(selectionStart:&nbsp;number \| undefined, selectionEnd:&nbsp;nu
 
 > **说明：**
 > 
-> 当[copyOption](#copyoption9)设置为CopyOptions.None时，设置setTextSelection不生效。
+> 当[copyOption()](#copyoption9)设置为CopyOptions.None时，设置setTextSelection不生效。
 > 
-> 当[textOverflow](#textoverflow)设置为TextOverflow.MARQUEE时，设置setTextSelection不生效。
+> 当[textOverflow()](#textoverflow)设置为TextOverflow.MARQUEE时，设置setTextSelection不生效。
 > 
 > 当selectionStart大于等于selectionEnd时不选中。可选范围为[0, textSize]，其中textSize为文本内容最大字符数，入参小于0时处理为0，大于textSize时处理为textSize。
 > 
@@ -2098,7 +2098,7 @@ Marquee状态回调的返回值。
 ## 示例
 
 ### 示例1（设置文本布局）
-该示例通过[textAlign](#textalign)、[lineHeight](#lineheight)、[baselineOffset](#baselineoffset)、[halfLeading](#halfleading12)（从API version 12开始）属性展示了文本布局的效果。
+该示例通过[textAlign()](#textalign)、[lineHeight()](#lineheight)、[baselineOffset()](#baselineoffset)、[halfLeading()](#halfleading12)（从API version 12开始）属性展示了文本布局的效果。
 
 ```ts
 // xxx.ets
@@ -2179,7 +2179,7 @@ struct TextExample1 {
 
 ### 示例2（设置文本样式）
 
-该示例通过[decoration](#decoration)、[letterSpacing](#letterspacing)、[textCase](#textcase)、[fontFamily](#fontfamily)、[textShadow](#textshadow10)（从API version 10开始）、[fontStyle](#fontstyle)、[textIndent](#textindent10)（从API version 10开始）、[fontWeight](#fontweight12)（从API version 12开始，支持设置字重无极调节配置项）属性展示了不同样式的文本效果。
+该示例通过[decoration()](#decoration)、[letterSpacing()](#letterspacing)、[textCase()](#textcase)、[fontFamily()](#fontfamily)、[textShadow()](#textshadow10)（从API version 10开始）、[fontStyle()](#fontstyle)、[textIndent()](#textindent10)（从API version 10开始）、[fontWeight()](#fontweight12)（从API version 12开始，支持设置字重无极调节配置项）属性展示了不同样式的文本效果。
 
 ```ts
 // xxx.ets
@@ -2298,11 +2298,11 @@ struct TextExample2 {
 
 ### 示例3（设置文本超长省略）
 
-该示例通过[maxLines](#maxlines)、[textOverflow](#textoverflow)、[ellipsisMode](#ellipsismode11)属性展示了文本超长省略以及调整省略位置的效果，通过MULTILINE_START和MULTILINE_CENTER两种类型实现了单行文本和多行文本场景下的省略号在行首和行中的效果。同时，可以通过[marqueeOptions](#marqueeoptions18)配置跑马灯模式下的配置项以及跑马灯动画进行到特定的阶段时，触发的回调[onMarqueeStateChange](#onmarqueestatechange18)。
+该示例通过[maxLines()](#maxlines)、[textOverflow()](#textoverflow)、[ellipsisMode()](#ellipsismode11)属性展示了文本超长省略以及调整省略位置的效果，通过MULTILINE_START和MULTILINE_CENTER两种类型实现了单行文本和多行文本场景下的省略号在行首和行中的效果。同时，可以通过[marqueeOptions()](#marqueeoptions18)配置跑马灯模式下的配置项以及跑马灯动画进行到特定的阶段时，触发的回调[onMarqueeStateChange()](#onmarqueestatechange18)。
 
-从API version 11开始，通过[ellipsisMode](#ellipsismode11)属性设置文本超长时的显示方式。
+从API version 11开始，通过[ellipsisMode()](#ellipsismode11)属性设置文本超长时的显示方式。
 
-从API version 18开始，新增[marqueeOptions](#marqueeoptions18)属性设置跑马灯模式下的配置项，同时新增回调[onMarqueeStateChange](#onmarqueestatechange18)。
+从API version 18开始，新增[marqueeOptions()](#marqueeoptions18)属性设置跑马灯模式下的配置项，同时新增回调[onMarqueeStateChange()](#onmarqueestatechange18)。
 
 从API version 24开始，[EllipsisMode](ts-appendix-enums.md#ellipsismode11)新增了MULTILINE_START和MULTILINE_CENTER枚举。
 
@@ -2408,7 +2408,7 @@ struct TextExample3 {
 
 ### 示例4（设置文本断行及折行）
 
-该示例通过[wordBreak](#wordbreak11)（从API version 11开始）、[lineBreakStrategy](#linebreakstrategy12)（从API version 12开始）、[clip](ts-universal-attributes-sharp-clipping.md#clip12)属性展示了文本在不同断行、折行规则下的效果以及文本超长时是否截断。
+该示例通过[wordBreak()](#wordbreak11)（从API version 11开始）、[lineBreakStrategy()](#linebreakstrategy12)（从API version 12开始）、[clip()](ts-universal-attributes-sharp-clipping.md#clip12)属性展示了文本在不同断行、折行规则下的效果以及文本超长时是否截断。
 
 ```ts
 // xxx.ets
@@ -2493,9 +2493,9 @@ struct TextExample4 {
 
 ### 示例5（设置文本选中和复制）
 
-该示例通过[selection](#selection11)（从API version 11开始）、[onCopy](#oncopy11)（从API version 11开始）、[draggable](#draggable9)（从API version 9开始）、[caretColor](#caretcolor14)（从API version 14开始）、[selectedBackgroundColor](#selectedbackgroundcolor14)（从API version 14开始）、[onWillCopy](#onwillcopy)接口展示了文本选中、触发复制回调、设置文本选中可拖拽、修改手柄和选中颜色的效果以及如何拦截系统复制。
+该示例通过[selection()](#selection11)（从API version 11开始）、[onCopy()](#oncopy11)（从API version 11开始）、[draggable()](#draggable9)（从API version 9开始）、[caretColor()](#caretcolor14)（从API version 14开始）、[selectedBackgroundColor()](#selectedbackgroundcolor14)（从API version 14开始）、[onWillCopy()](#onwillcopy)接口展示了文本选中、触发复制回调、设置文本选中可拖拽、修改手柄和选中颜色的效果以及如何拦截系统复制。
 
-从API版本26.0.0开始，新增[onWillCopy](#onwillcopy)接口。
+从API版本26.0.0开始，新增[onWillCopy()](#onwillcopy)接口。
 
 ```ts
 // xxx.ets
@@ -2546,7 +2546,7 @@ struct TextExample5 {
 
 ### 示例6（设置文本自适应和缩放倍数限制范围）
 
-该示例通过[heightAdaptivePolicy](#heightadaptivepolicy10)（从API version 10开始）属性展示文本自适应效果以及通过[minFontScale](#minfontscale12)（从API version 12开始）、[maxFontScale](#maxfontscale12)（从API version 12开始）展示设置字体缩放倍数限制范围。
+该示例通过[heightAdaptivePolicy()](#heightadaptivepolicy10)（从API version 10开始）属性展示文本自适应效果以及通过[minFontScale()](#minfontscale12)（从API version 12开始）、[maxFontScale()](#maxfontscale12)（从API version 12开始）展示设置字体缩放倍数限制范围。
 
 ```ts
 // xxx.ets
@@ -2591,7 +2591,7 @@ struct TextExample6 {
 
 ### 示例7（设置文本识别）
 
-从API version 11开始，该示例通过[enableDataDetector](#enabledatadetector11)、[dataDetectorConfig](#datadetectorconfig11)接口实现了文本识别的功能。当[enableDataDetector](#enabledatadetector11)设为true且不设置[dataDetectorConfig](#datadetectorconfig11)时，系统会识别所有实体类型，并将识别实体的字体颜色改为蓝色、添加蓝色下划线。
+从API version 11开始，该示例通过[enableDataDetector()](#enabledatadetector11)、[dataDetectorConfig()](#datadetectorconfig11)接口实现了文本识别的功能。当[enableDataDetector()](#enabledatadetector11)设为true且不设置[dataDetectorConfig()](#datadetectorconfig11)时，系统会识别所有实体类型，并将识别实体的字体颜色改为蓝色、添加蓝色下划线。
 
 ```ts
 // xxx.ets
@@ -2644,7 +2644,7 @@ struct TextExample7 {
 
 ### 示例8（文本绑定自定义菜单）
 
-从API version 11开始，该示例通过[bindSelectionMenu](#bindselectionmenu11)、[onTextSelectionChange](#ontextselectionchange11)、[closeSelectionMenu](#closeselectionmenu11)接口实现了文本绑定自定义菜单的功能。
+从API version 11开始，该示例通过[bindSelectionMenu()](#bindselectionmenu11)、[onTextSelectionChange()](#ontextselectionchange11)、[closeSelectionMenu()](#closeselectionmenu11)接口实现了文本绑定自定义菜单的功能。
 
 ```ts
 // xxx.ets
@@ -2766,7 +2766,7 @@ function MenuStyles() {
 
 ### 示例9（设置文本特性与行间距）
 
-从API version 12开始，该示例通过[fontFeature](#fontfeature12)、[lineSpacing](#linespacing12)接口展示了设置文本特性与行间距的效果，同时，配置[LineSpacingOptions](ts-text-common.md#linespacingoptions20对象说明)中的onlyBetweenLines（从API version 20开始）属性，可以设置文本的行间距，是否仅在行与行之间生效。
+从API version 12开始，该示例通过[fontFeature()](#fontfeature12)、[lineSpacing()](#linespacing12)接口展示了设置文本特性与行间距的效果，同时，配置[LineSpacingOptions](ts-text-common.md#linespacingoptions20对象说明)中的onlyBetweenLines（从API version 20开始）属性，可以设置文本的行间距，是否仅在行与行之间生效。
 
 ```ts
 // xxx.ets
@@ -2825,7 +2825,7 @@ struct TextExample9 {
 
 ### 示例10（获取文本信息）
 
-从API version 12开始，该示例通过[getLayoutManager](#getlayoutmanager12)接口调用文本的布局管理对象获取文本信息，同时，[LayoutManager](ts-text-common.md#layoutmanager12)中的[getRectsForRange](./ts-text-common.md#getrectsforrange14)（从API version 14开始）接口可以获取指定矩形宽度样式和高度样式下，文本中任意区间范围内字符或占位符的绘制区域信息。
+从API version 12开始，该示例通过[getLayoutManager()](#getlayoutmanager12)接口调用文本的布局管理对象获取文本信息，同时，[LayoutManager](ts-text-common.md#layoutmanager12)中的[getRectsForRange()](./ts-text-common.md#getrectsforrange14)（从API version 14开始）接口可以获取指定矩形宽度样式和高度样式下，文本中任意区间范围内字符或占位符的绘制区域信息。
 
 ```ts
 // xxx.ets
@@ -2954,7 +2954,7 @@ struct TextExample11 {
 
 ### 示例12（文本扩展自定义菜单）
 
-从API version 12开始，该示例通过[editMenuOptions](#editmenuoptions12)接口实现了文本设置自定义菜单扩展项的文本内容、图标以及回调的功能，同时，可以在[onPrepareMenu](ts-text-common.md#属性-1)（从API version 20开始）回调中，进行菜单数据的设置。
+从API version 12开始，该示例通过[editMenuOptions()](#editmenuoptions12)接口实现了文本设置自定义菜单扩展项的文本内容、图标以及回调的功能，同时，可以在[onPrepareMenu()](ts-text-common.md#属性-1)（从API version 20开始）回调中，进行菜单数据的设置。
 
 ```ts
 // xxx.ets
@@ -3043,7 +3043,7 @@ struct TextExample12 {
 
 ### 示例13（配置隐私隐藏）
 
-从API version 12开始，该示例通过[privacySensitive](#privacysensitive12)属性展示了文本如何配置隐私隐藏的效果，实际显示需要卡片框架支持。
+从API version 12开始，该示例通过[privacySensitive()](#privacysensitive12)属性展示了文本如何配置隐私隐藏的效果，实际显示需要卡片框架支持。
 
 ```ts
 // xxx.ets
@@ -3066,7 +3066,7 @@ struct TextExample13 {
 
 ### 示例14（设置中西文自动间距）
 
-从API version 20开始，该示例通过[enableAutoSpacing](#enableautospacing20)属性设置中西文自动间距。
+从API version 20开始，该示例通过[enableAutoSpacing()](#enableautospacing20)属性设置中西文自动间距。
 
 ```ts
 // xxx.ets
@@ -3093,7 +3093,7 @@ struct TextExample {
 
 ### 示例15（文本颜色按线性或径向渐变）
 
-从API version 20开始，该示例通过[shaderStyle](#shaderstyle20)接口实现了对Text组件显示为渐变色和纯色的功能。
+从API version 20开始，该示例通过[shaderStyle()](#shaderstyle20)接口实现了对Text组件显示为渐变色和纯色的功能。
 
 ```ts
 @Entry
@@ -3160,7 +3160,7 @@ struct ShaderColorStyle {
 
 ### 示例16（配置除去行尾空格）
 
-从API version 20开始，该示例通过[optimizeTrailingSpace](#optimizetrailingspace20)属性展示了文本如何配置除去行尾空格的效果，一般需要与对齐功能搭配使用，实际显示需要字体引擎支持。
+从API version 20开始，该示例通过[optimizeTrailingSpace()](#optimizetrailingspace20)属性展示了文本如何配置除去行尾空格的效果，一般需要与对齐功能搭配使用，实际显示需要字体引擎支持。
 
 ```ts
 // xxx.ets
@@ -3191,7 +3191,7 @@ struct TextExample16 {
 
 ### 示例17（文本垂直对齐）
 
-从API version 20开始，该示例通过[textVerticalAlign](#textverticalalign20)属性展示了文本如何设置文本垂直对齐效果。
+从API version 20开始，该示例通过[textVerticalAlign()](#textverticalalign20)属性展示了文本如何设置文本垂直对齐效果。
 
 ```ts
 // xxx.ets
@@ -3222,7 +3222,7 @@ struct TextExample14 {
 
 ### 示例18（文本翻牌动效）
 
-从API version 20开始，该示例通过[contentTransition](#contenttransition20)属性展示了数字翻牌效果。
+从API version 20开始，该示例通过[contentTransition()](#contenttransition20)属性展示了数字翻牌效果。
 
 ```ts
 // xxx.ets
@@ -3256,7 +3256,7 @@ struct TextNumberTransition {
 
 ### 示例19（文本内容区垂直对齐）
 
-从API version 21开始，该示例通过[textContentAlign](#textcontentalign21)属性展示了当文本内容区高度大于组件高度时文本内容区的垂直对齐。
+从API version 21开始，该示例通过[textContentAlign()](#textcontentalign21)属性展示了当文本内容区高度大于组件高度时文本内容区的垂直对齐。
 
 ```ts
 @Entry
@@ -3282,7 +3282,7 @@ struct TextContentAlignExample {
 
 ### 示例20（倍数行高和最大最小行高）
 
-从API version 22开始，该示例通过[lineHeightMultiple](#lineheightmultiple22)属性展示了使用倍数模式设置行高，同时通过[minLineHeight](#minlineheight22)和[maxLineHeight](#maxlineheight22)来设置最小和最大行高值。
+从API version 22开始，该示例通过[lineHeightMultiple()](#lineheightmultiple22)属性展示了使用倍数模式设置行高，同时通过[minLineHeight()](#minlineheight22)和[maxLineHeight()](#maxlineheight22)来设置最小和最大行高值。
 
 ```ts
 import { LengthUnit } from '@kit.ArkUI';
@@ -3325,7 +3325,7 @@ struct Index {
 
 ### 示例21（文本设置显示最小行数）
 
-从API version 22开始，该示例使用[minLines](#minlines22)属性设置文本显示的最小行数。
+从API version 22开始，该示例使用[minLines()](#minlines22)属性设置文本显示的最小行数。
 
 ```ts
 
@@ -3358,7 +3358,7 @@ struct TextExample1 {
 
 ### 示例22（设置文本选择区域并高亮显示）
 
-从API version 23开始，该示例使用[TextController](#textcontroller11)中的[setTextSelection](#settextselection23)设置文本选择区域并高亮显示。
+从API version 23开始，该示例使用[TextController](#textcontroller11)中的[setTextSelection()](#settextselection23)设置文本选择区域并高亮显示。
 
 ```ts
 
@@ -3391,7 +3391,7 @@ struct Index {
 
 ### 示例23（设置行首标点符号压缩和行尾标点符号悬挂）
 
-本示例通过[compressLeadingPunctuation](#compressleadingpunctuation23)接口设置行首标点符号压缩，通过[punctuationOverflow](#punctuationoverflow)设置行尾标点符号悬挂。
+本示例通过[compressLeadingPunctuation()](#compressleadingpunctuation23)接口设置行首标点符号压缩，通过[punctuationOverflow()](#punctuationoverflow)设置行尾标点符号悬挂。
 
 左侧有间距的标点符号位于行首时，标点会直接压缩间距至左侧边界。
 
@@ -3443,9 +3443,9 @@ struct PunctuationDemo {
 
 ### 示例24（设置自适应间距）
 
-该示例通过[includeFontPadding](#includefontpadding23)接口增加首行尾行间距和[fallbackLineSpacing](#fallbacklinespacing23)接口设置自适应行间距。
+该示例通过[includeFontPadding()](#includefontpadding23)接口增加首行尾行间距和[fallbackLineSpacing()](#fallbacklinespacing23)接口设置自适应行间距。
 
-从API version 23开始，新增[includeFontPadding](#includefontpadding23)和[fallbackLineSpacing](#fallbacklinespacing23)接口。
+从API version 23开始，新增[includeFontPadding()](#includefontpadding23)和[fallbackLineSpacing()](#fallbacklinespacing23)接口。
 
 ```ts
 // xxx.ets
@@ -3507,7 +3507,7 @@ struct Index {
 
 ### 示例25（设置文本拖拽时的背板样式）
 
-该示例通过[selectedDragPreviewStyle](#selecteddragpreviewstyle23)接口设置文本拖拽时的背板样式。
+该示例通过[selectedDragPreviewStyle()](#selecteddragpreviewstyle23)接口设置文本拖拽时的背板样式。
 
 从API version 23开始，新增selectedDragPreviewStyle接口。
 
@@ -3534,7 +3534,7 @@ struct TextTest {
 
 ### 示例26（设置文本排版方向）
 
-该示例通过[textDirection](#textdirection23)接口设置文本排版方向。
+该示例通过[textDirection()](#textdirection23)接口设置文本排版方向。
 
 从API version 23开始，新增textDirection接口。
 
@@ -3576,7 +3576,7 @@ struct TextExample {
 
 ### 示例27（获取指定坐标和范围对应的文本信息）
 
-从API version 24开始，支持[getCharacterPositionAtCoordinate](ts-text-common.md#getcharacterpositionatcoordinate24)，[getGlyphRangeForCharacterRange](ts-text-common.md#getglyphrangeforcharacterrange24)，[getCharacterRangeForGlyphRange](ts-text-common.md#getcharacterrangeforglyphrange24)接口。该示例通过[getLayoutManager](#getlayoutmanager12)接口调用文本的布局管理对象获取文本信息，通过[LayoutManager](ts-text-common.md#layoutmanager12)中的[getCharacterPositionAtCoordinate](ts-text-common.md#getcharacterpositionatcoordinate24)获取坐标字符的位置信息，通过[getGlyphRangeForCharacterRange](ts-text-common.md#getglyphrangeforcharacterrange24)根据字符索引范围获取字形索引范围和实际的字符索引范围，通过[getCharacterRangeForGlyphRange](ts-text-common.md#getcharacterrangeforglyphrange24)根据字形索引范围获取字符索引范围和实际的字形索引范围。
+从API version 24开始，支持[getCharacterPositionAtCoordinate()](ts-text-common.md#getcharacterpositionatcoordinate24)，[getGlyphRangeForCharacterRange()](ts-text-common.md#getglyphrangeforcharacterrange24)，[getCharacterRangeForGlyphRange()](ts-text-common.md#getcharacterrangeforglyphrange24)接口。该示例通过[getLayoutManager()](#getlayoutmanager12)接口调用文本的布局管理对象获取文本信息，通过[LayoutManager](ts-text-common.md#layoutmanager12)中的[getCharacterPositionAtCoordinate()](ts-text-common.md#getcharacterpositionatcoordinate24)获取坐标字符的位置信息，通过[getGlyphRangeForCharacterRange()](ts-text-common.md#getglyphrangeforcharacterrange24)根据字符索引范围获取字形索引范围和实际的字符索引范围，通过[getCharacterRangeForGlyphRange()](ts-text-common.md#getcharacterrangeforglyphrange24)根据字形索引范围获取字符索引范围和实际的字形索引范围。
 
 ```ts
 // xxx.ets
@@ -3655,7 +3655,7 @@ struct TextExample10 {
 
 ### 示例28（设置文本排版时是否使能孤字优化）
 
-该示例通过[orphanCharOptimization](#orphancharoptimization)接口设置使能孤字优化，确保段落最后一行不出现孤字。
+该示例通过[orphanCharOptimization()](#orphancharoptimization)接口设置使能孤字优化，确保段落最后一行不出现孤字。
 
 从API版本26.0.0开始，新增orphanCharOptimization接口。
 
@@ -3693,9 +3693,9 @@ struct TextExample {
 
 ### 示例29（设置可变字体的属性）
 
-该示例通过[fontVariations](#fontvariations)接口设置可变字体的属性。
+该示例通过[fontVariations()](#fontvariations)接口设置可变字体的属性。
 
-从API版本26.0.0开始，新增[fontVariations](#fontvariations)接口。
+从API版本26.0.0开始，新增[fontVariations()](#fontvariations)接口。
 
 ```ts
 // xxx.ets
@@ -3723,7 +3723,7 @@ struct TextExample {
 
 ### 示例30（设置图片预览菜单）
 
-该示例通过[bindSelectionMenu](#bindselectionmenu11)接口实现了文本设置图片预览菜单的功能。
+该示例通过[bindSelectionMenu()](#bindselectionmenu11)接口实现了文本设置图片预览菜单的功能。
 
 从API版本26.0.0开始，文本组件调用该接口时，options中的menuType属性传入MenuType.PREVIEW_MENU，设置图片预览菜单的能力生效。
 
@@ -3770,7 +3770,7 @@ struct TextExample {
 
 ### 示例31（设置属性字符串段落缓存策略）
 
-该示例通过[incrementalUpdatePolicy](#incrementalupdatepolicy)接口设置文本渲染的增量更新策略，使用段落级缓存优化渲染性能。
+该示例通过[incrementalUpdatePolicy()](#incrementalupdatepolicy)接口设置文本渲染的增量更新策略，使用段落级缓存优化渲染性能。
 
 从API版本26.0.0开始，新增incrementalUpdatePolicy属性。
 
@@ -3907,7 +3907,7 @@ struct StyledStringAppend {
 
 ### 示例32（设置文本尾部缩进）
 
-该示例通过[tailIndents](#tailindents)接口实现了文本尾部缩进的功能。
+该示例通过[tailIndents()](#tailindents)接口实现了文本尾部缩进的功能。
 
 从API版本26.0.0开始，通过tailIndents属性设置文本尾部缩进。
 
@@ -3953,9 +3953,9 @@ struct TailIndentsExample {
 
 ### 示例33（设置文本描边）
 
-该示例通过[strokeWidth](#strokewidth)、[strokeColor](#strokecolor)和[strokeJoinStyle](#strokejoinstyle)属性为Text设置文本描边样式，分别展示描边宽度、描边颜色和描边拐角样式的效果，并演示了将描边宽度设为负值时显示实心字的效果。
+该示例通过[strokeWidth()](#strokewidth)、[strokeColor()](#strokecolor)和[strokeJoinStyle()](#strokejoinstyle)属性为Text设置文本描边样式，分别展示描边宽度、描边颜色和描边拐角样式的效果，并演示了将描边宽度设为负值时显示实心字的效果。
 
-从API版本26.1.0开始，新增[strokeColor](#strokecolor)、[strokeWidth](#strokewidth)和[strokeJoinStyle](#strokejoinstyle)属性。
+从API版本26.1.0开始，新增[strokeColor()](#strokecolor)、[strokeWidth()](#strokewidth)和[strokeJoinStyle()](#strokejoinstyle)属性。
 
 ```ts
 // xxx.ets
@@ -3995,7 +3995,7 @@ struct TextStrokeExample {
 
 ### 示例34（长按含表情符号文本绘制渐变高亮背景）
 
-该示例通过[getLayoutManager](#getlayoutmanager12)接口获取文本的布局管理对象，使用[LayoutManager](ts-text-common.md#layoutmanager12)中以UTF-16编码查询的[getCharacterPositionAtCoordinate](ts-text-common.md#getcharacterpositionatcoordinate)根据长按坐标获取字符位置与亲和性，再通过[getGlyphRangeForCharacterRange](ts-text-common.md#getglyphrangeforcharacterrange)获取对应的字形索引范围与实际字符范围，最后通过[getRectsForRange](ts-text-common.md#getrectsforrange14)获取文本矩形区域，并在[Canvas](ts-components-canvas-canvas.md)上绘制渐变背景，实现对包含表情符号（字形簇）文本的高亮。
+该示例通过[getLayoutManager()](#getlayoutmanager12)接口获取文本的布局管理对象，使用[LayoutManager](ts-text-common.md#layoutmanager12)中以UTF-16编码查询的[getCharacterPositionAtCoordinate()](ts-text-common.md#getcharacterpositionatcoordinate)根据长按坐标获取字符位置与亲和性，再通过[getGlyphRangeForCharacterRange()](ts-text-common.md#getglyphrangeforcharacterrange)获取对应的字形索引范围与实际字符范围，最后通过[getRectsForRange()](ts-text-common.md#getrectsforrange14)获取文本矩形区域，并在[Canvas](ts-components-canvas-canvas.md)上绘制渐变背景，实现对包含表情符号（字形簇）文本的高亮。
 
 从API版本26.0.0开始，新增带编码类型参数的getCharacterPositionAtCoordinate、getGlyphRangeForCharacterRange、getCharacterRangeForGlyphRange接口重载，以及TextEncoding枚举。
 

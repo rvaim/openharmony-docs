@@ -28,9 +28,9 @@ Web组件使用该方法时，如果返回值为`true`，Web组件会判断组�
 
 XComponent组件使用该方法时，如果返回值为`true`且XComponent组件使用[OH_ArkUI_XComponent_SetNeedSoftKeyboard()](../capi-native-interface-xcomponent-h.md#oh_arkui_xcomponent_setneedsoftkeyboard)设置了需要键盘，才会保留键盘，如果返回值为`false`，无论组件如何设置，键盘都不会保留。
 
-当返回值为`true`时，应用的自绘制输入框需要在获焦时主动调用[attach](../../apis-ime-kit/js-apis-inputmethod.md#attach15)方法，建立输入法框架和输入法应用的通信，否则点击键盘会失去响应。说明：失焦时输入法框架和输入法应用的通信会断开，获焦时需要重新建立通信。
+当返回值为`true`时，应用的自绘制输入框需要在获焦时主动调用[attach()](../../apis-ime-kit/js-apis-inputmethod.md#attach15)方法，建立输入法框架和输入法应用的通信，否则点击键盘会失去响应。说明：失焦时输入法框架和输入法应用的通信会断开，获焦时需要重新建立通信。
 
-该接口只适用于对输入法应用接续的场景，对自定义键盘不生效。自定义键盘接续详见[setCustomKeyboardContinueFeature](../arkts-apis-uicontext-uicontext.md#setcustomkeyboardcontinuefeature23)。
+该接口只适用于对输入法应用接续的场景，对自定义键盘不生效。自定义键盘接续详见[setCustomKeyboardContinueFeature()](../arkts-apis-uicontext-uicontext.md#setcustomkeyboardcontinuefeature23)。
 
 **原子化服务API：** 从API version 24开始，该接口支持在原子化服务中使用。
 
@@ -42,7 +42,7 @@ XComponent组件使用该方法时，如果返回值为`true`且XComponent组件
 
 | 参数名                     | 类型                                   | 必填 | 说明                                     |
 | -------------------------- | ------------------------------------- | ---- | ---------------------------------------- |
-| onNeedSoftkeyboardCallback | [OnNeedSoftkeyboardCallback](#onneedsoftkeyboardcallback) \| undefined | 是 | 事件触发时执行的回调，系统会根据回调的返回值决定是否需要键盘。<br>设置为undefined时，不会触发回调，输入框类组件行为等同返回true。其他组件行为等同返回false。前提条件：组件需可获焦，否则本接口不生效。当返回值为true时，自绘制输入框需在获焦时主动调用[attach](../../apis-ime-kit/js-apis-inputmethod.md#attach15)方法建立输入法通信，否则点击键盘会失去响应。 |
+| onNeedSoftkeyboardCallback | [OnNeedSoftkeyboardCallback](#onneedsoftkeyboardcallback) \| undefined | 是 | 事件触发时执行的回调，系统会根据回调的返回值决定是否需要键盘。<br>设置为undefined时，不会触发回调，输入框类组件行为等同返回true。其他组件行为等同返回false。前提条件：组件需可获焦，否则本接口不生效。当返回值为true时，自绘制输入框需在获焦时主动调用[attach()](../../apis-ime-kit/js-apis-inputmethod.md#attach15)方法建立输入法通信，否则点击键盘会失去响应。 |
 
 **返回值：**
 
@@ -72,9 +72,9 @@ type OnNeedSoftkeyboardCallback = () => boolean
 
 ### 示例1（设置键盘接续）
 
-该示例通过[onNeedSoftkeyboard](#onneedsoftkeyboard)接口，设置按钮需要键盘。在从输入框拉起键盘后，点击按钮使焦点切换到按钮，此时键盘将不会收起，再次点击输入框可继续输入。
+该示例通过[onNeedSoftkeyboard()](#onneedsoftkeyboard)接口，设置按钮需要键盘。在从输入框拉起键盘后，点击按钮使焦点切换到按钮，此时键盘将不会收起，再次点击输入框可继续输入。
 
-从API version 24开始，新增[onNeedSoftkeyboard](#onneedsoftkeyboard)接口。
+从API version 24开始，新增[onNeedSoftkeyboard()](#onneedsoftkeyboard)接口。
 
 ```ts
 @Entry

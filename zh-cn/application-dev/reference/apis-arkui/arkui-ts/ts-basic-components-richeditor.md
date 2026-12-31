@@ -1,9 +1,9 @@
 # RichEditor
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @carnivore233-->
-<!--Designer: @xiangyuan6-->
-<!--Tester: @mateng_Holtens-->
+<!--Owner: @tzcurtain-->
+<!--Designer: @xiangyuan6;@jiaxiaguang-->
+<!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
 
 支持图文混排和文本交互式编辑的组件。
@@ -61,7 +61,7 @@ RichEditor(options: RichEditorStyledStringOptions)
 > **说明：**
 >
 > - align属性只支持上方、中间和下方位置的对齐方式。
-> - 不支持[borderImage](ts-universal-attributes-border-image.md#borderimage)属性。
+> - 不支持[borderImage()](ts-universal-attributes-border-image.md#borderimage)属性。
 > - 组件水平方向默认padding为16vp，竖直方向默认padding为8vp。
 
 ### customKeyboard
@@ -78,11 +78,11 @@ customKeyboard(value: CustomBuilder | ComponentContent | undefined, options?: Ke
 
 默认在输入控件失去焦点时，关闭自定义键盘。
 
-自定义键盘支持接续功能，使用[setCustomKeyboardContinueFeature](../arkts-apis-uicontext-uicontext.md#setcustomkeyboardcontinuefeature23)接口，可以设置自定义键盘之间切换时是否接续。
+自定义键盘支持接续功能，使用[setCustomKeyboardContinueFeature()](../arkts-apis-uicontext-uicontext.md#setcustomkeyboardcontinuefeature23)接口，可以设置自定义键盘之间切换时是否接续。
 
 > **说明：**
 >
-> 从API version 23开始，该接口支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 从API version 23开始，该接口支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -128,11 +128,11 @@ copyOptions(value: CopyOptions)
 
 - 仅支持[TextSpan](#richeditortextspanoptions)和[ImageSpan](#richeditorimagespanoptions)向剪贴板中添加HTML内容，其他Span类型（如[BuilderSpan](#richeditorbuilderspanoptions11)、[SymbolSpan](#richeditorsymbolspanoptions11)、[CustomSpan](ts-universal-styled-string.md#customspan)）则不能添加。
 
-- 设置RichEditor组件的属性字符串时，请参考属性字符串[toHtml](ts-universal-styled-string.md#tohtml14)接口文档，以了解支持转换为HTML的范围。
+- 设置RichEditor组件的属性字符串时，请参考属性字符串[toHtml()](ts-universal-styled-string.md#tohtml14)接口文档，以了解支持转换为HTML的范围。
 
-copyOptions不为CopyOptions.None时，长按组件内容，会弹出文本选择菜单。如果通过[bindSelectionMenu](#bindselectionmenu)等方式自定义文本选择菜单，则会弹出自定义的菜单。
+copyOptions不为CopyOptions.None时，长按组件内容，会弹出文本选择菜单。如果通过[bindSelectionMenu()](#bindselectionmenu)等方式自定义文本选择菜单，则会弹出自定义的菜单。
 
-设置copyOptions为CopyOptions.None时，禁用复制、剪切、翻译、分享、搜索、帮写功能，且不支持拖拽操作，同时[enableDataDetector](#enabledatadetector11)的实体识别菜单和[enableSelectedDataDetector](#enableselecteddatadetector22)的AI菜单功能将受限。
+设置copyOptions为CopyOptions.None时，禁用复制、剪切、翻译、分享、搜索、帮写功能，且不支持拖拽操作，同时[enableDataDetector()](#enabledatadetector11)的实体识别菜单和[enableSelectedDataDetector()](#enableselecteddatadetector22)的AI菜单功能将受限。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -150,11 +150,11 @@ copyOptions不为CopyOptions.None时，长按组件内容，会弹出文本选�
 
 enableDataDetector(enable: boolean)
 
-设置是否进行文本特殊实体识别，识别的类型包括电话号码、邮箱地址、网址链接、日期、地址等。具体识别类型可通过[dataDetectorConfig](#datadetectorconfig11)属性配置。
+设置是否进行文本特殊实体识别，识别的类型包括电话号码、邮箱地址、网址链接、日期、地址等。具体识别类型可通过[dataDetectorConfig()](#datadetectorconfig11)属性配置。
 
 该接口依赖设备系统具备文本实体识别能力，否则设置不会生效。
 
-当enableDataDetector设置为true且未指定[dataDetectorConfig](#datadetectorconfig11)属性时，系统将默认识别所有类型的实体，并将这些实体的color和decoration更改为预设样式：
+当enableDataDetector设置为true且未指定[dataDetectorConfig()](#datadetectorconfig11)属性时，系统将默认识别所有类型的实体，并将这些实体的color和decoration更改为预设样式：
 
 ```ts
 color: '#ff007dff'
@@ -167,7 +167,7 @@ decoration:{
 
 触摸点击或鼠标右键点击实体时，会根据实体类型弹出对应的实体操作菜单，鼠标左键点击实体会直接响应菜单的第一个选项。
 
-对[addBuilderSpan](#addbuilderspan11)的节点文本，该功能不会生效。
+对[addBuilderSpan()](#addbuilderspan11)的节点文本，该功能不会生效。
 
 当copyOptions设置为CopyOptions.None时，点击实体弹出的菜单没有选择文本和复制功能。
 <!--RP1--><!--RP1End-->
@@ -190,7 +190,7 @@ dataDetectorConfig(config: TextDataDetectorConfig)
 
 设置文本特殊实体识别配置，可配置识别类型、实体显示样式，并可选择是否开启长按预览功能。
 
-需配合[enableDataDetector](#enabledatadetector11)一起使用，设置enableDataDetector为true时，dataDetectorConfig的配置才能生效。
+需配合[enableDataDetector()](#enabledatadetector11)一起使用，设置enableDataDetector为true时，dataDetectorConfig的配置才能生效。
 
 当有两个实体A、B重叠时，按以下规则保留实体：
 
@@ -220,7 +220,7 @@ AI菜单功能启用时，在组件中选中文本后，文本选择菜单能够
 
 AI菜单生效时，选中范围内需包括且仅包括一个完整的AI实体，才能展示对应的选项。该菜单项与[TextMenuItemId](ts-text-common.md#textmenuitemid12)中的askAI菜单项不同时出现。
 
-本功能仅在[copyOptions](#copyoptions)为CopyOptions.LocalDevice或CopyOptions.CROSS_DEVICE时生效。
+本功能仅在[copyOptions()](#copyoptions)为CopyOptions.LocalDevice或CopyOptions.CROSS_DEVICE时生效。
 
 该接口依赖设备底层具有文本识别能力，否则设置不会生效。
 
@@ -246,7 +246,7 @@ enablePreviewText(enable: boolean)
 
 >**说明：**
 >
-> 从API version 18开始，该接口支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 从API version 18开始，该接口支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -278,7 +278,7 @@ placeholder(value: ResourceStr, style?: PlaceholderStyle)
 
 >**说明：**
 >
-> 从API version 18开始，该接口支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 从API version 18开始，该接口支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -335,13 +335,13 @@ editMenuOptions(editMenu: EditMenuOptions)
 
 设置系统默认菜单的扩展项，允许配置扩展项的文本内容、图标和回调方法。
 
-与[bindSelectionMenu](#bindselectionmenu)的区别：editMenuOptions在系统默认菜单风格基础上添加扩展项，触发条件不变，适合仅需扩展菜单项的场景；bindSelectionMenu完全自定义菜单风格和触发条件，适合需要深度自定义菜单的场景。
+与[bindSelectionMenu()](#bindselectionmenu)的区别：editMenuOptions在系统默认菜单风格基础上添加扩展项，触发条件不变，适合仅需扩展菜单项的场景；bindSelectionMenu完全自定义菜单风格和触发条件，适合需要深度自定义菜单的场景。
 
-调用[disableMenuItems](../arkts-apis-uicontext-textmenucontroller.md#disablemenuitems20)或[disableSystemServiceMenuItems](../arkts-apis-uicontext-textmenucontroller.md#disablesystemservicemenuitems20)接口屏蔽文本选择菜单内的系统服务菜单项时，editMenuOptions接口内回调方法[onCreateMenu](./ts-text-common.md#oncreatemenu12)的入参列表中不包含被屏蔽的菜单选项。
+调用[disableMenuItems()](../arkts-apis-uicontext-textmenucontroller.md#disablemenuitems20)或[disableSystemServiceMenuItems()](../arkts-apis-uicontext-textmenucontroller.md#disablesystemservicemenuitems20)接口屏蔽文本选择菜单内的系统服务菜单项时，editMenuOptions接口内回调方法[onCreateMenu()](./ts-text-common.md#oncreatemenu12)的入参列表中不包含被屏蔽的菜单选项。
 
 >**说明：**
 >
-> 从API version 18开始，该接口支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 从API version 18开始，该接口支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -383,7 +383,7 @@ enableKeyboardOnFocus(isEnabled: boolean)
 
 >**说明：**
 >
-> 从API version 18开始，该接口支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 从API version 18开始，该接口支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -405,7 +405,7 @@ RichEditor滚动条的显示模式。
 
 >**说明：**
 >
-> 从API version 18开始，该接口支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 从API version 18开始，该接口支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **原子化服务API：** 从API version 13开始，该接口支持在原子化服务中使用。
 
@@ -463,7 +463,7 @@ enableHapticFeedback(isEnabled: boolean)
 
 >**说明：**
 >
-> 从API version 20开始，该接口支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 从API version 20开始，该接口支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **原子化服务API：** 从API version 13开始，该接口支持在原子化服务中使用。
 
@@ -577,7 +577,7 @@ includeFontPadding(include: Optional\<boolean>)
 
 设置是否在首行和尾行增加间距以避免文字截断。适用于自定义字体行高较小导致文字被裁剪、紧凑排版等场景。不通过该接口设置，默认不增加间距。
 
-从API版本26.1.0开始，该接口与[fallbackLineSpacing](#fallbacklinespacing23)支持通过module.json5中配置[metadata](../../../../application-dev/quick-start/module-structure.md#metadata对象内部结构)字段统一开启，两个能力同时生效，不支持单独开启。当应用完成配置且系统语言为小语种时，[Text](ts-basic-components-text.md)、[TextArea](ts-basic-components-textarea.md)、[TextInput](ts-basic-components-textinput.md)、[RichEditor](ts-basic-components-richeditor.md)、[Search](ts-basic-components-search.md)等文本类组件在未显式设置对应属性时默认按true处理；组件显式设置的值优先于metadata开关；未配置metadata的应用行为不变。配置如下：
+从API版本26.1.0开始，该接口与[fallbackLineSpacing()](#fallbacklinespacing23)支持通过module.json5中配置[metadata](../../../../application-dev/quick-start/module-structure.md#metadata对象内部结构)字段统一开启，两个能力同时生效，不支持单独开启。当应用完成配置且系统语言为小语种时，[Text](ts-basic-components-text.md)、[TextArea](ts-basic-components-textarea.md)、[TextInput](ts-basic-components-textinput.md)、[RichEditor](ts-basic-components-richeditor.md)、[Search](ts-basic-components-search.md)等文本类组件在未显式设置对应属性时默认按true处理；组件显式设置的值优先于metadata开关；未配置metadata的应用行为不变。配置如下：
 ```json
 "metadata": [
   {
@@ -609,7 +609,7 @@ fallbackLineSpacing(enabled: Optional\<boolean>)
 
 该接口依赖[RichEditorTextStyle](#richeditortextstyle)的lineHeight属性。当lineHeight设置值小于当前字号下文本渲染出的实际高度时，fallbackLineSpacing属性将生效。
 
-从API版本26.1.0开始，该接口与[includeFontPadding](#includefontpadding23)支持通过module.json5中配置[metadata](../../../../application-dev/quick-start/module-structure.md#metadata对象内部结构)字段统一开启，两个能力同时生效，不支持单独开启。当应用完成配置且系统语言为小语种时，[Text](ts-basic-components-text.md)、[TextArea](ts-basic-components-textarea.md)、[TextInput](ts-basic-components-textinput.md)、[RichEditor](ts-basic-components-richeditor.md)、[Search](ts-basic-components-search.md)等文本类组件在未显式设置对应属性时默认按true处理；组件显式设置的值优先于metadata开关；未配置metadata的应用行为不变。配置如下：
+从API版本26.1.0开始，该接口与[includeFontPadding()](#includefontpadding23)支持通过module.json5中配置[metadata](../../../../application-dev/quick-start/module-structure.md#metadata对象内部结构)字段统一开启，两个能力同时生效，不支持单独开启。当应用完成配置且系统语言为小语种时，[Text](ts-basic-components-text.md)、[TextArea](ts-basic-components-textarea.md)、[TextInput](ts-basic-components-textinput.md)、[RichEditor](ts-basic-components-richeditor.md)、[Search](ts-basic-components-search.md)等文本类组件在未显式设置对应属性时默认按true处理；组件显式设置的值优先于metadata开关；未配置metadata的应用行为不变。配置如下：
 ```json
 "metadata": [
   {
@@ -840,7 +840,7 @@ onDidIMEInput(callback:Callback\<TextRange>)
 
 >**说明：**
 >
-> 从API version 20开始，该接口支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 从API version 20开始，该接口支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -861,7 +861,7 @@ onIMEInputComplete(callback:Callback\<[RichEditorTextSpanResult](#richeditortext
 
 输入法输入完成后，触发回调。
 
-该接口仅支持返回一个文本span的信息，当编辑操作涉及返回多个文本span信息时，建议使用[onDidIMEInput](#ondidimeinput12)接口。
+该接口仅支持返回一个文本span的信息，当编辑操作涉及返回多个文本span信息时，建议使用[onDidIMEInput()](#ondidimeinput12)接口。
 
 使用[RichEditorStyledStringOptions](#richeditorstyledstringoptions12)构建的RichEditor组件不支持该回调。
 
@@ -883,7 +883,7 @@ aboutToDelete(callback:Callback\<[RichEditorDeleteValue](#richeditordeletevalue)
 
 输入法删除内容前，触发回调。
 
-适用于需要拦截删除操作的场景，如阻止删除关键内容、删除前保存历史记录以支持撤销等。与[onDeleteComplete](#ondeletecomplete)形成will/did时序模式：aboutToDelete在删除前触发，onDeleteComplete在删除完成后触发；aboutToDelete返回false时，组件不执行删除操作，onDeleteComplete不会触发。两者可同时使用。
+适用于需要拦截删除操作的场景，如阻止删除关键内容、删除前保存历史记录以支持撤销等。与[onDeleteComplete()](#ondeletecomplete)形成will/did时序模式：aboutToDelete在删除前触发，onDeleteComplete在删除完成后触发；aboutToDelete返回false时，组件不执行删除操作，onDeleteComplete不会触发。两者可同时使用。
 
 使用[RichEditorStyledStringOptions](#richeditorstyledstringoptions12)构建的RichEditor组件不支持该回调。
 
@@ -997,13 +997,13 @@ onSubmit(callback: SubmitCallback)
 
 onWillChange(callback: Callback\<[RichEditorChangeValue](#richeditorchangevalue12) , boolean\>)
 
-在组件执行增删操作前，触发回调。与[onDidChange](#ondidchange12)形成will/did时序模式：onWillChange在增删操作前触发，onDidChange在增删操作后触发；onWillChange返回false时，组件不执行增删操作，onDidChange不会触发。两者可同时使用。
+在组件执行增删操作前，触发回调。与[onDidChange()](#ondidchange12)形成will/did时序模式：onWillChange在增删操作前触发，onDidChange在增删操作后触发；onWillChange返回false时，组件不执行增删操作，onDidChange不会触发。两者可同时使用。
 
 使用[RichEditorStyledStringOptions](#richeditorstyledstringoptions12)构建的RichEditor组件不支持该回调。
 
 >**说明：**
 >
-> 从API version 18开始，该接口支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 从API version 18开始，该接口支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -1027,7 +1027,7 @@ onDidChange(callback: OnDidChangeCallback)
 
 >**说明：**
 >
-> 从API version 18开始，该接口支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> 从API version 18开始，该接口支持在[attributeModifier()](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -1089,10 +1089,10 @@ onWillAttachIME(callback: Callback\<IMEClient> \| undefined)
 
 适用于需要定制输入法行为的场景，如设置输入法扩展配置以实现特定输入模式、自定义输入法功能等。
 
-调用[IMEClient](ts-text-common.md#imeclient20对象说明)的[setExtraConfig](ts-text-common.md#setextraconfig22)方法设置输入法扩展信息。在绑定输入法成功后，输入法会收到扩展信息，输入法可以依据此信息实现自定义功能。
+调用[IMEClient](ts-text-common.md#imeclient20对象说明)的[setExtraConfig()](ts-text-common.md#setextraconfig22)方法设置输入法扩展信息。在绑定输入法成功后，输入法会收到扩展信息，输入法可以依据此信息实现自定义功能。
 
 <!--Del-->
-从API版本26.0.0开始，在输入框将要绑定输入法前，可以通过`UIContext`的系统接口[setKeyboardAppearanceConfig](../js-apis-arkui-UIContext-sys.md#setkeyboardappearanceconfig20)设置键盘的样式。<!--DelEnd-->
+从API版本26.0.0开始，在输入框将要绑定输入法前，可以通过`UIContext`的系统接口[setKeyboardAppearanceConfig()](../js-apis-arkui-UIContext-sys.md#setkeyboardappearanceconfig20)设置键盘的样式。<!--DelEnd-->
 
 **原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。
 
@@ -1671,7 +1671,7 @@ setStyledPlaceholder(styledString: StyledString): void
 
 | 参数名  | 类型   | 必填   | 说明  |
 | ------- | ------ | ---- | ----- |
-| styledString | [StyledString](ts-universal-styled-string.md#styledstring) | 是 | 设置属性字符串样式的提示文本，其优先级高于[placeholder](#placeholder12)属性设置的提示文本。<br>提示文本不支持触发属性字符串[GestureStyle](./ts-universal-styled-string.md#gesturestyle)样式绑定的手势事件，以及[UrlStyle](./ts-universal-styled-string.md#urlstyle14)样式的超链接跳转能力。|
+| styledString | [StyledString](ts-universal-styled-string.md#styledstring) | 是 | 设置属性字符串样式的提示文本，其优先级高于[placeholder()](#placeholder12)属性设置的提示文本。<br>提示文本不支持触发属性字符串[GestureStyle](./ts-universal-styled-string.md#gesturestyle)样式绑定的手势事件，以及[UrlStyle](./ts-universal-styled-string.md#urlstyle14)样式的超链接跳转能力。|
 
 ### scrollToVisible
 
@@ -1700,7 +1700,7 @@ RichEditor组件的控制器，继承自[RichEditorBaseController](#richeditorba
 
 > **说明：**
 >
-> 当内容的长度超过组件显示区域的高度时，调用插入接口（例如[addTextSpan](#addtextspan)、[addImageSpan](#addimagespan)、[addBuilderSpan](#addbuilderspan11)、[addSymbolSpan](#addsymbolspan11)），组件会自动滚动内容使得插入内容末尾可见。
+> 当内容的长度超过组件显示区域的高度时，调用插入接口（例如[addTextSpan()](#addtextspan)、[addImageSpan()](#addimagespan)、[addBuilderSpan()](#addbuilderspan11)、[addSymbolSpan()](#addsymbolspan11)），组件会自动滚动内容使得插入内容末尾可见。
 
 ### 导入对象
 
@@ -1771,16 +1771,16 @@ addBuilderSpan(value: CustomBuilder, options?: RichEditorBuilderSpanOptions): nu
 > - RichEditor组件添加占位Span，占位Span调用系统的measure方法计算真实的长宽和位置。
 > - 可通过[RichEditorBuilderSpanOptions](#richeditorbuilderspanoptions11)设置此builder在RichEditor中的index（一个文字为一个单位）。
 > - 此占位Span不可获焦，支持拖拽，支持部分通用属性，占位、删除等能力等同于ImageSpan，长度视为一个文字。
-> - 支持通过[bindSelectionMenu](#bindselectionmenu)设置自定义菜单。
-> - 不支持通过[getSpans](#getspans)，[getSelection](#getselection11)，[onSelect](#onselect)，[aboutToDelete](#abouttodelete)获取builderSpan信息。
-> - 不支持通过[updateSpanStyle](#updatespanstyle)，[updateParagraphStyle](#updateparagraphstyle11)等方式更新builder。
+> - 支持通过[bindSelectionMenu()](#bindselectionmenu)设置自定义菜单。
+> - 不支持通过[getSpans()](#getspans)，[getSelection()](#getselection11)，[onSelect()](#onselect)，[aboutToDelete()](#abouttodelete)获取builderSpan信息。
+> - 不支持通过[updateSpanStyle()](#updatespanstyle)，[updateParagraphStyle()](#updateparagraphstyle11)等方式更新builder。
 > - 对此builder节点进行复制或粘贴不生效。
 > - builder的布局约束由RichEditor传入，如果builder里最外层组件不设置大小，则会用RichEditor的大小作为maxSize。
 > - builder的手势相关事件机制与通用手势事件相同，如果builder中未设置透传，则仅有builder中的子组件响应。
 > - 如果组件光标闪烁，插入后光标位置更新为新插入builder的后面。
-> - 对[addBuilderSpan](#addbuilderspan11)的节点文本，[enableDataDetector](#enabledatadetector11)、[dataDetectorConfig](#datadetectorconfig11)、[enableSelectedDataDetector](#enableselecteddatadetector22)功能不会生效。
+> - 对[addBuilderSpan()](#addbuilderspan11)的节点文本，[enableDataDetector()](#enabledatadetector11)、[dataDetectorConfig()](#datadetectorconfig11)、[enableSelectedDataDetector()](#enableselecteddatadetector22)功能不会生效。
 
-通用属性仅支持[size](ts-universal-attributes-size.md#size)、[padding](ts-universal-attributes-size.md#padding)、[margin](ts-universal-attributes-size.md#margin)、[aspectRatio](ts-universal-attributes-layout-constraints.md#aspectratio)、[borderStyle](ts-universal-attributes-border.md#borderstyle)、[borderWidth](ts-universal-attributes-border.md#borderwidth)、[borderColor](ts-universal-attributes-border.md#bordercolor)、[borderRadius](ts-universal-attributes-border.md#borderradius)、[backgroundColor](ts-universal-attributes-background.md#backgroundcolor)、[backgroundBlurStyle](ts-universal-attributes-background.md#backgroundblurstyle9)、[opacity](ts-universal-attributes-opacity.md#opacity)、[blur](ts-universal-attributes-image-effect.md#blur)、[backdropBlur](ts-universal-attributes-background.md#backdropblur)、[shadow](ts-universal-attributes-image-effect.md#shadow)、[grayscale](ts-universal-attributes-image-effect.md#grayscale)、[brightness](ts-universal-attributes-image-effect.md#brightness)、[saturate](ts-universal-attributes-image-effect.md#saturate)、[contrast](ts-universal-attributes-image-effect.md#contrast)、[invert](ts-universal-attributes-image-effect.md#invert)、[sepia](ts-universal-attributes-image-effect.md#sepia)、[hueRotate](ts-universal-attributes-image-effect.md#huerotate)、[colorBlend](ts-universal-attributes-image-effect.md#colorblend)、[linearGradientBlur](ts-universal-attributes-image-effect.md#lineargradientblur12)、[clip](ts-universal-attributes-sharp-clipping.md#clip12)、[mask](ts-universal-attributes-sharp-clipping.md#mask12)、[foregroundBlurStyle](ts-universal-attributes-foreground-blur-style.md#foregroundblurstyle)、[accessibilityGroup](ts-universal-attributes-accessibility.md#accessibilitygroup)、[accessibilityText](ts-universal-attributes-accessibility.md#accessibilitytext)、[accessibilityDescription](ts-universal-attributes-accessibility.md#accessibilitydescription)、[accessibilityLevel](ts-universal-attributes-accessibility.md#accessibilitylevel)、[sphericalEffect](ts-universal-attributes-image-effect.md#sphericaleffect12)、[lightUpEffect](ts-universal-attributes-image-effect.md#lightupeffect12)、[pixelStretchEffect](ts-universal-attributes-image-effect.md#pixelstretcheffect12)。
+通用属性仅支持[size()](ts-universal-attributes-size.md#size)、[padding()](ts-universal-attributes-size.md#padding)、[margin()](ts-universal-attributes-size.md#margin)、[aspectRatio()](ts-universal-attributes-layout-constraints.md#aspectratio)、[borderStyle()](ts-universal-attributes-border.md#borderstyle)、[borderWidth()](ts-universal-attributes-border.md#borderwidth)、[borderColor()](ts-universal-attributes-border.md#bordercolor)、[borderRadius()](ts-universal-attributes-border.md#borderradius)、[backgroundColor()](ts-universal-attributes-background.md#backgroundcolor)、[backgroundBlurStyle()](ts-universal-attributes-background.md#backgroundblurstyle9)、[opacity()](ts-universal-attributes-opacity.md#opacity)、[blur()](ts-universal-attributes-image-effect.md#blur)、[backdropBlur()](ts-universal-attributes-background.md#backdropblur)、[shadow()](ts-universal-attributes-image-effect.md#shadow)、[grayscale()](ts-universal-attributes-image-effect.md#grayscale)、[brightness()](ts-universal-attributes-image-effect.md#brightness)、[saturate()](ts-universal-attributes-image-effect.md#saturate)、[contrast()](ts-universal-attributes-image-effect.md#contrast)、[invert()](ts-universal-attributes-image-effect.md#invert)、[sepia()](ts-universal-attributes-image-effect.md#sepia)、[hueRotate()](ts-universal-attributes-image-effect.md#huerotate)、[colorBlend()](ts-universal-attributes-image-effect.md#colorblend)、[linearGradientBlur()](ts-universal-attributes-image-effect.md#lineargradientblur12)、[clip()](ts-universal-attributes-sharp-clipping.md#clip12)、[mask()](ts-universal-attributes-sharp-clipping.md#mask12)、[foregroundBlurStyle()](ts-universal-attributes-foreground-blur-style.md#foregroundblurstyle)、[accessibilityGroup()](ts-universal-attributes-accessibility.md#accessibilitygroup)、[accessibilityText()](ts-universal-attributes-accessibility.md#accessibilitytext)、[accessibilityDescription()](ts-universal-attributes-accessibility.md#accessibilitydescription)、[accessibilityLevel()](ts-universal-attributes-accessibility.md#accessibilitylevel)、[sphericalEffect()](ts-universal-attributes-image-effect.md#sphericaleffect12)、[lightUpEffect()](ts-universal-attributes-image-effect.md#lightupeffect12)、[pixelStretchEffect()](ts-universal-attributes-image-effect.md#pixelstretcheffect12)。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -1936,7 +1936,7 @@ getRichEditorBuilderSpans(value?: RichEditorRange): Array\<BuilderSpanInfo\>
 > **说明：**
 >
 > - 当RichEditor组件使用[RichEditorStyledStringOptions](#richeditorstyledstringoptions12)构造时，不支持此接口。
-> - 通过接口[addBuilderSpan](#addbuilderspan11)创建的BuilderSpan，返回的[BuilderSpanInfo](#builderspaninfo)中id为**undefined**（匿名）。
+> - 通过接口[addBuilderSpan()](#addbuilderspan11)创建的BuilderSpan，返回的[BuilderSpanInfo](#builderspaninfo)中id为**undefined**（匿名）。
 > - 返回的[BuilderSpanInfo](#builderspaninfo)中的**offset**字段反映当前实际偏移位置，随文本内容变化动态更新。
 
 **起始版本：** 26.1.0
@@ -2159,7 +2159,7 @@ getStyledString(): MutableStyledString
 
 onContentChanged(listener: StyledStringChangedListener): void
 
-注册文本内容变化回调，该回调仅在后端程序导致文本内容变更时触发，调用[setStyledString](#setstyledstring12)时不会触发。
+注册文本内容变化回调，该回调仅在后端程序导致文本内容变更时触发，调用[setStyledString()](#setstyledstring12)时不会触发。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -2367,9 +2367,9 @@ SymbolSpan样式选项。
 | fontFamily               | [ResourceStr](ts-types.md#resourcestr) | 否 | 是    | 设置字体列表，当前支持'HarmonyOS Sans'字体和[注册自定义字体](../js-apis-font.md)。默认字体:'HarmonyOS Sans'。 <br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。|
 | decoration               | [DecorationStyleInterface](ts-universal-styled-string.md#decorationstyleinterface) | 否 | 是    | 设置文本装饰线的样式、颜色和粗细。<br/>type默认值：TextDecorationType.None <br/>color默认值：跟随字体颜色。<br/>style默认值：TextDecorationStyle.SOLID <br/>thicknessScale默认值：1.0 <br/>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。|
 | textShadow<sup>11+</sup> | [ShadowOptions](ts-universal-attributes-image-effect.md#shadowoptions对象说明)&nbsp;\|&nbsp;Array&lt;[ShadowOptions](ts-universal-attributes-image-effect.md#shadowoptions对象说明)> | 否 | 是    | 设置文字阴影效果。<br>默认值：undefined，不设置文字阴影效果。<br>该接口支持以数组形式入参，实现多重文字阴影。<br>**说明：**<br>仅支持设置阴影模糊半径、颜色和偏移量，不支持智能取色。 <br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。|
-| lineHeight<sup>12+</sup>    | number \| string \| [Resource](ts-types.md#resource) | 否 | 是    | 设置文本的文本行高。<br>默认值：不设置时自适应字体大小。<br>number类型取值范围：(0, +∞)，设置值不大于0时，不限制文本行高，自适应字体大小。默认单位为fp。string类型支持number类型取值的字符串形式，可以附带单位，例如"10"、"10fp"，不支持设置百分比字符串。当lineHeight设置值小于当前字号下文本渲染出的实际高度时，[fallbackLineSpacing](#fallbacklinespacing23)属性将生效。 <br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。|
+| lineHeight<sup>12+</sup>    | number \| string \| [Resource](ts-types.md#resource) | 否 | 是    | 设置文本的文本行高。<br>默认值：不设置时自适应字体大小。<br>number类型取值范围：(0, +∞)，设置值不大于0时，不限制文本行高，自适应字体大小。默认单位为fp。string类型支持number类型取值的字符串形式，可以附带单位，例如"10"、"10fp"，不支持设置百分比字符串。当lineHeight设置值小于当前字号下文本渲染出的实际高度时，[fallbackLineSpacing()](#fallbacklinespacing23)属性将生效。 <br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。|
 | letterSpacing<sup>12+</sup> | number \| string             | 否 | 是    | 设置文本字符间距，默认单位为fp。string类型支持number类型取值的字符串形式，可以附带单位，例如"10"、"10fp"。默认值：0。当取值为负值时，文字会发生压缩。 <br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。|
-| fontFeature<sup>12+</sup> | string | 否 | 是 | 设置文字特性效果，比如数字等宽的特性。如果未设置，默认为变宽数字。设置无效字符保持默认。<br/>格式为：normal \| \<feature-tag-value\><br/>\<feature-tag-value\>的格式为：\<string\> \[ \<integer\> \| on \| off ]<br/>\<feature-tag-value\>的个数可以有多个，中间用','隔开。<br/>例如，使用等宽时钟数字的输入格式为："ss01" on。<br/>Font Feature当前支持的属性见[fontFeature](ts-basic-components-text.md#fontfeature12)属性列表。<br/>设置Font Feature属性，Font Feature是OpenType字体的高级排版能力，如支持连字、数字等宽等特性，一般用在自定义字体中，其能力需要字体本身支持。<br/>更多Font Feature能力介绍可参考[font-feature-settings property](https://www.w3.org/TR/css-fonts-3/#font-feature-settings-prop)和[OpenType Features](https://sparanoid.com/lab/opentype-features/)。<br/>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。|
+| fontFeature<sup>12+</sup> | string | 否 | 是 | 设置文字特性效果，比如数字等宽的特性。如果未设置，默认为变宽数字。设置无效字符保持默认。<br/>格式为：normal \| \<feature-tag-value\><br/>\<feature-tag-value\>的格式为：\<string\> \[ \<integer\> \| on \| off ]<br/>\<feature-tag-value\>的个数可以有多个，中间用','隔开。<br/>例如，使用等宽时钟数字的输入格式为："ss01" on。<br/>Font Feature当前支持的属性见[fontFeature()](ts-basic-components-text.md#fontfeature12)属性列表。<br/>设置Font Feature属性，Font Feature是OpenType字体的高级排版能力，如支持连字、数字等宽等特性，一般用在自定义字体中，其能力需要字体本身支持。<br/>更多Font Feature能力介绍可参考[font-feature-settings property](https://www.w3.org/TR/css-fonts-3/#font-feature-settings-prop)和[OpenType Features](https://sparanoid.com/lab/opentype-features/)。<br/>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。|
 | halfLeading<sup>18+</sup> | boolean |否 | 是    | 文本是否将行间距平分至行的顶部与底部。<br/>true表示将行间距平分至行的顶部与底部，false则不平分。<br/>默认值：false。<br/>**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。|
 | textBackgroundStyle<sup>18+</sup> | [TextBackgroundStyle](ts-basic-components-span.md#textbackgroundstyle11对象说明) | 否 | 是    | 文本背景样式。<br />默认值：<br />{<br />  color: Color.Transparent,<br />  radius: 0,<br />  borderWidth: 0,<br />  borderColor: 跟随字体颜色<br />} <br/>从API版本26.1.0开始，新增borderWidth和borderColor属性。<br/>**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。|
 | strokeWidth<sup>23+</sup> | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) \| number    | 否   | 是 | 文本描边宽度。如果LengthMetrics的unit值是[PERCENT](../js-apis-arkui-graphics.md#lengthunit12)，当前设置不生效，作为0处理。<br>值小于0时为实体字，大于0时为轮廓字，等于0时无描边效果。<br>默认值：0。<br>单位：LengthMetrics类型时跟随LengthMetrics，number类型时是vp。<br>取值范围：(-∞, +∞)<br>与[shaderStyle](#richeditorparagraphstyle11)同时设置时，shaderStyle不生效。<br>**原子化服务API：** 从API version 23开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
@@ -2491,7 +2491,7 @@ SymbolSpan样式选项。
 | 名称     | 类型      | 只读 | 可选   | 说明                                    |
 | ------ | ------ | ---- | ----------|--------------------------- |
 | id | string | 否 | 是    | 开发者自定义的身份标识，用于标识BuilderSpan。框架不强制唯一性约束，由开发者自行保证唯一性。未传入时，值为undefined，表示该BuilderSpan为匿名BuilderSpan。|
-| offset | number | 否 | 是    | 当作为[addRichEditorBuilderSpan](#addricheditorbuilderspan)的参数传入时，表示BuilderSpan的插入位置。省略或当值小于0或大于所有内容长度时，添加到所有内容最后面。当通过[getRichEditorBuilderSpans](#getricheditorbuilderspans)或回调获取时，表示BuilderSpan在文本内容中的当前偏移位置，该值由框架维护，随文本内容变化动态更新。|
+| offset | number | 否 | 是    | 当作为[addRichEditorBuilderSpan()](#addricheditorbuilderspan)的参数传入时，表示BuilderSpan的插入位置。省略或当值小于0或大于所有内容长度时，添加到所有内容最后面。当通过[getRichEditorBuilderSpans()](#getricheditorbuilderspans)或回调获取时，表示BuilderSpan在文本内容中的当前偏移位置，该值由框架维护，随文本内容变化动态更新。|
 
 ## RichEditorBuilderSpan
 
@@ -2513,7 +2513,7 @@ SymbolSpan样式选项。
 | ------ | ------ | ---- | ----------|--------------------------- |
 | builder | [CustomBuilder](ts-types.md#custombuilder8) | 否 | 否    | 自定义组件构造器。|
 | onAttach | Callback\<[BuilderSpanInfo](#builderspaninfo)\> | 否 | 是    | BuilderSpan挂载到RichEditor时触发的回调。回调接收一个[BuilderSpanInfo](#builderspaninfo)对象，包含id和offset。|
-| onDetach | Callback\<[BuilderSpanInfo](#builderspaninfo)\> | 否 | 是    | BuilderSpan从RichEditor中被移除时触发的回调。包括通过[deleteSpans](#deletespans) API删除、输入法键盘删除、剪切操作以及普通撤销降级等删除场景。回调接收一个[BuilderSpanInfo](#builderspaninfo)对象，包含id和offset。<br>**说明：** 在拖拽撤销（[undoStyle](#undostyle20)参数取值为UndoStyle.KEEP_STYLE）场景中，onDetach回调不会被触发，因为BuilderSpan正在被恢复而非被删除。|
+| onDetach | Callback\<[BuilderSpanInfo](#builderspaninfo)\> | 否 | 是    | BuilderSpan从RichEditor中被移除时触发的回调。包括通过[deleteSpans()](#deletespans) API删除、输入法键盘删除、剪切操作以及普通撤销降级等删除场景。回调接收一个[BuilderSpanInfo](#builderspaninfo)对象，包含id和offset。<br>**说明：** 在拖拽撤销（[undoStyle()](#undostyle20)参数取值为UndoStyle.KEEP_STYLE）场景中，onDetach回调不会被触发，因为BuilderSpan正在被恢复而非被删除。|
 | accessibilitySpanOptions | [AccessibilitySpanOptions](ts-text-common.md#accessibilityspanoptions23对象说明) | 否 | 是    | 无障碍朗读功能属性。缺省时，取[AccessibilitySpanOptions](ts-text-common.md#accessibilityspanoptions23对象说明)的默认值。|
 
 ## RichEditorSpan<sup>12+</sup>
@@ -2780,7 +2780,7 @@ Url信息。
 ## 示例
 
 ### 示例1（更新文本样式）
-该示例通过[updateSpanStyle](#updatespanstyle)接口更新已有文本样式，更改样式后，使用[getSpans](#getspans)获取文本新的样式信息；通过borderWidth和borderColor属性设置文本边框。
+该示例通过[updateSpanStyle()](#updatespanstyle)接口更新已有文本样式，更改样式后，使用[getSpans()](#getspans)获取文本新的样式信息；通过borderWidth和borderColor属性设置文本边框。
 
 从API版本26.1.0开始，[TextBackgroundStyle](ts-basic-components-span.md#textbackgroundstyle11对象说明)新增borderWidth和borderColor属性。
 
@@ -2976,7 +2976,7 @@ struct Index {
 ![richeditor](figures/richeditor.gif)
 
 ### 示例2（绑定自定义键盘）
-通过[customKeyboard](#customkeyboard)给组件绑定自定义键盘。
+通过[customKeyboard()](#customkeyboard)给组件绑定自定义键盘。
 
 ```ts
 // xxx.ets
@@ -3026,7 +3026,7 @@ struct RichEditorExample {
 ![customKeyboard](figures/richEditorCustomKeyboard.gif)
 
 ### 示例3（绑定自定义菜单）
-通过[bindSelectionMenu](#bindselectionmenu)给组件绑定自定义菜单。
+通过[bindSelectionMenu()](#bindselectionmenu)给组件绑定自定义菜单。
 
 示例中的粘贴菜单项涉及读取剪贴板数据，因此需按规范[申请访问剪贴板权限](../../../basic-services/pasteboard/get-pastedata-permission-guidelines.md)。
 
@@ -3560,7 +3560,7 @@ struct SelectionMenu {
 ![selectionMenu](figures/richEditorSelectionMenu.png)
 
 ### 示例4（更新图片样式）
-通过[updateSpanStyle](#updatespanstyle)接口更新图片样式。
+通过[updateSpanStyle()](#updatespanstyle)接口更新图片样式。
 
 ```ts
 // xxx.ets
@@ -3899,7 +3899,7 @@ struct Index {
 ![OnClickAndLongPress](figures/richEditorGestureAndHover.gif)
 
 ### 示例6（更新和获取段落样式）
-通过[updateParagraphStyle](#updateparagraphstyle11)接口更新段落样式，通过[getParagraphs](#getparagraphs11)接口获取指定范围段落的信息。
+通过[updateParagraphStyle()](#updateparagraphstyle11)接口更新段落样式，通过[getParagraphs()](#getparagraphs11)接口获取指定范围段落的信息。
 
 ```ts
 // xxx.ets
@@ -3995,7 +3995,7 @@ struct Index {
 ![TextAlignAndGetParagraphInfo](figures/richEditorTextAlignAndGetParagraphInfo.gif)
 
 ### 示例7（更新预设样式与缩进）
-通过[setTypingStyle](#settypingstyle11)接口更新文本预设样式，通过[updateParagraphStyle](#updateparagraphstyle11)接口设置段落缩进。
+通过[setTypingStyle()](#settypingstyle11)接口更新文本预设样式，通过[updateParagraphStyle()](#updateparagraphstyle11)接口设置段落缩进。
 
 ```ts
 // xxx.ets
@@ -4263,7 +4263,7 @@ struct Index {
 ![UpdateParagraphAndTypingStyle](figures/richEditorUpdateParagraphAndTypingStyle.gif)
 
 ### 示例8（设置文本字重与阴影）
-通过[updateSpanStyle](#updatespanstyle)接口设置文本字重与阴影。
+通过[updateSpanStyle()](#updatespanstyle)接口设置文本字重与阴影。
 
 ``` ts
 @Entry
@@ -4346,7 +4346,7 @@ struct Index {
 ![TextshadowExample](figures/rich_editor_textshadow.gif)
 
 ### 示例9（添加用户自定义布局Span）
-通过[addBuilderSpan](#addbuilderspan11)接口添加用户自定义布局Span。
+通过[addBuilderSpan()](#addbuilderspan11)接口添加用户自定义布局Span。
 
 ``` ts
 // xxx.ets
@@ -4641,7 +4641,7 @@ struct Index {
 ![AddBuilderSpanExample](figures/rich_editor_addBuilderSpan.gif)
 
 ### 示例10（使用和管理组件内的BuilderSpan）
-通过[addBuilderSpan](#addbuilderspan11)接口添加的自定义布局Span，[getSpans](#getspans)、[onWillChange](#onwillchange12)等API不会返回BuilderSpan内部的信息。开发者需要自行维护BuilderSpan的状态，并且在组件内容发生变化时同步更新。
+通过[addBuilderSpan()](#addbuilderspan11)接口添加的自定义布局Span，[getSpans()](#getspans)、[onWillChange()](#onwillchange12)等API不会返回BuilderSpan内部的信息。开发者需要自行维护BuilderSpan的状态，并且在组件内容发生变化时同步更新。
 
 ```ts
 const TAG = 'BuilderSpanDemo';
@@ -4982,7 +4982,7 @@ struct Index {
 ![BuilderSpanManagerExample](figures/rich_editor_builderSpanManager.gif)
 
 ### 示例11（设置文本识别配置）
-设置[enableDataDetector](#enabledatadetector11)为true时，通过[dataDetectorConfig](#datadetectorconfig11)接口设置文本识别配置。
+设置[enableDataDetector()](#enabledatadetector11)为true时，通过[dataDetectorConfig()](#datadetectorconfig11)接口设置文本识别配置。
 
 ```ts
 @Entry
@@ -5046,7 +5046,7 @@ struct TextExample7 {
 }
 ```
 ### 示例12（设置光标、手柄和高亮颜色）
-通过[caretColor](#caretcolor12)属性设置输入框光标、手柄颜色，通过[selectedBackgroundColor](#selectedbackgroundcolor12)属性设置文本选中高亮颜色。
+通过[caretColor()](#caretcolor12)属性设置输入框光标、手柄颜色，通过[selectedBackgroundColor()](#selectedbackgroundcolor12)属性设置文本选中高亮颜色。
 
 ``` ts
 @Entry
@@ -5081,7 +5081,7 @@ struct RichEditorDemo {
 ![SetCaretAndSelectedBackgroundColorExample](figures/rich_editor_caret_color.gif)
 
 ### 示例13（设置行高和字符间距）
-通过[updateSpanStyle](#updatespanstyle)接口配置文本行高（[lineHeight](#richeditortextstyle)）和字符间距（[letterSpacing](#richeditortextstyle)）。
+通过[updateSpanStyle()](#updatespanstyle)接口配置文本行高（[lineHeight](#richeditortextstyle)）和字符间距（[letterSpacing](#richeditortextstyle)）。
 
 ```ts
 @Entry
@@ -5203,7 +5203,7 @@ struct RichEditorDemo03 {
 ![AddBuilderSpanExample](figures/richEditorLineHeightAndLetterSpacing.png)
 
 ### 示例14（自定义粘贴事件）
-为组件添加[onPaste](#onpaste11)事件，通过[PasteEvent](#pasteevent11)自定义用户粘贴事件。
+为组件添加[onPaste()](#onpaste11)事件，通过[PasteEvent](#pasteevent11)自定义用户粘贴事件。
 
 ```ts
 @Entry
@@ -5236,7 +5236,7 @@ struct RichEditorDemo {
 ![PreventDefaultExample](figures/richEditorPreventDefault.gif)
 
 ### 示例15（配置文字特性效果）
-该示例通过[addTextSpan](#addtextspan)接口设置文字特性效果（[fontFeature](#richeditortextstyle)）。当添加“ss01”特性的FontFeature属性时，数字“0”由原来的椭圆形改变为带有倒圆角形。同时通过[RichEditorTextStyle](#richeditortextstyle)的strokeJoinStyle接口设置文本描边拐角样式。
+该示例通过[addTextSpan()](#addtextspan)接口设置文字特性效果（[fontFeature](#richeditortextstyle)）。当添加“ss01”特性的FontFeature属性时，数字“0”由原来的椭圆形改变为带有倒圆角形。同时通过[RichEditorTextStyle](#richeditortextstyle)的strokeJoinStyle接口设置文本描边拐角样式。
 
 从API版本26.0.0开始，[RichEditorTextStyle](#richeditortextstyle)新增strokeJoinStyle接口。
 
@@ -5286,7 +5286,7 @@ struct RichEditorExample {
 ![FontFeatureExample](figures/richEditorFontFeature.png)
 
 ### 示例16（自定义键盘避让）
-通过[customKeyboard](#customkeyboard)属性绑定自定义键盘，通过参数[KeyboardOptions](#keyboardoptions12)设置自定义键盘是否支持避让功能。
+通过[customKeyboard()](#customkeyboard)属性绑定自定义键盘，通过参数[KeyboardOptions](#keyboardoptions12)设置自定义键盘是否支持避让功能。
 
 ```ts
 @Entry
@@ -5368,7 +5368,7 @@ struct RichEditorExample {
 ![CustomRichEditorType](figures/Custom_Rich_Editor.gif)
 
 ### 示例17（查看编辑状态）
-通过[isEditing](#isediting12)接口获取当前富文本的编辑状态。为组件添加[onEditingChange](#oneditingchange12)事件，可通过打印日志，获取当前组件是否在编辑态。
+通过[isEditing()](#isediting12)接口获取当前富文本的编辑状态。为组件添加[onEditingChange()](#oneditingchange12)事件，可通过打印日志，获取当前组件是否在编辑态。
 
 ```ts
 @Entry
@@ -5407,7 +5407,7 @@ struct RichEditorOnEditingChange {
 ![RichEditorOnEditingChange](figures/richEditorOnEditingChange.gif)
 
 ### 示例18（配置文本变化回调）
-为组件添加[onWillChange](#onwillchange12)事件，能够在组件执行增删操作前，触发回调。
+为组件添加[onWillChange()](#onwillchange12)事件，能够在组件执行增删操作前，触发回调。
 
 ```ts
 @Entry
@@ -5545,7 +5545,7 @@ struct SoftKeyboardEnterTypeExample {
 ![SoftKeyboardEnterType](figures/richeditorentertype.gif)
 
 ### 示例20（设置段落折行规则）
-通过[updateParagraphStyle](#updateparagraphstyle11)接口设置折行类型（[lineBreakStrategy](#richeditorparagraphstyle11)），通过[getParagraphs](#getparagraphs11)接口获取当前段落的折行类型。
+通过[updateParagraphStyle()](#updateparagraphstyle11)接口设置折行类型（[lineBreakStrategy](#richeditorparagraphstyle11)），通过[getParagraphs()](#getparagraphs11)接口获取当前段落的折行类型。
 
 ```ts
 @Entry
@@ -5623,7 +5623,7 @@ struct LineBreakStrategyExample {
 ![LineBreakStrategy](figures/richEditorLineBreak.gif)
 
 ### 示例21（属性字符串基本功能）
-从API version 20开始，该示例中[属性字符串](./ts-universal-styled-string.md)通过[RichEditorStyledStringController](#richeditorstyledstringcontroller12)中的[setStyledString](#setstyledstring12)方法与RichEditor组件绑定。通过[getStyledString](#getstyledstring12)接口获取富文本组件显示的属性字符串。
+从API version 20开始，该示例中[属性字符串](./ts-universal-styled-string.md)通过[RichEditorStyledStringController](#richeditorstyledstringcontroller12)中的[setStyledString()](#setstyledstring12)方法与RichEditor组件绑定。通过[getStyledString()](#getstyledstring12)接口获取富文本组件显示的属性字符串。
 
 ```ts
 // xxx.ets
@@ -5821,7 +5821,7 @@ struct Index {
 ![StyledString](figures/StyledString_example20.gif)
 
 ### 示例22（获取布局信息）
-通过[getLayoutManager](#getlayoutmanager12)接口获取布局管理器对象，通过[getLineCount](ts-text-common.md#getlinecount12)接口获取组件内容或[placeholder](#placeholder12)的总行数，通过[getGlyphPositionAtCoordinate](ts-text-common.md#getglyphpositionatcoordinate12)接口获取较为接近给定坐标的字形的位置信息，通过[getLineMetrics](ts-text-common.md#getlinemetrics12)接口获取指定行的行信息、文本样式信息、以及字体属性信息。
+通过[getLayoutManager()](#getlayoutmanager12)接口获取布局管理器对象，通过[getLineCount()](ts-text-common.md#getlinecount12)接口获取组件内容或[placeholder()](#placeholder12)的总行数，通过[getGlyphPositionAtCoordinate()](ts-text-common.md#getglyphpositionatcoordinate12)接口获取较为接近给定坐标的字形的位置信息，通过[getLineMetrics()](ts-text-common.md#getlinemetrics12)接口获取指定行的行信息、文本样式信息、以及字体属性信息。
 
 ```ts
 @Entry
@@ -5891,7 +5891,7 @@ struct Index {
 ![LayoutManager](figures/getLayoutManager.gif)
 
 ### 示例23（设置系统默认菜单扩展项）
-从API version 20开始，该示例通过[editMenuOptions](#editmenuoptions12)属性设置系统默认菜单的扩展项，允许配置扩展项的文本内容、图标和回调方法。
+从API version 20开始，该示例通过[editMenuOptions()](#editmenuoptions12)属性设置系统默认菜单的扩展项，允许配置扩展项的文本内容、图标和回调方法。
 
 ```ts
 // xxx.ets
@@ -5986,8 +5986,8 @@ struct RichEditorExample {
 ![RichEditorEditMenuOptions](figures/richEditorEditMenuOptions.gif)
 
 ### 示例24（组件部分常用属性）
-从API version 18开始，该示例通过[barState](#barstate13)属性设置组件滚动条的显示模式。通过[enableKeyboardOnFocus](#enablekeyboardonfocus12)属性设置组件通过点击以外的方式获焦时，是否主动拉起软键盘。通过[enableHapticFeedback](#enablehapticfeedback13)属性设置组件是否支持触感反馈。通过[getPreviewText](#getpreviewtext12)接口获取组件预上屏信息。通过[stopBackPress](#stopbackpress18)属性设置是否阻止返回键向其他组件或应用侧传递。<br>
-从API version 21开始，该示例通过[scrollBarColor](#scrollbarcolor21)属性设置RichEditor组件滚动条颜色。
+从API version 18开始，该示例通过[barState()](#barstate13)属性设置组件滚动条的显示模式。通过[enableKeyboardOnFocus()](#enablekeyboardonfocus12)属性设置组件通过点击以外的方式获焦时，是否主动拉起软键盘。通过[enableHapticFeedback()](#enablehapticfeedback13)属性设置组件是否支持触感反馈。通过[getPreviewText()](#getpreviewtext12)接口获取组件预上屏信息。通过[stopBackPress()](#stopbackpress18)属性设置是否阻止返回键向其他组件或应用侧传递。<br>
+从API version 21开始，该示例通过[scrollBarColor()](#scrollbarcolor21)属性设置RichEditor组件滚动条颜色。
 
 ```ts
 // xxx.ets
@@ -6078,7 +6078,7 @@ struct RichEditorExample {
 ![StyledString](figures/rich_editor_example24.gif)
 
 ### 示例25（获取光标相对组件位置的矩形）
-从API version 18开始，该示例通过RichEditorBaseController的[getCaretRect](#getcaretrect18)方法来获取当前光标相对于组件位置的Rect。
+从API version 18开始，该示例通过RichEditorBaseController的[getCaretRect()](#getcaretrect18)方法来获取当前光标相对于组件位置的Rect。
 
 ```ts
 // xxx.ets
@@ -6132,7 +6132,7 @@ struct Index {
 ![StyledString](figures/example24.gif)
 
 ### 示例26（设置最大行数和最大字符数）
-从API version 18开始，该示例通过[maxLength](#maxlength18)设置可输入的最大字符数，通过[maxLines](#maxlines18)设置可输入的最大行数。
+从API version 18开始，该示例通过[maxLength()](#maxlength18)设置可输入的最大字符数，通过[maxLines()](#maxlines18)设置可输入的最大行数。
 
 ```ts
 @Entry
@@ -6267,7 +6267,7 @@ struct RichEditorExample {
 ![UrlStyle](figures/example_27.gif)
 
 ### 示例28（开启带样式的撤销还原能力）
-从API version 20开始，该示例对于不使用属性字符串的富文本组件，可以通过配置[undoStyle](#undostyle20)属性为UndoStyle.KEEP_STYLE，以支持撤销还原时保留原内容的样式。
+从API version 20开始，该示例对于不使用属性字符串的富文本组件，可以通过配置[undoStyle()](#undostyle20)属性为UndoStyle.KEEP_STYLE，以支持撤销还原时保留原内容的样式。
 
 ```ts
 // xxx.ets
@@ -6405,7 +6405,7 @@ struct StyledUndo {
 ![UndoStyle](figures/richEditorStyledUndo.gif)
 
 ### 示例29（文本设置预设段落样式）
-从API version 20开始，该示例通过[setTypingParagraphStyle](#settypingparagraphstyle20)接口设置预设段落样式。
+从API version 20开始，该示例通过[setTypingParagraphStyle()](#settypingparagraphstyle20)接口设置预设段落样式。
 
 ```ts
 @Entry
@@ -6628,7 +6628,7 @@ struct Index {
 
 
 ### 示例31（设置开启中西文自动间距）
-从API version 20开始，该示例通过[enableAutoSpacing](#enableautospacing20)属性设置中西文自动间距。
+从API version 20开始，该示例通过[enableAutoSpacing()](#enableautospacing20)属性设置中西文自动间距。
 
 ```ts
 @Entry
@@ -6734,7 +6734,7 @@ struct AutoSpacing {
 
 ### 示例32（获取图片文本标签）
 
-该示例通过[addImageSpan](#addimagespan)插入带[imageTag](#richeditorimagespanoptions)图片文本标签的表情图片，使用[getSelection](#getselection11)获取选中的图片Span并读取其图片文本标签。
+该示例通过[addImageSpan()](#addimagespan)插入带[imageTag](#richeditorimagespanoptions)图片文本标签的表情图片，使用[getSelection()](#getselection11)获取选中的图片Span并读取其图片文本标签。
 
 从API版本26.1.0开始，[RichEditorImageSpanOptions](#richeditorimagespanoptions)和[RichEditorImageSpanResult](#richeditorimagespanresult)新增imageTag属性。
 
@@ -6837,7 +6837,7 @@ struct RichEditorImageTagDemo {
 ![RichEditorImageTagDemo](figures/richeditor-imagetag.gif)
 
 ### 示例33（设置监听输入法绑定事件）
-从API version 22开始，该示例通过[onWillAttachIME](#onwillattachime22)事件监听输入法绑定事件。
+从API version 22开始，该示例通过[onWillAttachIME()](#onwillattachime22)事件监听输入法绑定事件。
 
 ```ts
 @Entry
@@ -6889,7 +6889,7 @@ struct SetOnWillAttachIME {
 ![OnWillAttachIME](figures/richEditorOnWillAttachIME.gif)
 
 ### 示例34（删除输入框文本尾部字符）
-从API version 23开始，该示例通过[deleteBackward](#deletebackward23)事件在编辑态用自定义键盘删除光标前字符。
+从API version 23开始，该示例通过[deleteBackward()](#deletebackward23)事件在编辑态用自定义键盘删除光标前字符。
 
 ```ts
 @Entry
@@ -6945,7 +6945,7 @@ struct RichEditorExample {
 ![DeleteBackward](figures/richEditorDeleteBackward.gif)
 
 ### 示例35（优化小语种文字显示）
-该示例通过[includeFontPadding](#includefontpadding23)属性，在首行文字顶部和尾行文字底部添加文字内边距，同时通过[fallbackLineSpacing](#fallbacklinespacing23)属性实现行高自适应，基于文字实际高度动态调整。
+该示例通过[includeFontPadding()](#includefontpadding23)属性，在首行文字顶部和尾行文字底部添加文字内边距，同时通过[fallbackLineSpacing()](#fallbacklinespacing23)属性实现行高自适应，基于文字实际高度动态调整。
 
 从API version 23开始，新增includeFontPadding、fallbackLineSpacing属性。
 
@@ -7032,7 +7032,7 @@ struct RichEditorExample {
 
 ### 示例36（设置行首标点符号压缩和行尾标点符号悬挂）
 
-本示例通过[compressLeadingPunctuation](#compressleadingpunctuation23)设置行首标点符号压缩，通过[punctuationOverflow](#punctuationoverflow)设置行尾标点符号悬挂。
+本示例通过[compressLeadingPunctuation()](#compressleadingpunctuation23)设置行首标点符号压缩，通过[punctuationOverflow()](#punctuationoverflow)设置行尾标点符号悬挂。
 
 文本自动换行后，剩余内容（含标点符号）需能放入上一行，标点符号悬挂才生效。
 
@@ -7084,7 +7084,7 @@ struct PunctuationDemo {
 ![Punctuation](figures/richEditorPunctuation.gif)
 
 ### 示例37（设置拖动预览样式）
-该示例通过[selectedDragPreviewStyle](#selecteddragpreviewstyle23)接口设置拖动预览样式。
+该示例通过[selectedDragPreviewStyle()](#selecteddragpreviewstyle23)接口设置拖动预览样式。
 
 从API version 23开始，新增selectedDragPreviewStyle接口。
 
@@ -7116,7 +7116,7 @@ struct RichEditorDemo {
 
 ### 示例38（设置单行模式）
 
-该示例通过[singleLine](#singleline23)接口设置单行模式。
+该示例通过[singleLine()](#singleline23)接口设置单行模式。
 
 从API version 23开始，新增singleLine接口。
 
@@ -7157,7 +7157,7 @@ struct SingleLineDemo {
 
 ### 示例39（设置属性字符串样式的提示文本）
 
-该示例通过[setStyledPlaceholder](#setstyledplaceholder24)接口设置属性字符串样式的提示文本。
+该示例通过[setStyledPlaceholder()](#setstyledplaceholder24)接口设置属性字符串样式的提示文本。
 
 从API version 24开始，新增setStyledPlaceholder接口。
 
@@ -7236,7 +7236,7 @@ struct RichEditorExample {
 
 ### 示例40（设置孤立字符不成行）
 
-该示例通过[orphanCharOptimization](#orphancharoptimization)接口启用孤字优化，确保段落最后一行不出现孤字。
+该示例通过[orphanCharOptimization()](#orphancharoptimization)接口启用孤字优化，确保段落最后一行不出现孤字。
 
 从API版本26.0.0开始，新增orphanCharOptimization接口。
 
@@ -7284,7 +7284,7 @@ struct RichEditorDemo {
 
 ### 示例41（设置水平滚动）
 
-本示例通过[horizontalScrolling](#horizontalscrolling)设置水平滚动。
+本示例通过[horizontalScrolling()](#horizontalscrolling)设置水平滚动。
 
 从API版本26.0.0开始，新增horizontalScrolling接口。
 
@@ -7429,7 +7429,7 @@ struct ShaderColorStyle {
 
 ### 示例43（将指定范围的文字滚动到可视区内）
 
-本示例通过[scrollToVisible](#scrolltovisible)将可视区外的文本滚动到可视区内。
+本示例通过[scrollToVisible()](#scrolltovisible)将可视区外的文本滚动到可视区内。
 
 从API版本26.0.0开始，新增scrollToVisible接口。
 
@@ -7537,7 +7537,7 @@ struct RichEditorResizablePage {
 
 ### 示例45（添加带身份标识的BuilderSpan）
 
-该示例演示通过[addRichEditorBuilderSpan](#addricheditorbuilderspan)添加带身份标识的BuilderSpan，并通过[getRichEditorBuilderSpans](#getricheditorbuilderspans)获取BuilderSpan信息，在日志中打印返回结果。
+该示例演示通过[addRichEditorBuilderSpan()](#addricheditorbuilderspan)添加带身份标识的BuilderSpan，并通过[getRichEditorBuilderSpans()](#getricheditorbuilderspans)获取BuilderSpan信息，在日志中打印返回结果。
 
 从API版本26.1.0开始，新增addRichEditorBuilderSpan和getRichEditorBuilderSpans接口。
 

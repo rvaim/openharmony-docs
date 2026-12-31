@@ -13,7 +13,7 @@ SelectionContainer组件用于为多个文本节点提供跨节点文本选中�
 > - 本组件中选中文本相关回调返回的文本内容，按照[Text](ts-basic-components-text.md)组件的从上到下显示顺序进行拼接。
 > - 本模块接口仅可在Stage模型下使用。
 > - 本组件默认布局走[Stack](ts-container-stack.md)，如有其他容器布局需求请在SelectionContainer内放置一个容器组件。
-> - SelectionContainer内选中文本时不显示放大镜，也不支持[getMagnifier](../../apis-arkui/arkts-apis-uicontext-uicontext.md#getmagnifier22)主动设置放大镜。
+> - SelectionContainer内选中文本时不显示放大镜，也不支持[getMagnifier()](../../apis-arkui/arkts-apis-uicontext-uicontext.md#getmagnifier22)主动设置放大镜。
 > - SelectionContainer内选中文本时不支持拖拽。
 > - SelectionContainer内[Repeat](ts-rendering-control-repeat.md)组件下的文本不支持跨节点选中。
 > - 仅Text组件中的文本内容参与跨节点选中与文本拼接。
@@ -59,7 +59,7 @@ copyOption(value: Optional\<CopyOptions>)
 
 > **说明：**
 >
-> Text子组件已显式设置[copyOption](ts-basic-components-text.md#copyoption9)时，优先使用Text子组件的配置；未设置时，使用SelectionContainer的配置。
+> Text子组件已显式设置[copyOption()](ts-basic-components-text.md#copyoption9)时，优先使用Text子组件的配置；未设置时，使用SelectionContainer的配置。
 
 **起始版本：** 26.0.0
 
@@ -82,7 +82,7 @@ caretColor(color: Optional\<ResourceColor>)
 > **说明：**
 >
 > - 该属性在SelectionContainer容器上用于控制各子组件Text选中文本手柄颜色。
-> - 在SelectionContainer容器中子组件Text的[caretColor](ts-basic-components-text.md#caretcolor14)设置无效，始终使用SelectionContainer的配置。
+> - 在SelectionContainer容器中子组件Text的[caretColor()](ts-basic-components-text.md#caretcolor14)设置无效，始终使用SelectionContainer的配置。
 
 **起始版本：** 26.0.0
 
@@ -105,7 +105,7 @@ selectedBackgroundColor(color: Optional\<ResourceColor>)
 > **说明：**
 >
 > - 该属性在SelectionContainer容器上用于控制各子组件Text选中区域的高亮颜色。
-> - Text子组件已显式设置[selectedBackgroundColor](ts-basic-components-text.md#selectedbackgroundcolor14)时，优先使用Text子组件的配置；未设置时，使用SelectionContainer的配置。
+> - Text子组件已显式设置[selectedBackgroundColor()](ts-basic-components-text.md#selectedbackgroundcolor14)时，优先使用Text子组件的配置；未设置时，使用SelectionContainer的配置。
 
 **起始版本：** 26.0.0
 
@@ -155,7 +155,7 @@ textJoinStyle(style: Optional\<SelectionContainerTextJoinStyle>)
 
 > **说明：**
 >
-> - 该配置会影响[onWillCopy](#onwillcopy)、[onCopy](#oncopy)、[bindSelectionMenu](#bindselectionmenu)相关回调中返回的文本内容。
+> - 该配置会影响[onWillCopy()](#onwillcopy)、[onCopy()](#oncopy)、[bindSelectionMenu()](#bindselectionmenu)相关回调中返回的文本内容。
 > - 该配置也会影响系统内置菜单项中依赖文本拼接结果的逻辑。例如，选择两个Text节点中的文本时，若配置为SelectionContainerTextJoinStyle.NEWLINE，执行复制后两段文本之间会插入换行符；若配置为SelectionContainerTextJoinStyle.DIRECT，执行复制后两段文本会直接拼接。
 
 **起始版本：** 26.0.0
@@ -178,10 +178,10 @@ bindSelectionMenu(spanType: Optional\<TextSpanType>, content: Optional\<CustomBu
 
 > **说明：**
 >
-> - bindSelectionMenu的长按响应时长为600ms，[bindContextMenu](ts-universal-attributes-menu.md#bindcontextmenu8)的长按响应时长为800ms，当两者同时绑定且触发方式均为长按时，优先响应bindSelectionMenu。
+> - bindSelectionMenu的长按响应时长为600ms，[bindContextMenu()](ts-universal-attributes-menu.md#bindcontextmenu8)的长按响应时长为800ms，当两者同时绑定且触发方式均为长按时，优先响应bindSelectionMenu。
 > - 自定义菜单过长时，建议内部嵌套使用[Scroll](ts-container-scroll.md)组件，避免键盘被遮挡。
 > - 选区跨越不可复制Text时，菜单仅基于实际选中的可复制文本进行显示和处理。
-> - 在SelectionContainer容器中子组件Text的[bindSelectionMenu](ts-basic-components-text.md#bindselectionmenu11)设置无效，始终使用SelectionContainer的配置。
+> - 在SelectionContainer容器中子组件Text的[bindSelectionMenu()](ts-basic-components-text.md#bindselectionmenu11)设置无效，始终使用SelectionContainer的配置。
 
 **起始版本：** 26.0.0
 
@@ -206,8 +206,8 @@ editMenuOptions(editMenu: Optional\<SelectionContainerEditMenuOptions>)
 
 > **说明：**
 >
-> - 当同时为当前场景设置了[bindSelectionMenu](#bindselectionmenu)和editMenuOptions时，优先使用bindSelectionMenu，editMenuOptions不生效。bindSelectionMenu用于完全自定义菜单风格和触发条件，由开发者定义所有菜单项；editMenuOptions用于在系统默认菜单基础上添加扩展项，触发条件不变。建议根据自定义程度需求选择。
-> - 在SelectionContainer容器中子组件Text的[editMenuOptions](ts-basic-components-text.md#editmenuoptions12)设置无效，始终使用SelectionContainer的配置。
+> - 当同时为当前场景设置了[bindSelectionMenu()](#bindselectionmenu)和editMenuOptions时，优先使用bindSelectionMenu，editMenuOptions不生效。bindSelectionMenu用于完全自定义菜单风格和触发条件，由开发者定义所有菜单项；editMenuOptions用于在系统默认菜单基础上添加扩展项，触发条件不变。建议根据自定义程度需求选择。
+> - 在SelectionContainer容器中子组件Text的[editMenuOptions()](ts-basic-components-text.md#editmenuoptions12)设置无效，始终使用SelectionContainer的配置。
 
 **起始版本：** 26.0.0
 
@@ -261,8 +261,8 @@ onWillCopy(callback: Optional\<Callback\<string, boolean>>)
 
 > **说明：**
 >
-> - 回调参数为按Text组件视觉顺序拼接后的选中文本，拼接方式由[textJoinStyle](#textjoinstyle)配置决定。
-> - 返回false时，会阻止本次跨节点复制及容器级[onCopy](#oncopy)回调触发，但不会影响各Text子组件已独立处理完成的复制事件逻辑。
+> - 回调参数为按Text组件视觉顺序拼接后的选中文本，拼接方式由[textJoinStyle()](#textjoinstyle)配置决定。
+> - 返回false时，会阻止本次跨节点复制及容器级[onCopy()](#oncopy)回调触发，但不会影响各Text子组件已独立处理完成的复制事件逻辑。
 
 **起始版本：** 26.0.0
 
@@ -284,8 +284,8 @@ onCopy(callback: Optional\<Callback\<string>>)
 
 > **说明：**
 >
-> - 回调参数为按Text组件视觉顺序拼接后的选中文本，拼接方式由[textJoinStyle](#textjoinstyle)配置决定。
-> - 仅当容器级[onWillCopy](#onwillcopy)返回true时，该回调才会触发。
+> - 回调参数为按Text组件视觉顺序拼接后的选中文本，拼接方式由[textJoinStyle()](#textjoinstyle)配置决定。
+> - 仅当容器级[onWillCopy()](#onwillcopy)返回true时，该回调才会触发。
 
 **起始版本：** 26.0.0
 
@@ -420,7 +420,7 @@ clearTextSelection(): void
 
 ### 示例1（跨节点选中文本并复制）
 
-该示例通过[SelectionContainer](#接口)、[copyOption](#copyoption)、[textJoinStyle](#textjoinstyle)、[onTextSelectionChange](#ontextselectionchange)、[onWillCopy](#onwillcopy)、[onCopy](#oncopy)接口展示跨多个Text组件选中文本、拼接选中文本并处理复制回调的能力。
+该示例通过[SelectionContainer](#接口)、[copyOption()](#copyoption)、[textJoinStyle()](#textjoinstyle)、[onTextSelectionChange()](#ontextselectionchange)、[onWillCopy()](#onwillcopy)、[onCopy()](#oncopy)接口展示跨多个Text组件选中文本、拼接选中文本并处理复制回调的能力。
 
 从API版本26.0.0开始，新增SelectionContainer组件和copyOption等接口。
 
@@ -494,7 +494,7 @@ struct SelectionContainerExample1 {
 
 ### 示例2（绑定自定义选择菜单）
 
-该示例通过[bindSelectionMenu](#bindselectionmenu)接口实现了跨节点选中文本时绑定自定义菜单的功能。
+该示例通过[bindSelectionMenu()](#bindselectionmenu)接口实现了跨节点选中文本时绑定自定义菜单的功能。
 
 从API版本26.0.0开始，新增bindSelectionMenu属性。
 
@@ -593,7 +593,7 @@ struct SelectionContainerExample2 {
 
 ### 示例3（扩展菜单选项）
 
-该示例通过[editMenuOptions](#editmenuoptions)接口实现了去除系统菜单中的翻译和搜索菜单项，并添加5个自定义菜单项的功能。同时在[onMenuItemClick](#onmenuitemclickwithtextcallback)回调中展示拦截系统复制操作（return true）和不拦截全选操作（return false）的差异。
+该示例通过[editMenuOptions()](#editmenuoptions)接口实现了去除系统菜单中的翻译和搜索菜单项，并添加5个自定义菜单项的功能。同时在[onMenuItemClick()](#onmenuitemclickwithtextcallback)回调中展示拦截系统复制操作（return true）和不拦截全选操作（return false）的差异。
 
 从API版本26.0.0开始，新增editMenuOptions属性。
 
@@ -736,7 +736,7 @@ struct SelectionContainerExample3 {
 
 ### 示例4（通过控制器关闭选择菜单与清除文本选中）
 
-该示例通过[SelectionContainer](#接口)传入[SelectionContainerController](#selectioncontainercontroller)，调用[closeSelectionMenu](#closeselectionmenu)和[clearTextSelection](#cleartextselection)接口展示关闭选择菜单和清除选中文本的能力。
+该示例通过[SelectionContainer](#接口)传入[SelectionContainerController](#selectioncontainercontroller)，调用[closeSelectionMenu()](#closeselectionmenu)和[clearTextSelection()](#cleartextselection)接口展示关闭选择菜单和清除选中文本的能力。
 
 从API版本26.0.0开始，新增[SelectionContainerController](#selectioncontainercontroller)和[SelectionContainerOptions](#selectioncontaineroptions)接口。
 

@@ -152,7 +152,7 @@ deleteText(range?: TextRange): void
 >
 > 当controller未绑定组件或绑定controller的组件被释放时，该接口不生效。
 
-**与[deleteBackward](#deletebackward23)的差异：**
+**与[deleteBackward()](#deletebackward23)的差异：**
 - deleteText支持范围删除，可删除任意指定区域的文本；deleteBackward模拟用户删除操作，删除光标前一个字符或已选中文本。
 - deleteText在预上屏状态下应避免调用，deleteBackward在预上屏场景下不支持使用。
 - 建议根据删除需求选择：需要删除指定范围文本时使用deleteText，需要删除光标前字符时使用deleteBackward。
