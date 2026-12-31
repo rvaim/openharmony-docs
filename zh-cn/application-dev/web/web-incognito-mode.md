@@ -72,7 +72,7 @@ status: active
 ## 隐私模式下操作地理位置
 
 - 通过[allowGeolocation](../reference/apis-arkweb/arkts-apis-webview-GeolocationPermissions.md#allowgeolocation)设置隐私模式下的Web组件允许指定来源使用地理位置。
-  <!-- @[setting_the_web_component_in_privacy_mode_allows_specifying_the_geolocation_of_the_source_used](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/SetBasicAttrsEvts/SetBasicAttrsEvtsOne/entry/src/main/ets/pages/AllowGeolocation.ets) -->
+  <!-- @[setting_the_web_component_in_privacy_mode_allows_specifying_the_geolocation_of_the_source_used](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/SetBasicAttrsEvts/SetBasicAttrsEvtsOne/entry/src/main/ets/pages/AllowGeolocation.ets) -->  
   
   ``` TypeScript
   import { webview } from '@kit.ArkWeb';
@@ -93,7 +93,7 @@ status: active
               webview.GeolocationPermissions.allowGeolocation(this.origin, true);
             } catch (error) {
               console.error(
-                `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                `ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
             }
           })
         Web({ src: 'www.example.com', controller: this.controller, incognitoMode: true });
@@ -103,7 +103,7 @@ status: active
   ```
 
 - 通过[deleteGeolocation](../reference/apis-arkweb/arkts-apis-webview-GeolocationPermissions.md#deletegeolocation)清除隐私模式下指定来源的地理位置权限状态。
-  <!-- @[clear_the_geolocation_permission_status_of_the_specified_source_in_privacy_mode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/SetBasicAttrsEvts/SetBasicAttrsEvtsOne/entry/src/main/ets/pages/DeleteGeolocation.ets) -->
+  <!-- @[clear_the_geolocation_permission_status_of_the_specified_source_in_privacy_mode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/SetBasicAttrsEvts/SetBasicAttrsEvtsOne/entry/src/main/ets/pages/DeleteGeolocation.ets) -->  
   
   ``` TypeScript
   import { webview } from '@kit.ArkWeb';
@@ -124,7 +124,7 @@ status: active
               webview.GeolocationPermissions.deleteGeolocation(this.origin, true);
             } catch (error) {
               console.error(
-                `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                `ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
             }
           })
         Web({ src: 'www.example.com', controller: this.controller, incognitoMode: true });
@@ -162,7 +162,7 @@ status: active
               }, true);
             } catch (error) {
               console.error(
-                `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                `ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
             }
           })
         Web({ src: 'www.example.com', controller: this.controller, incognitoMode: true });
@@ -173,7 +173,7 @@ status: active
 ## 隐私模式下清除内存中的Web数据
 
 - 通过[deleteAllData()](../reference/apis-arkweb/arkts-apis-webview-WebStorage.md#deletealldata)清除隐私模式下Web SQL当前使用的所有存储。
-  <!-- @[clear_all_storage_currently_used_by_web_sql_in_privacy_mode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/SetBasicAttrsEvts/SetBasicAttrsEvtsOne/entry/src/main/ets/pages/DeleteAllData.ets) -->
+  <!-- @[clear_all_storage_currently_used_by_web_sql_in_privacy_mode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/SetBasicAttrsEvts/SetBasicAttrsEvtsOne/entry/src/main/ets/pages/DeleteAllData.ets) -->  
   
   ``` TypeScript
   import { webview } from '@kit.ArkWeb';
@@ -193,7 +193,7 @@ status: active
               webview.WebStorage.deleteAllData(true);
             } catch (error) {
               console.error(
-                `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                `ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
             }
           })
         Web({ src: $rawfile('index.html'), controller: this.controller, incognitoMode: true })
@@ -271,7 +271,7 @@ status: active
               console.info('fetchCookieSync cookie = ' + value);
             } catch (error) {
               console.error(
-                `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                `ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
             }
           })
         Web({ src: 'www.example.com', controller: this.controller, incognitoMode: true });
@@ -281,7 +281,7 @@ status: active
   ```
 
 - 通过[configCookieSync()](../reference/apis-arkweb/arkts-apis-webview-WebCookieManager.md#configcookiesync11)设置隐私模式下指定url的单个cookie的值。
-  <!-- @[set_the_value_of_a_single_cookie_for_a_specified_url_in_privacy_mode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/SetBasicAttrsEvts/SetBasicAttrsEvtsOne/entry/src/main/ets/pages/ConfigCookieSync.ets) -->
+  <!-- @[set_the_value_of_a_single_cookie_for_a_specified_url_in_privacy_mode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/SetBasicAttrsEvts/SetBasicAttrsEvtsOne/entry/src/main/ets/pages/ConfigCookieSync.ets) -->  
   
   ``` TypeScript
   import { webview } from '@kit.ArkWeb';
@@ -301,7 +301,7 @@ status: active
               webview.WebCookieManager.configCookieSync('https://www.example.com', 'a=b', true);
             } catch (error) {
               console.error(
-                `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                `ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
             }
           })
         Web({ src: 'www.example.com', controller: this.controller, incognitoMode: true });
