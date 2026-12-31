@@ -1,4 +1,4 @@
-# 系统账号管理命令（ohos-acm）
+# 系统账号管理命令（ohos-acm）（仅对系统应用开放）
 
 <!--Kit: Basic Services Kit-->
 <!--Subsystem: Account-->
