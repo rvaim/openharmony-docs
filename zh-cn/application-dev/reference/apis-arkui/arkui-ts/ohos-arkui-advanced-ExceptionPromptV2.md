@@ -229,16 +229,6 @@ import { ExceptionPromptV2, MarginTypeV2, PromptOptionsV2 } from '@kit.ArkUI';
 @Entry
 @ComponentV2
 struct Index1 {
-  @Local ButtonText: string = '';
-  @Local MAP_HEIGHT: string = '30%';
-  @Local duration: number = 2500;
-  @Local tips: string = '';
-  @Local actionText: string = '';
-  controller: TextInputController = new TextInputController();
-  cancel: () => void = () => {
-  };
-  confirm: () => void = () => {
-  };
   @Local options: PromptOptionsV2 = new PromptOptionsV2({
     icon: $r('sys.media.ohos_ic_public_fail'),
     tip: '异常提示！',
@@ -248,19 +238,6 @@ struct Index1 {
     isShown: true,
   })
   @Local textValue: string = '';
-  @Local inputValue: string = 'click me';
-
-  onCancel(): void {
-    console.info('Callback when the first button is clicked');
-  }
-
-  onAccept(): void {
-    console.info('Callback when the second button is clicked');
-  }
-
-  existApp(): void {
-    console.info('Click the callback in the blank area');
-  }
 
   private customDialogComponentId: number = 0;
 
