@@ -59,7 +59,7 @@ UI上下文决定应用监听哪个UI实例。注册订阅、执行回调和注�
 
 ### 配置ignoreType过滤上报事件
 
-同一类别的事件可能来自不同操作，例如滚动事件可以同时通过系统接口和用户真实手势上报。另外一些场景下，界面变化可能不含有效信息，如Toast的短时显隐事件。注册订阅时，可以从[OH_ArkUI_NativeModule_UIContentChangeIgnoreType](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uicontentchangeignoretype)中选择要忽略的事件类型（ignoreType），将对应的枚举值传给注册接口的ignoreMask参数，过滤不希望上报的界面变化场景。
+同一类别的事件可能来自不同操作，例如滚动事件可以同时通过系统接口和用户真实手势上报。此外，界面变化可能不含有效信息，例如Toast提示这类短时显隐事件。注册订阅时，可以从[OH_ArkUI_NativeModule_UIContentChangeIgnoreType](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uicontentchangeignoretype)中选择要忽略的事件类型（ignoreType），将对应的枚举值传给注册接口的ignoreMask参数，过滤不希望上报的界面变化场景。
 
 | 应用场景 | 忽略类型（ignoreType） | 过滤效果 |
 |---|---|---|

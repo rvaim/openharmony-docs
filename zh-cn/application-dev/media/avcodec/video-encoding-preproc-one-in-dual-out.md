@@ -13,7 +13,7 @@ status: active
 <!--Owner: @rchdlee-->
 <!--Designer: @dpy2650-->
 <!--Tester: @cyakee-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 从API版本26.0.0开始，对于视频编码场景，支持一入二出编码，即通过同一份视频输入数据，同时驱动**两个独立编码器**产生两路不同编码码流的能力。
 

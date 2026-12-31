@@ -4,7 +4,7 @@
 <!--Owner: @boxwall-->
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=5828c1dfb1af11e4ad3b4b26fd8e98638b6fd598 translatedAt=2026-12-07T02:24:19.364Z pushedAt=2026-12-07T02:45:36.183Z nl=1 -->
 
 > **NOTE**

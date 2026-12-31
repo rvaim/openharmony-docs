@@ -13,7 +13,7 @@ status: active
 <!--Owner: @yangjunhui10; @hanzhengshi-->
 <!--Designer: @dpy2650--->
 <!--Tester: @cyakee-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 开发者可以调用本模块的Native API接口，完成媒体数据的解封装相关操作，即从比特流数据中取出音频、视频、字幕等媒体sample，获得DRM相关信息。
 
@@ -247,7 +247,7 @@ target_link_libraries(player PUBLIC libnative_media_core.so)
    }
    ```
 
-   在获取、解析DRM信息后，需创建对应DRM解决方案的[MediaKeySystem、MediaKeySession](../drm/drm-c-dev-guide.md)，获取DRM许可证等。并根据需要设置音频解密配置(详见异步模式音频解码的[开发步骤](audio-decoding.md#开发步骤)第4步)、设置视频解密配置（详见异步模式视频解码的[Surface模式](video-decoding.md#surface模式)第5步或[Buffer模式](video-decoding.md#buffer模式)第4步），实现DRM内容解密。
+   在获取、解析DRM信息后，需创建对应DRM解决方案的[MediaKeySystem、MediaKeySession](../drm/drm-c-dev-guide.md)，获取DRM许可证等。并根据需要设置音频解密配置(详见异步模式音频解码的[开发步骤](audio-decoding.md#开发步骤)第4步)、设置视频解密配置（详见异步模式视频解码的[Surface模式](video-decoding.md#surface模式)第4步或[Buffer模式](video-decoding.md#buffer模式)第4步），实现DRM内容解密。
 
 5. 获取文件信息。
 

@@ -62,10 +62,10 @@ taihec -G modobj-ipc -O example/generated example/Easy.ohidl
 | `i64`     | `int64_t`  | `OH_IPCParcel_WriteInt64`/`OH_IPCParcel_ReadInt64`      |
 | `f32`     | `float`    | `OH_IPCParcel_WriteFloat`/`OH_IPCParcel_ReadFloat`      |
 | `f64`     | `double`   | `OH_IPCParcel_WriteDouble`/`OH_IPCParcel_ReadDouble`     |
-| `u8`      | `uint8_t`  | `OH_IPCParcel_WriteUint8_t`/`OH_IPCParcel_ReadUint8_t`    |
-| `u16`     | `uint16_t` | `OH_IPCParcel_WriteUint16_t`/`OH_IPCParcel_ReadUint16_t`   |
-| `u32`     | `uint32_t` | `OH_IPCParcel_WriteUint32_t`/`OH_IPCParcel_ReadUint32_t`   |
-| `u64`     | `uint64_t` | `OH_IPCParcel_WriteUint64_t`/`OH_IPCParcel_ReadUint64_t`   |
+| `u8`      | `uint8_t`  | `OH_IPCParcel_WriteUint8`/`OH_IPCParcel_ReadUint8`    |
+| `u16`     | `uint16_t` | `OH_IPCParcel_WriteUint16`/`OH_IPCParcel_ReadUint16`   |
+| `u32`     | `uint32_t` | `OH_IPCParcel_WriteUint32`/`OH_IPCParcel_ReadUint32`   |
+| `u64`     | `uint64_t` | `OH_IPCParcel_WriteUint64`/`OH_IPCParcel_ReadUint64`   |
 
 **复杂数据类型：**
 

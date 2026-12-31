@@ -748,8 +748,6 @@ getDialogPresenter(): DialogPresenter
 
 **原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。
 
-**模型约束：** 此接口仅可在Stage模型下使用。
-
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -1162,7 +1160,7 @@ getFrameNodeById(id: string): FrameNode | null
 
 **示例：**
 
-完整示例请参考[获取根节点示例](js-apis-arkui-frameNode.md#获取根节点示例)。
+完整示例请参考[getParent()](js-apis-arkui-frameNode.md#getparent12)中的示例。
 
 ## getAttachedFrameNodeById<sup>12+</sup>
 
@@ -4742,7 +4740,7 @@ struct Index {
 
 static enableTouchPadEvent(enabled: boolean): void
 
-设置应用级是否上报原始触控板事件。未通过该接口设置时，默认不上报原始触控板事件。启用后，应用可通过[onTouchPadEvent](./arkui-ts/ts-universal-events-touchpad.md#ontouchpadevent)接收触控板原始事件。
+设置应用级是否上报原始触控板事件。未通过该接口设置时，默认不上报原始触控板事件。启用后，应用可通过[onTouchPadEvent()](./arkui-ts/ts-universal-events-touchpad.md#ontouchpadevent)接收触控板原始事件。
 
 > **说明：**
 >
@@ -4865,7 +4863,7 @@ removeLocalInputEventMonitor(monitor: InputEventMonitor): void
 
 > **说明：**
 >
-> - 只能移除通过[addLocalInputEventMonitor](#addlocalinputeventmonitor)返回的InputEventMonitor对象。
+> - 只能移除通过[addLocalInputEventMonitor()](#addlocalinputeventmonitor)返回的InputEventMonitor对象。
 > - 无法通过手动构造对象来注销监听器。
 > - 如果传入无效对象，系统会静默忽略。
 
@@ -5036,7 +5034,7 @@ setTransPageEnabled(enabled: boolean): void
 
 > **说明：**
 >
-> - <!--RP4-->该接口仅在购物模式下生效，导航模式（使用pagePairs机制）下调用无副作用。<!--RP4End-->
+> - <!--RP4-->该接口仅在购物模式（即使用transPages配置实现强制分栏的布局模式）下生效，不影响导航模式下pagePairs的功能。<!--RP4End-->
 > - 该接口在下一次路由转场时生效，不会触发当前页面的重新布局或动效。
 > - 应用未配置强制分栏时调用该接口不产生任何效果，也不影响应用稳定性。
 
@@ -5251,4 +5249,4 @@ static unregisterApplicationShortcut(registrationId: number): void
 
 **示例：**
 
-完整示例请参考[registerApplicationShortcut](#registerapplicationshortcut)的示例。
+完整示例请参考[registerApplicationShortcut()](#registerapplicationshortcut)的示例。

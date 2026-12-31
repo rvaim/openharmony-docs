@@ -49,7 +49,7 @@ on(type: 'abilityLifecycle', callback: AbilityLifecycleCallback): number
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
-| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 
 **示例：**
 
@@ -152,7 +152,7 @@ off(type: 'abilityLifecycle', callbackId: number,  callback: AsyncCallback\<void
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
-| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 
 **示例：**
 
@@ -212,7 +212,7 @@ off(type: 'abilityLifecycle', callbackId: number): Promise\<void>
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
-| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 
 **示例：**
 
@@ -271,7 +271,7 @@ on(type: 'environment', callback: EnvironmentCallback): number
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
-| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 
 **示例：**
 
@@ -348,7 +348,7 @@ off(type: 'environment', callbackId: number,  callback: AsyncCallback\<void>): v
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
-| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 
 **示例：**
 
@@ -407,7 +407,7 @@ off(type: 'environment', callbackId: number): Promise\<void\>
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
-| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 
 **示例：**
 
@@ -454,7 +454,7 @@ on(type: 'applicationStateChange', callback: ApplicationStateChangeCallback): vo
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
-| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 
 **示例：**
 
@@ -523,7 +523,7 @@ off(type: 'applicationStateChange', callback?: ApplicationStateChangeCallback): 
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
-| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 
 **示例：**
 
@@ -588,28 +588,28 @@ let callBack: systemConfiguration.UpdatedCallback = {
     console.info(`system configuration updated colormode:` + colorMode);
   },
   onFontSizeScaleUpdated(fontSizeScale: number) {
-    console.info(`system configuration updated ability:` + fontSizeScale);
+    console.info(`system configuration updated fontSizeScale:` + fontSizeScale);
   },
   onFontWeightScaleUpdated(fontWeightScale: number) {
-    console.info(`system configuration updated ability:` + fontWeightScale);
+    console.info(`system configuration updated fontWeightScale:` + fontWeightScale);
   },
   onLanguageUpdated(language: string) {
-    console.info(`system configuration updated ability:` + language);
+    console.info(`system configuration updated language:` + language);
   },
   onFontIdUpdated(fontId: string) {
-    console.info(`system configuration updated ability:` + fontId);
+    console.info(`system configuration updated fontId:` + fontId);
   },
   onMCCUpdated(mcc: string) {
-    console.info(`system configuration updated ability:` + mcc);
+    console.info(`system configuration updated mcc:` + mcc);
   },
   onMNCUpdated(mnc: string) {
-    console.info(`system configuration updated ability:` + mnc);
+    console.info(`system configuration updated mnc:` + mnc);
   },
   onHasPointerDeviceUpdated(hasPointerDevice: boolean) {
-    console.info(`system configuration updated ability:` + hasPointerDevice);
+    console.info(`system configuration updated hasPointerDevice:` + hasPointerDevice);
   },
   onLocaleUpdated(locale: string) {
-    console.info(`system configuration updated ability:` + locale);
+    console.info(`system configuration updated locale:` + locale);
   }
 }
 
@@ -671,28 +671,28 @@ export default class EntryAbility extends UIAbility {
         console.info(`system configuration updated colormode:` + colorMode);
       },
       onFontSizeScaleUpdated(fontSizeScale: number) {
-        console.info(`system configuration updated ability:` + fontSizeScale);
+        console.info(`system configuration updated fontSizeScale:` + fontSizeScale);
       },
       onFontWeightScaleUpdated(fontWeightScale: number) {
-        console.info(`system configuration updated ability:` + fontWeightScale);
+        console.info(`system configuration updated fontWeightScale:` + fontWeightScale);
       },
       onMCCUpdated(mcc: string) {
-        console.info(`system configuration updated ability:` + mcc);
+        console.info(`system configuration updated mcc:` + mcc);
       },
       onMNCUpdated(mnc: string) {
-        console.info(`system configuration updated ability:` + mnc);
+        console.info(`system configuration updated mnc:` + mnc);
       },
       onLanguageUpdated(language: string) {
-        console.info(`system configuration updated ability:` + language);
+        console.info(`system configuration updated language:` + language);
       },
       onFontIdUpdated(fontId: string) {
-        console.info(`system configuration updated ability:` + fontId);
+        console.info(`system configuration updated fontId:` + fontId);
       },
       onHasPointerDeviceUpdated(hasPointerDevice: boolean) {
-        console.info(`system configuration updated ability:` + hasPointerDevice);
+        console.info(`system configuration updated hasPointerDevice:` + hasPointerDevice);
       },
       onLocaleUpdated(locale: string) {
-        console.info(`system configuration updated ability:` + locale);
+        console.info(`system configuration updated locale:` + locale);
       }
     }
     // 1.通过context属性获取applicationContext
@@ -863,7 +863,7 @@ getRunningProcessInformation(): Promise\<Array\<ProcessInformation>>
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
-| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 | 16000011 | The context does not exist. |
 | 16000050 | Internal error. |
 
@@ -909,7 +909,7 @@ getRunningProcessInformation(callback: AsyncCallback\<Array\<ProcessInformation>
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
-| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 | 16000011 | The context does not exist. |
 | 16000050 | Internal error. |
 
@@ -1012,7 +1012,7 @@ killAllProcesses(): Promise\<void\>
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
-| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 | 16000011 | The context does not exist. |
 
 **示例：**
@@ -1062,7 +1062,7 @@ killAllProcesses(clearPageStack: boolean): Promise\<void\>
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
-| 401 | [Async] If the input parameter is not valid parameter. |
+| 401 | If the input parameter is not valid parameter. |
 | 16000011 | The context does not exist. |
 
 **示例：**
@@ -1108,7 +1108,7 @@ killAllProcesses(callback: AsyncCallback\<void\>): void
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
-| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 | 16000011 | The context does not exist. |
 
 **示例：**
@@ -1155,7 +1155,7 @@ setColorMode(colorMode: ConfigurationConstant.ColorMode): void
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
-| 401 | [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 | 16000011 | The context does not exist. |
 
 **示例：**
@@ -1305,7 +1305,7 @@ clearUpApplicationData(callback: AsyncCallback\<void\>): void
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
-| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 | 16000011 | The context does not exist. |
 | 16000050 | Internal error. |
 
@@ -1358,7 +1358,7 @@ restartApp(want: Want): void
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
-| 401 | [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 | 16000050 | Internal error. |
 | 16000053 | The ability is not on the top of the UI. |
 | 16000063 | The target to restart does not belong to the current application or is not a UIAbility. |
@@ -1597,7 +1597,7 @@ setSupportedProcessCache(isSupported : boolean): void
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
-| 401 | [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 | 801      | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.|
 | 16000011 | The context does not exist. |
 | 16000050 | Internal error. |
@@ -2047,7 +2047,10 @@ export default class EntryAbility extends UIAbility {
     // 获取应用上下文
     let applicationContext = this.context.getApplicationContext();
     try {
-      let instanceId = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx';
+      // instanceId为UIAbility的实例ID，由系统在创建UIAbility实例时分配，
+      // 格式为UUID字符串。此处以示意值为例，实际开发中需传入真实的实例ID，
+      // 传入不存在的实例ID会触发16000003错误。
+      let instanceId = '5b8a9c2d-1e3f-4a6b-8c7d-9e0f1a2b3c4d';
       // 根据实例ID获取UIAbility实例
       let uiAbility = applicationContext.getUIAbilityByInstanceId(instanceId);
       console.info(`getUIAbilityByInstanceId succeed, ability: ${uiAbility}`);

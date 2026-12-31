@@ -4,7 +4,7 @@
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 ## 概述
 
@@ -219,7 +219,7 @@ enum OH_ImageSource_PurgeableMode
 | 枚举项 | 描述 |
 | -- | -- |
 | OH_IMAGESOURCE_PURGEABLE_MODE_NONE = 0 | 不请求关联可回收内存。 |
-| OH_IMAGESOURCE_PURGEABLE_MODE_REBUILD = 1 | 请求关联可回收内存，内存回收后可重建。关联失败不影响解码成功，仍返回普通PixelMap对象。成功关联时为调用方提供一次内存驻留计数。 |
+| OH_IMAGESOURCE_PURGEABLE_MODE_REBUILD = 1 | 请求关联可回收内存，内存回收后可重建。关联失败不影响解码成功，仍返回未关联可回收内存的PixelMap。成功关联时为调用方提供一次内存驻留计数。 |
 
 
 ## 函数说明
@@ -2312,7 +2312,7 @@ Image_ErrorCode OH_ImageSourceNative_CreateImageRawData(const OH_ImageSourceNati
 
 | 类型 | 说明 |
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_BAD_SOURCE：源错误。<br>         IMAGE_SOURCE_INVALID_PARAMETER：rawData对象无效。<br>         IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE：不支持的MIME类型。 |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_BAD_SOURCE：源错误。<br>         IMAGE_SOURCE_INVALID_PARAMETER：rawData对象无效。<br>         IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE：不支持的MIME类型。<br>         IMAGE_SOURCE_ALLOC_FAILED：内存分配失败。 |
 
 ### OH_ImageSourceNative_GetBufferFromRawData()
 

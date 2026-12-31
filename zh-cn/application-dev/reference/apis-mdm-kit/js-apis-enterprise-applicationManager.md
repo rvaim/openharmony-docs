@@ -3124,8 +3124,8 @@ async function queryTrafficStats() {
     // 需根据实际情况进行替换
     type: connection.NetBearType.BEARER_CELLULAR,
     // 查询2026/4/15 00:00:00.000 ~ 2026/4/16 00:00:00.000的数据（月份从0开始计算）
-    startTime: Math.floor(new Date(2026, 4, 15, 0, 0, 0, 0).getTime() / 1000),
-    endTime: Math.floor(new Date(2026, 4, 16, 0, 0, 0, 0).getTime() / 1000),
+    startTime: Math.floor(new Date(2026, 3, 15, 0, 0, 0, 0).getTime() / 1000),
+    endTime: Math.floor(new Date(2026, 3, 16, 0, 0, 0, 0).getTime() / 1000),
     // 网络类型为BEARER_CELLULAR时，需要传simId；网络类型为BEARER_WIFI时，不需要传simId；
     simId: simId
   };
@@ -3349,8 +3349,8 @@ let wantTemp: Want = {
 
 try {
   // 查询2026/4/15 00:00:00.000 ~ 2026/4/16 23:59:59.999的数据（月份从0开始计算）
-  let startTime: number = new Date(2026, 4, 15, 0, 0, 0, 0).getTime();
-  let endTime: number = new Date(2026, 4, 16, 23, 59, 59, 999).getTime();
+  let startTime: number = new Date(2026, 3, 15, 0, 0, 0, 0).getTime();
+  let endTime: number = new Date(2026, 3, 16, 23, 59, 59, 999).getTime();
   let accountId: number = 100;
   let result: Array<applicationManager.BundleStatsInfo> =
     applicationManager.queryBundleStatsInfos(wantTemp, startTime, endTime, accountId);
@@ -3773,7 +3773,7 @@ requestExemptionResource(resourceType: StandbyResourceType, bundleName: string, 
 | 9200002  | The administrator application does not have permission to manage the device. |
 | 9200012  | Parameter verification failed.                               |
 | 9200016  | Service timeout.                                             |
-| 9201002  | The application is not installed.                            |
+| 9201002  | Failed to install the application.                            |
 
 **示例：**
 
@@ -3855,7 +3855,7 @@ resourceType和bundleName必须与之前申请豁免时一致。
 | 9200002  | The administrator application does not have permission to manage the device. |
 | 9200012  | Parameter verification failed.                               |
 | 9200016  | Service timeout.                                             |
-| 9201002  | The application is not installed.                            |
+| 9201002  | Failed to install the application.                            |
 
 **示例：**
 

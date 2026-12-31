@@ -1,10 +1,17 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过NDK接口创建预览输出，实现获取预览流实时数据，适用于图像二次处理（如滤镜）的开发场景。"
+keywords: [预览流, ImageReceiver, 图像二次处理, 滤镜, NDK, 预览输出]
+doctype: guide
+status: active
+---
 # 预览流二次处理(C/C++)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 通过ImageReceiver创建预览输出，获取预览流实时数据，以供后续进行图像二次处理，比如应用可以对其添加滤镜算法等。
 

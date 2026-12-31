@@ -57,17 +57,17 @@
 
     目前访问分身应用仅支持静默访问方式，不支持非静默访问方式。
 
-  - "user"仅支持设置为整型，表示要访问的数据提供方的用户ID。user的定义及获取参照[getActivatedOsAccountLocalIds](../reference/apis-basic-services-kit/js-apis-osAccount.md#getactivatedosaccountlocalids9)。user不填写时，默认为数据访问方所在的用户ID。目前跨用户访问功能仅支持增删改查功能，订阅通知功能不支持跨用户。
+  - "user"仅支持设置为整型，表示要访问的数据提供方的用户ID。user的定义及获取参照[getActivatedOsAccountLocalIds()](../reference/apis-basic-services-kit/js-apis-osAccount.md#getactivatedosaccountlocalids9)。user不填写时，默认为数据访问方所在的用户ID。目前跨用户访问功能仅支持增删改查功能，订阅通知功能不支持跨用户。
 
     目前跨用户访问仅支持主空间和隐私空间之间的访问，且需要数据访问方配有跨用户访问权限ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS才可成功访问。
 
-  - "accountId"仅支持设置为整型，表示系统账号子身份资料标识符。accountId的定义及获取参照[getOsAccountForegroundSubProfileId](../reference/apis-basic-services-kit/js-apis-osAccount-sys.md#getosaccountforegroundsubprofileid)。accountId不填写时，默认为调用方所属系统账号的前台子身份资料标识符。例如访问方需要访问数据提供方中特定子身份资料下的数据时，可通过在URI中指定accountId访问，格式为：`datashareproxy://{bundleName}/{dataPath}?accountId={accountId}`。<br>搭载OpenHarmony 7.0.0及以上版本的设备，可正常配置使用此参数。仅支持Car设备。<br>针对低于该版本的设备，此参数配置不生效。
+  - "accountId"仅支持设置为整型，表示系统账号子身份资料标识符。accountId的定义及获取参照[getOsAccountForegroundSubProfileId()](../reference/apis-basic-services-kit/js-apis-osAccount-sys.md#getosaccountforegroundsubprofileid)。accountId不填写时，默认为调用方所属系统账号的前台子身份资料标识符。例如访问方需要访问数据提供方中特定子身份资料下的数据时，可通过在URI中指定accountId访问，格式为：`datashareproxy://{bundleName}/{dataPath}?accountId={accountId}`。<br>搭载OpenHarmony 7.0.0及以上版本的设备，可正常配置使用此参数。仅支持Car设备。<br>针对低于该版本的设备，此参数配置不生效。
 
 ## 约束与限制
 
 - 目前持久化数据中仅关系型数据库支持静默数据访问方式。
 - 整个系统最多同时并发32路查询，有多出来的查询请求需要重试处理。
-- 查询完成后返回的数据共享结果集应在使用后及时释放，参见[close](../reference/apis-arkdata/js-apis-data-DataShareResultSet-sys.md#close)。
+- 查询完成后返回的数据共享结果集应在使用后及时释放，参见[close()](../reference/apis-arkdata/js-apis-data-DataShareResultSet-sys.md#close)。
 - 持久化数据不支持代理创建数据库，如果需要创建数据库，需要拉起数据提供方。
 - 数据提供方如果是normal级别签名的应用，配置的数据读写权限必须为system_basic及以上权限。
 - 调用静默访问接口（insert、delete、update或者query）时需遵循流量控制机制：每30秒为一个流控周期，若在该流控周期内调用对应接口的次数大于等于3000次，则该流控周期剩余时间内调用该接口均返回失败，到下一个流控周期重新开始计数，接口恢复正常。建议避免短时间高频调用接口，合理控制接口调用频率。
@@ -103,7 +103,7 @@
 
 ### 静默访问开关
 
-适用于动态关闭/打开静默访问通道的场景。例如：升级过程中为了保证数据正确性可以动态关闭静默访问，升级结束后再调用相关接口打开静默访问。调用接口生成的开启关闭状态，设备重启之后会清除。只限于调用enableSilentProxy和disableSilentProxy接口设置的状态。支持静默访问开关能力的uri格式为`datashare:///{bundleName}/{moduleName}/{storeName}/{tableName}`，不满足格式要求的该功能不生效。
+适用于动态关闭/打开静默访问通道的场景。例如：升级过程中为了保证数据正确性可以动态关闭静默访问，升级结束后再调用相关接口打开静默访问。调用接口生成的开启关闭状态，设备重启之后会清除。只限于调用enableSilentProxy()和disableSilentProxy()接口设置的状态。支持静默访问开关能力的uri格式为`datashare:///{bundleName}/{moduleName}/{storeName}/{tableName}`，不满足格式要求的该功能不生效。
 
 | 接口名称                                     | 描述                 |
 | ---------------------------------------- | ------------------ |
@@ -406,11 +406,11 @@
 >
 > - 该步骤为可选，可以不配置data_share_config.json文件中isSilentProxyEnable字段，默认值为true，表示开启静默访问功能。
 >
-> - 校验静默访问是否开启，会优先校验enableSilentProxy/disableSilentProxy接口设置的开关状态，其次会校验data_share_config.json文件中isSilentProxyEnable字段。
+> - 校验静默访问是否开启，会优先校验enableSilentProxy()/disableSilentProxy()接口设置的开关状态，其次会校验data_share_config.json文件中isSilentProxyEnable字段。
 >
-> - 不调用enableSilentProxy/disableSilentProxy接口时，优先会校验data_share_config.json文件中isSilentProxyEnable字段。
+> - 不调用enableSilentProxy()/disableSilentProxy()接口时，优先会校验data_share_config.json文件中isSilentProxyEnable字段。
 >
-> - 不调用enableSilentProxy/disableSilentProxy接口，也不配置data_share_config.json文件中isSilentProxyEnable字段时，默认静默访问是开启的。
+> - 不调用enableSilentProxy()/disableSilentProxy()接口，也不配置data_share_config.json文件中isSilentProxyEnable字段时，默认静默访问是开启的。
 
 1. 导入基础依赖包。
 

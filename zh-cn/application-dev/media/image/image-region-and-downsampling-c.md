@@ -12,7 +12,7 @@ status: active
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 应用在处理大尺寸图片时，直接解码整张图片可能导致内存占用过高和解码耗时较长。通过区域解码和下采样解码功能，可以有效优化这一场景：
 
@@ -32,7 +32,8 @@ status: active
 区域解码通过设置解码参数cropRegion，指定需要解码的矩形区域。解码器仅解码该区域的数据。参数详情请参考[Image_Region](../../reference/apis-image-kit/capi-image-nativemodule-image-region.md)。
 
 > **说明：**
-> Native C版本区域解码需使用`OH_DecodingOptions_SetCropRegion`接口，而非`SetDesiredRegion`。`SetDesiredRegion`接口不生效。
+>
+> Native C版本区域解码需使用[OH_DecodingOptions_SetCropRegion()](../../reference/apis-image-kit/capi-image-source-native-h.md#oh_decodingoptions_setcropregion)接口。
 
 ### 开发步骤
 

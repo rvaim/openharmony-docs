@@ -54,20 +54,21 @@ Wi-Fi STA模式（Station Mode，站点模式）是无线设备作为客户端�
 
    ```ts
    import { wifiManager } from '@kit.ConnectivityKit';
+   import { BusinessError } from '@kit.BasicServicesKit';
 
    let recvPowerNotifyFunc: (result: number) => void = (result: number) => {
      let wifiState = "";
      switch (result) {
-       case 0:
+       case wifiManager.WifiState.WIFI_STATE_DISABLED:
          wifiState += 'DISABLED';
          break;
-       case 1:
+       case wifiManager.WifiState.WIFI_STATE_ENABLED:
          wifiState += 'ENABLED';
          break;
-       case 2:
+       case wifiManager.WifiState.WIFI_STATE_ENABLING:
          wifiState += 'ENABLING';
          break;
-       case 3:
+       case wifiManager.WifiState.WIFI_STATE_DISABLING:
          wifiState += 'DISABLING';
          break;
        default:
@@ -76,22 +77,27 @@ Wi-Fi STA模式（Station Mode，站点模式）是无线设备作为客户端�
      }
      console.info(`Wi-Fi state changed: ${wifiState}`);
    };
-   try {
-     wifiManager.on("wifiStateChange", recvPowerNotifyFunc);
-     let isWifiActive = wifiManager.isWifiActive();
-     if (!isWifiActive) {
-       console.info("Wi-Fi not enabled. Skipping monitor.");
-     } else {
-       console.info("Wi-Fi is enabled. Starting monitor...");
+
+   // 开启监听：注册后保持监听，不立即解绑
+    function startMonitor(): void {
+     try {
+       wifiManager.on("wifiStateChange", recvPowerNotifyFunc);
+       let isWifiActive = wifiManager.isWifiActive();
+       console.info(isWifiActive
+         ? "Wi-Fi is enabled. Starting monitor..."
+         : "Wi-Fi not enabled. Monitor will report when state changes.");
+     } catch (error) {
+       console.error(`startMonitor failed: ${(error as BusinessError).message}`);
      }
-   } catch (error) {
-     console.error(`WiFi state monitor failed: ${error.message}`);
-   } finally {
+   }
+
+   // 停止监听：仅在不再需要监听时调用（如页面销毁、退出功能模块）
+   function stopMonitor(): void {
      try {
        wifiManager.off("wifiStateChange", recvPowerNotifyFunc);
        console.info("Wi-Fi monitor off: listener removed.");
-     } catch (e) {
-        console.error(`WiFi state monitor failed. ${e.message}`);
+     } catch (error) {
+       console.error(`stopMonitor failed: ${(error as BusinessError).message}`);
      }
    }
    ```

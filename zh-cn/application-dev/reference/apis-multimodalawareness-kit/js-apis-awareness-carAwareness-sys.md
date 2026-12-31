@@ -41,6 +41,8 @@ import { carAwareness } from '@kit.MultimodalAwarenessKit';
 | SPATIAL_DRAW | 'SpatialDraw' | 空间绘画能力，支持识别用户隔空画画的动作。|
 | GESTURE_CLOSEDOOR | 'GestureCloseDoor' | 挥手关门识别能力，支持识别用户手部关门动作。|
 | OCCUPANT_SENSE | 'OccupantSense' | 乘员感知能力，支持识别车内乘员布局和分类。|
+| DANGEROUS_BEHAVIOR | 'DangerousBehavior' | 乘客危险行为识别能力，支持识别车内乘员头手伸出窗外等危险行为。|
+| OCCUPANT_BODYSHAPE | 'OccupantBodyshape' | 乘客体型识别能力，支持识别车内乘员的坐姿上身身高，肩宽等。|
 
 ## CarAwarenessInfo
 
@@ -255,7 +257,7 @@ updateSpatialActionZone(zone: number): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ---- | ---- | ---- | ---- |
-| zone | number | 是 | 音区编号。<br>3：左后<br>4：右后<br>取值应为整数。 |
+| zone | number | 是 | 音区编号。<br>1：一排左<br>2：一排右<br>3：左后<br>4：右后<br>取值应为整数。 |
 
 **错误码：**
 

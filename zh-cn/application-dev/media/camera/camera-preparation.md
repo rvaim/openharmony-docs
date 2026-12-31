@@ -1,10 +1,17 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍相机、麦克风和媒体位置权限的声明方式与动态申请授权流程，实现权限配置，适用于相机应用开发前的准备场景。"
+keywords: [权限申请, CAMERA, 麦克风, 媒体位置, 授权]
+doctype: guide
+status: active
+---
 # 申请相机开发的权限
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 相机应用开发的主要流程包含开发准备、设备输入、会话管理、预览、拍照和录像等。
 

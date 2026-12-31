@@ -153,6 +153,8 @@ struct NestedScroll {
     })
     ```
 2. 如何禁用[List](../reference/apis-arkui/arkui-ts/ts-container-list.md)组件的手势。
+    <!-- @[nested_scrolling_disable_list_gesture](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageInteracts/entry/src/main/ets/pages/WebNestedScroll.ets) -->
+
     ```ts
     .enableScrollInteraction(false)
     ```
@@ -179,14 +181,20 @@ struct NestedScroll {
 
    Scroll组件绑定[onScrollFrameBegin](../reference/apis-arkui/arkui-ts/ts-container-scroll.md#onscrollframebegin9)事件，将剩余滚动偏移量返回0，Scroll组件就不滚动，也不会停止惯性滚动动画。
 6. 滚动偏移量如何派发给List组件。
+    <!-- @[nested_scrolling_list_scroll_by](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageInteracts/entry/src/main/ets/pages/WebNestedScroll.ets) -->
+
     ```ts
     this.listScroller.scrollBy(0, offset)
     ```
 7. 滚动偏移量如何派发给Web组件。
+    <!-- @[nested_scrolling_web_scroll_by](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageInteracts/entry/src/main/ets/pages/WebNestedScroll.ets) -->
+
     ```ts
     this.webController.scrollBy(0, offset)
     ```
 8. 设置Web组件[bypassVsyncCondition](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#bypassvsynccondition20)为WebBypassVsyncCondition.SCROLLBY_FROM_ZERO_OFFSET，加快Web组件首帧滚动绘制。
+    <!-- @[nested_scrolling_bypass_vsync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageInteracts/entry/src/main/ets/pages/WebNestedScroll.ets) -->
+
     ```ts
     .bypassVsyncCondition(WebBypassVsyncCondition.SCROLLBY_FROM_ZERO_OFFSET)
     ```
@@ -236,7 +244,7 @@ struct Index {
         this.isWebAtEnd = true;
       }
     } catch (err) {
-      console.error(`checkScrollBottom failed with error: ${err.code}, ${err.message}`);
+      console.error(`checkScrollBottom failed! Code: ${err.code}, Message: ${err.message}`);
     }
   }
 

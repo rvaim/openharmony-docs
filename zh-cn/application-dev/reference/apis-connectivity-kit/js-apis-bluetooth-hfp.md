@@ -51,19 +51,16 @@ createHfpAgProfile(): HandsFreeAudioGatewayProfile
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 
-**示例**：
+**示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
-
 try {
     let hfpAgProfile = hfp.createHfpAgProfile();
-    console.info('hfpAg success');
+    console.info('Succeeded in creating HFP AG profile.');
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -74,7 +71,7 @@ createHfpHfProfile(): HandsFreeHfProfile
 
 创建蓝牙通话音频中的[HF](../../connectivity/bluetooth/terminology.md#hands-free-unit-hf免提设备)实例。通过该实例可使用本端作为HF设备的接口，如：获取和其他设备间的蓝牙通话音频连接状态。典型应用场景包括蓝牙耳机的免提通话功能、车载免提系统等，本端设备作为免提（HF）角色接收和处理通话音频。
 
-**起始版本**： 26.0.0
+**起始版本**：26.0.0
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
@@ -92,14 +89,14 @@ createHfpHfProfile(): HandsFreeHfProfile
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|801 | Capability not supported.          |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 
-**示例**：
+**示例：**
 
 ```js
 try {
     let hfProfile = hfp.createHfpHfProfile();
-    console.info('hf success');
+    console.info('Succeeded in creating HFP HF profile.');
 } catch (err) {
     console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
@@ -108,7 +105,7 @@ try {
 
 ## HandsFreeAudioGatewayProfile
 
-该实例表示蓝牙通话音频中的[HFP AG](../../connectivity/bluetooth/terminology.md#hands-free-audio-gateway-hfp-ag音频网关)角色‌。
+该实例表示蓝牙通话音频中的[HFP AG](../../connectivity/bluetooth/terminology.md#hands-free-audio-gateway-hfp-ag音频网关)角色。
 - 该类继承于[BaseProfile](#baseprofile)，因此可以使用其父类中的方法。
 - 使用该类的接口前，需通过[createHfpAgProfile](#hfpcreatehfpagprofile)接口构造该类的实例。
 - 和该实例角色相对应的是[HF](../../connectivity/bluetooth/terminology.md#hands-free-unit-hf免提设备)角色。
@@ -118,12 +115,12 @@ try {
 
 ## HandsFreeHfProfile
 
-该实例表示蓝牙通话音频中的[HF](../../connectivity/bluetooth/terminology.md#hands-free-unit-hf免提设备)角色‌。
+该实例表示蓝牙通话音频中的[HF](../../connectivity/bluetooth/terminology.md#hands-free-unit-hf免提设备)角色。
 - 该类继承于[BaseProfile](#baseprofile)，因此可以使用其父类中的方法。
 - 使用该类的接口前，需通过[createHfpHfProfile](#hfpcreatehfphfprofile)接口构造该类的实例。
 - 和该实例角色相对应的是[HFP AG](../../connectivity/bluetooth/terminology.md#hands-free-audio-gateway-hfp-ag音频网关)角色。
 
-**起始版本**： 26.0.0
+**起始版本**：26.0.0
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 

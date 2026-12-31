@@ -84,7 +84,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 shortcutManager.getAllShortcutInfoForSelf()
   .then((data: shortcutManager.ShortcutInfo[]) => {
-    console.info('getAllShortcutInfoForSelf shortcut data is' + JSON.stringify(data));
+    console.info('getAllShortcutInfoForSelf shortcut data is ' + JSON.stringify(data));
   }).catch((err: BusinessError) => {
   console.error(`getAllShortcutInfoForSelf errData is errCode:${err.code}  message:${err.message}`);
 });
@@ -116,10 +116,9 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
   let data = shortcutManager.isShortcutSupported();
-  console.info('isShortcutSupported data is' + JSON.stringify(data));
+  console.info('isShortcutSupported data is ' + JSON.stringify(data));
 } catch (err) {
-  let message = (err as BusinessError).message;
-  console.error(`isShortcutSupported errData is errCode:${err.code}  message:${err.message}`);
+  console.error(`isShortcutSupported errData is errCode:${(err as BusinessError).code}  message:${(err as BusinessError).message}`);
 }
 ```
 

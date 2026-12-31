@@ -11,7 +11,7 @@ status: active
 <!--Owner: @boxwall-->
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=e969f8bcef4f485ddfab41a0d8743f9d142088bd translatedAt=2026-12-11T06:24:18.361Z nl=2 -->
 
 Starting from API version 10, low-latency audio playback is available.

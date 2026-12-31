@@ -39,7 +39,7 @@
 
 ![自定义绘制](figures/自定义绘制.jpg)
 
-1. 通过[ArkUI_NativeNodeAPI_1](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativenodeapi-1.md)的[createNode](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativenodeapi-1.md#createnode)接口，传入[ArkUI_NodeType](../reference/apis-arkui/capi-native-node-h.md#arkui_nodetype)中的ARKUI_NODE_CUSTOM枚举值创建自定义节点。
+1. 通过[ArkUI_NativeNodeAPI_1](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativenodeapi-1.md)的[createNode()](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativenodeapi-1.md#createnode)接口，传入[ArkUI_NodeType](../reference/apis-arkui/capi-native-node-h.md#arkui_nodetype)中的ARKUI_NODE_CUSTOM枚举值创建自定义节点。
 
    <!-- @[create_customNode_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NativeType/NativeDrawPageSample/entry/src/main/cpp/Drawing.h) -->
    
@@ -52,24 +52,24 @@
    <!-- @[userdata_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NativeType/NativeDrawPageSample/entry/src/main/cpp/Drawing.h) -->
    
    ``` C
-   // UserData
-   struct A {
-       int32_t a = 6;
-       bool flag = true;
-       ArkUI_NodeHandle node;
-   };
-   A *a = new A;
-   a->node = customNode;
-   // ...
-   nodeAPI->registerNodeCustomEvent(customNode, ARKUI_NODE_CUSTOM_EVENT_ON_DRAW, 1, a);
-   // 事件回调函数的编写
-   nodeAPI->registerNodeCustomEventReceiver([](ArkUI_NodeCustomEvent *event) {
-       // 事件回调函数逻辑
-       // ...
-   });
+    // UserData
+    struct A {
+        int32_t a = 6;
+        bool flag = true;
+        ArkUI_NodeHandle node;
+    };
+    A *a = new A;
+    a->node = customNode;
+    // ...
+    nodeAPI->registerNodeCustomEvent(customNode, ARKUI_NODE_CUSTOM_EVENT_ON_DRAW, 1, a);
+    // 事件回调函数的编写
+    nodeAPI->registerNodeCustomEventReceiver([](ArkUI_NodeCustomEvent *event) {
+        // 事件回调函数逻辑
+        // ...
+    });
    ```
     
-3. 在回调函数中，通过[OH_ArkUI_NodeCustomEvent_GetEventType](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodecustomevent_geteventtype)获取自定义事件的事件类型，通过[OH_ArkUI_NodeCustomEvent_GetEventTargetId](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodecustomevent_geteventtargetid)获取事件ID，通过[OH_ArkUI_NodeCustomEvent_GetUserData](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodecustomevent_getuserdata)获取UserData，再根据事件类型和事件ID判断当前触发的是哪个绘制事件，从而执行对应的逻辑。
+3. 在回调函数中，通过[OH_ArkUI_NodeCustomEvent_GetEventType()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodecustomevent_geteventtype)获取自定义事件的事件类型，通过[OH_ArkUI_NodeCustomEvent_GetEventTargetId()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodecustomevent_geteventtargetid)获取事件ID，通过[OH_ArkUI_NodeCustomEvent_GetUserData()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodecustomevent_getuserdata)获取UserData，再根据事件类型和事件ID判断当前触发的是哪个绘制事件，从而执行对应的逻辑。
 
    <!-- @[nodeCustomEvent_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NativeType/NativeDrawPageSample/entry/src/main/cpp/Drawing.h) -->
    
@@ -79,7 +79,7 @@
    auto userData = reinterpret_cast<A *>(OH_ArkUI_NodeCustomEvent_GetUserData(event));
    ```
     
-4. [OH_ArkUI_NodeCustomEvent_GetDrawContextInDraw](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodecustomevent_getdrawcontextindraw)通过自定义组件事件获取绘制上下文，并将其传入[OH_ArkUI_DrawContext_GetCanvas](../reference/apis-arkui/capi-native-type-h.md#oh_arkui_drawcontext_getcanvas)以获取Canvas画布指针，该指针随后将转换为[OH_Drawing_Canvas](../reference/apis-arkgraphics2d/capi-drawing-oh-drawing-canvas.md)指针进行绘制。
+4. [OH_ArkUI_NodeCustomEvent_GetDrawContextInDraw()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodecustomevent_getdrawcontextindraw)通过自定义组件事件获取绘制上下文，并将其传入[OH_ArkUI_DrawContext_GetCanvas()](../reference/apis-arkui/capi-native-type-h.md#oh_arkui_drawcontext_getcanvas)以获取Canvas画布指针，该指针随后将转换为[OH_Drawing_Canvas](../reference/apis-arkgraphics2d/capi-drawing-oh-drawing-canvas.md)指针进行绘制。
 
    <!-- @[drawCanvas_Start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NativeType/NativeDrawPageSample/entry/src/main/cpp/Drawing.h) -->  
    
@@ -113,7 +113,7 @@
 
 ![customDrawLayer](figures/capiDrawLayer.jpg)
 
-图中深蓝矩形为`drawFront`内容前景层，浅蓝色矩形为`drawContent`内容层，白色矩形为`drawBehind`内容背景层。三层的叠加关系用于验证多层级绘制顺序是否符合预期。
+图中深蓝矩形为`drawFront()`内容前景层，浅蓝色矩形为`drawContent()`内容层，白色矩形为`drawBehind()`内容背景层。三层的叠加关系用于验证多层级绘制顺序是否符合预期。
 
 1. 按照[自定义布局容器](ndk-build-custom-components.md#自定义布局容器)章节准备前置工程。
 
@@ -400,13 +400,13 @@
 
 ## 通过前景绘制实现消息蒙层
 
-以下示例创建了一个消息提示组件，通过内容层绘制消息气泡与文本，并在前景层叠加星标装饰，实现消息高亮提示效果，常用于消息提醒和引导标记等场景。完整示例请参考<!--RP2-->[NativeNodeUtilsSample](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkUISample/NativeType/NativeNodeUtilsSample)<!--RP2End-->。
+以下示例创建了一个消息提示组件，通过内容层绘制消息气泡与文本，并在内容前景层叠加星标装饰，实现消息高亮提示效果，常用于消息提醒和引导标记等场景。完整示例请参考<!--RP2-->[NativeNodeUtilsSample](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkUISample/NativeType/NativeNodeUtilsSample)<!--RP2End-->。
 
-未添加消息蒙层，没有前景层叠加星标装饰效果：
+未添加消息蒙层，没有内容前景层叠加星标装饰效果：
 
 ![messageMask](figures/messageMask2.jpg)
 
-添加消息蒙层，添加后有前景层叠加星标装饰效果：
+添加消息蒙层，添加后有内容前景层叠加星标装饰效果：
 
 ![messageMask](figures/messageMask1.jpg)
 

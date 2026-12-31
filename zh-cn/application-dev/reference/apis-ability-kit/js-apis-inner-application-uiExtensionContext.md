@@ -49,7 +49,7 @@ startAbility(want: Want, callback: AsyncCallback&lt;void&gt;): void
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 | 16000001 | The specified ability does not exist. |
 | 16000002 | Incorrect ability type. |
 | 16000004 | Cannot start an invisible component. |
@@ -62,7 +62,7 @@ startAbility(want: Want, callback: AsyncCallback&lt;void&gt;): void
 | 16000012 | The application is controlled.        |
 | 16000013 | The application is controlled by EDM.       |
 | 16000018 | Redirection to a third-party application is not allowed in API version greater than 11. <br>适用版本：12+ |
-| 16000019 | No matching ability is found. <br>适用版本：12+ |
+| 16000019 | No matching ability is found. Check whether the target application is installed and whether the Want parameters or App Linking domain/path match the target ability's skills. <br>适用版本：12+ |
 | 16000050 | Internal error. |
 | 16000053 | The ability is not on the top of the UI. |
 | 16000055 | Installation-free timed out. |
@@ -140,7 +140,7 @@ startAbility(want: Want, options: StartOptions, callback: AsyncCallback&lt;void&
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 | 16000001 | The specified ability does not exist. |
 | 16000004 | Cannot start an invisible component. |
 | 16000005 | The specified process does not have the permission. |
@@ -151,7 +151,7 @@ startAbility(want: Want, options: StartOptions, callback: AsyncCallback&lt;void&
 | 16000012 | The application is controlled.        |
 | 16000013 | The application is controlled by EDM.       |
 | 16000018 | Redirection to a third-party application is not allowed in API version greater than 11. <br>适用版本：12+ |
-| 16000019 | No matching ability is found. <br>适用版本：12+ |
+| 16000019 | No matching ability is found. Check whether the target application is installed and whether the Want parameters or App Linking domain/path match the target ability's skills. <br>适用版本：12+ |
 | 16000050 | Internal error. |
 | 16000053 | The ability is not on the top of the UI. |
 | 16000055 | Installation-free timed out. |
@@ -237,7 +237,7 @@ startAbility(want: Want, options?: StartOptions): Promise&lt;void&gt;
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 | 16000001 | The specified ability does not exist. |
 | 16000002 | Incorrect ability type. |
 | 16000004 | Cannot start an invisible component. |
@@ -250,7 +250,7 @@ startAbility(want: Want, options?: StartOptions): Promise&lt;void&gt;
 | 16000012 | The application is controlled.        |
 | 16000013 | The application is controlled by EDM.       |
 | 16000018 | Redirection to a third-party application is not allowed in API version greater than 11. <br>适用版本：12+ |
-| 16000019 | No matching ability is found. <br>适用版本：12+ |
+| 16000019 | No matching ability is found. Check whether the target application is installed and whether the Want parameters or App Linking domain/path match the target ability's skills. <br>适用版本：12+ |
 | 16000050 | Internal error. |
 | 16000053 | The ability is not on the top of the UI. |
 | 16000055 | Installation-free timed out. |
@@ -332,7 +332,7 @@ startAbilityForResult(want: Want, callback: AsyncCallback&lt;AbilityResult&gt;):
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 | 16000001 | The specified ability does not exist. |
 | 16000002 | Incorrect ability type. |
 | 16000004 | Cannot start an invisible component. |
@@ -345,7 +345,7 @@ startAbilityForResult(want: Want, callback: AsyncCallback&lt;AbilityResult&gt;):
 | 16000012 | The application is controlled.        |
 | 16000013 | The application is controlled by EDM.       |
 | 16000018 | Redirection to a third-party application is not allowed in API version greater than 11. <br>适用版本：12+ |
-| 16000019 | No matching ability is found. <br>适用版本：12+ |
+| 16000019 | No matching ability is found. Check whether the target application is installed and whether the Want parameters or App Linking domain/path match the target ability's skills. <br>适用版本：12+ |
 | 16000050 | Internal error. |
 | 16000053 | The ability is not on the top of the UI. |
 | 16000055 | Installation-free timed out. |
@@ -425,7 +425,7 @@ startAbilityForResult(want: Want, options: StartOptions, callback: AsyncCallback
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 | 16000001 | The specified ability does not exist. |
 | 16000004 | Cannot start an invisible component. |
 | 16000005 | The specified process does not have the permission. |
@@ -436,7 +436,7 @@ startAbilityForResult(want: Want, options: StartOptions, callback: AsyncCallback
 | 16000012 | The application is controlled.        |
 | 16000013 | The application is controlled by EDM.       |
 | 16000018 | Redirection to a third-party application is not allowed in API version greater than 11. <br>适用版本：12+ |
-| 16000019 | No matching ability is found. <br>适用版本：12+ |
+| 16000019 | No matching ability is found. Check whether the target application is installed and whether the Want parameters or App Linking domain/path match the target ability's skills. <br>适用版本：12+ |
 | 16000050 | Internal error. |
 | 16000053 | The ability is not on the top of the UI. |
 | 16000055 | Installation-free timed out. |
@@ -526,7 +526,7 @@ startAbilityForResult(want: Want, options?: StartOptions): Promise&lt;AbilityRes
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 | 16000001 | The specified ability does not exist. |
 | 16000002 | Incorrect ability type. |
 | 16000004 | Cannot start an invisible component. |
@@ -539,7 +539,7 @@ startAbilityForResult(want: Want, options?: StartOptions): Promise&lt;AbilityRes
 | 16000012 | The application is controlled.        |
 | 16000013 | The application is controlled by EDM.       |
 | 16000018 | Redirection to a third-party application is not allowed in API version greater than 11. <br>适用版本：12+ |
-| 16000019 | No matching ability is found. <br>适用版本：12+ |
+| 16000019 | No matching ability is found. Check whether the target application is installed and whether the Want parameters or App Linking domain/path match the target ability's skills. <br>适用版本：12+ |
 | 16000050 | Internal error. |
 | 16000053 | The ability is not on the top of the UI. |
 | 16000055 | Installation-free timed out. |
@@ -628,7 +628,7 @@ ServiceExtensionAbility是一类特殊的[ExtensionAbility](../../application-mo
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 401 | [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 | 16000001 | The specified ability does not exist. |
 | 16000002 | Incorrect ability type. |
 | 16000004 | Cannot start an invisible component. |
@@ -710,7 +710,7 @@ disconnectServiceExtensionAbility(connection: number): Promise\<void>
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
-| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 | 16000011 | The context does not exist. |
 | 16000050 | Internal error. |
 
@@ -769,7 +769,7 @@ disconnectServiceExtensionAbility(connection: number, callback: AsyncCallback\<v
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
-| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 | 16000011 | The context does not exist. |
 | 16000050 | Internal error. |
 
@@ -829,7 +829,7 @@ terminateSelf(callback: AsyncCallback&lt;void&gt;): void
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
-| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 
 **示例：**
 
@@ -924,7 +924,7 @@ terminateSelfWithResult(parameter: AbilityResult, callback: AsyncCallback&lt;voi
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
-| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 
 **示例：**
 
@@ -992,7 +992,7 @@ terminateSelfWithResult(parameter: AbilityResult): Promise&lt;void&gt;
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
-| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 
 ```ts
 // UIExtensionAbility不支持三方应用直接继承，故以派生类ShareExtensionAbility举例说明。
@@ -1076,17 +1076,17 @@ export default class ShareExtAbility extends ShareExtensionAbility {
       this.context.reportDrawnCompleted((err) => {
         if (err.code) {
           // 处理业务逻辑错误
-          console.error(`reportDrawnCompleted failed, code is ${err.code}, message is ${err.message}`);
+          console.error(TAG, `reportDrawnCompleted failed, code is ${err.code}, message is ${err.message}`);
           return;
         }
         // 执行正常业务
-        console.info('reportDrawnCompleted succeed');
+        console.info(TAG, 'reportDrawnCompleted succeed');
       });
     } catch (err) {
       // 捕获同步的参数错误
       let code = (err as BusinessError).code;
       let message = (err as BusinessError).message;
-      console.error(`reportDrawnCompleted failed, code is ${code}, message is ${message}`);
+      console.error(TAG, `reportDrawnCompleted failed, code is ${code}, message is ${message}`);
     }
   }
 }
@@ -1129,7 +1129,7 @@ openAtomicService(appId: string, options?: AtomicServiceOptions): Promise&lt;Abi
 
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
-| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 | 16000002 | Incorrect ability type. |
 | 16000003 | The specified ID does not exist. |
 | 16000004 | Cannot start an invisible component. |
@@ -1216,7 +1216,7 @@ openLink(link: string, options?: OpenLinkOptions, callback?: AsyncCallback&lt;Ab
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 | 16000001 | The specified ability does not exist. |
 | 16000002 | Incorrect ability type. |
 | 16000004 | Cannot start an invisible component. |
@@ -1228,7 +1228,7 @@ openLink(link: string, options?: OpenLinkOptions, callback?: AsyncCallback&lt;Ab
 | 16000011 | The context does not exist.        |
 | 16000012 | The application is controlled.        |
 | 16000013 | The application is controlled by EDM.       |
-| 16000019 | No matching ability is found. |
+| 16000019 | No matching ability is found. Check whether the target application is installed and whether the Want parameters or App Linking domain/path match the target ability's skills. |
 | 16000069 | The extension cannot start the third party application. |
 | 16200001 | The caller has been released. |
 | 16000053 | The ability is not on the top of the UI. |
@@ -1335,7 +1335,7 @@ startUIServiceExtensionAbility(want: Want): Promise&lt;void&gt;
 | 错误码ID | 错误信息                                                                                                    |
 | -------- | ----------------------------------------------------------------------------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
-| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 16000001 | The specified ability does not exist.                                                                       |
 | 16000002 | Incorrect ability type.                                                                                     |
@@ -1345,7 +1345,7 @@ startUIServiceExtensionAbility(want: Want): Promise&lt;void&gt;
 | 16000011 | The context does not exist.                                                                                 |
 | 16000012 | The application is controlled.                                                                              |
 | 16000013 | The application is controlled by EDM.                                                                       |
-| 16000019 | No matching ability is found.                                                                               |
+| 16000019 | No matching ability is found. Check whether the target application is installed and whether the Want parameters or App Linking domain/path match the target ability's skills.                                                                               |
 | 16000050 | Internal error.                                                                                             |
 | 16200001 | The caller has been released.                                                                               |
 
@@ -1424,7 +1424,7 @@ connectUIServiceExtensionAbility(want: Want, callback: UIServiceExtensionConnect
 | 错误码ID | 错误信息                                 |
 | -------- | ---------------------------------- |
 | 201      | Permission verification failed. The application does not have the permission required to call the API.        |
-| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 801      | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.                                              |
 | 16000001 | The specified ability does not exist.                                  |
 | 16000002 | Incorrect ability type.                                                |
@@ -1506,7 +1506,7 @@ disconnectUIServiceExtensionAbility(proxy: UIServiceProxy): Promise&lt;void&gt;
 
 | 错误码ID | 错误信息                                                                                          |
 | -------- | ------------------------------------------------------------------------------------------------ |
-| 401      | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 16000011 | The context does not exist.                                                                      |
 | 16000050 | Internal error.                                                                                  |
 

@@ -1,10 +1,17 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过NDK接口实现获取SurfaceId、创建预览输出流和显示预览画面，适用于预览功能的开发场景。"
+keywords: [预览, PreviewOutput, XComponent, Surface, surfaceId, NDK]
+doctype: guide
+status: active
+---
 # 预览(C/C++)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 预览是启动相机后看见的画面，通常在拍照和录像前执行。
 

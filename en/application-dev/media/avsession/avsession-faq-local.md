@@ -12,7 +12,7 @@ status: active
 <!--Owner: @gcw_7KSyM10J; @devil_red-->
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=71608d142ea5fb59c1789a204e4744b7267f1cac translatedAt=2026-12-07T08:21:25.090Z nl=1 -->
 
 This document summarizes typical issues encountered by audio and video apps during local media session integration with [AVSession Kit](avsession-overview.md), along with their diagnosis and resolution methods. You can use [AVSession management error codes](../../reference/apis-avsession-kit/errorcode-avsession.md) and HiLog logs to further diagnose issues.

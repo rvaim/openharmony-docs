@@ -265,7 +265,7 @@ createFileAccessHelper(context: Context) : FileAccessHelper
 
 listFile(filter?: Filter) : FileIterator
 
-以同步方法从某个目录，基于过滤器，获取下一级符合条件的文件(夹)信息的迭代器对象FileIterator，然后通过[next](#next)方法返回[FileInfo](#fileinfo)。目前仅支持内置存储设备过滤，外置存储设备不支持过滤。
+以同步方法从某个目录，基于过滤器，获取下一级符合条件的文件(夹)信息的迭代器对象FileIterator，然后通过[next()](#next)方法返回[FileInfo](#fileinfo)。目前仅支持内置存储设备过滤，外置存储设备不支持过滤。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
@@ -325,7 +325,7 @@ listFile(filter?: Filter) : FileIterator
 
 scanFile(filter?: Filter) : FileIterator;
 
-以同步方法从某个目录，基于过滤器，递归获取符合条件的文件信息的迭代器对象FileIterator，然后通过[next](#next)方法返回[FileInfo](#fileinfo)。目前仅支持内置存储设备。
+以同步方法从某个目录，基于过滤器，递归获取符合条件的文件信息的迭代器对象FileIterator，然后通过[next()](#next)方法返回[FileInfo](#fileinfo)。目前仅支持内置存储设备。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
@@ -445,7 +445,7 @@ next() : { value: FileInfo, done: boolean }
 
 listFile(filter?: Filter) : FileIterator
 
-以同步方法从某设备根节点开始，基于过滤器，获取第一级符合条件的文件(夹)信息的迭代器对象FileIterator，然后通过[next](#next)方法返回[FileInfo](#fileinfo)。目前仅支持内置存储设备过滤，外置存储设备不支持过滤。
+以同步方法从某设备根节点开始，基于过滤器，获取第一级符合条件的文件(夹)信息的迭代器对象FileIterator，然后通过[next()](#next)方法返回[FileInfo](#fileinfo)。目前仅支持内置存储设备过滤，外置存储设备不支持过滤。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
@@ -507,7 +507,7 @@ listFile(filter?: Filter) : FileIterator
 
 scanFile(filter?: Filter) : FileIterator
 
-以同步方法从某设备根节点开始，基于过滤器，递归获取符合条件的文件信息的迭代器对象FileIterator，然后通过[next](#next)方法返回[FileInfo](#fileinfo)。目前仅支持内置存储设备。
+以同步方法从某设备根节点开始，基于过滤器，递归获取符合条件的文件信息的迭代器对象FileIterator，然后通过[next()](#next)方法返回[FileInfo](#fileinfo)。目前仅支持内置存储设备。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
@@ -617,7 +617,7 @@ getRoots() : Promise&lt;RootIterator&gt;
 
 以异步方法获取helper对象连接的文件管理服务类的设备根节点信息。使用Promise异步回调。
 
-该方法返回迭代器对象RootIterator，然后通过[next](#next-1)方法返回[RootInfo](#rootinfo)。
+该方法返回迭代器对象RootIterator，然后通过[next()](#next-1)方法返回[RootInfo](#rootinfo)。
 
 **系统接口**：此接口为系统接口。
 
@@ -672,7 +672,7 @@ getRoots(callback:AsyncCallback&lt;RootIterator&gt;) : void
 
 以异步方法获取helper对象连接的文件管理服务类的设备根节点信息。使用callback异步回调。
 
-callback带回迭代器对象RootIterator，然后通过[next](#next-1)方法返回[RootInfo](#rootinfo)。
+callback带回迭代器对象RootIterator，然后通过[next()](#next-1)方法返回[RootInfo](#rootinfo)。
 
 **系统接口**：此接口为系统接口。
 

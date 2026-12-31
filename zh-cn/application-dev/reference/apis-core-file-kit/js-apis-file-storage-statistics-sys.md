@@ -68,8 +68,8 @@ getTotalSizeOfVolume(volumeUuid: string): Promise&lt;number&gt;
       return;
     }
     let uuid: string = volumes[0].uuid;
-    storageStatistics.getTotalSizeOfVolume(uuid).then((number: number) => {
-      console.info("getTotalSizeOfVolume successfully:" + number);
+    storageStatistics.getTotalSizeOfVolume(uuid).then((totalSize: number) => {
+      console.info("getTotalSizeOfVolume successfully:" + totalSize);
     }).catch((err: BusinessError) => {
       console.error(`getTotalSizeOfVolume failed with err, code is: ${err.code}, message is: ${err.message}`);
     });
@@ -122,12 +122,12 @@ getTotalSizeOfVolume(volumeUuid: string, callback: AsyncCallback&lt;number&gt;):
       return;
     }
     let uuid: string = volumes[0].uuid;
-    storageStatistics.getTotalSizeOfVolume(uuid, (error: BusinessError, number: number) => {
+    storageStatistics.getTotalSizeOfVolume(uuid, (error: BusinessError, totalSize: number) => {
       if (error) {
         console.error(`getTotalSizeOfVolume failed with err, code is: ${error.code}, message is: ${error.message}`);
       } else {
         // do something
-        console.info("getTotalSizeOfVolume successfully:" + number);
+        console.info("getTotalSizeOfVolume successfully:" + totalSize);
       }
     });
   }).catch((err: BusinessError) => {
@@ -184,8 +184,8 @@ getFreeSizeOfVolume(volumeUuid: string): Promise&lt;number&gt;
       return;
     }
     let uuid: string = volumes[0].uuid;
-    storageStatistics.getFreeSizeOfVolume(uuid).then((number: number) => {
-      console.info("getFreeSizeOfVolume successfully:" + number);
+    storageStatistics.getFreeSizeOfVolume(uuid).then((freeSize: number) => {
+      console.info("getFreeSizeOfVolume successfully:" + freeSize);
     }).catch((err: BusinessError) => {
       console.error(`getFreeSizeOfVolume failed with err, code is: ${err.code}, message is: ${err.message}`);
     });
@@ -238,12 +238,12 @@ getFreeSizeOfVolume(volumeUuid: string, callback: AsyncCallback&lt;number&gt;): 
       return;
     }
     let uuid: string = volumes[0].uuid;
-    storageStatistics.getFreeSizeOfVolume(uuid, (error: BusinessError, number: number) => {
+    storageStatistics.getFreeSizeOfVolume(uuid, (error: BusinessError, freeSize: number) => {
       if (error) {
         console.error(`getFreeSizeOfVolume failed with err, code is: ${error.code}, message is: ${error.message}`);
       } else {
         // do something
-        console.info("getFreeSizeOfVolume successfully: " + number);
+        console.info("getFreeSizeOfVolume successfully: " + freeSize);
       }
     });
   }).catch((err: BusinessError) => {
@@ -268,7 +268,7 @@ getBundleStats(packageName: string, index?: number): Promise&lt;BundleStats&gt;
   | 参数名      | 类型   | 必填 | 说明     |
   | ----------- | ------ | ---- | -------- |
   | packageName | string | 是   | 应用包名。 |
-  | index<sup>12+</sup> | number | 否   | 分身应用的索引号，取值需为大于等于0的整数，默认值为0（表示未分身的主应用）。传入不满足范围的值时返回错误码401。分身应用索引号在分身创建时默认占用从1开始且当前未被占用的最小索引号，并赋值给该应用的[BundleResourceInfo](../apis-ability-kit/js-apis-bundleManager-BundleResourceInfo-sys.md#bundleresourceinfo)的appIndex属性，后续可以通过调用[getBundleResourceInfo](../apis-ability-kit/js-apis-bundleResourceManager-sys.md#bundleresourcemanagergetbundleresourceinfo12)接口获得。|
+  | index<sup>12+</sup> | number | 否   | 分身应用的索引号，取值需为大于等于0的整数，默认值为0（表示未分身的主应用）。传入不满足范围的值时返回错误码401。分身应用索引号在分身创建时默认占用从1开始且当前未被占用的最小索引号，并赋值给该应用的[BundleResourceInfo](../apis-ability-kit/js-apis-bundleManager-BundleResourceInfo-sys.md#bundleresourceinfo)的appIndex属性，后续可以通过调用[getBundleResourceInfo()](../apis-ability-kit/js-apis-bundleResourceManager-sys.md#bundleresourcemanagergetbundleresourceinfo12)接口获得。|
 
 **返回值：**
 
@@ -335,7 +335,7 @@ getBundleStats(packageName: string, callback: AsyncCallback&lt;BundleStats&gt;, 
   | -------- | --------------------------------------------------------- | ---- | ------------------------------------ |
   | packageName | string | 是   | 应用包名。 |
   | callback | AsyncCallback&lt;[BundleStats](js-apis-file-storage-statistics.md#bundlestats9)&gt; | 是   | 回调函数，获取指定应用的存储数据的空间大小之后的回调。回调参数包括：err（错误信息，调用成功时为undefined）和bundleStats（指定应用的存储数据的空间大小，单位为Byte）。 |
-  | index<sup>12+</sup> | number | 否   | 分身应用的索引号，取值范围为大于等于0的整数，默认值为0（表示未分身的主应用）。传入不满足范围的值时返回错误码401。分身应用索引号在分身创建时默认占用从1开始且当前未被占用的最小索引号，并赋值给该应用的[BundleResourceInfo](../apis-ability-kit/js-apis-bundleManager-BundleResourceInfo-sys.md#bundleresourceinfo)的appIndex属性，后续可以通过调用[getBundleResourceInfo](../apis-ability-kit/js-apis-bundleResourceManager-sys.md#bundleresourcemanagergetbundleresourceinfo12)接口获得。|
+  | index<sup>12+</sup> | number | 否   | 分身应用的索引号，取值范围为大于等于0的整数，默认值为0（表示未分身的主应用）。传入不满足范围的值时返回错误码401。分身应用索引号在分身创建时默认占用从1开始且当前未被占用的最小索引号，并赋值给该应用的[BundleResourceInfo](../apis-ability-kit/js-apis-bundleManager-BundleResourceInfo-sys.md#bundleresourceinfo)的appIndex属性，后续可以通过调用[getBundleResourceInfo()](../apis-ability-kit/js-apis-bundleResourceManager-sys.md#bundleresourcemanagergetbundleresourceinfo12)接口获得。|
 
 **错误码：**
 
@@ -483,8 +483,8 @@ getSystemSize(): Promise&lt;number&gt;
 
   ```ts
   import { BusinessError } from '@kit.BasicServicesKit';
-  storageStatistics.getSystemSize().then((number: number) => {
-    console.info("getSystemSize successfully:" + number);
+  storageStatistics.getSystemSize().then((systemSize: number) => {
+    console.info("getSystemSize successfully:" + systemSize);
   }).catch((err: BusinessError) => {
     console.error(`getSystemSize failed with err, code is: ${err.code}, message is: ${err.message}`);
   });
@@ -525,12 +525,12 @@ getSystemSize(callback: AsyncCallback&lt;number&gt;): void
   ```ts
   import { storageStatistics } from '@kit.CoreFileKit';
   import { BusinessError } from '@kit.BasicServicesKit';
-  storageStatistics.getSystemSize((error: BusinessError, number: number) => {
+  storageStatistics.getSystemSize((error: BusinessError, systemSize: number) => {
     if (error) {
       console.error(`getSystemSize failed with err, code is: ${error.code}, message is: ${error.message}`);
     } else {
       // do something
-      console.info("getSystemSize successfully:" + number);
+      console.info("getSystemSize successfully:" + systemSize);
     }
   });
   ```
@@ -654,7 +654,7 @@ getUserStorageStats(userId: number): Promise&lt;StorageStats&gt;
 | 202 | The caller is not a system application. |
 | 401 | The input parameter is invalid. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 13600001 | IPC error. |
-| 13600009 | User if out of range. |
+| 13600009 | User ID out of range. |
 | 13900042 | Unknown error. |
 
 **示例：**
@@ -698,7 +698,7 @@ getUserStorageStats(userId: number, callback: AsyncCallback&lt;StorageStats&gt;)
 | 202 | The caller is not a system application. |
 | 401 | The input parameter is invalid. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
 | 13600001 | IPC error. |
-| 13600009 | User if out of range. |
+| 13600009 | User ID out of range. |
 | 13900042 | Unknown error. |
 
 **示例：**
@@ -945,7 +945,7 @@ getAllExtBundleStats(userId: number): Promise&lt;Array&lt;ExtBundleStats&gt;&gt;
 
 | 名称      | 类型   | 只读  | 可选  | 说明           |
 | --------- | ------ | ---- | ----- | -------------- |
-| index   | number | 否 | 是 | 分身应用的索引号，取值范围为大于等于0的整数，默认值为0（表示未分身的主应用）。<br>传入不满足范围的值时返回错误码401。<br>分身应用索引号在分身创建时默认占用从1开始且当前未被占用的最小索引号，并赋值给该应用的[BundleResourceInfo](../apis-ability-kit/js-apis-bundleManager-BundleResourceInfo-sys.md#bundleresourceinfo)的appIndex属性，后续可以通过调用[getBundleResourceInfo](../apis-ability-kit/js-apis-bundleResourceManager-sys.md#bundleresourcemanagergetbundleresourceinfo12)()接口获得。  |
+| index   | number | 否 | 是 | 分身应用的索引号，取值范围为大于等于0的整数，默认值为0（表示未分身的主应用）。<br>传入不满足范围的值时返回错误码401。<br>分身应用索引号在分身创建时默认占用从1开始且当前未被占用的最小索引号，并赋值给该应用的[BundleResourceInfo](../apis-ability-kit/js-apis-bundleManager-BundleResourceInfo-sys.md#bundleresourceinfo)的appIndex属性，后续可以通过调用[getBundleResourceInfo()](../apis-ability-kit/js-apis-bundleResourceManager-sys.md#bundleresourcemanagergetbundleresourceinfo12)()接口获得。  |
 | statFlag | [GetBundleStatsFlag](#getbundlestatsflag)  |否 | 是 | 应用存储空间统计信息的标志，用于指定统计范围。默认值是GET_BUNDLE_WITH_ALL_SIZE。  |
 
 ## GetBundleStatsFlag

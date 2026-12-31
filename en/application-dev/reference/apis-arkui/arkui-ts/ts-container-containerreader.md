@@ -192,7 +192,7 @@ struct Index {
 }
 ```
 
-<!--Del--> <!--DelEnd-->
+![](figures/containerReader_Demo001.gif)
 
 ### Example 2: Configuring Custom Breakpoints
 
@@ -267,7 +267,7 @@ struct Index {
 
 Tap the button to change the width of the parent container, which returns different width breakpoint values, thereby adjusting the layout direction.
 
-<!--Del--> <!--DelEnd-->
+![](figures/containerReader_Demo002.gif)
 
 ### Example 3: Dynamically Adjusting the Number of Columns Using the Width Breakpoint
 
@@ -352,4 +352,4 @@ struct Index {
 }
 ```
 
-<!--Del--> <!--DelEnd-->
+![](figures/containerReader_Demo003.gif)

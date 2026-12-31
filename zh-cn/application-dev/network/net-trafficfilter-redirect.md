@@ -1,3 +1,11 @@
+---
+kits: ["Network Kit / 网络服务"]
+description: "介绍如何在C/C++中使用TCP流量重定向能力，将匹配规则的流量引导至指定代理服务器，并支持通过五元组查询流量所属进程信息，支持API 26.0.0及以上版本设备。"
+keywords: [流量重定向, TCP流量, 代理服务器, 五元组, QueryProcess, C/C++, Native开发]
+doctype: guide
+status: active
+---
+
 # 重定向网络流量(C/C++)
 <!--Kit: Network Kit-->
 <!--Subsystem: Communication-->

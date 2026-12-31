@@ -101,7 +101,7 @@ Extension生命周期回调，在多设备限定协同场景下，协同方应�
 
 | 参数名    | 类型   | 必填 | 说明                                                                                                                                   |
 | --------- | ------ | ---- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| wantParam | Record<string, Object> | 是   | Want参数，仅支持**"ohos.extra.param.key.supportCollaborateIndex"**这一key。通过该key可获取调用方传递的数据，并进行相应处理。 |
+| wantParam | Record<string, Object> | 是   | Want参数，仅支持"ohos.extra.param.key.supportCollaborateIndex"这一key。通过该key可获取调用方传递的数据，并进行相应处理。 |
 
 **返回值：**
 
@@ -109,7 +109,7 @@ Extension生命周期回调，在多设备限定协同场景下，协同方应�
 | ---------- | ---- |
 | [AbilityConstant.CollaborateResult](../apis-ability-kit/js-apis-app-ability-abilityConstant.md#collaborateresult18) | 表示协同方应用是否接受协同的结果。取值包括：**ACCEPT**表示接受协同，协同流程继续；**REJECT**表示拒绝协同，协同流程终止。 |
 
-**示例**
+**示例：**
 
 ```ts
 import { DistributedExtensionAbility } from '@kit.DistributedServiceKit';

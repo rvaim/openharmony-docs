@@ -1,10 +1,17 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过NDK接口实现拍摄YUV格式图片，适用于视频编码与图像处理的开发场景。"
+keywords: [YUV拍照, NDK, YUV格式, 未编码图像, 亮度色度信息]
+doctype: guide
+status: active
+---
 # YUV拍照(C/C++)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 从API version 23开始，相机框架提供YUV格式图片拍照能力。与普通拍照相比，YUV拍照获取到的是未经过编码的图像数据，完整保留了传感器捕获的原始亮度和色度信息，适用于视频编码或专业处理。同时，拍摄过程会产生更高的能耗开销，保存会占用更多的存储空间。
 
@@ -305,7 +312,7 @@
      {
          Camera_ErrorCode ret = OH_PhotoOutput_RegisterPhotoAssetAvailableCallback(photoOutput, OnPhotoAssetAvailable);
          if (ret != CAMERA_OK) {
-             OH_LOG_ERROR(LOG_APP, "RegisterPhotoAssetAvailable failed. %d ", ret);
+             OH_LOG_ERROR(LOG_APP, "RegisterPhotoAssetAvailable failed. %{public}d.", ret);
          }
          return ret;
      }
@@ -314,7 +321,7 @@
      {
          Camera_ErrorCode ret = OH_PhotoOutput_UnregisterPhotoAssetAvailableCallback(photoOutput, OnPhotoAssetAvailable);
          if (ret != CAMERA_OK) {
-             OH_LOG_ERROR(LOG_APP, "UnregisterPhotoAssetAvailable failed. %d ", ret);
+             OH_LOG_ERROR(LOG_APP, "UnregisterPhotoAssetAvailable failed. %{public}d.", ret);
          }
          return ret;
      }

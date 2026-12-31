@@ -46,8 +46,8 @@ napi_status napi_call_threadsafe_function_with_priority(napi_threadsafe_function
   #include <hilog/log.h>
   // ...
   static constexpr int INT_ARG_2 = 2; // 入参索引
-  static constexpr int INT_ARG_12 = 12; // 入参索引
-  static constexpr int INT_ARG_15 = 15; // 入参索引
+  static constexpr int INT_ARG_12 = 12; // 回调函数入参数值
+  static constexpr int INT_ARG_15 = 15; // 回调函数入参数值
   // ...
   struct CallbackData {
       napi_threadsafe_function tsfn;

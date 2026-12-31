@@ -1,3 +1,10 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍相机输入、相机管理器、捕获会话、输出能力等核心术语的中英文释义，适用于相机开发术语的查阅场景。"
+keywords: [术语, 相机输入, 相机管理器, 捕获会话, 相机输出, 曝光模式, 帧率范围]
+doctype: glossary
+status: active
+---
 # Camera Kit术语
 
 <!--Kit: Camera Kit-->
@@ -5,7 +12,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 ## C
 
@@ -65,13 +72,13 @@
 
 ## M
 
-### Metadata Output；元数据输出
-
-相机框架中用于输出人脸检测等元数据的流对象，将检测到的元数据对象实时回调给应用。
-
 ### Metadata Object Type；元数据对象类型
 
 元数据检测的目标类型，如人脸、人体、宠物等，用于指定需要检测的元数据类别。
+
+### Metadata Output；元数据输出
+
+相机框架中用于输出人脸检测等元数据的流对象，将检测到的元数据对象实时回调给应用。
 
 ### Moving Photo；动态照片
 

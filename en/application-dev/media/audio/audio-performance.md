@@ -11,7 +11,7 @@ status: active
 <!--Owner: @boxwall-->
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=0ba61e5962f465306755fdc6d3a71e48b7261a23 translatedAt=2026-12-11T06:54:38.897Z nl=1 -->
 
 During the use of various terminal devices, users have different core performance requirements, such as smoothness, response speed, and power saving, for audio-related features in different scenarios. Typical scenarios include:

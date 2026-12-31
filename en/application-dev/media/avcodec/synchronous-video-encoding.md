@@ -13,7 +13,7 @@ status: active
 <!--Owner: @rchdlee-->
 <!--Designer: @dpy2650--->
 <!--Tester: @cyakee-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=da1f41734b7712dc6f8b46b5a6e8490d1cb396d1 translatedAt=2026-12-07T07:46:13.150Z nl=1 -->
 
 This topic describes synchronous video encoding. In synchronous mode, you poll for input and output buffers. Use this mode when your application needs to request buffers explicitly to submit frames. Prefer [Asynchronous Video Encoding](video-encoding.md).

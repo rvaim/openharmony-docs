@@ -59,7 +59,7 @@ import {
   ToolBarV2ItemGroupStyle,
   ToolBarV2ItemPlacement,
   ToolBarV2ItemText,
-  promptAction,
+  PromptAction,
   SymbolGlyphModifier,
   ToolBarV2SymbolGlyph,
   LengthMetrics
@@ -68,6 +68,7 @@ import {
 @Entry
 @ComponentV2
 struct BasicUsage {
+  promptAction: PromptAction = this.getUIContext().getPromptAction();
   @Local private searchText: string = '';
 
   // 第一组：编辑/删除/分享
@@ -85,7 +86,7 @@ struct BasicUsage {
       stateEffect: true
     }),
     action: () => {
-      promptAction.showToast({ message: 'Edit' });
+      this.promptAction.showToast({ message: 'Edit' });
     }
   })
   @Local private item2: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
@@ -93,7 +94,7 @@ struct BasicUsage {
     icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.trash')) }),
     groupID: 'edit-group',
     action: () => {
-      promptAction.showToast({ message: 'Delete' });
+      this.promptAction.showToast({ message: 'Delete' });
     }
   })
   @Local private item3: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
@@ -101,7 +102,7 @@ struct BasicUsage {
     icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.share')) }),
     groupID: 'edit-group',
     action: () => {
-      promptAction.showToast({ message: 'Share' });
+      this.promptAction.showToast({ message: 'Share' });
     }
   })
 
@@ -236,7 +237,7 @@ private item2: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
     stateEffect: true
   }),
   action: () => {
-    promptAction.showToast({ message: 'Edit' });
+    this.promptAction.showToast({ message: 'Edit' });
   }
 })
 ```
@@ -276,106 +277,107 @@ private item2: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
    以下示例展示如何通过[systemBackgroundMaterial](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-ToolBarV2-sys.md#toolbarv2styleoptions)切换不同的沉浸式系统材质效果。
 
    <!-- @[systemMaterial](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ToolBarContainer/entry/src/main/ets/pages/SystemMaterial.ets) -->
-
+   
    ``` TypeScript
    import {
      ToolBarContainer, ToolBarConfigs, DockArea, ToolBarState,
      AdvancedToolBarV2Item, AdvancedToolBarV2Modifier, ToolBarV2StyleConfigs,
      ToolBarV2ItemPlacement, ToolBarV2ItemText,
-     promptAction, SymbolGlyphModifier, ToolBarV2SymbolGlyph, LengthMetrics,
+     PromptAction, SymbolGlyphModifier, ToolBarV2SymbolGlyph, LengthMetrics,
      uiMaterial
    } from '@kit.ArkUI';
-
+   
    @Entry
    @ComponentV2
    struct SystemMaterial {
-    @Local private styleIndex: number = 0;
-    private styleNames: string[] = ['ULTRA_THIN', 'THIN', 'REGULAR', 'THICK', 'ULTRA_THICK'];
-    // 可切换的系统材质样式
-    private immersiveStyles: uiMaterial.ImmersiveStyle[] = [
-      uiMaterial.ImmersiveStyle.ULTRA_THIN,
-      uiMaterial.ImmersiveStyle.THIN,
-      uiMaterial.ImmersiveStyle.REGULAR,
-      uiMaterial.ImmersiveStyle.THICK,
-      uiMaterial.ImmersiveStyle.ULTRA_THICK,
-    ];
-
-    private modifier: AdvancedToolBarV2Modifier = new AdvancedToolBarV2Modifier()
-      // 交叉轴长度
-      .crossAxisLength(LengthMetrics.vp(56))
-      .style(new ToolBarV2StyleConfigs({
-        // 系统材质效果，设置后接管背景、边框等视觉属性
-        systemBackgroundMaterial: new uiMaterial.ImmersiveMaterial({
-          style: uiMaterial.ImmersiveStyle.ULTRA_THIN,
-          interactive:true,
-          lightEffect:{color:undefined}
-        }),
-        // 子项尺寸
-        itemSize: { width: 48, height: 48 }
-      }));
-
-    @Local private item1: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
-      content: new ToolBarV2ItemText({ text: 'Edit' }),
-      icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.cut')) }),
-      placement: ToolBarV2ItemPlacement.MAIN,
-      // 仅显示图标
-      isShowText: false,
-      action: () => { promptAction.showToast({ message: 'Edit' }); }
-    })
+     promptAction: PromptAction = this.getUIContext().getPromptAction();
+     @Local private styleIndex: number = 0;
+     private styleNames: string[] = ['ULTRA_THIN', 'THIN', 'REGULAR', 'THICK', 'ULTRA_THICK'];
+     // 可切换的系统材质样式
+     private immersiveStyles: uiMaterial.ImmersiveStyle[] = [
+       uiMaterial.ImmersiveStyle.ULTRA_THIN,
+       uiMaterial.ImmersiveStyle.THIN,
+       uiMaterial.ImmersiveStyle.REGULAR,
+       uiMaterial.ImmersiveStyle.THICK,
+       uiMaterial.ImmersiveStyle.ULTRA_THICK,
+     ];
+   
+     private modifier: AdvancedToolBarV2Modifier = new AdvancedToolBarV2Modifier()
+       // 交叉轴长度
+       .crossAxisLength(LengthMetrics.vp(56))
+       .style(new ToolBarV2StyleConfigs({
+         // 系统材质效果，设置后接管背景、边框等视觉属性
+         systemBackgroundMaterial: new uiMaterial.ImmersiveMaterial({
+           style: uiMaterial.ImmersiveStyle.ULTRA_THIN,
+           interactive:true,
+           lightEffect:{color:undefined}
+         }),
+         // 子项尺寸
+         itemSize: { width: 48, height: 48 }
+       }));
+   
+     @Local private item1: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
+       content: new ToolBarV2ItemText({ text: 'Edit' }),
+       icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.cut')) }),
+       placement: ToolBarV2ItemPlacement.MAIN,
+       // 仅显示图标
+       isShowText: false,
+       action: () => { this.promptAction.showToast({ message: 'Edit' }); }
+     })
      @Local private item2: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
        content: new ToolBarV2ItemText({ text: 'Delete' }),
        icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.trash')) }),
        placement: ToolBarV2ItemPlacement.MAIN,
        isShowText: false,
-       action: () => { promptAction.showToast({ message: 'Delete' }); }
+       action: () => { this.promptAction.showToast({ message: 'Delete' }); }
      })
      @Local private item3: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
        content: new ToolBarV2ItemText({ text: 'Share' }),
        icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.share')) }),
        placement: ToolBarV2ItemPlacement.MAIN,
        isShowText: false,
-       action: () => { promptAction.showToast({ message: 'Share' }); }
+       action: () => { this.promptAction.showToast({ message: 'Share' }); }
      })
-    @Local private item4: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
-      content: new ToolBarV2ItemText({ text: 'More' }),
-      icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.more')) }),
-      // 尾随区域
-      placement: ToolBarV2ItemPlacement.TRAILING,
-      isShowText: false,
-      // 该子项作为溢出菜单按钮
-      isShowOverflowMenu: true
-    })
-
+     @Local private item4: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
+       content: new ToolBarV2ItemText({ text: 'More' }),
+       icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.more')) }),
+       // 尾随区域
+       placement: ToolBarV2ItemPlacement.TRAILING,
+       isShowText: false,
+       // 该子项作为溢出菜单按钮
+       isShowOverflowMenu: true
+     })
+   
      @Builder
      toolbardemo(){
-      ToolBarContainer({
-        toolbars: [new ToolBarConfigs({
-          // 工具栏子项列表
-          toolBarList: [this.item1, this.item2, this.item3, this.item4],
-          // 停靠底部，固定态
-          initialParams: { dockArea: DockArea.BOTTOM, state: ToolBarState.FIXED },
-          // 应用系统材质样式
-          advancedToolBarModifier: this.modifier
-        })]
-      }) {
+       ToolBarContainer({
+         toolbars: [new ToolBarConfigs({
+           // 工具栏子项列表
+           toolBarList: [this.item1, this.item2, this.item3, this.item4],
+           // 停靠底部，固定态
+           initialParams: { dockArea: DockArea.BOTTOM, state: ToolBarState.FIXED },
+           // 应用系统材质样式
+           advancedToolBarModifier: this.modifier
+         })]
+       }) {
          Column({ space: 16 }) {
            Text('System Material Toolbar (systemBackgroundMaterial)')
              .fontSize(20)
              .fontWeight(FontWeight.Bold)
-
+   
            Text(`Current material: ${this.styleNames[this.styleIndex]}`)
              .fontSize(16)
              .fontColor('#333333')
-
+   
            Column({ space: 8 }) {
              ForEach(this.styleNames, (name: string, index: number) => {
-                Button(`${name}`)
-                  .fontSize(13)
-                  .width('80%')
-                  .onClick(() => {
-                    this.styleIndex = index;
-                    // 动态切换系统材质
-                    this.modifier.style(new ToolBarV2StyleConfigs({
+               Button(`${name}`)
+                 .fontSize(13)
+                 .width('80%')
+                 .onClick(() => {
+                   this.styleIndex = index;
+                   // 动态切换系统材质
+                   this.modifier.style(new ToolBarV2StyleConfigs({
                      systemBackgroundMaterial: new uiMaterial.ImmersiveMaterial({
                        style: this.immersiveStyles[index]
                      }),
@@ -446,7 +448,7 @@ private item2: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
    通过子项级属性[isShowSeparator](../reference/apis-arkui/arkui-ts/ohos-arkui-advanced-ToolBarV2.md#advancedtoolbarv2itemparams)控制分割线的显示，设置为true时在该子项后显示分割线；工具栏最后一个子项后不显示分割线，无论该属性是否为true。
 
    <!-- @[separator](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ToolBarContainer/entry/src/main/ets/pages/StyleCustomization.ets) -->
-
+   
    ``` TypeScript
    @Local
    private item3: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
@@ -458,7 +460,7 @@ private item2: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
      // 在该子项后显示分割线
      isShowSeparator: true,
      action: () => {
-       promptAction.showToast({ message: 'Share' });
+       this.promptAction.showToast({ message: 'Share' });
      }
    })
    @Local
@@ -468,7 +470,7 @@ private item2: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
      // 尾随区域
      placement: ToolBarV2ItemPlacement.TRAILING,
      action: () => {
-       promptAction.showToast({ message: 'More' });
+       this.promptAction.showToast({ message: 'More' });
      }
    })
    ```
@@ -495,12 +497,13 @@ import {
   ToolBarContainer, ToolBarConfigs, DockArea, ToolBarState,
   AdvancedToolBarV2Item, AdvancedToolBarV2Modifier, ToolBarV2StyleConfigs,
   ToolBarV2ItemPlacement, ToolBarV2ItemText, ToolBarV2ItemGroupStyle,
-  promptAction, SymbolGlyphModifier, ToolBarV2SymbolGlyph, LengthMetrics
+  PromptAction, SymbolGlyphModifier, ToolBarV2SymbolGlyph, LengthMetrics
 } from '@kit.ArkUI';
 
 @Entry
 @ComponentV2
 struct PriorityAndOverflow {
+  promptAction: PromptAction = this.getUIContext().getPromptAction();
   private modifier: AdvancedToolBarV2Modifier = new AdvancedToolBarV2Modifier()
     // 初始主轴长度
     .mainAxisLength(LengthMetrics.vp(300))
@@ -530,7 +533,7 @@ struct PriorityAndOverflow {
     isShowText: false,
     // 显示优先级，值越小越先折叠
     displayPriority: 10,
-    action: () => { promptAction.showToast({ message: 'Favorite (Priority 10 · folds last)' }); }
+    action: () => { this.promptAction.showToast({ message: 'Favorite (Priority 10 · folds last)' }); }
   })
   @Local private item2: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
     content: new ToolBarV2ItemText({ text: 'Edit' }),
@@ -539,7 +542,7 @@ struct PriorityAndOverflow {
     groupID: 'actions',
     isShowText: false,
     displayPriority: 5,
-    action: () => { promptAction.showToast({ message: 'Edit (Priority 5)' }); }
+    action: () => { this.promptAction.showToast({ message: 'Edit (Priority 5)' }); }
   })
   @Local private item3: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
     content: new ToolBarV2ItemText({ text: 'Share' }),
@@ -549,7 +552,7 @@ struct PriorityAndOverflow {
     isShowText: false,
     // 优先级最低，最先折叠
     displayPriority: 1,
-    action: () => { promptAction.showToast({ message: 'Share (Priority 1 · folds first)' }); }
+    action: () => { this.promptAction.showToast({ message: 'Share (Priority 1 · folds first)' }); }
   })
   @Local private item4: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
     content: new ToolBarV2ItemText({ text: 'Delete' }),
@@ -558,7 +561,7 @@ struct PriorityAndOverflow {
     groupID: 'actions',
     isShowText: false,
     displayPriority: 3,
-    action: () => { promptAction.showToast({ message: 'Delete (Priority 3)' }); }
+    action: () => { this.promptAction.showToast({ message: 'Delete (Priority 3)' }); }
   })
   @Local private item5: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
     content: new ToolBarV2ItemText({ text: 'Settings' }),
@@ -568,7 +571,7 @@ struct PriorityAndOverflow {
     isShowText: false,
     // 0表示始终收纳至溢出菜单
     displayPriority: 0,
-    action: () => { promptAction.showToast({ message: 'Settings (Priority 0 · always collapsed)' }); }
+    action: () => { this.promptAction.showToast({ message: 'Settings (Priority 0 · always collapsed)' }); }
   })
   @Local private item6: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
     content: new ToolBarV2ItemText({ text: 'More' }),
@@ -697,7 +700,7 @@ containerConfigs: new ToolBarContainerConfigs({
 
 <!-- @[multiToolBar](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ToolBarContainer/entry/src/main/ets/pages/MultiToolBar.ets) -->
 
-```ts
+``` TypeScript
 import {
   ToolBarContainer,
   ToolBarConfigs,
@@ -707,7 +710,7 @@ import {
   AdvancedToolBarV2Item,
   ToolBarV2ItemPlacement,
   ToolBarV2ItemText,
-  promptAction,
+  PromptAction,
   SymbolGlyphModifier,
   ToolBarV2SymbolGlyph,
   LengthMetrics,
@@ -717,6 +720,7 @@ import {
 @Entry
 @ComponentV2
 struct MultiToolBar {
+  promptAction: PromptAction = this.getUIContext().getPromptAction();
   @Local
   private topItem1: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
     content: new ToolBarV2ItemText({ text: 'Copy' }),
@@ -726,7 +730,7 @@ struct MultiToolBar {
     // 相同groupID的子项为一组
     groupID: 'edit',
     action: () => {
-      promptAction.showToast({ message: 'Copy' });
+      this.promptAction.showToast({ message: 'Copy' });
     }
   })
   @Local
@@ -736,7 +740,7 @@ struct MultiToolBar {
     isShowText: false,
     groupID: 'edit',
     action: () => {
-      promptAction.showToast({ message: 'Cut' });
+      this.promptAction.showToast({ message: 'Cut' });
     }
   })
 
@@ -748,7 +752,7 @@ struct MultiToolBar {
     placement: ToolBarV2ItemPlacement.TRAILING,
     isShowText: false,
     action: () => {
-      promptAction.showToast({ message: 'More' });
+      this.promptAction.showToast({ message: 'More' });
     }
   })
   @Local
@@ -758,7 +762,7 @@ struct MultiToolBar {
     // 相同groupID的子项为一组
     groupID: 'edit-group',
     action: () => {
-      promptAction.showToast({ message: 'Fav' });
+      this.promptAction.showToast({ message: 'Fav' });
     }
   })
   @Local
@@ -768,7 +772,7 @@ struct MultiToolBar {
       { normal: new SymbolGlyphModifier($r('sys.symbol.arrow_up_left_and_arrow_down_right')) }),
     groupID: 'edit-group',
     action: () => {
-      promptAction.showToast({ message: 'Share' });
+      this.promptAction.showToast({ message: 'Share' });
     }
   })
   @Local
@@ -778,7 +782,7 @@ struct MultiToolBar {
     // 尾随区域独立项，不参与分组
     placement: ToolBarV2ItemPlacement.TRAILING,
     action: () => {
-      promptAction.showToast({ message: 'Delete' });
+      this.promptAction.showToast({ message: 'Delete' });
     }
   })
 
@@ -1052,6 +1056,7 @@ ToolBarScrollController继承自[ToolBarHideController](../reference/apis-arkui/
 
 ``` TypeScript
 // 外部滚动组件的Scroller
+promptAction: PromptAction = this.getUIContext().getPromptAction();
 private scroller: Scroller = new Scroller();
 // 滚动隐藏控制器，SCROLL_UP模式：内容向上滚动时隐藏工具栏
 private scrollController: ToolBarScrollController =
@@ -1079,21 +1084,21 @@ build() {
             // 相同groupID的子项为一组
             groupID: 'main',
             placement: ToolBarV2ItemPlacement.MAIN,
-            action: () => { promptAction.showToast({ message: 'Edit' }); }
+            action: () => { this.promptAction.showToast({ message: 'Edit' }); }
           }),
           new AdvancedToolBarV2Item({
             content: new ToolBarV2ItemText({ text: 'Delete' }),
             icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.trash')) }),
             groupID: 'main',
             placement: ToolBarV2ItemPlacement.MAIN,
-            action: () => { promptAction.showToast({ message: 'Delete' }); }
+            action: () => { this.promptAction.showToast({ message: 'Delete' }); }
           }),
           new AdvancedToolBarV2Item({
             content: new ToolBarV2ItemText({ text: 'Save' }),
             icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.save')) }),
             groupID: 'main',
             placement: ToolBarV2ItemPlacement.MAIN,
-            action: () => { promptAction.showToast({ message: 'Save' }); }
+            action: () => { this.promptAction.showToast({ message: 'Save' }); }
           })
         ],
         // 停靠底部，固定态
@@ -1203,7 +1208,7 @@ import {
   ToolBarV2ItemPlacement,
   ToolBarV2ItemText,
   ToolBarV2TitleConfigs,
-  promptAction,
+  PromptAction,
   SymbolGlyphModifier,
   ToolBarV2SymbolGlyph,
   LengthMetrics,
@@ -1213,6 +1218,7 @@ import {
 @Entry
 @ComponentV2
 struct AutoHideReading {
+  promptAction: PromptAction = this.getUIContext().getPromptAction();
   private scroller: Scroller = new Scroller();
   // 滚动隐藏控制器：向上滚动时隐藏工具栏
   private topScrollController: ToolBarScrollController =
@@ -1233,7 +1239,7 @@ struct AutoHideReading {
     placement: ToolBarV2ItemPlacement.LEADING,
     isShowText: false,
     action: () => {
-      promptAction.showToast({ message: 'Back' });
+      this.promptAction.showToast({ message: 'Back' });
     }
   })
   @Local
@@ -1257,7 +1263,7 @@ struct AutoHideReading {
     placement: ToolBarV2ItemPlacement.TRAILING,
     isShowText: false,
     action: () => {
-      promptAction.showToast({ message: 'Refresh' });
+      this.promptAction.showToast({ message: 'Refresh' });
     }
   })
   @Local
@@ -1267,7 +1273,7 @@ struct AutoHideReading {
     placement: ToolBarV2ItemPlacement.TRAILING,
     isShowText: false,
     action: () => {
-      promptAction.showToast({ message: 'Purchase' });
+      this.promptAction.showToast({ message: 'Purchase' });
     }
   })
   @Local
@@ -1277,7 +1283,7 @@ struct AutoHideReading {
     placement: ToolBarV2ItemPlacement.TRAILING,
     isShowText: false,
     action: () => {
-      promptAction.showToast({ message: 'Favorite' });
+      this.promptAction.showToast({ message: 'Favorite' });
     }
   })
   @Local
@@ -1287,7 +1293,7 @@ struct AutoHideReading {
     placement: ToolBarV2ItemPlacement.TRAILING,
     isShowText: false,
     action: () => {
-      promptAction.showToast({ message: 'Bookmark' });
+      this.promptAction.showToast({ message: 'Bookmark' });
     }
   })
   @Local
@@ -1317,7 +1323,7 @@ struct AutoHideReading {
     }),
     isShowText: false,
     action: () => {
-      promptAction.showToast({ message: 'Settings' });
+      this.promptAction.showToast({ message: 'Settings' });
     }
   })
   @Local
@@ -1328,7 +1334,7 @@ struct AutoHideReading {
     groupID: 'edit',
     isShowText: false,
     action: () => {
-      promptAction.showToast({ message: 'Switch' });
+      this.promptAction.showToast({ message: 'Switch' });
     }
   })
   @Local
@@ -1339,7 +1345,7 @@ struct AutoHideReading {
     groupID: 'edit',
     isShowText: false,
     action: () => {
-      promptAction.showToast({ message: 'Read Aloud' });
+      this.promptAction.showToast({ message: 'Read Aloud' });
     }
   })
   @Local
@@ -1350,7 +1356,7 @@ struct AutoHideReading {
     groupID: 'edit',
     isShowText: false,
     action: () => {
-      promptAction.showToast({ message: 'Catalog' });
+      this.promptAction.showToast({ message: 'Catalog' });
     }
   })
 
@@ -1440,7 +1446,6 @@ struct AutoHideReading {
     .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
   }
 }
-
 ```
 
 ![沉浸阅读场景示例](figures/toolbarcontainer-guide-autoHideReading.gif)
@@ -1459,19 +1464,20 @@ import {
   ToolBarSafeAreaMode,
   AdvancedToolBarV2Item, AdvancedToolBarV2Modifier, ToolBarV2StyleConfigs, ToolBarV2ItemGroupStyle,
   ToolBarV2ItemPlacement, ToolBarV2ItemText,
-  promptAction, SymbolGlyphModifier, ToolBarV2SymbolGlyph, LengthMetrics, ToolBarFloatingConfigs
+  PromptAction, SymbolGlyphModifier, ToolBarV2SymbolGlyph, LengthMetrics, ToolBarFloatingConfigs
 } from '@kit.ArkUI';
 
 @Entry
 @ComponentV2
 struct MemoEditor {
+  promptAction: PromptAction = this.getUIContext().getPromptAction();
   // 上方工具栏：返回(leading) + 收藏/分享/删除/溢出菜单(trailing)
   @Local private topItem1: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
     content: new ToolBarV2ItemText({ text: 'Back' }),
     icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.chevron_left')) }),
     placement: ToolBarV2ItemPlacement.LEADING,
     isShowText: false,
-    action: () => { promptAction.showToast({ message: 'Back' }); }
+    action: () => { this.promptAction.showToast({ message: 'Back' }); }
   })
   @Local private topItem2: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
     content: new ToolBarV2ItemText({ text: 'Favorite' }),
@@ -1479,21 +1485,21 @@ struct MemoEditor {
     // 尾随区域
     placement: ToolBarV2ItemPlacement.TRAILING,
     isShowText: false,
-    action: () => { promptAction.showToast({ message: 'Favorite' }); }
+    action: () => { this.promptAction.showToast({ message: 'Favorite' }); }
   })
   @Local private topItem3: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
     content: new ToolBarV2ItemText({ text: 'Share' }),
     icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.share')) }),
     placement: ToolBarV2ItemPlacement.TRAILING,
     isShowText: false,
-    action: () => { promptAction.showToast({ message: 'Share' }); }
+    action: () => { this.promptAction.showToast({ message: 'Share' }); }
   })
   @Local private topItem4: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
     content: new ToolBarV2ItemText({ text: 'Delete' }),
     icon: new ToolBarV2SymbolGlyph({ normal: new SymbolGlyphModifier($r('sys.symbol.trash')) }),
     placement: ToolBarV2ItemPlacement.TRAILING,
     isShowText: false,
-    action: () => { promptAction.showToast({ message: 'Delete' }); }
+    action: () => { this.promptAction.showToast({ message: 'Delete' }); }
   })
   @Local private topItem5: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
     content: new ToolBarV2ItemText({ text: 'More' }),
@@ -1516,7 +1522,7 @@ struct MemoEditor {
       stateEffect: false
     }),
     isShowText: false,
-    action: () => { promptAction.showToast({ message: 'Edit' }); }
+    action: () => { this.promptAction.showToast({ message: 'Edit' }); }
   })
   @Local private bottomItem2: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
     content: new ToolBarV2ItemText({ text: 'Insert Image' }),
@@ -1524,7 +1530,7 @@ struct MemoEditor {
     placement: ToolBarV2ItemPlacement.MAIN,
     groupID: 'edit',
     isShowText: false,
-    action: () => { promptAction.showToast({ message: 'Insert Image' }); }
+    action: () => { this.promptAction.showToast({ message: 'Insert Image' }); }
   })
   @Local private bottomItem3: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
     content: new ToolBarV2ItemText({ text: 'Insert Attachment' }),
@@ -1532,7 +1538,7 @@ struct MemoEditor {
     placement: ToolBarV2ItemPlacement.MAIN,
     groupID: 'edit',
     isShowText: false,
-    action: () => { promptAction.showToast({ message: 'Insert Attachment' }); }
+    action: () => { this.promptAction.showToast({ message: 'Insert Attachment' }); }
   })
   @Local private bottomItem4: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
     content: new ToolBarV2ItemText({ text: 'Insert Table' }),
@@ -1540,7 +1546,7 @@ struct MemoEditor {
     placement: ToolBarV2ItemPlacement.MAIN,
     groupID: 'edit',
     isShowText: false,
-    action: () => { promptAction.showToast({ message: 'Insert Table' }); }
+    action: () => { this.promptAction.showToast({ message: 'Insert Table' }); }
   })
   @Local private bottomItem5: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
     content: new ToolBarV2ItemText({ text: 'Pencil' }),
@@ -1548,7 +1554,7 @@ struct MemoEditor {
     placement: ToolBarV2ItemPlacement.MAIN,
     groupID: 'edit',
     isShowText: false,
-    action: () => { promptAction.showToast({ message: 'Pencil' }); }
+    action: () => { this.promptAction.showToast({ message: 'Pencil' }); }
   })
 
   build() {
@@ -1640,7 +1646,7 @@ import {
   ToolBarV2ItemPlacement,
   ToolBarV2ItemText,
   ToolBarV2TitleConfigs,
-  promptAction,
+  PromptAction,
   SymbolGlyphModifier,
   ToolBarV2SymbolGlyph,
   LengthMetrics,
@@ -1650,6 +1656,7 @@ import {
 @Entry
 @ComponentV2
 struct AdaptiveCollapse {
+  promptAction: PromptAction = this.getUIContext().getPromptAction();
   private topBar = new ToolBarConfigs({
     toolBarList: [
       // 左侧：返回键
@@ -1659,7 +1666,7 @@ struct AdaptiveCollapse {
         placement: ToolBarV2ItemPlacement.LEADING,
         isShowText: false,
         action: () => {
-          promptAction.showToast({ message: 'Back' });
+          this.promptAction.showToast({ message: 'Back' });
         }
       }),
       // 左侧：标题（含副标题）
@@ -1682,7 +1689,7 @@ struct AdaptiveCollapse {
         placement: ToolBarV2ItemPlacement.TRAILING,
         isShowText: false,
         action: () => {
-          promptAction.showToast({ message: 'Edit' });
+          this.promptAction.showToast({ message: 'Edit' });
         }
       }),
       // 成组项（组首项，定义groupStyle）
@@ -1702,7 +1709,7 @@ struct AdaptiveCollapse {
         }),
         isShowText: false,
         action: () => {
-          promptAction.showToast({ message: 'Font' });
+          this.promptAction.showToast({ message: 'Font' });
         }
       }),
       new AdvancedToolBarV2Item({
@@ -1711,7 +1718,7 @@ struct AdaptiveCollapse {
         groupID: 'edit-group',
         isShowText: false,
         action: () => {
-          promptAction.showToast({ message: 'Options' });
+          this.promptAction.showToast({ message: 'Options' });
         }
       }),
       new AdvancedToolBarV2Item({
@@ -1720,7 +1727,7 @@ struct AdaptiveCollapse {
         groupID: 'edit-group',
         isShowText: false,
         action: () => {
-          promptAction.showToast({ message: 'Insert Table' });
+          this.promptAction.showToast({ message: 'Insert Table' });
         }
       }),
       new AdvancedToolBarV2Item({
@@ -1729,7 +1736,7 @@ struct AdaptiveCollapse {
         groupID: 'edit-group',
         isShowText: false,
         action: () => {
-          promptAction.showToast({ message: 'Insert Attachment' });
+          this.promptAction.showToast({ message: 'Insert Attachment' });
         }
       }),
       new AdvancedToolBarV2Item({
@@ -1738,7 +1745,7 @@ struct AdaptiveCollapse {
         groupID: 'edit-group',
         isShowText: false,
         action: () => {
-          promptAction.showToast({ message: 'Pencil' });
+          this.promptAction.showToast({ message: 'Pencil' });
         }
       }),
       new AdvancedToolBarV2Item({
@@ -1748,7 +1755,7 @@ struct AdaptiveCollapse {
         placement: ToolBarV2ItemPlacement.TRAILING,
         isShowText: false,
         action: () => {
-          promptAction.showToast({ message: 'Search' });
+          this.promptAction.showToast({ message: 'Search' });
         }
       }),
       new AdvancedToolBarV2Item({
@@ -1757,7 +1764,7 @@ struct AdaptiveCollapse {
         placement: ToolBarV2ItemPlacement.TRAILING,
         isShowText: false,
         action: () => {
-          promptAction.showToast({ message: 'Share' });
+          this.promptAction.showToast({ message: 'Share' });
         }
       }),
       new AdvancedToolBarV2Item({

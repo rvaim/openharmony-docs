@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leoqsl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=e4c9e80c217af10a171415a8ab7e6913b7cf1df0 translatedAt=2026-12-03T11:08:28.661Z pushedAt=2026-12-04T04:50:37.960Z nl=1 -->
 
 **ManualExposure** inherits from [ManualExposureQuery](arkts-apis-camera-ManualExposureQuery.md).

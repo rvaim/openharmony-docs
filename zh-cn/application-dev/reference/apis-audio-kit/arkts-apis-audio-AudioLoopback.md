@@ -4,7 +4,7 @@
 <!--Owner: @tom_guo-->
 <!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 提供音频返听的相关接口。
 
@@ -296,7 +296,7 @@ audioLoopback.enable(true).then((isSuccess) => {
   if (isSuccess) {
     console.info('audio loopback enable success');
   } else {
-    console.info('audio loopback enable fail');
+    console.error('audio loopback enable fail');
   }
 }).catch((err: BusinessError) => {
   console.error(`ERROR: ${err}`);

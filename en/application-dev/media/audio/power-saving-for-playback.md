@@ -12,7 +12,7 @@ status: active
 <!--Owner: @tom_guo-->
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=1ba94e1326c9fc44ab5e7cd297c361d8dcd6f281 translatedAt=2026-12-03T08:40:27.355Z nl=2 -->
 
 Starting from API version 11, low-power audio playback is available.

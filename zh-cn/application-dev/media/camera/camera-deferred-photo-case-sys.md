@@ -1,10 +1,17 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍分段式能力启用、监听缩略图回调及写入媒体库的流程，适用于高性能拍照功能的开发场景。"
+keywords: [高性能拍照, 分段式拍照, 系统应用, 缩略图, 原图, 媒体库]
+doctype: guide
+status: active
+---
 # 高性能拍照实践(仅对系统应用开放)(ArkTS)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 在开发相机应用时，需要先[申请相关权限](camera-preparation.md)。
 

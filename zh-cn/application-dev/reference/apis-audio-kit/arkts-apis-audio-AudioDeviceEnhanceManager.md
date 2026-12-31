@@ -4,15 +4,15 @@
 <!--Owner: @songshenke-->
 <!--Designer: @zhanganxiang1-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 音频设备增强管理功能，用于应用级音频设备选择及流维度音频设备选择。
 
-在使用AudioDeviceEnhanceManager的接口之前，需要先通过[getDeviceEnhanceManager](arkts-apis-audio-AudioManager.md#getdeviceenhancemanager)获取AudioDeviceEnhanceManager实例。
+在使用AudioDeviceEnhanceManager的接口之前，需要先通过[getDeviceEnhanceManager()](arkts-apis-audio-AudioManager.md#getdeviceenhancemanager)获取AudioDeviceEnhanceManager实例。
 
 > **说明：**
 >
-> 应用在使用前应先调用[isEnhancedRoutingSupported](#isenhancedroutingsupported)，确认系统是否支持音频设备增强管理功能。
+> 应用在使用前应先调用[isEnhancedRoutingSupported()](#isenhancedroutingsupported)，确认系统是否支持音频设备增强管理功能。
 
 **起始版本：** 26.0.0
 
@@ -99,8 +99,8 @@ selectOutputDevice(outputDevice: AudioDeviceDescriptor): Promise&lt;void&gt;
 
 > **说明：**
 >
-> - 此设置对应用下创建的所有播放流生效，除非特定流已经通过[selectOutputDeviceForAudioRenderer](#selectoutputdeviceforaudiorenderer)指定了专属输出设备。
-> - 当应用实现输出设备选择功能时，可以通过[AudioRoutingManager.getAvailableDevices](arkts-apis-audio-AudioRoutingManager.md#getavailabledevices12)获取可用输出设备列表，并通过[AudioRoutingManager.getPreferOutputDeviceForRendererInfo](arkts-apis-audio-AudioRoutingManager.md#getpreferoutputdeviceforrendererinfo10)获取当前首选输出设备。
+> - 此设置对应用下创建的所有播放流生效，除非特定流已经通过[selectOutputDeviceForAudioRenderer()](#selectoutputdeviceforaudiorenderer)指定了专属输出设备。
+> - 当应用实现输出设备选择功能时，可以通过AudioRoutingManager的[getAvailableDevices()](arkts-apis-audio-AudioRoutingManager.md#getavailabledevices12)获取可用输出设备列表，并通过AudioRoutingManager的[getPreferOutputDeviceForRendererInfo()](arkts-apis-audio-AudioRoutingManager.md#getpreferoutputdeviceforrendererinfo10)获取当前首选输出设备。
 > - 当应用退出或所选设备离线时，此选择将失效。应用重启或设备重新上线后，需要重新设置才会生效。
 > - 当系统不支持此功能时，会为应用选择默认输出设备。
 
@@ -114,7 +114,7 @@ selectOutputDevice(outputDevice: AudioDeviceDescriptor): Promise&lt;void&gt;
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ----------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| outputDevice | [AudioDeviceDescriptor](arkts-apis-audio-i.md#audiodevicedescriptor) | 是 | 输出设备描述，需从[AudioRoutingManager.getAvailableDevices](arkts-apis-audio-AudioRoutingManager.md#getavailabledevices12)返回的设备数组中获取。 |
+| outputDevice | [AudioDeviceDescriptor](arkts-apis-audio-i.md#audiodevicedescriptor) | 是 | 输出设备描述，需从AudioRoutingManager的[getAvailableDevices()](arkts-apis-audio-AudioRoutingManager.md#getavailabledevices12)返回的设备数组中获取。 |
 
 **返回值：**
 
@@ -155,8 +155,8 @@ selectInputDevice(inputDevice: AudioDeviceDescriptor): Promise&lt;void&gt;
 
 > **说明：**
 >
-> - 此设置对应用下创建的所有录音流生效，除非特定流已经通过[selectInputDeviceForAudioCapturer](#selectinputdeviceforaudiocapturer)指定了专属输入设备。
-> - 当应用实现输入设备选择功能时，可以通过[AudioRoutingManager.getAvailableDevices](arkts-apis-audio-AudioRoutingManager.md#getavailabledevices12)获取可用输入设备列表，并通过[AudioRoutingManager.getPreferredInputDeviceForCapturerInfo](arkts-apis-audio-AudioRoutingManager.md#getpreferredinputdeviceforcapturerinfo10)获取当前首选输入设备。
+> - 此设置对应用下创建的所有录音流生效，除非特定流已经通过[selectInputDeviceForAudioCapturer()](#selectinputdeviceforaudiocapturer)指定了专属输入设备。
+> - 当应用实现输入设备选择功能时，可以通过AudioRoutingManager的[getAvailableDevices()](arkts-apis-audio-AudioRoutingManager.md#getavailabledevices12)获取可用输入设备列表，并通过AudioRoutingManager的[getPreferredInputDeviceForCapturerInfo()](arkts-apis-audio-AudioRoutingManager.md#getpreferredinputdeviceforcapturerinfo10)获取当前首选输入设备。
 > - 当应用退出或所选设备离线时，此选择将失效。应用重启或设备重新上线后，需要重新设置才会生效。
 > - 当系统不支持此功能时，会为应用选择默认输入设备。
 
@@ -170,7 +170,7 @@ selectInputDevice(inputDevice: AudioDeviceDescriptor): Promise&lt;void&gt;
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ----------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| inputDevice | [AudioDeviceDescriptor](arkts-apis-audio-i.md#audiodevicedescriptor) | 是 | 输入设备描述，需从[AudioRoutingManager.getAvailableDevices](arkts-apis-audio-AudioRoutingManager.md#getavailabledevices12)返回的设备数组中获取。 |
+| inputDevice | [AudioDeviceDescriptor](arkts-apis-audio-i.md#audiodevicedescriptor) | 是 | 输入设备描述，需从AudioRoutingManager的[getAvailableDevices()](arkts-apis-audio-AudioRoutingManager.md#getavailabledevices12)返回的设备数组中获取。 |
 
 **返回值：**
 
@@ -227,7 +227,7 @@ selectOutputDeviceForAudioRenderer(renderer: AudioRenderer, outputDevice: AudioD
 | 参数名 | 类型 | 必填 | 说明 |
 | ------------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
 | renderer | [AudioRenderer](arkts-apis-audio-AudioRenderer.md) | 是 | AudioRenderer实例。 |
-| outputDevice | [AudioDeviceDescriptor](arkts-apis-audio-i.md#audiodevicedescriptor) | 是 | 输出设备描述，需从[AudioRoutingManager.getAvailableDevices](arkts-apis-audio-AudioRoutingManager.md#getavailabledevices12)返回的设备数组中获取。 |
+| outputDevice | [AudioDeviceDescriptor](arkts-apis-audio-i.md#audiodevicedescriptor) | 是 | 输出设备描述，需从AudioRoutingManager的[getAvailableDevices()](arkts-apis-audio-AudioRoutingManager.md#getavailabledevices12)返回的设备数组中获取。 |
 
 **返回值：**
 
@@ -359,7 +359,7 @@ selectInputDeviceForAudioCapturer(capturer: AudioCapturer, inputDevice: AudioDev
 | 参数名 | 类型 | 必填 | 说明 |
 | ------------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
 | capturer | [AudioCapturer](arkts-apis-audio-AudioCapturer.md) | 是 | AudioCapturer实例。 |
-| inputDevice | [AudioDeviceDescriptor](arkts-apis-audio-i.md#audiodevicedescriptor) | 是 | 输入设备描述，需从[AudioRoutingManager.getAvailableDevices](arkts-apis-audio-AudioRoutingManager.md#getavailabledevices12)返回的设备数组中获取。 |
+| inputDevice | [AudioDeviceDescriptor](arkts-apis-audio-i.md#audiodevicedescriptor) | 是 | 输入设备描述，需从AudioRoutingManager的[getAvailableDevices()](arkts-apis-audio-AudioRoutingManager.md#getavailabledevices12)返回的设备数组中获取。 |
 
 **返回值：**
 

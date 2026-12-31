@@ -30,7 +30,7 @@
 | -- | -- | -- |
 | [ArkUI_DragEvent](capi-arkui-nativemodule-arkui-dragevent.md) | ArkUI_DragEvent | 拖拽事件，用于表示ArkUI组件拖拽过程中的事件信息。开发者可通过以下头文件中的拖拽事件接口获取拖拽状态和事件数据；拖拽事件绑定流程请参见[绑定拖拽事件](../../ui/ndk-drag-event.md)。 |
 | [ArkUI_DragPreviewOption](capi-arkui-nativemodule-arkui-dragpreviewoption.md) | ArkUI_DragPreviewOption | 设置拖拽跟手图的自定义参数（如投影、圆角效果等），用于在拖拽场景中自定义预览图显示效果，帮助应用提供更符合业务需求的拖拽交互体验。 |
-| [ArkUI_DragAction](capi-arkui-nativemodule-arkui-dragaction.md) | ArkUI_DragAction | 拖拽行为句柄，用于主动发起拖拽操作，即由开发者主动调用接口启动拖拽，区别于被动响应拖拽事件。该句柄支持创建、配置、执行和销毁拖拽行为，可设置拖拽数据并主动启动拖拽。ArkUI_DragAction的使用流程如下：1. 通过[OH_ArkUI_CreateDragActionWithNode](capi-drag-and-drop-h.md#oh_arkui_createdragactionwithnode)或[OH_ArkUI_CreateDragActionWithContext](capi-drag-and-drop-h.md#oh_arkui_createdragactionwithcontext)创建对象。2. 调用OH_ArkUI_DragAction_SetData等接口配置拖拽参数。3. 调用[OH_ArkUI_StartDrag](capi-drag-and-drop-h.md#oh_arkui_startdrag)发起拖拽。4. 不再使用时，调用[OH_ArkUI_DragAction_Dispose](capi-drag-and-drop-h.md#oh_arkui_dragaction_dispose)销毁对象并释放资源。关于创建、配置和执行机制的详细说明，请参见[绑定拖拽事件](../../ui/ndk-drag-event.md)。 |
+| [ArkUI_DragAction](capi-arkui-nativemodule-arkui-dragaction.md) | ArkUI_DragAction | 拖拽行为句柄，用于主动发起拖拽操作，即由开发者主动调用接口启动拖拽，区别于被动响应拖拽事件。该句柄支持创建、配置、执行和销毁拖拽行为，可设置拖拽数据并主动启动拖拽。ArkUI_DragAction的使用流程如下：1. 通过[OH_ArkUI_CreateDragActionWithNode()](capi-drag-and-drop-h.md#oh_arkui_createdragactionwithnode)或[OH_ArkUI_CreateDragActionWithContext()](capi-drag-and-drop-h.md#oh_arkui_createdragactionwithcontext)创建对象。2. 调用OH_ArkUI_DragAction_SetData等接口配置拖拽参数。3. 调用[OH_ArkUI_StartDrag()](capi-drag-and-drop-h.md#oh_arkui_startdrag)发起拖拽。4. 不再使用时，调用[OH_ArkUI_DragAction_Dispose()](capi-drag-and-drop-h.md#oh_arkui_dragaction_dispose)销毁对象并释放资源。关于创建、配置和执行机制的详细说明，请参见[绑定拖拽事件](../../ui/ndk-drag-event.md)。 |
 | [ArkUI_DragAndDropInfo](capi-arkui-nativemodule-arkui-draganddropinfo.md) | ArkUI_DragAndDropInfo | 主动发起拖拽后，系统通过拖拽状态监听回调返回ArkUI_DragAndDropInfo。开发者可从该结构体获取拖拽开始或结束状态，以及拖拽结束时的拖拽事件数据，并根据状态进行后续处理。拖拽回调的注册方式请参见[drag_and_drop.h](capi-drag-and-drop-h.md)。 |
 
 ### 枚举
@@ -50,10 +50,10 @@
 | [ArkUI_DragEvent* OH_ArkUI_NodeEvent_GetDragEvent(ArkUI_NodeEvent* nodeEvent)](#oh_arkui_nodeevent_getdragevent) | 从 NodeEvent 中获取DragEvent。 |
 | [ArkUI_PreDragStatus OH_ArkUI_NodeEvent_GetPreDragStatus(ArkUI_NodeEvent* nodeEvent)](#oh_arkui_nodeevent_getpredragstatus) | 获取预览拖拽事件状态。 |
 | [int32_t OH_ArkUI_DragEvent_DisableDefaultDropAnimation(ArkUI_DragEvent* event, bool disable)](#oh_arkui_dragevent_disabledefaultdropanimation) | 设置是否禁用松手时的系统默认动效，默认不禁用，通常在应用需要自定义落位动效时配置。 |
-| [int32_t OH_ArkUI_DragEvent_SetSuggestedDropOperation(ArkUI_DragEvent* event, ArkUI_DropOperation dropOperation)](#oh_arkui_dragevent_setsuggesteddropoperation) | 设置数据处理方式，影响拖拽过程中角标的显示方式。适用于拖拽落入时需要向系统建议数据处理行为的场景。例如，当拖拽的是可复制的文本或图片内容时，建议设置为复制行为（ARKUI_DROP_OPERATION_COPY）；当拖拽的是需要从源位置移除的内容时，建议设置为剪切行为（ARKUI_DROP_OPERATION_MOVE）。与[OH_ArkUI_NotifySuggestedDropOperation](#oh_arkui_notifysuggesteddropoperation)功能相同，区别在于：本方法在同步的拖拽事件回调中直接设置，适用于不需要延迟处理拖拽结束事件的场景；OH_ArkUI_NotifySuggestedDropOperation在异步的RequestDragEndPending流程中通知，适用于已调用[OH_ArkUI_DragEvent_RequestDragEndPending](#oh_arkui_dragevent_requestdragendpending)延迟处理拖拽结束事件的场景。 |
-| [int32_t OH_ArkUI_DragEvent_SetDragResult(ArkUI_DragEvent* event, ArkUI_DragResult result)](#oh_arkui_dragevent_setdragresult) | 作为数据接收方，在落入回调中设置拖拽事件的处理结果，以便拖出方感知数据的接收处理状态。与[OH_ArkUI_NotifyDragResult](#oh_arkui_notifydragresult)功能相同，区别在于：本方法在同步的拖拽事件回调中直接设置，适用于不需要延迟处理拖拽结束事件的场景；OH_ArkUI_NotifyDragResult在异步的RequestDragEndPending流程中通知，适用于已调用[OH_ArkUI_DragEvent_RequestDragEndPending](#oh_arkui_dragevent_requestdragendpending)延迟处理拖拽结束事件的场景。 |
+| [int32_t OH_ArkUI_DragEvent_SetSuggestedDropOperation(ArkUI_DragEvent* event, ArkUI_DropOperation dropOperation)](#oh_arkui_dragevent_setsuggesteddropoperation) | 设置数据处理方式，影响拖拽过程中角标的显示方式。适用于拖拽落入时需要向系统建议数据处理行为的场景。例如，当拖拽的是可复制的文本或图片内容时，建议设置为复制行为（ARKUI_DROP_OPERATION_COPY）；当拖拽的是需要从源位置移除的内容时，建议设置为剪切行为（ARKUI_DROP_OPERATION_MOVE）。与[OH_ArkUI_NotifySuggestedDropOperation()](#oh_arkui_notifysuggesteddropoperation)功能相同，区别在于：本方法在同步的拖拽事件回调中直接设置，适用于不需要延迟处理拖拽结束事件的场景；OH_ArkUI_NotifySuggestedDropOperation在异步的RequestDragEndPending流程中通知，适用于已调用[OH_ArkUI_DragEvent_RequestDragEndPending()](#oh_arkui_dragevent_requestdragendpending)延迟处理拖拽结束事件的场景。 |
+| [int32_t OH_ArkUI_DragEvent_SetDragResult(ArkUI_DragEvent* event, ArkUI_DragResult result)](#oh_arkui_dragevent_setdragresult) | 作为数据接收方，在落入回调中设置拖拽事件的处理结果，以便拖出方感知数据的接收处理状态。与[OH_ArkUI_NotifyDragResult()](#oh_arkui_notifydragresult)功能相同，区别在于：本方法在同步的拖拽事件回调中直接设置，适用于不需要延迟处理拖拽结束事件的场景；OH_ArkUI_NotifyDragResult在异步的RequestDragEndPending流程中通知，适用于已调用[OH_ArkUI_DragEvent_RequestDragEndPending()](#oh_arkui_dragevent_requestdragendpending)延迟处理拖拽结束事件的场景。 |
 | [int32_t OH_ArkUI_DragEvent_SetData(ArkUI_DragEvent* event, OH_UdmfData* data)](#oh_arkui_dragevent_setdata) | 向ArkUI_DragEvent中设置拖拽数据。 |
-| [ArkUI_ErrorCode OH_ArkUI_DragEvent_SetDataLoadParams(ArkUI_DragEvent* event, OH_UdmfDataLoadParams* dataLoadParams)](#oh_arkui_dragevent_setdataloadparams) | 使用此方法为系统提供一个数据加载参数，而不是直接提供一个完整的数据对象。当用户拖拽到目标应用并落入时，系统将使用dataLoadParams请求数据。可以提高拖拽数据的加载效率，以及目标应用中处理落入数据的效率，尤其适用于数据量较大的场景。此方法应始终优先于[OH_ArkUI_DragEvent_SetData](#oh_arkui_dragevent_setdata)使用。请参考<b>udmf.h</b>中的[OH_UdmfDataLoadParams_Create](../apis-arkdata/capi-udmf-h.md#oh_udmfdataloadparams_create)了解如何创建和准备数据加载参数。该方法与[OH_ArkUI_DragEvent_SetData](#oh_arkui_dragevent_setdata)存在冲突，系统始终以最后调用的方法为准。 |
+| [ArkUI_ErrorCode OH_ArkUI_DragEvent_SetDataLoadParams(ArkUI_DragEvent* event, OH_UdmfDataLoadParams* dataLoadParams)](#oh_arkui_dragevent_setdataloadparams) | 使用此方法为系统提供一个数据加载参数，而不是直接提供一个完整的数据对象。当用户拖拽到目标应用并落入时，系统将使用dataLoadParams请求数据。可以提高拖拽数据的加载效率，以及目标应用中处理落入数据的效率，尤其适用于数据量较大的场景。此方法应始终优先于[OH_ArkUI_DragEvent_SetData()](#oh_arkui_dragevent_setdata)使用。请参考<b>udmf.h</b>中的[OH_UdmfDataLoadParams_Create()](../apis-arkdata/capi-udmf-h.md#oh_udmfdataloadparams_create)了解如何创建和准备数据加载参数。该方法与[OH_ArkUI_DragEvent_SetData()](#oh_arkui_dragevent_setdata)存在冲突，系统始终以最后调用的方法为准。 |
 | [int32_t OH_ArkUI_DragEvent_GetUdmfData(ArkUI_DragEvent* event, OH_UdmfData *data)](#oh_arkui_dragevent_getudmfdata) | 从ArkUI_DragEvent中获取拖拽数据。 |
 | [int32_t OH_ArkUI_DragEvent_GetDataTypeCount(ArkUI_DragEvent* event, int32_t* count)](#oh_arkui_dragevent_getdatatypecount) | 从ArkUI_DragEvent中获取所拖拽的数据类型种类个数。 |
 | [int32_t OH_ArkUI_DragEvent_GetDataTypes(ArkUI_DragEvent *event, char *eventTypeArray[], int32_t length, int32_t maxStrLen)](#oh_arkui_dragevent_getdatatypes) | 从ArkUI_DragEvent中获取拖拽数据的类型列表。 |
@@ -74,12 +74,12 @@
 | [int32_t OH_ArkUI_DragEvent_GetModifierKeyStates(ArkUI_DragEvent* event, uint64_t* keys)](#oh_arkui_dragevent_getmodifierkeystates) | 获取修饰键按压状态。 |
 | [int32_t OH_ArkUI_DragEvent_StartDataLoading(ArkUI_DragEvent* event, OH_UdmfGetDataParams* options, char* key, unsigned int keyLen)](#oh_arkui_dragevent_startdataloading) | 使用指定的参数异步加载拖拽数据。 |
 | [int32_t OH_ArkUI_CancelDataLoading(ArkUI_ContextHandle uiContext, const char* key)](#oh_arkui_canceldataloading) | 取消正在进行的数据同步。 |
-| [int32_t OH_ArkUI_DisableDropDataPrefetchOnNode(ArkUI_NodeHandle node, bool disabled)](#oh_arkui_disabledropdataprefetchonnode) | 设置是否在执行[NODE_ON_DROP](./capi-native-node-h.md#arkui_nodeeventtype)之前禁用数据预获取过程。系统将重试获取数据，直到达到最大时间限制（目前为2.4秒），这对跨设备的拖动操作非常有用，因为它有助于系统稳定通信。然而，对于[OH_ArkUI_DragEvent_StartDataLoading](#oh_arkui_dragevent_startdataloading)方法而言，这一特性显得多余。该方法采用异步机制获取数据，因此在NODE_ON_DROP中使用[OH_ArkUI_DragEvent_StartDataLoading](#oh_arkui_dragevent_startdataloading)时，为了避免在NODE_ON_DROP执行前意外获取数据，必须将此字段设置为true。 |
+| [int32_t OH_ArkUI_DisableDropDataPrefetchOnNode(ArkUI_NodeHandle node, bool disabled)](#oh_arkui_disabledropdataprefetchonnode) | 设置是否在执行[NODE_ON_DROP](./capi-native-node-h.md#arkui_nodeeventtype)之前禁用数据预获取过程。系统将重试获取数据，直到达到最大时间限制（目前为2.4秒），这对跨设备的拖动操作非常有用，因为它有助于系统稳定通信。然而，对于[OH_ArkUI_DragEvent_StartDataLoading()](#oh_arkui_dragevent_startdataloading)方法而言，这一特性显得多余。该方法采用异步机制获取数据，因此在NODE_ON_DROP中使用[OH_ArkUI_DragEvent_StartDataLoading()](#oh_arkui_dragevent_startdataloading)时，为了避免在NODE_ON_DROP执行前意外获取数据，必须将此字段设置为true。 |
 | [int32_t OH_ArkUI_SetDragEventStrictReportWithNode(ArkUI_NodeHandle node, bool enabled)](#oh_arkui_setdrageventstrictreportwithnode) | 设置是否开启严格dragEvent上报。建议开启，默认不开启。不开启时，从父组件拖移进子组件时，父组件不会收到leave通知；开启后，前后组件发生变化时，上一个组件会收到leave通知，新组件会收到enter通知。该配置与具体的UI实例相关，需通过传入一个当前UI实例上的组件节点来关联。 |
 | [int32_t OH_ArkUI_SetDragEventStrictReportWithContext(ArkUI_ContextHandle uiContext, bool enabled)](#oh_arkui_setdrageventstrictreportwithcontext) | 设置是否开启严格dragEvent上报。建议开启，默认不开启。不开启时，从父组件拖移进子组件时，父组件不会收到leave通知；开启后，前后组件发生变化时，上一个组件会收到leave通知，新组件会收到enter通知。该配置与具体的UI实例相关，可通过传入一个UI实例来关联。 |
-| [int32_t OH_ArkUI_SetNodeAllowedDropDataTypes(ArkUI_NodeHandle node, const char* typesArray[], int32_t count)](#oh_arkui_setnodealloweddropdatatypes) | 配置组件允许接受落入的数据类型，该接口会重置通过 [OH_ArkUI_DisallowNodeAnyDropDataTypes](#oh_arkui_disallownodeanydropdatatypes) 或[OH_ArkUI_AllowNodeAllDropDataTypes](#oh_arkui_allownodealldropdatatypes)进行的配置。 |
-| [int32_t OH_ArkUI_DisallowNodeAnyDropDataTypes(ArkUI_NodeHandle node)](#oh_arkui_disallownodeanydropdatatypes) | 配置组件不允许接受任何数据类型，该接口会重置通过[OH_ArkUI_SetNodeAllowedDropDataTypes](capi-drag-and-drop-h.md#oh_arkui_setnodealloweddropdatatypes)配置的数据类型。说明：调用OH_ArkUI_SetNodeAllowedDropDataTypes也会重置本接口的配置。 |
-| [int32_t OH_ArkUI_AllowNodeAllDropDataTypes(ArkUI_NodeHandle node)](#oh_arkui_allownodealldropdatatypes) | 配置组件允许接受任意数据类型，该接口会重置通过[OH_ArkUI_SetNodeAllowedDropDataTypes](capi-drag-and-drop-h.md#oh_arkui_setnodealloweddropdatatypes)配置的数据类型。说明：调用OH_ArkUI_SetNodeAllowedDropDataTypes也会重置本接口的配置。 |
+| [int32_t OH_ArkUI_SetNodeAllowedDropDataTypes(ArkUI_NodeHandle node, const char* typesArray[], int32_t count)](#oh_arkui_setnodealloweddropdatatypes) | 配置组件允许接受落入的数据类型，该接口会重置通过 [OH_ArkUI_DisallowNodeAnyDropDataTypes()](#oh_arkui_disallownodeanydropdatatypes) 或[OH_ArkUI_AllowNodeAllDropDataTypes()](#oh_arkui_allownodealldropdatatypes)进行的配置。 |
+| [int32_t OH_ArkUI_DisallowNodeAnyDropDataTypes(ArkUI_NodeHandle node)](#oh_arkui_disallownodeanydropdatatypes) | 配置组件不允许接受任何数据类型，该接口会重置通过[OH_ArkUI_SetNodeAllowedDropDataTypes()](capi-drag-and-drop-h.md#oh_arkui_setnodealloweddropdatatypes)配置的数据类型。说明：调用OH_ArkUI_SetNodeAllowedDropDataTypes也会重置本接口的配置。 |
+| [int32_t OH_ArkUI_AllowNodeAllDropDataTypes(ArkUI_NodeHandle node)](#oh_arkui_allownodealldropdatatypes) | 配置组件允许接受任意数据类型，该接口会重置通过[OH_ArkUI_SetNodeAllowedDropDataTypes()](capi-drag-and-drop-h.md#oh_arkui_setnodealloweddropdatatypes)配置的数据类型。说明：调用OH_ArkUI_SetNodeAllowedDropDataTypes也会重置本接口的配置。 |
 | [int32_t OH_ArkUI_SetNodeDraggable(ArkUI_NodeHandle node, bool enabled)](#oh_arkui_setnodedraggable) | 设置该组件是否允许进行拖拽。 |
 | [int32_t OH_ArkUI_SetNodeDragPreview(ArkUI_NodeHandle node, OH_PixelmapNative* preview)](#oh_arkui_setnodedragpreview) | 设置组件在被拖拽时的自定义跟手图。 |
 | [ArkUI_DragPreviewOption* OH_ArkUI_CreateDragPreviewOption(void)](#oh_arkui_createdragpreviewoption) | 构建一个ArkUI_DragPreviewOption对象。 |
@@ -87,8 +87,8 @@
 | [int32_t OH_ArkUI_DragPreviewOption_SetScaleMode(ArkUI_DragPreviewOption* option, ArkUI_DragPreviewScaleMode scaleMode)](#oh_arkui_dragpreviewoption_setscalemode) | 设置拖拽跟手图是否根据系统定义自动进行缩放。 |
 | [int32_t OH_ArkUI_DragPreviewOption_SetDefaultShadowEnabled(ArkUI_DragPreviewOption* option, bool enabled)](#oh_arkui_dragpreviewoption_setdefaultshadowenabled) | 设置跟手图背板默认的投影效果，默认不开启。 |
 | [int32_t OH_ArkUI_DragPreviewOption_SetDefaultRadiusEnabled(ArkUI_DragPreviewOption* option, bool enabled)](#oh_arkui_dragpreviewoption_setdefaultradiusenabled) | 设置跟手图背板默认的圆角效果（默认圆角半径为12.0vp），默认不开启。 |
-| [int32_t OH_ArkUI_DragPreviewOption_SetNumberBadgeEnabled(ArkUI_DragPreviewOption* option, bool enabled)](#oh_arkui_dragpreviewoption_setnumberbadgeenabled) | 设置跟手图背板是否显示角标，开启后，系统会根据拖拽数量自动进行角标显示。说明：调用[OH_ArkUI_DragPreviewOption_SetBadgeNumber](#oh_arkui_dragpreviewoption_setbadgenumber)会覆盖本接口设置的值。 |
-| [int32_t OH_ArkUI_DragPreviewOption_SetBadgeNumber(ArkUI_DragPreviewOption* option, uint32_t forcedNumber)](#oh_arkui_dragpreviewoption_setbadgenumber) | 强制显示角标的数量，覆盖[OH_ArkUI_DragPreviewOption_SetNumberBadgeEnabled](#oh_arkui_dragpreviewoption_setnumberbadgeenabled)设置的值。 |
+| [int32_t OH_ArkUI_DragPreviewOption_SetNumberBadgeEnabled(ArkUI_DragPreviewOption* option, bool enabled)](#oh_arkui_dragpreviewoption_setnumberbadgeenabled) | 设置跟手图背板是否显示角标，开启后，系统会根据拖拽数量自动进行角标显示。说明：调用[OH_ArkUI_DragPreviewOption_SetBadgeNumber()](#oh_arkui_dragpreviewoption_setbadgenumber)会覆盖本接口设置的值。 |
+| [int32_t OH_ArkUI_DragPreviewOption_SetBadgeNumber(ArkUI_DragPreviewOption* option, uint32_t forcedNumber)](#oh_arkui_dragpreviewoption_setbadgenumber) | 强制显示角标的数量，覆盖[OH_ArkUI_DragPreviewOption_SetNumberBadgeEnabled()](#oh_arkui_dragpreviewoption_setnumberbadgeenabled)设置的值。 |
 | [int32_t OH_ArkUI_DragPreviewOption_SetDefaultAnimationBeforeLiftingEnabled(ArkUI_DragPreviewOption* option, bool enabled)](#oh_arkui_dragpreviewoption_setdefaultanimationbeforeliftingenabled) | 配置是否开启点按时的默认动画，适用于需要在拖拽浮起前提供按压视觉反馈的场景。 |
 | [int32_t OH_ArkUI_SetNodeDragPreviewOption(ArkUI_NodeHandle node, ArkUI_DragPreviewOption* option)](#oh_arkui_setnodedragpreviewoption) | 将构造的ArkUI_DragPreviewOption设置给组件。 |
 | [ArkUI_DragAction* OH_ArkUI_CreateDragActionWithNode(ArkUI_NodeHandle node)](#oh_arkui_createdragactionwithnode) | 创建一个拖拽操作对象，该对象需与一个UI实例相关联，可通过传入一个当前UI实例的某个组件节点来指定。 |
@@ -99,7 +99,7 @@
 | [int32_t OH_ArkUI_DragAction_SetTouchPointX(ArkUI_DragAction* dragAction, float x)](#oh_arkui_dragaction_settouchpointx) | 设置跟手点，相对于设置的第一个pixelmap的左上角。 |
 | [int32_t OH_ArkUI_DragAction_SetTouchPointY(ArkUI_DragAction* dragAction, float y)](#oh_arkui_dragaction_settouchpointy) | 设置跟手点，相对于设置的第一个pixelmap的左上角。 |
 | [int32_t OH_ArkUI_DragAction_SetData(ArkUI_DragAction* dragAction, OH_UdmfData* data)](#oh_arkui_dragaction_setdata) | 设置拖拽数据。 |
-| [ArkUI_ErrorCode OH_ArkUI_DragAction_SetDataLoadParams(ArkUI_DragAction* dragAction,OH_UdmfDataLoadParams* dataLoadParams)](#oh_arkui_dragaction_setdataloadparams) | 使用此方法为系统提供一个数据加载参数，而不是直接提供一个完整的数据对象。当用户拖拽到目标应用并落入时，系统将使用dataLoadParams请求数据。可以极大地提高拖拽大量数据的效率，以及目标应用中处理落入数据的效率。此方法应始终优先于[OH_ArkUI_DragAction_SetData](#oh_arkui_dragaction_setdata)使用。请参考<b>udmf.h</b>中的[OH_UdmfDataLoadParams_Create](../apis-arkdata/capi-udmf-h.md#oh_udmfdataloadparams_create)了解如何创建和准备数据加载参数。该方法与[OH_ArkUI_DragAction_SetData](#oh_arkui_dragaction_setdata)存在冲突，系统始终以最后调用的方法为准。 |
+| [ArkUI_ErrorCode OH_ArkUI_DragAction_SetDataLoadParams(ArkUI_DragAction* dragAction,OH_UdmfDataLoadParams* dataLoadParams)](#oh_arkui_dragaction_setdataloadparams) | 使用此方法为系统提供一个数据加载参数，而不是直接提供一个完整的数据对象。当用户拖拽到目标应用并落入时，系统将使用dataLoadParams请求数据。可以极大地提高拖拽大量数据的效率，以及目标应用中处理落入数据的效率。此方法应始终优先于[OH_ArkUI_DragAction_SetData()](#oh_arkui_dragaction_setdata)使用。请参考<b>udmf.h</b>中的[OH_UdmfDataLoadParams_Create()](../apis-arkdata/capi-udmf-h.md#oh_udmfdataloadparams_create)了解如何创建和准备数据加载参数。该方法与[OH_ArkUI_DragAction_SetData()](#oh_arkui_dragaction_setdata)存在冲突，系统始终以最后调用的方法为准。 |
 | [int32_t OH_ArkUI_DragAction_SetDragPreviewOption(ArkUI_DragAction* dragAction, ArkUI_DragPreviewOption* option)](#oh_arkui_dragaction_setdragpreviewoption) | 将构造的ArkUI_DragPreviewOption设置给ArkUI_DragAction。 |
 | [int32_t OH_ArkUI_DragAction_RegisterStatusListener(ArkUI_DragAction* dragAction, void* userData,void(\*listener)(ArkUI_DragAndDropInfo* dragAndDropInfo, void* userData))](#oh_arkui_dragaction_registerstatuslistener) | 注册拖拽状态监听回调，该回调可感知到拖拽已经发起或用户松手结束的状态，可通过该监听获取到落入方对数据的接收处理是否成功。 |
 | [ArkUI_ErrorCode OH_ArkUI_DragEvent_GetDisplayId(ArkUI_DragEvent* event, int32_t* displayId)](#oh_arkui_dragevent_getdisplayid) | 获取当前拖拽事件发生时所在的屏幕ID，适用于多屏设备场景下需要判断拖拽操作发生在哪个屏幕的情况，如跨屏拖拽时根据屏幕ID进行差异化处理。不支持当eventType为NODE_ON_DRAG_END时获取。 |
@@ -107,10 +107,10 @@
 | [ArkUI_DragStatus OH_ArkUI_DragAndDropInfo_GetDragStatus(ArkUI_DragAndDropInfo* dragAndDropInfo)](#oh_arkui_draganddropinfo_getdragstatus) | 获取[ArkUI_DragAction](capi-arkui-nativemodule-arkui-dragaction.md)发起拖拽的状态，获取异常时返回ARKUI_DRAG_STATUS_UNKNOWN。 |
 | [ArkUI_DragEvent* OH_ArkUI_DragAndDropInfo_GetDragEvent(ArkUI_DragAndDropInfo* dragAndDropInfo)](#oh_arkui_draganddropinfo_getdragevent) | 通过dragAndDropInfo获取到DragEvent，可通过DragEvent获取释放结果等。 |
 | [int32_t OH_ArkUI_StartDrag(ArkUI_DragAction* dragAction)](#oh_arkui_startdrag) | 通过构造的DragAction对象发起拖拽。 |
-| [int32_t OH_ArkUI_DragEvent_RequestDragEndPending(ArkUI_DragEvent* event, int32_t* requestIdentify)](#oh_arkui_dragevent_requestdragendpending) | 请求延迟处理拖拽结束事件，等待应用确认操作结果。应用需通过 [OH_ArkUI_NotifyDragResult](#oh_arkui_notifydragresult)接口将最终结果回传至系统，并在所有处理完成后调用 [OH_ArkUI_NotifyDragEndPendingDone](#oh_arkui_notifydragendpendingdone)。最大等待时间为2秒。 |
-| [int32_t OH_ArkUI_NotifyDragResult(int32_t requestIdentify, ArkUI_DragResult result)](#oh_arkui_notifydragresult) | 通知系统最终拖拽结果。系统会校验请求标识符是否与[OH_ArkUI_DragEvent_RequestDragEndPending](#oh_arkui_dragevent_requestdragendpending)返回的一致，不一致则忽略本次调用。 |
-| [int32_t OH_ArkUI_NotifySuggestedDropOperation(int32_t requestIdentity, ArkUI_DropOperation operation)](#oh_arkui_notifysuggesteddropoperation) | 通知拖拽发起方本次落入的行为类型，该函数需在落入阶段调用。拖拽发起方可以在拖拽结束的回调中调用[OH_ArkUI_DragEvent_GetDropOperation](#oh_arkui_dragevent_getdropoperation)获取本次落入的行为类型，进行自定义处理。也可以选择忽略该通知，不进行处理。拖拽失败时，本次落入的行为类型不可信，此时调用[OH_ArkUI_DragEvent_GetDropOperation](#oh_arkui_dragevent_getdropoperation)获取到的行为类型恒为ARKUI_DROP_OPERATION_COPY。系统会校验requestIdentity是否与[OH_ArkUI_DragEvent_RequestDragEndPending](#oh_arkui_dragevent_requestdragendpending)返回的一致，不一致则本次调用不生效。 |
-| [int32_t OH_ArkUI_NotifyDisableDefaultDropAnimation(int32_t requestIdentity, bool disable)](#oh_arkui_notifydisabledefaultdropanimation) | 通知系统是否禁用默认的落入动画，该函数需在落入阶段调用。拖拽失败时，默认的落入动画为扩散动画，拖拽成功时默认的落入动画为收缩淡出动画。调用此方法可禁用默认动画，根据需要实现自定义落入动画。系统会校验requestIdentity是否与[OH_ArkUI_DragEvent_RequestDragEndPending](#oh_arkui_dragevent_requestdragendpending)返回的一致，不一致则本次调用不生效。 |
+| [int32_t OH_ArkUI_DragEvent_RequestDragEndPending(ArkUI_DragEvent* event, int32_t* requestIdentify)](#oh_arkui_dragevent_requestdragendpending) | 请求延迟处理拖拽结束事件，等待应用确认操作结果。应用需通过 [OH_ArkUI_NotifyDragResult()](#oh_arkui_notifydragresult)接口将最终结果回传至系统，并在所有处理完成后调用 [OH_ArkUI_NotifyDragEndPendingDone()](#oh_arkui_notifydragendpendingdone)。最大等待时间为2秒。 |
+| [int32_t OH_ArkUI_NotifyDragResult(int32_t requestIdentify, ArkUI_DragResult result)](#oh_arkui_notifydragresult) | 通知系统最终拖拽结果。系统会校验请求标识符是否与[OH_ArkUI_DragEvent_RequestDragEndPending()](#oh_arkui_dragevent_requestdragendpending)返回的一致，不一致则忽略本次调用。 |
+| [int32_t OH_ArkUI_NotifySuggestedDropOperation(int32_t requestIdentity, ArkUI_DropOperation operation)](#oh_arkui_notifysuggesteddropoperation) | 通知拖拽发起方本次落入的行为类型，该函数需在落入阶段调用。拖拽发起方可以在拖拽结束的回调中调用[OH_ArkUI_DragEvent_GetDropOperation()](#oh_arkui_dragevent_getdropoperation)获取本次落入的行为类型，进行自定义处理。也可以选择忽略该通知，不进行处理。拖拽失败时，本次落入的行为类型不可信，此时调用[OH_ArkUI_DragEvent_GetDropOperation()](#oh_arkui_dragevent_getdropoperation)获取到的行为类型恒为ARKUI_DROP_OPERATION_COPY。系统会校验requestIdentity是否与[OH_ArkUI_DragEvent_RequestDragEndPending()](#oh_arkui_dragevent_requestdragendpending)返回的一致，不一致则本次调用不生效。 |
+| [int32_t OH_ArkUI_NotifyDisableDefaultDropAnimation(int32_t requestIdentity, bool disable)](#oh_arkui_notifydisabledefaultdropanimation) | 通知系统是否禁用默认的落入动画，该函数需在落入阶段调用。拖拽失败时，默认的落入动画为扩散动画，拖拽成功时默认的落入动画为收缩淡出动画。调用此方法可禁用默认动画，根据需要实现自定义落入动画。系统会校验requestIdentity是否与[OH_ArkUI_DragEvent_RequestDragEndPending()](#oh_arkui_dragevent_requestdragendpending)返回的一致，不一致则本次调用不生效。 |
 | [int32_t OH_ArkUI_NotifyDragEndPendingDone(int32_t requestIdentify)](#oh_arkui_notifydragendpendingdone) | 通知系统所有异步处理已完成，可结束拖拽结束挂起状态。 |
 | [ArkUI_ErrorCode OH_ArkUI_EnableDropDisallowedBadge(ArkUI_ContextHandle uiContext, bool enabled)](#oh_arkui_enabledropdisallowedbadge) | 设置是否可以显示禁用角标。 |
 | [float OH_ArkUI_DragEvent_GetTouchPointXToGlobalDisplay(ArkUI_DragEvent* event)](#oh_arkui_dragevent_gettouchpointxtoglobaldisplay) | 从ArkUI_DragEvent中获取跟手点相对于全局屏幕的x轴坐标。 |
@@ -282,7 +282,7 @@ int32_t OH_ArkUI_DragEvent_DisableDefaultDropAnimation(ArkUI_DragEvent* event, b
 **描述：**
 
 
-设置是否禁用松手时的系统默认动效，默认不禁用，通常在应用需要自定义落位动效时配置。与[OH_ArkUI_NotifyDisableDefaultDropAnimation](#oh_arkui_notifydisabledefaultdropanimation)功能相同，区别在于：本方法在同步的拖拽事件回调中直接设置，适用于不需要延迟处理拖拽结束事件的场景；OH_ArkUI_NotifyDisableDefaultDropAnimation在异步的RequestDragEndPending流程中通知，适用于已调用[OH_ArkUI_DragEvent_RequestDragEndPending](#oh_arkui_dragevent_requestdragendpending)延迟处理拖拽结束事件的场景。
+设置是否禁用松手时的系统默认动效，默认不禁用，通常在应用需要自定义落位动效时配置。与[OH_ArkUI_NotifyDisableDefaultDropAnimation()](#oh_arkui_notifydisabledefaultdropanimation)功能相同，区别在于：本方法在同步的拖拽事件回调中直接设置，适用于不需要延迟处理拖拽结束事件的场景；OH_ArkUI_NotifyDisableDefaultDropAnimation在异步的RequestDragEndPending流程中通知，适用于已调用[OH_ArkUI_DragEvent_RequestDragEndPending()](#oh_arkui_dragevent_requestdragendpending)延迟处理拖拽结束事件的场景。
 
 **起始版本：** 12
 
@@ -309,7 +309,7 @@ int32_t OH_ArkUI_DragEvent_SetSuggestedDropOperation(ArkUI_DragEvent* event, Ark
 **描述：**
 
 
-设置数据处理方式，影响拖拽过程中角标的显示方式。适用于拖拽落入时需要向系统建议数据处理行为的场景。例如，当拖拽的是可复制的文本或图片内容时，建议设置为复制行为（ARKUI_DROP_OPERATION_COPY）；当拖拽的是需要从源位置移除的内容时，建议设置为剪切行为（ARKUI_DROP_OPERATION_MOVE）。与[OH_ArkUI_NotifySuggestedDropOperation](#oh_arkui_notifysuggesteddropoperation)功能相同，区别在于：本方法在同步的拖拽事件回调中直接设置，适用于不需要延迟处理拖拽结束事件的场景；OH_ArkUI_NotifySuggestedDropOperation在异步的RequestDragEndPending流程中通知，适用于已调用[OH_ArkUI_DragEvent_RequestDragEndPending](#oh_arkui_dragevent_requestdragendpending)延迟处理拖拽结束事件的场景。
+设置数据处理方式，影响拖拽过程中角标的显示方式。适用于拖拽落入时需要向系统建议数据处理行为的场景。例如，当拖拽的是可复制的文本或图片内容时，建议设置为复制行为（ARKUI_DROP_OPERATION_COPY）；当拖拽的是需要从源位置移除的内容时，建议设置为剪切行为（ARKUI_DROP_OPERATION_MOVE）。与[OH_ArkUI_NotifySuggestedDropOperation()](#oh_arkui_notifysuggesteddropoperation)功能相同，区别在于：本方法在同步的拖拽事件回调中直接设置，适用于不需要延迟处理拖拽结束事件的场景；OH_ArkUI_NotifySuggestedDropOperation在异步的RequestDragEndPending流程中通知，适用于已调用[OH_ArkUI_DragEvent_RequestDragEndPending()](#oh_arkui_dragevent_requestdragendpending)延迟处理拖拽结束事件的场景。
 
 **起始版本：** 12
 
@@ -336,7 +336,7 @@ int32_t OH_ArkUI_DragEvent_SetDragResult(ArkUI_DragEvent* event, ArkUI_DragResul
 **描述：**
 
 
-作为数据接收方，在落入回调中设置拖拽事件的处理结果，以便拖出方感知数据的接收处理状态。与[OH_ArkUI_NotifyDragResult](#oh_arkui_notifydragresult)功能相同，区别在于：本方法在同步的拖拽事件回调中直接设置，适用于不需要延迟处理拖拽结束事件的场景；OH_ArkUI_NotifyDragResult在异步的RequestDragEndPending流程中通知，适用于已调用[OH_ArkUI_DragEvent_RequestDragEndPending](#oh_arkui_dragevent_requestdragendpending)延迟处理拖拽结束事件的场景。
+作为数据接收方，在落入回调中设置拖拽事件的处理结果，以便拖出方感知数据的接收处理状态。与[OH_ArkUI_NotifyDragResult()](#oh_arkui_notifydragresult)功能相同，区别在于：本方法在同步的拖拽事件回调中直接设置，适用于不需要延迟处理拖拽结束事件的场景；OH_ArkUI_NotifyDragResult在异步的RequestDragEndPending流程中通知，适用于已调用[OH_ArkUI_DragEvent_RequestDragEndPending()](#oh_arkui_dragevent_requestdragendpending)延迟处理拖拽结束事件的场景。
 
 **起始版本：** 12
 
@@ -363,7 +363,7 @@ int32_t OH_ArkUI_DragEvent_SetData(ArkUI_DragEvent* event, OH_UdmfData* data)
 **描述：**
 
 
-向ArkUI_DragEvent中设置拖拽数据。应优先使用[OH_ArkUI_DragEvent_SetDataLoadParams](capi-drag-and-drop-h.md#oh_arkui_dragevent_setdataloadparams)提供数据加载参数，以提高拖拽大量数据及目标应用处理落入数据的效率。该方法与[OH_ArkUI_DragEvent_SetDataLoadParams](capi-drag-and-drop-h.md#oh_arkui_dragevent_setdataloadparams)存在冲突，系统始终以最后调用的方法为准。
+向ArkUI_DragEvent中设置拖拽数据。应优先使用[OH_ArkUI_DragEvent_SetDataLoadParams()](capi-drag-and-drop-h.md#oh_arkui_dragevent_setdataloadparams)提供数据加载参数，以提高拖拽大量数据及目标应用处理落入数据的效率。该方法与[OH_ArkUI_DragEvent_SetDataLoadParams()](capi-drag-and-drop-h.md#oh_arkui_dragevent_setdataloadparams)存在冲突，系统始终以最后调用的方法为准。
 
 **起始版本：** 12
 
@@ -390,7 +390,7 @@ ArkUI_ErrorCode OH_ArkUI_DragEvent_SetDataLoadParams(ArkUI_DragEvent* event, OH_
 **描述：**
 
 
-使用此方法为系统提供一个数据加载参数，而不是直接提供一个完整的数据对象。当用户拖拽到目标应用并落入时，系统将使用dataLoadParams请求数据。可以提高拖拽数据的加载效率，以及目标应用中处理落入数据的效率，尤其适用于数据量较大的场景。此方法应始终优先于[OH_ArkUI_DragEvent_SetData](#oh_arkui_dragevent_setdata)使用。请参考<b>udmf.h</b>中的[OH_UdmfDataLoadParams_Create](../apis-arkdata/capi-udmf-h.md#oh_udmfdataloadparams_create)了解如何创建和准备数据加载参数。该方法与[OH_ArkUI_DragEvent_SetData](#oh_arkui_dragevent_setdata)存在冲突，系统始终以最后调用的方法为准。
+使用此方法为系统提供一个数据加载参数，而不是直接提供一个完整的数据对象。当用户拖拽到目标应用并落入时，系统将使用dataLoadParams请求数据。可以提高拖拽数据的加载效率，以及目标应用中处理落入数据的效率，尤其适用于数据量较大的场景。此方法应始终优先于[OH_ArkUI_DragEvent_SetData()](#oh_arkui_dragevent_setdata)使用。请参考<b>udmf.h</b>中的[OH_UdmfDataLoadParams_Create()](../apis-arkdata/capi-udmf-h.md#oh_udmfdataloadparams_create)了解如何创建和准备数据加载参数。该方法与[OH_ArkUI_DragEvent_SetData()](#oh_arkui_dragevent_setdata)存在冲突，系统始终以最后调用的方法为准。
 
 **起始版本：** 20
 
@@ -427,7 +427,7 @@ int32_t OH_ArkUI_DragEvent_GetUdmfData(ArkUI_DragEvent* event, OH_UdmfData *data
 | 参数项 | 描述 |
 | -- | -- |
 | [ArkUI_DragEvent](capi-arkui-nativemodule-arkui-dragevent.md)* event | ArkUI_DragEvent事件指针。 |
-| [OH_UdmfData](../apis-arkdata/capi-udmf-oh-udmfdata.md) *data | OH_UdmfData 拖拽的数据指针，应用在接收时需通过 [OH_UdmfData_Create](../apis-arkdata/capi-udmf-h.md#oh_udmfdata_create) 方法创建一个用于接收数据的指针。 |
+| [OH_UdmfData](../apis-arkdata/capi-udmf-oh-udmfdata.md) *data | OH_UdmfData 拖拽的数据指针，应用在接收时需通过 [OH_UdmfData_Create()](../apis-arkdata/capi-udmf-h.md#oh_udmfdata_create) 方法创建一个用于接收数据的指针。 |
 
 **返回：**
 
@@ -482,7 +482,7 @@ int32_t OH_ArkUI_DragEvent_GetDataTypes(ArkUI_DragEvent *event, char *eventTypeA
 | -- | -- |
 | [ArkUI_DragEvent](capi-arkui-nativemodule-arkui-dragevent.md) *event | ArkUI_DragEvent事件指针。 |
 | char *eventTypeArray[] | 返回拖拽数据的类型列表，需要先自行创建字符串数组。 |
-| int32_t length | 数组总长度，不应少于使用[OH_ArkUI_DragEvent_GetDataTypeCount](#oh_arkui_dragevent_getdatatypecount)获取到的数量。 |
+| int32_t length | 数组总长度，不应少于使用[OH_ArkUI_DragEvent_GetDataTypeCount()](#oh_arkui_dragevent_getdatatypecount)获取到的数量。 |
 | int32_t maxStrLen | 拖拽数据类型的最大字符串长度，用于限制每个数据类型字符串的缓冲区大小。取值原则：建议不小于128个字符，以确保能完整接收所有标准UDMF数据类型字符串。 |
 
 **返回：**
@@ -892,7 +892,7 @@ int32_t OH_ArkUI_DragEvent_StartDataLoading(ArkUI_DragEvent* event, OH_UdmfGetDa
 **描述：**
 
 
-使用指定的参数异步加载拖拽数据。在NODE_ON_DROP中使用该方法时，为了避免在NODE_ON_DROP执行前意外获取数据，需先通过[OH_ArkUI_DisableDropDataPrefetchOnNode](capi-drag-and-drop-h.md#oh_arkui_disabledropdataprefetchonnode)将数据预获取过程设置为禁用。
+使用指定的参数异步加载拖拽数据。在NODE_ON_DROP中使用该方法时，为了避免在NODE_ON_DROP执行前意外获取数据，需先通过[OH_ArkUI_DisableDropDataPrefetchOnNode()](capi-drag-and-drop-h.md#oh_arkui_disabledropdataprefetchonnode)将数据预获取过程设置为禁用。
 
 **起始版本：** 15
 
@@ -931,7 +931,7 @@ int32_t OH_ArkUI_CancelDataLoading(ArkUI_ContextHandle uiContext, const char* ke
 | 参数项 | 描述 |
 | -- | -- |
 | [ArkUI_ContextHandle](capi-arkui-nativemodule-arkui-context8h.md) uiContext | UI实例对象指针。 |
-| const char* key | 表示通过 [OH_ArkUI_DragEvent_StartDataLoading](capi-drag-and-drop-h.md#oh_arkui_dragevent_startdataloading) 返回的数据key值。 |
+| const char* key | 表示通过 [OH_ArkUI_DragEvent_StartDataLoading()](capi-drag-and-drop-h.md#oh_arkui_dragevent_startdataloading) 返回的数据key值。 |
 
 **返回：**
 
@@ -948,7 +948,7 @@ int32_t OH_ArkUI_DisableDropDataPrefetchOnNode(ArkUI_NodeHandle node, bool disab
 **描述：**
 
 
-设置是否在执行[NODE_ON_DROP](./capi-native-node-h.md#arkui_nodeeventtype)之前禁用数据预获取过程。系统将重试获取数据，直到达到最大时间限制（目前为2.4秒），这对跨设备的拖动操作非常有用，因为它有助于系统稳定通信。然而，对于[OH_ArkUI_DragEvent_StartDataLoading](capi-drag-and-drop-h.md#oh_arkui_dragevent_startdataloading)方法而言，这一特性显得多余。该方法采用异步机制获取数据，因此在NODE_ON_DROP中使用[OH_ArkUI_DragEvent_StartDataLoading](capi-drag-and-drop-h.md#oh_arkui_dragevent_startdataloading)时，为了避免在NODE_ON_DROP执行前意外获取数据，必须将此字段设置为true。
+设置是否在执行[NODE_ON_DROP](./capi-native-node-h.md#arkui_nodeeventtype)之前禁用数据预获取过程。系统将重试获取数据，直到达到最大时间限制（目前为2.4秒），这对跨设备的拖动操作非常有用，因为它有助于系统稳定通信。然而，对于[OH_ArkUI_DragEvent_StartDataLoading()](capi-drag-and-drop-h.md#oh_arkui_dragevent_startdataloading)方法而言，这一特性显得多余。该方法采用异步机制获取数据，因此在NODE_ON_DROP中使用[OH_ArkUI_DragEvent_StartDataLoading()](capi-drag-and-drop-h.md#oh_arkui_dragevent_startdataloading)时，为了避免在NODE_ON_DROP执行前意外获取数据，必须将此字段设置为true。
 
 **起始版本：** 15
 
@@ -1029,7 +1029,7 @@ int32_t OH_ArkUI_SetNodeAllowedDropDataTypes(ArkUI_NodeHandle node, const char* 
 **描述：**
 
 
-配置组件允许接受落入的数据类型，该接口会重置通过 [OH_ArkUI_DisallowNodeAnyDropDataTypes](capi-drag-and-drop-h.md#oh_arkui_disallownodeanydropdatatypes) 或[OH_ArkUI_AllowNodeAllDropDataTypes](capi-drag-and-drop-h.md#oh_arkui_allownodealldropdatatypes)进行的配置。
+配置组件允许接受落入的数据类型，该接口会重置通过 [OH_ArkUI_DisallowNodeAnyDropDataTypes()](capi-drag-and-drop-h.md#oh_arkui_disallownodeanydropdatatypes) 或[OH_ArkUI_AllowNodeAllDropDataTypes()](capi-drag-and-drop-h.md#oh_arkui_allownodealldropdatatypes)进行的配置。
 
 **起始版本：** 12
 
@@ -1057,7 +1057,7 @@ int32_t OH_ArkUI_DisallowNodeAnyDropDataTypes(ArkUI_NodeHandle node)
 **描述：**
 
 
-配置组件不允许接受任何数据类型，该接口会重置通过[OH_ArkUI_SetNodeAllowedDropDataTypes](capi-drag-and-drop-h.md#oh_arkui_setnodealloweddropdatatypes)配置的数据类型。说明：调用OH_ArkUI_SetNodeAllowedDropDataTypes也会重置本接口的配置。
+配置组件不允许接受任何数据类型，该接口会重置通过[OH_ArkUI_SetNodeAllowedDropDataTypes()](capi-drag-and-drop-h.md#oh_arkui_setnodealloweddropdatatypes)配置的数据类型。说明：调用OH_ArkUI_SetNodeAllowedDropDataTypes也会重置本接口的配置。
 
 **起始版本：** 12
 
@@ -1083,7 +1083,7 @@ int32_t OH_ArkUI_AllowNodeAllDropDataTypes(ArkUI_NodeHandle node)
 **描述：**
 
 
-配置组件允许接受任意数据类型，该接口会重置通过[OH_ArkUI_SetNodeAllowedDropDataTypes](capi-drag-and-drop-h.md#oh_arkui_setnodealloweddropdatatypes)配置的数据类型。说明：调用OH_ArkUI_SetNodeAllowedDropDataTypes也会重置本接口的配置。
+配置组件允许接受任意数据类型，该接口会重置通过[OH_ArkUI_SetNodeAllowedDropDataTypes()](capi-drag-and-drop-h.md#oh_arkui_setnodealloweddropdatatypes)配置的数据类型。说明：调用OH_ArkUI_SetNodeAllowedDropDataTypes也会重置本接口的配置。
 
 **起始版本：** 12
 
@@ -1163,7 +1163,7 @@ ArkUI_DragPreviewOption* OH_ArkUI_CreateDragPreviewOption(void)
 **描述：**
 
 
-构建一个ArkUI_DragPreviewOption对象。对象使用完成后，需要调用[OH_ArkUI_DragPreviewOption_Dispose](#oh_arkui_dragpreviewoption_dispose)销毁该对象，避免资源未及时释放。
+构建一个ArkUI_DragPreviewOption对象。对象使用完成后，需要调用[OH_ArkUI_DragPreviewOption_Dispose()](#oh_arkui_dragpreviewoption_dispose)销毁该对象，避免资源未及时释放。
 
 **起始版本：** 12
 
@@ -1283,7 +1283,7 @@ int32_t OH_ArkUI_DragPreviewOption_SetNumberBadgeEnabled(ArkUI_DragPreviewOption
 **描述：**
 
 
-设置跟手图背板是否显示角标，开启后，系统会根据拖拽数量自动进行角标显示。说明：调用[OH_ArkUI_DragPreviewOption_SetBadgeNumber](#oh_arkui_dragpreviewoption_setbadgenumber)会覆盖本接口设置的值。
+设置跟手图背板是否显示角标，开启后，系统会根据拖拽数量自动进行角标显示。说明：调用[OH_ArkUI_DragPreviewOption_SetBadgeNumber()](#oh_arkui_dragpreviewoption_setbadgenumber)会覆盖本接口设置的值。
 
 **起始版本：** 12
 
@@ -1310,7 +1310,7 @@ int32_t OH_ArkUI_DragPreviewOption_SetBadgeNumber(ArkUI_DragPreviewOption* optio
 **描述：**
 
 
-强制显示角标的数量，覆盖[OH_ArkUI_DragPreviewOption_SetNumberBadgeEnabled](#oh_arkui_dragpreviewoption_setnumberbadgeenabled)设置的值。
+强制显示角标的数量，覆盖[OH_ArkUI_DragPreviewOption_SetNumberBadgeEnabled()](#oh_arkui_dragpreviewoption_setnumberbadgeenabled)设置的值。
 
 **起始版本：** 12
 
@@ -1391,7 +1391,7 @@ ArkUI_DragAction* OH_ArkUI_CreateDragActionWithNode(ArkUI_NodeHandle node)
 **描述：**
 
 
-创建一个拖拽操作对象，该对象需与一个UI实例相关联，可通过传入一个当前UI实例的某个组件节点来指定。对象使用完成后，需要调用[OH_ArkUI_DragAction_Dispose](#oh_arkui_dragaction_dispose)销毁该对象，避免资源未及时释放。
+创建一个拖拽操作对象，该对象需与一个UI实例相关联，可通过传入一个当前UI实例的某个组件节点来指定。对象使用完成后，需要调用[OH_ArkUI_DragAction_Dispose()](#oh_arkui_dragaction_dispose)销毁该对象，避免资源未及时释放。
 
 **起始版本：** 12
 
@@ -1417,7 +1417,7 @@ ArkUI_DragAction* OH_ArkUI_CreateDragActionWithContext(ArkUI_ContextHandle uiCon
 **描述：**
 
 
-创建一个拖拽操作对象，该对象需与一个UI实例相关联，可通过传入一个UI实例指针来关联。对象使用完成后，需要调用[OH_ArkUI_DragAction_Dispose](#oh_arkui_dragaction_dispose)销毁该对象，避免资源未及时释放。
+创建一个拖拽操作对象，该对象需与一个UI实例相关联，可通过传入一个UI实例指针来关联。对象使用完成后，需要调用[OH_ArkUI_DragAction_Dispose()](#oh_arkui_dragaction_dispose)销毁该对象，避免资源未及时释放。
 
 **起始版本：** 12
 
@@ -1572,7 +1572,7 @@ int32_t OH_ArkUI_DragAction_SetData(ArkUI_DragAction* dragAction, OH_UdmfData* d
 **描述：**
 
 
-设置拖拽数据。应优先使用[OH_ArkUI_DragAction_SetDataLoadParams](capi-drag-and-drop-h.md#oh_arkui_dragaction_setdataloadparams)提供数据加载参数，以提高拖拽大量数据及目标应用处理落入数据的效率。该方法与[OH_ArkUI_DragAction_SetDataLoadParams](capi-drag-and-drop-h.md#oh_arkui_dragaction_setdataloadparams)存在冲突，系统始终以最后调用的方法为准。
+设置拖拽数据。应优先使用[OH_ArkUI_DragAction_SetDataLoadParams()](capi-drag-and-drop-h.md#oh_arkui_dragaction_setdataloadparams)提供数据加载参数，以提高拖拽大量数据及目标应用处理落入数据的效率。该方法与[OH_ArkUI_DragAction_SetDataLoadParams()](capi-drag-and-drop-h.md#oh_arkui_dragaction_setdataloadparams)存在冲突，系统始终以最后调用的方法为准。
 
 **起始版本：** 12
 
@@ -1599,7 +1599,7 @@ ArkUI_ErrorCode OH_ArkUI_DragAction_SetDataLoadParams(ArkUI_DragAction* dragActi
 **描述：**
 
 
-使用此方法为系统提供一个数据加载参数，而不是直接提供一个完整的数据对象。当用户拖拽到目标应用并落入时，系统将使用dataLoadParams请求数据。可以极大地提高拖拽大量数据的效率，以及目标应用中处理落入数据的效率。此方法应始终优先于[OH_ArkUI_DragAction_SetData](#oh_arkui_dragaction_setdata)使用。请参考<b>udmf.h</b>中的[OH_UdmfDataLoadParams_Create](../apis-arkdata/capi-udmf-h.md#oh_udmfdataloadparams_create)了解如何创建和准备数据加载参数。该方法与[OH_ArkUI_DragAction_SetData](#oh_arkui_dragaction_setdata)存在冲突，系统始终以最后调用的方法为准。
+使用此方法为系统提供一个数据加载参数，而不是直接提供一个完整的数据对象。当用户拖拽到目标应用并落入时，系统将使用dataLoadParams请求数据。可以极大地提高拖拽大量数据的效率，以及目标应用中处理落入数据的效率。此方法应始终优先于[OH_ArkUI_DragAction_SetData()](#oh_arkui_dragaction_setdata)使用。请参考<b>udmf.h</b>中的[OH_UdmfDataLoadParams_Create()](../apis-arkdata/capi-udmf-h.md#oh_udmfdataloadparams_create)了解如何创建和准备数据加载参数。该方法与[OH_ArkUI_DragAction_SetData()](#oh_arkui_dragaction_setdata)存在冲突，系统始终以最后调用的方法为准。
 
 **起始版本：** 20
 
@@ -1653,7 +1653,7 @@ int32_t OH_ArkUI_DragAction_RegisterStatusListener(ArkUI_DragAction* dragAction,
 **描述：**
 
 
-注册拖拽状态监听回调，该回调可感知到拖拽已经发起或用户松手结束的状态，可通过该监听获取到落入方对数据的接收处理是否成功。不再需要监听拖拽状态时，需要调用[OH_ArkUI_DragAction_UnregisterStatusListener](#oh_arkui_dragaction_unregisterstatuslistener)解注册该回调。
+注册拖拽状态监听回调，该回调可感知到拖拽已经发起或用户松手结束的状态，可通过该监听获取到落入方对数据的接收处理是否成功。不再需要监听拖拽状态时，需要调用[OH_ArkUI_DragAction_UnregisterStatusListener()](#oh_arkui_dragaction_unregisterstatuslistener)解注册该回调。
 
 **起始版本：** 12
 
@@ -1806,7 +1806,7 @@ int32_t OH_ArkUI_DragEvent_RequestDragEndPending(ArkUI_DragEvent* event, int32_t
 **描述：**
 
 
-请求延迟处理拖拽结束事件，等待应用确认操作结果。应用需通过 [OH_ArkUI_NotifyDragResult](#oh_arkui_notifydragresult)接口将最终结果回传至系统，并在所有处理完成后调用 [OH_ArkUI_NotifyDragEndPendingDone](#oh_arkui_notifydragendpendingdone)。最大等待时间为2秒。
+请求延迟处理拖拽结束事件，等待应用确认操作结果。应用需通过 [OH_ArkUI_NotifyDragResult()](#oh_arkui_notifydragresult)接口将最终结果回传至系统，并在所有处理完成后调用 [OH_ArkUI_NotifyDragEndPendingDone()](#oh_arkui_notifydragendpendingdone)。最大等待时间为2秒。
 
 **起始版本：** 19
 
@@ -1833,7 +1833,7 @@ int32_t OH_ArkUI_NotifyDragResult(int32_t requestIdentify, ArkUI_DragResult resu
 **描述：**
 
 
-通知系统最终拖拽结果。系统会校验请求标识符是否与[OH_ArkUI_DragEvent_RequestDragEndPending](capi-drag-and-drop-h.md#oh_arkui_dragevent_requestdragendpending)返回的一致，不一致则忽略本次调用。
+通知系统最终拖拽结果。系统会校验请求标识符是否与[OH_ArkUI_DragEvent_RequestDragEndPending()](capi-drag-and-drop-h.md#oh_arkui_dragevent_requestdragendpending)返回的一致，不一致则忽略本次调用。
 
 **起始版本：** 19
 
@@ -1842,7 +1842,7 @@ int32_t OH_ArkUI_NotifyDragResult(int32_t requestIdentify, ArkUI_DragResult resu
 
 | 参数项 | 描述 |
 | -- | -- |
-| int32_t requestIdentify | 由 [OH_ArkUI_DragEvent_RequestDragEndPending](capi-drag-and-drop-h.md#oh_arkui_dragevent_requestdragendpending) 返回的标识符。 |
+| int32_t requestIdentify | 由 [OH_ArkUI_DragEvent_RequestDragEndPending()](capi-drag-and-drop-h.md#oh_arkui_dragevent_requestdragendpending) 返回的标识符。 |
 | [ArkUI_DragResult](capi-drag-and-drop-h.md#arkui_dragresult) result | 拖拽结果枚举值（[ArkUI_DragResult](capi-drag-and-drop-h.md#arkui_dragresult) 类型）。 |
 
 **返回：**
@@ -1860,7 +1860,7 @@ int32_t OH_ArkUI_NotifySuggestedDropOperation(int32_t requestIdentity, ArkUI_Dro
 **描述：**
 
 
-通知拖拽发起方本次落入的行为类型，该函数需在落入阶段调用。拖拽发起方可以在拖拽结束的回调中调用[OH_ArkUI_DragEvent_GetDropOperation](#oh_arkui_dragevent_getdropoperation)获取本次落入的行为类型，进行自定义处理。也可以选择忽略该通知，不进行处理。拖拽失败时，本次落入的行为类型不可信，此时调用[OH_ArkUI_DragEvent_GetDropOperation](#oh_arkui_dragevent_getdropoperation)获取到的行为类型恒为ARKUI_DROP_OPERATION_COPY。系统会校验requestIdentity是否与[OH_ArkUI_DragEvent_RequestDragEndPending](#oh_arkui_dragevent_requestdragendpending)返回的一致，不一致则本次调用不生效。
+通知拖拽发起方本次落入的行为类型，该函数需在落入阶段调用。拖拽发起方可以在拖拽结束的回调中调用[OH_ArkUI_DragEvent_GetDropOperation()](#oh_arkui_dragevent_getdropoperation)获取本次落入的行为类型，进行自定义处理。也可以选择忽略该通知，不进行处理。拖拽失败时，本次落入的行为类型不可信，此时调用[OH_ArkUI_DragEvent_GetDropOperation()](#oh_arkui_dragevent_getdropoperation)获取到的行为类型恒为ARKUI_DROP_OPERATION_COPY。系统会校验requestIdentity是否与[OH_ArkUI_DragEvent_RequestDragEndPending()](#oh_arkui_dragevent_requestdragendpending)返回的一致，不一致则本次调用不生效。
 
 **起始版本：** 24
 
@@ -1869,7 +1869,7 @@ int32_t OH_ArkUI_NotifySuggestedDropOperation(int32_t requestIdentity, ArkUI_Dro
 
 | 参数项 | 描述 |
 | -- | -- |
-| int32_t requestIdentity | 由[OH_ArkUI_DragEvent_RequestDragEndPending](capi-drag-and-drop-h.md#oh_arkui_dragevent_requestdragendpending)返回的标识符，用来标识本次拖拽事件。 |
+| int32_t requestIdentity | 由[OH_ArkUI_DragEvent_RequestDragEndPending()](capi-drag-and-drop-h.md#oh_arkui_dragevent_requestdragendpending)返回的标识符，用来标识本次拖拽事件。 |
 | [ArkUI_DropOperation](capi-drag-and-drop-h.md#arkui_dropoperation) operation | 落入行为类型[ArkUI_DropOperation](capi-drag-and-drop-h.md#arkui_dropoperation)。 |
 
 **返回：**
@@ -1887,7 +1887,7 @@ int32_t OH_ArkUI_NotifyDisableDefaultDropAnimation(int32_t requestIdentity, bool
 **描述：**
 
 
-通知系统是否禁用默认的落入动画，该函数需在落入阶段调用。拖拽失败时，默认的落入动画为扩散动画，拖拽成功时默认的落入动画为收缩淡出动画。调用此方法可禁用默认动画，根据需要实现自定义落入动画。系统会校验requestIdentity是否与[OH_ArkUI_DragEvent_RequestDragEndPending](#oh_arkui_dragevent_requestdragendpending)返回的一致，不一致则本次调用不生效。
+通知系统是否禁用默认的落入动画，该函数需在落入阶段调用。拖拽失败时，默认的落入动画为扩散动画，拖拽成功时默认的落入动画为收缩淡出动画。调用此方法可禁用默认动画，根据需要实现自定义落入动画。系统会校验requestIdentity是否与[OH_ArkUI_DragEvent_RequestDragEndPending()](#oh_arkui_dragevent_requestdragendpending)返回的一致，不一致则本次调用不生效。
 
 **起始版本：** 24
 
@@ -1896,7 +1896,7 @@ int32_t OH_ArkUI_NotifyDisableDefaultDropAnimation(int32_t requestIdentity, bool
 
 | 参数项 | 描述 |
 | -- | -- |
-| int32_t requestIdentity | 由[OH_ArkUI_DragEvent_RequestDragEndPending](capi-drag-and-drop-h.md#oh_arkui_dragevent_requestdragendpending)返回的标识符，用来标识本次拖拽事件。 |
+| int32_t requestIdentity | 由[OH_ArkUI_DragEvent_RequestDragEndPending()](capi-drag-and-drop-h.md#oh_arkui_dragevent_requestdragendpending)返回的标识符，用来标识本次拖拽事件。 |
 | bool disable | 通知是否禁用系统默认落入动画。true表示禁用系统默认落入动画，false表示使用系统默认落入动画。 |
 
 **返回：**
@@ -1914,7 +1914,7 @@ int32_t OH_ArkUI_NotifyDragEndPendingDone(int32_t requestIdentify)
 **描述：**
 
 
-通知系统所有异步处理已完成，可结束拖拽结束挂起状态。系统会校验requestIdentify是否与[OH_ArkUI_DragEvent_RequestDragEndPending](capi-drag-and-drop-h.md#oh_arkui_dragevent_requestdragendpending)返回的标识符一致，不一致或当前不在落入阶段时，则本次调用不生效。
+通知系统所有异步处理已完成，可结束拖拽结束挂起状态。系统会校验requestIdentify是否与[OH_ArkUI_DragEvent_RequestDragEndPending()](capi-drag-and-drop-h.md#oh_arkui_dragevent_requestdragendpending)返回的标识符一致，不一致或当前不在落入阶段时，则本次调用不生效。
 
 **起始版本：** 19
 
@@ -1923,7 +1923,7 @@ int32_t OH_ArkUI_NotifyDragEndPendingDone(int32_t requestIdentify)
 
 | 参数项 | 描述 |
 | -- | -- |
-| int32_t requestIdentify | 由 [OH_ArkUI_DragEvent_RequestDragEndPending](capi-drag-and-drop-h.md#oh_arkui_dragevent_requestdragendpending) 返回的标识符。 |
+| int32_t requestIdentify | 由 [OH_ArkUI_DragEvent_RequestDragEndPending()](capi-drag-and-drop-h.md#oh_arkui_dragevent_requestdragendpending) 返回的标识符。 |
 
 **返回：**
 

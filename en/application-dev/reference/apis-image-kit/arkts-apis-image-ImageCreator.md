@@ -5,7 +5,7 @@
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=a569cef255f0bfd2be482f42d11f341117248869 translatedAt=2026-08-03T03:56:31.899Z pushedAt=2026-08-04T03:27:29.764Z -->
 
 The ImageCreator class, acting as an image producer, is used for writing images into a surface.

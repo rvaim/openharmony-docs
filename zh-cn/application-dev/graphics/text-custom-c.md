@@ -50,7 +50,7 @@ status: active
 
 
 ### 开发步骤
-从API version 18开始，支持获取文字塑形结果能力。从API version 20开始，支持获取文字排版方向和文字字形宽度。关键代码如下：
+从API version 18开始，支持获取文本塑形结果能力。从API version 20开始，支持获取文本排版方向和文本字形宽度。关键代码如下：
 
 1. 在工程的`src/main/cpp/CMakeLists.txt`文件中添加以下lib。
    ```c++

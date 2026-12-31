@@ -1331,7 +1331,7 @@ export struct CustomDialogOldInterface {
 <!-- @[custom_dialog_new_interface](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkuiDialogMigrationSample/entry/src/main/ets/pages/opencustomdialog/CustomDialogNewInterface.ets) -->
 
 ``` TypeScript
-// Index.ets
+// CustomDialogNewInterface.ets
 import {
   ComponentContent,
   DialogPresenter,
@@ -1445,7 +1445,7 @@ export struct CustomDialogNewInterface {
 <!-- @[dialog_presenter_class_new](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkuiDialogMigrationSample/entry/src/main/ets/common/DialogPresenterClassNew.ts) --> 
 
 ``` TypeScript
-// DialogPresenterClassNew.ets
+// DialogPresenterClassNew.ts
 import { BusinessError } from '@kit.BasicServicesKit';
 import { ComponentContent, dialog, DialogResult, UIContext } from '@kit.ArkUI';
 import { hilog } from '@kit.PerformanceAnalysisKit';
@@ -1520,7 +1520,7 @@ export class DialogPresenterClassNew {
 <!-- @[open_dialog_and_update](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkuiDialogMigrationSample/entry/src/main/ets/pages/opencustomdialog/OpenDialogAndUpdate.ets) -->
 
 ``` TypeScript
-// Index.ets
+// OpenDialogAndUpdate.ets
 import { ComponentContent, DialogBaseAlignment } from '@kit.ArkUI';
 import { DialogPresenterClassNew } from '../../common/DialogPresenterClassNew';
 

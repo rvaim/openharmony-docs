@@ -40,11 +40,23 @@
 
 | 动效类型 | 说明 | 支持的组件 |
 | --- | --- | --- |
-| 非线性形变 | 实现光影形体的动态蜕变，打破规整边界带来柔和自然的空间过渡。 | [AlertDialog](../reference/apis-arkui/arkui-ts/ts-methods-alert-dialog-box.md)、[CustomDialog](../reference/apis-arkui/arkui-ts/ts-methods-custom-dialog-box.md)、[ActionSheet](../reference/apis-arkui/arkui-ts/ts-methods-action-sheet.md)、[CalendarPickerDialog](../reference/apis-arkui/arkui-ts/ts-methods-calendarpicker-dialog.md)、[DatePickerDialog](../reference/apis-arkui/arkui-ts/ts-methods-datepicker-dialog.md)、[TextPickerDialog](../reference/apis-arkui/arkui-ts/ts-methods-textpicker-dialog.md)、[TimePickerDialog](../reference/apis-arkui/arkui-ts/ts-methods-timepicker-dialog.md)、[菜单控制](../reference/apis-arkui/arkui-ts/ts-universal-attributes-menu.md)、[Select](../reference/apis-arkui/arkui-ts/ts-basic-components-select.md)下拉菜单 |
-| 边缘流光 | 流光塑造视觉焦点与层级秩序，依靠光流走向引导用户的视线流转。 | [AlertDialog](../reference/apis-arkui/arkui-ts/ts-methods-alert-dialog-box.md)、[CustomDialog](../reference/apis-arkui/arkui-ts/ts-methods-custom-dialog-box.md)、[ActionSheet](../reference/apis-arkui/arkui-ts/ts-methods-action-sheet.md)、[CalendarPickerDialog](../reference/apis-arkui/arkui-ts/ts-methods-calendarpicker-dialog.md)、[DatePickerDialog](../reference/apis-arkui/arkui-ts/ts-methods-datepicker-dialog.md)、[TextPickerDialog](../reference/apis-arkui/arkui-ts/ts-methods-textpicker-dialog.md)、[TimePickerDialog](../reference/apis-arkui/arkui-ts/ts-methods-timepicker-dialog.md)、[菜单控制](../reference/apis-arkui/arkui-ts/ts-universal-attributes-menu.md)、[Select](../reference/apis-arkui/arkui-ts/ts-basic-components-select.md)下拉菜单 |
+| 非线性形变 | 实现光影形体的动态蜕变，打破规整边界带来柔和自然的空间过渡。 | [AlertDialog](../reference/apis-arkui/arkui-ts/ts-methods-alert-dialog-box.md)、[CustomDialog](../reference/apis-arkui/arkui-ts/ts-methods-custom-dialog-box.md)、[ActionSheet](../reference/apis-arkui/arkui-ts/ts-methods-action-sheet.md)、[CalendarPickerDialog](../reference/apis-arkui/arkui-ts/ts-methods-calendarpicker-dialog.md)、[DatePickerDialog](../reference/apis-arkui/arkui-ts/ts-methods-datepicker-dialog.md)、[TextPickerDialog](../reference/apis-arkui/arkui-ts/ts-methods-textpicker-dialog.md)、[TimePickerDialog](../reference/apis-arkui/arkui-ts/ts-methods-timepicker-dialog.md)、[菜单控制](../reference/apis-arkui/arkui-ts/ts-universal-attributes-menu.md)、[Select下拉菜单](../reference/apis-arkui/arkui-ts/ts-basic-components-select.md) |
+| 边缘流光 | 流光塑造视觉焦点与层级秩序，依靠光流走向引导用户的视线流转。 | [AlertDialog](../reference/apis-arkui/arkui-ts/ts-methods-alert-dialog-box.md)、[CustomDialog](../reference/apis-arkui/arkui-ts/ts-methods-custom-dialog-box.md)、[ActionSheet](../reference/apis-arkui/arkui-ts/ts-methods-action-sheet.md)、[CalendarPickerDialog](../reference/apis-arkui/arkui-ts/ts-methods-calendarpicker-dialog.md)、[DatePickerDialog](../reference/apis-arkui/arkui-ts/ts-methods-datepicker-dialog.md)、[TextPickerDialog](../reference/apis-arkui/arkui-ts/ts-methods-textpicker-dialog.md)、[TimePickerDialog](../reference/apis-arkui/arkui-ts/ts-methods-timepicker-dialog.md)、[菜单控制](../reference/apis-arkui/arkui-ts/ts-universal-attributes-menu.md)、[Select下拉菜单](../reference/apis-arkui/arkui-ts/ts-basic-components-select.md) |
 | 粒子动画 | 粒子承载信息具象表达，以粒子光点传递信息变化。 | [Slider](../reference/apis-arkui/arkui-ts/ts-basic-components-slider.md) |
 
 各动效类型的具体示例，请参考对应组件的说明文档。
+
+## 沉浸光感效果影响因素
+
+沉浸光感的最终视觉表现并非固定不变，同一应用在不同设备、不同系统环境下呈现的效果可能存在差异。影响最终表现的因素主要包括：
+
+- 设备算力：算力档位由设备定义且固定，决定沉浸式系统材质的渲染效果级别。高算力、中算力、低算力设备分别呈现完整、适度、轻量的材质效果；在低算力设备上，材质仅影响背景色、边框颜色、边框宽度和阴影效果，材质样式与自动反色等参数不产生视觉效果差异。沉浸式空间动效同样随设备算力自适应调整。可通过[uiMaterial.getGlobalMaterialLevel()](../reference/apis-arkui/arkts-apis-uimaterial.md#uimaterialgetglobalmateriallevel)获取当前设备的材质等级，开发者无需为不同档位设备编写差异化代码。
+
+- 用户设置：用户在系统中设置的沉浸光感强弱配置，会影响沉浸式系统材质和沉浸式空间动效的表现程度。例如，沉浸式系统材质越薄、系统沉浸光感设置越强，自动反色越容易被触发。
+
+- 深浅色模式：沉浸式系统材质随系统深浅色模式自动切换效果，确保应用在不同使用环境下都能呈现最佳观感；从API版本26.1.0开始，也可通过[ImmersiveOptions](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)中的colorMode参数固定材质的深浅色模式，具体请参见[设置沉浸式系统材质深浅色模式](arkts-immersive-light-sense-common-capability.md#设置沉浸式系统材质深浅色模式)。
+
+- 开发者设置的沉浸光感属性：开发者通过接口设置的沉浸光感属性直接决定组件的效果表现。例如，材质样式决定材质层的厚度与通透程度，从超薄（ULTRA_THIN）到超厚（ULTRA_THICK）共五种样式；自动反色、材质赋色、交互形变与光感交互反馈、阴影开关等个性化配置进一步定制视觉细节，具体请参见[沉浸式系统材质视效](arkts-immersive-light-sense-common-capability.md)。
 
 ## 约束与限制
 

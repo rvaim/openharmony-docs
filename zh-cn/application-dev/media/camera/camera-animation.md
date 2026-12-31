@@ -1,10 +1,17 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍通过预览流截图结合animateToImmediately实现模式切换、前后置切换与拍照闪黑的动效平滑过渡，适用于动效功能的开发场景。"
+keywords: [相机动效, 预览流截图, animateToImmediately, 模式切换, 前后置切换, 拍照闪黑, 模糊动效过渡, 翻转模糊动效过渡, 闪黑动效过渡]
+doctype: guide
+status: active
+---
 # 相机基础动效(ArkTS)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 在使用相机过程中，当遇到相机模式切换、前后置镜头切换等场景时，会不可避免地出现预览流替换。为优化用户体验，可合理使用动效过渡。本文主要介绍如何使用预览流截图，并通过ArkUI提供的[animateToImmediately](../../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#animatetoimmediately23)接口触发显式动画功能，实现下方三种核心场景动效。
 

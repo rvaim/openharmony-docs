@@ -779,7 +779,7 @@ setCdata(text: string): void
 import { util } from '@kit.ArkTS';
 
 let serializer = new xml.XmlDynamicSerializer('utf-8');
-serializer.setCdata('root SYSTEM')
+serializer.setCdata('root SYSTEM');
 let arrayBuffer = serializer.getOutput();
 let uint8 = new Uint8Array(arrayBuffer);
 let result = util.TextDecoder.create().decodeToString(uint8);

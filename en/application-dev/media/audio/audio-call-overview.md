@@ -12,7 +12,7 @@ status: active
 <!--Owner: @zyy0412-->
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=74a6796b3ba6f39d9970977c3d1fcbd176d09749 translatedAt=2026-12-03T08:47:25.495Z nl=1 -->
 
 Typically, audio calls are classified into VoIP calls and cellular calls.

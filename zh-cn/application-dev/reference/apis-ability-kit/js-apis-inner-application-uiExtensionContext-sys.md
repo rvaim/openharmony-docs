@@ -64,7 +64,7 @@ startAbilityForResultAsCaller(want: Want, options?: StartOptions): Promise&lt;Ab
 | -------- | ------------------------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 | 16000001 | The specified ability does not exist.                   |
 | 16000004 | Cannot start an invisible component.                    |
 | 16000050 | Internal error.                                         |
@@ -137,7 +137,7 @@ startServiceExtensionAbility(want: Want): Promise\<void>
 | ------ | ------ |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 | 16000001 | The specified ability does not exist. |
 | 16000002 | Incorrect ability type. |
 | 16000004 | Cannot start an invisible component. |
@@ -147,7 +147,7 @@ startServiceExtensionAbility(want: Want): Promise\<void>
 | 16000011 | The context does not exist. |
 | 16000012 | The application is controlled. |
 | 16000013 | The application is controlled by EDM. |
-| 16000019 | No matching ability is found. |
+| 16000019 | No matching ability is found. Check whether the target application is installed and whether the Want parameters or App Linking domain/path match the target ability's skills. |
 | 16000050 | Internal error. |
 | 16200001 | The caller has been released. |
 
@@ -227,7 +227,7 @@ startServiceExtensionAbilityWithAccount(want: Want, accountId: number): Promise\
 | ------ | ------ |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 401 | [Async] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 | 16000001 | The specified ability does not exist. |
 | 16000002 | Incorrect ability type. |
 | 16000004 | Cannot start an invisible component. |
@@ -237,7 +237,7 @@ startServiceExtensionAbilityWithAccount(want: Want, accountId: number): Promise\
 | 16000011 | The context does not exist. |
 | 16000012 | The application is controlled. |
 | 16000013 | The application is controlled by EDM. |
-| 16000019 | No matching ability is found. |
+| 16000019 | No matching ability is found. Check whether the target application is installed and whether the Want parameters or App Linking domain/path match the target ability's skills. |
 | 16000050 | Internal error. |
 | 16200001 | The caller has been released. |
 
@@ -309,7 +309,7 @@ setHostPageOverlayForbidden(isForbidden: boolean) : void
 | 错误码ID | 错误信息 |
 | ------ | ------ |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 401 | [Sync] Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. |
 
 **示例**：
 

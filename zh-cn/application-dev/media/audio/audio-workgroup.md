@@ -11,7 +11,7 @@ status: active
 <!--Owner: @boxwall-->
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 从API版本20开始，应用可通过音频工作组标记关键音频线程，并周期性上报工作组运行信息；系统结合这些信息，可提升音频线程运行的稳定性。
 

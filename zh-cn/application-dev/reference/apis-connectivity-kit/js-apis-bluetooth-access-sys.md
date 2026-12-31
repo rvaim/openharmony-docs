@@ -26,7 +26,7 @@ import { access } from '@kit.ConnectivityKit';
 
 factoryReset(callback: AsyncCallback&lt;void&gt;): void
 
-恢复蓝牙出厂设置。使用Callback异步回调。
+恢复蓝牙出厂设置。使用callback异步回调。
 
 **系统接口**：此接口为系统接口。
 
@@ -46,10 +46,9 @@ factoryReset(callback: AsyncCallback&lt;void&gt;): void
 
 |错误码ID   | 错误信息           |
 | -------- | ------------------ |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.           |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900001   | Service stopped.   |
 |2900099   | Operation failed.  |
 
@@ -60,11 +59,11 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     access.factoryReset((err: BusinessError) => {
         if (err) {
-            console.error("factoryReset error");
+            console.error(`Failed to factory reset. Code: ${err.code}, message: ${err.message}`);
         }
     });
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -85,7 +84,7 @@ factoryReset(): Promise&lt;void&gt;
 
 | 类型                              | 说明              |
 | --------------------------------- | ---------------- |
-| Promise&lt;void&gt; | Promise对象。无返回结果的Promise对象。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码**：
 
@@ -93,27 +92,26 @@ factoryReset(): Promise&lt;void&gt;
 
 |错误码ID   | 错误信息           |
 | -------- | ------------------ |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900001   | Service stopped.   |
 |2900099   | Operation failed.  |
 
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 try {
     access.factoryReset().then(() => {
         console.info("factoryReset");
     });
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
 
-## access.getLocalAddress<sup>11+</sup><a name="getLocalAddress"></a>
+## access.getLocalAddress<sup>11+</sup>
 
 getLocalAddress(): string
 
@@ -137,25 +135,24 @@ getLocalAddress(): string
 
 |错误码ID   | 错误信息           |
 | -------- | ------------------ |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900001   | Service stopped.   |
 |2900099   | Operation failed.  |
 
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let localAddr = access.getLocalAddress();
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
 
-## access.restrictBluetooth<sup>12+</sup><a name="restrictBluetooth"></a>
+## access.restrictBluetooth<sup>12+</sup>
 
 restrictBluetooth(): Promise&lt;void&gt;
 
@@ -171,7 +168,7 @@ restrictBluetooth(): Promise&lt;void&gt;
 
 | 类型                              | 说明              |
 | --------------------------------- | ---------------- |
-| Promise&lt;void&gt; | Promise对象。无返回结果的Promise对象。 |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码**：
 
@@ -179,22 +176,21 @@ restrictBluetooth(): Promise&lt;void&gt;
 
 |错误码ID   | 错误信息           |
 | -------- | ------------------ |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900001   | Service stopped.   |
 |2900099   | Operation failed.  |
 
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 try {
     access.restrictBluetooth().then(() => {
         console.info("restrictBluetooth");
     });
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -231,16 +227,15 @@ notifyDialogResult(notifyDialogResultParams: NotifyDialogResultParams): Promise&
 
 | 错误码ID | 错误信息                                                    |
 | -------- | ----------------------------------------------------------- |
-| 201      | Permission denied.                                          |
-| 202      | Non-system applications are not allowed to use system APIs. |
-| 801      | Capability not supported.                                   |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 2900001  | Service stopped.                                            |
 | 2900099  | Operation failed.                                           |
 
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let notifyDialogResultParams: access.NotifyDialogResultParams = {
         "dialogType": 0,
@@ -248,7 +243,7 @@ try {
     };
     access.notifyDialogResult(notifyDialogResultParams);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -278,4 +273,4 @@ try {
 | 名称                    | 值  | 说明                 |
 | --------------------- | ---- | ------------------ |
 | BLUETOOTH_SWITCH      | 0    | 蓝牙开关对话框。          |
-| BLUETOOTH_UNPAIR      | 1    | 蓝牙取消配对对话框。<br>**起始版本**： 26.1.0 |
+| BLUETOOTH_UNPAIR      | 1    | 蓝牙取消配对对话框。<br>**起始版本**：26.1.0 |

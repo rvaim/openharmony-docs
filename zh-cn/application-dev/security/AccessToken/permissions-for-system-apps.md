@@ -187,6 +187,20 @@
 
 **起始版本**：17
 
+## ohos.permission.ACCESS_CALENDARDATA_FOR_BROKER
+
+允许系统应用访问日历数据。
+
+**权限级别**：system_core
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone
+
+**起始版本**：17
+
 ## ohos.permission.PROXY_MESSAGE_AUTH
 
 允许系统应用调用“信息”应用授权接口。
@@ -6310,6 +6324,8 @@
 
 **是否支持证书授权**：true
 
+**支持设备**：Phone | PC/2in1
+
 **起始版本**：18
 
 ## ohos.permission.GET_ANIM_POLICY
@@ -6532,6 +6548,8 @@
 
 **是否支持证书授权**：true
 
+**支持设备**：Phone | PC/2in1
+
 **起始版本**：18
 
 ## ohos.permission.WRITE_DLP_HIDE_SWITCH
@@ -6543,6 +6561,8 @@
 **授权方式**：系统授权（system_grant）
 
 **是否支持证书授权**：true
+
+**支持设备**：Phone | PC/2in1
 
 **起始版本**：18
 
@@ -7212,6 +7232,20 @@
 
 **起始版本**：20
 
+## ohos.permission.NETWORK_SIMULATE
+
+允许应用改变内核的流量整形策略，如选择手机使用的网络出口、改变上网速度。
+
+**权限级别**：system_core
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | Tablet
+
+**起始版本**：20
+
 ## ohos.permission.READ_DIAGNOSTIC_LOGS
 
 允许应用读取诊断日志。
@@ -7454,7 +7488,7 @@
 
 **是否支持证书授权**：true
 
-**支持设备**： Phone | Tablet | TV | Wearable
+**支持设备**：Phone | Tablet | TV | Wearable | Car | PC/2in1
 
 **起始版本**：23
 
@@ -7656,6 +7690,20 @@
 
 **支持设备**：General
 
+**起始版本**：24
+
+## ohos.permission.DATACLONE_ACCESS_FILE_MANAGER
+ 
+允许系统应用编辑文件属性。
+
+**权限级别**：system_basic
+ 
+**授权方式**：系统授权（system_grant）
+ 
+**是否支持证书授权**：true
+ 
+**支持设备**：PC/2in1
+ 
 **起始版本**：24
 
 ## ohos.permission.READ_SPAM_SHIELD_SETTING
@@ -9644,7 +9692,7 @@
 
 **是否支持证书授权**：true
 
-**支持设备**：Phone | PC/2in1 | Tablet
+**支持设备**：Phone | PC/2in1 | Tablet | Car | TV | Wearable
 
 **起始版本**：26.0.1
 
@@ -10210,6 +10258,20 @@
  
 **支持设备**：Car
  
+**起始版本**：26.0.1
+
+## ohos.permission.vehicle.ACCESS_PIXEL_SERVICE
+
+允许应用使用智能像素车灯模组能力。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Car
+
 **起始版本**：26.0.1
  
 ## ohos.permission.vehicle.MMA_CARSTATUS

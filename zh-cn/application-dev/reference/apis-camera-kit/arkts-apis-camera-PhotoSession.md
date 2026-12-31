@@ -4,9 +4,9 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
-PhotoSession继承自[Session](arkts-apis-camera-Session.md)、[Flash](arkts-apis-camera-Flash.md)、[AutoExposure](arkts-apis-camera-AutoExposure.md)、[WhiteBalance](arkts-apis-camera-WhiteBalance.md)、[Focus](arkts-apis-camera-Focus.md)、[Zoom](arkts-apis-camera-Zoom.md)、[ColorManagement](arkts-apis-camera-ColorManagement.md)、[AutoDeviceSwitch](arkts-apis-camera-AutoDeviceSwitch.md)、[Macro](arkts-apis-camera-Macro.md)、[ManualExposure](arkts-apis-camera-ManualExposure.md)、[ManualFocus](arkts-apis-camera-ManualFocus.md)、[ManualIso](arkts-apis-camera-ManualIso.md)、[OIS](arkts-apis-camera-OIS.md)、[Aperture](arkts-apis-camera-Aperture.md)。
+PhotoSession继承自[Session](arkts-apis-camera-Session.md)、[Flash](arkts-apis-camera-Flash.md)、[AutoExposure](arkts-apis-camera-AutoExposure.md)、[WhiteBalance](arkts-apis-camera-WhiteBalance.md)、[Focus](arkts-apis-camera-Focus.md)、[Zoom](arkts-apis-camera-Zoom.md)、[ColorManagement](arkts-apis-camera-ColorManagement.md)、[AutoDeviceSwitch](arkts-apis-camera-AutoDeviceSwitch.md)、[Macro](arkts-apis-camera-Macro.md)、[ManualExposure](arkts-apis-camera-ManualExposure.md)、[ManualFocus](arkts-apis-camera-ManualFocus.md)、[ManualIso](arkts-apis-camera-ManualIso.md)、[OIS](arkts-apis-camera-OIS.md)、[Aperture](arkts-apis-camera-Aperture.md)、[SceneDetection](arkts-apis-camera-SceneDetection.md)。
 
 普通拍照模式会话类，提供了对闪光灯、曝光、白平衡、对焦、变焦、色彩空间、微距、手动曝光、手动对焦、手动ISO、光学防抖及光圈的操作。
 
@@ -672,5 +672,70 @@ offCameraSwitchRequest(callback?: Callback\<CameraDevice\>): void
 ```ts
 function offCameraSwitchRequest(photoSession: camera.PhotoSession): void {
   photoSession.offCameraSwitchRequest();
+}
+```
+
+## onFeatureDetection
+
+onFeatureDetection(featureType: SceneFeatureType, callback: AsyncCallback\<SceneFeatureDetectionResult\>): void
+
+监听指定场景的检测结果。使用callback异步回调。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.Multimedia.Camera.Core
+
+**参数：**
+
+| 参数名     | 类型            | 必填 | 说明       |
+| -------- | -----------------| ---- | --------- |
+| featureType  | [SceneFeatureType](arkts-apis-camera-e.md#scenefeaturetype)                                 | 是   | 待监听的场景类型。     |
+| callback     | AsyncCallback\<[SceneFeatureDetectionResult](arkts-apis-camera-i.md#scenefeaturedetectionresult)\> | 是   | 用于回调场景检测结果的回调函数。 |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+function callback(err: BusinessError, result: camera.SceneFeatureDetectionResult): void {
+  if (err !== undefined && err.code !== 0) {
+    console.error(`Callback Error, errorCode: ${err.code}`);
+    return;
+  }
+  console.info(`feature type: ${result.featureType}`);
+  console.info(`feature detected: ${result.detected}`);
+}
+
+function onFeatureDetection(photoSession: camera.PhotoSession): void {
+  photoSession.onFeatureDetection(camera.SceneFeatureType.LOW_LIGHT_BOOST, callback);
+}
+```
+
+## offFeatureDetection
+
+offFeatureDetection(featureType: SceneFeatureType, callback?: AsyncCallback\<SceneFeatureDetectionResult\>): void
+
+取消监听指定场景的检测结果。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.Multimedia.Camera.Core
+
+**参数：**
+
+| 参数名     | 类型            | 必填 | 说明       |
+| -------- | -----------------| ---- | --------- |
+| featureType | [SceneFeatureType](arkts-apis-camera-e.md#scenefeaturetype)                                 | 是   | 待监听的场景类型。                 |
+| callback    | AsyncCallback\<[SceneFeatureDetectionResult](arkts-apis-camera-i.md#scenefeaturedetectionresult)\> | 否   | 用于回调场景检测结果的回调函数。如果指定参数则取消对应callback（callback对象不可是匿名函数），否则取消所有callback。 |
+
+**示例：**
+
+```ts
+function offFeatureDetection(photoSession: camera.PhotoSession): void {
+  photoSession.offFeatureDetection(camera.SceneFeatureType.LOW_LIGHT_BOOST);
 }
 ```

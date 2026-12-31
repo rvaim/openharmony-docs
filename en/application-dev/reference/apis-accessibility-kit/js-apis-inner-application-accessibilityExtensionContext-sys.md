@@ -5,7 +5,7 @@
 <!--Owner: @fanzexuan-->
 <!--Designer: @z7o-->
 <!--Tester: @A_qqq-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=bb8983a3596bcd892cba33e53c9546811f94fcd0 translatedAt=2026-11-06T08:15:33.082Z pushedAt=2026-11-09T12:49:15.769Z nl=1 -->
 
 The **AccessibilityExtensionContext** module, inherited from **ExtensionContext**, provides context for **AccessibilityExtensionAbility**.

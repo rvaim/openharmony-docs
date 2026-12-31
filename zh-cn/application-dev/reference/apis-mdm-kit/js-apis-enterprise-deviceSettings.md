@@ -645,7 +645,7 @@ try {
 
 setSwitchStatus(admin: Want, key: SwitchKey, status: SwitchStatus): void
 
-设置开关的状态。支持设置星闪、蓝牙、Wi-Fi、NFC的状态为开启或关闭，设置完毕后，用户可以手动开关。支持设置蓝牙、NFC的状态为强制开启，设置完毕后，用户不可以手动开关。若已经通过[setDisallowedPolicy()](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated) 接口禁用了某个开关，则通过本接口设置这个开关的状态会抛出错误码203，需通过[setDisallowedPolicy()](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated) 接口解除该开关禁用策略。当设备有多个MDM应用时，各MDM应用设置开关状态不存在冲突，最后设置的策略生效。开启（用户可手动开启、关闭）、关闭（用户可手动开启、关闭）、强制开启（用户不可手动关闭）三个状态可以随意切换，也不存在冲突。
+设置开关的状态。支持设置星闪、蓝牙、Wi-Fi、NFC等开关状态为开启或关闭，设置完毕后，用户可以手动开关。支持设置蓝牙、NFC的状态为强制开启，设置完毕后，用户不可以手动开关。若已经通过[setDisallowedPolicy()](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated) 接口禁用了某个开关，则通过本接口设置这个开关的状态会抛出错误码203，需通过[setDisallowedPolicy()](js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicydeprecated) 接口解除该开关禁用策略。当设备有多个MDM应用时，各MDM应用设置开关状态不存在冲突，最后设置的策略生效。开启（用户可手动开启、关闭）、关闭（用户可手动开启、关闭）、强制开启（用户不可手动关闭）三个状态可以随意切换，也不存在冲突。可通过[getSwitchStatus()](#devicesettingsgetswitchstatus)查询指定开关的当前状态。
 
 > **说明：**
 >
@@ -701,6 +701,59 @@ try {
   console.info(`Succeeded in setting switch status.`);
 } catch (err) {
   console.error(`Failed to set switch status. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## deviceSettings.getSwitchStatus
+
+getSwitchStatus(key: SwitchKey): SwitchStatus
+
+查询指定开关的当前状态。支持查询星闪、蓝牙、Wi-Fi、NFC等开关状态。可通过[setSwitchStatus()](#devicesettingssetswitchstatus)设置开关状态。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_SETTINGS 或 ohos.permission.PERSONAL_MANAGE_RESTRICTIONS
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| key | [SwitchKey](#switchkey) | 是 | 开关名称，用于指定要查询的开关。取值请参考[SwitchKey](#switchkey)。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| ---- | ---- |
+| [SwitchStatus](#switchstatus) | 开关当前状态。返回[ON](#switchstatus)表示开关已开启；返回[OFF](#switchstatus)表示开关已关闭；返回[FORCE_ON](#switchstatus)表示开关已被强制开启，用户不可手动关闭。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001 | The application is not an administrator application of the device. |
+| 9200002 | The administrator application does not have permission to manage the device. |
+| 9200012 | Parameter verification failed. |
+| 9200016 | Service timeout. |
+
+**示例：**
+
+```ts
+import { deviceSettings } from '@kit.MDMKit';
+
+try {
+  // 需根据实际情况进行替换
+  let key: deviceSettings.SwitchKey = deviceSettings.SwitchKey.BLUETOOTH;
+  let status: deviceSettings.SwitchStatus = deviceSettings.getSwitchStatus(key);
+  console.info(`Succeeded in getting switch status. Status: ${status}`);
+} catch (err) {
+  console.error(`Failed to get switch status. Code: ${err.code}, message: ${err.message}`);
 }
 ```
 

@@ -1,10 +1,17 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍折叠状态变化时重新获取可用摄像头并完成切换的方法，实现摄像头随折叠状态切换并避免黑屏与画面拉伸，适用于折叠屏相机开发场景。"
+keywords: [折叠屏, 折叠状态, foldStatusChange, getSupportedCameras, 摄像头切换, 前后置]
+doctype: guide
+status: active
+---
 # 适配不同折叠状态的摄像头变更(ArkTS)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 从API版本26.0.0开始，支持适配不同折叠状态的摄像头变更。折叠设备形态各异，在相机应用的开发过程中需要统一的摄像头切换方案，以确保用户在拍照、录像过程中获得更好的体验。
 

@@ -119,7 +119,7 @@ struct Index {
 ```
 
 
-<!--Del--> <!--DelEnd-->
+![progressButtonDemo1.gif](./figures/progressButtonDemo1.gif)
 
 ### Example 2: Implementing a Download Button with Custom Colors
 This example shows how to implement a download button with custom colors.
@@ -179,7 +179,7 @@ struct Index {
   }
 }
 ```
-<!--Del--> <!--DelEnd-->
+![progressButtonDemo2.gif](./figures/progressButtonDemo2.gif)
 
 ### Example 3: Implementing a Download Button with Custom Corner Radius
 This example shows how to implement a download button with custom corner radius.
@@ -233,4 +233,4 @@ struct Index {
   }
 }
 ```
-<!--Del--> <!--DelEnd-->
+![progressButtonDemo3.gif](./figures/progressButtonDemo3.gif)

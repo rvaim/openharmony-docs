@@ -302,4 +302,4 @@ struct GestureDetectorExample {
 }
 
 ```
-<!--Del--> <!--DelEnd-->
+![gestures3](figures/gestures3.gif)

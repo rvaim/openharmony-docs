@@ -60,7 +60,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | -------- | -------- |
 | 202 | The application is not a system application. |
 | 16000050 | Failed to connect to the system service or system server handle failed. |
-| 16000135 | The main window of this ability of this context does not exits. |
+| 16000135 | The main window of this ability of this context does not exist. |
 
 **Example**
 

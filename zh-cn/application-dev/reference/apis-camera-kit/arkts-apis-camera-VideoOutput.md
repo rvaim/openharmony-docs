@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 录像会话中使用的输出信息，继承[CameraOutput](arkts-apis-camera-CameraOutput.md)。
 
@@ -406,7 +406,19 @@ setFrameRate(minFps: number, maxFps: number): void
 
 ```ts
 function setFrameRateRange(videoOutput: camera.VideoOutput, frameRateRange: Array<number>): void {
-  videoOutput.setFrameRate(frameRateRange[0], frameRateRange[1]);
+  try {
+    let supportedFrameRateRanges = videoOutput.getSupportedFrameRates();
+    for (const supportedFrameRateRange of supportedFrameRateRanges) {
+      if (frameRateRange[0] >= supportedFrameRateRange.min && frameRateRange[1] <= supportedFrameRateRange.max) {
+        videoOutput.setFrameRate(frameRateRange[0], frameRateRange[1]);
+        return;
+      }
+    }
+    console.error(`invalid frameRateRange: ${frameRateRange}.`);
+  } catch (error) {
+    let err = error as BusinessError;
+    console.error(`The setFrameRate call failed. error code: ${err.code}`);
+  }
 }
 ```
 
@@ -591,23 +603,20 @@ getVideoRotation(deviceDegree?: number): ImageRotation
 
 ```ts
 import { camera } from '@kit.CameraKit';
-import { Decimal } from '@kit.ArkTS';
-import { sensor } from '@kit.SensorServiceKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-async function getVideoRotation(videoOutput: camera.VideoOutput): Promise<camera.ImageRotation> {
-  let deviceDegree = await getDeviceDegree();
+function getVideoRotation(videoOutput: camera.VideoOutput): camera.ImageRotation {
   let videoRotation: camera.ImageRotation = camera.ImageRotation.ROTATION_0;
   try {
-    videoRotation = videoOutput.getVideoRotation(deviceDegree);
+    videoRotation = videoOutput.getVideoRotation(0);
   } catch (error) {
     let err = error as BusinessError;
-    console.error('Failed to get video rotation: ' + JSON.stringify(err));
+    console.error(`Failed to get video rotation, error code: ${err.code}.`);
   }
   return videoRotation;
 }
 
-function testGetVideoRotationWithOutParam(videoOutput: camera.VideoOutput): camera.ImageRotation {
+function getVideoRotationWithoutParam(videoOutput: camera.VideoOutput): camera.ImageRotation {
   let videoRotation: camera.ImageRotation = camera.ImageRotation.ROTATION_0;
   try {
     videoRotation = videoOutput.getVideoRotation();
@@ -619,35 +628,79 @@ function testGetVideoRotationWithOutParam(videoOutput: camera.VideoOutput): came
   }
   return videoRotation;
 }
+```
 
-// 获取设备旋转角度
-function getDeviceDegree(): Promise<number> {
-  return new Promise<number>((resolve) => {
-    try {
-      sensor.once(sensor.SensorId.GRAVITY, (data: sensor.GravityResponse) => {
-        console.info('Succeeded in invoking once. X-coordinate component: ' + data.x);
-        console.info('Succeeded in invoking once. Y-coordinate component: ' + data.y);
-        console.info('Succeeded in invoking once. Z-coordinate component: ' + data.z);
-        let x = data.x;
-        let y = data.y;
-        let z = data.z;
-        let deviceDegree: number;
-        if ((x * x + y * y) * 3 < z * z) {
-          deviceDegree = -1;
-        } else {
-          let sd: Decimal = Decimal.atan2(y, -x);
-          let sc: Decimal = Decimal.round(Number(sd) / 3.141592653589 * 180)
-          deviceDegree = 90 - Number(sc);
-          deviceDegree = deviceDegree >= 0 ? deviceDegree% 360 : deviceDegree% 360 + 360;
-        }
-        resolve(deviceDegree);
-      });
-    } catch (error) {
-      let err = error as BusinessError;
-      console.error('Failed to register gravity sensor: ' + JSON.stringify(err));
-      resolve(-1); // 异常时返回默认值
-    }
-  });
+## isAutoVideoFrameRateSupported
+
+isAutoVideoFrameRateSupported(): boolean
+
+查询设备是否支持录像自动帧率。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.Multimedia.Camera.Core
+
+**返回值：**
+
+| 类型    | 说明                                                       |
+| ------- | ---------------------------------------------------------- |
+| boolean | 表示设备是否支持录像自动帧率。true表示设备支持录像自动帧率，false表示设备不支持录像自动帧率。 |
+
+**示例：**
+
+```ts
+function isAutoVideoFrameRateSupported(videoOutput: camera.VideoOutput): boolean {
+  let isSupported: boolean = videoOutput.isAutoVideoFrameRateSupported();
+  return isSupported;
+}
+```
+
+## setAutoVideoFrameRateEnabled
+
+setAutoVideoFrameRateEnabled(enabled: boolean): void
+
+启用或关闭视频动态帧率。 关闭时按配置的固定帧率输出；启用后，视频帧率会随环境动态调整：视频帧率配置为60fps时，取值范围为 [24, 60] fps；配置为30fps时，取值范围为 [24, 30] fps。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.Multimedia.Camera.Core
+
+**参数：**
+
+| 参数名  | 类型    | 必填 | 说明                                         |
+| ------- | ------- | ---- | -------------------------------------------- |
+| enabled | boolean | 是   | 表示是否开启录像自动帧率。true表示开启录像自动帧率，false表示关闭录像自动帧率。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Camera错误码](errorcode-camera.md)。
+
+| 错误码ID | 错误信息                                       |
+| -------- | ---------------------------------------------- |
+| 801      | Capability not supported. Possible causes:<br>1. The hardware does not support the capability.<br>2. The chip does not support the capability.<br>3. A dependent service feature is not supported. |
+| 7400103  | Session not config.                            |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+function setAutoVideoFrameRateEnabled(videoOutput: camera.VideoOutput): void {
+  if (!videoOutput.isAutoVideoFrameRateSupported()) {
+    return;
+  }
+  try {
+    videoOutput.setAutoVideoFrameRateEnabled(true);
+  } catch (error) {
+    let err = error as BusinessError;
+    console.error(`The setAutoVideoFrameRateEnabled call failed. error code: ${err.code}`);
+  }
 }
 ```
 

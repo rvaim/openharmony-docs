@@ -1,10 +1,17 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过ArkTS接口获取相机管理器、查询相机设备列表，适用于相机应用功能的开发场景。"
+keywords: [相机管理, getCameraManager, CameraManager, 相机设备, 相机列表]
+doctype: guide
+status: active
+---
 # 相机管理(ArkTS)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 在开发一个相机应用前，需要先通过调用相机接口来创建一个相机管理实例。
 
@@ -109,7 +116,7 @@
        cameraArray = cameraArray.filter((item: camera.CameraDevice) => !item.isLogicalCamera);
        return cameraArray;
      } else {
-       console.error(`cameraManager.getSupportedCameras error`);
+       console.error(`cameraManager.getCameraDevices error`);
        return [];
      }
    }

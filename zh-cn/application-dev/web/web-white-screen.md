@@ -233,7 +233,7 @@ Web页面出现白屏的原因众多，本文列举了若干常见白屏问题�
 
     当路径列表中的任一路径不满足上述条件时，系统将抛出异常码401，并判定路径列表设置失败。如果路径列表设置为空，file协议的可访问范围将遵循[fileAccess](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#fileaccess)规则，具体示例如下。
 
-    <!-- @[SetPath](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/WebWriteScreenIssue/entry2/src/main/ets/pages/SetPath.ets) -->
+    <!-- @[SetPath](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/WebWriteScreenIssue/entry2/src/main/ets/pages/SetPath.ets) --> 
     
     ``` TypeScript
     import { webview } from '@kit.ArkWeb';
@@ -242,7 +242,7 @@ Web页面出现白屏的原因众多，本文列举了若干常见白屏问题�
     @Entry
     @Component
     struct WebComponent {
-      controller: WebviewController = new webview.WebviewController();
+      controller: webview.WebviewController = new webview.WebviewController();
       uiContext: UIContext = this.getUIContext();
     
       build() {

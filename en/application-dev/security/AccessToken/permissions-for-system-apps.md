@@ -187,6 +187,20 @@ Allows a system application to read the protection advice database
 
 **Valid since**: 17
 
+## ohos.permission.ACCESS_CALENDARDATA_FOR_BROKER
+
+Allows a system application to access calendar data.
+
+**Permission level**: system_core
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones
+
+**Valid since**: 17
+
 ## ohos.permission.PROXY_MESSAGE_AUTH
 
 Allows a system application to call the Message application authorization interface.
@@ -6312,6 +6326,8 @@ Allows a system application to start the page for setting privacy protection.
 
 **Certificate-based authorization**: true
 
+**Supported devices**: phones | PCs/2-in-1 devices
+
 **Since**: 18
 
 ## ohos.permission.GET_ANIM_POLICY
@@ -6534,6 +6550,8 @@ Allows a system application to read data from the Peep Protect database.
 
 **Certificate-based authorization**: true
 
+**Supported devices**: phones | PCs/2-in-1 devices
+
 **Since**: 18
 
 ## ohos.permission.WRITE_DLP_HIDE_SWITCH
@@ -6545,6 +6563,8 @@ Allows a system application to write data to the Peep Protect database.
 **Authorization mode**: system_grant
 
 **Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices
 
 **Since**: 18
 
@@ -7214,6 +7234,20 @@ Allows Picker to read and write the database for playing security shield animati
 
 **Valid since**: 20
 
+## ohos.permission.NETWORK_SIMULATE
+
+Allows an application to change the kernel's traffic shaping policies, such as selecting the NIC used by the smartphone and altering Internet access speeds.
+
+**Permission level**: system_core
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | tablets
+
+**Valid since**: 20
+
 ## ohos.permission.ACCESS_ANCO_APP_DATA
 
 Allows an application to access the directory containing compatible applications.
@@ -7442,7 +7476,7 @@ Allows a system application to use the running capability framework.
 
 **Certificate-based authorization**: true
 
-**Supported devices**: phones | tablets | TVs | wearables
+**Supported devices**: phones | tablets | TVs | wearables | cars | PCs/2-in-1 devices
 
 **Since**: 23
 
@@ -7658,6 +7692,20 @@ Allows a system application to connect to the Agent.
 
 **Supported devices**: general devices
 
+**Valid since**: 24
+
+## ohos.permission.DATACLONE_ACCESS_FILE_MANAGER
+ 
+Allows a system application to edit the file properties.
+
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: PCs/2-in-1 devices
+ 
 **Valid since**: 24
 
 ## ohos.permission.READ_SPAM_SHIELD_SETTING
@@ -9620,7 +9668,7 @@ Allows a system application to register an agent hook.
 
 **Certificate-based authorization**: true
 
-**Supported devices**: phones | PCs/2-in-1 devices | tablets
+**Supported devices**: phones | PCs/2-in-1 devices | tablets | cars | TVs | wearables
 
 **Since**: 26.0.1
 
@@ -10159,6 +10207,20 @@ Allows an in-vehicle application to obtain occupant status, including seat occup
 **Supported devices**: cars
  
 **Valid since**: 26.0.1
+
+## ohos.permission.vehicle.ACCESS_PIXEL_SERVICE
+
+Allows an application to use the smart pixel light module capability.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Since**: 26.0.1
  
 ## ohos.permission.vehicle.MMA_CARSTATUS
  

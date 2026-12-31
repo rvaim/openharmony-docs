@@ -12,7 +12,7 @@ status: active
  <!--Owner: @xxngwang-->
  <!--Designer: @jay-liusong-->
  <!--Tester: @Filger-->
- <!--Adviser: @w_Machine_cc-->
+ <!--Adviser: @ningningW-->
 
 从API version 23开始，[OHAudioSuite](../../reference/apis-audio-kit/capi-ohaudiosuite.md)给开发者提供空间渲染效果节点[EFFECT_NODE_TYPE_SPACE_RENDER](../../reference/apis-audio-kit/capi-native-audio-suite-base-h.md#oh_audionode_type)，用于实现三维空间音频渲染能力。空间渲染效果节点提供固定摆位、旋转及扩展三种[工作模式](audio-suite-space-render.md#工作模式)，将音频源在三维空间中进行定位、旋转和扩展处理，助力开发者高效构建沉浸式空间音频体验。
 

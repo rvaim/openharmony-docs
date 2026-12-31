@@ -51,19 +51,16 @@ createMapMseProfile(): MapMseProfile
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
-
 try {
     let mapMseProfile = map.createMapMseProfile();
-    console.info('MapMse success');
+    console.info('Succeeded in creating MAP MSE profile.');
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -73,3 +70,5 @@ try {
 - 该类继承于[BaseProfile](#baseprofile)，因此可以使用其父类中的方法。
 - 使用该类的接口前，需通过[createMapMseProfile](#mapcreatemapmseprofile)接口构造该类的实例。
 - 和该实例角色相对应的是[MCE](../../connectivity/bluetooth/terminology.md#message-client-equipment-mce消息客户端)角色。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core

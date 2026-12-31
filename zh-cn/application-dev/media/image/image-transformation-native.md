@@ -4,7 +4,7 @@
 <!--Owner: @yaozhupeng-->
 <!--Designer: @yaozhupeng-->
 <!--Tester: @yhl0101-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 开发者可以通过本指导了解如何使用Native Image的接口完成图像变换。
 
@@ -119,7 +119,7 @@ EXTERN_C_END
 
 1. 打开src\main\cpp\types\libentry\index.d.ts（其中libentry根据工程名生成），导入如下引用文件：
 
-   <!-- @[ndk_pixelmap_js_export_image_transformation_api](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/NdkPixelMap_js/entry/src/main/cpp/types/libentry/Index.d.ts) -->
+   <!-- @[ndk_pixelmap_js_export_image_transformation_api](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/NdkPixelMap_js/entry/src/main/cpp/types/libentry/Index.d.ts) -->      
    
    ``` TypeScript
    export const testGetImageInfo: (a: image.PixelMap) => image.PixelMap;
@@ -128,6 +128,7 @@ EXTERN_C_END
    
    export const testUnAccessPixels: (a: image.PixelMap) => image.PixelMap;
    ```
+   
 
 2. 打开src\main\ets\pages\index.ets，导入"libentry.so"（根据工程名生成）；调用Native接口，传入JS的资源对象。示例如下：
 

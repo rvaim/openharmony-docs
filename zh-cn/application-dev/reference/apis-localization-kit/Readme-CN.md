@@ -35,6 +35,11 @@
     - [timezone.h](capi-timezone-h.md)
     - [errorcode.h](capi-errorcode-h.md)
   - 结构体<!--localization-struct-->
+    - [OH_i18n_TimeZone](capi-i18n-oh-i18n-timezone.md)
+    - [OH_i18n_TimeZoneArray](capi-i18n-oh-i18n-timezonearray.md)
+    - [OH_i18n_ZoneRules](capi-i18n-oh-i18n-zonerules.md)
+    - [OH_i18n_ZoneOffsetTransition](capi-i18n-oh-i18n-zoneoffsettransition.md)
+    - [OH_i18n_StringArray](capi-i18n-oh-i18n-stringarray.md)
     - [RawDir](capi-rawfile-rawdir.md)
     - [RawFileDescriptor](capi-rawfile-rawfiledescriptor.md)
     - [RawFileDescriptor64](capi-rawfile-rawfiledescriptor64.md)

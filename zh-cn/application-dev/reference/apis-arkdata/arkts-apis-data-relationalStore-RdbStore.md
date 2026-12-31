@@ -552,9 +552,9 @@ const valueBucket3: relationalStore.ValuesBucket = {
 if (store != undefined) {
   try {
     let rowId: number = (store as relationalStore.RdbStore).insertSync("EMPLOYEE", valueBucket1, relationalStore.ConflictResolution.ON_CONFLICT_REPLACE);
-    console.info(`Insert is successful, rowId = ${rowId}`);
+    console.info(`insertSync is successful, rowId = ${rowId}`);
   } catch (err) {
-    console.error(`Insert is failed, code is ${err.code},message is ${err.message}`);
+    console.error(`insertSync is failed, code is ${err.code},message is ${err.message}`);
   }
 }
 ```
@@ -632,9 +632,9 @@ const sendableValuesBucket = sendableRelationalStore.toSendableValuesBucket(valu
 if (store != undefined) {
   try {
     let rowId: number = (store as relationalStore.RdbStore).insertSync("EMPLOYEE", sendableValuesBucket, relationalStore.ConflictResolution.ON_CONFLICT_REPLACE);
-    console.info(`Insert is successful, rowId = ${rowId}`);
+    console.info(`insertSync is successful, rowId = ${rowId}`);
   } catch (err) {
-    console.error(`Insert is failed, code is ${err.code},message is ${err.message}`);
+    console.error(`insertSync is failed, code is ${err.code},message is ${err.message}`);
   }
 }
 ```
@@ -731,7 +731,7 @@ const valueBucket3: relationalStore.ValuesBucket = {
   'CODES': value12
 };
 
-let valueBuckets = new Array(valueBucket1, valueBucket2, valueBucket3);
+let valueBuckets = new Array<relationalStore.ValuesBucket>(valueBucket1, valueBucket2, valueBucket3);
 if (store != undefined) {
   (store as relationalStore.RdbStore).batchInsert("EMPLOYEE", valueBuckets, (err, insertNum) => {
     if (err || insertNum == -1) {
@@ -844,7 +844,7 @@ const valueBucket3: relationalStore.ValuesBucket = {
   'CODES': value12
 };
 
-let valueBuckets = new Array(valueBucket1, valueBucket2, valueBucket3);
+let valueBuckets = new Array<relationalStore.ValuesBucket>(valueBucket1, valueBucket2, valueBucket3);
 if (store != undefined) {
   (store as relationalStore.RdbStore).batchInsert("EMPLOYEE", valueBuckets).then((insertNum: number) => {
     if (insertNum == -1) {
@@ -970,7 +970,7 @@ const valueBucket3: relationalStore.ValuesBucket = {
   'CODES': value12
 };
 
-let valueBuckets = new Array(valueBucket1, valueBucket2, valueBucket3);
+let valueBuckets = new Array<relationalStore.ValuesBucket>(valueBucket1, valueBucket2, valueBucket3);
 if (store != undefined) {
   try {
     let insertNum: number = (store as relationalStore.RdbStore).batchInsertSync("EMPLOYEE", valueBuckets);
@@ -978,9 +978,9 @@ if (store != undefined) {
       console.error(`batchInsertSync is failed`);
       return;
     }
-    console.info(`batchInsert is successful, the number of values that were inserted = ${insertNum}`);
+    console.info(`batchInsertSync is successful, the number of values that were inserted = ${insertNum}`);
   } catch (err) {
-    console.error(`batchInsert is failed, code is ${err.code},message is ${err.message}`);
+    console.error(`batchInsertSync is failed, code is ${err.code},message is ${err.message}`);
   }
 }
 ```
@@ -1085,12 +1085,12 @@ const valueBucket3: relationalStore.ValuesBucket = {
   'CODES': value12
 };
 
-let valueBuckets = new Array(valueBucket1, valueBucket2, valueBucket3);
+let valueBuckets = new Array<relationalStore.ValuesBucket>(valueBucket1, valueBucket2, valueBucket3);
 if (store != undefined) {
   (store as relationalStore.RdbStore).batchInsertWithConflictResolution("EMPLOYEE", valueBuckets, relationalStore.ConflictResolution.ON_CONFLICT_REPLACE).then((insertNum: number) => {
-    console.info(`batchInsert is successful, insertNum = ${insertNum}`);
+    console.info(`batchInsertWithConflictResolution is successful, insertNum = ${insertNum}`);
   }).catch((err: BusinessError) => {
-    console.error(`batchInsert is failed, code is ${err.code},message is ${err.message}`);
+    console.error(`batchInsertWithConflictResolution is failed, code is ${err.code},message is ${err.message}`);
   });
 }
 ```
@@ -1193,13 +1193,13 @@ const valueBucket3: relationalStore.ValuesBucket = {
   'CODES': value12
 };
 
-let valueBuckets = new Array(valueBucket1, valueBucket2, valueBucket3);
+let valueBuckets = new Array<relationalStore.ValuesBucket>(valueBucket1, valueBucket2, valueBucket3);
 if (store != undefined) {
   try {
     let insertNum: number = (store as relationalStore.RdbStore).batchInsertWithConflictResolutionSync("EMPLOYEE", valueBuckets, relationalStore.ConflictResolution.ON_CONFLICT_REPLACE);
-    console.info(`batchInsert is successful, the number of values that were inserted = ${insertNum}`);
+    console.info(`batchInsertWithConflictResolutionSync is successful, the number of values that were inserted = ${insertNum}`);
   } catch (err) {
-    console.error(`batchInsert is failed, code is ${err.code},message is ${err.message}`);
+    console.error(`batchInsertWithConflictResolutionSync is failed, code is ${err.code},message is ${err.message}`);
   }
 }
 ```
@@ -1272,7 +1272,7 @@ async function batchInsertWithReturningExample(rdbStore: relationalStore.RdbStor
   const valueBucket1: relationalStore.ValuesBucket = { 'NAME': 'zhangsan', 'AGE': 18 };
   const valueBucket2: relationalStore.ValuesBucket = { 'NAME': 'lisi', 'AGE': 20 };
   const config: relationalStore.ReturningConfig = { columns: ['NAME', 'AGE'] };
-  const valueBuckets = new Array(valueBucket1, valueBucket2);
+  const valueBuckets = new Array<relationalStore.ValuesBucket>(valueBucket1, valueBucket2);
   try {
     let results = await rdbStore.batchInsertWithReturning("EMPLOYEE", valueBuckets, config);
     console.info(`batchInsertWithReturningExample is successful, changed is ${results.changed}`);
@@ -1355,7 +1355,7 @@ function batchInsertWithReturningSyncExample(rdbStore: relationalStore.RdbStore)
   const valueBucket1: relationalStore.ValuesBucket = { 'NAME': 'zhangsan', 'AGE': 18 };
   const valueBucket2: relationalStore.ValuesBucket = { 'NAME': 'lisi', 'AGE': 20 };
   const config: relationalStore.ReturningConfig = { columns: ['NAME', 'AGE'] };
-  const valueBuckets = new Array(valueBucket1, valueBucket2);
+  const valueBuckets = new Array<relationalStore.ValuesBucket>(valueBucket1, valueBucket2);
   try {
     let results = rdbStore.batchInsertWithReturningSync("EMPLOYEE", valueBuckets, config);
     console.info(`batchInsertWithReturningSyncExample is successful, changed is ${results.changed}`);
@@ -2494,7 +2494,7 @@ if (store != undefined) {
 
 querySync(predicates: RdbPredicates, columns?: Array&lt;string&gt;):ResultSet
 
-根据指定条件查询数据库中的数据。对query同步接口获得的resultSet进行操作时，若逻辑复杂且循环次数过多，可能造成freeze问题，建议将此步骤放到[taskpool](../apis-arkts/js-apis-taskpool.md)线程中执行。
+根据指定条件查询数据库中的数据。针对本接口获得的[ResultSet](arkts-apis-data-relationalStore-ResultSet.md)进行操作时，若逻辑复杂且循环次数过多，可能造成freeze问题，建议将此步骤放到[taskpool](../apis-arkts/js-apis-taskpool.md)线程中执行。
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -2618,7 +2618,7 @@ async function queryWithoutRowCountEmployee(store : relationalStore.RdbStore) {
 
 queryWithoutRowCountSync(predicates: RdbPredicates, columns?: Array&lt;string&gt;): LiteResultSet
 
-根据指定条件查询数据库中的数据，查询时不计算行数。对queryWithoutRowCountSync同步接口获得的LiteResultSet进行操作时，若逻辑复杂且循环次数过多，可能造成freeze问题，建议将此步骤放到[taskpool](../apis-arkts/js-apis-taskpool.md)线程中执行。
+根据指定条件查询数据库中的数据，查询时不计算行数。针对本接口获得的[LiteResultSet](arkts-apis-data-relationalStore-LiteResultSet.md)进行操作时，若逻辑复杂且循环次数过多，可能造成freeze问题，建议将此步骤放到[taskpool](../apis-arkts/js-apis-taskpool.md)线程中执行。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -2741,7 +2741,7 @@ async function querySqlWithoutRowCountEmployee(store : relationalStore.RdbStore)
 
 querySqlWithoutRowCountSync(sql: string, bindArgs?: Array&lt;ValueType&gt;):LiteResultSet
 
-根据指定SQL语句查询数据库中的数据，查询时不计算行数。SQL语句中的各种表达式和操作符之间的关系操作符号不超过1000个。对querySqlWithoutRowCountSync同步接口获得的LiteResultSet进行操作时，若逻辑复杂且循环次数过多，可能造成freeze问题，建议将此步骤放到[taskpool](../apis-arkts/js-apis-taskpool.md)线程中执行。
+根据指定SQL语句查询数据库中的数据，查询时不计算行数。SQL语句中的各种表达式和操作符之间的关系操作符号不超过1000个。针对本接口获得的[LiteResultSet](arkts-apis-data-relationalStore-LiteResultSet.md)进行操作时，若逻辑复杂且循环次数过多，可能造成freeze问题，建议将此步骤放到[taskpool](../apis-arkts/js-apis-taskpool.md)线程中执行。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -3185,7 +3185,7 @@ let resultSet = await store.querySql(querySql, [vectorValue, 1, vectorValue, vec
 
 querySqlSync(sql: string, bindArgs?: Array&lt;ValueType&gt;):ResultSet
 
-根据指定SQL语句查询数据库中的数据，SQL语句中的各种表达式和操作符之间的关系操作符号不超过1000个。对query同步接口获得的resultSet进行操作时，若逻辑复杂且循环次数过多，可能造成freeze问题，建议将此步骤放到[taskpool](../apis-arkts/js-apis-taskpool.md)线程中执行。
+根据指定SQL语句查询数据库中的数据，SQL语句中的各种表达式和操作符之间的关系操作符号不超过1000个。针对本接口获得的[ResultSet](arkts-apis-data-relationalStore-ResultSet.md)进行操作时，若逻辑复杂且循环次数过多，可能造成freeze问题，建议将此步骤放到[taskpool](../apis-arkts/js-apis-taskpool.md)线程中执行。
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -4109,7 +4109,7 @@ createTransaction(options?: TransactionOptions): Promise&lt;Transaction&gt;
 
 与[beginTransaction](#begintransaction)的区别在于：createTransaction接口会返回一个事务对象，不同事务对象之间是隔离的。使用事务对象进行插入、删除或更新数据等操作，无法被注册数据变更通知[on('dataChange')](#ondatachange)监听到。
 
-一个store最多支持同时存在四个事务对象，超过后会返回14800015错误码，此时需要检查是否持有事务对象时间过长或并发事务过多，若确认无法通过上述优化解决问题，建议等待现有事务释放后，再尝试新建事务对象。
+一个store最多支持同时存在四个并发事务连接（每个事务对象占用一个连接），超过后会返回14800015错误码，此时需要检查是否持有事务对象时间过长或并发事务过多，若确认无法通过上述优化解决问题，建议等待现有事务释放后，再尝试新建事务对象。
 
 优先使用createTransaction，不再推荐使用beginTransaction。
 
@@ -5699,7 +5699,7 @@ on(event: string, interProcess: boolean, observer: Callback\<void>): void
 | 参数名       | 类型            | 必填 | 说明                                                         |
 | ------------ | --------------- | ---- | ------------------------------------------------------------ |
 | event        | string          | 是   | 订阅事件名称，与emit接口触发事件时的名称一致。               |
-| interProcess | boolean         | 是   | 指定是进程间还是本进程订阅。<br/> true：进程间。<br/> false：本进程。 |
+| interProcess | boolean         | 是   | 指定是进程间还是本进程订阅。<br> true：进程间。<br> false：本进程。 |
 | observer     | Callback\<void> | 是   | 回调函数。当进程间或本进程数据变更时触发回调。                                                   |
 
 **错误码：**
@@ -5738,7 +5738,7 @@ try {
 
 on(event: 'autoSyncProgress', progress: Callback&lt;ProgressDetails&gt;): void
 
-在已打开端云同步，并且网络状态正常的条件下，注册自动同步进度通知，自动同步进行时调用回调。
+在已打开端云同步，并且网络状态正常的条件下，注册自动同步进度通知，自动同步进行时调用回调。一次同步可能会触发多次回调，[ProgressDetails](arkts-apis-data-relationalStore-i.md#progressdetails10)的schedule字段表示同步处于开始、进行中还是结束阶段。
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -6058,7 +6058,7 @@ off(event:'dataChange', type: SubscribeType, observer?: Callback&lt;Array&lt;str
 | -------- | ---------------------------------- | ---- | ------------------------------------------ |
 | event    | string                              | 是   | 取值为'dataChange'，表示数据更改。          |
 | type     | [SubscribeType](arkts-apis-data-relationalStore-e.md#subscribetype)     | 是   | 订阅类型。                                 |
-| observer | Callback&lt;Array&lt;string&gt;&gt;\| Callback&lt;Array&lt;[ChangeInfo](arkts-apis-data-relationalStore-i.md#changeinfo10)&gt;&gt; | 否 | 回调函数。<br/>当type为SUBSCRIBE_TYPE_REMOTE，observer类型需为Callback&lt;Array&lt;string&gt;&gt;，其中Array&lt;string&gt;为数据库中的数据发生改变的对端设备ID。<br/> 当type为SUBSCRIBE_TYPE_CLOUD，observer类型需为Callback&lt;Array&lt;string&gt;&gt;，其中Array&lt;string&gt;为数据库中的数据发生改变的云端账号。<br/> 当type为SUBSCRIBE_TYPE_CLOUD_DETAILS，observer类型需为Callback&lt;Array&lt;ChangeInfo&gt;&gt;，其中Array&lt;ChangeInfo&gt;为数据库端云同步过程的详情。<br>当type为SUBSCRIBE_TYPE_LOCAL_DETAILS，observer类型需为Callback&lt;Array&lt;ChangeInfo&gt;&gt;，其中Array&lt;ChangeInfo&gt;为本地数据库中的数据更改的详情。<br>当observer没有传入时，表示取消当前type类型下所有数据变更的事件监听。 |
+| observer | Callback&lt;Array&lt;string&gt;&gt;\| Callback&lt;Array&lt;[ChangeInfo](arkts-apis-data-relationalStore-i.md#changeinfo10)&gt;&gt; | 否 | 回调函数。<br>当type为SUBSCRIBE_TYPE_REMOTE，observer类型需为Callback&lt;Array&lt;string&gt;&gt;，其中Array&lt;string&gt;为数据库中的数据发生改变的对端设备ID。<br> 当type为SUBSCRIBE_TYPE_CLOUD，observer类型需为Callback&lt;Array&lt;string&gt;&gt;，其中Array&lt;string&gt;为数据库中的数据发生改变的云端账号。<br> 当type为SUBSCRIBE_TYPE_CLOUD_DETAILS，observer类型需为Callback&lt;Array&lt;ChangeInfo&gt;&gt;，其中Array&lt;ChangeInfo&gt;为数据库端云同步过程的详情。<br>当type为SUBSCRIBE_TYPE_LOCAL_DETAILS，observer类型需为Callback&lt;Array&lt;ChangeInfo&gt;&gt;，其中Array&lt;ChangeInfo&gt;为本地数据库中的数据更改的详情。<br>当observer没有传入时，表示取消当前type类型下所有数据变更的事件监听。 |
 
 **错误码：**
 
@@ -6117,7 +6117,7 @@ off(event: string, interProcess: boolean, observer?: Callback\<void>): void
 | 参数名       | 类型            | 必填 | 说明                                                         |
 | ------------ | --------------- | ---- | ------------------------------------------------------------ |
 | event        | string          | 是   | 取消订阅事件名称。事件名称与on接口调用时订阅事件的名称一致。 |
-| interProcess | boolean         | 是   | 指定是进程间还是本进程取消订阅。<br/> true：进程间。<br/> false：本进程。 |
+| interProcess | boolean         | 是   | 指定是进程间还是本进程取消订阅。<br> true：进程间。<br> false：本进程。 |
 | observer     | Callback\<void> | 否   | 该参数存在，则取消指定Callback监听回调，否则取消该event事件的所有监听回调。 |
 
 **错误码：**
@@ -7076,7 +7076,7 @@ rekey(cryptoParam?: CryptoParam): Promise\<void>
 
 | 参数名       | 类型                                                               | 必填 | 说明                                       |
 | ------------ | ----------------------------------------------------------------- | ---- | ----------------------------------------- |
-| cryptoParam  | [CryptoParam](arkts-apis-data-relationalStore-i.md#cryptoparam14) | 否   | 指定用户自定义的加密参数。<br/>当此参数不填时，使用默认的加密参数，见CryptoParam。|
+| cryptoParam  | [CryptoParam](arkts-apis-data-relationalStore-i.md#cryptoparam14) | 否   | 指定用户自定义的加密参数。<br>当此参数不填时，使用默认的加密参数，见CryptoParam。|
 
 **返回值：**
 
@@ -7125,17 +7125,13 @@ export default class EntryAbility extends UIAbility {
       store = rdbStore;
       console.info('Get RdbStore successfully.');
 
-      let cryptoParam1: relationalStore.CryptoParam = {
-        encryptionKey: new Uint8Array()
-      };
-
       if (store != undefined) {
         try {
-          await (store as relationalStore.RdbStore).rekey(cryptoParam1);
+          await (store as relationalStore.RdbStore).rekey();
           console.info('rekey successful');
         } catch (err) {
           let e = err as BusinessError;
-          console.error(`rekey failed, code is ${err.code}, message is ${err.message}`);
+          console.error(`rekey failed, code is ${e.code}, message is ${e.message}`);
         }
       }
     }).catch((err: Error) => {
@@ -7188,7 +7184,7 @@ export default class EntryAbility extends UIAbility {
           console.info('rekey successful');
         } catch (err) {
           let e = err as BusinessError;
-          console.error(`rekey failed, code is ${err.code}, message is ${err.message}`);
+          console.error(`rekey failed, code is ${e.code}, message is ${e.message}`);
         }
       }
     }).catch((err: Error) => {
@@ -7232,7 +7228,7 @@ export default class EntryAbility extends UIAbility {
           console.info('rekey successful');
         } catch (err) {
           let e = err as BusinessError;
-          console.error(`rekey failed, code is ${err.code}, message is ${err.message}`);
+          console.error(`rekey failed, code is ${e.code}, message is ${e.message}`);
         }
       }
     }).catch((err: Error) => {

@@ -7,7 +7,7 @@
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
 
-map模块提供了基于蓝牙消息访问配置（[MAP](../../connectivity/bluetooth/terminology.md#message-access-profile-map消息访问协议)，Message Access Profile）协议访问远端设备消息（如短信、邮件等）相关功能的方法，支持断开MAP服务连接、设置和获取消息访问权限等能力，适用于需要通过蓝牙与远端设备进行消息数据交互的场景。
+map模块提供了基于蓝牙消息访问协议（[MAP](../../connectivity/bluetooth/terminology.md#message-access-profile-map消息访问协议)，Message Access Profile）访问远端设备消息（如短信、邮件等）相关功能的方法，支持断开MAP服务连接、设置和获取消息访问权限等能力，适用于需要通过蓝牙与远端设备进行消息数据交互的场景。
 
 > **说明：**
 >
@@ -21,6 +21,13 @@ map模块提供了基于蓝牙消息访问配置（[MAP](../../connectivity/blue
 import { map } from '@kit.ConnectivityKit';
 ```
 
+
+## MapMseProfile
+
+该实例表示蓝牙消息访问协议中的[MSE](../../connectivity/bluetooth/terminology.md#message-server-equipment-mse消息服务端)角色。
+- 该类继承于[BaseProfile](js-apis-bluetooth-map.md#baseprofile)，因此可以使用其父类中的方法。
+- 使用该类的接口前，需通过[createMapMseProfile](js-apis-bluetooth-map.md#mapcreatemapmseprofile)接口构造该类的实例。
+- 和该实例角色相对应的是[MCE](../../connectivity/bluetooth/terminology.md#message-client-equipment-mce消息客户端)角色。
 
 ### disconnect
 
@@ -46,10 +53,10 @@ disconnect(deviceId: string): void
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900004 | Profile not supported.                |
@@ -58,12 +65,11 @@ disconnect(deviceId: string): void
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let mapMseProfile = map.createMapMseProfile();
     mapMseProfile.disconnect('11:22:33:44:55:66');
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -98,10 +104,10 @@ setMessageAccessAuthorization(deviceId: string, authorization: AccessAuthorizati
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900004 | Profile not supported.                |
@@ -110,14 +116,13 @@ setMessageAccessAuthorization(deviceId: string, authorization: AccessAuthorizati
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let mapMseProfile = map.createMapMseProfile();
     mapMseProfile.setMessageAccessAuthorization('11:22:33:44:55:66', 0).then(() => {
         console.info('setMessageAccessAuthorization');
     });
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -151,10 +156,10 @@ getMessageAccessAuthorization(deviceId: string): Promise&lt;AccessAuthorization&
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900004 | Profile not supported.                |
@@ -163,13 +168,12 @@ getMessageAccessAuthorization(deviceId: string): Promise&lt;AccessAuthorization&
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let mapMseProfile = map.createMapMseProfile();
     mapMseProfile.getMessageAccessAuthorization('11:22:33:44:55:66').then((authorization) => {
         console.info('authorization ' + authorization);
     });
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```

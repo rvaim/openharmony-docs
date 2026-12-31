@@ -77,7 +77,7 @@ comparator的参数说明：
 
 ```ts
 // 默认构造
-let treeSet = new TreeSet<string | number | boolean | Object>();
+let defaultTreeSet = new TreeSet<string | number | boolean | Object>();
 ```
 
 ```ts
@@ -91,7 +91,7 @@ treeSet.add('d');
 treeSet.add('b');
 for (let value of treeSet) {
   console.info('value:', value);
-};
+}
 // value: a
 // value: b
 // value: c
@@ -578,7 +578,7 @@ forEach(callbackFn: (value?: T, key?: T, set?: TreeSet&lt;T&gt;) => void, thisAr
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| callbackFn | function | 是 | 遍历实例对象中每个元素时调用的回调函数，开发者可在回调中对元素及其下标进行自定义处理。 |
+| callbackFn | function | 是 | 遍历实例对象中每个元素时调用的回调函数，开发者可在回调中对元素进行自定义处理。 |
 | thisArg | Object | 否 | callbackFn被调用时用作this值。不传入时默认值为undefined。 |
 
 > **说明：**

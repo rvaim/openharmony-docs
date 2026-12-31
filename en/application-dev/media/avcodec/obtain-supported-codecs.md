@@ -13,7 +13,7 @@ status: active
 <!--Owner: @yang-xiaoyu5-->
 <!--Designer: @dpy2650-->
 <!--Tester: @cyakee-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=432e58c7972ea4224e531528ad046f773d50797a translatedAt=2026-12-07T07:44:47.104Z nl=1 -->
 
 Due to differences in sources, codec protocols, and device capabilities, the available codecs and their capabilities vary across different devices.

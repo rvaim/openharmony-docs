@@ -165,7 +165,7 @@
  
 - [ohos.permission.INPUT_RECORDING](restricted-permissions.md#ohospermissioninput_recording)
 
-- [ohos.permission.OPERATE_TEXT_ACROSS_APPLICATION](restricted-permissions.md#ohospermissionoperate_text_across_application)
+- [ohos.permission.OPERATE_TEXT_ACROSS_APPLICATION](permissions-for-all-manual-settings.md#ohospermissionoperate_text_across_application)
 
 ## 文件<sup>(deprecated)</sup>
 

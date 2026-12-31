@@ -1,3 +1,11 @@
+---
+kits: ["Network Kit / 网络服务"]
+description: "介绍如何使用HTTP协议与服务端通信，涵盖数据请求与流式传输、WebDAV操作、证书校验与锁定、网络安全配置等能力。"
+keywords: [HTTP, 数据上传, 数据下载, WebDAV, 证书校验, 证书锁定, 网络安全配置, 明文传输, HTTP拦截器, requestInStream]
+doctype: guide
+status: active
+---
+
 # 使用HTTP访问网络
 <!--Kit: Network Kit-->
 <!--Subsystem: Communication-->

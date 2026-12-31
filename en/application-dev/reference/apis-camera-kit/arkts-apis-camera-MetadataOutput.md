@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=ab379483f7b319f5501992a3331d72d41f294b31 translatedAt=2026-12-03T11:10:05.311Z pushedAt=2026-12-04T07:06:22.367Z nl=1 -->
 
 MetadataOutput implements metadata streams. It inherits from [CameraOutput](arkts-apis-camera-CameraOutput.md).

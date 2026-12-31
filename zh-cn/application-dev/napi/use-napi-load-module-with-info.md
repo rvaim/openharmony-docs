@@ -61,6 +61,13 @@ napi_status napi_load_module_with_info(napi_env env, const char* path, const cha
 
 ## 使用示例
 
+本文cpp部分示例代码所需引用的头文件如下：
+
+```cpp
+#include "napi/native_api.h"
+#include <string>
+```
+
 - **加载模块内文件路径**
 
 当加载文件中的模块时，如以下ArkTS代码：

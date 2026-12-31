@@ -1,10 +1,17 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过ArkTS接口实现监听系统压力等级变化，实现动态调整画质，平衡功耗、发热和系统负载，适用于长时间使用相机的场景。"
+keywords: [压力管控, 系统压力, systemPressureLevelChange, 帧率, 分辨率, 直播]
+doctype: guide
+status: active
+---
 # 压力管控(ArkTS)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 从API version 20开始，相机框架提供对系统压力等级的监听。
 

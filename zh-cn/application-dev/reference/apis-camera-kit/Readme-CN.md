@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 - ArkTS API<!--camera-arkts-->
   - @ohos.multimedia.camera (相机管理)<!--js-apis-camera-->
@@ -43,6 +43,8 @@
     - [Interface (PhotoOutput)](arkts-apis-camera-PhotoOutput.md)
     - [Interface (PhotoSession)](arkts-apis-camera-PhotoSession.md)
     - [Interface (PreviewOutput)](arkts-apis-camera-PreviewOutput.md)
+    - [Interface (SceneDetection)](arkts-apis-camera-SceneDetection.md)
+    - [Interface (SceneDetectionQuery)](arkts-apis-camera-SceneDetectionQuery.md)
     - [Interface (SecureSession)](arkts-apis-camera-SecureSession.md)
     - [Interface (Session)](arkts-apis-camera-Session.md)
     - [Interface (Stabilization)](arkts-apis-camera-Stabilization.md)

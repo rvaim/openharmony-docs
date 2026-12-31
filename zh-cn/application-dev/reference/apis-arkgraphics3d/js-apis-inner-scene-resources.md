@@ -95,7 +95,7 @@ function destroy(): void {
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| inputs | Record<string, number \| [Vec2](js-apis-inner-scene-types.md#vec2) \| [Vec3](js-apis-inner-scene-types.md#vec3) \| [Vec4](js-apis-inner-scene-types.md#vec4) \| [Image](js-apis-inner-scene-resources.md#image)> | 是 | 否 | 着色器输入。 |
+| inputs | Record<string, number \| [Vec2](js-apis-inner-scene-types.md#vec2) \| [Vec3](js-apis-inner-scene-types.md#vec3) \| [Vec4](js-apis-inner-scene-types.md#vec4) \| [Image](js-apis-inner-scene-resources.md#image)> | 是 | 否 | 着色器输入。键为着色器文件中自定义属性的名称或纹理槽名称，值为要设置的输入数据。具体类型对应关系及约束见[setShaderInputs()](#setshaderinputs23)的inputs参数说明。 |
 
 ### setShaderInputs<sup>23+</sup>
 
@@ -111,7 +111,7 @@ setShaderInputs(inputs: Record<string, number \| Vec2 \| Vec3 \| Vec4 \| Image>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ---- | ---- | ---- | ---- |
-| inputs | Record<string, number \| [Vec2](js-apis-inner-scene-types.md#vec2) \| [Vec3](js-apis-inner-scene-types.md#vec3) \| [Vec4](js-apis-inner-scene-types.md#vec4) \| Image> | 是 | 一个字符串到值的映射，用于设置着色器输入。 |
+| inputs | Record<string, number \| [Vec2](js-apis-inner-scene-types.md#vec2) \| [Vec3](js-apis-inner-scene-types.md#vec3) \| [Vec4](js-apis-inner-scene-types.md#vec4) \| [Image](js-apis-inner-scene-resources.md#image)> | 是 | 一个字符串到值的映射，用于设置着色器输入。number、Vec2、Vec3、Vec4类型的值对应着色器文件中[`customProperties`](../../graphics3d/arkgraphics3D-shader-resource.md#customproperties)声明的自定义属性，键需与该属性的[`name`](../../graphics3d/arkgraphics3D-shader-resource.md#name)一致；number对应float，Vec2、Vec3、Vec4分别对应vec2、vec3、vec4。Image类型的值用于设置纹理，键需为纹理槽名称与`_Image`组合的字符串（如`BASE_COLOR_Image`）。键与声明不一致时该输入将被忽略；类型不匹配时该输入不生效并输出警告日志。自定义属性的类型取值详见[.shader资源文件格式要求](../../graphics3d/arkgraphics3D-shader-resource.md)。 |
 
 **示例：**
 
@@ -143,9 +143,10 @@ function setShaderInputs(): void {
       material.colorShader = shader;
       // 设置shader输入
       material.colorShader.setShaderInputs({
-        "uTime": 1.0,
-        "uVelocity": {x: 1.0, y: 1.0, z:-1.0, w:-1.0},
-        "uTexture": image
+        // 键需与着色器文件中自定义属性的name一致，值类型需与该属性的类型匹配
+        "uTime": 1.0, // 对应着色器文件中float类型的自定义属性
+        "uVelocity": {x: 1.0, y: 1.0, z:-1.0, w:-1.0}, // 对应着色器文件中vec4类型的自定义属性
+        "BASE_COLOR_Image": image // 对应基础颜色纹理槽（BASE_COLOR）的贴图，键为槽名称加_Image
       });
     }
   });
@@ -235,8 +236,23 @@ function setShaderInputs(): void {
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
 | image | [Image](#image) \| null | 否 | 否 | 基于物理渲染（PBR）属性纹理贴图，用于表达材质的纹理信息。|
-| factor | [Vec4](js-apis-inner-scene-types.md#vec4) | 否 | 否 | 基于物理渲染（PBR）属性因子，不同属性不同含义。|
+| factor | [Vec4](js-apis-inner-scene-types.md#vec4) | 否 | 否 | 基于物理渲染（PBR）属性因子，各分量的含义随该属性在材质中的用途不同而不同，具体见下表。|
 | sampler | [Sampler](#sampler20) | 否 | 是 | 纹理贴图采样器，默认使用放大、缩小和mipmap过滤模式为线性过滤（LINEAR），纹理贴图U、V方向的寻址模式为重复（REPEAT）。|
+
+factor各分量的含义与默认值如下表所示，各属性名与[MetallicRoughnessMaterial](#metallicroughnessmaterial20)中的属性一致。
+
+| 属性名 | 分量含义 | 默认值 |
+| ---- | ---- | ---- |
+| baseColor | x、y、z为RGB颜色分量，w为透明度（alpha）分量，取值范围均为[0, 1]。 | (1, 1, 1, 1) |
+| normal | x为法线贴图的缩放系数，y、z、w未使用。 | (1, 0, 0, 0) |
+| material | y为粗糙度，z为金属度，w为反射度，x未使用，取值范围均为[0, 1]。 | (0, 1, 1, 0.04) |
+| emissive | x、y、z为自发光颜色的RGB分量，w为自发光强度，最终自发光颜色为RGB分量乘以w。 | (0, 0, 0, 1) |
+| ambientOcclusion | x为环境光遮蔽强度，y、z、w未使用。 | (1, 0, 0, 0) |
+| clearCoat | x为透明图层强度，y、z、w未使用。 | (0, 0, 0, 0) |
+| clearCoatRoughness | y为透明图层粗糙度，x、z、w未使用。 | (0, 0, 0, 0) |
+| clearCoatNormal | x为透明图层法线贴图的缩放系数，y、z、w未使用。 | (1, 0, 0, 0) |
+| sheen | x、y、z为光泽颜色的RGB分量，w为光泽粗糙度。 | (0, 0, 0, 0) |
+| specular | x、y、z为高光颜色的RGB分量，w为高光强度。 | (1, 1, 1, 1) |
 
 ## MetallicRoughnessMaterial<sup>20+</sup>
 
@@ -628,12 +644,12 @@ function finish(): void {
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
 | backgroundType | [EnvironmentBackgroundType](#environmentbackgroundtype) | 否 | 否 | 环境背景类型。 |
-| indirectDiffuseFactor | [Vec4](js-apis-inner-scene-types.md#vec4) | 否 | 否 | 间接散射系数。 |
-| indirectSpecularFactor | [Vec4](js-apis-inner-scene-types.md#vec4) | 否 | 否 | 间接反射系数。 |
-| environmentMapFactor | [Vec4](js-apis-inner-scene-types.md#vec4) | 否 | 否 | 环境地图系数。 |
+| indirectDiffuseFactor | [Vec4](js-apis-inner-scene-types.md#vec4) | 否 | 否 | 间接散射系数，x、y、z分量分别为红、绿、蓝颜色通道的系数，w分量为强度，默认值为(1, 1, 1, 1)。 |
+| indirectSpecularFactor | [Vec4](js-apis-inner-scene-types.md#vec4) | 否 | 否 | 间接反射系数，x、y、z分量分别为红、绿、蓝颜色通道的系数，w分量为强度，默认值为(1, 1, 1, 1)。 |
+| environmentMapFactor | [Vec4](js-apis-inner-scene-types.md#vec4) | 否 | 否 | 环境地图系数，x、y、z分量分别为红、绿、蓝颜色通道的系数，w分量为强度，默认值为(1, 1, 1, 1)。 |
 | environmentImage | [Image](#image) \| null | 否 | 是 | 环境图片，默认为undefined。 |
 | radianceImage | [Image](#image) \| null | 否 | 是 | 辐射图片，默认为undefined。 |
-| irradianceCoefficients | [Vec3](js-apis-inner-scene-types.md#vec3)[] | 否 | 是 | 辐射系数，默认为undefined。 |
+| irradianceCoefficients | [Vec3](js-apis-inner-scene-types.md#vec3)[] | 否 | 是 | 辐射系数，球谐（SH）系数数组，默认值为undefined。数组长度必须为9，依次对应L0、L1、L2三个频带（即0~2阶）共9个球谐基函数。各元素需预乘1/π。数组长度不为9时，该设置不生效。 |
 | environmentRotation<sup>23+</sup> | [Quaternion](js-apis-inner-scene-types.md#quaternion) | 否 | 是 | 环境光的旋转，默认为undefined，接收参数需为归一化后的四元数。<br>**模型约束：** 此接口仅可在Stage模型下使用。|
 
 ## Image

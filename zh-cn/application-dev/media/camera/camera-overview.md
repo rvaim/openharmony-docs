@@ -1,10 +1,17 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍Camera Kit的预览、拍照、录像等能力及相机设备、会话管理和输出管理三部分开发模型，适用于初次了解Camera Kit的场景。"
+keywords: [Camera Kit, 相机服务, 预览, 拍照, 录像, 会话管理]
+doctype: guide
+status: active
+---
 # Camera Kit简介
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 开发者通过调用Camera Kit（相机服务）提供的接口可以开发相机应用，应用通过访问和操作相机硬件，实现基础操作，如预览、拍照和录像；还可以通过接口组合完成更多操作，如控制闪光灯和曝光时间、对焦或调焦等。
 

@@ -1,3 +1,11 @@
+---
+kits: ["Network Kit / 网络服务"]
+description: "介绍如何基于VpnExtensionAbility开发三方VPN应用，涵盖扩展能力的启动与停止、生命周期管理、VpnConfig网络参数配置，并说明VPN运行时的界面显示要求。"
+keywords: [三方VPN, VpnExtensionAbility, VpnConfig, VPN配置, 生命周期, VPN应用]
+doctype: guide
+status: active
+---
+
 # 连接VPN
 <!--Kit: Network Kit-->
 <!--Subsystem: Communication-->

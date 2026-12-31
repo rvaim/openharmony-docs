@@ -12,15 +12,15 @@ status: active
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 图片编码指将PixelMap压缩成不同格式的图片文件，用于保存和传输。
 
-支持使用[PackToData](../../reference/apis-image-kit/arkts-apis-image-ImagePacker.md#packtodata13-1)和[PackToFile](../../reference/apis-image-kit/arkts-apis-image-ImagePacker.md#packtofile11-2)将[PixelMap](../../reference/apis-image-kit/arkts-apis-image-PixelMap.md)编码为JPEG、WebP、PNG、HEIC和TIFF格式。
+支持使用[packToData](../../reference/apis-image-kit/arkts-apis-image-ImagePacker.md#packtodata13-1)和[packToFile](../../reference/apis-image-kit/arkts-apis-image-ImagePacker.md#packtofile13)将[PixelMap](../../reference/apis-image-kit/arkts-apis-image-PixelMap.md)编码为JPEG、WebP、PNG、HEIC和TIFF格式。
 
-从API version 18开始，支持使用[PackToDataFromPixelmapSequence](../../reference/apis-image-kit/arkts-apis-image-ImagePacker.md#packtodatafrompixelmapsequence18)和[PackToFileFromPixelmapSequence](../../reference/apis-image-kit/arkts-apis-image-ImagePacker.md#packtofilefrompixelmapsequence18)将多个PixelMap编码为GIF格式。
+从API version 18开始，支持使用[packToDataFromPixelmapSequence](../../reference/apis-image-kit/arkts-apis-image-ImagePacker.md#packtodatafrompixelmapsequence18)和[packToFileFromPixelmapSequence](../../reference/apis-image-kit/arkts-apis-image-ImagePacker.md#packtofilefrompixelmapsequence18)将多个PixelMap编码为GIF格式。
 
-从API版本26.0.0开始，支持使用[PackBinaryImageToTiffFile](../../reference/apis-image-kit/arkts-apis-image-ImagePacker.md#packbinaryimagetotifffile)和[PackBinaryImageToTiffData](../../reference/apis-image-kit/arkts-apis-image-ImagePacker.md#packbinaryimagetotiffdata)将二值图像数据编码为TIFF格式。
+从API版本26.0.0开始，支持使用[packBinaryImageToTiffFile](../../reference/apis-image-kit/arkts-apis-image-ImagePacker.md#packbinaryimagetotifffile)和[packBinaryImageToTiffData](../../reference/apis-image-kit/arkts-apis-image-ImagePacker.md#packbinaryimagetotiffdata)将二值图像数据编码为TIFF格式。
 
 ## 开发步骤
 
@@ -30,7 +30,7 @@ status: active
 
 1. 导入相关模块包。
    
-   <!-- @[encodingPixelMap_import](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/pages/EncodingPixelMap.ets) -->    
+   <!-- @[encodingPixelMap_import](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/pages/EncodingPixelMap.ets) -->      
    
    ``` TypeScript
    // 导入相关模块。
@@ -40,6 +40,7 @@ status: active
    import { fileIo } from '@kit.CoreFileKit';
    import { resourceManager } from '@kit.LocalizationKit';
    ```
+   
 
 2. 设置编码选项[PackingOption](../../reference/apis-image-kit/arkts-apis-image-i.md#packingoption)。
    
@@ -61,7 +62,7 @@ status: active
    packOpts.desiredDynamicRange = image.PackingDynamicRange.AUTO;
    ```
 
-3. 封装函数，传入imageSource或pixelMap，使用[packToData](../../reference/apis-image-kit/arkts-apis-image-ImagePacker.md#packtodata13)接口编码到ArrayBuffer，或使用[packToFile](../../reference/apis-image-kit/arkts-apis-image-ImagePacker.md#packtofile11)接口编码到文件。
+3. 封装函数，传入imageSource或pixelMap，使用[packToData](../../reference/apis-image-kit/arkts-apis-image-ImagePacker.md#packtodata13)接口编码到ArrayBuffer，或使用[packToFile](../../reference/apis-image-kit/arkts-apis-image-ImagePacker.md#packtofile13)接口编码到文件。
    
    > **说明：**
    >
@@ -75,7 +76,7 @@ status: active
      ```
    
    - pixelMap编码到ArrayBuffer。
-     <!-- @[packToData_pixelMap](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/CodecUtility.ets) -->   
+     <!-- @[packToData_pixelMap](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/CodecUtility.ets) -->     
      
      ``` TypeScript
      async function packToDataFromPixelMap(pixelMap : image.PixelMap) {
@@ -86,7 +87,7 @@ status: active
        packOpts.desiredDynamicRange = image.PackingDynamicRange.AUTO;
        try{
          let data = await imagePackerApi.packToData(pixelMap, packOpts);
-         // data 为编码获取到的文件流，写入文件保存即可得到一张图片。
+         // data为编码获取到的文件流，写入文件保存即可得到一张图片。
          copyData = new ArrayBuffer(0);
          copyData = data;
        } catch (error) {

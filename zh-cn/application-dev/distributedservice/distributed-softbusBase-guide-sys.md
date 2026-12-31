@@ -14,7 +14,7 @@
 
 ### 实现原理
 
-设备感知能力基于 BLE 广播/扫描实现，无需设备预先组网。广播端通过 `startPerceptionAdv` 携带自定义数据广播自身，扫描端通过 `startPerceptionScan` 发现周边感知设备，并经 `getPerceptionDeviceList` 获取设备列表。广播端在协同唤醒等短时高频场景可调用 `setPerceptionAdvHighFreq` 切换高频 10 秒。
+设备感知能力基于 BLE 广播/扫描实现，无需设备预先组网。广播端通过 `startPerceptionAdv()` 携带自定义数据广播自身，扫描端通过 `startPerceptionScan()` 发现周边感知设备，并经 `getPerceptionDeviceList()` 获取设备列表。广播端在协同唤醒等短时高频场景可调用 `setPerceptionAdvHighFreq()` 切换高频 10 秒。
 
 应用通过感知类型（`PerceptionType`）区分业务场景（如协同唤醒），通过保活周期（`PerceptionCycle`）控制扫描功耗档位。
 
@@ -35,7 +35,7 @@
 ### 搭建环境
 
 1. 在开发 PC 上安装 [DevEco Studio](https://developer.huawei.com/consumer/cn/download/deveco-studio)，版本要求在 26.0.0 及以上。
-2. 将 full-SDK 更新到 API 版本 26.0.1 或以上，具体操作参见[更新指南](../tools/openharmony-sdk-upgrade-assistant.md)。
+2. 将 full-SDK 更新到 API 版本 26.0.1 或以上。
 3. 用 USB 线缆将调测设备连接到开发 PC。
 4. 确保设备已开启蓝牙。
 

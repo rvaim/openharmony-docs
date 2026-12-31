@@ -24,7 +24,7 @@ import { hfp } from '@kit.ConnectivityKit';
 
 ## HandsFreeAudioGatewayProfile
 
-该实例表示蓝牙通话音频中的[HFP AG](../../connectivity/bluetooth/terminology.md#hands-free-audio-gateway-hfp-ag音频网关)角色‌。
+该实例表示蓝牙通话音频中的[HFP AG](../../connectivity/bluetooth/terminology.md#hands-free-audio-gateway-hfp-ag音频网关)角色。
 - 该类继承于[BaseProfile](js-apis-bluetooth-hfp.md#baseprofile)，因此可以使用其父类中的方法。
 - 使用该类的接口前，需通过[createHfpAgProfile](js-apis-bluetooth-hfp.md#hfpcreatehfpagprofile)接口构造该类的实例。
 - 和该实例角色相对应的是[HF](../../connectivity/bluetooth/terminology.md#hands-free-unit-hf免提设备)角色。
@@ -38,7 +38,7 @@ connect(deviceId: string): void
 
 连接设备的HFP服务。例如，在车载通话、蓝牙耳机等免提通话场景中，可通过此接口主动建立与远端设备的HFP连接。
 
-需要通过[BaseProfile.on('connectionStateChange')](js-apis-bluetooth-baseProfile.md#baseprofileonconnectionstatechange)接口注册回调，来感知设备的HFP Profile的连接状态变化。
+需要通过[BaseProfile.on('connectionStateChange')](js-apis-bluetooth-baseProfile.md#onconnectionstatechange)接口注册回调，来感知设备的HFP Profile的连接状态变化。
 
 **系统接口**：此接口为系统接口。
 
@@ -58,24 +58,23 @@ connect(deviceId: string): void
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900004 | Profile not supported.                |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let hfpAg = hfp.createHfpAgProfile();
     hfpAg.connect('11:22:33:44:55:66');
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -86,7 +85,7 @@ disconnect(deviceId: string): void
 
 断开连接设备的HFP服务。例如，在用户主动断开蓝牙耳机或车载设备的免提通话连接时使用。
 
-需要通过[BaseProfile.on('connectionStateChange')](js-apis-bluetooth-baseProfile.md#baseprofileonconnectionstatechange)接口注册回调，来感知设备的HFP Profile的连接状态变化。
+需要通过[BaseProfile.on('connectionStateChange')](js-apis-bluetooth-baseProfile.md#onconnectionstatechange)接口注册回调，来感知设备的HFP Profile的连接状态变化。
 
 **系统接口**：此接口为系统接口。
 
@@ -106,36 +105,35 @@ disconnect(deviceId: string): void
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900004 | Profile not supported.                |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let hfpAg = hfp.createHfpAgProfile();
     hfpAg.disconnect('11:22:33:44:55:66');
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
 
 ## HandsFreeHfProfile
 
-该实例表示蓝牙通话音频中的[HF](../../connectivity/bluetooth/terminology.md#hands-free-unit-hf免提设备)角色‌。
+该实例表示蓝牙通话音频中的[HF](../../connectivity/bluetooth/terminology.md#hands-free-unit-hf免提设备)角色。
 - 该类继承于[BaseProfile](js-apis-bluetooth-hfp.md#baseprofile)，因此可以使用其父类中的方法。
 - 使用该类的接口前，需通过[createHfpHfProfile](js-apis-bluetooth-hfp.md#hfpcreatehfphfprofile)接口构造该类的实例。
 - 和该实例角色相对应的是[HFP AG](../../connectivity/bluetooth/terminology.md#hands-free-audio-gateway-hfp-ag音频网关)角色。
 
-**起始版本**： 26.0.0
+**起始版本**：26.0.0
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
@@ -148,9 +146,9 @@ connect(deviceId: string): void
 
 连接设备的HFP服务。例如，在蓝牙耳机或车载设备需要主动连接手机以进行免提通话时使用。
 
-需要通过[BaseProfile.on('connectionStateChange')](js-apis-bluetooth-baseProfile.md#baseprofileonconnectionstatechange)接口注册回调，感知设备的HFP Profile的连接状态变化。
+需要通过[BaseProfile.on('connectionStateChange')](js-apis-bluetooth-baseProfile.md#onconnectionstatechange)接口注册回调，感知设备的HFP Profile的连接状态变化。
 
-**起始版本**： 26.0.0
+**起始版本**：26.0.0
 
 **系统接口**：此接口为系统接口。
 
@@ -172,15 +170,15 @@ connect(deviceId: string): void
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900004 | Profile not supported.                |
 |2900099 | Internal system error. For example, IPC error.     |
 
-**示例**：
+**示例：**
 
 ```js
 try {
@@ -198,9 +196,9 @@ disconnect(deviceId: string): void
 
 断开连接设备的HFP服务。
 
-需要通过[BaseProfile.on('connectionStateChange')](js-apis-bluetooth-baseProfile.md#baseprofileonconnectionstatechange)接口注册回调，感知设备的HFP Profile的连接状态变化。
+需要通过[BaseProfile.on('connectionStateChange')](js-apis-bluetooth-baseProfile.md#onconnectionstatechange)接口注册回调，感知设备的HFP Profile的连接状态变化。
 
-**起始版本**： 26.0.0
+**起始版本**：26.0.0
 
 **系统接口**：此接口为系统接口。
 
@@ -222,15 +220,15 @@ disconnect(deviceId: string): void
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900004 | Profile not supported.                |
 |2900099 | Internal system error. For example, IPC error.          |
 
-**示例**：
+**示例：**
 
 ```js
 try {

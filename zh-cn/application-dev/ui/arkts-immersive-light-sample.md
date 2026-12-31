@@ -1,18 +1,18 @@
 # 沉浸光感典型场景
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @tsj_20201-->
+<!--Owner: @hehongyang3-->
 <!--Designer: @zhanghaibo0-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
 
-本文档提供沉浸光感两个典型场景的开发指导，包括搜索框标题栏效果和内容区标题栏开启沉浸光感。
+本文档提供沉浸光感两个典型场景的开发指导，包括搜索框标题栏开启沉浸光感和内容区标题栏开启沉浸光感。
 
 > **说明：**
 >
-> 沉浸光感的实际显示效果与设备算力挡位、用户在系统设置中的沉浸光感强弱配置相关，会随二者自适应调整。本文档中示例的效果描述基于支持沉浸式材质的高算力设备；在其他设备上运行示例时，实际显示效果可能与文中描述存在差异。
+> 沉浸光感的实际显示效果与设备算力档位、用户在系统设置中的沉浸光感强弱配置相关，会随二者自适应调整。本文档中示例的效果描述基于支持沉浸式材质的高算力设备；在其他设备上运行示例时，实际显示效果可能与文中描述存在差异。
 
-## 搜索框标题栏效果
+## 搜索框标题栏开启沉浸光感
 
 在信息浏览类应用（如新闻、贴吧、小说阅读等应用）的场景中，用户上滑首页内容区后，标题栏显示范围可随之缩小，同时通过沉浸光感提升标题栏的交互体验。
 
@@ -21,7 +21,7 @@
    ```TypeScript
    @Entry
    @ComponentV2
-   struct BestPractise {
+   struct BestPractice {
      @Local currentTab: number = 0
      exploreStack: NavPathStack = new NavPathStack()
      gameStack: NavPathStack = new NavPathStack()

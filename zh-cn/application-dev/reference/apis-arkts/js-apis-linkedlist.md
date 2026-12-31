@@ -107,22 +107,22 @@ add(element: T): boolean
 
 ```ts
 let linkedList = new LinkedList<string | number | boolean | object>();
-let result = linkedList.add("a");
-console.info("result = ", result); // result =  true
-let result1 = linkedList.add(1);
-console.info("result = ", result1); // result =  true
+let addStringResult = linkedList.add("a");
+console.info("add string result:", addStringResult);  // true
+let addNumberResult = linkedList.add(1);
+console.info("add number result:", addNumberResult);  // true
 let numArray = [1, 2, 3];
-let result2 = linkedList.add(numArray);
-console.info("result = ", result2); // result =  true
+let addArrayResult = linkedList.add(numArray);
+console.info("add array result:", addArrayResult);  // true
 class PersonInfo {
   name: string = '';
   age: string = '';
 }
 let personInfo: PersonInfo = {name : "Dylan", age : "13"};
-let result3 = linkedList.add(personInfo);
-console.info("result = ", result3); // result =  true
-let result4 = linkedList.add(false);
-console.info("result = ", result4); // result =  true
+let addObjectResult = linkedList.add(personInfo);
+console.info("add object result:", addObjectResult);  // true
+let addBooleanResult = linkedList.add(false);
+console.info("add boolean result:", addBooleanResult);  // true
 ```
 
 ### addFirst

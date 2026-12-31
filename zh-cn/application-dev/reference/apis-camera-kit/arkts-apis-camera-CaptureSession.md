@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 拍照会话类，保存一次相机运行所需要的所有资源[CameraInput](arkts-apis-camera-CameraInput.md)、[CameraOutput](arkts-apis-camera-CameraOutput.md)，并向相机设备申请完成相机功能(录像，拍照)。
 
@@ -288,21 +288,6 @@ removeOutput(cameraOutput: CameraOutput): void
 | 7400101                |  Parameter missing or parameter type incorrect.        |
 | 7400102                |  Operation not allowed.                                  |
 
-**示例：**
-
-```ts
-import { BusinessError } from '@kit.BasicServicesKit';
-
-function removeOutput(captureSession: camera.CaptureSession, previewOutput: camera.PreviewOutput): void {
-  try {
-    captureSession.removeOutput(previewOutput);
-  } catch (error) {
-    // 失败返回错误码error.code并处理。
-    let err = error as BusinessError;
-    console.error(`The removeOutput call failed. error code: ${err.code}`);
-  }
-}
-```
 
 ## start<sup>(deprecated)</sup>
 
@@ -709,23 +694,6 @@ getFlashMode(): FlashMode
 | --------------- | --------------- |
 | 7400103                |  Session not config.                                   |
 
-**示例：**
-
-```ts
-import { BusinessError } from '@kit.BasicServicesKit';
-
-function getFlashMode(captureSession: camera.CaptureSession): camera.FlashMode | undefined {
-  let flashMode: camera.FlashMode | undefined = undefined;
-  try {
-    flashMode = captureSession.getFlashMode();
-  } catch (error) {
-    // 失败返回错误码error.code并处理。
-    let err = error as BusinessError;
-    console.error(`The getFlashMode call failed.error code: ${err.code}`);
-  }
-  return flashMode;
-}
-```
 
 ## isExposureModeSupported<sup>(deprecated)</sup>
 

@@ -1,10 +1,17 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过NDK接口实现创建相机会话、配置会话与模式、启动并控制会话，适用于开发相机功能的准备场景。"
+keywords: [会话管理, NDK, 相机会话, 输入输出流, commitConfig, 会话切换]
+doctype: guide
+status: active
+---
 # 会话管理(C/C++)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 相机使用预览、拍照、录像、元数据功能前，均需要创建相机会话。
 

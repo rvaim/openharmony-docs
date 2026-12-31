@@ -48,7 +48,7 @@ Native Messaging的错误列表。
 
 ## WebExtensionConnectionCallback
 
-作为连接网络原生消息扩展时的输入参数，它用于接收连接期间的状态变化。
+作为连接原生消息扩展时的输入参数，它用于接收连接期间的状态变化。
 
 **系统能力:** SystemCapability.Web.Webview.Core
 
@@ -69,10 +69,9 @@ onConnect(connection: ConnectionNativeInfo): void
 
 **示例:**
 ```ts
-import { UIAbility, Want } from '@kit.AbilityKit';
+import { UIAbility, Want, common } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { webNativeMessagingExtensionManager } from '@kit.ArkWeb';
-import { common } from '@kit.AbilityKit';
 
 export default class EntryAbility extends UIAbility {
   onForeground() {
@@ -128,10 +127,9 @@ onDisconnect(connection: ConnectionNativeInfo): void
 
 **示例:**
 ```ts
-import { UIAbility, Want } from '@kit.AbilityKit';
+import { UIAbility, Want, common } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { webNativeMessagingExtensionManager } from '@kit.ArkWeb';
-import { common } from '@kit.AbilityKit';
 
 export default class EntryAbility extends UIAbility {
   onForeground() {
@@ -188,10 +186,9 @@ onFailed(code: NmErrorCode, errMsg: string): void
 
 **示例:**
 ```ts
-import { UIAbility, Want } from '@kit.AbilityKit';
+import { UIAbility, Want, common } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { webNativeMessagingExtensionManager } from '@kit.ArkWeb';
-import { common } from '@kit.AbilityKit';
 
 export default class EntryAbility extends UIAbility {
   onForeground() {
@@ -261,14 +258,13 @@ connectNative(context: UIAbilityContext, want: Want, callback: WebExtensionConne
 
 | 错误码ID | 错误信息 |
 |----------|----------|
-| 801 | Capability not supported. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 
 **示例:**
 ```ts
-import { UIAbility, Want } from '@kit.AbilityKit';
+import { UIAbility, Want, common } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { webNativeMessagingExtensionManager } from '@kit.ArkWeb';
-import { common } from '@kit.AbilityKit';
 
 export default class EntryAbility extends UIAbility {
   onForeground() {
@@ -336,8 +332,8 @@ disconnectNative(connectionId: number): Promise&lt;void&gt;
 
 | 错误码ID | 错误信息 |
 |----------|----------|
-| 201 | Permission verification failed. |
-| 801 | Capability not supported. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 16000011 | The context does not exist. |
 | 16000050 | Internal error. Possible causes: 1. Failed to connect to the system service; 2. The system service failed to communicate with dependency module. |
 

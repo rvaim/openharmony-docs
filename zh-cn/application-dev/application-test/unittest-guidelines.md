@@ -1186,7 +1186,7 @@ class ClassName {
 export default function staticTest() {
   describe('privateTest', () => {
     it('private_001', 0, () => {
-      let claser: ClassName = new ClassName(); 
+      let claser: ClassName = new ClassName();
       let really_result = claser.method(123);
       expect(really_result).assertEqual(123);
       // 1.创建MockKit对象
@@ -1226,7 +1226,7 @@ class ClassName {
 export default function staticTest() {
   describe('propertyTest', () => {
     it('property_001', 0, () => {
-      let claser: ClassName = new ClassName(); 
+      let claser: ClassName = new ClassName();
       let data = claser.data;
       expect(data).assertEqual(1);
       let priData = claser.method();
@@ -1415,18 +1415,18 @@ export default class TestAbility extends UIAbility {
 
  ``` TypeScript
  import { describe, it } from '@ohos/hypium';
- 
+
  export default function abilityTest() {
    describe('AbilityTest', () => {
      it('testDataDriverAsync', 0, async (done: Function, data: ParamObj) => {
        done();
      });
- 
+
      it('testDataDriver', 0, () => {
      });
    })
  }
- 
+
  interface ParamObj {
    name: string,
    value: string

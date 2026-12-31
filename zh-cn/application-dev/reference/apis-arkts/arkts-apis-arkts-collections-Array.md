@@ -411,7 +411,7 @@ console.info(copied.toString()); // 预期输出： 1, 2, 3, 2, 3, 6, 7, 8
 
 lastIndexOf(searchElement: T, fromIndex?: number): number
 
-返回ArkTS Array实例中最后一次出现searchElement的索引，如果对象不包含，则为-1。
+返回ArkTS Array实例中最后一次出现指定值的索引。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 
@@ -421,14 +421,14 @@ lastIndexOf(searchElement: T, fromIndex?: number): number
 
 | 参数名           | 类型     | 必填  | 说明                                                                                |
 | ------------- | ------ | --- | --------------------------------------------------------------------------------- |
-| searchElement | T | 是   | 待索引的值。                                                                            |
+| searchElement | T | 是   | 要搜索的值。 |
 | fromIndex     | number | 否   | 搜索的起始下标。默认值为ArkTS Array长度减1（即从末尾开始）。如果下标大于等于ArkTS Array的长度，则返回-1。如果fromIndex < 0，则会从fromIndex + array.length位置开始搜索。 |
 
 **返回值：**
 
 | 类型     | 说明                      |
 | ------ | ----------------------- |
-| number | 数组中元素的最后一个索引；没有找到，则返回-1。 |
+| number | 元素最后一次出现的索引；如果不存在，则返回-1。 |
 
 **错误码：**
 
@@ -1630,7 +1630,7 @@ toLocaleString(): string
 **示例：**
 
 ```ts
-// 当前应用所在系统为法国地区
+// 当前应用所在系统为美国地区
 let array = new collections.Array<number | string>(1000, 'Test', 53621);
 let stringArray = array.toLocaleString();
 console.info(stringArray); // 预期输出：1,000,Test,53,621
@@ -1965,7 +1965,7 @@ for (let item of array) {
 
 | 参数名    | 类型   | 必填 | 说明                                                            |
 | ----- | ------ | ---- | ------------------------------------------------------------------ |
-| index | number | 是   | 所需代码元素的从零开始的索引。当index<0 或者index>=length，则会抛出错误。 |
+| index | number | 是   | 要返回元素的索引（从零开始）。当传入的index小于0或大于等于length的值时，将抛出错误。 |
 
 **返回值：**
 

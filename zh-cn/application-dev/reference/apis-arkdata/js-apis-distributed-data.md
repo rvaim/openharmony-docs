@@ -2713,23 +2713,6 @@ rollback(callback: AsyncCallback&lt;void&gt;): void
 | -----  | ------  | ----  | ----------------------- |
 | callback  |AsyncCallback&lt;void&gt; | 是    |回调函数。  |
 
-**示例：**
-
-```js
-let kvStore;
-try {
-    kvStore.rollback(function (err,data) {
-        if (err == undefined) {
-            console.info('commit success');
-        } else {
-            console.error('commit fail');
-        }
-    });
-}catch(e) {
-    console.error('Rollback e ' + e);
-}
-```
-
 
 ### rollback<sup>8+</sup>
 
@@ -2883,23 +2866,6 @@ setSyncRange(localLabels: string[], remoteSupportLabels: string[]): Promise&lt;v
 | 类型    | 说明       |
 | ------  | -------   |
 | Promise&lt;void&gt; |无返回结果的Promise对象。|
-
-**示例：**
-
-```js
-let kvStore;
-try {
-    const localLabels = ['A', 'B'];
-    const remoteSupportLabels = ['C', 'D'];
-    kvStore.setSyncRange(localLabels, remoteSupportLabels).then((err) => {
-        console.info('setSyncRange success');
-    }).catch((err) => {
-        console.error('delete fail ' + err);
-    });
-}catch(e) {
-    console.error('SetSyncRange e ' + e);
-}
-```
 
 
 ## SubscribeType
@@ -3489,36 +3455,6 @@ getResultSize(query: Query, callback: AsyncCallback&lt;number&gt;): void
 | query  |[Query](#query8)   | 是    |表示查询对象。         |
 | callback  |AsyncCallback&lt;number&gt;   | 是    |回调函数。返回与指定Query对象匹配的结果数。         |
 
-**示例：**
-
-```js
-let kvStore;
-try {
-    let entries = [];
-    for (var i = 0; i < 10; i++) {
-        var key = 'batch_test_string_key';
-        var entry = {
-            key : key + i,
-            value : {
-                type : distributedData.ValueType.STRING,
-                value : 'batch_test_string_value'
-            }
-        }
-        entries.push(entry);
-    }
-    kvStore.putBatch(entries, async function (err, data) {
-        console.info('putBatch success');
-        const query = new distributedData.Query();
-        query.prefixKey("batch_test");
-        kvStore.getResultSize(query, async function (err, resultSize) {
-            console.info('getResultSet succeed.');
-        });
-    });
-} catch(e) {
-    console.error('GetResultSize e ' + e);
-}
-```
-
 
 ### getResultSize<sup>8+</sup>
 
@@ -3539,40 +3475,6 @@ getResultSize(query: Query): Promise&lt;number&gt;
 | 类型    | 说明       |
 | ------  | -------   |
 |Promise&lt;number&gt; |Promise对象。获取与指定Query对象匹配的结果数。|
-
-**示例：**
-
-```js
-let kvStore;
-try {
-    let entries = [];
-    for (var i = 0; i < 10; i++) {
-        var key = 'batch_test_string_key';
-        var entry = {
-            key : key + i,
-            value : {
-                type : distributedData.ValueType.STRING,
-                value : 'batch_test_string_value'
-            }
-        }
-        entries.push(entry);
-    }
-    kvStore.putBatch(entries).then(async (err) => {
-        console.info('putBatch success');
-    }).catch((err) => {
-        console.error('putBatch fail ' + JSON.stringify(err));
-    });
-    const query = new distributedData.Query();
-    query.prefixKey("batch_test");
-    kvStore.getResultSize(query).then((resultSize) => {
-        console.info('getResultSet succeed.');
-    }).catch((err) => {
-        console.error('getResultSet failed: ' + JSON.stringify(err));
-    });
-}catch(e) {
-    console.error('GetResultSize e ' + e);
-}
-```
 
 
 ### removeDeviceData<sup>8+</sup>
@@ -4370,36 +4272,6 @@ getResultSize(query: Query, callback: AsyncCallback&lt;number&gt;): void
 | query     |[Query](#query8)       | 是    |表示查询对象。    |
 | callback  |AsyncCallback&lt;number&gt;  | 是    |回调函数，返回与指定Query对象匹配的结果数。    |
 
-**示例：**
-
-```js
-let kvStore;
-try {
-    let entries = [];
-    for (var i = 0; i < 10; i++) {
-        var key = 'batch_test_string_key';
-        var entry = {
-            key : key + i,
-            value : {
-                type : distributedData.ValueType.STRING,
-                value : 'batch_test_string_value'
-            }
-        }
-        entries.push(entry);
-    }
-    kvStore.putBatch(entries, async function (err, data) {
-        console.info('putBatch success');
-        const query = new distributedData.Query();
-        query.prefixKey("batch_test");
-        kvStore.getResultSize(query, async function (err, resultSize) {
-            console.info('getResultSet succeed.');
-        });
-    });
-} catch(e) {
-    console.error('GetResultSize e ' + e);
-}
-```
-
 
 ### getResultSize<sup>8+</sup>
 
@@ -4420,40 +4292,6 @@ getResultSize(query: Query): Promise&lt;number&gt;
 | 类型    | 说明       |
 | ------  | -------   |
 |Promise&lt;number&gt; |Promise对象。返回与指定Query对象匹配的结果数。|
-
-**示例：**
-
-```js
-let kvStore;
-try {
-    let entries = [];
-    for (var i = 0; i < 10; i++) {
-        var key = 'batch_test_string_key';
-        var entry = {
-            key : key + i,
-            value : {
-                type : distributedData.ValueType.STRING,
-                value : 'batch_test_string_value'
-            }
-        }
-        entries.push(entry);
-    }
-    kvStore.putBatch(entries).then(async (err) => {
-        console.info('putBatch success');
-    }).catch((err) => {
-        console.error('putBatch fail ' + JSON.stringify(err));
-    });
-    const query = new distributedData.Query();
-    query.prefixKey("batch_test");
-    kvStore.getResultSize(query).then((resultSize) => {
-        console.info('getResultSet succeed.');
-    }).catch((err) => {
-        console.error('getResultSet failed: ' + JSON.stringify(err));
-    });
-}catch(e) {
-    console.error('GetResultSize e ' + e);
-}
-```
 
 
 ### getResultSize<sup>8+</sup>

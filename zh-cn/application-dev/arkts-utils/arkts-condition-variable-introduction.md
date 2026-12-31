@@ -30,6 +30,7 @@ ArkTS语言支持异步操作，从API version 18开始支持异步任务的等�
    
    ``` TypeScript
    import { ArkTSUtils, taskpool } from '@kit.ArkTS';
+   import { BusinessError } from '@kit.BasicServicesKit';
    
    @Concurrent
    function notifyAll(conditionVariable: ArkTSUtils.locks.ConditionVariable) {
@@ -70,11 +71,15 @@ ArkTS语言支持异步操作，从API version 18开始支持异步任务的等�
                // 创建conditionVariable对象。
                const conditionVariable: ArkTSUtils.locks.ConditionVariable = new ArkTSUtils.locks.ConditionVariable();
                // 将实例conditionVariable传递给wait线程。
-               taskpool.execute(wait, conditionVariable);
+               taskpool.execute(wait, conditionVariable).catch((e: BusinessError) => {
+                 console.error(`wait task failed, code: ${e.code}, message: ${e.message}`);
+               });
                // 将实例conditionVariable传递给notifyAll线程，唤醒wait线程，日志输出"TaskPool Thread Wait: success"。
                await taskpool.execute(notifyAll, conditionVariable);
                // 将实例conditionVariable传递给waitFor线程。
-               taskpool.execute(waitFor, conditionVariable);
+               taskpool.execute(waitFor, conditionVariable).catch((e: BusinessError) => {
+                 console.error(`waitFor task failed, code: ${e.code}, message: ${e.message}`);
+               });
                // 将实例conditionVariable传递给notifyOne线程，唤醒waitFor线程，日志输出"TaskPool Thread WaitFor: success"。
                await taskpool.execute(notifyOne, conditionVariable);
    
@@ -82,11 +87,15 @@ ArkTS语言支持异步操作，从API version 18开始支持异步任务的等�
                const conditionVariableRequest: ArkTSUtils.locks.ConditionVariable =
                  ArkTSUtils.locks.ConditionVariable.request('Request1');
                // 将实例conditionVariableRequest传递给wait线程。
-               taskpool.execute(wait, conditionVariableRequest);
+               taskpool.execute(wait, conditionVariableRequest).catch((e: BusinessError) => {
+                 console.error(`wait task failed, code: ${e.code}, message: ${e.message}`);
+               });
                // 将实例conditionVariableRequest传递给notifyAll线程，唤醒wait线程，日志输出"TaskPool Thread Wait: success"。
                await taskpool.execute(notifyAll, conditionVariableRequest);
                // 将实例conditionVariableRequest传递给waitFor线程。
-               taskpool.execute(waitFor, conditionVariableRequest);
+               taskpool.execute(waitFor, conditionVariableRequest).catch((e: BusinessError) => {
+                 console.error(`waitFor task failed, code: ${e.code}, message: ${e.message}`);
+               });
                // 将实例conditionVariableRequest传递给notifyOne线程，唤醒waitFor线程，日志输出"TaskPool Thread WaitFor: success"。
                await taskpool.execute(notifyOne, conditionVariableRequest);
              })
@@ -97,5 +106,9 @@ ArkTS语言支持异步操作，从API version 18开始支持异步任务的等�
      }
    }
    ```
+
+   > **说明：**
+   >
+   > 条件变量的唤醒通知不会缓存：若notify任务先于wait()执行，唤醒信号将丢失。wait()不设超时，未收到唤醒会持续等待。taskpool中相同优先级的任务按提交顺序执行（默认优先级为MEDIUM），但若wait任务尚未进入等待，notify仍可能先执行。因此需超时保护时应使用waitFor()并传入合理超时时间，避免任务长时间阻塞。
 
 

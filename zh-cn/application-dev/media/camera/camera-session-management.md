@@ -1,10 +1,17 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过ArkTS接口实现创建、配置、启动并控制相机会话，适用于开发相机功能的准备场景。"
+keywords: [会话管理, createSession, Session, 输入输出流, commitConfig, 会话切换]
+doctype: guide
+status: active
+---
 # 会话管理(ArkTS)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 相机使用预览、拍照、录像、元数据功能前，均需要创建相机会话。
 

@@ -11,7 +11,7 @@ status: active
 <!--Owner: @hanzhengshi-->
 <!--Designer: @chris2981-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 使用[AVMetadataExtractor](media-kit-intro.md#avmetadataextractor)可以实现从本地或网络媒体资源中获取元数据，如编码格式、分辨率、音频专辑封面和视频缩略图等。本指南将以获取一个媒体资源的元数据作为示例，向开发者讲解AVMetadataExtractor元数据相关功能。
 

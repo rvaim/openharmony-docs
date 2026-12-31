@@ -1,10 +1,17 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过NDK接口实现录像的完整流程，包括获取输出流能力、创建录像流与释放资源，适用于录像功能的开发场景。"
+keywords: [录像, NDK, 录像流, VideoOutput, 视频保存]
+doctype: guide
+status: active
+---
 # 录像实践(C/C++)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 在开发相机应用时，需要先[申请相关权限](camera-preparation.md)。
 
@@ -276,7 +283,7 @@
             return;
         }
 
-        // 创建预览输出流，其中参数 surfaceId 参考下面 XComponent 组件，预览流为XComponent组件提供的surface。
+        // 创建预览输出流。
         ret = OH_CameraManager_CreatePreviewOutput(cameraManager, previewProfile, previewSurfaceId, &previewOutput);
         if (previewProfile == nullptr || previewOutput == nullptr || ret != CAMERA_OK) {
             OH_LOG_ERROR(LOG_APP, "OH_CameraManager_CreatePreviewOutput failed.");

@@ -4,7 +4,7 @@
 <!--Owner: @songshenke-->
 <!--Designer: @hao-liangfei-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=f7cc06300e943b154b90a701b1b2bcb878a71f2b translatedAt=2026-11-30T12:34:22.048Z pushedAt=2026-12-02T11:09:04.268Z nl=1 -->
 
 **AudioManager** is the core management module of the audio system. This module provides audio system management capabilities, including audio scene mode retrieval, volume control, audio stream management, device routing, session management, spatial audio management, and recording management. You can obtain the instances of each sub-manager through **AudioManager** to complete specific audio management tasks.

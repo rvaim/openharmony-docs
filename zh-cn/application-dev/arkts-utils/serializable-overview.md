@@ -1,6 +1,6 @@
 ---
 kits: ["ArkTS Kit / 方舟编程语言"]
-description: "概述线程间通信对象的类型与特点：普通对象、容器类对象、ArrayBuffer、SharedArrayBuffer、Transferable与Sendable对象的传输方式及适用场景，并说明单次序列化16MB限制等约束，指导通信对象选型。"
+description: "概述线程间通信对象的类型与特点：普通对象、容器类对象、ArrayBuffer、SharedArrayBuffer、Transferable与Sendable对象的传输方式及适用场景，并说明单次序列化数据量按设备内存规格限制为16MB/8MB等约束，指导通信对象选型。"
 keywords: [线程间通信对象, 普通对象, 容器类对象, ArrayBuffer, SharedArrayBuffer, Transferable对象, Sendable对象, 序列化限制, 多线程]
 doctype: guide
 status: active
@@ -18,7 +18,7 @@ status: active
 
 > **说明：**
 >
-> - 单次序列化传输的数据量大小限制为16MB。
+> - 单次序列化传输的数据量大小限制与设备内存规格相关：常规设备（运行时堆内存上限不小于128MB）限制为16MB。小内存设备（运行时堆内存上限小于128MB，如手表、内存为64～128MB的开发板等）限制为8MB。
 > - 序列化不支持使用[@State装饰器](../ui/state-management/arkts-state.md)、[@Prop装饰器](../ui/state-management/arkts-prop.md)、[@Link装饰器](../ui/state-management/arkts-link.md)等装饰器修饰的复杂类型。
 
 目前ArkTS支持线程间通信的对象有以下几种：

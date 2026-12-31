@@ -25,7 +25,7 @@ type BaseProfile = baseProfile.BaseProfile
 
 基础Profile接口定义，提供订阅和获取连接状态等公共能力。
 
-**系统能力**：SystemCapability.Communication.Bluetooth.Core。
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 | 类型                            | 说明         |
 | ----------------------------- | ---------- |
@@ -37,7 +37,7 @@ createPbapServerProfile(): PbapServerProfile
 
 创建蓝牙电话簿访问协议中的[PSE](../../connectivity/bluetooth/terminology.md#phone-book-server-equipment-pse电话簿服务端)实例。通过该实例可使用本端作为PSE设备的接口，如：获取本端和其他设备间的蓝牙电话簿服务连接状态。典型使用场景包括：车载蓝牙系统访问手机电话簿、跨设备联系人同步等需要本端作为电话簿服务端的场景。
 
-**系统能力**：SystemCapability.Communication.Bluetooth.Core。
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **返回值**：
 
@@ -51,19 +51,16 @@ createPbapServerProfile(): PbapServerProfile
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 
-**示例**：
+**示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
-
 try {
     let pbapServerProfile = pbap.createPbapServerProfile();
-    console.info('pbapServer success');
+    console.info('Succeeded in creating PBAP server profile.');
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -74,7 +71,7 @@ createPbapClientProfile(): PbapClientProfile
 
 创建蓝牙电话簿访问协议中的[PCE](../../connectivity/bluetooth/terminology.md#phone-book-client-equipment-pce电话簿客户端)实例。通过该实例可使用本端作为PCE设备时提供的接口，如：获取电话簿同步状态、订阅电话簿同步状态变化事件等。典型使用场景包括：车载蓝牙系统作为PCE访问手机电话簿、跨设备联系人同步等。
 
-**起始版本**： 26.0.1
+**起始版本**：26.0.1
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
@@ -94,15 +91,13 @@ createPbapClientProfile(): PbapClientProfile
 | -------- | ---------------------------- |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.        |
 
-**示例**：
+**示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
-
 try {
     let pbapClientProfile = pbap.createPbapClientProfile();
-    console.info('pbapClient success');
+    console.info('Succeeded in creating PBAP client profile.');
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```

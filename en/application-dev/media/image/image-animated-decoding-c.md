@@ -13,7 +13,7 @@ status: active
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=9a3a331df529e2ab197a262d8414f00e14451b79 translatedAt=2026-12-11T06:24:18.361Z nl=1 -->
 
 You can use `Image_NativeModule` to decode animated image resources such as GIF and WebP, obtain the frame count and frame delay time, and choose full decoding or frame-by-frame decoding to obtain PixelMap objects based on your service requirements.

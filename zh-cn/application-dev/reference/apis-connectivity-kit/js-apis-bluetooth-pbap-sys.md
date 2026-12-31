@@ -63,12 +63,11 @@ disconnect(deviceId: string): void
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let pbapServerProfile = pbap.createPbapServerProfile();
     pbapServerProfile.disconnect('11:22:33:44:55:66');
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -76,7 +75,7 @@ try {
 
 setShareType(deviceId: string, type: ShareType, callback: AsyncCallback&lt;void&gt;): void
 
-设置电话簿信息的共享类型。使用Callback异步回调。
+设置电话簿信息的共享类型。使用callback异步回调。
 
 **系统接口**：此接口为系统接口。
 
@@ -117,7 +116,7 @@ try {
        console.info('setShareType'); 
     });
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -165,14 +164,13 @@ setShareType(deviceId: string, type: ShareType): Promise&lt;void&gt;
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let pbapServerProfile = pbap.createPbapServerProfile();
     pbapServerProfile.setShareType('11:22:33:44:55:66', 0).then(() => {
         console.info('setShareType');
     });
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -180,7 +178,7 @@ try {
 
 getShareType(deviceId: string, callback: AsyncCallback&lt;ShareType&gt;): void
 
-获取电话簿信息的共享类型。使用Callback异步回调。
+获取电话簿信息的共享类型。使用callback异步回调。
 
 **系统接口**：此接口为系统接口。
 
@@ -213,14 +211,13 @@ getShareType(deviceId: string, callback: AsyncCallback&lt;ShareType&gt;): void
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let pbapServerProfile = pbap.createPbapServerProfile();
     pbapServerProfile.getShareType('11:22:33:44:55:66', (err, type) => {
         console.info('getShareType ' + type);
     });
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -266,14 +263,13 @@ getShareType(deviceId: string): Promise&lt;ShareType&gt;
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let pbapServerProfile = pbap.createPbapServerProfile();
     pbapServerProfile.getShareType('11:22:33:44:55:66').then((type) => {
         console.info('getShareType ' + type);
     });
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -281,7 +277,7 @@ try {
 
 setPhoneBookAccessAuthorization(deviceId: string, authorization: AccessAuthorization, callback: AsyncCallback&lt;void&gt;): void
 
-设置电话簿信息的访问权限。使用Callback异步回调。
+设置电话簿信息的访问权限。使用callback异步回调。
 
 **系统接口**：此接口为系统接口。
 
@@ -322,7 +318,7 @@ try {
        console.info('setPhoneBookAccessAuthorization'); 
     });
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -370,14 +366,13 @@ setPhoneBookAccessAuthorization(deviceId: string, authorization: AccessAuthoriza
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let pbapServerProfile = pbap.createPbapServerProfile();
     pbapServerProfile.setPhoneBookAccessAuthorization('11:22:33:44:55:66', 0).then(() => {
         console.info('setPhoneBookAccessAuthorization');
     });
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -385,7 +380,7 @@ try {
 
 getPhoneBookAccessAuthorization(deviceId: string, callback: AsyncCallback&lt;AccessAuthorization&gt;): void
 
-获取电话簿信息的访问权限。使用Callback异步回调。
+获取电话簿信息的访问权限。使用callback异步回调。
 
 **系统接口**：此接口为系统接口。
 
@@ -418,14 +413,13 @@ getPhoneBookAccessAuthorization(deviceId: string, callback: AsyncCallback&lt;Acc
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let pbapServerProfile = pbap.createPbapServerProfile();
     pbapServerProfile.getPhoneBookAccessAuthorization('11:22:33:44:55:66', (err, authorization) => {
         console.info('authorization ' + authorization);
     });
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -471,14 +465,13 @@ getPhoneBookAccessAuthorization(deviceId: string): Promise&lt;AccessAuthorizatio
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let pbapServerProfile = pbap.createPbapServerProfile();
     pbapServerProfile.getPhoneBookAccessAuthorization('11:22:33:44:55:66').then((authorization) => {
         console.info('authorization ' + authorization);
     });
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -543,15 +536,14 @@ connect(deviceId: string): void
 |2900004 | Profile not supported. |
 |2900099 | Internal system error. For example, IPC error. Detailed error messages can be used to assist in locating the problem. |
 
-**示例**：
+**示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let pbapClientProfile = pbap.createPbapClientProfile();
     pbapClientProfile.connect('11:22:33:44:55:66');
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -591,15 +583,14 @@ disconnect(deviceId: string): void
 |2900004 | Profile not supported. |
 |2900099 | Internal system error. For example, IPC error. Detailed error messages can be used to assist in locating the problem. |
 
-**示例**：
+**示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let pbapClientProfile = pbap.createPbapClientProfile();
     pbapClientProfile.disconnect('11:22:33:44:55:66');
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -648,12 +639,11 @@ getSyncState(deviceId: string): SyncStateType
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let pbapClientProfile = pbap.createPbapClientProfile();
     let state = pbapClientProfile.getSyncState('11:22:33:44:55:66');
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -692,14 +682,13 @@ onSyncStateChange(callback: Callback&lt;SyncStateChangeParam&gt;): void
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let pbapClientProfile = pbap.createPbapClientProfile();
     pbapClientProfile.onSyncStateChange((data: pbap.SyncStateChangeParam) => {
         console.info('deviceId: ' + data.deviceId + ', state: ' + data.state);
     });
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -738,14 +727,13 @@ offSyncStateChange(callback?: Callback&lt;SyncStateChangeParam&gt;): void
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let pbapClientProfile = pbap.createPbapClientProfile();
     pbapClientProfile.offSyncStateChange((data: pbap.SyncStateChangeParam) => {
         console.info('deviceId: ' + data.deviceId + ', state: ' + data.state);
     });
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 

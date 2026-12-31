@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leoqsl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=cf86997f24e349ac349391234192fc0da69b4cd8 translatedAt=2026-12-03T11:08:41.602Z pushedAt=2026-12-04T04:49:43.610Z nl=1 -->
 
 **ManualFocus** inherits from [ManualFocusQuery](arkts-apis-camera-ManualFocusQuery.md).

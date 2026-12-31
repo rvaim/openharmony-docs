@@ -294,7 +294,7 @@ int OH_Data_Asset_SetStatus(Data_Asset *asset, Data_AssetStatus status)
 
 [Data_Asset](capi-rdb-data-asset.md)
 
-[Data_AssetStatus](capi-data-asset-h.md#data_assetstatus)
+[Data_AssetStatus](#data_assetstatus)
 
 ### OH_Data_Asset_GetName()
 
@@ -509,7 +509,7 @@ int OH_Data_Asset_GetStatus(Data_Asset *asset, Data_AssetStatus *status)
 
 [Data_Asset](capi-rdb-data-asset.md)
 
-[Data_AssetStatus](capi-data-asset-h.md#data_assetstatus)
+[Data_AssetStatus](#data_assetstatus)
 
 ### OH_Data_Asset_CreateOne()
 

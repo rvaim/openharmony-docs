@@ -1,7 +1,7 @@
 ---
 kits: ["AVSession Kit / 音视频播控服务"]
-description: "<!--RP3--><!--RP3End-->"
-keywords: [<!--RP4--><!--RP4End-->]
+description: "介绍AVSession Kit（音视频播控服务）的能力范围、亮点特征与基础概念，说明本地和分布式媒体会话的交互过程、后台播放约束。"
+keywords: [AVSession Kit, AVSession, AVSessionController, AVSessionManager, 本地媒体会话, 媒体会话提供方, 媒体会话控制方, 媒体会话交互过程, 分布式媒体会话]
 doctype: guide
 status: active
 ---
@@ -12,7 +12,7 @@ status: active
 <!--Owner: @gcw_7KSyM10J; @devil_red-->
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 AVSession Kit（Audio &amp; Video Session Kit，音视频播控服务）是系统提供的音视频播控服务，用于统一管理系统中所有音视频行为，帮助开发者快速构建音视频统一展示和控制能力。
 

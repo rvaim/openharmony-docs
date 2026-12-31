@@ -45,9 +45,9 @@ httpRequest.request(// 填写HTTP请求的URL地址，可以带参数也可以�
   {
     method: http.RequestMethod.POST, // 可选，默认为http.RequestMethod.GET。
     // 推荐使用body字段传递请求体内容，具体格式与服务端协商确定。
-    body: 'data to send', // 自API 26开始支持。
+    body: 'data to send', // 自API 26.0.0开始支持。
     // 推荐使用queryParams字段传递URL参数。可传string或对象。
-    queryParams: { scene: 'demo', tag: ['a', 'b'] }, // 自API 26开始支持。
+    queryParams: { scene: 'demo', tag: ['a', 'b'] }, // 自API 26.0.0开始支持。
     expectDataType: http.HttpDataType.STRING, // 可选，指定返回数据的类型。
     usingCache: true, // 可选，默认为true。
     priority: 1, // 可选，默认为1。
@@ -113,7 +113,7 @@ httpRequest.request(// 填写HTTP请求的URL地址，可以带参数也可以�
     maxRedirects: 30, // 可选，默认值是30次，自API 23开始支持该属性。
     sniHostName: "www.example.com", // 可选，自API 23开始支持该属性。
     reuseConnections: true, // 可选，默认为true，自API 26.0.0开始支持该属性。
-    inactivityMs: 0, // 可选，默认为0表示不限制，自API 26.0.0开始支持该属性。
+    inactivityMs: 0, // 可选，默认值为118秒，传入小于等于0的值时使用默认值118秒，自API 26.0.0开始支持该属性。
     usingSocks5Proxy: { // 可选，默认不使用SOCKS5代理，自API 26.0.0开始支持该属性。如果指定了此属性，usingProxy属性不生效。
       host: 'host', // SOCKS5代理服务器主机名，自API 26.0.0开始支持该属性。
       port: 1080, // SOCKS5代理服务器端口，自API 26.0.0开始支持该属性。
@@ -362,9 +362,9 @@ let httpRequest = http.createHttp();
 let options: http.HttpRequestOptions = {
     method: http.RequestMethod.POST, // 可选，默认为http.RequestMethod.GET。
   // 推荐使用body字段传递请求体内容，具体格式与服务端协商确定。
-  body: 'data to send', // 自API 26开始支持。
+  body: 'data to send', // 自API 26.0.0开始支持。
   // 推荐使用queryParams字段传递URL参数。可传string或对象。
-  queryParams: { scene: 'request-demo', page: 1 }, // 自API 26开始支持。
+  queryParams: { scene: 'request-demo', page: 1 }, // 自API 26.0.0开始支持。
     expectDataType: http.HttpDataType.STRING, // 可选，指定返回数据的类型。
     usingCache: true, // 可选，默认为true。
     priority: 1, // 可选，默认为1。
@@ -1018,7 +1018,7 @@ httpRequest.off("headerReceive");
 
 on(type: "headersReceive", callback: Callback\<Object\>): void
 
-订阅HTTP Response Header 事件。
+订阅HTTP Response Header事件。使用callback异步回调。该回调在收到服务端返回的完整HTTP响应头时触发，触发时机在请求发送之后、响应体数据接收之前。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1029,7 +1029,7 @@ on(type: "headersReceive", callback: Callback\<Object\>): void
 | 参数名   | 类型               | 必填 | 说明                        |
 | -------- | ------------------ | ---- |---------------------------|
 | type     | string             | 是   | 订阅的事件类型：'headersReceive'。 |
-| callback | Callback\<Object\> | 是   | 回调函数，返回HTTP响应头对象。         |
+| callback | Callback\<Object\> | 是   | 回调函数，返回HTTP响应头对象。在收到HTTP响应头时触发。         |
 
 **示例：**
 
@@ -1590,7 +1590,7 @@ HTTP请求交互的详细信息。
 | remoteAddress       | string                        | 否   | 否   | request请求过程中的服务端IP地址。                            |
 | localPort           | number                        | 否   | 否   | request请求过程中的客户端端口，取值范围[1, 65535]。           |
 | remotePort          | number                        | 否   | 否   | request请求过程中的服务端端口，取值范围[1, 65535]。           |
-| isReusedConnection  | boolean                       | 否   | 否   | request请求过程中是否复用连接。true表示新建连接，false表示复用连接。 |
+| isReusedConnection  | boolean                       | 否   | 否   | request请求过程中是否复用连接。true表示复用连接，false表示新建连接。 |
 | isProxyConnection   | boolean                       | 否   | 否   | request请求过程中是否使用代理。true表示使用代理，false表示未使用代理。 |
 | isCacheHit          | boolean                       | 否   | 否   | request请求过程中是否命中本地缓存。true表示命中本地缓存，false表示未命中本地缓存。 |
 | redirectCount       | number                        | 否   | 否   | request请求过程中的重定向次数。                              |
@@ -2430,6 +2430,8 @@ addChain(chain: HttpInterceptor[]): boolean
 > **说明：**
 >
 > 拦截器链中不能包含相同类型的拦截器实例。如果传入相同类型的拦截器，会抛出错误码2300802（Duplicated interceptor type in the chain）。
+>
+> 拦截器链中的拦截器实例总数（链中已有的实例数与本次传入的实例数之和）不能超过100。超过时抛出错误码2300802（Chain size exceeds maximum limit），并返回false。
 
 **原子化服务API：** 从API version 22开始，该接口支持在原子化服务中使用。
 
@@ -2455,7 +2457,7 @@ HTTP错误码映射关系：2300000 + curl错误码。更多常用错误码可�
 | 错误码ID    | 错误信息                                               |
 | ------      | --------------------------------------                |
 | 2300801 | Parameter type not supported by the interceptor.          |
-| 2300802 | Duplicated interceptor type in the chain.                 |
+| 2300802 | Duplicated interceptor type in the chain.|
 | 2300999 | Internal error.                                           |
 
 **示例：**

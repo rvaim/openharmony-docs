@@ -5,7 +5,7 @@
 <!--Owner: @mr-chencxy; @zhanghongran; @yang-xiaoyu5-->
 <!--Designer: @dpy2650--->
 <!--Tester: @baotianhao; @cyakee-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=d2b8e62658bec29d90bb137c6dea1154dffae97d translatedAt=2026-07-21T00:30:48.183Z pushedAt=2026-07-21T01:40:15.836Z -->
 
 - C APIs<!--avcodec-c-->

@@ -409,7 +409,7 @@ struct UIPickerComponentEventsExample {
 }
 ```
 
-<!--Del--> <!--DelEnd-->
+![containerPicker](./figures/ContainerPickerDemo2.gif)
 
 ### Example 3: Setting the Selected Item Index
 
@@ -1565,7 +1565,7 @@ struct UIPickerComponentItemHeightExample {
 }
 ```
 
-<!--Del--> <!--DelEnd-->
+![containerPicker](./figures/ContainerPickerDemo9.jpg)
 
 ### Example 10: Setting the Number of Visible Items
 
@@ -1633,4 +1633,4 @@ struct UIPickerComponentDisplayedCountExample {
 }
 ```
 
-<!--Del--> <!--DelEnd-->
+![containerPicker](./figures/ContainerPickerDemo10.jpg)

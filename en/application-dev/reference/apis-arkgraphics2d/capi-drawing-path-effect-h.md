@@ -199,7 +199,7 @@ Creates a path effect object with a dashed effect, using a specified path as the
 
 | Type| Description|
 | -- | -- |
-| [OH_Drawing_PathEffect](capi-drawing-oh-drawing-patheffect.md)* | return a pointer to the created path effect object [OH_Drawing_PathEffect](capi-drawing-oh-drawing-patheffect.md).<br> If it returns nullptr, creation failure occurs. The reason is that path is nullptr or advance is less than or equal to 0. |
+| [OH_Drawing_PathEffect](capi-drawing-oh-drawing-patheffect.md)* | Returns a pointer to the created path effect object [OH_Drawing_PathEffect](capi-drawing-oh-drawing-patheffect.md).<br> If it returns nullptr, creation failure occurs. The reason is that path is nullptr or advance is less than or equal to 0. |
 
 ### OH_Drawing_CreateSumPathEffect()
 

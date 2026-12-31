@@ -1,10 +1,17 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过相机控制器实现美颜、虚化等效果，适用于直播和视频通话的开发场景。"
+keywords: [相机控制器, 美颜, 虚化, 直播, 视频通话, ControlCenterEffectType, 前置镜头]
+doctype: guide
+status: active
+---
 # 相机控制器(ArkTS)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 从API version 20开始，相机框架通过相机控制器，为应用在直播场景提供美颜、虚化等能力。
 

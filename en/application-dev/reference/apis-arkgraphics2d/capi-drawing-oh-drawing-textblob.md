@@ -14,7 +14,7 @@ typedef struct OH_Drawing_TextBlob OH_Drawing_TextBlob
 
 ## Overview
 
-Defines a struct for a text blob, an immutable container that holds multiple texts. Each text blob consists of glyphs and position.
+Defines a struct for a text blob, an immutable container that holds multiple texts. Each text blob consists of glyphs and positions.
 
 **Since**: 11
 

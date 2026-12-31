@@ -63,6 +63,13 @@ status: active
          console.info('result is: ' + JSON.stringify(res));
        }
      }
+     aboutToDisappear(): void {
+       // 页面销毁时兜底释放worker，避免内存泄漏
+       if (this.workerObject != null) {
+         this.workerObject.terminate();
+         this.workerObject = null;
+       }
+     }
      build() {
        Row() {
          Column({space: 20}) {

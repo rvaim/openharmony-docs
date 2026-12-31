@@ -4,7 +4,7 @@
 <!--Owner: @gcw_7KSyM10J; @devil_red-->
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=30f288f1bd2bce024279aca1bb50c85029ceb322 translatedAt=2026-11-30T13:03:13.046Z pushedAt=2026-12-03T09:03:13.440Z nl=1 -->
 
 ## Overview

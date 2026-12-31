@@ -1,10 +1,17 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍会话配置与窗口旋转场景下预览旋转接口的时序与适配方法，适用于预览画面旋转异常问题的排查场景。"
+keywords: [预览旋转, getPreviewRotation, setPreviewRotation, 画面旋转, commitConfig, 旋转角度异常]
+doctype: faq
+status: active
+---
 # 相机预览画面旋转异常问题
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 ## 问题现象
 

@@ -144,7 +144,7 @@ setCustomCursor(value: image.PixelMap, focusX?: number, focusY?: number): void
 
 **示例：**
 
-当光标进入蓝框且自定义光标图片加载完成后，通过调用[setCustomCursor](#setcustomcursor)接口，设置自定义鼠标光标样式。
+当光标进入蓝框且自定义光标图片加载完成后，通过调用[setCustomCursor()](#setcustomcursor)接口，设置自定义鼠标光标样式。
 
 ```ts
 import { image } from '@kit.ImageKit';

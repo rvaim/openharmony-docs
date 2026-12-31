@@ -1,10 +1,17 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过ArkTS接口实现获取相机元数据，监听元数据及输出流状态，适用于基于人脸定位的开发场景。"
+keywords: [元数据, MetadataOutput, 人脸检测, 取景框坐标, MetadataObjectType]
+doctype: guide
+status: active
+---
 # 元数据(ArkTS)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 在开发相机应用时，需要先[申请相关权限](camera-preparation.md)。
 

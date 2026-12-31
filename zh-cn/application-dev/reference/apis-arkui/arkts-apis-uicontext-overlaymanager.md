@@ -108,7 +108,7 @@ struct OverlayExample {
         if (this.contentArray.length > 0) {
           this.overlayNode.removeComponentContent(this.contentArray.pop());
         } else {
-          console.info('arrayIndex有误');
+          console.info('No overlay to close, contentArray is empty');
         }
       })
     }
@@ -214,8 +214,12 @@ struct OverlayExample {
       })
       Button('删除ComponentContent' + this.arrayIndex).onClick(() => {
         if (this.arrayIndex >= 0 && this.arrayIndex < this.contentArray.length) {
-          let componentContent = this.contentArray.splice(this.arrayIndex, 1);
-          this.overlayNode.removeComponentContent(componentContent.pop());
+          const removedList: ComponentContent<Params>[] = this.contentArray.splice(this.arrayIndex, 1);
+          const removedContent: ComponentContent<Params> | undefined = removedList.pop();
+          if (removedContent !== undefined) {
+            this.overlayNode.removeComponentContent(removedContent);
+            removedContent.dispose();
+          }
         } else {
           console.info('arrayIndex有误');
         }

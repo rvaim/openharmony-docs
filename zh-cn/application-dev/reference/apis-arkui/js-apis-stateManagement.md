@@ -83,7 +83,6 @@ static&nbsp;connect\<T extends object\>( <br>
 | 140103 | The specified type is not supported. |
 | 140104 | The data is not stored in AppStorageV2, and the constructor used to obtain the default value is not a valid function. |
 | 140107 | The default value type or the connected data type does not match the key. |
-| 140116 | The key is invalid; for example, the type name cannot be resolved to a valid key. |
 
 **示例：**
 

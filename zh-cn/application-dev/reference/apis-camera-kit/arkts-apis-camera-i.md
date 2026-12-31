@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 > **说明：**
 >
@@ -466,6 +466,21 @@
 |--------------------| ---------- | ---- | ---- |-----------------------------------|
 | isCameraOccluded   | boolean    | 是   | 否   | 镜头是否被遮挡。true表示镜头被遮挡，false表示镜头无遮挡。 |
 | isCameraLensDirty  | boolean    | 是   | 否   | 镜头是否有脏污。true表示镜头有脏污，false表示镜头无脏污。 |
+
+## SceneFeatureDetectionResult
+
+场景检测结果信息。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.Multimedia.Camera.Core
+
+| 名称        | 类型                                                         | 只读 | 可选 | 说明       |
+| ----------- | ------------------------------------------------------------ | ---- | ---- | ---------- |
+| featureType | [SceneFeatureType](arkts-apis-camera-e.md#scenefeaturetype) | 是   | 否   | 指定场景。 |
+| detected    | boolean                                                      | 是   | 否   | 表示是否检测到指定的场景。true 表示检测到，false 表示未检测到。 |
 
 ## ZoomRange<sup>24+</sup>
 

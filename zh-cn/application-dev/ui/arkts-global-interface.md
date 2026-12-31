@@ -32,6 +32,14 @@
 
 ![calling_scope](figures/calling_scope.png)
 
+## 获取UIContext实例
+
+UIContext实例的获取方式如下：
+
+1. 使用ohos.window中的[getUIContext()](../reference/apis-arkui/arkts-apis-window-Window.md#getuicontext10)方法获取UIContext实例，详细说明请参见[通过窗口对象获取UIContext对象](#通过窗口对象获取uicontext对象)。
+2. 通过自定义组件内置方法[getUIContext()](../reference/apis-arkui/arkui-ts/ts-custom-component-api.md#getuicontext)获取UIContext实例，详细说明请参见[通过自定义组件获取UIContext](#通过自定义组件获取uicontext)。
+3. 在[NodeController](../reference/apis-arkui/js-apis-arkui-nodeController.md)的[makeNode()](../reference/apis-arkui/js-apis-arkui-nodeController.md#makenode)回调方法中通过回调入参获取UIContext实例。
+
 ## UI上下文不明确
 
 UI上下文不明确是指调用ArkUI全局接口时，调用点无法明确识别UI实例的问题。
@@ -480,7 +488,7 @@ export function GetUIContextByAtomicInterface(): UIContext {
 
 ### 在封装的接口中获取UI上下文
 
-开发者通常在封装的接口中使用全局接口。对于这类场景，应优先考虑增加UIContext类型的入参。如果应用只有一个窗口，可以使用全局存储对象来保存UIContext。
+开发者在封装的接口中使用全局接口时，应优先考虑增加UIContext类型的入参。如果应用只有一个窗口，可以使用全局存储对象来保存UIContext。
 
 >**说明：**
 >1. 创建UI实例是异步过程，需要在回调中调用窗口对象的getUIContext来获取UIContext对象。
@@ -890,7 +898,7 @@ struct CalendarPickerDialogPage {
 
 ## 特殊全局接口替换示例
 
-部分全局接口在替换为UIContext接口时，需要考虑一些特殊的调用场景。
+像素单位转换、获取Ability的Context和LocalStorage等全局接口在替换为UIContext接口时，其行为依赖调用时机和所属UI实例，需要结合实际的调用场景处理。
 
 ### 像素单位转换接口替换为UIContext接口
 

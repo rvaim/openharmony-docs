@@ -4,7 +4,7 @@
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 本模块为开发者提供一套简单且易于理解的相机服务接口，开发者通过调用接口可以开发相机应用。应用通过访问和操作相机硬件，实现基础操作，如预览、拍照和录像；还可以通过接口组合完成更多操作，如控制闪光灯和曝光时间、对焦或调焦等。
 
@@ -2333,24 +2333,10 @@ function setExposure(nightPhotoSession: camera.NightPhotoSession): void {
 |-------------------------------|-----|---------------------------|
 | MOON_CAPTURE_BOOST            | 0   | 月亮场景。**系统接口：** 此接口为系统接口。  |
 | TRIPOD_DETECTION<sup>13+</sup> | 1   | 使用脚架拍摄的场景。**系统接口：** 此接口为系统接口。  |
-| LOW_LIGHT_BOOST<sup>13+</sup> | 2   | 长曝光场景。**系统接口：** 此接口为系统接口。 |
-
-## SceneFeatureDetectionResult<sup>12+</sup>
-
-场景检测结果信息。
-
-**系统接口：** 此接口为系统接口。
-
-**系统能力：** SystemCapability.Multimedia.Camera.Core
-
-| 名称     | 类型        |   只读   |   可选   | 说明       |
-| -------- | ---------- | -------- | -------- | ---------- |
-| featureType |   [SceneFeatureType](#scenefeaturetype12)   |   是     |    否    | 特性类型。 |
-| detected |   boolean   |   是     |    否    | 表示是否检测到指定特性场景。true为检测到指定特性场景，false为未检测到指定特性场景。 |
 
 ## TripodDetectionResult<sup>13+</sup>
 
-TripodDetectionResult extends [SceneFeatureDetectionResult](#scenefeaturedetectionresult12)
+TripodDetectionResult extends [SceneFeatureDetectionResult](arkts-apis-camera-i.md#scenefeaturedetectionresult)
 
 脚架检测信息。
 
@@ -2362,58 +2348,15 @@ TripodDetectionResult extends [SceneFeatureDetectionResult](#scenefeaturedetecti
 | -------- |---------------------------------| -------- | -------- |---------|
 | tripodStatus | [TripodStatus](#tripodstatus13) |   是     |    否    | 脚架状态信息。 |
 
-## SceneDetectionQuery<sup>12+</sup>
-
-场景检测查询能力。
-
-### isSceneFeatureSupported<sup>12+</sup>
-
-isSceneFeatureSupported(type: SceneFeatureType): boolean
-
-查询是否支持指定特性。
-
-**系统接口：** 此接口为系统接口。
-
-**系统能力：** SystemCapability.Multimedia.Camera.Core
-
-**参数：**
-
-| 参数名   | 类型                                        | 必填  | 说明          |
-|-------|-------------------------------------------|-----|-------------|
-| type  | [SceneFeatureType](#scenefeaturetype12)   | 是   | 指定对应的场景特性。  |
-
-**返回值：**
-
-| 类型        | 说明           |
-|-----------|--------------|
-| boolean   | 返回是否支持指定特性，返回true为支持，返回false为不支持。  |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[Camera错误码](errorcode-camera.md)和[通用错误码说明文档](../errorcode-universal.md)。
-
-| 错误码ID   | 错误信息                                           |
-|---------|------------------------------------------------|
-| 202     | Not System Application, only throw in session usage.                     |
-| 7400101 | Parameter missing or parameter type incorrect. |
-
-**示例：**
-
-```ts
-function isSceneFeatureSupported(photoSessionForSys: camera.PhotoSessionForSys, featureType: camera.SceneFeatureType): boolean {
-  let isSupported: boolean = photoSessionForSys.isSceneFeatureSupported(featureType);
-  return isSupported;
-}
-```
 ## SceneDetection<sup>12+</sup>
 
-场景检测能力。继承[SceneDetectionQuery](#scenedetectionquery12)。
+场景检测能力。继承[SceneDetectionQuery](arkts-apis-camera-SceneDetectionQuery.md)。
 
 ### enableSceneFeature<sup>12+</sup>
 
 enableSceneFeature(type: SceneFeatureType, enabled: boolean): void
 
-使能指定特性，该接口应当在收到对应场景检测回调结果[SceneFeatureDetectionResult](#scenefeaturedetectionresult12)之后调用。
+使能指定特性，该接口应当在收到对应场景检测回调结果[SceneFeatureDetectionResult](arkts-apis-camera-i.md#scenefeaturedetectionresult)之后调用。
 
 **系统接口：** 此接口为系统接口。
 
@@ -3223,7 +3166,7 @@ on(type: 'featureDetection', featureType: SceneFeatureType, callback: AsyncCallb
 | -------- | ----------------------------------------- | ---- | ------------------------ |
 | type     | string      | 是   | 监听事件，固定为'featureDetection'，photoSession创建成功可监听。 |
 | featureType     | [SceneFeatureType](#scenefeaturetype12)      | 是   | 监听指定特性。 |
-| callback | AsyncCallback\<[SceneFeatureDetectionResult](#scenefeaturedetectionresult12)\>     | 是   | 回调函数，用于获取当前监听的特性的状态。  |
+| callback | AsyncCallback\<[SceneFeatureDetectionResult](arkts-apis-camera-i.md#scenefeaturedetectionresult)\>     | 是   | 回调函数，用于获取当前监听的特性的状态。  |
 
 **错误码：**
 
@@ -3268,7 +3211,7 @@ off(type: 'featureDetection', featureType: SceneFeatureType, callback?: AsyncCal
 | -------- | ------------------------ | ---- | ------------------------ |
 | type     | string                   | 是   | 监听事件，固定为'featureDetection'，session创建成功可取消监听。|
 | featureType     | [SceneFeatureType](#scenefeaturetype12)      | 是   | 指定特性。 |
-| callback | AsyncCallback\<[SceneFeatureDetectionResult](#scenefeaturedetectionresult12)\> | 否   | 回调函数，可选，有就是匹配on('featureDetection') callback（callback对象不可是匿名函数）。 |
+| callback | AsyncCallback\<[SceneFeatureDetectionResult](arkts-apis-camera-i.md#scenefeaturedetectionresult)\> | 否   | 回调函数，可选，有就是匹配on('featureDetection') callback（callback对象不可是匿名函数）。 |
 
 **错误码：**
 

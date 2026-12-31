@@ -28,7 +28,7 @@
 
 2. 初始化密钥属性集。
 
-3. 调用[generateKeyItem](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksgeneratekeyitem9)生成密钥，具体请参考[密钥生成](huks-key-generation-overview.md)。
+3. 调用[generateKeyItem()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksgeneratekeyitem9)生成密钥，具体请参考[密钥生成](huks-key-generation-overview.md)。
 
 除此之外，开发者也可以参考[密钥导入](huks-key-import-overview.md)，导入已有的密钥。
 
@@ -40,9 +40,9 @@
 
 3. 获取属性参数[HuksOptions](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksoptions)，包括两个字段properties和inData。inData传入明文数据，properties使用[HuksParam](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksparam)设置算法参数配置。
 
-4. 调用[initSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksinitsession9)初始化密钥会话，并获取会话的句柄handle。
+4. 调用[initSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksinitsession9)初始化密钥会话，并获取会话的句柄handle。
 
-5. 调用[finishSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksfinishsession9)结束密钥会话，获取签名signature。
+5. 调用[finishSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksfinishsession9)结束密钥会话，获取签名signature。
 
 **验签**
 
@@ -52,15 +52,15 @@
 
 3. 获取属性参数[HuksOptions](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksoptions)，包括两个字段properties和inData。inData传入待验证的明文数据，properties使用[HuksParam](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksparam)设置算法参数配置。
 
-4. 调用[initSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksinitsession9)初始化密钥会话，并获取会话的句柄handle。
+4. 调用[initSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksinitsession9)初始化密钥会话，并获取会话的句柄handle。
 
-5. 调用[updateSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksupdatesession9)更新密钥会话，传入待验证的明文数据。
+5. 调用[updateSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksupdatesession9)更新密钥会话，传入待验证的明文数据。
 
-6. 调用[finishSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksfinishsession9)结束密钥会话，inData传入签名signature，验证签名。
+6. 调用[finishSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksfinishsession9)结束密钥会话，inData传入签名signature，验证签名。
 
 **删除密钥**
 
-当密钥废弃不用时，需要调用[deleteKeyItem](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksdeletekeyitem9)删除密钥，具体请参考[密钥删除](huks-delete-key-arkts.md)。
+当密钥废弃不用时，需要调用[deleteKeyItem()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksdeletekeyitem9)删除密钥，具体请参考[密钥删除](huks-delete-key-arkts.md)。
 
 ## 开发案例
 
@@ -664,13 +664,13 @@ async function generateRsaKey(keyAlias: string) {
   let options: huks.HuksOptions = {
     properties: genProperties
   };
-  await huks.generateKeyItem(keyAlias, options)
-    .then(() => {
-      console.info(`promise: generate RSA Key success`);
-    }).catch((err: Error) => {
-      console.error(`promise: generate RSA Key failed, error: ` + JSON.stringify(err));
-      throw (err as Error);
-    });
+  try {
+    await huks.generateKeyItem(keyAlias, options);
+    console.info(`promise: generate RSA Key success`);
+  } catch (err) {
+    console.error(`promise: generate RSA Key failed, error: ` + JSON.stringify(err));
+    throw err as Error;
+  }
 }
 
 async function sign(keyAlias: string, plaintext: string) {
@@ -679,23 +679,15 @@ async function sign(keyAlias: string, plaintext: string) {
     properties: signProperties,
     inData: stringToUint8Array(plaintext)
   }
-  await huks.initSession(keyAlias, options)
-    .then((data) => {
-      handle = data.handle;
-    }).catch((err: Error) => {
-      console.error(`promise: init sign failed, error: ` + JSON.stringify(err));
-      return;
-    });
-
-  if (handle !== undefined) {
-    await huks.finishSession(handle, options)
-      .then((data) => {
-        console.info(`promise: sign success, data is ` + uint8ArrayToString(data.outData as Uint8Array));
-        signature = data.outData as Uint8Array;
-      }).catch((err: Error) => {
-        console.error(`promise: sign failed, error: ` + JSON.stringify(err));
-        throw (err as Error);
-      });
+  try {
+    const initResult = await huks.initSession(keyAlias, options);
+    handle = initResult.handle;
+    const finishResult = await huks.finishSession(handle, options);
+    console.info(`promise: sign success, data is ` + uint8ArrayToString(finishResult.outData as Uint8Array));
+    signature = finishResult.outData as Uint8Array;
+  } catch (err) {
+    console.error(`promise: sign failed, error: ` + JSON.stringify(err));
+    throw err as Error;
   }
 }
 
@@ -705,31 +697,17 @@ async function verify(keyAlias: string, plaintext: string, signature: Uint8Array
     properties: verifyProperties,
     inData: stringToUint8Array(plaintext)
   }
-  await huks.initSession(keyAlias, options)
-    .then((data) => {
-      handle = data.handle;
-    }).catch((err: Error) => {
-      console.error(`promise: init verify failed, error: ` + JSON.stringify(err));
-      return;
-    });
-
-  if (handle !== undefined) {
-    await huks.updateSession(handle, options)
-      .then((data) => {
-        console.info(`promise: update verify success, data is ` + uint8ArrayToString(data.outData as Uint8Array));
-      }).catch((err: Error) => {
-        console.error(`promise: update verify failed, error: ` + JSON.stringify(err));
-        throw (err as Error);
-      });
-
+  try {
+    const initResult = await huks.initSession(keyAlias, options);
+    handle = initResult.handle;
+    const updateResult = await huks.updateSession(handle, options);
+    console.info(`promise: update verify success, data is ` + uint8ArrayToString(updateResult.outData as Uint8Array));
     options.inData = signature;
-    await huks.finishSession(handle, options)
-      .then((data) => {
-        console.info(`promise: verify success, data is ` + uint8ArrayToString(data.outData as Uint8Array));
-      }).catch((err: Error) => {
-        console.error(`promise: verify failed, error: ` + JSON.stringify(err));
-        throw (err as Error);
-      });
+    const finishResult = await huks.finishSession(handle, options);
+    console.info(`promise: verify success, data is ` + uint8ArrayToString(finishResult.outData as Uint8Array));
+  } catch (err) {
+    console.error(`promise: verify failed, error: ` + JSON.stringify(err));
+    throw err as Error;
   }
 }
 
@@ -737,10 +715,13 @@ async function deleteRsaKey(keyAlias: string) {
   let emptyOptions: huks.HuksOptions = {
     properties: []
   }
-  await huks.deleteKeyItem(keyAlias, emptyOptions)
-    .then(() => {
-      console.info(`promise: delete data success`);
-    });
+  try {
+    await huks.deleteKeyItem(keyAlias, emptyOptions);
+    console.info(`promise: delete data success`);
+  } catch (err) {
+    console.error(`promise: delete data failed, error: ` + JSON.stringify(err));
+    throw err as Error;
+  }
 }
 
 export async function testSignVerify() {

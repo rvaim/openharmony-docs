@@ -45,8 +45,8 @@
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
 | [typedef void (\*OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback)(const OH_ArkUI_NativeModule_UIJsonWrapper *json, void *userData)](#oh_arkui_nativemodule_uiinfocollectioninteractionjsoncallback) | OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback | 定义接收感知到的交互事件的回调类型。<br>回调通过借用的[OH_ArkUI_NativeModule_UIJsonWrapper](capi-arkui-nativemodule-oh-arkui-nativemodule-uijsonwrapper.md)对象接收事件数据，不取得该对象的所有权。对象仅在本次回调执行期间有效，回调不得保留或销毁该对象。事件数据中的所有位置坐标均相对于屏幕（显示器），单位为物理像素（px）。事件数据顶层始终包含schemaVersion字段。顶层结构为{ "schemaVersion": 1, "type": "\<event type\>", ... }。<br>各事件类型对应的字段见[OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback()](#oh_arkui_nativemodule_uiinfocollectioninteractionjsoncallback)。 |
-| [ArkUI_ErrorCode OH_ArkUI_NativeModule_UIInfoCollectionRegisterInteractionObserver(ArkUI_ContextHandle uiContext, uint32_t eventMask, uint32_t *registerID, OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback callback, void *userData)](#oh_arkui_nativemodule_uiinfocollectionregisterinteractionobserver) | - | 注册UI交互事件观察者。<br>该函数不是线程安全的，不能在非UI线程中调用。<br>观察者仅接收eventMask指定类型的事件回调。同一个UI实例可以注册多个观察者。使用相同的callback和userData组合重复注册，会创建一个新的独立观察者，并分配新的注册ID。<br>不再使用观察者时，必须调用[OH_ArkUI_NativeModule_UIInfoCollectionUnregisterInteractionObserver()](capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiinfocollectionunregisterinteractionobserver)注销回调。 |
-| [ArkUI_ErrorCode OH_ArkUI_NativeModule_UIInfoCollectionUnregisterInteractionObserver(uint32_t registerID)](#oh_arkui_nativemodule_uiinfocollectionunregisterinteractionobserver) | - | 注销交互事件观察者。<br>本次调用完成后，不再调用对应的回调函数。<br>该函数不是线程安全的，不能在非UI线程中调用。 |
+| [ArkUI_ErrorCode OH_ArkUI_NativeModule_UIInfoCollectionRegisterInteractionObserver(ArkUI_ContextHandle uiContext, uint32_t eventMask, uint32_t *registerID, OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback callback, void *userData)](#oh_arkui_nativemodule_uiinfocollectionregisterinteractionobserver) | - | 注册UI交互事件观察者。<br>观察者仅接收eventMask指定类型的事件回调。同一个UI实例可以注册多个观察者。使用相同的callback和userData组合重复注册，会创建一个新的独立观察者，并分配新的注册ID。<br>不再使用观察者时，必须调用[OH_ArkUI_NativeModule_UIInfoCollectionUnregisterInteractionObserver()](capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiinfocollectionunregisterinteractionobserver)注销回调。 |
+| [ArkUI_ErrorCode OH_ArkUI_NativeModule_UIInfoCollectionUnregisterInteractionObserver(uint32_t registerID)](#oh_arkui_nativemodule_uiinfocollectionunregisterinteractionobserver) | - | 注销交互事件观察者。<br>本次调用完成后，不再调用对应的回调函数。 |
 | [typedef void (\*OH_ArkUI_NativeModule_UIAgentJsonCallback)(ArkUI_ContextHandle context, uint64_t requestId, ArkUI_ErrorCode errorCode, OH_ArkUI_NativeModule_UIJsonWrapper *json, void *userData)](#oh_arkui_nativemodule_uiagentjsoncallback) | OH_ArkUI_NativeModule_UIAgentJsonCallback | 定义异步JSON树采集请求完成时调用的回调函数类型。<br>每个被接受的请求均在UI线程上触发且仅触发一次回调。仅当errorCode为[ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)时，回调才会接收非NULL的JSON对象并取得其所有权。调用方必须调用[OH_ArkUI_NativeModule_UIJsonWrapperDestroy()](capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrapperdestroy)释放该对象。 |
 | [ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentTreeRequestCreate(OH_ArkUI_NativeModule_UIAgentTreeType treeType, OH_ArkUI_NativeModule_UIAgentTreeRequest **request)](#oh_arkui_nativemodule_uiagenttreerequestcreate) | - | 创建UI树采集请求。 |
 | [void OH_ArkUI_NativeModule_UIAgentTreeRequestDestroy(OH_ArkUI_NativeModule_UIAgentTreeRequest *request)](#oh_arkui_nativemodule_uiagenttreerequestdestroy) | - | 销毁UI树采集请求对象。 |
@@ -59,10 +59,10 @@
 | [ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentTreeRequestSetCollectFunctionalProperties(OH_ArkUI_NativeModule_UIAgentTreeRequest *request, bool enabled)](#oh_arkui_nativemodule_uiagenttreerequestsetcollectfunctionalproperties) | - | 设置是否采集高级功能属性。<br>默认不启用采集。启用后，结果中会额外包含受支持的属性，用于描述开发者配置的组件行为和功能能力。<br>默认精简结果中已有的属性不会重复采集。无论交互信息和无障碍信息采集选项是否启用，这两类信息的专属字段均不属于本组属性。内部诊断属性始终不会包含在内。<br>此选项独立于高级视觉属性采集选项，不会改变UI树中保留的节点。 |
 | [ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentGetTreeJson(ArkUI_ContextHandle context, const OH_ArkUI_NativeModule_UIAgentTreeRequest *request, OH_ArkUI_NativeModule_UIJsonFormat format, OH_ArkUI_NativeModule_UIJsonWrapper **json)](#oh_arkui_nativemodule_uiagentgettreejson) | - | 同步采集UI树，并以JSON格式返回。<br>本函数必须在UI线程上调用。结果最多包含5000个节点，大小不得超过5MiB。大小限制以规范的紧凑格式JSON为准；如果带缩进和换行的格式化输出本身超过5MiB，请求同样失败。不会返回部分JSON数据。 |
 | [ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentGetTreeJsonAsync(ArkUI_ContextHandle context, const OH_ArkUI_NativeModule_UIAgentTreeRequest *request, OH_ArkUI_NativeModule_UIJsonFormat format, OH_ArkUI_NativeModule_UIAgentJsonCallback callback, void *userData, uint64_t *requestId)](#oh_arkui_nativemodule_uiagentgettreejsonasync) | - | 发起异步UI树采集请求，并通过异步回调接收采集结果。<br>本函数必须在UI线程上调用。函数返回前会复制request和format，因此调用方可以在调用返回后立即销毁或复用请求对象。每个被接受的请求都在UI线程上完成，且仅完成一次。 |
-| [ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentGetPageText(ArkUI_ContextHandle uiContext, OH_ArkUI_NativeModule_UIJsonWrapper** pageText)](#oh_arkui_nativemodule_uiagentgetpagetext) | - | 同步采集当前ArkUI页面的文本，并以JSON格式输出。<br>每个JSON项包含用于标识控件的整数"id"、相对于目标窗口的矩形区域"rect"，以及表示文本内容的字符串"content"。使用完毕后，必须调用[OH_ArkUI_NativeModule_UIJsonWrapperDestroy()](capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrapperdestroy)释放结果所占用的内存。本函数必须在UI线程上调用。 |
+| [ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentGetPageText(ArkUI_ContextHandle uiContext, OH_ArkUI_NativeModule_UIJsonWrapper** pageText)](#oh_arkui_nativemodule_uiagentgetpagetext) | - | 同步采集当前ArkUI页面的文本，并以JSON格式输出。<br>每个JSON项包含用于标识节点的整数"id"、相对于目标窗口的矩形区域"rect"，以及表示文本内容的字符串"content"。使用完毕后，必须调用[OH_ArkUI_NativeModule_UIJsonWrapperDestroy()](capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrapperdestroy)释放结果所占用的内存。本函数必须在UI线程上调用。 |
 | [typedef void (\*OH_ArkUI_NativeModule_UIContentChangeEventCallback)(const OH_ArkUI_NativeModule_UIContentChangeEvent* event, void* userData)](#oh_arkui_nativemodule_uicontentchangeeventcallback) | OH_ArkUI_NativeModule_UIContentChangeEventCallback | 定义已注册的ArkUI内容变化事件触发时调用的回调函数类型。<br>回调在注册时指定的UI上下文所关联的UI线程上执行。事件快照不可修改，且仅在本次回调返回前有效。ArkUI仅借用userData，不取得其所有权，也不会访问或释放其指向的数据。 |
 | [ArkUI_ErrorCode OH_ArkUI_NativeModule_RegisterUIContentChangeEvent(ArkUI_ContextHandle uiContext, bool withStart, uint32_t eventMask, uint32_t ignoreMask, void* userData, OH_ArkUI_NativeModule_UIContentChangeEventCallback callback, uint64_t* subscriptionId)](#oh_arkui_nativemodule_registeruicontentchangeevent) | - | 为指定UI上下文注册所选类别的ArkUI内容变化事件订阅。<br>每次成功调用都会创建一个独立订阅。返回的订阅ID非零，且在该UI上下文内唯一。回调在该UI上下文关联的UI线程上同步执行。ArkUI仅借用uiContext和userData，不会释放两者。操作失败时，不修改subscriptionId指向的值。本函数必须在UI线程上调用；从非UI线程调用会导致进程终止。 |
-| [ArkUI_ErrorCode OH_ArkUI_NativeModule_UnRegisterUIContentChangeEvent(ArkUI_ContextHandle uiContext, uint64_t subscriptionId)](#oh_arkui_nativemodule_unregisteruicontentchangeevent) | - | 注销指定UI上下文中仍然有效的ArkUI内容变化事件订阅。<br>本函数成功返回后，后续事件将不再触发已移除订阅的回调，调用方随后可以释放其userData。在回调中取消订阅，不会改变当前正在分发的这一批回调。本函数必须在UI线程上调用；从非UI线程调用会导致进程终止。 |
+| [ArkUI_ErrorCode OH_ArkUI_NativeModule_UnRegisterUIContentChangeEvent(ArkUI_ContextHandle uiContext, uint64_t subscriptionId)](#oh_arkui_nativemodule_unregisteruicontentchangeevent) | - | 注销指定UI上下文中仍然有效的ArkUI内容变化事件订阅。<br>本函数成功返回后，后续事件将不再触发已移除订阅的回调，调用方随后可以释放其userData。在回调中注销订阅，不会改变当前正在分发的这一批回调。本函数必须在UI线程上调用；从非UI线程调用会导致进程终止。 |
 | [ArkUI_ErrorCode OH_ArkUI_NativeModule_UIContentChangeEventGetType(const OH_ArkUI_NativeModule_UIContentChangeEvent* event, OH_ArkUI_NativeModule_UIContentChangeEventType* type)](#oh_arkui_nativemodule_uicontentchangeeventgettype) | - | 从ArkUI内容变化事件快照中获取事件类型。 |
 | [ArkUI_ErrorCode OH_ArkUI_NativeModule_UIContentChangeEventGetTimestamp(const OH_ArkUI_NativeModule_UIContentChangeEvent* event, uint64_t* nanoTimestamp)](#oh_arkui_nativemodule_uicontentchangeeventgettimestamp) | - | 获取ArkUI内容变化事件快照的单调时间戳。<br>该时间戳在事件完成时记录，单位为纳秒，使用单调时钟，不表示日历时间。 |
 | [ArkUI_ErrorCode OH_ArkUI_NativeModule_UIContentChangeEventGetContext(const OH_ArkUI_NativeModule_UIContentChangeEvent* event, ArkUI_ContextHandle* uiContext)](#oh_arkui_nativemodule_uicontentchangeeventgetcontext) | - | 获取与ArkUI内容变化事件快照关联的UI上下文。<br>返回的句柄为借用句柄，调用方不拥有其所有权，不得释放该句柄，也不得在回调返回后使用该句柄。 |
@@ -221,7 +221,11 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIInfoCollectionRegisterInteractionObserve
 
 **描述：**
 
-注册UI交互事件观察者。<br>该函数不是线程安全的，不能在非UI线程中调用。<br>观察者仅接收eventMask指定类型的事件回调。同一个UI实例可以注册多个观察者。使用相同的callback和userData组合重复注册，会创建一个新的独立观察者，并分配新的注册ID。<br>不再使用观察者时，必须调用[OH_ArkUI_NativeModule_UIInfoCollectionUnregisterInteractionObserver()](capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiinfocollectionunregisterinteractionobserver)注销回调。
+注册UI交互事件观察者。<br>观察者仅接收eventMask指定类型的事件回调。同一个UI实例可以注册多个观察者。使用相同的callback和userData组合重复注册，会创建一个新的独立观察者，并分配新的注册ID。<br>不再使用观察者时，必须调用[OH_ArkUI_NativeModule_UIInfoCollectionUnregisterInteractionObserver()](capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiinfocollectionunregisterinteractionobserver)注销回调。
+
+> **说明：**
+>
+> 该函数不是线程安全的，不能在非UI线程中调用；从非UI线程调用会导致进程终止。
 
 **起始版本：** 26.1.0
 
@@ -249,7 +253,11 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIInfoCollectionUnregisterInteractionObser
 
 **描述：**
 
-注销交互事件观察者。<br>本次调用完成后，不再调用对应的回调函数。<br>该函数不是线程安全的，不能在非UI线程中调用。
+注销交互事件观察者。<br>本次调用完成后，不再调用对应的回调函数。
+
+> **说明：**
+>
+> 该函数不是线程安全的，不能在非UI线程中调用；从非UI线程调用会导致进程终止。
 
 **起始版本：** 26.1.0
 
@@ -524,7 +532,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentGetTreeJson(ArkUI_ContextHandle con
 | [ArkUI_ContextHandle](capi-arkui-nativemodule-arkui-context8h.md) context | [入参] 待采集UI树所属的UI上下文。 |
 | [const OH_ArkUI_NativeModule_UIAgentTreeRequest](capi-arkui-nativemodule-oh-arkui-nativemodule-uiagenttreerequest.md) *request | [入参] 采集请求。 |
 | [OH_ArkUI_NativeModule_UIJsonFormat](capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonformat) format | [入参] JSON输出格式。 |
-| [OH_ArkUI_NativeModule_UIJsonWrapper](capi-arkui-nativemodule-oh-arkui-nativemodule-uijsonwrapper.md) **json | [出参] 用于接收不可变JSON结果对象的输出参数，不能为NULL，且必须指向在整个调用期间有效的可写存储空间。调用方无需预先初始化*json。成功时，*json为非NULL，结果对象顶层包含schemaVersion字段。调用方拥有结果对象的所有权，必须调用[OH_ArkUI_NativeModule_UIJsonWrapperDestroy()](capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrapperdestroy)释放该对象。任何失败时，只要json指向有效的可写存储空间，*json均置为NULL，调用方无需释放结果对象。 |
+| [OH_ArkUI_NativeModule_UIJsonWrapper](capi-arkui-nativemodule-oh-arkui-nativemodule-uijsonwrapper.md) **json | [出参] 用于接收不可变JSON结果对象的输出参数，不能为NULL，且必须指向在整个调用期间有效的可写存储空间。调用方无需预先初始化\*json。成功时，\*json为非NULL，结果对象顶层包含schemaVersion字段。调用方拥有结果对象的所有权，必须调用[OH_ArkUI_NativeModule_UIJsonWrapperDestroy()](capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrapperdestroy)释放该对象。任何失败时，只要json指向有效的可写存储空间，\*json均置为NULL，调用方无需释放结果对象。 |
 
 **返回值：**
 
@@ -569,7 +577,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIAgentGetPageText(ArkUI_ContextHandle uiC
 
 **描述：**
 
-同步采集当前ArkUI页面的文本，并以JSON格式输出。<br>每个JSON项包含用于标识控件的整数"id"、相对于目标窗口的矩形区域"rect"，以及表示文本内容的字符串"content"。使用完毕后，必须调用[OH_ArkUI_NativeModule_UIJsonWrapperDestroy()](capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrapperdestroy)释放结果所占用的内存。本函数必须在UI线程上调用。
+同步采集当前ArkUI页面的文本，并以JSON格式输出。<br>每个JSON项包含用于标识节点的整数"id"、相对于目标窗口的矩形区域"rect"，以及表示文本内容的字符串"content"。使用完毕后，必须调用[OH_ArkUI_NativeModule_UIJsonWrapperDestroy()](capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrapperdestroy)释放结果所占用的内存。本函数必须在UI线程上调用。
 
 **起始版本：** 26.1.0
 
@@ -643,7 +651,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UnRegisterUIContentChangeEvent(ArkUI_Conte
 
 **描述：**
 
-注销指定UI上下文中仍然有效的ArkUI内容变化事件订阅。<br>本函数成功返回后，后续事件将不再触发已移除订阅的回调，调用方随后可以释放其userData。在回调中取消订阅，不会改变当前正在分发的这一批回调。本函数必须在UI线程上调用；从非UI线程调用会导致进程终止。
+注销指定UI上下文中仍然有效的ArkUI内容变化事件订阅。<br>本函数成功返回后，后续事件将不再触发已移除订阅的回调，调用方随后可以释放其userData。在回调中注销订阅，不会改变当前正在分发的这一批回调。本函数必须在UI线程上调用；从非UI线程调用会导致进程终止。
 
 **起始版本：** 26.1.0
 

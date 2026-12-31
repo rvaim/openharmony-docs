@@ -1,10 +1,17 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过ArkTS接口实现录像的流程，包括查询录像模式支持能力、创建Surface与输出流、开始/停止录像，适用于录像功能的开发场景。"
+keywords: [录像, VideoOutput, AVRecorder, 录像流, SceneMode, 视频录制]
+doctype: guide
+status: active
+---
 # 录像(ArkTS)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 相机应用可通过调用和控制相机设备，完成预览、拍照和录像等基础操作。
 

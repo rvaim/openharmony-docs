@@ -150,7 +150,7 @@ setEventConfig接口不提供主线程超时结束自动停止采样栈的功能
 
 **参数设置示例**
 
-   导入头文件。
+   导入依赖模块。
 
    <!-- @[MainThreadJankConfig_Header](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/pages/Index.ets) -->
    

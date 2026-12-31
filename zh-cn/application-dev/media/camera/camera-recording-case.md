@@ -1,10 +1,17 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过ArkTS接口实现录像的完整流程，包括获取输出流能力、创建录像流、会话管理与释放资源，适用于录像功能的开发场景。"
+keywords: [录像, 录像流, AVRecorder, VideoOutput, 视频保存]
+doctype: guide
+status: active
+---
 # 录像实践(ArkTS)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 在开发相机应用时，需要先[申请相关权限](camera-preparation.md)。
 
@@ -243,7 +250,7 @@ async function videoRecording(context: common.Context, surfaceId: string): Promi
     return;
   }
 
-  // 创建预览输出流，其中参数surfaceId是由XComponent组件提供的。
+  // 创建预览输出流。
   const previewProfile = previewProfilesArray.find((previewProfile: camera.Profile) => {
     return Math.abs((previewProfile.size.width / previewProfile.size.height) - (videoProfile.size.width / videoProfile.size.height)) < Number.EPSILON;
   }); // 筛选与录像分辨率宽高比一致的预览分辨率。

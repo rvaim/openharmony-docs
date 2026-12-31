@@ -327,10 +327,10 @@ if (store != undefined) {
         relationalStore.ConflictResolution.ON_CONFLICT_REPLACE
       );
       await transaction.commit();
-      console.info(`Insert is successful, rowId = ${rowId}`);
+      console.info(`insertSync is successful, rowId = ${rowId}`);
     } catch (e) {
       await transaction.rollback();
-      console.error(`Insert is failed, code is ${e.code},message is ${e.message}`);
+      console.error(`insertSync is failed, code is ${e.code},message is ${e.message}`);
     }
   } catch (error) {
     const err = error as BusinessError;
@@ -414,7 +414,7 @@ const valueBucket5: relationalStore.ValuesBucket = {
   CODES: new Uint8Array([11, 12, 13, 14, 15])
 };
 
-let valueBuckets = new Array(valueBucket3, valueBucket4, valueBucket5);
+let valueBuckets = new Array<relationalStore.ValuesBucket>(valueBucket3, valueBucket4, valueBucket5);
 if (store != undefined) {
   try {
     const transaction = await store.createTransaction();
@@ -509,18 +509,18 @@ const valueBucket8: relationalStore.ValuesBucket = {
   CODES: new Uint8Array([11, 12, 13, 14, 15])
 };
 
-let valueBuckets2 = new Array(valueBucket6, valueBucket7, valueBucket8);
+let valueBuckets2 = new Array<relationalStore.ValuesBucket>(valueBucket6, valueBucket7, valueBucket8);
 if (store != undefined) {
   try {
     const transaction = await store.createTransaction();
     try {
       let insertNum: number = (transaction as relationalStore.Transaction).batchInsertSync('EMPLOYEE', valueBuckets2);
       await transaction.commit();
-      console.info(`batchInsert is successful, the number of values that were inserted = ${insertNum}`);
+      console.info(`batchInsertSync is successful, the number of values that were inserted = ${insertNum}`);
     } catch (error) {
       const err = error as BusinessError;
       await transaction.rollback();
-      console.error(`batchInsert is failed, code is ${err.code},message is ${err.message}`);
+      console.error(`batchInsertSync is failed, code is ${err.code},message is ${err.message}`);
     }
   } catch (error) {
     const err = error as BusinessError;
@@ -612,7 +612,7 @@ const valueBucketB: relationalStore.ValuesBucket = {
   CODES: new Uint8Array([11, 12, 13, 14, 15])
 };
 
-let valueBuckets3 = new Array(valueBucket9, valueBucketA, valueBucketB);
+let valueBuckets3 = new Array<relationalStore.ValuesBucket>(valueBucket9, valueBucketA, valueBucketB);
 
 if (store != undefined) {
   try {
@@ -624,11 +624,11 @@ if (store != undefined) {
         relationalStore.ConflictResolution.ON_CONFLICT_REPLACE
       );
       await transaction.commit();
-      console.info(`batchInsert is successful, the number of values that were inserted = ${insertNum}`);
+      console.info(`batchInsertWithConflictResolution is successful, the number of values that were inserted = ${insertNum}`);
     } catch (error) {
       const err = error as BusinessError;
       await transaction.rollback();
-      console.error(`batchInsert is failed, code is ${err.code},message is ${err.message}`);
+      console.error(`batchInsertWithConflictResolution is failed, code is ${err.code},message is ${err.message}`);
     }
   } catch (error) {
     const err = error as BusinessError;
@@ -720,7 +720,7 @@ const valueBucketE: relationalStore.ValuesBucket = {
   CODES: new Uint8Array([11, 12, 13, 14, 15])
 };
 
-let valueBuckets4 = new Array(valueBucketC, valueBucketD, valueBucketE);
+let valueBuckets4 = new Array<relationalStore.ValuesBucket>(valueBucketC, valueBucketD, valueBucketE);
 if (store != undefined) {
   try {
     const transaction = await store.createTransaction();
@@ -731,11 +731,11 @@ if (store != undefined) {
         relationalStore.ConflictResolution.ON_CONFLICT_REPLACE
       );
       await transaction.commit();
-      console.info(`batchInsert is successful, the number of values that were inserted = ${insertNum}`);
+      console.info(`batchInsertWithConflictResolutionSync is successful, the number of values that were inserted = ${insertNum}`);
     } catch (error) {
       const err = error as BusinessError;
       await transaction.rollback();
-      console.error(`batchInsert is failed, code is ${err.code},message is ${err.message}`);
+      console.error(`batchInsertWithConflictResolutionSync is failed, code is ${err.code},message is ${err.message}`);
     }
   } catch (error) {
     const err = error as BusinessError;
@@ -811,14 +811,15 @@ async function transBatchInsertWithReturningExample(trans: relationalStore.Trans
   const valueBucket1: relationalStore.ValuesBucket = { 'NAME': 'zhangsan', 'AGE': 18 };
   const valueBucket2: relationalStore.ValuesBucket = { 'NAME': 'lisi', 'AGE': 20 };
   const config: relationalStore.ReturningConfig = { columns: ['NAME', 'AGE'] };
-  const valueBuckets = new Array(valueBucket1, valueBucket2);
+  const valueBuckets = new Array<relationalStore.ValuesBucket>(valueBucket1, valueBucket2);
   try {
-    let results = await trans.batchInsertWithReturning("EMPLOYEE", valueBuckets, config);
+    let results = await trans.batchInsertWithReturning('EMPLOYEE', valueBuckets, config);
     console.info(`transBatchInsertWithReturningExample is successful, changed is ${results.changed}`);
     while(results.resultSet.goToNextRow()) {
       const row = results.resultSet.getRow();
       console.info(`transBatchInsertWithReturningExample, name is ${row['NAME']}, age is ${row['AGE']}`);
     }
+    results.resultSet.close();
   } catch (e) {
     console.error(`transBatchInsertWithReturningExample failed. code is ${e.code}, message is ${e.message}`);
   }
@@ -892,14 +893,15 @@ function transBatchInsertWithReturningSyncExample(trans: relationalStore.Transac
   const valueBucket1: relationalStore.ValuesBucket = { 'NAME': 'zhangsan', 'AGE': 18 };
   const valueBucket2: relationalStore.ValuesBucket = { 'NAME': 'lisi', 'AGE': 20 };
   const config: relationalStore.ReturningConfig = { columns: ['NAME', 'AGE'] };
-  const valueBuckets = new Array(valueBucket1, valueBucket2);
+  const valueBuckets = new Array<relationalStore.ValuesBucket>(valueBucket1, valueBucket2);
   try {
-    let results = trans.batchInsertWithReturningSync("EMPLOYEE", valueBuckets, config);
+    let results = trans.batchInsertWithReturningSync('EMPLOYEE', valueBuckets, config);
     console.info(`transBatchInsertWithReturningSyncExample is successful, changed is ${results.changed}`);
     while(results.resultSet.goToNextRow()) {
       const row = results.resultSet.getRow();
       console.info(`transBatchInsertWithReturningSyncExample, name is ${row['NAME']}, age is ${row['AGE']}`);
     }
+    results.resultSet.close();
   } catch (e) {
     console.error(`transBatchInsertWithReturningSyncExample failed. code is ${e.code}, message is ${e.message}`);
   }
@@ -1132,12 +1134,12 @@ async function transUpdateWithReturningExample(trans: relationalStore.Transactio
 {
   const valueBucket1: relationalStore.ValuesBucket = { 'NAME': 'lisi', 'AGE': 21 };
   const valueBucket2: relationalStore.ValuesBucket = { 'NAME': 'lisi', 'AGE': 18 };
-  let predicates = new relationalStore.RdbPredicates("EMPLOYEE");
+  let predicates = new relationalStore.RdbPredicates('EMPLOYEE');
   predicates.equalTo('NAME', 'lisi');
   const config: relationalStore.ReturningConfig = { columns: ['NAME', 'AGE'] };
   try {
-    trans.batchInsertWithReturningSync("EMPLOYEE", [valueBucket1, valueBucket2], config);
-    valueBucket1['NAME'] = "zhangsan";
+    trans.batchInsertWithReturningSync('EMPLOYEE', [valueBucket1, valueBucket2], config);
+    valueBucket1['NAME'] = 'zhangsan';
     valueBucket1['AGE'] = 18;
     let results = await trans.updateWithReturning(valueBucket1, predicates, config);
     console.info(`transUpdateWithReturningExample is successful, changed is ${results.changed}`);
@@ -1145,6 +1147,7 @@ async function transUpdateWithReturningExample(trans: relationalStore.Transactio
       const row = results.resultSet.getRow();
       console.info(`transUpdateWithReturningExample, name is ${row['NAME']}, age is ${row['AGE']}`);
     }
+    results.resultSet.close();
   } catch (e) {
     console.error(`transUpdateWithReturningExample failed. code is ${e.code}, message is ${e.message}`);
   }
@@ -1224,6 +1227,7 @@ function transUpdateWithReturningSyncExample(trans: relationalStore.Transaction)
       const row = results.resultSet.getRow();
       console.info(`transUpdateWithReturningSyncExample, name is ${row['NAME']}, age is ${row['AGE']}`);
     }
+    results.resultSet.close();
   } catch (e) {
     console.error(`transUpdateWithReturningSyncExample failed. code is ${e.code}, message is ${e.message}`);
   }
@@ -1421,6 +1425,7 @@ async function transDeleteWithReturningExample(trans: relationalStore.Transactio
       const row = results.resultSet.getRow();
       console.info(`transDeleteWithReturningExample, name is ${row['NAME']}, age is ${row['AGE']}`);
     }
+    results.resultSet.close();
   } catch (e) {
     console.error(`transDeleteWithReturningExample failed. code is ${e.code}, message is ${e.message}`);
   }
@@ -1485,6 +1490,7 @@ function transDeleteWithReturningSyncExample(trans: relationalStore.Transaction)
       const row = results.resultSet.getRow();
       console.info(`transDeleteWithReturningSyncExample, name is ${row['NAME']}, age is ${row['AGE']}`);
     }
+    results.resultSet.close();
   } catch (e) {
     console.error(`transDeleteWithReturningSyncExample failed. code is ${e.code}, message is ${e.message}`);
   }
@@ -1569,7 +1575,7 @@ if (store != undefined) {
 
 querySync(predicates: RdbPredicates, columns?: Array&lt;string&gt;): ResultSet
 
-根据指定条件查询数据库中的数据。对query同步接口获得的resultSet进行操作时，若逻辑复杂且循环次数过多，可能造成freeze问题，建议将此步骤放到[taskpool](../apis-arkts/js-apis-taskpool.md)线程中执行。
+根据指定条件查询数据库中的数据。针对本接口获得的[ResultSet](arkts-apis-data-relationalStore-ResultSet.md)进行操作时，若逻辑复杂且循环次数过多，可能造成freeze问题，建议将此步骤放到[taskpool](../apis-arkts/js-apis-taskpool.md)线程中执行。
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -1714,7 +1720,7 @@ if (store != undefined) {
 
 querySqlSync(sql: string, args?: Array&lt;ValueType&gt;): ResultSet
 
-根据指定SQL语句查询数据库中的数据，SQL语句中的各种表达式和操作符之间的关系操作符号不超过1000个。对query同步接口获得的resultSet进行操作时，若逻辑复杂且循环次数过多，可能造成freeze问题，建议将此步骤放到[taskpool](../apis-arkts/js-apis-taskpool.md)线程中执行。
+根据指定SQL语句查询数据库中的数据，SQL语句中的各种表达式和操作符之间的关系操作符号不超过1000个。针对本接口获得的[ResultSet](arkts-apis-data-relationalStore-ResultSet.md)进行操作时，若逻辑复杂且循环次数过多，可能造成freeze问题，建议将此步骤放到[taskpool](../apis-arkts/js-apis-taskpool.md)线程中执行。
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -1856,7 +1862,7 @@ async function queryWithoutRowCountExample(store : relationalStore.RdbStore) {
 
 queryWithoutRowCountSync(predicates: RdbPredicates, columns?: Array&lt;string&gt;): LiteResultSet
 
-根据指定条件查询数据库中的数据，查询时不计算行数。对queryWithoutRowCountSync同步接口获得的LiteResultSet进行操作时，若逻辑复杂且循环次数过多，可能造成freeze问题，建议将此步骤放到[taskpool](../apis-arkts/js-apis-taskpool.md)线程中执行。
+根据指定条件查询数据库中的数据，查询时不计算行数。针对本接口获得的[LiteResultSet](arkts-apis-data-relationalStore-LiteResultSet.md)进行操作时，若逻辑复杂且循环次数过多，可能造成freeze问题，建议将此步骤放到[taskpool](../apis-arkts/js-apis-taskpool.md)线程中执行。
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -1997,7 +2003,7 @@ async function querySqlWithoutRowCountExample(store : relationalStore.RdbStore) 
 
 querySqlWithoutRowCountSync(sql: string, bindArgs?: Array&lt;ValueType&gt;):LiteResultSet
 
-根据指定SQL语句查询数据库中的数据，查询时不计算行数。SQL语句中的各种表达式和操作符之间的关系操作符号不超过1000个。对querySqlWithoutRowCountSync同步接口获得的LiteResultSet进行操作时，若逻辑复杂且循环次数过多，可能造成freeze问题，建议将此步骤放到[taskpool](../apis-arkts/js-apis-taskpool.md)线程中执行。
+根据指定SQL语句查询数据库中的数据，查询时不计算行数。SQL语句中的各种表达式和操作符之间的关系操作符号不超过1000个。针对本接口获得的[LiteResultSet](arkts-apis-data-relationalStore-LiteResultSet.md)进行操作时，若逻辑复杂且循环次数过多，可能造成freeze问题，建议将此步骤放到[taskpool](../apis-arkts/js-apis-taskpool.md)线程中执行。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 

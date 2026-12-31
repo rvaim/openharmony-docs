@@ -17,7 +17,7 @@
 
 2. 初始化密钥属性集。
 
-3. 调用[generateKeyItem](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksgeneratekeyitem9)生成密钥，具体请参考[密钥生成](huks-key-generation-overview.md)。
+3. 调用[generateKeyItem()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksgeneratekeyitem9)生成密钥，具体请参考[密钥生成](huks-key-generation-overview.md)。
 
 除此之外，开发者也可以参考[密钥导入](huks-key-import-overview.md)，导入已有的密钥。
 
@@ -41,9 +41,9 @@
    
    详细规格请参考[加密/解密介绍及算法规格](huks-encryption-decryption-overview.md)。
 
-4. 调用[initSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksinitsession9)初始化密钥会话，并获取会话的句柄handle。
+4. 调用[initSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksinitsession9)初始化密钥会话，并获取会话的句柄handle。
 
-5. 调用[finishSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksfinishsession9)结束密钥会话，获取加密后的密文。
+5. 调用[finishSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksfinishsession9)结束密钥会话，获取加密后的密文。
 
 **解密**
 
@@ -59,13 +59,13 @@
    
    详细规格请参考[加密/解密介绍及算法规格](huks-encryption-decryption-overview.md)。
 
-4. 调用[initSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksinitsession9)初始化密钥会话，并获取会话的句柄handle。
+4. 调用[initSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksinitsession9)初始化密钥会话，并获取会话的句柄handle。
 
-5. 调用[finishSession](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksfinishsession9)结束密钥会话，获取解密后的数据。
+5. 调用[finishSession()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksfinishsession9)结束密钥会话，获取解密后的数据。
 
 **删除密钥**
 
-当密钥废弃不用时，需要调用[deleteKeyItem](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksdeletekeyitem9)删除密钥，具体请参考[密钥删除](huks-delete-key-arkts.md)。
+当密钥废弃不用时，需要调用[deleteKeyItem()](../../reference/apis-universal-keystore-kit/js-apis-huks.md#huksdeletekeyitem9)删除密钥，具体请参考[密钥删除](huks-delete-key-arkts.md)。
 
 ## 开发案例
 
@@ -596,7 +596,7 @@ async function generateAesKey() {
     properties: genProperties
   }
   /*
-   * 3. 调用generateKeyItem
+   * 3. 调用generateKeyItem()
    */
   await huks.generateKeyItem(aesKeyAlias, options)
     .then(() => {
@@ -609,7 +609,7 @@ async function generateAesKey() {
 async function encryptData() {
   /*
    * 模拟加密场景
-   * 1. 获取密钥别名
+   * 1. 确定密钥别名
    */
   /*
    * 2. 获取待加密的数据
@@ -623,7 +623,7 @@ async function encryptData() {
     inData: stringToUint8Array(plainText)
   }
   /*
-   * 4. 调用initSession获取handle
+   * 4. 调用initSession()获取handle
    */
   await huks.initSession(aesKeyAlias, options)
     .then((data) => {
@@ -632,7 +632,7 @@ async function encryptData() {
       console.error(`promise: init EncryptDataCcm failed, errCode : ${error.code}, errMsg : ${error.message}`);
     })
   /*
-   * 5. 调用finishSession获取加密后的密文
+   * 5. 调用finishSession()获取加密后的密文
    */
   await huks.finishSession(handle, options)
     .then((data) => {
@@ -646,7 +646,7 @@ async function encryptData() {
 async function decryptData() {
   /*
    * 模拟解密场景
-   * 1. 获取密钥别名
+   * 1. 确定密钥别名
    */
   /*
    * 2. 获取待解密的密文
@@ -660,7 +660,7 @@ async function decryptData() {
     inData: cipherData.slice(0, cipherData.length - aeadTagLen)
   }
   /*
-   * 4. 调用initSession获取handle
+   * 4. 调用initSession()获取handle
    */
   await huks.initSession(aesKeyAlias, options)
     .then((data) => {
@@ -669,7 +669,7 @@ async function decryptData() {
       console.error(`promise: init DecryptDataCcm failed, errCode : ${error.code}, errMsg : ${error.message}`);
     })
   /*
-   * 5. 调用finishSession获取解密后的数据
+   * 5. 调用finishSession()获取解密后的数据
    */
   await huks.finishSession(handle, options)
     .then((data) => {
@@ -682,13 +682,13 @@ async function decryptData() {
 async function deleteKey() {
   /*
    * 模拟删除密钥场景
-   * 1. 获取密钥别名
+   * 1. 确定密钥别名
    */
   let emptyOptions: huks.HuksOptions = {
     properties: []
   }
   /*
-   * 2. 调用deleteKeyItem删除密钥
+   * 2. 调用deleteKeyItem()删除密钥
    */
   await huks.deleteKeyItem(aesKeyAlias, emptyOptions)
     .then(() => {

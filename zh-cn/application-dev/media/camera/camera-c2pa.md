@@ -1,10 +1,17 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何为拍摄照片添加C2PA内容凭证，适用于需要认证照片来源与完整性的开发场景。"
+keywords: [内容凭证, C2PA, 证真溯源, 签名, 图片来源, 完整性校验, 图库]
+doctype: guide
+status: active
+---
 # 拍摄成片内容证真溯源设置(ArkTS)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 从API版本26.0.1开始，支持为拍摄成片添加内容凭证，用于认证图片来源与完整性。开发者可调用相关接口完成签名，并可选携带作者姓名与作者ID。签名结果可在图库中查看。内容认证是一项由众多领先企业共同支持的行业标准，用于安全地传递媒体文件的来源与历史记录，该标准由内容溯源与真实性联盟（Coalition for Content Provenance and Authenticity, C2PA）制定。
 

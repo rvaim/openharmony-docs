@@ -4,7 +4,7 @@
 <!--Owner: @yixiaoff-->
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 该模块提供相册管理模块能力，包括创建相册以及访问、修改相册中的媒体数据信息等。
 
@@ -1506,7 +1506,7 @@ grantPhotoUriPermission(tokenId: number, uri: string, photoPermissionType: Photo
 | -------- | ---------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 13900020 | Invalid argument. Possible causes: 1. Incorrect uri format; 2. The value of photoPermissionType or hideSensitiveType is out of range. |
+| 13900020 | Invalid argument. Possible causes:<br>1. Incorrect uri format.<br>2. The value of photoPermissionType or hideSensitiveType is out of range.<br>3. This operation is not supported for assets in shared albums. |
 | 14000011       | Internal system error.         |
 
 **示例：**
@@ -1573,7 +1573,7 @@ grantPhotoUrisPermission(tokenId: number, uriList: Array&lt;string&gt;, photoPer
 | -------- | ---------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 13900020 | Invalid argument. Possible causes: 1. Incorrect uri format; 2. The value of photoPermissionType or hideSensitiveType is out of range. |
+| 13900020 | Invalid argument. Possible causes:<br>1. Incorrect uri format.<br>2. The value of photoPermissionType or hideSensitiveType is out of range.<br>3. This operation is not supported for assets in shared albums. |
 | 14000011       | Internal system error.         |
 
 **示例：**
@@ -1934,7 +1934,7 @@ getDataAnalysisProgress(analysisType?: AnalysisType): Promise&lt;string&gt;
 | -------- | ---------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 401 | [Sync] Parameter error. Possible causes:<br>1. Incorrect parameter types.<br>2. Parameter verification failed. |
 | 14000011       | Internal system error.         |
 
 **示例：**
@@ -2104,7 +2104,7 @@ startAssetAnalysisAsync(config: AnalysisConfig, callback: Callback&lt;AnalysisRe
 | -------- | ---------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 23800151 | The scenario parameter verification fails. Possible causes:<br>1. Unsupported or invalid types of config.<br>2. The types or uris array size of config exceed max value. |
+| 23800151 | The scenario parameter verification fails. Possible causes:<br>1. Unsupported or invalid types of config.<br>2. The types or uris array size of config exceed max value.<br>3. This operation is not supported for assets in shared albums. |
 | 23800301 | Internal system error. It is recommended to retry and check the logs.<br>Possible causes: 1.  Database corrupted; 2. The file system is abnormal; 3. The IPC request timed out. |
 
 **示例：**
@@ -2161,7 +2161,7 @@ stopAssetAnalysis(config: AnalysisConfig): void
 | -------- | ---------------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 23800151 | The scenario parameter verification fails. Possible causes:<br>1. Unsupported or invalid AnalysisType of config.<br>2. The types or uris array size of config exceed max value. |
+| 23800151 | The scenario parameter verification fails. Possible causes:<br>1. Unsupported or invalid AnalysisType of config.<br>2. The types or uris array size of config exceed max value.<br>3. This operation is not supported for assets in shared albums. |
 | 23800301 | Internal system error. It is recommended to retry and check the logs.<br>Possible causes: 1.  Database corrupted; 2. The file system is abnormal; 3. The IPC request timed out. |
 
 **示例：**
@@ -3336,7 +3336,7 @@ onAnalysisAlbumChange(callback: Callback&lt;AlbumChangeInfos&gt;): void
 
 **系统能力**：SystemCapability.FileManagement.PhotoAccessHelper.Core
 
-**需要权限**：ohos.permission.READ_IMAGEVIDEO 和 ohos.permission.MANAGE_PRIVATE_PHOTOS
+**需要权限**：ohos.permission.READ_IMAGEVIDEO
 
 **参数：**
 
@@ -3394,7 +3394,7 @@ offAnalysisAlbumChange(callback?: Callback&lt;AlbumChangeInfos&gt;): void
 
 **系统能力**：SystemCapability.FileManagement.PhotoAccessHelper.Core
 
-**需要权限**：ohos.permission.READ_IMAGEVIDEO 和 ohos.permission.MANAGE_PRIVATE_PHOTOS
+**需要权限**：ohos.permission.READ_IMAGEVIDEO
 
 **参数：**
 
@@ -7772,7 +7772,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 
 ### getKeyFrameThumbnail<sup>18+</sup>
 
-getKeyFrameThumbnail(beginFrameTimeMs: number, type: ThumbnailType): Promise<image.PixelMap>
+getKeyFrameThumbnail(beginFrameTimeMs: number, type: ThumbnailType): Promise&lt;image.PixelMap&gt;
 
 获取视频中关键视频帧位置的指定类型缩略图。使用Promise异步回调。
 
@@ -8000,6 +8000,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 | dateDay | string | 否 | 否 | 图片资产创建日时间。|
 | pending | boolean | 否 | 否 | 图片资产等待状态，true表示等待，false表示解除等待。|
 | dateAddedMs | number | 否 | 否 | 图片资产数据添加后经过时间，单位：毫秒（ms）。|
+| dateModifiedMs | number | 否 | 否 | 文件修改时的Unix时间戳。单位为毫秒（ms）。|
 | dateTrashedMs | number | 否 | 否 | 图片资产数据进回收站后经过时间，单位：毫秒（ms）。|
 | subtype | [PhotoSubtype](#photosubtype) | 否 | 否 | 图片资产子类型。|
 | movingPhotoEffectMode | [MovingPhotoEffectMode](#movingphotoeffectmode12) | 否 | 否 | 动态照片效果模式。|
@@ -8024,7 +8025,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 | dateModified<sup>18+</sup>    | number | 是    | 是   | 相册修改时间，单位：秒。<br>**系统接口**：此接口为系统接口。|
 | coverUriSource<sup>20+</sup>    | number | 是    | 是   | 相册封面来源。<br>**系统接口**：此接口为系统接口。|
 | uploadStatus<sup>22+</sup>    | boolean | 是    | 否   | 表示是否允许相册同步到云空间或家庭存储。true表示允许，false表示不允许。<br>**系统接口**：此接口为系统接口。|
-| HIDDEN<sup>23+</sup>    | boolean | 是    | 是   | 相册是否为隐藏状态。true表示相册为隐藏状态，false表示相册不为隐藏状态。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。|
+| hidden<sup>23+</sup>    | boolean | 是    | 是   | 相册是否为隐藏状态。true表示相册为隐藏状态，false表示相册不为隐藏状态。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。|
 | shareRiskType    | string | 是    | 是   | 共享相册的风控类型。<br>**起始版本：** 26.0.1<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。|
 | shareRiskStatus    | [ShareAlbumRiskStatus](#sharealbumriskstatus) | 是    | 是   | 共享相册的风控状态。<br>**起始版本：** 26.0.1<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。|
 | cloudId    | string | 是    | 是   | 相册CloudId。<br>**起始版本：** 26.0.1<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。|
@@ -8626,7 +8627,7 @@ async function example1(phAccessHelper: photoAccessHelper.PhotoAccessHelper) : P
 ```
 ### getAttribute
 
-getAttribute(attrs: AlbumAttribute[]): Promise<Record<AlbumAttribute, AlbumAttributeInfo>>
+getAttribute(attrs: AlbumAttribute[]): Promise&lt;Record&lt;AlbumAttribute, AlbumAttributeInfo&gt;&gt;
 
 获取相册属性信息。使用Promise异步回调。
 
@@ -9516,7 +9517,7 @@ async function example(asset: photoAccessHelper.PhotoAsset, appLinkInfo: string,
 }
 ```
 
-### setCompositeDisplayMode<sup>22+</sup>
+### setCompositeDisplayMode<sup>23+</sup>
 
 setCompositeDisplayMode(compositeDisplayMode: CompositeDisplayMode): Promise\<void\>
 
@@ -9531,7 +9532,7 @@ setCompositeDisplayMode(compositeDisplayMode: CompositeDisplayMode): Promise\<vo
 
 | 参数名  | 类型             | 必填   | 说明    |
 | ---- | -------------- | ---- | ----- |
-| compositeDisplayMode | [CompositeDisplayMode](#compositedisplaymode22) | 是    | 设置复合图的展示模式。 |
+| compositeDisplayMode | [CompositeDisplayMode](#compositedisplaymode23) | 是    | 设置复合图的展示模式。 |
 
 **返回值：**
 
@@ -9690,7 +9691,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 
 ### deleteLocalAssetsPermanentlyWithUri<sup>19+</sup>
 
-static deleteLocalAssetsPermanentlyWithUri(context: Context, assetUris: Array&lt;String&gt;): Promise&lt;void&gt;
+static deleteLocalAssetsPermanentlyWithUri(context: Context, assetUris: Array&lt;string&gt;): Promise&lt;void&gt;
 
 通过资产URI批量彻底删除照片或者视频。使用Promise异步回调。
 
@@ -10110,17 +10111,9 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 
 批量资产变更请求。
 
-### 属性
-
 **系统接口**：此接口为系统接口。
 
-**模型约束**：此接口仅可在Stage模型下使用。
-
 **系统能力**：SystemCapability.FileManagement.PhotoAccessHelper.Core
-
-| 名称           | 类型    | 只读   | 可选  | 说明   |
-| ------------ | ------ | ---- | ---- | ------- |
-| comment<sup>23+</sup>    | string | 是    | 否   | 用于[MediaChangeRequest](arkts-apis-photoAccessHelper-i.md#mediachangerequest11)类型校验。<br>如果类（如MediaAssetsChangeRequest）对象可以访问，就说明该类是MediaChangeRequest的实现类。 |
 
 ### setHidden<sup>11+</sup>
 
@@ -10955,7 +10948,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 ```
 ### moveAssetsWithUri<sup>19+</sup>
 
-moveAssetsWithUri(assetUris: Array&lt;String&gt;, targetAlbum: Album): void
+moveAssetsWithUri(assetUris: Array&lt;string&gt;, targetAlbum: Album): void
 
 把相册中的资产移动到另一个目标相册。
 
@@ -11079,7 +11072,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 
 ### recoverAssetsWithUri<sup>19+</sup>
 
-recoverAssetsWithUri(assetUris: Array&lt;String&gt;): void
+recoverAssetsWithUri(assetUris: Array&lt;string&gt;): void
 
 从回收站中恢复指定的URI字符串数组所对应的资产。
 
@@ -11954,7 +11947,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 
 ### setSubTitle<sup>18+</sup> 
 
-setSubTitle(title: string): void
+setSubTitle(subTitle: string): Promise&lt;void&gt;
 
 设置时刻副标题内容。
 
@@ -11974,7 +11967,13 @@ setSubTitle(title: string): void
 
 | 参数名        | 类型      | 必填   | 说明                                 |
 | ---------- | ------- | ---- | ---------------------------------- |
-| title       | string | 是    | 需要设置的时刻副标题内容。 |
+| subTitle       | string | 是    | 需要设置的时刻副标题内容。 |
+
+**返回值：**
+
+| 类型                        | 说明           |
+| --------------------------- | -------------- |
+| Promise&lt;void&gt; | Promise&lt;void&gt;：Promise对象，无返回结果。|
 
 **错误码：**
 
@@ -12275,7 +12274,7 @@ setRelationship(relationship: string): Promise&lt;void&gt;
 | :------- | :-------------------------------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 23800151 | The scenario parameter verification fails. Possible causes: 1. The input parameter is not within the valid range.  | 
+| 23800151 | The scenario parameter verification fails. Possible causes: The input parameter is not within the valid range.  | 
 | 23800301 | Internal system error. It is recommended to retry and check the logs. Possible causes: 1. Database corrupted; 2. The file system is abnormal; 3. The IPC request timed out.            |
 
 **示例：**
@@ -12848,6 +12847,98 @@ async function example(context: Context) {
       console.info('Succeeded in requesting enhancement image, requestId: ' + requestId);
     } catch (err) {
       console.error(`failed to requestEnhancementImage, error code is ${err.code}, message is ${err.message}`);
+    }
+  });
+}
+```
+
+## requestCompositeAuxiliaryImageData
+
+static requestCompositeAuxiliaryImageData(context: Context, asset: PhotoAsset, dataHandler: MediaAssetDataHandler&lt;ArrayBuffer&gt;): Promise&lt;string&gt;
+
+请求复合图中的辅助图的数据。
+
+AI增强会额外产生一张图片，该图片与原始图组成复合图。复合图中额外产生的图片默认用于显示，另一张原始图称为辅助图。
+
+**起始版本：** 26.0.1
+
+**系统接口**：此接口为系统接口。
+
+**系统能力**：SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**需要权限**：ohos.permission.READ_IMAGEVIDEO
+
+**参数：**
+
+| 参数名            | 类型                                                                                                        | 必填 | 说明                      |
+|----------------|-----------------------------------------------------------------------------------------------------------| ---- | ------------------------- |
+| context        | [Context](../apis-ability-kit/js-apis-inner-application-context.md#context)                                                           | 是   | 传入Ability实例的上下文。 |
+| asset         | [PhotoAsset](arkts-apis-photoAccessHelper-PhotoAsset.md)                                                                                | 是   | 待请求的资产。 |
+| dataHandler    | [MediaAssetDataHandler](arkts-apis-photoAccessHelper-MediaAssetDataHandler.md)&lt;ArrayBuffer&gt; | 是   | 回调函数，ArrayBuffer包含复合图中的辅助图的完整数据。|
+
+**返回值：**
+
+| 类型                                    | 说明              |
+| --------------------------------------- | ----------------- |
+| Promise\<string> | Promise对象，返回请求ID，可用于[cancelRequest](arkts-apis-photoAccessHelper-MediaAssetManager.md#cancelrequest12)取消请求。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[媒体库错误码](errorcode-medialibrary.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------------------------------------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 23800151      | Scene parameters validate failed, possible causes: The asset is not a cloud-enhanced composite photo asset.        |
+| 23800301      | Internal system error. It is recommended to retry and check the logs. Possible causes:<br>1. The database is corrupted.<br>2. The file system is abnormal.<br>3. The IPC request timed out.         |
+
+**示例：**
+
+phAccessHelper的创建请参考[photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper)的示例使用。
+
+```ts
+import { dataSharePredicates } from '@kit.ArkData';
+
+class MediaHandler implements photoAccessHelper.MediaAssetDataHandler<ArrayBuffer> {
+  onDataPrepared(data: ArrayBuffer) {
+    if (data === undefined) {
+      console.error('Error occurred when preparing data');
+      return;
+    }
+    console.info('Succeeded in preparing composite auxiliary image data');
+  }
+}
+
+async function example(context: Context) {
+  console.info('requestCompositeAuxiliaryImageData');
+  // 构造查询条件，获取媒体库中的复合图（云增强）照片资产。
+  let predicates: dataSharePredicates.DataSharePredicates = new dataSharePredicates.DataSharePredicates();
+  let fetchOptions: photoAccessHelper.FetchOptions = {
+    fetchColumns: [],
+    predicates: predicates
+  };
+  // 创建数据处理器，用于接收复合图中的辅助图的数据。
+  const handler = new MediaHandler();
+  let phAccessHelper = photoAccessHelper.getPhotoAccessHelper(context);
+  phAccessHelper.getAssets(fetchOptions, async (err, fetchResult) => {
+    if (err) {
+      console.error(`Failed to get assets. Code: ${err.code}, message: ${err.message}`);
+      return;
+    }
+    console.info('Succeeded in getting assets');
+    // 获取查询结果中的第一个资产。
+    let photoAsset: photoAccessHelper.PhotoAsset = await fetchResult.getFirstObject();
+    if (photoAsset === undefined) {
+      console.error('photoAsset is undefined');
+      return;
+    }
+    try {
+      // 请求复合图中的辅助图的数据，返回的requestId可用于cancelRequest接口取消该请求。
+      let requestId: string = await photoAccessHelper.MediaAssetManager.requestCompositeAuxiliaryImageData(context, photoAsset, handler);
+      console.info('Succeeded in requesting composite auxiliary image data, requestId: ' + requestId);
+    } catch (err) {
+      console.error(`failed to requestCompositeAuxiliaryImageData, error code is ${err.code}, message is ${err.message}`);
     }
   });
 }
@@ -13502,7 +13593,7 @@ setVideoEnhancementAttr(videoEnhancementType: VideoEnhancementType, photoId: str
 
 **系统接口**：此接口为系统接口。
 
-**需要权限**：ohos.permission.WRITE\_IMAGEVIDEO
+**需要权限**：ohos.permission.WRITE_IMAGEVIDEO
 
 **系统能力**：SystemCapability.FileManagement.PhotoAccessHelper.Core
 
@@ -13525,6 +13616,7 @@ setVideoEnhancementAttr(videoEnhancementType: VideoEnhancementType, photoId: str
 
 | 错误码ID    | 错误信息                              |
 | :------- | :-------------------------------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
 | 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 14000011 | Internal system error.            |
@@ -14724,8 +14816,8 @@ async function example(context: Context) {
 | 名称                      | 值   | 说明                             |
 | ------------------------- | ---- | -------------------------------- |
 | NOTIFY_CHANGE_YUV_READY<sup>23+</sup>         | 3    | 分段式拍照场景下高质量图已准备完成。<br>图像的清晰度、色彩准确度等质量指标可在请求图像的回调中判断：[OnDataPrepared](arkts-apis-photoAccessHelper-QuickImageDataHandler.md#ondataprepared13)。<br>**系统接口**：此接口为系统接口。 |
-| NOTIFY_CHANGE_ADD_ANALYSIS<sup>23+</sup>    | 4 | 智慧分析相册内媒体资产（图片/视频）已经创建。<br>**系统接口**：此接口为系统接口。 |
-| NOTIFY_CHANGE_REMOVE_ANALYSIS<sup>23+</sup> | 5 | 智慧分析相册内媒体资产（图片/视频）已经删除。<br>**系统接口**：此接口为系统接口。 |
+| NOTIFY_CHANGE_ADD_ANALYSIS<sup>23+</sup>    | 4 | 智慧分析相册内媒体资产（图片/视频）已经创建。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。 |
+| NOTIFY_CHANGE_REMOVE_ANALYSIS<sup>23+</sup> | 5 | 智慧分析相册内媒体资产（图片/视频）已经删除。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。 |
 
 ## AlbumType
 
@@ -14809,7 +14901,7 @@ async function example(context: Context) {
 | HDR_MODE<sup>22+</sup>  | 'hdr_mode' | 文件的HDR模式。**系统接口**：此接口为系统接口。 |
 | EXIST_COMPATIBLE_DUPLICATE<sup>22+</sup>  | 'exist_compatible_duplicate' | 兼容副本的状态信息。**系统接口**：此接口为系统接口。 |
 | CLOUD_ID<sup>22+</sup>  | 'cloud_id' | 文件在云端的唯一标识。**系统接口**：此接口为系统接口。 |
-| COMPOSITE_DISPLAY_STATUS<sup>22+</sup> | 'composite_display_status' | 复合图资产显示状态。**系统接口**：此接口为系统接口。 |
+| COMPOSITE_DISPLAY_STATUS<sup>23+</sup> | 'composite_display_status' | 复合图资产显示状态。**系统接口**：此接口为系统接口。 |
 | VIDEO_MODE<sup>22+</sup>  | 'video_mode' | 视频文件的log模式。**系统接口**：此接口为系统接口。 |
 | EDIT_DATA_EXIST<sup>22+</sup>  | 'edit_data_exist' | 资产的编辑数据已存在。**系统接口**：此接口为系统接口。 |
 | DATE_ADDED_YEAR<sup>24+</sup>  | 'date_added_year' | 资产添加时间的年份。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。 |
@@ -15782,7 +15874,7 @@ try {
 | NORMAL                    | 0    | 普通图片类型。     |
 | CLOUD_ENHANCEMENT         | 1    | 云增强图片类型。     |
 
-## CompositeDisplayMode<sup>22+</sup>
+## CompositeDisplayMode<sup>23+</sup>
 
 枚举，表示复合图显示模式。
 
@@ -15813,11 +15905,12 @@ try {
 | dateTakenMs | number  | 否 | 否 | 文件拍摄时的Unix时间戳（单位：毫秒）。<br>**系统接口**：此接口为系统接口。  |
 | dateModifiedMs| number  | 否 | 是 | 文件修改时的Unix时间戳。单位为毫秒。<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。  |
 | hiddenTime | number  | 否 | 是 | 媒体资产（图片/视频）的隐藏时间。单位为毫秒。<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。  |
-| position | [PositionType](arkts-apis-photoAccessHelper-e.md#positiontype16)  | 否 | 是 | 媒体资产（图片/视频）的所在位置。<br>**系统接口**：此接口为系统接口。  |
-| displayName | string  | 否 | 是 | 媒体资产（图片/视频）的显示名称。<br>**系统接口**：此接口为系统接口。  |
-| size | number  | 否 | 是 | 媒体资产（图片/视频）的文件大小（单位：字节）。动态照片的size包括图片和视频的总大小。<br>**系统接口**：此接口为系统接口。  |
-| albumChangeInfos | [AlbumChangeInfo](#albumchangeinfo20)[]  | 否 | 是 | 智慧相册的相册变更信息。<br>**系统接口**：此接口为系统接口。  |
+| position<sup>23+</sup> | [PositionType](arkts-apis-photoAccessHelper-e.md#positiontype16)  | 否 | 是 | 媒体资产（图片/视频）的所在位置。<br>**系统接口**：此接口为系统接口。  |
+| displayName<sup>23+</sup> | string  | 否 | 是 | 媒体资产（图片/视频）的显示名称。**系统接口**：此接口为系统接口。  |
+| size<sup>23+</sup> | number  | 否 | 是 | 媒体资产（图片/视频）的文件大小（单位：字节）。动态照片的size包括图片和视频的总大小。<br>**系统接口**：此接口为系统接口。  |
+| albumChangeInfos<sup>23+</sup> | [AlbumChangeInfo](#albumchangeinfo20)[]  | 否 | 是 | 智慧相册的相册变更信息。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。  |
 | shareRiskStatus | [ShareAlbumRiskStatus](#sharealbumriskstatus) | 否 | 是 | 共享相册资产的风险状态。该值为整数。<br>**起始版本：** 26.0.1<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。  |
+| assetSourceType | [AssetSourceType](#assetsourcetype) | 否 | 是 | 资产来源类型。默认值：0。<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。  |
 | shareDateDay | number | 否 | 是 | 共享相册资产共享的日期。该值为整数。<br>**起始版本：** 26.0.1<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。  |
 | photoVisibility | number | 否 | 是 | 图片的可见性。该值为整数。<br>**起始版本：** 26.0.1<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。  |
 | shareGroup | number | 否 | 是 | 待共享的共享相册资产分组。该值为整数。<br>**起始版本：** 26.0.1<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。  |
@@ -15833,6 +15926,23 @@ try {
 | thumbnailChangeStatus | [ThumbnailChangeStatus](#thumbnailchangestatus20)  | 否 | 否 | 缩略图（图片/视频）更新的状态。<br>**系统接口**：此接口为系统接口。 |
 | version       |  number  | 否 | 否 | 媒体资产（图片/视频）信息通知的版本号，用于确定通知的顺序。<br>**系统接口**：此接口为系统接口。  |
 
+## AssetSourceType
+
+资产的来源类型。
+
+**起始版本：** 26.0.0
+
+**模型约束**： 此接口仅可在Stage模型下使用。
+
+**系统接口**：此接口为系统接口。
+
+**系统能力**：SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+| 名称                      | 值   | 说明                             |
+| ------------------------- | ---- | -------------------------------- |
+| MEDIA        | 0    | 来自媒体库自身的图片。     |
+| FILE_MANAGER         | 1    | 来自文管公共目录的图片。     |
+
 ## AlbumChangeInfo<sup>20+</sup>
 
 相册信息。
@@ -15847,9 +15957,9 @@ try {
 | isHiddenCoverChanged | boolean  | 否 | 否 | 相册隐藏封面文件内容是否变化。true表示隐藏封面文件内容发生变化，false表示隐藏封面文件内容未发生变化。<br>**系统接口**：此接口为系统接口。 |
 | coverInfo | [PhotoAssetChangeInfo](#photoassetchangeinfo20)  | 否 | 是 | 相册封面资产的信息。<br>**系统接口**：此接口为系统接口。 |
 | hiddenCoverInfo | [PhotoAssetChangeInfo](#photoassetchangeinfo20)  | 否 | 是 | 相册隐藏封面资产的信息。<br>**系统接口**：此接口为系统接口。 |
-| orderSection | number  | 否 | 是 | 相册的排序区域，用于确认相册在图库中的展示区域。<br>**系统接口**：此接口为系统接口。 |
-| albumOrder | number  | 否 | 是 | 相册的排序值。<br>**系统接口**：此接口为系统接口。 |
-| HIDDEN<sup>23+</sup>    | boolean  | 否 | 是 | 相册是否为隐藏状态。true表示相册为隐藏状态，false表示相册不为隐藏状态。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。|
+| orderSection | number  | 否 | 是 | 相册的排序区域，用于确认相册在图库中的展示区域。<br>**起始版本：** 23<br>**系统接口**：此接口为系统接口。 |
+| albumOrder | number  | 否 | 是 | 相册的排序值。<br>**起始版本：** 23<br>**系统接口**：此接口为系统接口。 |
+| hidden<sup>23+</sup>    | boolean  | 否 | 是 | 相册是否为隐藏状态。true表示相册为隐藏状态，false表示相册不为隐藏状态。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。|
 | lpath | string  | 否 | 是 | 相册虚拟路径。<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。|
 | shareRiskStatus | [ShareAlbumRiskStatus](#sharealbumriskstatus) | 否 | 是 | 共享相册的风险状态。<br>**起始版本：** 26.0.1<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统接口**：此接口为系统接口。|
 
@@ -16250,7 +16360,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 | downloadEventType | [CloudAssetDownloadNotifyType](#cloudassetdownloadnotifytype21)  | 是 | 否 | 批量下载事件类型。 |
 | fileId  | number  |是 |否 | 批量下载文件id。  |
 | percent  | number  |是 |否 | 下载进度信息。  |
-| autoPauseReason       | number  |是 |否 | 自动通知原因。  |
+| autoPauseReason       | number  |是 |否 | 自动暂停原因。  |
 
 ## CloudAssetDownloadStatus<sup>21+</sup>
 
@@ -17051,6 +17161,8 @@ static getShareAlbumMemberInfo(context: Context, owner: string, album: Album): P
 **系统接口**：此接口为系统接口。
 
 **系统能力**：SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**需要权限**：ohos.permission.MANAGE_SHARE_PHOTO
 
 **参数：**
 

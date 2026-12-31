@@ -42,6 +42,8 @@ Enumerates the capability types supported by vehicle awareness.
 | SPATIAL_DRAW | 'SpatialDraw' | Spatial drawing capability, which supports recognizing the user's mid-air drawing gestures. |
 | GESTURE_CLOSEDOOR | 'GestureCloseDoor' | Hand-wave door-closing recognition capability, which supports recognizing the user's hand gesture for closing the door. |
 | OCCUPANT_SENSE | 'OccupantSense' | Occupant awareness capability, which supports recognizing the layout and classification of occupants in the vehicle. |
+| DANGEROUS_BEHAVIOR | 'DangerousBehavior' | Passenger dangerous behavior recognition capability, supporting the identification of dangerous behavior such as the head and hand of the occupant out of the window. |
+| OCCUPANT_BODYSHAPE | 'OccupantBodyshape' | Passenger body size recognition capability, supporting the recognition of the sitting posture of the occupants in the vehicle, upper body height, shoulder width, etc. |
 
 ## CarAwarenessInfo
 
@@ -256,7 +258,7 @@ Updates the sound zone information for spatial action awareness.
 
 | Name | Type | Mandatory | Description |
 | ---- | ---- | ---- | ---- |
-| zone | number | Yes | Sound zone ID.<br>3: rear left<br>4: rear right<br>The value must be an integer. |
+| zone | number | Yes | Voice zone ID. 1: left of a row; 2: right of a row; 3: back of the left; 4: back of the right. The value must be an integer. |
 
 **Error Codes**
 

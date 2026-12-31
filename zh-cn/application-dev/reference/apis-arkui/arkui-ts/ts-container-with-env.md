@@ -15,7 +15,11 @@ WithEnv组件用于为子组件树设置局部环境变量作用域。开发者�
 > - 此接口仅可在Stage模型下使用。
 > - 可通过[customEnv](#customenv)设置自定义环境变量。
 > - 支持通过[env](#env)设置的系统环境变量键，系统环境变量键存于[WritableEnvKey](ts-env-system-property.md#writableenvkey)。
-> - WithEnv嵌套时，同名环境变量按最近作用域生效。
+> - WithEnv嵌套时，组件从最近一个设置了对应键的WithEnv作用域读取环境变量。
+> - 后代组件不支持通过移入另一个WithEnv作用域来切换已关联的环境变量来源。移入后，框架不会重新建立对应键的关联，组件仍使用创建时关联的WithEnv提供的值。此限制适用于以下UI组件和状态变量。
+>   - 布局方向受`WritableEnvKey.DIRECTION`对应值影响的UI组件，如[Column](ts-container-column.md)。
+>   - 字体缩放比例受`WritableEnvKey.FONT_SCALE`对应值影响的UI组件，如[Text](ts-basic-components-text.md)。
+>   - 自定义组件中通过[\@Env](../../../ui/arkts-env-system-property.md)或[\@CustomEnv](../../../ui/arkts-custom-env-property.md)读取对应环境变量的状态变量。
 
 ## 子组件
 

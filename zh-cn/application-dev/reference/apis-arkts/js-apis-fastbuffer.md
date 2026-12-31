@@ -642,13 +642,13 @@ import { fastbuffer } from '@kit.ArkTS';
 let buf1 = fastbuffer.from([1, 2, 3, 4, 5, 6, 7, 8, 9]);
 let buf2 = fastbuffer.from([5, 6, 7, 8, 9, 1, 2, 3, 4]);
 
-// 比较buf1[0,4)与buf2[5,9)，结果为0表示相同
+// 比较 this(buf1)[0,4) 与 target(buf2)[5,9)，结果为0表示相同
 console.info(buf1.compare(buf2, 5, 9, 0, 4).toString());
 // 输出结果：0
-// 比较buf1[4,end)与buf2[0,6)，结果为-1表示buf1排在前面
+// 比较 this(buf1)[4,end) 与 target(buf2)[0,6)，结果为-1表示buf1排在前面
 console.info(buf1.compare(buf2, 0, 6, 4).toString());
 // 输出结果：-1
-// 比较buf1[5,end)与buf2[5,6)，结果为1表示buf1排在后面
+// 比较 this(buf1)[5,end) 与 target(buf2)[5,6)，结果为1表示buf1排在后面
 console.info(buf1.compare(buf2, 5, 6, 5).toString());
 // 输出结果：1
 ```

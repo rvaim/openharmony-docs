@@ -51,7 +51,7 @@ MindSpore Lite专用的端侧模型格式，文件后缀为`.ms`，针对端侧�
 
 Neural Network Runtime的缩写，OpenHarmony面向AI领域的跨芯片推理计算运行时，作为中间桥梁连通上层AI推理框架和底层加速芯片，实现AI模型的跨芯片推理计算。MindSpore Lite支持配置NNRt使能AI专用芯片（如NPU）加速推理。
 
-### NPU
+### NPU；神经网络处理器
 
 Neural Processing Unit的缩写，即神经网络处理器，专用AI加速芯片，擅长执行神经网络推理计算，推理能力较强但支持的算子规格相对较少。
 

@@ -24,7 +24,7 @@ ArkUI提供了使用C和C++开发拖拽功能的能力，开发者可调用C API
    nodeAPI = nativeNodeAPI;
    ```
 
-   创建Image节点，通过[OH_ArkUI_SetNodeDraggable](../reference/apis-arkui/capi-drag-and-drop-h.md#oh_arkui_setnodedraggable)设置节点可拖拽，并设置其他相关属性。
+   创建Image节点，通过[OH_ArkUI_SetNodeDraggable()](../reference/apis-arkui/capi-drag-and-drop-h.md#oh_arkui_setnodedraggable)设置节点可拖拽，并设置其他相关属性。
 
    <!-- @[create_imageNode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NativeDragDrop/entry/src/main/cpp/thirdmodule.h) -->
    
@@ -275,7 +275,7 @@ ArkUI提供了使用C和C++开发拖拽功能的能力，开发者可调用C API
 
 5. 处理NODE_ON_DROP事件。
 
-   在NODE_ON_DROP事件中，应用可以执行与落入阶段相关的操作，通常需要获取拖拽过程中传递的数据。例如，引用[udmf_meta.h](../reference/apis-arkdata/capi-udmf-meta-h.md)头文件，获取[OH_UdmfData](../reference/apis-arkdata/capi-udmf-oh-udmfdata.md)，判断是否存在所需的数据类型，从[OH_UdmfRecord](../reference/apis-arkdata/capi-udmf-oh-udmfrecord.md)中提取相应的数据，最后销毁指针。
+   在NODE_ON_DROP事件中，应用可以执行与落入阶段相关的操作，需要获取拖拽过程中传递的数据。例如，引用[udmf_meta.h](../reference/apis-arkdata/capi-udmf-meta-h.md)头文件，获取[OH_UdmfData](../reference/apis-arkdata/capi-udmf-oh-udmfdata.md)，判断是否存在所需的数据类型，从[OH_UdmfRecord](../reference/apis-arkdata/capi-udmf-oh-udmfrecord.md)中提取相应的数据，最后销毁指针。
 
    <!-- @[on_drop](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NativeDragDrop/entry/src/main/cpp/firstmodule.h) --> 
    
@@ -347,7 +347,7 @@ ArkUI提供了使用C和C++开发拖拽功能的能力，开发者可调用C API
 
 ## 虚拟文件拖拽
 
-从API版本26.1.0开始，支持通过统一数据管理框架（UDMF）中的接口[OH_UDMF_SetFileUriVirtualEntry](../reference/apis-arkdata/capi-uds-h.md#oh_udmf_setfileurivirtualentry)提供虚拟文件拖拽能力。起拖方先声明文件信息，在落入方读取时提供内容，适用于网络文件尚未完整下载、压缩内容尚未解压等场景。
+从API版本26.1.0开始，支持通过统一数据管理框架（UDMF）中的接口[OH_UDMF_SetFileUriVirtualEntry()](../reference/apis-arkdata/capi-uds-h.md#oh_udmf_setfileurivirtualentry)提供虚拟文件拖拽能力。起拖方先声明文件信息，在落入方读取时提供内容，适用于网络文件尚未完整下载、压缩内容尚未解压等场景。
 
 以下以拖拽文件或目录为例，介绍C API实现虚拟文件拖拽的基本步骤。
 
@@ -421,7 +421,7 @@ ArkUI提供了使用C和C++开发拖拽功能的能力，开发者可调用C API
 
 2. 创建拖拽数据。
 
-   通过[OH_UDMF_CreateVirtualFileInfo](../reference/apis-arkdata/capi-uds-h.md#oh_udmf_createvirtualfileinfo)关联节点和回调，再通过[OH_UDMF_SetFileUriVirtualEntry](../reference/apis-arkdata/capi-uds-h.md#oh_udmf_setfileurivirtualentry)构造拖拽数据。目录节点的构造参见[OH_UDMF_CreateVirtualDirectoryItem](../reference/apis-arkdata/capi-uds-h.md#oh_udmf_createvirtualdirectoryitem)和[OH_UDMF_AddVirtualItemChild](../reference/apis-arkdata/capi-uds-h.md#oh_udmf_addvirtualitemchild)。
+   通过[OH_UDMF_CreateVirtualFileInfo()](../reference/apis-arkdata/capi-uds-h.md#oh_udmf_createvirtualfileinfo)关联节点和回调，再通过[OH_UDMF_SetFileUriVirtualEntry()](../reference/apis-arkdata/capi-uds-h.md#oh_udmf_setfileurivirtualentry)构造拖拽数据。目录节点的构造参见[OH_UDMF_CreateVirtualDirectoryItem()](../reference/apis-arkdata/capi-uds-h.md#oh_udmf_createvirtualdirectoryitem)和[OH_UDMF_AddVirtualItemChild()](../reference/apis-arkdata/capi-uds-h.md#oh_udmf_addvirtualitemchild)。
 
    <!-- @[virtual_drag_c_data](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/Udmf/VirtualFileDrag_C/entry/src/main/cpp/virtual_file_provider.cpp) -->
    
@@ -479,7 +479,7 @@ ArkUI提供了使用C和C++开发拖拽功能的能力，开发者可调用C API
 
 3. 设置起拖数据。
 
-   注册[NODE_ON_DRAG_START](../reference/apis-arkui/capi-native-node-h.md#arkui_nodeeventtype)和[NODE_ON_DRAG_END](../reference/apis-arkui/capi-native-node-h.md#arkui_nodeeventtype)事件，通过[OH_ArkUI_DragEvent_SetData](../reference/apis-arkui/capi-drag-and-drop-h.md#oh_arkui_dragevent_setdata)设置起拖数据。完整节点初始化见示例中的`napi_init.cpp`。
+   注册[NODE_ON_DRAG_START](../reference/apis-arkui/capi-native-node-h.md#arkui_nodeeventtype)和[NODE_ON_DRAG_END](../reference/apis-arkui/capi-native-node-h.md#arkui_nodeeventtype)事件，通过[OH_ArkUI_DragEvent_SetData()](../reference/apis-arkui/capi-drag-and-drop-h.md#oh_arkui_dragevent_setdata)设置起拖数据。完整节点初始化见示例中的`napi_init.cpp`。
 
    <!-- @[virtual_drag_c_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/Udmf/VirtualFileDrag_C/entry/src/main/cpp/napi_init.cpp) -->
    
@@ -520,7 +520,7 @@ ArkUI提供了使用C和C++开发拖拽功能的能力，开发者可调用C API
 
 4. 配置落入节点。
 
-   通过[OH_ArkUI_SetNodeAllowedDropDataTypes](../reference/apis-arkui/capi-drag-and-drop-h.md#oh_arkui_setnodealloweddropdatatypes)配置落入节点，并注册[NODE_ON_DROP](../reference/apis-arkui/capi-native-node-h.md#arkui_nodeeventtype)事件。
+   通过[OH_ArkUI_SetNodeAllowedDropDataTypes()](../reference/apis-arkui/capi-drag-and-drop-h.md#oh_arkui_setnodealloweddropdatatypes)配置落入节点，并注册[NODE_ON_DROP](../reference/apis-arkui/capi-native-node-h.md#arkui_nodeeventtype)事件。
 
    <!-- @[virtual_drag_c_drop_target](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/Udmf/VirtualFileDrag_C/entry/src/main/cpp/napi_init.cpp) -->
    
@@ -543,7 +543,7 @@ ArkUI提供了使用C和C++开发拖拽功能的能力，开发者可调用C API
 
 5. 获取文件URI。
 
-   在落入事件中，通过[OH_ArkUI_DragEvent_GetUdmfData](../reference/apis-arkui/capi-drag-and-drop-h.md#oh_arkui_dragevent_getudmfdata)取得数据，再使用[OH_UdmfRecord_GetFileUri](../reference/apis-arkdata/capi-udmf-h.md#oh_udmfrecord_getfileuri)和[OH_UdsFileUri_GetFileUri](../reference/apis-arkdata/capi-uds-h.md#oh_udsfileuri_getfileuri)提取文件URI。
+   在落入事件中，通过[OH_ArkUI_DragEvent_GetUdmfData()](../reference/apis-arkui/capi-drag-and-drop-h.md#oh_arkui_dragevent_getudmfdata)取得数据，再使用[OH_UdmfRecord_GetFileUri()](../reference/apis-arkdata/capi-udmf-h.md#oh_udmfrecord_getfileuri)和[OH_UdsFileUri_GetFileUri()](../reference/apis-arkdata/capi-uds-h.md#oh_udsfileuri_getfileuri)提取文件URI。
 
    <!-- @[virtual_drag_c_receive_data](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/Udmf/VirtualFileDrag_C/entry/src/main/cpp/virtual_file_receiver.cpp) -->
    
@@ -888,7 +888,7 @@ ArkUI提供了使用C和C++开发拖拽功能的能力，开发者可调用C API
    ```
 4. 处理NODE_ON_DROP事件。
 
-   在NODE_ON_DROP事件中，应用可以执行与落入阶段相关的操作。通常情况下，需要从DragEvent中获取拖拽过程中传递的数据，DragAction中的拖拽数据也需要通过DragEvent获取。
+   在NODE_ON_DROP事件中，应用可以执行与落入阶段相关的操作。需要从DragEvent中获取拖拽过程中传递的数据，DragAction中的拖拽数据也需要通过DragEvent获取。
 
    <!-- @[get_dragAction](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NativeDragDrop/entry/src/main/cpp/forthmodule.h) -->
    

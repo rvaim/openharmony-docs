@@ -1207,7 +1207,7 @@ let appInstanceTemp: securityManager.ApplicationInstance = {
   appIndex: 0,
   accountId: 100
 };
-let permissionTemp: string = 'ohos.permission.ENTERPRISE_MANAGE_USER_GRANT_PERMISSION';
+let permissionTemp: string = 'ohos.permission.CAMERA';
 try {
   let result: securityManager.PermissionManagedState =
     securityManager.getPermissionManagedState(wantTemp, appInstanceTemp, permissionTemp);

@@ -1,10 +1,17 @@
+---
+kits: ["Camera Kit / 相机服务"]
+description: "介绍如何通过CameraPicker实现拍摄照片或录制视频，无需申请相机权限，适用于拍照或录像的开发场景。"
+keywords: [CameraPicker, 系统相机, 拍照, 录像, 免权限, PickerProfile]
+doctype: guide
+status: active
+---
 # 通过系统相机拍照和录像(CameraPicker)
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 应用可调用CameraPicker拍摄照片或录制视频，无需申请相机权限。
 

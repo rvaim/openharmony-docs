@@ -36,7 +36,7 @@ HiDebug可用于获取整机内存、应用进程内存占用、应用线程内�
 | hidebug.getAppNativeMemInfoAsync | 异步方式获取应用进程内存信息。<br/>**说明**：从API版本20开始，支持该接口。 |
 | hidebug.getAppNativeMemInfoWithCache | 获取应用进程内存信息（该接口存在缓存机制以提高接口性能）。<br/>**说明**：从API版本20开始，支持该接口。 |
 | hidebug.getSystemMemInfo | 获取系统内存信息。读取/proc/meminfo节点的数据。 |
-| hidebug.getAppMemoryLimit | 获取应用程序进程内存限制，其中rsslimit由getrlimit接口获取到的RLIMIT_RSS资源值，vsslimit由getrlimit接口获取到的RLIMIT_AS资源值。 |
+| hidebug.getAppMemoryLimit | 获取应用程序进程内存限制，其中rssLimit由getrlimit接口获取到的RLIMIT_RSS资源值，vssLimit由getrlimit接口获取到的RLIMIT_AS资源值。 |
 | hidebug.getRssInfo | 获取应用进程使用的物理内存信息。读取/proc/{pid}/status节点的数据。<br/>与hidebug.getAppNativeMemInfo相比，该接口开销小更加轻量。<br/>**说明**：从API版本24开始，支持该接口。 |
 
 ### 接口说明（C/C++）
@@ -46,7 +46,7 @@ HiDebug可用于获取整机内存、应用进程内存占用、应用线程内�
 | OH_HiDebug_GetSystemMemInfo | 获取系统内存信息。读取/proc/meminfo节点的数据。 |
 | OH_HiDebug_GetAppNativeMemInfo | 获取应用进程内存信息。读取/proc/{pid}/smaps_rollup和/proc/{pid}/statm节点的数据。 |
 | OH_HiDebug_GetAppNativeMemInfoWithCache | 获取应用程序进程的内存信息，该接口存在缓存机制以提高性能。<br/>**说明**：从API版本20开始，支持该接口。 |
-| OH_HiDebug_GetAppMemoryLimit | 获取应用程序进程内存限制，其中rsslimit由getrlimit接口获取到的RLIMIT_RSS资源值，vsslimit由getrlimit接口获取到的RLIMIT_AS资源值。 |
+| OH_HiDebug_GetAppMemoryLimit | 获取应用程序进程内存限制，其中rssLimit由getrlimit接口获取到的RLIMIT_RSS资源值，vssLimit由getrlimit接口获取到的RLIMIT_AS资源值。 |
 
 ## 获取显存信息
 
@@ -357,7 +357,7 @@ HiDebug提供修改转储堆快照级别的接口。
 
 | 接口名 | 描述 |
 | -------- | -------- |
-| hidebug.setProcDumpInSharedOOM | 当发生JS OOM的内存类型为SharedHeap，如果应用已经调用过该接口，且传参为true，那么转储的堆快照将会由线程级别变成进程级别。通过[订阅资源泄漏事件（ArkTS）](hiappevent-watcher-resourceleak-events-arkts.md)获取对应日志。<br/>该接口仅影响SharedHeap发生OOM时转储的堆快照，不影响其他情况下转储的堆快照。<br/>当应用需要定位JS泄漏问题时，建议总是调用该接口并传参为true。<br/>**说明**：从API版本24开始，支持该接口。 |
+| hidebug.setProcDumpInSharedOOM | 当发生JS OOM的内存类型为SharedHeap时，如果应用已经调用过该接口，且传参为true，那么转储的堆快照将会由线程级别变成进程级别。通过[订阅资源泄漏事件（ArkTS）](hiappevent-watcher-resourceleak-events-arkts.md)获取对应日志。<br/>该接口仅影响SharedHeap发生OOM时转储的堆快照，不影响其他情况下转储的堆快照。<br/>当应用需要定位JS泄漏问题时，建议总是调用该接口并传参为true。<br/>**说明**：从API版本24开始，支持该接口。 |
 
 ## 采集进程资源调用栈
 

@@ -12,7 +12,7 @@ status: active
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 
 图像编码类，用于创建以及释放ImagePacker实例，并编码多图对象。
 
@@ -117,7 +117,7 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libimage_source.so libimage
 
 7. 创建ImagePacker实例，指定编码参数后，将Picture多图对象编码至文件或缓冲区。
 
-   <!-- @[pack_picture](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageNativeSample/entry/src/main/cpp/loadPicture.cpp) -->  
+   <!-- @[pack_picture](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageNativeSample/entry/src/main/cpp/loadPicture.cpp) -->     
    
    ``` C++
    // 设置编码参数。
@@ -231,7 +231,7 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libimage_source.so libimage
        SetPackOptions(g_thisPicture->packerOptions, format, quality, needsPackProperties, desiredDynamicRange);
        // 确保picture对象已被创建。
        g_thisPicture->errorCode = OH_ImagePackerNative_PackToFileFromPicture(
-           g_thisPicture->imagePacker, g_thisPicture->packerOptions, g_thisPicture->picture, fd);
+           g_thisPicture->imagePacker, g_thisPicture->packerOptions, g_thisPicture->picture, static_cast<int32_t>(fd));
        
        // 释放imagePacker和packerOptions。
        OH_PackingOptions_Release(g_thisPicture->packerOptions);
@@ -250,3 +250,4 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libimage_source.so libimage
        return GetJsResult(env, g_thisPicture->errorCode);
    }
    ```
+   

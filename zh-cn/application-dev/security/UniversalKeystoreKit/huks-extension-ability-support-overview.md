@@ -47,7 +47,7 @@ CryptoExtensionAbility作为Stage模型中扩展组件[ExtensionAbility](../../a
 一个Provider可以关联多个CryptoExtensionAbility。建议使用时按一对一方式进行匹配。
 
 - Provider名称长度最大为128字节，建议包含外部密钥管理能力提供方信息以保证全局唯一。
-- 整个系统最多支持注册**10个**CryptoExtensionAbility Provider，超过限制时registerProvider接口返回HUKS_ERR_CODE_EXCEED_LIMIT。
+- 整个系统最多支持注册**10个**CryptoExtensionAbility Provider，超过限制时registerProvider()接口返回HUKS_ERR_CODE_EXCEED_LIMIT。
 - 注册时由`(providerName, abilityName, bundleName)`三元组唯一标识。
 
 ### 设备级资源隔离
@@ -62,7 +62,7 @@ CryptoExtensionAbility作为Stage模型中扩展组件[ExtensionAbility](../../a
 
 从API版本26.0.1开始，新增支持注册[UkeyAuthExtensionAbility](../../reference/apis-device-certificate-kit/js-apis-UkeyAuthExtensionAbility.md#ukeyauthextensionability)作为自定义认证UI，开发者继承后自行实现UI布局与交互逻辑。该方式支持两种拉起路径：一种由上层应用拉起，依赖调用方持有上下文信息；另一种由UKey驱动应用主动拉起，不依赖上层应用持有上下文信息。
 
-- 数量限制：同一resourceId字段对应的资源，仅支持关联一种类型的定制化认证UI（UIAbility或UkeyAuthExtensionAbility），不可同时注册两种类型。1个CryptoExtensionAbility最多关联**10个**自定义认证UI，超出时registerProvider返回HUKS_ERR_CODE_EXCEED_LIMIT。
+- 数量限制：同一resourceId字段对应的资源，仅支持关联一种类型的定制化认证UI（UIAbility或UkeyAuthExtensionAbility），不可同时注册两种类型。1个CryptoExtensionAbility最多关联**10个**自定义认证UI，超出时registerProvider()返回HUKS_ERR_CODE_EXCEED_LIMIT。
 - 字段说明：在注册密钥管理扩展时同步注册对应的定制化认证UI弹窗，通过[HUKS_EXT_CRYPTO_TAG_ABILITY_INFO](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptotag)传入JSON字符串，其中abilityName字段对应module.json5中name字段，最大长度为127字节，index对应自定义资源标识，最大长度为512字节，用于将定制化认证UI路由到具体资源。
 - 典型场景：自定义PIN输入框、自定义证书选择界面、自定义用户确认对话框等。
 
@@ -83,10 +83,10 @@ CryptoExtensionAbility作为Stage模型中扩展组件[ExtensionAbility](../../a
 
 CryptoExtensionAbility接口按职责可分为7个能力域，部分能力域在实现时存在明确的依赖关系。
 
-- [资源标识](#资源标识)和[句柄管理](#句柄管理)共同构成资源访问入口。上层应用可通过两种方式获得resourceId：一是通过证书管理能力拉起证书选择弹框，用户选择证书后获取keyUri（即resourceId）；二是通过CryptoExtensionAbility的getResourceId接口根据业务标识获取resourceId。获得resourceId后，再通过openResource获得handle；建议密钥管理扩展应用按(UID, handle)二元组维护应用级句柄与底层设备句柄的映射。
+- [资源标识](#资源标识)和[句柄管理](#句柄管理)共同构成资源访问入口。上层应用可通过两种方式获得resourceId：一是通过证书管理能力拉起证书选择弹框，用户选择证书后获取keyUri（即resourceId）；二是通过CryptoExtensionAbility的getResourceId()接口根据业务标识获取resourceId。获得resourceId后，再通过openResource()获得handle；建议密钥管理扩展应用按(UID, handle)二元组维护应用级句柄与底层设备句柄的映射。
 - [认证状态管理](#认证状态管理)用于受PIN保护资源的访问控制：涉及私钥的操作（典型场景如签名、解密等）通常需要先完成PIN认证。是否强制要求由密钥管理扩展应用根据业务需要决定。
 - 公共操作（[属性查询与设置](#属性查询与设置)、[证书查询与导入](#证书查询与导入)、[密钥生成/导入/导出](#密钥生成导入导出)）通常无需PIN认证。
-- [密钥会话管理](#密钥会话管理)通过三段式协议（initSession/updateSession/finishSession）处理签名/验签的中间状态，典型场景包括签名/验签、加解密等。
+- [密钥会话管理](#密钥会话管理)通过三段式协议（initSession()/updateSession()/finishSession()）处理签名/验签的中间状态，典型场景包括签名/验签、加解密等。
 
 > **说明：**
 >
@@ -172,12 +172,12 @@ CryptoExtensionAbility接口按职责可分为7个能力域，部分能力域在
 
 通过[onGetProperty()](../../reference/apis-universal-keystore-kit/js-apis-CryptoExtensionAbility.md#ongetproperty)接口可实现对设备信息、公钥等属性的查询；在API版本26.0.0之后，可通过[onSetProperty()](../../reference/apis-universal-keystore-kit/js-apis-CryptoExtensionAbility.md#onsetproperty)接口设置属性。
 
-- propertyId命名约定：propertyId是上层应用与密钥管理扩展应用之间的调用契约，且长度必须介于1-100字节。上层应用调用时指定propertyId，密钥管理扩展应用在onGetProperty/onSetProperty中识别该propertyId并执行对应操作。两端需约定以下三项内容：
+- propertyId命名约定：propertyId是上层应用与密钥管理扩展应用之间的调用契约，且长度必须介于1-100字节。上层应用调用时指定propertyId，密钥管理扩展应用在onGetProperty()/onSetProperty()中识别该propertyId并执行对应操作。两端需约定以下三项内容：
   - 函数名集合：驱动支持哪些propertyId、上层应用可调用哪些。
   - 参数格式：每个propertyId对应的入参结构。
   - 返回格式：每个propertyId对应的返回值结构。
 
-- 必实现属性：在PIN认证流程中，HUKS框架会传入propertyId（SKF_ExportPublicKey），调用onGetProperty获取公钥，用于加密后续传入的PIN。密钥管理扩展应用必须实现SKF_ExportPublicKey属性。
+- 必实现属性：在PIN认证流程中，HUKS框架会传入propertyId（SKF_ExportPublicKey），调用onGetProperty()获取公钥，用于加密后续传入的PIN。密钥管理扩展应用必须实现SKF_ExportPublicKey属性。
 
 > **说明：**
 >
@@ -187,17 +187,17 @@ CryptoExtensionAbility接口按职责可分为7个能力域，部分能力域在
 
 从API版本26.0.0开始，提供[onGetResourceId()](../../reference/apis-universal-keystore-kit/js-apis-CryptoExtensionAbility.md#ongetresourceid)接口。根据密钥管理扩展应用自定义的Provider/Ability/Bundle名称、调用方UID等参数，返回对应的resourceId。
 
-- 接口职责：密钥管理扩展应用根据上层应用传入的业务标识，返回对应的resourceId，使上层应用后续可通过openResource等接口访问该资源。
+- 接口职责：密钥管理扩展应用根据上层应用传入的业务标识，返回对应的resourceId，使上层应用后续可通过openResource()等接口访问该资源。
 
 - 实现要点：上层应用调用时会在params中携带Ability名称、Bundle名称、业务标识（通过[HUKS_EXT_CRYPTO_TAG_RESOURCE_INFO](../../reference/apis-universal-keystore-kit/js-apis-huksExternalCrypto.md#huksexternalcryptotag)传入）等参数。密钥管理扩展应用需基于业务标识区分上层应用要访问的资源，并将该业务标识映射为对应的resourceId。业务标识的具体形态由密钥管理扩展应用根据底层资源管理方式自行定义。
 
-- 返回结构：成功时通过result.resourceId字段返回资源ID，标识密钥管理扩展服务中的某个具体资源，可供上层应用用于后续 openResource等接口的入参。
+- 返回结构：成功时通过result.resourceId字段返回资源ID，标识密钥管理扩展服务中的某个具体资源，可供上层应用用于后续 openResource()等接口的入参。
 
 ## 典型场景
 
 CryptoExtensionAbility接口按起始API版本分为两组：API版本22提供基础能力，API版本26.0.0在此基础上扩展增强能力。密钥管理扩展应用需根据目标API版本评估实现范围。
 
-浏览器双向SSL登录在API版本22即可实现；若需在同一扩展中支持“在UKey上生成新证书并自动导入”，则需升级到API版本26.0.0并实现onGenerateKeyItem与onImportCertificate。
+浏览器双向SSL登录在API版本22即可实现；若需在同一扩展中支持“在UKey上生成新证书并自动导入”，则需升级到API版本26.0.0并实现onGenerateKeyItem()与onImportCertificate()。
 
 ### 基础能力
 
@@ -205,11 +205,11 @@ API版本22提供以下接口，支撑典型场景如浏览器双向SSL登录、
 
 | 能力域 | 接口 | 起始版本 |
 | --- | --- | --- |
-| 句柄管理 | onOpenResource、onCloseResource | 22+ |
-| 认证状态管理 | onAuthUkeyPin、onGetUkeyPinAuthState、onClearUkeyPinAuthState | 22+ |
-| 密钥会话 | onInitSession、onUpdateSession、onFinishSession | 22+ |
-| 证书查询与导入 | onExportCertificate、onEnumCertificates | 22+ |
-| 属性查询与设置 | onGetProperty | 22+ |
+| 句柄管理 | onOpenResource()、onCloseResource() | 22+ |
+| 认证状态管理 | onAuthUkeyPin()、onGetUkeyPinAuthState()、onClearUkeyPinAuthState() | 22+ |
+| 密钥会话 | onInitSession()、onUpdateSession()、onFinishSession() | 22+ |
+| 证书查询与导入 | onExportCertificate()、onEnumCertificates() | 22+ |
+| 属性查询与设置 | onGetProperty() | 22+ |
 
 可支撑的典型场景：
 
@@ -223,15 +223,15 @@ API版本26.0.0在API版本22的基础上新增以下接口，支持更灵活的
 
 | 能力域 | 接口 | 起始版本 |
 | --- | --- | --- |
-| 资源标识 | onGetResourceId | 26.0.0+ |
-| 密钥生成/导入/导出 | onGenerateKeyItem、onExportKeyItem、onImportWrappedKeyItem | 26.0.0+ |
-| 证书查询与导入 | onImportCertificate | 26.0.0+ |
-| 属性查询与设置 | onSetProperty | 26.0.0+ |
+| 资源标识 | onGetResourceId() | 26.0.0+ |
+| 密钥生成/导入/导出 | onGenerateKeyItem()、onExportKeyItem()、onImportWrappedKeyItem() | 26.0.0+ |
+| 证书查询与导入 | onImportCertificate() | 26.0.0+ |
+| 属性查询与设置 | onSetProperty() | 26.0.0+ |
 
 在API版本22基础上新增可支撑的场景：
 
-- 自定义业务标识：通过onGetResourceId，上层应用可基于业务标识（如证书序列号、容器名、密钥别名等）获取resourceId，不再局限于通过证书管理弹窗获取。
-- 本地化密钥生成：通过onGenerateKeyItem，在外部密钥管理资源内直接生成密钥对，避免密钥在传输过程中泄露。
-- 密钥迁移：通过onImportWrappedKeyItem，配合外部密钥管理资源内的传输密钥（wrappingHandle），安全导入外部生成的密钥对，支撑新设备初始化、密钥备份恢复等场景。
-- 证书本地化管理：通过onImportCertificate，将证书导入外部密钥管理资源，便于集中管理。
-- 属性配置：通过onSetProperty，设置密钥管理扩展服务的可配置属性（不仅限于查询）。
+- 自定义业务标识：通过onGetResourceId()，上层应用可基于业务标识（如证书序列号、容器名、密钥别名等）获取resourceId，不再局限于通过证书管理弹窗获取。
+- 本地化密钥生成：通过onGenerateKeyItem()，在外部密钥管理资源内直接生成密钥对，避免密钥在传输过程中泄露。
+- 密钥迁移：通过onImportWrappedKeyItem()，配合外部密钥管理资源内的传输密钥（wrappingHandle），安全导入外部生成的密钥对，支撑新设备初始化、密钥备份恢复等场景。
+- 证书本地化管理：通过onImportCertificate()，将证书导入外部密钥管理资源，便于集中管理。
+- 属性配置：通过onSetProperty()，设置密钥管理扩展服务的可配置属性（不仅限于查询）。

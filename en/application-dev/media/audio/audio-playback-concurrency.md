@@ -11,7 +11,7 @@ status: active
 <!--Owner: @LauJianghu-->
 <!--Designer: @hao-liangfei-->
 <!--Tester: @Filger-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @ningningW-->
 <!-- md-trans-meta sourceCommit=d33b821a97eb3656ac5e5a531c302741db6232e1 translatedAt=2026-12-08T03:52:52.830Z nl=1 -->
 
 ## Audio Focus Overview

@@ -96,7 +96,7 @@ on(type: 'change', callback: Callback&lt;MediaQueryResult&gt;): void
 
 | 参数名   | 类型                                                  | 必填 | 说明                     |
 | -------- | ----------------------------------------------------- | ---- | ------------------------ |
-| type     | string                                                | 是   | 必须填写字符串'change'。 |
+| type     | 'change'                                              | 是   | 必须填写字符串'change'。 |
 | callback | Callback&lt;[MediaQueryResult](#mediaqueryresult)&gt; | 是   | 向媒体查询注册的回调。     |
 
 **示例：** 
@@ -119,7 +119,7 @@ off(type: 'change', callback?: Callback&lt;MediaQueryResult&gt;): void
 
 | 参数名   | 类型                             | 必填 | 说明                                                       |
 | -------- | -------------------------------- | ---- | ---------------------------------------------------------- |
-| type     | string                           | 是   | 必须填写字符串'change'。                                   |
+| type     | 'change'                         | 是   | 必须填写字符串'change'。                                   |
 | callback | Callback&lt;[MediaQueryResult](#mediaqueryresult)&gt; | 否   | 需要取消注册的回调，如果参数缺省则注销该句柄下所有的回调。 |
 
 **示例：**
@@ -129,17 +129,34 @@ off(type: 'change', callback?: Callback&lt;MediaQueryResult&gt;): void
 ```ts
 import { mediaquery } from '@kit.ArkUI';
 
-let listener: mediaquery.MediaQueryListener = this.getUIContext().getMediaQuery().matchMediaSync('(orientation: landscape)'); // 监听横屏事件
-function onPortrait(mediaQueryResult:mediaquery.MediaQueryResult) {
-  if (mediaQueryResult.matches) {
-    // do something here
-  } else {
-    // do something here
+@Entry
+@Component
+struct Index {
+  private listener?: mediaquery.MediaQueryListener;
+
+  aboutToAppear(): void {
+    this.listener = this.getUIContext().getMediaQuery().matchMediaSync('(orientation: landscape)');
+    this.listener.on('change', onLandscape);
+  }
+
+  aboutToDisappear(): void {
+    this.listener?.off('change', onLandscape);
+  }
+
+  build() {
+    Column() {
+    }
   }
 }
-listener.on('change', onPortrait) // 注册回调
-listener.off('change', onPortrait) // 注销回调
-  ```
+
+function onLandscape(mediaQueryResult: mediaquery.MediaQueryResult): void {
+  if (mediaQueryResult.matches) {
+    // 横屏
+  } else {
+    // 非横屏
+  }
+}
+```
 
 ## MediaQueryResult
 
@@ -174,29 +191,30 @@ import { mediaquery } from '@kit.ArkUI';
 @Entry
 @Component
 struct MediaQueryExample {
-  @State color: string = '#DB7093'
-  @State text: string = 'Portrait'
-  listener: mediaquery.MediaQueryListener = this.getUIContext().getMediaQuery().matchMediaSync('(orientation: landscape)'); // 监听横屏事件，mediaquery.matchMediaSync接口已废弃，建议使用this.getUIContext().getMediaQuery().matchMediaSync()来获取
+  @State color: string = '#DB7093';
+  @State text: string = 'Portrait';
+  private listener?: mediaquery.MediaQueryListener;
 
-  onPortrait(mediaQueryResult:mediaquery.MediaQueryResult) {
+  onLandscape(mediaQueryResult: mediaquery.MediaQueryResult): void {
     if (mediaQueryResult.matches) {
-      this.color = '#FFD700'
-      this.text = 'Landscape'
+      this.color = '#FFD700';
+      this.text = 'Landscape';
     } else {
-      this.color = '#DB7093'
-      this.text = 'Portrait'
+      this.color = '#DB7093';
+      this.text = 'Portrait';
     }
   }
 
-  aboutToAppear() {
-    let portraitFunc = (mediaQueryResult: mediaquery.MediaQueryResult): void => this.onPortrait(mediaQueryResult)
+  aboutToAppear(): void {
+    this.listener = this.getUIContext().getMediaQuery().matchMediaSync('(orientation: landscape)');
+    let landscapeFunc = (mediaQueryResult: mediaquery.MediaQueryResult): void => this.onLandscape(mediaQueryResult);
     // 绑定回调函数
-    this.listener.on('change', portraitFunc);
+    this.listener.on('change', landscapeFunc);
   }
 
-  aboutToDisappear() {
+  aboutToDisappear(): void {
     // 解绑listener中注册的回调函数
-    this.listener.off('change');
+    this.listener?.off('change');
   }
 
   build() {

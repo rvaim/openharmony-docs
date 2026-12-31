@@ -53,19 +53,17 @@ createA2dpSrcProfile(): A2dpSourceProfile
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                         |
-|801 | Capability not supported.                |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 
 
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let a2dpProfile = a2dp.createA2dpSrcProfile();
-    console.info('a2dp success');
+    console.info('Succeeded in creating a2dp source profile.');
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -76,7 +74,7 @@ createA2dpSnkProfile(): A2dpSinkProfile
 
 创建蓝牙媒体[A2DP Sink](../../connectivity/bluetooth/terminology.md#a2dp-sink音频接收端)实例。通过该实例，可以调用本端作为A2DP Sink设备时所需的各项方法。
 
-**起始版本**： 26.0.1
+**起始版本**：26.0.1
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
@@ -88,7 +86,7 @@ createA2dpSnkProfile(): A2dpSinkProfile
 | ----------------------------- | ---------- |
 | [A2dpSinkProfile](#a2dpsinkprofile) | 返回蓝牙媒体音频接收端实例。 |
 
-**错误码：**
+**错误码**：
 
 以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)。
 
@@ -99,12 +97,11 @@ createA2dpSnkProfile(): A2dpSinkProfile
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let a2dpSinkProfile = a2dp.createA2dpSnkProfile();
-    console.info('a2dpSink success');
+    console.info('Succeeded in creating a2dp sink profile.');
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -115,6 +112,8 @@ try {
 - 该类继承于[BaseProfile](#baseprofile)，因此可以使用其父类中的方法。
 - 使用该类的方法前，需通过[createA2dpSrcProfile](#a2dpcreatea2dpsrcprofile)方法构造该类的实例。
 - 和该实例角色相对应的是[A2DP Sink](../../connectivity/bluetooth/terminology.md#a2dp-sink音频接收端)。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 ### getPlayingState
 
@@ -146,9 +145,9 @@ getPlayingState(deviceId: string): PlayingState
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900004 | Profile not supported.                |
@@ -157,12 +156,11 @@ getPlayingState(deviceId: string): PlayingState
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let a2dpSrc = a2dp.createA2dpSrcProfile();
     let state = a2dpSrc.getPlayingState('11:22:33:44:55:66');
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -174,7 +172,7 @@ try {
 - 使用该类的接口前，需通过[createA2dpSnkProfile](#a2dpcreatea2dpsnkprofile)接口构造该类的实例。
 - 和该实例角色相对应的是[A2DP Source](../../connectivity/bluetooth/terminology.md#a2dp-source音频源端)角色。
 
-**起始版本**： 26.0.1
+**起始版本**：26.0.1
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
@@ -241,7 +239,7 @@ try {
 
 ## CodecChannelMode<sup>11+</sup>
 
-枚举，蓝牙媒体音频编解码器的声道模式，表示音频播放时独立的空间信号路径数量。声道模式影响声音的立体感和空间定位‌。
+枚举，蓝牙媒体音频编解码器的声道模式，表示音频播放时独立的空间信号路径数量。声道模式影响声音的立体感和空间定位。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 

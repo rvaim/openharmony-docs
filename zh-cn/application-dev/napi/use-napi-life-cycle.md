@@ -452,7 +452,7 @@ try {
 
 ### napi_add_finalizer
 
-当ArkTS Object中的对象被垃圾回收时调用注册的napi_add_finalizer回调。
+当ArkTS对象被垃圾回收时调用通过`napi_add_finalizer()`注册的回调。
 
 cpp部分代码
 
