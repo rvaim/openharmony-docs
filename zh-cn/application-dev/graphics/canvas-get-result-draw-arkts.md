@@ -34,13 +34,11 @@ Canvas是图形绘制的核心，本章中提到的所有绘制操作（包括�
 1. 导入依赖的相关文件。
 
    <!-- @[arkts_graphics_draw_import_ui](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/ArkTSGraphicsDraw/entry/src/main/ets/drawing/pages/CanvasGetResult.ets) -->
-   
    ``` TypeScript
    import { UIContext, NodeController, FrameNode, RenderNode, DrawContext} from '@kit.ArkUI';
    ```
 
    <!-- @[arkts_graphics_draw_import_graphics2d](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/ArkTSGraphicsDraw/entry/src/main/ets/drawing/pages/CanvasGetResult.ets) -->
-   
    ``` TypeScript
    import { drawing } from '@kit.ArkGraphics2D';
    ```
@@ -48,7 +46,6 @@ Canvas是图形绘制的核心，本章中提到的所有绘制操作（包括�
 2. 添加自定义RenderNode。
 
    <!-- @[arkts_graphics_draw_direct_canvas_api](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/ArkTSGraphicsDraw/entry/src/main/ets/drawing/pages/CanvasGetResult.ets) -->
-   
    ``` TypeScript
    // 2. 自定义 RenderNode
    class MyRenderNodeDirectDisplay extends RenderNode {
@@ -76,13 +73,12 @@ Canvas是图形绘制的核心，本章中提到的所有绘制操作（包括�
 3. 添加自定义[NodeController](../reference/apis-arkui/js-apis-arkui-nodeController.md)。
    
    <!-- @[arkts_graphics_draw_direct_canvas_api_node_control](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/ArkTSGraphicsDraw/entry/src/main/ets/drawing/pages/CanvasGetResult.ets) -->
-   
    ``` TypeScript
    // 3. 自定义 NodeController
    class MyNodeControllerDirectDisplay extends NodeController {
      private rootNode: FrameNode | null = null;
      private myRenderNode = new MyRenderNodeDirectDisplay();
-   
+
      makeNode(uiContext: UIContext): FrameNode {
        this.rootNode = new FrameNode(uiContext);
        if (this.rootNode === null) {
@@ -105,7 +101,6 @@ Canvas是图形绘制的核心，本章中提到的所有绘制操作（包括�
 4. 重写自定义RenderNode的[draw()](../reference/apis-arkui/js-apis-arkui-renderNode.md#draw)函数，获取Canvas进行自定义的绘制操作，即本章下文中的内容。
    
    <!-- @[arkts_graphics_draw_direct_canvas_api_rewrite](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/ArkTSGraphicsDraw/entry/src/main/ets/drawing/pages/CanvasGetResult.ets) -->
-   
    ``` TypeScript
    async draw(context: DrawContext) {
      const canvas = context.canvas;
@@ -130,7 +125,6 @@ Canvas是图形绘制的核心，本章中提到的所有绘制操作（包括�
 5. 将自定义NodeController进行显示。
 
    <!-- @[arkts_graphics_draw_direct_and_indirect_canvas](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/ArkTSGraphicsDraw/entry/src/main/ets/drawing/pages/CanvasGetResult.ets) -->
-   
    ``` TypeScript
    @Entry
    @Component
@@ -138,7 +132,7 @@ Canvas是图形绘制的核心，本章中提到的所有绘制操作（包括�
      @State message: string = 'hello';
      myNodeController_1 = new MyNodeControllerDirectDisplay();
      myNodeController_2 = new MyNodeControllerIndirectDisplay();
-   
+
      build() {
        Row() {
          Column() {
@@ -169,7 +163,6 @@ Canvas是图形绘制的核心，本章中提到的所有绘制操作（包括�
 1. 导入依赖的相关文件。
    
    <!-- @[arkts_graphics_draw_import_ui_and_graphics2d](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/ArkTSGraphicsDraw/entry/src/main/ets/drawing/pages/CanvasGetResult.ets) -->
-   
    ``` TypeScript
    import { UIContext, NodeController, FrameNode, RenderNode, DrawContext} from '@kit.ArkUI';
    import { image } from '@kit.ImageKit';
@@ -191,7 +184,6 @@ Canvas是图形绘制的核心，本章中提到的所有绘制操作（包括�
    3. 将离屏Canvas的绘制结果交给RenderNode。
 
    <!-- @[arkts_graphics_draw_indirect_canvas_api](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/ArkTSGraphicsDraw/entry/src/main/ets/drawing/pages/CanvasGetResult.ets) -->
-   
    ``` TypeScript
    // 2. 自定义RenderNode
    export class MyRenderNodeIndirectDisplay extends RenderNode {
@@ -199,26 +191,26 @@ Canvas是图形绘制的核心，本章中提到的所有绘制操作（包括�
      setPixelMap(pixelMap: image.PixelMap) {
        this.pixelMap = pixelMap;
      }
-   
+
      async draw(context: DrawContext) {
        const canvas = context.canvas;
        if (this.pixelMap != null) {
          // 5.1 利用4中创建的PixelMap构造离屏Canvas
          const canvas_ = new drawing.Canvas(this.pixelMap);
-   
+
          // 5.2 离屏绘制
          const brush = new drawing.Brush();
          brush.setColor({ alpha: 255, red: 0, green: 0, blue: 255 });
          canvas_.attachBrush(brush);
          canvas_.drawRect({ left: 150, right: 575, top: 0, bottom: 600 });
          canvas_.detachBrush();
-   
+
          // 5.3 将离屏Canvas的绘制结果交给RenderNode
          canvas.drawImage(this.pixelMap, 0, 0);
        }
      }
    }
-   
+
    @Concurrent
    async function createPixelMapAsync() {
      // 4000000为需要创建的像素buffer大小，取值为：height * width *4
@@ -227,12 +219,12 @@ Canvas是图形绘制的核心，本章中提到的所有绘制操作（包括�
      const pixel = await image.createPixelMap(color, opts);
      return pixel;
    }
-   
+
    // 3. 自定义NodeController
    export class MyNodeControllerIndirectDisplay extends NodeController {
      private rootNode: FrameNode | null = null;
      private myRenderNode = new MyRenderNodeIndirectDisplay();
-   
+
      // 4. 在MyNodeController的aboutToAppear中创建PixelMap
      aboutToAppear(): void {
        let task = new taskpool.Task(createPixelMapAsync);
@@ -243,13 +235,13 @@ Canvas是图形绘制的核心，本章中提到的所有绘制操作（包括�
          console.error(`Failed to create pixelMap. Code is ${err.code}, message is ${err.message}`);
        })
      }
-   
+
      makeNode(uiContext: UIContext): FrameNode {
        this.rootNode = new FrameNode(uiContext);
        if (this.rootNode === null) {
          return this.rootNode;
        }
-   
+
        const renderNode = this.rootNode.getRenderNode();
        if (renderNode !== null) {
          this.myRenderNode.backgroundColor = 0xffffffff;
@@ -267,7 +259,6 @@ Canvas是图形绘制的核心，本章中提到的所有绘制操作（包括�
 6. 将自定义NodeController进行显示。
    
    <!-- @[arkts_graphics_draw_direct_and_indirect_canvas](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/ArkTSGraphicsDraw/entry/src/main/ets/drawing/pages/CanvasGetResult.ets) -->
-   
    ``` TypeScript
    @Entry
    @Component
@@ -275,7 +266,7 @@ Canvas是图形绘制的核心，本章中提到的所有绘制操作（包括�
      @State message: string = 'hello';
      myNodeController_1 = new MyNodeControllerDirectDisplay();
      myNodeController_2 = new MyNodeControllerIndirectDisplay();
-   
+
      build() {
        Row() {
          Column() {
