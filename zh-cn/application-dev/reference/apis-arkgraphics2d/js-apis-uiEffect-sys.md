@@ -3391,4 +3391,4 @@ BrightnessBlender的参数列表，用于配置提亮效果的各项属性，包
 | color | [common2D.Color](js-apis-graphics-common2D.md#color) | 否 | 是 | 阴影颜色，默认值为黑色{red:0, green:0, blue:0, alpha:26}。可通过Alpha通道设置阴影透明度。 |
 | lightDirection | [common2D.Point](js-apis-graphics-common2D.md#point12) | 否 | 是 | 光照方向向量，表示阴影偏移的方向，默认值为(0, 0)，取值范围为(-∞, +∞)。x轴向右为正，y轴向下为正。当向量为(0, 0)时，shadowDistance取任何值，阴影均不发生偏移。 |
 | radius | number | 否 | 是 | 阴影模糊半径，单位为px，取值范围为[0.0, +∞)，默认值为0.0，负值按0.0处理。值为0.0时阴影消失，值越大阴影边缘越柔和。 |
-| shadowDistance | number | 否 | 是 | 阴影偏移距离，单位为px，取值范围为[0.0, +∞)，默认值为0.0，负值按0.0处理。该参数决定阴影偏移距离，与lightDirection共同确定阴影覆盖区域。当值为0.0时，lightDirection为任意方向时，阴影均不发生偏移。 |
+| shadowDistance | number | 否 | 是 | 阴影偏移距离，单位为px，取值范围为[0.0, +∞)，默认值为0.0，负值按0.0处理。该参数决定阴影偏移距离，与lightDirection共同确定阴影覆盖区域。当值为0.0时，lightDirection取任意方向，阴影均不发生偏移。 |

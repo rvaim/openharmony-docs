@@ -61,8 +61,8 @@ HCE应用开发者根据业务需要，可以选择实现前台刷卡或者后�
 3. 如果选择Other类型，该HCE应用不会出现在系统设置页面的NFC“默认付款应用”里，但是多个HCE应用如果都声明了相同的Other类型的AID时，会出现冲突的可能。
 4. HCE应用后台刷卡的实现，不需要调用接口start和stop。
 5. HCE应用后台刷卡建议使用单独专用的HceAbility实现，以减少[onCreate](../../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#oncreate)函数耗时。
-6. HceAbility的OnCreate函数中除了[hceService.on](../../reference/apis-connectivity-kit/js-apis-cardEmulation.md#on8)外，尽量减少其它操作。
-7. HceAbility的OnCreate函数中hceService.on要同步执行，不能异步执行，以免影响HCE通信时序。
+6. HceAbility的onCreate函数中除了[hceService.on](../../reference/apis-connectivity-kit/js-apis-cardEmulation.md#on8)外，尽量减少其它操作。
+7. HceAbility的onCreate函数中hceService.on要同步执行，不能异步执行，以免影响HCE通信时序。
 8. HCE后台刷卡只提供刷卡能力，不提供应用从后台拉起到前台能力。
 
 > **注意：**
@@ -288,10 +288,10 @@ const hceCommandCb: AsyncCallback<number[]> = (error: BusinessError, hceCommand:
   }
 }
 
-// 使用单独专用的HceAbility实现，以减少OnCreate函数耗时
+// 使用单独专用的HceAbility实现，以减少onCreate函数耗时
 export default class HceUIAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam) {
-    // OnCreate函数中除了hceService.on外，尽量减少其它操作
+    // onCreate函数中除了hceService.on外，尽量减少其它操作
     hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onCreate');
 
     // 判断设备是否支持NFC能力和HCE能力
@@ -366,10 +366,10 @@ export default class HceUIAbility extends UIAbility {
             "name": "payment-aid",
             "value": "A0000000031010" // 定义Payment类型的AID，需要修改为正确的AID
           },
-           {
-             "name": "secureElement",
-             "value": "SIM" // 定义secureElement
-            },
+          {
+            "name": "secureElement",
+            "value": "SIM" // 定义secureElement
+          }
         ]
       }
     ]

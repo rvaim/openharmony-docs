@@ -52,11 +52,11 @@ Web组件返回的请求/响应头对象。
 | schemeName     | string    | 否   | 否   | 自定义协议名称。最大长度为32，其字符仅支持小写字母、数字、'.'、'+'、'-'，同时需要以字母开头。不符合上述限制时，该自定义协议配置不生效。        |
 | isSupportCORS  | boolean   | 否   | 否   | 是否支持跨域请求。<br>true表示支持跨域请求，false表示不支持跨域请求。<br>默认值：true。    |
 | isSupportFetch | boolean   | 否   | 否   | 是否支持fetch请求。<br>true表示支持fetch请求，false表示不支持fetch请求。<br>默认值：true。           |
-| isStandard<sup>12+</sup> | boolean   | 否   | 是   | 设置了该选项的scheme是否将作为标准scheme进行处理。标准scheme需要符合RFC 1738第3.1节中定义的URL解析规则以及RFC 3986第6.2节中定义的URL规范化规则。<br>true表示设置了该选项的scheme将作为标准scheme进行处理，false表示设置了该选项的scheme不作为标准scheme进行处理。<br>默认值：true。           |
-| isLocal<sup>12+</sup> | boolean   | 否   | 是   | 设置了该选项的scheme是否将使用与“file”协议相同的安全规则来处理。<br>true表示设置了该选项的scheme将使用与“file”协议相同的安全规则来处理，false表示设置了该选项的scheme不使用与“file”协议相同的安全规则来处理。<br>默认值：true。           |
-| isDisplayIsolated<sup>12+</sup> | boolean   | 否   | 是   | 设置了该选项的scheme的内容是否只能从相同scheme的其他内容中显示或访问。<br>true表示设置了该选项的scheme的内容只能从相同scheme的其他内容中显示或访问，false表示设置了该选项的scheme的内容允许从其他scheme的内容中显示或访问。<br>默认值：true。           |
-| isSecure<sup>12+</sup> | boolean   | 否   | 是   | 设置了该选项的scheme是否将使用与应用于“https”的安全规则相同的安全规则来处理。true表示设置了该选项的scheme将使用与应用于“https”的安全规则相同的安全规则来处理，false表示设置了该选项的scheme不使用与应用于“https”的安全规则相同的安全规则来处理。<br>默认值：true。           |
-| isCspBypassing<sup>12+</sup> | boolean   | 否   | 是   | 设置了该选项的scheme可以绕过内容安全策略（CSP）检查。<br>true表示设置了该选项的scheme可以绕过内容安全策略（CSP）检查，false表示设置了该选项的scheme不可以绕过内容安全策略（CSP）检查。<br>默认值：true。<br>当设置isStandard为true时，不应设置此值。若此时仍设置isCspBypassing为true，CSP检查绕过的行为可能不符合预期。         |
+| isStandard<sup>12+</sup> | boolean   | 否   | 是   | 设置了该选项的scheme是否将作为标准scheme进行处理。标准scheme需要符合RFC 1738第3.1节中定义的URL解析规则以及RFC 3986第6.2节中定义的URL规范化规则。<br>true表示设置了该选项的scheme将作为标准scheme进行处理，false表示设置了该选项的scheme不作为标准scheme进行处理。<br>默认值：false。<br>当isStandard为true时，不应将isCspBypassing设置为true，否则可能无法按预期绕过CSP检查。           |
+| isLocal<sup>12+</sup> | boolean   | 否   | 是   | 设置了该选项的scheme是否将使用与“file”协议相同的安全规则来处理。<br>true表示设置了该选项的scheme将使用与“file”协议相同的安全规则来处理，false表示设置了该选项的scheme不使用与“file”协议相同的安全规则来处理。<br>默认值：false。           |
+| isDisplayIsolated<sup>12+</sup> | boolean   | 否   | 是   | 设置了该选项的scheme的内容是否只能从相同scheme的其他内容中显示或访问。<br>true表示设置了该选项的scheme的内容只能从相同scheme的其他内容中显示或访问，false表示设置了该选项的scheme的内容允许从其他scheme的内容中显示或访问。<br>默认值：false。           |
+| isSecure<sup>12+</sup> | boolean   | 否   | 是   | 是否对该自定义协议应用与HTTPS相同的安全规则。<br>true表示应用，false表示不应用。<br>默认值：false。 |
+| isCspBypassing<sup>12+</sup> | boolean   | 否   | 是   | 是否允许该自定义协议绕过内容安全策略（CSP）检查。<br>true表示允许，false表示不允许。<br>默认值：false。<br>当isStandard为true时，不应设置此项。若仍将isCspBypassing设置为true，可能无法按预期绕过CSP检查。 |
 | isCodeCacheSupported<sup>12+</sup> | boolean   | 否   | 是   | 设置了该选项的scheme的JavaScript资源是否支持生成code cache。<br>true表示设置了该选项的scheme的JavaScript资源支持生成code cache，false表示设置了该选项的scheme的JavaScript资源不支持生成code cache。<br>默认值：false。         |
 
 ## RequestInfo<sup>12+</sup>
@@ -69,7 +69,7 @@ Web组件发送的资源请求信息。
 | ---------| ------ | -----|------|--------  |
 | url      | string | 否 | 否 | 请求的链接。    |
 | method   | string | 否 | 否 | 请求的方法。    |
-| formData | string | 否 | 否 | 请求的表单数据。 |
+| formData | string | 否 | 否 | POST请求的表单数据，采用`application/x-www-form-urlencoded`格式，例如`key1=value1&key2=value2`。 |
 
 ## CacheOptions<sup>12+</sup>
 
@@ -212,8 +212,8 @@ Web组件预编译JavaScript生成字节码缓存的配置对象，用于控制�
 | 名称          | 类型                                   | 只读 | 可选 | 说明                         |
 | ------------- | -------------------------------------- | ---- | ---- | ---------------------------- |
 | icon          | [image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md) | 否   | 否   | 历史页面图标的PixelMap对象。 |
-| historyUrl    | string                                 | 否   | 否   | 历史记录项的url地址。        |
-| historyRawUrl | string                                 | 否   | 否   | 历史记录项的原始url地址。    |
+| historyUrl    | string                                 | 否   | 否   | 历史记录项的URL地址。        |
+| historyRawUrl | string                                 | 否   | 否   | 历史记录项的原始URL地址，即导航初始请求的URL（若为空则回退为显示URL）。发生重定向时，historyRawUrl为重定向前的URL，historyUrl为重定向后的URL。 |
 | title         | string                                 | 否   | 否   | 历史记录项的标题。           |
 
 ## MediaInfo<sup>12+</sup>

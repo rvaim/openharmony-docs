@@ -618,7 +618,7 @@ function foregroundCb(err : BusinessError, tagInfo : tag.TagInfo) {
 
 export default class MainAbility extends UIAbility {
     onCreate(want : Want, launchParam : AbilityConstant.LaunchParam) {
-        console.info("OnCreate");
+        console.info("onCreate");
         elementName = {
             bundleName: want.bundleName as string,
             abilityName: want.abilityName as string,
@@ -748,7 +748,7 @@ function readerModeCb(err : BusinessError, tagInfo : tag.TagInfo) {
 
 export default class MainAbility extends UIAbility {
     onCreate(want : Want, launchParam : AbilityConstant.LaunchParam) {
-        console.info("OnCreate");
+        console.info("onCreate");
         elementName = {
             bundleName: want.bundleName as string,
             abilityName: want.abilityName as string,
@@ -881,7 +881,7 @@ function readerModeCb(tagInfo: tag.TagInfo) {
 
 export default class MainAbility extends UIAbility {
     onCreate(want : Want, launchParam : AbilityConstant.LaunchParam) {
-        console.info("OnCreate");
+        console.info("onCreate");
         elementName = {
             bundleName: want.bundleName as string,
             abilityName: want.abilityName as string,

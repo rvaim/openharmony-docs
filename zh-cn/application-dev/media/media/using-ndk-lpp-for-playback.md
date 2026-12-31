@@ -65,13 +65,17 @@ status: active
 
 在CMake脚本中链接动态库。
 
-```c
-target_link_libraries(sample PUBLIC liblowpower_avsink.so)
+<!-- @[TargetLinkLibraries1](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/LowPowerAVSInk/lowPowerAVSinkSample/entry/src/main/cpp/CMakeLists.txt) -->
+
+``` Text
+target_link_libraries(player PUBLIC liblowpower_avsink.so)
 ```
 
 头文件引入。
 
-```c++
+<!-- @[IncludeHeaders1](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/LowPowerAVSInk/lowPowerAVSinkSample/entry/src/main/cpp/capabilities/lpp_video_streamer.cpp) -->
+
+``` C++
 #include "multimedia/player_framework/lowpower_audio_sink_base.h"
 #include "multimedia/player_framework/lowpower_audio_sink.h"
 #include "multimedia/player_framework/lowpower_video_sink.h"
@@ -80,25 +84,36 @@ target_link_libraries(sample PUBLIC liblowpower_avsink.so)
 
 开发者使用系统日志能力时，需引入如下头文件：
 
-```c++
+<!-- @[IncludeHeaders](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/LowPowerAVSInk/lowPowerAVSinkSample/entry/src/main/cpp/common/dfx/log/av_codec_sample_log.h) -->
+
+``` C
 #include <hilog/log.h>
 ```
 
 并需要在CMake脚本中链接如下动态库：
 
-```c
-target_link_libraries(sample PUBLIC libhilog_ndk.z.so)
+<!-- @[TargetLinkLibraries2](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/LowPowerAVSInk/lowPowerAVSinkSample/entry/src/main/cpp/CMakeLists.txt) -->
+
+``` Text
+target_link_libraries(player PUBLIC libhilog_ndk.z.so)
 ```
 
 使用该模块时，需要链接的库如下所示：解封装、基础解码、显示渲染等能力。
 
-```c
-set(BASE_LIBRARY
-    libnative_media_codecbase.so libnative_media_core.so libnative_media_vdec.so libnative_window.so
-    libnative_media_venc.so libnative_media_acodec.so libnative_media_avdemuxer.so libnative_media_avsource.so
+<!-- @[TargetLinkLibraries3](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/LowPowerAVSInk/lowPowerAVSinkSample/entry/src/main/cpp/CMakeLists.txt) -->
+
+``` Text
+target_link_libraries(player PUBLIC
+    libnative_media_codecbase.so
+    libnative_media_core.so
+    libnative_media_vdec.so
+    libnative_window.so
+    libnative_media_venc.so
+    libnative_media_acodec.so
+    libnative_media_avdemuxer.so
+    libnative_media_avsource.so
     libohaudio.so
 )
-target_link_libraries(sample PUBLIC ${BASE_LIBRARY})
 ```
 
 开发者通过引入[lowpower_audio_sink_base.h](../../reference/apis-media-kit/capi-lowpower-audio-sink-base-h.md)、[lowpower_audio_sink.h](../../reference/apis-media-kit/capi-lowpower-audio-sink-h.md)、[lowpower_video_sink.h](../../reference/apis-media-kit/capi-lowpower-video-sink-h.md)、 [lowpower_video_sink_base.h](../../reference/apis-media-kit/capi-lowpower-video-sink-base-h.md) 头文件，使用音视频播放相关API。

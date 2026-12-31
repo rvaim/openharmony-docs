@@ -215,20 +215,21 @@ function sendMessageToNative() {
     └
    ```
 3. 在MyWebNativeMessageExtAbility.ets文件中，增加导入[WebNativeMessagingExtensionAbility](../reference/apis-arkweb/arkts-apis-web-webNativeMessagingExtensionAbility.md)的依赖包，自定义类继承WebNativeMessagingExtensionAbility组件并实现生命周期回调。
-   <!-- @[MyWebNativeMessageExtAbility](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/WebNativeMessaging/entry/src/main/ets/MyWebNativeMessageExtAbility/MyWebNativeMessageExtAbility.ets) -->
+   <!-- @[MyWebNativeMessageExtAbility](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/WebNativeMessaging/entry/src/main/ets/MyWebNativeMessageExtAbility/MyWebNativeMessageExtAbility.ets) --> 
    
    ``` TypeScript
    import { WebNativeMessagingExtensionAbility, ConnectionInfo } from '@kit.ArkWeb';
    import { hilog } from '@kit.PerformanceAnalysisKit';
    import {buffer, util} from '@kit.ArkTS';
    import { fileIo } from '@kit.CoreFileKit';
+   import { BusinessError } from '@kit.BasicServicesKit';
    
    const TAG: string = '[MyWebNativeMessageExtAbility]';
    const DOMAIN_NUMBER: number = 0xFF00;
    
    export default class MyWebNativeMessageExtAbility extends WebNativeMessagingExtensionAbility {
      // 读取扩展发来的消息，并回复
-     async ReadAsync(fdRead:number, fdWrite:number) : Promise<void> {
+     async ReadAsync(fdRead: number, fdWrite: number) : Promise<void> {
        try {
          // read
          let arrayBuffer = new ArrayBuffer(1024);
@@ -255,14 +256,17 @@ function sendMessageToNative() {
          let writeLen = await fileIo.write(fdWrite, writeBuffer.buffer);
          hilog.info(DOMAIN_NUMBER, TAG, 'write pipe length %{public}d', writeLen);
        } catch (err) {
-         hilog.error(DOMAIN_NUMBER, TAG, 'fileIo failed, error code: ' + err.code + ' message: ' + err.message);
+         let error = err as BusinessError;
+         hilog.error(DOMAIN_NUMBER, TAG, 'fileIo failed, error code: ' + error.code + ' message: ' + error.message);
        }
      }
    
      onConnectNative(info: ConnectionInfo): void {
        hilog.info(DOMAIN_NUMBER, TAG,
          `onConnectNative, connectionId ${info.connectionId} caller bundle: ${info.bundleName}, extension origin: ${info.extensionOrigin}, pipe Read: ${info.fdRead}, pipe write ${info.fdWrite}  `);
-       this.ReadAsync(info.fdRead, info.fdWrite)
+       this.ReadAsync(info.fdRead, info.fdWrite).catch((err: BusinessError) => {
+         hilog.error(DOMAIN_NUMBER, TAG, 'ReadAsync failed, error code: ' + err.code + ' message: ' + err.message);
+       });
      }
    
      onDisconnectNative(info: ConnectionInfo): void {
@@ -320,21 +324,22 @@ function sendMessageToNative() {
      ]
    }
    ```
+   
 ### 实现拉起WebNativeMessagingExtensionAbility（浏览器开发者）
 浏览器负责实现扩展runtime接口，拉起WebNativeMessagingExtensionAbility，建立和管理NativeMessaging连接。需要申请权限：ohos.permission.WEB_NATIVE_MESSAGING。
-
+ 
 1. 当接收到创建NativeMessaging连接时，先通过[get](../reference/apis-arkdata/js-apis-data-dataShare.md#get20)获取目标应用的extension配置。然后读取WebNativeMessagingExtensionAbility名称和允许访问的扩展列表。最后校验是否允许访问。
-   <!-- @[GetManifestData](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/WebNativeMessaging/entry2/src/main/ets/pages/GetManifestData.ets) -->
+   <!-- @[GetManifestData](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/WebNativeMessaging/entry2/src/main/ets/pages/GetManifestData.ets) --> 
    
    ``` TypeScript
    import { dataShare } from '@kit.ArkData';
    
    interface ExtensionConfig {
-     abilityName:string;
-     allowed_origins:string[];
+     abilityName: string;
+     allowed_origins: string[];
    }
    
-   async function getManifestData(bundleName:string, connectExtensionOrigin:string) {
+   async function getManifestData(bundleName: string, connectExtensionOrigin: string): Promise<void> {
      try {
       // 调用dataShare接口获取extension配置
        const dsProxyHelper = await dataShare.createDataProxyHandle();
@@ -351,8 +356,8 @@ function sendMessageToNative() {
            if (typeof json !== 'string') {
              continue;
            }
-           let jsonStr:string = json as string;
-           let info:ExtensionConfig = JSON.parse(jsonStr);
+           let jsonStr: string = json as string;
+           let info: ExtensionConfig = JSON.parse(jsonStr) as ExtensionConfig;
            if (info.abilityName) {
              console.info('Native message json info is ok');
              if (!Array.isArray(info.allowed_origins)) {
@@ -379,23 +384,25 @@ function sendMessageToNative() {
      }
    }
    ```
+
 2. 调用[webNativeMessagingExtensionManager.connectNative](../reference/apis-arkweb/arkts-apis-web-webNativeMessagingExtensionManager.md#webnativemessagingextensionmanagerconnectnative)创建NativeMessaging连接，如WebNativeMessagingExtensionAbility尚未运行，该接口则会拉起ExtensionAbility并触发。
-   <!-- @[ConnectNative](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/WebNativeMessaging/entry2/src/main/ets/pages/ConnectNative.ets) -->
+   <!-- @[ConnectNative](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/WebNativeMessaging/entry2/src/main/ets/pages/ConnectNative.ets) --> 
    
    ``` TypeScript
    import { UIAbility, Want, common } from '@kit.AbilityKit';
    import { webNativeMessagingExtensionManager } from '@kit.ArkWeb'
+   import { BusinessError } from '@kit.BasicServicesKit';
    
    class ConnectionCallback implements webNativeMessagingExtensionManager.WebExtensionConnectionCallback {
-     onConnect(connection:webNativeMessagingExtensionManager.ConnectionNativeInfo) {
+     onConnect(connection: webNativeMessagingExtensionManager.ConnectionNativeInfo): void {
        // connected
        console.info(`onConnect id ${connection.connectionId} is connected`);
      }
-     onDisconnect(connection:webNativeMessagingExtensionManager.ConnectionNativeInfo) {
+     onDisconnect(connection: webNativeMessagingExtensionManager.ConnectionNativeInfo): void {
        // disconnect
        console.error(`onDisconnect id ${connection.connectionId} is disconnected`);
      }
-     onFailed(code:webNativeMessagingExtensionManager.NmErrorCode, errMsg:string) {
+     onFailed(code: webNativeMessagingExtensionManager.NmErrorCode, errMsg: string): void {
        console.error(`onFailed error code is ${code}, errMsg is ${errMsg}`);
      }
    }
@@ -403,7 +410,7 @@ function sendMessageToNative() {
    function connectNative(abilityContext: common.UIAbilityContext, bundleName: string, abilityName: string,
      connectExtensionOrigin: string, readPipe: number, writePipe: number) : void {
      try {
-       let wantInfo:Want = {
+       let wantInfo: Want = {
          bundleName: bundleName,
          abilityName: abilityName,
          parameters: {
@@ -413,11 +420,12 @@ function sendMessageToNative() {
          },
        };
    
-       let options : ConnectionCallback = new ConnectionCallback;
+       let options: ConnectionCallback = new ConnectionCallback();
        let connectId = webNativeMessagingExtensionManager.connectNative(abilityContext, wantInfo, options);
        console.info(`innerWebNativeMessageManager  connectionId : ${connectId}` );
      } catch (error) {
-       console.error(`inner callback error Message: ${JSON.stringify(error)}`);
+       let err = error as BusinessError;
+       console.error(`inner callback error Message: ${JSON.stringify(err)}`);
      }
    }
    ```

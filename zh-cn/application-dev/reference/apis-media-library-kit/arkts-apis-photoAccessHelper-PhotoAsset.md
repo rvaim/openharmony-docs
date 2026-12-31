@@ -765,12 +765,8 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
       return;
     }
     let fd: number = await photoAsset.getReadOnlyFd();
-    if (fd !== undefined) {
-      console.info('File fd' + fd);
-      photoAsset.close(fd);
-    } else {
-      console.error('getReadOnlyFd fail');
-    }
+    console.info('File fd' + fd);
+    photoAsset.close(fd);
   } catch (err) {
     console.error(`getReadOnlyFd demo err: ${err.code}, ${err.message}`);
   }

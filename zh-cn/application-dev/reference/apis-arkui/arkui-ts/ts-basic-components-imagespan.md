@@ -223,7 +223,7 @@ type ImageCompleteCallback = (result: ImageLoadResult) => void
 
 ### 示例1（设置对齐方式）
 
-从API version 10开始，该示例通过[verticalAlign](#verticalalign)、[objectFit](#objectfit)属性展示了ImageSpan组件的对齐方式以及缩放效果。
+从API version 10开始，该示例通过[verticalAlign()](#verticalalign)、[objectFit()](#objectfit)属性展示了ImageSpan组件的对齐方式以及缩放效果。
 
 ```ts
 // xxx.ets
@@ -275,7 +275,7 @@ struct SpanExample {
 
 ### 示例2（设置背景样式）
 
-从API version 11开始，该示例通过[textBackgroundStyle](ts-basic-components-span.md#textbackgroundstyle11)属性展示了文本设置背景样式的效果。
+从API version 11开始，该示例通过[textBackgroundStyle()](ts-basic-components-span.md#textbackgroundstyle11)属性展示了文本设置背景样式的效果。
 
 ```ts
 // xxx.ets
@@ -303,7 +303,7 @@ struct Index {
 
 ### 示例3（为图片添加事件）
 
-从API version 12开始，该示例通过[onComplete](#oncomplete12)、[onError](#onerror12)为图片添加加载成功和加载异常的事件。
+从API version 12开始，该示例通过[onComplete()](#oncomplete12)、[onError()](#onerror12)为图片添加加载成功和加载异常的事件。
 
 ```ts
 // xxx.ets
@@ -331,7 +331,7 @@ struct Index {
 ```
 ### 示例4（设置颜色滤镜）
 
-从API version 14开始，该示例通过[colorFilter](#colorfilter14)属性展示了给ImageSpan图像设置颜色滤镜的效果。
+从API version 14开始，该示例通过[colorFilter()](#colorfilter14)属性展示了给ImageSpan图像设置颜色滤镜的效果。
 
 ```ts
 // xxx.ets
@@ -377,7 +377,7 @@ struct SpanExample {
 
 ### 示例5（设置加载占位图）
 
-从API version 12开始，该示例通过[alt](#alt12)属性展示了ImageSpan设置加载网络图片时占位图的效果。
+从API version 12开始，该示例通过[alt()](#alt12)属性展示了ImageSpan设置加载网络图片时占位图的效果。
 
 使用网络图片时，需要申请权限ohos.permission.INTERNET。具体申请方式请参考[声明权限](../../../security/AccessToken/declare-permissions.md)。
 
@@ -449,7 +449,7 @@ struct SpanExample {
 ![imagespan](figures/image_span_alt.gif)
 ### 示例6（使用supportSvg2属性时，SVG图片的显示效果）
 
-从API version 22开始，该示例通过设置[supportSvg2](#supportsvg222)属性，使[SVG标签解析能力增强功能](ts-image-svg2-capabilities.md)的[SVG易用性提升](ts-image-svg2-capabilities.md#svg易用性提升)能力生效。
+从API version 22开始，该示例通过设置[supportSvg2()](#supportsvg222)属性，使[SVG标签解析能力增强功能](ts-image-svg2-capabilities.md)的[SVG易用性提升](ts-image-svg2-capabilities.md#svg易用性提升)能力生效。
 
 ```ts
 import { drawing } from '@kit.ArkGraphics2D';
@@ -490,7 +490,7 @@ struct Index {
 
 ### 示例7（设置图片拉伸）
 
-该示例分别通过[resizable](#resizable)属性的slice和lattice选项，对ImageSpan图片进行拉伸。
+该示例分别通过[resizable()](#resizable)属性的slice和lattice选项，对ImageSpan图片进行拉伸。
 
 从API版本26.0.1开始，新增resizable属性。
 

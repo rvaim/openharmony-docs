@@ -92,7 +92,7 @@ setProperties(records: Record\<string, string \| null>): Promise\<void>
 
 | 参数名  | 类型                           | 必填 | 说明                     |
 | ------- | ------------------------------ | ---- | ------------------------ |
-| records | Record\<string, string \| null> | 是   | 要修改的属性和值的数组。 |
+| records | Record\<string, string \| null> | 是   | 要修改的属性和值的键值对集合。 |
 
 **返回值：**
 

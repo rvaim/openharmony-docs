@@ -67,7 +67,7 @@ The animation group is not found on the UIContext.
 
 **处理步骤**
 
-确认key已通过[OH_ArkUI_NativeModule_AddAnimationGroup](capi-native-animate-h.md#oh_arkui_nativemodule_addanimationgroup)注册，且动画组尚未结束。动画组在自然结束、调用[OH_ArkUI_NativeModule_FinishAnimationGroup](capi-native-animate-h.md#oh_arkui_nativemodule_finishanimationgroup)或目标节点销毁后，会触发动画结束回调，回调执行完毕后系统自动移除动画组。必要时通过[OH_ArkUI_NativeModule_HasAnimationGroup](capi-native-animate-h.md#oh_arkui_nativemodule_hasanimationgroup)检查动画组是否存在。
+确认key已通过[OH_ArkUI_NativeModule_AddAnimationGroup()](capi-native-animate-h.md#oh_arkui_nativemodule_addanimationgroup)注册，且动画组尚未结束。动画组在自然结束、调用[OH_ArkUI_NativeModule_FinishAnimationGroup()](capi-native-animate-h.md#oh_arkui_nativemodule_finishanimationgroup)或目标渲染节点销毁后，会触发动画结束回调，回调执行完毕后系统自动移除动画组。必要时通过[OH_ArkUI_NativeModule_HasAnimationGroup()](capi-native-animate-h.md#oh_arkui_nativemodule_hasanimationgroup)检查动画组是否存在。
 
 ## 106214 检测到同一线程上对动画组接口的重入调用
 
@@ -107,7 +107,7 @@ The animation group is not in the required state for the operation.
 
 通过[OH_ArkUI_NativeModule_GetAnimationGroupState](capi-native-animate-h.md#oh_arkui_nativemodule_getanimationgroupstate)查询动画组当前状态，确保状态正确后再调用对应接口。
 
-## 106216 解析的目标节点不属于注册动画组时传入的context所在的UIContext
+## 106216 解析的目标渲染节点不属于注册动画组时传入的context所在的UIContext
 
 **错误信息**
 
@@ -115,7 +115,7 @@ The resolved target node does not belong to the same UIContext as the context pa
 
 **错误描述**
 
-解析的目标节点不属于注册动画组时传入的context所在的UIContext。
+解析的目标渲染节点不属于注册动画组时传入的context所在的UIContext。
 
 **可能原因**
 

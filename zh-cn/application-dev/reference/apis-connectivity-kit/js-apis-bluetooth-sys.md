@@ -20,7 +20,7 @@
 import bluetooth from '@ohos.bluetooth';
 ```
 
-## bluetooth.cancelPairedDevice<sup>8+</sup><sup>(deprecated)</sup><a name="cancelPairedDevice"></a>
+## bluetooth.cancelPairedDevice<sup>8+</sup><sup>(deprecated)</sup>
 
 cancelPairedDevice(deviceId: string): boolean
 

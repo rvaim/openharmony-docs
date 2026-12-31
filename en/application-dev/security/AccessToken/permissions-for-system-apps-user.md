@@ -317,6 +317,20 @@ Allows an application to set Wi-Fi connections via CLI commands.
 
 **Since**: 26.0.0
 
+## ohos.permission.cli.CONTROL_LOCATION_SWITCH
+
+Allows an application to set the global location switch using CLI commands.
+
+**Permission level**: system_core
+
+**Authorization mode**: user_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets | TVs | wearables | cars
+
+**Since**: 26.0.0
+
 ## ohos.permission.ONSCREEN_AWARENESS
  
 Allows an application to obtain the content on the screen.
@@ -356,5 +370,19 @@ Allows an application to enable or disable the hotspot via CLI commands.
 **Certificate-based authorization**: true
 
 **Supported devices**: phones | TVs | wearables | PCs/2-in-1 devices | tablets | cars | lite wearables
+
+**Since**: 26.0.0
+
+## ohos.permission.cli.MANAGE_NFC_SWITCH
+
+Allows an application to enable/disable NFC using CLI commands.
+
+**Permission level**: system_basic
+
+**Authorization mode**: user_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | wearables
 
 **Since**: 26.0.0

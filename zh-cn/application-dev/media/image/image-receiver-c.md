@@ -308,7 +308,7 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libohimage.so libimage_rece
      }
      ```
 
-6. 调用相机拍照流进行拍照，触发回调。
+6. 调用相机预览流进行预览，触发回调。
 
    - 创建一个CameraManager实例。
 
@@ -439,9 +439,9 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libohimage.so libimage_rece
      }
      ```
 
-   - 创建相机拍照流。
+   - 创建相机预览流。
 
-     <!-- @[start_cameraSession](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageNativeSample/entry/src/main/cpp/loadReceiver.cpp) -->      
+     <!-- @[start_cameraSession](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageNativeSample/entry/src/main/cpp/loadReceiver.cpp) -->        
      
      ``` C++
      Camera_ErrorCode StartTakePhoto(char* str)
@@ -482,6 +482,7 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libohimage.so libimage_rece
          return CAMERA_OK;
      }
      ```
+     
 
    - 调用相机拍照的整体流程。
 
@@ -536,7 +537,7 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libohimage.so libimage_rece
 
    - 获取图片大小。
 
-     <!-- @[get_imageSize](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageNativeSample/entry/src/main/cpp/loadReceiver.cpp) -->       
+     <!-- @[get_imageSize](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageNativeSample/entry/src/main/cpp/loadReceiver.cpp) -->         
      
      ``` C++
      // 获取图片大小。
@@ -589,7 +590,7 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libohimage.so libimage_rece
 
    - 获取组件信息。
 
-     <!-- @[get_componentInfo](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageNativeSample/entry/src/main/cpp/loadReceiver.cpp) -->      
+     <!-- @[get_componentInfo](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageNativeSample/entry/src/main/cpp/loadReceiver.cpp) -->          
      
      ``` C++
      // 获取组件信息。
@@ -646,6 +647,7 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libohimage.so libimage_rece
          return resultObj;
      }
      ```
+     
 
    - 获取图片属性并封装为napi对象。
 

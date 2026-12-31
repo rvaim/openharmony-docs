@@ -54,7 +54,7 @@ export struct DialogNavDestination {
     .mode(NavDestinationMode.DIALOG)
     .onWillAppear(() => {
       // 启动时蒙层渐现
-      this.getUIContext().animateTo({ duration:450 }, () => {
+      this.getUIContext().animateTo({ duration: 450 }, () => {
         this.backColor = '#66000000';
       });
     })
@@ -70,11 +70,11 @@ export struct DialogNavDestination {
 
   ![modify](figures/DialogNavDesAnimation-modify.gif)
 
-## router、navigation动画冲突
+## router、Navigation动画冲突
 
 **问题现象**
 
-router跳到navigation页面，navigation在aboutToAppear回调里马上push一个NavDestination页面，这样会导致page和NavDestination页面同时显示动画，效果不好。
+router跳到Navigation页面，Navigation在aboutToAppear回调里马上push一个NavDestination页面，这样会导致page和NavDestination页面同时显示动画，效果不好。
 
 **解决措施**
 
@@ -105,7 +105,7 @@ struct NavigationPage {
 
 **问题现象**
 
-先pop栈顶页面，再马上push一个页面，动画效果是栈顶页面pop的动画，并不是PageOne的push动画。
+先pop栈顶页面，再马上push一个页面，动画效果是栈顶页面pop的动画，并不是新push页面的push动画。
 
 <!-- @[PopAndPush-Normal](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NavigationSample/entry/src/main/ets/pages/navigation/animation/PageTwoNavDes.ets) -->
 

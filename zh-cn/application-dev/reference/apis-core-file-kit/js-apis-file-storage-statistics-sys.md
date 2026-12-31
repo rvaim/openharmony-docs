@@ -718,6 +718,8 @@ getUserStorageStats(userId: number, callback: AsyncCallback&lt;StorageStats&gt;)
 
 ## StorageStats<sup>9+</sup>
 
+设备各类别存储占用信息。
+
 **系统能力**：SystemCapability.FileManagement.StorageService.SpatialStatistics
 
 **系统接口**：此接口为系统接口。

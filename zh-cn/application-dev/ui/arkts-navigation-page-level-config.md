@@ -691,7 +691,7 @@ struct NavigationOrientation {
        let componentInfo: componentUtils.ComponentInfo = context.getComponentUtils().getRectangleById(id);
        let rstRect: RectInfoInPx = new RectInfoInPx();
        const widthScaleGap = componentInfo.size.width * (1 - componentInfo.scale.x) / 2;
-       const heightScaleGap = componentInfo.size.width * (1 - componentInfo.scale.y) / 2;
+       const heightScaleGap = componentInfo.size.height * (1 - componentInfo.scale.y) / 2;
        rstRect.left = componentInfo.translate.x + componentInfo.windowOffset.x + widthScaleGap;
        rstRect.top = componentInfo.translate.y + componentInfo.windowOffset.y + heightScaleGap;
        rstRect.right =
@@ -772,7 +772,7 @@ struct NavigationOrientation {
        } else if (!isPush && isExit) {
          // pop退出全屏页：反向动画，从全屏还原到与竖屏小窗吻合的区域
          let notFullCenterX: number = nodeInfoInPx.top + nodeInfoInPx.height / 2;
-         let notFullCenterY: number = WindowUtils.windowHeightPx - (nodeInfoInPx.left + nodeInfoInPx.width / 2);
+         let notFullCenterY: number = WindowUtils.windowWidthPx - (nodeInfoInPx.left + nodeInfoInPx.width / 2);
          let fullCenterX: number = WindowUtils.windowWidthPx / 2;
          let fullCenterY: number = nodeInfoInPx.height / 2;
          let initTranslateX: number = notFullCenterX - fullCenterX;

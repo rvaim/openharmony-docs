@@ -14,11 +14,11 @@
 >
 > - 该组件从API version 10开始支持继承父组件Text的属性，即如果子组件未设置属性且父组件设置属性，则继承父组件设置的属性。支持继承的属性仅包括：fontColor、fontSize、fontStyle、fontWeight、decoration、letterSpacing、textCase、fontFamily、textShadow。
 >
-> - 支持[通用属性](ts-component-general-attributes.md)中的[无障碍属性](ts-universal-attributes-accessibility.md)（[accessibilityText](ts-universal-attributes-accessibility.md#accessibilitytext)）、[组件标识](ts-universal-attributes-component-id.md)（[id](ts-universal-attributes-component-id.md#id)、[key](ts-universal-attributes-component-id.md#key12)）和[禁用反色能力](ts-allow-force-dark.md)（[allowForceDark](ts-allow-force-dark.md#allowforcedark)），不支持其他通用属性。若需设置其他通用属性，应使用[Text](ts-basic-components-text.md)进行设置，或改用[属性字符串](ts-universal-styled-string.md)中的[CustomSpan](ts-universal-styled-string.md#customspan)自行绘制。
+> - 支持[通用属性](ts-component-general-attributes.md)中的[无障碍属性](ts-universal-attributes-accessibility.md)（[accessibilityText()](ts-universal-attributes-accessibility.md#accessibilitytext)）、[组件标识](ts-universal-attributes-component-id.md)（[id()](ts-universal-attributes-component-id.md#id)、[key()](ts-universal-attributes-component-id.md#key12)）和[禁用反色能力](ts-allow-force-dark.md)（[allowForceDark()](ts-allow-force-dark.md#allowforcedark)），不支持其他通用属性。若需设置其他通用属性，应使用[Text](ts-basic-components-text.md)进行设置，或改用[属性字符串](ts-universal-styled-string.md)中的[CustomSpan](ts-universal-styled-string.md#customspan)自行绘制。
 >
-> - [accessibilityText](ts-universal-attributes-accessibility.md#accessibilitytext)仅在Span设置了[onClick](ts-universal-events-click.md#onclick)事件时生效，配置的文本只会体现在无障碍服务识别到的内嵌链接弹窗中。直接播报时，仍播报Span的内容，不会替换为accessibilityText配置的文本。
+> - [accessibilityText()](ts-universal-attributes-accessibility.md#accessibilitytext)仅在Span设置了[onClick()](ts-universal-events-click.md#onclick)事件时生效，配置的文本只会体现在无障碍服务识别到的内嵌链接弹窗中。直接播报时，仍播报Span的内容，不会替换为accessibilityText配置的文本。
 >
-> - [通用事件](ts-component-general-events.md)只支持点击事件[onClick](ts-universal-events-click.md#onclick)和悬浮事件[onHover](ts-universal-events-hover.md#onhover)。
+> - [通用事件](ts-component-general-events.md)只支持点击事件[onClick()](ts-universal-events-click.md#onclick)和悬浮事件[onHover()](ts-universal-events-hover.md#onhover)。
 
 
 ## 子组件
@@ -228,7 +228,7 @@ fontFamily(value: string | Resource)
 
 > **说明：**
 >
-> 可以使用[loadFontSync](../../apis-arkgraphics2d/js-apis-graphics-text.md#loadfontsync)注册自定义字体。
+> 可以使用[loadFontSync()](../../apis-arkgraphics2d/js-apis-graphics-text.md#loadfontsync)注册自定义字体。
 
 ### lineHeight<sup>10+</sup>
 
@@ -327,7 +327,7 @@ fontVariations(fontVariations: Array&lt;FontVariation&gt;)
 
 | 参数名 | 类型                                          | 必填 | 说明                                          |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------- |
-| fontVariations | Array&lt;[FontVariation](../../apis-arkgraphics2d/js-apis-graphics-text.md#fontvariation)&gt; | 是 | 可变字体的属性数组，每个数组元素包含axis（属性轴名称）和value（属性值）两个字段。fontVariations属性的优先级高于[fontWeight](#fontweight24)。 |
+| fontVariations | Array&lt;[FontVariation](../../apis-arkgraphics2d/js-apis-graphics-text.md#fontvariation)&gt; | 是 | 可变字体的属性数组，每个数组元素包含axis（属性轴名称）和value（属性值）两个字段。fontVariations属性的优先级高于[fontWeight()](#fontweight24)。 |
 
 ## 事件
 
@@ -385,7 +385,7 @@ baselineOffset(value: LengthMetrics): T
 
 | 参数名 | 类型 | 必填 | 说明  |
 | ----- | ---- | ---- | ---- |
-| value  | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 是   | 设置Span基线的偏移量，设置该值为百分比时，按默认值显示。<br/>正数内容向上偏移，负数向下偏移。<br/>在ImageSpan中，设置为非0时，[verticalAlign](ts-basic-components-imagespan.md#verticalalign)将固定为ImageSpanAlignment.BASELINE对齐；设置为0时，要使基线对齐策略生效，需同时设置[verticalAlign](ts-basic-components-imagespan.md#verticalalign)为ImageSpanAlignment.BASELINE。 |
+| value  | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 是   | 设置Span基线的偏移量，设置该值为百分比时，按默认值显示。<br/>正数内容向上偏移，负数向下偏移。<br/>在ImageSpan中，设置为非0时，[verticalAlign()](ts-basic-components-imagespan.md#verticalalign)将固定为ImageSpanAlignment.BASELINE对齐；设置为0时，要使基线对齐策略生效，需同时设置[verticalAlign()](ts-basic-components-imagespan.md#verticalalign)为ImageSpanAlignment.BASELINE。 |
 
 **返回值：**
 
@@ -584,7 +584,7 @@ struct SpanExample {
 
 ### 示例2（设置文本阴影）
 
-从API version 11开始，该示例通过[textShadow](#textshadow11)属性展示了文本设置阴影的效果。
+从API version 11开始，该示例通过[textShadow()](#textshadow11)属性展示了文本设置阴影的效果。
 
 ```ts
 // xxx.ets
@@ -637,7 +637,7 @@ struct SpanExample {
 
 ### 示例3（设置背景样式）
 
-从API version 11开始，该示例通过[textBackgroundStyle](#textbackgroundstyle11)属性展示了文本设置背景样式的效果。
+从API version 11开始，该示例通过[textBackgroundStyle()](#textbackgroundstyle11)属性展示了文本设置背景样式的效果。
 
 ```ts
 // xxx.ets
@@ -660,7 +660,7 @@ struct SpanExample {
 
 ### 示例4（设置文本基线偏移量）
 
-从API version 12开始，该示例通过[baselineOffset](#baselineoffset12)属性展示了文本设置不同基线偏移量的效果。
+从API version 12开始，该示例通过[baselineOffset()](#baselineoffset12)属性展示了文本设置不同基线偏移量的效果。
 
 ```ts
 // xxx.ets
@@ -697,9 +697,9 @@ struct SpanExample {
 
 ### 示例5（设置文本可变字体的属性）
 
-该示例通过[fontVariations](#fontvariations)属性设置可变字体的属性。
+该示例通过[fontVariations()](#fontvariations)属性设置可变字体的属性。
 
-从API版本26.0.0开始，新增[fontVariations](#fontvariations)接口。
+从API版本26.0.0开始，新增[fontVariations()](#fontvariations)接口。
 
 ```ts
 // xxx.ets

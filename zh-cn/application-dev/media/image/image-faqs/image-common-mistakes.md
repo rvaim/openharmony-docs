@@ -52,7 +52,7 @@ Tid:5005, Name:OS_FFRT_3_0
 
 **解决措施：**
 
-1. **异步操作的生命周期管理：** 在调用Image Kit的异步接口（如[packToData](../../../reference/apis-image-kit/arkts-apis-image-ImagePacker.md#packtodata13)、[packToFile](../../../reference/apis-image-kit/arkts-apis-image-ImagePacker.md#packtofile11)、[createPixelMap](../../../reference/apis-image-kit/arkts-apis-image-ImageSource.md#createpixelmap7)等）时，必须确保传入的资源对象（如PixelMap、ImageSource）在异步操作完成之前不被释放或修改。
+1. **异步操作的生命周期管理：** 在调用Image Kit的异步接口（如[packToData()](../../../reference/apis-image-kit/arkts-apis-image-ImagePacker.md#packtodata13)、[packToFile()](../../../reference/apis-image-kit/arkts-apis-image-ImagePacker.md#packtofile11)、[createPixelMap()](../../../reference/apis-image-kit/arkts-apis-image-ImageSource.md#createpixelmap7)等）时，必须确保传入的资源对象（如PixelMap、ImageSource）在异步操作完成之前不被释放或修改。
 
 2. **使用await或Promise.then：** 推荐使用`await`等待异步操作完成，或者在`Promise.then()`的回调中释放资源，确保释放时机正确。
 
@@ -129,11 +129,11 @@ Tid: 41048, Name: OS_FFRT_3_5
 #01 pc 00000000000b1178 /system/lib64/platformsdk/libimage_napi.z.so(OHOS::Media::CreatePixelMapExecute(napi_env__*, void*) (.1167.cfi)+308) (3a63d0a0dc3ac58d9e1a58a77ad194f9)
 #02 pc 000000000005c3c0 /system/lib64/platformsdk/libace_napi.z.so(NativeAsyncWork: :AsyncWorkCallback(uv_work_s*)+304) (68011f831ed16fa3d94d4f22664d2eaf)
 #03 pc 0000000000013614 /system/lib64/platformsdk/libuv.so(uv__queue_work+60)(1399a989328aa340c8622e4a1d0ca961)
-#04 pc 0000000000091794 /system/lib64/ndk/libffrt.so(ffrt::UVTask::Execute()+764) (7921196b695415b02aa2bódfb05c7deb)
+#04 pc 0000000000091794 /system/lib64/ndk/libffrt.so(ffrt::UVTask::Execute()+764) (7921196b695415b02aa2b6dfb05c7deb)
 #05
 pc 000000000008d13c /system/lib64/ndk/libffrt.so(ffrt::ExecuteTask(ffrt::TaskBase*)+248) (7921196b695415b02aa2b6dfb05c7deb)
-#06 pc 000000000002e054 /system/lib64/ndk/libffrt.so(ffrt::CPUWorker::RunTask(ffrt: :TaskBase*, ffrt::CPUWorker*)+84) (7921196b695415b02aa2bódfb05c7deb)
-#07 pc 00000000000cóc58 /system/lib64/ndk/libffrt.so(7921196b695415b02aa2b6dfb05c7deb)
+#06 pc 000000000002e054 /system/lib64/ndk/libffrt.so(ffrt::CPUWorker::RunTask(ffrt: :TaskBase*, ffrt::CPUWorker*)+84) (7921196b695415b02aa2b6dfb05c7deb)
+#07 pc 00000000000c6c58 /system/lib64/ndk/libffrt.so(7921196b695415b02aa2b6dfb05c7deb)
 #08 pc 00000000001d8c5c /system/lib/ld-musl-aarch64.so.1(start+240)(05aecbbf0bdce12d75badb7b497d0f9f)
  ...
 ```

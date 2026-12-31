@@ -145,7 +145,7 @@ getTotalSize(callback: AsyncCallback&lt;number&gt;): void
 
 | 参数名   | 类型                        | 必填 | 说明                               |
 | -------- | --------------------------- | ---- | ---------------------------------- |
-| callback | AsyncCallback&lt;number&gt; | 是   | 回调函数，获取内置存储的总空间大小之后的回调。<br>回调参数包括：<br>err：错误信息，调用成功时为undefined。<br>number：内置存储的总空间大小，单位为Byte。 |
+| callback | AsyncCallback&lt;number&gt; | 是   | 回调函数，获取内置存储的总空间大小之后的回调。<br>回调参数包括：<br>err：错误信息，调用成功时为undefined。<br>totalSize：内置存储的总空间大小，单位为Byte。 |
 
 **错误码：**
 
@@ -259,7 +259,7 @@ getFreeSize(callback: AsyncCallback&lt;number&gt;): void
 
 | 参数名   | 类型                        | 必填 | 说明                                 |
 | -------- | --------------------------- | ---- | ------------------------------------ |
-| callback | AsyncCallback&lt;number&gt; | 是   | 回调函数，获取内置存储的可用空间大小之后的回调。<br>回调参数包括：<br>err：错误信息，调用成功时为undefined。<br>number：内置存储的可用空间大小，单位为Byte。 |
+| callback | AsyncCallback&lt;number&gt; | 是   | 回调函数，获取内置存储的可用空间大小之后的回调。<br>回调参数包括：<br>err：错误信息，调用成功时为undefined。<br>freeSize：内置存储的可用空间大小，单位为Byte。 |
 
 **错误码：**
 
@@ -324,6 +324,8 @@ try {
 ```
 
 ## BundleStats<sup>9+</sup>
+
+应用所占用的存储空间信息。
 
 **系统能力**：SystemCapability.FileManagement.StorageService.SpatialStatistics
 

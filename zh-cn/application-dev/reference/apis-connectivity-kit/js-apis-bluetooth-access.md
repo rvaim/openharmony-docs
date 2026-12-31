@@ -41,20 +41,18 @@ enableBluetooth(): void
 
 | 错误码ID | 错误信息            |
 | -------- | ------------------ |
-|201 | Permission denied.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900001   | Service stopped.   |
 |2900099   | Operation failed.  |
 
-**示例**：
+**示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
-
 try {
     access.enableBluetooth();
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -85,14 +83,14 @@ enableBluetoothAsync(): Promise&lt;void&gt;
 
 | 错误码ID | 错误信息                   |
 | -------- | -------------------------- |
-| 201      | Permission denied.         |
-| 801      | Capability not supported.  |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 2900001  | Service stopped.           |
 | 2900013  | The user did not respond. |
 | 2900014  | The user refused the action.    |
 | 2900099  | Operation failed.          |
 
-**示例**：
+**示例：**
 
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -101,10 +99,10 @@ try {
     access.enableBluetoothAsync().then(() => {
         console.info('enableBluetoothAsync');
     }, (error: BusinessError) => {
-        console.error('enableBluetoothAsync: errCode:' + error.code + ',errMessage' + error.message);
+        console.error(`enableBluetoothAsync: errCode: ${error.code}, errMessage: ${error.message}`);
     })
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -129,20 +127,18 @@ disableBluetooth(): void
 
 |错误码ID   | 错误信息           |
 | -------- | ------------------ |
-|201 | Permission denied.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900001   | Service stopped.   |
 |2900099   | Operation failed.  |
 
-**示例**：
+**示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
-
 try {
     access.disableBluetooth();
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -173,14 +169,14 @@ disableBluetoothAsync(): Promise&lt;void&gt;
 
 | 错误码ID | 错误信息                   |
 | -------- | -------------------------- |
-| 201      | Permission denied.         |
-| 801      | Capability not supported.  |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 2900001  | Service stopped.           |
 | 2900013  | The user did not respond. |
 | 2900014  | The user refused the action.    |
 | 2900099  | Operation failed.          |
 
-**示例**：
+**示例：**
 
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -189,10 +185,10 @@ try {
     access.disableBluetoothAsync().then(() => {
         console.info('disableBluetoothAsync');
     }, (error: BusinessError) => {
-        console.error('disableBluetoothAsync: errCode:' + error.code + ',errMessage' + error.message);
+        console.error(`disableBluetoothAsync: errCode: ${error.code}, errMessage: ${error.message}`);
     })
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -221,28 +217,26 @@ getState(): BluetoothState
 
 |错误码ID   | 错误信息           |
 | -------- | ------------------ |
-|201 | Permission denied.<br>适用版本：10-12 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API. <br>适用版本：10-12 |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900001   | Service stopped.   |
 |2900099   | Operation failed.  |
 
-**示例**：
+**示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
-
 try {
     let state = access.getState();
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
-## access.on('stateChange')<a name="stateChange"></a>
+## access.on('stateChange')
 
 on(type: 'stateChange', callback: Callback&lt;BluetoothState&gt;): void
 
-订阅本端蓝牙开关状态变化事件。使用Callback异步回调。从API18开始不再校验ohos.permission.ACCESS_BLUETOOTH权限。
+订阅本端蓝牙开关状态变化事件。使用callback异步回调。从API18开始不再校验ohos.permission.ACCESS_BLUETOOTH权限。
 
 **需要权限**：
 - API版本10-17：ohos.permission.ACCESS_BLUETOOTH
@@ -264,23 +258,20 @@ on(type: 'stateChange', callback: Callback&lt;BluetoothState&gt;): void
 
 |错误码ID   | 错误信息           |
 | -------- | ------------------ |
-|201 | Permission denied.<br>适用版本：10-17 |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API. <br>适用版本：10-17 |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900099   | Operation failed.  |
 
-**示例**：
+**示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
-
 function onReceiveEvent(data: access.BluetoothState) {
     console.info('bluetooth state = '+ JSON.stringify(data));
 }
 try {
     access.on('stateChange', onReceiveEvent);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -310,16 +301,13 @@ off(type: 'stateChange', callback?: Callback&lt;BluetoothState&gt;): void
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.<br>适用版本：10-17 |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API. <br>适用版本：10-17 |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
-
 function onReceiveEvent(data: access.BluetoothState) {
     console.info('bluetooth state = '+ JSON.stringify(data));
 }
@@ -327,7 +315,7 @@ try {
     access.on('stateChange', onReceiveEvent);
     access.off('stateChange', onReceiveEvent);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -365,23 +353,21 @@ addPersistentDeviceId(deviceId: string): Promise&lt;void&gt;
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900003 | Bluetooth disabled. |
 |2900010 | The number of supported device addresses has reached the upper limit. |
 |2900099 | Add persistent device address failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
-
-let deviceId = '11:22:33:44:55:66'  // 该地址可通过BLE扫描获取
+let deviceId = '11:22:33:44:55:66' // 该地址可通过BLE扫描获取
 try {
     access.addPersistentDeviceId(deviceId);
 } catch (err) {
-    console.error('errCode: ' + err.code + ', errMessage: ' + err.message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -416,22 +402,20 @@ deletePersistentDeviceId(deviceId: string): Promise&lt;void&gt;
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900003 | Bluetooth disabled. |
 |2900099 | delete persistent device address failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
-
-let deviceId = '11:22:33:44:55:66'  // 该地址可通过BLE扫描获取
+let deviceId = '11:22:33:44:55:66' // 该地址可通过BLE扫描获取
 try {
     access.deletePersistentDeviceId(deviceId);
 } catch (err) {
-    console.error('errCode: ' + err.code + ', errMessage: ' + err.message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -459,20 +443,18 @@ getPersistentDeviceIds(): string[];
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900003 | Bluetooth disabled. |
 |2900099 | Get persistent device address failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
-
 try {
     let deviceIds = access.getPersistentDeviceIds();
 } catch (err) {
-    console.error('errCode: ' + err.code + ', errMessage: ' + err.message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -507,23 +489,21 @@ isValidRandomDeviceId(deviceId: string): boolean;
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900003 | Bluetooth disabled. |
 |2900099 | Check persistent device address failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
-
 try {
-    let deviceId = '11:22:33:44:55:66'  // 该地址可通过BLE扫描获取
+    let deviceId = '11:22:33:44:55:66' // 该地址可通过BLE扫描获取
     let isValid = access.isValidRandomDeviceId(deviceId);
     console.info("isValid: " + isValid);
 } catch (err) {
-    console.error('errCode: ' + err.code + ', errMessage: ' + err.message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -554,17 +534,15 @@ convertUuid(uuid: string): string
 | --------------------------------- | ---------------- |
 | string | 转换后的128bit的UUID。|
 
-**示例**：
+**示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
-
 try {
     let inputUuid: string = '1801';
     let convertedUuid: string = access.convertUuid(inputUuid);
     console.info("convertedUuid: " + convertedUuid);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -594,7 +572,7 @@ isBluetoothSupported(): boolean
 | -------- | ---------------------------- |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
 try {

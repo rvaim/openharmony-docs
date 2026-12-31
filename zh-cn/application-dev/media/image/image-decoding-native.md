@@ -20,7 +20,7 @@ status: not_recommended
 
 从API版本26.0.0开始，增加支持AVIF、AVIS格式。
 
-部分格式的解码能力依赖于具体的设备硬件，建议在调用前使用[image.getImageSourceSupportedFormats](../../reference/apis-image-kit/arkts-apis-image-f.md#imagegetimagesourcesupportedformats20)接口，动态查询当前设备上的解码能力。
+部分格式的解码能力依赖于具体的设备硬件，建议在调用前使用[image.getImageSourceSupportedFormats()](../../reference/apis-image-kit/arkts-apis-image-f.md#imagegetimagesourcesupportedformats20)接口，动态查询当前设备上的解码能力。
 
 > **说明：**
 >
@@ -45,6 +45,8 @@ target_link_libraries(entry PUBLIC libace_napi.z.so libhilog_ndk.z.so libpixelma
 打开src/main/cpp/hello.cpp文件，在Init函数中添加getSyncPixelMap函数接口映射，作用是以同步的方式生成PixelMap，具体代码如下：
 
 ```c++
+static napi_value getSyncPixelMap(napi_env env, napi_callback_info info);
+
 EXTERN_C_START
 static napi_value Init(napi_env env, napi_value exports)
 {
@@ -145,7 +147,7 @@ static napi_value getSyncPixelMap(napi_env env, napi_callback_info info)
       // 获取文件大小，并读取数据。
       long len = OH_ResourceManager_GetRawFileSize(rawFile);
       uint8_t * data = static_cast<uint8_t *>(malloc(len));
-      int res = OH_ResourceManager_ReadRawFile(rawFile, data, len);
+      OH_ResourceManager_ReadRawFile(rawFile, data, len);
 
       OhosImageSource imageSource_c;
       imageSource_c.buffer = data;
@@ -156,7 +158,7 @@ static napi_value getSyncPixelMap(napi_env env, napi_callback_info info)
       napi_value pixelMap;
 
       // 用读取到的Raw数据创建ImageSource。
-      int32_t ret = OH_ImageSource_Create(env, &imageSource_c, &ops, &imageSource);
+      OH_ImageSource_Create(env, &imageSource_c, &ops, &imageSource);
 
       // 初始化native层的ImageSource。
       ImageSourceNative * imageSourceNative_c = OH_ImageSource_InitNative(env, imageSource);
@@ -187,7 +189,7 @@ static napi_value getSyncPixelMap(napi_env env, napi_callback_info info)
       response.size = 20;
       response.value = static_cast<char *>(malloc(20));
       OH_ImageSource_GetImageProperty(imageSourceNative_c, &target, &response);
-      OH_LOG_Print(LOG_APP, LOG_INFO, 0xFF00, "[decode]", "ImageProperty width after modify:%{public}s", response.value);
+      OH_LOG_Print(LOG_APP, LOG_INFO, 0xFF00, "[decode]", "ImageProperty width:%{public}s", response.value);
 
       // 处理完毕，释放native层资源。
       OH_ImageSource_Release(imageSourceNative_c);
@@ -237,7 +239,7 @@ static napi_value getSyncPixelMap(napi_env env, napi_callback_info info)
       if (len > 2048) {
          uint8_t * data = static_cast<uint8_t *>(malloc(len));
          // 读取文件全部数据。
-         int res = OH_ResourceManager_ReadRawFile(rawFile, data, len);
+         OH_ResourceManager_ReadRawFile(rawFile, data, len);
          
          uint8_t * holderdata = static_cast<uint8_t *>(malloc(len));
 
@@ -283,7 +285,7 @@ static napi_value getSyncPixelMap(napi_env env, napi_callback_info info)
       } 
       // 读取Raw文件全部数据。
       uint8_t * data = static_cast<uint8_t *>(malloc(len));
-      int res = OH_ResourceManager_ReadRawFile(rawFile, data, len);
+      OH_ResourceManager_ReadRawFile(rawFile, data, len);
 
       OhosImageSource imageSource_c;
       imageSource_c.buffer = data;
@@ -294,7 +296,7 @@ static napi_value getSyncPixelMap(napi_env env, napi_callback_info info)
       napi_value pixelMap;
 
       // 用读取到的Raw数据创建ImageSource。
-      int32_t ret = OH_ImageSource_Create(env, &imageSource_c, &ops, &imageSource);
+      OH_ImageSource_Create(env, &imageSource_c, &ops, &imageSource);
 
       // 初始化native层的ImageSource。
       ImageSourceNative * imageSourceNative_c = OH_ImageSource_InitNative(env, imageSource);

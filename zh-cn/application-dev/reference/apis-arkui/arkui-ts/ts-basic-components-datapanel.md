@@ -79,7 +79,7 @@ DataPanel(options: DataPanelOptions)
 
 closeEffect(value: boolean)
 
-设置是否关闭数据占比图表旋转动效和投影效果。若未设置[trackShadow](#trackshadow10)属性，则由该属性控制投影效果，当closeEffect为false（投影开启）时，投影为默认效果。若已设置trackShadow属性，则由trackShadow属性值控制投影效果。旋转动效仅在数据面板类型为[DataPanelType.Circle](#datapaneltype8枚举说明)时存在，数据面板类型为DataPanelType.Line时无旋转动效，此时该属性仅控制投影效果。
+设置是否关闭数据占比图表旋转动效和投影效果。若未设置[trackShadow()](#trackshadow10)属性，则由该属性控制投影效果，当closeEffect为false（投影开启）时，投影为默认效果。若已设置trackShadow属性，则由trackShadow属性值控制投影效果。旋转动效仅在数据面板类型为[DataPanelType.Circle](#datapaneltype8枚举说明)时存在，数据面板类型为DataPanelType.Line时无旋转动效，此时该属性仅控制投影效果。
 
 **卡片能力：** 从API version 9开始，该接口支持在ArkTS卡片中使用。
 
@@ -320,7 +320,7 @@ struct DataPanelExample {
 
 ### 示例2（设置渐变色和阴影）
 
-该示例通过[valueColors](#valuecolors10)和[trackShadow](#trackshadow10)接口设置[LinearGradient](#lineargradient10)颜色，实现了设置渐变色效果和阴影效果。
+该示例通过[valueColors()](#valuecolors10)和[trackShadow()](#trackshadow10)接口设置[LinearGradient](#lineargradient10)颜色，实现了设置渐变色效果和阴影效果。
 
 ```ts
 // xxx.ets
@@ -379,7 +379,7 @@ struct LinearGradientDataPanelExample {
 
 ### 示例3（设置关闭动画和阴影）
 
-该示例通过[closeEffect](#closeeffect)接口，实现了关闭数据占比图表旋转动效和投影效果的功能。
+该示例通过[closeEffect()](#closeeffect)接口，实现了关闭数据占比图表旋转动效和投影效果的功能。
 
 ```ts
 // xxx.ets
@@ -420,7 +420,7 @@ struct LinearGradientDataPanelExample {
 
 ### 示例4（设置定制内容区）
 
-该示例通过[contentModifier](#contentmodifier12)接口，实现了定制数据面板内容区的功能。
+该示例通过[contentModifier()](#contentmodifier12)接口，实现了定制数据面板内容区的功能。
 
 ```ts
 // xxx.ets

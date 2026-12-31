@@ -24,7 +24,7 @@ import { bluetoothManager } from '@kit.ConnectivityKit';
 ```
 
 
-## bluetoothManager.cancelPairedDevice<sup>(deprecated)</sup><a name="cancelPairedDevice"></a>
+## bluetoothManager.cancelPairedDevice<sup>(deprecated)</sup>
 
 cancelPairedDevice(deviceId: string): void
 
@@ -72,7 +72,7 @@ try {
 ```
 
 
-### connect<sup>(deprecated)</sup><a name="HidHost-connect"></a>
+### connect<sup>(deprecated)</sup>
 
 connect(device: string): void
 
@@ -122,7 +122,7 @@ try {
 ```
 
 
-### disconnect<sup>(deprecated)</sup><a name="HidHost-disconnect"></a>
+### disconnect<sup>(deprecated)</sup>
 
 disconnect(device: string): void
 
@@ -173,7 +173,7 @@ try {
 
 
 
-### disconnect<sup>(deprecated)</sup><a name="PanP-disconnect"></a>
+### disconnect<sup>(deprecated)</sup>
 
 disconnect(device: string): void
 
@@ -222,7 +222,7 @@ try {
 }
 ```
 
-### setTethering<sup>(deprecated)</sup><a name="setTethering"></a>
+### setTethering<sup>(deprecated)</sup>
 
 setTethering(enable: boolean): void
 
@@ -272,7 +272,7 @@ try {
 ```
 
 
-### isTetheringOn<sup>(deprecated)</sup><a name="isTetheringOn"></a>
+### isTetheringOn<sup>(deprecated)</sup>
 
 isTetheringOn(): boolean
 

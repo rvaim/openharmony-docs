@@ -690,7 +690,7 @@
 | Bold    | - |700字重，字体较粗。   |
 | Bolder  | - |900字重，字体非常粗。 |
 
-FontWeight是字重[fontWeight](./ts-basic-components-text.md#fontweight)入参value的类型之一。value是FontWeight、number、[ResourceStr](./ts-types.md#resourcestr)类型时，映射关系如下。
+FontWeight是字重[fontWeight()](./ts-basic-components-text.md#fontweight)入参value的类型之一。value是FontWeight、number、[ResourceStr](./ts-types.md#resourcestr)类型时，映射关系如下。
 
 | FontWeight | number | ResourceStr |
 | ---------------- | ------ | ------ |
@@ -1640,7 +1640,7 @@ type Nullable\<T> = T \| undefined
 
 | 名称                      | 值 | 说明                       |
 | ----------------------- | ----------- | ------------------------ |
-| MAX_LINES_FIRST         | 0 | 设置文本高度自适应方式为以[maxLines](ts-basic-components-textarea.md#maxlines10)优先。 |
+| MAX_LINES_FIRST         | 0 | 设置文本高度自适应方式为以[maxLines()](ts-basic-components-textarea.md#maxlines10)优先。 |
 | MIN_FONT_SIZE_FIRST     | 1 | 设置文本高度自适应方式为以缩小字体优先。     |
 | LAYOUT_CONSTRAINT_FIRST | 2 | 设置文本高度自适应方式为以布局约束（高度）优先。 |
 

@@ -274,15 +274,19 @@ audioVolumeManager.off('appVolumeChangeForUid', appVolumeChangeForUidCallback);
 
 从API版本26.1.0开始，应用可通过[getAppVolumePercentageSetByUser()](../../reference/apis-audio-kit/arkts-apis-audio-AudioVolumeManager.md#getappvolumepercentagesetbyuser)获取用户在系统提供的应用音量条上设置的音量值。
 
-<!-- @[getAppVolumePercentageSetByUser](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRoutingAndVolumeSample/entry/src/main/ets/pages/VolumeManagement.ets) -->
+<!-- @[getAppVolumePercentageSetByUser](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRoutingAndVolumeSample/entry/src/main/ets/pages/VolumeManagement.ets) --> 
 
 ``` TypeScript
 import { audio } from '@kit.AudioKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 // ...
 
+let audioManager = audio.getAudioManager();
+let audioVolumeManager = audioManager.getVolumeManager();
+// ...
+
   try {
-    // 获取系统为当前应用设置的音量。
+    // 获取用户在系统提供的应用音量条上设置的音量值。
     let volumePercentage: number = audioVolumeManager.getAppVolumePercentageSetByUser();
     console.info(`Succeeded in getting app volume percentage set by user, volumePercentage: ${volumePercentage}.`);
     // ...

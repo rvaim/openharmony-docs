@@ -1,4 +1,4 @@
-# @ohos.bluetooth.pan (蓝牙pan模块)（系统接口）
+# @ohos.bluetooth.pan (蓝牙pan模块)(系统接口)
 
 <!--Kit: Connectivity Kit-->
 <!--Subsystem: Communication-->
@@ -30,7 +30,7 @@ import { pan } from '@kit.ConnectivityKit';
 connect(deviceId: string): void
 
 本端作为PANU（个人区域网用户）角色时使用，向指定设备发起PAN服务连接请求。需确保对端设备已启用网络共享（NAP）能力才能成功连接。适用于本端需要通过蓝牙PAN连接到远端NAP设备以获取网络访问的场景，例如设备间通过蓝牙共享网络连接。
-- 可通过订阅[on('connectionStateChange')](js-apis-bluetooth-baseProfile.md#baseprofileonconnectionstatechange)事件来感知连接是否成功。
+- 可通过订阅[on('connectionStateChange')](js-apis-bluetooth-baseProfile.md#onconnectionstatechange)事件来感知连接是否成功。
 - 当不需要连接时需调用[disconnect](#disconnect)断开连接。
 
 **起始版本**：26.0.0
@@ -55,14 +55,14 @@ connect(deviceId: string): void
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|801 | Capability not supported. Only can be called on phone, tablet, and 2in1 devices. Failed to call the API when the short-range chip is not inserted on 2in1 device.         |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900003 | Bluetooth disabled.                 |
 |2900004 | Remote Device profile not supported.               |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
 try {
@@ -78,7 +78,7 @@ try {
 disconnect(deviceId: string): void
 
 本端作为PANU（个人区域网用户）角色时使用，断开与当前连接设备的PAN服务，并释放相关的资源。适用于不再需要通过蓝牙PAN获取网络服务时主动断开连接的场景。
-- 可通过订阅[on('connectionStateChange')](js-apis-bluetooth-baseProfile.md#baseprofileonconnectionstatechange)事件来感知断开是否成功。
+- 可通过订阅[on('connectionStateChange')](js-apis-bluetooth-baseProfile.md#onconnectionstatechange)事件来感知断开是否成功。
 
 **系统接口**：此接口为系统接口。
 
@@ -100,16 +100,16 @@ disconnect(deviceId: string): void
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900004 | Profile not supported.                |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
 try {
@@ -128,7 +128,7 @@ setTethering(enable: boolean): void
 本端作为NAP（网络接入点）角色时使用，用于设置网络共享状态。
 - 当本端未启用网络共享能力时，作为PANU角色的对端设备无法连接本端的PAN服务。
 - 调用该接口前，建议先调用[isTetheringOn](js-apis-bluetooth-pan.md#istetheringon)判断当前的网络共享状态。
-- 开启网络共享状态后，可以通过订阅[on('connectionStateChange')](js-apis-bluetooth-baseProfile.md#baseprofileonconnectionstatechange)事件来感知作为PANU角色的对端设备的连接。
+- 开启网络共享状态后，可以通过订阅[on('connectionStateChange')](js-apis-bluetooth-baseProfile.md#onconnectionstatechange)事件来感知作为PANU角色的对端设备的连接。
 
 **系统接口**：此接口为系统接口。
 
@@ -150,16 +150,15 @@ setTethering(enable: boolean): void
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs. |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|202 | Permission verification failed. A non-system application calls a system API. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900004 | Profile not supported.                |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
 try {

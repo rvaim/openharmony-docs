@@ -4409,7 +4409,7 @@ toSdr(): Promise\<void>
 
 | 错误码ID | 错误信息 |
 | ------- | --------------------------------------------|
-| 62980137 | Invalid image operation.              |
+| 62980137 | Invalid image operation.  Possible reasons: <br> 1.The current PixelMap is not an HDR image. <br> 2.The image memory is not of DMA allocation type. <br> 3.The PixelMap format is ASTC or Y8. <br> 4.The PixelMap is no longer editable. <br> 5.Insufficient system memory. <br> 6.Internal data exception in the PixelMap. |
 
 **示例：**
 

@@ -134,7 +134,7 @@ getText(range?: TextRange): string
 
 ### 示例1（获取指定范围的文本内容）
 
-该示例主要演示如何通过[TextAreaController](ts-basic-components-textarea.md#textareacontroller8)控制器调用[getText](#gettext19)接口，获取输入框中指定范围内的文本内容。
+该示例主要演示如何通过[TextAreaController](ts-basic-components-textarea.md#textareacontroller8)控制器调用[getText()](#gettext19)接口，获取输入框中指定范围内的文本内容。
 
 从API version 19开始，新增getText接口。
 

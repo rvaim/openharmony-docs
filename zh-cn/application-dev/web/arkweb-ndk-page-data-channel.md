@@ -516,7 +516,7 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
 
 - Node-API层代码
 
-  <!-- @[the_node_api_layer_code_for_the_data_channel_between_the_application_side_and_the_frontend_page](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsBridge/entry/src/main/cpp/hello.cpp) -->
+  <!-- @[the_node_api_layer_code_for_the_data_channel_between_the_application_side_and_the_frontend_page](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsBridge/entry/src/main/cpp/hello.cpp) -->  
   
   ``` C++
   #include "hilog/log.h"
@@ -872,7 +872,7 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
           LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "ArkWeb",
           "Native Development Kit Refresh webTag:%{public}s", webTagValue);
   
-      // 关闭端口，先调用close，再调用destroyWebMessagePorts
+      // 关闭端口
       OH_LOG_Print(LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "ArkWeb", "Native Development Kit closeMessagePort begin");
       if (g_web_message_port_arr == nullptr) {
           OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "ArkWeb", "webMessagePort is nullptr");
@@ -902,7 +902,7 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
           LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "ArkWeb",
           "Native Development Kit Refresh webTag:%{public}s", webTagValue);
   
-      // 释放内存，先调用close，再调用destroyWebMessagePorts
+      // 销毁端口，释放内存
       OH_LOG_Print(LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "ArkWeb", "Native Development Kit destroyMessagePort begin");
       if (g_web_message_port_arr == nullptr) {
           OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "ArkWeb", "webMessagePort is nullptr");
@@ -932,7 +932,7 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
           LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "ArkWeb",
           "Native Development Kit Refresh webTag:%{public}s", webTagValue);
   
-      // 释放内存，先调用close，再调用destroyWebMessagePorts
+      // 销毁端口，释放内存（未检查 g_web_message_port_arr 是否为空）
       OH_LOG_Print(LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "ArkWeb", "Native Development Kit destroyNullMessagePort begin");
   
       controller->destroyWebMessagePorts(&g_web_message_port_arr, g_webMessagePortSize);

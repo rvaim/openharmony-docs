@@ -1,7 +1,7 @@
 ---
 kits: ["Connectivity Kit / 短距通信服务"]
 description: "介绍NFC标签前台读写、后台读写与NDEF标签定制的实现方式，涵盖技术类型声明、权限配置、标签对象获取及数据读写流程。"
-keywords: [NFC标签, 标签读写, 前台读写, 后台读写, NDEF, IsoDep, 碰一碰, Airtouch]
+keywords: [NFC标签, 标签读写, 前台读写, 后台读写, NDEF, IsoDep, 碰一碰, AirTouch]
 doctype: guide
 status: active
 ---
@@ -71,7 +71,7 @@ NFC标签读写应用开发者根据业务需要，可以选择实现前台读�
 1. 在配置文件module.json5中，需要静态声明过滤读取NFC标签的技术类型。根据业务需要至少定义一种读标签的技术类型，‘tag-tech/’是前缀，后面跟着技术类型描述。
 2. 技术类型的描述字符，必须完整匹配并区分大小写，需要严格匹配。
 - NDEF格式Tag定制<br>
-对NFC标签的内容有要求，NDEF标签可能存在1或多个Record，需要在Record中写入应用相关信息（包名/URI/AirtouchId），可以实现应用在后台时，一碰拉起应用的功能。
+对NFC标签的内容有要求，NDEF标签可能存在1或多个Record，需要在Record中写入应用相关信息（包名/URI/AirTouchId），可以实现应用在后台时，一碰拉起应用的功能。
 
 > **注意：**
 > - 从API version 9之后的应用开发新增支持[Stage模型](../../application-models/ability-terminology.md#stage-modelstage模型)，作为目前主推并长期演进的模型。

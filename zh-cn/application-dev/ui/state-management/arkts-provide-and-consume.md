@@ -1054,7 +1054,7 @@ BuilderNode支持\@Provide/\@Consume，需注意：
 2. BuilderNode上树后，设置默认值的\@Consume会向上查找\@Provide，根据key的匹配规则找到最近的\@Provide后，会和\@Provide建立双向同步关系。如果找不到配对的\@Provide，则\@Consume仍使用默认值。
 3. 建立双向同步的关系后，如果\@Provide装饰变量的值和\@Consume的默认值不同，则会回调\@Consume的[\@Watch](./arkts-watch.md)方法，以及与\@Consume有同步关系的变量的\@Watch方法，例如\@Consume通知与其双向同步的\@Link触发\@Watch方法。
 4. BuilderNode下树后，\@Consume会再次试图查找对应的\@Provide，如果发现下树后无法再找到之前配对的\@Provide，则断开和\@Provide的双向同步关系，\@Consume装饰的变量恢复成默认值。
-5. \@Consume断开和\@Provide的连接，恢复成默认值时，会判断\@Consume装饰变量的值从和\@Provide变为\@Consume的默认值是否有变化，如果有变化，则会回调\@Consume以及与其有同步关系变量的\@Watch方法。
+5. \@Consume断开和\@Provide的连接后，恢复成默认值时，如果断开前\@Consume的值与默认值（即\@Consume变量声明时设置的初始值）不同，则会回调\@Consume以及与其有同步关系变量的\@Watch方法。
 
 在下面的例子中：
 1. 点击`add Child`：

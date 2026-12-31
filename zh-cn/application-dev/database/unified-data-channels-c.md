@@ -19,7 +19,7 @@ UDMF针对多对多跨应用数据共享的不同业务场景，提供了标准�
 
 标准化数据通路通过UDMF提供的系统服务实现。应用（数据提供方）需要共享公共数据时，可以通过UDMF提供的插入接口将数据写入UDMF的数据通路中，并且可以通过UDMF提供的更新和删除接口对已存入的数据进行更新和删除操作。目标应用（数据访问方）可以通过UDMF提供的读取接口访问数据。
 
-标准化数据通路相关接口应不推荐多线程调用。
+标准化数据通路相关接口不推荐多线程调用。
 
 统一数据对象UnifiedData在UDMF数据通路中具有全局唯一URI标识，其定义为udmf://intention/bundleName/groupId，其中各组成部分的含义分别为：
 
@@ -276,7 +276,7 @@ int32_t GetDataTest()
     OH_UdmfData** dataArray = &readData;
     ret = HandleUdmfHyperlinkData(readData, dataSize, dataArray);
     if (ret != Udmf_ErrCode::UDMF_E_OK) {
-        OH_LOG_ERROR(LOG_APP, "Get Data error!");
+        OH_LOG_ERROR(LOG_APP, "Handle Data error!");
         OH_Udmf_DestroyDataArray(dataArray, dataSize);
         return ret;
     }

@@ -821,7 +821,7 @@ NODE_TEXT_INPUT_LETTER_SPACING = 7032
 
 | 参数项 | 描述 |
 | -- | -- |
-| .value[0].f32 | 设置[letterSpacing](arkui-ts/ts-basic-components-text.md#letterspacing)的值，默认单位fp。 |
+| .value[0].f32 | 设置[letterSpacing()](arkui-ts/ts-basic-components-text.md#letterspacing)的值，默认单位fp。 |
 
 **返回：**
 
@@ -1914,13 +1914,13 @@ NODE_TEXT_AREA_LETTER_SPACING = 8023
 
 | 参数项 | 描述 |
 | -- | -- |
-| .value[0].f32 | 设置[letterSpacing](arkui-ts/ts-basic-components-text.md#letterspacing)的值，取值范围(-∞, +∞)，单位为fp。当取值为负值时，文字会被压缩。负值过小时会将组件内容区大小压缩为0，导致内容无法显示。 |
+| .value[0].f32 | 设置[letterSpacing()](arkui-ts/ts-basic-components-text.md#letterspacing)的值，取值范围(-∞, +∞)，单位为fp。当取值为负值时，文字会被压缩。负值过小时会将组件内容区大小压缩为0，导致内容无法显示。 |
 
 **返回：**
 
 | 类型 | 说明 |
 | -- | -- |
-| .value[0].f32 | 获取[letterSpacing](arkui-ts/ts-basic-components-text.md#letterspacing)的值，取值范围(-∞, +∞)，单位为fp。 |
+| .value[0].f32 | 获取[letterSpacing()](arkui-ts/ts-basic-components-text.md#letterspacing)的值，取值范围(-∞, +∞)，单位为fp。 |
 
 ## NODE_TEXT_AREA_ENABLE_PREVIEW_TEXT
 

@@ -38,7 +38,7 @@ bind(id: string): void
 
 | 参数名      | 类型         | 必填   | 说明   |
 | -------- | ---------- | ---- | ---- |
-| id | string | 是    | 组件id，可通过通用属性[id](./arkui-ts/ts-universal-attributes-component-id.md#id)或[key](./arkui-ts/ts-universal-attributes-component-id.md#key12)设置。当组件id为空字符串或未找到匹配id的组件时，不显示放大镜。 |
+| id | string | 是    | 组件id，可通过通用属性[id()](./arkui-ts/ts-universal-attributes-component-id.md#id)或[key()](./arkui-ts/ts-universal-attributes-component-id.md#key12)设置。当组件id为空字符串或未找到匹配id的组件时，不显示放大镜。 |
 
 **示例：**
 
@@ -93,7 +93,7 @@ show(x: number, y: number): void
 >
 > - 使用前需先通过UIContext中的getMagnifier()方法获取Magnifier实例。
 >
-> - 调用此方法前，需先调用[bind](#bind)方法绑定目标组件。
+> - 调用此方法前，需先调用[bind()](#bind)方法绑定目标组件。
 >
 > - 当与放大镜绑定的组件自身内容发生变化时，放大镜显示内容不会自动更新，需要主动调用show接口对放大镜显示内容进行更新。
 
@@ -112,7 +112,7 @@ show(x: number, y: number): void
 
 **示例：**
 
-请参考[bind](#bind)示例。
+请参考[bind()](#bind)示例。
 
 ## unbind
 
@@ -132,4 +132,4 @@ unbind(): void
 
 **示例：**
 
-请参考[bind](#bind)示例。
+请参考[bind()](#bind)示例。

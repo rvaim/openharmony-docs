@@ -134,7 +134,7 @@ off\(type: \'cellInfoChange\', callback?: Callback\<Array\<CellInformation\>\>\)
 
 > **说明：**
 >
->可以指定传入`on`中的`callback`取消一个订阅。也可以不指定`callback`清空所有订阅。
+>可以指定传入`on()`中的`callback`取消一个订阅。也可以不指定`callback`清空所有订阅。
 
 **系统接口：** 此接口为系统接口。
 

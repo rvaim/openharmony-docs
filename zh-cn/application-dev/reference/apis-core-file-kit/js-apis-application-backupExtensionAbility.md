@@ -352,11 +352,12 @@ onProcess(): string
 
 | 类型                   | 说明    |
 | --------------------- | :---- |
-| string | 返回应用onBackup或者onRestore执行过程中处理数据的进度信息，返回值为JSON格式。JSON结构包含name、processed、total、isPercentage等字段，具体含义见示例代码。 |
+| string | 返回应用自定义进度信息的JSON格式字符串。<br>**返回值示例**<br>`{"progressInfo":[{"name":"test","processed":"25","total":"100","isPercentage":"true"}]}`<br>**字段说明**<br>推荐应用使用以下字段上报进度。框架不解析或校验这些字段。示例中，`progressInfo`为数组，每个元素表示一个进度项，包含以下字段。<br>`name`（string）：进度项名称，示例中为应用名称。<br>`processed`（string）：已处理的数量，以数字字符串表示。<br>`total`（string）：需要处理的总量，以数字字符串表示，与`processed`使用相同的计量单位。<br>`isPercentage`（string，可选）：进度展示方式。取值为`"true"`时按百分比展示，取值为`"false"`或省略时按数量展示。<br>示例表示已处理100项中的25项，接收方可展示为25%。 |
 
 > **说明：**
 >
-> - onProcess可以不实现。不实现时，系统仅上报框架侧可获取的备份恢复进度，不包含应用自定义业务处理进度。若要实现，返回值结构严格按照示例代码返回。
+> - onProcess可以不实现。不实现时，系统仅上报框架侧可获取的备份恢复进度，不包含应用自定义业务处理进度。
+> - 应用调用`JSON.stringify()`将进度对象转换为字符串后返回。框架将该字符串写入`processResult.resultInfo`并上报，应用无需自行封装`processResult`。返回空字符串`''`时，框架停止本次任务中对onProcess的后续调用。
 > - onProcess具有超时机制，执行不可超过1秒，系统每5秒调用一次onProcess，累计3次超时后，直接结束应用当前备份或恢复任务。
 > - 实现onProcess时，业务需要将onBackup(onBackupEx)/onRestore(onRestoreEx)做异步实现，且需要单独开辟子线程，否则onProcess进度上报功能无法正常运行。具体使用方式见示例代码。
 > - onProcess()推荐使用示例如下。
@@ -368,18 +369,33 @@ onProcess(): string
   import { taskpool } from '@kit.ArkTS';
   import { BusinessError } from '@kit.BasicServicesKit';
 
+  interface ProgressItem {
+    name: string;
+    processed: string;
+    total: string;
+    isPercentage?: string;
+  }
+
+  interface ProgressReport {
+    progressInfo: ProgressItem[];
+  }
+
   @Sendable
   class MigrateProgressInfo {
-    private migrateProgress: string = '';
-    private name: string = 'test'; // appName
-    private processed: number = 0; // 已处理的数据
-    private total: number = 100; // 总数
-    private isPercentage: boolean = true // 可选字段，true表示需要按百分比的格式化展示进度，false或者不实现该字段表示按具体项数展示进度
+    private name: string = 'test';
+    private processed: number = 0;
+    private total: number = 100;
+    private isPercentage: boolean = true;
 
     getMigrateProgress(): string {
-      this.migrateProgress = `{"progressInfo": [{"name": "${this.name}", "processed": "${this.processed}", "total": "${
-        this.total}", "isPercentage": "${this.isPercentage}"}]}`;
-      return this.migrateProgress;
+      const item: ProgressItem = {
+        name: this.name,
+        processed: this.processed.toString(),
+        total: this.total.toString(),
+        isPercentage: this.isPercentage.toString()
+      };
+      const report: ProgressReport = { progressInfo: [item] };
+      return JSON.stringify(report);
     }
 
     updateProcessed(processed: number) {
@@ -430,11 +446,9 @@ onProcess(): string
   function appJob(progressInfo: MigrateProgressInfo, args: number) : string {
     console.info(`appJob begin, args is: ` + args);
     // 在业务执行时刷新已处理进度
-    let currentProcessed: number = 0;
     // 模拟业务实际逻辑
     for (let i = 0; i < args; i++) {
-      currentProcessed = i;
-      progressInfo.updateProcessed(currentProcessed);
+      progressInfo.updateProcessed(i + 1);
     }
     return 'ok';
   }
