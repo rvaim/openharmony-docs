@@ -39,6 +39,7 @@
 | [OH_AudioDevice_Flag](#oh_audiodevice_flag) | OH_AudioDevice_Flag | 定义音频设备标志。 |
 | [OH_AudioDevice_Usage](#oh_audiodevice_usage) | OH_AudioDevice_Usage | 定义可获取的设备种类。 |
 | [OH_AudioDevice_BlockStatus](#oh_audiodevice_blockstatus) | OH_AudioDevice_BlockStatus | 定义音频设备的堵塞状态。默认情况下，音频设备被视为未堵塞。 |
+| [OH_AudioDevice_UsbHeadsetType](#oh_audiodevice_usbheadsettype) | OH_AudioDevice_UsbHeadsetType | 定义USB耳机子类型。 |
 
 ### 函数
 

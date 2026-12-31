@@ -647,7 +647,7 @@ getAppVolumePercentageSetByUser(): number
 
 获取用户在系统提供的应用音量条上设置的音量值。
 
-[getAppVolumePercentage()](#getappvolumepercentage19)返回的是应用通过[setAppVolumePercentage()](#setappvolumepercentage19)设置的音量，而本方法返回的是用户在系统提供的应用音量条上设置的音量值。
+该方法与[getAppVolumePercentage()](#getappvolumepercentage19)的区别在于：后者返回应用通过[setAppVolumePercentage()](#setappvolumepercentage19)设置的音量，本方法返回用户在系统提供的应用音量条上设置的音量值。
 
 **起始版本：** 26.1.0
 
@@ -659,7 +659,7 @@ getAppVolumePercentageSetByUser(): number
 
 | 类型                | 说明                          |
 | ------------------- | ----------------------------- |
-| number | 用户在系统提供的应用音量条上设置的音量值。<br>取值范围为[0, 100]，仅支持整数，单位为百分号（%）。 |
+| number | 用户在系统提供的应用音量条上设置的音量值，取值范围为[0,100]，仅支持整数，单位为百分比（%）。 |
 
 **示例：**
 
