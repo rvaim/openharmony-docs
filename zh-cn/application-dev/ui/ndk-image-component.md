@@ -340,13 +340,13 @@ void GlobalEventReceiver(ArkUI_NodeEvent *event)
     if (eventType == NODE_IMAGE_ON_COMPLETE) {
         ArkUI_NodeComponentEvent *componentEvent = OH_ArkUI_NodeEvent_GetNodeComponentEvent(event);
         if (componentEvent != nullptr) {
-            OH_LOG_INFO(LOG_APP, "Image loaded: %.0fx%.0f",
+            OH_LOG_INFO(LOG_APP, "Image loaded: %{public}.0fx%{public}.0f",
                         componentEvent->data[0].f32, componentEvent->data[1].f32);
         }
     } else if (eventType == NODE_IMAGE_ON_ERROR) {
         ArkUI_NodeComponentEvent *componentEvent = OH_ArkUI_NodeEvent_GetNodeComponentEvent(event);
         if (componentEvent != nullptr) {
-            OH_LOG_ERROR(LOG_APP, "Image load failed, error: %d", componentEvent->data[0].i32);
+            OH_LOG_ERROR(LOG_APP, "Image load failed, error: %{public}d", componentEvent->data[0].i32);
         }
     } else if (eventType == NODE_IMAGE_ON_SVG_PLAY_FINISH) {
         OH_LOG_INFO(LOG_APP, "SVG animation play finished");
@@ -386,7 +386,7 @@ void HandleImageComplete(ArkUI_NodeEvent* event)
     float contentWidth = componentEvent->data[4].f32;    // 渲染内容宽度
     float contentHeight = componentEvent->data[5].f32;   // 渲染内容高度
 
-    OH_LOG_INFO(LOG_APP, "Image loaded: %.0fx%.0f, component: %.0fx%.0f",
+    OH_LOG_INFO(LOG_APP, "Image loaded: %{public}.0fx%{public}.0f, component: %{public}.0fx%{public}.0f",
                 width, height, componentWidth, componentHeight);
 }
 ```
@@ -416,7 +416,7 @@ void HandleImageError(ArkUI_NodeEvent* event)
 
     int32_t errorCode = componentEvent->data[0].i32;
     // 401: 图片路径无效
-    OH_LOG_ERROR(LOG_APP, "Image load failed, error code: %d", errorCode);
+    OH_LOG_ERROR(LOG_APP, "Image load failed, error code: %{public}d", errorCode);
 }
 ```
 
