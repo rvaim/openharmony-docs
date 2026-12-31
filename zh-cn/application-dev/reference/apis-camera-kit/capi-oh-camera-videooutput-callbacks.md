@@ -16,7 +16,7 @@ typedef struct VideoOutput_Callbacks {...} VideoOutput_Callbacks
 
 **起始版本：** 11
 
-**相关模块：** [OH_Camera](capi-oh-camera.md)
+**相关模块：** [Camera](capi-oh-camera.md)
 
 **所在头文件：** [video_output.h](capi-video-output-h.md)
 
