@@ -366,7 +366,7 @@ aa test -b <bundleName> [-m <module-name>] [-p <package-name>] [-s class <test-c
   | 10105001 | Failed to connect to the ability service. |
   | 10106002 | The aa start command's window option or the aa test command does not support app with release signature. |
   | 10108501 | An internal error occurs during the execution of the aa test command. |
-  | 10104005 | The userId specified by the aa test command is not currently a foreground user. |
+  | 10104005 | The specified userId is not a foreground user. |
 
   **示例**：
 

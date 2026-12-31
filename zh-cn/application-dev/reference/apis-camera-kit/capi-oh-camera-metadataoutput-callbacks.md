@@ -16,7 +16,7 @@ typedef struct MetadataOutput_Callbacks {...} MetadataOutput_Callbacks
 
 **起始版本：** 11
 
-**相关模块：** [OH_Camera](capi-oh-camera.md)
+**相关模块：** [Camera](capi-oh-camera.md)
 
 **所在头文件：** [metadata_output.h](capi-metadata-output-h.md)
 

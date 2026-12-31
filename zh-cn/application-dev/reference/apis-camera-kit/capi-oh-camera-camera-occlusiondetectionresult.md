@@ -16,7 +16,7 @@ typedef struct Camera_OcclusionDetectionResult {...} Camera_OcclusionDetectionRe
 
 **起始版本：** 23
 
-**相关模块：** [OH_Camera](capi-oh-camera.md)
+**相关模块：** [Camera](capi-oh-camera.md)
 
 **所在头文件：** [camera.h](capi-camera-h.md)
 

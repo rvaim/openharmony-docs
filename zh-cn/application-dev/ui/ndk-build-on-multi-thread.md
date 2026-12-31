@@ -26,31 +26,32 @@
 
 - 在使用多线程NDK接口前，建议开发者先阅读[NDK接口概述](ndk-build-ui-overview.md)，掌握使用NDK接口必备的基本概念和基础知识。
 
-- 为降低开发者适配多线程NDK接口的成本，多线程NDK接口的获取和使用方式与现有NDK接口保持一致。只需要调用[OH_ArkUI_GetModuleInterface](../reference/apis-arkui/capi-native-interface-h.md#oh_arkui_getmoduleinterface)接口，入参传入[ARKUI_MULTI_THREAD_NATIVE_NODE](../reference/apis-arkui/capi-native-interface-h.md#arkui_nativeapivariantkind)即可获取多线程NDK接口集合。例如：
+- 为降低开发者适配多线程NDK接口的成本，多线程NDK接口的获取和使用方式与现有NDK接口保持一致。只需要调用[OH_ArkUI_GetModuleInterface()](../reference/apis-arkui/capi-native-interface-h.md#oh_arkui_getmoduleinterface)接口，入参传入[ARKUI_MULTI_THREAD_NATIVE_NODE](../reference/apis-arkui/capi-native-interface-h.md#arkui_nativeapivariantkind)即可获取多线程NDK接口集合。例如：
 
   <!-- @[multi_thread_node_api_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkBuildOnMultiThread/entry/src/main/cpp/common/NativeModule.h) -->
 
   ``` cpp
-  ArkUI_NativeNodeAPI_1 *multiThreadNodeAPI = nullptr;
-  // 获取多线程NDK接口集合。
-  OH_ArkUI_GetModuleInterface(ARKUI_MULTI_THREAD_NATIVE_NODE, ArkUI_NativeNodeAPI_1, multiThreadNodeAPI);
-
-  if (!multiThreadNodeAPI) {
-      return;
-  }
-  // 调用集合中支持多线程的createNode接口创建UI组件。
-  auto node = multiThreadNodeAPI->createNode(ARKUI_NODE_COLUMN);
+      ArkUI_NativeNodeAPI_1 *multiThreadNodeAPI = nullptr;
+      // 获取多线程NDK接口集合。
+      OH_ArkUI_GetModuleInterface(ARKUI_MULTI_THREAD_NATIVE_NODE, ArkUI_NativeNodeAPI_1, multiThreadNodeAPI);
+  
+      if (!multiThreadNodeAPI) {
+          return;
+      }
+      // 调用集合中支持多线程的createNode接口创建UI组件。
+      auto node = multiThreadNodeAPI->createNode(ARKUI_NODE_COLUMN);
+  // ...
   ```
 
 支持多线程调用的全量NDK接口请参考[多线程NDK接口集合规格](#多线程ndk接口集合规格)。
 
 开发者可以使用多线程NDK接口在任意线程创建UI组件并设置属性，但是必须在UI线程中，把UI组件挂载到UI主树上。可以通过如下接口完成多线程UI组件创建任务的分发和执行。
 
-- 对于可以在非UI线程执行的任务（如组件创建、属性设置等），可以使用[OH_ArkUI_PostAsyncUITask](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_postasyncuitask)接口，将组件创建和属性设置等任务调度到系统线程池中执行，之后将组件挂载到主树的任务提交到UI线程执行。
+- 对于可以在非UI线程执行的任务（如组件创建、属性设置等），可以使用[OH_ArkUI_PostAsyncUITask()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_postasyncuitask)接口，将组件创建和属性设置等任务调度到系统线程池中执行，之后将组件挂载到主树的任务提交到UI线程执行。
 
-- 当开发者需要在自己创建的非UI线程中创建UI组件时，使用[OH_ArkUI_PostUITask](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_postuitask)接口将组件挂载到主树的任务提交到UI线程执行。
+- 当开发者需要在自己创建的非UI线程中创建UI组件时，使用[OH_ArkUI_PostUITask()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_postuitask)接口将组件挂载到主树的任务提交到UI线程执行。
   
-- 开发者在多线程创建UI组件的过程中需要执行只支持UI线程的任务时，使用[OH_ArkUI_PostUITaskAndWait](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_postuitaskandwait)接口将任务提交到UI线程执行，调用此接口的非UI线程等待函数执行完成后继续创建组件。当UI线程负载很高时，调用此接口的非UI线程可能长时间阻塞，会影响多线程创建UI组件的性能收益，不建议频繁使用。
+- 开发者在多线程创建UI组件的过程中需要执行只支持UI线程的任务时，使用[OH_ArkUI_PostUITaskAndWait()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_postuitaskandwait)接口将任务提交到UI线程执行，调用此接口的非UI线程等待函数执行完成后继续创建组件。当UI线程负载很高时，调用此接口的非UI线程可能长时间阻塞，会影响多线程创建UI组件的性能收益，不建议频繁使用。
 
 ## 多线程NDK接口适配说明
 
@@ -187,80 +188,60 @@
 
 ## 多线程NDK接口使用示例
 
-此示例构造了一个多线程创建UI组件的场景，页面显示的Button组件在非UI线程被并行创建。
+此示例构造了一个多线程创建UI组件的场景，页面显示的多张卡片组件在非UI线程被并行创建。
 
-点击CreateNodeTree按钮触发在多个非UI线程并行创建Button组件，之后在UI线程将创建完成的Button组件挂载到UI主树上，使组件显示在页面上。点击DisposeNodeTree按钮将已创建的组件从UI主树上卸载并销毁，清空页面。
+进入示例页面后，ArkTS侧在aboutToAppear中根据页面参数调用CreateNodeTreeOnUIThread()（UI线程创建）或CreateNodeTreeOnMultiThread()（多线程创建）接口。其中，页面参数isOnUIThread由PageBuilder通过param传入Page组件，再由Page组件传入CAPIComponent；下方代码仅展示CAPIComponent组件的实现。以多线程创建为例：Native侧先在UI线程创建好Scroll、Column等容器节点并挂载到UI主树上，然后通过[OH_ArkUI_PostAsyncUITask()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_postasyncuitask)接口把各张卡片的创建任务分发到非UI线程并行执行，创建完成后再回到UI线程将卡片组件挂载到对应的容器节点下，使组件显示在页面上。页面退出时在aboutToDisappear中调用DisposeNodeTree接口，将已创建的组件从UI主树上卸载并销毁。
 
 ![build_on_multi_thread](figures/build_on_multi_thread.gif)
 
-示例主要展示了如何获取和使用多线程NDK接口，并使用[OH_ArkUI_PostAsyncUITask](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_postasyncuitask)、[OH_ArkUI_PostUITask](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_postuitask)和[OH_ArkUI_PostUITaskAndWait](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_postuitaskandwait)等接口将组件创建和属性设置等任务分发到多线程并行执行。
+示例主要展示了如何获取和使用多线程NDK接口，并使用[OH_ArkUI_PostAsyncUITask()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_postasyncuitask)接口将组件创建和属性设置等任务分发到多线程并行执行，创建完成后回到UI线程挂载到UI主树上。
 
 为简化编程和工程管理，在开始编写并行化组件创建代码前，请先参考[接入ArkTS页面](ndk-access-the-arkts-page.md)指导文档，在Native侧使用面向对象的方式将ArkUI_NodeHandle封装为ArkUINode对象。
 
-``` ts
-// index.ets
+<!-- @[index_ets_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkBuildOnMultiThread/entry/src/main/ets/pages/Page.ets) -->
+
+``` TypeScript
 import { NodeContent } from '@kit.ArkUI';
 import entry from 'libentry.so';
 
 @Component
 struct CAPIComponent {
   private rootSlot = new NodeContent();
+  @State isOnUIThread: boolean = false;
 
   aboutToAppear(): void {
-    // 页面显示前多线程创建Native组件。
-    entry.createNodeTreeOnMultiThread(this.rootSlot, this.getUIContext());
+    if (this.isOnUIThread) {
+      // 调用C-API接口在UI线程创建组件
+      entry.CreateNodeTreeOnUIThread(this.rootSlot, this.getUIContext());
+    } else {
+      // 调用C-API接口多线程创建组件
+      entry.CreateNodeTreeOnMultiThread(this.rootSlot, this.getUIContext());
+    }
   }
 
   aboutToDisappear(): void {
-    // 页面销毁前释放已创建的Native组件。
-    entry.disposeNodeTreeOnMultiThread(this.rootSlot);
+    // 释放已创建的C-API组件
+    entry.DisposeNodeTree(this.rootSlot);
   }
 
   build() {
     Column() {
-      // Native组件挂载点。
+      // C-API组件挂载点
       ContentSlot(this.rootSlot)
     }
+    .width('100%')
   }
 }
-
-@Entry
-@Component
-struct Index {
-  @State isShow: boolean = false;
-  @State message: string = "CreateNodeTree";
-
-  build() {
-    Flex() {
-      Column() {
-        Text('CreateNodeTreeOnMultiThread')
-          .fontSize(18)
-          .fontWeight(FontWeight.Bold)
-        Button(this.message)
-          .onClick(() => {
-            this.isShow = !this.isShow;
-            if (this.isShow) {
-              this.message = "DisposeNodeTree"
-            } else {
-              this.message = "CreateNodeTree"
-            }
-          })
-        if (this.isShow) {
-          CAPIComponent()
-        }
-      }.width('100%')
-    }.width('100%')
-  }
-}
-
 ```
 
-``` ts
-// entry/src/main/cpp/types/libentry/Index.d.ts
-export const createNativeRoot: (content: Object) => void;
-export const destroyNativeRoot: () => void;
-export const createNodeTreeOnMultiThread: (content1: Object, content2: Object) => void;
-export const disposeNodeTreeOnMultiThread: (content1: Object) => void;
+<!-- @[index_dts_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkBuildOnMultiThread/entry/src/main/cpp/types/libentry/Index.d.ts) -->
+
+``` TypeScript
+import { NodeContent, UIContext } from "@kit.ArkUI";
+
+export const CreateNodeTreeOnUIThread: (slot: NodeContent, context: UIContext) => void;
+export const CreateNodeTreeOnMultiThread: (slot: NodeContent, context: UIContext) => void;
+export const DisposeNodeTree: (slot: NodeContent) => void;
 ```
 
 <!-- @[cmake_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkBuildOnMultiThread/entry/src/main/cpp/CMakeLists.txt) -->
@@ -299,6 +280,7 @@ target_link_libraries(entry PUBLIC libace_napi.z.so ace_ndk.z.so hilog_ndk.z.so)
 #include <hilog/log.h>
 
 namespace NativeModule {
+// ...
 
 class NativeModuleInstance {
 public:
@@ -330,260 +312,182 @@ private:
 #endif // MYAPPLICATION_NATIVEMODULE_H
 ```
 
+<!-- @[create_node_h_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkBuildOnMultiThread/entry/src/main/cpp/node/NodeCreator.h) -->
+
 ``` cpp
-// NodeCreator.h
 #ifndef MYAPPLICATION_CREATENODE_H
 #define MYAPPLICATION_CREATENODE_H
-
-// 封装的ArkUINode对象，参考接入ArkTS页面指导文档。
-#include "ArkUINode.h"
 
 #include <js_native_api.h>
 
 namespace NativeModule {
-// 封装Button组件。
-class ArkUIButtonNode: public ArkUINode {
-public:
-    ArkUIButtonNode() :
-        ArkUINode(NativeModuleInstance::GetInstance()->GetNativeNodeAPI()->createNode(ARKUI_NODE_BUTTON)) {}
-    int32_t SetLabel(ArkUI_AttributeItem& label_item) {
-        return nativeModule_->setAttribute(handle_, NODE_BUTTON_LABEL, &label_item);
-    }
-    int32_t SetMargin(ArkUI_AttributeItem& item) {
-        return nativeModule_->setAttribute(handle_, NODE_MARGIN, &item);
-    }
-};
-
-// 封装Row组件。
-class ArkUIRowNode: public ArkUINode {
-public:
-    ArkUIRowNode() :
-        ArkUINode(NativeModuleInstance::GetInstance()->GetNativeNodeAPI()->createNode(ARKUI_NODE_ROW)) {}
-};
-
-// 封装Scroll组件。
-class ArkUIScrollNode: public ArkUINode {
-public:
-    ArkUIScrollNode() :
-        ArkUINode(NativeModuleInstance::GetInstance()->GetNativeNodeAPI()->createNode(ARKUI_NODE_SCROLL)) {}
-};
-
-// 封装Column组件。
-class ArkUIColumnNode: public ArkUINode {
-public:
-    ArkUIColumnNode() :
-        ArkUINode(NativeModuleInstance::GetInstance()->GetNativeNodeAPI()->createNode(ARKUI_NODE_COLUMN)) {}
-};
-
-// 多线程创建组件。
+napi_value CreateNodeTreeOnUIThread(napi_env env, napi_callback_info info);
 napi_value CreateNodeTreeOnMultiThread(napi_env env, napi_callback_info info);
-// 释放多线程创建的组件。
-napi_value DisposeNodeTreeOnMultiThread(napi_env env, napi_callback_info info);
+napi_value DisposeNodeTree(napi_env env, napi_callback_info info);
 } // namespace NativeModule
 
 #endif // MYAPPLICATION_CREATENODE_H
 ```
 
-``` cpp
-// NodeCreator.cpp
+<!-- @[create_node_cpp_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkBuildOnMultiThread/entry/src/main/cpp/node/NodeCreator.cpp) -->
+
+``` C++
 #include "node/NodeCreator.h"
 
 #include <cstdint>
-#include <hilog/log.h>
 #include <map>
-#include <string>
-#include <thread>
 #include <napi/native_api.h>
 #include <arkui/native_node_napi.h>
+#include "TypedArkUINode.h"
+#include "card/CardCreator.h"
+#include "data/MockData.h"
 
 namespace NativeModule {
-#define FRAMEWORK_NODE_TREE_NUMBER 4 // 在框架线程创建组件树的数量。
-#define USER_NODE_TREE_NUMBER 3 // 在开发者线程创建组件树的数量。
 struct AsyncData {
+    napi_env env;
     std::shared_ptr<ArkUINode> parent = nullptr;
     std::shared_ptr<ArkUINode> child = nullptr;
-    std::string label = "";
+    CardInfo cardInfo;
 };
+namespace {
+constexpr int32_t NODE_MARGIN = 8;
+}
 
 // 保存ArkTS侧NodeContent指针与Native侧节点树根节点的对应关系。
 std::map<ArkUI_NodeContentHandle, std::shared_ptr<ArkUIBaseNode>> g_nodeMap;
-ArkUI_ContextHandle g_contextHandle = nullptr;
 
-// 创建组件树。
-void CreateNodeTree(void *asyncUITaskData) {
+void CreateCardNodeTree(void *asyncUITaskData)
+{
     auto asyncData = static_cast<AsyncData*>(asyncUITaskData);
     if (!asyncData) {
         return;
     }
-    // 创建组件树根节点。
-    auto rowNode = std::make_shared<ArkUIRowNode>();
-    asyncData->child = rowNode;
 
-    // 创建button组件。
-    auto buttonNode1 = std::make_shared<ArkUIButtonNode>();
-    ArkUI_AttributeItem label_item = { .string = asyncData->label.c_str() };
-    // 设置button组件的label属性。
-    int32_t result = buttonNode1->SetLabel(label_item);
-    if (result != ARKUI_ERROR_CODE_NO_ERROR) {
-        OH_LOG_ERROR(LOG_APP, "Button SetLabel Failed %{public}d", result);
+    if (asyncData->cardInfo.type == "App") {
+        AppCardInfo info = asyncData->cardInfo.appCardInfo;
+        asyncData->child = CreateAppCard(info);
+    } else if (asyncData->cardInfo.type == "Service") {
+        ServiceCardInfo info = asyncData->cardInfo.serviceCardInfo;
+        asyncData->child = CreateServiceCard(info);
     }
-    ArkUI_NumberValue value[] = {{.f32 = 5}, {.f32 = 5}, {.f32 = 5}, {.f32 = 5}};
-    ArkUI_AttributeItem item = {value, 4};
-    // 设置button组件的margin属性。
-    result = buttonNode1->SetMargin(item);
-    if (result != ARKUI_ERROR_CODE_NO_ERROR) {
-        OH_LOG_ERROR(LOG_APP, "Button SetMargin Failed %{public}d", result);
-    }
-    // 设置button组件的width属性。
-    buttonNode1->SetWidth(150);
-
-    // 创建button组件。
-    auto buttonNode2 = std::make_shared<ArkUIButtonNode>();
-    ArkUI_AttributeItem label_item2 = { .string = asyncData->label.c_str() };
-    // 设置button组件的label属性。
-    result = buttonNode2->SetLabel(label_item2);
-    if (result != ARKUI_ERROR_CODE_NO_ERROR) {
-        OH_LOG_ERROR(LOG_APP, "Button SetLabel Failed %{public}d", result);
-    }
-    ArkUI_NumberValue value2[] = {{.f32 = 5}, {.f32 = 5}, {.f32 = 5}, {.f32 = 5}};
-    ArkUI_AttributeItem item2 = {value2, 4};
-    // 设置button组件的margin属性。
-    result = buttonNode2->SetMargin(item2);
-    if (result != ARKUI_ERROR_CODE_NO_ERROR) {
-        OH_LOG_ERROR(LOG_APP, "Button SetMargin Failed %{public}d", result);
-    }
-    // 设置button组件的width属性。
-    buttonNode2->SetWidth(150);
-
-    // 把组件挂载到组件树上。
-    rowNode->AddChild(buttonNode1);
-    rowNode->AddChild(buttonNode2);
 }
 
-// 把组件树挂载到UI组件主树上。
-void MountNodeTree(void *asyncUITaskData) {
+// 组件多线程创建完成后，回到主线程挂载到UI树上
+void MountNodeTree(void *asyncUITaskData)
+{
     auto asyncData = static_cast<AsyncData*>(asyncUITaskData);
     if (!asyncData) {
         return;
     }
     auto parent = asyncData->parent;
     auto child = asyncData->child;
-    // 把组件树挂载到UI组件主树上。
-    parent->AddChild(child);
+    // 卡片类型不支持时child为nullptr，挂载前需要做非空判断，避免空指针挂载。
+    if (child) {
+        parent->AddChild(child);
+    }
     delete asyncData;
 }
 
-void CreateNodeOnFrameworkThread(ArkUI_ContextHandle contextHandle, std::shared_ptr<ArkUIColumnNode> parent) {
-    for (int i = 0; i < FRAMEWORK_NODE_TREE_NUMBER; i++) {
-        // UI线程创建子树根节点，保证scroll的子节点顺序。
-        auto columnItem = std::make_shared<ArkUIColumnNode>();
-        parent->AddChild(columnItem);
-        AsyncData* asyncData = new AsyncData();
-        asyncData->parent = columnItem;
-        asyncData->label = "OnFwkThread";
-        // 使用框架提供的非UI线程创建组件树，创建完成后回到UI线程挂载到主树上。
-        int32_t result = OH_ArkUI_PostAsyncUITask(contextHandle, asyncData, CreateNodeTree, MountNodeTree);
-        if (result != ARKUI_ERROR_CODE_NO_ERROR) {
-            OH_LOG_ERROR(LOG_APP, "OH_ArkUI_PostAsyncUITask Failed %{public}d", result);
-            delete asyncData;
-        }
-    }
-}
-
-void CreateNodeOnUserThread(ArkUI_ContextHandle contextHandle, std::shared_ptr<ArkUIColumnNode> parent) {
-    auto columnItem = std::make_shared<ArkUIColumnNode>();
-    parent->AddChild(columnItem);
-    // 在开发者创建的非UI线程上创建组件树。
-    std::thread userThread([columnItem, contextHandle]() {
-        for (int i = 0; i < USER_NODE_TREE_NUMBER; i++) {
-            AsyncData* asyncData = new AsyncData();
-            asyncData->parent = columnItem;
-            asyncData->label = "OnUserThread1";
-            CreateNodeTree(asyncData);
-            // 组件树创建完成后回到UI线程挂载到主树上。
-            int32_t result = OH_ArkUI_PostUITask(contextHandle, asyncData, MountNodeTree);
-            if (result != ARKUI_ERROR_CODE_NO_ERROR) {
-                OH_LOG_ERROR(LOG_APP, "OH_ArkUI_PostUITask Failed %{public}d", result);
-                delete asyncData;
-            }
-        }
-    });
-    userThread.detach();
-}
-
-void CreateNodeOnUserThreadAndWait(ArkUI_ContextHandle contextHandle, std::shared_ptr<ArkUIColumnNode> parent) {
-    auto columnItem = std::make_shared<ArkUIColumnNode>();
-    parent->AddChild(columnItem);
-    // 在开发者创建的非UI线程上创建组件树。
-    std::thread userThread([columnItem, contextHandle]() {
-        for (int i = 0; i < USER_NODE_TREE_NUMBER; i++) {
-            AsyncData* asyncData = new AsyncData();
-            asyncData->parent = columnItem;
-            asyncData->label = "OnUserThread2";
-            CreateNodeTree(asyncData);
-            // 组件树创建完成后回到UI线程挂载到主树上，等待挂载完成后继续创建剩余组件。
-            int32_t result = OH_ArkUI_PostUITaskAndWait(contextHandle, asyncData, MountNodeTree);
-            if (result != ARKUI_ERROR_CODE_NO_ERROR) {
-                OH_LOG_ERROR(LOG_APP, "OH_ArkUI_PostUITask Failed %{public}d", result);
-                delete asyncData;
-            }
-        }
-    });
-    userThread.detach();
-}
-
-napi_value CreateNodeTreeOnMultiThread(napi_env env, napi_callback_info info) {
+napi_value CreateNodeTreeOnMultiThread(napi_env env, napi_callback_info info)
+{
     size_t argc = 2;
     napi_value args[2] = { nullptr, nullptr };
     napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);
 
-    // 获取ArkTS侧组件挂载点。
     ArkUI_NodeContentHandle contentHandle;
     int32_t result = OH_ArkUI_GetNodeContentFromNapiValue(env, args[0], &contentHandle);
     if (result != ARKUI_ERROR_CODE_NO_ERROR) {
         OH_LOG_ERROR(LOG_APP, "OH_ArkUI_GetNodeContentFromNapiValue Failed %{public}d", result);
         return nullptr;
     }
-
-    // 获取上下文对象指针。
-    if (!g_contextHandle) {
-        result = OH_ArkUI_GetContextFromNapiValue(env, args[1], &g_contextHandle);
-        if (result != ARKUI_ERROR_CODE_NO_ERROR) {
-            OH_LOG_ERROR(LOG_APP, "OH_ArkUI_GetContextFromNapiValue Failed %{public}d", result);
-            delete g_contextHandle;
-            g_contextHandle = nullptr;
-            return nullptr;
-        }
+    ArkUI_ContextHandle contextHandle = nullptr;
+    result = OH_ArkUI_GetContextFromNapiValue(env, args[1], &contextHandle);
+    if (result != ARKUI_ERROR_CODE_NO_ERROR) {
+        OH_LOG_ERROR(LOG_APP, "OH_ArkUI_GetContextFromNapiValue Failed %{public}d", result);
+        return nullptr;
     }
 
-    // 创建Native侧组件树根节点。
     auto scrollNode = std::make_shared<ArkUIScrollNode>();
-    // 将Native侧组件树根节点挂载到UI主树上。
+    scrollNode->SetScrollBarDisplayMode(ARKUI_SCROLL_BAR_DISPLAY_MODE_OFF);
     result = OH_ArkUI_NodeContent_AddNode(contentHandle, scrollNode->GetHandle());
     if (result != ARKUI_ERROR_CODE_NO_ERROR) {
         OH_LOG_ERROR(LOG_APP, "OH_ArkUI_NodeContent_AddNode Failed %{public}d", result);
         return nullptr;
     }
-    // 保存Native侧组件树。
     g_nodeMap[contentHandle] = scrollNode;
 
     auto columnNode = std::make_shared<ArkUIColumnNode>();
     scrollNode->AddChild(columnNode);
-    // 在框架提供的线程池中创建组件。
-    CreateNodeOnFrameworkThread(g_contextHandle,columnNode);
-    // 在开发者创建的非UI线程中创建组件。
-    CreateNodeOnUserThread(g_contextHandle,columnNode);
-    CreateNodeOnUserThreadAndWait(g_contextHandle,columnNode);
+
+    for (int32_t i = 0; i < g_cardTypeInfos.size(); i++) {
+        // UI线程创建子树根节点，保证scroll的子节点顺序
+        auto columnItem = std::make_shared<ArkUIColumnNode>();
+        columnItem->SetMargin(NODE_MARGIN, 0, NODE_MARGIN, 0);
+        columnNode->AddChild(columnItem);
+        AsyncData* asyncData = new AsyncData();
+        asyncData->parent = columnItem;
+        asyncData->cardInfo = g_cardTypeInfos[i];
+        // 在非UI线程创建组件树，创建完成后回到主线程挂载到主树上
+        result = OH_ArkUI_PostAsyncUITask(contextHandle, asyncData, CreateCardNodeTree, MountNodeTree);
+        if (result != ARKUI_ERROR_CODE_NO_ERROR) {
+            OH_LOG_ERROR(LOG_APP, "OH_ArkUI_PostAsyncUITask Failed %{public}d", result);
+            delete asyncData;
+        }
+    }
     return nullptr;
 }
 
-napi_value DisposeNodeTreeOnMultiThread(napi_env env, napi_callback_info info)
+napi_value CreateNodeTreeOnUIThread(napi_env env, napi_callback_info info)
+{
+    size_t argc = 2;
+    napi_value args[2] = { nullptr, nullptr };
+    napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);
+
+    ArkUI_NodeContentHandle contentHandle;
+    int32_t result = OH_ArkUI_GetNodeContentFromNapiValue(env, args[0], &contentHandle);
+    if (result != ARKUI_ERROR_CODE_NO_ERROR) {
+        OH_LOG_ERROR(LOG_APP, "OH_ArkUI_GetNodeContentFromNapiValue Failed %{public}d", result);
+        return nullptr;
+    }
+    ArkUI_ContextHandle contextHandle = nullptr;
+    result = OH_ArkUI_GetContextFromNapiValue(env, args[1], &contextHandle);
+    if (result != ARKUI_ERROR_CODE_NO_ERROR) {
+        OH_LOG_ERROR(LOG_APP, "OH_ArkUI_GetContextFromNapiValue Failed %{public}d", result);
+        return nullptr;
+    }
+
+    auto scrollNode = std::make_shared<ArkUIScrollNode>();
+    scrollNode->SetScrollBarDisplayMode(ARKUI_SCROLL_BAR_DISPLAY_MODE_OFF);
+    result = OH_ArkUI_NodeContent_AddNode(contentHandle, scrollNode->GetHandle());
+    if (result != ARKUI_ERROR_CODE_NO_ERROR) {
+        OH_LOG_ERROR(LOG_APP, "OH_ArkUI_NodeContent_AddNode Failed %{public}d", result);
+        return nullptr;
+    }
+    g_nodeMap[contentHandle] = scrollNode;
+
+    auto columnNode = std::make_shared<ArkUIColumnNode>();
+    scrollNode->AddChild(columnNode);
+
+    for (int32_t i = 0; i < g_cardTypeInfos.size(); i++) {
+        auto columnItem = std::make_shared<ArkUIColumnNode>();
+        columnItem->SetMargin(NODE_MARGIN, 0, NODE_MARGIN, 0);
+        columnNode->AddChild(columnItem);
+        AsyncData* asyncData = new AsyncData();
+        asyncData->parent = columnItem;
+        asyncData->cardInfo = g_cardTypeInfos[i];
+        // 在UI线程创建组件树
+        CreateCardNodeTree(asyncData);
+        MountNodeTree(asyncData);
+    }
+    return nullptr;
+}
+
+napi_value DisposeNodeTree(napi_env env, napi_callback_info info)
 {
     size_t argc = 1;
     napi_value args[1] = { nullptr };
     napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);
 
-    // 获取ArkTS侧组件挂载点。
     ArkUI_NodeContentHandle contentHandle;
     int32_t result = OH_ArkUI_GetNodeContentFromNapiValue(env, args[0], &contentHandle);
     if (result != ARKUI_ERROR_CODE_NO_ERROR) {
@@ -596,62 +500,53 @@ napi_value DisposeNodeTreeOnMultiThread(napi_env env, napi_callback_info info)
         return nullptr;
     }
     auto rootNode = it->second;
-    // 将Native侧组件树根节点从UI主树上卸载。
     result = OH_ArkUI_NodeContent_RemoveNode(contentHandle, rootNode->GetHandle());
     if (result != ARKUI_ERROR_CODE_NO_ERROR) {
         OH_LOG_ERROR(LOG_APP, "OH_ArkUI_NodeContent_RemoveNode Failed %{public}d", result);
         return nullptr;
     }
-    // 释放Native侧组件树。
     g_nodeMap.erase(contentHandle);
     return nullptr;
 }
 } // namespace NativeModule
 ```
 
-``` cpp
-// napi_init.cpp
+<!-- @[napi_init_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NdkBuildOnMultiThread/entry/src/main/cpp/napi_init.cpp) -->
+
+``` C++
 #include "napi/native_api.h"
-#include "NativeEntry.h"
 #include "node/NodeCreator.h"
 
 EXTERN_C_START
 static napi_value Init(napi_env env, napi_value exports)
 {
-    // 绑定Native侧的创建组件和销毁组件。
     napi_property_descriptor desc[] = {
-        {"createNativeRoot", nullptr,
-            NativeModule::CreateNativeRoot, nullptr, nullptr,
-            nullptr, napi_default, nullptr},
-
-        {"destroyNativeRoot", nullptr,
-            NativeModule::DestroyNativeRoot, nullptr, nullptr,
-            nullptr, napi_default, nullptr},
-
-        {"createNodeTreeOnMultiThread", nullptr,
-            NativeModule::CreateNodeTreeOnMultiThread, nullptr, nullptr,
-            nullptr, napi_default, nullptr},
-
-        {"disposeNodeTreeOnMultiThread", nullptr,
-            NativeModule::DisposeNodeTreeOnMultiThread, nullptr, nullptr,
-            nullptr, napi_default, nullptr}
+        { "CreateNodeTreeOnUIThread", nullptr,
+            NativeModule::CreateNodeTreeOnUIThread, nullptr, nullptr, nullptr, napi_default, nullptr },
+        { "CreateNodeTreeOnMultiThread", nullptr,
+            NativeModule::CreateNodeTreeOnMultiThread, nullptr, nullptr, nullptr, napi_default, nullptr },
+        { "DisposeNodeTree", nullptr,
+            NativeModule::DisposeNodeTree, nullptr, nullptr, nullptr, napi_default, nullptr }
     };
     napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc);
     return exports;
 }
 EXTERN_C_END
 
-static napi_module demoModule = {
+static napi_module entryModule = {
     .nm_version = 1,
     .nm_flags = 0,
     .nm_filename = nullptr,
     .nm_register_func = Init,
     .nm_modname = "entry",
-    .nm_priv = ((void *)0),
-    .reserved = {0},
+    .nm_priv = ((void*)0),
+    .reserved = { 0 },
 };
 
-extern "C" __attribute__((constructor)) void RegisterEntryModule(void) { napi_module_register(&demoModule); }
+extern "C" __attribute__((constructor)) void RegisterEntryModule(void)
+{
+    napi_module_register(&entryModule);
+}
 ```
 
 ## 示例代码

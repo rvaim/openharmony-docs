@@ -29,6 +29,11 @@ isWifiActive(): boolean
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
+**需要权限：**
+
+- API版本9-12：ohos.permission.GET_WIFI_INFO
+- API版本13+：N/A
+
 **系统能力：** SystemCapability.Communication.WiFi.STA
 
 **返回值：**
@@ -43,6 +48,7 @@ isWifiActive(): boolean
 
 | 错误码ID | 错误信息 |
 | -------- | -------- |
+| 201 | Permission denied.                 |
 | 801 | Capability not supported.          |
 | 2501000  | Operation failed.|
 
@@ -3603,6 +3609,11 @@ off(type: 'p2pDeviceChange', callback?: Callback&lt;WifiP2pDevice&gt;): void
 
 调用此接口前，您可以调用[wifiManager.isWlanSupported](#wifimanageriswlansupported)查询设备是否支持Wi-Fi。
 
+**需要权限：**
+
+- API版本9：ohos.permission.LOCATION 和 ohos.permission.APPROXIMATELY_LOCATION
+- API版本10+：N/A
+
 **系统能力：** SystemCapability.Communication.WiFi.P2P
 
 **参数：**
@@ -3677,6 +3688,11 @@ off(type: 'p2pPeerDeviceChange', callback?: Callback&lt;WifiP2pDevice[]&gt;): vo
 取消注册P2P对端设备状态改变事件。使用callback异步回调。
 
 调用此接口前，您可以调用[wifiManager.isWlanSupported](#wifimanageriswlansupported)查询设备是否支持Wi-Fi。
+
+**需要权限：**
+
+- API版本9：ohos.permission.LOCATION 和 ohos.permission.APPROXIMATELY_LOCATION
+- API版本10+：N/A
 
 **系统能力：** SystemCapability.Communication.WiFi.P2P
 

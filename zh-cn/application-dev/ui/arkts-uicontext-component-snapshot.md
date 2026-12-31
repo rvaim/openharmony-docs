@@ -89,7 +89,7 @@ export struct ScrollSnapshot {
 
 **步骤2：循环滚动截图并缓存**
 
-通过实现一个递归方法滚动循环截图，并在滚动过程配合滚动动效实现。
+通过实现一个递归方法滚动循环截图，并在滚动过程中配合滚动动效实现。
 
 <!-- @[scroll_snapand_merge](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ComponentSnapshot/entry/src/main/ets/view/ScrollSnapshot.ets) -->
 

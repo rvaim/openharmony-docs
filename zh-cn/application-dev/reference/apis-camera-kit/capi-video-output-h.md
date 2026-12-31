@@ -18,7 +18,7 @@
 
 **起始版本：** 11
 
-**相关模块：** [OH_Camera](capi-oh-camera.md)
+**相关模块：** [Camera](capi-oh-camera.md)
 
 ## 汇总
 
@@ -51,6 +51,8 @@
 | [Camera_ErrorCode OH_VideoOutput_DeleteFrameRates(Camera_VideoOutput* videoOutput, Camera_FrameRateRange* frameRateRange)](#oh_videooutput_deleteframerates) | - | 删除帧率列表。 |
 | [Camera_ErrorCode OH_VideoOutput_SetFrameRate(Camera_VideoOutput* videoOutput, int32_t minFps, int32_t maxFps)](#oh_videooutput_setframerate) | - | 设置视频输出帧率。设置帧率前通过[OH_VideoOutput_GetSupportedFrameRates](#oh_videooutput_getsupportedframerates)接口获取支持设置的帧率范围。 |
 | [Camera_ErrorCode OH_VideoOutput_GetActiveFrameRate(Camera_VideoOutput* videoOutput, Camera_FrameRateRange* frameRateRange)](#oh_videooutput_getactiveframerate) | - | 获取当前视频输出帧率。 |
+| [bool OH_Camera_VideoOutput_IsAutoVideoFrameRateSupported(const Camera_VideoOutput *videoOutput)](#oh_camera_videooutput_isautovideoframeratesupported) | - | 查询视频输出是否支持动态帧率。 |
+| [Camera_ErrorCode OH_Camera_VideoOutput_SetAutoVideoFrameRateEnabled(Camera_VideoOutput *videoOutput, bool enable)](#oh_camera_videooutput_setautovideoframerateenabled) | - | 启用或关闭视频输出的动态帧率。 |
 
 ## 函数说明
 
@@ -488,4 +490,51 @@ Camera_ErrorCode OH_VideoOutput_GetActiveFrameRate(Camera_VideoOutput* videoOutp
 | -- | -- |
 | [Camera_ErrorCode](capi-camera-h.md#camera_errorcode) | CAMERA_OK：方法调用成功。<br>         CAMERA_INVALID_ARGUMENT：参数丢失或参数类型不正确。<br>         CAMERA_SERVICE_FATAL_ERROR：相机服务异常。 |
 
+### OH_Camera_VideoOutput_IsAutoVideoFrameRateSupported()
 
+```c
+bool OH_Camera_VideoOutput_IsAutoVideoFrameRateSupported(const Camera_VideoOutput *videoOutput)
+```
+
+**描述**
+
+查询视频输出是否支持动态帧率。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| const [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md) *videoOutput | [in] 指向视频输出Camera_VideoOutput的实例。 |
+
+**返回：**
+
+| 类型 | 说明 |
+| -- | -- |
+| bool | 表示是否支持动态帧率。true表示支持动态帧率，false表示不支持动态帧率。 |
+
+### OH_Camera_VideoOutput_SetAutoVideoFrameRateEnabled()
+
+```c
+Camera_ErrorCode OH_Camera_VideoOutput_SetAutoVideoFrameRateEnabled(Camera_VideoOutput *videoOutput, bool enable)
+```
+
+**描述**
+
+启用或关闭视频输出的动态帧率。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| [Camera_VideoOutput](capi-oh-camera-camera-videooutput.md) *videoOutput | [in] 指向视频输出Camera_VideoOutput的实例。 |
+| bool enable | [in] 表示是否启用视频动态帧率。true表示启用视频动态帧率，false表示关闭视频动态帧率。 |
+
+**返回：**
+
+| 类型 | 说明 |
+| -- | -- |
+| [Camera_ErrorCode](capi-camera-h.md#camera_errorcode) | CAMERA_OK：方法调用成功。<br>         CAMERA_INVALID_ARGUMENT：参数缺失或参数类型不正确。<br>         CAMERA_ERROR_CAPABILITY_NOT_SUPPORTED：特性不支持。<br>         CAMERA_SERVICE_FATAL_ERROR：相机服务异常。 |

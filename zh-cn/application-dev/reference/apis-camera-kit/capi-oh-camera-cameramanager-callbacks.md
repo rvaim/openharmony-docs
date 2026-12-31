@@ -16,7 +16,7 @@ typedef struct CameraManager_Callbacks {...} CameraManager_Callbacks
 
 **起始版本：** 11
 
-**相关模块：** [OH_Camera](capi-oh-camera.md)
+**相关模块：** [Camera](capi-oh-camera.md)
 
 **所在头文件：** [camera_manager.h](capi-camera-manager-h.md)
 

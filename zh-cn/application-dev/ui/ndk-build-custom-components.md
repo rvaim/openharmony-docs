@@ -71,7 +71,7 @@ ArkUI开发框架在NDK接口提供了自定义UI组件的能力，这些能力�
            void SetPadding(int32_t padding)
            {
                padding_ = padding;
-               // 自定义属性事件更新需要主动调用标记脏区接口。
+               // 自定义布局属性更新后，需要主动标记测算脏区。
                nativeModule_->markDirty(handle_, NODE_NEED_MEASURE);
            }
    
@@ -121,7 +121,7 @@ ArkUI开发框架在NDK接口提供了自定义UI组件的能力，这些能力�
                        maxHeight = size.height;
                    }
                }
-               // 自定义测算为所有子节点大小加固定边距。该自定义节点最终的尺寸以此处设置的值为准。
+               // 自定义测算结果为所有子节点中的最大宽度和最大高度分别加上两侧固定边距。该自定义节点最终的尺寸以此处设置的值为准。
                const int paddingMultiplier = 2;
                nativeModule_->setMeasuredSize(handle_, maxWidth + paddingMultiplier * padding_,
                                               maxHeight + paddingMultiplier * padding_);
@@ -219,53 +219,40 @@ ArkUI开发框架在NDK接口提供了自定义UI组件的能力，这些能力�
    ```
 
 4. 修改CMakeLists.txt，添加链接库。
-   ```cpp
-     # CMakeLists.txt
-
-     # the minimum version of CMake.
-     cmake_minimum_required(VERSION 3.4.1)
-     project(testndk)
-
-     set(NATIVERENDER_ROOT_PATH ${CMAKE_CURRENT_SOURCE_DIR})
-
-     include_directories(${NATIVERENDER_ROOT_PATH}
-                          ${NATIVERENDER_ROOT_PATH}/include)
-
-     add_library(entry SHARED NativeEntry.cpp napi_init.cpp)
-     # target_link_libraries(entry PUBLIC libace_napi.z.so, libace_ndk.z.so, libhilog_ndk.z.so)
-
-     find_library(
-          # Sets the name of the path variable.
-          hilog-lib
-          # Specifies the name of the NDK library that
-          # you want CMake to locate.
-          hilog_ndk.z
-      )
-
-     find_library(
-          # Sets the name of the path variable.
-          libace-lib
-          # Specifies the name of the NDK library that
-          # you want CMake to locate.
-          ace_ndk.z
-      )
-
-     find_library(
-          # Sets the name of the path variable.
-          libnapi-lib
-          # Specifies the name of the NDK library that
-          # you want CMake to locate.
-          ace_napi.z
-      )
-
-      find_library(
-           # Sets the name of the path variable.
-           libuv-lib
-           uv
-       )
-
-     target_link_libraries(entry PUBLIC
-          ${hilog-lib} ${libace-lib} ${libnapi-lib} ${libuv-lib} )
+   <!-- @[customcontainer_cmake_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NativeType/CustomContainerSample/entry/src/main/cpp/CMakeLists.txt) -->
+   
+   ``` Text
+   # the minimum version of CMake.
+   cmake_minimum_required(VERSION 3.5.0)
+   project(CustomContainerSample)
+   
+   set(NATIVERENDER_ROOT_PATH ${CMAKE_CURRENT_SOURCE_DIR})
+   
+   if(DEFINED PACKAGE_FIND_FILE)
+       include(${PACKAGE_FIND_FILE})
+   endif()
+   
+   include_directories(${NATIVERENDER_ROOT_PATH}
+                       ${NATIVERENDER_ROOT_PATH}/include)
+   
+   add_library(entry SHARED NapiInit.cpp NativeEntry.cpp ArkUICustomContainerNode.h UITimer.h)
+   
+   # 添加以下查找库的指令
+   find_library(
+       hilog-lib
+       hilog_ndk.z
+   )
+   find_library(
+       libuv-lib
+       uv  # 或者 libuv.so，取决于你的NDK中libuv的命名
+   )
+   # 修改target_link_libraries，添加缺失的库
+   target_link_libraries(entry PUBLIC
+       libace_napi.z.so
+       libace_ndk.z.so
+       ${hilog-lib}  # 提供OH_LOG_Print
+       ${libuv-lib}  # 提供uv_run和uv_loop_delete
+   )
    ```
 
 ## 自定义绘制组件
@@ -460,53 +447,41 @@ ArkUI开发框架在NDK接口提供了自定义UI组件的能力，这些能力�
    ```
 
 4. 修改CMakeLists.txt，添加链接库。
-   ```cpp
-     # CMakeLists.txt
-
-     # the minimum version of CMake.
-     cmake_minimum_required(VERSION 3.4.1)
-     project(testndk)
-
-     set(NATIVERENDER_ROOT_PATH ${CMAKE_CURRENT_SOURCE_DIR})
-
-     include_directories(${NATIVERENDER_ROOT_PATH}
-                          ${NATIVERENDER_ROOT_PATH}/include)
-
-     add_library(entry SHARED NativeEntry.cpp napi_init.cpp)
-     # target_link_libraries(entry PUBLIC libace_napi.z.so, libace_ndk.z.so, libhilog_ndk.z.so)
-
-     find_library(
-          # Sets the name of the path variable.
-          hilog-lib
-          # Specifies the name of the NDK library that
-          # you want CMake to locate.
-          hilog_ndk.z
-      )
-
-     find_library(
-          # Sets the name of the path variable.
-          libace-lib
-          # Specifies the name of the NDK library that
-          # you want CMake to locate.
-          ace_ndk.z
-      )
-
-     find_library(
-          # Sets the name of the path variable.
-          libnapi-lib
-          # Specifies the name of the NDK library that
-          # you want CMake to locate.
-          ace_napi.z
-      )
-
-      find_library(
-           # Sets the name of the path variable.
-           libuv-lib
-           uv
-       )
-
-     target_link_libraries(entry PUBLIC
-          ${hilog-lib} ${libace-lib} ${libnapi-lib} ${libuv-lib} libnative_drawing.so)
+   <!-- @[customdraw_cmake_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NativeType/CustomDrawSample/entry/src/main/cpp/CMakeLists.txt) -->
+   
+   ``` Text
+   # the minimum version of CMake.
+   cmake_minimum_required(VERSION 3.5.0)
+   project(CustomDrawSample)
+   
+   set(NATIVERENDER_ROOT_PATH ${CMAKE_CURRENT_SOURCE_DIR})
+   
+   if(DEFINED PACKAGE_FIND_FILE)
+       include(${PACKAGE_FIND_FILE})
+   endif()
+   
+   include_directories(${NATIVERENDER_ROOT_PATH}
+                       ${NATIVERENDER_ROOT_PATH}/include)
+   
+   add_library(entry SHARED NapiInit.cpp NativeEntry.cpp ArkUICustomContainerNode.h UITimer.h ArkUICustomNode.h)
+   
+   # 添加以下查找库的指令
+   find_library(
+       hilog-lib
+       hilog_ndk.z
+   )
+   find_library(
+       libuv-lib
+       uv  # 或者 libuv.so，取决于你的NDK中libuv的命名
+   )
+   # 修改target_link_libraries，添加缺失的库
+   target_link_libraries(entry PUBLIC
+       libace_napi.z.so
+       libace_ndk.z.so
+       libnative_drawing.so
+       ${hilog-lib}  # 提供OH_LOG_Print
+       ${libuv-lib}  # 提供uv_run和uv_loop_delete
+   )
    ```
 
 ## 不规则网格布局示例
@@ -537,7 +512,6 @@ ArkUI开发框架在NDK接口提供了自定义UI组件的能力，这些能力�
 
     // 网格单元配置
     struct GridItemConfig {
-        int32_t rowSpan = 1;    // 占据的行数
         int32_t columnSpan = 1; // 占据的列数
     };
 
@@ -578,10 +552,9 @@ ArkUI开发框架在NDK接口提供了自定义UI组件的能力，这些能力�
         }
 
         // 设置子组件的网格配置
-        void SetItemConfig(ArkUI_NodeHandle child, int32_t rowSpan, int32_t columnSpan)
+        void SetItemConfig(ArkUI_NodeHandle child, int32_t columnSpan)
         {
             GridItemConfig config;
-            config.rowSpan = rowSpan;
             config.columnSpan = columnSpan;
             itemConfigs_[child] = config;
             nativeModule_->markDirty(handle_, NODE_NEED_MEASURE);
@@ -609,7 +582,7 @@ ArkUI开发框架在NDK接口提供了自定义UI组件的能力，这些能力�
         void MeasureChild(ArkUI_NodeHandle child, int32_t cellWidth,
             ArkUI_LayoutConstraint *childConstraint, std::vector<int32_t> &columnHeights)
         {
-            GridItemConfig config = {1, 1};
+            GridItemConfig config = {1};
             auto it = itemConfigs_.find(child);
             if (it != itemConfigs_.end()) {
                 config = it->second;
@@ -838,13 +811,13 @@ ArkUI开发框架在NDK接口提供了自定义UI组件的能力，这些能力�
         const std::vector<uint32_t>& colors)
     {
         for (size_t i = 0; i < itemSizes.size(); ++i) {
-            auto itemNode = nodeAPI->createNode(ARKUI_NODE_STACK);
-            SetNodeColorAttribute(nodeAPI, itemNode, colors[i % colors.size()]);
-            SetNodeBorderRadiusAttribute(nodeAPI, itemNode, GRID_ITEM_RADIUS);
-            SetNodeBorderStyle(nodeAPI, itemNode);
-            SetNodeHeightByRowSpan(nodeAPI, itemNode, itemSizes[i].first);
-            gridNode->SetItemConfig(itemNode, itemSizes[i].first, itemSizes[i].second);
-            nodeAPI->addChild(gridNode->GetHandle(), itemNode);
+            auto itemNode = std::make_shared<ArkUINode>(nodeAPI->createNode(ARKUI_NODE_STACK));
+            SetNodeColorAttribute(nodeAPI, itemNode->GetHandle(), colors[i % colors.size()]);
+            SetNodeBorderRadiusAttribute(nodeAPI, itemNode->GetHandle(), GRID_ITEM_RADIUS);
+            SetNodeBorderStyle(nodeAPI, itemNode->GetHandle());
+            SetNodeHeightByRowSpan(nodeAPI, itemNode->GetHandle(), itemSizes[i].first);
+            gridNode->SetItemConfig(itemNode->GetHandle(), itemSizes[i].second);
+            gridNode->AddChild(itemNode);
         }
     }
     } // namespace

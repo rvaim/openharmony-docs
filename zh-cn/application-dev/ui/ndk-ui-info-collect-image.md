@@ -9,7 +9,7 @@
 
 ## 概述
 
-从API版本26.1.0开始，应用可以通过[OH_ArkUI_NativeModule_GetImagesByNodeIdAsync](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_getimagesbynodeidasync)接口按节点ID采集目标节点的图片。
+从API版本26.1.0开始，应用可以通过[OH_ArkUI_NativeModule_GetImagesByNodeIdAsync()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_getimagesbynodeidasync)接口按节点ID采集目标节点的图片。
 
 采集通常与其他UI信息能力配合使用。应用可以先通过[采集控件树信息](ndk-ui-info-collect-tree.md)获取目标节点的整数节点ID，再按节点ID采集图片，从而避免自行维护节点标识与节点ID的对应关系。
 
@@ -42,9 +42,9 @@
 
 | 接口名 | 描述 |
 | --- | --- |
-| [OH_ArkUI_NativeModule_GetImagesByNodeIdAsync](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_getimagesbynodeidasync) | 异步采集指定节点ID对应的图片。 |
-| [OH_ArkUI_NativeModule_ImageCollectionTakeItemByNodeId](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_imagecollectiontakeitembynodeid) | 取出指定节点ID对应的结果项。 |
-| [OH_ArkUI_NativeModule_ImageCollectionDestroy](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_imagecollectiondestroy) | 销毁图像集合，释放尚未取出的PixelMap实例。 |
+| [OH_ArkUI_NativeModule_GetImagesByNodeIdAsync()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_getimagesbynodeidasync) | 异步采集指定节点ID对应的图片。 |
+| [OH_ArkUI_NativeModule_ImageCollectionTakeItemByNodeId()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_imagecollectiontakeitembynodeid) | 取出指定节点ID对应的结果项。 |
+| [OH_ArkUI_NativeModule_ImageCollectionDestroy()](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_imagecollectiondestroy) | 销毁图像集合，释放尚未取出的PixelMap实例。 |
 
 ## 采集前准备
 
@@ -54,7 +54,7 @@ ArkTS与Native桥接及构建配置见[接入ArkTS页面](ndk-access-the-arkts-p
 
 节点图片采集使用`<arkui/ui_info_collection.h>`，接口以PixelMap形式返回结果，应用在Native侧获取后转换成ArkTS对象再交给Image组件，或按业务需要处理像素数据。转换时需要Image Kit的PixelMap接口，示例工程的Native构建脚本在链接`libace_ndk.z.so`与`libace_napi.z.so`之外，额外链接`libpixelmap.so`。
 
-采集接口要求上下文句柄指向目标页面的UI实例，且必须在发起采集前取得。上下文获取与复用限制见[管理上下文生命周期](ndk-ui-info-collect-tree.md#管理上下文生命周期)。示例工程通过页面上的[NodeContent](../reference/apis-arkui/js-apis-arkui-NodeContent.md)获取上下文，Native侧在其中挂载一个空节点，再用[OH_ArkUI_GetContextByNode](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_getcontextbynode)从该节点反查。
+采集接口要求上下文句柄指向目标页面的UI实例，且必须在发起采集前取得。上下文获取与复用限制见[管理上下文生命周期](ndk-ui-info-collect-tree.md#管理上下文生命周期)。示例工程通过页面上的[NodeContent](../reference/apis-arkui/js-apis-arkui-NodeContent.md)获取上下文，Native侧在其中挂载一个空节点，再用[OH_ArkUI_GetContextByNode()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_getcontextbynode)从该节点反查。
 
 示例在Native侧挂载锚点节点，并从锚点节点反查上下文，实现如下。
 
@@ -127,13 +127,13 @@ ArkUI_ContextHandle GetImageContext(napi_env env)
 }
 ```
 
-也可以由页面把[UIContext](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md)作为参数传给Native侧，通过[OH_ArkUI_GetContextFromNapiValue](../reference/apis-arkui/capi-native-node-napi-h.md#oh_arkui_getcontextfromnapivalue)转换为[ArkUI_ContextHandle](../reference/apis-arkui/capi-arkui-nativemodule-arkui-context8h.md)。这条路径不需要挂载锚点节点，两条路径得到的是同一UI实例的句柄，按工程需要选择其一。下方GetContext只缓存首次获取的句柄，仅适用于单个UI实例。多窗口场景请参考[按UI实例缓存和清理句柄](ndk-ui-info-collect-tree.md#管理上下文生命周期)。
+也可以由页面把[UIContext](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md)作为参数传给Native侧，通过[OH_ArkUI_GetContextFromNapiValue()](../reference/apis-arkui/capi-native-node-napi-h.md#oh_arkui_getcontextfromnapivalue)转换为[ArkUI_ContextHandle](../reference/apis-arkui/capi-arkui-nativemodule-arkui-context8h.md)。这条路径不需要挂载锚点节点，两条路径得到的是同一UI实例的句柄，按工程需要选择其一。下方GetContext只缓存首次获取的句柄，仅适用于单个UI实例。多窗口场景请参考[按UI实例缓存和清理句柄](ndk-ui-info-collect-tree.md#管理上下文生命周期)。
 
 <!-- @[ui_change_event_context_cache](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
-// 本示例复用其单一UI实例的上下文句柄，而不是每次调用都重新获取；
-// 在多实例场景复用该做法前，请先阅读注意事项说明。
+// 本示例仅缓存一个UI实例的上下文句柄。
+// 监听多个UI实例时，应为每个UI实例分别缓存上下文句柄，并在页面退出时清理。
 std::mutex g_contextMutex;
 ArkUI_ContextHandle g_cachedContext = nullptr;
 ```
@@ -402,7 +402,7 @@ Image节点采集到的图片尺寸远大于页面显示尺寸，或其他节点
 
 **解决措施**
 
-取出的PixelMap在转换或使用完成后调用[OH_PixelmapNative_Destroy](../reference/apis-image-kit/capi-pixelmap-native-h.md#oh_pixelmapnative_destroy)释放，回调结束前销毁集合，不要在页面状态中长期保存集合指针。
+取出的PixelMap在转换或使用完成后调用[OH_PixelmapNative_Destroy()](../reference/apis-image-kit/capi-pixelmap-native-h.md#oh_pixelmapnative_destroy)释放，回调结束前销毁集合，不要在页面状态中长期保存集合指针。
 
 ### 页面退出后仍收到回调
 

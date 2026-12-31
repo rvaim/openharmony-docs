@@ -1,4 +1,4 @@
-# OH_Camera
+# Camera
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
@@ -44,3 +44,4 @@
 | [preview_output.h](capi-preview-output-h.md) | 声明预览输出概念。 |
 | [video_output.h](capi-video-output-h.md) | 声明录像输出概念。 |
 | [metadata_object_ext.h](capi-metadata-object-ext-h.md) | 声明元数据对象扩展概念。<br>**起始版本：** 26.0.0 |
+| [scene_detection.h](capi-scene-detection-h.md) | 声明场景检测概念。<br>**起始版本：** 26.1.0 |

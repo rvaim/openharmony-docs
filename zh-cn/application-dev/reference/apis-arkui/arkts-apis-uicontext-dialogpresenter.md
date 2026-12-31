@@ -124,7 +124,7 @@ present(content: CustomBuilder \| CustomBuilderWithId \| ComponentContent&lt;Obj
 | 参数名  | 类型                                                         | 必填 | 说明               |
 | ------- | ------------------------------------------------------------ | ---- | ------------------ |
 | content | [CustomBuilder](arkui-ts/ts-types.md#custombuilder8) \| [CustomBuilderWithId](arkts-apis-uicontext-t.md#custombuilderwithid18) \| [ComponentContent](./js-apis-arkui-ComponentContent.md)&lt;Object&gt; | 是   | 自定义弹出框内容，支持三种类型：CustomBuilder（自定义内容的生成器函数）、CustomBuilderWithId（支持传入ID的生成器函数）、ComponentContent（支持状态驱动更新的组件内容）。 |
-| options | [dialog.DialogCustomOptions](js-apis-dialog.md#dialogcustomoptions) | 否   | 自定义弹出框的配置选项，用于配置弹出框的背景、对齐、蒙层、避让等样式，继承自dialog.DialogBaseOptions。 |
+| options | [dialog.DialogCustomOptions](js-apis-dialog.md#dialogcustomoptions) | 否   | 自定义样式弹出框的配置选项，用于配置弹出框的背景、对齐、蒙层、避让等样式，继承自dialog.DialogBaseOptions。 |
 
 **返回值：**
 
@@ -145,7 +145,7 @@ present(content: CustomBuilder \| CustomBuilderWithId \| ComponentContent&lt;Obj
 
 **示例：**
 
-该示例通过调用present、update和dismiss接口，展示了弹出、更新以及关闭自定义弹出框的功能。
+该示例通过调用present、update和dismiss接口，展示了弹出、更新以及关闭自定义样式弹出框的功能。
 
 从API版本26.0.1开始，新增[present](#present)、[update](#update)、[dismiss](#dismiss)接口。
 
@@ -200,7 +200,7 @@ function buildText(params: Params) {
 
 // 全局变量，保存DialogPresenter实例
 let dialogPresenter: DialogPresenter | null = null;
-// 全局变量，保存自定义弹出框的ComponentContent实例
+// 全局变量，保存自定义样式弹出框的ComponentContent实例
 let contentNode: ComponentContent<Object> | null = null;
 
 @Entry
@@ -242,7 +242,7 @@ struct Index {
 
 update(content: ComponentContent&lt;Object&gt;, options?: dialog.DialogBaseOptions): Promise&lt;void&gt;
 
-更新已弹出的自定义弹出框，无返回结果。使用Promise异步回调。适用于弹出框已弹出后需要动态更新其样式或位置的交互场景。
+更新已弹出的自定义样式弹出框，无返回结果。使用Promise异步回调。适用于弹出框已弹出后需要动态更新其样式或位置的交互场景。
 
 **起始版本：** 26.0.1
 

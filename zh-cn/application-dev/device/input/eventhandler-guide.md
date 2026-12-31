@@ -96,21 +96,38 @@ static napi_value CreateAndEnableHandler(napi_env env, napi_callback_info info)
         OH_INPUT_EVENT_TYPE_MASK_TOUCH | OH_INPUT_EVENT_TYPE_MASK_AXIS;
     OH_Input_EventHandler* handler = nullptr;
     Input_Result ret = OH_Input_EventHandler_Create(mask, OnEvent, OnDisabled, &handler);
-    // ...
+    if (ret != INPUT_SUCCESS) {
+        // ...
+        return nullptr;
+    }
 
     // 启用handler，启用后开始接收输入事件
     ret = OH_Input_EventHandler_Enable(handler, true);
-    // ...
+    if (ret != INPUT_SUCCESS) {
+        // ...
+        OH_Input_EventHandler_Destroy(handler);
+        return nullptr;
+    }
 
     // 查询handler是否启用
     bool enabled = false;
     ret = OH_Input_EventHandler_IsEnabled(handler, &enabled);
-    // ...
+    if (ret != INPUT_SUCCESS) {
+        // ...
+        OH_Input_EventHandler_Enable(handler, false); // 先禁用已启用的handler，再销毁
+        OH_Input_EventHandler_Destroy(handler);
+        return nullptr;
+    }
 
     // 查询handler的事件类型掩码
     OH_Input_EventTypeMask maskOfHandler = 0;
     ret = OH_Input_EventHandler_GetMask(handler, &maskOfHandler);
-    // ...
+    if (ret != INPUT_SUCCESS) {
+        // ...
+        OH_Input_EventHandler_Enable(handler, false); // 先禁用已启用的handler，再销毁
+        OH_Input_EventHandler_Destroy(handler);
+        return nullptr;
+    }
     g_handler = handler; // 保存handler，供"禁用并销毁输入事件handler"使用
     // ...
 }

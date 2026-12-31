@@ -33,7 +33,7 @@
 ## 基于XComponent的自绘制接入方式
 以下示例提供了对接无障碍能力的实现方法，仅包含主要步骤，完整示例请参考[AccessibilityCapiSample](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkUISample/AccessibilityCapi)。对接完成后，在开启无障碍功能时，XComponent中的三方框架绘制组件即可接入无障碍服务，实现无障碍交互。
 
-1. 按照自定义渲染（XComponent）的[使用OH_ArkUI_SurfaceHolder管理Surface生命周期](napi-xcomponent-guidelines.md#管理xcomponent持有surface的生命周期)场景创建前置工程。
+1. 按照自定义渲染（XComponent）的[使用OH_ArkUI_SurfaceHolder()管理Surface生命周期](napi-xcomponent-guidelines.md#管理xcomponent持有surface的生命周期)场景创建前置工程。
 
 2. 获得无障碍接入Provider并注册回调函数（以多实例场景为例）。
 
@@ -360,7 +360,7 @@
        OH_ArkUI_AccessibilityEventSetEventType(eventInfo, eventType);
        // 设置事件对应的元素信息
        OH_ArkUI_AccessibilityEventSetElementInfo(eventInfo, elementInfo);
-       
+   
        if (eventType == ARKUI_ACCESSIBILITY_NATIVE_EVENT_TYPE_ANNOUNCE_FOR_ACCESSIBILITY && announcedText.size() > 0) {
            // 给无障碍节点设置优先播报的无障碍文本。
            // 该 Set 接口为同步调用且会拷贝文本，announcedText 为按值传入的局部对象，其生命周期覆盖本次调用，故直接传 data() 安全。
@@ -401,7 +401,7 @@
        if (!object) {
            return 0;
        }
-        // 获取无障碍节点的播报文本。
+       // 获取无障碍节点的播报文本。
        auto announcedText = object->GetAnnouncedForAccessibility();
        auto element = OH_ArkUI_CreateAccessibilityElementInfo();
        OH_ArkUI_AccessibilityElementInfoSetElementId(element, elementId);

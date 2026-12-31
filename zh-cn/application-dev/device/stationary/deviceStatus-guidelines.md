@@ -8,7 +8,7 @@
 
 DeviceStatus（设备状态感知）模块提供设备状态感知能力，可以获取到设备的状态感知信息，例如：获取设备静止姿态感知状态（支架态）和设备跌落检测状态。
 
-详细的接口介绍请参考[@ohos.multimodalAwareness.deviceStatus (设备状态感知)](../../reference/apis-multimodalawareness-kit/js-apis-awareness-deviceStatus.md)。
+详细的接口介绍请参考[@ohos.multimodalAwareness.deviceStatus(设备状态感知)](../../reference/apis-multimodalawareness-kit/js-apis-awareness-deviceStatus.md)。
 
 ## 基本概念
 
@@ -20,7 +20,7 @@ DeviceStatus（设备状态感知）模块提供设备状态感知能力，可�
 
 - 跌落检测
 
-    通过传感器感知设备跌落事件，并返回跌落检测状态。正常状态（STATUS_NORMAL）表示设备处于正常握持或放置状态，跌落状态（STATUS_DROPPED）表示设备检测到跌落事件。
+    通过传感器感知设备跌落事件，并返回跌落检测状态。跌落状态（STATUS_DROPPED）表示设备检测到跌落事件。
 
 ## 获取设备静止姿态感知状态（支架态）开发指导
 
