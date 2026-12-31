@@ -157,7 +157,7 @@ ArkUI_ImmersiveMaterialHandle OH_ArkUI_NativeModule_ImmersiveMaterial_Create(Ark
 
 | 参数项 | 描述 |
 | -- | -- |
-| [ArkUI_ImmersiveStyle](#arkui_immersivestyle) style | 材质样式。传入无效样式将导致设置失败，返回[ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)错误码。该样式仅对高算力和中算力设备的显示效果有效，对低算力设备不生效但不会报错。 |
+| [ArkUI_ImmersiveStyle](#arkui_immersivestyle) style | 材质样式。传入无效样式将导致创建失败，返回NULL。该样式仅对高算力和中算力设备的显示效果有效，对低算力设备不生效但不会报错。 |
 
 **返回：**
 
@@ -241,7 +241,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_ImmersiveMaterial_SetMaterialColor(ArkUI_I
 
 **描述：**
 
-设置沉浸式材质对象的材质颜色。该参数对所有算力设备的显示效果有效。可通过[OH_ArkUI_NativeModule_GetGlobalMaterialLevel](#oh_arkui_nativemodule_getglobalmateriallevel)获取当前设备的材质等级以判断该参数是否生效。如果不设置，默认值为0，表示透明色。
+设置沉浸式材质对象的材质颜色。该参数对所有算力设备的显示效果有效。如果不设置，默认值为0，表示透明色。
 
 **起始版本：** 26.0.0
 
