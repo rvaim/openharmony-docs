@@ -471,6 +471,20 @@ Allows a system service or application to connect with embodied robotics kits (M
 
 **Valid since**: 20
 
+## ohos.permission.REPORT_POWER_SCENE_EVENT
+
+Allows a system application to report scenario information to the ComponentScheduler.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: general devices
+
+**Valid since**: 20
+
 ## ohos.permission.FORCE_FACTORY_RESET
 
 Allows a system application to forcibly restore a device to its factory settings, which cannot be interrupted.
