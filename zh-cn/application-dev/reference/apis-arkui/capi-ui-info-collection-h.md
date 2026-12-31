@@ -72,15 +72,6 @@
 | [ArkUI_ErrorCode OH_ArkUI_NativeModule_ImageCollectionTakeItemByNodeId(OH_ArkUI_NativeModule_ImageCollection* collection, int32_t nodeId, OH_PixelmapNative** outPixelmap, ArkUI_ErrorCode* outItemError)](#oh_arkui_nativemodule_imagecollectiontakeitembynodeid) | - | 取出指定节点ID对应的结果。<br>对于图像采集成功的结果项，本函数将PixelMap的所有权转移给调用方。调用方必须调用[OH_PixelmapNative_Destroy()](../apis-image-kit/capi-pixelmap-native-h.md#oh_pixelmapnative_destroy)释放该对象。本函数也可取出图像采集失败的结果项，此时会将\*outPixelmap设置为NULL，并将该结果项的错误码写入\*outItemError。集合中每个节点ID对应的结果仅可取出一次。<br>销毁集合时，仅释放调用方尚未取出的PixelMap实例，已转移给调用方的PixelMap不会因此失效。<br>调用方不得针对同一个集合，将本函数与其他集合操作接口并发调用。 |
 | [void OH_ArkUI_NativeModule_ImageCollectionDestroy(OH_ArkUI_NativeModule_ImageCollection* collection)](#oh_arkui_nativemodule_imagecollectiondestroy) | - | 销毁图像集合，并释放尚未取出的PixelMap实例。<br>调用方必须销毁回调返回的每个非NULL集合，即使其中的所有结果项均已取出。本函数不会释放通过[OH_ArkUI_NativeModule_ImageCollectionTakeItemByNodeId()](#oh_arkui_nativemodule_imagecollectiontakeitembynodeid)取得的PixelMap实例，也不会使这些实例失效。<br>调用方不得针对同一个集合，将本函数与其他集合操作接口并发调用。 |
 
-### 变量
-
-| 名称 | 描述 |
-| -- | -- |
-| void (*OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback)( const OH_ArkUI_NativeModule_UIJsonWrapper *json, void *userData) | 定义接收感知到的交互事件的回调类型。<br>回调通过借用的[OH_ArkUI_NativeModule_UIJsonWrapper](capi-arkui-nativemodule-oh-arkui-nativemodule-uijsonwrapper.md)对象接收事件数据，不取得该对象的所有权。对象仅在本次回调执行期间有效，回调不得保留或销毁该对象。事件数据中的所有位置坐标均相对于屏幕（显示器），单位为物理像素（px）。事件数据顶层始终包含schemaVersion字段。顶层结构为{ "schemaVersion": 1, "type": "\<event type\>", ... }。<br>各事件类型对应的字段见[OH_ArkUI_NativeModule_UIInfoCollectionInteractionJsonCallback()](#oh_arkui_nativemodule_uiinfocollectioninteractionjsoncallback)。 |
-| void (*OH_ArkUI_NativeModule_UIAgentJsonCallback)(ArkUI_ContextHandle context, uint64_t requestId, ArkUI_ErrorCode errorCode, OH_ArkUI_NativeModule_UIJsonWrapper *json, void *userData) | 定义异步JSON树采集请求完成时调用的回调函数类型。<br>每个被接受的请求均在UI线程上触发且仅触发一次回调。仅当errorCode为[ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)时，回调才会接收非NULL的JSON对象并取得其所有权。调用方必须调用[OH_ArkUI_NativeModule_UIJsonWrapperDestroy()](capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrapperdestroy)释放该对象。 |
-| void (*OH_ArkUI_NativeModule_UIContentChangeEventCallback)( const OH_ArkUI_NativeModule_UIContentChangeEvent* event, void* userData) | 定义已注册的ArkUI内容变化事件触发时调用的回调函数类型。<br>回调在注册时指定的UI上下文所关联的UI线程上执行。事件快照不可修改，且仅在本次回调返回前有效。ArkUI仅借用userData，不取得其所有权，也不会访问或释放其指向的数据。 |
-| void (*OH_ArkUI_NativeModule_ImageCollectionCallback)(ArkUI_ErrorCode errorCode, OH_ArkUI_NativeModule_ImageCollection* collection, void* userData) | 定义用于返回ArkUI节点图像采集结果的回调函数类型。<br>对于每个被接受的请求，框架都会在UI线程上调用且仅调用一次此回调。每个非NULL的collection都会转移给调用方。即使部分结果项失败，也会返回集合。调用方必须调用[OH_ArkUI_NativeModule_ImageCollectionDestroy()](#oh_arkui_nativemodule_imagecollectiondestroy)释放每个非NULL集合。<br>框架将userData原样传回，不会解引用该指针，也不会复制或释放其指向的对象。调用方必须保证该对象在回调结束使用前一直有效。 |
-
 ## 枚举类型说明
 
 ### OH_ArkUI_NativeModule_UIInfoCollection_InteractionEventType
@@ -760,7 +751,7 @@ ArkUI_ErrorCode OH_ArkUI_NativeModule_UIContentChangeEventGetContentChangeEventJ
 | 参数项 | 描述 |
 | -- | -- |
 | [const OH_ArkUI_NativeModule_UIContentChangeEvent](capi-arkui-nativemodule-oh-arkui-nativemodule-uicontentchangeevent.md)* event | [入参] 指向事件快照的指针，仅在回调执行期间有效。 |
-| [const OH_ArkUI_NativeModule_UIJsonWrapper](capi-arkui-nativemodule-oh-arkui-nativemodule-uijsonwrapper.md)** json | [出参] 用于接收包含内容变化事件详情的[OH_ArkUI_NativeModule_UIJsonWrapper](capi-arkui-nativemodule-oh-arkui-nativemodule-uijsonwrapper.md)对象的输出参数。调用方不得释放该封装对象，也不得在回调返回后使用该对象。 |
+| [const OH_ArkUI_NativeModule_UIJsonWrapper](capi-arkui-nativemodule-oh-arkui-nativemodule-uijsonwrapper.md)** json | [出参] 用于接收包含内容变化事件详情的[OH_ArkUI_NativeModule_UIJsonWrapper](capi-arkui-nativemodule-oh-arkui-nativemodule-uijsonwrapper.md)对象的输出参数。调用方不得释放该封装对象，也不得在回调返回后使用该对象。本函数调用失败（返回错误码）时，只要json指向有效的可写存储空间，*json均置为NULL。 |
 
 **返回值：**
 
