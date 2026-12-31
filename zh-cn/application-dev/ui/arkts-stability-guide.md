@@ -25,7 +25,7 @@
 
 ### jscrash
 
-发生jscrash问题后，系统的FaultLogger模块会收集问题有关的各种故障信息，可参考[日志获取](../dfx/jscrash-guidelines.md#日志获取)了解如何获取日志。
+发生jscrash问题后，系统的FaultLogger模块会收集与问题有关的各种故障信息，可参考[日志获取](../dfx/jscrash-guidelines.md#日志获取)了解如何获取日志。
 
 以下是关于jscrash问题的参考帮助：
 
@@ -33,7 +33,7 @@
 
 ### cppcrash
 
-发生cppcrash问题后，系统的FaultLogger模块会收集问题有关的各种故障信息，可参考[日志获取](../dfx/cppcrash-guidelines.md#日志获取)了解如何获取日志。
+发生cppcrash问题后，系统的FaultLogger模块会收集与问题有关的各种故障信息，可参考[日志获取](../dfx/cppcrash-guidelines.md#日志获取)了解如何获取日志。
 
 以下是关于cppcrash问题的参考帮助：
 
