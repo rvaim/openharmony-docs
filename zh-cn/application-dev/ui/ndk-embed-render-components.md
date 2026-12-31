@@ -14,13 +14,13 @@
 从API版本26.1.0开始，ArkUI开发框架提供了接纳节点并补偿浮层位置的能力。当浮层锚点节点与承载它的组件分离，且两者之间存在纯渲染节点时，开发者可以接纳锚点节点，并补偿纯渲染节点树对浮层位置的影响。
 
 
-- [渲染节点树操作相关的能力](#节点挂载与基础属性设置) ，例如[OH_ArkUI_RenderNodeUtils_AddRenderNode](../reference/apis-arkui/capi-native-render-h.md#oh_arkui_rendernodeutils_addrendernode)、[OH_ArkUI_RenderNodeUtils_AddChild](../reference/apis-arkui/capi-native-render-h.md#oh_arkui_rendernodeutils_addchild)等接口用于编辑渲染节点树的结构。仅类型为ARKUI_NODE_CUSTOM且无其他子节点的自定义节点能够挂载渲染节点，且最多挂载一个渲染节点。即渲染节点以子树形式挂载在类型为ARKUI_NODE_CUSTOM的叶子自定义节点上。
+- [渲染节点树操作相关的能力](#节点挂载与基础属性设置) ，例如[OH_ArkUI_RenderNodeUtils_AddRenderNode()](../reference/apis-arkui/capi-native-render-h.md#oh_arkui_rendernodeutils_addrendernode)、[OH_ArkUI_RenderNodeUtils_AddChild()](../reference/apis-arkui/capi-native-render-h.md#oh_arkui_rendernodeutils_addchild)等接口用于编辑渲染节点树的结构。仅类型为ARKUI_NODE_CUSTOM且无其他子节点的自定义节点能够挂载渲染节点，且最多挂载一个渲染节点。即渲染节点以子树形式挂载在类型为ARKUI_NODE_CUSTOM的叶子自定义节点上。
 
 - [渲染节点属性设置的能力](#节点挂载与基础属性设置) ，详情请参考[函数](../reference/apis-arkui/capi-native-render-h.md#函数)，查看当前渲染节点支持的属性能力。
 
-- [自定义绘制能力](#自定义绘制及动画)，参考[OH_ArkUI_RenderNodeUtils_SetContentModifierOnDraw](../reference/apis-arkui/capi-native-render-h.md#oh_arkui_rendernodeutils_setcontentmodifierondraw)及其相关接口，同时可以通过[OH_ArkUI_RenderNodeUtils_SetFloatPropertyValue](../reference/apis-arkui/capi-native-render-h.md#oh_arkui_rendernodeutils_setfloatpropertyvalue)这一类绑定在ContentModifier的接口对自定义绘制的内容进行动态修改。
+- [自定义绘制能力](#自定义绘制及动画)，参考[OH_ArkUI_RenderNodeUtils_SetContentModifierOnDraw()](../reference/apis-arkui/capi-native-render-h.md#oh_arkui_rendernodeutils_setcontentmodifierondraw)及其相关接口，同时可以通过[OH_ArkUI_RenderNodeUtils_SetFloatPropertyValue()](../reference/apis-arkui/capi-native-render-h.md#oh_arkui_rendernodeutils_setfloatpropertyvalue)这一类绑定在ContentModifier的接口对自定义绘制的内容进行动态修改。
 
-- [使用Dvsync优化渲染节点性能](#使用dvsync优化渲染节点性能)，参考[OH_ArkUI_NodeUtils_SetUiDvsyncSwitch](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_setuidvsyncswitch)接口打开Dvsync开关，提高抛滑场景下渲染节点的滚动流畅度。Dvsync的原理、功能以及使用限制请参考下文。
+- [使用Dvsync优化渲染节点性能](#使用dvsync优化渲染节点性能)，参考[OH_ArkUI_NodeUtils_SetUiDvsyncSwitch()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_setuidvsyncswitch)接口打开Dvsync开关，提高抛滑场景下渲染节点的滚动流畅度。Dvsync的原理、功能以及使用限制请参考下文。
 
 - [接纳节点并补偿浮层位置](#接纳节点并补偿浮层位置)，参考[OH_ArkUI_NativeModule_AdoptChildWithPolicy()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nativemodule_adoptchildwithpolicy)及[OH_ArkUI_NativeModule_SetAdoptedChildOverlayPositionCompensation()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nativemodule_setadoptedchildoverlaypositioncompensation)接口，接纳浮层锚点节点并补偿纯渲染节点树对浮层位置的影响。
 
@@ -32,145 +32,136 @@
 1. 按照[接入ArkTS页面](ndk-access-the-arkts-page.md)创建前置工程。
 
 2. 创建渲染节点能力对象。
-   ```c
-   // NativeEntry.cpp
-   // 自定义容器组件示例。
-   #include <arkui/native_animate.h>
-   #include <arkui/native_render.h>
-   #include <arkui/native_type.h>
-   #include <arkui/native_node_napi.h>
-   #include <bits/alltypes.h>
+   <!-- @[Create_RenderNode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NativeRenderNodeSample/entry/src/main/cpp/NativeEntry.cpp) -->
    
-   #include <string>
+   ``` C++
+   std::shared_ptr<ArkUIBaseNode> CreateRenderNodeTreeExample(ArkUI_NativeNodeAPI_1 *nodeAPI)
+   {
+       auto rootNode = std::make_shared<ArkUIColumnNode>();
+       rootNode->SetWidth(g_num300);
+       rootNode->SetHeight(g_num600);
    
-   #include <arkui/native_interface.h>
-   #include <arkui/native_node.h>
-   #include <native_drawing/drawing_canvas.h>
-   #include <native_drawing/drawing_color.h>
-   #include <native_drawing/drawing_path.h>
-   #include <native_drawing/drawing_pen.h>
+       auto column = std::make_shared<ArkUIColumnNode>();
+       auto text = std::make_shared<ArkUITextNode>();
+       text->SetTextContent("查看日志打印，确认renderNode上树情况");
+       auto Custom = std::make_shared<ArkUICustomNode>();
    
-   #include "ArkUINode.h"
-   #include "NativeEntry.h"
+       // 节点操作类测试
+       // 测试挂载创建 result = 0
+       auto rsNodeRoot = std::make_shared<ArkUIRenderNode>();
+       auto rsNodeFirstChild = std::make_shared<ArkUIRenderNode>();
+       auto rsNodeSecondChild = std::make_shared<ArkUIRenderNode>();
+       auto rsNodeThirdChild = std::make_shared<ArkUIRenderNode>();
    
-   std::shared_ptr<ArkUIBaseNode> testRenderNode(ArkUI_NativeNodeAPI_1 *nodeAPI) {
-       // 创建NDK原有容器逻辑。
-       ArkUI_NodeHandle scroll = nodeAPI->createNode(ARKUI_NODE_SCROLL);
-       ArkUI_NumberValue valueWidth[] = {400};
-       ArkUI_AttributeItem itemWidth = {valueWidth, sizeof(valueWidth) / sizeof(ArkUI_NumberValue)};
-       nodeAPI->setAttribute(scroll, NODE_WIDTH, &itemWidth);
-       ArkUI_NumberValue valueHeight[] = {600};
-       ArkUI_AttributeItem itemHeight = {valueHeight, sizeof(valueHeight) / sizeof(ArkUI_NumberValue)};
-       nodeAPI->setAttribute(scroll, NODE_HEIGHT, &itemHeight);
-       ArkUI_NodeHandle column = nodeAPI->createNode(ARKUI_NODE_COLUMN);
-       nodeAPI->setAttribute(column, NODE_WIDTH, &itemWidth);
-       nodeAPI->setAttribute(column, NODE_HEIGHT, &itemHeight);
-       ArkUI_NodeHandle text = nodeAPI->createNode(ARKUI_NODE_TEXT);
-       ArkUI_AttributeItem content = {.string = "黄色背景是C-API页面"};
-       nodeAPI->setAttribute(text, NODE_TEXT_CONTENT, &content);
-       nodeAPI->addChild(column, text);
+       // 测试挂载非custom节点 result = 401
+       auto result = column->AddRenderNode(rsNodeRoot);
+       OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "Manager",
+                    "OH_ArkUI_NodeUtils_AddRenderNode test001 result=%{public}d", result);
    
-       // 创建RenderNode容器 -- NDK侧的Custom组件。
-       ArkUI_NodeHandle Custom = nodeAPI->createNode(ARKUI_NODE_CUSTOM);
-       valueWidth[0].f32 = 400;
-       nodeAPI->setAttribute(Custom, NODE_WIDTH, &itemWidth);
-       nodeAPI->setAttribute(Custom, NODE_HEIGHT, &itemHeight);
-       nodeAPI->addChild(column, Custom);
+       // 测试挂载正常挂载 result = 0
+       result = Custom->AddRenderNode(rsNodeRoot);
+       OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "Manager",
+                    "OH_ArkUI_NodeUtils_AddRenderNode test002 result=%{public}d", result);
    
-       // 节点操作类接口 创建 - 挂载 - 构建树。
-       // 创建部分。
-       auto renderRootNode = OH_ArkUI_RenderNodeUtils_CreateNode();
-       auto firstChildRenderNode = OH_ArkUI_RenderNodeUtils_CreateNode();
-       auto secondChildRenderNode = OH_ArkUI_RenderNodeUtils_CreateNode();
-       auto thirdChildRenderNode = OH_ArkUI_RenderNodeUtils_CreateNode();
+       // 测试挂载根节点重复挂载 result = 401
+       result = Custom->AddRenderNode(rsNodeRoot);
+       OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "Manager",
+                    "OH_ArkUI_NodeUtils_AddRenderNode test003 result=%{public}d", result);
    
-       auto result = OH_ArkUI_RenderNodeUtils_AddRenderNode(Custom, renderRootNode);
-       if (result != ARKUI_ERROR_CODE_NO_ERROR) {
-           // 通过错误码判断根节点是否挂载成功。
-           return std::make_shared<ArkUINode>(scroll);
-       }
-       
-       OH_ArkUI_RenderNodeUtils_AddChild(renderRootNode, firstChildRenderNode);
-       OH_ArkUI_RenderNodeUtils_AddChild(renderRootNode, secondChildRenderNode);
-       OH_ArkUI_RenderNodeUtils_AddChild(renderRootNode, thirdChildRenderNode);
-       
-       // 设置节点尺寸与位置。
-       OH_ArkUI_RenderNodeUtils_SetSize(renderRootNode, 500, 500);
-       OH_ArkUI_RenderNodeUtils_SetSize(firstChildRenderNode, 120, 120);
-       OH_ArkUI_RenderNodeUtils_SetSize(secondChildRenderNode, 120, 120);
-       OH_ArkUI_RenderNodeUtils_SetSize(thirdChildRenderNode, 120, 120);
+       // 测试移除根节点 result = 0
+       result = Custom->RemoveRenderNode(rsNodeRoot);
+       OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "Manager",
+                    "OH_ArkUI_NodeUtils_RemoveRenderNode test001 result=%{public}d", result);
    
-       OH_ArkUI_RenderNodeUtils_SetPosition(renderRootNode, 300, 100);
-       OH_ArkUI_RenderNodeUtils_SetPosition(firstChildRenderNode, 0, 0);
-       OH_ArkUI_RenderNodeUtils_SetPosition(secondChildRenderNode, 140, 140);
-       OH_ArkUI_RenderNodeUtils_SetPosition(thirdChildRenderNode, 280, 280);
-       
-       // 设置颜色，方便通过颜色观察到节点的显示范围。
-       OH_ArkUI_RenderNodeUtils_SetBackgroundColor(renderRootNode, 0xFFFFFFFF);
-       OH_ArkUI_RenderNodeUtils_SetBackgroundColor(firstChildRenderNode, 0xFFFF0000); // R
-       OH_ArkUI_RenderNodeUtils_SetBackgroundColor(secondChildRenderNode, 0xFF00FF00); // G
-       OH_ArkUI_RenderNodeUtils_SetBackgroundColor(thirdChildRenderNode, 0xFF0000FF); // B
-       
-       // 简单的属性设置示例。
-       OH_ArkUI_RenderNodeUtils_SetRotation(secondChildRenderNode, 45, 45, 0); // xy轴旋转45度，z轴旋转0度
+       // 测试再次挂载 result = 0
+       result = Custom->AddRenderNode(rsNodeRoot);
+       OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "Manager",
+                    "OH_ArkUI_NodeUtils_AddRenderNode test004 result=%{public}d", result);
    
-       // 边框属性实例。
-       auto styleOption = OH_ArkUI_RenderNodeUtils_CreateNodeBorderStyleOption();
-       OH_ArkUI_RenderNodeUtils_SetNodeBorderStyleOptionEdgeStyle(styleOption, ArkUI_BorderStyle::ARKUI_BORDER_STYLE_SOLID,
-                                                                  ArkUI_EdgeDirection::ARKUI_EDGE_DIRECTION_ALL);
-       OH_ArkUI_RenderNodeUtils_SetBorderStyle(firstChildRenderNode, styleOption);
-       // 结构体使用完成后，销毁释放内存。
-       OH_ArkUI_RenderNodeUtils_DisposeNodeBorderStyleOption(styleOption);
-       styleOption = nullptr;
-       
-       auto widthOption = OH_ArkUI_RenderNodeUtils_CreateNodeBorderWidthOption();
-       OH_ArkUI_RenderNodeUtils_SetNodeBorderWidthOptionEdgeWidth(widthOption, 5,
-                                                                  ArkUI_EdgeDirection::ARKUI_EDGE_DIRECTION_ALL);
-       OH_ArkUI_RenderNodeUtils_SetBorderWidth(firstChildRenderNode, widthOption);
-       // 结构体使用完成后，销毁释放内存。
-       OH_ArkUI_RenderNodeUtils_DisposeNodeBorderWidthOption(widthOption);
-       widthOption = nullptr;
+       // 测试挂载RenderNode result = 0, count = 0
+       int32_t count = rsNodeRoot->GetChildrenCount();
+       OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "Manager",
+                    "OH_ArkUI_RenderNodeUtils_GetChildrenCount test001 count=%{public}d", count);
    
-       auto colorOption = OH_ArkUI_RenderNodeUtils_CreateNodeBorderColorOption();
-       OH_ArkUI_RenderNodeUtils_SetNodeBorderColorOptionEdgeColor(colorOption, 0xFF000000,
-                                                                  ArkUI_EdgeDirection::ARKUI_EDGE_DIRECTION_ALL);
-       result = OH_ArkUI_RenderNodeUtils_SetBorderColor(firstChildRenderNode, colorOption);
-       // 结构体使用完成后，销毁释放内存。
-       OH_ArkUI_RenderNodeUtils_DisposeNodeBorderColorOption(colorOption);
-       colorOption = nullptr;
+       // 测试挂载RenderNode result = 0
+       result = rsNodeRoot->AddChild(rsNodeFirstChild);
+       OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "Manager",
+                    "OH_ArkUI_RenderNodeUtils_AddChild test002 result=%{public}d", result);
    
-       nodeAPI->addChild(scroll, column);
-       return std::make_shared<ArkUINode>(scroll);
-   }
-
-    napi_value CreateNativeRoot(napi_env env, napi_callback_info info) {
-       size_t argc = 1;
-       napi_value args[1] = {nullptr};
+       // 测试挂载RenderNode result = 0, count = 1
+       count = rsNodeRoot->GetChildrenCount();
+       OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "Manager",
+                    "OH_ArkUI_RenderNodeUtils_GetChildrenCount test002 count=%{public}d", count);
    
-       napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);
-
-       // 获取NodeContent。
-       ArkUI_NodeContentHandle contentHandle;
-       OH_ArkUI_GetNodeContentFromNapiValue(env, args[0], &contentHandle);
-       if (contentHandle == nullptr) {
-           return nullptr;
-       }
-       NativeEntry::GetInstance()->SetContentHandle(contentHandle);
-
-       auto *nodeAPI = reinterpret_cast<ArkUI_NativeNodeAPI_1 *>(
-           OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
-       std::shared_ptr<ArkUIBaseNode> testNode = nullptr;
-       if (nodeAPI != nullptr) {
-            testNode = testRenderNode(nodeAPI);
-       }
-       if (testNode == nullptr) {
-           return nullptr;
-       }
+       // 测试挂载RenderNode result = 0
+       result = rsNodeRoot->AddChild(rsNodeSecondChild);
+       OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "Manager",
+                    "OH_ArkUI_RenderNodeUtils_AddChild test003 result=%{public}d", result);
    
-       NativeEntry::GetInstance()->SetRootNode(testNode);
-       return nullptr;
+       // 测试挂载RenderNode result = 0, count = 2
+       count = rsNodeRoot->GetChildrenCount();
+       OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "Manager",
+                    "OH_ArkUI_RenderNodeUtils_GetChildrenCount test003 count=%{public}d", count);
+   
+       // 测试移除RenderNode result = 0
+       result = rsNodeRoot->RemoveChild(rsNodeSecondChild);
+       OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "Manager",
+                    "OH_ArkUI_RenderNodeUtils_RemoveChild test001 result=%{public}d", result);
+   
+       // 测试移除RenderNode result = 0, count = 1
+       count = rsNodeRoot->GetChildrenCount();
+       OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "Manager",
+                    "OH_ArkUI_RenderNodeUtils_RemoveChild test002 count=%{public}d", count);
+   
+       // 测试标脏CustomNode result = 0, count = 1 pass
+       result = Custom->Invalidate();
+       OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "Manager",
+                    "OH_ArkUI_RenderNodeUtils_Invalidate test002 except-result=0 - %{public}d", result);
+   
+       // 初始异常值测试
+       result = rsNodeRoot->SetSize(-1, 1);
+       OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "Manager", "error test001 count=106405-%{public}d", result);
+   
+       // 测试getChild getFirstChild getNextSibling getPreviousSibling insertAfterChild
+       // 通过不同尺寸大小判断获取的子节点下标。
+       rsNodeRoot->SetSize(300, 300); // 设置根节点为300的尺寸。
+       rsNodeRoot->SetBackgroundColor(0xFFFFFFFF);
+       rsNodeFirstChild->SetSize(g_num100, g_num100); // 设置第一个子节点为100的尺寸。
+       rsNodeSecondChild->SetSize(200, 200);          // 设置第二个子节点为200的尺寸。
+       rsNodeThirdChild->SetSize(250, 250);           // 设置第三个子节点为250的尺寸。
+   
+       rsNodeRoot->AddChild(rsNodeThirdChild);
+       count = rsNodeRoot->GetChildrenCount();
+       OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "Manager",
+                    "OH_ArkUI_RenderNodeUtils_AddChild test004 count=2-%{public}d", count);
+   
+       result = rsNodeRoot->InsertChildAfter(rsNodeSecondChild, rsNodeFirstChild);
+       count = rsNodeRoot->GetChildrenCount();
+       OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "Manager",
+                    "OH_ArkUI_RenderNodeUtils_InsertChildAfter test001 count=3-%{public}d", count);
+   
+       Custom->SetWidth(g_num300);
+       Custom->SetHeight(g_num600);
+       column->AddChild(text);
+       column->AddChild(Custom);
+       rootNode->AddChild(column);
+       return rootNode;
    }
    
+   void SetBaseProperty(const std::shared_ptr<ArkUIBaseNode>& column, const std::shared_ptr<ArkUIRenderNode>& renderNode,
+                        std::string textContent)
+   {
+       auto Custom = std::make_shared<ArkUICustomNode>();
+       Custom->SetWidth(g_num100);
+       Custom->SetHeight(g_num100);
+       renderNode->SetSize(g_num150, g_num150);
+       renderNode->SetBackgroundColor(0xFFFF00FF);
+       auto result = Custom->AddRenderNode(renderNode);
+       auto text = std::make_shared<ArkUITextNode>();
+       text->SetTextContent(textContent);
+       column->AddChild(text);
+       column->AddChild(Custom);
+   }
    ```
 
 ## 接纳节点并补偿浮层位置
@@ -248,230 +239,163 @@ OH_ArkUI_Matrix4TranslationOptions_Dispose(translation);
 
 1. 按照[接入ArkTS页面](ndk-access-the-arkts-page.md)创建前置工程。
 
-2. 创建渲染节点能力对象。调用createNativeRoot时，需要在NodeContent对象后额外传入UIContext对象（例如this.getUIContext()），用于执行动画。
-   ```c
-   // NativeEntry.cpp
-   // 自定义容器组件示例。
-   #include <arkui/native_animate.h>
-   #include <arkui/native_render.h>
-   #include <arkui/native_type.h>
-   #include <arkui/native_node_napi.h>
-   #include <bits/alltypes.h>
+2. 创建渲染节点能力对象。调用createRenderNodeCustomDrawExample时，需要在NodeContent对象后额外传入UIContext对象（例如this.getUIContext()），用于执行动画。
+   <!-- @[CustomDraw_RenderNode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/NativeRenderNodeSample/entry/src/main/cpp/NativeEntry.cpp) -->
    
-   #include <string>
+   ``` C++
+   std::shared_ptr<ArkUIRenderNode> saveRender = nullptr;
    
-   #include <arkui/native_interface.h>
-   #include <arkui/native_node.h>
-   #include <native_drawing/drawing_canvas.h>
-   #include <native_drawing/drawing_color.h>
-   #include <native_drawing/drawing_path.h>
-   #include <native_drawing/drawing_pen.h>
-
-   #include "ArkUINode.h"
-   #include "NativeEntry.h"
-
-   // 该对象被销毁时，析构函数会自动释放已经成功创建的渲染资源。
-   struct RenderNodeResources {
-       ArkUI_RenderNodeHandle renderNode = nullptr;
-       ArkUI_RenderContentModifierHandle modifier = nullptr;
-       ArkUI_FloatAnimatablePropertyHandle width = nullptr;
-       ArkUI_FloatAnimatablePropertyHandle height = nullptr;
-       ArkUI_Vector2AnimatablePropertyHandle v2 = nullptr;
-       ArkUI_ColorAnimatablePropertyHandle color = nullptr;
-
-       ~RenderNodeResources()
-       {
-           if (width != nullptr) {
-               OH_ArkUI_RenderNodeUtils_DisposeFloatAnimatableProperty(width);
-           }
-           if (height != nullptr) {
-               OH_ArkUI_RenderNodeUtils_DisposeFloatAnimatableProperty(height);
-           }
-           if (v2 != nullptr) {
-               OH_ArkUI_RenderNodeUtils_DisposeVector2AnimatableProperty(v2);
-           }
-           if (color != nullptr) {
-               OH_ArkUI_RenderNodeUtils_DisposeColorAnimatableProperty(color);
-           }
-           if (modifier != nullptr) {
-               OH_ArkUI_RenderNodeUtils_DisposeContentModifier(modifier);
-           }
-           if (renderNode != nullptr) {
-               OH_ArkUI_RenderNodeUtils_DisposeNode(renderNode);
-           }
-       }
-   };
-
-   static RenderNodeResources *g_renderNodeResources = nullptr;
+    std::shared_ptr<ArkUIBaseNode> testRenderNodeCustom(ArkUI_NativeNodeAPI_1 *nodeAPI, ArkUI_ContextHandle context)
+   {
+       auto scroll = std::make_shared<ArkUIScrollNode>();
+       scroll->SetWidth(g_contentWidth);
+       scroll->SetHeight(g_contentHeight);
+       scroll->SetBackgroundColor(0xff00F100);
    
-   std::shared_ptr<ArkUIBaseNode> testRenderNode2(ArkUI_NativeNodeAPI_1 *nodeAPI, ArkUI_ContextHandle context) {
+       auto column = std::make_shared<ArkUIColumnNode>();
+       column->SetWidth(g_contentWidth);
+       column->SetHeight(g_contentHeight);
+       auto text = std::make_shared<ArkUITextNode>();
+       text->SetTextContent("RenderNode 自定义绘制示例");
+       text->SetWidth(g_num100);
+       text->SetHeight(g_num100);
    
-       ArkUI_NodeHandle rootColumn = nodeAPI->createNode(ARKUI_NODE_COLUMN);
-       ArkUI_NumberValue valueWidth[] = {400};
-       ArkUI_AttributeItem itemWidth = {valueWidth, sizeof(valueWidth) / sizeof(ArkUI_NumberValue)};
-       nodeAPI->setAttribute(rootColumn, NODE_WIDTH, &itemWidth);
-       ArkUI_NumberValue valueHeight[] = {600};
-       ArkUI_AttributeItem itemHeight = {valueHeight, sizeof(valueHeight) / sizeof(ArkUI_NumberValue)};
-       nodeAPI->setAttribute(rootColumn, NODE_HEIGHT, &itemHeight);
-       ArkUI_NumberValue bgColor[] = {{.u32 = 0xff00F100}};
-       ArkUI_AttributeItem bgItem = {bgColor, sizeof(bgColor) / sizeof(ArkUI_NumberValue)};
-       nodeAPI->setAttribute(rootColumn, NODE_BACKGROUND_COLOR, &bgItem);
+       auto Custom = std::make_shared<ArkUICustomNode>();
+       Custom->SetWidth(g_num100);
+       Custom->SetHeight(g_num100);
+       column->AddChild(text);
+       column->AddChild(Custom);
+       // createRenderNode
+       auto renderNode = std::make_shared<ArkUIRenderNode>();
+       // 用于保存sharedPtr不被销毁。
+       saveRender = renderNode;
+       Custom->AddRenderNode(renderNode);
+       renderNode->SetSize(g_num300, g_num300);
+       renderNode->SetBackgroundColor(0xFFFFFFFF);
+       // 标记实际动画可能会执行的脏区，确保包含实际绘制范围。
+       renderNode->SetDrawRegion(0, 0, g_numBigSize, g_numBigSize);
    
-       ArkUI_NodeHandle column = nodeAPI->createNode(ARKUI_NODE_COLUMN);
-       ArkUI_NodeHandle text = nodeAPI->createNode(ARKUI_NODE_TEXT);
-       ArkUI_AttributeItem content = {.string = "这是C-API页面"};
+       // 创建modifier
+       renderNode->CreateContentModifier();
+       // 关联modifier和property
+       renderNode->CreateOrSetFloatAnimatableProperty(g_numBigSize);
+       renderNode->CreateOrSetVector2AnimatableProperty(g_numBigSize, g_numBigSize);
+       renderNode->CreateOrSetColorAnimatableProperty(0xFFFF11FF);
+       // setDrawFunc
+       renderNode->SetContentModifierOnDraw(renderNode.get(), [](ArkUI_DrawContext *context, void *userData) {
+           ArkUIRenderNode *renderNode = (ArkUIRenderNode *)userData;
+           float width = 0;
+           float height = 0;
+           uint32_t color = 0;
+           int32_t NUM_3 = 3;
+           int32_t NUM_4 = 4;
+           renderNode->GetVector2AnimatableProperty(&width, &height);
+           renderNode->GetColorAnimatableProperty(&color);
+           auto *canvas1 = OH_ArkUI_DrawContext_GetCanvas(context);
+           // 下面使用drawing接口进行自定义绘制。
+           OH_Drawing_Canvas *canvas = reinterpret_cast<OH_Drawing_Canvas *>(canvas1);
+           auto path = OH_Drawing_PathCreate();
+           OH_Drawing_PathMoveTo(path, width / NUM_4, height / NUM_4);
+           OH_Drawing_PathLineTo(path, width * NUM_3 / NUM_4, height / NUM_4);
+           OH_Drawing_PathLineTo(path, width * NUM_3 / NUM_4, height * NUM_3 / NUM_4);
+           OH_Drawing_PathLineTo(path, width / NUM_4, height * NUM_3 / NUM_4);
+           OH_Drawing_PathLineTo(path, width / NUM_4, height / NUM_4);
+           OH_Drawing_PathClose(path);
    
-       nodeAPI->setAttribute(text, NODE_TEXT_CONTENT, &content);
+           auto pen = OH_Drawing_PenCreate();
+           OH_Drawing_PenSetWidth(pen, 10); // 设置10px的画笔粗细。
+           OH_Drawing_PenSetColor(pen, color);
+           OH_Drawing_CanvasAttachPen(canvas, pen);
+           OH_Drawing_CanvasDrawPath(canvas, path);
+           // 绘制完成后分离画笔并销毁图形对象，避免每次绘制都产生内存泄漏。
+           OH_Drawing_CanvasDetachPen(canvas);
+           OH_Drawing_PenDestroy(pen);
+           OH_Drawing_PathDestroy(path);
+       });
    
-       ArkUI_NodeHandle Custom = nodeAPI->createNode(ARKUI_NODE_CUSTOM);
-       RenderNodeResources *resources = new RenderNodeResources;
-       g_renderNodeResources = resources;
-       resources->renderNode = OH_ArkUI_RenderNodeUtils_CreateNode();
-       OH_ArkUI_RenderNodeUtils_AddRenderNode(Custom, resources->renderNode);
-       OH_ArkUI_RenderNodeUtils_SetSize(resources->renderNode, 1000, 1000);
-
-       // Property的作用是触发set更新，同步更新modifier的Draw方法。
-       // 设置基础值。
-       resources->width = OH_ArkUI_RenderNodeUtils_CreateFloatAnimatableProperty(1000);
-       resources->height = OH_ArkUI_RenderNodeUtils_CreateFloatAnimatableProperty(1000);
-       resources->v2 = OH_ArkUI_RenderNodeUtils_CreateVector2AnimatableProperty(1000, 1000);
-       resources->color = OH_ArkUI_RenderNodeUtils_CreateColorAnimatableProperty(0xFFFF11FF);
-   
-       // 关联组件和多个modifier。
-       resources->modifier = OH_ArkUI_RenderNodeUtils_CreateContentModifier();
-       OH_ArkUI_RenderNodeUtils_AttachContentModifier(resources->renderNode, resources->modifier);
-       // 关联modifier和property。
-       OH_ArkUI_RenderNodeUtils_AttachFloatAnimatableProperty(resources->modifier, resources->width);
-       OH_ArkUI_RenderNodeUtils_AttachFloatAnimatableProperty(resources->modifier, resources->height);
-       OH_ArkUI_RenderNodeUtils_AttachVector2AnimatableProperty(resources->modifier, resources->v2);
-       OH_ArkUI_RenderNodeUtils_AttachColorAnimatableProperty(resources->modifier, resources->color);
-   
-       // 设置自定义绘制内容。
-       OH_ArkUI_RenderNodeUtils_SetContentModifierOnDraw(
-           resources->modifier, resources, [](ArkUI_DrawContext *context, void *userData) {
-               RenderNodeResources *data = (RenderNodeResources *)userData;
-               float width = 0;
-               float height = 0;
-               uint32_t color = 0;
-               ArkUI_Vector2AnimatablePropertyHandle v2 = data->v2;
-               // property主要为传值用，这里用x,y来替代width，实际使用时可以通过property来自定义所需参数。
-               OH_ArkUI_RenderNodeUtils_GetVector2AnimatablePropertyValue(v2, &width, &height);
-               ArkUI_ColorAnimatablePropertyHandle cp = data->color;
-               OH_ArkUI_RenderNodeUtils_GetColorAnimatablePropertyValue(cp, &color);
-   
-   
-               auto *canvas1 = OH_ArkUI_DrawContext_GetCanvas(context);
-               OH_Drawing_Canvas *canvas = reinterpret_cast<OH_Drawing_Canvas *>(canvas1);
-               auto path = OH_Drawing_PathCreate();
-               OH_Drawing_PathMoveTo(path, width / 4, height / 4);
-               OH_Drawing_PathLineTo(path, width * 3 / 4, height / 4);
-               OH_Drawing_PathLineTo(path, width * 3 / 4, height * 3 / 4);
-               OH_Drawing_PathLineTo(path, width / 4, height * 3 / 4);
-               OH_Drawing_PathLineTo(path, width / 4, height / 4);
-               OH_Drawing_PathClose(path);
-               auto pen = OH_Drawing_PenCreate();
-               OH_Drawing_PenSetWidth(pen, 10);
-               OH_Drawing_PenSetColor(pen, color);
-               OH_Drawing_CanvasAttachPen(canvas, pen);
-               OH_Drawing_CanvasDrawPath(canvas, path);
-               OH_Drawing_CanvasDetachPen(canvas);
-               OH_Drawing_PenDestroy(pen);
-               OH_Drawing_PathDestroy(path);
-           });
-   
-       // 用户自定义参数。
+       // 用户自定义参数
+       // animateTo中会同步调用update回调，回调结构体可直接使用栈上对象，无需手动释放。
        ArkUI_ContextCallback update = {};
-       update.userData = resources;
+       update.userData = renderNode.get();
        update.callback = [](void *user) {
-           RenderNodeResources *data = (RenderNodeResources *)user;
-           OH_ArkUI_RenderNodeUtils_SetFloatAnimatablePropertyValue(data->width, 100);
-           OH_ArkUI_RenderNodeUtils_SetFloatAnimatablePropertyValue(data->height, 100);
-           OH_ArkUI_RenderNodeUtils_SetVector2AnimatablePropertyValue(data->v2, 100, 100);
-           OH_ArkUI_RenderNodeUtils_SetColorAnimatablePropertyValue(data->color, 0xFF0011FF);
+           ArkUIRenderNode *renderNode = (ArkUIRenderNode *)user;
+           renderNode->CreateOrSetFloatAnimatableProperty(g_num100);
+           renderNode->CreateOrSetVector2AnimatableProperty(g_num100, g_num100);
+           renderNode->CreateOrSetColorAnimatableProperty(0xFF0011FF);
        };
-       // 执行对应的动画。
+       // 执行对应的动画
        ArkUI_NativeAnimateAPI_1 *animateApi = nullptr;
        OH_ArkUI_GetModuleInterface(ARKUI_NATIVE_ANIMATE, ArkUI_NativeAnimateAPI_1, animateApi);
    
-       // 局部资源对象离开作用域时，析构函数会自动释放动画参数。
-       struct AnimateOptionResource {
-           ArkUI_AnimateOption *option = nullptr;
-
-           ~AnimateOptionResource()
-           {
-               if (option != nullptr) {
-                   OH_ArkUI_AnimateOption_Dispose(option);
-               }
-           }
-       } optionResource;
-
-       optionResource.option = OH_ArkUI_AnimateOption_Create();
-       ArkUI_AnimateOption *option = optionResource.option;
-       OH_ArkUI_AnimateOption_SetDuration(option, 2000);
-       OH_ArkUI_AnimateOption_SetTempo(option, 1.1);
+       // 动画完成回调结构体同样使用栈上对象，由框架按值拷贝保存。
+       ArkUI_AnimateCompleteCallback completeCallback = {};
+       completeCallback.userData = renderNode.get();
+       completeCallback.type = ARKUI_FINISH_CALLBACK_REMOVED;
+       completeCallback.callback = [](void *userData) {
+           ArkUIRenderNode *renderNode = (ArkUIRenderNode *)userData;
+           renderNode->CreateOrSetFloatAnimatableProperty(g_numBigSize);
+           renderNode->CreateOrSetVector2AnimatableProperty(g_numBigSize, g_numBigSize);
+           renderNode->CreateOrSetColorAnimatableProperty(0xFF0011FF);
+       };
+   
+       ArkUI_AnimateOption *option = OH_ArkUI_AnimateOption_Create();
+       OH_ArkUI_AnimateOption_SetDuration(option, 2000); // 设置2000ms的动画播放时长。
        OH_ArkUI_AnimateOption_SetCurve(option, ARKUI_CURVE_EASE);
-       OH_ArkUI_AnimateOption_SetDelay(option, 20);
        OH_ArkUI_AnimateOption_SetIterations(option, 1);
        OH_ArkUI_AnimateOption_SetPlayMode(option, ARKUI_ANIMATION_PLAY_MODE_REVERSE);
-       ArkUI_ExpectedFrameRateRange range = {10, 120, 60};
-       OH_ArkUI_AnimateOption_SetExpectedFrameRateRange(option, &range);
-       animateApi->animateTo(context, option, &update, nullptr);
+       animateApi->animateTo(context, option, &update, &completeCallback);
+       // ArkUI_AnimateOption为堆上对象，animateTo执行完成后需要销毁以释放内存。
+       OH_ArkUI_AnimateOption_Dispose(option);
+       option = nullptr;
    
-   
-       nodeAPI->setAttribute(Custom, NODE_WIDTH, &itemWidth);
-       nodeAPI->setAttribute(Custom, NODE_HEIGHT, &itemHeight);
-   
-       nodeAPI->addChild(column, text);
-       nodeAPI->addChild(column, Custom);
-       nodeAPI->addChild(rootColumn, column);
-       return std::make_shared<ArkUINode>(rootColumn);
+       scroll->AddChild(column);
+       return scroll;
    }
-
-    napi_value CreateNativeRoot(napi_env env, napi_callback_info info) {
+   
+   // ...
+   
+   napi_value CreateRenderNodeCustomDrawExample(napi_env env, napi_callback_info info)
+   {
        size_t argc = 2;
        napi_value args[2] = {nullptr, nullptr};
-   
        napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);
-
-       // 获取NodeContent。
+       // 获取ArkTS侧组件挂载点。
        ArkUI_NodeContentHandle contentHandle;
-       OH_ArkUI_GetNodeContentFromNapiValue(env, args[0], &contentHandle);
-       if (contentHandle == nullptr) {
-           return nullptr;
-       }
-       NativeEntry::GetInstance()->SetContentHandle(contentHandle);
-
-       auto *nodeAPI = reinterpret_cast<ArkUI_NativeNodeAPI_1 *>(
-           OH_ArkUI_QueryModuleInterfaceByName(ARKUI_NATIVE_NODE, "ArkUI_NativeNodeAPI_1"));
-       std::shared_ptr<ArkUIBaseNode> testNode = nullptr;
-       if (nodeAPI != nullptr) {
-            // 获取ets侧传入的context。
-            ArkUI_ContextHandle context = nullptr;
-            // 通过code判断是否获取成功。
-            auto code = OH_ArkUI_GetContextFromNapiValue(env, args[1], &context);
-            if (code != ARKUI_ERROR_CODE_NO_ERROR) {
-                return nullptr;
-            }
-            testNode = testRenderNode2(nodeAPI, context);
-       }
-       if (testNode == nullptr) {
+       int32_t result = OH_ArkUI_GetNodeContentFromNapiValue(env, args[0], &contentHandle);
+       if (result != ARKUI_ERROR_CODE_NO_ERROR) {
            return nullptr;
        }
    
-       NativeEntry::GetInstance()->SetRootNode(testNode);
+       // 获取上下文对象指针。
+       if (!g_contextHandle) {
+           result = OH_ArkUI_GetContextFromNapiValue(env, args[1], &g_contextHandle);
+           if (result != ARKUI_ERROR_CODE_NO_ERROR) {
+               g_contextHandle = nullptr;
+               return nullptr;
+           }
+       }
+   
+       // 创建Native侧组件树根节点。
+       auto scrollNode = std::make_shared<ArkUIScrollNode>();
+       // 将Native侧组件树根节点挂载到UI主树上。
+       result = OH_ArkUI_NodeContent_AddNode(contentHandle, scrollNode->GetHandle());
+       if (result != ARKUI_ERROR_CODE_NO_ERROR) {
+           OH_LOG_ERROR(LOG_APP, "OH_ArkUI_NodeContent_AddNode Failed %{public}d", result);
+           return nullptr;
+       }
+       // 保存Native侧组件树。
+       g_nodeMap[contentHandle] = scrollNode;
+       auto columnNode = testRenderNodeCustom(NativeModuleInstance::GetInstance()->GetNativeNodeAPI(), g_contextHandle);
+       scrollNode->AddChild(columnNode);
        return nullptr;
    }
-
-   napi_value DestroyNativeRoot(napi_env env, napi_callback_info info) {
-       // 先卸载并销毁Native节点，确保绘制回调不再执行。
-       NativeEntry::GetInstance()->DisposeRootNode();
-       // 删除资源管理对象时，其析构函数会自动释放渲染资源。
-       delete g_renderNodeResources;
-       g_renderNodeResources = nullptr;
-       return nullptr;
-   }
-      
    ```
+
+3. 资源释放说明：
+   - 通过[OH_ArkUI_AnimateOption_Create()](../reference/apis-arkui/capi-native-animate-h.md#oh_arkui_animateoption_create)创建的动画参数对象为堆上对象，在animateTo执行完成后需要调用[OH_ArkUI_AnimateOption_Dispose()](../reference/apis-arkui/capi-native-animate-h.md#oh_arkui_animateoption_dispose)销毁，否则会造成内存泄漏。
+   - ArkUI_ContextCallback与ArkUI_AnimateCompleteCallback为普通结构体，animateTo执行时由框架按值拷贝保存，可以直接定义为栈上对象，无需手动释放。
+   - 在SetContentModifierOnDraw()的自定义绘制回调中，每次绘制都会创建OH_Drawing_Path()与OH_Drawing_Pen()对象，绘制完成后需要调用OH_Drawing_CanvasDetachPen()、OH_Drawing_PenDestroy()、OH_Drawing_PathDestroy()释放，否则会随绘制次数持续泄漏。
+   - 页面退出时，ArkTS侧在aboutToDisappear中调用disposeNodeTree，通过[OH_ArkUI_NodeContent_RemoveNode()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodecontent_removenode)将Native侧组件树从UI主树上卸载，并释放保存渲染节点的全局引用，使其随组件树一起销毁。
 
 ## 混排挂载原生组件与渲染节点
 
@@ -481,11 +405,11 @@ OH_ArkUI_Matrix4TranslationOptions_Dispose(translation);
 
 ### 接纳子节点为附属节点
 
-满足以下任一条件的节点，可以作为[OH_ArkUI_NativeModule_AdoptChild](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nativemodule_adoptchild)接口中的父节点接纳其他节点：
+满足以下任一条件的节点，可以作为[OH_ArkUI_NativeModule_AdoptChild()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nativemodule_adoptchild)接口中的父节点接纳其他节点：
 1. 父节点是C-API侧创建的命令式节点。
 2. 父节点是ArkTS侧创建的命令式节点。
 
-满足以下任一条件的节点，可以作为OH_ArkUI_NativeModule_AdoptChild接口中的子节点被其他父节点接纳：
+满足以下任一条件的节点，可以作为OH_ArkUI_NativeModule_AdoptChild()接口中的子节点被其他父节点接纳：
 1. 子节点是C-API侧创建的命令式节点。
 2. 子节点是ArkTS侧创建的命令式节点。
 3. 子节点是BuilderNode下的根节点。
@@ -494,9 +418,9 @@ OH_ArkUI_Matrix4TranslationOptions_Dispose(translation);
 
 ### 获取附属节点的渲染节点
 
-节点处于被接纳的附属节点状态下，允许调用[OH_ArkUI_RenderNodeUtils_GetRenderNode](../reference/apis-arkui/capi-native-render-h.md#oh_arkui_rendernodeutils_getrendernode)获取它对应的RenderNode。
+节点处于被接纳的附属节点状态下，允许调用[OH_ArkUI_RenderNodeUtils_GetRenderNode()](../reference/apis-arkui/capi-native-render-h.md#oh_arkui_rendernodeutils_getrendernode)获取它对应的RenderNode。
 
-调用[ArkUI_NativeNodeAPI_1](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativenodeapi-1.md)的[disposeNode](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativenodeapi-1.md#disposenode)接口主动销毁父节点时，需要额外调用[OH_ArkUI_RenderNodeUtils_DisposeNode](../reference/apis-arkui/capi-native-render-h.md#oh_arkui_rendernodeutils_disposenode)释放该渲染节点，否则会发生内存泄漏。
+调用[ArkUI_NativeNodeAPI_1](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativenodeapi-1.md)的[disposeNode](../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativenodeapi-1.md#disposenode)接口主动销毁父节点时，需要额外调用[OH_ArkUI_RenderNodeUtils_DisposeNode()](../reference/apis-arkui/capi-native-render-h.md#oh_arkui_rendernodeutils_disposenode)释放该渲染节点，否则会发生内存泄漏。
 
 
 ### 操作来自附属节点的渲染节点
@@ -510,7 +434,7 @@ OH_ArkUI_Matrix4TranslationOptions_Dispose(translation);
 
    离屏挂载指子节点被接纳为附属节点后所处的挂载状态：该节点不再是任何父节点的真实子节点，不参与常规组件树的挂载，也不接受父节点的测量布局和事件传递，其对应的渲染节点由开发者在渲染节点树上单独挂载并绘制。
 
-   如果该附属节点被它的父节点调用[OH_ArkUI_NativeModule_RemoveAdoptedChild](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nativemodule_removeadoptedchild)接口取消离屏挂载状态，那么该渲染节点也会随之一同从渲染节点树上被移除。
+   如果该附属节点被它的父节点调用[OH_ArkUI_NativeModule_RemoveAdoptedChild()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nativemodule_removeadoptedchild)接口取消离屏挂载状态，那么该渲染节点也会随之一同从渲染节点树上被移除。
 
 3. 来自附属节点的渲染节点，如果它对应的附属节点已不处于离屏挂载状态，不允许重新将它挂载至其他渲染节点上。
 
@@ -768,11 +692,11 @@ OH_ArkUI_Matrix4TranslationOptions_Dispose(translation);
 
 ## 使用Dvsync优化渲染节点性能
 
-从API版本26.0.1开始，开发者在开发滚动类型自定义组件时，能够通过[OH_ArkUI_NodeUtils_SetUiDvsyncSwitch](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_setuidvsyncswitch)打开Dvsync开关，对渲染节点的抛滑场景进行插帧，提高抛滑的滚动流畅度。
+从API版本26.0.1开始，开发者在开发滚动类型自定义组件时，能够通过[OH_ArkUI_NodeUtils_SetUiDvsyncSwitch()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_setuidvsyncswitch)打开Dvsync开关，对渲染节点的抛滑场景进行插帧，提高抛滑的滚动流畅度。
 
-Dvsync是Decoupled Vsync的缩写，表示一种与硬件Vsync解耦的帧时序管理策略。开发者可以通过[OH_ArkUI_NodeUtils_SetUiDvsyncSwitch](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_setuidvsyncswitch)开启Dvsync，开启后系统会更及时地响应Vsync请求并更频繁地执行渲染任务，帮助减少掉帧，改善动画的流畅度。
+Dvsync是Decoupled Vsync的缩写，表示一种与硬件Vsync解耦的帧时序管理策略。开发者可以通过[OH_ArkUI_NodeUtils_SetUiDvsyncSwitch()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_setuidvsyncswitch)开启Dvsync，开启后系统会更及时地响应Vsync请求并更频繁地执行渲染任务，帮助减少掉帧，改善动画的流畅度。
 
-当前Dvsync仅用于渲染节点的抛滑场景。在其他场景通过[OH_ArkUI_NodeUtils_SetUiDvsyncSwitch](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_setuidvsyncswitch)开启Dvsync开关，Dvsync不会生效，请勿在非渲染节点抛滑场景开启Dvsync。使用Dvsync前，请确认当前应用和窗口满足以下条件，使用过程中不满足以下条件会自动关闭，需要重新调用接口开启Dvsync。
+当前Dvsync仅用于渲染节点的抛滑场景。在其他场景通过[OH_ArkUI_NodeUtils_SetUiDvsyncSwitch()](../reference/apis-arkui/capi-native-node-h.md#oh_arkui_nodeutils_setuidvsyncswitch)开启Dvsync开关，Dvsync不会生效，请勿在非渲染节点抛滑场景开启Dvsync。使用Dvsync前，请确认当前应用和窗口满足以下条件，使用过程中不满足以下条件会自动关闭，需要重新调用接口开启Dvsync。
 
 | 检查项 | 规则 |
 | --- | --- |

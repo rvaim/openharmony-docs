@@ -201,8 +201,8 @@ ArkTS页面通过[getUIContext()](../reference/apis-arkui/arkui-ts/ts-custom-com
 <!-- @[ui_change_event_context_cache](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection/entry/src/main/cpp/napi_init.cpp) -->
 
 ```cpp
-// 本示例复用其单一UI实例的上下文句柄，而不是每次调用都重新获取；
-// 在多实例场景复用该做法前，请先阅读注意事项说明。
+// 本示例仅缓存一个UI实例的上下文句柄。
+// 监听多个UI实例时，应为每个UI实例分别缓存上下文句柄，并在页面退出时清理。
 std::mutex g_contextMutex;
 ArkUI_ContextHandle g_cachedContext = nullptr;
 ```
@@ -412,13 +412,14 @@ void OnContentChangeEvent(const OH_ArkUI_NativeModule_UIContentChangeEvent* even
 <!-- @[ui_change_event_register](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection/entry/src/main/cpp/napi_init.cpp) -->
 
 ```cpp
-// 示例页面的注册选项：每个布尔值选中一个受支持的事件类别或忽略来源，
-// 掩码由下方公开枚举按位或组合。
 struct ContentChangeRegistration {
+    // 是否接收开始事件和取消事件，单独传给withStart参数。
     bool withStart = false;
+    // 选择要监听的事件类别，组合为eventMask。
     bool watchPage = false;
     bool watchScroll = false;
     bool watchOverlay = false;
+    // 选择要忽略的事件来源，组合为ignoreMask。
     bool ignoreScrollBy = false;
     bool ignoreScrollTo = false;
     bool ignoreToast = false;
