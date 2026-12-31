@@ -241,7 +241,7 @@ onProcess(bundleName: string, process: string): void
 | 参数名     | 类型   | 必填 | 说明                            |
 | ---------- | ------ | ---- | ------------------------------- |
 | bundleName | string | 是   | 应用包名。                        |
-| process     | string | 是   | JSON格式返回应用备份/恢复的进度信息，可包含进度百分比、已完成文件数或异常信息等，用于展示备份/恢复进度。 |
+| process     | string | 是   | 框架上报的JSON格式字符串。解析后，顶层对象中的`processResult`包含上报时间和本次上报的内容。<br>`timeInfo`（string）：上报时的时间戳，单位为秒。<br>`resultInfo`（string）：上报应用自定义进度时，保存[BackupExtensionAbility.onProcess](js-apis-application-backupExtensionAbility.md#onprocess12)返回的原始字符串。按该接口的示例上报时，需再解析一次`resultInfo`才能读取`progressInfo`数组。<br>`errorInfo`（object）：框架上报文件处理异常时，包含`errorCode`（string，错误码）和`errorMessage`（string，文件处理异常信息，可能包含脱敏后的文件路径）。 |
 
 **错误码：**
 
