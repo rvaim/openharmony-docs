@@ -389,17 +389,18 @@ function sendMessageToNative() {
    ``` TypeScript
    import { UIAbility, Want, common } from '@kit.AbilityKit';
    import { webNativeMessagingExtensionManager } from '@kit.ArkWeb'
+   import { BusinessError } from '@kit.BasicServicesKit';
    
    class ConnectionCallback implements webNativeMessagingExtensionManager.WebExtensionConnectionCallback {
-     onConnect(connection:webNativeMessagingExtensionManager.ConnectionNativeInfo) {
+     onConnect(connection: webNativeMessagingExtensionManager.ConnectionNativeInfo): void {
        // connected
        console.info(`onConnect id ${connection.connectionId} is connected`);
      }
-     onDisconnect(connection:webNativeMessagingExtensionManager.ConnectionNativeInfo) {
+     onDisconnect(connection: webNativeMessagingExtensionManager.ConnectionNativeInfo): void {
        // disconnect
        console.error(`onDisconnect id ${connection.connectionId} is disconnected`);
      }
-     onFailed(code:webNativeMessagingExtensionManager.NmErrorCode, errMsg:string) {
+     onFailed(code: webNativeMessagingExtensionManager.NmErrorCode, errMsg: string): void {
        console.error(`onFailed error code is ${code}, errMsg is ${errMsg}`);
      }
    }
@@ -407,7 +408,7 @@ function sendMessageToNative() {
    function connectNative(abilityContext: common.UIAbilityContext, bundleName: string, abilityName: string,
      connectExtensionOrigin: string, readPipe: number, writePipe: number) : void {
      try {
-       let wantInfo:Want = {
+       let wantInfo: Want = {
          bundleName: bundleName,
          abilityName: abilityName,
          parameters: {
@@ -417,11 +418,12 @@ function sendMessageToNative() {
          },
        };
    
-       let options : ConnectionCallback = new ConnectionCallback;
+       let options: ConnectionCallback = new ConnectionCallback();
        let connectId = webNativeMessagingExtensionManager.connectNative(abilityContext, wantInfo, options);
        console.info(`innerWebNativeMessageManager  connectionId : ${connectId}` );
      } catch (error) {
-       console.error(`inner callback error Message: ${JSON.stringify(error)}`);
+       let err = error as BusinessError;
+       console.error(`inner callback error Message: ${JSON.stringify(err)}`);
      }
    }
    ```
