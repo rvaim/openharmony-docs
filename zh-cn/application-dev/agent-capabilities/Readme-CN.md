@@ -27,7 +27,6 @@
     - [蓝牙管理命令（ohos-bluetoothTool）](cli-command-bluetooth-tool.md)
     - [通知管理命令（ohos-notificationManager）](cli-command-notification-manager.md)
     - [打印命令（ohos-print）](cli-command-print.md)
-    - [系统账号管理命令（ohos-acm）](cli-command-acm.md)
     - [振动器控制工具（ohos-vibratorControl）](cli-command-vibrator.md)
     - [电源管理命令（ohos-powerManager）](cli-command-power-manager.md)
     - [电池管理命令（ohos-batteryManager）](cli-command-battery-manager.md)
@@ -36,4 +35,5 @@
     - [网络共享管理工具（ohos-networkShare）](cli-command-networkshare.md)
     - [字体管理命令（ohos-fontManager）（仅对系统应用开放）](cli-command-font-manager-sys.md)
     - [星闪管理命令（ohos-nearlinkControl）（仅对系统应用开放）](cli-command-nearlink-control-sys.md)
+    - [系统账号管理命令（ohos-acm）（仅对系统应用开放）](cli-command-acm-sys.md)
     <!--DelEnd-->
