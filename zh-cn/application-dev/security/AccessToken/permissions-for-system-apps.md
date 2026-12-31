@@ -8604,6 +8604,20 @@
 
 **起始版本**：20
 
+## ohos.permission.REPORT_POWER_SCENE_EVENT
+
+允许系统应用上报场景信息给器件调度组件。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | PC/2in1 | Tablet | TV | Wearable | Car | SmartHomeHost
+
+**起始版本**：20
+
 ## ohos.permission.automotive.SET_ADAS_CMD
 
 允许系统应用设置高级驾驶辅助系统（Advanced Driver Assistance Systems, ADAS）的指令。
