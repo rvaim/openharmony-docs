@@ -31,7 +31,7 @@ isWifiActive(): boolean
 
 **需要权限：**
 
-API 9 - 12：ohos.permission.GET_WIFI_INFO
+- API版本9 - 12：ohos.permission.GET_WIFI_INFO
 
 **系统能力：** SystemCapability.Communication.WiFi.STA
 
@@ -3610,7 +3610,8 @@ off(type: 'p2pDeviceChange', callback?: Callback&lt;WifiP2pDevice&gt;): void
 
 **需要权限：**
 
-API 9：ohos.permission.LOCATION 和 ohos.permission.APPROXIMATELY_LOCATION
+- API版本9：ohos.permission.LOCATION 和 ohos.permission.APPROXIMATELY_LOCATION
+- API版本10+：N/A
 
 **系统能力：** SystemCapability.Communication.WiFi.P2P
 
@@ -3689,7 +3690,8 @@ off(type: 'p2pPeerDeviceChange', callback?: Callback&lt;WifiP2pDevice[]&gt;): vo
 
 **需要权限：**
 
-API 9：ohos.permission.LOCATION 和 ohos.permission.APPROXIMATELY_LOCATION
+- API版本9：ohos.permission.LOCATION 和 ohos.permission.APPROXIMATELY_LOCATION
+- API版本10+：N/A
 
 **系统能力：** SystemCapability.Communication.WiFi.P2P
 
