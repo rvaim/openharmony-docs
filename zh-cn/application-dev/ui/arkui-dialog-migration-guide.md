@@ -1216,7 +1216,7 @@
 
 下面以自定义弹出框为例，对比旧接口与新接口的实现方式。
 
-旧接口示例：使用promptAction.openCustomDialog弹出自定义弹出框，当需要更新弹出框样式（如颜色模式变化）时，必须先调用closeCustomDialog关闭再重新打开，且不支持系统材质。
+旧接口示例：使用promptAction.openCustomDialog弹出自定义弹出框，不支持系统材质。
 
 <!-- @[custom_dialog_old_interface](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkuiDialogMigrationSample/entry/src/main/ets/pages/opencustomdialog/CustomDialogOldInterface.ets) -->
 
@@ -1323,7 +1323,7 @@ export struct CustomDialogOldInterface {
 
 ![旧接口示例图](figures/CustomDialogOldInterface.gif)
 
-新接口示例：使用DialogPresenter.present弹出自定义弹出框并设置系统材质，通过DialogPresenter.update在弹出后动态修改弹出框偏移量，无需关闭重开。
+新接口示例：使用DialogPresenter.present弹出自定义弹出框并设置系统材质，通过DialogPresenter.update在弹出后动态修改弹出框偏移量。
 
 <!-- @[custom_dialog_new_interface](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkuiDialogMigrationSample/entry/src/main/ets/pages/opencustomdialog/CustomDialogNewInterface.ets) -->
 
