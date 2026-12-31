@@ -31,7 +31,8 @@ isWifiActive(): boolean
 
 **需要权限：**
 
-- API版本9 - 12：ohos.permission.GET_WIFI_INFO
+- API版本9-12：ohos.permission.GET_WIFI_INFO
+- API版本13+：N/A
 
 **系统能力：** SystemCapability.Communication.WiFi.STA
 
