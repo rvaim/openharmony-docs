@@ -26,7 +26,7 @@ import { connection } from '@kit.ConnectivityKit';
 
 pairCredibleDevice(deviceId: string, transport: BluetoothTransport, callback: AsyncCallback&lt;void&gt;): void
 
-向可信的远端设备发起蓝牙配对。通过非蓝牙扫描的方式（例如NFC等）获取到外设的地址，可以通过该接口发起配对。使用Callback异步回调。蓝牙配对状态通过[on('bondStateChange')](js-apis-bluetooth-connection.md#connectiononbondstatechange)的回调结果获取。
+向可信的远端设备发起蓝牙配对。通过非蓝牙扫描的方式（例如NFC等）获取到外设的地址，可以通过该接口发起配对。使用callback异步回调。蓝牙配对状态通过[on('bondStateChange')](js-apis-bluetooth-connection.md#connectiononbondstatechange)的回调结果获取。
 
 **系统接口**：此接口为系统接口。
 
@@ -126,10 +126,10 @@ try {
     connection.pairCredibleDevice('11:22:33:44:55:66', 0).then(() => {
         console.info('PairCredibleDevice');
     }, (err: BusinessError) => {
-        console.error('PairCredibleDevice:errCode' + err.code + ', errMessage: ' + err.message);
+        console.error(`PairCredibleDevice: errCode: ${err.code}, errMessage: ${err.message}`);
     });
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -138,7 +138,7 @@ try {
 
 getLocalProfileUuids(callback: AsyncCallback&lt;Array&lt;ProfileUuids&gt;&gt;): void
 
-获取本地设备的profile UUID。使用Callback异步回调。
+获取本地设备的profile UUID。使用callback异步回调。
 
 **系统接口**：此接口为系统接口。
 
@@ -162,7 +162,6 @@ getLocalProfileUuids(callback: AsyncCallback&lt;Array&lt;ProfileUuids&gt;&gt;): 
 | -------- | ---------------------------- |
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
 |202 | Permission verification failed. A non-system application calls a system API. |
-|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.             |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
@@ -214,7 +213,6 @@ getLocalProfileUuids(): Promise&lt;Array&lt;ProfileUuids&gt;&gt;
 | -------- | ---------------------------- |
 |201 | Permission verification failed. The application does not have the permission required to call the API.                 |
 |202 | Permission verification failed. A non-system application calls a system API. |
-|401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.           |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
@@ -228,10 +226,10 @@ try {
     connection.getLocalProfileUuids().then(() => {
         console.info('getLocalProfileUuids');
     }, (err: BusinessError) => {
-        console.error('getLocalProfileUuids: errCode' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+        console.error(`getLocalProfileUuids: errCode: ${err.code}, errMessage: ${err.message}`);
     });
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -240,7 +238,7 @@ try {
 
 disconnectAllowedProfiles(deviceId: string, callback: AsyncCallback&lt;void&gt;): void
 
-断开远端设备所有连接的profiles。使用Callback异步回调。
+断开远端设备所有连接的profiles。使用callback异步回调。
 
 **系统接口**：此接口为系统接口。
 
@@ -322,7 +320,7 @@ getRemoteProductId(deviceId: string): string
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission verification failed. The application does not have the permission required to call the API.<br>适用版本：11-15 |
+|201 | Permission verification failed. The application does not have the permission required to call the API. <br>适用版本：11-15 |
 |202 | Permission verification failed. A non-system application calls a system API. |
 |401 | [Sync] Parameter error. Possible causes:1. Mandatory parameters are left unspecified;2. Incorrect parameter types;3. Parameter verification failed.                 |
 |801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported.          |
@@ -336,7 +334,7 @@ getRemoteProductId(deviceId: string): string
 try {
   let remoteDeviceProductId = connection.getRemoteProductId('11:22:33:44:55:66');
 } catch (err) {
-  console.error('errCode: ' + err.code + ', errMessage: ' + err.message);
+  console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -381,14 +379,13 @@ setRemoteDeviceType(deviceId: string, type: DeviceType): Promise&lt;void&gt;
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 // promise
 try {
     connection.setRemoteDeviceType('11:22:33:44:55:66', connection.DeviceType.DEVICE_TYPE_HEADSET).then(() => {
-        console.info('setRemoteDeviceType success');
+        console.info('Succeeded in setting remote device type.');
     });
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -435,14 +432,13 @@ getRemoteDeviceType(deviceId: string): Promise&lt;DeviceType&gt;
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
 // promise
 try {
     connection.getRemoteDeviceType('11:22:33:44:55:66').then((data: connection.DeviceType) => {
         console.info('getRemoteDeviceType success, DeviceType:' + JSON.stringify(data));
     });
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -453,7 +449,7 @@ controlDeviceAction(controlDeviceActionParams: ControlDeviceActionParams): Promi
 
 查找蓝牙耳机设备时，向耳机发送控制命令。使用Promise异步回调。
 
-**需要权限**：ohos.permission.ACCESS_BLUETOOTH 和 ohos.permission.MANAGE_BLUETOOTH（该权限仅系统应用可申请）。
+**需要权限**：ohos.permission.ACCESS_BLUETOOTH 和 ohos.permission.MANAGE_BLUETOOTH（该权限仅系统应用可申请）
 
 **系统接口**：此接口为系统接口。
 
@@ -499,12 +495,12 @@ try {
         controlObject: connection.ControlObject.LEFT_EAR
     };
     connection.controlDeviceAction(controlDeviceActionParams).then(() => {
-        console.info('controlDeviceAction success');
+        console.info('Succeeded in controlling device action.');
     }, (err: BusinessError) => {
-        console.error('controlDeviceAction: errCode' + err.code + ', errMessage: ' + err.message);
+        console.error(`controlDeviceAction: errCode: ${err.code}, errMessage: ${err.message}`);
     });
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -584,10 +580,10 @@ try {
             console.info('updateCloudBluetoothDevice success!');
         })
         .catch((err: BusinessError) => {
-            console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+            console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
         });
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 
 ```
@@ -713,7 +709,7 @@ startPairOutOfBand(deviceId: string, transport: BluetoothTransport, p192Data?: O
 |2900003 | Bluetooth disabled. |
 |2900099 | Operation failed. |
 
-**示例**：
+**示例：**
 
 ```js
 import { common } from '@kit.ConnectivityKit';
@@ -836,7 +832,7 @@ setCarKeyDfxData(deviceId: string, action: CarKeyActionType): void
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
 try {
@@ -878,7 +874,7 @@ getCarKeyDfxData(): string
 |2900003 | Bluetooth disabled.                 |
 |2900099 | Operation failed.                        |
 
-**示例**：
+**示例：**
 
 ```js
 try {
@@ -933,7 +929,7 @@ getBleMacByBrMac(brMac: string): string
 |2900017 | No BLE address is associated with the input BR address. |
 |2900099 | Operation failed. |
 
-**示例**：
+**示例：**
 
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -1108,7 +1104,7 @@ try {
 
 **系统接口**：此接口为系统接口。
 
-**系统能力**：SystemCapability.Communication.Bluetooth.Core。
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
@@ -1137,7 +1133,7 @@ try {
 
 **系统接口**：此接口为系统接口。
 
-**系统能力**：SystemCapability.Communication.Bluetooth.Core。
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
@@ -1156,7 +1152,7 @@ try {
 
 **系统接口**：此接口为系统接口。
 
-**系统能力**：SystemCapability.Communication.Bluetooth.Core。
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
 

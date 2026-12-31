@@ -34,7 +34,7 @@ import { socket } from '@kit.ConnectivityKit';
 
 sppListen(name: string, options: SppOptions, callback: AsyncCallback&lt;number&gt;): void
 
-服务端使用，创建一个服务端监听套接字。使用Callback异步回调。
+服务端使用，创建一个服务端监听套接字。使用callback异步回调。
 - 通过入参[socket.SppOptions](#sppoptions)的type参数，可以创建不同链路类型的服务端套接字，适用于不同的场景。该操作会在蓝牙子系统中注册对应的服务，表示服务端支持的能力。
 - 客户端可通过[socket.sppConnect](#socketsppconnect)向该服务端发起连接请求。
 - 当应用不再需要该服务端套接字时，需通过[socket.sppCloseServerSocket](#socketsppcloseserversocket)主动关闭创建时获取到的套接字，蓝牙子系统会删除此前注册的服务。如果此时客户端发起连接，就会连接失败。
@@ -57,9 +57,9 @@ sppListen(name: string, options: SppOptions, callback: AsyncCallback&lt;number&g
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900004 | Profile not supported.                |
@@ -71,9 +71,9 @@ sppListen(name: string, options: SppOptions, callback: AsyncCallback&lt;number&g
 import { BusinessError } from '@kit.BasicServicesKit';
 
 let serverNumber = -1;
-let serverSocket = (code: BusinessError, number: number) => {
-  if (code) {
-    console.error('sppListen error, code is ' + code);
+let serverSocket = (err: BusinessError, number: number) => {
+  if (err) {
+    console.error(`Failed to start SPP listening. Code: ${err.code}, message: ${err.message}`);
     return;
   } else {
     serverNumber = number;
@@ -86,7 +86,7 @@ let sppOption:socket.SppOptions = {uuid: '00001810-0000-1000-8000-00805F9B34FB',
 try {
     socket.sppListen('server1', sppOption, serverSocket);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -116,27 +116,25 @@ getL2capPsm(serverSocket: number): number
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
-
 let serverNumber = 1; // 此处serverNumber需赋值为调用sppListen接口后，回调中得到的serverNumber。
 try {
     let l2capPsm: number = socket.getL2capPsm(serverNumber);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 ## socket.sppAccept
 
 sppAccept(serverSocket: number, callback: AsyncCallback&lt;number&gt;): void
 
-服务端使用，接受客户端的套接字连接请求。使用Callback异步回调。
+服务端使用，接受客户端的套接字连接请求。使用callback异步回调。
 - 须在调用[socket.sppListen](#socketspplisten)创建服务端套接字成功后，才能调用该接口监听客户端的连接请求。
 - 该接口是阻塞式接口，直到收到客户端的连接请求。
 - 客户端可通过[socket.sppConnect](#socketsppconnect)向该服务端发起连接请求。
 - 连接建立成功后，即可通过[socket.sppWrite](#socketsppwrite)、[socket.sppWriteAsync](#socketsppwriteasync18)、[socket.sppReadAsync](#socketsppreadasync18)等接口，与客户端进行数据传输。
 - 当服务端不再需要已建立的连接时，可通过[socket.sppCloseClientSocket](#socketsppcloseclientsocket)主动断开指定的客户端套接字连接。
 
-**系统能力：** SystemCapability.Communication.Bluetooth.Core
+**系统能力**： SystemCapability.Communication.Bluetooth.Core
 
 **参数：**
 
@@ -145,14 +143,13 @@ sppAccept(serverSocket: number, callback: AsyncCallback&lt;number&gt;): void
 | serverSocket | number                      | 是    | 服务端套接字的ID。<br>该值是调用[socket.sppListen](#socketspplisten)接口后，通过其异步callback获取到的。           |
 | callback     | AsyncCallback&lt;number&gt; | 是    | 回调函数。当收到客户端的连接请求且连接建立成功时，err为undefined，data是用于标识发起此次连接请求的客户端套接字ID，有效值为非负值；否则err为错误对象。 |
 
-**错误码：**
+**错误码**：
 
-以下错误码的详细介绍请参见[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900004 | Profile not supported.                |
@@ -165,19 +162,19 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 let clientNumber = -1;
 let serverNumber = 1;
-let acceptClientSocket = (code: BusinessError, number: number) => {
-  if (code) {
-    console.error('sppListen error, code is ' + code);
+let acceptClientSocket = (err: BusinessError, number: number) => {
+  if (err) {
+    console.error(`Failed to accept SPP connection. Code: ${err.code}, message: ${err.message}`);
     return;
   } else {
     clientNumber = number; // 获取的clientNumber用作客户端后续读/写操作socket的id。
-    console.info('sppListen success, clientNumber = ' + clientNumber);
+    console.info('sppAccept success, clientNumber = ' + clientNumber);
   }
 }
 try {
     socket.sppAccept(serverNumber, acceptClientSocket); // serverNumber是sppListen回调中得到的serverNumber。
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -186,7 +183,7 @@ try {
 
 sppConnect(deviceId: string, options: SppOptions, callback: AsyncCallback&lt;number&gt;): void
 
-客户端使用，创建一个客户端套接字，并向服务端的特定服务发起连接请求。
+客户端使用，创建一个客户端套接字，并向服务端的特定服务发起连接请求。使用callback异步回调。
 - 通过[SppOptions](#sppoptions)参数的type表示需要连接的服务类型。
 - 需确保服务端设备已具备需要连接的服务。服务端可通过[socket.sppListen](#socketspplisten)注册并监听连接请求。
 - 连接建立成功后，即可通过[socket.sppWrite](#socketsppwrite)或[socket.sppWriteAsync](#socketsppwriteasync18)接口，同服务端进行数据传输。
@@ -206,13 +203,13 @@ sppConnect(deviceId: string, options: SppOptions, callback: AsyncCallback&lt;num
 
 **错误码**：
 
-以下错误码的详细介绍请参见[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|201 | Permission denied.                 |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-|801 | Capability not supported.          |
+|201 | Permission verification failed. The application does not have the permission required to call the API. |
+|401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
 |2900004 | Profile not supported.                |
@@ -223,9 +220,9 @@ sppConnect(deviceId: string, options: SppOptions, callback: AsyncCallback&lt;num
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
 
-let clientSocket = (code: BusinessError, number: number) => {
-  if (code) {
-    console.error('sppConnect error, code is ' + code);
+let clientSocket = (err: BusinessError, number: number) => {
+  if (err) {
+    console.error(`Failed to connect to the SPP server. Code: ${err.code}, message: ${err.message}`);
     return;
   } else {
     // 获取的number用作客户端后续读/写操作的socket id。
@@ -238,7 +235,7 @@ let sppOption:socket.SppOptions = {uuid: '00001810-0000-1000-8000-00805F9B34FB',
 try {
     socket.sppConnect('11:22:33:44:55:66', sppOption, clientSocket);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -263,25 +260,15 @@ getDeviceId(clientSocket: number): string
 | ---------------------------------------- | -------------------------- |
 | string | 返回对端设备地址。<br>基于信息安全考虑，此处获取的设备地址为虚拟MAC地址。<br>- 已配对的地址不会变更。<br>- 若该设备重启蓝牙开关，重新获取到的虚拟地址会立即变更。<br>- 若取消配对，蓝牙子系统会根据该地址是否仍被其他应用使用来决定变更时机：若其他应用正在使用该地址，则不会立即变更；当无应用使用时，地址将被回收并在下次获取时分配新的虚拟地址。 |
 
-**错误码**：
-
-以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息 |
-| -------- | ---------------------------- |
-|401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
-
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
-
 // 服务端获取客户端设备地址。
 let clientSocket = 1; // clientSocket是sppAccept回调中得到的，调用getDeviceId接口前需更新clientSocket。
 try {
     let deviceAddr: string = socket.getDeviceId(clientSocket);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 
 // 客户端获取服务端设备地址。
@@ -289,7 +276,7 @@ try {
 try {
     let deviceAddr: string = socket.getDeviceId(clientSocket);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -313,25 +300,22 @@ sppCloseServerSocket(socket: number): void
 
 **错误码**：
 
-以下错误码的详细介绍请参见[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.             |
-|801 | Capability not supported.          |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900001 | Service stopped.                         |
 |2900099 | Operation failed.                        |
 
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
-
 let serverNumber = 1; // 此处serverNumber需赋值为调用sppListen接口后，在回调中得到的serverNumber。
 try {
     socket.sppCloseServerSocket(serverNumber);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -355,25 +339,22 @@ sppCloseClientSocket(socket: number): void
 
 **错误码**：
 
-以下错误码的详细介绍请参见[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.              |
-|801 | Capability not supported.          |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2900001 | Service stopped.                         |
 |2900099 | Operation failed.                        |
 
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
-
 let clientNumber = 1; // 入参clientNumber由sppAccept或sppConnect接口获取。
 try {
     socket.sppCloseClientSocket(clientNumber);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -402,20 +383,18 @@ sppWrite(clientSocket: number, data: ArrayBuffer): void
 
 **错误码**：
 
-以下错误码的详细介绍请参见[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.             |
-|801 | Capability not supported.          |
+|401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2901054 | IO error.                                |
 |2900099 | Operation failed.                        |
 
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
-
 let clientNumber = 1; // 入参clientNumber由sppAccept或sppConnect接口获取。
 let arrayBuffer = new ArrayBuffer(8);
 let data = new Uint8Array(arrayBuffer);
@@ -423,7 +402,7 @@ data[0] = 123;
 try {
     socket.sppWrite(clientNumber, arrayBuffer);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -452,20 +431,17 @@ on(type: 'sppRead', clientSocket: number, callback: Callback&lt;ArrayBuffer&gt;)
 
 **错误码**：
 
-以下错误码的详细介绍请参见[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.            |
-|801 | Capability not supported.          |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2901054 | IO error.                                |
 |2900099 | Operation failed.                        |
 
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
-
 let clientNumber = 1; // 入参clientNumber由sppAccept或sppConnect接口获取。
 let dataRead = (dataBuffer: ArrayBuffer) => {
     let data = new Uint8Array(dataBuffer);
@@ -474,7 +450,7 @@ let dataRead = (dataBuffer: ArrayBuffer) => {
 try {
     socket.on('sppRead', clientNumber, dataRead);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -501,23 +477,20 @@ off(type: 'sppRead', clientSocket: number, callback?: Callback&lt;ArrayBuffer&gt
 
 **错误码**：
 
-以下错误码的详细介绍请参见[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.              |
-|801 | Capability not supported.          |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
-
 let clientNumber = 1; // 入参clientNumber由sppAccept或sppConnect接口获取。
 try {
     socket.off('sppRead', clientNumber);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -555,24 +528,22 @@ sppWriteAsync(clientSocket: number, data: ArrayBuffer): Promise&lt;void&gt;
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|801 | Capability not supported.          |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2901054 | IO error. |
 |2900099 | Operation failed. |
 
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
-
 let clientNumber = 1; // 入参clientNumber由sppAccept或sppConnect接口获取。
 let arrayBuffer = new ArrayBuffer(8);
 let data = new Uint8Array(arrayBuffer);
 try {
     socket.sppWriteAsync(clientNumber, arrayBuffer).then(() => {
-      console.info("sppWrite success");
+      console.info('Succeeded in writing data.');
     });
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -602,7 +573,7 @@ sppReadAsync(clientSocket: number): Promise&lt;ArrayBuffer&gt;
 
 | 类型                            | 说明         |
 | ----------------------------- | ---------- |
-| Promise&lt;ArrayBuffer&gt; | Promise对象。返回读取的数据。 |
+| Promise&lt;ArrayBuffer&gt; | Promise对象，返回读取的数据。 |
 
 **错误码**：
 
@@ -610,15 +581,13 @@ sppReadAsync(clientSocket: number): Promise&lt;ArrayBuffer&gt;
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
-|801 | Capability not supported.          |
+|801 | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 |2901054 | IO error. |
 |2900099 | Operation failed. |
 
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
-
 // 入参clientNumber由sppAccept或sppConnect接口获取。
 async function readAsync(clientNumber: number) {
   let flag = 1;
@@ -627,12 +596,12 @@ async function readAsync(clientNumber: number) {
       let buffer = await socket.sppReadAsync(clientNumber); // 使用await确保顺序读取。
       let data = new Uint8Array(buffer);
       if (data) {
-        console.info('sppRead success, data length = ' + data.byteLength);
+        console.info('sppReadAsync success, data length = ' + data.byteLength);
         // 在此处理接收到的数据。
       }
     }
   } catch (err) {
-    console.error('startSppRead errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`sppReadAsync errCode: ${err.code}, errMessage: ${err.message}`);
     socket.sppCloseClientSocket(clientNumber); // 发生错误时关闭连接。
   }
 }
@@ -666,14 +635,12 @@ getMaxReceiveDataSize(clientSocket: number): number
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
-
 // 入参clientNumber由sppAccept或sppConnect接口获取。
 let clientSocket = 1;
 try {
     let result: number = socket.getMaxReceiveDataSize(clientSocket);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -704,14 +671,12 @@ getMaxTransmitDataSize(clientSocket: number): number
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
-
 // 入参clientNumber由sppAccept或sppConnect接口获取。
 let clientSocket = 1;
 try {
     let result: number = socket.getMaxTransmitDataSize(clientSocket);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
@@ -738,14 +703,12 @@ isConnected(clientSocket: number): boolean
 **示例：**
 
 ```js
-import { BusinessError } from '@kit.BasicServicesKit';
-
 // 入参clientNumber由sppAccept或sppConnect接口获取。
 let clientSocket = 1;
 try {
     let result: boolean = socket.isConnected(clientSocket);
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
 
