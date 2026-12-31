@@ -8591,6 +8591,20 @@ With this permission, the system application can obtain and delete all credentia
 **Supported devices**: phones | PCs/2-in-1 devices | tablets
 
 **Valid since**: 20
+
+## ohos.permission.REPORT_POWER_SCENE_EVENT
+
+Allows a system application to report scenario information to the ComponentScheduler.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets | TVs | wearables | cars | smarthomehosts
+
+**Valid since**: 20
  
 ## ohos.permission.CROSS_OS_INTERCONNECT
  
