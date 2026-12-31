@@ -85,7 +85,7 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| const char * OH_SCREEN_CAPTURE_CONTENT_RECT | 获取录屏图像帧中有效内容区域信息的key。<br>通过此key获取到的返回值是一个int32_t数组，单位为像素（px）。数组长度为4。数组元素定义为[top, left, width, height]，其中top表示矩形窗口左上角纵坐标，left表示矩形窗口左上角横坐标，width表示矩形窗口的宽度，height表示矩形窗口的高度。数组元素可以从[OH_AVFormat_GetIntBuffer()](../apis-avcodec-kit/capi-native-avformat-h.md#oh_avformat_getintbuffer)中获取。<br>**起始版本：** 26.0.0 |
+| const char * OH_SCREEN_CAPTURE_CONTENT_RECT | 获取录屏图像帧中有效内容区域信息的键。<br>通过此键获取到的返回值是一个int32_t数组，数组长度为4，单位为像素（px）。数组元素定义为[left, top, width, height]，其中left表示矩形窗口左上角横坐标，top表示矩形窗口左上角纵坐标，width表示矩形窗口的宽度，height表示矩形窗口的高度。数组元素可以从[OH_AVFormat_GetIntBuffer()](../apis-avcodec-kit/capi-native-avformat-h.md#oh_avformat_getintbuffer)中获取。<br>**起始版本：** 26.0.0 |
 | const char * OH_SCREEN_CAPTURE_SCREEN_RECT | 获取有效内容在原始屏幕中的位置信息的key。<br>通过此key获取到的返回值是一个int32_t数组，单位为像素（px）。数组长度为4。数组元素定义为[left, top, width, height]，其中left表示有效内容左上角在原始屏幕中的横坐标，top表示有效内容左上角在原始屏幕中的纵坐标，width表示有效内容的宽度，height表示有效内容的高度。与OH_SCREEN_CAPTURE_CONTENT_RECT不同，此key使用原始屏幕坐标系。数组元素可以从[OH_AVFormat_GetIntBuffer()](../apis-avcodec-kit/capi-native-avformat-h.md#oh_avformat_getintbuffer)中获取。<br>**起始版本：** 26.1.0 |
 | const char * OH_SCREEN_CAPTURE_SCREEN_ORIENTATION | 获取当前帧捕获时设备方向的key。<br>通过此key获取到的返回值是一个int32_t，单位为度（°），取值为0、90、180、270。返回值可以从[OH_AVFormat_GetIntValue()](../apis-avcodec-kit/capi-native-avformat-h.md#oh_avformat_getintvalue)中获取。<br>**起始版本：** 26.1.0 |
 

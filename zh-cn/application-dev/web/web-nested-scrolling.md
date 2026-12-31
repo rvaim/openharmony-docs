@@ -244,7 +244,7 @@ struct Index {
         this.isWebAtEnd = true;
       }
     } catch (err) {
-      console.error(`checkScrollBottom failed with error: ${err.code}, ${err.message}`);
+      console.error(`checkScrollBottom failed! Code: ${err.code}, Message: ${err.message}`);
     }
   }
 
