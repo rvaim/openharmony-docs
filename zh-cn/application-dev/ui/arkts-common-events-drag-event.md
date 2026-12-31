@@ -1202,7 +1202,7 @@ struct GridEts {
 
 ### 虚拟文件拖拽
 
-从API版本26.1.0开始，支持通过[FileUri.virtualEntry](../reference/apis-arkdata/js-apis-data-uniformDataStruct.md#fileuri15)提供虚拟文件拖拽能力。网络文件尚未完整下载、压缩包内文件尚未解压时，起拖方可以先提供文件信息，在落入方读取时提供文件内容。
+从API版本26.1.0开始，支持通过[FileUri.virtualEntry](../reference/apis-arkdata/js-apis-data-uniformDataStruct.md#fileuri15)提供虚拟文件拖拽能力。网络文件尚未完整下载、压缩包内文件尚未解压时，拖出方可以先提供文件信息，在拖入方读取时提供文件内容。
 
 以下以拖拽文件或目录为例，介绍虚拟文件拖拽的实现步骤。
 
@@ -1253,7 +1253,7 @@ struct GridEts {
 
 2. 创建拖拽数据。
 
-   将虚拟文件信息设置到[FileUri.virtualEntry](../reference/apis-arkdata/js-apis-data-uniformDataStruct.md#fileuri15)，通过[UnifiedRecord](../reference/apis-arkdata/js-apis-data-unifiedDataChannel.md#unifiedrecord)和[UnifiedData](../reference/apis-arkdata/js-apis-data-unifiedDataChannel.md#unifieddata)创建拖拽数据。示例中的oriUri用于描述起拖方文件；落入方应使用落入事件实际获取的数据中的URI访问文件。
+   将虚拟文件信息设置到[FileUri.virtualEntry](../reference/apis-arkdata/js-apis-data-uniformDataStruct.md#fileuri15)，通过[UnifiedRecord](../reference/apis-arkdata/js-apis-data-unifiedDataChannel.md#unifiedrecord)和[UnifiedData](../reference/apis-arkdata/js-apis-data-unifiedDataChannel.md#unifieddata)创建拖拽数据。示例中的oriUri用于描述拖出方文件；拖入方应使用落入事件实际获取的数据中的URI访问文件。
 
    <!-- @[virtual_drag_js_data](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/Udmf/VirtualFileDrag/entry/src/main/ets/pages/Index.ets) -->
    
@@ -1293,7 +1293,7 @@ struct GridEts {
    })
    ```
 
-4. 配置落入节点。
+4. 配置拖入目标。
 
    设置onDrop回调函数，接收拖拽数据。
 
@@ -1309,7 +1309,7 @@ struct GridEts {
 
 5. 获取文件URI。
 
-   在落入事件中，通过event.getData()取得统一数据，筛选文件记录并返回URI列表。示例只提取URI，文件的读取、复制、保存或打开由业务决定。
+   在拖入事件中，通过event.getData()取得统一数据，筛选文件记录并返回URI列表。示例只提取URI，文件的读取、复制、保存或打开由业务决定。
 
    <!-- @[virtual_drag_receive](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkData/Udmf/VirtualFileDrag/entry/src/main/ets/model/DropReceiver.ets) -->
    
