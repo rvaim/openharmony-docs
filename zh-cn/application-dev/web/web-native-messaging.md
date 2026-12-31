@@ -324,21 +324,17 @@ function sendMessageToNative() {
      ]
    }
    ```
-### 实现拉起WebNativeMessagingExtensionAbility（浏览器开发者）
-浏览器负责实现扩展runtime接口，拉起WebNativeMessagingExtensionAbility，建立和管理NativeMessaging连接。需要申请权限：ohos.permission.WEB_NATIVE_MESSAGING。
-
-1. 当接收到创建NativeMessaging连接时，先通过[get](../reference/apis-arkdata/js-apis-data-dataShare.md#get20)获取目标应用的extension配置。然后读取WebNativeMessagingExtensionAbility名称和允许访问的扩展列表。最后校验是否允许访问。
    <!-- @[GetManifestData](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/WebNativeMessaging/entry2/src/main/ets/pages/GetManifestData.ets) --> 
    
    ``` TypeScript
    import { dataShare } from '@kit.ArkData';
    
    interface ExtensionConfig {
-     abilityName:string;
-     allowed_origins:string[];
+     abilityName: string;
+     allowed_origins: string[];
    }
    
-   async function getManifestData(bundleName:string, connectExtensionOrigin:string) {
+   async function getManifestData(bundleName: string, connectExtensionOrigin: string): Promise<void> {
      try {
       // 调用dataShare接口获取extension配置
        const dsProxyHelper = await dataShare.createDataProxyHandle();
@@ -355,8 +351,8 @@ function sendMessageToNative() {
            if (typeof json !== 'string') {
              continue;
            }
-           let jsonStr:string = json as string;
-           let info:ExtensionConfig = JSON.parse(jsonStr);
+           let jsonStr: string = json as string;
+           let info: ExtensionConfig = JSON.parse(jsonStr) as ExtensionConfig;
            if (info.abilityName) {
              console.info('Native message json info is ok');
              if (!Array.isArray(info.allowed_origins)) {
@@ -379,6 +375,10 @@ function sendMessageToNative() {
          console.info('NativeMessage allowed_origins match ok');
        }
      } catch (error) {
+       console.error('Error getting config:', error);
+     }
+   }
+   ```
        console.error('Error getting config:', error);
      }
    }
