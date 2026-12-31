@@ -276,7 +276,7 @@ int32_t GetDataTest()
     OH_UdmfData** dataArray = &readData;
     ret = HandleUdmfHyperlinkData(readData, dataSize, dataArray);
     if (ret != Udmf_ErrCode::UDMF_E_OK) {
-        OH_LOG_ERROR(LOG_APP, "Get Data error!");
+        OH_LOG_ERROR(LOG_APP, "Handle Data error!");
         OH_Udmf_DestroyDataArray(dataArray, dataSize);
         return ret;
     }
