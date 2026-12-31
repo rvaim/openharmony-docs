@@ -18,7 +18,7 @@ status: active
 
 > **说明：**
 >
-> Receiver作为消费者，需要有对应的生产者提供数据才能实现完整功能。常见的生产者是相机的拍照流或预览流。ImageReceiver只作为图片的接收方、消费者，在ImageReceiver设置的size、format等属性实际上并不会生效，图片createImageReceiver时传入的参数不产生实际影响。图片属性需要在发送方、生产者进行设置，如在使用[createPreviewOutput](../../reference/apis-camera-kit/arkts-apis-camera-CameraManager.md#createpreviewoutput)创建相机预览流时配置[profile](../../reference/apis-camera-kit/arkts-apis-camera-i.md#profile)。
+> Receiver作为消费者，需要有对应的生产者提供数据才能实现完整功能。常见的生产者是相机的拍照流或预览流。ImageReceiver只作为图片的接收方、消费者，在ImageReceiver设置的size、format等属性实际上并不会生效，图片createImageReceiver时传入的参数不产生实际影响。图片属性需要在发送方、生产者进行设置，如在使用[createPreviewOutput()](../../reference/apis-camera-kit/arkts-apis-camera-CameraManager.md#createpreviewoutput)创建相机预览流时配置[profile()](../../reference/apis-camera-kit/arkts-apis-camera-i.md#profile)。
 
 ImageReceiver可以接收相机预览流中的图片，实现[双路预览](../camera/camera-dual-channel-preview.md)。
 
@@ -143,7 +143,7 @@ let pixelMap = await image.createPixelMap(dstArr.buffer, {
 
 方式二：根据stride * height创建pixelMap，然后调用pixelMap的cropSync方法裁剪掉多余的像素。
 
-<!-- @[adjust_width](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/ReceiverUtility.ets) -->    
+<!-- @[adjust_width](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/ReceiverUtility.ets) -->         
 
 ``` TypeScript
 // 创建pixelMap，width传入行距（stride）的值。

@@ -61,13 +61,13 @@ Image Kit提供的枚举类型集合，涵盖图片像素格式、图片格式�
 
 辅助图不直接参与图片显示，且并非所有图片中都含有辅助图。
 
-在获取和使用特定辅助图前，应首先调用Picture的[getAuxiliaryPicture](./arkts-apis-image-Picture.md#getauxiliarypicture13)方法尝试获取该辅助图。
+在获取和使用特定辅助图前，应首先调用Picture的[getAuxiliaryPicture()](./arkts-apis-image-Picture.md#getauxiliarypicture13)方法尝试获取该辅助图。
 
 **系统能力：** SystemCapability.Multimedia.Image.Core
 
 | 名称          | 值   | 说明         |
 | ------------- | ---- | ------------ |
-| GAINMAP       | 1    | 增益图（Gain Map）。<br>用于更准确地生成HDR图像。<br>HDR合成通常需要同时使用SDR主图、增益图和HDR元数据（[getMetadata](./arkts-apis-image-PixelMap.md#getmetadata12)）共同计算亮度映射关系。 |
+| GAINMAP       | 1    | 增益图（Gain Map）。<br>用于更准确地生成HDR图像。<br>HDR合成通常需要同时使用SDR主图、增益图和HDR元数据（[getMetadata()](./arkts-apis-image-PixelMap.md#getmetadata12)）共同计算亮度映射关系。 |
 | DEPTH_MAP     | 2    | 深度图（Depth Map）。<br>用于存储每个像素与摄像头之间的距离信息，提供场景的三维结构。<br>可用于3D重建、背景分离和场景理解等任务。     |
 | UNREFOCUS_MAP | 3    | 未重对焦原图（UnReFocus Map）。<br>用于保存拍摄时未重对焦的图片像素内容。<br>可用于人像虚化等后期处理，便于用户自由选择焦点区域。  |
 | LINEAR_MAP    | 4    | 线性图（Linear Map）。<br>以线性方式记录光照、颜色或其他视觉要素，为图像处理提供补充信息。<br>可用于视觉效果增强与色彩后期处理。  |
@@ -119,7 +119,7 @@ Image Kit提供的枚举类型集合，涵盖图片像素格式、图片格式�
 
 
 - 格式示例中的key为：image.PropertyKey.XXX（XXX为枚举的名称，如：image.PropertyKey.NEW_SUBFILE_TYPE） 。
-- 格式示例仅用于说明修改传值和读取结果的格式。具体接口使用方法请参考：[modifyImageProperty](arkts-apis-image-ImageSource.md#modifyimageproperty11)（修改单个Exif字段）、[modifyImageProperties](arkts-apis-image-ImageSource.md#modifyimageproperties12)（修改多个Exif字段）、[getImageProperty](arkts-apis-image-ImageSource.md#getimageproperty11)（读取单个Exif字段）、[getImageProperties](arkts-apis-image-ImageSource.md#getimageproperties12)（读取多个Exif字段）。
+- 格式示例仅用于说明修改传值和读取结果的格式。具体接口使用方法请参考：[modifyImageProperty()](arkts-apis-image-ImageSource.md#modifyimageproperty11)（修改单个Exif字段）、[modifyImageProperties()](arkts-apis-image-ImageSource.md#modifyimageproperties12)（修改多个Exif字段）、[getImageProperty()](arkts-apis-image-ImageSource.md#getimageproperty11)（读取单个Exif字段）、[getImageProperties()](arkts-apis-image-ImageSource.md#getimageproperties12)（读取多个Exif字段）。
 
 > **说明：**
 >
@@ -208,7 +208,7 @@ Image Kit提供的枚举类型集合，涵盖图片像素格式、图片格式�
 | ISO_SPEED_LATITUDE_YYY<sup>12+</sup>     | "ISOSpeedLatitudeyyy"  | 该标签指示摄像机或输入设备的ISO速度纬度yyy值，该值在ISO 12232中定义。<br/>**读写能力：** 可读写。<br> | **修改传参格式说明：** 非负整数字符串。<br />**修改示例：**`imageSource.modifyImageProperty(key,'3200');`<br />**读取结果示例：** "3200" |
 | ISO_SPEED_LATITUDE_ZZZ<sup>12+</sup>     | "ISOSpeedLatitudezzz"  | 该标签指示摄像机或输入设备的ISO速度纬度zzz值，该值在ISO 12232中定义。<br/>**读写能力：** 可读写。<br> | **修改传参格式说明：** 非负整数字符串。<br />**修改示例：**`imageSource.modifyImageProperty(key,'3200');`<br />**读取结果示例：** "3200" |
 | EXIF_VERSION<sup>12+</sup>               | "ExifVersion"               | 支持的Exif标准版本。<br/>**读写能力：** 可读写。<br> | **修改传参格式说明：** 非负整数字符串，小数点分隔。<br />**修改示例：**`imageSource.modifyImageProperty(key,'2.3');`<br />**读取结果示例：** "Exif Version 2.3" |
-| DATE_TIME_ORIGINAL<sup>9+</sup>           | "DateTimeOriginal"          | 拍摄时间，例如2022:09:06 15:48:00。<br/>**读写能力：** 可读写。<br> | **修改传参格式说明：** 格式为“YY:MM:DD HH:mm:ss”或“YY:MM:DD”。<br />**修改示例：**`imageSource.modifyImageProperty(key,'2024:07:07 13:45:59');`<br />或`imageSource.modifyImageProperty(key,'2024:07:07');`<br />**读取结果示例：** "2024:07:07"或"2024:07:07 13:45:59" |
+| DATE_TIME_ORIGINAL<sup>9+</sup>           | "DateTimeOriginal"          | 拍摄时间，例如2022:09:06 15:48:00。<br/>**读写能力：** 可读写。<br> | **修改传参格式说明：** 格式为“YYYY:MM:DD HH:mm:ss”或“YYYY:MM:DD”。<br />**修改示例：**`imageSource.modifyImageProperty(key,'2024:07:07 13:45:59');`<br />或`imageSource.modifyImageProperty(key,'2024:07:07');`<br />**读取结果示例：** "2024:07:07"或"2024:07:07 13:45:59" |
 | DATE_TIME_DIGITIZED<sup>12+</sup>        | "DateTimeDigitized"         | 图像作为数字数据存储的日期和时间，格式为YYYY:MM:DD HH:mm:ss。<br/>**读写能力：** 可读写。<br> | **修改传参格式说明：** 格式为“YY:MM:DD HH:mm:ss”或“YY:MM:DD”。<br />**修改示例：**`imageSource.modifyImageProperty(key,'2024:07:07 13:45:59');`<br />或`imageSource.modifyImageProperty(key,'2024:07:07');`<br />**读取结果示例：** "2024:07:07"或"2024:07:07 13:45:59" |
 | OFFSET_TIME<sup>12+</sup>                | "OffsetTime"          | 在Exif中，OffsetTime字段表示与UTC（协调世界时）的时间偏移，用于确定照片拍摄的本地时间。<br/>**读写能力：** 可读写。<br> | **修改传参格式说明：** 格式为“YY:MM:DD HH:mm:ss”或“YY:MM:DD”。<br />**修改示例：**`imageSource.modifyImageProperty(key,'2024:07:07 13:45:59');`<br />或`imageSource.modifyImageProperty(key,'2024:07:07');`<br />**读取结果示例：** "2024:07:07"或"2024:07:07 13:45:59" |
 | OFFSET_TIME_ORIGINAL<sup>12+</sup>       | "OffsetTimeOriginal"  | 此标签记录原始图像创建时的UTC偏移量，对于时间敏感的应用至关重要。<br/>**读写能力：** 可读写。<br> | **修改传参格式说明：** 字符串。<br />**修改示例：**`imageSource.modifyImageProperty(key,'Offset Time Original');`<br />**读取结果示例：** "Offset Time Original" |
@@ -307,7 +307,7 @@ Image Kit提供的枚举类型集合，涵盖图片像素格式、图片格式�
 | FRONT_CAMERA<sup>12+</sup> | "HwMnoteFrontCamera" | 是否是前置相机自拍。<br />**读写能力：** 只读。<br> | _ |
 | ROLL_ANGLE<sup>11+</sup> | "HwMnoteRollAngle" | 滚动角度。<br />**读写能力：** 只读。<br> | _ |
 | PITCH_ANGLE<sup>11+</sup> | "HwMnotePitchAngle" | 俯仰角度。<br />**读写能力：** 只读。<br> | _ |
-| PHYSICAL_APERTURE<sup>10+</sup> | "HwMnotePhysicalAperture" | 物理孔径，光圈大小。单位：毫米（mm）。<br />**读写能力：** 只读。<br> | _ |
+| PHYSICAL_APERTURE<sup>10+</sup> | "HwMnotePhysicalAperture" | 物理光圈值，单位是光圈值或焦比（fNumber）。<br />**读写能力：** 只读。<br> | _ |
 | FOCUS_MODE<sup>11+</sup> | "HwMnoteFocusMode" | 对焦模式。<br />**读写能力：** 只读。<br> | _ |
 
 ## FragmentMapPropertyKey<sup>13+</sup>
@@ -332,7 +332,7 @@ Image Kit提供的枚举类型集合，涵盖图片像素格式、图片格式�
 | 名称              | 值                | 说明                   |
 | ----------------- | ----------------- | --------------------- |
 | GIF_DELAY_TIME    | 'GifDelayTime'    | GIF图片钳制后的帧延迟时长。钳制范围为[100, 65535]。<br>单位：毫秒（ms）。 |
-| GIF_DISPOSAL_TYPE | 'GifDisposalType' | GIF图片的每帧处置方式。<br>- 0表示未指定。<br>- 1表示不处置。<br>- 2表示还原为背景色。<br>- 3表示还原为前一帧。<br>该值为正整数。 |
+| GIF_DISPOSAL_TYPE | 'GifDisposalType' | GIF图片的每帧处置方式。<br>- 0表示未指定。<br>- 1表示不处置。<br>- 2表示还原为背景色。<br>- 3表示还原为前一帧。<br>该值为0、1、2或3。 |
 | GIF_HAS_GLOBAL_COLOR_MAP | 'GifHasGlobalColorMap' | GIF图像是否包含全局调色板。<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 | GIF_CANVAS_WIDTH | 'GifCanvasWidth' | GIF图像的画布宽度。<br>单位：像素（px）。<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 | GIF_CANVAS_HEIGHT | 'GifCanvasHeight' | GIF图像的画布高度。<br>单位：像素（px）。<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
@@ -524,7 +524,7 @@ Image Kit提供的枚举类型集合，涵盖图片像素格式、图片格式�
 
 | 名称 | 值 | 说明 |
 | ---- | -- | ---- |
-| DENSITY_UNIT | 'JfifDensityUnit' | 用于定义JfifXDensity（水平像素密度）和JfifYDensity（垂直像素密度）的物理度量单位。<br>- 0表示无单位（仅像素宽高比）。<br>- 1表示每英寸像素数（DPI）。<br>- 2表示每厘米像素数（DPC）。<br>该值为正整数。 |
+| DENSITY_UNIT | 'JfifDensityUnit' | 用于定义JfifXDensity（水平像素密度）和JfifYDensity（垂直像素密度）的物理度量单位。<br>- 0表示无单位（仅像素宽高比）。<br>- 1表示每英寸像素数（DPI）。<br>- 2表示每厘米像素数（DPC）。<br>该值为0、1或2。 |
 | X_DENSITY | 'JfifXDensity' | JFIF图像X方向密度。 |
 | Y_DENSITY | 'JfifYDensity' | JFIF图像Y方向密度。 |
 | VERSION | 'JfifVersion' | JFIF图像版本。 |
@@ -636,7 +636,7 @@ Image Kit提供的枚举类型集合，涵盖图片像素格式、图片格式�
 
 表示裁剪与缩放的先后策略的枚举。
 
-如果在配置解码选项[DecodingOptions](arkts-apis-image-i.md#decodingoptions7)时，未填入参数cropAndScaleStrategy，并且同时设置了参数desiredRegion和desiredSize，由于系统对于不同图片格式采用的解码算法不同，最终解码效果将略有差异。
+如果在配置解码选项[DecodingOptions()](arkts-apis-image-i.md#decodingoptions7)时，未填入参数cropAndScaleStrategy，并且同时设置了参数desiredRegion和desiredSize，由于系统对于不同图片格式采用的解码算法不同，最终解码效果将略有差异。
 
 例如原始图片大小为200x200，传入desiredSize:{width: 150, height: 150}，desiredRegion:{x: 0, y: 0, width: 100, height: 100}，即预期解码原图左上角1/4区域，最终将pixelMap大小缩放至150x150返回。
 
@@ -788,4 +788,4 @@ Image Kit提供的枚举类型集合，涵盖图片像素格式、图片格式�
 | 名称    | 值   | 说明 |
 | ------- | ---- | ---- |
 | NONE    | 0    | 不请求关联可回收内存（purgeable memory）。 |
-| REBUILD | 1    | 请求关联可回收内存。PixelMap内容被系统回收后，可通过重新解码恢复。关联失败不影响解码成功，仍返回未关联可回收内存的PixelMap。关联成功后，可回收内存的Pin计数初始值为1。首次使用结束后，应调用一次[unpinPurgeableMemory](arkts-apis-image-PixelMap.md#unpinpurgeablememory)释放该计数。关联条件和回退行为见[purgeableMode](arkts-apis-image-i.md#decodingoptions7)。 |
+| REBUILD | 1    | 请求关联可回收内存。PixelMap内容被系统回收后，可通过重新解码恢复。关联失败不影响解码成功，仍返回未关联可回收内存的PixelMap。关联成功后，可回收内存的Pin计数初始值为1。首次使用结束后，应调用一次[unpinPurgeableMemory()](arkts-apis-image-PixelMap.md#unpinpurgeablememory)释放该计数。关联条件和回退行为见[purgeableMode](arkts-apis-image-i.md#decodingoptions7)。 |
