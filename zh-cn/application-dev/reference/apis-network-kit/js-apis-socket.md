@@ -1421,7 +1421,7 @@ import { socket } from '@kit.NetworkKit';
 
 let multicast: socket.MulticastSocket = socket.constructMulticastSocketInstance();
 let addr: socket.NetAddress = {
-  address: '239.255.0.1',
+  address: '239.255.xx.xxx',
   port: 8080
 };
 multicast.addMembership(addr, (err: Object) => {
@@ -1484,7 +1484,7 @@ import { socket } from '@kit.NetworkKit';
 
 let multicast: socket.MulticastSocket = socket.constructMulticastSocketInstance();
 let addr: socket.NetAddress = {
-  address: '239.255.0.1',
+  address: '239.255.xx.xxx',
   port: 8080
 };
 multicast.addMembership(addr).then(() => {
@@ -1533,7 +1533,7 @@ import { socket } from '@kit.NetworkKit';
 
 let multicast: socket.MulticastSocket = socket.constructMulticastSocketInstance();
 let addr: socket.NetAddress = {
-  address: '239.255.0.1',
+  address: '239.255.xx.xxx',
   port: 8080
 };
 multicast.addMembership(addr, (err: Object) => {
@@ -1588,7 +1588,7 @@ import { socket } from '@kit.NetworkKit';
 
 let multicast: socket.MulticastSocket = socket.constructMulticastSocketInstance();
 let addr: socket.NetAddress = {
-  address: '239.255.0.1',
+  address: '239.255.xx.xxx',
   port: 8080
 };
 multicast.addMembership(addr).then(() => {
@@ -1637,7 +1637,7 @@ import { socket } from '@kit.NetworkKit';
 
 let multicast: socket.MulticastSocket = socket.constructMulticastSocketInstance();
 let addr: socket.NetAddress = {
-  address: '239.255.0.1',
+  address: '239.255.xx.xxx',
   port: 8080
 };
 multicast.addMembership(addr, (err: Object) => {
@@ -1697,7 +1697,7 @@ import { socket } from '@kit.NetworkKit';
 
 let multicast: socket.MulticastSocket = socket.constructMulticastSocketInstance();
 let addr: socket.NetAddress = {
-  address: '239.255.0.1',
+  address: '239.255.xx.xxx',
   port: 8080
 };
 multicast.addMembership(addr).then(() => {
@@ -1745,7 +1745,7 @@ import { socket } from '@kit.NetworkKit';
 
 let multicast: socket.MulticastSocket = socket.constructMulticastSocketInstance();
 let addr: socket.NetAddress = {
-  address: '239.255.0.1',
+  address: '239.255.xx.xxx',
   port: 8080
 };
 multicast.addMembership(addr, (err: Object) => {
@@ -1799,7 +1799,7 @@ import { socket } from '@kit.NetworkKit';
 
 let multicast: socket.MulticastSocket = socket.constructMulticastSocketInstance();
 let addr: socket.NetAddress = {
-  address: '239.255.0.1',
+  address: '239.255.xx.xxx',
   port: 8080
 };
 multicast.addMembership(addr).then(() => {
