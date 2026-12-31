@@ -181,7 +181,7 @@ selectedFont(font: Optional&lt;Font&gt;)
 
 popupFont(font: Optional&lt;Font&gt;)
 
-设置提示弹窗字体样式。
+设置提示弹窗字体样式，用于设置提示弹窗中显示的当前选中字母的显示效果，包括文字大小、粗细、倾斜角度和字体族等。
 
 **原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。
 

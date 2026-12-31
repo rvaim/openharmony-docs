@@ -36,7 +36,7 @@ MultiNavigation({navDestination: NavDestinationBuildFunction, multiStack: MultiN
 
 MultiNavigation组件遵循默认的左起右清栈规则：从主页触发详情页加载时，会清除栈中已有的所有详情页，确保仅展示最新加载的详情页。然而，若在右侧的详情页上再次执行详情页加载操作，系统将不会执行清栈动作。效果可参见[示例](#示例)。
 
-> **左起右清栈规则说明：**
+> **说明：**
 >
 > - 从主页（HOME_PAGE）点击加载详情页时：栈中已有的右侧详情页全部出栈，新详情页入栈，确保右侧仅展示最新加载的详情页。
 >
@@ -373,7 +373,7 @@ popToIndex(index: number, result: Object, animated?: boolean): void
 
 |  参数名   |             类型                | 必填 | 说明           |
 | ----- | ------ | ---- | ---------------------- |
-| index | number | 是    | NavDestination页面的位置索引。<br/>取值范围：[0, +∞)  |
+| index | number | 是    | NavDestination页面的位置索引。<br/>取值范围：[0, +∞)。超出范围时操作不生效。  |
 | result | Object | 是 | 页面自定义处理结果。具体内容由开发者自定义，建议包含明确的业务标识和处理结果数据。 |
 | animated | boolean | 否    | 是否支持转场动画。<br/>默认值：true<br/>true：支持转场动画。<br/>false：不支持转场动画。 |
 
@@ -397,7 +397,7 @@ moveToTop(name: string, animated?: boolean): number
 > 
 > 5)当找到的是非最上层的全屏页，则会将全屏页移动到栈顶。
 >
-> **场景总结：** 页面已在栈顶时不操作；详情页在栈顶时仅移动该详情页；非栈顶的主页或详情页移动时会同时携带其关联的详情页组；非栈顶的全屏页仅移动自身。
+> 场景总结：页面已在栈顶时不操作；详情页在栈顶时仅移动该详情页；非栈顶的主页或详情页移动时会同时携带其关联的详情页组；非栈顶的全屏页仅移动自身。
 
 **原子化服务API：** 从API version 14开始，该接口支持在原子化服务中使用。
 
