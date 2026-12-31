@@ -8602,7 +8602,7 @@ Allows a system application to report scenario information to the ComponentSched
 
 **Certificate-based authorization**: true
 
-**Supported devices**: Phone | PC/2in1 | Tablet | TV | Wearable | Car | SmartHomeHost
+**Supported devices**: phones | PCs/2-in-1 devices | tablets | TVs | wearables | cars | smarthomehosts
 
 **Valid since**: 20
  
