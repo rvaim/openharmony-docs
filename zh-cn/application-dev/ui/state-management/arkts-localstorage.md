@@ -236,7 +236,7 @@ link1.set(49); // 双向同步: link1.get() == link2.get() == prop.get() == 49
 
 - 使用\@Entry装饰器将storage添加到Parent顶层组件中。
 
-- \@LocalStorageLink绑定LocalStorage对给定的属性，建立双向数据同步。
+- \@LocalStorageLink绑定LocalStorage给定的属性，建立双向数据同步。
 
 <!-- @[localStorage_page_one_double_syn](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/LocalStorage/entry/src/main/ets/pages/PageOneDoubleSYN.ets) --> 
 
@@ -559,7 +559,7 @@ export default class EntryAbility extends UIAbility {
 > this.getUIContext().getSharedLocalStorage()只在模拟器或者实机上才有效，在Previewer预览器中使用不生效。
 
 
-在下面的用例中，PageFiveShare页面中的propA通过使用共享的LocalStorage实例。点击Button跳转到PageFiveShareChange页面，点击Change propA改变propA的值，back回PageFiveShare页面后，页面中propA的值也同步修改。
+在下面的用例中，PageFiveShare页面中的propA通过使用共享的LocalStorage实例。点击Button跳转到PageFiveShareChange页面，点击Change propA改变propA的值，返回PageFiveShare页面后，页面中propA的值也同步修改。
 
 <!-- @[localStorage_page_five_share](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/LocalStorage/entry/src/main/ets/pages/PageFiveShare.ets) --> 
 
