@@ -372,3 +372,17 @@
 **支持设备**：Phone | TV | Wearable | PC/2in1 | Tablet | Car | LiteWearable
 
 **起始版本**：26.0.0
+
+## ohos.permission.cli.MANAGE_NFC_SWITCH
+
+允许应用通过CLI命令设置NFC开关。
+
+**权限级别**：system_basic
+
+**授权方式**：用户授权（user_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | Wearable
+
+**起始版本**：26.0.0
