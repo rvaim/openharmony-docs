@@ -990,7 +990,7 @@ datashare服务启动完成后，将会触发事件通知服务发布该[系统�
 
 **系统能力：** SystemCapability.Notification.CommonEvent
 
-**订阅者所需权限：** 无
+**订阅者所需权限：** ohos.permission.MANAGE_SECURE_SETTINGS（该权限仅系统应用可申请）
 
 **取值：** "usual.event.nfc.action.RF_FIELD_ON_DETECTED"
 
@@ -1003,7 +1003,7 @@ datashare服务启动完成后，将会触发事件通知服务发布该[系统�
 
 **系统能力：** SystemCapability.Notification.CommonEvent
 
-**订阅者所需权限：** 无
+**订阅者所需权限：** ohos.permission.MANAGE_SECURE_SETTINGS（该权限仅系统应用可申请）
 
 **取值：** "usual.event.nfc.action.RF_FIELD_OFF_DETECTED"
 
