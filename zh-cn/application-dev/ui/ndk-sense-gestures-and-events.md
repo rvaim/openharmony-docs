@@ -153,6 +153,10 @@ type取值及对应说明如下。
 <!-- @[interaction_observer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/GestureEventObserver/entry/src/main/cpp/NativeEntry.cpp) -->
 
 ```C++
+namespace {
+uint32_t g_observerId = 0;
+} // namespace
+
 // 事件回调：json为借用对象，仅在本函数执行期间有效。
 static void OnInteractionEvent(const OH_ArkUI_NativeModule_UIJsonWrapper* json, void* userData)
 {
@@ -190,7 +194,12 @@ void RegisterObserverCommand(ArkUI_ContextHandle uiContext)
 // 注销交互事件观察者（须在UI线程调用）。
 void UnregisterObserverCommand()
 {
-    OH_ArkUI_NativeModule_UIInfoCollectionUnregisterInteractionObserver(g_observerId);
+    ArkUI_ErrorCode ret = OH_ArkUI_NativeModule_UIInfoCollectionUnregisterInteractionObserver(g_observerId);
+    if (ret != ARKUI_ERROR_CODE_NO_ERROR) {
+        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, LOG_TAG,
+            "unregister observer failed, error code: %{public}d", static_cast<int>(ret));
+        return;
+    }
     g_observerId = 0;
 }
 ```
